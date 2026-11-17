@@ -21,6 +21,9 @@ Objectif : à partir d'une vidéo anglaise posée dans `videos_en/`, produire da
   réplique avant de tout lancer, télécharger les clips immédiatement (URL signées qui expirent). Ne jamais contourner un
   blocage ElevenLabs (offre gratuite, voix désactivée) : prévenir l'utilisateur.
 - **Ne pas relancer une génération ElevenLabs pour « réessayer »** : chaque appel consomme des crédits.
+- **Terminologie** : aucun texte FR (voix, sous-titres) n'est généré avant `outils/i18n/glossaire.py verifier … --ecran`
+  à **0 bloquant** — glossaire officiel extrait de l'image Metabase filmée + libellés réellement capturés à l'écran
+  (`--debug --explore`). L'écran fait foi sur le glossaire.
 - Ne pas committer : `travail/`, captures brutes (`*.mkv`), `session.txt`, `fresh_user.txt`, `ids.json`, `debug/`.
 - Livrer : la vidéo dans `videos_fr/`, une ligne dans `videos_fr/README.md`, les écarts connus, et compléter
   `docs/RETEX.md` si quelque chose de nouveau a été appris.

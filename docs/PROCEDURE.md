@@ -108,9 +108,23 @@ Contrôle : `TERMINÉ`, puis quelques images extraites de `raw.mkv` sans barre d
 
 ---
 
+## 4 bis. Terminologie : glossaire officiel et écran réel (obligatoire avant la voix)
+
+Le texte français ne s'écrit **pas à l'aveugle**. Deux sources font foi :
+1. **le glossaire officiel** de la version filmée, extrait de l'image Docker : `bash outils/i18n/extraire_i18n.sh fr` (une fois par version) ;
+2. **l'écran réel** : les libellés capturés pendant le test à vide (`moteur.js --debug --explore --dbg travail/<slug>/ecran`).
+
+```bash
+python3 outils/i18n/glossaire.py termes projets/<slug>/transcription_en.json        # à donner au rédacteur du script
+python3 outils/i18n/glossaire.py verifier projets/<slug>/script_fr.json projets/<slug>/transcription_en.json --ecran travail/<slug>/ecran
+python3 outils/i18n/glossaire.py verifier projets/<slug>/sous_titres_fr.json projets/<slug>/transcription_en.json --ecran travail/<slug>/ecran
+```
+
+Contrôle : **0 avertissement bloquant** (code retour 0) avant de lancer la moindre génération ElevenLabs. Un blocage indique soit un libellé d'interface qui n'est ni officiel ni fidèlement reformulé, soit un terme cité « … » qui n'existe pas à l'écran.
+
 ## 5. Voix française
 
-1. **Adaptez** la transcription en répliques françaises dans `projets/<slug>/script_fr.json`, au format `{t, texte}`. Il faut que ce soit **plus court que du mot à mot**, car le français est environ 20 % plus long.
+1. **Adaptez** la transcription en répliques françaises dans `projets/<slug>/script_fr.json`, au format `{t, texte}`. Il faut que ce soit **plus court que du mot à mot**, car le français est environ 20 % plus long (≤ 14 caractères/s). Partez de la liste `glossaire.py termes`, citez entre « » les libellés tels qu'ils apparaissent à l'écran, puis faites passer le §4 bis avant de générer.
 2. **Générez** une réplique par appel, avec le **connecteur MCP ElevenLabs** :
    - `creative_create_flow`, puis `creative_generate_speech` (modèle `eleven_v4`, une `voice_id` issue de `creative_list_voices` filtré `languages:["fr"], gender`) ;
    - suivi avec `creative_get_flow_run_status`, puis téléchargement des `content_url` avec `curl` dans `travail/clips/01.mp3`, `02.mp3`, etc. ;

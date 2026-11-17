@@ -75,3 +75,11 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Consonne d'attaque mangée (« Pas » entendu « T'as ») | coupe des silences plus douce (-50 dB, 80 ms) ; vérifier chaque réplique par transcription ; prendre la **prise B** (déjà payée) plutôt que régénérer |
 | Sous-agent qui « complète » un storyboard en recopiant un scénario existant | lui demander explicitement de **mesurer** sur l'original |
 | Fichiers de travail lus par un sous-agent pendant qu'un autre les modifie | un dossier de sortie par sous-agent (`travail/<slug>/…`), contrat de format écrit dans la consigne |
+
+## Terminologie
+| Symptôme | Solution |
+|---|---|
+| Le sous-agent qui écrit le script FR n'a jamais vu l'interface : risque de traduire un libellé « à sa façon » (« Afficher l'éditeur », « Question SQL ») | glossaire officiel de la version filmée (`extraire_i18n.sh`) + `glossaire.py verifier --ecran` à 0 bloquant **avant** la génération de la voix |
+| Le glossaire et l'écran divergent (« Browse databases » = « Parcourir les bases de données », mais le menu affiche « Bases de données ») | l'écran fait foi : citer « Bases de données » ; le vérificateur accepte un libellé cité visible à l'écran |
+| Le glossaire traduit un verbe ordinaire comme un bouton (« Share » → bouton « Part ») | les mots isolés non visibles sont ignorés ; un verbe (« partagez-le ») n'est pas un libellé |
+| Une phrase Whisper chevauche deux répliques (« …select new, SQL query ») | rattacher par **horodatage des mots**, pas des segments (fait dans `verifier`) |

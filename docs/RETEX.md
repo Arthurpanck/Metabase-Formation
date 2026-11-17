@@ -100,3 +100,16 @@ Départ 17:53:35, fin 18:14:01.
 - Le storyboard « complété en vision » avait repris les instants du scénario existant. Pour des actions précises, il faut regarder l'original **toutes les 0,25 s** autour de chaque clic important.
 - Couper les silences à -45 dB avec 20 ms de marge peut avaler une consonne d'attaque (« P »). On garde 80 ms à -50 dB et on avance la pose de 60 ms pour compenser.
 - Après un `docker commit`, l'instantané garde aussi la session admin : les scripts continuent de fonctionner sans se reconnecter.
+
+## 7. Sécuriser la terminologie (glossaire officiel + écran)
+
+**Question posée :** un sous-agent qui traduit sans voir l'écran peut-il mal nommer un libellé d'interface ?
+**Réponse :** oui, c'est un vrai risque. Le script v2 était correct, mais en partie par chance. On a donc ajouté deux sources de vérité :
+- **Glossaire officiel**, extrait de l'image Docker filmée (`frontend_client/app/locales/fr.json` et `i18n/fr.edn` dans `metabase.jar`) : 10 149 termes pour la 0.65.5. On le prend dans l'image plutôt que dans le dépôt GitHub de Metabase, pour avoir **exactement** la version à l'écran.
+- **Écran réel** : 894 libellés capturés par `--debug --explore` (26 instantanés de l'arbre d'accessibilité).
+
+**Résultats :** le script v2 passe avec 0 blocage (3 reformulations fidèles sont acceptées). Un script volontairement fautif donne 4 blocages, chacun avec le libellé correct proposé.
+
+**Enseignements :**
+- Le glossaire **ne suffit pas**. Il donne « Parcourir les bases de données » alors que le menu affiche « Bases de données », et « Show editor » n'existe plus (le bouton s'appelle « Éditeur »). **L'écran fait foi**, le glossaire sert de garde-fou.
+- Le contrôle est **bloquant avant la génération de la voix**, pour ne jamais payer des crédits ElevenLabs sur un texte faux.
