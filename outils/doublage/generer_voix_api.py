@@ -15,7 +15,8 @@ os.makedirs(out, exist_ok=True)
 for i, r in enumerate(json.load(open(script))['repliques'], 1):
     dst = os.path.join(out, f'{i:02d}.mp3')
     if os.path.exists(dst): continue
-    body = json.dumps({"text": r['texte'], "model_id": model, "language_code": "fr"}).encode()
+    texte = r['texte'].replace('«', '').replace('»', '').replace('  ', ' ').strip()  # guillemets : contrôle seulement
+    body = json.dumps({"text": texte, "model_id": model, "language_code": "fr"}).encode()
     req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128', data=body,
                                  headers={'xi-api-key': key, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg'})
     with urllib.request.urlopen(req) as x: open(dst, 'wb').write(x.read())

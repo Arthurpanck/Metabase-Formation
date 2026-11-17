@@ -4,17 +4,19 @@
 
 ## 1. Quel modèle pour quel rôle ?
 
-| Rôle | Modèle conseillé | Base de la recommandation |
-|---|---|---|
-| Chef d'orchestre, **nouvelle** vidéo | Opus, effort élevé | écrire et déboguer le scénario (sélecteurs, animations), adapter à la version actuelle, arbitrer les écarts : c'est là que v1 a perdu le plus de temps |
-| Chef d'orchestre, refaire un projet existant | Opus, effort moyen | surtout lancer des outils et lire des rapports (non mesuré à effort moyen) |
-| Analyse (transcription, zooms, storyboard) | Sonnet | outils déterministes et vision simple (non mesuré sur Sonnet) |
-| **Traducteur voyant** | **Opus** | **mesuré** : Sonnet passe le vérificateur mais écrit trop littéralement (RETEX §8) |
-| Voix (MCP ElevenLabs, téléchargements, assemblage) | Haiku ou Sonnet | purement mécanique ; JSON volumineux gardé hors du contexte principal |
-| QA | Opus | regard neuf, vision, jugement de gravité ; a trouvé 4 écarts réels en v2 |
-| Scénario par scène (nouvelle vidéo longue) | Opus | la partie la plus difficile |
+> Effort par rôle, équivalences OpenAI et Google, et paramètres d'API : **[MODELES.md](MODELES.md)**.
 
-Règle générale : **Opus partout où il faut juger** (écrire, arbitrer, contrôler), **un modèle léger partout où il faut exécuter**. La sortie d'un modèle léger doit toujours passer un contrôle automatique (vérificateur, ffprobe, transcription).
+| Rôle | Modèle et effort conseillés | Base de la recommandation |
+|---|---|---|
+| Chef d'orchestre, **nouvelle** vidéo | Opus 5.5, `high` (`xhigh` pendant la mise au point du scénario) | écrire et déboguer le scénario (sélecteurs, animations), adapter à la version actuelle, arbitrer les écarts : c'est là que la v1 a perdu le plus de temps |
+| Chef d'orchestre, refaire un projet existant | Opus 5.5, `medium` | surtout lancer des outils et lire des rapports (non mesuré à effort moyen) |
+| Analyse (transcription, zooms, storyboard) | Sonnet 5.5, `medium` | outils déterministes et vision simple (non mesuré sur Sonnet) |
+| **Traducteur voyant** | **Opus 5.5, `high`** | **mesuré** : Sonnet passe le vérificateur mais écrit trop littéralement (RETEX §8). Le test a tourné aux efforts par défaut, Opus `medium` contre Sonnet `high`. |
+| Voix (ElevenLabs, téléchargements, assemblage) | Haiku 5.5, `low` | purement mécanique ; JSON volumineux gardé hors du contexte principal |
+| QA | Opus 5.5, `high` | regard neuf, vision, jugement de gravité ; a trouvé 4 écarts réels en v2 |
+| Scénario par scène (nouvelle vidéo longue) | Opus 5.5, `xhigh` | la partie la plus difficile |
+
+Règle générale : **un modèle fort (Opus ou équivalent) partout où il faut juger** (écrire, arbitrer, contrôler), **un modèle léger partout où il faut exécuter**. La sortie d'un modèle léger doit toujours passer un contrôle automatique (vérificateur, ffprobe, transcription).
 
 ## 2. Sous-agents : ce qui a été fait, et le gain mesuré
 
@@ -48,6 +50,7 @@ Règle générale : **Opus partout où il faut juger** (écrire, arbitrer, contr
 | 15 | Git LFS | **non fait** | Le proxy Git de l'environnement n'est pas testé avec LFS. À activer si le dépôt dépasse ~500 Mo. |
 | 16 | Fiche par vidéo | **fait** | `videos_fr/README.md` |
 | 17 | Commande `/traduire-video` | **fait** | `.claude/skills/traduire-video/SKILL.md` : l'orchestration complète avec sous-agents. |
+| 18 | Reproductible hors Claude | **fait** (non testé avec un autre agent) | `AGENTS.md`, `docs/MODELES.md` (équivalences et efforts), `docs/ENVIRONNEMENT.md`, `Dockerfile`, doublage REST sans MCP |
 | — | Rendu en parallèle | **fait** | `rendu_parallele.py` : 3 min 05 au lieu de 8–9 min (×2,7), raccords vérifiés. |
 | — | Relevé fin des actions | **ajouté** | Images de l'original toutes les 0,25 s autour des actions douteuses. Les planches à 2 s de la v1 donnaient jusqu'à 1,5 s d'erreur. |
 

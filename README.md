@@ -25,7 +25,11 @@ docs/
   RETEX.md            retour d'expérience du premier projet : ce qui a marché, chiffres, décisions
   PIEGES.md           tous les pièges rencontrés et leur solution
   AMELIORATIONS.md    pistes d'amélioration, choix du modèle, sous-agents
+  MODELES.md          modèle + niveau d'effort par rôle, équivalences Claude / OpenAI / Gemini
+  ENVIRONNEMENT.md    machine, logiciels, réseau, secrets, doublage sans MCP
 CLAUDE.md             consignes pour un agent IA qui reprend le travail
+AGENTS.md             les mêmes consignes pour un agent non Claude (Codex, Gemini…)
+Dockerfile            environnement de travail reproductible
 ```
 
 ## Démarrage rapide (nouvelle vidéo)

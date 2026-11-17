@@ -7,24 +7,29 @@ description: Traduire une vidéo de démo Metabase anglaise en français (interf
 
 Argument : le chemin de la vidéo anglaise (dans `videos_en/`). Tout est automatique : le storyboard vient de la vidéo elle-même et aucune étape n'attend de validation humaine. Seuls les blocages externes (crédits ElevenLabs, voix indisponible) remontent à l'utilisateur.
 
-Lire d'abord `CLAUDE.md`, `docs/PROCEDURE.md` et `docs/PIEGES.md`.
+Lire d'abord `CLAUDE.md`, `docs/PROCEDURE.md`, `docs/PIEGES.md`, puis `docs/MODELES.md` et `docs/ENVIRONNEMENT.md`.
 
 ## Principe : la traduction se fait en voyant l'écran
 
 Le texte français s'écrit **après** le test à vide du scénario, avec sous les yeux l'écran français réel de chaque passage. Le traducteur reçoit `contexte_ecran.py` : captures horodatées, libellés exacts des éléments cliqués, termes officiels. Le vérificateur `glossaire.py verifier` ne sert que de filet de sécurité final.
 
-## Modèles (voir docs/AMELIORATIONS.md §1)
+## Modèles et niveaux d'effort (voir docs/MODELES.md)
 
-| Rôle | Modèle | Pourquoi |
-|---|---|---|
-| Chef d'orchestre (cet agent) | Opus, effort élevé pour une **nouvelle** vidéo ; effort moyen pour refaire un projet existant | écrire et déboguer le scénario, adapter à la version actuelle, arbitrer |
-| ANALYSE | Sonnet | transcription, zooms, storyboard : outils déterministes plus un peu de vision |
-| TRADUCTEUR VOYANT | Opus | qualité d'écriture orale, vision, arbitrage entre écran, glossaire et créneau (voir le comparatif dans RETEX §8) |
-| VOIX | Haiku ou Sonnet | appels MCP, téléchargements, assemblage : purement mécanique |
-| QA | Opus | regard neuf, vision, jugement de gravité |
-| Scénario par scène (nouvelle vidéo longue) | Opus | sélecteurs, animations et diagnostics : la partie la plus difficile |
+| Rôle | Modèle | Effort | Pourquoi |
+|---|---|---|---|
+| Chef d'orchestre (cet agent), **nouvelle** vidéo | Opus | `high`, ou `xhigh` pendant la mise au point du scénario | écrire et déboguer le scénario, adapter à la version actuelle, arbitrer |
+| Chef d'orchestre, refaire un projet existant | Opus | `medium` | surtout lancer des outils et lire des rapports |
+| ANALYSE | Sonnet | `medium` | transcription, zooms, storyboard : outils déterministes plus un peu de vision |
+| Scénario par scène (nouvelle vidéo longue) | Opus | `xhigh` | sélecteurs, animations, diagnostics : la partie la plus difficile |
+| TRADUCTEUR VOYANT | Opus | `high` | qualité d'écriture orale, vision, arbitrage entre écran, glossaire et créneau (comparatif dans RETEX §8) |
+| VOIX | Haiku | `low` | appels MCP ou REST, téléchargements, assemblage : purement mécanique |
+| QA | Opus | `high` | regard neuf, vision, jugement de gravité |
 
-Utiliser `subagent_type: general-purpose` avec `model` (et non `fork`, qui impose le modèle du parent), et une consigne autonome qui donne les chemins, les formats de sortie et les contrôles à passer.
+- Lancer chaque sous-agent avec `subagent_type: general-purpose`, `model` **et `effort`** du tableau. Ne pas utiliser `fork`, qui impose le modèle et l'effort du parent.
+- Le régler explicitement : Opus 5.5 est par défaut à `medium`.
+- La consigne de chaque sous-agent est autonome : chemins, format de sortie, contrôle à passer.
+- Agent non Claude : voir `AGENTS.md`. Équivalences : Opus ↔ GPT-6.2 Astra ou Gemini 4 Argon, Sonnet ↔ GPT-6.2 Sol ou Gemini 3.8 Flash, Haiku ↔ GPT-6 Luna ou Gemini 3.5 Flash-Lite, au même niveau d'effort.
+- Noter dans le RETEX le modèle **et l'effort** réellement utilisés pour chaque rôle.
 
 ## Orchestration
 
