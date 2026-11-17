@@ -5,39 +5,46 @@ description: Traduire une vidéo de démo Metabase anglaise en français (interf
 
 # /traduire-video
 
-Argument : chemin de la vidéo anglaise (dans `videos_en/`). Tout est automatique : le storyboard vient de la vidéo
-elle-même, aucune étape n'attend de validation humaine. Seuls les blocages externes (crédits ElevenLabs, voix
-indisponible) sont remontés à l'utilisateur.
+Argument : le chemin de la vidéo anglaise (dans `videos_en/`). Tout est automatique : le storyboard vient de la vidéo elle-même et aucune étape n'attend de validation humaine. Seuls les blocages externes (crédits ElevenLabs, voix indisponible) remontent à l'utilisateur.
 
-Lire d'abord `CLAUDE.md`, `docs/PROCEDURE.md`, `docs/PIEGES.md`.
+Lire d'abord `CLAUDE.md`, `docs/PROCEDURE.md` et `docs/PIEGES.md`.
 
-## Orchestration (agent principal = chef d'orchestre, sous-agents = travail parallèle)
+## Principe : la traduction se fait en voyant l'écran
 
-Chronométrer chaque phase (`date +%s`) et noter les temps dans `docs/RETEX.md` à la fin.
+Le texte français s'écrit **après** le test à vide du scénario, avec sous les yeux l'écran français réel de chaque passage. Le traducteur reçoit `contexte_ecran.py` : captures horodatées, libellés exacts des éléments cliqués, termes officiels. Le vérificateur `glossaire.py verifier` ne sert que de filet de sécurité final.
 
-1. **Préparer** (principal) : `slug` = titre en minuscules-tirets ; `mkdir -p projets/<slug> travail/<slug>` ;
-   copier `projets/metabase-en-2-min/{config.json,preparer_donnees.py}` comme base ; `bash outils/installer.sh`.
-2. **En parallèle** — lancer dans le même message :
-   - **Sous-agent ANALYSE** : `planches.sh`, `transcrire.py`, `detecter_zooms.py`, `storyboard.py`, puis lire les planches
-     (vision) et compléter `projets/<slug>/storyboard.json` (actions minutées + cibles) ; lancer
-     `outils/i18n/glossaire.py termes` (glossaire officiel de la version filmée) puis écrire
-     `projets/<slug>/script_fr.json` (répliques FR adaptées, plus courtes que le mot à mot, une par phrase d'origine) et
-     `sous_titres_fr.json`. Rapport : nb d'actions, zooms, répliques.
-   - **Principal** : `demarrer_metabase.sh` → `configurer_metabase.py --langue fr` → `extraire_i18n.sh fr` → écrire/adapter
-     `preparer_donnees.py` (objets déjà présents dans l'original, noms traduits) → `--instantane`.
-3. **Scénario** (principal, ou un sous-agent par scène si la vidéo est longue — chacun avec son compte Metabase neuf) :
-   écrire `projets/<slug>/scenes.js` depuis `storyboard.json`, **adapter à la version actuelle de Metabase**
-   (voir PROCEDURE §3 bis), boucler `moteur.js --debug --explore --dbg travail/<slug>/ecran` jusqu'à `TERMINÉ` deux fois.
-4. **Terminologie** (principal, dès que le scénario passe en `--debug --explore`) :
-   `glossaire.py verifier script_fr.json … --ecran travail/<slug>/ecran` puis sur `sous_titres_fr.json` → corriger
-   jusqu'à **0 bloquant**. Le sous-agent qui écrit le texte n'a pas vu l'écran : c'est ce contrôle qui le garantit.
-5. **Voix** (sous-agent VOIX, lancé seulement quand la terminologie est à 0 bloquant, en parallèle de l'étape 6) : ElevenLabs via MCP — tester la voix sur la
-   réplique 1, puis toutes les répliques (une génération par réplique, sans relancer pour « réessayer »), sonder le
-   statut en ne demandant que la prise A, télécharger immédiatement `travail/<slug>/clips/NN.mp3`, puis
-   `assembler_voix.py`. Rapport : drifts > 0,5 s, crédits consommés. (Le JSON de suivi reste hors du contexte principal.)
+## Modèles (voir docs/AMELIORATIONS.md §1)
+
+| Rôle | Modèle | Pourquoi |
+|---|---|---|
+| Chef d'orchestre (cet agent) | Opus, effort élevé pour une **nouvelle** vidéo ; effort moyen pour refaire un projet existant | écrire et déboguer le scénario, adapter à la version actuelle, arbitrer |
+| ANALYSE | Sonnet | transcription, zooms, storyboard : outils déterministes plus un peu de vision |
+| TRADUCTEUR VOYANT | Opus | qualité d'écriture orale, vision, arbitrage entre écran, glossaire et créneau (voir le comparatif dans RETEX §8) |
+| VOIX | Haiku ou Sonnet | appels MCP, téléchargements, assemblage : purement mécanique |
+| QA | Opus | regard neuf, vision, jugement de gravité |
+| Scénario par scène (nouvelle vidéo longue) | Opus | sélecteurs, animations et diagnostics : la partie la plus difficile |
+
+Utiliser `subagent_type: general-purpose` avec `model` (et non `fork`, qui impose le modèle du parent), et une consigne autonome qui donne les chemins, les formats de sortie et les contrôles à passer.
+
+## Orchestration
+
+Chronométrer chaque phase (`date +%s`) et reporter les temps dans `docs/RETEX.md` à la fin.
+
+1. **Préparer** (principal) : `slug` = titre en minuscules, mots séparés par des tirets ; `mkdir -p projets/<slug> travail/<slug>` ; copier `projets/metabase-en-2-min/{config.json,preparer_donnees.py}` comme base ; lancer `bash outils/installer.sh`.
+2. **En parallèle**, dans le même message :
+   - **Sous-agent ANALYSE** : `planches.sh`, `transcrire.py`, `detecter_zooms.py`, `storyboard.py`, puis lire les planches (vision) et compléter `projets/<slug>/storyboard.json` (actions minutées, cibles, instants relevés à 4 images/s autour des clics). **Il n'écrit pas de texte français.**
+   - **Principal** : `demarrer_metabase.sh`, `configurer_metabase.py --langue fr`, `extraire_i18n.sh fr`, écrire ou adapter `preparer_donnees.py` (objets déjà présents dans l'original, noms traduits), puis `--instantane`.
+3. **Scénario** (principal, ou un sous-agent par scène pour une vidéo longue, chacun avec son compte Metabase neuf) : écrire `projets/<slug>/scenes.js` à partir de `storyboard.json` et **l'adapter à la version actuelle de Metabase** (PROCEDURE §3 bis). Boucler sur `moteur.js projets/<slug> --debug --explore --dbg travail/<slug>/ecran` jusqu'à `TERMINÉ` deux fois de suite.
+4. **Traduction voyante** :
+   - `contexte_ecran.py --captures travail/<slug>/ecran --phrases projets/<slug>/storyboard.json --sortie travail/<slug>/contexte` ;
+   - puis le **sous-agent TRADUCTEUR VOYANT** (Opus) : il lit `contexte.md`, **regarde les planches**, écrit `script_fr.json` et `sous_titres_fr.json`, et passe `glossaire.py verifier … --ecran` à **0 bloquant** sur les deux fichiers.
+   - Le principal relit le résultat : longueurs, cohérence avec l'écran.
+5. **Voix** (sous-agent VOIX, en parallèle de l'étape 6) : ElevenLabs via MCP.
+   - Tester la voix sur la réplique 1, puis générer une réplique par génération, sans jamais relancer pour « réessayer ».
+   - Sonder le statut de la prise A uniquement, télécharger immédiatement dans `travail/<slug>/clips/NN.mp3`.
+   - Lancer `assembler_voix.py`, puis vérifier par transcription. Si une prise A est mal prononcée, prendre la prise B.
+   - Rapport : décalages > 0,5 s, crédits consommés.
 6. **Enregistrer** : `preparer_donnees.py --reset`, `nouvel_utilisateur.py`, `moteur.js --record`.
-7. **Montage** : zooms de `detecter_zooms` avec centre `"auto"` (position du curseur) dans `config.json`, puis
-   `rendu_parallele.py` (voix FR, sans sous-titres ; + une version sous-titrée si demandée).
-8. **QA** (sous-agent QA, regard neuf) : `comparer.py` original | traduit + transcription de la voix FR ; liste d'écarts
-   (tempo > 0,5 s, zoom mal centré, artefacts, texte). Corriger, re-rendre le passage concerné (`--debut/--fin`).
-9. **Livrer** : `videos_fr/`, ligne dans `videos_fr/README.md`, RETEX, commit + push.
+7. **Montage** : mettre les zooms de `detecter_zooms` avec un centre `"auto"` dans `config.json`, puis lancer `rendu_parallele.py` (voix FR, sans sous-titres, plus une version sous-titrée si demandée).
+8. **QA** (sous-agent QA) : `comparer.py` original/traduit et transcription de la voix FR. Liste d'écarts : tempo > 0,5 s, zoom mal centré, artefacts, texte. Corriger, puis re-rendre le passage concerné (`--debut/--fin`).
+9. **Livrer** : `videos_fr/`, une ligne dans `videos_fr/README.md`, le RETEX, puis commit et push.

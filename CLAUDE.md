@@ -30,10 +30,11 @@ Objectif : à partir d'une vidéo anglaise posée dans `videos_en/`, produire da
 
 ## Orchestration conseillée
 Utiliser `/traduire-video` (skill `.claude/skills/traduire-video`) :
-- sous-agent **Analyse** en parallèle de l'installation de Metabase ;
-- sous-agent **Voix** en parallèle de l'enregistrement ;
+- sous-agent **Analyse** (Sonnet) en parallèle de l'installation de Metabase — il n'écrit **pas** le texte français ;
+- sous-agent **Traducteur voyant** (Opus) après le test `--debug --explore` : `contexte_ecran.py` lui donne l'écran FR réel de chaque phrase ;
+- sous-agent **Voix** (Haiku/Sonnet) en parallèle de l'enregistrement ;
 - `rendu_parallele.py` pour le rendu ;
-- sous-agent **QA** à la fin.
+- sous-agent **QA** (Opus) à la fin.
 
 Chaque sous-agent écrit dans son propre dossier, avec un format de sortie précisé dans la consigne.
 Pas de validation humaine : la vidéo d'origine fait foi. On adapte la démo à la version **actuelle** de Metabase (PROCEDURE §3 bis).

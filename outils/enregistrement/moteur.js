@@ -35,6 +35,8 @@ const CHROME_UI = cfg.chrome_ui_px ?? 87; // hauteur (px CSS) de la barre d'ongl
 
 let page, T0, step = 0, cur = { x: VW * 0.56, y: VH * 0.66 };
 const anchors = [];
+const captures = []; // index des captures --debug : {fichier, t (instant vidéo d'origine), scene, nom} -> contexte du traducteur
+let lastT = 0, sceneCourante = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(((Date.now() - (T0 || Date.now())) / 1000).toFixed(2), ...a);
 const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
@@ -46,12 +48,23 @@ async function at(t) {
   if (w > 0) await sleep(w); else if (w < -400) log(`RETARD ${(-w / 1000).toFixed(2)}s pour t=${t}`);
 }
 /** note "l'action prévue à t s'est produite maintenant" (+ position du curseur) -> recalage et zooms auto au montage */
-function anchor(t) { if (t > 0) anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); }
-async function shot(n) {
-  if (!DEBUG) return; await sleep(700);
-  const f = `${DBG}/${String(++step).padStart(2, '0')}_${n}`;
+function anchor(t) { if (t > 0) { lastT = t; anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); } }
+/** capture horodatée (debug) : PNG + arbre d'accessibilité (--explore), indexée par l'instant de la vidéo d'origine */
+async function capture(n, attente = 700, cible = null) {
+  if (!DEBUG) return; await sleep(attente);
+  const base = `${String(++step).padStart(3, '0')}_t${lastT.toFixed(1)}_${n}`, f = `${DBG}/${base}`;
   await page.screenshot({ path: f + '.png' });
-  if (EXPLORE) fs.writeFileSync(f + '.aria.yml', await page.locator('body').ariaSnapshot().catch(e => String(e)));
+  let aria = null;
+  if (EXPLORE) { aria = base + '.aria.yml'; fs.writeFileSync(f + '.aria.yml', await page.locator('body').ariaSnapshot().catch(e => String(e))); }
+  captures.push({ fichier: base + '.png', aria, t: +lastT.toFixed(2), scene: sceneCourante, nom: n, cible });
+}
+async function shot(n) { return capture(n, 700); }
+/** libellé lisible d'un élément ciblé (texte visible, sinon aria-label / title / placeholder) */
+async function libelle(loc) {
+  if (!loc) return null;
+  try {
+    return await loc.evaluate(e => ((e.innerText || '').trim() || e.getAttribute('aria-label') || e.getAttribute('title') || e.getAttribute('placeholder') || e.closest('[aria-label]')?.getAttribute('aria-label') || '').replace(/\s+/g, ' ').slice(0, 70), null, { timeout: 1500 });
+  } catch (e) { return null; }
 }
 
 /** déplacement de souris en arc avec easing (ce que "voit" le curseur factice) */
@@ -79,6 +92,7 @@ async function box(loc, ox = 0.5, oy = 0.5) {
  */
 async function clickAt(t, loc, o = {}) {
   const dur = o.dur ?? 0.8;
+  let cible = null;
   await at(t - dur);
   const p = o.xy || await box(loc, o.ox, o.oy);
   anchor(t - dur); // début du déplacement : le montage ne compresse que les attentes, pas le mouvement du curseur
@@ -89,10 +103,12 @@ async function clickAt(t, loc, o = {}) {
     const b = await loc.boundingBox();
     const pos = { x: b.width * (o.ox ?? 0.5) + (o.dx || 0), y: b.height * (o.oy ?? 0.5) + (o.dy || 0) };
     cur = { x: b.x + pos.x, y: b.y + pos.y };
+    if (EXPLORE) cible = await libelle(loc);
     await loc.click({ position: pos, delay: 70, timeout: 15000, force: !!(o.dx || o.dy) });
   } else {
     await page.mouse.down(); await sleep(70); await page.mouse.up();
   }
+  if (EXPLORE) await capture('clic', 350, cible); // ce que l'écran affiche juste après chaque clic (menus, fenêtres…)
 }
 async function hoverAt(t, loc, o = {}) {
   const dur = o.dur ?? 0.8; await at(t - dur);
@@ -100,6 +116,7 @@ async function hoverAt(t, loc, o = {}) {
   anchor(t - dur);
   await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
   anchor(t);
+  if (EXPLORE && loc) await capture('survol', 450, await libelle(loc)); // infobulles
 }
 /** glisser-déposer (redimensionnement, sélection/zoom sur un graphique...) */
 async function dragAt(t, from, to, dur = 1.0) {
@@ -169,7 +186,7 @@ async function main() {
   try {
     for (const [name, fn] of Object.entries(SCENES)) {
       if (ONLY && !String(ONLY).split(',').includes(name)) continue;
-      log('scène', name); await fn();
+      sceneCourante = name; log('scène', name); await fn();
     }
     ok = true; log('TERMINÉ');
   } catch (e) {
@@ -178,6 +195,7 @@ async function main() {
     fs.writeFileSync(`${DBG}/ECHEC.aria.yml`, await page.locator('body').ariaSnapshot().catch(e => String(e)));
   }
   fs.writeFileSync(path.join(projet, DEBUG ? 'anchors.debug.json' : 'anchors.json'), JSON.stringify(anchors));
+  if (DEBUG) fs.writeFileSync(path.join(DBG, 'captures.json'), JSON.stringify(captures, null, 1));
   await sleep(DEBUG ? 0 : 2500);
   if (ff) { ff.stdin.write('q'); await new Promise(r => ff.on('close', r)); }
   await browser.close();

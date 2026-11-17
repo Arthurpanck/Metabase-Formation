@@ -108,9 +108,26 @@ Contrôle : `TERMINÉ`, puis quelques images extraites de `raw.mkv` sans barre d
 
 ---
 
-## 4 bis. Terminologie : glossaire officiel et écran réel (obligatoire avant la voix)
+## 4 bis. Traduction en voyant l'écran, puis contrôle terminologique (obligatoire avant la voix)
 
-Le texte français ne s'écrit **pas à l'aveugle**. Deux sources font foi :
+Le texte français s'écrit **après** le test à vide, **en voyant l'écran français réel** de chaque passage :
+
+```bash
+node outils/enregistrement/moteur.js projets/<slug> --debug --explore --dbg travail/<slug>/ecran   # capture après chaque clic et survol, horodatée
+python3 outils/i18n/contexte_ecran.py --captures travail/<slug>/ecran --phrases projets/<slug>/storyboard.json --sortie travail/<slug>/contexte
+```
+
+Pour chaque phrase, `contexte.md` donne :
+- le créneau et la longueur maximale ;
+- le texte anglais ;
+- les termes officiels ;
+- les **libellés exacts des éléments cliqués ou survolés** (par exemple « Nouveau » → « Requête SQL ») ;
+- les nouveaux libellés apparus à l'écran ;
+- une **planche d'images** (`planche_NN.png`) à regarder.
+
+Le traducteur, de préférence un sous-agent Opus, écrit `script_fr.json` et `sous_titres_fr.json` à partir de ce dossier.
+
+Ensuite, le contrôle automatique sert de filet de sécurité. Deux sources font foi :
 1. **le glossaire officiel** de la version filmée, extrait de l'image Docker : `bash outils/i18n/extraire_i18n.sh fr` (une fois par version) ;
 2. **l'écran réel** : les libellés capturés pendant le test à vide (`moteur.js --debug --explore --dbg travail/<slug>/ecran`).
 
