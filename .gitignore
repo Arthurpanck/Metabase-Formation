@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+travail/
+debug/
+*.mkv
+*.mkv.t0
+outils/metabase/session.txt
+projets/*/fresh_user.txt
+projets/*/ids.json
+projets/*/anchors.debug.json
+projets/*/debug/
+projets/*/anchors.json

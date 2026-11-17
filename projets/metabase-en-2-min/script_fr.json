@@ -1,0 +1,28 @@
+{
+  "_doc": "t = début de la phrase anglaise d'origine (Whisper). texte = réplique française envoyée au TTS. fichier = clip téléchargé.",
+  "repliques": [
+    {"t": 0.00,   "texte": "Envie de voir ce que Metabase sait faire ?"},
+    {"t": 2.26,   "texte": "Ouvrez l'une de nos tables d'exemple, dans « Bases de données »."},
+    {"t": 5.54,   "texte": "C'est aussi là que vous trouverez vos propres données, une fois vos bases connectées."},
+    {"t": 9.60,   "texte": "Vous pouvez commencer à explorer directement ici : par exemple, voir la distribution des valeurs d'une colonne,"},
+    {"t": 14.90,  "texte": "ou cliquer sur un en-tête de colonne pour filtrer toute la table."},
+    {"t": 18.78,  "texte": "Et si vous avez des questions plus complexes, ouvrez notre éditeur de requêtes graphique,"},
+    {"t": 23.20,  "texte": "où vous pouvez aussi joindre des données de plusieurs tables, et créer des métriques et des résumés par colonne, comme des dates ou des catégories."},
+    {"t": 32.74,  "texte": "Cliquez simplement sur Visualiser, et Metabase crée un superbe graphique pour vous !"},
+    {"t": 37.04,  "texte": "Metabase propose aussi une foule de visualisations !"},
+    {"t": 40.10,  "texte": "Pas fan des courbes ? Passez en barres !"},
+    {"t": 43.22,  "texte": "Envie d'empiler les barres ? C'est possible aussi !"},
+    {"t": 46.72,  "texte": "Et une fois votre graphique terminé, enregistrez-le et ajoutez-le à un tableau de bord."},
+    {"t": 52.06,  "texte": "Si vous avez créé d'autres graphiques, ajoutez-les aussi, puis réorganisez-les ou redimensionnez-les à votre guise."},
+    {"t": 60.14,  "texte": "Vous pouvez aussi ajouter des filtres à votre tableau de bord."},
+    {"t": 63.12,  "texte": "Il suffit de relier le filtre aux cartes du tableau de bord, et les graphiques se mettent à jour automatiquement, selon les valeurs choisies."},
+    {"t": 73.22,  "texte": "Et les graphiques Metabase sont eux-mêmes interactifs : vous pouvez zoomer sur une période, ou cliquer sur une barre pour voir le détail des enregistrements."},
+    {"t": 82.74,  "texte": "Une fois satisfait de votre tableau de bord, partagez-le !"},
+    {"t": 85.90,  "texte": "Créez un lien public, ou un abonnement par e-mail pour envoyer le tableau de bord à intervalles réguliers."},
+    {"t": 92.18,  "texte": "Grâce à notre puissant éditeur de requêtes, pas besoin d'écrire du SQL pour créer de superbes graphiques interactifs. Mais Metabase a aussi un éditeur SQL."},
+    {"t": 99.92,  "texte": "Sélectionnez simplement Nouveau, Requête SQL, et commencez à coder."},
+    {"t": 104.92, "texte": "Vous retrouvez les mêmes options de visualisation."},
+    {"t": 109.78, "texte": "Ce n'est qu'un début. Metabase a bien plus à offrir : amusez-vous avec nos données d'exemple, et explorez."},
+    {"t": 116.00, "texte": "Bons tableaux de bord !"}
+  ]
+}

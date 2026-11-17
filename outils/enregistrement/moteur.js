@@ -1,0 +1,176 @@
+#!/usr/bin/env node
+/**
+ * Moteur d'enregistrement : rejoue un scénario Playwright minuté, avec curseur visible,
+ * et (optionnellement) capture l'écran virtuel en haute résolution avec ffmpeg.
+ *
+ * Usage :
+ *   node moteur.js <dossier_projet> --debug                  # test rapide headless, captures d'écran par étape
+ *   node moteur.js <dossier_projet> --record raw.mkv         # vrai enregistrement (DISPLAY obligatoire, Xvfb)
+ *   options : --scene a,b   (ne jouer que certaines scènes, debug)   --dbg dossier   --start /url
+ *
+ * Le dossier projet contient :
+ *   config.json  : { base, user, password, viewport:{w,h}, dpr, chrome_ui_px, locale }
+ *   scenes.js    : module.exports = (M) => ({ nomScene: async () => {...}, ... })   (M = boîte à outils ci-dessous)
+ *
+ * Sorties : anchors.json (temps cible -> temps réel de chaque action, sert au recalage au montage),
+ *           <raw>.t0 (décalage entre le début de la capture et T0 du scénario).
+ */
+const { chromium } = require('playwright');
+const { spawn } = require('child_process');
+const fs = require('fs');
+const path = require('path');
+
+const args = process.argv.slice(2);
+const projet = path.resolve(args[0] || '.');
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true) : d; };
+const DEBUG = !!opt('--debug', false);
+const RECORD = opt('--record', null);
+const DBG = opt('--dbg', path.join(projet, 'debug'));
+const ONLY = opt('--scene', null);
+const cfg = JSON.parse(fs.readFileSync(path.join(projet, 'config.json')));
+const BASE = cfg.base || 'http://localhost:3000';
+const VW = cfg.viewport?.w || 1600, VH = cfg.viewport?.h || 900, DPR = cfg.dpr || 1.5;
+const CHROME_UI = cfg.chrome_ui_px ?? 87; // hauteur (px CSS) de la barre d'onglets/adresse de Chromium en mode fenêtré
+
+let page, T0, step = 0, cur = { x: VW * 0.56, y: VH * 0.66 };
+const anchors = [];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const log = (...a) => console.log(((Date.now() - (T0 || Date.now())) / 1000).toFixed(2), ...a);
+const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+/** attend l'instant t (secondes depuis T0). En debug : immédiat. */
+async function at(t) {
+  if (DEBUG) return;
+  const w = T0 + t * 1000 - Date.now();
+  if (w > 0) await sleep(w); else if (w < -400) log(`RETARD ${(-w / 1000).toFixed(2)}s pour t=${t}`);
+}
+/** note "l'action prévue à t s'est produite maintenant" -> recalage au montage */
+function anchor(t) { if (t > 0) anchors.push([t, (Date.now() - T0) / 1000]); }
+async function shot(n) { if (!DEBUG) return; await sleep(700); await page.screenshot({ path: `${DBG}/${String(++step).padStart(2, '0')}_${n}.png` }); }
+
+/** déplacement de souris en arc avec easing (ce que "voit" le curseur factice) */
+async function moveTo(x, y, dur = 0.7) {
+  const sx = cur.x, sy = cur.y, n = Math.max(2, Math.round(dur * 60)), st = Date.now();
+  const mx = (sx + x) / 2 + (y - sy) * 0.08, my = (sy + y) / 2 - (x - sx) * 0.08;
+  for (let i = 1; i <= n; i++) {
+    const p = ease(i / n), q = 1 - p;
+    await page.mouse.move(q * q * sx + 2 * q * p * mx + p * p * x, q * q * sy + 2 * q * p * my + p * p * y);
+    const w = st + (i / n) * dur * 1000 - Date.now(); if (w > 0) await sleep(w);
+  }
+  cur = { x, y };
+}
+/** centre (ou point ox/oy) d'un locator, après attente de visibilité ET de stabilité (animations) */
+async function box(loc, ox = 0.5, oy = 0.5) {
+  await loc.waitFor({ state: 'visible', timeout: 15000 });
+  let b = await loc.boundingBox();
+  for (let i = 0; i < 10; i++) { await sleep(60); const c = await loc.boundingBox(); if (c && b && Math.abs(c.x - b.x) < 1 && Math.abs(c.y - b.y) < 1) break; b = c; }
+  return { x: b.x + b.width * ox, y: b.y + b.height * oy };
+}
+/**
+ * Arriver sur l'élément à l'instant t (le mouvement commence à t-dur) puis cliquer.
+ * loc = locator Playwright (clic natif = robuste) ; ou o.xy = {x,y} pour un clic par coordonnées.
+ * o : { dur, dx, dy, ox, oy, pause, xy }
+ */
+async function clickAt(t, loc, o = {}) {
+  const dur = o.dur ?? 0.8;
+  await at(t - dur);
+  const p = o.xy || await box(loc, o.ox, o.oy);
+  await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
+  anchor(t);
+  await sleep(o.pause ?? 100);
+  if (loc && !o.xy) {
+    const b = await loc.boundingBox();
+    const pos = { x: b.width * (o.ox ?? 0.5) + (o.dx || 0), y: b.height * (o.oy ?? 0.5) + (o.dy || 0) };
+    cur = { x: b.x + pos.x, y: b.y + pos.y };
+    await loc.click({ position: pos, delay: 70, timeout: 15000, force: !!(o.dx || o.dy) });
+  } else {
+    await page.mouse.down(); await sleep(70); await page.mouse.up();
+  }
+}
+async function hoverAt(t, loc, o = {}) {
+  const dur = o.dur ?? 0.8; await at(t - dur);
+  const p = o.xy || await box(loc, o.ox, o.oy);
+  await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
+  anchor(t);
+}
+/** glisser-déposer (redimensionnement, sélection/zoom sur un graphique...) */
+async function dragAt(t, from, to, dur = 1.0) {
+  await at(t); anchor(t);
+  await moveTo(from.x, from.y, DEBUG ? 0.3 : 0.5);
+  await sleep(250);
+  await page.mouse.down(); await sleep(150);
+  await moveTo(to.x, to.y, DEBUG ? 0.8 : dur);
+  await sleep(150); await page.mouse.up();
+}
+/** frappe lettre par lettre ; Escape avant chaque Entrée pour fermer l'autocomplétion des éditeurs de code */
+async function typeLines(t, lines, msPerChar = 26) {
+  await at(t); anchor(t);
+  for (let i = 0; i < lines.length; i++) {
+    for (const ch of lines[i]) { await page.keyboard.insertText(ch); if (!DEBUG) await sleep(msPerChar); }
+    await page.keyboard.press('Escape');
+    if (i < lines.length - 1) await page.keyboard.press('Enter');
+  }
+}
+const vis = async (loc) => loc.isVisible().catch(() => false);
+/** debug : liste les boutons / aria-labels visibles (pour trouver les bons sélecteurs) */
+async function dump() {
+  await sleep(800);
+  const names = await page.evaluate(() => [...document.querySelectorAll('button,[role=button],[role=option],[role=menuitem],[role=checkbox],a,[aria-label]')]
+    .filter(e => e.offsetParent).map(e => (e.getAttribute('aria-label') || '') + ' | ' + (e.innerText || '').slice(0, 60).replace(/\n/g, ' ')).filter(x => x.trim() !== '|'));
+  console.log([...new Set(names)].join('\n'));
+}
+
+async function main() {
+  const headed = !!RECORD;
+  if (headed && !process.env.DISPLAY) throw new Error('--record exige un DISPLAY (lancer Xvfb, voir docs/PROCEDURE.md)');
+  const browser = await chromium.launch({
+    headless: !headed,
+    args: headed ? [
+      '--window-position=0,0', `--window-size=${VW},${VH + CHROME_UI}`, `--force-device-scale-factor=${DPR}`,
+      '--hide-scrollbars', '--disable-infobars', '--disable-gpu', `--lang=${cfg.locale || 'fr-FR'}`,
+      '--disable-features=Translate,TranslateUI', '--no-first-run'] : [],
+  });
+  const ctx = await browser.newContext(headed ? { viewport: null, locale: cfg.locale || 'fr-FR' } : { viewport: { width: VW, height: VH }, locale: cfg.locale || 'fr-FR' });
+  await ctx.addInitScript({ path: path.join(__dirname, 'notranslate.js') });
+  await ctx.addInitScript({ path: path.join(__dirname, 'cursor.js') });
+  const fresh = path.join(projet, 'fresh_user.txt');
+  const user = process.env.MB_USER || (fs.existsSync(fresh) ? fs.readFileSync(fresh, 'utf8').trim() : cfg.user);
+  const r = await ctx.request.post(BASE + '/api/session', { data: { username: user, password: process.env.MB_PASSWORD || cfg.password } });
+  if (!r.ok()) throw new Error('connexion Metabase impossible: ' + r.status());
+  page = await ctx.newPage();
+  fs.mkdirSync(DBG, { recursive: true });
+  await page.goto(BASE + (opt('--start', null) || cfg.start || '/'));
+  await sleep(3000);
+  await page.mouse.move(cur.x, cur.y);
+
+  let ff = null;
+  if (RECORD) {
+    const W = Math.round(VW * DPR), H = Math.round(VH * DPR), yoff = Math.round(CHROME_UI * DPR) + (cfg.capture_yoff_extra || 0);
+    ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-video_size', `${W}x${H}`,
+      '-i', `${process.env.DISPLAY}.0+0,${yoff}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p', RECORD], { stdio: ['pipe', 'inherit', 'inherit'] });
+    const tff = Date.now();
+    await sleep(2000);
+    fs.writeFileSync(RECORD + '.t0', String((Date.now() - tff) / 1000));
+  }
+
+  const M = { get page() { return page; }, at, anchor, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
+  const SCENES = require(path.join(projet, 'scenes.js'))(M);
+  T0 = Date.now();
+  let ok = false;
+  try {
+    for (const [name, fn] of Object.entries(SCENES)) {
+      if (ONLY && !String(ONLY).split(',').includes(name)) continue;
+      log('scène', name); await fn();
+    }
+    ok = true; log('TERMINÉ');
+  } catch (e) {
+    log('ÉCHEC', e.message.split('\n')[0]);
+    await page.screenshot({ path: `${DBG}/ECHEC.png` });
+  }
+  fs.writeFileSync(path.join(projet, DEBUG ? 'anchors.debug.json' : 'anchors.json'), JSON.stringify(anchors));
+  await sleep(DEBUG ? 0 : 2500);
+  if (ff) { ff.stdin.write('q'); await new Promise(r => ff.on('close', r)); }
+  await browser.close();
+  process.exit(ok ? 0 : 1);
+}
+main().catch(e => { console.error(e); process.exit(1); });

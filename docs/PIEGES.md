@@ -1,0 +1,68 @@
+# Pièges rencontrés et solutions
+
+Rangés par étape. Chacun a coûté au moins un essai raté lors du premier projet.
+
+## Environnement
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `docker pull` → **429 Too Many Requests** | limite de téléchargement anonyme de Docker Hub | utiliser `mirror.gcr.io/metabase/metabase:latest` (déjà fait dans `demarrer_metabase.sh`) |
+| `Cannot connect to the Docker daemon` | pas de systemd dans le conteneur | `nohup dockerd &` (fait par le script) |
+| Metabase / dockerd **arrêtés** après une pause de la session | le conteneur cloud tue les processus d'arrière-plan | relancer `demarrer_metabase.sh` + `configurer_metabase.py` + `preparer_donnees.py` (≈ 3 min) |
+| Un rendu lancé en arrière-plan **s'arrête au milieu** (fichier mp4 illisible, « moov atom not found ») | même cause | relancer le rendu au premier plan ou via une tâche suivie ; vérifier la ligne `terminé` du journal |
+| `faster-whisper` : `open() got an unexpected keyword argument 'metadata_errors'` | incompatibilité PyAV | passer un tableau numpy au lieu du chemin (fait dans `transcrire.py`) |
+| OpenCV ne lit pas la vidéo d'origine | codec **AV1** | extraire les images avec ffmpeg (fait dans `comparer.py`) |
+| `rm -rf dossier/*` refusé par le garde-fou de l'agent | glob après un `cd` | écrire dans un **nouveau** dossier par essai (`--dbg d12`…) au lieu de vider l'ancien |
+| Un serveur d'évaluation JS via HTTP refusé (« undermining oversight ») | outil jugé trop opaque | utiliser des scripts autonomes, lisibles, lancés un par un |
+
+## Metabase
+| Symptôme | Cause | Solution |
+|---|---|---|
+| « Distribution » → *Impossible de regrouper… sans valeur min/max* | analyse (empreintes) non terminée sur une instance neuve | `sync_schema` puis attendre (fait par `configurer_metabase.py`) |
+| L'accueil affiche « éléments populaires / récents » au lieu des suggestions d'exploration | Metabase 0.65 adapte l'accueil à l'activité | compte **neuf** à chaque prise (`nouvel_utilisateur.py`). Les « éléments populaires » restent, car ils viennent des autres comptes ; pour un accueil identique à l'original, utiliser une image Docker à la **même version** que la vidéo |
+| L'enregistrement d'une question part directement dans le tableau de bord, ou non, selon les essais | emplacement par défaut = dernier élément consulté | **choisir explicitement** l'emplacement dans la fenêtre d'enregistrement |
+| Le filtre ne se relie pas automatiquement à toutes les cartes | jointure explicite (`Products.Category`) ≠ clé étrangère implicite (`Product.Category`) | relier d'abord une carte en clé étrangère, cliquer **« Connexion automatique »** dans la notification, puis relier la carte à jointure à la main |
+| Le chiffre clé affiche une baisse rouge bizarre (mois partiel futur) | les données d'exemple s'étendent jusqu'en 2029 | filtrer la question sur les « 12 mois précédents » |
+| Des données sont visibles en 2026–2029 | Metabase décale la base d'exemple par rapport à la date du jour | normal ; à signaler dans la livraison |
+
+## Sélecteurs Playwright (Metabase 0.65 en français)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Clic sur le mauvais élément de la liste latérale | une **infobulle** reprend le texte complet → `getByText(...).last()` vise l'infobulle | limiter la recherche au conteneur de la liste (`div` qui contient « Nouvelle Question ») puis `.first()` |
+| Le « + » du regroupement clique sur la jointure | le « + » n'est pas un `button` ; la recherche par position trouvait le mauvais | `getByTestId('breakout-step').getByLabel('add icon')` |
+| L'en-tête de colonne n'ouvre pas le menu | la boîte `role=button` couvre toute la cellule | cliquer sur le **texte** : `getByTestId('header-cell').getByText('Total')` |
+| Clic sur « Visualisation » qui ouvre « Éditeur » | `getByRole('button',{name:'Visualisation'})` est ambigu | `getByText('Visualisation',{exact:true}).last()` (le bouton en bas à gauche) |
+| Cases à cocher du filtre non cochées | `getByText('Doohickey')` vise la légende du graphique | `getByRole('checkbox',{name:'Doohickey'})` |
+| Les icônes de type de graphique ne réagissent pas au clic | le libellé est sous l'icône | `{ dy: -36 }` (cliquer au-dessus du libellé, avec force) |
+| `Sélectionner…` introuvable | points de suspension en `...` ou en `…` selon l'endroit | expression régulière `/^Sélectionner(…|\.\.\.)$/` |
+| La fréquence de l'abonnement est introuvable par son texte | c'est la **valeur** d'un champ, pas du texte | `getByText('Envoyé').locator('xpath=following::input[1]')` |
+| Clic à côté de la cible pendant une animation (fenêtre qui s'ouvre) | position mesurée pendant l'animation | `box()` attend que la position soit stable, et le **clic final est natif** (`locator.click`) |
+| Le zoom par glisser sur un graphique ne se déclenche pas toujours | ECharts a besoin d'un survol avant d'appuyer et d'un mouvement en plusieurs étapes | pause de 250 ms avant `mouse.down`, environ 50 étapes, et un **nouvel essai automatique** si l'URL n'a pas changé |
+| L'autocomplétion SQL mange la touche Entrée | CodeMirror valide la suggestion | `Escape` avant chaque `Enter` (`typeLines`) |
+| Le panneau « référence des données » s'ouvre avec l'éditeur SQL | comportement de la 0.65 | le fermer (`aria-label="Fermer"`) |
+| Le graphique « attendu » valide avant d'être affiché | `locator('svg').first()` trouve une icône | attendre un texte du rendu (`getByText('Doohickey')`) |
+
+## Enregistrement
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Pas de curseur dans la vidéo | les événements souris de Playwright sont synthétiques | `cursor.js` dessine un curseur DOM (flèche ou main selon le `cursor:pointer` du CSS) |
+| `--kiosk` ignoré : barres d'onglets et d'adresse visibles | Playwright et le mode kiosque ne s'entendent pas | fenêtre plus haute (900 + 87 px CSS) et **capture décalée** de 130 px |
+| Fenêtre « Traduire cette page ? » de Chrome | la page déclare `lang="en"` alors que le contenu est en français | `notranslate.js` (`lang=fr`, `translate="no"`, meta `notranslate`) + `--lang=fr-FR` |
+| Retards de 2 à 10 s par rapport au tempo pendant la prise | CPU saturé (Chromium en rendu logiciel à ×1,5, Metabase, ffmpeg) | ne pas chercher à les éviter : **anchors + recalage au montage** |
+| Les clics ratés en mode headed alors qu'ils passent en `--debug` | chargements plus lents → mesure faite avant la fin du rendu | attendre l'état final (`waitForFunction` sur le nombre de cartes, etc.) avant de mesurer |
+
+## Montage
+| Symptôme | Solution |
+|---|---|
+| La page suivante charge déjà pendant un zoom | ajouter un anchor à la **fin** du geste (`anchor(76.6)`) et pas seulement au début |
+| Sous-titres et audio décalés en rendu partiel | corrigé dans `composer.py` (`setpts` + `-ss`) |
+| Sous-titres trop petits par rapport à l'original | taille 56 avec contour 11 (boîte noire) en 1080p |
+
+## Doublage ElevenLabs
+| Symptôme | Cause | Solution |
+|---|---|---|
+| « Voice … has been disabled by the owner » | voix communautaire retirée | prendre une autre voix ; tester une réplique avant de tout lancer |
+| « This voice is not available for free users » | les voix *professionnelles* sont payantes | offre payante, ou voix *premade* (Sarah, Matilda…) en v4 multilingue |
+| « Free generations are busy » | concurrence limitée en gratuit | une génération à la fois (ou offre payante) |
+| « Unusual activity… Free Tier access has been disabled » | le trafic du conteneur cloud ressemble à un VPN | **offre payante** (Starter ou Creator). Ne jamais chercher à contourner |
+| Réponses JSON énormes du suivi des générations (≈ 25 000 tokens) | chaque génération renvoie toutes ses URL | interroger seulement la prise A de chaque réplique, ou **déléguer à un sous-agent** |
+| URL de téléchargement qui expirent | URL signées valables quelques heures | télécharger tout de suite après génération |

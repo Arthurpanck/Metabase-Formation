@@ -1,0 +1,12 @@
+{
+  "name": "metabase-formation",
+  "private": true,
+  "description": "Rejouer et traduire des vidéos de démonstration Metabase",
+  "scripts": {
+    "debug": "node outils/enregistrement/moteur.js",
+    "record": "node outils/enregistrement/moteur.js"
+  },
+  "dependencies": {
+    "playwright": "^1.55.0"
+  }
+}

@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Crée un utilisateur admin NEUF pour chaque prise d'enregistrement.
+Pourquoi : Metabase adapte l'interface à l'historique (page d'accueil, « éléments récents »,
+emplacement proposé à l'enregistrement…). Un compte neuf = une interface identique à chaque prise.
+Usage : python3 nouvel_utilisateur.py <dossier_projet>   (écrit <projet>/fresh_user.txt)
+"""
+import json, sys, time, urllib.request, os
+base = os.environ.get('MB_BASE', 'http://localhost:3000')
+sid = open(os.environ.get('MB_SESSION_FILE', 'session.txt')).read().strip()
+projet = sys.argv[1]
+cfg = json.load(open(os.path.join(projet, 'config.json')))
+def req(m, p, b=None):
+    r = urllib.request.Request(base + '/api' + p, method=m, data=json.dumps(b).encode() if b is not None else None,
+                               headers={'X-Metabase-Session': sid, 'Content-Type': 'application/json'})
+    with urllib.request.urlopen(r) as x:
+        t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
+email = f"metabot{int(time.time())}@example.com"
+u = req('POST', '/user', {"first_name": "Metabot", "last_name": "Demo", "email": email, "password": cfg['password']})
+req('PUT', f"/user/{u['id']}", {"is_superuser": True})
+req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})
+open(os.path.join(projet, 'fresh_user.txt'), 'w').write(email)
+print(email)

@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Pose chaque réplique française à l'instant de la phrase d'origine et mixe la piste voix.
+- coupe les silences de début/fin de chaque clip
+- si une réplique déborde sur la suivante : accélération (atempo) plafonnée (défaut 1.12, inaudible),
+  puis décalage minimal de la suivante (affiché comme « drift »)
+- normalisation -16 LUFS (standard web)
+Usage : python3 assembler_voix.py projets/X/script_fr.json dossier_clips/ voix_fr.wav [--duree 119.9] [--tempo-max 1.12]
+Les clips doivent s'appeler 01.mp3, 02.mp3… dans l'ordre des répliques.
+"""
+import json, subprocess, sys, os
+script, clips_dir, out = sys.argv[1:4]
+arg = lambda k, d: float(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
+END, TMAX = arg('--duree', 119.9), arg('--tempo-max', 1.12)
+T = [r['t'] for r in json.load(open(script))['repliques']]
+def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
+tmp = os.path.join(clips_dir, '_trim'); os.makedirs(tmp, exist_ok=True)
+clips = []
+for i in range(len(T)):
+    src = os.path.join(clips_dir, f'{i + 1:02d}.mp3'); dst = os.path.join(tmp, f'{i + 1:02d}.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af',
+        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse',
+        '-ar', '44100', '-ac', '1', dst], check=True)
+    clips.append(dst)
+sched, prev_end = [], -1
+for i, f in enumerate(clips):
+    d = dur(f)
+    start = max(T[i], prev_end + 0.15) if i else max(T[0], 0.15)
+    nxt = T[i + 1] if i + 1 < len(T) else END - 1.5
+    avail = nxt - start - 0.12
+    tempo = min(TMAX, d / max(avail, 0.1)) if d > avail else 1.0
+    sched.append((f, start, tempo)); prev_end = start + d / tempo
+    print(f'{i + 1:2d} cible {T[i]:6.2f} début {start:6.2f} durée {d:5.2f} tempo {tempo:4.2f} fin {prev_end:6.2f} (suivante {nxt:6.2f}) drift {start - T[i]:+.2f}')
+inputs, filt = [], []
+for k, (f, start, tempo) in enumerate(sched):
+    inputs += ['-i', f]
+    filt.append(f'[{k}:a]' + (f'atempo={tempo:.4f},' if tempo > 1.001 else '') + f'adelay={int(start * 1000)}|{int(start * 1000)}[a{k}]')
+filt.append(''.join(f'[a{k}]' for k in range(len(sched))) + f'amix=inputs={len(sched)}:normalize=0,apad=whole_dur={END},atrim=0:{END},loudnorm=I=-16:TP=-1.5:LRA=11[out]')
+subprocess.run(['ffmpeg', '-v', 'error', '-y'] + inputs + ['-filter_complex', ';'.join(filt), '-map', '[out]', '-ar', '48000', '-c:a', 'pcm_s16le', out], check=True)
+print('ok ->', out)
