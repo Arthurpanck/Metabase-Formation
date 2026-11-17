@@ -2,15 +2,19 @@
 
 > Mise à jour après la v2 : la plupart des pistes ci-dessous sont **faites** et ont été mesurées par un chronométrage complet (voir [RETEX.md §6](RETEX.md#6-v2--chronométrage-avec-les-outils-améliorés-et-des-sous-agents)).
 
-## 1. Le modèle était-il assez puissant ?
+## 1. Quel modèle pour quel rôle ?
 
-**Oui.** Les difficultés venaient de l'environnement, pas du raisonnement. Le modèle de haut niveau reste indispensable pour :
-- lire la vidéo d'origine image par image, en vision ;
-- diagnostiquer les échecs subtils ;
-- concevoir des mécanismes comme le recalage par anchors ;
-- adapter le texte français au minutage.
+| Rôle | Modèle conseillé | Base de la recommandation |
+|---|---|---|
+| Chef d'orchestre, **nouvelle** vidéo | Opus, effort élevé | écrire et déboguer le scénario (sélecteurs, animations), adapter à la version actuelle, arbitrer les écarts : c'est là que v1 a perdu le plus de temps |
+| Chef d'orchestre, refaire un projet existant | Opus, effort moyen | surtout lancer des outils et lire des rapports (non mesuré à effort moyen) |
+| Analyse (transcription, zooms, storyboard) | Sonnet | outils déterministes et vision simple (non mesuré sur Sonnet) |
+| **Traducteur voyant** | **Opus** | **mesuré** : Sonnet passe le vérificateur mais écrit trop littéralement (RETEX §8) |
+| Voix (MCP ElevenLabs, téléchargements, assemblage) | Haiku ou Sonnet | purement mécanique ; JSON volumineux gardé hors du contexte principal |
+| QA | Opus | regard neuf, vision, jugement de gravité ; a trouvé 4 écarts réels en v2 |
+| Scénario par scène (nouvelle vidéo longue) | Opus | la partie la plus difficile |
 
-Pour tout ce qui est mécanique, des sous-agents font le travail : analyse automatique, génération de la voix, rendu, contrôle qualité. En v2, chaque sous-agent a tourné sur le même modèle (« fork »), ce qui lui donne tout le contexte. Un modèle plus léger suffirait pour l'agent Voix et l'agent Rendu.
+Règle générale : **Opus partout où il faut juger** (écrire, arbitrer, contrôler), **un modèle léger partout où il faut exécuter**. La sortie d'un modèle léger doit toujours passer un contrôle automatique (vérificateur, ffprobe, transcription).
 
 ## 2. Sous-agents : ce qui a été fait, et le gain mesuré
 

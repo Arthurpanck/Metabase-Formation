@@ -113,3 +113,33 @@ Départ 17:53:35, fin 18:14:01.
 **Enseignements :**
 - Le glossaire **ne suffit pas**. Il donne « Parcourir les bases de données » alors que le menu affiche « Bases de données », et « Show editor » n'existe plus (le bouton s'appelle « Éditeur »). **L'écran fait foi**, le glossaire sert de garde-fou.
 - Le contrôle est **bloquant avant la génération de la voix**, pour ne jamais payer des crédits ElevenLabs sur un texte faux.
+
+## 8. Traducteur « voyant » et niveau des modèles
+
+**Changement :** le texte français n'est plus écrit par le sous-agent d'analyse, qui n'avait jamais vu l'écran. Il l'est **après** le test à vide, par un traducteur qui reçoit pour chaque phrase l'écran français réel (`contexte_ecran.py`) :
+- 101 captures horodatées, prises après chaque clic et chaque survol ;
+- les libellés exacts des éléments cliqués ;
+- les nouveaux libellés apparus ;
+- une planche d'images ;
+- les termes officiels.
+
+Le test à vide avec `--explore` prend 1 min 40 au lieu de 1 min 14.
+
+**Comparatif sur la même consigne** (22 phrases de cette vidéo) :
+
+| | Opus | Sonnet |
+|---|---|---|
+| Durée | 2 min 29 | 1 min 02 |
+| Tokens | 127 k | 104 k |
+| Planches regardées | 22/22 | 10/22 |
+| Vérificateur (script et sous-titres) | 0 bloquant | 0 bloquant |
+| Libellé maladroit « Part » (bouton de partage) | écarté (« Partagez-le ! ») | cité à l'oral (« via « Part » ») |
+| « Query builder » | « Éditeur », le bouton réel (le glossaire dit « Constructeur de requêtes », absent de l'écran) | « constructeur de requêtes » |
+| Texte d'invite cité comme libellé | non | oui (« via « Sélectionner... » ») |
+| Français oral | naturel | parfois télégraphique, une faute (« « Sauvegarder » le graphique dans… ») |
+
+**Conclusion :** le vérificateur automatique ne suffit pas à juger la qualité. Les deux scripts passent à 0 bloquant, mais seul celui d'Opus est livrable tel quel. **Le traducteur doit être sur Opus**, et le gain de temps de Sonnet (1 min 30) ne vaut pas la reprise.
+
+Le script obtenu est dans `projets/metabase-en-2-min/script_fr_v3_voyant.json` (et `sous_titres_fr_v3_voyant.json`). La vidéo v2 livrée garde son script, pour ne pas repayer la voix.
+
+**Note voix :** les « » servent au contrôle. Il faut les retirer du texte envoyé à la synthèse vocale.

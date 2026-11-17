@@ -40,6 +40,7 @@ Chronométrer chaque phase (`date +%s`) et reporter les temps dans `docs/RETEX.m
    - puis le **sous-agent TRADUCTEUR VOYANT** (Opus) : il lit `contexte.md`, **regarde les planches**, écrit `script_fr.json` et `sous_titres_fr.json`, et passe `glossaire.py verifier … --ecran` à **0 bloquant** sur les deux fichiers.
    - Le principal relit le résultat : longueurs, cohérence avec l'écran.
 5. **Voix** (sous-agent VOIX, en parallèle de l'étape 6) : ElevenLabs via MCP.
+   - Retirer les guillemets « » du texte envoyé à la synthèse vocale : ils servent au contrôle, pas à l'oral.
    - Tester la voix sur la réplique 1, puis générer une réplique par génération, sans jamais relancer pour « réessayer ».
    - Sonder le statut de la prise A uniquement, télécharger immédiatement dans `travail/<slug>/clips/NN.mp3`.
    - Lancer `assembler_voix.py`, puis vérifier par transcription. Si une prise A est mal prononcée, prendre la prise B.
