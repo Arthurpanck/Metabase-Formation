@@ -6,6 +6,8 @@
 - Fenêtre aux coins arrondis + ombre sur fond clair (style vidéo Metabase), zooms « caméra » avec easing
   et flou de mouvement pendant les transitions, fondu de fin, sous-titres .ass incrustés (optionnel), audio (optionnel).
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
+- Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"], ...] dessinés sur le fond, au-dessus de la fenêtre
+  (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
 Usage :
   python3 composer.py --projet projets/X --raw raw.mkv --sortie video.mp4 [--audio voix.wav] [--ass st.ass] [--debut 8 --fin 14]
 Durée du rendu ≈ 4-5x le temps réel sur 1 processus ; utiliser rendu_parallele.py pour un rendu complet.
@@ -111,6 +113,32 @@ BG = (top * (1 - yy[..., None]) + bot * yy[..., None]).repeat(W, 1).astype(np.fl
 BG = np.broadcast_to(BG, (H, W, 3)).copy()
 
 
+# titres de section : rendus une fois (PIL), puis mélangés sur le fond
+TITRES = []
+if mt.get('titres'):
+    from PIL import Image, ImageDraw, ImageFont
+    st = mt.get('titres_style', {})
+    fnt = ImageFont.truetype(st.get('police', '/usr/share/fonts/opentype/inter/Inter-Light.otf'), st.get('taille', 84))
+    coul = st.get('couleur', '#559DE1'); rgb = [int(coul[i:i + 2], 16) for i in (1, 3, 5)]
+    yc, TFADE = st.get('y_centre', 58), st.get('fondu', 0.12)
+    for deb, fin, txt in mt['titres']:
+        x0_, y0_, x1_, y1_ = fnt.getbbox(txt)
+        im = Image.new('L', (x1_ - x0_ + 8, y1_ - y0_ + 8), 0)
+        ImageDraw.Draw(im).text((4 - x0_, 4 - y0_), txt, font=fnt, fill=255)
+        a = np.asarray(im, np.float32) / 255.0
+        th, tw = a.shape
+        TITRES.append((deb, fin, a[..., None], np.array(rgb[::-1], np.float32), (W - tw) // 2, int(yc - th / 2)))
+
+
+def dessiner_titres(out, tau):
+    for deb, fin, a, col, tx, ty in TITRES:
+        if deb <= tau <= fin:
+            k = min(1.0, (tau - deb) / TFADE, (fin - tau) / TFADE) if TFADE > 0 else 1.0
+            th, tw = a.shape[:2]
+            reg = out[ty:ty + th, tx:tx + tw]
+            out[ty:ty + th, tx:tx + tw] = reg * (1 - a * k) + col * (a * k)
+
+
 def compose_f(frame, tau, tcam=None):
     """image float32 ; tcam = temps utilisé pour la caméra (sous-images du flou de mouvement)"""
     s, L, T, e = camera(tau if tcam is None else tcam)
@@ -118,6 +146,7 @@ def compose_f(frame, tau, tcam=None):
     if tau > FADE[0]:
         alpha_win = max(0.0, 1 - (tau - FADE[0]) / (FADE[1] - FADE[0]))
     out = BG.copy()
+    dessiner_titres(out, tau)
     ww, wh = VW * s, VH * s
     # shadow (low-res)
     q = 4

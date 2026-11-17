@@ -1,0 +1,1234 @@
+{
+ "source": "videos_en/001_Debutant_Metabase_concepts_Getting_started_with_Metabase.mp4",
+ "duree": 295.2,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 11.58,
+   "texte_en": "Metabase is a tool for asking questions about your data, like how many customers do we have, or what's our total revenue, and building data visualizations and reports."
+  },
+  {
+   "t": 12.44,
+   "fin": 16.98,
+   "texte_en": "The thing you'll be working with the most in Metabase is probably dashboards."
+  },
+  {
+   "t": 17.62,
+   "fin": 32.46,
+   "texte_en": "They are like reports, they display a collection of charts, and sometimes text and images, and you can build a dashboard for your company metrics, or a dashboard about sales, a dashboard about performance of a marketing campaign, or what have you."
+  },
+  {
+   "t": 32.9,
+   "fin": 37.44,
+   "texte_en": "So you use dashboards to organize related charts into reports."
+  },
+  {
+   "t": 39.5,
+   "fin": 44.82,
+   "texte_en": "Dashboards can also have dashboard filters that control what data is displayed on the chart."
+  },
+  {
+   "t": 45.22,
+   "fin": 54.6,
+   "texte_en": "For example, I can select date in the last 12 months, and product categories of gadgets and gizmos."
+  },
+  {
+   "t": 55.26,
+   "fin": 61.64,
+   "texte_en": "And now every chart in this dashboard only shows the data about gadgets and gizmos for the last 12 months."
+  },
+  {
+   "t": 63.48,
+   "fin": 66.86,
+   "texte_en": "To build a dashboard, you of course start by making a single chart."
+  },
+  {
+   "t": 68.04,
+   "fin": 73.3,
+   "texte_en": "In Metabase, those are called questions, because they are questions about your data."
+  },
+  {
+   "t": 74.6,
+   "fin": 76.02,
+   "texte_en": "Sometimes we also call them queries."
+  },
+  {
+   "t": 76.78,
+   "fin": 80.36,
+   "texte_en": "For example, how many products of each category did we sell throughout the year?"
+  },
+  {
+   "t": 81.04,
+   "fin": 84.86,
+   "texte_en": "There are two ways to ask questions in Metabase."
+  },
+  {
+   "t": 85.98,
+   "fin": 99.02,
+   "texte_en": "You can build a question using the Graphical Query Builder, where you assemble a query from building blocks, pick the data to start with, add filters, summaries, and maybe other things."
+  },
+  {
+   "t": 99.48,
+   "fin": 107.38,
+   "texte_en": "For example, I'm going to look at the data about orders over the last 12 months and compute a count by month and product category."
+  },
+  {
+   "t": 109.16,
+   "fin": 116.88,
+   "texte_en": "Once you build your query, you can visualize the results as a chart, and you can change the chart type and chart settings to customize the look."
+  },
+  {
+   "t": 118.32,
+   "fin": 121.46,
+   "texte_en": "Once you're happy with your chart, you can save it to a dashboard."
+  },
+  {
+   "t": 123.9,
+   "fin": 135.36,
+   "texte_en": "You could also just write queries in SQL, and you'll have the same visualization options, but you don't need to know SQL or even what SQL is to use Metabase."
+  },
+  {
+   "t": 135.36,
+   "fin": 142.66,
+   "texte_en": "In fact, if you use the Query Builder instead of SQL to ask questions, you'll get a lot more functionality out of Metabase, like drill down."
+  },
+  {
+   "t": 143.48,
+   "fin": 145.92,
+   "texte_en": "Let me get back to my Query Builder question."
+  },
+  {
+   "t": 146.76,
+   "fin": 153.22,
+   "texte_en": "I can now click on a chart and drill down to individual records to get more insight into my data."
+  },
+  {
+   "t": 155.18,
+   "fin": 162.14,
+   "texte_en": "So, to make a chart, you build a question, pick visualization, and optionally save it to a dashboard."
+  },
+  {
+   "t": 162.86,
+   "fin": 166.34,
+   "texte_en": "Then you can keep making charts to build up your dashboard."
+  },
+  {
+   "t": 167.78,
+   "fin": 170.4,
+   "texte_en": "Another important concept in Metabase is models."
+  },
+  {
+   "t": 171.22,
+   "fin": 178.02,
+   "texte_en": "These are derived, cleaned-up datasets that you can use as starting points for your charts instead of the raw data in a database."
+  },
+  {
+   "t": 178.74,
+   "fin": 191.56,
+   "texte_en": "For example, I can have a survey response model that incorporates information about a customer, their subscription plan, their transaction history, together with their service responses, all in one package."
+  },
+  {
+   "t": 193.66,
+   "fin": 201.6,
+   "texte_en": "You don't need to build models to get started with Metabase, but once you get a handle on the kinds of reports you want to build, models become very helpful."
+  },
+  {
+   "t": 204.22,
+   "fin": 206.4,
+   "texte_en": "Another helpful concept is metrics."
+  },
+  {
+   "t": 207.14,
+   "fin": 212.48,
+   "texte_en": "These are saved, reusable calculations that go beyond standard stuff like sum or average."
+  },
+  {
+   "t": 213.16,
+   "fin": 226.46,
+   "texte_en": "For example, maybe your company has a concept of customer satisfaction score, and so you could create this metric once, and then people could use it in the Query Builder to build their own charts, like satisfaction score by plan."
+  },
+  {
+   "t": 229.38,
+   "fin": 236.5,
+   "texte_en": "The work you do in Metabase, like dashboards but also questions in models and metrics, is organized in collections."
+  },
+  {
+   "t": 237.34,
+   "fin": 240.82,
+   "texte_en": "Think of collections sort of like folders in your file system."
+  },
+  {
+   "t": 241.86,
+   "fin": 246.2,
+   "texte_en": "Here's a collection that has several dashboards in it and some models and metrics as well."
+  },
+  {
+   "t": 246.78,
+   "fin": 249.44,
+   "texte_en": "And each dashboard has multiple charts."
+  },
+  {
+   "t": 251.34,
+   "fin": 257.34,
+   "texte_en": "You also get your personal collection that no one else besides you, and the instance admin has access to."
+  },
+  {
+   "t": 257.74,
+   "fin": 258.14,
+   "texte_en": "Here's mine."
+  },
+  {
+   "t": 258.98,
+   "fin": 260.68,
+   "texte_en": "And that's where you can mess around."
+  },
+  {
+   "t": 261.48,
+   "fin": 271.08,
+   "texte_en": "For example, you can take a question that someone else made, change some stuff, maybe change the visualization, maybe add some filters, and save it to your personal collection."
+  },
+  {
+   "t": 271.53,
+   "fin": 276.1,
+   "texte_en": "The original chart remains untouched, and only you can see the changes that you made."
+  },
+  {
+   "t": 278.66,
+   "fin": 286.22,
+   "texte_en": "So questions, dashboards, models, metrics, and collections are the main entities in Metabase."
+  },
+  {
+   "t": 287.4,
+   "fin": 292.54,
+   "texte_en": "Check out the video description for links to more resources, and happy dashboarding!"
+  }
+ ],
+ "zooms": [
+  [
+   41.3,
+   41.7,
+   56.2,
+   56.7,
+   1.492
+  ],
+  [
+   234.7,
+   235.1,
+   244.1,
+   244.5,
+   1.841
+  ],
+  [
+   288.9,
+   289.0,
+   295.0,
+   295.1,
+   null
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.292,
+   0.229
+  ],
+  [
+   0.152,
+   0.304
+  ],
+  null
+ ],
+ "fondus": [
+  [
+   146.8,
+   152.2
+  ]
+ ],
+ "fenetre_ref": [
+  184,
+  112,
+  1556,
+  836
+ ],
+ "changements_ecran": [
+  13.6,
+  20.0,
+  21.2,
+  22.4,
+  28.4,
+  30.2,
+  33.4,
+  49.8,
+  65.8,
+  67.0,
+  84.2,
+  91.4,
+  94.6,
+  114.6,
+  117.4,
+  121.4,
+  122.8,
+  125.6,
+  134.0,
+  144.6,
+  146.0,
+  155.4,
+  156.6,
+  159.8,
+  161.0,
+  162.8,
+  164.6,
+  167.2,
+  227.6,
+  230.0,
+  248.8,
+  250.6,
+  261.8,
+  262.6,
+  263.6,
+  265.6,
+  267.0,
+  267.6,
+  268.6,
+  269.6,
+  270.6,
+  272.6,
+  275.0,
+  275.8,
+  289.4
+ ],
+ "actions": [
+  {
+   "t": 2.0,
+   "type": "survol",
+   "cible": "liste de droite (panneau des questions), Orders according to... per quarter",
+   "ecran": "Customer stats (édition)",
+   "phrase": 0
+  },
+  {
+   "t": 4.0,
+   "type": "clic",
+   "cible": "« Number of Orders » (liste droite)",
+   "ecran": "Customer stats (édition)",
+   "phrase": 0
+  },
+  {
+   "t": 8.0,
+   "type": "clic",
+   "cible": "« Number of subscriptions » (liste droite)",
+   "ecran": "Customer stats (édition)",
+   "phrase": 0
+  },
+  {
+   "t": 11.0,
+   "type": "clic",
+   "cible": "« Most recent subscription » (liste droite)",
+   "ecran": "Customer stats (édition)",
+   "phrase": 0
+  },
+  {
+   "t": 14.0,
+   "type": "coupe",
+   "cible": "",
+   "ecran": "Company metrics (Overview)",
+   "phrase": 1
+  },
+  {
+   "t": 43.0,
+   "type": "survol",
+   "cible": "filtre « Date Range » (haut gauche du dashboard)",
+   "ecran": "Company metrics, zoom ×1.49",
+   "phrase": 4
+  },
+  {
+   "t": 47.5,
+   "type": "clic",
+   "cible": "filtre « Date Range »",
+   "ecran": "Company metrics",
+   "phrase": 5
+  },
+  {
+   "t": 48.5,
+   "type": "clic",
+   "cible": "« Previous 12 months » dans la liste (Today, Yesterday, Previous week, 7 days, 30 days, month, 3 months, 12 months)",
+   "ecran": "Company metrics",
+   "phrase": 5
+  },
+  {
+   "t": 50.0,
+   "type": "clic",
+   "cible": "filtre « Product Category » (4 selections)",
+   "ecran": "Company metrics",
+   "phrase": 5
+  },
+  {
+   "t": 52.5,
+   "type": "clic",
+   "cible": "case « Doohickey » (décocher)",
+   "ecran": "Company metrics",
+   "phrase": 5
+  },
+  {
+   "t": 54.8,
+   "type": "clic",
+   "cible": "case « Gizmo » (décocher), puis bouton « Update filter »",
+   "ecran": "Company metrics",
+   "phrase": 5
+  },
+  {
+   "t": 66.5,
+   "type": "clic",
+   "cible": "titre de la carte « Revenue by product category » (Deeper Dive)",
+   "ecran": "Company metrics",
+   "phrase": 7
+  },
+  {
+   "t": 69.0,
+   "type": "coupe",
+   "cible": "",
+   "ecran": "Question: 4 metrics by Created At: Month and Product -> Category",
+   "phrase": 8
+  },
+  {
+   "t": 75.0,
+   "type": "survol",
+   "cible": "barres empilées Gadget / Gizmo",
+   "ecran": "Question",
+   "phrase": 9
+  },
+  {
+   "t": 84.0,
+   "type": "survol",
+   "cible": "tooltip sur une barre",
+   "ecran": "Question",
+   "phrase": 11
+  },
+  {
+   "t": 86.0,
+   "type": "clic",
+   "cible": "bouton « + New » en haut à droite",
+   "ecran": "Question",
+   "phrase": 12
+  },
+  {
+   "t": 88.0,
+   "type": "survol",
+   "cible": "menu New : Question, SQL query, Dashboard, Collection, Model, Metric",
+   "ecran": "Question",
+   "phrase": 12
+  },
+  {
+   "t": 89.5,
+   "type": "clic",
+   "cible": "« Question » dans le menu New",
+   "ecran": "Question",
+   "phrase": 12
+  },
+  {
+   "t": 93.0,
+   "type": "clic",
+   "cible": "« Orders » dans la modale Pick your starting data (Tables : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews)",
+   "ecran": "Pick your starting data",
+   "phrase": 12
+  },
+  {
+   "t": 98.0,
+   "type": "clic",
+   "cible": "« Add filters to narrow your answer » (bloc Filter)",
+   "ecran": "Query builder",
+   "phrase": 12
+  },
+  {
+   "t": 100.5,
+   "type": "clic",
+   "cible": "colonne « Created At » (liste Orders)",
+   "ecran": "Query builder",
+   "phrase": 13
+  },
+  {
+   "t": 103.0,
+   "type": "clic",
+   "cible": "« Previous 12 months »",
+   "ecran": "Query builder",
+   "phrase": 13
+  },
+  {
+   "t": 107.0,
+   "type": "clic",
+   "cible": "« Pick a function or metric » (bloc Summarize)",
+   "ecran": "Query builder",
+   "phrase": 13
+  },
+  {
+   "t": 109.5,
+   "type": "clic",
+   "cible": "« Count of rows »",
+   "ecran": "Query builder",
+   "phrase": 14
+  },
+  {
+   "t": 110.5,
+   "type": "clic",
+   "cible": "« Pick a column to group by » -> Created At: Month",
+   "ecran": "Query builder",
+   "phrase": 14
+  },
+  {
+   "t": 112.0,
+   "type": "clic",
+   "cible": "regroupement supplémentaire Product -> Category",
+   "ecran": "Query builder",
+   "phrase": 14
+  },
+  {
+   "t": 113.0,
+   "type": "clic",
+   "cible": "bouton « Visualize »",
+   "ecran": "Query builder",
+   "phrase": 14
+  },
+  {
+   "t": 115.0,
+   "type": "clic",
+   "cible": "bouton « Visualization » (bas gauche) puis icône « Bar »",
+   "ecran": "Résultat en lignes",
+   "phrase": 14
+  },
+  {
+   "t": 117.0,
+   "type": "clic",
+   "cible": "icône engrenage Bar options -> Display",
+   "ecran": "Résultat barres",
+   "phrase": 14
+  },
+  {
+   "t": 118.5,
+   "type": "clic",
+   "cible": "option « Stack » (Stacking)",
+   "ecran": "Bar options",
+   "phrase": 15
+  },
+  {
+   "t": 120.0,
+   "type": "clic",
+   "cible": "bouton « Done » puis « Save » (haut droite)",
+   "ecran": "Bar options",
+   "phrase": 15
+  },
+  {
+   "t": 122.0,
+   "type": "saisie",
+   "cible": "nom par défaut, bouton « Save » dans la modale Save new question",
+   "ecran": "Modale Save new question"
+  },
+  {
+   "t": 123.0,
+   "type": "clic",
+   "cible": "choix Create a new dashboard / Delightful Dashboard",
+   "ecran": "Dashboard vide en édition"
+  },
+  {
+   "t": 126.0,
+   "type": "clic",
+   "cible": "« + New » puis « SQL query »",
+   "ecran": "Collection perso",
+   "phrase": 16
+  },
+  {
+   "t": 129.0,
+   "type": "clic",
+   "cible": "éditeur SQL",
+   "ecran": "SQL query vide",
+   "phrase": 16
+  },
+  {
+   "t": 130.0,
+   "type": "saisie",
+   "cible": "SELECT category, count(*) FROM products GROUP BY category",
+   "ecran": "Éditeur SQL",
+   "phrase": 16
+  },
+  {
+   "t": 133.0,
+   "type": "clic",
+   "cible": "bouton Run query (⌘+Enter) à droite",
+   "ecran": "SQL query",
+   "phrase": 16
+  },
+  {
+   "t": 136.0,
+   "type": "clic",
+   "cible": "« Visualization » puis icône « Bar »",
+   "ecran": "SQL query",
+   "phrase": 17
+  },
+  {
+   "t": 139.5,
+   "type": "clic",
+   "cible": "bouton « Done »",
+   "ecran": "SQL query",
+   "phrase": 17
+  },
+  {
+   "t": 144.0,
+   "type": "coupe",
+   "cible": "",
+   "ecran": "Question sauvegardée (Alex Y's Personal Collection / Delightful Dashboard)",
+   "phrase": 18
+  },
+  {
+   "t": 146.5,
+   "type": "survol",
+   "cible": "barre juin 2024 (tooltip Doohickey/Gadget/Gizmo/Widget)",
+   "ecran": "Zoom ×1.8",
+   "phrase": 19
+  },
+  {
+   "t": 148.0,
+   "type": "clic",
+   "cible": "barre Gadget juin 2024 -> menu contextuel",
+   "ecran": "Zoom",
+   "phrase": 19
+  },
+  {
+   "t": 149.0,
+   "type": "clic",
+   "cible": "« See these Orders »",
+   "ecran": "Zoom",
+   "phrase": 19
+  },
+  {
+   "t": 152.0,
+   "type": "survol",
+   "cible": "cellule du tableau Orders",
+   "ecran": "Tableau Orders filtré (Gadget, Jun 1-30 2024)",
+   "phrase": 19
+  },
+  {
+   "t": 155.0,
+   "type": "clic",
+   "cible": "bouton « + New »",
+   "ecran": "Tableau Orders",
+   "phrase": 20
+  },
+  {
+   "t": 156.5,
+   "type": "clic",
+   "cible": "« Question »",
+   "ecran": "Tableau Orders",
+   "phrase": 20
+  },
+  {
+   "t": 158.5,
+   "type": "survol",
+   "cible": "bloc Summarize (éditeur vide)",
+   "ecran": "Query builder",
+   "phrase": 20
+  },
+  {
+   "t": 160.5,
+   "type": "clic",
+   "cible": "« Visualize » (Count by Created At: Month)",
+   "ecran": "Query builder",
+   "phrase": 20
+  },
+  {
+   "t": 161.5,
+   "type": "clic",
+   "cible": "« Visualization » -> Bar",
+   "ecran": "Résultat",
+   "phrase": 20
+  },
+  {
+   "t": 163.5,
+   "type": "clic",
+   "cible": "icône « + / paramètres » dans l'éditeur de dashboard",
+   "ecran": "Delightful Dashboard (édition)",
+   "phrase": 21
+  },
+  {
+   "t": 165.0,
+   "type": "clic",
+   "cible": "« Add a filter or parameter »/ ajout de question",
+   "ecran": "Delightful Dashboard (édition)",
+   "phrase": 21
+  },
+  {
+   "t": 167.0,
+   "type": "clic",
+   "cible": "« Customer satisfaction... / Checkout funnel » dans la liste",
+   "ecran": "Sidebar questions"
+  },
+  {
+   "t": 169.0,
+   "type": "clic",
+   "cible": "« Models » (navigation), carte « Orders + People »",
+   "ecran": "Models",
+   "phrase": 22
+  },
+  {
+   "t": 170.5,
+   "type": "survol",
+   "cible": "tableau du modèle Examples / Orders + People",
+   "ecran": "Model",
+   "phrase": 22
+  },
+  {
+   "t": 174.5,
+   "type": "clic",
+   "cible": "bouton Summarize / bloc Summarize",
+   "ecran": "Model",
+   "phrase": 23
+  },
+  {
+   "t": 176.5,
+   "type": "clic",
+   "cible": "« Average of... » -> Age",
+   "ecran": "Model",
+   "phrase": 23
+  },
+  {
+   "t": 178.0,
+   "type": "clic",
+   "cible": "« Visualize » (Average of Age)",
+   "ecran": "Model",
+   "phrase": 23
+  },
+  {
+   "t": 180.0,
+   "type": "clic",
+   "cible": "carte « Survey responses »",
+   "ecran": "Models",
+   "phrase": 24
+  },
+  {
+   "t": 183.0,
+   "type": "survol",
+   "cible": "tableau Examples / Survey responses (642 lignes)",
+   "ecran": "Model",
+   "phrase": 24
+  },
+  {
+   "t": 194.0,
+   "type": "clic",
+   "cible": "liste des Models (Leads, Orders + People, Subscriptions, Survey responses, Tickets)",
+   "ecran": "Models",
+   "phrase": 25
+  },
+  {
+   "t": 204.0,
+   "type": "clic",
+   "cible": "« Metrics » (BROWSE, sidebar)",
+   "ecran": "Metrics",
+   "phrase": 26
+  },
+  {
+   "t": 208.0,
+   "type": "clic",
+   "cible": "table « Feedback » (Sample Database)",
+   "ecran": "Query builder",
+   "phrase": 27
+  },
+  {
+   "t": 210.0,
+   "type": "clic",
+   "cible": "« Pick a function or metric »",
+   "ecran": "Query builder",
+   "phrase": 27
+  },
+  {
+   "t": 212.5,
+   "type": "clic",
+   "cible": "métrique « Customer Satisfaction Score » (liste Metrics: ARR, Conversion rate, Customer Satisfaction Score, DAU, Headcount)",
+   "ecran": "Query builder",
+   "phrase": 27
+  },
+  {
+   "t": 218.0,
+   "type": "clic",
+   "cible": "« Pick a column to group by » -> Account -> Plan",
+   "ecran": "Query builder",
+   "phrase": 28
+  },
+  {
+   "t": 222.0,
+   "type": "clic",
+   "cible": "bouton « Visualize »",
+   "ecran": "Query builder",
+   "phrase": 28
+  },
+  {
+   "t": 228.0,
+   "type": "coupe",
+   "cible": "",
+   "ecran": "Our analytics (liste des collections)"
+  },
+  {
+   "t": 233.0,
+   "type": "clic",
+   "cible": "zoom sur sidebar COLLECTIONS : Our analytics",
+   "ecran": "Our analytics, zoom ×1.84",
+   "phrase": 29
+  },
+  {
+   "t": 236.0,
+   "type": "survol",
+   "cible": "« Your personal collection »",
+   "ecran": "Zoom",
+   "phrase": 29
+  },
+  {
+   "t": 238.0,
+   "type": "clic",
+   "cible": "« Main KPIs » (sidebar)",
+   "ecran": "Zoom",
+   "phrase": 30
+  },
+  {
+   "t": 244.5,
+   "type": "clic",
+   "cible": "dossier « Marketing » / « Sales » / « Product »",
+   "ecran": "Collection Main KPIs",
+   "phrase": 31
+  },
+  {
+   "t": 246.0,
+   "type": "survol",
+   "cible": "sous-collections Campaigns, Q1FY2025",
+   "ecran": "Collection",
+   "phrase": 31
+  },
+  {
+   "t": 250.0,
+   "type": "clic",
+   "cible": "« Main KPIs »",
+   "ecran": "Main KPIs (ARR, dashboards Campaign performance, Sales dashboard, Company metrics, Models)"
+  },
+  {
+   "t": 255.0,
+   "type": "clic",
+   "cible": "« Your personal collection »",
+   "ecran": "Alex Y's Personal Collection",
+   "phrase": 33
+  },
+  {
+   "t": 258.0,
+   "type": "survol",
+   "cible": "contenu de la collection perso (liste de questions)",
+   "ecran": "Alex Y's Personal Collection",
+   "phrase": 34
+  },
+  {
+   "t": 262.0,
+   "type": "clic",
+   "cible": "barre empilée (tooltip) puis édition des couleurs Doohickey",
+   "ecran": "Orders by month and category",
+   "phrase": 36
+  },
+  {
+   "t": 268.0,
+   "type": "clic",
+   "cible": "bouton « Save » -> « Save question »",
+   "ecran": "Orders by month and category",
+   "phrase": 36
+  },
+  {
+   "t": 270.0,
+   "type": "clic",
+   "cible": "option « Save as new question » + nom « Orders by month and category - Alex's version »",
+   "ecran": "Modale Save question",
+   "phrase": 36
+  },
+  {
+   "t": 274.0,
+   "type": "clic",
+   "cible": "sélecteur de collection (Select a collection or dashboard) -> Main KPIs",
+   "ecran": "Modale",
+   "phrase": 37
+  },
+  {
+   "t": 276.0,
+   "type": "clic",
+   "cible": "bouton « Save »",
+   "ecran": "Modale",
+   "phrase": 37
+  },
+  {
+   "t": 280.0,
+   "type": "survol",
+   "cible": "dashboard Delightful Dashboard final",
+   "ecran": "Delightful Dashboard",
+   "phrase": 38
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_retenus": [
+  [
+   41.3,
+   41.7,
+   56.2,
+   56.7,
+   1.492
+  ],
+  [
+   234.7,
+   235.1,
+   244.1,
+   244.5,
+   1.841
+  ]
+ ],
+ "zooms_ajoutes_manuellement": [
+  [
+   146.5,
+   147.0,
+   151.6,
+   152.0,
+   1.8,
+   "non détecté (classé fondu 146.8-152.2) ; zoom sur le graphique puis sur le tableau Orders, centre approx. fenêtre [0.45,0.4]"
+  ]
+ ],
+ "zooms_ecartes": [
+  [
+   288.9,
+   289.0,
+   295.0,
+   295.1,
+   null,
+   "faux positif : carte de fin Subscribe, plus de fenêtre"
+  ]
+ ],
+ "fondus_note": "fondu [146.8,152.2] = en réalité un zoom 146.5-152 (voir zooms_ajoutes_manuellement), pas un fondu",
+ "titres": [
+  [
+   16.9,
+   39.5,
+   "Dashboard"
+  ],
+  [
+   69.4,
+   84.5,
+   "Question"
+  ],
+  [
+   92.6,
+   112.5,
+   "Query builder"
+  ],
+  [
+   128.0,
+   144.5,
+   "SQL query"
+  ],
+  [
+   169.9,
+   193.5,
+   "Model"
+  ],
+  [
+   206.1,
+   222.5,
+   "Metric"
+  ],
+  [
+   244.6,
+   248.3,
+   "Collection"
+  ],
+  [
+   252.9,
+   261.8,
+   "Personal collection"
+  ]
+ ],
+ "titres_note": "détectés par pixels bleus à 8 i/s (±0,125 s) ; apparition/disparition à ±0,25 s",
+ "coupes": [
+  [
+   13.6,
+   "avant: dashboard Customer stats en construction (gauge, tableau, courbes) ; après: Company metrics (onglet Overview)"
+  ],
+  [
+   28.4,
+   "Company metrics -> Sales dashboard (sunburst, nuage, barres, carte)"
+  ],
+  [
+   30.2,
+   "Sales dashboard -> Campaign performance (funnel, sankey)"
+  ],
+  [
+   33.4,
+   "-> retour Company metrics"
+  ],
+  [
+   56.7,
+   "fin du zoom : Company metrics filtré (Previous 12 months, 2 sélections)"
+  ],
+  [
+   67.0,
+   "dashboard -> question 4 metrics by Created At: Month and Product -> Category (après clic sur la carte Revenue by product category, ~1:07)"
+  ],
+  [
+   91.4,
+   "menu +New -> modale Pick your starting data (~1:31-1:32)"
+  ],
+  [
+   94.6,
+   "modale -> éditeur de question vierge Orders"
+  ],
+  [
+   114.6,
+   "graphique en lignes -> barres (Visualization/Bar)"
+  ],
+  [
+   121.4,
+   "éditeur Bar options (Stack)"
+  ],
+  [
+   125.6,
+   "modale Save new question"
+  ],
+  [
+   128.0,
+   "-> dashboard vide Delightful Dashboard (mode édition) puis collection perso (~2:06 +New)"
+  ],
+  [
+   134.0,
+   "éditeur SQL vide -> requête SQL"
+  ],
+  [
+   144.6,
+   "SQL query -> question sauvegardée Orders, Count, Grouped by Created At: Month and Product -> Category"
+  ],
+  [
+   155.4,
+   "tableau Orders (après See these Orders) ; 156.6 nouveau +New -> question vierge"
+  ],
+  [
+   159.8,
+   "ligne Count by Created At: Month (all time) ; 161 barres ; 164.6 dashboard édition ajout cartes ; 167.2 sidebar des questions"
+  ],
+  [
+   227.6,
+   "Models Orders+People -> Survey responses (modèle) ; 230.0 liste Models"
+  ],
+  [
+   248.8,
+   "Our analytics -> zoom"
+  ],
+  [
+   250.6,
+   "zoom sur sidebar Collections"
+  ],
+  [
+   261.8,
+   "Main KPIs -> collection perso Alex Y's Personal Collection"
+  ],
+  [
+   270.6,
+   "séquence de sauvegarde (Save question -> Select a collection or dashboard -> Delightful Dashboard)"
+  ],
+  [
+   275.8,
+   "dashboard Delightful Dashboard final"
+  ],
+  [
+   289.4,
+   "carte de fin Subscribe"
+  ]
+ ],
+ "coupes_note": "liste interprétée depuis changements_ecran + planches ; à ±1 s pour celles marquées sans mesure",
+ "face_cam_seule": [],
+ "carte_fin": [
+  289.4,
+  295.2
+ ],
+ "actions_note": "TOUS les t des actions sont estimés sur planches à 2 s (±1 s) et à rattacher aux phrases quand la transcription existera. Seuls les types/cibles des zones lisibles sont sûrs ; quelques cibles (marquées « ou ») sont à vérifier à l'enregistrement.",
+ "objets_metabase": {
+  "instance": "Metabase récent (v0.5x/0.6x : onglet Library absent, Metrics/Models dans BROWSE), utilisateur « Alex Y », fond de démo 'Examples'",
+  "collections": {
+   "arborescence": [
+    "Our analytics",
+    "  Main KPIs",
+    "  Marketing",
+    "    Campaigns",
+    "  Product",
+    "  Sales",
+    "    Q1FY2025",
+    "  Usage analytics (collection système)",
+    "Your personal collection (Alex Y's Personal Collection)",
+    "Examples (contient les modèles et métriques)"
+   ],
+   "autres_sidebar": [
+    "How to use Metabase",
+    "Home",
+    "BROWSE: Models, Databases, Metrics",
+    "Trash"
+   ],
+   "our_analytics_contenu": [
+    "Customer Satisfaction Score (métrique)",
+    "Main KPIs",
+    "Marketing",
+    "Product",
+    "Sales",
+    "Usage analytics"
+   ]
+  },
+  "main_kpis": {
+   "metriques": [
+    "ARR (courbe)"
+   ],
+   "dashboards": [
+    "Campaign performance",
+    "Sales dashboard",
+    "Company metrics"
+   ],
+   "models": "Start new explorations about Main KPIs here (liste vide)"
+  },
+  "dashboards": {
+   "Company metrics": {
+    "onglets": [
+     "Overview",
+     "Portfolio Performance",
+     "Website Analysis"
+    ],
+    "filtres": [
+     "Date Range (temps)",
+     "Date Grouping",
+     "Product Category (4 sélections par défaut)",
+     "Vendor"
+    ],
+    "cartes": [
+     "Titre: Overall Business Health (texte: Business KPIs look strong based on the consistent MoM revenue growth following the growth in the number of orders)",
+     "Revenue and orders over time (barres + ligne, combo, axe double, Q1 2023..Q2 2025; légende Revenue/Orders)",
+     "Revenue per quarter (scalar 141,761.54, Q2 2025, comparaisons vs previous quarter / vs Q2 2024)",
+     "Revenue goal for this quarter (progress, objectif 150,000 ; 141,762)",
+     "Titre: Deeper Dive (texte: Widgets and Gizmos are leading products...)",
+     "Total orders by product category (donut, total 16,766 ; Doohickey 23%, Gadget 26%, Gizmo 15.8% ?, Widget 27%)",
+     "Revenue by product category (barres empilées par mois, Dec 2024..Mar 2025 ; Doohickey, Gadget, Gizmo, Widget)",
+     "Orders by product category (aire/courbe par catégorie)"
+    ],
+    "tables": "Orders + Products (Sample Database)"
+   },
+   "Sales dashboard": {
+    "cartes": [
+     "Product breakdown (sunburst, total 2,852)",
+     "Total order amount vs. discount given (nuage de points / bulles)",
+     "Best selling products (barres horizontales)",
+     "Revenue by state (carte des États-Unis)",
+     "Product category orders per age (graphique en bas)"
+    ]
+   },
+   "Campaign performance": {
+    "cartes": [
+     "Checkout funnel (entonnoir, 1,071 ; 99.25 %, 98.12 %, 95.61 %, 91.04 % ; Create item, Invite, Subscribe, Signup, Checkout)",
+     "Number of subscriptions (aire, Mar-Jun 2022)",
+     "User flow diagram (Sankey: Button Clicked -> Create item, Invite, Subscribe, Checkout, Signup)",
+     "Subscription sizes over time (barres)",
+     "Most recent subscription (détail: ID 1141, First Name Reyna, Last Name Gonoa...)"
+    ]
+   },
+   "Customer stats": {
+    "note": "dashboard montré en construction dans l'intro 0-13 s",
+    "cartes": [
+     "Average product rating (jauge 3.47)",
+     "Orders according to ... per quarter (tableau pivot coloré, colonnes Widget/Gizmo/Gadget ?)",
+     "Number of Orders (courbe)",
+     "Number of subscriptions (aire, Mar-Jun 2022)",
+     "Most recent subscription (détail)"
+    ]
+   },
+   "Delightful Dashboard": {
+    "note": "créé pendant la vidéo (2:04 et 2:42-3:00) puis enrichi ; état final (4:36+) = 7 cartes",
+    "cartes_finales": [
+     "Orders by month and category (barres empilées, version modifiée par Alex)",
+     "Orders, Count, Grouped by Created At: Month (barres, all time)",
+     "Average product rating (jauge 3.47)",
+     "Checkout funnel (entonnoir 1,071)",
+     "Customer satisfaction per category (barres empilées)",
+     "Enormous Wool Car trend (4, Jan 2024, -78.95 % vs previous month)",
+     "Heavy-Duty Silk Chair trend (1, Jan 2024, -75 %)",
+     "Most recent subscription (détail)"
+    ],
+    "collection": "Main KPIs"
+   }
+  },
+  "questions_sidebar_dashboard_ajout": [
+   "Aerodynamic Copper Knife trend",
+   "All subscriptions in table view",
+   "Average product rating",
+   "Best selling products",
+   "Checkout funnel",
+   "Checkout funnel - Modified",
+   "Customer satisfaction per category",
+   "Customer survey responses",
+   "Discounts given per quarter",
+   "Enormous Wool Car trend",
+   "Heavy-Duty Silk Chair trend",
+   "Most recent subscription",
+   "Number of Orders",
+   "Number of subscriptions",
+   "Orders according to ... per quarter",
+   "Orders by product ..."
+  ],
+  "questions_ou_scene_depart": {
+   "Revenue by product category (carte)": "Orders, Count ou Sum of Total, par Created At: Month et Product -> Category, filtre Previous 4 months, catégories Gadget+Gizmo ; vue ouverte « 4 metrics by Created At: Month and Product -> Category »",
+   "Orders by month and category": "Orders, Count, par Created At: Month et Product -> Category, filtre Previous 12 months, barres empilées (Stack), couleurs Doohickey/Gadget/Gizmo/Widget ; enregistrée dans collection perso ; dupliquée en « - Alex's version »",
+   "collection perso (questions listées)": [
+    "Aerodynamic Copper Knife trend",
+    "DO NOT PUBLISH YET campaign performance",
+    "example",
+    "Heavy-Duty Silk Chair trend",
+    "Most recent subscription",
+    "Orders by source per age group",
+    "Orders by source per age group - Duplicate",
+    "Quarterly revenue - Duplicate",
+    "test",
+    "test - Duplicate",
+    "testing",
+    "testing 02172025",
+    "testing bar chart",
+    "why does this chart look so weird?"
+   ]
+  },
+  "modeles": {
+   "collection": "Examples",
+   "liste": [
+    "Leads",
+    "Orders + People (Orders joint People, colonnes ID,User ID,Product ID,Subtotal,Tax,Total,Discount,Created At,Quantity,Customer Email, Age, State)",
+    "Subscriptions",
+    "Survey responses (Feedback + Accounts : Account ID, Account -> Email, Account -> Plan, Account -> Seats, Average of Payment, Feedback -> Rating, Rating Mapped, Body ; 642 lignes)",
+    "Tickets"
+   ],
+   "description": "« A model »"
+  },
+  "metriques": {
+   "collection": "Examples",
+   "liste": [
+    "ARR (Canonical metric for Annual Recurring Revenue)",
+    "Conversion rate (The rate of conversion from trial to customer)",
+    "Customer Satisfaction Score (table Feedback ; moyenne de Rating ; groupée par Account -> Plan, barres)",
+    "Daily Active Users (DAU metric)",
+    "Headcount (A metric)",
+    "Number of Orders (Canonical metric for number of orders placed)",
+    "Revenue (Canonical metric for revenue across all product lines)"
+   ]
+  },
+  "sql_question": {
+   "texte": "SELECT category, count(*) FROM products GROUP BY category",
+   "base": "Sample Database",
+   "tables_dans_panneau": [
+    "ACCOUNTS",
+    "ANALYTIC_EVENTS",
+    "FEEDBACK",
+    "INVOICES",
+    "ORDERS",
+    "PEOPLE",
+    "PRODUCTS",
+    "REVIEWS"
+   ],
+   "resultat": "4 lignes Doohickey 42, Gadget 53, Gizmo 51, Widget 54 (visualisé en barres)",
+   "note": "texte exact tapé non lu en pleine résolution ; à confirmer"
+  },
+  "table_exemples_base": "Orders, Products, People, Feedback, Accounts, Invoices, Analytic Events, Reviews (base Sample Database)"
+ },
+ "verification": "phrases=0 (transcription manquante)"
+}

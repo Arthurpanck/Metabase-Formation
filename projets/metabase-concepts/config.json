@@ -1,0 +1,73 @@
+{
+ "titre": "Metabase concepts | Getting started with Metabase",
+ "source": "videos_en/001_Debutant_Metabase_concepts_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 295.2,
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 120,
+  "fondu_fin": [
+   288.6,
+   289.4
+  ],
+  "zooms": [
+   [
+    41.3,
+    41.7,
+    56.2,
+    56.7,
+    467,
+    206,
+    1.49
+   ],
+   [
+    146.5,
+    147.0,
+    151.6,
+    152.0,
+    "auto",
+    null,
+    1.8
+   ],
+   [
+    234.7,
+    235.1,
+    244.1,
+    244.5,
+    243,
+    274,
+    1.84
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
+  "titres_style": {
+   "police": "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
+   "taille": 80,
+   "couleur": "#559DE1",
+   "y_centre": 58,
+   "fondu": 0.12
+  },
+  "titres": []
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}

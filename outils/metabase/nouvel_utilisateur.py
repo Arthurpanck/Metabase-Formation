@@ -15,7 +15,8 @@ def req(m, p, b=None):
     with urllib.request.urlopen(r) as x:
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
 email = f"metabot{int(time.time())}@example.com"
-u = req('POST', '/user', {"first_name": "Metabot", "last_name": "Demo", "email": email, "password": cfg['password']})
+nom = cfg.get('utilisateur', {})   # optionnel : {"prenom": "Alex", "nom": "Y."} -> nom affiché (collection personnelle…)
+u = req('POST', '/user', {"first_name": nom.get('prenom', 'Metabot'), "last_name": nom.get('nom', 'Demo'), "email": email, "password": cfg['password']})
 req('PUT', f"/user/{u['id']}", {"is_superuser": True})
 req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})
 open(os.path.join(projet, 'fresh_user.txt'), 'w').write(email)

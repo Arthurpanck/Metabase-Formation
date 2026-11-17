@@ -13,7 +13,7 @@ if ! docker info >/dev/null 2>&1; then
   for i in $(seq 1 30); do docker info >/dev/null 2>&1 && break; sleep 1; done
 fi
 if [ "${1:-}" = "--instantane" ]; then
-  docker stop metabase >/dev/null && docker commit metabase "$SNAP" >/dev/null && docker start metabase >/dev/null
+  docker stop -t 180 metabase >/dev/null && docker commit metabase "$SNAP" >/dev/null && docker start metabase >/dev/null
   echo "instantané $SNAP enregistré"
 else
   if [ "${1:-}" != "--neuf" ] && docker image inspect "$SNAP" >/dev/null 2>&1; then IMAGE="$SNAP"; echo "démarrage depuis l'instantané";
