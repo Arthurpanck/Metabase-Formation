@@ -60,3 +60,43 @@
 | faster-whisper | Horodatage par mot fiable. Le modèle `small` suffit, en anglais comme en français. |
 | Connecteur MCP ElevenLabs | Très pratique pour choisir une voix et générer. Points faibles : réponses de suivi très verbeuses et restrictions de l'offre gratuite. |
 | Docker Metabase | Démarrage en ~1 min. Penser au miroir d'image. |
+
+---
+
+## 6. v2 — chronométrage avec les outils améliorés et des sous-agents
+
+Même vidéo, refaite de bout en bout **à froid** (Metabase arrêté, aucun instantané), sans validation humaine.
+Départ 17:53:35, fin 18:14:01.
+
+| Phase | Qui | Durée | v1 |
+|---|---|---|---|
+| Installation, Metabase neuf, configuration, données, instantané | principal | 1 min 26 | ~15 min |
+| Analyse : transcription, zooms, storyboard, script FR, sous-titres | **sous-agent Analyse**, en parallèle | 2 min 10 | ~10 min (manuel) |
+| Test à vide du scénario | principal | 1 min 14 | ~45 essais, ~60 min (scénario à écrire) |
+| Prise réelle | principal | 2 min 11, **réussie du premier coup** | 6 prises, ~25 min |
+| Voix : 22 répliques, assemblage, vérification | **sous-agent Voix**, en parallèle de la prise | 2 min 26 | ~35 min |
+| Rendu | `rendu_parallele.py` | 3 min 05 | 9 min |
+| **Première version livrable** | | **10 min 20** | ~2 h 50 |
+| Contrôle qualité | **sous-agent QA** | ~2 min | manuel |
+| Correction : relevé fin sur l'original, 24 instants recalés, test, nouvelle prise, rendu | principal | ~8 min | — |
+| **Total, vidéo finale corrigée** | | **20 min 26** | **~2 h 50** |
+
+**Ce qui fait le gain :**
+1. **Les outils existent** : installeur, scripts Metabase, moteur, montage.
+2. **Le parallélisme** : l'analyse tourne pendant l'installation, la voix pendant l'enregistrement.
+3. **Le rendu en parallèle**.
+4. **La qualité du moteur** : clic natif, attentes stables, compte neuf. La prise passe du premier coup.
+
+**Honnêtement :** le scénario `scenes.js` existait déjà, et c'est la phase la plus longue d'une nouvelle vidéo (~60 min en v1). Pour une **nouvelle** vidéo de 2 min, il faut compter environ **45 min à 1 h** : 10 min d'analyse et d'environnement, 25 à 40 min de scénario avec `--explore` et des sous-agents par scène, puis 10 min de prise, rendu et QA.
+
+**Qualité v2 par rapport à v1** (sous-agent QA + vérification visuelle) :
+- **Zooms** : meilleurs. Ils sont détectés sur l'original (±0,2 s) au lieu de 0,4 à 1,4 s d'avance en v1, avec un centrage automatique et un flou de transition comme l'original.
+- **Curseur** : il garde une vitesse naturelle grâce au recalage doux (jusqu'à ×3 en v1).
+- **Tempo** : 4 passages étaient en avance de 0,7 à 1,5 s, car les instants de v1 venaient de planches à 2 s. Après un relevé à 0,25 s, ils sont alignés.
+- **Voix** : script plus condensé (1 465 caractères au lieu de ~1 900), accélération maximale ×1,07 au lieu de ×1,12, décalage ≤ 0,15 s au lieu de 0,94 s. Une prise A mal prononcée (« T'as fan ») a été remplacée par la prise B, sans nouveau crédit.
+- **Crédits ElevenLabs** : 2 930.
+
+**Nouveaux enseignements** (reportés dans PIEGES.md) :
+- Le storyboard « complété en vision » avait repris les instants du scénario existant. Pour des actions précises, il faut regarder l'original **toutes les 0,25 s** autour de chaque clic important.
+- Couper les silences à -45 dB avec 20 ms de marge peut avaler une consonne d'attaque (« P »). On garde 80 ms à -50 dB et on avance la pose de 60 ms pour compenser.
+- Après un `docker commit`, l'instantané garde aussi la session admin : les scripts continuent de fonctionner sans se reconnecter.

@@ -1,7 +1,7 @@
 # Procédure — traduire une vidéo Metabase (EN → FR)
 
-Durée réaliste avec les outils de ce dépôt : **1 h à 1 h 30 par vidéo de 2 min** (dont environ 20 min de rendu machine).
-Le premier projet, fait sans ces outils, a pris environ 2 h 15 pour la vidéo, plus le doublage.
+Durée mesurée (v2, sous-agents, scénario déjà écrit) : **20 min** de bout en bout, dont 10 min pour une première version livrable.
+Nouvelle vidéo de 2 min (scénario à écrire) : environ **45 min à 1 h**. Le plus simple est de lancer `/traduire-video videos_en/X.mp4`, qui orchestre les sous-agents.
 
 Chaque étape se termine par un **contrôle**. Ne passez pas à la suivante tant qu'il n'est pas bon.
 
@@ -40,8 +40,11 @@ Contrôle : chaque phrase de la voix correspond à une action visible.
 ## 2. Metabase en français
 
 ```bash
-outils/metabase/demarrer_metabase.sh                  # image mirror.gcr.io (Docker Hub renvoie souvent l'erreur 429)
+bash outils/installer.sh                              # dépendances (idempotent, 35 s)
+outils/metabase/demarrer_metabase.sh                  # instantané si présent (~20 s), sinon image mirror.gcr.io (Docker Hub : 429)
 cd outils/metabase && python3 configurer_metabase.py --langue fr
+# après preparer_donnees.py :
+outils/metabase/demarrer_metabase.sh --instantane     # fige Metabase configuré + données pour les prises suivantes
 ```
 
 Ce script crée l'administrateur et passe Metabase en français. Il lance aussi **l'analyse de la base d'exemple** (indispensable pour « Distribution »), active le partage public et configure un **SMTP factice**, nécessaire pour afficher les abonnements e-mail.
@@ -70,7 +73,8 @@ node outils/enregistrement/moteur.js projets/<slug> --debug --scene table # une 
 ```
 
 - En cas d'échec, regardez `projets/<slug>/debug/ECHEC.png` et la dernière capture.
-- `M.dump()` liste les boutons et les `aria-label` visibles ; c'est la façon la plus rapide de trouver un sélecteur.
+- `M.dump()` liste les boutons et les `aria-label` visibles. `--explore` enregistre l'arbre d'accessibilité complet (`.aria.yml`) à chaque capture : c'est la façon la plus rapide de trouver un sélecteur.
+- Pour des instants précis, relevez chaque clic important sur l'original **toutes les 0,25 s** (`ffmpeg -ss T -t 3 -i original.mp4 -vf fps=4 …`). Les planches à 2 s donnent jusqu'à 1,5 s d'erreur.
 - Pour les sélecteurs, préférez `getByRole`, `getByLabel`, `getByTestId` et le texte **limité à un conteneur**. Lisez [PIEGES.md](PIEGES.md) avant de commencer.
 
 Contrôle : le mode `--debug` va jusqu'à `TERMINÉ` **deux fois de suite**, après un `--reset`.
@@ -123,11 +127,13 @@ Contrôle : `transcrire.py travail/voix_fr.wav … --modele small --langue fr` r
 
 ## 6. Montage
 
-Réglez `config.json > montage.zooms`. Chaque zoom s'écrit `[début entrée, fin entrée, début sortie, fin sortie, centre x CSS, centre y CSS, facteur]`. Prenez les centres sur des images de `raw.mkv` (l'image fait 2400 px de large, soit 1,5 × les coordonnées CSS).
+Les zooms viennent de `detecter_zooms.py` (étape 1). Écrivez-les dans `config.json > montage.zooms` au format `[début entrée, fin entrée, début sortie, fin sortie, "auto", null, facteur]`. Avec `"auto"`, le zoom est centré sur la position du curseur à ce moment-là. Vous pouvez aussi donner des coordonnées CSS explicites.
+
+Rendu : `rendu_parallele.py` (mêmes options que `composer.py`) découpe le travail sur tous les cœurs, soit environ 3 min pour 2 min de vidéo.
 
 ```bash
 python3 outils/montage/composer.py --projet projets/<slug> --raw travail/raw.mkv --debut 70 --fin 78 --sortie travail/test.mp4   # test rapide d'un zoom
-python3 outils/montage/composer.py --projet projets/<slug> --raw travail/raw.mkv --audio travail/voix_fr.wav --sortie videos_fr/X.mp4
+python3 outils/montage/rendu_parallele.py --projet projets/<slug> --raw travail/raw.mkv --audio travail/voix_fr.wav --sortie videos_fr/X.mp4
 # version sous-titrée (voix d'origine) :
 python3 outils/montage/sous_titres.py projets/<slug>/sous_titres_fr.json travail/st.ass videos_fr/X.srt
 python3 outils/montage/composer.py ... --audio videos_en/X.mp4 --ass travail/st.ass --sortie videos_fr/X-sous-titres.mp4

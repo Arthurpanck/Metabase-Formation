@@ -35,15 +35,16 @@ module.exports = (M) => {
       await clickAt(15.6, page.getByText('Filtrer par cette colonne', { exact: true }), { dur: 0.5 }); await shot('raccourcis_dates');
       await clickAt(16.7, page.getByText(/^12 derniers mois$/).first(), { dur: 0.8 }); await shot('filtre');
       await hoverAt(18.8, null, { xy: { x: 560, y: 560 }, dur: 1.2 });
-      await hoverAt(20.2, null, { xy: { x: 1140, y: 160 }, dur: 1.0 });
-      await clickAt(21.3, page.getByRole('button', { name: /Éditeur/ }).first(), { dur: 0.8 }); await shot('editeur');
+      await hoverAt(20.0, null, { xy: { x: 1140, y: 160 }, dur: 1.0 });
+      await hoverAt(21.5, page.getByRole('button', { name: /Éditeur/ }).first(), { dur: 1.0 });
+      await clickAt(22.0, page.getByRole('button', { name: /Éditeur/ }).first(), { dur: 0.3 }); await shot('editeur');
     },
 
     async editeur() {
       const page = P();
-      await clickAt(23.2, page.getByLabel('Joindre des données'), { dur: 1.0 }); await shot('jointure');
-      await clickAt(23.9, page.getByText('Sample Database', { exact: true }).last(), { dur: 0.5 });
-      await hoverAt(24.3, page.getByText('People', { exact: true }).last(), { dur: 0.3 });
+      await clickAt(23.4, page.getByLabel('Joindre des données'), { dur: 0.9 }); await shot('jointure');
+      await clickAt(24.0, page.getByText('Sample Database', { exact: true }).last(), { dur: 0.4 });
+      await hoverAt(24.35, page.getByText('People', { exact: true }).last(), { dur: 0.25 });
       await clickAt(24.7, page.getByText('Products', { exact: true }).last(), { dur: 0.5 }); await shot('joint');
       await clickAt(25.9, page.getByRole('button', { name: 'Résumer' }), { dur: 0.9 });
       await hoverAt(26.5, page.getByText('Expression personnalisée'), { dur: 0.5 });
@@ -101,15 +102,16 @@ module.exports = (M) => {
       const sc = await page.getByTestId('dashcard').filter({ hasText: 'Nombre de commandes par mois' }).boundingBox();
       await hoverAt(56.6, null, { xy: { x: sc.x + sc.width / 2, y: sc.y + sc.height / 2 }, dur: 0.6 });
       await dragAt(57.0, { x: sc.x + sc.width - 4, y: sc.y + sc.height - 4 }, { x: sc.x + sc.width * 2.03, y: sc.y + sc.height - 4 }, 1.1); await shot('redimension');
-      await hoverAt(59.0, null, { xy: { x: 1300, y: 300 }, dur: 0.9 });
-      await clickAt(60.2, page.locator('[aria-label="Ajouter un filtre ou un paramètre"]').first(), { dur: 0.9 });
-      await clickAt(61.3, page.getByText('Texte ou catégorie', { exact: true }).last(), { dur: 0.7 });
+      await hoverAt(59.8, page.locator('[aria-label="Ajouter un filtre ou un paramètre"]').first(), { dur: 0.9 });
+      await clickAt(60.9, page.locator('[aria-label="Ajouter un filtre ou un paramètre"]').first(), { dur: 0.2 });
+      await hoverAt(61.55, page.getByText('Sélecteur de date', { exact: true }).last(), { dur: 0.4 });
+      await clickAt(62.1, page.getByText('Texte ou catégorie', { exact: true }).last(), { dur: 0.45 });
       const sel = (title) => page.getByTestId('dashcard').filter({ hasText: title }).getByText(/^Sélectionner(…|\.\.\.)$/);
-      await clickAt(62.7, sel('Total des commandes par catégorie'), { dur: 0.9 });
-      await clickAt(63.6, page.getByText('Category', { exact: true }).last(), { dur: 0.7 }); await sleep(300);
-      await clickAt(64.5, page.getByRole('button', { name: 'Connexion automatique' }), { dur: 0.7 });
-      await clickAt(65.4, sel('Orders + Products'), { dur: 0.7 });
-      await clickAt(66.1, page.getByText('Category', { exact: true }).last(), { dur: 0.5 }); await shot('filtre_relie');
+      await clickAt(63.2, sel('Total des commandes par catégorie'), { dur: 0.8 });
+      await clickAt(64.0, page.getByText('Category', { exact: true }).last(), { dur: 0.6 }); await sleep(300);
+      await clickAt(64.9, page.getByRole('button', { name: 'Connexion automatique' }), { dur: 0.6 });
+      await clickAt(65.7, sel('Orders + Products'), { dur: 0.6 });
+      await clickAt(66.3, page.getByText('Category', { exact: true }).last(), { dur: 0.45 }); await shot('filtre_relie');
       await clickAt(67.2, page.getByRole('button', { name: 'Sauvegarder' }).first(), { dur: 0.9 }); await sleep(500);
     },
 
@@ -141,11 +143,11 @@ module.exports = (M) => {
 
     async partage() {
       const page = P();
-      await hoverAt(83.6, page.locator('[aria-label="Part"]').first(), { dur: 1.1 });
-      await clickAt(84.5, page.locator('[aria-label="Part"]').first(), { dur: 0.3 });
-      await clickAt(85.7, page.getByText('Créer un lien public'), { dur: 0.7 }); await sleep(600); await shot('lien_public');
-      await clickAt(87.2, page.locator('[aria-label="Abonnements"]').first(), { dur: 0.9 });
-      await clickAt(88.7, page.getByText('Envoyez par e-mail'), { dur: 0.8 }); await sleep(500);
+      await hoverAt(84.7, page.locator('[aria-label="Part"]').first(), { dur: 1.1 });
+      await clickAt(85.3, page.locator('[aria-label="Part"]').first(), { dur: 0.3 });
+      await clickAt(86.2, page.getByText('Créer un lien public'), { dur: 0.6 }); await sleep(600); await shot('lien_public');
+      await clickAt(87.6, page.locator('[aria-label="Abonnements"]').first(), { dur: 0.8 });
+      await clickAt(88.9, page.getByText('Envoyez par e-mail'), { dur: 0.7 }); await sleep(500);
       await clickAt(90.3, page.getByText('Envoyé', { exact: true }).locator('xpath=following::input[1]'), { dur: 0.9 });
       await clickAt(91.2, page.getByRole('option', { name: 'tous les jours' }), { dur: 0.6 });
       await clickAt(92.7, page.getByPlaceholder('HH:MM'), { dur: 0.9 });
@@ -158,16 +160,16 @@ module.exports = (M) => {
 
     async sql() {
       const page = P();
-      await clickAt(100.6, page.getByRole('button', { name: 'Nouveau' }).first(), { dur: 1.2 });
-      await clickAt(101.6, page.getByRole('menuitem', { name: /Requête SQL/ }).or(page.getByText('Requête SQL', { exact: true })).first(), { dur: 0.6 });
+      await clickAt(101.4, page.getByRole('button', { name: 'Nouveau' }).first(), { dur: 1.2 });
+      await clickAt(102.35, page.getByRole('menuitem', { name: /Requête SQL/ }).or(page.getByText('Requête SQL', { exact: true })).first(), { dur: 0.6 });
       const ed = page.locator('.cm-content').first();
       await ed.waitFor({ timeout: 15000 });
-      await clickAt(102.3, page.locator('[aria-label="Fermer"]').last(), { dur: 0.5 }); // ferme le panneau "référence des données"
-      await hoverAt(102.8, ed, { dur: 0.5, ox: 0.15, oy: 0.2 });
+      await clickAt(102.85, page.locator('[aria-label="Fermer"]').last(), { dur: 0.35 }); // ferme le panneau "référence des données"
+      await hoverAt(103.2, ed, { dur: 0.35, ox: 0.15, oy: 0.2 });
       await ed.click();
-      await typeLines(103.0, ['SELECT', '  category,', '  count(*)', 'FROM', '  PRODUCTS', 'GROUP BY', '  category;']);
+      await typeLines(103.35, ['SELECT', '  category,', '  count(*)', 'FROM', '  PRODUCTS', 'GROUP BY', '  category;']);
       await shot('sql_tape');
-      await clickAt(104.6, page.locator('[aria-label="Obtenir une réponse"]').first(), { dur: 0.6 });
+      await clickAt(104.9, page.locator('[aria-label="Obtenir une réponse"]').first(), { dur: 0.4 });
       await page.getByText('Doohickey', { exact: true }).first().waitFor({ timeout: 15000 });
       await clickAt(105.9, page.getByText('Visualisation', { exact: true }).last(), { dur: 0.8 });
       await clickAt(107.3, page.getByText('Barres', { exact: true }), { dur: 0.9, dy: -36 });

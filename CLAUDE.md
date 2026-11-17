@@ -25,8 +25,19 @@ Objectif : à partir d'une vidéo anglaise posée dans `videos_en/`, produire da
 - Livrer : la vidéo dans `videos_fr/`, une ligne dans `videos_fr/README.md`, les écarts connus, et compléter
   `docs/RETEX.md` si quelque chose de nouveau a été appris.
 
+## Orchestration conseillée
+Utiliser `/traduire-video` (skill `.claude/skills/traduire-video`) :
+- sous-agent **Analyse** en parallèle de l'installation de Metabase ;
+- sous-agent **Voix** en parallèle de l'enregistrement ;
+- `rendu_parallele.py` pour le rendu ;
+- sous-agent **QA** à la fin.
+
+Chaque sous-agent écrit dans son propre dossier, avec un format de sortie précisé dans la consigne.
+Pas de validation humaine : la vidéo d'origine fait foi. On adapte la démo à la version **actuelle** de Metabase (PROCEDURE §3 bis).
+
 ## Rappels techniques rapides
 - Docker Hub en 429 → `mirror.gcr.io/metabase/metabase`.
 - Écran virtuel : `Xvfb :99 -screen 0 2400x1488x24` ; enregistrement : `DISPLAY=:99 node outils/enregistrement/moteur.js projets/<slug> --record travail/raw.mkv`.
-- Rendu complet ≈ 9 min pour 2 min : tester les zooms avec `--debut/--fin` d'abord.
+- Rendu : `rendu_parallele.py` ≈ 3 min pour 2 min ; tester un passage avec `composer.py --debut/--fin` d'abord.
+- Zooms : `detecter_zooms.py` + centre `"auto"` ; clics précis : relevé de l'original à 4 images/s.
 - Les processus d'arrière-plan peuvent être tués pendant une pause de session : vérifier `terminé` dans les journaux.

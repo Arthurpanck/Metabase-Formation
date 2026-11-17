@@ -66,3 +66,12 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | « Unusual activity… Free Tier access has been disabled » | le trafic du conteneur cloud ressemble à un VPN | **offre payante** (Starter ou Creator). Ne jamais chercher à contourner |
 | Réponses JSON énormes du suivi des générations (≈ 25 000 tokens) | chaque génération renvoie toutes ses URL | interroger seulement la prise A de chaque réplique, ou **déléguer à un sous-agent** |
 | URL de téléchargement qui expirent | URL signées valables quelques heures | télécharger tout de suite après génération |
+
+## Ajouts v2
+| Symptôme | Solution |
+|---|---|
+| Actions 0,7 à 1,5 s en avance sur l'original (repérage sur planches à 2 s) | relever les clics importants sur l'original **toutes les 0,25 s** (`ffmpeg -ss T -t 3 -vf fps=4 …`) |
+| Zooms réglés à la main en avance | `detecter_zooms.py` (±0,2 s) + centre `"auto"` |
+| Consonne d'attaque mangée (« Pas » entendu « T'as ») | coupe des silences plus douce (-50 dB, 80 ms) ; vérifier chaque réplique par transcription ; prendre la **prise B** (déjà payée) plutôt que régénérer |
+| Sous-agent qui « complète » un storyboard en recopiant un scénario existant | lui demander explicitement de **mesurer** sur l'original |
+| Fichiers de travail lus par un sous-agent pendant qu'un autre les modifie | un dossier de sortie par sous-agent (`travail/<slug>/…`), contrat de format écrit dans la consigne |

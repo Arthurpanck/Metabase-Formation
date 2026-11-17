@@ -1,63 +1,55 @@
 # Pistes d'amélioration, choix du modèle, sous-agents
 
+> Mise à jour après la v2 : la plupart des pistes ci-dessous sont **faites** et ont été mesurées par un chronométrage complet (voir [RETEX.md §6](RETEX.md#6-v2--chronométrage-avec-les-outils-améliorés-et-des-sous-agents)).
+
 ## 1. Le modèle était-il assez puissant ?
 
-**Oui pour la qualité, avec un coût en itérations.** Les difficultés du premier projet venaient très peu du raisonnement. Elles venaient presque toutes de la friction avec l'environnement : sélecteurs ambigus, animations, processeur saturé, restrictions d'ElevenLabs. Un modèle plus puissant aurait surtout réduit le nombre d'essais (environ 45 exécutions de test, 6 prises).
+**Oui.** Les difficultés venaient de l'environnement, pas du raisonnement. Le modèle de haut niveau reste indispensable pour :
+- lire la vidéo d'origine image par image, en vision ;
+- diagnostiquer les échecs subtils ;
+- concevoir des mécanismes comme le recalage par anchors ;
+- adapter le texte français au minutage.
 
-Là où un modèle de haut niveau est **nécessaire** :
-- **lire les planches d'images** (vision) et en tirer un storyboard minuté juste ;
-- **diagnostiquer** les échecs subtils, par exemple l'infobulle qui reprend le texte d'un élément, ou le décalage entre jointure explicite et clé étrangère ;
-- **concevoir** des mécanismes comme le recalage par anchors, ou décider de rejouer l'interface plutôt que d'effacer le texte à l'image ;
-- **adapter** le texte français pour qu'il tienne dans le minutage.
+Pour tout ce qui est mécanique, des sous-agents font le travail : analyse automatique, génération de la voix, rendu, contrôle qualité. En v2, chaque sous-agent a tourné sur le même modèle (« fork »), ce qui lui donne tout le contexte. Un modèle plus léger suffirait pour l'agent Voix et l'agent Rendu.
 
-Là où un **modèle plus léger suffit**, maintenant que les outils existent :
-- lancer les scripts, sonder ElevenLabs et télécharger les clips ;
-- relancer une prise, faire un rendu, comparer les durées ;
-- corriger un sélecteur à partir d'une capture d'échec, quand le problème est déjà décrit dans PIEGES.md.
+## 2. Sous-agents : ce qui a été fait, et le gain mesuré
 
-**Recommandation :** un modèle de haut niveau comme chef d'orchestre (analyse, scénario, contrôle qualité), et des sous-agents plus légers pour l'exécution mécanique.
-
-## 2. Ce que des sous-agents apporteraient
-
-| Tâche | Gain | Attention |
-|---|---|---|
-| **Analyse en parallèle** : un agent lit les planches et écrit le storyboard pendant qu'un autre installe Metabase et les données | ~15 min gagnées | aucun |
-| **Une scène par sous-agent** pour trouver les sélecteurs (`--debug --scene X --start /url-de-depart`) | la phase la plus longue (~60 min) divisée par 3 ou 4 | chaque agent a besoin de **son propre compte et de son propre tableau de bord**, sinon ils se marchent dessus. Prévoir un `preparer_donnees.py --prefixe agentN` |
-| **Génération et téléchargement de la voix** confiés à un sous-agent | évite les ~25 000 tokens de JSON de suivi dans le contexte principal, **gros gain de contexte** | lui donner `script_fr.json`, la voix et le dossier de sortie |
-| **Relecteur QA** : un agent compare original et traduit (planches et transcription) et rend une liste d'écarts | regard neuf, attrape ce que l'auteur ne voit plus | lui donner une grille : tempo, zooms, texte, artefacts |
-| **Rendu découpé** : 4 rendus partiels (`--debut/--fin`) en parallèle puis concaténation | rendu ÷ 3 environ | contrôler les raccords (images-clés) |
-| **Plusieurs langues** : un sous-agent par langue cible (ES, DE…) sur le même enregistrement | quasi gratuit, l'enregistrement est indépendant de la langue de la voix | non, l'**interface** reste en français ; il faut une prise par langue d'interface |
-
-## 3. Améliorations techniques, par priorité
-
-### Haute priorité
-1. **Épingler la version de Metabase** de la vidéo d'origine (tag Docker `metabase/metabase:v0.5x.y`) pour retrouver exactement les écrans. À ajouter dans `config.json` (`"image": ...`).
-2. **Environnement cloud persistant** : un script d'installation (Docker, Playwright, faster-whisper, OpenCV, aiosmtpd, Xvfb) pour ne plus rien installer à la main. Garder aussi un instantané de l'image Metabase déjà configurée (`docker commit`) pour démarrer en 10 s au lieu de 3 min.
-3. **Storyboard JSON intermédiaire** (`storyboard.json` : t, action, description de la cible, phrase dite), produit par l'analyse et relu par l'humain. `scenes.js` s'écrit alors presque mécaniquement à partir de ce fichier, et le storyboard sert aussi pour la voix et les sous-titres.
-4. **Mode exploration automatique** : à chaque étape, sauvegarder l'arbre d'accessibilité (`page.accessibility.snapshot()`) et proposer des sélecteurs candidats. C'est ce que `dump()` fait à la main aujourd'hui.
-
-### Qualité de la vidéo
-5. **Recalage plus doux** : ne compresser que les **attentes** (images figées, chargements) et laisser intact le mouvement du curseur, au lieu d'accélérer tout le segment entre deux anchors. Par exemple, poser un anchor au début *et* à la fin de chaque déplacement.
-6. **60 images/s** et un facteur d'échelle de 2 avec 8 cœurs, ou capture via CDP `Page.startScreencast` (moins de charge que Xvfb + x11grab).
-7. **Détecter automatiquement les zooms** de l'original (variation d'échelle entre images successives, ou flux optique), au lieu de les régler à la main.
-8. **Flou de mouvement** sur les transitions de zoom (moyenne de 3 sous-images), comme l'original.
-9. **Données d'exemple figées** : redater la base d'exemple pour retrouver les valeurs de l'original, ou au moins des dates passées.
-
-### Qualité de la voix
-10. **Vitesse native** : utiliser le réglage `speed` d'ElevenLabs à la génération plutôt que `atempo` après coup, plus naturel au-delà de ×1,08.
-11. **Génération avec horodatage** (`/with-timestamps`) pour placer les mots importants (« Visualiser », « Nouveau ») pile sur le clic.
-12. **Dictionnaire de prononciation** : Metabase, SQL, Doohickey, Gizmo, « bases de données ».
-13. **Musique et ambiance** : si l'original a une musique, la séparer (outil d'isolation audio d'ElevenLabs, ou demucs) et la remixer sous la voix française.
-14. **Choix de la voix** : générer la même phrase avec 3 ou 4 voix et faire voter l'utilisateur sur un lien de comparaison, avant de lancer les 23 répliques.
-
-### Industrialisation
-15. **Git LFS** pour `videos_en/` et `videos_fr/`. Les vidéos font plus de 10 Mo et grossiront le dépôt.
-16. **Fiche par vidéo** (`videos_fr/README.md`) : source, version de Metabase, voix, crédits consommés, écarts connus.
-17. **Un « skill » Claude Code** qui encapsule PROCEDURE.md : `/traduire-video videos_en/X.mp4` déroule les étapes avec les contrôles.
-
-## 4. Estimation avec ces améliorations
-
-| | Projet 1 (sans outils) | Avec le dépôt actuel | Avec améliorations + sous-agents |
+| Sous-agent | Rôle | Durée mesurée | Gain |
 |---|---|---|---|
-| Durée | ~2 h 15 + 35 min de doublage | ~1 h – 1 h 30 | ~40 min |
-| Intervention humaine | validation de la voix, paiement | validation du storyboard et de la voix | idem |
+| **Analyse** | transcription, détection des zooms, storyboard, script FR adapté, sous-titres | 2 min 10, en parallèle de l'installation de Metabase | ~10 min, et plus aucune analyse manuelle |
+| **Voix** | 22 générations ElevenLabs, suivi, téléchargement, assemblage, vérification par transcription | 2 min 26, en parallèle de l'enregistrement | ~25 000 tokens de JSON gardés hors du contexte principal |
+| **QA** | comparaison original, traduit et v1, grille en 6 points | ~2 min | a trouvé 4 passages 0,7 à 1,5 s en avance, corrigés ensuite |
+| Outils A et B (conception) | détection des zooms et storyboard ; flou de mouvement, rendu en parallèle | 5 min 45 et 8 min 50, en parallèle | 2 chantiers faits en même temps |
+
+**Pas encore fait : un sous-agent par scène** pour écrire `scenes.js` d'une **nouvelle** vidéo. C'est la phase la plus longue d'un nouveau projet (environ 60 min en v1). Il faut donner à chaque agent son propre compte Metabase (`nouvel_utilisateur.py`) et son propre tableau de bord, et pouvoir démarrer une scène dans un état précis (`--start /url`, données préparées). C'est le prochain gros gain à aller chercher.
+
+## 3. État des améliorations
+
+| # | Amélioration | État | Détail |
+|---|---|---|---|
+| 1 | ~~Épingler la version de Metabase~~ | **abandonnée** | Adapter la démo à la version **actuelle** fait partie du travail. Voir PROCEDURE §3 bis. |
+| 2 | Environnement préinstallé | **fait** | `outils/installer.sh` (35 s). Ajouté au script de démarrage de l'environnement cloud. Instantané Metabase configuré (`demarrer_metabase.sh --instantane`, redémarrage en ~20 s). |
+| 3 | Storyboard automatique | **fait** | `storyboard.py` + complétion par l'agent en vision, **sans validation humaine** : la vidéo d'origine fait foi. |
+| 4 | Mode exploration | **fait** | `moteur.js --debug --explore` enregistre l'arbre d'accessibilité (`.aria.yml`) à chaque capture et en cas d'échec. |
+| 5 | Recalage doux | **fait** | Anchors au début **et** à la fin de chaque déplacement : seules les attentes sont compressées, le curseur garde sa vitesse naturelle (il montait jusqu'à ×3 en v1). |
+| 6 | 60 images/s | **réglable** | `config.json > capture_fps` et `montage.fps`. On reste à 30 par défaut : avec 4 cœurs, 60 i/s augmente le retard pendant la prise. |
+| 7 | Détection automatique des zooms | **fait** | `detecter_zooms.py` (19 s), précision ±0,1–0,2 s. Facteur mesuré ×2,00. Centre `"auto"` = position du curseur. Plus juste que le réglage manuel de la v1, qui avait 0,4 à 1,4 s d'avance. |
+| 8 | Flou de mouvement des zooms | **fait** | Intégration radiale sur la transformation de la caméra, comme l'original. |
+| 9 | Dates des données figées | **non faite** | La base d'exemple H2 est en lecture seule dans Metabase. Il faudrait une base Postgres d'exemple redatée. Écart accepté. |
+| 10 | Vitesse native ElevenLabs (`speed`) | **non nécessaire** | Avec un script adapté (≤ 14 caractères/s), l'accélération maximale est tombée à ×1,07, inaudible. |
+| 11 | Génération avec horodatage | **non faite** | Le calage par réplique suffit : décalage ≤ 0,15 s en v2. |
+| 12 | Dictionnaire de prononciation | **remplacé** | Vérification automatique par transcription (Whisper `medium`) et prise B si la prise A est mauvaise. Exemple : « T'as fan » → « Pas fan », sans nouveau crédit. |
+| 13 | Musique de fond | **vérifiée** | L'original n'en a pas (silence à -58 dB entre les phrases). À traiter si une vidéo en contient. |
+| 14 | ~~Vote sur la voix~~ | **abandonné** | Pas de validation humaine. La voix est fixée dans `config.json > voix`. |
+| 15 | Git LFS | **non fait** | Le proxy Git de l'environnement n'est pas testé avec LFS. À activer si le dépôt dépasse ~500 Mo. |
+| 16 | Fiche par vidéo | **fait** | `videos_fr/README.md` |
+| 17 | Commande `/traduire-video` | **fait** | `.claude/skills/traduire-video/SKILL.md` : l'orchestration complète avec sous-agents. |
+| — | Rendu en parallèle | **fait** | `rendu_parallele.py` : 3 min 05 au lieu de 8–9 min (×2,7), raccords vérifiés. |
+| — | Relevé fin des actions | **ajouté** | Images de l'original toutes les 0,25 s autour des actions douteuses. Les planches à 2 s de la v1 donnaient jusqu'à 1,5 s d'erreur. |
+
+## 4. Prochaines pistes
+
+1. **Scénario d'une nouvelle vidéo par plusieurs sous-agents** (voir §2), avec démarrage de scène dans un état donné.
+2. **Relevé automatique des instants de clic** sur l'original : détecter le curseur et l'animation de clic par différence d'images à 10 i/s, puis remplir `storyboard.actions[].t` sans planches.
+3. **Brouillon de `scenes.js` généré** à partir du storyboard et des arbres d'accessibilité (`--explore`), que l'agent corrige ensuite.
+4. **Plus de cœurs** (8 ou plus) : moins de retard pendant la prise, rendu ×2, et 60 i/s possible.

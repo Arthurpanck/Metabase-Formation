@@ -1,234 +1,239 @@
 {
- "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale",
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (benchmark)",
  "sous_titres": [
   [
    0.0,
-   1.58,
-   "Envie de voir ce que Metabase sait faire ?"
+   1.48,
+   "Découvrez Metabase :"
   ],
   [
-   2.26,
-   3.6,
-   "Ouvrez l'une de nos tables d'exemple"
+   1.48,
+   3.48,
+   "ouvrez une table d'exemple,"
   ],
   [
-   3.6,
-   4.9,
-   "dans « Bases de données »"
+   3.48,
+   5.4,
+   "dans « Bases de données »."
   ],
   [
    5.54,
-   7.0,
-   "(c'est aussi là que vous trouverez vos données"
+   8.01,
+   "Vos données y apparaîtront aussi,"
   ],
   [
-   7.0,
-   8.6,
-   "une fois vos bases de données connectées)"
+   8.01,
+   9.5,
+   "une fois connectées."
   ],
   [
    9.6,
-   12.2,
-   "Vous pouvez commencer à explorer directement ici,"
+   11.46,
+   "Explorez directement ici :"
   ],
   [
-   12.4,
-   14.44,
-   "par exemple voir la distribution des valeurs d'une colonne,"
+   11.46,
+   14.03,
+   "voyez la distribution d'une colonne,"
   ],
   [
-   14.9,
-   17.9,
-   "ou cliquer sur un en-tête de colonne pour filtrer toute la table."
+   14.03,
+   17.47,
+   "ou cliquez sur un en-tête pour\\Nfiltrer la table."
   ],
   [
    18.78,
-   21.08,
-   "Et si vous avez des questions plus complexes sur vos données,"
+   21.17,
+   "Pour des questions plus complexes,"
   ],
   [
-   21.2,
-   22.95,
-   "ouvrez notre éditeur de requêtes graphique,"
+   21.17,
+   23.98,
+   "ouvrez l'éditeur de requêtes graphique :"
   ],
   [
-   23.2,
-   25.76,
-   "où vous pouvez aussi joindre des données de plusieurs tables,"
+   23.98,
+   26.73,
+   "vous pouvez y joindre plusieurs tables,"
   ],
   [
-   25.76,
-   28.3,
-   "et créer des métriques et des résumés par colonne,"
+   26.73,
+   29.19,
+   "et résumer vos données par colonne,"
   ],
   [
-   28.3,
-   31.0,
+   29.19,
+   31.58,
    "comme des dates ou des catégories."
   ],
   [
    32.74,
-   34.4,
-   "Cliquez simplement sur Visualiser"
+   34.42,
+   "Cliquez sur Visualiser :"
   ],
   [
-   34.4,
-   36.5,
-   "et Metabase crée un superbe graphique pour vous !"
+   34.42,
+   36.94,
+   "Metabase crée un superbe graphique !"
   ],
   [
    37.04,
-   39.8,
-   "Metabase propose aussi une foule de visualisations !"
+   40.0,
+   "Et les visualisations sont nombreuses !"
   ],
   [
    40.1,
-   41.3,
+   41.52,
    "Pas fan des courbes ?"
   ],
   [
    41.62,
-   42.9,
+   43.12,
    "Passez en barres !"
   ],
   [
    43.22,
-   44.4,
-   "Envie d'empiler les barres ?"
-  ],
-  [
-   44.68,
-   46.0,
-   "C'est possible aussi !"
+   46.49,
+   "Empiler les barres ? C'est possible aussi !"
   ],
   [
    46.72,
-   48.2,
-   "Et une fois votre graphique terminé,"
+   48.92,
+   "Une fois votre graphique prêt,"
   ],
   [
-   48.42,
-   51.0,
-   "vous pouvez l'enregistrer et l'ajouter à un tableau de bord."
+   48.92,
+   51.79,
+   "enregistrez-le dans un tableau de bord."
   ],
   [
    52.06,
-   54.3,
-   "Si vous avez créé d'autres graphiques,"
+   54.45,
+   "Si vous avez d'autres graphiques,"
   ],
   [
-   54.64,
-   56.6,
-   "vous pouvez les ajouter aussi,"
+   54.45,
+   55.75,
+   "ajoutez-les aussi,"
   ],
   [
-   56.6,
-   59.4,
-   "puis les réorganiser ou les redimensionner à votre guise."
+   55.75,
+   58.93,
+   "puis réorganisez-les ou redimensionnez-les à"
+  ],
+  [
+   58.93,
+   60.09,
+   "votre guise."
   ],
   [
    60.14,
-   62.4,
-   "Vous pouvez aussi ajouter des filtres à votre tableau de bord."
+   63.02,
+   "Vous pouvez aussi ajouter des filtres."
   ],
   [
    63.12,
-   66.82,
-   "Il suffit de relier le filtre aux cartes du tableau de bord,"
+   65.15,
+   "Reliez le filtre aux cartes,"
   ],
   [
-   66.82,
-   69.3,
-   "et les graphiques se mettront à jour automatiquement"
+   65.15,
+   68.13,
+   "et les graphiques se mettent à jour selon"
   ],
   [
-   69.3,
-   71.2,
-   "selon les valeurs choisies."
+   68.13,
+   69.65,
+   "les valeurs choisies."
   ],
   [
    73.22,
-   75.85,
-   "Et les graphiques Metabase sont eux-mêmes interactifs :"
+   75.59,
+   "Les graphiques sont interactifs :"
   ],
   [
-   75.98,
-   78.64,
-   "vous pouvez par exemple zoomer sur une période"
+   75.59,
+   77.23,
+   "zoomez sur une période,"
   ],
   [
-   78.64,
-   81.9,
-   "ou cliquer sur une barre pour voir le détail des enregistrements."
+   77.23,
+   80.39,
+   "ou cliquez sur une barre pour voir le détail"
+  ],
+  [
+   80.39,
+   81.82,
+   "des enregistrements."
   ],
   [
    82.74,
-   84.1,
-   "Et une fois satisfait de votre tableau de bord,"
-  ],
-  [
-   84.28,
-   85.6,
-   "partagez-le !"
+   85.54,
+   "Tableau de bord prêt ? Partagez-le !"
   ],
   [
    85.9,
-   89.08,
-   "Créez un lien public ou un abonnement par e-mail"
+   87.45,
+   "Créez un lien public,"
   ],
   [
-   89.08,
-   91.2,
-   "pour envoyer le tableau de bord à intervalles réguliers."
+   87.45,
+   90.26,
+   "ou un abonnement e-mail pour l'envoyer"
+  ],
+  [
+   90.26,
+   91.46,
+   "régulièrement."
   ],
   [
    92.18,
-   93.9,
-   "Grâce à notre puissant éditeur de requêtes,"
+   94.85,
+   "Pas besoin de SQL pour créer de beaux"
   ],
   [
-   94.02,
-   97.3,
-   "pas besoin d'écrire du SQL pour créer de superbes graphiques interactifs,"
+   94.85,
+   96.51,
+   "graphiques interactifs…"
   ],
   [
-   97.44,
-   99.6,
+   96.51,
+   99.18,
    "mais Metabase a aussi un éditeur SQL."
   ],
   [
    99.92,
-   101.6,
-   "Sélectionnez simplement Nouveau,"
+   102.41,
+   "Cliquez sur Nouveau, Requête SQL,"
   ],
   [
-   101.6,
-   104.2,
-   "Requête SQL, et commencez à coder."
+   102.41,
+   103.99,
+   "et commencez à coder."
   ],
   [
    104.92,
-   107.8,
-   "Vous retrouvez les mêmes options de visualisation."
+   108.65,
+   "Vous retrouvez les mêmes options\\Nde visualisation."
   ],
   [
    109.78,
-   111.2,
+   111.5,
    "Ce n'est qu'un début."
   ],
   [
    111.6,
-   113.0,
-   "Metabase a bien plus à offrir,"
+   113.73,
+   "Metabase a bien plus à offrir :"
   ],
   [
-   113.18,
-   115.6,
-   "alors amusez-vous avec nos données d'exemple et explorez."
+   113.73,
+   115.92,
+   "explorez nos données d'exemple !"
   ],
   [
-   115.9,
-   117.4,
+   116.02,
+   117.95,
    "Bons tableaux de bord !"
   ]
  ]
