@@ -31,7 +31,7 @@ python3 outils/analyse/transcrire.py videos_en/X.mp4 travail/transcription.json 
 
 - **Regardez les planches** : un agent multimodal lit les PNG. Notez chaque action (clic, survol, saisie, glisser), son instant et sa cible, ainsi que les **zooms caméra**, les **coupes** et les **fondus**.
 - La transcription donne les phrases avec un horodatage par mot. Ce sont les **instants de référence** du minutage.
-- Écrivez un **storyboard** sous forme de tableau `temps → action → cible → texte dit`, puis gardez-le sous les yeux.
+- Lancez `detecter_zooms.py` puis `storyboard.py` : ils produisent `projets/<slug>/storyboard.json` (phrases, zooms, changements d'écran). L'agent le complète **lui-même** en lisant les planches : actions, instants, cibles. **Pas de validation humaine** : la vidéo d'origine fait foi.
 
 Contrôle : chaque phrase de la voix correspond à une action visible.
 
@@ -76,6 +76,17 @@ node outils/enregistrement/moteur.js projets/<slug> --debug --scene table # une 
 Contrôle : le mode `--debug` va jusqu'à `TERMINÉ` **deux fois de suite**, après un `--reset`.
 
 ---
+
+## 3 bis. Adapter à la version actuelle de Metabase
+
+L'objectif n'est **pas** de reproduire une ancienne version. La vidéo française montre le **Metabase d'aujourd'hui**, en français. Quand l'interface a changé depuis l'original :
+
+- **Même intention, nouveau chemin.** Faites la même démonstration avec les écrans actuels, même si le parcours diffère. Exemple (0.65) : l'original fait « Enregistrer → ajouter au tableau de bord », la version actuelle enregistre directement dans le tableau de bord.
+- **Étape en plus** (par exemple choisir la base avant la table dans la fenêtre de jointure) : faites-la plus vite, en raccourcissant les déplacements (`dur: 0.3-0.5`), pour que l'action principale tombe toujours sur son instant d'origine.
+- **Étape en moins** : gardez le curseur actif (survol de l'élément suivant) pour ne pas laisser de temps mort.
+- **Bouton renommé ou déplacé** : suivez les libellés français actuels. La voix suit l'interface : si l'écran affiche « Résumer », le texte dit « Résumer ».
+- **Nouvelle fonction visible** (Metabot, IA, etc.) : ne la montrez pas, sauf si elle remplace une action de l'original.
+- Notez chaque écart de version dans `videos_fr/README.md` (colonne « écarts ») et dans le RETEX.
 
 ## 4. Enregistrer
 

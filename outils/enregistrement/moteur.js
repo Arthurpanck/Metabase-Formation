@@ -6,7 +6,7 @@
  * Usage :
  *   node moteur.js <dossier_projet> --debug                  # test rapide headless, captures d'écran par étape
  *   node moteur.js <dossier_projet> --record raw.mkv         # vrai enregistrement (DISPLAY obligatoire, Xvfb)
- *   options : --scene a,b   (ne jouer que certaines scènes, debug)   --dbg dossier   --start /url
+ *   options : --scene a,b (scènes choisies)  --dbg dossier  --start /url  --explore (arbre d'accessibilité .aria.yml à chaque capture)
  *
  * Le dossier projet contient :
  *   config.json  : { base, user, password, viewport:{w,h}, dpr, chrome_ui_px, locale }
@@ -27,6 +27,7 @@ const DEBUG = !!opt('--debug', false);
 const RECORD = opt('--record', null);
 const DBG = opt('--dbg', path.join(projet, 'debug'));
 const ONLY = opt('--scene', null);
+const EXPLORE = !!opt('--explore', false); // sauvegarde l'arbre d'accessibilité à chaque capture (aide à trouver les sélecteurs)
 const cfg = JSON.parse(fs.readFileSync(path.join(projet, 'config.json')));
 const BASE = cfg.base || 'http://localhost:3000';
 const VW = cfg.viewport?.w || 1600, VH = cfg.viewport?.h || 900, DPR = cfg.dpr || 1.5;
@@ -44,9 +45,14 @@ async function at(t) {
   const w = T0 + t * 1000 - Date.now();
   if (w > 0) await sleep(w); else if (w < -400) log(`RETARD ${(-w / 1000).toFixed(2)}s pour t=${t}`);
 }
-/** note "l'action prévue à t s'est produite maintenant" -> recalage au montage */
-function anchor(t) { if (t > 0) anchors.push([t, (Date.now() - T0) / 1000]); }
-async function shot(n) { if (!DEBUG) return; await sleep(700); await page.screenshot({ path: `${DBG}/${String(++step).padStart(2, '0')}_${n}.png` }); }
+/** note "l'action prévue à t s'est produite maintenant" (+ position du curseur) -> recalage et zooms auto au montage */
+function anchor(t) { if (t > 0) anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); }
+async function shot(n) {
+  if (!DEBUG) return; await sleep(700);
+  const f = `${DBG}/${String(++step).padStart(2, '0')}_${n}`;
+  await page.screenshot({ path: f + '.png' });
+  if (EXPLORE) fs.writeFileSync(f + '.aria.yml', await page.locator('body').ariaSnapshot().catch(e => String(e)));
+}
 
 /** déplacement de souris en arc avec easing (ce que "voit" le curseur factice) */
 async function moveTo(x, y, dur = 0.7) {
@@ -75,6 +81,7 @@ async function clickAt(t, loc, o = {}) {
   const dur = o.dur ?? 0.8;
   await at(t - dur);
   const p = o.xy || await box(loc, o.ox, o.oy);
+  anchor(t - dur); // début du déplacement : le montage ne compresse que les attentes, pas le mouvement du curseur
   await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
   anchor(t);
   await sleep(o.pause ?? 100);
@@ -90,6 +97,7 @@ async function clickAt(t, loc, o = {}) {
 async function hoverAt(t, loc, o = {}) {
   const dur = o.dur ?? 0.8; await at(t - dur);
   const p = o.xy || await box(loc, o.ox, o.oy);
+  anchor(t - dur);
   await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
   anchor(t);
 }
@@ -101,6 +109,7 @@ async function dragAt(t, from, to, dur = 1.0) {
   await page.mouse.down(); await sleep(150);
   await moveTo(to.x, to.y, DEBUG ? 0.8 : dur);
   await sleep(150); await page.mouse.up();
+  if (t > 0) anchor(t + 1.05 + dur); // fin du geste
 }
 /** frappe lettre par lettre ; Escape avant chaque Entrée pour fermer l'autocomplétion des éditeurs de code */
 async function typeLines(t, lines, msPerChar = 26) {
@@ -146,7 +155,7 @@ async function main() {
   let ff = null;
   if (RECORD) {
     const W = Math.round(VW * DPR), H = Math.round(VH * DPR), yoff = Math.round(CHROME_UI * DPR) + (cfg.capture_yoff_extra || 0);
-    ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', '30', '-video_size', `${W}x${H}`,
+    ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(cfg.capture_fps || 30), '-video_size', `${W}x${H}`,
       '-i', `${process.env.DISPLAY}.0+0,${yoff}`, '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p', RECORD], { stdio: ['pipe', 'inherit', 'inherit'] });
     const tff = Date.now();
     await sleep(2000);
@@ -166,6 +175,7 @@ async function main() {
   } catch (e) {
     log('ÉCHEC', e.message.split('\n')[0]);
     await page.screenshot({ path: `${DBG}/ECHEC.png` });
+    fs.writeFileSync(`${DBG}/ECHEC.aria.yml`, await page.locator('body').ariaSnapshot().catch(e => String(e)));
   }
   fs.writeFileSync(path.join(projet, DEBUG ? 'anchors.debug.json' : 'anchors.json'), JSON.stringify(anchors));
   await sleep(DEBUG ? 0 : 2500);

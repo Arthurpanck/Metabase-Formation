@@ -123,7 +123,6 @@ module.exports = (M) => {
       await hoverAt(73.0, null, { xy: { x: bc.x + bc.width * 0.62, y: bc.y + bc.height * 0.62 }, dur: 1.2 });
       const u0 = page.url();
       await dragAt(74.4, { x: bc.x + bc.width * 0.26, y: bc.y + bc.height * 0.45 }, { x: bc.x + bc.width * 0.70, y: bc.y + bc.height * 0.45 }, 1.3);
-      anchor(76.6); // fin du glisser : point de calage supplémentaire pour le montage
       await sleep(700);
       if (page.url() === u0) { log('nouvel essai du zoom'); await dragAt(0, { x: bc.x + bc.width * 0.27, y: bc.y + bc.height * 0.40 }, { x: bc.x + bc.width * 0.70, y: bc.y + bc.height * 0.40 }, 0.8); }
       await page.getByText('Doohickey', { exact: true }).first().waitFor({ timeout: 20000 }); await sleep(800); await shot('zoom');

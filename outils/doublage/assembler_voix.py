@@ -18,13 +18,13 @@ clips = []
 for i in range(len(T)):
     src = os.path.join(clips_dir, f'{i + 1:02d}.mp3'); dst = os.path.join(tmp, f'{i + 1:02d}.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af',
-        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse',
+        'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse',
         '-ar', '44100', '-ac', '1', dst], check=True)
     clips.append(dst)
 sched, prev_end = [], -1
 for i, f in enumerate(clips):
     d = dur(f)
-    start = max(T[i], prev_end + 0.15) if i else max(T[0], 0.15)
+    start = max(T[i] - 0.06, prev_end + 0.15) if i else max(T[0], 0.1)  # -0.06 : compense les 80 ms de silence conservés
     nxt = T[i + 1] if i + 1 < len(T) else END - 1.5
     avail = nxt - start - 0.12
     tempo = min(TMAX, d / max(avail, 0.1)) if d > avail else 1.0
