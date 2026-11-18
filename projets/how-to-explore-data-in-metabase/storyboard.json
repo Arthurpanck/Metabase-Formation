@@ -1,0 +1,489 @@
+{
+ "source": "videos_en/002_Debutant_How_to_explore_data_in_Metabase_Getting_started_with_Metabase.mp4",
+ "duree": 424.09,
+ "phrases": [
+  {
+   "t": 0.6,
+   "fin": 8.96,
+   "texte_en": "Hey everyone, this is Abbot from Metabase, and in this video, I will show you how to navigate Metabase to find the data and the information you need."
+  },
+  {
+   "t": 9.68,
+   "fin": 13.9,
+   "texte_en": "First off, let's talk about one of my favorite tools, the Command Palette."
+  },
+  {
+   "t": 14.42,
+   "fin": 18.38,
+   "texte_en": "You can open it by pressing Command K, or Ctrl K for Windows."
+  },
+  {
+   "t": 18.9,
+   "fin": 31.14,
+   "texte_en": "It is super handy because it lets you quickly access recent items, stuff you have opened it before, or perform actions like creating a new question, or a new SQL query, and your dashboard, and other things."
+  },
+  {
+   "t": 31.74,
+   "fin": 38.38,
+   "texte_en": "Now let's jump in and search for the same database that comes with Metabase, assuming your admin hasn't disabled them for you."
+  },
+  {
+   "t": 39.04,
+   "fin": 42.18,
+   "texte_en": "As you type, all the related items will pop up."
+  },
+  {
+   "t": 42.36,
+   "fin": 51.36,
+   "texte_en": "For example, the tables inside this database, like the orders or people, and other asked questions that used from this database."
+  },
+  {
+   "t": 52.22,
+   "fin": 56.22,
+   "texte_en": "Now the Command Palette allows you to view and filter these results."
+  },
+  {
+   "t": 56.22,
+   "fin": 68.82,
+   "texte_en": "This will open a new page where you can narrow your search here on the right side, you can filter your search by content type, such as like a dashboard, or question, or if it was a model."
+  },
+  {
+   "t": 69.44,
+   "fin": 81.9,
+   "texte_en": "You can also filter by creators, for example, if your colleague creates a dashboard and you forget the name of the dashboard, you can just put the name of your colleague, or you can filter by creation time, or last edit time."
+  },
+  {
+   "t": 82.34,
+   "fin": 83.76,
+   "texte_en": "Now let's open the same database."
+  },
+  {
+   "t": 83.76,
+   "fin": 87.5,
+   "texte_en": "Here we can see all the tables inside it."
+  },
+  {
+   "t": 87.56,
+   "fin": 94.02,
+   "texte_en": "We will come back to this, but I want to show you that all these tables are located in the databases."
+  },
+  {
+   "t": 95.0,
+   "fin": 100.86,
+   "texte_en": "And here, in the sidebar, you can see the browse section under it, we have the databases."
+  },
+  {
+   "t": 101.44,
+   "fin": 105.6,
+   "texte_en": "And if you press on it, you will see all the connected databases linked to Metabase."
+  },
+  {
+   "t": 106.1,
+   "fin": 110.68,
+   "texte_en": "For this demo, we have only the sample database, I didn't connect my database to any data source."
+  },
+  {
+   "t": 111.4,
+   "fin": 114.66,
+   "texte_en": "And also under the browse section, we have models."
+  },
+  {
+   "t": 115.24,
+   "fin": 122.82,
+   "texte_en": "Now, models are super useful because they are pre-quarried data that you can use without having to query from scratch."
+  },
+  {
+   "t": 123.36,
+   "fin": 132.26,
+   "texte_en": "And with Metabase Pro and Enterprise, you can verify models to ensure that all your teams are using the correct model."
+  },
+  {
+   "t": 132.6,
+   "fin": 142.06,
+   "texte_en": "You can filter to show only verified model by pressing on this filter button, only show verified models, and you can see that we have some other space here."
+  },
+  {
+   "t": 142.62,
+   "fin": 148.3,
+   "texte_en": "Now, let's go back to the orders table to see how we can get detailed information and manage metadata."
+  },
+  {
+   "t": 149.06,
+   "fin": 154.64,
+   "texte_en": "Let's use the command palette, press command K, and type orders, let's open it."
+  },
+  {
+   "t": 154.9,
+   "fin": 155.58,
+   "texte_en": "Here we are."
+  },
+  {
+   "t": 156.1,
+   "fin": 158.62,
+   "texte_en": "Wow, that was so fast using the command palette."
+  },
+  {
+   "t": 158.72,
+   "fin": 160.4,
+   "texte_en": "I really advise you to use it every time."
+  },
+  {
+   "t": 160.96,
+   "fin": 166.26,
+   "texte_en": "So now here, in this order table, we have the columns, the records."
+  },
+  {
+   "t": 166.66,
+   "fin": 169.22,
+   "texte_en": "But what if we want to learn about this table?"
+  },
+  {
+   "t": 169.44,
+   "fin": 171.14,
+   "texte_en": "What are the type of these columns?"
+  },
+  {
+   "t": 171.42,
+   "fin": 173.84,
+   "texte_en": "Let's say you want to add some description for it."
+  },
+  {
+   "t": 174.26,
+   "fin": 178.4,
+   "texte_en": "To do so, navigate to the database where the table is located."
+  },
+  {
+   "t": 178.8,
+   "fin": 180.64,
+   "texte_en": "Here it is in the sample database."
+  },
+  {
+   "t": 181.34,
+   "fin": 185.5,
+   "texte_en": "And press on the book icon, learn about this table."
+  },
+  {
+   "t": 186.02,
+   "fin": 190.5,
+   "texte_en": "This will open a page with all the details about this table."
+  },
+  {
+   "t": 190.7,
+   "fin": 205.66,
+   "texte_en": "For example, we have here why this table is interesting, or maybe you can add some awareness in how to use this table, which is helpful if you have new members joining and you need to ensure that they use the table correctly."
+  },
+  {
+   "t": 206.18,
+   "fin": 211.56,
+   "texte_en": "And you can edit all this information by pressing here, we can save it."
+  },
+  {
+   "t": 211.7,
+   "fin": 221.72,
+   "texte_en": "Also meta base gives you potentially useful questions, such as the count of order, which is useful depending on the data type of this table."
+  },
+  {
+   "t": 222.4,
+   "fin": 228.86,
+   "texte_en": "Additionally, you can view the metadata for the fields in this table by clicking fields in this table."
+  },
+  {
+   "t": 229.2,
+   "fin": 233.2,
+   "texte_en": "This includes fields name, fields type and data type."
+  },
+  {
+   "t": 233.76,
+   "fin": 239.36,
+   "texte_en": "And if you want to make changes, simply press on the edit button to update the field name or its type."
+  },
+  {
+   "t": 239.44,
+   "fin": 250.06,
+   "texte_en": "For example, you might want to change a field type from text to date if you realize the field contains dates, or you can rename a field to better reflect its current use."
+  },
+  {
+   "t": 250.06,
+   "fin": 254.66,
+   "texte_en": "Another cool feature is viewing questions about this table."
+  },
+  {
+   "t": 255.02,
+   "fin": 259.64,
+   "texte_en": "This shows all the queries or questions done on this table."
+  },
+  {
+   "t": 260.42,
+   "fin": 265.78,
+   "texte_en": "And you can see that we have a lot of items here and things can get pretty messy."
+  },
+  {
+   "t": 266.44,
+   "fin": 270.1,
+   "texte_en": "To organize them, you need to use collection."
+  },
+  {
+   "t": 270.8,
+   "fin": 276.58,
+   "texte_en": "Think of this collection like folders or directories where you can store your items."
+  },
+  {
+   "t": 276.58,
+   "fin": 291.24,
+   "texte_en": "To access collections, click on the sidebar, here we have collections, and to create a new collection, you can press on the three dots, press on new collection, or use the command palette, which is way easier and faster."
+  },
+  {
+   "t": 291.86,
+   "fin": 297.98,
+   "texte_en": "Just type in new collection, and if you press enter, this will create a collection for you."
+  },
+  {
+   "t": 298.32,
+   "fin": 301.9,
+   "texte_en": "Now let's open this example collection, let's explore the collection together."
+  },
+  {
+   "t": 302.56,
+   "fin": 304.48,
+   "texte_en": "And we have this example one here."
+  },
+  {
+   "t": 304.84,
+   "fin": 314.06,
+   "texte_en": "Now you can see we have a pinned dashboard and a pinned model, and down here we have all the related questions, charts, models, and other items."
+  },
+  {
+   "t": 314.64,
+   "fin": 319.24,
+   "texte_en": "So to customize and organize your collection, you can pin them or bookmark them."
+  },
+  {
+   "t": 320.06,
+   "fin": 323.64,
+   "texte_en": "For example, here we have this question about the best selling product."
+  },
+  {
+   "t": 324.04,
+   "fin": 326.64,
+   "texte_en": "You can pin this question to keep it easily accessible."
+  },
+  {
+   "t": 327.28,
+   "fin": 333.68,
+   "texte_en": "Press on the three dots and pin this, and it will be pinned as a chart here at the top."
+  },
+  {
+   "t": 333.68,
+   "fin": 337.46,
+   "texte_en": "So every time I open this collection, I will see it on the top."
+  },
+  {
+   "t": 338.38,
+   "fin": 346.44,
+   "texte_en": "Also, if you prefer, you can turn off the visualization, press here, and the pin item will appear as a card instead."
+  },
+  {
+   "t": 347.08,
+   "fin": 354.36,
+   "texte_en": "Also, if you want to access this question frequently, you can bookmark it by also clicking on the three dots and selecting bookmark."
+  },
+  {
+   "t": 354.9,
+   "fin": 357.5,
+   "texte_en": "Now this question will be appearing on the sidebar."
+  },
+  {
+   "t": 358.1,
+   "fin": 361.84,
+   "texte_en": "So wherever you are in Metabase, you can access it directly from the sidebar."
+  },
+  {
+   "t": 362.72,
+   "fin": 373.3,
+   "texte_en": "And in Collection, you can upload your CSV files where this feature allows you to append the new data to the existing collection or create new ones from scratch."
+  },
+  {
+   "t": 374.26,
+   "fin": 381.66,
+   "texte_en": "And additionally, you can make Collection official, a feature available only for Metabase Pro and Enterprise users."
+  },
+  {
+   "t": 382.44,
+   "fin": 393.16,
+   "texte_en": "Speaking of Metabase Pro and Enterprise, you will have access to Metabase Analytics, which provides detailed information about how your team is using Metabase."
+  },
+  {
+   "t": 393.68,
+   "fin": 406.8,
+   "texte_en": "For example, you can see the most viewed content, get an overview of your dashboards, access useful data like activity logs and dashboard subscription and other useful metrics."
+  },
+  {
+   "t": 407.48,
+   "fin": 412.8,
+   "texte_en": "And that's how you can navigate Metabase to find the data you're interested in."
+  },
+  {
+   "t": 413.0,
+   "fin": 415.7,
+   "texte_en": "Give it a try and explore all the features we have covered."
+  },
+  {
+   "t": 415.7,
+   "fin": 418.24,
+   "texte_en": "Thanks for watching and see you in the next one!"
+  }
+ ],
+ "zooms": [
+  [
+   59.4,
+   59.9,
+   84.2,
+   84.6,
+   1.662
+  ],
+  [
+   181.6,
+   181.8,
+   185.7,
+   186.0,
+   2.001
+  ],
+  [
+   190.6,
+   190.8,
+   203.3,
+   203.6,
+   2.001
+  ],
+  [
+   231.2,
+   231.5,
+   239.6,
+   240.0,
+   2.0
+  ],
+  [
+   290.3,
+   290.5,
+   295.3,
+   295.7,
+   1.997
+  ],
+  [
+   327.0,
+   327.4,
+   330.5,
+   331.0,
+   2.0
+  ],
+  [
+   341.5,
+   341.8,
+   344.3,
+   344.7,
+   2.001
+  ],
+  [
+   352.4,
+   352.6,
+   357.8,
+   358.3,
+   1.717
+  ],
+  [
+   365.3,
+   365.8,
+   372.7,
+   372.8,
+   1.999
+  ],
+  [
+   374.6,
+   375.0,
+   378.5,
+   379.0,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.808,
+   0.126
+  ],
+  [
+   0.558,
+   0.384
+  ],
+  [
+   0.451,
+   0.379
+  ],
+  [
+   0.773,
+   0.132
+  ],
+  [
+   0.526,
+   0.86
+  ],
+  [
+   0.863,
+   1.023
+  ],
+  [
+   0.401,
+   0.126
+  ],
+  [
+   0.182,
+   0.281
+  ],
+  [
+   0.863,
+   0.028
+  ],
+  [
+   0.863,
+   0.028
+  ]
+ ],
+ "fondus": [
+  [
+   101.0,
+   106.4
+  ],
+  [
+   284.4,
+   288.0
+  ],
+  [
+   418.5,
+   423.9
+  ]
+ ],
+ "fenetre_ref": [
+  220,
+  88,
+  1476,
+  860
+ ],
+ "changements_ecran": [
+  15.0,
+  35.6,
+  36.2,
+  37.6,
+  57.4,
+  149.8,
+  151.8,
+  154.0,
+  184.6,
+  289.6,
+  292.8,
+  294.0,
+  294.6,
+  300.4,
+  354.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
