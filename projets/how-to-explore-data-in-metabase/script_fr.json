@@ -1,0 +1,261 @@
+{
+ "_doc": "Doublage FR de « How to explore data in Metabase | Getting started with Metabase » (voix Clémence). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (les phrases 27-29 sont fusionnées). Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.5.1) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Écrit en voyant les 66 planches de travail/how-to-explore-data-in-metabase/contexte/. Écarts reformulés : palette vide sans actions (elles n'apparaissent qu'en tapant) ; 1 seul résultat pour « sample database » ; pas de filtre des modèles vérifiés (Pro/Enterprise) ; épingles toujours en cartes (plus de « Don't show visualization ») ; « Bookmark » = « Ajouter aux favoris » ; « Make collection official » absent (Pro/Enterprise) ; « Metabase analytics » = « Analyses d'utilisation » ; pas de prénom pour la présentatrice.",
+ "repliques": [
+  {
+   "t": 0.6,
+   "texte": "Bonjour à tous ! Dans cette vidéo, voyons comment naviguer dans Metabase pour trouver les données dont vous avez besoin."
+  },
+  {
+   "t": 9.68,
+   "texte": "D'abord, un de mes outils préférés : la palette de commandes."
+  },
+  {
+   "t": 14.42,
+   "texte": "Ouvrez-la avec Ctrl+K, ou Cmd+K sur Mac."
+  },
+  {
+   "t": 18.9,
+   "texte": "C'est très pratique : on y retrouve ses « Récents », les éléments déjà ouverts, et, en tapant, des actions : nouvelle question, nouvelle requête SQL, nouveau tableau de bord…"
+  },
+  {
+   "t": 31.74,
+   "texte": "Cherchons la base d'exemple fournie avec Metabase, si votre admin ne l'a pas désactivée."
+  },
+  {
+   "t": 39.04,
+   "texte": "Dès la saisie, les résultats apparaissent."
+  },
+  {
+   "t": 42.36,
+   "texte": "Ici, un seul résultat : la « Sample Database ». Mais la recherche trouve aussi des tables et les questions qui les utilisent."
+  },
+  {
+   "t": 52.22,
+   "texte": "La palette permet de voir et filtrer ces résultats."
+  },
+  {
+   "t": 56.22,
+   "texte": "Une nouvelle page s'ouvre pour affiner la recherche. À droite, filtrez par « Type de contenu » : « Tableau de bord », « Question » ou « Modèle »."
+  },
+  {
+   "t": 69.44,
+   "texte": "Ou par « Créateur » : vous avez oublié le nom du tableau de bord d'un collègue ? Indiquez son nom. Ou encore par « Date de création » ou « Date de dernière modification »."
+  },
+  {
+   "t": 82.34,
+   "texte": "Ouvrons la base."
+  },
+  {
+   "t": 83.76,
+   "texte": "Voici toutes les tables qu'elle contient."
+  },
+  {
+   "t": 87.56,
+   "texte": "On y reviendra, mais notez que toutes ces tables se rangent sous « Bases de données »."
+  },
+  {
+   "t": 95.0,
+   "texte": "Dans la barre latérale, la section « Données » contient « Bases de données »."
+  },
+  {
+   "t": 101.44,
+   "texte": "Un clic, et voici toutes les bases connectées à Metabase."
+  },
+  {
+   "t": 106.1,
+   "texte": "Ici, seule la base d'exemple : je n'ai connecté aucune autre source."
+  },
+  {
+   "t": 111.4,
+   "texte": "Toujours dans « Données », il y a les « Modèles »."
+  },
+  {
+   "t": 115.24,
+   "texte": "Les modèles sont très utiles : ce sont des données déjà préparées, à utiliser sans repartir de zéro."
+  },
+  {
+   "t": 123.36,
+   "texte": "Avec Metabase Pro et Enterprise, on peut aussi marquer des modèles comme vérifiés, pour que vos équipes utilisent les bons."
+  },
+  {
+   "t": 132.6,
+   "texte": "On peut alors filtrer pour n'afficher que ceux-là. Ici, la colonne « Collection » indique où chaque modèle est rangé."
+  },
+  {
+   "t": 142.62,
+   "texte": "Revenons à la table Orders, pour voir ses détails et gérer ses métadonnées."
+  },
+  {
+   "t": 149.06,
+   "texte": "Passons par la palette : Ctrl+K, je tape order, et j'ouvre la table."
+  },
+  {
+   "t": 154.9,
+   "texte": "Et voilà !"
+  },
+  {
+   "t": 156.1,
+   "texte": "Super rapide, avec la palette !"
+  },
+  {
+   "t": 158.72,
+   "texte": "Je vous la recommande !"
+  },
+  {
+   "t": 160.96,
+   "texte": "Dans cette table Orders, on voit les colonnes et les lignes."
+  },
+  {
+   "t": 166.66,
+   "texte": "Mais comment en savoir plus sur cette table, le type de ses colonnes, ou lui ajouter une description ?"
+  },
+  {
+   "t": 174.26,
+   "texte": "Pour cela, allez dans la base qui contient la table."
+  },
+  {
+   "t": 178.8,
+   "texte": "Ici, la « Sample Database »."
+  },
+  {
+   "t": 181.34,
+   "texte": "Puis l'icône livre : « En savoir plus sur cette table »."
+  },
+  {
+   "t": 186.02,
+   "texte": "Une page s'ouvre, avec tous les détails de cette table."
+  },
+  {
+   "t": 190.7,
+   "texte": "Par exemple, « Pourquoi cette table est intéressante », ou « Points à connaître à propos de cette table » : des conseils d'utilisation, précieux quand de nouveaux membres arrivent et doivent bien l'utiliser."
+  },
+  {
+   "t": 206.18,
+   "texte": "Pour tout modifier, cliquez sur « Modifier », puis « Sauvegarder »."
+  },
+  {
+   "t": 211.7,
+   "texte": "Metabase propose aussi des « Questions potentiellement utiles », comme « Nombre de Orders », pratiques selon le type de données de la table."
+  },
+  {
+   "t": 222.4,
+   "texte": "Vous pouvez aussi voir les métadonnées des champs en cliquant sur « Champs de cette table »."
+  },
+  {
+   "t": 229.2,
+   "texte": "On y voit le nom du champ, son type, et le type de données."
+  },
+  {
+   "t": 233.76,
+   "texte": "Pour changer un nom ou un type, cliquez simplement sur « Modifier »."
+  },
+  {
+   "t": 239.44,
+   "texte": "Par exemple, changer le type d'un champ texte en date s'il contient des dates, ou le renommer pour mieux refléter son usage."
+  },
+  {
+   "t": 250.06,
+   "texte": "Autre fonction pratique : « Questions sur cette table »."
+  },
+  {
+   "t": 255.02,
+   "texte": "On y voit toutes les questions, ou requêtes, faites sur cette table."
+  },
+  {
+   "t": 260.42,
+   "texte": "Il y en a beaucoup, et ça peut vite devenir le désordre."
+  },
+  {
+   "t": 266.44,
+   "texte": "Pour les ranger, on utilise les collections."
+  },
+  {
+   "t": 270.8,
+   "texte": "Voyez-les comme des dossiers où ranger vos éléments."
+  },
+  {
+   "t": 276.58,
+   "texte": "Pour y accéder, ouvrez la barre latérale : voici les « Collections ». Pour en créer une, utilisez le bouton « Créer une nouvelle collection », ou la palette : c'est bien plus simple et rapide."
+  },
+  {
+   "t": 291.86,
+   "texte": "Tapez nouvelle collection, puis Entrée sur « Nouvelle collection » pour la créer."
+  },
+  {
+   "t": 298.32,
+   "texte": "Ouvrons la collection « Exemples » pour l'explorer."
+  },
+  {
+   "t": 302.56,
+   "texte": "La voici."
+  },
+  {
+   "t": 304.84,
+   "texte": "On y voit un modèle et un tableau de bord épinglés, et plus bas, tous les autres éléments : questions, graphiques, modèles…"
+  },
+  {
+   "t": 314.64,
+   "texte": "Pour l'organiser, épinglez vos éléments ou ajoutez-les aux favoris."
+  },
+  {
+   "t": 320.06,
+   "texte": "Prenons la question « Produits les plus vendus »."
+  },
+  {
+   "t": 324.04,
+   "texte": "Épinglez-la pour l'avoir sous la main."
+  },
+  {
+   "t": 327.28,
+   "texte": "Cliquez sur les trois points, puis « Épingler ceci » : la voici en carte, en haut."
+  },
+  {
+   "t": 333.68,
+   "texte": "Elle restera en haut à chaque ouverture de la collection."
+  },
+  {
+   "t": 338.38,
+   "texte": "Ici, un élément épinglé s'affiche en carte compacte, et son menu permet aussi de le « Désépingler »."
+  },
+  {
+   "t": 347.08,
+   "texte": "Pour accéder souvent à cette question, ouvrez aussi les trois points et choisissez « Ajouter aux favoris »."
+  },
+  {
+   "t": 354.9,
+   "texte": "La voici dans la barre latérale."
+  },
+  {
+   "t": 358.1,
+   "texte": "Partout dans Metabase, elle est là, sous « Favoris »."
+  },
+  {
+   "t": 362.72,
+   "texte": "Dans une collection, « Importer des données » permet de charger des fichiers CSV, pour ajouter des données à une table existante ou en créer une nouvelle."
+  },
+  {
+   "t": 374.26,
+   "texte": "Avec Metabase Pro et Enterprise, ce menu permet aussi de rendre une collection officielle."
+  },
+  {
+   "t": 382.44,
+   "texte": "Avec Metabase Pro et Enterprise, vous accédez aussi aux « Analyses d'utilisation » : comment votre équipe utilise Metabase, en détail."
+  },
+  {
+   "t": 393.68,
+   "texte": "Par exemple : le « Contenu le plus consulté », la « Vue d'ensemble d'un tableau de bord », le « Journal d'activité », les « Abonnements aux tableaux de bord », et bien d'autres indicateurs."
+  },
+  {
+   "t": 407.48,
+   "texte": "Voilà comment trouver dans Metabase les données qui vous intéressent."
+  },
+  {
+   "t": 413.0,
+   "texte": "À vous d'explorer, maintenant !"
+  },
+  {
+   "t": 415.7,
+   "texte": "Merci de votre attention, à bientôt !"
+  }
+ ]
+}
