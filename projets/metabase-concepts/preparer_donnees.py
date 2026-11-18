@@ -129,10 +129,18 @@ def etat_initial_exemple(ids):
                                                 "collection_position": 3})
 
 
+def disposer_campagnes(ids):
+    """« Performance des campagnes » dans l'ordre de l'original : tunnel + abonnements, puis Sankey, puis sièges + fiche"""
+    L = [(6, 0, 0, 14, 7), (16, 0, 14, 10, 7), (11, 7, 0, 24, 7), (14, 14, 0, 14, 7), (23, 14, 14, 10, 7)]
+    api('PUT', f"/dashboard/{ids['campagnes']}", {"dashcards": [{"id": -(i + 1), "card_id": c, "row": r, "col": co, "size_x": sx,
+        "size_y": sy, "visualization_settings": {}, "parameter_mappings": [], "series": []} for i, (c, r, co, sx, sy) in enumerate(L)]})
+
+
 # ------------------------------------------------------------------ --reset
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
     etat_initial_exemple(ids)
+    disposer_campagnes(ids)
     # tableau de bord en cours de construction au début de la vidéo : une seule carte (jauge)
     api('PUT', f"/dashboard/{ids['stats']}", {"dashcards": [{"id": -1, "card_id": 22, "row": 0, "col": 0, "size_x": 8, "size_y": 6,
                                                              "visualization_settings": {}, "parameter_mappings": [], "series": []}], "tabs": []})
@@ -202,6 +210,8 @@ camp = api('POST', '/dashboard', {"name": "Performance des campagnes", "collecti
                                   "description": "Vue d'ensemble des données d'exemple et de ventes fictives"})['id']
 api('PUT', f'/dashboard/{camp}', {"width": "fixed", "collection_position": 1,
                                   "dashcards": remise_a_plat(dashcards_de(ex, 3, cartes={6, 16, 11, 14, 23}))})
+ids['campagnes'] = camp
+disposer_campagnes(ids)
 stats = api('POST', '/dashboard', {"name": "Statistiques clients", "collection_id": exemples})['id']
 
 # --- modèles (collection Exemples) ---
