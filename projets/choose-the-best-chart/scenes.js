@@ -43,11 +43,15 @@ module.exports = (M) => {
   const carte = (titre) => titre ? P().getByTestId('dashcard').filter({ hasText: titre }).first() : P().getByTestId('dashcard').first();
   /** centre d'un texte SVG du graphique (étiquette de valeur, d'axe, de nœud), dans une carte donnée */
   async function txt(s, o = {}) {
-    const p = await carte(o.carte).evaluate((c, s) => {
-      const t = [...c.querySelectorAll('svg text')].filter(e => e.textContent.trim() === s);
-      if (!t.length) return null;
-      const r = t[0].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
-    }, s);
+    let p = null;
+    for (let i = 0; i < 60 && !p; i++) {   // attend le rendu (onglet tout juste ouvert, prise sous charge) : 15 s max
+      p = await carte(o.carte).evaluate((c, s) => {
+        const t = [...c.querySelectorAll('svg text')].filter(e => e.textContent.trim() === s);
+        if (!t.length) return null;
+        const r = t[0].getBoundingClientRect(); return r.width ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null;
+      }, s).catch(() => null);
+      if (!p) await sleep(250);
+    }
     if (!p) throw new Error(`texte « ${s} » introuvable`);
     return { x: p.x + (o.dx || 0), y: p.y + (o.dy || 0) };
   }
@@ -58,6 +62,7 @@ module.exports = (M) => {
   }
   /** point (x, y) en unités des axes d'un nuage de points, à partir des graduations */
   async function val(x, y, o = {}) {
+    await carte(o.carte).locator('svg text').first().waitFor({ timeout: 15000 });
     return carte(o.carte).evaluate((c, [x, y]) => {
       const n = [...c.querySelectorAll('svg text')].map(e => {
         const v = parseFloat(e.textContent.replace(/\s/g, '').replace(',', '.')); const r = e.getBoundingClientRect();

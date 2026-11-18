@@ -124,9 +124,10 @@ C['cmd_trim'] = api('POST', '/card', {"name": "Commandes par trimestre et par ca
         "filter": ["between", ["field", CREATED_AT, None], "2024-01-01", "2026-06-30"]}}})['id']
 
 # ---------------- Composition ----------------
-LEADS = [("Trafic direct", 23.1), ("Référencement naturel", 24.1), ("Campagnes e-mail", 20.2), ("Réseaux sociaux", 11.3),
-         ("Réseaux sociaux payants", 12.7), ("Publicités vidéo", 3.1), ("Podcasts", 5.1), ("Recommandations", 0.4)]
-COUL_LEADS = [ROUGE, BLEU, JAUNE, VERT, VIOLET, ORANGE, TURQUOISE, '#7172AD']
+# ordre décroissant = ordre de rendu de Metabase : sinon la mise en évidence au survol vise une autre part que celle du curseur
+LEADS = [("Référencement naturel", 24.1), ("Trafic direct", 23.1), ("Campagnes e-mail", 20.2), ("Réseaux sociaux payants", 12.7),
+         ("Réseaux sociaux", 11.3), ("Podcasts", 5.1), ("Publicités vidéo", 3.1), ("Recommandations", 0.4)]
+COUL_LEADS = [BLEU, ROUGE, JAUNE, VIOLET, VERT, TURQUOISE, ORANGE, '#7172AD']
 
 
 def pie_rows(rows, couleurs, cle=0):

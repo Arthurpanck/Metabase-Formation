@@ -1,0 +1,217 @@
+{
+ "_doc": "t = début (s) de la phrase anglaise d'origine ; texte = réplique française adaptée (français oral, vouvoiement), dite par Clémence (ElevenLabs) ; « » = libellés visibles à l'écran (onglets du tableau de bord), à retirer avant la synthèse.",
+ "repliques": [
+  {
+   "t": 5.32,
+   "texte": "Entre tous ces graphiques, difficile de choisir le bon. Lequel prendre ?"
+  },
+  {
+   "t": 10.94,
+   "texte": "Des barres ? Un camembert ?"
+  },
+  {
+   "t": 13.32,
+   "texte": "Eh oui, je sais ! On y reviendra."
+  },
+  {
+   "t": 16.1,
+   "texte": "Voyons quand et pourquoi choisir tel graphique. J'ai tout réuni dans ce tableau de bord, téléchargeable en PDF."
+  },
+  {
+   "t": 24.48,
+   "texte": "On utilise surtout quatre familles de graphiques."
+  },
+  {
+   "t": 28.02,
+   "texte": "« Comparaison », « Composition », « Analyse par étapes » et « Relation »."
+  },
+  {
+   "t": 32.86,
+   "texte": "Commençons par l'usage le plus courant : comparer."
+  },
+  {
+   "t": 37.42,
+   "texte": "On compare des éléments, ou leur évolution dans le temps. Pour des éléments, prenez des barres."
+  },
+  {
+   "t": 44.24,
+   "texte": "Ici : combien a vendu chaque catégorie ?"
+  },
+  {
+   "t": 47.24,
+   "texte": "Efficace, car l'œil compare très bien des longueurs, surtout sur une base commune."
+  },
+  {
+   "t": 53.38,
+   "texte": "Avec plus de catégories, couchez-les : vous obtenez des barres horizontales."
+  },
+  {
+   "t": 59.26,
+   "texte": "Bien plus lisibles pour un classement : ici, la R&D a le plus gros budget, l'Administration le plus petit."
+  },
+  {
+   "t": 66.96,
+   "texte": "Et pour suivre une évolution ? Prenez une courbe."
+  },
+  {
+   "t": 70.8,
+   "texte": "Elle convient aux données continues, comme le chiffre d'affaires mensuel."
+  },
+  {
+   "t": 76.4,
+   "texte": "On y repère facilement tendances, pics et creux."
+  },
+  {
+   "t": 80.2,
+   "texte": "Ici, la courbe monte en avril, plonge en juillet, puis remonte fortement en fin d'année."
+  },
+  {
+   "t": 86.52,
+   "texte": "Ajoutez une seconde courbe, comme l'année précédente, pour comparer les deux tendances."
+  },
+  {
+   "t": 93.18,
+   "texte": "Mais parfois, on veut comparer des catégories à un moment précis."
+  },
+  {
+   "t": 98.08,
+   "texte": "Alors, des barres groupées."
+  },
+  {
+   "t": 100.14,
+   "texte": "Parfaites avec peu de points, par mois ou par trimestre, pour comparer des catégories entre elles."
+  },
+  {
+   "t": 107.52,
+   "texte": "Sans excès : trop de barres, et on ne voit plus rien."
+  },
+  {
+   "t": 112.14,
+   "texte": "Passons à la composition. Eh oui, voici le camembert !"
+  },
+  {
+   "t": 116.96,
+   "texte": "Souvent décrié, et à raison : l'œil juge mal les angles et les arcs."
+  },
+  {
+   "t": 122.62,
+   "texte": "Avec des valeurs proches, les parts se confondent."
+  },
+  {
+   "t": 126.38,
+   "texte": "Comme ici : rouge ou bleue, laquelle est la plus grande ?"
+  },
+  {
+   "t": 130.72,
+   "texte": "Pas évident sans les valeurs ! Mais il n'est pas à jeter."
+  },
+  {
+   "t": 135.44,
+   "texte": "Avec peu de parts, sans besoin de comparer finement, il fait l'affaire."
+  },
+  {
+   "t": 141.26,
+   "texte": "Ici, on voit d'où viennent nos prospects : les réseaux sociaux arrivent en tête."
+  },
+  {
+   "t": 148.74,
+   "texte": "Mais même avec trois parts, si elles sont proches, la plus grande ne saute pas aux yeux."
+  },
+  {
+   "t": 155.58,
+   "texte": "Sinon, prenez des barres, ou mieux, un tableau. Réservez le camembert aux écarts nets."
+  },
+  {
+   "t": 162.12,
+   "texte": "Et pour voir une composition évoluer : les barres empilées."
+  },
+  {
+   "t": 166.84,
+   "texte": "Vous vous rappelez ? Les ventes par catégorie."
+  },
+  {
+   "t": 170.16,
+   "texte": "Et si l'on veut distinguer les ventes en ligne et en magasin ?"
+  },
+  {
+   "t": 174.88,
+   "texte": "On empile les barres : le total et le détail apparaissent d'un seul coup d'œil."
+  },
+  {
+   "t": 181.48,
+   "texte": "Ici, l'électronique vend le plus, mais surtout en ligne."
+  },
+  {
+   "t": 186.48,
+   "texte": "L'électroménager, lui, se vend surtout en magasin."
+  },
+  {
+   "t": 190.06,
+   "texte": "Parfois, on veut aller plus loin : montrer les étapes d'un processus."
+  },
+  {
+   "t": 195.04,
+   "texte": "Place à l'analyse par étapes."
+  },
+  {
+   "t": 197.3,
+   "texte": "L'entonnoir suit les pertes étape par étape : qui ouvre l'e-mail, visite le site, puis achète vraiment."
+  },
+  {
+   "t": 205.28,
+   "texte": "Il rétrécit : on voit où les utilisateurs décrochent."
+  },
+  {
+   "t": 209.1,
+   "texte": "Le diagramme de Sankey montre, lui, où vont les gens."
+  },
+  {
+   "t": 213.66,
+   "texte": "Ici, le trafic se divise à chaque étape de l'inscription."
+  },
+  {
+   "t": 218.16,
+   "texte": "Gardez des flux lisibles : trop, et c'est un plat de spaghettis !"
+  },
+  {
+   "t": 222.92,
+   "texte": "Et pour voir le lien entre deux mesures ? Le nuage de points est idéal."
+  },
+  {
+   "t": 228.42,
+   "texte": "Chaque point est une donnée ; ensemble, ils révèlent un motif."
+  },
+  {
+   "t": 232.82,
+   "texte": "Ici, plus on dépense en marketing, plus le chiffre d'affaires grimpe : une nette tendance à la hausse."
+  },
+  {
+   "t": 240.1,
+   "texte": "Autre exemple : révisions et notes. En général, plus on révise, meilleure est la note."
+  },
+  {
+   "t": 247.52,
+   "texte": "Mais ce point-là est une vraie valeur aberrante."
+  },
+  {
+   "t": 251.34,
+   "texte": "Et ici, l'âge et la productivité : les points sont dispersés, aucun lien évident."
+  },
+  {
+   "t": 257.5,
+   "texte": "On y voit corrélations, groupes et anomalies."
+  },
+  {
+   "t": 261.04,
+   "texte": "Un atout pour convaincre avec des données. Voilà les quatre familles :"
+  },
+  {
+   "t": 266.2,
+   "texte": "« Comparaison », « Composition », « Analyse par étapes » et « Relation »."
+  },
+  {
+   "t": 270.84,
+   "texte": "Il en existe bien d'autres. Téléchargez le PDF, et à vos graphiques !"
+  }
+ ]
+}
