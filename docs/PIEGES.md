@@ -96,3 +96,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
+
+## Ajouts v4 (« How to ask a question in the query builder », Metabase 0.65.6)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| La fenêtre du filtre se ferme pendant la saisie d'une valeur | `typeLines` envoie Échap après chaque ligne (prévu pour CodeMirror) | dans un champ de formulaire, `page.keyboard.type('200', {delay})` |
+| Le chargement de la page suivante est étiré jusqu'à l'action suivante (contenu ancien affiché pendant une transition) | `composer.py` ignore une ancre à moins de 0,05 s de la précédente | espacer les ancres de ≥ 0,06 s (ex. `anchor(53.4)` avant `goto`, `anchor(53.46)` après le rendu) |
+| « On fait de la science… » visible après « Voir ces enregistrements » | la pastille de filtre apparaît avant les lignes | attendre `[data-testid="cell-data"]` avant l'ancre |
+| Animation d'habillage (titres, schémas animés) sans interface Metabase | ce n'est pas de l'interface : rien à rejouer dans Metabase | la recréer en HTML (`projets/<slug>/intro/`), servie sur l'origine de Metabase par `page.route`, pilotée par `window.etape()` aux instants de l'original ; plein écran au montage par un zoom ×(1920 / `fenetre_largeur`) centré (800, 450) ; `composer.py` supprime alors les coins arrondis |
+| « Éléments récents » vide pour un compte neuf | l'historique est par utilisateur | ouvrir les tables voulues avec le compte neuf avant la prise (`recents.js`, sans tempo) |
+| SQL natif « no such column » sur la base d'exemple | la base d'exemple 0.65.6 est en SQLite | privilégier les requêtes MBQL (`/api/dataset` type `query`) dans les scripts |
+| Fenêtre de montage trop large par rapport à l'original | `fenetre_largeur` reprise du projet de référence | la prendre dans `storyboard.json > fenetre_ref` (ici 1472 px) |

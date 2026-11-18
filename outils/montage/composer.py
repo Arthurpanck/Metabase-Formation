@@ -175,7 +175,7 @@ def compose_f(frame, tau, tcam=None):
         else:
             reg = cv2.warpAffine(frame, M, (x1 - x0, y1 - y0), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         msk = np.zeros((y1 - y0, x1 - x0), np.uint8)
-        r = 16 * s / K0
+        r = 0 if (ww >= W - 1 and wh >= H - 1) else 16 * s / K0   # plein écran (zoom ×W/(VW·K0) centré) : pas de coins arrondis
         rx, ry, rw, rh = L - x0, T - y0, ww, wh
         R = int(r)
         cv2.rectangle(msk, (int(rx + R), int(ry)), (int(rx + rw - R), int(ry + rh)), 255, -1)
