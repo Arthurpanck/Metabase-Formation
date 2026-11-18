@@ -111,6 +111,7 @@ module.exports = (M) => {
       await preparer();
       // l'original n'a pas de curseur visible avant 24,75 ; il apparaît à droite de la palette : on l'y gare (zone neutre)
       await moveTo(1188, 402, 0.05);
+      M.recaler(0);   // la mise en place (visites, attente du cache des récents) a duré 20-35 s : le tempo repart d'ici
       anchor(0);
       await shot('accueil');
 
