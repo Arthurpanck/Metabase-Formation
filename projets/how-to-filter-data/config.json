@@ -1,0 +1,312 @@
+{
+ "titre": "How to filter data | Getting started with Metabase",
+ "source": "videos_en/004_Debutant_How_to_filter_data_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/question#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiA2fX0sICJkaXNwbGF5IjogInRhYmxlIiwgInZpc3VhbGl6YXRpb25fc2V0dGluZ3MiOiB7fX0=",
+ "montage": {
+  "duree": 323.0,
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 120,
+  "fondu_fin": [
+   316.9,
+   318.0
+  ],
+  "zooms": [
+   [
+    42.45,
+    43.0,
+    61.9,
+    62.4,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    66.35,
+    66.8,
+    69.45,
+    70.0,
+    "auto",
+    null,
+    2.76
+   ],
+   [
+    74.15,
+    74.7,
+    90.45,
+    91.0,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    101.45,
+    102.0,
+    113.9,
+    114.3,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    129.9,
+    130.4,
+    199.65,
+    200.3,
+    1100,
+    455,
+    1.654
+   ],
+   [
+    216.75,
+    217.3,
+    225.0,
+    225.55,
+    "auto",
+    null,
+    1.577
+   ],
+   [
+    261.55,
+    262.1,
+    267.35,
+    267.9,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    272.85,
+    273.4,
+    287.7,
+    288.3,
+    "auto",
+    null,
+    1.691
+   ]
+  ],
+  "_zooms_note": "mesurés sur l'original (SIFT, sous-agent Analyse) ; zoom 5 : l'original entre à 135,65 s quand la grande fenêtre apparaît, ici la liste du bouton Filtre s'ouvre dès 129,3 s : entrée avancée à 129,9 s",
+  "intro": {
+   "fin": 6.8,
+   "fondu": 0.9,
+   "gel": 5.8,
+   "surtitre": "Premiers pas",
+   "titre": [
+    "Filtrer des",
+    "données dans",
+    "Metabase"
+   ],
+   "zone": [
+    1088,
+    112,
+    380,
+    330
+   ],
+   "position": [
+    930,
+    124
+   ],
+   "echelle": 2.45,
+   "style": {
+    "taille_titre": 124
+   }
+  },
+  "annotations_style": {
+   "fond": "#F7D154",
+   "texte": "#509EE3",
+   "trait": "#509EE3",
+   "accolade": "#F2C230",
+   "taille": 44,
+   "fondu": 0.15
+  },
+  "annotations": [
+   {
+    "t": [
+     137.6,
+     143.6
+    ],
+    "type": "cadre",
+    "x": 1092,
+    "y": 168,
+    "w": 372,
+    "h": 632
+   },
+   {
+    "t": [
+     137.6,
+     143.6
+    ],
+    "type": "etiquette",
+    "texte": "Nom de colonne",
+    "x": 1075,
+    "y": 180,
+    "ancre": "droite"
+   },
+   {
+    "t": [
+     144.4,
+     151.0
+    ],
+    "type": "cadre",
+    "x": 1090,
+    "y": 108,
+    "w": 306,
+    "h": 548
+   },
+   {
+    "t": [
+     144.4,
+     151.0
+    ],
+    "type": "etiquette",
+    "texte": "Options de filtrage",
+    "x": 1075,
+    "y": 118,
+    "ancre": "droite"
+   },
+   {
+    "t": [
+     144.4,
+     157.3
+    ],
+    "type": "accolade",
+    "x": 1078,
+    "y": 150,
+    "h": 490
+   },
+   {
+    "t": [
+     144.4,
+     157.3
+    ],
+    "type": "etiquette",
+    "texte": "Colonnes de date",
+    "x": 1066,
+    "y": 370,
+    "ancre": "droite"
+   },
+   {
+    "t": [
+     159.9,
+     167.0
+    ],
+    "type": "accolade",
+    "x": 1078,
+    "y": 118,
+    "h": 185
+   },
+   {
+    "t": [
+     159.9,
+     167.0
+    ],
+    "type": "etiquette",
+    "texte": "Colonnes booléennes",
+    "x": 1066,
+    "y": 182,
+    "ancre": "droite"
+   },
+   {
+    "t": [
+     169.9,
+     176.6
+    ],
+    "type": "accolade",
+    "x": 1078,
+    "y": 118,
+    "h": 330
+   },
+   {
+    "t": [
+     169.9,
+     176.6
+    ],
+    "type": "etiquette",
+    "texte": "Colonnes de catégories",
+    "x": 1066,
+    "y": 255,
+    "ancre": "droite"
+   },
+   {
+    "t": [
+     190.4,
+     201.6
+    ],
+    "type": "etiquette",
+    "texte": "Filtrons pour trouver les comptes :",
+    "x": 70,
+    "y": 70,
+    "repere": "ecran",
+    "taille": 64
+   },
+   {
+    "t": [
+     192.6,
+     201.6
+    ],
+    "type": "etiquette",
+    "texte": "1- des 24 derniers mois",
+    "x": 150,
+    "y": 175,
+    "repere": "ecran",
+    "taille": 62
+   },
+   {
+    "t": [
+     195.9,
+     201.6
+    ],
+    "type": "etiquette",
+    "texte": "2- actifs",
+    "x": 150,
+    "y": 267,
+    "repere": "ecran",
+    "taille": 62
+   },
+   {
+    "t": [
+     197.9,
+     201.6
+    ],
+    "type": "etiquette",
+    "texte": "3- invités",
+    "x": 150,
+    "y": 359,
+    "repere": "ecran",
+    "taille": 62
+   },
+   {
+    "t": [
+     199.9,
+     201.6
+    ],
+    "type": "etiquette",
+    "texte": "4- en formule Basic",
+    "x": 150,
+    "y": 451,
+    "repere": "ecran",
+    "taille": 62
+   }
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}
