@@ -195,3 +195,48 @@ Ils sont listés dans `videos_fr/README.md`. Les principaux :
 ### Coût
 - ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
 - Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
+
+## 10. Nouvelle vidéo : « How to filter data » (004, 5 min 23) avec `/traduire-video`
+
+Livrée : `videos_fr/Filtrer des données - FR (doublage Clémence).mp4`, 323,0 s, 1080p, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6** (fr).
+
+### Temps par phase (horloge murale, départ = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Consignes, Git LFS, installation, Metabase 0.65.6 neuf, configuration FR, glossaire | principal (Opus 5.5, `high`) | 5 min | 0:05 |
+| Analyse : planches, transcription, zooms remesurés par SIFT (le détecteur a échoué, voir plus bas), 95 actions dont 34 relevées à 0,25 s | **Analyse** (Sonnet 5.5, `medium`) | 15 min 43, en parallèle | 0:16 |
+| En parallèle de l'analyse : `preparer_donnees.py` (métadonnées FR), exploration de l'interface 0.65.6, police Lato, carte-titre et annotations dans `composer.py` | principal | ~15 min | — |
+| Scénario `scenes.js` (9 scènes), 5 essais `--debug` jusqu'à TERMINÉ | principal (`high`) | 5 min | 0:21 |
+| 2ᵉ TERMINÉ avec `--explore` + `contexte_ecran.py` | principal | 2 min 30 | 0:24 |
+| Traduction voyante : 58 répliques, textes des incrustations, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 25, en parallèle de la prise 1 | 0:29 |
+| Prise 1 (5 min 20) | principal | 5 min 40 | 0:29 |
+| Voix : test sur la réplique 1, 57 répliques, assemblage, transcription | **Voix** (Haiku 5.5, `low`) | 4 min 08, en parallèle des rendus de test | 0:38 |
+| Rendu complet (`rendu_parallele.py`, 4 segments) | principal | 10 min 11 | 0:49 |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 4 min 50 | 0:54 |
+| Corrections (infobulle d'en-tête, fondu d'intro, logo de fin, survol du « + »), prises 2 et 3, rendus de test | principal | 17 min | 1:11 |
+| Rendu final + livraison | principal | ~13 min | **≈ 1 h 25** |
+
+Tokens des sous-agents : Analyse 219 k ; Traducteur 172 k ; Voix 82 k ; QA 215 k.
+ElevenLabs : **1 556 crédits** (58 répliques, une seule prise chacune via l'API REST), offre Creator.
+
+### Écarts de version (0.65.6 au lieu de ≈ 0.50) et adaptations
+- **Plus de grande fenêtre « Filter Account by »** (colonnes à gauche, options à droite). Le bouton « Filtre » ouvre la **liste des colonnes** ; un clic sur une colonne affiche ses options : raccourcis de date, Vrai/Faux, cases à cocher. Les incrustations de l'original (« Column name », « Date columns »…) pointent ces éléments-là.
+- **Filtres combinés** : on les empile avec **« + » (« Ajouter un autre filtre »)**. La requête ne se relance pas et le tableau reste grisé jusqu'à « Appliquer le filtre ». C'est la même idée que « Apply filters » de l'original, et la voix le dit.
+- **Dates** : la base d'exemple de la 0.65.6 va de 2020 à 2031, et « 12 derniers mois » ne donnait plus qu'un compte. On filtre donc « Plage de dates relative… » sur les 24 mois précédents (9 comptes, créés en 2025 et 2026), puis on passe à 1 année (8 comptes, créés en 2025). Même récit que l'original.
+- **Métadonnées traduites** par l'API, sans toucher aux données : table « Comptes », colonnes « Prénom », « Abonnement actif », « Licences »…, ordre des colonnes de l'original, dates et nombres à la française. La base d'exemple **ne se renomme pas** (HTTP 400) et reste « Sample Database ».
+- Booléens affichés **1/0** (H2) au lieu de true/false. Les pastilles mêlent français et anglais (« Abonnement actif is 1 », « Créé le est dans le/la 24 mois précédents »), et il y a des fautes de traduction de Metabase (« N''est pas », « Aujourd''hui », « ${0} minutes »). C'est l'écran réel : rien n'est retouché.
+
+### Nouveautés génériques (outils)
+1. **`composer.py`** :
+   - `montage.intro` : carte-titre. Texte en Lato à gauche, agrandissement en direct d'une zone de la capture à droite, `gel` pour figer cette zone, fondu enchaîné.
+   - `montage.annotations` : étiquettes jaunes, cadres pointillés et accolades, en px CSS (elles suivent zooms et fenêtre) ou en px d'écran.
+   - `montage.fin_logo` : logo de points sur le fond à la fin.
+   - **Tramage** du fond dégradé (des bandes étaient visibles sur les fonds unis).
+2. **Polices Lato** (OFL), extraites de `metabase.jar`, dans `outils/montage/polices/`.
+3. **Doublage par l'API REST** (`generer_voix_api.py`), testé pour la première fois de bout en bout : le connecteur MCP ElevenLabs ne se connectait pas. La clé est un *secret réseau* de l'environnement, injecté par le proxy (`ELEVENLABS_API_KEY=proxy-injected`, valeur factice). Résultat : 58 clips, aucune erreur, -16,4 LUFS, décalage max 0,33 s.
+
+### Problèmes nouveaux (reportés dans PIEGES.md)
+- **`detecter_zooms.py` a échoué** : un seul faux zoom, de 42 à 323 s, à cause de la face cam et de la fenêtre qui bouge. Le sous-agent Analyse a remesuré les 8 zooms par appariement SIFT image par image.
+- **Carte d'en-tête de colonne** (« Aucune description / 2 valeurs distinctes ») : elle reste ouverte tant que le curseur la survole, et elle couvre les premières cellules de la colonne. Le clic natif de Playwright réessayait, faisait défiler le tableau et prenait 1,2 s de retard. Correction : éloigner le curseur bien en dehors de la carte avant de viser une cellule. Il a fallu 2 prises de plus.
+- Le popover de valeur de cellule n'a pas le rôle `dialog`. Les menus d'opérateurs sont des `menuitem` (pas des `option`), et le bouton d'opérateur s'appelle « Opérateur de filtre ».

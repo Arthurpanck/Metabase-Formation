@@ -96,9 +96,9 @@
   ],
   "_zooms_note": "mesurés sur l'original (SIFT, sous-agent Analyse) ; zoom 5 : l'original entre à 135,65 s quand la grande fenêtre apparaît, ici la liste du bouton Filtre s'ouvre dès 129,3 s : entrée avancée à 129,9 s",
   "intro": {
-   "fin": 6.8,
-   "fondu": 0.9,
-   "gel": 5.8,
+   "fin": 8.4,
+   "fondu": 1.4,
+   "gel": 7.0,
    "surtitre": "Premiers pas",
    "titre": [
     "Filtrer des",
@@ -296,7 +296,11 @@
     "repere": "ecran",
     "taille": 62
    }
-  ]
+  ],
+  "fin_logo": {
+   "debut": 317.2,
+   "fondu": 0.8
+  }
  },
  "voix": {
   "fournisseur": "ElevenLabs",

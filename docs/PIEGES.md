@@ -96,3 +96,16 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
+
+## Ajouts v4 (« How to filter data », Metabase 0.65.6)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `detecter_zooms.py` ne trouve qu'un faux zoom couvrant toute la vidéo | face cam et fenêtre de l'original qui bougent | vérifier chaque zoom à l'œil ; remesurer par appariement SIFT entre images (sous-agent Analyse) |
+| Clic sur une cellule en retard de ~1 s, tableau qui défile tout seul | la carte d'infos d'un en-tête survolé (« valeurs distinctes ») reste ouverte tant que le curseur est dessus et masque les cellules | après un survol d'en-tête, éloigner le curseur hors de la carte (une ligne plus bas, autre colonne), attendre `getByText('valeurs distinctes')` caché |
+| `getByRole('dialog')` ne trouve pas le menu d'une cellule | le popover « Filtrer par cette valeur » n'est pas un dialog | `page.getByRole('button', {name:'=', exact:true})` |
+| Opérateurs de filtre introuvables par `option` | ce sont des `menuitem` ; le bouton s'appelle « Opérateur de filtre » | `getByRole('button',{name:'Opérateur de filtre'})` puis `getByRole('menuitem',{name:'Supérieur à'})` |
+| « Échap » ferme tout le popover de filtre | | choisir une option au lieu d'Échap ; `typeLines` envoie Échap : taper avec `keyboard.insertText` |
+| Filtre relatif « 12 derniers mois » vide ou presque | données d'exemple 0.65.6 de 2020 à 2031 | calculer les comptes par API avant d'écrire le scénario et choisir une plage qui garde le récit |
+| `PUT /api/database/1 {name}` → 400 | base d'exemple non renommable | traduire la table et les colonnes (`/api/table`, `/api/field`), garder « Sample Database » |
+| Connecteur MCP ElevenLabs « failed to connect » | | API REST : demander la clé comme secret réseau (en-tête `xi-api-key`) et lancer `generer_voix_api.py` avec `ELEVENLABS_API_KEY=proxy-injected` |
+| Bandes horizontales sur le fond uni (fin de vidéo) | dégradé de quelques niveaux de gris seulement | tramage fixe du fond dans `composer.py` (fait) |

@@ -6,7 +6,7 @@
 - Fenêtre aux coins arrondis + ombre sur fond clair (style vidéo Metabase), zooms « caméra » avec easing
   et flou de mouvement pendant les transitions, fondu de fin, sous-titres .ass incrustés (optionnel), audio (optionnel).
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
-- Carte-titre d'introduction (montage.intro) et annotations incrustées (montage.annotations : étiquettes jaunes,
+- Carte-titre d'introduction (montage.intro), écran de fin avec logo (montage.fin_logo) et annotations incrustées (montage.annotations : étiquettes jaunes,
   cadres pointillés, accolades, en px CSS de la page ou en px de l'écran) : voir les blocs correspondants ci-dessous.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
@@ -118,6 +118,8 @@ yy = np.linspace(0, 1, H)[:, None]
 top, bot = np.array([246, 241, 236.0]), np.array([250, 248, 245.0])  # BGR
 BG = (top * (1 - yy[..., None]) + bot * yy[..., None]).repeat(W, 1).astype(np.float32)
 BG = np.broadcast_to(BG, (H, W, 3)).copy()
+# tramage léger (fixe) : le dégradé ne couvre que quelques niveaux de gris -> bandes visibles sur les fonds unis (QA 004)
+BG += np.random.default_rng(0).uniform(-0.6, 0.6, (H, W, 1)).astype(np.float32)
 
 
 # titres de section : rendus une fois (PIL), puis mélangés sur le fond
@@ -155,6 +157,28 @@ def dessiner_titres(out, tau):
 # Fond, logo de points et texte à gauche ; à droite, la zone de la capture agrandie (coins arrondis, ombre), coupée par
 # les bords de l'image comme dans les vidéos Metabase. Fondu enchaîné vers la composition normale sur [fin - fondu, fin].
 POL = A.polices
+
+
+def logo_points(dr, x, y, pas=20, r=7):
+    """logo de points (bleu plein / pâle), motif fixe ; (x, y) = centre du point en haut à gauche de la grille"""
+    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    for i, ligne in enumerate(motif):
+        for j, ch in enumerate(ligne):
+            if ch != '.':
+                cx, cy = x + j * pas, y + i * pas
+                col = (80, 158, 227) if ch == 'x' or (ch == 'o' and (i + j) % 2 == 0) else (190, 215, 240)
+                dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+
+
+# ---------- écran de fin (optionnel) : montage.fin_logo = {"debut": t, "fondu": 0.8, "pas": 30, "rayon": 10}
+# logo de points centré sur le fond, après le fondu de fin de la fenêtre (montage.fondu_fin)
+FIN = mt.get('fin_logo')
+if FIN:
+    from PIL import Image, ImageDraw
+    pas_, ray_ = FIN.get('pas', 30), FIN.get('rayon', 10)
+    im = Image.new('RGB', (W, H)); im.paste(Image.fromarray(BG.astype(np.uint8)[..., ::-1]))
+    logo_points(ImageDraw.Draw(im), W // 2 - 2 * pas_, H // 2 - int(2.5 * pas_), pas_, ray_)
+    FIN_IMG = np.asarray(im, np.float32)[..., ::-1].copy()
 INTRO = mt.get('intro')
 INTRO_GEL = None
 if INTRO:
@@ -167,14 +191,7 @@ if INTRO:
     dr = ImageDraw.Draw(im)
     hexrgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
     x0i = st.get('x', 98)
-    # logo : grille de points (bleu plein / pâle), motif fixe
-    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
-    for r, ligne in enumerate(motif):
-        for c, ch in enumerate(ligne):
-            if ch != '.':
-                cx, cy = x0i + 6 + c * 20, 92 + r * 20
-                col = (80, 158, 227) if ch == 'o' and (r + c) % 2 == 0 else (80, 158, 227) if ch == 'x' else (190, 215, 240)
-                dr.ellipse((cx - 7, cy - 7, cx + 7, cy + 7), fill=col)
+    logo_points(dr, x0i + 6, 92)
     y = st.get('y_surtitre', 460)
     if INTRO.get('surtitre'):
         dr.text((x0i, y), INTRO['surtitre'], font=f_sur, fill=hexrgb(st.get('couleur_surtitre', '#509EE3')))
@@ -331,6 +348,9 @@ def compose_f(frame, tau, tcam=None):
 
 def compose(frame, tau):
     out = compose_base(frame, tau)
+    if FIN and tau >= FIN['debut']:
+        k = min(1.0, (tau - FIN['debut']) / FIN.get('fondu', 0.8)) if FIN.get('fondu', 0.8) > 0 else 1.0
+        out = np.clip(FIN_IMG * k + out.astype(np.float32) * (1 - k), 0, 255).astype(np.uint8)
     if ANNOT:
         out = np.clip(dessiner_annotations(out.astype(np.float32), tau), 0, 255).astype(np.uint8)
     if INTRO and tau < INTRO['fin']:

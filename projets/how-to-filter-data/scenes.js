@@ -41,7 +41,7 @@ module.exports = (M) => {
       await moveTo(900, 600, 0.05);
       anchor(0);
       await shot('intro');
-      await at(6.0); await page.keyboard.press('Escape'); anchor(6.0);
+      await at(7.1); await page.keyboard.press('Escape'); anchor(7.1);  // après le « gel » de la carte-titre (7,0 s)
     },
 
     /* 7 → 39 s : présentation de la table Comptes, survol des en-têtes */
@@ -59,6 +59,10 @@ module.exports = (M) => {
     /* 39 → 68 s : clic sur une valeur « 1 » (vrai) d'Abonnement actif → Filtrer par cette valeur « = » */
     valeur: async () => {
       await hoverAt(41.5, H('Abonnement actif'), { dur: 1.2 });
+      // quitter l'en-tête : sa carte d'infos (valeurs distinctes 0, 1) masquerait les cellules visées (QA)
+      await hoverAt(43.6, ligne('Elijah').getByRole('gridcell').nth(5), { dur: 0.9 });  // loin de la carte (elle reste ouverte tant qu'on la survole)
+      if (!M.DEBUG) await sleep(400);
+      await P().getByText('valeurs distinctes').first().waitFor({ state: 'hidden', timeout: 5000 }).catch(() => log('carte d\'en-tête encore visible'));
       await hoverAt(46.0, ligne('Macy').getByRole('gridcell').nth(3), { dur: 1.0, ox: 0.15 });
       await hoverAt(48.2, ligne('Kim').getByRole('gridcell').nth(3), { dur: 0.6, ox: 0.15 });
       await clickAt(51.0, ligne('Macy').getByRole('gridcell').nth(3), { dur: 1.2, ox: 0.15 });
@@ -68,7 +72,7 @@ module.exports = (M) => {
       await clickAt(60.5, P().getByRole('button', { name: '=', exact: true }), { dur: 0.6 });
       await resultats(/^Abonnement actif .+/);
       anchor(61.6);
-      await hoverAt(65.6, P().getByText(/Affichage de/).first(), { dur: 1.4 });
+      await hoverAt(65.6, P().getByText(/Affichage de/).first(), { dur: 1.4, ox: 1.0, dx: 16, dy: 14 });  // main à côté du nombre
       await shot('464');
     },
 
@@ -187,7 +191,7 @@ module.exports = (M) => {
       await clickAt(222.0, D().getByText('Source', { exact: true }), { dur: 0.6 });
       await clickAt(223.0, D().getByRole('checkbox', { name: 'Invite' }), { dur: 0.6 });
       await shot('quatre_filtres');
-      await hoverAt(228.0, P().getByRole('button', { name: 'Masquer les filtres' }).or(P().getByRole('button', { name: /filtres/ })).first(), { dur: 1.4 });
+      await hoverAt(227.0, D().getByRole('button', { name: 'Ajouter un autre filtre' }), { dur: 1.2 });  // « on empile ces filtres avec le bouton plus »
       await hoverAt(236.0, D().getByRole('checkbox', { name: 'Invite' }), { dur: 1.4 });
       await hoverAt(246.5, D().getByRole('button', { name: 'Appliquer le filtre' }), { dur: 1.4 });
       await clickAt(247.0, D().getByRole('button', { name: 'Appliquer le filtre' }), { dur: 0.3 });
