@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Intro</title>
+<!-- Animation d'ouverture (0 → 53,5 s de l'original), rejouée en français. Servie sur l'origine de Metabase
+     (page.route dans scenes.js) : polices Lato, logo et illustration viennent de Metabase lui-même.
+     Pilotage : window.etape('<nom>') depuis scenes.js, à l'instant de l'original (anchors -> recalage au montage). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; background: #fff; font-family: Lato, sans-serif; cursor: none; }
+#__fakecur { display: none !important; }   /* pas de curseur pendant l'animation */
+.scene { position: absolute; inset: 0; transition: opacity .35s ease; }
+.cache { opacity: 0; pointer-events: none; }
+/* --- titre --- */
+#titre { background: #EDF3FA; }
+#titre .logo { position: absolute; left: 78px; top: 70px; width: 66px; }
+#titre .surtitre { position: absolute; left: 78px; top: 500px; font-size: 52px; font-weight: 700; color: #509EE3; letter-spacing: -.3px; }
+#titre h1 { position: absolute; left: 74px; top: 568px; margin: 0; font-size: 96px; line-height: 112px; font-weight: 900; color: #13325A; letter-spacing: -1.5px; }
+#titre .carte { position: absolute; left: 785px; top: 92px; width: 900px; height: 640px; border-radius: 18px; overflow: hidden; background: #fff;
+  box-shadow: 0 10px 40px rgba(40, 70, 110, .16); }
+#titre .carte img { width: 1300px; transform-origin: 0 0; transform: scale(1.12); display: block; }
+/* --- fond des blocs --- */
+#fond { background: #fff; }
+#fond .ill { position: absolute; left: -180px; bottom: -30px; width: 1960px; opacity: .2; }
+#fond .logo { position: absolute; left: 772px; top: 66px; width: 56px; }
+/* --- textes --- */
+.texte { position: absolute; left: 0; right: 0; text-align: center; color: #202B36; }
+#phrase { top: 300px; font-size: 76px; line-height: 104px; font-weight: 700; color: #111; }
+#phrase span { display: inline-block; opacity: 0; transform: translateY(18px); transition: opacity .25s, transform .25s; }
+#phrase span.vu { opacity: 1; transform: none; }
+#focus { top: 300px; font-size: 50px; font-weight: 700; color: #2E353B; }
+/* --- blocs --- */
+.bloc { position: absolute; width: 470px; height: 82px; margin-left: -235px; margin-top: -41px; border-radius: 41px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 700; white-space: nowrap;
+  transition: left .55s cubic-bezier(.6,0,.3,1), top .45s cubic-bezier(.6,0,.3,1), opacity .3s ease, transform .35s ease; }
+.bloc.entree { opacity: 0; transform: translateY(26px); }
+.bloc.sortie-g { left: -300px !important; }
+.bloc.sortie-d { left: 1900px !important; }
+.bloc svg { position: absolute; left: 34px; top: 50%; transform: translateY(-50%); }
+.bloc .num { position: absolute; left: 40px; font-size: 54px; font-weight: 700; transition: opacity .3s; }
+.bloc.droite-libelle { justify-content: center; }
+.donnees { background: #509EE3; color: #fff; }
+.filtre { background: #DCDDEF; color: #7172AD; }
+.resumer { background: #E3F0D6; color: #84BB4C; }
+.bleu { background: #509EE3; color: #fff; }
+.avec-icone { padding-left: 64px; padding-right: 14px; }
+.avec-num { padding-left: 76px; padding-right: 14px; }
+.bloc:not(.avec-icone):not(.avec-num) { padding: 0 22px; }
+</style>
+</head>
+<body>
+<div id="titre" class="scene">
+  <img class="logo" src="logo.svg" alt="">
+  <div class="carte"><img src="editeur_fr.png" alt=""></div>
+  <div class="surtitre" id="t_surtitre"></div>
+  <h1 id="t_titre"></h1>
+</div>
+<div id="fond" class="scene cache">
+  <img class="ill" src="illustration.svg" alt="">
+  <img class="logo" src="logo.svg" alt="">
+  <div id="phrase" class="texte"></div>
+  <div id="focus" class="texte cache scene" style="bottom:auto"></div>
+  <div id="blocs"></div>
+</div>
+<script>
+const T = window.TEXTES || {};
+const ICONES = {
+  donnees: '<svg width="46" height="50" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="10" cy="4.5" rx="8" ry="3.2"/><path d="M2 4.5v13c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-13"/><path d="M2 11c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2"/></svg>',
+  filtre: '<svg width="50" height="38" viewBox="0 0 22 17" fill="currentColor"><rect x="0" y="0" width="22" height="3" rx="1.5"/><rect x="4" y="7" width="14" height="3" rx="1.5"/><rect x="8" y="14" width="6" height="3" rx="1.5"/></svg>',
+  resumer: '',
+};
+function texte(id, v) { document.getElementById(id).textContent = v; }
+texte('t_surtitre', T.surtitre || 'Bien démarrer');
+document.getElementById('t_titre').innerHTML = (T.titre || ['Comment poser', 'une question']).join('<br>');
+document.getElementById('focus').textContent = T.focus || 'Dans cette vidéo, nous verrons seulement les opérations de base';
+const L = Object.assign({ donnees: 'Données', filtre: 'Filtre', resumer: 'Résumer', trier: 'Trier', colonnes: 'Colonnes personnalisées', joindre: 'Joindre des données' }, T.blocs || {});
+
+const zone = document.getElementById('blocs');
+function bloc(id, type, libelle, x, y, opts = {}) {
+  const b = document.createElement('div');
+  b.id = id; b.className = 'bloc ' + type + ' entree' + (opts.icone ? ' avec-icone' : '') + (opts.num ? ' avec-num' : '');
+  b.style.left = x + 'px'; b.style.top = y + 'px';
+  if (opts.num) b.innerHTML = '<span class="num">' + opts.num + '</span>';
+  if (opts.icone && type === 'resumer') b.innerHTML += '<span>Σ&nbsp;' + libelle + '</span>';
+  else { if (opts.icone) b.innerHTML += ICONES[type]; b.innerHTML += '<span>' + libelle + '</span>'; }
+  zone.appendChild(b);
+  const sp = b.querySelector('span:last-child'), dispo = () => b.clientWidth - parseFloat(getComputedStyle(b).paddingLeft) - parseFloat(getComputedStyle(b).paddingRight);
+  for (let f = 56; sp.scrollWidth > dispo() && f > 30; f -= 2) sp.style.fontSize = f + 'px';   // libellé français plus long : on réduit
+  b.getBoundingClientRect(); b.classList.remove('entree');
+  return b;
+}
+const $ = id => document.getElementById(id);
+const PAS = 104, Y0 = 350, XG = 432, XD = 1166, XC = 800;
+const ETAPES = {
+  // 13,5 s : le titre s'efface, la phrase apparaît mot à mot
+  phrase() {
+    $('titre').classList.add('cache'); $('fond').classList.remove('cache');
+    const lignes = T.phrase || [['Poser', 'une question,', 'c’est comme'], ['assembler', 'des blocs']];
+    $('phrase').innerHTML = lignes.map(l => l.map(m => '<span>' + m + '</span>').join(' ')).join('<br>');
+    const spans = [...$('phrase').querySelectorAll('span')];
+    const delais = T.delais_mots || [0.45, 0.7, 0.95, 1.0, 1.2];
+    spans.forEach((s, i) => setTimeout(() => s.classList.add('vu'), 1000 * (delais[i] ?? (0.45 + 0.25 * i))));
+  },
+  donnees() { $('phrase').style.transition = 'opacity .25s'; $('phrase').style.opacity = 0; bloc('b_donnees', 'donnees', L.donnees, XC, Y0, { icone: 1 }); },
+  filtre() { bloc('b_filtre', 'filtre', L.filtre, XC, Y0 + PAS, { icone: 1 }); },
+  resumer() { bloc('b_resumer', 'resumer', L.resumer, XC, Y0 + 2 * PAS, { icone: 1 }); },
+  // 24 s : la colonne de gauche glisse, les blocs avancés apparaissent à droite
+  avances() {
+    ['b_donnees', 'b_filtre', 'b_resumer'].forEach(i => $(i).style.left = XG + 'px');
+    setTimeout(() => {
+      bloc('b_trier', 'bleu', L.trier, XD, Y0 - 4);
+      bloc('b_colonnes', 'bleu', L.colonnes, XD, Y0 + PAS - 8);
+      bloc('b_joindre', 'bleu', L.joindre, XD, Y0 + 2 * PAS - 8);
+    }, 150);
+  },
+  // 35,3 s : tout sort, puis une pile numérotée se construit
+  pile() {
+    ['b_donnees', 'b_filtre', 'b_resumer'].forEach(i => $(i).classList.add('sortie-g'));
+    ['b_trier', 'b_colonnes', 'b_joindre'].forEach(i => $(i).classList.add('sortie-d'));
+    setTimeout(() => {
+      zone.querySelectorAll('.sortie-g,.sortie-d').forEach(e => e.remove());
+      bloc('p0', 'donnees', L.donnees, XC, 247, { icone: 1 });
+      setTimeout(() => { const b = bloc('p1', 'filtre', L.filtre, XC, 247 + 101, { num: '1' }); b.querySelector('.num').style.opacity = 0;
+        setTimeout(() => b.querySelector('.num').style.opacity = 1, 250); }, 150);
+    }, 300);
+  },
+  p2() { bloc('p2', 'resumer', L.resumer, XC, 247 + 2 * 101, { num: '2' }); },
+  p3() { bloc('p3', 'donnees', L.joindre, XC, 247 + 3 * 101, { num: '3' }); },
+  p4() { bloc('p4', 'resumer', L.resumer, XC, 247 + 4 * 101, { num: '4' }); },
+  p5() { bloc('p5', 'filtre', L.filtre, XC, 247 + 5 * 101, { num: '5' }); },
+  // 46,7 s : « Dans cette vidéo… » + Filtre, Résumer
+  focus() {
+    zone.style.transition = 'opacity .3s'; zone.style.opacity = 0;
+    setTimeout(() => {
+      zone.innerHTML = ''; zone.style.opacity = 1;
+      $('focus').classList.remove('cache');
+      bloc('f1', 'filtre', L.filtre, XG, 512, { icone: 1 });
+      bloc('f2', 'resumer', L.resumer, XD, 512, { icone: 1 });
+    }, 300);
+  },
+};
+window.etape = n => ETAPES[n]();
+window.introPrete = () => [...document.images].every(i => i.complete) && document.fonts.status === 'loaded';
+</script>
+</body>
+</html>

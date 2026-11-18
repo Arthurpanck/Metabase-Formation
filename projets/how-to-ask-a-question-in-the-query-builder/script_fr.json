@@ -1,0 +1,173 @@
+{
+ "_doc": "Doublage FR de « How to ask a question in the query builder | Getting started with Metabase » (voix Clémence). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases courtes fusionnées : 05+06+07, 36+37, 41+42, 44+45, 46+47+48). Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.6) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale (« Somme de ... » : lire « Somme de », sans les points). Écrit en voyant les 49 planches de travail/how-to-ask-a-question-in-the-query-builder/contexte/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour à tous ! Voyons ensemble comment interroger vos données avec l'éditeur."
+  },
+  {
+   "t": 6.52,
+   "texte": "Dans Metabase, on dit poser une question : vous avez sûrement une question métier."
+  },
+  {
+   "t": 13.08,
+   "texte": "Et c'est comme assembler des blocs."
+  },
+  {
+   "t": 16.2,
+   "texte": "Choisissez vos données, filtrez-les, puis agrégez-les : c'est « Résumer »."
+  },
+  {
+   "t": 22.24,
+   "texte": "Il y en a d'autres : tri, colonnes personnalisées, jointures. Combinez-les dans l'ordre voulu, plusieurs fois par question. C'est la force de l'éditeur."
+  },
+  {
+   "t": 34.06,
+   "texte": "Par exemple : filtrer, résumer, joindre une autre table, résumer ce résultat, et finir par un filtre."
+  },
+  {
+   "t": 42.44,
+   "texte": "Chaque étape part du résultat de la précédente."
+  },
+  {
+   "t": 46.1,
+   "texte": "Ici, nous verrons les opérations de base : filtrer et résumer."
+  },
+  {
+   "t": 51.72,
+   "texte": "Passons à Metabase."
+  },
+  {
+   "t": 53.62,
+   "texte": "Nous sommes sur l'accueil. En haut à droite, cliquez sur « Nouveau », puis « Question »."
+  },
+  {
+   "t": 60.46,
+   "texte": "Choisissez vos données."
+  },
+  {
+   "t": 62.48,
+   "texte": "Avec « Parcourir tout », partez des « Éléments récents », d'une table ou d'une question enregistrée."
+  },
+  {
+   "t": 70.66,
+   "texte": "Selon vos autorisations, des choix peuvent manquer."
+  },
+  {
+   "t": 74.82,
+   "texte": "Pour cet exemple, je prends la table « Products » de la base « Sample Database »."
+  },
+  {
+   "t": 81.7,
+   "texte": "Voici l'éditeur : on y retrouve tous les blocs vus tout à l'heure."
+  },
+  {
+   "t": 87.32,
+   "texte": "Données choisies ? Cliquez sur le triangle à droite pour un « Aperçu » de la table. À chaque étape, ce bouton montre l'évolution de vos données."
+  },
+  {
+   "t": 98.6,
+   "texte": "Notre question : quel est le total des ventes par catégorie de produits sur les 3 derniers mois ?"
+  },
+  {
+   "t": 107.1,
+   "texte": "D'abord, filtrons nos données."
+  },
+  {
+   "t": 109.52,
+   "texte": "Fermez l'aperçu, cliquez dans la zone « Filtre », puis choisissez la colonne à filtrer."
+  },
+  {
+   "t": 116.9,
+   "texte": "L'« Expression personnalisée » : pour une autre vidéo."
+  },
+  {
+   "t": 121.3,
+   "texte": "Choisissons « Created At », puis « 3 derniers mois »."
+  },
+  {
+   "t": 126.12,
+   "texte": "Additionnons maintenant les prix, ventilés par catégorie de produit."
+  },
+  {
+   "t": 131.76,
+   "texte": "Cliquez dans « Résumer » : le menu « Fonctions de base » propose de quoi agréger vos données."
+  },
+  {
+   "t": 139.7,
+   "texte": "Il nous faut le total des ventes : choisissons « Somme de ... », puis « Price ». Ensuite, regroupons par la colonne « Category »."
+  },
+  {
+   "t": 150.1,
+   "texte": "Cliquez sur « Visualiser » : Metabase calcule le résultat et choisit le graphique le plus adapté, ici en barres."
+  },
+  {
+   "t": 159.1,
+   "texte": "Passez ici en vue tableau, puis cliquez sur l'en-tête « Somme de Price » pour trier par ordre décroissant."
+  },
+  {
+   "t": 167.64,
+   "texte": "De retour au graphique, les barres sont triées."
+  },
+  {
+   "t": 171.86,
+   "texte": "Réglez le graphique avec la roue dentée."
+  },
+  {
+   "t": 175.02,
+   "texte": "Et pour changer de type : « Visualisation »."
+  },
+  {
+   "t": 178.62,
+   "texte": "Prenons « Barres horizontales »."
+  },
+  {
+   "t": 181.34,
+   "texte": "Pour voir les produits d'une catégorie, cliquez sur sa barre, puis sur « Voir ces enregistrements »."
+  },
+  {
+   "t": 190.34,
+   "texte": "Voici les produits."
+  },
+  {
+   "t": 191.94,
+   "texte": "Notez le filtre ajouté : « Category is Widget »."
+  },
+  {
+   "t": 196.26,
+   "texte": "Revenons en arrière, puis ouvrons l'éditeur avec le bouton « Éditeur »."
+  },
+  {
+   "t": 201.8,
+   "texte": "Les boutons plus, juste à côté, ajoutent d'autres filtres ou résumés."
+  },
+  {
+   "t": 207.18,
+   "texte": "Pour filtrer les données résumées, cliquez sur « Filtre », en bas."
+  },
+  {
+   "t": 212.64,
+   "texte": "Un nouveau bloc « Filtre » apparaît."
+  },
+  {
+   "t": 216.24,
+   "texte": "Deux colonnes seulement, « Category » et « Somme de Price » : elles viennent des données agrégées."
+  },
+  {
+   "t": 223.76,
+   "texte": "Par exemple, filtrons « Somme de Price » : « Supérieur à » 200."
+  },
+  {
+   "t": 229.34,
+   "texte": "Résultat : seules deux catégories passent ce filtre."
+  },
+  {
+   "t": 233.46,
+   "texte": "Voilà ! Vous savez poser une question dans Metabase. Simple, non ?"
+  },
+  {
+   "t": 238.58,
+   "texte": "Merci d'avoir regardé, et à bientôt !"
+  }
+ ]
+}
