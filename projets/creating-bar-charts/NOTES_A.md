@@ -3,8 +3,9 @@
 Scénario : `scenes_a.js`. Départ : `config.start` = question ad hoc sur la table **Products** brute (pas d'amorce `a_amorce` :
 la première scène attend la table, gare le curseur hors champ et fait `anchor(0)`). De 0 à 5,9 s la carte titre couvre la fenêtre
 au montage : la table est simplement affichée, sans curseur.
-Contrôle : `--reset` + compte neuf + `--debug --explore` → TERMINÉ deux fois de suite (__DEBUGS__) ; essai chronométré réel sur
-l'écran privé :91 → __ESSAI__.
+Contrôle : `--reset` + compte neuf + `--debug --explore` → TERMINÉ deux fois de suite (`d6`, `d7`, version finale, viewport 1440 × 890) ;
+essai chronométré réel sur l'écran privé :91 → `essai2.mkv` TERMINÉ, **aucun RETARD** (images `r2/`, planches `p_r2_*.png` vérifiées).
+Dossier de travail : `travail/creating-bar-charts/scen_a/`.
 
 ## Scènes et instants (t = vidéo d'origine, relevés à 4 i/s ; t = arrivée du curseur)
 | Scène | Plage | Gestes |
@@ -24,7 +25,8 @@ l'écran privé :91 → __ESSAI__.
   nombre), valeurs affichées au-dessus des barres (54, 53, 51, 42), axe Y **« Nombre de produits »** (0-60), axe X « Category ».
 - Panneau de réglages **fermé**, panneau « Résumer » **fermé** (refermé par le tri à 59,3), aucune fenêtre ouverte. Bas de page :
   « Visualisation » + engrenage, interrupteur tableau/graphique (graphique actif), « Affichage de 4 lignes ».
-- Curseur : (200, 852) px CSS (là où était « Terminé », au-dessus du bouton « Visualisation » en bas à gauche).
+- Curseur : (200, 855) px CSS (là où était « Terminé » ; après fermeture du panneau il est juste à droite de l'engrenage de
+  « Visualisation », en bas à gauche, main). Aucun survol actif.
 - URL exacte lue en fin de test (`M.page.url()`, /question#…) :
 
 ```
@@ -32,7 +34,8 @@ l'écran privé :91 → __ESSAI__.
 ```
   Décodé : `{"dataset_query":{"database":1,"lib/type":"mbql/query","stages":[{"aggregation":[["count",{…}]],"breakout":[["field",{"base-type":"type/Text",…},18]],"order-by":[["desc",{…},["aggregation",{…},"<uuid du count>"]]],"source-table":3}]},"display":"bar","type":"question","visualization_settings":{"graph.show_values":true,"graph.y_axis.title_text":"Nombre de produits","series_settings":{"count":{"color":"#88BF4D","color_name":"accent1"}}}}`
   (table 3 = PRODUCTS, champ 18 = Products.Category). Les `lib/uuid` sont aléatoires à chaque prise : l'URL ci-dessus est
-  valable telle quelle pour l'amorce (`goto`), elle redonne exactement cet état (titre, tri, couleur, valeurs, libellé Y).
+  valable telle quelle pour l'amorce (`goto`) : **vérifié** (compte neuf, `verif/url_fin.png`) — elle redonne exactement cet état
+  (titre, tri, barres vertes, valeurs, libellé Y « Nombre de produits », aucun panneau ouvert).
 
 ## Libellés FR exacts vus à l'écran (pour le traducteur)
 - Fil d'Ariane de la table : « Sample Database / Products » (icône base de données) ; colonnes ID, Ean, Title, **Category**, Vendor, Price,
@@ -88,7 +91,7 @@ l'écran privé :91 → __ESSAI__.
   `moteur.js` restait **bloqué indéfiniment** à la fin (`await new Promise(r => ff.on('close', r))` sur un ffmpeg déjà sorti) —
   c'est ce qui a fait échouer mon 1er essai (`essai1_echec_1335.log`). Le chef d'orchestre a corrigé `moteur.js` (capture arrondie
   au pair : 2160 × 1334). `essai1.mkv` a été fait avec un config privé h = 888 ; l'essai final (`essai2.mkv`) avec h = 890 et le
-  moteur corrigé. Reste à faire (générique, non bloquant) : ne pas attendre `close` si ffmpeg est déjà sorti.
+  moteur corrigé. Le moteur échoue aussi désormais franchement si ffmpeg s'arrête tôt (corrigé par le chef d'orchestre).
 
 ## Points fragiles
 - Interrupteurs Mantine : l'`input role=switch` est masqué (clic Playwright refusé) → viser la piste
@@ -100,4 +103,13 @@ l'écran privé :91 → __ESSAI__.
   `window.__fcSet(-100,-100)` ; il réapparaît au premier mouvement (7,45 → 7,75).
 
 ## Journaux des essais
-__JOURNAUX__
+| Essai | Résultat |
+|---|---|
+| `x1`…`x6` | explorations (sélecteurs, captures `--explore`) |
+| `d1` | ÉCHEC : le fil d'Ariane de la table brute s'appelle « database icon Sample Database » → regex |
+| `d2`, `d3` | TERMINÉ ; d2 : curseur visible à t = 0 (souris hors fenêtre sans événement) → caché par `__fcSet` |
+| `essai1_echec_1335.log` | ffmpeg refuse 2160 × 1335, moteur bloqué (tué) — corrigé depuis dans `moteur.js` |
+| `essai1.mkv` (h = 888) | TERMINÉ ; RETARD 6,58 s à 59,8 : boucle d'attente du tri fausse (1re cellule = en-tête « Category ») → corrigée (Widget avant Doohickey) |
+| `d4`, `d5` | interrompus (retour à h = 890 demandé par le chef d'orchestre) |
+| `d6`, `d7` | **TERMINÉ deux fois de suite** (version finale, h = 890, `--reset` + compte neuf avant chacun) |
+| `essai2.mkv` (h = 890, capture 2160 × 1334) | **TERMINÉ, aucun RETARD** ; écart max anchor/temps réel 0,87 s (rendu du graphique après « Category », 35,3), sinon ≤ 0,47 s ; durée 114,6 s ; `anchors_essai2.json` |

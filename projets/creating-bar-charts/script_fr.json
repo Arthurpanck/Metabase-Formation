@@ -1,0 +1,273 @@
+{
+ "_doc": "Doublage FR de « Creating bar charts | Metabase tutorial » (284 s), rejoué dans Metabase 0.65.6 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (les phrases 48-49, 50-51 et 57-58 sont regroupées en une réplique). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Années = écran (base d'exemple décalée de +3 ans) : le filtre « 12 derniers mois » couvre nov. 2025 – oct. 2026, d'où « le graphique va de fin 2025 à octobre 2026 » au lieu de « the first two quarters from 2024 », et « pour ne voir que 2026 » au lieu de « to focus on 2023 ». Le filtre est ensuite passé à « Cette année » par l'onglet « Actuel » puis le bouton « Année » (qui applique aussitôt, son infobulle donne janv. 1 – déc. 31, 2026) : « under the past tab, select year / set it to one year / check the data… / press update filter » devient « Onglet Actuel, puis Année : l'année en cours » et « De janvier à décembre 2026 : un clic suffit pour mettre à jour le filtre » (verbe, pas de citation du bouton « Mettre à jour le filtre », absent de l'onglet Actuel). « All the quarters of 2023 » = les quatre trimestres de 2026. Noms de tables, colonnes et valeurs restés en anglais à l'écran (Products, Orders, Category, Created At, Widget, Gizmo, Doohickey) dits tels quels ; « Q1 2026 » de l'écran jamais lu « T1 ». Le présentateur n'est pas nommé. Écrit en voyant les 70 planches de travail/creating-bar-charts/contexte/.",
+ "repliques": [
+  {
+   "t": 1.48,
+   "texte": "Bonjour à tous !"
+  },
+  {
+   "t": 3.6,
+   "texte": "Je vous montre comment créer un graphique en barres."
+  },
+  {
+   "t": 7.92,
+   "texte": "Pour l'exemple, j'utilise la table Products, de la base d'exemple."
+  },
+  {
+   "t": 13.52,
+   "texte": "Créons un graphique du nombre de produits par catégorie."
+  },
+  {
+   "t": 18.48,
+   "texte": "Cliquez d'abord sur « Résumer »."
+  },
+  {
+   "t": 21.34,
+   "texte": "Deux options : « Résumer par » et « Regrouper par »."
+  },
+  {
+   "t": 25.94,
+   "texte": "Par défaut, « Résumer par » utilise « Nombre de lignes » : idéal pour compter."
+  },
+  {
+   "t": 31.76,
+   "texte": "On le garde."
+  },
+  {
+   "t": 33.46,
+   "texte": "Et regroupons par « Category »."
+  },
+  {
+   "t": 36.34,
+   "texte": "Metabase génère le graphique en barres."
+  },
+  {
+   "t": 39.7,
+   "texte": "Survolez les barres : pour Widget, on a 54 produits dans cette catégorie, et pour Gizmo, 51."
+  },
+  {
+   "t": 49.52,
+   "texte": "Puis trions les barres pour mieux les comparer."
+  },
+  {
+   "t": 53.24,
+   "texte": "Cliquez sur l'icône tableau, en bas, puis sur l'en-tête « Nombre », et triez par ordre décroissant."
+  },
+  {
+   "t": 60.24,
+   "texte": "Revenez à la visualisation : les catégories sont triées, plus faciles à comparer."
+  },
+  {
+   "t": 67.86,
+   "texte": "Il y a par exemple un peu plus de Widget que de Gizmo."
+  },
+  {
+   "t": 72.06,
+   "texte": "Rendons le graphique plus lisible."
+  },
+  {
+   "t": 75.26,
+   "texte": "Cliquez sur l'engrenage, en bas."
+  },
+  {
+   "t": 78.06,
+   "texte": "Sous « Données », changeons la couleur."
+  },
+  {
+   "t": 81.38,
+   "texte": "Mettons-les en vert, par exemple."
+  },
+  {
+   "t": 84.46,
+   "texte": "Puis l'onglet « Affichage »."
+  },
+  {
+   "t": 86.66,
+   "texte": "Ici, une « Ligne d’objectif » peut marquer une cible."
+  },
+  {
+   "t": 90.86,
+   "texte": "On peut aussi afficher les valeurs."
+  },
+  {
+   "t": 93.86,
+   "texte": "Le nombre exact s'affiche sur le graphique."
+  },
+  {
+   "t": 97.42,
+   "texte": "Enfin, pour les axes, allez dans l'onglet « Axes »."
+  },
+  {
+   "t": 101.3,
+   "texte": "Changeons le libellé de l'axe Y."
+  },
+  {
+   "t": 104.32,
+   "texte": "Sous « Axe Y », remplaçons « Nombre » par « Nombre de produits »."
+  },
+  {
+   "t": 109.5,
+   "texte": "Ces réglages rendent le graphique plus lisible et plus clair."
+  },
+  {
+   "t": 114.86,
+   "texte": "Génial !"
+  },
+  {
+   "t": 115.64,
+   "texte": "Passons aux barres empilées."
+  },
+  {
+   "t": 118.52,
+   "texte": "Prenons une autre table de la base d'exemple : pour empiler des barres, il faut deux regroupements."
+  },
+  {
+   "t": 127.38,
+   "texte": "Voici la table Orders."
+  },
+  {
+   "t": 130.16,
+   "texte": "Analysons les produits vendus par catégorie sur les quatre derniers trimestres."
+  },
+  {
+   "t": 138.22,
+   "texte": "D'abord, filtrons les données."
+  },
+  {
+   "t": 140.76,
+   "texte": "Cliquez sur « Filtre »."
+  },
+  {
+   "t": 142.9,
+   "texte": "Pour « Created At », la date de commande, choisissez « 12 derniers mois »."
+  },
+  {
+   "t": 150.2,
+   "texte": "Appliquons-le."
+  },
+  {
+   "t": 151.82,
+   "texte": "Cliquez de nouveau sur « Résumer »."
+  },
+  {
+   "t": 154.52,
+   "texte": "Dans « Résumer par », gardons « Nombre »."
+  },
+  {
+   "t": 158.12,
+   "texte": "Regroupons par « Category »,"
+  },
+  {
+   "t": 161.08,
+   "texte": "puis par « Created At », au « Trimestre »."
+  },
+  {
+   "t": 164.96,
+   "texte": "« Terminé »."
+  },
+  {
+   "t": 165.76,
+   "texte": "Metabase propose une courbe par défaut ; passons en barres."
+  },
+  {
+   "t": 171.12,
+   "texte": "Cliquez sur « Visualisation », puis sur « Barres »."
+  },
+  {
+   "t": 175.54,
+   "texte": "Super !"
+  },
+  {
+   "t": 176.42,
+   "texte": "Le graphique va de fin 2025 à octobre 2026."
+  },
+  {
+   "t": 180.32,
+   "texte": "Pour ne voir que 2026, changez le filtre."
+  },
+  {
+   "t": 183.52,
+   "texte": "Cliquez ici."
+  },
+  {
+   "t": 185.1,
+   "texte": "Onglet « Actuel », puis « Année » : l'année en cours."
+  },
+  {
+   "t": 189.36,
+   "texte": "De janvier à décembre 2026 : un clic suffit pour mettre à jour le filtre."
+  },
+  {
+   "t": 194.78,
+   "texte": "Les quatre trimestres de 2026 sont maintenant visibles."
+  },
+  {
+   "t": 198.98,
+   "texte": "Pour comparer les catégories dans le temps, empilons les barres."
+  },
+  {
+   "t": 204.12,
+   "texte": "On verra le total et sa répartition par catégorie."
+  },
+  {
+   "t": 208.56,
+   "texte": "Pour empiler, cliquez sur cet engrenage, ou sur celui-ci, en bas."
+  },
+  {
+   "t": 214.36,
+   "texte": "Onglet « Affichage » : une option « Empilement » apparaît."
+  },
+  {
+   "t": 218.72,
+   "texte": "« Empiler » ou « Empiler - 100% » : ici, prenons « Empiler »."
+  },
+  {
+   "t": 224.34,
+   "texte": "J'affiche aussi les valeurs : le total exact de chaque barre."
+  },
+  {
+   "t": 229.34,
+   "texte": "Pour mieux distinguer les catégories, passons à l'onglet « Données »."
+  },
+  {
+   "t": 235.84,
+   "texte": "On peut changer leur couleur ou les réordonner par glisser-déposer."
+  },
+  {
+   "t": 241.2,
+   "texte": "Je glisse Doohickey en bas ; je pourrais aussi changer sa couleur."
+  },
+  {
+   "t": 246.96,
+   "texte": "Libre à vous !"
+  },
+  {
+   "t": 248.66,
+   "texte": "Pour changer le regroupement de l'axe X, glissez simplement « Product → Category » au-dessus de « Created At: Trimestre »."
+  },
+  {
+   "t": 259.56,
+   "texte": "Le graphique est groupé par catégorie, non par trimestre."
+  },
+  {
+   "t": 264.16,
+   "texte": "Et voilà !"
+  },
+  {
+   "t": 265.88,
+   "texte": "Avec Metabase, personnaliser vos graphiques est simple."
+  },
+  {
+   "t": 270.2,
+   "texte": "Essayez : créer et personnaliser vos graphiques, c'est facile."
+  },
+  {
+   "t": 275.28,
+   "texte": "Merci d'avoir regardé, et à bientôt dans la prochaine vidéo."
+  },
+  {
+   "t": 282.32,
+   "texte": "Merci."
+  }
+ ]
+}
