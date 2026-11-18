@@ -5,7 +5,8 @@
   {
    "t": 1.48,
    "fin": 3.44,
-   "texte_en": "Hello everyone, this is Abitva database."
+   "texte_en": "Hello everyone, this is Abit from Metabase.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 3.6,
@@ -175,7 +176,8 @@
   {
    "t": 142.9,
    "fin": 149.44,
-   "texte_en": "And for the created ad, we will choose the last 12 months, which refer to the day the order was placed."
+   "texte_en": "And for the Created At, we will choose the last 12 months, which refer to the day the order was placed.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 150.2,
@@ -200,7 +202,8 @@
   {
    "t": 161.08,
    "fin": 164.0,
-   "texte_en": "And for the created ad, we will choose it by quarter."
+   "texte_en": "And for the Created At, we will choose it by quarter.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 164.96,
@@ -210,12 +213,14 @@
   {
    "t": 165.76,
    "fin": 170.9,
-   "texte_en": "Although MariaBase defaults to a line chart with these settings, we will switch it to a bar chart."
+   "texte_en": "Although Metabase defaults to a line chart with these settings, we will switch it to a bar chart.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 171.12,
    "fin": 173.96,
-   "texte_en": "Just press on the visualization and select a bar chart."
+   "texte_en": "Just press on the visualization and select a bar chart.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 175.54,
@@ -310,7 +315,8 @@
   {
    "t": 241.2,
    "fin": 246.68,
-   "texte_en": "For example, I will drag the hickey to the button or I can change the color to make it stand out."
+   "texte_en": "For example, I will drag the Doohickey to the bottom, or I can change the color to make it stand out.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 246.96,
@@ -320,12 +326,14 @@
   {
    "t": 248.66,
    "fin": 259.12,
-   "texte_en": "And if you want to change the grouping on the x-axis for different analysis, simply drag the product category above the creation time."
+   "texte_en": "And if you want to change the grouping on the x-axis for different analysis, simply drag the Product Category above the Created At.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 259.56,
    "fin": 263.18,
-   "texte_en": "This will group the chart by category instead of quarters."
+   "texte_en": "This will group the chart by category instead of quarters.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 264.16,
@@ -412,6 +420,861 @@
   258.8,
   278.0
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 7.75,
+   "type": "attente",
+   "cible": "Le curseur (flèche) apparaît vers (1335,465) ; aucune action",
+   "ecran": "Table Products (Sample Database), vue brute ; bulle face cam déjà en bas à droite",
+   "phrase": 2
+  },
+  {
+   "t": 8.9,
+   "type": "survol",
+   "cible": "Fil d'Ariane 'Sample Database' (~(330,150), passe en bleu) — le curseur y reste jusqu'à ~9.9",
+   "ecran": "Table Products (Sample Database), vue brute",
+   "phrase": 2
+  },
+  {
+   "t": 10.4,
+   "type": "survol",
+   "cible": "Le curseur flotte sous le titre, vers l'en-tête de colonne 'Category' (~(680,215))",
+   "ecran": "Table Products (Sample Database), vue brute",
+   "phrase": 2
+  },
+  {
+   "t": 14.75,
+   "type": "survol",
+   "cible": "Cellule 'Gizmo' de la colonne Category (1re ligne, ~(690,235)) ; le curseur descend ensuite le long de la colonne (cellules 'Doohickey') jusqu'à ~17.5",
+   "ecran": "Table Products (Sample Database), vue brute",
+   "phrase": 3
+  },
+  {
+   "t": 18.0,
+   "type": "survol",
+   "cible": "Bouton 'Summarize' (barre d'outils de la question, ~(1445,195)) ; le curseur arrive de la gauche (flou de déplacement à 18.0)",
+   "ecran": "Table Products (Sample Database), vue brute",
+   "phrase": 4
+  },
+  {
+   "t": 19.6,
+   "type": "clic",
+   "cible": "Bouton 'Summarize'",
+   "ecran": "Table Products (Sample Database), vue brute ; le panneau de droite s'ouvre à 19.75-19.85 : 'Summarize by' [pastille verte 'Count'] / 'Group by' [champ 'Find...', section PRODUCT : ID, Ean, Title, Category, Vendor, Price, Rating, Created At]",
+   "phrase": 4
+  },
+  {
+   "t": 24.0,
+   "type": "survol",
+   "cible": "Titre 'Summarize by' (curseur I-beam, texte surligné) puis titre 'Group by' (~(1290,330)) : il pointe les deux sections pendant la phrase 5, jusqu'à ~26.4",
+   "ecran": "Panneau Summarize ouvert, table derrière",
+   "phrase": 5
+  },
+  {
+   "t": 26.75,
+   "type": "clic",
+   "cible": "Pastille verte 'Count' dans 'Summarize by' (~(1380,292))",
+   "ecran": "Panneau Summarize ouvert ; la liste 'Basic Metrics' s'ouvre à 27.0 : Count of rows (surligné), Sum of ..., Average of ..., Number of distinct values of ..., Cumulative sum of ..., Cumulative count of rows, Standard deviation of ..., Minimum of ..., Maximum of ...",
+   "phrase": 6
+  },
+  {
+   "t": 28.0,
+   "type": "survol",
+   "cible": "Entrée 'Count of rows' (1re de la liste, ~(1365,385)) ; le curseur descend un peu et reste dessus jusqu'à ~32.2 (aucun clic : la valeur par défaut est conservée)",
+   "ecran": "Liste 'Basic Metrics' ouverte",
+   "phrase": 6
+  },
+  {
+   "t": 32.5,
+   "type": "attente",
+   "cible": "Le curseur sort de la liste vers (1540,310) ; la liste est refermée à ~32.7 (sans changer la métrique : reste 'Count')",
+   "ecran": "Panneau Summarize ouvert, liste fermée",
+   "phrase": 7
+  },
+  {
+   "t": 34.75,
+   "type": "survol",
+   "cible": "Ligne 'Category' de PRODUCT dans 'Group by' (~(1400,580)) ; icône ronde 'i' verte + '+' au survol",
+   "ecran": "Panneau Summarize ouvert",
+   "phrase": 8
+  },
+  {
+   "t": 35.1,
+   "type": "clic",
+   "cible": "Ligne 'Category' (Group by, PRODUCT)",
+   "ecran": "Le graphique en barres apparaît à 35.27 : titre 'Count by Category', 4 barres bleues (Doohickey 42, Gadget 53, Gizmo 51, Widget 54), axe Y 'Count' (0-60), axe X 'Category' ; 'Category' surligné en vert dans le panneau ; le panneau reste ouvert",
+   "phrase": 8,
+   "zoom": null
+  },
+  {
+   "t": 42.4,
+   "type": "survol",
+   "cible": "Barre 'Widget' (4e barre, ~(1185,540)) : les autres barres s'estompent, infobulle 'Category: Widget / Count: 54' ; le curseur bouge à peine jusqu'à ~47.1",
+   "ecran": "Graphique Count by Category",
+   "phrase": 10
+  },
+  {
+   "t": 47.4,
+   "type": "survol",
+   "cible": "Barre 'Gizmo' (3e barre, ~(946,540)) : infobulle 'Category: Gizmo / Count: 51' ; le curseur reste jusqu'à ~53.4",
+   "ecran": "Graphique Count by Category",
+   "phrase": 10
+  },
+  {
+   "t": 54.75,
+   "type": "survol",
+   "cible": "Interrupteur table/graphique en bas au centre (icône tableau, ~(790,945))",
+   "ecran": "Graphique Count by Category, panneau Summarize encore ouvert",
+   "phrase": 12
+  },
+  {
+   "t": 55.2,
+   "type": "clic",
+   "cible": "Icône 'Table' de l'interrupteur table/graphique (bas, ~(790,945))",
+   "ecran": "Vue tableau à 55.3 : colonnes 'Category' / 'Count' ; lignes Doohickey 42, Gadget 53, Gizmo 51, Widget 54 (ordre alphabétique)",
+   "phrase": 12
+  },
+  {
+   "t": 57.5,
+   "type": "survol",
+   "cible": "En-tête de colonne 'Count' (~(480,285)) ; le curseur y arrive à 57.5",
+   "ecran": "Vue tableau",
+   "phrase": 12
+  },
+  {
+   "t": 57.75,
+   "type": "clic",
+   "cible": "En-tête 'Count'",
+   "ecran": "Popover de l'en-tête à 58.0 : deux boutons flèche (tri croissant / tri décroissant) + 'Filter by this column'",
+   "phrase": 12
+  },
+  {
+   "t": 58.5,
+   "type": "survol",
+   "cible": "Bouton flèche bas = 'Sort descending' (info-bulle 'Sort descending', ~(490,300))",
+   "ecran": "Popover de colonne ouvert",
+   "phrase": 12
+  },
+  {
+   "t": 59.1,
+   "type": "clic",
+   "cible": "Bouton 'Sort descending'",
+   "ecran": "Tableau trié à 59.25 : Widget 54, Gadget 53, Gizmo 51, Doohickey 42 ; le panneau Summarize se referme entre 59.3 et 61 (plus de panneau à 61.0)",
+   "phrase": 12
+  },
+  {
+   "t": 61.0,
+   "type": "survol",
+   "cible": "Interrupteur table/graphique, icône graphique (à droite de l'icône tableau, ~(985,954) maintenant que le panneau est fermé)",
+   "ecran": "Vue tableau triée",
+   "phrase": 13
+  },
+  {
+   "t": 61.7,
+   "type": "clic",
+   "cible": "Icône graphique de l'interrupteur (bas, ~(985,954))",
+   "ecran": "Graphique à 61.9 : barres triées Widget 54, Gadget 53, Gizmo 51, Doohickey 42 (toujours bleues)",
+   "phrase": 13
+  },
+  {
+   "t": 75.75,
+   "type": "survol",
+   "cible": "Le curseur quitte l'interrupteur (75.0-75.75 sur l'icône graphique) et file vers l'icône engrenage de 'Visualization' (bas gauche)",
+   "ecran": "Graphique trié",
+   "phrase": 16
+  },
+  {
+   "t": 76.0,
+   "type": "clic",
+   "cible": "Bouton 'Visualization' / icône engrenage de réglages (bas gauche, ~(410,945))",
+   "ecran": "Le panneau de réglages s'ouvre à 76.14 : onglets 'Data' (actif) / 'Display' / 'Axes' ; X-axis 'Category' ; Y-axis [pastille bleue] 'Count' avec '...' ; bouton 'Done' en bas",
+   "phrase": 16
+  },
+  {
+   "t": 80.25,
+   "type": "survol",
+   "cible": "Pastille bleue devant 'Count' (Y-axis, ~(318,414))",
+   "ecran": "Panneau de réglages, onglet Data",
+   "phrase": 17
+  },
+  {
+   "t": 80.65,
+   "type": "clic",
+   "cible": "Pastille de couleur de 'Count' (Y-axis)",
+   "ecran": "Palette de couleurs à 80.75 : grille 8 colonnes x 3 lignes (bleu, vert, violet, rose, jaune, orange, turquoise, indigo ; 3 teintes)",
+   "phrase": 17
+  },
+  {
+   "t": 82.25,
+   "type": "survol",
+   "cible": "2e pastille de la 1re ligne = vert (~(369,454))",
+   "ecran": "Palette ouverte",
+   "phrase": 18
+  },
+  {
+   "t": 82.6,
+   "type": "clic",
+   "cible": "Pastille verte (1re ligne, 2e colonne)",
+   "ecran": "Barres vertes à 82.75 ; palette refermée ; la pastille de Count devient verte",
+   "phrase": 18
+  },
+  {
+   "t": 84.4,
+   "type": "survol",
+   "cible": "Onglet 'Display' (~(431,247))",
+   "ecran": "Panneau de réglages, onglet Data, barres vertes",
+   "phrase": 19
+  },
+  {
+   "t": 84.8,
+   "type": "clic",
+   "cible": "Onglet 'Display'",
+   "ecran": "Onglet Display à 85.0 : 'Goal line' [interrupteur off], 'Show values on data points' [off], 'Auto formatting' [Auto | Compact | Full]",
+   "phrase": 19
+  },
+  {
+   "t": 85.75,
+   "type": "survol",
+   "cible": "Interrupteur 'Goal line' (~(542,309)) : le curseur flèche reste près de 'Goal line' puis 'Show values on data points' jusqu'à 90.4 SANS cliquer (la voix explique l'objectif)",
+   "ecran": "Onglet Display",
+   "phrase": 20
+  },
+  {
+   "t": 90.5,
+   "type": "survol",
+   "cible": "Interrupteur 'Show values on data points' (~(542,353))",
+   "ecran": "Onglet Display",
+   "phrase": 21
+  },
+  {
+   "t": 91.35,
+   "type": "clic",
+   "cible": "Interrupteur 'Show values on data points'",
+   "ecran": "Interrupteur on à 91.5 ; l'option 'Values to show' [Some | All] apparaît ; étiquette '54' au-dessus de la barre Widget",
+   "phrase": 21
+  },
+  {
+   "t": 98.9,
+   "type": "survol",
+   "cible": "Onglet 'Axes' (~(544,247))",
+   "ecran": "Onglet Display, valeurs affichées",
+   "phrase": 23
+  },
+  {
+   "t": 99.1,
+   "type": "clic",
+   "cible": "Onglet 'Axes'",
+   "ecran": "Onglet Axes à 99.25 : X-AXIS [Show label on ; Label 'Category' ; Show lines and marks 'Show' ; Scale 'Ordinal'] puis Y-AXIS [Show label on ; Label 'Count' ; Auto y-axis range on ; Scale 'Linear' ; Show lines and marks]",
+   "phrase": 23
+  },
+  {
+   "t": 101.9,
+   "type": "survol",
+   "cible": "Étiquette 'Count' de l'axe Y du graphique (~(520,520), texte surligné) : le curseur la pointe de 101.9 à 103.8, sans action",
+   "ecran": "Onglet Axes",
+   "phrase": 24
+  },
+  {
+   "t": 103.75,
+   "type": "defilement",
+   "cible": "Le panneau de réglages défile vers le bas jusqu'à la section Y-AXIS (curseur à ~(420,560))",
+   "ecran": "Onglet Axes",
+   "phrase": 24
+  },
+  {
+   "t": 104.4,
+   "type": "clic",
+   "cible": "Champ 'Label' de Y-AXIS (valeur 'Count', ~(420,645)) : le texte est sélectionné (surligné) à 104.5",
+   "ecran": "Onglet Axes, section Y-AXIS",
+   "phrase": 25
+  },
+  {
+   "t": 105.9,
+   "type": "saisie",
+   "cible": "Champ 'Label' de Y-AXIS : frappe de 'Number of Products' (remplace 'Count') de 105.9 à 107.0",
+   "ecran": "'N' à 106.0, 'Number' à 106.25, 'Number of' à 106.5, 'Number of Produc' à 106.75, complet à 107.0 ; l'étiquette du graphique change à 108.25",
+   "phrase": 25
+  },
+  {
+   "t": 109.65,
+   "type": "clic",
+   "cible": "Bouton bleu 'Done' (bas du panneau de réglages, ~(432,933))",
+   "ecran": "Le panneau de réglages se ferme à 109.78 ; graphique vert 'Number of Products' avec valeurs 54, 53, 51, 42",
+   "phrase": 26
+  },
+  {
+   "t": 121.0,
+   "type": "attente",
+   "cible": "Le curseur réapparaît (bas du graphique), passe sur le graphique à 121.25 (infobulle fugitive 'Widget 54') et monte vers le titre",
+   "ecran": "Graphique Number of Products (barres vertes, valeurs affichées)",
+   "phrase": 29
+  },
+  {
+   "t": 122.0,
+   "type": "survol",
+   "cible": "Sous-titre / fil d'Ariane 'Sample Database / Products' sous le titre 'Count by Category' (~(345,200))",
+   "ecran": "Graphique",
+   "phrase": 29
+  },
+  {
+   "t": 122.9,
+   "type": "clic",
+   "cible": "Fil d'Ariane 'Sample Database'",
+   "ecran": "Page 'Databases' à 123.0 : fil 'DATABASES > SAMPLE DATABASE', cartes de tables Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews",
+   "phrase": 29
+  },
+  {
+   "t": 124.75,
+   "type": "survol",
+   "cible": "Cartes de la grille : le curseur passe sur 'Accounts' (125.0) puis 'Orders' (arrive à ~125.4, ~(900,424), icônes éclair/pin au survol)",
+   "ecran": "Page Databases",
+   "phrase": 30
+  },
+  {
+   "t": 126.6,
+   "type": "clic",
+   "cible": "Carte 'Orders'",
+   "ecran": "Table 'Sample Database > Orders' en chargement ('DOING SCIENCE...') à 126.75, table affichée vers 127.5 : ID, User ID, Product ID, Subtotal, Tax, Total, Discount ($), Created At, Quantity",
+   "phrase": 30
+  },
+  {
+   "t": 141.4,
+   "type": "survol",
+   "cible": "Bouton 'Filter' (barre d'outils, ~(1350,190))",
+   "ecran": "Table Orders brute",
+   "phrase": 33
+  },
+  {
+   "t": 141.9,
+   "type": "clic",
+   "cible": "Bouton 'Filter'",
+   "ecran": "Fenêtre modale 'Filter by' à 142.0 (onglets de gauche Order / Product / User ; ligne 'Created At' avec raccourcis Today, Yesterday, Last week, Last month, '...' ; puis Discount, Subtotal, Tax, Total, Quantity [between], ID, User ID, Product ID) ; boutons 'Clear all filters' / 'Apply filters'",
+   "phrase": 33
+  },
+  {
+   "t": 143.5,
+   "type": "survol",
+   "cible": "Libellé 'Created At' (première ligne, ~(500,265)) : texte surligné à 144.25 (sélection), le curseur I-beam y reste jusqu'à ~145.0, puis passe sur 'Today' / 'Last month' (145.25-145.5)",
+   "ecran": "Modale Filter by",
+   "phrase": 34
+  },
+  {
+   "t": 146.1,
+   "type": "clic",
+   "cible": "Bouton '...' à droite des raccourcis de date (~(1353,267))",
+   "ecran": "Menu à 146.25 : Last 7 days, Last 30 days, Last 3 months, Last 12 months, Specific dates..., Relative dates..., Exclude...",
+   "phrase": 34
+  },
+  {
+   "t": 147.15,
+   "type": "clic",
+   "cible": "Entrée 'Last 12 months' du menu (~(1304,442))",
+   "ecran": "Pastille 'Previous 12 Months' dans la ligne Created At à 147.25 ; le bouton 'Apply filters' devient actif (bleu)",
+   "phrase": 34
+  },
+  {
+   "t": 148.0,
+   "type": "survol",
+   "cible": "Bouton 'Apply filters' (bas droite de la modale, ~(1406,886)) : le curseur s'y pose à 148.0 et attend",
+   "ecran": "Modale avec le filtre",
+   "phrase": 35
+  },
+  {
+   "t": 151.65,
+   "type": "clic",
+   "cible": "Bouton 'Apply filters'",
+   "ecran": "Modale fermée à 151.75 ('DOING SCIENCE...' puis table filtrée à 152.0) : pastille violette de filtre '1' à gauche de 'Filter', fil sous le titre 'Created At is in the previous 12 months'",
+   "phrase": 35
+  },
+  {
+   "t": 154.75,
+   "type": "survol",
+   "cible": "Bouton 'Summarize' (~(1445,195)) ; le curseur arrive du centre de la table",
+   "ecran": "Table Orders filtrée",
+   "phrase": 36
+  },
+  {
+   "t": 154.9,
+   "type": "clic",
+   "cible": "Bouton 'Summarize'",
+   "ecran": "Panneau Summarize à 155.0 : Count / Group by avec les sections ORDER (ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity) puis PRODUCT (ID, Ean, Title, Category, Vendor, Price, Rating, Created At)",
+   "phrase": 36
+  },
+  {
+   "t": 156.0,
+   "type": "survol",
+   "cible": "Pastille 'Count' (Summarize by, ~(1380,292)) puis champ 'Find...' de Group by (157.5-158.5) : le curseur montre la pastille Count, SANS clic (reste Count)",
+   "ecran": "Panneau Summarize",
+   "phrase": 37
+  },
+  {
+   "t": 158.5,
+   "type": "survol",
+   "cible": "Section Group by : le curseur parcourt ORDER (Created At 158.6 'by month' visible) puis descend ; le panneau défile vers PRODUCT à ~159.9",
+   "ecran": "Panneau Summarize",
+   "phrase": 38
+  },
+  {
+   "t": 160.0,
+   "type": "survol",
+   "cible": "Ligne 'Category' de PRODUCT (après défilement, ~(1410,580))",
+   "ecran": "Panneau Summarize défilé",
+   "phrase": 38
+  },
+  {
+   "t": 160.9,
+   "type": "clic",
+   "cible": "Ligne 'Category' (PRODUCT)",
+   "ecran": "Graphique en barres 'Count by Product → Category' à 161.0 (4 barres bleues, valeurs ~1,000+ : le comptage porte sur les 12 derniers mois)",
+   "phrase": 38
+  },
+  {
+   "t": 162.0,
+   "type": "survol",
+   "cible": "Ligne 'Created At' de ORDER (~(1340,665)) : affiche 'by month' ; le curseur va sur ce sélecteur à 162.5",
+   "ecran": "Panneau Summarize",
+   "phrase": 39
+  },
+  {
+   "t": 162.75,
+   "type": "clic",
+   "cible": "Sélecteur 'by month' de la ligne Created At (~(1530,665))",
+   "ecran": "Menu de granularité à 163.0 : Minute, Hour, Day, Week, Month, Quarter, Year, More...",
+   "phrase": 39
+  },
+  {
+   "t": 164.2,
+   "type": "clic",
+   "cible": "Entrée 'Quarter' du menu (6e entrée)",
+   "ecran": "Graphique en courbes à 164.5 (4 séries Doohickey/Gadget/Gizmo/Widget, axe 'Created At', trimestres Q2 2023-Q2 2024), titre 'Count by Product → Category and Created At: Quarter' ; la ligne Created At devient verte 'by quarter'",
+   "phrase": 39
+  },
+  {
+   "t": 165.3,
+   "type": "clic",
+   "cible": "Bouton vert 'Done' en bas du panneau Summarize (~(1415,933))",
+   "ecran": "Panneau Summarize refermé à ~165.4-165.8 ; graphique pleine largeur, barre du bas 'View [Previous 12 Months] by [Quarter]'",
+   "phrase": 40
+  },
+  {
+   "t": 172.3,
+   "type": "clic",
+   "cible": "Bouton 'Visualization' (bas gauche, ~(400,945))",
+   "ecran": "Panneau de choix de visualisation à 172.5-172.6 : Table, Bar, Line (actif), Row ; Area, Combo, Pivot Table, Detail ; Map, Scatter, Waterfall ; OTHER CHARTS : Pie, Number, Trend, Gauge, Progress, Funnel ; bouton 'Done' en bas",
+   "phrase": 42
+  },
+  {
+   "t": 174.0,
+   "type": "survol",
+   "cible": "Tuile 'Bar' (2e de la 1re ligne, ~(398,317))",
+   "ecran": "Sélecteur de visualisation ouvert (Line actif)",
+   "phrase": 42
+  },
+  {
+   "t": 174.35,
+   "type": "clic",
+   "cible": "Tuile 'Bar'",
+   "ecran": "Graphique en barres groupées à 174.5 (4 barres par trimestre) ; tuile Bar active avec petite icône engrenage ; le panneau Visualization reste ouvert jusqu'à ~213.7",
+   "phrase": 42
+  },
+  {
+   "t": 176.4,
+   "type": "attente",
+   "cible": "Curseur immobile/caché ; la caméra zoome x1.418 de 179.0 à 179.4 (centre ~(1242,626)) sur le graphique (axe X Q2 2023..Q2 2024, barre 'View Previous 12 Months by Quarter' en bas) ; retour à 183.2-183.7",
+   "ecran": "Graphique en barres groupées",
+   "phrase": 44,
+   "zoom": "zoom 1 : x1.418 de 179.0-179.4 à 183.2-183.7"
+  },
+  {
+   "t": 184.2,
+   "type": "clic",
+   "cible": "Pastille de filtre 'Created At is in the previous 12 months' sous le titre (~(390,245))",
+   "ecran": "Popover du filtre à 184.5 : flèche retour, onglets Past / Current / Next, champ '12', menu 'months', aperçu 'May 1, 2023 - Apr 30, 2024', bouton 'Update filter' ; zoom x2.0 de 185.6 à 185.9 (centre ~(466,191))",
+   "phrase": 46,
+   "zoom": "zoom 2 : x2.0 de 185.6-185.9 à 193.7-194.2"
+  },
+  {
+   "t": 186.35,
+   "type": "clic",
+   "cible": "Menu déroulant d'unité 'months' (dans le popover, à droite du champ '12')",
+   "ecran": "Liste : minutes, hours, days, weeks, months (actif), quarters, years",
+   "phrase": 47
+  },
+  {
+   "t": 187.3,
+   "type": "clic",
+   "cible": "Entrée 'years' de la liste",
+   "ecran": "Aperçu 'Jan 1, 2012 - Dec 31, 2023' (champ encore '12')",
+   "phrase": 47
+  },
+  {
+   "t": 188.4,
+   "type": "clic",
+   "cible": "Champ numérique (valeur '12', tout le nombre surligné)",
+   "ecran": "Popover du filtre",
+   "phrase": 48
+  },
+  {
+   "t": 189.4,
+   "type": "saisie",
+   "cible": "Champ numérique : remplacement de '12' par '1'",
+   "ecran": "Unité 'year' (singulier) ; aperçu 'Jan 1 - Dec 31, 2023'",
+   "phrase": 48
+  },
+  {
+   "t": 191.0,
+   "type": "survol",
+   "cible": "Ligne d'aperçu de dates 'Jan 1 - Dec 31, 2023' : curseur I-beam dessus, texte surligné à 191.5 (pointée pendant la phrase 49)",
+   "ecran": "Popover du filtre",
+   "phrase": 49
+  },
+  {
+   "t": 192.5,
+   "type": "survol",
+   "cible": "Bouton bleu 'Update filter' (le curseur arrive à ~192.5)",
+   "ecran": "Popover du filtre",
+   "phrase": 50
+  },
+  {
+   "t": 193.3,
+   "type": "clic",
+   "cible": "Bouton 'Update filter'",
+   "ecran": "Popover refermé ; la pastille devient 'Created At is in the previous year' à 193.5 ; graphique recalculé à ~194.1 : 4 trimestres Q1-Q4 2023",
+   "phrase": 50
+  },
+  {
+   "t": 195.0,
+   "type": "survol",
+   "cible": "Le curseur flotte en bas du graphique près de 'View [Previous Year] by [Quarter]' (~(700,925)) jusqu'à ~197 puis disparaît",
+   "ecran": "Graphique Q1-Q4 2023 (barres groupées), panneau Visualization encore ouvert",
+   "phrase": 51
+  },
+  {
+   "t": 211.0,
+   "type": "survol",
+   "cible": "Tuile 'Bar' de la sélection de visualisation : la main arrive sur la petite icône engrenage de la tuile (~(430,320)) vers 211.0-212.2",
+   "ecran": "Sélecteur de visualisation (Bar actif)",
+   "phrase": 54
+  },
+  {
+   "t": 213.6,
+   "type": "clic",
+   "cible": "Engrenage de réglages (icône de la tuile Bar ou bouton 'Visualization' en bas ; le curseur n'est pas visible 213.0-213.6)",
+   "ecran": "Panneau de réglages à 213.75 : onglets Data (actif) / Display / Axes ; X-axis : 'Created At' et 'Product → Category' (déroulé : Doohickey vert, Gadget jaune, Gizmo violet, Widget orange, avec '...' et œil) ; Y-axis : 'Count'",
+   "phrase": 54
+  },
+  {
+   "t": 215.75,
+   "type": "survol",
+   "cible": "Onglet 'Display' (~(431,247))",
+   "ecran": "Onglet Data",
+   "phrase": 55
+  },
+  {
+   "t": 215.85,
+   "type": "clic",
+   "cible": "Onglet 'Display'",
+   "ecran": "Onglet Display à 216.0 : 'Stacking' [radio : Don't stack (coché) / Stack / Stack - 100%], 'Goal line' [off], 'Show values on data points' [off], 'Auto formatting' [Auto | Compact | Full]",
+   "phrase": 55
+  },
+  {
+   "t": 217.0,
+   "type": "survol",
+   "cible": "Libellé 'Stacking' (~(300,325)) : texte surligné à 218.0, le curseur reste sur les radios jusqu'à ~219.9",
+   "ecran": "Onglet Display",
+   "phrase": 56
+  },
+  {
+   "t": 220.1,
+   "type": "clic",
+   "cible": "Radio 'Stack'",
+   "ecran": "Barres empilées à ~220.4 (axe Y 0-1,200 ; segments Doohickey vert, Gadget jaune, Gizmo violet, Widget orange)",
+   "phrase": 56
+  },
+  {
+   "t": 221.3,
+   "type": "clic",
+   "cible": "Radio 'Stack - 100%'",
+   "ecran": "Barres empilées à 100 % à 221.5 (axe 0 %-100 %) ; l'option 'Show values on data points' disparaît temporairement",
+   "phrase": 56
+  },
+  {
+   "t": 222.6,
+   "type": "clic",
+   "cible": "Radio 'Stack' (retour)",
+   "ecran": "Barres empilées normales à 222.8 (démonstration terminée, 'Stack' retenu)",
+   "phrase": 57
+  },
+  {
+   "t": 225.5,
+   "type": "survol",
+   "cible": "Interrupteur 'Show values on data points' (~(542,353)) : le curseur arrive à 225.5 depuis la gauche",
+   "ecran": "Onglet Display, Stack",
+   "phrase": 58
+  },
+  {
+   "t": 225.9,
+   "type": "clic",
+   "cible": "Interrupteur 'Show values on data points'",
+   "ecran": "Valeurs affichées à 226.0 (667, 773, 1,004, 1,166 = totaux) ; option 'Values to show' [Some | All] visible",
+   "phrase": 58
+  },
+  {
+   "t": 236.2,
+   "type": "clic",
+   "cible": "Onglet 'Data' (~(319,247))",
+   "ecran": "Onglet Data à 236.25 : X-axis 'Created At' / 'Product → Category' (Doohickey, Gadget, Gizmo, Widget avec pastilles de couleur, '...' et œil) ; Y-axis 'Count'",
+   "phrase": 59
+  },
+  {
+   "t": 243.0,
+   "type": "survol",
+   "cible": "Poignée de glisser de la ligne 'Doohickey' (~(332,440)), à gauche de la pastille verte",
+   "ecran": "Onglet Data",
+   "phrase": 61
+  },
+  {
+   "t": 243.5,
+   "type": "glisser",
+   "cible": "Ligne 'Doohickey' (poignée à gauche) glissée vers le bas, sous 'Widget' (dépôt vers (332,596)) ; relâché à ~244.9",
+   "ecran": "Doohickey passe en dernière ligne à 245.0 (ordre Gadget, Gizmo, Widget, Doohickey) ; le graphique empile Doohickey en haut->bas : jaune, violet, orange, vert (vert en bas)",
+   "phrase": 61
+  },
+  {
+   "t": 246.4,
+   "type": "clic",
+   "cible": "Pastille verte de 'Doohickey' (~(332,596))",
+   "ecran": "Palette de couleurs à 246.5-246.75 (grille 8x3) ; aucune couleur choisie : la palette se referme à ~248.6 (clic hors palette)",
+   "phrase": 61
+  },
+  {
+   "t": 257.0,
+   "type": "survol",
+   "cible": "Poignée de glisser de la ligne 'Product → Category' de X-axis (~(330,265), 2e ligne sous 'Created At')",
+   "ecran": "Onglet Data",
+   "phrase": 63
+  },
+  {
+   "t": 257.3,
+   "type": "glisser",
+   "cible": "Ligne 'Product → Category' glissée au-dessus de 'Created At' (dépôt à ~258.4)",
+   "ecran": "À 258.0 'Product → Category' est la 1re ligne ; le graphique se redessine à 258.79 : axe X = catégories (Doohickey, Gadget, Gizmo, Widget), séries Q1 2023 (indigo), Q2 (turquoise), Q3 (orange), Q4 (jaune), totaux 805, 938, 864, 1,003 ; légende en haut 'Q1 2023 ... Q4 2023'",
+   "phrase": 63
+  },
+  {
+   "t": 262.0,
+   "type": "attente",
+   "cible": "Curseur disparu ; plus aucune action jusqu'à la fin ; fondu vers la carte de fin à 277.9-278.4",
+   "ecran": "Graphique final, panneau de réglages ouvert (onglet Data)",
+   "phrase": 64
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente|defilement, cible (libelle EN exact + position px 1920x1080), ecran, phrase (indice dans phrases[]), zoom?} ; t = instant d'arrivee du curseur (survol) ou de clic (clic) dans l'original, mesure a 4 i/s. phrases[].texte_en corrige (reconnaissance vocale) quand corrige_depuis_whisper=true ; transcription_en.json reste brute.",
+ "zooms_note": "Les 2 zooms détectés ont été vérifiés à l'œil (images avant / pendant) et remesurés par SIFT : zoom 1 x1.418, point fixe (1242,626) px ; zoom 2 x2.000, point fixe (466,191) px. Aucun faux zoom (pas de face cam plein cadre ici). centres_fenetre suit la convention de l'outil (fenetre_ref) ; la fenêtre blanche visible mesure en fait x 270-1649, y 113-966 (1380x853 px) : relatif à cette fenêtre les centres valent (0.704,0.601) et (0.142,0.091). Préférer les points fixes en px.",
+ "zooms_detail": [
+  {
+   "entree": [
+    179.0,
+    179.4
+   ],
+   "sortie": [
+    183.2,
+    183.7
+   ],
+   "facteur": 1.418,
+   "point_fixe_px": [
+    1242,
+    626
+   ],
+   "centre_fenetre_ref": [
+    0.691,
+    0.626
+   ],
+   "centre_fenetre_visible": [
+    0.704,
+    0.601
+   ],
+   "phrase": "44-45",
+   "contenu": "graphique en barres Q2 2023-Q2 2024 + barre View/by en bas"
+  },
+  {
+   "entree": [
+    185.6,
+    185.9
+   ],
+   "sortie": [
+    193.7,
+    194.2
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    466,
+    191
+   ],
+   "centre_fenetre_ref": [
+    0.167,
+    0.12
+   ],
+   "centre_fenetre_visible": [
+    0.142,
+    0.091
+   ],
+   "phrase": "46-50",
+   "contenu": "popover du filtre 'Created At is in the previous 12 months' (haut gauche)"
+  }
+ ],
+ "fenetre_visible_px": [
+  270,
+  113,
+  1380,
+  853
+ ],
+ "etat_initial": {
+  "t0": 5.7,
+  "description": "Apres la carte titre (0-5.4) et un fondu enchaine (5.4-5.9), Metabase affiche directement la table 'Products' de la 'Sample Database' (fil d'Ariane 'Sample Database / Products', icone info), vue table brute : colonnes ID, Ean, Title, Category, Vendor, Price, Rating, Created At (puis '+'), ~20 premieres lignes (200 produits), pied 'Visualization' en bas a gauche et 'Showing 200 rows'. Aucun filtre, aucun panneau. Barre d'outils de la question : 'Filter', 'Summarize', icones tri/rafraichir, 'Save' ; en-tete : 'Search', bouton bleu '+ New', engrenage.",
+  "page": "/question#... : nouvelle question ad hoc sur la table Products (Nouveau > Question > Sample Database > Products), non enregistree ; la barre laterale de navigation n'est pas visible",
+  "fenetre_ecran": "Fenetre Metabase aux coins arrondis avec ombre, centree sur fond bleu tres pale (visible x 270-1649, y 113-966 en 1920x1080).",
+  "bulle_face_cam": "Disque ~246 px (centre ~(1617,910)) chevauchant le coin bas-droit de la fenetre, de 5.7 a 277.9 ; fondu de sortie ~277.9.",
+  "curseur": "Absent jusqu'a 7.75 ; fleche normale, main (pointeur) sur les elements cliquables, I-beam sur les champs ; effet de flou de deplacement lors des mouvements rapides ; les clics sont precedes d'un petit appui de la main (~0.5 s)."
+ },
+ "objets_existants": [],
+ "objets_existants_note": "Aucun objet enregistre : tout est construit a la volee (jamais de 'Save'). Rien a recreer par API. Prerequis : la Sample Database avec ses tables Products et Orders (8 tables dans la page Databases : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews).",
+ "donnees": {
+  "base": "Sample Database",
+  "tables": {
+   "Products": {
+    "lignes": 200,
+    "colonnes_vues": [
+     "ID",
+     "Ean",
+     "Title",
+     "Category",
+     "Vendor",
+     "Price",
+     "Rating",
+     "Created At"
+    ]
+   },
+   "Orders": {
+    "colonnes_vues": [
+     "ID",
+     "User ID",
+     "Product ID",
+     "Subtotal",
+     "Tax",
+     "Total",
+     "Discount ($)",
+     "Created At",
+     "Quantity"
+    ],
+    "note": "dates visibles 'February 11, 2025, 9:40 PM' etc."
+   }
+  },
+  "valeurs": {
+   "products_count_by_category": {
+    "Doohickey": 42,
+    "Gadget": 53,
+    "Gizmo": 51,
+    "Widget": 54,
+    "ordre_initial": "alphabetique : Doohickey, Gadget, Gizmo, Widget",
+    "ordre_apres_tri_decroissant": "Widget 54, Gadget 53, Gizmo 51, Doohickey 42",
+    "axe_y": "0-60"
+   },
+   "orders_filtre_12_mois": "Trimestres Q2 2023, Q3 2023, Q4 2023, Q1 2024, Q2 2024 (le popover affiche 'May 1, 2023 - Apr 30, 2024' : l'original date de ~mai 2024) ; barres groupees ~120-340 par categorie, axe 0-350 ; Q2 2024 partiel (~100-130).",
+   "orders_annee_precedente_par_trimestre": {
+    "Q1 2023": 667,
+    "Q2 2023": 773,
+    "Q3 2023": 1004,
+    "Q4 2023": 1166,
+    "total": 3610,
+    "axe_y": "0-1,200"
+   },
+   "orders_annee_precedente_par_categorie": {
+    "Doohickey": 805,
+    "Gadget": 938,
+    "Gizmo": 864,
+    "Widget": 1003,
+    "total": 3610
+   },
+   "mot_de_la_voix": "La voix dit 'first two quarters from 2024', 'all the quarters of 2023', 'first January until the end of the year' : les annees doivent suivre l'ecran reel (base decalee, 'previous year' = annee calendaire precedant la date du jour)."
+  }
+ },
+ "notes_version": [
+  "Version filmee probablement 0.5x (mai 2024 d'apres l'apercu de filtre, interface avec 'Summarize', 'Visualization' en bas a gauche, popover d'en-tete avec fleches de tri). Verifier chaque element dans Metabase 0.65 (captures --debug --explore).",
+  "Summarize : panneau droit 'Summarize by' [pastille 'Count'] / 'Group by' [champ 'Find...', sections ORDER / PRODUCT] ; la pastille ouvre la liste 'Basic Metrics' (9 entrees : Count of rows, Sum of ..., Average of ..., Number of distinct values of ..., Cumulative sum of ..., Cumulative count of rows, Standard deviation of ..., Minimum of ..., Maximum of ...). Dans la partie 1 la liste est ouverte sans choisir puis refermee (par clic ailleurs/Echap).",
+  "Group by 'Category' : un clic sur la ligne (icone 'i' ronde au survol) cree le graphique en barres automatiquement ; le panneau reste ouvert apres le clic. 'Created At' affiche 'by month' au survol ; le menu de granularite liste Minute, Hour, Day, Week, Month, Quarter, Year, More... ; choisir 'Quarter' ajoute directement le groupe 'Created At by quarter' (courbe a 4 series). En 0.65 le menu peut avoir change (verifier Year / More...).",
+  "Bouton vert 'Done' en bas du panneau Summarize : ferme le panneau (a 165.3).",
+  "Interrupteur table/graphique centre en bas du resultat (icones tableau et graphique) ; il se deplace vers la droite quand le panneau lateral se ferme (x~790 panneau ouvert, x~985 ferme). Le tri se fait par l'en-tete 'Count' : popover avec 2 boutons fleche (info-bulle 'Sort ascending/descending') et 'Filter by this column'. Le panneau Summarize se referme apres le tri (a verifier en 0.65 : il peut rester ouvert, a refermer si besoin pour garder le meme plan).",
+  "Reglages de visualisation : bouton 'Visualization' + engrenage en bas a gauche (aussi petit engrenage sur la tuile du type de graphique actif). Panneau a 3 onglets Data / Display / Axes + bouton bleu 'Done'. Data : X-axis (Category ou Created At + Product → Category), Y-axis [pastille de couleur + libelle + '...']. Display : [Stacking : Don't stack / Stack / Stack - 100% uniquement si 2 dimensions], Goal line (interrupteur), Show values on data points (interrupteur, puis 'Values to show' Some | All), Auto formatting Auto | Compact | Full. Axes : X-AXIS (Show label, Label, Show lines and marks, Scale), Y-AXIS (Show label, Label, Auto y-axis range, Scale, Show lines and marks). Verifier la presence/ordre de ces options en 0.65 et leurs libelles FR.",
+  "Palette de couleurs : popover 8 colonnes x 3 lignes (bleu, vert, violet, rose, jaune, orange, turquoise, indigo ; ligne 1 saturee claire, ligne 2 pastel, ligne 3 fonce). Le vert utilise est la 2e pastille de la 1re ligne (#88BF4D probable).",
+  "Filtre : modale 'Filter by' (colonne gauche Order / Product / User ; ligne 'Created At' avec raccourcis Today / Yesterday / Last week / Last month / '...'). Le menu '...' propose Last 7 days, Last 30 days, Last 3 months, Last 12 months, Specific dates..., Relative dates..., Exclude... ; la pastille se nomme 'Previous 12 Months'. Boutons 'Clear all filters' / 'Apply filters'. Apres application : pastille violette '1' et fil 'Created At is in the previous 12 months' sous le titre.",
+  "Popover de modification du filtre (clic sur la pastille sous le titre) : fleche retour, onglets Past / Current / Next, champ numerique + menu d'unite (minutes, hours, days, weeks, months, quarters, years), apercu de dates, bouton 'Update filter'. Mettre 1 + year donne 'previous year' = annee calendaire complete precedente (dans l'original Jan 1 - Dec 31, 2023).",
+  "Barre du bas du graphique temporel : 'View [Previous 12 Months] by [Quarter]' (selecteur de plage et de granularite), devient 'Previous Year' apres modification.",
+  "Dates : le recit suppose 'previous 12 months' = mai 2023-avril 2024 puis 'previous year' = 2023. Avec la base d'exemple 0.65 et la date du jour (nov. 2026) 'previous 12 months' et 'previous year' donnent d'autres trimestres (ex. 2025) et d'autres chiffres : calculer par API avant d'ecrire le scenario et adapter la voix (annees reelles).",
+  "Glisser-deposer : reordonner les series (poignee a gauche de chaque ligne de la liste Doohickey/Gadget/Gizmo/Widget) puis reordonner les dimensions X-axis (glisser 'Product → Category' au-dessus de 'Created At'). Verifier que le glisser Playwright (mouse.down/move/up) fonctionne avec dnd-kit/sortable de 0.65.",
+  "Apres l'echange des dimensions X-axis les series prennent de nouvelles couleurs automatiques (Q1 indigo, Q2 turquoise, Q3 orange, Q4 jaune) : ne pas les forcer."
+ ],
+ "hors_metabase": {
+  "carte_titre": {
+   "debut": 0.0,
+   "fin": 5.4,
+   "description": "Fond bleu tres pale (233,243,250), logo Metabase en points en haut a gauche ; a gauche 'Getting started' (bleu clair) et 'Creating bar charts' (bleu fonce gras, 2 lignes) ; a droite, carte blanche arrondie avec un graphique en barres empilees (legende Doohickey/Gadget/Gizmo/Widget, barres 1-2023, 2-2023, 3-2023 : totaux 35.0k, 42.5k, 54.5k, axe 'Quarter-Year'). La voix (1.48-7.48) parle deja sur la carte titre. Fondu enchaine vers l'ecran 5.4-5.9."
+  },
+  "bulle_face_cam": {
+   "debut": 5.7,
+   "fin": 277.9,
+   "description": "Disque ~246 px de diametre, centre ~(1617,910), chevauchant le coin bas-droit de la fenetre ecran, constant ; pas de face cam plein cadre dans cette video."
+  },
+  "face_cam_plein_cadre": null,
+  "carte_titre_surimpression": [],
+  "annotations": [],
+  "fondus": [
+   {
+    "type": "croise vers l'ecran",
+    "debut": 5.4,
+    "fin": 5.9
+   },
+   {
+    "type": "fondu/flou vers la carte de fin",
+    "debut": 277.9,
+    "fin": 278.4
+   }
+  ],
+  "carte_de_fin": {
+   "debut": 278.4,
+   "fin": 284.0,
+   "description": "Fond bleu tres pale uni avec le logo Metabase en points (animation de points) centre, sans texte ; la voix dit 'Thanks for watching...' (275.3-277.2) pendant l'ecran, puis 'Thank you.' (282.3-283.7) sur le logo ; ecran noir apres ~283.9."
+  },
+  "textes_incrustes": "aucun",
+  "curseur_ecran": "curseur dessine par l'outil d'enregistrement (main/fleche/I-beam, flou de deplacement)"
+ },
+ "mesure": {
+  "methode": "Extraction a 4 images/s (planches recadrees, outils ffmpeg tile) autour de chaque clic ; t = instant d'arrivee du curseur (survol) ou de clic (clic), precision +-0.25 s. Le clic est place a l'instant ou la main s'appuie, juste avant la reaction de l'interface (verifiee par difference d'images a 4 i/s). Les planches a 2 s sont decalees d'environ +1 s et n'ont PAS servi a dater. Les zooms ont ete remesures par SIFT (facteur et point fixe).",
+  "doute": "213.6 (clic sur l'engrenage : curseur invisible 213.0-213.6) et 32.5 (fermeture de la liste Basic Metrics : clic ailleurs ou Echap non visible) sont deduits."
+ },
+ "scenes_proposees": [
+  {
+   "nom": "partie_1_products_barres_simples",
+   "debut": 0.0,
+   "fin": 109.8,
+   "contenu": "Carte titre, table Products, Summarize, Count par Category (barres), infobulles Widget/Gizmo, tri decroissant via la vue tableau, retour au graphique, reglages : couleur verte, onglet Display (goal line montre sans cliquer, valeurs sur les points), onglet Axes (etiquette Y 'Number of Products'), Done.",
+   "etat_depart": "Table Products brute (Sample Database), aucun panneau ouvert, aucun filtre, curseur absent jusqu'a 7.75. Rien d'autre a preparer.",
+   "etat_fin": "Graphique 'Count by Category' (Products) : barres VERTES triees Widget 54, Gadget 53, Gizmo 51, Doohickey 42, valeurs affichees au-dessus des barres, etiquette Y 'Number of Products', panneau de reglages ferme, panneau Summarize ferme (vue graphique)."
+  },
+  {
+   "nom": "partie_2_orders_filtre_trimestres",
+   "debut": 109.8,
+   "fin": 194.5,
+   "contenu": "Curseur inactif puis fil d'Ariane vers la page Databases, ouverture de Orders, Filter > Created At > Last 12 months > Apply, Summarize, Group by Category + Created At par trimestre, Done, Visualization > Bar, modification du filtre en 'previous year' (zoom x1.418 puis x2.0).",
+   "etat_depart": "Graphique 'Count by Category' sur Products, barres vertes triees, valeurs affichees, etiquette Y 'Number of Products', panneaux fermes (= etat_fin de la partie 1, a reproduire : Products > Summarize Count par Category, tri decroissant via vue tableau, couleur verte, valeurs sur les points, etiquette Y). Le curseur n'est pas visible de 109.8 a 121.0.",
+   "etat_fin": "Question ad hoc 'Count by Product → Category and Created At: Quarter' sur Orders, filtre 'Created At is in the previous year' (1 filtre), graphique en barres groupees (4 series Doohickey vert, Gadget jaune, Gizmo violet, Widget orange par trimestre), panneau Visualization (choix de type) encore ouvert avec Bar actif, barre 'View [Previous Year] by [Quarter]'."
+  },
+  {
+   "nom": "partie_3_barres_empilees",
+   "debut": 194.5,
+   "fin": 284.0,
+   "contenu": "Ouverture des reglages via l'engrenage, onglet Display > Stacking (Stack, Stack - 100%, retour a Stack), valeurs sur les points, onglet Data (reordonner Doohickey en dernier, palette ouverte puis refermee sans choisir), glisser 'Product → Category' au-dessus de 'Created At', regroupement par categorie, carte de fin.",
+   "etat_depart": "Orders, filtre 'Created At is in the previous year', Group by Category + Created At: Quarter, graphique en barres groupees (type Bar), panneau 'Visualization' (selecteur de type) ouvert, bouton Done en bas, reglages jamais ouverts (Stacking = Don't stack, valeurs masquees, ordre des series Doohickey, Gadget, Gizmo, Widget). Curseur non visible 194.5-195.0 ; arrive en bas du graphique ~195."
+  }
+ ]
 }
