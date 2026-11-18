@@ -176,7 +176,8 @@ async function main() {
 
   let ff = null;
   if (RECORD) {
-    const W = Math.round(VW * DPR), H = Math.round(VH * DPR), yoff = Math.round(CHROME_UI * DPR) + (cfg.capture_yoff_extra || 0);
+    // libx264 (yuv420p) exige des dimensions paires : 890 × 1,5 = 1335 → 1334 (composer.py remet l'image à l'échelle du viewport)
+    const W = 2 * Math.floor(VW * DPR / 2), H = 2 * Math.floor(VH * DPR / 2), yoff = Math.round(CHROME_UI * DPR) + (cfg.capture_yoff_extra || 0);
     // horodatage RÉEL de chaque image (-use_wallclock_as_timestamps + passthrough) : sous charge, x11grab prend les images en
     // retard mais leur donne l'heure prévue ; sans cela, le contenu dérive en avance de plusieurs secondes (composer.py lit les pts)
     ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-use_wallclock_as_timestamps', '1', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(cfg.capture_fps || 30), '-video_size', `${W}x${H}`,
