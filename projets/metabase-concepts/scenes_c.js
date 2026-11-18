@@ -244,7 +244,7 @@ module.exports = (M) => {
       await hoverAt(273.9, null, { xy: { x: 700, y: 560 }, dur: 0.5 });
       await clickAt(274.6, fen.getByRole('button', { name: 'Sauvegarder' }), { dur: 0.6 });
       await fen.waitFor({ state: 'hidden', timeout: 15000 }); await sleep(500); anchor(275.0); await shot('enregistree');
-      await hoverAt(275.25, null, { xy: { x: 600, y: 420 }, dur: 0.2 });
+      await hoverAt(275.25, null, { xy: { x: 1560, y: 600 }, dur: 0.2 });   // hors du graphique : pas d'infobulle
     },
 
     // 275,6 → 289,4 : retour au « Superbe tableau de bord » final (question d'origine intacte), immobile (phrases 37-39).

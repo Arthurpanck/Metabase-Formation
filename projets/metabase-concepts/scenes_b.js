@@ -74,6 +74,9 @@ module.exports = (M) => {
       await hoverAt(84.85, null, { xy: centre(gadget[3], 0.15), dur: 0.3 });
       await hoverAt(85.3, nouveau(), { dur: 0.45 });
       await clickAt(85.8, nouveau(), { dur: 0.2 }); await shot('menu_nouveau');
+      // l'élément « Question » est un lien vers /question/notebook#<requête en base64> : Chrome afficherait cette longue URL
+      // en bas de la fenêtre pendant tout le survol. On raccourcit l'adresse affichée (la navigation passe par le routeur React).
+      await menu(/^insight icon Question$/).evaluate((a) => { const h = a.getAttribute('href'); if (h && h.includes('#')) a.setAttribute('href', h.split('#')[0]); }).catch(() => {});
       await hoverAt(87.5, menu(/^insight icon Question$/), { dur: 0.7 });
       await clickAt(91.1, menu(/^insight icon Question$/), { dur: 0.15 });
     },
@@ -184,9 +187,10 @@ module.exports = (M) => {
       const d = await (await page.request.get(BASE + `/api/dashboard/${ids().perso_dash}`)).json();
       const carte = d.dashcards.map(c => c.card).find(c => c && /Product → Category/.test(c.name));
       await at(144.4);
+      anchor(144.4);                       // juste avant le chargement : il est compressé entre 144,4 et 144,5
       await page.goto(BASE + `/question/${carte.id}`);
       const gadget = await segments('#F9D45C');
-      await sleep(400); anchor(144.45);
+      await sleep(400); anchor(144.5);
       // juste sous la légende (la survoler mettrait une série en avant)
       const lg = await box(page.getByText('Doohickey', { exact: true }).first());
       await hoverAt(144.6, null, { xy: { x: lg.x + 45, y: lg.y + 26 }, dur: 0.15 });

@@ -83,3 +83,16 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Le glossaire et l'écran divergent (« Browse databases » = « Parcourir les bases de données », mais le menu affiche « Bases de données ») | l'écran fait foi : citer « Bases de données » ; le vérificateur accepte un libellé cité visible à l'écran |
 | Le glossaire traduit un verbe ordinaire comme un bouton (« Share » → bouton « Part ») | les mots isolés non visibles sont ignorés ; un verbe (« partagez-le ») n'est pas un libellé |
 | Une phrase Whisper chevauche deux répliques (« …select new, SQL query ») | rattacher par **horodatage des mots**, pas des segments (fait dans `verifier`) |
+
+## Ajouts v3 (vidéo longue « Metabase concepts »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Toute la vidéo en avance de 2-3 s après un chargement lourd | `x11grab` horodate à l'instant prévu des images prises en retard | capture `-use_wallclock_as_timestamps 1 -fps_mode passthrough` (moteur.js) ; composer.py lit les pts (fait) |
+| Coupe en avance sur une page blanche, « Chargement… » pendant 3 s | ancre de pause ignorée par composer.py (temps réel immobile) | l'ancre fige désormais l'image (fait) ; mettre `anchor(t)` juste AVANT chaque `goto` d'une coupe, puis `anchor(t+0.1)` après le rendu |
+| Après `--instantane`, toute création renvoie « Unique index or primary key violation » | Metabase tué par `docker stop` (10 s) avant l'écriture des compteurs H2 | `docker stop -t 180` (fait) ; tester une création de question après chaque instantané |
+| Plusieurs sous-agents de scénario se gênent sur un seul Metabase | `--reset` et modifications concurrentes | une instance par sous-agent depuis l'instantané : `docker run -d --name mbN --network host -e MB_JETTY_PORT=300N -e JAVA_OPTS=-Xmx1400m metabase-fr-pret` |
+| Fenêtre « Vous pouvez tester des questions enregistrées » sur la question | modale `qbnewb` d'un compte neuf | marquée vue par `nouvel_utilisateur.py` (fait) |
+| Longue URL `…/question/notebook#eyJ…` en bas de la fenêtre pendant un survol | bulle d'état de Chrome sur un lien | raccourcir le `href` affiché de l'élément survolé dans le scénario (`evaluate`), la navigation passe par le routeur |
+| `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
+| Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
+| Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |

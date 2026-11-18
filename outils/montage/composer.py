@@ -51,8 +51,10 @@ if debut:
     pts = [(0.0, debut[-1][1])]
 for a in anch:
     tgt, act = a[0], a[1]
-    if tgt > pts[-1][0] + 0.05 and act > pts[-1][1] + 0.05:   # suite strictement croissante sur les 2 colonnes
-        pts.append((tgt, act))
+    if tgt > pts[-1][0] + 0.05:
+        # temps réel en retard ou immobile pendant une pause de l'original : on FIGE l'image (même instant réel) au lieu
+        # d'ignorer l'ancre, sinon le chargement suivant est étiré sur toute la pause (coupe en avance, page blanche)
+        pts.append((tgt, act if act > pts[-1][1] + 0.05 else pts[-1][1]))
 pts = np.array(pts)
 
 

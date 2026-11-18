@@ -158,8 +158,8 @@ module.exports = (M) => {
       await page.waitForURL(/\/question/, { timeout: 20000 });
       await page.locator('[data-testid="query-visualization-root"], .echarts-for-react, [data-testid="visualization-root"]').first().waitFor({ timeout: 30000 });
       await page.waitForFunction(() => !document.querySelector('[data-testid="loading-indicator"], [data-testid="loading-spinner"]'), null, { timeout: 30000 }).catch(() => {});
-      await sleep(800);
-      anchor(67.5); await shot('question');
+      anchor(67.5);                        // question affichée à 67,5 comme l'original (chargement visible avant)
+      await sleep(800); await shot('question');
     },
   };
 };

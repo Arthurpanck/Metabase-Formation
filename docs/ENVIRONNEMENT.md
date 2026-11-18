@@ -39,9 +39,9 @@ Le script convient aussi comme *setup script* d'un environnement cloud.
 | `pypi.org`, `files.pythonhosted.org` | paquets Python |
 | `registry.npmjs.org` | Playwright |
 | `playwright.azureedge.net`, `cdn.playwright.dev` | Chromium de Playwright |
-| `huggingface.co`, `cdn-lfs.huggingface.co` | modèles Whisper |
+| `huggingface.co`, `cdn-lfs.huggingface.co`, `cdn-lfs.hf.co`, `cas-bridge.xethub.hf.co`, `cas-server.xethub.hf.co`, `transfer.xethub.hf.co`, `us.aws.cdn.hf.co` | modèles Whisper (Hugging Face redirige vers ses CDN) |
 | `api.elevenlabs.io` | doublage via l'API REST (sans MCP) |
-| serveur MCP ElevenLabs et hôtes des fichiers générés | doublage via MCP : les URL de téléchargement sont signées et expirent, à télécharger tout de suite |
+| serveur MCP ElevenLabs et `elevenlabsusercontent.com` (fichiers générés) | doublage via MCP : les URL de téléchargement sont signées et expirent, à télécharger tout de suite |
 | `github.com` | dépôt |
 
 Aucun autre hôte n'est nécessaire. La démo Metabase tourne entièrement en local, avec la base d'exemple intégrée.

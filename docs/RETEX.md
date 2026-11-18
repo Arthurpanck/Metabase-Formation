@@ -143,3 +143,55 @@ Le test à vide avec `--explore` prend 1 min 40 au lieu de 1 min 14.
 Le script obtenu est dans `projets/metabase-en-2-min/script_fr_v3_voyant.json` (et `sous_titres_fr_v3_voyant.json`). La vidéo v2 livrée garde son script, pour ne pas repayer la voix.
 
 **Note voix :** les « » servent au contrôle. Il faut les retirer du texte envoyé à la synthèse vocale.
+
+## 9. Nouvelle vidéo longue : « Metabase concepts » (001, 4 min 55) avec `/traduire-video`
+
+Première vidéo **nouvelle** (scénario à écrire) traitée de bout en bout par sous-agents. Livrée : `videos_fr/Concepts de Metabase - FR (doublage Clémence).mp4`, 295,2 s, 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`), sans sous-titres.
+
+### Temps par phase (horloge murale)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Récupération de la vidéo (Git LFS), aperçu | principal (Opus 5.5, `high`) | 1 min |
+| Installation, Metabase 0.65.5.1 neuf, configuration FR, glossaire | principal | 2 min |
+| Analyse : planches, zooms, titres, coupes, inventaire des objets | **Analyse** (Sonnet 5.5, `medium`) | 4 min 40 |
+| Déblocage réseau (Whisper : huggingface.co refusé) + transcription + storyboard | principal | 8 min |
+| `preparer_donnees.py` (traduction du contenu d'exemple + objets manquants) + contrôle visuel | principal, en parallèle de l'analyse | 11 min |
+| Bug H2 après instantané, reconstruction | principal | 4 min |
+| Scénario, 3 parties en parallèle, une instance Metabase chacune (ports 3001-3003) | **Scénario A, B, C** (Opus 5.5, `xhigh`) | A ≈ 22 min, C ≈ 27 min, B ≈ 43 min (actif), soit ≈ 45 min de bout en bout. **Interrompus 6 h 40** par la limite mensuelle d'API, puis repris par message |
+| Fusion + 2 tests complets `--debug` (TERMINÉ ×2) | principal | 7 min |
+| Traduction voyante : 48 répliques, 8 titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 15 |
+| Voix : 48 répliques ×2 prises, assemblage, transcription | **Voix** (Haiku 5.5, `low`) | 30 min, dont ~20 min de blocage (hôte de téléchargement refusé) |
+| Prises 1, 2, 3 (5 min chacune) et rendus (≈ 6 min 40 chacun) | principal | 3 × 12 min |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 6 min |
+| Corrections (outils + scénario), vérification ciblée, livraison | principal | 20 min |
+| **Total actif** | | **≈ 2 h 30** (hors pause de 6 h 40) |
+
+Le chef d'orchestre est resté sur Opus 5.5 à l'effort de la session (`high` demandé par CLAUDE.md pour une nouvelle vidéo).
+
+### Ce qui a marché
+- **Le contenu d'exemple de Metabase** (collection « Examples », tableau de bord « E-commerce Insights ») est celui que filme l'original. On le traduit par API au lieu de tout recréer : 39 questions, 3 onglets, 4 filtres et 11 textes renommés en quelques secondes.
+- **Trois sous-agents de scénario en parallèle, chacun sur son instance Metabase** lancée depuis l'instantané (`docker run … -e MB_JETTY_PORT=300X metabase-fr-pret`). Aucune interférence, `--reset` libre, et les trois parties fusionnées par un `scenes.js` de 10 lignes ont passé TERMINÉ du premier coup.
+- **Traducteur voyant** : 0 bloquant au premier passage. Il a écarté de lui-même ce que l'écran contredit (« models and metrics » dans une collection qui n'a qu'une métrique) et découpé les phrases longues sur l'instant d'un mot.
+
+### Problèmes nouveaux et corrections génériques (voir PIEGES.md)
+1. **Dérive de la capture.** Sous charge, `x11grab` prend les images en retard mais les horodate à l'instant prévu : le contenu était **2,3 s en avance** dès 13 s (291,5 s enregistrées pour 294 s réelles). Correction : `-use_wallclock_as_timestamps 1 -fps_mode passthrough` dans `moteur.js`, et `composer.py` choisit l'image par son pts au lieu de son rang.
+2. **Ancres de pause ignorées.** `composer.py` jetait toute ancre dont le temps réel n'avançait pas, si bien que le chargement de la page suivante était étiré sur la pause : coupe en avance et page blanche jusqu'à 3,6 s. Correction : une telle ancre **fige l'image**.
+3. **Instantané H2 corrompu.** `docker stop` (10 s) tuait Metabase avant que H2 enregistre ses compteurs, et tout nouvel enregistrement échouait ensuite (« primary key violation »). Correction : `docker stop -t 180` dans `demarrer_metabase.sh`.
+4. **`anchor(0)`** : la vidéo commence après une mise en place sans tempo (ici, le tableau de bord déjà en mode édition à t = 0).
+5. **Titres de section** de l'original (« Dashboard », « Query builder »…) : `montage.titres` dans `composer.py`, traduits par le traducteur voyant.
+6. **Compte neuf** : la fenêtre « Vous pouvez tester des questions enregistrées » est marquée vue par `nouvel_utilisateur.py`, et le nom affiché du compte vient de `config.json > utilisateur`.
+
+### Réseau
+L'environnement par défaut refusait huggingface.co (modèles Whisper). Un environnement personnel « metabase-formation » a été créé, puis il a fallu y ajouter, au fil des refus, les CDN de Hugging Face et `elevenlabsusercontent.com`, qui sert les clips générés par MCP. La liste complète est dans ENVIRONNEMENT.md §3.
+
+### Écarts connus de la vidéo livrée
+Ils sont listés dans `videos_fr/README.md`. Les principaux :
+- pas de face cam, et un fondu sur fond uni au lieu de la carte « Subscribe » ;
+- menus et listes de la 0.65 (Nouveau, sélecteur de données, métriques proposées) ;
+- bulles d'URL courtes de Chrome au survol des liens. L'URL longue du menu « Question » est raccourcie dans le scénario ;
+- la voix est à réécouter aux répliques 20 et 26 : Whisper entend « Sauf gardez », alors que la prise A isolée est correcte.
+
+### Coût
+- ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
+- Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
