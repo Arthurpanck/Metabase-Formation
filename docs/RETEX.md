@@ -334,6 +334,8 @@ Le chef d'orchestre est resté sur Opus 5.5 à l'effort de la session (`high`, c
 Listés dans `videos_fr/README.md` et `projets/how-to-ask-a-question-in-the-query-builder/README.md`. Les principaux : intro recréée, pas de face cam ni de carte « Subscribe » ; fenêtre de choix des données sans onglets (0.65) ; barre Widget au lieu de Gadget ; coupe + zoom arrière au lieu d'un fondu à 53,4 s ; brève infobulle « Aucune description » à 163 s.
 ## 13. « How to summarize data » (005, 4 min 28) avec `/traduire-video`
 
+> **Version non retenue.** Une autre session a traduit la même vidéo en parallèle (§14). Un juge l'a comparée à l'aveugle et a retenu l'autre version. Cette version-ci reste dans l'historique Git (commit `26b38b8`).
+
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine, en parallèle des livraisons 002 à 004 (autres sessions). Livrée : `videos_fr/Comment résumer des données - FR (doublage Clémence).mp4`, 268,3 s, 1080p, -16,4 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase 0.65.6 (nouvelle image `latest`, glossaire extrait : `i18n/metabase-v0.65.6/`).
 
 ### Temps par phase (horloge murale ; départ 18:47, première version 19:53, livraison ≈ 20:15)
@@ -382,7 +384,75 @@ Infobulles 0,3-0,5 s plus tôt que l'original (instants de survol du storyboard 
 - ElevenLabs : 1 335 crédits (compteur 23 609 → 24 944), une prise par réplique, aucune régénération.
 - Tokens des sous-agents : Analyse 281 k ; Scénario A 257 k, B 303 k, C 335 k ; Traducteur 188 k ; Voix 85 k ; QA 176 k.
 
-## 14. Vidéo « montage » : « How to choose the best chart for your data » (006, 4 min 42) avec `/traduire-video`
+## 14. « How to summarize data » (005), seconde traduction en parallèle : version retenue
+
+La même vidéo que le §13 a été traitée **en même temps par une autre session**, de bout en bout et sans validation humaine. Aucune des deux ne savait que l'autre existait. Livrée : `videos_fr/Résumer des données - FR (doublage Clémence).mp4`, 268,3 s, 1080p, -16,3 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase 0.65.6 (image du jour).
+
+### Temps par phase (horloge murale, depuis la création du projet)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Lecture des docs, récupération de la vidéo (Git LFS) | principal (Opus 5.5) | ~3 min (avant le chrono) |
+| Installation, Metabase 0.65.6 neuf, configuration FR, glossaire 0.65.6, données (rien à créer), instantané testé | principal | 4 min |
+| Analyse : planches, transcription, zooms, storyboard (41 actions relevées à 4 i/s, titres, flèches, face cam) | **Analyse** (Sonnet 5.5, `medium`) | 8 min 30, en parallèle de l'installation et de l'exploration de l'interface FR |
+| Scénario : 8 scènes, ~10 passages `--debug`, puis `TERMINÉ` ×2 (`--explore`) | principal | 13 min (de 10,8 à 23,9 min) |
+| Traduction voyante : 57 répliques, carte de titre et 4 questions, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 10, en parallèle de la prise 1 |
+| Prise 1 (4 min 22, aucun retard) | principal | 5 min |
+| Cartes de montage (titre, questions), test de rendu partiel | principal | 6 min |
+| Voix : 57 répliques ×2 prises, assemblage, vérification Whisper | **Voix** (Haiku 5.5, `low`) | 10 min, en parallèle des cartes et du rendu |
+| Rendu 1 (`rendu_parallele.py`, 4 segments) + mixage | principal | 7 min 25 |
+| **Première version livrable** | | **43 min** |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 9 min 30 |
+| Corrections : clics recalés (10), flèches et ellipse, infobulle France, centres des zooms, voile des questions, découpe d'une réplique, prise 2, rendu partiel de test | principal | 20 min |
+| Rendu final, contrôle des images clés | `rendu_parallele.py` | 7 min 30 |
+| README, RETEX, commit et push | principal | ~5 min |
+| **Total, vidéo finale corrigée** | | **≈ 1 h 15** (≈ 1 h 18 avec la lecture des docs) |
+| Doublon découvert au push : comparatif à l'aveugle, fusion de `main` et de `composer.py`, vérification | juge (Opus 5.5, `high`) + principal | ≈ 25 min |
+
+Le chef d'orchestre a tourné sur Opus 5.5 à l'effort de la session : l'agent ne peut pas le régler lui-même ni le lire. CLAUDE.md demande `high` pour une nouvelle vidéo ; c'est à vérifier dans `/effort`. Les quatre sous-agents ont reçu leur modèle et leur effort explicitement (outil `Agent`, paramètres `model` et `effort`).
+
+### Ce qui a marché
+- **L'exploration de l'interface pendant l'analyse.** Le principal a trouvé les libellés FR et les pièges du panneau « Résumer » pendant que Sonnet analysait l'original. Le scénario a été écrit en 13 min et la prise 1 est passée du premier coup.
+- **Les marqueurs de la courbe comme repères.** Glisser de déc. 2026 à déc. 2027 et survoler les points se fait sur les `path` des marqueurs ECharts : aucune coordonnée en dur, et un filtre identique à l'original (13 mois).
+- **Le traducteur voyant** : 0 bloquant au premier passage, en 3 min. Il a repris de lui-même les dates décalées (+3 ans) et rendu la voix anonyme (pas de « je suis Abit »).
+- **Une réplique découpée dans son propre clip** (79,3 / 83,6 / 87,7 s), aux silences relevés par Whisper. « choisissons Total » tombe sur le clic sans nouvelle génération ElevenLabs.
+
+### Nouveau dans les outils (générique)
+- **`composer.py` : `montage.cartes`**, des images plein cadre posées par-dessus la vidéo, avec fondu et transparence possible. Elles servent à remplacer ce qui ne se rejoue pas : carte de titre, face cam, questions incrustées, flèches et ellipse dessinées, carte de fin. Le projet les fabrique avec son `cartes.py`. La carte de titre utilise une capture réelle de l'interface FR (×3) et la police Lato extraite de l'image Metabase.
+- PROCEDURE §6 et PIEGES « Ajouts v8 » sont complétés.
+
+### Ce que la QA a trouvé (et corrigé)
+1. **Clics 0,5 à 1,3 s trop tôt.** Le storyboard donnait l'arrivée du curseur, mais l'original marque un temps sur la cible avant de cliquer. Correction : `pointerCliquer(tArrivée, tClic)`, survol puis clic, avec les instants mesurés à 4 i/s. **Enseignement :** l'analyse doit relever séparément l'arrivée et le clic (`t_clic`), et l'effet visible (`t_effet`) sert à vérifier.
+2. **Annotations de l'original oubliées** (flèches, ellipse) : refaites en cartes. Pendant un zoom, la position se calcule avec la transformation de la caméra (centre explicite).
+3. **Infobulle de la France** : position trouvée en balayant une grille en `--debug` (texte « France » dans le DOM).
+4. Mineurs restants : curseur flèche (et non croix) pendant le glissé, bulle d'URL de Chrome vers 211-213 s, courte page « Chargement… » à l'ouverture d'Accounts.
+
+### Coût
+- ElevenLabs : 57 répliques × 2 prises, 2 995 caractères, soit **environ 6 000 crédits** (estimation : le compteur du compte n'isole pas la vidéo). Aucune régénération.
+- Tokens des sous-agents : Analyse 304 k ; Traducteur 145 k ; Voix 321 k ; QA 231 k.
+
+### Deux versions de la même vidéo : comparatif à l'aveugle
+Au moment du push, `main` contenait déjà la version du §13, dans le même dossier `projets/how-to-summarize-data/`. Un juge indépendant (Opus 5.5, `high`, 11 min) a comparé les deux versions sans savoir laquelle venait de quelle session : extraction d'images à 25 instants dans les trois vidéos, transcriptions Whisper, mesure du volume. Rapport complet : `travail/…/comparaison/juge/rapport.md`, non versionné.
+
+| Critère | Cette version (A) | Version du §13 (B) | Gagnant |
+|---|---|---|---|
+| Tempo, écart moyen sur 25 actions | 0,24 s (max 1 s) | 0,12 s (max 1 s) | B, de peu (précision ± 0,2 s) |
+| Fidélité visuelle | questions, flèches, ellipse, carte de titre illustrée, carte de fin avec logo, toutes les infobulles | questions et infobulles, mais ni flèches, ni ellipse, ni logo de fin ; carte de titre en texte seul | **A, net** |
+| Voix | juste ; quelques tournures lourdes | juste, plus naturelle ; une répétition | égalité |
+| Artefacts | chargements à 211,8, 214 et 238,3 ; infobulle France figée jusqu'à 262 | infobulle de colonne en anglais (44,5) ; curseur visible pendant l'intro | égalité |
+| Crédits ElevenLabs | ~6 000 (MCP, 2 prises par réplique) | 1 335 (API REST, 1 prise) | B |
+
+**Version retenue : A.** `projets/how-to-summarize-data/` et `videos_fr/Résumer des données - FR (doublage Clémence).mp4` remplacent la version B (`Comment résumer des données…`, scénario en 3 parties, `NOTES_*`), qui reste dans l'historique (`26b38b8`).
+
+**Fusion des outils :** j'ai repris le `composer.py` de `main` et étendu ses cartes de façon générique : forme courte `[début, fin, image, fondu]`, PNG transparents et cartes superposées. Les cartes en dictionnaire des projets 002 à 004 fonctionnent comme avant. J'ai rendu quatre passages de la 005 avec le composer fusionné : images identiques, sauf pendant les fondus, que `main` adoucit (écart moyen ≤ 3/255).
+
+**Enseignements :**
+1. Avant de lancer une vidéo, faire `git fetch` et vérifier `main` : deux sessions sur la même vidéo, c'est environ 1 h de travail en double.
+2. La version B a gagné sur le tempo parce qu'elle attend sur la cible avant chaque clic, ce que l'analyse de A ne relevait pas au départ (corrigé en QA). La version A a gagné sur la fidélité, parce que sa QA a relevé les annotations de post-production de l'original.
+3. Le doublage par l'API REST, à une prise par réplique, coûte 4 à 5 fois moins cher que le MCP à 2 prises. La prise B n'a servi qu'une fois sur 57.
+4. Restent à corriger dans A, à la prochaine reprise : vue tableau 0,7 s trop tôt (197,8), survol de Country 1 s trop tôt (224), écran « Chargement… » à 211,8, et infobulle France à faire disparaître vers 254.
+
+## 15. Vidéo « montage » : « How to choose the best chart for your data » (006, 4 min 42) avec `/traduire-video`
 
 Livrée : `videos_fr/Choisir le bon graphique - FR (doublage Clémence).mp4`, 282,4 s, 1080p, -16,3 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase 0.65.6.
 
@@ -416,7 +486,7 @@ Tokens des sous-agents : Analyse 226 k, Traducteur 163 k, Voix 315 k, QA 275 k.
 - **Les étiquettes SVG comme cibles de survol.** `txt('3 153', {dy: 40})` vise l'intérieur d'une barre, `val(39, 9)` un point d'un nuage, d'après les graduations. Le scénario tient malgré les changements de mise en page.
 - **`preparer_donnees.py` rejouable** : il supprime ce que la création précédente a laissé, puis recrée tout. Le scénario relit `ids.json` et ne dépend pas des identifiants.
 
-### Problèmes nouveaux et corrections (voir PIEGES.md, « Ajouts v8 »)
+### Problèmes nouveaux et corrections (voir PIEGES.md, « Ajouts v9 »)
 1. **Image blanche avant chaque coupe** (QA, G1). `composer.py` ignorait une ancre placée à moins de 0,05 s de la précédente : le chargement s'étalait sur 2 à 3 images, et la rafale du générique était à moitié vide. Correction **générique** : nouveau réglage `montage.ecart_ancres_min`. Le défaut reste 0,05, donc les anciens projets ne changent pas. Avec 0,02 et `anchor(t-0.034)`, la coupe tient dans une seule image.
 2. **Chargement visible après un clic d'onglet.** Correction : attendre le rendu, puis `anchor(t+0.06)`.
 3. **Réglages de visualisation migrés** : `pie.percent_visibility: "off"` devient `"inside"` sans `"version": 2`.

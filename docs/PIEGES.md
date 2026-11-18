@@ -144,7 +144,21 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Infobulle d'un point ECharts qui se referme 0,2 s après l'arrivée | arrivée directe depuis un autre point | s'arrêter 16 px sous le point ~350 ms puis monter dessus ; vérifier l'infobulle et réapprocher |
 | L'orchestrateur attend pour rien | boucle d'attente sur un fichier que les sous-agents n'écrivent pas | attendre les notifications de fin des sous-agents |
 
-## Ajouts v8 (vidéo « montage » : « How to choose the best chart », 006)
+## Ajouts v8 (005, version retenue « Résumer des données »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| **Deux sessions ont traduit la même vidéo en parallèle** (005), même dossier `projets/<slug>/` : conflit à la fusion | aucune réservation de la vidéo | avant de commencer, `git fetch` et vérifier `videos_fr/README.md` et `projets/` sur `main` ; en cas de doublon, comparatif **à l'aveugle** par un juge (Opus `high`), on garde la meilleure (RETEX §14) |
+| Clics 0,5 à 1,3 s trop tôt alors que l'arrivée du curseur est juste | l'original **marque un temps** sur la cible avant de cliquer ; le storyboard ne donnait que l'arrivée | relever séparément l'arrivée et le clic (4 i/s) ; `hoverAt(arrivée)` puis `clickAt(clic, …, { dur: 0.1 })` |
+| Le clic sur la pastille d'agrégation **n'ouvre pas** le menu | la pastille reste `aria-expanded="true"` après un choix : le 1er clic ne fait que la « refermer » | si `aria-expanded` vaut `true` sans menu visible : `dispatchEvent('click')` (n'anime pas le curseur), puis le clic minuté |
+| `getByRole('dialog')` vise un menu déjà fermé | les fenêtres Mantine restent dans le DOM | `.filter({ visible: true }).last()` |
+| La barre de navigation de gauche s'ouvre (page « Bases de données », table ouverte depuis elle) | Parcourir ouvre la navigation | raccourci clavier `[` juste après l'arrivée sur la page, avant `anchor()` |
+| Positions sur une courbe (glissé, survol de points) | coordonnées fragiles | marqueurs ECharts : `path` carrés de 4 à 16 px dans le `svg` de plus de 400 px, triés par x (`points()` de `projets/how-to-summarize-data/scenes.js`) |
+| Pays à survoler sur la carte | pas de sélecteur | balayer une grille en `--debug` et chercher le nom du pays dans le DOM (infobulle) |
+| Attente `.catch()` de 20 s sur un titre (« Created At: Année ») | pas d'espace avant « : » dans le titre Metabase | regex tolérante `/Created At ?: Année/` ; surveiller la durée des scènes en `--debug` |
+| Flèches, ellipse, questions de l'original par-dessus un écran qui bouge ou est zoomé | annotations de post-production | **cartes transparentes** (`montage.cartes` en forme courte `[debut, fin, "x.png", fondu]`, PNG RGBA) ; pendant un zoom, position = transformation de la caméra (centre explicite) |
+| Une phrase dite trop tôt par rapport au clic qu'elle annonce | réplique longue sur plusieurs actions | **découper le clip déjà généré** aux silences (horodatage Whisper) et poser les morceaux comme répliques séparées : aucun crédit |
+
+## Ajouts v9 (vidéo « montage » : « How to choose the best chart », 006)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | L'original n'a aucun clic : face cam, diapositives, graphiques isolés annotés à la main | vidéo de type montage, pas une démo | recréer chaque graphique en question SQL à **données littérales** (`SELECT … UNION ALL …`), l'afficher en **tableau de bord public** (`#titled=false`) par une coupe ; annotations → survols ; face cam et diapositives → un tableau de bord à onglets (voir `projets/choose-the-best-chart/README.md`) |
