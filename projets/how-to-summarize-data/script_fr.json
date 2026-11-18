@@ -1,0 +1,241 @@
+{
+ "_doc": "Doublage FR de « How to summarize data | Getting started with Metabase » (268 s). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou instant d'un mot de transcription_en.json quand une phrase longue est découpée. Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.6) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Années et valeurs = écran (base d'exemple décalée de +3 ans : début 2027, décembre 2026, janvier 2027). Écrit en voyant les 59 planches de travail/how-to-summarize-data/contexte/.",
+ "repliques": [
+  {
+   "t": 0.64,
+   "texte": "Bonjour à tous ! Dans cette vidéo, je vous montre comment résumer des données dans Metabase."
+  },
+  {
+   "t": 7.6,
+   "texte": "Résumer, c'est agréger des données brutes pour les exploiter."
+  },
+  {
+   "t": 12.36,
+   "texte": "Comptez, additionnez ou faites une moyenne, puis regroupez par dimension : temps, lieu ou catégorie."
+  },
+  {
+   "t": 21.18,
+   "texte": "Par exemple, le total des ventes dans le temps, ou le panier moyen par mois."
+  },
+  {
+   "t": 27.48,
+   "texte": "Choisissez un calcul et une colonne de regroupement : les tendances sautent aux yeux."
+  },
+  {
+   "t": 34.48,
+   "texte": "Voyons comment ça marche dans Metabase."
+  },
+  {
+   "t": 38.08,
+   "texte": "Voici la table Orders, de la base d'exemple."
+  },
+  {
+   "t": 41.78,
+   "texte": "Elle contient des champs comme Product ID, Total ou la date de création."
+  },
+  {
+   "t": 48.04,
+   "texte": "Voyons combien de commandes nous avons traitées."
+  },
+  {
+   "t": 52.18,
+   "texte": "Cliquez sur « Résumer »."
+  },
+  {
+   "t": 54.32,
+   "texte": "Deux sections : « Résumer par » et « Regrouper par »."
+  },
+  {
+   "t": 58.04,
+   "texte": "« Résumer par » propose ces calculs : les « Fonctions de base »."
+  },
+  {
+   "t": 62.48,
+   "texte": "Choisissons « Nombre de lignes »."
+  },
+  {
+   "t": 64.98,
+   "texte": "Voici le résultat : sauvegardez-le pour un tableau de bord."
+  },
+  {
+   "t": 69.54,
+   "texte": "Nous avons plus de 18 000 commandes."
+  },
+  {
+   "t": 73.38,
+   "texte": "Un sacré chiffre !"
+  },
+  {
+   "t": 75.3,
+   "texte": "Voyons maintenant combien elles nous ont rapporté."
+  },
+  {
+   "t": 79.3,
+   "texte": "Remplacez « Nombre de lignes » par « Somme de ... »."
+  },
+  {
+   "t": 83.38,
+   "texte": "Metabase demande quelle colonne additionner : choisissons « Total »."
+  },
+  {
+   "t": 89.34,
+   "texte": "Résultat : plus de 1,5 million de dollars de chiffre d'affaires."
+  },
+  {
+   "t": 94.82,
+   "texte": "Voyons comment ce chiffre d'affaires a évolué dans le temps."
+  },
+  {
+   "t": 99.5,
+   "texte": "Il faut regrouper les données par date de création."
+  },
+  {
+   "t": 103.6,
+   "texte": "Dans « Regrouper par », choisissez « Created At » : Metabase trace une courbe."
+  },
+  {
+   "t": 109.36,
+   "texte": "Voici le chiffre d'affaires mois par mois : idéal pour repérer les tendances saisonnières."
+  },
+  {
+   "t": 116.02,
+   "texte": "Par exemple, je vois un gros pic au début de 2027."
+  },
+  {
+   "t": 120.8,
+   "texte": "Regardons cette année-là."
+  },
+  {
+   "t": 123.0,
+   "texte": "Je fais glisser sur le graphique, et Metabase filtre cette période."
+  },
+  {
+   "t": 128.32,
+   "texte": "En survolant un point, une infobulle affiche son montant."
+  },
+  {
+   "t": 133.78,
+   "texte": "Par exemple, en décembre 2026, plus de 24 000 dollars."
+  },
+  {
+   "t": 138.26,
+   "texte": "Et en janvier 2027, on dépasse les 38 000."
+  },
+  {
+   "t": 143.24,
+   "texte": "Soit une hausse de 55 % du chiffre d'affaires. Super !"
+  },
+  {
+   "t": 147.5,
+   "texte": "On peut aussi passer du mois à l'année pour avoir une vue d'ensemble."
+  },
+  {
+   "t": 152.9,
+   "texte": "Retirez le filtre."
+  },
+  {
+   "t": 154.76,
+   "texte": "Puis à nouveau « Résumer »."
+  },
+  {
+   "t": 156.78,
+   "texte": "À côté de « Created At », cliquez sur « par mois »."
+  },
+  {
+   "t": 161.36,
+   "texte": "Une liste de périodes s'affiche."
+  },
+  {
+   "t": 164.32,
+   "texte": "Choisissons « Année »."
+  },
+  {
+   "t": 166.02,
+   "texte": "Et voilà !"
+  },
+  {
+   "t": 166.82,
+   "texte": "On voit mieux la croissance du chiffre d'affaires au fil des ans."
+  },
+  {
+   "t": 172.5,
+   "texte": "Voyons comment le chiffre d'affaires s'est cumulé au fil des ans."
+  },
+  {
+   "t": 177.74,
+   "texte": "Dans « Résumer par », choisissez « Somme cumulée de ... », puis « Total »."
+  },
+  {
+   "t": 183.68,
+   "texte": "Et la courbe se met à jour."
+  },
+  {
+   "t": 186.1,
+   "texte": "Cette mesure montre le cumul du chiffre d'affaires, et donc comment il s'est constitué au fil du temps."
+  },
+  {
+   "t": 194.96,
+   "texte": "Vous pouvez aussi afficher ces données en tableau, avec ce bouton."
+  },
+  {
+   "t": 199.96,
+   "texte": "Et changez de graphique avec « Visualisation »."
+  },
+  {
+   "t": 204.04,
+   "texte": "Enfin, sachez que Metabase choisit toujours un graphique adapté à vos résumés."
+  },
+  {
+   "t": 210.94,
+   "texte": "Passons à une autre table."
+  },
+  {
+   "t": 213.22,
+   "texte": "Choisissons la table Accounts."
+  },
+  {
+   "t": 217.04,
+   "texte": "Voici les données de tous nos clients."
+  },
+  {
+   "t": 220.38,
+   "texte": "J'ai notamment les colonnes « Active Subscription » et « Country », leur pays d'origine."
+  },
+  {
+   "t": 226.7,
+   "texte": "Comptons par exemple les abonnements actifs et inactifs."
+  },
+  {
+   "t": 231.26,
+   "texte": "Cliquez sur « Résumer » et gardez le nombre de lignes."
+  },
+  {
+   "t": 235.62,
+   "texte": "Regroupons par « Active Subscription »."
+  },
+  {
+   "t": 240.04,
+   "texte": "Metabase trace un diagramme en barres."
+  },
+  {
+   "t": 243.22,
+   "texte": "Et si je regroupe par « Country », Metabase génère une carte qui montre d'où viennent ces clients."
+  },
+  {
+   "t": 252.42,
+   "texte": "Et voilà !"
+  },
+  {
+   "t": 253.52,
+   "texte": "Agrégez facilement vos données !"
+  },
+  {
+   "t": 256.1,
+   "texte": "Essayez, et tirez de précieux enseignements de vos données."
+  },
+  {
+   "t": 261.06,
+   "texte": "Merci d'avoir regardé, et à la prochaine !"
+  }
+ ]
+}

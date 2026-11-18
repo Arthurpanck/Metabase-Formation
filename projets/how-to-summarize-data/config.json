@@ -1,0 +1,131 @@
+{
+ "titre": "How to summarize data | Getting started with Metabase",
+ "source": "videos_en/005_Debutant_How_to_summarize_data_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/question#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiAyfX0sICJkaXNwbGF5IjogInRhYmxlIiwgInZpc3VhbGl6YXRpb25fc2V0dGluZ3MiOiB7fX0=",
+ "montage": {
+  "duree": 268.3,
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 120,
+  "fondu_debut": [
+   6.4,
+   7.4
+  ],
+  "fondu_fin": [
+   262.5,
+   263.3
+  ],
+  "zooms": [
+   [
+    53.3,
+    53.8,
+    66.9,
+    67.3,
+    1165,
+    37,
+    1.441
+   ],
+   [
+    159.6,
+    160.1,
+    167.8,
+    168.3,
+    1189,
+    169,
+    1.47
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
+  "titres_style": {
+   "police": "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
+   "taille": 52,
+   "couleur": "#509EE3",
+   "y_centre": 530,
+   "fondu": 0.25
+  },
+  "titres": [
+   [
+    0.0,
+    7.0,
+    "Prise en main",
+    {
+     "x": 110,
+     "y_centre": 440,
+     "taille": 58,
+     "couleur": "#7CB5EC",
+     "police": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
+    }
+   ],
+   [
+    0.0,
+    7.0,
+    "Comment résumer\ndes données",
+    {
+     "x": 104,
+     "y_centre": 640,
+     "taille": 124,
+     "couleur": "#2D3E50",
+     "police": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
+     "interligne": 10
+    }
+   ],
+   [
+    49.6,
+    52.3,
+    "Combien de commandes avons-nous traitées ?",
+    {
+     "sur_fenetre": true,
+     "boite": true
+    }
+   ],
+   [
+    75.6,
+    79.1,
+    "Combien ces commandes ont-elles rapporté ?",
+    {
+     "sur_fenetre": true,
+     "boite": true
+    }
+   ],
+   [
+    95.3,
+    97.6,
+    "Comment ce chiffre d'affaires a-t-il évolué ?",
+    {
+     "sur_fenetre": true,
+     "boite": true
+    }
+   ],
+   [
+    173.4,
+    176.7,
+    "Comment s'est cumulé le chiffre d'affaires ?",
+    {
+     "sur_fenetre": true,
+     "boite": true
+    }
+   ]
+  ],
+  "zoom_point_fixe": true
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}

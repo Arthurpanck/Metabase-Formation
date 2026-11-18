@@ -6,8 +6,15 @@
 - Fenêtre aux coins arrondis + ombre sur fond clair (style vidéo Metabase), zooms « caméra » avec easing
   et flou de mouvement pendant les transitions, fondu de fin, sous-titres .ass incrustés (optionnel), audio (optionnel).
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
-- Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"], ...] dessinés sur le fond, au-dessus de la fenêtre
+- Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"(, {style})], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
+  Un 4ᵉ élément facultatif surcharge ce style pour un titre : {police, taille, couleur, y_centre, x (bord gauche, sinon centré),
+  interligne, sur_fenetre (dessiné PAR-DESSUS la fenêtre, ex. question incrustée), boite (cartouche blanc translucide derrière)}.
+  "\n" dans le texte = plusieurs lignes.
+- montage.zoom_point_fixe = true : le centre d'un zoom est un POINT FIXE (il reste à la même place à l'écran, comme les
+  « centres_fenetre » × viewport de detecter_zooms.py) ; sinon (défaut) il est amené au centre de l'écran, fenêtre bloquée aux bords.
+- Fondu d'entrée (optionnel) : montage.fondu_debut = [a, b] -> fenêtre absente avant a, apparaît de a à b (carte de titre,
+  passage face cam de l'original remplacé par un titre sur le fond).
 Usage :
   python3 composer.py --projet projets/X --raw raw.mkv --sortie video.mp4 [--audio voix.wav] [--ass st.ass] [--debut 8 --fin 14]
 Durée du rendu ≈ 4-5x le temps réel sur 1 processus ; utiliser rendu_parallele.py pour un rendu complet.
@@ -39,6 +46,8 @@ VW, VH = cfg['viewport']['w'], cfg['viewport']['h']
 K0 = mt.get('fenetre_largeur', 1494) / VW
 OX, OY = (W - VW * K0) / 2, mt.get('fenetre_haut', 120)
 FADE = mt.get('fondu_fin', [DUR - 2.9, DUR - 2.1])
+FADE_IN = mt.get('fondu_debut')
+POINT_FIXE = bool(mt.get('zoom_point_fixe', False))
 
 # ---------- anchors : [t_cible, t_reel] ou [t_cible, t_reel, x, y] ----------
 t0 = float(open(A.t0 or (A.raw + '.t0')).read())
@@ -93,10 +102,13 @@ def camera(tau):
         if a <= tau <= d:
             e = ease((tau - a) / (b - a)) if tau < b else (1 - ease((tau - c) / (d - c)) if tau > c else 1)
             sz = K0 * z
-            px, py = W / 2, H / 2
-            l, t = px - sz * cx, py - sz * cy
-            l = min(0, max(W - VW * sz, l)); t = min(0, max(H - VH * sz, t))
             p0 = (OX + K0 * cx, OY + K0 * cy)
+            if POINT_FIXE:  # le point (cx, cy) garde sa place à l'écran (sémantique de detecter_zooms : « point fixe »)
+                l, t = p0[0] - sz * cx, p0[1] - sz * cy
+            else:           # le point (cx, cy) vient au centre de l'écran, fenêtre bloquée aux bords
+                px, py = W / 2, H / 2
+                l, t = px - sz * cx, py - sz * cy
+                l = min(0, max(W - VW * sz, l)); t = min(0, max(H - VH * sz, t))
             pz = (l + sz * cx, t + sz * cy)
             s = K0 + (sz - K0) * e
             P = (p0[0] + (pz[0] - p0[0]) * e, p0[1] + (pz[1] - p0[1]) * e)
@@ -122,23 +134,44 @@ BG = np.broadcast_to(BG, (H, W, 3)).copy()
 TITRES = []
 if mt.get('titres'):
     from PIL import Image, ImageDraw, ImageFont
-    st = mt.get('titres_style', {})
-    fnt = ImageFont.truetype(st.get('police', '/usr/share/fonts/opentype/inter/Inter-Light.otf'), st.get('taille', 84))
-    coul = st.get('couleur', '#559DE1'); rgb = [int(coul[i:i + 2], 16) for i in (1, 3, 5)]
-    yc, TFADE = st.get('y_centre', 58), st.get('fondu', 0.12)
-    for deb, fin, txt in mt['titres']:
-        x0_, y0_, x1_, y1_ = fnt.getbbox(txt)
+    st0 = mt.get('titres_style', {})
+    TFADE = st0.get('fondu', 0.12)
+    for ti in mt['titres']:
+        deb, fin, txt = ti[:3]
+        st = {**st0, **(ti[3] if len(ti) > 3 else {})}
+        fnt = ImageFont.truetype(st.get('police', '/usr/share/fonts/opentype/inter/Inter-Light.otf'), st.get('taille', 84))
+        coul = st.get('couleur', '#559DE1'); rgb = [int(coul[i:i + 2], 16) for i in (1, 3, 5)]
+        sp = st.get('interligne', int(st.get('taille', 84) * 0.15))
+        x0_, y0_, x1_, y1_ = ImageDraw.Draw(Image.new('L', (1, 1))).multiline_textbbox((0, 0), txt, font=fnt, spacing=sp,
+                                                                                      align='left' if 'x' in st else 'center')
         im = Image.new('L', (x1_ - x0_ + 8, y1_ - y0_ + 8), 0)
-        ImageDraw.Draw(im).text((4 - x0_, 4 - y0_), txt, font=fnt, fill=255)
+        ImageDraw.Draw(im).multiline_text((4 - x0_, 4 - y0_), txt, font=fnt, fill=255, spacing=sp,
+                                          align='left' if 'x' in st else 'center')
         a = np.asarray(im, np.float32) / 255.0
         th, tw = a.shape
-        TITRES.append((deb, fin, a[..., None], np.array(rgb[::-1], np.float32), (W - tw) // 2, int(yc - th / 2)))
+        tx = int(st['x']) if 'x' in st else (W - tw) // 2
+        ty = int(st.get('y_centre', 58) - th / 2)
+        boite = None
+        if st.get('boite'):  # cartouche blanc translucide aux coins arrondis (comme les questions incrustées de l'original)
+            pad = int(st.get('taille', 84) * 0.45)
+            bm = Image.new('L', (tw + 2 * pad, th + 2 * pad), 0)
+            ImageDraw.Draw(bm).rounded_rectangle((0, 0, tw + 2 * pad - 1, th + 2 * pad - 1), radius=pad, fill=255)
+            bm = Image.fromarray(np.pad(np.asarray(bm), pad, constant_values=0))   # marge pour adoucir les bords
+            bm = cv2.GaussianBlur(np.asarray(bm, np.float32) / 255.0, (0, 0), pad / 2.5) * float(st.get('boite_opacite', 0.94))
+            pad *= 2
+            boite = (bm[..., None], tx - pad, ty - pad)
+        TITRES.append((deb, fin, a[..., None], np.array(rgb[::-1], np.float32), tx, ty, bool(st.get('sur_fenetre')), boite))
 
 
-def dessiner_titres(out, tau):
-    for deb, fin, a, col, tx, ty in TITRES:
-        if deb <= tau <= fin:
+def dessiner_titres(out, tau, sur_fenetre=False):
+    for deb, fin, a, col, tx, ty, sf, boite in TITRES:
+        if sf == sur_fenetre and deb <= tau <= fin:
             k = min(1.0, (tau - deb) / TFADE, (fin - tau) / TFADE) if TFADE > 0 else 1.0
+            if boite is not None:
+                b, bx, by = boite
+                bh, bw = b.shape[:2]
+                reg = out[by:by + bh, bx:bx + bw]
+                out[by:by + bh, bx:bx + bw] = reg * (1 - b * k) + np.array([255, 255, 255], np.float32) * (b * k)
             th, tw = a.shape[:2]
             reg = out[ty:ty + th, tx:tx + tw]
             out[ty:ty + th, tx:tx + tw] = reg * (1 - a * k) + col * (a * k)
@@ -150,6 +183,8 @@ def compose_f(frame, tau, tcam=None):
     alpha_win = 1.0
     if tau > FADE[0]:
         alpha_win = max(0.0, 1 - (tau - FADE[0]) / (FADE[1] - FADE[0]))
+    if FADE_IN and tau < FADE_IN[1]:
+        alpha_win = min(alpha_win, max(0.0, (tau - FADE_IN[0]) / max(1e-3, FADE_IN[1] - FADE_IN[0])))
     out = BG.copy()
     dessiner_titres(out, tau)
     ww, wh = VW * s, VH * s
@@ -185,6 +220,7 @@ def compose_f(frame, tau, tcam=None):
                 cv2.circle(msk, (int(cx), int(cy)), R, 255, -1, cv2.LINE_AA)
         a = (msk.astype(np.float32) / 255.0)[..., None] * alpha_win
         out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - a) + reg.astype(np.float32) * a
+    dessiner_titres(out, tau, sur_fenetre=True)
     return out
 
 
