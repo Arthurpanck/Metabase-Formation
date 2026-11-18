@@ -19,5 +19,8 @@ nom = cfg.get('utilisateur', {})   # optionnel : {"prenom": "Alex", "nom": "Y."}
 u = req('POST', '/user', {"first_name": nom.get('prenom', 'Metabot'), "last_name": nom.get('nom', 'Demo'), "email": email, "password": cfg['password']})
 req('PUT', f"/user/{u['id']}", {"is_superuser": True})
 req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})
+# fenêtre « Vous pouvez tester des questions enregistrées… » montrée à un compte neuf : marquée vue (sinon elle couvre l'écran)
+try: req('PUT', f"/user/{u['id']}/modal/qbnewb")
+except Exception as e: print('modal qbnewb :', e)
 open(os.path.join(projet, 'fresh_user.txt'), 'w').write(email)
 print(email)

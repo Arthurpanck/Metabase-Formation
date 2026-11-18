@@ -11,7 +11,7 @@
  },
  "dpr": 1.5,
  "chrome_ui_px": 87,
- "start": "/",
+ "start": "/dashboard/4",
  "montage": {
   "duree": 295.2,
   "fenetre_largeur": 1494,
@@ -57,7 +57,48 @@
    "y_centre": 58,
    "fondu": 0.12
   },
-  "titres": []
+  "titres": [
+   [
+    16.9,
+    39.5,
+    "Tableau de bord"
+   ],
+   [
+    69.4,
+    84.5,
+    "Question"
+   ],
+   [
+    92.6,
+    112.5,
+    "Éditeur graphique"
+   ],
+   [
+    128.0,
+    144.5,
+    "Requête SQL"
+   ],
+   [
+    169.9,
+    193.5,
+    "Modèle"
+   ],
+   [
+    206.1,
+    222.5,
+    "Métrique"
+   ],
+   [
+    244.6,
+    248.3,
+    "Collection"
+   ],
+   [
+    252.9,
+    261.8,
+    "Collection personnelle"
+   ]
+  ]
  },
  "voix": {
   "fournisseur": "ElevenLabs",
