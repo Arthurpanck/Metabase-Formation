@@ -8,6 +8,9 @@
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
 - Carte-titre d'introduction (montage.intro), écran de fin avec logo (montage.fin_logo) et annotations incrustées (montage.annotations : étiquettes jaunes,
   cadres pointillés, accolades, en px CSS de la page ou en px de l'écran) : voir les blocs correspondants ci-dessous.
+- Cartes plein écran (optionnel) : montage.cartes = [{"image": "intro_fr.png", "debut": 0, "fin": 8.0, "fondu": 1.0}]
+  (image 1920x1080, chemin relatif au projet) affichée de debut à fin, puis fondu enchaîné de « fondu » s vers la vidéo
+  (écran titre de l'original, carte de fin…). "fondu_entree" (s, défaut 0) pour une carte qui apparaît en fondu.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
 Usage :
@@ -346,6 +349,28 @@ def compose_f(frame, tau, tcam=None):
     return out
 
 
+CARTES = []
+for c in mt.get('cartes', []):
+    im = cv2.imread(os.path.join(A.projet, c['image']), cv2.IMREAD_COLOR)
+    if im is None:
+        raise SystemExit(f"carte introuvable : {c['image']}")
+    if im.shape[:2] != (H, W):
+        im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
+    CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)), im))
+
+
+def carte(out, tau):
+    """mélange une carte plein écran (écran titre…) par-dessus l'image composée"""
+    for deb, fin, fo, fi, im in CARTES:
+        if deb - fi <= tau <= fin + fo:
+            k = 1.0
+            if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
+            if tau > fin and fo > 0: k = 1 - (tau - fin) / fo
+            k = ease(min(1.0, max(0.0, k)))
+            return out if k <= 0 else (im if k >= 1 else cv2.addWeighted(im, k, out, 1 - k, 0))
+    return out
+
+
 def compose(frame, tau):
     out = compose_base(frame, tau)
     if FIN and tau >= FIN['debut']:
@@ -365,9 +390,12 @@ def compose(frame, tau):
 
 
 def compose_base(frame, tau):
+    for deb, fin, fo, fi, im in CARTES:   # carte opaque : inutile de composer la fenêtre
+        if deb <= tau <= fin:
+            return im
     out = np.clip(compose_f(frame, tau), 0, 255).astype(np.uint8)
     if A.sans_flou or not in_transition(tau):
-        return out
+        return carte(out, tau)
     # Flou de mouvement : on intègre la caméra sur [tau - dt/3, tau + dt/3] (même image source).
     # Plutôt que recomposer chaque sous-image (cher, et 3 échantillons donnent des « fantômes »), on déforme l'image
     # composée par la transformation relative de la caméra (similitude : échelle + translation), avec un nombre
@@ -382,11 +410,11 @@ def compose_base(frame, tau):
     disp = max(np.abs(rel(tau + s * dt / 3) @ corners - corners[:2]).max() for s in (-1, 1))
     n = int(min(15, max(3, np.ceil(2 * disp / 3))))
     if disp < 1.0:
-        return out
+        return carte(out, tau)
     acc = np.zeros(out.shape, np.float32)
     for u in np.linspace(tau - dt / 3, tau + dt / 3, n):
         acc += cv2.warpAffine(out, rel(u), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    return np.clip(acc / n, 0, 255).astype(np.uint8)
+    return carte(np.clip(acc / n, 0, 255).astype(np.uint8), tau)
 
 
 cap = cv2.VideoCapture(A.raw)

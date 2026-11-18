@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ALTERNATIVE au connecteur MCP ElevenLabs : génération via l'API REST (clé API requise).
-⚠️ Non testé dans la session d'origine (on a utilisé le MCP). Endpoint : POST /v1/text-to-speech/{voice_id}
+Testé de bout en bout sur la vidéo 002 (eleven_v4, 64 répliques). Endpoint : POST /v1/text-to-speech/{voice_id}
 Usage : ELEVENLABS_API_KEY=... python3 generer_voix_api.py projets/X/script_fr.json dossier_clips/ [--voice ID] [--modele eleven_v3]
 Note : depuis un conteneur cloud, l'offre GRATUITE d'ElevenLabs a été bloquée (« unusual activity / VPN ») ->
 prévoir un abonnement payant (Starter/Creator) avant de lancer.

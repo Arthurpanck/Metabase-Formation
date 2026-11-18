@@ -196,7 +196,56 @@ Ils sont listés dans `videos_fr/README.md`. Les principaux :
 - ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
 - Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
 
-## 10. Nouvelle vidéo : « How to filter data » (004, 5 min 23) avec `/traduire-video`
+## 10. « How to explore data in Metabase » (002, 7 min 04) avec `/traduire-video`
+
+Deuxième vidéo **nouvelle**, la plus longue à ce jour. Livrée : `videos_fr/Explorer les données dans Metabase - FR (doublage Clémence).mp4`, 424,1 s, 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`), sans sous-titres.
+
+### Temps par phase (horloge murale, UTC, 18/11/2026)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Récupération de la vidéo (Git LFS), aperçu à 1 image / 8 s | principal (Opus 5.5, `high`) | 3 min |
+| Installation, Metabase 0.65.5.1 neuf, configuration FR, glossaire (10 149 termes) | principal | 5 min |
+| `preparer_donnees.py` : contenu d'exemple traduit, métadonnées de Orders en FR, collection « Analyses d'utilisation » reconstituée, éléments récents ; écran titre FR (`carte_intro.py`) ; `composer.py` : cartes plein écran ; instantané | principal, en parallèle de l'analyse | 12 min (+ 6 min d'ajustements après l'analyse) |
+| Analyse : planches, transcription, zooms, storyboard de 90 actions mesurées à 4 i/s, inventaire des objets | **Analyse** (Sonnet 5.5, `medium`) | 18 min 39 |
+| Scénario, 3 parties en parallèle, une instance Metabase chacune (ports 3001-3003) | **Scénario A, B, C** (Opus 5.5, `xhigh`) | B 18 min, A 32 min, C 37 min de travail effectif ; ≈ 44 min de bout en bout hors coupure. **Coupure** de ≈ 20 min (limite d'API) puis reprise par message |
+| Fusion + 2 tests complets `--debug --explore` (TERMINÉ ×2, 135 captures) | principal | 5 min |
+| Traduction voyante : 64 répliques, écran titre, 0 bloquant, 66/66 planches regardées | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 21 (+ 2 min de relecture) |
+| Prise 1 (7 min) + rendu complet (11 min) + diagnostic (début de vidéo) | principal | 22 min |
+| Prise 2 | principal | 8 min |
+| *Pause : redémarrage du conteneur, connecteur ElevenLabs indisponible, attente de l'utilisateur* | — | *1 h 32 (hors temps actif)* |
+| Rendu de la prise 2 | `rendu_parallele.py` | 10 min 42 |
+| Voix : test sur la réplique 1, puis 63 répliques par l'API REST, assemblage, transcription | principal (test) puis **Voix** (Haiku 5.5, `low`) | 1 min + 7 min 15 |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 8 min 35 |
+| Corrections (scénario B et C, 3 répliques, carte de fin, zoom), test `--debug`, prise 3 | principal | 19 min |
+| Rendu final avec la voix, vérification ciblée (zoom 5 encore coupé : recadré), 2ᵉ rendu final | `rendu_parallele.py` + principal | 2 × 10 min 30 + 3 min |
+| Livraison (README, RETEX, commit) | principal | ≈ 5 min |
+| **Total actif** | | **≈ 2 h 50** (15:05 → 19:45, hors coupure d'API de 20 min et pause de 1 h 32) |
+
+Modèle et effort réellement utilisés : chef d'orchestre Opus 5.5 à `high` (session) ; Analyse Sonnet 5.5 `medium` ; Scénario A/B/C Opus 5.5 `xhigh` ; Traducteur voyant Opus 5.5 `high` ; Voix Haiku 5.5 `low` ; QA Opus 5.5 `high` (tous fixés explicitement par le paramètre `effort`).
+
+### Ce qui a marché
+- **Le même découpage que la vidéo 001** (3 sous-agents de scénario, une instance chacun) : les trois parties fusionnées ont passé TERMINÉ du premier coup ; raccords A→B (page « Modèles ») et B→C (« Questions sur Orders ») sans retouche.
+- **Les éléments récents de la palette** sont identiques à l'original aux trois ouvertures (14,9 s, 149,7 s, 289,9 s) : visites réelles pendant la mise en place, et, pour 149,7 s, un **2ᵉ navigateur headless** (même compte) qui visite en arrière-plan pendant la prise, sans rien changer à l'écran.
+- **Fonctions Pro/Enterprise** : même intention, geste le plus proche, et une voix qui dit « avec Metabase Pro et Enterprise… » au lieu de prétendre les montrer. La collection « Metabase analytics » est reconstituée en collection ordinaire (8 tableaux de bord vides, 12 modèles) : les pages « Modèles » et « Analyses d'utilisation » ressemblent à l'original.
+- **Écran titre et carte de fin** : `montage.cartes` (nouveau, générique) dans `composer.py` ; écran titre recomposé en Lato (police de Metabase, extraite de `metabase.jar`) avec une capture FR de « Bases de données ».
+- **Doublage par l'API REST** (`generer_voix_api.py`, jamais testé jusque-là) : 64 clips sans erreur, 1 prise par réplique, aucune accélération, décalage max 0,06 s. Environ 4 000 crédits au total (test, 64 répliques, 3 réécrites après QA).
+- **QA utile** : 0 bloquant, mais 3 défauts réels (frappe en rafale, carte de fin manquante, libellé « Importer » au lieu de l'infobulle « Uploader des données ») corrigés en une seule prise supplémentaire.
+
+### Problèmes nouveaux et corrections génériques (voir PIEGES.md, « Ajouts v4 »)
+1. **Mise en place longue = horloge du tempo consommée.** 20-35 s de visites avant `anchor(0)` : `at()` rendait la main tout de suite, l'accueil n'était pas filmé et la frappe partait en rafale après l'attente des récents de B. Correction : `M.recaler(t)` dans `moteur.js` (l'horloge du tempo repart de t ; les anchors gardent leur référence).
+2. **Récents de la palette** : uniquement des consultations, servies avec ≈ 20 s de cache ; l'API `POST /api/activity/recents` ne crée que des « sélections », que la palette n'affiche pas.
+3. **Index de recherche** : « Search Index not found » sur la page Modèles après création par API → `force-reindex`.
+4. **Infobulles absentes des captures d'accessibilité** : le vérificateur bloque un libellé pourtant visible ; reformuler sans « ».
+5. **Connecteur MCP ElevenLabs** non reconnecté après un redémarrage du conteneur (erreur 400) : l'utilisateur a fourni une clé API, utilisée seulement le temps de la session (fichier hors dépôt) ; à enregistrer comme secret réseau de l'environnement pour la suite (ENVIRONNEMENT.md §4).
+
+### Écarts connus de la vidéo livrée
+Listés dans `videos_fr/README.md`. Les principaux : pas de face cam ; édition gratuite (pas de vérification ni de collection officielle, « Analyses d'utilisation » reconstituée) ; palette vide sans « Actions » ; 1 résultat de recherche au lieu de 9 ; épingles en cartes compactes ; « + » au lieu du « … » de COLLECTIONS ; bulles d'URL courtes de Chrome plus fréquentes que dans l'original (curseur garé sur des liens) ; la voix cite « Date de création / Date de dernière modification » ≈ 3 s avant leur survol (74-81 s).
+
+### Coût
+- ElevenLabs : ≈ 4 000 crédits (offre Creator).
+- Tokens des sous-agents : Analyse 357 k ; Scénario A 398 k, B 345 k, C 431 k ; Traducteur 166 k ; Voix 83 k ; QA 197 k.
+## 11. Nouvelle vidéo : « How to filter data » (004, 5 min 23) avec `/traduire-video`
 
 Livrée : `videos_fr/Filtrer des données - FR (doublage Clémence).mp4`, 323,0 s, 1080p, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6** (fr).
 
@@ -215,7 +264,7 @@ Livrée : `videos_fr/Filtrer des données - FR (doublage Clémence).mp4`, 323,0 
 | Rendu complet (`rendu_parallele.py`, 4 segments) | principal | 10 min 11 | 0:49 |
 | Contrôle qualité | **QA** (Opus 5.5, `high`) | 4 min 50 | 0:54 |
 | Corrections (infobulle d'en-tête, fondu d'intro, logo de fin, survol du « + »), prises 2 et 3, rendus de test | principal | 17 min | 1:11 |
-| Rendu final + livraison | principal | ~13 min | **≈ 1 h 25** |
+| Rendu final, livraison, fusion avec la livraison 002 parue entre-temps sur main (conflits `composer.py`, RETEX, PIEGES, README) | principal | ~15 min | **≈ 1 h 27** |
 
 Tokens des sous-agents : Analyse 219 k ; Traducteur 172 k ; Voix 82 k ; QA 215 k.
 ElevenLabs : **1 556 crédits** (58 répliques, une seule prise chacune via l'API REST), offre Creator.
@@ -234,7 +283,7 @@ ElevenLabs : **1 556 crédits** (58 répliques, une seule prise chacune via l'AP
    - `montage.fin_logo` : logo de points sur le fond à la fin.
    - **Tramage** du fond dégradé (des bandes étaient visibles sur les fonds unis).
 2. **Polices Lato** (OFL), extraites de `metabase.jar`, dans `outils/montage/polices/`.
-3. **Doublage par l'API REST** (`generer_voix_api.py`), testé pour la première fois de bout en bout : le connecteur MCP ElevenLabs ne se connectait pas. La clé est un *secret réseau* de l'environnement, injecté par le proxy (`ELEVENLABS_API_KEY=proxy-injected`, valeur factice). Résultat : 58 clips, aucune erreur, -16,4 LUFS, décalage max 0,33 s.
+3. **Doublage par l'API REST** (`generer_voix_api.py`), comme pour la 002 : le connecteur MCP ElevenLabs ne se connectait pas. La clé est un *secret réseau* de l'environnement, injecté par le proxy (`ELEVENLABS_API_KEY=proxy-injected`, valeur factice). Résultat : 58 clips, aucune erreur, -16,4 LUFS, décalage max 0,33 s.
 
 ### Problèmes nouveaux (reportés dans PIEGES.md)
 - **`detecter_zooms.py` a échoué** : un seul faux zoom, de 42 à 323 s, à cause de la face cam et de la fenêtre qui bouge. Le sous-agent Analyse a remesuré les 8 zooms par appariement SIFT image par image.
