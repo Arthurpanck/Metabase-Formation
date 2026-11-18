@@ -144,6 +144,7 @@ if mt.get('titres'):
         sp = st.get('interligne', int(st.get('taille', 84) * 0.15))
         x0_, y0_, x1_, y1_ = ImageDraw.Draw(Image.new('L', (1, 1))).multiline_textbbox((0, 0), txt, font=fnt, spacing=sp,
                                                                                       align='left' if 'x' in st else 'center')
+        x0_, y0_, x1_, y1_ = int(np.floor(x0_)), int(np.floor(y0_)), int(np.ceil(x1_)), int(np.ceil(y1_))
         im = Image.new('L', (x1_ - x0_ + 8, y1_ - y0_ + 8), 0)
         ImageDraw.Draw(im).multiline_text((4 - x0_, 4 - y0_), txt, font=fnt, fill=255, spacing=sp,
                                           align='left' if 'x' in st else 'center')

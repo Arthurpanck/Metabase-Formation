@@ -96,3 +96,16 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
+
+## Ajouts v4 (vidéo « How to summarize data »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `installer.sh` reste sur « == Python » plusieurs minutes, `pip` à 0 % de CPU | `pip install -q` bloqué sans message | tuer le `pip`, relancer `pip install -r requirements.txt` sans `-q` (1 min) |
+| Zoom collé au bord droit de l'écran, alors que l'original garde une marge | les centres de `detecter_zooms.py` sont des **points fixes**, pas des centres d'écran | `montage.zoom_point_fixe: true` et centre = `centres_fenetre` × viewport |
+| Face cam plein cadre / carte de titre dans l'original | rien à rejouer dans Metabase | `montage.fondu_debut` + titres sur le fond (style par titre) |
+| Question bleue incrustée illisible sur le contenu | titre trop petit, voile trop transparent | `sur_fenetre`, `boite`, ~100 px, 2 lignes, `boite_opacite` 0,93 |
+| Clips MCP non téléchargeables (403 sur `elevenlabsusercontent.com`) | hôte absent de l'environnement | API REST (`generer_voix_api.py`, clé injectée par le proxy : `ELEVENLABS_API_KEY=x`), une prise par réplique |
+| Données « décalées » par rapport à l'original (2027 au lieu de 2024) | la base d'exemple suit la date du jour (+3 ans ici) | la voix suit l'écran : donner les années réelles au traducteur (NOTES des scénarios) |
+| En 0.65, la liste des fonctions / le sélecteur de colonne restent ouverts après un choix | comportement 0.65 | `Escape` juste après le clic, seulement si un `dialog` est visible |
+| Infobulle d'un point ECharts qui se referme 0,2 s après l'arrivée | arrivée directe depuis un autre point | s'arrêter 16 px sous le point ~350 ms puis monter dessus ; vérifier l'infobulle et réapprocher |
+| L'orchestrateur attend pour rien | boucle d'attente sur un fichier que les sous-agents n'écrivent pas | attendre les notifications de fin des sous-agents |

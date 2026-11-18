@@ -47,10 +47,11 @@
   "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
   "titres_style": {
    "police": "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
-   "taille": 52,
+   "taille": 100,
    "couleur": "#509EE3",
    "y_centre": 530,
-   "fondu": 0.25
+   "fondu": 0.25,
+   "interligne": 14
   },
   "titres": [
    [
@@ -81,37 +82,41 @@
    [
     49.6,
     52.3,
-    "Combien de commandes avons-nous traitées ?",
+    "Combien de commandes\navons-nous traitées ?",
     {
      "sur_fenetre": true,
-     "boite": true
+     "boite": true,
+     "boite_opacite": 0.93
     }
    ],
    [
     75.6,
     79.1,
-    "Combien ces commandes ont-elles rapporté ?",
+    "Combien ces commandes\nont-elles rapporté ?",
     {
      "sur_fenetre": true,
-     "boite": true
+     "boite": true,
+     "boite_opacite": 0.93
     }
    ],
    [
     95.3,
     97.6,
-    "Comment ce chiffre d'affaires a-t-il évolué ?",
+    "Comment ce chiffre d'affaires\na-t-il évolué ?",
     {
      "sur_fenetre": true,
-     "boite": true
+     "boite": true,
+     "boite_opacite": 0.93
     }
    ],
    [
     173.4,
     176.7,
-    "Comment s'est cumulé le chiffre d'affaires ?",
+    "Comment s'est cumulé\nle chiffre d'affaires ?",
     {
      "sur_fenetre": true,
-     "boite": true
+     "boite": true,
+     "boite_opacite": 0.93
     }
    ]
   ],

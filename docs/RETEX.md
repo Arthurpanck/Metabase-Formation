@@ -195,3 +195,53 @@ Ils sont listés dans `videos_fr/README.md`. Les principaux :
 ### Coût
 - ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
 - Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
+
+## 10. « How to summarize data » (005, 4 min 28) avec `/traduire-video`
+
+Deuxième vidéo **nouvelle** de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Comment résumer des données - FR (doublage Clémence).mp4`, 268,3 s, 1080p, -16,4 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase 0.65.6 (nouvelle image `latest`, glossaire extrait : `i18n/metabase-v0.65.6/`).
+
+### Temps par phase (horloge murale ; départ 18:47, première version 19:53, livraison ≈ 20:15)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Lecture des consignes, vidéo (Git LFS), aperçu | principal (Opus 5.5, effort de la session) | 2 min |
+| Installation, Metabase 0.65.6 neuf, configuration FR, glossaire, `preparer_donnees.py`, instantané | principal | 7 min, dont ~5 min perdues sur un `pip install` bloqué sans message (tué puis relancé : 1 min) |
+| Analyse : planches, transcription, zooms, storyboard (61 actions mesurées à 4 i/s), inventaire | **Analyse** (Sonnet 5.5, `medium`) | 10 min 10 |
+| En parallèle : `composer.py` (fondu d'entrée, titres incrustés), 3 instances Metabase (ports 3001-3003) | principal | — |
+| Scénario en 3 parties, une instance chacune | **Scénario A, B, C** (Opus 5.5, `xhigh`) | A 12 min, B 20 min, C 26 min 30 (de bout en bout : 27 min) |
+| Attente inutile | principal | 10 min : boucle d'attente sur un fichier marqueur que personne n'écrivait. Se fier aux notifications de fin des sous-agents |
+| Fusion + 2 tests complets `--debug` (TERMINÉ ×2) | principal | 3 min |
+| Traduction voyante : 59 répliques, sous-titres, titres, 59/59 planches, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 20 |
+| Prise réelle (en parallèle de la traduction), réussie du premier coup, retard max 1,2 s | principal | 4 min 30 |
+| Voix : 59 clips (API REST), assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 25 |
+| Contrôle des zooms + correction générique (point fixe) | principal | 2 min |
+| Rendu 1 (`rendu_parallele.py`, 4 segments) | principal | 6 min 34 |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 8 min 30 |
+| Corrections (questions incrustées, réplique 19 recalée), rendu 2, livraison | principal | ≈ 15 min |
+| **Total** | | **≈ 1 h 30** (première version livrable en 1 h 06) |
+
+Le chef d'orchestre est resté sur Opus 5.5 à l'effort de la session (CLAUDE.md demande `high` pour une nouvelle vidéo). Les sous-agents ont reçu explicitement modèle et effort (tableau ci-dessus).
+
+### Ce qui a marché
+- **Découpage en 3 parties dès l'analyse** : l'analyse propose les scènes et l'état de fin de chaque partie ; chaque sous-agent de scénario part d'une URL de question ad hoc (`/question#<base64>`) qui reproduit l'état de départ, plus une scène `<x>_amorce` supprimée à la fusion. Fusion du premier coup.
+- **Tests chronométrés des sous-agents sur leur propre Xvfb** (`:91`, `:102`, `:103`) : aucune gêne entre eux, et la prise finale a réussi du premier coup (retard max 1,2 s, 196 anchors).
+- **Tempo** : QA sur 26 clics, écart entre -0,1 et +0,15 s.
+- **Doublage par l'API REST** (`generer_voix_api.py`, testé de bout en bout) : le proxy du conteneur injecte la clé ; une seule prise par réplique, 1 335 crédits pour 3 034 caractères (contre ~2 prises par réplique via MCP). Le connecteur MCP s'est reconnecté, mais l'hôte des fichiers générés (`elevenlabsusercontent.com`) était refusé par le réseau : la voie REST évite ce téléchargement.
+- **La voix suit l'écran** : la base d'exemple de 0.65.6 est décalée de +3 ans par rapport à l'original (mêmes valeurs) ; le traducteur dit « début 2027 », « décembre 2026 », etc.
+
+### Problèmes nouveaux et corrections génériques (voir PIEGES.md)
+1. **Zooms décentrés** : `detecter_zooms.py` donne un **point fixe** (il ne bouge pas pendant le zoom), alors que `composer.py` amenait ce point au centre de l'écran puis bloquait la fenêtre aux bords. Nouvelle option `montage.zoom_point_fixe: true` (défaut inchangé pour les anciens projets).
+2. **Face cam plein cadre et carte de titre** (0-38 s) : `montage.fondu_debut` (fenêtre absente puis fondu) + titres à style individuel (`x`, `taille`, `police`, multiligne).
+3. **Questions incrustées sur la fenêtre** (« How many orders have we handled? ») : titres `sur_fenetre` avec `boite` (voile blanc flou). Première version trop petite et trop transparente (relevé par la QA) : 100 px sur 2 lignes, opacité 0,93, comme l'original.
+4. `multiline_textbbox` de PIL renvoie des flottants : arrondis (bug corrigé dans `composer.py`).
+5. `generer_voix_api.py` : `--seul N` pour tester une réplique, modèle par défaut `eleven_v4`, et les « ... » des libellés cités (« Somme de ... ») sont retirés du texte lu.
+
+### Écarts de version (0.65.6) et choix
+Listés dans `videos_fr/README.md` et `projets/how-to-summarize-data/NOTES_*.md`. Points notables : listes « Fonctions de base » et sélecteur de colonne qui restent ouverts après un choix (fermés par Échap, invisible) ; infobulles ECharts qui se referment si le curseur arrive directement d'un autre point (arrivée par-dessous avec un petit arrêt) ; colonnes d'Accounts hors écran (défilement horizontal ajouté) ; booléens 0/1.
+
+### Reste imparfait (QA, mineur, non corrigé pour ne pas refaire la prise)
+Infobulles 0,3-0,5 s plus tôt que l'original (instants de survol du storyboard un peu tôt) ; curseur flèche au lieu d'une croix pendant le glisser (`cursor.js` ne gère pas `crosshair`) ; curseur visible et immobile de 7 à 45 s ; « Somme cumulée de » entendu « cumulée 2 » par Whisper (fin de libellé coupée).
+
+### Coût
+- ElevenLabs : 1 335 crédits (compteur 23 609 → 24 944), une prise par réplique, aucune régénération.
+- Tokens des sous-agents : Analyse 281 k ; Scénario A 257 k, B 303 k, C 335 k ; Traducteur 188 k ; Voix 85 k ; QA 176 k.
