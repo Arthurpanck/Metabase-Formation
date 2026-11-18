@@ -32,7 +32,7 @@ module.exports = (M) => {
     await sleep(250);
   }
   /** coupe de montage : l'écran change d'un coup à t ; le chargement est compressé entre t-avant et t */
-  async function coupe(t, k, onglet, avant = 0.07) {
+  async function coupe(t, k, onglet, avant = 0.034) {   // config.montage.ecart_ancres_min = 0.02 : chargement compressé dans 1 image
     const page = P();
     await at(t - avant); await sleep(120); anchor(t - avant);
     await page.goto(BASE + url(k, onglet));
@@ -76,7 +76,10 @@ module.exports = (M) => {
   }
   /** survol d'un point calculé ; le curseur ARRIVE à t */
   async function survol(t, pt, dur = 0.6) { const xy = await pt; await hoverAt(t, null, { xy, dur }); }
-  const onglet = (t, nom, dur = 0.45) => clickAt(t, P().getByRole('tab', { name: nom }), { dur });
+  async function onglet(t, nom, dur = 0.45) {
+    await clickAt(t, P().getByRole('tab', { name: nom }), { dur });
+    await sleep(150); await pret(P()); anchor(t + 0.06);   // chargement des cartes de l'onglet compressé en 2 images
+  }
   const pdf = () => P().getByRole('button', { name: 'Télécharger en PDF' });
   const COMPAR = 'Comparaison', COMPO = 'Composition', ETAPES = 'Analyse par étapes', REL = 'Relation';
 
@@ -87,10 +90,10 @@ module.exports = (M) => {
       await page.goto(BASE + url('entonnoir')); await pret(page);   // mise en place sans tempo (ids.json change à chaque création)
       await moveTo(1450, 820, 0.05); await sleep(400);
       anchor(0); await shot('depart');
-      const rafale = [[0.2, 'courbe'], [0.3, 'budget_h'], [0.4, 'sankey'], [0.5, 'ex_bulles'], [0.6, 'ex_pivot'],
+      const rafale = [[0.2, 'courbe'], [0.3, 'budget_h'], [0.4, 'sankey'], [0.5, 'nuage1'], [0.6, 'ex_pivot'],
                       [1.0, 'ex_cascade'], [1.2, 'anneau1'], [1.4, 'ex_aires']];
-      for (const [t, k] of rafale) await coupe(t, k, null, 0.04);
-      await coupe(1.5, 'synthese', null, 0.04);
+      for (const [t, k] of rafale) await coupe(t, k);
+      await coupe(1.5, 'synthese');
       await hoverAt(2.0, page.getByRole('heading', { name: 'Quel graphique choisir ?' }), { dur: 0.3, ox: 0.6 });
     },
 
@@ -130,8 +133,8 @@ module.exports = (M) => {
       await survol(52.4, txt('Livres', { dy: -30 }), 0.9); // le long de la ligne de base commune
       await coupe(52.75, 'budget_v');
       await coupe(55.0, 'budget_h');
-      await survol(61.4, txt('R&D', { dx: 90 }), 0.7);
-      await survol(62.6, txt('Administration', { dx: 60 }), 1.0); // parcours du classement, de haut en bas
+      await survol(60.2, txt('R&D', { dx: 90 }), 0.7);
+      await survol(61.6, txt('Administration', { dx: 60 }), 1.1); // parcours du classement, de haut en bas
       await survol(63.25, txt('1 367', { dx: -60 }), 0.6); await shot('budget_max');
       await survol(65.65, txt('183', { dx: -30 }), 0.8); await shot('budget_min');
     },
@@ -143,10 +146,10 @@ module.exports = (M) => {
       await coupe(69.2, 'courbe');
       await survol(73.5, txt('34,6', { dy: 12 }), 0.8);
       await survol(75.5, txt('85,6', { dy: 12 }), 1.4);
-      await survol(80.8, txt('34,6', { dy: 12 }), 0.8);
-      await survol(82.3, txt('62,1', { dy: 12 }), 1.0); await shot('hausse_avril');
-      await survol(84.0, txt('30,9', { dy: 12 }), 1.0); await shot('baisse_juillet');
-      await survol(85.6, txt('85,6', { dy: 12 }), 1.2); await shot('remontee');
+      await survol(80.6, txt('34,6', { dy: 12 }), 0.8);
+      await survol(81.8, txt('62,1', { dy: 12 }), 0.9); await shot('hausse_avril');
+      await survol(83.0, txt('30,9', { dy: 12 }), 0.9); await shot('baisse_juillet');
+      await survol(84.7, txt('85,6', { dy: 12 }), 1.3); await shot('remontee');
       await coupe(88.75, 'courbe2');
       await survol(90.6, txt('77,4', { dy: -12 }), 0.8); await shot('deux_annees');
       await coupe(93.0, 'synthese', COMPAR);
@@ -165,16 +168,23 @@ module.exports = (M) => {
 
     // 111,7 → 167,3 : composition — camembert, anneau, barres, tableau
     async composition() {
-      await coupe(111.7, 'synthese', COMPAR);
-      await onglet(112.2, COMPO, 0.4); await shot('composition');
+      await coupe(111.7, 'synthese', COMPO); await shot('composition');
       await survol(114.4, txt('24,1%', { carte: 'Origine des prospects' }), 0.8);
       await survol(119.5, txt('23,1%', { carte: 'Origine des prospects' }), 0.8);
       await coupe(122.8, 'leads');
       const bleu = await txt('24,1%'), rouge = await txt('23,1%');
+      // centre et rayon de l'anneau (union des parts) -> points juste à l'extérieur d'une part, sans infobulle
+      const anneau = await carte().evaluate(c => {
+        const ps = [...c.querySelectorAll('svg path')].map(e => e.getBoundingClientRect()).filter(r => r.width > 20 && r.width < 900);
+        const x0 = Math.min(...ps.map(r => r.x)), x1 = Math.max(...ps.map(r => r.right)), y0 = Math.min(...ps.map(r => r.y)), y1 = Math.max(...ps.map(r => r.bottom));
+        return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, r: (x1 - x0) / 2 };
+      });
+      const dehors = (p, k = 1.12) => { const dx = p.x - anneau.x, dy = p.y - anneau.y, n = Math.hypot(dx, dy) || 1; return { x: anneau.x + dx / n * anneau.r * k, y: anneau.y + dy / n * anneau.r * k }; };
       await survol(124.6, txt('20,2%'), 0.7);
+      await survol(126.1, dehors(rouge, 1.35), 0.6);                 // on sort du graphique : plus d'infobulle à la coupe
       await coupe(126.55, 'leads_sans');
-      await survol(128.2, { x: rouge.x + 70, y: rouge.y + 40 }, 0.7);  // « le rouge… »
-      await survol(129.3, { x: bleu.x + 80, y: bleu.y - 30 }, 0.6);    // « …ou le bleu ? » (hors du graphique : pas d'infobulle)
+      await survol(127.3, dehors(rouge), 0.6); await shot('rouge_sans_valeur');   // « rouge… »
+      await survol(127.9, dehors(bleu), 0.5);                        // « …ou bleue ? »
       await survol(130.45, rouge, 0.5); await shot('rouge');
       await survol(131.6, bleu, 0.6); await shot('bleu');
       await coupe(132.7, 'synthese', COMPO);

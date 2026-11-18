@@ -39,6 +39,9 @@ VW, VH = cfg['viewport']['w'], cfg['viewport']['h']
 K0 = mt.get('fenetre_largeur', 1494) / VW
 OX, OY = (W - VW * K0) / 2, mt.get('fenetre_haut', 120)
 FADE = mt.get('fondu_fin', [DUR - 2.9, DUR - 2.1])
+# écart minimal (s de vidéo) entre deux ancres retenues ; 0,02 (< 1 image à 30 i/s) permet une coupe « sèche » :
+# anchor(t - 0.034) avant le chargement, anchor(t) après le rendu -> le chargement tient dans une seule image
+ECART = mt.get('ecart_ancres_min', 0.05)
 
 # ---------- anchors : [t_cible, t_reel] ou [t_cible, t_reel, x, y] ----------
 t0 = float(open(A.t0 or (A.raw + '.t0')).read())
@@ -51,7 +54,7 @@ if debut:
     pts = [(0.0, debut[-1][1])]
 for a in anch:
     tgt, act = a[0], a[1]
-    if tgt > pts[-1][0] + 0.05:
+    if tgt > pts[-1][0] + ECART:
         # temps réel en retard ou immobile pendant une pause de l'original : on FIGE l'image (même instant réel) au lieu
         # d'ignorer l'ancre, sinon le chargement suivant est étiré sur toute la pause (coupe en avance, page blanche)
         pts.append((tgt, act if act > pts[-1][1] + 0.05 else pts[-1][1]))

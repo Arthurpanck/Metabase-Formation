@@ -121,7 +121,7 @@ C['cmd_trim'] = api('POST', '/card', {"name": "Commandes par trimestre et par ca
     "visualization_settings": {"graph.x_axis.labels_enabled": False},
     "dataset_query": {"database": 1, "type": "query", "query": {"source-table": ORDERS, "aggregation": [["count"]],
         "breakout": [["field", CREATED_AT, {"temporal-unit": "quarter"}], ["field", CATEGORY, {"source-field": PRODUCT_ID}]],
-        "filter": ["between", ["field", CREATED_AT, None], "2024-01-01", "2026-06-30"]}}})['id']
+        "filter": ["between", ["field", CREATED_AT, None], "2025-07-01", "2027-12-31"]}}})['id']
 
 # ---------------- Composition ----------------
 # ordre décroissant = ordre de rendu de Metabase : sinon la mise en évidence au survol vise une autre part que celle du curseur

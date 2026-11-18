@@ -96,3 +96,15 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
+
+## Ajouts v4 (vidéo « montage » : « How to choose the best chart », 006)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| L'original n'a aucun clic : face cam, diapositives, graphiques isolés annotés à la main | vidéo de type montage, pas une démo | recréer chaque graphique en question SQL à **données littérales** (`SELECT … UNION ALL …`), l'afficher en **tableau de bord public** (`#titled=false`) par une coupe ; annotations → survols ; face cam et diapositives → un tableau de bord à onglets (voir `projets/choose-the-best-chart/README.md`) |
+| Une image blanche ou un squelette de chargement avant chaque coupe | `composer.py` ignorait une ancre à moins de 0,05 s de la précédente : le chargement s'étalait sur 2-3 images | `montage.ecart_ancres_min: 0.02` dans `config.json` (défaut 0,05 inchangé) et `anchor(t-0.034)` avant le `goto`, `anchor(t)` après le rendu : la coupe tient dans une image |
+| Chargement visible après un clic d'onglet de tableau de bord | les cartes de l'onglet se chargent après le clic | après le clic : attendre le rendu, puis `anchor(t+0.06)` |
+| Un réglage de visualisation envoyé par l'API est remplacé (`pie.percent_visibility: "off"` devient `"inside"`) | Metabase 0.65 migre les réglages sans `"version": 2` | ajouter `"version": 2` aux `visualization_settings` |
+| Au survol d'une part de camembert, c'est une autre part qui est mise en avant | `pie.rows` dans un ordre différent de celui du rendu (valeurs décroissantes) | donner les lignes et `pie.rows` **par valeur décroissante** |
+| « Other (2) » en anglais dans un graphique en barres horizontales | carte trop petite : Metabase regroupe les dernières lignes | agrandir la carte (ou moins de catégories) |
+| Libellé de valeur SVG introuvable juste après un clic d'onglet ou pendant un survol | rendu pas fini ; la mise en évidence d'une série retire les étiquettes des autres | chercher l'étiquette en boucle (15 s) ; relever les positions **avant** les survols |
+| Les captures `--debug` montrent une infobulle sur la mauvaise part | en debug, le curseur saute en 2 pas et ECharts ne voit pas le dernier mouvement | juger les survols sur la prise réelle (`composer.py --debut/--fin`) |

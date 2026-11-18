@@ -195,3 +195,54 @@ Ils sont listés dans `videos_fr/README.md`. Les principaux :
 ### Coût
 - ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
 - Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
+
+## 10. Vidéo « montage » : « How to choose the best chart for your data » (006, 4 min 42) avec `/traduire-video`
+
+Livrée : `videos_fr/Choisir le bon graphique - FR (doublage Clémence).mp4`, 282,4 s, 1080p, -16,3 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase 0.65.6.
+
+**Nouveauté : l'original n'est pas une démo d'interface.** C'est un montage : face cam (28 %), diapositives bleues, graphiques Metabase isolés annotés à la main, aide-mémoire PDF, carte de fin YouTube. Aucun clic. On a gardé le principe « rejouer réellement » et rien d'autre :
+- **Chaque graphique est recréé** : 21 questions SQL à données littérales (`SELECT … UNION ALL …` sur la base d'exemple H2), avec les chiffres de l'original, les libellés en français et les montants en euros, plus 4 questions d'exemple traduites. Ils sont affichés en **tableaux de bord publics** (`#titled=false`), et chaque **coupe** tombe à l'instant d'origine, à ±0,03 s.
+- **Les annotations dessinées** (flèches, ovales, surlignages) deviennent des **survols réels** aux mêmes instants : infobulle et mise en évidence ECharts. Les positions sont calculées sur les étiquettes SVG des graphiques, sur les graduations des axes ou sur la légende : aucune coordonnée n'est écrite en dur.
+- **La face cam, les diapositives et l'aide-mémoire** sont remplacés par un tableau de bord public **« Quel graphique choisir ? »** : un onglet par famille, cliqué à l'instant de la diapositive, et un bouton « Télécharger en PDF » survolé quand la voix parle de l'aide-mémoire. Le texte français a été adapté : le PDF est celui de ce tableau de bord, et il n'est plus question d'un « lien ci-dessous ».
+- Une voix féminine sur un présentateur masculin filmé aurait été incohérente : c'est une raison de plus pour ne garder aucune image de l'original.
+
+### Temps par phase (horloge murale, départ 19:35:18)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Récupération LFS, installation, Metabase 0.65.6 neuf en français, glossaire | principal (Opus 5.5, effort de la session) | 2 min 40 |
+| Analyse : planches, transcription, zooms (aucun), storyboard, inventaire des données des 16 graphiques | **Analyse** (Sonnet 5.5, `medium`) | 10 min 50 |
+| En parallèle : prototype « graphique SQL + page publique », format français des nombres | principal | (inclus) |
+| `preparer_donnees.py` (25 questions, 24 pages publiques), 3 itérations de mise en page contrôlées par captures | principal | 9 min |
+| `scenes.js` (11 scènes, 24 coupes, ~60 survols), mise au point, `TERMINÉ` ×2 | principal | 13 min 40 |
+| Traduction voyante : 53 répliques, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 30 |
+| Prises 1 (échec : graphique pas encore rendu après un clic d'onglet), 2 et 3 | principal | 16 min |
+| Voix : 53 répliques ×2 prises, assemblage, transcription | **Voix** (Haiku 5.5, `low`), en parallèle des prises | 8 min 20 |
+| Rendu muet en parallèle de la fin de la voix, puis ajout de l'audio : **première version livrable** | principal | 8 min (livrable à **64 min**) |
+| Contrôle qualité : 0 bloquant, 5 gênants, 8 mineurs | **QA** (Opus 5.5, `high`) | 12 min 30 |
+| Corrections (outil générique + scénario + données), prise 4, rendu final, livraison | principal | 18 min |
+| **Total** | | **≈ 1 h 40** |
+
+Tokens des sous-agents : Analyse 226 k, Traducteur 163 k, Voix 315 k, QA 275 k.
+
+### Ce qui a marché
+- **Rendre muet, puis multiplexer.** Le rendu vidéo (6 min 30) ne dépend pas de la voix. On l'a lancé pendant la génération, puis on a ajouté l'audio avec `ffmpeg -c:v copy` en quelques secondes.
+- **Les étiquettes SVG comme cibles de survol.** `txt('3 153', {dy: 40})` vise l'intérieur d'une barre, `val(39, 9)` un point d'un nuage, d'après les graduations. Le scénario tient malgré les changements de mise en page.
+- **`preparer_donnees.py` rejouable** : il supprime ce que la création précédente a laissé, puis recrée tout. Le scénario relit `ids.json` et ne dépend pas des identifiants.
+
+### Problèmes nouveaux et corrections (voir PIEGES.md, « Ajouts v4 »)
+1. **Image blanche avant chaque coupe** (QA, G1). `composer.py` ignorait une ancre placée à moins de 0,05 s de la précédente : le chargement s'étalait sur 2 à 3 images, et la rafale du générique était à moitié vide. Correction **générique** : nouveau réglage `montage.ecart_ancres_min`. Le défaut reste 0,05, donc les anciens projets ne changent pas. Avec 0,02 et `anchor(t-0.034)`, la coupe tient dans une seule image.
+2. **Chargement visible après un clic d'onglet.** Correction : attendre le rendu, puis `anchor(t+0.06)`.
+3. **Réglages de visualisation migrés** : `pie.percent_visibility: "off"` devient `"inside"` sans `"version": 2`.
+4. **Survol d'une part de camembert qui en met une autre en avant.** Il faut donner `pie.rows` dans l'ordre du rendu (valeurs décroissantes).
+5. **Captures `--debug` trompeuses pour les survols** : en debug, le curseur saute en 2 pas. Les survols se jugent sur la prise réelle.
+6. **Données d'exemple décalées dans le temps** : la base commence au T2 2025. Le filtre « trop de barres » de l'original (T1 2024 à T2 2026) a été pris sur 10 trimestres présents.
+
+### Voix
+- Le sous-agent Voix (Haiku) a sauté une réplique puis renommé les fichiers. Le principal a vérifié la correspondance **clip par clip**, en transcrivant chaque clip et en le comparant à sa réplique : les 53 sont en ordre.
+- Il a aussi lancé une génération parasite, d'environ 26 crédits.
+- À l'avenir, il faut demander ce contrôle clip par clip dans la consigne du sous-agent Voix.
+- Whisper entend mal « à jeter », « écarts nets » et « Sankey ». Ce sont probablement des homophones ; les prises B ont le même défaut, et rien n'a été régénéré.
+
+### Écarts connus
+Voir `videos_fr/README.md`. Les plus visibles : l'infobulle de l'entonnoir affiche « Step: » (non traduit par Metabase 0.65.6), les trimestres sont notés « Q1 2026 », et le camembert 3D « tableur » de l'original est refait en camembert Metabase.
