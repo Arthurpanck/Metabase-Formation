@@ -143,3 +143,12 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | En 0.65, la liste des fonctions / le sélecteur de colonne restent ouverts après un choix | comportement 0.65 | `Escape` juste après le clic, seulement si un `dialog` est visible |
 | Infobulle d'un point ECharts qui se referme 0,2 s après l'arrivée | arrivée directe depuis un autre point | s'arrêter 16 px sous le point ~350 ms puis monter dessus ; vérifier l'infobulle et réapprocher |
 | L'orchestrateur attend pour rien | boucle d'attente sur un fichier que les sous-agents n'écrivent pas | attendre les notifications de fin des sous-agents |
+## Ajouts v8 (vidéo 007 « Creating bar charts »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `--record` : rien n'est capturé, le moteur ne se termine jamais | viewport × dpr de hauteur impaire (890 × 1,5 = 1335) refusée par libx264 ; le moteur attendait la fin de ffmpeg | dimensions de capture arrondies au pair et échec franc si ffmpeg s'arrête tôt (moteur.js, fait) |
+| Question ad hoc `/question#…` en courbe alors que `display: "bar"` | 0.65 recalcule l'affichage d'une question non enregistrée | ajouter `"displayIsLocked": true` dans le JSON encodé |
+| Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
+| Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
+| Une fin de réplique tombe avant l'action qu'elle décrit (« et pour Gizmo, 51 » avant le survol) | réplique française regroupant deux gestes | couper le clip existant dans un silence (`silencedetect`) et poser la 2ᵉ moitié à l'instant du geste : aucun crédit ; puis remplacer seulement la piste audio du rendu (`ffmpeg -c:v copy`) |
+| Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |

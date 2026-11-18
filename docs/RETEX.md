@@ -381,3 +381,44 @@ Infobulles 0,3-0,5 s plus tôt que l'original (instants de survol du storyboard 
 ### Coût
 - ElevenLabs : 1 335 crédits (compteur 23 609 → 24 944), une prise par réplique, aucune régénération.
 - Tokens des sous-agents : Analyse 281 k ; Scénario A 257 k, B 303 k, C 335 k ; Traducteur 188 k ; Voix 85 k ; QA 176 k.
+
+## 14. « Creating bar charts | Metabase tutorial » (007, 4 min 44) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Créer des graphiques en barres - FR (doublage Clémence).mp4`, 284,0 s (original 284,0 s), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6** (fr), glossaire `i18n/metabase-v0.65.6/` déjà extrait.
+
+### Temps par phase (horloge murale, 18/11/2026, départ ≈ 20:22 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vidéo (Git LFS) | principal (Opus 5.5, effort de la session, non réglé explicitement) | 3 min | 0:03 |
+| `installer.sh`, Metabase 0.65.6 neuf, configuration FR, `preparer_donnees.py` (aucun objet à recréer), instantané + test de création, 3 instances de test (ports 3001-3003) | principal | 4 min | 0:07 |
+| Analyse : planches, transcription, zooms (2, vérifiés par SIFT), storyboard : 70 phrases, 92 actions relevées à 4 i/s, découpage en 3 parties | **Analyse** (Sonnet 5.5, `medium`) | 11 min 44 | 0:15 |
+| En parallèle de l'analyse et des scénarios : config de montage (fenêtre 1380 px, viewport 1440×890 = proportions de l'original), carte titre FR avec capture réelle d'un graphique empilé (`capture_intro.js`, `carte_intro.py`) | principal | ~10 min | — |
+| Scénario en 3 parties, une instance et un Xvfb chacune, TERMINÉ ×2 + essai `--record` chacune | **Scénario A, B, C** (Opus 5.5, `xhigh`) | A 35 min, B 32 min, C 28 min (de bout en bout : 36 min 30) | 0:53 |
+| Fusion (`scenes.js`), 2 tests `--debug --explore` complets (TERMINÉ ×2), `contexte_ecran.py` | principal | 5 min | 0:58 |
+| Traduction voyante : 67 répliques + 73 sous-titres, 70 planches regardées, 0 bloquant ; relecture (1 réplique reformulée) | **Traducteur voyant** (Opus 5.5, `high`) | 6 min 33, en parallèle de la prise | 1:05 |
+| Prise réelle, réussie du premier coup (TERMINÉ, retard max 1,41 s) + contrôle des images de `raw.mkv`, test de montage (carte titre, zooms) | principal | 5 min + 3 min | 1:05 |
+| Voix : test sur la réplique 1, 66 répliques, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 06 | 1:10 |
+| Rendu 1 (`rendu_parallele.py`, 4 segments) | principal | 7 min 09 | **1:17 (première version livrable)** |
+| Contrôle qualité : 46 actions mesurées (écart -0,40 à +0,15 s), zooms, artefacts, voix | **QA** (Opus 5.5, `high`) | 8 min 14 | 1:26 |
+| Corrections QA (clip 11 découpé, 2 répliques régénérées, une réplique recalée), réassemblage, **remplacement de la piste audio sans re-rendu** | principal | 3 min | 1:29 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~6 min | **≈ 1 h 35** |
+
+Tokens des sous-agents : Analyse 351 k ; Scénario A 351 k, B 352 k, C 333 k ; Traducteur 228 k ; Voix 98 k ; QA 209 k.
+ElevenLabs : **1 422 crédits** (compteur 37 930 → 39 352, offre Creator) : 67 répliques en une prise + 2 régénérations de texte corrigé après QA.
+
+### Ce qui a marché
+- **Découpage en 3 parties dès l'analyse**, avec états de départ/fin précis : fusion du premier coup (les amorces `b_amorce`/`c_amorce` supprimées), prise réelle réussie du premier coup.
+- **Viewport aux proportions de la fenêtre de l'original** (1440×890 CSS pour une fenêtre de 1380×853 px) : cadrage identique, zooms en point fixe sans retouche.
+- **Données décalées, même histoire** : la base d'exemple 0.65.6 est l'original + 3 ans ; « Cette année » (2026) redonne exactement les chiffres de « previous year » (2023) de l'original. Décision prise par l'orchestrateur après calcul par API, AVANT d'écrire les scénarios, et transmise aux 3 sous-agents et au traducteur.
+- **Carte titre** : mise en page de l'original refaite avec un vrai graphique Metabase FR (mêmes totaux 35,1k / 42,4k / 54,5k).
+- **Correction QA sans crédit** : la réplique « … Widget 54, et pour Gizmo 51 » disait « Gizmo » 2 s avant le survol ; le clip a été coupé dans un silence (`silencedetect`) et la 2ᵉ moitié posée à l'instant du survol. Seule la piste audio a changé : remultiplexage (`-c:v copy`), pas de re-rendu (7 min gagnées).
+
+### Problèmes nouveaux et corrections génériques (voir PIÈGES « Ajouts v8 »)
+1. `moteur.js --record` : **hauteur de capture impaire** (890 × 1,5 = 1335) refusée par libx264 → rien d'enregistré, et le moteur **attendait sans fin** ffmpeg. Dimensions arrondies au pair, et échec franc si ffmpeg s'arrête tôt.
+2. URL `/question#…` : sans `displayIsLocked: true`, 0.65 ignore `display: "bar"` et choisit une courbe.
+3. Synthèse : « Axes » lu à l'anglaise (« Access »), « Product → Category » lu « Product vers Category ». `generer_voix_api.py` : champ facultatif **`texte_oral`** (ce qui est lu, « texte » restant la référence du vérificateur) et flèche « → » retirée du texte lu.
+4. Interrupteurs de réglages (« Afficher les valeurs sur les points de données ») : l'`input` est couvert par la piste, cliquer la piste.
+
+### Reste imparfait (QA, mineur)
+Logo de fin fixe (l'original anime ses points) ; curseur visible pendant les temps morts où l'original le masque ; survol de « Tax » au lieu de « Created At » vers 158,6 s ; couleurs des trimestres après l'échange des dimensions différentes de l'original (automatiques).

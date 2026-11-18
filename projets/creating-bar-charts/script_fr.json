@@ -1,5 +1,5 @@
 {
- "_doc": "Doublage FR de « Creating bar charts | Metabase tutorial » (284 s), rejoué dans Metabase 0.65.6 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (les phrases 48-49, 50-51 et 57-58 sont regroupées en une réplique). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Années = écran (base d'exemple décalée de +3 ans) : le filtre « 12 derniers mois » couvre nov. 2025 – oct. 2026, d'où « le graphique va de fin 2025 à octobre 2026 » au lieu de « the first two quarters from 2024 », et « pour ne voir que 2026 » au lieu de « to focus on 2023 ». Le filtre est ensuite passé à « Cette année » par l'onglet « Actuel » puis le bouton « Année » (qui applique aussitôt, son infobulle donne janv. 1 – déc. 31, 2026) : « under the past tab, select year / set it to one year / check the data… / press update filter » devient « Onglet Actuel, puis Année : l'année en cours » et « De janvier à décembre 2026 : un clic suffit pour mettre à jour le filtre » (verbe, pas de citation du bouton « Mettre à jour le filtre », absent de l'onglet Actuel). « All the quarters of 2023 » = les quatre trimestres de 2026. Noms de tables, colonnes et valeurs restés en anglais à l'écran (Products, Orders, Category, Created At, Widget, Gizmo, Doohickey) dits tels quels ; « Q1 2026 » de l'écran jamais lu « T1 ». Le présentateur n'est pas nommé. Écrit en voyant les 70 planches de travail/creating-bar-charts/contexte/.",
+ "_doc": "Doublage FR de « Creating bar charts | Metabase tutorial » (284 s), rejoué dans Metabase 0.65.6 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (les phrases 48-49, 50-51 et 57-58 sont regroupées en une réplique). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Années = écran (base d'exemple décalée de +3 ans) : le filtre « 12 derniers mois » couvre nov. 2025 – oct. 2026, d'où « le graphique va de fin 2025 à octobre 2026 » au lieu de « the first two quarters from 2024 », et « pour ne voir que 2026 » au lieu de « to focus on 2023 ». Le filtre est ensuite passé à « Cette année » par l'onglet « Actuel » puis le bouton « Année » (qui applique aussitôt, son infobulle donne janv. 1 – déc. 31, 2026) : « under the past tab, select year / set it to one year / check the data… / press update filter » devient « Onglet Actuel, puis Année : l'année en cours » et « De janvier à décembre 2026 : un clic suffit pour mettre à jour le filtre » (verbe, pas de citation du bouton « Mettre à jour le filtre », absent de l'onglet Actuel). « All the quarters of 2023 » = les quatre trimestres de 2026. Noms de tables, colonnes et valeurs restés en anglais à l'écran (Products, Orders, Category, Created At, Widget, Gizmo, Doohickey) dits tels quels ; « Q1 2026 » de l'écran jamais lu « T1 ». Le présentateur n'est pas nommé. Écrit en voyant les 70 planches de travail/creating-bar-charts/contexte/. Après QA : réplique « Survolez les barres… » coupée en deux (« et pour Gizmo, 51 » posé au survol de Gizmo, 47,45 s, même clip découpé) ; « passons à l'onglet Données » décalée à 231,3 s (clic à 236,2 s).",
  "repliques": [
   {
    "t": 1.48,
@@ -43,7 +43,11 @@
   },
   {
    "t": 39.7,
-   "texte": "Survolez les barres : pour Widget, on a 54 produits dans cette catégorie, et pour Gizmo, 51."
+   "texte": "Survolez les barres : pour Widget, on a 54 produits dans cette catégorie,"
+  },
+  {
+   "t": 47.45,
+   "texte": "et pour Gizmo, 51."
   },
   {
    "t": 49.52,
@@ -95,7 +99,8 @@
   },
   {
    "t": 97.42,
-   "texte": "Enfin, pour les axes, allez dans l'onglet « Axes »."
+   "texte": "Enfin, pour les axes, allez dans l'onglet « Axes ».",
+   "texte_oral": "Enfin, pour les axes, allez dans l'onglet axes."
   },
   {
    "t": 101.3,
@@ -226,7 +231,7 @@
    "texte": "J'affiche aussi les valeurs : le total exact de chaque barre."
   },
   {
-   "t": 229.34,
+   "t": 231.3,
    "texte": "Pour mieux distinguer les catégories, passons à l'onglet « Données »."
   },
   {

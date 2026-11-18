@@ -141,7 +141,7 @@ Contrôle : **0 avertissement bloquant** (code retour 0) avant de lancer la moin
 
 ## 5. Voix française
 
-1. **Adaptez** la transcription en répliques françaises dans `projets/<slug>/script_fr.json`, au format `{t, texte}`. Il faut que ce soit **plus court que du mot à mot**, car le français est environ 20 % plus long (≤ 14 caractères/s). Partez de la liste `glossaire.py termes`, citez entre « » les libellés tels qu'ils apparaissent à l'écran, puis faites passer le §4 bis avant de générer.
+1. **Adaptez** la transcription en répliques françaises dans `projets/<slug>/script_fr.json`, au format `{t, texte}` (option `texte_oral` : ce qui est lu, si la synthèse prononce mal un libellé). Il faut que ce soit **plus court que du mot à mot**, car le français est environ 20 % plus long (≤ 14 caractères/s). Partez de la liste `glossaire.py termes`, citez entre « » les libellés tels qu'ils apparaissent à l'écran, puis faites passer le §4 bis avant de générer.
 2. **Générez** une réplique par appel, avec le **connecteur MCP ElevenLabs** :
    - `creative_create_flow`, puis `creative_generate_speech` (modèle `eleven_v4`, une `voice_id` issue de `creative_list_voices` filtré `languages:["fr"], gender`) ;
    - suivi avec `creative_get_flow_run_status`, puis téléchargement des `content_url` avec `curl` dans `travail/clips/01.mp3`, `02.mp3`, etc. ;
