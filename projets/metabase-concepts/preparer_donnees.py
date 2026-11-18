@@ -129,6 +129,13 @@ def etat_initial_exemple(ids):
                                                 "collection_position": 3})
 
 
+def disposer_ventes(ids):
+    """« Tableau de bord des ventes » comme l'original : répartition | nuage de points, puis meilleures ventes | carte"""
+    L = [(7, 0, 0, 12, 8), (8, 0, 12, 12, 8), (21, 8, 0, 12, 8), (2, 8, 12, 12, 8), (18, 16, 0, 24, 6)]
+    api('PUT', f"/dashboard/{ids['ventes']}", {"dashcards": [{"id": -(i + 1), "card_id": c, "row": r, "col": co, "size_x": sx,
+        "size_y": sy, "visualization_settings": {}, "parameter_mappings": [], "series": []} for i, (c, r, co, sx, sy) in enumerate(L)]})
+
+
 def disposer_campagnes(ids):
     """« Performance des campagnes » dans l'ordre de l'original : tunnel + abonnements, puis Sankey, puis sièges + fiche"""
     L = [(6, 0, 0, 14, 7), (16, 0, 14, 10, 7), (11, 7, 0, 24, 7), (14, 14, 0, 14, 7), (23, 14, 14, 10, 7)]
@@ -141,6 +148,7 @@ if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
     etat_initial_exemple(ids)
     disposer_campagnes(ids)
+    disposer_ventes(ids)
     # tableau de bord en cours de construction au début de la vidéo : une seule carte (jauge)
     api('PUT', f"/dashboard/{ids['stats']}", {"dashcards": [{"id": -1, "card_id": 22, "row": 0, "col": 0, "size_x": 8, "size_y": 6,
                                                              "visualization_settings": {}, "parameter_mappings": [], "series": []}], "tabs": []})
