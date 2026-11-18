@@ -149,13 +149,16 @@ module.exports = (M) => {
       const page = P();
       await page.getByText('Doohickey', { exact: true }).first().waitFor({ timeout: 30000 }); anchor(151.3); await shot('barres');
       const bs = await barres();
-      const w = bs.sort((a, b) => a.x - b.x)[bs.length - 1];   // barre la plus à droite (Widget), comme l'original
-      await hoverAt(153.5, null, { xy: { x: w.x + w.width / 2, y: w.y + w.height * 0.6 }, dur: 1.0 }); await shot('infobulle_widget');
+      bs.sort((a, b) => a.x - b.x);   // Doohickey, Gadget, Gizmo, Widget : l'original survole Gizmo puis Widget
+      const g = bs[bs.length - 2], w = bs[bs.length - 1];
+      await hoverAt(153.0, null, { xy: { x: g.x + g.width / 2, y: g.y + g.height * 0.6 }, dur: 0.9 });
+      await hoverAt(154.5, null, { xy: { x: w.x + w.width / 2, y: w.y + w.height * 0.6 }, dur: 0.6 }); await shot('infobulle_widget');
+      await hoverAt(155.6, null, { xy: { x: w.x - 40, y: w.y + w.height * 0.85 }, dur: 0.6 });
       const bascule = page.getByRole('radio', { name: 'Basculer vers les données' }).locator('..');
       await hoverAt(160.0, bascule, { dur: 1.2 });
       await clickAt(160.5, bascule, { dur: 0.1 }); await shot('tableau');
       const entete = page.getByTestId('header-cell').getByText(/^Somme de Price$/).first();
-      await hoverAt(162.75, entete, { dur: 1.0 });
+      await hoverAt(163.2, entete, { dur: 1.4 });   // arrivée tardive : pas d'infobulle « Aucune description » avant le clic
       await clickAt(163.5, entete, { dur: 0.1 }); await shot('menu_entete');
       const desc = page.getByRole('button', { name: /arrow_down|Trier par ordre décroissant|chevrondown/ }).first();
       await hoverAt(164.9, desc, { dur: 0.6 });
@@ -174,6 +177,9 @@ module.exports = (M) => {
       const lignes = page.getByRole('option', { name: /Barres horizontales$/ }).getByRole('button', { name: 'horizontal_bar icon' });
       await hoverAt(179.5, lignes, { dur: 0.8 });
       await clickAt(179.9, lignes, { dur: 0.1 }); await shot('row');
+      const termine = page.getByRole('button', { name: 'Terminé' });   // l'original ferme le panneau (« Done ») à 183,0 s
+      await hoverAt(182.5, termine, { dur: 1.2 });
+      await clickAt(183.0, termine, { dur: 0.1 }); await shot('panneau_ferme');
     },
 
     // 181 → 199 s — phrases 32 à 36 : clic sur la 1re barre → Voir ces Products, retour, éditeur
@@ -239,7 +245,9 @@ module.exports = (M) => {
       await page.evaluate((logo) => {
         const d = document.createElement('div');
         d.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:#EDF3FA;opacity:0;transition:opacity .9s ease;display:flex;align-items:center;justify-content:center;cursor:none';
-        d.innerHTML = '<img src="' + logo + '" style="width:170px">';
+        d.innerHTML = '<img src="' + logo + '" alt="">';
+        const im = d.querySelector('img');   // logo.svg porte width/height en dur et Metabase a des règles sur img : forcer la taille
+        im.style.setProperty('width', '126px', 'important'); im.style.setProperty('height', 'auto', 'important'); im.style.setProperty('max-width', 'none', 'important');
         document.body.appendChild(d); d.getBoundingClientRect(); d.style.opacity = 1;
         const c = document.getElementById('__fakecur'); if (c) c.style.visibility = 'hidden';
       }, BASE + '/intro-fr/logo.svg');

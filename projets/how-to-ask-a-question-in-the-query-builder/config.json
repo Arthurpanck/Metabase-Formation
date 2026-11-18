@@ -40,8 +40,8 @@
     133.1,
     142.3,
     142.8,
-    "auto",
-    null,
+    197,
+    375,
     1.817
    ],
    [
@@ -76,7 +76,7 @@
    400,
    401
   ],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] ; zooms 2-5 = detecter_zooms.py (storyboard.json) ; 1er et dernier = plein écran (1920 / fenetre_largeur) pour l'intro animée et la carte de fin",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] ; zooms 2-5 = detecter_zooms.py (storyboard.json) ; 1er et dernier = plein écran (1920 / fenetre_largeur) pour l'intro animée et la carte de fin ; zoom 3 (132,8 s) : centre auto (197, 402) remonté à y=375 pour garder une marge au-dessus de « Fonctions de base » (QA)",
   "_fondu_fin": "pas de fondu de fenêtre : la carte de fin est jouée dans la page (scenes_metabase.js > fin), en plein écran"
  },
  "voix": {

@@ -14,7 +14,7 @@ Livré : `videos_fr/Poser une question dans l'éditeur - FR (doublage Clémence)
 | `recents.js` | APRÈS `nouvel_utilisateur.py` : ouvre Accounts, Invoices, Analytic Events, Feedback, Products avec le compte neuf, pour que « Éléments récents » montre la même liste que l'original |
 | `storyboard.json`, `transcription_en.json` | analyse de l'original (49 phrases, 40 actions mesurées à 4 i/s, zooms, titres) |
 | `script_fr.json` | 42 répliques françaises (traducteur voyant), 0 bloquant au vérificateur |
-| `anchors_reference.json` + `raw_reference.t0` | calage de la prise livrée (prise 2) |
+| `anchors_reference.json` + `raw_reference.t0` | calage de la prise livrée (prise 3, après QA) |
 
 Ordre d'une prise :
 ```bash
@@ -43,3 +43,8 @@ python3 outils/montage/rendu_parallele.py --projet projets/how-to-ask-a-question
 - La pastille de filtre d'une exploration apparaît avant les lignes : attendre `[data-testid="cell-data"]` avant l'ancre, sinon « On fait de la science… » reste à l'écran.
 - Sélecteurs 0.65.6 : aperçu `getByTestId('step-preview-button')` ; fermeture de l'aperçu `getByRole('img', {name:'close icon'})` ; bascule tableau/graphique `getByRole('radio', {name:'Basculer vers les données'}).locator('..')` ; opérateur `getByRole('button', {name:'Opérateur de filtre'})` puis `menuitem` « Supérieur à » ; bouton Filtre du bas `getByTestId('action-buttons').getByRole('button', {name:'Filtre'})`.
 - La base d'exemple de la 0.65.6 est en **SQLite** (et non H2) : le SQL natif de `preparer_donnees.py` doit en tenir compte.
+
+## QA (sous-agent Opus, `high`) et suites
+- Aucun bloquant ; tempo des actions clés à ±0,3 s ; 4 zooms au bon moment et sur le bon sujet ; -16,5 LUFS ; 245,40 s pour 245,46 s.
+- Corrigé (prise 3) : logo de la carte de fin 5× trop petit (attributs `width/height` du SVG + règles `img` de Metabase → taille forcée en `!important`) ; panneau des types de graphique fermé par « Terminé » à 183,0 s comme l'original ; survol Gizmo puis Widget (153,0 / 154,5 s) ; centre du zoom 132,8 s remonté.
+- Restent (mineurs) : coupe intro → Metabase suivie d'un zoom arrière de 0,5 s au lieu d'un fondu enchaîné ; infobulle « Aucune description » ~0,3 s au survol de l'en-tête « Somme de Price » ; le haut du menu « Fonctions de base » touche le bord pendant le zoom 2 ; la dernière réplique déborde de 1,7 s sur la carte de fin.

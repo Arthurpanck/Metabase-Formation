@@ -195,3 +195,46 @@ Ils sont listés dans `videos_fr/README.md`. Les principaux :
 ### Coût
 - ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
 - Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
+
+## 10. Nouvelle vidéo : « How to ask a question in the query builder » (003, 4 min 05) avec `/traduire-video`
+
+Livrée : `videos_fr/Poser une question dans l'éditeur - FR (doublage Clémence).mp4`, 245,4 s (original 245,46 s), 1080p, -16,5 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase **0.65.6** (image `mirror.gcr.io/metabase/metabase:latest` du jour).
+
+### Temps par phase (horloge murale, départ 18:41:19)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Lecture des consignes, récupération de la vidéo (Git LFS) | principal (Opus 5.5, `high`) | < 1 min |
+| Installation, Metabase 0.65.6 neuf, configuration FR, glossaire, `preparer_donnees.py`, instantané (+ test de création) | principal | 4 min 13 |
+| Analyse : planches, transcription, zooms, storyboard, 40 actions relevées à 4 i/s | **Analyse** (Sonnet 5.5, `medium`), en parallèle | 7 min 29 |
+| Intro animée 0-53,5 s recréée en HTML (relevés à 4 i/s, logo/illustration/police de Metabase, capture de l'éditeur FR) | principal | ~16 min |
+| Scénario Metabase 53,4-245,4 s (14 essais `--debug`) + 2 tests `--explore` TERMINÉ | principal | ~18 min |
+| Traduction voyante : 42 répliques + textes à l'écran, 0 bloquant ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 03 (5 min 53 avec contexte et relecture) |
+| Prise d'essai + test de montage (en parallèle de la traduction) | principal | ~6 min |
+| Voix : 42 répliques × 2 prises, 4 prises B, assemblage, transcription | **Voix** (Haiku 5.5, `low`), en parallèle des prises | 9 min 40 |
+| Prises 1 et 2 (bulle d'URL, incrustation, chargement de la liste corrigés entre les deux) | principal | ~10 min 30 |
+| Rendu `rendu_parallele.py` | principal | 6 min 28 |
+| **Première version livrable** | | **≈ 1 h 04** |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 7 min 25 |
+| Corrections QA (logo de fin, panneau « Terminé », survol des barres, zoom 2), prise 3, rendu | principal | ~13 min |
+| RETEX, README, commit, push | principal | ~4 min |
+| **Total** | | **≈ 1 h 30** |
+
+Le chef d'orchestre est resté sur Opus 5.5 à l'effort de la session (`high`, comme demandé pour une nouvelle vidéo). Tokens des sous-agents : Analyse 249 k, Traducteur 156 k, Voix 222 k, QA 185 k. ElevenLabs : 5 594 caractères (84 générations, aucune relance).
+
+### Ce qui a marché
+- **Habillage animé rejoué, pas retouché.** Les 53 premières secondes de l'original sont des diapositives animées (pas d'interface). Une page HTML (`projets/<slug>/intro/`) servie sur l'origine de Metabase par `page.route` réutilise la police Lato, le logo et l'illustration de Metabase et une vraie capture de l'éditeur français ; `window.etape()` est appelé aux instants relevés sur l'original, avec une ancre chacun. Au montage, un « zoom » ×(1920 / `fenetre_largeur`) centré met la page en plein écran (`composer.py` supprime alors les coins arrondis). La QA trouve les changements de diapositive à ±0,1 s de l'original.
+- **Éléments récents identiques à l'original** : `recents.js` ouvre, avec le compte neuf, les 5 tables de l'original dans l'ordre inverse ; « Éléments récents » affiche alors Products, Feedback, Analytic Events, Invoices, Accounts comme la vidéo anglaise.
+- **Traducteur voyant** : 0 bloquant du premier coup ; il a aussi ajusté les textes à l'écran (incrustation de la question = réplique dite, « Colonne personnalisée » = libellé Metabase).
+- **Prise d'essai pendant la traduction** : les défauts propres au mode fenêtré (bulle d'URL, ancre ignorée, chargement visible) ont été trouvés avant que la voix soit prête.
+- **Voix sans régénération** : deux répliques douteuses pour Whisper `small` étaient correctes avec Whisper `medium` (« Fonctions de base », homophones « barres horizontales »).
+
+### Problèmes nouveaux (reportés dans PIEGES.md « Ajouts v4 »)
+1. `typeLines` envoie Échap : il ferme la fenêtre du filtre. Saisie par `page.keyboard.type`.
+2. `composer.py` ignore une ancre à moins de 0,05 s de la précédente : la transition intro → accueil montrait encore l'intro. Espacer les ancres de ≥ 0,06 s.
+3. La pastille d'une exploration (« Category is Widget ») apparaît avant les lignes : attendre `cell-data`.
+4. Logo de la carte de fin 5× trop petit en prise réelle (attributs du SVG + règles `img` de Metabase) : taille forcée en `!important`.
+5. La base d'exemple 0.65.6 est en SQLite : SQL natif H2 à proscrire dans les scripts.
+
+### Écarts connus
+Listés dans `videos_fr/README.md` et `projets/how-to-ask-a-question-in-the-query-builder/README.md`. Les principaux : intro recréée, pas de face cam ni de carte « Subscribe » ; fenêtre de choix des données sans onglets (0.65) ; barre Widget au lieu de Gadget ; coupe + zoom arrière au lieu d'un fondu à 53,4 s ; brève infobulle « Aucune description » à 163 s.
