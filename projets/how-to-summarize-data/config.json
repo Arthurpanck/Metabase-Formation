@@ -1,0 +1,91 @@
+{
+ "titre": "How to summarize data | Getting started with Metabase",
+ "source": "videos_en/005_Debutant_How_to_summarize_data_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/browse/databases/1",
+ "montage": {
+  "duree": 268.28,
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 120,
+  "fondu_fin": [
+   261.9,
+   262.7
+  ],
+  "zooms": [
+   [
+    53.3,
+    53.8,
+    66.9,
+    67.3,
+    "auto",
+    null,
+    1.441
+   ],
+   [
+    159.6,
+    160.1,
+    167.8,
+    168.3,
+    "auto",
+    null,
+    1.47
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur]",
+  "cartes": [
+   [
+    -1,
+    7.4,
+    "cartes/titre.png",
+    0.9
+   ],
+   [
+    49.75,
+    52.5,
+    "cartes/question_1.png",
+    0.25
+   ],
+   [
+    76.5,
+    79.0,
+    "cartes/question_2.png",
+    0.25
+   ],
+   [
+    95.25,
+    98.75,
+    "cartes/question_3.png",
+    0.25
+   ],
+   [
+    173.25,
+    176.75,
+    "cartes/question_4.png",
+    0.25
+   ],
+   [
+    261.9,
+    269.5,
+    "cartes/fin.png",
+    0.8
+   ]
+  ],
+  "_cartes": "[debut, fin, image 1920x1080 (relative au projet), fondu_s] : cartes.py (titre, 4 questions incrustées, fin)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

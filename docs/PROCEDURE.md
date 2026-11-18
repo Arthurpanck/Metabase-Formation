@@ -160,6 +160,8 @@ Contrôle : `transcrire.py travail/voix_fr.wav … --modele small --langue fr` r
 
 Les zooms viennent de `detecter_zooms.py` (étape 1). Écrivez-les dans `config.json > montage.zooms` au format `[début entrée, fin entrée, début sortie, fin sortie, "auto", null, facteur]`. Avec `"auto"`, le zoom est centré sur la position du curseur à ce moment-là. Vous pouvez aussi donner des coordonnées CSS explicites.
 
+**Cartes** (face cam plein cadre, carte de titre, texte incrusté de l'original) : `montage.cartes = [[début, fin, "image.png", fondu], …]`, images 1920×1080 relatives au projet posées par-dessus la vidéo (PNG transparent possible). Exemple : `projets/how-to-summarize-data/cartes.py`.
+
 Rendu : `rendu_parallele.py` (mêmes options que `composer.py`) découpe le travail sur tous les cœurs, soit environ 3 min pour 2 min de vidéo.
 
 ```bash

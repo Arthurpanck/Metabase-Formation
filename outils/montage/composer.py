@@ -6,6 +6,8 @@
 - Fenêtre aux coins arrondis + ombre sur fond clair (style vidéo Metabase), zooms « caméra » avec easing
   et flou de mouvement pendant les transitions, fondu de fin, sous-titres .ass incrustés (optionnel), audio (optionnel).
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
+- Cartes (optionnel) : montage.cartes = [[debut, fin, "image.png", fondu_s], ...] images plein cadre (1920x1080, chemin relatif
+  au projet) posées PAR-DESSUS la vidéo : carte de titre, intro sans face cam, légende incrustée (PNG avec transparence).
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
 Usage :
@@ -188,10 +190,31 @@ def compose_f(frame, tau, tcam=None):
     return out
 
 
+CARTES = []
+for c in mt.get('cartes', []):
+    deb, fin, fic = c[:3]
+    im = cv2.imread(os.path.join(A.projet, fic), cv2.IMREAD_UNCHANGED)
+    if im is None:
+        raise SystemExit(f'carte introuvable : {fic}')
+    if im.shape[:2] != (H, W):
+        im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
+    al = (im[..., 3:4].astype(np.float32) / 255.0) if im.shape[2] == 4 else np.ones((H, W, 1), np.float32)
+    CARTES.append((deb, fin, im[..., :3].astype(np.float32), al, c[3] if len(c) > 3 else 0.3))
+
+
+def poser_cartes(out, tau):
+    for deb, fin, im, al, fd in CARTES:
+        if deb <= tau <= fin:
+            k = min(1.0, (tau - deb) / fd, (fin - tau) / fd) if fd > 0 else 1.0
+            a = al * k
+            out = (out.astype(np.float32) * (1 - a) + im * a).astype(np.uint8)
+    return out
+
+
 def compose(frame, tau):
     out = np.clip(compose_f(frame, tau), 0, 255).astype(np.uint8)
     if A.sans_flou or not in_transition(tau):
-        return out
+        return poser_cartes(out, tau)
     # Flou de mouvement : on intègre la caméra sur [tau - dt/3, tau + dt/3] (même image source).
     # Plutôt que recomposer chaque sous-image (cher, et 3 échantillons donnent des « fantômes »), on déforme l'image
     # composée par la transformation relative de la caméra (similitude : échelle + translation), avec un nombre
@@ -206,11 +229,11 @@ def compose(frame, tau):
     disp = max(np.abs(rel(tau + s * dt / 3) @ corners - corners[:2]).max() for s in (-1, 1))
     n = int(min(15, max(3, np.ceil(2 * disp / 3))))
     if disp < 1.0:
-        return out
+        return poser_cartes(out, tau)
     acc = np.zeros(out.shape, np.float32)
     for u in np.linspace(tau - dt / 3, tau + dt / 3, n):
         acc += cv2.warpAffine(out, rel(u), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    return np.clip(acc / n, 0, 255).astype(np.uint8)
+    return poser_cartes(np.clip(acc / n, 0, 255).astype(np.uint8), tau)
 
 
 cap = cv2.VideoCapture(A.raw)

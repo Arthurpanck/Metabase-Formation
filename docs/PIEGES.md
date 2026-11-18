@@ -96,3 +96,16 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
+
+## Ajouts v4 (« How to summarize data », Metabase 0.65.6)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Après un choix dans le menu de la pastille d'agrégation (« Nombre de lignes », « Total »…), le menu **reste ouvert** et masque le panneau « Regrouper par » | comportement 0.65.6 (le menu ne se ferme pas tout seul quand le clic est natif et rapide) | si le menu (`getByRole('dialog')` visible) est encore là 0,5 s après : `Escape`, invisible à l'image |
+| Le clic suivant sur la pastille **n'ouvre pas** le menu | la pastille reste `aria-expanded="true"` : le 1er clic ne fait que la « refermer » | avant le clic minuté : si `aria-expanded` vaut `true` sans menu visible, `dispatchEvent('click')` (n'anime pas le curseur) |
+| `getByRole('dialog')` sans filtre vise un menu déjà fermé | les fenêtres Mantine restent dans le DOM | `.filter({ visible: true }).last()` |
+| La page « Bases de données » (et la table ouverte depuis elle) affiche la **barre de navigation de gauche**, absente de l'original | Parcourir ouvre la navigation | raccourci clavier `[` juste après l'arrivée sur la page, avant `anchor()` |
+| `zoneGraphique()` par `main svg` vise une icône | le premier `svg` de la page est une icône de bouton | prendre les **marqueurs** de la courbe : `path` carrés de 4 à 16 px dans le `svg` de plus de 400 px de large, triés par x (voir `points()` dans `projets/how-to-summarize-data/scenes.js`) |
+| Infobulle ECharts absente après un survol de point | un seul `mouse.move` ne la déclenche pas toujours | 4-5 petits mouvements de ±1 px après l'arrivée |
+| Colonne hors champ (table Accounts plus large en 0.65) | nouvelles colonnes de la base d'exemple | défilement horizontal (`mouse.wheel(80, 0)`) pendant une phrase sans action, avant le survol |
+| Titre attendu introuvable (`/Created At : Année/`) | le titre Metabase est « Created At: Année » (pas d'espace avant « : ») | regex tolérante `/Created At ?: Année/` ; une attente `.catch()` de 20 s fausse passe inaperçue en `--debug` : surveiller les durées de scène |
+| Face cam plein cadre au début et texte incrusté (questions bleues) dans l'original | pas d'écran Metabase à rejouer | **cartes** de montage (`montage.cartes` de `composer.py`) : carte de titre, PNG transparents, carte de fin |

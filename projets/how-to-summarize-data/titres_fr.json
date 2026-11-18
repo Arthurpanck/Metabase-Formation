@@ -1,0 +1,29 @@
+{
+ "_doc": "Incrustations FR (hors Metabase) : carte de titre d'ouverture (0-6.5 s) et 4 questions bleues centrées, mêmes instants que storyboard.json/titres.",
+ "carte_titre": {
+  "surtitre": "Premiers pas",
+  "titre": "Résumer\ndes données"
+ },
+ "questions": [
+  {
+   "debut": 49.75,
+   "fin": 52.5,
+   "texte": "Combien de commandes\navons-nous traitées ?"
+  },
+  {
+   "debut": 76.5,
+   "fin": 79.0,
+   "texte": "Quel chiffre d'affaires ces\ncommandes ont-elles généré ?"
+  },
+  {
+   "debut": 95.25,
+   "fin": 98.75,
+   "texte": "Comment ce chiffre d'affaires\na-t-il évolué ?"
+  },
+  {
+   "debut": 173.25,
+   "fin": 176.75,
+   "texte": "Comment notre chiffre d'affaires\ns'est-il cumulé au fil des ans ?"
+  }
+ ]
+}
