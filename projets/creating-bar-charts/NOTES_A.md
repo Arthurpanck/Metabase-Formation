@@ -83,13 +83,12 @@ l'écran privé :91 → __ESSAI__.
    visible avant, le défilement ne sert qu'à garder le geste.
 9. L'original « surligne » le libellé « Count » de l'axe Y du graphique (101,9-103,8) : ici simple survol (texte SVG).
 
-## Besoin outil (à traiter par le chef d'orchestre — je n'ai pas modifié `outils/` ni `projets/…/config.json`)
-- **`config.json` commun : viewport 1440 × 890 avec dpr 1,5 → capture 2160 × 1335, hauteur IMPAIRE : libx264 refuse
-  (« height not divisible by 2 »), ffmpeg s'arrête et `moteur.js` reste ensuite bloqué indéfiniment à la fin**
-  (`await new Promise(r => ff.on('close', r))` sur un ffmpeg déjà fermé). Mon essai chronométré a donc utilisé un config privé
-  avec **h = 888** (2160 × 1332, comme l'essai de la partie C). À corriger avant la prise : soit `viewport.h = 888` dans le config commun,
-  soit (générique, `moteur.js`) arrondir W/H de la capture au pair et ne pas attendre `close` si ffmpeg est déjà sorti.
-  Le scénario A ne dépend pas de ces 2 px (sélecteurs et positions relatives aux éléments).
+## Outil : capture à hauteur impaire (corrigé par le chef d'orchestre)
+- Viewport 1440 × 890 à dpr 1,5 → 2160 × 1335 : libx264 refusait la hauteur impaire, ffmpeg s'arrêtait sans rien écrire et
+  `moteur.js` restait **bloqué indéfiniment** à la fin (`await new Promise(r => ff.on('close', r))` sur un ffmpeg déjà sorti) —
+  c'est ce qui a fait échouer mon 1er essai (`essai1_echec_1335.log`). Le chef d'orchestre a corrigé `moteur.js` (capture arrondie
+  au pair : 2160 × 1334). `essai1.mkv` a été fait avec un config privé h = 888 ; l'essai final (`essai2.mkv`) avec h = 890 et le
+  moteur corrigé. Reste à faire (générique, non bloquant) : ne pas attendre `close` si ffmpeg est déjà sorti.
 
 ## Points fragiles
 - Interrupteurs Mantine : l'`input role=switch` est masqué (clic Playwright refusé) → viser la piste

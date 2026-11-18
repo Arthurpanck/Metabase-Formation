@@ -182,6 +182,9 @@ async function main() {
     // retard mais leur donne l'heure prévue ; sans cela, le contenu dérive en avance de plusieurs secondes (composer.py lit les pts)
     ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-use_wallclock_as_timestamps', '1', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(cfg.capture_fps || 30), '-video_size', `${W}x${H}`,
       '-i', `${process.env.DISPLAY}.0+0,${yoff}`, '-fps_mode', 'passthrough', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p', RECORD], { stdio: ['pipe', 'inherit', 'inherit'] });
+    let ffFini = false;   // ffmpeg arrêté tôt (dimensions refusées, DISPLAY absent…) : échouer au lieu d'attendre sans fin
+    ff.on('exit', c => { ffFini = true; if (c) log('ffmpeg arrêté (code ' + c + ') : rien n\'est enregistré'); });
+    ff.ffFini = () => ffFini;
     const tff = Date.now();
     await sleep(2000);
     fs.writeFileSync(RECORD + '.t0', String((Date.now() - tff) / 1000));
@@ -205,7 +208,8 @@ async function main() {
   fs.writeFileSync(path.join(projet, DEBUG ? 'anchors.debug.json' : 'anchors.json'), JSON.stringify(anchors));
   if (DEBUG) fs.writeFileSync(path.join(DBG, 'captures.json'), JSON.stringify(captures, null, 1));
   await sleep(DEBUG ? 0 : 2500);
-  if (ff) { ff.stdin.write('q'); await new Promise(r => ff.on('close', r)); }
+  if (ff && ff.ffFini()) ok = false;
+  else if (ff) { ff.stdin.write('q'); await new Promise(r => ff.on('close', r)); }
   await browser.close();
   process.exit(ok ? 0 : 1);
 }
