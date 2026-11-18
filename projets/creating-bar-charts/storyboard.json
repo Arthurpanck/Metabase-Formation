@@ -1,0 +1,417 @@
+{
+ "source": "videos_en/007_Debutant_Creating_bar_charts_Metabase_tutorial.mp4",
+ "duree": 284.0,
+ "phrases": [
+  {
+   "t": 1.48,
+   "fin": 3.44,
+   "texte_en": "Hello everyone, this is Abitva database."
+  },
+  {
+   "t": 3.6,
+   "fin": 7.48,
+   "texte_en": "In this video, I will show you how to create a bar chart from your data."
+  },
+  {
+   "t": 7.92,
+   "fin": 12.76,
+   "texte_en": "For this example, I will be using the product table that you can find it in our sample database."
+  },
+  {
+   "t": 13.52,
+   "fin": 17.88,
+   "texte_en": "We're going to create a bar chart showing the number of products in each category."
+  },
+  {
+   "t": 18.48,
+   "fin": 20.74,
+   "texte_en": "Let's start by selecting the summarize button."
+  },
+  {
+   "t": 21.34,
+   "fin": 25.08,
+   "texte_en": "You will notice two main options, summarize by and group by."
+  },
+  {
+   "t": 25.94,
+   "fin": 31.42,
+   "texte_en": "The summarize by option is set to count of rows by default, which is perfect for counting our records."
+  },
+  {
+   "t": 31.76,
+   "fin": 33.1,
+   "texte_en": "So let's keep it as it is."
+  },
+  {
+   "t": 33.46,
+   "fin": 35.42,
+   "texte_en": "And for the group by, we will choose category."
+  },
+  {
+   "t": 36.34,
+   "fin": 39.0,
+   "texte_en": "Metabase will automatically generate a bar chart for us."
+  },
+  {
+   "t": 39.7,
+   "fin": 48.74,
+   "texte_en": "Now, if you hover over the bars, for example the widget, you will see we have 54 products in this category, and for example gizmo has 51."
+  },
+  {
+   "t": 49.52,
+   "fin": 53.24,
+   "texte_en": "Next, let's sort the bars to make it easier to compare the counts."
+  },
+  {
+   "t": 53.24,
+   "fin": 59.32,
+   "texte_en": "Click on the table icon below, and then for the count heading, select sort by descending."
+  },
+  {
+   "t": 60.24,
+   "fin": 67.48,
+   "texte_en": "And let's go back to the visualization, you can see now the categories are now sorted, allowing us to more easily compare the counts."
+  },
+  {
+   "t": 67.86,
+   "fin": 71.24,
+   "texte_en": "For example, we can see there is slightly more widgets than gizmos."
+  },
+  {
+   "t": 72.06,
+   "fin": 74.68,
+   "texte_en": "Now, let's customize our chart for better readability."
+  },
+  {
+   "t": 75.26,
+   "fin": 77.36,
+   "texte_en": "Press on settings, the gear icon below."
+  },
+  {
+   "t": 78.06,
+   "fin": 81.38,
+   "texte_en": "First, under the data tab, we can change the color of the bars."
+  },
+  {
+   "t": 81.38,
+   "fin": 83.7,
+   "texte_en": "So, for example, let's change it to green."
+  },
+  {
+   "t": 84.46,
+   "fin": 86.24,
+   "texte_en": "Next, switch to the display tab."
+  },
+  {
+   "t": 86.66,
+   "fin": 90.02,
+   "texte_en": "Here, we can add a goal line, for example, if you want to show a target."
+  },
+  {
+   "t": 90.86,
+   "fin": 93.64,
+   "texte_en": "And you can also show the value on the data points."
+  },
+  {
+   "t": 93.86,
+   "fin": 96.62,
+   "texte_en": "So, you can see the exact number right on the chart."
+  },
+  {
+   "t": 97.42,
+   "fin": 100.82,
+   "texte_en": "Finally, to customize the axis, go to the axis tab."
+  },
+  {
+   "t": 101.3,
+   "fin": 103.62,
+   "texte_en": "Let's change, for example, the y-axis label."
+  },
+  {
+   "t": 104.32,
+   "fin": 108.8,
+   "texte_en": "Here, under the y-axis label, we will change it from count to number of products."
+  },
+  {
+   "t": 109.5,
+   "fin": 113.74,
+   "texte_en": "Now, these changes enhance the chart readability and comprehension."
+  },
+  {
+   "t": 114.86,
+   "fin": 115.12,
+   "texte_en": "Amazing!"
+  },
+  {
+   "t": 115.64,
+   "fin": 118.08,
+   "texte_en": "Now, let's move on to create a stacked bar chart."
+  },
+  {
+   "t": 118.52,
+   "fin": 126.4,
+   "texte_en": "For this example, we will use a different table from our sample database, since we need to analyze two groups to create a stacked bar chart."
+  },
+  {
+   "t": 127.38,
+   "fin": 129.5,
+   "texte_en": "Here, we have the order table."
+  },
+  {
+   "t": 130.16,
+   "fin": 137.54,
+   "texte_en": "Let's analyze how many products we have sold in each category for the past four quarters."
+  },
+  {
+   "t": 138.22,
+   "fin": 140.32,
+   "texte_en": "First, we need to filter our data."
+  },
+  {
+   "t": 140.76,
+   "fin": 141.94,
+   "texte_en": "We press on filter."
+  },
+  {
+   "t": 142.9,
+   "fin": 149.44,
+   "texte_en": "And for the created ad, we will choose the last 12 months, which refer to the day the order was placed."
+  },
+  {
+   "t": 150.2,
+   "fin": 151.16,
+   "texte_en": "Let's apply the filter."
+  },
+  {
+   "t": 151.82,
+   "fin": 153.84,
+   "texte_en": "Now, again, we need to press on summarize."
+  },
+  {
+   "t": 154.52,
+   "fin": 157.52,
+   "texte_en": "Under summarize, let's keep it count as before."
+  },
+  {
+   "t": 158.12,
+   "fin": 160.3,
+   "texte_en": "And for the group, let's choose the category."
+  },
+  {
+   "t": 161.08,
+   "fin": 164.0,
+   "texte_en": "And for the created ad, we will choose it by quarter."
+  },
+  {
+   "t": 164.96,
+   "fin": 165.06,
+   "texte_en": "Done."
+  },
+  {
+   "t": 165.76,
+   "fin": 170.9,
+   "texte_en": "Although MariaBase defaults to a line chart with these settings, we will switch it to a bar chart."
+  },
+  {
+   "t": 171.12,
+   "fin": 173.96,
+   "texte_en": "Just press on the visualization and select a bar chart."
+  },
+  {
+   "t": 175.54,
+   "fin": 175.98,
+   "texte_en": "Great!"
+  },
+  {
+   "t": 176.42,
+   "fin": 179.76,
+   "texte_en": "Now, currently, the bar chart shows the first two quarters from 2024."
+  },
+  {
+   "t": 180.32,
+   "fin": 183.3,
+   "texte_en": "To focus on 2023, let's change the filter."
+  },
+  {
+   "t": 183.52,
+   "fin": 184.34,
+   "texte_en": "We press here."
+  },
+  {
+   "t": 185.1,
+   "fin": 187.54,
+   "texte_en": "And under the past tab, select year."
+  },
+  {
+   "t": 188.14,
+   "fin": 189.14,
+   "texte_en": "Set it to one year."
+  },
+  {
+   "t": 189.36,
+   "fin": 192.48,
+   "texte_en": "And you can check the data from the first January until the end of the year."
+  },
+  {
+   "t": 192.48,
+   "fin": 194.5,
+   "texte_en": "Let's press update filter."
+  },
+  {
+   "t": 194.78,
+   "fin": 197.82,
+   "texte_en": "Now, all the quarters of 2023 are visible."
+  },
+  {
+   "t": 198.98,
+   "fin": 203.88,
+   "texte_en": "To better compare the number of products in each category over time, let's use a stack bar chart."
+  },
+  {
+   "t": 204.12,
+   "fin": 208.08,
+   "texte_en": "This way, we can see the total count as well the breakdown by category."
+  },
+  {
+   "t": 208.56,
+   "fin": 213.62,
+   "texte_en": "To create a stack bar chart, you can press on this setting or down here, this gear button."
+  },
+  {
+   "t": 214.36,
+   "fin": 217.82,
+   "texte_en": "Under the display tab, you will find a new option now for stacking."
+  },
+  {
+   "t": 218.72,
+   "fin": 220.8,
+   "texte_en": "Stack or stack 100%."
+  },
+  {
+   "t": 220.8,
+   "fin": 223.2,
+   "texte_en": "For this example, we will use the stack."
+  },
+  {
+   "t": 224.34,
+   "fin": 228.5,
+   "texte_en": "Additionally, I will show the value on the data point so we can see the exact numbers within each bar."
+  },
+  {
+   "t": 229.34,
+   "fin": 235.42,
+   "texte_en": "And to make the categories easier to distinguish and to improve the readability of our chart, let's go to the data tab."
+  },
+  {
+   "t": 235.84,
+   "fin": 240.82,
+   "texte_en": "Here, we can change the color of each category or rearrange them by dragging."
+  },
+  {
+   "t": 241.2,
+   "fin": 246.68,
+   "texte_en": "For example, I will drag the hickey to the button or I can change the color to make it stand out."
+  },
+  {
+   "t": 246.96,
+   "fin": 248.66,
+   "texte_en": "You have the full flexibility to do that."
+  },
+  {
+   "t": 248.66,
+   "fin": 259.12,
+   "texte_en": "And if you want to change the grouping on the x-axis for different analysis, simply drag the product category above the creation time."
+  },
+  {
+   "t": 259.56,
+   "fin": 263.18,
+   "texte_en": "This will group the chart by category instead of quarters."
+  },
+  {
+   "t": 264.16,
+   "fin": 265.58,
+   "texte_en": "And there you have it."
+  },
+  {
+   "t": 265.88,
+   "fin": 269.58,
+   "texte_en": "With Metabase, customizing your charts is straightforward and flexible."
+  },
+  {
+   "t": 270.2,
+   "fin": 274.58,
+   "texte_en": "Try it to yourself and see how it's easy to create and customize your own charts."
+  },
+  {
+   "t": 275.28,
+   "fin": 277.16,
+   "texte_en": "Thanks for watching and see you in the next video."
+  },
+  {
+   "t": 282.32,
+   "fin": 283.72,
+   "texte_en": "Thank you."
+  }
+ ],
+ "zooms": [
+  [
+   179.0,
+   179.4,
+   183.2,
+   183.7,
+   1.418
+  ],
+  [
+   185.6,
+   185.9,
+   193.7,
+   194.2,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.691,
+   0.626
+  ],
+  [
+   0.167,
+   0.12
+  ]
+ ],
+ "fondus": [
+  [
+   278.4,
+   283.6
+  ]
+ ],
+ "fenetre_ref": [
+  220,
+  88,
+  1480,
+  860
+ ],
+ "changements_ecran": [
+  5.6,
+  35.2,
+  42.4,
+  47.4,
+  54.0,
+  54.6,
+  55.2,
+  61.8,
+  76.0,
+  109.8,
+  121.4,
+  123.0,
+  142.0,
+  151.6,
+  161.0,
+  164.4,
+  174.6,
+  258.8,
+  278.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
