@@ -213,13 +213,30 @@ def compose(frame, tau):
 
 cap = cv2.VideoCapture(A.raw)
 src_fps = cap.get(cv2.CAP_PROP_FPS) or 30
+# horodatage réel des images de la capture (moteur.js enregistre l'heure d'arrivée de chaque image) :
+# l'image à afficher pour un instant source t est la dernière dont le pts <= t. Repli : rang = t × fps (anciennes captures).
+try:
+    PTS = np.sort(np.array([float(x) for x in subprocess.check_output(
+        ['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'packet=pts_time', '-of', 'csv=p=0', A.raw],
+        text=True).split() if x.strip() not in ('', 'N/A')]))
+    PTS -= PTS[0]
+except Exception:
+    PTS = None
+
+
+def src_index(t):
+    if PTS is None or len(PTS) == 0:
+        return int(round(t * src_fps))
+    return max(0, int(np.searchsorted(PTS, t + 0.5 / src_fps, 'right')) - 1)
+
+
 cur_idx, cur = -1, None
 i_start = int(round(A.debut * FPS))
 i_end = int(round((A.fin if A.fin is not None else DUR) * FPS))
 
 # seek direct pour un rendu partiel : on se place quelques images avant la première image source utile
 if i_start > 0:
-    want0 = int(round(src_time(i_start / FPS) * src_fps))
+    want0 = src_index(src_time(i_start / FPS))
     target = max(0, want0 - 5)
     if target > 0:
         cap.set(cv2.CAP_PROP_POS_FRAMES, target)
@@ -237,7 +254,7 @@ cmd += ['-movflags', '+faststart', A.sortie]
 ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for i in range(i_start, i_end):
     tau = i / FPS
-    want = int(round(src_time(tau) * src_fps))
+    want = src_index(src_time(tau))
     while cur_idx < want:
         if not cap.grab():
             break
