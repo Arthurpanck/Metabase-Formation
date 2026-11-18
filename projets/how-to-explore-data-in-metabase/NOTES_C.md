@@ -11,7 +11,7 @@ px CSS de notre fenêtre 1600×900 : `x = (x_px − 270) × 1,159`, `y = (y_px �
 |---|---|---|---|
 | `c_amorce` | — (supprimée à la fusion) | — | visite des éléments récents (Journal d'activité, Personnes perso, table People, Personnes avec âge, table Orders), page « Questions sur Orders », barre latérale **masquée**, curseur sur « Questions sur cette table » |
 | `c_questions` | 254,0–278,4 | 41-44 | anchor 254,0 ; curseur immobile sur le lien (l'original le cache 254,5–263,9) puis vers la gauche de la liste (265,0) ; molette ↓ 265,3→267,2 (≈ 10 cartes, 1150 px) ; ↑ 268,4→269,2 |
-| `c_barre` | 278,4–289,65 | 45 | menu (burger) 278,4 → clic 278,9 (la barre latérale s'ouvre, anchor 279,0) ; « Nos analyses » 280,4 ; « + » de COLLECTIONS 284,75 (infobulle « Créer une nouvelle collection », sans clic) ; « Collections personnelles des autres utilisateurs » 287,5 |
+| `c_barre` | 278,4–289,65 | 45 | menu (burger) 278,4 → clic 278,9 (la barre latérale s'ouvre, anchor 279,0) ; « Nos analyses » 280,4 ; « + » de COLLECTIONS 284,75 (infobulle « Créer une nouvelle collection », sans clic) ; « Collections personnelles des autres utilisateurs » 287,5 ; curseur immobile en (541, 468) de 288,0 à 289,65 (original) |
 | `c_palette` | 289,65–300,35 | 45-46 | Ctrl+K 289,65 ; saisie « nouvelle collection » 292,4→294,45 ; survol de l'action « Nouvelle collection » 296,5→299,75 ; sortie à gauche 300,0 ; Échap 300,35 |
 | `c_exemples` | 300,35–340,7 | 47-54 | « Exemples » 301,25 → clic 302,35 (anchor 302,5) ; molette 303,6→303,9 (100 px) ; molette 319,9→320,9 jusqu'à la ligne « Produits les plus vendus » ; survol du nom 323,0 ; « … » 326,7 → clic 327,3 ; « Ajouter aux favoris » 328,75, « Épingler ceci » 329,0 → clic 329,9 (anchor 330,1) ; molette ↑ 331,3→332,0 (retour en haut : la carte épinglée) |
 | `c_epinglee` | 340,7–364,5 | 55-58 | « … » de la carte épinglée 341,0 → clic 341,6 ; « Désépingler » 342,5 (survol) ; Échap 343,3 ; « … » 351,5 → clic 352,2 ; « Désépingler » 353,0, « Ajouter aux favoris » 353,2 → clic 353,9 ; section FAVORIS (anchor 354,7) ; survol du favori 357,0→364,5 (sans clic) |
@@ -108,7 +108,10 @@ compte. Remise à zéro : `preparer_donnees.py --reset` (désépingle, rétablit
 propres au compte). Aucune collection n'est créée.
 
 ## Contrôles et besoins moteur
-- Deux tests complets consécutifs (compte neuf + `--reset` + `--perso`) jusqu'à TERMINÉ : `scen_C/d12`, `scen_C/d13`.
+- Tests complets (compte neuf + `--reset` + `--perso`) jusqu'à TERMINÉ : `scen_C/d12`, `d13`, puis, après les dernières
+  corrections, `d14`, `d15` (deux de suite). Deux prises minutées sans écran (sans `--debug`, `tempo_t1.log`,
+  `tempo_t2.log`) jusqu'à TERMINÉ : seuls retards restants = chargements de page, absorbés par les anchors placés après
+  l'attente (302,5 : ≈ 1 s pour ouvrir Exemples ; 330,1 : ≈ 0,8 s pour l'épinglage ; 387,0 : ≈ 0,9 s ; 279,0 : 0,5 s).
 - Contournements dans le scénario (pas de modification d'`outils/`) : `molette(t0, t1, total, n)` (molette répartie,
   anchors au début et à la fin), `frappe(t0, t1, texte)` (insertText lettre par lettre, sans l'Échap de typeLines),
   `touche(t, k)`, `defil(loc)` (position de défilement de la zone qui contient un élément, pour ne pas envoyer de
