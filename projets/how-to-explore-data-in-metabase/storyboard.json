@@ -342,6 +342,863 @@
    1.662
   ],
   [
+   100.8,
+   101.3,
+   105.9,
+   106.4,
+   2.0
+  ],
+  [
+   181.6,
+   181.8,
+   185.7,
+   186.0,
+   2.001
+  ],
+  [
+   190.6,
+   190.8,
+   203.3,
+   203.6,
+   2.001
+  ],
+  [
+   231.2,
+   231.5,
+   239.6,
+   240.0,
+   2.0
+  ],
+  [
+   284.3,
+   284.5,
+   287.55,
+   287.75,
+   2.0
+  ],
+  [
+   290.3,
+   290.5,
+   295.3,
+   295.7,
+   1.997
+  ],
+  [
+   327.0,
+   327.4,
+   330.5,
+   331.0,
+   2.0
+  ],
+  [
+   341.5,
+   341.8,
+   344.3,
+   344.7,
+   2.001
+  ],
+  [
+   352.4,
+   352.6,
+   357.8,
+   358.3,
+   1.717
+  ],
+  [
+   365.3,
+   365.8,
+   372.7,
+   372.8,
+   1.999
+  ],
+  [
+   374.6,
+   375.0,
+   378.5,
+   379.0,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.808,
+   0.126
+  ],
+  [
+   0.139,
+   0.029
+  ],
+  [
+   0.558,
+   0.384
+  ],
+  [
+   0.451,
+   0.379
+  ],
+  [
+   0.773,
+   0.132
+  ],
+  [
+   0.139,
+   0.215
+  ],
+  [
+   0.525,
+   0.176
+  ],
+  [
+   0.863,
+   1.023
+  ],
+  [
+   0.401,
+   0.126
+  ],
+  [
+   0.182,
+   0.281
+  ],
+  [
+   0.863,
+   0.028
+  ],
+  [
+   0.863,
+   0.028
+  ]
+ ],
+ "fondus": [
+  [
+   7.9,
+   9.3
+  ],
+  [
+   418.0,
+   418.5
+  ]
+ ],
+ "fenetre_ref": [
+  220,
+  88,
+  1476,
+  860
+ ],
+ "changements_ecran": [
+  15.0,
+  35.6,
+  36.2,
+  37.6,
+  57.4,
+  149.8,
+  151.8,
+  154.0,
+  184.6,
+  289.6,
+  292.8,
+  294.0,
+  294.6,
+  300.4,
+  354.6
+ ],
+ "actions": [
+  {
+   "t": 14.9,
+   "type": "saisie",
+   "cible": "raccourci clavier Cmd+K (Ctrl+K sous Windows) : ouvre la palette « Search for anything or jump somewhere… » ; la palette apparaît à 14.9 (fondu 0.2 s)",
+   "ecran": "Home",
+   "phrase": 2,
+   "touche": "Cmd+K"
+  },
+  {
+   "t": 25.5,
+   "type": "survol",
+   "cible": "ligne « New question » (section Actions), curseur à droite de la ligne près de « Open ↵ »",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 3,
+   "t_clic": null
+  },
+  {
+   "t": 26.5,
+   "type": "survol",
+   "cible": "ligne « New SQL query » (Actions)",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 3
+  },
+  {
+   "t": 28.0,
+   "type": "survol",
+   "cible": "ligne « New dashboard » (Actions) ; reste en surbrillance, le curseur quitte la palette par la droite vers 29.75",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 3
+  },
+  {
+   "t": 35.4,
+   "type": "saisie",
+   "cible": "champ « Search for anything or jump somewhere… » : texte « sample database »",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 4,
+   "t_fin": 37.2,
+   "texte": "sample database",
+   "vitesse": "15 caractères en 1,8 s (≈8 car/s), rythme régulier ; 3 premières lettres à 35.5, texte complet à 37.25 ; résultats « View and filter all 5 results » (36.25) puis « all 9 results » (37.5)"
+  },
+  {
+   "t": 45.8,
+   "type": "survol",
+   "cible": "résultat « ORDERS — Sample Database » (table), dans la liste des résultats de recherche",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 6
+  },
+  {
+   "t": 47.0,
+   "type": "survol",
+   "cible": "résultat « PEOPLE — Sample Database » (table) ; la surbrillance y reste jusqu'à 53.9 ; la bulle d'état Chrome (localhost:3000/question#…) apparaît en bas à gauche pendant le survol",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 6
+  },
+  {
+   "t": 54.4,
+   "type": "survol",
+   "cible": "première ligne « View and filter all 9 results » (haut de la liste de résultats)",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 7,
+   "t_clic": 56.85
+  },
+  {
+   "t": 56.85,
+   "type": "clic",
+   "cible": "« View and filter all 9 results »",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 7,
+   "note": "page « Results for ‹sample database› » chargée à 57.4"
+  },
+  {
+   "t": 61.1,
+   "type": "survol",
+   "cible": "liste déroulante « Content type » (filtre en haut à droite de la page de résultats), curseur main à droite du libellé près du chevron ; avant 61.1 le curseur est sur le premier résultat",
+   "ecran": "Search results page",
+   "phrase": 8
+  },
+  {
+   "t": 63.3,
+   "type": "clic",
+   "cible": "filtre « Content type » : ouvre la liste Dashboard / Question / Model / Collection / Database / Table (cases à cocher) + bouton Apply (ouverte à 63.7)",
+   "ecran": "Search results page",
+   "phrase": 8
+  },
+  {
+   "t": 68.5,
+   "type": "survol",
+   "cible": "en-tête du filtre « Content type » (retour du curseur depuis la liste, aucune case cochée)",
+   "ecran": "Search results page",
+   "phrase": 8
+  },
+  {
+   "t": 69.35,
+   "type": "clic",
+   "cible": "en-tête « Content type » : referme la liste sans cocher ni Apply",
+   "ecran": "Search results page",
+   "phrase": 8
+  },
+  {
+   "t": 70.2,
+   "type": "survol",
+   "cible": "filtre « Creator » (2e filtre, sous Content type)",
+   "ecran": "Search results page",
+   "phrase": 9
+  },
+  {
+   "t": 70.85,
+   "type": "clic",
+   "cible": "filtre « Creator » : ouvre « Search for someone… » + liste (un seul utilisateur : « Abed ») + bouton Apply (ouverte à 71.0)",
+   "ecran": "Search results page",
+   "phrase": 9
+  },
+  {
+   "t": 77.3,
+   "type": "clic",
+   "cible": "en-tête « Creator » : referme sans rien choisir",
+   "ecran": "Search results page",
+   "phrase": 9
+  },
+  {
+   "t": 79.3,
+   "type": "survol",
+   "cible": "filtre « Creation date » (4e filtre)",
+   "ecran": "Search results page",
+   "phrase": 9
+  },
+  {
+   "t": 81.0,
+   "type": "survol",
+   "cible": "filtre « Last edit date » (5e filtre) ; le curseur y reste jusqu'à ≈83.9",
+   "ecran": "Search results page",
+   "phrase": 9
+  },
+  {
+   "t": 84.55,
+   "type": "clic",
+   "cible": "premier résultat « Sample Database » (Database) dans la liste de gauche ; page Databases > SAMPLE DATABASE à 85.0",
+   "ecran": "Search results page",
+   "phrase": 10,
+   "note": "zoom de sortie 84.2-84.6"
+  },
+  {
+   "t": 92.0,
+   "type": "survol",
+   "cible": "fil d'Ariane « DATABASES » (au-dessus des tuiles, à gauche) ; curseur flèche, bulle d'état localhost:3000/browse/databases de 93 à 100 s",
+   "ecran": "Databases > Sample Database (tables)",
+   "phrase": 12,
+   "t_fin": 95.5
+  },
+  {
+   "t": 95.9,
+   "type": "survol",
+   "cible": "barre latérale, BROWSE > « Databases » (déjà en surbrillance)",
+   "ecran": "Databases > Sample Database (tables)",
+   "phrase": 13
+  },
+  {
+   "t": 100.85,
+   "type": "clic",
+   "cible": "barre latérale BROWSE > « Databases » ; la page devient la liste des bases : une seule carte « Sample Database » (icône base violette)",
+   "ecran": "Databases > Sample Database (tables)",
+   "phrase": 14,
+   "note": "zoom ×2 sur la barre latérale de 100.8 à 106.4 ; curseur main immobile sur Databases jusqu'à 106"
+  },
+  {
+   "t": 112.9,
+   "type": "survol",
+   "cible": "barre latérale BROWSE > « Models »",
+   "ecran": "Databases",
+   "phrase": 16
+  },
+  {
+   "t": 113.85,
+   "type": "clic",
+   "cible": "barre latérale BROWSE > « Models » ; spinner « Loading… » 114.0, liste affichée à 114.25",
+   "ecran": "Databases",
+   "phrase": 16
+  },
+  {
+   "t": 134.2,
+   "type": "survol",
+   "cible": "icône filtre (entonnoir) en haut à droite de la page Models, au-dessus du tableau",
+   "ecran": "Models",
+   "phrase": 19
+  },
+  {
+   "t": 135.6,
+   "type": "clic",
+   "cible": "icône filtre : ouvre la petite fenêtre « Only show verified models » avec interrupteur (apparaît à 135.75)",
+   "ecran": "Models",
+   "phrase": 19
+  },
+  {
+   "t": 136.5,
+   "type": "survol",
+   "cible": "interrupteur « Only show verified models » (désactivé)",
+   "ecran": "Models",
+   "phrase": 19
+  },
+  {
+   "t": 137.1,
+   "type": "clic",
+   "cible": "interrupteur « Only show verified models » → activé ; la liste ne garde que « Orders with People » (Examples, « A model ») et « People with age » (Our analytics, « A model ») ; curseur reste jusqu'à ≈139.0",
+   "ecran": "Models",
+   "phrase": 19
+  },
+  {
+   "t": 149.7,
+   "type": "saisie",
+   "cible": "raccourci Cmd+K : palette ouverte (Recent items : People with age ✓, People, People ✓ …)",
+   "ecran": "Models",
+   "phrase": 21,
+   "touche": "Cmd+K"
+  },
+  {
+   "t": 151.55,
+   "type": "saisie",
+   "cible": "champ de la palette : texte « order » (5 lettres, sans le s)",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 21,
+   "t_fin": 152.7,
+   "texte": "order",
+   "vitesse": "5 caractères en ≈1,1 s ; « or » à 151.75, « order » à 152.75 ; résultats « View and filter all 18 results » ; 1er résultat « Orders — Sample Database »"
+  },
+  {
+   "t": 154.1,
+   "type": "saisie",
+   "cible": "touche Entrée sur « Orders — Sample Database » (1er résultat sélectionné) → table Orders en données brutes à 154.25",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 21,
+   "touche": "Entrée"
+  },
+  {
+   "t": 178.0,
+   "type": "survol",
+   "cible": "fil d'Ariane « Sample Database » (en haut à gauche, devant « / Orders »)",
+   "ecran": "Orders (table data)",
+   "phrase": 29
+  },
+  {
+   "t": 179.05,
+   "type": "clic",
+   "cible": "fil d'Ariane « Sample Database » : retour à Databases > SAMPLE DATABASE (page chargée à 179.25)",
+   "ecran": "Orders (table data)",
+   "phrase": 30
+  },
+  {
+   "t": 181.7,
+   "type": "survol",
+   "cible": "tuile « Orders » (2e rangée, 2e colonne) de la page Databases > SAMPLE DATABASE",
+   "ecran": "Databases > Sample Database (tables)",
+   "phrase": 31
+  },
+  {
+   "t": 182.25,
+   "type": "survol",
+   "cible": "icône livre « Learn about this table » à droite de la tuile Orders (à côté de l'éclair jaune) ; infobulle « Learn about this table »",
+   "ecran": "Databases > Sample Database (tables)",
+   "phrase": 31,
+   "t_clic": 184.55
+  },
+  {
+   "t": 184.55,
+   "type": "clic",
+   "cible": "icône livre « Learn about this table » : page de détails de la table (« Orders ») à 184.75",
+   "ecran": "Databases > Sample Database (tables)",
+   "phrase": 31,
+   "note": "zoom ×2 de 181.6 à 186.0"
+  },
+  {
+   "t": 194.9,
+   "type": "glisser",
+   "cible": "sélection de texte à la souris : titre « Things to be aware of about this table » (de sa fin vers son début, 194.9 → 195.5) ; la sélection reste affichée jusqu'à 197.2 (clic ailleurs)",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 33,
+   "t_fin": 195.5,
+   "note": "zoom ×2 en cours (190.6-203.6)"
+  },
+  {
+   "t": 206.0,
+   "type": "survol",
+   "cible": "bouton « Edit » (icône crayon) en haut à droite de la page de détails, à droite du bouton bleu « See this table »",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 34
+  },
+  {
+   "t": 206.75,
+   "type": "clic",
+   "cible": "« Edit » : mode édition, trois zones de texte (Description, Why this table is interesting, Things to be aware of about this table) et « Cancel / Save » en haut à droite (affiché à 207.0)",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 34
+  },
+  {
+   "t": 209.9,
+   "type": "survol",
+   "cible": "« Save » (en haut à droite, en mode édition)",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 34
+  },
+  {
+   "t": 210.7,
+   "type": "clic",
+   "cible": "« Save » : retour en lecture (211.0) sans modification visible du texte",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 34
+  },
+  {
+   "t": 212.2,
+   "type": "survol",
+   "cible": "zone des liens « Count of Orders » / « See raw data for Orders » (sous « Potentially useful questions ») : le curseur se place à droite de ces liens vers (975,620) px, sans clic",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 35,
+   "t_fin": 213.9
+  },
+  {
+   "t": 227.9,
+   "type": "survol",
+   "cible": "navigation de gauche : lien « Fields in this table » (2e entrée sous Details) ; bulle d'état localhost:3000/reference/databases/1/tables/2/fields",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 36
+  },
+  {
+   "t": 229.6,
+   "type": "clic",
+   "cible": "« Fields in this table » : page « Fields in Orders » (Field name / Field type / Data type) à 230.0",
+   "ecran": "Orders details (Learn about this table)",
+   "phrase": 36,
+   "note": "zoom ×2 en haut à droite de 231.2 à 240.0"
+  },
+  {
+   "t": 236.6,
+   "type": "survol",
+   "cible": "bouton « Edit » en haut à droite de « Fields in Orders » (cadre zoomé)",
+   "ecran": "Fields in Orders",
+   "phrase": 38
+  },
+  {
+   "t": 237.65,
+   "type": "clic",
+   "cible": "« Edit » : mode édition (Field name en champs texte, Field type en listes déroulantes, Cancel/Save) à 237.75",
+   "ecran": "Fields in Orders",
+   "phrase": 38
+  },
+  {
+   "t": 242.6,
+   "type": "survol",
+   "cible": "liste déroulante « Field type » de la première ligne (ID, valeur « Entity Key », colonne du milieu)",
+   "ecran": "Fields in Orders",
+   "phrase": 39
+  },
+  {
+   "t": 242.9,
+   "type": "clic",
+   "cible": "liste « Field type » de la ligne ID : menu Overall row (Entity Key, Entity Name, Foreign Key), Common (Category, Comment, Description, Title), Location (City, Country, Latitude, Longitude…) ; le curseur reste immobile dessus",
+   "ecran": "Fields in Orders",
+   "phrase": 39,
+   "note": "ouverte à 243.0"
+  },
+  {
+   "t": 247.85,
+   "type": "clic",
+   "cible": "clic hors du menu (près du bord de la liste) : le menu se referme SANS changer le type (Entity Key conservé)",
+   "ecran": "Fields in Orders",
+   "phrase": 39
+  },
+  {
+   "t": 250.3,
+   "type": "survol",
+   "cible": "bouton « Save » (en haut à droite)",
+   "ecran": "Fields in Orders",
+   "phrase": 39
+  },
+  {
+   "t": 250.75,
+   "type": "clic",
+   "cible": "« Save » : retour en lecture (251.0)",
+   "ecran": "Fields in Orders",
+   "phrase": 39,
+   "note": "t_clic ±0.25 s (le curseur est caché pendant le clic)"
+  },
+  {
+   "t": 252.9,
+   "type": "survol",
+   "cible": "navigation de gauche : « Questions about this table » (3e entrée)",
+   "ecran": "Fields in Orders",
+   "phrase": 40
+  },
+  {
+   "t": 253.7,
+   "type": "clic",
+   "cible": "« Questions about this table » : liste de cartes de questions sur Orders (254.0)",
+   "ecran": "Fields in Orders",
+   "phrase": 40
+  },
+  {
+   "t": 265.3,
+   "type": "molette",
+   "cible": "molette vers le bas sur la liste « Questions about Orders » (curseur flèche vers (1020,225) px) : descend de 265.3 à 267.2 (≈ 10 cartes)",
+   "ecran": "Questions about Orders",
+   "phrase": 42,
+   "t_fin": 267.2
+  },
+  {
+   "t": 268.4,
+   "type": "molette",
+   "cible": "molette vers le haut : retour en haut de la liste de 268.4 à 269.2",
+   "ecran": "Questions about Orders",
+   "phrase": 42,
+   "t_fin": 269.2
+  },
+  {
+   "t": 278.4,
+   "type": "survol",
+   "cible": "icône menu (trois barres, en haut à gauche, à côté du logo)",
+   "ecran": "Questions about Orders",
+   "phrase": 45
+  },
+  {
+   "t": 278.9,
+   "type": "clic",
+   "cible": "icône menu : ouvre la barre latérale (Home, BROWSE, Models, Databases, Add your own data, COLLECTIONS…) visible à 279.0",
+   "ecran": "Questions about Orders",
+   "phrase": 45
+  },
+  {
+   "t": 284.75,
+   "type": "survol",
+   "cible": "bouton « … » à droite du titre COLLECTIONS de la barre latérale",
+   "ecran": "Questions about Orders",
+   "phrase": 45,
+   "t_clic": 285.1
+  },
+  {
+   "t": 285.1,
+   "type": "clic",
+   "cible": "« … » de COLLECTIONS : menu New collection / Other users' personal collections / View archive (285.25)",
+   "ecran": "Questions about Orders",
+   "phrase": 45,
+   "note": "zoom ×2 de 284.3 à 287.75"
+  },
+  {
+   "t": 285.8,
+   "type": "survol",
+   "cible": "entrée « New collection » du menu (surbrillance), puis « View archive » à 287.5 ; menu refermé vers 287.7 sans rien choisir",
+   "ecran": "Questions about Orders",
+   "phrase": 45,
+   "t_fin": 287.5
+  },
+  {
+   "t": 289.9,
+   "type": "saisie",
+   "cible": "raccourci Cmd+K : palette ouverte (Recent items : Orders, People with age ✓, People, People ✓, Activity log ✓)",
+   "ecran": "Questions about Orders",
+   "phrase": 45,
+   "touche": "Cmd+K",
+   "note": "zoom ×2 sur la palette de 290.3 à 295.7"
+  },
+  {
+   "t": 292.4,
+   "type": "saisie",
+   "cible": "champ de la palette : texte « new collection »",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 46,
+   "t_fin": 294.45,
+   "texte": "new collection",
+   "vitesse": "14 caractères en ≈2,1 s (≈6,8 car/s) ; « ne » à 292.5, « new col » à 293.25, complet à 294.5 ; résultats : Actions > New collection, puis Search results (View and filter all 4 results, Content, Abed's Personal Collection, New dashboards per month, ACCOUNTS) et Documentation « Search documentation for ‹new collection› »"
+  },
+  {
+   "t": 296.5,
+   "type": "survol",
+   "cible": "résultat « Abed's Personal Collection — Abed's Personal Collection » (Search results) : curseur dessus de ≈296.5 à 299.9 ; bulle d'état localhost:3000/collection/4-abeds-personal-collection ; aucune création de collection (l'Entrée annoncée à 295.5 ne produit rien d'affiché)",
+   "ecran": "Command palette (Recent items + Actions)",
+   "phrase": 46,
+   "t_fin": 299.9
+  },
+  {
+   "t": 300.1,
+   "type": "attente",
+   "cible": "la palette disparaît ; le curseur est hors de la palette (à gauche, vers (1640,112) px) ; coupe probable",
+   "ecran": "Questions about Orders",
+   "phrase": 46
+  },
+  {
+   "t": 301.25,
+   "type": "survol",
+   "cible": "barre latérale COLLECTIONS > « Examples »",
+   "ecran": "Questions about Orders",
+   "phrase": 47,
+   "t_clic": 302.35
+  },
+  {
+   "t": 302.35,
+   "type": "clic",
+   "cible": "« Examples » : page de la collection Examples (302.5)",
+   "ecran": "Questions about Orders",
+   "phrase": 47
+  },
+  {
+   "t": 303.6,
+   "type": "molette",
+   "cible": "petite molette vers le bas (≈100 px) : le titre « Examples » sort de l'écran, « Dashboards / E-commerce insights » en haut ; curseur main à droite (1040,400)",
+   "ecran": "Collection Examples",
+   "phrase": 49,
+   "t_fin": 303.9
+  },
+  {
+   "t": 319.9,
+   "type": "molette",
+   "cible": "petite molette vers le bas (≈95 px) : la carte « E-commerce insights » monte ; tableau des éléments plus visible",
+   "ecran": "Collection Examples",
+   "phrase": 50,
+   "t_fin": 320.4
+  },
+  {
+   "t": 323.0,
+   "type": "survol",
+   "cible": "ligne « Best selling products » du tableau des éléments (le nom passe en bleu) ; le curseur longe la ligne vers la droite jusqu'à son bouton « … »",
+   "ecran": "Collection Examples",
+   "phrase": 51,
+   "t_fin": 326.7
+  },
+  {
+   "t": 326.7,
+   "type": "survol",
+   "cible": "bouton « … » à droite de la ligne « Best selling products » (colonne de droite du tableau, x≈1290 px)",
+   "ecran": "Collection Examples",
+   "phrase": 52,
+   "t_clic": 327.3
+  },
+  {
+   "t": 327.3,
+   "type": "clic",
+   "cible": "« … » de la ligne Best selling products : menu Bookmark / Pin this / Move / Archive (327.5)",
+   "ecran": "Collection Examples",
+   "phrase": 53,
+   "note": "zoom ×2 en bas à droite de 327.0 à 331.0"
+  },
+  {
+   "t": 328.75,
+   "type": "survol",
+   "cible": "entrée « Bookmark » du menu (surbrillance) puis « Pin this » à 329.0",
+   "ecran": "Collection Examples",
+   "phrase": 53,
+   "t_fin": 329.9
+  },
+  {
+   "t": 329.9,
+   "type": "clic",
+   "cible": "« Pin this » : la question est épinglée, en haut de la page, sous forme de graphique à barres horizontales « Best selling products » (Aerodynamic Copper Knife, Heavy-Duty Silk Chair, Enormous Wool Car, Mediocre Wool Toucan, Small Cotton Chair, Mediocre Leather Computer, Other (7))",
+   "ecran": "Collection Examples",
+   "phrase": 53
+  },
+  {
+   "t": 341.0,
+   "type": "survol",
+   "cible": "bouton « … » de la carte épinglée « Best selling products » (en haut à droite de la carte ; n'apparaît qu'au survol)",
+   "ecran": "Collection Examples",
+   "phrase": 55,
+   "t_clic": 341.6
+  },
+  {
+   "t": 341.6,
+   "type": "clic",
+   "cible": "« … » de la carte épinglée : menu Unpin / Bookmark / Don't show visualization / Move / Archive (341.75)",
+   "ecran": "Collection Examples",
+   "phrase": 55,
+   "note": "zoom ×2 de 341.5 à 344.7"
+  },
+  {
+   "t": 342.5,
+   "type": "survol",
+   "cible": "entrée « Bookmark » puis « Don't show visualization » à 342.75",
+   "ecran": "Collection Examples",
+   "phrase": 55,
+   "t_fin": 343.3
+  },
+  {
+   "t": 343.3,
+   "type": "clic",
+   "cible": "« Don't show visualization » : la carte épinglée devient une carte texte « Best selling products — An ordered list of our most successful products » (343.5-344.0)",
+   "ecran": "Collection Examples",
+   "phrase": 55
+  },
+  {
+   "t": 351.5,
+   "type": "survol",
+   "cible": "bouton « … » de la carte épinglée (désormais carte texte)",
+   "ecran": "Collection Examples",
+   "phrase": 56,
+   "t_clic": 352.2
+  },
+  {
+   "t": 352.2,
+   "type": "clic",
+   "cible": "« … » de la carte : menu Unpin / Bookmark / Show visualization / Move / Archive (352.25)",
+   "ecran": "Collection Examples",
+   "phrase": 56,
+   "note": "zoom ×2 puis recadrage ×1.716 vers la barre latérale à partir de 354.4"
+  },
+  {
+   "t": 353.2,
+   "type": "survol",
+   "cible": "entrée « Bookmark » (après « Unpin » à 353.0)",
+   "ecran": "Collection Examples",
+   "phrase": 56,
+   "t_fin": 353.9
+  },
+  {
+   "t": 353.9,
+   "type": "clic",
+   "cible": "« Bookmark » : la section BOOKMARKS apparaît dans la barre latérale (354.7) avec « Best selling products » entre Add your own data et COLLECTIONS",
+   "ecran": "Collection Examples",
+   "phrase": 56
+  },
+  {
+   "t": 357.0,
+   "type": "survol",
+   "cible": "barre latérale, BOOKMARKS > « Best selling products » (pas de clic) ; bulle d'état localhost:3000/question/23-best-selling-products visible de 358 à 365 ; curseur y reste jusqu'à ≈364.5",
+   "ecran": "Collection Examples",
+   "phrase": 57,
+   "t_fin": 364.5
+  },
+  {
+   "t": 366.8,
+   "type": "survol",
+   "cible": "icône « Upload data to Examples » (nuage, 1re icône en haut à droite de la collection) ; infobulle « Upload data to Examples / .csv, .tsv (50 MB max) » jusqu'à 372.5 ; aucun clic",
+   "ecran": "Collection Examples",
+   "phrase": 59,
+   "t_fin": 372.5
+  },
+  {
+   "t": 373.75,
+   "type": "survol",
+   "cible": "bouton « … » en haut à droite de la collection (4e icône) ; infobulle « Move, archive, and more... »",
+   "ecran": "Collection Examples",
+   "phrase": 60,
+   "t_clic": 374.4
+  },
+  {
+   "t": 374.4,
+   "type": "clic",
+   "cible": "« … » : menu Make collection official / Edit permissions / Move / Archive (374.5)",
+   "ecran": "Collection Examples",
+   "phrase": 60,
+   "note": "zoom ×2 de 374.6 à 379.0"
+  },
+  {
+   "t": 375.0,
+   "type": "survol",
+   "cible": "entrée « Make collection official » (surbrillance bleue) : curseur dessus jusqu'à 378.5, aucun clic ; menu refermé par un clic dans le vide vers 381.2",
+   "ecran": "Collection Examples",
+   "phrase": 60,
+   "t_fin": 381.2
+  },
+  {
+   "t": 386.0,
+   "type": "survol",
+   "cible": "barre latérale COLLECTIONS > « Metabase analytics » (dernier élément, avec flèche de dépliage)",
+   "ecran": "Collection Examples",
+   "phrase": 61,
+   "t_clic": 386.6
+  },
+  {
+   "t": 386.6,
+   "type": "clic",
+   "cible": "« Metabase analytics » : collection (icône analytics) avec 8 tableaux de bord + « Useful data » (387.0)",
+   "ecran": "Collection Examples",
+   "phrase": 61
+  },
+  {
+   "t": 399.6,
+   "type": "survol",
+   "cible": "barre latérale : sous-collection « Custom reports » (sous Metabase analytics) ; bulle d'état localhost:3000/collection/3-custom-reports ; jusqu'à 400.6, aucun clic",
+   "ecran": "Metabase analytics collection",
+   "phrase": 62,
+   "t_fin": 400.6
+  },
+  {
+   "t": 401.6,
+   "type": "molette",
+   "cible": "molette vers le bas dans la collection Metabase analytics, par à-coups 401.6-403.5, 404.4-405.2, 405.9-406.6 : on passe des tableaux de bord à « Useful data » (View log, Activity log, Query log, People, Content, Dashboard subscriptions, Dashboard cards, Alerts…) ; curseur flèche à gauche (≈(1020,370) px)",
+   "ecran": "Metabase analytics collection",
+   "phrase": 62,
+   "t_fin": 406.6
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_detectes": [
+  [
+   59.4,
+   59.9,
+   84.2,
+   84.6,
+   1.662
+  ],
+  [
    181.6,
    181.8,
    185.7,
@@ -405,7 +1262,7 @@
    2.0
   ]
  ],
- "centres_fenetre": [
+ "centres_detectes": [
   [
    0.808,
    0.126
@@ -447,43 +1304,1358 @@
    0.028
   ]
  ],
- "fondus": [
+ "zooms_retenus": [
+  [
+   59.4,
+   59.9,
+   84.2,
+   84.6,
+   1.662
+  ],
+  [
+   100.8,
+   101.3,
+   105.9,
+   106.4,
+   2.0
+  ],
+  [
+   181.6,
+   181.8,
+   185.7,
+   186.0,
+   2.001
+  ],
+  [
+   190.6,
+   190.8,
+   203.3,
+   203.6,
+   2.001
+  ],
+  [
+   231.2,
+   231.5,
+   239.6,
+   240.0,
+   2.0
+  ],
+  [
+   284.3,
+   284.5,
+   287.55,
+   287.75,
+   2.0
+  ],
+  [
+   290.3,
+   290.5,
+   295.3,
+   295.7,
+   1.997
+  ],
+  [
+   327.0,
+   327.4,
+   330.5,
+   331.0,
+   2.0
+  ],
+  [
+   341.5,
+   341.8,
+   344.3,
+   344.7,
+   2.001
+  ],
+  [
+   352.4,
+   352.6,
+   357.8,
+   358.3,
+   1.717
+  ],
+  [
+   365.3,
+   365.8,
+   372.7,
+   372.8,
+   1.999
+  ],
+  [
+   374.6,
+   375.0,
+   378.5,
+   379.0,
+   2.0
+  ]
+ ],
+ "zooms_retenus_detail": [
+  {
+   "zoom": [
+    59.4,
+    59.9,
+    84.2,
+    84.6,
+    1.662
+   ],
+   "centre_fenetre": [
+    0.808,
+    0.126
+   ],
+   "centre": "colonne de filtres à droite de la page « Results for ‹sample database› » (Content type, Creator, Last editor, Creation date, Last edit date, Verified items only) ; le zoom cadre aussi la barre Search / New en haut à droite"
+  },
+  {
+   "zoom": [
+    100.8,
+    101.3,
+    105.9,
+    106.4,
+    2.0
+   ],
+   "centre_fenetre": [
+    0.139,
+    0.029
+   ],
+   "centre": "barre latérale gauche en haut (Home, BROWSE > Models / Databases, Add your own data, COLLECTIONS) pendant le clic sur « Databases » ; AJOUTÉ à la main : le détecteur l'avait classé fondu [101.0,106.4] ; centre mesuré par ORB (est.py) sur 104 s / 108 s"
+  },
+  {
+   "zoom": [
+    181.6,
+    181.8,
+    185.7,
+    186.0,
+    2.001
+   ],
+   "centre_fenetre": [
+    0.558,
+    0.384
+   ],
+   "centre": "tuile « Orders » de la page Databases > SAMPLE DATABASE avec l'icône livre « Learn about this table » (et l'éclair jaune x-ray) et son infobulle"
+  },
+  {
+   "zoom": [
+    190.6,
+    190.8,
+    203.3,
+    203.6,
+    2.001
+   ],
+   "centre_fenetre": [
+    0.451,
+    0.379
+   ],
+   "centre": "corps de la page de détails de la table Orders : Description, Actual name in database ORDERS, Why this table is interesting, Things to be aware of about this table, Potentially useful questions"
+  },
+  {
+   "zoom": [
+    231.2,
+    231.5,
+    239.6,
+    240.0,
+    2.0
+   ],
+   "centre_fenetre": [
+    0.773,
+    0.132
+   ],
+   "centre": "haut droit de la page « Fields in Orders » : bouton Edit (puis Cancel/Save) et colonnes Field type / Data type ; le zoom est conservé jusqu'à 239.6 (mode édition, curseur près de Save)"
+  },
+  {
+   "zoom": [
+    284.3,
+    284.5,
+    287.55,
+    287.75,
+    2.0
+   ],
+   "centre_fenetre": [
+    0.139,
+    0.215
+   ],
+   "centre": "barre latérale, titre COLLECTIONS avec le bouton « … » et la liste Our analytics / Your personal collection / Examples / Metabase analytics ; menu New collection / Other users' personal collections / View archive. AJOUTÉ à la main (classé fondu [284.4,288.0]) ; centre mesuré ORB 285.2 s / 288.8 s"
+  },
+  {
+   "zoom": [
+    290.3,
+    290.5,
+    295.3,
+    295.7,
+    1.997
+   ],
+   "centre_fenetre": [
+    0.525,
+    0.176
+   ],
+   "centre": "palette de commandes (haut : champ « Search for anything or jump somewhere… », Recent items puis saisie « new collection ») ; centre détecté (0.526,0.86) CORRIGÉ en (0.525,0.176) par ORB sur 291.0 s / 289.95 s (la surimpression sombre faussait la détection)"
+  },
+  {
+   "zoom": [
+    327.0,
+    327.4,
+    330.5,
+    331.0,
+    2.0
+   ],
+   "centre_fenetre": [
+    0.863,
+    1.023
+   ],
+   "centre": "colonne « … » de la liste des éléments de Examples (ligne Best selling products) et menu Bookmark / Pin this / Move / Archive ; centre sous le bord bas de la fenêtre (v>1)"
+  },
+  {
+   "zoom": [
+    341.5,
+    341.8,
+    344.3,
+    344.7,
+    2.001
+   ],
+   "centre_fenetre": [
+    0.401,
+    0.126
+   ],
+   "centre": "carte épinglée « Best selling products » (graphique à barres) : bouton « … » et menu Unpin / Bookmark / Don't show visualization / Move / Archive"
+  },
+  {
+   "zoom": [
+    352.4,
+    352.6,
+    357.8,
+    358.3,
+    1.717
+   ],
+   "centre_fenetre": [
+    0.182,
+    0.281
+   ],
+   "centre": "2 temps : de 352.5 à 354.4 ×2.0 centre (0.407,0.164) sur la carte épinglée (menu Unpin / Bookmark / Show visualization / Move / Archive) ; puis recadrage progressif 354.4-355.0 vers ×1.716 centre (0.182,0.281) sur la barre latérale où apparaît la section BOOKMARKS ; sortie 357.9-358.3. Le détecteur ne voit que l'état final (×1.717, 0.182/0.281)"
+  },
+  {
+   "zoom": [
+    365.3,
+    365.8,
+    372.7,
+    372.8,
+    1.999
+   ],
+   "centre_fenetre": [
+    0.863,
+    0.028
+   ],
+   "centre": "en-tête de la collection Examples en haut à droite : icônes Upload data to Examples (infobulle « .csv, .tsv (50 MB max) »), calendrier, signet, « … »"
+  },
+  {
+   "zoom": [
+    374.6,
+    375.0,
+    378.5,
+    379.0,
+    2.0
+   ],
+   "centre_fenetre": [
+    0.863,
+    0.028
+   ],
+   "centre": "même zone : bouton « … » (infobulle « Move, archive, and more... ») puis menu Make collection official / Edit permissions / Move / Archive"
+  }
+ ],
+ "zooms_ecartes": [
   [
    101.0,
-   106.4
+   106.4,
+   null,
+   "fondu détecté à tort : c'est le zoom n°2 (barre latérale), retenu et ajouté"
   ],
   [
    284.4,
-   288.0
+   288.0,
+   null,
+   "fondu détecté à tort : c'est le zoom n°6 (menu « … » COLLECTIONS), retenu et ajouté"
   ],
   [
    418.5,
-   423.9
+   423.9,
+   null,
+   "carte de fin (logo en points animé) : ce n'est pas un zoom"
   ]
  ],
- "fenetre_ref": [
-  220,
-  88,
-  1476,
-  860
+ "fondus_note": "[7.9,9.3] = fondu enchaîné carte titre -> accueil Metabase (la face cam apparaît pendant ce fondu) ; [418.0,418.5] = fondu de l'app + face cam vers la carte de fin. L'ancien fondu détecté [101.0,106.4] et [284.4,288.0] étaient des zooms.",
+ "titres": [
+  [
+   0.0,
+   7.9,
+   "Getting started / How to explore data in Metabase"
+  ]
  ],
- "changements_ecran": [
-  15.0,
-  35.6,
-  36.2,
-  37.6,
-  57.4,
-  149.8,
-  151.8,
-  154.0,
-  184.6,
-  289.6,
-  292.8,
-  294.0,
-  294.6,
-  300.4,
-  354.6
+ "titres_note": "Carte titre plein écran à fond bleu très clair : logo Metabase en points (haut gauche), « Getting started » en bleu, « How to explore data in Metabase » en gras bleu foncé sur 3 lignes ; à droite, capture d'une page Databases > SAMPLE DATABASE (tuiles Accounts, Analytic Events, Invoices, Orders, Products, Reviews + « Learn about our data »), coupée par le bord droit. Statique de 0 à 7.9 s, puis fondu enchaîné [7.9,9.3] vers l'écran d'accueil. Aucun autre titre incrusté dans la vidéo. Texte à traduire : « Getting started » et « How to explore data in Metabase » (image, pas du texte Metabase).",
+ "ecran_titre": {
+  "debut": 0.0,
+  "fin": 7.9,
+  "texte": [
+   "Getting started",
+   "How to explore data in Metabase"
+  ],
+  "fondu_vers_app": [
+   7.9,
+   9.3
+  ]
+ },
+ "carte_fin": [
+  418.5,
+  424.1
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "carte_fin_note": "fond bleu très clair, logo Metabase en points animé (pulsation) centré, SANS texte ni face cam ; démarre par le fondu 418.0-418.5 ; dure jusqu'à la fin (424.09 s).",
+ "face_cam": {
+  "visible": [
+   8.9,
+   418.1
+  ],
+  "forme": "cercle en bas à droite, chevauche le coin bas-droit de la fenêtre Metabase ; absente de la carte titre et de la carte de fin",
+  "note": "faux positifs possibles du détecteur de zoom : la face cam est ignorée (masquée) dans detecter_zooms ; aucun zoom écarté pour cette raison dans cette vidéo"
+ },
+ "face_cam_seule": [],
+ "coupes": [
+  [
+   299.9,
+   "probable coupe de montage : la palette de commandes (« new collection » saisi, Entrée annoncée à 295.5) reste affichée jusqu'à 299.9, puis, à 300.1, la page « Questions about Orders » est de nouveau là, curseur déplacé hors de la palette ; la création d'une collection n'est JAMAIS montrée (aucune modale « New collection »)"
+  ],
+  [
+   15.0,
+   "ouverture de la palette (Cmd+K) : changement d'écran ordinaire, pas une coupe"
+  ],
+  [
+   57.4,
+   "clic « View and filter all 9 results » : page de résultats ; pas une coupe"
+  ]
+ ],
+ "coupes_note": "Aucune coupe de montage nette dans la vidéo (plan continu avec zooms numériques) sauf la discontinuité 299.9-300.1. changements_ecran de storyboard.py = tous liés à un geste (palette 15.0 / saisie 35.6-37.6 / résultats 57.4 / Orders 154.0 / page Learn 184.6 / palette 289.6 / saisie 292.8-294.6 / fermeture 300.4 / BOOKMARKS 354.6).",
+ "mesure_note": "Tous les t d'actions sont mesurés à 4 images/s (±0.125 s) sur la vidéo d'origine. ATTENTION : les planches 2 s de planches.sh sont décalées de +1 s environ (le filtre fps montre l'image la plus récente de la fenêtre) ; ne pas s'y fier pour les instants. t = instant où le curseur ARRIVE sur la cible ; t_clic = instant du clic (la démo attend souvent 1 à 2 s entre l'arrivée et le clic) ; t_fin pour saisie/molette/glisser.",
+ "actions_note": "Toutes les actions ont été mesurées à 4 i/s sur l'original (±0.125 s). t_clic absent = le geste est le survol/saisie lui-même. Les phrases 0, 1, 22-28, 41, 43, 44, 48, 54, 58, 63-65 n'ont pas de geste de curseur (écran fixe) : voir verification.",
+ "verification": {
+  "phrases": 66,
+  "detail": [
+   {
+    "phrase": 0,
+    "t": 0.6,
+    "actions_t": [],
+    "sans_action": "intro parlée sur la carte titre (0-7.9 s) puis fondu vers l'accueil « Howdy, Abed » ; aucun geste"
+   },
+   {
+    "phrase": 1,
+    "t": 9.68,
+    "actions_t": [],
+    "sans_action": "accueil Metabase (Home) fixe, aucun curseur"
+   },
+   {
+    "phrase": 2,
+    "t": 14.42,
+    "actions_t": [
+     14.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 3,
+    "t": 18.9,
+    "actions_t": [
+     25.5,
+     26.5,
+     28.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 4,
+    "t": 31.74,
+    "actions_t": [
+     35.4
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 5,
+    "t": 39.04,
+    "actions_t": [],
+    "sans_action": "sans geste visible : écran fixe"
+   },
+   {
+    "phrase": 6,
+    "t": 42.36,
+    "actions_t": [
+     45.8,
+     47.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 7,
+    "t": 52.22,
+    "actions_t": [
+     54.4,
+     56.85
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 8,
+    "t": 56.22,
+    "actions_t": [
+     61.1,
+     63.3,
+     68.5,
+     69.35
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 9,
+    "t": 69.44,
+    "actions_t": [
+     70.2,
+     70.85,
+     77.3,
+     79.3,
+     81.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 10,
+    "t": 82.34,
+    "actions_t": [
+     84.55
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 11,
+    "t": 83.76,
+    "actions_t": [],
+    "sans_action": "page Databases > SAMPLE DATABASE affichée, curseur inactif (85.2-91.5)"
+   },
+   {
+    "phrase": 12,
+    "t": 87.56,
+    "actions_t": [
+     92.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 13,
+    "t": 95.0,
+    "actions_t": [
+     95.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 14,
+    "t": 101.44,
+    "actions_t": [
+     100.85
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 15,
+    "t": 106.1,
+    "actions_t": [],
+    "sans_action": "liste des bases (une seule carte Sample Database) affichée, curseur immobile sur Databases"
+   },
+   {
+    "phrase": 16,
+    "t": 111.4,
+    "actions_t": [
+     112.9,
+     113.85
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 17,
+    "t": 115.24,
+    "actions_t": [],
+    "sans_action": "liste Models affichée, curseur immobile ; (le tableau complet est visible 114.5-134)"
+   },
+   {
+    "phrase": 18,
+    "t": 123.36,
+    "actions_t": [],
+    "sans_action": "liste Models fixe (14 modèles + Orders with People) ; le tableau n'est pas défilé"
+   },
+   {
+    "phrase": 19,
+    "t": 132.6,
+    "actions_t": [
+     134.2,
+     135.6,
+     136.5,
+     137.1
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 20,
+    "t": 142.62,
+    "actions_t": [],
+    "sans_action": "transition parlée : l'écran reste sur Models filtré (139-149.7), curseur inactif"
+   },
+   {
+    "phrase": 21,
+    "t": 149.06,
+    "actions_t": [
+     149.7,
+     151.55,
+     154.1
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 22,
+    "t": 154.9,
+    "actions_t": [],
+    "sans_action": "table Orders en données brutes (154.25-177), aucune action"
+   },
+   {
+    "phrase": 23,
+    "t": 156.1,
+    "actions_t": [],
+    "sans_action": "table Orders fixe"
+   },
+   {
+    "phrase": 24,
+    "t": 158.72,
+    "actions_t": [],
+    "sans_action": "table Orders fixe"
+   },
+   {
+    "phrase": 25,
+    "t": 160.96,
+    "actions_t": [],
+    "sans_action": "table Orders fixe (colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity)"
+   },
+   {
+    "phrase": 26,
+    "t": 166.66,
+    "actions_t": [],
+    "sans_action": "table Orders fixe"
+   },
+   {
+    "phrase": 27,
+    "t": 169.44,
+    "actions_t": [],
+    "sans_action": "table Orders fixe"
+   },
+   {
+    "phrase": 28,
+    "t": 171.42,
+    "actions_t": [],
+    "sans_action": "table Orders fixe"
+   },
+   {
+    "phrase": 29,
+    "t": 174.26,
+    "actions_t": [
+     178.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 30,
+    "t": 178.8,
+    "actions_t": [
+     179.05
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 31,
+    "t": 181.34,
+    "actions_t": [
+     181.7,
+     182.25,
+     184.55
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 32,
+    "t": 186.02,
+    "actions_t": [],
+    "sans_action": "page de détails de la table Orders affichée (zoom ×2), curseur au milieu de la page"
+   },
+   {
+    "phrase": 33,
+    "t": 190.7,
+    "actions_t": [
+     194.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 34,
+    "t": 206.18,
+    "actions_t": [
+     206.0,
+     206.75,
+     209.9,
+     210.7
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 35,
+    "t": 211.7,
+    "actions_t": [
+     212.2
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 36,
+    "t": 222.4,
+    "actions_t": [
+     227.9,
+     229.6
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 37,
+    "t": 229.2,
+    "actions_t": [],
+    "sans_action": "page « Fields in Orders » affichée (zoom ×2) : Field name / Field type / Data type, aucun geste entre 230 et 236"
+   },
+   {
+    "phrase": 38,
+    "t": 233.76,
+    "actions_t": [
+     236.6,
+     237.65
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 39,
+    "t": 239.44,
+    "actions_t": [
+     242.6,
+     242.9,
+     247.85,
+     250.3,
+     250.75
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 40,
+    "t": 250.06,
+    "actions_t": [
+     252.9,
+     253.7
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 41,
+    "t": 255.02,
+    "actions_t": [],
+    "sans_action": "liste « Questions about Orders » fixe (254-265)"
+   },
+   {
+    "phrase": 42,
+    "t": 260.42,
+    "actions_t": [
+     265.3,
+     268.4
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 43,
+    "t": 266.44,
+    "actions_t": [],
+    "sans_action": "liste « Questions about Orders » fixe (270-278), curseur inactif"
+   },
+   {
+    "phrase": 44,
+    "t": 270.8,
+    "actions_t": [],
+    "sans_action": "idem, curseur inactif jusqu'à 278.4"
+   },
+   {
+    "phrase": 45,
+    "t": 276.58,
+    "actions_t": [
+     278.4,
+     278.9,
+     284.75,
+     285.1,
+     285.8,
+     289.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 46,
+    "t": 291.86,
+    "actions_t": [
+     292.4,
+     296.5,
+     300.1
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 47,
+    "t": 298.32,
+    "actions_t": [
+     301.25,
+     302.35
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 48,
+    "t": 302.56,
+    "actions_t": [],
+    "sans_action": "collection Examples affichée ; curseur main immobile à droite"
+   },
+   {
+    "phrase": 49,
+    "t": 304.84,
+    "actions_t": [
+     303.6
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 50,
+    "t": 314.64,
+    "actions_t": [
+     319.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 51,
+    "t": 320.06,
+    "actions_t": [
+     323.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 52,
+    "t": 324.04,
+    "actions_t": [
+     326.7
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 53,
+    "t": 327.28,
+    "actions_t": [
+     327.3,
+     328.75,
+     329.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 54,
+    "t": 333.68,
+    "actions_t": [],
+    "sans_action": "collection Examples avec le graphique épinglé affiché ; curseur main inactif (333-341)"
+   },
+   {
+    "phrase": 55,
+    "t": 338.38,
+    "actions_t": [
+     341.0,
+     341.6,
+     342.5,
+     343.3
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 56,
+    "t": 347.08,
+    "actions_t": [
+     351.5,
+     352.2,
+     353.2,
+     353.9
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 57,
+    "t": 354.9,
+    "actions_t": [
+     357.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 58,
+    "t": 358.1,
+    "actions_t": [],
+    "sans_action": "barre latérale avec BOOKMARKS (curseur sur l'item Best selling products), écran fixe"
+   },
+   {
+    "phrase": 59,
+    "t": 362.72,
+    "actions_t": [
+     366.8
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 60,
+    "t": 374.26,
+    "actions_t": [
+     373.75,
+     374.4,
+     375.0
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 61,
+    "t": 382.44,
+    "actions_t": [
+     386.0,
+     386.6
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 62,
+    "t": 393.68,
+    "actions_t": [
+     399.6,
+     401.6
+    ],
+    "sans_action": null
+   },
+   {
+    "phrase": 63,
+    "t": 407.48,
+    "actions_t": [],
+    "sans_action": "collection Metabase analytics fixe (406.6-412.8)"
+   },
+   {
+    "phrase": 64,
+    "t": 413.0,
+    "actions_t": [],
+    "sans_action": "collection Metabase analytics fixe"
+   },
+   {
+    "phrase": 65,
+    "t": 415.7,
+    "actions_t": [],
+    "sans_action": "collection Metabase analytics fixe puis fondu vers la carte de fin (418.0-418.5)"
+   }
+  ],
+  "phrases_sans_action": [
+   0,
+   1,
+   5,
+   11,
+   15,
+   17,
+   18,
+   20,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   32,
+   37,
+   41,
+   43,
+   44,
+   48,
+   54,
+   58,
+   63,
+   64,
+   65
+  ],
+  "note": "chaque phrase est rattachée à au moins une action visible (actions_t) ou marquée sans_action (écran fixe pendant la phrase)"
+ },
+ "objets_metabase": {
+  "instance": "Metabase récent (barre latérale avec « Add your own data », page d'accueil « Howdy, Abed » avec « Customize », palette de commandes, page Models avec bandeau d'aide) ; édition PRO/ENTERPRISE (badges de vérification, Metabase analytics, Internal Metabase Database). Tous les écrans sont en anglais, base de démo « Sample Database », utilisateur « Abed » (prénom seul affiché), 1 seul utilisateur dans le filtre Creator.",
+  "utilisateur": {
+   "accueil": "Howdy, Abed",
+   "collection_personnelle": "Abed's Personal Collection (libellé de la barre latérale : « Your personal collection »)",
+   "createur_unique_filtre": "Abed"
+  },
+  "barre_laterale": {
+   "haut": [
+    "Home",
+    "BROWSE (menu repliable) > Models, Databases"
+   ],
+   "bouton": "« Add your own data » (bouton bleu plein, sous Databases)",
+   "COLLECTIONS": [
+    "Our analytics",
+    "Your personal collection (icône personne)",
+    "Examples",
+    "Metabase analytics (flèche de dépliage ; contient la sous-collection « Custom reports »)"
+   ],
+   "bouton_collections": "« … » à droite du titre COLLECTIONS : New collection / Other users' personal collections / View archive",
+   "bookmarks_initial": "aucune section BOOKMARKS au début ; elle apparaît à 354.7 avec « Best selling products » (à créer en direct par la démo)",
+   "etat_initial_epingles": "voir collection Examples"
+  },
+  "collections": {
+   "arborescence": [
+    "Our analytics",
+    "  (sous-éléments non montrés ; contient le modèle « People with age » vérifié)",
+    "Your personal collection  (Abed's Personal Collection, contient le modèle vérifié « People »)",
+    "Examples",
+    "Metabase analytics",
+    "  Custom reports"
+   ],
+   "Examples": {
+    "epingles": {
+     "Dashboards": [
+      {
+       "nom": "E-commerce insights",
+       "type": "dashboard",
+       "description": "Quickly take an overview of an e-commerce reseller business and dive int… (texte coupé par l'interface)"
+      }
+     ],
+     "Useful data (sous-titre « Start new explorations about Examples here »)": [
+      {
+       "nom": "Orders with People",
+       "type": "model (vérifié)",
+       "description": "A model"
+      }
+     ]
+    },
+    "epingle_pendant_la_demo": "« Best selling products » (question, graphique à barres horizontales) : épinglée à 329.9, puis « Don't show visualization » à 343.3 (carte texte « An ordered list of our most successful products »), puis Bookmark à 353.9",
+    "tableau_des_elements (Type, Name ^, Last edited by, Last edited at)": [
+     "Aerodynamic Copper Knife trend (courbe)",
+     "Average product rating overall (jauge)",
+     "Best selling products (barres horizontales)",
+     "Buyers by age group (barres)",
+     "Customer satisfaction per category (barres)",
+     "Discount given per quarter (courbe)",
+     "Enormous Wool Car trend (courbe)",
+     "Heavy-Duty Silk Chair trend (courbe)",
+     "Number of orders per month (courbe ; entrée suivante, liste coupée par le bas de l'écran)",
+     "… suite non visible à l'écran (contenu natif Metabase = « sample content » : le même que la liste « Questions about Orders » ci-dessous)"
+    ],
+    "colonnes_Last_edited_by_at": "vides (éléments créés par « Metabase Internal »)",
+    "icones_en_haut": "Upload data to Examples (.csv, .tsv (50 MB max)), calendrier, signet, « … » (Make collection official, Edit permissions, Move, Archive)"
+   },
+   "Metabase_analytics": {
+    "description": "Your instance data. To customize these questions and dashboards, you can duplicate them and save them in the custom reports collection.",
+    "Dashboards": [
+     "Metabase metrics (General information about people viewing and creating dashboards…)",
+     "Most viewed content (Most viewed dashboards, questions, and tables in your Metabase.)",
+     "Person overview (See what someone's been up to in your Metabase.)",
+     "Dashboard overview (Information on the performance, views, activity, and more for a particular…)",
+     "Question overview (Views, performance, activity, and other data for a particular question.)",
+     "Performance overview (Question, dashboard and database performance.)",
+     "Content with cobwebs (Dashboards and questions that you could consider archiving.)",
+     "Dashboard subscriptions and alerts (All active notifications)"
+    ],
+    "Useful_data_modeles": [
+     "View log (Each row describes a question, model, table or dashboard view)",
+     "Activity log (Things that happened in your Metabase)",
+     "Query log (Information about all queries Metabase ran across all dashboards)",
+     "People (Everyone who's ever had an account in your Metabase, including both…)",
+     "Content (All Metabase content, including questions, models, dashboards, events, an…)",
+     "Dashboard subscriptions (Which subscriptions are active, who created them, who's subscribed to…)",
+     "Dashboard cards (Records of all dashboard cards (including text cards).)",
+     "Alerts (All alerts, both active and archived.)",
+     "Databases (Information about your connected data sources.)",
+     "Tables (List of all tables across all connected data sources.)",
+     "(+ Fields, Group Members, System tasks présents dans la liste Models)"
+    ],
+    "sous_collection": "Custom reports",
+    "pro_enterprise": true
+   }
+  },
+  "signets": {
+   "initial": [],
+   "cree_pendant_la_demo": "Best selling products (question de Examples, id 23 dans l'URL /question/23-best-selling-products)"
+  },
+  "modeles_page_Models": {
+   "colonnes": "Name | Collection ^ (tri croissant) | Description ; bandeau « Models help curate data to make it easier to find answers to questions all in one place. » avec croix de fermeture ; icône filtre en haut à droite",
+   "lignes_sans_filtre (vues)": [
+    [
+     "Orders with People",
+     "Examples",
+     "A model"
+    ],
+    [
+     "Activity log",
+     "Metabase analytics",
+     "Things that happened in your Metabase."
+    ],
+    [
+     "Alerts",
+     "Metabase analytics",
+     "All alerts, both active and archived."
+    ],
+    [
+     "Content",
+     "Metabase analytics",
+     "All Metabase content, including questions, models, dashboard…"
+    ],
+    [
+     "Dashboard cards",
+     "Metabase analytics",
+     "Records of all dashboard cards (including text cards)."
+    ],
+    [
+     "Dashboard subscriptions",
+     "Metabase analytics",
+     "Which subscriptions are active, who created them, who's subs…"
+    ],
+    [
+     "Databases",
+     "Metabase analytics",
+     "Information about your connected data sources."
+    ],
+    [
+     "Fields",
+     "Metabase analytics",
+     "All fields from all connected data sources."
+    ],
+    [
+     "Group Members",
+     "Metabase analytics",
+     "Metabase group membership"
+    ],
+    [
+     "People",
+     "Metabase analytics",
+     "Everyone who's ever had an account in your Metabase, includi…"
+    ],
+    [
+     "Query log",
+     "Metabase analytics",
+     "Information about all queries Metabase ran across all dashb…"
+    ],
+    [
+     "System tasks",
+     "Metabase analytics",
+     "Describes the last 14 days of Metabase internal proces…"
+    ],
+    [
+     "Tables",
+     "Metabase analytics",
+     "List of all tables across all connected data sources."
+    ],
+    [
+     "View log",
+     "Metabase analytics",
+     "Each row describes a question, model, table or dashboard…"
+    ],
+    "(lignes suivantes, dont « People with age » / Our analytics, hors écran)"
+   ],
+   "lignes_avec_filtre_Only_show_verified_models": [
+    [
+     "Orders with People",
+     "Examples",
+     "A model"
+    ],
+    [
+     "People with age",
+     "Our analytics",
+     "A model"
+    ]
+   ],
+   "verifies": "Orders with People, People with age (badge de vérification sur l'icône) ; le modèle « People » (Abed's Personal Collection) et « Activity log » (Metabase analytics) sont aussi vérifiés d'après la palette"
+  },
+  "elements_verifies_vus_dans_la_palette": [
+   "Revenue goal for this quarter ✓ (question jauge, collection Examples)",
+   "People with age ✓ (question tableau, collection Examples)",
+   "Aerodynamic Copper Knife trend ✓ (question courbe, Examples)",
+   "People ✓ (modèle, Abed's Personal Collection)",
+   "Activity log ✓ (modèle, Metabase analytics)",
+   "Orders with People ✓ (modèle, Examples)"
+  ],
+  "tables_de_la_base": {
+   "base": "Sample Database (une seule base visible dans Databases ; l'« Internal Metabase Database » n'est pas listée)",
+   "tables": [
+    "Accounts",
+    "Analytic Events",
+    "Feedback",
+    "Invoices",
+    "Orders",
+    "People",
+    "Products",
+    "Reviews"
+   ],
+   "tuile_Orders": "icône éclair jaune (x-ray) + icône livre « Learn about this table » au survol ; lien « Learn about our data » (livre) en haut à droite de la page Databases > SAMPLE DATABASE"
+  },
+  "accueil_Pick_up_where_you_left_off": [
+   "Revenue goal for this quarter (jauge)",
+   "People with age (tableau)",
+   "Aerodynamic Copper Knife trend (courbe)",
+   "Invoices (table)",
+   "Feedback (table)",
+   "Metabase tips (icône livre, élément de type inconnu)"
+  ],
+  "palette_elements_recents": {
+   "a_14.9s (accueil)": [
+    "Revenue goal for this quarter ✓ — Examples",
+    "People with age ✓ — Examples",
+    "Aerodynamic Copper Knife trend ✓ — Examples",
+    "Invoices — Sample Database",
+    "Feedback — Sample Database"
+   ],
+   "a_149.7s": [
+    "People with age ✓ — Examples",
+    "People — Sample Database",
+    "People ✓ — Abed's Personal Collection",
+    "Activity log ✓ — Metabase analytics",
+    "Orders with People ✓ — Examples"
+   ],
+   "a_289.9s": [
+    "Orders — Sample Database",
+    "People with age ✓ — Examples",
+    "People — Sample Database",
+    "People ✓ — Abed's Personal Collection",
+    "Activity log ✓ — Metabase analytics"
+   ],
+   "actions": [
+    "New question",
+    "New SQL query",
+    "New dashboard",
+    "New collection",
+    "New model"
+   ],
+   "a_recreer": "visiter dans cet ordre avant la prise (Feedback, Invoices, Aerodynamic Copper Knife trend, People with age, Revenue goal for this quarter pour 14.9 s ; People, People modèle perso, Activity log, Orders with People pour 149.7 s ; Orders pour 289.9 s) ; sinon les « Recent items » diffèrent"
+  },
+  "resultats_recherche_sample_database (palette puis page)": {
+   "palette": [
+    "Sample Database — Some example data for you to play around with. (Database)",
+    "Performance overview — Metabase analytics (Question, dashboard and database performance.)",
+    "Databases — Metabase analytics (Information about your connected data sources.)",
+    "Total number of queries — Metabase analytics (Number of queries agains this database)",
+    "Internal Metabase Database (Internal Audit DB used to power metabase analytics.)",
+    "PEOPLE — Sample Database (Information on the user accounts registered with Sample Company.)",
+    "ORDERS — Sample Database (Confirmed Sample Company orders for a product, from a user.)",
+    "… + REVIEWS, PRODUCTS hors écran = 9 résultats au total"
+   ],
+   "page_Results_for_sample_database": [
+    [
+     "Sample Database",
+     "Database",
+     "Created a day ago",
+     "Some example data for you to play around with."
+    ],
+    [
+     "Performance overview",
+     "Metabase analytics",
+     "Created 7 months ago",
+     "Question, dashboard and database performance."
+    ],
+    [
+     "Databases",
+     "Metabase analytics",
+     "Created 7 months ago",
+     "Information about your connected data sources."
+    ],
+    [
+     "Total number of queries",
+     "Metabase analytics",
+     "Created 21 days ago",
+     "Number of queries agains this database"
+    ],
+    [
+     "Internal Metabase Database",
+     "Database",
+     "Created a day ago",
+     "Internal Audit DB used to power metabase analytics."
+    ],
+    [
+     "PEOPLE",
+     "Sample Database > PUBLIC",
+     "Created a day ago",
+     "Information on the user accounts registered with Sample Company."
+    ],
+    [
+     "ORDERS",
+     "Sample Database > PUBLIC",
+     "Created a day ago",
+     "Confirmed Sample Company orders for a product, from a user."
+    ],
+    [
+     "REVIEWS",
+     "Sample Database > PUBLIC",
+     "",
+     "Reviews that Sample Company customers have left on our products."
+    ],
+    [
+     "PRODUCTS",
+     "Sample Database > PUBLIC",
+     "",
+     "…"
+    ]
+   ],
+   "en-tete": "« 9 RESULTS » ; titre Results for ‹sample database›",
+   "resultats_palette_order": [
+    "Orders — Sample Database (Confirmed Sample Company orders for a product, from a user.)",
+    "Number of orders per month — Examples (Compares the total number of orders placed this month with the previous…)",
+    "Numbers of orders by category per quarter — Examples",
+    "Orders by source per age group",
+    "Revenue by state, etc. ; « View and filter all 18 results »"
+   ],
+   "resultats_palette_new_collection": [
+    "Actions > New collection",
+    "Search results > View and filter all 4 results",
+    "Content — Metabase analytics (All Metabase content, including questions, models, dashboards, events, and collections.)",
+    "Abed's Personal Collection — Abed's Personal Collection",
+    "New dashboards per month — Metabase analytics",
+    "ACCOUNTS — Sample Database (Information on customer accounts registered with Piespace. Each account represents a…)",
+    "Documentation > Search documentation for ‹new collection›"
+   ]
+  },
+  "filtres_page_resultats": [
+   "Content type (Dashboard, Question, Model, Collection, Database, Table + Apply)",
+   "Creator (Search for someone…, Abed, Apply)",
+   "Last editor",
+   "Creation date",
+   "Last edit date",
+   "Verified items only (interrupteur) — PRO/ENTERPRISE",
+   "Search the contents of native queries (interrupteur)"
+  ],
+  "page_table_Orders_Learn_about_this_table": {
+   "navigation_gauche": [
+    "Details",
+    "Fields in this table",
+    "Questions about this table",
+    "X-ray this table"
+   ],
+   "boutons": "« See this table » (bleu) + « Edit » (crayon)",
+   "fil_ariane": "DATABASES > SAMPLE DATABASE > ORDERS",
+   "details": {
+    "Description": "Confirmed Sample Company orders for a product, from a user.",
+    "Actual name in database": "ORDERS (badge code)",
+    "Why this table is interesting": "Is it? You tell us!",
+    "Things to be aware of about this table": "You can join this on the Products and Orders table using the ID fields. Discount is left null if not applicable.",
+    "Potentially useful questions": [
+     "Count of Orders",
+     "See raw data for Orders"
+    ]
+   },
+   "Fields_in_Orders": [
+    [
+     "ID",
+     "ID",
+     "Entity Key",
+     "type/BigInteger",
+     "This is a unique ID for the product. It is also called the « Invoice number » or « Confirmation number » in customer facing emails and screens."
+    ],
+    [
+     "User ID",
+     "USER_ID",
+     "Foreign Key",
+     "type/Integer",
+     "The id of the user who made this order. Note that in some cases where an order was created on behalf of a customer who phoned the order in, this might be the employee who handled the request."
+    ],
+    [
+     "Product ID",
+     "PRODUCT_ID",
+     "Foreign Key",
+     "type/Integer",
+     "The product ID. This is an internal identifier for the product, NOT the SKU."
+    ],
+    [
+     "Subtotal",
+     "SUBTOTAL",
+     "No field type",
+     "type/Float",
+     "The raw, pre-tax cost of the order. Note that this might be different in the future from the product price due to promotions, credits, etc."
+    ],
+    [
+     "Tax",
+     "TAX",
+     "No field type",
+     "type/Float",
+     "This is the amount of local and federal taxes that are collected on the purchase. Note that other governmental fees on some products are not included here, but instead are accounted for in the subtotal."
+    ],
+    [
+     "Total",
+     "TOTAL",
+     "No field type",
+     "type/Float",
+     "The total billed amount."
+    ],
+    [
+     "Discount",
+     "DISCOUNT",
+     "Discount",
+     "type/Float",
+     "Discount amount."
+    ],
+    [
+     "Created At",
+     "CREATED_AT",
+     "Creation timestamp",
+     "type/DateTime",
+     "The date and time an order was submitted."
+    ],
+    [
+     "Quantity",
+     "QUANTITY",
+     "Quantity",
+     "type/Integer",
+     "Number of products bought."
+    ]
+   ],
+   "Questions_about_Orders (Created 11 hours ago by Metabase Internal)": [
+    "Aerodynamic Copper Knife trend (courbe)",
+    "Orders with People (tableau)",
+    "Revenue per age group (barres)",
+    "Heavy-Duty Silk Chair trend (courbe)",
+    "Total orders by category (camembert)",
+    "Value of orders over time (before taxes) (barres)",
+    "Enormous Wool Car trend (courbe)",
+    "Revenue by state",
+    "Orders by source per age group",
+    "Product category orders per age group",
+    "Revenue and orders over time",
+    "Revenue goal for this quarter (jauge)",
+    "Numbers of orders by category per quarter",
+    "Revenue per quarter",
+    "Orders according to sources per quarter (tableau)",
+    "Product category orders per individual age",
+    "Discount given per quarter"
+   ]
+  },
+  "pro_enterprise": [
+   "Badges de vérification (coche bleue) sur Revenue goal for this quarter, People with age, Aerodynamic Copper Knife trend, People (modèle perso), Activity log, Orders with People : palette (14.9 s, 149.7 s, 289.9 s) et page Models",
+   "Page Models : filtre « Only show verified models » (135.6-139.0)",
+   "Page de résultats : interrupteur « Verified items only » (visible 60-84, jamais utilisé)",
+   "Collection « Metabase analytics » (+ Custom reports) : tableaux de bord et modèles d'analyse d'usage (386-418) ; ses éléments apparaissent aussi dans les résultats de recherche (Performance overview, Databases, Total number of queries, Internal Metabase Database), dans la liste Models (13 modèles) et dans les récents de la palette (Activity log)",
+   "Menu « … » de la collection : « Make collection official » (375-381), uniquement présenté ; en OSS cette entrée est absente",
+   "Narration : « With Metabase Pro and Enterprise, you can verify models… » (phrases 18, 60, 61, 62)"
+  ],
+  "a_prevoir_edition_gratuite": "si l'instance recréée est l'édition gratuite (OSS) : pas de badges, pas de « Only show verified models », pas de « Verified items only », pas de « Make collection official », pas de « Metabase analytics » ni de « Internal Metabase Database » -> décider quoi montrer (écarts à documenter dans videos_fr/README.md) ; l'icône « Upload data to Examples » exige que les téléversements soient activés (Admin > Databases > Sample Database > Allow uploads) et un utilisateur autorisé",
+  "a_recreer_dans_un_Metabase_neuf": [
+   "Compte « Abed » (prénom Abed, administrateur) -> accueil « Howdy, Abed » (FR : « Bonjour »)",
+   "Collection native « Examples » (sample content : dashboard E-commerce insights, modèle Orders with People, ~20 questions « Metabase Internal ») : présente par défaut sur un Metabase neuf récent ; vérifier le nom FR de la collection et des éléments dans l'interface française",
+   "Modèle « People with age » dans Our analytics, modèle « People » dans la collection personnelle",
+   "Vérification des 6 éléments (Pro) ou ignorer",
+   "Visites préalables pour les « Recent items » de la palette",
+   "Description de la table Orders : valeurs par défaut de Sample Database (déjà natives)",
+   "Uploads activés pour l'icône d'envoi"
+  ],
+  "dates_relatives_non_recreables": "« Created a day ago », « Created 7 months ago », « Created 21 days ago », « Created 11 hours ago by Metabase Internal » varient selon l'instance"
+ }
 }

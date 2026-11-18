@@ -138,10 +138,16 @@ if '--perso' in sys.argv:
     cfg = json.load(open(os.path.join(HERE, 'config.json')))
     email = open(os.environ.get('MB_FRESH', os.path.join(HERE, 'fresh_user.txt'))).read().strip()
     s2 = api('POST', '/session', {"username": email, "password": cfg['password']})['id']
-    # « éléments récents » de la palette de commandes (ordre : le plus ancien d'abord)
-    for model, mid in ids['recents']:
-        api('POST', '/activity/recents', {"model": model, "model_id": mid, "context": "selection"}, session=s2)
-    print('perso ok', [r['name'] for r in api('GET', '/activity/recents?context=selections&context=views', session=s2).get('recents', [])][:6])
+    # modèle « Personnes » dans la collection personnelle du compte neuf (vu dans la palette et la page Modèles de l'original)
+    moi = api('GET', '/user/current', session=s2)
+    perso = api('GET', f"/collection/{moi['personal_collection_id']}", session=s2)['id']
+    pm = api('POST', '/card', {"name": "Personnes", "dataset_query": q(PEOPLE), "display": "table", "visualization_settings": {},
+                               "collection_id": perso, "type": "model", "description": "Un modèle"}, session=s2)['id']
+    ids['perso_modele'] = pm
+    json.dump(ids, open(ids_path, 'w'), ensure_ascii=False, indent=1)
+    # « éléments récents » de la palette : ce sont des CONSULTATIONS (context=views), que l'API ne permet pas de créer ;
+    # le scénario les obtient en visitant ids['recents'] dans le navigateur pendant la mise en place (avant anchor(0)).
+    print('perso ok, modèle personnel', pm)
     sys.exit()
 
 # ------------------------------------------------------------------ création (une fois)
@@ -168,6 +174,6 @@ api('POST', '/search/force-reindex')   # sinon « Search Index not found » sur 
 ids = {"exemples": exemples, "analyses": ua, "rapports": perso_ua,
        "collections": [exemples, ua, perso_ua], "modeles_ua": modeles_ua,
        # récents de départ du compte neuf (du plus ancien au plus récent)
-       "recents": [["dataset", modeles_ua["Journal d'activité"]], ["table", PEOPLE], ["dataset", 32], ["table", ORDERS]]}
+       "recents": [["table", FEEDBACK], ["table", INVOICES], ["card", 37], ["dataset", 32], ["card", 17]]}
 json.dump(ids, open(ids_path, 'w'), ensure_ascii=False, indent=1)
 print('création ok', ids)
