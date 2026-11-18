@@ -48,7 +48,8 @@ async function at(t) {
   if (w > 0) await sleep(w); else if (w < -400) log(`RETARD ${(-w / 1000).toFixed(2)}s pour t=${t}`);
 }
 /** note "l'action prévue à t s'est produite maintenant" (+ position du curseur) -> recalage et zooms auto au montage */
-function anchor(t) { if (t > 0) { lastT = t; anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); } }
+function anchor(t) { if (t >= 0) {  // anchor(0) = début de la vidéo, après une mise en place sans tempo
+  lastT = t; anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); } }
 /** capture horodatée (debug) : PNG + arbre d'accessibilité (--explore), indexée par l'instant de la vidéo d'origine */
 async function capture(n, attente = 700, cible = null) {
   if (!DEBUG) return; await sleep(attente);

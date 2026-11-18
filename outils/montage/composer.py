@@ -46,6 +46,9 @@ raw_anch = json.load(open(A.anchors or os.path.join(A.projet, 'anchors.json')))
 anch = sorted((list(a) for a in raw_anch), key=lambda a: (a[0], a[1]))
 XY = [(a[0], a[2], a[3]) for a in anch if len(a) >= 4 and a[2] is not None and a[3] is not None]
 pts = [(0.0, 0.0)]
+debut = [a for a in anch if a[0] <= 0.0]          # anchor(0) : la vidéo commence après la mise en place
+if debut:
+    pts = [(0.0, debut[-1][1])]
 for a in anch:
     tgt, act = a[0], a[1]
     if tgt > pts[-1][0] + 0.05 and act > pts[-1][1] + 0.05:   # suite strictement croissante sur les 2 colonnes
