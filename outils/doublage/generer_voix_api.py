@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ALTERNATIVE au connecteur MCP ElevenLabs : génération via l'API REST (clé API requise).
-Testé en bout en bout sur la vidéo 005 (eleven_v4, 59 répliques). Endpoint : POST /v1/text-to-speech/{voice_id} (une seule prise par appel).
+Testé de bout en bout sur les vidéos 002 (64 répliques) et 005 (59 répliques), eleven_v4. Endpoint : POST /v1/text-to-speech/{voice_id} (une seule prise par appel).
 Usage : ELEVENLABS_API_KEY=... python3 generer_voix_api.py projets/X/script_fr.json dossier_clips/ [--voice ID] [--modele eleven_v4] [--seul N]
   --seul N : ne génère que la réplique N (test de la voix avant de tout lancer)
   Dans un environnement cloud où le proxy injecte la clé pour api.elevenlabs.io, mettre une valeur factice (ELEVENLABS_API_KEY=x).

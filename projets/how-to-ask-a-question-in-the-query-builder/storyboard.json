@@ -1,0 +1,1043 @@
+{
+ "source": "videos_en/003_Debutant_How_to_ask_a_question_in_the_query_builder_Getting_started_with_Metabase.mp4",
+ "duree": 245.46,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 5.92,
+   "texte_en": "Hey what's up everyone, this is Abbot from Metabase and in this video I will show you how to query data using the Query Builder."
+  },
+  {
+   "t": 6.52,
+   "fin": 12.5,
+   "texte_en": "Well, in Metabase, we refer it as asking question because you have a probably business question that you need an answer for."
+  },
+  {
+   "t": 13.08,
+   "fin": 15.78,
+   "texte_en": "And asking question in Metabase is like building with blocks."
+  },
+  {
+   "t": 16.2,
+   "fin": 21.78,
+   "texte_en": "You start by selecting your data, then you can apply a filter and then you can aggregate it where we call it summarization."
+  },
+  {
+   "t": 22.24,
+   "fin": 25.82,
+   "texte_en": "You can also use other blocks like sorting, custom columns and joining data."
+  },
+  {
+   "t": 25.82,
+   "fin": 31.66,
+   "texte_en": "Now all these blocks that you can see can be combined in any order and can be used multiple times within a single question."
+  },
+  {
+   "t": 31.92,
+   "fin": 33.62,
+   "texte_en": "And this is the beauty of the Query Builder."
+  },
+  {
+   "t": 34.06,
+   "fin": 41.98,
+   "texte_en": "Let me tell you an example, you might start filtering your data, then summarize it, join it with a different table, apply a summary to the joined data and finish with another filter."
+  },
+  {
+   "t": 42.44,
+   "fin": 45.62,
+   "texte_en": "Each is a step that you can see builds on the result of the previous one."
+  },
+  {
+   "t": 46.1,
+   "fin": 51.22,
+   "texte_en": "Now in this video, we will only focus on the basic operations, filtering and summarizing."
+  },
+  {
+   "t": 51.72,
+   "fin": 53.62,
+   "texte_en": "And now let me show you how it's done in Metabase."
+  },
+  {
+   "t": 53.62,
+   "fin": 59.44,
+   "texte_en": "Here we are on the Metabase on page, on the top right corner press on the new button and select question."
+  },
+  {
+   "t": 60.46,
+   "fin": 61.98,
+   "texte_en": "Metabase will ask you to pick your data."
+  },
+  {
+   "t": 62.48,
+   "fin": 70.0,
+   "texte_en": "You can choose it from recently opened data, or models, or tables from your databases, or even previously saved questions."
+  },
+  {
+   "t": 70.66,
+   "fin": 74.1,
+   "texte_en": "Note that you might not see all these options due to admin permissions."
+  },
+  {
+   "t": 74.82,
+   "fin": 80.78,
+   "texte_en": "For this example, I will choose tables and select a product table that you can find it in our sample database."
+  },
+  {
+   "t": 81.7,
+   "fin": 86.68,
+   "texte_en": "Now, this is the Query Builder, where you can use all the blocks we mentioned earlier."
+  },
+  {
+   "t": 87.32,
+   "fin": 97.94,
+   "texte_en": "With our data selected, you can preview our table by clicking on the triangle button right and you can use this button at each step to see how your data is changing."
+  },
+  {
+   "t": 98.6,
+   "fin": 105.96,
+   "texte_en": "Now our question is, how much is the total sales price for each product category over the past 3 months?"
+  },
+  {
+   "t": 107.1,
+   "fin": 108.96,
+   "texte_en": "First, we need to filter our data."
+  },
+  {
+   "t": 109.52,
+   "fin": 116.18,
+   "texte_en": "Let's close the preview, press on the filter, and here you can select the column that you want to filter."
+  },
+  {
+   "t": 116.9,
+   "fin": 120.46,
+   "texte_en": "You can also apply custom expressions which we will cover in a different video."
+  },
+  {
+   "t": 121.3,
+   "fin": 124.98,
+   "texte_en": "Let's select the creation time and choose the last 3 months."
+  },
+  {
+   "t": 126.12,
+   "fin": 131.16,
+   "texte_en": "Now we want to sum the price of the product, and then break out this number by product category."
+  },
+  {
+   "t": 131.76,
+   "fin": 139.22,
+   "texte_en": "When you click on summarize, a list of options in the basic metrics menu will appear, which you can use to aggregate and analyze your data."
+  },
+  {
+   "t": 139.7,
+   "fin": 149.02,
+   "texte_en": "For this example, we will choose sum of and select the price, since we need to calculate the total sales, and then group it by category column."
+  },
+  {
+   "t": 150.1,
+   "fin": 158.24,
+   "texte_en": "Press on Visualize, and database will calculate the results for us and choose the most appropriate visualization, which is a bar chart."
+  },
+  {
+   "t": 159.1,
+   "fin": 166.8,
+   "texte_en": "You can switch the table view from here, and you can sort the results if you click on the heading of sum of price, and choose descending order."
+  },
+  {
+   "t": 167.64,
+   "fin": 170.86,
+   "texte_en": "Now if you go back to the visualization, you will see the chart is now sorted."
+  },
+  {
+   "t": 171.86,
+   "fin": 174.66,
+   "texte_en": "You can edit the chart by pressing on the settings icon here."
+  },
+  {
+   "t": 175.02,
+   "fin": 177.78,
+   "texte_en": "You can also change the visualization by pressing on visualization."
+  },
+  {
+   "t": 178.62,
+   "fin": 180.02,
+   "texte_en": "For example, let's select draw chart."
+  },
+  {
+   "t": 181.34,
+   "fin": 189.58,
+   "texte_en": "And if you want to see the list of product from one of this category, simply click one of the bars and select see this products."
+  },
+  {
+   "t": 190.34,
+   "fin": 191.94,
+   "texte_en": "Now we have the table of the products."
+  },
+  {
+   "t": 191.94,
+   "fin": 195.36,
+   "texte_en": "You will notice that database applies a filter on that category."
+  },
+  {
+   "t": 196.26,
+   "fin": 198.88,
+   "texte_en": "Let's go back and take a look at the Query Builder."
+  },
+  {
+   "t": 199.62,
+   "fin": 201.04,
+   "texte_en": "You can open it from here."
+  },
+  {
+   "t": 201.8,
+   "fin": 206.64,
+   "texte_en": "You can add more filters or summaries to your data by pressing on the plus button next to them."
+  },
+  {
+   "t": 207.18,
+   "fin": 212.32,
+   "texte_en": "And if you want to apply a filter to your summarized data, you need to press on the filter button down here."
+  },
+  {
+   "t": 212.64,
+   "fin": 215.82,
+   "texte_en": "You will see a new filter block that has been added."
+  },
+  {
+   "t": 216.24,
+   "fin": 220.1,
+   "texte_en": "And you can see only two columns, category and sum of price."
+  },
+  {
+   "t": 220.1,
+   "fin": 223.12,
+   "texte_en": "Since these are coming from the aggregated data."
+  },
+  {
+   "t": 223.76,
+   "fin": 227.68,
+   "texte_en": "For example, let's filter our sum of price to be greater than 200."
+  },
+  {
+   "t": 229.34,
+   "fin": 230.14,
+   "texte_en": "You can see that."
+  },
+  {
+   "t": 230.58,
+   "fin": 232.74,
+   "texte_en": "We have only two categories fit in this range."
+  },
+  {
+   "t": 233.46,
+   "fin": 233.96,
+   "texte_en": "And that's it."
+  },
+  {
+   "t": 234.08,
+   "fin": 235.92,
+   "texte_en": "Now you know how to ask a question in meta base."
+  },
+  {
+   "t": 236.16,
+   "fin": 237.66,
+   "texte_en": "It's easy and straightforward."
+  },
+  {
+   "t": 238.58,
+   "fin": 240.48,
+   "texte_en": "Thanks for watching and see you in the next one."
+  }
+ ],
+ "zooms": [
+  [
+   112.6,
+   112.9,
+   125.9,
+   126.4,
+   1.948
+  ],
+  [
+   132.8,
+   133.1,
+   142.3,
+   142.8,
+   1.817
+  ],
+  [
+   162.9,
+   163.1,
+   166.6,
+   167.0,
+   2.0
+  ],
+  [
+   225.0,
+   225.4,
+   228.6,
+   228.8,
+   1.465
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.172,
+   0.83
+  ],
+  [
+   0.216,
+   0.216
+  ],
+  [
+   0.137,
+   0.107
+  ],
+  [
+   0.321,
+   0.868
+  ]
+ ],
+ "fondus": [
+  [
+   13.4,
+   14.0,
+   "titre -> diapositive (fondu blanc)"
+  ],
+  [
+   53.4,
+   54.0,
+   "diapositive -> accueil Metabase, apparition de la face cam"
+  ],
+  [
+   239.6,
+   241.0,
+   "fenêtre + face cam -> carte de fin (logo Metabase seul sur fond bleu clair)"
+  ]
+ ],
+ "fenetre_ref": [
+  224,
+  88,
+  1472,
+  860
+ ],
+ "changements_ecran": [
+  16.2,
+  24.2,
+  35.4,
+  46.6,
+  60.2,
+  79.2,
+  151.0,
+  153.2,
+  154.2,
+  155.6,
+  160.8,
+  168.2,
+  173.0,
+  180.0,
+  183.4,
+  186.8,
+  188.2,
+  196.4,
+  198.8
+ ],
+ "actions": [
+  {
+   "t": 58.0,
+   "type": "clic",
+   "cible": "bouton bleu « New » (haut droite de la fenêtre)",
+   "ecran": "Accueil",
+   "phrase": 11,
+   "t_clic": 58.1
+  },
+  {
+   "t": 59.5,
+   "type": "clic",
+   "cible": "entrée « Question » du menu New (1re ligne : Question, SQL query, Dashboard, Collection, Model)",
+   "ecran": "Accueil + menu New",
+   "phrase": 11,
+   "t_clic": 59.75
+  },
+  {
+   "t": 65.0,
+   "type": "clic",
+   "cible": "onglet « Models » de la modale",
+   "ecran": "Modale « Pick your starting data »",
+   "phrase": 13,
+   "t_clic": 65.1
+  },
+  {
+   "t": 66.0,
+   "type": "clic",
+   "cible": "onglet « Tables » de la modale",
+   "ecran": "Modale « Pick your starting data »",
+   "phrase": 13,
+   "t_clic": 66.3
+  },
+  {
+   "t": 68.25,
+   "type": "clic",
+   "cible": "onglet « Saved questions » de la modale",
+   "ecran": "Modale « Pick your starting data »",
+   "phrase": 13,
+   "t_clic": 68.8
+  },
+  {
+   "t": 76.0,
+   "type": "clic",
+   "cible": "onglet « Tables » (retour)",
+   "ecran": "Modale « Pick your starting data »",
+   "phrase": 15,
+   "t_clic": 76.3
+  },
+  {
+   "t": 78.0,
+   "type": "clic",
+   "cible": "table « Products » (7e de la liste : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews)",
+   "ecran": "Modale « Pick your starting data »",
+   "phrase": 15,
+   "t_clic": 79.1
+  },
+  {
+   "t": 89.75,
+   "type": "survol",
+   "cible": "petit triangle (icône œil/Preview) à droite du bloc Data, tooltip « Preview »",
+   "ecran": "Notebook Products",
+   "phrase": 17,
+   "t_clic": 91.75,
+   "note": "survole 89.75-91.5, clic vers 91.75 : aperçu de 10 lignes affiché"
+  },
+  {
+   "t": 109.25,
+   "type": "clic",
+   "cible": "croix de fermeture de l'aperçu (à droite de « Preview »)",
+   "ecran": "Notebook Products avec aperçu",
+   "phrase": 20,
+   "t_clic": 109.8
+  },
+  {
+   "t": 111.25,
+   "type": "clic",
+   "cible": "bouton « Add filters to narrow your answer » (bloc Filter)",
+   "ecran": "Notebook Products",
+   "phrase": 20,
+   "t_clic": 111.6,
+   "note": "liste des colonnes Product : ID, Ean, Title, Category, Vendor, Price, Rating, Created At, + Custom Expression"
+  },
+  {
+   "t": 122.25,
+   "type": "clic",
+   "cible": "colonne « Created At » (liste du filtre)",
+   "ecran": "Notebook Products + sélecteur de colonne",
+   "phrase": 22,
+   "t_clic": 122.8
+  },
+  {
+   "t": 123.75,
+   "type": "clic",
+   "cible": "« Last 3 months » (entre Last month et Last 12 months)",
+   "ecran": "Notebook Products + sélecteur de dates",
+   "phrase": 22,
+   "t_clic": 125.6,
+   "note": "la souris arrive 123.75 sur la ligne puis clique 125.6 ; filtre « Created At is in the previous 3 months »"
+  },
+  {
+   "t": 132.0,
+   "type": "clic",
+   "cible": "champ « Pick the metric you want to see » (bloc Summarize)",
+   "ecran": "Notebook Products",
+   "phrase": 24,
+   "t_clic": 132.4,
+   "note": "menu Basic Metrics : Count of rows, Sum of …, Average of …, Number of distinct values of …, Cumulative sum of …, Cumulative count of rows, Standard deviation of …, Minimum of …, Maximum of …, Custom Expression"
+  },
+  {
+   "t": 141.3,
+   "type": "clic",
+   "cible": "« Sum of … » dans Basic Metrics",
+   "ecran": "Notebook Products + menu métriques",
+   "phrase": 25,
+   "t_clic": 141.9
+  },
+  {
+   "t": 143.4,
+   "type": "clic",
+   "cible": "colonne « Price » (liste : Product, Price, Rating)",
+   "ecran": "Notebook Products + sous-menu Sum of",
+   "phrase": 25,
+   "t_clic": 143.75
+  },
+  {
+   "t": 145.5,
+   "type": "clic",
+   "cible": "champ « Pick a column to group by » (à droite de « by »)",
+   "ecran": "Notebook Products",
+   "phrase": 25,
+   "t_clic": 147.3
+  },
+  {
+   "t": 148.0,
+   "type": "clic",
+   "cible": "colonne « Category » (liste : Product, ID, Ean, Title, Category, Vendor, Price, Rating, Created At)",
+   "ecran": "Notebook Products + liste de regroupement",
+   "phrase": 25,
+   "t_clic": 148.8
+  },
+  {
+   "t": 150.25,
+   "type": "clic",
+   "cible": "bouton bleu « Visualize »",
+   "ecran": "Notebook Products",
+   "phrase": 26,
+   "t_clic": 150.6,
+   "note": "« Doing science… » ~0,6 s puis graphique en barres ; le curseur reste ensuite au milieu en bas du graphique"
+  },
+  {
+   "t": 153.5,
+   "type": "survol",
+   "cible": "barre « Widget » (info-bulle Category: Widget / Sum of Price: 230.55)",
+   "ecran": "Résultat / visualisation barres",
+   "phrase": 26,
+   "note": "survol ~153.5-154.6 ; non essentiel"
+  },
+  {
+   "t": 160.0,
+   "type": "clic",
+   "cible": "bascule Table/Visualisation en bas (icône tableau, à gauche du pictogramme graphique)",
+   "ecran": "Résultat / visualisation barres",
+   "phrase": 27,
+   "t_clic": 160.5
+  },
+  {
+   "t": 162.75,
+   "type": "clic",
+   "cible": "en-tête de colonne « Sum of Price » (tableau, zoom)",
+   "ecran": "Résultat / visualisation tableau",
+   "phrase": 27,
+   "t_clic": 163.5,
+   "note": "popover : flèches ↑ ↓ de tri + « Filter by this column »"
+  },
+  {
+   "t": 164.9,
+   "type": "clic",
+   "cible": "flèche ↓ « Sort descending » du popover",
+   "ecran": "Résultat / visualisation tableau",
+   "phrase": 27,
+   "t_clic": 165.4,
+   "note": "ordre obtenu : Gadget 347.21, Widget 230.55, Doohickey 188.27, Gizmo 173.23"
+  },
+  {
+   "t": 167.75,
+   "type": "clic",
+   "cible": "bascule Table/Visualisation (retour au graphique)",
+   "ecran": "Résultat / visualisation tableau",
+   "phrase": 28,
+   "t_clic": 168.1
+  },
+  {
+   "t": 172.0,
+   "type": "clic",
+   "cible": "icône engrenage (réglages) à droite du bouton « Visualization » en bas à gauche",
+   "ecran": "Résultat / visualisation graphique",
+   "phrase": 29,
+   "t_clic": 172.8,
+   "note": "panneau Data / Display / Axes ; X-axis Category, Y-axis Sum of Price ; bouton Done"
+  },
+  {
+   "t": 175.25,
+   "type": "clic",
+   "cible": "bouton « Visualization » en bas à gauche",
+   "ecran": "Résultat / visualisation réglages",
+   "phrase": 30,
+   "t_clic": 176.0,
+   "note": "grille des types de graphique"
+  },
+  {
+   "t": 179.5,
+   "type": "clic",
+   "cible": "type « Row » (2e ligne, 1re colonne de la grille) = graphique en barres horizontales",
+   "ecran": "Résultat / visualisation types de graphique",
+   "phrase": 31,
+   "t_clic": 179.9
+  },
+  {
+   "t": 185.75,
+   "type": "clic",
+   "cible": "barre « Gadget » (barre du haut, graphique Row)",
+   "ecran": "Résultat / visualisation barres horizontales",
+   "phrase": 32,
+   "t_clic": 186.6,
+   "note": "info-bulle puis menu contextuel : See these Products, Break out by…, Automatic insights…, Filter by this value (< > = ≠)"
+  },
+  {
+   "t": 187.5,
+   "type": "clic",
+   "cible": "« See these Products » (1re ligne du menu)",
+   "ecran": "Résultat / visualisation menu de la barre",
+   "phrase": 32,
+   "t_clic": 188.1
+  },
+  {
+   "t": 193.75,
+   "type": "survol",
+   "cible": "pastille de filtre « Category is Gadget » (au-dessus du tableau)",
+   "ecran": "Résultat / visualisation liste Products (5 lignes)",
+   "phrase": 34,
+   "note": "survol 193.75-195.9"
+  },
+  {
+   "t": 196.2,
+   "type": "defilement",
+   "cible": "retour arrière (navigation précédente, aucun clic visible ; le curseur reste sur la pastille) : revient au graphique Row",
+   "ecran": "Résultat / visualisation liste Products",
+   "phrase": 35,
+   "note": "probablement bouton/raccourci précédent du navigateur ; à reproduire par navigation arrière"
+  },
+  {
+   "t": 198.25,
+   "type": "clic",
+   "cible": "icône « Show editor » (notebook) en haut à droite, 1re des 3 icônes à gauche de Save",
+   "ecran": "Résultat / visualisation graphique",
+   "phrase": 36,
+   "t_clic": 198.65,
+   "note": "tooltip à 198.5 ; bascule vers le notebook"
+  },
+  {
+   "t": 206.0,
+   "type": "survol",
+   "cible": "zone des blocs Filter/Summarize/Sort : curseur flottant près des boutons « + » (non cliqués)",
+   "ecran": "Notebook Products complet",
+   "phrase": 37,
+   "note": "curseur immobile ~(0.30 fenêtre) 207-210 ; pas de clic"
+  },
+  {
+   "t": 211.5,
+   "type": "clic",
+   "cible": "bouton « Filter » (rangée de 6 boutons sous le bloc Sort : Filter, Summarize, Join data, Row limit, Custom column)",
+   "ecran": "Notebook Products complet",
+   "phrase": 38,
+   "t_clic": 211.85,
+   "note": "ouvre un nouveau bloc Filter avec liste Category / Sum of Price / Custom Expression"
+  },
+  {
+   "t": 218.25,
+   "type": "survol",
+   "cible": "« Category » dans la liste (colonnes issues de l'agrégat)",
+   "ecran": "Notebook Products nouveau filtre",
+   "phrase": 40,
+   "note": "seulement 2 colonnes : Category, Sum of Price"
+  },
+  {
+   "t": 219.0,
+   "type": "clic",
+   "cible": "« Sum of Price » dans la liste",
+   "ecran": "Notebook Products nouveau filtre",
+   "phrase": 42,
+   "t_clic": 223.9,
+   "note": "survol dès 219.0, clic vers 223.9 (popover au 224.25)"
+  },
+  {
+   "t": 224.5,
+   "type": "clic",
+   "cible": "menu déroulant d'opérateur (valeur par défaut « Between »)",
+   "ecran": "Notebook Products filtre Sum of Price (zoom)",
+   "phrase": 42,
+   "t_clic": 225.1
+  },
+  {
+   "t": 226.0,
+   "type": "clic",
+   "cible": "« Greater than » (3e ligne : Equal to, Not equal to, Greater than, Less than, Between, …)",
+   "ecran": "Notebook Products filtre Sum of Price (zoom)",
+   "phrase": 42,
+   "t_clic": 226.4
+  },
+  {
+   "t": 227.25,
+   "type": "clic",
+   "cible": "champ « Enter a number »",
+   "ecran": "Notebook Products filtre Sum of Price (zoom)",
+   "phrase": 42,
+   "t_clic": 227.4
+  },
+  {
+   "t": 227.9,
+   "type": "saisie",
+   "cible": "« 200 » dans le champ",
+   "ecran": "Notebook Products filtre Sum of Price (zoom)",
+   "phrase": 42,
+   "texte": "200",
+   "note": "frappe 227.9-228.25"
+  },
+  {
+   "t": 228.5,
+   "type": "clic",
+   "cible": "bouton bleu « Add filter »",
+   "ecran": "Notebook Products filtre Sum of Price (zoom)",
+   "phrase": 42,
+   "t_clic": 228.65,
+   "note": "filtre « Sum of Price is greater than 200 »"
+  },
+  {
+   "t": 229.25,
+   "type": "clic",
+   "cible": "icône Preview (triangle) à droite du bloc Filter final (tooltip « Preview »)",
+   "ecran": "Notebook Products complet",
+   "phrase": 43,
+   "t_clic": 229.5,
+   "note": "aperçu : Gadget 347.21, Widget 230.55"
+  },
+  {
+   "t": 229.8,
+   "type": "defilement",
+   "cible": "petite descente de page pour voir l'aperçu et le bouton Visualize",
+   "ecran": "Notebook Products complet",
+   "phrase": 44,
+   "note": "229.75-230.0"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "actions_note": "t = arrivée du curseur sur la cible ; t_clic = instant du clic, tous MESURÉS à 4 images/s sur l'original (±0,25 s). Les actions 'attente' ne sont pas listées. Pas d'action UI dans 0-53.4 s (écrans graphiques) ni 53.4-58.0 (accueil statique).",
+ "zooms_retenus": [
+  {
+   "seg": [
+    112.6,
+    112.9,
+    125.9,
+    126.4
+   ],
+   "facteur": 1.948,
+   "centre_fenetre": [
+    0.172,
+    0.83
+   ],
+   "sujet": "sélecteur de colonnes puis dates du filtre (bas-gauche de la fenêtre)"
+  },
+  {
+   "seg": [
+    132.8,
+    133.1,
+    142.3,
+    142.8
+   ],
+   "facteur": 1.817,
+   "centre_fenetre": [
+    0.216,
+    0.216
+   ],
+   "sujet": "menu Basic Metrics / Sum of / Price (haut-gauche)"
+  },
+  {
+   "seg": [
+    162.9,
+    163.1,
+    166.6,
+    167.0
+   ],
+   "facteur": 2.0,
+   "centre_fenetre": [
+    0.137,
+    0.107
+   ],
+   "sujet": "tableau Sum of Price by Category, tri (haut-gauche) ; NON détecté par l'outil, mesuré par ORB sur images 162.2 s vs 164.6 s"
+  },
+  {
+   "seg": [
+    225.0,
+    225.4,
+    228.6,
+    228.8
+   ],
+   "facteur": 1.465,
+   "centre_fenetre": [
+    0.321,
+    0.868
+   ],
+   "sujet": "popover du filtre Sum of Price (bas-gauche)"
+  }
+ ],
+ "zooms_ecartes": [
+  [
+   13.6,
+   13.7,
+   53.6,
+   53.9,
+   0.855,
+   "faux positif : écrans graphiques (titre + diapositives) 13.5-53.5, pas de fenêtre d'appli"
+  ]
+ ],
+ "fondus_note": "le fondu [163.0,167.2] et [240.3,245.3] détectés automatiquement sont faux : 163-167 = zoom (manuel), 240.3-245.5 = logo fixe animé de fin",
+ "face_cam": {
+  "debut": 53.5,
+  "fin": 240.0,
+  "position": "disque en bas à droite de l'écran (~centre 0.88,0.80 de la vidéo)",
+  "note": "présent sur toute la partie Metabase ; absent des écrans graphiques et de la carte de fin"
+ },
+ "carte_fin": [
+  240.5,
+  245.46,
+  "logo Metabase animé (points bleus) seul, aucun texte"
+ ],
+ "scenes_graphiques": [
+  {
+   "t": [
+    0.0,
+    13.5
+   ],
+   "texte_en": [
+    "Getting started",
+    "How to ask a question"
+   ],
+   "description": "carte-titre : à gauche le titre, à droite un morceau de fenêtre Metabase (notebook Accounts : Data, Filter « Add filters to narrow your answer », Summarize « Pick the metric you want to see ») ; image fixe"
+  },
+  {
+   "t": [
+    13.9,
+    16.0
+   ],
+   "texte_en": [
+    "Asking a question is like building with blocks"
+   ],
+   "description": "diapositive blanche, texte apparaissant mot à mot (13.9 -> 15.0)"
+  },
+  {
+   "t": [
+    16.2,
+    24.0
+   ],
+   "texte_en": [
+    "Data",
+    "Filter",
+    "Summarize"
+   ],
+   "description": "pastilles empilées : Data (bleu) 16.2, Filter (violet) ~17.7, Summarize (vert) ~19.7"
+  },
+  {
+   "t": [
+    24.2,
+    35.0
+   ],
+   "texte_en": [
+    "Data",
+    "Filter",
+    "Summarize",
+    "Sorting",
+    "Custom columns",
+    "Join data"
+   ],
+   "description": "colonne de gauche Data/Filter/Summarize + colonne de droite Sorting / Custom columns / Join data (bleues) ; fixe"
+  },
+  {
+   "t": [
+    35.4,
+    46.0
+   ],
+   "texte_en": [
+    "1 Filter",
+    "2 Summarize",
+    "3 Join data",
+    "4 Summarize",
+    "5 Filter"
+   ],
+   "description": "chaîne numérotée sous « Data » : 1 Filter, 2 Summarize (35.4), 3 Join data (~37.5), 4 Summarize (~39.5), 5 Filter (~41.5) ; instants +-0,5 s"
+  },
+  {
+   "t": [
+    46.6,
+    53.4
+   ],
+   "texte_en": [
+    "In this video we will focus only on the basic operations",
+    "Filter",
+    "Summarize"
+   ],
+   "description": "phrase du haut + deux pastilles Filter et Summarize"
+  }
+ ],
+ "scenes_graphiques_note": "Ces 53,4 s ne sont PAS de l'interface Metabase rejouable : à traiter comme habillage (rejouer en HTML/vidéo aux mêmes instants, ou reprendre l'original). Instants à ±0,5 s (planches 2 s + détection d'images).",
+ "titres": [
+  [
+   99.6,
+   106.7,
+   "How much is the total sales price for each product category over the past three months",
+   "incrustation bleu clair sur fond blanc semi-opaque, centrée sur la fenêtre, fondu 0.3 s en entrée et sortie, apparaît pendant la phrase 18"
+  ]
+ ],
+ "titres_note": "mesuré à 4 images/s ; les textes de diapositives sont dans scenes_graphiques",
+ "coupes": [
+  [
+   13.5,
+   "carte-titre -> diapositive (fondu)"
+  ],
+  [
+   16.2,
+   "diapositive 1 -> Data"
+  ],
+  [
+   24.2,
+   "apparition 2e colonne (Sorting/Custom columns/Join data)"
+  ],
+  [
+   35.4,
+   "chaîne numérotée"
+  ],
+  [
+   46.6,
+   "diapositive « basic operations »"
+  ],
+  [
+   53.5,
+   "fondu vers l'accueil Metabase + face cam"
+  ],
+  [
+   60.0,
+   "menu New -> modale Pick your starting data (ouverture)"
+  ],
+  [
+   65.25,
+   "onglet Models"
+  ],
+  [
+   66.5,
+   "onglet Tables"
+  ],
+  [
+   69.0,
+   "onglet Saved questions"
+  ],
+  [
+   76.5,
+   "onglet Tables (retour)"
+  ],
+  [
+   79.25,
+   "modale -> notebook Products"
+  ],
+  [
+   92.0,
+   "aperçu de 10 lignes déplié"
+  ],
+  [
+   110.0,
+   "aperçu replié"
+  ],
+  [
+   125.75,
+   "filtre appliqué : Created At is in the previous 3 months"
+  ],
+  [
+   144.0,
+   "Sum of Price appliqué, titre « Sum of Price »"
+  ],
+  [
+   149.0,
+   "titre « Sum of Price by Category », barre d'outils d'étapes affichée"
+  ],
+  [
+   150.75,
+   "« Doing science… » puis graphique en barres"
+  ],
+  [
+   160.75,
+   "vue tableau"
+  ],
+  [
+   165.75,
+   "tableau trié"
+  ],
+  [
+   168.25,
+   "graphique trié (Gadget, Widget, Doohickey, Gizmo)"
+  ],
+  [
+   173.0,
+   "panneau de réglages (Data/Display/Axes)"
+  ],
+  [
+   176.25,
+   "grille des types de graphique"
+  ],
+  [
+   180.0,
+   "graphique Row horizontal"
+  ],
+  [
+   188.25,
+   "liste Products filtrée (Category is Gadget, 5 lignes)"
+  ],
+  [
+   196.25,
+   "retour au graphique Row"
+  ],
+  [
+   198.75,
+   "notebook (Data, Filter, Summarize, Sort)"
+  ],
+  [
+   212.0,
+   "nouveau bloc Filter ajouté avec liste de colonnes"
+  ],
+  [
+   224.25,
+   "popover Sum of Price"
+  ],
+  [
+   228.75,
+   "filtre Sum of Price > 200 ajouté"
+  ],
+  [
+   229.75,
+   "aperçu 2 lignes"
+  ],
+  [
+   239.6,
+   "fondu vers carte de fin"
+  ]
+ ],
+ "coupes_note": "instants mesurés à 0,25 s près pour la partie Metabase (60-239 s).",
+ "etat_initial": {
+  "t": 0,
+  "ecran": "carte-titre fixe (pas d'interface interactive)",
+  "puis_metabase_a": 53.5,
+  "page_metabase_au_depart": "Accueil (Home), mode clair, barre latérale ouverte : Home (sélectionné) ; BROWSE : Models, Databases ; bouton bleu « Add your own data » ; COLLECTIONS : Our analytics, Your personal collection, Examples, Metabase analytics",
+  "contenu_accueil": "« How's it going, Abed? » ; « Pick up where you left off » avec 5 tuiles : Products, Feedback, Analytic Events, Invoices, Accounts ; bouton « Customize » en haut à droite ; barre de recherche « Search » ; bouton bleu « New » ; engrenage",
+  "panneaux_ouverts": "aucun",
+  "utilisateur": "Abed (nom affiché : « Abed's Personal Collection »)"
+ },
+ "objets_metabase": {
+  "instance": "Metabase récent (v0.5x/0.6x : onglets de la modale Recents/Models/Tables/Saved questions, bouton « Visualization » et réglages en bas du graphique, icône Preview), thème clair, utilisateur « Abed »",
+  "base": "Sample Database (aucune autre base)",
+  "table_utilisee": "Products (200 lignes ; colonnes ID, Ean, Title, Category, Vendor, Price, Rating, Created At ; catégories Doohickey, Gadget, Gizmo, Widget)",
+  "recents_a_preparer": "Recents (modale) : Today : Products ; Yesterday : Feedback, Analytic Events, Invoices, Accounts ; Last week : Orders, People ... (visible 60-65 s) -> ouvrir ces tables avant la prise (Products en dernier = Today)",
+  "onglet_Models": "collections Our analytics / Abed's Personal Collection / All personal collections ; dans Our analytics : Adjusted Account Cities (?), Analytic Events Count Grouped by Account (?), dossier Examples, Updated Accounts Data (2)(3)(4), Updated Accounts Data With Unique Source Counts, dossier Metabase analytics (texte illisible à 480 px ; visible ~1,5 s)",
+  "onglet_Saved_questions": "Our analytics : « Accounts, Count, Grouped by Active Subscription », « Accounts, Filtered by Plan is Basic », dossiers Examples et Metabase analytics ; + Abed's Personal Collection, All personal collections (visible 69-76 s)",
+  "tables_listees": "Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews",
+  "question_construite": "non sauvegardée : Products -> filtre Created At is in the previous 3 months -> Summarize Sum of Price by Category -> Visualize (barres) -> tri décroissant par clic sur l'en-tête -> Row -> See these Products (Gadget) -> retour -> notebook -> filtre sur agrégat Sum of Price greater than 200",
+  "titres_auto": "« Sum of Price » (144-149 s), « Sum of Price by Category » ensuite ; fil d'Ariane « Sample Database / Products » sur la liste Products",
+  "valeurs_saisies": [
+   "200 (champ « Enter a number », opérateur « Greater than »)"
+  ],
+  "resultats_visibles": {
+   "somme_par_categorie_3_mois": {
+    "Doohickey": 188.27,
+    "Gadget": 347.21,
+    "Gizmo": 173.23,
+    "Widget": 230.55
+   },
+   "ordre_apres_tri_desc": [
+    "Gadget",
+    "Widget",
+    "Doohickey",
+    "Gizmo"
+   ],
+   "liste_Gadget_3_mois": "5 lignes (IDs 13, 148, 160, 171, 200 environ ; dates mai-juin 2024)",
+   "apercu_final": "2 lignes : Gadget 347.21 et Widget 230.55",
+   "apercu_Products": "10 premières lignes (ID 1-10), Rustic Paper Wallet, Small Marble Shoes, Synergistic Granite Chair, ..."
+  },
+  "RISQUE_DONNEES": "« previous 3 months » est relatif à la date du jour : l'original a été filmé quand les Products les plus récents dataient de mai-juin 2024. Avec la Sample Database actuelle et la date d'aujourd'hui, le résultat sera probablement différent (voire vide). Vérifier à l'enregistrement ; si besoin adapter (PROCEDURE §3 bis) sans changer la phrase « les 3 derniers mois ».",
+  "types_graphique": "barres verticales (défaut), tableau, Row (barres horizontales)"
+ },
+ "verification": {
+  "phrases": 49,
+  "actions": 42,
+  "toutes_phrases_couvertes": "0-10 : écrans graphiques (voix sur diapositives) ; 11-44 : actions ci-dessus ; phrases sans action propre (14, 19, 21, 23, 45-48) : voix seule pendant un écran fixe / curseur au repos"
+ }
+}

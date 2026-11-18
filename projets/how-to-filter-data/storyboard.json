@@ -1,0 +1,1374 @@
+{
+ "source": "videos_en/004_Debutant_How_to_filter_data_Getting_started_with_Metabase.mp4",
+ "duree": 323.0,
+ "phrases": [
+  {
+   "t": 0.76,
+   "fin": 6.7,
+   "texte_en": "Hey everyone, Abit from Metabase here, and today we are diving into how to filter data like pros."
+  },
+  {
+   "t": 7.06,
+   "fin": 11.9,
+   "texte_en": "However, you are new to Metabase, or you have used it a bit, this video is for you."
+  },
+  {
+   "t": 12.36,
+   "fin": 18.72,
+   "texte_en": "We will look at how easily pinpoint the exact information you need within those massive tables of data."
+  },
+  {
+   "t": 19.38,
+   "fin": 23.84,
+   "texte_en": "Here's the accounts table that we will be working with, that you can find it in our Semper database."
+  },
+  {
+   "t": 24.26,
+   "fin": 34.2,
+   "texte_en": "You will see that there are columns for things like names, however they have an active subscription, how many seats they have, one they have been created, and so on."
+  },
+  {
+   "t": 34.58,
+   "fin": 38.58,
+   "texte_en": "Let's use some filters and see what cool insights we can uncover."
+  },
+  {
+   "t": 39.3,
+   "fin": 42.98,
+   "texte_en": "Imagine you want to find all your accounts that have active subscription."
+  },
+  {
+   "t": 43.84,
+   "fin": 44.56,
+   "texte_en": "It's super easy."
+  },
+  {
+   "t": 45.0,
+   "fin": 48.36,
+   "texte_en": "Under the active subscription column, you will see true and false values."
+  },
+  {
+   "t": 48.96,
+   "fin": 53.3,
+   "texte_en": "Simply click on any cells that says true, because we want the active subscription accounts."
+  },
+  {
+   "t": 53.42,
+   "fin": 59.68,
+   "texte_en": "A little menu will pop up, and you will see filter by this value, and two signs equal and not equal."
+  },
+  {
+   "t": 59.96,
+   "fin": 63.8,
+   "texte_en": "Click on the equal sign, and now our data is filtered."
+  },
+  {
+   "t": 64.34,
+   "fin": 67.7,
+   "texte_en": "We can see all the 464 active accounts."
+  },
+  {
+   "t": 68.46,
+   "fin": 71.8,
+   "texte_en": "Now let's say we want to find all the users named Clay."
+  },
+  {
+   "t": 72.08,
+   "fin": 73.12,
+   "texte_en": "Let's remove that filter."
+  },
+  {
+   "t": 73.62,
+   "fin": 77.08,
+   "texte_en": "Click on the first name heading, choose filter by this column."
+  },
+  {
+   "t": 77.46,
+   "fin": 81.42,
+   "texte_en": "You will see a drop-down menu for choosing how you want to filter."
+  },
+  {
+   "t": 81.68,
+   "fin": 85.08,
+   "texte_en": "We can pick is, is not, contains, and others."
+  },
+  {
+   "t": 85.08,
+   "fin": 88.5,
+   "texte_en": "For this one, let's stick with is, and type in Clay."
+  },
+  {
+   "t": 89.12,
+   "fin": 90.22,
+   "texte_en": "Click add filter."
+  },
+  {
+   "t": 91.0,
+   "fin": 93.04,
+   "texte_en": "Look at that, we have 3 accounts with the name Clay."
+  },
+  {
+   "t": 93.36,
+   "fin": 93.68,
+   "texte_en": "That's cool."
+  },
+  {
+   "t": 94.28,
+   "fin": 99.94,
+   "texte_en": "Okay, now what if you want to find accounts with a lot of seats, let's say more than 50."
+  },
+  {
+   "t": 100.32,
+   "fin": 103.56,
+   "texte_en": "Head over to seats cutting, choose filter by this column again."
+  },
+  {
+   "t": 104.0,
+   "fin": 106.14,
+   "texte_en": "We have different filter options for numbers."
+  },
+  {
+   "t": 106.54,
+   "fin": 118.16,
+   "texte_en": "For this time, we will pick greater than, and type in 50, add the filter, and there you go, 161 accounts with more than 50 seats."
+  },
+  {
+   "t": 118.82,
+   "fin": 125.88,
+   "texte_en": "Notice how Merebase is smart enough to offer different filtering options depending on the type of data in each column."
+  },
+  {
+   "t": 126.18,
+   "fin": 126.92,
+   "texte_en": "Pretty cool, right?"
+  },
+  {
+   "t": 127.34,
+   "fin": 143.42,
+   "texte_en": "Now to see all the different filtering possibilities in one place, let's open up the filter panel by pressing on the filter button here, and the filter panel you will see each column name on the left, and the filtering options specific to that column on the right."
+  },
+  {
+   "t": 143.84,
+   "fin": 151.2,
+   "texte_en": "Take a date columns for instance, like you created that, you get these super handy shortcuts like today, yesterday, last month, and more."
+  },
+  {
+   "t": 151.58,
+   "fin": 157.04,
+   "texte_en": "And if you want to dive even deeper, just click on the 3 dots for even more date filtering options."
+  },
+  {
+   "t": 157.6,
+   "fin": 167.58,
+   "texte_en": "Then there are those simple true false columns, like active subscription or legacy plan, where you only need to pick up one, true or false."
+  },
+  {
+   "t": 168.5,
+   "fin": 174.68,
+   "texte_en": "And for categories, like plan or source, you can select as many options as you can."
+  },
+  {
+   "t": 175.52,
+   "fin": 182.6,
+   "texte_en": "And of course, we have still got our trusted filters for numerical and text data, just like we have been using."
+  },
+  {
+   "t": 183.48,
+   "fin": 187.24,
+   "texte_en": "Okay, let's kick things up a notch and combine a few filters together."
+  },
+  {
+   "t": 187.4,
+   "fin": 201.14,
+   "texte_en": "Let's say you want to narrow down your results to just see the accounts of from last year, specifically those that are still active came from an invitation, and they are on basic plan, okay?"
+  },
+  {
+   "t": 201.44,
+   "fin": 207.12,
+   "texte_en": "So first go up to the created ad, open the 3 dots, and choose the last 12 months."
+  },
+  {
+   "t": 207.64,
+   "fin": 213.54,
+   "texte_en": "Next, let's make sure that we are only looking at active accounts, the active accounts to true."
+  },
+  {
+   "t": 214.06,
+   "fin": 219.12,
+   "texte_en": "Finally, let's filter by where those accounts come from and what the plan they are on."
+  },
+  {
+   "t": 219.12,
+   "fin": 223.62,
+   "texte_en": "So for plan, let's pick basic, and for source, choose invite."
+  },
+  {
+   "t": 224.76,
+   "fin": 233.76,
+   "texte_en": "Now the beauty of using the filter panel is that you can set up all these filters at once without meta base running the query each time you make a change."
+  },
+  {
+   "t": 234.14,
+   "fin": 242.46,
+   "texte_en": "This saves you a ton of time, especially when you are working with the large data sets where those individual queries can take a while to load."
+  },
+  {
+   "t": 242.96,
+   "fin": 252.92,
+   "texte_en": "So once you have all your filters set up just the way you want them, hit apply filter, and meta base will do the magic, bringing you the exact results you need."
+  },
+  {
+   "t": 253.24,
+   "fin": 257.76,
+   "texte_en": "And here's our results, 6 accounts match all those conditions."
+  },
+  {
+   "t": 258.58,
+   "fin": 263.66,
+   "texte_en": "Now as you can see, we have accounts created in both 2023 and 2024."
+  },
+  {
+   "t": 264.14,
+   "fin": 271.42,
+   "texte_en": "Our filter is currently set to show the last 12 months, but what if we want to focus on just 2023?"
+  },
+  {
+   "t": 271.76,
+   "fin": 272.16,
+   "texte_en": "No problem."
+  },
+  {
+   "t": 272.16,
+   "fin": 280.9,
+   "texte_en": "Click on the date filter, under the past tab, change months to years, and set the value to 1."
+  },
+  {
+   "t": 281.74,
+   "fin": 286.5,
+   "texte_en": "We can see here the new date is from the first of 2023 at the end."
+  },
+  {
+   "t": 286.96,
+   "fin": 287.92,
+   "texte_en": "Let's update filter."
+  },
+  {
+   "t": 288.5,
+   "fin": 292.86,
+   "texte_en": "Easy peasy now, we only see accounts created in 2023."
+  },
+  {
+   "t": 293.64,
+   "fin": 301.2,
+   "texte_en": "Remember, you can update any of these filters at any time by just clicking on them in the filter bar up here."
+  },
+  {
+   "t": 301.2,
+   "fin": 302.38,
+   "texte_en": "And that's it!"
+  },
+  {
+   "t": 302.9,
+   "fin": 305.66,
+   "texte_en": "You have just learned how to filter data in meta base like a pro."
+  },
+  {
+   "t": 306.06,
+   "fin": 313.42,
+   "texte_en": "There's a ton of other filtering tricks you can explore, feel free to experiment and see what amazing insights you can discover."
+  },
+  {
+   "t": 314.04,
+   "fin": 317.64,
+   "texte_en": "Let me know in the comments if you have any questions, and happy filtering!"
+  }
+ ],
+ "zooms": [
+  [
+   42.4,
+   42.8,
+   322.8,
+   322.9,
+   1.769
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.154,
+   0.0
+  ],
+  [
+   0.936,
+   0.998
+  ],
+  [
+   0.113,
+   0.122
+  ],
+  [
+   0.588,
+   0.268
+  ],
+  [
+   0.517,
+   0.25
+  ],
+  [
+   0.518,
+   0.938
+  ],
+  [
+   0.605,
+   0.213
+  ],
+  [
+   0.166,
+   0.06
+  ]
+ ],
+ "fondus": [
+  [
+   6.8,
+   8.7
+  ],
+  [
+   316.9,
+   318.0
+  ]
+ ],
+ "fenetre_ref": [
+  270,
+  114,
+  1380,
+  855
+ ],
+ "changements_ecran": [
+  62.0,
+  66.2,
+  69.6,
+  74.2,
+  101.4,
+  112.8,
+  113.8,
+  135.0,
+  135.8,
+  199.8,
+  201.8,
+  216.8,
+  225.0,
+  248.8,
+  261.6,
+  267.4,
+  273.0,
+  287.8
+ ],
+ "actions": [
+  {
+   "t": 0.8,
+   "type": "attente",
+   "cible": "écran-titre « How to filter data in Metabase » puis fondu vers l'appli (face cam apparaît)",
+   "ecran": "carte titre",
+   "phrase": 0,
+   "mesure": true
+  },
+  {
+   "t": 7.1,
+   "type": "attente",
+   "cible": "table Accounts affichée dans la fenêtre (face cam en bas à droite)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 1
+  },
+  {
+   "t": 12.4,
+   "type": "attente",
+   "cible": "table Accounts, grandes données",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 2
+  },
+  {
+   "t": 19.4,
+   "type": "survol",
+   "cible": "table « Accounts » (fil d'Ariane Sample Database / Accounts)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 3
+  },
+  {
+   "t": 25.0,
+   "type": "survol",
+   "cible": "en-tête « First Name » (info-bulle de description de colonne)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 4,
+   "estime": true
+  },
+  {
+   "t": 27.5,
+   "type": "survol",
+   "cible": "en-tête « Active Subscription » (info-bulle)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 4,
+   "estime": true
+  },
+  {
+   "t": 29.5,
+   "type": "survol",
+   "cible": "en-tête « Seats » (info-bulle avec min/max/moyenne)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 4,
+   "estime": true
+  },
+  {
+   "t": 31.5,
+   "type": "survol",
+   "cible": "en-tête « Created At » (info-bulle avec dates min/max)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 4,
+   "estime": true
+  },
+  {
+   "t": 35.0,
+   "type": "attente",
+   "cible": "curseur au repos au-dessus de la table",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 5
+  },
+  {
+   "t": 40.0,
+   "type": "survol",
+   "cible": "curseur vers l'en-tête « Active Subscription » (zoom x2 à 42,5)",
+   "ecran": "Accounts (Sample Database), tableau complet",
+   "phrase": 6,
+   "estime": true
+  },
+  {
+   "t": 44.0,
+   "type": "attente",
+   "cible": "colonne Active Subscription : valeurs true / false",
+   "ecran": "Accounts zoomé",
+   "phrase": 7
+  },
+  {
+   "t": 46.0,
+   "type": "survol",
+   "cible": "colonne « Active Subscription » (valeurs true et false)",
+   "ecran": "Accounts zoomé",
+   "phrase": 8,
+   "estime": true
+  },
+  {
+   "t": 49.6,
+   "type": "survol",
+   "cible": "cellule « true » (ligne 1, Active Subscription)",
+   "ecran": "Accounts zoomé",
+   "phrase": 9,
+   "mesure": true,
+   "t_clic": 51.0
+  },
+  {
+   "t": 51.0,
+   "type": "clic",
+   "cible": "cellule « true » (ligne 1 de Active Subscription) -> popover « Filter by this value » (=, ≠, View details)",
+   "ecran": "Accounts zoomé",
+   "phrase": 9,
+   "mesure": true
+  },
+  {
+   "t": 55.0,
+   "type": "survol",
+   "cible": "popover : boutons « = » et « ≠ »",
+   "ecran": "popover Filter by this value",
+   "phrase": 10,
+   "estime": true
+  },
+  {
+   "t": 60.25,
+   "type": "survol",
+   "cible": "bouton « = » du popover",
+   "ecran": "popover Filter by this value",
+   "phrase": 11,
+   "mesure": true
+  },
+  {
+   "t": 60.5,
+   "type": "clic",
+   "cible": "bouton « = » (égal) du popover",
+   "ecran": "popover Filter by this value",
+   "phrase": 11,
+   "mesure": true
+  },
+  {
+   "t": 65.5,
+   "type": "survol",
+   "cible": "pied de table « Showing 464 rows » (zoom x2,76 en bas à droite)",
+   "ecran": "Accounts filtré (Active Subscription is true)",
+   "phrase": 12,
+   "estime": true
+  },
+  {
+   "t": 68.8,
+   "type": "attente",
+   "cible": "table filtrée, pastille « Active Subscription is true »",
+   "ecran": "Accounts filtré",
+   "phrase": 13,
+   "estime": true
+  },
+  {
+   "t": 72.0,
+   "type": "survol",
+   "cible": "croix (x) de la pastille « Active Subscription is true »",
+   "ecran": "Accounts filtré",
+   "phrase": 14,
+   "mesure": true
+  },
+  {
+   "t": 72.3,
+   "type": "clic",
+   "cible": "croix (x) de la pastille « Active Subscription is true » : retire le filtre",
+   "ecran": "Accounts filtré",
+   "phrase": 14,
+   "estime": true
+  },
+  {
+   "t": 73.0,
+   "type": "survol",
+   "cible": "en-tête « First Name »",
+   "ecran": "Accounts",
+   "phrase": 15,
+   "mesure": true
+  },
+  {
+   "t": 74.2,
+   "type": "clic",
+   "cible": "en-tête « First Name » -> menu de colonne (tri, Filter by this column, Distribution, Distinct values, Combine columns)",
+   "ecran": "Accounts zoomé",
+   "phrase": 15,
+   "mesure": true
+  },
+  {
+   "t": 74.75,
+   "type": "survol",
+   "cible": "« Filter by this column » du menu de colonne",
+   "ecran": "menu de colonne",
+   "phrase": 15,
+   "mesure": true
+  },
+  {
+   "t": 75.5,
+   "type": "clic",
+   "cible": "« Filter by this column »",
+   "ecran": "menu de colonne",
+   "phrase": 15,
+   "mesure": true
+  },
+  {
+   "t": 76.0,
+   "type": "clic",
+   "cible": "liste déroulante des opérateurs (défaut « Is »)",
+   "ecran": "popover filtre texte",
+   "phrase": 16,
+   "estime": true
+  },
+  {
+   "t": 80.0,
+   "type": "survol",
+   "cible": "liste des opérateurs : Is, Is not, Contains, Does not contain, Starts with, Ends with, Is empty, Not empty",
+   "ecran": "popover filtre texte",
+   "phrase": 17,
+   "estime": true
+  },
+  {
+   "t": 86.25,
+   "type": "clic",
+   "cible": "option « Is » de la liste",
+   "ecran": "popover filtre texte",
+   "phrase": 18,
+   "mesure": true
+  },
+  {
+   "t": 87.0,
+   "type": "clic",
+   "cible": "champ « Search by First Name »",
+   "ecran": "popover filtre texte",
+   "phrase": 18,
+   "mesure": true
+  },
+  {
+   "t": 88.0,
+   "type": "saisie",
+   "cible": "champ de valeur First Name : texte exact « Clay »",
+   "ecran": "popover filtre texte",
+   "phrase": 18,
+   "mesure": true,
+   "valeur": "Clay",
+   "t_fin": 88.5
+  },
+  {
+   "t": 89.25,
+   "type": "clic",
+   "cible": "suggestion « Clay » sous le champ (devient une puce « Clay x »)",
+   "ecran": "popover filtre texte",
+   "phrase": 18,
+   "mesure": true
+  },
+  {
+   "t": 90.0,
+   "type": "clic",
+   "cible": "bouton « Add filter »",
+   "ecran": "popover filtre texte",
+   "phrase": 19,
+   "mesure": true
+  },
+  {
+   "t": 91.0,
+   "type": "attente",
+   "cible": "résultat : 3 lignes (Clay), pastille « First Name is Clay », « Showing 3 rows »",
+   "ecran": "Accounts filtré",
+   "phrase": 20
+  },
+  {
+   "t": 93.4,
+   "type": "attente",
+   "cible": "3 comptes Clay affichés",
+   "ecran": "Accounts filtré",
+   "phrase": 21
+  },
+  {
+   "t": 94.5,
+   "type": "attente",
+   "cible": "curseur sous le tableau (3 lignes) ; la pastille First Name est retirée vers 98,5-99 (non mesuré : table à 2 000 lignes à 100)",
+   "ecran": "Accounts filtré",
+   "phrase": 22,
+   "estime": true,
+   "note": "ATTENTION : retrait du filtre First Name entre 94 et 100, mécanisme non vu (probable clic sur la croix de la pastille vers 98)"
+  },
+  {
+   "t": 101.5,
+   "type": "clic",
+   "cible": "en-tête « Seats »",
+   "ecran": "Accounts zoomé",
+   "phrase": 23,
+   "mesure": true
+  },
+  {
+   "t": 102.75,
+   "type": "clic",
+   "cible": "« Filter by this column » (menu : tri, Filter by this column, Distribution, Sum over time, Summarize Distinct values/Sum/Avg)",
+   "ecran": "menu de colonne Seats",
+   "phrase": 23,
+   "mesure": true
+  },
+  {
+   "t": 103.9,
+   "type": "clic",
+   "cible": "liste déroulante des opérateurs numériques (défaut « Between »)",
+   "ecran": "popover filtre numérique",
+   "phrase": 24,
+   "estime": true
+  },
+  {
+   "t": 105.0,
+   "type": "survol",
+   "cible": "liste : Equal to, Not equal to, Greater than, Less than, Between, Greater than or equal to, Less than or equal to, Is empty, Not empty",
+   "ecran": "popover filtre numérique",
+   "phrase": 24,
+   "estime": true
+  },
+  {
+   "t": 107.5,
+   "type": "clic",
+   "cible": "option « Greater than »",
+   "ecran": "popover filtre numérique",
+   "phrase": 25,
+   "estime": true
+  },
+  {
+   "t": 110.5,
+   "type": "clic",
+   "cible": "champ « Enter a number »",
+   "ecran": "popover filtre numérique",
+   "phrase": 25,
+   "estime": true
+  },
+  {
+   "t": 111.5,
+   "type": "saisie",
+   "cible": "champ nombre : « 50 »",
+   "ecran": "popover filtre numérique",
+   "phrase": 25,
+   "mesure": true,
+   "valeur": "50"
+  },
+  {
+   "t": 112.4,
+   "type": "clic",
+   "cible": "bouton « Add filter »",
+   "ecran": "popover filtre numérique",
+   "phrase": 25,
+   "mesure": true
+  },
+  {
+   "t": 115.0,
+   "type": "attente",
+   "cible": "161 lignes : pastille « Seats is greater than 50 »",
+   "ecran": "Accounts filtré",
+   "phrase": 25,
+   "estime": true
+  },
+  {
+   "t": 119.0,
+   "type": "attente",
+   "cible": "curseur au repos, table filtrée",
+   "ecran": "Accounts filtré",
+   "phrase": 26
+  },
+  {
+   "t": 126.4,
+   "type": "attente",
+   "cible": "curseur sur la table (Pretty cool, right?)",
+   "ecran": "Accounts filtré",
+   "phrase": 27,
+   "estime": true
+  },
+  {
+   "t": 126.9,
+   "type": "survol",
+   "cible": "croix de la pastille « Seats is greater than 50 »",
+   "ecran": "Accounts filtré",
+   "phrase": 28,
+   "mesure": true
+  },
+  {
+   "t": 127.2,
+   "type": "clic",
+   "cible": "croix de la pastille « Seats is greater than 50 » : retire le filtre",
+   "ecran": "Accounts filtré",
+   "phrase": 28,
+   "mesure": true
+  },
+  {
+   "t": 129.0,
+   "type": "survol",
+   "cible": "bouton « Filter » de la barre d'outils",
+   "ecran": "Accounts",
+   "phrase": 28,
+   "mesure": true
+  },
+  {
+   "t": 129.25,
+   "type": "clic",
+   "cible": "bouton « Filter » (ouvre la modale « Filter Account by »)",
+   "ecran": "Accounts",
+   "phrase": 28,
+   "mesure": true,
+   "note": "la modale n'est visible qu'à ~134 : trou de montage entre 130 et 134"
+  },
+  {
+   "t": 144.0,
+   "type": "survol",
+   "cible": "ligne « Created At » (Today, Yesterday, Last week, Last month, …)",
+   "ecran": "modale Filter Account by",
+   "phrase": 29,
+   "estime": true
+  },
+  {
+   "t": 149.0,
+   "type": "survol",
+   "cible": "raccourcis de date « Today / Yesterday / Last week / Last month »",
+   "ecran": "modale Filter Account by",
+   "phrase": 29,
+   "estime": true
+  },
+  {
+   "t": 153.5,
+   "type": "survol",
+   "cible": "bouton « … » de la ligne Created At",
+   "ecran": "modale Filter Account by",
+   "phrase": 30,
+   "mesure": true
+  },
+  {
+   "t": 153.8,
+   "type": "clic",
+   "cible": "bouton « … » de Created At -> menu : Last 7 days, Last 30 days, Last 3 months, Last 12 months, Specific dates…, Relative dates…, Exclude…",
+   "ecran": "modale Filter Account by",
+   "phrase": 30,
+   "mesure": true
+  },
+  {
+   "t": 160.0,
+   "type": "survol",
+   "cible": "lignes booléennes Trial Converted / Active Subscription / Legacy Plan (cases True / False)",
+   "ecran": "modale Filter Account by",
+   "phrase": 31,
+   "estime": true
+  },
+  {
+   "t": 163.8,
+   "type": "clic",
+   "cible": "case « False » de Legacy Plan (coche)",
+   "ecran": "modale Filter Account by",
+   "phrase": 31,
+   "estime": true
+  },
+  {
+   "t": 165.5,
+   "type": "clic",
+   "cible": "case « False » de Legacy Plan (décoche)",
+   "ecran": "modale Filter Account by",
+   "phrase": 31,
+   "estime": true
+  },
+  {
+   "t": 168.8,
+   "type": "survol",
+   "cible": "lignes catégories Plan / Source (cases)",
+   "ecran": "modale Filter Account by",
+   "phrase": 32,
+   "estime": true
+  },
+  {
+   "t": 171.8,
+   "type": "clic",
+   "cible": "case « Facebook » de Source",
+   "ecran": "modale Filter Account by",
+   "phrase": 32,
+   "estime": true
+  },
+  {
+   "t": 173.5,
+   "type": "clic",
+   "cible": "case « Google » de Source",
+   "ecran": "modale Filter Account by",
+   "phrase": 32,
+   "estime": true
+  },
+  {
+   "t": 175.0,
+   "type": "clic",
+   "cible": "cases Facebook et Google décochées (une ou deux actions, non mesurées)",
+   "ecran": "modale Filter Account by",
+   "phrase": 32,
+   "estime": true
+  },
+  {
+   "t": 177.0,
+   "type": "survol",
+   "cible": "lignes Seats (between), Email (contains), First Name (is) : filtres numériques et texte",
+   "ecran": "modale Filter Account by",
+   "phrase": 33,
+   "estime": true
+  },
+  {
+   "t": 184.0,
+   "type": "attente",
+   "cible": "modale ouverte, curseur immobile",
+   "ecran": "modale Filter Account by",
+   "phrase": 34,
+   "estime": true
+  },
+  {
+   "t": 190.0,
+   "type": "attente",
+   "cible": "incrustation « Let's filter to find accounts from: 1- last year, 2- active accounts, 3- invited, 4- basic Plan »",
+   "ecran": "modale Filter Account by",
+   "phrase": 35,
+   "mesure": true
+  },
+  {
+   "t": 203.6,
+   "type": "clic",
+   "cible": "bouton « … » de Created At",
+   "ecran": "modale Filter Account by",
+   "phrase": 36,
+   "mesure": true
+  },
+  {
+   "t": 205.5,
+   "type": "survol",
+   "cible": "option « Last 12 months »",
+   "ecran": "menu de dates",
+   "phrase": 36,
+   "mesure": true
+  },
+  {
+   "t": 205.75,
+   "type": "clic",
+   "cible": "option « Last 12 months » (champ devient « Previous 12 Months »)",
+   "ecran": "menu de dates",
+   "phrase": 36,
+   "mesure": true
+  },
+  {
+   "t": 213.5,
+   "type": "clic",
+   "cible": "case « True » de Active Subscription",
+   "ecran": "modale Filter Account by (zoom 1,58)",
+   "phrase": 37,
+   "estime": true
+  },
+  {
+   "t": 216.0,
+   "type": "survol",
+   "cible": "lignes Plan et Source",
+   "ecran": "modale Filter Account by (zoom 1,58)",
+   "phrase": 38,
+   "estime": true
+  },
+  {
+   "t": 220.0,
+   "type": "clic",
+   "cible": "case « Basic » de Plan",
+   "ecran": "modale Filter Account by (zoom 1,58)",
+   "phrase": 39,
+   "estime": true
+  },
+  {
+   "t": 223.0,
+   "type": "clic",
+   "cible": "case « Invite » de Source",
+   "ecran": "modale Filter Account by (zoom 1,58)",
+   "phrase": 39,
+   "estime": true
+  },
+  {
+   "t": 226.0,
+   "type": "attente",
+   "cible": "modale : 4 filtres posés (Created At Previous 12 Months, Active Subscription True, Plan Basic, Source Invite) sans requête",
+   "ecran": "modale Filter Account by",
+   "phrase": 40,
+   "estime": true
+  },
+  {
+   "t": 235.0,
+   "type": "attente",
+   "cible": "modale avec les filtres, curseur au repos",
+   "ecran": "modale Filter Account by",
+   "phrase": 41,
+   "estime": true
+  },
+  {
+   "t": 246.5,
+   "type": "survol",
+   "cible": "bouton « Apply filters »",
+   "ecran": "modale Filter Account by",
+   "phrase": 42,
+   "mesure": true
+  },
+  {
+   "t": 247.0,
+   "type": "clic",
+   "cible": "bouton « Apply filters »",
+   "ecran": "modale Filter Account by",
+   "phrase": 42,
+   "mesure": true
+  },
+  {
+   "t": 253.3,
+   "type": "attente",
+   "cible": "résultat : 6 lignes, 4 pastilles (« Created At is in the previous 12 months », « Active Subscription is true », « Plan is Basic », « Source is Invite »), « Showing 6 rows »",
+   "ecran": "Accounts filtré (4 filtres)",
+   "phrase": 43
+  },
+  {
+   "t": 262.0,
+   "type": "survol",
+   "cible": "colonne Created At : dates 2023 et 2024 (zoom x2 à 262)",
+   "ecran": "Accounts filtré zoomé",
+   "phrase": 44,
+   "estime": true
+  },
+  {
+   "t": 265.0,
+   "type": "attente",
+   "cible": "curseur sur « October 8, 2023, 3:07 PM »",
+   "ecran": "Accounts filtré zoomé",
+   "phrase": 45,
+   "estime": true
+  },
+  {
+   "t": 271.8,
+   "type": "clic",
+   "cible": "pastille « Created At is in the previous 12 months »",
+   "ecran": "Accounts filtré",
+   "phrase": 46,
+   "estime": true
+  },
+  {
+   "t": 274.0,
+   "type": "survol",
+   "cible": "onglets « Past / Current / Next » du sélecteur de date (Past actif)",
+   "ecran": "popover de date",
+   "phrase": 47,
+   "estime": true
+  },
+  {
+   "t": 275.75,
+   "type": "clic",
+   "cible": "liste d'unités (« months »)",
+   "ecran": "popover de date",
+   "phrase": 47,
+   "mesure": true
+  },
+  {
+   "t": 277.0,
+   "type": "clic",
+   "cible": "option « years » (liste : minutes, hours, days, weeks, months, quarters, years)",
+   "ecran": "popover de date",
+   "phrase": 47,
+   "mesure": true
+  },
+  {
+   "t": 278.4,
+   "type": "clic",
+   "cible": "champ nombre (valeur 12)",
+   "ecran": "popover de date",
+   "phrase": 47,
+   "estime": true
+  },
+  {
+   "t": 279.0,
+   "type": "saisie",
+   "cible": "champ nombre : « 1 » (remplace 12)",
+   "ecran": "popover de date",
+   "phrase": 47,
+   "estime": true,
+   "valeur": "1"
+  },
+  {
+   "t": 282.0,
+   "type": "attente",
+   "cible": "libellé « Jan 1 - Dec 31, 2023 » sous le champ",
+   "ecran": "popover de date",
+   "phrase": 48,
+   "estime": true
+  },
+  {
+   "t": 287.0,
+   "type": "clic",
+   "cible": "bouton « Update filter »",
+   "ecran": "popover de date",
+   "phrase": 49,
+   "estime": true
+  },
+  {
+   "t": 289.0,
+   "type": "attente",
+   "cible": "8 lignes, pastille « Created At is in the previous year », 3 autres pastilles",
+   "ecran": "Accounts filtré",
+   "phrase": 50
+  },
+  {
+   "t": 294.0,
+   "type": "survol",
+   "cible": "barre de pastilles de filtre",
+   "ecran": "Accounts filtré",
+   "phrase": 51,
+   "estime": true
+  },
+  {
+   "t": 296.0,
+   "type": "clic",
+   "cible": "pastille « Active Subscription is true » -> popover True / False, bouton « Update filter »",
+   "ecran": "Accounts filtré",
+   "phrase": 51,
+   "estime": true
+  },
+  {
+   "t": 298.0,
+   "type": "clic",
+   "cible": "pastille « Plan is Basic » -> liste Basic/Business/Premium, « Update filter »",
+   "ecran": "Accounts filtré",
+   "phrase": 51,
+   "estime": true
+  },
+  {
+   "t": 300.0,
+   "type": "clic",
+   "cible": "pastille « Source is Invite » -> liste Invite/Facebook/Google/Twitter, « Update filter »",
+   "ecran": "Accounts filtré",
+   "phrase": 51,
+   "estime": true
+  },
+  {
+   "t": 301.4,
+   "type": "attente",
+   "cible": "curseur au repos, table filtrée",
+   "ecran": "Accounts filtré",
+   "phrase": 52
+  },
+  {
+   "t": 303.0,
+   "type": "attente",
+   "cible": "table filtrée, fin de la démo",
+   "ecran": "Accounts filtré",
+   "phrase": 53
+  },
+  {
+   "t": 307.0,
+   "type": "attente",
+   "cible": "table filtrée, face cam",
+   "ecran": "Accounts filtré",
+   "phrase": 54
+  },
+  {
+   "t": 314.2,
+   "type": "attente",
+   "cible": "face cam puis fondu vers la carte de fin (logo Metabase) à 316,9-318",
+   "ecran": "Accounts filtré",
+   "phrase": 55,
+   "mesure": true
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_retenus": [
+  [
+   42.45,
+   43.0,
+   61.9,
+   62.4,
+   2.0
+  ],
+  [
+   66.35,
+   66.8,
+   69.45,
+   70.0,
+   2.76
+  ],
+  [
+   74.15,
+   74.7,
+   90.45,
+   91.0,
+   2.0
+  ],
+  [
+   101.45,
+   102.0,
+   113.9,
+   114.3,
+   2.0
+  ],
+  [
+   135.65,
+   136.2,
+   199.65,
+   200.3,
+   1.654
+  ],
+  [
+   216.75,
+   217.3,
+   225.0,
+   225.55,
+   1.577
+  ],
+  [
+   261.55,
+   262.1,
+   267.35,
+   267.9,
+   2.0
+  ],
+  [
+   272.85,
+   273.4,
+   287.7,
+   288.3,
+   1.691
+  ]
+ ],
+ "centres_fixes_px": [
+  [
+   482,
+   112
+  ],
+  [
+   1562,
+   967
+  ],
+  [
+   426,
+   218
+  ],
+  [
+   1081,
+   343
+  ],
+  [
+   984,
+   328
+  ],
+  [
+   985,
+   916
+  ],
+  [
+   1105,
+   296
+  ],
+  [
+   499,
+   165
+  ]
+ ],
+ "zooms_note": "Mesuré par SIFT + RANSAC (échelle exacte) frame par frame ; entrée/sortie à 0,1 s près (entrée ~0,5 s, sortie ~0,4-0,5 s). Centre = point fixe de la similitude en px de la vidéo 1920x1080 ; centres_fenetre normalisé dans fenetre_ref. Zoom 4 (101,4-114,1) : l'estimation de facteur est peu fiable pendant 102-109 (peu d'inliers) mais cohérente (x2,0) aux deux bouts ; sortie estimée. Zoom 2 : facteur x2,76 centre coin bas-droit (pied de table « Showing 464 rows »). Zoom 5 : x1,654 pendant toute la modale Filter (135,7-199,7) sans mouvement de caméra ; le défilement de la modale (2:49) n'est pas un mouvement de caméra. Les zooms n'apparaissent que sur la fenêtre d'appli (hors carte titre).",
+ "zooms_ecartes": [
+  [
+   42.4,
+   42.8,
+   322.8,
+   322.9,
+   1.769,
+   "faux positif du détecteur automatique (une seule plage 42-323) : fenêtre non centrée, il confond les zooms et la modale ; remplacé par les 8 zooms mesurés"
+  ]
+ ],
+ "titres": [
+  [
+   138.0,
+   143.0,
+   "Filter Account by / Column name (cadre pointillé bleu sur la colonne des noms)"
+  ],
+  [
+   140.0,
+   143.5,
+   "Filtering options (cadre pointillé bleu sur les options)"
+  ],
+  [
+   144.0,
+   157.5,
+   "Date columns (crochet jaune sur Created At / Trial Ends At / Canceled At)"
+  ],
+  [
+   159.5,
+   167.5,
+   "Boolean columns (crochet jaune sur les 3 colonnes booléennes)"
+  ],
+  [
+   169.5,
+   175.5,
+   "Categories columns (crochet jaune sur Plan / Source)"
+  ],
+  [
+   190.0,
+   201.5,
+   "Let's filter to find accounts from: (190) puis 1- last year (~191,5) 2- active accounts (~195,5) 3- invited (~197,5) 4- basic Plan (~199,5)"
+  ]
+ ],
+ "titres_note": "Instants estimés sur planches à 2 s (±1 s) ; l'incrustation 3:10 empile 4 lignes jaunes qui restent jusqu'à ~201,5.",
+ "coupes": [
+  [
+   6.8,
+   "fondu enchaîné carte titre -> fenêtre Accounts avec face cam (6,8-8,7)"
+  ],
+  [
+   62.0,
+   "table filtrée Active Subscription is true (chargement DOING SCIENCE à ~61,5)"
+  ],
+  [
+   90.0,
+   "filtre First Name is Clay appliqué (chargement)"
+  ],
+  [
+   94.3,
+   "saut non expliqué : 3 lignes Clay -> table non filtrée à 100 (retrait du filtre hors champ, ~94-100)"
+  ],
+  [
+   113.0,
+   "chargement Seats > 50"
+  ],
+  [
+   127.5,
+   "retrait du filtre Seats (chargement)"
+  ],
+  [
+   130.0,
+   "trou de montage : bouton Filter pressé à 129,25, modale seulement visible à ~134 (planche 2:14)"
+  ],
+  [
+   201.5,
+   "fin zoom modale, retour plan large avec modale Filter Account by"
+  ],
+  [
+   248.0,
+   "modale Apply filters -> résultats 6 lignes (chargement ~247,5)"
+  ],
+  [
+   272.0,
+   "clic sur la pastille de date : flou de transition (~272)"
+  ],
+  [
+   288.5,
+   "Update filter -> 8 lignes"
+  ],
+  [
+   316.9,
+   "fondu enchaîné vers la carte de fin (316,9-318)"
+  ]
+ ],
+ "fondus_note": "Intro : title card -> app (6,8-8,7) ; fin : app -> carte logo (316,9-318,0). Mesuré par différence d'images à 4 images/s.",
+ "face_cam_seule": [],
+ "face_cam": "médaillon rond en bas à droite de la fenêtre (x≈1500-1740, y≈760-1060), visible de ~7,3 à ~317,4 (fondu avec l'app), jamais seule",
+ "carte_fin": [
+  318.0,
+  323.0
+ ],
+ "carte_titre": [
+  0.0,
+  6.8
+ ],
+ "objets_metabase": {
+  "instance": "Metabase récent (modale « Filter Account by » avec recherche de colonne et bouton « Apply filters » ; en-tête « Filter / Summarize » ; indicateur « Showing first 2,000 rows » ; chargement « DOING SCIENCE… »). Version ≈ 0.5x. Fenêtre de démo seulement ; aucune barre latérale ni nom d'utilisateur visible.",
+  "base": "Sample Database (nouvelle version : tables Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews)",
+  "table_utilisee": "Accounts (Sample Database) ouverte directement en vue table (clic depuis Browse / New > Question), non enregistrée",
+  "colonnes_visibles_table": [
+   "ID",
+   "First Name",
+   "Last Name",
+   "Active Subscription",
+   "Plan",
+   "Source",
+   "Seats",
+   "Created At",
+   "Trial Ends At",
+   "Canceled At",
+   "Trial Converted"
+  ],
+  "colonnes_modale_filtre": [
+   "Created At",
+   "Trial Ends At",
+   "Canceled At",
+   "Trial Converted",
+   "Active Subscription",
+   "Legacy Plan",
+   "Plan",
+   "Source",
+   "Country",
+   "Seats",
+   "Email",
+   "First Name"
+  ],
+  "plan_valeurs": [
+   "Basic",
+   "Business",
+   "Premium"
+  ],
+  "source_valeurs": [
+   "Facebook",
+   "Google",
+   "Invite",
+   "Twitter"
+  ],
+  "resultats_attendus_originaux": {
+   "Active Subscription = true": "464 lignes",
+   "First Name is Clay": "3 lignes (Clay Johnston, Clay Leannon, Clay Pfannerstill)",
+   "Seats > 50": "161 lignes",
+   "4 filtres (previous 12 months, Active true, Basic, Invite)": "6 lignes (Arden Jael, Ernestina Garfield, Kade Rob, Emiliano Durgan, Leonardo Langworth, Vito Eichmann)",
+   "previous year": "8 lignes (Kyler Allsworth, Myles Brekke, Serena Langosh, Everett Effertz + 4 des précédentes), tous créés en 2023"
+  },
+  "objets_enregistres": "aucun : pas de question, modèle, tableau de bord ni collection visibles",
+  "ATTENTION_date": "Les filtres relatifs « Previous 12 months » (affiché Jun 1, 2023 - May 31, 2024) et « Previous year » (Jan 1 - Dec 31, 2023) supposent une date système en JUIN 2024. Metabase les évalue côté serveur (horloge de la JVM) : rejoué en 2026, « Previous 12 months » donnerait 0 ligne. Prévoir un horloge figée au conteneur Metabase (libfaketime ~2024-06-15) ou adapter la démo (PROCEDURE §3 bis) et le texte."
+ },
+ "transcription_notes": "Erreurs Whisper à corriger à la traduction : « Semper database » = Sample Database ; « Merebase / meta base » = Metabase ; « Abit » = (prénom de l'orateur, à vérifier) ; « seats cutting » = Seats column ; « created ad » = Created At ; « active accounts to true » = Active Subscription à True ; « 2023 at the end » = Dec 31, 2023 ; « Let's update filter » = Update filter.",
+ "actions_note": "Mesurés à 0,25 s sur l'original (4 images/s, champ mesure=true) : clic cellule true 51,0 ; clic = 60,5 ; en-tête First Name 74,2 ; Filter by this column 75,5 ; option Is 86,25 ; champ 87,0 ; saisie Clay 88,0-88,5 ; suggestion 89,25 ; Add filter 90,0 ; en-tête Seats 101,5 ; Filter by this column 102,75 ; saisie 50 à 111,5 ; Add filter 112,4 ; croix pastille Seats 127,2 ; bouton Filter 129,25 ; bouton … 153,8 et 203,6 ; Last 12 months 205,75 ; Apply filters 247,0 ; liste unités 275,75 ; years 277,0. t d'un clic = instant du clic ; t d'un survol = arrivée du curseur. Tous les autres t sont ESTIMÉS sur planches à 2 s (±1 s) : hovers d'en-têtes 24-34, croix du filtre Active Subscription 72,3, ouverture de la liste d'opérateurs 76 et 104, choix Greater than 107,5, cases de la modale (164-176 ; 213,5 ; 220 ; 223), pastille de date 271,8, saisie de 1 (279), Update filter 287,0, pastilles 296-300. Entre 94 et 100 le retrait du filtre First Name n'a pas été vu (non mesuré).",
+ "verification": "phrases=56, actions=95, actions mesurées à 0,25 s=34, zooms retenus=8, 56 phrases couvertes par au moins une action"
+}

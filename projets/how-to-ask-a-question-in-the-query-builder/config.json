@@ -1,0 +1,93 @@
+{
+ "titre": "How to ask a question in the query builder | Getting started with Metabase",
+ "source": "videos_en/003_Debutant_How_to_ask_a_question_in_the_query_builder_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 245.4,
+  "fenetre_largeur": 1472,
+  "fenetre_haut": 100,
+  "zooms": [
+   [
+    0,
+    0,
+    53.4,
+    53.9,
+    800,
+    450,
+    1.30435
+   ],
+   [
+    112.6,
+    112.9,
+    125.9,
+    126.4,
+    "auto",
+    null,
+    1.948
+   ],
+   [
+    132.8,
+    133.1,
+    142.3,
+    142.8,
+    197,
+    375,
+    1.817
+   ],
+   [
+    162.9,
+    163.1,
+    166.6,
+    167.0,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    225.0,
+    225.4,
+    228.6,
+    228.8,
+    "auto",
+    null,
+    1.465
+   ],
+   [
+    239.6,
+    240.4,
+    246.0,
+    247.0,
+    800,
+    450,
+    1.30435
+   ]
+  ],
+  "fondu_fin": [
+   400,
+   401
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] ; zooms 2-5 = detecter_zooms.py (storyboard.json) ; 1er et dernier = plein écran (1920 / fenetre_largeur) pour l'intro animée et la carte de fin ; zoom 3 (132,8 s) : centre auto (197, 402) remonté à y=375 pour garder une marge au-dessus de « Fonctions de base » (QA)",
+  "_fondu_fin": "pas de fondu de fenêtre : la carte de fin est jouée dans la page (scenes_metabase.js > fin), en plein écran"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}

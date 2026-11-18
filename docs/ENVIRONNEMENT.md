@@ -67,7 +67,8 @@ python3 outils/doublage/assembler_voix.py ...   # puis la même suite que pour l
 
 - Le script saute les clips déjà présents : relancer après une coupure ne refacture pas les répliques déjà faites.
 - Il retire les « » du texte avant la synthèse.
-- **Non testé de bout en bout** dans la session d'origine. Tester d'abord sur une réplique (copier une seule réplique dans un JSON temporaire).
+- **Testé de bout en bout** sur la vidéo 002 (64 répliques, `--modele eleven_v4`, offre Creator) : une prise par réplique, aucune erreur. Toujours tester d'abord sur une réplique (copier une seule réplique dans un JSON temporaire).
+- La clé se range de préférence comme **secret réseau** de l'environnement (hôte `api.elevenlabs.io`, en-tête `xi-api-key`), jamais dans le dépôt ni dans une variable d'environnement en clair.
 
 ## 6. Sous-agents, quel que soit l'outil
 
