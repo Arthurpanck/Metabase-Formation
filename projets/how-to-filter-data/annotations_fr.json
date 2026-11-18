@@ -1,0 +1,21 @@
+{
+ "_doc": "Textes FR des incrustations de l'original (Column name, Filtering options, Date columns, Boolean columns, Categories columns, Let's filter to find accounts from: 1- last year 2- active accounts 3- invited 4- basic Plan, carte-titre Getting started / How to filter data in Metabase), adaptés à l'écran FR de Metabase 0.65.6 : date = 24 mois précédents, valeur de formule Basic laissée en anglais comme à l'écran.",
+ "colonnes": "Nom de colonne",
+ "options": "Options de filtrage",
+ "dates": "Colonnes de date",
+ "booleens": "Colonnes booléennes",
+ "categories": "Colonnes de catégories",
+ "liste_titre": "Filtrons pour trouver les comptes :",
+ "liste": [
+  "1- des 24 derniers mois",
+  "2- actifs",
+  "3- invités",
+  "4- en formule Basic"
+ ],
+ "intro_surtitre": "Premiers pas",
+ "intro_titre": [
+  "Filtrer des",
+  "données dans",
+  "Metabase"
+ ]
+}

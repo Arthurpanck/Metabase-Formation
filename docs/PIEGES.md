@@ -97,15 +97,63 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
 
-## Ajouts v4 (« How to summarize data », Metabase 0.65.6)
+## Ajouts v4 (« How to explore data in Metabase », 002)
 | Symptôme | Cause | Solution |
 |---|---|---|
-| Après un choix dans le menu de la pastille d'agrégation (« Nombre de lignes », « Total »…), le menu **reste ouvert** et masque le panneau « Regrouper par » | comportement 0.65.6 (le menu ne se ferme pas tout seul quand le clic est natif et rapide) | si le menu (`getByRole('dialog')` visible) est encore là 0,5 s après : `Escape`, invisible à l'image |
-| Le clic suivant sur la pastille **n'ouvre pas** le menu | la pastille reste `aria-expanded="true"` : le 1er clic ne fait que la « refermer » | avant le clic minuté : si `aria-expanded` vaut `true` sans menu visible, `dispatchEvent('click')` (n'anime pas le curseur) |
-| `getByRole('dialog')` sans filtre vise un menu déjà fermé | les fenêtres Mantine restent dans le DOM | `.filter({ visible: true }).last()` |
-| La page « Bases de données » (et la table ouverte depuis elle) affiche la **barre de navigation de gauche**, absente de l'original | Parcourir ouvre la navigation | raccourci clavier `[` juste après l'arrivée sur la page, avant `anchor()` |
-| `zoneGraphique()` par `main svg` vise une icône | le premier `svg` de la page est une icône de bouton | prendre les **marqueurs** de la courbe : `path` carrés de 4 à 16 px dans le `svg` de plus de 400 px de large, triés par x (voir `points()` dans `projets/how-to-summarize-data/scenes.js`) |
-| Infobulle ECharts absente après un survol de point | un seul `mouse.move` ne la déclenche pas toujours | 4-5 petits mouvements de ±1 px après l'arrivée |
-| Colonne hors champ (table Accounts plus large en 0.65) | nouvelles colonnes de la base d'exemple | défilement horizontal (`mouse.wheel(80, 0)`) pendant une phrase sans action, avant le survol |
-| Titre attendu introuvable (`/Created At : Année/`) | le titre Metabase est « Created At: Année » (pas d'espace avant « : ») | regex tolérante `/Created At ?: Année/` ; une attente `.catch()` de 20 s fausse passe inaperçue en `--debug` : surveiller les durées de scène |
-| Face cam plein cadre au début et texte incrusté (questions bleues) dans l'original | pas d'écran Metabase à rejouer | **cartes** de montage (`montage.cartes` de `composer.py`) : carte de titre, PNG transparents, carte de fin |
+| Page « Modèles » : « Search Index not found » après création de modèles par API | index de recherche pas encore reconstruit | `POST /api/search/force-reindex` à la fin de `preparer_donnees.py` |
+| La palette (Ctrl+K) affiche « Aucun élément récent » malgré `POST /api/activity/recents` | la palette ne montre que les **consultations** (`context=views`) ; l'API n'accepte que `context: selection` | visiter réellement les pages dans le navigateur pendant la mise en place (ou dans un 2ᵉ navigateur headless, même compte, pendant une prise) ; puis **attendre** que `/api/activity/recents?context=views` les renvoie (cache ≈ 20 s) |
+| Accueil jamais filmé, palette vide figée de 0 à 15 s | la mise en place (visites + attente) consomme l'horloge du tempo : `at(14.84)` rend la main tout de suite, `anchor(0)` et l'action suivante tombent au même instant réel | `M.recaler(t)` (moteur.js) juste avant `anchor(t)` après toute mise en place ou attente longue |
+| Saisie « order » en rafale (5 lettres en 34 ms) dans la vidéo | même cause : retard de 25 s après l'attente des récents, la frappe rythmée par `at()` ne s'étale plus | `M.recaler(149.7)` avant Ctrl+K ; anchor à l'affichage des résultats (`await at(T); anchor(T)` après l'attente) |
+| `PUT /api/database/1` → 400 « La base de données d'exemple ne peut pas être modifiée » | base d'exemple en lecture seule | ne pas traduire sa description ; les tables et colonnes restent modifiables |
+| `glossaire.py --ecran` bloque un libellé pourtant visible (« Uploader des données vers Exemples ») | les **infobulles** n'apparaissent pas dans l'arbre d'accessibilité capturé (le bouton s'appelle « Importer des données ») | reformuler sans « » (« l'icône nuage permet d'uploader des données ») plutôt que citer |
+| Connecteur MCP ElevenLabs absent après un redémarrage du conteneur (erreur 400 à la reconnexion) | côté connecteur | `generer_voix_api.py` (API REST, clé de l'utilisateur hors dépôt) : **testé de bout en bout**, 1 prise par réplique, modèle `eleven_v4` disponible |
+| Docker arrêté après un redémarrage du processus de la session | conteneurs gardés, démon tué | `nohup dockerd &` puis `docker start metabase` (données intactes, ≈ 1 min) |
+| Sous-agents arrêtés par une limite d'API | — | les relancer par message (SendMessage) : ils reprennent leur travail sauvegardé |
+| Planches `planches.sh` à 2 s décalées d'≈ +1 s | arrondi du filtre fps | instants toujours relevés à 4 i/s (`-ss T -vf fps=4`) |
+## Ajouts v5 (« How to filter data », 004, Metabase 0.65.6)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `detecter_zooms.py` ne trouve qu'un faux zoom couvrant toute la vidéo | face cam et fenêtre de l'original qui bougent | vérifier chaque zoom à l'œil ; remesurer par appariement SIFT entre images (sous-agent Analyse) |
+| Clic sur une cellule en retard de ~1 s, tableau qui défile tout seul | la carte d'infos d'un en-tête survolé (« valeurs distinctes ») reste ouverte tant que le curseur est dessus et masque les cellules | après un survol d'en-tête, éloigner le curseur hors de la carte (une ligne plus bas, autre colonne), attendre `getByText('valeurs distinctes')` caché |
+| `getByRole('dialog')` ne trouve pas le menu d'une cellule | le popover « Filtrer par cette valeur » n'est pas un dialog | `page.getByRole('button', {name:'=', exact:true})` |
+| Opérateurs de filtre introuvables par `option` | ce sont des `menuitem` ; le bouton s'appelle « Opérateur de filtre » | `getByRole('button',{name:'Opérateur de filtre'})` puis `getByRole('menuitem',{name:'Supérieur à'})` |
+| « Échap » ferme tout le popover de filtre | | choisir une option au lieu d'Échap ; `typeLines` envoie Échap : taper avec `keyboard.insertText` |
+| Filtre relatif « 12 derniers mois » vide ou presque | données d'exemple 0.65.6 de 2020 à 2031 | calculer les comptes par API avant d'écrire le scénario et choisir une plage qui garde le récit |
+| Bandes horizontales sur le fond uni (fin de vidéo) | dégradé de quelques niveaux de gris seulement | tramage fixe du fond dans `composer.py` (fait) |
+
+## Ajouts v6 (« How to ask a question in the query builder », 003, Metabase 0.65.6)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| La fenêtre du filtre se ferme pendant la saisie d'une valeur | `typeLines` envoie Échap après chaque ligne (prévu pour CodeMirror) | dans un champ de formulaire, `page.keyboard.type('200', {delay})` |
+| Le chargement de la page suivante est étiré jusqu'à l'action suivante (contenu ancien affiché pendant une transition) | `composer.py` ignore une ancre à moins de 0,05 s de la précédente | espacer les ancres de ≥ 0,06 s (ex. `anchor(53.4)` avant `goto`, `anchor(53.46)` après le rendu) |
+| « On fait de la science… » visible après « Voir ces enregistrements » | la pastille de filtre apparaît avant les lignes | attendre `[data-testid="cell-data"]` avant l'ancre |
+| Animation d'habillage (titres, schémas animés) sans interface Metabase | ce n'est pas de l'interface : rien à rejouer dans Metabase | la recréer en HTML (`projets/<slug>/intro/`), servie sur l'origine de Metabase par `page.route`, pilotée par `window.etape()` aux instants de l'original ; plein écran au montage par un zoom ×(1920 / `fenetre_largeur`) centré (800, 450) ; `composer.py` supprime alors les coins arrondis |
+| « Éléments récents » vide pour un compte neuf | l'historique est par utilisateur | ouvrir les tables voulues avec le compte neuf avant la prise (`recents.js`, sans tempo) |
+| SQL natif « no such column » sur la base d'exemple | la base d'exemple 0.65.6 est en SQLite | privilégier les requêtes MBQL (`/api/dataset` type `query`) dans les scripts |
+| Fenêtre de montage trop large par rapport à l'original | `fenetre_largeur` reprise du projet de référence | la prendre dans `storyboard.json > fenetre_ref` (ici 1472 px) |
+## Ajouts v7 (vidéo 005 « How to summarize data »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `installer.sh` reste sur « == Python » plusieurs minutes, `pip` à 0 % de CPU | `pip install -q` bloqué sans message | tuer le `pip`, relancer `pip install -r requirements.txt` sans `-q` (1 min) |
+| Zoom collé au bord droit de l'écran, alors que l'original garde une marge | les centres de `detecter_zooms.py` sont des **points fixes**, pas des centres d'écran | `montage.zoom_point_fixe: true` et centre = `centres_fenetre` × viewport |
+| Face cam plein cadre / carte de titre dans l'original | rien à rejouer dans Metabase | `montage.fondu_debut` + titres sur le fond (style par titre) |
+| Question bleue incrustée illisible sur le contenu | titre trop petit, voile trop transparent | `sur_fenetre`, `boite`, ~100 px, 2 lignes, `boite_opacite` 0,93 |
+| Clips MCP non téléchargeables (403 sur `elevenlabsusercontent.com`) | hôte absent de l'environnement | API REST (`generer_voix_api.py`, clé injectée par le proxy : `ELEVENLABS_API_KEY=x`), une prise par réplique |
+| Données « décalées » par rapport à l'original (2027 au lieu de 2024) | la base d'exemple suit la date du jour (+3 ans ici) | la voix suit l'écran : donner les années réelles au traducteur (NOTES des scénarios) |
+| En 0.65, la liste des fonctions / le sélecteur de colonne restent ouverts après un choix | comportement 0.65 | `Escape` juste après le clic, seulement si un `dialog` est visible |
+| Infobulle d'un point ECharts qui se referme 0,2 s après l'arrivée | arrivée directe depuis un autre point | s'arrêter 16 px sous le point ~350 ms puis monter dessus ; vérifier l'infobulle et réapprocher |
+| L'orchestrateur attend pour rien | boucle d'attente sur un fichier que les sous-agents n'écrivent pas | attendre les notifications de fin des sous-agents |
+
+## Ajouts v8 (005, version retenue « Résumer des données »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| **Deux sessions ont traduit la même vidéo en parallèle** (005), même dossier `projets/<slug>/` : conflit à la fusion | aucune réservation de la vidéo | avant de commencer, `git fetch` et vérifier `videos_fr/README.md` et `projets/` sur `main` ; en cas de doublon, comparatif **à l'aveugle** par un juge (Opus `high`), on garde la meilleure (RETEX §14) |
+| Clics 0,5 à 1,3 s trop tôt alors que l'arrivée du curseur est juste | l'original **marque un temps** sur la cible avant de cliquer ; le storyboard ne donnait que l'arrivée | relever séparément l'arrivée et le clic (4 i/s) ; `hoverAt(arrivée)` puis `clickAt(clic, …, { dur: 0.1 })` |
+| Le clic sur la pastille d'agrégation **n'ouvre pas** le menu | la pastille reste `aria-expanded="true"` après un choix : le 1er clic ne fait que la « refermer » | si `aria-expanded` vaut `true` sans menu visible : `dispatchEvent('click')` (n'anime pas le curseur), puis le clic minuté |
+| `getByRole('dialog')` vise un menu déjà fermé | les fenêtres Mantine restent dans le DOM | `.filter({ visible: true }).last()` |
+| La barre de navigation de gauche s'ouvre (page « Bases de données », table ouverte depuis elle) | Parcourir ouvre la navigation | raccourci clavier `[` juste après l'arrivée sur la page, avant `anchor()` |
+| Positions sur une courbe (glissé, survol de points) | coordonnées fragiles | marqueurs ECharts : `path` carrés de 4 à 16 px dans le `svg` de plus de 400 px, triés par x (`points()` de `projets/how-to-summarize-data/scenes.js`) |
+| Pays à survoler sur la carte | pas de sélecteur | balayer une grille en `--debug` et chercher le nom du pays dans le DOM (infobulle) |
+| Attente `.catch()` de 20 s sur un titre (« Created At: Année ») | pas d'espace avant « : » dans le titre Metabase | regex tolérante `/Created At ?: Année/` ; surveiller la durée des scènes en `--debug` |
+| Flèches, ellipse, questions de l'original par-dessus un écran qui bouge ou est zoomé | annotations de post-production | **cartes transparentes** (`montage.cartes` en forme courte `[debut, fin, "x.png", fondu]`, PNG RGBA) ; pendant un zoom, position = transformation de la caméra (centre explicite) |
+| Une phrase dite trop tôt par rapport au clic qu'elle annonce | réplique longue sur plusieurs actions | **découper le clip déjà généré** aux silences (horodatage Whisper) et poser les morceaux comme répliques séparées : aucun crédit |
