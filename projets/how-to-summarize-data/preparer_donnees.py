@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Données propres à CETTE vidéo (« How to summarize data ») : l'original part de tables brutes de la base d'exemple
-(Orders, Accounts) et n'enregistre rien ; il n'y a donc aucun objet à recréer.
-  python3 preparer_donnees.py            # note les questions / tableaux de bord existants -> ids.json
-  python3 preparer_donnees.py --reset    # avant CHAQUE prise : supprime tout ce qui a été créé depuis
+"""Données propres à CETTE vidéo (« How to summarize data ») : l'original part de la base d'exemple seule
+(tables Orders et Accounts), sans question ni tableau de bord préexistant. Rien à créer : on note seulement
+l'état initial pour pouvoir le restaurer.
+  python3 preparer_donnees.py            # une fois -> ids.json (plus grand id de question existant)
+  python3 preparer_donnees.py --reset    # avant CHAQUE prise : supprime les questions/tableaux de bord créés depuis
 Nécessite ../../outils/metabase/session.txt (ou MB_SESSION_FILE).
 """
 import json, os, sys, urllib.request
@@ -14,13 +15,17 @@ def api(m, p, b=None):
                                headers={'X-Metabase-Session': sid, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(r) as x:
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
+
 ids_path = os.path.join(HERE, 'ids.json')
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
     for c in api('GET', '/card'):
-        if c['id'] not in ids['cards']: api('DELETE', f"/card/{c['id']}")
+        if c['id'] > ids['max_card']: api('DELETE', f"/card/{c['id']}")
     for d in api('GET', '/dashboard'):
-        if d['id'] not in ids['dashboards']: api('DELETE', f"/dashboard/{d['id']}")
+        if d['id'] > ids['max_dash']: api('DELETE', f"/dashboard/{d['id']}")
     print('reset ok'); sys.exit()
-json.dump({"cards": [c['id'] for c in api('GET', '/card')], "dashboards": [d['id'] for d in api('GET', '/dashboard')]}, open(ids_path, 'w'))
-print('ok', open(ids_path).read()[:200])
+
+ids = {"max_card": max([c['id'] for c in api('GET', '/card')] or [0]),
+       "max_dash": max([d['id'] for d in api('GET', '/dashboard')] or [0])}
+json.dump(ids, open(ids_path, 'w'))
+print('ok', ids)

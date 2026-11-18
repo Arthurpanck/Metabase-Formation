@@ -143,12 +143,37 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | En 0.65, la liste des fonctions / le sélecteur de colonne restent ouverts après un choix | comportement 0.65 | `Escape` juste après le clic, seulement si un `dialog` est visible |
 | Infobulle d'un point ECharts qui se referme 0,2 s après l'arrivée | arrivée directe depuis un autre point | s'arrêter 16 px sous le point ~350 ms puis monter dessus ; vérifier l'infobulle et réapprocher |
 | L'orchestrateur attend pour rien | boucle d'attente sur un fichier que les sous-agents n'écrivent pas | attendre les notifications de fin des sous-agents |
-## Ajouts v8 (vidéo 007 « Creating bar charts »)
+
+## Ajouts v8 (005, version retenue « Résumer des données »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| **Deux sessions ont traduit la même vidéo en parallèle** (005), même dossier `projets/<slug>/` : conflit à la fusion | aucune réservation de la vidéo | avant de commencer, `git fetch` et vérifier `videos_fr/README.md` et `projets/` sur `main` ; en cas de doublon, comparatif **à l'aveugle** par un juge (Opus `high`), on garde la meilleure (RETEX §14) |
+| Clics 0,5 à 1,3 s trop tôt alors que l'arrivée du curseur est juste | l'original **marque un temps** sur la cible avant de cliquer ; le storyboard ne donnait que l'arrivée | relever séparément l'arrivée et le clic (4 i/s) ; `hoverAt(arrivée)` puis `clickAt(clic, …, { dur: 0.1 })` |
+| Le clic sur la pastille d'agrégation **n'ouvre pas** le menu | la pastille reste `aria-expanded="true"` après un choix : le 1er clic ne fait que la « refermer » | si `aria-expanded` vaut `true` sans menu visible : `dispatchEvent('click')` (n'anime pas le curseur), puis le clic minuté |
+| `getByRole('dialog')` vise un menu déjà fermé | les fenêtres Mantine restent dans le DOM | `.filter({ visible: true }).last()` |
+| La barre de navigation de gauche s'ouvre (page « Bases de données », table ouverte depuis elle) | Parcourir ouvre la navigation | raccourci clavier `[` juste après l'arrivée sur la page, avant `anchor()` |
+| Positions sur une courbe (glissé, survol de points) | coordonnées fragiles | marqueurs ECharts : `path` carrés de 4 à 16 px dans le `svg` de plus de 400 px, triés par x (`points()` de `projets/how-to-summarize-data/scenes.js`) |
+| Pays à survoler sur la carte | pas de sélecteur | balayer une grille en `--debug` et chercher le nom du pays dans le DOM (infobulle) |
+| Attente `.catch()` de 20 s sur un titre (« Created At: Année ») | pas d'espace avant « : » dans le titre Metabase | regex tolérante `/Created At ?: Année/` ; surveiller la durée des scènes en `--debug` |
+| Flèches, ellipse, questions de l'original par-dessus un écran qui bouge ou est zoomé | annotations de post-production | **cartes transparentes** (`montage.cartes` en forme courte `[debut, fin, "x.png", fondu]`, PNG RGBA) ; pendant un zoom, position = transformation de la caméra (centre explicite) |
+| Une phrase dite trop tôt par rapport au clic qu'elle annonce | réplique longue sur plusieurs actions | **découper le clip déjà généré** aux silences (horodatage Whisper) et poser les morceaux comme répliques séparées : aucun crédit |
+
+## Ajouts v9 (vidéo « montage » : « How to choose the best chart », 006)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| L'original n'a aucun clic : face cam, diapositives, graphiques isolés annotés à la main | vidéo de type montage, pas une démo | recréer chaque graphique en question SQL à **données littérales** (`SELECT … UNION ALL …`), l'afficher en **tableau de bord public** (`#titled=false`) par une coupe ; annotations → survols ; face cam et diapositives → un tableau de bord à onglets (voir `projets/choose-the-best-chart/README.md`) |
+| Une image blanche ou un squelette de chargement avant chaque coupe | `composer.py` ignorait une ancre à moins de 0,05 s de la précédente : le chargement s'étalait sur 2-3 images | `montage.ecart_ancres_min: 0.02` dans `config.json` (défaut 0,05 inchangé) et `anchor(t-0.034)` avant le `goto`, `anchor(t)` après le rendu : la coupe tient dans une image |
+| Chargement visible après un clic d'onglet de tableau de bord | les cartes de l'onglet se chargent après le clic | après le clic : attendre le rendu, puis `anchor(t+0.06)` |
+| Un réglage de visualisation envoyé par l'API est remplacé (`pie.percent_visibility: "off"` devient `"inside"`) | Metabase 0.65 migre les réglages sans `"version": 2` | ajouter `"version": 2` aux `visualization_settings` |
+| Au survol d'une part de camembert, c'est une autre part qui est mise en avant | `pie.rows` dans un ordre différent de celui du rendu (valeurs décroissantes) | donner les lignes et `pie.rows` **par valeur décroissante** |
+| « Other (2) » en anglais dans un graphique en barres horizontales | carte trop petite : Metabase regroupe les dernières lignes | agrandir la carte (ou moins de catégories) |
+| Libellé de valeur SVG introuvable juste après un clic d'onglet ou pendant un survol | rendu pas fini ; la mise en évidence d'une série retire les étiquettes des autres | chercher l'étiquette en boucle (15 s) ; relever les positions **avant** les survols |
+| Les captures `--debug` montrent une infobulle sur la mauvaise part | en debug, le curseur saute en 2 pas et ECharts ne voit pas le dernier mouvement | juger les survols sur la prise réelle (`composer.py --debut/--fin`) |
+## Ajouts v10 (vidéo 007 « Creating bar charts »)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | `--record` : rien n'est capturé, le moteur ne se termine jamais | viewport × dpr de hauteur impaire (890 × 1,5 = 1335) refusée par libx264 ; le moteur attendait la fin de ffmpeg | dimensions de capture arrondies au pair et échec franc si ffmpeg s'arrête tôt (moteur.js, fait) |
 | Question ad hoc `/question#…` en courbe alors que `display: "bar"` | 0.65 recalcule l'affichage d'une question non enregistrée | ajouter `"displayIsLocked": true` dans le JSON encodé |
 | Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
 | Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
-| Une fin de réplique tombe avant l'action qu'elle décrit (« et pour Gizmo, 51 » avant le survol) | réplique française regroupant deux gestes | couper le clip existant dans un silence (`silencedetect`) et poser la 2ᵉ moitié à l'instant du geste : aucun crédit ; puis remplacer seulement la piste audio du rendu (`ffmpeg -c:v copy`) |
 | Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |

@@ -11,18 +11,14 @@
  },
  "dpr": 1.5,
  "chrome_ui_px": 87,
- "start": "/question#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiAyfX0sICJkaXNwbGF5IjogInRhYmxlIiwgInZpc3VhbGl6YXRpb25fc2V0dGluZ3MiOiB7fX0=",
+ "start": "/browse/databases/1",
  "montage": {
-  "duree": 268.3,
+  "duree": 268.28,
   "fenetre_largeur": 1494,
   "fenetre_haut": 120,
-  "fondu_debut": [
-   6.4,
-   7.4
-  ],
   "fondu_fin": [
-   262.5,
-   263.3
+   261.9,
+   263.1
   ],
   "zooms": [
    [
@@ -30,8 +26,8 @@
     53.8,
     66.9,
     67.3,
-    1165,
-    37,
+    1250,
+    196,
     1.441
    ],
    [
@@ -39,88 +35,93 @@
     160.1,
     167.8,
     168.3,
-    1189,
-    169,
+    1250,
+    380,
     1.47
    ]
   ],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-  "titres_style": {
-   "police": "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
-   "taille": 100,
-   "couleur": "#509EE3",
-   "y_centre": 530,
-   "fondu": 0.25,
-   "interligne": 14
-  },
-  "titres": [
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur]",
+  "cartes": [
    [
-    0.0,
-    7.0,
-    "Prise en main",
-    {
-     "x": 110,
-     "y_centre": 440,
-     "taille": 58,
-     "couleur": "#7CB5EC",
-     "police": "/usr/share/fonts/opentype/inter/Inter-Medium.otf"
-    }
+    -1,
+    7.4,
+    "cartes/titre.png",
+    0.9
    ],
    [
-    0.0,
-    7.0,
-    "Comment résumer\ndes données",
-    {
-     "x": 104,
-     "y_centre": 640,
-     "taille": 124,
-     "couleur": "#2D3E50",
-     "police": "/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf",
-     "interligne": 10
-    }
+    49.75,
+    52.5,
+    "cartes/question_1.png",
+    0.25
    ],
    [
-    49.6,
-    52.3,
-    "Combien de commandes\navons-nous traitées ?",
-    {
-     "sur_fenetre": true,
-     "boite": true,
-     "boite_opacite": 0.93
-    }
+    76.5,
+    79.0,
+    "cartes/question_2.png",
+    0.25
    ],
    [
-    75.6,
-    79.1,
-    "Combien ces commandes\nont-elles rapporté ?",
-    {
-     "sur_fenetre": true,
-     "boite": true,
-     "boite_opacite": 0.93
-    }
+    95.25,
+    98.75,
+    "cartes/question_3.png",
+    0.25
    ],
    [
-    95.3,
-    97.6,
-    "Comment ce chiffre d'affaires\na-t-il évolué ?",
-    {
-     "sur_fenetre": true,
-     "boite": true,
-     "boite_opacite": 0.93
-    }
+    173.25,
+    176.75,
+    "cartes/question_4.png",
+    0.25
    ],
    [
-    173.4,
-    176.7,
-    "Comment s'est cumulé\nle chiffre d'affaires ?",
-    {
-     "sur_fenetre": true,
-     "boite": true,
-     "boite_opacite": 0.93
-    }
+    43.5,
+    44.75,
+    "cartes/fleche_orders.png",
+    0.15
+   ],
+   [
+    45.0,
+    45.9,
+    "cartes/fleche_total.png",
+    0.15
+   ],
+   [
+    55.75,
+    57.9,
+    "cartes/fleche_resumer_par.png",
+    0.15
+   ],
+   [
+    56.8,
+    57.9,
+    "cartes/fleche_regrouper_par.png",
+    0.15
+   ],
+   [
+    116.25,
+    119.5,
+    "cartes/ellipse_pic.png",
+    0.2
+   ],
+   [
+    222.4,
+    226.4,
+    "cartes/fleche_active.png",
+    0.15
+   ],
+   [
+    224.0,
+    226.4,
+    "cartes/fleche_country.png",
+    0.15
+   ],
+   [
+    261.9,
+    269.5,
+    "cartes/fin.png",
+    1.2
    ]
   ],
-  "zoom_point_fixe": true
+  "_cartes": "[debut, fin, image 1920x1080 (relative au projet), fondu_s] : cartes.py (titre, 4 questions incrustées, fin)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
@@ -128,9 +129,5 @@
   "voice_id": "i21CEl4V2LyRfaESBSjO",
   "nom": "Clémence – Warm E-learning Instructor",
   "tempo_max": 1.12
- },
- "utilisateur": {
-  "prenom": "Alex",
-  "nom": "Y."
  }
 }

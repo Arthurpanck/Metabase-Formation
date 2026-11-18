@@ -11,6 +11,8 @@
 - Cartes plein écran (optionnel) : montage.cartes = [{"image": "intro_fr.png", "debut": 0, "fin": 8.0, "fondu": 1.0}]
   (image 1920x1080, chemin relatif au projet) affichée de debut à fin, puis fondu enchaîné de « fondu » s vers la vidéo
   (écran titre de l'original, carte de fin…). "fondu_entree" (s, défaut 0) pour une carte qui apparaît en fondu.
+  Forme courte acceptée : [debut, fin, "image.png", fondu] (même fondu à l'entrée et à la sortie, À L'INTÉRIEUR de [debut, fin]).
+  Une image PNG avec transparence se pose par-dessus la vidéo (légende, flèche, ellipse) ; plusieurs cartes peuvent se superposer.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"(, {style})], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
   Un 4ᵉ élément facultatif surcharge ce style pour un titre : {police, taille, couleur, y_centre, x (bord gauche, sinon centré),
@@ -53,6 +55,9 @@ OX, OY = (W - VW * K0) / 2, mt.get('fenetre_haut', 120)
 FADE = mt.get('fondu_fin', [DUR - 2.9, DUR - 2.1])
 FADE_IN = mt.get('fondu_debut')
 POINT_FIXE = bool(mt.get('zoom_point_fixe', False))
+# écart minimal (s de vidéo) entre deux ancres retenues ; 0,02 (< 1 image à 30 i/s) permet une coupe « sèche » :
+# anchor(t - 0.034) avant le chargement, anchor(t) après le rendu -> le chargement tient dans une seule image
+ECART = mt.get('ecart_ancres_min', 0.05)
 
 # ---------- anchors : [t_cible, t_reel] ou [t_cible, t_reel, x, y] ----------
 t0 = float(open(A.t0 or (A.raw + '.t0')).read())
@@ -65,7 +70,7 @@ if debut:
     pts = [(0.0, debut[-1][1])]
 for a in anch:
     tgt, act = a[0], a[1]
-    if tgt > pts[-1][0] + 0.05:
+    if tgt > pts[-1][0] + ECART:
         # temps réel en retard ou immobile pendant une pause de l'original : on FIGE l'image (même instant réel) au lieu
         # d'ignorer l'ancre, sinon le chargement suivant est étiré sur toute la pause (coupe en avance, page blanche)
         pts.append((tgt, act if act > pts[-1][1] + 0.05 else pts[-1][1]))
@@ -388,23 +393,36 @@ def compose_f(frame, tau, tcam=None):
 
 CARTES = []
 for c in mt.get('cartes', []):
-    im = cv2.imread(os.path.join(A.projet, c['image']), cv2.IMREAD_COLOR)
+    if isinstance(c, (list, tuple)):   # forme courte [debut, fin, image, fondu] : fondus compris dans [debut, fin]
+        fd = float(c[3]) if len(c) > 3 else 0.3
+        c = {"image": c[2], "debut": float(c[0]) + fd, "fin": float(c[1]) - fd, "fondu": fd, "fondu_entree": fd}
+    im = cv2.imread(os.path.join(A.projet, c['image']), cv2.IMREAD_UNCHANGED)
     if im is None:
         raise SystemExit(f"carte introuvable : {c['image']}")
+    if im.ndim == 2:
+        im = cv2.cvtColor(im, cv2.COLOR_GRAY2BGR)
     if im.shape[:2] != (H, W):
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
-    CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)), im))
+    al = (im[..., 3:4].astype(np.float32) / 255.0) if im.shape[2] == 4 else None   # transparence (PNG RGBA)
+    CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)),
+                   np.ascontiguousarray(im[..., :3]), al))
 
 
 def carte(out, tau):
-    """mélange une carte plein écran (écran titre…) par-dessus l'image composée"""
-    for deb, fin, fo, fi, im in CARTES:
+    """mélange les cartes actives (écran titre, légende transparente…) par-dessus l'image composée, dans l'ordre"""
+    for deb, fin, fo, fi, im, al in CARTES:
         if deb - fi <= tau <= fin + fo:
             k = 1.0
             if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
             if tau > fin and fo > 0: k = 1 - (tau - fin) / fo
             k = ease(min(1.0, max(0.0, k)))
-            return out if k <= 0 else (im if k >= 1 else cv2.addWeighted(im, k, out, 1 - k, 0))
+            if k <= 0:
+                continue
+            if al is None:
+                out = im.copy() if k >= 1 else cv2.addWeighted(im, k, out, 1 - k, 0)
+            else:
+                a = al * k
+                out = (out.astype(np.float32) * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
     return out
 
 
@@ -427,9 +445,9 @@ def compose(frame, tau):
 
 
 def compose_base(frame, tau):
-    for deb, fin, fo, fi, im in CARTES:   # carte opaque : inutile de composer la fenêtre
-        if deb <= tau <= fin:
-            return im
+    for deb, fin, fo, fi, im, al in CARTES:   # carte opaque : inutile de composer la fenêtre
+        if al is None and deb <= tau <= fin:
+            return carte(im.copy(), tau)   # les cartes transparentes suivantes restent posées dessus
     out = np.clip(compose_f(frame, tau), 0, 255).astype(np.uint8)
     if A.sans_flou or not in_transition(tau):
         return carte(out, tau)

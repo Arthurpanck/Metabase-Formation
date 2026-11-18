@@ -1,0 +1,83 @@
+{
+ "titre": "How to choose the best chart for your data",
+ "source": "videos_en/006_Debutant_How_to_choose_the_best_chart_for_your_data.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/public/dashboard/08d4a6db-6068-4dd6-921f-e37fea9887b5#titled=false",
+ "montage": {
+  "duree": 282.4,
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 120,
+  "fondu_fin": [
+   275.8,
+   276.6
+  ],
+  "zooms": [],
+  "_zooms_format": "aucun zoom caméra dans l'original (detecter_zooms.py : 0) ; seuls des recadrages sur la face cam",
+  "titres_style": {
+   "police": "/usr/share/fonts/opentype/inter/Inter-Regular.otf",
+   "taille": 80,
+   "couleur": "#559DE1",
+   "y_centre": 58,
+   "fondu": 0.12
+  },
+  "titres": [
+   [
+    41.3,
+    66.8,
+    "Comparaison"
+   ],
+   [
+    69.2,
+    93.0,
+    "Comparaison"
+   ],
+   [
+    100.1,
+    111.7,
+    "Comparaison"
+   ],
+   [
+    122.8,
+    132.7,
+    "Composition"
+   ],
+   [
+    141.3,
+    161.7,
+    "Composition"
+   ],
+   [
+    167.3,
+    189.9,
+    "Composition"
+   ],
+   [
+    197.6,
+    222.6,
+    "Analyse par étapes"
+   ],
+   [
+    227.8,
+    257.6,
+    "Relation"
+   ]
+  ],
+  "ecart_ancres_min": 0.02
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

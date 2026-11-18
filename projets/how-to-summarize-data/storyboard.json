@@ -1,1006 +1,1013 @@
 {
-  "source": "videos_en/005_Debutant_How_to_summarize_data_Getting_started_with_Metabase.mp4",
-  "duree": 268.28,
-  "phrases": [
-    {
-      "t": 0.64,
-      "fin": 6.9,
-      "texte_en": "Hey everyone, this is Abit from Metabase, and in this video I'm going to show you how to summarize data in Metabase."
-    },
-    {
-      "t": 7.6,
-      "fin": 12.08,
-      "texte_en": "Summarizing data lets you transform raw data into useful insights by aggregating them."
-    },
-    {
-      "t": 12.36,
-      "fin": 20.58,
-      "texte_en": "You can calculate basic metrics like counts, sums or average, and then group these metrics by dimensions such as time, place or category."
-    },
-    {
-      "t": 21.18,
-      "fin": 26.92,
-      "texte_en": "For example, you might want to see the total sales over time and average order value per month."
-    },
-    {
-      "t": 27.48,
-      "fin": 33.94,
-      "texte_en": "By selecting a metric and grouping it by a choosing column, you can quickly identify trends and patterns in your data."
-    },
-    {
-      "t": 34.48,
-      "fin": 37.06,
-      "texte_en": "Let's dive in and see how it works in Metabase."
-    },
-    {
-      "t": 38.08,
-      "fin": 41.44,
-      "texte_en": "Here we have the orders table that you can find it in our sample database."
-    },
-    {
-      "t": 41.78,
-      "fin": 47.36,
-      "texte_en": "It includes several fields such as product ID, total, creation time and other fields."
-    },
-    {
-      "t": 48.04,
-      "fin": 51.56,
-      "texte_en": "Now let's see how many orders we have handled."
-    },
-    {
-      "t": 52.18,
-      "fin": 53.92,
-      "texte_en": "Press on the summarize button here."
-    },
-    {
-      "t": 54.32,
-      "fin": 57.52,
-      "texte_en": "You can see two sections, summarize by and group by."
-    },
-    {
-      "t": 58.04,
-      "fin": 61.82,
-      "texte_en": "In the summarize by you can apply the basic metrics I mentioned earlier."
-    },
-    {
-      "t": 62.48,
-      "fin": 64.28,
-      "texte_en": "Let's select the count of rows."
-    },
-    {
-      "t": 64.98,
-      "fin": 69.04,
-      "texte_en": "Metabase will create a card showing the number which you can save it and add it to dashboard later."
-    },
-    {
-      "t": 69.54,
-      "fin": 73.06,
-      "texte_en": "We can see that we have more than 18,000 orders."
-    },
-    {
-      "t": 73.38,
-      "fin": 74.62,
-      "texte_en": "That's a huge number by the way."
-    },
-    {
-      "t": 75.3,
-      "fin": 79.3,
-      "texte_en": "Now let's see how much revenue these orders have generated for us."
-    },
-    {
-      "t": 79.3,
-      "fin": 88.94,
-      "texte_en": "Change the count of rows to sum of and here it's asking us which column we want to sum and we will choose total."
-    },
-    {
-      "t": 89.34,
-      "fin": 94.1,
-      "texte_en": "We can see that we have generated over 1.5 million dollars in revenue."
-    },
-    {
-      "t": 94.82,
-      "fin": 98.8,
-      "texte_en": "Now let's see how this revenue number has varied over time."
-    },
-    {
-      "t": 99.5,
-      "fin": 103.26,
-      "texte_en": "So here we need to group our data by time of creation."
-    },
-    {
-      "t": 103.6,
-      "fin": 108.96,
-      "texte_en": "So under the group by, select the created at and Metabase will generate a line chart for us."
-    },
-    {
-      "t": 109.36,
-      "fin": 115.16,
-      "texte_en": "This give us a monthly breakdown of our revenue which is useful for identifying seasonal trends or monthly performance."
-    },
-    {
-      "t": 116.02,
-      "fin": 120.28,
-      "texte_en": "So for example I can see that at the beginning of 2024 we have a high peak."
-    },
-    {
-      "t": 120.8,
-      "fin": 122.62,
-      "texte_en": "Let's check out what happened in that year."
-    },
-    {
-      "t": 123.0,
-      "fin": 127.68,
-      "texte_en": "I can simply drag on the chart like this and Metabase will filter on the drag time."
-    },
-    {
-      "t": 128.32,
-      "fin": 133.5,
-      "texte_en": "And I can hover over each point and a pop-up menu will show us the amount for that point."
-    },
-    {
-      "t": 133.78,
-      "fin": 137.72,
-      "texte_en": "For example in December 23 we made more than 24,000."
-    },
-    {
-      "t": 138.26,
-      "fin": 142.74,
-      "texte_en": "And in January 24 we hit more than 38,000."
-    },
-    {
-      "t": 143.24,
-      "fin": 146.4,
-      "texte_en": "Well that's a 55% increase in our revenue, cool."
-    },
-    {
-      "t": 147.5,
-      "fin": 152.56,
-      "texte_en": "We can also switch from a month to a year view on the chart to get a bigger picture."
-    },
-    {
-      "t": 152.9,
-      "fin": 153.96,
-      "texte_en": "Just remove the filter."
-    },
-    {
-      "t": 154.76,
-      "fin": 156.02,
-      "texte_en": "Press on summarize again."
-    },
-    {
-      "t": 156.78,
-      "fin": 160.46,
-      "texte_en": "And next to created at, press on buy months."
-    },
-    {
-      "t": 161.36,
-      "fin": 163.86,
-      "texte_en": "You will see a list of different time periods."
-    },
-    {
-      "t": 164.32,
-      "fin": 165.52,
-      "texte_en": "Let's select by year."
-    },
-    {
-      "t": 166.02,
-      "fin": 166.7,
-      "texte_en": "And here we are."
-    },
-    {
-      "t": 166.82,
-      "fin": 171.38,
-      "texte_en": "This will provide us a border view of our revenue growth over the years."
-    },
-    {
-      "t": 172.5,
-      "fin": 177.12,
-      "texte_en": "Now I want to show you how our total revenue has accumulated over year."
-    },
-    {
-      "t": 177.74,
-      "fin": 183.26,
-      "texte_en": "So we need to change summarize by 2 cumulative sum of total."
-    },
-    {
-      "t": 183.68,
-      "fin": 185.54,
-      "texte_en": "And Metabase will directly update the line chart."
-    },
-    {
-      "t": 186.1,
-      "fin": 193.94,
-      "texte_en": "And this metric shows us a running total of revenue, giving us a clear picture of how our revenue has built up over the period."
-    },
-    {
-      "t": 194.96,
-      "fin": 199.32,
-      "texte_en": "You can also view this data as a table by pressing on the table view here."
-    },
-    {
-      "t": 199.96,
-      "fin": 203.34,
-      "texte_en": "And you can change the visualization if you press on visualization here."
-    },
-    {
-      "t": 204.04,
-      "fin": 210.4,
-      "texte_en": "And the last thing what I want to show you is that Metabase always tries to create a suitable chart for your summaries."
-    },
-    {
-      "t": 210.94,
-      "fin": 213.22,
-      "texte_en": "I will go to another table to show you what I mean."
-    },
-    {
-      "t": 213.22,
-      "fin": 215.78,
-      "texte_en": "Let's select the accounts table."
-    },
-    {
-      "t": 217.04,
-      "fin": 220.06,
-      "texte_en": "Here is the data of all the people who bought from us."
-    },
-    {
-      "t": 220.38,
-      "fin": 226.16,
-      "texte_en": "I can see that I have columns for active subscription and country, where they come from."
-    },
-    {
-      "t": 226.7,
-      "fin": 230.56,
-      "texte_en": "For example, let's count the number of actives and non-active subscriptions."
-    },
-    {
-      "t": 231.26,
-      "fin": 232.08,
-      "texte_en": "Press on summarize."
-    },
-    {
-      "t": 232.76,
-      "fin": 234.78,
-      "texte_en": "Keep it as count of rows."
-    },
-    {
-      "t": 235.62,
-      "fin": 238.86,
-      "texte_en": "And let's see group it by active subscription."
-    },
-    {
-      "t": 240.04,
-      "fin": 242.76,
-      "texte_en": "Metabase will automatically create a bar chart for us."
-    },
-    {
-      "t": 243.22,
-      "fin": 251.4,
-      "texte_en": "And if I group it by country, Metabase will generate a map for us where we can see where these customers are coming from."
-    },
-    {
-      "t": 252.42,
-      "fin": 253.36,
-      "texte_en": "And there you have it."
-    },
-    {
-      "t": 253.52,
-      "fin": 255.82,
-      "texte_en": "Now you can aggregate your data easily with Metabase."
-    },
-    {
-      "t": 256.1,
-      "fin": 260.3,
-      "texte_en": "Give it a try and start uncovering valuable insights from your data."
-    },
-    {
-      "t": 261.06,
-      "fin": 263.42,
-      "texte_en": "Thank you for watching and see you in the next one."
-    }
-  ],
-  "zooms": [
-    [
-      6.8,
-      6.9,
-      37.9,
-      38.0,
-      null
-    ],
-    [
-      53.3,
-      53.8,
-      66.9,
-      67.3,
-      1.441
-    ],
-    [
-      159.6,
-      160.1,
-      167.8,
-      168.3,
-      1.47
-    ]
-  ],
-  "centres_fenetre": [
-    null,
-    [
-      0.728,
-      0.041
-    ],
-    [
-      0.743,
-      0.188
-    ]
-  ],
-  "fondus": [
-    [
-      263.1,
-      268.1
-    ]
-  ],
-  "fenetre_ref": [
-    224,
-    88,
-    1472,
-    860
-  ],
-  "changements_ecran": [
-    7.2,
-    8.0,
-    12.6,
-    21.4,
-    37.6,
-    238.4,
-    245.6
-  ],
-  "actions": [
-    {
-      "t": 52.9,
-      "type": "survol",
-      "cible": "Bouton 'Summarize' (en-tête, haut droite, ~(1448,190) px 1920x1080 ; le curseur vient du haut/droite et passe par 'Filter')",
-      "ecran": "Table Orders (Sample Database), non résumée",
-      "phrase": 9
-    },
-    {
-      "t": 53.25,
-      "type": "clic",
-      "cible": "Bouton 'Summarize'",
-      "ecran": "Table Orders (Sample Database), non résumée ; le panneau de droite s'ouvre (Summarize by : Count ; Group by : liste de colonnes) à 53.5",
-      "phrase": 9,
-      "zoom": "début du zoom x1.44 (53.3-53.8), centre haut-droite"
-    },
-    {
-      "t": 59.5,
-      "type": "survol",
-      "cible": "Pastille verte 'Count' dans 'Summarize by' (~(1377,296))",
-      "ecran": "Panneau Summarize ouvert, vue table encore affichée derrière",
-      "phrase": 11
-    },
-    {
-      "t": 60.3,
-      "type": "clic",
-      "cible": "Pastille 'Count' (ouvre la liste 'Basic Metrics')",
-      "ecran": "La liste Basic Metrics apparaît à 60.5 : Count of rows (surligné), Sum of ..., Average of ..., Number of distinct values of ..., Cumulative sum of ..., Cumulative count of rows, Standard deviation of ..., Minimum of ..., Maximum of ...",
-      "phrase": 11
-    },
-    {
-      "t": 63.0,
-      "type": "survol",
-      "cible": "'Count of rows' (1re ligne de la liste Basic Metrics, ~(1309,389))",
-      "ecran": "Liste Basic Metrics ouverte",
-      "phrase": 12
-    },
-    {
-      "t": 63.8,
-      "type": "clic",
-      "cible": "'Count of rows'",
-      "ecran": "Résultat à 64.0 : carte Number '18,760', le titre devient 'Count' / 'Sample Database > Orders'",
-      "phrase": 12
-    },
-    {
-      "t": 79.25,
-      "type": "survol",
-      "cible": "Pastille 'Count' (Summarize by)",
-      "ecran": "Number 18,760 (carte titre 'How much revenue these orders have generated for us?' de 75.5 à 79.1)",
-      "phrase": 17
-    },
-    {
-      "t": 80.1,
-      "type": "clic",
-      "cible": "Pastille 'Count'",
-      "ecran": "Liste Basic Metrics rouverte (80.25)",
-      "phrase": 17
-    },
-    {
-      "t": 82.0,
-      "type": "survol",
-      "cible": "'Sum of ...' (2e ligne, ~(1288,422))",
-      "ecran": "Liste Basic Metrics",
-      "phrase": 17
-    },
-    {
-      "t": 82.85,
-      "type": "clic",
-      "cible": "'Sum of ...'",
-      "ecran": "Le sélecteur de colonne remplace la liste : en-tête '< Sum of ...', champ 'Find...', groupe 'Order' (Subtotal, Tax, Total, Discount, Quantity), puis 'User' et 'Product' repliés",
-      "phrase": 17
-    },
-    {
-      "t": 88.25,
-      "type": "survol",
-      "cible": "Colonne 'Total' (groupe Order, ~(1312,556)) ; le curseur descend depuis 'Order' en passant sur 'Subtotal' et 'Tax'",
-      "ecran": "Sélecteur de colonne ouvert",
-      "phrase": 17
-    },
-    {
-      "t": 89.1,
-      "type": "clic",
-      "cible": "'Total'",
-      "ecran": "Chargement 'DOING SCIENCE...' à 89.25 puis Number '1,510,621.68' à 89.5 ; titre 'Sum of Total'",
-      "phrase": 17
-    },
-    {
-      "t": 105.25,
-      "type": "survol",
-      "cible": "Ligne 'Created At' du Group by (~(1405,725)) ; passe par 'Tax' puis 'Total' ; la ligne montre 'by month' au survol",
-      "ecran": "Group by liste Order : ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity ; carte Number 1,510,621.68",
-      "phrase": 20
-    },
-    {
-      "t": 106.2,
-      "type": "clic",
-      "cible": "'Created At' (Group by, groupe Order)",
-      "ecran": "Chargement 106.5 ; courbe 'Sum of Total by Created At: Month' à 106.75 (49 lignes, 'View All time by Month' sous le graphique). La ligne Created At reste verte avec 'by month'",
-      "phrase": 21
-    },
-    {
-      "t": 123.5,
-      "type": "survol",
-      "cible": "Zone du graphique (curseur en croix), arrive à gauche du point décembre 2023",
-      "ecran": "Courbe Sum of Total par mois, 49 points, janvier 2023 à janvier 2026 (la dernière valeur chute)",
-      "phrase": 25
-    },
-    {
-      "t": 124.25,
-      "type": "glisser",
-      "cible": "Zone du graphique : appui sur la courbe à ~(727,567) px",
-      "ecran": "Courbe complète",
-      "phrase": 25,
-      "fin_t": 125.65,
-      "fin_px": [
-        989,
-        564
-      ],
-      "notes": "Appui à 124.25 au niveau de décembre 2023 (juste avant le saut), relâche à 125.65 environ à décembre 2024 ; un rectangle gris suit le curseur"
-    },
-    {
-      "t": 125.7,
-      "type": "filtre",
-      "cible": "Filtre appliqué par le glisser : 'Created At is Dec 1, 2023, 12:00 AM - Dec 1, 2024, 12:00 AM' (pastille violette sous le titre + badge filtre '1')",
-      "ecran": "Chargement 'DOING SCIENCE...' à 125.75 ; la courbe passe à 13 points ('View Dec 1, 2023 ... by Month'); le panneau Summarize se referme",
-      "phrase": 25
-    },
-    {
-      "t": 131.2,
-      "type": "survol",
-      "cible": "Point 'décembre 2023' (extrême gauche de la courbe filtrée)",
-      "ecran": "Infobulle : 'Created At: December 2023 / Sum of Total: 24,730.43' (de 131.5 à 137.2)",
-      "phrase": 26
-    },
-    {
-      "t": 138.2,
-      "type": "survol",
-      "cible": "Point 'janvier 2024' (2e point, ~38,5k)",
-      "ecran": "Infobulle : 'Created At: January 2024 / Sum of Total: 38,569.7 / Compared to previous month: +55.96%' (de 138.4 à ~142.7)",
-      "phrase": 28
-    },
-    {
-      "t": 153.75,
-      "type": "survol",
-      "cible": "Croix ✕ de la pastille de filtre 'Created At is Dec 1, 2023 ... Dec 1, 2024' (~(672,242))",
-      "ecran": "Courbe filtrée 13 points",
-      "phrase": 31
-    },
-    {
-      "t": 154.1,
-      "type": "clic",
-      "cible": "✕ de la pastille de filtre",
-      "ecran": "Chargement 154.25 ; la courbe revient aux 49 points à 154.75",
-      "phrase": 31
-    },
-    {
-      "t": 155.75,
-      "type": "survol",
-      "cible": "Bouton 'Summarize' (en-tête)",
-      "ecran": "Courbe 49 points, pas de panneau",
-      "phrase": 32
-    },
-    {
-      "t": 156.1,
-      "type": "clic",
-      "cible": "Bouton 'Summarize'",
-      "ecran": "Panneau ouvert à 156.25 ; la ligne 'Created At' est la première de Group by (verte, 'by month')",
-      "phrase": 32
-    },
-    {
-      "t": 158.0,
-      "type": "survol",
-      "cible": "Mention 'by month' à droite de la ligne 'Created At' du Group by (~(1539,457))",
-      "ecran": "Panneau Summarize, Created At sélectionné",
-      "phrase": 33
-    },
-    {
-      "t": 159.6,
-      "type": "clic",
-      "cible": "'by month' sur la ligne Created At",
-      "ecran": "Menu de regroupement temporel à 159.75 (zoom x1.47 en cours, 159.6-168.3, centre haut droite) : Minute, Hour, Day, Week, Month (surligné), Quarter, Year, More...",
-      "phrase": 33,
-      "zoom": "x1.47 centre ~(0.743,0.188)"
-    },
-    {
-      "t": 162.0,
-      "type": "clic",
-      "cible": "'More...' (bas du menu temporel)",
-      "ecran": "Le menu se prolonge : Minute of hour, Hour of day, Day of week, Day of month, Day of year, Week of year, Month of year, Quarter of year, Don't bin ... ; le curseur passe sur 'Day of year' (162.25-163.5) puis sort du menu à droite",
-      "phrase": 34,
-      "incertitude": "clic sur More... déduit du survol à 162.0 (menu élargi à 162.25)"
-    },
-    {
-      "t": 165.75,
-      "type": "survol",
-      "cible": "'Year' (ligne du menu temporel, remonté à côté de Quarter)",
-      "ecran": "Menu élargi, 'Year' surligné",
-      "phrase": 35
-    },
-    {
-      "t": 165.9,
-      "type": "clic",
-      "cible": "'Year'",
-      "ecran": "Courbe annuelle à 166.0 (5 points 2022-2026, 'Sum of Total by Created At: Year'), la ligne affiche 'by year'",
-      "phrase": 35
-    },
-    {
-      "t": 177.0,
-      "type": "survol",
-      "cible": "Pastille 'Sum of Total' (Summarize by)",
-      "ecran": "Courbe annuelle ; carte titre 'How our total revenue has accumulated over years?' de ~173.5 à 176.7",
-      "phrase": 39
-    },
-    {
-      "t": 177.6,
-      "type": "clic",
-      "cible": "Pastille 'Sum of Total'",
-      "ecran": "Le popover s'ouvre directement sur le sélecteur de colonne : '< Sum of ...', Find..., Order : Subtotal, Tax, Total (surligné), Discount, Quantity ; User, Product",
-      "phrase": 39
-    },
-    {
-      "t": 178.25,
-      "type": "survol",
-      "cible": "Flèche retour '< Sum of ...' (haut du popover)",
-      "ecran": "Sélecteur de colonne",
-      "phrase": 39
-    },
-    {
-      "t": 178.9,
-      "type": "clic",
-      "cible": "Flèche retour '< Sum of ...'",
-      "ecran": "La liste Basic Metrics revient (179.0) avec 'Sum of ...' surligné",
-      "phrase": 39
-    },
-    {
-      "t": 180.0,
-      "type": "survol",
-      "cible": "'Cumulative sum of ...' (en descendant depuis 'Average of ...' puis 'Number of distinct values of ...')",
-      "ecran": "Liste Basic Metrics",
-      "phrase": 39
-    },
-    {
-      "t": 180.6,
-      "type": "clic",
-      "cible": "'Cumulative sum of ...'",
-      "ecran": "Sélecteur de colonne '< Cumulative sum of ...' (180.75)",
-      "phrase": 39
-    },
-    {
-      "t": 181.0,
-      "type": "survol",
-      "cible": "Colonne 'Total' du popover (le curseur passe par 'Tax' à 181.5 puis revient sur 'Total' à ~182.0)",
-      "ecran": "Sélecteur de colonne",
-      "phrase": 39
-    },
-    {
-      "t": 182.6,
-      "type": "clic",
-      "cible": "'Total'",
-      "ecran": "Chargement 182.75 ; courbe 'Cumulative sum of Total by Created At: Year' à 183.0 (axe jusqu'à 1,800,000)",
-      "phrase": 39
-    },
-    {
-      "t": 189.1,
-      "type": "survol",
-      "cible": "Point 2024 de la courbe cumulée",
-      "ecran": "Infobulle 'Created At: 2024 / Cumulative sum of Total: 757,457.93 / Compared to previous year: +206.15%' (189.25 à ~190.3)",
-      "phrase": 41
-    },
-    {
-      "t": 191.1,
-      "type": "survol",
-      "cible": "Point 2025 de la courbe cumulée",
-      "ecran": "Infobulle 'Created At: 2025 / Cumulative sum of Total: 1,334,524.97 / Compared to previous year: +76.18%' (191.25 à ~194.2)",
-      "phrase": 41
-    },
-    {
-      "t": 197.25,
-      "type": "survol",
-      "cible": "Icône 'table' (carré grille) de la bascule table/graphique, pied de la question, au centre-gauche (~(1020,1000) px)",
-      "ecran": "Courbe cumulée",
-      "phrase": 42
-    },
-    {
-      "t": 198.1,
-      "type": "clic",
-      "cible": "Icône 'Table' (bascule graphique/table, bas du panneau)",
-      "ecran": "Table à 198.25 : colonnes 'Created At: Year' et 'Cumulative sum of Total' ; 2022 42,156.87 / 2023 247,412.89 / 2024 757,457.93 / 2025 1,334,524.97 / 2026 1,510,621.68",
-      "phrase": 42
-    },
-    {
-      "t": 200.75,
-      "type": "survol",
-      "cible": "Bouton 'Visualization' (bas gauche)",
-      "ecran": "Table, panneau Summarize encore ouvert",
-      "phrase": 43
-    },
-    {
-      "t": 201.3,
-      "type": "clic",
-      "cible": "Bouton 'Visualization' (bas gauche)",
-      "ecran": "Le panneau Visualization remplace Summarize (201.5) : Table, Bar, Line (sélectionné), Pie, Row, Area, Combo, Pivot Table, Trend, Funnel, Detail, Scatter, Waterfall ; OTHER CHARTS : Number, Gauge, Progress, Map ; bouton 'Done' en bas",
-      "phrase": 43
-    },
-    {
-      "t": 210.5,
-      "type": "survol",
-      "cible": "Icônes de la grille de visualisations (Number ~210.5, Funnel/Trend ~211.0, Bar/Table ~211.25) : le curseur ne clique aucune icône",
-      "ecran": "Panneau Visualization ouvert",
-      "phrase": 44,
-      "incertitude": "survols rapides, non cliqués"
-    },
-    {
-      "t": 211.5,
-      "type": "survol",
-      "cible": "Fil d'Ariane 'Sample Database' sous le titre de la question (haut gauche)",
-      "ecran": "Panneau Visualization ouvert",
-      "phrase": 45
-    },
-    {
-      "t": 211.6,
-      "type": "clic",
-      "cible": "Lien 'Sample Database' (fil d'Ariane)",
-      "ecran": "Page 'Databases' à 211.75 : fil 'DATABASES > SAMPLE DATABASE', cartes de tables : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews (3 colonnes). Aucune fenêtre 'modifications non enregistrées' observée",
-      "phrase": 45
-    },
-    {
-      "t": 212.75,
-      "type": "survol",
-      "cible": "Carte 'Accounts' (1re carte, haut gauche)",
-      "ecran": "Page Databases (icônes d'info et d'étoile apparaissent au survol)",
-      "phrase": 46
-    },
-    {
-      "t": 213.8,
-      "type": "clic",
-      "cible": "Carte 'Accounts'",
-      "ecran": "Table Accounts à 214.0 : 'Sample Database / Accounts', 2,000 premières lignes",
-      "phrase": 46
-    },
-    {
-      "t": 223.0,
-      "type": "survol",
-      "cible": "En-tête de colonne 'Active Subscription'",
-      "ecran": "Table Accounts ; flèche d'annotation bleue 222.4-229.7",
-      "phrase": 48,
-      "note": "annotation flèche post-production"
-    },
-    {
-      "t": 223.25,
-      "type": "info",
-      "cible": "Infobulle de l'en-tête : 'No description / Category / 2 distinct values / false, true' (223.25 à ~224.7)",
-      "ecran": "Table Accounts",
-      "phrase": 48
-    },
-    {
-      "t": 225.9,
-      "type": "survol",
-      "cible": "En-tête de colonne 'Country'",
-      "ecran": "Table Accounts",
-      "phrase": 48
-    },
-    {
-      "t": 226.25,
-      "type": "info",
-      "cible": "Infobulle de l'en-tête : 'No description / Country / 134 distinct values / AE, AF, AG, AL, AM, AR, AT, AU, BA, BD, BE, BF, ...' (226.25 à ~231.1)",
-      "ecran": "Table Accounts",
-      "phrase": 48
-    },
-    {
-      "t": 231.75,
-      "type": "survol",
-      "cible": "Bouton 'Summarize'",
-      "ecran": "Table Accounts",
-      "phrase": 50
-    },
-    {
-      "t": 232.1,
-      "type": "clic",
-      "cible": "Bouton 'Summarize'",
-      "ecran": "Panneau ouvert à 232.25 : Summarize by = Count (par défaut, non modifié) ; Group by : ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, (puis Latitude, Longitude, Country plus bas). Bouton vert 'Done' en bas du panneau",
-      "phrase": 50
-    },
-    {
-      "t": 236.25,
-      "type": "survol",
-      "cible": "Ligne 'Active Subscription' du Group by (bas de la liste visible du panneau de droite)",
-      "ecran": "Panneau Summarize, Count",
-      "phrase": 52
-    },
-    {
-      "t": 238.15,
-      "type": "clic",
-      "cible": "'Active Subscription' (Group by)",
-      "ecran": "Chargement 238.25 ; histogramme 'Count by Active Subscription' à 238.5 : 2 barres (false ~2,0xx, true ~4xx), axe 0-2,500",
-      "phrase": 52
-    },
-    {
-      "t": 244.0,
-      "type": "defilement",
-      "cible": "Liste Group by : défilement à la molette dans le panneau de droite",
-      "ecran": "Histogramme ; la liste défile jusqu'à Latitude, Longitude, Country (244.25-245.0)",
-      "phrase": 54
-    },
-    {
-      "t": 245.0,
-      "type": "survol",
-      "cible": "Ligne 'Country' (dernière ligne du Group by, bas du panneau)",
-      "ecran": "Histogramme",
-      "phrase": 54
-    },
-    {
-      "t": 245.6,
-      "type": "clic",
-      "cible": "'Country' (Group by)",
-      "ecran": "Carte du monde à 245.75 : 'Count by Country', 134 lignes ; légende 1-28 / 46-69 / 79-124 / 157-171 / 312+",
-      "phrase": 54
-    },
-    {
-      "t": 249.75,
-      "type": "survol",
-      "cible": "États-Unis sur la carte",
-      "ecran": "Infobulle 'Country: United States of America / Count: 312' (249.9-250.6)",
-      "phrase": 54
-    },
-    {
-      "t": 250.75,
-      "type": "survol",
-      "cible": "Canada sur la carte",
-      "ecran": "Infobulle 'Country: Canada / Count: 24' (250.9-251.9)",
-      "phrase": 54
-    },
-    {
-      "t": 252.4,
-      "type": "survol",
-      "cible": "France sur la carte",
-      "ecran": "Infobulle 'Country: France / Count: 160' (252.5-253.5)",
-      "phrase": 55
-    }
-  ],
-  "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
-  "etat_initial": {
-    "t0": 37.6,
-    "description": "À l'arrivée sur l'écran (37.6 s) : Metabase affiche directement la table 'Orders' de la 'Sample Database' (fil d'Ariane 'Sample Database / Orders', icône d'info), vue table brute, 20 premières lignes visibles, pied de page 'Visualization' (bouton en bas à gauche) et 'Showing first 2,000 rows'. Aucun panneau ouvert, aucun filtre. Colonnes : ID, User ID, Product ID, Subtotal, Tax, Total, Discount ($), Created At, Quantity, puis '+'. En-tête de la page : champ 'Search', bouton bleu '+ New', icône réglages ; barre d'outils de la question : 'Filter', 'Summarize' (+ icônes tri/rafraîchir et 'Save'). La barre latérale de navigation n'est pas visible (fenêtre rognée / réduite).",
-    "page": "/question#... : nouvelle question ad hoc sur la table Orders (équivalent de Nouveau > Question > Sample Database > Orders), non enregistrée",
-    "fenetre_ecran": "L'écran Metabase est incrusté dans une fenêtre aux coins arrondis avec ombre, centrée sur fond bleu très pâle (région ~x 224-1696, y 88-948 en 1920x1080). La bulle face-cam ronde (diamètre ~170 px) est incrustée en bas à droite de la fenêtre pendant toute la partie écran (38 à ~262 s).",
-    "curseur": "Pas de curseur visible avant ~52.4 s ; curseur 'main' dessiné/animé (style outil d'enregistrement) pendant les clics, croix pendant le glisser sur le graphique"
+ "source": "videos_en/005_Debutant_How_to_summarize_data_Getting_started_with_Metabase.mp4",
+ "duree": 268.28,
+ "phrases": [
+  {
+   "t": 0.64,
+   "fin": 6.9,
+   "texte_en": "Hey everyone, this is Abit from Metabase, and in this video I'm going to show you how to summarize data in Metabase."
   },
-  "objets_existants": [],
-  "objets_existants_note": "Aucun objet enregistré n'est utilisé dans l'original : tout est construit à la volée à partir de la table brute Orders puis Accounts de la Sample Database. Rien à recréer avant la prise ; seul préalable : analyse de la Sample Database (valeurs 'Category / distinct values' des en-têtes) et, pour la reproductibilité des chiffres, décalage temporel du jeu d'exemple.",
-  "donnees": {
-    "base": "Sample Database",
-    "tables": {
-      "Orders": {
-        "lignes": 18760,
-        "colonnes_vues": [
-          "ID",
-          "User ID",
-          "Product ID",
-          "Subtotal",
-          "Tax",
-          "Total",
-          "Discount ($)",
-          "Created At",
-          "Quantity"
-        ],
-        "colonnes_group_by_vues": "ORDER : ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity ; PRODUCT : ID, Ean, Title... (liste jointe)",
-        "extrait": "ligne 1 : 1, 1, 14, 37.65, 2.07, 39.72, (vide), February 11, 2025, 9:40 PM, 2"
-      },
-      "Accounts": {
-        "lignes_affichees": "2,000 premières (table plus grande)",
-        "colonnes_vues": [
-          "ID",
-          "Email",
-          "First Name",
-          "Last Name",
-          "Plan",
-          "Source",
-          "Active Subscription",
-          "Country",
-          "Seats",
-          "Created At",
-          "Trial Ends At",
-          "Canceled At",
-          "Trial Converted",
-          "Legacy Plan",
-          "Latitude",
-          "Longitude"
-        ],
-        "extrait": "ligne 1 : mary.kub@gmail.example, Mary Kub, Basic, Facebook, Active Subscription true, Country IN, Seats 32"
-      },
-      "autres_tables_page_Databases": [
-        "Analytic Events",
-        "Feedback",
-        "Invoices",
-        "People",
-        "Products",
-        "Reviews"
-      ]
-    },
-    "valeurs": {
-      "count_orders": "18,760",
-      "sum_total": "1,510,621.68",
-      "sum_total_par_mois": "courbe 49 points (janv. 2023 à janv. 2026 en axe, premier point proche de 0, plateau ~45-52k fin 2024-2025, dernier point ~31k)",
-      "dec_2023": "24,730.43",
-      "jan_2024": "38,569.7 (+55.96% vs mois précédent)",
-      "sum_total_par_an": {
-        "2022": "42,156.87 (cumul)",
-        "2023": "247,412.89 (cumul)",
-        "2024": "757,457.93 (cumul, +206.15%)",
-        "2025": "1,334,524.97 (cumul, +76.18%)",
-        "2026": "1,510,621.68 (cumul)"
-      },
-      "note_annuelle": "Les valeurs de la table finale ci-dessus sont des CUMULS (Cumulative sum of Total by year). La courbe annuelle simple (Sum of Total by Year) culmine vers 580k en 2025 puis chute à ~170k en 2026 (année partielle) ; points 2022 ~40k, 2023 ~205k, 2024 ~510k.",
-      "accounts_count_by_active_subscription": "2 barres : false ~2,0xx, true ~4xx (axe 0-2,500)",
-      "accounts_pays": "134 valeurs distinctes ; États-Unis 312, Canada 24, France 160 ; légende de la carte 1-28 / 46-69 / 79-124 / 157-171 / 312+",
-      "dates": "Les dates de Created At vont de 2022 à 2026 (jeu d'exemple décalé dans le temps) : les libellés d'axe 'January 2023..2026' dépendent de la date de génération de la Sample Database."
-    },
-    "ATTENTION": "Les chiffres dépendent de la version de la Sample Database : à re-mesurer sur la version 0.65 (nombre de lignes, plage de dates, totaux). Le décalage des dates du jeu d'exemple change les libellés d'années."
+  {
+   "t": 7.6,
+   "fin": 12.08,
+   "texte_en": "Summarizing data lets you transform raw data into useful insights by aggregating them."
   },
-  "notes_version": [
-    "Version filmée probablement 0.5x (fin 2025). Vérifier sur 0.65 chaque élément ci-dessous (captures --debug --explore).",
-    "Liste 'Summarize by' : le popover affiche un en-tête 'Basic Metrics' (icône table) avec 9 entrées : Count of rows, Sum of ..., Average of ..., Number of distinct values of ..., Cumulative sum of ..., Cumulative count of rows, Standard deviation of ..., Minimum of ..., Maximum of ... ; vérifier l'intitulé et l'ordre en 0.65.",
-    "Sélecteur de colonne après 'Sum of ...' : en-tête '< Sum of ...', champ 'Find...', groupes 'Order' (déplié), 'User' et 'Product' (repliés avec chevron). Rouvrir la pastille 'Sum of Total' ouvre directement ce sélecteur (flèche retour pour revenir à la liste des métriques).",
-    "Group by : liste de colonnes par table (ORDER puis PRODUCT) ; au survol, la ligne affiche '+ / Auto bin' ou 'by month' selon le type ; Created At est agrégé 'by month' par défaut.",
-    "Menu temporel : Minute, Hour, Day, Week, Month, Quarter, Year, 'More...' qui élargit (Minute of hour, Hour of day, Day of week, Day of month, Day of year, Week of year, Month of year, Quarter of year, Don't bin). Dans 0.65 la structure peut changer (Year directement visible sans 'More...' ?).",
-    "Bas du graphique : barre 'View [All time v] by [Month v]' (sélecteur de plage et de granularité) ; en vue filtrée elle affiche 'View Dec 1, 2023, 12:00 AM - Dec 1, 2024, 12:00 AM by Month'.",
-    "Infobulle de point : titre 'Created At: January 2024 / Sum of Total: 38,569.7 / Compared to previous month: +55.96%' (comparaison à la période précédente : fonctionnalité récente).",
-    "Glisser sur le graphique : crée un filtre de plage de dates, affiché comme pastille violette 'Created At is Dec 1, 2023, 12:00 AM - Dec 1, 2024, 12:00 AM ✕' sous le titre + badge filtre ('1' avec icône entonnoir) dans la barre d'outils ; le bouton Summarize et le panneau se referment.",
-    "Chargement : l'écran 'DOING SCIENCE...' (texte bleu) est la variante 'chargement' encore présente ; en 0.65 il peut s'agir d'un autre texte ou d'un simple spinner.",
-    "Pied de question : bouton 'Visualization' (à gauche), icônes bascule table/graphique (au centre : carré grille + courbe) et 'Showing N rows' + temps de requête ; icônes d'alertes, de rafraîchissement, d'exports à droite.",
-    "Panneau Visualization (Done en bas) : grille Table, Bar, Line, Pie, Row, Area, Combo, Pivot Table, Trend, Funnel, Detail, Scatter, Waterfall + 'OTHER CHARTS' : Number, Gauge, Progress, Map ; 0.65 : l'ordre et l'icône peuvent changer (Sankey, Boxplot...).",
-    "En-tête de colonne en table : survol d'un en-tête affiche une infobulle 'No description / Category (ou Country) / N distinct values / échantillon de valeurs' (aperçu de profil de champ) ; absente ou différente en 0.65 ? à vérifier.",
-    "Panneau Summarize d'une table brute : bouton vert 'Done' en bas du panneau (aussi après sélection d'un Group by) ; en 0.65 le bouton reste.",
-    "Page 'Databases' (via le fil d'Ariane 'Sample Database') : liste de cartes tables avec icône d'étoile/d'info au survol ; à confirmer en 0.65 (route /browse/databases/1).",
-    "Carte du monde : sélection automatique de la visualisation 'Map' (région) dès que la colonne Country est choisie ; légende à 5 classes. Histogramme automatique pour une colonne booléenne/catégorie (Active Subscription : false/true).",
-    "Question non enregistrée quittée via le fil d'Ariane à 211.6 s : en 0.65 une modale 'Discard your changes?' peut s'afficher ; à vérifier et, si besoin, naviguer autrement (Parcourir > Bases de données).",
-    "Face-cam et annotations (flèches, cercle, cartes titre) sont des incrustations de post-production, pas de Metabase."
+  {
+   "t": 12.36,
+   "fin": 20.58,
+   "texte_en": "You can calculate basic metrics like counts, sums or average, and then group these metrics by dimensions such as time, place or category."
+  },
+  {
+   "t": 21.18,
+   "fin": 26.92,
+   "texte_en": "For example, you might want to see the total sales over time and average order value per month."
+  },
+  {
+   "t": 27.48,
+   "fin": 33.94,
+   "texte_en": "By selecting a metric and grouping it by a choosing column, you can quickly identify trends and patterns in your data."
+  },
+  {
+   "t": 34.48,
+   "fin": 37.06,
+   "texte_en": "Let's dive in and see how it works in Metabase."
+  },
+  {
+   "t": 38.08,
+   "fin": 41.44,
+   "texte_en": "Here we have the orders table that you can find it in our sample database."
+  },
+  {
+   "t": 41.78,
+   "fin": 47.36,
+   "texte_en": "It includes several fields such as product ID, total, creation time and other fields."
+  },
+  {
+   "t": 48.04,
+   "fin": 51.56,
+   "texte_en": "Now let's see how many orders we have handled."
+  },
+  {
+   "t": 52.18,
+   "fin": 53.92,
+   "texte_en": "Press on the summarize button here."
+  },
+  {
+   "t": 54.32,
+   "fin": 57.52,
+   "texte_en": "You can see two sections, summarize by and group by."
+  },
+  {
+   "t": 58.04,
+   "fin": 61.82,
+   "texte_en": "In the summarize by you can apply the basic metrics I mentioned earlier."
+  },
+  {
+   "t": 62.48,
+   "fin": 64.28,
+   "texte_en": "Let's select the count of rows."
+  },
+  {
+   "t": 64.98,
+   "fin": 69.04,
+   "texte_en": "Metabase will create a card showing the number which you can save it and add it to dashboard later."
+  },
+  {
+   "t": 69.54,
+   "fin": 73.06,
+   "texte_en": "We can see that we have more than 18,000 orders."
+  },
+  {
+   "t": 73.38,
+   "fin": 74.62,
+   "texte_en": "That's a huge number by the way."
+  },
+  {
+   "t": 75.3,
+   "fin": 79.3,
+   "texte_en": "Now let's see how much revenue these orders have generated for us."
+  },
+  {
+   "t": 79.3,
+   "fin": 88.94,
+   "texte_en": "Change the count of rows to sum of and here it's asking us which column we want to sum and we will choose total."
+  },
+  {
+   "t": 89.34,
+   "fin": 94.1,
+   "texte_en": "We can see that we have generated over 1.5 million dollars in revenue."
+  },
+  {
+   "t": 94.82,
+   "fin": 98.8,
+   "texte_en": "Now let's see how this revenue number has varied over time."
+  },
+  {
+   "t": 99.5,
+   "fin": 103.26,
+   "texte_en": "So here we need to group our data by time of creation."
+  },
+  {
+   "t": 103.6,
+   "fin": 108.96,
+   "texte_en": "So under the group by, select the created at and Metabase will generate a line chart for us."
+  },
+  {
+   "t": 109.36,
+   "fin": 115.16,
+   "texte_en": "This give us a monthly breakdown of our revenue which is useful for identifying seasonal trends or monthly performance."
+  },
+  {
+   "t": 116.02,
+   "fin": 120.28,
+   "texte_en": "So for example I can see that at the beginning of 2024 we have a high peak."
+  },
+  {
+   "t": 120.8,
+   "fin": 122.62,
+   "texte_en": "Let's check out what happened in that year."
+  },
+  {
+   "t": 123.0,
+   "fin": 127.68,
+   "texte_en": "I can simply drag on the chart like this and Metabase will filter on the drag time."
+  },
+  {
+   "t": 128.32,
+   "fin": 133.5,
+   "texte_en": "And I can hover over each point and a pop-up menu will show us the amount for that point."
+  },
+  {
+   "t": 133.78,
+   "fin": 137.72,
+   "texte_en": "For example in December 23 we made more than 24,000."
+  },
+  {
+   "t": 138.26,
+   "fin": 142.74,
+   "texte_en": "And in January 24 we hit more than 38,000."
+  },
+  {
+   "t": 143.24,
+   "fin": 146.4,
+   "texte_en": "Well that's a 55% increase in our revenue, cool."
+  },
+  {
+   "t": 147.5,
+   "fin": 152.56,
+   "texte_en": "We can also switch from a month to a year view on the chart to get a bigger picture."
+  },
+  {
+   "t": 152.9,
+   "fin": 153.96,
+   "texte_en": "Just remove the filter."
+  },
+  {
+   "t": 154.76,
+   "fin": 156.02,
+   "texte_en": "Press on summarize again."
+  },
+  {
+   "t": 156.78,
+   "fin": 160.46,
+   "texte_en": "And next to created at, press on buy months."
+  },
+  {
+   "t": 161.36,
+   "fin": 163.86,
+   "texte_en": "You will see a list of different time periods."
+  },
+  {
+   "t": 164.32,
+   "fin": 165.52,
+   "texte_en": "Let's select by year."
+  },
+  {
+   "t": 166.02,
+   "fin": 166.7,
+   "texte_en": "And here we are."
+  },
+  {
+   "t": 166.82,
+   "fin": 171.38,
+   "texte_en": "This will provide us a border view of our revenue growth over the years."
+  },
+  {
+   "t": 172.5,
+   "fin": 177.12,
+   "texte_en": "Now I want to show you how our total revenue has accumulated over year."
+  },
+  {
+   "t": 177.74,
+   "fin": 183.26,
+   "texte_en": "So we need to change summarize by 2 cumulative sum of total."
+  },
+  {
+   "t": 183.68,
+   "fin": 185.54,
+   "texte_en": "And Metabase will directly update the line chart."
+  },
+  {
+   "t": 186.1,
+   "fin": 193.94,
+   "texte_en": "And this metric shows us a running total of revenue, giving us a clear picture of how our revenue has built up over the period."
+  },
+  {
+   "t": 194.96,
+   "fin": 199.32,
+   "texte_en": "You can also view this data as a table by pressing on the table view here."
+  },
+  {
+   "t": 199.96,
+   "fin": 203.34,
+   "texte_en": "And you can change the visualization if you press on visualization here."
+  },
+  {
+   "t": 204.04,
+   "fin": 210.4,
+   "texte_en": "And the last thing what I want to show you is that Metabase always tries to create a suitable chart for your summaries."
+  },
+  {
+   "t": 210.94,
+   "fin": 213.22,
+   "texte_en": "I will go to another table to show you what I mean."
+  },
+  {
+   "t": 213.22,
+   "fin": 215.78,
+   "texte_en": "Let's select the accounts table."
+  },
+  {
+   "t": 217.04,
+   "fin": 220.06,
+   "texte_en": "Here is the data of all the people who bought from us."
+  },
+  {
+   "t": 220.38,
+   "fin": 226.16,
+   "texte_en": "I can see that I have columns for active subscription and country, where they come from."
+  },
+  {
+   "t": 226.7,
+   "fin": 230.56,
+   "texte_en": "For example, let's count the number of actives and non-active subscriptions."
+  },
+  {
+   "t": 231.26,
+   "fin": 232.08,
+   "texte_en": "Press on summarize."
+  },
+  {
+   "t": 232.76,
+   "fin": 234.78,
+   "texte_en": "Keep it as count of rows."
+  },
+  {
+   "t": 235.62,
+   "fin": 238.86,
+   "texte_en": "And let's see group it by active subscription."
+  },
+  {
+   "t": 240.04,
+   "fin": 242.76,
+   "texte_en": "Metabase will automatically create a bar chart for us."
+  },
+  {
+   "t": 243.22,
+   "fin": 251.4,
+   "texte_en": "And if I group it by country, Metabase will generate a map for us where we can see where these customers are coming from."
+  },
+  {
+   "t": 252.42,
+   "fin": 253.36,
+   "texte_en": "And there you have it."
+  },
+  {
+   "t": 253.52,
+   "fin": 255.82,
+   "texte_en": "Now you can aggregate your data easily with Metabase."
+  },
+  {
+   "t": 256.1,
+   "fin": 260.3,
+   "texte_en": "Give it a try and start uncovering valuable insights from your data."
+  },
+  {
+   "t": 261.06,
+   "fin": 263.42,
+   "texte_en": "Thank you for watching and see you in the next one."
+  }
+ ],
+ "zooms": [
+  [
+   6.8,
+   6.9,
+   37.9,
+   38.0,
+   null
   ],
-  "hors_metabase": {
-    "carte_titre": {
-      "debut": 0.0,
-      "fin": 7.2,
-      "description": "Fond bleu très pâle, logo Metabase (points) en haut à gauche, titre 'Getting started' (bleu clair) + 'How to summarize data' (bleu foncé gras) à gauche, capture floue de l'interface 'Basic Metrics / Sum of Total' à droite ; fondu vers la face-cam vers 5.5-7.2"
-    },
-    "face_cam_plein_cadre": {
-      "debut": 7.2,
-      "fin": 37.6,
-      "description": "Présentateur (Abit) en plan cadré vertical au centre de l'image, bandes noires de part et d'autre (~x 480-1440 px sur 1920), micro devant lui, décor chambre. Changements de plan/zoom caméra à ~12.6 et ~21.4."
-    },
-    "icones_surimpression": [
-      {
-        "debut": 13.6,
-        "fin": 19.2,
-        "description": "Trois icônes bleues empilées à gauche : calculatrice (~13.6), sigma Σ (~14.4), graphique barres+flèche (~15.6)"
-      },
-      {
-        "debut": 19.4,
-        "fin": 22.0,
-        "description": "Icône courbe+horloge (haut gauche), icône carte/localisation (dessous), icône histogramme (haut droite)"
-      }
-    ],
-    "bulle_face_cam": {
-      "debut": 38.0,
-      "fin": 262.0,
-      "description": "Disque de ~170 px avec le présentateur, bas droite de la fenêtre écran, constant ; fondu de sortie à ~262.2"
-    },
-    "cartes_titre_surimpression": [
-      {
-        "debut": 49.6,
-        "fin": 52.3,
-        "texte": "How many orders have we handled?",
-        "position": "centre du cadre, texte bleu"
-      },
-      {
-        "debut": 75.6,
-        "fin": 79.1,
-        "texte": "How much revenue these orders have generated for us?",
-        "position": "centre"
-      },
-      {
-        "debut": 95.3,
-        "fin": 97.6,
-        "texte": "How this revenue number has varied over time?",
-        "position": "centre"
-      },
-      {
-        "debut": 173.4,
-        "fin": 176.7,
-        "texte": "How our total revenue has accumulated over years?",
-        "position": "centre"
-      }
-    ],
-    "annotations": [
-      {
-        "debut": 43.5,
-        "fin": 45.6,
-        "description": "Flèche bleue pointant la colonne 'Total' de la table Orders"
-      },
-      {
-        "debut": 57.5,
-        "fin": 59.8,
-        "description": "Deux flèches bleues pointant 'Summarize by' et 'Group by' (panneau zoomé)"
-      },
-      {
-        "debut": 115.5,
-        "fin": 121.8,
-        "description": "Cercle bleu autour du pic de début 2024 (courbe mensuelle)"
-      },
-      {
-        "debut": 221.5,
-        "fin": 230.0,
-        "description": "Flèches bleues : une sur 'Active Subscription' (222.4-229.7), une sur 'Country' (~225.5-229.7)"
-      }
-    ],
-    "carte_fin": {
-      "debut": 262.5,
-      "fin": 268.28,
-      "description": "Fondu de la fenêtre écran vers le fond bleu pâle, logo Metabase (points) centré, puis fondu au noir en fin de fichier. La voix finit à 263.4 s."
-    }
-  },
-  "mesure": {
-    "methode": "Extraction à 4 images/s (recadrage de la fenêtre) autour de chaque clic ; t = instant d'arrivée du curseur (survol) ou de clic (clic), précision ±0.25 s. Les clics sont déduits du moment où l'interface réagit (menu ouvert, chargement) moins ~0.15-0.25 s ; la main du curseur s'anime avant le clic (~0.5 s d'appui)."
-  },
-  "scenes_proposees": [
-    {
-      "nom": "intro_et_nombre",
-      "debut": 0.0,
-      "fin": 98.0,
-      "contenu": "Carte titre, face-cam, arrivée sur Orders, Summarize, Count of rows (18,760), Sum of Total (1,510,621.68) ; cartes titre 'How many orders...' et 'How much revenue...' (la voix s'arrête à 94.1 ; 98.0 = juste avant la sélection Created At)"
-    },
-    {
-      "nom": "serie_temporelle",
-      "debut": 98.0,
-      "fin": 170.0,
-      "contenu": "Group by Created At (courbe mensuelle), glisser sur la courbe (filtre déc. 2023 - déc. 2024), infobulles, retrait du filtre, bucket temporel By month -> More... -> Year (zoom x1.47 159.6-168.3)"
-    },
-    {
-      "nom": "cumul_et_visualisation",
-      "debut": 170.0,
-      "fin": 214.5,
-      "contenu": "Cumulative sum of Total par année, infobulles 2024/2025, vue table, panneau Visualization, retour par le fil d'Ariane vers la page Databases, ouverture de Accounts"
-    },
-    {
-      "nom": "accounts_et_fin",
-      "debut": 214.5,
-      "fin": 268.28,
-      "contenu": "Table Accounts (infobulles de colonnes), Summarize, Group by Active Subscription (histogramme), Group by Country (carte, infobulles USA/Canada/France), carte de fin avec fondu"
-    }
+  [
+   53.3,
+   53.8,
+   66.9,
+   67.3,
+   1.441
+  ],
+  [
+   159.6,
+   160.1,
+   167.8,
+   168.3,
+   1.47
   ]
+ ],
+ "centres_fenetre": [
+  null,
+  [
+   0.728,
+   0.041
+  ],
+  [
+   0.743,
+   0.188
+  ]
+ ],
+ "fondus": [
+  [
+   6.0,
+   7.5
+  ],
+  [
+   261.9,
+   263.1
+  ],
+  [
+   263.1,
+   268.1
+  ]
+ ],
+ "fenetre_ref": [
+  224,
+  88,
+  1472,
+  860
+ ],
+ "changements_ecran": [
+  7.2,
+  8.0,
+  12.6,
+  21.4,
+  37.6,
+  238.4,
+  245.6
+ ],
+ "actions": [
+  {
+   "t": 52.9,
+   "type": "clic",
+   "cible": "bouton « Summarize » dans l'en-tête de la question, en haut à droite, entre « Filter » et les icônes (notebook, refresh) / « Save »",
+   "ecran": "Orders (table ad hoc, Sample Database > Orders), tableau brut",
+   "phrase": 9,
+   "t_clic": 53.0,
+   "t_effet": 53.25,
+   "effet": "le panneau latéral droit « Summarize by / Group by » s'ouvre avec la pastille « Count » déjà présente ; le tableau reste affiché"
+  },
+  {
+   "t": 59.3,
+   "type": "survol",
+   "cible": "pastille verte « Count » sous « Summarize by » (panneau latéral droit)",
+   "ecran": "Orders, panneau Summarize ouvert",
+   "phrase": 11,
+   "note": "curseur déjà sur la pastille à 59.5 (arrivée antérieure à la fenêtre mesurée)"
+  },
+  {
+   "t": 60.4,
+   "type": "clic",
+   "cible": "pastille « Count » sous « Summarize by » (panneau latéral droit)",
+   "ecran": "Orders, panneau Summarize ouvert",
+   "phrase": 11,
+   "t_effet": 60.5,
+   "effet": "menu déroulant « Basic Metrics » : Count of rows (surligné), Sum of …, Average of …, Number of distinct values of …, Cumulative sum of …, Cumulative count of rows, Standard deviation of …, Minimum of …, Maximum of …"
+  },
+  {
+   "t": 63.0,
+   "type": "clic",
+   "cible": "entrée « Count of rows » en tête du menu « Basic Metrics »",
+   "ecran": "Orders, menu Basic Metrics ouvert",
+   "phrase": 12,
+   "t_clic": 63.7,
+   "t_effet": 63.75,
+   "effet": "la question devient « Count » : nombre 18,760 affiché au centre (écran zoomé ×1.44 de 53.3 à 67.1)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 79.5,
+   "type": "survol",
+   "cible": "pastille « Count » sous « Summarize by »",
+   "ecran": "Count = 18,760",
+   "phrase": 17,
+   "t_clic": 80.0
+  },
+  {
+   "t": 79.9,
+   "type": "clic",
+   "cible": "pastille « Count » sous « Summarize by »",
+   "ecran": "Count = 18,760",
+   "phrase": 17,
+   "t_effet": 80.25,
+   "effet": "menu « Basic Metrics » ouvert"
+  },
+  {
+   "t": 82.0,
+   "type": "clic",
+   "cible": "entrée « Sum of … » (2e du menu Basic Metrics)",
+   "ecran": "Count = 18,760, menu Basic Metrics",
+   "phrase": 17,
+   "t_clic": 82.75,
+   "t_effet": 83.0,
+   "effet": "sous-menu « < Sum of … » : champ Find…, section Order (Subtotal, Tax, Total, Discount, Quantity), User ▾, Product ▾",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 83.25,
+   "type": "survol",
+   "cible": "champ « Find… » et en-tête « Order » du sous-menu Sum of …",
+   "ecran": "Sum of …, choix de colonne",
+   "phrase": 17,
+   "note": "curseur immobile ~83.3-88, pas de saisie"
+  },
+  {
+   "t": 88.25,
+   "type": "clic",
+   "cible": "colonne « Total » dans la section Order du sous-menu « Sum of … »",
+   "ecran": "Sum of …, choix de colonne",
+   "phrase": 17,
+   "t_clic": 88.9,
+   "t_effet": 89.25,
+   "effet": "'DOING SCIENCE…' puis « Sum of Total » = 1,510,621.68 (visible à 89.5)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 105.5,
+   "type": "survol",
+   "cible": "ligne « Created At » (section ORDER, icône calendrier) dans « Group by » du panneau latéral",
+   "ecran": "Sum of Total = 1,510,621.68",
+   "phrase": 21,
+   "t_clic": 106.25
+  },
+  {
+   "t": 105.9,
+   "type": "clic",
+   "cible": "ligne « Created At » (par défaut « by month ») dans « Group by »",
+   "ecran": "Sum of Total = 1,510,621.68",
+   "phrase": 21,
+   "t_clic": 106.25,
+   "t_effet": 106.75,
+   "effet": "courbe « Sum of Total by Created At: Month » (49 lignes), pied de graphique « View All time by Month »"
+  },
+  {
+   "t": 123.5,
+   "type": "glisser",
+   "cible": "sur la courbe : appuyer à gauche du saut Dec 2023 → Jan 2024 (≈ x 0.34 du cadre écran, y 0.55) et glisser horizontalement jusqu'à ≈ x 0.52 (≈ Dec 2024)",
+   "ecran": "Sum of Total by Created At: Month",
+   "phrase": 25,
+   "t_appui": 123.7,
+   "t_relache": 125.55,
+   "t_effet": 125.75,
+   "effet": "la plage est appliquée comme filtre : pastille violette « Created At is Dec 1, 2023, 12:00 AM – Dec 1, 2024, 12:00 AM » au-dessus du graphique, bouton filtre violet « 1 », 13 lignes, pied « View Dec 1, 2023 … by Month »"
+  },
+  {
+   "t": 131.25,
+   "type": "survol",
+   "cible": "premier point de la courbe (décembre 2023, tout à gauche)",
+   "ecran": "courbe filtrée, 13 mois",
+   "phrase": 27,
+   "t_effet": 131.5,
+   "effet": "infobulle : Created At : December 2023 / Sum of Total : 24,730.43"
+  },
+  {
+   "t": 138.25,
+   "type": "survol",
+   "cible": "deuxième point de la courbe (janvier 2024)",
+   "ecran": "courbe filtrée, 13 mois",
+   "phrase": 28,
+   "t_effet": 138.5,
+   "effet": "infobulle : Created At : January 2024 / Sum of Total : 38,569.7 / Compared to previous month : +55.96 %; infobulle visible jusqu'à ≈150.2"
+  },
+  {
+   "t": 153.7,
+   "type": "clic",
+   "cible": "« × » à droite de la pastille de filtre « Created At is Dec 1, 2023 … » sous le titre",
+   "ecran": "courbe filtrée, 13 mois",
+   "phrase": 31,
+   "t_clic": 154.0,
+   "t_effet": 154.5,
+   "effet": "courbe complète de nouveau (49 mois), le filtre disparaît"
+  },
+  {
+   "t": 155.75,
+   "type": "clic",
+   "cible": "bouton « Summarize » en haut à droite (entre « Filter » et les icônes)",
+   "ecran": "Sum of Total by Created At: Month (49 mois)",
+   "phrase": 32,
+   "t_clic": 156.0,
+   "t_effet": 156.25,
+   "effet": "panneau « Summarize by / Group by » ; « Created At » en vert en haut de Group by, avec « by month »"
+  },
+  {
+   "t": 158.0,
+   "type": "survol",
+   "cible": "libellé « by month » à droite de la ligne verte « Created At » (Group by)",
+   "ecran": "panneau Summarize ouvert",
+   "phrase": 33,
+   "note": "curseur posé sur « by month » de 158.0 à 159.5"
+  },
+  {
+   "t": 159.5,
+   "type": "clic",
+   "cible": "« by month » sur la ligne verte « Created At » (Group by)",
+   "ecran": "panneau Summarize ouvert",
+   "phrase": 33,
+   "t_clic": 159.6,
+   "t_effet": 159.75,
+   "effet": "liste des périodes : Minute, Hour, Day, Week, Month (coché, vert), Quarter, Year, More…  ; le montage zoome ×1.47 de 159.6 à 168.3 (centre haut-droite)"
+  },
+  {
+   "t": 161.5,
+   "type": "survol",
+   "cible": "« Year » dans la liste des périodes (passage du curseur)",
+   "ecran": "liste des périodes",
+   "phrase": 34,
+   "t_clic": null
+  },
+  {
+   "t": 161.9,
+   "type": "clic",
+   "cible": "lien « More… » en bas de la liste des périodes",
+   "ecran": "liste des périodes",
+   "phrase": 34,
+   "t_clic": 162.1,
+   "t_effet": 162.25,
+   "effet": "liste étendue : Minute of hour, Hour of day, Day of week, Day of month, Day of year, Week of year, Month of year, Quarter of year, Don't bin"
+  },
+  {
+   "t": 162.4,
+   "type": "survol",
+   "cible": "« Day of year » puis « Day of week » dans la liste étendue",
+   "ecran": "liste étendue des périodes",
+   "phrase": 34,
+   "note": "le curseur flâne dans la liste jusqu'à 165.4, sans cliquer (étape optionnelle pour la reproduction)"
+  },
+  {
+   "t": 165.5,
+   "type": "clic",
+   "cible": "« Year » (4e entrée de la liste des périodes)",
+   "ecran": "liste étendue des périodes",
+   "phrase": 35,
+   "t_clic": 165.9,
+   "t_effet": 166.0,
+   "effet": "courbe « Sum of Total by Created At: Year » : 5 points (2022 à 2026), « Created At » affiche « by year »"
+  },
+  {
+   "t": 177.0,
+   "type": "clic",
+   "cible": "pastille verte « Sum of Total » sous « Summarize by »",
+   "ecran": "Sum of Total by Created At: Year",
+   "phrase": 39,
+   "t_clic": 177.5,
+   "t_effet": 177.75,
+   "effet": "le menu s'ouvre directement sur le sous-menu « Sum of … » (Total coché)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 178.25,
+   "type": "clic",
+   "cible": "flèche retour « < » à gauche de « Sum of … » en haut du sous-menu",
+   "ecran": "sous-menu Sum of …",
+   "phrase": 39,
+   "t_clic": 178.8,
+   "t_effet": 179.0,
+   "effet": "retour à la liste « Basic Metrics »"
+  },
+  {
+   "t": 180.25,
+   "type": "clic",
+   "cible": "entrée « Cumulative sum of … » du menu « Basic Metrics »",
+   "ecran": "menu Basic Metrics",
+   "phrase": 39,
+   "t_clic": 180.55,
+   "t_effet": 180.75,
+   "effet": "sous-menu « < Cumulative sum of … » avec choix de colonne (Order > Subtotal, Tax, Total…)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 181.4,
+   "type": "clic",
+   "cible": "colonne « Total » du sous-menu « Cumulative sum of … » (Order)",
+   "ecran": "sous-menu Cumulative sum of …",
+   "phrase": 39,
+   "t_clic": 182.6,
+   "t_effet": 182.0,
+   "effet": "'DOING SCIENCE…' puis courbe « Cumulative sum of Total by Created At: Year » (axe 0 à 1,800,000) chargée à 184.0",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 188.0,
+   "type": "survol",
+   "cible": "courbe cumulée : curseur main qui suit la ligne, s'arrête sur le point 2025 à 190.0",
+   "ecran": "Cumulative sum of Total by Created At: Year",
+   "phrase": 41,
+   "t_effet": 192.0,
+   "effet": "infobulle sur le point 2025 : Created At : 2025 / Cumulative sum of Total : 1,334,524.97 / Compared to previous year : +76.18 % (visible 192-194)"
+  },
+  {
+   "t": 197.25,
+   "type": "clic",
+   "cible": "bascule graphique/tableau (icône tableau, deux icônes jointes) en bas au centre du panneau principal",
+   "ecran": "courbe cumulée",
+   "phrase": 42,
+   "t_clic": 198.0,
+   "t_effet": 198.25,
+   "effet": "tableau : Created At: Year | Cumulative sum of Total : 2022 42,156.87 ; 2023 247,412.89 ; 2024 757,457.93 ; 2025 1,334,524.97 ; 2026 1,510,621.68"
+  },
+  {
+   "t": 200.0,
+   "type": "clic",
+   "cible": "bouton « Visualization » (en bas à gauche, coin gauche de la barre du bas)",
+   "ecran": "tableau cumulé",
+   "phrase": 43,
+   "t_clic": 201.4,
+   "t_effet": 201.5,
+   "effet": "panneau gauche des types de graphique : Table, Bar, Line (sélectionné), Pie, Row, Area, Combo, Pivot Table, Trend, Funnel, Detail, Scatter, Waterfall ; OTHER CHARTS : Number, Gauge, Progress, Map ; bouton « Done » en bas",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 205.0,
+   "type": "survol",
+   "cible": "icônes du panneau de visualisation (le curseur passe sur Waterfall ~210.0, Number ~210.75, Trend ~211.25), sans cliquer",
+   "ecran": "panneau Visualization",
+   "phrase": 44,
+   "note": "aucun changement de type de graphique n'est appliqué"
+  },
+  {
+   "t": 211.4,
+   "type": "clic",
+   "cible": "fil d'Ariane « Sample Database » sous le titre de la question, en haut à gauche",
+   "ecran": "panneau Visualization",
+   "phrase": 45,
+   "t_clic": 211.6,
+   "t_effet": 211.75,
+   "effet": "page « Databases » (DATABASES > SAMPLE DATABASE) avec 8 tuiles : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews"
+  },
+  {
+   "t": 212.75,
+   "type": "clic",
+   "cible": "tuile « Accounts » (1re tuile, en haut à gauche de la grille)",
+   "ecran": "Databases > Sample Database",
+   "phrase": 46,
+   "t_clic": 213.9,
+   "t_effet": 214.0,
+   "effet": "tableau « Sample Database / Accounts » (Showing first 2,000 rows)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 222.5,
+   "type": "survol",
+   "cible": "en-tête de colonne « Active Subscription » (arrivée du curseur 223.0, infobulle 223.25)",
+   "ecran": "Accounts, tableau",
+   "phrase": 48,
+   "note": "flèche bleue incrustée pointant la colonne à partir de 222.5"
+  },
+  {
+   "t": 224.0,
+   "type": "survol",
+   "cible": "en-tête de colonne « Country »",
+   "ecran": "Accounts, tableau",
+   "phrase": 48,
+   "t_effet": 224.0,
+   "effet": "infobulle de colonne : Country / No description / 134 distinct values / AE, AF, AG, AL, AM, AR, AT, AU, BA, BD, BE, BF… ; reste affichée jusqu'à ≈230.5"
+  },
+  {
+   "t": 231.75,
+   "type": "clic",
+   "cible": "bouton « Summarize » en haut à droite de la page Accounts",
+   "ecran": "Accounts, tableau",
+   "phrase": 50,
+   "t_clic": 232.2,
+   "t_effet": 232.25,
+   "effet": "panneau « Summarize by » avec « Count » déjà présent ; Group by : ACCOUNT > ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, Latitude, Longitude, Country ; bouton « Done » en bas",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 236.9,
+   "type": "clic",
+   "cible": "ligne « Active Subscription » (icône booléen) en bas de la liste Group by (au-dessus de Legacy Plan)",
+   "ecran": "Accounts, panneau Summarize",
+   "phrase": 52,
+   "t_clic": 238.1,
+   "t_effet": 238.5,
+   "effet": "diagramme en barres « Count by Active Subscription » : false ≈ 2 000, true ≈ 450",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 243.5,
+   "type": "defilement",
+   "cible": "liste Group by du panneau latéral, défilement vers le bas (curseur sur Legacy Plan)",
+   "ecran": "Count by Active Subscription",
+   "phrase": 54,
+   "t_debut": 243.5,
+   "t_fin": 244.75,
+   "effet": "Latitude, Longitude, Country deviennent visibles"
+  },
+  {
+   "t": 245.0,
+   "type": "clic",
+   "cible": "ligne « Country » (icône épingle) tout en bas de la liste Group by",
+   "ecran": "Count by Active Subscription",
+   "phrase": 54,
+   "t_clic": 245.45,
+   "t_effet": 245.75,
+   "effet": "carte du monde « Count by Country » (134 lignes) : légende 1-28, 46-69, 79-124, 157-171, 312+ ; Active Subscription n'est plus coché (le clic REMPLACE le regroupement)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
+  },
+  {
+   "t": 250.0,
+   "type": "survol",
+   "cible": "États-Unis sur la carte",
+   "ecran": "Count by Country",
+   "phrase": 54,
+   "t_effet": 250.0,
+   "effet": "infobulle : Country : United States of America / Count : 312"
+  },
+  {
+   "t": 251.0,
+   "type": "survol",
+   "cible": "Canada sur la carte",
+   "ecran": "Count by Country",
+   "phrase": 54,
+   "effet": "infobulle : Country : Canada / Count : 24"
+  },
+  {
+   "t": 252.25,
+   "type": "survol",
+   "cible": "France sur la carte",
+   "ecran": "Count by Country",
+   "phrase": 54,
+   "effet": "infobulle : Country : France / Count : (non relevé)"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "ecran_depart": {
+  "description": "Image 0 : carte-titre bleu clair « Getting started / How to summarize data » (logo Metabase en haut à gauche, à droite une capture du menu « Basic Metrics » avec « Sum of … » surligné et la pastille « Sum of Total »). Puis fondu enchaîné vers la face cam plein cadre (6.0-7.5). L'écran Metabase n'apparaît qu'à 37.6 : question ad hoc « Sample Database / Orders » (tableau brut déjà ouvert, « Showing first 2,000 rows »), sans panneau latéral, curseur invisible jusqu'à ≈52.5.",
+  "url_etat": "/question#… (exploration ad hoc de la table Orders de la base d'exemple, ouverte depuis Browse > Databases > Sample Database ; non enregistrée)",
+  "colonnes_tableau_orders": [
+   "ID",
+   "User ID",
+   "Product ID",
+   "Subtotal",
+   "Tax",
+   "Total",
+   "Discount ($)",
+   "Created At",
+   "Quantity"
+  ],
+  "montage": "à 38.0 le Metabase occupe un cadre arrondi (fenetre_ref [224,88,1472,860] sur 1920x1080) sur fond bleu très clair avec ombre ; rond de face cam en bas à droite"
+ },
+ "objets_existants": {
+  "questions_modeles_tableaux_de_bord_collections": "aucun : rien n'est enregistré ni ouvert, la vidéo ne montre ni « Save », ni collection, ni tableau de bord. Tout est ad hoc (questions non sauvegardées).",
+  "base": "Sample Database (base d'exemple Metabase), vue via Browse > Databases : 8 tables = Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews.",
+  "tables_utilisees": {
+   "Orders": "colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity ; groupes liés dans le panneau Group by : ORDER puis PRODUCT (ID, Ean, Title…) et probablement USER",
+   "Accounts": "colonnes ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, Latitude, Longitude, Country"
+  },
+  "etapes": [
+   {
+    "t": "53-64",
+    "agregation": "Count of rows",
+    "regroupement": null,
+    "resultat": "18,760 (visualisation Number auto)"
+   },
+   {
+    "t": "80-89",
+    "agregation": "Sum of Total",
+    "regroupement": null,
+    "resultat": "1,510,621.68 (Number)"
+   },
+   {
+    "t": "106-155",
+    "agregation": "Sum of Total",
+    "regroupement": "Created At : Month (par défaut)",
+    "graphique": "courbe (line) auto, 49 mois ; filtre par glissé Dec 1 2023 – Dec 1 2024 (13 mois)",
+    "valeurs": {
+     "Dec 2023": "24,730.43",
+     "Jan 2024": "38,569.7 (+55.96 % vs mois précédent)"
+    }
+   },
+   {
+    "t": "159-166",
+    "agregation": "Sum of Total",
+    "regroupement": "Created At : Year (via « by month » > Year)",
+    "graphique": "courbe 5 points 2022-2026 (axe jusqu'à 600,000)"
+   },
+   {
+    "t": "177-184",
+    "agregation": "Cumulative sum of Total",
+    "regroupement": "Created At : Year",
+    "graphique": "courbe 2022-2026 (axe jusqu'à 1,800,000)",
+    "valeurs": {
+     "2022": "42,156.87",
+     "2023": "247,412.89",
+     "2024": "757,457.93",
+     "2025": "1,334,524.97 (+76.18 % vs précédent)",
+     "2026": "1,510,621.68"
+    }
+   },
+   {
+    "t": "198-211",
+    "vue": "tableau (bascule) puis panneau Visualization (types de graphique listés, aucun appliqué)"
+   },
+   {
+    "t": "232-238",
+    "table": "Accounts",
+    "agregation": "Count of rows",
+    "regroupement": "Active Subscription",
+    "graphique": "barres auto, false ≈ 2 000, true ≈ 450"
+   },
+   {
+    "t": "245-253",
+    "table": "Accounts",
+    "agregation": "Count of rows",
+    "regroupement": "Country (remplace Active Subscription)",
+    "graphique": "carte du monde auto, 134 pays ; États-Unis 312, Canada 24"
+   }
+  ],
+  "filtres": [
+   "filtre issu du glissé sur la courbe : Created At is Dec 1, 2023 – Dec 1, 2024 (supprimé à 154.0)"
+  ],
+  "titres_de_question_affiches": [
+   "Count",
+   "Sum of Total",
+   "Sum of Total by Created At: Month",
+   "Sum of Total by Created At: Year",
+   "Cumulative sum of Total by Created At: Year",
+   "Count by Active Subscription",
+   "Count by Country"
+  ]
+ },
+ "titres": [
+  {
+   "texte": "Getting started / How to summarize data",
+   "debut": 0.0,
+   "fin": 6.5,
+   "note": "carte-titre d'ouverture avec capture du menu Basic Metrics ; fondu vers face cam 6.0-7.5"
+  },
+  {
+   "texte": "How many orders have we handled?",
+   "debut": 49.75,
+   "fin": 52.5,
+   "style": "surtitre bleu #5896D0 centré, apparition/disparition en fondu, ±0.25 s"
+  },
+  {
+   "texte": "How much revenue these orders have generated for us?",
+   "debut": 76.5,
+   "fin": 79.0
+  },
+  {
+   "texte": "How this revenue number has varied over time?",
+   "debut": 95.25,
+   "fin": 98.75
+  },
+  {
+   "texte": "How our total revenue has accumulated over years?",
+   "debut": 173.25,
+   "fin": 176.75
+  }
+ ],
+ "titres_note": "détectés par pixels bleus à 4 i/s (±0.25 s). Ce sont 4 questions posées en grand texte bleu au centre de l'écran (traduire en FR : incrustations à refaire, hors Metabase).",
+ "incrustations_graphiques": [
+  {
+   "type": "icônes face cam",
+   "detail": "colonne gauche : calculatrice (14.5), sigma (15.25), graphique à barres montantes (16.0), disparaissent à 17.5 ; second jeu : barres (≈18.5), courbe+horloge (19.25), carte (20.0), disparaissent à 21.75"
+  },
+  {
+   "type": "flèche bleue",
+   "detail": "43.5-44.75 près du titre « Orders », puis 45.0-45.75 vers la colonne Total"
+  },
+  {
+   "type": "flèches bleues",
+   "detail": "≈55.75-57.9 vers « Summarize by » puis « Group by » du panneau latéral"
+  },
+  {
+   "type": "ellipse bleue",
+   "detail": "116.25-119.5 autour du pic de janvier 2024 sur la courbe"
+  },
+  {
+   "type": "flèches bleues",
+   "detail": "222.5-223.5 vers « Active Subscription », puis 224-225.5 vers « Country » (en-têtes du tableau Accounts)"
+  }
+ ],
+ "coupes": [
+  [
+   6.0,
+   "fondu carte-titre -> face cam plein cadre (6.0-7.5)"
+  ],
+  [
+   37.6,
+   "coupe franche : face cam plein cadre -> écran Metabase (Orders) + rond de face cam en bas à droite"
+  ],
+  [
+   211.7,
+   "navigation Metabase : question -> page Databases (pas une coupe de montage)"
+  ],
+  [
+   214.0,
+   "Databases -> tableau Accounts (navigation réelle)"
+  ],
+  [
+   239.5,
+   "le rond de face cam disparaît et revient en 0.3 s (≈239.5-239.9), idem ≈243.0 et ≈246.3 : sauts de montage de la face cam, écran continu"
+  ],
+  [
+   261.9,
+   "fondu de l'écran + rond vers la carte de fin (261.9-263.1)"
+  ]
+ ],
+ "fondus_note": "[263.1,268.1] = fondu détecté automatiquement (carte de fin) ; les deux autres relevés sur planches. Zoom null [6.8..38.0] = faux positif (segment face cam plein cadre).",
+ "zooms_retenus": [
+  [
+   53.3,
+   53.8,
+   66.9,
+   67.3,
+   1.441
+  ],
+  [
+   159.6,
+   160.1,
+   167.8,
+   168.3,
+   1.47
+  ]
+ ],
+ "zooms_ecartes": [
+  [
+   6.8,
+   6.9,
+   37.9,
+   38.0,
+   null,
+   "faux positif : segment face cam plein cadre (7.0-37.5), pas un zoom d'écran"
+  ]
+ ],
+ "face_cam": {
+  "plein_cadre": [
+   7.0,
+   37.5
+  ],
+  "format": "image 4:3 centrée, bandes noires gauche/droite (≈ x 0.08-0.92 de 1920), voix de l'orateur en direct",
+  "rond": {
+   "debut": 37.6,
+   "fin": 262.0,
+   "position": "coin bas-droit, centre ≈ (0.82, 0.83) du cadre 1920x1080, diamètre ≈ 12.5 % de la largeur ≈ 240 px, détouré rond avec fine bordure",
+   "clignotements": [
+    [
+     239.5,
+     239.9
+    ],
+    [
+     243.0,
+     243.3
+    ],
+    [
+     246.0,
+     246.4
+    ]
+   ]
+  },
+  "note": "la face cam est tournée par l'orateur : elle ne peut pas être rejouée en français ; décision à prendre (conserver telle quelle avec doublage seul, ou ne garder que l'écran)"
+ },
+ "face_cam_seule": [
+  [
+   7.0,
+   37.5
+  ]
+ ],
+ "carte_fin": [
+  263.1,
+  268.28
+ ],
+ "carte_fin_description": "fond bleu très clair avec le logo Metabase en points bleus centré (animation 263-268, aucun texte).",
+ "remarques": [
+  "Interface de la vidéo : panneau « Summarize by / Group by » à droite d'un résultat ad hoc, avec sidebar de gauche absente, pastilles vertes, menu « Basic Metrics ». Metabase 0.65 devrait garder le bouton « Summarize » en haut à droite mais vérifier : disposition des icônes (notebook/refresh/Save), libellés (« Count of rows », « Cumulative sum of … », « More… »), présence de « Done » en bas du panneau.",
+  "En 0.65 le tableau brut s'ouvre depuis Browse (« Databases ») avec le rond de face cam à prévoir en montage ; le panneau Visualization peut proposer plus de types (Sankey, Boxplot, Sunburst, Treemap…) que la liste vue dans la vidéo.",
+  "Premier clic sur « Summarize » : la pastille « Count » est déjà là mais le résultat reste un tableau tant qu'on ne clique pas sur « Count of rows » (63.3). À vérifier dans la 0.65 : le résultat Count peut s'afficher dès l'ouverture du panneau.",
+  "Cliquer sur une ligne de Group by REMPLACE le regroupement (Active Subscription -> Country) ; le « + » à droite de la ligne en AJOUTE un. Vérifier ce comportement en 0.65.",
+  "Dans la 0.65 la liste des périodes (by month) peut contenir d'autres entrées que Minute, Hour, Day, Week, Month, Quarter, Year, More… (Auto bin, etc.).",
+  "Les valeurs (18,760 commandes ; total 1,510,621.68 ; Dec 2023 24,730.43 ; Jan 2024 38,569.7 / +55.96 % ; cumul 2022-2026) dépendent du décalage de dates de la base d'exemple (dates glissées par rapport au jour du tournage). La voix dit « plus de 18,000 », « plus de 1,5 million », « plus de 24,000 », « plus de 38,000 », « 55 % » : à vérifier sur la 0.65 avant de figer le texte FR ; même remarque pour 2022-2026 (5 années, dernière année partielle d'où la chute en fin de courbe).",
+  "Le glissé sur la courbe filtre sur Dec 1 2023 – Dec 1 2024 (13 mois) ; dépend aussi du décalage de dates.",
+  "Carte (Country) : 134 pays ; USA 312, Canada 24 ; tooltips « Country / Count ». Accounts est une table de la base d'exemple récente (colonnes Trial Ends At, Legacy Plan, Latitude, Longitude…).",
+  "La vidéo n'enregistre rien (pas de « Save »). Aucun objet à créer dans preparer_donnees.py, juste un compte neuf.",
+  "Le curseur est invisible pendant 38-52.5 et 7-38 ; il est à animer par le moteur seulement à partir du premier clic (53.0). Curseur en main (pointer) sur les éléments cliquables, flèche sinon, croix (crosshair) sur le graphique pendant le glissé."
+ ],
+ "verification": "phrases=59, actions=41"
 }

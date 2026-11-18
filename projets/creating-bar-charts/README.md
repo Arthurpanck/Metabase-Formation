@@ -1,6 +1,6 @@
 # Creating bar charts | Metabase tutorial (007) → « Créer des graphiques en barres »
 
-Livrée : `videos_fr/Créer des graphiques en barres - FR (doublage Clémence).mp4` (284,0 s, Metabase 0.65.6 FR, voix Clémence). Détail : `docs/RETEX.md` §14.
+Livrée : `videos_fr/Créer des graphiques en barres - FR (doublage Clémence).mp4` (284,0 s, Metabase 0.65.6 FR, voix Clémence). Détail : `docs/RETEX.md` §16.
 
 | Fichier | Rôle |
 |---|---|
