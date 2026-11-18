@@ -6,6 +6,11 @@
 - Fenêtre aux coins arrondis + ombre sur fond clair (style vidéo Metabase), zooms « caméra » avec easing
   et flou de mouvement pendant les transitions, fondu de fin, sous-titres .ass incrustés (optionnel), audio (optionnel).
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
+- Carte-titre d'introduction (montage.intro), écran de fin avec logo (montage.fin_logo) et annotations incrustées (montage.annotations : étiquettes jaunes,
+  cadres pointillés, accolades, en px CSS de la page ou en px de l'écran) : voir les blocs correspondants ci-dessous.
+- Cartes plein écran (optionnel) : montage.cartes = [{"image": "intro_fr.png", "debut": 0, "fin": 8.0, "fondu": 1.0}]
+  (image 1920x1080, chemin relatif au projet) affichée de debut à fin, puis fondu enchaîné de « fondu » s vers la vidéo
+  (écran titre de l'original, carte de fin…). "fondu_entree" (s, défaut 0) pour une carte qui apparaît en fondu.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
 Usage :
@@ -116,6 +121,8 @@ yy = np.linspace(0, 1, H)[:, None]
 top, bot = np.array([246, 241, 236.0]), np.array([250, 248, 245.0])  # BGR
 BG = (top * (1 - yy[..., None]) + bot * yy[..., None]).repeat(W, 1).astype(np.float32)
 BG = np.broadcast_to(BG, (H, W, 3)).copy()
+# tramage léger (fixe) : le dégradé ne couvre que quelques niveaux de gris -> bandes visibles sur les fonds unis (QA 004)
+BG += np.random.default_rng(0).uniform(-0.6, 0.6, (H, W, 1)).astype(np.float32)
 
 
 # titres de section : rendus une fois (PIL), puis mélangés sur le fond
@@ -142,6 +149,160 @@ def dessiner_titres(out, tau):
             th, tw = a.shape[:2]
             reg = out[ty:ty + th, tx:tx + tw]
             out[ty:ty + th, tx:tx + tw] = reg * (1 - a * k) + col * (a * k)
+
+
+# ---------- carte-titre d'introduction (optionnelle) ----------
+# montage.intro = {"fin": 6.9, "fondu": 0.6, "surtitre": "...", "titre": ["ligne 1", ...],
+#   "zone": [x, y, w, h]  (rectangle CSS de la capture montré à droite, en direct : l'image source courante),
+#   "position": [x, y] (coin haut-gauche en px de sortie), "echelle": 2.2 (px de sortie par px CSS),
+#   "gel": t (optionnel : après t, la zone garde l'image de t, p. ex. pour fermer le menu filmé avant la fin du fondu),
+#   "style": {police_surtitre, police_titre, taille_surtitre, taille_titre, couleur_surtitre, couleur_titre, x, y_surtitre}}
+# Fond, logo de points et texte à gauche ; à droite, la zone de la capture agrandie (coins arrondis, ombre), coupée par
+# les bords de l'image comme dans les vidéos Metabase. Fondu enchaîné vers la composition normale sur [fin - fondu, fin].
+POL = A.polices
+
+
+def logo_points(dr, x, y, pas=20, r=7):
+    """logo de points (bleu plein / pâle), motif fixe ; (x, y) = centre du point en haut à gauche de la grille"""
+    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    for i, ligne in enumerate(motif):
+        for j, ch in enumerate(ligne):
+            if ch != '.':
+                cx, cy = x + j * pas, y + i * pas
+                col = (80, 158, 227) if ch == 'x' or (ch == 'o' and (i + j) % 2 == 0) else (190, 215, 240)
+                dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
+
+
+# ---------- écran de fin (optionnel) : montage.fin_logo = {"debut": t, "fondu": 0.8, "pas": 30, "rayon": 10}
+# logo de points centré sur le fond, après le fondu de fin de la fenêtre (montage.fondu_fin)
+FIN = mt.get('fin_logo')
+if FIN:
+    from PIL import Image, ImageDraw
+    pas_, ray_ = FIN.get('pas', 30), FIN.get('rayon', 10)
+    im = Image.new('RGB', (W, H)); im.paste(Image.fromarray(BG.astype(np.uint8)[..., ::-1]))
+    logo_points(ImageDraw.Draw(im), W // 2 - 2 * pas_, H // 2 - int(2.5 * pas_), pas_, ray_)
+    FIN_IMG = np.asarray(im, np.float32)[..., ::-1].copy()
+INTRO = mt.get('intro')
+INTRO_GEL = None
+if INTRO:
+    from PIL import Image, ImageDraw, ImageFont
+    st = INTRO.get('style', {})
+    def _f(k, d, t):
+        return ImageFont.truetype(st.get(k, os.path.join(POL, d)), st.get(t[0], t[1]))
+    f_sur, f_tit = _f('police_surtitre', 'Lato-Bold.ttf', ('taille_surtitre', 68)), _f('police_titre', 'Lato-Black.ttf', ('taille_titre', 132))
+    im = Image.new('RGB', (W, H)); im.paste(Image.fromarray(BG.astype(np.uint8)[..., ::-1]))
+    dr = ImageDraw.Draw(im)
+    hexrgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+    x0i = st.get('x', 98)
+    logo_points(dr, x0i + 6, 92)
+    y = st.get('y_surtitre', 460)
+    if INTRO.get('surtitre'):
+        dr.text((x0i, y), INTRO['surtitre'], font=f_sur, fill=hexrgb(st.get('couleur_surtitre', '#509EE3')))
+        y += int(f_sur.size * 1.35)
+    for ligne in INTRO.get('titre', []):
+        dr.text((x0i, y), ligne, font=f_tit, fill=hexrgb(st.get('couleur_titre', '#163D6B')))
+        y += int(f_tit.size * 1.08)
+    INTRO_FOND = np.asarray(im, np.float32)[..., ::-1].copy()
+
+
+def dessiner_intro(frame, tau):
+    """image de la carte-titre à l'instant tau (float32), zone de capture comprise"""
+    out = INTRO_FOND.copy()
+    x, y, w, h = INTRO['zone']; px, py = INTRO['position']; f = INTRO.get('echelle', 2.2)
+    k = DPR / f  # px source par px de sortie
+    ww, hh = int(w * f), int(h * f)
+    x1, y1 = min(W, px + ww), min(H, py + hh)
+    if x1 <= px or y1 <= py:
+        return out
+    M = np.array([[1 / k, 0, -x * DPR / k], [0, 1 / k, -y * DPR / k]], np.float32)
+    reg = cv2.warpAffine(frame, M, (x1 - px, y1 - py), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    # ombre douce + coins arrondis (seuls les coins visibles comptent)
+    sh = np.zeros((H, W), np.float32)
+    cv2.rectangle(sh, (px, py + 18), (px + ww, py + hh + 18), 1.0, -1)
+    sh = cv2.GaussianBlur(sh, (0, 0), 28)[..., None] * 0.14
+    out = out * (1 - sh) + np.array([90, 70, 50.0]) * sh
+    msk = np.zeros((y1 - py, x1 - px), np.uint8); R = 46
+    cv2.rectangle(msk, (R, 0), (ww - R, hh), 255, -1); cv2.rectangle(msk, (0, R), (ww, hh - R), 255, -1)
+    for cx, cy in ((R, R), (ww - R, R), (R, hh - R), (ww - R, hh - R)):
+        cv2.circle(msk, (cx, cy), R, 255, -1, cv2.LINE_AA)
+    a = (msk.astype(np.float32) / 255.0)[..., None]
+    out[py:y1, px:x1] = out[py:y1, px:x1] * (1 - a) + reg * a
+    return out
+
+
+# ---------- annotations (optionnelles) : étiquettes jaunes, cadres pointillés, accolades ----------
+# montage.annotations = [{"t": [debut, fin], "type": "etiquette"|"cadre"|"accolade", "x", "y", ("w", "h"), "texte",
+#   "repere": "page" (px CSS de la page : suit la fenêtre et les zooms, défaut) | "ecran" (px de la vidéo 1920×1080),
+#   "taille": 46, "ancre": "gauche"|"centre"|"droite" (étiquette : position horizontale de x)}, ...]
+# style : montage.annotations_style {police, fond "#F7D154", texte "#509EE3", trait "#509EE3", accolade "#F2C230", fondu}
+ANNOT = []
+if mt.get('annotations'):
+    from PIL import Image, ImageDraw, ImageFont
+    ast = mt.get('annotations_style', {})
+    AFADE = ast.get('fondu', 0.15)
+    bgr = lambda c: np.array([int(c[i:i + 2], 16) for i in (5, 3, 1)], np.float32)
+    for an in mt['annotations']:
+        an = dict(an)
+        if an.get('type', 'etiquette') == 'etiquette':
+            fnt = ImageFont.truetype(ast.get('police', os.path.join(POL, 'Lato-Regular.ttf')), an.get('taille', ast.get('taille', 46)))
+            lignes = an['texte'].split('\n')
+            bb = [fnt.getbbox(l) for l in lignes]
+            lh = int(fnt.size * 1.12); pad = int(fnt.size * 0.22)
+            tw = max(b[2] for b in bb) + 2 * pad; th = lh * len(lignes) + pad
+            im = Image.new('L', (tw, th), 0); d = ImageDraw.Draw(im)
+            for i, l in enumerate(lignes):
+                d.text((pad, pad // 2 + i * lh - fnt.getbbox('Hg')[1] + int(fnt.size * 0.08)), l, font=fnt, fill=255)
+            an['_txt'] = np.asarray(im, np.float32)[..., None] / 255.0
+        ANNOT.append(an)
+    A_FOND, A_TEXTE = bgr(ast.get('fond', '#F7D154')), bgr(ast.get('texte', '#509EE3'))
+    A_TRAIT, A_ACC = bgr(ast.get('trait', '#509EE3')), bgr(ast.get('accolade', '#F2C230'))
+
+
+def dessiner_annotations(out, tau):
+    if not ANNOT:
+        return out
+    s, L, T, _ = camera(tau)
+    for an in ANNOT:
+        d0, d1 = an['t']
+        if not (d0 <= tau <= d1):
+            continue
+        k = min(1.0, (tau - d0) / AFADE, (d1 - tau) / AFADE) if AFADE > 0 else 1.0
+        page = an.get('repere', 'page') == 'page'
+        X = L + s * an['x'] if page else an['x']; Y = T + s * an['y'] if page else an['y']
+        typ = an.get('type', 'etiquette')
+        if typ == 'etiquette':
+            m = an['_txt']; th, tw = m.shape[:2]
+            ancre = an.get('ancre', 'gauche')
+            x0 = int(X - (tw / 2 if ancre == 'centre' else tw if ancre == 'droite' else 0)); y0 = int(Y)
+            xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + tw), min(H, y0 + th)
+            if xb <= xa or yb <= ya:
+                continue
+            reg = out[ya:yb, xa:xb]; mm = m[ya - y0:yb - y0, xa - x0:xb - x0]
+            boite = reg * (1 - 0.96 * k) + A_FOND * (0.96 * k)
+            out[ya:yb, xa:xb] = boite * (1 - mm * k) + A_TEXTE * (mm * k)
+        else:
+            calque = np.zeros((H, W), np.float32)
+            if typ == 'cadre':
+                w_, h_ = (s * an['w'], s * an['h']) if page else (an['w'], an['h'])
+                ep = max(2, int(round(3 * (s / K0 if page else 1))))
+                pts_ = [(X, Y), (X + w_, Y), (X + w_, Y + h_), (X, Y + h_), (X, Y)]
+                for (ax, ay), (bx, by) in zip(pts_, pts_[1:]):
+                    n = max(1, int(np.hypot(bx - ax, by - ay) // 18))
+                    for i in range(n):
+                        u0, u1 = i / n, (i + 0.55) / n
+                        cv2.line(calque, (int(ax + (bx - ax) * u0), int(ay + (by - ay) * u0)),
+                                 (int(ax + (bx - ax) * u1), int(ay + (by - ay) * u1)), 1.0, ep, cv2.LINE_AA)
+                col = A_TRAIT
+            else:  # accolade : trait vertical et deux becs vers la droite, à gauche de la zone désignée
+                h_ = s * an['h'] if page else an['h']
+                ep = max(3, int(round(5 * (s / K0 if page else 1)))); bec = int(14 * (s / K0 if page else 1))
+                cv2.line(calque, (int(X), int(Y)), (int(X), int(Y + h_)), 1.0, ep, cv2.LINE_AA)
+                cv2.line(calque, (int(X), int(Y)), (int(X + bec), int(Y)), 1.0, ep, cv2.LINE_AA)
+                cv2.line(calque, (int(X), int(Y + h_)), (int(X + bec), int(Y + h_)), 1.0, ep, cv2.LINE_AA)
+                col = A_ACC
+            c = calque[..., None] * k
+            out[:] = out * (1 - c) + col * c
+    return out
 
 
 def compose_f(frame, tau, tcam=None):
@@ -188,10 +349,53 @@ def compose_f(frame, tau, tcam=None):
     return out
 
 
+CARTES = []
+for c in mt.get('cartes', []):
+    im = cv2.imread(os.path.join(A.projet, c['image']), cv2.IMREAD_COLOR)
+    if im is None:
+        raise SystemExit(f"carte introuvable : {c['image']}")
+    if im.shape[:2] != (H, W):
+        im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
+    CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)), im))
+
+
+def carte(out, tau):
+    """mélange une carte plein écran (écran titre…) par-dessus l'image composée"""
+    for deb, fin, fo, fi, im in CARTES:
+        if deb - fi <= tau <= fin + fo:
+            k = 1.0
+            if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
+            if tau > fin and fo > 0: k = 1 - (tau - fin) / fo
+            k = ease(min(1.0, max(0.0, k)))
+            return out if k <= 0 else (im if k >= 1 else cv2.addWeighted(im, k, out, 1 - k, 0))
+    return out
+
+
 def compose(frame, tau):
+    out = compose_base(frame, tau)
+    if FIN and tau >= FIN['debut']:
+        k = min(1.0, (tau - FIN['debut']) / FIN.get('fondu', 0.8)) if FIN.get('fondu', 0.8) > 0 else 1.0
+        out = np.clip(FIN_IMG * k + out.astype(np.float32) * (1 - k), 0, 255).astype(np.uint8)
+    if ANNOT:
+        out = np.clip(dessiner_annotations(out.astype(np.float32), tau), 0, 255).astype(np.uint8)
+    if INTRO and tau < INTRO['fin']:
+        global INTRO_GEL
+        if tau <= INTRO.get('gel', INTRO['fin']):  # "gel" : au-delà, la zone montrée reste l'image de cet instant
+            INTRO_GEL = frame
+        frame = INTRO_GEL if INTRO_GEL is not None else frame
+        fi = INTRO.get('fondu', 0.6)
+        a = min(1.0, max(0.0, (INTRO['fin'] - tau) / fi)) if fi > 0 else 1.0
+        out = np.clip(dessiner_intro(frame, tau) * a + out.astype(np.float32) * (1 - a), 0, 255).astype(np.uint8)
+    return out
+
+
+def compose_base(frame, tau):
+    for deb, fin, fo, fi, im in CARTES:   # carte opaque : inutile de composer la fenêtre
+        if deb <= tau <= fin:
+            return im
     out = np.clip(compose_f(frame, tau), 0, 255).astype(np.uint8)
     if A.sans_flou or not in_transition(tau):
-        return out
+        return carte(out, tau)
     # Flou de mouvement : on intègre la caméra sur [tau - dt/3, tau + dt/3] (même image source).
     # Plutôt que recomposer chaque sous-image (cher, et 3 échantillons donnent des « fantômes »), on déforme l'image
     # composée par la transformation relative de la caméra (similitude : échelle + translation), avec un nombre
@@ -206,11 +410,11 @@ def compose(frame, tau):
     disp = max(np.abs(rel(tau + s * dt / 3) @ corners - corners[:2]).max() for s in (-1, 1))
     n = int(min(15, max(3, np.ceil(2 * disp / 3))))
     if disp < 1.0:
-        return out
+        return carte(out, tau)
     acc = np.zeros(out.shape, np.float32)
     for u in np.linspace(tau - dt / 3, tau + dt / 3, n):
         acc += cv2.warpAffine(out, rel(u), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    return np.clip(acc / n, 0, 255).astype(np.uint8)
+    return carte(np.clip(acc / n, 0, 255).astype(np.uint8), tau)
 
 
 cap = cv2.VideoCapture(A.raw)

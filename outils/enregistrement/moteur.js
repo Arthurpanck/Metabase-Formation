@@ -33,7 +33,7 @@ const BASE = cfg.base || 'http://localhost:3000';
 const VW = cfg.viewport?.w || 1600, VH = cfg.viewport?.h || 900, DPR = cfg.dpr || 1.5;
 const CHROME_UI = cfg.chrome_ui_px ?? 87; // hauteur (px CSS) de la barre d'onglets/adresse de Chromium en mode fenêtré
 
-let page, T0, step = 0, cur = { x: VW * 0.56, y: VH * 0.66 };
+let page, T0, TEMPO0, step = 0, cur = { x: VW * 0.56, y: VH * 0.66 };
 const anchors = [];
 const captures = []; // index des captures --debug : {fichier, t (instant vidéo d'origine), scene, nom} -> contexte du traducteur
 let lastT = 0, sceneCourante = '';
@@ -44,7 +44,7 @@ const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 /** attend l'instant t (secondes depuis T0). En debug : immédiat. */
 async function at(t) {
   if (DEBUG) return;
-  const w = T0 + t * 1000 - Date.now();
+  const w = (TEMPO0 ?? T0) + t * 1000 - Date.now();
   if (w > 0) await sleep(w); else if (w < -400) log(`RETARD ${(-w / 1000).toFixed(2)}s pour t=${t}`);
 }
 /** note "l'action prévue à t s'est produite maintenant" (+ position du curseur) -> recalage et zooms auto au montage */
@@ -60,6 +60,10 @@ async function capture(n, attente = 700, cible = null) {
   captures.push({ fichier: base + '.png', aria, t: +lastT.toFixed(2), scene: sceneCourante, nom: n, cible });
 }
 async function shot(n) { return capture(n, 700); }
+/** recale l'horloge du TEMPO : « maintenant » devient l'instant t de la vidéo d'origine (après une mise en place longue,
+ *  sans tempo, avant anchor(0) : sans cela, at() rend la main tout de suite et les premières actions s'enchaînent sans les
+ *  pauses de l'original). Les anchors gardent leur référence (T0), donc le montage reste juste. */
+function recaler(t = 0) { if (!DEBUG) TEMPO0 = Date.now() - t * 1000; }
 /** libellé lisible d'un élément ciblé (texte visible, sinon aria-label / title / placeholder) */
 async function libelle(loc) {
   if (!loc) return null;
@@ -182,7 +186,7 @@ async function main() {
     fs.writeFileSync(RECORD + '.t0', String((Date.now() - tff) / 1000));
   }
 
-  const M = { get page() { return page; }, at, anchor, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
+  const M = { get page() { return page; }, at, anchor, recaler, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };
   const SCENES = require(path.join(projet, 'scenes.js'))(M);
   T0 = Date.now();
   let ok = false;

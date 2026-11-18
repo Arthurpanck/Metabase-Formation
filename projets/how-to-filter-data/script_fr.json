@@ -1,0 +1,237 @@
+{
+ "_doc": "Doublage FR de « How to filter data | Getting started with Metabase » (voix Clémence). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou instant d'un mot de transcription_en.json quand une phrase longue est découpée (24.26/28.02, 106.54/113.54, 127.34/136.00, 187.40/193.60, 242.96/247.08) ; phrases courtes fusionnées : 91.00+93.36, 271.76+272.16, 286.96+288.50. Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.6) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Adaptations à l'écran actuel : booléens affichés 1/0, liste des colonnes du bouton « Filtre » au lieu du panneau à deux colonnes, filtres empilés avec le bouton + puis « Appliquer le filtre », 24 mois précédents (9 comptes) puis 2025 (8 comptes). Écrit en voyant les 56 planches de travail/how-to-filter-data/contexte/.",
+ "repliques": [
+  {
+   "t": 0.76,
+   "texte": "Bonjour à tous ! Aujourd'hui, on apprend à filtrer ses données comme un pro."
+  },
+  {
+   "t": 7.06,
+   "texte": "Nouveau sur Metabase ou déjà initié ? Cette vidéo est pour vous."
+  },
+  {
+   "t": 12.36,
+   "texte": "Vous verrez comment retrouver facilement l'information voulue dans d'immenses tables."
+  },
+  {
+   "t": 19.38,
+   "texte": "Voici la table « Comptes », qu'on trouve dans « Sample Database »."
+  },
+  {
+   "t": 24.26,
+   "texte": "On y trouve des colonnes comme le « Prénom »,"
+  },
+  {
+   "t": 28.02,
+   "texte": "l'« Abonnement actif », le nombre de « Licences », la date « Créé le », etc."
+  },
+  {
+   "t": 34.58,
+   "texte": "Utilisons quelques filtres, et voyons ce qu'on découvre !"
+  },
+  {
+   "t": 39.3,
+   "texte": "Imaginons : on veut tous les comptes à abonnement actif."
+  },
+  {
+   "t": 43.84,
+   "texte": "C'est simple !"
+  },
+  {
+   "t": 45.0,
+   "texte": "La colonne n'a que des 1 pour vrai et des 0 pour faux."
+  },
+  {
+   "t": 48.96,
+   "texte": "Cliquez sur n'importe quel 1 : on veut les comptes actifs."
+  },
+  {
+   "t": 53.42,
+   "texte": "Un petit menu s'ouvre : « Filtrer par cette valeur », avec deux signes, égal et différent."
+  },
+  {
+   "t": 59.96,
+   "texte": "Cliquez sur le signe égal : nos données sont filtrées."
+  },
+  {
+   "t": 64.34,
+   "texte": "On obtient les 464 comptes actifs."
+  },
+  {
+   "t": 68.46,
+   "texte": "Cherchons maintenant tous les Clay."
+  },
+  {
+   "t": 72.08,
+   "texte": "Retirons ce filtre."
+  },
+  {
+   "t": 73.62,
+   "texte": "Cliquez sur « Prénom », puis « Filtrer par cette colonne »."
+  },
+  {
+   "t": 77.46,
+   "texte": "Un menu déroulant permet de choisir comment filtrer."
+  },
+  {
+   "t": 81.68,
+   "texte": "On a « Est », « N'est pas », « Contient »… et d'autres."
+  },
+  {
+   "t": 85.08,
+   "texte": "Ici, on garde « Est », et on tape Clay."
+  },
+  {
+   "t": 89.12,
+   "texte": "Puis « Ajouter un filtre »."
+  },
+  {
+   "t": 91.0,
+   "texte": "Et voilà : 3 comptes au prénom Clay. Sympa !"
+  },
+  {
+   "t": 94.28,
+   "texte": "Et si on cherchait les comptes avec beaucoup de licences, disons plus de 50 ?"
+  },
+  {
+   "t": 100.32,
+   "texte": "Idem sur « Licences » : « Filtrer par cette colonne »."
+  },
+  {
+   "t": 104.0,
+   "texte": "Les nombres ont d'autres options."
+  },
+  {
+   "t": 106.54,
+   "texte": "On choisit « Supérieur à », on tape 50, puis « Ajouter un filtre »."
+  },
+  {
+   "t": 113.54,
+   "texte": "Et voilà : 161 comptes ont plus de 50 licences."
+  },
+  {
+   "t": 118.82,
+   "texte": "Remarquez : Metabase adapte les options de filtrage au type de données de chaque colonne."
+  },
+  {
+   "t": 126.18,
+   "texte": "Pratique, non ?"
+  },
+  {
+   "t": 127.34,
+   "texte": "Pour voir toutes les possibilités de filtrage d'un coup, cliquez sur le bouton « Filtre », ici."
+  },
+  {
+   "t": 136.0,
+   "texte": "Il affiche la liste des colonnes : cliquez sur l'une d'elles pour voir les options qui lui sont propres."
+  },
+  {
+   "t": 143.84,
+   "texte": "Une date, comme « Créé le », offre des raccourcis pratiques : « Aujourd'hui », « Hier », « Mois précédent »…"
+  },
+  {
+   "t": 151.58,
+   "texte": "Et pour aller plus loin : plages de dates fixes ou relatives, et exclusions."
+  },
+  {
+   "t": 157.6,
+   "texte": "Il y a aussi les colonnes booléennes, vrai ou faux, comme « Abonnement actif » ou « Ancienne formule » : on choisit juste « Vrai » ou « Faux »."
+  },
+  {
+   "t": 168.5,
+   "texte": "Pour les catégories, comme « Formule » ou « Source », on peut cocher autant d'options qu'on veut."
+  },
+  {
+   "t": 175.52,
+   "texte": "Et bien sûr, on retrouve nos filtres habituels pour les nombres et le texte, comme tout à l'heure."
+  },
+  {
+   "t": 183.48,
+   "texte": "Montons d'un cran : combinons plusieurs filtres."
+  },
+  {
+   "t": 187.4,
+   "texte": "Disons qu'on veut seulement les comptes créés ces 24 derniers mois,"
+  },
+  {
+   "t": 193.6,
+   "texte": "et parmi eux, ceux encore actifs, venus d'une invitation, et en formule Basic. D'accord ?"
+  },
+  {
+   "t": 201.44,
+   "texte": "D'abord « Créé le », puis « Plage de dates relative… » : les 24 mois précédents."
+  },
+  {
+   "t": 207.64,
+   "texte": "Ensuite, pour ne garder que les comptes actifs : « Abonnement actif » sur « Vrai »."
+  },
+  {
+   "t": 214.06,
+   "texte": "Enfin, filtrons sur l'origine des comptes et sur leur formule."
+  },
+  {
+   "t": 219.12,
+   "texte": "Dans « Formule », on coche Basic, et dans « Source », Invite."
+  },
+  {
+   "t": 224.76,
+   "texte": "Tout l'intérêt : on empile ces filtres avec le bouton plus, sans que Metabase relance la requête à chaque changement."
+  },
+  {
+   "t": 234.14,
+   "texte": "Un vrai gain de temps, surtout sur de gros volumes de données, où chaque requête peut être longue à charger."
+  },
+  {
+   "t": 242.96,
+   "texte": "Une fois vos filtres réglés comme vous le voulez,"
+  },
+  {
+   "t": 247.08,
+   "texte": "cliquez sur « Appliquer le filtre », et Metabase vous trouve exactement ce qu'il faut."
+  },
+  {
+   "t": 253.24,
+   "texte": "Et voici le résultat : 9 comptes remplissent toutes ces conditions."
+  },
+  {
+   "t": 258.58,
+   "texte": "Comme vous le voyez, on a des comptes créés en 2025 et en 2026."
+  },
+  {
+   "t": 264.14,
+   "texte": "Notre filtre couvre les 24 derniers mois, mais si on ne veut que 2025 ?"
+  },
+  {
+   "t": 271.76,
+   "texte": "Pas de souci : cliquez sur la pastille de date, onglet « Précédent », remplacez « mois » par « années », et 24 par 1."
+  },
+  {
+   "t": 281.74,
+   "texte": "La nouvelle plage va du 1er janvier au 31 décembre 2025."
+  },
+  {
+   "t": 286.96,
+   "texte": "Cliquez sur « Mettre à jour le filtre » : il ne reste que les 8 comptes créés en 2025."
+  },
+  {
+   "t": 293.64,
+   "texte": "Et vous pouvez modifier chaque filtre à tout moment, en cliquant dessus dans la barre de filtres."
+  },
+  {
+   "t": 301.2,
+   "texte": "Et voilà, c'est tout !"
+  },
+  {
+   "t": 302.9,
+   "texte": "Vous filtrez maintenant comme un pro !"
+  },
+  {
+   "t": 306.06,
+   "texte": "Il existe plein d'autres astuces de filtrage : expérimentez, et voyez ce que vos données vous révèlent !"
+  },
+  {
+   "t": 314.04,
+   "texte": "Une question ? Dites-le en commentaire. Et bon filtrage !"
+  }
+ ]
+}
