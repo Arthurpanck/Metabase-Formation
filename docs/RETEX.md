@@ -195,3 +195,49 @@ Ils sont listés dans `videos_fr/README.md`. Les principaux :
 ### Coût
 - ElevenLabs : ≈ 8 000 à 8 500 crédits, soit 48 répliques × 2 prises (prises B gardées, aucune utilisée).
 - Tokens des sous-agents : Analyse 159 k ; Scénario A 330 k, B 456 k, C 332 k (après reprise) ; Traducteur 179 k ; Voix 320 k ; QA 215 k.
+
+## 10. « How to summarize data » (005, 4 min 28) avec `/traduire-video`
+
+Deuxième vidéo **nouvelle** traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Résumer des données - FR (doublage Clémence).mp4`, 268,3 s, 1080p, -16,3 LUFS, voix Clémence (`eleven_v4`), sans sous-titres. Metabase 0.65.6 (image du jour).
+
+### Temps par phase (horloge murale, depuis la création du projet)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Lecture des docs, récupération de la vidéo (Git LFS) | principal (Opus 5.5) | ~3 min (avant le chrono) |
+| Installation, Metabase 0.65.6 neuf, configuration FR, glossaire 0.65.6, données (rien à créer), instantané testé | principal | 4 min |
+| Analyse : planches, transcription, zooms, storyboard (41 actions relevées à 4 i/s, titres, flèches, face cam) | **Analyse** (Sonnet 5.5, `medium`) | 8 min 30, en parallèle de l'installation et de l'exploration de l'interface FR |
+| Scénario : 8 scènes, ~10 passages `--debug`, puis `TERMINÉ` ×2 (`--explore`) | principal | 13 min (de 10,8 à 23,9 min) |
+| Traduction voyante : 57 répliques, carte de titre et 4 questions, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 10, en parallèle de la prise 1 |
+| Prise 1 (4 min 22, aucun retard) | principal | 5 min |
+| Cartes de montage (titre, questions), test de rendu partiel | principal | 6 min |
+| Voix : 57 répliques ×2 prises, assemblage, vérification Whisper | **Voix** (Haiku 5.5, `low`) | 10 min, en parallèle des cartes et du rendu |
+| Rendu 1 (`rendu_parallele.py`, 4 segments) + mixage | principal | 7 min 25 |
+| **Première version livrable** | | **43 min** |
+| Contrôle qualité | **QA** (Opus 5.5, `high`) | 9 min 30 |
+| Corrections : clics recalés (10), flèches et ellipse, infobulle France, centres des zooms, voile des questions, découpe d'une réplique, prise 2, rendu partiel de test | principal | 20 min |
+| Rendu final, contrôle des images clés | `rendu_parallele.py` | 7 min 30 |
+| README, RETEX, commit et push | principal | ~5 min |
+| **Total, vidéo finale corrigée** | | **≈ 1 h 15** (≈ 1 h 18 avec la lecture des docs) |
+
+Le chef d'orchestre a tourné sur Opus 5.5 à l'effort de la session : l'agent ne peut pas le régler lui-même ni le lire. CLAUDE.md demande `high` pour une nouvelle vidéo ; c'est à vérifier dans `/effort`. Les quatre sous-agents ont reçu leur modèle et leur effort explicitement (outil `Agent`, paramètres `model` et `effort`).
+
+### Ce qui a marché
+- **L'exploration de l'interface pendant l'analyse.** Le principal a trouvé les libellés FR et les pièges du panneau « Résumer » pendant que Sonnet analysait l'original. Le scénario a été écrit en 13 min et la prise 1 est passée du premier coup.
+- **Les marqueurs de la courbe comme repères.** Glisser de déc. 2026 à déc. 2027 et survoler les points se fait sur les `path` des marqueurs ECharts : aucune coordonnée en dur, et un filtre identique à l'original (13 mois).
+- **Le traducteur voyant** : 0 bloquant au premier passage, en 3 min. Il a repris de lui-même les dates décalées (+3 ans) et rendu la voix anonyme (pas de « je suis Abit »).
+- **Une réplique découpée dans son propre clip** (79,3 / 83,6 / 87,7 s), aux silences relevés par Whisper. « choisissons Total » tombe sur le clic sans nouvelle génération ElevenLabs.
+
+### Nouveau dans les outils (générique)
+- **`composer.py` : `montage.cartes`**, des images plein cadre posées par-dessus la vidéo, avec fondu et transparence possible. Elles servent à remplacer ce qui ne se rejoue pas : carte de titre, face cam, questions incrustées, flèches et ellipse dessinées, carte de fin. Le projet les fabrique avec son `cartes.py`. La carte de titre utilise une capture réelle de l'interface FR (×3) et la police Lato extraite de l'image Metabase.
+- PROCEDURE §6 et PIEGES « Ajouts v4 » sont complétés.
+
+### Ce que la QA a trouvé (et corrigé)
+1. **Clics 0,5 à 1,3 s trop tôt.** Le storyboard donnait l'arrivée du curseur, mais l'original marque un temps sur la cible avant de cliquer. Correction : `pointerCliquer(tArrivée, tClic)`, survol puis clic, avec les instants mesurés à 4 i/s. **Enseignement :** l'analyse doit relever séparément l'arrivée et le clic (`t_clic`), et l'effet visible (`t_effet`) sert à vérifier.
+2. **Annotations de l'original oubliées** (flèches, ellipse) : refaites en cartes. Pendant un zoom, la position se calcule avec la transformation de la caméra (centre explicite).
+3. **Infobulle de la France** : position trouvée en balayant une grille en `--debug` (texte « France » dans le DOM).
+4. Mineurs restants : curseur flèche (et non croix) pendant le glissé, bulle d'URL de Chrome vers 211-213 s, courte page « Chargement… » à l'ouverture d'Accounts.
+
+### Coût
+- ElevenLabs : 57 répliques × 2 prises, 2 995 caractères, soit **environ 6 000 crédits** (estimation : le compteur du compte n'isole pas la vidéo). Aucune régénération.
+- Tokens des sous-agents : Analyse 304 k ; Traducteur 145 k ; Voix 321 k ; QA 231 k.

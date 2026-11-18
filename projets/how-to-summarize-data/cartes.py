@@ -77,8 +77,8 @@ for i, q in enumerate(T['questions'], 1):
     yc = cfg['montage'].get('questions_y', 515)
     halo = Image.new('L', (W, H), 0); dh = ImageDraw.Draw(halo)
     larg = max(b[2] - b[0] for b in tailles)
-    dh.rounded_rectangle(((W - larg) // 2 - 70, yc - th // 2 - 40, (W + larg) // 2 + 70, yc + th // 2 + 50), 90, fill=215)
-    halo = halo.filter(ImageFilter.GaussianBlur(26))
+    dh.rounded_rectangle(((W - larg) // 2 - 70, yc - th // 2 - 40, (W + larg) // 2 + 70, yc + th // 2 + 50), 90, fill=248)
+    halo = halo.filter(ImageFilter.GaussianBlur(18))
     txt = Image.new('L', (W, H), 0); dt = ImageDraw.Draw(txt)
     for j, (l, b) in enumerate(zip(lignes, tailles)):
         dt.text(((W - (b[2] - b[0])) // 2 - b[0], yc - th // 2 + j * hl), l, font=f, fill=255)
@@ -90,3 +90,50 @@ for i, q in enumerate(T['questions'], 1):
 # ---------- carte de fin : image de l'original (logo seul, pas de texte) ----------
 image_originale(266.0).save(os.path.join(OUT, 'fin.png'))
 print('cartes ->', OUT, sorted(os.listdir(OUT)))
+
+# ---------- annotations dessinées de l'original (flèches, ellipse), aux positions de l'écran FR ----------
+# Coordonnées en px de la vidéo finale : x = 213 + 0,934 × x_css, y = 120 + 0,934 × y_css hors zoom ;
+# pendant le zoom 1 (centre 1250,196 ×1,441) : x = -233 + 1,346 × x_css, y = 1,346 × y_css.
+BLEU = (74, 144, 226, 255)
+
+
+def courbe(d, p0, p1, p2, larg=6, n=40):
+    pts = [((1 - u) ** 2 * p0[0] + 2 * (1 - u) * u * p1[0] + u * u * p2[0],
+            (1 - u) ** 2 * p0[1] + 2 * (1 - u) * u * p1[1] + u * u * p2[1]) for u in np.linspace(0, 1, n)]
+    d.line(pts, fill=BLEU, width=larg, joint='curve')
+    return pts
+
+
+def fleche(nom, depart, pointe, controle):
+    S = 2  # suréchantillonnage pour un trait lisse
+    im = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    sc = lambda p: (p[0] * S, p[1] * S)
+    pts = courbe(d, sc(depart), sc(controle), sc(pointe), larg=5 * S)
+    (ax, ay), (bx, by) = pts[-6], pts[-1]
+    ang = np.arctan2(by - ay, bx - ax)
+    for da in (2.6, -2.6):
+        d.line([(bx, by), (bx + 26 * S * np.cos(ang + da), by + 26 * S * np.sin(ang + da))], fill=BLEU, width=5 * S)
+    im.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, nom + '.png'))
+
+
+def ellipse(nom, centre, rx, ry):
+    S = 2
+    im = Image.new('RGBA', (W * S, H * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    cx, cy = centre
+    d.ellipse(((cx - rx) * S, (cy - ry) * S, (cx + rx) * S, (cy + ry) * S), outline=BLEU, width=5 * S)
+    im.resize((W, H), Image.LANCZOS).save(os.path.join(OUT, nom + '.png'))
+
+
+css = lambda x, y: (213 + 0.934 * x, 120 + 0.934 * y)
+zoom1 = lambda x, y: (-233 + 1.346 * x, 1.346 * y)
+def vers_bas(nom, cible):   # flèche qui descend depuis le haut à droite sur un libellé (style de l'original)
+    x, y = cible
+    fleche(nom, (x + 55, y - 75), (x + 4, y - 8), (x + 10, y - 62))
+vers_bas('fleche_orders', css(268, 74))
+vers_bas('fleche_total', css(602, 126))
+vers_bas('fleche_active', css(1051, 126))
+vers_bas('fleche_country', css(1519, 126))
+for nom, (x, y) in (('fleche_resumer_par', zoom1(1366, 153)), ('fleche_regrouper_par', zoom1(1366, 270))):
+    fleche(nom, (x + 150, y - 6), (x + 12, y), (x + 80, y + 6))
+ellipse('ellipse_pic', css(585, 420), 34, 92)
+print('annotations ok')

@@ -395,9 +395,10 @@
    "cible": "entrée « Count of rows » en tête du menu « Basic Metrics »",
    "ecran": "Orders, menu Basic Metrics ouvert",
    "phrase": 12,
-   "t_clic": 63.3,
+   "t_clic": 63.7,
    "t_effet": 63.75,
-   "effet": "la question devient « Count » : nombre 18,760 affiché au centre (écran zoomé ×1.44 de 53.3 à 67.1)"
+   "effet": "la question devient « Count » : nombre 18,760 affiché au centre (écran zoomé ×1.44 de 53.3 à 67.1)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 79.5,
@@ -422,9 +423,10 @@
    "cible": "entrée « Sum of … » (2e du menu Basic Metrics)",
    "ecran": "Count = 18,760, menu Basic Metrics",
    "phrase": 17,
-   "t_clic": 82.85,
+   "t_clic": 82.75,
    "t_effet": 83.0,
-   "effet": "sous-menu « < Sum of … » : champ Find…, section Order (Subtotal, Tax, Total, Discount, Quantity), User ▾, Product ▾"
+   "effet": "sous-menu « < Sum of … » : champ Find…, section Order (Subtotal, Tax, Total, Discount, Quantity), User ▾, Product ▾",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 83.25,
@@ -440,9 +442,10 @@
    "cible": "colonne « Total » dans la section Order du sous-menu « Sum of … »",
    "ecran": "Sum of …, choix de colonne",
    "phrase": 17,
-   "t_clic": 88.95,
+   "t_clic": 88.9,
    "t_effet": 89.25,
-   "effet": "'DOING SCIENCE…' puis « Sum of Total » = 1,510,621.68 (visible à 89.5)"
+   "effet": "'DOING SCIENCE…' puis « Sum of Total » = 1,510,621.68 (visible à 89.5)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 105.5,
@@ -573,7 +576,8 @@
    "phrase": 39,
    "t_clic": 177.5,
    "t_effet": 177.75,
-   "effet": "le menu s'ouvre directement sur le sous-menu « Sum of … » (Total coché)"
+   "effet": "le menu s'ouvre directement sur le sous-menu « Sum of … » (Total coché)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 178.25,
@@ -593,7 +597,8 @@
    "phrase": 39,
    "t_clic": 180.55,
    "t_effet": 180.75,
-   "effet": "sous-menu « < Cumulative sum of … » avec choix de colonne (Order > Subtotal, Tax, Total…)"
+   "effet": "sous-menu « < Cumulative sum of … » avec choix de colonne (Order > Subtotal, Tax, Total…)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 181.4,
@@ -601,9 +606,10 @@
    "cible": "colonne « Total » du sous-menu « Cumulative sum of … » (Order)",
    "ecran": "sous-menu Cumulative sum of …",
    "phrase": 39,
-   "t_clic": 181.9,
+   "t_clic": 182.6,
    "t_effet": 182.0,
-   "effet": "'DOING SCIENCE…' puis courbe « Cumulative sum of Total by Created At: Year » (axe 0 à 1,800,000) chargée à 184.0"
+   "effet": "'DOING SCIENCE…' puis courbe « Cumulative sum of Total by Created At: Year » (axe 0 à 1,800,000) chargée à 184.0",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 188.0,
@@ -630,9 +636,10 @@
    "cible": "bouton « Visualization » (en bas à gauche, coin gauche de la barre du bas)",
    "ecran": "tableau cumulé",
    "phrase": 43,
-   "t_clic": 201.3,
+   "t_clic": 201.4,
    "t_effet": 201.5,
-   "effet": "panneau gauche des types de graphique : Table, Bar, Line (sélectionné), Pie, Row, Area, Combo, Pivot Table, Trend, Funnel, Detail, Scatter, Waterfall ; OTHER CHARTS : Number, Gauge, Progress, Map ; bouton « Done » en bas"
+   "effet": "panneau gauche des types de graphique : Table, Bar, Line (sélectionné), Pie, Row, Area, Combo, Pivot Table, Trend, Funnel, Detail, Scatter, Waterfall ; OTHER CHARTS : Number, Gauge, Progress, Map ; bouton « Done » en bas",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 205.0,
@@ -658,9 +665,10 @@
    "cible": "tuile « Accounts » (1re tuile, en haut à gauche de la grille)",
    "ecran": "Databases > Sample Database",
    "phrase": 46,
-   "t_clic": 213.6,
+   "t_clic": 213.9,
    "t_effet": 214.0,
-   "effet": "tableau « Sample Database / Accounts » (Showing first 2,000 rows)"
+   "effet": "tableau « Sample Database / Accounts » (Showing first 2,000 rows)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 222.5,
@@ -685,9 +693,10 @@
    "cible": "bouton « Summarize » en haut à droite de la page Accounts",
    "ecran": "Accounts, tableau",
    "phrase": 50,
-   "t_clic": 232.0,
+   "t_clic": 232.2,
    "t_effet": 232.25,
-   "effet": "panneau « Summarize by » avec « Count » déjà présent ; Group by : ACCOUNT > ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, Latitude, Longitude, Country ; bouton « Done » en bas"
+   "effet": "panneau « Summarize by » avec « Count » déjà présent ; Group by : ACCOUNT > ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, Latitude, Longitude, Country ; bouton « Done » en bas",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 236.9,
@@ -697,7 +706,8 @@
    "phrase": 52,
    "t_clic": 238.1,
    "t_effet": 238.5,
-   "effet": "diagramme en barres « Count by Active Subscription » : false ≈ 2 000, true ≈ 450"
+   "effet": "diagramme en barres « Count by Active Subscription » : false ≈ 2 000, true ≈ 450",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 243.5,
@@ -715,9 +725,10 @@
    "cible": "ligne « Country » (icône épingle) tout en bas de la liste Group by",
    "ecran": "Count by Active Subscription",
    "phrase": 54,
-   "t_clic": 245.55,
+   "t_clic": 245.45,
    "t_effet": 245.75,
-   "effet": "carte du monde « Count by Country » (134 lignes) : légende 1-28, 46-69, 79-124, 157-171, 312+ ; Active Subscription n'est plus coché (le clic REMPLACE le regroupement)"
+   "effet": "carte du monde « Count by Country » (134 lignes) : légende 1-28, 46-69, 79-124, 157-171, 312+ ; Active Subscription n'est plus coché (le clic REMPLACE le regroupement)",
+   "note_qa": "t_clic re-mesuré (QA) : le curseur marque un temps sur la cible avant le clic"
   },
   {
    "t": 250.0,
