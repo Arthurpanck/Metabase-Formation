@@ -218,9 +218,9 @@ Deuxième vidéo **nouvelle**, la plus longue à ce jour. Livrée : `videos_fr/E
 | Voix : test sur la réplique 1, puis 63 répliques par l'API REST, assemblage, transcription | principal (test) puis **Voix** (Haiku 5.5, `low`) | 1 min + 7 min 15 |
 | Contrôle qualité | **QA** (Opus 5.5, `high`) | 8 min 35 |
 | Corrections (scénario B et C, 3 répliques, carte de fin, zoom), test `--debug`, prise 3 | principal | 19 min |
-| Rendu final avec la voix | `rendu_parallele.py` | ≈ 11 min |
-| Vérification ciblée, livraison | principal | ≈ 10 min |
-| **Total actif** | | **≈ 3 h 15** (hors coupure d'API de 20 min et pause de 1 h 32) |
+| Rendu final avec la voix, vérification ciblée (zoom 5 encore coupé : recadré), 2ᵉ rendu final | `rendu_parallele.py` + principal | 2 × 10 min 30 + 3 min |
+| Livraison (README, RETEX, commit) | principal | ≈ 5 min |
+| **Total actif** | | **≈ 2 h 50** (15:05 → 19:45, hors coupure d'API de 20 min et pause de 1 h 32) |
 
 Modèle et effort réellement utilisés : chef d'orchestre Opus 5.5 à `high` (session) ; Analyse Sonnet 5.5 `medium` ; Scénario A/B/C Opus 5.5 `xhigh` ; Traducteur voyant Opus 5.5 `high` ; Voix Haiku 5.5 `low` ; QA Opus 5.5 `high` (tous fixés explicitement par le paramètre `effort`).
 
