@@ -96,3 +96,17 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `anchor(0.05)` ignoré | composer.py exigeait t > 0,05 | `anchor(0)` = début de la vidéo après mise en place (fait) |
 | Les planches de `comparer.py` semblent décalées d'≈ 2 s | arrondi du filtre `fps` | pour juger un écart de tempo, extraire `-ss T` dans les deux vidéos |
 | Clips ElevenLabs non téléchargeables (403 du proxy) | `elevenlabsusercontent.com` absent d'un environnement à liste blanche | l'ajouter à l'environnement (ENVIRONNEMENT.md §3) |
+
+## Ajouts v4 (« How to explore data in Metabase », 002)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Page « Modèles » : « Search Index not found » après création de modèles par API | index de recherche pas encore reconstruit | `POST /api/search/force-reindex` à la fin de `preparer_donnees.py` |
+| La palette (Ctrl+K) affiche « Aucun élément récent » malgré `POST /api/activity/recents` | la palette ne montre que les **consultations** (`context=views`) ; l'API n'accepte que `context: selection` | visiter réellement les pages dans le navigateur pendant la mise en place (ou dans un 2ᵉ navigateur headless, même compte, pendant une prise) ; puis **attendre** que `/api/activity/recents?context=views` les renvoie (cache ≈ 20 s) |
+| Accueil jamais filmé, palette vide figée de 0 à 15 s | la mise en place (visites + attente) consomme l'horloge du tempo : `at(14.84)` rend la main tout de suite, `anchor(0)` et l'action suivante tombent au même instant réel | `M.recaler(t)` (moteur.js) juste avant `anchor(t)` après toute mise en place ou attente longue |
+| Saisie « order » en rafale (5 lettres en 34 ms) dans la vidéo | même cause : retard de 25 s après l'attente des récents, la frappe rythmée par `at()` ne s'étale plus | `M.recaler(149.7)` avant Ctrl+K ; anchor à l'affichage des résultats (`await at(T); anchor(T)` après l'attente) |
+| `PUT /api/database/1` → 400 « La base de données d'exemple ne peut pas être modifiée » | base d'exemple en lecture seule | ne pas traduire sa description ; les tables et colonnes restent modifiables |
+| `glossaire.py --ecran` bloque un libellé pourtant visible (« Uploader des données vers Exemples ») | les **infobulles** n'apparaissent pas dans l'arbre d'accessibilité capturé (le bouton s'appelle « Importer des données ») | reformuler sans « » (« l'icône nuage permet d'uploader des données ») plutôt que citer |
+| Connecteur MCP ElevenLabs absent après un redémarrage du conteneur (erreur 400 à la reconnexion) | côté connecteur | `generer_voix_api.py` (API REST, clé de l'utilisateur hors dépôt) : **testé de bout en bout**, 1 prise par réplique, modèle `eleven_v4` disponible |
+| Docker arrêté après un redémarrage du processus de la session | conteneurs gardés, démon tué | `nohup dockerd &` puis `docker start metabase` (données intactes, ≈ 1 min) |
+| Sous-agents arrêtés par une limite d'API | — | les relancer par message (SendMessage) : ils reprennent leur travail sauvegardé |
+| Planches `planches.sh` à 2 s décalées d'≈ +1 s | arrondi du filtre fps | instants toujours relevés à 4 i/s (`-ss T -vf fps=4`) |

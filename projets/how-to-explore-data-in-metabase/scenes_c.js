@@ -185,6 +185,9 @@ module.exports = (M) => {
       await hoverAt(329.0, menuItem('Épingler ceci'), { dur: 0.25, ox: 0.35 });
       await clickAt(329.9, menuItem('Épingler ceci'), { dur: 0.15, ox: 0.35 });
       await carteEpinglee(PLV).waitFor({ timeout: 15000 }); await sleep(300); anchor(330.1);
+      // le curseur quitte les cellules (sinon infobulle de date « novembre 18, 2026… » jusqu'à 333, QA prise 2) ;
+      // il reste dans la zone principale (marge gauche) pour que la molette fasse défiler la collection
+      await hoverAt(330.9, null, { xy: { x: 350, y: 640 }, dur: 0.4 });
       await molette(331.3, 332.0, -(await defil(carteEpinglee(PLV))).haut, 8);    // retour en haut : la question est épinglée
       await shot('epinglee');
       await hoverAt(333.5, null, { xy: { x: 900, y: 298 }, dur: 1.0 });

@@ -116,6 +116,7 @@ module.exports = (M) => {
       await at(149.7);
       await bg;
       await attendreRecents(DEBUG ? 40000 : 60000);   // temps d'attente compressé au montage (écran immobile)
+      M.recaler(149.7);   // l'attente (jusqu'à 25 s) a consommé l'horloge du tempo : sans recalage, « order » part en rafale (QA prise 2)
       anchor(149.7);
       await page.keyboard.press('Control+k');
       const champ = page.getByRole('combobox', { name: /Rechercher n.importe quoi/ });
@@ -136,6 +137,7 @@ module.exports = (M) => {
         const o = [...document.querySelectorAll('[role=option][aria-selected=true]')];
         return o.length === 1 && /^Orders\b/.test((o[0].innerText || '').trim()) && /Sample Database/.test(o[0].innerText);
       }, null, { timeout: 20000 });
+      await at(153.0); anchor(153.0);   // résultats affichés (original 152,75-153,0) : une réponse lente est compressée au montage
       await shot('palette_order');
       await at(154.1); anchor(154.1);
       await page.keyboard.press('Enter');
