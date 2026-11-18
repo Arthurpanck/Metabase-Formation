@@ -1,0 +1,494 @@
+{
+ "source": "videos_en/006_Debutant_How_to_choose_the_best_chart_for_your_data.mp4",
+ "duree": 282.47,
+ "phrases": [
+  {
+   "t": 5.32,
+   "fin": 9.2,
+   "texte_en": "So, there is a lot of charts out there, and picking the right one can be a little bit tricky."
+  },
+  {
+   "t": 9.64,
+   "fin": 10.56,
+   "texte_en": "Like, what you would choose?"
+  },
+  {
+   "t": 10.94,
+   "fin": 11.48,
+   "texte_en": "A bar chart?"
+  },
+  {
+   "t": 11.88,
+   "fin": 12.68,
+   "texte_en": "Or a pie chart?"
+  },
+  {
+   "t": 13.32,
+   "fin": 13.88,
+   "texte_en": "Oh, yeah."
+  },
+  {
+   "t": 13.96,
+   "fin": 14.18,
+   "texte_en": "I know."
+  },
+  {
+   "t": 14.38,
+   "fin": 15.68,
+   "texte_en": "We will talk about the pie chart in a bit."
+  },
+  {
+   "t": 16.1,
+   "fin": 23.76,
+   "texte_en": "So I'm going to show you when and why to choose a chart, and I have put it all together in a cheat sheet that you can download it and refer to it anytime whenever you're building a chart."
+  },
+  {
+   "t": 24.48,
+   "fin": 28.02,
+   "texte_en": "So, there are four groups of charts that you'll be using most of the time."
+  },
+  {
+   "t": 28.02,
+   "fin": 31.98,
+   "texte_en": "Comparison, Composition, Stasia Analysis, and Relationship."
+  },
+  {
+   "t": 32.86,
+   "fin": 35.54,
+   "texte_en": "Let's start with one of the most common reasons we use the charts."
+  },
+  {
+   "t": 36.12,
+   "fin": 37.02,
+   "texte_en": "To compare things."
+  },
+  {
+   "t": 37.42,
+   "fin": 41.1,
+   "texte_en": "Sometimes we compare items, other times we compare how things change over time."
+  },
+  {
+   "t": 41.98,
+   "fin": 43.96,
+   "texte_en": "Bar charts are perfect when you're comparing items."
+  },
+  {
+   "t": 44.24,
+   "fin": 46.74,
+   "texte_en": "Like here, how much did each product category sell?"
+  },
+  {
+   "t": 47.24,
+   "fin": 52.82,
+   "texte_en": "They're so effective because our eyes are great at comparing lengths, especially when everything starts from a shared baseline."
+  },
+  {
+   "t": 53.38,
+   "fin": 58.84,
+   "texte_en": "And if you have more categories, just to flip it side away, it becomes a horizontal bar chart or a row chart."
+  },
+  {
+   "t": 59.26,
+   "fin": 61.64,
+   "texte_en": "They're easier to scan, especially for ranked data."
+  },
+  {
+   "t": 62.24,
+   "fin": 66.46,
+   "texte_en": "Here directly we can see R&D has the highest spend and admin has the lowest."
+  },
+  {
+   "t": 66.96,
+   "fin": 69.04,
+   "texte_en": "Now what if you want to see how things change over time?"
+  },
+  {
+   "t": 69.4,
+   "fin": 70.32,
+   "texte_en": "Just use the line chart."
+  },
+  {
+   "t": 70.8,
+   "fin": 75.9,
+   "texte_en": "Line charts are super common because they are perfect when your data is continuous, like tracking, monthly revenue over a year."
+  },
+  {
+   "t": 76.4,
+   "fin": 79.8,
+   "texte_en": "Because they let us spot trends, spikes, dips really easily."
+  },
+  {
+   "t": 80.2,
+   "fin": 86.0,
+   "texte_en": "Like here, the line goes up in April, then dips in July, then makes strong come back by the end of the year."
+  },
+  {
+   "t": 86.52,
+   "fin": 92.62,
+   "texte_en": "You can also add another line like revenue from a previous year and now you'll be able to compare both trends at the same time."
+  },
+  {
+   "t": 93.18,
+   "fin": 97.86,
+   "texte_en": "But sometimes you don't want to compare trends, you want to compare categories at a specific point in time."
+  },
+  {
+   "t": 98.08,
+   "fin": 99.72,
+   "texte_en": "In that case, use a group bar chart."
+  },
+  {
+   "t": 100.14,
+   "fin": 106.9,
+   "texte_en": "They're a great one when you get only few points like a monthly or quarterly snapshot and you want to compare different categories at a specific time."
+  },
+  {
+   "t": 107.52,
+   "fin": 108.66,
+   "texte_en": "Just don't overdo it."
+  },
+  {
+   "t": 108.84,
+   "fin": 111.38,
+   "texte_en": "Too many bars and it gets harder to see what's actually going on."
+  },
+  {
+   "t": 112.14,
+   "fin": 114.0,
+   "texte_en": "Now let's talk about composition charts."
+  },
+  {
+   "t": 114.0,
+   "fin": 115.96,
+   "texte_en": "And yes, we're going there with the pie chart."
+  },
+  {
+   "t": 116.96,
+   "fin": 119.14,
+   "texte_en": "Pie charts get a lot of hate and honestly, it's fair."
+  },
+  {
+   "t": 119.44,
+   "fin": 122.5,
+   "texte_en": "Our range is not good in comparing angles or curved shapes."
+  },
+  {
+   "t": 122.62,
+   "fin": 125.78,
+   "texte_en": "It's hard to tell which slice is bigger when the values are close."
+  },
+  {
+   "t": 126.38,
+   "fin": 126.96,
+   "texte_en": "Like this one."
+  },
+  {
+   "t": 127.4,
+   "fin": 129.64,
+   "texte_en": "Can you tell which slice is bigger, the red or the blue?"
+  },
+  {
+   "t": 130.72,
+   "fin": 132.56,
+   "texte_en": "Yeah, that's not easy without the label."
+  },
+  {
+   "t": 132.98,
+   "fin": 134.76,
+   "texte_en": "But that doesn't mean pie charts are always bad."
+  },
+  {
+   "t": 135.44,
+   "fin": 140.64,
+   "texte_en": "If you're showing few parts and you're not asking people to compare them precisely, then they can actually work."
+  },
+  {
+   "t": 141.26,
+   "fin": 147.94,
+   "texte_en": "Like this example, we are seeing where our total leads are coming from and we can see social channels are the highest."
+  },
+  {
+   "t": 148.74,
+   "fin": 154.92,
+   "texte_en": "But even with these three slices, if they are close in sizes, then it will get tricky to tell which one is the biggest."
+  },
+  {
+   "t": 155.58,
+   "fin": 156.94,
+   "texte_en": "Otherwise, use a bar chart."
+  },
+  {
+   "t": 157.32,
+   "fin": 159.52,
+   "texte_en": "Or even better, just show a simple table."
+  },
+  {
+   "t": 159.88,
+   "fin": 161.48,
+   "texte_en": "So only use them when the difference is obvious."
+  },
+  {
+   "t": 162.12,
+   "fin": 166.24,
+   "texte_en": "Now, if you want to track how composition changes over time, use tag bar chart."
+  },
+  {
+   "t": 166.84,
+   "fin": 167.62,
+   "texte_en": "Remember this chart?"
+  },
+  {
+   "t": 167.9,
+   "fin": 169.58,
+   "texte_en": "We use it to compare product categories."
+  },
+  {
+   "t": 170.16,
+   "fin": 174.72,
+   "texte_en": "But what if we also want to know how much was bought online and how much was in store?"
+  },
+  {
+   "t": 174.88,
+   "fin": 180.78,
+   "texte_en": "We can stack the bars and then we can see both the total and how much each bar contribute all in one view."
+  },
+  {
+   "t": 181.48,
+   "fin": 185.64,
+   "texte_en": "Like here, electronics had the most sales overview, but most of those were online."
+  },
+  {
+   "t": 186.48,
+   "fin": 189.26,
+   "texte_en": "Home appliances on the other hand, they had more in-store sales."
+  },
+  {
+   "t": 190.06,
+   "fin": 192.14,
+   "texte_en": "Sometimes you want to go beyond totals and trends."
+  },
+  {
+   "t": 192.42,
+   "fin": 194.32,
+   "texte_en": "You want to show how things go through a process."
+  },
+  {
+   "t": 195.04,
+   "fin": 197.3,
+   "texte_en": "That's where stage analysis charts come in."
+  },
+  {
+   "t": 197.3,
+   "fin": 204.74,
+   "texte_en": "Use a funnel chart when you're tracking drop offs step by step, like how many people open an email and then they visit the site and actually buy."
+  },
+  {
+   "t": 205.28,
+   "fin": 208.38,
+   "texte_en": "You see how it narrows and you instantly spot where users fall off."
+  },
+  {
+   "t": 209.1,
+   "fin": 213.5,
+   "texte_en": "Now, thank you charts, they take it step further and they show where people go, not just how many."
+  },
+  {
+   "t": 213.66,
+   "fin": 217.54,
+   "texte_en": "Like in this one, you can see how traffic splits and the flow through each stage of signup."
+  },
+  {
+   "t": 218.16,
+   "fin": 219.8,
+   "texte_en": "Just make sure the paths are readable."
+  },
+  {
+   "t": 220.36,
+   "fin": 222.62,
+   "texte_en": "If you add a lot, it will become the expected thing."
+  },
+  {
+   "t": 222.92,
+   "fin": 225.56,
+   "texte_en": "What if you want to see how things relate to each other?"
+  },
+  {
+   "t": 225.56,
+   "fin": 228.08,
+   "texte_en": "Scatter plots are perfect for this."
+  },
+  {
+   "t": 228.42,
+   "fin": 232.1,
+   "texte_en": "Each dot here is a data point and together they reveal patterns."
+  },
+  {
+   "t": 232.82,
+   "fin": 239.62,
+   "texte_en": "Like this example, if you spend more money on the marketing then we will get like higher revenue, like clear upward trend."
+  },
+  {
+   "t": 240.1,
+   "fin": 242.74,
+   "texte_en": "Another example, study hours versus exam scores."
+  },
+  {
+   "t": 242.98,
+   "fin": 250.6,
+   "texte_en": "Like most of the students were following the pattern who study more, they get like more scores, but there is this one dot, this is totally outlier."
+  },
+  {
+   "t": 251.34,
+   "fin": 253.52,
+   "texte_en": "And here, employee age versus productivity."
+  },
+  {
+   "t": 253.52,
+   "fin": 256.12,
+   "texte_en": "The dots are scattered, not clear relationship."
+  },
+  {
+   "t": 257.5,
+   "fin": 260.86,
+   "texte_en": "Scattered plots are great for spotting coloration, clusters and especially outlier."
+  },
+  {
+   "t": 261.04,
+   "fin": 263.84,
+   "texte_en": "And they're a very strong tool if you want to persuade someone with data."
+  },
+  {
+   "t": 264.32,
+   "fin": 272.52,
+   "texte_en": "So that's it, for groups of charts, comparison, composition, stage analysis and relationship, there are more charts out there, but I have added them at the cheat sheet."
+  },
+  {
+   "t": 273.02,
+   "fin": 275.98,
+   "texte_en": "Download it from the link below and use it when you're building your next chart."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.2,
+  1.0,
+  1.6,
+  2.2,
+  3.6,
+  5.8,
+  7.4,
+  8.8,
+  11.0,
+  11.8,
+  13.8,
+  14.6,
+  15.4,
+  16.2,
+  17.0,
+  17.6,
+  18.8,
+  19.6,
+  24.6,
+  25.4,
+  28.4,
+  29.2,
+  30.0,
+  31.2,
+  32.2,
+  33.0,
+  33.6,
+  34.6,
+  35.2,
+  36.0,
+  37.4,
+  38.0,
+  38.6,
+  39.2,
+  41.0,
+  42.0,
+  53.8,
+  55.0,
+  56.6,
+  66.8,
+  67.6,
+  68.2,
+  69.0,
+  93.0,
+  93.8,
+  94.6,
+  96.2,
+  97.4,
+  98.2,
+  100.0,
+  107.0,
+  111.8,
+  116.2,
+  117.0,
+  118.0,
+  118.8,
+  119.4,
+  120.2,
+  121.6,
+  122.8,
+  132.8,
+  133.6,
+  135.4,
+  136.2,
+  137.0,
+  137.8,
+  139.2,
+  139.8,
+  141.0,
+  155.4,
+  161.8,
+  162.8,
+  163.6,
+  164.8,
+  165.6,
+  166.8,
+  189.8,
+  191.0,
+  191.8,
+  192.6,
+  193.8,
+  194.6,
+  197.6,
+  208.6,
+  222.0,
+  222.8,
+  223.6,
+  225.6,
+  227.6,
+  257.6,
+  258.4,
+  259.0,
+  259.6,
+  260.4,
+  261.6,
+  262.4,
+  263.4,
+  264.2,
+  266.0,
+  267.4,
+  268.0,
+  268.8,
+  269.8,
+  270.6,
+  271.6,
+  272.4,
+  273.0,
+  274.2,
+  274.8,
+  275.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
