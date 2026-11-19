@@ -1,0 +1,349 @@
+{
+ "_doc": "Sous-titres FR fidèles à la voix anglaise d'origine, adaptés à l'écran FR (Metabase 0.65.6.1). repliques : {t, texte}, t = début de phrase de storyboard.json (mêmes découpes que script_fr.json, 38 répliques). sous_titres : mêmes textes en [début, fin, texte] pour outils/montage/sous_titres.py (fin = début du suivant − 0,05 s ; dernier jusqu'à 258,11 s). Libellés entre « » = écran FR ; colonnes et tables de la base d'exemple en anglais comme à l'écran ; « both links below » rendu sans « ci-dessous » (pas de lien visible).",
+ "repliques": [
+  {
+   "t": 0.6,
+   "texte": "Bonjour et bienvenue à nouveau sur Metabase."
+  },
+  {
+   "t": 3.44,
+   "texte": "Cette courte vidéo présente les expressions personnalisées, qui calculent de nouvelles valeurs à la volée, utilisables pour filtrer et résumer vos données."
+  },
+  {
+   "t": 11.86,
+   "texte": "Pour commencer, posons une nouvelle question et choisissons la table Orders de « Sample Database » comme données de départ."
+  },
+  {
+   "t": 19.16,
+   "texte": "Disons qu'on veut le pourcentage de remise de chaque commande."
+  },
+  {
+   "t": 22.8,
+   "texte": "Dans l'« Aperçu » des données, on remarque qu'il n'y a pas de champ pour le pourcentage de remise, mais on a bien Discount et Subtotal."
+  },
+  {
+   "t": 31.54,
+   "texte": "Fermons donc l'aperçu et créons une « Colonne personnalisée »."
+  },
+  {
+   "t": 35.94,
+   "texte": "La formule voulue : Discount divisé par Subtotal, soit [Discount] / [Subtotal]."
+  },
+  {
+   "t": 41.76,
+   "texte": "Dès qu'on commence à taper, Metabase propose des suggestions d'après les colonnes existantes."
+  },
+  {
+   "t": 47.92,
+   "texte": "Les colonnes sont entre crochets, et les opérations utilisent les symboles mathématiques habituels."
+  },
+  {
+   "t": 53.48,
+   "texte": "Nommons notre colonne personnalisée « Pourcentage de remise »."
+  },
+  {
+   "t": 58.46,
+   "texte": "Avec « Visualiser », on voit notre nouvelle colonne, ici à droite."
+  },
+  {
+   "t": 62.74,
+   "texte": "Faisons-la glisser vers la gauche, plus près de Subtotal."
+  },
+  {
+   "t": 67.42,
+   "texte": "En cliquant sur l'en-tête de colonne, puis sur l'engrenage, on peut passer le « Style » de « Normal » à « Pourcentage », pour que les valeurs de cette colonne se lisent plus facilement."
+  },
+  {
+   "t": 78.78,
+   "texte": "Et voilà."
+  },
+  {
+   "t": 80.66,
+   "texte": "Posons maintenant une autre question, de nouveau sur la table Orders."
+  },
+  {
+   "t": 87.14,
+   "texte": "Supposons qu'on veuille filtrer pour ne voir que les grosses commandes, c'est-à-dire un total supérieur à 100 $ ou plus de quatre articles."
+  },
+  {
+   "t": 97.8,
+   "texte": "On peut ajouter un filtre sur Total, « Supérieur à » 100, pour voir les commandes de plus de 100 $."
+  },
+  {
+   "t": 105.26,
+   "texte": "Puis ajoutons un autre filtre sur le champ Quantity, « Supérieur à » 4."
+  },
+  {
+   "t": 113.3,
+   "texte": "Avec « Visualiser », on obtient un tableau, mais pas tout à fait celui qu'on voulait."
+  },
+  {
+   "t": 117.7,
+   "texte": "Les deux filtres s'appliquent en même temps : on ne voit que les lignes qui remplissent les deux conditions, ce qu'on appelle un ET logique."
+  },
+  {
+   "t": 126.46,
+   "texte": "Toutes les lignes affichées ont un total supérieur à 100 $ et une quantité supérieure à 4."
+  },
+  {
+   "t": 134.16,
+   "texte": "Nous voulions les lignes qui remplissent l'une des conditions, ou les deux."
+  },
+  {
+   "t": 138.72,
+   "texte": "Revenons à l'« Éditeur » et supprimons ces deux filtres."
+  },
+  {
+   "t": 142.78,
+   "texte": "Créons un nouveau filtre, cette fois en descendant jusqu'à « Expression personnalisée ». La formule voulue : Total supérieur à 100 $ OR Quantity supérieur à 4."
+  },
+  {
+   "t": 159.14,
+   "texte": "Mettre des parenthèses autour de chaque condition rend la formule plus lisible."
+  },
+  {
+   "t": 163.78,
+   "texte": "Une fois terminé, « Visualiser » : on voit bien des commandes de moins de 100 $ avec plus de quatre articles, et d'autres avec peu d'articles mais un total supérieur à 100 $."
+  },
+  {
+   "t": 178.76,
+   "texte": "C'est ce qu'on appelle un OU logique."
+  },
+  {
+   "t": 182.34,
+   "texte": "Un dernier exemple."
+  },
+  {
+   "t": 184.06,
+   "texte": "Pour montrer comment résumer des données avec les expressions personnalisées, posons une autre question, cette fois sur la table Products."
+  },
+  {
+   "t": 191.94,
+   "texte": "Dans « Résumer », ouvrez « Choisissez une fonction ou une métrique » et choisissez « Expression personnalisée »."
+  },
+  {
+   "t": 198.76,
+   "texte": "En tapant, on voit les fonctions disponibles pour résumer nos données."
+  },
+  {
+   "t": 203.88,
+   "texte": "Regardons Share."
+  },
+  {
+   "t": 206.1,
+   "texte": "En tapant Share, une bulle d'aide « Share(condition) » définit cette fonction. On cherche la part des produits dont la note (Rating) est supérieure à 4."
+  },
+  {
+   "t": 217.2,
+   "texte": "Il faut lui donner un nom : appelons-la « Part des notes élevées »."
+  },
+  {
+   "t": 222.7,
+   "texte": "Cliquez sur « Terminé » ; avec « Visualiser », on voit que 38 % de nos produits ont une note supérieure à 4."
+  },
+  {
+   "t": 229.74,
+   "texte": "C'est déjà utile, mais ouvrons la barre latérale « Résumer », regroupons par Category, puis affichons en « Barres » : les Gizmo ont les meilleures notes, suivis des Doohickey, des Gadget, puis des Widget."
+  },
+  {
+   "t": 247.06,
+   "texte": "Pour en savoir plus sur les expressions personnalisées, lisez le tutoriel complet ou consultez notre documentation."
+  },
+  {
+   "t": 254.72,
+   "texte": "Merci de votre attention."
+  }
+ ],
+ "sous_titres": [
+  [
+   0.6,
+   3.39,
+   "Bonjour et bienvenue à nouveau sur Metabase."
+  ],
+  [
+   3.44,
+   11.81,
+   "Cette courte vidéo présente les expressions personnalisées, qui calculent de nouvelles valeurs à la volée, utilisables pour filtrer et résumer vos données."
+  ],
+  [
+   11.86,
+   19.11,
+   "Pour commencer, posons une nouvelle question et choisissons la table Orders de « Sample Database » comme données de départ."
+  ],
+  [
+   19.16,
+   22.75,
+   "Disons qu'on veut le pourcentage de remise de chaque commande."
+  ],
+  [
+   22.8,
+   31.49,
+   "Dans l'« Aperçu » des données, on remarque qu'il n'y a pas de champ pour le pourcentage de remise, mais on a bien Discount et Subtotal."
+  ],
+  [
+   31.54,
+   35.89,
+   "Fermons donc l'aperçu et créons une « Colonne personnalisée »."
+  ],
+  [
+   35.94,
+   41.71,
+   "La formule voulue : Discount divisé par Subtotal, soit [Discount] / [Subtotal]."
+  ],
+  [
+   41.76,
+   47.87,
+   "Dès qu'on commence à taper, Metabase propose des suggestions d'après les colonnes existantes."
+  ],
+  [
+   47.92,
+   53.43,
+   "Les colonnes sont entre crochets, et les opérations utilisent les symboles mathématiques habituels."
+  ],
+  [
+   53.48,
+   58.41,
+   "Nommons notre colonne personnalisée « Pourcentage de remise »."
+  ],
+  [
+   58.46,
+   62.69,
+   "Avec « Visualiser », on voit notre nouvelle colonne, ici à droite."
+  ],
+  [
+   62.74,
+   67.37,
+   "Faisons-la glisser vers la gauche, plus près de Subtotal."
+  ],
+  [
+   67.42,
+   78.73,
+   "En cliquant sur l'en-tête de colonne, puis sur l'engrenage, on peut passer le « Style » de « Normal » à « Pourcentage », pour que les valeurs de cette colonne se lisent plus facilement."
+  ],
+  [
+   78.78,
+   80.61,
+   "Et voilà."
+  ],
+  [
+   80.66,
+   87.09,
+   "Posons maintenant une autre question, de nouveau sur la table Orders."
+  ],
+  [
+   87.14,
+   97.75,
+   "Supposons qu'on veuille filtrer pour ne voir que les grosses commandes, c'est-à-dire un total supérieur à 100 $ ou plus de quatre articles."
+  ],
+  [
+   97.8,
+   105.21,
+   "On peut ajouter un filtre sur Total, « Supérieur à » 100, pour voir les commandes de plus de 100 $."
+  ],
+  [
+   105.26,
+   113.25,
+   "Puis ajoutons un autre filtre sur le champ Quantity, « Supérieur à » 4."
+  ],
+  [
+   113.3,
+   117.65,
+   "Avec « Visualiser », on obtient un tableau, mais pas tout à fait celui qu'on voulait."
+  ],
+  [
+   117.7,
+   126.41,
+   "Les deux filtres s'appliquent en même temps : on ne voit que les lignes qui remplissent les deux conditions, ce qu'on appelle un ET logique."
+  ],
+  [
+   126.46,
+   134.11,
+   "Toutes les lignes affichées ont un total supérieur à 100 $ et une quantité supérieure à 4."
+  ],
+  [
+   134.16,
+   138.67,
+   "Nous voulions les lignes qui remplissent l'une des conditions, ou les deux."
+  ],
+  [
+   138.72,
+   142.73,
+   "Revenons à l'« Éditeur » et supprimons ces deux filtres."
+  ],
+  [
+   142.78,
+   159.09,
+   "Créons un nouveau filtre, cette fois en descendant jusqu'à « Expression personnalisée ». La formule voulue : Total supérieur à 100 $ OR Quantity supérieur à 4."
+  ],
+  [
+   159.14,
+   163.73,
+   "Mettre des parenthèses autour de chaque condition rend la formule plus lisible."
+  ],
+  [
+   163.78,
+   178.71,
+   "Une fois terminé, « Visualiser » : on voit bien des commandes de moins de 100 $ avec plus de quatre articles, et d'autres avec peu d'articles mais un total supérieur à 100 $."
+  ],
+  [
+   178.76,
+   182.29,
+   "C'est ce qu'on appelle un OU logique."
+  ],
+  [
+   182.34,
+   184.01,
+   "Un dernier exemple."
+  ],
+  [
+   184.06,
+   191.89,
+   "Pour montrer comment résumer des données avec les expressions personnalisées, posons une autre question, cette fois sur la table Products."
+  ],
+  [
+   191.94,
+   198.71,
+   "Dans « Résumer », ouvrez « Choisissez une fonction ou une métrique » et choisissez « Expression personnalisée »."
+  ],
+  [
+   198.76,
+   203.83,
+   "En tapant, on voit les fonctions disponibles pour résumer nos données."
+  ],
+  [
+   203.88,
+   206.05,
+   "Regardons Share."
+  ],
+  [
+   206.1,
+   217.15,
+   "En tapant Share, une bulle d'aide « Share(condition) » définit cette fonction. On cherche la part des produits dont la note (Rating) est supérieure à 4."
+  ],
+  [
+   217.2,
+   222.65,
+   "Il faut lui donner un nom : appelons-la « Part des notes élevées »."
+  ],
+  [
+   222.7,
+   229.69,
+   "Cliquez sur « Terminé » ; avec « Visualiser », on voit que 38 % de nos produits ont une note supérieure à 4."
+  ],
+  [
+   229.74,
+   247.01,
+   "C'est déjà utile, mais ouvrons la barre latérale « Résumer », regroupons par Category, puis affichons en « Barres » : les Gizmo ont les meilleures notes, suivis des Doohickey, des Gadget, puis des Widget."
+  ],
+  [
+   247.06,
+   254.67,
+   "Pour en savoir plus sur les expressions personnalisées, lisez le tutoriel complet ou consultez notre documentation."
+  ],
+  [
+   254.72,
+   258.11,
+   "Merci de votre attention."
+  ]
+ ]
+}

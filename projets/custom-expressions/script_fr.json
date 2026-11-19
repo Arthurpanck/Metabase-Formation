@@ -1,0 +1,169 @@
+{
+ "_doc": "Doublage FR de « Custom expressions | Metabase tutorial » (016, 258,1 s, voix féminine « Clémence »), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début de chaque phrase de storyboard.json (38 phrases, une réplique chacune). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; ils sont retirés du texte lu (texte_oral quand la synthèse risque de mal lire : crochets, symboles, nombres, noms anglais). Noms de tables et colonnes de la base d'exemple laissés en anglais comme à l'écran (Orders, Products, Discount, Subtotal, Total, Quantity, Category ; « Sample Database ») ; noms donnés traduits : « Pourcentage de remise », « Part des notes élevées ». Adaptations 0.65 : « Nouveau » → « Question » → « Sample Database » → table ; « Style » « Normal » → « Pourcentage » ; « Éditeur » pour revenir au notebook ; résumé « Choisissez une fonction ou une métrique » → « Expression personnalisée » ; résultat affiché « 38% » (lu « trente-huit pour cent ») ; « Visualisation » → « Barres ». Mots-clés OR / Share gardés tels quels. Pas de « liens ci-dessous » (aucun lien visible). Écrit en voyant les 38 planches de travail/custom-expressions/contexte/.",
+ "repliques": [
+  {
+   "t": 0.6,
+   "texte": "Bonjour, bienvenue dans Metabase !"
+  },
+  {
+   "t": 3.44,
+   "texte": "Voyons les expressions personnalisées : des valeurs calculées à la volée, pour filtrer et résumer vos données."
+  },
+  {
+   "t": 11.86,
+   "texte": "Posons une nouvelle question, avec la table Orders de « Sample Database » comme point de départ."
+  },
+  {
+   "t": 19.16,
+   "texte": "On veut le pourcentage de remise par commande."
+  },
+  {
+   "t": 22.8,
+   "texte": "Dans l'« Aperçu » des données, aucun champ pour ce pourcentage. Mais on a bien Discount et Subtotal."
+  },
+  {
+   "t": 31.54,
+   "texte": "Fermons l'aperçu et créons une « Colonne personnalisée »."
+  },
+  {
+   "t": 35.94,
+   "texte": "La formule voulue : [Discount] / [Subtotal].",
+   "texte_oral": "La formule voulue : Discount divisé par Subtotal."
+  },
+  {
+   "t": 41.76,
+   "texte": "Dès la saisie, Metabase propose des suggestions tirées des colonnes existantes."
+  },
+  {
+   "t": 47.92,
+   "texte": "Les colonnes vont entre crochets ; les calculs, avec les symboles habituels."
+  },
+  {
+   "t": 53.48,
+   "texte": "Nommons la colonne « Pourcentage de remise »."
+  },
+  {
+   "t": 58.46,
+   "texte": "Après « Visualiser », la nouvelle colonne est à droite."
+  },
+  {
+   "t": 62.74,
+   "texte": "Faisons-la glisser à gauche, près de Subtotal."
+  },
+  {
+   "t": 67.42,
+   "texte": "Cliquons sur l'en-tête, puis sur l'engrenage : dans « Style », passons de « Normal » à « Pourcentage », pour lire ces valeurs plus facilement."
+  },
+  {
+   "t": 78.78,
+   "texte": "Et voilà !"
+  },
+  {
+   "t": 80.66,
+   "texte": "Posons une autre question, de nouveau sur la table Orders."
+  },
+  {
+   "t": 87.14,
+   "texte": "Filtrons pour ne garder que les grosses commandes : un total supérieur à 100 $, ou plus de 4 articles.",
+   "texte_oral": "Filtrons pour ne garder que les grosses commandes : un total supérieur à cent dollars, ou plus de quatre articles."
+  },
+  {
+   "t": 97.8,
+   "texte": "Ajoutons un filtre sur Total, « Supérieur à » 100 : les commandes de plus de 100 $.",
+   "texte_oral": "Ajoutons un filtre sur Total, supérieur à cent : les commandes de plus de cent dollars."
+  },
+  {
+   "t": 105.26,
+   "texte": "Puis ajoutons un autre filtre, sur le champ Quantity : « Supérieur à » 4.",
+   "texte_oral": "Puis ajoutons un autre filtre, sur le champ Quantity : supérieur à quatre."
+  },
+  {
+   "t": 113.3,
+   "texte": "Après « Visualiser », un tableau… pas celui qu'on voulait."
+  },
+  {
+   "t": 117.7,
+   "texte": "Les deux filtres s'appliquent : on ne garde que les lignes qui remplissent les deux conditions, un ET logique.",
+   "texte_oral": "Les deux filtres s'appliquent : on ne garde que les lignes qui remplissent les deux conditions, un « et » logique."
+  },
+  {
+   "t": 126.46,
+   "texte": "Chaque ligne ici a un total supérieur à 100 $ et une quantité supérieure à 4.",
+   "texte_oral": "Chaque ligne ici a un total supérieur à cent dollars et une quantité supérieure à quatre."
+  },
+  {
+   "t": 134.16,
+   "texte": "Nous voulions l'une ou l'autre condition, ou les deux."
+  },
+  {
+   "t": 138.72,
+   "texte": "Retour à l'« Éditeur » : supprimons ces deux filtres."
+  },
+  {
+   "t": 142.78,
+   "texte": "Créons un nouveau filtre : tout en bas de la liste, choisissons « Expression personnalisée ». La formule voulue : Total supérieur à 100 OR Quantity supérieur à 4.",
+   "texte_oral": "Créons un nouveau filtre : tout en bas de la liste, choisissons Expression personnalisée. La formule voulue : Total supérieur à cent, ou Quantity supérieur à quatre."
+  },
+  {
+   "t": 159.14,
+   "texte": "Mettre chaque condition entre parenthèses facilite la lecture."
+  },
+  {
+   "t": 163.78,
+   "texte": "Ensuite, « Visualiser » : on voit bien des commandes de moins de 100 $ avec plus de 4 articles, et d'autres de quelques articles seulement, mais de plus de 100 $.",
+   "texte_oral": "Ensuite, Visualiser : on voit bien des commandes de moins de cent dollars avec plus de quatre articles, et d'autres de quelques articles seulement, mais de plus de cent dollars."
+  },
+  {
+   "t": 178.76,
+   "texte": "C'est ce qu'on appelle un OU logique.",
+   "texte_oral": "C'est ce qu'on appelle un « ou » logique."
+  },
+  {
+   "t": 182.34,
+   "texte": "Un dernier exemple."
+  },
+  {
+   "t": 184.06,
+   "texte": "Pour résumer avec les expressions personnalisées, posons une autre question, sur la table Products."
+  },
+  {
+   "t": 191.94,
+   "texte": "Dans « Résumer » : « Choisissez une fonction ou une métrique », puis « Expression personnalisée »."
+  },
+  {
+   "t": 198.76,
+   "texte": "En tapant, on voit les fonctions disponibles pour résumer."
+  },
+  {
+   "t": 203.88,
+   "texte": "Prenons Share."
+  },
+  {
+   "t": 206.1,
+   "texte": "En tapant Share, une aide « Share(condition) » décrit la fonction. On cherche la part des produits dont la note est supérieure à 4.",
+   "texte_oral": "En tapant Share, une bulle d'aide décrit la fonction. On cherche la part des produits dont la note est supérieure à quatre."
+  },
+  {
+   "t": 217.2,
+   "texte": "Il faut un nom : appelons-la « Part des notes élevées »."
+  },
+  {
+   "t": 222.7,
+   "texte": "« Terminé », puis « Visualiser » : 38 % de nos produits ont une note supérieure à 4.",
+   "texte_oral": "Terminé, puis Visualiser : trente-huit pour cent de nos produits ont une note supérieure à quatre."
+  },
+  {
+   "t": 229.74,
+   "texte": "Utile en soi. Mais ouvrons « Résumer », regroupons par Category, puis « Visualisation », « Barres » : les Gizmo ont les meilleures notes, puis les Doohickey, les Gadget et les Widget.",
+   "texte_oral": "Utile en soi. Mais ouvrons Résumer, regroupons par Category, puis Visualisation, Barres : les Gizmo ont les meilleures notes, puis les Doohickey, les Gadget et les Widget."
+  },
+  {
+   "t": 247.06,
+   "texte": "Pour en savoir plus sur les expressions personnalisées, lisez le tutoriel complet ou notre documentation."
+  },
+  {
+   "t": 254.72,
+   "texte": "Merci d'avoir regardé !"
+  }
+ ]
+}
