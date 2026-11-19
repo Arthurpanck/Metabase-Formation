@@ -233,3 +233,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Panoramique de l'original pendant un zoom (la caméra suit le menu) | un seul centre par zoom dans `composer.py` | 8ᵉ élément du zoom : liste d'étapes `[[de, a, cx, cy, facteur], …]` (`"auto"` permis, le facteur peut changer), reprises des `phases` du storyboard (composer.py, fait) ; variante sans changement de facteur : `{"pan": …}` (v12) |
 | Page blanche ≈ 7 images après « Sauvegarder » | ancre posée après la sortie du mode édition, avant le rendu | `anchor(t + 0.1)` juste après le clic, `anchor(t + 0.134)` après le rendu (`ecart_ancres_min: 0.02`) |
 | Logo de fin trop tôt | l'original garde le fond uni ~5 s avant le logo | `fin_logo.debut` = instant d'apparition du logo, pas du fondu |
+## Ajouts v16 (vidéo 016 « Custom expressions », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Original plein cadre (navigateur seul, 1920×954), pas de fenêtre sur fond | capture d'écran sans montage | `montage.sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` (plus de coins ni d'ombre), viewport au même rapport |
+| Popover d'expression du résumé coupé en bas, champ du nom invisible | viewport trop bas (796 px CSS) | viewport plus grand à dpr plus faible (1920×954 à 1,25 = même capture de 2400 px) |
+| Clic qui apparaît 0,45 s trop tôt alors que la prise est bonne | `dur` du déplacement suivant plus long que l'écart entre les deux actions : ancre `t − dur` antérieure au clic précédent, triée par `composer.py` | `ancreDepart` dans `moteur.js` (fait) : pas d'ancre de début si elle ne suit pas la dernière ; vérifier `anchors.json` monotone |
+| `Share([Rating] > 4))`, « Terminé » inactif | une fonction acceptée par l'autocomplétion arrive avec ses deux parenthèses | ne pas retaper « ) » : `End` (invisible) ; « ( » tapée à la main, elle, s'écrase en tapant « ) » |
+| Tabulation insérée au lieu de la suggestion | Tab envoyé avant l'ouverture de la liste (mode `--debug` instantané) ou sur une autre liste | attendre `getByRole('listbox')` → option `selected` contenant le nom attendu, puis Tab |
+| Fondu au blanc à la fin alors que l'original reste sur l'image | `fondu_fin` par défaut = durée − 2,9 s | `montage.fondu_fin` au-delà de la durée |
+| Cartes de description en anglais (« Discount amount. ») pendant un survol de l'aperçu | survol de l'en-tête de colonne | survoler la 1re ligne de données ; après un glisser d'en-tête, redescendre dans le tableau |
+| Infobulle ECharts qui disparaît sur une barre immobile, infobulles parasites en chemin | arrivée en traversant d'autres barres, pas de mouvement final | arriver par le bas (sous l'axe x), puis micro-déplacement de 2-3 px |

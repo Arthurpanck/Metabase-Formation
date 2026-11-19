@@ -17,8 +17,8 @@
     "fenetre_largeur": 1920,
     "fenetre_haut": 0,
     "fondu_fin": [
-      256.0,
-      257.0
+      258.5,
+      259.0
     ],
     "zooms": [],
     "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
@@ -26,7 +26,8 @@
       1920,
       954
     ],
-    "ecart_ancres_min": 0.02
+    "ecart_ancres_min": 0.02,
+    "_fondu_fin": "pas de fondu : l'original reste sur le graphique jusqu'à 258,1 s"
   },
   "voix": {
     "fournisseur": "ElevenLabs",

@@ -758,3 +758,45 @@ ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62
 
 ### Reste imparfait (QA, mineur)
 « Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.
+
+## 22. « Custom expressions | Metabase tutorial » (016, 4 min 18) avec `/traduire-video`
+
+Nouvelle vidéo, de bout en bout, sans validation humaine. Livrée : `videos_fr/Expressions personnalisées - FR (doublage Clémence).mp4`, 258,1 s (original 258,1 s), **1920×954 plein cadre comme l'original**, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà extrait.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:20:57 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, `installer.sh` (≈ 2 min) | principal (Opus 5.5 ; effort de la session, non réglé explicitement) | 4 min | 0:04 |
+| Analyse : planches, transcription, zooms (0 retenu : plan continu), storyboard 38 phrases / 70 actions à 4 i/s, saisies relevées lettre par lettre | **Analyse** (Sonnet 5.5, `medium`) | 8 min 11, en parallèle | 0:10 |
+| Metabase neuf + FR, `preparer_donnees.py` (aucun objet à créer), chiffres de l'original retrouvés par API (1 673 lignes, 0,38, 0,40 / 0,36 / 0,45 / 0,31), instantané + test de création | principal | ~4 min, en parallèle de l'analyse | — |
+| Exploration de l'interface 0.65 (éditeur CodeMirror, autocomplétion, menu d'en-tête, Style, opérateurs), choix du viewport 1920×954 | principal | ~16 min | 0:20 |
+| Écriture de `scenes.js` (3 scènes) et 6 passages `--debug` jusqu'à TERMINÉ ×2 (le second en `--explore`), `contexte_ecran.py` | principal | 10 min 19 | 0:31 |
+| Traduction voyante : 38 répliques + sous-titres, 0 bloquant ; relecture (graphies phonétiques des catégories retirées) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 40, en parallèle de la prise 1 | 0:36 |
+| Prise 1 (TERMINÉ, retard max 2,3 s) | principal | 4 min 36 | 0:36 |
+| Voix : test sur la réplique 1, 37 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 5 min 11 | 0:42 |
+| Rendu v1 avec la voix (`rendu_parallele.py`) | principal | 5 min 33 | **0:47 (première version livrable)** |
+| Contrôle qualité : 57 actions mesurées (55 à ±0,3 s, 2 à −0,45/−0,5 s), artefacts, voix | **QA** (Opus 5.5, `high`) | 10 min 54 | 0:59 |
+| Corrections (fondu final, 2 clips découpés, survols, ancres monotones dans `moteur.js`), test `--debug`, prise 2 (TERMINÉ, retard max 1,9 s), rendu v2 (5 min 47), contrôle côte à côte des points corrigés | principal | 13 min 33 | 1:12 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 1 h 18** |
+
+Tokens des sous-agents : Analyse 302 k ; Traducteur 158 k ; Voix 94 k ; QA 229 k. Pas de sous-agent de scénario : vidéo de 4 min, un seul écran (l'éditeur de requête), écrite par le principal.
+ElevenLabs : **1 275 crédits** (44 706 → 45 981 caractères, offre Creator), 38 générations, aucune relance ; les deux corrections de voix du QA ont été faites en **découpant les clips déjà payés**.
+
+### Ce qui a marché
+- **Plein cadre au lieu de la fenêtre sur fond** : l'original est une capture du navigateur seul (1920×954). `sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` : `composer.py` supprime coins et ombre dès que la page remplit l'image (rien à changer dans l'outil).
+- **Viewport 1920×954 CSS à dpr 1,25** plutôt que 1600×796 à 1,5 : à 796 px de haut, le popover d'expression du résumé sortait de l'écran (champ de nom invisible). La capture reste à 2400 px de large.
+- **Saisie fidèle à l'original** : `taper(t0, t1, texte)` (lettres réparties sur l'intervalle mesuré) et `valider(t, 'Discount')` (attend la suggestion surlignée qui contient le nom, puis Tab). Les suggestions sont acceptées au même instant que dans l'original.
+- **Écran 0.65 identique à l'original par endroits** : après suppression des deux filtres, la 0.65 affiche la même barre d'étapes « Filtre / Résumer / Joindre des données / … » ; le menu d'en-tête a toujours l'engrenage.
+- **Chiffres identiques à l'original** (la colonne Rating et les montants ne dépendent pas de la date) : 1 673 lignes, 38 %, 45 / 40 / 36 / 31 %.
+- **Première version livrable en 47 min**, version finale en 1 h 12 (record pour une vidéo de cette longueur, sans scénario existant).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
+1. Ancres **non monotones** quand le `dur` d'un déplacement dépasse l'écart avec l'action précédente : `composer.py` les trie et l'effet du clic précédent apparaît trop tôt (« Terminé » −0,45 s, liste des tables −0,5 s). **Corrigé de façon générique** dans `moteur.js` (`ancreDepart` : l'ancre de début de déplacement n'est posée que si elle suit la dernière ancre) ; prise 2 : 0 ancre non monotone.
+2. `Share` accepté par l'autocomplétion arrive avec « () » : retaper « ) » donne `Share(…))` et « Terminé » reste inactif.
+3. Tab sans suggestion ouverte insère une tabulation : attendre l'option surlignée qui contient le nom attendu (une autre liste peut être ouverte).
+4. `detecter_zooms.py` signale un « fondu » de 22,7 à 258 s sur un plan continu sans zoom : faux, écarté par l'analyse ; le fondu de fin par défaut de `composer.py` (DUR − 2,9 s) doit être neutralisé quand l'original n'en a pas.
+5. Voix en avance sur une saisie longue ou sur des survols : découper le clip au silence et poser la 2e partie à l'instant de l'action (méthode v8, ici deux fois).
+
+### Reste imparfait (mineur)
+Bandeau rouge de validation de l'éditeur pendant les pauses de frappe (validation réelle de la 0.65, en grande partie sous la liste de suggestions) ; carte « Aucune description » au survol des en-têtes ; barres affichées dès le regroupement (pas de tableau intermédiaire) ; « Category » lu « catégorie », « Barres » entendu « Bar » ; `sous_titres_fr.json` garde 38 répliques (version sous-titrée non rendue).

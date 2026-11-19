@@ -103,8 +103,8 @@ module.exports = (M) => {
       const fermer = page.getByRole('img', { name: 'close icon' }).first();
       await fermer.waitFor({ timeout: 20000 }); await page.locator('[data-testid="cell-data"], td').first().waitFor({ timeout: 20000 }).catch(() => {});
       anchor(22.75); await shot('apercu');
-      await hoverAt(26.0, null, { xy: { x: 690, y: 312 }, dur: 1.2 });        // vers les colonnes Discount / Subtotal
-      await hoverAt(29.0, null, { xy: { x: 450, y: 312 }, dur: 1.2 });
+      await hoverAt(26.0, null, { xy: { x: 690, y: 345 }, dur: 1.2 });        // vers les colonnes Discount / Subtotal (1re ligne, pas l'en-tête : carte de description en anglais)
+      await hoverAt(29.0, null, { xy: { x: 450, y: 345 }, dur: 1.2 });
       await clic(32.25, 32.7, fermer, { dur: 1.0 });
       await apercu.waitFor({ timeout: 10000 }); anchor(33.0);
 
@@ -136,7 +136,9 @@ module.exports = (M) => {
       await page.mouse.down(); await sleep(150);
       await M.moveTo(b.x - 4, a.y + 2, M.DEBUG ? 0.4 : 1.6);
       await sleep(120); await page.mouse.up(); anchor(63.9);
-      await sleep(600); await shot('colonne_deplacee');
+      // l'original redescend dans le tableau : sinon l'infobulle et la carte « Aucune description » restent sur l'en-tête
+      await hoverAt(64.5, null, { xy: await cellule(NOM_COLONNE, 3), dur: 0.5 });
+      await sleep(300); await shot('colonne_deplacee');
 
       // engrenage → Style : Pourcentage
       await clic(68.0, 68.5, entete().getByText(NOM_COLONNE), { dur: 0.6 });
@@ -287,8 +289,11 @@ module.exports = (M) => {
       bs.sort((a, b) => a.x - b.x);
       if (bs.length < 4) throw new Error('barres introuvables : ' + bs.length);
       const centre = (b) => ({ x: b.x + b.width / 2, y: b.y + b.height * 0.55 });
-      await hoverAt(239.8, null, { xy: centre(bs[1]), dur: 1.0 });
-      await hoverAt(240.5, null, { xy: centre(bs[2]), dur: 0.5 }); await shot('gizmo');
+      // arrivée par le bas (sous l'axe x) pour ne pas traverser les autres barres ; petit mouvement final pour garder l'infobulle
+      const g = centre(bs[2]), bas = bs[2].y + bs[2].height + 40;
+      await hoverAt(239.6, null, { xy: { x: g.x, y: bas }, dur: 1.0 });
+      await hoverAt(240.5, null, { xy: g, dur: 0.6 });
+      await hoverAt(240.9, null, { xy: { x: g.x + 3, y: g.y + 2 }, dur: 0.2 }); await shot('gizmo');
       await hoverAt(242.25, null, { xy: centre(bs[1]), dur: 0.8 });
       await hoverAt(242.5, null, { xy: centre(bs[0]), dur: 0.3 });
       await hoverAt(243.75, null, { xy: centre(bs[1]), dur: 0.6 });
