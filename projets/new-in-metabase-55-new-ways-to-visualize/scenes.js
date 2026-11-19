@@ -42,6 +42,12 @@ module.exports = (M) => {
     await M.sleep(M.DEBUG ? 600 : 300);
   };
 
+  const graphiqueRendu = async () => {
+    await M.sleep(120);
+    await p().waitForFunction(() => { const d = [...document.querySelectorAll('[role=dialog]')].pop();
+      return d && !d.querySelector('[data-testid="loading-indicator"], .LoadingSpinner, [class*="Spinner"]') && d.querySelector('svg path'); }, null, { timeout: 15000 }).catch(() => {});
+  };
+
   return {
     // ---------- démo 1 : une requête, plusieurs visualisations (0 → 45,7) ----------
     demo1: async () => {
@@ -61,7 +67,7 @@ module.exports = (M) => {
       M.anchor(19.9);
       await M.shot('visualizer');
       await M.hoverAt(22.0, type('Aire'), { dur: 1.2 });
-      await M.clickAt(22.4, type('Aire'), { dur: 0.1 });
+      await M.clickAt(22.4, type('Aire'), { dur: 0.1 }); await graphiqueRendu(); M.anchor(22.45);
       await M.clickAt(24.33, sauver(), { dur: 0.33 });
       await fermeVisualizer(); await rendue(0); M.anchor(24.6);
       // dupliquer la carte, puis rendre la copie en courbe sans catégorie
@@ -74,7 +80,7 @@ module.exports = (M) => {
       await M.hoverAt(29.3, colonne('Category'), { ox: 0.5, dur: 0.8 });
       await M.clickAt(29.93, colonne('Category').getByRole('button', { name: 'Supprimer' }), { dur: 0.3 });
       await M.hoverAt(30.6, type('Courbe'), { dur: 0.6 });
-      await M.clickAt(31.1, type('Courbe'), { dur: 0.1 });
+      await M.clickAt(31.1, type('Courbe'), { dur: 0.1 }); await graphiqueRendu(); M.anchor(31.15);
       await M.clickAt(32.47, sauver(), { dur: 0.6 });
       await fermeVisualizer(); await rendue(1); M.anchor(32.75);
       // dupliquer la courbe ; la copie (en bas à gauche) devient un anneau par catégorie
@@ -153,11 +159,17 @@ module.exports = (M) => {
       await M.clickAt(78.2, null, { xy: await pastille(0), dur: 0.3 });
       await couleur(23).waitFor();
       await M.clickAt(78.8, couleur(23), { dur: 0.4 });
+      await p().getByTestId('color-selector-popover').waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+      M.anchor(78.85);
       await M.clickAt(80.17, sauver(), { dur: 0.37 });
       await fermeVisualizer(); await rendue(0); M.anchor(80.45);
       await M.hoverAt(81.5, carte(0), { ox: 0.03, oy: 0.5, dur: 0.9 });
       await M.hoverAt(83.0, carte(1), { ox: 0.8, oy: 0.3, dur: 0.9 });
       await M.clickAt(83.47, outil(1, 'close'), { dur: 0.35 });
+      // carte retirée puis toast « Carte supprimée » filmé en temps réel jusqu'à la coupe (QA : +1,25 s)
+      await p().waitForFunction(() => document.querySelectorAll('[data-testid="dashcard"]').length === 1, null, { timeout: 10000 }).catch(() => {});
+      M.anchor(83.5);
+      if (!M.DEBUG) await M.sleep(1500);
       await M.shot('fin_demo2');
       await M.at(85.0); M.anchor(85.0);
     },
@@ -169,7 +181,9 @@ module.exports = (M) => {
       const r = css(520 + 201, 330 + 117); await M.moveTo(r.x, r.y, 0.1);
       await M.at(92.37); M.anchor(92.4);
       await M.shot('depart');
-      await M.clickAt(99.4, p().getByRole('button', { name: 'Modifier le tableau de bord' }), { dur: 0.4 });
+      // l'original marque un temps sur le crayon (infobulle « Edit dashboard » 99,0-99,4)
+      await M.hoverAt(99.0, p().getByRole('button', { name: 'Modifier le tableau de bord' }), { dur: 0.6 });
+      await M.clickAt(99.4, p().getByRole('button', { name: 'Modifier le tableau de bord' }), { dur: 0.1 });
       await p().getByText("Vous êtes en train d'éditer ce tableau de bord.").waitFor();
       M.anchor(99.6);
       await M.hoverAt(100.6, carte(0), { ox: 0.5, oy: 0.55, dur: 0.9 });
@@ -210,7 +224,7 @@ module.exports = (M) => {
       const poignee = { x: c0.x + c0.width - 4, y: c0.y + c0.height - 4 };
       await M.hoverAt(115.3, null, { xy: poignee, dur: 0.6 });
       await M.at(115.5); M.anchor(115.5);
-      await p().mouse.down(); await M.sleep(150);
+      await p().mouse.down(); await M.sleep(50);
       await M.moveTo(c0.x + c0.width * 23 / 6 - 4, c0.y + c0.height * 8 / 3 - 4, M.DEBUG ? 0.4 : 1.0);
       await M.sleep(150); await p().mouse.up();
       M.anchor(116.8);

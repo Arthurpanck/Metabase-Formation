@@ -1138,3 +1138,46 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
+
+## 31. « New in Metabase 55: New ways to visualize » (028, 2 min 07) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 55 - de nouvelles façons de visualiser - FR (doublage Clémence).mp4`, 126,63 s (original 126,63 s de flux), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà présent. Sujet : le **Visualizer** des cartes de tableau de bord (Metabase 55), en trois démos séparées par des passages face cam plein cadre.
+
+**Consigne de l'utilisateur :** voix Clémence, doublage sans sous-titres, et **aucune mention** de s'abonner à une chaîne, de regarder le tutoriel en description ni de mettre un pouce. La narration d'origine n'en contenait pas ; la carte de fin « Subscribe » de l'original a été refaite sans ce mot ni sa flèche (`carte_fin.py`), et la consigne a été transmise au traducteur et au QA.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:40:50 UTC = première commande chronométrée)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min | 0:01 |
+| Analyse : planches, transcription, zooms (`detecter_zooms.py` : 0, remesurés par SIFT : 3), storyboard : 25 phrases, 52 actions à 4 i/s, 4 passages face cam | **Analyse** (Sonnet 5.5, `medium`) | 18 min 01 (19:41:50 → 19:59:51) | 0:19 |
+| En parallèle : Metabase 0.65.6.1 neuf, configuration FR ; exploration du Visualizer FR (`--explore`, 6 essais : ouverture, ajout de données, entonnoir, paramètres, duplication, retrait de colonnes) ; `preparer_donnees.py` (3 tableaux de bord, 7 questions, 39 questions d'exemple renommées) ; carte de fin sans « Subscribe » | principal | ~21 min | — |
+| Scénario : 3 scènes, 4 essais `--debug`, TERMINÉ ×2 après `--reset`, `contexte_ecran.py` | principal | 9 min 48 (20:03:49 → 20:13:37) | 0:33 |
+| Traduction voyante : 25 répliques + 37 sous-titres + textes des cartes, 0 bloquant ; relecture (3 répliques retouchées, 0 bloquant à nouveau) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 44, en parallèle de l'instantané et de la prise 1 | 0:38 |
+| Prise 1 (échec : clic dans le champ du nom au lieu de la pastille de couleur) | principal | 3 min | — |
+| Voix : test sur la réplique 1, 24 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 52, en parallèle de la prise 2 | — |
+| Prise 2 (même échec), correction de la pastille, prise 3 (TERMINÉ), rendu 1 (4 min 01) | principal | 9 min | **0:48 (première version livrable)** |
+| Contrôle des images du rendu : titre d'intro sous l'aperçu, ligne hors du zoom 3, infobulle de 14 s → corrections, prise 4, rendu 2 | principal | 9 min | 0:57 |
+| Contrôle qualité : comparaison, ~30 actions mesurées à 10 i/s, zooms, voix transcrite (`small` puis `medium` sur 73-80 s) | **QA** (Opus 5.5, `high`) | 8 min 23 (20:38:02 → 20:46:25) | 1:06 |
+| Corrections QA (4 ancres, infobulle du crayon, glissé plus tôt), 2 × `--debug` (TERMINÉ), prise 5, rendu final (4 min 07), contrôle des images | principal | 9 min 10 (→ 20:55:35) | 1:15 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 1 h 20** |
+
+ElevenLabs : **1 902 crédits** au compteur (55 592 → 57 494, offre Creator) pour 1 535 caractères envoyés selon le script : 25 répliques en une prise, aucune régénération (écart de compteur non expliqué, déjà vu en v22).
+
+Tokens des sous-agents : Analyse 318 k ; Traducteur 150 k ; Voix 85 k ; QA 208 k.
+
+### Ce qui a marché
+- **Le Visualizer de la 0.65 est celui de la 55** : « Gérer les données », « Ajouter plus de données », barre de 7 types (aria-label des images : « Courbe », « Aire », « Barres », « Combiné », « Nuage de points », « Camembert », « Entonnoir »), « Paramètres », palette 3 × 9 (`color-selector-popover`). L'exploration pendant l'analyse a permis d'écrire le scénario d'un trait.
+- **Face cam plein cadre → cartes de titre** : `montage.intro` (aperçu en direct du tableau de bord) puis trois cartes de section PNG générées dans le même style (`cartes/cartes.py`), en coupe franche comme l'original. **Les changements de tableau de bord se font derrière les cartes** : aucune navigation filmée, et le retard de chargement (jusqu'à 10 s en prise) est absorbé.
+- Barre d'outils des cartes ciblée par ses icônes (`lineandbar icon` = « Visualiser autrement », `copy icon` = « Dupliquer », `close icon` = suppression) : la 0.65 n'y met pas d'aria-label sur le bouton de suppression.
+- Copie de carte placée automatiquement par Metabase à droite puis en dessous, comme dans l'original ; ordre des puces de l'entonnoir changé par glisser (dnd-kit, appui + ~40 pas).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. **Mesure pendant une animation de panneau** : la pastille de couleur d'une série, cherchée par script à côté du champ du nom pendant le glissement du panneau « Paramètres », était le champ lui-même en prise (pas en `--debug`, plus lent entre deux captures). `M.box()` sur le bouton `#RRGGBB` (rang = ordre des séries) attend la stabilité.
+2. **Effet d'un clic étiré au montage** : quand l'ancre suivante est loin (83,47 → 85,0) et que la prise ne passe que 0,3 s entre les deux, la latence de Metabase (carte supprimée, toast) est étirée ×5 : +1,25 s au QA. Ancre posée **après** l'effet (`waitForFunction` sur le nombre de cartes), puis `sleep(1500)` réel pour filmer le toast.
+3. Même mécanisme, plus faible, après un choix de type (spinner blanc étiré) et une couleur (palette encore ouverte) : ancre après le rendu.
+4. Liste « Ajouter des données » **alphabétique** en 0.65 (récente dans l'original) : la ligne visée sort du zoom ; défilement à la molette pendant le zoom, puis survol.
+5. Infobulle durable quand le curseur reste sur une icône pendant un repos de 14 s : se poser à côté et rejoindre l'icône au dernier moment.
+
+### Reste imparfait
+Pas de face cam (cartes de titre) ni de bulle ; agrandissement de l'entonnoir ≈ 0,4 s après l'original ; « Nombre d'utilisateurs » turquoise par défaut dans le Visualizer (mauve dans l'original), si bien que le choix de la turquoise claire change peu l'écran ; squelette de carte 1-2 images après « Dupliquer » (27,3 et 33,8 s) ; brève infobulle d'une ligne pendant le défilement de la liste (72 s) ; flou de mouvement à l'entrée du zoom 2 ; « Camembert » dit ≈ 0,7 s avant l'anneau ; « METRIC » non traduit et nombres au point (« 37,169 ») comme Metabase les affiche ; données 2025-2029.
