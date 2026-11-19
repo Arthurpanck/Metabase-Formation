@@ -5,12 +5,15 @@
   puis décalage minimal de la suivante (affiché comme « drift »)
 - normalisation -16 LUFS (standard web)
 Usage : python3 assembler_voix.py projets/X/script_fr.json dossier_clips/ voix_fr.wav [--duree 119.9] [--tempo-max 1.12]
+  --duree : par défaut montage.duree du config.json voisin du script (sinon 119,9 s, la vidéo de référence)
 Les clips doivent s'appeler 01.mp3, 02.mp3… dans l'ordre des répliques.
 """
 import json, subprocess, sys, os
 script, clips_dir, out = sys.argv[1:4]
 arg = lambda k, d: float(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
-END, TMAX = arg('--duree', 119.9), arg('--tempo-max', 1.12)
+_cfg = os.path.join(os.path.dirname(os.path.abspath(script)), 'config.json')
+_duree = json.load(open(_cfg)).get('montage', {}).get('duree', 119.9) if os.path.exists(_cfg) else 119.9
+END, TMAX = arg('--duree', _duree), arg('--tempo-max', 1.12)   # 119,9 en dur coupait les vidéos plus longues (024)
 T = [r['t'] for r in json.load(open(script))['repliques']]
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 tmp = os.path.join(clips_dir, '_trim'); os.makedirs(tmp, exist_ok=True)

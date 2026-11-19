@@ -50,6 +50,10 @@ async function at(t) {
 /** note "l'action prévue à t s'est produite maintenant" (+ position du curseur) -> recalage et zooms auto au montage */
 function anchor(t) { if (t >= 0) {  // anchor(0) = début de la vidéo, après une mise en place sans tempo
   lastT = t; anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); } }
+/** ancre du début d'un déplacement (t - dur), seulement si elle suit la dernière ancre : un déplacement qui commence
+ *  avant l'action précédente (dur trop long) donnerait des ancres non monotones ; composer.py les trie et l'effet du clic
+ *  précédent apparaît alors trop tôt (QA vidéo 016 : « Terminé » −0,45 s). Le mouvement est alors un peu plus rapide. */
+function ancreDepart(t, dur) { if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur); }
 /** capture horodatée (debug) : PNG + arbre d'accessibilité (--explore), indexée par l'instant de la vidéo d'origine */
 async function capture(n, attente = 700, cible = null) {
   if (!DEBUG) return; await sleep(attente);
@@ -100,7 +104,7 @@ async function clickAt(t, loc, o = {}) {
   let cible = null;
   await at(t - dur);
   const p = o.xy || await box(loc, o.ox, o.oy);
-  anchor(t - dur); // début du déplacement : le montage ne compresse que les attentes, pas le mouvement du curseur
+  ancreDepart(t, dur); // début du déplacement : le montage ne compresse que les attentes, pas le mouvement du curseur
   await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
   anchor(t);
   await sleep(o.pause ?? 100);
@@ -118,7 +122,7 @@ async function clickAt(t, loc, o = {}) {
 async function hoverAt(t, loc, o = {}) {
   const dur = o.dur ?? 0.8; await at(t - dur);
   const p = o.xy || await box(loc, o.ox, o.oy);
-  anchor(t - dur);
+  ancreDepart(t, dur);
   await moveTo(p.x + (o.dx || 0), p.y + (o.dy || 0), DEBUG ? 0.05 : dur);
   anchor(t);
   if (EXPLORE && loc) await capture('survol', 450, await libelle(loc)); // infobulles
