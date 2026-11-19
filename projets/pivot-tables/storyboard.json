@@ -95,7 +95,7 @@
   0,
   0,
   1280,
-  632
+  720
  ],
  "changements_ecran": [
   9.4,
@@ -107,6 +107,514 @@
   74.0,
   74.8
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 8.1,
+   "t_arrivee": 8.7,
+   "t_clic": 9.4,
+   "type": "clic",
+   "cible": "« Ask a question » (bouton blanc sur fond bleu, navbar, à gauche de la grille ; centre ≈(1000,33), main arrivée ≈(1075,60))",
+   "ecran": "accueil",
+   "phrase": 2,
+   "mesure": "curseur part du repos (607,500) à 8,1 s, trajectoire rapide en 0,6 s ; page de choix affichée à 9,5 s"
+  },
+  {
+   "t": 9.5,
+   "t_arrivee": 9.75,
+   "t_clic": 10.4,
+   "type": "clic",
+   "cible": "carte « Custom question » (2ᵉ des 3 cartes Simple question / Custom question / Native query ; libellé ≈(640,443), pointe ≈(690,440))",
+   "ecran": "choix_type_question",
+   "phrase": 2,
+   "mesure": "survol dès 9,75 (carte surlignée, libellé bleu), clic ~10,4 ; sélecteur à 10,5 s ; curseur reste à ≈(680,455)"
+  },
+  {
+   "t": 13.0,
+   "t_arrivee": 13.5,
+   "t_clic": 13.85,
+   "type": "clic",
+   "cible": "« Sample Dataset » (1ʳᵉ ligne de la liste « Pick your starting data » ; ≈(152,312), main ≈(203,341))",
+   "ecran": "selecteur_donnees",
+   "phrase": 3,
+   "mesure": "curseur reste immobile 10,5 -> 13,0 ; trajet 13,0-13,5 ; liste des tables à 14,0 s"
+  },
+  {
+   "t": 14.0,
+   "t_arrivee": 14.0,
+   "t_clic": 16.1,
+   "type": "clic",
+   "cible": "« Orders » (1ʳᵉ table de la liste Orders / People / Products / Reviews ; ≈(112,307)) : la main reste sur le bas de la ligne Orders 14,0 -> 16,1 s (long temps de marque)",
+   "ecran": "selecteur_donnees",
+   "phrase": 3,
+   "mesure": "Orders surligné en bleu dès 14,0 (sélection par défaut) ; notebook affiché à 16,25 s ; curseur reste ≈(190,330)"
+  },
+  {
+   "t": 18.9,
+   "t_arrivee": 19.5,
+   "t_clic": 19.6,
+   "type": "clic",
+   "cible": "champ vert « Pick the metric you want to see » (section Summarize ; ≈(155,491), main ≈(213,507))",
+   "ecran": "notebook",
+   "phrase": 4,
+   "mesure": "MONTAGE : à 19,75 s la métrique « Sum of Subtotal » est déjà posée et le titre devient « Sum of Subtotal » : le menu des métriques n'est pas filmé (coupe entre 19,5 et 19,75). Phrase dite APRÈS (20,08)."
+  },
+  {
+   "t": 20.0,
+   "t_arrivee": 21.3,
+   "t_clic": 22.15,
+   "type": "clic",
+   "cible": "champ « Pick a column to group by » (≈(565,512), main côté droit ≈(645,535))",
+   "ecran": "notebook",
+   "phrase": 4,
+   "mesure": "curseur flèche descend de (187,272) à 20,0 puis (315,307) à 21,0, main arrive 21,3 ; popup « Order / User / Product » à 22,25"
+  },
+  {
+   "t": 22.4,
+   "t_arrivee": 23.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "dans le popup : ligne « Created At » (icône calendrier ; ≈(552,349)), la main passe sur Quantity (22,75) puis Created At (23,0) qui devient verte avec « by month › » à droite",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "la liste Order contient ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity"
+  },
+  {
+   "t": 23.0,
+   "t_arrivee": 23.6,
+   "t_clic": 23.8,
+   "type": "clic",
+   "cible": "flèche « › » de « by month » à droite de « Created At » (≈(851,349))",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "sous-menu des unités à 24,0 s (Minute, Hour, Day, Week, Month, Quarter, Year, Minute of Hour, Hour of Day…) ; Month surligné à 24,0 puis la main descend"
+  },
+  {
+   "t": 24.0,
+   "t_arrivee": 24.3,
+   "t_clic": 24.6,
+   "type": "clic",
+   "cible": "« Year » dans le sous-menu des unités (≈(848,608)), après passage sur Month (24,0) et Quarter (24,25)",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "chip « Created At: Year » posée à 24,75 s, titre « Sum of Subtotal by Created At: Year », apparition de la barre Filter/Summarize/Join data/Sort/Row limit/Custom column"
+  },
+  {
+   "t": 24.8,
+   "t_arrivee": 25.45,
+   "t_clic": 25.6,
+   "type": "clic",
+   "cible": "bouton vert « + » à droite de « Created At: Year » (≈(651,509))",
+   "ecran": "notebook",
+   "phrase": 4,
+   "mesure": "popup des colonnes à 25,75 : Order, User (plié), Product (plié)"
+  },
+  {
+   "t": 25.8,
+   "t_arrivee": 26.4,
+   "t_clic": 26.85,
+   "type": "clic",
+   "cible": "section « Product » (repliée, 3ᵉ ligne du popup ; ≈(707,461)) pour la déplier",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "Product déplié à 27,0 s : ID, Ean, Title, Category, Vendor, Price, Rating, Created At. La main descend jusqu'à « Created At » (27,0-27,75) puis remonte"
+  },
+  {
+   "t": 27.8,
+   "t_arrivee": 28.2,
+   "t_clic": 28.6,
+   "type": "clic",
+   "cible": "« Category » dans la section Product dépliée (≈(699,312) quand le popup est remonté)",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "fond vert de survol sur Category 28,25-28,5 ; chip « Product → Category » à 28,75 s ; barre d'outils bas se décale"
+  },
+  {
+   "t": 29.0,
+   "t_arrivee": 29.5,
+   "t_clic": 29.9,
+   "type": "clic",
+   "cible": "bouton vert « + » sous les deux chips de regroupement (≈(493,555), 2ᵉ ligne de chips)",
+   "ecran": "notebook",
+   "phrase": 4,
+   "mesure": "arrivée du curseur 29,5 ; popup à 30,0"
+  },
+  {
+   "t": 30.1,
+   "t_arrivee": 30.7,
+   "t_clic": 30.9,
+   "type": "clic",
+   "cible": "section « User » (repliée, juste au-dessus de Product ; ≈(540,451)) pour la déplier",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "User déplié à 31,0 s avec champ « Find… » : ID, Address, Email, Password, Name, City, Longitude, State, Source, Birth Date, Zip, Latitude"
+  },
+  {
+   "t": 31.0,
+   "t_arrivee": 31.0,
+   "t_clic": 33.0,
+   "type": "clic",
+   "cible": "« State » (icône épingle, liste User ; ≈(533,459), surlignée verte dès 31,0)",
+   "ecran": "popup_colonne",
+   "phrase": 4,
+   "mesure": "main sur State dès 31,0 et immobile jusqu'à ~32,8 (long temps de marque pendant la phrase « and the state ») ; la liste se décale à 32,8 ; chip « User → State » et titre « Sum of Subtotal by 3 breakouts » à ~33,1 ; ±0,15"
+  },
+  {
+   "t": 33.2,
+   "t_arrivee": 36.25,
+   "t_clic": 37.05,
+   "type": "clic",
+   "cible": "bouton bleu « Visualize » en bas du notebook (≈(140,613))",
+   "ecran": "notebook",
+   "phrase": 5,
+   "mesure": "curseur erre sur la zone Summarize 33,2-36,0 (survol des chips User → State 35,25, sans clic) ; arrivée sur Visualize 36,25 ; table affichée 37,25-37,4 s"
+  },
+  {
+   "t": 37.5,
+   "t_arrivee": 37.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "lignes de la table brute (« Created At: Year / Product → Category / User → State / Sum of Subtotal », 918 lignes) : la main se promène sur les cellules, surbrillance de ligne (2016 Doohickey KS…)",
+   "ecran": "resultats_table",
+   "phrase": 5,
+   "mesure": "37,5 -> 42,8 s : points ≈ (168,629) (40,5 s), (173,629), (296,587) (41,25), (573,445) (41,5), (347,373) (41,75), (296,560) (42,0), (502,656) (42,25), (493,688) (42,5) ; pas de clic ni de défilement"
+  },
+  {
+   "t": 42.8,
+   "t_arrivee": 43.3,
+   "t_clic": 44.35,
+   "type": "clic",
+   "cible": "bouton bas-gauche « Visualization » (≈(99,696), icône tableau)",
+   "ecran": "resultats_table",
+   "phrase": 6,
+   "mesure": "flèche à (261,699) à 43,0 puis main (147,712) à 43,25 ; volet « Choose a visualization » glisse de la gauche à 44,5 s, pleinement visible 44,75"
+  },
+  {
+   "t": 44.75,
+   "t_arrivee": 46.3,
+   "t_clic": 46.95,
+   "type": "clic",
+   "cible": "icône « Pivot Table » (dernière ligne du volet, 3ᵉ colonne, légende « Pivot Table » ; ≈(277,581))",
+   "ecran": "panneau_visualisation",
+   "phrase": 6,
+   "mesure": "44,75-46,0 : la main reste dans le bas du volet, vers le bouton « Done » (≈(120,707)) sans cliquer ; I-beam à (173,626) à 46,0 ; arrivée sur Pivot Table 46,3 ; bouton bleu (sélectionné) à 47,0 ; volet « Pivot Table options » à 47,5 ; « DOING SCIENCE… » 47,5-48,7 ; table pivot à 48,75 s ; curseur reste à (277,581) jusqu'à 52,0"
+  },
+  {
+   "t": 52.0,
+   "t_arrivee": 54.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "tour de la table pivot pour illustrer « les États et l'année étiquettent les lignes » : (400,232) flèche 52,0 ; cellule 2020 d'AK ≈(574,296) à 54,0 ; année 2016 d'AK ≈(545,190) à 56,0",
+   "ecran": "pivot_options",
+   "phrase": 7,
+   "mesure": "aucun clic ; main au-dessus des cellules (surbrillance de cellule)"
+  },
+  {
+   "t": 56.5,
+   "t_arrivee": 58.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "en-têtes de colonnes de catégories : Doohickey ≈(730,165) à 58,0 ; Widget ≈(1050,160) à 60,0 ; retour vers les lignes ≈(480,204) à 62,0",
+   "ecran": "pivot_options",
+   "phrase": 7,
+   "mesure": "« categories label the columns » 57-60 s"
+  },
+  {
+   "t": 63.0,
+   "t_arrivee": 64.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "colonne « Row totals » (bleutée, à droite) : I-beam sur 1 093,71 / 4 893,08 ≈(1144,186) 64,0-66,5 ; flèche (1160,192) 66,75 ; (1205,272) 67,0",
+   "ecran": "pivot_options",
+   "phrase": 8,
+   "mesure": "phrase « Across each row… total in the right hand column » 64,98-66,92"
+  },
+  {
+   "t": 68.4,
+   "t_arrivee": 68.4,
+   "t_clic": 69.3,
+   "type": "defilement",
+   "cible": "table pivot : grand défilement vers le BAS jusqu'à la dernière ligne (« Grand totals » en bas), molette/inertie, curseur fixe à (1208,280)",
+   "ecran": "pivot_options",
+   "phrase": 8,
+   "mesure": "~0,9 s : 68,4 premiers pas (lignes TN…), 68,75 (OR/PA), 69,0 (WY…), 69,25 fond atteint ; barre de défilement visible à droite (x≈1270)"
+  },
+  {
+   "t": 69.5,
+   "t_arrivee": 70.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "ligne « Grand totals » (en bas de table, 285 041,78 / 389 814,21 / 367 222,3 / 406 109,88 / 1 448 188,17) : main ≈(840,560) 70,0 ; (640,645) 70,5 ; flèche/I-beam (693,667) 70,75 ; reste ≈(800-840,660) jusqu'à 73,4",
+   "ecran": "pivot_options",
+   "phrase": 8,
+   "mesure": "la table reste en bas de 69,3 à 73,5 s (4 s)"
+  },
+  {
+   "t": 73.55,
+   "t_arrivee": 73.55,
+   "t_clic": 74.8,
+   "type": "defilement",
+   "cible": "table pivot : défilement vers le HAUT jusqu'au début (AK) en ~1,2 s, curseur fixe à ≈(885,445)",
+   "ecran": "pivot_options",
+   "phrase": 8,
+   "mesure": "début 73,55 (lignes SC/SD), 74,0 MO/MS, 74,5 AR/CA, haut atteint ≈74,8 (cf. changements_ecran 74,0 / 74,8)"
+  },
+  {
+   "t": 75.0,
+   "t_arrivee": 76.25,
+   "t_clic": 77.9,
+   "type": "clic",
+   "cible": "icône « − » à droite de « AK » (colonne User → State, ≈(419,174)) : replie les lignes d'AK en « Totals for AK + »",
+   "ecran": "pivot_options",
+   "phrase": 9,
+   "mesure": "flèche (880,440) à 75,25 -> (512,261) à 76,0 -> main ≈(432,187) arrive 76,25 ; hover 1,65 s ; table repliée à 78,0 (AL monte en 2ᵉ ligne)"
+  },
+  {
+   "t": 78.1,
+   "t_arrivee": 79.0,
+   "t_clic": 79.95,
+   "type": "clic",
+   "cible": "icône « − » à droite de « AL » (maintenant 2ᵉ bloc, ≈(418,200)) : replie AL",
+   "ecran": "pivot_options",
+   "phrase": 9,
+   "mesure": "main (440,213) 78,5 ; (435,221) 79,0 ; replié à 80,0 : « Totals for AK + », « Totals for AL + » en haut"
+  },
+  {
+   "t": 80.2,
+   "t_arrivee": 80.75,
+   "t_clic": 81.1,
+   "type": "clic",
+   "cible": "icône « + » de la ligne « Totals for AL + » (2ᵉ ligne repliée, ≈(488,219)) : déplie AL",
+   "ecran": "pivot_options",
+   "phrase": 9,
+   "mesure": "main (493,235) à 80,5 ; AL déplié à 81,25 ; phrase finie à 80,6, le + est cliqué juste après"
+  },
+  {
+   "t": 81.3,
+   "t_arrivee": 81.5,
+   "t_clic": 81.9,
+   "type": "clic",
+   "cible": "icône « + » de la ligne « Totals for AK + » (1ʳᵉ ligne, ≈(475,173)) : déplie AK",
+   "ecran": "pivot_options",
+   "phrase": 9,
+   "mesure": "main (493,200) 81,5 -> déplié à 82,0 (table revenue à l'état initial)"
+  },
+  {
+   "t": 82.3,
+   "t_arrivee": 83.25,
+   "t_clic": 87.85,
+   "type": "clic",
+   "cible": "flèche/chevron « v » du champ « User → State » dans « Fields to use for the table rows » (champ ≈(80,294), chevron ≈(141,294))",
+   "ecran": "pivot_options",
+   "phrase": 10,
+   "mesure": "flèche (400,219) 82,75 -> (288,267) 83,0 -> main sur le champ ≈(260,310) 83,25 : elle se promène sur le champ (x 155-300, y≈312) de 83,25 à 87,8 (« come over here to the control panel… select a major category ») ; clic 87,85 : champ déployé à 88,0 (Show totals, Sort order, Formatting – See options…)"
+  },
+  {
+   "t": 88.3,
+   "t_arrivee": 89.25,
+   "t_clic": 90.6,
+   "type": "clic",
+   "cible": "interrupteur « Show totals » (bleu = actif, ≈(290,333)) : le DÉSACTIVE",
+   "ecran": "pivot_options",
+   "phrase": 10,
+   "mesure": "main (152,320) 88,5 -> (235,347) 89,0 -> (288,365) 89,25 ; clic ~90,6 : interrupteur gris à 90,75 et lignes « Totals for … » disparues de la table (AK/AL/AR sans totaux)"
+  },
+  {
+   "t": 91.0,
+   "t_arrivee": 92.85,
+   "t_clic": 92.85,
+   "type": "clic",
+   "cible": "même interrupteur « Show totals » : le RÉACTIVE (remet « Totals for AK »)",
+   "ecran": "pivot_options",
+   "phrase": 10,
+   "mesure": "main immobile sur l'interrupteur 91 -> 93,5 ; interrupteur bleu et totaux de retour à 93,0 s ; ATTENTION l'action tombe APRÈS la fin de la phrase 10 (90,48) : la phrase dit « turn off the totals entirely » mais l'original ré-active juste après (92,85)"
+  },
+  {
+   "t": 93.6,
+   "t_arrivee": 94.0,
+   "t_clic": 95.1,
+   "type": "clic",
+   "cible": "chevron « v/^ » du champ « User → State » : replie le champ (retour à la liste simple)",
+   "ecran": "pivot_options",
+   "phrase": 10,
+   "mesure": "flèche (355,485) 93,75 puis main revient (157,325) 94,0 ; champ replié à 95,25"
+  },
+  {
+   "t": 95.3,
+   "t_arrivee": 97.2,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche s'éloigne vers (312,259) (95,75-96,75) puis (285,416) (97,0) : repos ≈(288,413) jusqu'à 103,3",
+   "ecran": "pivot_options",
+   "phrase": 11,
+   "mesure": "aucune action de 95,3 à 103,3 s (8 s) ; phrases 11 et 12 dites pendant ce temps (97,12 : « This visualization is useful… »)"
+  },
+  {
+   "t": 103.3,
+   "t_arrivee": 106.0,
+   "t_clic": 106.1,
+   "type": "glisser",
+   "cible": "PRISE du champ « User → State » (liste « rows », 1ᵉʳ champ ; ≈(100,294), main prise ≈(213,305)) pour le glisser vers « Fields to use for the table columns »",
+   "ecran": "pivot_options",
+   "phrase": 12,
+   "mesure": "flèche (222,395) 103,25 ; la main flotte ≈(230,381) de 103,5 à 105,2 (sous Created At) ; remonte (216,347) 105,5 -> (213,315) 106,0 ; fantôme du champ à 106,3",
+   "saisie": 106.1,
+   "depart": {
+    "liste": "rows",
+    "position": 1,
+    "champ": "User → State",
+    "px": [
+     213,
+     305
+    ]
+   },
+   "arrivee": {
+    "liste": "columns",
+    "position": "2ᵉ (après Product → Category)",
+    "px": [
+     213,
+     455
+    ]
+   },
+   "depot": 107.65,
+   "trajet": "106,1 -> 107,55 (1,45 s) : (218,435) 106,55 ; (219,448) 106,8 ; (213,453) 107,3-107,55",
+   "resultat": "« DOING SCIENCE… » 107,8-108,3 ; rows = Created At ; columns = Product → Category, User → State ; table à 108,3 s (années en lignes, États en colonnes, « Grand totals »)"
+  },
+  {
+   "t": 108.4,
+   "t_arrivee": 108.55,
+   "t_clic": 108.65,
+   "type": "glisser",
+   "cible": "PRISE du champ « Product → Category » (liste « columns », 1ᵉʳ champ, ≈(100,408), main ≈(179,427)) pour le glisser vers « Fields to use for the table rows » (1ʳᵉ place, avant « Created At »)",
+   "ecran": "pivot_options",
+   "phrase": 12,
+   "mesure": "main (219,456) 107,8 ; (192,469) 108,05 ; (179,427) 108,55 ; fantôme 108,8",
+   "saisie": 108.65,
+   "depart": {
+    "liste": "columns",
+    "position": 1,
+    "champ": "Product → Category",
+    "px": [
+     179,
+     427
+    ]
+   },
+   "arrivee": {
+    "liste": "rows",
+    "position": "1ʳᵉ (avant Created At)",
+    "px": [
+     173,
+     300
+    ]
+   },
+   "depot": 109.7,
+   "trajet": "108,65 -> 109,6 : (165,379) 108,8 ; (152,325) 109,05 ; (173,315) 109,3-109,55",
+   "resultat": "rows = Product → Category, Created At ; columns = User → State ; « DOING SCIENCE… » 110,05-110,3 ; table finale à 110,55 (Doohickey/2016… AK AL AR CA CO CT…) ; pose la main sur « Created At » ≈(152,357) à 110,55"
+  },
+  {
+   "t": 110.5,
+   "t_arrivee": 110.55,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "main au repos sur le champ « Created At » (liste rows, ≈(152,357)) jusqu'à la fin (130,3 s) : aucune action pendant 20 s (phrases 13-16, conclusion)",
+   "ecran": "pivot_options",
+   "phrase": 13,
+   "mesure": "image identique de 111 à 130,3 s"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "mesures": {
+  "fenetre_ref": "[0,0,1280,720] : la vidéo EST la page (aucune barre d'onglets, aucun cadre, aucun fond). detecter_zooms.py donnait [0,0,1280,632] : FAUX (ignorer). Navbar bleue Metabase de 65 px en haut, même position sur toute la vidéo.",
+  "zooms": "AUCUN zoom caméra : écart moyen de la navbar (x 900-1280, y 0-64) entre l'image 0,5 s et les images 10/30/45/60/90/110/129 s = 0,4 à 0,6 niveaux de gris (bruit). Zéro zoom, zéro panoramique.",
+  "fondu_debut_fin": false,
+  "carte_fin": false,
+  "face_cam": false,
+  "fin": "Dernière image 130,3 s = même page que 111 s (curseur main sur le champ « Created At »), aucun fondu (luminance moyenne 251-252 de 0 à 130 s), aucune carte de fin, aucune incrustation, aucune annotation (flèche, ellipse) de post-production.",
+  "precision": "Instants relevés sur l'original à 4 images/s (planches `sheet.sh`), précision ±0,15 s (étiquette temps = fps filter). Coordonnées curseur en px du cadre 1280x720 (déduites de vignettes 480 px, ±12 px) ; le curseur dessiné est une icône (flèche / main / I-beam) dont la pointe est ~8 px au-dessus-gauche du centre dessiné.",
+  "curseur_au_repos": "(607,500) du début jusqu'à 8,1 s (page d'accueil, flèche). Repos long n°2 : (288,413) de 97,2 à 103,3 s (flèche, juste sous le libellé « Fields to use for the table columns »). Repos final : main sur le champ « Created At » (≈155,358) de 110,5 s à 130,3 s, sans bouger.",
+  "types_curseur": "flèche par défaut ; main (pointer) sur boutons, éléments de liste, champs glissables, ligne de table survolée ; I-beam sur le texte de la table pivot (64-66 s, 71,0 s, 80,0 s)."
+ },
+ "etat_initial": {
+  "page": "Page d'accueil de Metabase 0.38 (utilisateur « Greg »), fenêtre 1280x720 pleine page",
+  "affiche": "Barre bleue : logo, champ « Search… », « + Ask a question », grille (parcourir), +, (écran), engrenage. Corps : « How's it going, Greg? », bandeau « Start here / Your team's most important dashboards go here », « Try these x-rays based on your data » (4 cartes : People, Orders, Products, Reviews), « Our analytics ». Aucune interaction avant 8 s.",
+  "curseur": "flèche au repos à (607,500)",
+  "donnees": "Compte déjà connecté, Sample Dataset (Orders, People, Products, Reviews). Années des commandes dans la vidéo : 2016 à 2020 (5 années, 2016 = première ligne) ; États AK, AL, AR, CA, CO, CT, FL, GA… ; catégories Doohickey, Gadget, Gizmo, Widget."
+ },
+ "notes_version": [
+  "« + Ask a question » (navbar) puis page de choix « Simple question / Custom question / Native query » : dans 0.65 c'est le bouton « Nouveau » puis « Question » (le sélecteur de données s'ouvre dans une fenêtre modale) ; il n'y a plus de carte « Custom question » à cliquer, le notebook est l'éditeur par défaut.",
+  "Sélecteur « Pick your starting data » > « Sample Dataset » > « Orders » : en 0.65 le jeu s'appelle « Sample Database » (ou son équivalent FR) et le sélecteur est une modale avec onglets ; à vérifier à l'écran (--explore).",
+  "Notebook : « Filter » / « Summarize » (section verte « Pick the metric you want to see » + « by » + « Pick a column to group by »), boutons de pied « Filter / Summarize / Join data / Sort / Row limit / Custom column ». En 0.65 : « Choisir une fonction ou une métrique », « Choisir une colonne pour grouper » (libellés à capturer).",
+  "Choix de la métrique : la vidéo montre un MONTAGE (coupe 19,5 -> 19,75 s) : le menu « Sum of… » > « Subtotal » n'est pas filmé ; à rejouer en 0.65 (liste Count, Somme de…, Moyenne…) avec une seule action visible.",
+  "Regroupement par date : en 0.38 clic sur la flèche « by month › » à droite de « Created At » puis « Year » ; en 0.65 un bouton d'unité temporelle (« par mois ») au survol de la colonne, puis « Année ». Product > Category et User > State : popup à sections dépliables Order / User / Product (0.38) -> 0.65 : liste avec sections, champ de recherche, tables liées.",
+  "Données d'exemple 0.65.6 : dates de 2020 à 2031 (PIEGES v5) au lieu de 2016-2020 : la table pivot aura plus de lignes par État (plus d'années) et les chiffres changent ; ne pas annoncer de valeurs ; vérifier le nombre d'années.",
+  "Bouton « Visualize » puis table « Showing 918 rows » : 0.65 affiche « Affichage de 918 lignes » (le nombre peut différer). Boutons bas-gauche « Visualization » / « Settings » : en 0.65 le bouton « Visualisation » est en bas à gauche et la roue « Paramètres » aussi (à capturer).",
+  "Pivot : icône « Pivot Table » dans « Choose a visualization » ; 0.38 ouvre directement « Pivot Table options » (volet de gauche : « Fields to use for the table rows / columns / values », chaque champ glissable avec poignée, bouton « Done »). En 0.65 : volet « Paramètres » avec champs lignes / colonnes / mesures ; le glisser-déposer entre listes existe toujours (à vérifier sur la liste exacte) ; « Show totals » / « Sort order » / « Formatting – See options… » sont derrière la flèche de chaque champ.",
+  "Table pivot : en-têtes « User → State  − », « Created At: Year », colonnes catégories, « Row totals » (colonne bleutée à droite), « Totals for AK », « Grand totals » en bas ; icônes − / + à côté de la valeur de ligne et sur « Totals for XX + ». En 0.65 : libellés FR (« Total pour AK », « Total général »…) à relever à l'écran ; même repli/dépli par − / +.",
+  "Écran de calcul « DOING SCIENCE… » (0.38) = « Calcul en cours… » (0.65) entre 47,5 et 48,7 s et 107,8-110,3 s : durées dépendantes de la machine, le composeur recale.",
+  "Page non scrollée : la fenêtre originale est un viewport 1280x720 sans cadre. Hauteur de navbar 65 px (0.38) contre ~60 px (0.65) : les positions px sont indicatives, viser les éléments par rôle/libellé.",
+  "Aucun bouton « Done » cliqué dans la vidéo : le volet reste ouvert jusqu'à la fin."
+ ],
+ "cuts_montage": [
+  "19,5 -> 19,75 s : choix de la métrique non filmé (coupe)"
+ ],
+ "tempo_notes": "Après le clic Visualize (37,05) la table arrive à 37,3 s ; temps de chargement « DOING SCIENCE » ≈1,2 s à 47,5 et ≈2,2 s à 107,8-110,3 (dépendent de la machine : composer.py recale par anchors). Les phases de repos (8 s à 96-103 s, 20 s à 110-130 s) sont de la voix sur image fixe.",
+ "scenes_proposees": [
+  {
+   "nom": "accueil_donnees",
+   "debut": 0.0,
+   "fin": 16.25,
+   "contenu": "intro sur l'accueil (8 s immobiles), Ask a question -> Custom question -> Sample Dataset -> Orders",
+   "phrases": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "nom": "resume_notebook",
+   "debut": 16.25,
+   "fin": 37.4,
+   "contenu": "Summarize : Sum of Subtotal (coupe), group by Created At: Year (flèche by month -> Year), Product -> Category, User -> State ; Visualize",
+   "phrases": [
+    4,
+    5
+   ]
+  },
+  {
+   "nom": "table_vers_pivot",
+   "debut": 37.4,
+   "fin": 48.8,
+   "contenu": "table brute 918 lignes (survol), bouton Visualization, choix Pivot Table, attente du calcul",
+   "phrases": [
+    5,
+    6
+   ]
+  },
+  {
+   "nom": "pivot_exploration",
+   "debut": 48.8,
+   "fin": 95.5,
+   "contenu": "tour de la table pivot, défilement bas puis haut, replis/dépli AK et AL (− / +), champ User → State : Show totals off puis on, refermer le champ",
+   "phrases": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "nom": "glisser_champs",
+   "debut": 95.5,
+   "fin": 130.3,
+   "contenu": "2 glisser-déposer (User → State vers columns ; Product → Category vers rows) puis 20 s de conclusion sur image fixe",
+   "phrases": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  }
+ ]
 }

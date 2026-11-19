@@ -1,0 +1,165 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Mêmes instants de départ que script_fr.json, répliques longues découpées en lignes courtes (texte écrit : libellés de l'écran entre « »). Non incrustés dans la vidéo livrée (doublage seul).",
+ "sous_titres": [
+  [
+   0.0,
+   2.6,
+   "Bonjour et bon retour sur Metabase."
+  ],
+  [
+   2.9,
+   5.6,
+   "Découvrons les tableaux\\Ncroisés dynamiques,"
+  ],
+  [
+   5.6,
+   8.6,
+   "pour des données plus lisibles."
+  ],
+  [
+   8.84,
+   11.6,
+   "On veut le chiffre d'affaires\\Nannuel hors taxes,"
+  ],
+  [
+   11.6,
+   14.3,
+   "par État et par catégorie."
+  ],
+  [
+   14.58,
+   19.8,
+   "On part de la table « Orders »\\Npour construire ce résumé."
+  ],
+  [
+   20.08,
+   24.3,
+   "La « Somme de Subtotal »,\\Nregroupée par année,"
+  ],
+  [
+   24.5,
+   30.9,
+   "puis par catégorie de produit…"
+  ],
+  [
+   31.3,
+   35.5,
+   "et enfin par État."
+  ],
+  [
+   35.8,
+   38.9,
+   "On lance la requête avec « Visualiser » :"
+  ],
+  [
+   38.9,
+   42.9,
+   "tout y est, mais ce tableau\\Nest difficile à lire."
+  ],
+  [
+   43.16,
+   48.1,
+   "Cliquons sur « Visualisation »,\\Npuis sur « Tableau croisé dynamique »."
+  ],
+  [
+   48.4,
+   51.2,
+   "Metabase crée aussitôt le tableau :"
+  ],
+  [
+   51.2,
+   54.6,
+   "les États et les années\\Nforment les lignes,"
+  ],
+  [
+   54.6,
+   57.4,
+   "sur deux niveaux d'en-têtes,"
+  ],
+  [
+   57.4,
+   62.9,
+   "et les catégories\\Nforment les colonnes."
+  ],
+  [
+   63.22,
+   67.6,
+   "Chaque ligne a son total dans la colonne\\Nde droite, « Totaux des lignes »."
+  ],
+  [
+   67.6,
+   70.6,
+   "Et tout en bas, la ligne\\Ndes totaux généraux"
+  ],
+  [
+   70.6,
+   75.3,
+   "donne les totaux des colonnes."
+  ],
+  [
+   75.58,
+   78.6,
+   "Pour masquer ou afficher\\Nune partie du détail,"
+  ],
+  [
+   78.6,
+   82.3,
+   "on clique sur les signes\\Nmoins et plus."
+  ],
+  [
+   82.58,
+   85.6,
+   "Ou bien, dans le panneau de gauche,"
+  ],
+  [
+   85.6,
+   88.6,
+   "on ouvre les options\\Ndu champ « User → State »,"
+  ],
+  [
+   88.6,
+   91.4,
+   "et on désactive\\N« Afficher les totaux »…"
+  ],
+  [
+   91.4,
+   96.8,
+   "puis on les réactive."
+  ],
+  [
+   97.12,
+   101.0,
+   "Utile, mais une autre disposition\\Npeut en dire plus."
+  ],
+  [
+   101.32,
+   106.0,
+   "Par exemple, on peut préférer\\Nles États en « Colonnes »,"
+  ],
+  [
+   106.0,
+   112.0,
+   "et les catégories et les années\\Nen « Lignes »."
+  ],
+  [
+   112.34,
+   117.0,
+   "La meilleure dépend du problème\\Nque vous cherchez à résoudre."
+  ],
+  [
+   117.3,
+   123.3,
+   "Pour en savoir plus, lisez le tutoriel\\Ncomplet ou notre documentation."
+  ],
+  [
+   123.58,
+   128.1,
+   "Envie d'autres vidéos ?\\NUn pouce bleu, et abonnez-vous !"
+  ],
+  [
+   128.42,
+   130.3,
+   "Merci !"
+  ]
+ ]
+}

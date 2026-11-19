@@ -14,7 +14,15 @@
  "start": "/",
  "montage": {
   "duree": 130.3,
-  "zooms": []
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "ecart_ancres_min": 0.02,
+  "zooms": [],
+  "_note": "l'original filme la page entière (1280×720) : capture plein cadre, ni fenêtre ni zoom ni fondu ; fondu_fin repoussé après la fin : l'original garde la dernière image jusqu'au bout",
+  "fondu_fin": [
+   131.0,
+   132.0
+  ]
  },
  "voix": {
   "fournisseur": "ElevenLabs",
