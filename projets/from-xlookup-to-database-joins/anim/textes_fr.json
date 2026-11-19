@@ -1,0 +1,16 @@
+{
+ "rv": "RECHERCHEV",
+ "rx": "RECHERCHEX",
+ "jointure": "JOINTURE",
+ "titre": "",
+ "commandes": "Commandes",
+ "produits": "Produits",
+ "totaux": "Totaux des commandes",
+ "c_cmd": ["ID commande", "ID produit", "Quantité"],
+ "c_prod": ["ID produit", "Nom", "Prix"],
+ "c_tot": ["ID commande", "Coût unitaire", "Total commande"],
+ "s_cmd": "Commandes",
+ "s_prod": "Produits",
+ "s_tot": "Totaux",
+ "virgule": ","
+}

@@ -91,12 +91,14 @@ for i in range(60):
     time.sleep(2)
 else:
     sys.exit('synchronisation de la base « test » trop longue')
-# noms affichés et types (aucune clé : jointure choisie à la main, comme dans l'original)
+# noms affichés et types (clés primaires, mais aucune clé étrangère : jointure choisie à la main, comme dans l'original)
 for n, t in tables.items():
     for f in t['fields']:
         nom = NOMS_COLONNES.get((n, f['name']))
         if nom:
-            api('PUT', f"/field/{f['id']}", {"display_name": nom, "semantic_type": None if f['name'] != 'nom' else 'type/Name'})
+            st = {'nom': 'type/Name'}.get(f['name'])
+            if (n, f['name']) in (('commandes', 'id_commande'), ('produits', 'id_produit')): st = 'type/PK'   # pastilles d'ID, comme l'original
+            api('PUT', f"/field/{f['id']}", {"display_name": nom, "semantic_type": st})
 api('POST', f"/database/{db['id']}/rescan_values")
 
 # 3. question SQL enregistrée (dans « Nos analyses »)

@@ -193,15 +193,76 @@
    "texte_en": "Thanks for watching and have a great day."
   }
  ],
- "zooms": [],
- "centres_fenetre": [],
- "fondus": [],
- "fenetre_ref": [
-  0,
-  0,
-  1920,
-  948
+ "zooms": [
+  {
+   "debut_entree": 123.25,
+   "fin_entree": 124.25,
+   "debut_sortie": null,
+   "fin_sortie": null,
+   "facteur": 1.31,
+   "centre_point_fixe": [
+    32,
+    1006
+   ],
+   "ecran": "notebook",
+   "note": "x1,310 (puis 1,321 dès 128.0, légère dérive de mise en page). Pas de sortie en zoom visible : à 138.75 l'écran passe aux résultats (échelle apparente x1,09 de l'éditeur SQL au repos), défilement de 138.75 à 139.5. SIFT : p' = 1.31 p + (-10,-312) par rapport à 123.0."
+  },
+  {
+   "debut_entree": 148.9,
+   "fin_entree": 149.7,
+   "debut_sortie": 177.9,
+   "fin_sortie": 179.5,
+   "facteur": 1.309,
+   "centre_point_fixe": [
+    -94,
+    184
+   ],
+   "affine_entree": {
+    "s": 1.309,
+    "tx": 29,
+    "ty": -57
+   },
+   "ecran": "éditeur SQL",
+   "note": "point fixe HORS cadre (x négatif) : la caméra recadre à gauche (contenu qui ne bouge presque pas à gauche) ; en l'état utiliser l'affine p' = 1.309 p + (29,-57) en px 1920x1080. Exemple de vérif : bord gauche du SQL x=15 -> 48."
+  }
  ],
+ "centres_fenetre": [],
+ "fondus": [
+  {
+   "debut": 118.25,
+   "fin": 119.0,
+   "type": "fondu enchaîné schéma -> Metabase"
+  },
+  {
+   "debut": 213.5,
+   "fin": 214.25,
+   "type": "rectangle bleu clair qui grandit sur la face cam (213.5-213.9) puis fondu vers la carte de fin"
+  },
+  {
+   "debut": 21.25,
+   "fin": 21.75,
+   "type": "balayage flou horizontal facecam -> tableur"
+  },
+  {
+   "debut": 187.9,
+   "fin": 188.25,
+   "type": "balayage flou horizontal Metabase -> facecam"
+  },
+  {
+   "debut": 223.15,
+   "fin": 223.25,
+   "type": "coupe franche vers noir"
+  }
+ ],
+ "fenetre_ref": {
+  "notebook_et_sql": [
+   0,
+   0,
+   1920,
+   1080
+  ],
+  "note": "plein cadre ; fond de l'app blanc (barre Metabase en haut y~110 en 1x), pas de fenêtre de navigateur ; detecter_zooms.py (0 zoom, [0,0,1920,948]) est faux et inutilisable ici"
+ },
  "changements_ecran": [
   0.2,
   21.2,
@@ -226,6 +287,1157 @@
   223.2,
   225.0
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t_arrivee": 119.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "bouton « Join data » (déjà survolé et bleuté dès le fondu à 119.0)",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 21,
+   "note": "curseur immobile sur le bouton 119.0-121.1"
+  },
+  {
+   "t_arrivee": 119.0,
+   "t_clic": 121.2,
+   "type": "clic",
+   "cible": "bouton « Join data »",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 21,
+   "note": "fenêtre 'Pick data to join' en fondu à 121.25, pleine à 122.0"
+  },
+  {
+   "t_arrivee": 122.3,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "ligne « Products » de la liste Recents (fenêtre « Pick data to join »)",
+   "ecran": "fenêtre Pick data to join",
+   "phrase": 21,
+   "note": "ligne surlignée à 122.5"
+  },
+  {
+   "t_arrivee": 122.3,
+   "t_clic": 122.8,
+   "type": "clic",
+   "cible": "ligne « Products » (Recents, 'in test')",
+   "ecran": "fenêtre Pick data to join",
+   "phrase": 21,
+   "note": "à 123.0 la jointure affiche encore 'Pick data…', 'Products' à 123.5 ; le sélecteur de colonne de gauche s'ouvre seul"
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": null,
+   "type": "autre",
+   "cible": "ZOOM caméra x1,31 de 123.25 à 124.25 (voir zooms)",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 21
+  },
+  {
+   "t_arrivee": 126.4,
+   "t_clic": 126.6,
+   "type": "clic",
+   "cible": "« ProductID » sous « Orders » dans la liste de colonnes (liste: OrderID, ProductID, Quantity ; champ « Find… »)",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 21,
+   "note": "survol surligné à 126.5, sélectionné à 126.75"
+  },
+  {
+   "t_arrivee": 127.4,
+   "t_clic": 127.85,
+   "type": "clic",
+   "cible": "« ProductID » sous « Products » (liste: ProductID, Name, Price) dans le 2e sélecteur",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 21,
+   "note": "sélectionné à 128.0 : « Orders ProductID = Products ProductID » + bouton « + »"
+  },
+  {
+   "t_arrivee": 131.2,
+   "t_clic": 131.3,
+   "type": "clic",
+   "cible": "bouton « Custom column » (rangée Filter / Summarize / Join data / Custom column / Sort / Row limit)",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 22,
+   "note": "le curseur est resté immobile à droite jusqu'à 131.0 puis saute sur le bouton en <0,25 s ; éditeur ouvert à 131.5"
+  },
+  {
+   "t_arrivee": 131.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "éditeur d'expression (curseur texte), placeholder « Type your expression, press '[' for columns… », bouton « Combine columns »",
+   "ecran": "éditeur de colonne personnalisée",
+   "phrase": 22
+  },
+  {
+   "t_arrivee": 132.8,
+   "t_clic": 135.25,
+   "type": "saisie",
+   "cible": "[Products - ProductID → Price] * [Quantity]",
+   "ecran": "éditeur de colonne personnalisée",
+   "phrase": 22,
+   "note": "132.8-133.0 tape '[pr' ; liste d'autocomplétion (ProductID, Products - ProductID → Name, Products - ProductID → Price, Products - ProductID → ProductID) ; clic sur « Products - ProductID → Price » à ~133.6 (curseur main sur l'option) ; 134.0-134.5 tape ' * ' ; 134.75-135.0 tape '[qu' ; liste « Quantity » ; validée au clavier à 135.25 ; soulignement rouge pendant la saisie, disparaît à 136.0 ; icône (0) à droite"
+  },
+  {
+   "t_arrivee": 136.5,
+   "t_clic": 136.7,
+   "type": "clic",
+   "cible": "champ « Give your column a name… »",
+   "ecran": "éditeur de colonne personnalisée",
+   "phrase": 22
+  },
+  {
+   "t_arrivee": 137.0,
+   "t_clic": 137.4,
+   "type": "saisie",
+   "cible": "Total",
+   "ecran": "éditeur de colonne personnalisée",
+   "phrase": 22
+  },
+  {
+   "t_arrivee": 137.6,
+   "t_clic": 137.8,
+   "type": "clic",
+   "cible": "bouton « Done »",
+   "ecran": "éditeur de colonne personnalisée",
+   "phrase": 22,
+   "note": "éditeur fermé à 138.0 ; section « Custom column » avec pastille « Total × » et « + »"
+  },
+  {
+   "t_arrivee": 138.25,
+   "t_clic": 138.5,
+   "type": "clic",
+   "cible": "bouton « Visualize »",
+   "ecran": "notebook « test / Orders » (éditeur de question)",
+   "phrase": 23,
+   "note": "résultat à 138.75"
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": null,
+   "type": "defilement",
+   "cible": "page de résultats (défilement automatique de ~95 px vers le haut)",
+   "ecran": "résultats « Orders + Products »",
+   "phrase": 23,
+   "note": "138.75-139.5"
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": 143.9,
+   "type": "coupe",
+   "cible": "COUPE SÈCHE vers l'éditeur SQL (question enregistrée « Orders + Products JOIN SQL »)",
+   "ecran": "résultats -> éditeur SQL",
+   "phrase": 24
+  },
+  {
+   "t_arrivee": 148.9,
+   "t_clic": null,
+   "type": "autre",
+   "cible": "zoom caméra x1,31 (entrée 148.9-149.7, sortie 177.9-179.5)",
+   "ecran": "éditeur SQL",
+   "phrase": 25
+  },
+  {
+   "t_arrivee": 153.5,
+   "t_clic": 157.5,
+   "type": "surlignage",
+   "cible": "lignes 2, 3, 4 et 6 du SQL (Orders.OrderID, / Orders.ProductID, / Orders.Quantity, / Products.Name) surlignées en orange (balayage ligne par ligne 153.5-155.0), disparaissent à 157.5",
+   "ecran": "éditeur SQL « Started from Orders + Products JOIN SQL »",
+   "phrase": 27
+  },
+  {
+   "t_arrivee": 158.75,
+   "t_clic": 162.75,
+   "type": "surlignage",
+   "cible": "ligne 5 « Products.Price * Orders.Quantity AS Total, » (balayage 158.75-159.5), disparaît à 162.75",
+   "ecran": "éditeur SQL « Started from Orders + Products JOIN SQL »",
+   "phrase": 28
+  },
+  {
+   "t_arrivee": 164.25,
+   "t_clic": 172.25,
+   "type": "surlignage",
+   "cible": "ligne 11 entière « LEFT JOIN Products ON Orders.ProductID = Products.ProductID » (plein dès 164.5), disparaît à 172.25",
+   "ecran": "éditeur SQL « Started from Orders + Products JOIN SQL »",
+   "phrase": 29,
+   "note": "couvre phrases 29-30 (« product ID in both tables » à 169.1) et 31"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "_note_planches": "Les planches planches.sh sont décalées : le contenu d'une vignette est ~0,75 à 1 s PLUS TARD que son horodatage incrusté. Tous les instants ci-dessous viennent d'images extraites à 4 i/s (ffmpeg fps=4, vérifiées contre un -ss exact), précision ±0,25 s.",
+ "segments": [
+  {
+   "debut": 0.0,
+   "fin": 21.25,
+   "type": "facecam_plein",
+   "description": "Intervenant plein cadre sur fond gris clair (211,211,211), tête centrée (~x 960). Incrustations logos/texte (voir incrustations). Phrases 0-2."
+  },
+  {
+   "debut": 21.25,
+   "fin": 21.75,
+   "type": "autre",
+   "description": "Transition balayage (flou de mouvement horizontal) facecam -> fond gris uni (203,203,203)."
+  },
+  {
+   "debut": 21.75,
+   "fin": 94.0,
+   "type": "tableur_anime",
+   "description": "3 tableaux type Google Sheets sur fond gris (203,203,203), animations de surlignage/cercle/liaison ; AUCUNE formule tapée. Phrases 3-15. Bulle face cam en bas à gauche.",
+   "bulle": {
+    "debut": 21.4,
+    "fin": 94.0,
+    "x": 104,
+    "y": 638,
+    "w": 362,
+    "h": 379,
+    "forme": "carré arrondi (rayon ~40), ombre portée douce",
+    "position": "bas gauche"
+   }
+  },
+  {
+   "debut": 93.5,
+   "fin": 95.5,
+   "type": "autre",
+   "description": "Les tableaux défilent vers le haut et sortent (93.5-94.75) ; la bulle glisse de gauche à droite (94.0-95.5)."
+  },
+  {
+   "debut": 95.5,
+   "fin": 118.25,
+   "type": "schema",
+   "description": "Schéma Orders + Products -> jointure -> Totals ; à partir de 110.0 des captures Metabase « test / Orders » et « test / Products » recouvrent les icônes. Phrases 16-20. Bulle bas droite.",
+   "bulle": {
+    "debut": 95.5,
+    "fin": 188.0,
+    "x": 1461,
+    "y": 638,
+    "w": 362,
+    "h": 379,
+    "forme": "carré arrondi",
+    "position": "bas droite (identique pendant le schéma et Metabase)"
+   }
+  },
+  {
+   "debut": 118.25,
+   "fin": 119.0,
+   "type": "autre",
+   "description": "Fondu enchaîné schéma -> Metabase."
+  },
+  {
+   "debut": 119.0,
+   "fin": 143.8,
+   "type": "metabase",
+   "description": "Éditeur de question (notebook) sur Orders, jointure Products, colonne personnalisée Total, Visualiser. Plein cadre, sans chrome de navigateur. Phrases 21-23."
+  },
+  {
+   "debut": 143.8,
+   "fin": 188.0,
+   "type": "metabase",
+   "description": "COUPE SÈCHE à 143.9 vers l'éditeur SQL (question « Orders + Products JOIN SQL », bandeau « Started from »). Zoom x1,31 de 148.9 à 178. Surlignages du SQL. Phrases 24-32."
+  },
+  {
+   "debut": 187.9,
+   "fin": 188.25,
+   "type": "autre",
+   "description": "Balayage flou Metabase -> facecam."
+  },
+  {
+   "debut": 188.25,
+   "fin": 213.5,
+   "type": "facecam_plein",
+   "description": "Intervenant plein cadre (plus gros qu'au début : tête ~x 960, cadrage serré), aucune incrustation. Phrases 33-37."
+  },
+  {
+   "debut": 213.5,
+   "fin": 223.15,
+   "type": "carte_fin",
+   "description": "Carte de fin « Thanks for watching! / Subscribe » (voir carte_fin)."
+  },
+  {
+   "debut": 223.25,
+   "fin": 224.9,
+   "type": "autre",
+   "description": "Noir."
+  },
+  {
+   "debut": 225.0,
+   "fin": 225.88,
+   "type": "autre",
+   "description": "Gris uni (211,211,211) jusqu'à la fin (image résiduelle ; la voix s'arrête à 213.5)."
+  }
+ ],
+ "incrustations": [
+  {
+   "texte": "[logo Microsoft Excel]",
+   "debut": 1.5,
+   "plein": 2.25,
+   "fin": 21.25,
+   "x": 67,
+   "y": 122,
+   "w": 232,
+   "h": 215,
+   "note": "fondu/pop 1.5-2.25 ; dit 'Excel' à ~2.6"
+  },
+  {
+   "texte": "[logo Google Sheets]",
+   "debut": 2.25,
+   "plein": 3.0,
+   "fin": 21.25,
+   "x": 371,
+   "y": 126,
+   "w": 152,
+   "h": 211
+  },
+  {
+   "texte": "VLOOKUP",
+   "debut": 4.75,
+   "plein": 5.25,
+   "fin": 21.25,
+   "x": 72,
+   "y": 434,
+   "w": 472,
+   "h": 72,
+   "note": "écrit lettre à lettre (machine à écrire) 4.75 -> 5.25 ; police sans-serif blanche à ombre portée, ~72 px de haut"
+  },
+  {
+   "texte": "XLOOKUP",
+   "debut": 5.25,
+   "plein": 5.75,
+   "fin": 21.25,
+   "x": 72,
+   "y": 572,
+   "w": 472,
+   "h": 72,
+   "note": "idem, 5.25 -> 5.75, sous VLOOKUP"
+  },
+  {
+   "texte": "[icône base de données (cylindre empilé blanc)]",
+   "debut": 11.5,
+   "plein": 12.5,
+   "fin": 21.25,
+   "x": 1520,
+   "y": 128,
+   "w": 180,
+   "h": 208,
+   "note": "haut droite"
+  },
+  {
+   "texte": "JOIN",
+   "debut": 12.0,
+   "plein": 12.5,
+   "fin": 21.25,
+   "x": 1494,
+   "y": 434,
+   "w": 222,
+   "h": 92,
+   "note": "sous l'icône base de données ; même style blanc ombré"
+  }
+ ],
+ "tableur": {
+  "fond": [
+   203,
+   203,
+   203
+  ],
+  "police": "Arial/Helvetica (tableur Google Sheets), valeurs alignées à droite, en-têtes en italique, titre en gras, trait noir sous les en-têtes, ombre portée du tableau",
+  "tableaux": {
+   "Orders": {
+    "titre": "Orders",
+    "entetes": [
+     "OrderID",
+     "ProductID",
+     "Quantity"
+    ],
+    "x": 205,
+    "y": 31,
+    "w": 611,
+    "h": 503,
+    "lignes": [
+     [
+      1,
+      4,
+      2
+     ],
+     [
+      2,
+      7,
+      3
+     ],
+     [
+      3,
+      5,
+      2
+     ],
+     [
+      4,
+      6,
+      6
+     ],
+     [
+      5,
+      8,
+      5
+     ],
+     [
+      6,
+      7,
+      3
+     ],
+     [
+      7,
+      4,
+      5
+     ],
+     [
+      8,
+      5,
+      7
+     ],
+     [
+      9,
+      9,
+      3
+     ],
+     [
+      10,
+      2,
+      2
+     ]
+    ]
+   },
+   "Products": {
+    "titre": "Products",
+    "entetes": [
+     "ProductID",
+     "Name",
+     "Price"
+    ],
+    "x": 1105,
+    "y": 31,
+    "w": 611,
+    "h": 503,
+    "note": "colonne Name TRONQUÉE dans le tableur (largeur fixe, ex. 'Rustic Paper Wa'). Noms complets = base d'exemple Metabase, lus dans les tables Metabase de la vidéo et le résultat de la jointure.",
+    "lignes": [
+     [
+      1,
+      "Rustic Paper Wallet",
+      29.46
+     ],
+     [
+      2,
+      "Small Marble Shoes",
+      70.08
+     ],
+     [
+      3,
+      "Synergistic Granite Chair",
+      35.39
+     ],
+     [
+      4,
+      "Enormous Aluminum Shirt",
+      73.99
+     ],
+     [
+      5,
+      "Enormous Marble Wallet",
+      82.75
+     ],
+     [
+      6,
+      "Small Marble Hat",
+      64.96
+     ],
+     [
+      7,
+      "Aerodynamic Linen Coat",
+      98.82
+     ],
+     [
+      8,
+      "Enormous Steel Watch",
+      65.89
+     ],
+     [
+      9,
+      "Practical Bronze Computer",
+      58.31
+     ],
+     [
+      10,
+      "Mediocre Wooden ... (tronqué 'Mediocre Woode' ; nom complet non visible)",
+      31.79
+     ]
+    ],
+    "affiche_tronque": [
+     "Rustic Paper Wa",
+     "Small Marble Sh",
+     "Synergistic Gran",
+     "Enormous Alumi",
+     "Enormous Marbl",
+     "Small Marble Ha",
+     "Aerodynamic Lin",
+     "Enormous Steel",
+     "Practical Bronze",
+     "Mediocre Woode"
+    ]
+   },
+   "Order Totals": {
+    "titre": "Order Totals",
+    "entetes": [
+     "OrderID",
+     "Unit cost",
+     "Order total"
+    ],
+    "x": 655,
+    "y": 555,
+    "w": 607,
+    "h": 501,
+    "lignes": [
+     [
+      1,
+      73.99,
+      147.98
+     ],
+     [
+      2,
+      98.82,
+      296.46
+     ],
+     [
+      3,
+      82.75,
+      165.5
+     ],
+     [
+      4,
+      64.96,
+      389.76
+     ],
+     [
+      5,
+      65.89,
+      329.45
+     ],
+     [
+      6,
+      98.82,
+      296.46
+     ],
+     [
+      7,
+      73.99,
+      369.95
+     ],
+     [
+      8,
+      82.75,
+      579.25
+     ],
+     [
+      9,
+      58.31,
+      174.93
+     ],
+     [
+      10,
+      70.08,
+      140.16
+     ]
+    ],
+    "note": "Order total = Unit cost x Quantity ; 165.5 s'affiche sans zéro final"
+   }
+  },
+  "formule_tapee": false,
+  "chronologie": [
+   {
+    "t": [
+     21.5,
+     22.75
+    ],
+    "evt": "Orders glisse depuis la gauche et se pose (ease-out) en x=205",
+    "phrase": 3
+   },
+   {
+    "t": [
+     22.5,
+     23.75
+    ],
+    "evt": "Products glisse depuis la droite et se pose en x=1105",
+    "phrase": 3
+   },
+   {
+    "t": [
+     38.0,
+     38.75
+    ],
+    "evt": "Order Totals (rempli, valeurs finales) monte depuis le bas et se pose en (655,555)",
+    "phrase": 7
+   },
+   {
+    "t": [
+     42.25,
+     43.0
+    ],
+    "evt": "Surlignage de la colonne ProductID d'Orders (fond orange clair 240,202,136, en-tête + 10 lignes, x~405-610) en fondu",
+    "phrase": 8
+   },
+   {
+    "t": [
+     44.25,
+     45.0
+    ],
+    "evt": "Surlignage de la colonne ProductID de Products (même couleur, x~1105-1308)",
+    "phrase": 8
+   },
+   {
+    "t": 47.0,
+    "evt": "Les deux surlignages disparaissent d'un coup",
+    "phrase": 9
+   },
+   {
+    "t": [
+     58.5,
+     59.5
+    ],
+    "evt": "Les valeurs d'Order Totals (Unit cost et Order total, 10 lignes) pâlissent et disparaissent ; le tableau reste avec seulement OrderID 1..10",
+    "phrase": 10
+   },
+   {
+    "t": [
+     60.0,
+     60.25
+    ],
+    "evt": "Cercle bleu autour de la cellule Orders.ProductID ligne 1 (valeur 4) (2e colonne, 1re ligne de données)",
+    "phrase": 11,
+    "note": "'the value to look up'"
+   },
+   {
+    "t": [
+     62.5,
+     62.75
+    ],
+    "evt": "Rectangle vert (arrondi, trait ~3 px) autour de toute la colonne ProductID de Products (en-tête + 10 lignes)",
+    "phrase": 11,
+    "note": "'where to look it up'"
+   },
+   {
+    "t": [
+     65.75,
+     66.0
+    ],
+    "evt": "Rectangle orange autour de toute la colonne Price de Products",
+    "phrase": 11,
+    "note": "'what to return'"
+   },
+   {
+    "t": [
+     68.75,
+     69.0
+    ],
+    "evt": "Les rectangles vert et orange disparaissent",
+    "phrase": 12
+   },
+   {
+    "t": [
+     70.0,
+     70.25
+    ],
+    "evt": "Le cercle devient gris ; un trait gris sort de la cellule vers la droite",
+    "phrase": 12
+   },
+   {
+    "t": [
+     70.25,
+     71.0
+    ],
+    "evt": "Le trait gris s'étire horizontalement jusqu'à Products.ProductID ligne 1 ; petit cercle gris numéroté '1' en bout",
+    "phrase": 12
+   },
+   {
+    "t": [
+     71.0,
+     71.25
+    ],
+    "evt": "Cercle '1' (gris) : valeur 1 != 4",
+    "phrase": 12
+   },
+   {
+    "t": [
+     71.5,
+     71.75
+    ],
+    "evt": "Le trait descend à la ligne 2 (courbe en S), cercle '2'",
+    "phrase": 12
+   },
+   {
+    "t": [
+     72.25,
+     72.5
+    ],
+    "evt": "Descend à la ligne 3, cercle '3'",
+    "phrase": 12
+   },
+   {
+    "t": [
+     73.0,
+     73.25
+    ],
+    "evt": "Descend à la ligne 4, cercle '4'",
+    "phrase": 12
+   },
+   {
+    "t": [
+     73.5,
+     73.75
+    ],
+    "evt": "Correspondance trouvée : trait et cercles passent au VERT (cercle autour du 4 d'Orders et du 4 de Products)",
+    "phrase": 12
+   },
+   {
+    "t": [
+     74.5,
+     75.0
+    ],
+    "evt": "Ellipse orange autour du prix 73.99 (Products ligne 4, colonne Price)",
+    "phrase": 13
+   },
+   {
+    "t": [
+     74.75,
+     76.0
+    ],
+    "evt": "Un trait orange courbe se trace depuis 73.99 (Products) vers le bas-gauche jusqu'à Order Totals / Unit cost ligne 1",
+    "phrase": 13
+   },
+   {
+    "t": [
+     76.0,
+     76.25
+    ],
+    "evt": "73.99 apparaît dans Order Totals ligne 1 colonne Unit cost, entouré d'une ellipse orange",
+    "phrase": 14
+   },
+   {
+    "t": [
+     84.25,
+     84.75
+    ],
+    "evt": "147.98 apparaît en fondu dans Order total ligne 1 (fin de la multiplication)",
+    "phrase": 15
+   },
+   {
+    "t": [
+     89.5,
+     91.25
+    ],
+    "evt": "Les lignes 2 à 10 de Unit cost et Order total se remplissent en cascade (≈ 0,2 s par ligne, apparition en fondu)",
+    "phrase": 15
+   },
+   {
+    "t": [
+     92.25,
+     92.75
+    ],
+    "evt": "Traits, cercles et ellipses disparaissent ; reste le tableau Order Totals complet",
+    "phrase": 15
+   },
+   {
+    "t": [
+     93.5,
+     94.75
+    ],
+    "evt": "Les 3 tableaux défilent vers le haut et sortent du cadre",
+    "phrase": 16
+   }
+  ]
+ },
+ "schema": {
+  "fond": [
+   203,
+   203,
+   203
+  ],
+  "elements": [
+   {
+    "nom": "icône Orders",
+    "desc": "icône de table (grille 4x4) BLEUE (≈ #3F9BE8) contour noir épais, libellé noir 'Orders' dessous",
+    "x": 300,
+    "y": 120,
+    "w": 315,
+    "h": 315,
+    "apparait": [
+     95.5,
+     96.25
+    ],
+    "note": "arrive de la gauche"
+   },
+   {
+    "nom": "icône Products",
+    "desc": "idem ROSE/SAUMON (≈ #EE8686), libellé 'Products'",
+    "x": 1299,
+    "y": 120,
+    "w": 321,
+    "h": 315,
+    "apparait": [
+     96.0,
+     97.0
+    ],
+    "note": "glisse depuis la droite (x 1581 -> 1299)"
+   },
+   {
+    "nom": "diagramme de Venn",
+    "desc": "deux disques qui se chevauchent, bleu (gauche) et rose (droite), centrés",
+    "x": 858,
+    "y": 228,
+    "w": 204,
+    "h": 126,
+    "apparait": [
+     97.0,
+     97.5
+    ],
+    "note": "fondu"
+   },
+   {
+    "nom": "traits horizontaux",
+    "desc": "trait noir fin de chaque icône (Orders, Products) vers le Venn, à y=291",
+    "apparait": [
+     97.75,
+     98.25
+    ]
+   },
+   {
+    "nom": "flèche vers le bas",
+    "desc": "flèche noire épaisse (x=960) du Venn vers Totals, y 384-585",
+    "apparait": [
+     98.5,
+     99.25
+    ],
+    "note": "grise puis noire"
+   },
+   {
+    "nom": "icône Totals",
+    "desc": "icône de table VIOLETTE (≈ #A98AC9) contour noir, libellé 'Totals'",
+    "x": 801,
+    "y": 621,
+    "w": 318,
+    "h": 315,
+    "apparait": [
+     99.0,
+     100.25
+    ],
+    "note": "en fondu depuis le gris"
+   }
+  ],
+  "libelles": [
+   "Orders",
+   "Products",
+   "Totals"
+  ],
+  "bulle_face_cam": "bas droite (1461,638,362,379) ; à droite de l'icône Totals",
+  "entourage": [
+   {
+    "t": [
+     110.0,
+     110.5
+    ],
+    "evt": "Capture Metabase 'test / Orders' (carte blanche x 171-732, y 111-621) apparaît sur l'icône Orders ; le libellé 'Products' grisonne en 110.5"
+   },
+   {
+    "t": [
+     110.75,
+     111.0
+    ],
+    "evt": "Capture 'test / Products' (x 1173-1830, y 111-621) apparaît sur l'icône Products"
+   },
+   {
+    "t": 118.0,
+    "evt": "Fondu vers Metabase 118.25-119.0 ; les cartes restent jusque-là"
+   }
+  ],
+  "tables_metabase_affichees": {
+   "oui": true,
+   "Orders": {
+    "entete": "icône base + 'test' (gris) / 'Orders'",
+    "colonnes": [
+     "OrderID (pastille bleue = clé primaire)",
+     "ProductID (nombre simple)",
+     "Quantity",
+     "+"
+    ],
+    "lignes_visibles": "1..7 : (4,2) (7,3) (5,2) (6,6) (8,5) (7,3) (4,5)"
+   },
+   "Products": {
+    "entete": "'test' / 'Products'",
+    "colonnes": [
+     "ProductID (pastille)",
+     "Name",
+     "Price",
+     "+"
+    ],
+    "lignes_visibles": "1..7 : Rustic Paper Wallet 29.46, Small Marble Shoes 70.08, Synergistic Granite Chair 35.39, Enormous Aluminum Shirt 73.99, Enormous Marble Wallet 82.75, Small Marble Hat 64.96, Aerodynamic Linen Coat 98.82"
+   },
+   "note": "ce sont de vraies pages de table Metabase (vue d'exploration), pas des captures du tableur"
+  }
+ },
+ "sql": "SELECT\n  Orders.OrderID,\n  Orders.ProductID,\n  Orders.Quantity,\n  Products.Price * Orders.Quantity AS Total,\n  Products.Name\n\nFROM\n  Orders\n\nLEFT JOIN Products ON Orders.ProductID = Products.ProductID",
+ "sql_lignes": {
+  "1": "SELECT",
+  "2": "  Orders.OrderID,",
+  "3": "  Orders.ProductID,",
+  "4": "  Orders.Quantity,",
+  "5": "  Products.Price * Orders.Quantity AS Total,",
+  "6": "  Products.Name",
+  "7": "",
+  "8": "FROM",
+  "9": "  Orders",
+  "10": "",
+  "11": "LEFT JOIN Products ON Orders.ProductID = Products.ProductID"
+ },
+ "version_interface": {
+  "constat": "Metabase récent (≥ v53-55) : champ « Ask Metabot or search », bouton « + New », colonnes jointes nommées « Products - ProductID → Name », bandeau « Started from <question> » sous le titre, barre d'outils SQL (icônes livre, {·}, (x), {0}, carte, réduire) et bouton ▶ Run bleu, bouton « Visualization » en bas du résultat, durée « 71 ms » en bas à droite. Thème clair. Aucune URL ni barre d'onglets visibles : capture plein cadre sans chrome de navigateur.",
+  "viewport_implicite": "≈ 1600x900 px CSS affichés en 1920x1080 (échelle ≈ 1,2) ; non mesuré avec certitude"
+ },
+ "metabase_etat_initial": {
+  "base": "« test » (affichée 'test' dans le fil d'Ariane et dans le sélecteur du SQL)",
+  "tables": {
+   "Orders": {
+    "colonnes": [
+     [
+      "OrderID",
+      "entier, clé primaire (pastille)"
+     ],
+     [
+      "ProductID",
+      "entier, PAS de clé étrangère (la condition de jointure est choisie à la main)"
+     ],
+     [
+      "Quantity",
+      "entier"
+     ]
+    ],
+    "lignes": [
+     [
+      1,
+      4,
+      2
+     ],
+     [
+      2,
+      7,
+      3
+     ],
+     [
+      3,
+      5,
+      2
+     ],
+     [
+      4,
+      6,
+      6
+     ],
+     [
+      5,
+      8,
+      5
+     ],
+     [
+      6,
+      7,
+      3
+     ],
+     [
+      7,
+      4,
+      5
+     ],
+     [
+      8,
+      5,
+      7
+     ],
+     [
+      9,
+      9,
+      3
+     ],
+     [
+      10,
+      2,
+      2
+     ]
+    ]
+   },
+   "Products": {
+    "colonnes": [
+     [
+      "ProductID",
+      "entier, clé primaire"
+     ],
+     [
+      "Name",
+      "texte"
+     ],
+     [
+      "Price",
+      "décimal"
+     ]
+    ],
+    "lignes": [
+     [
+      1,
+      "Rustic Paper Wallet",
+      29.46
+     ],
+     [
+      2,
+      "Small Marble Shoes",
+      70.08
+     ],
+     [
+      3,
+      "Synergistic Granite Chair",
+      35.39
+     ],
+     [
+      4,
+      "Enormous Aluminum Shirt",
+      73.99
+     ],
+     [
+      5,
+      "Enormous Marble Wallet",
+      82.75
+     ],
+     [
+      6,
+      "Small Marble Hat",
+      64.96
+     ],
+     [
+      7,
+      "Aerodynamic Linen Coat",
+      98.82
+     ],
+     [
+      8,
+      "Enormous Steel Watch",
+      65.89
+     ],
+     [
+      9,
+      "Practical Bronze Computer",
+      58.31
+     ],
+     [
+      10,
+      "Mediocre Wooden Table (probable ; seul 'Mediocre Woode' est lisible)",
+      31.79
+     ]
+    ]
+   }
+  },
+  "nombre_de_lignes": "10 par table (les tableaux du tableur en montrent 10 ; les pages Metabase n'en montrent que 7 à l'écran)",
+  "questions_enregistrees": [
+   "« Orders + Products JOIN SQL » : question native sur la base test avec le SQL ci-dessus ; résultat 10 lignes, colonnes OrderID, ProductID, Quantity, Name, Total (valeurs identiques au tableur, Total en colonne 5)"
+  ],
+  "collections": "non visibles (aucune navigation)",
+  "recents": "La fenêtre « Pick data to join » > onglet Recents liste sous 'Today' : « Products » puis « Orders » (les 2 'in test') ; il faut donc avoir ouvert ces deux tables récemment (Products en dernier). Onglet voisin « Tables ».",
+  "point_de_depart_passage_1": "Éditeur de question (notebook) : nouvelle question sur la table Orders, étape Data = « Orders », boutons Filter / Summarize / Join data / Custom column / Sort / Row limit, bouton Visualize. En-tête 'test / Orders', boutons 'Visualization' et 'View SQL', 'Save'.",
+  "point_de_depart_passage_2": "Question enregistrée « Orders + Products JOIN SQL » ouverte (éditeur SQL + résultat), pas d'exécution visible."
+ },
+ "jointure_notebook": {
+  "table_gauche": "Orders",
+  "table_droite": "Products",
+  "type": "jointure gauche (type par défaut, icône Venn non modifiée)",
+  "condition": "Orders.ProductID = Products.ProductID",
+  "colonne_personnalisee": {
+   "expression": "[Products - ProductID → Price] * [Quantity]",
+   "nom": "Total"
+  },
+  "resultat": "En-tête « test / Orders + Products » ; colonnes affichées : OrderID | Products - ProductID → ProductID | Products - ProductID → Name | Products - ProductID → Price | Total ; lignes : (1,4,Enormous Aluminum Shirt,73.99,147.98) (2,7,Aerodynamic Linen Coat,98.82,296.46) (3,5,Enormous Marble Wallet,82.75,165.5) (4,6,Small Marble Hat,64.96,389.76) (5,8,Enormous Steel Watch,65.89,329.45) (6,7,Aerodynamic Linen Coat,98.82,296.46) (7,4,Enormous Aluminum Shirt,73.99,369.95) (8,5,Enormous Marble Wallet,82.75,579.25) (9,9,Practical Bronze Computer,58.31,174.93) (10,2,Small Marble Shoes,70.08,140.16)",
+  "ATTENTION": "Dans l'original les colonnes Orders.ProductID et Orders.Quantity ne sont PAS visibles dans le résultat (la 2e colonne est Products - ProductID → ProductID) ; aucune action visible ne les masque. À l'écran du rejeu, afficher ce que Metabase actuel donne."
+ },
+ "panoramiques": "aucun mesuré (les translations des zooms sont incluses dans l'affine)",
+ "zooms_detecter_zooms": "0 zoom (échec attendu : facecam, fond gris, plein cadre)",
+ "coupes": [
+  143.9,
+  223.2,
+  225.0
+ ],
+ "carte_fin": {
+  "apparition": 213.5,
+  "complete": 215.5,
+  "fin": 223.15,
+  "fond": "bleu très clair (≈ #E4EAFA)",
+  "elements": [
+   {
+    "nom": "robot-écran souriant bleu clair",
+    "x": 375,
+    "y": 285,
+    "w": 225,
+    "h": 165,
+    "apparait": 214.4
+   },
+   {
+    "nom": "bulle 'Thanks for watching!' (2 lignes, gras bleu nuit)",
+    "x": 654,
+    "y": 276,
+    "w": 225,
+    "h": 138,
+    "apparait": [
+     214.9,
+     215.25
+    ]
+   },
+   {
+    "nom": "rectangle blanc arrondi (emplacement d'une vidéo suggérée)",
+    "x": 234,
+    "y": 444,
+    "w": 636,
+    "h": 360,
+    "apparait": [
+     214.25,
+     214.5
+    ]
+   },
+   {
+    "nom": "disque blanc (emplacement du logo de chaîne)",
+    "x": 1266,
+    "y": 390,
+    "w": 300,
+    "h": 300,
+    "apparait": [
+     214.25,
+     214.5
+    ]
+   },
+   {
+    "nom": "'Subscribe' manuscrit bleu + flèche courbe vers le disque",
+    "x": 1326,
+    "y": 750,
+    "w": 210,
+    "h": 60,
+    "apparait": [
+     215.0,
+     215.5
+    ],
+    "note": "tracé progressif"
+   }
+  ],
+  "texte_a_traduire": [
+   "Thanks for watching!",
+   "Subscribe"
+  ],
+  "note": "carte graphique : à retraduire (image fournie ? sinon recréer)"
+ },
+ "facecam": {
+  "remarque": "La face cam n'est pas rejouée : c'est une vidéo, à conserver telle quelle (ou masquer si doublage voix) — le doublage FR couvre la voix ; la bouche ne sera pas synchronisée."
+ },
+ "verifications": "Chaque phrase 0-37 correspond à une image : 0-2 facecam+logos/texte ; 3-15 tableur ; 16-20 schéma (+ tables Metabase dès 19) ; 21-23 notebook ; 24-32 SQL ; 33-37 facecam / carte de fin (37 'Thanks for watching' dit à 212.0-213.5 pendant la facecam, la carte apparaît à 213.5).",
+ "incertitudes": [
+  "Curseur Metabase quasi invisible (petit) : t_arrivee de plusieurs clics déduits de l'état de l'interface (survols surlignés), précision ±0,25-0,5 s.",
+  "Colonnes Orders.ProductID/Quantity absentes du résultat du notebook (voir jointure_notebook).",
+  "Nom complet du produit 10 : 'Mediocre Woode…' ; 'Mediocre Wooden Table' est probable (base d'exemple).",
+  "Échelle d'affichage 1x du notebook et de l'éditeur SQL pas strictement comparables (résultat notebook mesuré x1,09 par rapport au résultat SQL).",
+  "Fixe du zoom SQL hors cadre : utiliser l'affine."
+ ]
 }
