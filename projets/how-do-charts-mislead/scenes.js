@@ -33,19 +33,26 @@ module.exports = (M) => {
     await page.waitForFunction(() => {
       const cartes = [...document.querySelectorAll('[data-testid=dashcard]')];
       const graphiques = cartes.filter(c => c.querySelector('[data-testid=visualization-root]') && !c.querySelector('.text-card-markdown, [class*=TextCard]'));
-      return cartes.length && graphiques.every(c => c.querySelectorAll('svg text').length > 2 || c.querySelector('svg path'))
+      // camembert : au moins 3 secteurs dessinés (sinon la carte « Avril » n'affiche que sa légende pendant ~0,7 s)
+      const secteursOk = cartes.every(c => !/^\s*Avril/.test(c.innerText) || c.querySelectorAll('svg path').length >= 3);
+      return cartes.length && secteursOk && graphiques.every(c => c.querySelectorAll('svg text').length > 2 || c.querySelector('svg path'))
         && !document.querySelector('[data-testid="loading-indicator"], [data-testid="loading-spinner"]');
     }, null, { timeout: 30000 }).catch(() => {});
     await nettoyer(page);
-    await sleep(250);
+    await sleep(400);   // fin des animations d'entrée ECharts (camembert)
   }
   /** coupe de montage : l'écran change d'un coup à t ; le chargement est compressé entre t-avant et t */
-  async function coupe(t, k, avant = 0.034) {   // config.montage.ecart_ancres_min = 0.02 : chargement compressé dans 1 image
+  async function coupe(t, k) {
+    // ancres calées sur la grille 30 i/s (PIEGES v22) : aucune image ne tombe pendant le chargement compressé
+    const kk = Math.ceil(t * 30 - 1e-6), a1 = (kk - 1) / 30 + 0.004, a2 = kk / 30 - 0.002;
     const page = P();
-    await at(t - avant); await sleep(120); anchor(t - avant);
+    await at(a1); await sleep(120); anchor(a1);
     await page.goto(BASE + url(k));
     await pret(page);
-    anchor(t);
+    // le curseur est resté au même endroit : petit mouvement pour rétablir l'infobulle / la mise en évidence de l'original
+    const c = await page.evaluate(() => { try { return JSON.parse(sessionStorage.getItem('__fcpos')); } catch (e) { return null; } });
+    if (c && !(c.x === 1590 && c.y === 893)) { await page.mouse.move(c.x + 2, c.y + 1); await sleep(350); }
+    anchor(a2);
     await shot(k);
   }
   /** carte (dashcard) d'un graphique : par son titre, sinon la première qui contient un graphique */
@@ -101,10 +108,13 @@ module.exports = (M) => {
     }, [v, !!o.droite]);
   }
   /** survol d'un point calculé ; le curseur ARRIVE à t */
-  async function survol(t, pt, dur = 0.6) { const xy = await pt; await hoverAt(t, null, { xy, dur }); }
+  async function survol(t, pt, dur = 0.6) {
+    const xy = await pt; await hoverAt(t, null, { xy, dur });
+    await P().mouse.move(xy.x + 2, xy.y + 1, { steps: 2 });   // mouvement final : ECharts garde l'infobulle (sinon elle s'éteint à l'arrivée)
+  }
   const repos = (t, dur = 0.6) => hoverAt(t, null, { xy: REPOS, dur });
   /** carte de texte du récapitulatif (titre de la carte) */
-  const recap = (titre) => html(titre, { partiel: true, ox: 0.3, dy: 24 });
+  const recap = (titre) => html(titre, { partiel: true, ox: 1, dx: 260, dy: 30 });   // dans la carte, à droite du texte
   const R1 = '1–2 · Graphiques en courbes', R2 = '3–4 · Les pièges', R3 = '5–6 · Creuser';
   const DEP = 'Dépenses marketing et inscriptions';
 
@@ -112,6 +122,11 @@ module.exports = (M) => {
     // 0 → 20 : aperçu (double axe, puis les deux créations publicitaires)
     async apercu() {
       const page = P();
+      await page.addInitScript(() => {   // en-tête (PDF), pied « Propulsé par », menu « … » masqués dès le 1er rendu de chaque page
+        const f = () => document.querySelectorAll('[data-testid=embed-frame-header] button, [data-testid=embedding-footer], [data-testid=public-or-embedded-dashcard-menu]')
+          .forEach(e => { e.style.visibility = 'hidden'; });
+        new MutationObserver(f).observe(document.documentElement, { childList: true, subtree: true });
+      });
       await page.goto(BASE + url('g1')); await pret(page);   // mise en place sans tempo
       await moveTo(REPOS.x, REPOS.y, 0.05); await sleep(300);
       M.recaler(0); anchor(0); await shot('depart');
@@ -121,10 +136,10 @@ module.exports = (M) => {
       await shot('pastille_juin');
       await repos(9.9, 0.5);
       await coupe(10.65, 'g8');
-      await survol(11.75, txt('18,1 %', { dy: 60 }), 0.6); await shot('a_gagne');
+      await survol(11.75, txt('18,1 %', { dy: 110 }), 0.6); await shot('a_gagne');
       await repos(14.2, 0.5);
       await coupe(15.0, 'g8b');
-      const BM = await txt('22,0 %', { dy: 60 }), BD = await txt('12,2 %', { dy: 40 });
+      const BM = await txt('22,0 %', { dy: 110 }), BD = await txt('12,2 %', { dy: 70 });
       await survol(18.5, BM, 0.6);
       await survol(19.25, BD, 0.5); await shot('b_gagne');
       await repos(19.9, 0.15);
@@ -148,8 +163,9 @@ module.exports = (M) => {
       const mois = ['Janv.', 'Févr.', 'Mars', 'Avr.', 'Mai', 'Juin'], dep = [40, 55, 62, 78, 91, 110];
       await survol(51.75, pt(mois[0], dep[0]), 0.9);
       const tt = [52.25, 52.75, 53.0, 53.5, 54.0];
-      for (let i = 1; i < 6; i++) await survol(tt[i - 1], pt(mois[i], dep[i]), 0.25);
+      for (let i = 1; i < 6; i++) await survol(tt[i - 1], pt(mois[i], dep[i]), i === 1 ? 0.4 : 0.25);
       await shot('juin');
+      await repos(55.2, 0.7);   // sinon la série Inscriptions reste grisée et l'axe droit masqué
       await survol(59.9, GG, 0.9);
       await survol(61.6, GD, 0.9);
       await repos(63.9, 0.6);
@@ -211,6 +227,7 @@ module.exports = (M) => {
       await survol(198.5, pt('Essentiel', 1.2), 0.3);
       await survol(198.75, pt('Pro', 1.3), 0.2);
       await survol(199.25, pt('Entreprise', 1.4), 0.3); await shot('fleches');
+      await repos(200.6, 0.6);
       await repos(215.6, 0.6);
     },
 
@@ -234,11 +251,11 @@ module.exports = (M) => {
       await repos(274.6, 0.5);
       await coupe(275.5, 'g5b');
       await coupe(276.0, 'g5b_t');
-      await survol(276.5, txt('420', { dy: 40 }), 0.5); await shot('payant_fevrier');
+      await survol(276.5, txt('420', { dy: 80 }), 0.5); await shot('payant_fevrier');
       await repos(300.4, 0.4);
       await coupe(301.5, 'g6_t');
       await survol(303.6, pt('Avr.', 405, { carte: 'Inscriptions par mois' }), 0.8);
-      await survol(306.6, html('Payant', { carte: 'Avril' }), 0.8); await shot('camembert');
+      await survol(306.6, txt('21%', { carte: 'Avril' }), 0.8); await shot('camembert');
       await repos(315.3, 0.4);
     },
 
@@ -253,7 +270,7 @@ module.exports = (M) => {
       await survol(332.2, MB, 0.7); await shot('moyennes');
       await repos(335.6, 0.5);
       await coupe(336.25, 'g7b');
-      await survol(340.0, txt('400 k€', { barre: true, dy: 80 }), 0.7); await shot('baleine');
+      await survol(340.0, txt('400 k€', { barre: true, dy: 160 }), 0.7); await shot('baleine');
       await coupe(340.75, 'g7b_t');
       await repos(374.0, 0.5);
       await coupe(374.6, 'vide');
@@ -262,13 +279,13 @@ module.exports = (M) => {
     // 381,25 → 412,75 : 6. paradoxe de Simpson
     async simpson() {
       await coupe(381.25, 'g8');
-      const A = await txt('18,1 %', { dy: 60 }), B = await txt('14,7 %', { dy: 60 });   // relevés avant les survols (la mise en évidence masque les autres étiquettes)
+      const A = await txt('18,1 %', { dy: 110 }), B = await txt('14,7 %', { dy: 110 });   // relevés avant les survols (la mise en évidence masque les autres étiquettes)
       await survol(386.6, A, 0.7);
       await survol(388.6, B, 0.6);
       await survol(390.75, A, 0.6); await shot('a_gagne');
       await repos(393.0, 0.4);
       await coupe(393.6, 'g8b');
-      const BM = await txt('22,0 %', { dy: 60 }), BD = await txt('12,2 %', { dy: 40 });
+      const BM = await txt('22,0 %', { dy: 110 }), BD = await txt('12,2 %', { dy: 70 });
       await survol(395.6, BM, 0.6);
       await survol(397.4, BD, 0.6);
       await survol(400.25, BM, 0.6); await shot('b_gagne');
@@ -282,12 +299,12 @@ module.exports = (M) => {
       await coupe(417.75, 'g9_2');
       await survol(423.5, txt('81 %', { carte: 'Part du mobile', dx: -60 }), 0.8);
       await coupe(429.5, 'g9_3');
-      await survol(430.3, txt('22,0 %', { carte: 'par appareil', dy: 40 }), 0.7); await shot('b_gagne');
+      await survol(430.3, txt('22,0 %', { carte: 'par appareil', dy: 60 }), 0.7); await shot('b_gagne');
       await repos(435.0, 0.4);
       await coupe(435.5, 'g9_4');
       await survol(441.5, txt('81 %', { carte: 'Part du mobile', ci: 1, dx: -60 }), 0.8);
       await coupe(449.0, 'g9_5');
-      await survol(449.6, txt('18,1 %', { carte: 'deux créations', dy: 40 }), 0.7); await shot('a_gagne');
+      await survol(449.6, txt('18,1 %', { carte: 'deux créations', dy: 60 }), 0.7); await shot('a_gagne');
       await repos(461.8, 0.5);
     },
 

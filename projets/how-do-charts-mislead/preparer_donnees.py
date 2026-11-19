@@ -233,8 +233,13 @@ RECAP = [
 
 
 def recap(nom, actif=None):
+    """carte active (ou toutes, sans actif) : fond blanc, texte normal ; cartes inactives : sans fond, en citation
+    (texte gris de Metabase), comme les cartes estompées de l'original"""
+    def md(i):
+        if actif is None or actif == i: return RECAP[i]
+        return "\n".join("> " + l for l in RECAP[i].split("\n"))
     return page(nom, [texte("# Comment les graphiques nous trompent", 2, 0, 20, 2, fond=False)] +
-                [texte(md, 2, 2 + 4 * i, 20, 4, fond=(actif is None or actif == i)) for i, md in enumerate(RECAP)])
+                [texte(md(i), 2, 2 + 3 * i + (1 if i else 0), 20, 3, fond=(actif is None or actif == i)) for i in range(3)])
 
 
 pages = {}
