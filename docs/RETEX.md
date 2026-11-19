@@ -1011,3 +1011,44 @@ ElevenLabs : 19 répliques en une prise (≈ 1 345 caractères, 533 crédits dé
 
 ### Reste imparfait (QA, mineur)
 Une image vide isolée pendant le défilement (68,6 s) ; défilements par paliers au lieu d'un défilement continu ; retour en haut à 74,25 s au lieu de 74,8 ; tableau croisé moins large que l'écran (« Totaux des lig… » tronqué par Metabase) ; interface plus petite que l'original (1600 px CSS pour 1280 px) ; options du tableau croisé derrière la roue de l'icône (étape en plus) ; noms de colonnes en anglais.
+
+## 28. « From XLOOKUP to database joins » (021, 3 min 46) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/De RECHERCHEX aux jointures - FR (doublage Clémence).mp4`, 226,0 s (original 226,0 s), 1080p, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr). Premier **montage pédagogique** à moitié hors Metabase : face cam, tableurs animés et schéma (≈ 60 % de la durée), puis jointure dans l'éditeur et en SQL.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 14:28:05 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, planche d'aperçu | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, glossaire ; `preparer_donnees.py` (PostgreSQL frère `joinpg`, base « test », ordre des lignes du `LEFT JOIN`) ; premier jet de l'animation HTML des tableurs | principal, en parallèle de l'analyse | 14 min | — |
+| Analyse : planches, transcription, zooms (`detecter_zooms.py` : 0 ; 2 zooms ×1,31 mesurés par SIFT), storyboard : 38 phrases, 20 actions à 4 i/s, chronologie complète des animations, SQL exact | **Analyse** (Sonnet 5.5, `medium`) | 13 min 46 | 0:16 |
+| Scénario : animation calée sur le storyboard, éditeur, SQL, récapitulatif (5 essais `--debug`, TERMINÉ ×2), `contexte_ecran.py` | principal | 10 min | 0:26 |
+| Traduction voyante : 36 répliques + 76 sous-titres + textes de l'animation et de la carte de fin, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 04, en parallèle de la prise 1 | 0:31 |
+| Prise 1, rendu d'essai du passage Metabase : panneau de référence SQL resté ouvert, curseur dans le zoom | principal | 6 min | 0:37 |
+| Voix : test sur la réplique 1, 35 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 17, en parallèle de la prise 2 | — |
+| Carte de fin, prise 3, rendu complet avec la voix (8 min) | principal | 16 min | **0:57 (première version livrable)** |
+| Contrôle qualité : 40 instants mesurés à 4 i/s, zooms, voix transcrite | **QA** (Opus 5.5, `high`) | 7 min 25 | 1:05 |
+| Corrections QA (ligne 2 des totaux, liaison du balayage, valeur à l'arrivée du trait, traits gardés jusqu'à 92,25 s, zoom des résultats, ancres de coupe sur la grille des images, zoom SQL ×1,4), prise 4, rendu final, contrôle | principal | 16 min | 1:21 |
+| README, RETEX, PIÈGES, commit, fusion et push sur main | principal | ~6 min | **≈ 1 h 27** |
+
+Tokens des sous-agents : Analyse 287 k ; Traducteur 179 k ; Voix 86 k ; QA 241 k.
+ElevenLabs : 36 répliques en une prise, aucune régénération. Compteur **48 208 → 49 373 (+1 165)**, alors que le texte envoyé fait ≈ 2 690 caractères : compteur probablement en retard, à vérifier sur le tableau de bord.
+
+### Ce qui a marché
+- **Rejouer aussi ce qui n'est pas Metabase** : les tableurs, le schéma et les incrustations de la face cam sont une page HTML (`anim/anim.html`) servie sur l'origine de Metabase (comme l'intro de la 003). Chaque étape de l'original (surlignage, cercle, cadre, balayage, liaison tracée, valeur posée) est une fonction `etape()` appelée à l'instant mesuré par l'Analyse ; les textes sont dans `textes_fr.json`, validés par le traducteur.
+- **Captures réelles dans l'animation** : les deux pages de table que l'original pose sur le schéma sont capturées dans Metabase FR pendant la mise en place de chaque prise (`page.screenshot({clip})`), donc toujours à jour.
+- **Données et SQL en français** : base PostgreSQL « test » avec `commandes` / `produits`, noms affichés traduits, clés primaires sans clé étrangère (la condition de jointure se choisit à la main, comme l'original) ; le SQL utilise des identifiants français non entre guillemets (`Commandes.quantité` est valide en PostgreSQL).
+- **Fenêtre plein cadre** (`fenetre_largeur: 1920`, `fenetre_haut: 0`) : l'original filme Metabase sans navigateur, sur toute l'image ; `composer.py` retire alors les coins arrondis.
+- Voix : décalage max 0,12 s sans aucun découpage ; une seule réplique accélérée (×1,12).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v22 »)
+1. Ordre des lignes d'un `LEFT JOIN` sans `ORDER BY` (jointure par hachage) : désactivée au niveau de la base, conteneur redémarré.
+2. Tracé SVG calculé sur une marque **en cours de transition** : liaison du balayage une ligne trop haut (QA). Position cible mémorisée.
+3. Entrée ignorée par l'autocomplétion CodeMirror juste après son ouverture (`interactionDelay`).
+4. Panneau de référence des données qui s'ouvre **après** l'éditeur SQL en prise réelle ; croix sans rôle.
+5. Image blanche à une coupe : une image de la grille 30 i/s tombait entre les deux ancres. Ancres calées sur la grille (`grille()`). **Piste** : faire de `coupe()` / `grille()` un outil générique de `moteur.js`.
+6. Zoom gardé sur la page suivante : étapes contiguës avec un autre point fixe.
+
+### Reste imparfait (mineur)
+Coupe franche à 118,6 s au lieu d'un fondu enchaîné de 0,75 s ; résultat de l'éditeur avec toutes les colonnes ; message « Colonne inconnue : pr » pendant la frappe ; question SQL ouverte sur son titre (pas de bandeau « Started from ») ; en-têtes du résultat SQL en minuscules ; « 165,5 » au lieu de « 165,50 » (comme Metabase) ; pas de face cam ni de bulle ; pas de curseur sur le passage SQL.

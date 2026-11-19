@@ -150,6 +150,7 @@ function marque(id, f, r, c, coul, large = false) {
   const b = rect(cell(f, r, c)), w = large ? 80 : 34, h = 34;
   const x = b.x + b.w - w - 3;   // nombres alignés à droite dans la cellule
   m.style.left = x + 'px'; m.style.top = (b.cy - h / 2) + 'px'; m.style.width = w + 'px'; m.style.height = h + 'px'; m.style.opacity = 1;
+  m._pos = { x, y: b.cy - h / 2, w, h };   // position CIBLE (la marque glisse en 0,35 s : ne pas lire sa position à l'écran)
   return m;
 }
 function cacherMarque(id) { if (marques[id]) marques[id].style.opacity = 0; }
@@ -173,7 +174,7 @@ function cacherLiaison(id) { const p = document.getElementById('l_' + id); if (p
 function sH(a, b) { const mx = (a.x + b.x) / 2; return `M${a.x} ${a.y} H${mx - 20} Q${mx} ${a.y} ${mx} ${a.y + Math.sign(b.y - a.y) * 20} V${b.y - Math.sign(b.y - a.y) * 20} Q${mx} ${b.y} ${mx + 20} ${b.y} H${b.x}`; }
 // courbe en S verticale (du bas d'une marque au haut d'une autre)
 function sV(a, b) { const my = (a.y + b.y) / 2; return `M${a.x} ${a.y} C${a.x} ${my + 60} ${b.x} ${my - 60} ${b.x} ${b.y}`; }
-const bord = (m, cote) => { const b = m.getBoundingClientRect(); return cote === 'd' ? { x: b.right, y: b.top + b.height / 2 } : cote === 'g' ? { x: b.left, y: b.top + b.height / 2 } : cote === 'b' ? { x: b.left + b.width / 2, y: b.bottom } : { x: b.left + b.width / 2, y: b.top }; };
+const bord = (m, cote) => { const p = m._pos, b = { left: p.x, top: p.y, right: p.x + p.w, bottom: p.y + p.h, width: p.w, height: p.h }; return cote === 'd' ? { x: b.right, y: b.top + b.height / 2 } : cote === 'g' ? { x: b.left, y: b.top + b.height / 2 } : cote === 'b' ? { x: b.left + b.width / 2, y: b.bottom } : { x: b.left + b.width / 2, y: b.top }; };
 
 // --- schéma ---
 function icone(coul) {
@@ -194,7 +195,8 @@ function etapeLigne(r, phase) {   // une ligne de commande : recherche -> prix -
   if (phase === 'id') { const m1 = marque('id', 'cmd', r, 1, 'vert'); }
   if (phase === 'trouve') { const m2 = marque('trouve', 'prod', p - 1, 0, 'vert'); liaison('vert', sH(bord(marques.id, 'd'), bord(m2, 'g')), 'vert'); }
   if (phase === 'prix') { const m3 = marque('prix', 'prod', p - 1, 2, 'orange', true); }
-  if (phase === 'cout') { const m4 = marque('cout', 'tot', r, 1, 'orange', true); valeurs('tot', 1, true, [r]); liaison('orange', sV(bord(marques.prix, 'b'), bord(m4, 'h')), 'orange'); }
+  if (phase === 'cout') { const m4 = marque('cout', 'tot', r, 1, 'orange', true); liaison('orange', sV(bord(marques.prix, 'b'), bord(m4, 'h')), 'orange', 1000);
+    setTimeout(() => valeurs('tot', 1, true, [r]), r ? 500 : 1050); }   // valeur posée à l'arrivée du trait (76,0 s dans l'original)
   if (phase === 'total') { valeurs('tot', 2, true, [r]); }
 }
 const ETAPES = {
@@ -228,7 +230,7 @@ const ETAPES = {
     setTimeout(() => { etapeLigne(1, 'cout'); }, 1300); setTimeout(() => etapeLigne(1, 'total'), 2000); },
   effacer_liaisons: () => { ['id', 'trouve', 'prix', 'cout'].forEach(cacherMarque); cacherLiaison('vert'); cacherLiaison('orange'); },
   monter: () => $('tableur').classList.add('monte'),
-  toutes: () => { ['id', 'trouve', 'prix', 'cout'].forEach(cacherMarque); cacherLiaison('vert'); cacherLiaison('orange');
+  toutes: () => {   // les traits restent jusqu'à effacer_liaisons (92,25 s), comme l'original
     for (let r = 1; r < 10; r++) setTimeout(() => { valeurs('tot', 1, true, [r]); valeurs('tot', 2, true, [r]); }, (r - 1) * 195); },
   // schéma
   schema: () => scene('schema'),

@@ -24,11 +24,14 @@ module.exports = (M) => {
   async function etape(t, nom) { await at(t); await P().evaluate(n => window.etape(n), nom); anchor(t); }
   async function etapes(t, noms) { await at(t); for (const n of noms) await P().evaluate(x => window.etape(x), n); anchor(t); }
   /** coupe franche vers une page : l'image est figée entre les deux ancres (chargement invisible au montage) */
+  // ancres posées sur la grille des images (30 i/s) : aucune image ne tombe entre les deux (sinon page blanche ; QA)
+  const grille = (t) => { const k = Math.ceil(t * 30 - 1e-6); return [(k - 1) / 30 + 0.004, k / 30 - 0.002]; };
   async function coupe(t, url, pret) {
-    await at(t - 0.04); anchor(t - 0.04);
+    const [a, b] = grille(t);
+    await at(a); anchor(a);
     await P().goto(M.cfg.base + url);
     await pret();
-    anchor(t);
+    anchor(b);
   }
   async function ouvrirAnim(etat = []) {
     await P().goto(M.cfg.base + '/anim-fr/anim.html');
@@ -205,9 +208,10 @@ module.exports = (M) => {
 
     async fin() {
       // 188,25 : face cam de conclusion -> écran d'introduction complet (récapitulatif), puis carte de fin au montage (213,5)
-      await at(188.21); anchor(188.21);
+      const [a, b] = grille(188.25);
+      await at(a); anchor(a);
       await ouvrirAnim(['recap']);
-      anchor(188.25); await shot('recap');
+      anchor(b); await shot('recap');
       await at(226); anchor(226);
     },
   };

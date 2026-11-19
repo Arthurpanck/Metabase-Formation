@@ -22,23 +22,39 @@
       [
         123.25,
         124.25,
-        138.6,
-        138.75,
+        143.87,
+        143.89,
         26.7,
-        838,
-        1.31
+        860,
+        1.31,
+        [
+          [
+            123.25,
+            138.73,
+            26.7,
+            860,
+            1.31
+          ],
+          [
+            138.75,
+            143.87,
+            26,
+            277,
+            1.31
+          ]
+        ]
       ],
       [
         148.9,
         149.7,
-        177.9,
-        179.5,
+        178.1,
+        179.7,
         -78,
         154,
-        1.309
+        1.4
       ]
     ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; points fixes mesurés par SIFT (storyboard) en px 1080p / 1,2",
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, étapes [[de, a, cx, cy, facteur], ...])] ; points fixes mesurés par SIFT (storyboard) en px 1080p / 1,2 ; zoom 1 : cy 838 -> 860 (QA : pastille du haut rognée), 2ᵉ étape contiguë (saut sec au changement de page, 138,72 s) ancrée en haut à gauche des résultats (26, 277) comme l'original, sortie à la coupe SQL (143,9) ; zoom 2 : ×1,4 (page 0.65 plus petite), sortie retardée de 0,2 s (QA)",
     "cartes": [
       {
         "image": "fin_fr.png",
