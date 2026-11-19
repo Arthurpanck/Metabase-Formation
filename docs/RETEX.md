@@ -1160,11 +1160,11 @@ Livrée : `videos_fr/Comment les graphiques nous trompent - FR (doublage Clémen
 | Traduction voyante : 105 répliques (112 phrases, 7 fusions), 5 818 caractères, 0 bloquant ; relecture (3 retouches : « la A gagne » à l'oral, deux formulations) | **Traducteur voyant** (Opus 5.5, `high`) | 7 min (20:10:24 → 20:17:23) | 0:37 |
 | Prise 1 (TERMINÉ, retard max 1,5 s), en parallèle de la traduction | principal | 8 min 40 | 0:38 |
 | Voix : test réplique 1, 104 autres (une prise chacune), transcription clip par clip, assemblage, LUFS | **Voix** (Haiku 5.5, `low`) | 18 min 50 (20:17:53 → 20:36:45), en parallèle du rendu muet | 0:56 |
-| Rendu muet (`rendu_parallele.py`, 4 segments, 17 min 57) puis ajout de la voix (`-c:v copy`) : **première version livrable** | principal | 18 min | **0:57** |
+| Rendu muet (`rendu_parallele.py`, 4 segments, 17 min 57, en concurrence avec la transcription des clips) puis ajout de la voix (`-c:v copy`) : **première version livrable** | principal | 18 min | **0:57** |
 | Contrôle qualité : 34 coupes à l'image près, voix conforme à l'écran ; 2 bloquants, 4 gênants, 11 mineurs | **QA** (Opus 5.5, `high`) | 12 min 18 (20:38:26 → 20:51:15) | 1:10 |
 | Corrections (coupes sur la grille 30 i/s, attente du camembert, survols rétablis après coupe, micro-mouvement, récapitulatif estompé, `dy` des infobulles) ; réplique 83 régénérée (« Sur tout » entendu « Surtout ») ; `--debug` TERMINÉ ; prise 2 (retard max 1,7 s) ; rendus partiels de contrôle | principal | 12 min (→ 21:03:15) | 1:22 |
-| Rendu final avec la voix | principal | RENDU2 | TOTAL_RENDU |
-| README, RETEX, commit, push sur `main` | principal | ~5 min | **TOTAL** |
+| Rendu final avec la voix (4 segments) | principal | 12 min 27 (21:03:44 → 21:16:12) | 1:35 |
+| Contrôle de la vidéo finale (durée, -16,1 LUFS, 13 images), README, RETEX, commit, push sur `main` | principal | ~5 min | **≈ 1 h 40** |
 
 ElevenLabs : **≈ 3 600 crédits** (compteur 54 196 → 57 688 pour les 105 répliques, soit 3 492, puis 1 régénération de 110 caractères), offre Creator, aucune erreur. Décalage max 0,16 s après la régénération (0,88 s avant), -16,1 LUFS.
 
