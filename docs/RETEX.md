@@ -758,3 +758,43 @@ ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62
 
 ### Reste imparfait (QA, mineur)
 « Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.
+
+## 22. « New in Metabase 54: Custom expression UI and new functions » (017, 1 min 12) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions - FR (doublage Clémence).mp4`, 71,6 s (original 71,61 s), 1080p, -16,6 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà présent. Première vidéo « Nouveautés » (une fonction montrée sur une table d'une base PostgreSQL du présentateur).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:21:43 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS | principal (Opus 5.5, effort de la session, non réglé par l'agent) | < 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, `preparer_donnees.py` (PostgreSQL frère `supapg`, table « Abonnés »), instantané ; exploration de l'éditeur d'expression FR (`--explore`, 3 essais) | principal, en parallèle de l'analyse | 5 min + 4 min | — |
+| Analyse : planches, transcription, 3 zooms ×1,8 remesurés par SIFT (`detecter_zooms.py` : 0), storyboard : 19 phrases, 23 actions à 4 i/s | **Analyse** (Sonnet 5.5, `medium`) | 8 min 10 | 0:09 |
+| Scénario (une scène, 6 essais `--debug`, TERMINÉ ×2), `contexte_ecran.py` | principal | 6 min 40 | 0:16 |
+| Traduction voyante : 17 répliques + sous-titres, 0 bloquant ; relecture (« instruction case » → « une condition ») | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 40, en parallèle de la prise 1 | 0:19 |
+| Prise 1 (TERMINÉ, aucun retard), carte de fin, rendu muet (2 min), contrôle des zooms côte à côte | principal | 4 min | — |
+| Voix : test sur la réplique 1, 16 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 26 | — |
+| Correction des survols de la liste et de la dérive du curseur, prise 2, rendu avec la voix | principal | 6 min | **0:27 (première version livrable)** |
+| Contrôle qualité : 15 actions mesurées (toutes à ±0,25 s), 3 zooms, voix transcrite | **QA** (Opus 5.5, `high`) | 7 min 23 | 0:34 |
+| Corrections QA (étapes de zoom, clip découpé, défilement, fondu au noir, zooms avancés de 0,15 s, curseur), prise 3, rendu final, contrôle | principal | 6 min | 0:40 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~4 min | **≈ 0 h 45** |
+
+Tokens des sous-agents : Analyse 235 k ; Traducteur 131 k ; Voix 86 k ; QA 186 k.
+ElevenLabs : **288 crédits** (compteur 44 374 → 44 662, offre Creator) : 17 répliques en une prise, aucune régénération (la correction QA de la voix a découpé un clip existant).
+
+### Ce qui a marché
+- **Exploration de l'interface pendant l'analyse** : dès Metabase prêt, trois passages `--explore` ont montré que l'éditeur 0.65 FR reprend tous les éléments de la 54 (« Combiner des colonnes », « Navigateur de fonctions », aide en ligne, autocomplétion par Tab, erreur « Colonne inconnue : value ») ; le scénario s'est écrit d'un trait sur le storyboard.
+- **Base de l'original recréée en PostgreSQL** (comme la 011) : « for Postgres » reste vrai, les conversions `date` / `integer` / `text` existent ; noms affichés traduits par l'API (`display_name`), départ sur `/question/notebook#…` sans aucun clic de mise en place.
+- **Frappe au clavier réelle** (`keyboard.type` lettre par lettre aux instants relevés, `Tab`) : listes d'autocomplétion et aides identiques à l'original.
+- **Correction de voix sans crédit** : la réplique « … des fonctions de conversion : en date, en entier ou en texte » coupée dans son silence, la 2ᵉ partie posée sur les survols.
+- Vidéo courte : pas de sous-agents de scénario ; 45 min de bout en bout, dont 27 min pour la première version livrable.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
+1. Focus perdu par CodeMirror après un clic sur un bouton : `Control+A` sélectionnait la page.
+2. Clic en fin de ligne qui place le curseur après la parenthèse fermante (`cm-lineWrapping`).
+3. Liste du navigateur de fonctions qui défile au survol d'une ligne coupée (5 conversions en 0.65, fenêtre moins haute).
+4. **Zooms à étapes** : des étapes contiguës donnent un saut sec. Écrire les glissements comme des intervalles entre étapes (`_zooms_format` de `config.json` précisé).
+5. Deuxième vidéo qui a besoin de corriger les apostrophes doublées de la traduction 0.65.6.1 (`corrigerTraduction`, copiée de la 013). **Piste** : la déplacer dans `outils/enregistrement/` en option de `config.json` (`corriger_traduction: true`).
+
+### Reste imparfait (QA, mineur)
+Éditeur visible ≈ 0,25 s après l'original au clic « Colonne personnalisée » ; liste des conversions légèrement défilée (5 entrées au lieu de 3) ; l'aide de `text(value)` masque en partie « Terminé » (mise en page 0.65, comme l'original pour « Done ») ; infobulle « Auto-format » en anglais ; pas de face cam.

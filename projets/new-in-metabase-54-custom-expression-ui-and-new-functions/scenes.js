@@ -49,6 +49,7 @@ module.exports = (M) => {
       await clickAt(6.5, btnCol, { dur: 0.3 });
       const ed = page.locator('.cm-content').first();
       await ed.waitFor(); await shot('editeur_vide');
+      await hoverAt(7.8, ed, { ox: 0.45, oy: 0.35, dur: 0.9 });   // l'original colle avec le curseur dans l'éditeur (QA)
 
       // 8,4 : collage du case() en une ligne
       await at(8.4); anchor(8.4);
@@ -61,7 +62,7 @@ module.exports = (M) => {
       await clickAt(13.1, fmt, { dur: 0.1 }); await shot('multiligne');
 
       // 14,9-18,6 : curseur au centre ; 18,75 marge gauche, 19,0 tout sélectionner, 19,85 effacer
-      await hoverAt(17.0, null, { xy: css(1000, 560), dur: 1.4 });
+      await hoverAt(14.4, null, { xy: css(1000, 560), dur: 0.9 });   // quitte l'icône juste après le clic (QA)
       await clickAt(18.9, ed, { ox: 0.04, oy: 0.5, dur: 0.5 });   // remettre le focus dans l'éditeur
       await touche(19.0, 'Control+A');
       await touche(19.85, 'Backspace'); await shot('vide');
@@ -87,8 +88,8 @@ module.exports = (M) => {
       const sdate = page.getByText('date', { exact: true }).last();
       const d0 = await box(sdate);
       // 31,25-32,6 : défilement vers le bas dans la liste, retour en tête ~33,5
-      await hoverAt(31.25, null, { xy: { x: d0.x + 40, y: d0.y + 60 }, dur: 0.5 });
-      for (let i = 0; i < 6; i++) { await at(31.4 + i * 0.2); anchor(31.4 + i * 0.2); await page.mouse.wheel(0, 120); }
+      await hoverAt(31.6, null, { xy: { x: d0.x + 40, y: d0.y + 60 }, dur: 0.4 });
+      for (let i = 0; i < 6; i++) { await at(31.7 + i * 0.15); anchor(31.7 + i * 0.15); await page.mouse.wheel(0, 120); }
       await at(33.4); anchor(33.4);
       for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -400);
       await sleep(150); anchor(33.6); await shot('defile_retour');
@@ -104,7 +105,8 @@ module.exports = (M) => {
       const fint = page.getByText('integer', { exact: true }).last();
       await hoverAt(40.0, fint, { dur: 0.5 }); await shot('survol_integer');
       const ftext = page.getByText('text', { exact: true }).last();
-      await hoverAt(40.75, ftext, { oy: 0.3, dur: 0.45 }); await shot('survol_text');
+      await at(40.35); anchor(40.35); await page.mouse.wheel(0, 75); await sleep(250);   // « text » et sa description entiers (QA)
+      await hoverAt(40.75, ftext, { dur: 0.3 }); await shot('survol_text');
 
       // 42,1 : clic en fin de ligne ; 42,6-44,4 : effacer « [Abonnés] » (9 caractères)
       const ligne = page.locator('.cm-line').first();
@@ -113,6 +115,7 @@ module.exports = (M) => {
       await page.keyboard.press('End'); await page.keyboard.press('ArrowLeft');   // juste avant la parenthèse fermante
       for (let i = 0; i < 9; i++) await touche(42.6 + i * 0.2, 'Backspace');
       await shot('efface');
+      await hoverAt(44.8, null, { xy: { x: fin.x + 30, y: fin.y + 34 }, dur: 0.4 });   // sous la ligne : ne masque pas le texte tapé (QA)
       // 45,1 « te », 45,9 « x », 47,2 « t » ; 48,6 Tab
       await lettre(45.1, 't'); await lettre(45.2, 'e'); await lettre(45.9, 'x'); await lettre(47.2, 't'); await shot('text_tape');
       await touche(48.6, 'Tab'); await shot('text_tab');
