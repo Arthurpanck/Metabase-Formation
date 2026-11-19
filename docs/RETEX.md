@@ -543,3 +543,45 @@ ElevenLabs : **1 422 crédits** (compteur 37 930 → 39 352, offre Creator) : 67
 
 ### Reste imparfait (QA, mineur)
 Logo de fin fixe (l'original anime ses points) ; curseur visible pendant les temps morts où l'original le masque ; survol de « Tax » au lieu de « Created At » vers 158,6 s ; couleurs des trimestres après l'échange des dimensions différentes de l'original (automatiques).
+
+## 17. « How to use dashboard filters | Getting started with Metabase » (013, 4 min 59) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Utiliser les filtres de tableau de bord - FR (doublage Clémence).mp4`, 299,3 s (original 299,3 s), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` extrait pour l'occasion.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 08:16:33 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS | principal (Opus 5.5, effort de la session, non réglé explicitement) | < 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, `extraire_i18n.sh fr` (en parallèle de l'analyse) | principal | ~7 min | — |
+| Analyse : planches, transcription, 17 zooms (dont 6 panoramiques, 1 faux retiré), storyboard : 64 phrases, 111 actions à 4 i/s, 4 scènes proposées | **Analyse** (Sonnet 5.5, `medium`) | 13 min 37 | 0:15 |
+| `preparer_donnees.py` (exemple 0.65 remanié comme l'original, « Tableau de bord formidable » à 4 cartes), chiffres de l'original retrouvés par API (T2 2027 = Q2 2024), instantané + test de création, 3 instances (ports 3001-3003), brief commun | principal | 5 min | 0:19 |
+| Scénario en 3 parties, une instance et un Xvfb chacune, TERMINÉ ×2 + essai `--record` chacune | **Scénario A, B, C** (Opus 5.5, `xhigh`) | A 28 min, B 41 min, C 87 min (de bout en bout : 87 min 52) | 1:47 |
+| En parallèle : zooms à étapes dans `composer.py`, centres FR des zooms, arbitrages de A (période 2026, filtres de l'onglet Démographie) et de B (`ecart_ancres_min`) | principal | ~15 min | — |
+| Fusion (`scenes.js` + correction de la traduction), 2 tests `--debug --explore` complets (TERMINÉ ×2), `contexte_ecran.py` | principal | 5 min (+ 4 min en parallèle) | 1:52 |
+| Traduction voyante : 62 répliques + sous-titres, 64 planches regardées, 0 bloquant ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 6 min 07, en parallèle de la prise | 1:58 |
+| Prise réelle 1 (TERMINÉ, retard max 5,1 s rattrapé par les ancres) | principal | 5 min 30 | 2:01 |
+| Voix : test sur la réplique 1, 61 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 07 | — |
+| Rendu muet (8 min) + contrôle des 17 zooms côte à côte (2 recentrés sur le curseur), rendu avec la voix (7 min 20) | principal | 17 min | **2:18 (première version livrable)** |
+| Contrôle qualité : 69 actions mesurées (toutes à ±0,25 s sauf 3 entre +0,5 et +0,95 s), 17 zooms validés, voix transcrite | **QA** (Opus 5.5, `high`) | 9 min 27 | 2:28 |
+| Corrections QA (défilement vers la table après « shoes », page blanche à 153,5 s, clic à 169,7 s, logo de fin à 294,3 s), prise 2 (TERMINÉ), rendus partiels de contrôle | principal | 6 min 30 | 2:35 |
+| Rendu final (7 min 16), README, RETEX, PIÈGES, commit, push sur main | principal | ~15 min | **≈ 2 h 50** |
+
+Tokens des sous-agents : Analyse 262 k ; Scénario A 384 k, B 410 k, C 550 k ; Traducteur 202 k ; Voix 90 k ; QA 270 k.
+ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62 répliques en une prise, aucune régénération (les corrections QA n'ont touché que l'image).
+
+### Ce qui a marché
+- **Chiffres de l'original retrouvés par API avant les scénarios** : T2 2027 de la base 0.65.6 = Q2 2024 de l'original (1 414 / 615), et « shoes » redonne 70 / 39 ; la valeur par défaut Gizmo redonne 19 et Gadget 35. Ces chiffres ont servi de contrôle aux sous-agents.
+- **Remaniement du contenu d'exemple par API** plutôt que de le recréer : traductions reprises de la vidéo 001, filtres réordonnés, filtre « Emplacement » ajouté et relié par la clé étrangère, onglet « Démographie » reconstitué avec les cartes d'exemple existantes (« Chiffre d'affaires par État », « … par tranche d'âge », « … par âge »).
+- **État de fin publié tôt par la partie B** (`ETAT_FIN_B.json`) : la partie C, écrite en parallèle, a aligné son amorce dessus ; la fusion a marché du premier coup (TERMINÉ ×2).
+- **Zooms à étapes** (nouveau, générique, `composer.py`) : les panoramiques de l'original (la caméra suit un menu pendant un zoom) sont repris des `phases` du storyboard ; contrôle par planches original | FR au milieu de chaque étape, puis recentrage sur le curseur (`"auto"`) de deux étapes dont le contenu FR était ailleurs.
+- **Correction QA sans crédit** : seule l'image changeait ; la voix déjà générée a été réutilisée telle quelle.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v11 »)
+1. L'exemple « E-commerce insights » filmé (cloud 2024) diffère de celui de la 0.65 ; ses questions ont des filtres relatifs au jour : avec la période « +3 ans » toutes les cartes sont vides, d'où une période 2026 (même intention : « à partir de juin, jusqu'à aujourd'hui »).
+2. Deux fautes de la traduction Metabase 0.65.6.1 très visibles (« TT 2027 » pendant ≈ 100 s, « Aujourd''hui ») : corrigées à l'affichage par interception du document HTML (`corrigerTraduction`, dans le projet). **Piste** : la déplacer dans `outils/enregistrement/` (option de `config.json`) si d'autres vidéos montrent des trimestres.
+3. 0.65 propose la connexion automatique au lieu de la faire ; pas d'engrenage sur les pastilles ; défilement restauré à la 2ᵉ édition ; ligne « Modifié il y a… » après un PUT ; infobulles de boutons qui apparaissent sous le curseur.
+4. La partie C (132 s, 3 filtres, 4 réglages) a pris 87 min : découper en **4 parties** quand une partie dépasse ~90 s avec beaucoup de réglages (l'analyse proposait 4 scènes, l'orchestrateur en a fusionné 2).
+
+### Reste imparfait (QA, mineur)
+« Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.

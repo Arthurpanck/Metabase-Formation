@@ -200,8 +200,8 @@ const scenes = (M) => {
     // « …and try it out. This filter widget shows a bunch of options for time periods like last 7 days… »
     async c_essai_12_mois() {
       const page = P();
-      await survol(169.6, widget('Créé le'), { dur: 0.34 });                              // original 169,4
-      await clic(169.9, widget('Créé le'), { dur: 0.1 });
+      await survol(169.45, widget('Créé le'), { dur: 0.34 });                             // original 169,4
+      await clic(169.7, widget('Créé le'), { dur: 0.1 });                                  // QA : fenêtre ouverte à 169,75
       const douze = pop().getByText('12 derniers mois', { exact: true });
       await douze.waitFor({ timeout: 10000 });
       etat(170.05); await shot('raccourcis_dates');
@@ -392,14 +392,17 @@ const scenes = (M) => {
       await resultats('39');
       await page.getByText('70', { exact: true }).first().waitFor({ timeout: 15000 });
       etat(235.0); await shot('shoes_39');
+      // QA : l'original fait défiler la page vers la table (235,85-236,1) puis remonte (240,0-240,25)
+      await defiler(235.85, 400, 0.25);
       // 235,6 : bas de la courbe (« avril ») ; 237,25-239 : en-tête « Products → Category » de la table (zoom ×2 au montage)
       const avril = await box(main().getByText('avril 2027', { exact: true }).first());
       await survol(235.6, null, { xy: { x: avril.x - 20, y: avril.y - 20 }, dur: 0.6 });
       const entete = main().getByText('Products → Category', { exact: true }).first();
       await survol(237.25, entete, { ox: 0.72, oy: 0.75, dur: 0.9 });
       await shot('entete_category');
+      await defiler(239.95, -400, 0.25);
       const courbe = await box(main().getByText('mai 2027', { exact: true }).first());
-      await survol(240.0, null, { xy: { x: courbe.x - 60, y: courbe.y - 150 }, dur: 0.8 });
+      await survol(240.55, null, { xy: { x: courbe.x - 60, y: courbe.y - 150 }, dur: 0.35 });
       const ti = await box(widget('Titre'), 1, 0.5);
       await survol(241.0, null, { xy: { x: ti.x + 172, y: ti.y + 2 }, dur: 0.7 });
       await at(243.5); await curseur(false); etat(243.5);

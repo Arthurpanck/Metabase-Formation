@@ -313,12 +313,12 @@ module.exports = (M) => {
       await hoverAt(152.75, null, { xy: { x: 1420, y: 250 }, dur: 0.2 });
       await hoverAt(153.25, sauvegarder(), { dx: DX_SAUVER, dur: 0.45 });
       await clickAt(153.4, sauvegarder(), { dx: DX_SAUVER, dur: 0.08 });
+      anchor(153.5);                                              // QA : bascule en une image (ecart_ancres_min 0,02)
       await crayon().waitFor({ timeout: 15000 });
-      anchor(153.55);
       await attendreTexte('18,760', 1);
       await attendreTexte('3,976', 1);
       await chargement();
-      anchor(153.75); await shot('sauvegarde2');
+      anchor(153.534); await shot('sauvegarde2');
     },
 
     // 153,75 → 156,8 s — « Now my unlinked card does not change when I select a category, but the rest of the dashboard does. » :
