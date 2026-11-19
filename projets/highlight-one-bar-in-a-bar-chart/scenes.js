@@ -80,10 +80,11 @@ module.exports = (M) => {
     const ys = [];
     for (const c of await P().locator('[data-testid="cell-data"]').all()) {
       const b = await c.boundingBox();
-      if (b && b.y > h.y + 10 && Math.abs(b.x + b.width / 2 - (h.x + h.width / 2)) < h.width) ys.push(b.y + b.height / 2);
+      if (b && b.y > h.y + 10 && Math.abs(b.x + b.width / 2 - (h.x + h.width / 2)) < h.width / 2) ys.push(Math.round(b.y + b.height / 2));
     }
     ys.sort((a, b) => a - b);
-    return { x: h.x + h.width / 2, y: ys[Math.min(ligne, ys.length - 1)] };
+    const lignes = ys.filter((y, i) => i === 0 || y - ys[i - 1] > 4);   // une valeur par ligne (QA : 2 cellules par ligne)
+    return { x: h.x + h.width / 2, y: lignes[Math.min(ligne, lignes.length - 1)] };
   }
   async function texteEditeur() { return (await editeur().innerText().catch(() => '')).replace(/\s+/g, ' ').trim(); }
 
@@ -109,12 +110,12 @@ module.exports = (M) => {
     // 26,2 → 41 s — phrase 5 : Nouveau → Question → Products ; Nombre de lignes par Category
     async nouvelle() {
       const page = P();
-      await clic(26.2, 27.0, nouveau(), { dur: 0.6 });
+      await clic(26.95, 27.25, nouveau(), { dur: 0.7 });   // QA : arrivée ≈ 27,3 dans l'original
       const q = page.getByRole('menuitem', { name: 'Question' });
       await q.waitFor({ timeout: 10000 });
       await q.evaluate(e => { const a = e.closest('a') || e.querySelector('a') || e; if (a.getAttribute('href')) a.setAttribute('href', '/question/notebook'); }).catch(() => {});
       await shot('menu_nouveau');
-      await clic(27.4, 28.2, q, { dur: 0.4 });
+      await clic(27.6, 28.2, q, { dur: 0.3 });
       const sdb = page.getByText('Sample Database', { exact: true }).first();
       await sdb.waitFor({ timeout: 20000 }); anchor(28.45); await shot('selecteur');
       // original : onglet « Tables » de la fenêtre « Pick your starting data » ; 0.65 : mini-menu Sample Database → table
@@ -125,18 +126,18 @@ module.exports = (M) => {
       await clic(31.4, 31.9, products, { dur: 0.4, ox: 0.3 });
       const metrique = page.getByText(/^Choisissez une fonction ou une métrique/).first();
       await metrique.waitFor({ timeout: 20000 }); anchor(32.1); await shot('editeur');
-      await clic(32.6, 33.2, metrique, { dur: 0.6 });
+      await clic(33.6, 33.95, metrique, { dur: 0.6 });
       const nb = pop().getByText('Nombre de lignes', { exact: true }).first();
-      await nb.waitFor({ timeout: 10000 }); anchor(33.4); await shot('metriques');
-      await clic(34.0, 34.7, nb, { dur: 0.5 });
+      await nb.waitFor({ timeout: 10000 }); anchor(34.15); await shot('metriques');
+      await clic(35.0, 36.1, nb, { dur: 0.5 });
       const grp = page.getByText(/^Choisissez une colonne pour regrouper/).first();
-      await grp.waitFor({ timeout: 10000 }); anchor(34.9); await shot('nombre');
-      await clic(36.0, 36.8, grp, { dur: 0.8 });
+      await grp.waitFor({ timeout: 10000 }); anchor(36.3); await shot('nombre');
+      await clic(36.6, 37.3, grp, { dur: 0.5 });
       const cat = pop().getByText('Category', { exact: true }).first();
-      await cat.waitFor({ timeout: 10000 }); anchor(37.0); await shot('colonnes');
-      await clic(37.4, 37.9, cat, { dur: 0.4 });
+      await cat.waitFor({ timeout: 10000 }); anchor(37.5); await shot('colonnes');
+      await clic(37.8, 38.1, cat, { dur: 0.3 });
       await page.getByTestId('breakout-step').getByText('Category').first().waitFor({ timeout: 10000 }).catch(() => log('regroupement ?'));
-      anchor(38.1); await shot('par_category');
+      anchor(38.3); await shot('par_category');
       await clic(40.0, 41.0, visualiser(), { dur: 0.8 });
       await main().getByText('Widget', { exact: true }).first().waitFor({ timeout: 30000 });
       await sleep(300); anchor(41.3); await shot('barres_bleues');
@@ -146,53 +147,53 @@ module.exports = (M) => {
     // 47,4 → 89,8 s — phrases 7 à 11 : vue tableau (Category / Nombre), curseur posé sur la bascule
     async tableau() {
       const page = P();
-      await clic(47.9, 49.4, versTableau(), { dur: 0.9 });
+      await clic(47.9, 48.45, versTableau(), { dur: 0.9 });
       await page.getByTestId('cell-data').getByText('Gizmo', { exact: true }).first().waitFor({ timeout: 20000 });
-      anchor(49.6); await shot('tableau_nombre');
-      await hoverAt(50.0, versTableau(), { dur: 0.3, ox: 0.6 });
+      anchor(48.65); await shot('tableau_nombre');
+      await hoverAt(49.2, versTableau(), { dur: 0.3, ox: 0.6 });
     },
 
     // 89,8 → 130,7 s — phrases 12 à 16 : éditeur, deux métriques CountIf
     async metriques() {
       const page = P();
       const ed = page.getByRole('button', { name: /Éditeur/ }).first();
-      await clic(89.8, 90.8, ed, { dur: 1.0 });
+      await clic(89.8, 90.5, ed, { dur: 1.0 });
       const etape = page.getByTestId('aggregate-step');
-      await etape.waitFor({ timeout: 15000 }); anchor(91.0); await shot('notebook');
+      await etape.waitFor({ timeout: 15000 }); anchor(90.7); await shot('notebook');
       const plus = () => etape.getByLabel('add icon').first();
-      await clic(92.6, 93.4, plus(), { dur: 0.8 });
+      await clic(92.6, 93.0, plus(), { dur: 0.8 });
       const expr = () => pop().getByText('Expression personnalisée', { exact: true });
-      await expr().waitFor({ timeout: 10000 }); anchor(93.5); await shot('liste_metriques');
-      await clic(93.7, 94.0, expr(), { dur: 0.3 });
-      await editeur().waitFor({ timeout: 10000 }); anchor(94.2); await shot('editeur_expression');
-      await taper(95.0, 96.0, 'CountIf(');
+      await expr().waitFor({ timeout: 10000 }); anchor(93.15); await shot('liste_metriques');
+      await clic(94.3, 94.75, expr(), { dur: 0.4 });
+      await editeur().waitFor({ timeout: 10000 }); anchor(94.95); await shot('editeur_expression');
+      await taper(95.4, 96.2, 'CountIf(');
       await shot('aide_countif');
-      await taper(99.0, 99.5, '[Cat');
-      await valider(100.0, 'Category');
-      await taper(100.5, 102.5, ' = "Gizmo"');
+      await taper(102.9, 103.6, '[Cat');       // QA : « [ » vers 103,0, Category validé vers 104,6
+      await valider(104.5, 'Category');
+      await taper(105.2, 108.4, ' = "Gizmo"');
       log('expression 1 :', await texteEditeur()); await shot('expression_1');
       const nom = () => page.getByPlaceholder(/Donnez un nom/).filter({ visible: true }).last();
-      await clic(108.6, 109.4, nom(), { dur: 0.6, ox: 0.15 });
-      await taper(109.8, 110.6, NOM_A); await shot('nom_1');
-      await clic(111.0, 111.6, termine(), { dur: 0.5 });
-      await etape.getByText(NOM_A, { exact: true }).first().waitFor({ timeout: 10000 }); anchor(111.8); await shot('metrique_1');
+      await clic(108.8, 109.4, nom(), { dur: 0.5, ox: 0.15 });
+      await taper(110.3, 111.5, NOM_A); await shot('nom_1');
+      await clic(111.9, 112.4, termine(), { dur: 0.4 });
+      await etape.getByText(NOM_A, { exact: true }).first().waitFor({ timeout: 10000 }); anchor(112.6); await shot('metrique_1');
 
-      await clic(113.6, 114.2, plus(), { dur: 0.8 });
-      await expr().waitFor({ timeout: 10000 }); anchor(114.4);
-      await clic(115.3, 115.6, expr(), { dur: 0.4 });
-      await editeur().waitFor({ timeout: 10000 }); anchor(115.8);
-      await taper(116.5, 117.8, 'CountIf(');
+      await clic(113.8, 114.5, plus(), { dur: 0.8 });
+      await expr().waitFor({ timeout: 10000 }); anchor(114.7);
+      await clic(115.6, 116.0, expr(), { dur: 0.4 });
+      await editeur().waitFor({ timeout: 10000 }); anchor(116.2);
+      await taper(116.6, 117.8, 'CountIf(');
       await taper(118.3, 118.8, '[Cat');
       await valider(119.3, 'Category');
       await taper(119.8, 122.8, ' != "Gizmo"');
       log('expression 2 :', await texteEditeur()); await shot('expression_2');
-      await clic(124.9, 125.5, nom(), { dur: 0.6, ox: 0.15 });
-      await taper(125.8, 127.2, NOM_B); await shot('nom_2');
-      await clic(128.6, 129.2, termine(), { dur: 0.6 });
-      await etape.getByText(NOM_B, { exact: true }).first().waitFor({ timeout: 10000 }); anchor(129.4); await shot('metrique_2');
-      await clic(129.9, 130.7, visualiser(), { dur: 0.6 });
+      await clic(125.9, 126.5, nom(), { dur: 0.6, ox: 0.15 });
+      await taper(126.9, 129.0, NOM_B); await shot('nom_2');
+      await clic(129.3, 129.6, termine(), { dur: 0.3 });
+      await etape.getByText(NOM_B, { exact: true }).first().waitFor({ timeout: 10000 }); anchor(129.8); await shot('metrique_2');
+      await clic(130.4, 131.2, visualiser(), { dur: 0.6 });
       await page.getByTestId('cell-data').getByText('Gizmo', { exact: true }).first().waitFor({ timeout: 30000 });
-      await sleep(200); anchor(131.0); await shot('tableau_3');
+      await sleep(200); anchor(131.9); await shot('tableau_3');
     },
 
     // 131 → 152 s — phrases 17 et 18 : survol des cellules 0 / 51 du tableau
@@ -208,20 +209,19 @@ module.exports = (M) => {
     // 152,4 → 197 s — phrases 19 à 26 : graphique, réglages, retrait de « Nombre », Empiler, couleurs
     async reglages() {
       const page = P();
-      await clic(152.4, 153.2, versGraphique(), { dur: 1.2 });
+      await clic(152.9, 153.6, versGraphique(), { dur: 1.2 });
       await main().getByText('Widget', { exact: true }).first().waitFor({ timeout: 20000 });
-      await sleep(300); anchor(153.4); await shot('graphique_3');
-      await clic(157.0, 159.3, engrenageBas(), { dur: 1.2 });
+      await sleep(300); anchor(153.8); await shot('graphique_3');
+      await clic(158.4, 159.25, engrenageBas(), { dur: 1.2 });
       await onglet('Données').waitFor({ timeout: 15000 }); anchor(159.5); await shot('reglages_donnees');
-      await M.dump();
       await hoverAt(162.0, serie('Nombre').getByRole('textbox'), { dur: 1.0, ox: 0.12 });
       const croix = serie('Nombre').getByRole('button', { name: 'close icon' });
-      await clic(169.6, 170.7, croix, { dur: 0.8 });
-      await serie('Nombre').waitFor({ state: 'hidden', timeout: 10000 }); anchor(170.9); await shot('sans_nombre');
+      await clic(170.5, 171.2, croix, { dur: 0.8 });
+      await serie('Nombre').waitFor({ state: 'hidden', timeout: 10000 }); anchor(171.4); await shot('sans_nombre');
       const sb = await box(serie(NOM_B));
-      await hoverAt(172.5, null, { xy: { x: sb.x + 20, y: sb.y + 70 }, dur: 1.0 });
-      await clic(177.9, 178.6, onglet('Affichage'), { dur: 1.0 });
-      await radio('Empiler').waitFor({ timeout: 10000 }); anchor(178.8); await shot('affichage');
+      await hoverAt(172.8, null, { xy: { x: sb.x + 20, y: sb.y + 70 }, dur: 1.0 });
+      await clic(178.4, 179.2, onglet('Affichage'), { dur: 1.0 });
+      await radio('Empiler').waitFor({ timeout: 10000 }); anchor(179.4); await shot('affichage');
       await clic(181.4, 183.3, radio('Empiler'), { dur: 1.0 });
       await sleep(300); anchor(183.5); await shot('empile');
       await clic(187.4, 187.8, onglet('Données'), { dur: 1.0 });
@@ -231,13 +231,13 @@ module.exports = (M) => {
       await pal().getByRole('button', { name: COULEUR_B, exact: true }).first().waitFor({ timeout: 10000 }).catch(() => log('pas de ' + COULEUR_B));
       anchor(189.5); await shot('palette');
       log('palette :', (await pal().getByRole('button').evaluateAll(es => es.map(e => e.getAttribute('aria-label') || e.textContent))).join(' '));
-      await clic(190.0, 191.3, pal().getByRole('button', { name: COULEUR_B, exact: true }).first(), { dur: 0.6 });
-      await sleep(300); anchor(191.5); await shot('couleur_b');
+      await clic(190.0, 191.45, pal().getByRole('button', { name: COULEUR_B, exact: true }).first(), { dur: 0.6 });
+      await sleep(300); anchor(191.65); await shot('couleur_b');
       await clic(192.4, 192.8, pastilleSerie(NOM_A), { dur: 0.6 });
       await pal().getByRole('button', { name: COULEUR_A, exact: true }).first().waitFor({ timeout: 10000 }).catch(() => log('pas de ' + COULEUR_A));
       anchor(193.0);
-      await clic(193.6, 194.4, pal().getByRole('button', { name: COULEUR_A, exact: true }).first(), { dur: 0.6 });
-      await sleep(300); anchor(194.6); await shot('couleur_a');
+      await clic(194.0, 194.9, pal().getByRole('button', { name: COULEUR_A, exact: true }).first(), { dur: 0.6 });
+      await sleep(300); anchor(195.1); await shot('couleur_a');
       const pb = await box(side().getByRole('tablist'));
       await hoverAt(196.0, null, { xy: { x: pb.x + 150, y: pb.y + 470 }, dur: 1.0 });
       await at(213.4); anchor(213.4); await shot('fin');

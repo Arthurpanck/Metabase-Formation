@@ -1138,3 +1138,44 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
+
+## 31. « Highlight one bar in a bar chart | Metabase tutorial » (026, 3 min 39) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Faire ressortir une seule barre - FR (doublage Clémence).mp4`, 219,0 s (= original), 1920×1080, fenêtre sur fond clair `#EAF3F9`, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, même voix que `metabase-en-2-min`), sans sous-titres (demande de l'utilisateur). Metabase **0.65.6.1** (fr). Démo : deux métriques `CountIf` (« Gizmos », « Hors Gizmos »), retrait de la série « Nombre », « Empiler », couleur de chaque série. Consigne de l'utilisateur respectée : aucune mention d'abonnement, de pouce ni de tutoriel en description (l'original n'en avait pas ; vérifié par le QA).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:39:53 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 56 | 0:01 |
+| Analyse : planches, transcription, 9 zooms remesurés par SIFT (2 faux zooms du détecteur corrigés), storyboard : 28 phrases, 46 actions, données et couleurs | **Analyse** (Sonnet 5.5, `medium`) | 6 min 35 (19:40:49 → 19:47:26) | 0:08 |
+| En parallèle : `installer.sh` (≈ 4 min, image tirée du miroir), Metabase 0.65.6.1 neuf, configuration FR, glossaire, `preparer_donnees.py` (question « Gizmos ») | principal | ~8 min (19:40 → 19:48) | — |
+| Mesure de la fenêtre de l'original, `config.json` (viewport 1332×776, zooms à point fixe), scénario : 6 scènes, 5 essais `--debug --explore` (séries du panneau : `button` et non `listitem`), palette relevée, TERMINÉ ×2 après `--reset` ; carte de titre FR (`cartes.py`) pendant le 2ᵉ passage | principal | 12 min 15 (19:47:26 → 19:59:41) | 0:20 |
+| Prise 1 (TERMINÉ, retard max 0,75 s) | principal | 3 min 40 | — |
+| Traduction voyante : 27 répliques, 0 bloquant ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 33, en parallèle de la prise 1 | 0:24 |
+| Voix : test sur la réplique 1, 26 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 44, en parallèle du rendu muet (6 min 33) | 0:31 |
+| Comparaison côte à côte des zooms (16 instants), point fixe du zoom de l'éditeur recalculé, apostrophes de la traduction corrigées, prise 2, rendu avec la voix (6 min 15) | principal | 13 min 04 (20:11:11 → 20:24:15) | 0:44 (première version livrable) |
+| Contrôle qualité : 28 clics mesurés image par image, zooms, artefacts, voix transcrite (`medium`), LUFS | **QA** (Opus 5.5, `high`) | 8 min 01 (20:24:20 → 20:32:21) | 0:53 |
+| Corrections QA : `cellule()` (mauvaise ligne), minutage de la saisie de la formule 1 et de 20 clics, 4 sorties de zoom ; répliques 15 et 16 découpées dans leur silence (aucun crédit), 5 répliques régénérées (« Guizmo », « Nouveau, puis Question », nouvelle réplique 16) et vérifiées par Whisper `medium`, `small`, `large-v3` ; `--debug` ; prise 3 ; rendu final | principal | 13 min 40 (20:33:06 → 20:46:46 ; prise 3 et rendu 6 min 07 compris) | 1:07 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min (contrôle côte à côte de 10 instants corrigés compris) | **≈ 1 h 12** |
+
+Tokens des sous-agents : Analyse 163 k ; Traducteur 111 k ; Voix 88 k ; QA 231 k.
+ElevenLabs : **1 279 crédits** au compteur (52 917 → 54 196, offre payante) pour 27 répliques en une prise, puis 5 régénérations après QA (440 caractères envoyés ; compteur 57 494 → 57 688 juste après, mise à jour en différé, et d'autres consommations entre-temps sur le compte : 54 196 → 57 494 sans appel de ce projet).
+
+### Ce qui a marché
+- **Scénario quasi direct** : les sélecteurs 0.65 déjà notés (bascules « Basculer vers les données / la visualisation », engrenage du bas, `radio` « Empiler », pastilles nommées par leur couleur, `taper` / `valider` de l'éditeur d'expression) ont servi tels quels ; 5 essais `--debug` seulement.
+- **Couleurs à la même place** : la palette 0.65 garde l'ordre de l'original (3 lignes de 9) ; la pastille cliquée par l'original (ligne 2, 7ᵉ ; ligne 3, 6ᵉ) donne `#C7EAEA` et `#ED8535`, utilisées aussi pour la question « Gizmos » préparée.
+- **Sélecteur de données 0.65** (mini-menu « Sample Database » → table) : l'onglet « Tables » de l'original devient le clic sur « Sample Database », aux mêmes instants ; plus besoin d'éléments récents.
+- **Découper plutôt que régénérer** : les deux répliques qui annonçaient l'action trop tôt (« …je la nomme Gizmos, puis Terminé », « …différente de Gizmo ») ont été coupées dans leur silence (horodatage Whisper des mots) : aucun crédit pour le découpage.
+- **QA décisif** : deux défauts majeurs invisibles en `--debug` sans regarder la vidéo (mauvaise ligne survolée pendant que la voix dit « zéro partout sauf… », formule tapée 5 s trop tôt).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. `fenetre_ref` du storyboard faux : fenêtre remesurée à la main (132-1787 × 57-1021 px) avant de convertir les points fixes des zooms.
+2. Séries de l'« Axe Y » en `button` (et chevron ajouté après un retrait) ; `listitem` ne trouve rien.
+3. `cellule()` prenait les cellules des colonnes voisines (tableau étroit) : y dédoublonnés.
+4. Instants de saisie « approx » de l'Analyse faux de 4 à 6 s ; et clics de menu 0,5 à 1,5 s tôt : le QA les a remesurés image par image. **Piste** : demander à l'Analyse le début et la fin de chaque saisie à 4 i/s, comme pour les clics.
+5. Fenêtre « Expression personnalisée » 0.65 ouverte sous le « + » : point fixe du zoom recalculé (`P = (f·c − S)/(f − 1)`).
+6. « Guizmos » lu « guizmousse » : `texte_oral` « Guizmo » (pluriel muet).
+
+### Reste imparfait
+Pas de face cam (carte titre FR, pas de bulle) ; message rouge transitoire « Segment ou colonne… : Cat » ≈ 1 s pendant l'autocomplétion de la formule 1 (103,5 s, l'original affiche sa liste sans erreur) ; interface 0.65 plus petite à l'écran que celle de l'original (même rapport de fenêtre, mais textes et boutons ≈ 15 % plus petits) ; titres automatiques « Nombre par Category » et « métriques 3 par Category » (Metabase 0.65 FR) au lieu de « Count by Category » / « 3 metrics by Category » ; « Category » prononcé « catégorie » par la voix ; écran de fin = logo à points sur fond uni (l'original l'anime).

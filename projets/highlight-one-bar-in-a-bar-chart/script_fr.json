@@ -1,5 +1,5 @@
 {
- "_doc": "Doublage FR de « Highlight one bar in a bar chart » (219 s ; voix EN de 0 à 210,7 s), rejoué dans Metabase 0.65.6.1 en français, narratrice anonyme, « je » de démonstratrice, vouvoiement. t = début de la phrase dans storyboard.json ; 27 répliques pour 28 phrases (regroupement 21-22). Écrit en voyant les planches de travail/<slug>/contexte/. Les « » marquent des libellés visibles à l'écran FR. Choix : pas de nom de présentatrice ; chemin réel « Nouveau », « Question », « Sample Database », table « Products » (pas de « Pick your starting data ») ; « Nombre de lignes » par « Category » ; results tab → « basculer vers les données » ; Visualization tab → « basculer vers la visualisation » ; Settings → réglages via l'engrenage (pas de libellé visible) ; formules dites en clair (CountIf, Category égale / différente de Gizmo) ; Not Gizmos → « Hors Gizmos » comme à l'écran ; Don't stack / Stack → « Ne pas empiler » / « Empiler ». texte_oral : Gizmo(s) → Guizmo(s), CountIf → Count If, pour la prononciation.",
+ "_doc": "Doublage FR de « Highlight one bar in a bar chart » (219 s ; voix EN de 0 à 210,7 s), rejoué dans Metabase 0.65.6.1 en français, narratrice anonyme, « je » de démonstratrice, vouvoiement. t = début de la phrase dans storyboard.json ; 27 répliques pour 28 phrases (regroupement 21-22). Écrit en voyant les planches de travail/<slug>/contexte/. Les « » marquent des libellés visibles à l'écran FR. Choix : pas de nom de présentatrice ; chemin réel « Nouveau », « Question », « Sample Database », table « Products » (pas de « Pick your starting data ») ; « Nombre de lignes » par « Category » ; results tab → « basculer vers les données » ; Visualization tab → « basculer vers la visualisation » ; Settings → réglages via l'engrenage (pas de libellé visible) ; formules dites en clair (CountIf, Category égale / différente de Gizmo) ; Not Gizmos → « Hors Gizmos » comme à l'écran ; Don't stack / Stack → « Ne pas empiler » / « Empiler ». texte_oral : Gizmo(s) → Guizmo(s), CountIf → Count If, pour la prononciation. Après QA : répliques 15 et 16 découpées (clips coupés dans leur silence, sans crédit) ; « Guizmo » au lieu de « Guizmos » dans texte_oral ; « Nouveau », puis « Question ».",
  "repliques": [
   {
    "t": 0.0,
@@ -12,7 +12,7 @@
   {
    "t": 12.84,
    "texte": "Ici, par exemple, mon regard va droit aux Gizmos.",
-   "texte_oral": "Ici, par exemple, mon regard va droit aux Guizmos."
+   "texte_oral": "Ici, par exemple, mon regard va droit aux Guizmo."
   },
   {
    "t": 17.06,
@@ -24,7 +24,7 @@
   },
   {
    "t": 26.6,
-   "texte": "Je crée une nouvelle question : « Nouveau », « Question », « Sample Database », table « Products ». Puis, dans « Résumer », « Nombre de lignes » par « Category »."
+   "texte": "Je crée une nouvelle question : « Nouveau », puis « Question », « Sample Database », table « Products ». Puis, dans « Résumer », « Nombre de lignes » par « Category »."
   },
   {
    "t": 40.16,
@@ -61,23 +61,33 @@
   },
   {
    "t": 103.14,
-   "texte": "Disons : Category égale à Gizmo. Je la nomme « Gizmos », puis « Terminé ».",
-   "texte_oral": "Disons : Category égale à Guizmo. Je la nomme « Guizmos », puis « Terminé »."
+   "texte": "Disons : Category égale à Gizmo.",
+   "texte_oral": "Disons : Category égale à Guizmo."
+  },
+  {
+   "t": 109.6,
+   "texte": "Je la nomme « Gizmos », puis « Terminé ».",
+   "texte_oral": "Je la nomme « Guizmo », puis « Terminé »."
   },
   {
    "t": 113.46,
-   "texte": "Puis j'ajoute une autre agrégation : CountIf, avec Category différente de Gizmo.",
-   "texte_oral": "Puis j'ajoute une autre agrégation : Count If, avec Category différente de Guizmo."
+   "texte": "Puis j'ajoute une autre agrégation : CountIf,",
+   "texte_oral": "Puis j'ajoute une autre agrégation : Count If,"
+  },
+  {
+   "t": 119.5,
+   "texte": "avec Category différente de Gizmo.",
+   "texte_oral": "avec Category différente de Guizmo."
   },
   {
    "t": 125.84,
    "texte": "Je la nomme « Hors Gizmos », puis « Visualiser ».",
-   "texte_oral": "Je la nomme « Hors Guizmos », puis « Visualiser »."
+   "texte_oral": "Je la nomme « Hors Guizmo », puis « Visualiser »."
   },
   {
    "t": 130.6,
    "texte": "Résultat : la série « Gizmos » vaut zéro partout, sauf pour ma catégorie importante ; la série « Hors Gizmos » a tous les autres nombres, sauf celui de ma catégorie importante.",
-   "texte_oral": "Résultat : la série « Guizmos » vaut zéro partout, sauf pour ma catégorie importante ; la série « Hors Guizmos » a tous les autres nombres, sauf celui de ma catégorie importante."
+   "texte_oral": "Résultat : la série « Guizmo » vaut zéro partout, sauf pour ma catégorie importante ; la série « Hors Guizmo » a tous les autres nombres, sauf celui de ma catégorie importante."
   },
   {
    "t": 145.64,
