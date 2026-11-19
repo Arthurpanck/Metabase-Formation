@@ -1,0 +1,94 @@
+{
+ "_doc": "Doublage FR de « How to create better bar charts in Metabase (readability tips) » (105,5 s), rejoué dans Metabase 0.65.6 en français (thème sombre). t = instant (s) dans la vidéo d'origine : début de phrase de storyboard.json, ou sous-instant de decoupe_mots pour annoncer chaque action à son clic (phrase 2 : 13,6 ; phrase 3 : 21,6 ; phrase 8 : Éditeur 61,3, Trier 63,1, Moyenne de Price 64,8, Visualiser 66,6, commentaire 68,3, axe Y + réglages 74,0, « Afficher le libellé » 79,5 (clic 82,35), « Afficher les lignes et les graduations » → « Masquer » 83,2 (clics 85,1 et 86,3), « Terminé » 87,7). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) et sont retirés de la synthèse. Noms de base, tables et colonnes restés en anglais à l'écran (Sample Database, Products, Price, Category), dits tels quels ; titre du graphique « Moyenne de Price par Category » ; valeurs en dollars ($57.58…), jamais lues. « Settings » = l'engrenage des réglages de visualisation : « les réglages », sans guillemets. « Average of Price » (deux clics : « Moyenne de ... » puis « Price ») = « Moyenne de Price », libellé de la pastille. texte_oral : « Axes » lu « axes » (sinon prononcé « Access »). Vouvoiement, l'orateur ne se présente pas ; « I did a post » omis à la voix (créneau), gardé en sous-titres ; « Cheers! » → « À bientôt ! ». Écrit en voyant les planches de travail/how-to-create-better-bar-charts/contexte/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour à tous ! Un graphique en barres doit aider à comparer vite des valeurs. Voyons comment en créer un dans Metabase, bien lisible."
+  },
+  {
+   "t": 10.24,
+   "texte": "Cliquez sur « Nouveau », puis « Question »."
+  },
+  {
+   "t": 13.6,
+   "texte": "Ouvrez « Sample Database », puis la table « Products »."
+  },
+  {
+   "t": 17.92,
+   "texte": "Dans « Résumer », prenez « Moyenne de Price »."
+  },
+  {
+   "t": 21.6,
+   "texte": "Regroupez par « Category », puis « Visualiser »."
+  },
+  {
+   "t": 25.74,
+   "texte": "Voilà un joli graphique en barres. Mais d'un coup d'œil, difficile de lire le prix moyen."
+  },
+  {
+   "t": 33.26,
+   "texte": "Les barres ont presque la même hauteur : il faut regarder l'axe Y, ou survoler. Ce n'est pas immédiat."
+  },
+  {
+   "t": 41.74,
+   "texte": "Comment l'améliorer ?"
+  },
+  {
+   "t": 43.36,
+   "texte": "Ouvrez les réglages. D'abord, sous « Axe Y », allez dans « Mise en forme » et choisissez « Devise »."
+  },
+  {
+   "t": 51.82,
+   "texte": "Puis, dans « Affichage », activez « Afficher les valeurs sur les points de données » : c'est déjà mieux."
+  },
+  {
+   "t": 59.76,
+   "texte": "Et si on triait ?"
+  },
+  {
+   "t": 61.3,
+   "texte": "Cliquez sur « Éditeur »,"
+  },
+  {
+   "t": 63.1,
+   "texte": "puis sur « Trier »,"
+  },
+  {
+   "t": 64.8,
+   "texte": "« Moyenne de Price »,"
+  },
+  {
+   "t": 66.6,
+   "texte": "et « Visualiser »."
+  },
+  {
+   "t": 68.3,
+   "texte": "Ça rend bien. Et maintenant que c'est trié, la valeur est juste là."
+  },
+  {
+   "t": 74.0,
+   "texte": "L'axe Y est un peu superflu : rouvrez les réglages, onglet « Axes ».",
+   "texte_oral": "L'axe Y est un peu superflu : rouvrez les réglages, onglet axes."
+  },
+  {
+   "t": 79.5,
+   "texte": "Sous « Axe Y », désactivez « Afficher le libellé »,"
+  },
+  {
+   "t": 83.2,
+   "texte": "puis « Afficher les lignes et les graduations » : « Masquer »."
+  },
+  {
+   "t": 87.7,
+   "texte": "Enfin, « Terminé »."
+  },
+  {
+   "t": 89.22,
+   "texte": "Désormais, d'un coup d'œil, on voit le prix moyen par catégorie."
+  },
+  {
+   "t": 94.3,
+   "texte": "À bientôt !"
+  }
+ ]
+}
