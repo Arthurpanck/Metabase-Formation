@@ -1138,3 +1138,47 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
+
+## 31. « New in Metabase 51: Add more context in your tooltips » (027, 3 min 14) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Plus de contexte dans les infobulles - FR (doublage Clémence).mp4`, 194,0 s (original 194,03 s), 1920×1080 plein cadre, 30 i/s, -16,1 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), sans sous-titres (demande de l'utilisateur). Metabase **0.65.6.1** (fr). Démo d'une fonction de la 0.51 : choisir les colonnes affichées dans l'infobulle d'un graphique (barres par pays, puis entonnoir hebdomadaire en courbes). Consigne de l'utilisateur respectée : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce en l'air (l'original n'en parlait pas ; vérifié par le QA sur la transcription).
+
+### Temps par phase (horloge murale, 19/11/2026, départ ≈ 19:39 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~2 min (→ 19:40:42) | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, confirmé ; `fenetre_ref` corrigé en plein écran), storyboard : 31 phrases, 40 actions à 4 i/s, contenus des infobulles | **Analyse** (Sonnet 5.5, `medium`) | 6 min 38 (19:41 → 19:47) | 0:08 |
+| En parallèle : Metabase 0.65.6.1 neuf (miroir), configuration FR, glossaire ; lecture de l'original à pleine résolution ; vérification des chiffres d'Invoices par API (identiques) ; entonnoir recréé dans un Postgres frère (`preparer_donnees.py`) ; exploration des écrans 0.65 (titre, tooltip_columns, réglages, couleurs, formats) | principal | ~12 min (19:41 → 19:52) | 0:13 |
+| Scénario : 2 scènes, 5 essais `--debug`, TERMINÉ ×2 (dont un après `--reset` avec compte neuf, captures `--explore` pour le traducteur), instantané | principal | 8 min (19:52:37 → 20:00:40) | 0:21 |
+| Traduction voyante : 29 répliques pour 31 phrases, 0 bloquant ; relecture (2 répliques reformulées) | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 20 (20:00:41 → 20:02:01) | 0:23 |
+| Prise 1 (TERMINÉ, retard max 0,74 s) ; contrôle des images de `raw.mkv` : survol d'un en-tête du tableau (fiche ouverte) | principal | 3 min 30 (20:00:50 → 20:04:22) | — |
+| Voix : test sur la réplique 1, 28 autres en une passe, assemblage (décalage max +0,10 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 30 (20:02:50 → 20:05:20), en parallèle de la prise 1 | — |
+| Réécoute `medium` des répliques signalées (3, 5, 7, 22, 25 : correctes) ; correction de l'index des cellules, prise 2 (retard max 1,0 s), contrôle des images | principal | 5 min (20:04:22 → 20:09:08) | 0:30 |
+| Rendu avec la voix (`rendu_parallele.py`) | principal | 5 min 24 (20:09:19 → 20:14:43) | 0:35 (première version livrable) |
+| Contrôle qualité : 30 actions mesurées à 4 i/s (toutes à ±0,4 s sauf 2), infobulles vérifiées, voix transcrite `medium` | **QA** (Opus 5.5, `high`) | 7 min 56 (20:15:20 → 20:23:16) | 0:44 |
+| Corrections QA : `ecart_ancres_min` 0,02 (coupe de 89 s), coupe à 89,07 s, arrivée sur US à 38,8 s, trajet vers la roue par le haut ; `--debug` de la scène, prise 3 (retard max 0,83 s), rendu final (5 min 20), contrôle de la coupe et des survols à 4-6 i/s | principal | 11 min (20:23:30 → 20:34) | 0:55 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES, commit, push sur la branche puis sur `main` | principal | ~6 min | **≈ 1 h** |
+
+ElevenLabs : **1 172 crédits** au compteur (51 951 → 53 123 / 131 000, offre Creator) : 29 répliques en une prise, aucune régénération (les corrections QA ne touchaient que l'image).
+
+Tokens des sous-agents : Analyse 198 k ; Traducteur 110 k ; Voix 90 k ; QA 201 k.
+
+### Ce qui a marché
+- **Données identiques sans rien inventer** pour la question 1 : la table Invoices de la base d'exemple 0.65 redonne au centime près les chiffres de l'original (US 769 903,90 $, 1 620 commandes, moyenne 475,25, min 10,8, max 5 254 ; 20 pays dans le même ordre).
+- **Jeu de données externe recréé à partir de l'image** : l'entonnoir e-commerce public de l'original (90 400 visiteurs, janvier-avril 2015) n'est pas disponible ; les étiquettes de l'original (visiteurs, ordinateur / mobile une semaine sur deux, % recherche / paiement / confirmation de chaque semaine) suffisent pour le regénérer utilisateur par utilisateur (entonnoir emboîté), avec deux semaines ajustées pour retrouver les variations des infobulles (+94 %, -54 %, +18 %, -2,5 %). Courbes, chute du 1er mars et infobulles finales (3 821 / 2 505 / 1 316) identiques à l'original.
+- Réglages de visualisation posés dans l'URL de la question ad hoc (couleurs des séries de l'original, un seul axe Y comme l'original, 1 décimale, `graph.tooltip_columns`) : aucun objet enregistré, `--reset` trivial.
+- Scénario court (2 scènes) et prises peu en retard (≤ 1 s) : aucune page lourde, Metabase local.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. **Titre automatique mal traduit** (« métriques 5 par… ») : corrigé dans la page par `corrigerTraduction` (table `msgid → msgstr`).
+2. **Liste d'infobulle vide par défaut en 0.65** (l'original 0.51 part avec toutes les métriques) : préremplie dans la question ; elle n'apparaît dans une courbe qu'une fois des séries retirées de l'axe Y.
+3. **Clés `column_settings` avec espace** (`json.dumps` par défaut) : ignorées par Metabase.
+4. **`cell-data` compte les en-têtes** : le premier survol « ligne 0 » ouvrait la fiche d'un en-tête (vu sur les images de la prise 1, nouvelle prise).
+5. **`grille()` + `ecart_ancres_min: 0.03`** (valeur reprise du projet 025) : la 2ᵉ ancre de la coupe ignorée, 1,7 s de page blanche et de « Chargement… » (vu par le QA, corrigé par la configuration seule).
+6. Trajets du curseur au travers des barres : infobulles parasites ou trop tôt (QA) ; sortir par le haut du graphique.
+
+### Reste imparfait
+Pas de face cam ni de barre du navigateur (voulu) ; voix anonyme (pas de « Thomas ») ; « Colonnes d'infobulle supplémentaires » au lieu de « Additional tooltip metrics » ; question 1 avec la liste préremplie (0.65) ; coupe à 89,07 s directement vers l'éditeur (l'original montre d'abord 2 s de la question 2) ; variations semaine / semaine des infobulles à quelques dixièmes de l'original ; dates au format 0.65 (« avril 26 – mai 2, 2015 ») et nombres au format anglais comme l'original ; noms de colonnes de la base d'exemple en anglais (« Account → Country », « Moyenne de Payment ») ; silences de 6,5 s (18-25 s) et 4 s (55-59 s) sur une image fixe, le texte adapté étant plus court ; infobulle finale gardée jusqu'à 194 s (l'original la perd à 193 s).
+
+**Piste** : `grille()` pourrait vivre dans `moteur.js` (M.grille) et imposer elle-même un écart ≥ `ecart_ancres_min`, ou `composer.py` pourrait accepter une paire d'ancres marquée « coupe » quel que soit l'écart.
