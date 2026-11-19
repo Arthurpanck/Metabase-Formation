@@ -1,0 +1,49 @@
+{
+ "_doc": "Doublage FR de « New in v65: Events on dashboards » (56,2 s ; voix EN jusqu'à 44,9 s, carte de fin muette), rejoué dans Metabase 0.65.6.1 en français, voix féminine (Clémence). t = instant (s) dans la vidéo d'origine : début de la phrase EN (phrase 7 coupée au sous-segment Whisper 35,66 : clic sur la case à 34,95, marqueurs à 35,9). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 11 planches de travail/<slug>/contexte/. Choix : narratrice anonyme (pas de nom ni de « product advocate »), salutation brève ; aucune version ni « nouveauté » (phrase 0 « new feature in 65 » → présentation du sujet ; phrases 4-5 « introduced in dashboards, before in charts » → « Les événements des graphiques s'affichent aussi sur les tableaux de bord. » (une réplique, relu par l'orchestrateur)) ; bouton « … » de l'en-tête dit « les trois points » (son nom accessible « Déplacer, mettre à la corbeille, et plus… » n'est pas lu) ; dates des événements non lues ; aucun appel à s'abonner / liker.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour ! Voyons les événements sur un tableau de bord."
+  },
+  {
+   "t": 5.24,
+   "texte": "Dans un tableau de bord, on veut comprendre les pics, les variations des données."
+  },
+  {
+   "t": 11.74,
+   "texte": "Parfois, elles s'expliquent par un lancement de produit ou une refonte marketing."
+  },
+  {
+   "t": 19.58,
+   "texte": "Et toute l'équipe doit pouvoir le voir."
+  },
+  {
+   "t": 22.96,
+   "texte": "Les événements des graphiques s'affichent aussi sur les tableaux de bord."
+  },
+  {
+   "t": 28.74,
+   "texte": "Je clique sur les trois points, puis « Événements »."
+  },
+  {
+   "t": 32.82,
+   "texte": "Ici, je coche « Événements Exemples »,"
+  },
+  {
+   "t": 35.66,
+   "texte": "et ils apparaissent."
+  },
+  {
+   "t": 37.08,
+   "texte": "Et là aussi, plus bas."
+  },
+  {
+   "t": 38.94,
+   "texte": "Je vois ce qui influe sur mes métriques."
+  },
+  {
+   "t": 42.46,
+   "texte": "Voilà, j'espère que ça vous sera utile !"
+  }
+ ]
+}
