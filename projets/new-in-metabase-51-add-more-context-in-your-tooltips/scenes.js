@@ -91,9 +91,12 @@ module.exports = (M) => {
       await M.moveTo(560, 330, 0.2);
       M.recaler(0); anchor(0);
       await shot('depart');
-      await survolBarre(38.25, 0, { dur: 0.7 });                     // US : infobulle 5 lignes
+      // US : infobulle 5 lignes (l'original l'affiche à 38,8 s ; le curseur entre dans la barre en fin de trajet)
+      await survolBarre(38.8, 0, { dur: 0.5 });
       await shot('infobulle_us');
-      await hoverAt(55.6, null, { xy: { x: 300, y: 640 }, dur: 0.8 });
+      // vers la roue sans traverser d'autre barre (QA : infobulle « RO ») : sortie par le haut, puis le long de l'axe
+      await hoverAt(54.9, null, { xy: { x: 95, y: 150 }, dur: 0.4 });
+      await hoverAt(55.7, null, { xy: { x: 60, y: 830 }, dur: 0.6 });
       await hoverAt(56.5, roue(), { dur: 0.6 });
       await clickAt(56.8, roue(), { dur: 0.1 });
       await clickAt(57.9, onglet('Affichage'), { dur: 0.6 });
@@ -125,8 +128,8 @@ module.exports = (M) => {
         [83.0, 8, 1], [85.0, 5, 3], [87.0, 2, 1]];
       for (const [t, l, c] of parcours) await hoverAt(t, cellule(l, c), { dur: Math.min(0.5, 0.35 + (t > 79.5 ? 0.6 : 0)) });
       // coupe franche vers l'éditeur de la question 2
-      const [a, b] = grille(88.75);
-      await at(88.7); anchor(a);
+      const [a, b] = grille(89.07);   // coupe nette de l'original à 89,07 s (QA)
+      await at(89.0); anchor(a);
       await page.goto(M.cfg.base + ids.url_q2.replace('/question#', '/question/notebook#'));
       await page.getByRole('button', { name: 'Visualiser' }).waitFor({ timeout: 30000 });
       await page.getByText('Utilisateurs mobile', { exact: true }).first().waitFor({ timeout: 15000 });
