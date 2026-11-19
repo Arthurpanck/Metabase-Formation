@@ -8,6 +8,8 @@
 - Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
 - Carte-titre d'introduction (montage.intro), écran de fin avec logo (montage.fin_logo) et annotations incrustées (montage.annotations : étiquettes jaunes,
   cadres pointillés, accolades, en px CSS de la page ou en px de l'écran) : voir les blocs correspondants ci-dessous.
+- Fond (optionnel) : montage.fond = "#59A0DE" (couleur unie de l'original) au lieu du dégradé clair.
+- Zooms : 8e élément facultatif = panoramiques [[t_debut, t_fin, cx, cy], ...] pendant le palier.
 - Cartes plein écran (optionnel) : montage.cartes = [{"image": "intro_fr.png", "debut": 0, "fin": 8.0, "fondu": 1.0}]
   (image 1920x1080, chemin relatif au projet) affichée de debut à fin, puis fondu enchaîné de « fondu » s vers la vidéo
   (écran titre de l'original, carte de fin…). "fondu_entree" (s, défaut 0) pour une carte qui apparaît en fondu.

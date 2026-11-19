@@ -177,3 +177,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
 | Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
 | Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |
+## Ajouts v11 (vidéo 011 « How to create better pie charts »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| L'original est filmé en **thème sombre** | réglage d'apparence de l'utilisateur filmé | `"color_scheme": "dark"` dans `config.json` : le moteur émule `prefers-color-scheme` (Playwright `colorScheme`) et Metabase 0.65 (réglage `color-scheme` = auto) suit |
+| L'original travaille sur un **CSV importé** (« Taco Shop Orders ») et non sur la base d'exemple | la base d'exemple n'accepte pas les imports | conteneur Postgres frère (`mirror.gcr.io/library/postgres:16-alpine`, réseau hôte, port 5433), `POST /api/database`, `PUT /api/setting/uploads-settings`, puis `POST /api/upload/csv` (multipart `file` + `collection_id`) : table + modèle dans la collection (voir `projets/how-to-create-better-pie-charts/preparer_donnees.py`) |
+| La base d'import apparaît dans « Choisissez vos données de départ » (absente de l'original) | toute base visible y figure ; masquer la table ne la retire pas (cache) | écart mineur, accepté |
+| `detecter_zooms.py` donne un zoom ×0,8 et prend la carte de fin pour un zoom | face cam, fenêtre très large, carte de fin claire | remesurer à l'œil et par SIFT (sous-agent Analyse) ; zooms qui **se déplacent** pendant le palier : panoramiques `[[t0, t1, cx, cy]]` (8ᵉ élément, composer.py) |
+| Fond bleu vif autour de la fenêtre dans l'original | habillage | `montage.fond: "#59A0DE"` (composer.py) |
+| 2ᵉ pastille de couleur visée = la 1ʳᵉ (même couleur après le 1ᵉʳ changement) | pastilles nommées par leur couleur (`#227FD2`) | choisir la pastille **à la hauteur du nom de la ligne** (`box()` du nom, bouton `/^#[0-9A-F]{6}$/` le plus proche en y) ; la palette s'ouvre en fin de page : `.last()` |
+| « Fries » écrit « Fraïze » lu « fraise » | synthèse française | traduire le nom dans `texte_oral` (« frites carne asada ») ; écran inchangé |
+| Le message d'accueil change à chaque compte (« Salutations », « Content de te voir », « Salut ») | texte aléatoire de Metabase | attendre un autre élément stable (`/^Un aperçu de/`) |
