@@ -1,0 +1,271 @@
+{
+ "_doc": "Doublage FR de « How to create custom columns | Getting started with Metabase » (338 s, narratrice, voix féminine), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 30-31 et 46-47 regroupées ; phrases 40 et 56 coupées sur l'horodatage des mots, à 204,54 et 307,27). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; texte_oral = ce qui est lu (sans « »). Tables et colonnes de la base d'exemple restent en anglais (« Analytic Events », « Timestamp », « Page URL », « Account → Created At ») ; noms de fonctions en anglais (« regexExtract », « datetimeDiff », « case », lus « régex extract », « date time diff ») ; URL lu « U R L ». Adaptations à l'écran 0.65 : « Extraire jour, mois… » → « Heure de la journée » ; menu domaine/sous-domaine/hôte (+ Chemin, proposé en 0.65 : la réplique 116,48 dit « à votre façon » pour justifier l'expression) → « Hôte » ; « Show editor » = bouton « Éditeur », étape « Colonne personnalisée » ; « query builder » = l'éditeur ; « regular expression extract » = « regexExtract » ; colonnes nommées « Chemin d'URL », « Jours depuis la création », « Semaines depuis la création », « Statut du compte » (valeurs « Nouveau » / « Existant ») ; « table view » = bouton « Visualiser » ; filtre « Est Nouveau » ; graphique « Nombre par Chemin d'URL ». « database » entendu par Whisper = Metabase. Aucun chiffre lu. La narratrice ne se nomme pas. Écrit en voyant les planches de travail/how-to-create-custom-columns/contexte/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour à tous !"
+  },
+  {
+   "t": 1.22,
+   "texte": "Créons de nouveaux champs à partir de valeurs existantes, grâce aux colonnes personnalisées."
+  },
+  {
+   "t": 8.16,
+   "texte": "À quoi servent les colonnes personnalisées ?"
+  },
+  {
+   "t": 11.34,
+   "texte": "D'abord, à manipuler du texte."
+  },
+  {
+   "t": 14.1,
+   "texte": "Par exemple, extraire une partie d'une URL.",
+   "texte_oral": "Par exemple, extraire une partie d'une U R L."
+  },
+  {
+   "t": 17.76,
+   "texte": "Ensuite, calculer sur des dates, comme le nombre de jours entre deux dates."
+  },
+  {
+   "t": 23.2,
+   "texte": "Mon usage préféré, dès que je touche à des dates."
+  },
+  {
+   "t": 26.94,
+   "texte": "Une colonne, et j'obtiens ce que je veux."
+  },
+  {
+   "t": 30.0,
+   "texte": "Aussi, faire des calculs : additionner ou diviser des colonnes."
+  },
+  {
+   "t": 35.32,
+   "texte": "Très utile avec beaucoup de données chiffrées, pour un total ou une remise."
+  },
+  {
+   "t": 41.22,
+   "texte": "Très pratique !"
+  },
+  {
+   "t": 42.62,
+   "texte": "Enfin, une logique si-alors, pour créer une condition selon vos données."
+  },
+  {
+   "t": 48.82,
+   "texte": "Précision : une colonne personnalisée n'est pas une agrégation, comme compter ou additionner des valeurs."
+  },
+  {
+   "t": 57.54,
+   "texte": "Ces colonnes acceptent des expressions, et on peut s'en servir dans un graphique, les filtrer, et même les résumer."
+  },
+  {
+   "t": 66.98,
+   "texte": "Allons-y : voyons ça dans Metabase."
+  },
+  {
+   "t": 70.34,
+   "texte": "Ici, la table « Analytic Events » de la base d'exemple.",
+   "texte_oral": "Ici, la table analytic events de la base d'exemple."
+  },
+  {
+   "t": 74.3,
+   "texte": "Une colonne personnalisée se crée ici, depuis la vue tableau, ou dans l'éditeur pour les expressions : on y viendra."
+  },
+  {
+   "t": 83.64,
+   "texte": "Disons qu'on veut extraire l'heure de « Timestamp ».",
+   "texte_oral": "Disons qu'on veut extraire l'heure de timestamp."
+  },
+  {
+   "t": 87.76,
+   "texte": "Clic sur l'en-tête, « Extraire jour, mois… », et on choisit « Heure de la journée ».",
+   "texte_oral": "Clic sur l'en-tête, extraire jour, mois, et on choisit heure de la journée."
+  },
+  {
+   "t": 94.38,
+   "texte": "Une nouvelle colonne apparaît : idéale pour analyser les événements par heure."
+  },
+  {
+   "t": 101.38,
+   "texte": "Autre exemple : la colonne « Page URL ».",
+   "texte_oral": "Autre exemple : la colonne page U R L."
+  },
+  {
+   "t": 105.72,
+   "texte": "On peut alors extraire le domaine, l'hôte…"
+  },
+  {
+   "t": 109.04,
+   "texte": "Prenons « Hôte » : voilà une nouvelle colonne.",
+   "texte_oral": "Prenons hôte : voilà une nouvelle colonne."
+  },
+  {
+   "t": 112.98,
+   "texte": "Données fictives ici ; les vôtres parleront plus."
+  },
+  {
+   "t": 116.48,
+   "texte": "Et pour extraire de l'URL autre chose que l'hôte ou le domaine, à votre façon ?",
+   "texte_oral": "Et pour extraire de l'U R L autre chose que l'hôte ou le domaine, à votre façon ?"
+  },
+  {
+   "t": 124.32,
+   "texte": "Il faut alors une colonne personnalisée."
+  },
+  {
+   "t": 127.34,
+   "texte": "Cliquons sur « Éditeur » : nos deux colonnes, « Heure de la journée » et « Hôte », sont dans « Colonne personnalisée ».",
+   "texte_oral": "Cliquons sur éditeur : nos deux colonnes, heure de la journée et hôte, sont dans colonne personnalisée."
+  },
+  {
+   "t": 136.02,
+   "texte": "Je veux revoir la table, et sa colonne « Page URL ».",
+   "texte_oral": "Je veux revoir la table, et sa colonne page U R L."
+  },
+  {
+   "t": 139.9,
+   "texte": "Je veux extraire le chemin de l'URL, après la barre oblique.",
+   "texte_oral": "Je veux extraire le chemin de l'U R L, après la barre oblique."
+  },
+  {
+   "t": 145.44,
+   "texte": "Ajoutons une colonne personnalisée, avec une expression."
+  },
+  {
+   "t": 149.44,
+   "texte": "Toutes les expressions sont décrites dans notre doc."
+  },
+  {
+   "t": 153.3,
+   "texte": "On prend « regexExtract », expression régulière réservée au texte.",
+   "texte_oral": "On prend régex extract, expression régulière réservée au texte."
+  },
+  {
+   "t": 158.42,
+   "texte": "On indique la colonne, « Page URL », et on veut ce qui suit la barre oblique.",
+   "texte_oral": "On indique la colonne, page U R L, et on veut ce qui suit la barre oblique."
+  },
+  {
+   "t": 164.72,
+   "texte": "Soit barre oblique, point, étoile. Nommons-la « Chemin d'URL ».",
+   "texte_oral": "Soit barre oblique, point, étoile. Nommons-la chemin d'U R L."
+  },
+  {
+   "t": 170.5,
+   "texte": "« Terminé », on actualise : la nouvelle colonne « Chemin d'URL » est là.",
+   "texte_oral": "Terminé, on actualise : la nouvelle colonne chemin d'U R L est là."
+  },
+  {
+   "t": 176.74,
+   "texte": "Autre exemple : combien de jours séparent l'événement de la création du compte ?"
+  },
+  {
+   "t": 184.86,
+   "texte": "Nouvelle colonne : on veut l'écart entre les deux dates."
+  },
+  {
+   "t": 190.3,
+   "texte": "On tape « date » et on choisit « datetimeDiff ».",
+   "texte_oral": "On tape date, et on choisit date time diff."
+  },
+  {
+   "t": 196.3,
+   "texte": "Première date : l'heure de l'événement, c'est-à-dire la colonne « Timestamp ».",
+   "texte_oral": "Première date : l'heure de l'événement, c'est-à-dire la colonne timestamp."
+  },
+  {
+   "t": 204.54,
+   "texte": "Puis la création du compte, qui vient d'une autre table : « Account → Created At ». Enfin, l'unité.",
+   "texte_oral": "Puis la création du compte, qui vient d'une autre table : account, created at. Enfin, l'unité."
+  },
+  {
+   "t": 213.28,
+   "texte": "L'unité : day. Puis on la nomme « Jours depuis la création ».",
+   "texte_oral": "L'unité : day. Puis on la nomme jours depuis la création."
+  },
+  {
+   "t": 218.9,
+   "texte": "On actualise : voici les jours."
+  },
+  {
+   "t": 222.6,
+   "texte": "Et si on les voulait en semaines ?"
+  },
+  {
+   "t": 225.2,
+   "texte": "On pourrait écrire week à la place de day, mais on n'aurait que des semaines entières."
+  },
+  {
+   "t": 234.56,
+   "texte": "Mieux : un calcul, en divisant ces nombres par sept."
+  },
+  {
+   "t": 239.04,
+   "texte": "Nouvelle colonne, avec « Jours depuis la création ».",
+   "texte_oral": "Nouvelle colonne, avec jours depuis la création."
+  },
+  {
+   "t": 243.92,
+   "texte": "Divisons par 7 et nommons-la « Semaines depuis la création » : voici les semaines.",
+   "texte_oral": "Divisons par sept et nommons-la semaines depuis la création : voici les semaines."
+  },
+  {
+   "t": 253.44,
+   "texte": "Enfin, classons les comptes en nouveaux ou existants, selon l'ancienneté du compte."
+  },
+  {
+   "t": 261.3,
+   "texte": "Par exemple, un compte créé il y a moins de deux semaines sera dit nouveau."
+  },
+  {
+   "t": 270.1,
+   "texte": "Sinon, il sera dit existant."
+  },
+  {
+   "t": 273.08,
+   "texte": "On prend la fonction logique « case » ; condition : « Semaines depuis la création » inférieur à 2.",
+   "texte_oral": "On prend la fonction logique case ; condition : semaines depuis la création inférieur à deux."
+  },
+  {
+   "t": 280.94,
+   "texte": "Si c'est vrai : « Nouveau » ; sinon : « Existant ».",
+   "texte_oral": "Si c'est vrai : nouveau ; sinon : existant."
+  },
+  {
+   "t": 286.74,
+   "texte": "Nommons la colonne « Statut du compte » : on sait qui est nouveau, et qui ne l'est pas.",
+   "texte_oral": "Nommons la colonne statut du compte : on sait qui est nouveau, et qui ne l'est pas."
+  },
+  {
+   "t": 293.82,
+   "texte": "Dernier point : ces colonnes s'utilisent comme des colonnes normales."
+  },
+  {
+   "t": 300.51,
+   "texte": "Cliquons sur « Visualiser », et ne gardons que les nouveaux comptes : « Est Nouveau ».",
+   "texte_oral": "Cliquons sur visualiser, et ne gardons que les nouveaux comptes : est nouveau."
+  },
+  {
+   "t": 307.27,
+   "texte": "Puis voyons d'où ils viennent : « Chemin d'URL », puis « Distribution ».",
+   "texte_oral": "Puis voyons d'où ils viennent : chemin d'U R L, puis distribution."
+  },
+  {
+   "t": 313.93,
+   "texte": "Metabase a créé un graphique en barres, « Nombre par Chemin d'URL ». Et voilà !",
+   "texte_oral": "Metabase a créé un graphique en barres, nombre par chemin d'U R L. Et voilà !"
+  },
+  {
+   "t": 321.83,
+   "texte": "Créez vos colonnes personnalisées dans Metabase, et voyez plus clair."
+  },
+  {
+   "t": 327.01,
+   "texte": "Cette vidéo vous a aidé ? Un pouce levé, et abonnez-vous !"
+  },
+  {
+   "t": 332.23,
+   "texte": "Merci d'avoir regardé, à bientôt !"
+  }
+ ]
+}

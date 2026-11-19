@@ -1,144 +1,182 @@
 {
-  "titre": "See what Metabase can do in 2 mins",
-  "source": "videos_en/See_what_Metabase_can_do_in_2_mins.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1600,
-    "h": 900
+ "titre": "How to create custom columns | Getting started with Metabase",
+ "source": "videos_en/015_Intermediaire_How_to_create_custom_columns_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 890
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 338.0,
+  "fenetre_largeur": 1382,
+  "fenetre_haut": 113,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    77.3,
+    77.7,
+    82.75,
+    83.0,
+    889,
+    -1,
+    2.0
+   ],
+   [
+    87.6,
+    87.95,
+    95.65,
+    96.0,
+    264,
+    41,
+    2.0
+   ],
+   [
+    103.4,
+    103.75,
+    112.0,
+    112.5,
+    738,
+    55,
+    2.0
+   ],
+   [
+    130.2,
+    130.5,
+    136.4,
+    136.7,
+    163,
+    342,
+    2.0
+   ],
+   [
+    140.3,
+    140.67,
+    170.85,
+    171.2,
+    272,
+    674,
+    2.0
+   ],
+   [
+    186.25,
+    186.75,
+    221.3,
+    221.7,
+    300,
+    601,
+    1.805
+   ],
+   [
+    227.5,
+    228.0,
+    252.0,
+    252.4,
+    386,
+    671,
+    1.798
+   ],
+   [
+    271.3,
+    271.7,
+    290.5,
+    290.8,
+    1097,
+    592,
+    1.718
+   ]
+  ],
+  "fondu_fin": [
+   331.5,
+   332.5
+  ],
+  "fin_logo": {
+   "debut": 332.75,
+   "fondu": 0.5
   },
-  "dpr": 1.5,
-  "chrome_ui_px": 87,
-  "start": "/",
-  "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
-    "fondu_fin": [
-      117.0,
-      117.8
-    ],
-    "zooms": [
-      [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
-      ],
-      [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
-      ],
-      [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
-      ]
-    ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
-      [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
-      ],
-      [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
-        250,
-        1.9
-      ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
-      ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
-      ]
-    ]
-  },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard rapporte a la fenetre (x 269, y 113, 1382 px) x 1440/1382",
+  "ecart_ancres_min": 0.02,
+  "cartes": [
+   {
+    "image": "cartes/diapo2_1.png",
+    "debut": 50.3,
+    "fin": 57.7,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo2_2.png",
+    "debut": 57.7,
+    "fin": 61.2,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo2_3.png",
+    "debut": 61.2,
+    "fin": 70.0,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_0.png",
+    "debut": 8.4,
+    "fin": 12.4,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_1.png",
+    "debut": 12.4,
+    "fin": 18.8,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_2.png",
+    "debut": 18.8,
+    "fin": 30.3,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_3.png",
+    "debut": 30.3,
+    "fin": 43.1,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_4.png",
+    "debut": 43.1,
+    "fin": 50.3,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/titre.png",
+    "debut": -1,
+    "fin": 8.4,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   }
+  ],
+  "_cartes": "cartes.py (titre + diapos FR, fond de l'original) ; ordre = superposition (la dernière dessus) ; fondus de sortie 8,4-8,9 / 50,3-50,8 / 70,0-70,6 comme l'original"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
 }
