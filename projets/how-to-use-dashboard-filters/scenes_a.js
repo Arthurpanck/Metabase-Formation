@@ -53,7 +53,7 @@ module.exports = (M) => {
       const page = P();
       await page.getByRole('heading', { name: /Aperçu e-commerce/ }).first().waitFor({ timeout: 30000 });
       await widget('Emplacement').waitFor({ timeout: 30000 });
-      await page.getByText('Q2 2025', { exact: true }).first().waitFor({ timeout: 30000 });
+      await page.getByText(/^[QT]2 2025$/).first().waitFor({ timeout: 30000 });
       await charge(1500);
       // curseur garé hors champ : souris au bord droit (hors des cartes), curseur factice caché jusqu'au 1er mouvement (14,9)
       await M.moveTo(M.cfg.viewport.w - 4, 380, 0.05);

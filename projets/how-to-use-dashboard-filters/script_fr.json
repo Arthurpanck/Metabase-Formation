@@ -1,0 +1,254 @@
+{
+ "_doc": "Doublage FR de « How to use dashboard filters | Getting started with Metabase » (299,3 s, voix féminine), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 14-15 et 18-19 regroupées en une réplique). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale (texte_oral quand c'est utile). Adaptations à l'écran : partie 1 sur l'exemple « Aperçu e-commerce » (filtres « Fournisseur », « Période », « Catégorie », « Emplacement ») ; « starting June » = « à partir du 1er juin » (écran : 1 juin 2026 – jour de la prise, aucune année dite) ; « California » = la Californie (l'écran n'affiche que « CA ») ; « demographics tab » = onglet « Démographie ». « this little dashboard » = « Tableau de bord formidable ». En 0.65 la connexion automatique est proposée (bouton « Connexion automatique ») au lieu d'être faite d'office : la réplique 102,04 cite le bouton ; « undo this auto-wiring » = « Annuler » de la notification. Pas d'engrenage sur la pastille en mode édition : « click on the filter gear icon » devient « clique sur « Catégorie » » (la pastille). « pick time » = « Sélecteur de date », filtre nommé « Créé le » ; « filter settings » d'un filtre de date (pas d'onglet titré) = « les paramètres du filtre » ; trimestre choisi à l'écran : T2 2027 (+3 ans), non dit à la voix. Le filtre produit s'appelle « Titre » ; recherche « shoes » (dit tel quel) ; « filter operation » = « Opérateur de filtre » → « Contient » ; « Une seule valeur », « Toujours exiger une valeur », valeur par défaut Gizmo. Aucun chiffre lu à la voix (format anglais à l'écran). L'oratrice ne se nomme pas. Écrit en voyant les 64 planches de travail/how-to-use-dashboard-filters/contexte/ et NOTES_A/B/C.md.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour à tous !"
+  },
+  {
+   "t": 1.4,
+   "texte": "Voyons les filtres de tableau de bord."
+  },
+  {
+   "t": 4.32,
+   "texte": "D'abord, un exemple pour les voir à l'œuvre."
+  },
+  {
+   "t": 8.12,
+   "texte": "Les voici, en haut."
+  },
+  {
+   "t": 10.1,
+   "texte": "Rien n'est encore filtré."
+  },
+  {
+   "t": 12.1,
+   "texte": "Les filtres sont vides."
+  },
+  {
+   "t": 14.42,
+   "texte": "Prenons le filtre de date, « Période » : à partir du 1er juin.",
+   "texte_oral": "Prenons le filtre de date, période : à partir du premier juin."
+  },
+  {
+   "t": 19.72,
+   "texte": "Les cartes ont changé."
+  },
+  {
+   "t": 21.78,
+   "texte": "Autres chiffres de commandes, et le graphique combiné suit ma plage de dates."
+  },
+  {
+   "t": 27.56,
+   "texte": "Je peux aussi filtrer par catégorie de produit."
+  },
+  {
+   "t": 32.58,
+   "texte": "Nouveaux chiffres."
+  },
+  {
+   "t": 34.32,
+   "texte": "Ces barres n'ont plus que deux catégories."
+  },
+  {
+   "t": 38.26,
+   "texte": "Même si la catégorie n'est pas une dimension de la plupart des graphiques, tous sont filtrés : le filtre est relié aux données."
+  },
+  {
+   "t": 48.3,
+   "texte": "Les filtres valent pour tous les onglets. Ici, « Emplacement » : la Californie."
+  },
+  {
+   "t": 54.68,
+   "texte": "Et dans l'onglet « Démographie », la carte ne montre que les résultats de la Californie."
+  },
+  {
+   "t": 61.42,
+   "texte": "Bien, créons un tableau de bord, avec des filtres."
+  },
+  {
+   "t": 65.74,
+   "texte": "Voici mon « Tableau de bord formidable », sur la base d'exemple."
+  },
+  {
+   "t": 70.54,
+   "texte": "Ajoutons un filtre de catégorie de produit, comme celui du tableau de bord d'exemple."
+  },
+  {
+   "t": 77.18,
+   "texte": "Cliquez sur « Modifier le tableau de bord », sur l'entonnoir, puis « Texte ou catégorie »."
+  },
+  {
+   "t": 83.82,
+   "texte": "Le type de filtre détermine les champs connectables et l'apparence du filtre."
+  },
+  {
+   "t": 90.5,
+   "texte": "Un nom plus parlant."
+  },
+  {
+   "t": 92.6,
+   "texte": "Puis, sur chaque carte, je choisis la « Colonne à filtrer »."
+  },
+  {
+   "t": 98.8,
+   "texte": "Première carte : je prends « Category »."
+  },
+  {
+   "t": 102.04,
+   "texte": "« Connexion automatique » : Metabase relie les cartes ayant ce champ."
+  },
+  {
+   "t": 107.22,
+   "texte": "Je peux « Annuler » si besoin, mais c'est bien pratique avec beaucoup de cartes."
+  },
+  {
+   "t": 113.68,
+   "texte": "Metabase n'a pas trouvé la catégorie dans la dernière carte : je la connecte moi-même."
+  },
+  {
+   "t": 120.22,
+   "texte": "Vérifiez bien la connexion sur chaque carte."
+  },
+  {
+   "t": 123.9,
+   "texte": "« Terminé »."
+  },
+  {
+   "t": 124.98,
+   "texte": "Je sauvegarde, et voyons ce filtre en action."
+  },
+  {
+   "t": 128.78,
+   "texte": "Je choisis une catégorie : les données changent."
+  },
+  {
+   "t": 132.64,
+   "texte": "Parfois, une carte doit ignorer le filtre."
+  },
+  {
+   "t": 136.32,
+   "texte": "Cet anneau à une seule catégorie ne dit rien."
+  },
+  {
+   "t": 139.9,
+   "texte": "Mieux vaut lui garder toutes les catégories, et filtrer le reste du tableau de bord."
+  },
+  {
+   "t": 146.76,
+   "texte": "Je modifie le tableau de bord, clique sur « Catégorie » et déconnecte la carte."
+  },
+  {
+   "t": 153.02,
+   "texte": "La carte déconnectée ne change plus avec la catégorie, mais le reste, si."
+  },
+  {
+   "t": 158.86,
+   "texte": "Passons au filtre de date."
+  },
+  {
+   "t": 160.98,
+   "texte": "J'ajoute un filtre « Sélecteur de date », je le nomme « Créé le », je choisis la colonne et je connecte."
+  },
+  {
+   "t": 168.76,
+   "texte": "Je sauvegarde et j'essaie."
+  },
+  {
+   "t": 171.62,
+   "texte": "Ce filtre propose des périodes comme « 7 derniers jours », à la différence de la plage de dates de l'exemple."
+  },
+  {
+   "t": 179.98,
+   "texte": "Pour changer son apparence, modifiez le tableau de bord et, dans les paramètres du filtre, choisissez « Trimestre et année »."
+  },
+  {
+   "t": 189.8,
+   "texte": "Le filtre a changé d'allure. Pensez au type de filtre le plus utile à votre tableau de bord."
+  },
+  {
+   "t": 196.62,
+   "texte": "Pour un rapport trimestriel, un filtre par trimestre est plus logique qu'un choix « 7 derniers jours »."
+  },
+  {
+   "t": 204.56,
+   "texte": "On peut aussi régler la logique du filtre."
+  },
+  {
+   "t": 207.78,
+   "texte": "Disons que je cherche les commandes de chaussures."
+  },
+  {
+   "t": 211.78,
+   "texte": "J'ajoute vite un filtre « Titre », sur le titre des produits."
+  },
+  {
+   "t": 218.76,
+   "texte": "Je pourrais cocher les chaussures une à une, mais c'est long."
+  },
+  {
+   "t": 224.92,
+   "texte": "Je change plutôt la logique."
+  },
+  {
+   "t": 227.54,
+   "texte": "Dans les paramètres du filtre, je choisis « Contient »."
+  },
+  {
+   "t": 232.24,
+   "texte": "Voici un champ de saisie : je filtre les titres qui contiennent shoes."
+  },
+  {
+   "t": 237.68,
+   "texte": "Regardez les résultats dans ce tableau."
+  },
+  {
+   "t": 240.92,
+   "texte": "Enfin, je peux exiger que ce tableau de bord reste filtré."
+  },
+  {
+   "t": 245.6,
+   "texte": "Par exemple, un tableau de bord sur un client, avec son nom, son activité, ses paiements, n'a de sens qu'avec un filtre client."
+  },
+  {
+   "t": 255.46,
+   "texte": "Un filtre peut devenir obligatoire."
+  },
+  {
+   "t": 258.2,
+   "texte": "Prenons le filtre « Catégorie »."
+  },
+  {
+   "t": 261.36,
+   "texte": "Dans les paramètres du filtre : « Une seule valeur », puis « Toujours exiger une valeur »."
+  },
+  {
+   "t": 268.26,
+   "texte": "Il faut donc une valeur par défaut : Gizmo."
+  },
+  {
+   "t": 272.3,
+   "texte": "Le filtre a changé."
+  },
+  {
+   "t": 274.5,
+   "texte": "« Une seule valeur », et aucun moyen de le retirer."
+  },
+  {
+   "t": 278.44,
+   "texte": "Ce tableau de bord devient un rapport de synthèse par catégorie de produit."
+  },
+  {
+   "t": 284.4,
+   "texte": "Les filtres vont bien plus loin."
+  },
+  {
+   "t": 287.08,
+   "texte": "Les placer dans des cartes de texte, les lier pour qu'un filtre dépende d'un autre, ou mettre à jour un filtre d'un clic sur un graphique."
+  },
+  {
+   "t": 298.44,
+   "texte": "Et bien plus encore."
+  }
+ ]
+}
