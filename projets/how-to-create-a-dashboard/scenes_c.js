@@ -94,7 +94,7 @@ module.exports = (M) => {
     const page = P();
     const ok = await page.waitForFunction(() => window.__pdf, null, { timeout: 25000 }).then(() => true).catch(() => false);
     const r = ok ? await page.evaluate(() => window.__pdf) : null;
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mb-pdf-'));
+    const dir = path.join(os.tmpdir(), 'mb-pdf-012'); fs.mkdirSync(dir, { recursive: true });   // écrasé à chaque prise
     if (r && r.b64) {
       try {
         const f = path.join(dir, 'export.pdf');
@@ -278,25 +278,31 @@ module.exports = (M) => {
       const copie = carte('Commandes par mois').nth(1);
       await hoverAt(244.25, copie, { ox: 0.5, oy: 0.45, dur: 0.8 });
       await hoverAt(245.75, copie, { ox: 0.55, oy: 0.5, dur: 1.2 });
-      await at(246.7); anchor(246.7);
+      // GARDE (prise en retard) : si at() rend la main tout de suite, l'anchor suivant tombe au même instant réel que le
+      // précédent et le montage fige l'image prise à cet instant, qui contient déjà le début de l'action suivante ; une courte
+      // pause avant l'anchor garde l'état voulu à l'écran (sans effet sur le tempo : l'anchor est pris après la pause)
+      await at(246.7); await sleep(M.DEBUG ? 0 : 300); anchor(246.7);
       log('défilement', await molette(-1500, 6));   // retour en haut (246,7 → 247,0)
       anchor(247.0);
       await hoverAt(247.75, sauvegarder(), { dur: 0.75 });
       await clickAt(248.05, sauvegarder(), { dur: 0.1 });
+      // quitter tout de suite la place du bouton : en lecture, c'est celle du bouton Metabot (infobulle « Discuter avec Metabot »)
+      await hoverAt(248.4, null, { xy: { x: 1290, y: 330 }, dur: 0.3 });
       await crayon().waitFor({ timeout: 20000 });
       await charge(8);
-      anchor(248.3); await shot('enregistre');
+      anchor(248.5); await shot('enregistre');
     },
 
     // 248,3 → 264,0 s — « …and I want to show you something else, that here we can export this dashboard as a PDF, or this tab
     // actually only, so we can see how it looks », « you can share it with your clients or with your managers or colleagues »
     async c_export() {
       const page = P();
-      await hoverAt(248.7, null, { xy: { x: 1300, y: 560 }, dur: 0.5 });
+      await hoverAt(248.85, null, { xy: { x: 1300, y: 560 }, dur: 0.3 });
       await at(248.9); anchor(248.9);
       log('défilement', await molette(700, 10));   // 3e rangée (248,9 → 249,3)
+      await sleep(M.DEBUG ? 0 : 300);
       anchor(249.4); await shot('bas_de_page');
-      await at(250.2); anchor(250.2);
+      await at(250.2); await sleep(M.DEBUG ? 0 : 500); anchor(250.2);   // GARDE (voir 246,7) : 3e rangée encore à l'écran (essai2/3)
       log('défilement', await molette(-1500, 6));   // retour en haut (250,3 → 250,5)
       anchor(250.5);
       await hoverAt(251.6, null, { xy: { x: 1290, y: 600 }, dur: 0.9 });
@@ -384,10 +390,11 @@ module.exports = (M) => {
       await hoverAt(294.1, carte('Ce tableau de bord porte sur les ventes').first(), { ox: 0.75, oy: 0.6, dur: 0.5 });
       await hoverAt(294.75, sauvegarder(), { dur: 0.6 });
       await clickAt(294.9, sauvegarder(), { dur: 0.1 });
+      await hoverAt(295.2, null, { xy: { x: 1180, y: 260 }, dur: 0.25 });                  // hors de la place du bouton Metabot
       await crayon().waitFor({ timeout: 20000 });
-      anchor(295.0); await shot('lecture');
+      anchor(295.3); await shot('lecture');
       const ca = carte("Chiffre d'affaires et commandes dans le temps").first();
-      await hoverAt(295.5, ca, { ox: 0.5, oy: 0.3, dur: 0.5 });
+      await hoverAt(295.6, ca, { ox: 0.5, oy: 0.3, dur: 0.3 });
       await hoverAt(296.2, ca, { ox: 0.93, oy: 0.08, dur: 0.6 });
       const opts2 = ca.getByLabel(/^Plus d.options$/).first();
       await clickAt(296.7, opts2, { dur: 0.3 });
