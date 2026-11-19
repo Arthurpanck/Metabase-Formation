@@ -18,7 +18,7 @@
     "fenetre_haut": 118,
     "zoom_point_fixe": true,
     "ecart_ancres_min": 0.02,
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard, CSS = (px-209, py-118) x 1698/1502 ; Z3 décalé à droite (bouton « … » 0.65 plus près du bord)",
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard, CSS = (px-209, py-118) x 1698/1502 ; Z3 décalé à droite (bouton « … » 0.65 plus près du bord) ; QA : Z3 sort à 29,5-30,0 (fenêtre « Ajouter cette question à un tableau de bord » 0.65 plus large que le champ zoomé), Z2 sort juste avant la coupe de 23,52",
     "zooms": [
       [
         12.87,
@@ -32,8 +32,8 @@
       [
         19.74,
         20.35,
-        23.49,
         23.51,
+        23.52,
         140,
         428,
         1.732
@@ -41,8 +41,8 @@
       [
         27.7,
         28.3,
-        30.15,
-        30.67,
+        29.5,
+        30.0,
         1650,
         0,
         1.732

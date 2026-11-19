@@ -1263,3 +1263,48 @@ Tokens des sous-agents : Analyse 198 k ; Traducteur 110 k ; Voix 90 k ; QA 201 k
 Pas de face cam ni de barre du navigateur (voulu) ; voix anonyme (pas de « Thomas ») ; « Colonnes d'infobulle supplémentaires » au lieu de « Additional tooltip metrics » ; question 1 avec la liste préremplie (0.65) ; coupe à 89,07 s directement vers l'éditeur (l'original montre d'abord 2 s de la question 2) ; variations semaine / semaine des infobulles à quelques dixièmes de l'original ; dates au format 0.65 (« avril 26 – mai 2, 2015 ») et nombres au format anglais comme l'original ; noms de colonnes de la base d'exemple en anglais (« Account → Country », « Moyenne de Payment ») ; silences de 6,5 s (18-25 s) et 4 s (55-59 s) sur une image fixe, le texte adapté étant plus court ; infobulle finale gardée jusqu'à 194 s (l'original la perd à 193 s).
 
 **Piste** : `grille()` pourrait vivre dans `moteur.js` (M.grille) et imposer elle-même un écart ≥ `ecart_ancres_min`, ou `composer.py` pourrait accepter une paire d'ancres marquée « coupe » quel que soit l'écart.
+
+## 34. « New in Metabase 53: Save questions in dashboards » (036, 1 min 20) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4`, 79,53 s (= original), 1080p, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr). Consigne particulière respectée : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce en l'air (l'original n'en contenait pas, vérifié par le QA sur la transcription `medium`) ; « Subscribe » et sa flèche **effacés** de la carte de fin (`carte_fin.py`).
+
+L'original est un **montage de clips** (8 coupes franches, voix continue, bulle face cam de 0 à 74 s) : enregistrer une question dans un tableau de bord depuis la fenêtre d'enregistrement, l'ajouter depuis le panneau d'édition, l'ajouter à un tableau de bord depuis une collection, puis « Move questions into their dashboards » sur la collection Examples. La fonction existe telle quelle en 0.65 (API `GET /api/collection/:id/dashboard-question-candidates`, `POST …/move-dashboard-question-candidates`).
+
+### Temps par phase (horloge murale, 19/11/2026, départ ≈ 20:43 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~1 min 40 (→ 20:44:40) | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (4 faux zooms) → 5 zooms ×1,732 remesurés par SIFT, 8 coupes, storyboard : 14 phrases / 38 sous-segments, 69 actions à 4 i/s, échelle d'interface (barre 46 px ↔ 52 px CSS) | **Analyse** (Sonnet 5.5, `medium`) | 12 min 37 (20:44:40 → 20:57:17) | 0:14 |
+| En parallèle : Metabase 0.65.6.1 neuf (miroir), configuration FR, glossaire ; `preparer_donnees.py` (12 collections, 4 tableaux de bord, 9 questions, contenu d'exemple traduit, annulation du déplacement par API testée) ; carte de fin ; 8 explorations `--debug` des écrans 0.65 (panneau « Ajouter des questions », fenêtre d'enregistrement, sélecteur, « Ajouter au tableau de bord », menu de collection, traduction « ${ 0 } ») | principal | ~15 min (20:45 → 21:00) | 0:17 |
+| Scénario : 9 plans, 5 essais `--debug` (emplacement par défaut instable, « Ajouter au tableau de bord », attente sur « Nos analyses »), TERMINÉ ×2 dont `--explore` après `--reset` + compte neuf ; `contexte_ecran.py` | principal | 13 min 35 (21:00 → 21:13:35) | 0:30 |
+| Traduction voyante : 15 répliques + 20 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 13 (21:13:44 → 21:15:57) | 0:32 |
+| En parallèle : viewport 1698×954 à dpr 1,4, zooms dans `config.json`, 2 essais `--debug` (second clic sur le champ d'emplacement) | principal | 3 min (→ 21:19:14) | 0:35 |
+| Voix : test sur la réplique 1, 14 autres en une passe, assemblage (décalage max +0,10 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 14 (21:19:20 → 21:20:34), en parallèle de la prise 1 | — |
+| Prises 1 à 3 : retard de 70 s (mises en place des coupes hors tempo → `M.recaler` après chaque coupe), attente de 30 s sur un texte de pagination, prise 3 (retard max 4 s) ; rendu (2 min 24) | principal | 12 min (21:19:32 → 21:31:30) | **0:48 (première version livrable)** |
+| Contrôle qualité : 24 clics et 8 coupes mesurés à 30 i/s (tous à ±0,35 s sauf 2), zooms, artefacts, voix `medium`, volume | **QA** (Opus 5.5, `high`) | 5 min 42 (21:31:45 → 21:37:27) | 0:54 |
+| Corrections QA : défilements (une ancre par pas de molette, distance = hauteur réelle 903 px), tableau de bord affiché après le dézoom (`okFin`), sortie anticipée du zoom 3, fenêtre « Déplacer… » gardée jusqu'à la coupe (réponse retardée), sortie du zoom 2 ; prises 4 (emplacement perdu → vérification + second choix), 5 (ancre non croissante corrigée dans `anchors.json`), 6 ; 3 rendus ; contrôle par bandes EN/FR à 4 i/s | principal | 17 min (21:37:40 → 21:54:30) | 1:11 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES, commit, push sur la branche puis sur `main` | principal | ~5 min | **≈ 1 h 16** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (vidéo courte).
+
+Tokens des sous-agents : Analyse 267 k ; Traducteur 120 k ; Voix 84 k ; QA 203 k.
+ElevenLabs : 15 répliques en une prise, aucune régénération ; ≈ 940 caractères envoyés, compteur **58 192 → 58 604 (+412)** sur 131 000 (offre Creator ; compteur en retrait du texte envoyé, comme en v22).
+
+### Ce qui a marché
+- **Un plan par coupe** (`coupe()`) : page ouverte entre deux ancres de la grille 30 i/s, nettoyage par API entre les plans (le T3 redevient vide avant le 2ᵉ enregistrement, comme dans le clip de l'original), puis **`M.recaler`** : chaque plan repart à l'heure de l'original. Coupes à ±0,25 s.
+- Fonction 0.53 présente en 0.65 sans changement de fond ; seuls des clics en plus (« Éléments récents », choix d'« Exemples », « Ventes ») faits vite pour garder les actions principales à leur instant.
+- **Annulation de « Déplacer les questions dans leurs tableaux de bord »** par `PUT /api/card/:id {"dashboard_id": null, "collection_id": …}` dans `--reset` : prises répétables.
+- Contenu d'exemple traduit en reprenant les tables de noms des vidéos 001/002/014 (aucune nouvelle traduction à inventer).
+- Viewport tiré de l'échelle d'interface de l'original (1698×954 à dpr 1,4, capture 2376 px qui tient dans Xvfb 2400) : fenêtres et menus à la même taille relative que dans l'original.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v28 »)
+1. Retard cumulé de 70 s : les mises en place des coupes (goto, attentes, API) consomment l'horloge du tempo → `M.recaler(b)` après chaque coupe.
+2. `getByText(/^1 - 25 sur \d+$/).waitFor().catch()` : 30 s perdues sans erreur à chaque ouverture de collection.
+3. Pluriel de la traduction 0.65 jamais rempli (« Déplacer ces ${ 0 } questions… », même avec `{0}`) → nombre réel injecté par `corrigerTraduction`.
+4. Emplacement proposé à l'enregistrement **instable** (Nos analyses, dernier tableau de bord ou dernière collection selon l'historique) → champ visé par son nom, choix explicite, vérification et second essai (une prise perdue : question enregistrée dans le T3).
+5. Défilement « en bonds » et en avance : la molette demandait 1 600 px pour 903 px réels → distance réelle et une ancre par pas.
+6. Ancre non croissante (survol à 53,5 après l'ancre 53,7 de fin de sauvegarde) : corrigée dans `anchors.json` et dans le scénario, sans nouvelle prise.
+
+### Reste imparfait
+Pas de bulle face cam ; T3 déjà en mode édition au début du plan 3,4 s (l'original y passe à 4,5 s) ; « Éléments récents » sans les collections de l'original (Feature usage, 2024-Q3, Campaigns) ; emplacement proposé « Indicateurs de l'entreprise » au lieu de « Our analytics » à 45,8 s ; 22 questions déplacées au lieu de 20 ; collection « Usage analytics » absente (Pro) ; « Bien démarrer » dans la barre latérale ; infobulles natives (nom tronqué du T3, « Déplacer, mettre à la corbeille… ») et message « Enregistré / Ajouter ceci à un tableau de bord » ; une image sans voile vers 70,0 s (fondu 0.65 entre les deux fenêtres « Déplacer… ») ; noms de colonnes en anglais (« Orders », « Created At ») ; données 2025-2029.

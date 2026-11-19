@@ -59,9 +59,14 @@ module.exports = (M) => {
   /** défilement progressif de la page (molette) entre t0 et t1 */
   async function defiler(t0, t1, dy, xy) {
     await at(t0); anchor(t0);
-    const n = 8;
-    for (let i = 0; i < n; i++) { await P().mouse.wheel(0, dy / n); await sleep(M.DEBUG ? 20 : (t1 - t0) * 1000 / n); }
-    await sleep(200); anchor(t1);
+    // QA : pas fins, une ancre par pas (le défilement suit l'original de t0 à t1, sans bonds ni avance)
+    const n = 16;
+    for (let i = 0; i < n; i++) {
+      await P().mouse.wheel(0, dy / n); await sleep(M.DEBUG ? 20 : Math.max(40, (t1 - t0) * 1000 / n - 10));
+      anchor(t0 + (i + 1) * (t1 - t0) / n);
+    }
+    await sleep(150);
+    log('défilement', t0, '→', t1, 'scrollTop', await P().evaluate(() => Math.max(...[...document.querySelectorAll('*')].map(e => e.scrollTop))));
   }
   /** champ « Où souhaitez-vous enregistrer ceci ? » (sa valeur par défaut varie : dernier emplacement utilisé ou consulté) */
   const champEmplacement = () => dialogue().getByRole('button', { name: 'Où souhaitez-vous enregistrer ceci ?' });
@@ -105,7 +110,8 @@ module.exports = (M) => {
     await clickAt(t.ok, ok, { dur: 0.1 });
     await page.getByText(/Vous êtes en train d.éditer ce tableau de bord/).waitFor({ timeout: 20000 });
     await page.getByTestId('dashcard').first().waitFor();
-    await sleep(500); anchor(t.ok + 0.5);
+    anchor(t.ok + t.okFin);   // QA : l'original garde la fenêtre pendant le dézoom ; le tableau de bord n'arrive qu'à t.ok + okFin
+    await sleep(500); anchor(t.ok + t.okFin + 0.4);
     await shot('dans_t3');
   }
 
@@ -161,7 +167,7 @@ module.exports = (M) => {
       await coupe(10.9, ADHOC, attendreQuestion, css(1500, 600));
       await shot('question');
       await hoverAt(11.6, boutonSauvegarder(), { dur: 0.6 });
-      await enregistrerDansT3({ depuis: 'Nos analyses', save: 12.1, dSave: 0.1, champA: 13.25, champ: 13.6, recents: 14.2, t3: 15.2, select: 16.1, okA: 16.75, ok: 17.15 });
+      await enregistrerDansT3({ depuis: 'Nos analyses', save: 12.1, dSave: 0.1, champA: 13.25, champ: 13.6, recents: 14.2, t3: 15.2, select: 16.1, okA: 16.75, ok: 17.15, okFin: 0.75 });
     },
 
     // ------------------------------------------------------------------ 18,75 → 23,52 : collection « Expérience chatons »
@@ -213,7 +219,18 @@ module.exports = (M) => {
       await clickAt(26.2, ex, { dur: 0.2 });
       const selc = dialogue().getByRole('button', { name: /Sélectionner cette collection/ });
       await clickAt(26.6, selc, { dur: 0.35 });
-      await dialogue().getByText('Exemples', { exact: true }).first().waitFor(); anchor(26.7);
+      // vérifier que le champ affiche bien Exemples (prise 4 : clic perdu, question partie dans le T3) ; sinon refaire le choix
+      const champOk = champEmplacement().filter({ hasText: 'Exemples' });
+      try { await champOk.waitFor({ timeout: 3000 }); }
+      catch (e) {
+        log('emplacement non pris en compte : nouveau choix');
+        if (!(await page.getByRole('button', { name: /Sélectionner cette collection/ }).count())) await champEmplacement().click();
+        await page.getByRole('dialog').filter({ visible: true }).last().getByText('Nos analyses', { exact: true }).first().click(); await sleep(400);
+        await page.getByRole('dialog').filter({ visible: true }).last().getByText('Exemples', { exact: true }).first().click(); await sleep(400);
+        await page.getByRole('button', { name: /Sélectionner cette collection/ }).click();
+        await champOk.waitFor();
+      }
+      anchor(26.7);
       await hoverAt(27.2, ok, { dur: 0.45 });
       await clickAt(27.4, ok, { dur: 0.1 });
       const plus = page.getByLabel(/Déplacer, mettre à la corbeille/).first();
@@ -259,9 +276,9 @@ module.exports = (M) => {
       await page.getByText('Abonnement le plus récent', { exact: true }).first().waitFor({ timeout: 10000 }).catch(() => {});
       await sleep(300); anchor(35.95); await shot('exemples');
       await hoverAt(36.5, null, { xy: css(652, 460), dur: 0.6 });
-      await defiler(36.85, 38.25, 1600);
+      await defiler(36.85, 38.25, 1000);
       await shot('bas');
-      await defiler(39.5, 40.0, -1600);
+      await defiler(39.5, 40.0, -1000);
       await hoverAt(40.6, null, { xy: css(655, 470), dur: 0.5 });
       await hoverAt(44.0, null, { xy: css(332, 950), dur: 1.2 });
     },
@@ -277,8 +294,8 @@ module.exports = (M) => {
         await attendreQuestion();
       }, css(1704, 228));
       await hoverAt(45.0, boutonSauvegarder(), { dur: 0.5 });
-      await enregistrerDansT3({ depuis: 'Exemples', save: 45.65, dSave: 0.1, champA: 47.0, champ: 47.65, recents: 48.4, t3: 49.65, select: 50.85, okA: 52.25, ok: 52.4 });
-      await hoverAt(53.5, null, { xy: css(1300, 800), dur: 0.8 });
+      await enregistrerDansT3({ depuis: 'Exemples', save: 45.65, dSave: 0.1, champA: 47.0, champ: 47.65, recents: 48.4, t3: 49.65, select: 50.85, okA: 52.25, ok: 52.4, okFin: 1.1 });
+      await hoverAt(54.0, null, { xy: css(1300, 800), dur: 0.8 });
     },
 
     // ------------------------------------------------------------------ 61,1 → 73,6 : ranger la collection Exemples
@@ -290,8 +307,8 @@ module.exports = (M) => {
         await sleep(300);
       }, css(1348, 440));
       await shot('exemples');
-      await defiler(62.1, 62.5, 1600);
-      await defiler(63.1, 63.6, -1600);
+      await defiler(62.1, 62.5, 1000);
+      await defiler(63.1, 63.6, -1000);
       const plus = page.getByRole('button', { name: 'ellipsis icon', exact: true }).first();
       await hoverAt(65.0, plus, { dur: 0.6 });
       await clickAt(65.2, plus, { dur: 0.1 });
@@ -309,10 +326,11 @@ module.exports = (M) => {
       await dep2.waitFor(); await dialogue().getByText('Aperçu e-commerce').first().waitFor();
       await sleep(200); anchor(70.1); await shot('apercu');
       await hoverAt(70.6, null, { xy: css(960, 600), dur: 0.5 });
+      // l'original garde la fenêtre (traitement en cours) jusqu'à la coupe de 73,6 : réponse du déplacement retardée
+      await page.route(/move-dashboard-question-candidates/, async (r) => { await sleep(M.DEBUG ? 0 : 2200); await r.continue(); });
       await hoverAt(71.75, dep2, { dur: 1.0 });
       await clickAt(72.1, dep2, { dur: 0.1 });
-      await dialogue().waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
-      anchor(72.4); await shot('deplacees');
+      await shot('deplacees');
     },
 
     // ------------------------------------------------------------------ 73,6 → 79,5 : « Aperçu e-commerce », fondu vers la carte de fin
