@@ -543,3 +543,43 @@ ElevenLabs : **1 422 crédits** (compteur 37 930 → 39 352, offre Creator) : 67
 
 ### Reste imparfait (QA, mineur)
 Logo de fin fixe (l'original anime ses points) ; curseur visible pendant les temps morts où l'original le masque ; survol de « Tax » au lieu de « Created At » vers 158,6 s ; couleurs des trimestres après l'échange des dimensions différentes de l'original (automatiques).
+
+## 17. Premier short vertical : « How to build a donut chart in less than 45 seconds » (010, 40 s) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Un graphique en anneau en moins de 45 secondes - FR (doublage Clémence).mp4`, **1080×1920**, 40,05 s (original 40,05 s), -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` extrait pour l'occasion.
+
+### Temps par phase (horloge murale, 19/11/2026, départ = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vidéo (Git LFS), vérification de doublon sur `main`, aperçu, lancement de `installer.sh` | principal (Opus 5.5, effort de la session, non réglé explicitement) | 1 min 10 | 0:01 |
+| Analyse : planches, transcription corrigée, storyboard (20 actions à 4 i/s, 22 plans caméra mesurés à 10 i/s + SIFT, géométrie de la fenêtre portrait) | **Analyse** (Sonnet 5.5, `medium`) | 7 min 27 | 0:09 |
+| En parallèle : Metabase 0.65.6.1 neuf, configuration FR, glossaire, `preparer_donnees.py` (modèle SQL « Commandes »), options verticales de `composer.py`, exploration du parcours 0.65 en `--debug --explore` | principal | ~8 min | 0:09 |
+| Scénario (`scenes.js`, une seule scène par phrase), TERMINÉ ×2 | principal | 6 min 40 | 0:16 |
+| Traduction voyante : 12 répliques + 16 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 39 | 0:19 |
+| En parallèle : prise 1 (TERMINÉ du premier coup), carte titre (`carte_intro.py`), rendu muet de contrôle (68 s), comparaison | principal | ~4 min | 0:20 |
+| Voix : test réplique 1, 11 répliques, contrôle clip par clip, assemblage, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 02 | 0:22 |
+| En parallèle : prises 2 et 3 (infobulle absente, puis tempo perdu après la mise en place, voir plus bas) | principal | ~3 min | 0:23 |
+| Rendu 1 avec la voix (`rendu_parallele.py`, 4 segments) | principal | 1 min 10 | **0:24 (première version livrable)** |
+| Contrôle qualité : tempo de 20 actions (±0,2 s), zooms, fondus, voix, logo | **QA** (Opus 5.5, `high`) | 5 min 56 | 0:31 |
+| Corrections QA (zooms, 4 répliques recalées sans crédit, logo et fondu de fin, `comparer.py`), rendu 2 (69 s) | principal | 1 min 50 | 0:32 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~4 min | **≈ 0 h 36** |
+
+Tokens des sous-agents : Analyse 199 k ; Traducteur 133 k ; Voix 90 k ; QA 175 k.
+ElevenLabs : **188 crédits** (compteur 39 352 → 39 540, offre Creator) : 12 répliques, une prise chacune, aucune régénération. Les 12 textes font 428 caractères : le compteur décompte moins que la longueur brute (non expliqué, à surveiller).
+
+### Ce qui a marché
+- **Mesurer la géométrie avant tout.** L'Analyse a vu que la fenêtre de l'original est un navigateur **en portrait** (966×1602 px dans le cadre, rapport 0,60). Viewport 1000×1658 CSS (même rapport), Xvfb 2400×2700 : la mise en page 0.65 se replie comme l'original (pas de légende à côté de l'anneau, panneau de réglages au tiers), et les 5 zooms ×1,66 entrent dans le format `zooms` existant. La caméra par images-clés envisagée au départ n'a pas servi (retirée avant commit).
+- **Données recréées en modèle SQL littéral** avec les totaux exacts de l'original (jeu « Superstore » absent de la base d'exemple) : 8 lignes suffisent, puisque seuls les agrégats sont montrés.
+- **Exploration en `--debug --explore` pendant l'analyse** : parcours 0.65 complet (sélecteur de données, Résumer, Camembert, format, Affichage) connu avant de lire le storyboard, scénario écrit d'un seul jet.
+- **Corrections QA sans crédit** : répliques recalées puis réassemblées, rendu de 69 s.
+
+### Problèmes nouveaux et corrections (voir PIÈGES « Ajouts v11 »)
+1. `composer.py` ne savait sortir qu'en 1920×1080 sur fond clair : options génériques **`montage.sortie`** ([1080, 1920]), **`montage.fond`** et **`fin_logo.fond`**, **`fin_logo.motif`** (motif de points de l'original), **`fin_logo.logo_retard` / `logo_fondu`** (fond uni d'abord, logo ensuite), **`montage.zoom_courbe: "sortie"`** (zoom rapide puis ralenti, comme les shorts). Défauts inchangés : les anciens projets rendent à l'identique.
+2. `comparer.py` mettait toutes les vignettes en 480×270 : il suit maintenant les proportions de l'original (270×480 pour un short).
+3. **Prise 2 sans tempo** : une mise en place lente (≈ 20 s, processeur partagé avec Whisper du sous-agent Voix) a consommé l'horloge ; `at()` rendait la main tout de suite et le survol final (4 s dans l'original) s'est figé sur son arrivée au montage. `M.recaler(0)` avant `anchor(0)` (piège v4, oublié ici) et une durée réelle minimale pour le survol final.
+4. **Infobulle absente** (prise 1) : survol posé au bord intérieur de l'anneau (rayon estimé d'après le `svg`, plus grand que l'anneau). Viser 0,75 × le demi-côté du `svg`.
+5. `detecter_zooms.py` ne trouve rien sur un short (prévu pour du 16:9) : zooms mesurés par différences d'images à 10 i/s et SIFT par le sous-agent Analyse.
+
+### Reste imparfait (QA, mineur)
+« Région » dit ≈ 1 s avant son clic ; curseur qui quitte l'interrupteur ≈ 0,4 s tôt (32,2 s) ; une image « Chargement… » vers 6,5 s (l'original montre aussi un écran vide) ; curseur flèche (et non texte) sur « Nombre de décimales » ; « libellés » prononcé « libellées » ; total « €2 297 201 » (symbole devant le nombre : choix de Metabase).

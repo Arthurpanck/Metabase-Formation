@@ -25,7 +25,7 @@
   "zooms": [
    [
     4.75,
-    5.5,
+    5.25,
     6.55,
     7.4,
     "auto",
@@ -34,7 +34,7 @@
    ],
    [
     9.6,
-    10.6,
+    10.15,
     11.65,
     12.7,
     "auto",
@@ -43,25 +43,25 @@
    ],
    [
     12.7,
-    13.5,
-    14.4,
-    15.3,
+    13.3,
+    14.7,
+    15.5,
     "auto",
     null,
     1.66
    ],
    [
     20.8,
-    21.65,
+    21.3,
     27.85,
-    29.0,
-    390,
+    28.6,
+    440,
     564,
     1.66
    ],
    [
-    33.75,
-    34.6,
+    33.8,
+    34.3,
     37.9,
     38.4,
     700,
@@ -76,10 +76,20 @@
   ],
   "fin_logo": {
    "debut": 37.45,
-   "fondu": 0.55,
+   "fondu": 0.45,
    "fond": "#EBF5F9",
    "pas": 64,
-   "rayon": 21
+   "rayon": 21,
+   "logo_retard": 0.35,
+   "logo_fondu": 0.5,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
   },
   "cartes": [
    {
@@ -88,7 +98,9 @@
     "fin": 3.65,
     "fondu": 0.45
    }
-  ]
+  ],
+  "zoom_courbe": "sortie",
+  "_qa": "corrections QA : entrées de zooms raccourcies + courbe « sortie » (l'original part vite), sortie du zoom 3 à 14,7-15,5, zoom 4 sorti à 28,6 et centré x 440, logo de fin au motif de l'original, apparu après le fond uni"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

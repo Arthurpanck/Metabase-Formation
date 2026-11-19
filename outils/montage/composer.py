@@ -111,11 +111,17 @@ def ease(p):
     return 4 * p ** 3 if p < .5 else 1 - (-2 * p + 2) ** 3 / 2
 
 
+# montage.zoom_courbe = "sortie" : zoom qui part vite et ralentit (ease-out cubique, comme les shorts Metabase) ;
+# défaut "douce" = accélère puis ralentit (ease-in-out)
+_eo = lambda p: 1 - (1 - min(1, max(0, p))) ** 3
+ease_zoom = _eo if mt.get('zoom_courbe') == 'sortie' else ease
+
+
 def camera(tau):
     """returns scale (out px per CSS px), left, top of window, zoom factor e (0..1)"""
     for a, b, c, d, cx, cy, z in ZOOMS:
         if a <= tau <= d:
-            e = ease((tau - a) / (b - a)) if tau < b else (1 - ease((tau - c) / (d - c)) if tau > c else 1)
+            e = ease_zoom((tau - a) / (b - a)) if tau < b else (1 - ease_zoom((tau - c) / (d - c)) if tau > c else 1)
             sz = K0 * z
             p0 = (OX + K0 * cx, OY + K0 * cy)
             if POINT_FIXE:  # le point (cx, cy) garde sa place à l'écran (sémantique de detecter_zooms : « point fixe »)
@@ -209,26 +215,34 @@ def dessiner_titres(out, tau, sur_fenetre=False):
 POL = A.polices
 
 
-def logo_points(dr, x, y, pas=20, r=7):
-    """logo de points (bleu plein / pâle), motif fixe ; (x, y) = centre du point en haut à gauche de la grille"""
-    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+def logo_points(dr, x, y, pas=20, r=7, motif=None):
+    """logo de points (bleu plein / pâle) ; (x, y) = centre du point en haut à gauche de la grille.
+    motif = liste de lignes ("x" plein, "o" pâle, "." vide) ; défaut : motif historique (o en damier plein / pâle)"""
+    strict = motif is not None
+    motif = motif or ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
     for i, ligne in enumerate(motif):
         for j, ch in enumerate(ligne):
             if ch != '.':
                 cx, cy = x + j * pas, y + i * pas
-                col = (80, 158, 227) if ch == 'x' or (ch == 'o' and (i + j) % 2 == 0) else (190, 215, 240)
+                plein = ch == 'x' or (not strict and ch == 'o' and (i + j) % 2 == 0)
+                col = (80, 158, 227) if plein else (190, 215, 240)
                 dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
 
 
-# ---------- écran de fin (optionnel) : montage.fin_logo = {"debut": t, "fondu": 0.8, "pas": 30, "rayon": 10}
-# logo de points centré sur le fond, après le fondu de fin de la fenêtre (montage.fondu_fin)
+# ---------- écran de fin (optionnel) : montage.fin_logo = {"debut": t, "fondu": 0.8, "pas": 30, "rayon": 10,
+#   "fond": "#RRGGBB", "motif": ["..o..", ...] (voir logo_points), "logo_retard": s, "logo_fondu": s}
+# logo de points centré sur le fond, après le fondu de fin de la fenêtre (montage.fondu_fin) ; avec logo_retard, l'image
+# passe d'abord au fond uni, puis le logo apparaît en fondu (logo_fondu, défaut 0,4 s) logo_retard s après « debut »
 FIN = mt.get('fin_logo')
 if FIN:
     from PIL import Image, ImageDraw
     pas_, ray_ = FIN.get('pas', 30), FIN.get('rayon', 10)
     fond_fin = BG if not FIN.get('fond') else np.broadcast_to(_hex(FIN['fond']), (H, W, 3))
     im = Image.new('RGB', (W, H)); im.paste(Image.fromarray(np.ascontiguousarray(fond_fin.astype(np.uint8)[..., ::-1])))
-    logo_points(ImageDraw.Draw(im), W // 2 - 2 * pas_, H // 2 - int(2.5 * pas_), pas_, ray_)
+    FIN_FOND = np.asarray(im, np.float32)[..., ::-1].copy()
+    mot_ = FIN.get('motif')
+    nl, nc = (len(mot_), max(len(l) for l in mot_)) if mot_ else (6, 5)
+    logo_points(ImageDraw.Draw(im), W // 2 - int((nc - 1) / 2 * pas_), H // 2 - int((nl - 1) / 2 * pas_), pas_, ray_, mot_)
     FIN_IMG = np.asarray(im, np.float32)[..., ::-1].copy()
 INTRO = mt.get('intro')
 INTRO_GEL = None
@@ -439,7 +453,12 @@ def compose(frame, tau):
     out = compose_base(frame, tau)
     if FIN and tau >= FIN['debut']:
         k = min(1.0, (tau - FIN['debut']) / FIN.get('fondu', 0.8)) if FIN.get('fondu', 0.8) > 0 else 1.0
-        out = np.clip(FIN_IMG * k + out.astype(np.float32) * (1 - k), 0, 255).astype(np.uint8)
+        fin = FIN_IMG
+        if FIN.get('logo_retard') is not None:   # fond uni d'abord, logo ensuite
+            u = (tau - FIN['debut'] - FIN['logo_retard']) / max(1e-3, FIN.get('logo_fondu', 0.4))
+            u = min(1.0, max(0.0, u))
+            fin = FIN_FOND * (1 - u) + FIN_IMG * u
+        out = np.clip(fin * k + out.astype(np.float32) * (1 - k), 0, 255).astype(np.uint8)
     if ANNOT:
         out = np.clip(dessiner_annotations(out.astype(np.float32), tau), 0, 255).astype(np.uint8)
     if INTRO and tau < INTRO['fin']:
