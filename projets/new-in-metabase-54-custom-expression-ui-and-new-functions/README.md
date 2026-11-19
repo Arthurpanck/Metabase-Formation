@@ -1,6 +1,6 @@
 # New in Metabase 54: Custom expression UI and new functions (017) → « Nouveautés de Metabase 54 : éditeur d'expressions et nouvelles fonctions »
 
-Livrée : `videos_fr/Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions - FR (doublage Clémence).mp4` (71,6 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres ; prise 3, après QA). Détail : `docs/RETEX.md` §22.
+Livrée : `videos_fr/Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions - FR (doublage Clémence).mp4` (71,6 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres ; prise 3, après QA). Détail : `docs/RETEX.md` §24.
 
 | Fichier | Rôle |
 |---|---|

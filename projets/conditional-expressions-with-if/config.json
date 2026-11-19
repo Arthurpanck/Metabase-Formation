@@ -1,0 +1,71 @@
+{
+  "titre": "New in Metabase 53: Conditional expressions with if",
+  "source": "videos_en/018_Intermediaire_New_in_Metabase_53_Conditional_expressions_with_if.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1552,
+    "h": 808
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/",
+  "montage": {
+    "duree": 32.9,
+    "fenetre_largeur": 1605,
+    "fenetre_haut": 123,
+    "zoom_point_fixe": true,
+    "zooms": [
+      [
+        13.8,
+        14.1,
+        22.55,
+        22.9,
+        35,
+        806,
+        1.949
+      ]
+    ],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px (193,957) du storyboard rapporté à la fenêtre (x 157, y 123, 1605 px) × 1552/1605",
+    "ecart_ancres_min": 0.02,
+    "fond": "#ECF5FA",
+    "intro": {
+      "fin": 7.5,
+      "fondu": 0.3,
+      "surtitre": "Nouveau dans Metabase 53",
+      "titre": [
+        "Expressions",
+        "conditionnelles",
+        "avec if"
+      ],
+      "zone": [
+        30,
+        140,
+        540,
+        520
+      ],
+      "position": [
+        930,
+        124
+      ],
+      "echelle": 1.75,
+      "style": {
+        "taille_titre": 112
+      }
+    },
+    "_intro": "carte de titre FR à la place de la face cam plein cadre (0-7,2 s) ; la bulle face cam (7,4-32,9 s) n'est pas reproduite"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  },
+  "utilisateur": {
+    "prenom": "Alex",
+    "nom": "Y."
+  }
+}
