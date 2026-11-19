@@ -338,7 +338,52 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | « Click and drag to draw rectangle. » / « Release mouse to finish drawing. » en anglais près du curseur | aide de Leaflet.draw non traduite par Metabase 0.65 | écart mineur, noté |
 | La voix cite « Ajouter une dimension » alors que l'écran affiche « Ajouter un regroupement » | le « + » d'une ligne de « Regrouper par » a un aria-label différent de son infobulle ; le vérificateur accepte l'aria-label | citer l'**infobulle**, vue sur une capture `--explore` prise pendant le survol (une régénération ici) |
 | Le « + » d'une ligne de « Regrouper par » est hors cadre, le curseur sort de l'image | au survol, la ligne (« Regroupement en classes automatique ») déborde du panneau à droite | `bouton.scrollIntoViewIfNeeded()` après le survol de la ligne, viser `ox: 0.3` |
-## Ajouts v25 (vidéo 028 « New in Metabase 55: New ways to visualize », Metabase 0.65.6.1)
+## Ajouts v25 (vidéo 034 « New in Metabase 51: Add time grouping to your dashboards », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Ligne « Modifié il y a quelques secondes par … » sous le titre du tableau de bord en prise, malgré l'attente de son opacité 0 | elle réapparaît à chaque chargement après un `PUT` (`--reset`) | la masquer : `element.style.visibility = 'hidden'` dans un `MutationObserver` (`masquerRevision`, `projets/new-in-metabase-51-add-time-grouping-to-your-dashboards/scenes.js`) |
+| Fenêtre collée au bas de l'image, sans marge ni coins arrondis | viewport calculé sur la hauteur visible jusqu'au bas du cadre | hauteur = largeur × h / w de `fenetre_ref` (ici 1502×845 → 1600×900) ; vérifier le bas de la fenêtre sur une image de l'original |
+| Mesures inconnues d'un tableau de bord d'exemple ancien (« Number of orders » jusqu'à 3 600 par mois…) | cartes de l'original sans éditeur visible | comparer les séries de l'original aux agrégations possibles par API (`/api/dataset`, somme, nombre, cumul) sur la période décalée ; la base d'exemple 0.65 = original + 3 ans au jour près |
+| Coupe entre deux états d'un même tableau de bord (avec / sans filtre) | montage de l'original | deux tableaux de bord identiques créés par `preparer_donnees.py`, `goto` entre `anchor(t-0,04)` et `anchor(t)` |
+| « Connexion automatique » : cartes reliées 0,6 s après l'original | requêtes de connexion lentes en prise | attendre le message « … a été connecté automatiquement … » puis `anchor()` |
+| Option du sélecteur de colonne introuvable par « Created At » | elle s'appelle « Created At: Mois » (avec l'unité) | `getByText(/^Created At: Mois$/)` |
+| Infobulle « Sélectionner… » au survol du bouton « Connecter à » | libellé tronqué | écart mineur, noté |
+## Ajouts v26 (vidéo 032 « New in Metabase 56: Filters on dashboard cards and in headings », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Filtre de carte affiché en icône « entonnoir 1 » au lieu de « Trimestres : Exclure 3 sélections » | carte trop étroite pour titre + libellé du filtre | viewport à l'échelle de l'original (mesurer une barre d'interface, ici 1380×896) et titres courts ; contrôle en `--debug` |
+| Créer un filtre **sur une carte** ou **dans un en-tête** par l'API | — | paramètre dans `dashboard.parameters` + `parameter_mappings` habituels, et `inline_parameters: ["id"]` sur le dashcard (carte ou en-tête virtuel `display: "heading"`) ; exclusion de trimestres : `"default": "exclude-quarters-2-3-4"` |
+| `getByText(...).first()` jamais visible (libellé de filtre, légende) | Metabase garde des copies cachées des textes (mesure de largeur) | `.filter({ visible: true }).first()` |
+| Entonnoir « Ajouter un filtre » d'une carte en édition introuvable par son nom | `img "filter icon"`, infobulle hors de l'arbre d'accessibilité | survoler la carte (`data-testid="dashcard"` filtré par son titre), puis `getByRole('img', {name: 'filter icon'})` |
+| « Catégorie : 2 sélections » déjà rempli au début de l'essai suivant | valeurs de filtre mémorisées par utilisateur | compte neuf **à chaque essai** `--debug`, pas seulement à chaque prise |
+| Infobulle « Discuter avec Metabot (Ctrl+E) » après « Sauvegarder » | le bouton apparaît sous le curseur | `moveTo` dans la marge juste après le clic |
+| Surtitre de la carte de titre invisible | couleur par défaut `#509EE3` ≈ fond bleu `#4F9CE2` | `montage.intro.style.couleur_surtitre` (`#FFFFFF`), `taille_surtitre` |
+| « Merci d'avoir regardé » dans la transcription de la voix FR, à la fin | hallucination de Whisper sur un silence numérique | vérifier le niveau du signal (−91 dB) avant d'y voir une réplique |
+## Ajouts v27 (vidéo 027 « New in Metabase 51: Add more context in your tooltips », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Titre automatique « métriques 5 par Account → Country » | traduction officielle 0.65 de `${ 0 } metric` : « métrique ${ 0 } » / « métriques ${ 0 } » | `corrigerTraduction` (v15) avec une table `msgid → msgstr` : `'${ 0 } metric': ['${ 0 } métrique', '${ 0 } métriques']` (`projets/new-in-metabase-51-add-more-context-in-your-tooltips/scenes.js`) |
+| Infobulle d'un graphique à une seule série alors que l'original (0.51) y montre les autres métriques | 0.65 : « Colonnes d'infobulle supplémentaires » vide par défaut | `visualization_settings."graph.tooltip_columns"` = clés de colonnes `'["name","avg"]'`… dans l'ordre voulu des puces |
+| `column_settings` (décimales, devise, format de date) sans effet | clé écrite `json.dumps(["name", n])` = `'["name", "n"]'` (espace) ; Metabase attend `'["name","n"]'` | `json.dumps([...], separators=(',', ':'))` |
+| « Colonnes d'infobulle supplémentaires » absente de l'onglet « Affichage » d'une courbe | la section ne propose que les colonnes **non affichées** : avec toutes les séries sur l'axe Y, elle disparaît | retirer d'abord des séries (onglet « Données »), comme l'original |
+| Croix d'une série de l'axe Y introuvable après un premier retrait | le bouton de la ligne devient `grabber icon #XXXXXX Nom chevrondown icon ellipsis icon close icon` | regex tolérante `( chevrondown icon)?` |
+| Survol d'une « cellule » qui ouvre la fiche d'un **en-tête** du tableau | `getByTestId('cell-data')` compte aussi les en-têtes (6 premières pour 6 colonnes) | `nth((ligne + 1) * ncol + col)` |
+| 1,7 s de page blanche puis « Chargement… » à une coupe pourtant encadrée par `grille(t)` | `grille()` (v22) pose deux ancres à 0,027 s d'écart ; avec `ecart_ancres_min: 0.03`, la 2ᵉ est ignorée | `montage.ecart_ancres_min: 0.02` avec `grille()` ; vérifier la coupe sur la vidéo rendue (6 i/s) |
+| Infobulle parasite d'une barre voisine en allant vers la roue « Visualisation » | trajet en arc du curseur au travers des barres | sortir par le haut du graphique, puis descendre le long de l'axe Y |
+| Infobulle d'une barre 0,7 s trop tôt | le curseur entre dans une barre haute pendant son trajet | arrivée = instant d'apparition de l'infobulle dans l'original, `dur` court (0,5 s) |
+| Données d'un CSV public importé dans l'original (entonnoir e-commerce) | absent de la base d'exemple | Postgres frère, données **recréées semaine par semaine** d'après les étiquettes de l'original (visiteurs, appareils, %), métriques `share` / `count-where` ; fixer les semaines dont l'infobulle montre une variation (`preparer_donnees.py` de 027) |
+## Ajouts v28 (vidéo 026 « Highlight one bar in a bar chart », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Zooms convertis à côté de leur cible | `fenetre_ref` du storyboard faux ([36, 0, 1848, 948] au lieu de 132-1787 × 57-1021 px) | mesurer soi-même la fenêtre au repos (pixels blancs sur une ligne et une colonne d'une image hors zoom) avant de convertir les centres en px CSS |
+| Séries de l'« Axe Y » introuvables par `listitem` | en 0.65, chaque série est un `button` « grabber icon #XXXXXX <nom> ellipsis icon close icon » ; un « chevrondown icon » s'y ajoute après le retrait d'une série | regex `^grabber icon #[0-9A-F]{6} <nom>( chevrondown icon)? ellipsis icon close icon$` ; pastille = `button` `/^#[0-9A-F]{6}$/`, croix = `button` « close icon » de la série |
+| Survol sur la mauvaise ligne d'un tableau étroit | `cellule()` gardait les cellules des colonnes voisines (distance < largeur de l'en-tête) : deux y par ligne, l'indice 2 tombait sur la 2ᵉ ligne | distance < demi-largeur, y arrondis puis dédoublonnés (`projets/highlight-one-bar-in-a-bar-chart/scenes.js`) |
+| Formule tapée 4 à 6 s trop tôt (zoom ouvert sur une expression déjà finie) | instants de saisie « approx » du storyboard (« expression complète à 102,5 » au lieu de 108,4) | relever début et fin de chaque saisie à 4 i/s ; le QA les mesure image par image |
+| Fenêtre « Expression personnalisée » hors du zoom de l'original | en 0.65 elle s'ouvre **sous** le « + » du Résumer (l'original l'ouvrait en haut) | recalculer le point fixe pour centrer la vue sur la fenêtre : `P = (f·c − S) / (f − 1)` (c = centre voulu, S = centre de l'écran), borné au viewport |
+| « s''évaluer » dans l'aide de CountIf | apostrophe doublée de la traduction 0.65.6.1 | `corrigerTraduction()` (v15) au début du scénario, avant le premier `goto` |
+| « Guizmos » lu « guizmousse » | le s final d'un mot anglais au pluriel est prononcé | `texte_oral` sans le s (« Guizmo ») : le pluriel français est muet |
+| Whisper `medium` entend « orgasmo » pour « Hors Guizmo » | élision normale (h muet) mal transcrite | contrôler avec `small` et `large-v3` (« Orgizmo ») avant de régénérer : clip gardé |
+## Ajouts v29 (vidéo 028 « New in Metabase 55: New ways to visualize », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Passages face cam plein cadre au milieu de la vidéo (4 passages, voix continue) | rien à rejouer dans Metabase | carte de titre `montage.intro` puis cartes de section PNG au même style (`projets/new-in-metabase-55-new-ways-to-visualize/cartes/cartes.py`), coupes franches ; changer de tableau de bord **derrière** les cartes (`goto` pendant la carte, ancre à la fin) |

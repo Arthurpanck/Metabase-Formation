@@ -1,0 +1,542 @@
+{
+ "source": "videos_en/027_Intermediaire_New_in_Metabase_51_Add_more_context_in_your_tooltips.mp4",
+ "duree": 194.03,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 8.54,
+   "texte_en": "Hey, folks, this is Thomas from database, and today I want to demo you a cool new feature that I'm a big fan of, which was released with the 51 version."
+  },
+  {
+   "t": 9.44,
+   "fin": 24.22,
+   "texte_en": "So sometimes when we create data assets like charts or dashboards, we are always in this fight between not making it too cluttered so that it's easy to parse, but still being able to provide some more context to the data."
+  },
+  {
+   "t": 24.8,
+   "fin": 31.2,
+   "texte_en": "So here I have some example data from our sample database, which visualizes the total revenue per country."
+  },
+  {
+   "t": 31.82,
+   "fin": 37.88,
+   "texte_en": "And if I look at those charts and sometimes I just want to have some more information on a certain data point."
+  },
+  {
+   "t": 38.02,
+   "fin": 47.92,
+   "texte_en": "So if I'm hovering over US, for example, I might want to understand how many orders have been made there, what's the average order value, what is the minimum of the payments that we have maximum and so on."
+  },
+  {
+   "t": 48.82,
+   "fin": 50.44,
+   "texte_en": "And that's something you can't do with tool tips."
+  },
+  {
+   "t": 50.8,
+   "fin": 59.64,
+   "texte_en": "So you could have done some stuff like that in the past already, but the cool feature that we added is that you can now customize what you display in your tool tips."
+  },
+  {
+   "t": 59.92,
+   "fin": 69.46,
+   "texte_en": "So if you go to the visualization settings, display, then I can actually choose what I want to have displayed in my tool tip here."
+  },
+  {
+   "t": 69.6,
+   "fin": 74.68,
+   "texte_en": "And you see as I add or remove stuff, this is then being added or removed from the tool tip."
+  },
+  {
+   "t": 75.72,
+   "fin": 78.18,
+   "texte_en": "So this is all about what's available in your data."
+  },
+  {
+   "t": 78.44,
+   "fin": 85.28,
+   "texte_en": "So the query result you have here, you can use any column in there in your tool tip information, which is pretty cool."
+  },
+  {
+   "t": 85.64,
+   "fin": 91.58,
+   "texte_en": "A place where this is super, super nice and useful is when we work with funnel data."
+  },
+  {
+   "t": 92.22,
+   "fin": 102.3,
+   "texte_en": "So here I brought you one example, also from some like data from the internet where I want to visualize a funnel through a website up to the checkout."
+  },
+  {
+   "t": 102.82,
+   "fin": 106.34,
+   "texte_en": "And I also want to be able to add some additional information as context."
+  },
+  {
+   "t": 107.32,
+   "fin": 111.2,
+   "texte_en": "And the problem is like, if I visualize it like that, that doesn't make any sense."
+  },
+  {
+   "t": 111.2,
+   "fin": 116.36,
+   "texte_en": "So I only want to be able to have those steps over time."
+  },
+  {
+   "t": 116.92,
+   "fin": 121.86,
+   "texte_en": "And if I do it like this, you would see now I'm actually seeing for each of the funnel steps."
+  },
+  {
+   "t": 122.2,
+   "fin": 127.34,
+   "texte_en": "So search would be the first step, then someone would go into the payment and then the payment confirmation."
+  },
+  {
+   "t": 127.92,
+   "fin": 131.22,
+   "texte_en": "And now I see a funnel over time, which is quite nice."
+  },
+  {
+   "t": 132.32,
+   "fin": 140.64,
+   "texte_en": "Now, if I'm hovering over things sometimes, if I'm looking at this funnel on a week by week basis, it could be that maybe the last week is not really over yet."
+  },
+  {
+   "t": 141.78,
+   "fin": 146.46,
+   "texte_en": "And I might want to have this context on how many users have been in that funnel at a certain date."
+  },
+  {
+   "t": 147.04,
+   "fin": 149.56,
+   "texte_en": "And this is where you can use this tool tip once more."
+  },
+  {
+   "t": 149.88,
+   "fin": 159.08,
+   "texte_en": "So if I go to display settings, now I can add some additional context like how many visitors have been there, how many desktop users, mobile users, and add those to the chart."
+  },
+  {
+   "t": 159.52,
+   "fin": 165.46,
+   "texte_en": "And now you see if I'm hovering over the categories, it will always highlight the current category."
+  },
+  {
+   "t": 165.62,
+   "fin": 169.1,
+   "texte_en": "Also you see the nicely week-over-week change automatically calculated there."
+  },
+  {
+   "t": 169.52,
+   "fin": 175.04,
+   "texte_en": "And I get some additional context like how many visitors have been there, how many of them have been desktop users, and so on."
+  },
+  {
+   "t": 175.12,
+   "fin": 179.12,
+   "texte_en": "So this sometimes happens to tell a story around the data points that we see."
+  },
+  {
+   "t": 179.84,
+   "fin": 187.26,
+   "texte_en": "And this can be a really useful tool if you can play with what information you want to display and what information you don't want to have in the tool tip."
+  },
+  {
+   "t": 188.2,
+   "fin": 189.5,
+   "texte_en": "So yeah, feel free to play with it."
+  },
+  {
+   "t": 189.58,
+   "fin": 191.06,
+   "texte_en": "I'm curious what your thoughts are."
+  },
+  {
+   "t": 191.3,
+   "fin": 193.28,
+   "texte_en": "So feel free to also send some feedback on that."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "changements_ecran": [
+  38.8,
+  54.6,
+  56.0,
+  57.0,
+  67.8,
+  69.2,
+  70.2,
+  72.4,
+  74.8,
+  75.4,
+  76.8,
+  91.0,
+  97.0,
+  139.0
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "curseur immobile (~410,430), graphique plein cadre",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 0
+  },
+  {
+   "t": 38.25,
+   "type": "survol",
+   "cible": "barre US (curseur ~137,357)",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 4,
+   "t_tooltip": 38.75,
+   "fin": 54.5,
+   "contenu_infobulle": "US: Total Revenue $769,903.90 / Orders 1,620 / Average of Payment 475.25 / Min of Payment 10.8 / Max of Payment 5,254",
+   "note": "les autres barres s'estompent; l'infobulle reste jusqu'a 54.5"
+  },
+  {
+   "t": 56.5,
+   "type": "survol",
+   "cible": "icone engrenage 'Visualization' (139,1057) en bas a gauche",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 6,
+   "t_clic": 56.8,
+   "note": "le curseur frole la barre US a 56.0 (infobulle fugitive); panneau (onglet Data) visible a 57.0"
+  },
+  {
+   "t": 57.75,
+   "type": "clic",
+   "cible": "onglet 'Display' du panneau",
+   "ecran": "Q1 barres Total Revenue par pays / panneau reglages",
+   "phrase": 7,
+   "t_clic": 57.9,
+   "note": "panneau Display visible a 58.0"
+  },
+  {
+   "t": 59.0,
+   "type": "survol",
+   "cible": "curseur promene sur les onglets Display (59.5), Data (60-60.5), Display (62.5-64)",
+   "ecran": "Q1 barres Total Revenue par pays / panneau Display",
+   "phrase": 7
+  },
+  {
+   "t": 65.0,
+   "type": "clic",
+   "cible": "croix de la puce 'Orders' (Additional tooltip metrics)",
+   "ecran": "Q1 barres Total Revenue par pays / panneau Display",
+   "phrase": 8,
+   "t_clic": 65.5
+  },
+  {
+   "t": 66.0,
+   "type": "clic",
+   "cible": "croix de la puce 'Max of Payment'",
+   "ecran": "Q1 barres Total Revenue par pays / panneau Display",
+   "phrase": 8,
+   "t_clic": 66.6
+  },
+  {
+   "t": 67.5,
+   "type": "survol",
+   "cible": "barre US",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 8,
+   "t_tooltip": 67.75,
+   "fin": 69.0,
+   "contenu_infobulle": "Total Revenue $769,903.90 / Average of Payment 475.25 / Min of Payment 10.8"
+  },
+  {
+   "t": 69.25,
+   "type": "clic",
+   "cible": "croix de la puce 'Min of Payment'",
+   "ecran": "Q1 barres Total Revenue par pays / panneau Display",
+   "phrase": 8,
+   "t_clic": 69.7
+  },
+  {
+   "t": 70.0,
+   "type": "survol",
+   "cible": "barre US",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 8,
+   "t_tooltip": 70.25,
+   "fin": 72.25,
+   "contenu_infobulle": "Total Revenue $769,903.90 / Average of Payment 475.25",
+   "note": "infobulle coupee 70.75-71.25 puis reaffichee"
+  },
+  {
+   "t": 72.5,
+   "type": "clic",
+   "cible": "champ 'Additional tooltip metrics' (placeholder 'Enter metric names')",
+   "ecran": "Q1 barres Total Revenue par pays / panneau Display",
+   "phrase": 8,
+   "t_clic": 72.75,
+   "note": "menu: Orders, Min of Payment, Max of Payment"
+  },
+  {
+   "t": 73.25,
+   "type": "clic",
+   "cible": "option 'Max of Payment' du menu",
+   "ecran": "Q1 barres Total Revenue par pays / panneau Display",
+   "phrase": 8,
+   "t_clic": 73.5,
+   "note": "puce Max ajoutee a 74.0; menu (Orders, Min) se ferme ~74.4"
+  },
+  {
+   "t": 74.5,
+   "type": "survol",
+   "cible": "barre US",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 8,
+   "t_tooltip": 74.75,
+   "fin": 75.25,
+   "contenu_infobulle": "Total Revenue $769,903.90 / Average of Payment 475.25 / Max of Payment 5,254"
+  },
+  {
+   "t": 75.5,
+   "type": "survol",
+   "cible": "barre MX",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 9,
+   "t_tooltip": 75.5,
+   "contenu_infobulle": "MX: Total Revenue $489,570.70 / Average of Payment 532.72 / Max of Payment 33,714.4",
+   "note": "lecture basse resolution des valeurs"
+  },
+  {
+   "t": 76.25,
+   "type": "clic",
+   "cible": "bascule Tableau (icone grille, ~911,1057) en bas au centre",
+   "ecran": "Q1 barres Total Revenue par pays",
+   "phrase": 10,
+   "t_clic": 76.6,
+   "note": "tableau visible a 76.75"
+  },
+  {
+   "t": 77.4,
+   "type": "survol",
+   "cible": "cellules du tableau (surbrillance: ligne BR/Min 77.5, RO 77.75-78.0, IT/Max 78.25, IN 78.75, US/Max 79.0, Total Revenue US 79.25) ... jusqu'a ~88",
+   "ecran": "Q1 barres Total Revenue par pays tableau + panneau Display",
+   "phrase": 10,
+   "note": "curseur promene, pas de clic; Done jamais clique sur Q1"
+  },
+  {
+   "t": 88.75,
+   "type": "coupe",
+   "cible": "coupe franche vers la 2e question (entonnoir) avec panneau Data ouvert (3 series, bouton Done)",
+   "ecran": "Q2",
+   "phrase": 11,
+   "note": "etat 3 series: reste d'une prise precedente"
+  },
+  {
+   "t": 90.9,
+   "type": "coupe",
+   "cible": "passage a l'editeur notebook ('Show Visualization' en haut): Home Page Table, jointure User Table, 6 metriques par semaine",
+   "ecran": "Q2 notebook",
+   "phrase": 12,
+   "note": "coupe ou clic 'Show Editor'; non determine"
+  },
+  {
+   "t": 92.75,
+   "type": "survol",
+   "cible": "puce de jointure 'User Table' (bulle '(click to open in new tab)')",
+   "ecran": "Q2 notebook",
+   "phrase": 12
+  },
+  {
+   "t": 96.0,
+   "type": "clic",
+   "cible": "bouton 'Visualize' (~44,223 dans vignette => ~130,640 px)",
+   "ecran": "Q2 notebook",
+   "phrase": 13,
+   "t_clic": 96.3,
+   "note": "graphique 6 series visible vers 97.5-98"
+  },
+  {
+   "t": 98.0,
+   "type": "attente",
+   "cible": "graphique lignes 6 series (valeurs absolues, axe 'x00,000.0%')",
+   "ecran": "Q2 6 series",
+   "phrase": 14
+  },
+  {
+   "t": 111.5,
+   "type": "clic",
+   "cible": "engrenage 'Visualization' en bas a gauche",
+   "ecran": "Q2 6 series",
+   "phrase": 15,
+   "t_clic": 112.0,
+   "note": "panneau Data visible a 112.25 (non releve a 4 i/s sur le curseur)"
+  },
+  {
+   "t": 113.75,
+   "type": "clic",
+   "cible": "croix de la serie 'Desktop Users'",
+   "ecran": "Q2 panneau Data",
+   "phrase": 15,
+   "t_clic": 114.1
+  },
+  {
+   "t": 114.5,
+   "type": "clic",
+   "cible": "croix de la serie 'Mobile Users'",
+   "ecran": "Q2 panneau Data",
+   "phrase": 15,
+   "t_clic": 114.8
+  },
+  {
+   "t": 115.25,
+   "type": "clic",
+   "cible": "croix de la serie 'Visitors'",
+   "ecran": "Q2 panneau Data",
+   "phrase": 16,
+   "t_clic": 115.5,
+   "note": "3 series en pourcentage a 115.75"
+  },
+  {
+   "t": 116.2,
+   "type": "clic",
+   "cible": "bouton 'Done' (bas du panneau)",
+   "ecran": "Q2 panneau Data",
+   "phrase": 16,
+   "t_clic": 116.6,
+   "note": "instant approximatif (planche 2 s)"
+  },
+  {
+   "t": 120.0,
+   "type": "survol",
+   "cible": "legende en haut: survol 'Search' (122) puis 'Payment Confirmation' (126, bulle 'Payment Confirmation'); les autres series s'estompent",
+   "ecran": "Q2 3 series",
+   "phrase": 17,
+   "note": "relevé a 2 s seulement"
+  },
+  {
+   "t": 132.0,
+   "type": "survol",
+   "cible": "premier point Search (~743,372)",
+   "ecran": "Q2 3 series",
+   "phrase": 19,
+   "t_tooltip": 132.25,
+   "fin": 133.25,
+   "contenu_infobulle": "February 8-14, 2015 / Payment Confirmation 0.7% -10.95% / Payment 10.7% +2.77% / Search 60.3% -0.3% (ligne Search en surbrillance)"
+  },
+  {
+   "t": 134.3,
+   "type": "survol",
+   "cible": "point Search ~ 19-25 avril (~1750,552)",
+   "ecran": "Q2 3 series",
+   "phrase": 19,
+   "t_tooltip": 134.5,
+   "fin": 136.0,
+   "contenu_infobulle": "April 19-25, 2015 / Payment Confirmation 0.2% +94.18% / Payment 2.4% -14.54% / Search 40.8% +1.02%"
+  },
+  {
+   "t": 137.5,
+   "type": "glisser",
+   "cible": "la pastille camera passe du coin bas droit vers le haut (centre ~1425,230) entre 136 et 140",
+   "ecran": "Q2 3 series",
+   "phrase": 19,
+   "note": "element de l'enregistreur, pas Metabase"
+  },
+  {
+   "t": 141.4,
+   "type": "survol",
+   "cible": "dernier point Search (~1850,555)",
+   "ecran": "Q2 3 series",
+   "phrase": 20,
+   "t_tooltip": 141.5,
+   "fin": 145.75,
+   "contenu_infobulle": "April 26 - May 2, 2015 / Payment Confirmation 0.1% -53.87% / Payment 2.8% +18.46% / Search 39.8% -2.48%"
+  },
+  {
+   "t": 146.9,
+   "type": "clic",
+   "cible": "engrenage 'Visualization'",
+   "ecran": "Q2 3 series",
+   "phrase": 21,
+   "t_clic": 147.2,
+   "note": "panneau Data visible 147.5"
+  },
+  {
+   "t": 148.0,
+   "type": "clic",
+   "cible": "onglet 'Display'",
+   "ecran": "Q2 panneau",
+   "phrase": 22,
+   "t_clic": 148.4,
+   "note": "panneau Display a 148.75: Goal line, Trend line, Show values on data points, Values to show (Some/All), Auto formatting (Auto/Compact/Full, Auto selectionne), Additional tooltip metrics (vide)"
+  },
+  {
+   "t": 150.5,
+   "type": "clic",
+   "cible": "champ 'Additional tooltip metrics'",
+   "ecran": "Q2 panneau Display",
+   "phrase": 22,
+   "t_clic": 150.75,
+   "note": "menu: Visitors, Desktop Users, Mobile Users"
+  },
+  {
+   "t": 152.0,
+   "type": "clic",
+   "cible": "option 'Visitors'",
+   "ecran": "Q2 panneau Display",
+   "phrase": 22,
+   "t_clic": 153.4
+  },
+  {
+   "t": 153.5,
+   "type": "clic",
+   "cible": "option 'Desktop Users'",
+   "ecran": "Q2 panneau Display",
+   "phrase": 22,
+   "t_clic": 155.1
+  },
+  {
+   "t": 155.25,
+   "type": "clic",
+   "cible": "option 'Mobile Users'",
+   "ecran": "Q2 panneau Display",
+   "phrase": 22,
+   "t_clic": 155.8,
+   "note": "3 puces a 156.0"
+  },
+  {
+   "t": 156.4,
+   "type": "clic",
+   "cible": "bouton 'Done'",
+   "ecran": "Q2 panneau Display",
+   "phrase": 22,
+   "t_clic": 156.9,
+   "note": "panneau ferme a 157.0-157.25 (instant a verifier)"
+  },
+  {
+   "t": 159.6,
+   "type": "survol",
+   "cible": "dernier point, serie Search",
+   "ecran": "Q2 3 series",
+   "phrase": 23,
+   "t_tooltip": 159.75,
+   "fin": 162.0,
+   "contenu_infobulle": "April 26 - May 2, 2015 / Payment Confirmation 0.1% -53.87% / Payment 2.8% +18.46% / Search 39.8% -2.48% (Search en surbrillance) / Visitors 3,821 / Desktop Users 2,505 / Mobile Users 1,316"
+  },
+  {
+   "t": 162.9,
+   "type": "survol",
+   "cible": "dernier point, serie Payment (~1848,885)",
+   "ecran": "Q2 3 series",
+   "phrase": 24,
+   "t_tooltip": 163.25,
+   "fin": 193.0,
+   "contenu_infobulle": "meme infobulle, ligne Payment en surbrillance; reste affichee jusqu'a la fin (curseur immobile)"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "notes_analyse": "STRUCTURE (194 s, aucun titre ni logo final ni fondu detecte; coupes franches).\nVideo = capture plein ecran macOS 1920x1080 (barre de menus Mac y0-18, barre d'onglets/URL/signets Chrome y18-108, page Metabase y110-1080, host stats.metabase.com, theme clair, UI EN). PAS une fenetre sur fond: fenetre_ref=[0,0,1920,1080] (le [0,0,1920,948] du detecteur est faux). Onglets: groupe 'Tool tip' + 3 onglets 'Question - Metabase'. Face cam ronde (diametre ~300 px) en bas a droite (x~1600-1900, y~745-1045) jusqu'a ~136 s, puis deplacee en haut (centre ~(1425,230)) jusqu'a la fin; pastille rouge d'enregistrement (x~1825-1880, y~450-565, chrono) toujours presente, suit le deplacement ~(1850,250) apres 2:18. Ce sont des incrustations de l'enregistreur a ne pas rejouer.\nZOOMS: aucun (detecteur: 0; verifie a l'oeil: aucun zoom camera). Pas de fondus.\nSCENES: A 0-38 intro, graphique barres statique (parole 0-37.9). B 38-56 survol US, infobulle 5 lignes. C 56.5-76.6 panneau Visualization>Display, retrait des puces Orders, Max, Min, ajout Max, infobulles 3/2/3 lignes. D 76.6-88.7 bascule en Tableau (20 lignes) et survol de cellules. E 88.75 coupe vers Q2 (entonnoir), 91 editeur notebook, 96.3 Visualize, 98-111 graphique 6 series (valeurs absolues). F 112-116.6 suppression de 3 series (Desktop, Mobile, Visitors) -> 3 series en %. G 120-146 legende/survols avec infobulle 3 lignes + variation hebdomadaire. H 147-157 Display: ajout Visitors, Desktop Users, Mobile Users aux infobulles; Done 156.9. I 159.75-194 infobulle 6 lignes sur le dernier point; fin statique (194 s), pas de carte finale.\nOBJETS DE DEPART A RECREER.\nQ1 'Account -> Country' (titre affiche '5 metrics by Account -> Country', source Sample Database / Invoices; titre auto): table Invoices (Sample Database) regroupee par Account -> Country; 5 agregations dans cet ordre de colonnes: Orders (Count), Total Revenue (somme de Payment, format $ ; valeurs en tableau '$' dans l'en-tete), Average of Payment, Min of Payment, Max of Payment; tri decroissant sur Total Revenue; 20 lignes (US, RO, MX, IT, FR, DE, PH, BR, RU, AU, IN, ES, GB, PL, AT, JO, UA, TH, CH, CZ). Valeurs lues (basse resolution): US 1620 / 769903.90 / 475.25 / 10.8 / 5254; RO 885 / 492927.10 / 556.98 / 10.8 / 5428; MX 919 / 489570.70 / 532.72 / 7.9 / 33714.4; IT 986 / 439263.00 / 445.5 / 7.9 / 4329; FR 846 / 354628.30 / 419.18 / 16.6 / 4137.5; DE 766 / 325599.90 / 425.06 / 31.1 / 6176.2; PH 605 / 301794.60 / 498.83 / 205.1 / 5138; BR 579 / 244067.70 / 421.53 / 234.1 / 9596.5; RU 430 / 240860.60 / 560.14 / 22.4 / 6411.1; AU 525 / 209540.00 / 399.12 / 16.6 / 2818 (lignes suivantes: IN 318/204903.20, ES 466/186900.50, GB 348/144828.90, PL 253/118770.10, AT 243/101836.30, JO 13/101454.80, UA 212/87523.50 ...). Visualisation: barres, axe X 'Account -> Country', axe Y 'Total Revenue' (une seule serie), 'Show values on data points' active, Auto formatting = Compact (etiquettes $769.9k), Goal line off. DEPART: Additional tooltip metrics = Orders, Average of Payment, Min of Payment, Max of Payment (infobulle: Total Revenue + 4 lignes dans l'ordre Orders, Average, Min, Max). Les chips apparaissent dans l'ordre Average, Min, Max, Orders. NB: l'original a des 'metrics' Metabase nommees; a reproduire par des agregations nommees.\nQ2 (titre '6 metrics by User Table - user_id -> Date: Week', breadcrumb 'Analytics Data Warehouse / uploads / Home Page Table + User Table'): donnees d'un entrepot analytique (tables importees 'Home Page Table' + 'User Table', 2014-12-28 a 2015-05, 18 semaines): jointure Home Page Table.user_id = User Table.User ID; 6 metriques: Payment Confirmation, Payment, Search (taux de conversion en %, 3 colonnes a ~0.1-0.8%, ~2-11%, ~40-60%), Visitors, Desktop Users, Mobile Users (comptes, ~1500-5600); regroupe par User Table - user_id -> Date: Week; ligne. Valeurs observees: Search 59.5,59.7,60.2,59.5,60.7,60.5,60.3,60.6,60.8 puis chute a 38.8,39.6,39.9,39.4,38.3,40.5,40.4,40.8,39.8 ; Payment 10.2,9.9,10.6,11.0,10.9,10.4,10.7,11.3,10.3 puis 3.0,3.1,2.8,2.4,2.7,2.4,2.8 (derniere 2.8 ; semaine 19-25 avr 2.4); Payment Confirmation 0.8,0.9,0.7,.. puis 0.3,0.1,0.2,0.1,... ; Visitors max 5,647, derniere semaine 3,821; Desktop derniere 2,505; Mobile derniere 1,316. Donnees de l'entonnoir = donnees televersees/externes (a fabriquer par script, ex. table SQLite/CSV) ; la chute est a la semaine du ~1 mars 2015. Etat de depart de la prise: 6 series affichees; variation semaine/semaine dans l'infobulle 3 series.\nTEXTES SAISIS: aucun (tout se fait par clics).\nIncertitudes: valeurs du tableau lues a basse resolution; instants 111-120 et 156.9 non releves a 4 i/s sur le curseur; survols legende 120-131 releves a 2 s; coupe 88.75/90.9 (clic Show Editor ou montage); version Metabase de l'original (UI EN, 51+) different de la version a filmer ; la face cam dans l'original recouvre le bord droit du graphique (derniere barre UA coupee)."
+}

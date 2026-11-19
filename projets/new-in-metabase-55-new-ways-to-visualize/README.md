@@ -1,6 +1,6 @@
 # New in Metabase 55: New ways to visualize (028) → « Nouveautés de Metabase 55 : de nouvelles façons de visualiser »
 
-Livrée : `videos_fr/Nouveautés de Metabase 55 - de nouvelles façons de visualiser - FR (doublage Clémence).mp4` (126,6 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §31.
+Livrée : `videos_fr/Nouveautés de Metabase 55 - de nouvelles façons de visualiser - FR (doublage Clémence).mp4` (126,6 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §35.
 
 L'original montre le **Visualizer** des cartes de tableau de bord (Metabase 55) en trois démos, séparées par des passages face cam plein cadre. La 0.65 a le même éditeur : « Visualiser autrement » → « Gérer les données » / « Ajouter plus de données », barre de types, « Paramètres », « Sauvegarder ».
 

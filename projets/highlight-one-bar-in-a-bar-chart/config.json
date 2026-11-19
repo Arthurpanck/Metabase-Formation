@@ -1,0 +1,134 @@
+{
+ "titre": "Highlight one bar in a bar chart | Metabase tutorial",
+ "source": "videos_en/026_Intermediaire_Highlight_one_bar_in_a_bar_chart_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1332,
+  "h": 776
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 219.0,
+  "fenetre_largeur": 1656,
+  "fenetre_haut": 57,
+  "fond": "#EAF3F9",
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    27.2,
+    27.6,
+    31.0,
+    31.4,
+    319.7,
+    326.9,
+    1.457
+   ],
+   [
+    48.0,
+    48.4,
+    50.3,
+    50.5,
+    625.1,
+    776.0,
+    1.975
+   ],
+   [
+    52.4,
+    52.5,
+    68.3,
+    68.9,
+    9.0,
+    59.4,
+    2.0
+   ],
+   [
+    90.1,
+    90.3,
+    91.4,
+    91.9,
+    1236.8,
+    117.3,
+    1.999
+   ],
+   [
+    104.2,
+    104.3,
+    112.7,
+    113.1,
+    279.0,
+    776.0,
+    1.809
+   ],
+   [
+    132.6,
+    132.7,
+    149.8,
+    150.5,
+    41.7,
+    182.1,
+    2.0
+   ],
+   [
+    158.4,
+    158.5,
+    160.3,
+    160.5,
+    -1.4,
+    777.5,
+    1.963
+   ],
+   [
+    161.6,
+    161.7,
+    171.4,
+    171.9,
+    25.3,
+    381.1,
+    2.0
+   ],
+   [
+    177.5,
+    177.6,
+    182.5,
+    183.2,
+    58.0,
+    262.9,
+    1.641
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur] ; point fixe mesuré par SIFT (sous-agent Analyse), rapporté à la fenêtre au repos de l'original (132-1787 x 57-1021 px) × viewport 1332x776",
+  "fondu_fin": [
+   213.4,
+   214.2
+  ],
+  "fin_logo": {
+   "debut": 214.2,
+   "fondu": 0.8
+  },
+  "cartes": [
+   [
+    -1,
+    5.65,
+    "cartes/titre.png",
+    0.25
+   ]
+  ],
+  "_cartes": "[debut, fin, image 1920x1080 (relative au projet), fondu_s] : cartes.py (titre FR)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}

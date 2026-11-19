@@ -1,0 +1,57 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 56: Filters on dashboard cards and in headings » (66,8 s ; voix EN jusqu'à 56,4 s, carte de fin muette), rejoué dans Metabase 0.65.6.1 en français, voix féminine. t = instant (s) dans la vidéo d'origine : début du sous-segment Whisper correspondant (phrases_detail de storyboard.json). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 6 planches de travail/<slug>/contexte/. Choix : « headings » = « titres » (glossaire officiel Heading → Titre ; l'écran parle de « cartes de titre ») ; « Metabase 56 » = nouveauté présentée (écran 0.65) ; valeurs Doohickey/Gadget et colonne Created At non citées (la voix d'origine ne les nomme pas, évite une mauvaise prononciation) ; silence de 33,4 à 37,6 s conservé (réglage des colonnes, « Terminé », « Sauvegarder ») ; « pick a date range » rendu par « une période » (choix « 12 derniers mois ») ; aucun appel à s'abonner / regarder / liker (absent de l'original).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Les filtres se placent en haut du tableau de bord. Depuis Metabase 56, aussi sur les cartes et les titres."
+  },
+  {
+   "t": 7.72,
+   "texte": "Ici, deux cartes ont déjà leur filtre."
+  },
+  {
+   "t": 10.68,
+   "texte": "Je choisis d'autres valeurs dans « Catégorie »,"
+  },
+  {
+   "t": 14.68,
+   "texte": "puis « Ajouter un filtre » : la carte n'affiche plus que celles-là."
+  },
+  {
+   "t": 19.92,
+   "texte": "On les ajoute en mode édition."
+  },
+  {
+   "t": 22.46,
+   "texte": "Les cartes ont un nouveau bouton « Ajouter un filtre », propre à chacune."
+  },
+  {
+   "t": 28.08,
+   "texte": "Et les titres aussi."
+  },
+  {
+   "t": 30.0,
+   "texte": "Je vous montre : j'ajoute un filtre à ce titre."
+  },
+  {
+   "t": 37.62,
+   "texte": "Je choisis une période."
+  },
+  {
+   "t": 39.82,
+   "texte": "Les deux cartes du haut n'affichent que cette période,"
+  },
+  {
+   "t": 44.16,
+   "texte": "car je les ai connectées à ce filtre."
+  },
+  {
+   "t": 47.58,
+   "texte": "Bien sûr, les deux s'appliquent : filtre du titre et filtres des cartes."
+  },
+  {
+   "t": 52.94,
+   "texte": "Voilà pour les filtres sur cartes et titres de Metabase 56."
+  }
+ ]
+}
