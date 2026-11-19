@@ -33,6 +33,19 @@ module.exports = (M) => {
     await at(t2); anchor(t2); await P().mouse.up();
   }
 
+  /** un pas de molette à l'instant t ; la grille virtualisée laisse des cellules vides le temps du rendu (QA) :
+   *  ancre avant le pas, attente du rendu, ancre 0,02 s plus loin -> le rendu tient dans une image */
+  async function pas(t, dy, g) {
+    await at(t); anchor(t);
+    await P().mouse.wheel(0, dy);
+    await P().waitForFunction(({ x, y }) => {
+      const pts = [[x, y], [x - 300, y + 120], [x - 500, y - 80]];
+      // une vraie cellule (texte court) sous chaque point, pas le conteneur de la grille
+      return pts.every(([a, b]) => { const e = document.elementFromPoint(a, b); const n = e ? (e.textContent || '').trim().length : 0; return n > 0 && n < 30; });
+    }, { x: g.x, y: g.y }, { timeout: 3000 }).catch(() => log('rendu de la grille non confirmé à', t));
+    await sleep(30); anchor(t + 0.02);
+  }
+
   return {
     // 0 → 16,25 s : accueil, Nouveau → Question, Sample Database → Orders
     async accueil() {
@@ -65,6 +78,7 @@ module.exports = (M) => {
       await clickAt(16.1, orders, { dur: 0.1 });
       await page.getByText('Choisissez une fonction ou une métrique').waitFor({ timeout: 20000 });
       anchor(16.25); await shot('editeur');
+      await vers(16.45, 190, 330, 0.2);   // l'original laisse le curseur où était « Orders », hors du champ de métrique (QA)
     },
 
     // 16,25 → 37,4 s : Somme de Subtotal par Created At: Année, Product → Category, User → State ; Visualiser
@@ -159,10 +173,10 @@ module.exports = (M) => {
       await shot('pivot');
       // 0.65 : options du tableau croisé derrière la petite roue de l'icône sélectionnée (étape en plus, rapide)
       const roue = page.getByRole('option', { name: /Tableau croisé dynamique/ }).getByRole('button', { name: 'gear icon' });
-      await hoverAt(47.9, roue, { dur: 0.4 });
-      await clickAt(48.3, roue, { dur: 0.1 });
+      await hoverAt(47.15, roue, { dur: 0.2 });   // options visibles à ≈ 47,55 s comme l'original (QA)
+      await clickAt(47.4, roue, { dur: 0.1 });
       await page.getByText('Afficher les totaux des lignes').waitFor({ timeout: 15000 });
-      await sleep(200); anchor(48.75); await shot('options');
+      await sleep(200); anchor(47.6); await shot('options');
     },
 
     // 48,8 → 95,5 s : lecture de la table, défilements, replis, « Afficher les totaux »
@@ -170,18 +184,19 @@ module.exports = (M) => {
       const page = P();
       await vers(52.0, 400, 232, 1.2);
       await hoverAt(54.0, pivot().getByText('2025', { exact: true }).first(), { dx: 160, dur: 1.2 });
+      await hoverAt(56.0, pivot().getByText('2025', { exact: true }).first(), { dur: 1.0 });   // année d'AK (QA)
       await hoverAt(58.0, page.getByRole('grid', { name: 'pivot-table-top-header' }).getByText('Doohickey', { exact: true }), { dur: 1.2 }); await shot('doohickey');
       await hoverAt(60.0, page.getByRole('grid', { name: 'pivot-table-top-header' }).getByText('Widget', { exact: true }), { dur: 1.2 });
       await vers(62.0, 480, 204, 1.2);
-      const tot = pivot().getByText('1,093.71', { exact: true }).first();
+      const tot = pivot().getByText(/^1.093,71$/).first();
       await hoverAt(64.0, tot, { dur: 1.2 }); await shot('totaux_lignes');
-      await hoverAt(65.5, pivot().getByText('4,893.08', { exact: true }).first(), { dur: 0.8 });
+      await hoverAt(65.5, pivot().getByText(/^4.893,08$/).first(), { dur: 0.8 });
       const grille = page.getByRole('grid', { name: 'pivot-table-body-grid' });
       const tl = await box(page.getByRole('grid', { name: 'pivot-table-top-header' }).getByText(/^Totaux des lig/), 0.5, 0.5);
       const g0 = await box(grille, 0.5, 0.35); const g = { x: tl.x, y: g0.y };
       await hoverAt(67.0, null, { xy: g, dur: 0.8 });
       // 68,4 → 69,3 : défilement jusqu'en bas (totaux généraux)
-      for (let i = 0; i < 10; i++) { await at(68.4 + i * 0.09); anchor(68.4 + i * 0.09); await page.mouse.wheel(0, 1500); }
+      for (let i = 0; i < 15; i++) await pas(68.4 + i * 0.06, 1000, g);
       await sleep(300); anchor(69.3); await shot('bas');
       const gt = page.getByText(/^Totaux généraux$|^Total général$/).first();
       const b = await box(gt).catch(() => null);
@@ -190,7 +205,7 @@ module.exports = (M) => {
       if (b) await hoverAt(71.6, null, { xy: { x: b.x + 260, y: b.y }, dur: 0.9 });
       await vers(73.3, 885, 445, 0.7);
       // 73,55 → 74,8 : retour en haut
-      for (let i = 0; i < 10; i++) { await at(73.55 + i * 0.12); anchor(73.55 + i * 0.12); await page.mouse.wheel(0, -1500); }
+      for (let i = 0; i < 15; i++) await pas(73.55 + i * 0.08, -1000, g);
       await sleep(300); anchor(74.8); await shot('haut');
 
       // replis / déplis : « − » de AK puis AL, « + » de AL puis AK
@@ -200,7 +215,8 @@ module.exports = (M) => {
       await hoverAt(76.25, null, { xy: await moins('AK'), dur: 0.25 });
       await clickAt(77.9, null, { xy: await moins('AK'), dur: 0.05 });
       await pivot().getByText('Totaux pour AK', { exact: true }).first().waitFor(); await shot('repli_ak');
-      await hoverAt(79.0, null, { xy: await moins('AL'), dur: 0.6 });
+      await vers(78.5, 440, 213, 0.4);   // quitte la ligne repliée : pas d'infobulle « Totaux pour AK » sur l'en-tête (QA)
+      await hoverAt(79.0, null, { xy: await moins('AL'), dur: 0.45 });
       await clickAt(79.95, null, { xy: await moins('AL'), dur: 0.05 }); await sleep(300); await shot('repli_al');
       await hoverAt(80.75, null, { xy: await plusTot('AL'), dur: 0.5 });
       await clickAt(81.1, null, { xy: await plusTot('AL'), dur: 0.05 }); await sleep(300);

@@ -883,3 +883,47 @@ ElevenLabs : **288 crédits** (compteur 44 374 → 44 662, offre Creator) : 17 r
 
 ### Reste imparfait (QA, mineur)
 Éditeur visible ≈ 0,25 s après l'original au clic « Colonne personnalisée » ; liste des conversions légèrement défilée (5 entrées au lieu de 3) ; l'aide de `text(value)` masque en partie « Terminé » (mise en page 0.65, comme l'original pour « Done ») ; infobulle « Auto-format » en anglais ; pas de face cam.
+
+## 25. « Pivot tables | Metabase tutorial » (024, 2 min 10) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Tableaux croisés dynamiques - FR (doublage Clémence).mp4`, 130,3 s (original 130,31 s), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà présent. Original filmé en Metabase ~0.38, **page plein cadre** (ni fenêtre, ni zoom, ni fondu, ni face cam).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 14:28:58 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, planche d'aperçu | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, `preparer_donnees.py` (aucun objet), instantané | principal, en parallèle de l'analyse | 2 min | 0:03 |
+| Exploration de l'interface FR (`--debug --explore`, 6 essais : éditeur, compartiments, roue des options, « … » du champ, repli, glisser-déposer) | principal, en parallèle de l'analyse | 7 min | — |
+| Analyse : planches, transcription, zooms (`detecter_zooms.py` : faux ; aucun zoom réel), storyboard : 17 phrases, 37 actions à 4 i/s | **Analyse** (Sonnet 5.5, `medium`) | 8 min 23 | 0:11 |
+| Scénario minuté (5 scènes, 3 essais `--debug`, TERMINÉ ×3), `contexte_ecran.py` | principal | 6 min | 0:17 |
+| Traduction voyante : 19 répliques + 32 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 36, en parallèle de la prise 1 | 0:21 |
+| Prise 1, rendu muet (3 min 35), contrôle côte à côte : coupe de 19,6 s ratée, fenêtre du champ restée ouverte | principal | 7 min | 0:24 |
+| Prise 2 ; voix : test sur la réplique 1, 18 autres, assemblage, transcription, LUFS | principal ; **Voix** (Haiku 5.5, `low`, 2 min 13, en parallèle) | 5 min | — |
+| Rendu avec la voix | principal | 4 min | **0:33 (première version livrable)** |
+| Contrôle qualité : 31 actions mesurées (28 à ±0,5 s), voix transcrite | **QA** (Opus 5.5, `high`) | 9 min 50 | 0:44 |
+| Corrections QA : fondu de fin, ancre de coupe, roue des options plus tôt, clip 13 découpé, clip 02 régénéré, nombres FR, infobulle ; prise 3, rendu ; défilements encore vides | principal | 12 min | 0:56 |
+| Prise 4, mesure des images vides dans la capture, `geler_vides.py`, rendu final, contrôle | principal | 7 min | 1:03 |
+| README, RETEX, PIÈGES, outil `assembler_voix.py`, commit, push sur main | principal | ~6 min | **≈ 1 h 09** |
+
+Tokens des sous-agents : Analyse 227 k ; Traducteur 143 k ; Voix 85 k ; QA 246 k.
+ElevenLabs : 19 répliques en une prise (≈ 1 345 caractères, 533 crédits décomptés : 47 616 → 48 149) puis **une régénération** (réplique 2, 74 caractères). Le compteur du compte est passé à 50 801 pendant la session : d'autres travaux l'utilisaient en même temps, le chiffre global n'est pas imputable à cette vidéo seule.
+
+### Ce qui a marché
+- **Exploration de l'interface pendant l'analyse** (comme la 017) : en 7 min, tous les sélecteurs du tableau croisé 0.65 étaient connus (`pivot_table icon`, roue de l'icône, `grabber icon <champ>`, `ellipsis icon`, grilles nommées par `aria-label` `pivot-table-top-header` / `pivot-table-body-grid`). Le scénario s'est écrit d'un trait sur le storyboard.
+- **Données identiques à l'original** : la base d'exemple 0.65.6.1 donne exactement les montants de 2016-2020 sous les années 2025-2029 (239,23 / 287,75… ; totaux généraux 1 448 188,17).
+- **Glisser-déposer dnd-kit** : `mouse.down`, 40 pas minutés, `mouse.up` à l'instant de dépôt de l'original ; viser le **bas** du champ cible pour se placer après, le **haut** pour se placer avant.
+- **Coupe de l'original reproduite** (choix de la métrique non filmé) : clics sans tempo entre deux ancres rapprochées (`ecart_ancres_min` 0,02).
+- **Correction de voix sans crédit** : « … puis on les réactive » détaché de la réplique 13 dans son silence (6,8 s) et posé sur la réactivation (92,6 s).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v19 »)
+1. Deux ancres à **exactement** 0,02 s (`ecart_ancres_min` 0,02) : l'arrondi flottant les rend « trop proches », la seconde est ignorée et la coupe montre le menu. Prendre 0,03-0,04.
+2. **Fondu de fin par défaut** de `composer.py` (`fondu_fin` = durée − 2,9 s) : l'original n'en a pas ; il faut le repousser explicitement (bloquant QA).
+3. `assembler_voix.py` coupait la piste à 119,9 s (durée de la vidéo de référence en dur) : il lit désormais `montage.duree` du `config.json` voisin (outil générique modifié, sortie identique à l'appel avec `--duree`).
+4. **Grille virtualisée du tableau croisé vide pendant les défilements** de la prise (cellules de valeurs blanches 0,1-0,3 s à chaque pas, CPU chargé). Attendre le DOM ne suffit pas (la peinture suit plus tard) : mesure de l'encre dans `raw.mkv`, puis `geler_vides.py` fige la dernière image pleine (34 images vides → 1).
+5. « tableaux croisés dynamiques » lu « tables croisées » par Clémence (Whisper small et medium d'accord) : reformulé au singulier (« un tableau croisé dynamique »), une régénération.
+6. Whisper écrit « Toto » pour « totaux » : prononciation correcte, ne pas régénérer.
+7. `glossaire.py --ecran` ne retrouve pas « Totaux généraux » (texte d'accessibilité de la grille fusionné avec les lignes voisines) : le traducteur a reformulé sans « ».
+
+### Reste imparfait (QA, mineur)
+Une image vide isolée pendant le défilement (68,6 s) ; défilements par paliers au lieu d'un défilement continu ; retour en haut à 74,25 s au lieu de 74,8 ; tableau croisé moins large que l'écran (« Totaux des lig… » tronqué par Metabase) ; interface plus petite que l'original (1600 px CSS pour 1280 px) ; options du tableau croisé derrière la roue de l'icône (étape en plus) ; noms de colonnes en anglais.

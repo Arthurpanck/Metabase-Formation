@@ -15,6 +15,8 @@ def api(m, p, b=None):
     with urllib.request.urlopen(r) as x:
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
 ids_path = os.path.join(HERE, 'ids.json')
+# nombres au format français (1 093,71) : réglage global de Metabase (QA : « 1,093.71 » à l'anglaise)
+api('PUT', '/setting/custom-formatting', {"value": {"type/Number": {"number_separators": ", "}}})
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
     for c in api('GET', '/card'):

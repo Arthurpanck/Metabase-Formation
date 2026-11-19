@@ -263,3 +263,18 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Mots énumérés (« date, entier, texte ») dits avant les survols correspondants | réplique de 5 s posée au début de la phrase EN | découper le clip dans son silence (`silencedetect`, `ffmpeg -t` / `-ss`), poser la 2ᵉ partie comme réplique séparée et renuméroter les clips : aucun crédit |
 | « instruction case » : prononciation incertaine (« kéïsse ») | nom de fonction anglais | reformuler sans le nom (« Je colle une condition ») : aucun test de prononciation ; sinon `texte_oral` « kéïsse » (v17) |
 | `detecter_zooms.py` : 0 zoom, `fenetre_ref` [0,0,1920,948] faux | fenêtre centrée sur fond bleu uni, zooms ×1,8 lents | mesure par SIFT (sous-agent Analyse) ; viewport = 1600 × (hauteur / largeur de la fenêtre mesurée) |
+## Ajouts v19 (vidéo 024 « Pivot tables », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Coupe sèche ratée : le menu reste visible 4 images alors que `anchor(t)` et `anchor(t + 0.02)` encadrent les clics | `ecart_ancres_min: 0.02` et écart d'**exactement** 0,02 : l'arrondi flottant le rend inférieur, l'ancre est ignorée | écart ≥ 0,03 (`anchor(19.64)` après `anchor(19.6)`) ; vérifier l'image au montage |
+| La vidéo finit sur un écran vide alors que l'original garde la dernière image | `composer.py` fond la fenêtre par défaut (`fondu_fin` = durée − 2,9 → − 2,1 s) | `montage.fondu_fin` après la durée (`[131, 132]` pour 130,3 s) quand l'original n'a pas de fondu |
+| Piste voix coupée vers 120 s (dernières répliques absentes) | `assembler_voix.py` : durée 119,9 s en dur | corrigé : lit `montage.duree` du `config.json` voisin du script |
+| Après le choix « Tableau croisé dynamique », pas d'options du tableau (l'original les affiche) | 0.65 reste sur la liste des graphiques | clic sur la petite roue de l'icône sélectionnée : `getByRole('option', {name: /Tableau croisé dynamique/}).getByRole('button', {name: 'gear icon'})` → « Options Tableau croisé dynamique » |
+| Clic sur le libellé « Tableau croisé dynamique » sans effet | le libellé n'est pas le bouton | `getByRole('button', {name: 'pivot_table icon'})` |
+| `getByTestId('pivot-table-top-header')` introuvable | ce sont des `aria-label` de grilles | `getByRole('grid', {name: 'pivot-table-top-header'})` (et `pivot-table-body-grid`) ; `getByTestId('pivot-table')` existe |
+| « Afficher les totaux » d'un champ introuvable dans le panneau | 0.65 : fenêtre ouverte par le « … » du champ (`grabber icon User → State` → `ellipsis icon`) | cliquer la **piste** de l'interrupteur ; fermer la fenêtre par un clic dans le panneau (le « … » ne la referme pas) |
+| Glisser-déposer entre « Lignes » et « Colonnes » | dnd-kit | `mouse.down`, ~40 pas, `mouse.up` ; viser le bas du champ voisin pour se placer après, le haut pour se placer avant |
+| Cellules de valeurs blanches pendant un défilement du tableau croisé (prise seulement) | grille virtualisée repeinte en retard sous charge ; le DOM est déjà prêt (`elementFromPoint` ne voit rien) | mesurer l'encre de la zone des valeurs dans `raw.mkv` (pts − t0) et figer la dernière image pleine : `projets/pivot-tables/geler_vides.py` |
+| Le sélecteur de colonne de la métrique reste ouvert après « Somme de » → « Subtotal » (prise seulement) | 0.65 (v7) | Échap si un champ « Rechercher… » est visible, puis attendre la fermeture du popover avant l'ancre |
+| Barre latérale ouverte sur l'accueil (absente de l'original) | 0.65 | clic dans la page puis touche `[` pendant la mise en place (lien `home icon Accueil` visible) |
+| « tableaux croisés dynamiques » entendu « tables croisées » | synthèse | singulier « un tableau croisé dynamique » (une régénération) ; « totaux » transcrit « Toto » : correct |
