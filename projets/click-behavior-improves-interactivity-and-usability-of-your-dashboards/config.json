@@ -1,0 +1,63 @@
+{
+ "titre": "Click Behavior improves interactivity and usability of your dashboards",
+ "source": "videos_en/035_Intermediaire_Click_Behavior_improves_interactivity_and_usability_of_your_dashboards.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1000,
+  "h": 1642
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/1?tab=3-demographie",
+ "montage": {
+  "duree": 40.57,
+  "sortie": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "fenetre_largeur": 982,
+  "fenetre_haut": 154,
+  "fond": "#4F9CE2",
+  "zooms": [],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur, {pan}] ; point fixe = bord droit de la fenêtre (Analyse, SIFT 10 i/s)",
+  "fondu_fin": [
+   46.1,
+   46.6
+  ],
+  "fin_logo": {
+   "debut": 46.1,
+   "fondu": 0.5,
+   "fond": "#EEF4FA",
+   "pas": 62.5,
+   "rayon": 22,
+   "logo_retard": 0.5,
+   "logo_fondu": 0.8,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  "cartes": [],
+  "zoom_courbe": "sortie",
+  "zoom_point_fixe": true
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}
