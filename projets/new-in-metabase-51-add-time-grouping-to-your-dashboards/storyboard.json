@@ -1,0 +1,59 @@
+{
+ "source": "videos_en/034_Intermediaire_New_in_Metabase_51_Add_time_grouping_to_your_dashboards.mp4",
+ "duree": 37.55,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 2.82,
+   "texte_en": "Here's a killer feature we just added in version 51."
+  },
+  {
+   "t": 3.38,
+   "fin": 7.98,
+   "texte_en": "You know how you have those dashboards with a ton of metrics broken down by time, like months or quarter?"
+  },
+  {
+   "t": 8.68,
+   "fin": 18.68,
+   "texte_en": "Now you can add a time parameter to your dashboard so that you can switch the entire dashboard from showing breakdown by months to showing it by quarter, or year, or week."
+  },
+  {
+   "t": 19.24,
+   "fin": 22.22,
+   "texte_en": "All your bar charts, trend charts, pivot tables, what have you."
+  },
+  {
+   "t": 22.72,
+   "fin": 28.74,
+   "texte_en": "You just edit the dashboard, edit time group and parameter, and pick the cards to connect it to."
+  },
+  {
+   "t": 31.76,
+   "fin": 35.9,
+   "texte_en": "So now you can use a single question to show performance over any time period."
+  },
+  {
+   "t": 36.82,
+   "fin": 37.06,
+   "texte_en": "Cheers!"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  180,
+  112,
+  1560,
+  836
+ ],
+ "changements_ecran": [
+  7.0,
+  21.2,
+  23.6,
+  30.0,
+  31.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
