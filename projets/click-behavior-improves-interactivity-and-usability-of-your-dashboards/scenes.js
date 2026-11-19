@@ -33,6 +33,14 @@ module.exports = (M) => {
       f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
     });
   }
+  /** titres de cartes = liens vers la question : bulle d'URL de Chrome (« localhost:3000/question#eyJ… ») quand le curseur
+   *  les traverse (QA, PIÈGES v3/v23) ; on ne clique jamais ces titres : leur href est retiré, à chaque rendu */
+  async function sansBulleUrl() {
+    await P().evaluate(() => {
+      const f = () => document.querySelectorAll('[data-testid=dashcard] a[href]').forEach(a => a.removeAttribute('href'));
+      f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    });
+  }
   async function cartesPretes() {
     await P().waitForFunction(() => document.querySelectorAll('[data-testid=dashcard] svg').length >= 8
       && !document.querySelector('[data-testid=loading-indicator], [data-testid=loading-spinner]'), null, { timeout: 30000, polling: 100 })
@@ -68,6 +76,7 @@ module.exports = (M) => {
       await page.mouse.move(995, 1750);   // hors des graphiques pendant leur rendu (infobulle ECharts restée ouverte sinon)
       await page.getByText(CARTE).first().waitFor({ timeout: 60000 });
       await masquerRevision();
+      await sansBulleUrl();
       await cartesPretes();
       await trouverTexas();
       const c = await carte(CARTE).boundingBox();
@@ -160,7 +169,7 @@ module.exports = (M) => {
       // 30,4 → 31,05 : sous le filtre « Emplacement » ; 32,7 → 33,5 : un peu à droite et plus bas
       const fb = await page.getByTestId('dashboard-parameters-widget-container').first().boundingBox().catch(() => null);
       const em = await pt(filtre, 0.55, 1.0).catch(() => ({ x: 520, y: 215 }));
-      await hoverAt(31.05, null, { xy: { x: em.x, y: em.y + 12 }, dur: 0.65 });
+      await hoverAt(31.05, null, { xy: { x: em.x, y: em.y + 12 }, dur: 0.85 });   // quitte le Texas dès 30,2 (infobulle au rechargement)
       await cartesPretes();
       await shot('filtre_tx');
       await hoverAt(33.5, null, { xy: { x: em.x + 60, y: em.y + 40 }, dur: 0.8 });
