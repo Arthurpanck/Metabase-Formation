@@ -1,0 +1,1276 @@
+{
+ "source": "videos_en/016_Intermediaire_Custom_expressions_Metabase_tutorial.mp4",
+ "duree": 258.11,
+ "phrases": [
+  {
+   "t": 0.6,
+   "fin": 2.82,
+   "texte_en": "Hello and welcome back to Metabase.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 3.44,
+   "fin": 11.22,
+   "texte_en": "This short video will introduce you to custom expressions which let you calculate new values on the fly that you can use in filtering and summarizing your data."
+  },
+  {
+   "t": 11.86,
+   "fin": 18.2,
+   "texte_en": "To start let's ask a new question and we'll select the orders table in MetaBase's sample database as our starting data."
+  },
+  {
+   "t": 19.16,
+   "fin": 22.36,
+   "texte_en": "Let's say we want to know the percentage discount applied to each order."
+  },
+  {
+   "t": 22.8,
+   "fin": 30.88,
+   "texte_en": "If we preview our data here we'll notice that we don't have a field for discount percentage in our table but we do have the discount and the subtotal."
+  },
+  {
+   "t": 31.54,
+   "fin": 35.26,
+   "texte_en": "So let's go ahead and close that preview and we'll create a custom column."
+  },
+  {
+   "t": 35.94,
+   "fin": 41.1,
+   "texte_en": "The formula we want is discount divided by subtotal."
+  },
+  {
+   "t": 41.76,
+   "fin": 46.94,
+   "texte_en": "You'll notice that as we start typing Metabase gives us autocomplete suggestions based on existing columns.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 47.92,
+   "fin": 52.38,
+   "texte_en": "Columns get enclosed in square brackets and we use normal mathematical symbols for the operations."
+  },
+  {
+   "t": 53.48,
+   "fin": 55.82,
+   "texte_en": "We'll name our custom column discount percentage."
+  },
+  {
+   "t": 58.46,
+   "fin": 61.94,
+   "texte_en": "When we visualize our data we can see our new column here on the right."
+  },
+  {
+   "t": 62.74,
+   "fin": 65.3,
+   "texte_en": "Let's drag it over to the left to be closer to subtotal."
+  },
+  {
+   "t": 67.42,
+   "fin": 77.82,
+   "texte_en": "And if we click on the column heading and then this gear icon we can change the style from normal to percent to make the values in this column easier to read as percents."
+  },
+  {
+   "t": 78.78,
+   "fin": 79.56,
+   "texte_en": "And there we have it."
+  },
+  {
+   "t": 80.66,
+   "fin": 85.32,
+   "texte_en": "Now let's ask another question this time using our orders table once more."
+  },
+  {
+   "t": 87.14,
+   "fin": 96.88,
+   "texte_en": "Suppose we want to filter the data so that we're only looking at large orders where a large order is defined as having a total greater than $100 or being more than four items."
+  },
+  {
+   "t": 97.8,
+   "fin": 103.18,
+   "texte_en": "We can add a filter to the total so that we'll be shown orders greater than $100."
+  },
+  {
+   "t": 105.26,
+   "fin": 111.28,
+   "texte_en": "Then we can add another filter on the quantity field and set that to be greater than four."
+  },
+  {
+   "t": 113.3,
+   "fin": 117.24,
+   "texte_en": "When we visualize this we get a table but it's not quite what we wanted."
+  },
+  {
+   "t": 117.7,
+   "fin": 125.72,
+   "texte_en": "That's because these two filters have both been applied so we're only seeing records that satisfied both conditions also known as a logical and."
+  },
+  {
+   "t": 126.46,
+   "fin": 133.38,
+   "texte_en": "All of the records shown here have a total greater than $100 and have a quantity greater than four."
+  },
+  {
+   "t": 134.16,
+   "fin": 137.36,
+   "texte_en": "What we wanted were records that satisfied either or both conditions."
+  },
+  {
+   "t": 138.72,
+   "fin": 141.92,
+   "texte_en": "Let's return to the notebook editor and remove these two filters."
+  },
+  {
+   "t": 142.78,
+   "fin": 158.26,
+   "texte_en": "We'll create a new filter this time scrolling down and selecting custom expression and the formula we want here is total greater than $100 or quantity greater than four."
+  },
+  {
+   "t": 159.14,
+   "fin": 162.46,
+   "texte_en": "Adding parentheses around each condition like this can make things easier to read."
+  },
+  {
+   "t": 163.78,
+   "fin": 178.22,
+   "texte_en": "When we're done we can visualize our data and sure enough we see some orders where the total is less than $100 but the quantity is greater than four and some orders where there are only a few items but the total is greater than $100."
+  },
+  {
+   "t": 178.76,
+   "fin": 180.5,
+   "texte_en": "This is called a logical or."
+  },
+  {
+   "t": 182.34,
+   "fin": 183.34,
+   "texte_en": "One more example."
+  },
+  {
+   "t": 184.06,
+   "fin": 190.76,
+   "texte_en": "To show how we can use custom expressions to summarize data let's ask another question and this time we'll use the products table."
+  },
+  {
+   "t": 191.94,
+   "fin": 197.56,
+   "texte_en": "Under Summarize, select Pick the metric you want to see and choose Custom Expression.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 198.76,
+   "fin": 203.4,
+   "texte_en": "If we start typing we can see this functions that we can use to summarize our data."
+  },
+  {
+   "t": 203.88,
+   "fin": 204.86,
+   "texte_en": "Let's look at Share.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 206.1,
+   "fin": 216.32,
+   "texte_en": "If we start typing Share we'll see a pop-up giving us a helpful definition of this function and we're looking for the share of records where the rating was greater than four.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 217.2,
+   "fin": 221.0,
+   "texte_en": "We have to give this a name so we'll call it High Rating Share.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 222.7,
+   "fin": 228.98,
+   "texte_en": "Click done and when we visualize our data we see that 38% of our products had ratings over four."
+  },
+  {
+   "t": 229.74,
+   "fin": 245.68,
+   "texte_en": "That's useful in its own right but if we open up the summarize sidebar group by category and then visualize this data as a bar chart we can clearly see that gizmos have the highest ratings followed by doohickeys followed by gadgets followed by widgets."
+  },
+  {
+   "t": 247.06,
+   "fin": 254.14,
+   "texte_en": "If you'd like to learn more about custom expressions and how to use them please read the full tutorial or check out our documentation both links below."
+  },
+  {
+   "t": 254.72,
+   "fin": 255.42,
+   "texte_en": "Thanks for watching."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  954
+ ],
+ "changements_ecran": [
+  7.2,
+  15.5,
+  22.75,
+  33.0,
+  35.5,
+  57.5,
+  59.75,
+  66.25,
+  69.75,
+  74.0,
+  82.0,
+  85.5,
+  89.75,
+  97.0,
+  104.75,
+  106.5,
+  114.0,
+  140.0,
+  142.5,
+  143.5,
+  146.75,
+  163.5,
+  165.25,
+  183.25,
+  184.25,
+  191.25,
+  195.25,
+  197.75,
+  224.75,
+  232.75,
+  234.75,
+  236.5,
+  238.0
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action ; l'accueil est affiché, curseur immobile vers (1420,240) px",
+   "ecran": "Accueil « Greetings, Admin »",
+   "phrase": 0
+  },
+  {
+   "t": 5.9,
+   "type": "clic",
+   "cible": "Bouton « + New » de la barre supérieure (~(1625,38) px)",
+   "ecran": "Accueil « Greetings, Admin »",
+   "phrase": 2,
+   "t_arrivee": 4.75,
+   "note": "curseur sur New dès 4.75 (bouton surligné dès 5.0), menu déroulant visible à 6.0 : clic estimé ~5.9"
+  },
+  {
+   "t": 7.0,
+   "type": "clic",
+   "cible": "Entrée « Question » du menu New (~(1640,108) px)",
+   "ecran": "Accueil « Greetings, Admin » + menu New",
+   "phrase": 2,
+   "t_arrivee": 6.75,
+   "note": "halo de clic à 7.0 ; écran « Pick your starting data » à 7.25"
+  },
+  {
+   "t": 14.25,
+   "type": "clic",
+   "cible": "« Raw Data » dans le sélecteur « Pick your starting data » (~(130,425) px)",
+   "ecran": "Sélecteur de données (Models / Raw Data / Saved Questions)",
+   "phrase": 2,
+   "t_arrivee": 13.9,
+   "note": "curseur traverse l'écran de 12.5 à 13.9 ; sous-liste Sample Database à 14.5"
+  },
+  {
+   "t": 15.3,
+   "type": "clic",
+   "cible": "Table « Orders » de Sample Database (liste Orders / People / Products / Reviews)",
+   "ecran": "Sélecteur de données, base Sample Database",
+   "phrase": 2,
+   "t_arrivee": 14.75,
+   "note": "halo à 15.25 ; éditeur Orders à 15.5"
+  },
+  {
+   "t": 22.5,
+   "type": "clic",
+   "cible": "Bouton « Preview » (icône triangle, à droite du bloc Data, ~(1285,297) px)",
+   "ecran": "Éditeur de question (notebook) Sample Database / Orders (étape Data seule)",
+   "phrase": 4,
+   "t_arrivee": 21.5,
+   "note": "infobulle « Preview » 21.75 ; halo 22.5 ; aperçu à 22.75"
+  },
+  {
+   "t": 32.7,
+   "type": "clic",
+   "cible": "Icône de fermeture de l'aperçu (~(1852,308) px, à droite du titre Preview)",
+   "ecran": "Éditeur de question (notebook) Sample Database / Orders avec aperçu de 10 lignes",
+   "phrase": 5,
+   "t_arrivee": 32.25,
+   "note": "aperçu fermé à 33.0 ; halo non capturé"
+  },
+  {
+   "t": 35.25,
+   "type": "clic",
+   "cible": "Icône « Custom column » (2e icône sous le bloc Data, ~(92,300) px)",
+   "ecran": "Éditeur de question (notebook) Sample Database / Orders",
+   "phrase": 5,
+   "t_arrivee": 34.5,
+   "note": "infobulle « Custom column » 34.75 ; halo 35.25 ; panneau à 35.5"
+  },
+  {
+   "t": 37.25,
+   "type": "saisie",
+   "cible": "Champ « Field formula » : taper « Dis » puis valider la suggestion [Discount] (autocomplétion), taper « / », puis « Subtot » et valider la suggestion [Subtotal]",
+   "ecran": "Panneau Custom column (Field formula)",
+   "phrase": 6,
+   "texte": "[Discount] / [Subtotal]",
+   "debut": 37.25,
+   "fin": 41.75,
+   "frappe": [
+    {
+     "t": 37.25,
+     "texte": "D"
+    },
+    {
+     "t": 37.5,
+     "texte": "Dis",
+     "note": "liste d'autocomplétion : Discount"
+    },
+    {
+     "t": 38.5,
+     "texte": "[Discount]",
+     "note": "suggestion acceptée au clavier (pas de clic, curseur absent)"
+    },
+    {
+     "t": 38.75,
+     "texte": " "
+    },
+    {
+     "t": 39.0,
+     "texte": "/"
+    },
+    {
+     "t": 39.25,
+     "texte": " "
+    },
+    {
+     "t": 40.25,
+     "texte": "S",
+     "note": "liste : sqrt, Subtotal, ..."
+    },
+    {
+     "t": 40.5,
+     "texte": "Sub"
+    },
+    {
+     "t": 41.0,
+     "texte": "Subtot",
+     "note": "liste : Subtotal"
+    },
+    {
+     "t": 41.75,
+     "texte": "[Subtotal]",
+     "note": "suggestion acceptée au clavier"
+    }
+   ],
+   "note": "frappe lente (~1 car./0,25 s) avec pauses ; l'aide de fonction n'apparaît pas ; texte final « [Discount] / [Subtotal] » ; phrase 7 (autocomplétion) dite 41.76-46.94 après la frappe"
+  },
+  {
+   "t": 47.5,
+   "type": "clic",
+   "cible": "Champ « Give it a name » (« Something nice and descriptive »)",
+   "ecran": "Panneau Custom column",
+   "phrase": 8,
+   "t_arrivee": 46.5,
+   "note": "curseur en I dans le champ dès 48.0 ; clic estimé ~47.5 (non vu)"
+  },
+  {
+   "t": 52.75,
+   "type": "saisie",
+   "cible": "Champ « Give it a name » : taper « Discount Percentage »",
+   "ecran": "Panneau Custom column",
+   "phrase": 9,
+   "texte": "Discount Percentage",
+   "debut": 52.75,
+   "fin": 55.75,
+   "note": "frappe rapide ~6 car./s : « Di » 53.25, « Discount » 53.75, « Discount Perc » 55.0, texte complet 55.75 ; bouton Done actif dès 52.75"
+  },
+  {
+   "t": 57.25,
+   "type": "clic",
+   "cible": "Bouton bleu « Done » du panneau (~(570,... ) bas-droite du panneau)",
+   "ecran": "Panneau Custom column",
+   "phrase": 9,
+   "t_arrivee": 56.75,
+   "note": "halo 57.25 ; panneau fermé et pastille « Discount Percentage » à 57.5"
+  },
+  {
+   "t": 59.1,
+   "type": "clic",
+   "cible": "Bouton « Visualize » (bas du notebook, ~(160,725) px)",
+   "ecran": "Éditeur de question (notebook) Sample Database / Orders (colonne personnalisée ajoutée)",
+   "phrase": 10,
+   "t_arrivee": 58.75,
+   "note": "« Doing science... » à 59.25, tableau à 59.75"
+  },
+  {
+   "t": 62.1,
+   "type": "glisser",
+   "cible": "En-tête « Discount Percentage » (colonne tout à droite, après Quantity) glissé vers la gauche jusqu'entre « Subtotal » et « Tax »",
+   "ecran": "Tableau Orders + Discount Percentage",
+   "phrase": 11,
+   "t_arrivee": 61.5,
+   "debut": 62.1,
+   "fin": 63.9,
+   "note": "appui ~62.1 (halo 62.25), colonne réordonnée dès ~63.0, relâché ~63.75-63.9 ; requête relancée (« Doing science... » 64.25-66.0, tableau 66.25)"
+  },
+  {
+   "t": 68.5,
+   "type": "clic",
+   "cible": "En-tête « Discount Percentage » (colonne maintenant entre Subtotal et Tax)",
+   "ecran": "Tableau, colonne réordonnée",
+   "phrase": 12,
+   "t_arrivee": 68.0,
+   "note": "menu de colonne (flèches tri, Filter by this column, Sum over time, Distribution, Sum/Avg/Distinct) à 68.5 ; engrenage dans l'en-tête"
+  },
+  {
+   "t": 69.5,
+   "type": "clic",
+   "cible": "Icône engrenage (Column formatting) dans l'en-tête",
+   "ecran": "Tableau avec menu de colonne",
+   "phrase": 12,
+   "t_arrivee": 69.25,
+   "note": "infobulle « Column formatting » 69.25 ; halo 69.5 ; panneau de réglage de colonne à 69.75"
+  },
+  {
+   "t": 71.5,
+   "type": "clic",
+   "cible": "Liste déroulante « Style » (valeur « Normal »)",
+   "ecran": "Panneau « Discount Percentage » (Column title, mini bar chart, Display as, Style, Separator style...)",
+   "phrase": 12,
+   "t_arrivee": 70.75,
+   "note": "liste : Normal / Percent / Scientific / Currency à 71.75"
+  },
+  {
+   "t": 73.0,
+   "type": "clic",
+   "cible": "Option « Percent » de la liste Style",
+   "ecran": "Liste Style ouverte",
+   "phrase": 12,
+   "t_arrivee": 72.25,
+   "note": "valeurs en % (12 %) dès 73.25"
+  },
+  {
+   "t": 73.75,
+   "type": "clic",
+   "cible": "Bouton « Done » du panneau de réglage (bas, ~(105,... ) )",
+   "ecran": "Panneau de réglage",
+   "phrase": 12,
+   "t_arrivee": 73.5,
+   "note": "halo 73.75 ; panneau fermé à 74.0, rechargement du tableau jusqu'à ~74.75"
+  },
+  {
+   "t": 75.0,
+   "type": "survol",
+   "cible": "Curseur promené sur les cellules du tableau (colonne Discount Percentage 12 %, 13 %, 4.6 %, 3.7 % puis autres colonnes) de 75.0 à 80.0",
+   "ecran": "Tableau avec pourcentages",
+   "phrase": 13,
+   "note": "aucun clic ; surbrillance des cellules sous le curseur"
+  },
+  {
+   "t": 80.9,
+   "type": "clic",
+   "cible": "« + New » (barre supérieure)",
+   "ecran": "Tableau Discount Percentage",
+   "phrase": 14,
+   "t_arrivee": 80.5,
+   "note": "menu à 81.25"
+  },
+  {
+   "t": 81.9,
+   "type": "clic",
+   "cible": "Entrée « Question » du menu New",
+   "ecran": "Menu New",
+   "phrase": 14,
+   "t_arrivee": 81.75,
+   "note": "écran « Pick your starting data » à 82.0"
+  },
+  {
+   "t": 83.9,
+   "type": "clic",
+   "cible": "« Raw Data »",
+   "ecran": "Sélecteur de données",
+   "phrase": 14,
+   "t_arrivee": 82.75,
+   "note": "surbrillance Raw Data dès 82.75 ; sous-liste à 84.0"
+  },
+  {
+   "t": 85.25,
+   "type": "clic",
+   "cible": "Table « Orders »",
+   "ecran": "Sélecteur Sample Database",
+   "phrase": 14,
+   "t_arrivee": 84.5,
+   "note": "curseur passe sur Products/People 84.0-84.25 ; halo 85.25 ; éditeur à 85.5"
+  },
+  {
+   "t": 89.6,
+   "type": "clic",
+   "cible": "Bouton « Add filters to narrow your answer » (~(190,330) px)",
+   "ecran": "Éditeur de question (notebook) Sample Database / Orders (nouvelle question Orders)",
+   "phrase": 15,
+   "t_arrivee": 86.25,
+   "note": "curseur immobile sur le bouton (bordure violette) de 86.25 à 89.5 ; liste des colonnes de Orders à 89.75"
+  },
+  {
+   "t": 96.75,
+   "type": "clic",
+   "cible": "Colonne « Total » dans la liste Order",
+   "ecran": "Liste des colonnes (ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity, User, Product, Custom Expression)",
+   "phrase": 16,
+   "t_arrivee": 96.0,
+   "note": "curseur parcourt la liste de 90 à 96 ; halo 96.75 ; panneau « Orders - Total » à 97.0"
+  },
+  {
+   "t": 98.6,
+   "type": "clic",
+   "cible": "Menu « Equal to » (en haut à droite du panneau)",
+   "ecran": "Panneau Orders - Total",
+   "phrase": 16,
+   "t_arrivee": 98.0,
+   "note": "menu : Equal to / Not equal to / Greater than / Less than / Between / Greater than or equal to / Less than or equal to / Is empty / Not empty à 98.75"
+  },
+  {
+   "t": 99.75,
+   "type": "clic",
+   "cible": "Option « Greater than »",
+   "ecran": "Menu des opérateurs",
+   "phrase": 16,
+   "t_arrivee": 99.25,
+   "note": "halo 99.75"
+  },
+  {
+   "t": 102.25,
+   "type": "saisie",
+   "cible": "Champ « Enter a number » : taper « 100 »",
+   "ecran": "Panneau Orders - Total (Greater than)",
+   "phrase": 16,
+   "texte": "100",
+   "debut": 102.25,
+   "fin": 102.75,
+   "note": "curseur en I dans le champ dès 101.0 (clic de focus non vu, ~101.5) ; « 1 » 102.25, « 10 » 102.5, « 100 » 102.75 ; frappe rapide"
+  },
+  {
+   "t": 104.5,
+   "type": "clic",
+   "cible": "Bouton « Add filter » (violet)",
+   "ecran": "Panneau Orders - Total",
+   "phrase": 16,
+   "t_arrivee": 104.0,
+   "note": "halo faible ; pastille « Total is greater than 100 » à 104.75"
+  },
+  {
+   "t": 106.4,
+   "type": "clic",
+   "cible": "Bouton « + » à droite de la pastille de filtre",
+   "ecran": "Notebook avec 1 filtre",
+   "phrase": 17,
+   "t_arrivee": 106.0,
+   "note": "liste des colonnes à 106.5"
+  },
+  {
+   "t": 107.75,
+   "type": "clic",
+   "cible": "Colonne « Quantity » (dernière de la liste Order)",
+   "ecran": "Liste des colonnes",
+   "phrase": 17,
+   "t_arrivee": 107.5,
+   "note": "halo 107.75"
+  },
+  {
+   "t": 108.6,
+   "type": "clic",
+   "cible": "Menu « Equal to » (panneau Orders - Quantity, liste de cases 0, 1, 2…)",
+   "ecran": "Panneau Orders - Quantity",
+   "phrase": 17,
+   "t_arrivee": 108.5
+  },
+  {
+   "t": 109.6,
+   "type": "clic",
+   "cible": "Option « Greater than »",
+   "ecran": "Menu des opérateurs",
+   "phrase": 17,
+   "t_arrivee": 109.25,
+   "note": "champ « Enter a number » à 109.75"
+  },
+  {
+   "t": 110.7,
+   "type": "saisie",
+   "cible": "Champ « Enter a number » : taper « 4 »",
+   "ecran": "Panneau Orders - Quantity (Greater than)",
+   "phrase": 17,
+   "texte": "4",
+   "debut": 110.7,
+   "fin": 110.75,
+   "note": "curseur en I dans le champ 110.25 ; « 4 » visible à 110.75"
+  },
+  {
+   "t": 112.0,
+   "type": "clic",
+   "cible": "Bouton « Add filter » (violet)",
+   "ecran": "Panneau Orders - Quantity",
+   "phrase": 17,
+   "t_arrivee": 111.0,
+   "note": "curseur posé sur Add filter dès 111.0 ; halo 112.0 ; 2 pastilles à 112.25"
+  },
+  {
+   "t": 113.5,
+   "type": "clic",
+   "cible": "Bouton « Visualize »",
+   "ecran": "Notebook avec 2 filtres",
+   "phrase": 18,
+   "t_arrivee": 113.0,
+   "note": "halo 113.5 ; « Doing science... » 113.75 ; tableau 114.0, « Showing 1,673 rows »"
+  },
+  {
+   "t": 116.0,
+   "type": "survol",
+   "cible": "Curseur immobile sur une cellule du tableau (ligne ~12, colonnes Product ID/Total) puis balayage de la colonne Quantity vers 137",
+   "ecran": "Tableau filtré (Total > 100 et Quantity > 4)",
+   "phrase": 19,
+   "note": "aucun clic de 114 à 139 ; le curseur reste surtout sur la cellule (ligne ~12) puis monte vers le haut à partir de 138.0"
+  },
+  {
+   "t": 139.85,
+   "type": "clic",
+   "cible": "Icône « Show editor » (à droite des boutons Filter / Summarize, ~(1840,... ) en haut)",
+   "ecran": "Tableau filtré",
+   "phrase": 22,
+   "t_arrivee": 139.0,
+   "note": "infobulle « Show editor » 139.0-139.75 ; notebook visible à 140.0 (avec Summarize, Sort, Row limit)"
+  },
+  {
+   "t": 141.1,
+   "type": "clic",
+   "cible": "« × » de la pastille « Total is greater than 100 »",
+   "ecran": "Notebook avec 2 filtres",
+   "phrase": 22,
+   "t_arrivee": 140.75,
+   "note": "pastille supprimée à 141.25"
+  },
+  {
+   "t": 142.25,
+   "type": "clic",
+   "cible": "« × » de la pastille « Quantity is greater than 4 »",
+   "ecran": "Notebook avec 1 filtre",
+   "phrase": 22,
+   "t_arrivee": 142.0,
+   "note": "halo 142.25 ; barre d'étapes Filter / Summarize / Join data / Custom column / Sort / Row limit à 142.5"
+  },
+  {
+   "t": 143.4,
+   "type": "clic",
+   "cible": "Bouton d'étape « Filter » (violet clair, ~(80,... ) )",
+   "ecran": "Notebook sans filtre (barre d'étapes)",
+   "phrase": 23,
+   "t_arrivee": 142.9,
+   "note": "liste des colonnes à 143.5"
+  },
+  {
+   "t": 144.5,
+   "type": "defilement",
+   "cible": "Molette dans la liste des colonnes (jusqu'à voir « Custom Expression » en bas)",
+   "ecran": "Liste des colonnes de Orders",
+   "phrase": 23,
+   "note": "liste défilée de ~144.5 à 144.75 ; « Custom Expression » (icône Σ… vert) visible dès 144.75"
+  },
+  {
+   "t": 146.5,
+   "type": "clic",
+   "cible": "Entrée « Custom Expression » (bas de la liste, icône filtre)",
+   "ecran": "Liste des colonnes défilée",
+   "phrase": 23,
+   "t_arrivee": 145.5,
+   "note": "curseur sur l'entrée de 145.5 à 146.5 ; halo 146.5 ; éditeur « Custom Expression » à 146.75"
+  },
+  {
+   "t": 150.75,
+   "type": "saisie",
+   "cible": "Éditeur « Custom Expression » (filtre) : taper « (T » + valider [Total], puis « > 100) OR ([Quantity] > 4) » avec autocomplétion",
+   "ecran": "Panneau Custom Expression (filtre), bouton Done",
+   "phrase": 24,
+   "texte": "([Total] > 100) OR ([Quantity] > 4)",
+   "debut": 150.75,
+   "fin": 158.0,
+   "frappe": [
+    {
+     "t": 150.75,
+     "texte": "("
+    },
+    {
+     "t": 151.0,
+     "texte": "(T",
+     "note": "liste : trim, Product->Title, Tax…"
+    },
+    {
+     "t": 151.25,
+     "texte": "(Tot",
+     "note": "suggestion Total"
+    },
+    {
+     "t": 151.75,
+     "texte": "([Total]",
+     "note": "suggestion acceptée (clavier)"
+    },
+    {
+     "t": 152.0,
+     "texte": " "
+    },
+    {
+     "t": 152.25,
+     "texte": ">"
+    },
+    {
+     "t": 152.5,
+     "texte": " "
+    },
+    {
+     "t": 152.75,
+     "texte": "1"
+    },
+    {
+     "t": 153.0,
+     "texte": "10"
+    },
+    {
+     "t": 153.25,
+     "texte": "100"
+    },
+    {
+     "t": 153.5,
+     "texte": ")"
+    },
+    {
+     "t": 153.75,
+     "texte": " "
+    },
+    {
+     "t": 154.5,
+     "texte": "OR",
+     "note": "tapé en majuscules"
+    },
+    {
+     "t": 155.0,
+     "texte": " "
+    },
+    {
+     "t": 155.25,
+     "texte": "("
+    },
+    {
+     "t": 155.5,
+     "texte": "Q"
+    },
+    {
+     "t": 155.75,
+     "texte": "Qua",
+     "note": "suggestion Quantity"
+    },
+    {
+     "t": 156.25,
+     "texte": "[Quantity]",
+     "note": "suggestion acceptée (clavier)"
+    },
+    {
+     "t": 156.75,
+     "texte": " "
+    },
+    {
+     "t": 157.0,
+     "texte": ">"
+    },
+    {
+     "t": 157.25,
+     "texte": " "
+    },
+    {
+     "t": 157.5,
+     "texte": "4"
+    },
+    {
+     "t": 158.0,
+     "texte": ")"
+    }
+   ],
+   "note": "le « = » est affiché à gauche du champ ; la parenthèse fermante finale est tapée (158.0) ; Done actif dès 150.75 ; pas d'aide de fonction"
+  },
+  {
+   "t": 163.4,
+   "type": "clic",
+   "cible": "Bouton « Done » de l'éditeur Custom Expression",
+   "ecran": "Panneau Custom Expression",
+   "phrase": 24,
+   "t_arrivee": 161.5,
+   "note": "curseur main sur Done de 161.5 à 163.25 (attente pendant la phrase 24) ; pastille « Total > 100 OR Quantity > 4 » à 163.5"
+  },
+  {
+   "t": 164.9,
+   "type": "clic",
+   "cible": "Bouton « Visualize »",
+   "ecran": "Notebook avec filtre personnalisé",
+   "phrase": 25,
+   "t_arrivee": 163.75,
+   "note": "curseur posé dès 163.75 ; « Doing science... » 165.0 ; tableau 165.25-165.5, « Showing first 2,000 rows »"
+  },
+  {
+   "t": 166.0,
+   "type": "survol",
+   "cible": "Curseur promené sur les cellules du tableau (Quantity, Total) de 165.5 à 182.5",
+   "ecran": "Tableau filtré (OR)",
+   "phrase": 26,
+   "note": "aucun clic ; cellules Total 117.03 puis Quantity surlignées"
+  },
+  {
+   "t": 183.15,
+   "type": "clic",
+   "cible": "« + New »",
+   "ecran": "Tableau filtré (OR)",
+   "phrase": 27,
+   "t_arrivee": 182.75,
+   "note": "menu à 183.25"
+  },
+  {
+   "t": 184.0,
+   "type": "clic",
+   "cible": "Entrée « Question »",
+   "ecran": "Menu New",
+   "phrase": 28,
+   "t_arrivee": 183.75,
+   "note": "halo 184.0 ; sélecteur à 184.25"
+  },
+  {
+   "t": 188.75,
+   "type": "clic",
+   "cible": "« Raw Data »",
+   "ecran": "Sélecteur de données",
+   "phrase": 28,
+   "t_arrivee": 187.75,
+   "note": "curseur immobile 184.75-187.5 puis va sur Raw Data ; halo 188.75"
+  },
+  {
+   "t": 191.1,
+   "type": "clic",
+   "cible": "Table « Products » (3e de Orders / People / Products / Reviews)",
+   "ecran": "Sélecteur Sample Database",
+   "phrase": 28,
+   "t_arrivee": 189.0,
+   "note": "Products surligné de 189.0 à 191.0 (attente) ; éditeur Products à 191.25"
+  },
+  {
+   "t": 195.15,
+   "type": "clic",
+   "cible": "Bouton « Pick the metric you want to see » (bloc Summarize)",
+   "ecran": "Notebook Products",
+   "phrase": 29,
+   "t_arrivee": 192.25,
+   "note": "curseur sur le bouton de 192.25 à 195.0 ; liste des métriques (Basic Metrics : Count of rows, Sum of…, Average of…, Number of distinct values of…, Cumulative sum of…, Cumulative count of rows, Standard deviation of…, Minimum of…, Maximum of…, Custom Expression) à 195.25"
+  },
+  {
+   "t": 195.5,
+   "type": "defilement",
+   "cible": "Molette dans la liste des métriques (retour en haut / calage)",
+   "ecran": "Liste des métriques",
+   "phrase": 29,
+   "note": "liste décalée entre 195.5 et 196.0"
+  },
+  {
+   "t": 197.6,
+   "type": "clic",
+   "cible": "Entrée « Custom Expression » (verte, Σ) en bas de la liste",
+   "ecran": "Liste des métriques",
+   "phrase": 29,
+   "t_arrivee": 196.0,
+   "note": "curseur sur l'entrée de 196.0 à 197.5 ; éditeur Custom Expression (Summarize) à 197.75, champ « Name (required) »"
+  },
+  {
+   "t": 200.75,
+   "type": "saisie",
+   "cible": "Éditeur Custom Expression (métrique) : taper « S » ; la liste de fonctions apparaît (Share, StandardDeviation, Sum, SumIf, sqrt, startsWith, substring)",
+   "ecran": "Panneau Custom Expression (Summarize)",
+   "phrase": 30,
+   "texte": "S",
+   "debut": 200.75,
+   "fin": 200.75,
+   "note": "phrase 30 « we can see the functions »"
+  },
+  {
+   "t": 205.5,
+   "type": "saisie",
+   "cible": "Valider la suggestion « Share » (première de la liste) → « Share( » puis aide de fonction « Share(condition) »",
+   "ecran": "Panneau Custom Expression (Summarize)",
+   "phrase": 31,
+   "texte": "Share(",
+   "debut": 205.25,
+   "fin": 205.5,
+   "frappe": [
+    {
+     "t": 205.5,
+     "texte": "Share(",
+     "note": "suggestion acceptée au clavier ; 'S' resté à l'écran de 200.75 à 205.25 (pause longue)"
+    }
+   ],
+   "note": "aide popup « Share(condition) : Returns the percent of rows in the data that match the condition, as a decimal. Share([Source] = \"Google\") ; condition : Something that should evaluate to true or false. Learn more » visible de ~205.5 à 216.0 ; popup au-dessus du champ"
+  },
+  {
+   "t": 213.5,
+   "type": "saisie",
+   "cible": "Taper « Rati », valider la suggestion [Rating], puis « > 4) »",
+   "ecran": "Panneau Custom Expression (Summarize) avec aide Share",
+   "phrase": 32,
+   "texte": "Share([Rating] > 4)",
+   "debut": 213.5,
+   "fin": 216.25,
+   "frappe": [
+    {
+     "t": 213.5,
+     "texte": "Share(Ra"
+    },
+    {
+     "t": 213.75,
+     "texte": "Share(Rat",
+     "note": "liste : Rating"
+    },
+    {
+     "t": 214.0,
+     "texte": "Share(Rati"
+    },
+    {
+     "t": 214.5,
+     "texte": "Share([Rating]",
+     "note": "suggestion acceptée (clavier)"
+    },
+    {
+     "t": 214.75,
+     "texte": " "
+    },
+    {
+     "t": 215.0,
+     "texte": ">"
+    },
+    {
+     "t": 215.25,
+     "texte": " "
+    },
+    {
+     "t": 216.0,
+     "texte": "4"
+    },
+    {
+     "t": 216.25,
+     "texte": ")"
+    }
+   ],
+   "note": "texte final « Share([Rating] > 4) » ; l'aide de fonction disparaît à 216.25"
+  },
+  {
+   "t": 217.75,
+   "type": "clic",
+   "cible": "Champ « Name (required) »",
+   "ecran": "Panneau Custom Expression",
+   "phrase": 33,
+   "note": "champ mis au focus à ~217.5-217.75 (curseur absent : probablement clavier/Tab ou clic non visible) — à traiter comme un focus"
+  },
+  {
+   "t": 218.9,
+   "type": "saisie",
+   "cible": "Champ « Name (required) » : taper « High Rating Share »",
+   "ecran": "Panneau Custom Expression",
+   "phrase": 33,
+   "texte": "High Rating Share",
+   "debut": 218.9,
+   "fin": 221.0,
+   "note": "« Hi » 219.0, « High Ra » 219.75, « High Rating S » 220.5, texte complet 221.0 ; Done actif dès 219.0"
+  },
+  {
+   "t": 223.25,
+   "type": "clic",
+   "cible": "Bouton « Done »",
+   "ecran": "Panneau Custom Expression",
+   "phrase": 34,
+   "t_arrivee": 223.0,
+   "note": "halo 223.25 ; pastille verte « High Rating Share × » dans Summarize à 223.5"
+  },
+  {
+   "t": 224.5,
+   "type": "clic",
+   "cible": "Bouton « Visualize »",
+   "ecran": "Notebook Products",
+   "phrase": 34,
+   "t_arrivee": 224.0,
+   "note": "résultat scalaire 0.38 à 224.75 ; titre « High Rating Share »"
+  },
+  {
+   "t": 232.35,
+   "type": "clic",
+   "cible": "Bouton vert « Summarize » (haut à droite, ~(1090,115) px)",
+   "ecran": "Résultat scalaire 0.38",
+   "phrase": 35,
+   "t_arrivee": 232.0,
+   "note": "curseur sur le bouton 232.0 ; barre latérale « Summarize by / Group by » à 232.75-233.0"
+  },
+  {
+   "t": 234.5,
+   "type": "clic",
+   "cible": "Champ « Category » dans « Group by » (section Product : ID, Ean, Title, Category, Vendor, Price, Rating, Created At)",
+   "ecran": "Barre latérale Summarize",
+   "phrase": 35,
+   "t_arrivee": 234.25,
+   "note": "curseur passe sur Title 233.75 et Vendor 234.0 ; halo 234.5 ; tableau 4 lignes à 234.75"
+  },
+  {
+   "t": 236.4,
+   "type": "clic",
+   "cible": "Bouton « Visualization » (bas gauche, ~(110,925) px)",
+   "ecran": "Tableau High Rating Share by Category (4 lignes)",
+   "phrase": 35,
+   "t_arrivee": 236.0,
+   "note": "sélecteur « Choose a visualization » à 236.5"
+  },
+  {
+   "t": 237.75,
+   "type": "clic",
+   "cible": "Icône « Bar » (2e de la 1re ligne : Line, Bar, Combo)",
+   "ecran": "Choose a visualization",
+   "phrase": 35,
+   "t_arrivee": 237.25,
+   "note": "graphique en barres violettes à 238.0 (panneau « Bar options »)"
+  },
+  {
+   "t": 240.5,
+   "type": "survol",
+   "cible": "Barre « Gizmo » (3e barre ; 0.45) : infobulle « Category: Gizmo / High Rating Share: 0.45 »",
+   "ecran": "Graphique à barres",
+   "phrase": 35,
+   "t_arrivee": 240.5,
+   "note": "infobulle de 240.5 à 242.0 ; curseur arrive de la gauche (239.5-240.25 sur la 2e barre)"
+  },
+  {
+   "t": 242.5,
+   "type": "survol",
+   "cible": "Barre « Doohickey » (1re ; 0.4) : infobulle",
+   "ecran": "Graphique à barres",
+   "phrase": 35,
+   "t_arrivee": 242.5,
+   "note": "passe par Gadget à 242.25 ; infobulle jusqu'à 243.5"
+  },
+  {
+   "t": 243.75,
+   "type": "survol",
+   "cible": "Barre « Gadget » (2e ; 0.36) : infobulle",
+   "ecran": "Graphique à barres",
+   "phrase": 35,
+   "t_arrivee": 243.75,
+   "note": "infobulle de 243.75 à 244.5"
+  },
+  {
+   "t": 245.0,
+   "type": "survol",
+   "cible": "Barre « Widget » (4e ; 0.31) : infobulle, curseur immobile jusqu'à 256.25",
+   "ecran": "Graphique à barres",
+   "phrase": 36,
+   "t_arrivee": 245.0,
+   "note": "le curseur reste sur Widget de 245.0 à 256.25 (phrases 35-37) puis se retire vers le haut à 256.5 ; dernière image à 258.1 = graphique sans infobulle"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "fenetre_visible_px": [
+  0,
+  0,
+  1920,
+  954
+ ],
+ "zooms_detail": [],
+ "zooms_note": "Aucun zoom caméra ni panoramique dans cette vidéo. Le seul 'zoom' de detecter_zooms.py (plage 22.7-258) était un faux ; les 2 sorties de l'outil (0 zoom, un fondu [22.7, 258.0]) sont écartées. Contrôle visuel : l'échelle de l'interface est identique de 0 à 258 s (barre bleue supérieure de 76 px de haut sur toute la durée, mêmes tailles de texte aux planches de 4 s, 60 s, 120 s, 200 s, 250 s). Aucun fondu.",
+ "fondus_note": "Aucun fondu, aucune coupe visible ; la vidéo est un plan continu de 258.1 s qui se termine sur le graphique (pas de carte de fin ni de logo).",
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Page d'accueil de Metabase « Greetings, Admin » (utilisateur Admin), plein cadre (aucune fenêtre ni barre d'adresse : le contenu du navigateur remplit les 1920x954 ; barre d'adresse brièvement visible en bas à 7.0 et 184.0)",
+  "description": "Barre supérieure bleue (logo Metabase, champ « Search... », « + New », « Browse data », engrenage). Titre « Greetings, Admin ». Bloc « START HERE » : « Connect your data to get the most out of Metabase / If you need help, you can invite another teammate or check out our setup guides. » + bouton « Add my data ». « TRY THESE X-RAYS BASED ON YOUR DATA » : 4 cartes « A look at your People table », « A look at your Orders table », « A look at your Products table », « A look at your Reviews table ». « OUR ANALYTICS » : dossiers « Automatically Generated Dashboards », « Engineering », « Marketing », « Operations », « Sales » + lien « Browse all items ». Curseur ~ (1420,240) px, immobile jusqu'à 4.0.",
+  "scroll": "barre de défilement verticale à droite (x≈1905) sur l'accueil et le tableau"
+ },
+ "objets_existants": {
+  "note": "Aucune question, modèle, tableau de bord ni colonne calculée préexistants : tout est créé à l'écran. Seuls objets nécessaires : la Sample Database (tables Orders, People, Products, Reviews) et l'accueil ci-dessus (5 dossiers de « Our analytics », cartes x-ray).",
+  "base": "Sample Database (Orders, People, Products, Reviews) ; sélecteur de données = Models / Raw Data / Saved Questions (versions anciennes) ; Sample Database > Orders / People / Products / Reviews",
+  "collections_accueil": [
+   "Automatically Generated Dashboards",
+   "Engineering",
+   "Marketing",
+   "Operations",
+   "Sales"
+  ],
+  "orders": {
+   "colonnes_tableau": [
+    "ID",
+    "User ID",
+    "Product ID",
+    "Subtotal",
+    "Tax",
+    "Total ($)",
+    "Discount ($)",
+    "Created At",
+    "Quantity"
+   ],
+   "colonnes_notebook": [
+    "ID",
+    "User ID",
+    "Product ID",
+    "Subtotal",
+    "Tax",
+    "Total",
+    "Discount",
+    "Created At",
+    "Quantity"
+   ],
+   "relations": [
+    "User",
+    "Product"
+   ],
+   "extraits": {
+    "ID 1": "User 1, Product 14, Subtotal 37.65, Tax 2.07, Total 39.72, Discount vide, Created At February 11, 2019, 9:40 PM, Quantity 2",
+    "ID 3": "Product 105, Subtotal 52.72, Tax 2.9, Total 49.21, Discount 6.42, Created At December 6, 2019, 10:22 PM, Quantity 2",
+    "ID 8": "Subtotal 68.23, Total 63.32, Discount 8.65, Quantity 7",
+    "ID 9": "Subtotal 77.4, Total 78.06, Discount 3.59, Quantity 3",
+    "ID 13": "Subtotal 57.49, Total 59.33, Discount 2.12, Quantity 4"
+   }
+  },
+  "products": {
+   "colonnes_group_by": [
+    "ID",
+    "Ean",
+    "Title",
+    "Category",
+    "Vendor",
+    "Price",
+    "Rating",
+    "Created At"
+   ],
+   "categories": [
+    "Doohickey",
+    "Gadget",
+    "Gizmo",
+    "Widget"
+   ]
+  },
+  "preparer_donnees": "rien à créer en dehors de Metabase vierge + Sample Database analysée ; reproduire éventuellement l'accueil (collections « Our analytics » : 5 dossiers vides)."
+ },
+ "donnees": {
+  "apercu_orders": "Preview = 10 lignes ; 1re ligne ID 1 / User 1 / Product 14 / 37.65 / 2.07 / 39.72 / (vide) / February 11, 2019, 9:40 PM / 2",
+  "orders_table": "« Showing first 2,000 rows » sans filtre",
+  "discount_percentage": {
+   "formule": "[Discount] / [Subtotal]",
+   "avant_style": [
+    "ID 3 : 0.12",
+    "ID 8 : 0.13",
+    "ID 9 : 0.046",
+    "ID 13 : 0.037"
+   ],
+   "apres_style_percent": [
+    "ID 3 : 12%",
+    "ID 8 : 13%",
+    "ID 9 : 4.6%",
+    "ID 13 : 3.7%"
+   ],
+   "autres_lignes": "vides quand Discount est vide"
+  },
+  "filtres_ET": {
+   "filtres": [
+    "Total is greater than 100",
+    "Quantity is greater than 4"
+   ],
+   "lignes": "Showing 1,673 rows (affichage à 114-138 s)",
+   "premieres_lignes": "ID 4 (Total 115.23, Qty 6), 5 (134.91, 5), 7 (101.04, 5), 12 (158.42, 7), 15 (122.29, 5)..."
+  },
+  "filtre_OU": {
+   "expression": "([Total] > 100) OR ([Quantity] > 4)",
+   "pastille": "Total > 100 OR Quantity > 4",
+   "lignes": "Showing first 2,000 rows",
+   "premieres_lignes": "ID 2 (Total 117.03, Qty 3), 4 (115.23, 6), 5 (134.91, 5), 7 (101.04, 5), 8 (63.32, 7), 10 (102.80, 2), 11 (67.33, 6)..."
+  },
+  "share": {
+   "metrique": "High Rating Share = Share([Rating] > 4)",
+   "valeur_scalaire": "0.38 (affiché 0.38, la voix dit 38%)",
+   "par_categorie": {
+    "Doohickey": 0.4,
+    "Gadget": 0.36,
+    "Gizmo": 0.45,
+    "Widget": 0.31
+   },
+   "ordre_barres": "Doohickey, Gadget, Gizmo, Widget (alphabétique)",
+   "titre_question": "High Rating Share by Category",
+   "lignes": "Showing 4 rows (tableau), graphique Bar, axe X Category, axe Y High Rating Share, barres violettes"
+  },
+  "titres": [
+   "Sample Database / Orders",
+   "High Rating Share",
+   "High Rating Share by Category"
+  ]
+ },
+ "notes_version": [
+  "Version filmée probablement Metabase ~0.47-0.49 (2023-début 2024) : sélecteur de données « Models / Raw Data / Saved Questions », sous-liste « Sample Database > Orders/People/Products/Reviews », en-tête « + New / Browse data », accueil « Greetings, Admin / START HERE / TRY THESE X-RAYS / OUR ANALYTICS ». En 0.65 ce sélecteur est un modal (Our analytics / Databases...) : adapter la sélection de la table (la voix dit « select the orders table in Metabase's sample database »).",
+  "Éditeur d'expressions ancien (champ simple, « = » à gauche, boutons Done/Cancel, panneau « Field formula »/« Give it a name ») : l'autocomplétion propose colonnes et fonctions (liste courte : Share, StandardDeviation, Sum, SumIf, sqrt, startsWith, substring) ; popup d'aide « Share(condition) … Learn more ». En 0.65 l'éditeur est CodeMirror (coloration, auto-fermeture des parenthèses/crochets, volet de fonctions, bouton Done) : l'auto-fermeture peut dupliquer « ) » et « ] » (voir PIEGES) ; la saisie doit viser le résultat « ([Total] > 100) OR ([Quantity] > 4) ».",
+  "Panneau de réglage de colonne (engrenage dans l'en-tête) : Column title, Show a mini bar chart, Display as, Style (Normal/Percent/Scientific/Currency), Separator style, Minimum number of decimal places, Multiply by a number, Done. En 0.65 : réglages de colonne via « Formatting » dans le menu de colonne.",
+  "Titres de colonnes du tableau « Total ($) », « Discount ($) » (Sample DB avec devise). Le filtre « Total » dans le notebook apparaît sans « ($) ».",
+  "Barre d'étapes du notebook après avoir supprimé les filtres : Filter / Summarize / Join data / Custom column / Sort / Row limit. Bouton « Show editor » (icône) en haut à droite du tableau. Message de chargement « Doing science... ».",
+  "Le glisser de colonne se fait en-tête vers la gauche dans le tableau ; Metabase relance la requête (écran « Doing science... »).",
+  "Rendu du scalaire : « 0.38 » (pas de pourcentage) ; le graphique à barres reprend 0.45, 0.4, 0.36, 0.31 dans les infobulles."
+ ],
+ "hors_metabase": {
+  "carte_titre": "AUCUNE : la vidéo démarre sur l'accueil à 0.0 s",
+  "face_cam": "aucune",
+  "incrustations": "aucune (pas de flèches, ni textes, ni halos ajoutés, hormis le halo de clic natif de l'enregistreur : cercle ~35 px autour du curseur au moment du clic)",
+  "coupes": [],
+  "fondu_fin": "aucun : la vidéo se termine à 258.1 s sur le graphique, pas de carte de fin ni de logo",
+  "bandes_noires": "aucune",
+  "curseur": "curseur natif de l'enregistreur : flèche noire, main sur les éléments cliquables, I sur les champs ; halo (cercle) au clic",
+  "note": "quelques images de la barre d'adresse (bande sombre en bas) à ~7.0 et ~183.75-184.0 : transition de page."
+ },
+ "mesure": {
+  "methode": "Planches 2 s (repérage seulement) puis feuilles de 16 images à 4 i/s (fenêtres de 4 s, ffmpeg -ss T -vf fps=4, étiquette = T+n/4) pour chaque action ; frappes relevées sur recadrages du champ à 4 i/s ; coordonnées px approximatives (1920x954, lues sur tuiles de 480 px, ×4) uniquement quand indiquées ; halo de clic = instant du clic.",
+  "echelle_ui": "hauteur de la barre bleue 76 px (60 px CSS d'origine) : zoom navigateur ~1.27 ; viewport probable ~1512x751 CSS (ou 1920x954 à zoom 127 %).",
+  "doutes": [
+   "Clic « New » (5.9) : bouton surligné dès 5.0 (survol) et menu à 6.0, clic estimé ±0.5.",
+   "Clics de focus (champ nom 47.5, champ Enter a number 101.5, 110.25, champ Name 217.5) non vus : curseur en I présent ou focus automatique ; à reproduire par focus du champ.",
+   "Clic « Done » du panneau de réglage (73.75) et « Add filter » (104.5, 112.0) : halo faible, ±0.25.",
+   "Glisser de la colonne : appui ~62.1, relâché ~63.9 ; trajectoire exacte non mesurée (début 62.4 → fin 63.0 pour le déplacement visible).",
+   "Suggestions d'autocomplétion acceptées au clavier (Tab ou Entrée) : la touche exacte n'est pas visible ; à vérifier par essai.",
+   "Frappe de « OR » : tapé en une fois (154.25-154.5), majuscules.",
+   "Positions px : approximatives (±20 px) ; aucune mesure fine.",
+   "Les valeurs 1,673 rows / 0.38 / 0.45 0.4 0.36 0.31 sont lues à l'écran ; la base Sample de 0.65 peut donner d'autres chiffres (à vérifier par API avant le script FR).",
+   "« these functions » (phrase 30) : Whisper a écrit « this functions » ; texte laissé tel quel."
+  ]
+ },
+ "scenes_proposees": [
+  {
+   "nom": "partie_1_colonne_personnalisee",
+   "debut": 0.0,
+   "fin": 80.0,
+   "contenu": "Accueil, New > Question > Raw Data > Orders ; aperçu ; colonne personnalisée « Discount Percentage » = [Discount] / [Subtotal] ; Visualize ; déplacement de la colonne ; format Percent.",
+   "etat_depart": "Accueil « Greetings, Admin », curseur immobile.",
+   "etat_fin": "Tableau Orders avec colonne « Discount Percentage » entre Subtotal et Tax au format % (12 %, 13 %, 4.6 %, 3.7 %)."
+  },
+  {
+   "nom": "partie_2_filtre_ou",
+   "debut": 80.0,
+   "fin": 182.0,
+   "contenu": "New > Question > Orders ; deux filtres Total > 100 et Quantity > 4 (ET, 1,673 lignes) ; retour au notebook, suppression des filtres ; filtre Custom Expression ([Total] > 100) OR ([Quantity] > 4) ; Visualize.",
+   "etat_depart": "Tableau de la partie 1 (écran à reconstruire par New > Question).",
+   "etat_fin": "Tableau filtré avec la pastille « Total > 100 OR Quantity > 4 » (2,000 premières lignes)."
+  },
+  {
+   "nom": "partie_3_resume_share",
+   "debut": 182.0,
+   "fin": 258.11,
+   "contenu": "New > Question > Products ; Summarize > Custom Expression Share([Rating] > 4) nommée « High Rating Share » ; Visualize (0.38) ; Summarize > Group by Category ; graphique Bar ; infobulles Gizmo, Doohickey, Gadget, Widget.",
+   "etat_depart": "Tableau de la partie 2.",
+   "etat_fin": "Graphique « High Rating Share by Category » (barres violettes, panneau Bar options), curseur sur Widget."
+  }
+ ]
+}

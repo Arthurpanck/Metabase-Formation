@@ -1,0 +1,385 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (= original, même tempo) ; mêmes formulations que script_fr.json ; \\N = saut de ligne (≤ 2 lignes de 42 car.).",
+ "sous_titres": [
+  [
+   0.64,
+   2.64,
+   "Sur Excel ou Google Sheets,"
+  ],
+  [
+   2.64,
+   7.0,
+   "vous avez sans doute déjà\\Nutilisé RECHERCHEV ou RECHERCHEX."
+  ],
+  [
+   7.7,
+   12.63,
+   "Sans le savoir, vous faisiez en fait\\Nune jointure de base de données."
+  ],
+  [
+   12.92,
+   15.34,
+   "Voyons comment marche RECHERCHEX,"
+  ],
+  [
+   15.34,
+   17.83,
+   "en quoi c'est une simple jointure,"
+  ],
+  [
+   17.83,
+   21.21,
+   "et comment créer cette\\Njointure dans une base."
+  ],
+  [
+   22.08,
+   24.58,
+   "Prenons ces deux tables en exemple."
+  ],
+  [
+   24.84,
+   27.31,
+   "À gauche, la liste des commandes ;"
+  ],
+  [
+   27.31,
+   29.41,
+   "à droite, celle des produits."
+  ],
+  [
+   29.96,
+   32.65,
+   "Chaque commande porte sur un produit,"
+  ],
+  [
+   32.65,
+   34.17,
+   "en quantité variable."
+  ],
+  [
+   34.62,
+   36.62,
+   "But : le total par commande."
+  ],
+  [
+   36.92,
+   39.25,
+   "Le résultat : une autre feuille,"
+  ],
+  [
+   39.25,
+   40.35,
+   "comme celle-ci."
+  ],
+  [
+   40.62,
+   43.8,
+   "Ces deux feuilles ont\\Ndes données en commun,"
+  ],
+  [
+   43.8,
+   46.26,
+   "qui relient produits et commandes."
+  ],
+  [
+   46.54,
+   47.86,
+   "Pour chaque total,"
+  ],
+  [
+   47.86,
+   51.29,
+   "on cherche le produit\\Ndans la feuille Produits,"
+  ],
+  [
+   51.29,
+   52.76,
+   "on lit son « Prix »,"
+  ],
+  [
+   52.76,
+   55.75,
+   "puis on le multiplie par la « Quantité »."
+  ],
+  [
+   56.28,
+   59.35,
+   "C'est ce qu'il faut indiquer à RECHERCHEX."
+  ],
+  [
+   59.64,
+   61.92,
+   "D'abord, la valeur à chercher ;"
+  ],
+  [
+   61.92,
+   63.47,
+   "puis où la chercher :"
+  ],
+  [
+   63.47,
+   65.46,
+   "la colonne « ID produit » ;"
+  ],
+  [
+   65.46,
+   67.08,
+   "enfin, quoi renvoyer :"
+  ],
+  [
+   67.08,
+   68.93,
+   "ici, la colonne « Prix »."
+  ],
+  [
+   69.4,
+   73.9,
+   "RECHERCHEX parcourt la colonne\\Njusqu'à trouver cet ID produit."
+  ],
+  [
+   74.24,
+   75.76,
+   "Une fois l'ID trouvé,"
+  ],
+  [
+   75.76,
+   78.81,
+   "elle renvoie le « Prix » de la même ligne."
+  ],
+  [
+   79.8,
+   83.59,
+   "Ce résultat est inséré dans\\Nnotre feuille des totaux."
+  ],
+  [
+   84.4,
+   86.59,
+   "Multiplié par la « Quantité »,"
+  ],
+  [
+   86.59,
+   88.86,
+   "il donne le « Total commande »."
+  ],
+  [
+   88.86,
+   91.49,
+   "On répète pour la deuxième commande,"
+  ],
+  [
+   91.49,
+   93.54,
+   "puis pour toutes les autres."
+  ],
+  [
+   95.2,
+   96.58,
+   "En base de données,"
+  ],
+  [
+   96.58,
+   99.56,
+   "cette opération se fait par une jointure."
+  ],
+  [
+   99.98,
+   102.56,
+   "Une jointure fait comme RECHERCHEX,"
+  ],
+  [
+   102.56,
+   104.34,
+   "mais sur toute la table."
+  ],
+  [
+   104.9,
+   107.99,
+   "En coulisses, elle traite chaque commande,"
+  ],
+  [
+   107.99,
+   109.61,
+   "tout comme RECHERCHEX."
+  ],
+  [
+   109.88,
+   113.74,
+   "Voici une base avec les mêmes\\Ntables que nos feuilles."
+  ],
+  [
+   114.0,
+   117.54,
+   "Voyons d'abord l'éditeur\\Nde requêtes de Metabase,"
+  ],
+  [
+   117.54,
+   120.07,
+   "puis cette jointure en requête SQL."
+  ],
+  [
+   120.88,
+   123.58,
+   "À gauche, les deux tables à joindre :"
+  ],
+  [
+   123.58,
+   125.77,
+   "« Commandes » et « Produits »."
+  ],
+  [
+   125.77,
+   127.53,
+   "À droite, la condition :"
+  ],
+  [
+   127.53,
+   130.52,
+   "on compare leurs colonnes « ID produit »."
+  ],
+  [
+   131.1,
+   133.73,
+   "Puis une « Colonne personnalisée » :"
+  ],
+  [
+   133.73,
+   136.14,
+   "le « Prix » fois la « Quantité »,"
+  ],
+  [
+   136.14,
+   137.39,
+   "nommée « Total »."
+  ],
+  [
+   138.36,
+   140.48,
+   "On clique sur « Visualiser » :"
+  ],
+  [
+   140.48,
+   142.8,
+   "même résultat qu'avec RECHERCHEX,"
+  ],
+  [
+   142.8,
+   143.93,
+   "tiré de la base."
+  ],
+  [
+   144.44,
+   146.25,
+   "Cet éditeur est pratique,"
+  ],
+  [
+   146.25,
+   149.08,
+   "mais la langue des bases, c'est le SQL."
+  ],
+  [
+   149.54,
+   151.11,
+   "En SQL, ça donne ceci."
+  ],
+  [
+   151.56,
+   153.06,
+   "Il y a trois parties."
+  ],
+  [
+   153.46,
+   156.35,
+   "D'abord, on choisit les colonnes utiles :"
+  ],
+  [
+   156.35,
+   158.82,
+   "« id_commande », « quantité », etc."
+  ],
+  [
+   159.1,
+   161.96,
+   "Puis on multiplie le prix par la quantité,"
+  ],
+  [
+   161.96,
+   163.46,
+   "sous le nom « total »."
+  ],
+  [
+   164.16,
+   166.55,
+   "Enfin, LEFT JOIN crée la jointure,"
+  ],
+  [
+   166.55,
+   169.92,
+   "en indiquant les colonnes\\Nà faire correspondre :"
+  ],
+  [
+   169.92,
+   172.45,
+   "« id_produit » dans les deux tables."
+  ],
+  [
+   173.16,
+   175.33,
+   "Il existe d'autres jointures ;"
+  ],
+  [
+   175.33,
+   178.3,
+   "celle-ci est une jointure externe gauche."
+  ],
+  [
+   178.94,
+   180.55,
+   "Comme avec RECHERCHEX,"
+  ],
+  [
+   180.55,
+   183.92,
+   "la jointure relie une\\Ncolonne de chaque table,"
+  ],
+  [
+   183.92,
+   187.58,
+   "puis on sélectionne les\\Nvaleurs utiles à la suite."
+  ],
+  [
+   188.22,
+   193.22,
+   "Une base brille surtout sur les\\Ncalculs complexes et les gros volumes."
+  ],
+  [
+   193.56,
+   197.3,
+   "Le but était de montrer le\\Nprincipe d'une jointure :"
+  ],
+  [
+   197.3,
+   202.92,
+   "rien de très différent de ce que vous\\Nfaites déjà dans Excel ou Google Sheets."
+  ],
+  [
+   203.36,
+   204.89,
+   "Pour aller plus loin,"
+  ],
+  [
+   204.89,
+   208.31,
+   "le site de Metabase propose\\Nd'autres ressources"
+  ],
+  [
+   208.31,
+   211.65,
+   "pour passer des tableurs\\Naux bases de données."
+  ],
+  [
+   212.0,
+   214.38,
+   "Merci d'avoir regardé, belle journée !"
+  ]
+ ]
+}

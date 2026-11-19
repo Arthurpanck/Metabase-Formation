@@ -1,0 +1,183 @@
+{
+ "titre": "How to create custom columns | Getting started with Metabase",
+ "source": "videos_en/015_Intermediaire_How_to_create_custom_columns_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 890
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 338.0,
+  "fenetre_largeur": 1382,
+  "fenetre_haut": 113,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    77.3,
+    77.7,
+    82.75,
+    83.0,
+    889,
+    -1,
+    2.0
+   ],
+   [
+    87.6,
+    87.95,
+    95.65,
+    96.0,
+    264,
+    41,
+    2.0
+   ],
+   [
+    103.4,
+    103.75,
+    112.0,
+    112.5,
+    738,
+    55,
+    2.0
+   ],
+   [
+    130.2,
+    130.5,
+    136.4,
+    136.7,
+    163,
+    342,
+    2.0
+   ],
+   [
+    140.3,
+    140.67,
+    170.85,
+    171.2,
+    300,
+    674,
+    2.0
+   ],
+   [
+    186.25,
+    186.75,
+    221.3,
+    221.7,
+    440,
+    601,
+    1.7
+   ],
+   [
+    227.5,
+    228.0,
+    252.0,
+    252.4,
+    700,
+    671,
+    1.55
+   ],
+   [
+    271.3,
+    271.7,
+    290.5,
+    290.8,
+    740,
+    592,
+    1.718
+   ]
+  ],
+  "fondu_fin": [
+   331.5,
+   332.5
+  ],
+  "fin_logo": {
+   "debut": 332.75,
+   "fondu": 0.5
+  },
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard rapporte a la fenetre (x 269, y 113, 1382 px) x 1440/1382",
+  "ecart_ancres_min": 0.02,
+  "cartes": [
+   {
+    "image": "cartes/diapo2_1.png",
+    "debut": 50.3,
+    "fin": 57.7,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo2_2.png",
+    "debut": 57.7,
+    "fin": 61.2,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo2_3.png",
+    "debut": 61.2,
+    "fin": 70.0,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_0.png",
+    "debut": 8.4,
+    "fin": 12.4,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_1.png",
+    "debut": 12.4,
+    "fin": 18.8,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_2.png",
+    "debut": 18.8,
+    "fin": 30.3,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_3.png",
+    "debut": 30.3,
+    "fin": 43.1,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/diapo1_4.png",
+    "debut": 43.1,
+    "fin": 50.3,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/titre.png",
+    "debut": -1,
+    "fin": 8.4,
+    "fondu": 0.0,
+    "fondu_entree": 0
+   }
+  ],
+  "_cartes": "cartes.py (titre + diapos FR, fond de l'original) ; ordre = superposition (la dernière dessus) ; fondus de sortie 8,4-8,9 / 50,3-50,8 / 70,0-70,6 comme l'original",
+  "_zooms_note": "Zooms 5-8 recentrés après QA : l'éditeur d'expression 0.65 est plus large que celui de l'original (cx 300 / 440 ×1,70 / 700 ×1,55 / 740)."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}

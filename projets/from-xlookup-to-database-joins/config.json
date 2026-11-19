@@ -1,0 +1,83 @@
+{
+  "titre": "From XLOOKUP to database joins",
+  "source": "videos_en/021_Intermediaire_From_XLOOKUP_to_database_joins.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1600,
+    "h": 900
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/",
+  "montage": {
+    "duree": 226.0,
+    "fenetre_largeur": 1920,
+    "fenetre_haut": 0,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
+    "zooms": [
+      [
+        123.25,
+        124.25,
+        143.87,
+        143.89,
+        26.7,
+        860,
+        1.31,
+        [
+          [
+            123.25,
+            138.73,
+            26.7,
+            860,
+            1.31
+          ],
+          [
+            138.75,
+            143.87,
+            26,
+            277,
+            1.31
+          ]
+        ]
+      ],
+      [
+        148.9,
+        149.7,
+        178.1,
+        179.7,
+        -78,
+        154,
+        1.4
+      ]
+    ],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, étapes [[de, a, cx, cy, facteur], ...])] ; points fixes mesurés par SIFT (storyboard) en px 1080p / 1,2 ; zoom 1 : cy 838 -> 860 (QA : pastille du haut rognée), 2ᵉ étape contiguë (saut sec au changement de page, 138,72 s) ancrée en haut à gauche des résultats (26, 277) comme l'original, sortie à la coupe SQL (143,9) ; zoom 2 : ×1,4 (page 0.65 plus petite), sortie retardée de 0,2 s (QA)",
+    "cartes": [
+      {
+        "image": "fin_fr.png",
+        "debut": 213.5,
+        "fin": 223.25,
+        "fondu": 0,
+        "fondu_entree": 0.5
+      },
+      {
+        "image": "noir.png",
+        "debut": 223.25,
+        "fin": 226.0,
+        "fondu": 0,
+        "fondu_entree": 0
+      }
+    ],
+    "_cartes": "carte de fin de l'original retraduite (carte_fin.py), puis noir comme l'original"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}

@@ -263,7 +263,55 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Mots énumérés (« date, entier, texte ») dits avant les survols correspondants | réplique de 5 s posée au début de la phrase EN | découper le clip dans son silence (`silencedetect`, `ffmpeg -t` / `-ss`), poser la 2ᵉ partie comme réplique séparée et renuméroter les clips : aucun crédit |
 | « instruction case » : prononciation incertaine (« kéïsse ») | nom de fonction anglais | reformuler sans le nom (« Je colle une condition ») : aucun test de prononciation ; sinon `texte_oral` « kéïsse » (v17) |
 | `detecter_zooms.py` : 0 zoom, `fenetre_ref` [0,0,1920,948] faux | fenêtre centrée sur fond bleu uni, zooms ×1,8 lents | mesure par SIFT (sous-agent Analyse) ; viewport = 1600 × (hauteur / largeur de la fenêtre mesurée) |
-## Ajouts v19 (vidéo 022 « How to work with CSVs in Metabase », Metabase 0.65.6.1)
+## Ajouts v19 (vidéo 016 « Custom expressions », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Original plein cadre (navigateur seul, 1920×954), pas de fenêtre sur fond | capture d'écran sans montage | `montage.sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` (plus de coins ni d'ombre), viewport au même rapport |
+| Popover d'expression du résumé coupé en bas, champ du nom invisible | viewport trop bas (796 px CSS) | viewport plus grand à dpr plus faible (1920×954 à 1,25 = même capture de 2400 px) |
+| Clic qui apparaît 0,45 s trop tôt alors que la prise est bonne | `dur` du déplacement suivant plus long que l'écart entre les deux actions : ancre `t − dur` antérieure au clic précédent, triée par `composer.py` | `ancreDepart` dans `moteur.js` (fait) : pas d'ancre de début si elle ne suit pas la dernière ; vérifier `anchors.json` monotone |
+| `Share([Rating] > 4))`, « Terminé » inactif | une fonction acceptée par l'autocomplétion arrive avec ses deux parenthèses | ne pas retaper « ) » : `End` (invisible) ; « ( » tapée à la main, elle, s'écrase en tapant « ) » |
+| Tabulation insérée au lieu de la suggestion | Tab envoyé avant l'ouverture de la liste (mode `--debug` instantané) ou sur une autre liste | attendre `getByRole('listbox')` → option `selected` contenant le nom attendu, puis Tab |
+| Fondu au blanc à la fin alors que l'original reste sur l'image | `fondu_fin` par défaut = durée − 2,9 s | `montage.fondu_fin` au-delà de la durée |
+| Cartes de description en anglais (« Discount amount. ») pendant un survol de l'aperçu | survol de l'en-tête de colonne | survoler la 1re ligne de données ; après un glisser d'en-tête, redescendre dans le tableau |
+| Infobulle ECharts qui disparaît sur une barre immobile, infobulles parasites en chemin | arrivée en traversant d'autres barres, pas de mouvement final | arriver par le bas (sous l'axe x), puis micro-déplacement de 2-3 px |
+## Ajouts v20 (vidéo 015 « How to create custom columns », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| « Fonction non prise en charge regexExtract » ; pas d'« Extraire domaine, sous-domaine… » dans le menu de Page URL ; API : `->honeysql called on something already compiled` pour `host` / `path` / `regex-match-first` | la base d'exemple **H2** de la 0.65 n'a pas la fonctionnalité expressions régulières | recopier les tables utiles (export `/api/dataset/csv`, `format_rows=false`) dans un **Postgres** frère, clés étrangères comprises, ajouté sous le nom « Sample Database » ; retirer la base H2 ; poser `semantic_type` URL / FK par API (`projets/how-to-create-custom-columns/preparer_donnees.py`) |
+| Expression tapée « regexExtract([Page URL], "/.*", regular_expression) » | l'autocomplétion 0.65 insère un **modèle d'arguments** (`regexExtract(value, regular_expression)`) ; le 1er emplacement est remplacé par la frappe, pas les suivants | taper avec de vrais événements clavier (`keyboard.type`, l'éditeur ferme crochets et guillemets), puis **Tab + Retour arrière** pour passer à l'argument suivant (`argSuivant`), et vérifier le texte de `.cm-content` dans le scénario |
+| `.cm-tooltip-autocomplete` introuvable | la liste de suggestions est un `listbox` Metabase | `getByRole('listbox')`, option surlignée `getByRole('option', { selected: true })` |
+| Le champ « Donnez un nom à votre colonne… » ne reçoit pas le clic | l'aide de la fonction s'**agrandit au survol** et recouvre le champ | viser la partie gauche du champ (`ox: 0.15`) pour que le trajet du curseur évite l'aide |
+| Zooms qui coupent la formule ou « Terminé » | l'éditeur d'expression 0.65 (et son aide) est bien plus large que celui de l'original | recentrer (cx) et baisser le facteur des zooms concernés ; contrôle par rendu partiel |
+| Infobulle « Ajouter une colonne » au milieu du tableau pendant 7 s | le curseur reste sur le « + » de l'en-tête après le clic | survoler le menu ouvert juste après le clic |
+| Une attente « fin du rendu » sort trop tôt | `grep -q terminé` trouve aussi « segments terminés » dans le journal de `rendu_parallele.py` | attendre la ligne `^terminé ` (ou vérifier `ffprobe` avant d'utiliser le fichier) |
+## Ajouts v21 (vidéo 024 « Pivot tables », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Coupe sèche ratée : le menu reste visible 4 images alors que `anchor(t)` et `anchor(t + 0.02)` encadrent les clics | `ecart_ancres_min: 0.02` et écart d'**exactement** 0,02 : l'arrondi flottant le rend inférieur, l'ancre est ignorée | écart ≥ 0,03 (`anchor(19.64)` après `anchor(19.6)`) ; vérifier l'image au montage |
+| La vidéo finit sur un écran vide alors que l'original garde la dernière image | `composer.py` fond la fenêtre par défaut (`fondu_fin` = durée − 2,9 → − 2,1 s) | `montage.fondu_fin` après la durée (`[131, 132]` pour 130,3 s) quand l'original n'a pas de fondu |
+| Piste voix coupée vers 120 s (dernières répliques absentes) | `assembler_voix.py` : durée 119,9 s en dur | corrigé : lit `montage.duree` du `config.json` voisin du script |
+| Après le choix « Tableau croisé dynamique », pas d'options du tableau (l'original les affiche) | 0.65 reste sur la liste des graphiques | clic sur la petite roue de l'icône sélectionnée : `getByRole('option', {name: /Tableau croisé dynamique/}).getByRole('button', {name: 'gear icon'})` → « Options Tableau croisé dynamique » |
+| Clic sur le libellé « Tableau croisé dynamique » sans effet | le libellé n'est pas le bouton | `getByRole('button', {name: 'pivot_table icon'})` |
+| `getByTestId('pivot-table-top-header')` introuvable | ce sont des `aria-label` de grilles | `getByRole('grid', {name: 'pivot-table-top-header'})` (et `pivot-table-body-grid`) ; `getByTestId('pivot-table')` existe |
+| « Afficher les totaux » d'un champ introuvable dans le panneau | 0.65 : fenêtre ouverte par le « … » du champ (`grabber icon User → State` → `ellipsis icon`) | cliquer la **piste** de l'interrupteur ; fermer la fenêtre par un clic dans le panneau (le « … » ne la referme pas) |
+| Glisser-déposer entre « Lignes » et « Colonnes » | dnd-kit | `mouse.down`, ~40 pas, `mouse.up` ; viser le bas du champ voisin pour se placer après, le haut pour se placer avant |
+| Cellules de valeurs blanches pendant un défilement du tableau croisé (prise seulement) | grille virtualisée repeinte en retard sous charge ; le DOM est déjà prêt (`elementFromPoint` ne voit rien) | mesurer l'encre de la zone des valeurs dans `raw.mkv` (pts − t0) et figer la dernière image pleine : `projets/pivot-tables/geler_vides.py` |
+| Le sélecteur de colonne de la métrique reste ouvert après « Somme de » → « Subtotal » (prise seulement) | 0.65 (v7) | Échap si un champ « Rechercher… » est visible, puis attendre la fermeture du popover avant l'ancre |
+| Barre latérale ouverte sur l'accueil (absente de l'original) | 0.65 | clic dans la page puis touche `[` pendant la mise en place (lien `home icon Accueil` visible) |
+| « tableaux croisés dynamiques » entendu « tables croisées » | synthèse | singulier « un tableau croisé dynamique » (une régénération) ; « totaux » transcrit « Toto » : correct |
+## Ajouts v22 (vidéo 021 « From XLOOKUP to database joins », montage tableurs + Metabase, Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `LEFT JOIN` sans `ORDER BY` : lignes dans le désordre (10, 1, 7…) alors que l'original suit l'ordre des commandes | PostgreSQL choisit une jointure par hachage | `ALTER DATABASE … SET enable_hashjoin = off` (et `enable_mergejoin`), puis **redémarrer le conteneur** : Metabase garde ses connexions ouvertes (`preparer_donnees.py` de 021) |
+| Liaison animée (SVG) qui s'arrête une ligne trop haut | la marque glisse avec une transition CSS `top .35s` ; le tracé lisait `getBoundingClientRect()` de la marque au même instant (ancienne position) | calculer les extrémités depuis la **position cible** mémorisée (`m._pos`), jamais depuis l'élément en cours d'animation |
+| Marques mal placées en test d'animation | `getBoundingClientRect()` d'un tableau encore décalé par sa transition d'entrée (`translateX`) | dans un test, laisser finir l'entrée avant de poser les marques (en prise, les étapes sont espacées) |
+| Entrée sans effet dans l'autocomplétion de l'éditeur d'expression : retour à la ligne + crochet orphelin | CodeMirror ignore Entrée ~75 ms après l'ouverture de la liste (`interactionDelay`) | attendre l'option (`getByRole('option', {name: /Quantité/})`) puis 200 ms avant `Enter` |
+| Panneau « test / 2 tables » (référence des données) resté ouvert en prise, fermé en `--debug` | il s'ouvre un peu après l'éditeur SQL ; sa croix n'a ni rôle ni nom | attendre `getByText('2 tables')`, cliquer `[role=complementary] .Icon-close`, attendre qu'il disparaisse |
+| Une image blanche à une coupe malgré la paire d'ancres `t-0,04` / `t` | une image de la grille 30 i/s tombe **entre** les deux ancres | ancres calées sur la grille : `(k-1)/30 + 0,004` avant le `goto`, `k/30 - 0,002` après le rendu, `k = ceil(30 t)` (`grille()` de `scenes.js` de 021) |
+| Zoom qui sort au changement de page alors que l'original garde le nouvel écran agrandi | un seul point fixe par zoom | zoom à **étapes contiguës** (saut sec au changement de page) : 2ᵉ étape avec un autre point fixe, sortie juste avant la coupe suivante (sortie `[t-0,03, t-0,01]` pour qu'aucune image de la page suivante ne soit zoomée) |
+| Pages de table posées sur un schéma animé dans l'original (post-production) | pas d'interface à cliquer | capture réelle FR (`page.screenshot({clip})`) pendant la mise en place de chaque prise, servie à l'animation par `page.route` |
+| Sous-agent Voix : le compteur de crédits ElevenLabs n'augmente que de 1 165 pour ≈ 2 690 caractères envoyés | compteur mis à jour en différé, ou facturation `eleven_v4` différente | noter les deux valeurs ; vérifier sur le tableau de bord ElevenLabs |
+## Ajouts v23 (vidéo 022 « How to work with CSVs in Metabase », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Colonnes de prix importées en **texte** (alignées à gauche, « 202.00 ») | l'import CSV lit les nombres avec les séparateurs de l'instance (`custom-formatting` `number_separators: ", "`) | écrire le CSV au format de l'instance : `"157,32"` entre guillemets ; contrôler `base_type` par `/api/database/:id/metadata` après un import d'essai |
@@ -274,6 +322,5 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Autorisations : une seule colonne « Créer des requêtes » | édition open source (pas de « View data ») | partir de « Non » pour le groupe et le passer à « Constructeur de requêtes et natif » : la confirmation « Enregistrer les autorisations ? » apparaît pour de vrai |
 | Bulle d'URL de Chrome au survol d'un lien de la barre latérale ; sans `href`, le lien ne navigue plus et `getByRole('link')` ne le trouve plus | la barre latérale navigue par le `href` | marquer l'élément (`data-cible`), retirer le `href` pendant l'approche, le remettre juste avant le clic (`cliquerLien`) |
 | Après activation, `getByRole('button', {name: 'Importer des données'})` ne trouve plus l'icône d'import de la collection | l'icône devient le libellé d'un `input file` (img « upload icon ») | `.or(getByRole('img', {name: 'upload icon'}).nth(1))` (la 1ʳᵉ est la zone de dépôt) |
-| Piste voix tronquée après 2 min | `assembler_voix.py` : `--duree` 119,9 s par défaut | défaut désormais lu dans `montage.duree` du projet (fait) |
 | Toast « Données ajoutées à exemple_commandes_2026… » (nom technique) qui couvre le pied du tableau | toast 0.65 plus haut que celui de l'original | le masquer (`visibility: hidden`) au changement de page |
 | `--record` : fenêtre coupée en bas | viewport 920 px : 920 × 1,5 + 130 > 1 488 | `Xvfb :99 -screen 0 2400x1600x24` |

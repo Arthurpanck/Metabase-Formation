@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Animation</title>
+<!-- Passages SANS interface Metabase de l'original (face cam + incrustations, tableurs animés, schéma de jointure),
+     rejoués en français. Servie sur l'origine de Metabase (page.route dans scenes.js) : polices Lato de Metabase.
+     Pilotage : window.etape('<nom>') depuis scenes.js, aux instants de l'original (anchors -> recalage au montage).
+     Textes à l'écran : textes_fr.json (validés par le traducteur voyant). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; font-family: Lato, sans-serif; cursor: none;
+  background: radial-gradient(ellipse at 50% 45%, #DADADA 0%, #CFCFCF 55%, #BDBDBD 100%); }
+#__fakecur { display: none !important; }
+.scene { position: absolute; inset: 0; transition: opacity .45s ease; }
+.cache { opacity: 0 !important; pointer-events: none; }
+.apparait { transition: opacity .4s ease, transform .4s ease; }
+/* ---------- intro (face cam de l'original) ---------- */
+.mot { position: absolute; color: #fff; font-weight: 900; font-size: 74px; line-height: 92px; letter-spacing: 1px;
+  text-shadow: 0 3px 10px rgba(0,0,0,.28); white-space: nowrap; }
+.icone { position: absolute; filter: drop-shadow(0 4px 8px rgba(0,0,0,.25)); }
+#i_titre { position: absolute; left: 0; right: 0; top: 640px; text-align: center; font-size: 60px; font-weight: 900; color: #2E353B; }
+#i_egal { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-size: 190px; font-weight: 900; color: #fff;
+  text-shadow: 0 3px 10px rgba(0,0,0,.25); }
+/* ---------- tableurs ---------- */
+.feuille { position: absolute; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 22.5px; color: #111; border-collapse: collapse; table-layout: fixed; width: 510px; }
+.feuille td { width: 168px; height: 34px; padding: 0 9px; box-sizing: border-box; border: 1px solid #DADADA; white-space: nowrap;
+  overflow: hidden; text-overflow: clip; text-align: right; position: relative; }
+.feuille tr.t td { font-weight: 700; text-align: left; overflow: visible; }
+.feuille tr.t td + td { border-left-color: transparent; }
+.feuille tr.h td { font-style: italic; text-align: left; border-bottom: 2px solid #222; font-size: 21px; letter-spacing: -.2px; }
+.feuille td.g { text-align: left; }
+.feuille td.surl { background: #FBD28A; }
+.feuille td .v { transition: opacity .3s; }
+#lignes { position: absolute; inset: 0; pointer-events: none; }
+#lignes path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.marque { position: absolute; border: 3.5px solid; border-radius: 18px; box-sizing: border-box; pointer-events: none;
+  transition: top .35s ease, opacity .25s ease; }
+.cadre { position: absolute; border: 3.5px solid; box-sizing: border-box; pointer-events: none; transition: opacity .3s; }
+.vert { border-color: #18A860; stroke: #18A860; }
+.orange { border-color: #F08A24; stroke: #F08A24; }
+.bleu { border-color: #3D7FD9; stroke: #3D7FD9; }
+.gris { border-color: #8A8A8A; stroke: #8A8A8A; }
+/* ---------- schéma ---------- */
+.tab { position: absolute; width: 270px; text-align: center; transition: opacity .4s ease, transform .4s ease; }
+.tab .nom { font-size: 62px; font-weight: 400; color: #222; margin-top: 4px; text-shadow: 0 2px 4px rgba(255,255,255,.4); }
+#venn, #fleche, .trait { position: absolute; transition: opacity .4s ease; }
+.capture { position: absolute; top: 92px; width: 467px; height: 425px; object-fit: contain; object-position: left top; background: #fff; border-radius: 6px; box-shadow: 0 3px 12px rgba(0,0,0,.2);
+  transition: opacity .35s ease, transform .35s ease; }
+.capture.cache { transform: translateY(14px); }
+/* entrées glissées des feuilles */
+#f_cmd.cache { transform: translateX(-260px); } #f_prod.cache { transform: translateX(260px); } #f_tot.cache { transform: translateY(200px); }
+#tableur.monte #feuilles, #tableur.monte #lignes, #tableur.monte #marques { transform: translateY(-900px); transition: transform 1.6s cubic-bezier(.6,0,.4,1); }
+.trait { height: 3px; background: #222; }
+</style>
+</head>
+<body>
+<!-- ======================= INTRO ======================= -->
+<div id="intro" class="scene">
+  <svg id="i_tab1" class="icone apparait cache" style="left:60px;top:70px" width="150" height="150" viewBox="0 0 100 100">
+    <rect x="6" y="6" width="88" height="88" rx="14" fill="#1E8C4E"/>
+    <g fill="#fff"><rect x="20" y="24" width="60" height="11" rx="2"/><rect x="20" y="40" width="27" height="11" rx="2"/><rect x="53" y="40" width="27" height="11" rx="2"/>
+    <rect x="20" y="56" width="27" height="11" rx="2"/><rect x="53" y="56" width="27" height="11" rx="2"/><rect x="20" y="72" width="27" height="8" rx="2"/><rect x="53" y="72" width="27" height="8" rx="2"/></g>
+  </svg>
+  <svg id="i_tab2" class="icone apparait cache" style="left:240px;top:70px" width="130" height="150" viewBox="0 0 86 100">
+    <path d="M8 2h50l26 26v62a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8z" fill="#21A464"/><path d="M58 2l26 26H66a8 8 0 0 1-8-8z" fill="#8ED1AE"/>
+    <g fill="none" stroke="#fff" stroke-width="5"><rect x="18" y="44" width="50" height="38"/><path d="M18 57h50M18 70h50M38 44v38"/></g>
+  </svg>
+  <div id="i_v" class="mot apparait cache" style="left:62px;top:340px"></div>
+  <div id="i_x" class="mot apparait cache" style="left:62px;top:440px"></div>
+  <svg id="i_bd" class="icone apparait cache" style="left:1250px;top:90px" width="150" height="150" viewBox="0 0 100 100">
+    <g fill="#F7F7F7"><ellipse cx="50" cy="18" rx="40" ry="13"/><path d="M10 26c0 7 18 13 40 13s40-6 40-13v18c0 7-18 13-40 13S10 51 10 44z"/>
+    <path d="M10 52c0 7 18 13 40 13s40-6 40-13v18c0 7-18 13-40 13S10 77 10 70z"/></g>
+    <g fill="#9A9A9A"><circle cx="76" cy="41" r="3"/><circle cx="66" cy="43" r="3"/><circle cx="76" cy="67" r="3"/><circle cx="66" cy="69" r="3"/></g>
+  </svg>
+  <div id="i_j" class="mot apparait cache" style="left:1140px;top:340px;width:370px;text-align:center"></div>
+  <div id="i_egal" class="apparait cache">≈</div>
+  <div id="i_titre" class="apparait cache"></div>
+</div>
+<!-- ======================= TABLEURS ======================= -->
+<div id="tableur" class="scene cache">
+  <div id="feuilles"></div>
+  <svg id="lignes" width="1600" height="900"></svg>
+  <div id="marques"></div>
+</div>
+<!-- ======================= SCHÉMA ======================= -->
+<div id="schema" class="scene cache">
+  <div class="tab apparait cache" id="s_cmd" style="left:248px;top:95px"></div>
+  <div class="tab apparait cache" id="s_prod" style="left:1082px;top:95px"></div>
+  <div class="trait cache" id="s_t1" style="left:513px;top:240px;width:200px"></div>
+  <div class="trait cache" id="s_t2" style="left:883px;top:240px;width:204px"></div>
+  <svg id="venn" class="cache" style="left:710px;top:180px" width="180" height="125" viewBox="0 0 180 125">
+    <circle cx="62" cy="62" r="55" fill="#5B9FE6" stroke="#111" stroke-width="5"/>
+    <circle cx="118" cy="62" r="55" fill="#F2A192" stroke="#111" stroke-width="5"/>
+    <path d="M90 14a55 55 0 0 1 0 96a55 55 0 0 1 0-96z" fill="#4C93E0" stroke="#111" stroke-width="5"/>
+  </svg>
+  <svg id="fleche" class="cache" style="left:765px;top:320px" width="70" height="170" viewBox="0 0 70 170">
+    <rect x="22" y="0" width="26" height="110" fill="#111"/><path d="M0 105h70l-35 62z" fill="#111"/>
+  </svg>
+  <div class="tab apparait cache" id="s_tot" style="left:665px;top:510px"></div>
+  <img class="capture cache" id="s_cap_cmd" style="left:143px" src="captures/commandes.png" alt="">
+  <img class="capture cache" id="s_cap_prod" style="left:990px" src="captures/produits.png" alt="">
+</div>
+<script>
+const T = Object.assign({
+  rv: 'RECHERCHEV', rx: 'RECHERCHEX', jointure: 'JOINTURE', titre: '',
+  commandes: 'Commandes', produits: 'Produits', totaux: 'Totaux des commandes',
+  c_cmd: ['ID commande', 'ID produit', 'Quantité'], c_prod: ['ID produit', 'Nom', 'Prix'], c_tot: ['ID commande', 'Coût unitaire', 'Total commande'],
+  s_cmd: 'Commandes', s_prod: 'Produits', s_tot: 'Totaux', virgule: ','
+}, window.TEXTES || {});
+const $ = id => document.getElementById(id);
+$('i_v').textContent = T.rv; $('i_x').textContent = T.rx; $('i_j').textContent = T.jointure; $('i_titre').textContent = T.titre;
+
+// --- données (identiques à la base « test » de preparer_donnees.py) ---
+const CMD = [[1,4,2],[2,7,3],[3,5,2],[4,6,6],[5,8,5],[6,7,3],[7,4,5],[8,5,7],[9,9,3],[10,2,2]];
+const PROD = [[1,'Rustic Paper Wallet',29.46],[2,'Small Marble Shoes',70.08],[3,'Synergistic Granite Chair',35.39],[4,'Enormous Aluminum Shirt',73.99],
+  [5,'Enormous Marble Wallet',82.75],[6,'Small Marble Hat',64.96],[7,'Aerodynamic Linen Coat',98.82],[8,'Enormous Steel Watch',65.89],
+  [9,'Practical Bronze Computer',58.31],[10,'Mediocre Wooden Table',31.79]];
+const prix = id => PROD[id - 1][2];
+const nb = v => (typeof v === 'number' && !Number.isInteger(v) ? String(+v.toFixed(2)) : String(v)).replace('.', T.virgule);
+const TOT = CMD.map(([o, p, q]) => [o, prix(p), +(prix(p) * q).toFixed(2)]);
+
+// --- feuilles : position (px CSS de la page 1600×900) ---
+const POS = { cmd: [170, 25], prod: [920, 25], tot: [545, 463] };
+function feuille(id, titre, entetes, lignes, gauche = []) {
+  const t = document.createElement('table'); t.className = 'feuille apparait cache'; t.id = 'f_' + id;
+  t.style.left = POS[id][0] + 'px'; t.style.top = POS[id][1] + 'px';
+  let h = `<tr class="t"><td>${titre}</td><td></td><td></td></tr><tr class="h">${entetes.map(e => `<td>${e}</td>`).join('')}</tr>`;
+  lignes.forEach((l, r) => { h += '<tr>' + l.map((v, c) => `<td class="${gauche.includes(c) ? 'g' : ''}" data-r="${r}" data-c="${c}"><span class="v">${v === '' ? '' : nb(v)}</span></td>`).join('') + '</tr>'; });
+  t.innerHTML = h; $('feuilles').appendChild(t); return t;
+}
+feuille('cmd', T.commandes, T.c_cmd, CMD);
+feuille('prod', T.produits, T.c_prod, PROD, [1]);
+feuille('tot', T.totaux, T.c_tot, TOT);
+const cell = (f, r, c) => document.querySelector(`#f_${f} td[data-r="${r}"][data-c="${c}"]`);
+const rect = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height, cx: b.left + b.width / 2, cy: b.top + b.height / 2 }; };
+function valeurs(f, c, vis, rows = null) {   // affiche / masque des valeurs d'une colonne
+  for (let r = 0; r < 10; r++) if (!rows || rows.includes(r)) cell(f, r, c).querySelector('.v').style.opacity = vis ? 1 : 0;
+}
+function surligner(f, c, on) { for (let r = 0; r < 10; r++) cell(f, r, c).classList.toggle('surl', on); }
+// marque arrondie autour du texte d'une cellule (cercle pour un nombre court, ovale pour un prix)
+const marques = {};
+function marque(id, f, r, c, coul, large = false) {
+  let m = marques[id]; if (!m) { m = document.createElement('div'); $('marques').appendChild(m); marques[id] = m; }
+  m.className = 'marque ' + coul;
+  const b = rect(cell(f, r, c)), w = large ? 80 : 34, h = 34;
+  const x = b.x + b.w - w - 3;   // nombres alignés à droite dans la cellule
+  m.style.left = x + 'px'; m.style.top = (b.cy - h / 2) + 'px'; m.style.width = w + 'px'; m.style.height = h + 'px'; m.style.opacity = 1;
+  m._pos = { x, y: b.cy - h / 2, w, h };   // position CIBLE (la marque glisse en 0,35 s : ne pas lire sa position à l'écran)
+  return m;
+}
+function cacherMarque(id) { if (marques[id]) marques[id].style.opacity = 0; }
+const cadres = {};
+function cadre(id, f, c, coul) {   // cadre autour d'une colonne entière (lignes de données)
+  let m = cadres[id]; if (!m) { m = document.createElement('div'); m.className = 'cadre ' + coul; $('marques').appendChild(m); cadres[id] = m; }
+  const a = rect(cell(f, 0, c)), z = rect(cell(f, 9, c));
+  m.style.left = (a.x - 1) + 'px'; m.style.top = (a.y - 1) + 'px'; m.style.width = (a.w + 2) + 'px'; m.style.height = (z.y + z.h - a.y + 2) + 'px'; m.style.opacity = 1;
+}
+function cacherCadre(id) { if (cadres[id]) cadres[id].style.opacity = 0; }
+// liaison animée (tracé progressif) entre deux points
+function liaison(id, d, coul, dur = 700) {
+  let p = document.getElementById('l_' + id);
+  if (!p) { p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.id = 'l_' + id; $('lignes').appendChild(p); }
+  p.setAttribute('class', coul); p.setAttribute('d', d); p.style.opacity = 1;
+  const L = p.getTotalLength(); p.style.transition = 'none'; p.style.strokeDasharray = L; p.style.strokeDashoffset = L;
+  p.getBoundingClientRect(); p.style.transition = `stroke-dashoffset ${dur}ms ease-in-out`; p.style.strokeDashoffset = 0;
+}
+function cacherLiaison(id) { const p = document.getElementById('l_' + id); if (p) { p.style.transition = 'opacity .3s'; p.style.opacity = 0; } }
+// courbe en S horizontale (de la droite d'une marque à la gauche d'une autre)
+function sH(a, b) { const mx = (a.x + b.x) / 2; return `M${a.x} ${a.y} H${mx - 20} Q${mx} ${a.y} ${mx} ${a.y + Math.sign(b.y - a.y) * 20} V${b.y - Math.sign(b.y - a.y) * 20} Q${mx} ${b.y} ${mx + 20} ${b.y} H${b.x}`; }
+// courbe en S verticale (du bas d'une marque au haut d'une autre)
+function sV(a, b) { const my = (a.y + b.y) / 2; return `M${a.x} ${a.y} C${a.x} ${my + 60} ${b.x} ${my - 60} ${b.x} ${b.y}`; }
+const bord = (m, cote) => { const p = m._pos, b = { left: p.x, top: p.y, right: p.x + p.w, bottom: p.y + p.h, width: p.w, height: p.h }; return cote === 'd' ? { x: b.right, y: b.top + b.height / 2 } : cote === 'g' ? { x: b.left, y: b.top + b.height / 2 } : cote === 'b' ? { x: b.left + b.width / 2, y: b.bottom } : { x: b.left + b.width / 2, y: b.top }; };
+
+// --- schéma ---
+function icone(coul) {
+  return `<svg width="270" height="270" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="12" fill="#111"/>
+    <rect x="11" y="11" width="78" height="15" rx="3" fill="${coul}"/>` +
+    [0, 1, 2].map(r => [0, 1, 2, 3].map(c => `<rect x="${11 + c * 20}" y="${31 + r * 20}" width="16" height="16" rx="1.5" fill="${coul}"/>`).join('')).join('') + '</svg>';
+}
+$('s_cmd').innerHTML = icone('#4C93E0') + `<div class="nom">${T.s_cmd}</div>`;
+$('s_prod').innerHTML = icone('#F08F80') + `<div class="nom">${T.s_prod}</div>`;
+$('s_tot').innerHTML = icone('#A58BD3') + `<div class="nom">${T.s_tot}</div>`;
+
+// ======================= étapes (appelées par scenes.js) =======================
+const voir = (id, v = true) => $(id).classList.toggle('cache', !v);
+const scene = (id) => ['intro', 'tableur', 'schema'].forEach(s => voir(s, s === id));
+let ligneCourante = 0;
+function etapeLigne(r, phase) {   // une ligne de commande : recherche -> prix -> total
+  const [o, p, q] = CMD[r];
+  if (phase === 'id') { const m1 = marque('id', 'cmd', r, 1, 'vert'); }
+  if (phase === 'trouve') { const m2 = marque('trouve', 'prod', p - 1, 0, 'vert'); liaison('vert', sH(bord(marques.id, 'd'), bord(m2, 'g')), 'vert'); }
+  if (phase === 'prix') { const m3 = marque('prix', 'prod', p - 1, 2, 'orange', true); }
+  if (phase === 'cout') { const m4 = marque('cout', 'tot', r, 1, 'orange', true); liaison('orange', sV(bord(marques.prix, 'b'), bord(m4, 'h')), 'orange', 1000);
+    setTimeout(() => valeurs('tot', 1, true, [r]), r ? 500 : 1050); }   // valeur posée à l'arrivée du trait (76,0 s dans l'original)
+  if (phase === 'total') { valeurs('tot', 2, true, [r]); }
+}
+const ETAPES = {
+  // intro
+  tableur1: () => voir('i_tab1'), tableur2: () => voir('i_tab2'),
+  rv: () => voir('i_v'), rx: () => voir('i_x'),
+  bd: () => voir('i_bd'), jointure: () => voir('i_j'),
+  egal: () => voir('i_egal'), titre: () => voir('i_titre'),
+  // tableurs
+  feuilles: () => { scene('tableur'); voir('f_cmd'); },
+  produits: () => voir('f_prod'),
+  totaux_plein: () => { valeurs('tot', 1, true); valeurs('tot', 2, true); voir('f_tot'); },
+  totaux_vide: () => { valeurs('tot', 1, false); valeurs('tot', 2, false); },
+  cacher_totaux: () => voir('f_tot', false),
+  surl_cmd: () => surligner('cmd', 1, true), surl_prod: () => surligner('prod', 0, true),
+  fin_surl: () => { surligner('cmd', 1, false); surligner('prod', 0, false); },
+  l1_id: () => marque('id', 'cmd', 0, 1, 'bleu'),
+  cadre_ids: () => cadre('ids', 'prod', 0, 'vert'),
+  cadre_prix: () => cadre('prix', 'prod', 2, 'orange'),
+  fin_cadres: () => { cacherCadre('ids'); cacherCadre('prix'); },
+  // balayage de la colonne ID produit jusqu'à la correspondance (ligne 4)
+  // (gris, une ligne toutes les 0,75 s comme l'original : 71,0 / 71,75 / 72,5 / 73,25), puis tout passe au vert (73,5)
+  balayage: () => { for (let r = 0; r < CMD[0][1]; r++) setTimeout(() => {
+      const m = marque('trouve', 'prod', r, 0, 'gris'); liaison('vert', sH(bord(marques.id, 'd'), bord(m, 'g')), 'gris', r ? 250 : 600); }, 750 + r * 750); },
+  l1_trouve: () => { marques.id.classList.replace('bleu', 'vert'); marques.trouve.classList.replace('gris', 'vert'); $('l_vert').setAttribute('class', 'vert'); },
+  l1_prix: () => etapeLigne(0, 'prix'),
+  l1_cout: () => etapeLigne(0, 'cout'),
+  l1_total: () => etapeLigne(0, 'total'),
+  ligne2: () => { ['id', 'trouve', 'prix', 'cout'].forEach(cacherMarque); cacherLiaison('vert'); cacherLiaison('orange');
+    setTimeout(() => { etapeLigne(1, 'id'); etapeLigne(1, 'trouve'); }, 250); setTimeout(() => etapeLigne(1, 'prix'), 900);
+    setTimeout(() => { etapeLigne(1, 'cout'); }, 1300); setTimeout(() => etapeLigne(1, 'total'), 2000); },
+  effacer_liaisons: () => { ['id', 'trouve', 'prix', 'cout'].forEach(cacherMarque); cacherLiaison('vert'); cacherLiaison('orange'); },
+  monter: () => $('tableur').classList.add('monte'),
+  toutes: () => {   // les traits restent jusqu'à effacer_liaisons (92,25 s), comme l'original
+    for (let r = 1; r < 10; r++) setTimeout(() => { valeurs('tot', 1, true, [r]); valeurs('tot', 2, true, [r]); }, (r - 1) * 195); },
+  // schéma
+  schema: () => scene('schema'),
+  s_cmd: () => voir('s_cmd'), s_prod: () => voir('s_prod'),
+  s_venn: () => voir('venn'),
+  s_traits: () => { voir('s_t1'); voir('s_t2'); },
+  s_fleche: () => voir('fleche'),
+  s_tot: () => voir('s_tot'),
+  cap_cmd: () => voir('s_cap_cmd'), cap_prod: () => voir('s_cap_prod'),
+  // récapitulatif (face cam de conclusion de l'original) : l'écran d'introduction complet
+  recap: () => { scene('intro'); ['i_tab1', 'i_tab2', 'i_v', 'i_x', 'i_bd', 'i_j', 'i_egal'].forEach(i => voir(i)); },
+};
+window.etape = (n) => { if (!ETAPES[n]) throw new Error('étape inconnue : ' + n); ETAPES[n](); return true; };
+window.animPrete = () => document.fonts.status === 'loaded';
+</script>
+</body>
+</html>

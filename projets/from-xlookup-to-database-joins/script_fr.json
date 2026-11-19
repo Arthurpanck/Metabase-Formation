@@ -1,0 +1,160 @@
+{
+ "_doc": "t = début de la phrase anglaise d'origine (Whisper, s). texte = réplique française adaptée, libellés d'écran FR cités entre « » ; texte_oral = ce que lit la synthèse (RECHERCHEX -> recherche X, LEFT JOIN -> left join, id_produit -> ID produit). Voix : Clémence, eleven_v4. Phrases EN 30+31 et 36+37 fusionnées.",
+ "repliques": [
+  {
+   "t": 0.64,
+   "texte": "Sur Excel ou Google Sheets, vous avez sans doute déjà utilisé RECHERCHEV ou RECHERCHEX.",
+   "texte_oral": "Sur Excel ou Google Sheets, vous avez sans doute déjà utilisé recherche V ou recherche X."
+  },
+  {
+   "t": 7.7,
+   "texte": "Sans le savoir, vous faisiez en fait une jointure de base de données."
+  },
+  {
+   "t": 12.92,
+   "texte": "Voyons comment marche RECHERCHEX, en quoi c'est une simple jointure, et comment créer cette jointure dans une base.",
+   "texte_oral": "Voyons comment marche recherche X, en quoi c'est une simple jointure, et comment créer cette jointure dans une base."
+  },
+  {
+   "t": 22.08,
+   "texte": "Prenons ces deux tables en exemple."
+  },
+  {
+   "t": 24.84,
+   "texte": "À gauche, la liste des commandes ; à droite, celle des produits."
+  },
+  {
+   "t": 29.96,
+   "texte": "Chaque commande porte sur un produit, en quantité variable."
+  },
+  {
+   "t": 34.62,
+   "texte": "But : le total par commande."
+  },
+  {
+   "t": 36.92,
+   "texte": "Le résultat : une autre feuille, comme celle-ci."
+  },
+  {
+   "t": 40.62,
+   "texte": "Ces deux feuilles ont des données en commun, qui relient produits et commandes."
+  },
+  {
+   "t": 46.54,
+   "texte": "Pour chaque total, on cherche le produit dans la feuille Produits, on lit son « Prix », puis on le multiplie par la « Quantité »."
+  },
+  {
+   "t": 56.28,
+   "texte": "C'est ce qu'il faut indiquer à RECHERCHEX.",
+   "texte_oral": "C'est ce qu'il faut indiquer à recherche X."
+  },
+  {
+   "t": 59.64,
+   "texte": "D'abord, la valeur à chercher ; puis où la chercher : la colonne « ID produit » ; enfin, quoi renvoyer : ici, la colonne « Prix »."
+  },
+  {
+   "t": 69.4,
+   "texte": "RECHERCHEX parcourt la colonne jusqu'à trouver cet ID produit.",
+   "texte_oral": "Recherche X parcourt la colonne jusqu'à trouver cet ID produit."
+  },
+  {
+   "t": 74.24,
+   "texte": "Une fois l'ID trouvé, elle renvoie le « Prix » de la même ligne."
+  },
+  {
+   "t": 79.8,
+   "texte": "Ce résultat est inséré dans notre feuille des totaux."
+  },
+  {
+   "t": 84.4,
+   "texte": "Multiplié par la « Quantité », il donne le « Total commande ». On répète pour la deuxième commande, puis pour toutes les autres."
+  },
+  {
+   "t": 95.2,
+   "texte": "En base de données, cette opération se fait par une jointure."
+  },
+  {
+   "t": 99.98,
+   "texte": "Une jointure fait comme RECHERCHEX, mais sur toute la table.",
+   "texte_oral": "Une jointure fait comme recherche X, mais sur toute la table."
+  },
+  {
+   "t": 104.9,
+   "texte": "En coulisses, elle traite chaque commande, tout comme RECHERCHEX.",
+   "texte_oral": "En coulisses, elle traite chaque commande, tout comme recherche X."
+  },
+  {
+   "t": 109.88,
+   "texte": "Voici une base avec les mêmes tables que nos feuilles."
+  },
+  {
+   "t": 114.0,
+   "texte": "Voyons d'abord l'éditeur de requêtes de Metabase, puis cette jointure en requête SQL."
+  },
+  {
+   "t": 120.88,
+   "texte": "À gauche, les deux tables à joindre : « Commandes » et « Produits ». À droite, la condition : on compare leurs colonnes « ID produit »."
+  },
+  {
+   "t": 131.1,
+   "texte": "Puis une « Colonne personnalisée » : le « Prix » fois la « Quantité », nommée « Total »."
+  },
+  {
+   "t": 138.36,
+   "texte": "On clique sur « Visualiser » : même résultat qu'avec RECHERCHEX, tiré de la base.",
+   "texte_oral": "On clique sur Visualiser : même résultat qu'avec recherche X, tiré de la base."
+  },
+  {
+   "t": 144.44,
+   "texte": "Cet éditeur est pratique, mais la langue des bases, c'est le SQL."
+  },
+  {
+   "t": 149.54,
+   "texte": "En SQL, ça donne ceci."
+  },
+  {
+   "t": 151.56,
+   "texte": "Il y a trois parties."
+  },
+  {
+   "t": 153.46,
+   "texte": "D'abord, on choisit les colonnes utiles : « id_commande », « quantité », etc.",
+   "texte_oral": "D'abord, on choisit les colonnes utiles : ID commande, quantité, et cetera."
+  },
+  {
+   "t": 159.1,
+   "texte": "Puis on multiplie le prix par la quantité, sous le nom « total ».",
+   "texte_oral": "Puis on multiplie le prix par la quantité, sous le nom total."
+  },
+  {
+   "t": 164.16,
+   "texte": "Enfin, LEFT JOIN crée la jointure, en indiquant les colonnes à faire correspondre : « id_produit » dans les deux tables.",
+   "texte_oral": "Enfin, left join crée la jointure, en indiquant les colonnes à faire correspondre : ID produit dans les deux tables."
+  },
+  {
+   "t": 173.16,
+   "texte": "Il existe d'autres jointures ; celle-ci est une jointure externe gauche."
+  },
+  {
+   "t": 178.94,
+   "texte": "Comme avec RECHERCHEX, la jointure relie une colonne de chaque table, puis on sélectionne les valeurs utiles à la suite.",
+   "texte_oral": "Comme avec recherche X, la jointure relie une colonne de chaque table, puis on sélectionne les valeurs utiles à la suite."
+  },
+  {
+   "t": 188.22,
+   "texte": "Une base brille surtout sur les calculs complexes et les gros volumes."
+  },
+  {
+   "t": 193.56,
+   "texte": "Le but était de montrer le principe d'une jointure : rien de très différent de ce que vous faites déjà dans Excel ou Google Sheets."
+  },
+  {
+   "t": 203.36,
+   "texte": "Pour aller plus loin, le site de Metabase propose d'autres ressources pour passer des tableurs aux bases de données."
+  },
+  {
+   "t": 212.0,
+   "texte": "Merci d'avoir regardé, belle journée !"
+  }
+ ]
+}

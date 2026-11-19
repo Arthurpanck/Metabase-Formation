@@ -1,7 +1,7 @@
 # How to work with CSVs in Metabase | Metabase tutorial (022) → « Travailler avec des CSV dans Metabase »
 
 Livrée : `videos_fr/Travailler avec des CSV dans Metabase - FR (doublage Clémence).mp4` (4:28, Metabase 0.65.6.1 FR, voix Clémence,
-sans sous-titres). Détail : `docs/RETEX.md` §25.
+sans sous-titres). Détail : `docs/RETEX.md` §29.
 
 | Fichier | Rôle |
 |---|---|

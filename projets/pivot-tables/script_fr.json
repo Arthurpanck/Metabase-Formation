@@ -1,0 +1,89 @@
+{
+ "_doc": "Doublage FR de « Pivot tables | Metabase tutorial » (130,3 s), rejoué dans Metabase 0.65.6.1 en français, voix féminine anonyme (Clémence), sans sous-titres incrustés. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou d'un mot horodaté quand une phrase longue est coupée (phrase 5 « Sum of the subtotal, group by the year / and the product category / and the state » coupée à 24,5 et 31,3 s pour tomber avec les regroupements). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 17 planches de travail/pivot-tables/contexte/. Choix : noms de table et de colonnes anglais (Orders, Subtotal, User → State) cités à l'écrit, reformulés à l'oral via texte_oral (« la table des commandes », « la somme du sous-total », « le champ des États ») ; « pre-tax revenue » = « chiffre d'affaires hors taxes » ; « major and minor headings » = « deux niveaux d'en-têtes » ; colonne « Totaux des lignes » citée telle qu'à l'écran, ligne des totaux généraux non citée entre « » (visible à 69 s mais fusionnée dans l'arbre d'accessibilité, donc invisible au contrôle) ; « select a major category, and turn off the totals » : en 0.65 on ouvre les options (« … ») du champ User → State et on coupe « Afficher les totaux », puis on les remet (action de l'original, 92,9 s, non dite en anglais) ; « state on one axis, year and category on the other » = sections « Colonnes » / « Lignes » du panneau (glisser-déposer 103-110 s) ; « this visualization… others » = « une autre disposition » (c'est la suite de la démo) ; aucune année ni chiffre cité (données 2025-2029) ; « thumbs up / subscribe » = « un pouce bleu, et abonnez-vous ». Après QA : réplique « puis on les réactive » détachée de la 13 (clip coupé dans son silence) et posée à 92,6 s ; réplique 2 reformulée (« tables croisées » entendu).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour et bon retour sur Metabase."
+  },
+  {
+   "t": 2.9,
+   "texte": "Voyons comment un tableau croisé dynamique rend les données plus lisibles."
+  },
+  {
+   "t": 8.84,
+   "texte": "On veut le chiffre d'affaires annuel hors taxes, par État et par catégorie."
+  },
+  {
+   "t": 14.58,
+   "texte": "On part de la table « Orders » pour construire ce résumé.",
+   "texte_oral": "On part de la table des commandes pour construire ce résumé."
+  },
+  {
+   "t": 20.08,
+   "texte": "La « Somme de Subtotal », regroupée par année,",
+   "texte_oral": "La somme du sous-total, regroupée par année,"
+  },
+  {
+   "t": 24.5,
+   "texte": "puis par catégorie de produit…"
+  },
+  {
+   "t": 31.3,
+   "texte": "et enfin par État."
+  },
+  {
+   "t": 35.8,
+   "texte": "On lance la requête avec « Visualiser » : tout y est, mais ce tableau est difficile à lire."
+  },
+  {
+   "t": 43.16,
+   "texte": "Cliquons sur « Visualisation », puis sur « Tableau croisé dynamique »."
+  },
+  {
+   "t": 48.4,
+   "texte": "Metabase crée aussitôt le tableau : les États et les années forment les lignes, sur deux niveaux d'en-têtes, et les catégories forment les colonnes."
+  },
+  {
+   "t": 63.22,
+   "texte": "Chaque ligne a son total dans la colonne de droite, « Totaux des lignes ». Et tout en bas, la ligne des totaux généraux donne les totaux des colonnes."
+  },
+  {
+   "t": 75.58,
+   "texte": "Pour masquer ou afficher une partie du détail, on clique sur les signes moins et plus."
+  },
+  {
+   "t": 82.58,
+   "texte": "Ou bien, dans le panneau de gauche, on ouvre les options du champ « User → State », et on désactive « Afficher les totaux »…",
+   "texte_oral": "Ou bien, dans le panneau de gauche, on ouvre les options du champ des États, et on désactive Afficher les totaux…"
+  },
+  {
+   "t": 92.6,
+   "texte": "Puis on les réactive.",
+   "_note": "2ᵉ partie du clip 13 d'origine, coupée dans son silence (6,8 s) après QA : dite au moment de la réactivation (92,85 s), aucun crédit"
+  },
+  {
+   "t": 97.12,
+   "texte": "Utile, mais une autre disposition peut en dire plus."
+  },
+  {
+   "t": 101.32,
+   "texte": "Par exemple, on peut préférer les États en « Colonnes », et les catégories et les années en « Lignes »."
+  },
+  {
+   "t": 112.34,
+   "texte": "La meilleure dépend du problème que vous cherchez à résoudre."
+  },
+  {
+   "t": 117.3,
+   "texte": "Pour en savoir plus, lisez le tutoriel complet ou notre documentation."
+  },
+  {
+   "t": 123.58,
+   "texte": "Envie d'autres vidéos ? Un pouce bleu, et abonnez-vous !"
+  },
+  {
+   "t": 128.42,
+   "texte": "Merci !"
+  }
+ ]
+}
