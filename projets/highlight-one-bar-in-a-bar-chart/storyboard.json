@@ -1,0 +1,1041 @@
+{
+ "source": "videos_en/026_Intermediaire_Highlight_one_bar_in_a_bar_chart_Metabase_tutorial.mp4",
+ "duree": 219.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 7.68,
+   "texte_en": "Hey folks, I'm Alex from Metabase and today I want to show you how to highlight just a single bar on your bar chart, like what you see on the screen."
+  },
+  {
+   "t": 8.12,
+   "fin": 12.68,
+   "texte_en": "This can be useful when you want to draw the audience's attention to a specific part of your chart."
+  },
+  {
+   "t": 12.84,
+   "fin": 16.02,
+   "texte_en": "For example, here I immediately look at Gizmos."
+  },
+  {
+   "t": 17.06,
+   "fin": 21.28,
+   "texte_en": "So I'm going to show you how to create this exact chart in Metabase's sample database."
+  },
+  {
+   "t": 21.58,
+   "fin": 26.0,
+   "texte_en": "This is count of products by category with one of the categories highlighted."
+  },
+  {
+   "t": 26.6,
+   "fin": 38.7,
+   "texte_en": "So I'm going to start a new question and I'm going to use the products table from the sample database and first I'm just going to do count by category."
+  },
+  {
+   "t": 40.16,
+   "fin": 46.12,
+   "texte_en": "If I click visualize, Metabase will create a bar chart for me, but all the bars are the same color."
+  },
+  {
+   "t": 47.4,
+   "fin": 55.78,
+   "texte_en": "If I go to the results tab for this question, I see that I have the category column and then I have a single series for count."
+  },
+  {
+   "t": 56.96,
+   "fin": 63.04,
+   "texte_en": "And the key insight here is that Metabase will use a single color for an entire series."
+  },
+  {
+   "t": 63.62,
+   "fin": 67.0,
+   "texte_en": "So if you have one series, you will have one color."
+  },
+  {
+   "t": 67.86,
+   "fin": 72.78,
+   "texte_en": "So if you want to have multiple colors on your chart, you need to have multiple series."
+  },
+  {
+   "t": 73.9,
+   "fin": 88.62,
+   "texte_en": "So what I'm going to do is to create two more series, one that has just the count for my important category and this will be one color and another series that has counts for all other categories, which will be another color."
+  },
+  {
+   "t": 90.26,
+   "fin": 92.98,
+   "texte_en": "So I'm going to go back to the editor and add an aggregation."
+  },
+  {
+   "t": 94.12,
+   "fin": 103.14,
+   "texte_en": "I'm going to use a custom expression, count if, because I want to count products if the category is equal to whatever I want."
+  },
+  {
+   "t": 103.14,
+   "fin": 111.36,
+   "texte_en": "So if the category equals to say gizmo and I'm going to call it gizmos."
+  },
+  {
+   "t": 113.46,
+   "fin": 122.84,
+   "texte_en": "And then I'm going to add another aggregation again, count if category is not equal to gizmo."
+  },
+  {
+   "t": 125.84,
+   "fin": 129.26,
+   "texte_en": "And I'll call it not gizmos."
+  },
+  {
+   "t": 130.6,
+   "fin": 144.74,
+   "texte_en": "So if I go back to Visualize, I see that now I have a series, gizmos, that has zeros everywhere except for my important category and another series which has all other counts except for my important category."
+  },
+  {
+   "t": 145.64,
+   "fin": 151.54,
+   "texte_en": "Stacked together, these two give me the entire count, but I separated those into two series."
+  },
+  {
+   "t": 152.36,
+   "fin": 163.08,
+   "texte_en": "If I go to Visualization tab, it doesn't look too pretty yet, but I'm going to go to Settings and I'm going to remove this count."
+  },
+  {
+   "t": 163.3,
+   "fin": 165.82,
+   "texte_en": "This is the total count of all categories."
+  },
+  {
+   "t": 165.98,
+   "fin": 166.76,
+   "texte_en": "I don't want it."
+  },
+  {
+   "t": 167.06,
+   "fin": 171.64,
+   "texte_en": "I want my count separated into two different pieces, so I'm going to remove the count."
+  },
+  {
+   "t": 173.16,
+   "fin": 177.82,
+   "texte_en": "And now the chart looks a little closer to what I want, it's still not very pretty."
+  },
+  {
+   "t": 178.38,
+   "fin": 183.42,
+   "texte_en": "So I'm going to go to Display and instead of Don't Stack, I will select Stack."
+  },
+  {
+   "t": 184.82,
+   "fin": 196.76,
+   "texte_en": "And now the chart sort of looks like what I wanted, maybe I'm going to use some kind of light color for my not important category and some different color for my important category."
+  },
+  {
+   "t": 197.44,
+   "fin": 198.0,
+   "texte_en": "There we are."
+  },
+  {
+   "t": 198.96,
+   "fin": 210.66,
+   "texte_en": "So I'm using a stacked bar chart with two series where one of the series just has values for my important category and the other series has values for all other categories."
+  }
+ ],
+ "zooms": [
+  [
+   27.2,
+   27.6,
+   31.0,
+   31.4,
+   1.457
+  ],
+  [
+   48.0,
+   48.4,
+   50.3,
+   50.5,
+   1.975
+  ],
+  [
+   52.4,
+   52.5,
+   69.1,
+   69.2,
+   2.0
+  ],
+  [
+   90.1,
+   90.3,
+   92.1,
+   92.4,
+   1.999
+  ],
+  [
+   104.2,
+   104.3,
+   112.7,
+   113.1,
+   1.809
+  ],
+  [
+   132.6,
+   132.7,
+   150.6,
+   150.8,
+   2.0
+  ],
+  [
+   158.4,
+   158.5,
+   160.3,
+   160.5,
+   1.963
+  ],
+  [
+   161.6,
+   161.7,
+   171.8,
+   172.2,
+   2.0
+  ],
+  [
+   177.5,
+   177.6,
+   182.5,
+   183.2,
+   1.641
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.267,
+   0.489
+  ],
+  [
+   0.4725,
+   1.078
+  ],
+  [
+   0.058,
+   0.138
+  ],
+  [
+   0.884,
+   0.214
+  ],
+  [
+   0.267,
+   0.236
+  ],
+  [
+   0.08,
+   0.299
+  ],
+  [
+   0.051,
+   1.08
+  ],
+  [
+   0.069,
+   0.56
+  ],
+  [
+   0.091,
+   0.405
+  ]
+ ],
+ "fondus": [
+  [
+   214.2,
+   218.4
+  ]
+ ],
+ "fenetre_ref": [
+  36,
+  0,
+  1848,
+  948
+ ],
+ "changements_ecran": [
+  5.8,
+  27.6,
+  28.6,
+  30.6,
+  32.0,
+  41.2,
+  48.4,
+  90.6,
+  91.6,
+  104.6,
+  112.2,
+  153.8,
+  158.8,
+  159.6,
+  162.0,
+  171.2,
+  177.8,
+  183.4,
+  191.6,
+  213.6
+ ],
+ "actions": [
+  {
+   "t": 5.9,
+   "type": "attente",
+   "cible": "Aucune action : curseur invisible, apercu de la question Gizmos",
+   "xy_px": null,
+   "ecran": "Question 'Gizmos' en apercu, parametres ouverts",
+   "phrase": 0
+  },
+  {
+   "t": 26.2,
+   "t_clic": 27.0,
+   "type": "survol",
+   "cible": "Bouton '+ New' (bleu, haut droite)",
+   "xy_px": [
+    1647,
+    84
+   ],
+   "ecran": "Question Gizmos (parametres)",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 27.4,
+   "t_clic": 28.2,
+   "type": "clic",
+   "cible": "Menu '+ New' > 'Question' (entree de menu non vue : zoom en cours)",
+   "xy_px": [
+    1600,
+    170
+   ],
+   "ecran": "Menu New",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 29.8,
+   "t_clic": 30.0,
+   "type": "clic",
+   "cible": "Onglet 'Tables' du picker 'Pick your starting data'",
+   "xy_px": [
+    1673,
+    48
+   ],
+   "ecran": "Picker (zoome)",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 30.0,
+   "type": "survol",
+   "cible": "Liste de tables Accounts/Analytic Events/Feedback/Invoices/Orders/People/Products/Reviews, curseur sur 'People'",
+   "xy_px": [
+    585,
+    501
+   ],
+   "ecran": "Picker, onglet Tables",
+   "phrase": 5
+  },
+  {
+   "t": 31.4,
+   "t_clic": 31.9,
+   "type": "clic",
+   "cible": "Table 'Products' dans la liste du picker",
+   "xy_px": [
+    390,
+    672
+   ],
+   "ecran": "Picker, onglet Tables",
+   "phrase": 5
+  },
+  {
+   "t": 32.0,
+   "t_clic": 33.2,
+   "type": "survol",
+   "cible": "Zone verte 'Pick the metric you want to see' (Summarize)",
+   "xy_px": [
+    498,
+    684
+   ],
+   "ecran": "Query builder Products",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 34.0,
+   "t_clic": 34.7,
+   "type": "clic",
+   "cible": "Menu 'Basic Metrics' > 'Count of rows' (surligne en vert)",
+   "xy_px": [
+    285,
+    213
+   ],
+   "ecran": "Menu des metriques",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 36.0,
+   "t_clic": 36.8,
+   "type": "clic",
+   "cible": "'Pick a column to group by' (Summarize, a droite de 'by')",
+   "xy_px": [
+    1194,
+    777
+   ],
+   "ecran": "Query builder, Count ajoute",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 37.4,
+   "t_clic": 37.9,
+   "type": "clic",
+   "cible": "Colonne 'Category' dans la liste de regroupement (liste non vue)",
+   "xy_px": [
+    1134,
+    555
+   ],
+   "ecran": "Query builder",
+   "phrase": 5,
+   "approx": true
+  },
+  {
+   "t": 40.0,
+   "t_clic": 41.0,
+   "type": "survol",
+   "cible": "Bouton 'Visualize' (bleu, bas gauche)",
+   "xy_px": [
+    330,
+    985
+   ],
+   "ecran": "Query builder Count by Category",
+   "phrase": 6
+  },
+  {
+   "t": 42.0,
+   "type": "attente",
+   "cible": "Curseur au repos pres de 'Visualization' en bas a gauche",
+   "xy_px": [
+    400,
+    1050
+   ],
+   "ecran": "Barres bleues, Count by Category",
+   "phrase": 6
+  },
+  {
+   "t": 47.9,
+   "t_clic": 49.4,
+   "type": "survol",
+   "cible": "Bascule resultats/graphique (icone tableau) en bas centre",
+   "xy_px": [
+    948,
+    990
+   ],
+   "ecran": "Graphique Count by Category",
+   "phrase": 7
+  },
+  {
+   "t": 50.0,
+   "type": "attente",
+   "cible": "Tableau Category/Count visible, curseur main sur la bascule (reste jusqu'a ~88)",
+   "xy_px": [
+    950,
+    990
+   ],
+   "ecran": "Tableau Doohickey 42, Gadget 53, Gizmo 51, Widget 54",
+   "phrase": 7
+  },
+  {
+   "t": 89.8,
+   "t_clic": 90.8,
+   "type": "survol",
+   "cible": "Bouton 'Show editor' (icone en haut a droite, tooltip 'Show editor')",
+   "xy_px": [
+    1596,
+    171
+   ],
+   "ecran": "Tableau resultats",
+   "phrase": 12
+  },
+  {
+   "t": 92.6,
+   "t_clic": 93.4,
+   "type": "survol",
+   "cible": "Bouton '+' vert a droite de 'Count' dans Summarize",
+   "xy_px": [
+    355,
+    597
+   ],
+   "ecran": "Query builder ouvert",
+   "phrase": 12
+  },
+  {
+   "t": 93.7,
+   "t_clic": 94.0,
+   "type": "clic",
+   "cible": "'Custom Expression' en bas de la liste d'agregations (non vu)",
+   "xy_px": [
+    360,
+    720
+   ],
+   "ecran": "Liste des agregations",
+   "phrase": 13,
+   "approx": true
+  },
+  {
+   "t": 96.0,
+   "type": "saisie",
+   "cible": "Zone Expression : 'CountIf(' avec aide contextuelle",
+   "xy_px": [
+    465,
+    471
+   ],
+   "ecran": "Editeur d'expression (zoome)",
+   "phrase": 13
+  },
+  {
+   "t": 102.5,
+   "type": "saisie",
+   "cible": "Expression : CountIf([Category] = \"Gizmo\")",
+   "xy_px": [
+    465,
+    471
+   ],
+   "ecran": "Editeur d'expression",
+   "phrase": 14
+  },
+  {
+   "t": 109.0,
+   "t_clic": 109.4,
+   "type": "clic",
+   "cible": "Champ 'Name' (placeholder 'Something nice and descriptive')",
+   "xy_px": [
+    300,
+    520
+   ],
+   "ecran": "Editeur d'expression (zoome)",
+   "phrase": 14,
+   "approx": true
+  },
+  {
+   "t": 109.8,
+   "type": "saisie",
+   "cible": "Nom : Gizmos",
+   "xy_px": [
+    300,
+    520
+   ],
+   "ecran": "Editeur d'expression",
+   "phrase": 14
+  },
+  {
+   "t": 111.4,
+   "t_clic": 111.6,
+   "type": "clic",
+   "cible": "Bouton 'Done' de l'editeur",
+   "xy_px": [
+    1017,
+    477
+   ],
+   "ecran": "Editeur d'expression",
+   "phrase": 14,
+   "approx": true
+  },
+  {
+   "t": 113.6,
+   "t_clic": 114.2,
+   "type": "clic",
+   "cible": "Bouton '+' a droite de 'Gizmos' dans Summarize",
+   "xy_px": [
+    471,
+    573
+   ],
+   "ecran": "Query builder",
+   "phrase": 15,
+   "approx": true
+  },
+  {
+   "t": 115.3,
+   "t_clic": 115.6,
+   "type": "clic",
+   "cible": "'Custom Expression' dans la liste d'agregations (non vu)",
+   "xy_px": [
+    360,
+    720
+   ],
+   "ecran": "Liste des agregations",
+   "phrase": 15,
+   "approx": true
+  },
+  {
+   "t": 116.5,
+   "type": "saisie",
+   "cible": "Expression : CountIf([Category] != \"Gizmo\") (autocompletion Category)",
+   "xy_px": [
+    600,
+    500
+   ],
+   "ecran": "Editeur d'expression",
+   "phrase": 15
+  },
+  {
+   "t": 125.8,
+   "type": "saisie",
+   "cible": "Nom : Not Gizmos (autocompletion du nom proposee)",
+   "xy_px": [
+    600,
+    370
+   ],
+   "ecran": "Editeur d'expression",
+   "phrase": 16
+  },
+  {
+   "t": 128.6,
+   "t_clic": 129.2,
+   "type": "clic",
+   "cible": "Bouton 'Done' de l'editeur",
+   "xy_px": [
+    1017,
+    477
+   ],
+   "ecran": "Editeur d'expression",
+   "phrase": 16,
+   "approx": true
+  },
+  {
+   "t": 129.9,
+   "t_clic": 130.7,
+   "type": "clic",
+   "cible": "Bouton 'Visualize'",
+   "xy_px": [
+    324,
+    810
+   ],
+   "ecran": "Query builder 3 metriques",
+   "phrase": 17
+  },
+  {
+   "t": 134.0,
+   "type": "survol",
+   "cible": "Cellule Gizmos / Doohickey (0)",
+   "xy_px": [
+    558,
+    294
+   ],
+   "ecran": "Tableau 3 series (zoome)",
+   "phrase": 17,
+   "approx": true
+  },
+  {
+   "t": 136.0,
+   "type": "survol",
+   "cible": "Cellule Gizmos / Gizmo (51)",
+   "xy_px": [
+    558,
+    393
+   ],
+   "ecran": "Tableau 3 series (zoome)",
+   "phrase": 17,
+   "approx": true
+  },
+  {
+   "t": 140.0,
+   "type": "survol",
+   "cible": "Cellule Not Gizmos / Gadget (53)",
+   "xy_px": [
+    723,
+    345
+   ],
+   "ecran": "Tableau 3 series (zoome)",
+   "phrase": 17,
+   "approx": true
+  },
+  {
+   "t": 142.2,
+   "type": "survol",
+   "cible": "Cellule Not Gizmos / Gizmo (0)",
+   "xy_px": [
+    723,
+    393
+   ],
+   "ecran": "Tableau 3 series (zoome)",
+   "phrase": 17,
+   "approx": true
+  },
+  {
+   "t": 150.0,
+   "type": "survol",
+   "cible": "Curseur main sur la cellule Not Gizmos / Gizmo (0), puis descend vers la bascule",
+   "xy_px": [
+    744,
+    500
+   ],
+   "ecran": "Tableau 3 series",
+   "phrase": 18
+  },
+  {
+   "t": 152.4,
+   "t_clic": 153.2,
+   "type": "survol",
+   "cible": "Bascule graphique (icone barres) en bas centre",
+   "xy_px": [
+    1005,
+    1002
+   ],
+   "ecran": "Tableau 3 series",
+   "phrase": 19
+  },
+  {
+   "t": 157.0,
+   "t_clic": 159.3,
+   "type": "survol",
+   "cible": "Bouton 'Visualization' + engrenage, bas gauche",
+   "xy_px": [
+    340,
+    990
+   ],
+   "ecran": "Graphique 3 series non empilees (zoome)",
+   "phrase": 19,
+   "approx": true
+  },
+  {
+   "t": 162.0,
+   "type": "survol",
+   "cible": "Serie 'Count' dans panneau Data > Y-axis",
+   "xy_px": [
+    306,
+    535
+   ],
+   "ecran": "Parametres de visualisation (zoome)",
+   "phrase": 20
+  },
+  {
+   "t": 169.6,
+   "t_clic": 170.7,
+   "type": "clic",
+   "cible": "Croix de suppression de la serie 'Count'",
+   "xy_px": [
+    540,
+    501
+   ],
+   "ecran": "Parametres de visualisation (zoome)",
+   "phrase": 22
+  },
+  {
+   "t": 172.5,
+   "type": "attente",
+   "cible": "Curseur repose (graphique 2 series Gizmos/Not Gizmos, non empile)",
+   "xy_px": [
+    560,
+    520
+   ],
+   "ecran": "Parametres de visualisation",
+   "phrase": 23
+  },
+  {
+   "t": 177.9,
+   "t_clic": 178.6,
+   "type": "survol",
+   "cible": "Onglet 'Display' (a cote de Data, Axes)",
+   "xy_px": [
+    385,
+    250
+   ],
+   "ecran": "Parametres de visualisation (zoome)",
+   "phrase": 23
+  },
+  {
+   "t": 181.4,
+   "t_clic": 183.3,
+   "type": "survol",
+   "cible": "Option 'Stack' du bloc Stacking (Don't stack / Stack / Stack - 100%)",
+   "xy_px": [
+    215,
+    411
+   ],
+   "ecran": "Display > Stacking",
+   "phrase": 24
+  },
+  {
+   "t": 187.4,
+   "t_clic": 187.8,
+   "type": "clic",
+   "cible": "Onglet 'Data'",
+   "xy_px": [
+    207,
+    252
+   ],
+   "ecran": "Display, graphique empile",
+   "phrase": 25
+  },
+  {
+   "t": 188.6,
+   "t_clic": 189.3,
+   "type": "clic",
+   "cible": "Pastille de couleur de la serie 'Not Gizmos'",
+   "xy_px": [
+    225,
+    573
+   ],
+   "ecran": "Data > Y-axis",
+   "phrase": 25
+  },
+  {
+   "t": 190.0,
+   "t_clic": 191.3,
+   "type": "clic",
+   "cible": "Palette de couleurs 3x8 : pastille turquoise tres clair (ligne 2, 7e) pour Not Gizmos",
+   "xy_px": [
+    552,
+    681
+   ],
+   "ecran": "Palette ouverte",
+   "phrase": 25
+  },
+  {
+   "t": 192.4,
+   "t_clic": 192.8,
+   "type": "clic",
+   "cible": "Pastille de couleur de la serie 'Gizmos'",
+   "xy_px": [
+    222,
+    501
+   ],
+   "ecran": "Data > Y-axis",
+   "phrase": 25,
+   "approx": true
+  },
+  {
+   "t": 193.6,
+   "t_clic": 194.4,
+   "type": "clic",
+   "cible": "Palette : pastille orange (ligne 3, 6e) pour Gizmos",
+   "xy_px": [
+    501,
+    663
+   ],
+   "ecran": "Palette ouverte",
+   "phrase": 25
+  },
+  {
+   "t": 196.0,
+   "type": "attente",
+   "cible": "Curseur repose en zone vide (jusqu'a la fin)",
+   "xy_px": [
+    405,
+    840
+   ],
+   "ecran": "Graphique final : barre Gizmo orange, autres clair",
+   "phrase": 26
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_note": "Mesure SIFT (point fixe, facteur) : zoom 1 et 2 corriges a la main (le detecteur les avait faux). Centres relatifs a fenetre_ref. Zoom 1 = ~x1,46 point fixe (0.267,0.489) mais l'ecran change dedans (27.6/28.6/30.6 : picker de donnees) ; zoom 2 = x1,975 sur le bouton bascule tableau/graphique en bas. Les autres zooms verifies par appariement : x2.0 (0.058,0.138), x2.0 (0.884,0.214), x1.81 (0.267,0.236), x2.0 (0.08,0.299), x1.96 (0.051,1.08), x2.0 (0.069,0.56), x1.64 (0.091,0.405).",
+ "zooms_detail": [
+  {
+   "zoom": 0,
+   "sur": "ecran Gizmos puis picker 'Pick your starting data'",
+   "entree": 27.2,
+   "sortie": 31.4
+  },
+  {
+   "zoom": 1,
+   "sur": "bascule resultats/graphique en bas (clic table)",
+   "entree": 48.0,
+   "sortie": 50.5
+  },
+  {
+   "zoom": 2,
+   "sur": "tableau Category/Count (coin haut-gauche)",
+   "entree": 52.4,
+   "sortie": 69.2
+  },
+  {
+   "zoom": 3,
+   "sur": "bouton 'Show editor' en haut a droite",
+   "entree": 90.1,
+   "sortie": 92.4
+  },
+  {
+   "zoom": 4,
+   "sur": "editeur d'expression personnalisee (CountIf, nom)",
+   "entree": 104.2,
+   "sortie": 113.1
+  },
+  {
+   "zoom": 5,
+   "sur": "tableau 3 metriques (survols des cellules)",
+   "entree": 132.6,
+   "sortie": 150.8
+  },
+  {
+   "zoom": 6,
+   "sur": "bouton Visualization (parametres) en bas a gauche",
+   "entree": 158.4,
+   "sortie": 160.5
+  },
+  {
+   "zoom": 7,
+   "sur": "panneau Data : serie Count, croix de suppression",
+   "entree": 161.6,
+   "sortie": 172.2
+  },
+  {
+   "zoom": 8,
+   "sur": "onglets Data/Display puis choix Stack",
+   "entree": 177.5,
+   "sortie": 183.2
+  }
+ ],
+ "fenetre_visible_px": {
+  "fenetre_ref": [
+   36,
+   0,
+   1848,
+   948
+  ],
+  "fond_rgb": [
+   233,
+   243,
+   250
+  ],
+  "note": "fenetre Metabase arrondie sur fond bleu pale #E9F3FA (ombre portee) ; face cam incrustee en bas a droite, fixe, hors fenetre zoomee"
+ },
+ "etat_initial": "De 0 a 5,6 s : carte de titre 'Tips & Tricks / Highlight one bar in a bar chart' (logo Metabase en points en haut a gauche, illustration d'un graphique a 3 barres Doohickey/Gadget/Gizmo, Gizmo orange). De 5,8 a 26,5 s : la question enregistree 'Gizmos' (collection 'Our analytics') deja ouverte en graphique a barres empilees, panneau Parametres de visualisation ouvert (onglet Data : axe X = Category, axe Y = Gizmos (orange) et Not Gizmos (vert d'eau clair), lien 'Add another series'), bouton Done en bas. A 26,6 s le presentateur clique + New > Question ; le reste de la demo repart d'une question vierge sur la table Products de Sample Database.",
+ "objets_existants": [
+  {
+   "nom_en": "Gizmos",
+   "type": "question enregistree (graphique a barres empilees)",
+   "collection": "Our analytics",
+   "table": "Products (Sample Database)",
+   "resume": "CountIf(Category = Gizmo) + CountIf(Category != Gizmo) par Category",
+   "regroupement": "Category",
+   "reglages": "2 series, Stack, Gizmos orange vif (#EC8333), Not Gizmos vert d'eau (#C8E9E9)",
+   "role": "apparait seulement comme apercu final 5,8 -> 26,5 s ; visible dans 'Recents' du picker a 28-30 s ('Gizmos' in Our analytics, 'Products' in Sample Database). A preparer (ou reproduire) pour que l'ouverture et le picker 'Recents' soient identiques."
+  }
+ ],
+ "objets_a_creer_pendant_la_demo": [
+  {
+   "nom_en": "Count by Category (non sauvegardee)",
+   "detail": "Products, Count, groupee par Category ; titre auto devient 'Count and Gizmos by Category' puis '3 metrics by Category'. Jamais sauvegardee (pas de Save)."
+  }
+ ],
+ "donnees": {
+  "table": "Products (Sample Database), regroupement Category : Doohickey 42, Gadget 53, Gizmo 51, Widget 54 (4 lignes, 'Showing 4 rows')",
+  "axes": "X = Category (Doohickey, Gadget, Gizmo, Widget) ; Y 0-60, ligne 'Count' ; legende en haut a gauche",
+  "colonnes_ajoutees": "Count (42/53/51/54), Gizmos (0/0/51/0), Not Gizmos (42/53/0/54)",
+  "methode_mise_en_evidence": "deux agregations CountIf dans le Summarize du query builder : 'Gizmos' = CountIf([Category] = \"Gizmo\") ; 'Not Gizmos' = CountIf([Category] != \"Gizmo\") ; puis dans les parametres de visualisation : suppression de la serie Count (croix), Display > Stacking = Stack, couleur de chaque serie via la pastille de couleur (palette 3 lignes x 8). PAS de colonne personnalisee ni de case/if ni de reglage par barre.",
+  "couleurs": "defaut Metabase avant choix : Count bleu, Gizmos vert, Not Gizmos violet. Choix final : Not Gizmos = turquoise tres clair (ligne 2 de la palette, 7e pastille, ~#C8E9E9) clic ~191.3 s ; Gizmos = orange (ligne 3, 6e pastille, ~#EC8333) clic ~194.4 s. Barre mise en evidence : Gizmo (3e barre)",
+  "saisie_expression_1": "CountIf([Category] = \"Gizmo\") puis nom 'Gizmos' (autocompletion [Category] ; fermeture ')' auto)",
+  "saisie_expression_2": "CountIf([Category] != \"Gizmo\") puis nom 'Not Gizmos' (le navigateur propose l'autocompletion du nom)",
+  "tooltips": "aucune infobulle de graphique ; survol de cellules du tableau a 134-148 s",
+  "titres_auto": "'Count by Category' (38 s), 'Count and Gizmos by Category' (112 s), '3 metrics by Category' (130 s)"
+ },
+ "hors_metabase": {
+  "carte_titre": {
+   "debut": 0.0,
+   "fin": 5.6,
+   "contenu": "'Tips & Tricks' (bleu) + 'Highlight one bar in a bar chart' (bleu marine, 3 lignes), logo points Metabase en haut a gauche, illustration graphique a 3 barres a droite ; fond #E9F3FA. Texte ANGLAIS a remplacer par une version FR (carte hors Metabase, voix deja en cours : Hey folks...)."
+  },
+  "face_cam": {
+   "debut": 5.8,
+   "fin": 213.6,
+   "position": "carre arrondi bas droite, x~1584-1857 y~810-1080 px (au repos), fixe pendant les zooms",
+   "contenu": "presentatrice (Alex) ; non traduisible, a conserver"
+  },
+  "carte_de_fin": {
+   "debut": 213.6,
+   "fin": 219.0,
+   "contenu": "fondu (flou 213.6-214.2) vers fond #ECF5FA avec logo Metabase en points anime au centre (~x960 y~720), aucun texte ; fondus detectes [214.2,218.4]"
+  },
+  "incrustations": "aucune fleche ni texte ajoute ; ajouter une info-bulle de curseur 'Show editor' (vue a 90.5 s) est une vraie info-bulle Metabase",
+  "voix_sur": "voix de la presentatrice sur toute la video (a remplacer)"
+ },
+ "notes_version": "Original = Metabase ~0.55/0.56 (query builder avec 'Pick your starting data' en modale, bouton 'Visualization' + gear, onglets Data/Display/Axes, palette de couleurs 3x8, nom d'agregation 'Something nice and descriptive'). En 0.65 attendre : picker de donnees different, expression editor (CountIf dans l'editeur) avec autocompletion differente, bouton 'Show editor' deplace, parametres via bouton 'Visualization settings'/engrenage, Display > Stacking toujours present, palette de couleurs modernisee (couleurs de serie par defaut differentes), la liste des couleurs de la pastille peut etre un selecteur hex. Verifier a l'ecran FR.",
+ "notes_appel_abonnement": "Aucune phrase d'abonnement/pouce/lien description detectee (la derniere phrase 198.96-210.66 est un resume pedagogique a CONSERVER). Rien a supprimer.",
+ "mesure": "planches 2 s (decalees 1 s), SIFT sur images au repos vs zoomees (facteurs, points fixes, validés pour les 9 zooms), 3 planches 0,5 s (38.5-43, 181.5-186, 187-191) pour Visualize / Stack / couleurs. Coordonnees xy_px = lecture sur planches x3 (precision ~+-15 px) ; clics non zones a 0,5 s marques 'approx'. Zooms 0 et 1 corriges (detecteur incorrect). Transcription faster-whisper small.en : aucun nom mal transcrit.",
+ "scenes_proposees": [
+  {
+   "nom": "titre",
+   "debut": 0.0,
+   "fin": 5.6,
+   "contenu": "carte de titre (hors Metabase)"
+  },
+  {
+   "nom": "apercu_resultat",
+   "debut": 5.8,
+   "fin": 26.5,
+   "contenu": "question Gizmos finie en apercu (voix d'intro)"
+  },
+  {
+   "nom": "nouvelle_question",
+   "debut": 26.6,
+   "fin": 40.0,
+   "contenu": "+ New > Question, Products, Count par Category"
+  },
+  {
+   "nom": "visualiser_1_serie",
+   "debut": 40.0,
+   "fin": 47.3,
+   "contenu": "Visualize : barres toutes bleues"
+  },
+  {
+   "nom": "resultats_tableau",
+   "debut": 47.4,
+   "fin": 89.5,
+   "contenu": "onglet resultats : tableau Category/Count, explication une serie = une couleur (curseur immobile sur la bascule)"
+  },
+  {
+   "nom": "agregation_gizmos",
+   "debut": 89.8,
+   "fin": 112.7,
+   "contenu": "Show editor, +, expression personnalisee CountIf Category = Gizmo, nom Gizmos"
+  },
+  {
+   "nom": "agregation_not_gizmos",
+   "debut": 113.5,
+   "fin": 130.0,
+   "contenu": "2e agregation CountIf != Gizmo, nom Not Gizmos"
+  },
+  {
+   "nom": "tableau_3_series",
+   "debut": 130.6,
+   "fin": 152.0,
+   "contenu": "Visualize en vue tableau, survol des cellules 0/51"
+  },
+  {
+   "nom": "graphique_non_empile",
+   "debut": 152.4,
+   "fin": 163.0,
+   "contenu": "bascule graphique, Visualization settings, 3 series non empilees"
+  },
+  {
+   "nom": "retrait_count_stack",
+   "debut": 163.3,
+   "fin": 184.6,
+   "contenu": "supprimer Count, Display > Stack"
+  },
+  {
+   "nom": "couleurs",
+   "debut": 184.8,
+   "fin": 197.4,
+   "contenu": "Not Gizmos clair, Gizmos orange"
+  },
+  {
+   "nom": "conclusion",
+   "debut": 197.4,
+   "fin": 213.6,
+   "contenu": "resultat final, resume (curseur immobile)"
+  },
+  {
+   "nom": "fin",
+   "debut": 213.6,
+   "fin": 219.0,
+   "contenu": "carte de fin logo"
+  }
+ ]
+}

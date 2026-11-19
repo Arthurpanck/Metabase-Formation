@@ -1,144 +1,134 @@
 {
-  "titre": "See what Metabase can do in 2 mins",
-  "source": "videos_en/See_what_Metabase_can_do_in_2_mins.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1600,
-    "h": 900
+ "titre": "Highlight one bar in a bar chart | Metabase tutorial",
+ "source": "videos_en/026_Intermediaire_Highlight_one_bar_in_a_bar_chart_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1332,
+  "h": 776
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 219.0,
+  "fenetre_largeur": 1656,
+  "fenetre_haut": 57,
+  "fond": "#EAF3F9",
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    27.2,
+    27.6,
+    31.0,
+    31.4,
+    319.7,
+    326.9,
+    1.457
+   ],
+   [
+    48.0,
+    48.4,
+    50.3,
+    50.5,
+    625.1,
+    776.0,
+    1.975
+   ],
+   [
+    52.4,
+    52.5,
+    69.1,
+    69.2,
+    9.0,
+    59.4,
+    2.0
+   ],
+   [
+    90.1,
+    90.3,
+    92.1,
+    92.4,
+    1236.8,
+    117.3,
+    1.999
+   ],
+   [
+    104.2,
+    104.3,
+    112.7,
+    113.1,
+    319.7,
+    134.1,
+    1.809
+   ],
+   [
+    132.6,
+    132.7,
+    150.6,
+    150.8,
+    41.7,
+    182.1,
+    2.0
+   ],
+   [
+    158.4,
+    158.5,
+    160.3,
+    160.5,
+    -1.4,
+    777.5,
+    1.963
+   ],
+   [
+    161.6,
+    161.7,
+    171.8,
+    172.2,
+    25.3,
+    381.1,
+    2.0
+   ],
+   [
+    177.5,
+    177.6,
+    182.5,
+    183.2,
+    58.0,
+    262.9,
+    1.641
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur] ; point fixe mesuré par SIFT (sous-agent Analyse), rapporté à la fenêtre au repos de l'original (132-1787 x 57-1021 px) × viewport 1332x776",
+  "fondu_fin": [
+   213.4,
+   214.2
+  ],
+  "fin_logo": {
+   "debut": 214.2,
+   "fondu": 0.8
   },
-  "dpr": 1.5,
-  "chrome_ui_px": 87,
-  "start": "/",
-  "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
-    "fondu_fin": [
-      117.0,
-      117.8
-    ],
-    "zooms": [
-      [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
-      ],
-      [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
-      ],
-      [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
-      ]
-    ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
-      [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
-      ],
-      [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
-        250,
-        1.9
-      ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
-      ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
-      ]
-    ]
-  },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+  "cartes": [
+   [
+    -1,
+    5.65,
+    "cartes/titre.png",
+    0.25
+   ]
+  ],
+  "_cartes": "[debut, fin, image 1920x1080 (relative au projet), fondu_s] : cartes.py (titre FR)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
 }
