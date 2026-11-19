@@ -7,7 +7,7 @@
  "locale": "fr-FR",
  "viewport": {
   "w": 1000,
-  "h": 1658
+  "h": 1642
  },
  "dpr": 1.5,
  "chrome_ui_px": 87,
@@ -19,23 +19,68 @@
    1920
   ],
   "fps": 30,
-  "fenetre_largeur": 966,
-  "fenetre_haut": 159,
+  "fenetre_largeur": 982,
+  "fenetre_haut": 154,
   "fond": "#4F9CE2",
-  "zooms": [],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] ; relevés de l'Analyse (différences d'images à 10 i/s), facteur 1,66 = largeur visible 0,67 de la fenêtre",
+  "zooms": [
+   [
+    14.65,
+    16.0,
+    25.9,
+    27.3,
+    1000,
+    311,
+    2.3,
+    {
+     "pan": [
+      [
+       17.95,
+       19.0,
+       1000,
+       430
+      ],
+      [
+       23.35,
+       24.4,
+       1000,
+       553
+      ]
+     ]
+    }
+   ],
+   [
+    30.65,
+    32.0,
+    42.25,
+    43.6,
+    1000,
+    1158,
+    2.3,
+    {
+     "pan": [
+      [
+       38.03,
+       39.0,
+       1000,
+       1375
+      ]
+     ]
+    }
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur, {pan}] ; point fixe = bord droit de la fenêtre (Analyse, SIFT 10 i/s)",
   "fondu_fin": [
-   37.45,
-   38.0
+   46.1,
+   46.6
   ],
   "fin_logo": {
-   "debut": 37.45,
-   "fondu": 0.45,
-   "fond": "#EBF5F9",
-   "pas": 64,
-   "rayon": 21,
-   "logo_retard": 0.35,
-   "logo_fondu": 0.5,
+   "debut": 46.1,
+   "fondu": 0.5,
+   "fond": "#EEF4FA",
+   "pas": 62.5,
+   "rayon": 22,
+   "logo_retard": 0.5,
+   "logo_fondu": 0.8,
    "motif": [
     "..o..",
     "xooox",
@@ -45,8 +90,17 @@
     "..o.."
    ]
   },
-  "cartes": [],
-  "zoom_courbe": "sortie"
+  "cartes": [
+   {
+    "image": "intro_fr.png",
+    "debut": 0,
+    "fin": 10.15,
+    "fondu": 0.35
+   }
+  ],
+  "zoom_courbe": "sortie",
+  "zoom_point_fixe": true,
+  "_zooms_note": "instants de l'original (Analyse, SIFT 10 i/s) ; facteur 2,3 au lieu de 2,777 : la fenêtre « Télécharger les données » de 0.65 fait 360 px CSS (≈ 240 dans l'original) ; points fixes recalculés pour que l'ellipse puis le bouton « Télécharger » tombent à la même hauteur d'écran que dans l'original (0,50 / 0,62 puis 0,34 / 0,55)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

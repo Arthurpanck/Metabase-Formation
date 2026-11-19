@@ -1,0 +1,46 @@
+{
+ "_doc": "Doublage FR (voix Clémence, narratrice anonyme) de « How to download data from Metabase dashboards » (short vertical, 49 s), rejoué dans Metabase 0.65.6.1 en français. Vouvoiement, ton léger. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou instant d'un mot de transcription_en.json pour coller aux clics : 14.52 « a » (clic sur les trois points à 15,15, « Télécharger les résultats » à 16,95), 29.4 « if » (trois points du tableau croisé à 30,95, « Télécharger les résultats » à 32,55), 37.36 « but » (survol de « Garder les données pivotées » à 38,15). Phrase 3 découpée en deux (10.62 / 14.52), phrase 5 en deux (26.18 / 29.4), phrase 6 en deux (33.42 / 37.36) : 10 répliques pour 7 phrases. Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale ; texte_oral, quand il existe, est le texte à synthétiser. 0-10,15 s : carte titre au lieu de la face cam ; « this is Matthew from Metabase » omis (narratrice anonyme), la question des utilisateurs est rapportée sans guillemets (ce n'est pas un libellé). « example e-commerce dashboard » = tableau de bord « Aperçu e-commerce » (collection « Exemples »). « the ellipsis » = bouton « … » (nommé « Plus d’options » dans l'arbre d'accessibilité, sans texte visible) : dit « trois points », sans guillemets. « formatted or unformatted » (deux boutons radio dans l'original) = case « Conserver les données formatées » de 0.65 : « Cochez ou non ». « pivot table » = tableau croisé « Commandes par source et par trimestre » : dit « tableau croisé » ; sa fenêtre n'a que .csv .xlsx .json (pas de PNG, d'où « CSV, Excel ou JSON ») ; « keep data pivoted » = case « Garder les données pivotées » (cochée par défaut, non cliquée) ; « so your users can download the results pivoted » = « le tableau arrive tel quel ». « v51 » = « Metabase 51 », lu « Metabase cinquante et un » (texte_oral). « .xlsx » dit « Excel ». « Cheers! » → « À bientôt ! » (fini avant le fondu de 46,6 s). Le message « Terminé ! » après le téléchargement n'est pas commenté. Écrit en voyant les 7 planches de travail/how-to-download-data-from-metabase-dashboards/contexte/.",
+ "repliques": [
+  {
+   "t": 0.42,
+   "texte": "Salut à tous ! Un super tableau de bord, et vos utilisateurs demandent : et dans Excel ?"
+  },
+  {
+   "t": 6.94,
+   "texte": "L'horreur ! Mais je vous montre comment faire."
+  },
+  {
+   "t": 10.62,
+   "texte": "Voici le tableau de bord « Aperçu e-commerce »."
+  },
+  {
+   "t": 14.52,
+   "texte": "Trois points, « Télécharger les résultats »,"
+  },
+  {
+   "t": 18.0,
+   "texte": "au choix : CSV, Excel, JSON ou PNG. Cochez ou non « Conserver les données formatées », puis « Télécharger »."
+  },
+  {
+   "t": 26.18,
+   "texte": "Super nouveauté de Metabase 51 :",
+   "texte_oral": "Super nouveauté de Metabase cinquante et un :"
+  },
+  {
+   "t": 29.4,
+   "texte": "sur un tableau croisé, « Télécharger les résultats »,"
+  },
+  {
+   "t": 33.42,
+   "texte": "toujours en CSV, Excel ou JSON, formatées ou non,"
+  },
+  {
+   "t": 37.36,
+   "texte": "et la nouvelle case « Garder les données pivotées » : le tableau arrive tel quel. Tout le monde est ravi !"
+  },
+  {
+   "t": 45.28,
+   "texte": "À bientôt !"
+  }
+ ]
+}
