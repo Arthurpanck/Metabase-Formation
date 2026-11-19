@@ -1,0 +1,1055 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, horaires de la vidéo d'origine ; même texte que script_fr.json, lignes ≤ 42 caractères.",
+ "sous_titres": [
+  [
+   0.0,
+   2.41,
+   "Les graphiques peuvent tromper."
+  ],
+  [
+   2.41,
+   4.28,
+   "Mais comment, au juste ?"
+  ],
+  [
+   4.54,
+   6.64,
+   "Ce lien entre marketing et"
+  ],
+  [
+   6.64,
+   8.98,
+   "inscriptions, est-il fiable ?"
+  ],
+  [
+   9.62,
+   11.84,
+   "Et le paradoxe de Simpson ?"
+  ],
+  [
+   11.84,
+   14.56,
+   "Pour vous, une simple curiosité ?"
+  ],
+  [
+   14.98,
+   16.66,
+   "Eh non : un effet réel,"
+  ],
+  [
+   16.66,
+   19.08,
+   "fréquent dans les vraies données."
+  ],
+  [
+   19.62,
+   22.7,
+   "Voyons quatre distorsions courantes,"
+  ],
+  [
+   22.7,
+   25.18,
+   "et deux subtilités d'analyse."
+  ],
+  [
+   25.53,
+   28.55,
+   "D'abord, les graphiques à double axe :"
+  ],
+  [
+   28.55,
+   30.54,
+   "populaires, mais piégeux."
+  ],
+  [
+   31.0,
+   33.31,
+   "Puis les pièges des graphiques"
+  ],
+  [
+   33.31,
+   35.78,
+   "en barres, souvent sous-estimés."
+  ],
+  [
+   36.26,
+   38.11,
+   "Enfin, ce qu'on rate en ne"
+  ],
+  [
+   38.11,
+   40.6,
+   "regardant que des données agrégées,"
+  ],
+  [
+   40.6,
+   43.09,
+   "dont le fameux paradoxe de Simpson."
+  ],
+  [
+   44.42,
+   47.12,
+   "Reprenons ce graphique à double axe."
+  ],
+  [
+   47.56,
+   50.7,
+   "Dépenses à gauche, inscriptions à droite."
+  ],
+  [
+   51.38,
+   52.94,
+   "Les deux grimpent."
+  ],
+  [
+   53.04,
+   54.92,
+   "Presque superposées."
+  ],
+  [
+   55.32,
+   56.95,
+   "Le marketing semble"
+  ],
+  [
+   56.95,
+   59.02,
+   "causer les inscriptions."
+  ],
+  [
+   59.22,
+   61.43,
+   "Mais de près, les deux courbes"
+  ],
+  [
+   61.43,
+   63.34,
+   "n'ont pas la même échelle."
+  ],
+  [
+   64.06,
+   66.6,
+   "Faisons partir les axes de zéro."
+  ],
+  [
+   66.8,
+   68.83,
+   "Mêmes données, et soudain"
+  ],
+  [
+   68.83,
+   70.62,
+   "la relation disparaît."
+  ],
+  [
+   70.92,
+   73.74,
+   "La superposition venait des échelles."
+  ],
+  [
+   74.02,
+   75.55,
+   "Toujours corrélées,"
+  ],
+  [
+   75.55,
+   78.14,
+   "mais plus parfaitement en phase."
+  ],
+  [
+   78.5,
+   81.03,
+   "Et rien ne prouve cette causalité :"
+  ],
+  [
+   81.03,
+   84.0,
+   "un autre facteur peut expliquer les deux."
+  ],
+  [
+   85.14,
+   87.92,
+   "Le double axe crée de tels artefacts,"
+  ],
+  [
+   87.92,
+   89.88,
+   "et un autre qu'on va voir."
+  ],
+  [
+   90.32,
+   93.27,
+   "Mieux vaut un type de graphique"
+  ],
+  [
+   93.27,
+   95.46,
+   "par série : par exemple"
+  ],
+  [
+   95.46,
+   97.84,
+   "des barres et une courbe."
+  ],
+  [
+   97.94,
+   100.53,
+   "Les deux séries semblent alors moins"
+  ],
+  [
+   100.53,
+   102.91,
+   "liées, et on les distingue mieux."
+  ],
+  [
+   103.76,
+   105.26,
+   "Deuxième exemple :"
+  ],
+  [
+   105.26,
+   107.59,
+   "chiffre d'affaires à gauche,"
+  ],
+  [
+   107.59,
+   109.76,
+   "taux d'attrition à droite."
+  ],
+  [
+   110.06,
+   113.03,
+   "Revenus en hausse, attrition en baisse !"
+  ],
+  [
+   113.42,
+   114.68,
+   "Mais regardez ce"
+  ],
+  [
+   114.68,
+   116.72,
+   "croisement entre T2 et T3."
+  ],
+  [
+   116.94,
+   119.52,
+   "Frappant, il a l'air important."
+  ],
+  [
+   119.74,
+   122.36,
+   "On voudrait l'entourer en réunion."
+  ],
+  [
+   122.52,
+   123.44,
+   "Seul souci :"
+  ],
+  [
+   123.44,
+   124.67,
+   "ce croisement ne"
+  ],
+  [
+   124.67,
+   125.82,
+   "veut rien dire."
+  ],
+  [
+   126.22,
+   128.78,
+   "Euros et pourcentages n'ont pas"
+  ],
+  [
+   128.78,
+   131.34,
+   "la même échelle : ce croisement"
+  ],
+  [
+   131.34,
+   134.14,
+   "arbitraire ne dépend que des axes."
+  ],
+  [
+   134.64,
+   136.13,
+   "Je règle les axes :"
+  ],
+  [
+   136.13,
+   138.33,
+   "le croisement va où je veux…"
+  ],
+  [
+   138.33,
+   140.22,
+   "ou disparaît, comme ici."
+  ],
+  [
+   141.04,
+   142.68,
+   "Même remède : un type"
+  ],
+  [
+   142.68,
+   144.48,
+   "de graphique par série."
+  ],
+  [
+   144.9,
+   146.59,
+   "Courbe et barres ne se"
+  ],
+  [
+   146.59,
+   148.12,
+   "croisent pas pareil."
+  ],
+  [
+   148.48,
+   150.12,
+   "Ou faites-en deux."
+  ],
+  [
+   150.36,
+   152.06,
+   "Rien n'oblige à réunir"
+  ],
+  [
+   152.06,
+   153.92,
+   "deux séries temporelles,"
+  ],
+  [
+   153.92,
+   155.31,
+   "sauf l'esthétique,"
+  ],
+  [
+   155.31,
+   156.86,
+   "ou le gain de place."
+  ],
+  [
+   157.24,
+   158.88,
+   "Mais les séparer évite"
+  ],
+  [
+   158.88,
+   160.74,
+   "complètement le problème."
+  ],
+  [
+   161.82,
+   164.27,
+   "Le graphique en barres passe pour"
+  ],
+  [
+   164.27,
+   166.8,
+   "le meilleur, mais il a ses pièges."
+  ],
+  [
+   167.3,
+   170.61,
+   "Ici, le taux de conversion par formule :"
+  ],
+  [
+   170.61,
+   173.58,
+   "Entreprise écrase nettement Gratuit."
+  ],
+  [
+   173.82,
+   175.85,
+   "Là, neuf fois plus haute !"
+  ],
+  [
+   176.22,
+   177.92,
+   "Mais vérifiez l'axe."
+  ],
+  [
+   178.08,
+   180.32,
+   "Il part de 3 %, pas de zéro."
+  ],
+  [
+   180.58,
+   183.61,
+   "Toute la plage visible tient en un point."
+  ],
+  [
+   184.1,
+   185.6,
+   "La bonne version :"
+  ],
+  [
+   185.86,
+   188.41,
+   "On voit nettement des taux tous"
+  ],
+  [
+   188.41,
+   190.64,
+   "compris entre 3,1 et 3,9 %."
+  ],
+  [
+   190.74,
+   192.84,
+   "Un écart bien plus modeste."
+  ],
+  [
+   193.3,
+   196.31,
+   "L'axe tronqué piège surtout les barres :"
+  ],
+  [
+   196.31,
+   198.5,
+   "leur longueur code la valeur."
+  ],
+  [
+   199.06,
+   201.23,
+   "Comparer des longueurs exige"
+  ],
+  [
+   201.23,
+   203.01,
+   "un zéro commun : sinon,"
+  ],
+  [
+   203.01,
+   205.34,
+   "l'œil calcule un faux rapport."
+  ],
+  [
+   205.84,
+   207.99,
+   "Solution simple : en barres,"
+  ],
+  [
+   207.99,
+   209.84,
+   "partez toujours de zéro."
+  ],
+  [
+   210.16,
+   212.39,
+   "Grands nombres, petits écarts,"
+  ],
+  [
+   212.39,
+   213.8,
+   "barres identiques ?"
+  ],
+  [
+   213.8,
+   215.66,
+   "Tracez plutôt les écarts."
+  ],
+  [
+   216.16,
+   218.86,
+   "Avec les courbes, c'est plus subtil."
+  ],
+  [
+   219.1,
+   221.99,
+   "En général, si les valeurs sont loin"
+  ],
+  [
+   221.99,
+   224.96,
+   "de zéro, l'axe peut ne pas en partir."
+  ],
+  [
+   225.22,
+   226.85,
+   "Mais près de zéro,"
+  ],
+  [
+   226.85,
+   228.76,
+   "ou si zéro a un sens,"
+  ],
+  [
+   228.76,
+   229.76,
+   "incluez-le."
+  ],
+  [
+   230.2,
+   232.27,
+   "Et en lisant un graphique,"
+  ],
+  [
+   232.27,
+   234.18,
+   "vérifiez toujours l'axe."
+  ],
+  [
+   234.56,
+   236.75,
+   "Même en sachant l'axe tronqué,"
+  ],
+  [
+   236.75,
+   238.79,
+   "vous lirez mal ce graphique."
+  ],
+  [
+   239.5,
+   241.58,
+   "Deuxième piège des barres,"
+  ],
+  [
+   241.58,
+   243.02,
+   "et ma bête noire :"
+  ],
+  [
+   243.02,
+   244.62,
+   "les barres empilées."
+  ],
+  [
+   244.94,
+   246.72,
+   "Inscriptions par mois :"
+  ],
+  [
+   246.72,
+   249.2,
+   "organique, parrainage et payant."
+  ],
+  [
+   249.38,
+   252.06,
+   "Les totaux se comparent bien,"
+  ],
+  [
+   252.06,
+   254.28,
+   "le segment du bas aussi."
+  ],
+  [
+   254.66,
+   255.66,
+   "Mais que fait"
+  ],
+  [
+   255.66,
+   256.9,
+   "le segment bleu,"
+  ],
+  [
+   256.9,
+   257.83,
+   "« Payant » ?"
+  ],
+  [
+   258.3,
+   261.48,
+   "Février en hausse, mars en légère baisse,"
+  ],
+  [
+   261.48,
+   263.8,
+   "avril qui remonte… peut-être ?"
+  ],
+  [
+   264.36,
+   266.52,
+   "En fait, il est stable."
+  ],
+  [
+   266.68,
+   269.38,
+   "On ne le voit pas : sa base bouge."
+  ],
+  [
+   269.96,
+   272.62,
+   "Chaque segment empilé démarre"
+  ],
+  [
+   272.62,
+   275.56,
+   "là où finissent ceux du dessous."
+  ],
+  [
+   275.68,
+   277.39,
+   "Seuls le bas de pile et"
+  ],
+  [
+   277.39,
+   279.25,
+   "le total partent de zéro."
+  ],
+  [
+   279.72,
+   281.24,
+   "L'empilement plaît,"
+  ],
+  [
+   281.24,
+   283.8,
+   "mais il est pire qu'on ne pense."
+  ],
+  [
+   284.2,
+   286.87,
+   "On compare mal une série d'une barre"
+  ],
+  [
+   286.87,
+   289.25,
+   "à l'autre, et, selon les études,"
+  ],
+  [
+   289.25,
+   292.22,
+   "mal aussi les segments d'une même barre."
+  ],
+  [
+   292.98,
+   295.43,
+   "Et aucune alternative simple ne"
+  ],
+  [
+   295.43,
+   297.89,
+   "montre à la fois l'évolution de"
+  ],
+  [
+   297.89,
+   300.34,
+   "plusieurs séries et leur somme."
+  ],
+  [
+   300.6,
+   302.96,
+   "Préférez une courbe par série,"
+  ],
+  [
+   302.96,
+   304.92,
+   "puis la répartition de la"
+  ],
+  [
+   304.92,
+   307.51,
+   "période clé, souvent la dernière,"
+  ],
+  [
+   307.51,
+   310.26,
+   "en camembert ou carte arborescente."
+  ],
+  [
+   310.48,
+   311.98,
+   "Oui, un camembert."
+  ],
+  [
+   312.1,
+   314.33,
+   "Mieux que les barres empilées,"
+  ],
+  [
+   314.33,
+   315.6,
+   "études à l'appui."
+  ],
+  [
+   316.16,
+   318.27,
+   "Jusqu'ici, on a regardé des"
+  ],
+  [
+   318.27,
+   320.39,
+   "données agrégées, comme des"
+  ],
+  [
+   320.39,
+   322.5,
+   "totaux ou des pourcentages."
+  ],
+  [
+   323.0,
+   324.72,
+   "Or agréger peut masquer"
+  ],
+  [
+   324.72,
+   326.43,
+   "des aspects importants."
+  ],
+  [
+   326.86,
+   329.64,
+   "Voici deux régions de cinq comptes."
+  ],
+  [
+   329.88,
+   331.8,
+   "Chacune affiche 100 000"
+  ],
+  [
+   331.8,
+   333.8,
+   "€ de moyenne par compte."
+  ],
+  [
+   333.9,
+   335.33,
+   "Tout semble égal."
+  ],
+  [
+   335.5,
+   338.14,
+   "Région A : cinq comptes proches"
+  ],
+  [
+   338.14,
+   340.27,
+   "de la moyenne. Région B :"
+  ],
+  [
+   340.27,
+   342.74,
+   "quatre petits et une baleine."
+  ],
+  [
+   342.92,
+   345.4,
+   "Même moyenne, autre histoire."
+  ],
+  [
+   346.26,
+   349.28,
+   "Une moyenne résume ; un résumé cache."
+  ],
+  [
+   349.38,
+   351.86,
+   "Les moyennes n'ont rien de mal :"
+  ],
+  [
+   351.86,
+   354.57,
+   "masquer les détails aide à résumer,"
+  ],
+  [
+   354.57,
+   357.44,
+   "par une moyenne, un total ou un taux."
+  ],
+  [
+   357.78,
+   360.59,
+   "Mais examinez toujours le détail"
+  ],
+  [
+   360.59,
+   363.4,
+   "des données et leur répartition."
+  ],
+  [
+   363.58,
+   366.98,
+   "Si rien ne surprend, l'agrégat suffit."
+  ],
+  [
+   367.26,
+   370.35,
+   "Mais souvent, des écarts intéressants"
+  ],
+  [
+   370.35,
+   373.36,
+   "s'y cachent, à montrer ou à creuser."
+  ],
+  [
+   373.7,
+   375.85,
+   "C'est le cas du boss final,"
+  ],
+  [
+   375.85,
+   377.93,
+   "le piège le plus célèbre :"
+  ],
+  [
+   377.93,
+   379.76,
+   "le paradoxe de Simpson."
+  ],
+  [
+   380.72,
+   382.48,
+   "Prenons deux créations"
+  ],
+  [
+   382.48,
+   384.24,
+   "publicitaires en test."
+  ],
+  [
+   384.52,
+   387.22,
+   "Sur tout le trafic, la création A"
+  ],
+  [
+   387.22,
+   390.24,
+   "convertit à 18,1 %, et la B à 14,7 %."
+  ],
+  [
+   390.66,
+   392.63,
+   "A gagne : on la déploie !"
+  ],
+  [
+   393.18,
+   395.02,
+   "Mais par appareil :"
+  ],
+  [
+   395.34,
+   396.97,
+   "Sur mobile, B gagne."
+  ],
+  [
+   397.14,
+   399.48,
+   "Sur ordinateur, B gagne aussi."
+  ],
+  [
+   400.04,
+   401.45,
+   "La création B gagne"
+  ],
+  [
+   401.45,
+   402.93,
+   "dans chaque segment,"
+  ],
+  [
+   402.93,
+   404.41,
+   "mais perd au global."
+  ],
+  [
+   405.1,
+   406.39,
+   "Pas de trucage :"
+  ],
+  [
+   406.39,
+   407.61,
+   "aucune des deux"
+  ],
+  [
+   407.61,
+   409.06,
+   "vues n'est fausse."
+  ],
+  [
+   409.28,
+   412.4,
+   "Mais il faut savoir si la cause est un"
+  ],
+  [
+   412.4,
+   415.44,
+   "facteur de confusion ou un médiateur."
+  ],
+  [
+   416.0,
+   417.79,
+   "Un facteur de confusion,"
+  ],
+  [
+   417.79,
+   418.98,
+   "lié à la mesure,"
+  ],
+  [
+   418.98,
+   420.54,
+   "biaise l'échantillon."
+  ],
+  [
+   421.2,
+   423.51,
+   "Disons que la création A a"
+  ],
+  [
+   423.51,
+   425.9,
+   "surtout été vue sur mobile,"
+  ],
+  [
+   425.9,
+   428.12,
+   "où l'on répond davantage."
+  ],
+  [
+   428.34,
+   430.18,
+   "Alors, choisissez B :"
+  ],
+  [
+   430.18,
+   431.93,
+   "ce facteur fausse la"
+  ],
+  [
+   431.93,
+   433.68,
+   "comparaison globale."
+  ],
+  [
+   434.38,
+   435.93,
+   "Avec un médiateur,"
+  ],
+  [
+   435.93,
+   438.78,
+   "l'écart vient de ce qu'on mesure."
+  ],
+  [
+   438.88,
+   441.06,
+   "Disons que la pub vante un"
+  ],
+  [
+   441.06,
+   443.48,
+   "produit mobile : les gens sur"
+  ],
+  [
+   443.48,
+   446.16,
+   "mobile cliquent alors davantage."
+  ],
+  [
+   446.54,
+   448.3,
+   "Dans ce cas, c'est le"
+  ],
+  [
+   448.3,
+   450.56,
+   "total qui compte : A gagne."
+  ],
+  [
+   451.32,
+   454.46,
+   "Pour trancher, il faut d'autres données."
+  ],
+  [
+   454.74,
+   456.07,
+   "Dans tous les cas,"
+  ],
+  [
+   456.07,
+   457.98,
+   "ce prétendu paradoxe n'est"
+  ],
+  [
+   457.98,
+   459.67,
+   "apparu qu'en détaillant"
+  ],
+  [
+   459.67,
+   461.66,
+   "les données, pas l'agrégat."
+  ],
+  [
+   462.68,
+   465.52,
+   "Barres et courbes ont aussi leurs pièges."
+  ],
+  [
+   465.62,
+   467.43,
+   "Plus ou moins visibles,"
+  ],
+  [
+   467.43,
+   469.48,
+   "ils sont souvent involontaires."
+  ],
+  [
+   469.9,
+   471.66,
+   "Des remèdes simples :"
+  ],
+  [
+   471.96,
+   474.73,
+   "Séparez les doubles axes en types ou"
+  ],
+  [
+   474.73,
+   477.65,
+   "en panneaux, tracez les écarts utiles,"
+  ],
+  [
+   477.65,
+   480.03,
+   "partez de zéro pour les barres,"
+  ],
+  [
+   480.03,
+   482.41,
+   "et creusez toujours d'un niveau"
+  ],
+  [
+   482.41,
+   484.72,
+   "pour débusquer une répartition"
+  ],
+  [
+   484.72,
+   487.56,
+   "inattendue ou un paradoxe de Simpson."
+  ],
+  [
+   487.92,
+   490.74,
+   "Cherchez-les : ils sont fréquents."
+  ],
+  [
+   490.84,
+   491.87,
+   "Croyez-moi."
+  ],
+  [
+   492.34,
+   494.28,
+   "Connaître les pièges permet"
+  ],
+  [
+   494.28,
+   496.29,
+   "de les repérer avant que les"
+  ],
+  [
+   496.29,
+   498.31,
+   "graphiques ne vous trompent."
+  ]
+ ]
+}
