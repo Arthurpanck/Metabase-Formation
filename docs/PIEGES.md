@@ -233,3 +233,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Panoramique de l'original pendant un zoom (la caméra suit le menu) | un seul centre par zoom dans `composer.py` | 8ᵉ élément du zoom : liste d'étapes `[[de, a, cx, cy, facteur], …]` (`"auto"` permis, le facteur peut changer), reprises des `phases` du storyboard (composer.py, fait) ; variante sans changement de facteur : `{"pan": …}` (v12) |
 | Page blanche ≈ 7 images après « Sauvegarder » | ancre posée après la sortie du mode édition, avant le rendu | `anchor(t + 0.1)` juste après le clic, `anchor(t + 0.134)` après le rendu (`ecart_ancres_min: 0.02`) |
 | Logo de fin trop tôt | l'original garde le fond uni ~5 s avant le logo | `fin_logo.debut` = instant d'apparition du logo, pas du fondu |
+## Ajouts v16 (vidéo 018 « Conditional expressions with if », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| La formule montrée n'est jamais tapée dans l'original | colonne personnalisée déjà créée | question ad hoc par l'URL : `query.expressions = {"Nom": ["if", [[cond, "vrai"]], {"default": "faux"}]}` (MBQL `if` accepté en 0.65, réaffiché `if(` sur plusieurs lignes) ; aperçus des étapes ouverts par les boutons `play icon` pendant la mise en place |
+| Le popover de la colonne personnalisée s'ouvre vers le bas et sort du cadre | placement automatique selon la place disponible | laisser la pastille près du bas de la fenêtre (ici y ≈ 765 CSS / 808) ; vérifier en `--debug` |
+| Le curseur pointe la ligne du dessous / cache le mot désigné | les `.cm-line` font toute la largeur ; la flèche couvre ce qu'elle montre | mesurer l'extrait par `document.createRange` dans `.cm-content` (`posTexte`, `projets/conditional-expressions-with-if/scenes.js`) et se poser juste à droite, à mi-hauteur |
+| Éditeur vide (« Saisissez votre expression… ») 3-4 images à l'ouverture du popover | CodeMirror se remplit après l'ouverture | attendre `.cm-content` contenant le texte puis `anchor(t)` ; masquer `.cm-placeholder` |
+| `page.addStyleTag` → « violates the following Content Security Policy directive 'style-src' » | CSP de Metabase à nonce | modifier `element.style` par script (CSSOM permis), dans un `MutationObserver` |
+| Ancres non croissantes (`[24.2, …]` puis `[24.15, …]`), survol sur la mauvaise ligne | défilement et survol lancés en parallèle : ancre de fin du défilement après le début du survol ; cible mesurée pendant le défilement | finir le défilement avant de viser ; contrôler `anchors.json` (temps visés croissants) après chaque prise |
+| « case » lu « kaz » par Clémence | mot anglais lu à la française | `texte_oral` « kéïsse » (une régénération) ; vérifier la réplique seule par transcription `medium` |
+| Réplique qui annonce trop tôt ce que le curseur va montrer | réplique longue sur plusieurs actions | découper le clip déjà généré à ses **creux d'énergie** (RMS sur ±10 ms autour des fins de mots Whisper), aucun crédit (v8) |

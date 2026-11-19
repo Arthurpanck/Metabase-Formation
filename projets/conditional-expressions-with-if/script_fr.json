@@ -1,5 +1,5 @@
 {
- "_doc": "Doublage FR de « New in Metabase 53: Conditional expressions with if » (32,9 s, voix féminine Clémence, eleven_v4, sans sous-titres), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 07 et 08 regroupées en une réplique à 25,96 s). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; la synthèse les ignore. Adaptations à l'écran : 0-7,5 s carte de titre ; table « Orders » (nom anglais de la base d'exemple, dit tel quel) ; colonne personnalisée déjà créée « Statut de la remise », formule if([Discount] > 0, \"Remise disponible\", \"Aucune remise\") montrée sans saisie ; le clic sur « Annuler » n'est pas dit. « Discount » = la remise ; « greater than zero » = supérieure à zéro. if et case restent en anglais (noms de fonctions du langage d'expressions). Jeu de mots « In case… case » non transposable : remplacé par une question. Écrit en voyant les 9 planches de travail/conditional-expressions-with-if/contexte/.",
+ "_doc": "Doublage FR de « New in Metabase 53: Conditional expressions with if » (32,9 s, voix féminine Clémence, eleven_v4, sans sous-titres), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 07 et 08 regroupées en une réplique à 25,96 s). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; la synthèse les ignore. Adaptations à l'écran : 0-7,5 s carte de titre ; table « Orders » (nom anglais de la base d'exemple, dit tel quel) ; colonne personnalisée déjà créée « Statut de la remise », formule if([Discount] > 0, \"Remise disponible\", \"Aucune remise\") montrée sans saisie ; le clic sur « Annuler » n'est pas dit. « Discount » = la remise ; « greater than zero » = supérieure à zéro. if et case restent en anglais (noms de fonctions du langage d'expressions). Jeu de mots « In case… case » non transposable : remplacé par une question. Écrit en voyant les 9 planches de travail/conditional-expressions-with-if/contexte/. Réplique de 11,8 s découpée en trois aux silences de son clip (QA : « if » dit 1,2 s avant que la formule soit lisible), aucune nouvelle génération ; réplique « case » régénérée une fois avec texte_oral (prononcée « kaz » à la française).",
  "repliques": [
   {
    "t": 0.0,
@@ -15,7 +15,18 @@
   },
   {
    "t": 11.8,
-   "texte": "Créons une colonne personnalisée avec if et la condition : remise supérieure à zéro. Si c'est vrai : « Remise disponible »."
+   "texte": "Créons une colonne personnalisée",
+   "_clip": "début du clip de la réplique d'origine (découpé aux silences, sans nouvelle génération)"
+  },
+  {
+   "t": 14.36,
+   "texte": "avec if et la condition : remise supérieure à zéro.",
+   "_clip": "milieu du même clip : « if » tombe à ≈ 14,8 s, quand la formule est lisible"
+  },
+  {
+   "t": 18.6,
+   "texte": "Si c'est vrai : « Remise disponible ».",
+   "_clip": "fin du même clip"
   },
   {
    "t": 21.04,

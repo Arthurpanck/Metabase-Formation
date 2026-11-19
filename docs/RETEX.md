@@ -758,3 +758,45 @@ ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62
 
 ### Reste imparfait (QA, mineur)
 « Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.
+
+## 22. « New in Metabase 53: Conditional expressions with if » (018, 33 s) avec `/traduire-video`
+
+Nouvelle vidéo courte traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Expressions conditionnelles avec if - FR (doublage Clémence).mp4`, 32,9 s (original 32,9 s), 1080p, -16,8 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur, `sous_titres_fr.json` non produit). Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà extrait.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:22:04 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS | principal (Opus 5.5, effort de la session) | < 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR (en parallèle de l'analyse) | principal | 1 min 51 | — |
+| Analyse : planches, transcription, 1 zoom ×1,95 mesuré par SIFT (`detecter_zooms.py` : 0 zoom, face cam plein cadre), storyboard (13 actions à 4 i/s) | **Analyse** (Sonnet 5.5, `medium`) | 3 min 43 | 0:05 |
+| En parallèle : essai de l'éditeur d'expressions 0.65 (formule `if` acceptée en MBQL, réaffichée sur 5 lignes), `preparer_donnees.py` (aucun objet : question ad hoc par l'URL) | principal | ~3 min | — |
+| Scénario (1 scène) : 12 essais `--debug`, dont 2 × 2 `--explore` TERMINÉ ; `contexte_ecran.py` | principal | 8 min 20 | 0:13 |
+| Traduction voyante : 8 répliques, 9 planches regardées, 0 bloquant ; relecture (2 formules d'ouverture retouchées) | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 00 | 0:14 |
+| Prise 1 (en parallèle de la traduction), puis prises 2 et 3 (ancres non croissantes en fin de vidéo, voir PIÈGES v16) | principal | 4 min 30 | 0:18 |
+| Voix : test sur la réplique 1, 7 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 0 min 56, en parallèle des prises | — |
+| « case » lu « kaz » : réplique 7 régénérée **une fois** avec `texte_oral` ; test du zoom (`composer.py --debut/--fin`) ; rendu complet (2 min 18) | principal | 7 min | **0:25 (première version livrable)** |
+| Contrôle qualité : tempo au quart de seconde, zoom, voix transcrite, carte de titre ; 0 bloquant, 1 à corriger, 5 mineurs | **QA** (Opus 5.5, `high`) | 2 min 57 | 0:28 |
+| Corrections QA : éditeur vide 3-4 images, pastille coupée, curseur qui cache le texte, voix en avance (réplique découpée aux silences, **sans crédit**), zone de l'intro ; prise 4, rendu final (2 min 12) | principal | 9 min | 0:35 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~6 min | **≈ 0 h 41** |
+
+Tokens des sous-agents : Analyse 157 k ; Traducteur 90 k ; Voix 84 k ; QA 142 k.
+ElevenLabs : **768 crédits** (compteur 43 938 → 44 706, offre Creator) : 8 répliques en une prise + 1 régénération corrective (« case »). Le compteur `/v1/user/subscription` lu juste après les générations n'avait pas bougé : il se met à jour avec retard.
+
+### Ce qui a marché
+- **Vidéo courte, une seule scène, pas de sous-agent de scénario** : l'orchestrateur a écrit et mis au point `scenes.js` pendant que l'analyse finissait ; 41 min de bout en bout.
+- **Formule jamais tapée dans l'original** (l'analyse l'a vu) : la colonne existe au départ, passée dans l'URL de la question ad hoc (`expressions` avec l'opérateur MBQL `if`). Valeurs traduites (« Remise disponible » / « Aucune remise », colonne « Statut de la remise ») ; le champ `[Discount]` reste en anglais comme la base d'exemple.
+- **Pointage de mots dans CodeMirror** : `posTexte()` mesure une plage de texte (`document.createRange`) dans `.cm-content` ; le curseur se pose juste à droite de l'extrait (le pointer dessus le cache).
+- **Curseur absent 7,5-12,6 s comme l'original** : `visibility` du curseur factice ; défilements par JS (`scrollTop` animé), sans curseur.
+- **Correction de la voix sans crédit** : la réplique de 11,8 s (« …avec if et la condition… ») découpée en trois à ses silences (creux d'énergie mesurés), le « if » retombe sur l'ouverture de la formule.
+- **Carte de titre** `montage.intro` à la place de la face cam plein cadre (même fondu enchaîné 7,2-7,5 s que l'original).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
+1. Le popover de colonne personnalisée **s'ouvre vers le bas** (et sort du cadre) si la pastille est trop haute : la garder près du bas de la fenêtre (y ≈ 765 CSS sur 808).
+2. Défilement lancé en parallèle d'un survol : ancre de fin du défilement (24,2) **après** l'ancre de début du survol suivant (24,15) → ancres non croissantes ; et la cible du survol mesurée pendant le défilement (curseur sur la ligne 9 au lieu de 10). Finir le défilement avant de viser.
+3. `page.addStyleTag` refusé par la CSP de Metabase (`style-src` à nonce) : passer par le CSSOM (`element.style`) dans un `MutationObserver`.
+4. L'éditeur d'expressions affiche son texte d'aide 3-4 images avant de se remplir.
+5. « case » lu « kaz » par la voix française.
+
+### Reste imparfait (QA, mineur)
+Défilement final en 0,7 s au lieu de 1,6 s (il doit finir avant le survol de la ligne 5) ; prononciation de « case » (« kéïsse ») entendue « kis » / « k-i » par Whisper, plus proche de l'anglais mais imparfaite ; fondu 7,2-7,5 s chargé (deux échelles d'interface superposées, comme le fondu face cam → écran de l'original) ; bulle face cam non reproduite ; 30 i/s.
