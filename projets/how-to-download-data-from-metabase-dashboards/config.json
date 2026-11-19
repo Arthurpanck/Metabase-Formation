@@ -1,0 +1,62 @@
+{
+ "titre": "How to download data from Metabase dashboards",
+ "source": "videos_en/014_Debutant_How_to_download_data_from_Metabase_dashboards.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1000,
+  "h": 1658
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/1",
+ "montage": {
+  "duree": 49.06,
+  "sortie": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "fenetre_largeur": 966,
+  "fenetre_haut": 159,
+  "fond": "#4F9CE2",
+  "zooms": [],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] ; relevés de l'Analyse (différences d'images à 10 i/s), facteur 1,66 = largeur visible 0,67 de la fenêtre",
+  "fondu_fin": [
+   37.45,
+   38.0
+  ],
+  "fin_logo": {
+   "debut": 37.45,
+   "fondu": 0.45,
+   "fond": "#EBF5F9",
+   "pas": 64,
+   "rayon": 21,
+   "logo_retard": 0.35,
+   "logo_fondu": 0.5,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  "cartes": [],
+  "zoom_courbe": "sortie"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}
