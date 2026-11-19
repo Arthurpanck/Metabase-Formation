@@ -5,23 +5,166 @@
   "user": "demo@example.com",
   "password": "Demo-Pass-2026!",
   "locale": "fr-FR",
-  "viewport": {"w": 1600, "h": 824},
+  "viewport": {
+    "w": 1600,
+    "h": 827
+  },
   "dpr": 1.5,
   "chrome_ui_px": 87,
   "start": "/",
-  "utilisateur": {"prenom": "Abed", "nom": "K."},
+  "utilisateur": {
+    "prenom": "Abed",
+    "nom": "K."
+  },
   "montage": {
     "duree": 446.0,
-    "_fenetre": "fenêtre de l'original au repos : x 154-1766, y 126-956 px (1612×830) -> viewport 1600×824",
-    "fenetre_largeur": 1612,
-    "fenetre_haut": 126,
-    "fond": "#4E9AE0",
-    "fondu_fin": [447, 448],
+    "_fenetre": "fenêtre de l'original au repos (Analyse) : [153,123,1614,834] px -> viewport 1600×827",
+    "fenetre_largeur": 1614,
+    "fenetre_haut": 123,
+    "fond": "#4F9CE2",
+    "fondu_fin": [
+      447,
+      448
+    ],
     "ecart_ancres_min": 0.02,
     "zoom_point_fixe": true,
     "zooms": [],
-    "plans_originaux": [],
-    "cartes": []
+    "plans_originaux": [
+      {
+        "debut": 35.8,
+        "fin": 77.533,
+        "fondu": 0.567,
+        "_": "Power BI 1 -> fondu vers Metabase M1"
+      },
+      {
+        "debut": 118.067,
+        "fin": 147.033,
+        "fondu": 0.467,
+        "_": "Power BI 2"
+      },
+      {
+        "debut": 211.567,
+        "fin": 234.2,
+        "fondu": 0.47,
+        "_": "Power BI 3"
+      },
+      {
+        "debut": 263.3,
+        "fin": 285.37,
+        "fondu": 0.46,
+        "_": "Power BI 4"
+      },
+      {
+        "debut": 348.633,
+        "fin": 360.37,
+        "fondu": 0.2,
+        "_": "Power BI 5"
+      }
+    ],
+    "cartes": [
+      {
+        "image": "cartes/fond.png",
+        "debut": 0,
+        "fin": 31.6,
+        "_": "remplace la face cam (0-30,95)"
+      },
+      {
+        "image": "cartes/intro_texte.png",
+        "debut": 1.6,
+        "fin": 30.0,
+        "fondu_entree": 1.2,
+        "fondu": 0.6,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 31.6,
+        "fin": 35.8,
+        "fondu_entree": 0.65,
+        "fondu": 0.45
+      },
+      {
+        "image": "cartes/s1_connecter_texte.png",
+        "debut": 33.0,
+        "fin": 35.8,
+        "fondu_entree": 1.1,
+        "fondu": 0.45,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 115.033,
+        "fin": 118.067,
+        "fondu_entree": 0.533,
+        "fondu": 0.483
+      },
+      {
+        "image": "cartes/s2_workflow_texte.png",
+        "debut": 115.85,
+        "fin": 118.067,
+        "fondu_entree": 0.4,
+        "fondu": 0.483,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 208.167,
+        "fin": 211.567,
+        "fondu_entree": 0.234,
+        "fondu": 0.533
+      },
+      {
+        "image": "cartes/s3_visualisation_texte.png",
+        "debut": 210.7,
+        "fin": 211.567,
+        "fondu_entree": 2.15,
+        "fondu": 0.533,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 259.6,
+        "fin": 263.3,
+        "fondu_entree": 0.533,
+        "fondu": 0.45
+      },
+      {
+        "image": "cartes/s4_calculs_texte.png",
+        "debut": 260.6,
+        "fin": 263.3,
+        "fondu_entree": 0.7,
+        "fondu": 0.45,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 344.55,
+        "fin": 348.633,
+        "fondu_entree": 0.45,
+        "fondu": 0.467
+      },
+      {
+        "image": "cartes/s5_tableau_de_bord_texte.png",
+        "debut": 345.4,
+        "fin": 348.633,
+        "fondu_entree": 0.4,
+        "fondu": 0.467,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 427.667,
+        "fin": 447,
+        "_": "remplace la face cam de conclusion et la carte Subscribe"
+      },
+      {
+        "image": "cartes/outro_texte.png",
+        "debut": 429.6,
+        "fin": 447,
+        "fondu_entree": 1.2,
+        "revelation": "gauche_droite"
+      }
+    ]
   },
   "voix": {
     "fournisseur": "ElevenLabs",

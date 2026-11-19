@@ -1,38 +1,37 @@
 #!/usr/bin/env python3
-"""Cartes FR 1920×1080 de la vidéo 040 « From Power BI to Metabase » (style de la 028 : fond #ECF5FA, logo de points,
-surtitre bleu Lato Bold, titre Lato Black marine) à la place de ce qui ne se rejoue pas : face cam plein cadre du début
-(intro) et de la fin (outro), cartes de section de l'original (« Connect and browse data », « Workflow »,
-« Calculations », « Dashboard »). Textes : textes_fr.json (validés par le traducteur voyant), une clé par carte :
-  {"intro": {"surtitre": "...", "titre": ["ligne 1", "ligne 2"]}, ...}
-Usage : python3 cartes.py -> <clé>.png pour chaque clé."""
+"""Cartes FR de la vidéo 040 « From Power BI to Metabase », dans le style des cartes de section de l'original
+(fond #E5F3FE à nuages bleu pâle, titre manuscrit bleu #4A8CC7 centré, hauteur de ligne ≈ 95 px).
+- fond.png : image de l'original (carte « Dashboard » à 348,0 s, _fond_src.png) dont la zone du titre anglais
+  [740,494,1206,592] est repeinte de la couleur unie du fond (aucun nuage dans cette bande) ;
+- <clé>_texte.png : titre FR seul, transparent (Caveat SemiBold, OFL), posé par-dessus le fond et « écrit » de gauche à
+  droite au montage (montage.cartes, "revelation": "gauche_droite").
+Textes : textes_fr.json (validés par le traducteur voyant). Usage : python3 cartes.py"""
 import json, os
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 POL = os.path.join(HERE, '../../../outils/montage/polices')
 T = json.load(open(os.path.join(HERE, 'textes_fr.json')))
-FOND, BLEU, MARINE = (236, 245, 250), (80, 158, 227), (22, 61, 107)
+BLEU = (74, 140, 199)
 
+src = np.array(Image.open(os.path.join(HERE, '_fond_src.png')).convert('RGB'))
+coul = np.median(src[480:500, 700:1250].reshape(-1, 3), axis=0).astype(np.uint8)   # bande unie au-dessus du titre
+src[484:604, 720:1230] = coul
+src[:, :14] = src[:, 14:15]; src[:, -14:] = src[:, -15:-14]   # liseré vertical de la transition de l'original
+Image.fromarray(src).save(os.path.join(HERE, 'fond.png'))
 
-def logo(dr, x, y, pas=20, r=7):
-    for i, l in enumerate(["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]):
-        for j, ch in enumerate(l):
-            if ch != '.':
-                plein = ch == 'x' or (i + j) % 2 == 0
-                cx, cy = x + j * pas, y + i * pas
-                dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=BLEU if plein else (190, 215, 240))
-
-
-f_sur = ImageFont.truetype(os.path.join(POL, 'Lato-Bold.ttf'), 68)
-f_tit = ImageFont.truetype(os.path.join(POL, 'Lato-Black.ttf'), 132)
-for cle, c in T.items():
+for cle, lignes in T.items():
     if cle.startswith('_'):
         continue
-    im = Image.new('RGB', (1920, 1080), FOND); dr = ImageDraw.Draw(im)
-    logo(dr, 104, 92)
-    n = len(c['titre']); hs = int(f_sur.size * 1.35) if c.get('surtitre') else 0
-    y = 540 - (hs + n * int(f_tit.size * 1.08)) // 2
-    if c.get('surtitre'):
-        dr.text((98, y), c['surtitre'], font=f_sur, fill=BLEU); y += hs
-    for l in c['titre']:
-        dr.text((98, y), l, font=f_tit, fill=MARINE); y += int(f_tit.size * 1.08)
-    im.save(os.path.join(HERE, cle + '.png')); print(cle + '.png')
+    taille = 150 if cle == 'intro' else 128
+    f = ImageFont.truetype(os.path.join(POL, 'Caveat-SemiBold.ttf'), taille)
+    while max(f.getbbox(l)[2] - f.getbbox(l)[0] for l in lignes) > 1700:   # titre long : on réduit
+        taille -= 6; f = ImageFont.truetype(os.path.join(POL, 'Caveat-SemiBold.ttf'), taille)
+    im = Image.new('RGBA', (1920, 1080), (0, 0, 0, 0)); dr = ImageDraw.Draw(im)
+    pas = int(taille * 1.05)
+    y = 543 - pas * len(lignes) // 2
+    for l in lignes:
+        b = dr.textbbox((0, 0), l, font=f)
+        dr.text(((1920 - (b[2] - b[0])) / 2 - b[0], y + (pas - (b[3] + b[1])) / 2), l, font=f, fill=BLEU + (255,))
+        y += pas
+    im.save(os.path.join(HERE, cle + '_texte.png')); print(cle + '_texte.png', taille)

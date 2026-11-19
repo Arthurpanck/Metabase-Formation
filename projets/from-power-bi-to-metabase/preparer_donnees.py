@@ -57,8 +57,25 @@ QUESTIONS = [
               "map.colors": ["#E1EDF9", "#A9CDF0", "#6FA8E0", "#3F86D1", "#1E5FAF"]}),
 ]
 
+SUPER = "Mon super tableau de bord"   # « My awesome dashboard » : existe avant M2 (Nos analyses), 2 cartes au départ
+
+
+def super_tableau(ids):
+    """crée (si absent, recherché par son NOM : les instances de mise au point ont leurs propres id) ou remet à l'état
+    de départ le tableau de bord « Mon super tableau de bord » : courbe en haut à gauche, barres en haut à droite"""
+    d = next((x for x in api('GET', '/dashboard') if x['name'] == SUPER and not x.get('archived')), None)
+    if d is None:
+        d = api('POST', '/dashboard', {"name": SUPER, "collection_id": None})
+    q = ids['questions']
+    api('PUT', f"/dashboard/{d['id']}", {"width": "full", "dashcards": [
+        {"id": -1, "card_id": q["Abonnements actifs par mois"], "row": 0, "col": 0, "size_x": 12, "size_y": 6},
+        {"id": -2, "card_id": q["Nombre d'événements"], "row": 0, "col": 12, "size_x": 12, "size_y": 6}]})
+    return d['id']
+
+
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
+    super_tableau(ids)
     garder = set(ids['questions'].values())
     items = api('GET', f"/collection/{ids['collection']}/items")
     for it in items.get('data', items):
@@ -81,6 +98,7 @@ for q in QUESTIONS:
     q['collection_id'] = col['id']
     c = api('POST', '/card', q)
     ids['questions'][q['name']] = c['id']
+super_tableau(ids)
 json.dump(ids, open(ids_path, 'w'), ensure_ascii=False, indent=1)
 try:
     api('POST', '/search/force-reindex')

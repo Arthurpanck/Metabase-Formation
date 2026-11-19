@@ -5,423 +5,814 @@
   {
    "t": 0.96,
    "fin": 5.36,
-   "texte_en": "If you know Power BI and want to learn Metabase, you are in exactly the right place."
+   "texte_en": "If you know Power BI and want to learn Metabase, you are in exactly the right place.",
+   "segment": 0
   },
   {
    "t": 5.76,
    "fin": 12.2,
-   "texte_en": "In this video, we will first show you how things are done in Power BI, and then we will teach you how to do the same things in Metabase."
+   "texte_en": "In this video, we will first show you how things are done in Power BI, and then we will teach you how to do the same things in Metabase.",
+   "segment": 0,
+   "deborde_sur_segment": 1
   },
   {
    "t": 12.8,
    "fin": 16.7,
-   "texte_en": "I'm excited to introduce Greg, he has a lot of experience with Power BI."
+   "texte_en": "I'm excited to introduce Greg, he has a lot of experience with Power BI.",
+   "segment": 1
   },
   {
    "t": 17.16,
    "fin": 19.04,
-   "texte_en": "Big thanks to him for helping us out today."
+   "texte_en": "Big thanks to him for helping us out today.",
+   "segment": 1
   },
   {
    "t": 19.5,
    "fin": 20.54,
-   "texte_en": "Greg, over to you."
+   "texte_en": "Greg, over to you.",
+   "segment": 1
   },
   {
    "t": 20.74,
    "fin": 21.02,
-   "texte_en": "Thanks."
+   "texte_en": "Thanks.",
+   "segment": 1
   },
   {
    "t": 21.44,
    "fin": 21.8,
-   "texte_en": "Hey everybody."
+   "texte_en": "Hey everybody.",
+   "segment": 1
   },
   {
    "t": 22.24,
    "fin": 28.68,
-   "texte_en": "I'm Greg Deckler and I'll walk you through the Power BI workflows first, so you can see exactly how things are done before we move on to Metabase."
+   "texte_en": "I'm Greg Deckler and I'll walk you through the Power BI workflows first, so you can see exactly how things are done before we move on to Metabase.",
+   "segment": 1
   },
   {
    "t": 28.68,
    "fin": 30.68,
-   "texte_en": "So let's dive in and get started."
+   "texte_en": "So let's dive in and get started.",
+   "segment": 1
   },
   {
    "t": 35.92,
    "fin": 39.28,
-   "texte_en": "In Power BI, you can connect to many types of data sources."
+   "texte_en": "In Power BI, you can connect to many types of data sources.",
+   "segment": 3
   },
   {
    "t": 39.76,
    "fin": 44.14,
-   "texte_en": "For this demo, we'll use import data from Excel and load the Metabase sample dataset."
+   "texte_en": "For this demo, we'll use import data from Excel and load the Metabase sample dataset.",
+   "segment": 3
   },
   {
    "t": 45.26,
    "fin": 49.58,
-   "texte_en": "After selecting the file, the navigator opens where we can preview the data and select the tables."
+   "texte_en": "After selecting the file, the navigator opens where we can preview the data and select the tables.",
+   "segment": 3
   },
   {
    "t": 50.22,
    "fin": 51.32,
-   "texte_en": "We'll select them all."
+   "texte_en": "We'll select them all.",
+   "segment": 3
   },
   {
    "t": 52.94,
    "fin": 58.48,
-   "texte_en": "Instead of clicking load, we'll choose transform data to open the Power Query Editor."
+   "texte_en": "Instead of clicking load, we'll choose transform data to open the Power Query Editor.",
+   "segment": 3
   },
   {
    "t": 61.34,
    "fin": 67.14,
-   "texte_en": "Here we can clean our data, for example, change data types by clicking the icon next to a column name."
+   "texte_en": "Here we can clean our data, for example, change data types by clicking the icon next to a column name.",
+   "segment": 3
   },
   {
    "t": 67.78,
    "fin": 70.36,
-   "texte_en": "There are also many other transformations we can apply."
+   "texte_en": "There are also many other transformations we can apply.",
+   "segment": 3
   },
   {
    "t": 70.72,
    "fin": 75.9,
-   "texte_en": "Once done, we'll hit close and apply, and in a few seconds, our data is loaded into the model."
+   "texte_en": "Once done, we'll hit close and apply, and in a few seconds, our data is loaded into the model.",
+   "segment": 3
   },
   {
    "t": 77.4,
    "fin": 83.5,
-   "texte_en": "In Metabase, you can connect to different databases, and you can see them listed under the databases sections in the sidebar."
+   "texte_en": "In Metabase, you can connect to different databases, and you can see them listed under the databases sections in the sidebar.",
+   "segment": 3,
+   "deborde_sur_segment": 4
   },
   {
    "t": 84.22,
    "fin": 87.24,
-   "texte_en": "From there, you can view the raw tables inside these databases."
+   "texte_en": "From there, you can view the raw tables inside these databases.",
+   "segment": 4
   },
   {
    "t": 88.42,
    "fin": 98.22,
-   "texte_en": "If you want to edit the metadata of any table, for example, change the field types or column names, you can do that by going to admin settings, and then table metadata."
+   "texte_en": "If you want to edit the metadata of any table, for example, change the field types or column names, you can do that by going to admin settings, and then table metadata.",
+   "segment": 4
   },
   {
    "t": 99.22,
    "fin": 107.28,
-   "texte_en": "Select the database that you want to change the table inside it, and then from there you can make your changes, so Metabase understands your data properly."
+   "texte_en": "Select the database that you want to change the table inside it, and then from there you can make your changes, so Metabase understands your data properly.",
+   "segment": 4
   },
   {
    "t": 108.92,
    "fin": 113.6,
-   "texte_en": "Also, you can upload a CSV file or even connect to a Google Cheats."
+   "texte_en": "Also, you can upload a CSV file or even connect to a Google Cheats.",
+   "segment": 4,
+   "texte_en_corrige": "Also, you can upload a CSV file or even connect to a Google Sheets."
   },
   {
    "t": 117.24,
    "fin": 120.62,
-   "texte_en": "Back in Power BI, we have three main views that we work with."
+   "texte_en": "Back in Power BI, we have three main views that we work with.",
+   "segment": 5,
+   "deborde_sur_segment": 6
   },
   {
    "t": 121.4,
    "fin": 126.62,
-   "texte_en": "There's the model view, which shows the tables in the semantic model, as well as relationships between the tables."
+   "texte_en": "There's the model view, which shows the tables in the semantic model, as well as relationships between the tables.",
+   "segment": 6
   },
   {
    "t": 127.5,
    "fin": 132.06,
-   "texte_en": "You can create new relationships by just dragging and dropping fields from one table to another."
+   "texte_en": "You can create new relationships by just dragging and dropping fields from one table to another.",
+   "segment": 6
   },
   {
    "t": 134.38,
    "fin": 138.66,
-   "texte_en": "There's the data view, which gives you a view of your raw data that's in your tables."
+   "texte_en": "There's the data view, which gives you a view of your raw data that's in your tables.",
+   "segment": 6
   },
   {
    "t": 140.68,
    "fin": 146.7,
-   "texte_en": "And finally, the report view, where we can drag and drop fields from our data on the canvas in order to create visuals."
+   "texte_en": "And finally, the report view, where we can drag and drop fields from our data on the canvas in order to create visuals.",
+   "segment": 6
   },
   {
    "t": 147.46,
    "fin": 150.28,
-   "texte_en": "In Metabase, you don't have separate views like in Power BI."
+   "texte_en": "In Metabase, you don't have separate views like in Power BI.",
+   "segment": 7
   },
   {
    "t": 150.78,
    "fin": 152.58,
-   "texte_en": "Instead, on the sidebar, you will see collections."
+   "texte_en": "Instead, on the sidebar, you will see collections.",
+   "segment": 7
   },
   {
    "t": 153.0,
    "fin": 155.18,
-   "texte_en": "Think of them like folders to organize your workspace."
+   "texte_en": "Think of them like folders to organize your workspace.",
+   "segment": 7
   },
   {
    "t": 155.82,
    "fin": 158.86,
-   "texte_en": "You can save your queries and your dashboard inside these collections."
+   "texte_en": "You can save your queries and your dashboard inside these collections.",
+   "segment": 7
   },
   {
    "t": 159.4,
    "fin": 163.7,
-   "texte_en": "And to create a new query, you can use either the Query Builder or the SQL Editor."
+   "texte_en": "And to create a new query, you can use either the Query Builder or the SQL Editor.",
+   "segment": 7
   },
   {
    "t": 164.12,
    "fin": 166.86,
-   "texte_en": "The result of any query, we call it in Metabase a question."
+   "texte_en": "The result of any query, we call it in Metabase a question.",
+   "segment": 7
   },
   {
    "t": 167.64,
    "fin": 170.1,
-   "texte_en": "Now, when you open the Query Builder, there is a lot of stuff you can do."
+   "texte_en": "Now, when you open the Query Builder, there is a lot of stuff you can do.",
+   "segment": 7
   },
   {
    "t": 170.42,
    "fin": 175.4,
-   "texte_en": "First, you pick up a table, and then you can join it with another table, for example, from the same database."
+   "texte_en": "First, you pick up a table, and then you can join it with another table, for example, from the same database.",
+   "segment": 7
   },
   {
    "t": 175.9,
    "fin": 177.94,
-   "texte_en": "You have the option to create a custom column."
+   "texte_en": "You have the option to create a custom column.",
+   "segment": 7
   },
   {
    "t": 178.42,
    "fin": 186.0,
-   "texte_en": "Also, you can add a filter to narrow down your data, and then you can summarize it and then group it by any dimensional column."
+   "texte_en": "Also, you can add a filter to narrow down your data, and then you can summarize it and then group it by any dimensional column.",
+   "segment": 7
   },
   {
    "t": 186.5,
    "fin": 190.76,
-   "texte_en": "And you have the option to sort your results, and even to limit how many rows you see."
+   "texte_en": "And you have the option to sort your results, and even to limit how many rows you see.",
+   "segment": 7
   },
   {
    "t": 191.5,
    "fin": 194.0,
-   "texte_en": "And when you press and visualize, you will see it as a chart."
+   "texte_en": "And when you press and visualize, you will see it as a chart.",
+   "segment": 7
   },
   {
    "t": 194.18,
    "fin": 195.48,
-   "texte_en": "This is the result of this query."
+   "texte_en": "This is the result of this query.",
+   "segment": 7
   },
   {
    "t": 196.04,
    "fin": 199.58,
-   "texte_en": "And you can also switch the table view to see the result of that query."
+   "texte_en": "And you can also switch the table view to see the result of that query.",
+   "segment": 7
   },
   {
    "t": 200.1,
    "fin": 205.36,
-   "texte_en": "After that, you need to save it either in a collection or directly into a dashboard, so you can use it later."
+   "texte_en": "After that, you need to save it either in a collection or directly into a dashboard, so you can use it later.",
+   "segment": 7
   },
   {
    "t": 211.58,
    "fin": 216.36,
-   "texte_en": "As you can see, Parabag will choose a visual based upon the data that's placed into that visual."
+   "texte_en": "As you can see, Parabag will choose a visual based upon the data that's placed into that visual.",
+   "segment": 9,
+   "texte_en_corrige": "As you can see, Power BI will choose a visual based upon the data that's placed into that visual."
   },
   {
    "t": 216.72,
    "fin": 222.2,
-   "texte_en": "However, you can also change the visual type by using the Visualizations pane, so a column chart or a table."
+   "texte_en": "However, you can also change the visual type by using the Visualizations pane, so a column chart or a table.",
+   "segment": 9
   },
   {
    "t": 222.8,
    "fin": 225.54,
-   "texte_en": "We can even add additional information into the visual."
+   "texte_en": "We can even add additional information into the visual.",
+   "segment": 9
   },
   {
    "t": 227.54,
    "fin": 232.02,
-   "texte_en": "And then that additional information will be shown within the different visual types."
+   "texte_en": "And then that additional information will be shown within the different visual types.",
+   "segment": 9
   },
   {
    "t": 234.36,
    "fin": 244.44,
-   "texte_en": "In a database, if you want to change the visualization of your query, just press on the Visualization button, and then you can choose a different one, like a line chart, pie chart, area, and more."
+   "texte_en": "In a database, if you want to change the visualization of your query, just press on the Visualization button, and then you can choose a different one, like a line chart, pie chart, area, and more.",
+   "segment": 10,
+   "texte_en_corrige": "In Metabase, if you want to change the visualization of your query, just press on the Visualization button, and then you can choose a different one, like a line chart, pie chart, area, and more."
   },
   {
    "t": 244.98,
    "fin": 253.08,
-   "texte_en": "And to customize the visualization, you need to press on the gear icon, and from there you can edit the data display, for example, the number formatting."
+   "texte_en": "And to customize the visualization, you need to press on the gear icon, and from there you can edit the data display, for example, the number formatting.",
+   "segment": 10
   },
   {
    "t": 253.82,
    "fin": 258.82,
-   "texte_en": "Also, you can change the labels and other settings to make your chart look exactly how you want."
+   "texte_en": "Also, you can change the labels and other settings to make your chart look exactly how you want.",
+   "segment": 10
   },
   {
    "t": 262.32,
    "fin": 266.74,
-   "texte_en": "In Parabai, we can create custom calculations using a language called DAX."
+   "texte_en": "In Parabai, we can create custom calculations using a language called DAX.",
+   "segment": 11,
+   "deborde_sur_segment": 12
   },
   {
    "t": 267.02,
    "fin": 270.46,
-   "texte_en": "So here I'm actually just taking the average of the ratings in the review table."
+   "texte_en": "So here I'm actually just taking the average of the ratings in the review table.",
+   "segment": 12
   },
   {
    "t": 272.8,
    "fin": 278.18,
-   "texte_en": "We can create that measure, and then we can actually use that measure in Visualizations as shown here."
+   "texte_en": "We can create that measure, and then we can actually use that measure in Visualizations as shown here.",
+   "segment": 12
   },
   {
    "t": 280.48,
    "fin": 283.66,
-   "texte_en": "And then I can sort this and see which vendors have the highest rating."
+   "texte_en": "And then I can sort this and see which vendors have the highest rating.",
+   "segment": 12
   },
   {
    "t": 285.26,
    "fin": 287.26,
-   "texte_en": "In Metabase, we have custom expressions."
+   "texte_en": "In Metabase, we have custom expressions.",
+   "segment": 12,
+   "deborde_sur_segment": 13
   },
   {
    "t": 287.26,
    "fin": 293.2,
-   "texte_en": "These are formulas that you can use to create a new custom column, filter your data, or summarize it."
+   "texte_en": "These are formulas that you can use to create a new custom column, filter your data, or summarize it.",
+   "segment": 13
   },
   {
    "t": 293.52,
    "fin": 298.86,
-   "texte_en": "For example, in the orders table, we can quickly create a custom column to create the item price per unit."
+   "texte_en": "For example, in the orders table, we can quickly create a custom column to create the item price per unit.",
+   "segment": 13
   },
   {
    "t": 299.24,
    "fin": 305.52,
-   "texte_en": "We just need to divide the column subtotal by the column quantity, and give it a name, and then you can see the results."
+   "texte_en": "We just need to divide the column subtotal by the column quantity, and give it a name, and then you can see the results.",
+   "segment": 13
   },
   {
    "t": 306.08,
    "fin": 311.44,
-   "texte_en": "You can even use the custom expressions in the summaries when you press on Summarize, and then you choose Custom Expression."
+   "texte_en": "You can even use the custom expressions in the summaries when you press on Summarize, and then you choose Custom Expression.",
+   "segment": 13
   },
   {
    "t": 312.02,
    "fin": 317.18,
-   "texte_en": "And then if you press on the F, you can view all the available functions that you can use."
+   "texte_en": "And then if you press on the F, you can view all the available functions that you can use.",
+   "segment": 13
   },
   {
    "t": 318.14,
    "fin": 323.78,
-   "texte_en": "For example, let's say we want to show the share of orders where the total is greater than 15."
+   "texte_en": "For example, let's say we want to show the share of orders where the total is greater than 15.",
+   "segment": 13,
+   "texte_en_corrige": "For example, let's say we want to show the share of orders where the total is greater than 50."
   },
   {
    "t": 324.2,
    "fin": 329.6,
-   "texte_en": "So we can write share of total greater than 15, give it a name, and now we can see the results."
+   "texte_en": "So we can write share of total greater than 15, give it a name, and now we can see the results.",
+   "segment": 13,
+   "texte_en_corrige": "So we can write share of total greater than 50, give it a name, and now we can see the results."
   },
   {
    "t": 330.38,
    "fin": 333.84,
-   "texte_en": "Also, we can group our results into any dimensional column."
+   "texte_en": "Also, we can group our results into any dimensional column.",
+   "segment": 13
   },
   {
    "t": 334.06,
    "fin": 339.82,
-   "texte_en": "Just press on Summarize or from the editor, and under the group by, you can choose the column you want to group by."
+   "texte_en": "Just press on Summarize or from the editor, and under the group by, you can choose the column you want to group by.",
+   "segment": 13
   },
   {
    "t": 339.82,
    "fin": 341.82,
-   "texte_en": "For example, by product category."
+   "texte_en": "For example, by product category.",
+   "segment": 13
   },
   {
    "t": 347.96,
    "fin": 353.7,
-   "texte_en": "In ParaBI, we can put multiple different visuals on a single page to create a report or a dashboard."
+   "texte_en": "In ParaBI, we can put multiple different visuals on a single page to create a report or a dashboard.",
+   "segment": 14,
+   "deborde_sur_segment": 15,
+   "texte_en_corrige": "In Power BI, we can put multiple different visuals on a single page to create a report or a dashboard."
   },
   {
    "t": 356.14,
    "fin": 358.58,
-   "texte_en": "And all of these visuals are interactive with one another."
+   "texte_en": "And all of these visuals are interactive with one another.",
+   "segment": 15
   },
   {
    "t": 360.52,
    "fin": 367.56,
-   "texte_en": "To add the dashboard to MetaBase, press on New, and then Dashboard, give it a name, and select the collection you want to save it."
+   "texte_en": "To add the dashboard to MetaBase, press on New, and then Dashboard, give it a name, and select the collection you want to save it.",
+   "segment": 15,
+   "deborde_sur_segment": 16
   },
   {
    "t": 367.56,
    "fin": 370.76,
-   "texte_en": "And then you can add the question that you already saved."
+   "texte_en": "And then you can add the question that you already saved.",
+   "segment": 16
   },
   {
    "t": 371.34,
    "fin": 373.6,
-   "texte_en": "Let's select several questions from here."
+   "texte_en": "Let's select several questions from here.",
+   "segment": 16
   },
   {
    "t": 374.62,
    "fin": 380.28,
-   "texte_en": "And you can easily move and resize these cards to design your layout the way you like."
+   "texte_en": "And you can easily move and resize these cards to design your layout the way you like.",
+   "segment": 16
   },
   {
    "t": 381.04,
    "fin": 385.74,
-   "texte_en": "You can also add a text box or a title or description for your dashboard."
+   "texte_en": "You can also add a text box or a title or description for your dashboard.",
+   "segment": 16
   },
   {
    "t": 387.2,
    "fin": 388.52,
-   "texte_en": "Also, you can add filters."
+   "texte_en": "Also, you can add filters.",
+   "segment": 16
   },
   {
    "t": 388.74,
    "fin": 394.3,
-   "texte_en": "For example, let's add a region filter, and then we need to connect this filter to the cards on your dashboard."
+   "texte_en": "For example, let's add a region filter, and then we need to connect this filter to the cards on your dashboard.",
+   "segment": 16
   },
   {
    "t": 397.0,
    "fin": 407.08,
-   "texte_en": "And to make the dashboard interactive, hover over a card and click on Select a click behavior, then change the action to update a dashboard filter."
+   "texte_en": "And to make the dashboard interactive, hover over a card and click on Select a click behavior, then change the action to update a dashboard filter.",
+   "segment": 16
   },
   {
    "t": 407.5,
    "fin": 412.52,
-   "texte_en": "You need to pick up the filter, and then you need to choose the column that you want to filter on."
+   "texte_en": "You need to pick up the filter, and then you need to choose the column that you want to filter on.",
+   "segment": 16
   },
   {
    "t": 413.64,
    "fin": 419.78,
-   "texte_en": "And after that, when you click on the chart, the whole dashboard will be updated based on the filter you applied."
+   "texte_en": "And after that, when you click on the chart, the whole dashboard will be updated based on the filter you applied.",
+   "segment": 16
   },
   {
    "t": 420.66,
    "fin": 423.36,
-   "texte_en": "And if you want to go deeper, you can even drill through."
+   "texte_en": "And if you want to go deeper, you can even drill through.",
+   "segment": 16
   },
   {
    "t": 423.64,
    "fin": 427.5,
-   "texte_en": "Just click on any chart and you can zoom in to see the data behind it."
+   "texte_en": "Just click on any chart and you can zoom in to see the data behind it.",
+   "segment": 16
   },
   {
    "t": 428.22,
    "fin": 428.86,
-   "texte_en": "And that's it."
+   "texte_en": "And that's it.",
+   "segment": 17
   },
   {
    "t": 428.96,
    "fin": 431.94,
-   "texte_en": "We have created a cheat sheet to help you with your transition."
+   "texte_en": "We have created a cheat sheet to help you with your transition.",
+   "segment": 17
   },
   {
    "t": 432.26,
    "fin": 434.12,
-   "texte_en": "You can download it from the link in the description."
+   "texte_en": "You can download it from the link in the description.",
+   "segment": 17
   },
   {
    "t": 434.86,
    "fin": 436.92,
-   "texte_en": "Thank you for watching, and see you in the next time."
+   "texte_en": "Thank you for watching, and see you in the next time.",
+   "segment": 17,
+   "deborde_sur_segment": 18
   }
  ],
- "zooms": [],
- "centres_fenetre": [],
- "fondus": [],
- "fenetre_ref": [
-  0,
-  0,
-  1920,
-  948
+ "zooms": [
+  {
+   "segment": 4,
+   "debut_entree": 81.55,
+   "fin_entree": 82.5,
+   "debut_sortie": 85.85,
+   "fin_sortie": 86.8,
+   "facteur": 1.229,
+   "point_fixe_px": [
+    561,
+    476
+   ],
+   "centre_vue_px": [
+    886,
+    528
+   ],
+   "cible": "page « Databases » -> liste des tables de Sample Database (zone centrale)",
+   "note": "SIFT 10 i/s ; entrée en ≈1.0 s (courbe lissée), plateau s=1.229 de 82.5 à 85.8."
+  },
+  {
+   "segment": 4,
+   "debut_entree": 104.05,
+   "fin_entree": 104.8,
+   "debut_sortie": 107.65,
+   "fin_sortie": 108.3,
+   "facteur": 1.229,
+   "point_fixe_px": [
+    727,
+    595
+   ],
+   "centre_vue_px": [
+    917,
+    550
+   ],
+   "cible": "Admin > Table Metadata : fiche de la table Accounts, colonnes, menu « Type sémantique » de PLAN",
+   "panoramiques": [
+    [
+     105.2,
+     106.3,
+     1066,
+     530
+    ]
+   ],
+   "note": "Centre de vue de 917,550 (palier 104.8-105.2) vers 1066,530 (panoramique 105.2-106.3, vers la droite : colonne PLAN/menu déroulant). Point fixe de fin = (1528,488)."
+  },
+  {
+   "segment": 4,
+   "debut_entree": 112.05,
+   "fin_entree": 113.0,
+   "debut_sortie": null,
+   "fin_sortie": null,
+   "facteur": 1.968,
+   "point_fixe_px": [
+    184,
+    120
+   ],
+   "centre_vue_px": [
+    578,
+    333
+   ],
+   "cible": "menu latéral gauche : bouton « Add Data » (Ajouter des données) et son menu Upload CSV / Connect Google Sheets",
+   "note": "Pas de sortie : le zoom reste jusqu'au rectangle de la carte « Workflow » (114.5). Point fixe = coin haut-gauche de la fenêtre (151,123)."
+  },
+  {
+   "segment": 7,
+   "debut_entree": 160.55,
+   "fin_entree": 161.4,
+   "debut_sortie": 168.8,
+   "fin_sortie": 170.1,
+   "facteur": 1.981,
+   "point_fixe_px": [
+    1731,
+    129
+   ],
+   "centre_vue_px": [
+    1342,
+    336
+   ],
+   "cible": "coin haut-droit : bouton « + New » (Nouveau) et son menu Question / SQL query / Dashboard",
+   "note": "Point fixe = coin haut-droit de la fenêtre; plateau 161.4-168.8 (7.4 s)."
+  },
+  {
+   "segment": 7,
+   "debut_entree": 174.95,
+   "fin_entree": 175.8,
+   "debut_sortie": 180.75,
+   "fin_sortie": 181.8,
+   "facteur": 1.579,
+   "point_fixe_px": [
+    328,
+    331
+   ],
+   "centre_vue_px": [
+    728,
+    463
+   ],
+   "cible": "éditeur de question (notebook) : étapes Données / Jointure / Filtre / Résumé",
+   "note": "plateau 175.8-180.7."
+  },
+  {
+   "segment": 7,
+   "debut_entree": 187.05,
+   "fin_entree": 187.85,
+   "debut_sortie": 190.0,
+   "fin_sortie": 190.95,
+   "facteur": 1.577,
+   "point_fixe_px": [
+    212,
+    1069
+   ],
+   "centre_vue_px": [
+    686,
+    734
+   ],
+   "cible": "bas du notebook : rangée de boutons Filter / Summarize / Join data / Sort / Row limit / Custom column + bouton Visualize",
+   "note": "point fixe sous la fenêtre (y=1069 > 985); centre de vue (686,734)."
+  },
+  {
+   "segment": 10,
+   "debut_entree": 243.6,
+   "fin_entree": 244.5,
+   "debut_sortie": 256.9,
+   "fin_sortie": 258.0,
+   "facteur": 1.58,
+   "point_fixe_px": [
+    207,
+    366
+   ],
+   "centre_vue_px": [
+    684,
+    476
+   ],
+   "cible": "panneau latéral de visualisation (sélecteur de types de graphiques, puis options Row : Data / Display / Axes, popover Formatting)",
+   "panoramiques": [
+    [
+     249.9,
+     250.7,
+     683,
+     489
+    ]
+   ],
+   "note": "Dérive de 14 px en y (non significative) à 249.9-250.7."
+  },
+  {
+   "segment": 13,
+   "debut_entree": 298.55,
+   "fin_entree": 299.45,
+   "debut_sortie": 303.3,
+   "fin_sortie": 304.1,
+   "facteur": 1.578,
+   "point_fixe_px": [
+    330,
+    635
+   ],
+   "centre_vue_px": [
+    729,
+    575
+   ],
+   "cible": "éditeur « Custom Column » : zone d'expression, champ du nom, boutons Cancel/Done",
+   "note": "Le notebook a défilé entre 294 et 298 : point fixe approximatif (référence = image de repos de M4)."
+  },
+  {
+   "segment": 13,
+   "debut_entree": 304.1,
+   "fin_entree": 304.75,
+   "debut_sortie": 306.8,
+   "fin_sortie": 307.8,
+   "facteur": 1.577,
+   "point_fixe_px": null,
+   "centre_vue_px": [
+    1236,
+    434
+   ],
+   "cible": "aperçu : colonne « Item price » à droite du tableau (défilement horizontal de l'aperçu)",
+   "note": "Mesuré par appariement SIFT direct 305.5 -> 308.4 (image de repos) : échelle 1.577, centre de vue (1236,434). Deuxième zoom après un retour à ×1.0 de 303.3 à 304.1."
+  },
+  {
+   "segment": 13,
+   "debut_entree": 324.3,
+   "fin_entree": 325.2,
+   "debut_sortie": 329.2,
+   "fin_sortie": 330.2,
+   "facteur": 1.585,
+   "point_fixe_px": [
+    207,
+    701
+   ],
+   "centre_vue_px": [
+    682,
+    599
+   ],
+   "cible": "éditeur d'expression de résumé « Custom Expression » : Share([Total] > 50), nom « High value orders share », liste des fonctions à droite",
+   "panoramiques": [
+    [
+     326.9,
+     328.0,
+     740,
+     691
+    ]
+   ],
+   "note": "Le centre de vue descend de (686,606) à (740,691) entre 326.9 et 328.1 (apparition du champ nom/Done)."
+  },
+  {
+   "segment": 13,
+   "debut_entree": 338.5,
+   "fin_entree": 339.3,
+   "debut_sortie": 340.55,
+   "fin_sortie": 342.7,
+   "facteur": 1.558,
+   "point_fixe_px": [
+    1229,
+    685
+   ],
+   "centre_vue_px": [
+    1056,
+    592
+   ],
+   "cible": "panneau « Summarize » à droite (liste Group by : colonne Category) puis barres",
+   "note": "Entrée 338.6-339.3 (centre de vue 1229,685). À partir de 340.6 SIFT échoue (rechargement du graphique); les bords de fenêtre montrent un dézoom 341.2-342.7 jusqu'à ×1.07 (fenêtre x 126-1857, y 122-1045) maintenu 342.8-344.2 sans bulle."
+  }
  ],
+ "centres_fenetre": [],
+ "fondus": [
+  {
+   "debut": 35.8,
+   "fin": 36.25,
+   "note": "carte -> Power BI"
+  },
+  {
+   "debut": 77.533,
+   "fin": 78.1,
+   "note": "carte pâle -> Metabase"
+  },
+  {
+   "debut": 118.067,
+   "fin": 118.55,
+   "note": "carte -> Power BI"
+  },
+  {
+   "debut": 147.033,
+   "fin": 147.5,
+   "note": "Power BI -> Metabase (coins noir->bleu)"
+  },
+  {
+   "debut": 211.567,
+   "fin": 212.1,
+   "note": "carte -> Power BI"
+  },
+  {
+   "debut": 234.2,
+   "fin": 234.67,
+   "note": "Power BI -> Metabase"
+  },
+  {
+   "debut": 263.3,
+   "fin": 263.75,
+   "note": "carte -> Power BI"
+  },
+  {
+   "debut": 285.37,
+   "fin": 285.83,
+   "note": "Power BI -> Metabase"
+  },
+  {
+   "debut": 348.633,
+   "fin": 349.1,
+   "note": "carte -> Power BI"
+  },
+  {
+   "debut": 360.37,
+   "fin": 360.55,
+   "note": "Power BI -> noir/bleu puis coupe"
+  },
+  {
+   "debut": 360.567,
+   "fin": 360.83,
+   "note": "Metabase pâle -> Metabase"
+  },
+  {
+   "debut": 342.0,
+   "fin": 342.7,
+   "note": "bulle face cam disparaît"
+  }
+ ],
+ "fenetre_ref": {
+  "rect_px": [
+   153,
+   123,
+   1614,
+   834
+  ],
+  "xywh": "[x, y, largeur, hauteur] = [153,123,1614,834] (bord blanc de la fenêtre, cadre 1920x1080 hors zoom)",
+  "bords_exterieurs_avec_ombre_px": [
+   151,
+   122,
+   1769,
+   985
+  ],
+  "rayon_coins_px": 15,
+  "ratio": 1.935,
+  "viewport_conseille": "1600 x 827 (1600 * 834/1614)",
+  "barre_navigateur": false,
+  "note": "Pas de barre d'onglets/URL: la fenêtre commence directement par la barre Metabase (logo, Search, + New, engrenage). Seule une petite bulle d'URL de survol de lien (barre d'état Chrome) apparaît parfois en bas à gauche (ex. 82-86 s). detecter_zooms.py ([0,0,1920,948]) est FAUX."
+ },
  "changements_ecran": [
   0.2,
   1.2,
@@ -549,6 +940,2291 @@
   434.6,
   436.0
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "segment": 4,
+   "type": "survol",
+   "t_arrivee": 78.1,
+   "t_clic": null,
+   "cible": "curseur flèche immobile sous les tuiles, à gauche",
+   "ecran": "Accueil (« Good to see you, Abed »)",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "du début à 81.3 s"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 81.4,
+   "t_clic": 81.52,
+   "cible": "« Databases » (section BROWSE de la barre latérale : Models / Databases / Metrics)",
+   "ecran": "Accueil",
+   "etat_apres": "page « Databases » (chargement 82.1) : tuiles Metabase Cloud Storage, Sample Database, « Add a database »",
+   "precision_s": 0.25,
+   "note": "le curseur devient une main à 81.4"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 83.9,
+   "t_clic": 84.25,
+   "cible": "tuile « Sample Database »",
+   "ecran": "Databases",
+   "etat_apres": "page « DATABASES > SAMPLE DATABASE » 84.35 : 8 tables Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews",
+   "precision_s": 0.25,
+   "note": "curseur-sablier visible 83.6-83.75"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 85.05,
+   "t_clic": 85.45,
+   "cible": "tuile « Analytic Events » (survol 85.1-85.4 : icônes éclair + info à droite)",
+   "ecran": "DATABASES > SAMPLE DATABASE",
+   "etat_apres": "chargement 85.55 (« Loading… » puis « Doing science… » 85.7-85.9), table « Sample Database / Analytic Events » 86.1",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 4,
+   "type": "survol",
+   "t_arrivee": 86.1,
+   "t_clic": null,
+   "cible": "ligne du tableau Analytic Events (main au centre-gauche) ; immobile",
+   "ecran": "Table Analytic Events",
+   "etat_apres": "—",
+   "precision_s": 0.25,
+   "note": "86.1 -> 92.2 s (6 s)"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 93.4,
+   "t_clic": 93.65,
+   "cible": "engrenage (Settings) en haut à droite",
+   "ecran": "Table Analytic Events",
+   "etat_apres": "menu déroulant ouvert 93.9 (Admin settings en tête…)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 94.9,
+   "t_clic": 96.55,
+   "cible": "« Admin settings » (survolé dès 94.9)",
+   "ecran": "menu engrenage ouvert",
+   "etat_apres": "page Admin > Settings > General 96.7 (barre violette : Metabase Admin / Settings / Databases / Table Metadata / People / Permissions / Performance / Tools / Troubleshooting + Exit admin)",
+   "precision_s": 0.3,
+   "note": "survol de l'item 94.9-96.5 (1.6 s)"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 98.3,
+   "t_clic": 98.4,
+   "cible": "« Table Metadata » (barre d'admin)",
+   "ecran": "Admin > Settings",
+   "etat_apres": "page Table Metadata (onglets Data / Segments) 98.6 : sélecteur de base « Metabase Cloud Storage », « Select any table to see its schema and add or edit metadata. »",
+   "precision_s": 0.3,
+   "note": "curseur-sablier 97.5-98.0 en approche"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 99.4,
+   "t_clic": 99.8,
+   "cible": "sélecteur de base (libellé « Metabase Cloud Storage », curseur I)",
+   "ecran": "Table Metadata",
+   "etat_apres": "menu avec 2 bases (Metabase Cloud Storage, Sample Database) 100.0",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 100.5,
+   "t_clic": 100.85,
+   "cible": "« Sample Database » (2ᵉ item du menu)",
+   "ecran": "menu bases ouvert",
+   "etat_apres": "chargement 101.0, liste des tables (champ « Find a table… » + Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews) 101.25",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 101.95,
+   "t_clic": 102.65,
+   "cible": "« Accounts » (liste des tables, 2ᵉ ligne)",
+   "ecran": "liste des tables",
+   "etat_apres": "fiche Accounts 102.75 : colonnes ID (Entity Key), EMAIL (Email), FIRST_NAME (Entity Name), LAST_NAME (Entity Name), PLAN (No semantic type), SOURCE…, boutons « Edit column order » / « Table settings »",
+   "precision_s": 0.25,
+   "note": "curseur resté sur la liste 103.0-104.3"
+  },
+  {
+   "segment": 4,
+   "type": "defilement",
+   "t_arrivee": 104.4,
+   "t_clic": null,
+   "cible": "fiche Accounts : défilement vers le bas pour atteindre la colonne PLAN",
+   "ecran": "Table Metadata > Accounts",
+   "etat_apres": "colonne PLAN visible 105.1",
+   "precision_s": 0.3,
+   "note": "104.4 -> 105.1 (molette)"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 105.35,
+   "t_clic": 105.4,
+   "cible": "menu « Semantic type » de la colonne PLAN (valeur « No semantic type »)",
+   "ecran": "Table Metadata > Accounts",
+   "etat_apres": "liste ouverte 105.5 (Overall Row : Entity Key, Entity Name, Foreign Key ; Common : Category, Description, Title ; Location : City, Country, State, Zip Code ; …) avec défilement interne",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 4,
+   "type": "survol",
+   "t_arrivee": 105.6,
+   "t_clic": null,
+   "cible": "parcours de la liste des types sémantiques (curseur flèche puis main)",
+   "ecran": "liste ouverte",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "105.6 -> 106.7"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 106.75,
+   "t_clic": 106.9,
+   "cible": "« Category » (section Common)",
+   "ecran": "liste ouverte",
+   "etat_apres": "valeur « Category » affichée 107.1 ; toast « Updated Plan » (bas gauche) 107.7-108.8",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 108.55,
+   "t_clic": 108.62,
+   "cible": "« Exit admin » (haut droite de la barre d'admin)",
+   "ecran": "Admin Table Metadata",
+   "etat_apres": "retour à l'accueil (« Howdy, Abed ») 108.7",
+   "precision_s": 0.25,
+   "note": "la main parcourt (107.1-108.3) le haut de l'écran"
+  },
+  {
+   "segment": 4,
+   "type": "survol",
+   "t_arrivee": 109.4,
+   "t_clic": null,
+   "cible": "curseur à droite de « + New », immobile",
+   "ecran": "Accueil",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "109.4 -> 110.4"
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 110.8,
+   "t_clic": 110.95,
+   "cible": "bouton menu (hamburger) en haut à gauche",
+   "ecran": "Accueil",
+   "etat_apres": "barre latérale ouverte 111.1 (bouton « Add Data », Collections : Our analytics / Your personal collection / Examples / Users collection / Other users' personal collections ; BROWSE : Models / Databases / Metrics ; Trash)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 4,
+   "type": "clic",
+   "t_arrivee": 111.85,
+   "t_clic": 112.0,
+   "cible": "bouton « Add Data » (haut de la barre latérale)",
+   "ecran": "barre latérale ouverte",
+   "etat_apres": "menu « Upload CSV / Connect Google Sheets » 112.2 ; maintenu jusqu'à 114.5 (survol sans clic)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 147.5,
+   "t_clic": null,
+   "cible": "curseur flèche immobile (à gauche, hors tuiles)",
+   "ecran": "Accueil (« Hey there, Abed »; tuiles : Products, My awesome dashboard, Orders, Analytic Events, Invoices, Metabase tips)",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "147.5 -> 152.4"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 152.55,
+   "t_clic": 153.05,
+   "cible": "« Examples » (collection, barre latérale)",
+   "ecran": "Accueil avec barre latérale",
+   "etat_apres": "page de la collection « Examples » 153.6 : Dashboards (Economic insights), Models (Orders + People), tableau des éléments",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 153.6,
+   "t_clic": null,
+   "cible": "le curseur passe vers la zone de contenu (main)",
+   "ecran": "Examples",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "153.6 -> 154.8"
+  },
+  {
+   "segment": 7,
+   "type": "defilement",
+   "t_arrivee": 154.9,
+   "t_clic": null,
+   "cible": "liste des éléments de « Examples » vers le bas (puis remontée 156.8-158.2)",
+   "ecran": "Examples",
+   "etat_apres": "retour en haut 158.3",
+   "precision_s": 0.3,
+   "note": "bas 154.9-156.3 ; haut 156.8-158.2 (diff d'images)"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 160.5,
+   "t_clic": 160.65,
+   "cible": "« + New » (haut droite)",
+   "ecran": "Examples",
+   "etat_apres": "menu Question / SQL query / Dashboard 161.1",
+   "precision_s": 0.2,
+   "note": "main ; le zoom ×1.98 commence à 160.55"
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 161.1,
+   "t_clic": null,
+   "cible": "« + New » (menu ouvert), main immobile",
+   "ecran": "menu New",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "161.1 -> 168.0 (7 s)"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 168.55,
+   "t_clic": 168.8,
+   "cible": "« Question » (1ᵉʳ item du menu New)",
+   "ecran": "menu New",
+   "etat_apres": "fenêtre « Pick your starting data » 169.1 (onglets Recents / Tables / Collections ; Orders, Products, Accounts avec « In Sample Database (Public) »)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 171.0,
+   "t_clic": 171.15,
+   "cible": "« Orders » (liste Recents)",
+   "ecran": "Pick your starting data",
+   "etat_apres": "notebook « Sample Database / Orders » 171.3 (Data, Filter, Summarize, Visualize)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 172.9,
+   "t_clic": 173.05,
+   "cible": "bouton « Join data » (icône de jointure sous l'étape Data)",
+   "ecran": "notebook Orders",
+   "etat_apres": "fenêtre « Pick data to join » 173.1 (Recents / Tables / Collections)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 174.0,
+   "t_clic": 174.2,
+   "cible": "« Products » (liste Recents)",
+   "ecran": "Pick data to join",
+   "etat_apres": "étape de jointure Orders ⨝ Products (ON Orders Product ID = Products ID) 174.6",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 176.5,
+   "t_clic": null,
+   "cible": "bouton « Custom column » (icône sous la jointure) avec infobulle « Custom column »",
+   "ecran": "notebook",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "176.5 -> 177.9 (pas de clic)"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 178.25,
+   "t_clic": 178.35,
+   "cible": "« Add filters to narrow your answer »",
+   "ecran": "notebook",
+   "etat_apres": "liste des colonnes (Orders : User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity ; Products ; User) 178.6",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 179.0,
+   "t_clic": 179.35,
+   "cible": "« Created At » (colonnes Orders)",
+   "ecran": "liste de colonnes du filtre",
+   "etat_apres": "sélecteur de dates 179.5 (Today, Yesterday, Previous week, Previous 7 days, Previous 30 days, Previous month, Previous 3 months, Previous 12 months, Fixed date range…, Relative date range…)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 179.8,
+   "t_clic": 180.35,
+   "cible": "« Previous 3 months »",
+   "ecran": "sélecteur de dates",
+   "etat_apres": "pastille « Created At is in the previous 3 months » 180.5 (infobulle « click to open in new tab » sur la jointure Products 180.5-180.8, parasite)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 181.7,
+   "t_clic": 181.85,
+   "cible": "« Pick a function or metric » (Summarize, bloc vert)",
+   "ecran": "notebook",
+   "etat_apres": "liste de fonctions 182.1 (Basic functions : Count of rows, Sum of …, Average of …, Number of distinct values of …, … ; Custom Expression)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 182.55,
+   "t_clic": 182.85,
+   "cible": "« Sum of … »",
+   "ecran": "liste de fonctions",
+   "etat_apres": "sélecteur de colonne 183.1 (Orders : Subtotal, Tax, Total, Discount, Quantity ; Products ; User)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 184.15,
+   "t_clic": 184.3,
+   "cible": "« Total »",
+   "ecran": "sélecteur de colonne",
+   "etat_apres": "métrique « Sum of Total » 184.6",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 185.1,
+   "t_clic": 185.45,
+   "cible": "« Pick a column to group by »",
+   "ecran": "notebook",
+   "etat_apres": "liste de colonnes avec champ de recherche 185.5 (Orders…, Products…, User…)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "saisie",
+   "t_arrivee": 185.85,
+   "t_clic": null,
+   "cible": "champ de recherche de la liste de regroupement",
+   "ecran": "liste de colonnes",
+   "etat_apres": "texte « ca » (186.1) -> résultat unique « Category » (section PRODUCTS)",
+   "precision_s": 0.1,
+   "note": "début 185.85 (« c » visible 185.9) ; fin 186.1 (« ca ») ; texte exact : ca",
+   "texte": "ca",
+   "debut_frappe": 185.85,
+   "fin_frappe": 186.1
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 186.85,
+   "t_clic": 186.95,
+   "cible": "« Category » (PRODUCTS)",
+   "ecran": "liste filtrée",
+   "etat_apres": "regroupement « Products → Category » 187.0",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 187.4,
+   "t_clic": null,
+   "cible": "bouton « Custom column » (rangée du bas), main immobile, légère dérive",
+   "ecran": "notebook (zoom ×1.58 bas)",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "187.4 -> 190.0 (hors clic)"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 191.6,
+   "t_clic": 191.85,
+   "cible": "bouton « Visualize » (bleu, bas gauche)",
+   "ecran": "notebook",
+   "etat_apres": "graphique en barres verticales 192.1 (« Sum of Total by Products → Category » : Doohickey, Gadget, Gizmo, Widget)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 192.1,
+   "t_clic": null,
+   "cible": "bas du graphique, bouton « Visualization » (main immobile à gauche)",
+   "ecran": "graphique barres",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "192.1 -> 195.1"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 196.05,
+   "t_clic": 196.3,
+   "cible": "bascule « Table / Chart » au centre du bas (icône à gauche de la bascule)",
+   "ecran": "graphique barres",
+   "etat_apres": "vue tableau 196.6 (Products → Category / Sum of Total)",
+   "precision_s": 0.25,
+   "note": "main immobile sur la bascule de 196.0 à 200.0"
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 200.7,
+   "t_clic": 200.85,
+   "cible": "« Save » (haut droite)",
+   "ecran": "vue tableau",
+   "etat_apres": "fenêtre « Save new question » 201.1 (Name prérempli = nom automatique ; Description ; « Where do you want to save this? » = « My awesome dashboard » ; Cancel / Save)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 202.1,
+   "t_clic": 202.3,
+   "cible": "champ « Where do you want to save this? » (My awesome dashboard)",
+   "ecran": "Save new question",
+   "etat_apres": "fenêtre « Select a collection or dashboard » 202.6 (Recents / Browse ; My awesome dashboard, Abed's Personal Collection, Users collection, Economic insights)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 203.5,
+   "t_clic": 203.8,
+   "cible": "« My awesome dashboard » (1ʳᵉ ligne)",
+   "ecran": "Select a collection or dashboard",
+   "etat_apres": "ligne sélectionnée (bleue) 204.1",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 204.85,
+   "t_clic": 205.05,
+   "cible": "bouton « Select this dashboard » (bas droite)",
+   "ecran": "Select a collection or dashboard",
+   "etat_apres": "retour à « Save new question » 205.1",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 7,
+   "type": "clic",
+   "t_arrivee": 205.6,
+   "t_clic": 205.95,
+   "cible": "bouton « Save » (bleu, bas droite de la fenêtre)",
+   "ecran": "Save new question",
+   "etat_apres": "titre de la question mis à jour 206.1, chargement 206.4-206.6, tableau de bord « My awesome dashboard » en mode édition 207.1 (3 cartes : Active subscriptions by month (courbe), Count of events (barres), la nouvelle question en barres vertes ; onglet « Tab 1 »)",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 7,
+   "type": "survol",
+   "t_arrivee": 206.6,
+   "t_clic": null,
+   "cible": "curseur main sur le tableau de bord (centre puis droite puis bas-gauche), immobile",
+   "ecran": "My awesome dashboard (édition)",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "206.6 -> 207.9"
+  },
+  {
+   "segment": 10,
+   "type": "survol",
+   "t_arrivee": 234.8,
+   "t_clic": null,
+   "cible": "curseur flèche immobile en bas à gauche",
+   "ecran": "question barres (« Created At is in the previous 3 months » en pastille, bas gauche)",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "234.8 -> 237.4"
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 237.6,
+   "t_clic": 238.1,
+   "cible": "bouton « Visualization » (bas gauche)",
+   "ecran": "graphique barres vertes",
+   "etat_apres": "panneau latéral de visualisation 238.55 (grille d'icônes : Table, Bar, Line, Row, Area, Pivot table, … ; Other charts : Number, Trend, Gauge, Progress, …) ; le bouton devient « Done » (bleu)",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "survol",
+   "t_arrivee": 238.55,
+   "t_clic": null,
+   "cible": "curseur immobile sur le bouton bas-gauche pendant 5 s",
+   "ecran": "panneau de visualisation",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "238.55 -> 243.5"
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 244.2,
+   "t_clic": 244.45,
+   "cible": "icône « Row » (barres horizontales ; grille, 2ᵉ rangée)",
+   "ecran": "panneau de visualisation",
+   "etat_apres": "graphique en barres horizontales 244.55 ; l'icône affiche un engrenage au survol",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 246.9,
+   "t_clic": 247.2,
+   "cible": "engrenage de l'icône « Row »",
+   "ecran": "panneau de visualisation",
+   "etat_apres": "panneau « Row options » 247.55 (onglets Data / Display / Axes ; X-axis : Products → Category ; Y-axis : Sum of Total)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 249.3,
+   "t_clic": 249.45,
+   "cible": "engrenage/menu de la série « Sum of Total » (champ Y-axis, bord droit)",
+   "ecran": "Row options > Data",
+   "etat_apres": "popover « Style | Formatting » 249.8",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 249.9,
+   "t_clic": 250.0,
+   "cible": "onglet « Formatting » du popover",
+   "ecran": "popover Style/Formatting",
+   "etat_apres": "onglet Formatting 250.3 (Style : Normal ; Separator style : 100 000,00 ; Number of decimal places ; Multiply by a number ; Add a prefix ; Add a suffix)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 250.7,
+   "t_clic": 250.75,
+   "cible": "liste « Separator style » (valeur « 100 000,00 »)",
+   "ecran": "popover Formatting",
+   "etat_apres": "liste ouverte 250.8 : 100,000.00 / 100 000,00 / 100.000,00 / 100 000.00 / 100000.00",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 251.7,
+   "t_clic": 252.0,
+   "cible": "option « 100000.00 »",
+   "ecran": "liste Separator style",
+   "etat_apres": "valeur « 100000.00 » 252.3",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 252.8,
+   "t_clic": 252.9,
+   "cible": "onglet « Display » (panneau Row options)",
+   "ecran": "popover Formatting",
+   "etat_apres": "onglet Display 253.3 (Stacking : Don't stack / Stack / Stack - 100% ; Goal line ; Show values on data points ; Value label formatting : Compact / Full)",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 253.4,
+   "t_clic": 253.55,
+   "cible": "interrupteur « Show values on data points »",
+   "ecran": "Row options > Display",
+   "etat_apres": "interrupteur actif (bleu) 253.8",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 253.8,
+   "t_clic": 254.05,
+   "cible": "« Full » (Value label formatting : Compact | Full)",
+   "ecran": "Row options > Display",
+   "etat_apres": "« Full » sélectionné 254.3",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 254.2,
+   "t_clic": 254.3,
+   "cible": "onglet « Axes »",
+   "ecran": "Row options",
+   "etat_apres": "onglet Axes 254.8 (Show label : actif ; Label : « Products → Category » ; Show tick marks ; Scale)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 254.8,
+   "t_clic": 255.2,
+   "cible": "champ « Label » (texte « Products → Category »), curseur I, texte sélectionné",
+   "ecran": "Row options > Axes",
+   "etat_apres": "texte sélectionné 255.3",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 10,
+   "type": "saisie",
+   "t_arrivee": 255.85,
+   "t_clic": null,
+   "cible": "champ « Label » de l'axe",
+   "ecran": "Row options > Axes",
+   "etat_apres": "libellé d'axe = « Category » 256.3",
+   "precision_s": 0.2,
+   "note": "début ≈255.85, fin ≈256.25 ; texte exact : Category",
+   "texte": "Category",
+   "debut_frappe": 255.85,
+   "fin_frappe": 256.25
+  },
+  {
+   "segment": 10,
+   "type": "survol",
+   "t_arrivee": 256.5,
+   "t_clic": null,
+   "cible": "liste « Show tick marks » (Axes), main",
+   "ecran": "Row options > Axes",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "256.5 -> 256.9"
+  },
+  {
+   "segment": 10,
+   "type": "clic",
+   "t_arrivee": 257.3,
+   "t_clic": 257.5,
+   "cible": "bouton « Done » (bleu, bas gauche)",
+   "ecran": "Row options",
+   "etat_apres": "panneau fermé, graphique en barres horizontales plein cadre 257.8 (axe vertical titré « Category »)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 10,
+   "type": "survol",
+   "t_arrivee": 258.3,
+   "t_clic": null,
+   "cible": "curseur flèche puis main vers le bas gauche (barre inférieure)",
+   "ecran": "graphique barres horizontales",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "258.3 -> 259.0"
+  },
+  {
+   "segment": 13,
+   "type": "survol",
+   "t_arrivee": 285.9,
+   "t_clic": null,
+   "cible": "curseur flèche immobile en bas du cadre",
+   "ecran": "notebook Orders avec aperçu de 10 lignes (« Sample Database / Orders », étape Data « Orders », libellé Preview)",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "285.9 -> 293.9 (8 s)"
+  },
+  {
+   "segment": 13,
+   "type": "defilement",
+   "t_arrivee": 294.1,
+   "t_clic": null,
+   "cible": "le notebook défile vers le bas jusqu'à une étape « Custom column » (zone grisée avec bouton +)",
+   "ecran": "notebook Orders",
+   "etat_apres": "étape Custom column visible 294.5-294.8",
+   "precision_s": 0.3,
+   "note": "294.1 -> 294.8 (molette) ; l'étape existait peut-être déjà hors champ"
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 296.0,
+   "t_clic": 296.9,
+   "cible": "bouton « + » de l'étape « Custom column » (carré gris en bas à gauche)",
+   "ecran": "notebook Orders",
+   "etat_apres": "éditeur « Custom Expression » 297.0 (« Type your expression, press '[' for columns… », puces « Combine columns » / « Extract columns », champ « Give your column a name… », Cancel / Done)",
+   "precision_s": 0.3,
+   "note": "main posée dessus 296.0 puis clic 296.9"
+  },
+  {
+   "segment": 13,
+   "type": "saisie",
+   "t_arrivee": 298.2,
+   "t_clic": null,
+   "cible": "zone d'expression",
+   "ecran": "Custom Expression",
+   "etat_apres": "« [Subtotal] / [Quantity] » (rendu « [Subtotal] /[Quantity] ») complet à 298.4",
+   "precision_s": 0.1,
+   "note": "quasi instantané : collé ou frappe très rapide ; placeholder à 298.2, texte entier à 298.4 ; texte exact : [Subtotal] / [Quantity]",
+   "texte": "[Subtotal] / [Quantity]",
+   "debut_frappe": 298.2,
+   "fin_frappe": 298.4
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 301.0,
+   "t_clic": 301.15,
+   "cible": "champ « Give your column a name… » (curseur I)",
+   "ecran": "Custom Expression",
+   "etat_apres": "menu d'autocomplétion du navigateur avec « Item price » 301.4",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 301.7,
+   "t_clic": 301.85,
+   "cible": "suggestion d'autocomplétion du navigateur « Item price »",
+   "ecran": "Custom Expression",
+   "etat_apres": "nom « Item price » dans le champ 302.0 (aucune frappe visible)",
+   "precision_s": 0.25,
+   "note": "le nom vient de l'autocomplétion : à rejouer par saisie de « Item price » (traduit)",
+   "texte": "Item price"
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 302.4,
+   "t_clic": 302.55,
+   "cible": "bouton « Done » (bleu)",
+   "ecran": "Custom Expression",
+   "etat_apres": "colonne ajoutée : pastille « Item price » dans l'étape ; aperçu avec nouvelle colonne à droite 302.75",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 13,
+   "type": "defilement",
+   "t_arrivee": 303.3,
+   "t_clic": null,
+   "cible": "aperçu du tableau : défilement horizontal vers la droite pour voir la nouvelle colonne « Item price » (valeurs 26.86, 52.72/2…)",
+   "ecran": "notebook avec aperçu",
+   "etat_apres": "nouvelle colonne visible 304.5-306.8",
+   "precision_s": 0.5,
+   "note": "303.3 -> 304.6 ; la main reste à droite (≈ (1190,672) en px d'image) 304.6-306.8"
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 308.3,
+   "t_clic": 308.55,
+   "cible": "« Pick a function or metric » (Summarize, bloc vert)",
+   "ecran": "notebook (étape Summarize)",
+   "etat_apres": "liste de fonctions 309.15",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 309.1,
+   "t_clic": 309.5,
+   "cible": "« Custom Expression » (dernier item de la liste de fonctions)",
+   "ecran": "liste de fonctions",
+   "etat_apres": "éditeur d'expression de résumé 309.9 (champ nom « Give your aggregation a name… », Cancel/Done, panneau d'aide)",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 312.1,
+   "t_clic": 312.25,
+   "cible": "bouton « ƒ » (liste des fonctions, haut droite de l'éditeur) avec infobulle",
+   "ecran": "éditeur d'expression",
+   "etat_apres": "panneau « Search aggregations… » (Aggregations : Average, Count, CountIf, Distinct, … avec descriptions) 312.9",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 13,
+   "type": "defilement",
+   "t_arrivee": 312.4,
+   "t_clic": null,
+   "cible": "liste des fonctions (panneau de droite)",
+   "ecran": "éditeur d'expression",
+   "etat_apres": "—",
+   "precision_s": 0.4,
+   "note": "312.4 -> 316.2 (défilement ; le curseur I reste dans l'éditeur 316.4-323.5)"
+  },
+  {
+   "segment": 13,
+   "type": "saisie",
+   "t_arrivee": 324.2,
+   "t_clic": null,
+   "cible": "zone d'expression",
+   "ecran": "éditeur d'expression de résumé",
+   "etat_apres": "« Share([Total] > 50) » complet à 324.3 (placeholder à 324.2)",
+   "precision_s": 0.1,
+   "note": "instantané (collé) ; texte exact : Share([Total] > 50) ; la transcription small.en dit « 15 » à tort (medium.en et l'écran : 50)",
+   "texte": "Share([Total] > 50)",
+   "debut_frappe": 324.2,
+   "fin_frappe": 324.3
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 326.2,
+   "t_clic": 326.35,
+   "cible": "champ « Give your aggregation a name… »",
+   "ecran": "éditeur d'expression de résumé",
+   "etat_apres": "autocomplétion du navigateur 326.4",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 326.7,
+   "t_clic": 326.95,
+   "cible": "suggestion d'autocomplétion « High value orders share »",
+   "ecran": "éditeur d'expression de résumé",
+   "etat_apres": "nom « High value orders share » 327.15",
+   "precision_s": 0.3,
+   "note": "à rejouer par saisie du nom traduit",
+   "texte": "High value orders share"
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 327.8,
+   "t_clic": 327.95,
+   "cible": "bouton « Done »",
+   "ecran": "éditeur d'expression de résumé",
+   "etat_apres": "pastille verte « High value orders share ✕ » 328.65",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 329.35,
+   "t_clic": 329.6,
+   "cible": "bouton « Visualize » (bleu)",
+   "ecran": "notebook",
+   "etat_apres": "résultat scalaire « 76.54% » 330.15 (zoom ×1.58 sort 329.2-330.2)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 13,
+   "type": "survol",
+   "t_arrivee": 330.9,
+   "t_clic": null,
+   "cible": "barre inférieure gauche (main immobile) puis déplacement vers le haut à droite",
+   "ecran": "vue résultat 76.54%",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "330.9 -> 333.0"
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 333.6,
+   "t_clic": 333.75,
+   "cible": "bouton « Summarize » (barre d'outils, haut droite)",
+   "ecran": "résultat 76.54%",
+   "etat_apres": "panneau latéral Summarize 333.9 (pastille verte « High value orders share » ; Group by : Orders : ID, User ID, … ; PRODUCT : ID, Ean, Title, Category, Vendor, Price, Rating, Created At ; USER…)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 13,
+   "type": "survol",
+   "t_arrivee": 334.0,
+   "t_clic": null,
+   "cible": "liste « Group by » du panneau (main qui descend)",
+   "ecran": "panneau Summarize",
+   "etat_apres": "—",
+   "precision_s": 0.4,
+   "note": "334.0 -> 338.8 (survol/défilement de la liste)"
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 338.95,
+   "t_clic": 339.0,
+   "cible": "« Category » (section PRODUCT)",
+   "ecran": "panneau Summarize > Group by",
+   "etat_apres": "graphique en barres en chargement (« Doing science… ») 339.15 ; ligne « Category » surlignée en vert avec ✕",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 13,
+   "type": "clic",
+   "t_arrivee": 340.4,
+   "t_clic": 340.55,
+   "cible": "bouton « Done » (vert, bas du panneau)",
+   "ecran": "panneau Summarize",
+   "etat_apres": "rechargement 340.65, panneau fermé, barres 340.8 (4 catégories)",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 13,
+   "type": "survol",
+   "t_arrivee": 341.0,
+   "t_clic": null,
+   "cible": "barres du graphique : infobulles (« Widget — High value orders share : 76.xx% »), curseur flèche",
+   "ecran": "graphique barres",
+   "etat_apres": "—",
+   "precision_s": 0.25,
+   "note": "341.0 -> 341.5 (3 barres)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 361.2,
+   "t_clic": 361.3,
+   "cible": "« + New » (haut droite)",
+   "ecran": "accueil (Good to see you, Abed ; tuiles : My awesome dashboard, Sum of payment by country, Count of events, Active seats…, Metabase tips)",
+   "etat_apres": "menu Question / SQL query / Dashboard 361.45",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 362.1,
+   "t_clic": 362.55,
+   "cible": "« Dashboard » (3ᵉ item du menu New)",
+   "ecran": "menu New",
+   "etat_apres": "fenêtre « New dashboard » 362.7 (Name, Description, « Which collection should this go in? » = Our analytics ; Cancel / Create)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 363.5,
+   "t_clic": 363.8,
+   "cible": "suggestion d'autocomplétion du navigateur « Example dashboard » sous le champ Name",
+   "ecran": "New dashboard",
+   "etat_apres": "champ Name = « Example dashboard » 364.0 (aucune frappe visible)",
+   "precision_s": 0.3,
+   "note": "à rejouer par saisie du nom traduit (« Example dashboard » -> nom FR)",
+   "texte": "Example dashboard"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 364.7,
+   "t_clic": 364.85,
+   "cible": "champ « Which collection should this go in? »",
+   "ecran": "New dashboard",
+   "etat_apres": "fenêtre « Select a collection » 365.2 (Recents / Browse ; « Company collection », « Abed's Personal Collection »)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 365.9,
+   "t_clic": 366.3,
+   "cible": "« Company collection » (1ʳᵉ ligne)",
+   "ecran": "Select a collection",
+   "etat_apres": "ligne bleue sélectionnée 366.4",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 367.15,
+   "t_clic": 367.4,
+   "cible": "bouton « Select » (bas droite)",
+   "ecran": "Select a collection",
+   "etat_apres": "retour à New dashboard, collection = « Company collection » 367.6",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 368.0,
+   "t_clic": 368.4,
+   "cible": "bouton « Create » (bleu)",
+   "ecran": "New dashboard",
+   "etat_apres": "éditeur de tableau de bord vide « Example dashboard » 368.95 (barre « You're editing this dashboard. » Cancel/Save, onglet « Tab 1 », « Create a new question or browse your collections for an existing one. » + bouton « Add a chart »)",
+   "precision_s": 0.2
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 369.55,
+   "t_clic": 369.7,
+   "cible": "bouton « Add a chart »",
+   "ecran": "dashboard vide en édition",
+   "etat_apres": "panneau latéral 369.9 (Search…, New Question, New SQL query ; « OUR ANALYTICS > COMPANY COLLECTION » : Active seats, Active subscriptions, Active subscriptions by month, Count of events, Inactive seats, Inactive subscriptions, Sum of payment by country)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 370.7,
+   "t_clic": 370.85,
+   "cible": "« Active seats » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "carte 25,745 à 371.2",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 371.4,
+   "t_clic": 371.57,
+   "cible": "« Active subscriptions » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "carte 464 à 371.92",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 371.75,
+   "t_clic": 371.9,
+   "cible": "« Inactive seats » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "carte 14,718 à 372.26",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 372.1,
+   "t_clic": 372.25,
+   "cible": "« Inactive subscriptions » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "carte 2,031 à 372.6",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 372.45,
+   "t_clic": 372.6,
+   "cible": "« Count of events » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "histogramme à 372.94-373.28",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 372.8,
+   "t_clic": 372.95,
+   "cible": "« Active subscriptions by month » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "courbe à 373.28",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 373.4,
+   "t_clic": 373.6,
+   "cible": "« Sum of payment by country » (liste du panneau latéral)",
+   "ecran": "dashboard en édition + panneau de questions",
+   "etat_apres": "carte du monde à 373.96",
+   "precision_s": 0.3,
+   "note": "ordre d'apparition des cartes ; instants à ≈0.3 s près (clics rapprochés ≈0.35 s)"
+  },
+  {
+   "segment": 16,
+   "type": "glisser",
+   "t_arrivee": 375.2,
+   "t_clic": 377.0,
+   "cible": "carte « Sum of payment by country » : de sa position initiale (bas gauche) vers le haut à droite, à côté des indicateurs",
+   "ecran": "dashboard en édition",
+   "etat_apres": "carte du monde en haut à droite 377.2",
+   "precision_s": 0.4,
+   "note": "début 375.2 (curseur « déplacer »), dépôt ≈377.0",
+   "carte": "Sum of payment by country"
+  },
+  {
+   "segment": 16,
+   "type": "glisser",
+   "t_arrivee": 377.1,
+   "t_clic": 378.2,
+   "cible": "carte « Inactive seats » (14,718) vers la 2ᵉ rangée, colonne 1",
+   "ecran": "dashboard en édition",
+   "etat_apres": "14,718 en 2ᵉ rangée 378.7",
+   "precision_s": 0.4,
+   "carte": "Inactive seats"
+  },
+  {
+   "segment": 16,
+   "type": "glisser",
+   "t_arrivee": 378.9,
+   "t_clic": 380.6,
+   "cible": "carte « Inactive subscriptions » (2,031) vers la 2ᵉ rangée, colonne 2",
+   "ecran": "dashboard en édition",
+   "etat_apres": "2,031 à droite de 14,718 380.9 ; histogramme et courbe se placent dessous",
+   "precision_s": 0.4,
+   "carte": "Inactive subscriptions"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 381.7,
+   "t_clic": 382.35,
+   "cible": "icône « T » (Add a heading or text box) de la barre d'outils, infobulle",
+   "ecran": "dashboard en édition",
+   "etat_apres": "petit menu Heading / Text 382.5",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 382.5,
+   "t_clic": 382.65,
+   "cible": "« Heading » (menu de la icône T)",
+   "ecran": "menu T",
+   "etat_apres": "carte-titre « Heading » insérée en bas de la grille 382.8-382.9",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "saisie",
+   "t_arrivee": 383.05,
+   "t_clic": null,
+   "cible": "champ de la carte titre (« Heading » en gris)",
+   "ecran": "dashboard en édition",
+   "etat_apres": "titre « Overview » 383.6",
+   "precision_s": 0.15,
+   "note": "début 383.05 (« Ov » à 383.2), fin 383.65 ; texte exact : Overview",
+   "texte": "Overview",
+   "debut_frappe": 383.05,
+   "fin_frappe": 383.65
+  },
+  {
+   "segment": 16,
+   "type": "glisser",
+   "t_arrivee": 385.2,
+   "t_clic": 387.9,
+   "cible": "carte titre « Overview » : du bas de la grille vers le haut (au-dessus des indicateurs)",
+   "ecran": "dashboard en édition",
+   "etat_apres": "titre en haut de la grille 388.0",
+   "precision_s": 0.4,
+   "carte": "Overview"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 388.45,
+   "t_clic": 388.6,
+   "cible": "icône « Add a filter » (entonnoir, barre d'outils) avec infobulle",
+   "ecran": "dashboard en édition",
+   "etat_apres": "menu des types de filtre 389.2 (Time, Location, ID, Number, Text or Category, …)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 389.9,
+   "t_clic": 390.3,
+   "cible": "« Location » (type de filtre)",
+   "ecran": "menu des types de filtre",
+   "etat_apres": "mode filtre 390.7 : sélecteur « Column to filter on » (« Select… ») sur chaque carte ; panneau droit « Filter settings » (Label « Location », Filter operator…)",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 392.3,
+   "t_clic": 392.45,
+   "cible": "sélecteur « Column to filter on » de la carte « Active seats »",
+   "ecran": "dashboard, mode filtre",
+   "etat_apres": "liste des colonnes 392.9",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 393.0,
+   "t_clic": 393.15,
+   "cible": "1ʳᵉ option (colonne Country de Accounts) de la liste",
+   "ecran": "liste de colonnes de la carte",
+   "etat_apres": "pastille « Accounts → Country » 393.2 ; toast « filtre connecté automatiquement aux autres cartes » (bas gauche) 393.35 ; pastilles sur les cartes 394.45",
+   "precision_s": 0.3,
+   "note": "le toast (avec bouton à droite, survolé 393.9) concerne l'auto-connexion"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 394.8,
+   "t_clic": 395.05,
+   "cible": "bouton « Done » (bas du panneau filtre)",
+   "ecran": "dashboard, mode filtre",
+   "etat_apres": "retour à l'édition 395.2 (toast bas gauche jusqu'à ≈396.7)",
+   "precision_s": 0.5,
+   "note": "arrivée non visible (curseur masqué) : incertain"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 396.9,
+   "t_clic": 397.0,
+   "cible": "bouton « Save » (haut droite)",
+   "ecran": "dashboard en édition",
+   "etat_apres": "mode vue 397.45 : sélecteur de filtre « Location » sous le titre, titre « Overview »",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 16,
+   "type": "survol",
+   "t_arrivee": 397.45,
+   "t_clic": null,
+   "cible": "curseur flèche (mouvement lent vers le haut du dashboard)",
+   "ecran": "dashboard en vue",
+   "etat_apres": "—",
+   "precision_s": 0.5,
+   "note": "397.45 -> 399.5"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 399.65,
+   "t_clic": 399.85,
+   "cible": "icône « crayon » (Edit dashboard, haut droite) avec infobulle",
+   "ecran": "dashboard en vue",
+   "etat_apres": "mode édition 400.0",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "survol",
+   "t_arrivee": 401.2,
+   "t_clic": null,
+   "cible": "angle haut-droit de la carte « Sum of payment by country » : icônes d'actions avec infobulles (3 positions 401.2 / 401.95 / 402.7)",
+   "ecran": "dashboard en édition",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "401.2 -> 402.7"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 402.6,
+   "t_clic": 402.8,
+   "cible": "icône « Click behavior » (sélection d'un comportement au clic) de la carte",
+   "ecran": "dashboard en édition",
+   "etat_apres": "panneau « Click behavior » 403.45 (Open the drill-through menu / Go to a custom destination / Update a dashboard filter) ; la bulle face cam passe à GAUCHE à 404.1",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 404.0,
+   "t_clic": 404.15,
+   "cible": "« Update a dashboard filter »",
+   "ecran": "panneau Click behavior",
+   "etat_apres": "bouton bleu sélectionné ; « Pick one or more filters to update » avec liste déroulante vide 404.3",
+   "precision_s": 0.25
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 405.6,
+   "t_clic": 408.6,
+   "cible": "liste « Pick one or more filters to update » (main immobile dessus 405.6-408.5)",
+   "ecran": "panneau Click behavior",
+   "etat_apres": "liste déroulante ouverte 408.7 (filtre « Location »)",
+   "precision_s": 0.4,
+   "note": "long maintien (3 s) : l'original marque un temps avant de cliquer (voix : « You need to pick up the filter… » 407.5)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 408.9,
+   "t_clic": 409.0,
+   "cible": "« Location » (filtre à mettre à jour)",
+   "ecran": "liste de filtres",
+   "etat_apres": "2ᵉ sélecteur « Column to filter on » apparaît 409.3",
+   "precision_s": 0.4,
+   "note": "instants moins sûrs"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 409.4,
+   "t_clic": 409.9,
+   "cible": "colonne de la carte (item surligné en bleu : pays/« Country ») dans le 2ᵉ sélecteur",
+   "ecran": "panneau Click behavior",
+   "etat_apres": "colonne choisie 410.2-410.9",
+   "precision_s": 0.4,
+   "note": "instants moins sûrs (hover bleu à 409.45)"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 411.0,
+   "t_clic": 411.35,
+   "cible": "bouton « Done » (bas du panneau)",
+   "ecran": "panneau Click behavior",
+   "etat_apres": "retour au dashboard en édition 411.7",
+   "precision_s": 0.4
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 412.5,
+   "t_clic": 413.15,
+   "cible": "bouton « Save » (haut droite)",
+   "ecran": "dashboard en édition",
+   "etat_apres": "mode vue 413.2",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 16,
+   "type": "survol",
+   "t_arrivee": 413.9,
+   "t_clic": null,
+   "cible": "carte du monde (main), infobulle de pays 414.7",
+   "ecran": "dashboard en vue",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "413.9 -> 414.9"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 414.8,
+   "t_clic": 415.0,
+   "cible": "un pays sur la carte (surligné en bleu 415.45, au nord-est : probablement la Russie)",
+   "ecran": "carte du monde",
+   "etat_apres": "dashboard filtré : indicateurs 1,638 / 14 / 312 / 65, courbe et histogramme filtrés (415.45)",
+   "precision_s": 0.3,
+   "note": "pays non identifié avec certitude"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 416.5,
+   "t_clic": 416.8,
+   "cible": "un 2ᵉ pays sur la carte",
+   "ecran": "carte du monde",
+   "etat_apres": "chargement 416.95 ; indicateurs 129 / 24 / … 417.7 (infobulle de pays 417.7)",
+   "precision_s": 0.3,
+   "note": "pays non identifié"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 418.1,
+   "t_clic": 418.35,
+   "cible": "un 3ᵉ pays sur la carte (États-Unis ?)",
+   "ecran": "carte du monde",
+   "etat_apres": "chargement 418.45 ; indicateurs 2,266 / 54 / 2,533 / 258 à 419.2-419.95",
+   "precision_s": 0.3,
+   "note": "pays non identifié (valeurs finales 2,266 / 54 / 2,533 / 258)"
+  },
+  {
+   "segment": 16,
+   "type": "survol",
+   "t_arrivee": 420.7,
+   "t_clic": null,
+   "cible": "carte puis histogramme « Count of events » (infobulle de barre 422.2)",
+   "ecran": "dashboard filtré",
+   "etat_apres": "—",
+   "precision_s": 0.3,
+   "note": "420.7 -> 422.7"
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 422.6,
+   "t_clic": 422.8,
+   "cible": "une barre de « Count of events »",
+   "ecran": "dashboard filtré",
+   "etat_apres": "menu de forage (drill-through) 422.95",
+   "precision_s": 0.3
+  },
+  {
+   "segment": 16,
+   "type": "clic",
+   "t_arrivee": 423.7,
+   "t_clic": 424.8,
+   "cible": "1ᵉʳ item du menu de forage (surligné en bleu : voir les enregistrements)",
+   "ecran": "menu de forage",
+   "etat_apres": "page « Analytic Events » filtrée (tableau) 425.2 ; main sur une ligne (≈570,312 px d'image), immobile jusqu'à 427.6",
+   "precision_s": 0.3,
+   "note": "survol 423.7-424.7 puis clic"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_detecter_zooms": {
+  "zooms": [],
+  "fenetre_ref": [
+   0,
+   0,
+   1920,
+   948
+  ],
+  "note": "sortie brute de detecter_zooms.py : 0 zoom, fenetre_ref [0,0,1920,948] FAUX (voir fenetre_ref mesuré)"
+ },
+ "segments": [
+  {
+   "id": 0,
+   "debut": 0.0,
+   "fin": 12.083,
+   "type": "facecam",
+   "notes": "Présentateur (hôte) plein cadre, fond intérieur chaud, micro cardioïde; bandes noires latérales (pillarbox). Coupe sèche à 12.083 (relevé 60 i/s: image 12.067 -> 12.083). Phrases 0-2 (la 2 déborde de 0.12 s sur la coupe).",
+   "coupe_fin": {
+    "type": "coupe_seche",
+    "t": 12.083
+   }
+  },
+  {
+   "id": 1,
+   "debut": 12.083,
+   "fin": 30.95,
+   "type": "facecam_double",
+   "notes": "Écran partagé: hôte à gauche (micro), invité Greg Deckler à droite (fond mur/fenêtre). Phrases 3-8 (« I'm excited to introduce Greg… »). Ensuite rectangle clair qui grandit au centre.",
+   "coupe_fin": {
+    "type": "rectangle_qui_grandit",
+    "debut": 30.95,
+    "fin": 31.55,
+    "vers": "carte_section"
+   }
+  },
+  {
+   "id": 2,
+   "debut": 30.95,
+   "fin": 35.8,
+   "type": "carte_section",
+   "notes": "Carte de section « Connect and browse data ».",
+   "carte": {
+    "texte_en": "Connect and browse data",
+    "apparition_rectangle": [
+     30.95,
+     31.6
+    ],
+    "ecriture": [
+     31.9,
+     33.0
+    ],
+    "texte_bbox_px": [
+     459,
+     495,
+     1483,
+     587
+    ],
+    "disparition": 35.8,
+    "style": {
+     "fond": "#E5F3FE (229,243,254) uni",
+     "nuages": "silhouettes de nuages bleu pâle (#C9E2FA environ) en bas/haut, fixes (animation non observée)",
+     "police": "manuscrite bleue (type Caveat/Kaushan), couleur ≈ #4A8CC7 (74,140,199), hauteur de ligne ≈ 95 px, centrée",
+     "revelation": "écriture progressive de gauche à droite (masque qui avance)"
+    },
+    "remarque": "Contrairement à l'énoncé de la mission, ce titre n'est PAS écrit par-dessus Power BI : c'est une carte plein cadre sur fond clair (aucun Power BI visible dessous). Silence de voix 30.68->35.92."
+   },
+   "coupe_fin": {
+    "type": "coupe_puis_fondu_vers_powerbi",
+    "coupe": 35.8,
+    "fondu": [
+     35.8,
+     36.25
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "debut": 35.8,
+   "fin": 77.5,
+   "type": "powerbi",
+   "notes": "Power BI Desktop n°1 (voix 35.92-75.9). Reprendre tel quel.",
+   "bulle": {
+    "forme": "cercle",
+    "centre_px": [
+     1580,
+     834
+    ],
+    "diametre_px": 360,
+    "contenu": "invité Greg"
+   },
+   "coupe_fin": {
+    "type": "coupe_seche",
+    "t": 77.5,
+    "detail": "écran Power BI -> carte claire à 77.533 puis fondu carte -> Metabase (77.533-78.1)"
+   }
+  },
+  {
+   "id": 4,
+   "debut": 77.5,
+   "fin": 114.5,
+   "type": "metabase",
+   "notes": "Metabase M1 : Bases de données (Databases) -> Sample Database -> Analytic Events, Admin > Table Metadata (Accounts: type sémantique de PLAN = Category), menu Ajouter des données (Add Data : Upload CSV / Connect Google Sheets). Voix 77.4-113.6 (phrases 17-24).",
+   "entree": {
+    "type": "coupe_sur_carte_claire_puis_fondu",
+    "coupe": 77.533,
+    "fondu": [
+     77.533,
+     78.1
+    ],
+    "detail": "la fenêtre Metabase apparaît en fondu depuis le ton de la carte (229,243,254) vers le fond bleu"
+   },
+   "coupe_fin": {
+    "type": "rectangle_qui_grandit",
+    "debut": 114.5,
+    "fin": 115.03,
+    "vers": "carte_section Workflow (coupe sèche à 115.033 quand le rectangle couvre le cadre)"
+   }
+  },
+  {
+   "id": 5,
+   "debut": 114.5,
+   "fin": 118.07,
+   "type": "carte_section",
+   "notes": "Carte « Workflow ».",
+   "carte": {
+    "texte_en": "Workflow",
+    "apparition_rectangle": [
+     114.5,
+     115.033
+    ],
+    "ecriture": [
+     115.45,
+     115.85
+    ],
+    "texte_bbox_px": [
+     791,
+     499,
+     1155,
+     594
+    ],
+    "disparition": 118.067,
+    "style": {
+     "fond": "#E5F3FE (229,243,254) uni",
+     "nuages": "silhouettes de nuages bleu pâle (#C9E2FA environ) en bas/haut, fixes (animation non observée)",
+     "police": "manuscrite bleue (type Caveat/Kaushan), couleur ≈ #4A8CC7 (74,140,199), hauteur de ligne ≈ 95 px, centrée",
+     "revelation": "écriture progressive de gauche à droite (masque qui avance)"
+    },
+    "remarque": "La voix de la phrase 25 (117.24) démarre sous la carte (≈0.8 s avant la fin)."
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_powerbi",
+    "fondu": [
+     118.067,
+     118.55
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "debut": 118.07,
+   "fin": 147.03,
+   "type": "powerbi",
+   "notes": "Power BI Desktop n°2 : vue Modèle (tables + relations, glisser-déposer pour créer une relation), vue Données, vue Rapport (« Build visuals with your data »). Voix 117.24(début sous carte)-146.7.",
+   "bulle": {
+    "forme": "cercle",
+    "centre_px": [
+     1580,
+     834
+    ],
+    "diametre_px": 360,
+    "contenu": "invité Greg"
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_metabase",
+    "debut": 147.033,
+    "fin": 147.5,
+    "detail": "coins noirs -> bleu (#4F9CE2) en 0.45 s puis image stable à 147.5"
+   }
+  },
+  {
+   "id": 7,
+   "debut": 147.03,
+   "fin": 207.93,
+   "type": "metabase",
+   "notes": "Metabase M2 : accueil, collection « Examples » (défilement), Nouveau > Question, source Orders, jointure Products, filtre Created At = 3 derniers mois, résumé Somme de Total par Products -> Category, Visualiser, bascule tableau, Enregistrer dans le tableau de bord « My awesome dashboard ». Voix 147.46-205.36 (phrases 31-46).",
+   "entree": {
+    "type": "fondu_depuis_powerbi",
+    "debut": 147.033,
+    "fin": 147.5
+   },
+   "coupe_fin": {
+    "type": "rectangle_qui_grandit",
+    "debut": 207.933,
+    "fin": 208.167,
+    "vers": "carte_section (coupe à 208.167)"
+   }
+  },
+  {
+   "id": 8,
+   "debut": 207.93,
+   "fin": 211.57,
+   "type": "carte_section",
+   "notes": "Carte « How to select and customize a visualization ».",
+   "carte": {
+    "texte_en": "How to select and customize a visualization",
+    "apparition_rectangle": [
+     207.933,
+     208.167
+    ],
+    "ecriture": [
+     208.55,
+     210.7
+    ],
+    "texte_bbox_px": [
+     117,
+     493,
+     1816,
+     589
+    ],
+    "disparition": 211.567,
+    "style": {
+     "fond": "#E5F3FE (229,243,254) uni",
+     "nuages": "silhouettes de nuages bleu pâle (#C9E2FA environ) en bas/haut, fixes (animation non observée)",
+     "police": "manuscrite bleue (type Caveat/Kaushan), couleur ≈ #4A8CC7 (74,140,199), hauteur de ligne ≈ 95 px, centrée",
+     "revelation": "écriture progressive de gauche à droite (masque qui avance)"
+    },
+    "remarque": "Texte large (1700 px, quasi pleine largeur); l'écriture dure 2.1 s."
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_powerbi",
+    "fondu": [
+     211.567,
+     212.1
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "debut": 211.57,
+   "fin": 234.2,
+   "type": "powerbi",
+   "notes": "Power BI Desktop n°3 : choix automatique d'un visuel (carte « Sum of Payment by Country »), changement de type de visuel (volet Visualizations : histogramme, tableau), ajout de champs au visuel (infos affichées dans les différents types). Voix 211.58-232.02 (phrases 47-50).",
+   "bulle": {
+    "forme": "cercle",
+    "centre_px": [
+     1580,
+     834
+    ],
+    "diametre_px": 360,
+    "contenu": "invité Greg"
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_metabase",
+    "debut": 234.2,
+    "fin": 234.67
+   }
+  },
+  {
+   "id": 10,
+   "debut": 234.2,
+   "fin": 259.07,
+   "type": "metabase",
+   "notes": "Metabase M3 : question « Somme de Total par Produit -> Catégorie » (barres vertes) ; bouton Visualisation (bas gauche) -> choix du type « Row » (barres horizontales) -> engrenage -> options Data/Display/Axes : format des nombres (séparateur 100000.00), valeurs sur les points (Full), libellé d'axe = « Category ». Voix 234.36-258.82 (phrases 51-55).",
+   "entree": {
+    "type": "fondu_depuis_powerbi",
+    "debut": 234.2,
+    "fin": 234.67
+   },
+   "coupe_fin": {
+    "type": "rectangle_qui_grandit",
+    "debut": 259.067,
+    "fin": 259.467,
+    "vers": "carte_section (fond bleu -> carte complète vers 259.6)"
+   }
+  },
+  {
+   "id": 11,
+   "debut": 259.07,
+   "fin": 263.3,
+   "type": "carte_section",
+   "notes": "Carte « Calculations ».",
+   "carte": {
+    "texte_en": "Calculations",
+    "apparition_rectangle": [
+     259.067,
+     259.6
+    ],
+    "ecriture": [
+     259.9,
+     260.6
+    ],
+    "texte_bbox_px": [
+     652,
+     495,
+     1292,
+     593
+    ],
+    "disparition": 263.3,
+    "style": {
+     "fond": "#E5F3FE (229,243,254) uni",
+     "nuages": "silhouettes de nuages bleu pâle (#C9E2FA environ) en bas/haut, fixes (animation non observée)",
+     "police": "manuscrite bleue (type Caveat/Kaushan), couleur ≈ #4A8CC7 (74,140,199), hauteur de ligne ≈ 95 px, centrée",
+     "revelation": "écriture progressive de gauche à droite (masque qui avance)"
+    },
+    "remarque": "La voix 262.32 (phrase 56) commence ≈1 s avant la fin de la carte."
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_powerbi",
+    "fondu": [
+     263.3,
+     263.75
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "debut": 263.3,
+   "fin": 285.37,
+   "type": "powerbi",
+   "notes": "Power BI Desktop n°4 : création d'une mesure DAX (moyenne des notes de la table Reviews = « Average Product Rating »), utilisation dans un visuel carte (3.99) et un tableau trié par vendeur. Voix 262.32(début sous carte)-283.66 (phrases 56-59).",
+   "bulle": {
+    "forme": "cercle",
+    "centre_px": [
+     1580,
+     834
+    ],
+    "diametre_px": 360,
+    "contenu": "invité Greg"
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_metabase",
+    "debut": 285.37,
+    "fin": 285.83,
+    "detail": "coins noirs->bleu; la phrase 60 (285.26) démarre 0.1 s avant"
+   }
+  },
+  {
+   "id": 13,
+   "debut": 285.37,
+   "fin": 344.1,
+   "type": "metabase",
+   "notes": "Metabase M4 : question Orders en éditeur (aperçu), colonne personnalisée « Item price » = [Subtotal] / [Quantity], résumé par expression personnalisée « High value orders share » = Share([Total] > 50) (76,54 %), regroupement par Product -> Category (barres, infobulles). Voix 285.26-341.82 (phrases 60-70).",
+   "entree": {
+    "type": "fondu_depuis_powerbi",
+    "debut": 285.37,
+    "fin": 285.83
+   },
+   "coupe_fin": {
+    "type": "rectangle_qui_grandit",
+    "debut": 344.1,
+    "fin": 344.55,
+    "vers": "carte « Dashboard »; la bulle face cam disparaît entre 342.0 et 342.7 (fondu), cadrage final ×1.07 sans bulle"
+   }
+  },
+  {
+   "id": 14,
+   "debut": 344.1,
+   "fin": 348.63,
+   "type": "carte_section",
+   "notes": "Carte « Dashboard ».",
+   "carte": {
+    "texte_en": "Dashboard",
+    "apparition_rectangle": [
+     344.1,
+     344.55
+    ],
+    "ecriture": [
+     345.0,
+     345.4
+    ],
+    "texte_bbox_px": [
+     740,
+     494,
+     1206,
+     592
+    ],
+    "disparition": 348.633,
+    "style": {
+     "fond": "#E5F3FE (229,243,254) uni",
+     "nuages": "silhouettes de nuages bleu pâle (#C9E2FA environ) en bas/haut, fixes (animation non observée)",
+     "police": "manuscrite bleue (type Caveat/Kaushan), couleur ≈ #4A8CC7 (74,140,199), hauteur de ligne ≈ 95 px, centrée",
+     "revelation": "écriture progressive de gauche à droite (masque qui avance)"
+    },
+    "remarque": "La voix 347.96 (phrase 71) démarre sous la carte (≈0.7 s avant la fin)."
+   },
+   "coupe_fin": {
+    "type": "fondu_vers_powerbi",
+    "fondu": [
+     348.633,
+     349.1
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "debut": 348.63,
+   "fin": 360.567,
+   "type": "powerbi",
+   "notes": "Power BI Desktop n°5 : page de rapport / tableau de bord (4 indicateurs 464 / 2031 / 26K / 15K, carte du monde, courbe + histogramme, interactivité : filtrage croisé -> 15 / 54 / 246 / 245). Voix 347.96(début sous carte)-358.58 (phrases 71-72).",
+   "bulle": {
+    "forme": "cercle",
+    "centre_px": [
+     1580,
+     834
+    ],
+    "diametre_px": 360,
+    "contenu": "invité Greg"
+   },
+   "coupe_fin": {
+    "type": "fondu_noir_bleu_puis_coupe",
+    "fondu": [
+     360.37,
+     360.55
+    ],
+    "coupe": 360.567
+   }
+  },
+  {
+   "id": 16,
+   "debut": 360.567,
+   "fin": 427.667,
+   "type": "metabase",
+   "notes": "Metabase M5 : Nouveau > Tableau de bord « Example dashboard » (collection « Company collection »), ajout des 7 cartes, mise en page par glisser-déposer, titre « Overview », filtre « Location », comportement au clic de la carte (mettre à jour un filtre), clics sur la carte du monde, clic sur une barre -> menu de forage (drill-through). Voix 360.52-427.5 (phrases 73-84). Bulle face cam à DROITE jusqu'à 404.1, puis à GAUCHE jusqu'à la fin.",
+   "entree": {
+    "type": "coupe_sur_pâle_puis_fondu",
+    "coupe": 360.567,
+    "fondu": [
+     360.567,
+     360.83
+    ],
+    "detail": "l'écran d'accueil Metabase apparaît voilé de blanc puis se précise"
+   },
+   "coupe_fin": {
+    "type": "coupe_seche",
+    "t": 427.667,
+    "vers": "facecam"
+   }
+  },
+  {
+   "id": 17,
+   "debut": 427.667,
+   "fin": 436.07,
+   "type": "facecam",
+   "notes": "Présentateur plein cadre (conclusion). Voix 428.22-436.92 (phrases 85-88, la 88 déborde sur la carte de fin). Rectangle clair qui grandit 436.07->≈436.5.",
+   "coupe_fin": {
+    "type": "rectangle_qui_grandit",
+    "debut": 436.07,
+    "fin": 436.5,
+    "vers": "carte_fin"
+   }
+  },
+  {
+   "id": 18,
+   "debut": 436.07,
+   "fin": 446.0,
+   "type": "carte_fin",
+   "notes": "Carte de fin « Subscribe » (fond #E5F3FE, nuages, cercle blanc translucide Ø≈305 px centré ≈(576,554) = emplacement de l'avatar de chaîne, deux rectangles blancs translucides arrondis à droite = vidéos suggérées ≈[1176,156,1812,514] et [1176,566,1812,924]).",
+   "carte": {
+    "texte_en": "Subscribe",
+    "apparition_rectangle": [
+     436.07,
+     436.5
+    ],
+    "ecriture": [
+     437.0,
+     438.0
+    ],
+    "texte_bbox_px": [
+     489,
+     700,
+     734,
+     803
+    ],
+    "note_texte": "mot manuscrit bleu avec flèche courbe pointant vers le cercle; écriture du mot 437.0->437.65 puis flèche jusqu'à 438.0",
+    "style": {
+     "fond": "#E5F3FE (229,243,254) uni",
+     "nuages": "silhouettes de nuages bleu pâle (#C9E2FA environ) en bas/haut, fixes (animation non observée)",
+     "police": "manuscrite bleue (type Caveat/Kaushan), couleur ≈ #4A8CC7 (74,140,199), hauteur de ligne ≈ 95 px, centrée",
+     "revelation": "écriture progressive de gauche à droite (masque qui avance)"
+    },
+    "disparition": null
+   }
+  }
+ ],
+ "fond_bleu": {
+  "hex": "#4F9CE2",
+  "rgb": [
+   79,
+   156,
+   226
+  ],
+  "note": "échantillonné aux coins (haut) d'une image au repos ; le bas de l'image est plus sombre (ombre portée de la fenêtre, ≈ #478BCB en bas)"
+ },
+ "bulle_facecam_metabase": {
+  "forme": "carré arrondi (squircle, rayon ≈100 px)",
+  "position_droite_px": [
+   1425,
+   645,
+   368,
+   370
+  ],
+  "position_gauche_px": [
+   95,
+   660,
+   363,
+   365
+  ],
+  "periode_droite": "dans tous les segments Metabase; en M5 jusqu'à 404.1",
+  "periode_gauche": "M5 de ≈404.1 à 427.667 (le panneau latéral de droite est ouvert)",
+  "deborde_de_la_fenetre": "oui (en bas à droite elle dépasse du bord de fenêtre: 957 px)",
+  "disparition": "fondu 342.0-342.7 en fin de M4",
+  "contenu": "présentateur (hôte)",
+  "note_pbi": "dans les passages Power BI: cercle Ø≈360 px centré ≈(1580,834) avec l'invité Greg"
+ },
+ "zooms_note": "Mesure: appariement SIFT image par image à 10 i/s (face cam masquée), cumul d'une similitude (échelle+translation) depuis le dernier cadrage au repos; bords de fenêtre à 10 i/s pour le contrôle. Aucun zoom en M5. centre_vue_px = point de la fenêtre au repos affiché au centre du cadre 1920x1080. Entrées/sorties: ≈0.8-1.0 s, courbe ease-out.",
+ "coupes": [
+  12.083,
+  427.667,
+  115.033,
+  35.8,
+  77.533,
+  208.167,
+  259.467,
+  344.1,
+  360.567,
+  436.07
+ ],
+ "actions_note": "Instants = vidéo d'origine (secondes). t_arrivee = arrivée du curseur sur la cible, t_clic = clic. precision_s = incertitude estimée. Relevés à 4 i/s (planches 0.25-0.75 s + rafales à 10-60 i/s sur les coupes). Les saisies « instantanées » (expressions) sont collées ou tapées en < 0.2 s.",
+ "inventaire_metabase": {
+  "version_interface": "Metabase récente (0.5x/0.6x) en anglais, instance locale; barre de navigation avec logo, recherche, « + New », engrenage; barre latérale Collections/Browse; interface avec onglets de tableau de bord, sélecteurs de collection modernes.",
+  "utilisateur": {
+   "prenom_affiche": "Abed",
+   "collection_personnelle": "Abed's Personal Collection",
+   "salutations_accueil": "texte aléatoire (« Good to see you, Abed » 78 s ; « Howdy, Abed » 109 s ; « Hey there, Abed » 148 s) : non reproductible à l'identique"
+  },
+  "bases": {
+   "liste_page_Databases": [
+    "Metabase Cloud Storage (base de stockage des CSV téléversés)",
+    "Sample Database"
+   ],
+   "tuile": "« Add a database »",
+   "tables_Sample_Database_visibles": [
+    "Accounts",
+    "Analytic Events",
+    "Feedback",
+    "Invoices",
+    "Orders",
+    "People",
+    "Products",
+    "Reviews"
+   ],
+   "ordre_page_Databases": "Accounts, Analytic Events, Feedback / Invoices, Orders, People / Products, Reviews (3 colonnes)",
+   "admin_Table_Metadata": "sélecteur de base à 2 entrées; table Accounts ouverte avec colonnes ID (Entity Key), EMAIL (Email), FIRST_NAME (Entity Name), LAST_NAME (Entity Name), PLAN (« No semantic type » -> « Category »), SOURCE"
+  },
+  "collections": [
+   "Our analytics (racine)",
+   "Your personal collection (Abed's Personal Collection)",
+   "Examples (contient « Economic insights » (tableau de bord), « Orders + People » (modèle) et des questions : liste ≈15 lignes)",
+   "Users collection",
+   "Other users' personal collections",
+   "Company collection (dans Our analytics) : 7 questions ci-dessous (visible dans le panneau de M5)"
+  ],
+  "questions_existantes": [
+   {
+    "nom": "Active seats",
+    "type": "nombre",
+    "valeur": 25745,
+    "source_probable": "ACCOUNTS : somme de Seats pour les comptes à abonnement actif (ou compte)",
+    "collection": "Company collection"
+   },
+   {
+    "nom": "Active subscriptions",
+    "type": "nombre",
+    "valeur": 464,
+    "source_probable": "ACCOUNTS : nombre de comptes avec abonnement actif",
+    "collection": "Company collection"
+   },
+   {
+    "nom": "Active subscriptions by month",
+    "type": "courbe (ligne)",
+    "axe_x": "mois de juillet 2024 à (au moins) avril 2025…",
+    "axe_y": "Count",
+    "sommets": "≈12 (juil 2024), 22, 25, 39 (oct 2024), 18, 17, 17 (janv 2025), 26, 28, 14, 22…",
+    "source_probable": "ACCOUNTS : Count par mois de Active Subscription Start Date (ou Created At)",
+    "collection": "Company collection"
+   },
+   {
+    "nom": "Count of events",
+    "type": "histogramme (barres)",
+    "axe_x": "Timestamp: Month = March 2022, April 2022, May 2022, June 2022 (4 barres)",
+    "axe_y": "Count (0 à 14,000 ; ≈6,100 / 10,200 / 12,200 / 8,700)",
+    "titre_axe_x": "Timestamp: Month",
+    "source_probable": "ANALYTIC_EVENTS : Count groupé par Timestamp (mois)",
+    "collection": "Company collection"
+   },
+   {
+    "nom": "Inactive seats",
+    "type": "nombre",
+    "valeur": 14718,
+    "source_probable": "ACCOUNTS : sièges des comptes sans abonnement actif",
+    "collection": "Company collection"
+   },
+   {
+    "nom": "Inactive subscriptions",
+    "type": "nombre",
+    "valeur": 2031,
+    "source_probable": "ACCOUNTS : comptes sans abonnement actif",
+    "collection": "Company collection"
+   },
+   {
+    "nom": "Sum of payment by country",
+    "type": "carte (région pays)",
+    "legende": "234.1 - 37.5k ; 41.4k - 144.8k ; 186.9k - 354.6k ; 439.3k - 492.9k ; 769.9k +",
+    "mesure": "somme de Payment (INVOICES) groupée par Country (ACCOUNTS) via jointure",
+    "collection": "Company collection"
+   }
+  ],
+  "deja_cree_par_preparer_donnees": "projets/from-power-bi-to-metabase/preparer_donnees.py crée déjà « Company collection » + ces 7 questions (ids.json).",
+  "ordre_panneau_ajout_au_dashboard": [
+   "Active seats",
+   "Active subscriptions",
+   "Active subscriptions by month",
+   "Count of events",
+   "Inactive seats",
+   "Inactive subscriptions",
+   "Sum of payment by country"
+  ],
+  "tableau_de_bord_My_awesome_dashboard": {
+   "a_creer": true,
+   "collection": "Our analytics",
+   "onglet": "Tab 1",
+   "cartes_au_depart": [
+    "Active subscriptions by month (courbe, en bas à gauche)",
+    "Count of events (barres)"
+   ],
+   "carte_ajoutee_en_M2": "« Orders → Products, Sum of Total, Grouped by Products → Category, Filtered by Created At is in the previous 3 months » (barres vertes Doohickey/Gadget/Gizmo/Widget)",
+   "note": "Il existe avant M2 (tuile de l'accueil à 148 s) ; son contenu initial est entrevu à 207 s : deux cartes (ligne + histogramme) + la nouvelle en bas à gauche. Disposition 207.6 : ligne en haut à gauche, histogramme en haut à droite, nouvelle carte en bas à gauche."
+  },
+  "tableau_de_bord_a_construire_en_M5": {
+   "nom": "Example dashboard",
+   "collection": "Company collection",
+   "grille": "24 colonnes",
+   "onglet": "Tab 1",
+   "elements_finaux": [
+    {
+     "carte": "Overview",
+     "type": "titre (heading)",
+     "col": 0,
+     "ligne": 0,
+     "largeur": 24,
+     "hauteur": 1
+    },
+    {
+     "carte": "Active seats",
+     "type": "nombre",
+     "col": 0,
+     "ligne": 1,
+     "largeur": 6,
+     "hauteur": 3
+    },
+    {
+     "carte": "Active subscriptions",
+     "type": "nombre",
+     "col": 6,
+     "ligne": 1,
+     "largeur": 6,
+     "hauteur": 3
+    },
+    {
+     "carte": "Inactive seats",
+     "type": "nombre",
+     "col": 0,
+     "ligne": 4,
+     "largeur": 6,
+     "hauteur": 3
+    },
+    {
+     "carte": "Inactive subscriptions",
+     "type": "nombre",
+     "col": 6,
+     "ligne": 4,
+     "largeur": 6,
+     "hauteur": 3
+    },
+    {
+     "carte": "Sum of payment by country",
+     "type": "carte",
+     "col": 12,
+     "ligne": 1,
+     "largeur": 12,
+     "hauteur": 6
+    },
+    {
+     "carte": "Count of events",
+     "type": "histogramme",
+     "col": 0,
+     "ligne": 7,
+     "largeur": 12,
+     "hauteur": 6
+    },
+    {
+     "carte": "Active subscriptions by month",
+     "type": "courbe",
+     "col": 12,
+     "ligne": 7,
+     "largeur": 12,
+     "hauteur": 6
+    }
+   ],
+   "filtre": {
+    "nom": "Location",
+    "type": "Location",
+    "connexion": "Accounts → Country sur les cartes concernées (auto-connexion proposée par Metabase)",
+    "position": "sous le titre « Overview »? : le sélecteur est au-dessus de « Overview » (coin haut gauche du contenu)"
+   },
+   "comportement_au_clic": "carte « Sum of payment by country » : « Update a dashboard filter » -> filtre Location, colonne Country",
+   "mesures_geometriques": "lues sur l'image 399 s: KPI 275 px de large pour 1118 px de grille (≈6/24), carte 555 px (12/24), hauteur KPI 140 px (≈3 rangées), carte 287 px (≈6 rangées)",
+   "disposition_incertaine": "les hauteurs exactes en rangées sont déduites du rapport de pixels"
+  },
+  "questions_a_construire": [
+   {
+    "moment": "M2 171-207",
+    "nom_enregistre": "automatique : « Orders → Products, Sum of Total, Grouped by Products → Category, Filtered by Created At is in the previous 3 months »",
+    "table_depart": "Orders",
+    "jointure": "Products sur Orders.Product ID = Products.ID (jointure gauche par défaut)",
+    "filtre": "Created At : previous 3 months (relatif, « les 3 derniers mois »)",
+    "resume": "Sum of Total",
+    "regroupement": "Products → Category",
+    "visualisation": "barres verticales (par défaut) ; passage en tableau puis retour en graphique non refait",
+    "destination": "tableau de bord « My awesome dashboard » (Where do you want to save this?)",
+    "note_donnees": "base d'exemple décalée de +3 ans vs vidéo : « previous 3 months » donne ici des chiffres différents; 4 catégories attendues"
+   },
+   {
+    "moment": "M3 234-259",
+    "nom": "même question ouverte (non enregistrée sous un autre nom)",
+    "changements": "type de visualisation = Row (barres horizontales); Row options : Data (X Products → Category, Y Sum of Total) ; popover Formatting de « Sum of Total » : Separator style = 100000.00 (le défaut affiché est 100 000,00) ; Display : Show values on data points = oui, Value label formatting = Full ; Axes : Show label oui, Label = « Category » (au lieu de « Products → Category »)"
+   },
+   {
+    "moment": "M4 285-342",
+    "nom": "question non enregistrée (ad hoc)",
+    "table_depart": "Orders",
+    "colonnes_personnalisees": [
+     {
+      "nom": "Item price",
+      "formule": "[Subtotal] / [Quantity]"
+     }
+    ],
+    "resume": [
+     {
+      "nom": "High value orders share",
+      "formule": "Share([Total] > 50)",
+      "valeur_attendue": "76.54%"
+     }
+    ],
+    "regroupement": "Product → Category (4 barres Doohickey/Gadget/Gizmo/Widget, valeurs ≈70-80 %)",
+    "visualisation": "scalaire 76.54% puis barres"
+   }
+  ],
+  "chiffres_cites_et_deduction": "25 745 / 464 / 14 718 / 2 031 : indicateurs de ACCOUNTS (sièges et abonnements actifs/inactifs) ; 76.54 % = part des commandes (Orders) avec Total > 50 ; « Count of events » = ANALYTIC_EVENTS (mars à juin 2022) ; « Sum of payment by country » = INVOICES.PAYMENT × pays ACCOUNTS. À confirmer par comparaison API (voir PIEGES v28: base d'exemple = original + 3 ans).",
+  "textes_francais_a_verifier_a_l_ecran": "Add Data (Upload CSV / Connect Google Sheets), Admin settings, Table Metadata, Semantic type, Value label formatting, Separator style, Click behavior, Update a dashboard filter : libellés à relever par --debug --explore"
+ },
+ "powerbi": [
+  {
+   "segment": 3,
+   "debut": 35.8,
+   "fin": 77.5,
+   "resume": "Import depuis Excel du jeu Metabase (Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews), Navigator (tout sélectionner), « Transform data » -> Power Query Editor (changer le type d'une colonne via l'icône à côté du nom), Close & Apply, fenêtre « Processing Queries »."
+  },
+  {
+   "segment": 6,
+   "debut": 118.07,
+   "fin": 147.03,
+   "resume": "Vue Modèle (tables et relations, glisser-déposer pour créer une relation), vue Données (données brutes des tables), vue Rapport (champs glissés sur le canevas pour créer des visuels)."
+  },
+  {
+   "segment": 9,
+   "debut": 211.57,
+   "fin": 234.2,
+   "resume": "Power BI choisit un visuel (carte « Sum of Payment by Country »), changement de type de visuel (colonne, tableau) dans le volet Visualizations, ajout d'informations au visuel (taille des bulles)."
+  },
+  {
+   "segment": 12,
+   "debut": 263.3,
+   "fin": 285.37,
+   "resume": "Mesure DAX : moyenne des notes (table Reviews, « Average Product Rating »), utilisation dans une carte et un tableau trié par vendeur (note la plus haute)."
+  },
+  {
+   "segment": 15,
+   "debut": 348.63,
+   "fin": 360.567,
+   "resume": "Page de rapport = tableau de bord (indicateurs 464 / 2031 / 26K / 15K, carte du monde, courbe + histogramme), visuels interactifs entre eux (filtrage croisé)."
+  }
+ ],
+ "corrections_transcription": {
+  "regles": [
+   [
+    "Parabag",
+    "Power BI"
+   ],
+   [
+    "ParaBI",
+    "Power BI"
+   ],
+   [
+    "Google Cheats",
+    "Google Sheets"
+   ],
+   [
+    "greater than 15",
+    "greater than 50"
+   ],
+   [
+    "In a database, if you want",
+    "In Metabase, if you want"
+   ],
+   [
+    "Greg Declare / Greg Deckler",
+    "Greg Deckler"
+   ]
+  ],
+  "medium_en_disponible": "travail/from-power-bi-to-metabase/analyse/transcription_medium.json",
+  "note": "Le texte small.en est conservé dans transcription_en.json ; les phrases du storyboard portent texte_en_corrige quand une règle s'applique."
+ },
+ "verifications": {
+  "segments_contigus": true,
+  "debut": 0.0,
+  "fin": 446.0,
+  "nb_phrases": 82,
+  "nb_phrases_deborde": 8,
+  "nb_actions": 135,
+  "actions_par_segment": {
+   "4": 19,
+   "7": 30,
+   "10": 18,
+   "13": 23,
+   "16": 45
+  }
+ },
+ "incertitudes": [
+  "Instants des clics: ±0.25 s en général (planches 0.25-0.75 s + rafales); ±0.4-0.5 s pour: Done/Save du filtre (394.8-397), colonnes du comportement au clic (408.9-411.4), les 7 ajouts de cartes en M5 (clics tous les ≈0.35 s), glissers M5 (début/fin ±0.4).",
+  "Pays cliqués sur la carte du monde en M5 (415.0 / 416.8 / 418.35) non identifiés (Russie ? Canada ? États-Unis ?) : valeurs finales 1,638/14/312/65 puis 129/24 puis 2,266/54/2,533/258 ; comparer par API.",
+  "Le nom « Item price », « High value orders share » et « Example dashboard » viennent d'une autocomplétion du navigateur (aucune frappe visible) ; les expressions [Subtotal] / [Quantity] et Share([Total] > 50) apparaissent en < 0.2 s (collées).",
+  "Étape « Custom column » de M4 : présente dès 294.5 sans clic visible (peut avoir été ajoutée avant l'extrait ; état de départ du notebook à 285.9 = Data + Preview 10 lignes).",
+  "Contenu exact de « My awesome dashboard » avant M2 (2 cartes vues à 207 s) et de la collection « Examples » : non ré-expliqué; les tuiles « récents » de l'accueil dépendent de l'historique et ne sont pas reproductibles.",
+  "Les zooms M4 (304.1-307.8) et le dézoom final (340.6-342.8) : SIFT échoue en partie (rechargement/contenu changé); centre de vue 2ᵉ zoom mesuré par appariement direct 305.5->308.4. Point fixe des zooms près du notebook = approximatif quand le contenu a défilé.",
+  "Disposition en rangées du dashboard (hauteurs 3/6) déduite des pixels (±1 rangée); filtre « Location » : position exacte du sélecteur dans la disposition (au-dessus de « Overview »).",
+  "Fin des fondus carte -> Power BI estimée (+0.45-0.5 s); animations des nuages de fond des cartes non étudiées (statiques ?).",
+  "Les valeurs des infobulles (barres) et les nombres des tableaux ne sont pas lisibles à 1 pixel près; la voix de la transcription small.en contient des fautes (corrigées dans texte_en_corrige).",
+  "Les chiffres de la base d'exemple (25 745 etc.) sont ceux des questions déjà créées par preparer_donnees.py; les valeurs ne dépendent pas de la date, mais « previous 3 months » oui."
+ ]
 }

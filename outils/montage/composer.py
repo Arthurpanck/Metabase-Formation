@@ -13,6 +13,8 @@
   (écran titre de l'original, carte de fin…). "fondu_entree" (s, défaut 0) pour une carte qui apparaît en fondu.
   Forme courte acceptée : [debut, fin, "image.png", fondu] (même fondu à l'entrée et à la sortie, À L'INTÉRIEUR de [debut, fin]).
   Une image PNG avec transparence se pose par-dessus la vidéo (légende, flèche, ellipse) ; plusieurs cartes peuvent se superposer.
+  "revelation": "gauche_droite" (PNG transparent) : pendant fondu_entree, le contenu apparaît de gauche à droite (titre
+  manuscrit « écrit » des cartes de section, vidéo 040) au lieu d'un fondu.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"(, {style})], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
   Un 4ᵉ élément facultatif surcharge ce style pour un titre : {police, taille, couleur, y_centre, x (bord gauche, sinon centré),
@@ -479,17 +481,28 @@ for c in mt.get('cartes', []):
     if im.shape[:2] != (H, W):
         im = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA)
     al = (im[..., 3:4].astype(np.float32) / 255.0) if im.shape[2] == 4 else None   # transparence (PNG RGBA)
+    rev = None
+    if c.get('revelation') == 'gauche_droite' and al is not None:   # texte « écrit » de gauche à droite pendant fondu_entree
+        cols = np.where(al[..., 0].max(axis=0) > 0.02)[0]
+        if len(cols):
+            rev = (float(cols.min()), float(cols.max()))
     CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)),
-                   np.ascontiguousarray(im[..., :3]), al))
+                   np.ascontiguousarray(im[..., :3]), al, rev))
 
 
 def carte(out, tau):
     """mélange les cartes actives (écran titre, légende transparente…) par-dessus l'image composée, dans l'ordre"""
-    for deb, fin, fo, fi, im, al in CARTES:
+    for deb, fin, fo, fi, im, al, rev in CARTES:
         if deb - fi <= tau <= fin + fo:
             k = 1.0
             if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
             if tau > fin and fo > 0: k = 1 - (tau - fin) / fo
+            if rev is not None and tau < deb:   # révélation : masque qui avance de gauche à droite (bord adouci de 40 px)
+                x = rev[0] + min(1.0, max(0.0, k)) * (rev[1] - rev[0] + 40)
+                m = np.clip((x - np.arange(W, dtype=np.float32)) / 40.0, 0, 1)[None, :, None]
+                a = al * m
+                out = (out.astype(np.float32) * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
+                continue
             k = ease(min(1.0, max(0.0, k)))
             if k <= 0:
                 continue
@@ -588,7 +601,7 @@ def compose_base(frame, tau):
 
 def compose_base_fenetre(frame, tau):
     """image composée (fenêtre, zooms, flou) SANS les cartes transparentes ; une carte opaque active la remplace"""
-    for deb, fin, fo, fi, im, al in CARTES:   # carte opaque : inutile de composer la fenêtre
+    for deb, fin, fo, fi, im, al, _rev in CARTES:   # carte opaque : inutile de composer la fenêtre
         if al is None and deb <= tau <= fin:
             return im.copy()   # les cartes (transparentes ou non) sont posées par compose_base
     out = np.clip(compose_f(frame, tau), 0, 255).astype(np.uint8)
