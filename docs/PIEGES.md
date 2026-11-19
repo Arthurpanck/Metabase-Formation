@@ -177,3 +177,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
 | Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
 | Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |
+## Ajouts v11 (vidéo 012 « How to create a dashboard », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `ffprobe` : « moov atom not found » sur la vidéo d'origine (133 octets) | clone sans Git LFS : pointeur seulement | `git lfs pull --include="videos_en/NNN_*"` |
+| Axe « Nombre cumule9 » ; **export PDF du tableau de bord : cartes vides** | traduction officielle 0.65.6.1 « Nombre cumul\u0000e9 » (caractère nul dans le SVG) | `column_settings` → `column_title` **et** `graph.y_axis.title_text` « Nombre cumulé » sur la question |
+| Fenêtre de choix de question (case de section, « Remplacer ») sans les « Éléments récents » de l'original | 0.65 l'ouvre sur la collection courante | garder l'ordre et les instants des choix ; la voix ne parle pas de « récents » |
+| Pas d'« Options de visualisation » sur une carte graphique en édition | 0.65 | « Visualiser autrement » → « Paramètres » → couleur → « Sauvegarder » |
+| Bulle de téléchargement de Chrome (en anglais) pendant la prise | vrai téléchargement (export PDF) | capter le PDF dans la page, `pdftoppm` → PNG, aperçu sobre injecté dans la page (`projets/how-to-create-a-dashboard/scenes_c.js`) |
+| Le glisser d'un titre / d'une carte texte en édition ne déplace rien | le texte et l'aperçu Markdown captent le geste | saisir la carte par sa marge (bas pour un titre, droite pour un texte, loin de la poignée de redimensionnement) |
+| Clic trop tôt repéré au QA, prise par ailleurs bonne | — | décaler la paire d'anchors du clic (`anchors.json` : début du déplacement et arrivée) et re-rendre : pas de nouvelle prise |
+| Bouton de partage dont l'infobulle est « Part » | traduction Metabase fautive | ne pas la citer : « le bouton de partage » |

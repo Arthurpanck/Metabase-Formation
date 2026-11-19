@@ -543,3 +543,52 @@ ElevenLabs : **1 422 crédits** (compteur 37 930 → 39 352, offre Creator) : 67
 
 ### Reste imparfait (QA, mineur)
 Logo de fin fixe (l'original anime ses points) ; curseur visible pendant les temps morts où l'original le masque ; survol de « Tax » au lieu de « Created At » vers 158,6 s ; couleurs des trimestres après l'échange des dimensions différentes de l'original (automatiques).
+
+## 17. « How to create a dashboard | Getting started with Metabase » (012, 5 min 15) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Créer un tableau de bord - FR (doublage Clémence).mp4`, 315,4 s (original 315,4 s), 1080p, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur : `sous_titres_fr.json` non produit). Metabase **0.65.6.1** (fr), nouveau glossaire extrait (`i18n/metabase-v0.65.6.1/`).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 08:15 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes ; vidéo absente (pointeur Git LFS de 133 octets) → `git lfs pull --include` | principal (Opus 5.5, effort de la session, non réglé explicitement) | 2 min | 0:02 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, glossaire 0.65.6.1 (pendant l'analyse) | principal | 5 min | — |
+| Analyse : planches, transcription, 5 zooms (vérifiés par SIFT), storyboard : 70 phrases, 165 actions à 4 i/s, objets existants, découpage en 3 parties | **Analyse** (Sonnet 5.5, `medium`) | 18 min 17 | 0:20 |
+| `preparer_donnees.py` (exemple traduit + onglet « Données démographiques » recréé + collection de 9 questions et 3 tableaux de bord), contrôle visuel, instantané + test de création, 3 instances (ports 3001-3003, écrans :101-:103), consigne commune `travail/…/CONSIGNE_SCENARIO.md` | principal | 7 min | 0:27 |
+| Scénario en 3 parties, une instance et un Xvfb chacune, TERMINÉ ×2 + essai `--record` chacune | **Scénario A, B, C** (Opus 5.5, `xhigh`) | A 35 min, B 62 min, C 76 min (de bout en bout : 76 min) | 1:43 |
+| En parallèle des scénarios : carte titre FR (`capture_intro.js`, `carte_intro.py`), config de montage (zooms en point fixe), bogue « Nombre cumulé » (voir PIÈGES v11), fusion A+B testée (TERMINÉ) | principal | ~20 min | — |
+| Fusion A+B+C, `--debug --explore` complet (TERMINÉ), `contexte_ecran.py` | principal | 4 min | 1:47 |
+| Traduction voyante : 68 répliques, 70 planches regardées, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 7 min 03 | — |
+| En parallèle : 2ᵉ `--debug` complet (TERMINÉ ×2), **prise réelle réussie du premier coup** (TERMINÉ, retard max 1,72 s) ; relecture du script (+1 `texte_oral`) | principal | 9 min | 1:56 |
+| Voix : test sur la réplique 1, 67 répliques, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 35 | — |
+| En parallèle : rendu muet (`rendu_parallele.py`, 4 segments) puis voix posée par remultiplexage (`-c:v copy`) → v1 | principal | 8 min 17 | **2:06 (première version livrable)** |
+| Contrôle qualité : 84 actions mesurées (écart -0,75 à +0,30 s, 81/84 à ±0,25 s), zooms, artefacts, voix/écran | **QA** (Opus 5.5, `high`) | 14 min 36 | 2:20 |
+| Correction QA (clic décalé de 0,75 s dans les anchors de la prise, sans nouvelle prise) + rendu final avec voix | principal | 8 min | 2:28 |
+| README, RETEX, PIÈGES, commit, fusion et push sur main | principal | ~8 min | **≈ 2 h 36** |
+
+Tokens des sous-agents : Analyse 445 k ; Scénario A 424 k, B 461 k, C 531 k ; Traducteur 239 k ; Voix 89 k ; QA 287 k.
+ElevenLabs : **1 706 crédits** (compteur 40 667 → 42 373, offre Creator) : 68 répliques en une prise, aucune régénération.
+
+### Ce qui a marché
+- **Consigne commune écrite une fois** (`CONSIGNE_SCENARIO.md` : données, ids, textes saisis FIXÉS, instance, contrôles, format de NOTES) + une consigne courte par partie : les 3 parties ont fusionné sans retouche, et la prise réelle complète a réussi du premier coup.
+- **Textes saisis décidés par l'orchestrateur avant les scénarios** (« Tableau de bord d'exemple », « Analyse des ventes », « # titre 1 », « Saisissez votre titre ici ») : cohérence entre parties, et le traducteur n'a qu'à les citer.
+- **Contenu d'exemple remis à la forme de l'original** : le 3ᵉ onglet de l'exemple 0.65 (« Website Analysis ») remplacé par l'onglet « Demographics » de l'original, avec ses cartes existantes (« Chiffre d'affaires par État », par tranche d'âge, par âge), une question « Acheteurs par tranche d'âge » et un filtre « Lieu » relié par nom de colonne (`STATE`) aux cartes construites sur le modèle « Commandes + Personnes » : Lieu = AK donne exactement « 36.2k + ».
+- **Sous-agent qui remonte un bogue en cours de route** (partie C → orchestrateur, message) : correction appliquée sur les 4 instances, dans `preparer_donnees.py` et dans l'instantané en une minute.
+- **Correction QA sans nouvelle prise** : décaler la paire d'anchors d'un clic (`[128.2, 128.6]` → `[128.95, 129.35]`) suffit à recaler un clic trop tôt ; le scénario est corrigé pour les prises futures.
+- **Voix posée sur un rendu muet** : le rendu vidéo n'attend pas la voix ; v1 obtenue en remultiplexant.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v11 »)
+1. Vidéo d'origine = **pointeur Git LFS** dans un clone neuf (ffprobe : « moov atom not found »).
+2. Traduction officielle 0.65.6.1 : « Cumulative count » = « Nombre cumul\u0000e9 » (caractère nul) : axe illisible, et **export PDF du tableau de bord vide** (SVG invalide). `column_title` ne suffit pas : forcer aussi `graph.y_axis.title_text`.
+3. 0.65 : les fenêtres de choix de question (case de section, « Remplacer ») s'ouvrent sur la collection courante, pas sur les « Éléments récents », même après `visiterRecents`.
+4. 0.65 : une carte graphique n'a plus « Options de visualisation » en édition ; la couleur se change via « Visualiser autrement » → « Paramètres » → « Sauvegarder ».
+5. Export PDF : dans le menu de partage (« Exporter l'onglet en PDF ») ; un vrai téléchargement affiche la bulle de téléchargement de Chrome (en anglais) dans la prise : le PDF est capté dans la page, converti par `pdftoppm` et montré dans un aperçu sobre injecté dans la page (`scenes_c.js`).
+6. Glisser le titre ou la carte texte en édition : le texte (ou l'aperçu Markdown) capte le geste ; saisir la carte par sa marge (`scenes_b.js`).
+
+### Reste imparfait (QA, mineur)
+Bulles d'URL courtes de Chrome au survol de « Dupliquer » / « Déplacer » (265-271 s) ; « Chargement… » 0,1-0,2 s après les deux « Sauvegarder » (133,8 et 248,25 s) ; infobulle « Discuter avec Metabot » 2-3 images à 295 s ; logo de fin ~16 % plus petit que l'original (réglage générique `fin_logo`) ; réplique 25 accélérée ×1,12 ; « Visualiser autrement » dit 1,4 s avant son infobulle (213,8 s) ; un seul filtre visible sur l'onglet 3 (4 dans l'original).
+
+### Idées remontées par les sous-agents (non appliquées, à évaluer)
+- `moteur.js` : quand `at()` rend la main immédiatement (prise en retard), `composer.py` fige une image qui peut déjà montrer l'action suivante ; imposer une pause minimale avant l'anchor dans ce cas.
+- `.t0` : dans la capture, un changement d'écran semble arriver 0,1 à 0,4 s plus tôt que le recalage ne le prévoit (démarrage de ffmpeg non compté ?) ; à mesurer.

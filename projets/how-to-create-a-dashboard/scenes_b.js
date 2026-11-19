@@ -136,7 +136,7 @@ module.exports = (M) => {
       await shot('texte_saisi');
       const tb = await carteTexte.boundingBox();
       await hoverAt(127.8, null, { xy: { x: tb.x + tb.width + 60, y: tb.y + tb.height * 0.45 }, dur: 0.7 });
-      await clickAt(128.6, null, { xy: { x: tb.x + tb.width + 75, y: tb.y + tb.height * 0.55 }, dur: 0.4 });   // clic hors de la carte
+      await clickAt(129.35, null, { xy: { x: tb.x + tb.width + 75, y: tb.y + tb.height * 0.55 }, dur: 0.4 });   // clic hors de la carte (QA : Markdown rendu à 129,5 dans l original)
       await sleep(300); await shot('texte_rendu');
       // molette vers le bas (130,5 → 131,0)
       await at(130.5); anchor(130.5);
