@@ -1,5 +1,5 @@
 {
- "_doc": "Doublage FR de « How to create better bar charts in Metabase (readability tips) » (105,5 s), rejoué dans Metabase 0.65.6 en français (thème sombre). t = instant (s) dans la vidéo d'origine : début de phrase de storyboard.json, ou sous-instant de decoupe_mots pour annoncer chaque action à son clic (phrase 2 : 13,6 ; phrase 3 : 21,6 ; phrase 8 : Éditeur 61,3, Trier 63,1, Moyenne de Price 64,8, Visualiser 66,6, commentaire 68,3, axe Y + réglages 74,0, « Afficher le libellé » 79,5 (clic 82,35), « Afficher les lignes et les graduations » → « Masquer » 83,2 (clics 85,1 et 86,3), « Terminé » 87,7). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) et sont retirés de la synthèse. Noms de base, tables et colonnes restés en anglais à l'écran (Sample Database, Products, Price, Category), dits tels quels ; titre du graphique « Moyenne de Price par Category » ; valeurs en dollars ($57.58…), jamais lues. « Settings » = l'engrenage des réglages de visualisation : « les réglages », sans guillemets. « Average of Price » (deux clics : « Moyenne de ... » puis « Price ») = « Moyenne de Price », libellé de la pastille. texte_oral : « Axes » lu « axes » (sinon prononcé « Access »). Vouvoiement, l'orateur ne se présente pas ; « I did a post » omis à la voix (créneau), gardé en sous-titres ; « Cheers! » → « À bientôt ! ». Écrit en voyant les planches de travail/how-to-create-better-bar-charts/contexte/.",
+ "_doc": "Doublage FR de « How to create better bar charts in Metabase (readability tips) » (105,5 s), rejoué dans Metabase 0.65.6 en français (thème sombre). t = instant (s) dans la vidéo d'origine : début de phrase de storyboard.json, ou sous-instant de decoupe_mots pour annoncer chaque action à son clic (phrase 2 : 13,6 ; phrase 3 : 21,6 ; phrase 8 : Éditeur 61,3, Trier 63,1, Moyenne de Price 64,8, Visualiser 66,6, commentaire 68,3, axe Y + réglages 74,0, « Afficher le libellé » 79,5 (clic 82,35), « Afficher les lignes et les graduations » → « Masquer » 83,2 (clics 85,1 et 86,3), « Terminé » 87,7). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) et sont retirés de la synthèse. Noms de base, tables et colonnes restés en anglais à l'écran (Sample Database, Products, Price, Category), dits tels quels ; titre du graphique « Moyenne de Price par Category » ; valeurs en dollars ($57.58…), jamais lues. « Settings » = l'engrenage des réglages de visualisation : « les réglages », sans guillemets. « Average of Price » (deux clics : « Moyenne de ... » puis « Price ») = « Moyenne de Price », libellé de la pastille. texte_oral : « Axes » lu « axes » (sinon prononcé « Access »). Vouvoiement, l'orateur ne se présente pas ; « I did a post » omis à la voix (créneau), gardé en sous-titres ; « Cheers! » → « À bientôt ! ». Écrit en voyant les planches de travail/how-to-create-better-bar-charts/contexte/. Après QA (sans nouvelle génération) : les clips 5 et 20 ont été coupés dans leurs silences (« Regroupez par « Category », » 22,2 / « puis « Visualiser ». » 24,4 ; « Enfin, » 86,95 / « « Terminé ». » 87,6) et les répliques « Et si on triait ? », « Éditeur », « Trier » avancées (59,3 / 60,45 / 62,35) pour précéder leurs clics : travail/…/clips2/ = clips renumérotés (24).",
  "repliques": [
   {
    "t": 0.0,
@@ -18,8 +18,12 @@
    "texte": "Dans « Résumer », prenez « Moyenne de Price »."
   },
   {
-   "t": 21.6,
-   "texte": "Regroupez par « Category », puis « Visualiser »."
+   "t": 22.2,
+   "texte": "Regroupez par « Category »,"
+  },
+  {
+   "t": 24.4,
+   "texte": "puis « Visualiser »."
   },
   {
    "t": 25.74,
@@ -42,15 +46,15 @@
    "texte": "Puis, dans « Affichage », activez « Afficher les valeurs sur les points de données » : c'est déjà mieux."
   },
   {
-   "t": 59.76,
+   "t": 59.3,
    "texte": "Et si on triait ?"
   },
   {
-   "t": 61.3,
+   "t": 60.45,
    "texte": "Cliquez sur « Éditeur »,"
   },
   {
-   "t": 63.1,
+   "t": 62.35,
    "texte": "puis sur « Trier »,"
   },
   {
@@ -79,8 +83,12 @@
    "texte": "puis « Afficher les lignes et les graduations » : « Masquer »."
   },
   {
-   "t": 87.7,
-   "texte": "Enfin, « Terminé »."
+   "t": 86.95,
+   "texte": "Enfin,"
+  },
+  {
+   "t": 87.6,
+   "texte": "« Terminé »."
   },
   {
    "t": 89.22,

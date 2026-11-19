@@ -177,3 +177,13 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
 | Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
 | Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |
+## Ajouts v11 (vidéo 008 « How to create better bar charts », thème sombre)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Original en thème sombre, prise en thème clair | `color-scheme` est une préférence **par utilisateur** (défaut `auto` = clair sous Xvfb), perdue avec le compte neuf | `"theme": "dark"` dans `config.json` : `nouvel_utilisateur.py` la pose avec une session du compte neuf (fait) |
+| Fond beige au montage, l'original est sur fond bleu uni | fond codé en dur dans `composer.py` | `montage.fond: "#4E9BE0"` (fait) |
+| Caméra qui suit le curseur (zoom presque permanent, panoramiques) ; `detecter_zooms.py` → un faux zoom | zooms de l'original faits à la main au montage | remesure par SIFT (sous-agent Analyse) ; panoramique = 8ᵉ élément du zoom `{"pan": [[t1, t2, x, y]]}` (fait) ; vérifier chaque zoom sur une paire d'images |
+| Élément cliqué hors champ pendant un zoom | point fixe mal estimé (sur l'original, c'est le **bord de la fenêtre** qui reste en place) | point fixe = bord de fenêtre visible immobile pendant le zoom ; contrôle sur `composer.py --debut/--fin` |
+| Molette sur le graphique au lieu du panneau, infobulle parasite | coordonnée du storyboard relevée dans une image **zoomée** | viser un élément (`boundingBox()` du panneau), pas un point de l'original pendant un zoom |
+| Carte de fin visible 1,35 s trop tôt | `fondu_entree` d'une carte s'applique avant `debut` | `debut` = fin du fondu voulu |
+| `--record` : capture 2628 px plus large que l'écran virtuel | Xvfb 2400×1488 par défaut | `Xvfb :99 -screen 0 2700x1488x24` |

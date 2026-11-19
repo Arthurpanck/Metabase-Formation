@@ -543,3 +543,44 @@ ElevenLabs : **1 422 crédits** (compteur 37 930 → 39 352, offre Creator) : 67
 
 ### Reste imparfait (QA, mineur)
 Logo de fin fixe (l'original anime ses points) ; curseur visible pendant les temps morts où l'original le masque ; survol de « Tax » au lieu de « Created At » vers 158,6 s ; couleurs des trimestres après l'échange des dimensions différentes de l'original (automatiques).
+
+## 17. « How to create better bar charts in Metabase (readability tips) » (008, 1 min 45) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Créer de meilleurs graphiques en barres - FR (doublage Clémence).mp4`, 105,47 s (original 105,47 s), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` extrait pour l'occasion. Interface en **thème sombre**, comme l'original.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 08:15 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vidéo (pointeur Git LFS : `git lfs pull`), `installer.sh` | principal (Opus 5.5, effort de la session, non réglé explicitement) | 2 min | 0:02 |
+| Metabase 0.65.6.1 neuf, configuration FR, glossaire, **thème sombre par utilisateur** (option `theme` de `nouvel_utilisateur.py`, testée), données vérifiées par API (moyennes identiques à l'original), instantané | principal | 2 min | 0:04 |
+| Analyse : planches, transcription, storyboard (11 phrases, découpe par mots ; 47 actions à 4 i/s, arrivée ≠ clic), **12 zooms remesurés par SIFT** (`detecter_zooms.py` inutilisable ici) avec panoramiques, fenêtre de l'original | **Analyse** (Sonnet 5.5, `medium`) | 8 min 37 | 0:10 |
+| Scénario d'un seul tenant (exploration en 6 essais `--debug --explore`, puis `scenes.js` minuté), TERMINÉ ×2 au premier passage complet, `contexte_ecran.py` | principal | 9 min 23 | 0:19 |
+| Traduction voyante : 22 répliques + 23 sous-titres, 0 bloquant, en parallèle des prises | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 37 | 0:25 |
+| Prise 1 (TERMINÉ, retard max 1,06 s) → défaut vu sur les images (molette au-dessus du graphique : infobulle parasite) → corrigé, prise 2 (retard max 1,15 s) ; en parallèle : options `fond` et `pan` de `composer.py`, zooms dans `config.json`, carte de fin FR, test de montage 76-90 s | principal | 5 min | 0:24 |
+| Voix : test sur la réplique 1, 21 répliques, assemblage (décalage max 0,10 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 42 | 0:29 |
+| Rendu 1 (`rendu_parallele.py`, image seule) + multiplexage de la voix | principal | 2 min 47 | **0:29 (première version livrable)** |
+| Contrôle qualité : 22 clics mesurés (±0,3 s), zooms, artefacts, voix (Whisper `medium`) : 0 bloquant, 4 gênants, 10 mineurs | **QA** (Opus 5.5, `high`) | 5 min 26 | 0:35 |
+| Corrections QA (1 zoom recentré, 2 clips coupés dans leurs silences, 3 répliques avancées, fondu de la carte de fin) **sans nouvelle génération**, rendu 2 | principal | 3 min + 2 min 34 | 0:39 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 45 min** |
+
+Tokens des sous-agents : Analyse 257 k ; Traducteur 142 k ; Voix 85 k ; QA 201 k.
+ElevenLabs : **488 crédits** (compteur 39 540 → 40 028, offre Creator), 22 répliques en une prise, aucune régénération.
+
+### Ce qui a marché
+- **Vidéo courte, scénario d'un seul tenant par l'orchestrateur** : pas de sous-agents Scénario (inutile pour 1 min 45, un seul écran à la fois). Exploration rapide en petits scripts `--debug --explore` (un par groupe d'écrans), puis scénario minuté complet : TERMINÉ du premier coup.
+- **Version filmée ≈ version actuelle** : menu « Nouveau » (Exploration IA, Question…), fenêtre « Choisissez vos données de départ », carnet, panneau de réglages et couleur violette de la série sont identiques en 0.65.6.1 : aucune adaptation de parcours.
+- **Viewport déduit de la largeur de la barre latérale** (fixe en CSS : 324 px) : 18,5 % de la fenêtre de l'original → 1752×828 CSS, cadrage identique.
+- **Corrections de voix sans crédit** : coupe des clips dans leurs silences (`silencedetect`) et recalage des répliques (`clips2/`, 24 clips pour 22 générés).
+
+### Problèmes nouveaux et corrections génériques (voir PIÈGES « Ajouts v11 »)
+1. **Thème sombre** : c'est une préférence **par utilisateur** (`color-scheme`), donc perdue avec le compte neuf de chaque prise → `"theme": "dark"` dans `config.json`, appliqué par `nouvel_utilisateur.py` avec une session du compte neuf.
+2. **Fond de l'original** bleu uni (pas le beige du montage) → `montage.fond` dans `composer.py`.
+3. **Caméra qui suit le curseur** (12 zooms ×1,5 avec panoramiques) : `detecter_zooms.py` ne donne qu'un faux zoom ; l'Analyse a remesuré par SIFT. `composer.py` accepte un **panoramique pendant un zoom** (8ᵉ élément `{"pan": [[t1, t2, x, y]]}`).
+4. Un point fixe de zoom mal estimé (43,5 s : (1246, 899) px au lieu du bord gauche) a sorti l'engrenage du champ ; vérifier chaque zoom sur une paire d'images avant le rendu complet.
+5. Coordonnées du storyboard relevées **dans une image zoomée** (molette à « (640, 465) ») : à convertir, ou mieux, viser un élément (ici le panneau) plutôt qu'un point.
+6. Carte plein écran : `fondu_entree` s'applique **avant** `debut` → `debut` = fin du fondu voulu.
+7. Xvfb par défaut (2400 px) trop étroit pour une capture 2628 px : `Xvfb :99 -screen 0 2700x1488x24`.
+
+### Reste imparfait (QA, mineur)
+Pas de face cam (choix habituel) ; infobulle Gizmo pendant le repos du curseur (58,5-60,5 s, point de repos de l'original tombé sur une barre) ; « Devise » dit 0,3 s avant l'ouverture de la liste ; brève page « Chargement… » vers 12,9 s ; « Category » prononcé à l'anglaise ou francisé selon les répliques ; Whisper entend « Simple Database » et « de vise » (probables homophones).
