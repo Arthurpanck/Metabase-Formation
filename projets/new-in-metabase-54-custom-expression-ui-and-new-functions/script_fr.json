@@ -1,0 +1,75 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 54: Custom expression UI and new functions » (71,6 s ; voix EN jusqu'à 60,5 s, carte de fin muette), rejoué dans Metabase 0.65.6.1 en français, voix féminine anonyme. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 2-3 et 7-8 regroupées). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 19 planches de travail/<slug>/contexte/. Choix : base « Supabase de Matt », table et colonne « Abonnés » ; l'infobulle « Auto-format » n'est pas traduite par Metabase : non citée (« un bouton de formatage ») ; « Metabase 54 » = nouveauté présentée (écran 0.65) ; noms de fonctions en anglais (text), lu « texte » via texte_oral ; « case statement » rendu par « une condition » (prononciation de case) ; « for Postgres » : base PostgreSQL, lu « Postgres » ; « date, integer, text » rendus par « en date, en entier ou en texte » (termes officiels, rythme des survols) ; « select your columns » omis (colonnes Date et Abonnés déjà proposées dans « Sélectionner des colonnes à combiner ») ; « followers » tapé « abo », complété en « Abonnés ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Metabase 54 améliore l'éditeur d'expressions personnalisées."
+  },
+  {
+   "t": 5.24,
+   "texte": "Je crée une « Colonne personnalisée »."
+  },
+  {
+   "t": 8.14,
+   "texte": "Je colle une condition : un bouton de formatage apparaît."
+  },
+  {
+   "t": 12.98,
+   "texte": "Un clic, et l'expression passe sur plusieurs lignes. Super pratique !"
+  },
+  {
+   "t": 19.06,
+   "texte": "J'efface tout."
+  },
+  {
+   "t": 20.68,
+   "texte": "Pour combiner des colonnes, cliquez sur « Combiner des colonnes », puis sur « Terminé »."
+  },
+  {
+   "t": 27.06,
+   "texte": "Rien de plus simple !"
+  },
+  {
+   "t": 28.94,
+   "texte": "Le « Navigateur de fonctions » propose de nouvelles fonctions à explorer."
+  },
+  {
+   "t": 34.68,
+   "texte": "Et pour PostgreSQL, des fonctions de conversion : en date, en entier ou en texte.",
+   "texte_oral": "Et pour Postgres, des fonctions de conversion : en date, en entier ou en texte."
+  },
+  {
+   "t": 42.0,
+   "texte": "Voyons comme c'est simple."
+  },
+  {
+   "t": 44.68,
+   "texte": "Je tape text : la fonction est proposée.",
+   "texte_oral": "Je tape texte : la fonction est proposée."
+  },
+  {
+   "t": 48.28,
+   "texte": "La touche Tab complète."
+  },
+  {
+   "t": 50.26,
+   "texte": "Puis abo : la touche Tab complète « Abonnés »."
+  },
+  {
+   "t": 54.2,
+   "texte": "Et voilà nos abonnés convertis en texte."
+  },
+  {
+   "t": 57.92,
+   "texte": "Génial, non ?"
+  },
+  {
+   "t": 59.12,
+   "texte": "Essayez !"
+  },
+  {
+   "t": 60.18,
+   "texte": "À bientôt !"
+  }
+ ]
+}
