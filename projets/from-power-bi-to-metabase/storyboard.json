@@ -1,0 +1,554 @@
+{
+ "source": "videos_en/040_Intermediaire_From_Power_BI_to_Metabase.mp4",
+ "duree": 446.0,
+ "phrases": [
+  {
+   "t": 0.96,
+   "fin": 5.36,
+   "texte_en": "If you know Power BI and want to learn Metabase, you are in exactly the right place."
+  },
+  {
+   "t": 5.76,
+   "fin": 12.2,
+   "texte_en": "In this video, we will first show you how things are done in Power BI, and then we will teach you how to do the same things in Metabase."
+  },
+  {
+   "t": 12.8,
+   "fin": 16.7,
+   "texte_en": "I'm excited to introduce Greg, he has a lot of experience with Power BI."
+  },
+  {
+   "t": 17.16,
+   "fin": 19.04,
+   "texte_en": "Big thanks to him for helping us out today."
+  },
+  {
+   "t": 19.5,
+   "fin": 20.54,
+   "texte_en": "Greg, over to you."
+  },
+  {
+   "t": 20.74,
+   "fin": 21.02,
+   "texte_en": "Thanks."
+  },
+  {
+   "t": 21.44,
+   "fin": 21.8,
+   "texte_en": "Hey everybody."
+  },
+  {
+   "t": 22.24,
+   "fin": 28.68,
+   "texte_en": "I'm Greg Deckler and I'll walk you through the Power BI workflows first, so you can see exactly how things are done before we move on to Metabase."
+  },
+  {
+   "t": 28.68,
+   "fin": 30.68,
+   "texte_en": "So let's dive in and get started."
+  },
+  {
+   "t": 35.92,
+   "fin": 39.28,
+   "texte_en": "In Power BI, you can connect to many types of data sources."
+  },
+  {
+   "t": 39.76,
+   "fin": 44.14,
+   "texte_en": "For this demo, we'll use import data from Excel and load the Metabase sample dataset."
+  },
+  {
+   "t": 45.26,
+   "fin": 49.58,
+   "texte_en": "After selecting the file, the navigator opens where we can preview the data and select the tables."
+  },
+  {
+   "t": 50.22,
+   "fin": 51.32,
+   "texte_en": "We'll select them all."
+  },
+  {
+   "t": 52.94,
+   "fin": 58.48,
+   "texte_en": "Instead of clicking load, we'll choose transform data to open the Power Query Editor."
+  },
+  {
+   "t": 61.34,
+   "fin": 67.14,
+   "texte_en": "Here we can clean our data, for example, change data types by clicking the icon next to a column name."
+  },
+  {
+   "t": 67.78,
+   "fin": 70.36,
+   "texte_en": "There are also many other transformations we can apply."
+  },
+  {
+   "t": 70.72,
+   "fin": 75.9,
+   "texte_en": "Once done, we'll hit close and apply, and in a few seconds, our data is loaded into the model."
+  },
+  {
+   "t": 77.4,
+   "fin": 83.5,
+   "texte_en": "In Metabase, you can connect to different databases, and you can see them listed under the databases sections in the sidebar."
+  },
+  {
+   "t": 84.22,
+   "fin": 87.24,
+   "texte_en": "From there, you can view the raw tables inside these databases."
+  },
+  {
+   "t": 88.42,
+   "fin": 98.22,
+   "texte_en": "If you want to edit the metadata of any table, for example, change the field types or column names, you can do that by going to admin settings, and then table metadata."
+  },
+  {
+   "t": 99.22,
+   "fin": 107.28,
+   "texte_en": "Select the database that you want to change the table inside it, and then from there you can make your changes, so Metabase understands your data properly."
+  },
+  {
+   "t": 108.92,
+   "fin": 113.6,
+   "texte_en": "Also, you can upload a CSV file or even connect to a Google Cheats."
+  },
+  {
+   "t": 117.24,
+   "fin": 120.62,
+   "texte_en": "Back in Power BI, we have three main views that we work with."
+  },
+  {
+   "t": 121.4,
+   "fin": 126.62,
+   "texte_en": "There's the model view, which shows the tables in the semantic model, as well as relationships between the tables."
+  },
+  {
+   "t": 127.5,
+   "fin": 132.06,
+   "texte_en": "You can create new relationships by just dragging and dropping fields from one table to another."
+  },
+  {
+   "t": 134.38,
+   "fin": 138.66,
+   "texte_en": "There's the data view, which gives you a view of your raw data that's in your tables."
+  },
+  {
+   "t": 140.68,
+   "fin": 146.7,
+   "texte_en": "And finally, the report view, where we can drag and drop fields from our data on the canvas in order to create visuals."
+  },
+  {
+   "t": 147.46,
+   "fin": 150.28,
+   "texte_en": "In Metabase, you don't have separate views like in Power BI."
+  },
+  {
+   "t": 150.78,
+   "fin": 152.58,
+   "texte_en": "Instead, on the sidebar, you will see collections."
+  },
+  {
+   "t": 153.0,
+   "fin": 155.18,
+   "texte_en": "Think of them like folders to organize your workspace."
+  },
+  {
+   "t": 155.82,
+   "fin": 158.86,
+   "texte_en": "You can save your queries and your dashboard inside these collections."
+  },
+  {
+   "t": 159.4,
+   "fin": 163.7,
+   "texte_en": "And to create a new query, you can use either the Query Builder or the SQL Editor."
+  },
+  {
+   "t": 164.12,
+   "fin": 166.86,
+   "texte_en": "The result of any query, we call it in Metabase a question."
+  },
+  {
+   "t": 167.64,
+   "fin": 170.1,
+   "texte_en": "Now, when you open the Query Builder, there is a lot of stuff you can do."
+  },
+  {
+   "t": 170.42,
+   "fin": 175.4,
+   "texte_en": "First, you pick up a table, and then you can join it with another table, for example, from the same database."
+  },
+  {
+   "t": 175.9,
+   "fin": 177.94,
+   "texte_en": "You have the option to create a custom column."
+  },
+  {
+   "t": 178.42,
+   "fin": 186.0,
+   "texte_en": "Also, you can add a filter to narrow down your data, and then you can summarize it and then group it by any dimensional column."
+  },
+  {
+   "t": 186.5,
+   "fin": 190.76,
+   "texte_en": "And you have the option to sort your results, and even to limit how many rows you see."
+  },
+  {
+   "t": 191.5,
+   "fin": 194.0,
+   "texte_en": "And when you press and visualize, you will see it as a chart."
+  },
+  {
+   "t": 194.18,
+   "fin": 195.48,
+   "texte_en": "This is the result of this query."
+  },
+  {
+   "t": 196.04,
+   "fin": 199.58,
+   "texte_en": "And you can also switch the table view to see the result of that query."
+  },
+  {
+   "t": 200.1,
+   "fin": 205.36,
+   "texte_en": "After that, you need to save it either in a collection or directly into a dashboard, so you can use it later."
+  },
+  {
+   "t": 211.58,
+   "fin": 216.36,
+   "texte_en": "As you can see, Parabag will choose a visual based upon the data that's placed into that visual."
+  },
+  {
+   "t": 216.72,
+   "fin": 222.2,
+   "texte_en": "However, you can also change the visual type by using the Visualizations pane, so a column chart or a table."
+  },
+  {
+   "t": 222.8,
+   "fin": 225.54,
+   "texte_en": "We can even add additional information into the visual."
+  },
+  {
+   "t": 227.54,
+   "fin": 232.02,
+   "texte_en": "And then that additional information will be shown within the different visual types."
+  },
+  {
+   "t": 234.36,
+   "fin": 244.44,
+   "texte_en": "In a database, if you want to change the visualization of your query, just press on the Visualization button, and then you can choose a different one, like a line chart, pie chart, area, and more."
+  },
+  {
+   "t": 244.98,
+   "fin": 253.08,
+   "texte_en": "And to customize the visualization, you need to press on the gear icon, and from there you can edit the data display, for example, the number formatting."
+  },
+  {
+   "t": 253.82,
+   "fin": 258.82,
+   "texte_en": "Also, you can change the labels and other settings to make your chart look exactly how you want."
+  },
+  {
+   "t": 262.32,
+   "fin": 266.74,
+   "texte_en": "In Parabai, we can create custom calculations using a language called DAX."
+  },
+  {
+   "t": 267.02,
+   "fin": 270.46,
+   "texte_en": "So here I'm actually just taking the average of the ratings in the review table."
+  },
+  {
+   "t": 272.8,
+   "fin": 278.18,
+   "texte_en": "We can create that measure, and then we can actually use that measure in Visualizations as shown here."
+  },
+  {
+   "t": 280.48,
+   "fin": 283.66,
+   "texte_en": "And then I can sort this and see which vendors have the highest rating."
+  },
+  {
+   "t": 285.26,
+   "fin": 287.26,
+   "texte_en": "In Metabase, we have custom expressions."
+  },
+  {
+   "t": 287.26,
+   "fin": 293.2,
+   "texte_en": "These are formulas that you can use to create a new custom column, filter your data, or summarize it."
+  },
+  {
+   "t": 293.52,
+   "fin": 298.86,
+   "texte_en": "For example, in the orders table, we can quickly create a custom column to create the item price per unit."
+  },
+  {
+   "t": 299.24,
+   "fin": 305.52,
+   "texte_en": "We just need to divide the column subtotal by the column quantity, and give it a name, and then you can see the results."
+  },
+  {
+   "t": 306.08,
+   "fin": 311.44,
+   "texte_en": "You can even use the custom expressions in the summaries when you press on Summarize, and then you choose Custom Expression."
+  },
+  {
+   "t": 312.02,
+   "fin": 317.18,
+   "texte_en": "And then if you press on the F, you can view all the available functions that you can use."
+  },
+  {
+   "t": 318.14,
+   "fin": 323.78,
+   "texte_en": "For example, let's say we want to show the share of orders where the total is greater than 15."
+  },
+  {
+   "t": 324.2,
+   "fin": 329.6,
+   "texte_en": "So we can write share of total greater than 15, give it a name, and now we can see the results."
+  },
+  {
+   "t": 330.38,
+   "fin": 333.84,
+   "texte_en": "Also, we can group our results into any dimensional column."
+  },
+  {
+   "t": 334.06,
+   "fin": 339.82,
+   "texte_en": "Just press on Summarize or from the editor, and under the group by, you can choose the column you want to group by."
+  },
+  {
+   "t": 339.82,
+   "fin": 341.82,
+   "texte_en": "For example, by product category."
+  },
+  {
+   "t": 347.96,
+   "fin": 353.7,
+   "texte_en": "In ParaBI, we can put multiple different visuals on a single page to create a report or a dashboard."
+  },
+  {
+   "t": 356.14,
+   "fin": 358.58,
+   "texte_en": "And all of these visuals are interactive with one another."
+  },
+  {
+   "t": 360.52,
+   "fin": 367.56,
+   "texte_en": "To add the dashboard to MetaBase, press on New, and then Dashboard, give it a name, and select the collection you want to save it."
+  },
+  {
+   "t": 367.56,
+   "fin": 370.76,
+   "texte_en": "And then you can add the question that you already saved."
+  },
+  {
+   "t": 371.34,
+   "fin": 373.6,
+   "texte_en": "Let's select several questions from here."
+  },
+  {
+   "t": 374.62,
+   "fin": 380.28,
+   "texte_en": "And you can easily move and resize these cards to design your layout the way you like."
+  },
+  {
+   "t": 381.04,
+   "fin": 385.74,
+   "texte_en": "You can also add a text box or a title or description for your dashboard."
+  },
+  {
+   "t": 387.2,
+   "fin": 388.52,
+   "texte_en": "Also, you can add filters."
+  },
+  {
+   "t": 388.74,
+   "fin": 394.3,
+   "texte_en": "For example, let's add a region filter, and then we need to connect this filter to the cards on your dashboard."
+  },
+  {
+   "t": 397.0,
+   "fin": 407.08,
+   "texte_en": "And to make the dashboard interactive, hover over a card and click on Select a click behavior, then change the action to update a dashboard filter."
+  },
+  {
+   "t": 407.5,
+   "fin": 412.52,
+   "texte_en": "You need to pick up the filter, and then you need to choose the column that you want to filter on."
+  },
+  {
+   "t": 413.64,
+   "fin": 419.78,
+   "texte_en": "And after that, when you click on the chart, the whole dashboard will be updated based on the filter you applied."
+  },
+  {
+   "t": 420.66,
+   "fin": 423.36,
+   "texte_en": "And if you want to go deeper, you can even drill through."
+  },
+  {
+   "t": 423.64,
+   "fin": 427.5,
+   "texte_en": "Just click on any chart and you can zoom in to see the data behind it."
+  },
+  {
+   "t": 428.22,
+   "fin": 428.86,
+   "texte_en": "And that's it."
+  },
+  {
+   "t": 428.96,
+   "fin": 431.94,
+   "texte_en": "We have created a cheat sheet to help you with your transition."
+  },
+  {
+   "t": 432.26,
+   "fin": 434.12,
+   "texte_en": "You can download it from the link in the description."
+  },
+  {
+   "t": 434.86,
+   "fin": 436.92,
+   "texte_en": "Thank you for watching, and see you in the next time."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.2,
+  1.2,
+  2.4,
+  3.4,
+  4.0,
+  4.8,
+  5.8,
+  8.2,
+  9.0,
+  10.4,
+  12.0,
+  12.8,
+  15.2,
+  16.8,
+  31.0,
+  35.8,
+  40.8,
+  43.2,
+  60.2,
+  73.6,
+  76.4,
+  77.6,
+  81.6,
+  85.8,
+  96.6,
+  104.2,
+  105.4,
+  107.8,
+  108.6,
+  112.2,
+  114.6,
+  118.2,
+  121.2,
+  130.2,
+  134.8,
+  135.8,
+  137.8,
+  140.2,
+  141.4,
+  145.8,
+  147.2,
+  160.6,
+  168.8,
+  169.6,
+  171.2,
+  173.0,
+  174.2,
+  175.0,
+  180.8,
+  187.0,
+  190.0,
+  190.8,
+  191.6,
+  196.4,
+  200.8,
+  202.4,
+  205.0,
+  206.4,
+  207.8,
+  211.6,
+  217.6,
+  221.6,
+  231.0,
+  232.0,
+  232.8,
+  234.2,
+  238.2,
+  243.6,
+  250.0,
+  252.8,
+  257.0,
+  257.6,
+  259.0,
+  263.4,
+  285.4,
+  298.6,
+  303.4,
+  304.0,
+  304.6,
+  307.0,
+  307.6,
+  324.4,
+  327.0,
+  328.2,
+  329.2,
+  329.8,
+  338.6,
+  339.4,
+  340.6,
+  341.4,
+  342.0,
+  342.6,
+  344.2,
+  348.6,
+  350.0,
+  360.4,
+  362.6,
+  364.8,
+  367.4,
+  368.4,
+  373.8,
+  374.6,
+  381.2,
+  383.0,
+  385.2,
+  390.4,
+  395.2,
+  397.0,
+  400.0,
+  402.8,
+  404.0,
+  411.4,
+  413.2,
+  415.0,
+  419.4,
+  427.6,
+  428.4,
+  429.4,
+  430.0,
+  431.0,
+  431.6,
+  432.4,
+  433.2,
+  434.6,
+  436.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
