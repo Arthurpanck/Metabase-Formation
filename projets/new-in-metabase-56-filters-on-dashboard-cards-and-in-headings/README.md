@@ -1,6 +1,6 @@
 # New in Metabase 56: Filters on dashboard cards and in headings (032) → « Nouveautés de Metabase 56 : filtres sur les cartes et les titres »
 
-Livrée : `videos_fr/Nouveautés de Metabase 56 - filtres sur les cartes et les titres - FR (doublage Clémence).mp4` (66,8 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §31.
+Livrée : `videos_fr/Nouveautés de Metabase 56 - filtres sur les cartes et les titres - FR (doublage Clémence).mp4` (66,8 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §32.
 
 | Fichier | Rôle |
 |---|---|
