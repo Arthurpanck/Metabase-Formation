@@ -1,0 +1,759 @@
+{
+ "source": "videos_en/032_Intermediaire_New_in_Metabase_56_Filters_on_dashboard_cards_and_in_headings.mp4",
+ "duree": 66.8,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 7.44,
+   "texte_en": "Metalbase lets you add filters to the top of your dashboards, and now in version 56 you can also add them to individual cards and headings."
+  },
+  {
+   "t": 7.72,
+   "fin": 19.38,
+   "texte_en": "Here I have a dashboard with filters on two cards already, and I can select a different set of categories here to show, and once I apply my filter I will only see those in this particular view here."
+  },
+  {
+   "t": 19.92,
+   "fin": 29.62,
+   "texte_en": "The way you add these is by going into edit mode, and then cards have a new add a filter button that will add a filter to that particular card, and headings have the same one."
+  },
+  {
+   "t": 30.0,
+   "fin": 39.2,
+   "texte_en": "So I will show you now how I'm adding a filter to a heading here, and I'm going to pick a date range."
+  },
+  {
+   "t": 39.82,
+   "fin": 52.02,
+   "texte_en": "It will show just that range that I picked up here in this top two cards, because these are the two cards that I've connected to that filter, and of course both heading filter and the individual card filters apply for each of these cards."
+  },
+  {
+   "t": 52.94,
+   "fin": 56.4,
+   "texte_en": "So that is filters and cards and headings in Metalbase 56."
+  }
+ ],
+ "zooms": [
+  [
+   9.1,
+   9.5,
+   15.55,
+   15.95,
+   1.732
+  ],
+  [
+   23.1,
+   23.7,
+   30.1,
+   30.5,
+   1.732
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.563,
+   0.0
+  ],
+  [
+   0.851,
+   0.024
+  ]
+ ],
+ "fondus": [
+  [
+   7.6,
+   8.2
+  ],
+  [
+   56.75,
+   57.25
+  ]
+ ],
+ "fenetre_ref": [
+  222,
+  62,
+  1475,
+  956
+ ],
+ "changements_ecran": [
+  8.0,
+  9.1,
+  15.75,
+  22.5,
+  30.5,
+  31.3,
+  35.2,
+  36.3,
+  36.75,
+  38.7,
+  40.2,
+  56.9
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action : présentateur plein cadre, voix seule (curseur absent)",
+   "ecran": "Face cam plein cadre",
+   "phrase": 0
+  },
+  {
+   "t": 7.6,
+   "type": "attente",
+   "cible": "Fondu vers le tableau de bord ; le curseur apparaît vers (1062,452) au-dessus de « Daily sales totals »",
+   "ecran": "Order Totals en lecture, fenêtre sur fond bleu, aucun zoom",
+   "phrase": 1,
+   "fondu": [
+    7.6,
+    8.2
+   ]
+  },
+  {
+   "t": 9.8,
+   "type": "survol",
+   "cible": "Widget de filtre « Quarters: Exclude 3 selections » (icône calendrier, icône de réinitialisation) de la carte « Cumulative total of orders » (~(930,305) dans l'image non zoomée)",
+   "ecran": "Tableau de bord « Order Totals » en lecture, en-tête « Sales Overview for… », cartes « Cumulative total of orders » (widget « Quarters: Exclude 3 selections ») et « Daily sales totals » (widget « Category »)",
+   "phrase": 1,
+   "t_arrivee": 9.8,
+   "zoom": 1,
+   "note": "le widget s'entoure en bleu (survol) 10,0-10,9 s ; pas de clic"
+  },
+  {
+   "t": 11.25,
+   "type": "survol",
+   "cible": "Widget « Category » (icône T + chevron) de la carte « Daily sales totals » (~(1413,305))",
+   "ecran": "Tableau de bord « Order Totals » en lecture, en-tête « Sales Overview for… », cartes « Cumulative total of orders » (widget « Quarters: Exclude 3 selections ») et « Daily sales totals » (widget « Category »)",
+   "phrase": 1,
+   "t_arrivee": 11.25,
+   "zoom": 1,
+   "note": "le curseur (main) arrive à 11,25 et attend ~1,4 s sur le widget avant de cliquer ; panoramique 10,75-11,25"
+  },
+  {
+   "t": 12.7,
+   "type": "clic",
+   "cible": "Widget « Category » (~(1413,305))",
+   "ecran": "Tableau de bord « Order Totals » en lecture, en-tête « Sales Overview for… », cartes « Cumulative total of orders » (widget « Quarters: Exclude 3 selections ») et « Daily sales totals » (widget « Category »)",
+   "phrase": 1,
+   "zoom": 1,
+   "note": "pop-over visible à 13,0 s : champ « Search the list », cases « Select all », « Doohickey », « Gadget », « Gizmo », « Widget », bouton « Add filter » grisé"
+  },
+  {
+   "t": 13.6,
+   "type": "clic",
+   "cible": "Case « Doohickey » du pop-over (~(1157,457) image non zoomée)",
+   "ecran": "Pop-over « Category » ouvert",
+   "phrase": 1,
+   "zoom": 1,
+   "note": "coché à 13,75 s ; « Select all » passe en état indéterminé"
+  },
+  {
+   "t": 14.1,
+   "type": "clic",
+   "cible": "Case « Gadget » (~(1157,497))",
+   "ecran": "Pop-over « Category » avec Doohickey coché",
+   "phrase": 1,
+   "zoom": 1
+  },
+  {
+   "t": 14.5,
+   "type": "survol",
+   "cible": "Bouton « Add filter » (bleu, ~(1424,639))",
+   "ecran": "Pop-over « Category », Doohickey + Gadget cochés",
+   "phrase": 1,
+   "t_arrivee": 14.5,
+   "zoom": 1
+  },
+  {
+   "t": 14.7,
+   "type": "clic",
+   "cible": "Bouton « Add filter »",
+   "ecran": "idem",
+   "phrase": 1,
+   "zoom": 1,
+   "note": "le widget devient « Category: 2 selections × » ; le graphique recharge (vide 15,0 s) puis affiche seulement Doohickey (vert) et Gadget (jaune) à 15,25 s ; caméra panoramique vers le bas 14,5-14,75"
+  },
+  {
+   "t": 16.0,
+   "type": "attente",
+   "cible": "Sortie du zoom (15,55-15,95) ; curseur main au repos sur le graphique « Daily sales totals » (~(1425,645)), immobile jusqu'à 21,5 s",
+   "ecran": "Order Totals en lecture, « Category: 2 selections » appliqué",
+   "phrase": 1,
+   "zoom": 1
+  },
+  {
+   "t": 22.0,
+   "type": "survol",
+   "cible": "Bouton crayon « Edit dashboard » (~(1269,167)) ; info-bulle « Edit dashboard »",
+   "ecran": "Order Totals en lecture",
+   "phrase": 2,
+   "t_arrivee": 22.0
+  },
+  {
+   "t": 22.3,
+   "type": "clic",
+   "cible": "Bouton crayon « Edit dashboard »",
+   "ecran": "Order Totals en lecture",
+   "phrase": 2,
+   "note": "mode édition à 22,5 s : bandeau « You're editing this dashboard. » avec « Cancel » et « Save » ; barre d'outils + / T / lien / grille / entonnoir ; onglet « Tab 1 » ; cartes avec widgets gris « Quarters » et « Category » en haut à droite ; le contenu descend de 62 px"
+  },
+  {
+   "t": 22.6,
+   "type": "attente",
+   "cible": "Curseur main près de la barre d'outils (~(1290,180)), il redescend",
+   "ecran": "Mode édition",
+   "phrase": 2
+  },
+  {
+   "t": 23.75,
+   "type": "survol",
+   "cible": "Icône entonnoir de la barre flottante de la carte « Daily sales totals » ; info-bulle « Add a filter » (~(1320,339) image non zoomée)",
+   "ecran": "Mode édition, zoom 2 (23,1-23,7)",
+   "phrase": 2,
+   "t_arrivee": 23.75,
+   "zoom": 2,
+   "note": "la barre flottante de la carte affiche 6 icônes : entonnoir (Add a filter), graphique (visualisation), cible/remplacer, réglages, dupliquer, ×. Pas de clic : l'info-bulle reste ~4,5 s pendant la phrase"
+  },
+  {
+   "t": 28.4,
+   "type": "survol",
+   "cible": "En-tête « Sales Overview for… » (cadre bleu de sélection, poignée de redimensionnement en bas à droite) puis son icône entonnoir (~(1429,287))",
+   "ecran": "Mode édition",
+   "phrase": 2,
+   "t_arrivee": 28.4,
+   "zoom": 2,
+   "note": "barre flottante de l'en-tête : 3 icônes (entonnoir « Add a filter », dupliquer, ×) ; cursor main sur l'entonnoir dès 29,5 s"
+  },
+  {
+   "t": 30.6,
+   "type": "clic",
+   "cible": "Icône entonnoir (Add a filter) de l'en-tête (~(1429,287))",
+   "ecran": "Mode édition, en-tête « Sales Overview for… » sélectionné",
+   "phrase": 3,
+   "zoom": 2,
+   "note": "sortie du zoom 30,1-30,5 ; le menu « Add a filter or parameter » apparaît à 30,75 s sous l'icône"
+  },
+  {
+   "t": 31.35,
+   "type": "clic",
+   "cible": "Entrée « Date picker » (« Date range, specific date… ») du menu (~(1290,369))",
+   "ecran": "Menu « Add a filter or parameter » : Date picker (Date range, specific date…), Time grouping (Day, week, month, year…), Location (Country, State, Postal Code…), Text or Category (Contains, is, starts with…), Number (Between, greater than…), Boolean (True, false…), ID (Primary key, User ID…)",
+   "phrase": 3,
+   "t_arrivee": 31.25,
+   "note": "survol surligné 31,25 ; panneau « Filter settings » à 31,5 s"
+  },
+  {
+   "t": 31.6,
+   "type": "attente",
+   "cible": "Panneau « Filter settings » : Label « Date », Filter or parameter type « Date picker », Filter operator « All Options », Default value « No default », interrupteur « Always require a value », « Move filter », « Remove », « Done » ; chip bleu « Date » dans l'en-tête ; les cartes en mode « Column to filter on / Select… »",
+   "ecran": "Mode édition, panneau « Filter settings » (aucun zoom)",
+   "phrase": 3,
+   "note": "curseur main passe sur le champ Label (~(1485,384)) 31,5-32,3 sans cliquer. Texte « You can connect widgets to {{ variables }} in heading cards. » visible en haut des 2 en-têtes"
+  },
+  {
+   "t": 32.5,
+   "type": "survol",
+   "cible": "Bouton « Select… » de la carte « Daily sales totals » (« Column to filter on », ~(975,552))",
+   "ecran": "Panneau Filter settings",
+   "phrase": 3,
+   "t_arrivee": 32.5
+  },
+  {
+   "t": 32.6,
+   "type": "clic",
+   "cible": "« Select… » de « Daily sales totals »",
+   "ecran": "idem",
+   "phrase": 3,
+   "note": "liste avec champ « Find… » : ORDERS > Created At ; PRODUCT > Created At ; USER > Birth Date, Created At ; SUMMARIES > Created At: Month ..."
+  },
+  {
+   "t": 33.1,
+   "type": "clic",
+   "cible": "« Created At » sous la section ORDERS (~(1014,741))",
+   "ecran": "Liste de colonnes de « Daily sales totals »",
+   "phrase": 3,
+   "note": "chip « Orders.Created At × » à 33,25 s ; apparition de « Disconnect from cards » dans le panneau"
+  },
+  {
+   "t": 33.55,
+   "type": "clic",
+   "cible": "« Select… » de la carte « Cumulative total of orders » (~(465,555))",
+   "ecran": "Panneau Filter settings",
+   "phrase": 3,
+   "note": "la liste s'ouvre vers le haut (entrées SUMMARIES : Created At: Day of year, Created At: Year)"
+  },
+  {
+   "t": 34.25,
+   "type": "clic",
+   "cible": "« Created At » sous ORDERS (~(561,189))",
+   "ecran": "Liste de colonnes de « Cumulative total of orders »",
+   "phrase": 3,
+   "note": "chip « Orders.Created At × » sur les 2 cartes à 34,5 s ; la 3e carte (graphique en barres du bas) n'est PAS connectée (reste « Select… »)"
+  },
+  {
+   "t": 35.1,
+   "type": "clic",
+   "cible": "Bouton bleu « Done » (~(1629,984))",
+   "ecran": "Panneau Filter settings, les 2 cartes connectées",
+   "phrase": 3,
+   "t_arrivee": 35.0,
+   "note": "le panneau se ferme ; l'en-tête affiche un widget « Date » ; les 2 cartes affichent les widgets gris « Quarters » et « Category »"
+  },
+  {
+   "t": 36.2,
+   "type": "clic",
+   "cible": "Bouton blanc « Save » du bandeau d'édition (~(1614,90))",
+   "ecran": "Mode édition, widget « Date » dans l'en-tête",
+   "phrase": 3,
+   "t_arrivee": 36.0,
+   "note": "« Saving… » à 36,25 s ; « Loading… » 36,5 s ; tableau de bord en lecture à 36,75-37,0 s, widget « Date » (icône calendrier + chevron) à droite de l'en-tête (~(1461,246))"
+  },
+  {
+   "t": 37.2,
+   "type": "attente",
+   "cible": "Curseur flèche qui traverse la carte « Daily sales totals » (~(1395,285)) vers le widget « Date »",
+   "ecran": "Order Totals en lecture, filtre « Date » dans l'en-tête",
+   "phrase": 3
+  },
+  {
+   "t": 38.5,
+   "type": "survol",
+   "cible": "Widget « Date » de l'en-tête « Sales Overview for… » (~(1461,246))",
+   "ecran": "Order Totals en lecture",
+   "phrase": 3,
+   "t_arrivee": 38.5
+  },
+  {
+   "t": 38.65,
+   "type": "clic",
+   "cible": "Widget « Date » (~(1461,246))",
+   "ecran": "Order Totals en lecture",
+   "phrase": 3,
+   "note": "menu à 38,75 s : Today, Yesterday, Previous week, Previous 7 days, Previous 30 days, Previous month, Previous 3 months, Previous 12 months, Fixed date range…, Relative date range…, Exclude…"
+  },
+  {
+   "t": 39.75,
+   "type": "survol",
+   "cible": "Entrée « Previous 12 months » du menu (~(1290,636))",
+   "ecran": "Menu de date ouvert",
+   "phrase": 3,
+   "t_arrivee": 39.75
+  },
+  {
+   "t": 40.1,
+   "type": "clic",
+   "cible": "« Previous 12 months »",
+   "ecran": "Menu de date ouvert",
+   "phrase": 4,
+   "note": "les 2 cartes du haut rechargent (40,25 s) et s'affichent à 40,5 s : « Cumulative total of orders » ne montre plus que 2025 (courbe orange, axe 5…30) ; « Daily sales totals » = Oct 2024 → Jul 2025 ; widget d'en-tête « Date: Previous 12 months × » ; la 3e carte (barres) ne change pas"
+  },
+  {
+   "t": 40.5,
+   "type": "attente",
+   "cible": "Curseur main au repos sur « Daily sales totals » (~(1365,645)) jusqu'à ~41 s puis disparaît ; plan fixe 41-56,7 s pendant le reste de la voix (aucune interaction)",
+   "ecran": "Order Totals filtré : Date: Previous 12 months, Quarters: Exclude 3 selections, Category: 2 selections",
+   "phrase": 4
+  },
+  {
+   "t": 52.94,
+   "type": "attente",
+   "cible": "Plan fixe, dernière phrase",
+   "ecran": "idem",
+   "phrase": 5
+  },
+  {
+   "t": 56.75,
+   "type": "attente",
+   "cible": "Volet de fin puis carte « Thanks for watching! » (muette)",
+   "ecran": "Carte de fin",
+   "phrase": 5
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "phrases_detail": [
+  {
+   "i": 0,
+   "t": 0.0,
+   "fin": 7.44,
+   "sous": [
+    [
+     0.0,
+     2.8,
+     "Metabase lets you add filters to the top of your dashboards,"
+    ],
+    [
+     2.86,
+     7.44,
+     "and now in version 56 you can also add them to individual cards and headings."
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "t": 7.72,
+   "fin": 19.38,
+   "sous": [
+    [
+     7.72,
+     10.4,
+     "Here I have a dashboard with filters on two cards already,"
+    ],
+    [
+     10.68,
+     14.08,
+     "and I can select a different set of categories here to show,"
+    ],
+    [
+     14.68,
+     19.38,
+     "and once I apply my filter I will only see those in this particular view here."
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "t": 19.92,
+   "fin": 29.62,
+   "sous": [
+    [
+     19.92,
+     22.28,
+     "The way you add these is by going into edit mode,"
+    ],
+    [
+     22.46,
+     27.62,
+     "and then cards have a new add a filter button that will add a filter to that particular card,"
+    ],
+    [
+     28.08,
+     29.62,
+     "and headings have the same one."
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "t": 30.0,
+   "fin": 39.2,
+   "sous": [
+    [
+     30.0,
+     33.38,
+     "So I will show you now how I'm adding a filter to a heading here,"
+    ],
+    [
+     37.62,
+     39.2,
+     "and I'm going to pick a date range."
+    ]
+   ],
+   "silence": [
+    33.38,
+    37.62,
+    "4,2 s de silence : la voix se tait pendant le réglage (colonnes, Done, Save)"
+   ]
+  },
+  {
+   "i": 4,
+   "t": 39.82,
+   "fin": 52.02,
+   "sous": [
+    [
+     39.82,
+     44.14,
+     "It will show just that range that I picked up here in this top two cards,"
+    ],
+    [
+     44.16,
+     47.18,
+     "because these are the two cards that I've connected to that filter,"
+    ],
+    [
+     47.58,
+     52.02,
+     "and of course both heading filter and the individual card filters apply for each of these cards."
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "t": 52.94,
+   "fin": 56.4,
+   "sous": [
+    [
+     52.94,
+     56.4,
+     "So that is filters and cards and headings in Metabase 56."
+    ]
+   ]
+  }
+ ],
+ "phrases_note": "Whisper écrit « Metalbase » : lire « Metabase ». Aucune phrase d'appel à s'abonner / regarder / liker dans la voix ; la carte de fin « Thanks for watching! / Subscribe » (57-66,8 s) est muette (pas de voix).",
+ "zooms_detail": [
+  {
+   "entree": [
+    9.1,
+    9.5
+   ],
+   "sortie": [
+    15.55,
+    15.95
+   ],
+   "phases": [
+    {
+     "de": 9.5,
+     "a": 10.75,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1052,
+      62
+     ],
+     "contenu": "ligne d'en-tête : widget « Quarters: Exclude 3 selections » de la carte « Cumulative total of orders » (survol)"
+    },
+    {
+     "de": 11.25,
+     "a": 14.5,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1454,
+      363
+     ],
+     "contenu": "carte « Daily sales totals » : widget « Category » puis pop-over de valeurs"
+    },
+    {
+     "de": 14.75,
+     "a": 15.5,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1478,
+      706
+     ],
+     "contenu": "bas de la carte après « Add filter » : rechargement du graphique"
+    }
+   ],
+   "glissements": [
+    [
+     10.75,
+     11.25
+    ],
+    [
+     14.5,
+     14.75
+    ]
+   ],
+   "phrase": "1",
+   "contenu": "zoom ×1,732 constant, 3 points fixes (panoramiques secs ~0,5 s puis ~0,25 s), mesuré par SIFT à 4 i/s (±0,12 s) ; point fixe 1 = haut de la fenêtre (y=62)"
+  },
+  {
+   "entree": [
+    23.1,
+    23.7
+   ],
+   "sortie": [
+    30.1,
+    30.5
+   ],
+   "phases": [
+    {
+     "de": 23.7,
+     "a": 30.1,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1478,
+      85
+     ],
+     "contenu": "mode édition : boutons au survol de la carte « Daily sales totals » (« Add a filter »), puis en-tête « Sales Overview for… » sélectionné et son bouton de filtre"
+    }
+   ],
+   "phrase": "2-3",
+   "contenu": "un seul palier ; point fixe mesuré sur l'image de mode édition (ref t=22,75 s) : bord droit de la fenêtre ; sortie pendant que le menu « Add a filter or parameter » s'ouvre"
+  }
+ ],
+ "zooms_note": "detecter_zooms.py n'a rien trouvé (fond dégradé + face cam) : zooms remesurés par SIFT image à image (références t=8,5 s en lecture, t=22,75 s en édition ; le décalage de 62 px du contenu en mode édition est dû à la barre « You're editing this dashboard », pas à un zoom). Le facteur est constant 1,732 (=√3). Entre 30,5 et 35,2 (panneau Filter settings) AUCUN zoom : la fenêtre est vue en entier, le texte est tout petit dans l'original.",
+ "centres_fenetre_note": "(x-222)/1475, (y-62)/956 ; points fixes 1,2,3 de la phase lecture : [0.563,0.0], [0.835,0.315], [0.851,0.674] ; zoom 2 : [0.851,0.024]",
+ "fondus_note": "7,6-8,2 : fondu enchaîné face cam plein cadre -> fenêtre Metabase sur fond bleu avec bulle face cam (léger flou de transition) ; 56,75-57,25 : volet blanc/bleu pâle qui balaye de bas en haut puis carte de fin.",
+ "fond": "#4f9ce2 (dégradé bleu léger vers #4b94d6 en bas)",
+ "fenetre_note": "Fenêtre aux coins arrondis x 222-1697, y 62-1018 (coupée en bas à y=1018, le contenu Metabase continue sous le bord : on ne voit que 956 px de haut). Rapport l/h = 1,543. Pas de zoom pendant le fond bleu au repos.",
+ "hors_metabase": {
+  "face_cam_plein_cadre": {
+   "debut": 0.0,
+   "fin": 7.6,
+   "description": "Présentateur plein cadre (1920x1080), aucune interface Metabase ; curseur absent. Fondu vers la fenêtre 7,6-8,2."
+  },
+  "bulle_face_cam": {
+   "debut": 7.7,
+   "fin": 56.9,
+   "description": "Disque à bord flou, centre ~(295,830), rayon ~220 (x 75-515, y 610-1050), au premier plan à gauche de la fenêtre ; ne bouge jamais même pendant les zooms (elle est dessinée par-dessus). Cache le coin bas-gauche de la fenêtre (légende du 3e graphique, axe Y, début du titre « Sales, All Time »)."
+  },
+  "carte_titre": "AUCUNE",
+  "carte_fin": {
+   "debut": 56.75,
+   "fin": 66.8,
+   "description": "Fond bleu très pâle #e2eafa, mascotte Metabase (écran souriant) avec bulle « Thanks for watching! », grand rectangle blanc vide (emplacement d'une vidéo suggérée), cercle blanc vide + « Subscribe » avec flèche : écran de fin YouTube animé, 10 s de muet ; barres noires en bas (carte 16:9 plus basse : contenu y 0-720 puis noir). Pas de voix. Ne pas rejouer ; recréer en HTML ou garder."
+  },
+  "pas_de_coupes": "aucune coupe dans l'interface : tout est un plan continu 8,2-56,7 s"
+ },
+ "mesure": {
+  "methode": "planches 2 s pour le plan ; planches décalées NON fiables (~-0,5 s) ; tuiles 4 i/s (ffmpeg -ss T -vf fps=4) pour chaque action ; zooms par SIFT (cv2.estimateAffinePartial2D, masque de la bulle) toutes les 0,25 s. Coordonnées en px de l'image 1920x1080 NON zoomée (conversion zoom : x_ref=(x_écran - tx)/1,732) ; tx,ty : phase 1 (-770,-45) ; phase 2 (-1065,-266) ; phase 3 (-1082,-516) ; zoom 2 (-1083,-62) relatif à l'image de mode édition.",
+  "doutes": [
+   "Instants à ±0,12 s (4 i/s). Positions en px approximatives (±15).",
+   "Clic sur le widget « Category » : curseur arrive à 11,25 s et attend ; clic ~12,7 s (pop-over à 13,0 s).",
+   "Aucun clic sur le widget Quarters : simple survol 9,8-10,9 s.",
+   "Texte masqué par la bulle : nom exact du 3e graphique (« ... month, year over year ») et début du titre du 3e en-tête (« ...s, All Time » = très probablement « Sales, All Time »)."
+  ]
+ },
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Face cam plein cadre (0-7,6 s) puis tableau de bord « Order Totals » en lecture (Robert Kosara's Personal Collection)",
+  "description": "Au repos (8,2 s) : fenêtre Metabase x222-1697 y62-1018 sur fond bleu #4f9ce2 ; barre du haut : menu hamburger, logo, fil d'Ariane « Robert Kosara's Personal Collection », champ « Ask Metabot or search », bouton bleu « + New », engrenage. Titre « Order Totals » et icônes (crayon, partage, horloge, signet, i, …). SANS onglets visibles. Ligne de 1re section : en-tête « Sales Overview for… » (aucun filtre à droite). Cartes : « Cumulative total of orders » (courbe cumulée, légende 2023 vert, 2024 bleu, 2025 orange, ligne pointillée à $100.0k) avec widget « Quarters: Exclude 3 selections » (filtre sur la carte, bleu, icône de réinitialisation) ; « Daily sales totals » (courbes quotidiennes, légende Doohickey/Gadget/Gizmo/Widget) avec widget « Category » (aucun valeur, icône T, chevron). 2e en-tête « Sales, All Time » puis carte graphique en barres « … month, year over year » (légende 2024 bleu, 2025 vert). Bulle face cam en bas à gauche."
+ },
+ "objets_existants": {
+  "collection": "Collection personnelle (Robert Kosara's Personal Collection ; en FR : « Collection personnelle de … »)",
+  "tableau_de_bord": {
+   "nom": "Order Totals",
+   "onglets": "1 seul onglet « Tab 1 » (visible seulement en édition)",
+   "headings": [
+    {
+     "texte": "Sales Overview for…",
+     "grille": "y=0, x=0..24, h=1"
+    },
+    {
+     "texte": "Sales, All Time",
+     "grille": "sous les 2 cartes du haut"
+    }
+   ],
+   "disposition": "ligne 1 : en-tête « Sales Overview for… » pleine largeur ; ligne 2 : « Cumulative total of orders » (x 0-12, h≈6) et « Daily sales totals » (x 12-24, h≈6) ; ligne 3 : en-tête « Sales, All Time » ; ligne 4 : carte barres pleine largeur (x 0-24).",
+   "cartes": [
+    {
+     "nom": "Cumulative total of orders",
+     "type": "courbe cumulée (Cumulative sum of Total par jour du mois ; 1 série par année 2023/2024/2025, axe X = jour 1-90 environ, axe Y $0-$120k, ligne d'objectif pointillée à $100.0k)",
+     "note": "abscisse 20/40/60/80 : jours depuis le début du trimestre ; ligne orange épaisse = 2025 ; filtre de carte « Quarters » (colonne Created At: Quarter ?, sélection exclue 3 valeurs, valeur par défaut)"
+    },
+    {
+     "nom": "Daily sales totals",
+     "type": "courbes (Sum of Total par jour, Created At: Day, série par Product → Category : Doohickey, Gadget, Gizmo, Widget ; axe X janvier 2023 → janvier 2026, axe Y $0-$18k)",
+     "note": "filtre de carte « Category » (Text or Category sur Product → Category) relié à cette seule carte"
+    },
+    {
+     "nom": "[nom masqué] « … month, year over year »",
+     "type": "barres groupées par mois, série par année (2024 bleu, 2025 vert, un 3e jeu violet clairsemé), axe Y « USD 20,000.00 » etc.",
+     "note": "NON connectée aux filtres d'en-tête ; nom exact illisible (masqué par la bulle) : proposer « Orders by month, year over year »"
+    }
+   ]
+  },
+  "filtres_a_recreer": [
+   {
+    "nom": "Quarters",
+    "type": "Text or Category ? / Time grouping ? : libellé « Quarters: Exclude 3 selections »",
+    "emplacement": "SUR la carte « Cumulative total of orders » (filtre de carte, valeur par défaut = exclusion de 3 valeurs) — à reproduire par la nouveauté 56 « Add a filter » de la carte",
+    "valeurs": "exclure 3 sélections (ex. 3 des 4 trimestres de 2023/2024/2025 ?) : exclusion affichée « Exclude 3 selections »"
+   },
+   {
+    "nom": "Category",
+    "type": "Text or Category sur Product → Category",
+    "emplacement": "SUR la carte « Daily sales totals » ; vide au départ ; valeurs Doohickey, Gadget, Gizmo, Widget"
+   },
+   {
+    "nom": "Date",
+    "type": "Date picker, opérateur All Options, pas de valeur par défaut",
+    "emplacement": "créé PENDANT la vidéo, dans l'en-tête « Sales Overview for… », connecté à « Cumulative total of orders » et « Daily sales totals » via Orders → Created At (pas à la 3e carte)"
+   }
+  ]
+ },
+ "donnees": {
+  "category": {
+   "valeurs": [
+    "Doohickey",
+    "Gadget",
+    "Gizmo",
+    "Widget"
+   ],
+   "choisies": [
+    "Doohickey",
+    "Gadget"
+   ],
+   "widget_apres": "Category: 2 selections"
+  },
+  "quarters": "Quarters: Exclude 3 selections (inchangé pendant toute la vidéo)",
+  "date": {
+   "menu": [
+    "Today",
+    "Yesterday",
+    "Previous week",
+    "Previous 7 days",
+    "Previous 30 days",
+    "Previous month",
+    "Previous 3 months",
+    "Previous 12 months",
+    "Fixed date range…",
+    "Relative date range…",
+    "Exclude…"
+   ],
+   "choisie": "Previous 12 months",
+   "widget_apres": "Date: Previous 12 months ×"
+  },
+  "avant_date": "Cumulative : 3 courbes (2023, 2024, 2025) ; Daily sales totals : janv. 2023 → janv. 2026",
+  "apres_date": "Cumulative : 1 courbe 2025 seule (axe X 5-30, Y $0-$100k, ligne pointillée $100.0k) ; Daily sales totals : octobre 2024 → juillet 2025 (≈ 12 mois, graphique plus plat, ~$6k-$15k)",
+  "note": "Les 12 derniers mois dépendent de la date du jour de la prise : l'original a été tourné vers août 2025 (axe jusqu'à July 2025). Avec des données d'exemple Metabase, le résultat sera décalé ; l'écran fait foi."
+ },
+ "notes_version": [
+  "Version 56 (cloud/EE ? 0.56) : NOUVEAUTÉ = filtres posés sur des cartes (« card filters ») et dans des en-têtes (« heading filters »). En lecture, un filtre de carte s'affiche DANS le titre de la carte (à droite), un filtre d'en-tête à DROITE de l'en-tête (« Date » avec icône calendrier + chevron), et non dans la ligne de filtres du haut (qui n'existe pas ici : aucun filtre de tableau de bord classique).",
+  "Mode édition : bandeau bleu « You're editing this dashboard. » avec boutons « Cancel » et « Save » ; barre d'outils : « + » (add), « T » (heading/text, chevron), lien (link, chevron), grille (section/tabs ?), entonnoir (Add a filter global), curseur (click behavior ?), « … ». Onglet « Tab 1 » avec « + ».",
+  "Barre flottante au survol d'une CARTE : entonnoir « Add a filter », graphique (visualization), cible, réglages, dupliquer, ×. Au survol d'un EN-TÊTE : entonnoir « Add a filter », dupliquer, ×. Info-bulle : « Add a filter ».",
+  "Menu « Add a filter or parameter » : Date picker (Date range, specific date…), Time grouping (Day, week, month, year…), Location (Country, State, Postal Code…), Text or Category (Contains, is, starts with…), Number (Between, greater than…), Boolean (True, false…), ID (Primary key, User ID…) — 7 entrées (à comparer avec la version actuelle).",
+  "Filter settings : « Filter settings » ; Label ; Filter or parameter type ; Filter operator (« All Options ») ; Default value (« No default ») ; interrupteur « Always require a value » + texte « When enabled, people can change the value or reset it, but can't clear it entirely. » ; boutons « Move filter », « Disconnect from cards » (après connexion), « Remove » (rouge), « Done » (bleu). Zone gauche : texte « You can connect widgets to {{ variables }} in heading cards. » + chip du filtre (« Date ») dans l'en-tête ; chaque carte est grisée avec « Column to filter on » + sélecteur « Select… » ; après choix chip « Orders.Created At × ».",
+  "Liste de colonnes : champ « Find… » ; sections ORDERS (Created At), PRODUCT (Created At), USER (Birth Date, Created At), SUMMARIES (Created At: Month ; ou Created At: Day of year, Created At: Year selon la carte).",
+  "Pop-over de valeurs du filtre « Category » : « Search the list », « Select all », 4 cases, bouton « Add filter ». Widgets de carte : « Category » (icône T), « Quarters: Exclude 3 selections » (icône calendrier + icône de réinitialisation circulaire).",
+  "Le filtre d'en-tête s'applique aux cartes connectées EN PLUS de leurs filtres de carte (voix : « both heading filter and the individual card filters apply »)."
+ ],
+ "scenes_proposees": [
+  {
+   "nom": "intro_face_cam",
+   "debut": 0.0,
+   "fin": 7.6,
+   "contenu": "Face cam plein cadre, aucune interface ; à garder tel quel (vidéo d'origine) ou recomposer ; voix : phrase 0",
+   "etat_depart": "-",
+   "etat_fin": "-"
+  },
+  {
+   "nom": "filtre_de_carte_category",
+   "debut": 7.6,
+   "fin": 19.4,
+   "contenu": "Tableau de bord « Order Totals » : survol du widget « Quarters », clic sur « Category », cocher Doohickey et Gadget, « Add filter ». Zoom 1 (3 points fixes).",
+   "etat_depart": "Order Totals en lecture, Category vide, Quarters: Exclude 3 selections",
+   "etat_fin": "Category: 2 selections, graphique Daily sales totals filtré"
+  },
+  {
+   "nom": "edition_boutons_add_filter",
+   "debut": 19.9,
+   "fin": 30.0,
+   "contenu": "Crayon, mode édition, survol du bouton « Add a filter » d'une carte (4,5 s), sélection de l'en-tête (« headings have the same one »). Zoom 2.",
+   "etat_depart": "lecture",
+   "etat_fin": "édition, en-tête sélectionné, curseur sur son entonnoir"
+  },
+  {
+   "nom": "ajout_filtre_date_dans_entete",
+   "debut": 30.0,
+   "fin": 36.8,
+   "contenu": "Entonnoir de l'en-tête, « Date picker », connexion des deux cartes à Orders → Created At, Done, Save (voix muette 33,4-37,6 s).",
+   "etat_depart": "édition, aucun filtre d'en-tête",
+   "etat_fin": "tableau enregistré, widget « Date » dans l'en-tête"
+  },
+  {
+   "nom": "utiliser_filtre_date",
+   "debut": 36.8,
+   "fin": 56.9,
+   "contenu": "Widget « Date » > « Previous 12 months » ; les 2 cartes du haut changent ; plan fixe ~16 s pendant la voix (phrases 4-5).",
+   "etat_depart": "lecture, Date vide",
+   "etat_fin": "Date: Previous 12 months appliqué"
+  },
+  {
+   "nom": "carte_de_fin",
+   "debut": 56.75,
+   "fin": 66.8,
+   "contenu": "Volet puis carte « Thanks for watching! / Subscribe » (muette, hors Metabase).",
+   "etat_depart": "-",
+   "etat_fin": "-"
+  }
+ ]
+}
