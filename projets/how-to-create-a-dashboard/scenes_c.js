@@ -167,8 +167,8 @@ module.exports = (M) => {
       await page.getByText('Saisissez votre titre ici').first().waitFor({ timeout: 15000 });
       await carte('Commandes par mois').first().waitFor({ timeout: 15000 });
       await charge(4); await sleep(800);
-      const o = await box(carte('Offre').first());
-      await M.moveTo(o.x, o.y, 0.05);                    // ≈ où la partie B laisse le curseur (carte « Offre », 209,25)
+      await box(carte('Offre').first());
+      await M.moveTo(472, 347, 0.05);                    // où la partie B laisse le curseur (NOTES_b.md : camembert « Offre »)
       await shot('depart');
       M.recaler(209.7);
     },
