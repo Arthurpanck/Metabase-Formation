@@ -1,0 +1,1823 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.72,
+   "text": " What's up guys, so some people love pie charts other people hate them, but I do think they are good for showing part to whole",
+   "words": [
+    [
+     0.0,
+     0.64,
+     " What's"
+    ],
+    [
+     0.64,
+     0.72,
+     " up"
+    ],
+    [
+     0.72,
+     0.96,
+     " guys,"
+    ],
+    [
+     1.24,
+     1.4,
+     " so"
+    ],
+    [
+     1.4,
+     1.6,
+     " some"
+    ],
+    [
+     1.6,
+     1.82,
+     " people"
+    ],
+    [
+     1.82,
+     2.06,
+     " love"
+    ],
+    [
+     2.06,
+     2.32,
+     " pie"
+    ],
+    [
+     2.32,
+     2.64,
+     " charts"
+    ],
+    [
+     2.64,
+     3.1,
+     " other"
+    ],
+    [
+     3.1,
+     3.44,
+     " people"
+    ],
+    [
+     3.44,
+     3.74,
+     " hate"
+    ],
+    [
+     3.74,
+     4.0,
+     " them,"
+    ],
+    [
+     4.0,
+     4.54,
+     " but"
+    ],
+    [
+     4.54,
+     4.76,
+     " I"
+    ],
+    [
+     4.76,
+     4.92,
+     " do"
+    ],
+    [
+     4.92,
+     5.12,
+     " think"
+    ],
+    [
+     5.12,
+     5.32,
+     " they"
+    ],
+    [
+     5.32,
+     5.44,
+     " are"
+    ],
+    [
+     5.44,
+     5.62,
+     " good"
+    ],
+    [
+     5.62,
+     5.86,
+     " for"
+    ],
+    [
+     5.86,
+     6.12,
+     " showing"
+    ],
+    [
+     6.12,
+     6.36,
+     " part"
+    ],
+    [
+     6.36,
+     6.5,
+     " to"
+    ],
+    [
+     6.5,
+     6.72,
+     " whole"
+    ]
+   ]
+  },
+  {
+   "start": 7.24,
+   "end": 9.84,
+   "text": " Relationships, so let me show you how to build one in metabase",
+   "words": [
+    [
+     7.24,
+     7.72,
+     " Relationships,"
+    ],
+    [
+     7.72,
+     8.02,
+     " so"
+    ],
+    [
+     8.02,
+     8.1,
+     " let"
+    ],
+    [
+     8.1,
+     8.2,
+     " me"
+    ],
+    [
+     8.2,
+     8.32,
+     " show"
+    ],
+    [
+     8.32,
+     8.42,
+     " you"
+    ],
+    [
+     8.42,
+     8.52,
+     " how"
+    ],
+    [
+     8.52,
+     8.62,
+     " to"
+    ],
+    [
+     8.62,
+     8.78,
+     " build"
+    ],
+    [
+     8.78,
+     9.0,
+     " one"
+    ],
+    [
+     9.0,
+     9.36,
+     " in"
+    ],
+    [
+     9.36,
+     9.84,
+     " metabase"
+    ]
+   ]
+  },
+  {
+   "start": 9.84,
+   "end": 13.32,
+   "text": " So I'm gonna come up here to new and I'm gonna go question",
+   "words": [
+    [
+     9.84,
+     10.36,
+     " So"
+    ],
+    [
+     10.36,
+     10.48,
+     " I'm"
+    ],
+    [
+     10.48,
+     10.58,
+     " gonna"
+    ],
+    [
+     10.58,
+     10.78,
+     " come"
+    ],
+    [
+     10.78,
+     10.92,
+     " up"
+    ],
+    [
+     10.92,
+     11.12,
+     " here"
+    ],
+    [
+     11.12,
+     11.38,
+     " to"
+    ],
+    [
+     11.38,
+     11.74,
+     " new"
+    ],
+    [
+     11.74,
+     12.12,
+     " and"
+    ],
+    [
+     12.12,
+     12.3,
+     " I'm"
+    ],
+    [
+     12.3,
+     12.4,
+     " gonna"
+    ],
+    [
+     12.4,
+     12.7,
+     " go"
+    ],
+    [
+     12.7,
+     13.32,
+     " question"
+    ]
+   ]
+  },
+  {
+   "start": 13.32,
+   "end": 19.5,
+   "text": " Let's go to our analytics and we'll go to taco shop taco shop orders next under summarize",
+   "words": [
+    [
+     13.32,
+     14.04,
+     " Let's"
+    ],
+    [
+     14.04,
+     14.16,
+     " go"
+    ],
+    [
+     14.16,
+     14.3,
+     " to"
+    ],
+    [
+     14.3,
+     14.48,
+     " our"
+    ],
+    [
+     14.48,
+     15.0,
+     " analytics"
+    ],
+    [
+     15.0,
+     15.5,
+     " and"
+    ],
+    [
+     15.5,
+     15.62,
+     " we'll"
+    ],
+    [
+     15.62,
+     15.74,
+     " go"
+    ],
+    [
+     15.74,
+     15.9,
+     " to"
+    ],
+    [
+     15.9,
+     16.16,
+     " taco"
+    ],
+    [
+     16.16,
+     16.64,
+     " shop"
+    ],
+    [
+     16.64,
+     17.2,
+     " taco"
+    ],
+    [
+     17.2,
+     17.54,
+     " shop"
+    ],
+    [
+     17.54,
+     18.0,
+     " orders"
+    ],
+    [
+     18.0,
+     18.76,
+     " next"
+    ],
+    [
+     18.76,
+     19.02,
+     " under"
+    ],
+    [
+     19.02,
+     19.5,
+     " summarize"
+    ]
+   ]
+  },
+  {
+   "start": 19.5,
+   "end": 26.76,
+   "text": " We'll do a sum of orders and pick a column to group by let's do that by menu items, and I'll hit visualize",
+   "words": [
+    [
+     19.5,
+     20.08,
+     " We'll"
+    ],
+    [
+     20.08,
+     20.26,
+     " do"
+    ],
+    [
+     20.26,
+     20.52,
+     " a"
+    ],
+    [
+     20.52,
+     20.88,
+     " sum"
+    ],
+    [
+     20.88,
+     21.46,
+     " of"
+    ],
+    [
+     21.46,
+     22.06,
+     " orders"
+    ],
+    [
+     22.06,
+     22.92,
+     " and"
+    ],
+    [
+     22.92,
+     23.1,
+     " pick"
+    ],
+    [
+     23.1,
+     23.24,
+     " a"
+    ],
+    [
+     23.24,
+     23.4,
+     " column"
+    ],
+    [
+     23.4,
+     23.56,
+     " to"
+    ],
+    [
+     23.56,
+     23.72,
+     " group"
+    ],
+    [
+     23.72,
+     24.04,
+     " by"
+    ],
+    [
+     24.04,
+     24.38,
+     " let's"
+    ],
+    [
+     24.38,
+     24.5,
+     " do"
+    ],
+    [
+     24.5,
+     24.66,
+     " that"
+    ],
+    [
+     24.66,
+     24.82,
+     " by"
+    ],
+    [
+     24.82,
+     25.18,
+     " menu"
+    ],
+    [
+     25.18,
+     25.56,
+     " items,"
+    ],
+    [
+     25.56,
+     25.92,
+     " and"
+    ],
+    [
+     25.92,
+     26.06,
+     " I'll"
+    ],
+    [
+     26.06,
+     26.24,
+     " hit"
+    ],
+    [
+     26.24,
+     26.76,
+     " visualize"
+    ]
+   ]
+  },
+  {
+   "start": 27.72,
+   "end": 33.32,
+   "text": " Okay, I have this but I want to visualize this as a pie chart, so I'll go to visualization",
+   "words": [
+    [
+     27.72,
+     28.28,
+     " Okay,"
+    ],
+    [
+     28.54,
+     28.74,
+     " I"
+    ],
+    [
+     28.74,
+     28.86,
+     " have"
+    ],
+    [
+     28.86,
+     29.12,
+     " this"
+    ],
+    [
+     29.12,
+     29.64,
+     " but"
+    ],
+    [
+     29.64,
+     29.88,
+     " I"
+    ],
+    [
+     29.88,
+     29.98,
+     " want"
+    ],
+    [
+     29.98,
+     30.1,
+     " to"
+    ],
+    [
+     30.1,
+     30.38,
+     " visualize"
+    ],
+    [
+     30.38,
+     30.8,
+     " this"
+    ],
+    [
+     30.8,
+     31.26,
+     " as"
+    ],
+    [
+     31.26,
+     31.5,
+     " a"
+    ],
+    [
+     31.5,
+     31.62,
+     " pie"
+    ],
+    [
+     31.62,
+     31.82,
+     " chart,"
+    ],
+    [
+     31.98,
+     32.32,
+     " so"
+    ],
+    [
+     32.32,
+     32.5,
+     " I'll"
+    ],
+    [
+     32.5,
+     32.6,
+     " go"
+    ],
+    [
+     32.6,
+     32.76,
+     " to"
+    ],
+    [
+     32.76,
+     33.32,
+     " visualization"
+    ]
+   ]
+  },
+  {
+   "start": 33.32,
+   "end": 38.18,
+   "text": " We'll click on pie and you can see this already looks decent",
+   "words": [
+    [
+     33.32,
+     34.3,
+     " We'll"
+    ],
+    [
+     34.3,
+     34.48,
+     " click"
+    ],
+    [
+     34.48,
+     34.74,
+     " on"
+    ],
+    [
+     34.74,
+     35.2,
+     " pie"
+    ],
+    [
+     35.2,
+     36.24,
+     " and"
+    ],
+    [
+     36.24,
+     36.46,
+     " you"
+    ],
+    [
+     36.46,
+     36.58,
+     " can"
+    ],
+    [
+     36.58,
+     36.8,
+     " see"
+    ],
+    [
+     36.8,
+     37.14,
+     " this"
+    ],
+    [
+     37.14,
+     37.42,
+     " already"
+    ],
+    [
+     37.42,
+     37.7,
+     " looks"
+    ],
+    [
+     37.7,
+     38.18,
+     " decent"
+    ]
+   ]
+  },
+  {
+   "start": 38.18,
+   "end": 44.5,
+   "text": " Metabase does a good job of grouping things into other but let's make this even more readable",
+   "words": [
+    [
+     38.18,
+     38.56,
+     " Metabase"
+    ],
+    [
+     38.56,
+     38.86,
+     " does"
+    ],
+    [
+     38.86,
+     39.0,
+     " a"
+    ],
+    [
+     39.0,
+     39.16,
+     " good"
+    ],
+    [
+     39.16,
+     39.48,
+     " job"
+    ],
+    [
+     39.48,
+     39.74,
+     " of"
+    ],
+    [
+     39.74,
+     40.14,
+     " grouping"
+    ],
+    [
+     40.14,
+     40.92,
+     " things"
+    ],
+    [
+     40.92,
+     41.28,
+     " into"
+    ],
+    [
+     41.28,
+     41.72,
+     " other"
+    ],
+    [
+     41.72,
+     42.44,
+     " but"
+    ],
+    [
+     42.44,
+     43.04,
+     " let's"
+    ],
+    [
+     43.04,
+     43.16,
+     " make"
+    ],
+    [
+     43.16,
+     43.36,
+     " this"
+    ],
+    [
+     43.36,
+     43.62,
+     " even"
+    ],
+    [
+     43.62,
+     43.96,
+     " more"
+    ],
+    [
+     43.96,
+     44.5,
+     " readable"
+    ]
+   ]
+  },
+  {
+   "start": 44.5,
+   "end": 49.88,
+   "text": " So I'm gonna go here to settings and under display",
+   "words": [
+    [
+     44.5,
+     45.3,
+     " So"
+    ],
+    [
+     45.3,
+     45.62,
+     " I'm"
+    ],
+    [
+     45.62,
+     45.72,
+     " gonna"
+    ],
+    [
+     45.72,
+     45.96,
+     " go"
+    ],
+    [
+     45.96,
+     46.36,
+     " here"
+    ],
+    [
+     46.36,
+     46.88,
+     " to"
+    ],
+    [
+     46.88,
+     47.72,
+     " settings"
+    ],
+    [
+     47.72,
+     48.82,
+     " and"
+    ],
+    [
+     48.82,
+     49.18,
+     " under"
+    ],
+    [
+     49.18,
+     49.88,
+     " display"
+    ]
+   ]
+  },
+  {
+   "start": 49.88,
+   "end": 55.76,
+   "text": " They show percentages. I like seeing the percentages on the chart, so I'm gonna say both",
+   "words": [
+    [
+     49.88,
+     50.82,
+     " They"
+    ],
+    [
+     50.82,
+     51.08,
+     " show"
+    ],
+    [
+     51.08,
+     51.6,
+     " percentages."
+    ],
+    [
+     51.6,
+     52.12,
+     " I"
+    ],
+    [
+     52.12,
+     52.26,
+     " like"
+    ],
+    [
+     52.26,
+     52.44,
+     " seeing"
+    ],
+    [
+     52.44,
+     52.58,
+     " the"
+    ],
+    [
+     52.58,
+     53.1,
+     " percentages"
+    ],
+    [
+     53.1,
+     53.78,
+     " on"
+    ],
+    [
+     53.78,
+     53.92,
+     " the"
+    ],
+    [
+     53.92,
+     54.2,
+     " chart,"
+    ],
+    [
+     54.2,
+     54.66,
+     " so"
+    ],
+    [
+     54.66,
+     54.88,
+     " I'm"
+    ],
+    [
+     54.88,
+     54.96,
+     " gonna"
+    ],
+    [
+     54.96,
+     55.22,
+     " say"
+    ],
+    [
+     55.22,
+     55.76,
+     " both"
+    ]
+   ]
+  },
+  {
+   "start": 56.42,
+   "end": 61.06,
+   "text": " Decimal places let's remove them and for the pie slices",
+   "words": [
+    [
+     56.42,
+     57.02,
+     " Decimal"
+    ],
+    [
+     57.02,
+     57.3,
+     " places"
+    ],
+    [
+     57.3,
+     58.04,
+     " let's"
+    ],
+    [
+     58.04,
+     58.32,
+     " remove"
+    ],
+    [
+     58.32,
+     58.72,
+     " them"
+    ],
+    [
+     58.72,
+     59.44,
+     " and"
+    ],
+    [
+     59.44,
+     59.92,
+     " for"
+    ],
+    [
+     59.92,
+     60.34,
+     " the"
+    ],
+    [
+     60.34,
+     60.54,
+     " pie"
+    ],
+    [
+     60.54,
+     61.06,
+     " slices"
+    ]
+   ]
+  },
+  {
+   "start": 61.06,
+   "end": 64.66,
+   "text": " I really just want to show what's dominating here",
+   "words": [
+    [
+     61.06,
+     61.96,
+     " I"
+    ],
+    [
+     61.96,
+     62.14,
+     " really"
+    ],
+    [
+     62.14,
+     62.42,
+     " just"
+    ],
+    [
+     62.42,
+     62.6,
+     " want"
+    ],
+    [
+     62.6,
+     62.74,
+     " to"
+    ],
+    [
+     62.74,
+     63.0,
+     " show"
+    ],
+    [
+     63.0,
+     63.78,
+     " what's"
+    ],
+    [
+     63.78,
+     64.18,
+     " dominating"
+    ],
+    [
+     64.18,
+     64.66,
+     " here"
+    ]
+   ]
+  },
+  {
+   "start": 64.66,
+   "end": 70.64,
+   "text": " So I'll just do like six and now I can easily see with this 49%",
+   "words": [
+    [
+     64.66,
+     65.08,
+     " So"
+    ],
+    [
+     65.08,
+     65.52,
+     " I'll"
+    ],
+    [
+     65.52,
+     65.66,
+     " just"
+    ],
+    [
+     65.66,
+     65.92,
+     " do"
+    ],
+    [
+     65.92,
+     66.36,
+     " like"
+    ],
+    [
+     66.36,
+     66.82,
+     " six"
+    ],
+    [
+     66.82,
+     67.56,
+     " and"
+    ],
+    [
+     67.56,
+     67.8,
+     " now"
+    ],
+    [
+     67.8,
+     68.04,
+     " I"
+    ],
+    [
+     68.04,
+     68.22,
+     " can"
+    ],
+    [
+     68.22,
+     68.58,
+     " easily"
+    ],
+    [
+     68.58,
+     69.0,
+     " see"
+    ],
+    [
+     69.0,
+     69.56,
+     " with"
+    ],
+    [
+     69.56,
+     69.74,
+     " this"
+    ],
+    [
+     69.74,
+     70.2,
+     " 49"
+    ],
+    [
+     70.2,
+     70.64,
+     "%"
+    ]
+   ]
+  },
+  {
+   "start": 70.64,
+   "end": 73.16,
+   "text": " It's coming from our, California burrito",
+   "words": [
+    [
+     70.64,
+     71.12,
+     " It's"
+    ],
+    [
+     71.12,
+     71.32,
+     " coming"
+    ],
+    [
+     71.32,
+     71.64,
+     " from"
+    ],
+    [
+     71.64,
+     71.92,
+     " our,"
+    ],
+    [
+     71.92,
+     72.58,
+     " California"
+    ],
+    [
+     72.58,
+     73.16,
+     " burrito"
+    ]
+   ]
+  },
+  {
+   "start": 73.16,
+   "end": 79.94,
+   "text": " 34% is coming from our carneus sata fries and then in other we have our all our other menu items",
+   "words": [
+    [
+     73.16,
+     73.96,
+     " 34"
+    ],
+    [
+     73.96,
+     74.44,
+     "%"
+    ],
+    [
+     74.44,
+     74.64,
+     " is"
+    ],
+    [
+     74.64,
+     74.82,
+     " coming"
+    ],
+    [
+     74.82,
+     75.2,
+     " from"
+    ],
+    [
+     75.2,
+     75.46,
+     " our"
+    ],
+    [
+     75.46,
+     75.9,
+     " carneus"
+    ],
+    [
+     75.9,
+     76.12,
+     " sata"
+    ],
+    [
+     76.12,
+     76.54,
+     " fries"
+    ],
+    [
+     76.54,
+     77.04,
+     " and"
+    ],
+    [
+     77.04,
+     77.18,
+     " then"
+    ],
+    [
+     77.18,
+     77.32,
+     " in"
+    ],
+    [
+     77.32,
+     77.62,
+     " other"
+    ],
+    [
+     77.62,
+     77.92,
+     " we"
+    ],
+    [
+     77.92,
+     78.14,
+     " have"
+    ],
+    [
+     78.14,
+     78.4,
+     " our"
+    ],
+    [
+     78.4,
+     78.96,
+     " all"
+    ],
+    [
+     78.96,
+     79.08,
+     " our"
+    ],
+    [
+     79.08,
+     79.32,
+     " other"
+    ],
+    [
+     79.32,
+     79.58,
+     " menu"
+    ],
+    [
+     79.58,
+     79.94,
+     " items"
+    ]
+   ]
+  },
+  {
+   "start": 79.94,
+   "end": 82.38,
+   "text": " And that's making up that 17%",
+   "words": [
+    [
+     79.94,
+     80.2,
+     " And"
+    ],
+    [
+     80.2,
+     80.46,
+     " that's"
+    ],
+    [
+     80.46,
+     80.66,
+     " making"
+    ],
+    [
+     80.66,
+     80.88,
+     " up"
+    ],
+    [
+     80.88,
+     81.08,
+     " that"
+    ],
+    [
+     81.08,
+     81.64,
+     " 17"
+    ],
+    [
+     81.64,
+     82.38,
+     "%"
+    ]
+   ]
+  },
+  {
+   "start": 82.38,
+   "end": 85.4,
+   "text": " Another thing we could do here is let's go to data",
+   "words": [
+    [
+     82.38,
+     82.88,
+     " Another"
+    ],
+    [
+     82.88,
+     83.18,
+     " thing"
+    ],
+    [
+     83.18,
+     83.32,
+     " we"
+    ],
+    [
+     83.32,
+     83.6,
+     " could"
+    ],
+    [
+     83.6,
+     83.82,
+     " do"
+    ],
+    [
+     83.82,
+     84.1,
+     " here"
+    ],
+    [
+     84.1,
+     84.54,
+     " is"
+    ],
+    [
+     84.54,
+     84.82,
+     " let's"
+    ],
+    [
+     84.82,
+     84.94,
+     " go"
+    ],
+    [
+     84.94,
+     85.1,
+     " to"
+    ],
+    [
+     85.1,
+     85.4,
+     " data"
+    ]
+   ]
+  },
+  {
+   "start": 86.10000000000001,
+   "end": 88.94,
+   "text": " And if you look at these colors, they're very close",
+   "words": [
+    [
+     86.10000000000001,
+     86.7,
+     " And"
+    ],
+    [
+     86.7,
+     87.12,
+     " if"
+    ],
+    [
+     87.12,
+     87.22,
+     " you"
+    ],
+    [
+     87.22,
+     87.36,
+     " look"
+    ],
+    [
+     87.36,
+     87.46,
+     " at"
+    ],
+    [
+     87.46,
+     87.62,
+     " these"
+    ],
+    [
+     87.62,
+     87.92,
+     " colors,"
+    ],
+    [
+     87.92,
+     88.3,
+     " they're"
+    ],
+    [
+     88.3,
+     88.52,
+     " very"
+    ],
+    [
+     88.52,
+     88.94,
+     " close"
+    ]
+   ]
+  },
+  {
+   "start": 88.94,
+   "end": 95.1,
+   "text": " So maybe what we'll do is we'll change that to a dark blue and then maybe we'll make this like a purple",
+   "words": [
+    [
+     88.94,
+     89.44,
+     " So"
+    ],
+    [
+     89.44,
+     89.62,
+     " maybe"
+    ],
+    [
+     89.62,
+     89.84,
+     " what"
+    ],
+    [
+     89.84,
+     89.98,
+     " we'll"
+    ],
+    [
+     89.98,
+     90.2,
+     " do"
+    ],
+    [
+     90.2,
+     90.54,
+     " is"
+    ],
+    [
+     90.54,
+     90.7,
+     " we'll"
+    ],
+    [
+     90.7,
+     90.9,
+     " change"
+    ],
+    [
+     90.9,
+     91.28,
+     " that"
+    ],
+    [
+     91.28,
+     91.88,
+     " to"
+    ],
+    [
+     91.88,
+     92.08,
+     " a"
+    ],
+    [
+     92.08,
+     92.36,
+     " dark"
+    ],
+    [
+     92.36,
+     92.72,
+     " blue"
+    ],
+    [
+     92.72,
+     93.2,
+     " and"
+    ],
+    [
+     93.2,
+     93.3,
+     " then"
+    ],
+    [
+     93.3,
+     93.46,
+     " maybe"
+    ],
+    [
+     93.46,
+     93.62,
+     " we'll"
+    ],
+    [
+     93.62,
+     93.78,
+     " make"
+    ],
+    [
+     93.78,
+     94.04,
+     " this"
+    ],
+    [
+     94.04,
+     94.32,
+     " like"
+    ],
+    [
+     94.32,
+     94.78,
+     " a"
+    ],
+    [
+     94.78,
+     95.1,
+     " purple"
+    ]
+   ]
+  },
+  {
+   "start": 95.1,
+   "end": 103.66,
+   "text": " And so now we can easily see that our California burrito and our carneus sata fries make up a majority of our orders",
+   "words": [
+    [
+     95.1,
+     95.78,
+     " And"
+    ],
+    [
+     95.78,
+     95.94,
+     " so"
+    ],
+    [
+     95.94,
+     96.14,
+     " now"
+    ],
+    [
+     96.14,
+     96.5,
+     " we"
+    ],
+    [
+     96.5,
+     96.68,
+     " can"
+    ],
+    [
+     96.68,
+     97.12,
+     " easily"
+    ],
+    [
+     97.12,
+     97.6,
+     " see"
+    ],
+    [
+     97.6,
+     98.18,
+     " that"
+    ],
+    [
+     98.18,
+     98.4,
+     " our"
+    ],
+    [
+     98.4,
+     98.92,
+     " California"
+    ],
+    [
+     98.92,
+     99.34,
+     " burrito"
+    ],
+    [
+     99.34,
+     99.68,
+     " and"
+    ],
+    [
+     99.68,
+     99.84,
+     " our"
+    ],
+    [
+     99.84,
+     100.3,
+     " carneus"
+    ],
+    [
+     100.3,
+     100.48,
+     " sata"
+    ],
+    [
+     100.48,
+     100.82,
+     " fries"
+    ],
+    [
+     100.82,
+     101.34,
+     " make"
+    ],
+    [
+     101.34,
+     101.54,
+     " up"
+    ],
+    [
+     101.54,
+     101.82,
+     " a"
+    ],
+    [
+     101.82,
+     102.12,
+     " majority"
+    ],
+    [
+     102.12,
+     102.72,
+     " of"
+    ],
+    [
+     102.72,
+     103.1,
+     " our"
+    ],
+    [
+     103.1,
+     103.66,
+     " orders"
+    ]
+   ]
+  },
+  {
+   "start": 104.30000000000001,
+   "end": 104.9,
+   "text": " Cheers",
+   "words": [
+    [
+     104.30000000000001,
+     104.9,
+     " Cheers"
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   0.96,
+   "What's up guys,"
+  ],
+  [
+   1.24,
+   4.0,
+   "so some people love pie charts other people hate them,"
+  ],
+  [
+   4.0,
+   6.72,
+   "but I do think they are good for showing part to whole"
+  ],
+  [
+   7.24,
+   7.72,
+   "Relationships,"
+  ],
+  [
+   7.72,
+   10.36,
+   "so let me show you how to build one in metabase So"
+  ],
+  [
+   10.36,
+   13.32,
+   "I'm gonna come up here to new and I'm gonna go question"
+  ],
+  [
+   13.32,
+   16.64,
+   "Let's go to our analytics and we'll go to taco shop"
+  ],
+  [
+   16.64,
+   20.88,
+   "taco shop orders next under summarize We'll do a sum"
+  ],
+  [
+   20.88,
+   24.66,
+   "of orders and pick a column to group by let's do that"
+  ],
+  [
+   24.66,
+   25.56,
+   "by menu items,"
+  ],
+  [
+   25.56,
+   28.28,
+   "and I'll hit visualize Okay,"
+  ],
+  [
+   28.54,
+   31.62,
+   "I have this but I want to visualize this as a pie"
+  ],
+  [
+   31.62,
+   31.82,
+   "chart,"
+  ],
+  [
+   31.98,
+   36.24,
+   "so I'll go to visualization We'll click on pie and"
+  ],
+  [
+   36.24,
+   38.86,
+   "you can see this already looks decent Metabase does"
+  ],
+  [
+   38.86,
+   43.04,
+   "a good job of grouping things into other but let's"
+  ],
+  [
+   43.04,
+   46.36,
+   "make this even more readable So I'm gonna go here"
+  ],
+  [
+   46.36,
+   51.6,
+   "to settings and under display They show percentages."
+  ],
+  [
+   51.6,
+   54.2,
+   "I like seeing the percentages on the chart,"
+  ],
+  [
+   54.2,
+   58.32,
+   "so I'm gonna say both Decimal places let's remove"
+  ],
+  [
+   58.32,
+   62.74,
+   "them and for the pie slices I really just want to"
+  ],
+  [
+   62.74,
+   66.82,
+   "show what's dominating here So I'll just do like six"
+  ],
+  [
+   66.82,
+   71.32,
+   "and now I can easily see with this 49% It's coming"
+  ],
+  [
+   71.32,
+   71.92,
+   "from our,"
+  ],
+  [
+   71.92,
+   75.9,
+   "California burrito 34% is coming from our carneus"
+  ],
+  [
+   75.9,
+   79.32,
+   "sata fries and then in other we have our all our other"
+  ],
+  [
+   79.32,
+   83.18,
+   "menu items And that's making up that 17% Another thing"
+  ],
+  [
+   83.18,
+   87.36,
+   "we could do here is let's go to data And if you look"
+  ],
+  [
+   87.36,
+   87.92,
+   "at these colors,"
+  ],
+  [
+   87.92,
+   90.7,
+   "they're very close So maybe what we'll do is we'll"
+  ],
+  [
+   90.7,
+   93.78,
+   "change that to a dark blue and then maybe we'll make"
+  ],
+  [
+   93.78,
+   98.18,
+   "this like a purple And so now we can easily see that"
+  ],
+  [
+   98.18,
+   100.82,
+   "our California burrito and our carneus sata fries"
+  ],
+  [
+   100.82,
+   104.9,
+   "make up a majority of our orders Cheers"
+  ]
+ ]
+}

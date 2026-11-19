@@ -1,0 +1,1368 @@
+{
+ "source": "videos_en/008_Debutant_How_to_create_better_bar_charts_in_Metabase_readability_tips.mp4",
+ "duree": 105.47,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 9.8,
+   "texte_en": "What's up guys, so I did a post on how bar charts should help people compare values quickly, and so I'm going to show you how to create a bar chart in Metabase and how we can optimize for readability.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 10.24,
+   "fin": 17.38,
+   "texte_en": "So I'll come up here to New, and we'll go Question, let's go to our Sample Database, and we'll go to our Products table.",
+   "corrige_depuis_whisper": true,
+   "decoupe_mots": [
+    {
+     "t": 10.2,
+     "fin": 12.9,
+     "texte_en": "So I'll come up here to New, and we'll go Question,"
+    },
+    {
+     "t": 13.6,
+     "fin": 15.3,
+     "texte_en": "let's go to our Sample Database,"
+    },
+    {
+     "t": 15.5,
+     "fin": 17.4,
+     "texte_en": "and we'll go to our Products table."
+    }
+   ]
+  },
+  {
+   "t": 17.92,
+   "fin": 25.74,
+   "texte_en": "Next, for Summarize, let's do an Average of Price, and for Pick a column to group by, let's click Category and Visualize.",
+   "corrige_depuis_whisper": true,
+   "decoupe_mots": [
+    {
+     "t": 17.9,
+     "fin": 19.0,
+     "texte_en": "Next, for Summarize,"
+    },
+    {
+     "t": 19.2,
+     "fin": 21.1,
+     "texte_en": "let's do an Average of Price,"
+    },
+    {
+     "t": 21.6,
+     "fin": 23.5,
+     "texte_en": "and for Pick a column to group by,"
+    },
+    {
+     "t": 23.6,
+     "fin": 24.9,
+     "texte_en": "let's click Category"
+    },
+    {
+     "t": 24.6,
+     "fin": 25.7,
+     "texte_en": "and Visualize."
+    }
+   ]
+  },
+  {
+   "t": 25.74,
+   "fin": 32.94,
+   "texte_en": "So now we have a nice bar chart, but if I glance at this, it's hard for me to see the average price.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 33.26,
+   "fin": 41.26,
+   "texte_en": "The bars are really close in height, I have to come over here to the Y axis and compare, or I have to hover, so it takes a second to digest.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 41.74,
+   "fin": 42.98,
+   "texte_en": "So how can we optimize this?",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 43.36,
+   "fin": 51.82,
+   "texte_en": "Well I'm going to come here to Settings, and the first thing we'll do under Y axis, let's come over here to Formatting, and let's change this to a currency.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 51.82,
+   "fin": 59.32,
+   "texte_en": "Next, we'll go to Display, let's show values on data points, so you can see that's already looking better.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 59.76,
+   "fin": 88.54,
+   "texte_en": "Maybe we want to sort this, so we'll go to Editor, we'll go to Sort, we'll go to Average of Price, we'll hit Visualize, so this is looking good, and now that it's sorted, we have the value here, the Y axis is a little redundant, so we can come here to Settings, Axes, let's come down here to the Y axis, the Show label, we'll click that, and for Show lines and tick marks, we'll go ahead and hit Hide, and we'll hit Done.",
+   "corrige_depuis_whisper": true,
+   "decoupe_mots": [
+    {
+     "t": 59.8,
+     "fin": 61.2,
+     "texte_en": "Maybe we want to sort this,"
+    },
+    {
+     "t": 61.3,
+     "fin": 63.2,
+     "texte_en": "so we'll go to Editor,"
+    },
+    {
+     "t": 63.2,
+     "fin": 64.4,
+     "texte_en": "we'll go to Sort,"
+    },
+    {
+     "t": 64.6,
+     "fin": 66.0,
+     "texte_en": "we'll go to Average of Price,"
+    },
+    {
+     "t": 66.5,
+     "fin": 67.6,
+     "texte_en": "we'll hit Visualize,"
+    },
+    {
+     "t": 68.3,
+     "fin": 73.7,
+     "texte_en": "so this is looking good, and now that it's sorted, we have the value here,"
+    },
+    {
+     "t": 74.0,
+     "fin": 75.8,
+     "texte_en": "the Y axis is a little redundant,"
+    },
+    {
+     "t": 75.9,
+     "fin": 78.9,
+     "texte_en": "so we can come here to Settings,"
+    },
+    {
+     "t": 79.0,
+     "fin": 79.6,
+     "texte_en": "Axes,"
+    },
+    {
+     "t": 79.7,
+     "fin": 81.6,
+     "texte_en": "let's come down here to the Y axis,"
+    },
+    {
+     "t": 81.8,
+     "fin": 83.6,
+     "texte_en": "the Show label, we'll click that,"
+    },
+    {
+     "t": 83.8,
+     "fin": 86.0,
+     "texte_en": "and for Show lines and tick marks,"
+    },
+    {
+     "t": 86.1,
+     "fin": 87.7,
+     "texte_en": "we'll go ahead and hit Hide,"
+    },
+    {
+     "t": 87.9,
+     "fin": 88.7,
+     "texte_en": "and we'll hit Done."
+    }
+   ]
+  },
+  {
+   "t": 89.22,
+   "fin": 93.76,
+   "texte_en": "So now, at a quick glance, it's easy for me to see the average price by category.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 94.3,
+   "fin": 94.54,
+   "texte_en": "Cheers!",
+   "corrige_depuis_whisper": true,
+   "carte": "'Cheers!' à 94.3-94.54 avec signe de la main"
+  }
+ ],
+ "zooms": [
+  [
+   10.5,
+   11.0,
+   16.4,
+   17.0,
+   1.59
+  ],
+  [
+   18.0,
+   18.9,
+   25.1,
+   26.0,
+   1.52
+  ],
+  [
+   36.0,
+   36.7,
+   37.1,
+   37.75,
+   1.57
+  ],
+  [
+   38.6,
+   39.1,
+   39.8,
+   40.35,
+   1.51
+  ],
+  [
+   43.5,
+   44.1,
+   44.6,
+   45.25,
+   1.52
+  ],
+  [
+   47.25,
+   48.3,
+   51.4,
+   52.0,
+   1.59
+  ],
+  [
+   52.75,
+   53.6,
+   56.0,
+   56.75,
+   1.49
+  ],
+  [
+   60.5,
+   61.2,
+   61.8,
+   62.4,
+   1.54
+  ],
+  [
+   62.75,
+   63.5,
+   66.6,
+   67.4,
+   1.545
+  ],
+  [
+   72.25,
+   72.95,
+   73.65,
+   74.15,
+   1.53
+  ],
+  [
+   76.4,
+   77.2,
+   77.6,
+   78.2,
+   1.58
+  ],
+  [
+   78.5,
+   79.4,
+   87.5,
+   88.25,
+   1.52
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   1.0,
+   0.044
+  ],
+  [
+   0.0,
+   0.449
+  ],
+  [
+   -0.002,
+   0.265
+  ],
+  [
+   0.301,
+   0.42
+  ],
+  [
+   0.671,
+   0.953
+  ],
+  [
+   0.051,
+   0.177
+  ],
+  [
+   -0.012,
+   0.057
+  ],
+  [
+   1.0,
+   0.044
+  ],
+  [
+   -0.094,
+   1.011
+  ],
+  [
+   0.159,
+   0.046
+  ],
+  [
+   0.0,
+   0.954
+  ],
+  [
+   0.0,
+   0.196
+  ]
+ ],
+ "fondus": [
+  [
+   95.25,
+   97.0
+  ]
+ ],
+ "fenetre_ref": [
+  123,
+  145,
+  1674,
+  791
+ ],
+ "changements_ecran": [
+  12.6,
+  13.8,
+  16.6,
+  18.2,
+  20.2,
+  21.6,
+  24.0,
+  24.6,
+  25.4,
+  26.0,
+  36.2,
+  37.2,
+  38.0,
+  38.6,
+  39.2,
+  40.0,
+  45.0,
+  45.6,
+  49.0,
+  51.2,
+  52.0,
+  53.0,
+  53.6,
+  56.2,
+  57.0,
+  57.6,
+  58.2,
+  60.8,
+  61.4,
+  62.0,
+  63.0,
+  67.4,
+  71.8,
+  73.0,
+  73.8,
+  78.0,
+  88.0,
+  95.8
+ ],
+ "actions": [
+  {
+   "t_arrivee": 0.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "(aucune)",
+   "valeur": null,
+   "effet": "Accueil Metabase thème sombre, présentateur parle caméra ; curseur immobile (~1150,320)",
+   "phrase": 0,
+   "notes": "0-10.0 s ; premier mouvement du curseur ~10.1"
+  },
+  {
+   "t_arrivee": 10.8,
+   "t_clic": 11.1,
+   "type": "clic",
+   "cible": "Bouton bleu '+ New' (haut droite de la fenêtre, repos (1665,167))",
+   "valeur": null,
+   "effet": "menu déroulant : AI exploration / Question / SQL query / Dashboard / Document (visible à 11.25)",
+   "phrase": 1,
+   "notes": "arrivée ~10.75 (main), menu ouvert 11.25 ; zoom x1.59 entre 10.5 et 11.0"
+  },
+  {
+   "t_arrivee": 12.1,
+   "t_clic": 12.4,
+   "type": "clic",
+   "cible": "Entrée 'Question' du menu New (2e ligne, icône étoile ; repos ≈(1595,255))",
+   "valeur": null,
+   "effet": "page 'Pick your starting data' (chargement 12.5-13.0)",
+   "phrase": 1,
+   "notes": "le curseur passe d'abord sur 'AI exploration' (12.0) puis descend sur 'Question' (12.25)"
+  },
+  {
+   "t_arrivee": 13.75,
+   "t_clic": 14.1,
+   "type": "clic",
+   "cible": "Ligne 'Sample Database' dans la liste de bases du sélecteur 'Pick your starting data' > 'Data' (autres lignes : 'Our analytics', 'Browse all')",
+   "valeur": null,
+   "effet": "liste des tables (Loading… 14.25 ; Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews à 14.5) avec en-tête '< Sample Database'",
+   "phrase": 1,
+   "notes": "arrivée 13.75 (main) ; le curseur reste ~0.3 s sur la ligne"
+  },
+  {
+   "t_arrivee": 15.75,
+   "t_clic": 16.3,
+   "type": "clic",
+   "cible": "Entrée 'Products' dans la liste des tables de Sample Database",
+   "valeur": null,
+   "effet": "page de carnet (notebook) 'Products' (16.75) : Data, Filter ('Add filters to narrow your answer'), Summarize ('Pick a function or metric' / by / 'Pick a column to group by'), bouton 'Visualize'",
+   "phrase": 1,
+   "notes": "le curseur (flèche) descend de 'Sample Database' (14.75) sur Orders/People (15.0-15.5) puis main sur Products 15.75 ; clic ~16.3 ; page change 16.5"
+  },
+  {
+   "t_arrivee": 18.0,
+   "t_clic": 18.3,
+   "type": "clic",
+   "cible": "Pastille verte 'Pick a function or metric' (section Summarize)",
+   "valeur": null,
+   "effet": "liste 'Basic functions' : Count of rows, Sum of …, Average of …, Number of distinct values of …, Cumulative sum of …, Cumulative count of rows, Standard deviation of …, Minimum of …, Maximum of … ; Custom Expression ›",
+   "phrase": 2,
+   "notes": "liste visible dès 18.5"
+  },
+  {
+   "t_arrivee": 19.25,
+   "t_clic": 19.4,
+   "type": "clic",
+   "cible": "'Average of …' dans la liste Basic functions",
+   "valeur": null,
+   "effet": "sous-liste de colonnes : en-tête '< Average of …', champ 'Find…', groupe 'Products' : Price, Rating, … (visible 19.5-20.5)",
+   "phrase": 2,
+   "notes": "le curseur survole 'Number of distinct values' 19.25 avant ; surbrillance verte sur Average of"
+  },
+  {
+   "t_arrivee": 20.25,
+   "t_clic": 20.55,
+   "type": "clic",
+   "cible": "Colonne 'Price' (groupe Products)",
+   "valeur": null,
+   "effet": "pastille 'Average of Price ×' + bouton '+' dans Summarize (20.75)",
+   "phrase": 2,
+   "notes": ""
+  },
+  {
+   "t_arrivee": 21.75,
+   "t_clic": 22.1,
+   "type": "clic",
+   "cible": "Pastille 'Pick a column to group by' (à droite de 'by')",
+   "valeur": null,
+   "effet": "liste de colonnes Products : ID, Ean, Title, Category, Vendor, Price, Rating, Created At (22.25)",
+   "phrase": 2,
+   "notes": "le curseur est arrivé à 21.75 ; la liste s'ouvre 22.25"
+  },
+  {
+   "t_arrivee": 23.4,
+   "t_clic": 23.8,
+   "type": "clic",
+   "cible": "Colonne 'Category' dans la liste (icône T)",
+   "valeur": null,
+   "effet": "pastille 'Category ×' (24.0) ; une rangée de boutons apparaît sous Summarize : Filter, Summarize, Join data, Sort, Row limit, Custom column",
+   "phrase": 2,
+   "notes": "le curseur passe sur Price (23.0) puis Category (23.25-23.75)"
+  },
+  {
+   "t_arrivee": 24.75,
+   "t_clic": 25.0,
+   "type": "clic",
+   "cible": "Bouton bleu 'Visualize' (sous la rangée de boutons du carnet)",
+   "valeur": null,
+   "effet": "Metabase affiche le graphique en barres (25.25) : 4 barres violettes Doohickey, Gadget, Gizmo, Widget ; titre 'Average of Price by Category'",
+   "phrase": 2,
+   "notes": "arrivée 24.75 ; zoom sort 25.1-26.0"
+  },
+  {
+   "t_arrivee": 26.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur (flèche) immobile en bas du graphique (~1150,900) ; barres non étiquetées, Y 0-60",
+   "valeur": null,
+   "effet": "le présentateur commente : 'hard for me to see the average price'",
+   "phrase": 3,
+   "notes": "26.0-35.5"
+  },
+  {
+   "t_arrivee": 36.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Axe Y du graphique (à gauche, étiquettes 10-60 et titre 'Average of Price' ; repos ≈(184,447))",
+   "valeur": null,
+   "effet": "aucun effet visible (curseur sur l'axe, 36.0-37.7) ; zoom x1.57 centré (120,355)",
+   "phrase": 4,
+   "notes": "arrivée 36.0 en traversant depuis (1150,900)-(960,900) ; il reste jusqu'à ~37.7"
+  },
+  {
+   "t_arrivee": 38.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Barre 'Gadget' (2e barre, repos x 660-930 ; curseur ≈(680,430))",
+   "valeur": null,
+   "effet": "infobulle : 'Gadget / Average of Price 56.97' ; les autres barres s'assombrissent",
+   "phrase": 4,
+   "notes": "infobulle de 38.5 à 43.3 ; le curseur glisse un peu (820,540) à 40.25 ; zoom x1.51 39.0-39.8"
+  },
+  {
+   "t_arrivee": 43.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Barre 'Doohickey' (infobulle passagère)",
+   "valeur": null,
+   "effet": "infobulle 'Doohickey / Average of Price 52.04' 43.5",
+   "phrase": 5,
+   "notes": "le curseur traverse vers le bas-gauche"
+  },
+  {
+   "t_arrivee": 43.8,
+   "t_clic": 44.0,
+   "type": "clic",
+   "cible": "Icône engrenage à droite du bouton 'Visualization' (pied de la fenêtre, repos ≈(265,914)) = réglages de visualisation",
+   "valeur": null,
+   "effet": "panneau de réglages à gauche : onglets Data | Display | Axes, section X-axis (Category), Y-axis ('Average of Price' avec pastille violette et '…'), bouton 'Done' (44.25) ; graphique rétréci",
+   "phrase": 5,
+   "notes": "on voit le curseur main sur l'engrenage à 43.75-44.0 ; zoom entre 43.5 et 44.1 ; le présentateur dit 'settings'"
+  },
+  {
+   "t_arrivee": 45.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Bouton 'Done' puis zone vide du panneau, puis ligne Y-axis 'Average of Price'",
+   "valeur": null,
+   "effet": "aucun effet",
+   "phrase": 5,
+   "notes": "45.0-45.5 main sur Done (passage), 45.75-47.25 sur la ligne Y-axis"
+  },
+  {
+   "t_arrivee": 47.5,
+   "t_clic": 47.7,
+   "type": "clic",
+   "cible": "Icône '…' (trois points) à droite de la ligne Y-axis 'Average of Price' (repos ≈(461,454))",
+   "valeur": null,
+   "effet": "popover à deux onglets 'Style | Formatting' (Style : champ nom, 'Display type' 3 icônes ligne/aire/barre, 'Y-axis position' Auto/Left/Right)",
+   "phrase": 6,
+   "notes": "popover visible 47.75 ; zoom x1.59 point fixe (209,285) 47.25-51.4"
+  },
+  {
+   "t_arrivee": 48.5,
+   "t_clic": 48.8,
+   "type": "clic",
+   "cible": "Onglet 'Formatting' du popover",
+   "valeur": null,
+   "effet": "Formatting : Style [Normal] , Separator style [100,000.00], Number of decimal places, Multiply by a number, Add a prefix (placeholder $), Add a suffix (placeholder dollars)",
+   "phrase": 6,
+   "notes": "le curseur arrive à 48.5 (main sur l'onglet) ; contenu 49.0"
+  },
+  {
+   "t_arrivee": 49.5,
+   "t_clic": 49.9,
+   "type": "clic",
+   "cible": "Liste déroulante 'Style' (valeur 'Normal') dans Formatting",
+   "valeur": null,
+   "effet": "liste : Normal (surligné) / Percent / Scientific / Currency (50.0)",
+   "phrase": 6,
+   "notes": "arrivée 49.5 (main, un peu à droite du champ)"
+  },
+  {
+   "t_arrivee": 50.6,
+   "t_clic": 50.9,
+   "type": "clic",
+   "cible": "Option 'Currency' de la liste Style",
+   "valeur": null,
+   "effet": "Style=Currency ; apparaissent 'Unit of currency' (US Dollar), 'Currency label style' (Symbol ($) coché, Code (USD), Name (US dollars)), Separator style, Number of decimal places, Multiply by a number ; l'axe Y du graphique passe en $60.00…$10.00 (visible 51.75)",
+   "phrase": 6,
+   "notes": "le curseur passe ensuite sur les boutons radio (51.0-51.5) sans cliquer ; clic uniquement sur Currency"
+  },
+  {
+   "t_arrivee": 51.6,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Sortie du popover vers le bas-gauche puis remontée vers l'onglet 'Display' (en-tête du panneau)",
+   "valeur": null,
+   "effet": "popover Formatting toujours ouvert ; le graphique montre déjà les $",
+   "phrase": 7,
+   "notes": "trajet 51.5-52.75"
+  },
+  {
+   "t_arrivee": 52.75,
+   "t_clic": 53.0,
+   "type": "clic",
+   "cible": "Onglet 'Display' du panneau (Data | Display | Axes)",
+   "valeur": null,
+   "effet": "onglet Display : 'Goal line' (interrupteur off), 'Show values on data points' (off), 'Auto formatting' Auto/Compact/Full ; le popover Y-axis se ferme",
+   "phrase": 7,
+   "notes": "arrivée 52.75 ; contenu visible 53.25 ; zoom x1.49 53.0-56.0"
+  },
+  {
+   "t_arrivee": 54.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Flèche qui parcourt les libellés 'Goal line', 'Show values on data points', 'Auto formatting' / boutons Auto Compact Full",
+   "valeur": null,
+   "effet": "aucun effet ; curseur en flèche (hors zone cliquable) 54.0-55.3",
+   "phrase": 7,
+   "notes": ""
+  },
+  {
+   "t_arrivee": 55.5,
+   "t_clic": 55.65,
+   "type": "clic",
+   "cible": "Interrupteur 'Show values on data points' (Display)",
+   "valeur": null,
+   "effet": "interrupteur actif ; apparaît 'Values to show' [Some | All] ; étiquettes $52.04 / $56.97 / $55.59 / $57.58 sur les barres (55.75-56.0)",
+   "phrase": 7,
+   "notes": "main sur l'interrupteur dès 55.5"
+  },
+  {
+   "t_arrivee": 56.25,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Barres du graphique de gauche à droite (infobulles successives Doohickey, Gadget, Gizmo, Widget)",
+   "valeur": null,
+   "effet": "infobulles ; le curseur finit à droite (≈(1800,... ) Widget) 58.0 puis parqué ~(1330,640) jusqu'à 60.5",
+   "phrase": 7,
+   "notes": "56.25-58.5"
+  },
+  {
+   "t_arrivee": 61.0,
+   "t_clic": 61.3,
+   "type": "clic",
+   "cible": "Bouton 'Editor' dans la barre d'outils du haut (repos ≈(1555,221) ; à côté de Summarize)",
+   "valeur": null,
+   "effet": "bascule vers le carnet (éditeur) : zone Data/Summarize, boutons Filter/Summarize/Join data/Sort/Row limit/Custom column, 'Visualize' ; le bouton devient 'Visualization' en haut droite (61.5-62.5)",
+   "phrase": 8,
+   "notes": "arrivée 61.0 (main sur Editor) ; clic ~61.3 ; zoom x1.54 point fixe (1797,180) 60.5-62.4"
+  },
+  {
+   "t_arrivee": 62.9,
+   "t_clic": 63.1,
+   "type": "clic",
+   "cible": "Bouton 'Sort' (rangée sous Summarize, 4e : Filter, Summarize, Join data, Sort, Row limit, Custom column)",
+   "valeur": null,
+   "effet": "section 'Sort' avec bouton '+' et popover 'Find…' listant Products > Category, Average of Price (63.25)",
+   "phrase": 8,
+   "notes": "le curseur passe sur Visualize 62.5 puis Sort 62.9"
+  },
+  {
+   "t_arrivee": 64.5,
+   "t_clic": 64.8,
+   "type": "clic",
+   "cible": "Entrée 'Average of Price' dans le popover du Sort (liste : Category, Average of Price)",
+   "valeur": null,
+   "effet": "puce de tri '↑ Average of Price ×' (ascendant) ajoutée (65.0)",
+   "phrase": 8,
+   "notes": "surbrillance blanche de la ligne 64.5 ; Products/Category survolés avant"
+  },
+  {
+   "t_arrivee": 65.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Bouton 'Visualize' (passage)",
+   "valeur": null,
+   "effet": "aucun clic ; le curseur ressort vers la puce",
+   "phrase": 8,
+   "notes": "65.0-65.25 main sur Visualize"
+  },
+  {
+   "t_arrivee": 65.75,
+   "t_clic": 65.85,
+   "type": "clic",
+   "cible": "Flèche ↑ de la puce de tri '↑ Average of Price' (à gauche du libellé)",
+   "valeur": null,
+   "effet": "la flèche devient ↓ : tri descendant (66.25)",
+   "phrase": 8,
+   "notes": "vérifié par recadrage plein cadre 65.0/65.75/66.25 : ↑, ↑ (curseur dessus), ↓"
+  },
+  {
+   "t_arrivee": 66.5,
+   "t_clic": 66.6,
+   "type": "clic",
+   "cible": "Bouton 'Visualize' du carnet",
+   "valeur": null,
+   "effet": "'Doing science…' (66.75) puis graphique trié décroissant avec $ et étiquettes (67.0) : Widget $57.58, Gadget $56.97, Gizmo $55.59, Doohickey $52.04 ; axe Y $0-$60 encore visible",
+   "phrase": 8,
+   "notes": "le curseur était revenu sur Visualize à 66.25 (flèche) puis main 66.5"
+  },
+  {
+   "t_arrivee": 67.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur parqué hors fenêtre (sur le fond bleu, bas ~(960,1000)) puis (1250,950)",
+   "valeur": null,
+   "effet": "le présentateur commente ('looking good', 'sorted')",
+   "phrase": 8,
+   "notes": "67.5-71.5"
+  },
+  {
+   "t_arrivee": 71.75,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Barre 'Widget' (1re barre, ≈(430,710)) puis monte vers l'étiquette '$57.58' (72.0-72.5)",
+   "valeur": null,
+   "effet": "infobulle 'Widget / Average of Price $57.58' ; autres barres assombries",
+   "phrase": 8,
+   "notes": "zoom x1.53 72.5-73.7"
+  },
+  {
+   "t_arrivee": 73.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Étiquette de valeur '$56.97' de Gadget (73.0-73.4)",
+   "valeur": null,
+   "effet": "infobulle 'Gadget / Average of Price $56.97'",
+   "phrase": 8,
+   "notes": "'we have the value here'"
+  },
+  {
+   "t_arrivee": 74.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Axe Y à gauche du graphique (≈(180,700)) : le curseur s'y arrête 74.0-76.3",
+   "valeur": null,
+   "effet": "aucun effet ; (le présentateur : 'the Y axis is a little redundant')",
+   "phrase": 8,
+   "notes": "curseur en flèche, un petit tremblement 74.0"
+  },
+  {
+   "t_arrivee": 76.5,
+   "t_clic": 76.9,
+   "type": "clic",
+   "cible": "Engrenage de réglages à droite de 'Visualization' (pied de la fenêtre, repos ≈(265,914))",
+   "valeur": null,
+   "effet": "panneau de réglages (77.25) : Data | Display | Axes, X-axis Category, Y-axis Average of Price, Done",
+   "phrase": 8,
+   "notes": "arrivée 76.75 (main) ; panneau 77.25 ; zoom x1.58 76.4-77.6"
+  },
+  {
+   "t_arrivee": 78.2,
+   "t_clic": 78.35,
+   "type": "clic",
+   "cible": "Onglet 'Axes' du panneau (Data | Display | Axes)",
+   "valeur": null,
+   "effet": "panneau Axes : X-AXIS (Show label on, Label Category, Show lines and tick marks Show, Scale Ordinal grisé) puis Y-AXIS (Show label on, Label 'Average of Price', Auto y-axis range on, Scale Linear, Show lines and tick marks Show, Number of tick marks)",
+   "phrase": 8,
+   "notes": "contenu visible 78.5 ; zoom x1.52 point fixe (123,300) 78.5-87.5"
+  },
+  {
+   "t_arrivee": 79.25,
+   "t_clic": null,
+   "type": "defilement",
+   "cible": "Panneau de gauche 'Axes' (molette), flèche dans le panneau",
+   "valeur": null,
+   "effet": "le panneau défile d'environ 120 px (vers le Y-AXIS) 79.25-79.75 ; les étiquettes du graphique restent $60.00…",
+   "phrase": 8,
+   "notes": "'let's come down here to the Y axis' (79.7)"
+  },
+  {
+   "t_arrivee": 80.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Section Y-AXIS : flèche qui s'arrête près de 'Show label' (80.0-81.25)",
+   "valeur": null,
+   "effet": "aucun effet",
+   "phrase": 8,
+   "notes": ""
+  },
+  {
+   "t_arrivee": 81.5,
+   "t_clic": 82.35,
+   "type": "clic",
+   "cible": "Interrupteur 'Show label' de la section Y-AXIS",
+   "valeur": null,
+   "effet": "interrupteur désactivé (visible 82.5) : le champ 'Label' disparaît ; le titre vertical 'Average of Price' du graphique disparaît (82.75)",
+   "phrase": 8,
+   "notes": "L'ORIGINAL MARQUE UN TEMPS : main sur l'interrupteur dès 81.5, clic réel ~82.35 (toujours actif 82.25, éteint 82.5)"
+  },
+  {
+   "t_arrivee": 83.0,
+   "t_clic": null,
+   "type": "defilement",
+   "cible": "Panneau Axes (molette)",
+   "valeur": null,
+   "effet": "le panneau défile vers le bas ~90 px : 'Show lines and tick marks' + 'Number of tick marks' + 'Done' visibles (83.25-84.0)",
+   "phrase": 8,
+   "notes": "flèche à (640,465) 83.25"
+  },
+  {
+   "t_arrivee": 84.9,
+   "t_clic": 85.1,
+   "type": "clic",
+   "cible": "Liste déroulante 'Show lines and tick marks' de la section Y-AXIS (valeur 'Show')",
+   "valeur": null,
+   "effet": "liste : Hide / Show (Show surlignée) (85.25)",
+   "phrase": 8,
+   "notes": "arrivée 84.9 (main)"
+  },
+  {
+   "t_arrivee": 86.0,
+   "t_clic": 86.3,
+   "type": "clic",
+   "cible": "Option 'Hide' de la liste (en haut, au-dessus de Show)",
+   "valeur": null,
+   "effet": "Y-axis : 'Show lines and tick marks' = Hide ; le graphique perd ses graduations/grille (fin d'animation ~88.0)",
+   "phrase": 8,
+   "notes": "main sur Hide 86.0-86.25 ; valeur 'Hide' à 86.5"
+  },
+  {
+   "t_arrivee": 87.3,
+   "t_clic": 87.7,
+   "type": "clic",
+   "cible": "Bouton bleu 'Done' (bas du panneau de réglages, centré à gauche)",
+   "valeur": null,
+   "effet": "panneau fermé ; graphique final sans axe Y, 4 barres étiquetées (88.0)",
+   "phrase": 8,
+   "notes": "arrivée 87.25 (main sur Done), clic ~87.7 (le panneau s'efface 87.75-88.0)"
+  },
+  {
+   "t_arrivee": 88.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur (flèche) glisse vers le bas-centre (≈(1400,960) sur le fond bleu) puis reste parqué",
+   "valeur": null,
+   "effet": "résultat final : barres descendantes avec étiquettes $",
+   "phrase": 9,
+   "notes": "88.0-95.3 ; passage fugace sur la barre Gadget (tooltip 88.5)"
+  },
+  {
+   "t_arrivee": 93.3,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Présentateur fait un signe 'V' (face cam) ; aucune action Metabase",
+   "valeur": null,
+   "effet": "",
+   "phrase": 10,
+   "notes": "93.3-95.2"
+  }
+ ],
+ "phrases_note": "Texte corrigé à la main d'après l'écoute (Whisper : « Medbase », « bar chart ») ; libellés d'interface en majuscule initiale comme à l'écran. decoupe_mots[] = découpe fine par horodatage de mots Whisper (transcription_en.json) pour les phrases longues.",
+ "resolution": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "fenetre_ref_note": "[x, y, largeur, hauteur] en px de la vidéo, fenêtre Metabase AU REPOS (aucun zoom), mesurée sur les images 3 s et 27 s (pixels sombres) : x 123-1797, y 145-935 (1674x791), coins arrondis ~12 px, ombre portée, centrée. L'auto-détection de detecter_zooms.py ([56,0,1864,948]) est FAUSSE ici (ombre + face cam). La fenêtre contient uniquement l'application (pas de barre d'URL / d'onglets) ; thème SOMBRE de Metabase ; fond bleu uni (78,155,224).",
+ "fenetre_visible_px": [
+  123,
+  145
+ ],
+ "centres": [
+  [
+   1797,
+   180
+  ],
+  [
+   123,
+   500
+  ],
+  [
+   120,
+   355
+  ],
+  [
+   627,
+   477
+  ],
+  [
+   1246,
+   899
+  ],
+  [
+   209,
+   285
+  ],
+  [
+   103,
+   190
+  ],
+  [
+   1797,
+   180
+  ],
+  [
+   -35,
+   945
+  ],
+  [
+   390,
+   181
+  ],
+  [
+   123,
+   900
+  ],
+  [
+   123,
+   300
+  ]
+ ],
+ "zooms_note": "detecter_zooms.py est inutilisable (1 faux zoom couvrant 10-43 s, facteurs ~1.0) : la caméra de l'original zoome PRESQUE TOUT LE TEMPS (12 zooms ≈ x1.5 qui suivent le curseur, avec des panoramiques). Tous remesurés par appariement SIFT + estimateAffinePartial2D contre une image au repos du même écran (outil jetable /tmp/claude-0/zm.py, résultats travail/…/analyse/zf/*.json). centres = POINT FIXE du zoom en px de la vidéo (x' = f + s·(x-f)) ; valeurs hors fenêtre possibles (-35,945) = bord de l'écran. Facteur 1.49-1.59 (≈1.52 typique). Précision des instants d'entrée/sortie : ±0.25 s (vérifiés image par image à 4 i/s).",
+ "zooms_detail": [
+  {
+   "entree": [
+    10.5,
+    11.0
+   ],
+   "sortie": [
+    16.4,
+    17.0
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    1797,
+    180
+   ],
+   "centre_fenetre_ref": [
+    1.0,
+    0.044
+   ],
+   "contenu": "accueil -> New -> Question -> sélecteur de données ('Pick your starting data')",
+   "panoramiques": [
+    {
+     "de": 12.3,
+     "a": 13.0,
+     "point_fixe_de": [
+      1797,
+      180
+     ],
+     "point_fixe_a": [
+      123,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "entree": [
+    18.0,
+    18.9
+   ],
+   "sortie": [
+    25.1,
+    26.0
+   ],
+   "facteur": 1.52,
+   "point_fixe_px": [
+    123,
+    500
+   ],
+   "centre_fenetre_ref": [
+    0.0,
+    0.449
+   ],
+   "contenu": "carnet : Summarize / group by / Visualize",
+   "panoramiques": [
+    {
+     "de": 21.0,
+     "a": 22.0,
+     "point_fixe_de": [
+      123,
+      500
+     ],
+     "point_fixe_a": [
+      293,
+      712
+     ]
+    }
+   ]
+  },
+  {
+   "entree": [
+    36.0,
+    36.7
+   ],
+   "sortie": [
+    37.1,
+    37.75
+   ],
+   "facteur": 1.57,
+   "point_fixe_px": [
+    120,
+    355
+   ],
+   "centre_fenetre_ref": [
+    -0.002,
+    0.265
+   ],
+   "contenu": "axe Y du graphique (curseur sur l'axe)",
+   "panoramiques": []
+  },
+  {
+   "entree": [
+    38.6,
+    39.1
+   ],
+   "sortie": [
+    39.8,
+    40.35
+   ],
+   "facteur": 1.51,
+   "point_fixe_px": [
+    627,
+    477
+   ],
+   "centre_fenetre_ref": [
+    0.301,
+    0.42
+   ],
+   "contenu": "survol de la barre Gadget + infobulle",
+   "panoramiques": []
+  },
+  {
+   "entree": [
+    43.5,
+    44.1
+   ],
+   "sortie": [
+    44.6,
+    45.25
+   ],
+   "facteur": 1.52,
+   "point_fixe_px": [
+    1246,
+    899
+   ],
+   "centre_fenetre_ref": [
+    0.671,
+    0.953
+   ],
+   "contenu": "clic sur l'engrenage Visualization -> panneau de réglages",
+   "panoramiques": []
+  },
+  {
+   "entree": [
+    47.25,
+    48.3
+   ],
+   "sortie": [
+    51.4,
+    52.0
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    209,
+    285
+   ],
+   "centre_fenetre_ref": [
+    0.051,
+    0.177
+   ],
+   "contenu": "panneau Data : fenêtre du Y-axis (Style/Formatting -> Currency)",
+   "panoramiques": []
+  },
+  {
+   "entree": [
+    52.75,
+    53.6
+   ],
+   "sortie": [
+    56.0,
+    56.75
+   ],
+   "facteur": 1.49,
+   "point_fixe_px": [
+    103,
+    190
+   ],
+   "centre_fenetre_ref": [
+    -0.012,
+    0.057
+   ],
+   "contenu": "onglet Display : Show values on data points",
+   "panoramiques": [
+    {
+     "de": 56.0,
+     "a": 56.5,
+     "point_fixe_de": [
+      103,
+      190
+     ],
+     "point_fixe_a": [
+      163,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "entree": [
+    60.5,
+    61.2
+   ],
+   "sortie": [
+    61.8,
+    62.4
+   ],
+   "facteur": 1.54,
+   "point_fixe_px": [
+    1797,
+    180
+   ],
+   "centre_fenetre_ref": [
+    1.0,
+    0.044
+   ],
+   "contenu": "bouton Editor (haut droite)",
+   "panoramiques": []
+  },
+  {
+   "entree": [
+    62.75,
+    63.5
+   ],
+   "sortie": [
+    66.6,
+    67.4
+   ],
+   "facteur": 1.545,
+   "point_fixe_px": [
+    -35,
+    945
+   ],
+   "centre_fenetre_ref": [
+    -0.094,
+    1.011
+   ],
+   "contenu": "carnet : Sort -> Average of Price -> sens -> Visualize",
+   "panoramiques": [
+    {
+     "de": 66.6,
+     "a": 67.4,
+     "point_fixe_de": [
+      -35,
+      945
+     ],
+     "point_fixe_a": [
+      123,
+      878
+     ]
+    }
+   ]
+  },
+  {
+   "entree": [
+    72.25,
+    72.95
+   ],
+   "sortie": [
+    73.65,
+    74.15
+   ],
+   "facteur": 1.53,
+   "point_fixe_px": [
+    390,
+    181
+   ],
+   "centre_fenetre_ref": [
+    0.159,
+    0.046
+   ],
+   "contenu": "étiquettes de valeur et infobulle Widget/Gadget",
+   "panoramiques": [
+    {
+     "de": 73.3,
+     "a": 73.6,
+     "point_fixe_de": [
+      390,
+      181
+     ],
+     "point_fixe_a": [
+      493,
+      315
+     ]
+    }
+   ]
+  },
+  {
+   "entree": [
+    76.4,
+    77.2
+   ],
+   "sortie": [
+    77.6,
+    78.2
+   ],
+   "facteur": 1.58,
+   "point_fixe_px": [
+    123,
+    900
+   ],
+   "centre_fenetre_ref": [
+    0.0,
+    0.954
+   ],
+   "contenu": "engrenage Visualization (bas gauche) -> panneau",
+   "panoramiques": []
+  },
+  {
+   "entree": [
+    78.5,
+    79.4
+   ],
+   "sortie": [
+    87.5,
+    88.25
+   ],
+   "facteur": 1.52,
+   "point_fixe_px": [
+    123,
+    300
+   ],
+   "centre_fenetre_ref": [
+    0.0,
+    0.196
+   ],
+   "contenu": "onglet Axes : Show label Y, Show lines and tick marks, Done",
+   "panoramiques": [
+    {
+     "de": 83.5,
+     "a": 84.5,
+     "point_fixe_de": [
+      123,
+      300
+     ],
+     "point_fixe_a": [
+      195,
+      880
+     ]
+    }
+   ]
+  }
+ ],
+ "zooms_ecartes": [
+  "detecter_zooms.py : [10.6,11.0,43.6,43.8,x1.0] (faux : fenêtre qui bouge/face cam) ; [47.3,…,66.8,x1.006] ; [72.4,…,76.5,x1.005] ; [95.3,…,105.3] (carte de fin) — tous faux"
+ ],
+ "fondus_note": "Pas de fondu au début (première image = accueil Metabase au repos). 95.25 : image floue (flou gaussien) puis creux de luminosité ~95.4-95.65 (noir) et fondu vers le fond clair de la carte de fin 95.65-97.0 (titre 'Thanks for watching!' apparaît ~96.2). detecter_zooms/storyboard.py ne le voient pas correctement.",
+ "coupes": [
+  {
+   "t": 95.5,
+   "type": "transition vers la carte de fin (flou + noir + fondu)"
+  },
+  {
+   "t": 12.5,
+   "type": "changement de page non coupé : Home -> 'Pick your starting data' (chargement ~12.5-13.0, la caméra est zoomée)"
+  }
+ ],
+ "face_cam": {
+  "present": "0 -> 95.3 s",
+  "forme": "bulle ronde sans cadre, bas-droite, diamètre ≈290 px au repos centrée (1720,880) ; rétrécit à ≈210 px et glisse vers (1760,920) pendant les zooms (mouvement lié au zoom de la caméra)",
+  "plein_cadre": false,
+  "note": "Le présentateur parle caméra (geste 'V' vers 93.5-95.2). Elle masque le coin bas-droit de la fenêtre : la 4e barre (Widget/Doohickey) et son étiquette sont partiellement cachées. À reproduire telle quelle (rien à rejouer dans Metabase) ou omettre."
+ },
+ "face_cam_seule": null,
+ "titres": [],
+ "titres_note": "AUCUNE carte titre ni incrustation de texte en début de vidéo (contrairement à 004/005).",
+ "incrustations_graphiques": [],
+ "carte_fin": {
+  "debut": 95.65,
+  "fin": 105.47,
+  "description": "Fond clair bleuté (≈225,240,252) avec silhouette de phare/collines Metabase en filigrane ; titre 'Thanks for watching!' (bleu marine, gras, centre-droit haut) ; un cercle blanc vide à gauche avec la mention manuscrite 'Subscribe' + flèche (emplacement du logo de chaîne) ; un rectangle blanc vide à droite (emplacement de vidéo suggérée). Statique de 97.0 à la fin. Pas de voix, pas de musique mesurée.",
+  "a_traduire": "'Thanks for watching!' et 'Subscribe' (texte d'habillage anglais, pas de l'interface Metabase)"
+ },
+ "curseur": {
+  "type": "curseur macOS blanc à contour noir : flèche, et main ('pointer') sur éléments cliquables ; traîné flou sur déplacements rapides",
+  "masque": false,
+  "note": "Le curseur reste dans le cadre toute la vidéo ; parqué hors fenêtre (sur le fond bleu, bas) 67.5-71.5 et 89-95.3."
+ },
+ "ecran_depart": {
+  "t0": 0.0,
+  "page": "Accueil Metabase (/), thème sombre, barre latérale ouverte",
+  "description": "Fenêtre au repos (123,145,1674,791). Bandeau haut : hamburger + logo, champ 'Search…' (1493,166), bouton bleu '+ New' (1665,167), icône 'écran', engrenage. Barre latérale : Home (actif), GETTING STARTED (Add your data, How to use Metabase, Examples), COLLECTIONS (Our analytics, Your personal collection, Usage analytics ▸), DATA (Databases, Models, Metrics), Trash. Centre : mascotte + 'Good to see you, Matthew', 'Try out these sample x-rays to see what Metabase can do.' puis 2 rangées de tuiles (A summary of Accounts / A glance at People / A summary of Orders / A look at Analytic Events ; Some insights about Products / Some insights about Feedback / A look at Invoices / A glance at Reviews / Metabase tips), illustration phare, lien 'Customize' en haut à droite. Curseur immobile (≈1150,320) jusqu'à ~10.0 ; le présentateur parle de 0 à 9.8 (intro)."
+ },
+ "objets_existants": [],
+ "objets_existants_note": "Aucune question/tableau de bord préexistant n'est ouvert : tout est créé en direct (question ad hoc non enregistrée, jamais sauvegardée : le bouton 'Save' reste visible, titre auto 'Average of Price by Category'). Seul prérequis : Sample Database standard (table Products, 200 lignes) et un utilisateur au prénom Matthew (salutation d'accueil ; en FR 'Matthew' peut rester si le compte porte ce prénom).",
+ "donnees": {
+  "base": "Sample Database",
+  "table": "Products (200 lignes ; colonnes ID, Ean, Title, Category, Vendor, Price, Rating, Created At)",
+  "requete": "notebook : Data=Products ; Filter=aucun ; Summarize=Average of Price ; by=Category (sans regroupement temporel) ; Sort (ajouté à 64.8 s)=Average of Price, sens inversé en DESCENDANT à ~65.85 s ; pas de Row limit, pas de Custom column",
+  "type_graphique": "Bar (barres verticales) choisi automatiquement par Metabase à la visualisation ; une seule série (couleur violette ≈ #A889C8 mesurée RGB 171,137,200 ; sur l'original ce n'est pas le bleu par défaut — couleur de série personnalisée ou thème ; incertain)",
+  "valeurs_moyennes_prix": {
+   "Doohickey": 52.04,
+   "Gadget": 56.97,
+   "Gizmo": 55.59,
+   "Widget": 57.58
+  },
+  "ordre_initial_x": [
+   "Doohickey",
+   "Gadget",
+   "Gizmo",
+   "Widget"
+  ],
+  "ordre_final_x": [
+   "Widget",
+   "Gadget",
+   "Gizmo",
+   "Doohickey"
+  ],
+  "axes_initiaux": "Y 0 à 60, graduations 10, titre 'Average of Price' (vertical, gauche), X titre 'Category', grille horizontale visible, ticks Y sans '$' ; infobulle au survol : '<Catégorie> / Average of Price / 56.97'",
+  "titre_question": "Average of Price by Category (titre auto, non enregistré) ; sous-titre 'Sample Database / Products'",
+  "barre_outils": "Filter, Summarize, Editor (3 boutons à cadre), icônes rafraîchir / partager(sortie) / (écran), lien 'Save' ; pied : bouton 'Visualization' + engrenage (réglages), commutateur Table/Graphique centré",
+  "reglages_modifies": [
+   {
+    "ordre": 1,
+    "onglet": "Data > Y-axis > 'Average of Price' (…)",
+    "fenetre": "Style | Formatting",
+    "option": "Formatting > Style",
+    "avant": "Normal",
+    "apres": "Currency",
+    "sous_options_visibles": "Unit of currency=US Dollar ; Currency label style=Symbol ($) [défaut, + Code (USD), Name (US dollars)] ; Separator style=100,000.00 ; Number of decimal places (placeholder 1) ; Multiply by a number ; Add a prefix ; Add a suffix ; options de Style : Normal / Percent / Scientific / Currency",
+    "effet": "axe Y et infobulle en dollars : $60.00, $50.00 … ; plus tard étiquettes $52.04"
+   },
+   {
+    "ordre": 2,
+    "onglet": "Display",
+    "option": "Show values on data points",
+    "avant": "désactivé",
+    "apres": "activé (apparaît alors 'Values to show' : Some | All, défaut Some ; 'Auto formatting' : Auto | Compact | Full, défaut Auto)",
+    "effet": "étiquettes $52.04 / $56.97 / $55.59 / $57.58 au-dessus des barres",
+    "autres_options_display": "Goal line (interrupteur, inchangé, désactivé)"
+   },
+   {
+    "ordre": 3,
+    "onglet": "(notebook) Sort",
+    "option": "Sort : Average of Price",
+    "avant": "aucun tri",
+    "apres": "tri DESCENDANT sur Average of Price (la puce montre d'abord ↑ puis ↓ après un clic sur sa flèche)",
+    "effet": "barres Widget 57.58 > Gadget 56.97 > Gizmo 55.59 > Doohickey 52.04"
+   },
+   {
+    "ordre": 4,
+    "onglet": "Axes > Y-AXIS",
+    "option": "Show label",
+    "avant": "activé (Label 'Average of Price')",
+    "apres": "désactivé (les champs Label disparaissent ; 'Auto y-axis range' activé et 'Scale' Linear restent)",
+    "effet": "titre vertical 'Average of Price' disparaît"
+   },
+   {
+    "ordre": 5,
+    "onglet": "Axes > Y-AXIS",
+    "option": "Show lines and tick marks",
+    "avant": "Show",
+    "apres": "Hide (liste : Hide | Show)",
+    "effet": "plus de graduations ni de libellés $ ni de grille horizontale ; reste une ligne de base sous les barres"
+   }
+  ],
+  "reglages_axes_non_modifies": "X-AXIS : Show label activé, Label 'Category', Show lines and tick marks 'Show', Scale 'Ordinal' (grisé) ; Y-AXIS : Auto y-axis range activé, Scale 'Linear', Number of tick marks (auto, vide)",
+  "etat_final": "Pas d'axe Y ; 4 barres violettes descendantes avec étiquettes en dollars ; X : Widget, Gadget, Gizmo, Doohickey ('Doohi…' coupé par la face cam) ; panneau de réglages fermé (bouton Done)"
+ },
+ "remarques": [
+  "La caméra zoome ~12 fois à x1.5 en suivant le curseur : un scénario Playwright doit placer les éléments aux mêmes endroits/instants ; le compositeur reproduira les zooms avec les points fixes ci-dessus (zoom_point_fixe: true).",
+  "Les actions du carnet (Summarize, group by, Sort) et du panneau de réglages (Data/Display/Axes) existent dans l'interface Metabase actuelle ; l'étape 'Pick your starting data' (sélecteur plein écran) et le menu New (AI exploration, Question, SQL query, Dashboard, Document) sont ceux de la version filmée : à vérifier sur la version cible (0.65.x).",
+  "Le thème sombre est visible partout : il faut un compte/instance en thème sombre (réglage d'apparence de l'utilisateur) pour que l'image FR soit identique.",
+  "Vérifier que le Sort descendant est bien obtenu par un second clic sur la flèche de la puce après l'ajout (ou ajouter le tri puis l'inverser).",
+  "Pas de coupe, pas de saut de montage dans la partie Metabase : une seule prise continue 0-95.3 s ; la voix (parole du présentateur) couvre tout, sans silence long hors 94.6-95.3."
+ ],
+ "verification": "Chaque phrase correspond à une action ou un état visible (voir champ phrase de chaque action) ; instants relevés à 4 i/s (±0.25 s) ; clic non vu directement = instant où l'effet apparaît moins ~0.1-0.25 s.",
+ "_doc": "actions[] = {t_arrivee, t_clic, type: clic|survol|saisie|glisser|attente|defilement, cible (libellé EN exact + position px 1920x1080 au repos quand mesurée), valeur, effet, phrase (indice dans phrases[]), notes}. t_arrivee = arrivée du curseur sur la cible ; t_clic = instant du clic (None si pas de clic). zooms = [debut_entree, fin_entree, debut_sortie, fin_sortie, facteur] ; centres = point fixe px ; centres_fenetre = point fixe normalisé dans fenetre_ref."
+}

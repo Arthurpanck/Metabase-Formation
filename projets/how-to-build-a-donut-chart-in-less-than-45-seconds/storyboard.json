@@ -1,0 +1,703 @@
+{
+ "source": "videos_en/010_Debutant_How_to_build_a_donut_chart_in_less_than_45_seconds.mp4",
+ "duree": 40.05,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 3.36,
+   "texte_en": "How to build a donut chart in less than 45 seconds."
+  },
+  {
+   "t": 4.26,
+   "fin": 9.2,
+   "texte_en": "Let's start by going to New, Question, we are going to click the orders model."
+  },
+  {
+   "t": 9.58,
+   "fin": 16.1,
+   "texte_en": "For summarize, let's do a sum of Sales, pick a column to group by, we'll say region, and we'll click visualize."
+  },
+  {
+   "t": 16.8,
+   "fin": 20.52,
+   "texte_en": "Next, let's come down here to visualization, and we're going to change this to a pie."
+  },
+  {
+   "t": 21.02,
+   "fin": 29.32,
+   "texte_en": "We'll come in here to the settings, under sum of Sales, let's change this to a currency, and decimal places we'll put zero."
+  },
+  {
+   "t": 29.32,
+   "fin": 35.96,
+   "texte_en": "Next, let's go to the display, we'll show labels, and now we have a beautiful donut chart."
+  },
+  {
+   "t": 36.44,
+   "fin": 36.66,
+   "texte_en": "Cheers!",
+   "corrige_depuis_whisper": true
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1080,
+  1690
+ ],
+ "changements_ecran": [
+  0.2,
+  0.8,
+  1.6,
+  2.2,
+  3.0,
+  3.6,
+  4.8,
+  6.6,
+  7.2,
+  8.2,
+  9.6,
+  10.6,
+  11.6,
+  12.4,
+  13.2,
+  15.0,
+  19.8,
+  20.8,
+  28.0,
+  28.6,
+  33.2,
+  34.0,
+  34.6,
+  37.6
+ ],
+ "actions": [
+  {
+   "t_arrivee": 4.8,
+   "t_clic": 5.15,
+   "t": 4.8,
+   "type": "clic",
+   "cible": "bouton « + New » (bleu), coin haut-droit de la barre supérieure",
+   "ecran": "Accueil Metabase (« Good to see you, Matthew », cartes « A look at Orders… »)",
+   "phrase": 1,
+   "note": "curseur main sur New dès 4,8 s, menu ouvert à 5,25 s ; Whisper « new » à 5,18 s"
+  },
+  {
+   "t_arrivee": 6.3,
+   "t_clic": 6.45,
+   "t": 6.3,
+   "type": "clic",
+   "cible": "entrée « Question » (1re ligne du menu New : Question, SQL query, Dashboard, Collection, Model, Metric)",
+   "ecran": "Menu New ouvert",
+   "phrase": 1,
+   "note": "le curseur repasse par « SQL query » à 5,75-6,25 s ; voile gris à 6,5 s, fenêtre « Pick your starting data » à 6,75 s"
+  },
+  {
+   "t_arrivee": 7.75,
+   "t_clic": 8.05,
+   "t": 7.75,
+   "type": "clic",
+   "cible": "ligne « Orders » (1re ligne sous « Tables », chemin « Matthew Hefferon's Personal Collection »), partie gauche de la fenêtre",
+   "ecran": "Fenêtre « Pick your starting data » (onglets Recents/Models/Metrics/Tables/Saved questions)",
+   "phrase": 1,
+   "note": "curseur « occupé » (sablier/rond) à 7,25-7,5 s pendant le chargement ; éditeur ouvert à 8,25 s ; le clic précède la parole « orders model » (8,5 s)"
+  },
+  {
+   "t_arrivee": 9.0,
+   "t_clic": 9.35,
+   "t": 9.0,
+   "type": "clic",
+   "cible": "pastille verte « Pick a function or metric » (étape Summarize), moitié gauche",
+   "ecran": "Éditeur de question (Data : Orders / Filter / Summarize / bouton Visualize)",
+   "phrase": 2,
+   "note": "menu ouvert à 9,5 s (le clic est avant le mot « summarize » 9,58 s)"
+  },
+  {
+   "t_arrivee": 10.25,
+   "t_clic": 10.45,
+   "t": 10.25,
+   "type": "clic",
+   "cible": "entrée « Sum of… » du menu Basic functions (Count of rows, Sum of…, Average of…, Number of distinct values of…, Cumulative sum of…, …)",
+   "ecran": "Menu des fonctions (zoom 1,66 en haut à gauche)",
+   "phrase": 2,
+   "note": "survol de la ligne dès 10,25 s ; sous-menu « Sum of… / Orders » ouvert à 10,5 s"
+  },
+  {
+   "t_arrivee": 11.25,
+   "t_clic": 11.65,
+   "t": 11.25,
+   "type": "clic",
+   "cible": "colonne « Sales » du sous-menu Orders (Row ID, Sales, Quantity, Discount, Profit)",
+   "ecran": "Sous-menu « Sum of… » (Row ID survolé 10,5-11,0 s, Sales survolé dès 11,25 s)",
+   "phrase": 2,
+   "note": "pastille « Sum of Sales » à 11,75 s ; titre « Sum of Sales » en haut à gauche"
+  },
+  {
+   "t_arrivee": 12.25,
+   "t_clic": 12.65,
+   "t": 12.25,
+   "type": "clic",
+   "cible": "pastille verte « Pick a column to group by » (après « by »), moitié droite de l'étape Summarize",
+   "ecran": "Éditeur (étape Summarize remplie : Sum of Sales)",
+   "phrase": 2,
+   "note": "curseur occupé à 12,0 s ; menu ouvert à 12,75 s"
+  },
+  {
+   "t_arrivee": 14.25,
+   "t_clic": 14.35,
+   "t": 14.25,
+   "type": "clic",
+   "cible": "colonne « Region » dans la liste (_mb_row_id, Row ID, Order ID, Order Date, Ship Date, Ship Mode, Customer ID, Customer Name, Segment, Country, City, State, Postal Code, Region, Product ID, Category, Sub-Category, Product Name, Sales, Quantity, Discount, Profit)",
+   "ecran": "Menu de regroupement (zoom 1,66)",
+   "phrase": 2,
+   "note": "survols : Ship Mode 13,75 s, Postal Code 14,0 s, Region 14,25 s ; pastille « Region » à 14,5 s"
+  },
+  {
+   "t_arrivee": 15.1,
+   "t_clic": 15.3,
+   "t": 15.1,
+   "type": "clic",
+   "cible": "bouton bleu « Visualize » sous l'éditeur, partie gauche",
+   "ecran": "Éditeur complet (Sum of Sales par Region, rangée Filters / Summarize / Join data / Sort / Row limit / Custom column)",
+   "phrase": 2,
+   "note": "le curseur descend de 14,5 à 15,1 s ; « Doing science… » à 15,5 s ; tableau à 15,7 s"
+  },
+  {
+   "t_arrivee": 17.5,
+   "t_clic": 18.1,
+   "t": 17.5,
+   "type": "clic",
+   "cible": "bouton « Visualization » (petit bouton bleu avec roue dentée), tout en bas à gauche de la page de résultats",
+   "ecran": "Résultats en tableau (Region / Sum of Sales : Central, East, South, West)",
+   "phrase": 3,
+   "note": "curseur lent, balayage en diagonale à 15,6-17,3 s ; panneau de types de graphiques ouvert à 18,25 s ; le clic suit l'arrivée de ~0,6 s"
+  },
+  {
+   "t_arrivee": 19.2,
+   "t_clic": 19.6,
+   "t": 19.2,
+   "type": "clic",
+   "cible": "icône « Pie » (4e de la 1re rangée : Table, Bar, Line, Pie ; 2e rangée Row, Area, Combo, Pivot Table ; 3e Funnel, Detail, Map, Scatter ; 4e Waterfall ; OTHER CHARTS : Number, Trend, Gauge, Progress, Sankey)",
+   "ecran": "Panneau de types de graphiques",
+   "phrase": 3,
+   "note": "mouvement du curseur flou à 18,5-18,75 s ; survol surligné 19,25 s ; anneau affiché à 19,75 s (total « 2,297,200.86 TOTAL » au centre)"
+  },
+  {
+   "t_arrivee": 21.25,
+   "t_clic": 21.65,
+   "t": 21.25,
+   "type": "clic",
+   "cible": "petite roue dentée en haut à droite de l'icône Pie",
+   "ecran": "Panneau de types de graphiques (graphique Pie sélectionné)",
+   "phrase": 4,
+   "note": "le curseur reste sur l'icône Pie de 19,75 à 21,0 s ; panneau « Pie options » (onglets Data / Display ; Measure : Sum of Sales ; Inner Ring : Region ; West, East, Central, South) à 21,75 s"
+  },
+  {
+   "t_arrivee": 23.4,
+   "t_clic": 23.6,
+   "t": 23.4,
+   "type": "clic",
+   "cible": "« ⋯ » à droite de « Sum of Sales » (rubrique Measure)",
+   "ecran": "Pie options > Data",
+   "phrase": 4,
+   "note": "curseur main à 23,5 s ; fenêtre de format ouverte à 23,75 s (Style / Separator style / Number of decimal places / Multiply by a number / Add a prefix / Add a suffix)"
+  },
+  {
+   "t_arrivee": 24.55,
+   "t_clic": 24.65,
+   "t": 24.55,
+   "type": "clic",
+   "cible": "liste déroulante « Style » (valeur « Normal »), tout en haut de la fenêtre de format",
+   "ecran": "Fenêtre de format de « Sum of Sales »",
+   "phrase": 4,
+   "note": "liste ouverte à 24,75 s : Normal / Percent / Scientific / Currency"
+  },
+  {
+   "t_arrivee": 25.45,
+   "t_clic": 25.95,
+   "t": 25.45,
+   "type": "clic",
+   "cible": "option « Currency » (4e et dernière de la liste Style)",
+   "ecran": "Liste Style ouverte (Scientific survolé à 25,25 s)",
+   "phrase": 4,
+   "note": "Currency affiché à 26,0 s ; total « $2,297,200.86 » dès 26,0 s ; champs Unit of currency = US Dollar, Currency label style = Symbol ($) (déjà coché) / Code (USD) / Name (US dollars)"
+  },
+  {
+   "t_arrivee": 27.25,
+   "t_clic": 27.6,
+   "t": 27.25,
+   "type": "clic",
+   "cible": "champ « Number of decimal places » (valeur grisée « 1 »)",
+   "ecran": "Fenêtre de format, style Currency",
+   "phrase": 4,
+   "note": "curseur en I à 27,5 s ; champ actif à 27,75 s"
+  },
+  {
+   "t_arrivee": 27.75,
+   "t_clic": 28.3,
+   "t": 27.75,
+   "type": "saisie",
+   "cible": "champ « Number of decimal places » : taper « 0 »",
+   "ecran": "Fenêtre de format, style Currency",
+   "phrase": 4,
+   "note": "valeur « 0 » lue à 28,5 s ; instant exact de frappe incertain (27,75-28,5 s) ; le total du centre ne change qu'à 30,75 s (à la fermeture de la fenêtre)"
+  },
+  {
+   "t_arrivee": 30.0,
+   "t_clic": 30.65,
+   "t": 30.0,
+   "type": "clic",
+   "cible": "onglet « Display » (à droite de « Data », sous « Pie options »)",
+   "ecran": "Pie options > Data, fenêtre de format encore ouverte",
+   "phrase": 5,
+   "note": "main sur Display dès 30,0 s ; la fenêtre se ferme et l'onglet Display s'affiche à 30,75 s ; total « $2,297,201 » à ce moment"
+  },
+  {
+   "t_arrivee": 31.75,
+   "t_clic": 32.15,
+   "t": 31.75,
+   "type": "clic",
+   "cible": "interrupteur « Show labels » (3e de : Show legend, Show total, Show labels), bord droit de la colonne de réglages",
+   "ecran": "Pie options > Display (Show legend ON, Show total ON, Show labels OFF ; Show percentages : Off / In legend (choisi) / On the chart / Both ; Number of decimal places ; Minimum slice percentage 2.5)",
+   "phrase": 5,
+   "note": "étiquettes West / East / Central / South visibles sur l'anneau à 32,25 s"
+  },
+  {
+   "t_arrivee": 33.25,
+   "t_clic": 33.25,
+   "t": 33.25,
+   "type": "survol",
+   "cible": "part « West » de l'anneau (violet), juste à droite de 12 h, au bord haut",
+   "ecran": "Graphique en anneau avec étiquettes",
+   "phrase": 6,
+   "note": "flèche (curseur normal) ; sur South à 33,0 s (centre « $391,722 South ») puis sur West à 33,25 s (centre « $725,458 West » + infobulle Region) ; reste immobile jusqu'à 37,5 s"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "camera": [
+  {
+   "id": "C0",
+   "t_debut": 0.0,
+   "t_fin": 3.65,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre vertical (homme barbu, casque, fond bleu dégradé cyan), cadrage poitrine-visage ; aucune interface"
+  },
+  {
+   "id": "C1",
+   "t_debut": 3.65,
+   "t_fin": 4.1,
+   "type": "fondu_enchaine",
+   "description": "Fondu enchaîné face cam -> écran : à 3,75 s les deux sont mélangés (≈50 %), à 4,0 s l'écran est net ; différence d'images ≈31 constante de 3,7 à 4,0 s (fondu linéaire, pas une coupe) ; la bulle ronde de face cam apparaît pendant ce fondu"
+  },
+  {
+   "id": "C2",
+   "t_debut": 4.1,
+   "t_fin": 4.75,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "largeur_visible_fenetre": 1.0,
+   "description": "Plan large : toute la fenêtre Metabase (accueil, titre « Good to see you, Matthew », illustration de phare en bas), fond bleu uni rgb(79,156,226) autour. Fenêtre à x 58-1024 px, y 159-1761 px du cadre 1080x1920 (966 x 1602 px, rapport 0,60), coins arrondis + ombre"
+  },
+  {
+   "id": "C3",
+   "t_debut": 4.75,
+   "t_fin": 5.5,
+   "type": "zoom",
+   "de": 1.0,
+   "vers": 1.66,
+   "description": "Zoom avant vers le coin haut-droit de la fenêtre (bouton New au centre-haut du cadre) ; différence max à 4,9 s ; fin ≈5,5 s"
+  },
+  {
+   "id": "C4",
+   "t_debut": 5.5,
+   "t_fin": 6.5,
+   "type": "plan_fixe",
+   "zoom": 1.66,
+   "largeur_visible_fenetre": 0.67,
+   "description": "Coin haut-droit : bord droit de la fenêtre (+ ~34 px de fond bleu), barre « Search / + New / roue », menu New déroulé au centre ; visible en fraction de la fenêtre : x 0,36-1,03, y -0,02-0,70 ; centre ≈(0,70 ; 0,34) de la fenêtre"
+  },
+  {
+   "id": "C5",
+   "t_debut": 6.55,
+   "t_fin": 7.4,
+   "type": "zoom",
+   "de": 1.66,
+   "vers": 1.0,
+   "description": "Zoom arrière (la fenêtre « Pick your starting data » s'ouvre à 6,6 s) ; à 6,75 s encore ≈1,5 ; à 7,0 s quasi plan large (le matching d'images indique ≈0,95-1,0, léger dépassement incertain) ; à 7,3 s plan large"
+  },
+  {
+   "id": "C6",
+   "t_debut": 7.4,
+   "t_fin": 9.6,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "largeur_visible_fenetre": 1.0,
+   "description": "Plan large : fenêtre modale puis éditeur de question (Data / Filter / Summarize / Visualize)"
+  },
+  {
+   "id": "C7",
+   "t_debut": 9.6,
+   "t_fin": 10.6,
+   "type": "zoom",
+   "de": 1.0,
+   "vers": 1.66,
+   "description": "Zoom avant vers le haut-gauche de l'éditeur (étape Summarize) : au centre la pastille « Pick a function or metric » puis le menu Basic functions ; différence max à 9,7 s"
+  },
+  {
+   "id": "C8",
+   "t_debut": 10.6,
+   "t_fin": 11.65,
+   "type": "plan_fixe",
+   "zoom": 1.66,
+   "largeur_visible_fenetre": 0.67,
+   "description": "Haut-gauche de l'éditeur : bord gauche de la fenêtre ~visible (x -0,04 à 0,64 de la fenêtre, y 0,04 à 0,76), centre ≈(0,30 ; 0,40) ; menu Sum of… puis liste Orders/Row ID/Sales/Quantity/Discount/Profit"
+  },
+  {
+   "id": "C9",
+   "t_debut": 11.65,
+   "t_fin": 12.7,
+   "type": "zoom",
+   "de": 1.66,
+   "vers": 1.0,
+   "description": "Zoom arrière lent (différences 4-7 constantes de 11,7 à 12,8 s) vers le plan large de l'éditeur"
+  },
+  {
+   "id": "C10",
+   "t_debut": 12.7,
+   "t_fin": 13.5,
+   "type": "zoom",
+   "de": 1.0,
+   "vers": 1.66,
+   "description": "Zoom avant (+ léger panoramique) vers la droite de l'étape Summarize : pastille « Pick a column to group by » en haut du cadre, menu déroulant des colonnes en dessous ; début 12,7 s, pic 12,9 s ; à 13,2 s ≈1,5"
+  },
+  {
+   "id": "C11",
+   "t_debut": 13.5,
+   "t_fin": 14.4,
+   "type": "plan_fixe",
+   "zoom": 1.66,
+   "largeur_visible_fenetre": 0.67,
+   "description": "Menu des colonnes (Orders > _mb_row_id … Profit) occupant tout le cadre ; centre ≈ pastille+menu ; estimation : zone visible ≈ x 281-931, y 335-1491 px du plan large ; cadre peu précis (±0,05)"
+  },
+  {
+   "id": "C12",
+   "t_debut": 14.4,
+   "t_fin": 15.3,
+   "type": "zoom",
+   "de": 1.66,
+   "vers": 1.0,
+   "description": "Zoom arrière avec descente : à 14,5 s la pastille « Region » est visible avec la rangée Join data / Sort / Row limit / Custom column sous elle, à 15,0 s plan presque large, à 15,25 s plan large (bouton Visualize au centre)"
+  },
+  {
+   "id": "C13",
+   "t_debut": 15.3,
+   "t_fin": 20.8,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "largeur_visible_fenetre": 1.0,
+   "description": "Plan large : tableau de résultats (Region / Sum of Sales) puis panneau des types de graphiques + anneau ; toute la fenêtre visible, fond bleu autour (nettoyage : « Doing science… » à 15,5 s ; chargement)"
+  },
+  {
+   "id": "C14",
+   "t_debut": 20.8,
+   "t_fin": 21.65,
+   "type": "zoom",
+   "de": 1.0,
+   "vers": 1.66,
+   "description": "Zoom avant vers le bas-gauche/centre : au centre du cadre l'en-tête du panneau (icône Pie + roue) puis, après le changement de panneau, « Pie options / Data / Display » ; pic de différence à 20,9 s ; à 21,0 s ≈1,4 ; final : haut du cadre = haut de la fenêtre (liseré bleu en haut), bord gauche de la fenêtre coupé (~6 %)"
+  },
+  {
+   "id": "C15",
+   "t_debut": 21.65,
+   "t_fin": 27.85,
+   "type": "plan_fixe",
+   "zoom": 1.66,
+   "largeur_visible_fenetre": 0.67,
+   "description": "Plan fixe de 6 s : visible x 0,06-0,73 de la fenêtre, y -0,02-0,70 ; centre ≈(0,39 ; 0,34). Haut du cadre : « Search », « Sum of Sales by Region », « Filter / Summarize » ; gauche : panneau Pie options (Data/Display, Measure, Inner Ring West-East-Central-South) ; au centre-haut la fenêtre de format ; en bas l'anneau coupé à droite (« 2,297,200.86 TOTAL »). Mesuré par appariement SIFT (22,5, 25,5, 27,0 s identiques : zoom 1,66, aucun mouvement)"
+  },
+  {
+   "id": "C16",
+   "t_debut": 27.85,
+   "t_fin": 29.0,
+   "type": "zoom",
+   "de": 1.66,
+   "vers": 1.0,
+   "description": "Zoom arrière franc (diffs 10-14 de 27,9 à 28,5 s, puis 7 -> 1 à 29,0 s) vers le plan large ; à 28,25 s presque large"
+  },
+  {
+   "id": "C17",
+   "t_debut": 29.0,
+   "t_fin": 33.75,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "largeur_visible_fenetre": 1.0,
+   "description": "Plan large (fenêtre entière, fond bleu) : panneau Display à gauche, anneau au centre-droit, étiquettes puis infobulle"
+  },
+  {
+   "id": "C18",
+   "t_debut": 33.75,
+   "t_fin": 34.6,
+   "type": "zoom",
+   "de": 1.0,
+   "vers": 1.66,
+   "description": "Zoom avant centré sur l'anneau (légèrement sous le centre du cadre) : pic de différence à 33,9 s ; à 34,3 s ≈1,55 ; le fond bleu disparaît (la fenêtre bord-à-bord) et le panneau de gauche sort du cadre"
+  },
+  {
+   "id": "C19",
+   "t_debut": 34.6,
+   "t_fin": 37.45,
+   "type": "plan_fixe",
+   "zoom": 1.66,
+   "largeur_visible_fenetre": 0.67,
+   "description": "Gros plan de l'anneau : diamètre ≈ 76 % de la largeur du cadre (≈820 px), centre de l'anneau vers (0,50 ; 0,62) du cadre ; infobulle sombre (Region : West $725,458 31.58 % / East $678,781 29.55 % / Central $501,240 21.82 % / South $391,722 17.05 % / Total $2,297,201 100 %) en haut à droite ; flèche sur West ; zone visible ≈ x 0,40-1,0 de la fenêtre. Pas de bord de fenêtre visible"
+  },
+  {
+   "id": "C20",
+   "t_debut": 37.45,
+   "t_fin": 38.0,
+   "type": "fondu_enchaine",
+   "description": "Fondu enchaîné anneau -> logo (50 % vers 37,6 s, anneau presque invisible à 37,8 s) ; la bulle face cam et le gros plan disparaissent avec le fondu"
+  },
+  {
+   "id": "C21",
+   "t_debut": 38.0,
+   "t_fin": 40.05,
+   "type": "logo_fin",
+   "description": "Fond uni rgb(235,245,249) ; logo de points bleus (grille 5 colonnes x 4 rangées + 1 point en haut et 1 en bas, ≈ 320 px de large, centré au milieu du cadre) animé jusqu'à ≈38,8 s (points qui changent de teinte) puis figé (diff = 0) jusqu'à la fin 40,05 s ; pas de texte ni de sous-titre"
+  }
+ ],
+ "hors_metabase": [
+  {
+   "type": "face_cam_plein_cadre",
+   "t_debut": 0.0,
+   "t_fin": 3.65,
+   "note": "fondu vers l'écran 3,65-4,1 s"
+  },
+  {
+   "type": "sous_titres_incrustes",
+   "t_debut": 0.7,
+   "t_fin": 36.9,
+   "style": "texte blanc gras (police sans-serif condensée type Montserrat/Bebas), contour noir épais, MAJUSCULES ; le mot dit est surligné par un rectangle bleu arrondi ; 1 ou 2 lignes centrées vers y≈1495/1920 (bas du cadre) ; 3-4 mots par bloc ; ne suit pas le zoom caméra (fixe à l'écran)",
+   "blocs_approx": [
+    [
+     0.7,
+     "DONUT CHART IN LESS"
+    ],
+    [
+     1.7,
+     "THAN 45 SECONDS"
+    ],
+    [
+     4.25,
+     "LET'S START BY GOING"
+    ],
+    [
+     5.0,
+     "TO NEW QUESTION"
+    ],
+    [
+     6.75,
+     "WE ARE GOING TO"
+    ],
+    [
+     8.25,
+     "CLICK THE ORDERS MODEL"
+    ],
+    [
+     9.5,
+     "FOR SUMMARIZE"
+    ],
+    [
+     10.5,
+     "LET'S DO A SUM"
+    ],
+    [
+     11.75,
+     "OF SALES PICK A"
+    ],
+    [
+     12.75,
+     "COLUMN TO GROUP BY"
+    ],
+    [
+     14.0,
+     "WE'LL SAY REGION AND"
+    ],
+    [
+     15.25,
+     "WE'LL CLICK VISUALIZE"
+    ],
+    [
+     17.0,
+     "NEXT LET'S COME DOWN"
+    ],
+    [
+     17.75,
+     "HERE TO VISUALIZATION"
+    ],
+    [
+     19.0,
+     "AND WE'RE GONNA CHANGE"
+    ],
+    [
+     20.25,
+     "THIS TO A PIE"
+    ],
+    [
+     21.0,
+     "WE'LL COME IN HERE"
+    ],
+    [
+     21.75,
+     "TO THE SETTINGS UNDER"
+    ],
+    [
+     23.75,
+     "SOME OF SALES"
+    ],
+    [
+     24.5,
+     "LET'S CHANGE THIS TO"
+    ],
+    [
+     26.0,
+     "A CURRENCY AND DECIMAL"
+    ],
+    [
+     27.75,
+     "PLACES WILL PUT ZERO"
+    ],
+    [
+     30.0,
+     "NEXT LET'S GO TO"
+    ],
+    [
+     30.5,
+     "THE DISPLAY WILL SHOW LABELS"
+    ],
+    [
+     33.25,
+     "AND NOW WE HAVE"
+    ],
+    [
+     34.25,
+     "A BEAUTIFUL DONUT CHART CHEERS"
+    ]
+   ],
+   "note": "instants ±0,25 s (lus à 4 i/s) ; les instants précis = mots Whisper de transcription_en.json ; erreur dans l'original : « SOME OF SALES » pour « sum of Sales »"
+  },
+  {
+   "type": "bulle_face_cam",
+   "t_debut": 3.7,
+   "t_fin": 37.6,
+   "forme": "disque, ≈345 px de diamètre au repos (centre ≈ (855,1695) px du cadre 1080x1920, déborde la fenêtre en bas à droite), halo/anneau cyan-bleu ; pendant les plans zoomés (zoom 1,66) elle rétrécit à ≈240 px et se décale vers (906,1745) ; vers 36,25 s il fait un signe de la main (V/paix) ; fondu avec l'anneau à 37,5-38,0 s"
+  },
+  {
+   "type": "logo_fin",
+   "t_debut": 37.8,
+   "t_fin": 40.05,
+   "note": "plein cadre fond clair, logo de points bleus ; animation 37,8-38,8 s puis figé"
+  },
+  {
+   "type": "fond_bleu",
+   "couleur": "rgb(79,156,226) (haut), ≈rgb(70,139,201) (bas-gauche) : dégradé léger ; visible autour de la fenêtre pendant les plans larges"
+  }
+ ],
+ "donnees": {
+  "jeu": "modèle « Orders » dans « Matthew Hefferon's Personal Collection » (jeu type Superstore)",
+  "colonnes_orders_vues": [
+   "_mb_row_id",
+   "Row ID",
+   "Order ID",
+   "Order Date",
+   "Ship Date",
+   "Ship Mode",
+   "Customer ID",
+   "Customer Name",
+   "Segment",
+   "Country",
+   "City",
+   "State",
+   "Postal Code",
+   "Region",
+   "Product ID",
+   "Category",
+   "Sub-Category",
+   "Product Name",
+   "Sales",
+   "Quantity",
+   "Discount",
+   "Profit"
+  ],
+  "colonnes_sous_Sum_of": [
+   "Row ID",
+   "Sales",
+   "Quantity",
+   "Discount",
+   "Profit"
+  ],
+  "tableau_somme_ventes_par_region": {
+   "Central": 501239.89,
+   "East": 678781.24,
+   "South": 391721.91,
+   "West": 725457.82,
+   "total": 2297200.86,
+   "ordre_tableau": [
+    "Central",
+    "East",
+    "South",
+    "West"
+   ],
+   "entetes": [
+    "Region",
+    "Sum of Sales"
+   ]
+  },
+  "anneau": {
+   "ordre_legende": [
+    "West",
+    "East",
+    "Central",
+    "South"
+   ],
+   "couleurs": {
+    "West": "violet",
+    "East": "orange",
+    "Central": "rose-rouge",
+    "South": "turquoise"
+   },
+   "pourcentages": {
+    "West": 31.58,
+    "East": 29.55,
+    "Central": 21.82,
+    "South": 17.05
+   }
+  },
+  "format_avant_reglage": "centre de l'anneau « 2,297,200.86 » + « TOTAL » (sans symbole) ; style Normal, séparateur 100,000.00, 2 décimales par défaut",
+  "format_apres_style_currency": "« $2,297,200.86 » dès 26,0 s (Currency, US Dollar, Symbol ($))",
+  "format_apres_0_decimale": "« $2,297,201 » dès 30,75 s ; infobulle : West $725,458 / East $678,781 / Central $501,240 / South $391,722 / Total $2,297,201",
+  "infobulle_au_survol_West": "titre « Region » ; lignes West $725,458 31.58 %, East $678,781 29.55 %, Central $501,240 21.82 %, South $391,722 17.05 %, Total $2,297,201 100 % ; centre de l'anneau « $725,458 » + « West »",
+  "reglages_Pie_options": "Data : Measure = Sum of Sales (⋯ = format), Inner Ring = Region (liste West/East/Central/South avec couleur, ⋯ et ✕) ; Display : Show legend (ON), Show total (ON), Show labels (OFF -> ON), Show percentages (Off / In legend [choisi] / On the chart / Both), Number of decimal places, Minimum slice percentage (2.5)",
+  "format_options": "fenêtre de format : Style (Normal/Percent/Scientific/Currency), Unit of currency (US Dollar), Currency label style (Symbol ($) / Code (USD) / Name (US dollars)), Separator style (100,000.00), Number of decimal places, Multiply by a number, Add a prefix, Add a suffix"
+ },
+ "etat_initial": "Accueil Metabase en anglais, session ouverte, nom « Matthew » (« Good to see you, Matthew » ; « Try out these sample insights… » ; 3 rangées de cartes « Some insights about Orders / A look at Accounts / A glance at People / A look at Orders / A glance at Analytic Events / A inventory of Products / A look at Feedback / Some insights about Reviews / A summary of Invoices / Metabase tips ») ; barre supérieure : logo, Search, + New, roue ; lien « Customize » en haut à droite ; pas de barre latérale (masquée) ; fenêtre PORTRAIT (966 x 1602 px dans le cadre, rapport 0,60) sur fond bleu",
+ "notes_version": [
+  "Fenêtre PORTRAIT d'environ 0,6 de rapport (largeur/hauteur) : le viewport de capture 1600x900 des autres projets ne convient pas ; prévoir un viewport vertical (ex. 966x1602 px réels, DPR>=1,5) et reproduire les plans zoomés par la caméra du montage",
+  "Pas de barre latérale gauche visible sur l'accueil (masquée ou repliée) ; icône hamburger + logo en haut à gauche",
+  "Sélecteur de données « Pick your starting data » en fenêtre modale à onglets Recents/Models/Metrics/Tables/Saved questions, avec la liste « Tables » et une seule ligne « Orders » : à vérifier sur 0.65 (sélecteur mini-fenêtre, volets « Database / Table »)",
+  "Étape Summarize : pastille verte « Pick a function or metric » puis « by » puis « Pick a column to group by » ; menu « Basic functions » (Count of rows, Sum of…, Average of…, Number of distinct values of…, Cumulative sum of…, Cumulative count of rows, Standard deviation of…, Minimum of…, Maximum of…) + « Custom Expression » ; version 0.5x-0.60 : le 0.65 a un éditeur d'agrégation différent",
+  "Rangée sous l'éditeur : Filters / Summarize / Join data / Sort / Row limit / Custom column (boutons d'étape)",
+  "Bouton « Visualization » (bas-gauche) et « Done » dans le panneau de types ; grille de types de graphiques : Table, Bar, Line, Pie, Row, Area, Combo, Pivot Table, Funnel, Detail, Map, Scatter, Waterfall, OTHER CHARTS : Number, Trend, Gauge, Progress, Sankey ; « Pie » rend un ANNEAU avec le total au centre (Inner Ring = Region) ; sur 0.65 le graphique circulaire se nomme « Pie »/« Camembert » avec réglage « Inner ring » : à confirmer",
+  "Roue dentée discrète au coin de l'icône Pie ; « Pie options » avec onglets Data / Display ; formatage par « ⋯ » à droite de la mesure",
+  "Valeurs numériques de 'Sales' : 2,297,200.86 (jeu Superstore) ; sur l'instance actuelle le jeu « Orders » est l'exemple Metabase (colonnes Total/Subtotal…, pas Sales/Region) : il faudra un jeu de données adapté (Superstore-like) ou un modèle équivalent",
+  "Collection « Matthew Hefferon's Personal Collection » : à reproduire par un utilisateur nommé comme tel ou à adapter (CLAUDE.md : version actuelle fait foi)",
+  "Planches du script planches.sh décalées de +0,5 à +0,7 s (fps=1/1 arrondi) : toutes les mesures du storyboard viennent d'extractions à 4 i/s en seek exact (-ss avant -i), PAS des planches"
+ ],
+ "format": "vertical 1080x1920, 30 i/s, 40,05 s",
+ "mesures": "clics relevés à 4 i/s : t_arrivee = curseur sur la cible, t_clic = changement d'état visible (précision ±0,1 s) ; les clics PRÉCÈDENT souvent la parole de 0,3 à 1 s",
+ "detecter_zooms_note": "detecter_zooms.py n'a rien détecté (0 zoom : conçu pour des fenêtres sur fond clair en 16:9) ; les zooms de 'camera' sont mesurés à la main (différences d'images à 10 i/s + SIFT sur images clés)",
+ "difference_images_10ips": "pics de mouvement (diff moyenne /255 >5) : 3,7-4,1 (fondu) ; 4,8-5,1 ; 6,6-7,4 ; 8,1 (modale->éditeur) ; 9,6-10,1 ; 11,7-12,8 ; 12,9-13,2 ; 14,8-15,6 ; 20,9-21,4 ; 27,9-28,7 ; 33,9-34,4 ; 37,5-37,9"
+}
