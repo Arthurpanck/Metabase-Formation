@@ -43,6 +43,7 @@ Le script convient aussi comme *setup script* d'un environnement cloud.
 | `api.elevenlabs.io` | doublage via l'API REST (sans MCP) |
 | serveur MCP ElevenLabs et `elevenlabsusercontent.com` (fichiers générés) | doublage via MCP : les URL de téléchargement sont signées et expirent, à télécharger tout de suite |
 | `github.com` | dépôt |
+| `tile.openstreetmap.org` | tuiles des cartes à points / en grille (vidéos de cartes, 025) ; avec `"proxy_navigateur": true` dans `config.json` (moteur.js) |
 
 Aucun autre hôte n'est nécessaire. La démo Metabase tourne entièrement en local, avec la base d'exemple intégrée.
 

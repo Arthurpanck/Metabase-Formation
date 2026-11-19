@@ -158,7 +158,11 @@ async function dump() {
 async function main() {
   const headed = !!RECORD;
   if (headed && !process.env.DISPLAY) throw new Error('--record exige un DISPLAY (lancer Xvfb, voir docs/PROCEDURE.md)');
+  // cfg.proxy_navigateur : Chromium passe par le proxy HTTPS de l'environnement (HTTPS_PROXY) pour les ressources externes
+  // (tuiles OpenStreetMap des cartes à points / en grille) ; Metabase (localhost) reste en direct
+  const proxy = cfg.proxy_navigateur && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {};
   const browser = await chromium.launch({
+    ...proxy,
     headless: !headed,
     args: headed ? [
       '--window-position=0,0', `--window-size=${VW},${VH + CHROME_UI}`, `--force-device-scale-factor=${DPR}`,
@@ -168,6 +172,12 @@ async function main() {
   // cfg.color_scheme ('dark' | 'light') : préférence système du navigateur ; Metabase (réglage « color-scheme » = auto) la suit
   const theme = cfg.color_scheme ? { colorScheme: cfg.color_scheme } : {};
   const ctx = await browser.newContext(headed ? { viewport: null, locale: cfg.locale || 'fr-FR', ...theme } : { viewport: { width: VW, height: VH }, locale: cfg.locale || 'fr-FR', ...theme });
+  // Leaflet demande a./b./c.tile.openstreetmap.org (sous-domaines) : servis depuis tile.openstreetmap.org, seul hôte à
+  // autoriser dans l'environnement (Metabase refuse une URL de tuiles externe qu'il ne résout pas lui-même)
+  if (proxy.proxy) await ctx.route(/^https:\/\/[abc]\.tile\.openstreetmap\.org\//, async r => {
+    try { await r.fulfill({ response: await r.fetch({ url: r.request().url().replace(/\/\/[abc]\.tile\./, '//tile.') }) }); }
+    catch (e) { await r.abort().catch(() => {}); }
+  });
   await ctx.addInitScript({ path: path.join(__dirname, 'notranslate.js') });
   await ctx.addInitScript({ path: path.join(__dirname, 'cursor.js') });
   const fresh = path.join(projet, 'fresh_user.txt');

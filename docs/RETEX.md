@@ -1094,3 +1094,47 @@ ElevenLabs : **1 378 crédits** (compteur 49 423 → 50 801, offre Creator) : 47
 
 ### Reste imparfait (QA, mineur)
 Pas de face cam (carte titre FR, pas de bulle) ; carte de fin posée d'un bloc (l'original l'anime) ; page « Cloud » statique pendant le bonus Google Sheets (écart de version, la voix décrit la fonction Cloud) ; menu utilisateur avec l'e-mail technique du compte neuf (≈ 0,6 s à 96,5 s) et « Monitor » / « Embedding hub » en anglais ; zone blanche ≈ 0,4 s pendant le chargement de la liste après le 1ᵉʳ import (107,3 s) ; fondus de cartes 0,2-0,3 s en retard ; logos PostgreSQL / MySQL / Redshift / ClickHouse de l'original non incrustés (la voix les cite).
+
+## 30. « Visualizing data with maps | Metabase tutorial » (025, 3 min 11) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Visualiser des données sur une carte - FR (doublage Clémence).mp4`, 191,2 s (= original), 1920×1080 plein cadre, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (demande de l'utilisateur). Metabase **0.65.6.1** (fr). Première vidéo sur les **cartes** : carte à épingles avec filtre par rectangle, carte des régions, histogramme de longitude puis carte en grille (chaleur).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 17:30:17 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 30 | 0:00 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, confirmé), storyboard : 30 phrases, 114 actions à 4 i/s, valeurs des infobulles | **Analyse** (Sonnet 5.5, `medium`) | 13 min 34 (17:31:17 → 17:44:51) | 0:14 |
+| En parallèle : `installer.sh`, Metabase 0.65.6.1 neuf (image tirée du miroir), configuration FR, glossaire ; tuiles OpenStreetMap refusées → hôte ajouté à l'environnement (approbation de l'utilisateur), option `proxy_navigateur` dans `moteur.js` ; exploration des écrans 0.65 (Carte, Options Carte, rectangle, Résumer, tranches) ; `preparer_donnees.py` ; instantané | principal | ~20 min (17:30 → 17:50) | 0:20 |
+| Scénario : 8 scènes, `geo.js` (projection lat/lon depuis les tuiles), relevé des 50 États de la carte des régions, 6 essais `--debug`, TERMINÉ ×2 après `--reset` | principal | 9 min 38 (17:50:47 → 18:00:25) | 0:30 |
+| Prise 1 (TERMINÉ, mais attente de 20 s et mauvais point survolé) | principal | 3 min 30 (18:00:55 →) | — |
+| Traduction voyante : 29 répliques, 0 bloquant ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 11, en parallèle de la prise 1 | 0:34 |
+| Voix : test sur la réplique 1, 28 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 42, en parallèle de la prise 2 | — |
+| Correction de `geo.js` (niveau de zoom courant), prise 2 (retard max 4 s), contrôle des images de `raw.mkv`, réécoute `medium` des répliques 7, 15, 25 (correctes) | principal | 6 min | 0:40 |
+| Rendu avec la voix (`rendu_parallele.py`, 4 segments) | principal | 5 min 14 | 0:45 (première version livrable) |
+| Contrôle qualité : 22 clics mesurés (tous à ±0,25 s sauf la carte affichée 1 s tôt), infobulles des épingles / États / barres vérifiées, voix transcrite | **QA** (Opus 5.5, `high`) | 6 min 35 (18:15:32 → 18:22:07) | 0:52 |
+| Corrections QA : défilement du panneau jusqu'au « + » de Latitude, repos hors de la carte à 83 s, anchor de la carte à 27,2 s ; réplique 20 réécrite (« Ajouter un regroupement ») et régénérée (1 génération), 2 × `--debug --explore` (TERMINÉ), vérificateur 0 bloquant, prise 3, rendu final (5 min 37), contrôle des images | principal | 17 min 20 (18:22 → 18:39:27) | 1:09 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~6 min | **≈ 1 h 15** |
+
+ElevenLabs : **922 crédits** au compteur (50 801 → 51 723, offre payante) pour ≈ 2 090 caractères envoyés : 29 répliques en une prise, puis 1 régénération après QA (réplique 20, 79 caractères ; compteur inchangé juste après l'appel, mis à jour en différé).
+
+Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k.
+
+### Ce qui a marché
+- **Viser une carte par latitude / longitude** (`geo.js`) : la projection Web Mercator se recale sur une tuile de fond affichée (`z/x/y` de son URL et sa position à l'écran). Le rectangle de filtre de l'original se retrace à ses coordonnées exactes (pastille « Latitude inside 40.33 −102.28 36.34 −93.34 » lue sur l'original), et les épingles survolées sont **les mêmes personnes** que dans l'original (ID 2419 Kayden Grady à Abilene, 273 Jesus Bins à Hiawatha…), comme les cases de la grille (30-40° N / 86-85° W = 53).
+- **Carte des régions** : index du chemin SVG de chaque État relevé une fois en survolant les 50 chemins (6 s en `--debug`), point intérieur trouvé à l'exécution par `elementFromPoint` : survols Texas 194 → Virginia 49 aux instants de l'original.
+- **Même intention, nouveau chemin** : la vue de départ 0.65 de la carte à épingles est centrée sur le Canada (ajustée à l'Alaska) ; les deux « + » de l'original auraient montré du vide. Un glissé vers le Kansas avant les zooms, que la voix d'origine annonçait déjà (« we can pan around »), rend le même cadrage.
+- Aucun objet à préparer, aucune carte ni incrustation à refaire : l'original est une prise unique sans montage.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v24 »)
+1. **Tuiles OpenStreetMap** : hôte refusé par le réseau de l'environnement (ajouté après approbation), Chromium sans proxy, puis sous-domaines `a/b/c.tile` refusés → option générique `proxy_navigateur` dans `moteur.js` (proxy + renvoi des sous-domaines vers `tile.openstreetmap.org`). `map-tile-server-url` n'accepte pas une URL externe que Metabase ne résout pas.
+2. **Prise ≠ test** : pendant un zoom, Leaflet garde les tuiles de l'ancien niveau ; `geo.js` en lisait une, d'où un point survolé à ≈ 1° du bon (ID 1970 au lieu de 262). Corrigé : conteneur de z-index maximal.
+3. Attente « 97 lignes » expirée en prise (98 : rectangle en px arrondis à dpr 1,5) → 20 s de retard et survols enchaînés sans pause. Motif générique.
+4. Molette : −60 px = 1 niveau, −120 = 2 (test et prise).
+5. **Libellé d'aria ≠ infobulle** : le « + » d'une ligne de « Regrouper par » s'appelle « Ajouter une dimension » dans l'arbre d'accessibilité mais affiche l'infobulle « Ajouter un regroupement ». Le traducteur a cité l'aria-label (accepté par le vérificateur) ; le QA l'a vu à l'image. Citer l'infobulle, vérifiée par une capture `--explore` **pendant le survol**.
+6. **Ligne de « Regrouper par » qui déborde** du panneau au survol (libellé « Regroupement en classes automatique ») : le « + » est hors cadre ; `scrollIntoViewIfNeeded()` sur le bouton après le survol de la ligne.
+
+### Reste imparfait
+Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
+
+**Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).

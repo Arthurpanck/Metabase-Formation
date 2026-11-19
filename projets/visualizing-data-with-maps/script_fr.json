@@ -1,0 +1,124 @@
+{
+ "_doc": "Doublage FR de « Visualizing data with maps » (3 min 11 ; voix EN de 0 à 189,4 s), rejoué dans Metabase 0.65.6.1 en français, narratrice anonyme, « nous » de démonstration et vouvoiement. Voix seule (Clémence), pas de sous-titres. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json ; 29 répliques pour 30 phrases (regroupement 25-26). Écrit en voyant les 30 planches de travail/<slug>/contexte/. Les « » marquent des libellés visibles à l'écran FR. Choix : « Ask a question → Simple question » rendu par le chemin réel « Nouveau », « Question », « Sample Database », table « People », « Visualiser » ; colonnes citées en anglais comme à l'écran (« City », « State », « Latitude », « Longitude »), sans aide de prononciation ; « scroll down and choose map » → « Visualisation » puis « Carte » (pas de défilement en 0.65) ; type « Carte à épingles » cité (affiché dans « Options Carte ») ; infobulle citée « Données tronquées à 2,000 lignes. », texte_oral « deux mille » ; « + » lu « plus » (texte_oral) ; région map dite « carte par région » (terme officiel, non affiché, sans guillemets) ; heat map dite « carte de chaleur » (pas de libellé à l'écran) ; résumé « Résumer », « Nombre », « State » (titre « Nombre par State ») ; tranches : 10 degrés (axe « Longitude: 10° »), libellé « Regrouper par classes tous les 1 degré » cité, texte_oral « tous les un degré » ; « + » de Latitude = « Ajouter une dimension » ; « One by 10 is a little weird » → « Un sur dix, c'est bizarre », Latitude à un degré sans recitation du long libellé ; « admin panel » → « l'admin » ; thumbs up / subscribe → « un pouce vers le haut », « abonnez-vous à la chaîne ». Pas de chiffre absent de l'écran (97 lignes, 2,000, 10°, 1° sont visibles ; 1 × 10 annoncé par l'original et visible sur la grille). Après QA : réplique 127,18 « Ajouter une dimension » (aria-label) remplacée par l'infobulle affichée « Ajouter un regroupement ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bienvenue sur Metabase !"
+  },
+  {
+   "t": 2.18,
+   "texte": "Voici trois façons d'afficher des données sur une carte."
+  },
+  {
+   "t": 6.72,
+   "texte": "Pour commencer : « Nouveau », « Question », « Sample Database », table « People », puis « Visualiser »."
+  },
+  {
+   "t": 14.66,
+   "texte": "Quatre colonnes situent l'adresse de livraison du client : « City », « State », « Latitude » et « Longitude »."
+  },
+  {
+   "t": 23.12,
+   "texte": "Cliquez sur « Visualisation », puis « Carte » : Metabase crée d'office une « Carte à épingles »."
+  },
+  {
+   "t": 30.66,
+   "texte": "Une épingle par ligne, ou presque."
+  },
+  {
+   "t": 34.26,
+   "texte": "L'avertissement en haut à droite le rappelle : « Données tronquées à 2,000 lignes. »",
+   "texte_oral": "L'avertissement en haut à droite le rappelle : données tronquées à deux mille lignes."
+  },
+  {
+   "t": 40.82,
+   "texte": "Au-delà, la carte serait lente, et sans doute illisible."
+  },
+  {
+   "t": 46.08,
+   "texte": "On peut déplacer la carte, zoomer avec « + », puis « Dessiner un rectangle pour filtrer » : un filtre géographique.",
+   "texte_oral": "On peut déplacer la carte, zoomer avec plus, puis « Dessiner un rectangle pour filtrer » : un filtre géographique."
+  },
+  {
+   "t": 56.3,
+   "texte": "Voyons les clients autour du Kansas."
+  },
+  {
+   "t": 60.1,
+   "texte": "Metabase a mis les coordonnées dans le filtre. Au survol, on voit le détail de chaque client."
+  },
+  {
+   "t": 68.7,
+   "texte": "Revenons à « Sample Database », table « People ». Cette fois, « Résumer » : le « Nombre » de lignes par « State »."
+  },
+  {
+   "t": 80.18,
+   "texte": "Metabase crée une carte par région."
+  },
+  {
+   "t": 83.56,
+   "texte": "Chaque région est colorée selon son nombre de lignes ; au survol, on voit le détail."
+  },
+  {
+   "t": 91.74,
+   "texte": "Metabase fournit les cartes des États-Unis et du monde ; importez-en d'autres dans l'admin."
+  },
+  {
+   "t": 98.68,
+   "texte": "Le troisième type de carte est mon préféré, mais il demande un peu plus de préparation."
+  },
+  {
+   "t": 107.42,
+   "texte": "« Résumer » à nouveau, mais cette fois par « Longitude »."
+  },
+  {
+   "t": 113.76,
+   "texte": "Metabase affiche un histogramme, par tranches de 10 degrés."
+  },
+  {
+   "t": 119.06,
+   "texte": "Peu utile. Affinons l'histogramme : « Regrouper par classes tous les 1 degré ».",
+   "texte_oral": "Peu utile. Affinons l'histogramme : regrouper par classes tous les un degré."
+  },
+  {
+   "t": 127.18,
+   "texte": "Puis, sur « Latitude », cliquez sur « Ajouter un regroupement » pour un second niveau."
+  },
+  {
+   "t": 134.38,
+   "texte": "On obtient des cases d'un degré de large sur 10 de haut."
+  },
+  {
+   "t": 139.9,
+   "texte": "Leur couleur dépend du nombre de lignes."
+  },
+  {
+   "t": 143.46,
+   "texte": "Un sur dix, c'est bizarre : passons « Latitude » à un degré aussi."
+  },
+  {
+   "t": 149.42,
+   "texte": "Voici une carte de chaleur : en zoomant, on voit à peu près combien de clients compte chaque carré d'un degré, partout dans le pays."
+  },
+  {
+   "t": 161.28,
+   "texte": "Mieux qu'une carte par région ou à épingles ? Ça dépend de votre question."
+  },
+  {
+   "t": 166.7,
+   "texte": "Dans un vrai tableau de bord, vous placeriez sans doute plusieurs cartes côte à côte, pour varier les points de vue."
+  },
+  {
+   "t": 176.04,
+   "texte": "Pour en savoir plus sur les cartes, lisez le tutoriel complet ou notre excellente documentation."
+  },
+  {
+   "t": 183.32,
+   "texte": "D'autres vidéos ? Un pouce vers le haut, et abonnez-vous à la chaîne !"
+  },
+  {
+   "t": 188.7,
+   "texte": "Merci de votre écoute."
+  }
+ ]
+}

@@ -1,0 +1,2125 @@
+{
+ "source": "videos_en/025_Intermediaire_Visualizing_data_with_maps_Metabase_tutorial.mp4",
+ "duree": 191.24,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 1.6,
+   "texte_en": "Hello, and welcome to Metabase.",
+   "texte_en_whisper": "Hello, and welcome to MetaBase.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 2.18,
+   "fin": 6.08,
+   "texte_en": "This short video will show you three different ways you can visualize data on a map."
+  },
+  {
+   "t": 6.72,
+   "fin": 13.22,
+   "texte_en": "To get started, let's ask a simple question using the people table in the sample data set that ships with Metabase.",
+   "texte_en_whisper": "To get started, let's ask a simple question using the people table in the sample data set that ships with MetaBase.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 14.66,
+   "fin": 22.38,
+   "texte_en": "There are four bits of geographic information in this table, the city, state, latitude, and longitude of the customer shipping address."
+  },
+  {
+   "t": 23.12,
+   "fin": 29.64,
+   "texte_en": "If we ask for a visualization, scroll down and choose map, Metabase automatically creates what's called a pin map.",
+   "texte_en_whisper": "If we ask for a visualization, scroll down and choose map, MetaBase automatically creates what's called a pin map.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 30.66,
+   "fin": 33.64,
+   "texte_en": "There's one pin for each record in our data set, or nearly."
+  },
+  {
+   "t": 34.26,
+   "fin": 40.24,
+   "texte_en": "The little warning in the upper right reminds us that the data has been truncated to 2,000 rows."
+  },
+  {
+   "t": 40.82,
+   "fin": 44.88,
+   "texte_en": "More pins than that would slow down performance and probably be unreadable."
+  },
+  {
+   "t": 46.08,
+   "fin": 54.02,
+   "texte_en": "Now we can pan around in this map, we can zoom in, and we can come up here and draw a box to create a geographic filter."
+  },
+  {
+   "t": 56.3,
+   "fin": 58.9,
+   "texte_en": "Let's have a look at customers in and around Kansas."
+  },
+  {
+   "t": 60.1,
+   "fin": 67.66,
+   "texte_en": "Metabase has automatically put the coordinates in here as the filter, and as we mouse over, we can see details of particular customers.",
+   "texte_en_whisper": "MetaBase has automatically put the coordinates in here as the filter, and as we mouse over, we can see details of particular customers.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 68.7,
+   "fin": 78.04,
+   "texte_en": "Let's come back to the sample data set, go into the people table again, and this time, let's summarize the data by counting the number of records we have in each state."
+  },
+  {
+   "t": 80.18,
+   "fin": 82.88,
+   "texte_en": "Metabase automatically creates what's called a region map.",
+   "texte_en_whisper": "MetaBase automatically creates what's called a region map.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 83.56,
+   "fin": 90.34,
+   "texte_en": "Each of these regions is colored to show how many records there are in it, and as we mouse over, we see the details."
+  },
+  {
+   "t": 91.74,
+   "fin": 97.46,
+   "texte_en": "Metabase ships with maps for the United States and the world, you can easily upload other maps using the admin panel.",
+   "texte_en_whisper": "MetaBase ships with maps for the United States and the world, you can easily upload other maps using the admin panel.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 98.68,
+   "fin": 106.58,
+   "texte_en": "The third type of question we can ask will bring up what is actually my favorite kind of map, but it takes a little bit more work to set up."
+  },
+  {
+   "t": 107.42,
+   "fin": 111.86,
+   "texte_en": "Let's summarize again, but this time, we will ask to summarize by longitude."
+  },
+  {
+   "t": 113.76,
+   "fin": 118.08,
+   "texte_en": "Metabase gives us a histogram, and these are 10 degree increments.",
+   "texte_en_whisper": "MetaBase gives us a histogram, and these are 10 degree increments.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 119.06,
+   "fin": 125.96,
+   "texte_en": "That isn't particularly useful, let's try to narrow it down to one degree increments and get a finer grained histogram."
+  },
+  {
+   "t": 127.18,
+   "fin": 132.8,
+   "texte_en": "And then, scroll down to latitude and click on the plus sign to add a second layer of grouping."
+  },
+  {
+   "t": 134.38,
+   "fin": 139.34,
+   "texte_en": "When we do that, we now see boxes that are one degree wide and 10 degrees high."
+  },
+  {
+   "t": 139.9,
+   "fin": 142.8,
+   "texte_en": "Each one is colored by the number of records."
+  },
+  {
+   "t": 143.46,
+   "fin": 148.8,
+   "texte_en": "One by 10 is a little weird, so let's click on the binning and change it to one degree."
+  },
+  {
+   "t": 149.42,
+   "fin": 159.9,
+   "texte_en": "Now we get a heat map that we can zoom in on in order to see roughly how many customers we have in each one by one degree square across the country."
+  },
+  {
+   "t": 161.28,
+   "fin": 163.76,
+   "texte_en": "Is this a more useful map than a region map or a pin map?"
+  },
+  {
+   "t": 164.44,
+   "fin": 166.7,
+   "texte_en": "Well, that depends on what question you're trying to answer."
+  },
+  {
+   "t": 166.7,
+   "fin": 174.06,
+   "texte_en": "In a real dashboard, you would probably have several maps side-by-side to give you different insights into your data."
+  },
+  {
+   "t": 176.04,
+   "fin": 182.48,
+   "texte_en": "If you'd like to know more about visualizing data on maps, please read the full tutorial or have a look at our excellent documentation."
+  },
+  {
+   "t": 183.32,
+   "fin": 188.18,
+   "texte_en": "And if you'd like more videos like this, please give us a thumbs up or subscribe to our channel."
+  },
+  {
+   "t": 188.7,
+   "fin": 189.42,
+   "texte_en": "Thank you for listening."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1280,
+  720
+ ],
+ "changements_ecran": [
+  7.6,
+  12.4,
+  14.6,
+  17.0,
+  24.2,
+  27.2,
+  49.2,
+  50.4,
+  59.2,
+  60.2,
+  64.0,
+  65.0,
+  66.4,
+  68.6,
+  69.6,
+  72.4,
+  79.2,
+  100.4,
+  113.2,
+  117.8,
+  119.2,
+  123.8,
+  134.6,
+  136.4,
+  148.6,
+  150.0,
+  153.4,
+  154.2,
+  155.0,
+  155.8,
+  157.4
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Accueil Metabase « Howdy, Greg » immobile, curseur fleche vers (810,625) ; la voix dit bonjour",
+   "xy_px": null,
+   "ecran": "Accueil",
+   "phrase": 0
+  },
+  {
+   "t": 2.2,
+   "type": "attente",
+   "cible": "Accueil, voix : 'three different ways you can visualize data on a map'",
+   "xy_px": null,
+   "ecran": "Accueil",
+   "phrase": 1
+  },
+  {
+   "t": 6.6,
+   "type": "survol",
+   "cible": "Bouton « + Ask a question » (bandeau bleu, haut droite, apres 7.0 s la main apparait dessus)",
+   "xy_px": [
+    1005,
+    118
+   ],
+   "ecran": "Accueil",
+   "phrase": 2,
+   "note": "le curseur part de (810,625) a 6.5 et arrive sur le bouton a ~7.0"
+  },
+  {
+   "t": 7.0,
+   "type": "clic",
+   "cible": "Bouton « + Ask a question » (bandeau, haut a droite)",
+   "xy_px": [
+    1005,
+    118
+   ],
+   "ecran": "Accueil",
+   "phrase": 2,
+   "t_clic": 7.55,
+   "reaction": "page /question/new a 7.75"
+  },
+  {
+   "t": 8.75,
+   "type": "survol",
+   "cible": "Carte « Simple question » (3 cartes : Simple question / Custom question / Native query), page New Question",
+   "xy_px": [
+    262,
+    495
+   ],
+   "ecran": "New Question",
+   "phrase": 2
+  },
+  {
+   "t": 9.0,
+   "type": "clic",
+   "cible": "Carte « Simple question » (titre devient bleu au survol)",
+   "xy_px": [
+    262,
+    495
+   ],
+   "ecran": "New Question",
+   "phrase": 2,
+   "t_clic": 9.4,
+   "reaction": "'Pick your data' a 9.5"
+  },
+  {
+   "t": 9.9,
+   "type": "survol",
+   "cible": "Selecteur « Sample Dataset » (case de choix de donnees sous « Pick your data », contient aussi « Saved Questions »)",
+   "xy_px": [
+    181,
+    270
+   ],
+   "ecran": "Pick your data",
+   "phrase": 2
+  },
+  {
+   "t": 10.1,
+   "type": "clic",
+   "cible": "« Sample Dataset » (ouvre la liste des tables)",
+   "xy_px": [
+    181,
+    270
+   ],
+   "ecran": "Pick your data",
+   "phrase": 2,
+   "t_clic": 10.4,
+   "reaction": "liste Orders / People / Products / Reviews a 10.5"
+  },
+  {
+   "t": 11.2,
+   "type": "survol",
+   "cible": "Table « People » dans la liste (Orders, People, Products, Reviews, avec champ « Find... »)",
+   "xy_px": [
+    140,
+    380
+   ],
+   "ecran": "Pick your data",
+   "phrase": 2
+  },
+  {
+   "t": 11.5,
+   "type": "clic",
+   "cible": "Table « People »",
+   "xy_px": [
+    140,
+    380
+   ],
+   "ecran": "Pick your data",
+   "phrase": 2,
+   "t_clic": 12.0,
+   "reaction": "surligne bleu a 11.5, table chargee a ~12.4"
+  },
+  {
+   "t": 14.0,
+   "type": "survol",
+   "cible": "Tableau People : curseur sur une ligne (Lina Heaney, ligne 3), colonnes ID..Source visibles",
+   "xy_px": [
+    827,
+    352
+   ],
+   "ecran": "Table People",
+   "phrase": 3
+  },
+  {
+   "t": 14.75,
+   "type": "molette",
+   "cible": "Tableau People : defilement horizontal vers la droite (colonnes Password, Name, City, Longitude, State, Source, Birth Date, Zip, Latitude, Created At)",
+   "xy_px": [
+    830,
+    355
+   ],
+   "ecran": "Table People",
+   "phrase": 3,
+   "t_fin": 16.5
+  },
+  {
+   "t": 23.0,
+   "type": "survol",
+   "cible": "Cellule de la colonne « Longitude » (en-tete Longitude, valeur 98.52598640° W)",
+   "xy_px": [
+    620,
+    267
+   ],
+   "ecran": "Table People",
+   "phrase": 3,
+   "note": "la voix a deja cite ville, etat, latitude, longitude entre 14.7 et 22.4 sans actions visibles autres que le defilement"
+  },
+  {
+   "t": 23.5,
+   "type": "survol",
+   "cible": "Bas du tableau puis vers le bas gauche",
+   "xy_px": [
+    181,
+    640
+   ],
+   "ecran": "Table People",
+   "phrase": 4
+  },
+  {
+   "t": 23.75,
+   "type": "survol",
+   "cible": "Bouton « Visualization » (barre inferieure, bas gauche)",
+   "xy_px": [
+    133,
+    702
+   ],
+   "ecran": "Table People",
+   "phrase": 4
+  },
+  {
+   "t": 24.0,
+   "type": "clic",
+   "cible": "Bouton « Visualization » (bas gauche)",
+   "xy_px": [
+    133,
+    702
+   ],
+   "ecran": "Table People",
+   "phrase": 4,
+   "t_clic": 24.0,
+   "reaction": "panneau de types de graphiques en 24.25-24.5 (grille d'icones : Line, Bar, Combo, Area, Row, Waterfall, Scatter, Pie, Funnel, Trend, Progress, Gauge, Number, Table, Pivot Table, Map) + bouton « Done »"
+  },
+  {
+   "t": 25.0,
+   "type": "molette",
+   "cible": "Panneau Visualization : defilement vers le bas jusqu'a l'icone « Map » (en bas de la grille)",
+   "xy_px": [
+    173,
+    560
+   ],
+   "ecran": "Visualization",
+   "phrase": 4,
+   "t_fin": 25.75
+  },
+  {
+   "t": 25.7,
+   "type": "survol",
+   "cible": "Icone « Map » (pin) en bas de la grille de visualisations",
+   "xy_px": [
+    80,
+    605
+   ],
+   "ecran": "Visualization",
+   "phrase": 4
+  },
+  {
+   "t": 25.9,
+   "type": "clic",
+   "cible": "Icone « Map » (dernier type de la grille)",
+   "xy_px": [
+    80,
+    605
+   ],
+   "ecran": "Visualization",
+   "phrase": 4,
+   "t_clic": 26.0,
+   "reaction": "Map options apparait a 27.0 ; carte chargee a ~27.5"
+  },
+  {
+   "t": 28.0,
+   "type": "attente",
+   "cible": "Pin map affichee, curseur main (grab) immobile au milieu de la carte ; panneau « Map options » (Map type = Pin map, Latitude field = Latitude, Longitude field = Longitude) a gauche",
+   "xy_px": [
+    587,
+    600
+   ],
+   "ecran": "Pin map",
+   "phrase": 4,
+   "note": "carte pleine page ; boutons Save as default view / Draw box to filter ; zoom +/- a 28.25"
+  },
+  {
+   "t": 30.7,
+   "type": "attente",
+   "cible": "Une epingle par enregistrement (voix)",
+   "xy_px": null,
+   "ecran": "Pin map",
+   "phrase": 5
+  },
+  {
+   "t": 34.8,
+   "type": "survol",
+   "cible": "Triangle d'avertissement en haut a droite de la carte (infobulle « Data truncated to 2,000 rows. »)",
+   "xy_px": [
+    1262,
+    232
+   ],
+   "ecran": "Pin map",
+   "phrase": 6,
+   "t_fin": 47.5,
+   "note": "le curseur arrive a ~34.8 et y reste jusqu'a ~47.5 ; l'infobulle noire est visible 35.0-47.5"
+  },
+  {
+   "t": 48.4,
+   "type": "survol",
+   "cible": "Bouton « + » (zoom avant) en haut a gauche de la carte",
+   "xy_px": [
+    385,
+    235
+   ],
+   "ecran": "Pin map",
+   "phrase": 8
+  },
+  {
+   "t": 49.2,
+   "type": "clic",
+   "cible": "Bouton « + » de la carte : zoom avant 1",
+   "xy_px": [
+    385,
+    235
+   ],
+   "ecran": "Pin map",
+   "phrase": 8,
+   "t_clic": 49.2,
+   "reaction": "animation de zoom 49.25-49.5"
+  },
+  {
+   "t": 49.65,
+   "type": "clic",
+   "cible": "Bouton « + » de la carte : zoom avant 2",
+   "xy_px": [
+    385,
+    235
+   ],
+   "ecran": "Pin map",
+   "phrase": 8,
+   "t_clic": 49.65,
+   "reaction": "animation 49.7-49.95"
+  },
+  {
+   "t": 50.3,
+   "type": "molette",
+   "cible": "Zoom avant 3 au centre de la carte (molette ou double-clic ; curseur main a (640,390)) ; pins moins nombreux et plus petits apres",
+   "xy_px": [
+    640,
+    390
+   ],
+   "ecran": "Pin map",
+   "phrase": 8,
+   "t_fin": 50.9
+  },
+  {
+   "t": 52.9,
+   "type": "survol",
+   "cible": "Bouton « Draw box to filter » (haut droite de la carte)",
+   "xy_px": [
+    1235,
+    280
+   ],
+   "ecran": "Pin map",
+   "phrase": 8
+  },
+  {
+   "t": 53.0,
+   "type": "clic",
+   "cible": "Bouton « Draw box to filter »",
+   "xy_px": [
+    1235,
+    280
+   ],
+   "ecran": "Pin map",
+   "phrase": 8,
+   "t_clic": 53.85,
+   "reaction": "le libelle devient « Cancel filter » a 54.0 ; le curseur devient un viseur (crosshair)"
+  },
+  {
+   "t": 54.5,
+   "type": "glisser",
+   "cible": "Viseur crosshair deplace du coin haut droit vers le Kansas (position de depart du rectangle)",
+   "xy_px": [
+    499,
+    443
+   ],
+   "ecran": "Pin map",
+   "phrase": 9,
+   "t_fin": 58.0,
+   "note": "trajet : (1060,300) a 54.5, (620,340) a 55.0, immobile (624,318) 55.25-56.5, puis (460,419) 56.75, (480,427) 57.25, (500,443) 58.0"
+  },
+  {
+   "t": 58.1,
+   "type": "glisser",
+   "cible": "Rectangle de selection dessine sur la carte (Kansas et alentours) : appui a (499,443) puis glisse jusqu'a (739,581) ; rectangle bleu translucide visible 58.25-59.0",
+   "xy_px": [
+    739,
+    581
+   ],
+   "ecran": "Pin map",
+   "phrase": 9,
+   "t_clic": 58.15,
+   "t_relache": 59.1,
+   "xy_debut": [
+    499,
+    443
+   ],
+   "xy_fin": [
+    739,
+    581
+   ],
+   "reaction": "chargement « DOING SCIENCE... » a 59.26 ; pastille de filtre « Latitude inside 40.3345872042022 -102.27958595794395 36.34476987383361 -93.34404699135874 » ; carte recadree sur le Kansas ; sidebar Map options fermee"
+  },
+  {
+   "t": 60.2,
+   "type": "survol",
+   "cible": "Pin a Abilene (infobulle ID 2419, Abilene, KS)",
+   "xy_px": [
+    688,
+    373
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10
+  },
+  {
+   "t": 60.5,
+   "type": "survol",
+   "cible": "Pastille de filtre « Latitude inside ... » sous le titre (haut gauche, x 70-730, y 192)",
+   "xy_px": [
+    685,
+    205
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10,
+   "t_fin": 61.8
+  },
+  {
+   "t": 62.0,
+   "type": "survol",
+   "cible": "Carte du Kansas, curseur main entre les pins",
+   "xy_px": [
+    240,
+    200
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10,
+   "note": "62.0-63.75 : curseur en route, pas d'infobulle"
+  },
+  {
+   "t": 64.0,
+   "type": "survol",
+   "cible": "Pin ID 262 (Hardy, NE ; infobulle Aaron Hand)",
+   "xy_px": [
+    632,
+    256
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10
+  },
+  {
+   "t": 64.5,
+   "type": "survol",
+   "cible": "Pin ID 2196 (Clifton, KS ; Barrett Schuppe)",
+   "xy_px": [
+    605,
+    243
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10
+  },
+  {
+   "t": 65.25,
+   "type": "survol",
+   "cible": "Pin ID 48 (Morrowville, KS ; Logan Weber)",
+   "xy_px": [
+    610,
+    243
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10
+  },
+  {
+   "t": 65.75,
+   "type": "survol",
+   "cible": "Pin ID 2149 (Marysville, KS ; Myrtle Johns)",
+   "xy_px": [
+    597,
+    243
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10
+  },
+  {
+   "t": 66.75,
+   "type": "survol",
+   "cible": "Pin ID 273 (Hiawatha, KS ; Jesus Bins) : infobulle visible jusqu'a ~68.9",
+   "xy_px": [
+    555,
+    243
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 10,
+   "t_fin": 68.9
+  },
+  {
+   "t": 69.0,
+   "type": "survol",
+   "cible": "Fil d'Ariane « Sample Dataset » (en haut a gauche, au-dessus de la carte, a cote de « • People »)",
+   "xy_px": [
+    95,
+    172
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 11
+  },
+  {
+   "t": 69.2,
+   "type": "clic",
+   "cible": "« Sample Dataset » (fil d'Ariane)",
+   "xy_px": [
+    95,
+    172
+   ],
+   "ecran": "Pin map filtree",
+   "phrase": 11,
+   "t_clic": 69.6,
+   "reaction": "page /browse/1 a 69.75 : « OUR DATA > SAMPLE DATASET », cartes Orders, People, Products, Reviews"
+  },
+  {
+   "t": 71.2,
+   "type": "survol",
+   "cible": "Carte de table « People » (page browse, 2e carte de la 1re ligne)",
+   "xy_px": [
+    540,
+    262
+   ],
+   "ecran": "Browse Sample Dataset",
+   "phrase": 11
+  },
+  {
+   "t": 71.5,
+   "type": "clic",
+   "cible": "Carte « People »",
+   "xy_px": [
+    540,
+    262
+   ],
+   "ecran": "Browse Sample Dataset",
+   "phrase": 11,
+   "t_clic": 71.85,
+   "reaction": "chargement « DOING SCIENCE... » a 72.0 ; table People a 72.25 (« Showing first 2,000 rows »)"
+  },
+  {
+   "t": 73.5,
+   "type": "survol",
+   "cible": "Colonne Longitude dans le tableau (valeur 98.52598640° W)",
+   "xy_px": [
+    1099,
+    440
+   ],
+   "ecran": "Table People",
+   "phrase": 11
+  },
+  {
+   "t": 74.25,
+   "type": "survol",
+   "cible": "Bouton vert « + Summarize » (barre au-dessus du tableau, haut droite : « Filter » gris puis « Summarize » vert)",
+   "xy_px": [
+    1122,
+    175
+   ],
+   "ecran": "Table People",
+   "phrase": 11
+  },
+  {
+   "t": 74.5,
+   "type": "clic",
+   "cible": "Bouton « Summarize »",
+   "xy_px": [
+    1122,
+    175
+   ],
+   "ecran": "Table People",
+   "phrase": 11,
+   "t_clic": 74.9,
+   "reaction": "panneau lateral droit « Summarize by » : metrique « Count », « Add a metric », « Group by » + champ « Find... » + liste PERSON (ID, Address, Email, Password, Name, City, Longitude, State, Source, Birth Date, Zip ...) + bouton vert « Done »"
+  },
+  {
+   "t": 76.0,
+   "type": "survol",
+   "cible": "Metrique « Count » (« Summarize by », deja la par defaut)",
+   "xy_px": [
+    1128,
+    280
+   ],
+   "ecran": "Summarize",
+   "phrase": 11
+  },
+  {
+   "t": 76.75,
+   "type": "survol",
+   "cible": "Champ de recherche « Find... » de « Group by » (curseur I)",
+   "xy_px": [
+    1115,
+    448
+   ],
+   "ecran": "Summarize",
+   "phrase": 11
+  },
+  {
+   "t": 77.25,
+   "type": "molette",
+   "cible": "Liste « Group by » : defilement vers le bas jusqu'a City / Longitude / State",
+   "xy_px": [
+    1115,
+    470
+   ],
+   "ecran": "Summarize",
+   "phrase": 11,
+   "t_fin": 77.75
+  },
+  {
+   "t": 78.25,
+   "type": "survol",
+   "cible": "Colonne « State » dans la liste Group by (icone pin, apparait vert au survol avec « + »)",
+   "xy_px": [
+    1030,
+    527
+   ],
+   "ecran": "Summarize",
+   "phrase": 11
+  },
+  {
+   "t": 78.5,
+   "type": "clic",
+   "cible": "Colonne « State » dans la liste Group by",
+   "xy_px": [
+    1030,
+    527
+   ],
+   "ecran": "Summarize",
+   "phrase": 11,
+   "t_clic": 79.0,
+   "reaction": "carte « Count by State » a 79.25 (region map, legende 1 - 30 ... 194 +)"
+  },
+  {
+   "t": 80.2,
+   "type": "attente",
+   "cible": "Region map « Count by State » : titre « Count by State », sous-titre « Sample Dataset • People », legende a gauche, sidebar Summarize encore ouverte a droite avec « State » coche",
+   "xy_px": null,
+   "ecran": "Region map",
+   "phrase": 12
+  },
+  {
+   "t": 83.0,
+   "type": "survol",
+   "cible": "Curseur fleche au repos a droite du Texas",
+   "xy_px": [
+    779,
+    547
+   ],
+   "ecran": "Region map",
+   "phrase": 13
+  },
+  {
+   "t": 86.0,
+   "type": "survol",
+   "cible": "Etat « Texas » sur la region map : infobulle « State: Texas / Count: 194 »",
+   "xy_px": [
+    470,
+    555
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 87.0
+  },
+  {
+   "t": 87.25,
+   "type": "survol",
+   "cible": "Etat « Arkansas » : « State: Arkansas / Count: 49 »",
+   "xy_px": [
+    520,
+    520
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 88.4
+  },
+  {
+   "t": 88.5,
+   "type": "survol",
+   "cible": "Etat « Mississippi » : « State: Mississippi / Count: 54 »",
+   "xy_px": [
+    547,
+    525
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 88.9
+  },
+  {
+   "t": 89.0,
+   "type": "survol",
+   "cible": "Etat « Alabama » : « State: Alabama / Count: 56 »",
+   "xy_px": [
+    573,
+    515
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 89.4
+  },
+  {
+   "t": 89.5,
+   "type": "survol",
+   "cible": "Etat « Georgia » : « State: Georgia / Count: 78 »",
+   "xy_px": [
+    608,
+    512
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 89.8
+  },
+  {
+   "t": 89.9,
+   "type": "survol",
+   "cible": "Etat « South Carolina » : « State: South Carolina / Count: 43 » (passage tres bref)",
+   "xy_px": [
+    630,
+    495
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 90.0
+  },
+  {
+   "t": 90.05,
+   "type": "survol",
+   "cible": "Etat « North Carolina » : « State: North Carolina / Count: 74 »",
+   "xy_px": [
+    627,
+    485
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 90.4
+  },
+  {
+   "t": 90.5,
+   "type": "survol",
+   "cible": "Etat « Virginia » : « State: Virginia / Count: 49 » (curseur immobile jusqu'a 94.6)",
+   "xy_px": [
+    650,
+    465
+   ],
+   "ecran": "Region map",
+   "phrase": 13,
+   "t_fin": 94.6
+  },
+  {
+   "t": 94.75,
+   "type": "survol",
+   "cible": "Curseur retire de la carte vers la droite (aucun tooltip), immobile ~(710,485) jusqu'a 98.8",
+   "xy_px": [
+    710,
+    485
+   ],
+   "ecran": "Region map",
+   "phrase": 14
+  },
+  {
+   "t": 99.0,
+   "type": "survol",
+   "cible": "Passage rapide sur « West Virginia » (Count 21) en remontant vers le sous-titre",
+   "xy_px": [
+    520,
+    421
+   ],
+   "ecran": "Region map",
+   "phrase": 15,
+   "t_fin": 99.2
+  },
+  {
+   "t": 99.5,
+   "type": "survol",
+   "cible": "Lien « People » du sous-titre « Sample Dataset • People » (sous le titre Count by State, haut gauche)",
+   "xy_px": [
+    205,
+    195
+   ],
+   "ecran": "Region map",
+   "phrase": 15
+  },
+  {
+   "t": 99.9,
+   "type": "clic",
+   "cible": "Lien « People » du sous-titre (revient a la table source People)",
+   "xy_px": [
+    205,
+    195
+   ],
+   "ecran": "Region map",
+   "phrase": 15,
+   "t_clic": 100.1,
+   "reaction": "bar d'URL change a 100.27, « DOING SCIENCE... » a 100.5, table People a 100.77 (« Showing first 2,000 rows »)"
+  },
+  {
+   "t": 100.8,
+   "type": "attente",
+   "cible": "Table People non resumee, curseur fleche immobile haut gauche vers (200,200) puis (680,200)",
+   "xy_px": [
+    203,
+    200
+   ],
+   "ecran": "Table People",
+   "phrase": 15
+  },
+  {
+   "t": 107.6,
+   "type": "survol",
+   "cible": "Bouton « + Summarize » (haut droite)",
+   "xy_px": [
+    1122,
+    175
+   ],
+   "ecran": "Table People",
+   "phrase": 16
+  },
+  {
+   "t": 107.8,
+   "type": "clic",
+   "cible": "Bouton « Summarize »",
+   "xy_px": [
+    1122,
+    175
+   ],
+   "ecran": "Table People",
+   "phrase": 16,
+   "t_clic": 107.95,
+   "reaction": "panneau Summarize a 108.5"
+  },
+  {
+   "t": 109.0,
+   "type": "survol",
+   "cible": "Panneau Summarize by : curseur dans la liste Group by (Name / Password)",
+   "xy_px": [
+    1090,
+    420
+   ],
+   "ecran": "Summarize",
+   "phrase": 16
+  },
+  {
+   "t": 110.0,
+   "type": "molette",
+   "cible": "Liste « Group by » : defilement vers le bas jusqu'a Longitude",
+   "xy_px": [
+    1090,
+    480
+   ],
+   "ecran": "Summarize",
+   "phrase": 16,
+   "t_fin": 110.3
+  },
+  {
+   "t": 110.75,
+   "type": "survol",
+   "cible": "Colonne « Longitude » dans Group by (surlignee en vert avec « Auto bin » et « + »)",
+   "xy_px": [
+    1060,
+    538
+   ],
+   "ecran": "Summarize",
+   "phrase": 16
+  },
+  {
+   "t": 111.0,
+   "type": "clic",
+   "cible": "Colonne « Longitude » (Group by)",
+   "xy_px": [
+    1060,
+    538
+   ],
+   "ecran": "Summarize",
+   "phrase": 17,
+   "t_clic": 113.1,
+   "reaction": "chargement a 113.26, histogramme « Count by Longitude: Auto binned » a 113.5 ; le curseur reste sur Longitude de 111.0 a ~113.1",
+   "note": "la souris stationne sur la cible ~2 s avant la reaction (voir mesure.doute)"
+  },
+  {
+   "t": 113.5,
+   "type": "attente",
+   "cible": "Histogramme « Count by Longitude: Auto binned » (barres par 10 degres, axe X de 170° W a 60° W, axe Y Count 0-700, sidebar Summarize avec Longitude « Auto binned » et « City » hover)",
+   "xy_px": null,
+   "ecran": "Histogramme",
+   "phrase": 17
+  },
+  {
+   "t": 117.5,
+   "type": "survol",
+   "cible": "Barres de l'histogramme (curseur vers (870,568))",
+   "xy_px": [
+    872,
+    568
+   ],
+   "ecran": "Histogramme",
+   "phrase": 17
+  },
+  {
+   "t": 117.75,
+   "type": "survol",
+   "cible": "Barre « 80° W - 70° W » : infobulle « Longitude: 80° W - 70° W / Count: 299 »",
+   "xy_px": [
+    792,
+    587
+   ],
+   "ecran": "Histogramme",
+   "phrase": 17,
+   "t_fin": 118.4
+  },
+  {
+   "t": 118.5,
+   "type": "survol",
+   "cible": "Barre « 90° W - 80° W » : « Count: 693 »",
+   "xy_px": [
+    693,
+    579
+   ],
+   "ecran": "Histogramme",
+   "phrase": 17,
+   "t_fin": 119.1
+  },
+  {
+   "t": 119.25,
+   "type": "survol",
+   "cible": "Barre « 100° W - 90° W » : « Count: 814 » (la plus haute)",
+   "xy_px": [
+    667,
+    579
+   ],
+   "ecran": "Histogramme",
+   "phrase": 17,
+   "t_fin": 119.6
+  },
+  {
+   "t": 119.9,
+   "type": "survol",
+   "cible": "Etiquette « Auto binned » de la ligne Longitude dans la sidebar (a droite de « Longitude », x~1185)",
+   "xy_px": [
+    1185,
+    552
+   ],
+   "ecran": "Histogramme",
+   "phrase": 18
+  },
+  {
+   "t": 120.0,
+   "type": "clic",
+   "cible": "Etiquette « Auto binned » de Longitude",
+   "xy_px": [
+    1185,
+    552
+   ],
+   "ecran": "Histogramme",
+   "phrase": 18,
+   "t_clic": 122.35,
+   "reaction": "popover a 122.5 : Auto bin / Bin every 0.1 degrees / Bin every 1 degree / Bin every 10 degrees / Bin every 20 degrees / Don't bin ; le curseur reste sur la cible de 120.0 a 122.35 (la voix : « narrow it down »)"
+  },
+  {
+   "t": 122.9,
+   "type": "survol",
+   "cible": "Option « Bin every 10 degrees » du popover (deja surlignee en vert)",
+   "xy_px": [
+    1165,
+    443
+   ],
+   "ecran": "Histogramme",
+   "phrase": 18
+  },
+  {
+   "t": 123.25,
+   "type": "survol",
+   "cible": "Option « Bin every 1 degree » du popover",
+   "xy_px": [
+    1163,
+    416
+   ],
+   "ecran": "Histogramme",
+   "phrase": 18
+  },
+  {
+   "t": 123.5,
+   "type": "clic",
+   "cible": "Option « Bin every 1 degree »",
+   "xy_px": [
+    1163,
+    416
+   ],
+   "ecran": "Histogramme",
+   "phrase": 18,
+   "t_clic": 123.85,
+   "reaction": "histogramme « Count by Longitude: 1° » a 124.0 (~150 barres, axe Y 0-80)"
+  },
+  {
+   "t": 124.0,
+   "type": "survol",
+   "cible": "Ligne « Email » de la liste Group by (curseur au repos dessus)",
+   "xy_px": [
+    1160,
+    413
+   ],
+   "ecran": "Histogramme 1°",
+   "phrase": 18,
+   "t_fin": 127.3
+  },
+  {
+   "t": 127.5,
+   "type": "survol",
+   "cible": "Descente du curseur vers « Source »",
+   "xy_px": [
+    1160,
+    620
+   ],
+   "ecran": "Histogramme 1°",
+   "phrase": 19
+  },
+  {
+   "t": 128.0,
+   "type": "molette",
+   "cible": "Liste Group by : defilement vers le bas (Source, Birth Date, Zip, Latitude, Created At)",
+   "xy_px": [
+    1160,
+    630
+   ],
+   "ecran": "Histogramme 1°",
+   "phrase": 19,
+   "t_fin": 129.0
+  },
+  {
+   "t": 129.25,
+   "type": "survol",
+   "cible": "Colonne « Latitude » (apparait vert avec « Auto bin » et « + »)",
+   "xy_px": [
+    1080,
+    619
+   ],
+   "ecran": "Histogramme 1°",
+   "phrase": 19
+  },
+  {
+   "t": 130.5,
+   "type": "survol",
+   "cible": "Icone « + » a droite de la ligne Latitude : info-bulle « Add grouping »",
+   "xy_px": [
+    1240,
+    602
+   ],
+   "ecran": "Histogramme 1°",
+   "phrase": 19
+  },
+  {
+   "t": 130.7,
+   "type": "clic",
+   "cible": "Icone « + » « Add grouping » de la ligne Latitude",
+   "xy_px": [
+    1240,
+    602
+   ],
+   "ecran": "Histogramme 1°",
+   "phrase": 19,
+   "t_clic": 134.6,
+   "reaction": "carte « Count by Longitude: 1° and Latitude: Auto binned » a 134.77 : bandes verticales 1 x 10 degres, carte de fond mondiale",
+   "note": "le curseur reste sur « + » de 130.7 a 134.6 pendant que la voix explique"
+  },
+  {
+   "t": 134.8,
+   "type": "attente",
+   "cible": "Grid map bandes 1° de large x 10° de haut, colorees par Count (vert -> orange), carte de fond Leaflet ; boutons Save as default view / Draw box to filter ; la voix commente",
+   "xy_px": null,
+   "ecran": "Grid map 1x10",
+   "phrase": 20
+  },
+  {
+   "t": 141.0,
+   "type": "survol",
+   "cible": "Carte : curseur main au milieu (640,488)",
+   "xy_px": [
+    640,
+    488
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 21
+  },
+  {
+   "t": 141.7,
+   "type": "survol",
+   "cible": "Case 30-40° N / 86-85° W : « Count: 53 »",
+   "xy_px": [
+    565,
+    499
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 21,
+   "t_fin": 141.9
+  },
+  {
+   "t": 141.95,
+   "type": "survol",
+   "cible": "Case 30-40° N / 105-104° W : « Count: 17 »",
+   "xy_px": [
+    517,
+    501
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 21,
+   "t_fin": 142.2
+  },
+  {
+   "t": 142.25,
+   "type": "survol",
+   "cible": "Curseur main, pas d'infobulle, descend vers la sidebar",
+   "xy_px": [
+    740,
+    540
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 21
+  },
+  {
+   "t": 143.25,
+   "type": "survol",
+   "cible": "Sidebar : lignes Zip / Latitude (passage)",
+   "xy_px": [
+    1170,
+    573
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22
+  },
+  {
+   "t": 144.0,
+   "type": "survol",
+   "cible": "Retour sur la carte",
+   "xy_px": [
+    733,
+    467
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22
+  },
+  {
+   "t": 144.2,
+   "type": "survol",
+   "cible": "Case 40-50° N / 76-75° W : « Count: 25 » puis 40-50° N / 73-72° W : « Count: 17 » (jusqu'a 145.4)",
+   "xy_px": [
+    627,
+    427
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22,
+   "t_fin": 145.4
+  },
+  {
+   "t": 145.9,
+   "type": "survol",
+   "cible": "Etiquette « Auto binned » de la ligne Latitude (sidebar, x~1185)",
+   "xy_px": [
+    1185,
+    613
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22
+  },
+  {
+   "t": 146.0,
+   "type": "clic",
+   "cible": "Etiquette « Auto binned » de Latitude",
+   "xy_px": [
+    1185,
+    613
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22,
+   "t_clic": 147.1,
+   "reaction": "popover a 147.25 (Auto bin / 0.1 / 1 / 10 / 20 degrees / Don't bin)"
+  },
+  {
+   "t": 147.5,
+   "type": "survol",
+   "cible": "Descente dans le popover : « Don't bin » (147.75) puis « Bin every 10 degrees » (148.0)",
+   "xy_px": [
+    1163,
+    539
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22
+  },
+  {
+   "t": 148.3,
+   "type": "survol",
+   "cible": "Option « Bin every 1 degree » du popover de Latitude",
+   "xy_px": [
+    1165,
+    440
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22
+  },
+  {
+   "t": 148.5,
+   "type": "clic",
+   "cible": "Option « Bin every 1 degree » (Latitude)",
+   "xy_px": [
+    1165,
+    440
+   ],
+   "ecran": "Grid map 1x10",
+   "phrase": 22,
+   "t_clic": 148.65,
+   "reaction": "« DOING SCIENCE... » a 148.76 ; « Count by Longitude: 1° and Latitude: 1° » a 149.0 : grid map 1° x 1° (carte recentree sur les Etats-Unis a 150.1-150.35)"
+  },
+  {
+   "t": 149.5,
+   "type": "survol",
+   "cible": "Carte (curseur main pres de (856,608))",
+   "xy_px": [
+    856,
+    608
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 150.0,
+   "type": "attente",
+   "cible": "Cadrage automatique de la carte sur les Etats-Unis (animation 150.08-150.35)",
+   "xy_px": null,
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 151.0,
+   "type": "survol",
+   "cible": "Carte, curseur main au milieu (712,435)",
+   "xy_px": [
+    712,
+    435
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 152.0,
+   "type": "survol",
+   "cible": "Case 38-39° N / 100-99° W : « Count: 1 » (infobulle a gauche de la carte)",
+   "xy_px": [
+    248,
+    352
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23,
+   "t_fin": 152.2
+  },
+  {
+   "t": 153.3,
+   "type": "molette",
+   "cible": "Zoom avant 1 sur la carte (animation 153.3-153.5)",
+   "xy_px": [
+    500,
+    300
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 153.95,
+   "type": "molette",
+   "cible": "Zoom avant 2 (animation 153.95-154.35)",
+   "xy_px": [
+    500,
+    300
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 154.4,
+   "type": "survol",
+   "cible": "Case 40-41° N / 111-110° W : « Count: 1 » puis 39-40° N / 104-103° W : « Count: 3 » (154.5-155.7)",
+   "xy_px": [
+    261,
+    288
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23,
+   "t_fin": 155.7
+  },
+  {
+   "t": 155.0,
+   "type": "molette",
+   "cible": "Zoom avant 3 fort (animation 155.0-155.2, cases plus grandes) ; carte centree sur les Plaines",
+   "xy_px": [
+    347,
+    419
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 155.6,
+   "type": "glisser",
+   "cible": "Deplacement/pan de la carte (155.56-155.85)",
+   "xy_px": [
+    515,
+    555
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 156.0,
+   "type": "survol",
+   "cible": "Cases survolees en serie : 36-37° N/94-93° W (4) ; 37-38° N/96-95° W (3) ; 38-39° N/96-95° W (12) ; 40-41° N/96-95° W (5) ; 38-39° N/99-98° W (5) ; 35-36° N/94-93° W (2) ; 38-39° N/90-89° W (7) ; 41-42° N/93-92° W (10) ; 42-43° N/97-96° W (8) (156.0 -> 159.9, un tooltip toutes les ~0.25 s)",
+   "xy_px": [
+    490,
+    530
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23,
+   "t_fin": 159.9,
+   "note": "voir donnees.grid_map_1deg_survols"
+  },
+  {
+   "t": 157.2,
+   "type": "glisser",
+   "cible": "Pan de carte (157.2-157.6)",
+   "xy_px": [
+    490,
+    530
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 23
+  },
+  {
+   "t": 159.96,
+   "type": "molette",
+   "cible": "Dernier mouvement de carte (159.96-160.1) puis image FIXE jusqu'a 191.2 (curseur fleche immobile a (600,200), haut gauche)",
+   "xy_px": [
+    600,
+    200
+   ],
+   "ecran": "Grid map 1x1",
+   "phrase": 24,
+   "note": "a partir de 160.3 s plus aucun mouvement ; la voix continue (24-29) mais rien ne se passe"
+  },
+  {
+   "t": 161.3,
+   "type": "attente",
+   "cible": "Image fixe : grid map zoomee sur le Midwest (Kansas City, Tulsa, Albuquerque, Las Vegas en repere de carte)",
+   "xy_px": null,
+   "ecran": "Grid map 1x1",
+   "phrase": 24
+  },
+  {
+   "t": 176.0,
+   "type": "attente",
+   "cible": "Image fixe : voix 27-29 (tutoriel complet / documentation / abonnement). Aucun texte ecran.",
+   "xy_px": null,
+   "ecran": "Grid map 1x1",
+   "phrase": 27
+  }
+ ],
+ "_doc": "Storyboard complete par l'agent ANALYSE (voir _doc d'origine : actions[] = {t, type, cible, xy_px, ecran, phrase} ; t = arrivee du curseur ; t_clic = clic quand different). Aucune validation humaine ; pas de texte FR ecrit ici.",
+ "zooms_detail": [],
+ "zooms_note": "AUCUN zoom camera dans cette video. detecter_zooms.py renvoie 0 zoom et c'est correct : verifie a l'oeil (planches 2 s + planches 4 i/s sur 0-160 s) et par difference d'images 4 i/s. La fenetre est toujours plein cadre 1280x720 (fenetre Chrome macOS plein ecran), meme echelle de 0 a 191 s. Les seuls mouvements d'image sont des animations de la carte Leaflet (zoom +/-, molette, pan de carte) et des ouvertures de panneaux, a ne PAS confondre avec un zoom camera. `fenetre_ref` detecte automatiquement par detecter_zooms ([0,0,1280,632], fond gris) est un FAUX : le bas de l'image (barre Visualisation/Settings a y~700, bouton Done) est du contenu Metabase.",
+ "fondus_note": "Aucun fondu ni carte : image continue de 0 a 191.2 s (moyenne de luminance constante au debut et a la fin). Pas de fondu au noir final.",
+ "fenetre_note": "Image = capture plein cadre d'une fenetre Google Chrome macOS (mode sombre pour la barre) sur localhost:3000. Pas de fond, pas de coins arrondis, pas de face cam. Chrome : barre d'onglets y 0-43 (onglet 'Metabase' / 'Question - Metabase' / 'New Question - Metabase' selon la page, croix, +, menu deroulant a droite), barre d'adresse y 43-79 (fleches, rechargement, 'localhost:3000' en gris, etoile, avatar, menu). Metabase commence a y=80 : bandeau bleu (#509EE3 environ) de 64 px avec logo, champ 'Search...', '+ Ask a question' (avec etincelle), icones grille / + / terminal / engrenage. A REJOUER : le contenu Metabase (viewport) ; la barre Chrome est a recreer ou a rogner (decision du principal) ; elle montre l'URL de la page (localhost:3000, /question/new, /browse/1, /question#eyJ... longue) qui change a chaque ecran.",
+ "changements_ecran_note": "Liste auto (diff d'images a 0.2 s) : conservee, mais beaucoup d'entrees sont des animations de carte ou de panneau, pas des changements de page. Pages reelles : voir scenes_proposees.",
+ "etat_initial": {
+  "t0": 0.0,
+  "description": "Accueil Metabase connecte (« Howdy, Greg »), curseur fleche au repos vers (810,625) jusqu'a 6.5 s. Contenu : bandeau 'START HERE' « Your team's most important dashboards go here / Pin dashboards in Our analytics to have them appear in this space for everyone » ; 'TRY THESE X-RAYS BASED ON YOUR DATA.' avec 4 cartes : « A look at your People table », « Orders table », « Products table », « Reviews table » ; 'OUR ANALYTICS' (vide, illustration en bas). Aucune collection, question ou tableau de bord particulier utilise : tout est cree a l'ecran a partir de la base d'exemple.",
+  "page": "/ (accueil), localhost:3000",
+  "theme": "clair",
+  "utilisateur": "Greg (prenom lu dans « Howdy, Greg »)",
+  "langue_ui": "anglais",
+  "version_supposee": "Metabase ~0.44-0.46 (2022) : bouton '+ Ask a question' avec etincelle et trois icones (grille Browse data, '+' New, terminal = SQL/Native, engrenage), page browse « OUR DATA > SAMPLE DATASET » en cartes avec icone info et 'Learn about our data', sidebar de resume 'Summarize by / Group by' avec bouton 'Done', 'Bin every 0.1/1/10/20 degrees', bouton 'Draw box to filter', menu Visualisation en grille d'icones avec 'Map' tout en bas, ecran de chargement 'DOING SCIENCE...'.",
+  "base": "Sample Dataset (nom affiche, c'est la base d'exemple ; 'Sample Database' dans les versions recentes) : tables Orders, People, Products, Reviews"
+ },
+ "objets_existants": [
+  {
+   "nom_en": "Sample Dataset",
+   "type": "base de donnees (base d'exemple)",
+   "note": "Tables visibles : Orders, People, Products, Reviews (page /browse/1, 70-71 s : cartes People, Products, Reviews + Orders dont le titre est masque par mon incrustation de temps ; a confirmer). Table utilisee : People (2 000 lignes affichees « Showing first 2,000 rows » ; 2 500 lignes reelles dans la base d'exemple)."
+  },
+  {
+   "nom_en": "People (table)",
+   "type": "table",
+   "note": "Colonnes lues a l'ecran, dans l'ordre : ID, Address, Email, Password, Name, City, Longitude, State, Source, Birth Date, Zip, Latitude, Created At. Types semantiques : City (icone pin), Longitude, State, Latitude, Zip (icones geo) ; Email/Password/Name/Address/Source en texte « Aa ». Les 4 infos geo citees par la voix : City, State, Latitude, Longitude."
+  },
+  {
+   "nom_en": "(aucune question, modele, tableau de bord ou collection sauvegarde)",
+   "type": "-",
+   "note": "Rien n'est sauvegarde dans la video (le bouton Save n'est jamais clique). Toutes les questions sont des questions ad hoc non enregistrees. Cartes X-ray d'accueil = standard de la base d'exemple."
+  }
+ ],
+ "objets_a_creer_pendant_la_demo": {
+  "q1_pin_map": {
+   "nom_affiche": "Sample Dataset • People (aucun titre : question sans resume)",
+   "t": [
+    12.0,
+    69.5
+   ],
+   "source": "Sample Dataset > People, simple question (bouton « Simple question »)",
+   "visualisation": "Map (via Visualization -> icone « Map », tout en bas de la grille)",
+   "reglages_carte": "Map options : Map type = « Pin map » ; Latitude field = « Latitude » ; Longitude field = « Longitude » (valeurs par defaut, aucun reglage a faire). Avertissement triangle en haut a droite avec infobulle « Data truncated to 2,000 rows. ».",
+   "puis": "Boutons de carte (en haut a droite de la carte) : « Save as default view » et « Draw box to filter » (devient « Cancel filter » pendant le dessin). Zoom « + » / « − » en haut a gauche de la carte.",
+   "filtre_cree": "Latitude inside 40.3345872042022 -102.27958595794395 36.34476987383361 -93.34404699135874 (pastille de filtre sous le titre, apres 59.2 s). Zone = Kansas et alentours.",
+   "tooltip_pin": "13 champs : ID, Address, Email, Password, Name, City, Longitude, State, Source, Birth Date, Zip, Latitude, Created At."
+  },
+  "q2_region_map": {
+   "nom_affiche": "Count by State",
+   "t": [
+    69.5,
+    100.1
+   ],
+   "source": "Sample Dataset > People",
+   "resume": "Summarize : Count (metrique par defaut) ; Group by : State (colonne « State »)",
+   "visualisation": "Carte choisie automatiquement par Metabase (Region map, carte « United States ») ; legende a 5 classes : 1 - 30, 37 - 57, 61 - 81, 87 - 108, 194 +",
+   "sous_titre": "Sample Dataset • People (lien « People » cliquable sous le titre)"
+  },
+  "q3_grid_map": {
+   "nom_affiche": "Count by Longitude: Auto binned -> Count by Longitude: 1° -> Count by Longitude: 1° and Latitude: Auto binned -> Count by Longitude: 1° and Latitude: 1°",
+   "t": [
+    100.1,
+    191.2
+   ],
+   "source": "Sample Dataset > People (reouverte en cliquant le lien « People » du sous-titre de q2)",
+   "resume": "Summarize : Count ; Group by : Longitude (Auto binned -> « Bin every 1 degree ») puis Latitude (via le « + » « Add grouping » ; Auto binned -> « Bin every 1 degree »)",
+   "visualisation": "Histogramme (barres) pour la 1re colonne de regroupement, puis carte automatique « Grid map » (carte en grille / heat map) des qu'il y a 2 regroupements longitude + latitude ; carte de fond Leaflet / OpenStreetMap ; cases colorees vert -> jaune -> orange/rouge selon le Count (pas de legende affichee). Pas de reglage de carte ouvert dans cette partie.",
+   "axes_histogramme": "Axe X « Longitude » : graduations 170° W, 160° W ... 60° W ; axe Y « Count » 0 -> 700 (histogramme 10°) ; en 1° : Y 0 -> ~80."
+  }
+ },
+ "donnees": {
+  "infobulle_pin_map": [
+   {
+    "t": [
+     60.2,
+     60.6
+    ],
+    "pin": "Abilene, KS",
+    "ID": "2419",
+    "Name": "Kayden Grady (lecture incertaine)",
+    "Longitude": "97.15234320° W",
+    "Latitude": "38.78400470° N",
+    "State": "KS",
+    "Source": "Twitter",
+    "Zip": "67410",
+    "Birth Date": "April 18, 1960, 12:00 AM",
+    "Created At": "December 13, 2018, 2:36 AM"
+   },
+   {
+    "t": [
+     64.0,
+     64.25
+    ],
+    "ID": "262",
+    "Name": "Aaron Hand",
+    "City": "Hardy",
+    "State": "NE",
+    "Longitude": "97.85666820° W",
+    "Latitude": "40.02032560° N",
+    "Source": "Twitter",
+    "Zip": "68943",
+    "Address": "224 Road 4900",
+    "Email": "hand.aaron@hotmail.com",
+    "Birth Date": "May 17, 1964",
+    "Created At": "January 3, 2019, 12:03 AM"
+   },
+   {
+    "t": [
+     64.5,
+     64.9
+    ],
+    "ID": "2196",
+    "Name": "Barrett Schuppe",
+    "City": "Clifton",
+    "State": "KS",
+    "Longitude": "97.23621320° W",
+    "Latitude": "39.55335710° N",
+    "Source": "Twitter",
+    "Zip": "66937",
+    "Address": "801-881 30th Road",
+    "Email": "schuppe-barrett@hotmail.com",
+    "Birth Date": "September 26, 1988",
+    "Created At": "April 8, 2017, 11:41 PM"
+   },
+   {
+    "t": [
+     65.25,
+     65.45
+    ],
+    "ID": "48",
+    "Name": "Logan Weber",
+    "City": "Morrowville",
+    "State": "KS",
+    "Longitude": "97.14583370° W",
+    "Latitude": "39.98796280° N",
+    "Source": "Organic",
+    "Zip": "66958",
+    "Address": "1260 29th Road",
+    "Email": "logan-weber@yahoo.com",
+    "Birth Date": "June 22, 1988",
+    "Created At": "November 24, 2017, 10:23 AM"
+   },
+   {
+    "t": [
+     65.75,
+     66.4
+    ],
+    "ID": "2149",
+    "Name": "Myrtle Johns",
+    "City": "Marysville",
+    "State": "KS",
+    "Longitude": "96.69368110° W",
+    "Latitude": "39.87006990° N",
+    "Source": "Organic",
+    "Zip": "66508",
+    "Address": "1000-1098 7th Road",
+    "Email": "johns-myrtle@yahoo.com",
+    "Birth Date": "December 3, 1999",
+    "Created At": "September 22, 2017, 11:38 PM"
+   },
+   {
+    "t": [
+     66.75,
+     68.9
+    ],
+    "ID": "273",
+    "Name": "Jesus Bins",
+    "City": "Hiawatha",
+    "State": "KS",
+    "Longitude": "95.59689610° W",
+    "Latitude": "39.83911250° N",
+    "Source": "Organic",
+    "Zip": "66434",
+    "Address": "2278 Horned Owl Road",
+    "Email": "bins-jesus@hotmail.com",
+    "Birth Date": "August 31, 1962",
+    "Created At": "January 19, 2017, 11:19 AM"
+   }
+  ],
+  "infobulle_pin_map_note": "Lecture a 640 px de large sur planches 4 i/s : les ID, villes, Zip et dates sont fiables a +-1 caractere pres ; les noms, e-mails et decimales sont a re-verifier sur capture --debug (les donnees de People sont fixes dans la base d'exemple, retrouvables par ID). Colonne « Password » : hash UUID illisible, non pertinent. Format des coordonnees dans l'infobulle : « 97.15234320° W » (valeur absolue + hemisphere) ; dans le tableau : « 98.52598640° W ».",
+  "tableau_people_premieres_lignes": "ID 1 : 101 4th Street, borer-hudson@yahoo.com, Hudson Borer, Wood River, 98.52598640° W, NE, Twitter ; ID 2 : 29494 Anderson Drive, ... Domenica Williamson, Searsboro, 92.69911320° W, IA, Affiliate ; ID 3 : Lina Heaney, Sandstone, 92.84161080° W, MN, Facebook ; ID 4 : Arnold Adams, Rye, 104.97269090° W, CO, Google ; ID 5 : Dominique Leffler, Beaver Dams, 77.05668100° W, NY, Twitter ; ID 6 : Rene Muller, Morse, 92.48617860° W, LA, Twitter ; ID 7 : Roselyn Bosco, Leakesville, 88.58569480° W, MS ; ID 8 : Aracely Jenkins, Pittsburg, 94.64268650° W, KS ; ID 9 : Anais Ward, Ida Grove, 95.46735870° W, IA ; ID 10 : Tressa White, Upper Sandusky, 83.28383910° W, OH ; ID 11 : Lolita Schaefer, Pilot Mound, 93.98236600° W, MN ; ID 12 : Clara Larson, Florence, 97.22872660° W, SD. Pied de table : « Showing first 2,000 rows ».",
+  "region_map_legende": [
+   "1 - 30",
+   "37 - 57",
+   "61 - 81",
+   "87 - 108",
+   "194 +"
+  ],
+  "region_map_infobulles": "Format « State: Texas / Count: 194 » (deux lignes, libelles gris « State: » et « Count: » + valeur blanche), fond sombre.",
+  "region_map_survols": [
+   {
+    "t": [
+     86.25,
+     87.0
+    ],
+    "etat": "Texas",
+    "count": 194,
+    "xy_px": [
+     470,
+     555
+    ]
+   },
+   {
+    "t": [
+     87.25,
+     88.4
+    ],
+    "etat": "Arkansas",
+    "count": 49,
+    "xy_px": [
+     520,
+     520
+    ]
+   },
+   {
+    "t": [
+     88.5,
+     88.9
+    ],
+    "etat": "Mississippi",
+    "count": 54,
+    "xy_px": [
+     547,
+     525
+    ]
+   },
+   {
+    "t": [
+     89.0,
+     89.4
+    ],
+    "etat": "Alabama",
+    "count": 56,
+    "xy_px": [
+     573,
+     515
+    ]
+   },
+   {
+    "t": [
+     89.5,
+     89.8
+    ],
+    "etat": "Georgia",
+    "count": 78,
+    "xy_px": [
+     608,
+     512
+    ]
+   },
+   {
+    "t": [
+     89.9,
+     90.0
+    ],
+    "etat": "South Carolina",
+    "count": 43,
+    "xy_px": [
+     630,
+     495
+    ],
+    "note": "passage tres bref ; lu sur une image isolee a 90.0 s"
+   },
+   {
+    "t": [
+     90.05,
+     90.4
+    ],
+    "etat": "North Carolina",
+    "count": 74,
+    "xy_px": [
+     627,
+     485
+    ]
+   },
+   {
+    "t": [
+     90.5,
+     94.6
+    ],
+    "etat": "Virginia",
+    "count": 49,
+    "xy_px": [
+     650,
+     465
+    ],
+    "note": "le curseur reste sur la Virginie plus de 4 s (la voix explique les cartes disponibles)"
+   },
+   {
+    "t": [
+     99.0,
+     99.2
+    ],
+    "etat": "West Virginia",
+    "count": 21,
+    "xy_px": [
+     520,
+     421
+    ],
+    "note": "passage au vol en allant vers le lien People"
+   }
+  ],
+  "region_map_note": "Ces valeurs sont celles de l'original (version 2022 de la base d'exemple People, 2 500 lignes). Texas = 194 est la valeur max (classe '194 +' bleu fonce). Les Count dependent des donnees ; verifier au rejeu.",
+  "histogramme_longitude_10deg": {
+   "survols": [
+    {
+     "t": [
+      117.75,
+      118.4
+     ],
+     "bin": "80° W - 70° W",
+     "count": 299
+    },
+    {
+     "t": [
+      118.5,
+      119.1
+     ],
+     "bin": "90° W - 80° W",
+     "count": 693
+    },
+    {
+     "t": [
+      119.25,
+      119.6
+     ],
+     "bin": "100° W - 90° W",
+     "count": 814
+    }
+   ],
+   "infobulle_format": "Longitude: 80° W - 70° W / Count: 299",
+   "barre_max": "100° W - 90° W (814)"
+  },
+  "grid_map_longueur_10deg_survols": [
+   {
+    "t": [
+     141.7,
+     141.9
+    ],
+    "lat": "30° N - 40° N",
+    "lon": "86° W - 85° W",
+    "count": 53
+   },
+   {
+    "t": [
+     141.95,
+     142.2
+    ],
+    "lat": "30° N - 40° N",
+    "lon": "105° W - 104° W",
+    "count": 17
+   },
+   {
+    "t": [
+     144.2,
+     144.4
+    ],
+    "lat": "40° N - 50° N",
+    "lon": "76° W - 75° W",
+    "count": 25
+   },
+   {
+    "t": [
+     144.5,
+     145.4
+    ],
+    "lat": "40° N - 50° N",
+    "lon": "73° W - 72° W",
+    "count": 17
+   }
+  ],
+  "grid_map_1deg_survols": [
+   {
+    "t": [
+     151.95,
+     152.2
+    ],
+    "lat": "38° N - 39° N",
+    "lon": "100° W - 99° W",
+    "count": 1
+   },
+   {
+    "t": [
+     154.2,
+     154.4
+    ],
+    "lat": "40° N - 41° N",
+    "lon": "111° W - 110° W",
+    "count": 1
+   },
+   {
+    "t": [
+     154.5,
+     155.7
+    ],
+    "lat": "39° N - 40° N",
+    "lon": "104° W - 103° W",
+    "count": 3
+   },
+   {
+    "t": [
+     155.75,
+     155.95
+    ],
+    "lat": "38° N - 39° N",
+    "lon": "100° W - 99° W",
+    "count": 1
+   },
+   {
+    "t": [
+     156.0,
+     156.2
+    ],
+    "lat": "36° N - 37° N",
+    "lon": "94° W - 93° W",
+    "count": 4
+   },
+   {
+    "t": [
+     156.25,
+     156.45
+    ],
+    "lat": "37° N - 38° N",
+    "lon": "96° W - 95° W",
+    "count": 3
+   },
+   {
+    "t": [
+     156.5,
+     156.95
+    ],
+    "lat": "38° N - 39° N",
+    "lon": "96° W - 95° W",
+    "count": 12
+   },
+   {
+    "t": [
+     157.0,
+     157.2
+    ],
+    "lat": "40° N - 41° N",
+    "lon": "96° W - 95° W",
+    "count": 5
+   },
+   {
+    "t": [
+     157.25,
+     157.45
+    ],
+    "lat": "38° N - 39° N",
+    "lon": "99° W - 98° W",
+    "count": 5
+   },
+   {
+    "t": [
+     157.5,
+     157.7
+    ],
+    "lat": "35° N - 36° N",
+    "lon": "94° W - 93° W",
+    "count": 2
+   },
+   {
+    "t": [
+     157.75,
+     157.95
+    ],
+    "lat": "38° N - 39° N",
+    "lon": "90° W - 89° W",
+    "count": 7
+   },
+   {
+    "t": [
+     158.0,
+     158.2
+    ],
+    "lat": "41° N - 42° N",
+    "lon": "93° W - 92° W",
+    "count": 10
+   },
+   {
+    "t": [
+     158.25,
+     160.0
+    ],
+    "lat": "42° N - 43° N",
+    "lon": "97° W - 96° W",
+    "count": 8
+   }
+  ],
+  "grid_map_note": "Infobulle de la grid map : trois lignes « Latitude: 38° N - 39° N / Longitude: 100° W - 99° W / Count: 1 ». Valeurs lues sur images 480 px : chiffres de Count a +-1, bornes a +-1 degre (a re-verifier). Les valeurs de remplacement exactes ne sont pas indispensables : le but est « survoler une case et lire son compte ».",
+  "lignes_retour": {
+   "table_people": "Showing first 2,000 rows",
+   "pin_map": "Data truncated to 2,000 rows."
+  },
+  "etats_ecran_titres": [
+   "Sample Dataset • People",
+   "Count by State",
+   "Count by Longitude: Auto binned",
+   "Count by Longitude: 1°",
+   "Count by Longitude: 1° and Latitude: Auto binned",
+   "Count by Longitude: 1° and Latitude: 1°"
+  ]
+ },
+ "notes_version": [
+  "Original ~Metabase 0.44-0.46 (2022). Metabase 0.65 : (a) accueil different (« Howdy, Greg » -> « Hey there, <nom> », X-rays moins mis en avant, sidebar Home/Collections/Browse presente en permanence) ; la video part de l'accueil et clique « + Ask a question » : en 0.65 c'est « + New » -> « Question » (et le menu s'appelle autrement) -> ecran « Pick your data » avec modale de choix de donnees (Bases > Sample Database > People), plus de page 'Simple question / Custom question / Native query'. A adapter (PROCEDURE §3 bis).",
+  "(b) Le panneau « Summarize » (sidebar droite avec 'Summarize by' et 'Group by', bouton Done, '+' Add grouping, popover 'Auto bin / Bin every 0.1/1/10/20 degrees / Don't bin') est devenu en 0.65 le mode « Summarize » dans le meme panneau ou l'editeur de notebook : les libelles FR changent ('Résumer', 'Grouper par', 'Compter', 'Pas de regroupement'...). Verifier le libelle exact « Bin every 1 degree » -> « Un regroupement tous les 1 degré » ou autre, avec --debug --explore.",
+  "(c) Selecteur de visualisation : en 0.65 c'est un bouton « Visualisation » qui ouvre un panneau avec une liste de types ; « Map » est present (Carte). Les reglages de carte sont dans « Settings » -> onglet Carte ('Map type', 'Pin map / Region map / Grid map', 'Latitude field', 'Longitude field', 'Region map', 'Metric', carte 'United States' / 'World'). Dans l'original, le panneau « Map options » s'ouvre tout seul apres le clic sur Map.",
+  "(d) Pin map : l'avertissement de troncature « Data truncated to 2,000 rows. » (triangle en haut a droite) ; en 0.65 le message peut etre different (limite 2 000 points de carte conservee). La bascule automatique Pin / Grid / Region est la meme.",
+  "(e) Les boutons de carte « Save as default view » et « Draw box to filter » (Cancel filter) existent toujours en 0.65 ; le filtre cree s'affiche comme pastille « Latitude inside ... » ; en 0.65 la pastille est probablement « Latitude est dans ... » avec coordonnees dans un format different (verifier). Le dessin du rectangle se fait par appui + glisse sur la carte Leaflet : a rejouer avec page.mouse.down/move/up.",
+  "(f) Infobulle des pins : les champs sont identiques (13 colonnes) mais en 0.65 le format des dates peut etre « Created At: December 13, 2018, 2:36 AM » ; la carte de fond OpenStreetMap necessite l'acces reseau externe (tuiles) : si le reseau est coupe la carte n'a pas de fond (a verifier dans le conteneur).",
+  "(g) Region map : carte « United States » fournie par Metabase (GeoJSON interne) fonctionne hors ligne. La legende 5 classes « 1 - 30 / 37 - 57 / ... / 194 + » est calculee par Metabase : verifier qu'elle est identique. Les noms d'Etats dans les infobulles restent en anglais (« State: Texas »), Metabase ne traduit pas les noms de regions ; pas de traduction a l'ecran.",
+  "(h) « Count by Longitude: 1° and Latitude: 1° » : en 0.65 les titres automatiques peuvent etre « Compter par Longitude: 1° et Latitude: 1° » ; la carte en grille s'appelle « Grid map » (« Carte de chaleur / grille » en FR a verifier dans le glossaire). Les cases colorees : echelle de couleurs par defaut identique (vert -> orange/rouge).",
+  "(i) Le curseur de la video est la fleche macOS et la main (pointer) sur la carte ; il y a une main ouverte sur la carte (grab) : le moteur peut seulement deplacer la souris, pas changer l'icone."
+ ],
+ "hors_metabase": {
+  "face_cam": null,
+  "carte_titre": null,
+  "carte_fin": null,
+  "barre_chrome": {
+   "t": [
+    0.0,
+    191.2
+   ],
+   "description": "Barre d'onglets + barre d'adresse Chrome macOS (y 0-79 sur 720) toujours visible : onglet « Metabase » (accueil, 0-7.5 s et 69.75-71.9 /browse), « New Question - Metabase », « Question - Metabase » ; URL « localhost:3000 », « localhost:3000/question/new », « localhost:3000/question#eyJ...(longue, base64) », « localhost:3000/browse/1 ». Barre d'infos de statut Chrome en bas a gauche pendant les survols de liens (« localhost:3000/browse/1 », « localhost:3000/question#eyJ... ») : fugitive, ignorable. Aucun texte rapporte ni sous-titre."
+  },
+  "incrustations": [],
+  "ecrans_systeme": [],
+  "musique_ou_sons": "Voix off seule ; clics de souris non audibles a verifier. Aucune voix apres 189.4 s ; l'image reste fixe (carte 1° x 1° zoomee sur le Midwest) de 160.3 a 191.2 s (la voix finit 189.4)."
+ },
+ "mesure": {
+  "methode": "planches 2 s (planches.sh), planches 4 i/s (ffmpeg fps=4, select 1 image sur 15) lues a 480 px de large avec horodatage en ms, + differences d'images (cv2, 1/4 d'image sur 160x90 puis zone carte) pour dater les animations de zoom de carte (49.25, 49.72, 50.45 ; 150.08, 153.3, 153.95, 155.0, 157.2, 159.96) et la fin d'activite (160.3). xy_px : lecture de la pointe du curseur sur les images 480 px x 2.667, precision +-25 px (+-40 px pour les petites icones).",
+  "doute": [
+   "Instants de clic deduits de la reaction de l'UI : 7.55, 9.4, 10.4, 12.0, 24.0, 25.9, 49.2, 49.65, 53.85, 59.1, 69.6, 71.85, 74.9, 79.0, 100.1, 107.95, 113.1, 122.35, 123.85, 134.6, 147.1, 148.65 : +-0.25 s.",
+   "113.1 (clic Longitude) et 134.6 (clic « + » Latitude) : le curseur sature sur la cible 2 a 4 s avant la reaction de l'ecran (la voix parle). Je retiens la reaction de l'ecran comme instant du clic ; si le moteur clique a l'arrivee du curseur, l'histogramme apparaitrait 2 s trop tot.",
+   "Instant exact de fin du survol de l'avertissement 'Data truncated' : 44-47 s (tooltip disparait a 47.6).",
+   "Hover des pins de 64 a 68.9 s : le curseur passe sur 5 pins differents, position xy d'apres images 480 px (+-40 px) ; les pins exacts dependent du zoom de la carte, a retrouver par ID/coordonnees (ID 262, 2196, 48, 2149, 273) et non par position.",
+   "Infobulle West Virginia a 99.0 s : possible resultat d'un balayage rapide, non indispensable.",
+   "Pan de carte 'Now we can pan around' (46-54 s) : pas de glissement visible ; la carte est seulement zoomee 3 fois (49.2, 49.65, 50.45). Aucun pan franc detecte (diff d'image) entre 47.9 et 53 s.",
+   "Orders : titre de la carte masque dans mes planches par l'incrustation de temps ; la page /browse/1 contient 4 tables."
+  ]
+ },
+ "scenes_proposees": [
+  {
+   "nom": "accueil_ask_question",
+   "debut": 0.0,
+   "fin": 12.4,
+   "contenu": "Accueil Howdy Greg -> Ask a question -> Simple question -> Pick your data (Sample Dataset > People) ; phrases 0-2"
+  },
+  {
+   "nom": "table_people_geo",
+   "debut": 12.4,
+   "fin": 24.0,
+   "contenu": "Table People, defilement horizontal pour montrer City, State, Latitude, Longitude ; phrase 3"
+  },
+  {
+   "nom": "pin_map",
+   "debut": 24.0,
+   "fin": 56.0,
+   "contenu": "Visualization > Map : pin map auto (Map type Pin map, Latitude/Longitude fields), avertissement 'Data truncated to 2,000 rows', zoom +, Draw box to filter (53-59) ; phrases 4-8"
+  },
+  {
+   "nom": "pin_map_filtre_kansas",
+   "debut": 56.0,
+   "fin": 69.5,
+   "contenu": "Rectangle dessine sur le Kansas (58.1-59.1), filtre Latitude inside ..., survol de pins (tooltips ID 2419, 262, 2196, 48, 2149, 273) ; phrases 9-10"
+  },
+  {
+   "nom": "region_map",
+   "debut": 69.5,
+   "fin": 100.1,
+   "contenu": "Retour au jeu de donnees (fil d'Ariane) -> People -> Summarize Count par State -> region map ; survol Texas 194, Arkansas 49, Mississippi 54, Alabama 56, Georgia 78, SC 43, NC 74, Virginia 49 ; phrases 11-14"
+  },
+  {
+   "nom": "histogramme_longitude",
+   "debut": 100.1,
+   "fin": 125.0,
+   "contenu": "Lien People -> Summarize -> Group by Longitude -> histogramme 10° (survols 299, 693, 814) -> Auto binned > Bin every 1 degree ; phrases 15-18"
+  },
+  {
+   "nom": "grid_map",
+   "debut": 125.0,
+   "fin": 160.3,
+   "contenu": "Ajout de Latitude via « + » (Add grouping), bandes 1x10, survols, Latitude Auto binned > Bin every 1 degree, grid map 1x1, zoom et survols de cases ; phrases 19-23"
+  },
+  {
+   "nom": "fin_statique",
+   "debut": 160.3,
+   "fin": 191.24,
+   "contenu": "Image fixe (grid map zoomee), voix de conclusion ; phrases 24-29. Aucune action a rejouer : le moteur attendra."
+  }
+ ]
+}

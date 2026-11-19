@@ -1,0 +1,40 @@
+{
+ "titre": "Visualizing data with maps | Metabase tutorial",
+ "source": "videos_en/025_Intermediaire_Visualizing_data_with_maps_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 191.2,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "fondu_fin": [
+   192,
+   193
+  ],
+  "zooms": [],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
+  "sortie": [
+   1920,
+   1080
+  ],
+  "ecart_ancres_min": 0.03
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "proxy_navigateur": true,
+ "_proxy_navigateur": "tuiles OpenStreetMap des cartes à points / en grille chargées par Chromium via HTTPS_PROXY (moteur.js) ; hôte tile.openstreetmap.org à autoriser dans l'environnement"
+}
