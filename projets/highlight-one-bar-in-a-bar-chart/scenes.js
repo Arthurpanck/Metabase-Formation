@@ -5,6 +5,25 @@
  * deux métriques CountIf (« Gizmos », « Hors Gizmos »), retrait de « Nombre », Empiler, couleurs des deux séries.
  */
 const fs = require('fs'), path = require('path');
+/** traduction Crowdin 0.65.6.1 : apostrophes doublées (« s''évaluer » dans l'aide de CountIf) corrigées dans le document HTML
+ *  (même méthode que projets/how-to-use-dashboard-filters/scenes_c.js, PIEGES v15) */
+async function corrigerTraduction(page, base) {
+  const origine = new URL(base).origin;
+  await page.route((u) => u.origin === origine && !/^\/(api|app)\//.test(u.pathname), async (route) => {
+    if (route.request().resourceType() !== 'document') return route.fallback();
+    const rep = await route.fetch();
+    const html = (await rep.text()).replace(/(<script type="application\/json" id="_metabase(?:User|Site)Localization">)([\s\S]*?)(<\/script>)/g,
+      (m, a, json, c) => {
+        try {
+          const j = JSON.parse(json);
+          for (const msgs of Object.values(j.translations || {})) for (const v of Object.values(msgs))
+            if (v && Array.isArray(v.msgstr)) v.msgstr = v.msgstr.map(x => x.replace(/''/g, "'"));
+          return a + JSON.stringify(j).replace(/</g, '\\u003c') + c;
+        } catch (e) { return m; }
+      });
+    await route.fulfill({ response: rep, body: html });
+  });
+}
 module.exports = (M) => {
   const { clickAt, hoverAt, at, anchor, shot, box, vis, sleep, log } = M;
   const P = () => M.page;
@@ -72,6 +91,7 @@ module.exports = (M) => {
     // 0 → 26,2 s — phrases 0 à 4 : la question « Gizmos » terminée, réglages ouverts (onglet Données). 0-5,6 : carte titre.
     async apercu() {
       const page = P();
+      await corrigerTraduction(page, BASE);
       await page.goto(BASE + '/question/' + IDS.gizmos);
       await main().getByText('Doohickey', { exact: true }).first().waitFor({ timeout: 30000 });
       await sleep(800);
@@ -194,7 +214,7 @@ module.exports = (M) => {
       await clic(157.0, 159.3, engrenageBas(), { dur: 1.2 });
       await onglet('Données').waitFor({ timeout: 15000 }); anchor(159.5); await shot('reglages_donnees');
       await M.dump();
-      await hoverAt(162.0, serie('Nombre').getByRole('textbox'), { dur: 1.0 });
+      await hoverAt(162.0, serie('Nombre').getByRole('textbox'), { dur: 1.0, ox: 0.12 });
       const croix = serie('Nombre').getByRole('button', { name: 'close icon' });
       await clic(169.6, 170.7, croix, { dur: 0.8 });
       await serie('Nombre').waitFor({ state: 'hidden', timeout: 10000 }); anchor(170.9); await shot('sans_nombre');
