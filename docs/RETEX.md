@@ -1345,3 +1345,43 @@ Tokens des sous-agents : Analyse 318 k ; Traducteur 150 k ; Voix 85 k ; QA 208 k
 
 ### Reste imparfait
 Pas de face cam (cartes de titre) ni de bulle ; agrandissement de l'entonnoir ≈ 0,4 s après l'original ; « Nombre d'utilisateurs » turquoise par défaut dans le Visualizer (mauve dans l'original), si bien que le choix de la turquoise claire change peu l'écran ; squelette de carte 1-2 images après « Dupliquer » (27,3 et 33,8 s) ; brève infobulle d'une ligne pendant le défilement de la liste (72 s) ; flou de mouvement à l'entrée du zoom 2 ; « Camembert » dit ≈ 0,7 s avant l'anneau ; « METRIC » non traduit et nombres au point (« 37,169 ») comme Metabase les affiche ; données 2025-2029.
+## 36. « New in v65: Events on dashboards » (037, 56 s) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Les événements sur un tableau de bord - FR (doublage Clémence).mp4`, 56,17 s (= original), **1668×1080** (format de l'original), 30 i/s, -16,7 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr). Démo : menu « … » du tableau de bord → « Événements », case de la timeline, marqueurs d'événements sous l'axe de deux graphiques avec leur infobulle. Consignes de l'utilisateur respectées : aucune invitation à s'abonner, à regarder un tutoriel en description ni à mettre un pouce (« Subscribe » effacé de la carte de fin) ; **aucune mention de version ni de « nouveauté »** (« a new feature that we have in 65 » et « now we have introduced events in dashboards, before… in charts » reformulés : « Voyons les événements sur un tableau de bord », « Les événements des graphiques s'affichent aussi sur les tableaux de bord ») ; narratrice anonyme (pas de « I'm Pierina, product advocate »).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 20:44:37 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé, aperçu de l'original à 4 s | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~2 min (→ 20:46:30) | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (faux zoom = carte de fin → 0 zoom), storyboard : 11 phrases, 16 actions à 4 i/s, coupe de montage à 31,4 s, fenêtre 1574×854, fond `#3b9ce8` | **Analyse** (Sonnet 5.5, `medium`) | 5 min 10 (→ 20:51:11) | 0:07 |
+| En parallèle : Metabase 0.65.6.1 neuf (miroir), configuration FR, glossaire ; `preparer_donnees.py` (exemple traduit + timeline et 2 événements par l'API) ; 4 explorations `--debug --explore` pour trouver l'entrée « Événements » (menu « … ») ; instantané ; carte de fin FR (3 essais d'effacement) | principal | ~8 min (20:46:30 → 20:54) | 0:09 |
+| Scénario : une scène, **TERMINÉ au 1ᵉʳ essai**, 2ᵉ essai après `--reset` + compte neuf avec captures `--explore` ; `contexte_ecran.py` | principal (Opus 5.5) | ~3 min (→ 20:55:04) | 0:10 |
+| Traduction voyante : 12 répliques + 15 sous-titres, 0 bloquant ; relecture (2 répliques courtes fusionnées → 11) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 02 (20:55:04 → 20:57:06) + relecture 1 min | 0:14 |
+| En parallèle : prise 1 (coupe de 31,4 animée par le `scroll-behavior: smooth` de Metabase), correction, prise 2 ; rendu partiel de la coupe et de la fin | principal | ~5 min (20:55 → 21:00) | — |
+| Voix : test sur la réplique 1, 10 autres, assemblage (décalage max 0,10 s), transcription | **Voix** (Haiku 5.5, `low`) | 1 min 19 (20:58:10 → 20:59:30) | 0:15 |
+| Rendu complet (`rendu_parallele.py`, 69 s) | principal | 1 min 10 (→ 21:01:10) | **0:17 (première version livrable)** |
+| Contrôle qualité : tempo de 12 actions à ±0,25 s, artefacts, voix transcrite (`medium`), volume, durée | **QA** (Opus 5.5, `high`) | 4 min 40 (21:01:20 → 21:06) | 0:21 |
+| Corrections QA : réplique « métriques » écoutée seule (Whisper `medium` : « metrics ») → « indicateurs », 1 régénération ; trajet du curseur sous l'axe (infobulle parasite de la barre Q3 2025) ; coupe avancée à 31,32 ; prise 3, rendu partiel, rendu final | principal | 4 min 20 (21:06 → 21:10:22) | 0:26 |
+| README, RETEX, PIÈGES, fusion de `main`, commit, push sur `main` | principal | ~5 min | **≈ 0 h 31** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (vidéo courte, une scène).
+
+Tokens des sous-agents : Analyse 158 k ; Traducteur 108 k ; Voix 84 k ; QA 133 k.
+ElevenLabs : 11 répliques (535 caractères) + 1 régénération (42 caractères) ; compteur 57 736 → 58 192 (+456, mis à jour en différé, offre Creator).
+
+### Ce qui a marché
+- La fonction existe telle quelle en 0.65.6.1 FR (menu « … » → « Événements », panneau « Créer un événement », cases par timeline et par événement, marqueurs sous l'axe avec infobulle) : aucune adaptation de parcours. Le tableau de bord d'exemple de l'original (« E-commerce Insights », mêmes onglets, filtres et chiffres : 67,863, 4,354…) est celui que la 0.65.6.1 installe : il suffit de le traduire.
+- Timeline et événements créés par l'API (dates et icônes de l'original, `cake` pour le gâteau) ; `--reset` les recrée, cases décochées.
+- Coupe de montage de l'original (page déjà défilée) rejouée par un **saut de défilement entre deux ancres** ; défilements animés par script (`requestAnimationFrame`), plus réguliers que la molette.
+- Scénario juste du premier coup grâce à la lecture de l'arbre d'accessibilité (`--explore`) avant d'écrire les sélecteurs.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v30 »)
+1. Entrée « Événements » cachée dans le menu « … » (pas d'icône dédiée).
+2. `scroll-behavior: smooth` du conteneur : le saut de la coupe s'animait sur 0,5 s.
+3. Recentrage du tableau de bord à l'ouverture du panneau : mesurer après ~600 ms.
+4. Trajet du curseur à travers les barres → infobulle parasite (relevée par le QA).
+5. « métriques » lu « metrics » par la synthèse : « indicateurs ».
+
+### Reste imparfait
+Pas de face cam ; fondu vers la carte de fin au lieu d'une coupe au noir ; une image du panneau ouvert avant la coupe de 31,4 s ; infobulle « Déplacer, mettre à la corbeille, et plus… » ≈ 1,2 s plus tôt que dans l'original ; curseur de départ à droite du graphique ; dates au format Metabase (« février 18, 2026 ») ; « Metabot Demo a ajouté ceci le novembre 19, 2026 » (compte administrateur) ; pas de « Vérifier ce tableau de bord » (édition libre) ; cartes non réorganisées à l'ouverture du panneau (largeur fixe) ; nombres au format anglais (« 67,863 »).

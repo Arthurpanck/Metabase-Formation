@@ -62,9 +62,9 @@ module.exports = (M) => {
       await sleep(600);   // le tableau de bord se recentre à l'ouverture du panneau : mesurer après
       // 31,4 : coupe de l'original → la page est déjà défilée sur « Commandes par catégorie de produit »
       const yBas = await cibleDefilement(BAS);
-      await at(31.38); anchor(31.38);
+      await at(31.32); anchor(31.32);   // QA : coupe juste après le clic (l'original garde le menu jusqu'à la coupe)
       await defiler(yBas, 0);
-      await sleep(80); anchor(31.42); await shot('coupe');
+      await sleep(80); anchor(31.35); await shot('coupe');
 
       // 32,0 → 33,4 : remontée en haut de la page (curseur au milieu de la page)
       await hoverAt(31.95, null, { xy: { x: 1060, y: 560 }, dur: 0.45 });
@@ -80,7 +80,12 @@ module.exports = (M) => {
       anchor(35.1); await shot('coche');
 
       // 35,9 / 36,75 : marqueurs du graphique du haut (infobulles)
-      await hoverAt(35.9, marqueur(HAUT, 'Refonte marketing'), { dur: 0.8 });
+      // trajet sous les barres (QA : infobulle parasite de la barre Q3 2025) : marge droite du graphique, puis sous l'axe
+      const mq = await box(marqueur(HAUT, 'Refonte marketing'));
+      const gh = await carte(HAUT).boundingBox();
+      await hoverAt(35.4, null, { xy: { x: gh.x + gh.width + 30, y: mq.y + 34 }, dur: 0.3 });
+      await hoverAt(35.75, null, { xy: { x: mq.x + 40, y: mq.y + 34 }, dur: 0.35 });
+      await hoverAt(35.9, marqueur(HAUT, 'Refonte marketing'), { dur: 0.15 });
       await hoverAt(36.75, marqueur(HAUT, 'Lancement de produit'), { dur: 0.6 });
       // 37,4 → 38,25 : descente jusqu'à « Commandes par catégorie de produit » (curseur écarté sous le graphique)
       const yBas2 = await cibleDefilement(BAS);

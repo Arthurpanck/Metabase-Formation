@@ -1,6 +1,6 @@
 # New in v65: Events on dashboards (037) → « Les événements sur un tableau de bord »
 
-Livrée : `videos_fr/Les événements sur un tableau de bord - FR (doublage Clémence).mp4` (56,2 s, 1668×1080 comme l'original, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §34.
+Livrée : `videos_fr/Les événements sur un tableau de bord - FR (doublage Clémence).mp4` (56,2 s, 1668×1080 comme l'original, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §36.
 
 | Fichier | Rôle |
 |---|---|
