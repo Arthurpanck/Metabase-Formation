@@ -1,0 +1,50 @@
+{
+ "titre": "New in v65: Events on dashboards",
+ "source": "videos_en/037_Intermediaire_New_in_v65_Events_on_dashboards.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 868
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/1",
+ "montage": {
+  "duree": 56.17,
+  "sortie": [
+   1668,
+   1080
+  ],
+  "fps": 30,
+  "fenetre_largeur": 1574,
+  "fenetre_haut": 113,
+  "fond": "#3B9CE8",
+  "ecart_ancres_min": 0.02,
+  "zooms": [],
+  "_fenetre": "page de l'original : [48, 175, 1574, 854] du cadre 1668×1080 (sous la barre du navigateur, non reproduite) ; fenêtre FR centrée verticalement",
+  "fondu_fin": [
+   45.9,
+   46.0
+  ],
+  "cartes": [
+   {
+    "image": "fin_fr.png",
+    "debut": 46.75,
+    "fin": 56.17,
+    "fondu": 0,
+    "fondu_entree": 0.75
+   }
+  ],
+  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » (carte_fin.py) ; face cam de l'original non reproduite"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

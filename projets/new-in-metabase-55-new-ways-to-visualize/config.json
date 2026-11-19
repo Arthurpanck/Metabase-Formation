@@ -1,0 +1,120 @@
+{
+  "titre": "New in Metabase 55: New ways to visualize",
+  "source": "videos_en/028_Intermediaire_New_in_Metabase_55_New_ways_to_visualize.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1600,
+    "h": 892
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/dashboard/2",
+  "montage": {
+    "duree": 126.63,
+    "fond": "#ECF5FA",
+    "fenetre_largeur": 1517,
+    "fenetre_haut": 117,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
+    "fondu_fin": [
+      127.0,
+      128.0
+    ],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = centres_fenetre du storyboard × viewport (1600×892)",
+    "zooms": [
+      [
+        13.18,
+        13.7,
+        20.42,
+        20.97,
+        832,
+        75,
+        1.84
+      ],
+      [
+        58.77,
+        59.33,
+        68.9,
+        68.93,
+        798,
+        51,
+        1.526
+      ],
+      [
+        70.6,
+        71.2,
+        73.25,
+        73.67,
+        102,
+        120,
+        1.84
+      ]
+    ],
+    "intro": {
+      "fin": 9.4,
+      "fondu": 0.04,
+      "surtitre": "Nouveautés de Metabase 55",
+      "titre": [
+        "Nouvelles façons",
+        "de visualiser"
+      ],
+      "zone": [
+        250,
+        60,
+        640,
+        440
+      ],
+      "position": [
+        1010,
+        124
+      ],
+      "echelle": 1.75,
+      "style": {
+        "taille_titre": 104,
+        "taille_surtitre": 56
+      }
+    },
+    "_intro": "carte de titre FR à la place de la face cam plein cadre (0-9,4 s, coupe franche) ; la bulle face cam des démos n'est pas reproduite",
+    "cartes": [
+      {
+        "image": "cartes/section_45.png",
+        "debut": 45.7,
+        "fin": 51.633,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/section_85.png",
+        "debut": 85.1,
+        "fin": 92.4,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/outro_117.png",
+        "debut": 117.733,
+        "fin": 122.43,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "fin_fr.png",
+        "debut": 122.77,
+        "fin": 126.63,
+        "fondu": 0,
+        "fondu_entree": 0.34
+      }
+    ],
+    "_cartes": "passages face cam plein cadre -> cartes de section (coupes franches comme l'original) ; carte de fin sans « Subscribe » (consigne)"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}

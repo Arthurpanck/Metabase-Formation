@@ -1,0 +1,2485 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.98,
+   "text": " In Metabase 55, we added a new interface for editing and combining charts on a dashboard.",
+   "words": [
+    [
+     0.0,
+     0.8,
+     " In"
+    ],
+    [
+     0.8,
+     1.04,
+     " Metabase"
+    ],
+    [
+     1.04,
+     1.44,
+     " 55,"
+    ],
+    [
+     1.82,
+     1.86,
+     " we"
+    ],
+    [
+     1.86,
+     2.1,
+     " added"
+    ],
+    [
+     2.1,
+     2.28,
+     " a"
+    ],
+    [
+     2.28,
+     2.44,
+     " new"
+    ],
+    [
+     2.44,
+     2.8,
+     " interface"
+    ],
+    [
+     2.8,
+     3.04,
+     " for"
+    ],
+    [
+     3.04,
+     3.32,
+     " editing"
+    ],
+    [
+     3.32,
+     3.52,
+     " and"
+    ],
+    [
+     3.52,
+     3.96,
+     " combining"
+    ],
+    [
+     3.96,
+     4.34,
+     " charts"
+    ],
+    [
+     4.34,
+     4.56,
+     " on"
+    ],
+    [
+     4.56,
+     4.68,
+     " a"
+    ],
+    [
+     4.68,
+     4.98,
+     " dashboard."
+    ]
+   ]
+  },
+  {
+   "start": 5.54,
+   "end": 8.68,
+   "text": " There's a ton of cool stuff in there, but let me just show you my top three.",
+   "words": [
+    [
+     5.54,
+     5.88,
+     " There's"
+    ],
+    [
+     5.88,
+     5.96,
+     " a"
+    ],
+    [
+     5.96,
+     6.08,
+     " ton"
+    ],
+    [
+     6.08,
+     6.16,
+     " of"
+    ],
+    [
+     6.16,
+     6.34,
+     " cool"
+    ],
+    [
+     6.34,
+     6.52,
+     " stuff"
+    ],
+    [
+     6.52,
+     6.68,
+     " in"
+    ],
+    [
+     6.68,
+     6.84,
+     " there,"
+    ],
+    [
+     6.88,
+     7.04,
+     " but"
+    ],
+    [
+     7.04,
+     7.34,
+     " let"
+    ],
+    [
+     7.34,
+     7.44,
+     " me"
+    ],
+    [
+     7.44,
+     7.58,
+     " just"
+    ],
+    [
+     7.58,
+     7.74,
+     " show"
+    ],
+    [
+     7.74,
+     7.92,
+     " you"
+    ],
+    [
+     7.92,
+     8.12,
+     " my"
+    ],
+    [
+     8.12,
+     8.4,
+     " top"
+    ],
+    [
+     8.4,
+     8.68,
+     " three."
+    ]
+   ]
+  },
+  {
+   "start": 9.8,
+   "end": 12.96,
+   "text": " First, now I can show the results of a single query in different ways.",
+   "words": [
+    [
+     9.8,
+     10.0,
+     " First,"
+    ],
+    [
+     10.22,
+     10.36,
+     " now"
+    ],
+    [
+     10.36,
+     10.44,
+     " I"
+    ],
+    [
+     10.44,
+     10.56,
+     " can"
+    ],
+    [
+     10.56,
+     10.7,
+     " show"
+    ],
+    [
+     10.7,
+     10.86,
+     " the"
+    ],
+    [
+     10.86,
+     11.14,
+     " results"
+    ],
+    [
+     11.14,
+     11.4,
+     " of"
+    ],
+    [
+     11.4,
+     11.5,
+     " a"
+    ],
+    [
+     11.5,
+     11.72,
+     " single"
+    ],
+    [
+     11.72,
+     12.04,
+     " query"
+    ],
+    [
+     12.04,
+     12.42,
+     " in"
+    ],
+    [
+     12.42,
+     12.64,
+     " different"
+    ],
+    [
+     12.64,
+     12.96,
+     " ways."
+    ]
+   ]
+  },
+  {
+   "start": 13.48,
+   "end": 17.28,
+   "text": " Here, I have this dashboard card with count of products by category and month.",
+   "words": [
+    [
+     13.48,
+     13.78,
+     " Here,"
+    ],
+    [
+     13.92,
+     14.06,
+     " I"
+    ],
+    [
+     14.06,
+     14.32,
+     " have"
+    ],
+    [
+     14.32,
+     14.68,
+     " this"
+    ],
+    [
+     14.68,
+     14.96,
+     " dashboard"
+    ],
+    [
+     14.96,
+     15.26,
+     " card"
+    ],
+    [
+     15.26,
+     15.52,
+     " with"
+    ],
+    [
+     15.52,
+     15.76,
+     " count"
+    ],
+    [
+     15.76,
+     15.92,
+     " of"
+    ],
+    [
+     15.92,
+     16.26,
+     " products"
+    ],
+    [
+     16.26,
+     16.5,
+     " by"
+    ],
+    [
+     16.5,
+     16.82,
+     " category"
+    ],
+    [
+     16.82,
+     17.04,
+     " and"
+    ],
+    [
+     17.04,
+     17.28,
+     " month."
+    ]
+   ]
+  },
+  {
+   "start": 18.08,
+   "end": 20.16,
+   "text": " I can change the visualization type right here.",
+   "words": [
+    [
+     18.08,
+     18.32,
+     " I"
+    ],
+    [
+     18.32,
+     18.46,
+     " can"
+    ],
+    [
+     18.46,
+     18.68,
+     " change"
+    ],
+    [
+     18.68,
+     18.84,
+     " the"
+    ],
+    [
+     18.84,
+     19.12,
+     " visualization"
+    ],
+    [
+     19.12,
+     19.62,
+     " type"
+    ],
+    [
+     19.62,
+     19.86,
+     " right"
+    ],
+    [
+     19.86,
+     20.16,
+     " here."
+    ]
+   ]
+  },
+  {
+   "start": 20.68,
+   "end": 22.38,
+   "text": " Maybe a line or an area chart.",
+   "words": [
+    [
+     20.68,
+     20.88,
+     " Maybe"
+    ],
+    [
+     20.88,
+     21.16,
+     " a"
+    ],
+    [
+     21.16,
+     21.38,
+     " line"
+    ],
+    [
+     21.38,
+     21.58,
+     " or"
+    ],
+    [
+     21.58,
+     21.84,
+     " an"
+    ],
+    [
+     21.84,
+     22.1,
+     " area"
+    ],
+    [
+     22.1,
+     22.38,
+     " chart."
+    ]
+   ]
+  },
+  {
+   "start": 23.38,
+   "end": 27.28,
+   "text": " Or maybe I want to see this data without the breakdown by category.",
+   "words": [
+    [
+     23.38,
+     23.86,
+     " Or"
+    ],
+    [
+     23.86,
+     24.22,
+     " maybe"
+    ],
+    [
+     24.22,
+     24.42,
+     " I"
+    ],
+    [
+     24.42,
+     24.52,
+     " want"
+    ],
+    [
+     24.52,
+     24.62,
+     " to"
+    ],
+    [
+     24.62,
+     24.9,
+     " see"
+    ],
+    [
+     24.9,
+     25.16,
+     " this"
+    ],
+    [
+     25.16,
+     25.54,
+     " data"
+    ],
+    [
+     25.54,
+     25.98,
+     " without"
+    ],
+    [
+     25.98,
+     26.3,
+     " the"
+    ],
+    [
+     26.3,
+     26.58,
+     " breakdown"
+    ],
+    [
+     26.58,
+     26.88,
+     " by"
+    ],
+    [
+     26.88,
+     27.28,
+     " category."
+    ]
+   ]
+  },
+  {
+   "start": 28.16,
+   "end": 31.5,
+   "text": " I can just remove category and maybe make it a line chart.",
+   "words": [
+    [
+     28.0,
+     28.24,
+     " I"
+    ],
+    [
+     28.24,
+     28.38,
+     " can"
+    ],
+    [
+     28.38,
+     28.54,
+     " just"
+    ],
+    [
+     28.54,
+     28.96,
+     " remove"
+    ],
+    [
+     28.96,
+     29.42,
+     " category"
+    ],
+    [
+     29.42,
+     30.16,
+     " and"
+    ],
+    [
+     30.16,
+     30.62,
+     " maybe"
+    ],
+    [
+     30.62,
+     30.86,
+     " make"
+    ],
+    [
+     30.86,
+     30.98,
+     " it"
+    ],
+    [
+     30.98,
+     31.08,
+     " a"
+    ],
+    [
+     31.08,
+     31.24,
+     " line"
+    ],
+    [
+     31.24,
+     31.5,
+     " chart."
+    ]
+   ]
+  },
+  {
+   "start": 32.42,
+   "end": 35.4,
+   "text": " Or maybe the other way around, I don't care about the trend, just the total.",
+   "words": [
+    [
+     32.42,
+     32.5,
+     " Or"
+    ],
+    [
+     32.5,
+     32.64,
+     " maybe"
+    ],
+    [
+     32.64,
+     32.8,
+     " the"
+    ],
+    [
+     32.8,
+     32.94,
+     " other"
+    ],
+    [
+     32.94,
+     33.1,
+     " way"
+    ],
+    [
+     33.1,
+     33.38,
+     " around,"
+    ],
+    [
+     33.5,
+     33.66,
+     " I"
+    ],
+    [
+     33.66,
+     33.82,
+     " don't"
+    ],
+    [
+     33.82,
+     33.94,
+     " care"
+    ],
+    [
+     33.94,
+     34.14,
+     " about"
+    ],
+    [
+     34.14,
+     34.3,
+     " the"
+    ],
+    [
+     34.3,
+     34.58,
+     " trend,"
+    ],
+    [
+     34.82,
+     35.06,
+     " just"
+    ],
+    [
+     35.06,
+     35.22,
+     " the"
+    ],
+    [
+     35.22,
+     35.4,
+     " total."
+    ]
+   ]
+  },
+  {
+   "start": 36.0,
+   "end": 38.44,
+   "text": " I can remove the time dimension and make it a pie chart.",
+   "words": [
+    [
+     36.0,
+     36.16,
+     " I"
+    ],
+    [
+     36.16,
+     36.34,
+     " can"
+    ],
+    [
+     36.34,
+     36.58,
+     " remove"
+    ],
+    [
+     36.58,
+     36.74,
+     " the"
+    ],
+    [
+     36.74,
+     36.9,
+     " time"
+    ],
+    [
+     36.9,
+     37.26,
+     " dimension"
+    ],
+    [
+     37.26,
+     37.68,
+     " and"
+    ],
+    [
+     37.68,
+     37.88,
+     " make"
+    ],
+    [
+     37.88,
+     38.0,
+     " it"
+    ],
+    [
+     38.0,
+     38.12,
+     " a"
+    ],
+    [
+     38.12,
+     38.2,
+     " pie"
+    ],
+    [
+     38.2,
+     38.44,
+     " chart."
+    ]
+   ]
+  },
+  {
+   "start": 39.36,
+   "end": 43.36,
+   "text": " So I can look at my data in different ways, starting from the same query.",
+   "words": [
+    [
+     39.36,
+     39.74,
+     " So"
+    ],
+    [
+     39.74,
+     39.98,
+     " I"
+    ],
+    [
+     39.98,
+     40.12,
+     " can"
+    ],
+    [
+     40.12,
+     40.26,
+     " look"
+    ],
+    [
+     40.26,
+     40.36,
+     " at"
+    ],
+    [
+     40.36,
+     40.52,
+     " my"
+    ],
+    [
+     40.52,
+     40.82,
+     " data"
+    ],
+    [
+     40.82,
+     41.26,
+     " in"
+    ],
+    [
+     41.26,
+     41.54,
+     " different"
+    ],
+    [
+     41.54,
+     42.0,
+     " ways,"
+    ],
+    [
+     42.18,
+     42.46,
+     " starting"
+    ],
+    [
+     42.46,
+     42.7,
+     " from"
+    ],
+    [
+     42.7,
+     42.84,
+     " the"
+    ],
+    [
+     42.84,
+     43.04,
+     " same"
+    ],
+    [
+     43.04,
+     43.36,
+     " query."
+    ]
+   ]
+  },
+  {
+   "start": 43.84,
+   "end": 47.88,
+   "text": " Notice that at no point did I modify my query or create a new question.",
+   "words": [
+    [
+     43.84,
+     43.98,
+     " Notice"
+    ],
+    [
+     43.98,
+     44.22,
+     " that"
+    ],
+    [
+     44.22,
+     44.44,
+     " at"
+    ],
+    [
+     44.44,
+     44.64,
+     " no"
+    ],
+    [
+     44.64,
+     44.96,
+     " point"
+    ],
+    [
+     44.96,
+     45.4,
+     " did"
+    ],
+    [
+     45.4,
+     45.54,
+     " I"
+    ],
+    [
+     45.54,
+     45.9,
+     " modify"
+    ],
+    [
+     45.9,
+     46.18,
+     " my"
+    ],
+    [
+     46.18,
+     46.52,
+     " query"
+    ],
+    [
+     46.52,
+     46.86,
+     " or"
+    ],
+    [
+     46.86,
+     47.24,
+     " create"
+    ],
+    [
+     47.24,
+     47.42,
+     " a"
+    ],
+    [
+     47.42,
+     47.56,
+     " new"
+    ],
+    [
+     47.56,
+     47.88,
+     " question."
+    ]
+   ]
+  },
+  {
+   "start": 49.7,
+   "end": 52.64,
+   "text": " Another cool thing is the updated way to combine series.",
+   "words": [
+    [
+     49.7,
+     50.18,
+     " Another"
+    ],
+    [
+     50.18,
+     50.48,
+     " cool"
+    ],
+    [
+     50.48,
+     50.74,
+     " thing"
+    ],
+    [
+     50.74,
+     51.06,
+     " is"
+    ],
+    [
+     51.06,
+     51.22,
+     " the"
+    ],
+    [
+     51.22,
+     51.46,
+     " updated"
+    ],
+    [
+     51.46,
+     51.78,
+     " way"
+    ],
+    [
+     51.78,
+     51.98,
+     " to"
+    ],
+    [
+     51.98,
+     52.36,
+     " combine"
+    ],
+    [
+     52.36,
+     52.64,
+     " series."
+    ]
+   ]
+  },
+  {
+   "start": 53.2,
+   "end": 58.0,
+   "text": " Let's say I have these two series for total orders and number of products by months.",
+   "words": [
+    [
+     53.2,
+     53.64,
+     " Let's"
+    ],
+    [
+     53.64,
+     53.74,
+     " say"
+    ],
+    [
+     53.74,
+     53.84,
+     " I"
+    ],
+    [
+     53.84,
+     54.04,
+     " have"
+    ],
+    [
+     54.04,
+     54.24,
+     " these"
+    ],
+    [
+     54.24,
+     54.5,
+     " two"
+    ],
+    [
+     54.5,
+     54.76,
+     " series"
+    ],
+    [
+     54.76,
+     55.16,
+     " for"
+    ],
+    [
+     55.16,
+     55.56,
+     " total"
+    ],
+    [
+     55.56,
+     55.9,
+     " orders"
+    ],
+    [
+     55.9,
+     56.66,
+     " and"
+    ],
+    [
+     56.66,
+     56.84,
+     " number"
+    ],
+    [
+     56.84,
+     57.04,
+     " of"
+    ],
+    [
+     57.04,
+     57.38,
+     " products"
+    ],
+    [
+     57.38,
+     57.68,
+     " by"
+    ],
+    [
+     57.68,
+     58.0,
+     " months."
+    ]
+   ]
+  },
+  {
+   "start": 58.78,
+   "end": 61.82,
+   "text": " This can be from different tables or even different databases.",
+   "words": [
+    [
+     58.78,
+     58.98,
+     " This"
+    ],
+    [
+     58.98,
+     59.16,
+     " can"
+    ],
+    [
+     59.16,
+     59.32,
+     " be"
+    ],
+    [
+     59.32,
+     59.58,
+     " from"
+    ],
+    [
+     59.58,
+     60.06,
+     " different"
+    ],
+    [
+     60.06,
+     60.46,
+     " tables"
+    ],
+    [
+     60.46,
+     60.76,
+     " or"
+    ],
+    [
+     60.76,
+     61.08,
+     " even"
+    ],
+    [
+     61.08,
+     61.42,
+     " different"
+    ],
+    [
+     61.42,
+     61.82,
+     " databases."
+    ]
+   ]
+  },
+  {
+   "start": 62.82,
+   "end": 66.46,
+   "text": " It would be nice to have them on the same chart to understand how the order growth",
+   "words": [
+    [
+     62.82,
+     63.14,
+     " It"
+    ],
+    [
+     63.14,
+     63.24,
+     " would"
+    ],
+    [
+     63.24,
+     63.36,
+     " be"
+    ],
+    [
+     63.36,
+     63.5,
+     " nice"
+    ],
+    [
+     63.5,
+     63.72,
+     " to"
+    ],
+    [
+     63.72,
+     63.9,
+     " have"
+    ],
+    [
+     63.9,
+     64.04,
+     " them"
+    ],
+    [
+     64.04,
+     64.16,
+     " on"
+    ],
+    [
+     64.16,
+     64.26,
+     " the"
+    ],
+    [
+     64.26,
+     64.44,
+     " same"
+    ],
+    [
+     64.44,
+     64.7,
+     " chart"
+    ],
+    [
+     64.7,
+     64.92,
+     " to"
+    ],
+    [
+     64.92,
+     65.32,
+     " understand"
+    ],
+    [
+     65.32,
+     65.7,
+     " how"
+    ],
+    [
+     65.7,
+     65.88,
+     " the"
+    ],
+    [
+     65.88,
+     66.12,
+     " order"
+    ],
+    [
+     66.12,
+     66.46,
+     " growth"
+    ]
+   ]
+  },
+  {
+   "start": 66.46,
+   "end": 67.74,
+   "text": " relates to the user growth.",
+   "words": [
+    [
+     66.46,
+     66.78,
+     " relates"
+    ],
+    [
+     66.78,
+     67.02,
+     " to"
+    ],
+    [
+     67.02,
+     67.14,
+     " the"
+    ],
+    [
+     67.14,
+     67.34,
+     " user"
+    ],
+    [
+     67.34,
+     67.74,
+     " growth."
+    ]
+   ]
+  },
+  {
+   "start": 68.34,
+   "end": 72.86,
+   "text": " So I'll edit one of the charts and just add the number of users on top.",
+   "words": [
+    [
+     68.34,
+     68.64,
+     " So"
+    ],
+    [
+     68.64,
+     68.98,
+     " I'll"
+    ],
+    [
+     68.98,
+     69.2,
+     " edit"
+    ],
+    [
+     69.2,
+     69.4,
+     " one"
+    ],
+    [
+     69.4,
+     69.52,
+     " of"
+    ],
+    [
+     69.52,
+     69.62,
+     " the"
+    ],
+    [
+     69.62,
+     69.94,
+     " charts"
+    ],
+    [
+     69.94,
+     70.72,
+     " and"
+    ],
+    [
+     70.72,
+     70.94,
+     " just"
+    ],
+    [
+     70.94,
+     71.64,
+     " add"
+    ],
+    [
+     71.64,
+     71.82,
+     " the"
+    ],
+    [
+     71.82,
+     72.0,
+     " number"
+    ],
+    [
+     72.0,
+     72.22,
+     " of"
+    ],
+    [
+     72.22,
+     72.42,
+     " users"
+    ],
+    [
+     72.42,
+     72.62,
+     " on"
+    ],
+    [
+     72.62,
+     72.86,
+     " top."
+    ]
+   ]
+  },
+  {
+   "start": 73.4,
+   "end": 76.8,
+   "text": " Then I can make this prettier, like change the number of users to bar chart,",
+   "words": [
+    [
+     73.4,
+     73.6,
+     " Then"
+    ],
+    [
+     73.6,
+     73.72,
+     " I"
+    ],
+    [
+     73.72,
+     73.84,
+     " can"
+    ],
+    [
+     73.84,
+     74.0,
+     " make"
+    ],
+    [
+     74.0,
+     74.18,
+     " this"
+    ],
+    [
+     74.18,
+     74.6,
+     " prettier,"
+    ],
+    [
+     74.74,
+     74.86,
+     " like"
+    ],
+    [
+     74.86,
+     75.36,
+     " change"
+    ],
+    [
+     75.36,
+     75.52,
+     " the"
+    ],
+    [
+     75.52,
+     75.66,
+     " number"
+    ],
+    [
+     75.66,
+     75.78,
+     " of"
+    ],
+    [
+     75.78,
+     76.0,
+     " users"
+    ],
+    [
+     76.0,
+     76.18,
+     " to"
+    ],
+    [
+     76.18,
+     76.46,
+     " bar"
+    ],
+    [
+     76.46,
+     76.8,
+     " chart,"
+    ]
+   ]
+  },
+  {
+   "start": 77.08,
+   "end": 79.22,
+   "text": " adjust colors, and there we are.",
+   "words": [
+    [
+     77.08,
+     77.26,
+     " adjust"
+    ],
+    [
+     77.26,
+     77.74,
+     " colors,"
+    ],
+    [
+     78.52,
+     78.72,
+     " and"
+    ],
+    [
+     78.72,
+     78.84,
+     " there"
+    ],
+    [
+     78.84,
+     78.98,
+     " we"
+    ],
+    [
+     78.98,
+     79.22,
+     " are."
+    ]
+   ]
+  },
+  {
+   "start": 79.82,
+   "end": 84.06,
+   "text": " Two series from two different queries, two different databases on the same chart.",
+   "words": [
+    [
+     79.67999999999999,
+     79.94,
+     " Two"
+    ],
+    [
+     79.94,
+     80.26,
+     " series"
+    ],
+    [
+     80.26,
+     80.76,
+     " from"
+    ],
+    [
+     80.76,
+     81.02,
+     " two"
+    ],
+    [
+     81.02,
+     81.3,
+     " different"
+    ],
+    [
+     81.3,
+     81.66,
+     " queries,"
+    ],
+    [
+     82.1,
+     82.18,
+     " two"
+    ],
+    [
+     82.18,
+     82.48,
+     " different"
+    ],
+    [
+     82.48,
+     82.88,
+     " databases"
+    ],
+    [
+     82.88,
+     83.54,
+     " on"
+    ],
+    [
+     83.54,
+     83.68,
+     " the"
+    ],
+    [
+     83.68,
+     83.82,
+     " same"
+    ],
+    [
+     83.82,
+     84.06,
+     " chart."
+    ]
+   ]
+  },
+  {
+   "start": 85.22,
+   "end": 88.32,
+   "text": " And the final thing I want to show you is that now you can arrange multiple numbers",
+   "words": [
+    [
+     85.22,
+     85.3,
+     " And"
+    ],
+    [
+     85.3,
+     85.38,
+     " the"
+    ],
+    [
+     85.38,
+     85.56,
+     " final"
+    ],
+    [
+     85.56,
+     85.76,
+     " thing"
+    ],
+    [
+     85.76,
+     85.88,
+     " I"
+    ],
+    [
+     85.88,
+     85.98,
+     " want"
+    ],
+    [
+     85.98,
+     86.1,
+     " to"
+    ],
+    [
+     86.1,
+     86.26,
+     " show"
+    ],
+    [
+     86.26,
+     86.48,
+     " you"
+    ],
+    [
+     86.48,
+     86.68,
+     " is"
+    ],
+    [
+     86.68,
+     86.84,
+     " that"
+    ],
+    [
+     86.84,
+     87.04,
+     " now"
+    ],
+    [
+     87.04,
+     87.16,
+     " you"
+    ],
+    [
+     87.16,
+     87.28,
+     " can"
+    ],
+    [
+     87.28,
+     87.62,
+     " arrange"
+    ],
+    [
+     87.62,
+     87.92,
+     " multiple"
+    ],
+    [
+     87.92,
+     88.32,
+     " numbers"
+    ]
+   ]
+  },
+  {
+   "start": 88.32,
+   "end": 91.3,
+   "text": " into a funnel without writing a query for the funnel.",
+   "words": [
+    [
+     88.32,
+     88.76,
+     " into"
+    ],
+    [
+     88.76,
+     88.96,
+     " a"
+    ],
+    [
+     88.96,
+     89.22,
+     " funnel"
+    ],
+    [
+     89.22,
+     89.84,
+     " without"
+    ],
+    [
+     89.84,
+     90.32,
+     " writing"
+    ],
+    [
+     90.32,
+     90.52,
+     " a"
+    ],
+    [
+     90.52,
+     90.74,
+     " query"
+    ],
+    [
+     90.74,
+     90.94,
+     " for"
+    ],
+    [
+     90.94,
+     91.06,
+     " the"
+    ],
+    [
+     91.06,
+     91.3,
+     " funnel."
+    ]
+   ]
+  },
+  {
+   "start": 91.98,
+   "end": 95.58,
+   "text": " So let's say I have these counts for different stages of the lead pipeline,",
+   "words": [
+    [
+     91.98,
+     92.22,
+     " So"
+    ],
+    [
+     92.22,
+     92.5,
+     " let's"
+    ],
+    [
+     92.5,
+     92.66,
+     " say"
+    ],
+    [
+     92.66,
+     92.74,
+     " I"
+    ],
+    [
+     92.74,
+     92.88,
+     " have"
+    ],
+    [
+     92.88,
+     93.08,
+     " these"
+    ],
+    [
+     93.08,
+     93.42,
+     " counts"
+    ],
+    [
+     93.42,
+     93.74,
+     " for"
+    ],
+    [
+     93.74,
+     94.06,
+     " different"
+    ],
+    [
+     94.06,
+     94.44,
+     " stages"
+    ],
+    [
+     94.44,
+     94.86,
+     " of"
+    ],
+    [
+     94.86,
+     95.02,
+     " the"
+    ],
+    [
+     95.02,
+     95.14,
+     " lead"
+    ],
+    [
+     95.14,
+     95.58,
+     " pipeline,"
+    ]
+   ]
+  },
+  {
+   "start": 95.84,
+   "end": 98.98,
+   "text": " and they again can come from different tables or different databases,",
+   "words": [
+    [
+     95.84,
+     96.02,
+     " and"
+    ],
+    [
+     96.02,
+     96.44,
+     " they"
+    ],
+    [
+     96.44,
+     96.62,
+     " again"
+    ],
+    [
+     96.62,
+     96.8,
+     " can"
+    ],
+    [
+     96.8,
+     97.0,
+     " come"
+    ],
+    [
+     97.0,
+     97.16,
+     " from"
+    ],
+    [
+     97.16,
+     97.5,
+     " different"
+    ],
+    [
+     97.5,
+     97.86,
+     " tables"
+    ],
+    [
+     97.86,
+     98.16,
+     " or"
+    ],
+    [
+     98.16,
+     98.48,
+     " different"
+    ],
+    [
+     98.48,
+     98.98,
+     " databases,"
+    ]
+   ]
+  },
+  {
+   "start": 99.24,
+   "end": 101.4,
+   "text": " use whatever logic they need to use.",
+   "words": [
+    [
+     99.24,
+     99.52,
+     " use"
+    ],
+    [
+     99.52,
+     100.16,
+     " whatever"
+    ],
+    [
+     100.16,
+     100.54,
+     " logic"
+    ],
+    [
+     100.54,
+     100.76,
+     " they"
+    ],
+    [
+     100.76,
+     100.88,
+     " need"
+    ],
+    [
+     100.88,
+     101.04,
+     " to"
+    ],
+    [
+     101.04,
+     101.4,
+     " use."
+    ]
+   ]
+  },
+  {
+   "start": 102.18,
+   "end": 105.74,
+   "text": " I'll just edit one of them and add the remaining numbers.",
+   "words": [
+    [
+     102.18,
+     102.54,
+     " I'll"
+    ],
+    [
+     102.54,
+     102.68,
+     " just"
+    ],
+    [
+     102.68,
+     102.98,
+     " edit"
+    ],
+    [
+     102.98,
+     103.2,
+     " one"
+    ],
+    [
+     103.2,
+     103.34,
+     " of"
+    ],
+    [
+     103.34,
+     103.58,
+     " them"
+    ],
+    [
+     103.58,
+     104.38,
+     " and"
+    ],
+    [
+     104.38,
+     104.74,
+     " add"
+    ],
+    [
+     104.74,
+     104.9,
+     " the"
+    ],
+    [
+     104.9,
+     105.16,
+     " remaining"
+    ],
+    [
+     105.16,
+     105.74,
+     " numbers."
+    ]
+   ]
+  },
+  {
+   "start": 106.47999999999999,
+   "end": 110.28,
+   "text": " Reorder them how I want it, and there we go, a sales funnel.",
+   "words": [
+    [
+     106.47999999999999,
+     106.88,
+     " Reorder"
+    ],
+    [
+     106.88,
+     107.12,
+     " them"
+    ],
+    [
+     107.12,
+     107.3,
+     " how"
+    ],
+    [
+     107.3,
+     107.44,
+     " I"
+    ],
+    [
+     107.44,
+     107.6,
+     " want"
+    ],
+    [
+     107.6,
+     107.96,
+     " it,"
+    ],
+    [
+     108.08,
+     108.9,
+     " and"
+    ],
+    [
+     108.9,
+     109.04,
+     " there"
+    ],
+    [
+     109.04,
+     109.16,
+     " we"
+    ],
+    [
+     109.16,
+     109.38,
+     " go,"
+    ],
+    [
+     109.74,
+     109.84,
+     " a"
+    ],
+    [
+     109.84,
+     110.02,
+     " sales"
+    ],
+    [
+     110.02,
+     110.28,
+     " funnel."
+    ]
+   ]
+  },
+  {
+   "start": 111.14,
+   "end": 114.78,
+   "text": " So as long as you have the questions that compute numbers at every stage,",
+   "words": [
+    [
+     111.14,
+     111.22,
+     " So"
+    ],
+    [
+     111.22,
+     111.34,
+     " as"
+    ],
+    [
+     111.34,
+     111.52,
+     " long"
+    ],
+    [
+     111.52,
+     111.7,
+     " as"
+    ],
+    [
+     111.7,
+     111.84,
+     " you"
+    ],
+    [
+     111.84,
+     112.24,
+     " have"
+    ],
+    [
+     112.24,
+     112.68,
+     " the"
+    ],
+    [
+     112.68,
+     113.02,
+     " questions"
+    ],
+    [
+     113.02,
+     113.26,
+     " that"
+    ],
+    [
+     113.26,
+     113.6,
+     " compute"
+    ],
+    [
+     113.6,
+     113.94,
+     " numbers"
+    ],
+    [
+     113.94,
+     114.12,
+     " at"
+    ],
+    [
+     114.12,
+     114.42,
+     " every"
+    ],
+    [
+     114.42,
+     114.78,
+     " stage,"
+    ]
+   ]
+  },
+  {
+   "start": 115.18,
+   "end": 117.04,
+   "text": " you can just combine them into a funnel.",
+   "words": [
+    [
+     115.18,
+     115.4,
+     " you"
+    ],
+    [
+     115.4,
+     115.52,
+     " can"
+    ],
+    [
+     115.52,
+     115.68,
+     " just"
+    ],
+    [
+     115.68,
+     116.08,
+     " combine"
+    ],
+    [
+     116.08,
+     116.4,
+     " them"
+    ],
+    [
+     116.4,
+     116.68,
+     " into"
+    ],
+    [
+     116.68,
+     116.84,
+     " a"
+    ],
+    [
+     116.84,
+     117.04,
+     " funnel."
+    ]
+   ]
+  },
+  {
+   "start": 117.76,
+   "end": 120.8,
+   "text": " There is more you can do in this updated interface, so check it out",
+   "words": [
+    [
+     117.76,
+     117.98,
+     " There"
+    ],
+    [
+     117.98,
+     118.06,
+     " is"
+    ],
+    [
+     118.06,
+     118.18,
+     " more"
+    ],
+    [
+     118.18,
+     118.32,
+     " you"
+    ],
+    [
+     118.32,
+     118.5,
+     " can"
+    ],
+    [
+     118.5,
+     118.66,
+     " do"
+    ],
+    [
+     118.66,
+     118.8,
+     " in"
+    ],
+    [
+     118.8,
+     118.9,
+     " this"
+    ],
+    [
+     118.9,
+     119.16,
+     " updated"
+    ],
+    [
+     119.16,
+     119.62,
+     " interface,"
+    ],
+    [
+     119.74,
+     120.04,
+     " so"
+    ],
+    [
+     120.04,
+     120.42,
+     " check"
+    ],
+    [
+     120.42,
+     120.56,
+     " it"
+    ],
+    [
+     120.56,
+     120.8,
+     " out"
+    ]
+   ]
+  },
+  {
+   "start": 120.8,
+   "end": 122.18,
+   "text": " and let us know what you think.",
+   "words": [
+    [
+     120.8,
+     121.2,
+     " and"
+    ],
+    [
+     121.2,
+     121.52,
+     " let"
+    ],
+    [
+     121.52,
+     121.64,
+     " us"
+    ],
+    [
+     121.64,
+     121.78,
+     " know"
+    ],
+    [
+     121.78,
+     121.88,
+     " what"
+    ],
+    [
+     121.88,
+     121.98,
+     " you"
+    ],
+    [
+     121.98,
+     122.18,
+     " think."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   1.44,
+   "In Metabase 55,"
+  ],
+  [
+   1.82,
+   3.96,
+   "we added a new interface for editing and combining"
+  ],
+  [
+   3.96,
+   4.98,
+   "charts on a dashboard."
+  ],
+  [
+   5.54,
+   6.84,
+   "There's a ton of cool stuff in there,"
+  ],
+  [
+   6.88,
+   8.68,
+   "but let me just show you my top three."
+  ],
+  [
+   9.8,
+   10.0,
+   "First,"
+  ],
+  [
+   10.22,
+   12.64,
+   "now I can show the results of a single query in different"
+  ],
+  [
+   12.64,
+   12.96,
+   "ways."
+  ],
+  [
+   13.48,
+   13.78,
+   "Here,"
+  ],
+  [
+   13.92,
+   16.26,
+   "I have this dashboard card with count of products"
+  ],
+  [
+   16.26,
+   17.28,
+   "by category and month."
+  ],
+  [
+   18.08,
+   20.16,
+   "I can change the visualization type right here."
+  ],
+  [
+   20.68,
+   22.38,
+   "Maybe a line or an area chart."
+  ],
+  [
+   23.38,
+   26.58,
+   "Or maybe I want to see this data without the breakdown"
+  ],
+  [
+   26.58,
+   27.28,
+   "by category."
+  ],
+  [
+   28.0,
+   31.24,
+   "I can just remove category and maybe make it a line"
+  ],
+  [
+   31.24,
+   31.5,
+   "chart."
+  ],
+  [
+   32.42,
+   33.38,
+   "Or maybe the other way around,"
+  ],
+  [
+   33.5,
+   34.58,
+   "I don't care about the trend,"
+  ],
+  [
+   34.82,
+   35.4,
+   "just the total."
+  ],
+  [
+   36.0,
+   38.2,
+   "I can remove the time dimension and make it a pie"
+  ],
+  [
+   38.2,
+   38.44,
+   "chart."
+  ],
+  [
+   39.36,
+   42.0,
+   "So I can look at my data in different ways,"
+  ],
+  [
+   42.18,
+   43.36,
+   "starting from the same query."
+  ],
+  [
+   43.84,
+   47.24,
+   "Notice that at no point did I modify my query or create"
+  ],
+  [
+   47.24,
+   47.88,
+   "a new question."
+  ],
+  [
+   49.7,
+   52.64,
+   "Another cool thing is the updated way to combine series."
+  ],
+  [
+   53.2,
+   55.9,
+   "Let's say I have these two series for total orders"
+  ],
+  [
+   55.9,
+   58.0,
+   "and number of products by months."
+  ],
+  [
+   58.78,
+   61.42,
+   "This can be from different tables or even different"
+  ],
+  [
+   61.42,
+   61.82,
+   "databases."
+  ],
+  [
+   62.82,
+   64.92,
+   "It would be nice to have them on the same chart to"
+  ],
+  [
+   64.92,
+   67.34,
+   "understand how the order growth relates to the user"
+  ],
+  [
+   67.34,
+   67.74,
+   "growth."
+  ],
+  [
+   68.34,
+   72.0,
+   "So I'll edit one of the charts and just add the number"
+  ],
+  [
+   72.0,
+   72.86,
+   "of users on top."
+  ],
+  [
+   73.4,
+   74.6,
+   "Then I can make this prettier,"
+  ],
+  [
+   74.74,
+   76.8,
+   "like change the number of users to bar chart,"
+  ],
+  [
+   77.08,
+   77.74,
+   "adjust colors,"
+  ],
+  [
+   78.52,
+   79.22,
+   "and there we are."
+  ],
+  [
+   79.67999999999999,
+   81.66,
+   "Two series from two different queries,"
+  ],
+  [
+   82.1,
+   84.06,
+   "two different databases on the same chart."
+  ],
+  [
+   85.22,
+   87.04,
+   "And the final thing I want to show you is that now"
+  ],
+  [
+   87.04,
+   89.84,
+   "you can arrange multiple numbers into a funnel without"
+  ],
+  [
+   89.84,
+   91.3,
+   "writing a query for the funnel."
+  ],
+  [
+   91.98,
+   94.44,
+   "So let's say I have these counts for different stages"
+  ],
+  [
+   94.44,
+   95.58,
+   "of the lead pipeline,"
+  ],
+  [
+   95.84,
+   98.48,
+   "and they again can come from different tables or different"
+  ],
+  [
+   98.48,
+   98.98,
+   "databases,"
+  ],
+  [
+   99.24,
+   101.4,
+   "use whatever logic they need to use."
+  ],
+  [
+   102.18,
+   105.74,
+   "I'll just edit one of them and add the remaining numbers."
+  ],
+  [
+   106.47999999999999,
+   107.96,
+   "Reorder them how I want it,"
+  ],
+  [
+   108.08,
+   109.38,
+   "and there we go,"
+  ],
+  [
+   109.74,
+   110.28,
+   "a sales funnel."
+  ],
+  [
+   111.14,
+   113.6,
+   "So as long as you have the questions that compute"
+  ],
+  [
+   113.6,
+   114.78,
+   "numbers at every stage,"
+  ],
+  [
+   115.18,
+   117.04,
+   "you can just combine them into a funnel."
+  ],
+  [
+   117.76,
+   119.62,
+   "There is more you can do in this updated interface,"
+  ],
+  [
+   119.74,
+   122.18,
+   "so check it out and let us know what you think."
+  ]
+ ]
+}
