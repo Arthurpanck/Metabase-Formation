@@ -20,6 +20,10 @@
   "\n" dans le texte = plusieurs lignes.
 - montage.zoom_point_fixe = true : le centre d'un zoom est un POINT FIXE (il reste à la même place à l'écran, comme les
   « centres_fenetre » × viewport de detecter_zooms.py) ; sinon (défaut) il est amené au centre de l'écran, fenêtre bloquée aux bords.
+- Format de sortie (optionnel) : montage.sortie = [largeur, hauteur] (défaut [1920, 1080]) ; ex. [1080, 1920] pour un
+  « short » vertical. Les cartes sont mises à cette taille, le logo de fin est centré.
+- Fond (optionnel) : montage.fond = "#RRGGBB" (fond uni au lieu du dégradé clair, ex. "#4F9CE2" pour les shorts bleus) ;
+  montage.fin_logo.fond = "#RRGGBB" pour l'écran de fin.
 - Fondu d'entrée (optionnel) : montage.fondu_debut = [a, b] -> fenêtre absente avant a, apparaît de a à b (carte de titre,
   passage face cam de l'original remplacé par un titre sur le fond).
 Usage :
@@ -46,7 +50,8 @@ mt = cfg['montage']
 if A.threads:
     cv2.setNumThreads(A.threads)
 
-W, H, DUR = 1920, 1080, mt['duree']
+W, H = (int(v) for v in mt.get('sortie', [1920, 1080]))
+DUR = mt['duree']
 FPS = mt.get('fps', 30)
 DPR = cfg.get('dpr', 1.5)
 VW, VH = cfg['viewport']['w'], cfg['viewport']['h']
@@ -138,6 +143,9 @@ yy = np.linspace(0, 1, H)[:, None]
 top, bot = np.array([246, 241, 236.0]), np.array([250, 248, 245.0])  # BGR
 BG = (top * (1 - yy[..., None]) + bot * yy[..., None]).repeat(W, 1).astype(np.float32)
 BG = np.broadcast_to(BG, (H, W, 3)).copy()
+_hex = lambda c: np.array([int(c[i:i + 2], 16) for i in (5, 3, 1)], np.float32)   # "#RRGGBB" -> BGR
+if mt.get('fond'):
+    BG = np.broadcast_to(_hex(mt['fond']), (H, W, 3)).copy()
 # tramage léger (fixe) : le dégradé ne couvre que quelques niveaux de gris -> bandes visibles sur les fonds unis (QA 004)
 BG += np.random.default_rng(0).uniform(-0.6, 0.6, (H, W, 1)).astype(np.float32)
 
@@ -218,7 +226,8 @@ FIN = mt.get('fin_logo')
 if FIN:
     from PIL import Image, ImageDraw
     pas_, ray_ = FIN.get('pas', 30), FIN.get('rayon', 10)
-    im = Image.new('RGB', (W, H)); im.paste(Image.fromarray(BG.astype(np.uint8)[..., ::-1]))
+    fond_fin = BG if not FIN.get('fond') else np.broadcast_to(_hex(FIN['fond']), (H, W, 3))
+    im = Image.new('RGB', (W, H)); im.paste(Image.fromarray(np.ascontiguousarray(fond_fin.astype(np.uint8)[..., ::-1])))
     logo_points(ImageDraw.Draw(im), W // 2 - 2 * pas_, H // 2 - int(2.5 * pas_), pas_, ray_)
     FIN_IMG = np.asarray(im, np.float32)[..., ::-1].copy()
 INTRO = mt.get('intro')
