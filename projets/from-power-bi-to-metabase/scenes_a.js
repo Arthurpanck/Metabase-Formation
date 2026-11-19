@@ -1,4 +1,4 @@
-// exploration provisoire 2
+// exploration provisoire 3
 module.exports = (M) => {
   const { shot, sleep, log, dump } = M;
   const P = () => M.page;
@@ -8,25 +8,20 @@ module.exports = (M) => {
     async a_explore() {
       const page = P();
       await sleep(1500);
-      // table Analytic Events depuis la page des bases
-      await page.goto(B + '/browse/databases/1'); await sleep(2000);
-      await tryc('ae', () => page.getByRole('main').getByText('Analytic Events', { exact: true }).first().click());
-      await sleep(3000); await shot('table_ae');
-      await tryc('gear', () => page.getByRole('button', { name: 'Paramètres' }).last().click());
-      await sleep(600);
-      await tryc('admin', () => page.getByRole('menuitem', { name: /^Admin/ }).or(page.getByText('Admin', { exact: true })).first().click());
-      await sleep(2500); await shot('admin');
-      await tryc('tm', () => page.getByRole('navigation', { name: 'Barre de navigation' }).getByRole('link', { name: 'Métadonnées des tables' }).click());
-      await sleep(2500); await shot('tm');
-      await tryc('sdb', () => page.getByRole('main').getByText('Sample Database', { exact: true }).first().click());
-      await sleep(1500); await shot('tm_sdb_clic');
-      await tryc('sdb2', () => page.getByText('Sample Database', { exact: true }).first().click());
-      await sleep(1500); await shot('tm_sdb_clic2');
+      await page.goto(B + '/admin/datamodel'); await sleep(2500);
       await tryc('acc', () => page.getByText('Accounts', { exact: true }).first().click());
-      await sleep(2500); await shot('tm_accounts');
-      await dump();
-      await tryc('plan', () => page.getByText('Plan', { exact: true }).first().click());
+      await sleep(2000);
+      const carte = page.getByRole('main').getByText('Plan', { exact: true }).first();
+      await tryc('plan', async () => { const b = await page.getByLabel('Plan', { exact: true }).first().boundingBox(); log(JSON.stringify(b)); await page.mouse.click(b.x + 400, b.y + 20); });
       await sleep(2000); await shot('tm_plan');
+      await dump();
+      await page.goto(B + '/'); await sleep(2500);
+      await tryc('ajoutez', () => page.getByRole('link', { name: 'Ajoutez vos données' }).or(page.getByText('Ajoutez vos données')).first().click());
+      await sleep(2000); await shot('ajoutez_vos_donnees');
+      await dump();
+      await page.goto(B + '/'); await sleep(2500);
+      await tryc('plus', () => page.getByRole('button', { name: 'Ajouter des données' }).first().click());
+      await sleep(1500); await shot('plus_donnees');
       await dump();
     },
   };
