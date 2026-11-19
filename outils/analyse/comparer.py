@@ -7,9 +7,13 @@ import cv2, numpy as np
 o, n, pre = sys.argv[1:4]
 pas = int(sys.argv[sys.argv.index('--pas') + 1]) if '--pas' in sys.argv else 4
 d = tempfile.mkdtemp()
+# taille des vignettes d'après les proportions de l'original (vidéo verticale : 270x480 au lieu de 480x270)
+lh = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
+                              '-of', 'csv=p=0', o], text=True).strip().split(',')
+TAILLE = '270:480' if int(lh[1]) > int(lh[0]) else '480:270'
 for tag, v in (('o', o), ('n', n)):
     os.makedirs(f'{d}/{tag}')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1', '-i', v, '-vf', f'fps=1/{pas},scale=480:270', f'{d}/{tag}/%03d.png'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1', '-i', v, '-vf', f'fps=1/{pas},scale={TAILLE}', f'{d}/{tag}/%03d.png'], check=True)
 O, N = sorted(glob.glob(f'{d}/o/*.png')), sorted(glob.glob(f'{d}/n/*.png'))
 pairs = []
 for i, (a, b) in enumerate(zip(O, N)):

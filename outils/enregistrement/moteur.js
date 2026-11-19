@@ -9,7 +9,7 @@
  *   options : --scene a,b (scènes choisies)  --dbg dossier  --start /url  --explore (arbre d'accessibilité .aria.yml à chaque capture)
  *
  * Le dossier projet contient :
- *   config.json  : { base, user, password, viewport:{w,h}, dpr, chrome_ui_px, locale }
+ *   config.json  : { base, user, password, viewport:{w,h}, dpr, chrome_ui_px, locale, color_scheme? }
  *   scenes.js    : module.exports = (M) => ({ nomScene: async () => {...}, ... })   (M = boîte à outils ci-dessous)
  *
  * Sorties : anchors.json (temps cible -> temps réel de chaque action, sert au recalage au montage),
@@ -161,7 +161,9 @@ async function main() {
       '--hide-scrollbars', '--disable-infobars', '--disable-gpu', `--lang=${cfg.locale || 'fr-FR'}`,
       '--disable-features=Translate,TranslateUI', '--no-first-run'] : [],
   });
-  const ctx = await browser.newContext(headed ? { viewport: null, locale: cfg.locale || 'fr-FR' } : { viewport: { width: VW, height: VH }, locale: cfg.locale || 'fr-FR' });
+  // cfg.color_scheme ('dark' | 'light') : préférence système du navigateur ; Metabase (réglage « color-scheme » = auto) la suit
+  const theme = cfg.color_scheme ? { colorScheme: cfg.color_scheme } : {};
+  const ctx = await browser.newContext(headed ? { viewport: null, locale: cfg.locale || 'fr-FR', ...theme } : { viewport: { width: VW, height: VH }, locale: cfg.locale || 'fr-FR', ...theme });
   await ctx.addInitScript({ path: path.join(__dirname, 'notranslate.js') });
   await ctx.addInitScript({ path: path.join(__dirname, 'cursor.js') });
   const fresh = path.join(projet, 'fresh_user.txt');

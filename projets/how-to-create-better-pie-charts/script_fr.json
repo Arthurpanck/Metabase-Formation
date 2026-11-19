@@ -1,0 +1,89 @@
+{
+ "_doc": "Doublage FR (voix féminine Clémence) de « How to create better pie charts in Metabase | readability tips » (115,5 s), rejoué dans Metabase 0.65.6.1 en français, thème sombre. t = instant (s) dans la vidéo d'origine = début de la phrase correspondante de storyboard.json (20 phrases, 20 répliques, ni regroupement ni découpe : chaque phrase tombe sur l'action qu'elle annonce). Écrit en voyant les 20 planches de travail/how-to-create-better-pie-charts/contexte/. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; les retirer du texte envoyé à la synthèse ; texte_oral, quand il existe, est le texte à synthétiser. Écran FR : modèle « Commandes Taco Shop » (l'original dit « Taco Shop Orders »), colonnes « Plat » (Menu Items) et « Commandes » (Orders), « Somme de Commandes » (bouton visible après le choix). « Settings » = l'engrenage du type Camembert : dit « l'engrenage », pas « Paramètres » (absent à cet endroit). « Decimal places, let's remove them » = « Nombre de décimales » : zéro (on tape 0). Phrases 10-11-12 enchaînées comme dans l'original (« Et pour les secteurs, je ne garde que ceux qui dominent. Je mets six dans « Pourcentage minimal de secteur ») : le libellé du champ est dit à 64,66 s, juste avant la saisie de 6 (65,8 s). Parts arrondies de l'écran FR (49 %, 34 %, 17 %), écrites en toutes lettres dans texte_oral. « dark blue / purple » = bleu foncé / violet clair (pastille lilas réellement choisie). Noms de plats gardés tels qu'à l'écran (noms propres de la carte) : California Burrito et Carne Asada se lisent bien en français ; « Fries » serait lu « fri » par la voix française, d'où « Fraïze » dans texte_oral (prononciation anglaise /fraɪz/, comme un client le dirait). Ton familier de l'original adapté : « What's up guys » → « Salut à tous ! », « Cheers » → « À bientôt ! » (1 s avant la carte de fin sans voix à 105,5 s). Pas de face cam, l'oratrice ne se présente pas. Correction après contrôle voix : « Fraïze » était lu « fraise » ; texte_oral des répliques 14 et 19 = « frites carne asada » (sens exact de « Carne Asada Fries », affiché à l'écran).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Salut à tous ! Les camemberts, on adore ou on déteste, mais ils montrent bien les parts d'un tout. Créons-en un dans Metabase."
+  },
+  {
+   "t": 9.84,
+   "texte": "Je clique sur « Nouveau », puis « Question »."
+  },
+  {
+   "t": 13.32,
+   "texte": "Puis « Nos analyses », « Taco Shop », « Commandes Taco Shop ». Et dans « Résumer »,"
+  },
+  {
+   "t": 19.5,
+   "texte": "prenons la « Somme de Commandes » et regroupons par « Plat ». Puis « Visualiser »."
+  },
+  {
+   "t": 27.72,
+   "texte": "J'ai mon tableau, mais je veux un camembert : direction « Visualisation »,"
+  },
+  {
+   "t": 33.32,
+   "texte": "puis « Camembert ». Et c'est déjà plutôt réussi."
+  },
+  {
+   "t": 38.18,
+   "texte": "Metabase regroupe bien le reste dans « Autre », mais rendons-le plus lisible."
+  },
+  {
+   "t": 44.5,
+   "texte": "Je clique sur l'engrenage, puis sur l'onglet « Affichage »."
+  },
+  {
+   "t": 49.88,
+   "texte": "« Afficher les pourcentages » : je les veux aussi sur le graphique, donc « Les deux »."
+  },
+  {
+   "t": 56.42,
+   "texte": "« Nombre de décimales » : zéro. Et pour les secteurs,"
+  },
+  {
+   "t": 61.06,
+   "texte": "je ne garde que ceux qui dominent."
+  },
+  {
+   "t": 64.66,
+   "texte": "Je mets six dans « Pourcentage minimal de secteur ». On voit aussitôt que 49 %",
+   "texte_oral": "Je mets six dans Pourcentage minimal de secteur. On voit aussitôt que quarante-neuf pour cent"
+  },
+  {
+   "t": 70.64,
+   "texte": "viennent du California Burrito,"
+  },
+  {
+   "t": 73.16,
+   "texte": "34 % des Carne Asada Fries, et dans « Autre », on trouve tous les autres plats,",
+   "texte_oral": "trente-quatre pour cent des frites carne asada, et dans Autre, on trouve tous les autres plats,"
+  },
+  {
+   "t": 79.94,
+   "texte": "qui font ces 17 %.",
+   "texte_oral": "qui font ces dix-sept pour cent."
+  },
+  {
+   "t": 82.38,
+   "texte": "Autre astuce : passons à l'onglet « Données »."
+  },
+  {
+   "t": 86.1,
+   "texte": "Ces couleurs se ressemblent trop,"
+  },
+  {
+   "t": 88.94,
+   "texte": "alors je passe celle-ci en bleu foncé, et celle-là en violet clair."
+  },
+  {
+   "t": 95.1,
+   "texte": "Désormais, on voit bien que le California Burrito et les Carne Asada Fries représentent la majorité des commandes.",
+   "texte_oral": "Désormais, on voit bien que le California Burrito et les frites carne asada représentent la majorité des commandes."
+  },
+  {
+   "t": 104.3,
+   "texte": "À bientôt !"
+  }
+ ]
+}

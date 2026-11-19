@@ -1,6 +1,6 @@
 # How to create a dashboard | Getting started with Metabase (012) → « Créer un tableau de bord »
 
-Livrée : `videos_fr/Créer un tableau de bord - FR (doublage Clémence).mp4` (315,4 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §17.
+Livrée : `videos_fr/Créer un tableau de bord - FR (doublage Clémence).mp4` (315,4 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §20.
 
 | Fichier | Rôle |
 |---|---|

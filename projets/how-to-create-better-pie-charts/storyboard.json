@@ -1,0 +1,1177 @@
+{
+ "source": "videos_en/011_Debutant_How_to_create_better_pie_charts_in_Metabase_readability_tips.mp4",
+ "duree": 115.54,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 9.84,
+   "texte_en": "What's up guys, so some people love pie charts, other people hate them, but I do think they are good for showing part-to-whole relationships, so let me show you how to build one in Metabase.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 9.84,
+   "fin": 13.32,
+   "texte_en": "So I'm gonna come up here to New and I'm gonna go Question."
+  },
+  {
+   "t": 13.32,
+   "fin": 19.5,
+   "texte_en": "Let's go to our analytics and we'll go to Taco Shop, Taco Shop Orders. Next, under Summarize,"
+  },
+  {
+   "t": 19.5,
+   "fin": 26.76,
+   "texte_en": "we'll do a Sum of Orders and pick a column to group by. Let's do that by Menu Items, and I'll hit Visualize."
+  },
+  {
+   "t": 27.72,
+   "fin": 33.32,
+   "texte_en": "Okay, I have this, but I want to visualize this as a pie chart, so I'll go to Visualization,"
+  },
+  {
+   "t": 33.32,
+   "fin": 38.18,
+   "texte_en": "we'll click on Pie, and you can see this already looks decent."
+  },
+  {
+   "t": 38.18,
+   "fin": 44.5,
+   "texte_en": "Metabase does a good job of grouping things into Other, but let's make this even more readable."
+  },
+  {
+   "t": 44.5,
+   "fin": 49.88,
+   "texte_en": "So I'm gonna go here to Settings, and under Display,"
+  },
+  {
+   "t": 49.88,
+   "fin": 55.76,
+   "texte_en": "show percentages. I like seeing the percentages on the chart, so I'm gonna say Both."
+  },
+  {
+   "t": 56.42,
+   "fin": 61.06,
+   "texte_en": "Decimal places, let's remove them, and for the pie slices"
+  },
+  {
+   "t": 61.06,
+   "fin": 64.66,
+   "texte_en": "I really just want to show what's dominating here."
+  },
+  {
+   "t": 64.66,
+   "fin": 70.64,
+   "texte_en": "So I'll just do like six, and now I can easily see with this 49%"
+  },
+  {
+   "t": 70.64,
+   "fin": 73.16,
+   "texte_en": "it's coming from our California Burrito,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 73.16,
+   "fin": 79.94,
+   "texte_en": "34% is coming from our Carne Asada Fries, and then in Other we have all our other menu items,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 79.94,
+   "fin": 82.38,
+   "texte_en": "and that's making up that 17%."
+  },
+  {
+   "t": 82.38,
+   "fin": 85.4,
+   "texte_en": "Another thing we could do here is, let's go to Data."
+  },
+  {
+   "t": 86.1,
+   "fin": 88.94,
+   "texte_en": "And if you look at these colors, they're very close,"
+  },
+  {
+   "t": 88.94,
+   "fin": 95.1,
+   "texte_en": "so maybe what we'll do is we'll change that to a dark blue, and then maybe we'll make this like a purple."
+  },
+  {
+   "t": 95.1,
+   "fin": 103.66,
+   "texte_en": "And so now we can easily see that our California Burrito and our Carne Asada Fries make up a majority of our orders.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 104.3,
+   "fin": 104.9,
+   "texte_en": "Cheers."
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente|defilement, cible (libelle EN exact + position), xy_px (px 1920x1080 de l'image de la video au repos, hors zoom ; precision ~ +-20 px), ecran, phrase (indice dans phrases[]), arrivee_curseur?} ; t = instant du clic/saisie (survol : arrivee du curseur), releve a 4 i/s (+-0.25 s). Les planches a 2 s sont decalees d'environ +0.5 a +1 s : NE PAS les utiliser pour dater. transcription_en.json reste brute.",
+ "zooms": [
+  [
+   10.6,
+   11.7,
+   12.5,
+   13.4,
+   1.595
+  ],
+  [
+   13.7,
+   14.6,
+   16.9,
+   17.9,
+   1.595
+  ],
+  [
+   18.6,
+   19.6,
+   25.9,
+   26.9,
+   1.595
+  ],
+  [
+   32.1,
+   33.3,
+   35.4,
+   36.4,
+   1.595
+  ],
+  [
+   46.1,
+   47.2,
+   47.4,
+   48.4,
+   1.595
+  ],
+  [
+   48.6,
+   49.7,
+   50.9,
+   52.0,
+   1.595
+  ],
+  [
+   54.9,
+   55.7,
+   55.9,
+   56.9,
+   1.595
+  ],
+  [
+   57.1,
+   58.0,
+   58.3,
+   59.3,
+   1.595
+  ],
+  [
+   60.9,
+   62.0,
+   66.2,
+   67.4,
+   1.595
+  ],
+  [
+   69.1,
+   70.1,
+   72.8,
+   73.8,
+   1.595
+  ],
+  [
+   74.1,
+   75.1,
+   76.1,
+   77.1,
+   1.595
+  ],
+  [
+   77.4,
+   78.4,
+   82.0,
+   82.9,
+   1.595
+  ],
+  [
+   85.15,
+   86.2,
+   93.9,
+   94.9,
+   1.595
+  ]
+ ],
+ "zooms_note": "ATTENTION : detecter_zooms.py est faux ici (5 zooms dont un x0.825 de 32 a 56 s et un 'zoom' final qui est la carte de fin). Les 13 zooms ci-dessus ont ete remesures a l'oeil ET par SIFT image par image a 4 i/s (cv2.estimateAffinePartial2D contre une image au repos de meme contenu) : facteur constant 1.595 (x'=fp+s(x-fp)), entree et sortie en easing ~0.9-1.0 s chacune, (debut entree, fin entree=debut du palier, debut sortie, fin sortie) a +-0.15 s. Style 'auto-zoom' (type Screen Studio) : la camera zoome quand le curseur agit puis revient ; certains zooms se DEPLACENT (pan) pendant le palier (voir zooms_detail.pans). Le zoom 1 (10.6) est declenche par le curseur qui part vers 'New'.",
+ "zooms_detail": [
+  {
+   "n": 1,
+   "entree": [
+    10.6,
+    11.7
+   ],
+   "sortie": [
+    12.5,
+    13.4
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    1794,
+    134
+   ],
+   "contenu": "coin haut droit : bouton New puis menu New (Question)",
+   "phrase": 1
+  },
+  {
+   "n": 2,
+   "entree": [
+    13.7,
+    14.6
+   ],
+   "sortie": [
+    16.9,
+    17.9
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    450
+   ],
+   "incertitude_px": 60,
+   "contenu": "sélecteur 'Pick your starting data' (liste a gauche)",
+   "phrase": 2,
+   "note": "image de reference imparfaite (page en transition) ; bord gauche de la fenetre epingle a x~125"
+  },
+  {
+   "n": 3,
+   "entree": [
+    18.6,
+    19.6
+   ],
+   "sortie": [
+    25.9,
+    26.9
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    413
+   ],
+   "pans": [
+    {
+     "t": [
+      20.5,
+      21.8
+     ],
+     "point_fixe_px": [
+      125,
+      940
+     ],
+     "contenu": "du bouton fonction vers le bas du notebook"
+    },
+    {
+     "t": [
+      22.0,
+      23.0
+     ],
+     "point_fixe_px": [
+      662,
+      863
+     ],
+     "contenu": "vers 'Pick a column to group by'"
+    },
+    {
+     "t": [
+      25.3,
+      25.8
+     ],
+     "point_fixe_px": [
+      191,
+      936
+     ],
+     "contenu": "vers Visualize"
+    }
+   ],
+   "contenu": "notebook : Pick a function (18.8-21.5), group by (22.8-24.8), Visualize (25.85)",
+   "phrase": 3
+  },
+  {
+   "n": 4,
+   "entree": [
+    32.1,
+    33.3
+   ],
+   "sortie": [
+    35.4,
+    36.4
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    947
+   ],
+   "pans": [
+    {
+     "t": [
+      33.4,
+      34.6
+     ],
+     "point_fixe_px": [
+      125,
+      377
+     ],
+     "contenu": "du bas gauche (bouton Visualization) vers la grille d'icones (Pie)"
+    }
+   ],
+   "contenu": "ouverture du sélecteur de visualisation puis clic sur Pie",
+   "phrase": "4-5"
+  },
+  {
+   "n": 5,
+   "entree": [
+    46.1,
+    47.2
+   ],
+   "sortie": [
+    47.4,
+    48.4
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    134
+   ],
+   "contenu": "engrenage de l'icone Pie, haut gauche (palier tres court ~0.2 s)",
+   "phrase": 7
+  },
+  {
+   "n": 6,
+   "entree": [
+    48.6,
+    49.7
+   ],
+   "sortie": [
+    50.9,
+    52.0
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    344
+   ],
+   "contenu": "onglet Display et options (Show percentages)",
+   "phrase": 8
+  },
+  {
+   "n": 7,
+   "entree": [
+    54.9,
+    55.7
+   ],
+   "sortie": [
+    55.9,
+    56.9
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    729
+   ],
+   "contenu": "radio Both (palier ~0.2 s)",
+   "phrase": 8
+  },
+  {
+   "n": 8,
+   "entree": [
+    57.1,
+    58.0
+   ],
+   "sortie": [
+    58.3,
+    59.3
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    945
+   ],
+   "contenu": "champ Number of decimal places, saisie 0",
+   "phrase": 9
+  },
+  {
+   "n": 9,
+   "entree": [
+    60.9,
+    62.0
+   ],
+   "sortie": [
+    66.2,
+    67.4
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    946
+   ],
+   "contenu": "champ Minimum slice percentage, saisie 6 (palier 62.0-66.2)",
+   "phrase": "9-11"
+  },
+  {
+   "n": 10,
+   "entree": [
+    69.1,
+    70.1
+   ],
+   "sortie": [
+    72.8,
+    73.8
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    1794,
+    627
+   ],
+   "contenu": "anneau a droite : infobulle California Burrito",
+   "phrase": 12
+  },
+  {
+   "n": 11,
+   "entree": [
+    74.1,
+    75.1
+   ],
+   "sortie": [
+    76.1,
+    77.1
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    1067,
+    946
+   ],
+   "contenu": "bas de l'anneau : infobulle Carne Asada Fries",
+   "phrase": 13
+  },
+  {
+   "n": 12,
+   "entree": [
+    77.4,
+    78.4
+   ],
+   "sortie": [
+    82.0,
+    82.9
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    1240,
+    280
+   ],
+   "contenu": "haut de l'anneau : infobulle Other (liste des petits items)",
+   "phrase": "13-14"
+  },
+  {
+   "n": 13,
+   "entree": [
+    85.15,
+    86.2
+   ],
+   "sortie": [
+    93.9,
+    94.9
+   ],
+   "facteur": 1.595,
+   "point_fixe_px": [
+    125,
+    446
+   ],
+   "pans": [
+    {
+     "t": [
+      91.3,
+      92.5
+     ],
+     "point_fixe_px": [
+      125,
+      774
+     ],
+     "contenu": "de la 1re ligne de tranche vers la 2e"
+    }
+   ],
+   "contenu": "onglet Data : pastilles de couleur et palette",
+   "phrase": "15-17"
+  }
+ ],
+ "centres_fenetre": "voir zooms_detail.point_fixe_px (convention composer.py zoom_point_fixe=true : px de la video 1920x1080)",
+ "fondus": [
+  [
+   105.25,
+   105.5
+  ]
+ ],
+ "fenetre_ref": [
+  126,
+  128,
+  1668,
+  834
+ ],
+ "fenetre_visible_px": [
+  126,
+  128,
+  1668,
+  834
+ ],
+ "fenetre_note": "Au repos : fenêtre Metabase (thème sombre, coins arrondis + ombre) x 126-1794, y 128-962 sur fond bleu uni RGB(89,160,222) ; mesure : bords foncés a 4 i/s. Rapport ~2:1, tres large. La fenetre ne bouge que par les zooms. Aucun zoom ne revient jamais sous x=126 : le bord gauche de la fenetre reste epingle a l'ecran dans la plupart des zooms (point fixe x=125).",
+ "changements_ecran": [
+  12.6,
+  13.0,
+  13.9,
+  15.25,
+  16.7,
+  17.0,
+  18.8,
+  20.1,
+  21.2,
+  22.8,
+  24.8,
+  25.9,
+  26.3,
+  34.7,
+  46.6,
+  49.2,
+  55.1,
+  58.0,
+  66.0,
+  85.2,
+  90.0,
+  91.0,
+  93.0,
+  93.8,
+  105.3
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action : curseur fixe (flèche) à droite du titre, ~(1380,333) ; le présentateur parle sur la face cam",
+   "ecran": "Accueil Metabase (Greetings, Matthew), thème sombre",
+   "phrase": 0,
+   "xy_px": [
+    1380,
+    333
+   ]
+  },
+  {
+   "t": 10.5,
+   "type": "survol",
+   "cible": "Curseur quitte (1380,333) et rejoint le bouton '+ New' (en-tête, en haut à droite)",
+   "ecran": "Accueil Metabase (Greetings, Matthew), thème sombre",
+   "phrase": 1,
+   "xy_px": [
+    1659,
+    153
+   ],
+   "note": "début du zoom 1 à 10.6"
+  },
+  {
+   "t": 11.15,
+   "type": "clic",
+   "cible": "Bouton '+ New' (en-tête) ; le menu s'ouvre : AI exploration, Question, SQL query, Dashboard, Document",
+   "ecran": "Accueil Metabase (Greetings, Matthew), thème sombre",
+   "phrase": 1,
+   "xy_px": [
+    1659,
+    153
+   ],
+   "arrivee_curseur": 11.0
+  },
+  {
+   "t": 12.0,
+   "type": "survol",
+   "cible": "Entrée 'Question' du menu New (~(1587,242), position estimée)",
+   "ecran": "Accueil Metabase (Greetings, Matthew), thème sombre + menu New ouvert",
+   "phrase": 1,
+   "xy_px": [
+    1587,
+    242
+   ]
+  },
+  {
+   "t": 12.6,
+   "type": "clic",
+   "cible": "Entrée 'Question' du menu New",
+   "ecran": "Accueil Metabase (Greetings, Matthew), thème sombre + menu New ouvert",
+   "phrase": 1,
+   "xy_px": [
+    1587,
+    242
+   ],
+   "note": "la page change à 12.75 (flou de transition)"
+  },
+  {
+   "t": 13.7,
+   "type": "survol",
+   "cible": "'Our analytics' dans la liste du sélecteur (Sample Database / Our analytics / Browse all)",
+   "ecran": "Page 'Pick your starting data' (zoom 2)",
+   "phrase": 2,
+   "xy_px": [
+    238,
+    438
+   ]
+  },
+  {
+   "t": 13.9,
+   "type": "clic",
+   "cible": "'Our analytics' (liste : Usage analytics, Examples, Taco Shop)",
+   "ecran": "Page 'Pick your starting data'",
+   "phrase": 2,
+   "xy_px": [
+    238,
+    438
+   ]
+  },
+  {
+   "t": 14.25,
+   "type": "survol",
+   "cible": "Survol de 'Usage analytics' puis 'Examples' (le curseur descend la liste)",
+   "ecran": "Page 'Pick your starting data' > Our analytics",
+   "phrase": 2,
+   "xy_px": [
+    238,
+    410
+   ]
+  },
+  {
+   "t": 15.25,
+   "type": "clic",
+   "cible": "'Taco Shop' (4e ligne de la liste Our analytics)",
+   "ecran": "Page 'Pick your starting data' > Our analytics",
+   "phrase": 2,
+   "xy_px": [
+    238,
+    488
+   ]
+  },
+  {
+   "t": 16.7,
+   "type": "clic",
+   "cible": "'Taco Shop Orders' (seule entrée du dossier Taco Shop ; icône ronde de type modèle/table)",
+   "ecran": "Page 'Pick your starting data' > Taco Shop",
+   "phrase": 2,
+   "xy_px": [
+    238,
+    410
+   ],
+   "arrivee_curseur": 16.4,
+   "note": "à 17.0 l'éditeur s'ouvre"
+  },
+  {
+   "t": 18.8,
+   "type": "clic",
+   "cible": "Bouton 'Pick a function or metric' (section Summarize ; flou de déplacement avant)",
+   "ecran": "Éditeur de question (notebook) Taco Shop Orders (Data: Taco Shop Orders ; Filter vide)",
+   "phrase": 3,
+   "xy_px": [
+    255,
+    613
+   ],
+   "arrivee_curseur": 18.5
+  },
+  {
+   "t": 20.1,
+   "type": "clic",
+   "cible": "'Sum of ...' dans la liste 'Basic functions' (Count of rows, Sum of..., Average of..., Number of distinct values of..., Cumulative sum of..., Cumulative count of rows, Standard deviation of..., Minimum of..., Maximum of..., puis Custom Expression)",
+   "ecran": "Éditeur de question (notebook) Taco Shop Orders + liste des fonctions",
+   "phrase": 3,
+   "xy_px": [
+    220,
+    296
+   ],
+   "arrivee_curseur": 19.6
+  },
+  {
+   "t": 21.2,
+   "type": "clic",
+   "cible": "'Orders' dans la liste des colonnes de 'Sum of ...' (Taco Shop Orders > Orders)",
+   "ecran": "Éditeur de question (notebook) Taco Shop Orders + sous-liste Sum of ...",
+   "phrase": 3,
+   "xy_px": [
+    232,
+    820
+   ],
+   "note": "le champ affiche 'Sum of Orders' à 21.5"
+  },
+  {
+   "t": 22.8,
+   "type": "clic",
+   "cible": "Bouton 'Pick a column to group by' (à droite de 'by')",
+   "ecran": "Éditeur de question (notebook) Taco Shop Orders (Sum of Orders)",
+   "phrase": 3,
+   "xy_px": [
+    870,
+    625
+   ],
+   "arrivee_curseur": 22.5
+  },
+  {
+   "t": 24.8,
+   "type": "clic",
+   "cible": "'Menu Items' dans la liste (champs : _mb_row_id, Menu Items, Orders)",
+   "ecran": "Éditeur de question (notebook) Taco Shop Orders + liste de colonnes",
+   "phrase": 3,
+   "xy_px": [
+    917,
+    808
+   ],
+   "arrivee_curseur": 23.9,
+   "note": "la ligne est surlignée en vert 24.0-24.7"
+  },
+  {
+   "t": 25.85,
+   "type": "clic",
+   "cible": "Bouton bleu 'Visualize' (sous la ligne Summarize)",
+   "ecran": "Éditeur de question (notebook) Taco Shop Orders (Sum of Orders by Menu Items)",
+   "phrase": 3,
+   "xy_px": [
+    258,
+    780
+   ],
+   "arrivee_curseur": 25.5,
+   "note": "'Doing science...' à 26.0 ; tableau à 26.5"
+  },
+  {
+   "t": 26.5,
+   "type": "attente",
+   "cible": "Résultat en tableau (Menu Items / Sum of Orders, 10 lignes) ; le curseur flotte lentement au centre (~(850,690)) jusqu'à 32.0",
+   "ecran": "Résultat 'Sum of Orders by Menu Items', vue tableau",
+   "phrase": 4,
+   "xy_px": [
+    850,
+    690
+   ]
+  },
+  {
+   "t": 32.4,
+   "type": "clic",
+   "cible": "Bouton 'Visualization' (pied de page, en bas à gauche) ; le sélecteur de types de graphique s'ouvre",
+   "ecran": "Résultat 'Sum of Orders by Menu Items', vue tableau",
+   "phrase": 4,
+   "xy_px": [
+    204,
+    927
+   ],
+   "arrivee_curseur": 32.2,
+   "note": "l'arrivée précise est cachée par la transition de zoom 4"
+  },
+  {
+   "t": 34.7,
+   "type": "clic",
+   "cible": "Icône 'Pie' (4e icône de la 1re rangée : Table, Bar, Line, Pie ; 2e rangée Row, Area, Combo, Pivot Table ; Funnel, Detail, Map, Scatter ; Waterfall ; Other charts : Number, Trend, Gauge, Progress, Sankey)",
+   "ecran": "Résultat 'Sum of Orders by Menu Items', sélecteur de visualisation ouvert",
+   "phrase": 5,
+   "xy_px": [
+    444,
+    288
+   ],
+   "arrivee_curseur": 34.3,
+   "note": "anneau visible dès 35.75 ; total 20,600 au centre ; légende : California Burrito 48.54%, Carne Asada Fries 33.98%, Rolled Tacos 5.83%, Carne Asada Burrito 2.91%, Other 8.74%"
+  },
+  {
+   "t": 36.5,
+   "type": "attente",
+   "cible": "Curseur au repos dans la zone du graphique (~(795,786))",
+   "ecran": "Camembert (donut) avec sélecteur ouvert",
+   "phrase": 6,
+   "xy_px": [
+    795,
+    786
+   ]
+  },
+  {
+   "t": 40.25,
+   "type": "survol",
+   "cible": "Entrée de légende 'Other' (~(600,640)) : la tranche Other est mise en avant, le centre affiche '1,800 / OTHER'",
+   "ecran": "Camembert, légende",
+   "phrase": 6,
+   "xy_px": [
+    600,
+    640
+   ],
+   "note": "de 40.25 à ~41.6"
+  },
+  {
+   "t": 46.6,
+   "type": "clic",
+   "cible": "Engrenage (badge de réglages) sur l'icône Pie du sélecteur",
+   "ecran": "Sélecteur de visualisation (zoom 5)",
+   "phrase": 7,
+   "xy_px": [
+    455,
+    282
+   ],
+   "arrivee_curseur": 46.2,
+   "note": "'Pie options' avec onglets Data / Display à 47.0 ; onglet Data affiché : Measure Sum of Orders, Breakout Menu Items, 4 lignes de tranches"
+  },
+  {
+   "t": 49.2,
+   "type": "clic",
+   "cible": "Onglet 'Display' de 'Pie options'",
+   "ecran": "Pie options > Data",
+   "phrase": 8,
+   "xy_px": [
+    231,
+    321
+   ],
+   "arrivee_curseur": 48.6
+  },
+  {
+   "t": 50.5,
+   "type": "survol",
+   "cible": "Réglages Display : Show legend (on), Show total (on), Show labels (off), Show percentages (Off / In legend [coché] / On the chart / Both), Number of decimal places (Auto), Minimum slice percentage (2.5). Le curseur passe sur le graphique 51.5-52.5 (infobulle 'Menu Items') puis revient",
+   "ecran": "Pie options > Display",
+   "phrase": 8,
+   "xy_px": [
+    165,
+    549
+   ]
+  },
+  {
+   "t": 55.1,
+   "type": "clic",
+   "cible": "Bouton radio 'Both' de 'Show percentages'",
+   "ecran": "Pie options > Display",
+   "phrase": 8,
+   "xy_px": [
+    165,
+    603
+   ],
+   "arrivee_curseur": 54.8,
+   "note": "les pourcentages apparaissent sur l'anneau dès 55.25 (8.7%, 5.8%, 34.0%, 48.5%)"
+  },
+  {
+   "t": 56.3,
+   "type": "clic",
+   "cible": "Champ 'Number of decimal places' (affiche 'Auto')",
+   "ecran": "Pie options > Display",
+   "phrase": 9,
+   "xy_px": [
+    330,
+    681
+   ],
+   "arrivee_curseur": 56.0
+  },
+  {
+   "t": 57.9,
+   "type": "saisie",
+   "cible": "Saisie de '0' dans 'Number of decimal places' (le champ était vide/Auto)",
+   "ecran": "Pie options > Display",
+   "phrase": 9,
+   "xy_px": [
+    330,
+    681
+   ],
+   "texte": "0",
+   "note": "chiffres arrondis à 49%, 34%, 6%, 3%, 9% à 58.25"
+  },
+  {
+   "t": 59.0,
+   "type": "clic",
+   "cible": "Champ 'Minimum slice percentage' (valeur 2.5 ; texte sélectionné vers 61.5-62.0)",
+   "ecran": "Pie options > Display",
+   "phrase": 10,
+   "xy_px": [
+    330,
+    765
+   ],
+   "arrivee_curseur": 58.5
+  },
+  {
+   "t": 65.8,
+   "type": "saisie",
+   "cible": "Saisie de '6' dans 'Minimum slice percentage' (remplace 2.5)",
+   "ecran": "Pie options > Display",
+   "phrase": 11,
+   "xy_px": [
+    330,
+    765
+   ],
+   "texte": "6",
+   "note": "le champ affiche 6 à 66.0 ; l'anneau passe à 3 tranches (49%, 34%, 17%) dès 66.5 ; le curseur attend à (~(1000,980)) 62-66 puis le haut du panneau"
+  },
+  {
+   "t": 69.3,
+   "type": "survol",
+   "cible": "Tranche 'California Burrito' (grande tranche bleu clair, ~(1450,615)) : infobulle Menu Items : California Burrito 10,000 48.54 %, Carne Asada Fries 7,000 33.98 %, Other 3,600 17.48 %, Total 20,600 100 % ; centre '10,000 California Burrito'",
+   "ecran": "Pie options > Display",
+   "phrase": 12,
+   "xy_px": [
+    1450,
+    615
+   ],
+   "note": "jusqu'à 73.0"
+  },
+  {
+   "t": 73.8,
+   "type": "survol",
+   "cible": "Tranche 'Carne Asada Fries' (bleue, en bas à gauche, ~(1020,795)) : centre '7,000 Carne Asada Fries'",
+   "ecran": "Pie options > Display",
+   "phrase": 13,
+   "xy_px": [
+    1020,
+    795
+   ],
+   "note": "jusqu'à ~77.0"
+  },
+  {
+   "t": 77.6,
+   "type": "survol",
+   "cible": "Tranche grise 'Other' (haut gauche, ~(1124,418)) : infobulle listant les menu items regroupés : Rolled Tacos 1,200 33.33%, Carne Asada Burrito 600 16.67%, Breakfast Burrito 500 13.89%, Adobada Taco 400 11.11%, Carnitas Taco 300 8.33%, Fish Taco 250 6.94%, Quesabirria 200 5.56%, Menudo 150 4.17%, Total 3,600 100%",
+   "ecran": "Pie options > Display",
+   "phrase": 13,
+   "xy_px": [
+    1124,
+    418
+   ],
+   "note": "jusqu'à ~82.0 ; zoom 12"
+  },
+  {
+   "t": 85.2,
+   "type": "clic",
+   "cible": "Onglet 'Data' de 'Pie options'",
+   "ecran": "Pie options > Display",
+   "phrase": 15,
+   "xy_px": [
+    162,
+    321
+   ],
+   "arrivee_curseur": 84.9
+  },
+  {
+   "t": 89.8,
+   "type": "clic",
+   "cible": "Pastille de couleur de la ligne 'California Burrito' (Breakout) ; la palette 3x9 s'ouvre",
+   "ecran": "Pie options > Data (2 lignes : California Burrito, Carne Asada Fries)",
+   "phrase": 17,
+   "xy_px": [
+    215,
+    565
+   ],
+   "arrivee_curseur": 89.5
+  },
+  {
+   "t": 91.0,
+   "type": "clic",
+   "cible": "Pastille bleu foncé de la palette (3e rangée, 1re colonne)",
+   "ecran": "Pie options > Data + palette",
+   "phrase": 17,
+   "xy_px": [
+    232,
+    688
+   ],
+   "note": "California Burrito devient un bleu plus soutenu dès 91.5"
+  },
+  {
+   "t": 92.7,
+   "type": "clic",
+   "cible": "Pastille de couleur de la ligne 'Carne Asada Fries'",
+   "ecran": "Pie options > Data",
+   "phrase": 17,
+   "xy_px": [
+    215,
+    610
+   ],
+   "arrivee_curseur": 92.4
+  },
+  {
+   "t": 93.7,
+   "type": "clic",
+   "cible": "Pastille violet clair/lilas (2e rangée, 3e colonne de la palette)",
+   "ecran": "Pie options > Data + palette",
+   "phrase": 17,
+   "xy_px": [
+    304,
+    693
+   ],
+   "note": "Carne Asada Fries devient lilas dès 94.0"
+  },
+  {
+   "t": 94.5,
+   "type": "attente",
+   "cible": "Curseur au repos en bas à gauche (~(365,810)) jusqu'à la fin ; le présentateur salue de la main (104.0-105.0, face cam)",
+   "ecran": "Camembert final : California Burrito 49% bleu, Carne Asada Fries 34% lilas, Other 17% gris ; total 20,600",
+   "phrase": 19,
+   "xy_px": [
+    365,
+    810
+   ]
+  }
+ ],
+ "etat_initial": {
+  "t0": 0.0,
+  "description": "Pas de carte titre : la video demarre directement sur la page d'ACCUEIL de Metabase (« Greetings, Matthew », icône enveloppe/courrier), en THEME SOMBRE (fond bleu nuit), barre laterale gauche ouverte : Home (actif) ; GETTING STARTED : Add your data, How to use Metabase, Examples ; COLLECTIONS : Our analytics, Your personal collection, Taco Shop, Usage analytics ; DATA : Databases, Models, Metrics ; Trash. Corps : « Try out these sample x-rays to see what Metabase can do. » et 10 suggestions x-ray : A look at Accounts, A look at People, A glance at Orders, A summary of Analytic Events, A look at Products, A summary of Feedback, Some insights about Invoices, Some insights about Reviews, A glance at Taco Shop Orders, + 'Metabase tips'. En-tete : champ Search, bouton bleu '+ New', icône ordinateur/presentation, engrenage ; lien 'Customize' sous l'en-tete. Illustration (phare, montagnes) en bas. Curseur fleche fixe en (~1380,333). Bulle face cam deja visible en bas a droite.",
+  "page": "/ (accueil)",
+  "theme": "sombre (dark) : tout l'interface est filmee en mode sombre, graphiques inclus (fond ~#071722)",
+  "utilisateur": "prenom 'Matthew' (message 'Greetings, Matthew')"
+ },
+ "objets_existants": [
+  {
+   "nom_en": "Taco Shop (collection, sous 'Our analytics', aussi dans la barre laterale)",
+   "type": "collection"
+  },
+  {
+   "nom_en": "Taco Shop Orders",
+   "type": "table/modele issu d'un CSV televerse (colonne technique '_mb_row_id'), dans la collection 'Taco Shop' ; selectionnable dans le selecteur 'Pick your starting data' (Our analytics > Taco Shop > Taco Shop Orders) ; fil d'Ariane 'Taco Shop / Taco Shop Orders' ; x-ray 'A glance at Taco Shop Orders' sur l'accueil",
+   "colonnes": [
+    "_mb_row_id",
+    "Menu Items (texte)",
+    "Orders (nombre)"
+   ],
+   "lignes": [
+    [
+     "Adobada Taco",
+     400
+    ],
+    [
+     "Breakfast Burrito",
+     500
+    ],
+    [
+     "California Burrito",
+     10000
+    ],
+    [
+     "Carne Asada Burrito",
+     600
+    ],
+    [
+     "Carne Asada Fries",
+     7000
+    ],
+    [
+     "Carnitas Taco",
+     300
+    ],
+    [
+     "Fish Taco",
+     250
+    ],
+    [
+     "Menudo",
+     150
+    ],
+    [
+     "Quesabirria",
+     200
+    ],
+    [
+     "Rolled Tacos",
+     1200
+    ]
+   ],
+   "total_orders": 20600,
+   "note": "10 lignes ('Showing 10 rows') ; a recreer par API (upload CSV vers la base d'uploads ou modele SQL a donnees litterales) ; le tri du tableau est alphabetique sur Menu Items."
+  },
+  {
+   "nom_en": "Examples, Usage analytics (collections dans Our analytics)",
+   "type": "collections par defaut",
+   "note": "visibles dans le selecteur ; aucun contenu utile"
+  }
+ ],
+ "objets_a_creer_pendant_la_demo": {
+  "question_adhoc": "Nouvelle question non enregistree (jamais 'Save') : Data = Taco Shop Orders ; Summarize : Sum of Orders ; Group by : Menu Items ; Visualization = Pie",
+  "reglages_initiaux_pie": "Show legend ON, Show total ON, Show labels OFF, Show percentages = In legend, Number of decimal places = Auto, Minimum slice percentage = 2.5 ; couleurs par defaut (California Burrito bleu clair, Carne Asada Fries bleu moyen, Rolled Tacos vert clair, Carne Asada Burrito vert, Other gris)",
+  "reglages_finaux_pie": "Show percentages = Both ; decimales = 0 ; Minimum slice percentage = 6 ; California Burrito = bleu fonce (palette 3e rangee, 1re colonne) ; Carne Asada Fries = lilas/violet clair (palette 2e rangee, 3e colonne) ; Other gris par defaut"
+ },
+ "donnees": {
+  "table": "Taco Shop Orders",
+  "valeurs_par_menu_item": {
+   "Adobada Taco": 400,
+   "Breakfast Burrito": 500,
+   "California Burrito": 10000,
+   "Carne Asada Burrito": 600,
+   "Carne Asada Fries": 7000,
+   "Carnitas Taco": 300,
+   "Fish Taco": 250,
+   "Menudo": 150,
+   "Quesabirria": 200,
+   "Rolled Tacos": 1200
+  },
+  "total": 20600,
+  "pie_initial": {
+   "California Burrito": "48.54%",
+   "Carne Asada Fries": "33.98%",
+   "Rolled Tacos": "5.83%",
+   "Carne Asada Burrito": "2.91%",
+   "Other": "8.74% (1,800 = Adobada+Breakfast+Carnitas+Fish+Menudo+Quesabirria, tous < 2.5%)"
+  },
+  "pie_final_seuil_6": {
+   "California Burrito": "10,000 / 48.54% (affiche 49%)",
+   "Carne Asada Fries": "7,000 / 33.98% (34%)",
+   "Other": "3,600 / 17.48% (17%)"
+  },
+  "infobulle_Other_finale": "Rolled Tacos 1,200 33.33% ; Carne Asada Burrito 600 16.67% ; Breakfast Burrito 500 13.89% ; Adobada Taco 400 11.11% ; Carnitas Taco 300 8.33% ; Fish Taco 250 6.94% ; Quesabirria 200 5.56% ; Menudo 150 4.17% ; total 3,600",
+  "centre_anneau": "20,600 Total ; au survol : valeur + nom de la tranche (10,000 California Burrito ; 7,000 Carne Asada Fries ; 1,800 OTHER avec le seuil 2.5)",
+  "pied": "'Showing 10 rows' + temps d'exécution (~52 ms)"
+ },
+ "notes_version": [
+  "Interface en THEME SOMBRE : verifier comment l'activer dans la Metabase filmee (reglage de theme de l'utilisateur / appearance 'Dark') ; sinon la video FR serait en clair.",
+  "Menu '+ New' : AI exploration, Question, SQL query, Dashboard, Document (Metabase recente 0.5x/0.6x).",
+  "Selecteur 'Pick your starting data' : champ 'Search for tables and more...', liste 'Sample Database / Our analytics / Browse all' ; navigation par dossiers (chevron, en-tete = nom du dossier) ; la table cible est dans une collection (modele/upload CSV).",
+  "Notebook : sections Data (puce 'Taco Shop Orders'), Filter ('Add filters to narrow your answer'), Summarize ('Pick a function or metric' | 'by' | 'Pick a column to group by'), bouton 'Visualize' ; liste 'Basic functions' (Count of rows, Sum of ..., Average of ..., Number of distinct values of ..., Cumulative sum of ..., Cumulative count of rows, Standard deviation of ..., Minimum of ..., Maximum of ...) + 'Custom Expression'.",
+  "Barre de la question : Filter, Summarize, Editor, icones, 'Save' ; pied : bouton 'Visualization' (+ engrenage) et bascule tableau/graphique, 'Showing 10 rows'.",
+  "Sélecteur de visualisation (panneau gauche) : Table, Bar, Line, Pie, Row, Area, Combo, Pivot Table, Funnel, Detail, Map, Scatter, Waterfall ; section 'OTHER CHARTS' : Number, Trend, Gauge, Progress, Sankey ; bouton bleu 'Done' en bas du panneau. Un petit engrenage apparait sur l'icone selectionnee (Pie) : c'est lui qu'on clique pour les reglages.",
+  "Panneau 'Pie options' (fleche retour) : onglets 'Data' / 'Display'. Display : Show legend, Show total, Show labels (interrupteurs) ; 'Show percentages' (Off / In legend / On the chart / Both) ; 'Number of decimal places' (champ, 'Auto') ; 'Minimum slice percentage' (2.5). Data : 'Measure' (Sum of Orders), 'Breakout' (Menu Items) puis une ligne par tranche avec pastille de couleur, '...' et croix ; la pastille ouvre une palette de 27 couleurs (3 rangees x 9).",
+  "Le libelle 'Settings' de la voix designe l'engrenage ; 'Visualization' = bouton du pied de page.",
+  "Version/theme a confirmer en 0.65 par captures --debug --explore."
+ ],
+ "hors_metabase": {
+  "carte_titre": null,
+  "face_cam_bulle": {
+   "debut": 0.0,
+   "fin": 105.3,
+   "description": "Disque (visage du presentateur, casque) en bas a droite chevauchant le coin bas-droit de la fenetre, present des l'image 0 jusqu'a la coupe finale : diametre ~290 px, centre ~(1720,880) au repos ; pendant les zooms elle se decale/se redimensionne legerement (centre ~(1750-1770,905-930) mesure grossierement). Le presentateur parle et salue de la main (104.0-105.0). Non rejouable : a rendre comme dans les autres projets (voir PIEGES 'face cam') ; mesure fine a faire par l'orchestrateur.",
+   "incertitude": "position/diametre exacts non mesures au pixel"
+  },
+  "face_cam_plein_cadre": null,
+  "annotations": [],
+  "coupe_vers_carte_de_fin": {
+   "instant": 105.3,
+   "description": "coupe/fondu bref (105.25-105.5) de la derniere image Metabase vers la carte de fin"
+  },
+  "carte_de_fin": {
+   "debut": 105.5,
+   "fin": 115.54,
+   "description": "Fond bleu tres pale (~#EAF3FA) avec silhouette discrete en bas (montagnes, phare, pont, bateau) ; titre bleu fonce gras 'Thanks for watching!' (~centre (1305,273)) ; a gauche un grand disque blanc (centre ~(429,540), rayon ~150) avec texte manuscrit bleu 'Subscribe' + fleche courbe (~(438,774)) ; a droite un rectangle blanc arrondi (~x 993-1629, y 354-708) ; ces deux blancs sont des emplacements d'ecran de fin YouTube. Aucune voix ; image statique sur ~10 s. A recreer en PNG (le texte 'Thanks for watching!' / 'Subscribe' doit etre traduit : exception a la regle 'pas de texte FR avant glossaire' : ce n'est pas de l'interface Metabase)."
+  },
+  "intro": "aucune : pas de carte titre, pas d'animation de logo"
+ },
+ "mesure": {
+  "methode": "ffmpeg fps=4 (frames 960x540) sur toute la video ; fenetre/zoom : SIFT + estimateAffinePartial2D image par image contre une image au repos de meme contenu (facteur, translation, point fixe = t/(1-s)) ; instants des clics = cursor + reaction de l'interface sur frames successives a 4 i/s ; positions xy_px converties en repere 'au repos' par la transformation inverse du zoom courant (precision ~ +-20 px, 'estimee' pour les elements non visibles au repos). Les planches a 2 s de planches.sh sont decalees de +0.5 a +1 s par rapport aux frames reelles (verifie par ffmpeg -ss).",
+  "doute": [
+   "Fixed point du zoom 2 (±60 px).",
+   "Instants de clic 'Visualization' (32.4) et 'Orders' (21.2) deduits (curseur masque par la transition de zoom).",
+   "Position exacte des pastilles et de la palette (±20 px).",
+   "Le clic exact sur le radio 'Both' (55.1) et sur le champ 'Minimum slice percentage' (59.0) sont deduits de la reaction de l'UI.",
+   "Position/diametre de la face cam non mesures au pixel."
+  ]
+ },
+ "scenes_proposees": [
+  {
+   "nom": "accueil_vers_notebook",
+   "debut": 0.0,
+   "fin": 26.5,
+   "contenu": "Accueil sombre, New > Question, selecteur de donnees Our analytics > Taco Shop > Taco Shop Orders, Summarize Sum of Orders by Menu Items, Visualize"
+  },
+  {
+   "nom": "pie_et_reglages",
+   "debut": 26.5,
+   "fin": 105.3,
+   "contenu": "Visualization > Pie, survol Other, engrenage > Display (Both, decimales 0, seuil 6), survols des tranches, onglet Data (couleurs)"
+  },
+  {
+   "nom": "carte_fin",
+   "debut": 105.3,
+   "fin": 115.54,
+   "contenu": "Carte de fin (hors Metabase)"
+  }
+ ]
+}

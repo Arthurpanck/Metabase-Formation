@@ -1,0 +1,1851 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.58,
+   "text": " What's up guys, so I did a post on how bar chart should help people compare values quickly,",
+   "words": [
+    [
+     0.0,
+     0.66,
+     " What's"
+    ],
+    [
+     0.66,
+     0.76,
+     " up"
+    ],
+    [
+     0.76,
+     1.0,
+     " guys,"
+    ],
+    [
+     1.1,
+     1.34,
+     " so"
+    ],
+    [
+     1.34,
+     1.42,
+     " I"
+    ],
+    [
+     1.42,
+     1.54,
+     " did"
+    ],
+    [
+     1.54,
+     1.66,
+     " a"
+    ],
+    [
+     1.66,
+     1.84,
+     " post"
+    ],
+    [
+     1.84,
+     2.04,
+     " on"
+    ],
+    [
+     2.04,
+     2.2,
+     " how"
+    ],
+    [
+     2.2,
+     2.38,
+     " bar"
+    ],
+    [
+     2.38,
+     2.56,
+     " chart"
+    ],
+    [
+     2.56,
+     2.78,
+     " should"
+    ],
+    [
+     2.78,
+     3.0,
+     " help"
+    ],
+    [
+     3.0,
+     3.26,
+     " people"
+    ],
+    [
+     3.26,
+     3.68,
+     " compare"
+    ],
+    [
+     3.68,
+     4.18,
+     " values"
+    ],
+    [
+     4.18,
+     4.58,
+     " quickly,"
+    ]
+   ]
+  },
+  {
+   "start": 5.22,
+   "end": 9.8,
+   "text": " and so I'm going to show you how to create a bar chart in Medbase and how we can optimize for readability.",
+   "words": [
+    [
+     5.22,
+     5.4,
+     " and"
+    ],
+    [
+     5.4,
+     5.6,
+     " so"
+    ],
+    [
+     5.6,
+     5.72,
+     " I'm"
+    ],
+    [
+     5.72,
+     5.78,
+     " going"
+    ],
+    [
+     5.78,
+     5.86,
+     " to"
+    ],
+    [
+     5.86,
+     6.0,
+     " show"
+    ],
+    [
+     6.0,
+     6.12,
+     " you"
+    ],
+    [
+     6.12,
+     6.24,
+     " how"
+    ],
+    [
+     6.24,
+     6.36,
+     " to"
+    ],
+    [
+     6.36,
+     6.54,
+     " create"
+    ],
+    [
+     6.54,
+     6.68,
+     " a"
+    ],
+    [
+     6.68,
+     6.82,
+     " bar"
+    ],
+    [
+     6.82,
+     7.04,
+     " chart"
+    ],
+    [
+     7.04,
+     7.32,
+     " in"
+    ],
+    [
+     7.32,
+     7.7,
+     " Medbase"
+    ],
+    [
+     7.7,
+     7.96,
+     " and"
+    ],
+    [
+     7.96,
+     8.16,
+     " how"
+    ],
+    [
+     8.16,
+     8.36,
+     " we"
+    ],
+    [
+     8.36,
+     8.52,
+     " can"
+    ],
+    [
+     8.52,
+     9.02,
+     " optimize"
+    ],
+    [
+     9.02,
+     9.28,
+     " for"
+    ],
+    [
+     9.28,
+     9.8,
+     " readability."
+    ]
+   ]
+  },
+  {
+   "start": 10.24,
+   "end": 17.38,
+   "text": " So I'll come up here to new, and we'll go question, let's go to our sample database, and we'll go to our products table.",
+   "words": [
+    [
+     10.24,
+     10.26,
+     " So"
+    ],
+    [
+     10.26,
+     10.42,
+     " I'll"
+    ],
+    [
+     10.42,
+     10.52,
+     " come"
+    ],
+    [
+     10.52,
+     10.66,
+     " up"
+    ],
+    [
+     10.66,
+     10.86,
+     " here"
+    ],
+    [
+     10.86,
+     11.1,
+     " to"
+    ],
+    [
+     11.1,
+     11.4,
+     " new,"
+    ],
+    [
+     11.78,
+     11.98,
+     " and"
+    ],
+    [
+     11.98,
+     12.2,
+     " we'll"
+    ],
+    [
+     12.2,
+     12.42,
+     " go"
+    ],
+    [
+     12.42,
+     12.82,
+     " question,"
+    ],
+    [
+     13.62,
+     13.88,
+     " let's"
+    ],
+    [
+     13.88,
+     14.02,
+     " go"
+    ],
+    [
+     14.02,
+     14.2,
+     " to"
+    ],
+    [
+     14.2,
+     14.4,
+     " our"
+    ],
+    [
+     14.4,
+     14.74,
+     " sample"
+    ],
+    [
+     14.74,
+     15.24,
+     " database,"
+    ],
+    [
+     15.48,
+     15.76,
+     " and"
+    ],
+    [
+     15.76,
+     15.98,
+     " we'll"
+    ],
+    [
+     15.98,
+     16.12,
+     " go"
+    ],
+    [
+     16.12,
+     16.4,
+     " to"
+    ],
+    [
+     16.4,
+     16.68,
+     " our"
+    ],
+    [
+     16.68,
+     17.0,
+     " products"
+    ],
+    [
+     17.0,
+     17.38,
+     " table."
+    ]
+   ]
+  },
+  {
+   "start": 17.92,
+   "end": 25.74,
+   "text": " Next, for summarize, let's do an average of price, and for pick a column to group by, let's click category and visualize.",
+   "words": [
+    [
+     17.92,
+     18.12,
+     " Next,"
+    ],
+    [
+     18.32,
+     18.44,
+     " for"
+    ],
+    [
+     18.44,
+     18.74,
+     " summarize,"
+    ],
+    [
+     19.24,
+     19.42,
+     " let's"
+    ],
+    [
+     19.42,
+     19.58,
+     " do"
+    ],
+    [
+     19.58,
+     19.72,
+     " an"
+    ],
+    [
+     19.72,
+     20.18,
+     " average"
+    ],
+    [
+     20.18,
+     20.66,
+     " of"
+    ],
+    [
+     20.66,
+     21.1,
+     " price,"
+    ],
+    [
+     21.64,
+     21.82,
+     " and"
+    ],
+    [
+     21.82,
+     22.04,
+     " for"
+    ],
+    [
+     22.04,
+     22.28,
+     " pick"
+    ],
+    [
+     22.28,
+     22.44,
+     " a"
+    ],
+    [
+     22.44,
+     22.66,
+     " column"
+    ],
+    [
+     22.66,
+     22.86,
+     " to"
+    ],
+    [
+     22.86,
+     23.06,
+     " group"
+    ],
+    [
+     23.06,
+     23.34,
+     " by,"
+    ],
+    [
+     23.58,
+     23.76,
+     " let's"
+    ],
+    [
+     23.76,
+     23.98,
+     " click"
+    ],
+    [
+     23.98,
+     24.6,
+     " category"
+    ],
+    [
+     24.6,
+     25.38,
+     " and"
+    ],
+    [
+     25.38,
+     25.74,
+     " visualize."
+    ]
+   ]
+  },
+  {
+   "start": 25.74,
+   "end": 32.94,
+   "text": " So now we have a nice bar chart, but if I glance at this, it's hard for me to see the average price.",
+   "words": [
+    [
+     25.74,
+     26.58,
+     " So"
+    ],
+    [
+     26.58,
+     26.78,
+     " now"
+    ],
+    [
+     26.78,
+     27.06,
+     " we"
+    ],
+    [
+     27.06,
+     27.26,
+     " have"
+    ],
+    [
+     27.26,
+     27.46,
+     " a"
+    ],
+    [
+     27.46,
+     27.7,
+     " nice"
+    ],
+    [
+     27.7,
+     28.0,
+     " bar"
+    ],
+    [
+     28.0,
+     28.32,
+     " chart,"
+    ],
+    [
+     28.56,
+     28.92,
+     " but"
+    ],
+    [
+     28.92,
+     29.2,
+     " if"
+    ],
+    [
+     29.2,
+     29.36,
+     " I"
+    ],
+    [
+     29.36,
+     29.82,
+     " glance"
+    ],
+    [
+     29.82,
+     30.04,
+     " at"
+    ],
+    [
+     30.04,
+     30.32,
+     " this,"
+    ],
+    [
+     30.34,
+     30.82,
+     " it's"
+    ],
+    [
+     30.82,
+     30.98,
+     " hard"
+    ],
+    [
+     30.98,
+     31.24,
+     " for"
+    ],
+    [
+     31.24,
+     31.4,
+     " me"
+    ],
+    [
+     31.4,
+     31.62,
+     " to"
+    ],
+    [
+     31.62,
+     32.02,
+     " see"
+    ],
+    [
+     32.02,
+     32.26,
+     " the"
+    ],
+    [
+     32.26,
+     32.58,
+     " average"
+    ],
+    [
+     32.58,
+     32.94,
+     " price."
+    ]
+   ]
+  },
+  {
+   "start": 33.26,
+   "end": 41.26,
+   "text": " The bars are really close in height, I have to come over here to the Y axis and compare, or I have to hover, so it takes a second to digest.",
+   "words": [
+    [
+     33.26,
+     33.38,
+     " The"
+    ],
+    [
+     33.38,
+     33.62,
+     " bars"
+    ],
+    [
+     33.62,
+     33.78,
+     " are"
+    ],
+    [
+     33.78,
+     34.0,
+     " really"
+    ],
+    [
+     34.0,
+     34.38,
+     " close"
+    ],
+    [
+     34.38,
+     34.66,
+     " in"
+    ],
+    [
+     34.66,
+     34.92,
+     " height,"
+    ],
+    [
+     35.18,
+     35.32,
+     " I"
+    ],
+    [
+     35.32,
+     35.48,
+     " have"
+    ],
+    [
+     35.48,
+     35.64,
+     " to"
+    ],
+    [
+     35.64,
+     35.78,
+     " come"
+    ],
+    [
+     35.78,
+     36.02,
+     " over"
+    ],
+    [
+     36.02,
+     36.28,
+     " here"
+    ],
+    [
+     36.28,
+     36.5,
+     " to"
+    ],
+    [
+     36.5,
+     36.62,
+     " the"
+    ],
+    [
+     36.62,
+     36.82,
+     " Y"
+    ],
+    [
+     36.82,
+     37.22,
+     " axis"
+    ],
+    [
+     37.22,
+     37.74,
+     " and"
+    ],
+    [
+     37.74,
+     38.24,
+     " compare,"
+    ],
+    [
+     38.5,
+     38.62,
+     " or"
+    ],
+    [
+     38.62,
+     38.8,
+     " I"
+    ],
+    [
+     38.8,
+     38.96,
+     " have"
+    ],
+    [
+     38.96,
+     39.16,
+     " to"
+    ],
+    [
+     39.16,
+     39.42,
+     " hover,"
+    ],
+    [
+     39.66,
+     39.9,
+     " so"
+    ],
+    [
+     39.9,
+     40.02,
+     " it"
+    ],
+    [
+     40.02,
+     40.2,
+     " takes"
+    ],
+    [
+     40.2,
+     40.38,
+     " a"
+    ],
+    [
+     40.38,
+     40.62,
+     " second"
+    ],
+    [
+     40.62,
+     40.88,
+     " to"
+    ],
+    [
+     40.88,
+     41.26,
+     " digest."
+    ]
+   ]
+  },
+  {
+   "start": 41.74,
+   "end": 47.32,
+   "text": " So how can we optimize this? Well I'm going to come here to settings, and the first thing we'll do under Y axis,",
+   "words": [
+    [
+     41.74,
+     41.78,
+     " So"
+    ],
+    [
+     41.78,
+     41.92,
+     " how"
+    ],
+    [
+     41.92,
+     42.08,
+     " can"
+    ],
+    [
+     42.08,
+     42.22,
+     " we"
+    ],
+    [
+     42.22,
+     42.64,
+     " optimize"
+    ],
+    [
+     42.64,
+     42.98,
+     " this?"
+    ],
+    [
+     43.36,
+     43.48,
+     " Well"
+    ],
+    [
+     43.48,
+     43.6,
+     " I'm"
+    ],
+    [
+     43.6,
+     43.7,
+     " going"
+    ],
+    [
+     43.7,
+     43.84,
+     " to"
+    ],
+    [
+     43.84,
+     43.92,
+     " come"
+    ],
+    [
+     43.92,
+     44.14,
+     " here"
+    ],
+    [
+     44.14,
+     44.34,
+     " to"
+    ],
+    [
+     44.34,
+     44.7,
+     " settings,"
+    ],
+    [
+     45.24,
+     45.52,
+     " and"
+    ],
+    [
+     45.52,
+     45.66,
+     " the"
+    ],
+    [
+     45.66,
+     45.8,
+     " first"
+    ],
+    [
+     45.8,
+     45.96,
+     " thing"
+    ],
+    [
+     45.96,
+     46.14,
+     " we'll"
+    ],
+    [
+     46.14,
+     46.34,
+     " do"
+    ],
+    [
+     46.34,
+     46.58,
+     " under"
+    ],
+    [
+     46.58,
+     46.86,
+     " Y"
+    ],
+    [
+     46.86,
+     47.32,
+     " axis,"
+    ]
+   ]
+  },
+  {
+   "start": 47.7,
+   "end": 51.82,
+   "text": " let's come over here to formatting, and let's change this to a currency.",
+   "words": [
+    [
+     47.7,
+     48.06,
+     " let's"
+    ],
+    [
+     48.06,
+     48.26,
+     " come"
+    ],
+    [
+     48.26,
+     48.58,
+     " over"
+    ],
+    [
+     48.58,
+     48.86,
+     " here"
+    ],
+    [
+     48.86,
+     49.18,
+     " to"
+    ],
+    [
+     49.18,
+     49.58,
+     " formatting,"
+    ],
+    [
+     50.12,
+     50.24,
+     " and"
+    ],
+    [
+     50.24,
+     50.48,
+     " let's"
+    ],
+    [
+     50.48,
+     50.68,
+     " change"
+    ],
+    [
+     50.68,
+     51.0,
+     " this"
+    ],
+    [
+     51.0,
+     51.4,
+     " to"
+    ],
+    [
+     51.4,
+     51.52,
+     " a"
+    ],
+    [
+     51.52,
+     51.82,
+     " currency."
+    ]
+   ]
+  },
+  {
+   "start": 51.82,
+   "end": 59.32,
+   "text": " Next, we'll go to display, let's show values on data points, so you can see that's already looking better.",
+   "words": [
+    [
+     51.82,
+     52.76,
+     " Next,"
+    ],
+    [
+     53.02,
+     53.3,
+     " we'll"
+    ],
+    [
+     53.3,
+     53.44,
+     " go"
+    ],
+    [
+     53.44,
+     53.6,
+     " to"
+    ],
+    [
+     53.6,
+     54.04,
+     " display,"
+    ],
+    [
+     54.66,
+     54.92,
+     " let's"
+    ],
+    [
+     54.92,
+     55.16,
+     " show"
+    ],
+    [
+     55.16,
+     55.58,
+     " values"
+    ],
+    [
+     55.58,
+     56.0,
+     " on"
+    ],
+    [
+     56.0,
+     56.38,
+     " data"
+    ],
+    [
+     56.38,
+     56.78,
+     " points,"
+    ],
+    [
+     57.04,
+     57.18,
+     " so"
+    ],
+    [
+     57.18,
+     57.26,
+     " you"
+    ],
+    [
+     57.26,
+     57.4,
+     " can"
+    ],
+    [
+     57.4,
+     57.8,
+     " see"
+    ],
+    [
+     57.8,
+     58.36,
+     " that's"
+    ],
+    [
+     58.36,
+     58.6,
+     " already"
+    ],
+    [
+     58.6,
+     58.92,
+     " looking"
+    ],
+    [
+     58.92,
+     59.32,
+     " better."
+    ]
+   ]
+  },
+  {
+   "start": 59.76,
+   "end": 67.54,
+   "text": " Maybe we want to sort this, so we'll go to editor, we'll go to sort, we'll go to average price, we'll hit visualize,",
+   "words": [
+    [
+     59.76,
+     59.9,
+     " Maybe"
+    ],
+    [
+     59.9,
+     60.14,
+     " we"
+    ],
+    [
+     60.14,
+     60.26,
+     " want"
+    ],
+    [
+     60.26,
+     60.38,
+     " to"
+    ],
+    [
+     60.38,
+     60.6,
+     " sort"
+    ],
+    [
+     60.6,
+     60.94,
+     " this,"
+    ],
+    [
+     61.28,
+     61.46,
+     " so"
+    ],
+    [
+     61.46,
+     61.58,
+     " we'll"
+    ],
+    [
+     61.58,
+     61.7,
+     " go"
+    ],
+    [
+     61.7,
+     61.84,
+     " to"
+    ],
+    [
+     61.84,
+     62.16,
+     " editor,"
+    ],
+    [
+     62.74,
+     63.0,
+     " we'll"
+    ],
+    [
+     63.0,
+     63.16,
+     " go"
+    ],
+    [
+     63.16,
+     63.42,
+     " to"
+    ],
+    [
+     63.42,
+     63.78,
+     " sort,"
+    ],
+    [
+     64.32,
+     64.62,
+     " we'll"
+    ],
+    [
+     64.62,
+     64.74,
+     " go"
+    ],
+    [
+     64.74,
+     64.94,
+     " to"
+    ],
+    [
+     64.94,
+     65.28,
+     " average"
+    ],
+    [
+     65.28,
+     65.9,
+     " price,"
+    ],
+    [
+     66.54,
+     66.78,
+     " we'll"
+    ],
+    [
+     66.78,
+     66.94,
+     " hit"
+    ],
+    [
+     66.94,
+     67.54,
+     " visualize,"
+    ]
+   ]
+  },
+  {
+   "start": 68.26,
+   "end": 75.92,
+   "text": " so this is looking good, and now that it's sorted, we have the value here, the Y axis is a little redundant,",
+   "words": [
+    [
+     68.26,
+     68.44,
+     " so"
+    ],
+    [
+     68.44,
+     68.58,
+     " this"
+    ],
+    [
+     68.58,
+     68.72,
+     " is"
+    ],
+    [
+     68.72,
+     68.98,
+     " looking"
+    ],
+    [
+     68.98,
+     69.4,
+     " good,"
+    ],
+    [
+     69.64,
+     69.88,
+     " and"
+    ],
+    [
+     69.88,
+     70.18,
+     " now"
+    ],
+    [
+     70.18,
+     70.62,
+     " that"
+    ],
+    [
+     70.62,
+     70.9,
+     " it's"
+    ],
+    [
+     70.9,
+     71.2,
+     " sorted,"
+    ],
+    [
+     71.6,
+     71.86,
+     " we"
+    ],
+    [
+     71.86,
+     72.2,
+     " have"
+    ],
+    [
+     72.2,
+     72.62,
+     " the"
+    ],
+    [
+     72.62,
+     73.06,
+     " value"
+    ],
+    [
+     73.06,
+     73.48,
+     " here,"
+    ],
+    [
+     73.96,
+     74.1,
+     " the"
+    ],
+    [
+     74.1,
+     74.34,
+     " Y"
+    ],
+    [
+     74.34,
+     74.7,
+     " axis"
+    ],
+    [
+     74.7,
+     75.06,
+     " is"
+    ],
+    [
+     75.06,
+     75.2,
+     " a"
+    ],
+    [
+     75.2,
+     75.32,
+     " little"
+    ],
+    [
+     75.32,
+     75.92,
+     " redundant,"
+    ]
+   ]
+  },
+  {
+   "start": 75.92,
+   "end": 83.48,
+   "text": " so we can come here to settings, axis, let's come down here to the Y axis, the show label, we'll click that,",
+   "words": [
+    [
+     75.92,
+     76.36,
+     " so"
+    ],
+    [
+     76.36,
+     76.52,
+     " we"
+    ],
+    [
+     76.52,
+     76.68,
+     " can"
+    ],
+    [
+     76.68,
+     76.86,
+     " come"
+    ],
+    [
+     76.86,
+     77.14,
+     " here"
+    ],
+    [
+     77.14,
+     77.44,
+     " to"
+    ],
+    [
+     77.44,
+     77.96,
+     " settings,"
+    ],
+    [
+     79.04,
+     79.04,
+     " axis,"
+    ],
+    [
+     79.68,
+     79.92,
+     " let's"
+    ],
+    [
+     79.92,
+     80.04,
+     " come"
+    ],
+    [
+     80.04,
+     80.24,
+     " down"
+    ],
+    [
+     80.24,
+     80.52,
+     " here"
+    ],
+    [
+     80.52,
+     80.7,
+     " to"
+    ],
+    [
+     80.7,
+     80.82,
+     " the"
+    ],
+    [
+     80.82,
+     81.06,
+     " Y"
+    ],
+    [
+     81.06,
+     81.48,
+     " axis,"
+    ],
+    [
+     81.8,
+     81.9,
+     " the"
+    ],
+    [
+     81.9,
+     82.1,
+     " show"
+    ],
+    [
+     82.1,
+     82.46,
+     " label,"
+    ],
+    [
+     82.64,
+     82.92,
+     " we'll"
+    ],
+    [
+     82.92,
+     83.1,
+     " click"
+    ],
+    [
+     83.1,
+     83.48,
+     " that,"
+    ]
+   ]
+  },
+  {
+   "start": 83.82,
+   "end": 88.54,
+   "text": " and for show lines and tick marks, we'll go ahead and hit hide, and we'll hit done.",
+   "words": [
+    [
+     83.82,
+     84.18,
+     " and"
+    ],
+    [
+     84.18,
+     84.46,
+     " for"
+    ],
+    [
+     84.46,
+     84.68,
+     " show"
+    ],
+    [
+     84.68,
+     84.96,
+     " lines"
+    ],
+    [
+     84.96,
+     85.22,
+     " and"
+    ],
+    [
+     85.22,
+     85.4,
+     " tick"
+    ],
+    [
+     85.4,
+     85.7,
+     " marks,"
+    ],
+    [
+     86.14,
+     86.48,
+     " we'll"
+    ],
+    [
+     86.48,
+     86.62,
+     " go"
+    ],
+    [
+     86.62,
+     86.86,
+     " ahead"
+    ],
+    [
+     86.86,
+     87.04,
+     " and"
+    ],
+    [
+     87.04,
+     87.22,
+     " hit"
+    ],
+    [
+     87.22,
+     87.54,
+     " hide,"
+    ],
+    [
+     87.88,
+     87.94,
+     " and"
+    ],
+    [
+     87.94,
+     88.04,
+     " we'll"
+    ],
+    [
+     88.04,
+     88.26,
+     " hit"
+    ],
+    [
+     88.26,
+     88.54,
+     " done."
+    ]
+   ]
+  },
+  {
+   "start": 89.22,
+   "end": 93.76,
+   "text": " So now, at a quick glance, it's easy for me to see the average price by category.",
+   "words": [
+    [
+     89.22,
+     89.38,
+     " So"
+    ],
+    [
+     89.38,
+     89.58,
+     " now,"
+    ],
+    [
+     89.72,
+     89.88,
+     " at"
+    ],
+    [
+     89.88,
+     90.02,
+     " a"
+    ],
+    [
+     90.02,
+     90.16,
+     " quick"
+    ],
+    [
+     90.16,
+     90.52,
+     " glance,"
+    ],
+    [
+     90.7,
+     90.94,
+     " it's"
+    ],
+    [
+     90.94,
+     91.18,
+     " easy"
+    ],
+    [
+     91.18,
+     91.42,
+     " for"
+    ],
+    [
+     91.42,
+     91.54,
+     " me"
+    ],
+    [
+     91.54,
+     91.66,
+     " to"
+    ],
+    [
+     91.66,
+     91.88,
+     " see"
+    ],
+    [
+     91.88,
+     92.1,
+     " the"
+    ],
+    [
+     92.1,
+     92.44,
+     " average"
+    ],
+    [
+     92.44,
+     92.86,
+     " price"
+    ],
+    [
+     92.86,
+     93.28,
+     " by"
+    ],
+    [
+     93.28,
+     93.76,
+     " category."
+    ]
+   ]
+  },
+  {
+   "start": 94.3,
+   "end": 94.54,
+   "text": " Cheers!",
+   "words": [
+    [
+     94.3,
+     94.54,
+     " Cheers!"
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   1.0,
+   "What's up guys,"
+  ],
+  [
+   1.1,
+   3.26,
+   "so I did a post on how bar chart should help people"
+  ],
+  [
+   3.26,
+   4.58,
+   "compare values quickly,"
+  ],
+  [
+   5.22,
+   7.04,
+   "and so I'm going to show you how to create a bar chart"
+  ],
+  [
+   7.04,
+   9.8,
+   "in Medbase and how we can optimize for readability."
+  ],
+  [
+   10.24,
+   11.4,
+   "So I'll come up here to new,"
+  ],
+  [
+   11.78,
+   12.82,
+   "and we'll go question,"
+  ],
+  [
+   13.62,
+   15.24,
+   "let's go to our sample database,"
+  ],
+  [
+   15.48,
+   17.38,
+   "and we'll go to our products table."
+  ],
+  [
+   17.92,
+   18.12,
+   "Next,"
+  ],
+  [
+   18.32,
+   18.74,
+   "for summarize,"
+  ],
+  [
+   19.24,
+   21.1,
+   "let's do an average of price,"
+  ],
+  [
+   21.64,
+   23.34,
+   "and for pick a column to group by,"
+  ],
+  [
+   23.58,
+   25.74,
+   "let's click category and visualize."
+  ],
+  [
+   25.74,
+   28.32,
+   "So now we have a nice bar chart,"
+  ],
+  [
+   28.56,
+   30.32,
+   "but if I glance at this,"
+  ],
+  [
+   30.34,
+   32.94,
+   "it's hard for me to see the average price."
+  ],
+  [
+   33.26,
+   34.92,
+   "The bars are really close in height,"
+  ],
+  [
+   35.18,
+   38.24,
+   "I have to come over here to the Y axis and compare,"
+  ],
+  [
+   38.5,
+   39.42,
+   "or I have to hover,"
+  ],
+  [
+   39.66,
+   41.26,
+   "so it takes a second to digest."
+  ],
+  [
+   41.74,
+   42.98,
+   "So how can we optimize this?"
+  ],
+  [
+   43.36,
+   44.7,
+   "Well I'm going to come here to settings,"
+  ],
+  [
+   45.24,
+   47.32,
+   "and the first thing we'll do under Y axis,"
+  ],
+  [
+   47.7,
+   49.58,
+   "let's come over here to formatting,"
+  ],
+  [
+   50.12,
+   51.82,
+   "and let's change this to a currency."
+  ],
+  [
+   51.82,
+   52.76,
+   "Next,"
+  ],
+  [
+   53.02,
+   54.04,
+   "we'll go to display,"
+  ],
+  [
+   54.66,
+   56.78,
+   "let's show values on data points,"
+  ],
+  [
+   57.04,
+   59.32,
+   "so you can see that's already looking better."
+  ],
+  [
+   59.76,
+   60.94,
+   "Maybe we want to sort this,"
+  ],
+  [
+   61.28,
+   62.16,
+   "so we'll go to editor,"
+  ],
+  [
+   62.74,
+   63.78,
+   "we'll go to sort,"
+  ],
+  [
+   64.32,
+   65.9,
+   "we'll go to average price,"
+  ],
+  [
+   66.54,
+   67.54,
+   "we'll hit visualize,"
+  ],
+  [
+   68.26,
+   69.4,
+   "so this is looking good,"
+  ],
+  [
+   69.64,
+   71.2,
+   "and now that it's sorted,"
+  ],
+  [
+   71.6,
+   73.48,
+   "we have the value here,"
+  ],
+  [
+   73.96,
+   75.92,
+   "the Y axis is a little redundant,"
+  ],
+  [
+   75.92,
+   77.96,
+   "so we can come here to settings,"
+  ],
+  [
+   79.04,
+   79.04,
+   "axis,"
+  ],
+  [
+   79.68,
+   81.48,
+   "let's come down here to the Y axis,"
+  ],
+  [
+   81.8,
+   82.46,
+   "the show label,"
+  ],
+  [
+   82.64,
+   83.48,
+   "we'll click that,"
+  ],
+  [
+   83.82,
+   85.7,
+   "and for show lines and tick marks,"
+  ],
+  [
+   86.14,
+   87.54,
+   "we'll go ahead and hit hide,"
+  ],
+  [
+   87.88,
+   88.54,
+   "and we'll hit done."
+  ],
+  [
+   89.22,
+   89.58,
+   "So now,"
+  ],
+  [
+   89.72,
+   90.52,
+   "at a quick glance,"
+  ],
+  [
+   90.7,
+   93.76,
+   "it's easy for me to see the average price by category."
+  ],
+  [
+   94.3,
+   94.54,
+   "Cheers!"
+  ]
+ ]
+}
