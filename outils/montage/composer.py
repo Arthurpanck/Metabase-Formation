@@ -31,6 +31,12 @@
   montage.fin_logo.fond = "#RRGGBB" pour l'écran de fin.
 - Fondu d'entrée (optionnel) : montage.fondu_debut = [a, b] -> fenêtre absente avant a, apparaît de a à b (carte de titre,
   passage face cam de l'original remplacé par un titre sur le fond).
+- Plans repris de l'original (optionnel) : montage.plans_originaux = [{"debut": a, "fin": b, "fondu_entree": 0, "fondu": 0,
+  "decalage": 0, "source": "videos_en/X.mp4"}] : de a à b, l'image vient de la vidéo d'origine (instant tau + decalage,
+  source par défaut = cfg["source"], chemin relatif à la racine du dépôt), mise à la taille de sortie ; fondus enchaînés
+  avec la vidéo composée de part et d'autre (À L'EXTÉRIEUR de [a, b]). Sert pour ce qui n'est PAS Metabase et ne se
+  rejoue pas (logiciel tiers montré en comparaison, vidéo 040 : Power BI). Forme courte [a, b] acceptée. Les cartes
+  (transparentes ou non) restent posées par-dessus.
 Usage :
   python3 composer.py --projet projets/X --raw raw.mkv --sortie video.mp4 [--audio voix.wav] [--ass st.ass] [--debut 8 --fin 14]
 Durée du rendu ≈ 4-5x le temps réel sur 1 processus ; utiliser rendu_parallele.py pour un rendu complet.
@@ -518,13 +524,76 @@ def compose(frame, tau):
     return out
 
 
+# ---------- plans repris de l'original (montage.plans_originaux) ----------
+_RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+PLANS = []
+for p_ in mt.get('plans_originaux', []):
+    if isinstance(p_, (list, tuple)):
+        p_ = {"debut": p_[0], "fin": p_[1]}
+    src_ = p_.get('source', cfg.get('source'))
+    src_ = src_ if os.path.isabs(src_) else os.path.join(_RACINE, src_)
+    PLANS.append((float(p_['debut']), float(p_['fin']), float(p_.get('fondu_entree', 0)), float(p_.get('fondu', 0)),
+                  float(p_.get('decalage', 0)), src_))
+_LECTEURS = {}   # source -> [VideoCapture, fps, index de la dernière image lue, image]
+
+
+def image_originale(src_, t):
+    """image de la vidéo d'origine à l'instant t (lecture séquentielle, saut seulement si on recule ou saute loin)"""
+    if src_ not in _LECTEURS:
+        c_ = cv2.VideoCapture(src_)
+        if not c_.isOpened():
+            raise SystemExit(f'plan original illisible : {src_}')
+        _LECTEURS[src_] = [c_, c_.get(cv2.CAP_PROP_FPS) or 30, -1, None]
+    L = _LECTEURS[src_]
+    c_, fps_ = L[0], L[1]
+    want_ = max(0, int(round(t * fps_)))
+    if want_ < L[2] or want_ > L[2] + 4 * fps_ or L[3] is None and want_ > 0:
+        c_.set(cv2.CAP_PROP_POS_FRAMES, want_)
+        L[2] = int(c_.get(cv2.CAP_PROP_POS_FRAMES)) - 1
+    while L[2] < want_:
+        if not c_.grab():
+            break
+        L[2] += 1
+        if L[2] >= want_:
+            ok_, f_ = c_.retrieve()
+            if ok_:
+                L[3] = f_
+    im_ = L[3]
+    if im_ is not None and im_.shape[:2] != (H, W):
+        im_ = cv2.resize(im_, (W, H), interpolation=cv2.INTER_AREA)
+    return im_
+
+
+def plan_original(tau):
+    """(image, k) du plan original actif à tau (k = opacité, fondus compris), sinon (None, 0)"""
+    for deb, fin, fi, fo, dec, src_ in PLANS:
+        if deb - fi <= tau < fin + fo:
+            k = 1.0
+            if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
+            if tau >= fin and fo > 0: k = 1 - (tau - fin) / fo
+            im_ = image_originale(src_, tau + dec)
+            if im_ is not None:
+                return im_, ease(min(1.0, max(0.0, k)))
+    return None, 0.0
+
+
 def compose_base(frame, tau):
+    po, kpo = plan_original(tau) if PLANS else (None, 0.0)
+    if po is not None and kpo >= 1:
+        return carte(po.copy(), tau)
+    if po is not None and kpo > 0:
+        return carte(cv2.addWeighted(po, kpo, compose_base_fenetre(frame, tau), 1 - kpo, 0), tau)
+    return carte(compose_base_fenetre(frame, tau), tau)
+
+
+def compose_base_fenetre(frame, tau):
+    """image composée (fenêtre, zooms, flou) SANS les cartes transparentes ; une carte opaque active la remplace"""
     for deb, fin, fo, fi, im, al in CARTES:   # carte opaque : inutile de composer la fenêtre
         if al is None and deb <= tau <= fin:
-            return carte(im.copy(), tau)   # les cartes transparentes suivantes restent posées dessus
+            return im.copy()   # les cartes (transparentes ou non) sont posées par compose_base
     out = np.clip(compose_f(frame, tau), 0, 255).astype(np.uint8)
     if A.sans_flou or not in_transition(tau):
-        return carte(out, tau)
+        return out
     # Flou de mouvement : on intègre la caméra sur [tau - dt/3, tau + dt/3] (même image source).
     # Plutôt que recomposer chaque sous-image (cher, et 3 échantillons donnent des « fantômes »), on déforme l'image
     # composée par la transformation relative de la caméra (similitude : échelle + translation), avec un nombre
@@ -539,11 +608,11 @@ def compose_base(frame, tau):
     disp = max(np.abs(rel(tau + s * dt / 3) @ corners - corners[:2]).max() for s in (-1, 1))
     n = int(min(15, max(3, np.ceil(2 * disp / 3))))
     if disp < 1.0:
-        return carte(out, tau)
+        return out
     acc = np.zeros(out.shape, np.float32)
     for u in np.linspace(tau - dt / 3, tau + dt / 3, n):
         acc += cv2.warpAffine(out, rel(u), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    return carte(np.clip(acc / n, 0, 255).astype(np.uint8), tau)
+    return np.clip(acc / n, 0, 255).astype(np.uint8)
 
 
 cap = cv2.VideoCapture(A.raw)
