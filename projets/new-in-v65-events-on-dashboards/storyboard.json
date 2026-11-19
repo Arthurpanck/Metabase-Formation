@@ -1,0 +1,418 @@
+{
+ "source": "videos_en/037_Intermediaire_New_in_v65_Events_on_dashboards.mp4",
+ "duree": 56.17,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.56,
+   "texte_en": "Hi, I'm Pirena, I'm a product advocate here at Metabase, and I want to show you a new feature that we have in 65.",
+   "a_omettre": "version",
+   "note": "Présentation (« Hi, I'm Pierina… ») + « new feature in 65 » : le nom de version est à omettre ; Whisper écrit « Pirena » (réel : Pierina, cf. « Pierina added this on… » à l'écran)"
+  },
+  {
+   "t": 5.24,
+   "fin": 11.42,
+   "texte_en": "So when you are in a dashboard, you want to know why there are some spikes, why there are some changes in your data."
+  },
+  {
+   "t": 11.74,
+   "fin": 19.32,
+   "texte_en": "And sometimes those changes are explained because there are changes in your product, maybe a product launch that you do, maybe a new marketing rebranding that you do."
+  },
+  {
+   "t": 19.58,
+   "fin": 22.72,
+   "texte_en": "And you want to make sure that everyone in the team is able to see that."
+  },
+  {
+   "t": 22.96,
+   "fin": 26.9,
+   "texte_en": "So now we have introduced events in dashboards before you were able to do that in charts.",
+   "note": "« introduced events in dashboards… before in charts » : annonce de la fonctionnalité, écran inchangé (pas de version dite)"
+  },
+  {
+   "t": 27.0,
+   "fin": 28.74,
+   "texte_en": "But now you're also able to do it in dashboard."
+  },
+  {
+   "t": 28.74,
+   "fin": 32.32,
+   "texte_en": "So now if you go to a dashboard, you will see the option to add your events."
+  },
+  {
+   "t": 32.82,
+   "fin": 36.96,
+   "texte_en": "So for example, here, I'm able to select my events, and they will start appearing here."
+  },
+  {
+   "t": 37.08,
+   "fin": 38.94,
+   "texte_en": "For example, they will also appear here."
+  },
+  {
+   "t": 38.94,
+   "fin": 42.22,
+   "texte_en": "So I'm able to see what are the things that are impacting my metrics."
+  },
+  {
+   "t": 42.46,
+   "fin": 44.9,
+   "texte_en": "So yeah, hopefully this is helpful for you.",
+   "note": "Conclusion « hopefully this is helpful » : garder (courte) ; pas d'appel à l'action explicite dans la voix (le « Subscribe » n'est que sur la carte de fin, sans voix)"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [
+  [
+   46.0,
+   46.75
+  ]
+ ],
+ "fenetre_ref": [
+  48,
+  175,
+  1574,
+  854
+ ],
+ "changements_ecran": [
+  0.4,
+  31.4,
+  32.4,
+  33.0,
+  37.4,
+  38.2,
+  46.4
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Curseur immobile (flèche) sur la barre Q4 2026 de « Revenue and orders over time » ~(933,777), aucune infobulle",
+   "ecran": "Tableau de bord « E-commerce Insights » (onglet Overview), défilement en haut, panneau fermé, face cam en bas à gauche",
+   "phrase": 0,
+   "t_fin": 27.5,
+   "note": "immobile de 0 à ~27,6 s ; voix seule (phrases 0 à 4)"
+  },
+  {
+   "t": 27.75,
+   "type": "survol",
+   "cible": "Curseur quitte les barres et monte vers l'en-tête (passe ~(1360,534) à 28,25)",
+   "ecran": "Tableau de bord « E-commerce Insights » (onglet Overview), défilement en haut, panneau fermé, face cam en bas à gauche",
+   "phrase": 5,
+   "note": "trajet 27,75 à 28,75"
+  },
+  {
+   "t": 28.75,
+   "type": "survol",
+   "cible": "Bouton « ⋯ » (Move, trash and more) de l'en-tête, ~(1363,274) ; main (pointeur) dès 29,25",
+   "ecran": "Tableau de bord « E-commerce Insights » (onglet Overview), défilement en haut, panneau fermé, face cam en bas à gauche",
+   "phrase": 6,
+   "t_arrivee": 28.75,
+   "note": "arrivée flèche 28,75-29,0 ; main 29,25 ; infobulle « Move, trash and more… » visible à 30,0"
+  },
+  {
+   "t": 30.15,
+   "type": "clic",
+   "cible": "Clic sur « ⋯ » -> menu : Enter fullscreen, Auto-refresh >, Events, Edit settings, Verify this dashboard, Move, Duplicate, Move to trash",
+   "ecran": "Tableau de bord « E-commerce Insights » (onglet Overview), défilement en haut, panneau fermé, face cam en bas à gauche",
+   "phrase": 6,
+   "t_arrivee": 28.75,
+   "t_clic": 30.15,
+   "note": "menu ouvert à 30,25 (items y≈331/367/404/440/477/521/560/605 px, x≈1243)"
+  },
+  {
+   "t": 30.75,
+   "type": "survol",
+   "cible": "Menu « ⋯ » : curseur arrive (main) sur « Events » ~(1277,417) ; l'item se surligne",
+   "ecran": "Tableau de bord « E-commerce Insights » (onglet Overview), défilement en haut, panneau fermé, face cam en bas à gauche",
+   "phrase": 6,
+   "t_arrivee": 30.75,
+   "note": "reste 30,75 à 31,3"
+  },
+  {
+   "t": 31.3,
+   "type": "clic",
+   "cible": "Clic sur l'item « Events » du menu",
+   "ecran": "Tableau de bord « E-commerce Insights » (onglet Overview), défilement en haut, panneau fermé, face cam en bas à gauche",
+   "phrase": 6,
+   "t_arrivee": 30.75,
+   "t_clic": 31.3,
+   "note": "COUPE de montage à 31,4 : l'image suivante (31,5) montre le panneau déjà ouvert et la page déjà défilée sur « Orders by product category »"
+  },
+  {
+   "t": 31.5,
+   "type": "survol",
+   "cible": "Panneau « Events » ouvert : curseur (main) près du bouton « Create event » ~(1238,427) ; cases décochées",
+   "ecran": "Tableau de bord, panneau latéral « Events » ouvert à droite (la grille se réduit), cases non cochées",
+   "phrase": 6,
+   "note": "page défilée en bas (carte « Orders by product category » en haut de zone) ; pas de clic sur Create event"
+  },
+  {
+   "t": 32.0,
+   "type": "defilement",
+   "cible": "Défilement VERS LE HAUT de la page jusqu'en haut (curseur ~(1120,720) à droite des cartes)",
+   "ecran": "Tableau de bord, panneau latéral « Events » ouvert à droite (la grille se réduit), cases non cochées",
+   "phrase": 7,
+   "t_debut": 32.0,
+   "t_fin": 33.4,
+   "note": "32,25 donut visible, 32,5 « Deeper Dive », 32,75 graphique Revenue, 33,25 titre ; amplitude = de « Orders by product category » en haut de zone jusqu'au haut de page (~1,5 à 2 écrans) ; panneau Events fixe"
+  },
+  {
+   "t": 34.5,
+   "type": "survol",
+   "cible": "Curseur (main) arrive sur la case à cocher de la collection « Examples events » ~(1254,487) (trajet 34,0 depuis la carte objectif, passage sur « Product Release » 34,25)",
+   "ecran": "Tableau de bord, panneau latéral « Events » ouvert à droite (la grille se réduit), cases non cochées",
+   "phrase": 7,
+   "t_arrivee": 34.5,
+   "note": "le fond de ligne se surligne au survol"
+  },
+  {
+   "t": 34.95,
+   "type": "clic",
+   "cible": "Clic sur la case « Examples events » : coche la collection ET les 2 événements ; les marqueurs apparaissent sous l'axe du graphique du haut (et des autres)",
+   "ecran": "Panneau Events ouvert, cases « Examples events » + 2 événements cochées, marqueurs visibles sous l'axe des graphiques",
+   "phrase": 7,
+   "t_arrivee": 34.5,
+   "t_clic": 34.95,
+   "note": "coche visible à 35,0 ; 2 événements cochés à 35,25 ; AUCUN décochage/recochage"
+  },
+  {
+   "t": 35.9,
+   "type": "survol",
+   "cible": "Marqueur « Marketing Re-branding » (icône boîte/gâteau) sous l'axe de « Revenue and orders over time » ~(240,750) : infobulle « Marketing Re-branding / April 16, 2025 » + ligne verticale",
+   "ecran": "Panneau Events ouvert, cases « Examples events » + 2 événements cochées, marqueurs visibles sous l'axe des graphiques",
+   "phrase": 7,
+   "t_arrivee": 35.9,
+   "note": "tient de 36,0 à ~36,6"
+  },
+  {
+   "t": 36.75,
+   "type": "survol",
+   "cible": "Marqueur « Product Release » (icône étoile) du même graphique ~(470,745) : infobulle « Product Release / February 18, 2026 » ; curseur arrive sur le marqueur vers 37,0",
+   "ecran": "Panneau Events ouvert, cases « Examples events » + 2 événements cochées, marqueurs visibles sous l'axe des graphiques",
+   "phrase": 8,
+   "t_arrivee": 37.0,
+   "note": "tient jusqu'à ~37,3"
+  },
+  {
+   "t": 37.4,
+   "type": "defilement",
+   "cible": "Défilement VERS LE BAS (page entière, curseur ~(480,770)) jusqu'à la carte « Orders by product category » + « …per quarter » (table) en dessous",
+   "ecran": "Panneau Events ouvert, cases « Examples events » + 2 événements cochées, marqueurs visibles sous l'axe des graphiques",
+   "phrase": 8,
+   "t_debut": 37.4,
+   "t_fin": 38.25,
+   "note": "37,5 « Deeper Dive », 37,75 donut/empilé, 38,0-38,25 courbe en haut de zone ; amplitude ~2 écrans, rapide (~1 s)"
+  },
+  {
+   "t": 38.75,
+   "type": "survol",
+   "cible": "Marqueur « Product Release » (étoile) du graphique « Orders by product category » ~(653,678) : infobulle « Product Release / February 18, 2026 »",
+   "ecran": "Panneau Events ouvert, cases « Examples events » + 2 événements cochées, marqueurs visibles sous l'axe des graphiques",
+   "phrase": 8,
+   "t_arrivee": 38.75,
+   "note": "infobulle tient 38,75 à 39,3 ; curseur s'en va à 39,5 (aucune infobulle)"
+  },
+  {
+   "t": 39.75,
+   "type": "survol",
+   "cible": "Marqueur « Marketing Re-branding » (icône boîte) du même graphique ~(219,678) : infobulle « Marketing Re-branding / April 16, 2025 », ligne verticale ; reste dessus jusqu'à ~45,3",
+   "ecran": "Panneau Events ouvert, cases « Examples events » + 2 événements cochées, marqueurs visibles sous l'axe des graphiques",
+   "phrase": 9,
+   "t_arrivee": 39.75,
+   "note": "immobile 39,75 à 45,3 (phrases 9 et 10) ; l'infobulle disparaît à 45,5 et le curseur descend vers le tableau « …per quarter » (45,75)"
+  },
+  {
+   "t": 46.0,
+   "type": "attente",
+   "cible": "Coupe au noir puis carte de fin « Thanks for watching! / Subscribe »",
+   "ecran": "Carte de fin plein cadre (fond #e9f2f8)",
+   "phrase": null,
+   "fondu": [
+    46.0,
+    46.75
+   ],
+   "note": "pas de voix"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "fond": "#3b9ce8",
+ "fenetre_ref_note": "x 48..1621, page Metabase de y=175 (trait sous la barre de favoris) à y≈1029 (bas arrondi de la fenêtre) ; la barre d'onglets, d'adresse (y≈50-120) et de favoris (y≈120-175) sont au-dessus et NON comprises ; fond bleu uni #3b9ce8 (BGR 232,156,59) autour de la fenêtre. La navigation Metabase (logo, « staging », « Examples », Search, New) occupe y 175-230 dans la page",
+ "face_cam": {
+  "rect": [
+   48,
+   771,
+   260,
+   258
+  ],
+  "visible": [
+   0.0,
+   45.9
+  ],
+  "note": "rectangle à coins arrondis en bas à gauche, superposé à la fenêtre (cache le bord gauche des cartes bas de page) ; fixe, aucun zoom"
+ },
+ "hors_metabase": {
+  "face_cam": {
+   "rect": [
+    48,
+    771,
+    260,
+    258
+   ],
+   "de": 0.0,
+   "a": 45.9,
+   "note": "présentatrice, présente pendant toute la démo, pas de plein cadre"
+  },
+  "carte_fin": {
+   "debut": 46.0,
+   "fondu": [
+    46.0,
+    46.75
+   ],
+   "fin": 56.17,
+   "texte": "Thanks for watching! / Subscribe (cercle blanc vide à gauche, cadre blanc vide à droite = emplacements d'aperçu vidéo, phare en filigrane)",
+   "fond": "#e9f2f8",
+   "note": "coupe nette au noir à 46,0 puis fondu d'entrée ~0,75 s ; texte « Thanks for watching! » et « Subscribe » apparaissent ~46,75-47,5 ; fixe jusqu'à la fin ; aucune voix (dernière phrase finit à 44,9)"
+  }
+ },
+ "zooms_note": "detecter_zooms a signalé un faux zoom 46-56 (carte de fin). Aucun zoom caméra réel : le changement de largeur à l'ouverture du panneau Events est une mise en page Metabase, pas un zoom.",
+ "etat_initial": {
+  "page": "/dashboard/1-e-commerce-insights (onglet Overview)",
+  "defilement": "haut de page",
+  "panneau_events": "fermé",
+  "filtres": "Date Range, Date Grouping, Product Category: 4 selections, Vendor",
+  "curseur": "sur la barre Q4 2026 de « Revenue and orders over time » ~(933,777)",
+  "mode": "lecture (pas d'édition)",
+  "evenements": "collection « Examples events » avec 2 événements, cases non cochées à l'ouverture du panneau (aucun marqueur sur les graphiques avant la coche)"
+ },
+ "objets_existants": {
+  "tableau_de_bord": "E-commerce Insights (collection « Examples »), 3 onglets Overview / Portfolio Performance / Website Analysis",
+  "filtres": [
+   "Date Range",
+   "Date Grouping",
+   "Product Category: 4 selections (T)",
+   "Vendor (T)"
+  ],
+  "cartes_overview": [
+   {
+    "titre": "Overall Business Health (en-tête)",
+    "texte": "Business KPIs look strong based on the consistent MoM revenue growth following the growth in the number of orders"
+   },
+   {
+    "titre": "Revenue and orders over time (icône ⓘ visible une fois les événements affichés)",
+    "type": "barres Orders (axe droit 0-6.0K) + ligne Revenue (axe gauche 0-70.0k), 7 trimestres Q2 2025 à Q4 2026",
+    "etiquettes_ligne": [
+     "3.4k",
+     "14.1k",
+     "24.7k",
+     "36.5k",
+     "44.3k",
+     "56.7k (Q3 2026, cadre)",
+     "67.9k"
+    ],
+    "etiquettes_barres_visibles": [
+     "1.5k",
+     "1.0k",
+     "3.6k",
+     "4.2k"
+    ],
+    "legende": "Revenue (vert), Orders (violet)"
+   },
+   {
+    "titre": "Revenue per quarter",
+    "type": "scalaire 67,863.4 (flèche verte), sous-texte « Q4 2026, +19.72% QoQ (56.7k) »"
+   },
+   {
+    "titre": "Revenue goal for this quarter",
+    "type": "jauge/progression, valeur 67,863, Goal 250,000, barre verte"
+   },
+   {
+    "titre": "Deeper Dive (en-tête)",
+    "texte": "Widget and Gizmo are our leading products, generating the most revenue and orders"
+   },
+   {
+    "titre": "Total orders by product category",
+    "type": "anneau, total 4,354 ; 28 %, 26 %, 23 %, 23 % ; Doohickey/Gadget/Gizmo/Widget"
+   },
+   {
+    "titre": "Revenue by product category",
+    "type": "barres empilées, mois July 2026 … September 2026, étiquettes 15.5k, 18.6k, 19.0k, 19.5k ; axe 3.0k-21.0k"
+   },
+   {
+    "titre": "Orders by product category (icône ⓘ après coche)",
+    "type": "courbe/aire, axe 0-500 avec ligne pointillée « Goal » vers 500, trimestres Q2 2025-Q4 2026, légende Doohickey/Gadget/Gizmo/Widget, étiquettes 15, 51, 111, 133, 192, 224, 243, 262, 324"
+   },
+   {
+    "titre": "… per quarter (tableau, nom tronqué par la face cam)",
+    "colonnes": [
+     "Facebook",
+     "Google",
+     "Organic",
+     "Twitter",
+     "Row totals"
+    ],
+    "lignes_visibles": "627.77|337.66|853.63|802.47|769.69|3,391.41 ; 2,480.23|3,270.29|2,794.5|2,183.3|3,339.06|14,067.4 ; 5,108.17|4,337.22|5,157.54|4,500.63|5,594.49|24,698.05 ; 6,657.78|8,522.57|7,040.64|7,482.63|... |36,453.93 ; 8,237.64|9,830.47|8,595.13|9,687.33|... |44,252.05 ; 11,400.47|11,033.88|12,678.96|11,102.76|10,470.57|56,686.65 (dégradé vert sur les valeurs)"
+   }
+  ],
+  "evenements": {
+   "collection": "Examples events (case à cocher parente)",
+   "description": "sous-texte « Pierina added this on October 26, 2026 » pour chacun",
+   "liste": [
+    {
+     "nom": "Product Release",
+     "date": "February 18, 2026",
+     "icone": "étoile (star)"
+    },
+    {
+     "nom": "Marketing Re-branding",
+     "date": "April 16, 2025",
+     "icone": "boîte/gâteau (cake-box)"
+    }
+   ],
+   "panneau": "titre « Events », bouton « Create event », collection repliable (chevron), croix de fermeture en haut à droite",
+   "infobulles": [
+    "Marketing Re-branding / April 16, 2025",
+    "Product Release / February 18, 2026"
+   ],
+   "marqueurs": "icônes rondes sous l'axe X des graphiques temporels (Q2 2025 -> marqueur Marketing ; entre Q4 2025 et Q1 2026 -> marqueur Product Release) + ligne verticale au survol"
+  },
+  "menu_en_tete": [
+   "Enter fullscreen",
+   "Auto-refresh >",
+   "Events",
+   "Edit settings",
+   "Verify this dashboard",
+   "Move",
+   "Duplicate",
+   "Move to trash"
+  ],
+  "en_tete_icones": [
+   "crayon (modifier)",
+   "partager",
+   "dossier/diapo",
+   "signet",
+   "horloge/info",
+   "⋯ (infobulle « Move, trash and more… »)"
+  ]
+ },
+ "notes_version": [
+  "Vidéo enregistrée en v65 sur un hébergement staging ; la fonction « Events » dans les tableaux de bord est nouvelle en 65 (graphiques seulement avant) : vérifier en Metabase 0.65 actuel que l'item « Events » du menu « ⋯ » existe (positions et libellés du menu peuvent différer) et que les marqueurs d'événements apparaissent sous l'axe des graphiques de tableau de bord.",
+  "Les événements « Examples events » sont des objets (timeline/collection d'événements) à créer par preparer_donnees : 2 événements, dates 2025-04-16 et 2026-02-18, icônes cake/star, nom de collection « Examples events » (à traduire : timeline).",
+  "Les dates d'événements doivent tomber dans l'étendue des graphiques (Q2 2025 -> Q4 2026) : données de l'exemple à reproduire avec des trimestres Q2 2025 à Q4 2026 (le jeu Sample Database actuel est daté autrement : prévoir des données/dates adaptées).",
+  "Barre d'onglets/adresse/favoris du navigateur visibles dans l'original (hors périmètre de la rejouée : cadrer sur fenetre_ref).",
+  "Les planches à 2 s sont décalées d'environ -1 s par rapport au temps réel dans cette vidéo (vérifié sur la coupe de 31,4 s) : se fier aux relevés ci-dessus à 4 images/s."
+ ],
+ "phrases_note": "Whisper : « Pirena » = Pierina (prénom de la présentatrice, aussi « Pierina added this… » à l'écran) ; « in 65 » = version Metabase 65 (omettre) ; phrases 4 et 5 se chevauchent (« before you were able to do that in charts… now you're also able to do it in dashboard ») ; pas d'appel à l'action ni « abonnez-vous » dans la voix.",
+ "verification_phrases": {
+  "0": "face cam seule + curseur immobile",
+  "1-4": "idem (voix seule, aucune action, 0-27,5 s)",
+  "5": "28,75 curseur vers « ⋯ »",
+  "6": "« ⋯ » -> Events (28,75-33,4) puis panneau + défilement haut",
+  "7": "coche collection (34,95), marqueurs, survol Marketing / Product Release du graphique du haut (35,9-37,3)",
+  "8": "défilement bas (37,4-38,25) + survol Product Release du graphique du bas (38,75)",
+  "9": "survol Marketing Re-branding du graphique du bas (39,75-45,3)",
+  "10": "même survol, fin à 44,9 ; carte de fin 46,0"
+ }
+}

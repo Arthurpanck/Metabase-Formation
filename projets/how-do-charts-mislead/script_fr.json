@@ -1,0 +1,432 @@
+{
+ "_doc": "t = début de la phrase anglaise d'origine (Whisper ; phrases très courtes fusionnées avec la suivante). texte = réplique française adaptée en voyant l'écran FR réel (contexte_ecran.py) ; texte_oral = ce que lit la synthèse.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Les graphiques peuvent tromper. Mais comment, au juste ?"
+  },
+  {
+   "t": 4.54,
+   "texte": "Ce lien entre marketing et inscriptions, est-il fiable ?"
+  },
+  {
+   "t": 9.62,
+   "texte": "Et le paradoxe de Simpson ? Pour vous, une simple curiosité ?"
+  },
+  {
+   "t": 14.98,
+   "texte": "Eh non : un effet réel, fréquent dans les vraies données."
+  },
+  {
+   "t": 19.62,
+   "texte": "Voyons quatre distorsions courantes, et deux subtilités d'analyse."
+  },
+  {
+   "t": 25.53,
+   "texte": "D'abord, les graphiques à double axe : populaires, mais piégeux."
+  },
+  {
+   "t": 31.0,
+   "texte": "Puis les pièges des graphiques en barres, souvent sous-estimés."
+  },
+  {
+   "t": 36.26,
+   "texte": "Enfin, ce qu'on rate en ne regardant que des données agrégées, dont le fameux paradoxe de Simpson."
+  },
+  {
+   "t": 44.42,
+   "texte": "Reprenons ce graphique à double axe."
+  },
+  {
+   "t": 47.56,
+   "texte": "Dépenses à gauche, inscriptions à droite."
+  },
+  {
+   "t": 51.38,
+   "texte": "Les deux grimpent."
+  },
+  {
+   "t": 53.04,
+   "texte": "Presque superposées."
+  },
+  {
+   "t": 55.32,
+   "texte": "Le marketing semble causer les inscriptions."
+  },
+  {
+   "t": 59.22,
+   "texte": "Mais de près, les deux courbes n'ont pas la même échelle."
+  },
+  {
+   "t": 64.06,
+   "texte": "Faisons partir les axes de zéro."
+  },
+  {
+   "t": 66.8,
+   "texte": "Mêmes données, et soudain la relation disparaît."
+  },
+  {
+   "t": 70.92,
+   "texte": "La superposition venait des échelles."
+  },
+  {
+   "t": 74.02,
+   "texte": "Toujours corrélées, mais plus parfaitement en phase."
+  },
+  {
+   "t": 78.5,
+   "texte": "Et rien ne prouve cette causalité : un autre facteur peut expliquer les deux."
+  },
+  {
+   "t": 85.14,
+   "texte": "Le double axe crée de tels artefacts, et un autre qu'on va voir."
+  },
+  {
+   "t": 90.32,
+   "texte": "Mieux vaut un type de graphique par série : par exemple des barres et une courbe."
+  },
+  {
+   "t": 97.94,
+   "texte": "Les deux séries semblent alors moins liées, et on les distingue mieux."
+  },
+  {
+   "t": 103.76,
+   "texte": "Deuxième exemple : chiffre d'affaires à gauche, taux d'attrition à droite."
+  },
+  {
+   "t": 110.06,
+   "texte": "Revenus en hausse, attrition en baisse !"
+  },
+  {
+   "t": 113.42,
+   "texte": "Mais regardez ce croisement entre T2 et T3.",
+   "texte_oral": "Mais regardez ce croisement entre té deux et té trois."
+  },
+  {
+   "t": 116.94,
+   "texte": "Frappant, il a l'air important."
+  },
+  {
+   "t": 119.74,
+   "texte": "On voudrait l'entourer en réunion."
+  },
+  {
+   "t": 122.52,
+   "texte": "Seul souci : ce croisement ne veut rien dire."
+  },
+  {
+   "t": 126.22,
+   "texte": "Euros et pourcentages n'ont pas la même échelle : ce croisement arbitraire ne dépend que des axes."
+  },
+  {
+   "t": 134.64,
+   "texte": "Je règle les axes : le croisement va où je veux… ou disparaît, comme ici."
+  },
+  {
+   "t": 141.04,
+   "texte": "Même remède : un type de graphique par série."
+  },
+  {
+   "t": 144.9,
+   "texte": "Courbe et barres ne se croisent pas pareil."
+  },
+  {
+   "t": 148.48,
+   "texte": "Ou faites-en deux."
+  },
+  {
+   "t": 150.36,
+   "texte": "Rien n'oblige à réunir deux séries temporelles, sauf l'esthétique, ou le gain de place."
+  },
+  {
+   "t": 157.24,
+   "texte": "Mais les séparer évite complètement le problème."
+  },
+  {
+   "t": 161.82,
+   "texte": "Le graphique en barres passe pour le meilleur, mais il a ses pièges."
+  },
+  {
+   "t": 167.3,
+   "texte": "Ici, le taux de conversion par formule : Entreprise écrase nettement Gratuit."
+  },
+  {
+   "t": 173.82,
+   "texte": "Là, neuf fois plus haute !"
+  },
+  {
+   "t": 176.22,
+   "texte": "Mais vérifiez l'axe."
+  },
+  {
+   "t": 178.08,
+   "texte": "Il part de 3 %, pas de zéro.",
+   "texte_oral": "Il part de trois pour cent, pas de zéro."
+  },
+  {
+   "t": 180.58,
+   "texte": "Toute la plage visible tient en un point."
+  },
+  {
+   "t": 184.1,
+   "texte": "La bonne version :"
+  },
+  {
+   "t": 185.86,
+   "texte": "On voit nettement des taux tous compris entre 3,1 et 3,9 %.",
+   "texte_oral": "On voit nettement des taux tous compris entre trois virgule un et trois virgule neuf pour cent."
+  },
+  {
+   "t": 190.74,
+   "texte": "Un écart bien plus modeste."
+  },
+  {
+   "t": 193.3,
+   "texte": "L'axe tronqué piège surtout les barres : leur longueur code la valeur."
+  },
+  {
+   "t": 199.06,
+   "texte": "Comparer des longueurs exige un zéro commun : sinon, l'œil calcule un faux rapport."
+  },
+  {
+   "t": 205.84,
+   "texte": "Solution simple : en barres, partez toujours de zéro."
+  },
+  {
+   "t": 210.16,
+   "texte": "Grands nombres, petits écarts, barres identiques ? Tracez plutôt les écarts."
+  },
+  {
+   "t": 216.16,
+   "texte": "Avec les courbes, c'est plus subtil."
+  },
+  {
+   "t": 219.1,
+   "texte": "En général, si les valeurs sont loin de zéro, l'axe peut ne pas en partir."
+  },
+  {
+   "t": 225.22,
+   "texte": "Mais près de zéro, ou si zéro a un sens, incluez-le."
+  },
+  {
+   "t": 230.2,
+   "texte": "Et en lisant un graphique, vérifiez toujours l'axe."
+  },
+  {
+   "t": 234.56,
+   "texte": "Même en sachant l'axe tronqué, vous lirez mal ce graphique."
+  },
+  {
+   "t": 239.5,
+   "texte": "Deuxième piège des barres, et ma bête noire : les barres empilées."
+  },
+  {
+   "t": 244.94,
+   "texte": "Inscriptions par mois : organique, parrainage et payant."
+  },
+  {
+   "t": 249.38,
+   "texte": "Les totaux se comparent bien, le segment du bas aussi."
+  },
+  {
+   "t": 254.66,
+   "texte": "Mais que fait le segment bleu, « Payant » ?"
+  },
+  {
+   "t": 258.3,
+   "texte": "Février en hausse, mars en légère baisse, avril qui remonte… peut-être ?"
+  },
+  {
+   "t": 264.36,
+   "texte": "En fait, il est stable."
+  },
+  {
+   "t": 266.68,
+   "texte": "On ne le voit pas : sa base bouge."
+  },
+  {
+   "t": 269.96,
+   "texte": "Chaque segment empilé démarre là où finissent ceux du dessous."
+  },
+  {
+   "t": 275.68,
+   "texte": "Seuls le bas de pile et le total partent de zéro."
+  },
+  {
+   "t": 279.72,
+   "texte": "L'empilement plaît, mais il est pire qu'on ne pense."
+  },
+  {
+   "t": 284.2,
+   "texte": "On compare mal une série d'une barre à l'autre, et, selon les études, mal aussi les segments d'une même barre."
+  },
+  {
+   "t": 292.98,
+   "texte": "Et aucune alternative simple ne montre à la fois l'évolution de plusieurs séries et leur somme."
+  },
+  {
+   "t": 300.6,
+   "texte": "Préférez une courbe par série, puis la répartition de la période clé, souvent la dernière, en camembert ou carte arborescente."
+  },
+  {
+   "t": 310.48,
+   "texte": "Oui, un camembert."
+  },
+  {
+   "t": 312.1,
+   "texte": "Mieux que les barres empilées, études à l'appui."
+  },
+  {
+   "t": 316.16,
+   "texte": "Jusqu'ici, on a regardé des données agrégées, comme des totaux ou des pourcentages."
+  },
+  {
+   "t": 323.0,
+   "texte": "Or agréger peut masquer des aspects importants."
+  },
+  {
+   "t": 326.86,
+   "texte": "Voici deux régions de cinq comptes."
+  },
+  {
+   "t": 329.88,
+   "texte": "Chacune affiche 100 000 € de moyenne par compte.",
+   "texte_oral": "Chacune affiche cent mille euros de moyenne par compte."
+  },
+  {
+   "t": 333.9,
+   "texte": "Tout semble égal."
+  },
+  {
+   "t": 335.5,
+   "texte": "Région A : cinq comptes proches de la moyenne. Région B : quatre petits et une baleine."
+  },
+  {
+   "t": 342.92,
+   "texte": "Même moyenne, autre histoire."
+  },
+  {
+   "t": 346.26,
+   "texte": "Une moyenne résume ; un résumé cache."
+  },
+  {
+   "t": 349.38,
+   "texte": "Les moyennes n'ont rien de mal : masquer les détails aide à résumer, par une moyenne, un total ou un taux."
+  },
+  {
+   "t": 357.78,
+   "texte": "Mais examinez toujours le détail des données et leur répartition."
+  },
+  {
+   "t": 363.58,
+   "texte": "Si rien ne surprend, l'agrégat suffit."
+  },
+  {
+   "t": 367.26,
+   "texte": "Mais souvent, des écarts intéressants s'y cachent, à montrer ou à creuser."
+  },
+  {
+   "t": 373.7,
+   "texte": "C'est le cas du boss final, le piège le plus célèbre : le paradoxe de Simpson."
+  },
+  {
+   "t": 380.72,
+   "texte": "Prenons deux créations publicitaires en test."
+  },
+  {
+   "t": 384.52,
+   "texte": "Au global, la création A convertit à 18,1 %, et la B à 14,7 %.",
+   "texte_oral": "Au global, la création A convertit à dix-huit virgule un pour cent, et la B à quatorze virgule sept pour cent."
+  },
+  {
+   "t": 390.66,
+   "texte": "A gagne : on la déploie !",
+   "texte_oral": "La A gagne : on la déploie !"
+  },
+  {
+   "t": 393.18,
+   "texte": "Mais par appareil :"
+  },
+  {
+   "t": 395.34,
+   "texte": "Sur mobile, B gagne."
+  },
+  {
+   "t": 397.14,
+   "texte": "Sur ordinateur, B gagne aussi."
+  },
+  {
+   "t": 400.04,
+   "texte": "La création B gagne dans chaque segment, mais perd au global."
+  },
+  {
+   "t": 405.1,
+   "texte": "Pas de trucage : aucune des deux vues n'est fausse."
+  },
+  {
+   "t": 409.28,
+   "texte": "Mais il faut savoir si la cause est un facteur de confusion ou un médiateur."
+  },
+  {
+   "t": 416.0,
+   "texte": "Un facteur de confusion, lié à la mesure, biaise l'échantillon."
+  },
+  {
+   "t": 421.2,
+   "texte": "Disons que la création A a surtout été vue sur mobile, où l'on répond davantage."
+  },
+  {
+   "t": 428.34,
+   "texte": "Alors, choisissez B : ce facteur fausse la comparaison globale."
+  },
+  {
+   "t": 434.38,
+   "texte": "Avec un médiateur, l'écart vient de ce qu'on mesure."
+  },
+  {
+   "t": 438.88,
+   "texte": "Disons que la pub vante un produit mobile : les gens sur mobile cliquent alors davantage."
+  },
+  {
+   "t": 446.54,
+   "texte": "Dans ce cas, c'est le total qui compte : A gagne.",
+   "texte_oral": "Dans ce cas, c'est le total qui compte : la A gagne."
+  },
+  {
+   "t": 451.32,
+   "texte": "Pour trancher, il faut d'autres données."
+  },
+  {
+   "t": 454.74,
+   "texte": "Dans tous les cas, ce prétendu paradoxe n'est apparu qu'en détaillant les données, pas l'agrégat."
+  },
+  {
+   "t": 462.68,
+   "texte": "Barres et courbes ont aussi leurs pièges."
+  },
+  {
+   "t": 465.62,
+   "texte": "Plus ou moins visibles, ils sont souvent involontaires."
+  },
+  {
+   "t": 469.9,
+   "texte": "Des remèdes simples :"
+  },
+  {
+   "t": 471.96,
+   "texte": "Séparez les doubles axes en types ou en panneaux, tracez les écarts utiles, partez de zéro pour les barres, et creusez toujours d'un niveau pour débusquer une répartition inattendue ou un paradoxe de Simpson."
+  },
+  {
+   "t": 487.92,
+   "texte": "Cherchez-les : ils sont fréquents."
+  },
+  {
+   "t": 490.84,
+   "texte": "Croyez-moi."
+  },
+  {
+   "t": 492.34,
+   "texte": "Connaître les pièges permet de les repérer avant que les graphiques ne vous trompent."
+  }
+ ]
+}
