@@ -18,6 +18,8 @@
   Un 4ᵉ élément facultatif surcharge ce style pour un titre : {police, taille, couleur, y_centre, x (bord gauche, sinon centré),
   interligne, sur_fenetre (dessiné PAR-DESSUS la fenêtre, ex. question incrustée), boite (cartouche blanc translucide derrière)}.
   "\n" dans le texte = plusieurs lignes.
+- Zoom à plusieurs étapes (panoramique, comme les `phases` de detecter_zooms / storyboard) : 8ᵉ élément facultatif
+  [[debut, fin, cx, cy, facteur], ...] ; le zoom tient chaque étape puis glisse (easing) vers la suivante.
 - montage.zoom_point_fixe = true : le centre d'un zoom est un POINT FIXE (il reste à la même place à l'écran, comme les
   « centres_fenetre » × viewport de detecter_zooms.py) ; sinon (défaut) il est amené au centre de l'écran, fenêtre bloquée aux bords.
 - Fondu d'entrée (optionnel) : montage.fondu_debut = [a, b] -> fenêtre absente avant a, apparaît de a à b (carte de titre,
@@ -94,11 +96,36 @@ def auto_center(a, b, c, d):
 
 ZOOMS = []
 for z in mt.get('zooms', []):
-    a, b, c, d, cx, cy, f = z
-    if cx == 'auto' or cx is None or cy is None:
+    a, b, c, d, cx, cy, f = z[:7]
+    etapes = z[7] if len(z) > 7 else None     # panoramique : [[debut, fin, cx, cy, facteur], ...] (centres CSS, "auto" permis)
+    if etapes:
+        E = []
+        for e0, e1, ex, ey, ef in etapes:
+            if ex == 'auto' or ex is None or ey is None:
+                ex, ey = auto_center(e0, e0, e1, e1)
+            E.append((e0, e1, float(ex), float(ey), ef))
+        cx, cy, f = E[0][2], E[0][3], E[0][4]
+        etapes = E
+        print(f'zoom {a}-{d}s : {len(E)} étapes ' + ' '.join(f'({x:.0f},{y:.0f})x{g}' for _, _, x, y, g in E), flush=True)
+    elif cx == 'auto' or cx is None or cy is None:
         cx, cy = auto_center(a, b, c, d)
         print(f'zoom {a}-{d}s : centre auto = ({cx:.0f}, {cy:.0f})', flush=True)
-    ZOOMS.append((a, b, c, d, float(cx), float(cy), f))
+    ZOOMS.append((a, b, c, d, float(cx), float(cy), f, etapes))
+
+
+def etape_zoom(tau, etapes):
+    """centre et facteur d'un zoom à plusieurs étapes : constants dans une étape, transition adoucie entre deux étapes"""
+    if tau <= etapes[0][1]:
+        return etapes[0][2:]
+    for (p0, p1, x0, y0, f0), (n0, n1, x1, y1, f1) in zip(etapes, etapes[1:]):
+        if tau <= n0:
+            if tau <= p1:
+                return x0, y0, f0
+            e = ease((tau - p1) / max(1e-6, n0 - p1))
+            return x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, f0 + (f1 - f0) * e
+        if tau <= n1:
+            return x1, y1, f1
+    return etapes[-1][2:]
 
 
 def ease(p):
@@ -108,8 +135,10 @@ def ease(p):
 
 def camera(tau):
     """returns scale (out px per CSS px), left, top of window, zoom factor e (0..1)"""
-    for a, b, c, d, cx, cy, z in ZOOMS:
+    for a, b, c, d, cx, cy, z, etapes in ZOOMS:
         if a <= tau <= d:
+            if etapes:
+                cx, cy, z = etape_zoom(tau, etapes)
             e = ease((tau - a) / (b - a)) if tau < b else (1 - ease((tau - c) / (d - c)) if tau > c else 1)
             sz = K0 * z
             p0 = (OX + K0 * cx, OY + K0 * cy)

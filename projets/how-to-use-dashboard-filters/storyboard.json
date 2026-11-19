@@ -1,0 +1,2248 @@
+{
+ "source": "videos_en/013_Debutant_How_to_use_dashboard_filters_Getting_started_with_Metabase.mp4",
+ "duree": 299.33,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 0.9,
+   "texte_en": "Hi everyone!"
+  },
+  {
+   "t": 1.4,
+   "fin": 3.5,
+   "texte_en": "Let's talk about dashboard filters in Metabase."
+  },
+  {
+   "t": 4.32,
+   "fin": 6.82,
+   "texte_en": "First, let's see filters in action on this example dashboard."
+  },
+  {
+   "t": 8.12,
+   "fin": 9.74,
+   "texte_en": "You can see filters up there on top."
+  },
+  {
+   "t": 10.1,
+   "fin": 11.66,
+   "texte_en": "Right now, the dashboard is not filtered."
+  },
+  {
+   "t": 12.1,
+   "fin": 13.8,
+   "texte_en": "There are no values in these widgets."
+  },
+  {
+   "t": 14.42,
+   "fin": 18.52,
+   "texte_en": "So, let's use this date filter and change the time range to starting June."
+  },
+  {
+   "t": 19.72,
+   "fin": 21.38,
+   "texte_en": "See the data on the cards has changed."
+  },
+  {
+   "t": 21.78,
+   "fin": 27.56,
+   "texte_en": "We have different order numbers and the time series combo chart only includes dates from my date range.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 27.56,
+   "fin": 31.36,
+   "texte_en": "I can also filter by product category."
+  },
+  {
+   "t": 32.58,
+   "fin": 33.56,
+   "texte_en": "And the numbers changed again."
+  },
+  {
+   "t": 34.32,
+   "fin": 37.06,
+   "texte_en": "I can see only two categories on this bar chart."
+  },
+  {
+   "t": 38.26,
+   "fin": 45.86,
+   "texte_en": "And even though category is not a dimension on most of these charts, all of them were still filtered because the filter is connected to the underlying data."
+  },
+  {
+   "t": 48.3,
+   "fin": 49.76,
+   "texte_en": "Dashboard filters apply across tabs."
+  },
+  {
+   "t": 50.2,
+   "fin": 54.26,
+   "texte_en": "I can pick California as location on this overview tab."
+  },
+  {
+   "t": 54.68,
+   "fin": 59.66,
+   "texte_en": "And if I switch to the demographics tab, the map shows me only results from California."
+  },
+  {
+   "t": 61.42,
+   "fin": 65.36,
+   "texte_en": "Okay, so let's create a dashboard and add filters to it."
+  },
+  {
+   "t": 65.74,
+   "fin": 66.74,
+   "texte_en": "I made this little dashboard."
+  },
+  {
+   "t": 66.92,
+   "fin": 69.82,
+   "texte_en": "It's based on the built-in sample data if you want to follow along."
+  },
+  {
+   "t": 70.54,
+   "fin": 76.3,
+   "texte_en": "And let's say I want to add a dashboard filter for product category like the one we just saw on the example dashboard."
+  },
+  {
+   "t": 77.18,
+   "fin": 82.84,
+   "texte_en": "Click on edit dashboard and then on the filter funnel icon and select Text or Category.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 83.82,
+   "fin": 89.12,
+   "texte_en": "These filter types determine which fields you can connect the filters to and how the filters will look."
+  },
+  {
+   "t": 90.5,
+   "fin": 91.58,
+   "texte_en": "Let me give it a better name."
+  },
+  {
+   "t": 92.6,
+   "fin": 97.8,
+   "texte_en": "And now I have to select which fields I'm going to use for filtering on every dashboard card."
+  },
+  {
+   "t": 98.8,
+   "fin": 101.44,
+   "texte_en": "I'm going to pick product category on the first card."
+  },
+  {
+   "t": 102.04,
+   "fin": 106.5,
+   "texte_en": "And Metabase tries to automatically connect the filter to other cards that have the same field.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 107.22,
+   "fin": 112.28,
+   "texte_en": "I can undo this auto-wiring if I don't like it, but it's very convenient when you have a lot of cards.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 113.68,
+   "fin": 119.44,
+   "texte_en": "I also see that Metabase did not pick up the category field in this last card, so I can connect it myself.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 120.22,
+   "fin": 122.52,
+   "texte_en": "Make sure to check the filter connection on all the cards."
+  },
+  {
+   "t": 123.9,
+   "fin": 124.34,
+   "texte_en": "Done."
+  },
+  {
+   "t": 124.98,
+   "fin": 128.06,
+   "texte_en": "I save and let's observe this filter in action."
+  },
+  {
+   "t": 128.78,
+   "fin": 130.92,
+   "texte_en": "Select a category and my data changes."
+  },
+  {
+   "t": 132.64,
+   "fin": 135.68,
+   "texte_en": "Sometimes you might want to leave a card disconnected from a filter."
+  },
+  {
+   "t": 136.32,
+   "fin": 139.24,
+   "texte_en": "For example, this pie chart with one category looks kind of silly."
+  },
+  {
+   "t": 139.9,
+   "fin": 145.74,
+   "texte_en": "It would be more useful to always keep the entire category a breakdown, but still filter the rest of the dashboard."
+  },
+  {
+   "t": 146.76,
+   "fin": 152.02,
+   "texte_en": "So I edit the dashboard, click on the filter gear icon, and remove the link from the card.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 153.02,
+   "fin": 157.6,
+   "texte_en": "Now my unlinked card does not change when I select a category, but the rest of the dashboard does."
+  },
+  {
+   "t": 158.86,
+   "fin": 160.48,
+   "texte_en": "Let's also edit date filter."
+  },
+  {
+   "t": 160.98,
+   "fin": 168.02,
+   "texte_en": "I edit the dashboard, add a filter, pick time, name the filter, and pick fields to connect to.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 168.76,
+   "fin": 170.3,
+   "texte_en": "Save and try it out."
+  },
+  {
+   "t": 171.62,
+   "fin": 179.2,
+   "texte_en": "This filter widget shows a bunch of options for time periods like last 7 days, which is different from the date range filter which we saw on the example dashboard."
+  },
+  {
+   "t": 179.98,
+   "fin": 186.34,
+   "texte_en": "You can change how a filter widget looks, go to edit, filter settings, and let me choose quarter and year."
+  },
+  {
+   "t": 189.8,
+   "fin": 196.18,
+   "texte_en": "The filter looks different, so in your work, think about what kind of filter is most useful for your specific dashboard."
+  },
+  {
+   "t": 196.62,
+   "fin": 203.0,
+   "texte_en": "If it's a quarterly report, then a quarterly filter probably makes more sense than a filter that gives you last 7 days as an option."
+  },
+  {
+   "t": 204.56,
+   "fin": 207.48,
+   "texte_en": "I can also configure the logic of how the filter is applied."
+  },
+  {
+   "t": 207.78,
+   "fin": 211.16,
+   "texte_en": "Let's say I wanted to filter for orders of shoes."
+  },
+  {
+   "t": 211.78,
+   "fin": 213.64,
+   "texte_en": "Let me quickly add a product filter."
+  },
+  {
+   "t": 218.76,
+   "fin": 224.3,
+   "texte_en": "I could use this filter and select all these shoes one by one, but that's a lot of work."
+  },
+  {
+   "t": 224.92,
+   "fin": 226.56,
+   "texte_en": "So instead, I'll change the logic."
+  },
+  {
+   "t": 227.54,
+   "fin": 231.12,
+   "texte_en": "In the filter settings, I can change the filter operation to contains."
+  },
+  {
+   "t": 232.24,
+   "fin": 236.72,
+   "texte_en": "And now I have an input box, and I can just filter for titles that contain shoes."
+  },
+  {
+   "t": 237.68,
+   "fin": 239.0,
+   "texte_en": "Take a look at the results in this table."
+  },
+  {
+   "t": 240.92,
+   "fin": 244.44,
+   "texte_en": "And finally, I can require the dashboard to always be filtered."
+  },
+  {
+   "t": 245.6,
+   "fin": 254.5,
+   "texte_en": "For example, I might have a dashboard that displays a report about a customer with their names, activity, payments, and it only makes sense to display this when there is a customer filter."
+  },
+  {
+   "t": 255.46,
+   "fin": 257.68,
+   "texte_en": "I can tell Metabase to make a filter required."
+  },
+  {
+   "t": 258.2,
+   "fin": 260.34,
+   "texte_en": "For example, let's edit this category filter."
+  },
+  {
+   "t": 261.36,
+   "fin": 267.88,
+   "texte_en": "In filter settings, I'll say that people can only pick a single category, and I'll set it to require a value."
+  },
+  {
+   "t": 268.26,
+   "fin": 271.08,
+   "texte_en": "And because it's required, I'll also need to specify a default value."
+  },
+  {
+   "t": 272.3,
+   "fin": 274.12,
+   "texte_en": "My category filter now looks different."
+  },
+  {
+   "t": 274.5,
+   "fin": 278.44,
+   "texte_en": "I can only select a single value, and there is no option for me to remove a filter."
+  },
+  {
+   "t": 278.44,
+   "fin": 282.24,
+   "texte_en": "I can use this dashboard as a summary report on a product category."
+  },
+  {
+   "t": 284.4,
+   "fin": 286.78,
+   "texte_en": "There is a lot more you can do in Metabase with dashboard filters."
+  },
+  {
+   "t": 287.08,
+   "fin": 297.78,
+   "texte_en": "You can use them in text cards, you can link filters together so that values in one filter are determined by values in another, or you can customize charts so that clicking on a chart would update the filter."
+  },
+  {
+   "t": 298.44,
+   "fin": 298.98,
+   "texte_en": "And a lot more."
+  }
+ ],
+ "zooms": [
+  [
+   8.6,
+   9.2,
+   21.1,
+   21.7,
+   1.982
+  ],
+  [
+   22.8,
+   23.5,
+   26.4,
+   26.9,
+   3.374
+  ],
+  [
+   28.8,
+   29.4,
+   32.4,
+   32.7,
+   1.994
+  ],
+  [
+   34.5,
+   35.0,
+   36.7,
+   37.2,
+   2.0
+  ],
+  [
+   38.1,
+   38.6,
+   44.1,
+   44.5,
+   1.531
+  ],
+  [
+   55.6,
+   56.1,
+   61.6,
+   61.9,
+   1.991
+  ],
+  [
+   77.1,
+   77.7,
+   88.5,
+   88.9,
+   2.0
+  ],
+  [
+   90.5,
+   91.0,
+   92.6,
+   93.1,
+   1.999
+  ],
+  [
+   100.1,
+   100.6,
+   101.7,
+   102.2,
+   2.0
+  ],
+  [
+   104.3,
+   104.9,
+   107.3,
+   107.8,
+   1.997
+  ],
+  [
+   107.9,
+   108.5,
+   110.6,
+   111.1,
+   1.994
+  ],
+  [
+   137.5,
+   138.0,
+   142.5,
+   143.0,
+   2.0
+  ],
+  [
+   147.0,
+   147.5,
+   149.1,
+   149.5,
+   1.975
+  ],
+  [
+   182.7,
+   183.3,
+   187.6,
+   188.2,
+   2.057
+  ],
+  [
+   190.1,
+   190.7,
+   192.9,
+   193.4,
+   2.002
+  ],
+  [
+   232.2,
+   232.7,
+   235.1,
+   235.6,
+   2.01
+  ],
+  [
+   237.2,
+   237.8,
+   239.0,
+   239.5,
+   2.012
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.278,
+   0.156
+  ],
+  [
+   0.779,
+   0.412
+  ],
+  [
+   0.438,
+   0.177
+  ],
+  [
+   0.343,
+   0.532
+  ],
+  [
+   0.522,
+   0.6
+  ],
+  [
+   0.22,
+   0.01
+  ],
+  [
+   0.885,
+   -0.002
+  ],
+  [
+   0.901,
+   0.201
+  ],
+  [
+   0.098,
+   0.882
+  ],
+  [
+   0.147,
+   0.458
+  ],
+  [
+   0.098,
+   1.023
+  ],
+  [
+   0.248,
+   0.41
+  ],
+  [
+   0.571,
+   0.024
+  ],
+  [
+   0.586,
+   0.079
+  ],
+  [
+   0.233,
+   0.115
+  ],
+  [
+   0.563,
+   0.089
+  ],
+  [
+   0.353,
+   0.415
+  ]
+ ],
+ "fondus": [
+  [
+   288.9,
+   289.1
+  ]
+ ],
+ "fenetre_ref": [
+  196,
+  108,
+  1528,
+  840
+ ],
+ "changements_ecran": [
+  16.6,
+  20.6,
+  21.2,
+  32.65,
+  33.0,
+  37.6,
+  53.7,
+  55.6,
+  65.6,
+  77.2,
+  79.2,
+  86.4,
+  88.5,
+  102.0,
+  110.8,
+  124.5,
+  126.0,
+  137.5,
+  143.0,
+  147.0,
+  149.2,
+  153.7,
+  161.2,
+  164.0,
+  169.2,
+  181.8,
+  183.0,
+  187.8,
+  189.0,
+  193.0,
+  213.0,
+  217.5,
+  223.7,
+  231.0,
+  235.3,
+  260.2,
+  273.4
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action ; le tableau de bord d'exemple est affiché, la voix parle (curseur absent)",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics), aucun filtre renseigné",
+   "phrase": 0
+  },
+  {
+   "t": 15.4,
+   "type": "survol",
+   "cible": "Widget « Date Range » de la ligne de filtres (~(702,316) px)",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics)",
+   "phrase": 7,
+   "t_arrivee": 15.4,
+   "note": "curseur arrive à 15.4, click ~15.9"
+  },
+  {
+   "t": 15.9,
+   "type": "clic",
+   "cible": "Widget « Date Range » (~(702,316))",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) -> pop-over de date (champs début/fin + calendrier de septembre 2024, bouton « Add filter » bleu)",
+   "phrase": 7,
+   "zoom": 1
+  },
+  {
+   "t": 17.0,
+   "type": "clic",
+   "cible": "Champ de début de date du pop-over (valeur « 09/04/2024 » sélectionnée)",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) pop-over date",
+   "phrase": 7,
+   "note": "texte sélectionné à 17.25"
+  },
+  {
+   "t": 18.0,
+   "type": "saisie",
+   "cible": "Champ de début : taper « 06/01/2024 » (début 17.95, fin 19.5 ; 06 à 18.25, 06/01/ à 18.75, 06/01/202 à 19.25)",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) pop-over date",
+   "phrase": 7,
+   "texte": "06/01/2024",
+   "debut": 17.95,
+   "fin": 19.5,
+   "note": "la fin du champ reste 09/04/2024 (4 septembre 2024)"
+  },
+  {
+   "t": 20.3,
+   "type": "clic",
+   "cible": "Bouton « Add filter » du pop-over de date (arrivée 20.0)",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) pop-over date",
+   "phrase": 8,
+   "t_arrivee": 20.0,
+   "resultat": "cartes en chargement 20.5, valeurs à 21.25"
+  },
+  {
+   "t": 22.0,
+   "type": "attente",
+   "cible": "Résultats : cartes recalculées ; curseur au repos",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) filtré (Date Range « June 1, 2024 - September 4, 2024 »)",
+   "phrase": 8,
+   "note": "zoom 22.8-26.9 sur le graphique combiné (barres June/July/August 2024)",
+   "zoom": 2
+  },
+  {
+   "t": 31.0,
+   "type": "survol",
+   "cible": "Widget « Category » (~(910,316))",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) filtré par date",
+   "phrase": 10,
+   "t_arrivee": 31.0
+  },
+  {
+   "t": 31.3,
+   "type": "clic",
+   "cible": "Widget « Category » (~(910,316))",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) -> pop-over : champ « Search the list », cases Doohickey, Gadget, Gizmo, Widget, bouton « Add filter »",
+   "phrase": 10,
+   "zoom": 3
+  },
+  {
+   "t": 31.75,
+   "type": "clic",
+   "cible": "Case « Doohickey »",
+   "ecran": "pop-over Category",
+   "phrase": 10
+  },
+  {
+   "t": 32.2,
+   "type": "clic",
+   "cible": "Case « Gizmo »",
+   "ecran": "pop-over Category",
+   "phrase": 10,
+   "note": "cases Doohickey+Gizmo cochées à 32.33"
+  },
+  {
+   "t": 32.5,
+   "type": "clic",
+   "cible": "Bouton « Add filter » du pop-over (arrivée 32.35)",
+   "ecran": "pop-over Category",
+   "phrase": 10,
+   "t_arrivee": 32.35,
+   "resultat": "chargement 32.65, 4 089 commandes à 33.0"
+  },
+  {
+   "t": 35.0,
+   "type": "attente",
+   "cible": "Graphique en barres empilées « Value of orders over time (before taxes) » : légende Doohickey et Gizmo seulement",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) filtré date + Category",
+   "phrase": 12,
+   "zoom": 4
+  },
+  {
+   "t": 38.3,
+   "type": "attente",
+   "cible": "Les autres cartes (sans dimension Category) sont filtrées aussi ; curseur au repos",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) filtré",
+   "phrase": 12,
+   "zoom": 5
+  },
+  {
+   "t": 50.6,
+   "type": "survol",
+   "cible": "Widget « Location » (~(1088,316))",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) filtré date + Category",
+   "phrase": 15,
+   "t_arrivee": 50.5
+  },
+  {
+   "t": 50.75,
+   "type": "clic",
+   "cible": "Widget « Location » -> pop-over avec liste d'états (AK, AL, …) et champ de recherche",
+   "ecran": "pop-over Location",
+   "phrase": 15
+  },
+  {
+   "t": 53.0,
+   "type": "clic",
+   "cible": "État « CA » dans la liste (défilement 51.0-52.9 par la souris)",
+   "ecran": "pop-over Location",
+   "phrase": 15,
+   "note": "CA coché vers 53.0"
+  },
+  {
+   "t": 53.4,
+   "type": "clic",
+   "cible": "Bouton « Add filter » du pop-over Location (arrivée 53.25)",
+   "ecran": "pop-over Location",
+   "phrase": 15,
+   "t_arrivee": 53.25,
+   "resultat": "chargement 53.75, 163 commandes à 54.5"
+  },
+  {
+   "t": 55.65,
+   "type": "clic",
+   "cible": "Onglet « Demographics » (~(702,268))",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) onglet Overview",
+   "phrase": 16,
+   "resultat": "onglet Demographics visible dès 56.5 (carte « Revenue by state », « Buyers by age group »)",
+   "zoom": 6
+  },
+  {
+   "t": 57.5,
+   "type": "attente",
+   "cible": "Carte « Revenue by state » : seule la Californie colorée",
+   "ecran": "Tableau de bord d'exemple « E-commerce insights » (onglets Overview / Portfolio performance / Demographics) onglet Demographics",
+   "phrase": 16
+  },
+  {
+   "t": 66.0,
+   "type": "attente",
+   "cible": "Coupe : nouveau tableau de bord « Delightful Dashboard » (curseur proche de la carte anneau, immobile jusqu'à ~72)",
+   "ecran": "« Delightful Dashboard » (vue) sans filtre",
+   "phrase": 17
+  },
+  {
+   "t": 72.75,
+   "type": "survol",
+   "cible": "Icône crayon « Edit dashboard » (~(1212,212)) : infobulle 72.75-73.0, le curseur repart ensuite à ~(1740,38) puis revient",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 20
+  },
+  {
+   "t": 78.6,
+   "type": "survol",
+   "cible": "Icône crayon « Edit dashboard » (zoom ×2 en cours)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 21,
+   "t_arrivee": 78.6
+  },
+  {
+   "t": 79.1,
+   "type": "clic",
+   "cible": "Icône crayon « Edit dashboard »",
+   "ecran": "« Delightful Dashboard » (vue) -> mode édition (bandeau bleu avec « Cancel » et « Save » dès 79.25)",
+   "phrase": 21,
+   "zoom": 7
+  },
+  {
+   "t": 80.2,
+   "type": "survol",
+   "cible": "Icône entonnoir « Add a filter » de la barre d'outils d'édition (infobulle 80.5)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 21,
+   "t_arrivee": 80.2
+  },
+  {
+   "t": 80.4,
+   "type": "clic",
+   "cible": "Icône entonnoir « Add a filter »",
+   "ecran": "« Delightful Dashboard » en mode édition -> menu « What do you want to filter? » : Time, Location, ID, Number, Text or Category (chacun avec sous-titre)",
+   "phrase": 21
+  },
+  {
+   "t": 81.75,
+   "type": "survol",
+   "cible": "Menu : survol de « Location » (81.25), « ID » (81.5), puis « Text or Category » (81.75-84.5)",
+   "ecran": "menu type de filtre",
+   "phrase": 21,
+   "note": "la souris montre ensuite ID 85.0, Time 85.25, ID 85.5, Number 86.0 pendant la phrase sur les types, puis revient sur Text or Category à 86.25"
+  },
+  {
+   "t": 88.3,
+   "type": "clic",
+   "cible": "Entrée « Text or Category » du menu",
+   "ecran": "menu type de filtre -> panneau latéral « Filter settings / Linked filters » (Label « Text », Filter type « Text or Category », Filter operator « Is », « How should people filter on this column? » Dropdown list, People can pick Multiple values)",
+   "phrase": 22,
+   "t_arrivee": 86.25
+  },
+  {
+   "t": 90.9,
+   "type": "clic",
+   "cible": "Champ « Label » du panneau (valeur « Text » sélectionnée à 91.0)",
+   "ecran": "panneau Filter settings",
+   "phrase": 23,
+   "zoom": 8
+  },
+  {
+   "t": 91.5,
+   "type": "saisie",
+   "cible": "Champ « Label » : taper « Category » (début 91.4, fin 92.3)",
+   "ecran": "panneau Filter settings",
+   "phrase": 23,
+   "texte": "Category",
+   "debut": 91.4,
+   "fin": 92.3
+  },
+  {
+   "t": 99.5,
+   "type": "survol",
+   "cible": "Menu déroulant « Select… » (Column to filter on) de la 1re carte « Count of Orders by Category »",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 25,
+   "t_arrivee": 99.5
+  },
+  {
+   "t": 99.95,
+   "type": "clic",
+   "cible": "Menu « Select… » de la carte « Count of Orders by Category » -> liste sections USER (Address, Email, Password, Name, Source) et PRODUCT (Ean, Title, Category, Vendor)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 25,
+   "zoom": 9
+  },
+  {
+   "t": 101.1,
+   "type": "clic",
+   "cible": "Option « Category » de la section PRODUCT (la liste défile, survol de Password 100.25, Ean 100.5, Title…)",
+   "ecran": "« Delightful Dashboard » en mode édition -> pastille « Product.Category », bandeau « This filter has been auto-connected with questions with the same field. Undo auto-connection » dès 101.25 (jusqu'à ~110.8)",
+   "phrase": 25,
+   "note": "les autres cartes sont connectées par auto-câblage 101.25-102.0",
+   "zoom": 10
+  },
+  {
+   "t": 104.9,
+   "type": "attente",
+   "cible": "Pastilles « Product.Category » des cartes auto-connectées ; le curseur ne bouge presque pas (survol du bandeau à 101.5 puis curseur en bas)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 26,
+   "zoom": [
+    10,
+    11
+   ]
+  },
+  {
+   "t": 116.25,
+   "type": "survol",
+   "cible": "Menu « Select… » de la dernière carte « Orders + Products » (non connectée) : curseur dessus 116.25-118.5",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 28,
+   "t_arrivee": 116.25
+  },
+  {
+   "t": 118.6,
+   "type": "clic",
+   "cible": "Menu « Select… » de la carte « Orders + Products » -> liste USER / PRODUCT / ORDER…",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 28
+  },
+  {
+   "t": 120.1,
+   "type": "clic",
+   "cible": "Option « Category » (section PRODUCT) pour « Orders + Products » (arrivée 119.7-120.0)",
+   "ecran": "« Delightful Dashboard » en mode édition -> chip Product.Category sur la carte du bas",
+   "phrase": 28,
+   "t_arrivee": 119.7
+  },
+  {
+   "t": 124.45,
+   "type": "clic",
+   "cible": "« Done » (bouton du panneau latéral, voix « Done. » 123.9) -> le panneau se ferme à 124.55",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 30,
+   "note": "position du bouton non visible dans les images ; le panneau passe à l'en-tête du tableau (pastille Category) à 124.55"
+  },
+  {
+   "t": 125.7,
+   "type": "clic",
+   "cible": "Bouton « Save » en haut à droite de la bannière d'édition (arrivée 125.25)",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 126.0",
+   "phrase": 31,
+   "t_arrivee": 125.25
+  },
+  {
+   "t": 126.6,
+   "type": "clic",
+   "cible": "Pastille de filtre « Category » en haut à gauche (~(180,... )) -> pop-over liste Doohickey/Gadget/Gizmo/Widget",
+   "ecran": "« Delightful Dashboard » (vue) avec filtre Category vide (18 760)",
+   "phrase": 31,
+   "note": "chargement 126.25; pop-over visible dès 126.75"
+  },
+  {
+   "t": 128.3,
+   "type": "clic",
+   "cible": "Case « Doohickey »",
+   "ecran": "pop-over Category",
+   "phrase": 31
+  },
+  {
+   "t": 128.8,
+   "type": "clic",
+   "cible": "Bouton « Add filter » du pop-over Category (arrivée 128.6)",
+   "ecran": "pop-over Category",
+   "phrase": 31,
+   "t_arrivee": 128.6,
+   "resultat": "chargement 129.0 ; anneau Doohickey 3 976 à 129.25"
+  },
+  {
+   "t": 130.0,
+   "type": "attente",
+   "cible": "Curseur au repos près de l'anneau ; carte anneau « Doohickey 3 976 TOTAL », scalaire 3 976, courbe, tableau filtrés",
+   "ecran": "« Delightful Dashboard » (vue) filtré Category = Doohickey",
+   "phrase": 32,
+   "zoom": 12
+  },
+  {
+   "t": 146.8,
+   "type": "survol",
+   "cible": "Crayon « Edit dashboard » (infobulle 146.75)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 35,
+   "t_arrivee": 146.75
+  },
+  {
+   "t": 147.3,
+   "type": "clic",
+   "cible": "Crayon « Edit dashboard » -> mode édition 147.5",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 36,
+   "zoom": 13
+  },
+  {
+   "t": 149.1,
+   "type": "clic",
+   "cible": "Engrenage du filtre « Category » (à droite de la pastille, ~ (1390,267) en zoom)",
+   "ecran": "« Delightful Dashboard » en mode édition -> panneau « Filter settings » avec les cartes et leurs pastilles",
+   "phrase": 36,
+   "t_arrivee": 148.6
+  },
+  {
+   "t": 151.1,
+   "type": "clic",
+   "cible": "Croix « × » de la pastille « Product.Category » sur la carte anneau « Count of Orders by Category » (survol 150.5-151.0)",
+   "ecran": "« Delightful Dashboard » en mode édition -> chip remplacé par « Select… »",
+   "phrase": 36,
+   "t_arrivee": 150.75
+  },
+  {
+   "t": 152.4,
+   "type": "clic",
+   "cible": "« Done » (panneau latéral)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 36,
+   "note": "fermeture du panneau vers 152.45"
+  },
+  {
+   "t": 153.55,
+   "type": "clic",
+   "cible": "Bouton « Save » (arrivée 153.2)",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 153.75",
+   "phrase": 37,
+   "t_arrivee": 153.2
+  },
+  {
+   "t": 155.2,
+   "type": "clic",
+   "cible": "Pastille « Category » (arrivée 155.0) -> liste (Doohickey coché)",
+   "ecran": "« Delightful Dashboard » (vue) (anneau Doohickey)",
+   "phrase": 37,
+   "t_arrivee": 155.0
+  },
+  {
+   "t": 156.0,
+   "type": "clic",
+   "cible": "Case « Gadget » (déjà Doohickey)",
+   "ecran": "pop-over Category",
+   "phrase": 37
+  },
+  {
+   "t": 156.25,
+   "type": "clic",
+   "cible": "Bouton « Update filter » (arrivée 156.1)",
+   "ecran": "pop-over Category",
+   "phrase": 37,
+   "resultat": "scalaire 8 915 ; l'anneau revient à 4 catégories, 18 760 (carte déconnectée)",
+   "t_arrivee": 156.1
+  },
+  {
+   "t": 160.7,
+   "type": "survol",
+   "cible": "Crayon « Edit dashboard » (infobulle 160.75-161.0)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 38,
+   "t_arrivee": 160.6
+  },
+  {
+   "t": 161.1,
+   "type": "clic",
+   "cible": "Crayon « Edit dashboard » -> mode édition 161.25",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 38
+  },
+  {
+   "t": 162.9,
+   "type": "clic",
+   "cible": "Entonnoir « Add a filter » (infobulle 162.5-163.0, arrivée 162.4)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 39,
+   "t_arrivee": 162.4
+  },
+  {
+   "t": 163.85,
+   "type": "clic",
+   "cible": "Entrée « Time » du menu (« Date range, relative date, time of day, etc. ») ; survol dès 163.5",
+   "ecran": "« Delightful Dashboard » en mode édition -> panneau Filter settings (Label « Time », Filter type « Time », Filter operator « All Options », Default value « No default »)",
+   "phrase": 39,
+   "t_arrivee": 163.5
+  },
+  {
+   "t": 164.6,
+   "type": "clic",
+   "cible": "Champ « Label » (texte « Time » sélectionné à 164.75)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 39
+  },
+  {
+   "t": 165.3,
+   "type": "saisie",
+   "cible": "Champ « Label » : taper « Created » (début 165.3, fin ~166.3)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 39,
+   "texte": "Created",
+   "debut": 165.3,
+   "fin": 166.3,
+   "note": "pastille « Created » visible à 167.0"
+  },
+  {
+   "t": 166.5,
+   "type": "survol",
+   "cible": "Menu « Select… » de la 1re carte (arrivée 166.4)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 39,
+   "t_arrivee": 166.4
+  },
+  {
+   "t": 166.6,
+   "type": "clic",
+   "cible": "Menu « Select… » de la 1re carte -> liste de colonnes (CREATED AT en tête)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 39
+  },
+  {
+   "t": 167.0,
+   "type": "clic",
+   "cible": "Option « Created At » de la liste",
+   "ecran": "menu colonne -> pastille « Product.Created At » ; bandeau auto-connexion à 167.25 : les autres cartes sont connectées",
+   "phrase": 39
+  },
+  {
+   "t": 168.1,
+   "type": "clic",
+   "cible": "« Done » du panneau",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 39,
+   "note": "le panneau se ferme à 168.2"
+  },
+  {
+   "t": 169.0,
+   "type": "clic",
+   "cible": "Bouton « Save » (arrivée 168.75)",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 169.25",
+   "phrase": 39,
+   "t_arrivee": 168.75
+  },
+  {
+   "t": 169.9,
+   "type": "clic",
+   "cible": "Pastille « Created » (arrivée 169.4) -> pop-over : Today, Yesterday, Last Week, Last 7 Days, Last 30 Days, Last Month, Last 3 Months, Last 12 Months, puis « Specific dates… », « Relative dates… », « Duration »",
+   "ecran": "« Delightful Dashboard » (vue) (filtre Category = Doohickey+Gadget)",
+   "phrase": 40,
+   "t_arrivee": 169.4
+  },
+  {
+   "t": 171.0,
+   "type": "survol",
+   "cible": "Liste d'options : curseur sur « Last 12 Months » (170.75-181.5, immobile ; carte survolée 170.25 « Last 7 Days »)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 40,
+   "t_arrivee": 170.75
+  },
+  {
+   "t": 181.6,
+   "type": "clic",
+   "cible": "Option « Last 12 Months »",
+   "ecran": "« Delightful Dashboard » (vue) -> pastille « Previous 12 Months », 5 256 / 2 468 à 182.0 (courbe annuelle)",
+   "phrase": 42,
+   "resultat": "chargement 181.75"
+  },
+  {
+   "t": 182.9,
+   "type": "clic",
+   "cible": "Crayon « Edit dashboard » (infobulle 182.5-183.0, arrivée 182.4)",
+   "ecran": "« Delightful Dashboard » (vue) filtré Previous 12 Months -> édition 183.25",
+   "phrase": 42,
+   "t_arrivee": 182.4,
+   "zoom": 14
+  },
+  {
+   "t": 183.85,
+   "type": "clic",
+   "cible": "Engrenage du filtre « Created » (à droite de la pastille)",
+   "ecran": "« Delightful Dashboard » en mode édition -> panneau Filter settings (Label Created, Filter type Time, Filter operator « All Options »)",
+   "phrase": 42
+  },
+  {
+   "t": 185.2,
+   "type": "clic",
+   "cible": "Menu « Filter operator » (valeur « All Options », arrivée 184.9) -> options : Month and Year, Quarter and Year, Single Date, Date Range, Relative Date",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 42,
+   "t_arrivee": 184.9
+  },
+  {
+   "t": 186.25,
+   "type": "clic",
+   "cible": "Option « Quarter and Year » (survol Month and Year 186.0)",
+   "ecran": "« Delightful Dashboard » en mode édition -> opérateur « Quarter and Year »",
+   "phrase": 42,
+   "note": "le curseur descend ensuite sur « Default value : No default » (186.5-187.0) sans cliquer"
+  },
+  {
+   "t": 187.6,
+   "type": "clic",
+   "cible": "« Done » du panneau",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 42,
+   "note": "fermeture ~187.75"
+  },
+  {
+   "t": 188.8,
+   "type": "clic",
+   "cible": "Bouton « Save » (arrivée 188.6)",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 189.0 (chargement 189.25)",
+   "phrase": 42,
+   "t_arrivee": 188.6
+  },
+  {
+   "t": 190.0,
+   "type": "clic",
+   "cible": "Pastille « Created » (« Previous 12 Months »)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 42,
+   "note": "pop-over trimestre/année visible dès 190.25 : sélecteur d'année « 2024 » + grille Q1 Q2 / Q3 Q4 ; Q1 déjà surligné",
+   "zoom": 15
+  },
+  {
+   "t": 190.75,
+   "type": "clic",
+   "cible": "Menu d'année (2024) -> liste 2024, 2023, 2022, 2021, 2020, 2019",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 43
+  },
+  {
+   "t": 191.25,
+   "type": "clic",
+   "cible": "Année « 2024 » (premier de la liste)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 43
+  },
+  {
+   "t": 192.3,
+   "type": "clic",
+   "cible": "Case « Q2 »",
+   "ecran": "« Delightful Dashboard » (vue) -> pastille « Q2 2024 » ; 1 414 / 615 commandes",
+   "phrase": 43,
+   "note": "courbe réduite à 3 points (avril-juin 2024)"
+  },
+  {
+   "t": 204.8,
+   "type": "survol",
+   "cible": "Curseur monte vers le crayon (204.5-207.5) puis le déplace sur la page (208-212.5) : survol des cartes, aucune action",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 44
+  },
+  {
+   "t": 212.8,
+   "type": "survol",
+   "cible": "Crayon « Edit dashboard » (infobulle 212.75)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 47,
+   "t_arrivee": 212.7
+  },
+  {
+   "t": 213.0,
+   "type": "clic",
+   "cible": "Crayon -> mode édition 213.0",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 47
+  },
+  {
+   "t": 213.5,
+   "type": "clic",
+   "cible": "Entonnoir « Add a filter » (infobulle 213.25-213.5)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 47
+  },
+  {
+   "t": 214.15,
+   "type": "clic",
+   "cible": "Entrée « Text or Category » du menu (survolée à 214.0)",
+   "ecran": "« Delightful Dashboard » en mode édition -> panneau Filter settings (Label « Text »)",
+   "phrase": 47
+  },
+  {
+   "t": 214.7,
+   "type": "saisie",
+   "cible": "Champ « Label » : taper « Title » (début 214.6, fin ~215.4 ; texte « Text » remplacé)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 47,
+   "texte": "Title",
+   "debut": 214.6,
+   "fin": 215.4
+  },
+  {
+   "t": 216.0,
+   "type": "clic",
+   "cible": "Menu « Select… » de la 1re carte (arrivée 215.9)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 47,
+   "t_arrivee": 215.8
+  },
+  {
+   "t": 216.65,
+   "type": "clic",
+   "cible": "Option « Title » de la section PRODUCT (survol Address 216.3, Password 216.3, Ean 216.4, Category 216.5, Title 216.6)",
+   "ecran": "« Delightful Dashboard » en mode édition -> pastille « Product.Title » + bandeau auto-connexion (216.8)",
+   "phrase": 47
+  },
+  {
+   "t": 217.4,
+   "type": "clic",
+   "cible": "Bouton « Save » (cadre « Saving… » à 217.5) ; pas de « Done » séparé visible",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 217.55",
+   "phrase": 47,
+   "note": "le curseur arrive en haut à droite vers 217.35"
+  },
+  {
+   "t": 218.1,
+   "type": "clic",
+   "cible": "Pastille « Title » (arrivée 218.0) -> pop-over : liste de titres de produits à cocher (Aerodynamic Bronze Hat, …)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 47
+  },
+  {
+   "t": 219.0,
+   "type": "survol",
+   "cible": "Liste des titres : curseur sur la pastille ; défilement non montré (218.25-223.0)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 47
+  },
+  {
+   "t": 223.65,
+   "type": "clic",
+   "cible": "Crayon « Edit dashboard » (infobulle 223.5)",
+   "ecran": "« Delightful Dashboard » (vue) -> édition 223.75",
+   "phrase": 48
+  },
+  {
+   "t": 224.8,
+   "type": "clic",
+   "cible": "Engrenage du filtre « Title »",
+   "ecran": "« Delightful Dashboard » en mode édition -> panneau Filter settings (Label Title, Filter type Text or Category, Filter operator « Is »)",
+   "phrase": 48
+  },
+  {
+   "t": 227.2,
+   "type": "clic",
+   "cible": "Menu « Filter operator » (valeur « Is »)",
+   "ecran": "« Delightful Dashboard » en mode édition -> options : Is, Is not, Contains, Does not contain, Starts with, Ends with",
+   "phrase": 49
+  },
+  {
+   "t": 229.3,
+   "type": "clic",
+   "cible": "Option « Contains » (survol Is not 229.0)",
+   "ecran": "« Delightful Dashboard » en mode édition -> opérateur « Contains » ; « How should people filter » passe en « Input box »",
+   "phrase": 50
+  },
+  {
+   "t": 231.0,
+   "type": "clic",
+   "cible": "Bouton « Save » (arrivée 230.75) ; pas de « Done » visible",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 231.2",
+   "phrase": 50,
+   "t_arrivee": 230.7
+  },
+  {
+   "t": 232.4,
+   "type": "clic",
+   "cible": "Pastille « Title » -> pop-over « Contains… » avec champ « Enter some text » et bouton « Add filter »",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 50,
+   "zoom": 16
+  },
+  {
+   "t": 233.0,
+   "type": "saisie",
+   "cible": "Champ du pop-over : taper « shoes » (début 232.95, « sh » 233.25, « shoe » 233.5, fin 233.7)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 51,
+   "texte": "shoes",
+   "debut": 232.95,
+   "fin": 233.7
+  },
+  {
+   "t": 234.85,
+   "type": "clic",
+   "cible": "Bouton « Add filter » (arrivée 234.5)",
+   "ecran": "« Delightful Dashboard » (vue) -> pastille « shoes » ; 39 commandes (anneau 70), courbe à 3 points",
+   "phrase": 51,
+   "t_arrivee": 234.5,
+   "resultat": "chargement 235.0"
+  },
+  {
+   "t": 237.6,
+   "type": "survol",
+   "cible": "Tableau « Orders + Products » : curseur dans le tableau (Incredible Silk Shoes, Synergistic Rubber Shoes…) 237.25-239.0, aucun clic",
+   "ecran": "« Delightful Dashboard » (vue) filtré (Contains shoes)",
+   "phrase": 51,
+   "zoom": 17
+  },
+  {
+   "t": 258.0,
+   "type": "survol",
+   "cible": "Crayon « Edit dashboard » (infobulle 258.25-260.0)",
+   "ecran": "« Delightful Dashboard » (vue) (filtres Category vide, Created = Q2 2024, Title « shoes »)",
+   "phrase": 55,
+   "t_arrivee": 258.0
+  },
+  {
+   "t": 260.15,
+   "type": "clic",
+   "cible": "Crayon -> mode édition 260.25",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 56
+  },
+  {
+   "t": 261.35,
+   "type": "clic",
+   "cible": "Engrenage du filtre « Category » (arrivée 261.0)",
+   "ecran": "« Delightful Dashboard » en mode édition -> panneau Filter settings (Category) ; voix 261.36",
+   "phrase": 56,
+   "t_arrivee": 261.0
+  },
+  {
+   "t": 264.6,
+   "type": "clic",
+   "cible": "Option radio « A single value » de « People can pick » (arrivée 264.4 ; avant : Multiple values)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 57
+  },
+  {
+   "t": 267.9,
+   "type": "clic",
+   "cible": "Interrupteur « Always require a value » (arrivée 267.5) -> libellé « Default value (required) »",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 57,
+   "note": "le panneau défile (266.5-267.0) ; texte « Disconnect from cards » apparaît"
+  },
+  {
+   "t": 270.25,
+   "type": "clic",
+   "cible": "Menu « Default value » (« No default », arrivée 269.9) -> liste Doohickey, Gadget, Gizmo, Widget + champ de recherche + bouton « Update filter »",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 58,
+   "t_arrivee": 269.9
+  },
+  {
+   "t": 271.4,
+   "type": "clic",
+   "cible": "Une valeur de la liste (2e ou 3e entrée, surlignée à 271.25-271.5 ; voir doute)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 58
+  },
+  {
+   "t": 271.65,
+   "type": "clic",
+   "cible": "Bouton « Update filter » (arrivée 271.55)",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 58,
+   "note": "le menu se ferme ~271.8"
+  },
+  {
+   "t": 272.4,
+   "type": "clic",
+   "cible": "« Done » du panneau",
+   "ecran": "« Delightful Dashboard » en mode édition",
+   "phrase": 58,
+   "note": "fermeture ~272.5"
+  },
+  {
+   "t": 273.4,
+   "type": "clic",
+   "cible": "Bouton « Save » (arrivée 273.2)",
+   "ecran": "« Delightful Dashboard » en mode édition -> sortie d'édition 273.5",
+   "phrase": 59,
+   "t_arrivee": 273.2
+  },
+  {
+   "t": 274.25,
+   "type": "survol",
+   "cible": "Pastille « Category » : infobulle (274.25-274.75, « Required » probable) ; les cartes se rechargent (274.75), scalaire 19",
+   "ecran": "« Delightful Dashboard » (vue) : Category valeur unique par défaut",
+   "phrase": 59
+  },
+  {
+   "t": 275.0,
+   "type": "clic",
+   "cible": "Pastille « Category » -> liste à sélection unique (cases/lignes ; survol 275.5-278.0)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 60
+  },
+  {
+   "t": 278.0,
+   "type": "clic",
+   "cible": "Une autre valeur de la liste (surlignée 275.5-278.0, clic ~278.1 sur le bouton de validation « Update filter »)",
+   "ecran": "« Delightful Dashboard » (vue) -> scalaire 35 à 278.75",
+   "phrase": 60,
+   "resultat": "chargement 278.25-278.5"
+  },
+  {
+   "t": 279.3,
+   "type": "clic",
+   "cible": "Pastille « Category » à nouveau, ouvre la liste (279.25-281.5), curseur descend dans la liste (280.5-281.25) puis disparaît à 281.5 (échap/clic hors liste)",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 61,
+   "note": "pas de bouton « supprimer » dans la liste (filtre requis)"
+  },
+  {
+   "t": 284.4,
+   "type": "attente",
+   "cible": "Fin des manipulations : curseur au repos à gauche (~(380,100)×6) ; voix résume les possibilités",
+   "ecran": "« Delightful Dashboard » (vue)",
+   "phrase": 61
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente|defilement, cible (libelle EN exact + position px 1920x1078 quand mesurable), ecran, phrase (indice dans phrases[]), zoom? (indice 1-based dans zooms[])} ; t = instant d'arrivee du curseur (survol) ou de clic (clic) dans l'original, mesure a 4 i/s (+-0.25 s) ; t_arrivee = arrivee du curseur quand l'original marque un temps avant de cliquer. phrases[].texte_en corrige quand corrige_depuis_whisper=true ; transcription_en.json reste brute.",
+ "zooms_detail": [
+  {
+   "entree": [
+    8.6,
+    9.2
+   ],
+   "sortie": [
+    21.1,
+    21.7
+   ],
+   "phases": [
+    {
+     "de": 9.1,
+     "a": 16.5,
+     "facteur": 1.982,
+     "point_fixe_px": [
+      621,
+      239
+     ]
+    },
+    {
+     "de": 17.3,
+     "a": 21.1,
+     "facteur": 1.987,
+     "point_fixe_px": [
+      739,
+      563
+     ]
+    }
+   ],
+   "phrase": "1-4",
+   "contenu": "ligne de filtres de l'exemple, puis pop-over du filtre de date"
+  },
+  {
+   "entree": [
+    22.8,
+    23.5
+   ],
+   "sortie": [
+    26.4,
+    26.9
+   ],
+   "phases": [
+    {
+     "de": 23.5,
+     "a": 24.0,
+     "facteur": 3.374,
+     "point_fixe_px": [
+      1386,
+      454
+     ]
+    },
+    {
+     "de": 24.6,
+     "a": 26.4,
+     "facteur": 2.796,
+     "point_fixe_px": [
+      1187,
+      766
+     ]
+    }
+   ],
+   "phrase": "6",
+   "contenu": "carte combo Revenu/commandes en haut à droite puis zone basse (graphique)"
+  },
+  {
+   "entree": [
+    28.8,
+    29.4
+   ],
+   "sortie": [
+    32.4,
+    32.7
+   ],
+   "phases": [
+    {
+     "de": 29.4,
+     "a": 32.4,
+     "facteur": 1.994,
+     "point_fixe_px": [
+      866,
+      257
+     ]
+    }
+   ],
+   "phrase": "9-10",
+   "contenu": "filtre Category (liste de cases)"
+  },
+  {
+   "entree": [
+    34.5,
+    35.0
+   ],
+   "sortie": [
+    36.7,
+    37.2
+   ],
+   "phases": [
+    {
+     "de": 35.0,
+     "a": 36.7,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      720,
+      555
+     ]
+    }
+   ],
+   "phrase": "11",
+   "contenu": "graphique en barres empilées (2 catégories seulement)"
+  },
+  {
+   "entree": [
+    38.1,
+    38.6
+   ],
+   "sortie": [
+    44.1,
+    44.5
+   ],
+   "phases": [
+    {
+     "de": 38.6,
+     "a": 44.1,
+     "facteur": 1.531,
+     "point_fixe_px": [
+      993,
+      612
+     ]
+    }
+   ],
+   "phrase": "12",
+   "contenu": "vue élargie des cartes du bas (non vérifiée en détail)"
+  },
+  {
+   "entree": [
+    55.6,
+    56.1
+   ],
+   "sortie": [
+    61.6,
+    61.9
+   ],
+   "phases": [
+    {
+     "de": 56.1,
+     "a": 56.7,
+     "facteur": 1.991,
+     "point_fixe_px": [
+      532,
+      116
+     ]
+    },
+    {
+     "de": 57.3,
+     "a": 61.6,
+     "facteur": 2.735,
+     "point_fixe_px": [
+      440,
+      535
+     ]
+    }
+   ],
+   "phrase": "17-18",
+   "contenu": "onglet Demographics puis carte « Revenue by state » (Californie seule)"
+  },
+  {
+   "entree": [
+    77.1,
+    77.7
+   ],
+   "sortie": [
+    88.5,
+    88.9
+   ],
+   "phases": [
+    {
+     "de": 77.7,
+     "a": 79.1,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      1548,
+      106
+     ]
+    },
+    {
+     "de": 79.1,
+     "a": 81.3,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      1548,
+      7
+     ]
+    },
+    {
+     "de": 81.7,
+     "a": 85.4,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      1573,
+      260
+     ]
+    },
+    {
+     "de": 85.6,
+     "a": 86.2,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      1573,
+      231
+     ]
+    },
+    {
+     "de": 86.6,
+     "a": 88.5,
+     "facteur": 1.997,
+     "point_fixe_px": [
+      1560,
+      504
+     ]
+    }
+   ],
+   "phrase": "20-21",
+   "contenu": "barre d'outils d'édition, menu « What do you want to filter? » (suit le menu)"
+  },
+  {
+   "entree": [
+    90.5,
+    91.0
+   ],
+   "sortie": [
+    92.6,
+    93.1
+   ],
+   "phases": [
+    {
+     "de": 91.0,
+     "a": 92.6,
+     "facteur": 1.999,
+     "point_fixe_px": [
+      1573,
+      277
+     ]
+    }
+   ],
+   "phrase": "23",
+   "contenu": "champ Label du panneau « Filter settings »"
+  },
+  {
+   "entree": [
+    100.1,
+    100.6
+   ],
+   "sortie": [
+    101.7,
+    102.2
+   ],
+   "phases": [
+    {
+     "de": 100.6,
+     "a": 101.7,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      345,
+      849
+     ]
+    }
+   ],
+   "phrase": "26",
+   "contenu": "menu « Column to filter on » de la 1re carte"
+  },
+  {
+   "entree": [
+    104.3,
+    104.9
+   ],
+   "sortie": [
+    107.3,
+    107.8
+   ],
+   "phases": [
+    {
+     "de": 104.9,
+     "a": 107.3,
+     "facteur": 1.997,
+     "point_fixe_px": [
+      420,
+      493
+     ]
+    }
+   ],
+   "phrase": "27",
+   "contenu": "pastilles Product.Category des autres cartes (auto-connexion)"
+  },
+  {
+   "entree": [
+    107.9,
+    108.5
+   ],
+   "sortie": [
+    110.6,
+    111.1
+   ],
+   "phases": [
+    {
+     "de": 108.5,
+     "a": 110.6,
+     "facteur": 1.994,
+     "point_fixe_px": [
+      346,
+      967
+     ]
+    }
+   ],
+   "phrase": "27-28",
+   "contenu": "bandeau « This filter has been auto-connected… Undo auto-connection »"
+  },
+  {
+   "entree": [
+    137.5,
+    138.0
+   ],
+   "sortie": [
+    142.5,
+    143.0
+   ],
+   "phases": [
+    {
+     "de": 138.0,
+     "a": 142.5,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      575,
+      452
+     ]
+    }
+   ],
+   "phrase": "35-36",
+   "contenu": "carte anneau Doohickey seul"
+  },
+  {
+   "entree": [
+    147.0,
+    147.5
+   ],
+   "sortie": [
+    149.1,
+    149.5
+   ],
+   "phases": [
+    {
+     "de": 147.5,
+     "a": 148.1,
+     "facteur": 1.975,
+     "point_fixe_px": [
+      1069,
+      128
+     ]
+    },
+    {
+     "de": 148.6,
+     "a": 149.1,
+     "facteur": 1.966,
+     "point_fixe_px": [
+      497,
+      121
+     ]
+    }
+   ],
+   "phrase": "37",
+   "contenu": "crayon puis engrenage du filtre Category"
+  },
+  {
+   "entree": [
+    182.7,
+    183.3
+   ],
+   "sortie": [
+    187.6,
+    188.2
+   ],
+   "phases": [
+    {
+     "de": 183.2,
+     "a": 183.5,
+     "facteur": 2.057,
+     "point_fixe_px": [
+      1091,
+      174
+     ]
+    },
+    {
+     "de": 184.0,
+     "a": 185.1,
+     "facteur": 2.172,
+     "point_fixe_px": [
+      907,
+      295
+     ]
+    },
+    {
+     "de": 185.3,
+     "a": 187.1,
+     "facteur": 2.163,
+     "point_fixe_px": [
+      961,
+      346
+     ]
+    }
+   ],
+   "phrase": "43-44",
+   "contenu": "engrenage du filtre « Created » puis « Filter operator »"
+  },
+  {
+   "entree": [
+    190.1,
+    190.7
+   ],
+   "sortie": [
+    192.9,
+    193.4
+   ],
+   "phases": [
+    {
+     "de": 190.6,
+     "a": 192.9,
+     "facteur": 2.002,
+     "point_fixe_px": [
+      552,
+      205
+     ]
+    }
+   ],
+   "phrase": "45",
+   "contenu": "sélecteur Trimestre et année du filtre Created"
+  },
+  {
+   "entree": [
+    232.2,
+    232.7
+   ],
+   "sortie": [
+    235.1,
+    235.6
+   ],
+   "phases": [
+    {
+     "de": 232.7,
+     "a": 235.1,
+     "facteur": 2.01,
+     "point_fixe_px": [
+      1056,
+      183
+     ]
+    }
+   ],
+   "phrase": "52-53",
+   "contenu": "pop-over « Contains… » du filtre Title"
+  },
+  {
+   "entree": [
+    237.2,
+    237.8
+   ],
+   "sortie": [
+    239.0,
+    239.5
+   ],
+   "phases": [
+    {
+     "de": 237.8,
+     "a": 239.0,
+     "facteur": 2.012,
+     "point_fixe_px": [
+      735,
+      457
+     ]
+    }
+   ],
+   "phrase": "54",
+   "contenu": "tableau Orders + Products filtré sur « shoes »"
+  }
+ ],
+ "zooms_note": "Les 16 plages de detecter_zooms.py ont ete verifiees, chaque plage etant suivie image a image (ORB + similitude, 10 i/s) : facteur ~2,00 presque partout, mais le point fixe BOUGE a l'interieur de plusieurs plages (panoramique de la camera : zooms 1, 2, 6, 7, 13, 12) -> 'phases'. Le 17e 'zoom' de l'outil (289-299) est FAUX : c'est le fondu de fin (fenetre disparue, logo Metabase), il est retire. Les 2 'fondus' [100.2-102.1] et [108.1-111.0] de l'outil sont aussi FAUX (ce sont des zooms x2 pendant lesquels le bord gauche sort du cadre) : retires de 'fondus'. centres_fenetre = point fixe de la 1re phase normalise dans fenetre_ref (convention de l'outil) ; privilegier les points fixes en px (zooms_detail). Face cam : bulle ronde constante, jamais plein cadre. Fenetre visible au repos mesuree sur l'image 70 s : x 231-1689, y 114-962 (1458x848), voir fenetre_visible_px.",
+ "fenetre_visible_px": [
+  231,
+  114,
+  1458,
+  848
+ ],
+ "fondus_note": "Un seul vrai fondu : la fenetre disparait entre 288.9 et 289.1 (fond uni + bulle face cam), logo Metabase en points qui apparait de ~294.3 a 299.3.",
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Tableau de bord d'exemple « E-commerce insights » (Our analytics > Examples), lecture seule",
+  "description": "Dès la 1re image (pas de carte titre) : fenêtre Metabase (x 231-1689, y 114-962) sur fond bleu très pâle, avec barre supérieure (menu, logo, « Search », bouton bleu « + New », engrenage). Titre « E-commerce insights », onglets « Overview » (actif), « Portfolio performance », « Demographics », puis une ligne de 4 widgets de filtre VIDES : « Vendor », « Date Range », « Category », « Location ». Section « Overall business health » : 3 scalaires avec tendance (« Revenue per quarter » 123,889.6 Q2 2024 +11.49% vs previous quarter ; « Discount given per quarter » $706.88 -13.19% ; « Unique customers per month » 91 Aug 2024 +16.67%, previous month 78), « 69,540 Number of orders » ; jauge « Revenue goal for this quarter » $132,631.24 (objectif $250,000) ; graphique combiné « Revenue and orders over time » (barres + ligne, vert/violet) ; « Value of orders over time (before taxes) » (barres empilées par catégorie) ; tableau « Orders according to sources per quarter » (affiliate/facebook/google, couleurs rouge-vert). Bulle face cam ronde (~270 px, centre ~(1726,892)) en bas à droite, constante jusqu'à 289.",
+  "curseur": "absent jusqu'à ~15.4"
+ },
+ "objets_existants": {
+  "note": "Deux objets à disposer. (A) Le tableau de bord d'exemple « E-commerce insights » est un tableau de bord d'EXEMPLE de Metabase (collection Examples, base « Sample Database »/version cloud), probablement absent de Metabase 0.65 auto-hébergé : à RECRÉER avec des cartes simplifiées pour la 1re partie (0-65 s), ou à remplacer par le tableau (B) si le scénario le permet. (B) « Delightful Dashboard » : 4 cartes sur la Sample Database, à créer par API.",
+  "collection": "Our analytics (racine) ; l'exemple est dans « Examples »",
+  "A_E-commerce_insights": {
+   "onglets": [
+    "Overview",
+    "Portfolio performance",
+    "Demographics"
+   ],
+   "filtres": [
+    {
+     "nom": "Vendor",
+     "type": "Text or Category"
+    },
+    {
+     "nom": "Date Range",
+     "type": "Date range (Date picker)",
+     "cartes": "Created At de Orders"
+    },
+    {
+     "nom": "Category",
+     "type": "Text or Category",
+     "operateur": "Is",
+     "valeurs": "Doohickey, Gadget, Gizmo, Widget (liste de cases avec recherche « Search the list »)"
+    },
+    {
+     "nom": "Location",
+     "type": "Location (State)",
+     "valeurs": "états US, « CA » utilisé"
+    }
+   ],
+   "cartes_overview": [
+    {
+     "titre": "Revenue per quarter",
+     "viz": "scalar avec tendance (vs previous quarter)",
+     "valeur_avant": "123,889.6 (Q2 2024), +11.49%"
+    },
+    {
+     "titre": "Discount given per quarter",
+     "viz": "scalar avec tendance",
+     "valeur_avant": "$706.88 (Q2 2024), -13.19%"
+    },
+    {
+     "titre": "Unique customers per month",
+     "viz": "scalar avec tendance",
+     "valeur_avant": "91 (Aug 2024), +16.67%, previous month 78"
+    },
+    {
+     "titre": "Number of orders",
+     "viz": "scalar",
+     "valeur_avant": "69,540"
+    },
+    {
+     "titre": "Revenue goal for this quarter",
+     "viz": "jauge/progress barre verte",
+     "objectif": "$250,000",
+     "valeur_apres_date": "$94,696.72",
+     "avant": "$132,631.24"
+    },
+    {
+     "titre": "Revenue and orders over time",
+     "viz": "combo barres (Revenue, violet) + ligne (Number of orders, vert)",
+     "avant": "mois depuis 2022-2023, ~36 barres",
+     "apres_date": "3 barres June/July/August 2024"
+    },
+    {
+     "titre": "Value of orders over time (before taxes)",
+     "viz": "barres empilées par Product Category (Doohickey/Gadget/Gizmo/Widget), axe « Quarter-Year » puis mois",
+     "apres_category": "2 séries seulement (Doohickey, Gizmo)"
+    },
+    {
+     "titre": "Orders according to sources per quarter",
+     "viz": "table pivot (Created At: Quarter × source Affiliate/Facebook/Google, mise en forme couleur rouge→vert)"
+    }
+   ],
+   "cartes_demographics": [
+    {
+     "titre": "Revenue by state",
+     "viz": "carte des États-Unis (région), Californie seule colorée après filtre CA"
+    },
+    {
+     "titre": "Buyers by age group",
+     "viz": "barres (groupes d'âge)"
+    },
+    {
+     "titre": "Age insights breakdowns",
+     "viz": "2 graphiques en barres vertes (sections « Who and where are our customers » / « Age insights breakdowns »)"
+    }
+   ],
+   "mapping": "tous les filtres connectés à Product.Category / Orders.Created At / User.State des cartes concernées"
+  },
+  "B_Delightful_Dashboard": {
+   "nom": "Delightful Dashboard",
+   "collection": "Our analytics",
+   "onglets": "aucun (un seul onglet « Tab 1 » dans l'édition) ",
+   "filtres_au_depart": [],
+   "grille": "18 colonnes ; fenêtre au repos 231-1689 px ; cartes en pixels de la vidéo",
+   "cartes": [
+    {
+     "titre": "Count of Orders by Category",
+     "viz": "Pie/donut (anneau) avec légende Doohickey/Gadget/Gizmo/Widget, total 18,760 au centre (« TOTAL »)",
+     "source": "Orders (jointure Products)",
+     "metrique": "Count",
+     "regroupement": "Product > Category",
+     "position_px": "x 396-812, y 262-550 environ",
+     "pourcentages": "Doohickey 21%, Gadget 26%, Gizmo 26%, Widget 27%"
+    },
+    {
+     "titre": "Count of Orders",
+     "viz": "scalar 18,760, sous-titre « Count of Orders »",
+     "source": "Orders",
+     "metrique": "Count",
+     "regroupement": "aucun",
+     "position_px": "x 396-812, y 558-650 (sous l'anneau)",
+     "note": "le titre visible est le nom de la carte, la valeur est 18,760"
+    },
+    {
+     "titre": "Sum of Order Quantity by Created Month",
+     "viz": "courbe verte avec points, axe X « Created At » (January 2023… January 2026), axe Y « Sum of Quantity » 0-4,000",
+     "source": "Orders",
+     "metrique": "Sum of Quantity",
+     "regroupement": "Created At : Month",
+     "position_px": "x 819-1517, y 262-648"
+    },
+    {
+     "titre": "Orders + Products",
+     "viz": "table (colonnes ID, Created At, Products → Title, Products → Category, Quantity, Subtotal, Tax, Total, Discount ($)), lignes triées par ID",
+     "source": "Orders joint Products (jointure incluse dans la question ; colonnes Products → …)",
+     "filtres": "aucun",
+     "position_px": "x 396-1517, y 656-960 (coupée par le bas de la fenêtre)",
+     "exemple_lignes": "ID 1 February 11, 2025 9:40 PM Awesome Concrete Shoes Widget qty 2 sub 37.65 tax 2.07 total 39.72 ; ID 2 May 15, 2024 Mediocre Wooden Bench Gizmo 3 110.93 6.1 117.03 ; ID 3 December 6, 2025 Fantastic Wool Shirt Gadget 2 52.72 2.9 49.21 discount 6.42"
+    }
+   ],
+   "contraintes_donnees": "avec filtre Created = Q2 2024 (avril-juin 2024) la vidéo affiche 1,414 (anneau) et 615 (scalaire) ; le tableau contient des produits dont le titre contient « Shoes » (Incredible Silk Shoes, Synergistic Rubber Shoes, Heavy-Duty Wool Shoes ?…) : prévoir des données où « shoes » donne des lignes dans cette période.",
+   "creation": "Les filtres Category, Created, Title sont AJOUTÉS pendant la vidéo : ne pas les créer au départ."
+  }
+ },
+ "donnees": {
+  "exemple_ecommerce": {
+   "avant": {
+    "Revenue per quarter": "123,889.6",
+    "Discount given per quarter": "$706.88",
+    "Unique customers per month": 91,
+    "Number of orders": "69,540",
+    "Revenue goal": "$132,631.24 / $250,000"
+   },
+   "date_range": {
+    "saisie": "06/01/2024 (fin 09/04/2024, par défaut = 4 septembre 2024)",
+    "apres": {
+     "Revenue per quarter": "41,301.88 (N/A vs previous quarter)",
+     "Discount given per quarter": "$201.27",
+     "Unique customers per month": 91,
+     "Number of orders": "9,513",
+     "Revenue goal": "$94,696.72",
+     "graphique": "3 barres June/July/August 2024"
+    }
+   },
+   "category": {
+    "valeurs": [
+     "Doohickey",
+     "Gizmo"
+    ],
+    "Number of orders": "4,089"
+   },
+   "location": {
+    "valeur": "CA",
+    "apres": {
+     "Revenue per quarter": "503.05",
+     "Discount": "$3.79",
+     "Unique customers": 1,
+     "Number of orders": 163
+    }
+   }
+  },
+  "delightful": {
+   "sans_filtre": {
+    "anneau_total": "18,760",
+    "scalaire": "18,760"
+   },
+   "category_Doohickey": {
+    "anneau": "3,976 (anneau vert plein, 1 seule légende Doohickey)",
+    "scalaire": "3,976"
+   },
+   "apres_deconnexion_anneau_et_category=Doohickey+Gadget": {
+    "scalaire": "8,915",
+    "anneau": "18,760 (4 catégories)"
+   },
+   "created_Previous 12 Months": {
+    "anneau": "5,256",
+    "scalaire": "2,468"
+   },
+   "created_Q2 2024": {
+    "anneau": "1,414",
+    "scalaire": "615",
+    "courbe": "3 points avril-juin 2024"
+   },
+   "title_contains_shoes (Created Q2 2024)": {
+    "anneau": "70",
+    "scalaire": "39",
+    "tableau": "8 lignes visibles : Incredible Silk Shoes (Gadget), Synergistic Rubber Shoes (Gadget)…"
+   },
+   "category_requis_valeur_unique": "scalaire 19 puis 35 selon la valeur choisie (275-279 s) ; la valeur exacte (Gadget/Gizmo) est à confirmer à l'exécution",
+   "dates_ecran": "données 2023-2026 (la base d'exemple 0.65 suit la date du jour) : la vidéo montre 2024 pour Q2 2024"
+  }
+ },
+ "notes_version": [
+  "Version filmée probablement 0.5x/0.6x (cloud) : barre d'outils d'édition « + (Add heading ou text), T (Add text), lien (Link), (Add section), entonnoir (Add a filter) » ; en 0.65 vérifier les libellés FR (« Ajouter un filtre », « Ajouter un en-tête »).",
+  "Menu « What do you want to filter? » (5 entrées avec sous-titres) : Time (« Date range, relative date, time of day, etc. »), Location (« City, State, Country, ZIP code. »), ID (« User ID, Product ID, Event ID, etc. »), Number (« Subtotal, Age, Price, Quantity, etc. »), Text or Category (« Name, Rating, Description, etc. »). À comparer avec 0.65.",
+  "Panneau « Filter settings » / « Linked filters » (deux onglets) : Label, Filter type, Filter operator, « How should people filter on this column? » (Dropdown list / Search box / Input box, lien « Edit »), « People can pick » (Multiple values / A single value), « Default value », « Always require a value » (« When enabled, people can change the value or reset it, but can't clear it entirely. »), « Disconnect from cards », « Remove ». Vérifier en 0.65 (ordre, libellés, présence de « Linked filters »).",
+  "Pastilles de connexion : « Column to filter on » + « Select… » / « Product.Category ×, + toast « This filter has been auto-connected with questions with the same field. Undo auto-connection ».",
+  "Types de filtre Time : opérateurs « All Options », « Month and Year », « Quarter and Year », « Single Date », « Date Range », « Relative Date » ; widget Time : liste Today, Yesterday, Last Week, Last 7 Days, Last 30 Days, Last Month, Last 3 Months, Last 12 Months, Specific dates…, Relative dates…, Duration ; pastille résultat « Previous 12 Months ».",
+  "Filtre « Date Range » de l'exemple : pop-over avec deux champs texte (MM/DD/YYYY), calendrier du mois, « Add a time », bouton « Add filter ». Le widget d'un filtre Time en 0.65 est différent (sélecteur de plage de dates style Mantine) : à adapter.",
+  "Sélecteur Quarter and Year : liste d'année déroulante (2024…2019) + grille Q1-Q4 ; pastille « Q2 2024 ».",
+  "Filtre texte « Contains » : pop-over « Contains… » avec champ « Enter some text » et bouton « Add filter » ; pastille « shoes ». Menu opérateurs : Is, Is not, Contains, Does not contain, Starts with, Ends with.",
+  "Pas de bouton « Done » identifié dans le panneau latéral du filtre ; la fermeture est un clic ailleurs/« Done » (à vérifier en 0.65 par --explore) ; sur certains passages le « Save » est cliqué directement.",
+  "Bandeau d'édition bleu « You're editing this dashboard. » avec « Cancel » et « Save » (ici « Save » en haut à droite).",
+  "En 0.65 : tooltips « Edit dashboard » (crayon), « Add a filter » ; vérifier icône « Edit » du tableau de bord (menu ... ?)."
+ ],
+ "hors_metabase": {
+  "bulle_face_cam": {
+   "debut": 0.0,
+   "fin": 288.9,
+   "description": "Disque ~270 px, centre ~(1726,892) (x 1590-1862, y 757-1027), chevauche le coin bas-droit de la fenêtre ; constante, présente de 0 à 299.3 (reste sur le fond uni de fin). Jamais plein cadre."
+  },
+  "carte_titre": "AUCUNE : la vidéo démarre directement sur le tableau de bord d'exemple.",
+  "coupes": [
+   {
+    "t": 65.6,
+    "description": "coupe/transition entre l'exemple Demographics et le « Delightful Dashboard » (fondu court 65.5-65.75)"
+   },
+   {
+    "t": 143.0,
+    "description": "zoom de sortie, pas de coupe"
+   }
+  ],
+  "fondu_fin": {
+   "debut": 288.9,
+   "fin": 289.1,
+   "description": "la fenêtre disparaît d'un coup, fond uni bleu pâle (235,245,249) + bulle face cam"
+  },
+  "carte_fin": {
+   "debut": 289.1,
+   "fin": 299.3,
+   "description": "fond uni bleu pâle, logo Metabase en points bleus apparaissant en fondu vers 294.3 et fixe au centre (~(960,540)) ; voix 284.4-298.98 couvre la dernière partie"
+  },
+  "incrustations": "aucune (pas de sous-titres, pas de flèches)"
+ },
+ "mesure": {
+  "methode": "Planches 2 s (non utilisées pour dater), puis tuiles à 4 i/s autour de chaque action (±0,25 s), zooms suivis image à image (ORB, 10 i/s) pour facteur et point fixe. Coordonnées px de la vidéo 1920x1078 ; les positions des widgets de l'exemple sont reconstruites depuis l'image zoomée (conversion par le point fixe).",
+  "doutes": [
+   "Positions px des éléments en mode édition : approximatives (non mesurées une par une).",
+   "Valeur par défaut choisie 270-272 s et valeurs choisies 275-279 s : valeur exacte non lisible (19 puis 35 commandes).",
+   "Zoom 5 (38-44 s) : contenu non vérifié en détail.",
+   "Clic « Done » (124.45, 152.4, 168.1, 187.6, 272.4) : bouton non visible, daté par la fermeture du panneau.",
+   "Valeurs de la 4e série (Category=Doohickey+Gizmo) : 14,602.95 ? lecture floue ; seul 4,089 commandes est sûr.",
+   "Le tableau de bord d'exemple « E-commerce insights » est un objet cloud ; son contenu exact (cartes, valeurs) est approximatif."
+  ]
+ },
+ "scenes_proposees": [
+  {
+   "nom": "partie_1_exemple",
+   "debut": 0.0,
+   "fin": 65.6,
+   "contenu": "Tableau de bord d'exemple « E-commerce insights » : filtre Date Range (06/01/2024), Category (Doohickey+Gizmo), Location (CA), onglet Demographics.",
+   "etat_depart": "Exemple sans filtre, onglet Overview, 4 widgets vides.",
+   "etat_fin": "Exemple filtré (Date Range + Category + Location CA), onglet Demographics affiché, carte « Revenue by state » avec Californie."
+  },
+  {
+   "nom": "partie_2_creer_filtre_categorie",
+   "debut": 65.6,
+   "fin": 156.8,
+   "contenu": "« Delightful Dashboard » : édition, ajout du filtre Text or Category « Category », connexion carte par carte (auto-connexion + carte « Orders + Products »), Done, Save, choix de Doohickey, déconnexion de la carte anneau, choix Doohickey+Gadget.",
+   "etat_depart": "Delightful Dashboard sans filtre (4 cartes, anneau 18,760).",
+   "etat_fin": "Filtre Category (Doohickey+Gadget), anneau déconnecté (18,760), scalaire 8,915."
+  },
+  {
+   "nom": "partie_3_filtre_de_date",
+   "debut": 156.8,
+   "fin": 212.5,
+   "contenu": "Ajout d'un filtre Time « Created » (colonnes Created At), essai « Previous 12 Months », réglage Filter operator « Quarter and Year », choix Q2 2024.",
+   "etat_depart": "Delightful Dashboard + filtre Category (Doohickey+Gadget).",
+   "etat_fin": "Filtre Created = Q2 2024 (1,414 / 615)."
+  },
+  {
+   "nom": "partie_4_reglages_avances",
+   "debut": 212.5,
+   "fin": 289.1,
+   "contenu": "Ajout du filtre « Title » (Text or Category), opérateur « Contains », saisie « shoes » ; Category en valeur unique requise avec valeur par défaut ; carte de fin.",
+   "etat_depart": "Delightful Dashboard + Category + Created Q2 2024.",
+   "etat_fin": "Category valeur unique requise (sans bouton pour retirer), Created Q2 2024, Title shoes ; fin 289.1-299.3 fond uni + logo."
+  }
+ ]
+}
