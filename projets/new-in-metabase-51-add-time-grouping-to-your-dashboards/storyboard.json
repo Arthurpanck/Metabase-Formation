@@ -25,7 +25,9 @@
   {
    "t": 22.72,
    "fin": 28.74,
-   "texte_en": "You just edit the dashboard, edit time group and parameter, and pick the cards to connect it to."
+   "texte_en": "You just edit the dashboard, add a time grouping parameter, and pick the cards to connect it to.",
+   "corrige_depuis_whisper": true,
+   "whisper_brut": "You just edit the dashboard, edit time group and parameter, and pick the cards to connect it to."
   },
   {
    "t": 31.76,
@@ -42,10 +44,10 @@
  "centres_fenetre": [],
  "fondus": [],
  "fenetre_ref": [
-  180,
-  112,
-  1560,
-  836
+  209,
+  118,
+  1502,
+  845
  ],
  "changements_ecran": [
   7.0,
@@ -54,6 +56,394 @@
   30.0,
   31.0
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "survol",
+   "cible": "curseur au repos à droite du tableau (≈1730,250 px)",
+   "ecran": "Dashboard E-commerce insights, mois",
+   "phrase": 0
+  },
+  {
+   "t": 4.7,
+   "type": "defilement",
+   "cible": "défilement vers le bas du tableau de bord jusqu'au tableau croisé 'Orders according to sources' puis aux 2 cartes du bas (fin ≈5.4)",
+   "ecran": "idem",
+   "phrase": 1
+  },
+  {
+   "t": 6.3,
+   "type": "defilement",
+   "cible": "retour en haut du tableau de bord (fin ≈6.9)",
+   "ecran": "idem",
+   "phrase": 1
+  },
+  {
+   "t": 9.25,
+   "type": "survol",
+   "cible": "filtre 'Time interval' (puce, en haut à gauche du tableau, x≈507-663, y≈247-283 px) : curseur main arrive sur 'Month'",
+   "ecran": "idem",
+   "phrase": 2,
+   "t_arrivee": 9.25
+  },
+  {
+   "t": 11.6,
+   "type": "clic",
+   "cible": "filtre 'Time interval' (puce, en haut à gauche du tableau, x≈507-663, y≈247-283 px) -> menu : Minute, Hour, Day, Week, Month (sélectionné), Quarter, Year, More...",
+   "ecran": "menu ouvert",
+   "phrase": 2
+  },
+  {
+   "t": 16.0,
+   "type": "survol",
+   "cible": "entrée 'Quarter' du menu (x≈540,y≈483 px), passage par Week/Day à 15.75",
+   "ecran": "menu ouvert",
+   "phrase": 2
+  },
+  {
+   "t": 16.4,
+   "type": "clic",
+   "cible": "entrée 'Quarter' -> chargement 16.5, graphiques en trimestres, Revenue 132,631.24 Q3 2024",
+   "ecran": "trimestre",
+   "phrase": 2
+  },
+  {
+   "t": 17.6,
+   "type": "clic",
+   "cible": "filtre 'Time interval' (puce, en haut à gauche du tableau, x≈507-663, y≈247-283 px) (survol 17.25, menu ouvert 17.75)",
+   "ecran": "menu ouvert",
+   "phrase": 2
+  },
+  {
+   "t": 18.2,
+   "type": "clic",
+   "cible": "entrée 'Year' (x≈540,y≈516 px) -> chargement 18.25, 2022/2023/2024, Revenue 256,520.85",
+   "ecran": "année",
+   "phrase": 2
+  },
+  {
+   "t": 19.3,
+   "type": "clic",
+   "cible": "filtre 'Time interval' (puce, en haut à gauche du tableau, x≈507-663, y≈247-283 px) (menu ouvert 19.5)",
+   "ecran": "menu ouvert",
+   "phrase": 3
+  },
+  {
+   "t": 19.7,
+   "type": "clic",
+   "cible": "entrée 'Week' (x≈540,y≈413 px) -> chargement 19.75, Revenue 3,154.81 'Sep 29 - Oct 5, 2024'",
+   "ecran": "semaine",
+   "phrase": 3
+  },
+  {
+   "t": 20.9,
+   "type": "defilement",
+   "cible": "défilement vers le bas jusqu'au tableau (Created At: Week) et cartes du bas, curseur sur le titre 'Orders according to sources' (21.9), retour en haut vers 22.6",
+   "ecran": "semaine, défilé",
+   "phrase": 3
+  },
+  {
+   "t": 22.9,
+   "type": "coupe",
+   "cible": "COUPURE de montage : retour au tableau de bord SANS filtre, mois, onglet 'Overview'",
+   "ecran": "dashboard sans filtre",
+   "phrase": 4
+  },
+  {
+   "t": 23.0,
+   "type": "survol",
+   "cible": "bouton crayon 'Edit dashboard' (haut droite, ≈1196,197 px), infobulle 'Edit dashboard'",
+   "ecran": "vue",
+   "phrase": 4
+  },
+  {
+   "t": 23.6,
+   "type": "clic",
+   "cible": "crayon -> mode édition (barre bleue 'You're editing this dashboard.' Cancel / Save, onglet 'Overview')",
+   "ecran": "édition",
+   "phrase": 4
+  },
+  {
+   "t": 24.25,
+   "type": "survol",
+   "cible": "icône entonnoir 'Add a filter or parameter' (≈1344,194 px en mode édition, infobulle 24.5)",
+   "ecran": "édition",
+   "phrase": 4
+  },
+  {
+   "t": 24.9,
+   "type": "clic",
+   "cible": "icône entonnoir -> menu : Date picker, Time grouping, Location, Text or Category, Number, ID",
+   "ecran": "menu filtre",
+   "phrase": 4
+  },
+  {
+   "t": 25.5,
+   "type": "survol",
+   "cible": "entrée 'Time grouping' (« Day, week, month, year... », ≈1120,298 px)",
+   "ecran": "menu filtre",
+   "phrase": 4
+  },
+  {
+   "t": 26.0,
+   "type": "clic",
+   "cible": "entrée 'Time grouping' -> puce 'Time grouping' + panneau 'Parameter settings' (Label, Filter or parameter type, Time grouping options = All, Default value = No default, Always require a value), 'Connect to / Select...' sur chaque carte",
+   "ecran": "paramètre",
+   "phrase": 4
+  },
+  {
+   "t": 26.75,
+   "type": "survol",
+   "cible": "'Select...' de la carte 'Revenue and orders over time' (≈678,477 px)",
+   "ecran": "paramètre",
+   "phrase": 4
+  },
+  {
+   "t": 27.0,
+   "type": "clic",
+   "cible": "'Select...' -> petit menu avec 'Created At'",
+   "ecran": "paramètre",
+   "phrase": 4
+  },
+  {
+   "t": 27.6,
+   "type": "clic",
+   "cible": "option 'Created At' (≈ sous le bouton, 27.5 survol) -> puce 'Orders.Created At' (27.75), toast \"Auto-connect this filter to all questions containing 'Orders.Created At'?\" [Auto-connect]",
+   "ecran": "paramètre",
+   "phrase": 4
+  },
+  {
+   "t": 28.5,
+   "type": "survol",
+   "cible": "bouton 'Auto-connect' du toast (≈655,930 px)",
+   "ecran": "toast",
+   "phrase": 4
+  },
+  {
+   "t": 28.7,
+   "type": "clic",
+   "cible": "'Auto-connect' -> les 5 cartes connectées (Orders.Created At), toast 'The filter was auto-connected to all questions containing Orders.Created At' + Undo",
+   "ecran": "connecté",
+   "phrase": 4
+  },
+  {
+   "t": 30.5,
+   "type": "survol",
+   "cible": "bouton 'Save' haut droite (≈1675,138 px)",
+   "ecran": "connecté",
+   "phrase": 5
+  },
+  {
+   "t": 30.8,
+   "type": "clic",
+   "cible": "'Save' -> mode vue, puce 'Time grouping' (sans valeur), rechargement des cartes",
+   "ecran": "vue",
+   "phrase": 5
+  },
+  {
+   "t": 31.75,
+   "type": "survol",
+   "cible": "puce 'Time grouping' (≈507-663,y≈263 px)",
+   "ecran": "vue",
+   "phrase": 5
+  },
+  {
+   "t": 32.3,
+   "type": "clic",
+   "cible": "puce 'Time grouping' -> menu Minute..Year, More...",
+   "ecran": "menu ouvert",
+   "phrase": 5
+  },
+  {
+   "t": 33.0,
+   "type": "survol",
+   "cible": "entrée 'Quarter' (passage Day/Week à 32.75)",
+   "ecran": "menu ouvert",
+   "phrase": 5
+  },
+  {
+   "t": 33.35,
+   "type": "clic",
+   "cible": "entrée 'Quarter' -> chargement 33.5, Revenue 132,631.24",
+   "ecran": "trimestre",
+   "phrase": 5
+  },
+  {
+   "t": 35.2,
+   "type": "clic",
+   "cible": "filtre 'Time grouping' (puce, en haut à gauche du tableau, x≈507-663, y≈247-283 px) (menu ouvert 35.25)",
+   "ecran": "menu ouvert",
+   "phrase": 5
+  },
+  {
+   "t": 36.3,
+   "type": "clic",
+   "cible": "entrée 'Year' (passage Day 35.5, curseur sur 'Year' 36.0-36.25) -> chargement 36.5, Revenue 256,520.85",
+   "ecran": "année",
+   "phrase": 5
+  },
+  {
+   "t": 36.75,
+   "type": "survol",
+   "cible": "curseur redescend près de l'axe du graphique (≈240,235 px) jusqu'à la fin",
+   "ecran": "année",
+   "phrase": 6
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "etat_initial": {
+  "page": "Tableau de bord 'E-commerce insights' dans la collection 'Examples' (fil d'Ariane), vue (pas d'édition), mois, barre latérale fermée, barre Metabase en haut (Search, bouton + New, roue)",
+  "titre_dashboard": "E-commerce insights",
+  "filtre_existant": "puce 'Time interval' (type Time grouping, valeur Month, croix de réinitialisation), déjà présente et réglée sur Month",
+  "cartes_visibles": [
+   "Revenue and orders over time (combiné barres Number of orders vert + courbe pointillée Revenue violet foncé, axes G Revenue 0-50,000 D 0-4,000, X 'Orders date' mois, Oct 2022 -> Sep 2024)",
+   "Revenue (scalaire 43,988.54, 'Sep 2024', -0.84% vs. previous month: 44.4k)",
+   "Discount (scalaire $250.43, 'Sep 2024', +23.6% vs. previous month)",
+   "Value of orders over time (barres empilées Doohickey/Gadget/Gizmo/Widget, axe 'Sum of Total', mois)",
+   "Orders quantity (aire bleue avec courbe de tendance, axe X 'Created At', mois)",
+   "Orders according to sources (tableau croisé: lignes 'Created At: Month', colonnes Affiliate/Facebook/Google/Organic, valeurs en nombres décimaux, 1re ligne October 2022 : 1,531.78 / 1,261.56 / 1,704.44)",
+   "en bas (visibles après défilement): Numbers of orders by category (lignes, axe Count, 4 séries) et Revenue and orders over time (aire empilée 100% par catégorie, axe Revenue %)"
+  ]
+ },
+ "objets_existants": {
+  "dashboard": "E-commerce insights, collection Examples, 1 onglet 'Overview', largeur utile ≈ 18 colonnes de 24 centrées",
+  "cartes (titre affiché en dashboard / question source probable)": [
+   {
+    "titre": "Revenue and orders over time",
+    "source_probable": "question 'Revenue and orders over time'",
+    "visu": "combiné (barres + ligne)",
+    "table": "Orders",
+    "agregation": "Sum of Total (Revenue) + Count (Number of orders)",
+    "regroupement": "Created At: Month",
+    "x": 0,
+    "y": 0,
+    "w": 13,
+    "h": 4
+   },
+   {
+    "titre": "Revenue",
+    "visu": "scalaire avec comparaison précédente (trend)",
+    "table": "Orders",
+    "agregation": "Sum of Total",
+    "regroupement": "Created At: Month (comparaison 'vs. previous month')",
+    "x": 13,
+    "y": 0,
+    "w": 5,
+    "h": 2
+   },
+   {
+    "titre": "Discount (question source 'Discount given per quarter')",
+    "visu": "scalaire avec comparaison précédente, format $ (devise)",
+    "table": "Orders",
+    "agregation": "Sum of Discount",
+    "regroupement": "Created At: Month",
+    "x": 13,
+    "y": 2,
+    "w": 5,
+    "h": 2
+   },
+   {
+    "titre": "Value of orders over time",
+    "visu": "barres empilées",
+    "table": "Orders + Product (Category)",
+    "agregation": "Sum of Total",
+    "regroupement": "Created At: Month, Product Category (Doohickey, Gadget, Gizmo, Widget)",
+    "x": 0,
+    "y": 4,
+    "w": 9,
+    "h": 4
+   },
+   {
+    "titre": "Orders quantity",
+    "visu": "aire avec tendance",
+    "table": "Orders",
+    "agregation": "Count",
+    "regroupement": "Created At: Month",
+    "x": 9,
+    "y": 4,
+    "w": 9,
+    "h": 4
+   },
+   {
+    "titre": "Orders according to sources (question 'Orders according to sources per quarter')",
+    "visu": "tableau croisé",
+    "table": "Orders + User (Source)",
+    "agregation": "Sum of Total",
+    "regroupement": "lignes Created At (Month/Quarter/Year/Week selon filtre), colonnes User Source (Affiliate, Facebook, Google, Organic)",
+    "x": 0,
+    "y": 8,
+    "w": 18,
+    "h": 4
+   },
+   {
+    "titre": "Numbers of orders by category",
+    "visu": "ligne multi-séries",
+    "table": "Orders + Product",
+    "agregation": "Count",
+    "regroupement": "Created At (quotidien/hebdo selon filtre?) x Product Category",
+    "x": 0,
+    "y": 12,
+    "w": 9,
+    "h": 4
+   },
+   {
+    "titre": "Revenue and orders over time (2e carte, même titre)",
+    "visu": "aire empilée 100%",
+    "table": "Orders + Product",
+    "agregation": "Sum of Total",
+    "regroupement": "Created At x Product Category (Doohickey, Gadget, Gizmo, Widget)",
+    "x": 9,
+    "y": 12,
+    "w": 9,
+    "h": 4
+   }
+  ],
+  "remarque": "Les cartes à 'Duplicate' dans les titres de chargement (16.5, 31.25) sont des questions dupliquées: titres de dashcard surchargés pour afficher Revenue, Discount, etc. Chaque question source contient un breakout Created At.",
+  "filtres_existants": "Partie A (0-22.9): 1 filtre 'Time interval' (type Time grouping) connecté à toutes les cartes, valeur par défaut Month. Partie B (22.9-37): même dashboard mais SANS aucun filtre (état de départ de la démo d'édition); la démo crée le filtre 'Time grouping'. => Il faut créer un dashboard (ou 2 états) de départ sans filtre et, pour la partie A, ajouter le filtre 'Time interval' (par API) puis le retirer avant la partie B, ou tourner deux prises."
+ },
+ "donnees": {
+  "periode_donnees": "commandes d'oct. 2022 à début oct. 2024 (dernier mois affiché Sep 2024 ; semaine 'Sep 29 - Oct 5, 2024' = dernière semaine)",
+  "mois": "Revenue Sep 2024 = 43,988.54 (prec. 44.4k), Discount 250.43",
+  "trimestre": "Revenue Q3 2024 = 132,631.24 (+7.66% vs previous quarter), Discount Q3 2024 = 658.31; axe X Q4 2022 .. Q3 2024 (histo 8 trimestres)",
+  "annee": "Revenue 2024 = 256,520.85 ('N/A vs. previous year (No data)'), Discount 2024 = $1,365.19; axe X 2022, 2023, 2024 (2022 très petit)",
+  "semaine": "Revenue semaine Sep 29-Oct 5 2024 = 3,154.81 (-49.68% vs previous week), Discount 32.31; tableau croisé première ligne 'September 25, 2022'",
+  "axes": "axes X: October 2022, January 2023, April 2023, July 2023, October 2023, January 2024, April 2024, July 2024 (mois); ordre de grandeur Revenue mensuel 5k -> 45k",
+  "remarque_decalage": "base actuelle ≈ +3 ans: recaler pour que les 3 années affichées soient les mêmes ou accepter les années actuelles (écran fait foi)"
+ },
+ "fenetre_visible_px": {
+  "x": 209,
+  "y": 118,
+  "largeur": 1502,
+  "hauteur": 845,
+  "plein_cadre": false,
+  "fond": "dégradé bleu très clair (≈235,245,249 / 252,244,238), fenêtre aux coins arrondis (≈25 px) avec ombre portée, sans barre de navigateur: contenu Metabase seul (barre Metabase en haut de la fenêtre), contenu rogné en bas (la fenêtre coupe le dashboard)",
+  "note": "mesure précise: intérieur blanc x 210-1708, y 118-~963"
+ },
+ "hors_metabase": [
+  {
+   "debut": 0.0,
+   "fin": 37.55,
+   "type": "face cam",
+   "description": "cadre arrondi (squircle) bas droite x≈1619-1900, y≈774-1052 (≈281 px), chevauche le coin de la fenêtre, présentatrice avec casque et micro, visible en continu"
+  },
+  {
+   "debut": null,
+   "fin": null,
+   "type": "aucune carte de titre, aucun logo final, aucun texte incrusté"
+  }
+ ],
+ "coupes": [
+  {
+   "t": 22.9,
+   "description": "coupure de montage (cut) entre partie A (filtre 'Time interval' en semaine) et partie B (dashboard sans filtre, mois/trimestre en tableau)"
+  }
+ ],
+ "notes_version": [
+  "Libellés 0.51 observés: filtre 'Time grouping' (menu 'Add a filter or parameter': Date picker / Time grouping / Location / Text or Category / Number / ID, sous-titres 'Day, week, month, year...').",
+  "Panneau 'Parameter settings': Label, Filter or parameter type, Time grouping options (All), Default value (No default), Always require a value + texte 'When enabled, people can change the value or reset it, but can't clear it entirely.', 'Disconnect from cards', Remove.",
+  "'Connect to' / 'Select...' sur chaque carte; clic -> 'Created At' ; puce 'Orders.Created At'; toast 'Auto-connect this filter to all questions containing \"Orders.Created At\"?' [Auto-connect], puis 'The filter was auto-connected to all questions containing \"Orders.Created At\".' [Undo].",
+  "Menu des unités: Minute, Hour, Day, Week, Month, Quarter, Year, More... : à vérifier dans la version actuelle (ordre, 'More...', libellés).",
+  "Version actuelle: l'entrée du menu peut s'appeler 'Time grouping' ou autre; l'icône entonnoir est 'Add a filter or parameter' (l'original 0.51 a +, T, lien, tableau, entonnoir)."
+ ],
+ "zooms_note": "aucun zoom détecté ni constaté (images avant/pendant identiques en échelle); les variations de cadrage sont des défilements du dashboard"
 }

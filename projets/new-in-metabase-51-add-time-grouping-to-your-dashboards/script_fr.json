@@ -1,0 +1,33 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 51: Add time grouping to your dashboards » (37,5 s), rejoué dans Metabase 0.65.6.1 en français, voix féminine (Clémence), vouvoiement. t = instant (s) de la phrase dans la vidéo d'origine (storyboard.json). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 7 planches de travail/<slug>/contexte/. Choix : « version 51 » rendu par « arrivée avec Metabase 51 » (titre de la vidéo : date d'apparition, vraie aussi pour la version filmée, sans prétendre que l'écran est la 51) ; « time parameter » de la phrase 3 rendu par « un filtre de temps » (le filtre visible s'appelle « Intervalle de temps ») ; à la phrase 5, le type de filtre est cité tel qu'affiché : « Regroupement temporel » ; unités dites en minuscules (mois, trimestre, année, semaine) ; « Cheers! » → « À bientôt ! ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Une pépite, arrivée avec Metabase 51 !"
+  },
+  {
+   "t": 3.38,
+   "texte": "Vos tableaux de bord découpent tout par mois ou par trimestre ?"
+  },
+  {
+   "t": 8.68,
+   "texte": "Désormais, un filtre de temps fait basculer tout le tableau de bord : par mois, par trimestre, par année ou par semaine."
+  },
+  {
+   "t": 19.24,
+   "texte": "Barres, courbes, tableaux croisés : tout !"
+  },
+  {
+   "t": 22.72,
+   "texte": "Modifiez le tableau de bord, ajoutez un filtre « Regroupement temporel », puis choisissez les cartes à connecter."
+  },
+  {
+   "t": 31.76,
+   "texte": "Une seule question suffit, quelle que soit la période."
+  },
+  {
+   "t": 36.82,
+   "texte": "À bientôt !"
+  }
+ ]
+}
