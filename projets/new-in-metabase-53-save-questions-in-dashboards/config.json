@@ -1,0 +1,91 @@
+{
+  "titre": "New in Metabase 53: Save questions in dashboards",
+  "source": "videos_en/036_Intermediaire_New_in_Metabase_53_Save_questions_in_dashboards.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1698,
+    "h": 954
+  },
+  "dpr": 1.4,
+  "chrome_ui_px": 87,
+  "start": "/dashboard/2",
+  "montage": {
+    "duree": 79.53,
+    "fenetre_largeur": 1502,
+    "fenetre_haut": 118,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard, CSS = (px-209, py-118) x 1698/1502 ; Z3 décalé à droite (bouton « … » 0.65 plus près du bord)",
+    "zooms": [
+      [
+        12.87,
+        13.3,
+        17.44,
+        17.87,
+        807,
+        512,
+        1.732
+      ],
+      [
+        19.74,
+        20.35,
+        23.49,
+        23.51,
+        140,
+        428,
+        1.732
+      ],
+      [
+        27.7,
+        28.3,
+        30.15,
+        30.67,
+        1650,
+        0,
+        1.732
+      ],
+      [
+        46.78,
+        47.4,
+        52.7,
+        53.2,
+        807,
+        512,
+        1.732
+      ],
+      [
+        64.62,
+        65.27,
+        67.3,
+        67.87,
+        1558,
+        0,
+        1.732
+      ]
+    ],
+    "fondu_fin": [
+      74.5,
+      75.0
+    ],
+    "cartes": [
+      {
+        "image": "fin_fr.png",
+        "debut": 75.0,
+        "fin": 79.53,
+        "fondu": 0,
+        "fondu_entree": 0.5
+      }
+    ],
+    "_cartes": "carte de fin de l'original, « Subscribe » et sa flèche effacés (carte_fin.py) ; bulle face cam (0-74 s) non reproduite"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}
