@@ -7,132 +7,108 @@
   "locale": "fr-FR",
   "viewport": {
     "w": 1600,
-    "h": 900
+    "h": 892
   },
   "dpr": 1.5,
   "chrome_ui_px": 87,
   "start": "/dashboard/2",
   "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
+    "duree": 126.63,
+    "fond": "#ECF5FA",
+    "fenetre_largeur": 1517,
+    "fenetre_haut": 117,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
     "fondu_fin": [
-      117.0,
-      117.8
+      127.0,
+      128.0
     ],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = centres_fenetre du storyboard × viewport (1600×892)",
     "zooms": [
       [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
+        13.18,
+        13.7,
+        20.42,
+        20.97,
+        832,
+        75,
+        1.84
       ],
       [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
+        58.77,
+        59.33,
+        68.9,
+        68.93,
+        798,
+        51,
+        1.526
       ],
       [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
-      ],
-      [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
+        70.6,
+        71.2,
+        73.25,
+        73.67,
+        102,
+        120,
+        1.84
       ]
     ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
-      [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
+    "intro": {
+      "fin": 9.4,
+      "fondu": 0.04,
+      "surtitre": "Nouveautés de Metabase 55",
+      "titre": [
+        "Nouvelles façons",
+        "de visualiser"
       ],
-      [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
+      "zone": [
         250,
-        1.9
+        60,
+        640,
+        440
       ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
+      "position": [
+        1010,
+        124
       ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
-      ]
-    ]
+      "echelle": 1.75,
+      "style": {
+        "taille_titre": 104,
+        "taille_surtitre": 56
+      }
+    },
+    "_intro": "carte de titre FR à la place de la face cam plein cadre (0-9,4 s, coupe franche) ; la bulle face cam des démos n'est pas reproduite",
+    "cartes": [
+      {
+        "image": "cartes/section_45.png",
+        "debut": 45.7,
+        "fin": 51.633,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/section_85.png",
+        "debut": 85.1,
+        "fin": 92.4,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/outro_117.png",
+        "debut": 117.733,
+        "fin": 122.43,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "fin_fr.png",
+        "debut": 122.77,
+        "fin": 126.63,
+        "fondu": 0,
+        "fondu_entree": 0.34
+      }
+    ],
+    "_cartes": "passages face cam plein cadre -> cartes de section (coupes franches comme l'original) ; carte de fin sans « Subscribe » (consigne)"
   },
   "voix": {
     "fournisseur": "ElevenLabs",

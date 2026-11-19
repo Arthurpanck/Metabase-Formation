@@ -1,0 +1,1255 @@
+{
+ "source": "videos_en/028_Intermediaire_New_in_Metabase_55_New_ways_to_visualize.mp4",
+ "duree": 127.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.98,
+   "texte_en": "In Metabase 55, we added a new interface for editing and combining charts on a dashboard."
+  },
+  {
+   "t": 5.54,
+   "fin": 8.68,
+   "texte_en": "There's a ton of cool stuff in there, but let me just show you my top three."
+  },
+  {
+   "t": 9.8,
+   "fin": 12.96,
+   "texte_en": "First, now I can show the results of a single query in different ways."
+  },
+  {
+   "t": 13.48,
+   "fin": 17.28,
+   "texte_en": "Here, I have this dashboard card with count of products by category and month.",
+   "note": "la carte est un comptage de produits par catégorie et par mois"
+  },
+  {
+   "t": 18.08,
+   "fin": 20.16,
+   "texte_en": "I can change the visualization type right here."
+  },
+  {
+   "t": 20.68,
+   "fin": 22.38,
+   "texte_en": "Maybe a line or an area chart."
+  },
+  {
+   "t": 23.38,
+   "fin": 27.28,
+   "texte_en": "Or maybe I want to see this data without the breakdown by category."
+  },
+  {
+   "t": 28.0,
+   "fin": 31.5,
+   "texte_en": "I can just remove category and maybe make it a line chart."
+  },
+  {
+   "t": 32.42,
+   "fin": 35.4,
+   "texte_en": "Or maybe the other way around, I don't care about the trend, just the total."
+  },
+  {
+   "t": 36.0,
+   "fin": 38.44,
+   "texte_en": "I can remove the time dimension and make it a pie chart."
+  },
+  {
+   "t": 39.36,
+   "fin": 43.36,
+   "texte_en": "So I can look at my data in different ways, starting from the same query."
+  },
+  {
+   "t": 43.84,
+   "fin": 47.88,
+   "texte_en": "Notice that at no point did I modify my query or create a new question."
+  },
+  {
+   "t": 49.7,
+   "fin": 52.64,
+   "texte_en": "Another cool thing is the updated way to combine series."
+  },
+  {
+   "t": 53.2,
+   "fin": 58.0,
+   "texte_en": "Let's say I have these two series, for total orders and number of users by month.",
+   "corrige_depuis_whisper": true,
+   "note": "Whisper: 'number of products' ; la carte s'appelle 'Number of users'"
+  },
+  {
+   "t": 58.78,
+   "fin": 61.82,
+   "texte_en": "This can be from different tables or even different databases."
+  },
+  {
+   "t": 62.82,
+   "fin": 67.74,
+   "texte_en": "It would be nice to have them on the same chart to understand how the order growth relates to the user growth."
+  },
+  {
+   "t": 68.34,
+   "fin": 72.86,
+   "texte_en": "So I'll edit one of the charts and just add the number of users on top."
+  },
+  {
+   "t": 73.4,
+   "fin": 79.22,
+   "texte_en": "Then I can make this prettier, like change the number of users to bar chart, adjust colors, and there we are."
+  },
+  {
+   "t": 79.68,
+   "fin": 84.06,
+   "texte_en": "Two series from two different queries, two different databases on the same chart."
+  },
+  {
+   "t": 85.22,
+   "fin": 91.3,
+   "texte_en": "And the final thing I want to show you is that now you can arrange multiple numbers into a funnel without writing a query for the funnel."
+  },
+  {
+   "t": 91.98,
+   "fin": 101.4,
+   "texte_en": "So let's say I have these counts for different stages of the lead pipeline, and they again can come from different tables or different databases, use whatever logic they need to use."
+  },
+  {
+   "t": 102.18,
+   "fin": 105.74,
+   "texte_en": "I'll just edit one of them and add the remaining numbers."
+  },
+  {
+   "t": 106.48,
+   "fin": 110.28,
+   "texte_en": "Reorder them how I want it, and there we go, a sales funnel.",
+   "note": "'there we go, a sales funnel' = entonnoir déjà visible à l'écran à 108.5-110"
+  },
+  {
+   "t": 111.14,
+   "fin": 117.04,
+   "texte_en": "So as long as you have the questions that compute numbers at every stage, you can just combine them into a funnel."
+  },
+  {
+   "t": 117.76,
+   "fin": 122.18,
+   "texte_en": "There is more you can do in this updated interface, so check it out and let us know what you think."
+  }
+ ],
+ "zooms": [
+  [
+   13.18,
+   13.7,
+   20.42,
+   20.97,
+   1.84
+  ],
+  [
+   58.77,
+   59.33,
+   68.9,
+   68.93,
+   1.526
+  ],
+  [
+   70.6,
+   71.2,
+   73.25,
+   73.67,
+   1.84
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.52,
+   0.084
+  ],
+  [
+   0.499,
+   0.057
+  ],
+  [
+   0.064,
+   0.134
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  238,
+  115,
+  1445,
+  849
+ ],
+ "changements_ecran": [
+  0.6,
+  6.8,
+  7.4,
+  8.2,
+  9.4,
+  19.77,
+  19.8,
+  24.37,
+  24.4,
+  28.2,
+  28.23,
+  29.93,
+  31.13,
+  32.5,
+  32.6,
+  35.17,
+  35.2,
+  36.7,
+  38.63,
+  40.4,
+  40.43,
+  45.8,
+  48.8,
+  49.6,
+  51.2,
+  52.77,
+  68.933,
+  69.3,
+  69.4,
+  71.2,
+  73.0,
+  74.5,
+  74.6,
+  75.43,
+  77.8,
+  80.2,
+  85.2,
+  88.8,
+  89.6,
+  91.8,
+  92.4,
+  99.43,
+  102.73,
+  102.8,
+  103.03,
+  105.4,
+  108.3,
+  110.8,
+  110.87,
+  117.8,
+  119.8,
+  120.4,
+  121.2,
+  122.4
+ ],
+ "actions": [
+  {
+   "t": 9.4,
+   "type": "attente",
+   "cible": "curseur flânant en haut à droite de la carte (~(990,276) puis (810,327)) ; aucune action",
+   "ecran": "Delightful Dashboard en édition, 1 carte barres empilées",
+   "phrase": 2
+  },
+  {
+   "t": 19.75,
+   "type": "clic",
+   "cible": "icône crayon 'Edit visualization' (1re icône de la barre de survol de la carte, en haut à droite de la carte)",
+   "ecran": "Delightful Dashboard, mode édition, carte 'Products by category and month'",
+   "phrase": 4,
+   "zoom": 1,
+   "t_arrivee": 19.25,
+   "note": "survol de la carte dès 19.0 ; infobulle 'Edit visualization' visible 19.4-19.75 ; ouverture du Visualizer à 19.77 (modal sur fond gris, zoom caméra maintenu)",
+   "tooltip": "Edit visualization"
+  },
+  {
+   "t": 22.4,
+   "type": "clic",
+   "cible": "2e icône de la barre de types en bas du Visualizer = Area (ordre : Line, Area, Bar, Combo, Scatter, Pie/Donut, Funnel)",
+   "ecran": "Visualizer 'Manage data' sur la carte (barres empilées)",
+   "phrase": 5,
+   "t_arrivee": 22.0,
+   "note": "le graphique passe directement de barres à aires (pas de passage par Line) ; effet visible à 22.47"
+  },
+  {
+   "t": 24.33,
+   "type": "clic",
+   "cible": "bouton bleu 'Save' en haut à droite du Visualizer",
+   "ecran": "Visualizer, graphique en aires empilées",
+   "phrase": 6,
+   "t_arrivee": 24.0,
+   "note": "fermeture du modal à 24.37 ; curseur ensuite au repos en haut à droite (hand puis flèche)"
+  },
+  {
+   "t": 27.2,
+   "type": "clic",
+   "cible": "icône 'Duplicate' (4e icône de la barre de survol de la carte, infobulle 'Duplicate')",
+   "ecran": "Delightful Dashboard édition, 1 carte en aires empilées",
+   "phrase": 6,
+   "t_arrivee": 27.0,
+   "note": "2e carte apparaît à droite (12x6), chargement 27.25 ; barre de survol visible dès 26.2"
+  },
+  {
+   "t": 28.2,
+   "type": "clic",
+   "cible": "crayon 'Edit visualization' de la 2e carte (celle de droite, copie)",
+   "ecran": "Delightful Dashboard, 2 cartes en aires empilées",
+   "phrase": 7,
+   "t_arrivee": 27.95,
+   "note": "modal ouvert à 28.23 ; curseur flâne ensuite dans le modal (28.5-29.1)"
+  },
+  {
+   "t": 29.93,
+   "type": "clic",
+   "cible": "croix × de la ligne 'Category' dans la liste 'Products by category and month' du panneau Manage data (1re ligne, bord droit)",
+   "ecran": "Visualizer 'Manage data', aires empilées",
+   "phrase": 7,
+   "t_arrivee": 29.3,
+   "note": "survol (poignée de glissement visible) de 29.3 à 29.9 ; graphique à une série (aire mauve claire) à 29.95 ; la ligne Category devient grise (non utilisée)"
+  },
+  {
+   "t": 31.1,
+   "type": "clic",
+   "cible": "1re icône de la barre de types = Line",
+   "ecran": "Visualizer, aire à une série",
+   "phrase": 7,
+   "t_arrivee": 30.6,
+   "note": "survol 30.6-31.1 ; effet 31.13"
+  },
+  {
+   "t": 32.47,
+   "type": "clic",
+   "cible": "bouton 'Save' (bleu) en haut à droite du Visualizer",
+   "ecran": "Visualizer, courbe simple",
+   "phrase": 7,
+   "t_arrivee": 32.2,
+   "note": "fermeture 32.50 ; carte 2 recharge (spinner) puis courbe à 33.0"
+  },
+  {
+   "t": 33.7,
+   "type": "clic",
+   "cible": "icône 'Duplicate' de la carte 2 (courbe) — barre de survol de la carte de droite",
+   "ecran": "Delightful Dashboard, 2 cartes (aires empilées, courbe)",
+   "phrase": 8,
+   "t_arrivee": 33.4,
+   "note": "la 3e carte (copie de la courbe) apparaît en bas à gauche (12x6, ligne 2) à 33.75-34.0"
+  },
+  {
+   "t": 35.13,
+   "type": "clic",
+   "cible": "crayon 'Edit visualization' de la 3e carte (bas gauche), infobulle 'Edit visualization'",
+   "ecran": "Delightful Dashboard, 3 cartes",
+   "phrase": 8,
+   "t_arrivee": 34.9,
+   "note": "modal à 35.17"
+  },
+  {
+   "t": 36.65,
+   "type": "clic",
+   "cible": "ligne 'Category' (icône T) dans le panneau Manage data : remet la répartition par catégorie",
+   "ecran": "Visualizer sur la courbe simple (Category non utilisée)",
+   "phrase": 9,
+   "t_arrivee": 36.45,
+   "note": "effet 36.70 : courbes multiples (4 séries) + puce 'Category' sous le graphique ; clic sur la ligne (pas sur le ×)"
+  },
+  {
+   "t": 37.17,
+   "type": "clic",
+   "cible": "croix × de la ligne 'Created At: Month' du panneau (retire la dimension temporelle)",
+   "ecran": "Visualizer, 4 courbes",
+   "phrase": 9,
+   "t_arrivee": 36.95,
+   "note": "effet 37.20 : une seule courbe sur 4 points Doohickey/Gadget/Gizmo/Widget (axe X = Category) ; la ligne Created At: Month devient grise"
+  },
+  {
+   "t": 38.6,
+   "type": "clic",
+   "cible": "6e icône de la barre de types = Pie/Donut",
+   "ecran": "Visualizer, courbe par catégorie",
+   "phrase": 9,
+   "t_arrivee": 38.4,
+   "note": "le curseur balaie les icônes 4->6 entre 37.6 et 38.4 ; effet 38.67 : anneau (Metric: Count ; Dimensions: Category ; total 200)"
+  },
+  {
+   "t": 39.4,
+   "type": "survol",
+   "cible": "tranche orange (Widget) de l'anneau, infobulle 'Category / Widget 54 27,00 % / Gadget 53 26,50 % / Gizmo 51 25,50 % / Doohickey 42 21,00 % / Total 200 100 %'",
+   "ecran": "Visualizer, anneau",
+   "phrase": 10,
+   "t_arrivee": 39.3,
+   "note": "infobulle visible de 39.4 à ~39.9"
+  },
+  {
+   "t": 40.4,
+   "type": "clic",
+   "cible": "bouton 'Save' (bleu) du Visualizer",
+   "ecran": "Visualizer, anneau",
+   "phrase": 10,
+   "t_arrivee": 40.0,
+   "note": "fermeture 40.43 ; le dashboard montre 3 cartes : aires empilées (haut gauche), courbe (haut droite), anneau (bas gauche) ; curseur flèche au repos à droite de la barre de titre 40.5-45.7"
+  },
+  {
+   "t": 45.7,
+   "type": "attente",
+   "cible": "face cam plein cadre (début 45.7)",
+   "ecran": "—",
+   "phrase": 11
+  },
+  {
+   "t": 52.72,
+   "type": "clic",
+   "cible": "icône crayon 'Edit dashboard' (1re icône de la barre d'outils du tableau, à droite du titre)",
+   "ecran": "Magnificent Dashboard (mode lecture avec barre de navigation Metabase : 'Ask Metabot or search', '+ New')",
+   "phrase": 12,
+   "t_arrivee": 51.85,
+   "note": "curseur flèche sur le crayon dès 51.8, infobulle 'Edit dashboard' 52.0-52.7 ; mode édition à 52.77 (bannière bleue 'You're editing this dashboard', Cancel/Save)",
+   "tooltip": "Edit dashboard"
+  },
+  {
+   "t": 53.0,
+   "type": "survol",
+   "cible": "icône '+' (infobulle 'Add questions') de la barre d'outils, en mode édition (le curseur n'a pas bougé)",
+   "ecran": "Magnificent Dashboard en édition",
+   "phrase": 13,
+   "note": "immobile jusqu'à 54.4 ; puis le curseur monte vers la carte"
+  },
+  {
+   "t": 55.0,
+   "type": "survol",
+   "cible": "barre de survol de la carte 'Total orders' (curseur flèche sur l'icône crayon)",
+   "ecran": "Magnificent Dashboard en édition",
+   "phrase": 13,
+   "t_arrivee": 54.9,
+   "note": "curseur immobile de 55.0 à 69.2 environ (14 s) ; zoom caméra 2 pendant ce temps"
+  },
+  {
+   "t": 58.77,
+   "type": "attente",
+   "cible": "curseur toujours sur le crayon de la carte 'Total orders'",
+   "ecran": "Magnificent Dashboard en édition (zoom)",
+   "phrase": 14,
+   "zoom": 2
+  },
+  {
+   "t": 69.27,
+   "type": "clic",
+   "cible": "crayon 'Edit visualization' de la carte 'Total orders' (curseur déjà dessus, 'hand')",
+   "ecran": "Magnificent Dashboard en édition",
+   "phrase": 16,
+   "t_arrivee": 69.0,
+   "note": "coupe sèche à 68.93 (sortie de zoom instantanée) ; modal Visualizer à 69.30-69.47 ; infobulle 'Edit visualization' 69.3"
+  },
+  {
+   "t": 71.15,
+   "type": "clic",
+   "cible": "lien 'Add more data' en haut du panneau gauche 'Manage data' (Total orders > Created At: Month, Sum of Total)",
+   "ecran": "Visualizer 'Manage data' sur Total orders (courbe verte)",
+   "phrase": 16,
+   "zoom": 3,
+   "t_arrivee": 70.7,
+   "note": "zoom 3 entre 70.6 et 71.2 ; panneau 'Add data' (champ 'Search for something', lien 'Done') à 71.2"
+  },
+  {
+   "t": 72.25,
+   "type": "survol",
+   "cible": "ligne 'Number of users' de la liste des sources (surbrillance bleu clair)",
+   "ecran": "Visualizer 'Add data' (liste : Total orders [sélectionnée, croix], Number of users, Products by category and month, Revenue by product category, Customer satisfaction per…, Product category orders p…, Total order amount vs. disc…, Product breakdown, Checkout funnel, Orders by product category, Total orders by product cat…, Revenue and orders over ti…)",
+   "phrase": 16,
+   "zoom": 3,
+   "t_arrivee": 72.2
+  },
+  {
+   "t": 72.97,
+   "type": "clic",
+   "cible": "bouton '+' à droite de la ligne 'Number of users'",
+   "ecran": "Visualizer 'Add data'",
+   "phrase": 16,
+   "zoom": 3,
+   "t_arrivee": 72.8,
+   "note": "effet 73.0-73.25 : 2 séries (Total orders verte à gauche, Number of users mauve à droite avec 2e axe 0-100) ; les 2 lignes passent en bleu plein ; zoom 3 se termine 73.25-73.67"
+  },
+  {
+   "t": 74.47,
+   "type": "clic",
+   "cible": "4e icône de la barre de types = Combo (barres + ligne)",
+   "ecran": "Visualizer, 2 courbes",
+   "phrase": 17,
+   "t_arrivee": 74.2,
+   "note": "le curseur passe d'abord sur la zone des puces (74.0) puis les icônes ; chart rechargé 74.5 ; à 74.75 : Number of users en barres mauves, Total orders en courbe verte ; la narration dit 'bar chart'"
+  },
+  {
+   "t": 75.4,
+   "type": "clic",
+   "cible": "bouton 'Settings' en bas à droite du Visualizer",
+   "ecran": "Visualizer combo",
+   "phrase": 17,
+   "t_arrivee": 75.2,
+   "note": "panneau Settings à droite à 75.5 : onglets 'Display' | 'Axes' ; 'Goal line' ; 'Show values on data points' ; 'Auto formatting' Auto/Compact/Full ; séries 'Total orders' (pastille verte) et 'Number of users' (pastille mauve) avec chevron"
+  },
+  {
+   "t": 76.93,
+   "type": "clic",
+   "cible": "pastille de couleur de la série 'Number of users' (panneau Display)",
+   "ecran": "Visualizer, Settings ouvert",
+   "phrase": 17,
+   "t_arrivee": 76.7,
+   "note": "curseur traverse le panneau 76.0-76.7 ; palette 3 lignes x 9 (bleu, vert, violet, rose-rouge, jaune, orange, turquoise, indigo, gris) à 77.0 : ligne 1 = couleurs pleines, ligne 2 = tons clairs, ligne 3 = tons foncés"
+  },
+  {
+   "t": 77.77,
+   "type": "clic",
+   "cible": "pastille turquoise CLAIRE (ligne 2, 7e colonne) de la palette",
+   "ecran": "Palette de couleurs ouverte (Number of users)",
+   "phrase": 17,
+   "t_arrivee": 77.5,
+   "note": "barres turquoise pâle à 78.0"
+  },
+  {
+   "t": 78.2,
+   "type": "clic",
+   "cible": "pastille de couleur de la série 'Total orders'",
+   "ecran": "Visualizer, Settings",
+   "phrase": 17,
+   "t_arrivee": 78.0,
+   "note": "palette ouverte 78.25"
+  },
+  {
+   "t": 78.8,
+   "type": "clic",
+   "cible": "pastille orange FONCÉE (ligne 3, 6e colonne) de la palette",
+   "ecran": "Palette ouverte (Total orders)",
+   "phrase": 17,
+   "t_arrivee": 78.6,
+   "note": "courbe orange à 79.0 ; curseur survole ensuite la zone vide/onglet 'Axes' (79.25-79.75) sans cliquer"
+  },
+  {
+   "t": 80.17,
+   "type": "clic",
+   "cible": "bouton 'Save' (bleu) en haut à droite du Visualizer",
+   "ecran": "Visualizer combo",
+   "phrase": 18,
+   "t_arrivee": 79.8,
+   "note": "fermeture 80.20 ; la carte 1 affiche barres turquoise pâle + courbe orange, légende 'Total orders' (orange) / 'Number of users' (turquoise), 2 axes Y"
+  },
+  {
+   "t": 81.5,
+   "type": "survol",
+   "cible": "bord gauche de la carte combinée (curseur flèche à gauche du graphique, barre de survol visible)",
+   "ecran": "Magnificent Dashboard en édition",
+   "phrase": 18,
+   "t_arrivee": 81.4,
+   "note": "mouvements lents 80.5-83.0"
+  },
+  {
+   "t": 83.47,
+   "type": "clic",
+   "cible": "croix × (dernière icône de la barre de survol) de la carte 'Number of users' (droite)",
+   "ecran": "Magnificent Dashboard en édition",
+   "phrase": 18,
+   "t_arrivee": 83.0,
+   "note": "carte supprimée à 83.5 ; toast bas gauche 'Removed card / Undo / ×' visible dès 83.9 jusqu'à 85.1 ; le curseur descend vers le bas"
+  },
+  {
+   "t": 85.1,
+   "type": "attente",
+   "cible": "face cam plein cadre (coupe franche à 85.1)",
+   "ecran": "—",
+   "phrase": 19
+  },
+  {
+   "t": 92.4,
+   "type": "attente",
+   "cible": "curseur immobile au milieu de la page (~(520,330) dans la fenêtre) ; 4 cartes chiffres",
+   "ecran": "Handsome Dashboard lecture : 37,169 Leads | 18,760 Prospects | 2,500 Opportunities | 642 Customers",
+   "phrase": 20,
+   "note": "immobile jusqu'à 98.7"
+  },
+  {
+   "t": 99.4,
+   "type": "clic",
+   "cible": "icône crayon (Edit dashboard) en haut à droite du titre",
+   "ecran": "Handsome Dashboard lecture",
+   "phrase": 20,
+   "t_arrivee": 99.0,
+   "note": "infobulle 99.0 ; mode édition à 99.43-99.5 (le curseur se retrouve sur '+')"
+  },
+  {
+   "t": 100.6,
+   "type": "survol",
+   "cible": "carte 'Leads' (37,169) : curseur arrive sur la carte, barre de survol au-dessus",
+   "ecran": "Handsome Dashboard édition",
+   "phrase": 20,
+   "t_arrivee": 100.6,
+   "note": "mouvement 100.0-101.0 ; sur l'icône 2 de la barre dès 101.5"
+  },
+  {
+   "t": 102.7,
+   "type": "clic",
+   "cible": "icône 'Visualize another way' (2e icône de la barre de survol de la carte Leads, infobulle)",
+   "ecran": "Handsome Dashboard édition",
+   "phrase": 21,
+   "t_arrivee": 101.8,
+   "note": "infobulle 'Visualize another way' 102.0-102.7 ; voile gris + spinner 102.8-103.0 ; Visualizer 103.03 : 'Manage data' > Leads > Count, '37,169 METRIC'",
+   "tooltip": "Visualize another way"
+  },
+  {
+   "t": 103.97,
+   "type": "clic",
+   "cible": "lien 'Add more data' du panneau Manage data",
+   "ecran": "Visualizer sur Leads (nombre seul)",
+   "phrase": 21,
+   "t_arrivee": 103.5,
+   "note": "panneau 'Add data' à 104.0 (liste : Leads [sélectionné], Customers, Opportunities, Prospects, Products by category and…, Number of users, Total orders, Revenue by product categ…, Customer satisfaction per…, Product category orders p…, Total order amount vs. disc…, Product breakdown, Checkout funnel)"
+  },
+  {
+   "t": 105.37,
+   "type": "clic",
+   "cible": "bouton '+' à droite de la ligne 'Customers'",
+   "ecran": "Visualizer 'Add data'",
+   "phrase": 21,
+   "t_arrivee": 104.5,
+   "note": "curseur main sur la ligne Customers dès 104.5 (hésitation) ; effet 105.40 : entonnoir à 2 étapes Leads/Customers"
+  },
+  {
+   "t": 105.7,
+   "type": "clic",
+   "cible": "bouton '+' de la ligne 'Opportunities'",
+   "ecran": "Visualizer 'Add data'",
+   "phrase": 21,
+   "t_arrivee": 105.5,
+   "note": "effet 105.73 : 3 étapes"
+  },
+  {
+   "t": 106.03,
+   "type": "clic",
+   "cible": "bouton '+' de la ligne 'Prospects'",
+   "ecran": "Visualizer 'Add data'",
+   "phrase": 21,
+   "t_arrivee": 105.9,
+   "note": "effet 106.07 : 4 étapes Leads, Customers, Opportunities, Prospects (puces en bas) ; rythme : 3 clics en 0,7 s"
+  },
+  {
+   "t": 107.25,
+   "type": "glisser",
+   "cible": "puce 'Prospects' de la rangée de puces sous le graphique (ordre des étapes) -> déposée en 2e position",
+   "ecran": "Visualizer funnel 4 étapes",
+   "phrase": 22,
+   "t_arrivee": 107.0,
+   "t_fin": 108.3,
+   "note": "curseur sur 'Opportunities' 106.9-107.1 puis 'Prospects' 107.25 ; ordre Leads, Prospects, Customers, Opportunities à 108.3"
+  },
+  {
+   "t": 108.7,
+   "type": "glisser",
+   "cible": "puce 'Opportunities' -> déposée avant 'Customers' (ordre final Leads, Prospects, Opportunities, Customers)",
+   "ecran": "Visualizer funnel",
+   "phrase": 22,
+   "t_arrivee": 108.6,
+   "t_fin": 110.0,
+   "note": "aperçu de l'ordre final dès 109.25, dépôt ~110.0"
+  },
+  {
+   "t": 110.83,
+   "type": "clic",
+   "cible": "bouton 'Save' (bleu) du Visualizer",
+   "ecran": "Visualizer funnel final",
+   "phrase": 22,
+   "t_arrivee": 110.4,
+   "note": "fermeture 110.87 ; la carte Leads (6x3) affiche un mini entonnoir, les 3 autres cartes chiffres restent"
+  },
+  {
+   "t": 112.65,
+   "type": "clic",
+   "cible": "croix × (barre de survol) de la carte 'Prospects' (18,760)",
+   "ecran": "Handsome Dashboard édition",
+   "phrase": 23,
+   "t_arrivee": 112.3,
+   "note": "infobulle 'Remove' ; toast 'Removed card / Undo' en bas à gauche ; carte retirée à 112.7"
+  },
+  {
+   "t": 113.4,
+   "type": "clic",
+   "cible": "croix × de la carte 'Opportunities' (2,500)",
+   "ecran": "Handsome Dashboard édition",
+   "phrase": 23,
+   "t_arrivee": 113.0,
+   "note": "retirée à 113.45 ; 2 toasts empilés"
+  },
+  {
+   "t": 114.1,
+   "type": "clic",
+   "cible": "croix × de la carte 'Customers' (642), infobulle 'Remove'",
+   "ecran": "Handsome Dashboard édition",
+   "phrase": 23,
+   "t_arrivee": 113.8,
+   "note": "retirée à 114.15 ; 3 toasts empilés"
+  },
+  {
+   "t": 115.5,
+   "type": "glisser",
+   "cible": "poignée de redimensionnement (coin bas droit) de la carte 'Leads' -> tirée vers la droite et le bas",
+   "ecran": "Handsome Dashboard édition, mini entonnoir",
+   "phrase": 23,
+   "t_arrivee": 115.3,
+   "t_fin": 115.85,
+   "note": "carte finale ~23 colonnes x 8 lignes (926x333 px) ; entonnoir plein à 116.0 ; toasts décroissants (3->2)"
+  },
+  {
+   "t": 117.4,
+   "type": "survol",
+   "cible": "bouton 'Save' de la bannière (curseur flèche dessus, sans clic avant la coupe)",
+   "ecran": "Handsome Dashboard édition, funnel agrandi",
+   "phrase": 23,
+   "t_arrivee": 116.9,
+   "note": "arrivée ~116.9 ; coupe sur la face cam à 117.73"
+  },
+  {
+   "t": 117.73,
+   "type": "attente",
+   "cible": "face cam plein cadre",
+   "ecran": "—",
+   "phrase": 24
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_mesures": {
+  "methode": "SIFT + cv2.estimateAffinePartial2D contre une image au repos de même contenu (30 i/s autour des transitions, 10 i/s ailleurs) ; detecter_zooms.py ne trouvait rien (0 zoom, fenetre_ref fausse). Image de la caméra = point fixe + facteur*(position au repos - point fixe), la face cam en bulle reste fixe (superposée).",
+  "zooms": [
+   {
+    "n": 1,
+    "entree": [
+     13.18,
+     13.7
+    ],
+    "sortie": [
+     20.42,
+     20.97
+    ],
+    "facteur": 1.84,
+    "point_fixe_px": [
+     990,
+     186
+    ],
+    "centre_fenetre": [
+     0.52,
+     0.084
+    ],
+    "fenetre": "Delightful",
+    "profil": "entrée linéaire puis décélération (1.025@13.2, 1.40@13.3, 1.67@13.4, 1.79@13.5, 1.836@13.67) ; sortie : décélération 20.42->~21.0 ; le facteur dérive de 1.836 à 1.841 vers 18.7 (négligeable) ; le zoom est maintenu PENDANT l'ouverture du Visualizer (19.77) puis sorti avec le modal ouvert",
+    "phase": "zoom sur la carte puis sur le modal"
+   },
+   {
+    "n": 2,
+    "entree": [
+     58.77,
+     59.33
+    ],
+    "sortie": [
+     68.9,
+     68.93
+    ],
+    "facteur": 1.526,
+    "point_fixe_px": [
+     958,
+     165
+    ],
+    "centre_fenetre": [
+     0.499,
+     0.057
+    ],
+    "fenetre": "Magnificent",
+    "profil": "entrée LINÉAIRE (+0.0305/image 1/30 s, 1.0 -> 1.526) ; sortie = COUPE FRANCHE entre 68.90 et 68.933 (pas de rampe), même état d'écran avant/après"
+   },
+   {
+    "n": 3,
+    "entree": [
+     70.6,
+     71.2
+    ],
+    "sortie": [
+     73.25,
+     73.67
+    ],
+    "facteur": 1.84,
+    "point_fixe_px": [
+     298,
+     230
+    ],
+    "centre_fenetre": [
+     0.064,
+     0.134
+    ],
+    "fenetre": "Magnificent (modal Visualizer)",
+    "profil": "entrée décélérée (1.14@70.67, 1.40@70.73, 1.67@70.83, 1.79@70.93, 1.84@71.2) ; sortie décélérée 1.70@73.30, 1.33@73.37, 1.12@73.43, 1.02@73.53, 1.0@73.67"
+   }
+  ],
+  "panoramiques": "aucun (point fixe constant pendant chaque palier, vérifié sur les matrices SIFT)",
+  "autres_zooms": "aucun : balayage image à image de 9.4 à 117.7 (échelle != 1 ou translation > 1,5 px) hors face cam ; le Visualizer s'ouvre à échelle 1 dans les démos 2 et 3 (démo 1 : sous zoom 1)",
+  "doutes": "zoom 1 : entrée dès 13.18 (13.15 possible) ; mouvement de caméra = flou de mouvement visible (13.3-13.5, 20.5-20.7, 70.7-70.9)"
+ },
+ "zooms_note": "d['zooms'] = [debut_entree, fin_entree, debut_sortie, fin_sortie, facteur] ; centres_fenetre = fraction de la fenêtre de la démo concernée (fenetre_ref_par_demo)",
+ "centres_px": [
+  [
+   990,
+   186
+  ],
+  [
+   958,
+   165
+  ],
+  [
+   298,
+   230
+  ]
+ ],
+ "fenetre_ref_par_demo": {
+  "Delightful": {
+   "intervalle": [
+    9.4,
+    45.7
+   ],
+   "fenetre_visible_px": [
+    238,
+    115,
+    1445,
+    849
+   ],
+   "remarque": "bord gauche 238, droit 1683, haut 115 (bandeau bleu), bas 964 ; ombre portée ~50 px autour (gris 222,231,236 sur fond 236,245,250)"
+  },
+  "Magnificent": {
+   "intervalle": [
+    51.633,
+    85.1
+   ],
+   "fenetre_visible_px": [
+    201,
+    117,
+    1517,
+    846
+   ],
+   "remarque": "bord gauche 201, droit 1718, haut 117, bas 963"
+  },
+  "Handsome": {
+   "intervalle": [
+    92.4,
+    117.73
+   ],
+   "fenetre_visible_px": [
+    201,
+    117,
+    1517,
+    846
+   ],
+   "remarque": "identique à Magnificent"
+  }
+ },
+ "fenetre_visible_px": [
+  238,
+  115,
+  1445,
+  849
+ ],
+ "fond_rvb": [
+  236,
+  245,
+  250
+ ],
+ "theme": "clair (Metabase thème clair ; modal Visualizer sur voile gris ~ (125,130,135) ; bandeau d'édition bleu clair (105,172,232))",
+ "rapport_viewport": "1445/849=1.70 (Delightful), 1517/846=1.79 (Magnificent/Handsome) ; viewport 1600 x ~900 : fenêtre mesurée -> l'ancien réglage 1600x(hauteur/largeur) donne 1600x940 (Delightful) / 1600x892 (autres) ; au repos la fenêtre est plus petite que la vidéo (75% de la largeur)",
+ "grille": {
+  "pas_colonne_px": 40.5,
+  "pas_ligne_px": 42.4,
+  "origine_x_px": {
+   "Delightful": 473,
+   "Magnificent_Handsome": 475
+  },
+  "colonnes": 24,
+  "carte_12x6_px": [
+   485,
+   254
+  ],
+  "note": "mesuré sur la grille d'édition en pointillés visible"
+ },
+ "hors_metabase": {
+  "face_cam_plein_cadre": [
+   {
+    "debut": 0.0,
+    "fin": 9.4,
+    "entree": "début de la vidéo",
+    "sortie": "coupe franche vers l'écran (9.400, première image écran)"
+   },
+   {
+    "debut": 45.7,
+    "fin": 51.633,
+    "entree": "coupe franche (45.700)",
+    "sortie": "coupe franche (51.633)"
+   },
+   {
+    "debut": 85.1,
+    "fin": 92.4,
+    "entree": "coupe franche (85.100)",
+    "sortie": "coupe franche (92.400)"
+   },
+   {
+    "debut": 117.733,
+    "fin": 122.43,
+    "entree": "coupe franche (117.733)",
+    "sortie": "transition rectangle qui grandit (voir carte_fin)"
+   }
+  ],
+  "face_cam_description": "présentatrice cadrée à mi-buste, micro bleu en bas, fond de chambre ; plein cadre 1920x1080 sans fondu ; 3 fois la même prise (cadrage identique)",
+  "bulle_face_cam": {
+   "forme": "carré aux coins arrondis (rayon ~50 px), sans bordure visible",
+   "intervalles": [
+    [
+     9.4,
+     45.7
+    ],
+    [
+     51.633,
+     85.1
+    ],
+    [
+     92.4,
+     117.733
+    ]
+   ],
+   "par_demo": {
+    "Delightful": {
+     "rect_px": [
+      1646,
+      793,
+      254,
+      274
+     ]
+    },
+    "Magnificent": {
+     "rect_px": [
+      1632,
+      792,
+      267,
+      268
+     ]
+    },
+    "Handsome": {
+     "rect_px": [
+      1613,
+      736,
+      267,
+      277
+     ]
+    }
+   },
+   "remarque": "position/taille différentes selon la démo (±3 px) ; la bulle reste fixe pendant les zooms caméra ; apparition/disparition = coupe franche avec l'écran ; les toasts/éléments de l'écran passent sous la bulle"
+  },
+  "carte_fin_subscribe": {
+   "transition": [
+    122.43,
+    122.77
+   ],
+   "transition_desc": "un rectangle bleu très clair (229,243,254) apparaît au centre de l'image face cam (petit à 122.43 ~ 220x120 px à mi-hauteur) et grandit jusqu'à couvrir tout l'écran vers 122.7 (3 images environ 122.47-122.63 en grossissant) ; la face cam sous-jacente reste visible autour",
+   "debut_carte": 122.77,
+   "fin_video": 126.63,
+   "fond_rvb": [
+    228,
+    242,
+    253
+   ],
+   "contenu": "fond bleu pâle uni ; nuages bleu clair dérivant très lentement (4-5 nuages en bas/haut) ; disque blanc translucide (rond, ~300 px, centre ~(572,540)*4/4 : à gauche) ; DEUX rectangles blancs translucides 16:9 empilés à droite (x 1175-1815, y 156-516 et 565-924) = emplacements des vidéos suggérées ; texte manuscrit bleu 'Subscribe' avec petite flèche courbe vers le disque, centré sous le disque (~(590,780))",
+   "animation": "le mot 'Subscribe' s'écrit progressivement de ~123.1 à ~124.4 (révélation du tracé) puis la flèche ; ensuite quasi statique (nuages en dérive, 0,01 de diff moyenne) jusqu'à la fin 126.63",
+   "voix": "phrase 24 finit à 122.18, aucun son d'origine après ?"
+  },
+  "annotations_incrustations": "aucune (pas de texte, flèche ni surbrillance ajoutés sur les démos) ; zoom caméra seul",
+  "coupes_dans_demo": [
+   {
+    "t": 68.933,
+    "desc": "saut zoomé -> repos dans la démo 2 (voir zoom 2)"
+   }
+  ]
+ },
+ "fondus_note": "aucun fondu enchaîné : toutes les entrées/sorties sont des coupes franches (9.4, 45.7, 51.633, 85.1, 92.4, 117.733) ; seule transition animée = rectangle grandissant 122.43-122.77 vers la carte de fin",
+ "coupes_franches": [
+  9.4,
+  45.7,
+  51.633,
+  68.933,
+  85.1,
+  92.4,
+  117.733
+ ],
+ "changements_ecran_mesures": {
+  "visualizer_ouvre": [
+   19.77,
+   28.23,
+   35.17,
+   69.3,
+   103.03
+  ],
+  "visualizer_ferme": [
+   24.37,
+   32.5,
+   40.43,
+   80.2,
+   110.87
+  ],
+  "edit_on": [
+   9.4,
+   52.77,
+   99.43
+  ],
+  "toasts_removed_card": [
+   83.9,
+   112.7,
+   113.45,
+   114.15
+  ],
+  "remarque": "l'enregistrement d'origine a des images dupliquées : les changements d'écran apparaissent en sauts ; temps = première image changée (1/30 s)"
+ },
+ "etat_initial": {
+  "Delightful": {
+   "tableau_de_bord": "Delightful Dashboard",
+   "mode": "édition déjà actif à 9.4 (bandeau 'You're editing this dashboard.' + Cancel / Save)",
+   "onglets": [
+    "Tab 1 (seul onglet, + pour en ajouter)"
+   ],
+   "barre_outils_edition": [
+    "+ (Add questions)",
+    "T (texte/titre, menu)",
+    "lien/lien-bouton (menu)",
+    "carte-onglet/section (icône tableau)",
+    "filtre",
+    "…"
+   ],
+   "cartes": [
+    {
+     "titre": "Products by category and month",
+     "position_grille": {
+      "col": 0,
+      "ligne": 0,
+      "largeur": 12,
+      "hauteur": 6
+     },
+     "type": "barres empilées (bar stacked)",
+     "source": "question sur la table Products (Sample Database) : Count et Average of Rating par Created At: Month et Category (dans le Visualizer : colonnes Category, Created At: Month, Count, Average of Rating ; Average of Rating non utilisée)",
+     "axe_x": "Created At: Month (graduations 'January 2023', 'January 2024', 'January 2025', environ 40 mois d'avril 2022 à mi 2025)",
+     "axe_y": "Count (0 à 10, titre 'Count')",
+     "legende": "Doohickey (vert), Gadget (jaune), Gizmo (mauve), Widget (orange)",
+     "total_categories": "Widget 54, Gadget 53, Gizmo 51, Doohickey 42 = 200"
+    }
+   ],
+   "fin_demo": "3 cartes toutes titrées 'Products by category and month' : aires empilées (col 0, ligne 0, 12x6), courbe simple Count par mois sans catégorie (col 12, ligne 0, 12x6), anneau Count par Category total 200 (col 0, ligne 6, 12x6) ; légende anneau Widget 27,0 % / Gadget 26,5 % / Gizmo 25,5 % / Doohickey 21,0 %",
+   "visualizer": {
+    "en_tete": "à gauche 'Manage data' + lien 'Add more data' ; à droite : icône panneau, titre de la carte ('Products by category and month'), boutons annuler/rétablir (flèches), bouton 'Save' (gris tant qu'aucun changement, bleu ensuite), croix de fermeture",
+    "panneau_gauche": "source repliable 'Products by category and month' puis lignes : 'T Category', 'Created At: Month' (icône calendrier), '# Count', '# Average of Rating' ; chaque ligne utilisée est surlignée en bleu clair avec une croix ×, poignée de glissement au survol ; une ligne non utilisée est grisée sans croix",
+    "zone_graphique": "graphique ; sous le graphique une ligne de puces de dimension ('Created At: Month ×', 'Category ×') avec icône de grille à gauche ; pour l'anneau, encarts 'Metric : Count' et 'Dimensions : Category' à gauche du graphique",
+    "barre_types_bas": "7 icônes de types dans cet ordre : Line, Area, Bar, Combo (barres+ligne), Scatter (bulles), Pie/Donut, Funnel ; l'icône active a un fond blanc surélevé ; bouton 'Settings' tout à droite",
+    "fond": "voile gris (125,130,135) sur le tableau de bord, le modal blanc occupe ~80 % de la fenêtre ; position icônes types (px dans la fenêtre au repos) : x 658,688,718,747,777,807,837 ; y ~850"
+   }
+  },
+  "Magnificent": {
+   "tableau_de_bord": "Magnificent Dashboard",
+   "mode": "lecture au début (51.6) avec barre de navigation Metabase en haut (logo, 'Ask Metabot or search', bouton bleu '+ New', engrenage) ; passe en édition à 52.77",
+   "onglets": [
+    "Tab 1"
+   ],
+   "icones_lecture": "crayon (Edit dashboard), partage, horloge, carré/exportation, signet, info, …",
+   "cartes": [
+    {
+     "titre": "Total orders",
+     "position_grille": {
+      "col": 0,
+      "ligne": 0,
+      "largeur": 12,
+      "hauteur": 6
+     },
+     "type": "courbe avec points (line), couleur verte",
+     "source": "question Orders : Sum of Total par Created At: Month",
+     "axe_x": "Created At: Month ('January 2023', 'January 2024' visibles)",
+     "axe_y": "Sum of Total (0 à 50 000, graduation 10 000) ; croissance quasi linéaire de ~0 à ~50 000"
+    },
+    {
+     "titre": "Number of users",
+     "position_grille": {
+      "col": 12,
+      "ligne": 0,
+      "largeur": 12,
+      "hauteur": 6
+     },
+     "type": "courbe avec points, couleur bleue",
+     "source": "question People : Count par Created At: Month (autre table)",
+     "axe_x": "Created At: Month ('January 2023','January 2024','January 2025')",
+     "axe_y": "Count (0 à 100), oscille 60-90 avec premier point ~30 et dernier ~45"
+    }
+   ],
+   "visualizer_liste_sources": "Total orders, Number of users, Products by category and …, Revenue by product categ…, Customer satisfaction per …, Product category orders p…, Total order amount vs. disc…, Product breakdown, Checkout funnel, Orders by product category, Total orders by product cat…, Revenue and orders over ti… (questions de la collection du tableau de bord : la liste montre les 12 questions du compte)",
+   "fin_demo": "carte 'Total orders' modifiée : barres turquoise pâle (Number of users, axe Y droit 0-100) + courbe orange (Total orders, axe gauche 0-50 000), légende 'Total orders' (orange) 'Number of users' (turquoise) ; 2e carte supprimée ; toast 'Removed card / Undo' en bas à gauche"
+  },
+  "Handsome": {
+   "tableau_de_bord": "Handsome Dashboard",
+   "mode": "lecture au début (92.4) avec barre de navigation ; édition à 99.43",
+   "onglets": [
+    "Tab 1"
+   ],
+   "cartes": [
+    {
+     "titre": "Leads",
+     "valeur": "37,169",
+     "position_grille": {
+      "col": 0,
+      "ligne": 0,
+      "largeur": 6,
+      "hauteur": 3
+     },
+     "type": "scalar (nombre)"
+    },
+    {
+     "titre": "Prospects",
+     "valeur": "18,760",
+     "position_grille": {
+      "col": 6,
+      "ligne": 0,
+      "largeur": 6,
+      "hauteur": 3
+     },
+     "type": "scalar"
+    },
+    {
+     "titre": "Opportunities",
+     "valeur": "2,500",
+     "position_grille": {
+      "col": 12,
+      "ligne": 0,
+      "largeur": 6,
+      "hauteur": 3
+     },
+     "type": "scalar"
+    },
+    {
+     "titre": "Customers",
+     "valeur": "642",
+     "position_grille": {
+      "col": 18,
+      "ligne": 0,
+      "largeur": 6,
+      "hauteur": 3
+     },
+     "type": "scalar"
+    }
+   ],
+   "indications_requetes": "18,760 = nombre de lignes de Orders et 2,500 = nombre de lignes de People dans la base d'exemple ; 37,169 et 642 sont d'autres comptages (le Visualizer les traite comme des métriques 'Count' de questions indépendantes) -> recréer 4 questions 'nombre' (les deux premiers = Orders/People count possibles, les autres à fixer à 37 169 et 642 par SQL natif ou filtres) ",
+   "visualizer_funnel": "entonnoir horizontal bleu : 4 colonnes d'étapes (Leads, Prospects, Opportunities, Customers dans l'ordre final) ; à gauche '37,169 METRIC' (étape 1) ; sous chaque étape suivante pourcentage (50,47 %, 6,73 %, 1,73 %) et valeur (18,760, 2,500, 642) ; rangée de puces des étapes sous le graphique ('Leads Customers Opportunities Prospects' puis ordre modifiable par glisser-déposer) ; ordre d'ajout Customers, Opportunities, Prospects",
+   "fin_demo": "1 seule carte 'Leads' (entonnoir) ~23 colonnes x 8 lignes en col 0 ligne 0 ; autres cartes supprimées (3 toasts 'Removed card') ; curseur sur Save, pas d'enregistrement avant la coupe"
+  }
+ },
+ "scenes_proposees": [
+  {
+   "n": 1,
+   "nom": "intro face cam",
+   "debut": 0.0,
+   "fin": 9.4,
+   "type": "face_cam",
+   "phrases": [
+    0,
+    1
+   ]
+  },
+  {
+   "n": 2,
+   "nom": "demo1_visualiser_autrement",
+   "debut": 9.4,
+   "fin": 45.7,
+   "type": "ecran",
+   "depart": "Delightful Dashboard en édition, 1 carte barres empilées",
+   "fin_etat": "3 cartes (aires empilées, courbe, anneau)",
+   "phrases": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "zooms": [
+    1
+   ],
+   "note": "scène d'un seul tenant (même tableau de bord) ; Visualizer ouvert 3 fois (19.77, 28.23, 35.17)"
+  },
+  {
+   "n": 3,
+   "nom": "conclusion demo1 face cam",
+   "debut": 45.7,
+   "fin": 51.633,
+   "type": "face_cam",
+   "phrases": [
+    11,
+    12
+   ]
+  },
+  {
+   "n": 4,
+   "nom": "demo2_combiner_series",
+   "debut": 51.633,
+   "fin": 85.1,
+   "type": "ecran",
+   "depart": "Magnificent Dashboard en lecture, 2 cartes courbes",
+   "fin_etat": "1 carte combinée barres+courbe",
+   "phrases": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "zooms": [
+    2,
+    3
+   ],
+   "note": "coupe de zoom franche à 68.933"
+  },
+  {
+   "n": 5,
+   "nom": "transition face cam",
+   "debut": 85.1,
+   "fin": 92.4,
+   "type": "face_cam",
+   "phrases": [
+    19
+   ]
+  },
+  {
+   "n": 6,
+   "nom": "demo3_entonnoir",
+   "debut": 92.4,
+   "fin": 117.733,
+   "type": "ecran",
+   "depart": "Handsome Dashboard en lecture, 4 chiffres",
+   "fin_etat": "1 carte entonnoir agrandie",
+   "phrases": [
+    20,
+    21,
+    22,
+    23
+   ],
+   "zooms": []
+  },
+  {
+   "n": 7,
+   "nom": "outro",
+   "debut": 117.733,
+   "fin": 126.63,
+   "type": "face_cam puis carte Subscribe (transition rectangle 122.43-122.77)",
+   "phrases": [
+    24
+   ]
+  }
+ ],
+ "coupe_entre_scenes": "les trois démos sont des tableaux de bord différents : une coupe franche par démo (déjà des coupes face cam entre elles)",
+ "notes_version": {
+  "visualizer": "en 0.65+ le Visualizer s'ouvre depuis la carte en édition : 1re icône de la barre de survol = 'Edit visualization' (crayon) [original 55] ; sur les cartes chiffres l'icône s'appelle 'Visualize another way' ; vérifier les libellés FR actuels (--debug --explore) : 'Manage data', 'Add more data', 'Add data', 'Done', 'Save', 'Settings', 'Display', 'Axes', 'Goal line', 'Show values on data points', 'Auto formatting' (Auto/Compact/Full), 'Search for something', 'Metric', 'Dimensions', 'Duplicate', 'Remove', 'Removed card'/'Undo', 'Add questions', 'Edit dashboard', 'Ask Metabot or search', 'You're editing this dashboard.', 'Cancel'",
+  "barre_types": "Line, Area, Bar, Combo, Scatter, Pie/Donut, Funnel (7 icônes sans libellé : aria-label/infobulles à repérer) ; l'original clique Combo pour passer Number of users en barres",
+  "points_de_vigilance": "1) la démo 1 repose sur 'duplicate' puis 'edit visualization' de la copie : la copie doit avoir la même requête ; 2) le Visualizer de 0.65 peut présenter autrement la sélection de couleur (palette 3x9) ; 3) 'Add more data' liste les questions du compte : prévoir une liste de ~12 questions dont 'Total orders', 'Number of users', 'Leads', 'Customers', 'Opportunities', 'Prospects' ; 4) en 0.65, 'Created At: Month' peut s'afficher 'Created At : Mois'; 5) nouveauté Metabot (barre 'Ask Metabot or search') à ne pas montrer au-delà du bandeau ; 6) les ordres de grandeur du graphique Total orders dépendent des données d'exemple actuelles",
+  "dates_donnees": "graduations 'January 2023/2024/2025' dans l'original ; les données d'exemple 0.65 peuvent être décalées (voir PIEGES v5) ; compter les points avant d'écrire le scénario"
+ },
+ "doutes_mesure": [
+  "arrivées du curseur (t_arrivee) estimées à ±0,25 s sur planches à 2/4 i/s ; instants des clics (t) = première image où l'écran change, ±0,07 s",
+  "clic de choix d'une couleur : coordonnée de la pastille déduite de l'image (ligne 2 col 7 / ligne 3 col 6)",
+  "l'icône cliquée à 74.47 est la 4e (Combo) d'après la position du curseur et l'icône active (à confirmer)",
+  "taille finale de la carte entonnoir ~23x8 colonnes/lignes (mesurée 926x333 px, pas de grille 40,5 x 42,4)",
+  "bulle face cam : coins arrondis, tailles 254x274 / 267x268 / 267x277 mesurées à ±3 px",
+  "durée vidéo : 126.63 s de flux vidéo (3799 images) pour une durée de conteneur de 127.0",
+  "face cam plein cadre : aucune mesure du recadrage (même cadrage dans les 5 passages)"
+ ]
+}

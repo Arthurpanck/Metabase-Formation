@@ -22,8 +22,10 @@ P_CREATED, O_TOTAL, O_CREATED, PR_CATEGORY, PR_RATING, PR_CREATED = 50, 5, 13, 1
 ids_path = os.path.join(HERE, 'ids.json')
 V2 = {"version": 2}
 
-def mbql(table, agg, breakout):
-    return {"database": 1, "type": "query", "query": {"source-table": table, "aggregation": agg, "breakout": breakout}}
+def mbql(table, agg, breakout, tri=None):
+    q = {"source-table": table, "aggregation": agg, "breakout": breakout}
+    if tri: q["order-by"] = tri
+    return {"database": 1, "type": "query", "query": q}
 
 def sql(texte):
     return {"database": 1, "type": "native", "native": {"query": texte, "template-tags": {}}}
@@ -32,7 +34,8 @@ CARTES = {
     # démo 1 : barres empilées, nombre de produits par mois et catégorie (+ note moyenne, non affichée)
     "produits": {"name": "Produits par catégorie et par mois", "display": "bar",
                  "dataset_query": mbql(PRODUCTS, [["count"], ["avg", ["field", PR_RATING, None]]],
-                                       [["field", PR_CREATED, {"temporal-unit": "month"}], ["field", PR_CATEGORY, None]]),
+                                       # Category d'abord, comme le panneau « Manage data » de l'original (et légende alphabétique)
+                                       [["field", PR_CATEGORY, None], ["field", PR_CREATED, {"temporal-unit": "month"}]]),
                  "visualization_settings": {**V2, "stackable.stack_type": "stacked", "graph.dimensions": ["CREATED_AT", "CATEGORY"],
                                             "graph.metrics": ["count"]}},
     # démo 2
@@ -50,10 +53,10 @@ CARTES = {
 }
 # tableaux de bord : (nom, [(carte, col, row, size_x, size_y)])
 TDB = {
-    "d1": ("Tableau de bord ravissant", [("produits", 0, 0, 8, 6)]),
-    "d2": ("Tableau de bord magnifique", [("commandes", 0, 0, 8, 5), ("utilisateurs", 8, 0, 8, 5)]),
-    "d3": ("Tableau de bord élégant", [("leads", 0, 0, 4, 3), ("prospects", 4, 0, 4, 3), ("opportunites", 8, 0, 4, 3),
-                                       ("clients", 12, 0, 4, 3)]),
+    "d1": ("Tableau de bord ravissant", [("produits", 0, 0, 12, 6)]),
+    "d2": ("Tableau de bord magnifique", [("commandes", 0, 0, 12, 6), ("utilisateurs", 12, 0, 12, 6)]),
+    "d3": ("Tableau de bord élégant", [("leads", 0, 0, 6, 3), ("prospects", 6, 0, 6, 3), ("opportunites", 12, 0, 6, 3),
+                                       ("clients", 18, 0, 6, 3)]),
 }
 
 # questions d'exemple de Metabase (collection « Examples ») : elles apparaissent dans la liste « Ajouter des données » du
