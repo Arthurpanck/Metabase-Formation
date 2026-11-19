@@ -1,0 +1,142 @@
+{
+ "_doc": "Sous-titres FR fidèles à la voix anglaise d'origine (version sous-titrée), adaptés à l'écran FR (Metabase 0.65.6.1). repliques : {t, texte}, t = instant (s) dans la vidéo d'origine (début d'une phrase de storyboard.json ou instant d'un mot de transcription_en.json : 4.34 « and », 13.7 « and », 21.48 « you », 24.62 « and », 29.4 « if », 37.36 « but », 40.26 « so », 43.68 « keeping »). sous_titres : mêmes textes en [début, fin, texte] pour outils/montage/sous_titres.py (fin = début du suivant − 0,05 s ; dernier jusqu'à 46,1 s, début du fondu final). Présentateur non nommé (carte titre au lieu de la face cam) : « this is Matthew from Metabase » omis. La question des utilisateurs est rapportée sans guillemets (pas un libellé). Libellés entre « » = écran FR : tableau de bord « Aperçu e-commerce » ; « download results » = « Télécharger les résultats » ; « formatted or unformatted » (deux boutons radio dans l'original) = case « Conserver les données formatées » ; « download » = bouton « Télécharger » ; « keep data pivoted » = case « Garder les données pivotées ». « the ellipsis » = bouton « … » sans texte visible : « les trois points », sans guillemets. « pivot table » = « tableau croisé » (carte « Commandes par source et par trimestre », formats .csv .xlsx .json seulement). « v51 » = « Metabase 51 ». « Cheers! » = « À bientôt ! ». « I can click on the ellipsis » condensé en « trois points » (vitesse de lecture ≤ 21 car./s).",
+ "repliques": [
+  {
+   "t": 0.42,
+   "texte": "Salut à tous ! Vous avez créé un superbe tableau de bord,"
+  },
+  {
+   "t": 4.34,
+   "texte": "et vos utilisateurs demandent : et dans Excel ?"
+  },
+  {
+   "t": 6.94,
+   "texte": "L'horreur ! Mais je vais vous montrer comment l'avoir dans Excel."
+  },
+  {
+   "t": 10.62,
+   "texte": "Voici notre tableau de bord d'exemple, « Aperçu e-commerce »."
+  },
+  {
+   "t": 13.7,
+   "texte": "Sur une question, trois points, puis « Télécharger les résultats »,"
+  },
+  {
+   "t": 18.0,
+   "texte": "et on peut télécharger en CSV, Excel, JSON ou PNG."
+  },
+  {
+   "t": 21.48,
+   "texte": "Cochez ou non « Conserver les données formatées »,"
+  },
+  {
+   "t": 24.62,
+   "texte": "puis « Télécharger »."
+  },
+  {
+   "t": 26.18,
+   "texte": "Mais voici une super nouveauté, arrivée avec Metabase 51 :"
+  },
+  {
+   "t": 29.4,
+   "texte": "sur un tableau croisé : trois points, « Télécharger les résultats »,"
+  },
+  {
+   "t": 33.42,
+   "texte": "on peut télécharger en CSV, Excel ou JSON, formatées ou non,"
+  },
+  {
+   "t": 37.36,
+   "texte": "mais voici la nouvelle case « Garder les données pivotées »,"
+  },
+  {
+   "t": 40.26,
+   "texte": "pour que vos utilisateurs aient les résultats pivotés."
+  },
+  {
+   "t": 43.68,
+   "texte": "Tout le monde est content !"
+  },
+  {
+   "t": 45.28,
+   "texte": "À bientôt !"
+  }
+ ],
+ "sous_titres": [
+  [
+   0.42,
+   4.29,
+   "Salut à tous ! Vous avez créé un superbe tableau de bord,"
+  ],
+  [
+   4.34,
+   6.89,
+   "et vos utilisateurs demandent : et dans Excel ?"
+  ],
+  [
+   6.94,
+   10.57,
+   "L'horreur ! Mais je vais vous montrer comment l'avoir dans Excel."
+  ],
+  [
+   10.62,
+   13.65,
+   "Voici notre tableau de bord d'exemple, « Aperçu e-commerce »."
+  ],
+  [
+   13.7,
+   17.95,
+   "Sur une question, trois points, puis « Télécharger les résultats »,"
+  ],
+  [
+   18.0,
+   21.43,
+   "et on peut télécharger en CSV, Excel, JSON ou PNG."
+  ],
+  [
+   21.48,
+   24.57,
+   "Cochez ou non « Conserver les données formatées »,"
+  ],
+  [
+   24.62,
+   26.13,
+   "puis « Télécharger »."
+  ],
+  [
+   26.18,
+   29.35,
+   "Mais voici une super nouveauté, arrivée avec Metabase 51 :"
+  ],
+  [
+   29.4,
+   33.37,
+   "sur un tableau croisé : trois points, « Télécharger les résultats »,"
+  ],
+  [
+   33.42,
+   37.31,
+   "on peut télécharger en CSV, Excel ou JSON, formatées ou non,"
+  ],
+  [
+   37.36,
+   40.21,
+   "mais voici la nouvelle case « Garder les données pivotées »,"
+  ],
+  [
+   40.26,
+   43.63,
+   "pour que vos utilisateurs aient les résultats pivotés."
+  ],
+  [
+   43.68,
+   45.23,
+   "Tout le monde est content !"
+  ],
+  [
+   45.28,
+   46.1,
+   "À bientôt !"
+  ]
+ ]
+}

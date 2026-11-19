@@ -1,0 +1,116 @@
+{
+ "titre": "How to download data from Metabase dashboards",
+ "source": "videos_en/014_Debutant_How_to_download_data_from_Metabase_dashboards.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1000,
+  "h": 1642
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/1",
+ "montage": {
+  "duree": 49.06,
+  "sortie": [
+   1080,
+   1920
+  ],
+  "fps": 30,
+  "fenetre_largeur": 982,
+  "fenetre_haut": 154,
+  "fond": "#4F9CE2",
+  "zooms": [
+   [
+    14.65,
+    16.0,
+    25.9,
+    27.3,
+    1000,
+    311,
+    2.3,
+    {
+     "pan": [
+      [
+       17.95,
+       19.0,
+       1000,
+       430
+      ],
+      [
+       23.35,
+       24.4,
+       1000,
+       553
+      ]
+     ]
+    }
+   ],
+   [
+    30.65,
+    32.0,
+    42.25,
+    43.6,
+    1000,
+    1158,
+    2.3,
+    {
+     "pan": [
+      [
+       38.03,
+       39.0,
+       1000,
+       1375
+      ]
+     ]
+    }
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur, {pan}] ; point fixe = bord droit de la fenêtre (Analyse, SIFT 10 i/s)",
+  "fondu_fin": [
+   46.1,
+   46.6
+  ],
+  "fin_logo": {
+   "debut": 46.1,
+   "fondu": 0.5,
+   "fond": "#EEF4FA",
+   "pas": 62.5,
+   "rayon": 22,
+   "logo_retard": 0.5,
+   "logo_fondu": 0.8,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  "cartes": [
+   {
+    "image": "intro_fr.png",
+    "debut": 0,
+    "fin": 10.15,
+    "fondu": 0.35
+   }
+  ],
+  "zoom_courbe": "sortie",
+  "zoom_point_fixe": true,
+  "_zooms_note": "instants de l'original (Analyse, SIFT 10 i/s) ; facteur 2,3 au lieu de 2,777 : la fenêtre « Télécharger les données » de 0.65 fait 360 px CSS (≈ 240 dans l'original) ; points fixes recalculés pour que l'ellipse puis le bouton « Télécharger » tombent à la même hauteur d'écran que dans l'original (0,50 / 0,62 puis 0,34 / 0,55)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
+}
