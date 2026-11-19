@@ -1,0 +1,215 @@
+{
+ "source": "videos_en/016_Intermediaire_Custom_expressions_Metabase_tutorial.mp4",
+ "duree": 258.11,
+ "phrases": [
+  {
+   "t": 0.6,
+   "fin": 2.82,
+   "texte_en": "Hello and welcome back to MetaBase."
+  },
+  {
+   "t": 3.44,
+   "fin": 11.22,
+   "texte_en": "This short video will introduce you to custom expressions which let you calculate new values on the fly that you can use in filtering and summarizing your data."
+  },
+  {
+   "t": 11.86,
+   "fin": 18.2,
+   "texte_en": "To start let's ask a new question and we'll select the orders table in MetaBase's sample database as our starting data."
+  },
+  {
+   "t": 19.16,
+   "fin": 22.36,
+   "texte_en": "Let's say we want to know the percentage discount applied to each order."
+  },
+  {
+   "t": 22.8,
+   "fin": 30.88,
+   "texte_en": "If we preview our data here we'll notice that we don't have a field for discount percentage in our table but we do have the discount and the subtotal."
+  },
+  {
+   "t": 31.54,
+   "fin": 35.26,
+   "texte_en": "So let's go ahead and close that preview and we'll create a custom column."
+  },
+  {
+   "t": 35.94,
+   "fin": 41.1,
+   "texte_en": "The formula we want is discount divided by subtotal."
+  },
+  {
+   "t": 41.76,
+   "fin": 46.94,
+   "texte_en": "You'll notice that as we start typing MetaBase gives us autocomplete suggestions based on existing columns."
+  },
+  {
+   "t": 47.92,
+   "fin": 52.38,
+   "texte_en": "Columns get enclosed in square brackets and we use normal mathematical symbols for the operations."
+  },
+  {
+   "t": 53.48,
+   "fin": 55.82,
+   "texte_en": "We'll name our custom column discount percentage."
+  },
+  {
+   "t": 58.46,
+   "fin": 61.94,
+   "texte_en": "When we visualize our data we can see our new column here on the right."
+  },
+  {
+   "t": 62.74,
+   "fin": 65.3,
+   "texte_en": "Let's drag it over to the left to be closer to subtotal."
+  },
+  {
+   "t": 67.42,
+   "fin": 77.82,
+   "texte_en": "And if we click on the column heading and then this gear icon we can change the style from normal to percent to make the values in this column easier to read as percents."
+  },
+  {
+   "t": 78.78,
+   "fin": 79.56,
+   "texte_en": "And there we have it."
+  },
+  {
+   "t": 80.66,
+   "fin": 85.32,
+   "texte_en": "Now let's ask another question this time using our orders table once more."
+  },
+  {
+   "t": 87.14,
+   "fin": 96.88,
+   "texte_en": "Suppose we want to filter the data so that we're only looking at large orders where a large order is defined as having a total greater than $100 or being more than four items."
+  },
+  {
+   "t": 97.8,
+   "fin": 103.18,
+   "texte_en": "We can add a filter to the total so that we'll be shown orders greater than $100."
+  },
+  {
+   "t": 105.26,
+   "fin": 111.28,
+   "texte_en": "Then we can add another filter on the quantity field and set that to be greater than four."
+  },
+  {
+   "t": 113.3,
+   "fin": 117.24,
+   "texte_en": "When we visualize this we get a table but it's not quite what we wanted."
+  },
+  {
+   "t": 117.7,
+   "fin": 125.72,
+   "texte_en": "That's because these two filters have both been applied so we're only seeing records that satisfied both conditions also known as a logical and."
+  },
+  {
+   "t": 126.46,
+   "fin": 133.38,
+   "texte_en": "All of the records shown here have a total greater than $100 and have a quantity greater than four."
+  },
+  {
+   "t": 134.16,
+   "fin": 137.36,
+   "texte_en": "What we wanted were records that satisfied either or both conditions."
+  },
+  {
+   "t": 138.72,
+   "fin": 141.92,
+   "texte_en": "Let's return to the notebook editor and remove these two filters."
+  },
+  {
+   "t": 142.78,
+   "fin": 158.26,
+   "texte_en": "We'll create a new filter this time scrolling down and selecting custom expression and the formula we want here is total greater than $100 or quantity greater than four."
+  },
+  {
+   "t": 159.14,
+   "fin": 162.46,
+   "texte_en": "Adding parentheses around each condition like this can make things easier to read."
+  },
+  {
+   "t": 163.78,
+   "fin": 178.22,
+   "texte_en": "When we're done we can visualize our data and sure enough we see some orders where the total is less than $100 but the quantity is greater than four and some orders where there are only a few items but the total is greater than $100."
+  },
+  {
+   "t": 178.76,
+   "fin": 180.5,
+   "texte_en": "This is called a logical or."
+  },
+  {
+   "t": 182.34,
+   "fin": 183.34,
+   "texte_en": "One more example."
+  },
+  {
+   "t": 184.06,
+   "fin": 190.76,
+   "texte_en": "To show how we can use custom expressions to summarize data let's ask another question and this time we'll use the products table."
+  },
+  {
+   "t": 191.94,
+   "fin": 197.56,
+   "texte_en": "Under summarize select pick the metric you want to see and choose custom expression."
+  },
+  {
+   "t": 198.76,
+   "fin": 203.4,
+   "texte_en": "If we start typing we can see this functions that we can use to summarize our data."
+  },
+  {
+   "t": 203.88,
+   "fin": 204.86,
+   "texte_en": "Let's look at share."
+  },
+  {
+   "t": 206.1,
+   "fin": 216.32,
+   "texte_en": "If we start typing share we'll see a pop up giving us a helpful definition of this function and we're looking for the share of records where the rating was greater than four."
+  },
+  {
+   "t": 217.2,
+   "fin": 221.0,
+   "texte_en": "We have to give this a name so we'll call it high rating share."
+  },
+  {
+   "t": 222.7,
+   "fin": 228.98,
+   "texte_en": "Click done and when we visualize our data we see that 38% of our products had ratings over four."
+  },
+  {
+   "t": 229.74,
+   "fin": 245.68,
+   "texte_en": "That's useful in its own right but if we open up the summarize sidebar group by category and then visualize this data as a bar chart we can clearly see that gizmos have the highest ratings followed by doohickeys followed by gadgets followed by widgets."
+  },
+  {
+   "t": 247.06,
+   "fin": 254.14,
+   "texte_en": "If you'd like to learn more about custom expressions and how to use them please read the full tutorial or check out our documentation both links below."
+  },
+  {
+   "t": 254.72,
+   "fin": 255.42,
+   "texte_en": "Thanks for watching."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [
+  [
+   22.7,
+   258.0
+  ]
+ ],
+ "fenetre_ref": [
+  36,
+  0,
+  1888,
+  608
+ ],
+ "changements_ecran": [
+  7.2
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
