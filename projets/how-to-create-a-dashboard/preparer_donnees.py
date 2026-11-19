@@ -174,7 +174,8 @@ Q['cumul'] = card("Nombre cumulé de comptes", mbql(ACCOUNTS, aggregation=[["cum
                   breakout=[["field", F['acc_created'], {"temporal-unit": "quarter"}]]), 'line',
                   {"graph.dimensions": ["CREATED_AT"], "graph.metrics": ["count"],
                    # 0.65.6.1 : « Cumulative count » traduit « Nombre cumul\u0000e9 » (caractère nul) -> titre de colonne forcé
-                   "column_settings": {'["name","count"]': {"column_title": "Nombre cumulé"}}}, coll=coll)
+                   "column_settings": {'["name","count"]': {"column_title": "Nombre cumulé"}},
+                   "graph.y_axis.title_text": "Nombre cumulé"}, coll=coll)   # (le titre d'axe garde sinon le caractère nul : PDF vide)
 Q['clients'] = card("Clients", mbql(PEOPLE, aggregation=[["count"]]), 'scalar', coll=coll)
 Q['nb_comptes'] = card("Nombre de comptes", mbql(ACCOUNTS, aggregation=[["count"]]), 'scalar', coll=coll)
 Q['par_mois'] = card("Commandes par mois", mbql(ORDERS, aggregation=[["sum", ["field", F['ord_total'], None]]], breakout=[CA("month")]),

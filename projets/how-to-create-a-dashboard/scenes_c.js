@@ -58,14 +58,31 @@ module.exports = (M) => {
 
     async c_explore() {
       const page = P();
-      const crayon = page.getByLabel('Modifier le tableau de bord').first();
-      await crayon.click();
-      await sleep(1500);
-      await shot('edition');
-      await page.getByRole('tab', { name: /Onglet 2/ }).first().click();
-      await sleep(1500); await chargé();
-      await shot('onglet2');
+      const essai = async (nom, f) => { try { await f(); } catch (e) { log('ÉCHEC ' + nom, e.message.split('\n')[0]); } await sleep(1200); await shot(nom); };
+      await essai('part', () => page.getByLabel('Part').first().click());
       await M.dump();
+      const t0 = Date.now();
+      const dl = page.waitForEvent('download', { timeout: 60000 }).catch(e => null);
+      await essai('export', () => page.getByRole('menuitem', { name: /PDF/ }).first().click());
+      const d = await dl;
+      log('download', d && d.suggestedFilename(), (Date.now() - t0) + ' ms');
+      if (d) { await d.saveAs('/tmp/claude-0/-home-user-Metabase-Formation/7d8f673e-de3c-50d4-a0b7-7e7fd1092aba/scratchpad/x6.pdf').catch(e => log('saveAs', e.message)); log('sauvé', Date.now() - t0); }
+      await shot('apres_export');
+      await page.keyboard.press('Escape'); await sleep(500);
+      const carte = page.locator('[data-testid="dashcard"]').filter({ hasText: 'Nombre de comptes' }).first();
+      const b = await box(carte);
+      await M.moveTo(b.x + 200, b.y - 100, 0.05); await sleep(800);
+      await shot('survol_carte');
+      await M.dump();
+      await essai('menu_carte', () => carte.getByLabel('Plus d’options').first().click());
+      await M.dump();
+      await essai('modifier_question', () => page.getByRole('menuitem', { name: /Modifier la question/ }).first().click());
+      await sleep(2000);
+      log('url', page.url());
+      await M.dump();
+      await essai('retour', () => page.goBack());
+      await chargé();
+      log('url', page.url());
     },
   };
 };
