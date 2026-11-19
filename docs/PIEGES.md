@@ -338,3 +338,13 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | « Click and drag to draw rectangle. » / « Release mouse to finish drawing. » en anglais près du curseur | aide de Leaflet.draw non traduite par Metabase 0.65 | écart mineur, noté |
 | La voix cite « Ajouter une dimension » alors que l'écran affiche « Ajouter un regroupement » | le « + » d'une ligne de « Regrouper par » a un aria-label différent de son infobulle ; le vérificateur accepte l'aria-label | citer l'**infobulle**, vue sur une capture `--explore` prise pendant le survol (une régénération ici) |
 | Le « + » d'une ligne de « Regrouper par » est hors cadre, le curseur sort de l'image | au survol, la ligne (« Regroupement en classes automatique ») déborde du panneau à droite | `bouton.scrollIntoViewIfNeeded()` après le survol de la ligne, viser `ox: 0.3` |
+## Ajouts v25 (vidéo 034 « New in Metabase 51: Add time grouping to your dashboards », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Ligne « Modifié il y a quelques secondes par … » sous le titre du tableau de bord en prise, malgré l'attente de son opacité 0 | elle réapparaît à chaque chargement après un `PUT` (`--reset`) | la masquer : `element.style.visibility = 'hidden'` dans un `MutationObserver` (`masquerRevision`, `projets/new-in-metabase-51-add-time-grouping-to-your-dashboards/scenes.js`) |
+| Fenêtre collée au bas de l'image, sans marge ni coins arrondis | viewport calculé sur la hauteur visible jusqu'au bas du cadre | hauteur = largeur × h / w de `fenetre_ref` (ici 1502×845 → 1600×900) ; vérifier le bas de la fenêtre sur une image de l'original |
+| Mesures inconnues d'un tableau de bord d'exemple ancien (« Number of orders » jusqu'à 3 600 par mois…) | cartes de l'original sans éditeur visible | comparer les séries de l'original aux agrégations possibles par API (`/api/dataset`, somme, nombre, cumul) sur la période décalée ; la base d'exemple 0.65 = original + 3 ans au jour près |
+| Coupe entre deux états d'un même tableau de bord (avec / sans filtre) | montage de l'original | deux tableaux de bord identiques créés par `preparer_donnees.py`, `goto` entre `anchor(t-0,04)` et `anchor(t)` |
+| « Connexion automatique » : cartes reliées 0,6 s après l'original | requêtes de connexion lentes en prise | attendre le message « … a été connecté automatiquement … » puis `anchor()` |
+| Option du sélecteur de colonne introuvable par « Created At » | elle s'appelle « Created At: Mois » (avec l'unité) | `getByText(/^Created At: Mois$/)` |
+| Infobulle « Sélectionner… » au survol du bouton « Connecter à » | libellé tronqué | écart mineur, noté |

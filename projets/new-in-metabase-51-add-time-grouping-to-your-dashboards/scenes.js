@@ -59,7 +59,8 @@ module.exports = (M) => {
       M.recaler(0); anchor(0);
     },
     async a_defilement() {
-      await defiler(4.7, 600, 0.7);
+      await hoverAt(4.7, null, { xy: css(1580, 390), dur: 0.5 });   // l'original descend le curseur pendant le défilement
+      await defiler(4.75, 600, 0.65);
       await shot('bas');
       await defiler(6.3, -600, 0.6);
     },
@@ -121,6 +122,9 @@ module.exports = (M) => {
       const auto = P().getByRole('button', { name: /Connexion automatique/ }).or(P().getByText('Connexion automatique', { exact: true })).first();
       await hoverAt(28.5, auto, { dur: 0.6 });
       await clickAt(28.7, auto, { dur: 0.1 });
+      // la connexion arrive ≈ 0,6 s après le clic en prise (QA) : recalage sur le message de confirmation
+      await P().getByText(/a été connecté automatiquement/).waitFor({ timeout: 10000 }).catch(() => log('confirmation absente'));
+      anchor(28.77);
       await shot('connecte');
     },
     async b_sauvegarde() {
@@ -140,6 +144,7 @@ module.exports = (M) => {
       await clickAt(35.2, puce('Regroupement temporel'), { dur: 0.7 });
       await clickAt(36.3, option('Année'), { dur: 0.7 });
       await cartesPretes(); anchor(37.0); await shot('annee');
+      await moveTo(255, 430, M.DEBUG ? 0.05 : 0.35);   // repos hors des cartes : flèche, comme l'original
       await at(37.55); anchor(37.55);
     },
   };

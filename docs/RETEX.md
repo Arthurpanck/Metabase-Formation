@@ -1138,3 +1138,41 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
+
+## 31. « New in Metabase 51: Add time grouping to your dashboards » (034, 37 s) avec `/traduire-video`
+
+Nouvelle vidéo courte traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord - FR (doublage Clémence).mp4`, 37,5 s (= original), 1920×1080, fenêtre 1502×845 sur fond clair comme l'original, 30 i/s, -16,9 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit pour le contrôle, non incrusté). Metabase **0.65.6.1** (fr), glossaire déjà extrait. Consigne de l'utilisateur respectée : le texte ne parle ni d'abonnement à une chaîne, ni de tutoriel en description, ni de pouce en l'air (l'original n'en parlait pas non plus).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:41:47 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 50 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, confirmé), storyboard : 7 phrases, 33 actions à 4 i/s, 8 cartes décrites, coupe à 22,9 s | **Analyse** (Sonnet 5.5, `medium`) | 3 min 22 (19:42:38 → 19:46:00) | 0:04 |
+| En parallèle : Metabase 0.65.6.1 (image en cache), configuration FR, glossaire ; relevé des données de l'original (base d'exemple = original +3 ans, mesures identifiées par les valeurs) ; `preparer_donnees.py` (8 questions, 2 tableaux de bord) | principal | ~6 min (19:42 → 19:48:32) | 0:07 |
+| Scénario : 11 scènes, 8 essais `--debug`, TERMINÉ ×2 (dont `--explore`) ; `contexte_ecran.py` | principal | 5 min 49 (19:48:32 → 19:54:21) | 0:13 |
+| Traduction voyante : 7 répliques, 7 planches regardées, 0 bloquant ; relecture (1 réplique reformulée) | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 27, en parallèle de la prise 1 | 0:14 |
+| Prise 1, rendu d'essai avec la voix anglaise, comparaison aux mêmes instants : ligne « Modifié il y a… », bulle d'URL, chargements longs → corrections, prise 2 et rendu (67 s) | principal | 7 min (19:54:57 → 20:01:51) | 0:20 |
+| Voix : test sur la réplique 1, 6 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 0 min 50, en parallèle des corrections | — |
+| Contrôle qualité : 15 clics à 4 i/s (tous à ±0,25 s sauf la connexion automatique, +0,6 s), voix transcrite ; 0 bloquant, 3 à corriger, 5 mineurs | **QA** (Opus 5.5, `high`) | 3 min 35 (20:01:51 → 20:05:26) | 0:24 |
+| Corrections QA : réplique 3 découpée dans son silence (**sans crédit**), viewport 1600×900 (marge basse de la fenêtre), ancre sur la confirmation de connexion, curseur au défilement et au repos final ; prise 3, rendu `composer.py` (2 min 44), calage à 37,5 s | principal | 6 min (20:05:26 → 20:11:31) | 0:30 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 0 h 35** |
+
+Tokens des sous-agents : Analyse 149 k ; Traducteur 101 k ; Voix 81 k ; QA 137 k.
+ElevenLabs : 7 générations (une prise par réplique), 438 caractères envoyés. Compteur `/v1/user/subscription` : 51 758 avant et juste après les générations (mise à jour en différé), 54 196 quinze minutes plus tard : l'écart (+2 438) dépasse les caractères envoyés et inclut probablement d'autres usages du compte ; à vérifier sur le tableau de bord ElevenLabs.
+
+### Ce qui a marché
+- **Données retrouvées par les valeurs** : la base d'exemple 0.65 est exactement celle de l'original décalée de +3 ans (T3 = 132 631,24, sept. = 43 988,54). Les mesures de chaque carte ont été identifiées en comparant les séries : barres « Number of orders » = somme de Quantity (axe droit), tableau croisé = somme de Subtotal (1 531,78), et chiffres clés limités aux 6 derniers mois (la vue Année de l'original vaut T2 + T3 = 256 520,85, d'où « N/A vs previous year »).
+- **Deux tableaux de bord de part et d'autre de la coupe** : A avec le filtre déjà réglé, B sans filtre ; un `goto` entre deux ancres à 22,86 et 22,9 s. Aucun appel d'API pendant la prise.
+- **Écrans 0.65 très proches de la 0.51** : mêmes étapes (crayon, entonnoir, « Regroupement temporel », « Connecter à / Sélectionner… », notification « Connexion automatique », « Sauvegarder »), aucun chemin à réinventer.
+- **Voix en avance corrigée sans crédit** : la réplique « Désormais, un filtre de temps fait basculer tout le tableau de bord : par mois, par trimestre, par année ou par semaine » coupée à sa pause (3,76 s, `silencedetect`), la 2ᵉ moitié posée à 15,7 s : « trimestre » tombe sur le clic Trimestre (16,4 s).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. La ligne « Modifié il y a quelques secondes par … » réapparaît sous le titre à chaque chargement après un `--reset` (PUT) ; en prise, elle était encore visible après l'attente d'opacité. Masquée par CSSOM dans un `MutationObserver` (`masquerRevision`).
+2. Hauteur de viewport prise sur la hauteur visible jusqu'au bas de l'image (1025) alors que la fenêtre de l'original s'arrête à 845 px (marge basse et coins arrondis) : le QA l'a vu. Prendre la hauteur de `fenetre_ref` (storyboard), pas celle du cadre.
+3. Effet d'un clic arrivé 0,6 s après l'original en prise (« Connexion automatique » : requêtes de connexion des 5 cartes) : ancre posée sur l'apparition de la confirmation.
+4. Chargements après un changement d'unité étirés (3 cartes en squelettes ~1,5 s) : ancre à la fin du chargement (`cartesPretes()` puis `anchor(t + 0,6)`), comme les ≈ 0,6 s de l'original.
+5. `rendu_parallele.py` : 1 121 images au lieu de 1 126 (segments) ; `composer.py` seul : 1 123 (fin de `raw.mkv`) → dernière image prolongée (`tpad`) jusqu'à 37,5 s.
+
+### Reste imparfait
+Pas de face cam ; infobulle « Sélectionner… » (libellé tronqué) 26,6-27,3 s ; deux notifications brièvement superposées vers 29 s (« Connecter automatiquement… » qui se ferme, « Le filtre a été connecté… » sur 2 lignes) ; chargement en squelettes gris au lieu de roues ; semaine partielle différente ; colonnes du tableau croisé réordonnées en vue Semaine (rendu 0.65) ; défilement initial un peu plus bas que l'original.
