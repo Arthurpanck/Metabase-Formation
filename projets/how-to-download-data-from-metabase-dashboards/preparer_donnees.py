@@ -115,9 +115,25 @@ def exemple_initial(ids):
                                              {"id": t3, "name": "Démographie"}]})
 
 
+def traduire_series():
+    """014 (QA) : légende et infobulle de « Chiffre d'affaires et commandes dans le temps » en français (séries « Revenue » /
+    « Orders » et colonne « Somme de Discount » de l'exemple) ; idempotent"""
+    vs = api('GET', '/card/12')['visualization_settings']
+    vs['series_settings']['sum']['title'] = "Chiffre d'affaires"
+    vs['series_settings']['sum_2']['title'] = 'Commandes'
+    vs.setdefault('column_settings', {}).update({'["name","sum_3"]': {"column_title": "Somme des remises"},
+                                                 '["name","count"]': {"column_title": "Nombre de commandes"}})
+    q = api('GET', '/card/12')['dataset_query']
+    for ag in q['stages'][0]['aggregation']:        # infobulle : colonnes supplémentaires nommées par leur agrégation
+        if ag[0] == 'sum' and ag[2][2] == 3: ag[1]['display-name'] = 'Somme des remises'
+        if ag[0] == 'count': ag[1]['display-name'] = 'Nombre de commandes'
+    api('PUT', '/card/12', {"visualization_settings": vs, "dataset_query": q})
+
+
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
     exemple_initial(ids)
+    traduire_series()
     for c in api('GET', '/card'):                        # rien n'est créé en vidéo ; par sécurité
         if c['id'] > ids['max_card']: api('DELETE', f"/card/{c['id']}")
     print('reset ok'); sys.exit()
@@ -168,4 +184,5 @@ ids = {"exemples": exemples, "tabs": [t1, t2, t3], "titres_demo": titres_demo, "
 ids.update(max_card=max(c['id'] for c in api('GET', '/card')))
 json.dump(ids, open(ids_path, 'w'), indent=1)
 exemple_initial(ids)
+traduire_series()
 print('ok', json.dumps(ids))

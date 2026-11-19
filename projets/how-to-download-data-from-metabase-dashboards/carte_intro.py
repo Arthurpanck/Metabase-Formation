@@ -27,8 +27,8 @@ for ligne in sys.argv[2].split('|'):
     y += 116
 # panneau : l'anneau de la prise (px de raw.mkv, DPR 1,5)
 src = Image.open(sys.argv[1]).convert('RGB')
-# fenêtre « Télécharger les données » du tableau croisé : CSS (590, 905) → (966, 1215), curseur posé sur « Télécharger », DPR 1,5
-crop = src.crop((int(590 * 1.5), int(905 * 1.5), int(966 * 1.5), int(1215 * 1.5)))
+# fenêtre « Télécharger les données » du tableau croisé : CSS (597, 912) → (959, 1208), curseur posé sur « Télécharger », DPR 1,5
+crop = src.crop((int(597 * 1.5), int(912 * 1.5), int(959 * 1.5), int(1208 * 1.5)))
 k = 820 / crop.width
 crop = crop.resize((int(crop.width * k), int(crop.height * k)), Image.LANCZOS)
 PX, PY = (W - crop.width) // 2, max(y + 60, 1000)

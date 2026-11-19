@@ -101,14 +101,16 @@ module.exports = (M) => {
     async pivot() {
       const page = P();
       const c = carte(COMBO);
-      await hoverAt(27.3, null, { xy: await pt(c, 0.85, 0.06), dur: 1.0 });
+      await hoverAt(27.3, null, { xy: await pt(c, 0.85, 0.06), dur: 1.0 });   // au-dessus de la légende
       await shot('toast');
-      // infobulle sur une barre du graphique (29,75 s dans l'original)
-      await hoverAt(29.5, null, { xy: await pt(c, 0.83, 0.66), dur: 1.0 });
+      // infobulle sur une barre du graphique : visible 29,9-30,05 s dans l'original (QA) ; on arrive par le côté droit,
+      // au-dessus de l'axe (pas de barre traversée), puis on entre sur la barre en 0,45 s
+      await hoverAt(29.45, null, { xy: await pt(c, 0.93, 0.08), dur: 1.2 });
+      await hoverAt(29.9, null, { xy: await pt(c, 0.83, 0.66), dur: 0.45 });
       await sleep(200);
       await shot('infobulle');
       const pv = carte(PIVOT);
-      await hoverAt(30.25, null, { xy: await pt(pv, 0.94, 0.0), dur: 0.6 });
+      await hoverAt(30.25, null, { xy: await pt(pv, 0.94, 0.0), dur: 0.3 });
       await clic(30.5, 30.95, ellipse(pv), { dur: 0.25 });
       const dl = page.getByRole('menuitem', { name: 'Télécharger les résultats' });
       await dl.waitFor({ timeout: 10000 });

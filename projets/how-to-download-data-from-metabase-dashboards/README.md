@@ -11,7 +11,7 @@ Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/`.
   (`zoom_point_fixe`), courbe « sortie ». Facteur **2,3** au lieu de 2,777 : la fenêtre « Télécharger les données » de 0.65 fait
   360 px CSS (≈ 240 dans l'original) ; points fixes recalculés pour que l'ellipse puis le bouton tombent à la même hauteur d'écran.
 - Face cam remplacée par une carte titre (`carte_intro.py` : titre FR + vraie fenêtre « Télécharger les données » du tableau croisé,
-  image de la prise à 59,5 s de `raw.mkv`) ; pas de bulle face cam ni de sous-titres incrustés ; logo de fin sur `#EEF4FA`.
+  image de la prise à 59,5 s de `raw.mkv` (titre avec apostrophe typographique « d’un »)) ; pas de bulle face cam ni de sous-titres incrustés ; logo de fin sur `#EEF4FA`.
 
 ## Données
 `preparer_donnees.py` reprend le remaniement de la vidéo 013 (exemple 0.65 traduit en « Aperçu e-commerce », filtres
@@ -23,7 +23,7 @@ temps » (rangée 14, rangées fixes : `--reset` idempotent), comme dans l'origi
 - Menu de carte 0.65 : « Modifier la question / Événements / Télécharger les résultats » (« Edit question / Download results »).
 - Fenêtre « Télécharger les données » : une **case** « Conserver les données formatées » au lieu des boutons Formatted / Unformatted ;
   « Garder les données pivotées » cochée par défaut, comme l'original.
-- Après « Télécharger » : la fenêtre se ferme au clic (≈ 0,85 s plus tôt que l'original) et 0.65 affiche le toast « Terminé ! »
+- Après « Télécharger » : la fenêtre se ferme au clic (≈ 0,5 s plus tôt que l'original) et 0.65 affiche le toast « Terminé ! »
   en bas à droite (l'original n'affiche rien).
 - Le fichier n'est pas réellement enregistré : `scenes.js` neutralise `a.click()` sur le lien blob (sinon bulle de téléchargement
   de Chrome, en anglais, en haut de la page).
