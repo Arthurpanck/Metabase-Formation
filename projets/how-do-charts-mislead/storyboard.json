@@ -1,0 +1,2110 @@
+{
+ "source": "videos_en/031_Intermediaire_How_do_charts_mislead_Data_visualization_pitfalls_and_Simpson_s_Paradox.mp4",
+ "duree": 508.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 3.98,
+   "texte_en": "You know that charts can be misleading, but how exactly do they mislead you?"
+  },
+  {
+   "t": 4.54,
+   "fin": 8.68,
+   "texte_en": "Can you trust the close correlation between marketing spend and sales in this chart?"
+  },
+  {
+   "t": 9.62,
+   "fin": 14.26,
+   "texte_en": "You've probably also heard of Simpson's Paradox, and maybe you think it's just a curiosity."
+  },
+  {
+   "t": 14.98,
+   "fin": 15.58,
+   "texte_en": "But it's not."
+  },
+  {
+   "t": 15.88,
+   "fin": 18.62,
+   "texte_en": "It's a real effect that happens in real data all the time."
+  },
+  {
+   "t": 19.62,
+   "fin": 24.88,
+   "texte_en": "In this video, I'll cover four common chart distortions and two data analysis subtleties."
+  },
+  {
+   "t": 25.53,
+   "fin": 30.24,
+   "texte_en": "The first two are about dual-axis line charts, which are popular but also problematic."
+  },
+  {
+   "t": 31.0,
+   "fin": 35.48,
+   "texte_en": "The second pair is about bar charts and how you have to be more careful with them than you might realize."
+  },
+  {
+   "t": 36.26,
+   "fin": 42.56,
+   "texte_en": "And the final two are about things you might miss if you're only looking at aggregate data, including that famous Simpson's Paradox."
+  },
+  {
+   "t": 44.42,
+   "fin": 46.68,
+   "texte_en": "First let's look at that dual-axis line chart again."
+  },
+  {
+   "t": 47.56,
+   "fin": 50.4,
+   "texte_en": "Marketing spend is on the left axis, signups on the right."
+  },
+  {
+   "t": 51.38,
+   "fin": 53.04,
+   "texte_en": "January through June, they're both climbing."
+  },
+  {
+   "t": 53.04,
+   "fin": 54.62,
+   "texte_en": "The lines almost overlap."
+  },
+  {
+   "t": 55.32,
+   "fin": 58.72,
+   "texte_en": "What this seems to tell you is that marketing spend causes signups."
+  },
+  {
+   "t": 59.22,
+   "fin": 63.04,
+   "texte_en": "But if you look closer, you realize that these two lines have different scales."
+  },
+  {
+   "t": 64.06,
+   "fin": 66.3,
+   "texte_en": "Watch what happens when I change the signup axis."
+  },
+  {
+   "t": 66.8,
+   "fin": 70.32,
+   "texte_en": "It's the same data, but suddenly the relationship goes away."
+  },
+  {
+   "t": 70.92,
+   "fin": 73.44,
+   "texte_en": "The overlap was a consequence of the axis scaling."
+  },
+  {
+   "t": 74.02,
+   "fin": 77.84,
+   "texte_en": "The two are still correlated, but they don't look like they're perfectly in sync anymore."
+  },
+  {
+   "t": 78.5,
+   "fin": 83.7,
+   "texte_en": "And of course, we don't know if marketing is causing signups because something else could be the actual cause behind both."
+  },
+  {
+   "t": 85.14,
+   "fin": 89.58,
+   "texte_en": "Dual-axis charts are tricky because they produce artifacts like this and the one that we'll discuss in a moment."
+  },
+  {
+   "t": 90.32,
+   "fin": 97.54,
+   "texte_en": "It's better to use different chart types for the different series, like a common combination is a bar chart for one and a line chart for the other."
+  },
+  {
+   "t": 97.94,
+   "fin": 101.86,
+   "texte_en": "That makes the two series look less directly linked and also easier to tell apart."
+  },
+  {
+   "t": 103.76,
+   "fin": 109.46,
+   "texte_en": "Our second dual-axis line chart shows revenue and dollars on the left axis and churn percentage on the right."
+  },
+  {
+   "t": 110.06,
+   "fin": 112.68,
+   "texte_en": "Revenue is rising, churn is falling, which sounds great."
+  },
+  {
+   "t": 113.42,
+   "fin": 116.42,
+   "texte_en": "But look at that crossing point between Q2 and Q3."
+  },
+  {
+   "t": 116.94,
+   "fin": 119.22,
+   "texte_en": "It stands out and feels significant."
+  },
+  {
+   "t": 119.74,
+   "fin": 122.06,
+   "texte_en": "You want to put this in a presentation and circle it."
+  },
+  {
+   "t": 122.52,
+   "fin": 123.34,
+   "texte_en": "But there's a problem here."
+  },
+  {
+   "t": 123.88,
+   "fin": 125.38,
+   "texte_en": "That crossing means nothing."
+  },
+  {
+   "t": 126.22,
+   "fin": 127.9,
+   "texte_en": "Dollars and percentages are different scales."
+  },
+  {
+   "t": 128.66,
+   "fin": 133.84,
+   "texte_en": "The point at which they cross is arbitrary and only depends on the axis scales on both sides."
+  },
+  {
+   "t": 134.64,
+   "fin": 139.92,
+   "texte_en": "If I adjust the churn axis, the crossing moves wherever I want it on the chart, or I can make it disappear entirely."
+  },
+  {
+   "t": 141.04,
+   "fin": 142.84,
+   "texte_en": "The fix here is the same as before."
+  },
+  {
+   "t": 143.58,
+   "fin": 144.18,
+   "texte_en": "Different chart types."
+  },
+  {
+   "t": 144.9,
+   "fin": 147.82,
+   "texte_en": "A line chart and a bar chart don't cross in the same way."
+  },
+  {
+   "t": 148.48,
+   "fin": 149.82,
+   "texte_en": "Or break the chart up into two."
+  },
+  {
+   "t": 150.36,
+   "fin": 156.56,
+   "texte_en": "There's really no reason to put two time series on the same panel other than aesthetics and maybe use of space."
+  },
+  {
+   "t": 157.24,
+   "fin": 159.9,
+   "texte_en": "But separating them sidesteps this problem entirely."
+  },
+  {
+   "t": 161.82,
+   "fin": 166.5,
+   "texte_en": "Now bar charts are often considered the best chart type, but they also have their pitfalls."
+  },
+  {
+   "t": 167.3,
+   "fin": 173.28,
+   "texte_en": "This chart shows conversion rate by plan tier and clearly enterprise converts massively better than free."
+  },
+  {
+   "t": 173.82,
+   "fin": 174.34,
+   "texte_en": "Look at that bar."
+  },
+  {
+   "t": 174.62,
+   "fin": 175.54,
+   "texte_en": "It's four times taller."
+  },
+  {
+   "t": 176.22,
+   "fin": 177.62,
+   "texte_en": "Except check the axis again."
+  },
+  {
+   "t": 178.08,
+   "fin": 180.02,
+   "texte_en": "It starts at 3%, not at zero."
+  },
+  {
+   "t": 180.58,
+   "fin": 183.22,
+   "texte_en": "The entire visible range is just one percentage point."
+  },
+  {
+   "t": 184.1,
+   "fin": 185.22,
+   "texte_en": "Here's the correct version."
+  },
+  {
+   "t": 185.86,
+   "fin": 190.74,
+   "texte_en": "You can now clearly see the conversion rates all sitting between 3.1 and 3.9%."
+  },
+  {
+   "t": 190.74,
+   "fin": 192.34,
+   "texte_en": "That's a much more modest difference."
+  },
+  {
+   "t": 193.3,
+   "fin": 198.2,
+   "texte_en": "Cropped axes are especially problematic with bar charts because bars encode value as length."
+  },
+  {
+   "t": 199.06,
+   "fin": 205.04,
+   "texte_en": "Length comparisons only work from a shared zero, and cropping the baseline throws off the ratio that your eyes are computing."
+  },
+  {
+   "t": 205.84,
+   "fin": 206.72,
+   "texte_en": "The fix here is simple."
+  },
+  {
+   "t": 207.2,
+   "fin": 209.54,
+   "texte_en": "If you're making a bar chart, always start at zero."
+  },
+  {
+   "t": 210.16,
+   "fin": 215.36,
+   "texte_en": "If all your bars are the same height because your numbers are large and the difference is small, plot the differences."
+  },
+  {
+   "t": 216.16,
+   "fin": 218.54,
+   "texte_en": "With line charts, the situation is a bit more complicated."
+  },
+  {
+   "t": 219.1,
+   "fin": 224.66,
+   "texte_en": "In general, if your numbers are all far away from zero, there's usually no reason to start the axis at zero."
+  },
+  {
+   "t": 225.22,
+   "fin": 229.46,
+   "texte_en": "But if you're close or if zero is particularly meaningful to the data, include it."
+  },
+  {
+   "t": 230.2,
+   "fin": 233.88,
+   "texte_en": "And if you're the one reading the chart rather than making it, always check the axis."
+  },
+  {
+   "t": 234.56,
+   "fin": 238.3,
+   "texte_en": "Even if you know the axis has been cropped, you're going to misread that chart."
+  },
+  {
+   "t": 239.5,
+   "fin": 244.32,
+   "texte_en": "The second common mistake with bar charts is one of my personal pet peeves, stacked bars."
+  },
+  {
+   "t": 244.94,
+   "fin": 248.9,
+   "texte_en": "This chart shows signups by months broken into organic, referral and paid."
+  },
+  {
+   "t": 249.38,
+   "fin": 253.98,
+   "texte_en": "That neatly is stacked on top of each other, so total sizes to compare, and so is the bottom segment."
+  },
+  {
+   "t": 254.66,
+   "fin": 257.42,
+   "texte_en": "But tell me how the blue paid segment is doing."
+  },
+  {
+   "t": 258.3,
+   "fin": 263.5,
+   "texte_en": "February looks up, March down a bit, April up again, maybe?"
+  },
+  {
+   "t": 264.36,
+   "fin": 266.22,
+   "texte_en": "Well actually, paid is basically flat."
+  },
+  {
+   "t": 266.68,
+   "fin": 269.08,
+   "texte_en": "But you can't tell because the baseline is moving."
+  },
+  {
+   "t": 269.96,
+   "fin": 275.26,
+   "texte_en": "Every segment above the bottom of a stacked bar chart starts wherever the segments below it happen to end."
+  },
+  {
+   "t": 275.68,
+   "fin": 278.86,
+   "texte_en": "Only the bottom segment and the total sit on flat baselines."
+  },
+  {
+   "t": 279.72,
+   "fin": 283.5,
+   "texte_en": "I know stacked bar charts are popular, but they're actually much worse than people realize."
+  },
+  {
+   "t": 284.2,
+   "fin": 291.92,
+   "texte_en": "Not only can you not compare series between bars very well, research also shows that you can't compare the segments within a bar with much accuracy."
+  },
+  {
+   "t": 292.98,
+   "fin": 300.04,
+   "texte_en": "There isn't a simple alternative either that would show change over time for multiple series in a way that lets you also see how they add up."
+  },
+  {
+   "t": 300.6,
+   "fin": 309.96,
+   "texte_en": "So I suggest showing the individual series as lines instead, and then a breakdown of the most important time period, probably the most recent one, as a pie chart or a tree map."
+  },
+  {
+   "t": 310.48,
+   "fin": 311.5,
+   "texte_en": "Yes, I said pie chart."
+  },
+  {
+   "t": 312.1,
+   "fin": 313.94,
+   "texte_en": "Pie charts are actually better than stacked bars."
+  },
+  {
+   "t": 314.24,
+   "fin": 315.1,
+   "texte_en": "I've done research on this."
+  },
+  {
+   "t": 316.16,
+   "fin": 322.2,
+   "texte_en": "In all of the examples so far, we've looked at aggregated data, like total sales or percentages of product signups."
+  },
+  {
+   "t": 323.0,
+   "fin": 326.06,
+   "texte_en": "Aggregations can hide features of the data, which might be important."
+  },
+  {
+   "t": 326.86,
+   "fin": 329.34,
+   "texte_en": "Here we have five accounts each in two regions."
+  },
+  {
+   "t": 329.88,
+   "fin": 333.5,
+   "texte_en": "Both average exactly $100,000 in revenue per account."
+  },
+  {
+   "t": 333.9,
+   "fin": 334.5,
+   "texte_en": "They look the same."
+  },
+  {
+   "t": 335.5,
+   "fin": 342.44,
+   "texte_en": "Region A is actually five accounts clustered right around that average, while region B is four small accounts and one whale."
+  },
+  {
+   "t": 342.92,
+   "fin": 345.1,
+   "texte_en": "The same average, but a very different composition."
+  },
+  {
+   "t": 346.26,
+   "fin": 348.98,
+   "texte_en": "An average is a summary, and summaries hide things."
+  },
+  {
+   "t": 349.38,
+   "fin": 357.14,
+   "texte_en": "There's nothing wrong with looking at averages, and the fact that they hide details is actually helpful when you're trying to summarize data as a mean total or a rate."
+  },
+  {
+   "t": 357.78,
+   "fin": 363.1,
+   "texte_en": "But always make sure to at least take a look at a breakdown of the underlying data to see how it is distributed."
+  },
+  {
+   "t": 363.58,
+   "fin": 366.68,
+   "texte_en": "If it's what you expect, then you can just show the aggregate."
+  },
+  {
+   "t": 367.26,
+   "fin": 373.06,
+   "texte_en": "But often you'll find that there are interesting differences hiding under the surface that might be useful to show or investigate."
+  },
+  {
+   "t": 373.7,
+   "fin": 379.46,
+   "texte_en": "And that is the case in our final boss, and probably the most famous data pitfall ever, Simpson's Paradox."
+  },
+  {
+   "t": 380.72,
+   "fin": 383.94,
+   "texte_en": "Consider two ad creatives in a test of ad campaigns."
+  },
+  {
+   "t": 384.52,
+   "fin": 389.94,
+   "texte_en": "Overall, creative A converts at 18.1% and creative B at 14.7%."
+  },
+  {
+   "t": 390.66,
+   "fin": 392.16,
+   "texte_en": "A wins ship it."
+  },
+  {
+   "t": 393.18,
+   "fin": 394.72,
+   "texte_en": "But now split up by device type."
+  },
+  {
+   "t": 395.34,
+   "fin": 396.56,
+   "texte_en": "On mobile, B wins."
+  },
+  {
+   "t": 397.14,
+   "fin": 399.18,
+   "texte_en": "On desktop, B wins as well."
+  },
+  {
+   "t": 400.04,
+   "fin": 403.88,
+   "texte_en": "Creative B is better in every segment, but worse overall."
+  },
+  {
+   "t": 405.1,
+   "fin": 408.76,
+   "texte_en": "This isn't a trick, and it's not like one of these two views is wrong."
+  },
+  {
+   "t": 409.28,
+   "fin": 415.14,
+   "texte_en": "But you have to figure out if the underlying cause here is what's called a confounder or a mediator."
+  },
+  {
+   "t": 416.0,
+   "fin": 420.24,
+   "texte_en": "A confounder is something inherent in the measurement that skews your sample."
+  },
+  {
+   "t": 421.2,
+   "fin": 427.82,
+   "texte_en": "Perhaps creative A will show mostly to people on mobile devices, and so naturally, it got more response from people on those devices."
+  },
+  {
+   "t": 428.34,
+   "fin": 433.38,
+   "texte_en": "In that case, B is the one to go with because the confounder makes the overall comparison suspect."
+  },
+  {
+   "t": 434.38,
+   "fin": 438.88,
+   "texte_en": "But there are also mediators, where the difference is actually caused by the thing we're measuring."
+  },
+  {
+   "t": 438.88,
+   "fin": 445.86,
+   "texte_en": "Perhaps the ad we're showing is about mobile devices of some kind, and so people viewing them on mobile were more likely to click."
+  },
+  {
+   "t": 446.54,
+   "fin": 450.26,
+   "texte_en": "If that's the case, the aggregate is the one that you want to go with, and you go with A."
+  },
+  {
+   "t": 451.32,
+   "fin": 454.16,
+   "texte_en": "Figuring out which it actually is requires digging into more data."
+  },
+  {
+   "t": 454.74,
+   "fin": 461.36,
+   "texte_en": "But in either case, the supposed paradox was only uncovered by looking at a breakdown of the data, not just the aggregate."
+  },
+  {
+   "t": 462.68,
+   "fin": 465.62,
+   "texte_en": "Even simple charts like bar and line charts have their pitfalls."
+  },
+  {
+   "t": 465.62,
+   "fin": 469.18,
+   "texte_en": "They can be more or less obvious, and they usually happen by accident."
+  },
+  {
+   "t": 469.9,
+   "fin": 471.36,
+   "texte_en": "A few of these have simple fixes."
+  },
+  {
+   "t": 471.96,
+   "fin": 487.26,
+   "texte_en": "Split dual-axis plots into separate chart types or panels, plot the differences if they're important, start bars at zero, and when it comes to data, always dig one level deeper to uncover any hidden surprises like distributions you didn't expect or a case of Simpson's Paradox."
+  },
+  {
+   "t": 487.92,
+   "fin": 490.6,
+   "texte_en": "Once you start looking for it, you'll find it more often than you'd like."
+  },
+  {
+   "t": 490.84,
+   "fin": 491.24,
+   "texte_en": "Trust me."
+  },
+  {
+   "t": 492.34,
+   "fin": 497.72,
+   "texte_en": "But the key is always knowing the potential problems so you can look for them before the chemists lead you."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "changements_ecran": [
+  0.0,
+  10.5,
+  20.0,
+  44.25,
+  44.75,
+  93.0,
+  93.75,
+  103.75,
+  104.5,
+  150.0,
+  161.75,
+  167.25,
+  168.0,
+  216.25,
+  217.0,
+  240.25,
+  241.25,
+  301.0,
+  302.5,
+  315.6,
+  326.25,
+  327.0,
+  374.5,
+  381.25,
+  412.5,
+  417.75,
+  462.25,
+  498.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "_zooms_note": "detecter_zooms a renvoyé un faux zoom unique (facteur null, 0-507,7) : rejeté. Aucun zoom caméra dans cette vidéo (montage plein cadre fixe).",
+ "nature_de_la_video": "PAS une démo d'interface : montage de graphiques animés au style Metabase (fond blanc, police Lato) + vignette face caméra arrondie fixe en haut à droite (x≈1597-1852, y≈40-285 sur 1920x1080) présente de 0,25 s à 497,75 s. Aucun clic/saisie/curseur. Aucun segment face caméra plein cadre. À refaire en FR : graphiques recréés dans Metabase (données littérales, rendu plein cadre) + titres/diapositives/annotations recomposés ; la vignette face caméra reste celle de l'original (ou masquée).",
+ "coupures": {
+  "coupes_franches": [],
+  "fondus_croises_ou_par_blanc": [
+   [
+    10.4,
+    10.9,
+    "courbe->barres Creative A/B (morphing)"
+   ],
+   [
+    19.75,
+    20.5,
+    "barres Mobile/Desktop -> diapo 3 cartes"
+   ],
+   [
+    44.25,
+    44.75,
+    "diapo -> axes du graphique"
+   ],
+   [
+    92.5,
+    93.5,
+    "courbe -> blanc -> barres+courbe"
+   ],
+   [
+    103.5,
+    104.5,
+    "barres+courbe -> blanc -> revenu/churn"
+   ],
+   [
+    149.9,
+    151.0,
+    "un panneau -> deux panneaux (fondu des axes)"
+   ],
+   [
+    161.4,
+    162.0,
+    "revenu/churn -> diapo"
+   ],
+   [
+    166.75,
+    167.75,
+    "diapo -> blanc -> barres conversion"
+   ],
+   [
+    216.0,
+    217.0,
+    "barres -> courbe Monthly revenue"
+   ],
+   [
+    239.9,
+    241.25,
+    "courbe -> blanc -> barres empilées"
+   ],
+   [
+    300.75,
+    302.5,
+    "barres -> blanc -> lignes"
+   ],
+   [
+    315.5,
+    316.25,
+    "lignes+camembert -> diapo"
+   ],
+   [
+    326.0,
+    327.0,
+    "diapo -> blanc -> Region A/B"
+   ],
+   [
+    374.25,
+    375.0,
+    "Region A/B -> blanc (6,5 s d'écran blanc avec seule la vignette)"
+   ],
+   [
+    412.5,
+    413.0,
+    "barres -> titre « Confounder or mediator? »"
+   ],
+   [
+    462.0,
+    462.75,
+    "panneaux -> diapo finale"
+   ],
+   [
+    497.75,
+    499.25,
+    "diapo -> carte de fin"
+   ]
+  ],
+  "segments_camera_plein_cadre": [],
+  "ecrans_blancs_vignette_seule": [
+   [
+    374.75,
+    381.25
+   ]
+  ],
+  "zoom_camera_numerique": []
+ },
+ "scenes": [
+  {
+   "debut": 0.0,
+   "fin": 10.4,
+   "ecran": "graphique_double_axe",
+   "description": "APERÇU 1 : courbes double axe Marketing spend / Signups : tracé bleu 0,25-1,75 puis violet 1,75-3,4 ; pastille mobile Jan->Jun 4,5-6,25 puis points fixes en Jun jusqu'à 10,4 (graphique n°1)",
+   "phrases": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "debut": 10.4,
+   "fin": 20.0,
+   "ecran": "graphique_barres_creatives",
+   "description": "APERÇU 2 : barres Creative A 18,1 %/B 14,7 % (morphing depuis la courbe 10,4-10,9) ; cadre vert sur A 11,75-14,0 ; scission en Mobile/Desktop 14,25-15,75 ; cadres verts sur les barres B 18,5-19,75 (graphique n°2 puis n°3)",
+   "phrases": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "debut": 20.0,
+   "fin": 44.25,
+   "ecran": "diapositive_3_cartes",
+   "description": "Diapo récapitulative à 3 cartes, fixe (cartes apparaissent 20,0 / 20,25 / 20,5), aucune carte en évidence ; la voix annonce le plan (4 déformations + 2 subtilités)",
+   "phrases": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "debut": 44.25,
+   "fin": 64.5,
+   "ecran": "graphique_double_axe",
+   "description": "Courbes Marketing spend/Signups axes d'origine (gauche 30K-115K, droite 1 100-2 400) : fondu diapo 44,25-44,75, axes 44,75, tracé bleu 45,0-46,25, violet 46,25-47,25, pastille Jan->Jun 51,75-54,0 puis points en Jun",
+   "phrases": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  {
+   "debut": 64.5,
+   "fin": 79.75,
+   "ecran": "graphique_double_axe",
+   "description": "Changement d'axe droit 1 100-2 400 -> 500-3 000 (64,5-66,5) : les lignes se séparent ; connecteur pointillé gris entre les deux points de juin dès ≈65,25",
+   "phrases": [
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "debut": 79.75,
+   "fin": 92.5,
+   "ecran": "graphique_double_axe_titre",
+   "description": "Titre section 1 « Implied causation » + sous-titre bleu apparaissent 79,75 ; points + connecteur de juin disparaissent ≈80,75 ; graphique inchangé jusqu'à 92,5",
+   "phrases": [
+    20,
+    21
+   ]
+  },
+  {
+   "debut": 92.5,
+   "fin": 103.6,
+   "ecran": "graphique_barres_ligne",
+   "description": "Fondu par le blanc 92,5-93,5 ; barres Marketing spend (axe gauche 0-120K) croissent 93,75-94,75 ; ligne Signups (axe droit 500-3 000) se trace 94,75-96,0 ; fixe jusqu'à 103,5",
+   "phrases": [
+    22
+   ]
+  },
+  {
+   "debut": 103.6,
+   "fin": 139.0,
+   "ecran": "graphique_revenu_churn",
+   "description": "Fondu blanc 103,5-104,5 ; axes 104,5 ; tracé bleu 105,0-106,0, violet 106,0-107,0 ; croisement fixe ; cercle rose pulsant sur le croisement Q2-Q3 de 114,25 à 139,75 ; axe droit churn 4,0-7,5 % -> 0-15 % 136,75-138,75 (le cercle suit le croisement)",
+   "phrases": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "debut": 139.0,
+   "fin": 150.0,
+   "ecran": "graphique_revenu_churn_titre",
+   "description": "Titre section 2 « Meaningless crossing lines » + sous-titre bleu apparaissent 139,0-139,25 ; cercle disparaît 139,75-140,0 ; graphique fixe",
+   "phrases": [
+    33,
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "debut": 150.0,
+   "fin": 161.75,
+   "ecran": "deux_panneaux_revenu_churn",
+   "description": "Scission en deux panneaux superposés 150,0-150,75 (axe droit disparaît, titres « Revenue ($M) » / « Churn rate (%) ») ; fixe ; fondu vers diapo 161,4-162,0",
+   "phrases": [
+    37,
+    38
+   ]
+  },
+  {
+   "debut": 161.75,
+   "fin": 167.25,
+   "ecran": "diapositive_3_cartes_carte2",
+   "description": "Diapo : carte 2 « Breaking bar charts » mise en évidence (cadre rouge + léger agrandissement ; cartes 1 et 3 s'estompent 162,0-163,25) ; fondu vers blanc 166,75-167,25",
+   "phrases": [
+    39
+   ]
+  },
+  {
+   "debut": 167.25,
+   "fin": 188.0,
+   "ecran": "graphique_conversion_axe_tronque",
+   "description": "Barres Conversion rate by plan tier, axe tronqué 3,0-4,0 % : barres croissent 168,0-169,5 ; cote « 0,8 pts » 181,75-182,0 ; axe passe 3,0->0,0 % 184,75-186,5 ; étiquettes 3,1/3,4/3,6/3,9 % 187,5-187,75",
+   "phrases": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+   ]
+  },
+  {
+   "debut": 188.0,
+   "fin": 216.25,
+   "ecran": "graphique_conversion_axe_zero_titre",
+   "description": "Axe 0-4 %. Titre section 3 « The cropped y-axis » + sous-titre 188,0-188,25 ; cote 0,8 pts disparaît 197,25-197,5 ; flèches blanches dans les barres 198,0-199,5 (Free d'abord) ; fondu de sortie 216,0-216,5",
+   "phrases": [
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "debut": 216.25,
+   "fin": 240.25,
+   "ecran": "graphique_monthly_revenue",
+   "description": "Courbe « Monthly revenue » 12 mois : axes 217,0 ; tracé 217,75-219,75 ; anneau sur le point de décembre 220,75-221,25 ; axe y $5,0M-$8,0M -> $0,0M-$8,0M 226,5-228,25",
+   "phrases": [
+    55,
+    56,
+    57,
+    58,
+    59
+   ]
+  },
+  {
+   "debut": 240.25,
+   "fin": 276.0,
+   "ecran": "barres_empilees",
+   "description": "Fondu blanc 240,25-241,25 ; barres empilées Organic/Referral/Paid (Jan-Avr) croissent 241,25-242,25 ; fixe ; Organic et Referral se grisent 266,1-266,75 ; ligne pointillée rose au sommet de Referral 266,75-267,0 -> 273,0 ; segments Paid descendent à la base 273,5-275,5",
+   "phrases": [
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "debut": 276.0,
+   "fin": 300.75,
+   "ecran": "barres_paid_titre",
+   "description": "Barres Paid seules (400/420/410/405) : étiquettes 275,75-276,0 ; titre section 4 « Broken baselines » + sous-titre 276,0-276,25 ; cadre rose sur barre Feb 276,25-276,75 (fixe jusqu'à 300,75) ; fondu de sortie 300,75-301,25",
+   "phrases": [
+    68,
+    69,
+    70,
+    71
+   ]
+  },
+  {
+   "debut": 301.25,
+   "fin": 315.5,
+   "ecran": "lignes_et_camembert",
+   "description": "Blanc puis lignes Organic/Referral/Paid (axe 0-1 500) se tracent 302,5-304,0 ; camembert « April » apparaît 304,25-305,0 ; fixe jusqu'à 315,5",
+   "phrases": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "debut": 315.5,
+   "fin": 326.25,
+   "ecran": "diapositive_3_cartes_carte3",
+   "description": "Diapo : carte 3 « Digging deeper into the data » en évidence (cartes 1-2 s'estompent 316,5-317,5) ; fondu vers blanc 326,0-326,5",
+   "phrases": [
+    75,
+    76
+   ]
+  },
+  {
+   "debut": 326.5,
+   "fin": 340.75,
+   "ecran": "graphique_regions",
+   "description": "Blanc puis barres Region A / Region B : « avg $100K » 328,5-328,75 ; barres se scindent en 5 comptes chacune 336,0-338,5 ; étiquettes par compte 339,25-339,75 ; cadre rose sur #5 de B ($400K) 340,0-340,75",
+   "phrases": [
+    77,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "debut": 340.75,
+   "fin": 374.5,
+   "ecran": "graphique_regions_titre",
+   "description": "Titre section 5 « Same average, different story » + sous-titre 340,75-341,0 ; fixe ; fondu de sortie 374,25-374,75",
+   "phrases": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+   ]
+  },
+  {
+   "debut": 374.75,
+   "fin": 381.25,
+   "ecran": "blanc_vignette_seule",
+   "description": "Écran blanc, seule la vignette face caméra (voix : « final boss »)",
+   "phrases": [
+    88
+   ]
+  },
+  {
+   "debut": 381.25,
+   "fin": 402.75,
+   "ecran": "graphique_creatives",
+   "description": "Creative A/B : barres 381,25-382,5 ; étiquettes 18,1/14,7 % 382,75 ; cadre vert A 390,75-392,75 ; scission Mobile/Desktop 393,25-395,0 ; étiquettes 396,0-396,75 ; cadres verts sur les 2 barres B 400,25-400,75",
+   "phrases": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94
+   ]
+  },
+  {
+   "debut": 402.75,
+   "fin": 412.5,
+   "ecran": "graphique_creatives_titre",
+   "description": "Titre section 6 « The overall winner loses every segment » + sous-titre 402,75-403,0 ; sous-étiquettes x (76/380, 33/150, 9/90, 55/450) 402,75-403,25 ; fondu de sortie 412,25-412,75",
+   "phrases": [
+    95,
+    96
+   ]
+  },
+  {
+   "debut": 412.75,
+   "fin": 462.25,
+   "ecran": "panneaux_confounder_mediator",
+   "description": "Titre « Confounder or mediator? » 412,75 ; deux cartes CONFOUNDER / MEDIATOR 417,75 ; panneau Confounder construit 418,0-420,5 ; « B wins » + cadres verts 429,5-430,0 ; panneau Mediator construit 435,5-439,0 ; « A wins » + cadre vert 449,0-449,5 ; fondu vers diapo 462,0-462,75",
+   "phrases": [
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104
+   ]
+  },
+  {
+   "debut": 462.25,
+   "fin": 498.0,
+   "ecran": "diapositive_3_cartes_finale",
+   "description": "Diapo 3 cartes finale, fixe, aucune carte en évidence (récapitulatif des conseils) ; fondu vers carte de fin 497,75-499,25",
+   "phrases": [
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+   ]
+  },
+  {
+   "debut": 498.0,
+   "fin": 507.7,
+   "ecran": "carte_de_fin",
+   "description": "« Thanks for watching! » (498,5), cercle et rectangle blancs vides, « Subscribe » manuscrit avec flèche (498,25-499,25) ; la vignette face caméra disparaît 497,75-498,25",
+   "phrases": []
+  }
+ ],
+ "graphiques": [
+  {
+   "id": "G1",
+   "nom": "Marketing spend vs Signups (double axe)",
+   "vu_a": "0,25-10,4 (aperçu) ; 44,75-103,5",
+   "type": "ligne double axe, 6 points, sans étiquettes de valeur, points affichés sur les lignes",
+   "legende": [
+    "Marketing spend ($K) — left axis",
+    "Signups — right axis"
+   ],
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun"
+   ],
+   "series": [
+    {
+     "nom": "Marketing spend ($K)",
+     "axe": "gauche",
+     "couleur": "#509EE3",
+     "valeurs_K$": [
+      40,
+      55,
+      62,
+      78,
+      91,
+      110
+     ],
+     "methode": "mesure pixel sur la grille (±1K)"
+    },
+    {
+     "nom": "Signups",
+     "axe": "droit",
+     "couleur": "#7172AD",
+     "valeurs": [
+      1200,
+      1450,
+      1615,
+      1885,
+      2055,
+      2300
+     ],
+     "methode": "mesure pixel (±15)"
+    }
+   ],
+   "axes": {
+    "gauche": "$30K-$115K, graduations $30K, $51K, $73K, $94K, $115K",
+    "droit_etat_initial": "1 100-2 400, graduations 1 100, 1 425, 1 750, 2 075, 2 400 (les lignes se superposent presque)",
+    "droit_etat_final": "500-3 000, graduations 500, 1 125, 1 750, 2 375, 3 000"
+   },
+   "etats_animes": [
+    {
+     "t": "0,25-1,75",
+     "etat": "tracé de la ligne bleue de gauche à droite"
+    },
+    {
+     "t": "1,75-3,4",
+     "etat": "tracé de la ligne violette"
+    },
+    {
+     "t": "4,5-6,25",
+     "etat": "pastille (point de survol) se déplace de Jan à Jun sur les deux lignes ; reste ensuite en Jun (2 points)"
+    },
+    {
+     "t": "10,4-10,9",
+     "etat": "fondu vers le graphique barres Creative A/B (aperçu)"
+    },
+    {
+     "t": "44,75-47,25",
+     "etat": "retour du même graphique : axes 44,75 ; légende 45,25 ; bleue 45,0-46,25 ; violette 46,25-47,25"
+    },
+    {
+     "t": "51,75-54,0",
+     "etat": "pastille Jan->Jun (≈52,25 Feb, 52,75 Mar, 53,0 Apr, 53,5 May, 54,0 Jun), puis points fixes en Jun"
+    },
+    {
+     "t": "64,5-66,5",
+     "etat": "axe droit passe de 1 100-2 400 à 500-3 000 : la ligne violette s'aplatit sous la bleue ; connecteur pointillé gris entre les points de juin dès ≈65,25 ; les lignes se croisent vers Mar-Apr"
+    },
+    {
+     "t": "80,75",
+     "etat": "points de juin et connecteur disparaissent"
+    },
+    {
+     "t": "92,5-93,5",
+     "etat": "fondu par le blanc vers G1b"
+    }
+   ]
+  },
+  {
+   "id": "G1b",
+   "nom": "Barres Marketing spend + ligne Signups",
+   "vu_a": "93,5-103,5",
+   "type": "barres (Marketing spend) + ligne (Signups), double axe",
+   "legende": [
+    "Marketing spend ($K) — left axis",
+    "Signups — right axis"
+   ],
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun"
+   ],
+   "series": [
+    {
+     "nom": "Marketing spend ($K)",
+     "type": "barres",
+     "couleur": "#509EE3",
+     "valeurs_K$": [
+      40,
+      55,
+      62,
+      78,
+      91,
+      110
+     ]
+    },
+    {
+     "nom": "Signups",
+     "type": "ligne",
+     "couleur": "#7172AD",
+     "valeurs": [
+      1200,
+      1450,
+      1615,
+      1885,
+      2055,
+      2300
+     ]
+    }
+   ],
+   "axes": {
+    "gauche": "$0K-$120K, graduations $0K, $30K, $60K, $90K, $120K",
+    "droit": "500-3 000, graduations 500, 1 125, 1 750, 2 375, 3 000"
+   },
+   "etats_animes": [
+    {
+     "t": "93,75-94,75",
+     "etat": "barres croissent de gauche à droite (dataset intermédiaire puis valeurs finales)"
+    },
+    {
+     "t": "94,75-96,0",
+     "etat": "ligne violette se trace"
+    },
+    {
+     "t": "103,5-104,0",
+     "etat": "fondu par le blanc"
+    }
+   ]
+  },
+  {
+   "id": "G2",
+   "nom": "Revenue vs Churn rate (double axe)",
+   "vu_a": "104,5-161,5",
+   "type": "ligne double axe, 4 points (trimestres), sans étiquettes",
+   "legende": [
+    "Revenue ($M) — left axis",
+    "Churn rate (%) — right axis"
+   ],
+   "x": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "series": [
+    {
+     "nom": "Revenue ($M)",
+     "axe": "gauche",
+     "couleur": "#509EE3",
+     "valeurs": [
+      2.1,
+      2.6,
+      3.0,
+      3.4
+     ]
+    },
+    {
+     "nom": "Churn rate (%)",
+     "axe": "droit",
+     "couleur": "#7172AD",
+     "valeurs": [
+      6.8,
+      6.2,
+      5.5,
+      4.9
+     ]
+    }
+   ],
+   "axes": {
+    "gauche": "$1.5M-$4.0M, graduations $1.5M, $2.1M, $2.8M, $3.4M, $4.0M",
+    "droit_etat_initial": "4.0%-7.5%, graduations 4.0%, 4.9%, 5.8%, 6.6%, 7.5% (les lignes se croisent entre Q2 et Q3)",
+    "droit_etat_final": "0.0%-15.0%, graduations 0.0%, 3.8%, 7.5%, 11.3%, 15.0% (croisement déplacé entre Q1 et Q2, la ligne de churn devient presque plate)"
+   },
+   "etats_animes": [
+    {
+     "t": "104,5-107,0",
+     "etat": "axes 104,5 ; ligne bleue 105,0-106,0 ; violette 106,0-107,0"
+    },
+    {
+     "t": "114,25",
+     "etat": "cercle pulsant apparaît sur le croisement (voir annotations)"
+    },
+    {
+     "t": "136,75-138,75",
+     "etat": "axe droit passe de 4,0-7,5 % à 0-15 % : le croisement glisse vers Q2 (le cercle le suit)"
+    },
+    {
+     "t": "139,75-140,0",
+     "etat": "cercle disparaît"
+    },
+    {
+     "t": "150,0-150,75",
+     "etat": "scission en deux panneaux (G2b)"
+    }
+   ]
+  },
+  {
+   "id": "G2b",
+   "nom": "Revenue / Churn en deux panneaux",
+   "vu_a": "150,75-161,5",
+   "type": "deux courbes superposées, chacune sur son propre axe gauche, pas d'axe droit",
+   "x": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+   ],
+   "panneau_haut": {
+    "titre": "Revenue ($M)",
+    "couleur": "#509EE3",
+    "axe": "$1.5M, $2.8M, $4.0M",
+    "valeurs": [
+     2.1,
+     2.6,
+     3.0,
+     3.4
+    ]
+   },
+   "panneau_bas": {
+    "titre": "Churn rate (%)",
+    "couleur": "#7172AD",
+    "axe": "4.0%, 5.8%, 7.5%",
+    "valeurs": [
+     6.8,
+     6.2,
+     5.5,
+     4.9
+    ]
+   },
+   "etats_animes": [
+    {
+     "t": "150,0-150,75",
+     "etat": "fondu : les graduations de droite disparaissent, les deux lignes se séparent en deux panneaux, libellés de série au-dessus de chaque panneau"
+    }
+   ]
+  },
+  {
+   "id": "G3",
+   "nom": "Conversion rate by plan tier",
+   "vu_a": "167,25-216,25",
+   "type": "barres verticales simples, une couleur bleue",
+   "titre_graphique": "Conversion rate by plan tier (petit texte gris au-dessus de l'axe)",
+   "x": [
+    "Free",
+    "Basic",
+    "Pro",
+    "Enterprise"
+   ],
+   "series": [
+    {
+     "nom": "Conversion rate",
+     "couleur": "#509EE3",
+     "valeurs_%": [
+      3.1,
+      3.4,
+      3.6,
+      3.9
+     ],
+     "etiquettes": "3.1% 3.4% 3.6% 3.9% (visibles à partir de 187,5)"
+    }
+   ],
+   "axes": {
+    "etat_initial": "3.0%-4.0%, graduations 3.0%, 3.3%, 3.5%, 3.8%, 4.0% ; symbole de rupture d'axe (deux barres obliques) sur 3.0% ; sans étiquettes",
+    "etat_final": "0.0%-4.0%, graduations 0.0%, 1.0%, 2.0%, 3.0%, 4.0%, plus de symbole de rupture ; étiquettes de valeur au-dessus des barres"
+   },
+   "etats_animes": [
+    {
+     "t": "167,25-168,0",
+     "etat": "blanc puis axes"
+    },
+    {
+     "t": "168,0-169,5",
+     "etat": "barres croissent (valeurs transitoires)"
+    },
+    {
+     "t": "184,75-186,5",
+     "etat": "axe y s'étend de 3,0-4,0 % à 0-4 % : les barres 'rétrécissent' visuellement ; les graduations défilent (4,0/3,7/3,5/3,2/3,0 en cours de route)"
+    },
+    {
+     "t": "187,5-187,75",
+     "etat": "étiquettes de valeur apparaissent"
+    },
+    {
+     "t": "216,0-216,5",
+     "etat": "fondu de sortie"
+    }
+   ]
+  },
+  {
+   "id": "G4",
+   "nom": "Monthly revenue",
+   "vu_a": "216,25-240,25",
+   "type": "courbe simple avec points, bleue",
+   "titre_graphique": "Monthly revenue (petit texte gris)",
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+   ],
+   "series": [
+    {
+     "nom": "Monthly revenue",
+     "couleur": "#509EE3",
+     "valeurs_$M": [
+      5.1,
+      5.4,
+      5.3,
+      5.8,
+      6.0,
+      6.3,
+      6.2,
+      6.7,
+      7.0,
+      7.2,
+      7.6,
+      7.9
+     ]
+    }
+   ],
+   "axes": {
+    "etat_initial": "$5.0M-$8.0M, graduations de 0,5 M",
+    "etat_final": "$0.0M-$8.0M, graduations $0.0M, $1.3M, $2.7M, $4.0M, $5.3M, $6.7M, $8.0M"
+   },
+   "etats_animes": [
+    {
+     "t": "217,0-217,5",
+     "etat": "axes"
+    },
+    {
+     "t": "217,75-219,75",
+     "etat": "tracé de la courbe de gauche à droite"
+    },
+    {
+     "t": "220,75-221,25",
+     "etat": "anneau (cercle clair) apparaît autour du point de Dec et y reste"
+    },
+    {
+     "t": "226,5-228,25",
+     "etat": "axe y passe de 5-8 M à 0-8 M : la courbe s'aplatit"
+    },
+    {
+     "t": "239,75-240,25",
+     "etat": "fondu de sortie"
+    }
+   ]
+  },
+  {
+   "id": "G5",
+   "nom": "Signups par mois, barres empilées",
+   "vu_a": "241,25-276,0",
+   "type": "barres empilées (Organic en bas, Referral, Paid en haut)",
+   "legende": [
+    "Organic",
+    "Referral",
+    "Paid"
+   ],
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ],
+   "series": [
+    {
+     "nom": "Organic",
+     "couleur": "#7172AD",
+     "valeurs": [
+      900,
+      1100,
+      750,
+      1300
+     ]
+    },
+    {
+     "nom": "Referral",
+     "couleur": "#88BF4D",
+     "valeurs": [
+      300,
+      250,
+      500,
+      200
+     ]
+    },
+    {
+     "nom": "Paid",
+     "couleur": "#509EE3",
+     "valeurs": [
+      400,
+      420,
+      410,
+      405
+     ]
+    }
+   ],
+   "axes": {
+    "y": "0-2 100, graduations 0, 525, 1 050, 1 575, 2 100 (pas de libellé d'axe)"
+   },
+   "mesure": "hauteurs de segments mesurées au pixel (±10) ; Paid confirmé par les étiquettes 400/420/410/405 vues ensuite",
+   "etats_animes": [
+    {
+     "t": "241,25-242,25",
+     "etat": "barres croissent depuis une version transitoire"
+    },
+    {
+     "t": "266,1-266,75",
+     "etat": "Organic et Referral se grisent (≈15 % d'opacité), Paid reste bleu vif"
+    },
+    {
+     "t": "266,75-273,0",
+     "etat": "ligne pointillée rose avec petits points au sommet de Referral (jonction avec la base de Paid) : 1 200 (Jan), 1 350 (Feb), 1 250 (Mar), 1 500 (Apr)"
+    },
+    {
+     "t": "273,0-275,5",
+     "etat": "ligne pointillée s'efface ; Organic et Referral disparaissent ; les segments Paid glissent jusqu'à l'axe (G5b)"
+    }
+   ]
+  },
+  {
+   "id": "G5b",
+   "nom": "Paid seul sur base zéro",
+   "vu_a": "275,5-301,0",
+   "type": "barres simples bleues (Paid), même axe 0-2 100",
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ],
+   "series": [
+    {
+     "nom": "Paid",
+     "couleur": "#509EE3",
+     "valeurs": [
+      400,
+      420,
+      410,
+      405
+     ],
+     "etiquettes": "400 420 410 405 au-dessus des barres (275,75-276,0)"
+    }
+   ],
+   "legende": [
+    "Organic",
+    "Referral",
+    "Paid"
+   ],
+   "etats_animes": [
+    {
+     "t": "300,75-301,25",
+     "etat": "fondu de sortie des barres"
+    }
+   ]
+  },
+  {
+   "id": "G6",
+   "nom": "Séries individuelles en lignes + camembert April",
+   "vu_a": "302,5-315,5",
+   "type": "lignes à 3 séries (points) + camembert à droite",
+   "legende": [
+    "Organic",
+    "Referral",
+    "Paid"
+   ],
+   "x": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr"
+   ],
+   "series": [
+    {
+     "nom": "Organic",
+     "couleur": "#7172AD",
+     "valeurs": [
+      900,
+      1100,
+      750,
+      1300
+     ]
+    },
+    {
+     "nom": "Referral",
+     "couleur": "#88BF4D",
+     "valeurs": [
+      300,
+      250,
+      500,
+      200
+     ]
+    },
+    {
+     "nom": "Paid",
+     "couleur": "#509EE3",
+     "valeurs": [
+      400,
+      420,
+      410,
+      405
+     ]
+    }
+   ],
+   "axes": {
+    "y": "0-1 500, graduations 0, 375, 750, 1 125, 1 500"
+   },
+   "libelles_fin_de_ligne": [
+    "Organic",
+    "Paid",
+    "Referral"
+   ],
+   "camembert": {
+    "titre": "April",
+    "parts": [
+     {
+      "nom": "Organic",
+      "couleur": "#7172AD",
+      "pct": "68%"
+     },
+     {
+      "nom": "Referral",
+      "couleur": "#88BF4D",
+      "pct": "10%"
+     },
+     {
+      "nom": "Paid",
+      "couleur": "#509EE3",
+      "pct": "21%"
+     }
+    ],
+    "sens": "départ à midi, sens horaire : Organic (68 %), Referral (10 %), Paid (21 %) ; pourcentages en blanc dans les parts"
+   },
+   "etats_animes": [
+    {
+     "t": "302,5-304,0",
+     "etat": "lignes se tracent (Organic, puis Referral et Paid)"
+    },
+    {
+     "t": "304,25-305,0",
+     "etat": "camembert apparaît (rotation d'ouverture)"
+    }
+   ]
+  },
+  {
+   "id": "G7",
+   "nom": "Region A vs Region B",
+   "vu_a": "326,5-374,5",
+   "type": "barres : d'abord 1 barre par région (moyenne), puis 5 barres par région (comptes)",
+   "legende": [
+    "Region A",
+    "Region B"
+   ],
+   "x_etat_1": [
+    "Region A",
+    "Region B"
+   ],
+   "valeurs_etat_1": {
+    "Region A": "avg $100K",
+    "Region B": "avg $100K"
+   },
+   "x_etat_2": "Region A : #1-#5 ; Region B : #1-#5",
+   "series": [
+    {
+     "nom": "Region A",
+     "couleur": "#509EE3",
+     "valeurs_K$": [
+      95,
+      102,
+      98,
+      105,
+      100
+     ],
+     "etiquettes": "$95K $102K $98K $105K $100K"
+    },
+    {
+     "nom": "Region B",
+     "couleur": "#7172AD",
+     "valeurs_K$": [
+      20,
+      25,
+      30,
+      25,
+      400
+     ],
+     "etiquettes": "$20K $25K $30K $25K $400K"
+    }
+   ],
+   "axes": {
+    "y": "$0K-$440K, graduations $0K, $110K, $220K, $330K, $440K"
+   },
+   "etats_animes": [
+    {
+     "t": "327,0-328,5",
+     "etat": "axes puis 2 barres égales (≈100K) croissent"
+    },
+    {
+     "t": "328,5-328,75",
+     "etat": "étiquettes « avg $100K » au-dessus de chaque barre"
+    },
+    {
+     "t": "336,0-336,25",
+     "etat": "étiquettes avg s'effacent"
+    },
+    {
+     "t": "336,25-338,5",
+     "etat": "chaque barre se scinde en 5 comptes ; la barre #5 de Region B monte à 400K, les 4 autres descendent à 20-30K ; libellés #1-#5 sous les barres, « Region A »/« Region B » en gras"
+    },
+    {
+     "t": "339,25-339,75",
+     "etat": "étiquettes de valeur"
+    },
+    {
+     "t": "374,25-374,75",
+     "etat": "fondu de sortie, puis écran blanc 374,75-381,25"
+    }
+   ]
+  },
+  {
+   "id": "G8",
+   "nom": "Creative A vs B : global puis par appareil (Simpson)",
+   "vu_a": "381,25-412,5 (et aperçu 10,4-20,0)",
+   "type": "barres : global 2 barres, puis barres groupées Mobile/Desktop",
+   "legende": [
+    "Creative A",
+    "Creative B"
+   ],
+   "global": {
+    "A": {
+     "pct": "18.1%",
+     "fraction": "85 / 470"
+    },
+    "B": {
+     "pct": "14.7%",
+     "fraction": "88 / 600"
+    }
+   },
+   "groupes": {
+    "Mobile": {
+     "A": {
+      "pct": "20.0%",
+      "fraction": "76 / 380"
+     },
+     "B": {
+      "pct": "22.0%",
+      "fraction": "33 / 150"
+     }
+    },
+    "Desktop": {
+     "A": {
+      "pct": "10.0%",
+      "fraction": "9 / 90"
+     },
+     "B": {
+      "pct": "12.2%",
+      "fraction": "55 / 450"
+     }
+    }
+   },
+   "couleurs": {
+    "A": "#509EE3",
+    "B": "#7172AD"
+   },
+   "axes": {
+    "y": "0%-25%, graduations 0%, 5%, 10%, 15%, 20%, 25%"
+   },
+   "x": "global : « A » et « B » avec sous-étiquettes grises « 85 / 470 » et « 88 / 600 » ; groupé : « A » « B » sous chaque groupe, titres de groupe « Mobile » et « Desktop » au-dessus (sous-étiquettes 76 / 380, 33 / 150, 9 / 90, 55 / 450 à partir de 402,75)",
+   "etats_animes": [
+    {
+     "t": "381,25-382,75",
+     "etat": "barres A et B croissent ; étiquettes 18.1% / 14.7% à 382,75"
+    },
+    {
+     "t": "390,75-392,75",
+     "etat": "cadre vert sur A"
+    },
+    {
+     "t": "393,25-395,0",
+     "etat": "chaque barre se scinde en 2 (Mobile / Desktop) ; les barres se réorganisent en 2 groupes"
+    },
+    {
+     "t": "396,0-396,75",
+     "etat": "titres de groupe Mobile/Desktop puis étiquettes de valeur"
+    },
+    {
+     "t": "400,25-400,75",
+     "etat": "cadres verts sur les barres B Mobile et Desktop"
+    },
+    {
+     "t": "402,75-403,25",
+     "etat": "sous-étiquettes de fraction sous l'axe x"
+    }
+   ]
+  },
+  {
+   "id": "G9a",
+   "nom": "Panneau CONFOUNDER",
+   "vu_a": "417,75-462,25",
+   "type": "carte blanche avec barres de part mobile + barres groupées",
+   "contenu": {
+    "part_mobile_A": "81% mobile (barre bleue, fond bleu clair)",
+    "part_mobile_B": "25% mobile (barre violette, fond gris clair)",
+    "barres": "Mobile : A 20.0%, B 22.0% ; Desktop : A 10.0%, B 12.2% (axe 0%-25%)"
+   },
+   "etats_animes": [
+    {
+     "t": "418,0-418,75",
+     "etat": "barres de part mobile se remplissent (A 81 %, B 25 %)"
+    },
+    {
+     "t": "419,0-420,5",
+     "etat": "barres groupées croissent ; étiquettes 420,25"
+    },
+    {
+     "t": "429,5-430,25",
+     "etat": "« B wins » + cadres verts sur les barres B"
+    }
+   ]
+  },
+  {
+   "id": "G9b",
+   "nom": "Panneau MEDIATOR",
+   "vu_a": "435,5-462,25",
+   "type": "carte blanche : zone vide au-dessus de « test starts », puis part mobile et barres globales",
+   "contenu": {
+    "part_mobile_A": "81% mobile",
+    "part_mobile_B": "25% mobile",
+    "barres": "All traffic : A 18.1%, B 14.7% (axe 0%-25%)"
+   },
+   "etats_animes": [
+    {
+     "t": "435,5-436,75",
+     "etat": "barres de part mobile se remplissent"
+    },
+    {
+     "t": "438,0-439,0",
+     "etat": "barres A/B croissent ; étiquettes 438,75"
+    },
+    {
+     "t": "449,0-449,5",
+     "etat": "« A wins » + cadre vert sur A"
+    }
+   ]
+  }
+ ],
+ "annotations": [
+  {
+   "t": "4,5-6,25",
+   "type": "pastille de survol",
+   "cible": "points des deux lignes, Jan->Jun",
+   "couleur": "bleu/violet",
+   "graphique": "G1"
+  },
+  {
+   "t": "11,75-14,0",
+   "type": "cadre vert",
+   "cible": "barre Creative A (18,1 %)",
+   "couleur": "#88BF4D",
+   "note": "apparition douce 11,5-11,75, disparaît 14,0"
+  },
+  {
+   "t": "18,5-19,75",
+   "type": "cadres verts",
+   "cible": "barres B Mobile (22,0 %) et B Desktop (12,2 %)",
+   "couleur": "#88BF4D",
+   "note": "cadre pâle 18,5, plein 18,75 ; fondu 19,75"
+  },
+  {
+   "t": "51,75-54,0",
+   "type": "pastille de survol",
+   "cible": "Jan->Jun",
+   "graphique": "G1"
+  },
+  {
+   "t": "54,0-80,75",
+   "type": "points d'extrémité (2 points ronds) sur Jun",
+   "cible": "extrémité des lignes bleue et violette",
+   "note": "dès 65,25 un connecteur vertical pointillé gris relie les 2 points (écart visible après le changement d'axe)"
+  },
+  {
+   "t": "114,25-139,75",
+   "type": "cercle rose pulsant (anneau + point plein)",
+   "cible": "point de croisement des 2 lignes",
+   "couleur": "rose-rouge ≈ #E88A8F (anneau semi-transparent, point plein #EF8B8B)",
+   "note": "pulse environ toutes les 0,6 s (l'anneau grossit/rétrécit) ; centre ≈ (971, 580) px avant le changement d'axe (croisement entre Q2 et Q3, ≈ mi-chemin) ; suit le croisement pendant 136,75-138,75 ; disparaît 139,75-140,0"
+  },
+  {
+   "t": "162,0-163,25",
+   "type": "mise en évidence de carte",
+   "cible": "carte 2 « Breaking bar charts »",
+   "couleur": "cadre rouge-rose, carte légèrement agrandie, pastille saturée ; cartes 1 et 3 grisées (texte gris, pastille grise)"
+  },
+  {
+   "t": "181,75-197,5",
+   "type": "cote rouge « 0,8 pts » + 2 lignes pointillées roses",
+   "cible": "hauteur entre le sommet de Free (3,1 %) et celui d'Enterprise (3,9 %)",
+   "couleur": "rouge-rose ≈ #DB8F93 (trait) ; texte « 0.8 pts » rouge sombre",
+   "note": "accolade verticale à droite de la dernière barre ; lignes pointillées horizontales aux niveaux 3,1 % et 3,9 % ; persiste pendant le changement d'axe (184,75-186,5) ; disparaît 197,25-197,5"
+  },
+  {
+   "t": "198,0-216,0",
+   "type": "flèches blanches verticales",
+   "cible": "une flèche à l'intérieur de chacune des 4 barres, de la base 0 % au sommet",
+   "couleur": "blanc",
+   "note": "flèche dessinée de bas en haut ; Free 198,0, Basic ≈198,5, Pro ≈198,75, Enterprise ≈199,25 ; toutes complètes 199,5 ; restent jusqu'au fondu de sortie 216,0"
+  },
+  {
+   "t": "220,75-221,25",
+   "type": "anneau clair",
+   "cible": "dernier point (Dec) de Monthly revenue",
+   "couleur": "#509EE3"
+  },
+  {
+   "t": "266,1-266,75",
+   "type": "grisage de séries",
+   "cible": "Organic et Referral (barres empilées)",
+   "note": "≈15 % d'opacité ; Paid reste vif"
+  },
+  {
+   "t": "266,75-273,0",
+   "type": "ligne pointillée rose + 4 petits points",
+   "cible": "sommet des segments Referral (= base du segment Paid) de Jan à Avr",
+   "couleur": "rose ≈ #E8909B",
+   "note": "montre que la base de Paid bouge ; s'efface 273,0-273,25"
+  },
+  {
+   "t": "276,25-300,75",
+   "type": "cadre rose arrondi",
+   "cible": "barre Feb (420) du graphique Paid seul",
+   "couleur": "rose ≈ #E8909B",
+   "note": "pâle 276,25, plein 276,75"
+  },
+  {
+   "t": "340,0-374,25",
+   "type": "cadre rose arrondi",
+   "cible": "barre #5 de Region B ($400K)",
+   "couleur": "rose ≈ #E8909B",
+   "note": "apparition 340,0-340,75"
+  },
+  {
+   "t": "390,75-392,75",
+   "type": "cadre vert",
+   "cible": "barre Creative A global",
+   "couleur": "#88BF4D"
+  },
+  {
+   "t": "400,25-412,25",
+   "type": "cadres verts",
+   "cible": "barres B Mobile (22,0 %) et B Desktop (12,2 %)",
+   "couleur": "#88BF4D",
+   "note": "pâle 400,5, plein 400,75 ; restent jusqu'au fondu de sortie"
+  },
+  {
+   "t": "429,5-462,25",
+   "type": "texte « B wins » vert + cadres verts",
+   "cible": "panneau Confounder : barres B Mobile et B Desktop",
+   "couleur": "#88BF4D"
+  },
+  {
+   "t": "449,0-462,25",
+   "type": "texte « A wins » vert + cadre vert",
+   "cible": "panneau Mediator : barre A (18,1 %)",
+   "couleur": "#88BF4D"
+  },
+  {
+   "t": "498,25-499,25",
+   "type": "flèche manuscrite incurvée vers le cercle blanc",
+   "cible": "mot « Subscribe » (cercle = futur bouton)",
+   "couleur": "#509EE3"
+  }
+ ],
+ "textes_a_l_ecran": [
+  {
+   "t": "0,25-20,0",
+   "texte": "Légendes G1/G2 : « Marketing spend ($K) — left axis », « Signups — right axis » (aperçu) ; « Creative A », « Creative B » ; titre de groupe « Mobile », « Desktop » ; x « A », « B »"
+  },
+  {
+   "t": "20,0-44,25",
+   "type": "diapositive 3 cartes (aucune en évidence)",
+   "cartes": [
+    {
+     "pastille": "1–2",
+     "couleur": "#509EE3",
+     "titre": "Dual-axis line charts",
+     "lignes": [
+      "1  Implied causation — Dual axes tuned so two unrelated lines move in lockstep",
+      "2  Meaningless crossing lines — A crossing that reads as an event but is just axis scaling"
+     ]
+    },
+    {
+     "pastille": "3–4",
+     "couleur": "rouge-rose ≈ #E9858B",
+     "titre": "Breaking bar charts",
+     "lignes": [
+      "3  The cropped y-axis — A truncated baseline makes a small gap look decisive",
+      "4  Broken baselines — Stacked segments that don’t share a baseline can’t be compared"
+     ]
+    },
+    {
+     "pastille": "5–6",
+     "couleur": "#7172AD",
+     "titre": "Digging deeper into the data",
+     "lignes": [
+      "5  Same average, different story — Equal averages hiding very different breakdowns",
+      "6  Simpson’s paradox — The overall winner loses every segment"
+     ]
+    }
+   ],
+   "note": "cartes : numéro coloré en gras + nom du point en gras + description en gris ; fonds pastel bleu / rose / lavande ; apostrophes typographiques ’"
+  },
+  {
+   "t": "79,75-92,5",
+   "type": "titre section 1",
+   "titre": "Implied causation",
+   "sous_titre_bleu": "Two lines, two scales — and a relationship that isn't there"
+  },
+  {
+   "t": "139,0-161,5",
+   "type": "titre section 2",
+   "titre": "Meaningless crossing lines",
+   "sous_titre_bleu": "When lines share a canvas but not a scale, intersections lie"
+  },
+  {
+   "t": "150,75-161,5",
+   "texte": "libellés de panneau « Revenue ($M) » (bleu) et « Churn rate (%) » (violet)"
+  },
+  {
+   "t": "161,75-167,25",
+   "type": "diapositive 3 cartes, carte 2 en évidence",
+   "note": "mêmes textes que ci-dessus"
+  },
+  {
+   "t": "168,0-216,25",
+   "texte": "titre de graphique « Conversion rate by plan tier » (petit, gris) ; x : Free, Basic, Pro, Enterprise ; cote « 0.8 pts »"
+  },
+  {
+   "t": "188,0-216,25",
+   "type": "titre section 3",
+   "titre": "The cropped y-axis",
+   "sous_titre_bleu": "A truncated baseline turns a 0.8-point gap into a 9× story"
+  },
+  {
+   "t": "217,0-240,25",
+   "texte": "titre de graphique « Monthly revenue » (petit, gris) ; x : Jan … Dec"
+  },
+  {
+   "t": "241,25-300,75",
+   "texte": "légende « Organic », « Referral », « Paid » ; x : Jan, Feb, Mar, Apr"
+  },
+  {
+   "t": "276,0-315,5",
+   "type": "titre section 4",
+   "titre": "Broken baselines",
+   "sous_titre_bleu": "Stacked segments don't share a baseline — so you can't compare them"
+  },
+  {
+   "t": "304,25-315,5",
+   "texte": "camembert : titre « April », parts 21 % / 10 % / 68 % ; libellés de fin de ligne « Organic », « Paid », « Referral »"
+  },
+  {
+   "t": "315,5-326,25",
+   "type": "diapositive 3 cartes, carte 3 en évidence",
+   "note": "mêmes textes que ci-dessus"
+  },
+  {
+   "t": "327,5-374,5",
+   "texte": "légende « Region A », « Region B » ; « avg $100K » (x2) ; x « Region A », « Region B » ; sous les barres #1 … #5 ; étiquettes $95K $102K $98K $105K $100K / $20K $25K $30K $25K $400K"
+  },
+  {
+   "t": "340,75-374,25",
+   "type": "titre section 5",
+   "titre": "Same average, different story",
+   "sous_titre_bleu": "Equal averages can hide very different breakdowns"
+  },
+  {
+   "t": "382,75-412,5",
+   "texte": "légende « Creative A », « Creative B » ; « 18.1% » « 14.7% » ; « Mobile » « Desktop » ; x « A » « B » + fractions grises 85 / 470, 88 / 600, 76 / 380, 33 / 150, 9 / 90, 55 / 450"
+  },
+  {
+   "t": "402,75-412,5",
+   "type": "titre section 6",
+   "titre": "The overall winner loses every segment",
+   "sous_titre_bleu": "Simpson's paradox — traffic mix, not performance, decides the total"
+  },
+  {
+   "t": "412,75-462,25",
+   "type": "titre noir seul (sans sous-titre)",
+   "titre": "Confounder or mediator?"
+  },
+  {
+   "t": "417,75-462,25",
+   "type": "panneau gauche",
+   "titre_carte": "CONFOUNDER (petites capitales espacées)",
+   "sous_titre": "Mobile share, fixed by the ad server",
+   "lignes": [
+    "A  [barre bleue ≈81 %]  81% mobile",
+    "B  [barre violette ≈25 %]  25% mobile"
+   ],
+   "separateur": "ligne pointillée grise + « test starts » à droite",
+   "graphique": "axe 0%-25% ; Mobile : A 20.0% B 22.0% ; Desktop : A 10.0% B 12.2% ; x : A B / Mobile ; A B / Desktop",
+   "verdict": {
+    "t": "429,5",
+    "texte": "B wins",
+    "suite": "compare within device",
+    "couleur": "#88BF4D"
+   }
+  },
+  {
+   "t": "417,75-462,25",
+   "type": "panneau droit",
+   "titre_carte": "MEDIATOR",
+   "zone_vide": "au-dessus de la ligne pointillée « test starts » (rien n'existe avant le test)",
+   "sous_titre": "Mobile share, created by Creative A (sous la ligne « test starts », apparaît 436,0-436,5)",
+   "lignes": [
+    "A  81% mobile",
+    "B  25% mobile"
+   ],
+   "graphique": "axe 0%-25% ; A 18.1% B 14.7% ; x : A B ; légende x « All traffic »",
+   "verdict": {
+    "t": "449,0",
+    "texte": "A wins",
+    "suite": "read the total",
+    "couleur": "#88BF4D"
+   },
+   "note": "la vignette face caméra recouvre le coin haut droit de cette carte"
+  },
+  {
+   "t": "462,25-498,0",
+   "type": "diapositive 3 cartes finale, aucune en évidence",
+   "note": "mêmes textes que ci-dessus"
+  },
+  {
+   "t": "498,5-507,7",
+   "type": "carte de fin",
+   "texte": "Thanks for watching!",
+   "detail": "fond bleu très clair avec silhouette de ville/phare en filigrane ; cercle blanc vide (en bas à gauche) avec « Subscribe » manuscrit bleu + flèche ; rectangle blanc vide à droite sous le titre (emplacements de vidéo/chaîne YouTube)"
+  }
+ ],
+ "corrections_transcription_whisper": {
+  "103.76": "« revenue and dollars on the left axis » = probablement « revenue in dollars »",
+  "4.54": "« marketing spend and sales » : le graphique montre Signups ; probablement « signups » (à confirmer à l'écoute)",
+  "249.38": "« That neatly is stacked on top of each other, so total sizes to compare » = probablement « That nicely stacked… so total sizes are easy to compare »",
+  "356.56": "« as a mean total or a rate » = probablement « as a mean, total, or rate »",
+  "497.0": "« before the chemists lead you » = « before the charts mislead you »",
+  "389.40": "« 14 .7% » coupé en deux phrases (« 14 » / « .7% ») : lire 14,7 %",
+  "390.66": "« A wins ship it » = « A wins, ship it »",
+  "421.2": "« Perhaps creative A will show mostly to people on mobile » = probablement « will be shown mostly to »"
+ },
+ "_doc_ajouts": "graphiques/annotations/textes_a_l_ecran : instants en secondes de la vidéo d'origine, relevés à 4 i/s (feuilles ffmpeg fps=4, concordance vérifiée avec une détection de mouvement à 10 i/s) ; valeurs de graphiques mesurées au pixel sur images pleine résolution. Les planches à 2 s sont décalées d'≈ -1 s (contenu 1 s plus tard que l'étiquette)."
+}
