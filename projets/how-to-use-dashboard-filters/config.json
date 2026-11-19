@@ -304,7 +304,8 @@
    "debut": 289.1,
    "fondu": 0.8
   },
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, etapes [[de, a, cx, cy, facteur], ...])] ; point fixe = point_fixe_px du storyboard rapporté à la fenêtre visible (x 231, y 114, 1458 px) × 1440/1458"
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, etapes [[de, a, cx, cy, facteur], ...])] ; point fixe = point_fixe_px du storyboard rapporté à la fenêtre visible (x 231, y 114, 1458 px) × 1440/1458",
+  "ecart_ancres_min": 0.02
  },
  "voix": {
   "fournisseur": "ElevenLabs",

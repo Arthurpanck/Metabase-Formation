@@ -110,7 +110,7 @@ const scenes = (M) => {
       await resultats('8,915');
       await page.getByText('18,760').first().waitFor({ timeout: 30000 });
       await sleep(800);
-      await moveTo(560, 420, 0.05);
+      await moveTo(512, 456, 0.05);                       // fin de B : sur l'anneau, sous « Mettre à jour le filtre »
       await shot('depart');
       M.recaler(156.8); anchor(156.8);
     },
@@ -121,10 +121,12 @@ const scenes = (M) => {
     async c_filtre_date() {
       const page = P();
       await at(156.8); anchor(156.8); await shot('depart_partie_c');
-      await hoverAt(160.6, crayon(), { dur: 1.3 });                                        // infobulle « Modifier le tableau de bord »
+      // 157,0-160,0 : le curseur part au bord droit de la fenêtre et y attend
+      await hoverAt(157.4, null, { xy: { x: 1400, y: 480 }, dur: 0.6 });
+      await hoverAt(160.6, crayon(), { dur: 0.6 });                                        // infobulle « Modifier le tableau de bord »
       await clickAt(161.1, crayon(), { dur: 0.1 });
       await enEdition(); anchor(161.3); await shot('edition');
-      await hoverAt(162.4, entonnoir(), { dur: 0.7 });                                     // infobulle « Ajouter un filtre ou un paramètre »
+      await hoverAt(162.4, entonnoir(), { dur: 1.0 });                                     // infobulle « Ajouter un filtre ou un paramètre »
       await clickAt(162.9, entonnoir(), { dur: 0.1 });
       await typeFiltre('Sélecteur de date').waitFor({ timeout: 10000 });
       anchor(163.05); await shot('menu_types');
@@ -206,7 +208,7 @@ const scenes = (M) => {
     // report… I can also configure the logic of how the filter is applied. Let's say I wanted to filter for orders of shoes. »
     async c_t2() {
       const page = P();
-      await clickAt(190.0, widget('Créé le'), { ox: 0.3, dur: 0.8 });
+      await clickAt(190.0, widget('Créé le'), { ox: 0.3, dur: 1.1 });                     // quitte vite « Sauvegarder » (Metabot)
       const annee = pop().getByRole('button', { name: '2026', exact: true });
       await annee.waitFor({ timeout: 10000 });
       anchor(190.25); await shot('selecteur_trimestre');
@@ -232,6 +234,7 @@ const scenes = (M) => {
       await hoverAt(205.0, null, { xy: { x: cr.x + 20, y: cr.y + 36 }, dur: 0.7 });        // monte vers le crayon (sans cliquer)
       await hoverAt(207.9, null, { xy: { x: cr.x - 245, y: cr.y + 183 }, dur: 0.6 });      // titre de la courbe
       await defiler(208.4, 240, 0.5);                                                     // descend sur la table
+      await shot('defile_table');
       await hoverAt(209.4, null, { xy: { x: cr.x - 115, y: cr.y + 230 }, dur: 0.3 });
       await hoverAt(210.4, null, { xy: { x: cr.x - 180, y: cr.y + 265 }, dur: 0.6 });
       await hoverAt(211.3, null, { xy: { x: cr.x - 100, y: cr.y + 260 }, dur: 0.5 });
@@ -328,7 +331,7 @@ const scenes = (M) => {
     // Metabase to make a filter required. »
     async c_shoes() {
       const page = P();
-      await clickAt(232.4, widget('Titre'), { ox: 0.3, dur: 0.9 });
+      await clickAt(232.4, widget('Titre'), { ox: 0.3, dur: 1.3 });
       const champ = pop().getByRole('combobox', { name: 'Saisir du texte' });
       await champ.waitFor({ timeout: 10000 });
       anchor(232.6); await shot('contient_popover');
@@ -376,9 +379,89 @@ const scenes = (M) => {
       const u = await box(unique);
       await hoverAt(266.2, null, { xy: { x: u.x + 18, y: u.y + 14 }, dur: 0.4 });
       await defiler(266.5, 300, 0.5);                                                     // le panneau défile (comme l'original)
-      await shot('panneau_defile'); await M.dump();
+      await shot('panneau_defile');
+      // interrupteur Mantine : l'input est recouvert par sa piste -> on vise la piste
+      const requis = side().getByRole('switch', { name: 'Toujours exiger une valeur' });
+      const piste = side().locator('.mb-mantine-Switch-track').first();
+      await hoverAt(267.5, piste, { dur: 0.5 });
+      await clickAt(267.9, piste, { dur: 0.05 });
+      await page.waitForFunction(() => { const e = document.querySelector('[role=switch][aria-checked], input[role=switch]'); return e && (e.checked || e.getAttribute('aria-checked') === 'true'); }, null, { timeout: 5000 }).catch(() => log('interrupteur : état non lu'));
+      log('requis :', await requis.isChecked().catch(() => '?'));
+      anchor(268.05); await shot('requis');
+      const defaut = side().getByRole('button', { name: /^Aucune valeur par défaut/ });
+      await hoverAt(269.9, defaut, { ox: 0.3, dur: 1.2 });
+      await clickAt(270.25, defaut, { ox: 0.3, dur: 0.05 });
+      const gizmo = pop().getByRole('listitem').filter({ hasText: /^Gizmo$/ });
+      await gizmo.waitFor({ timeout: 10000 });
+      anchor(270.4); await shot('liste_defaut');
+      await hoverAt(271.25, gizmo, { ox: 0.1, dur: 0.6 });                                 // 2e entrée, comme l'original
+      await clickAt(271.4, gizmo, { ox: 0.1, dur: 0.05 });
+      const definir = pop().getByRole('button', { name: 'Mettre à jour le filtre', exact: true });   // était « Définir par défaut »
+      await hoverAt(271.55, definir, { dur: 0.12 });
+      await clickAt(271.65, definir, { dur: 0.05 });
+      await side().getByText('Gizmo', { exact: true }).waitFor({ timeout: 10000 }).catch(() => log('valeur par défaut Gizmo non lue'));
+      anchor(271.8); await shot('defaut_gizmo');
+      await clickAt(272.4, termine(), { dur: 0.5 });
+      await side().waitFor({ state: 'hidden', timeout: 10000 });
+      anchor(272.5);
+      await hoverAt(273.2, sauver(), { dur: 0.6 });
+      await clickAt(273.4, sauver(), { dur: 0.05 });
+      await enLecture(); anchor(273.5); await shot('sauve_requis');
     },
 
+    // ---------------------------------------------------------------- 273,5 → 288,9 : le filtre obligatoire à l'usage
+    // « My category filter now looks different. I can only select a single value, and there is no option for me to remove a
+    // filter. I can use this dashboard as a summary report on a product category. There is a lot more you can do… »
+    async c_valeur() {
+      const page = P();
+      // 0.65 : à l'enregistrement, la valeur par défaut Gizmo est appliquée tout de suite (19) ; l'original gardait
+      // « 2 selections » et cliquait « Reset filter to default state » (274,6). Ici : survol de la fin de la pastille, où il
+      // n'y a plus de croix (filtre obligatoire), puis la liste.
+      await resultats('19');
+      const cat = widget('Catégorie');
+      await hoverAt(274.0, cat, { ox: 0.9, dur: 0.45 });
+      anchor(274.6); await shot('categorie_gizmo');
+      await hoverAt(275.0, cat, { ox: 0.45, dur: 0.3 });
+      await clickAt(275.25, cat, { ox: 0.45, dur: 0.1 });
+      const item = (nom) => pop().getByRole('listitem').filter({ hasText: new RegExp('^' + nom + '$') });
+      await item('Gadget').waitFor({ timeout: 10000 });
+      anchor(275.5); await shot('liste_valeur_unique');
+      const rech = pop().getByRole('textbox').first();
+      await hoverAt(276.0, rech, { ox: 0.08, dur: 0.4 });
+      await hoverAt(276.25, item('Doohickey'), { ox: 0.15, dur: 0.2 });
+      await hoverAt(276.5, item('Gadget'), { ox: 0.15, dur: 0.2 });
+      await hoverAt(276.75, item('Widget'), { ox: 0.2, dur: 0.2 });
+      await hoverAt(277.0, item('Gizmo'), { ox: 0.2, dur: 0.2 });
+      await hoverAt(277.25, item('Gadget'), { ox: 0.15, dur: 0.2 });
+      await clickAt(277.5, item('Gadget'), { ox: 0.15, dur: 0.1 });
+      const maj = pop().getByRole('button', { name: 'Mettre à jour le filtre', exact: true });
+      await maj.waitFor({ timeout: 10000 });
+      anchor(277.6); await shot('gadget_choisi');
+      await hoverAt(277.75, item('Doohickey'), { ox: 0.15, dur: 0.15 });
+      await clickAt(278.0, maj, { dur: 0.2 });
+      await resultats('35');
+      anchor(278.6); await shot('gadget_35');
+      await hoverAt(278.75, cat, { ox: 0.85, dur: 0.6 });
+      await clickAt(279.2, cat, { ox: 0.8, dur: 0.1 });
+      await item('Widget').waitFor({ timeout: 10000 });
+      anchor(279.35); await shot('liste_rouverte');
+      await hoverAt(280.5, pop().getByRole('textbox').first(), { ox: 0.08, dur: 0.4 });
+      await hoverAt(280.75, item('Gizmo'), { ox: 0.25, dur: 0.25 });
+      await hoverAt(281.0, item('Widget'), { ox: 0.25, dur: 0.2 });
+      await hoverAt(281.25, item('Widget'), { ox: 0.3, dur: 0.15 });
+      // 281,6 : clic dans le vide à gauche du tableau de bord -> la liste se ferme (pas de bouton pour retirer le filtre)
+      await clickAt(281.6, null, { xy: { x: 98, y: 321 }, dur: 0.3 });
+      await item('Widget').waitFor({ state: 'hidden', timeout: 10000 });
+      anchor(281.75); await shot('liste_fermee');
+      await at(284.3); await curseur(false); anchor(284.3);
+      if (M.DEBUG) {                                                                       // état de fin (NOTES_C.md)
+        const d = await (await page.request.get(`${M.cfg.base}/api/dashboard/${DASH}`)).json();
+        log('fin : parameters', JSON.stringify(d.parameters));
+        log('fin : mappings', JSON.stringify(d.dashcards.map(c => [c.card_id, c.parameter_mappings.map(m => [m.parameter_id, JSON.stringify(m.target)])])));
+        log('fin : URL', page.url());
+      }
+      await at(288.9); anchor(288.9); await shot('fin_partie_c');
+    },
   };
 };
 module.exports = scenes;

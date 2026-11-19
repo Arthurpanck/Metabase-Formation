@@ -22,6 +22,10 @@ module.exports = (M) => {
   const T_ANNEAU = 'Nombre de commandes par catégorie', T_NOMBRE = 'Nombre de commandes', T_TABLE = 'Commandes + Produits';
   const carte = (titre) => P().getByTestId('dashcard').filter({ has: P().getByText(titre, { exact: true }) });
   const selectCarte = (titre) => carte(titre).getByText(/^Sélectionner(…|\.\.\.)$/).first();
+  // bouton « Sélectionner… » entier : survolé / cliqué sur le chevron (ox 0,86) — sur le texte (ox < 0,8), une infobulle
+  // « Sélectionner... » apparaît en prise réelle (texte jugé tronqué à dpr 1,5 ; absente de l'original et du mode --debug)
+  const boutonSelect = (titre) => selectCarte(titre).locator('xpath=ancestor::button[1]');
+  const CHEVRON = { ox: 0.86 };
   const crayon = () => P().getByRole('button', { name: 'Modifier le tableau de bord' });
   const sauvegarder = () => P().getByRole('button', { name: 'Sauvegarder', exact: true });
   const termine = () => P().getByRole('button', { name: 'Terminé', exact: true });
@@ -79,8 +83,8 @@ module.exports = (M) => {
     async b_presentation() {
       const page = P();
       await at(65.566); anchor(65.566);                         // coupe : le chargement tient dans une image (ecart_ancres_min 0,02)
-      await M.moveTo(495, 168, 0.02);
       await page.goto(M.cfg.base + '/dashboard/' + DASH);
+      await M.moveTo(495, 168, 0.02);                           // le curseur saute sur la NOUVELLE page (pas d'image avec l'ancienne)
       await cartesChargees('18,760');
       // « Modifié il y a quelques secondes par … » sous le titre (absent de l'original) s'efface ≈ 4,8 s après l'ouverture :
       // on l'attend AVANT l'ancre de coupe (temps comprimé dans une image), puis on recale le tempo
@@ -150,19 +154,19 @@ module.exports = (M) => {
     // 99,85, PRODUCT > Category 101,1 ; notification d'auto-connexion : survol 101,5, « Connexion automatique » 102,2.
     async b_carte_anneau() {
       const page = P();
-      const s1 = selectCarte(T_ANNEAU);
-      const b1 = await box(s1);
-      const b3 = await box(selectCarte(T_NOMBRE));
+      const s1 = boutonSelect(T_ANNEAU);
+      const b1 = await box(s1, CHEVRON.ox);                      // chevron du « Sélectionner… » de l'anneau
+      const b3 = await box(boutonSelect(T_NOMBRE), CHEVRON.ox);  // idem carte « Nombre de commandes » (coupé par le bas de la carte)
       await hoverAt(93.1, null, { xy: { x: 1092, y: 296 }, dur: 0.4 });
       await hoverAt(93.8, null, { xy: { x: 928, y: 282 }, dur: 0.6 });
-      await hoverAt(94.5, null, { xy: { x: b1.x + 70, y: b1.y + 8 }, dur: 0.65 });
-      await hoverAt(95.2, null, { xy: { x: b1.x + 2, y: b1.y + 32 }, dur: 0.6 });
-      await hoverAt(95.9, null, { xy: { x: b1.x + 3, y: b1.y + 34 }, dur: 0.3 });
-      await hoverAt(96.6, null, { xy: { x: b3.x + 2, y: b3.y - 3 }, dur: 0.6 });
-      await hoverAt(97.9, null, { xy: { x: b3.x + 3, y: b3.y - 2 }, dur: 0.4 });
-      await hoverAt(98.6, null, { xy: { x: b1.x + 12, y: b1.y + 105 }, dur: 0.6 });
-      await hoverAt(99.5, s1, { dur: 0.7 });
-      await clickAt(99.85, s1, { dur: 0.1 });
+      await hoverAt(94.5, null, { xy: { x: b1.x + 18, y: b1.y + 8 }, dur: 0.65 });
+      await hoverAt(95.2, null, { xy: { x: b1.x - 40, y: b1.y + 32 }, dur: 0.6 });
+      await hoverAt(95.9, null, { xy: { x: b1.x - 38, y: b1.y + 34 }, dur: 0.3 });
+      await hoverAt(96.6, null, { xy: { x: b3.x, y: b3.y - 7 }, dur: 0.6 });
+      await hoverAt(97.9, null, { xy: { x: b3.x + 1, y: b3.y - 6 }, dur: 0.4 });
+      await hoverAt(98.6, null, { xy: { x: b1.x - 30, y: b1.y + 105 }, dur: 0.6 });
+      await hoverAt(99.5, s1, { ...CHEVRON, dur: 0.7 });
+      await clickAt(99.85, s1, { ...CHEVRON, dur: 0.1 });
       const cat = option('Category');
       await cat.waitFor({ timeout: 10000 });
       anchor(100.0); await shot('colonnes_carte1');
@@ -198,7 +202,7 @@ module.exports = (M) => {
       for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, 55); await sleep(M.DEBUG ? 30 : 110); }
       await sleep(M.DEBUG ? 300 : 60);
       anchor(116.0); await shot('defile');
-      await hoverAt(116.25, selectCarte(T_TABLE), { dur: 0.25 });
+      await hoverAt(116.25, boutonSelect(T_TABLE), { ...CHEVRON, dur: 0.25 });
     },
 
     // 116,3 → 124,6 s — « …so I can connect it myself. », « Make sure to check the filter connection on all the cards. »,
@@ -206,9 +210,9 @@ module.exports = (M) => {
     // Category 120,1 (jointure explicite : « Products.Category ») ; descente vers « Terminé » (caché par la bulle face cam), clic 124,45.
     async b_carte_table() {
       const page = P();
-      const s4 = selectCarte(T_TABLE);
-      await hoverAt(118.4, s4, { dx: 3, dy: 1, dur: 0.4 });
-      await clickAt(118.6, s4, { dur: 0.1 });
+      const s4 = boutonSelect(T_TABLE);
+      await hoverAt(118.4, s4, { ...CHEVRON, dx: 2, dy: 1, dur: 0.4 });
+      await clickAt(118.6, s4, { ...CHEVRON, dur: 0.1 });
       const cat = option('Category');
       await cat.waitFor({ timeout: 10000 });
       anchor(118.75); await shot('colonnes_table');
@@ -273,12 +277,17 @@ module.exports = (M) => {
     async b_deconnecter() {
       const page = P();
       await hoverAt(146.75, crayon(), { dur: 0.3 });
+      // 0.65 rend au mode édition le défilement de la 1re édition (115,5) ; l'original repart du HAUT du tableau de bord :
+      // pendant 4 s, chaque image remet le conteneur en haut AVANT d'être peinte (requestAnimationFrame) -> aucun saut visible
+      await page.evaluate(() => { const fin = Date.now() + 4000; const f = () => {
+        const c = document.querySelector('[data-testid="dashboard-parameters-and-cards"]');
+        if (c && c.scrollTop > 0) c.scrollTo({ top: 0, behavior: 'instant' });
+        if (Date.now() < fin) requestAnimationFrame(f); }; requestAnimationFrame(f); });
       await clickAt(147.3, crayon(), { dx: DX_CRAYON, dur: 0.1 });
       await sauvegarder().waitFor({ timeout: 15000 });
       await pastilleEdition().waitFor({ timeout: 15000 });
-      // 0.65 rend au mode édition le défilement de la 1re édition (115,5) : l'original repart du HAUT du tableau de bord
       const enHaut = () => page.evaluate(() => { const c = document.querySelector('[data-testid="dashboard-parameters-and-cards"]');
-        const s = c ? c.scrollTop : -1; if (c) c.scrollTop = 0; return s; });
+        const s = c ? c.scrollTop : -1; if (c) c.scrollTo({ top: 0, behavior: 'instant' }); return s; });   // pas de défilement animé
       log('défilement en entrant en édition :', await enHaut());
       anchor(147.5); await shot('edition2');
       await hoverAt(148.0, null, { xy: { x: 640, y: 120 }, dur: 0.4 });
