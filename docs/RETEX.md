@@ -1138,3 +1138,49 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
+
+## 31. Vidéo « montage animé » : « How do charts mislead? Data visualization pitfalls and Simpson's Paradox » (031, 8 min 28) avec `/traduire-video`
+
+Livrée : `videos_fr/Comment les graphiques nous trompent - FR (doublage Clémence).mp4`, 508,0 s (= original), 1920×1080 plein cadre, 30 i/s, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt). Metabase **0.65.6.1** (fr). Consigne de l'utilisateur respectée : aucune mention d'abonnement, de tutoriel en description ni de pouce levé (la voix d'origine n'en contenait pas ; la carte de fin « Subscribe » n'est pas reprise).
+
+**Nature de l'original : un montage animé, sans aucune interface.** Graphiques au style Metabase qui se construisent et **changent d'échelle** (double axe, axe tronqué, barres empilées), titres de section, diapositive à 3 cartes avec carte en évidence, panneaux « Confounder / Mediator » construits pas à pas, vignette face cam, carte de fin. Même principe que la vidéo 006, poussé plus loin :
+- **13 graphiques recréés** en 20 questions SQL à données littérales (chiffres mesurés au pixel par l'Analyse, euros, libellés FR), **32 pages publiques** : chaque état de l'animation est une page, affichée par une coupe au milieu du fondu de l'original (34 coupes).
+- **Changements d'échelle = réglages réels de Metabase** : « Détacher de zéro » (courbes qui se superposent, croisement entre T2 et T3), axes à zéro, plage commune 0-15 (le croisement disparaît), plage 3-4 % puis 0-4 % (axe tronqué : la barre Entreprise devient « 9 fois » plus haute, la voix suit l'écran au lieu du « 4 fois » de l'original).
+- **Annotations = survols** : pastille qui parcourt les points → infobulles successives ; cercle sur le croisement → curseur calculé à l'intersection des deux segments ; cadres verts/roses → barre mise en évidence ; grisage d'« Organic »/« Referral » → **survol de la légende « Payant »** (Metabase grise lui-même les autres séries, équivalent exact).
+- **Titres de section** : carte de texte d'en-tête vide puis remplie (même mise en page, coupe invisible). **Diapositive à 3 cartes** : tableau de bord de cartes de texte ; carte active avec fond, cartes inactives sans fond et en citation (texte gris de Metabase).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:40:52 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, aperçu de l'original, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min 30 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (faux zoom rejeté), storyboard : 26 scènes, 13 graphiques mesurés au pixel, 19 annotations et tous les textes à l'écran relevés à 4 i/s | **Analyse** (Sonnet 5.5, `medium`) | 12 min 05 (19:42:23 → 19:54:28) | 0:14 |
+| En parallèle : Metabase 0.65.6.1 en français, glossaire, prototypes (double axe, « Détacher de zéro » vs plage commune, axe Y tronqué, ligne d'objectif, cartes de texte) | principal | ~10 min | — |
+| `preparer_donnees.py` (20 questions, 32 pages), 2 itérations de mise en page contrôlées par captures ; `scenes.js` (10 scènes, 34 coupes, ~70 survols calculés), 5 essais `--debug`, `TERMINÉ` ×3 dont `--explore` | principal | 15 min (→ 20:09:44) | 0:29 |
+| Traduction voyante : 105 répliques (112 phrases, 7 fusions), 5 818 caractères, 0 bloquant ; relecture (3 retouches : « la A gagne » à l'oral, deux formulations) | **Traducteur voyant** (Opus 5.5, `high`) | 7 min (20:10:24 → 20:17:23) | 0:37 |
+| Prise 1 (TERMINÉ, retard max 1,5 s), en parallèle de la traduction | principal | 8 min 40 | 0:38 |
+| Voix : test réplique 1, 104 autres (une prise chacune), transcription clip par clip, assemblage, LUFS | **Voix** (Haiku 5.5, `low`) | 18 min 50 (20:17:53 → 20:36:45), en parallèle du rendu muet | 0:56 |
+| Rendu muet (`rendu_parallele.py`, 4 segments, 17 min 57) puis ajout de la voix (`-c:v copy`) : **première version livrable** | principal | 18 min | **0:57** |
+| Contrôle qualité : 34 coupes à l'image près, voix conforme à l'écran ; 2 bloquants, 4 gênants, 11 mineurs | **QA** (Opus 5.5, `high`) | 12 min 18 (20:38:26 → 20:51:15) | 1:10 |
+| Corrections (coupes sur la grille 30 i/s, attente du camembert, survols rétablis après coupe, micro-mouvement, récapitulatif estompé, `dy` des infobulles) ; réplique 83 régénérée (« Sur tout » entendu « Surtout ») ; `--debug` TERMINÉ ; prise 2 (retard max 1,7 s) ; rendus partiels de contrôle | principal | 12 min (→ 21:03:15) | 1:22 |
+| Rendu final avec la voix | principal | RENDU2 | TOTAL_RENDU |
+| README, RETEX, commit, push sur `main` | principal | ~5 min | **TOTAL** |
+
+ElevenLabs : **≈ 3 600 crédits** (compteur 54 196 → 57 688 pour les 105 répliques, soit 3 492, puis 1 régénération de 110 caractères), offre Creator, aucune erreur. Décalage max 0,16 s après la régénération (0,88 s avant), -16,1 LUFS.
+
+Tokens des sous-agents : Analyse 348 k ; Traducteur 204 k ; Voix 93 k ; QA 241 k.
+
+### Ce qui a marché
+- **Prototyper les réglages d'axe avant d'écrire les données** (5 min) : on sait tout de suite ce que Metabase peut montrer (`unpin_from_zero` par axe, plage min/max commune aux deux axes) et la voix est adaptée en conséquence dès la consigne du traducteur.
+- **Survols calculés sur les graduations** (`pt(xLabel, valeur, {droite})`, `graduation(v)`) : aucune coordonnée en dur, y compris pour le point de croisement de deux courbes sur deux axes.
+- **Cartes d'en-tête vides puis remplies** : l'apparition d'un titre est une coupe invisible (même mise en page).
+- Traduction en parallèle de la prise 1, voix en parallèle du rendu muet : la première version livrable arrive à 57 min pour une vidéo de 8 min 28.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. Graduations de l'autre axe masquées pendant le survol d'une série (double axe) : positions à relever au repos.
+2. Coupes hors de la grille 30 i/s : une image blanche avec le pied « Propulsé par Metabase » (10 coupes sur 34). Le calage `(k-1)/30 + 0,004` / `k/30 - 0,002` de la v22 doit devenir la règle dans `coupe()`.
+3. Mise en évidence perdue quand on coupe vers la même page avec titre : petit mouvement du curseur après le rendu.
+4. Le sous-agent Voix (Haiku `low`) a pris 19 min, surtout pour transcrire 105 clips un à un : prévoir une transcription groupée.
+
+### Reste imparfait
+Pas de face cam ni de carte de fin ; transitions en coupes franches au lieu de fondus et d'animations (barres qui poussent, axes qui glissent) ; pas de cote « 0,8 pt », de flèches ni de ligne pointillée (survols à la place) ; l'écart entre les deux extrémités de juin (64 s) est moins net que dans l'original (l'axe droit ne peut pas être réglé seul) ; légende « Région B · Région A » dans l'ordre inverse (barres empilées) ; pourcentages de l'infobulle du camembert au format anglais (« 68.24 % ») ; abscisses T1-T4 légèrement décalées entre les deux panneaux (150 s) ; curseur au repos dans le coin bas droit ; graphiques plus tôt que dans l'original dans les panneaux « Médiateur » (construction en 5 étapes au lieu d'une animation continue).
