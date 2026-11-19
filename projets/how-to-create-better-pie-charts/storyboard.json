@@ -1,0 +1,129 @@
+{
+ "source": "videos_en/011_Debutant_How_to_create_better_pie_charts_in_Metabase_readability_tips.mp4",
+ "duree": 115.54,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 51.6,
+   "texte_en": "What's up guys, so some people love pie charts other people hate them, but I do think they are good for showing part to whole Relationships, so let me show you how to build one in metabase So I'm gonna come up here to new and I'm gonna go question Let's go to our analytics and we'll go to taco shop taco shop orders next under summarize We'll do a sum of orders and pick a column to group by let's do that by menu items, and I'll hit visualize Okay, I have this but I want to visualize this as a pie chart, so I'll go to visualization We'll click on pie and you can see this already looks decent Metabase does a good job of grouping things into other but let's make this even more readable So I'm gonna go here to settings and under display They show percentages."
+  },
+  {
+   "t": 51.6,
+   "fin": 104.9,
+   "texte_en": "I like seeing the percentages on the chart, so I'm gonna say both Decimal places let's remove them and for the pie slices I really just want to show what's dominating here So I'll just do like six and now I can easily see with this 49% It's coming from our, California burrito 34% is coming from our carneus sata fries and then in other we have our all our other menu items And that's making up that 17% Another thing we could do here is let's go to data And if you look at these colors, they're very close So maybe what we'll do is we'll change that to a dark blue and then maybe we'll make this like a purple And so now we can easily see that our California burrito and our carneus sata fries make up a majority of our orders Cheers"
+  }
+ ],
+ "zooms": [
+  [
+   10.7,
+   11.0,
+   13.3,
+   13.8,
+   1.595
+  ],
+  [
+   14.0,
+   14.1,
+   26.0,
+   26.3,
+   1.406
+  ],
+  [
+   32.6,
+   32.7,
+   55.9,
+   56.3,
+   0.825
+  ],
+  [
+   69.2,
+   69.6,
+   94.2,
+   94.3,
+   1.594
+  ],
+  [
+   105.3,
+   105.4,
+   115.4,
+   115.5,
+   null
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.932,
+   0.141
+  ],
+  [
+   0.014,
+   0.818
+  ],
+  [
+   1.446,
+   2.51
+  ],
+  [
+   0.65,
+   0.231
+  ],
+  null
+ ],
+ "fondus": [
+  [
+   57.8,
+   58.6
+  ],
+  [
+   61.4,
+   66.7
+  ]
+ ],
+ "fenetre_ref": [
+  56,
+  0,
+  1864,
+  948
+ ],
+ "changements_ecran": [
+  11.4,
+  12.6,
+  17.0,
+  17.6,
+  18.8,
+  20.6,
+  21.4,
+  22.2,
+  25.4,
+  26.6,
+  33.8,
+  34.8,
+  35.6,
+  36.2,
+  46.2,
+  47.6,
+  48.2,
+  49.0,
+  51.2,
+  55.0,
+  55.6,
+  56.6,
+  57.4,
+  58.8,
+  61.0,
+  66.8,
+  72.8,
+  73.4,
+  74.2,
+  76.2,
+  77.0,
+  77.8,
+  82.0,
+  85.2,
+  91.6,
+  94.6,
+  105.8
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
