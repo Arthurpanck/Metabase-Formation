@@ -77,7 +77,7 @@ module.exports = (M) => {
     await hoverAt(t, null, { xy: { x: x + 1, y: y + 1 }, dur: 0.15 });
   }
   const tableau = () => P().getByTestId('query-display-tabular-toggle').locator('label').first();
-  const cellule = (ligne, col) => P().getByTestId('cell-data').filter({ visible: true }).nth(ligne * 6 + col);
+  const cellule = (ligne, col) => P().getByTestId('cell-data').filter({ visible: true }).nth((ligne + 1) * 6 + col);   // les 6 premières « cell-data » sont les en-têtes
 
   return {
     // 0 → 88,75 s : barres « Chiffre d'affaires total » par pays ; infobulle enrichie, puis réglée dans « Affichage »
