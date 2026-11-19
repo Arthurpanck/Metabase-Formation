@@ -1,6 +1,6 @@
 # How to create better bar charts in Metabase (readability tips) (008) → « Créer de meilleurs graphiques en barres »
 
-Livrée : `videos_fr/Créer de meilleurs graphiques en barres - FR (doublage Clémence).mp4` (105,47 s, Metabase 0.65.6.1 FR, **thème sombre**, voix Clémence). Détail : `docs/RETEX.md` §17.
+Livrée : `videos_fr/Créer de meilleurs graphiques en barres - FR (doublage Clémence).mp4` (105,47 s, Metabase 0.65.6.1 FR, **thème sombre**, voix Clémence). Détail : `docs/RETEX.md` §18.
 
 | Fichier | Rôle |
 |---|---|

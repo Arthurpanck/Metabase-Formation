@@ -1,0 +1,151 @@
+{
+ "_doc": "Sous-titres FR fidèles à la voix anglaise d'origine (version sous-titrée), adaptés à l'écran FR (Metabase 0.65.6.1). repliques : {t, texte}, t = instant (s) dans la vidéo d'origine (début d'un segment de transcription_en.json). sous_titres : mêmes textes en [début, fin, texte] pour outils/montage/sous_titres.py (fin = début du suivant − 0,05 s ; dernier jusqu'à 40,0 s). Libellés entre « » = écran FR : « the orders model » = modèle « Commandes », « sum of Sales » = « Somme de Ventes », « pie » = « Camembert », « display » = onglet « Affichage ». Écart volontaire de la démo FR : « Unité de devise » sur « Euro » (l'original garde le dollar), signalé par « (ici en euros) ». « settings » = roue dentée sans libellé (ouvre « Options Camembert ») : « les paramètres », sans guillemets.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Comment créer un graphique en anneau en moins de 45 secondes."
+  },
+  {
+   "t": 4.26,
+   "texte": "Commençons par aller dans « Nouveau », « Question »,"
+  },
+  {
+   "t": 7.42,
+   "texte": "cliquons sur le modèle « Commandes »."
+  },
+  {
+   "t": 9.58,
+   "texte": "Pour « Résumer », faisons la « Somme de Ventes »,"
+  },
+  {
+   "t": 12.48,
+   "texte": "une colonne de regroupement : disons « Région »,"
+  },
+  {
+   "t": 15.26,
+   "texte": "et cliquons sur « Visualiser »."
+  },
+  {
+   "t": 16.8,
+   "texte": "Ensuite, en bas, sur « Visualisation »,"
+  },
+  {
+   "t": 18.88,
+   "texte": "et passons en « Camembert »."
+  },
+  {
+   "t": 21.02,
+   "texte": "Allons dans les paramètres,"
+  },
+  {
+   "t": 23.04,
+   "texte": "sous « Somme de Ventes »,"
+  },
+  {
+   "t": 24.56,
+   "texte": "passons en « Devise » (ici en euros),"
+  },
+  {
+   "t": 27.16,
+   "texte": "et mettons zéro décimale."
+  },
+  {
+   "t": 29.32,
+   "texte": "Ensuite, allons dans « Affichage »,"
+  },
+  {
+   "t": 32.0,
+   "texte": "affichons les libellés,"
+  },
+  {
+   "t": 33.26,
+   "texte": "et voilà un superbe graphique en anneau."
+  },
+  {
+   "t": 36.44,
+   "texte": "À bientôt !"
+  }
+ ],
+ "sous_titres": [
+  [
+   0.0,
+   4.21,
+   "Comment créer un graphique en anneau en moins de 45 secondes."
+  ],
+  [
+   4.26,
+   7.37,
+   "Commençons par aller dans « Nouveau », « Question »,"
+  ],
+  [
+   7.42,
+   9.53,
+   "cliquons sur le modèle « Commandes »."
+  ],
+  [
+   9.58,
+   12.43,
+   "Pour « Résumer », faisons la « Somme de Ventes »,"
+  ],
+  [
+   12.48,
+   15.21,
+   "une colonne de regroupement : disons « Région »,"
+  ],
+  [
+   15.26,
+   16.75,
+   "et cliquons sur « Visualiser »."
+  ],
+  [
+   16.8,
+   18.83,
+   "Ensuite, en bas, sur « Visualisation »,"
+  ],
+  [
+   18.88,
+   20.97,
+   "et passons en « Camembert »."
+  ],
+  [
+   21.02,
+   22.99,
+   "Allons dans les paramètres,"
+  ],
+  [
+   23.04,
+   24.51,
+   "sous « Somme de Ventes »,"
+  ],
+  [
+   24.56,
+   27.11,
+   "passons en « Devise » (ici en euros),"
+  ],
+  [
+   27.16,
+   29.27,
+   "et mettons zéro décimale."
+  ],
+  [
+   29.32,
+   31.95,
+   "Ensuite, allons dans « Affichage »,"
+  ],
+  [
+   32.0,
+   33.21,
+   "affichons les libellés,"
+  ],
+  [
+   33.26,
+   36.39,
+   "et voilà un superbe graphique en anneau."
+  ],
+  [
+   36.44,
+   40.0,
+   "À bientôt !"
+  ]
+ ]
+}

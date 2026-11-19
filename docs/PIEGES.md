@@ -177,7 +177,16 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
 | Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
 | Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |
-## Ajouts v11 (vidéo 008 « How to create better bar charts », thème sombre)
+## Ajouts v11 (premier short vertical, 010 « donut chart »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Vidéo d'origine verticale 1080×1920, fenêtre étroite et haute dans le cadre | navigateur filmé **en portrait** | mesurer la fenêtre (px du cadre) ; viewport au même rapport (ici 1000×1658 CSS), Xvfb plus haut (2400×2700) ; `montage.sortie: [1080, 1920]`, `fenetre_largeur`/`fenetre_haut` mesurés, `montage.fond` |
+| `detecter_zooms.py` : 0 zoom sur un short | outil prévu pour du 16:9 | différences d'images à 10 i/s + SIFT (sous-agent Analyse) ; zooms des shorts : départ rapide → `montage.zoom_courbe: "sortie"` |
+| Survol final figé sur son arrivée, infobulle jamais visible au montage | retard accumulé : `at(37.5)` rend la main tout de suite, deux ancres à 0,02 s d'écart → image figée | `M.recaler(0)` avant `anchor(0)` ; pour un survol tenu, imposer une durée **réelle** minimale avant l'ancre de fin |
+| Survol d'une part d'anneau sans infobulle | point visé dans le trou de l'anneau | rayon = 0,75 × demi-côté du plus grand `svg` du graphique, centre = libellé « Total » |
+| Logo de fin au mauvais motif, apparu d'un coup sur l'image | motif figé dans `composer.py`, logo dessiné dans l'image de fin | `fin_logo.motif` (relevé sur l'original), `fin_logo.logo_retard` / `logo_fondu` |
+| `comparer.py` écrase les vidéos verticales | vignettes 480×270 fixes | proportions de l'original (fait) |
+## Ajouts v12 (vidéo 008 « How to create better bar charts », thème sombre)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Original en thème sombre, prise en thème clair | `color-scheme` est une préférence **par utilisateur** (défaut `auto` = clair sous Xvfb), perdue avec le compte neuf | `"theme": "dark"` dans `config.json` : `nouvel_utilisateur.py` la pose avec une session du compte neuf (fait) |
