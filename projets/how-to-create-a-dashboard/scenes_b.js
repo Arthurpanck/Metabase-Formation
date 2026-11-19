@@ -51,6 +51,17 @@ module.exports = (M) => {
     anchor(t1);
     await sleep(350);
   }
+  /** défilement vertical du conteneur de la page (diagnostic) */
+  const defilement = () => P().evaluate(() => [...document.querySelectorAll('*')].filter(e => e.scrollTop > 0).map(e => (e.getAttribute('data-testid') || e.tagName) + ':' + Math.round(e.scrollTop)).join(' ') || '0');
+  /** remet la page en haut (en repassant en édition à 137,9, la grille défile seule de ≈ 85 px, en --debug comme en prise
+   *  réelle ; l'original reste en haut, et le titre glissé tout en haut serait caché sous l'en-tête). Le style
+   *  overflow-anchor:none posé avant n'y change rien (essai r3), il est inoffensif. */
+  const hautDePage = async () => {
+    const d = await P().evaluate(() => { const c = document.querySelector('[data-testid=dashboard-parameters-and-cards]');
+      const d = c ? c.scrollTop : 0; if (c && d) c.scrollTo({ top: 0, behavior: 'instant' }); return Math.round(d); });
+    if (d) await P().waitForFunction(() => !(document.querySelector('[data-testid=dashboard-parameters-and-cards]')?.scrollTop > 0), null, { timeout: 3000 }).catch(() => {});
+    return d;
+  };
   /** disposition (onglet affiché) : titre, x, y, l, h (px) */
   async function disposition() {
     const r = [];
@@ -130,7 +141,7 @@ module.exports = (M) => {
       // molette vers le bas (130,5 → 131,0)
       await at(130.5); anchor(130.5);
       for (let i = 0; i < 5; i++) { await page.mouse.wheel(0, 32); await sleep(M.DEBUG ? 30 : 90); }
-      anchor(131.0);
+      anchor(131.0); log('défilement', 'anchor(131.0', await defilement());
     },
 
     // 133,0 → 138,0 s — phrases 31-33 (« And when you save it, you can see this is the heading and this is the text… let's edit again »)
@@ -142,17 +153,25 @@ module.exports = (M) => {
       const modifier = page.getByLabel('Modifier le tableau de bord');
       await modifier.waitFor({ timeout: 20000 });
       await carte('titre 1').waitFor({ timeout: 15000 });
-      anchor(134.0); await shot('lecture');
+      anchor(134.0); await shot('lecture'); log('défilement', 'anchor(134.0', await defilement());
       const tb = await carte('titre 1').boundingBox();
-      await hoverAt(134.5, null, { xy: { x: tb.x + tb.width * 0.7, y: tb.y + tb.height * 0.45 }, dur: 0.4 });
+      // on contourne les graphiques par la droite : survolés pendant leur rendu, ils gardent une infobulle orpheline
+      const gl = await page.getByTestId('dashboard-grid').boundingBox();
+      await hoverAt(134.3, null, { xy: { x: gl.x + gl.width + 45, y: tb.y - 40 }, dur: 0.22 });
+      await hoverAt(134.6, null, { xy: { x: tb.x + tb.width * 0.7, y: tb.y + tb.height * 0.45 }, dur: 0.25 });
       const ligne = carte('titre 1').getByText('Ce tableau de bord porte sur les ventes');
       await hoverAt(135.6, ligne, { ox: 0.05, dur: 0.6 });              // original : sélection parasite du texte (non rejouée)
       await hoverAt(136.25, ligne, { ox: 0.6, dur: 0.55 });
+      // pas d'« ancrage du défilement » de Chromium quand l'en-tête d'édition s'insère au-dessus de la grille (sinon ≈ 85 px)
+      await page.addStyleTag({ content: '[data-testid=dashboard-parameters-and-cards]{overflow-anchor:none}' }).catch(() => {});
       await hoverAt(137.25, modifier, { dur: 0.8 });
       await clickAt(137.9, modifier, { dur: 0.1 });
       await sauver.waitFor({ timeout: 15000 });
+      const ecarts = [];                                                 // le défilement parasite arrive pendant le rendu
+      for (let i = 0; i < 12; i++) { ecarts.push(await hautDePage()); await sleep(40); }
       await carte(CUMUL).waitFor({ timeout: 15000 });
-      anchor(138.0); await shot('edition_2');
+      ecarts.push(await hautDePage()); log('défilement remis à 0 (édition) :', ecarts.join(','));
+      anchor(138.0); await shot('edition_2'); log('défilement', 'anchor(138.0', await defilement());
     },
 
     // 138,0 → 147,0 s — phrases 33-35 (« okay, and let's move them up here »)
@@ -160,18 +179,20 @@ module.exports = (M) => {
       const page = P();
       // carte titre repérée par son conteneur (pendant l'édition du titre, son texte est dans un champ : hasText échoue)
       const titre = cartes().filter({ has: page.getByTestId('editing-dashboard-heading-container') }).first();
+      log('défilement remis à 0 (avant glisser) :', await hautDePage());
       const hb = await titre.boundingBox();
       // prise par la marge BASSE de la carte titre : le texte du titre (h2) annule le glisser en 0.65 (sélection de texte)
       const de = { x: hb.x + hb.width * 0.76, y: hb.y + hb.height - 3 };
       await hoverAt(138.5, null, { xy: de, dur: 0.4 });
       const haut = (await carte(NB).boundingBox()).y;                    // 1re rangée de la grille
       await glisser(139.9, 140.9, de, { x: de.x, y: de.y - (hb.y - haut) });
-      log('après titre :', JSON.stringify(await disposition())); await shot('titre_en_haut');
+      log('après titre :', JSON.stringify(await disposition())); log('défilement après titre', await defilement()); await shot('titre_en_haut');
       const ct = carte('titre 1');
       const tb = await ct.boundingBox();
       const hb2 = await titre.boundingBox();
       // prise par la marge DROITE de la carte texte, près du bas visible (l'aperçu Markdown annule le glisser en 0.65)
-      const de2 = { x: tb.x + tb.width - 6, y: Math.min(tb.y + tb.height * 0.84, 870) };
+      // (au-dessus de la zone de la poignée de redimensionnement, 40 px du coin bas-droit, et dans la fenêtre)
+      const de2 = { x: tb.x + tb.width - 6, y: Math.min(tb.y + tb.height - 52, 860) };
       await hoverAt(141.8, null, { xy: de2, dur: 0.8 });
       await glisser(142.2, 143.9, de2, { x: de2.x + 10, y: de2.y - (tb.y - (hb2.y + hb2.height + 6)) });
       log('après texte :', JSON.stringify(await disposition())); await shot('texte_en_haut');
@@ -304,12 +325,21 @@ module.exports = (M) => {
       await cu.waitFor({ state: 'detached', timeout: 10000 });
       await page.getByText(/^Carte déplacée/).first().waitFor({ timeout: 10000 }).catch(() => {});
       anchor(208.75);
-      const offre = await carte(OFFRE).boundingBox();
-      await hoverAt(209.25, null, { xy: { x: offre.x + offre.width * 0.53, y: offre.y + offre.height * 0.45 }, dur: 0.4 });
+      await hoverAt(209.25, carte(OFFRE), { ox: 0.53, oy: 0.45, dur: 0.4 });   // box() attend la fin de la remontée d'« Offre »
       await at(209.7); anchor(209.7);
+      if (M.DEBUG) await sleep(500);
       log('DISPOSITION FINALE onglet 2 :', JSON.stringify(await disposition()));
       log('URL fin :', page.url());
       await shot('fin_partie_b');
+      if (process.env.DOC_B) {                 // documentation seulement (DOC_B=1) : grille exacte des 2 onglets après Sauvegarder
+        await page.getByRole('tab', { name: 'Onglet 1' }).click(); await sleep(1500); await shot('doc_onglet_1');
+        log('DOC onglet 1 (px) :', JSON.stringify(await disposition()));
+        await bouton('Sauvegarder').click(); await page.getByLabel('Modifier le tableau de bord').waitFor({ timeout: 20000 });
+        const id = page.url().match(/dashboard\/(\d+)/)[1];
+        const d = await api('GET', `/dashboard/${id}`);
+        log('DOC onglets :', JSON.stringify(d.tabs.map(t => [t.id, t.name, t.position])), 'width :', d.width);
+        for (const c of d.dashcards) log('DOC carte', JSON.stringify({ tab: c.dashboard_tab_id, card: c.card_id, col: c.col, row: c.row, size_x: c.size_x, size_y: c.size_y, vs: c.visualization_settings.text || c.visualization_settings.virtual_card?.display || '' }));
+      }
     },
   };
 };
