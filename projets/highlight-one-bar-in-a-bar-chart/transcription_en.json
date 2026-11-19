@@ -1,0 +1,3348 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.22,
+   "text": " Hey folks, I'm Alex from Metabase and today I want to show you how to highlight just a",
+   "words": [
+    [
+     0.0,
+     0.82,
+     " Hey"
+    ],
+    [
+     0.82,
+     1.08,
+     " folks,"
+    ],
+    [
+     1.34,
+     1.6,
+     " I'm"
+    ],
+    [
+     1.6,
+     1.84,
+     " Alex"
+    ],
+    [
+     1.84,
+     2.06,
+     " from"
+    ],
+    [
+     2.06,
+     2.3,
+     " Metabase"
+    ],
+    [
+     2.3,
+     2.8,
+     " and"
+    ],
+    [
+     2.8,
+     3.1,
+     " today"
+    ],
+    [
+     3.1,
+     3.22,
+     " I"
+    ],
+    [
+     3.22,
+     3.32,
+     " want"
+    ],
+    [
+     3.32,
+     3.42,
+     " to"
+    ],
+    [
+     3.42,
+     3.64,
+     " show"
+    ],
+    [
+     3.64,
+     3.94,
+     " you"
+    ],
+    [
+     3.94,
+     4.32,
+     " how"
+    ],
+    [
+     4.32,
+     4.48,
+     " to"
+    ],
+    [
+     4.48,
+     4.76,
+     " highlight"
+    ],
+    [
+     4.76,
+     5.02,
+     " just"
+    ],
+    [
+     5.02,
+     5.22,
+     " a"
+    ]
+   ]
+  },
+  {
+   "start": 5.22,
+   "end": 7.68,
+   "text": " single bar on your bar chart, like what you see on the screen.",
+   "words": [
+    [
+     5.22,
+     5.48,
+     " single"
+    ],
+    [
+     5.48,
+     5.78,
+     " bar"
+    ],
+    [
+     5.78,
+     6.0,
+     " on"
+    ],
+    [
+     6.0,
+     6.14,
+     " your"
+    ],
+    [
+     6.14,
+     6.3,
+     " bar"
+    ],
+    [
+     6.3,
+     6.56,
+     " chart,"
+    ],
+    [
+     6.84,
+     6.94,
+     " like"
+    ],
+    [
+     6.94,
+     7.04,
+     " what"
+    ],
+    [
+     7.04,
+     7.14,
+     " you"
+    ],
+    [
+     7.14,
+     7.26,
+     " see"
+    ],
+    [
+     7.26,
+     7.38,
+     " on"
+    ],
+    [
+     7.38,
+     7.48,
+     " the"
+    ],
+    [
+     7.48,
+     7.68,
+     " screen."
+    ]
+   ]
+  },
+  {
+   "start": 8.12,
+   "end": 12.3,
+   "text": " This can be useful when you want to draw the audience's attention to a specific part of",
+   "words": [
+    [
+     8.12,
+     8.28,
+     " This"
+    ],
+    [
+     8.28,
+     8.42,
+     " can"
+    ],
+    [
+     8.42,
+     8.56,
+     " be"
+    ],
+    [
+     8.56,
+     8.92,
+     " useful"
+    ],
+    [
+     8.92,
+     9.26,
+     " when"
+    ],
+    [
+     9.26,
+     9.38,
+     " you"
+    ],
+    [
+     9.38,
+     9.56,
+     " want"
+    ],
+    [
+     9.56,
+     9.7,
+     " to"
+    ],
+    [
+     9.7,
+     9.98,
+     " draw"
+    ],
+    [
+     9.98,
+     10.16,
+     " the"
+    ],
+    [
+     10.16,
+     10.66,
+     " audience's"
+    ],
+    [
+     10.66,
+     10.96,
+     " attention"
+    ],
+    [
+     10.96,
+     11.5,
+     " to"
+    ],
+    [
+     11.5,
+     11.6,
+     " a"
+    ],
+    [
+     11.6,
+     11.88,
+     " specific"
+    ],
+    [
+     11.88,
+     12.18,
+     " part"
+    ],
+    [
+     12.18,
+     12.3,
+     " of"
+    ]
+   ]
+  },
+  {
+   "start": 12.3,
+   "end": 12.68,
+   "text": " your chart.",
+   "words": [
+    [
+     12.3,
+     12.42,
+     " your"
+    ],
+    [
+     12.42,
+     12.68,
+     " chart."
+    ]
+   ]
+  },
+  {
+   "start": 12.84,
+   "end": 16.02,
+   "text": " For example, here I immediately look at Gizmos.",
+   "words": [
+    [
+     12.84,
+     12.94,
+     " For"
+    ],
+    [
+     12.94,
+     13.16,
+     " example,"
+    ],
+    [
+     13.24,
+     13.6,
+     " here"
+    ],
+    [
+     13.6,
+     14.1,
+     " I"
+    ],
+    [
+     14.1,
+     14.52,
+     " immediately"
+    ],
+    [
+     14.52,
+     14.94,
+     " look"
+    ],
+    [
+     14.94,
+     15.42,
+     " at"
+    ],
+    [
+     15.42,
+     16.02,
+     " Gizmos."
+    ]
+   ]
+  },
+  {
+   "start": 17.06,
+   "end": 21.28,
+   "text": " So I'm going to show you how to create this exact chart in Metabase's sample database.",
+   "words": [
+    [
+     17.06,
+     17.2,
+     " So"
+    ],
+    [
+     17.2,
+     17.42,
+     " I'm"
+    ],
+    [
+     17.42,
+     17.56,
+     " going"
+    ],
+    [
+     17.56,
+     17.72,
+     " to"
+    ],
+    [
+     17.72,
+     18.04,
+     " show"
+    ],
+    [
+     18.04,
+     18.18,
+     " you"
+    ],
+    [
+     18.18,
+     18.32,
+     " how"
+    ],
+    [
+     18.32,
+     18.46,
+     " to"
+    ],
+    [
+     18.46,
+     18.72,
+     " create"
+    ],
+    [
+     18.72,
+     18.94,
+     " this"
+    ],
+    [
+     18.94,
+     19.24,
+     " exact"
+    ],
+    [
+     19.24,
+     19.64,
+     " chart"
+    ],
+    [
+     19.64,
+     20.06,
+     " in"
+    ],
+    [
+     20.06,
+     20.62,
+     " Metabase's"
+    ],
+    [
+     20.62,
+     20.88,
+     " sample"
+    ],
+    [
+     20.88,
+     21.28,
+     " database."
+    ]
+   ]
+  },
+  {
+   "start": 21.58,
+   "end": 26.0,
+   "text": " This is count of products by category with one of the categories highlighted.",
+   "words": [
+    [
+     21.58,
+     21.84,
+     " This"
+    ],
+    [
+     21.84,
+     22.24,
+     " is"
+    ],
+    [
+     22.24,
+     22.68,
+     " count"
+    ],
+    [
+     22.68,
+     22.88,
+     " of"
+    ],
+    [
+     22.88,
+     23.32,
+     " products"
+    ],
+    [
+     23.32,
+     23.7,
+     " by"
+    ],
+    [
+     23.7,
+     24.2,
+     " category"
+    ],
+    [
+     24.2,
+     24.66,
+     " with"
+    ],
+    [
+     24.66,
+     24.84,
+     " one"
+    ],
+    [
+     24.84,
+     24.96,
+     " of"
+    ],
+    [
+     24.96,
+     25.08,
+     " the"
+    ],
+    [
+     25.08,
+     25.48,
+     " categories"
+    ],
+    [
+     25.48,
+     26.0,
+     " highlighted."
+    ]
+   ]
+  },
+  {
+   "start": 26.599999999999998,
+   "end": 33.4,
+   "text": " So I'm going to start a new question and I'm going to use the products table from the sample",
+   "words": [
+    [
+     26.599999999999998,
+     27.1,
+     " So"
+    ],
+    [
+     27.1,
+     27.24,
+     " I'm"
+    ],
+    [
+     27.24,
+     27.34,
+     " going"
+    ],
+    [
+     27.34,
+     27.46,
+     " to"
+    ],
+    [
+     27.46,
+     27.7,
+     " start"
+    ],
+    [
+     27.7,
+     27.86,
+     " a"
+    ],
+    [
+     27.86,
+     28.0,
+     " new"
+    ],
+    [
+     28.0,
+     28.44,
+     " question"
+    ],
+    [
+     28.44,
+     30.26,
+     " and"
+    ],
+    [
+     30.26,
+     30.96,
+     " I'm"
+    ],
+    [
+     30.96,
+     31.06,
+     " going"
+    ],
+    [
+     31.06,
+     31.18,
+     " to"
+    ],
+    [
+     31.18,
+     31.4,
+     " use"
+    ],
+    [
+     31.4,
+     31.76,
+     " the"
+    ],
+    [
+     31.76,
+     32.2,
+     " products"
+    ],
+    [
+     32.2,
+     32.62,
+     " table"
+    ],
+    [
+     32.62,
+     33.0,
+     " from"
+    ],
+    [
+     33.0,
+     33.16,
+     " the"
+    ],
+    [
+     33.16,
+     33.4,
+     " sample"
+    ]
+   ]
+  },
+  {
+   "start": 33.4,
+   "end": 38.7,
+   "text": " database and first I'm just going to do count by category.",
+   "words": [
+    [
+     33.4,
+     33.8,
+     " database"
+    ],
+    [
+     33.8,
+     35.14,
+     " and"
+    ],
+    [
+     35.14,
+     35.46,
+     " first"
+    ],
+    [
+     35.46,
+     35.74,
+     " I'm"
+    ],
+    [
+     35.74,
+     35.88,
+     " just"
+    ],
+    [
+     35.88,
+     36.04,
+     " going"
+    ],
+    [
+     36.04,
+     36.26,
+     " to"
+    ],
+    [
+     36.26,
+     36.42,
+     " do"
+    ],
+    [
+     36.42,
+     36.9,
+     " count"
+    ],
+    [
+     36.9,
+     38.06,
+     " by"
+    ],
+    [
+     38.06,
+     38.7,
+     " category."
+    ]
+   ]
+  },
+  {
+   "start": 40.16,
+   "end": 45.64,
+   "text": " If I click visualize, Metabase will create a bar chart for me, but all the bars are the",
+   "words": [
+    [
+     40.16,
+     40.66,
+     " If"
+    ],
+    [
+     40.66,
+     40.8,
+     " I"
+    ],
+    [
+     40.8,
+     41.02,
+     " click"
+    ],
+    [
+     41.02,
+     41.56,
+     " visualize,"
+    ],
+    [
+     42.36,
+     42.54,
+     " Metabase"
+    ],
+    [
+     42.54,
+     42.84,
+     " will"
+    ],
+    [
+     42.84,
+     43.18,
+     " create"
+    ],
+    [
+     43.18,
+     43.54,
+     " a"
+    ],
+    [
+     43.54,
+     43.68,
+     " bar"
+    ],
+    [
+     43.68,
+     43.9,
+     " chart"
+    ],
+    [
+     43.9,
+     44.14,
+     " for"
+    ],
+    [
+     44.14,
+     44.34,
+     " me,"
+    ],
+    [
+     44.46,
+     44.66,
+     " but"
+    ],
+    [
+     44.66,
+     44.92,
+     " all"
+    ],
+    [
+     44.92,
+     45.04,
+     " the"
+    ],
+    [
+     45.04,
+     45.3,
+     " bars"
+    ],
+    [
+     45.3,
+     45.48,
+     " are"
+    ],
+    [
+     45.48,
+     45.64,
+     " the"
+    ]
+   ]
+  },
+  {
+   "start": 45.64,
+   "end": 46.12,
+   "text": " same color.",
+   "words": [
+    [
+     45.64,
+     45.84,
+     " same"
+    ],
+    [
+     45.84,
+     46.12,
+     " color."
+    ]
+   ]
+  },
+  {
+   "start": 47.4,
+   "end": 53.78,
+   "text": " If I go to the results tab for this question, I see that I have the category column and",
+   "words": [
+    [
+     47.4,
+     47.66,
+     " If"
+    ],
+    [
+     47.66,
+     47.82,
+     " I"
+    ],
+    [
+     47.82,
+     48.02,
+     " go"
+    ],
+    [
+     48.02,
+     48.34,
+     " to"
+    ],
+    [
+     48.34,
+     48.54,
+     " the"
+    ],
+    [
+     48.54,
+     48.88,
+     " results"
+    ],
+    [
+     48.88,
+     49.32,
+     " tab"
+    ],
+    [
+     49.32,
+     49.86,
+     " for"
+    ],
+    [
+     49.86,
+     50.62,
+     " this"
+    ],
+    [
+     50.62,
+     51.22,
+     " question,"
+    ],
+    [
+     51.54,
+     51.78,
+     " I"
+    ],
+    [
+     51.78,
+     51.92,
+     " see"
+    ],
+    [
+     51.92,
+     52.04,
+     " that"
+    ],
+    [
+     52.04,
+     52.18,
+     " I"
+    ],
+    [
+     52.18,
+     52.38,
+     " have"
+    ],
+    [
+     52.38,
+     52.54,
+     " the"
+    ],
+    [
+     52.54,
+     52.9,
+     " category"
+    ],
+    [
+     52.9,
+     53.36,
+     " column"
+    ],
+    [
+     53.36,
+     53.78,
+     " and"
+    ]
+   ]
+  },
+  {
+   "start": 53.78,
+   "end": 55.78,
+   "text": " then I have a single series for count.",
+   "words": [
+    [
+     53.78,
+     53.9,
+     " then"
+    ],
+    [
+     53.9,
+     54.0,
+     " I"
+    ],
+    [
+     54.0,
+     54.18,
+     " have"
+    ],
+    [
+     54.18,
+     54.34,
+     " a"
+    ],
+    [
+     54.34,
+     54.64,
+     " single"
+    ],
+    [
+     54.64,
+     54.94,
+     " series"
+    ],
+    [
+     54.94,
+     55.5,
+     " for"
+    ],
+    [
+     55.5,
+     55.78,
+     " count."
+    ]
+   ]
+  },
+  {
+   "start": 56.96,
+   "end": 63.04,
+   "text": " And the key insight here is that Metabase will use a single color for an entire series.",
+   "words": [
+    [
+     56.96,
+     57.3,
+     " And"
+    ],
+    [
+     57.3,
+     57.5,
+     " the"
+    ],
+    [
+     57.5,
+     57.68,
+     " key"
+    ],
+    [
+     57.68,
+     58.06,
+     " insight"
+    ],
+    [
+     58.06,
+     58.46,
+     " here"
+    ],
+    [
+     58.46,
+     58.78,
+     " is"
+    ],
+    [
+     58.78,
+     59.2,
+     " that"
+    ],
+    [
+     59.2,
+     59.66,
+     " Metabase"
+    ],
+    [
+     59.66,
+     60.0,
+     " will"
+    ],
+    [
+     60.0,
+     60.42,
+     " use"
+    ],
+    [
+     60.42,
+     60.78,
+     " a"
+    ],
+    [
+     60.78,
+     61.2,
+     " single"
+    ],
+    [
+     61.2,
+     61.46,
+     " color"
+    ],
+    [
+     61.46,
+     61.98,
+     " for"
+    ],
+    [
+     61.98,
+     62.26,
+     " an"
+    ],
+    [
+     62.26,
+     62.62,
+     " entire"
+    ],
+    [
+     62.62,
+     63.04,
+     " series."
+    ]
+   ]
+  },
+  {
+   "start": 63.62,
+   "end": 67.0,
+   "text": " So if you have one series, you will have one color.",
+   "words": [
+    [
+     63.62,
+     64.18,
+     " So"
+    ],
+    [
+     64.18,
+     64.34,
+     " if"
+    ],
+    [
+     64.34,
+     64.46,
+     " you"
+    ],
+    [
+     64.46,
+     64.68,
+     " have"
+    ],
+    [
+     64.68,
+     65.18,
+     " one"
+    ],
+    [
+     65.18,
+     65.5,
+     " series,"
+    ],
+    [
+     65.6,
+     65.82,
+     " you"
+    ],
+    [
+     65.82,
+     65.96,
+     " will"
+    ],
+    [
+     65.96,
+     66.26,
+     " have"
+    ],
+    [
+     66.26,
+     66.7,
+     " one"
+    ],
+    [
+     66.7,
+     67.0,
+     " color."
+    ]
+   ]
+  },
+  {
+   "start": 67.86,
+   "end": 72.78,
+   "text": " So if you want to have multiple colors on your chart, you need to have multiple series.",
+   "words": [
+    [
+     67.86,
+     67.96,
+     " So"
+    ],
+    [
+     67.96,
+     68.12,
+     " if"
+    ],
+    [
+     68.12,
+     68.24,
+     " you"
+    ],
+    [
+     68.24,
+     68.36,
+     " want"
+    ],
+    [
+     68.36,
+     68.5,
+     " to"
+    ],
+    [
+     68.5,
+     68.96,
+     " have"
+    ],
+    [
+     68.96,
+     69.66,
+     " multiple"
+    ],
+    [
+     69.66,
+     70.12,
+     " colors"
+    ],
+    [
+     70.12,
+     70.32,
+     " on"
+    ],
+    [
+     70.32,
+     70.46,
+     " your"
+    ],
+    [
+     70.46,
+     70.82,
+     " chart,"
+    ],
+    [
+     71.12,
+     71.36,
+     " you"
+    ],
+    [
+     71.36,
+     71.5,
+     " need"
+    ],
+    [
+     71.5,
+     71.6,
+     " to"
+    ],
+    [
+     71.6,
+     71.92,
+     " have"
+    ],
+    [
+     71.92,
+     72.38,
+     " multiple"
+    ],
+    [
+     72.38,
+     72.78,
+     " series."
+    ]
+   ]
+  },
+  {
+   "start": 74.18,
+   "end": 80.32,
+   "text": " So what I'm going to do is to create two more series, one that has just the count",
+   "words": [
+    [
+     73.9,
+     74.2,
+     " So"
+    ],
+    [
+     74.2,
+     74.32,
+     " what"
+    ],
+    [
+     74.32,
+     74.48,
+     " I'm"
+    ],
+    [
+     74.48,
+     74.56,
+     " going"
+    ],
+    [
+     74.56,
+     74.7,
+     " to"
+    ],
+    [
+     74.7,
+     74.98,
+     " do"
+    ],
+    [
+     74.98,
+     75.36,
+     " is"
+    ],
+    [
+     75.36,
+     75.52,
+     " to"
+    ],
+    [
+     75.52,
+     75.94,
+     " create"
+    ],
+    [
+     75.94,
+     76.46,
+     " two"
+    ],
+    [
+     76.46,
+     76.68,
+     " more"
+    ],
+    [
+     76.68,
+     77.08,
+     " series,"
+    ],
+    [
+     77.3,
+     77.64,
+     " one"
+    ],
+    [
+     77.64,
+     78.36,
+     " that"
+    ],
+    [
+     78.36,
+     79.14,
+     " has"
+    ],
+    [
+     79.14,
+     79.82,
+     " just"
+    ],
+    [
+     79.82,
+     80.02,
+     " the"
+    ],
+    [
+     80.02,
+     80.32,
+     " count"
+    ]
+   ]
+  },
+  {
+   "start": 80.32,
+   "end": 85.94,
+   "text": " for my important category and this will be one color and another series that has counts",
+   "words": [
+    [
+     80.32,
+     80.54,
+     " for"
+    ],
+    [
+     80.54,
+     80.72,
+     " my"
+    ],
+    [
+     80.72,
+     81.1,
+     " important"
+    ],
+    [
+     81.1,
+     81.62,
+     " category"
+    ],
+    [
+     81.62,
+     82.32,
+     " and"
+    ],
+    [
+     82.32,
+     82.44,
+     " this"
+    ],
+    [
+     82.44,
+     82.62,
+     " will"
+    ],
+    [
+     82.62,
+     82.76,
+     " be"
+    ],
+    [
+     82.76,
+     82.96,
+     " one"
+    ],
+    [
+     82.96,
+     83.26,
+     " color"
+    ],
+    [
+     83.26,
+     83.96,
+     " and"
+    ],
+    [
+     83.96,
+     84.3,
+     " another"
+    ],
+    [
+     84.3,
+     84.62,
+     " series"
+    ],
+    [
+     84.62,
+     85.2,
+     " that"
+    ],
+    [
+     85.2,
+     85.56,
+     " has"
+    ],
+    [
+     85.56,
+     85.94,
+     " counts"
+    ]
+   ]
+  },
+  {
+   "start": 85.94,
+   "end": 88.62,
+   "text": " for all other categories, which will be another color.",
+   "words": [
+    [
+     85.94,
+     86.24,
+     " for"
+    ],
+    [
+     86.24,
+     86.5,
+     " all"
+    ],
+    [
+     86.5,
+     86.78,
+     " other"
+    ],
+    [
+     86.78,
+     87.26,
+     " categories,"
+    ],
+    [
+     87.26,
+     87.74,
+     " which"
+    ],
+    [
+     87.74,
+     87.9,
+     " will"
+    ],
+    [
+     87.9,
+     88.02,
+     " be"
+    ],
+    [
+     88.02,
+     88.28,
+     " another"
+    ],
+    [
+     88.28,
+     88.62,
+     " color."
+    ]
+   ]
+  },
+  {
+   "start": 90.26,
+   "end": 92.98,
+   "text": " So I'm going to go back to the editor and add an aggregation.",
+   "words": [
+    [
+     90.26,
+     90.28,
+     " So"
+    ],
+    [
+     90.28,
+     90.48,
+     " I'm"
+    ],
+    [
+     90.48,
+     90.5,
+     " going"
+    ],
+    [
+     90.5,
+     90.64,
+     " to"
+    ],
+    [
+     90.64,
+     90.74,
+     " go"
+    ],
+    [
+     90.74,
+     90.9,
+     " back"
+    ],
+    [
+     90.9,
+     91.04,
+     " to"
+    ],
+    [
+     91.04,
+     91.2,
+     " the"
+    ],
+    [
+     91.2,
+     91.48,
+     " editor"
+    ],
+    [
+     91.48,
+     91.92,
+     " and"
+    ],
+    [
+     91.92,
+     92.28,
+     " add"
+    ],
+    [
+     92.28,
+     92.48,
+     " an"
+    ],
+    [
+     92.48,
+     92.98,
+     " aggregation."
+    ]
+   ]
+  },
+  {
+   "start": 94.12,
+   "end": 100.34,
+   "text": " I'm going to use a custom expression, count if, because I want to count products if the",
+   "words": [
+    [
+     94.12,
+     94.14,
+     " I'm"
+    ],
+    [
+     94.14,
+     94.2,
+     " going"
+    ],
+    [
+     94.2,
+     94.3,
+     " to"
+    ],
+    [
+     94.3,
+     94.46,
+     " use"
+    ],
+    [
+     94.46,
+     94.6,
+     " a"
+    ],
+    [
+     94.6,
+     94.94,
+     " custom"
+    ],
+    [
+     94.94,
+     95.56,
+     " expression,"
+    ],
+    [
+     96.08,
+     96.2,
+     " count"
+    ],
+    [
+     96.2,
+     96.56,
+     " if,"
+    ],
+    [
+     96.76,
+     97.08,
+     " because"
+    ],
+    [
+     97.08,
+     97.24,
+     " I"
+    ],
+    [
+     97.24,
+     97.5,
+     " want"
+    ],
+    [
+     97.5,
+     97.9,
+     " to"
+    ],
+    [
+     97.9,
+     98.72,
+     " count"
+    ],
+    [
+     98.72,
+     99.68,
+     " products"
+    ],
+    [
+     99.68,
+     100.12,
+     " if"
+    ],
+    [
+     100.12,
+     100.34,
+     " the"
+    ]
+   ]
+  },
+  {
+   "start": 100.34,
+   "end": 103.14,
+   "text": " category is equal to whatever I want.",
+   "words": [
+    [
+     100.34,
+     100.8,
+     " category"
+    ],
+    [
+     100.8,
+     101.06,
+     " is"
+    ],
+    [
+     101.06,
+     101.4,
+     " equal"
+    ],
+    [
+     101.4,
+     101.78,
+     " to"
+    ],
+    [
+     101.78,
+     102.22,
+     " whatever"
+    ],
+    [
+     102.22,
+     102.72,
+     " I"
+    ],
+    [
+     102.72,
+     103.14,
+     " want."
+    ]
+   ]
+  },
+  {
+   "start": 103.14,
+   "end": 111.36,
+   "text": " So if the category equals to say gizmo and I'm going to call it gizmos.",
+   "words": [
+    [
+     103.14,
+     103.44,
+     " So"
+    ],
+    [
+     103.44,
+     104.14,
+     " if"
+    ],
+    [
+     104.14,
+     104.36,
+     " the"
+    ],
+    [
+     104.36,
+     104.86,
+     " category"
+    ],
+    [
+     104.86,
+     105.8,
+     " equals"
+    ],
+    [
+     105.8,
+     106.38,
+     " to"
+    ],
+    [
+     106.38,
+     106.76,
+     " say"
+    ],
+    [
+     106.76,
+     107.5,
+     " gizmo"
+    ],
+    [
+     107.5,
+     110.16,
+     " and"
+    ],
+    [
+     110.16,
+     110.36,
+     " I'm"
+    ],
+    [
+     110.36,
+     110.42,
+     " going"
+    ],
+    [
+     110.42,
+     110.54,
+     " to"
+    ],
+    [
+     110.54,
+     110.74,
+     " call"
+    ],
+    [
+     110.74,
+     110.92,
+     " it"
+    ],
+    [
+     110.92,
+     111.36,
+     " gizmos."
+    ]
+   ]
+  },
+  {
+   "start": 113.46,
+   "end": 122.84,
+   "text": " And then I'm going to add another aggregation again, count if category is not equal to gizmo.",
+   "words": [
+    [
+     113.46,
+     113.54,
+     " And"
+    ],
+    [
+     113.54,
+     113.66,
+     " then"
+    ],
+    [
+     113.66,
+     113.84,
+     " I'm"
+    ],
+    [
+     113.84,
+     113.92,
+     " going"
+    ],
+    [
+     113.92,
+     114.06,
+     " to"
+    ],
+    [
+     114.06,
+     114.36,
+     " add"
+    ],
+    [
+     114.36,
+     114.78,
+     " another"
+    ],
+    [
+     114.78,
+     115.48,
+     " aggregation"
+    ],
+    [
+     115.48,
+     116.8,
+     " again,"
+    ],
+    [
+     117.24,
+     117.38,
+     " count"
+    ],
+    [
+     117.38,
+     117.82,
+     " if"
+    ],
+    [
+     117.82,
+     119.12,
+     " category"
+    ],
+    [
+     119.12,
+     120.1,
+     " is"
+    ],
+    [
+     120.1,
+     120.66,
+     " not"
+    ],
+    [
+     120.66,
+     121.1,
+     " equal"
+    ],
+    [
+     121.1,
+     122.22,
+     " to"
+    ],
+    [
+     122.22,
+     122.84,
+     " gizmo."
+    ]
+   ]
+  },
+  {
+   "start": 125.84,
+   "end": 129.26,
+   "text": " And I'll call it not gizmos.",
+   "words": [
+    [
+     125.84,
+     126.72,
+     " And"
+    ],
+    [
+     126.72,
+     126.98,
+     " I'll"
+    ],
+    [
+     126.98,
+     127.26,
+     " call"
+    ],
+    [
+     127.26,
+     127.48,
+     " it"
+    ],
+    [
+     127.48,
+     127.9,
+     " not"
+    ],
+    [
+     127.9,
+     129.26,
+     " gizmos."
+    ]
+   ]
+  },
+  {
+   "start": 130.6,
+   "end": 137.46,
+   "text": " So if I go back to Visualize, I see that now I have a series, gizmos, that has zeros everywhere",
+   "words": [
+    [
+     130.6,
+     131.26,
+     " So"
+    ],
+    [
+     131.26,
+     131.44,
+     " if"
+    ],
+    [
+     131.44,
+     131.58,
+     " I"
+    ],
+    [
+     131.58,
+     131.72,
+     " go"
+    ],
+    [
+     131.72,
+     131.92,
+     " back"
+    ],
+    [
+     131.92,
+     132.12,
+     " to"
+    ],
+    [
+     132.12,
+     132.68,
+     " Visualize,"
+    ],
+    [
+     132.98,
+     133.34,
+     " I"
+    ],
+    [
+     133.34,
+     133.54,
+     " see"
+    ],
+    [
+     133.54,
+     133.7,
+     " that"
+    ],
+    [
+     133.7,
+     133.9,
+     " now"
+    ],
+    [
+     133.9,
+     134.02,
+     " I"
+    ],
+    [
+     134.02,
+     134.2,
+     " have"
+    ],
+    [
+     134.2,
+     134.82,
+     " a"
+    ],
+    [
+     134.82,
+     134.82,
+     " series,"
+    ],
+    [
+     135.3,
+     135.56,
+     " gizmos,"
+    ],
+    [
+     135.78,
+     136.12,
+     " that"
+    ],
+    [
+     136.12,
+     136.56,
+     " has"
+    ],
+    [
+     136.56,
+     136.94,
+     " zeros"
+    ],
+    [
+     136.94,
+     137.46,
+     " everywhere"
+    ]
+   ]
+  },
+  {
+   "start": 137.46,
+   "end": 143.64,
+   "text": " except for my important category and another series which has all other counts except for",
+   "words": [
+    [
+     137.46,
+     138.1,
+     " except"
+    ],
+    [
+     138.1,
+     138.36,
+     " for"
+    ],
+    [
+     138.36,
+     138.52,
+     " my"
+    ],
+    [
+     138.52,
+     138.8,
+     " important"
+    ],
+    [
+     138.8,
+     139.34,
+     " category"
+    ],
+    [
+     139.34,
+     140.04,
+     " and"
+    ],
+    [
+     140.04,
+     140.36,
+     " another"
+    ],
+    [
+     140.36,
+     140.66,
+     " series"
+    ],
+    [
+     140.66,
+     141.08,
+     " which"
+    ],
+    [
+     141.08,
+     141.58,
+     " has"
+    ],
+    [
+     141.58,
+     142.02,
+     " all"
+    ],
+    [
+     142.02,
+     142.32,
+     " other"
+    ],
+    [
+     142.32,
+     142.68,
+     " counts"
+    ],
+    [
+     142.68,
+     143.24,
+     " except"
+    ],
+    [
+     143.24,
+     143.64,
+     " for"
+    ]
+   ]
+  },
+  {
+   "start": 143.64,
+   "end": 144.74,
+   "text": " my important category.",
+   "words": [
+    [
+     143.64,
+     143.84,
+     " my"
+    ],
+    [
+     143.84,
+     144.16,
+     " important"
+    ],
+    [
+     144.16,
+     144.74,
+     " category."
+    ]
+   ]
+  },
+  {
+   "start": 145.64,
+   "end": 151.54,
+   "text": " Stacked together, these two give me the entire count, but I separated those into two series.",
+   "words": [
+    [
+     145.64,
+     145.76,
+     " Stacked"
+    ],
+    [
+     145.76,
+     146.24,
+     " together,"
+    ],
+    [
+     146.46,
+     146.64,
+     " these"
+    ],
+    [
+     146.64,
+     147.46,
+     " two"
+    ],
+    [
+     147.46,
+     147.92,
+     " give"
+    ],
+    [
+     147.92,
+     148.12,
+     " me"
+    ],
+    [
+     148.12,
+     148.28,
+     " the"
+    ],
+    [
+     148.28,
+     148.66,
+     " entire"
+    ],
+    [
+     148.66,
+     149.06,
+     " count,"
+    ],
+    [
+     149.48,
+     149.66,
+     " but"
+    ],
+    [
+     149.66,
+     149.86,
+     " I"
+    ],
+    [
+     149.86,
+     150.22,
+     " separated"
+    ],
+    [
+     150.22,
+     150.64,
+     " those"
+    ],
+    [
+     150.64,
+     150.96,
+     " into"
+    ],
+    [
+     150.96,
+     151.18,
+     " two"
+    ],
+    [
+     151.18,
+     151.54,
+     " series."
+    ]
+   ]
+  },
+  {
+   "start": 152.35999999999999,
+   "end": 160.08,
+   "text": " If I go to Visualization tab, it doesn't look too pretty yet, but I'm going to go to",
+   "words": [
+    [
+     152.35999999999999,
+     152.88,
+     " If"
+    ],
+    [
+     152.88,
+     153.14,
+     " I"
+    ],
+    [
+     153.14,
+     153.76,
+     " go"
+    ],
+    [
+     153.76,
+     154.18,
+     " to"
+    ],
+    [
+     154.18,
+     155.1,
+     " Visualization"
+    ],
+    [
+     155.1,
+     155.46,
+     " tab,"
+    ],
+    [
+     156.0,
+     156.2,
+     " it"
+    ],
+    [
+     156.2,
+     156.52,
+     " doesn't"
+    ],
+    [
+     156.52,
+     157.08,
+     " look"
+    ],
+    [
+     157.08,
+     157.32,
+     " too"
+    ],
+    [
+     157.32,
+     157.56,
+     " pretty"
+    ],
+    [
+     157.56,
+     158.02,
+     " yet,"
+    ],
+    [
+     158.2,
+     159.02,
+     " but"
+    ],
+    [
+     159.02,
+     159.62,
+     " I'm"
+    ],
+    [
+     159.62,
+     159.72,
+     " going"
+    ],
+    [
+     159.72,
+     159.92,
+     " to"
+    ],
+    [
+     159.92,
+     159.92,
+     " go"
+    ],
+    [
+     159.92,
+     160.08,
+     " to"
+    ]
+   ]
+  },
+  {
+   "start": 160.08,
+   "end": 163.08,
+   "text": " Settings and I'm going to remove this count.",
+   "words": [
+    [
+     160.08,
+     160.42,
+     " Settings"
+    ],
+    [
+     160.42,
+     161.28,
+     " and"
+    ],
+    [
+     161.28,
+     161.66,
+     " I'm"
+    ],
+    [
+     161.66,
+     161.78,
+     " going"
+    ],
+    [
+     161.78,
+     161.96,
+     " to"
+    ],
+    [
+     161.96,
+     162.38,
+     " remove"
+    ],
+    [
+     162.38,
+     162.74,
+     " this"
+    ],
+    [
+     162.74,
+     163.08,
+     " count."
+    ]
+   ]
+  },
+  {
+   "start": 163.3,
+   "end": 165.82,
+   "text": " This is the total count of all categories.",
+   "words": [
+    [
+     163.3,
+     163.42,
+     " This"
+    ],
+    [
+     163.42,
+     163.62,
+     " is"
+    ],
+    [
+     163.62,
+     163.88,
+     " the"
+    ],
+    [
+     163.88,
+     164.3,
+     " total"
+    ],
+    [
+     164.3,
+     164.62,
+     " count"
+    ],
+    [
+     164.62,
+     165.1,
+     " of"
+    ],
+    [
+     165.1,
+     165.42,
+     " all"
+    ],
+    [
+     165.42,
+     165.82,
+     " categories."
+    ]
+   ]
+  },
+  {
+   "start": 165.98,
+   "end": 166.76,
+   "text": " I don't want it.",
+   "words": [
+    [
+     165.98,
+     166.2,
+     " I"
+    ],
+    [
+     166.2,
+     166.4,
+     " don't"
+    ],
+    [
+     166.4,
+     166.58,
+     " want"
+    ],
+    [
+     166.58,
+     166.76,
+     " it."
+    ]
+   ]
+  },
+  {
+   "start": 167.06,
+   "end": 171.64,
+   "text": " I want my count separated into two different pieces, so I'm going to remove the count.",
+   "words": [
+    [
+     167.06,
+     167.26,
+     " I"
+    ],
+    [
+     167.26,
+     167.5,
+     " want"
+    ],
+    [
+     167.5,
+     167.72,
+     " my"
+    ],
+    [
+     167.72,
+     167.96,
+     " count"
+    ],
+    [
+     167.96,
+     168.5,
+     " separated"
+    ],
+    [
+     168.5,
+     169.0,
+     " into"
+    ],
+    [
+     169.0,
+     169.38,
+     " two"
+    ],
+    [
+     169.38,
+     169.96,
+     " different"
+    ],
+    [
+     169.96,
+     170.28,
+     " pieces,"
+    ],
+    [
+     170.42,
+     170.52,
+     " so"
+    ],
+    [
+     170.52,
+     170.58,
+     " I'm"
+    ],
+    [
+     170.58,
+     170.66,
+     " going"
+    ],
+    [
+     170.66,
+     170.78,
+     " to"
+    ],
+    [
+     170.78,
+     171.1,
+     " remove"
+    ],
+    [
+     171.1,
+     171.32,
+     " the"
+    ],
+    [
+     171.32,
+     171.64,
+     " count."
+    ]
+   ]
+  },
+  {
+   "start": 173.16,
+   "end": 177.82,
+   "text": " And now the chart looks a little closer to what I want, it's still not very pretty.",
+   "words": [
+    [
+     173.16,
+     173.36,
+     " And"
+    ],
+    [
+     173.36,
+     173.56,
+     " now"
+    ],
+    [
+     173.56,
+     173.72,
+     " the"
+    ],
+    [
+     173.72,
+     174.06,
+     " chart"
+    ],
+    [
+     174.06,
+     174.78,
+     " looks"
+    ],
+    [
+     174.78,
+     175.24,
+     " a"
+    ],
+    [
+     175.24,
+     175.4,
+     " little"
+    ],
+    [
+     175.4,
+     175.78,
+     " closer"
+    ],
+    [
+     175.78,
+     176.04,
+     " to"
+    ],
+    [
+     176.04,
+     176.14,
+     " what"
+    ],
+    [
+     176.14,
+     176.28,
+     " I"
+    ],
+    [
+     176.28,
+     176.5,
+     " want,"
+    ],
+    [
+     176.6,
+     176.78,
+     " it's"
+    ],
+    [
+     176.78,
+     176.96,
+     " still"
+    ],
+    [
+     176.96,
+     177.18,
+     " not"
+    ],
+    [
+     177.18,
+     177.42,
+     " very"
+    ],
+    [
+     177.42,
+     177.82,
+     " pretty."
+    ]
+   ]
+  },
+  {
+   "start": 178.62,
+   "end": 183.42,
+   "text": " So I'm going to go to Display and instead of Don't Stack, I will select Stack.",
+   "words": [
+    [
+     178.38,
+     178.68,
+     " So"
+    ],
+    [
+     178.68,
+     178.98,
+     " I'm"
+    ],
+    [
+     178.98,
+     179.1,
+     " going"
+    ],
+    [
+     179.1,
+     179.3,
+     " to"
+    ],
+    [
+     179.3,
+     179.44,
+     " go"
+    ],
+    [
+     179.44,
+     179.6,
+     " to"
+    ],
+    [
+     179.6,
+     180.04,
+     " Display"
+    ],
+    [
+     180.04,
+     180.7,
+     " and"
+    ],
+    [
+     180.7,
+     181.06,
+     " instead"
+    ],
+    [
+     181.06,
+     181.24,
+     " of"
+    ],
+    [
+     181.24,
+     181.64,
+     " Don't"
+    ],
+    [
+     181.64,
+     181.8,
+     " Stack,"
+    ],
+    [
+     182.06,
+     182.22,
+     " I"
+    ],
+    [
+     182.22,
+     182.4,
+     " will"
+    ],
+    [
+     182.4,
+     182.82,
+     " select"
+    ],
+    [
+     182.82,
+     183.42,
+     " Stack."
+    ]
+   ]
+  },
+  {
+   "start": 184.82,
+   "end": 190.26,
+   "text": " And now the chart sort of looks like what I wanted, maybe I'm going to use some kind",
+   "words": [
+    [
+     184.82,
+     185.08,
+     " And"
+    ],
+    [
+     185.08,
+     185.2,
+     " now"
+    ],
+    [
+     185.2,
+     185.34,
+     " the"
+    ],
+    [
+     185.34,
+     185.62,
+     " chart"
+    ],
+    [
+     185.62,
+     186.08,
+     " sort"
+    ],
+    [
+     186.08,
+     186.24,
+     " of"
+    ],
+    [
+     186.24,
+     186.48,
+     " looks"
+    ],
+    [
+     186.48,
+     186.76,
+     " like"
+    ],
+    [
+     186.76,
+     186.94,
+     " what"
+    ],
+    [
+     186.94,
+     187.06,
+     " I"
+    ],
+    [
+     187.06,
+     187.36,
+     " wanted,"
+    ],
+    [
+     187.5,
+     187.66,
+     " maybe"
+    ],
+    [
+     187.66,
+     188.9,
+     " I'm"
+    ],
+    [
+     188.9,
+     189.08,
+     " going"
+    ],
+    [
+     189.08,
+     189.38,
+     " to"
+    ],
+    [
+     189.38,
+     189.8,
+     " use"
+    ],
+    [
+     189.8,
+     190.1,
+     " some"
+    ],
+    [
+     190.1,
+     190.26,
+     " kind"
+    ]
+   ]
+  },
+  {
+   "start": 190.26,
+   "end": 196.76,
+   "text": " of light color for my not important category and some different color for my important category.",
+   "words": [
+    [
+     190.26,
+     190.4,
+     " of"
+    ],
+    [
+     190.4,
+     190.7,
+     " light"
+    ],
+    [
+     190.7,
+     191.08,
+     " color"
+    ],
+    [
+     191.08,
+     191.7,
+     " for"
+    ],
+    [
+     191.7,
+     191.94,
+     " my"
+    ],
+    [
+     191.94,
+     192.14,
+     " not"
+    ],
+    [
+     192.14,
+     192.5,
+     " important"
+    ],
+    [
+     192.5,
+     193.18,
+     " category"
+    ],
+    [
+     193.18,
+     194.22,
+     " and"
+    ],
+    [
+     194.22,
+     194.68,
+     " some"
+    ],
+    [
+     194.68,
+     195.12,
+     " different"
+    ],
+    [
+     195.12,
+     195.44,
+     " color"
+    ],
+    [
+     195.44,
+     195.7,
+     " for"
+    ],
+    [
+     195.7,
+     195.88,
+     " my"
+    ],
+    [
+     195.88,
+     196.2,
+     " important"
+    ],
+    [
+     196.2,
+     196.76,
+     " category."
+    ]
+   ]
+  },
+  {
+   "start": 197.44,
+   "end": 198.0,
+   "text": " There we are.",
+   "words": [
+    [
+     197.44,
+     197.66,
+     " There"
+    ],
+    [
+     197.66,
+     197.8,
+     " we"
+    ],
+    [
+     197.8,
+     198.0,
+     " are."
+    ]
+   ]
+  },
+  {
+   "start": 198.96,
+   "end": 205.72,
+   "text": " So I'm using a stacked bar chart with two series where one of the series just has values",
+   "words": [
+    [
+     198.96,
+     199.3,
+     " So"
+    ],
+    [
+     199.3,
+     199.7,
+     " I'm"
+    ],
+    [
+     199.7,
+     200.04,
+     " using"
+    ],
+    [
+     200.04,
+     200.46,
+     " a"
+    ],
+    [
+     200.46,
+     201.02,
+     " stacked"
+    ],
+    [
+     201.02,
+     201.38,
+     " bar"
+    ],
+    [
+     201.38,
+     201.74,
+     " chart"
+    ],
+    [
+     201.74,
+     202.14,
+     " with"
+    ],
+    [
+     202.14,
+     202.46,
+     " two"
+    ],
+    [
+     202.46,
+     202.9,
+     " series"
+    ],
+    [
+     202.9,
+     203.54,
+     " where"
+    ],
+    [
+     203.54,
+     203.84,
+     " one"
+    ],
+    [
+     203.84,
+     203.98,
+     " of"
+    ],
+    [
+     203.98,
+     204.12,
+     " the"
+    ],
+    [
+     204.12,
+     204.46,
+     " series"
+    ],
+    [
+     204.46,
+     205.0,
+     " just"
+    ],
+    [
+     205.0,
+     205.3,
+     " has"
+    ],
+    [
+     205.3,
+     205.72,
+     " values"
+    ]
+   ]
+  },
+  {
+   "start": 205.72,
+   "end": 210.66,
+   "text": " for my important category and the other series has values for all other categories.",
+   "words": [
+    [
+     205.72,
+     206.08,
+     " for"
+    ],
+    [
+     206.08,
+     206.24,
+     " my"
+    ],
+    [
+     206.24,
+     206.56,
+     " important"
+    ],
+    [
+     206.56,
+     207.08,
+     " category"
+    ],
+    [
+     207.08,
+     207.78,
+     " and"
+    ],
+    [
+     207.78,
+     207.98,
+     " the"
+    ],
+    [
+     207.98,
+     208.22,
+     " other"
+    ],
+    [
+     208.22,
+     208.54,
+     " series"
+    ],
+    [
+     208.54,
+     208.92,
+     " has"
+    ],
+    [
+     208.92,
+     209.26,
+     " values"
+    ],
+    [
+     209.26,
+     209.52,
+     " for"
+    ],
+    [
+     209.52,
+     209.8,
+     " all"
+    ],
+    [
+     209.8,
+     210.1,
+     " other"
+    ],
+    [
+     210.1,
+     210.66,
+     " categories."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   1.08,
+   "Hey folks,"
+  ],
+  [
+   1.34,
+   3.94,
+   "I'm Alex from Metabase and today I want to show you"
+  ],
+  [
+   3.94,
+   6.56,
+   "how to highlight just a single bar on your bar chart,"
+  ],
+  [
+   6.84,
+   7.68,
+   "like what you see on the screen."
+  ],
+  [
+   8.12,
+   10.66,
+   "This can be useful when you want to draw the audience's"
+  ],
+  [
+   10.66,
+   12.68,
+   "attention to a specific part of your chart."
+  ],
+  [
+   12.84,
+   13.16,
+   "For example,"
+  ],
+  [
+   13.24,
+   16.02,
+   "here I immediately look at Gizmos."
+  ],
+  [
+   17.06,
+   19.24,
+   "So I'm going to show you how to create this exact"
+  ],
+  [
+   19.24,
+   21.28,
+   "chart in Metabase's sample database."
+  ],
+  [
+   21.58,
+   24.96,
+   "This is count of products by category with one of"
+  ],
+  [
+   24.96,
+   26.0,
+   "the categories highlighted."
+  ],
+  [
+   26.599999999999998,
+   31.06,
+   "So I'm going to start a new question and I'm going"
+  ],
+  [
+   31.06,
+   33.8,
+   "to use the products table from the sample database"
+  ],
+  [
+   33.8,
+   38.7,
+   "and first I'm just going to do count by category."
+  ],
+  [
+   40.16,
+   41.56,
+   "If I click visualize,"
+  ],
+  [
+   42.36,
+   44.34,
+   "Metabase will create a bar chart for me,"
+  ],
+  [
+   44.46,
+   46.12,
+   "but all the bars are the same color."
+  ],
+  [
+   47.4,
+   51.22,
+   "If I go to the results tab for this question,"
+  ],
+  [
+   51.54,
+   54.18,
+   "I see that I have the category column and then I have"
+  ],
+  [
+   54.18,
+   55.78,
+   "a single series for count."
+  ],
+  [
+   56.96,
+   60.42,
+   "And the key insight here is that Metabase will use"
+  ],
+  [
+   60.42,
+   63.04,
+   "a single color for an entire series."
+  ],
+  [
+   63.62,
+   65.5,
+   "So if you have one series,"
+  ],
+  [
+   65.6,
+   67.0,
+   "you will have one color."
+  ],
+  [
+   67.86,
+   70.82,
+   "So if you want to have multiple colors on your chart,"
+  ],
+  [
+   71.12,
+   72.78,
+   "you need to have multiple series."
+  ],
+  [
+   73.9,
+   77.08,
+   "So what I'm going to do is to create two more series,"
+  ],
+  [
+   77.3,
+   81.62,
+   "one that has just the count for my important category"
+  ],
+  [
+   81.62,
+   85.2,
+   "and this will be one color and another series that"
+  ],
+  [
+   85.2,
+   87.26,
+   "has counts for all other categories,"
+  ],
+  [
+   87.26,
+   88.62,
+   "which will be another color."
+  ],
+  [
+   90.26,
+   92.98,
+   "So I'm going to go back to the editor and add an aggregation."
+  ],
+  [
+   94.12,
+   95.56,
+   "I'm going to use a custom expression,"
+  ],
+  [
+   96.08,
+   96.56,
+   "count if,"
+  ],
+  [
+   96.76,
+   101.06,
+   "because I want to count products if the category is"
+  ],
+  [
+   101.06,
+   103.14,
+   "equal to whatever I want."
+  ],
+  [
+   103.14,
+   110.42,
+   "So if the category equals to say gizmo and I'm going"
+  ],
+  [
+   110.42,
+   111.36,
+   "to call it gizmos."
+  ],
+  [
+   113.46,
+   116.8,
+   "And then I'm going to add another aggregation again,"
+  ],
+  [
+   117.24,
+   122.84,
+   "count if category is not equal to gizmo."
+  ],
+  [
+   125.84,
+   129.26,
+   "And I'll call it not gizmos."
+  ],
+  [
+   130.6,
+   132.68,
+   "So if I go back to Visualize,"
+  ],
+  [
+   132.98,
+   134.82,
+   "I see that now I have a series,"
+  ],
+  [
+   135.3,
+   135.56,
+   "gizmos,"
+  ],
+  [
+   135.78,
+   138.8,
+   "that has zeros everywhere except for my important"
+  ],
+  [
+   138.8,
+   142.68,
+   "category and another series which has all other counts"
+  ],
+  [
+   142.68,
+   144.74,
+   "except for my important category."
+  ],
+  [
+   145.64,
+   146.24,
+   "Stacked together,"
+  ],
+  [
+   146.46,
+   149.06,
+   "these two give me the entire count,"
+  ],
+  [
+   149.48,
+   151.54,
+   "but I separated those into two series."
+  ],
+  [
+   152.35999999999999,
+   155.46,
+   "If I go to Visualization tab,"
+  ],
+  [
+   156.0,
+   158.02,
+   "it doesn't look too pretty yet,"
+  ],
+  [
+   158.2,
+   162.38,
+   "but I'm going to go to Settings and I'm going to remove"
+  ],
+  [
+   162.38,
+   163.08,
+   "this count."
+  ],
+  [
+   163.3,
+   165.82,
+   "This is the total count of all categories."
+  ],
+  [
+   165.98,
+   166.76,
+   "I don't want it."
+  ],
+  [
+   167.06,
+   170.28,
+   "I want my count separated into two different pieces,"
+  ],
+  [
+   170.42,
+   171.64,
+   "so I'm going to remove the count."
+  ],
+  [
+   173.16,
+   176.28,
+   "And now the chart looks a little closer to what I"
+  ],
+  [
+   176.28,
+   176.5,
+   "want,"
+  ],
+  [
+   176.6,
+   177.82,
+   "it's still not very pretty."
+  ],
+  [
+   178.38,
+   181.64,
+   "So I'm going to go to Display and instead of Don't"
+  ],
+  [
+   181.64,
+   181.8,
+   "Stack,"
+  ],
+  [
+   182.06,
+   183.42,
+   "I will select Stack."
+  ],
+  [
+   184.82,
+   187.36,
+   "And now the chart sort of looks like what I wanted,"
+  ],
+  [
+   187.5,
+   191.7,
+   "maybe I'm going to use some kind of light color for"
+  ],
+  [
+   191.7,
+   195.44,
+   "my not important category and some different color"
+  ],
+  [
+   195.44,
+   196.76,
+   "for my important category."
+  ],
+  [
+   197.44,
+   198.0,
+   "There we are."
+  ],
+  [
+   198.96,
+   203.54,
+   "So I'm using a stacked bar chart with two series where"
+  ],
+  [
+   203.54,
+   206.56,
+   "one of the series just has values for my important"
+  ],
+  [
+   206.56,
+   210.1,
+   "category and the other series has values for all other"
+  ],
+  [
+   210.1,
+   210.66,
+   "categories."
+  ]
+ ]
+}
