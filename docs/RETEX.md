@@ -758,3 +758,46 @@ ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62
 
 ### Reste imparfait (QA, mineur)
 « Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.
+
+## 22. « How to create custom columns | Getting started with Metabase » (015, 5 min 38) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Créer des colonnes personnalisées - FR (doublage Clémence).mp4`, 338,0 s (original 338,0 s), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` réextrait.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:20:34 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` et des branches distantes (pas de doublon), vidéo par Git LFS, dossiers, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé explicitement) | 0 min 48 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms.py` (0 zoom trouvé) puis 8 zooms relevés à l'œil et mesurés par SIFT, storyboard : 60 phrases, 91 actions à 4 i/s (30 clics, 17 saisies au texte exact), carte de titre et diapositives dans `hors_metabase` | **Analyse** (Sonnet 5.5, `medium`) | 16 min 35 (13:21 → 13:38) | 0:18 |
+| En parallèle : Metabase 0.65.6.1 neuf (79 s), configuration FR, `extraire_i18n.sh fr`, exploration de l'éditeur d'expression 0.65 ; **découverte : H2 sans expressions régulières** ; `preparer_donnees.py` (copie Postgres « Sample Database », valeurs vérifiées par API : −406 jours, hôte, chemin) | principal | ~17 min (dans l'analyse) | — |
+| Scénario en 4 scènes (un seul agent : 268 s de démo, une seule page), 12 essais `--debug --explore`, puis TERMINÉ ×2 (compte neuf, `--dbg ecran`) ; `contexte_ecran.py` | principal | 19 min 42 (13:39 → 13:59) | 0:38 |
+| Traduction voyante : 60 répliques + sous-titres + textes des cartes (`titres_fr.json`), 60 planches regardées, 0 bloquant sur les deux fichiers | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 47, en parallèle de la prise | — |
+| Prise 1 (TERMINÉ, retard max 0,56 s) | principal | 6 min (13:59 → 14:05) | 0:45 |
+| Voix : test sur la réplique 1, 59 autres en une prise, assemblage (décalage max 0,10 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 32, en parallèle des cartes | — |
+| Cartes FR : capture DPR 3 de l'éditeur FR (`capture_titre.js`), `cartes.py` (titre + 8 états de diapositives sur le fond de l'original), test de montage 66-98 s, rendu v1 complet (11 min 28) | principal | 19 min (14:05 → 14:24) | 1:03 |
+| Contrôle qualité de v1 : 30 clics mesurés (26 à ±0,35 s), 8 zooms, cartes, voix | **QA** (Opus 5.5, `high`) | 13 min 23 (14:24 → 14:37) | — |
+| En parallèle du QA : prise 2 (chargement visible à 94 s) ; puis corrections QA : zooms 5-8 recentrés, infobulle du « + », flèches de l'autocomplétion à l'instant d'origine, 3 ancres « résultat affiché », coupe nette du titre, réplique 47 coupée dans son clip (aucun crédit) ; prise 3 (TERMINÉ) ; 6 rendus partiels de contrôle | principal | 23 min (14:24 → 14:47) | 1:27 |
+| Rendu final (9 min 54), planches de comparaison, LUFS, README, RETEX, PIÈGES, commit, push sur main | principal | ~15 min | **≈ 1 h 45** |
+
+Tokens des sous-agents : Analyse 377 k ; Traducteur 182 k ; Voix 95 k ; QA 238 k.
+ElevenLabs : **≈ 3 680 crédits** (compteur 43 938 → 47 616, offre Creator, en supposant qu'aucune autre session n'a généré entre-temps) ; 3 712 caractères envoyés, 60 répliques en une prise, aucune régénération.
+
+### Ce qui a marché
+- **Exploration de l'éditeur 0.65 pendant l'analyse** : le refus de `regexExtract` par H2 est apparu dès la 15ᵉ minute, avant d'écrire la moindre scène ; la copie Postgres a gardé exactement les données de l'original (mêmes jours, mêmes semaines, mêmes valeurs dans l'aperçu), donc une démo identique.
+- **Saisie vérifiée dans le scénario** : `verifierExpression()` compare le texte de l'éditeur à l'expression attendue et fait échouer le `--debug` ; les deux pièges de l'éditeur (modèles d'arguments, liste `listbox`) ont été trouvés en 3 essais.
+- **Un seul agent de scénario** pour 268 s de démo sur une seule page : 20 min, alors que le découpage en sous-agents coûte surtout en fusion pour ce type de vidéo (pas de changement de page, état qui s'accumule).
+- **Prise 2 pendant le QA**, puis corrections groupées et prise 3 : le QA a tourné sur v1 sans bloquer la chaîne.
+- **Correction de voix sans crédit** : « Voici les semaines » découpée au silence du clip 47 et posée quand la colonne apparaît.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
+1. La base d'exemple H2 de la 0.65 ne prend pas en charge les expressions régulières, donc ni `regexExtract`, ni l'extraction d'hôte ou de chemin. Toute vidéo qui les utilise (016, 017, 019…) devra passer par la copie Postgres. **Piste** : rendre la copie générique dans `outils/metabase/`, avec la liste des tables en paramètre.
+2. Éditeur d'expression 0.65 : modèles d'arguments, aide qui s'agrandit au survol, éditeur plus large. Il faut des zooms plus larges que ceux de l'original.
+3. `detecter_zooms.py` ne trouve aucun zoom quand les transitions de l'original sont floutées : il a fallu les mesurer à l'œil et par SIFT, comme pour 008, 010 et 011.
+
+### Reste imparfait (QA, mineur)
+- Le curseur reste visible de 112 à 125 s, alors que l'original le masque.
+- Vers 293 s, c'est la page qui défile, pas l'aperçu.
+- Messages rouges brefs pendant la frappe (validation en direct de la 0.65).
+- Barre « (vide) » en dernier dans le graphique.
+- Chargements de 0,1 à 0,5 s après « Hôte » et « Est Nouveau ».
+- D'après Whisper, « régex extract » et « mieux » sont peu nets (répliques 32 et 45) ; ils restent compréhensibles.

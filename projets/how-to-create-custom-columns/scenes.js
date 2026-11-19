@@ -39,9 +39,10 @@ module.exports = (M) => {
   }
 
   /** choisit dans l'autocomplétion l'option dont le libellé correspond à re (flèches ↓ puis Entrée, Entrée à l'instant t) */
-  async function choisir(t, re) {
+  async function choisir(t, re, tFleches = null) {
     const liste = P().getByRole('listbox').filter({ visible: true }).last();
     await liste.waitFor({ state: 'visible', timeout: 5000 });
+    if (tFleches) { await at(tFleches); anchor(tFleches); }   // l'original descend dans la liste à cet instant
     for (let i = 0; i < 20; i++) {
       const sel = (await liste.getByRole('option', { selected: true }).innerText().catch(() => '')).replace(/\s+/g, ' ');
       if (re.test(sel)) break;
@@ -93,6 +94,8 @@ module.exports = (M) => {
       // bouton « + » de l'en-tête : menu « Extraire une partie de la colonne / Combiner des colonnes »
       await hoverAt(76.75, page.getByLabel('Ajouter une colonne'), { dur: 0.9, dx: -60, dy: 20 });
       await clickAt(77.9, page.getByLabel('Ajouter une colonne'), { dur: 0.5 });
+      // le curseur quitte le « + » (sinon l'infobulle « Ajouter une colonne » reste affichée sous le menu)
+      await hoverAt(78.9, item('Nouvelle colonne'), { dur: 0.6 });
       await shot('menu_plus');
       await at(82.75); await page.keyboard.press('Escape'); anchor(82.75);
 
@@ -118,6 +121,9 @@ module.exports = (M) => {
       await clickAt(106.8, item('Extraire domaine, sous-domaine…'), { dur: 0.55 });
       await shot('sous_menu_url');
       await clickAt(110.8, bouton(/^Hôte/), { dur: 0.55 });
+      await entete('Hôte').first().waitFor({ timeout: 20000 });
+      await page.getByText('piespace.example', { exact: true }).first().waitFor({ timeout: 20000 });
+      anchor(111.3);
       await shot('hote_cree');
       await hoverAt(112.5, null, { xy: { x: 1330, y: 360 }, dur: 0.8 });
 
@@ -173,7 +179,7 @@ module.exports = (M) => {
       await clickAt(185.95, plusColonne(), { dur: 0.1 });
       await editeur().waitFor({ timeout: 10000 });
       await taper(190.9, 'date', 191.5); await shot('date');
-      await choisir(195.9, /datetimeDiff/);
+      await choisir(195.9, /datetimeDiff/, 193.7);
       await taper(199.95, '[time', 200.5); await shot('time');
       await choisir(201.9, /^Timestamp/m);
       await argSuivant(203.2);
@@ -186,6 +192,8 @@ module.exports = (M) => {
       await taper(215.2, 'Jours depuis la création', 218.7);
       await hoverAt(220.25, termine(), { dur: 0.9 });
       await clickAt(220.4, termine(), { dur: 0.1 });
+      await page.getByTestId('step-expression-0-0').getByRole('columnheader', { name: 'Jours depuis la création' }).first().waitFor({ timeout: 20000 }).catch(() => log('colonne jours ?'));
+      anchor(220.9);
       await apercu(221.2);
       await at(222.0); anchor(222.0); await shot('jours_cree');
       // retour sur la colonne : l'unité « day »
@@ -256,7 +264,8 @@ module.exports = (M) => {
       const egal = bouton(/^= Est Nouveau/);
       await clickAt(305.8, egal, { dur: 0.4 });
       await page.getByText(/Statut du compte (est|is) Nouveau/).first().waitFor({ timeout: 20000 }).catch(() => log('pastille ?'));
-      await at(306.6); anchor(306.6); await shot('filtre');
+      await page.getByTestId('cell-data').nth(20).waitFor({ timeout: 20000 });
+      anchor(306.3); await shot('filtre');
       // distribution par « Chemin d'URL »
       await hoverAt(309.75, entete('Chemin d\'URL'), { dur: 1.5 });
       await clickAt(310.0, entete('Chemin d\'URL'), { dur: 0.1 });

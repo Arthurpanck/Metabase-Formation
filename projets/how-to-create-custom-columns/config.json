@@ -59,7 +59,7 @@
     140.67,
     170.85,
     171.2,
-    272,
+    300,
     674,
     2.0
    ],
@@ -68,25 +68,25 @@
     186.75,
     221.3,
     221.7,
-    300,
+    440,
     601,
-    1.805
+    1.7
    ],
    [
     227.5,
     228.0,
     252.0,
     252.4,
-    386,
+    700,
     671,
-    1.798
+    1.55
    ],
    [
     271.3,
     271.7,
     290.5,
     290.8,
-    1097,
+    740,
     592,
     1.718
    ]
@@ -162,11 +162,12 @@
     "image": "cartes/titre.png",
     "debut": -1,
     "fin": 8.4,
-    "fondu": 0.5,
+    "fondu": 0.0,
     "fondu_entree": 0
    }
   ],
-  "_cartes": "cartes.py (titre + diapos FR, fond de l'original) ; ordre = superposition (la dernière dessus) ; fondus de sortie 8,4-8,9 / 50,3-50,8 / 70,0-70,6 comme l'original"
+  "_cartes": "cartes.py (titre + diapos FR, fond de l'original) ; ordre = superposition (la dernière dessus) ; fondus de sortie 8,4-8,9 / 50,3-50,8 / 70,0-70,6 comme l'original",
+  "_zooms_note": "Zooms 5-8 recentrés après QA : l'éditeur d'expression 0.65 est plus large que celui de l'original (cx 300 / 440 ×1,70 / 700 ×1,55 / 740)."
  },
  "voix": {
   "fournisseur": "ElevenLabs",

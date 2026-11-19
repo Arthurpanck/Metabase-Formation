@@ -1,5 +1,5 @@
 {
- "_doc": "Doublage FR de « How to create custom columns | Getting started with Metabase » (338 s, narratrice, voix féminine), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 30-31 et 46-47 regroupées ; phrases 40 et 56 coupées sur l'horodatage des mots, à 204,54 et 307,27). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; texte_oral = ce qui est lu (sans « »). Tables et colonnes de la base d'exemple restent en anglais (« Analytic Events », « Timestamp », « Page URL », « Account → Created At ») ; noms de fonctions en anglais (« regexExtract », « datetimeDiff », « case », lus « régex extract », « date time diff ») ; URL lu « U R L ». Adaptations à l'écran 0.65 : « Extraire jour, mois… » → « Heure de la journée » ; menu domaine/sous-domaine/hôte (+ Chemin, proposé en 0.65 : la réplique 116,48 dit « à votre façon » pour justifier l'expression) → « Hôte » ; « Show editor » = bouton « Éditeur », étape « Colonne personnalisée » ; « query builder » = l'éditeur ; « regular expression extract » = « regexExtract » ; colonnes nommées « Chemin d'URL », « Jours depuis la création », « Semaines depuis la création », « Statut du compte » (valeurs « Nouveau » / « Existant ») ; « table view » = bouton « Visualiser » ; filtre « Est Nouveau » ; graphique « Nombre par Chemin d'URL ». « database » entendu par Whisper = Metabase. Aucun chiffre lu. La narratrice ne se nomme pas. Écrit en voyant les planches de travail/how-to-create-custom-columns/contexte/.",
+ "_doc": "Doublage FR de « How to create custom columns | Getting started with Metabase » (338 s, narratrice, voix féminine), rejoué dans Metabase 0.65.6.1 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 30-31 et 46-47 regroupées ; phrases 40 et 56 coupées sur l'horodatage des mots, à 204,54 et 307,27). Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; texte_oral = ce qui est lu (sans « »). Tables et colonnes de la base d'exemple restent en anglais (« Analytic Events », « Timestamp », « Page URL », « Account → Created At ») ; noms de fonctions en anglais (« regexExtract », « datetimeDiff », « case », lus « régex extract », « date time diff ») ; URL lu « U R L ». Adaptations à l'écran 0.65 : « Extraire jour, mois… » → « Heure de la journée » ; menu domaine/sous-domaine/hôte (+ Chemin, proposé en 0.65 : la réplique 116,48 dit « à votre façon » pour justifier l'expression) → « Hôte » ; « Show editor » = bouton « Éditeur », étape « Colonne personnalisée » ; « query builder » = l'éditeur ; « regular expression extract » = « regexExtract » ; colonnes nommées « Chemin d'URL », « Jours depuis la création », « Semaines depuis la création », « Statut du compte » (valeurs « Nouveau » / « Existant ») ; « table view » = bouton « Visualiser » ; filtre « Est Nouveau » ; graphique « Nombre par Chemin d'URL ». « database » entendu par Whisper = Metabase. Aucun chiffre lu. La narratrice ne se nomme pas. Écrit en voyant les planches de travail/how-to-create-custom-columns/contexte/. Réplique 48 « Voici les semaines. » découpée après QA dans le clip déjà généré de la réplique 47 (silence à 3,75 s), posée quand la colonne apparaît (251,9 s) : aucun crédit.",
  "repliques": [
   {
    "t": 0.0,
@@ -206,8 +206,12 @@
   },
   {
    "t": 243.92,
-   "texte": "Divisons par 7 et nommons-la « Semaines depuis la création » : voici les semaines.",
-   "texte_oral": "Divisons par sept et nommons-la semaines depuis la création : voici les semaines."
+   "texte": "Divisons par 7 et nommons-la « Semaines depuis la création ».",
+   "texte_oral": "Divisons par sept et nommons-la semaines depuis la création."
+  },
+  {
+   "t": 251.9,
+   "texte": "Voici les semaines."
   },
   {
    "t": 253.44,
