@@ -105,7 +105,7 @@ module.exports = (M) => {
       await hoverAt(90.6, bouton(/^Mois de l.année/), { dur: 0.5 });
       await clickAt(93.95, bouton(/^Heure de la journée/), { dur: 0.7 });
       // l'original affiche la nouvelle colonne sans chargement visible : ancre après le rendu du tableau
-      await entete('Heure de la journée').waitFor({ timeout: 20000 });
+      await entete('Heure de la journée').first().waitFor({ timeout: 20000 });
       await page.getByTestId('cell-data').nth(20).waitFor({ timeout: 20000 });
       anchor(94.05);
       await shot('heure_creee');
