@@ -883,3 +883,45 @@ ElevenLabs : **288 crédits** (compteur 44 374 → 44 662, offre Creator) : 17 r
 
 ### Reste imparfait (QA, mineur)
 Éditeur visible ≈ 0,25 s après l'original au clic « Colonne personnalisée » ; liste des conversions légèrement défilée (5 entrées au lieu de 3) ; l'aide de `text(value)` masque en partie « Terminé » (mise en page 0.65, comme l'original pour « Done ») ; infobulle « Auto-format » en anglais ; pas de face cam.
+
+## 25. « How to work with CSVs in Metabase | Metabase tutorial » (022, 4 min 28) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Travailler avec des CSV dans Metabase - FR (doublage Clémence).mp4`, 267,6 s (original 268,0 s, dont 0,37 s de piste de données en fin), 1080p, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (demande de l'utilisateur ; `sous_titres_fr.json` non produit). Metabase **0.65.6.1** (fr). Première vidéo sur **l'import de CSV** de bout en bout : activation des uploads dans l'admin, deux vrais imports par le navigateur, métadonnées, ajout à un modèle, autorisations.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 14:28:29 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, glossaire ; exploration des écrans 0.65 (modale d'import, admin « Uploads », autorisations, « Ajouter des données », « Cloud ») ; `preparer_donnees.py` (PostgreSQL frère `csvpg`, collection, groupe, CSV) | principal, en parallèle de l'analyse | ~18 min | — |
+| Analyse : planches, transcription, 9 zooms ×2,107 mesurés par SIFT (`detecter_zooms.py` : 0), storyboard : 70 phrases, 102 actions à 4 i/s, contenu des CSV relevé | **Analyse** (Sonnet 5.5, `medium`) | 17 min 20 | 0:18 |
+| Réparation du storyboard (`phrases` écrasée par le script de l'agent), scénario (8 scènes, 11 essais `--debug --explore`, TERMINÉ ×2), `contexte_ecran.py` | principal | 21 min | 0:39 |
+| Traduction voyante : 47 répliques, 0 bloquant ; relecture (2 répliques retouchées) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 25, en parallèle des cartes | 0:43 |
+| Cartes FR (`cartes.py` : titre, check-list animée, sections 2-6, fin), zooms et cartes dans `config.json`, prise 1 (TERMINÉ) | principal | 8 min | 0:47 |
+| Voix : test sur la réplique 1, 46 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 08, en parallèle du rendu muet (8 min 50) | — |
+| Réplique 06 régénérée (« format-ci » mal lu), comparaison côte à côte, cartes agrandies, curseur sous « Affichage de N lignes », prise 2, rendu avec la voix (8 min) | principal | 16 min | 1:12 (première version livrable) |
+| Contrôle qualité : 30 clics mesurés (29 à ±0,5 s), 9 zooms, voix transcrite | **QA** (Opus 5.5, `high`) | 9 min 48 | 1:22 |
+| Corrections QA (panoramique 181 s, bulles d'URL, survols, cadrage des zooms 2 et 5, choix d'autorisation dans le zoom, fondu du titre), 2 × `--debug`, prise 3, rendu final (8 min) | principal | ~19 min | 1:41 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~8 min | **≈ 1 h 50** |
+
+Tokens des sous-agents : Analyse 314 k ; Traducteur 139 k ; Voix 97 k ; QA 220 k.
+ElevenLabs : **1 378 crédits** (compteur 49 423 → 50 801, offre Creator) : 47 répliques en une prise + 1 régénération (réplique 06, texte changé).
+
+### Ce qui a marché
+- **Exploration des écrans 0.65 pendant l'analyse** (script Playwright de 20 lignes, captures + arbre d'accessibilité) : trois écarts de version décisifs vus avant d'écrire le scénario : Google Sheets absent (Cloud uniquement), base d'exemple en SQLite donc absente de la liste des uploads, autorisations à une seule colonne en édition open source.
+- **Vrais imports CSV pendant la prise** : le clic sur l'icône d'import ouvre le sélecteur de fichiers ; `page.waitForEvent('filechooser')` l'intercepte (aucune fenêtre système), une fenêtre « Ouvrir » neutre est dessinée dans la page, puis `chooser.setFiles()` envoie le fichier au clic sur « Ouvrir ». Metabase affiche alors sa vraie progression, la table, le modèle, le toast, et la fenêtre « Sélectionner la destination de l'upload » pour le second fichier.
+- **État de départ rejouable** : `--reset` désactive les uploads (`PUT /api/setting/uploads-settings` à `null`), supprime les modèles et les tables importés (`DROP TABLE` dans PostgreSQL puis `sync_schema`) et remet les autorisations par `PUT /api/permissions/graph` : chaque prise repart de « Cette collection est vide » et de la modale « Importer des CSV dans Metabase ».
+- **Habillage refait en PIL** (`cartes.py`) : couleurs et tailles relevées sur l'original ; la petite télé triste est découpée de l'original sur son fond (alpha calculé), le fond de la carte de fin repris avec « Subscribe » effacé.
+- **QA utile** : 1 majeur réel (cadre presque vide pendant 1,3 s à 181 s) et des mineurs concrets (bulles d'URL, flèche sur le texte, éléments coupés dans les zooms), tous corrigés en une prise.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v19 »)
+1. **Prix importés en texte** : l'import CSV lit les nombres avec les séparateurs de l'instance (`custom-formatting`, virgule décimale) ; « 157.32 » ne passe pas. CSV écrit avec `"157,32"`.
+2. **Fenêtre injectée sans style** : la CSP de Metabase refuse les attributs `style=""` d'un `innerHTML` ; construire les éléments et poser `el.style.cssText` (CSSOM).
+3. **Bulles d'URL de Chrome** au survol des liens : `href` retiré pendant l'approche puis remis juste avant le clic (les liens de la barre latérale ne naviguent pas sans `href`, et perdent leur rôle « link » : marquer l'élément par un attribut stable).
+4. **`assembler_voix.py`** prenait 119,9 s par défaut : la piste de 4 min 28 était tronquée après la réplique 19. Corrigé de façon générique : défaut = `montage.duree` du `config.json` du projet.
+5. **Storyboard livré avec `"phrases": 12`** : le script de l'agent Analyse réutilisait le nom `ph` ; reconstruit depuis son brouillon. Contrôler la structure (`len(phrases)`) à la réception.
+6. Xvfb 2400×1488 trop bas pour un viewport de 920 px (920 × 1,5 + 130 = 1 510) : `Xvfb :99 -screen 0 2400x1600x24`.
+7. `glossaire.py --ecran` ne reconnaît pas « Modifier les métadonnées » (l'arbre d'accessibilité donne « Modifier les métadonnées 33% », badge de complétude) : le traducteur a contourné (« l'option du même nom »). **Piste** : ignorer les pourcentages en fin de libellé dans `verifier`.
+
+### Reste imparfait (QA, mineur)
+Pas de face cam (carte titre FR, pas de bulle) ; carte de fin posée d'un bloc (l'original l'anime) ; page « Cloud » statique pendant le bonus Google Sheets (écart de version, la voix décrit la fonction Cloud) ; menu utilisateur avec l'e-mail technique du compte neuf (≈ 0,6 s à 96,5 s) et « Monitor » / « Embedding hub » en anglais ; zone blanche ≈ 0,4 s pendant le chargement de la liste après le 1ᵉʳ import (107,3 s) ; fondus de cartes 0,2-0,3 s en retard ; logos PostgreSQL / MySQL / Redshift / ClickHouse de l'original non incrustés (la voix les cite).

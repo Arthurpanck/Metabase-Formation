@@ -21,6 +21,23 @@ module.exports = (M) => {
   const iconeImport = () => P().getByRole('main').getByRole('button', { name: 'Importer des données' })
     .or(P().getByRole('main').getByRole('img', { name: 'upload icon' }).nth(1)).first();
   const lienSidebar = (nom) => P().getByRole('complementary').getByRole('link', { name: nom }).first();
+  /** retire le href du lien pendant l'approche du curseur : sinon Chrome affiche sa bulle d'URL (« localhost:3000/… ») en bas
+   *  de la fenêtre ; remis juste avant le clic (les liens de la barre latérale en ont besoin pour naviguer) */
+  let nCible = 0;
+  /** marque le lien (attribut stable, car sans href il perd son rôle « link »), retire son href ; rend le locator marqué */
+  const sansBulle = async (loc) => {
+    const id = 'c' + (++nCible);
+    await loc.evaluate((e, id) => { const a = e.closest('a') || e; a.dataset.cible = id; if (a.hasAttribute('href')) { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); } }, id).catch(() => {});
+    return P().locator(`[data-cible="${id}"]`);
+  };
+  const rendreHref = (loc) => loc.evaluate(e => { const a = e.closest('a') || e; if (a.dataset.href) a.setAttribute('href', a.dataset.href); }).catch(() => {});
+  /** clic sur un lien sans bulle d'URL pendant l'approche */
+  async function cliquerLien(t, loc, o = {}) {
+    loc = await sansBulle(loc);
+    await hoverAt(t - 0.08, loc, { ...o, dur: Math.max(0.1, (o.dur || 0.8) - 0.08) });
+    await rendreHref(loc);
+    await clickAt(t, loc, { ...o, dur: 0.08 });
+  }
 
   // ---------- fenêtre « Ouvrir » neutre (remplace le sélecteur de fichiers macOS de l'original) ----------
   async function afficherOuvrir(fichiers) {
@@ -85,11 +102,12 @@ module.exports = (M) => {
       await config.waitFor({ timeout: 10000 }); anchor(45.5);
       await shot('modale_import');
       await hoverAt(50.0, null, { xy: { x: 820, y: 470 }, dur: 1.6 });
-      await clickAt(53.6, config, { dur: 1.2 });
+      await cliquerLien(53.6, config, { dur: 1.2 });
       const champBase = page.getByRole('textbox', { name: /Base de données à utiliser pour les uploads/ });
       await champBase.waitFor({ timeout: 15000 }); await sleep(300); anchor(53.8);
       await shot('admin_uploads');
-      await hoverAt(56.0, page.getByText(/Les personnes pourront uploader/).first(), { dur: 1.4, ox: 0.3 });
+      // original : curseur posé sur la zone de la liste pendant les explications (ne cache pas le texte de description)
+      await hoverAt(56.0, champBase, { dur: 1.4, ox: 0.15, oy: 0.6 });
       await clickAt(77.6, champBase, { dur: 1.2 });
       await shot('liste_bases');
       // 0.65 : la base d'exemple (SQLite) n'est pas proposée pour les uploads (original : choix « Sample Database » et avertissement)
@@ -116,7 +134,7 @@ module.exports = (M) => {
       await clickAt(97.0, page.getByRole('menuitem', { name: /Appli principale/ }).or(page.getByText('Appli principale', { exact: true })).first(), { dur: 0.35 });
       await lienSidebar(/Zone de dépôt/).waitFor({ timeout: 15000 }); anchor(97.3);
       await shot('accueil');
-      await clickAt(98.6, lienSidebar(/Zone de dépôt/), { dur: 0.9 });
+      await cliquerLien(98.6, lienSidebar(/Zone de dépôt/), { dur: 0.9 });
       await page.getByRole('heading', { name: 'Cette collection est vide' }).waitFor({ timeout: 15000 }); anchor(98.9);
       await shot('collection');
     },
@@ -157,11 +175,13 @@ module.exports = (M) => {
       await hoverAt(115.9, page.getByRole('main').getByText('Produits', { exact: true }).first(), { dur: 0.5 });
       await hoverAt(117.0, tableImport, { dur: 0.7 });
       await shot('table_importee');
-      await clickAt(118.3, lienSidebar(/Zone de dépôt/), { dur: 1.0 });
+      await cliquerLien(118.3, lienSidebar(/Zone de dépôt/), { dur: 1.0 });
       const nomModele = page.getByRole('main').getByText('Exemple Commandes', { exact: true }).first();
       await nomModele.waitFor({ timeout: 15000 }); anchor(118.4);
-      await hoverAt(120.0, nomModele, { dur: 1.2 });
-      await clickAt(120.5, nomModele, { dur: 0.1 });
+      const nomM = await sansBulle(nomModele);
+      await hoverAt(120.0, nomM, { dur: 1.2 });
+      await at(120.42); await rendreHref(nomM);
+      await clickAt(120.5, nomM, { dur: 0.08 });
       const entete = page.getByTestId('header-cell').getByText('_mb_row_id', { exact: true });
       await entete.waitFor({ timeout: 20000 }); await page.getByTestId('cell-data').first().waitFor({ timeout: 20000 });
       anchor(120.9);
@@ -197,7 +217,7 @@ module.exports = (M) => {
       await clickAt(148.5, enr, { dur: 1.0 });
       await page.getByTestId('header-cell').getByText('_mb_row_id', { exact: true }).waitFor({ timeout: 20000 });
       await page.getByRole('button', { name: 'Enregistrer les modifications' }).waitFor({ state: 'hidden', timeout: 20000 }).catch(() => {});
-      anchor(148.8);
+      anchor(148.7);
       await hoverAt(149.6, null, { xy: { x: 1395, y: 231 }, dur: 0.6 });
       await shot('modele_apres_metadonnees');
     },
@@ -211,7 +231,7 @@ module.exports = (M) => {
       await hoverAt(160.5, pied, { dur: 1.0, ox: 0.3, oy: 1.4 });
       const fil = page.getByRole('main').getByRole('link', { name: /Zone de dépôt/ }).first()
         .or(page.getByText('Zone de dépôt', { exact: true }).first()).first();
-      await clickAt(162.6, fil, { dur: 1.2 });
+      await cliquerLien(162.6, fil, { dur: 1.2 });
       await page.getByRole('main').getByText('Exemple Commandes', { exact: true }).first().waitFor({ timeout: 15000 });
       anchor(162.8);
       await shot('collection_avant_ajout');
@@ -240,8 +260,10 @@ module.exports = (M) => {
       anchor(181.8);
       await shot('ajoute');
       const nom = page.getByRole('main').getByText('Exemple Commandes', { exact: true }).first();
-      await hoverAt(183.0, nom, { dur: 1.0 });
-      await clickAt(183.3, nom, { dur: 0.1 });
+      const nomM = await sansBulle(nom);
+      await hoverAt(183.0, nomM, { dur: 1.0 });
+      await at(183.22); await rendreHref(nomM);
+      await clickAt(183.3, nomM, { dur: 0.08 });
       await page.getByTestId('cell-data').first().waitFor({ timeout: 20000 });
       // toast « Données ajoutées à exemple_commandes_2026… » (nom technique de la table) : il couvrirait le pied du tableau
       await page.evaluate(() => { const s = document.querySelector('[role="status"]'); if (s) s.style.visibility = 'hidden'; });
@@ -285,8 +307,10 @@ module.exports = (M) => {
       const choix = (n) => page.getByRole('option', { name: n }).or(page.getByRole('menuitem', { name: n }))
         .or(page.getByText(n, { exact: true })).filter({ visible: true }).last();
       await hoverAt(215.9, choix(/Constructeur de requêtes (seulement|uniquement)/), { dur: 0.6 });
-      await hoverAt(218.5, choix(/Constructeur de requêtes et natif/), { dur: 0.8 });
-      await clickAt(220.9, choix(/Constructeur de requêtes et natif/), { dur: 0.3 });
+      // choix fait pendant le zoom 9 (sortie à 219,3), sur la réplique « Je choisis… » (original : menu refermé à 220,9)
+      await hoverAt(218.2, choix(/Constructeur de requêtes et natif/), { dur: 0.8 });
+      await clickAt(219.0, choix(/Constructeur de requêtes et natif/), { dur: 0.3 });
+      await hoverAt(220.9, null, { xy: { x: 700, y: 560 }, dur: 1.0 });
       await shot('modifie');
       const enr = page.getByRole('button', { name: /Enregistrer les modifications/ }).first();
       await clickAt(222.35, enr, { dur: 1.2 });
@@ -309,14 +333,15 @@ module.exports = (M) => {
       await shot('cloud');
       await hoverAt(230.6, titre, { dur: 1.0 });
       await hoverAt(234.0, page.getByRole('main').getByText(/Obtenez des sauvegardes/).first(), { dur: 1.2, ox: 0.3 });
-      await hoverAt(238.5, page.getByRole('main').locator('img').last(), { dur: 1.4, ox: 0.4, oy: 0.4 });
+      await hoverAt(236.5, page.getByRole('main').getByText(/En savoir plus/).first(), { dur: 1.6 });
+      await hoverAt(239.0, page.getByRole('main').locator('img').last(), { dur: 1.6, ox: 0.4, oy: 0.4 });
       await hoverAt(242.0, page.getByRole('main').getByRole('link', { name: /Essayer gratuitement/ }).or(page.getByRole('main').getByRole('button', { name: /Essayer gratuitement/ })).first(), { dur: 1.4 });
       await shot('essayer');
       await clickAt(245.1, page.getByRole('navigation', { name: 'Barre de navigation' }).getByRole('button', { name: 'Paramètres' }), { dur: 1.2 });
       await clickAt(245.8, page.getByRole('menuitem', { name: /Appli principale/ }).or(page.getByText('Appli principale', { exact: true })).first(), { dur: 0.4 });
       const bases = lienSidebar(/Bases de données/);
       await bases.waitFor({ timeout: 15000 }); anchor(246.0);
-      await clickAt(247.6, bases, { dur: 1.0 });
+      await cliquerLien(247.6, bases, { dur: 1.0 });
       await page.getByRole('main').getByText('PostgreSQL', { exact: true }).first().waitFor({ timeout: 15000 }); anchor(247.8);
       await hoverAt(249.0, page.getByRole('main').getByText('PostgreSQL', { exact: true }).first(), { dur: 0.9 });
       await hoverAt(252.0, null, { xy: { x: 860, y: 520 }, dur: 1.5 });
