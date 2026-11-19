@@ -160,10 +160,10 @@ module.exports = (M) => {
       // 30,4 → 31,05 : sous le filtre « Emplacement » ; 32,7 → 33,5 : un peu à droite et plus bas
       const fb = await page.getByTestId('dashboard-parameters-widget-container').first().boundingBox().catch(() => null);
       const em = await pt(filtre, 0.55, 1.0).catch(() => ({ x: 520, y: 215 }));
-      await hoverAt(31.05, null, { xy: { x: em.x, y: em.y + 22 }, dur: 0.65 });
+      await hoverAt(31.05, null, { xy: { x: em.x, y: em.y + 12 }, dur: 0.65 });
       await cartesPretes();
       await shot('filtre_tx');
-      await hoverAt(33.5, null, { xy: { x: em.x + 70, y: em.y + 58 }, dur: 0.8 });
+      await hoverAt(33.5, null, { xy: { x: em.x + 60, y: em.y + 40 }, dur: 0.8 });
       const t1 = Date.now();
       await shot('fin');
       // tenu jusqu'à la coupe (38,67) : au moins 5 s RÉELLES, sinon le montage fige l'arrivée après un retard (PIÈGES v11)
