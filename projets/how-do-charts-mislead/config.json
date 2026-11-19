@@ -1,0 +1,38 @@
+{
+ "titre": "How do charts mislead? Data visualization pitfalls and Simpson's Paradox",
+ "source": "videos_en/031_Intermediaire_How_do_charts_mislead_Data_visualization_pitfalls_and_Simpson_s_Paradox.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 508.0,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "fondu_fin": [
+   497.75,
+   499.25
+  ],
+  "zooms": [],
+  "_zooms_format": "aucun zoom caméra dans l'original (detecter_zooms.py : faux zoom unique rejeté)",
+  "ecart_ancres_min": 0.02
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

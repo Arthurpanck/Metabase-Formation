@@ -1,0 +1,129 @@
+{
+ "_doc": "Doublage FR de « Highlight one bar in a bar chart » (219 s ; voix EN de 0 à 210,7 s), rejoué dans Metabase 0.65.6.1 en français, narratrice anonyme, « je » de démonstratrice, vouvoiement. t = début de la phrase dans storyboard.json ; 27 répliques pour 28 phrases (regroupement 21-22). Écrit en voyant les planches de travail/<slug>/contexte/. Les « » marquent des libellés visibles à l'écran FR. Choix : pas de nom de présentatrice ; chemin réel « Nouveau », « Question », « Sample Database », table « Products » (pas de « Pick your starting data ») ; « Nombre de lignes » par « Category » ; results tab → « basculer vers les données » ; Visualization tab → « basculer vers la visualisation » ; Settings → réglages via l'engrenage (pas de libellé visible) ; formules dites en clair (CountIf, Category égale / différente de Gizmo) ; Not Gizmos → « Hors Gizmos » comme à l'écran ; Don't stack / Stack → « Ne pas empiler » / « Empiler ». texte_oral : Gizmo(s) → Guizmo(s), CountIf → Count If, pour la prononciation. Après QA : répliques 15 et 16 découpées (clips coupés dans leur silence, sans crédit) ; « Guizmo » au lieu de « Guizmos » dans texte_oral ; « Nouveau », puis « Question ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour ! Voici comment mettre en valeur une seule barre d'un diagramme en barres, comme à l'écran."
+  },
+  {
+   "t": 8.12,
+   "texte": "Pratique pour attirer l'attention sur une partie du graphique."
+  },
+  {
+   "t": 12.84,
+   "texte": "Ici, par exemple, mon regard va droit aux Gizmos.",
+   "texte_oral": "Ici, par exemple, mon regard va droit aux Guizmo."
+  },
+  {
+   "t": 17.06,
+   "texte": "Je vais recréer ce graphique dans la « Sample Database »."
+  },
+  {
+   "t": 21.58,
+   "texte": "Le nombre de produits par catégorie, dont une mise en valeur."
+  },
+  {
+   "t": 26.6,
+   "texte": "Je crée une nouvelle question : « Nouveau », puis « Question », « Sample Database », table « Products ». Puis, dans « Résumer », « Nombre de lignes » par « Category »."
+  },
+  {
+   "t": 40.16,
+   "texte": "« Visualiser » donne un diagramme en barres, mais toutes les barres ont la même couleur."
+  },
+  {
+   "t": 47.4,
+   "texte": "En basculant vers les données, je vois la colonne « Category », puis une seule série : « Nombre »."
+  },
+  {
+   "t": 56.96,
+   "texte": "Le point clé : Metabase applique une couleur unique à toute une série."
+  },
+  {
+   "t": 63.62,
+   "texte": "Une série, une seule couleur."
+  },
+  {
+   "t": 67.86,
+   "texte": "Pour avoir plusieurs couleurs, il faut donc plusieurs séries."
+  },
+  {
+   "t": 73.9,
+   "texte": "Je vais donc créer deux autres séries : l'une ne compte que ma catégorie importante, dans une couleur ; l'autre compte toutes les autres catégories, dans une autre couleur."
+  },
+  {
+   "t": 90.26,
+   "texte": "Retour à l'« Éditeur » : j'ajoute une agrégation."
+  },
+  {
+   "t": 94.12,
+   "texte": "Je choisis « Expression personnalisée » : CountIf, pour compter les produits si la catégorie est égale à ce que je veux.",
+   "texte_oral": "Je choisis « Expression personnalisée » : Count If, pour compter les produits si la catégorie est égale à ce que je veux."
+  },
+  {
+   "t": 103.14,
+   "texte": "Disons : Category égale à Gizmo.",
+   "texte_oral": "Disons : Category égale à Guizmo."
+  },
+  {
+   "t": 109.6,
+   "texte": "Je la nomme « Gizmos », puis « Terminé ».",
+   "texte_oral": "Je la nomme « Guizmo », puis « Terminé »."
+  },
+  {
+   "t": 113.46,
+   "texte": "Puis j'ajoute une autre agrégation : CountIf,",
+   "texte_oral": "Puis j'ajoute une autre agrégation : Count If,"
+  },
+  {
+   "t": 119.5,
+   "texte": "avec Category différente de Gizmo.",
+   "texte_oral": "avec Category différente de Guizmo."
+  },
+  {
+   "t": 125.84,
+   "texte": "Je la nomme « Hors Gizmos », puis « Visualiser ».",
+   "texte_oral": "Je la nomme « Hors Guizmo », puis « Visualiser »."
+  },
+  {
+   "t": 130.6,
+   "texte": "Résultat : la série « Gizmos » vaut zéro partout, sauf pour ma catégorie importante ; la série « Hors Gizmos » a tous les autres nombres, sauf celui de ma catégorie importante.",
+   "texte_oral": "Résultat : la série « Guizmo » vaut zéro partout, sauf pour ma catégorie importante ; la série « Hors Guizmo » a tous les autres nombres, sauf celui de ma catégorie importante."
+  },
+  {
+   "t": 145.64,
+   "texte": "Empilées, les deux redonnent le nombre total, mais réparti sur deux séries."
+  },
+  {
+   "t": 152.36,
+   "texte": "Je bascule vers la visualisation : pas encore très joli. J'ouvre les réglages avec l'engrenage, et je vais retirer « Nombre »."
+  },
+  {
+   "t": 163.3,
+   "texte": "C'est le total de toutes les catégories : inutile."
+  },
+  {
+   "t": 167.06,
+   "texte": "Je veux ce nombre coupé en deux : je retire donc « Nombre »."
+  },
+  {
+   "t": 173.16,
+   "texte": "Le graphique se rapproche de mon objectif, mais reste peu joli."
+  },
+  {
+   "t": 178.38,
+   "texte": "Dans « Affichage », au lieu de « Ne pas empiler », je choisis « Empiler »."
+  },
+  {
+   "t": 184.82,
+   "texte": "Ça ressemble à ce que je voulais. Dans « Données », une couleur claire pour la catégorie secondaire, et une autre couleur pour ma catégorie importante."
+  },
+  {
+   "t": 197.44,
+   "texte": "Et voilà !"
+  },
+  {
+   "t": 198.96,
+   "texte": "En résumé : un diagramme en barres empilées à deux séries ; l'une n'a de valeurs que pour ma catégorie importante, l'autre pour toutes les autres."
+  }
+ ]
+}

@@ -1,0 +1,1510 @@
+{
+ "source": "videos_en/035_Intermediaire_Click_Behavior_improves_interactivity_and_usability_of_your_dashboards.mp4",
+ "duree": 40.57,
+ "format": "vertical 1080x1920, 30 i/s, h264, 40,50 s vidéo (audio 40,57 s)",
+ "phrases": [
+  {
+   "t": 0.5,
+   "fin": 5.98,
+   "texte_en": "What's up guys, this is Matthew from MetaBase, and I'm going to show you how you can add custom click behaviors to your dashboard.",
+   "mots": [
+    [
+     0.5,
+     0.92,
+     "What's"
+    ],
+    [
+     0.92,
+     1.04,
+     "up"
+    ],
+    [
+     1.04,
+     1.3,
+     "guys,"
+    ],
+    [
+     1.36,
+     1.54,
+     "this"
+    ],
+    [
+     1.54,
+     1.7,
+     "is"
+    ],
+    [
+     1.7,
+     1.88,
+     "Matthew"
+    ],
+    [
+     1.88,
+     2.12,
+     "from"
+    ],
+    [
+     2.12,
+     2.46,
+     "MetaBase,"
+    ],
+    [
+     2.58,
+     2.74,
+     "and"
+    ],
+    [
+     2.74,
+     2.92,
+     "I'm"
+    ],
+    [
+     2.92,
+     3.02,
+     "going"
+    ],
+    [
+     3.02,
+     3.08,
+     "to"
+    ],
+    [
+     3.08,
+     3.22,
+     "show"
+    ],
+    [
+     3.22,
+     3.38,
+     "you"
+    ],
+    [
+     3.38,
+     3.5,
+     "how"
+    ],
+    [
+     3.5,
+     3.64,
+     "you"
+    ],
+    [
+     3.64,
+     3.82,
+     "can"
+    ],
+    [
+     3.82,
+     4.02,
+     "add"
+    ],
+    [
+     4.02,
+     4.42,
+     "custom"
+    ],
+    [
+     4.42,
+     4.66,
+     "click"
+    ],
+    [
+     4.66,
+     5.1,
+     "behaviors"
+    ],
+    [
+     5.1,
+     5.38,
+     "to"
+    ],
+    [
+     5.38,
+     5.62,
+     "your"
+    ],
+    [
+     5.62,
+     5.98,
+     "dashboard."
+    ]
+   ],
+   "i": 1
+  },
+  {
+   "t": 6.3,
+   "fin": 7.48,
+   "texte_en": "Let's jump right into it.",
+   "mots": [
+    [
+     6.3,
+     6.46,
+     "Let's"
+    ],
+    [
+     6.46,
+     6.6,
+     "jump"
+    ],
+    [
+     6.6,
+     6.76,
+     "right"
+    ],
+    [
+     6.76,
+     7.04,
+     "into"
+    ],
+    [
+     7.04,
+     7.48,
+     "it."
+    ]
+   ],
+   "i": 2
+  },
+  {
+   "t": 7.82,
+   "fin": 13.56,
+   "texte_en": "Here, I'm looking at our example demographics dashboard, and when I click on Texas, I want it to filter this dashboard.",
+   "mots": [
+    [
+     7.82,
+     7.96,
+     "Here,"
+    ],
+    [
+     8.16,
+     8.38,
+     "I'm"
+    ],
+    [
+     8.38,
+     8.62,
+     "looking"
+    ],
+    [
+     8.62,
+     8.76,
+     "at"
+    ],
+    [
+     8.76,
+     8.86,
+     "our"
+    ],
+    [
+     8.86,
+     9.26,
+     "example"
+    ],
+    [
+     9.26,
+     9.9,
+     "demographics"
+    ],
+    [
+     9.9,
+     10.58,
+     "dashboard,"
+    ],
+    [
+     10.8,
+     10.94,
+     "and"
+    ],
+    [
+     10.94,
+     11.02,
+     "when"
+    ],
+    [
+     11.02,
+     11.1,
+     "I"
+    ],
+    [
+     11.1,
+     11.3,
+     "click"
+    ],
+    [
+     11.3,
+     11.56,
+     "on"
+    ],
+    [
+     11.56,
+     11.88,
+     "Texas,"
+    ],
+    [
+     12.12,
+     12.22,
+     "I"
+    ],
+    [
+     12.22,
+     12.36,
+     "want"
+    ],
+    [
+     12.36,
+     12.48,
+     "it"
+    ],
+    [
+     12.48,
+     12.62,
+     "to"
+    ],
+    [
+     12.62,
+     12.9,
+     "filter"
+    ],
+    [
+     12.9,
+     13.12,
+     "this"
+    ],
+    [
+     13.12,
+     13.56,
+     "dashboard."
+    ]
+   ],
+   "i": 3
+  },
+  {
+   "t": 13.94,
+   "fin": 16.06,
+   "texte_en": "So how do we add a custom click behavior?",
+   "mots": [
+    [
+     13.94,
+     14.08,
+     "So"
+    ],
+    [
+     14.08,
+     14.34,
+     "how"
+    ],
+    [
+     14.34,
+     14.44,
+     "do"
+    ],
+    [
+     14.44,
+     14.56,
+     "we"
+    ],
+    [
+     14.56,
+     14.84,
+     "add"
+    ],
+    [
+     14.84,
+     15.04,
+     "a"
+    ],
+    [
+     15.04,
+     15.34,
+     "custom"
+    ],
+    [
+     15.34,
+     15.62,
+     "click"
+    ],
+    [
+     15.62,
+     16.06,
+     "behavior?"
+    ]
+   ],
+   "i": 4
+  },
+  {
+   "t": 16.32,
+   "fin": 17.64,
+   "texte_en": "Well, we can come up here to edit.",
+   "mots": [
+    [
+     16.32,
+     16.46,
+     "Well,"
+    ],
+    [
+     16.6,
+     16.66,
+     "we"
+    ],
+    [
+     16.66,
+     16.8,
+     "can"
+    ],
+    [
+     16.8,
+     16.96,
+     "come"
+    ],
+    [
+     16.96,
+     17.12,
+     "up"
+    ],
+    [
+     17.12,
+     17.24,
+     "here"
+    ],
+    [
+     17.24,
+     17.48,
+     "to"
+    ],
+    [
+     17.48,
+     17.64,
+     "edit."
+    ]
+   ],
+   "i": 5
+  },
+  {
+   "t": 18.04,
+   "fin": 20.72,
+   "texte_en": "If you hover over this card, we can click on click behavior.",
+   "mots": [
+    [
+     18.04,
+     18.2,
+     "If"
+    ],
+    [
+     18.2,
+     18.3,
+     "you"
+    ],
+    [
+     18.3,
+     18.48,
+     "hover"
+    ],
+    [
+     18.48,
+     18.68,
+     "over"
+    ],
+    [
+     18.68,
+     18.92,
+     "this"
+    ],
+    [
+     18.92,
+     19.22,
+     "card,"
+    ],
+    [
+     19.42,
+     19.54,
+     "we"
+    ],
+    [
+     19.54,
+     19.68,
+     "can"
+    ],
+    [
+     19.68,
+     19.84,
+     "click"
+    ],
+    [
+     19.84,
+     20.06,
+     "on"
+    ],
+    [
+     20.06,
+     20.24,
+     "click"
+    ],
+    [
+     20.24,
+     20.72,
+     "behavior."
+    ]
+   ],
+   "i": 6
+  },
+  {
+   "t": 21.08,
+   "fin": 22.96,
+   "texte_en": "We're going to update a dashboard filter.",
+   "mots": [
+    [
+     21.08,
+     21.36,
+     "We're"
+    ],
+    [
+     21.36,
+     21.44,
+     "going"
+    ],
+    [
+     21.44,
+     21.52,
+     "to"
+    ],
+    [
+     21.52,
+     21.86,
+     "update"
+    ],
+    [
+     21.86,
+     22.08,
+     "a"
+    ],
+    [
+     22.08,
+     22.42,
+     "dashboard"
+    ],
+    [
+     22.42,
+     22.96,
+     "filter."
+    ]
+   ],
+   "i": 7
+  },
+  {
+   "t": 23.3,
+   "fin": 27.32,
+   "texte_en": "Let's do it by location, user state, and we'll click save.",
+   "mots": [
+    [
+     23.3,
+     23.7,
+     "Let's"
+    ],
+    [
+     23.7,
+     23.82,
+     "do"
+    ],
+    [
+     23.82,
+     24.0,
+     "it"
+    ],
+    [
+     24.0,
+     24.26,
+     "by"
+    ],
+    [
+     24.26,
+     24.86,
+     "location,"
+    ],
+    [
+     25.52,
+     25.82,
+     "user"
+    ],
+    [
+     25.82,
+     26.2,
+     "state,"
+    ],
+    [
+     26.22,
+     26.58,
+     "and"
+    ],
+    [
+     26.58,
+     26.8,
+     "we'll"
+    ],
+    [
+     26.8,
+     27.02,
+     "click"
+    ],
+    [
+     27.02,
+     27.32,
+     "save."
+    ]
+   ],
+   "i": 8
+  },
+  {
+   "t": 28.74,
+   "fin": 34.94,
+   "texte_en": "Next, when I click on Texas, you can see the location updates to Texas, and all the visuals get updated.",
+   "mots": [
+    [
+     28.74,
+     29.2,
+     "Next,"
+    ],
+    [
+     29.54,
+     29.62,
+     "when"
+    ],
+    [
+     29.62,
+     29.76,
+     "I"
+    ],
+    [
+     29.76,
+     29.98,
+     "click"
+    ],
+    [
+     29.98,
+     30.2,
+     "on"
+    ],
+    [
+     30.2,
+     30.5,
+     "Texas,"
+    ],
+    [
+     30.74,
+     30.76,
+     "you"
+    ],
+    [
+     30.76,
+     30.92,
+     "can"
+    ],
+    [
+     30.92,
+     31.12,
+     "see"
+    ],
+    [
+     31.12,
+     31.3,
+     "the"
+    ],
+    [
+     31.3,
+     31.76,
+     "location"
+    ],
+    [
+     31.76,
+     32.26,
+     "updates"
+    ],
+    [
+     32.26,
+     32.5,
+     "to"
+    ],
+    [
+     32.5,
+     32.88,
+     "Texas,"
+    ],
+    [
+     33.34,
+     33.48,
+     "and"
+    ],
+    [
+     33.48,
+     33.68,
+     "all"
+    ],
+    [
+     33.68,
+     33.9,
+     "the"
+    ],
+    [
+     33.9,
+     34.22,
+     "visuals"
+    ],
+    [
+     34.22,
+     34.48,
+     "get"
+    ],
+    [
+     34.48,
+     34.94,
+     "updated."
+    ]
+   ],
+   "i": 9
+  },
+  {
+   "t": 35.28,
+   "fin": 37.34,
+   "texte_en": "And just like that, we have a custom click behavior.",
+   "mots": [
+    [
+     35.28,
+     35.3,
+     "And"
+    ],
+    [
+     35.3,
+     35.48,
+     "just"
+    ],
+    [
+     35.48,
+     35.66,
+     "like"
+    ],
+    [
+     35.66,
+     35.88,
+     "that,"
+    ],
+    [
+     36.0,
+     36.06,
+     "we"
+    ],
+    [
+     36.06,
+     36.24,
+     "have"
+    ],
+    [
+     36.24,
+     36.4,
+     "a"
+    ],
+    [
+     36.4,
+     36.66,
+     "custom"
+    ],
+    [
+     36.66,
+     36.92,
+     "click"
+    ],
+    [
+     36.92,
+     37.34,
+     "behavior."
+    ]
+   ],
+   "i": 10
+  },
+  {
+   "t": 37.88,
+   "fin": 38.14,
+   "texte_en": "Cheers!",
+   "mots": [
+    [
+     37.88,
+     38.14,
+     "Cheers!"
+    ]
+   ],
+   "i": 11
+  }
+ ],
+ "zooms": [
+  [
+   17.83,
+   19.0,
+   27.55,
+   28.6,
+   179,
+   55,
+   1.85,
+   {
+    "pan": [
+     [
+      20.75,
+      21.9,
+      981,
+      55
+     ]
+    ]
+   }
+  ],
+  [
+   30.97,
+   32.1,
+   32.75,
+   33.8,
+   845,
+   55,
+   1.85
+  ]
+ ],
+ "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur, {pan:[[t1,t2,cx,cy]]}] ; (cx,cy) = POINT FIXE en px CSS de la page (origine = coin haut-gauche de la fenêtre, fenêtre = 980x1723 px du cadre, 1 px de cadre = 1 px CSS à ±10 %) ; zoom 1 : point fixe (179,55) pendant l'entrée et la tenue jusqu'à 20,75 s, puis PANORAMIQUE HORIZONTAL vers le bord droit de la fenêtre (981,55) entre 20,75 et 21,9 s (la barre latérale « Click behavior » apparaît à droite) ; zoom 2 : point fixe (845,55). cy=55 = juste sous le haut de la fenêtre (ligne y=153 du cadre) : AUCUN panoramique vertical. Facteur 1,85 (mesuré 1,844-1,850). Courbe d'entrée ET de sortie : démarrage rapide, fin lente (ease-out : 43 % fait à +0,17 s, 76 % à +0,47 s, 95 % à +0,9 s) => montage.zoom_courbe:'sortie' ; à utiliser avec montage.zoom_point_fixe=true. Conversion viewport 1000 px : x_vp = x_css*1000/980. detecter_zooms.py : 0 zoom (attendu pour un short) ; mesure par SIFT (cv2.estimateAffinePartial2D) sur images à 10 i/s contre une image de référence à échelle 1 (mode édition 17,5 s ; mode vue 9,0 s / 34,0 s).",
+ "zooms_mesure_brute": [
+  {
+   "zoom": 1,
+   "reference": "image d'édition 17,5 s (échelle 1)",
+   "facteur_entree": [
+    [
+     17.8,
+     1.0
+    ],
+    [
+     17.9,
+     1.157
+    ],
+    [
+     18.0,
+     1.367
+    ],
+    [
+     18.1,
+     1.531
+    ],
+    [
+     18.2,
+     1.645
+    ],
+    [
+     18.3,
+     1.72
+    ],
+    [
+     18.4,
+     1.768
+    ],
+    [
+     18.5,
+     1.798
+    ],
+    [
+     18.6,
+     1.817
+    ],
+    [
+     18.8,
+     1.837
+    ],
+    [
+     19.0,
+     1.844
+    ],
+    [
+     19.4,
+     1.849
+    ],
+    [
+     20.0,
+     1.85
+    ]
+   ],
+   "point_fixe_cadre_px_avant_pan": [
+    230,
+    153
+   ],
+   "translation_avant_pan": [
+    -196,
+    -130
+   ],
+   "pan_horizontal": {
+    "debut": 20.75,
+    "fin_approx": 21.9,
+    "point_fixe_cadre_px_apres": [
+     1032,
+     153
+    ],
+    "translation_apres": [
+     -875,
+     -129
+    ],
+    "note": "SIFT impossible pendant le glissement (peu de points communs, mise en page qui change : la barre latérale s'ouvre à 19,48 s) ; borne de fin estimée sur la position du panneau 'Click behavior for…' qui converge vers sa place finale à 21,9 s"
+   },
+   "facteur_sortie_vs_ref_vue": [
+    [
+     27.9,
+     1.19
+    ],
+    [
+     28.0,
+     1.12
+    ],
+    [
+     28.1,
+     1.076
+    ],
+    [
+     28.2,
+     1.048
+    ],
+    [
+     28.3,
+     1.03
+    ],
+    [
+     28.5,
+     1.012
+    ],
+    [
+     28.6,
+     1.008
+    ]
+   ],
+   "debut_sortie_deduit": "27.55 s (la sortie 27,9->28,6 recoupe la sortie 2 décalée de 5,2 s ; l'image 27,5 est encore à pleine échelle, 27,75 à ~1,35)"
+  },
+  {
+   "zoom": 2,
+   "reference": "image vue 34,0 s (échelle 1)",
+   "facteur_entree": [
+    [
+     31.0,
+     1.053
+    ],
+    [
+     31.1,
+     1.258
+    ],
+    [
+     31.2,
+     1.448
+    ],
+    [
+     31.3,
+     1.588
+    ],
+    [
+     31.4,
+     1.68
+    ],
+    [
+     31.5,
+     1.74
+    ],
+    [
+     31.6,
+     1.779
+    ],
+    [
+     31.8,
+     1.818
+    ],
+    [
+     32.0,
+     1.833
+    ],
+    [
+     32.4,
+     1.842
+    ],
+    [
+     32.6,
+     1.843
+    ]
+   ],
+   "facteur_sortie": [
+    [
+     32.7,
+     1.84
+    ],
+    [
+     32.8,
+     1.687
+    ],
+    [
+     32.9,
+     1.48
+    ],
+    [
+     33.0,
+     1.316
+    ],
+    [
+     33.1,
+     1.202
+    ],
+    [
+     33.2,
+     1.127
+    ],
+    [
+     33.3,
+     1.079
+    ],
+    [
+     33.4,
+     1.049
+    ],
+    [
+     33.6,
+     1.017
+    ],
+    [
+     33.8,
+     1.005
+    ],
+    [
+     34.0,
+     1.0
+    ]
+   ],
+   "point_fixe_cadre_px": [
+    896,
+    153
+   ],
+   "translation": [
+    -755,
+    -129
+   ]
+  }
+ ],
+ "centres_fenetre": [],
+ "fondus": [
+  [
+   7.22,
+   7.85
+  ]
+ ],
+ "coupes": [
+  38.67
+ ],
+ "fenetre_ref": [
+  51,
+  98,
+  980,
+  1723
+ ],
+ "geometrie": {
+  "cadre": [
+   1080,
+   1920
+  ],
+  "fenetre_px_cadre": {
+   "x": 51,
+   "y": 98,
+   "largeur": 980,
+   "hauteur": 1723,
+   "rapport_l_sur_h": 0.569,
+   "bord_droit": 1031,
+   "bord_bas": 1821,
+   "coins": "arrondis (~14 px) + ombre portée large et douce sur le fond (fond ~(70,137,197) autour de la fenêtre, ~(82,157,229) vers les bords du cadre)"
+  },
+  "sans_barre_navigateur": "IDENTIQUE à 014 : ni onglets ni barre d'URL ; le haut de la fenêtre est directement la barre Metabase (hamburger, logo, fil « Examples », champ Search, bouton « + New », roue dentée) : fenetre_haut = 98 (haut de la fenêtre), chrome_ui_px = 0",
+  "fond_uni": "#4F9CE2 (79,156,226) vers les bords du cadre, assombri autour de la fenêtre par l'ombre (≈ (70,137,197) à 30 px)",
+  "viewport_css_estime": {
+   "largeur": 980,
+   "hauteur": 1723,
+   "echelle_px_cadre_par_px_css": 1.0,
+   "incertitude": "±10 % : champs de filtre hauts de ~38 px, bouton « + New » de ~32 px ; la mise en page à 2 colonnes de cartes impose largeur >= 752 px CSS ; proposition de config : viewport {w:1000,h:1758}, dpr 1.5 (même rapport h/l que la fenêtre mesurée 1723/980 = 1,758), montage.fenetre_largeur 980, fenetre_haut 98, sortie [1080,1920], fond #4F9CE2, zoom_point_fixe true, zoom_courbe 'sortie'. Les points fixes du storyboard sont en px CSS à l'échelle 980 : x_viewport = x*1000/980."
+  },
+  "version_metabase_filmee": "≈ 0.5x (fil d'Ariane « Examples », champ Search large, mode édition avec barre d'outils « + / T / lien / onglet / filtre / … » et bandeau « You're editing this dashboard. » + Cancel / Save) ; 0.65.6.1 à adapter (PROCEDURE §3 bis)",
+  "grille_cartes_rect_px_cadre_approx": {
+   "titre_dashboard": [
+    76,
+    194
+   ],
+   "onglets_y": 244,
+   "filtres_y": 296,
+   "section_1_y": 362,
+   "Revenue by state": [
+    76,
+    390,
+    422,
+    656
+   ],
+   "Buyers by age group": [
+    430,
+    390,
+    1006,
+    656
+   ],
+   "section_2_y": 684,
+   "rangee_2": [
+    712,
+    940
+   ],
+   "rangee_3": [
+    982,
+    1252
+   ],
+   "rangee_4": [
+    1262,
+    1530
+   ],
+   "colonnes": "carte gauche ≈ 35 % de la largeur (map), carte droite ≈ 59 % ; 2 colonnes sur 4 rangées de cartes ; rien sous la 4e rangée"
+  }
+ },
+ "camera": [
+  {
+   "id": "C0",
+   "t_debut": 0.0,
+   "t_fin": 7.22,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre vertical (homme barbu, casque, hoodie gris, fond bleu cyan dégradé), sans interface ; sous-titres mot à mot centrés (x=540, lettres y 1734-1815)"
+  },
+  {
+   "id": "C1",
+   "t_debut": 7.22,
+   "t_fin": 7.85,
+   "type": "fondu_enchaine",
+   "description": "Fondu enchaîné face cam -> fenêtre Metabase (mélange 50 % vers 7,5 s, ~90 % de fenêtre à 7,75 s) ; la bulle ronde apparaît pendant le fondu ; curseur flèche déjà posé en (0,389 ; 0,323) de la fenêtre"
+  },
+  {
+   "id": "C2",
+   "t_debut": 7.85,
+   "t_fin": 17.83,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "description": "Plan large, fenêtre entière sur fond bleu : tableau de bord « E-commerce insights », onglet Demographics (puis mode édition dès 17,25 s)"
+  },
+  {
+   "id": "Z1",
+   "t_debut": 17.83,
+   "t_fin": 28.6,
+   "type": "zoom",
+   "facteur": 1.85,
+   "description": "Zoom ×1,85, point fixe (179,55) CSS ; entrée 17,83-19,0 s ; panoramique horizontal vers le bord droit de la fenêtre 20,75-21,9 s (la barre latérale s'ouvre à 19,48 s) ; sortie 27,55-28,6 s ; pas de suivi du curseur"
+  },
+  {
+   "id": "C3",
+   "t_debut": 28.6,
+   "t_fin": 30.97,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "description": "Plan large : tableau de bord en mode vue, enregistré ; curseur vers l'État du Texas"
+  },
+  {
+   "id": "Z2",
+   "t_debut": 30.97,
+   "t_fin": 33.8,
+   "type": "zoom",
+   "facteur": 1.85,
+   "description": "Zoom ×1,85, point fixe (845,55) CSS (haut de la page, vers le filtre Location) ; entrée 30,97-32,1 s ; sortie 32,75-33,8 s ; le filtre Location = TX et les cartes qui se rechargent"
+  },
+  {
+   "id": "C4",
+   "t_debut": 33.8,
+   "t_fin": 38.67,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "description": "Plan large, curseur flèche immobile en (0,759 ; 0,165) ; cartes mises à jour ; le présentateur fait le V de la paix dans la bulle (≈ 37,6-38,6 s)"
+  },
+  {
+   "id": "C5",
+   "t_debut": 38.67,
+   "t_fin": 40.5,
+   "type": "carte_fin_logo",
+   "description": "COUPE SÈCHE (38,65 s fenêtre intacte, 38,683 s fond uni ; pas de fondu) vers le fond uni clair + logo en points"
+  }
+ ],
+ "hors_metabase": [
+  {
+   "type": "face_cam_plein_cadre",
+   "t_debut": 0.0,
+   "t_fin": 7.22,
+   "note": "PAS de carte titre : la vidéo démarre directement sur la face cam, parole à 0,50 s ; fondu enchaîné vers l'écran 7,22-7,85 s"
+  },
+  {
+   "type": "sous_titres_incrustes",
+   "t_debut": 0.5,
+   "t_fin": 38.4,
+   "style": "UN MOT À LA FOIS, police sans-serif humaniste grasse (type Lato Black), texte bleu #50 9D E2 (80,157,226) avec contour noir épais et légère ombre, majuscules",
+   "position": "face cam : centré x=540, lettres de y≈1734 à 1815 (hauteur de capitale ≈ 81 px) ; sur l'écran (après 7,85 s) : plus petits (capitale ≈ 61 px), centrés x≈705, lettres de y≈1646 à 1707, à droite de la bulle ; ne suivent pas le zoom ; dernier mot « CHEERS » jusqu'à ≈ 38,4 s, absent à 38,5 s",
+   "mots": "un mot à l'instant de départ Whisper de chaque mot (transcription_en.json medium.en), précision ±0,1 s"
+  },
+  {
+   "type": "bulle_face_cam",
+   "t_debut": 7.22,
+   "t_fin": 38.67,
+   "geometrie": "disque centré (239,1682), diamètre ≈ 375 px (x 51-427, y 1495-1868), mord sur le coin bas-gauche de la fenêtre (qui finit à y=1821), liseré clair + ombre ; apparaît dans le fondu 7,22-7,85 s, disparaît à la coupe 38,67 s"
+  },
+  {
+   "type": "carte_fin_logo",
+   "t_debut": 38.67,
+   "t_fin": 40.5,
+   "fond": "#ECF5FA (236,245,250)",
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "motif_note": "relevé sur l'image 40,2 s : 6 rangées de 5 colonnes, rangées 0 et 5 = 1 point central clair ; 'x' = point FONCÉ (79,156,226)=#4F9CE2, 'o' = point CLAIR (194,216,239) ; IDENTIQUE à 014 (fin_logo.motif)",
+   "pas": 62.5,
+   "rayon": 22,
+   "centre": [
+    540,
+    960
+   ],
+   "colonnes_x": [
+    415,
+    477,
+    540,
+    602,
+    665
+   ],
+   "rangees_y": [
+    804,
+    866,
+    929,
+    991,
+    1053,
+    1116
+   ],
+   "apparition": "COUPE SÈCHE à 38,67 s vers le fond uni (pas de fondu), vide jusqu'à 38,75 s ; logo : points minuscules (38,78 s) qui grossissent (rayon ≈ 6 à 38,85 -> ≈ 26 de dépassement à 39,25 s -> 22 vers 39,5 s) ; les points clairs prennent leur couleur (194,216,239) à 39,28 s, les points 'x' foncent entre 39,32 et 39,5 s ; fixe de ≈ 39,6 s à la fin (40,5 s)",
+   "logo_retard_depuis_coupe": 0.11
+  }
+ ],
+ "actions": [
+  {
+   "t": 7.5,
+   "t_arrivee": 7.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur FLÈCHE posé, immobile, juste sous le titre « Age insights breakdowns » / à gauche de la carte « Buyers by age group » (sous la carte « Revenue by state »)",
+   "pos_fenetre": [
+    0.389,
+    0.323
+   ],
+   "pos_css": [
+    381,
+    556
+   ],
+   "ecran": "Plan large, tableau de bord E-commerce insights, onglet Demographics",
+   "phrase": 3,
+   "note": "visible dès le fondu (7,5 s) ; ne bouge pas jusqu'à 11,3 s (appariement de gabarit : même pixel de 7,8 à 11,2 s)"
+  },
+  {
+   "t": 11.8,
+   "t_arrivee": 11.8,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "État du Texas sur la carte « Revenue by state » (carte des États-Unis, Texas en bleu foncé = 108.5k +) ; infobulle « User → State : Texas / Sum of Total : 108,466.6 »",
+   "pos_fenetre": [
+    0.246,
+    0.269
+   ],
+   "pos_css": [
+    241,
+    464
+   ],
+   "ecran": "Plan large",
+   "phrase": 3,
+   "note": "départ du curseur 11,35 s -> 11,4 (408,646) -> 11,6 (334,610) -> 11,8 (294,584) ; infobulle visible 11,65-11,95 s (aucune à 12,0 s) ; curseur FLÈCHE (la carte n'a pas encore de clic configuré) ; coïncide avec « and when I click on Texas » (10,80-11,88 s) : il ne clique PAS ici, il survole seulement"
+  },
+  {
+   "t": 12.05,
+   "t_arrivee": 12.5,
+   "t_clic": null,
+   "type": "deplacement",
+   "cible": "le curseur redescend/glisse vers la droite et se pose entre la carte « Revenue by state » et la carte « Buyers by age group », sous la légende de la carte",
+   "pos_fenetre": [
+    0.286,
+    0.31
+   ],
+   "pos_css": [
+    280,
+    534
+   ],
+   "ecran": "Plan large",
+   "phrase": 3,
+   "note": "12,05 s (316,613) -> 12,4 (328,629) -> immobile en (331,632) de 12,5 s à 16,0 s (aucun mouvement pendant « I want it to filter this dashboard » ni « So how do we add a custom click behavior? »)"
+  },
+  {
+   "t": 16.2,
+   "t_arrivee": 16.8,
+   "t_clic": 17.2,
+   "type": "clic",
+   "cible": "icône crayon « Edit dashboard » (infobulle « Edit dashboard ») en haut à droite, sous la barre Metabase, 1re icône de la rangée crayon / export / horloge / signet / « i » / « … » à droite du titre",
+   "pos_fenetre": [
+    0.726,
+    0.053
+   ],
+   "pos_css": [
+    711,
+    91
+   ],
+   "ecran": "Plan large -> mode édition : bandeau « You're editing this dashboard. », Cancel / Save en haut à droite, barre d'outils + / T / lien / onglet / filtre / …",
+   "phrase": 5,
+   "note": "départ 16,2 s (400,598) -> 16,4 (593,414) -> 16,6 -> arrivée sur l'icône 16,8 (infobulle « Edit dashboard » visible 16,7-17,1 s) ; le bandeau d'édition apparaît à 17,25 s (changement de page net entre 17,217 et 17,25) => clic ≈ 17,2 s ; curseur main (pointer)"
+  },
+  {
+   "t": 17.3,
+   "t_arrivee": 17.3,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "le curseur reste au même endroit de l'écran : il se retrouve sur l'icône « T » (infobulle « Add a heading or text ») de la barre d'outils du mode édition",
+   "pos_fenetre": [
+    0.733,
+    0.052
+   ],
+   "pos_css": [
+    718,
+    89
+   ],
+   "ecran": "Mode édition, plan large (zoom pas encore commencé)",
+   "phrase": 5,
+   "note": "immobile de 17,1 à 17,65 s ; repart à 17,7 s vers la carte « Revenue by state » (17,8 s : (668,223))"
+  },
+  {
+   "t": 17.7,
+   "t_arrivee": 18.5,
+   "t_clic": 19.4,
+   "type": "clic",
+   "cible": "icône « Click behavior » (3e des 6 icônes : flèche-dans-boîte, palette, Click behavior, ⇄, dupliquer, ×) de la barre qui apparaît au survol de la carte « Revenue by state » ; infobulle « Click behavior »",
+   "pos_fenetre": [
+    0.244,
+    0.171
+   ],
+   "pos_css": [
+    239,
+    294
+   ],
+   "ecran": "Zoom ×1,85 (point fixe 179,55) puis, à 19,48 s, la barre latérale « Click behavior for Revenue by state » s'ouvre et le tableau de bord passe en mode « On click » (puces bleues « On click  Open the drill-through menu » sur chaque carte, cartes « Heading Card »)",
+   "phrase": 6,
+   "note": "le curseur (main) va de la barre d'outils jusqu'à l'icône pendant le zoom (17,7-18,5 s) ; arrivée 18,5 s (infobulle 18,45-19,4 s) ; l'icône s'allume en bleu (appui) à 19,38 s ; changement de page à 19,48 s => clic ≈ 19,4 s ; coordonnées pos_fenetre déduites du cadre zoomé (340,595) -> (290,392) page ; la voix dit « we can click on click behavior » 19,42-20,72 s : le clic COÏNCIDE avec le début de ces mots ; curseur immobile 19,4 -> 20,7 s"
+  },
+  {
+   "t": 20.8,
+   "t_arrivee": 21.35,
+   "t_clic": 22.15,
+   "type": "clic",
+   "cible": "option « Update a dashboard filter » de la barre latérale (3e des 3 options : « Open the Metabase drill-through menu » (cochée par défaut), « Go to a custom destination », « Update a dashboard filter » avec chevron >)",
+   "pos_fenetre": null,
+   "ecran": "Zoom ×1,85, panoramique horizontal 20,75-21,9 s jusqu'au bord droit de la fenêtre : panneau « Click behavior for Revenue by state » ; après le clic : « Pick one or more filters to update / Available filters : Vendor, Category, Location », le bouton bleu « Update a dashboard filter » avec ×",
+   "phrase": 7,
+   "note": "le curseur monte/glisse pendant le panoramique (flou à 20,75-21,25 s), arrive sur l'option à 21,35 s, y reste 0,8 s ; changement de page à 22,18 s => clic ≈ 22,15 s (« We're going to update a dashboard filter » 21,08-22,96 s)"
+  },
+  {
+   "t": 22.9,
+   "t_arrivee": 23.65,
+   "t_clic": 24.2,
+   "type": "clic",
+   "cible": "« Location » dans la liste « Available filters » (Vendor, Category, Location) ; un menu « COLUMNS » s'ouvre : « User → State » / « Sum of Total »",
+   "pos_fenetre": null,
+   "ecran": "Zoom ×1,85, point fixe bord droit : panneau latéral",
+   "phrase": 8,
+   "note": "le curseur (flèche à 23,0 s puis main) descend lentement le long de la liste : Vendor 23,0, Category 23,25-23,5, arrive sur Location à 23,65 s ; le menu apparaît à 24,267 s => clic ≈ 24,2 s (« Let's do it by location » 23,30-24,86 s)"
+  },
+  {
+   "t": 24.5,
+   "t_arrivee": 24.85,
+   "t_clic": 25.25,
+   "type": "choix_liste",
+   "cible": "entrée « User → State » du menu « COLUMNS » (l'autre entrée est « Sum of Total ») ; la ligne passe en surbrillance bleue au survol",
+   "pos_fenetre": null,
+   "ecran": "Après le clic : carte « User → State column / Location filter » avec ×, et « Other available filters : Vendor, Category »",
+   "phrase": 8,
+   "note": "curseur main sur la ligne dès 24,85 s (surbrillance 24,9 s), changement de page à 25,30 s => clic ≈ 25,25 s ; la voix dit « user state » 25,52-26,20 s : le clic PRÉCÈDE les mots de ≈ 0,3 s"
+  },
+  {
+   "t": 25.4,
+   "t_arrivee": 26.85,
+   "t_clic": 27.1,
+   "type": "clic",
+   "cible": "bouton « Save » (blanc, en haut à droite, à côté de « Cancel ») du bandeau d'édition",
+   "pos_fenetre": [
+    0.942,
+    0.01
+   ],
+   "pos_css": [
+    923,
+    18
+   ],
+   "ecran": "Zoom ×1,85 ; le bouton devient « Saving… » à 27,2 s ; la page repasse en mode vue (zoom arrière 27,55-28,6 s)",
+   "phrase": 8,
+   "note": "le curseur dérive vers le bas à droite 25,3-26,0 s (immobile ≈ 25,5-26,0 sous la liste), puis monte vite vers Save (flou 26,25 s ; passe sur l'infobulle « Toggle width » de « … » à 26,25-26,5 s) ; arrive sur Save à 26,85 s ; clic ≈ 27,1 s ; « and we'll click save » 26,22-27,32 s ; curseur hors cadre/flou 27,3-27,8 s"
+  },
+  {
+   "t": 27.9,
+   "t_arrivee": 29.6,
+   "t_clic": 30.05,
+   "type": "clic",
+   "cible": "État du Texas sur la carte « Revenue by state » (même cible que le survol de 11,8 s)",
+   "pos_fenetre": [
+    0.249,
+    0.269
+   ],
+   "pos_css": [
+    244,
+    464
+   ],
+   "ecran": "Plan large, mode vue : infobulle « User → State : Texas / Sum of Total : 108,466.6 » à 29,5-30,0 s ; à 30,1 s le filtre Location affiche « TX » et toutes les cartes affichent un indicateur de chargement",
+   "phrase": 9,
+   "note": "après Save le curseur réapparaît à 27,9 s sur le graphique « Revenue per individual age » (infobulles parasites 28,0-28,9 s) puis glisse vers le Texas : 29,0 (465,759), 29,2 (352,657), 29,4 (320,598), 29,6 (301,570), immobile (295,562) 29,8-30,3 ; curseur MAIN (le clic est configuré) ; clic ≈ 30,05 s (infobulle encore là à 30,0, absente à 30,1) ; « Next, when I click on Texas » 28,74-30,50 s"
+  },
+  {
+   "t": 30.4,
+   "t_arrivee": 31.05,
+   "t_clic": null,
+   "type": "deplacement",
+   "cible": "le curseur FLÈCHE monte vers le filtre « Location » (valeur TX) et s'arrête juste sous son bord inférieur",
+   "pos_fenetre": [
+    0.686,
+    0.142
+   ],
+   "pos_css": [
+    672,
+    245
+   ],
+   "ecran": "Zoom ×1,85 (point fixe 845,55) dès 30,97 s : filtre Location = TX ; cartes en chargement puis rechargées (« Buyers by age group » recharge à 31,8 s, graphiques verts à 32,0-32,5 s)",
+   "phrase": 9,
+   "note": "30,6 (297,587), 30,7 (399,536), 30,8 (499,473), 30,9 (600,421), 31,0 (673,391) puis ≈ (715,358) à 31,1 s, (723,343) à 32,0 s ; reste ≈ immobile jusqu'à 32,6 s ; « you can see the location updates to Texas » 30,74-32,88 s"
+  },
+  {
+   "t": 32.7,
+   "t_arrivee": 33.5,
+   "t_clic": null,
+   "type": "deplacement",
+   "cible": "le curseur dérive légèrement vers la droite/le bas et se fige sous le filtre Location",
+   "pos_fenetre": [
+    0.759,
+    0.165
+   ],
+   "pos_css": [
+    744,
+    284
+   ],
+   "ecran": "Plan large après la sortie de zoom (32,75-33,8 s) : tout le tableau de bord filtré sur TX",
+   "phrase": 9,
+   "note": "immobile en (795,382) de 33,5 s jusqu'à la coupe de 38,67 s ; « and all the visuals get updated » 33,34-34,94 s"
+  }
+ ],
+ "ecran_apres_clic_texas": "Filtre Location : étiquette « Location » en haut du champ, valeur « TX » en bleu, croix × ; contour bleu du champ. Carte « Revenue by state » : carte grise des États-Unis avec le seul Texas en violet foncé, légende réduite à « 108.5k + ». « Buyers by age group » : axe y jusqu'à 35 (valeurs ≈ 3, 16, 31, 29, 21, 29, 22, 16, 19, 8). Les 6 cartes de « Age insights breakdowns » se rechargent avec des valeurs très inférieures (ex. « Revenue per age group » axe jusqu'à 25.0k, étiquettes 1.9k, 9.5k, 20.3k, 11.8k, 18.4k, 14.7k, 3.5k).",
+ "dashboard": {
+  "titre": "E-commerce insights",
+  "collection_fil_ariane": "Examples",
+  "onglets": [
+   "Overview",
+   "Portfolio performance",
+   "Demographics (actif, souligné en bleu)"
+  ],
+  "filtres": [
+   "Vendor (icône T)",
+   "Date Range (icône calendrier)",
+   "Category (icône T)",
+   "Location (icône épingle)"
+  ],
+  "icones_entete_dashboard": "crayon (Edit dashboard), export, horloge, signet, « i », « … » (à droite du titre)",
+  "sections": [
+   "Who and where are our customers",
+   "Age insights breakdowns"
+  ],
+  "cartes_dans_l_ordre": [
+   {
+    "titre": "Revenue by state",
+    "section": "Who and where are our customers",
+    "type": "carte choroplèthe des États-Unis",
+    "legende": "1.4k - 12.4k / 16.8k - 27… / 30.0k - 42… / 44.7k - 66… / 108.5k +",
+    "colonne_gauche": true,
+    "infobulle": "User → State : <État> / Sum of Total : <valeur> (Texas : 108,466.6)"
+   },
+   {
+    "titre": "Buyers by age group",
+    "type": "barres violettes",
+    "axe_y": "Buyers (0-350)",
+    "axe_x": "Age : 25 - 30, 35 - 40, 45 - 50, 55 - 60 (tranches de 5 ans)"
+   },
+   {
+    "titre": "Revenue per age group",
+    "section": "Age insights breakdowns",
+    "type": "barres vertes avec étiquettes",
+    "axe_y": "Sum of Total (0-250.0k)",
+    "axe_x": "Age 20-70"
+   },
+   {
+    "titre": "Revenue per individual age",
+    "type": "barres vertes fines avec étiquettes",
+    "axe_y": "Total revenue (0-50.0k)"
+   },
+   {
+    "titre": "Product category orders per age group",
+    "type": "barres empilées",
+    "axe_y": "0-3,000",
+    "couleurs": "violet foncé, violet, bleu clair, bleu"
+   },
+   {
+    "titre": "Product category orders per individual age",
+    "type": "barres empilées 100 %",
+    "legende": "Doohickey, Gadget, Gizmo, Widget",
+    "axe_y": "Orders by category 0-100 %"
+   },
+   {
+    "titre": "Orders by source per age group",
+    "type": "barres empilées",
+    "axe_y": "0-3.0k",
+    "valeurs": "2.0k, 2.6k, 2.2k, 2.3k, 2.1k, 2.5k, 2.1k"
+   },
+   {
+    "titre": "Orders by source per individual age",
+    "type": "barres empilées 100 %",
+    "legende": "Affiliate, Facebook, Organic, Twitter, Google",
+    "axe_y": "Orders by Sources 0-100 %"
+   }
+  ],
+  "disposition": "2 colonnes : carte gauche étroite (≈ 35 %) + carte droite large (≈ 59 %) sur 4 rangées de cartes ; section 1 = 1 rangée (carte, barres), section 2 = 3 rangées ; tout visible sans défiler ; la bulle de face cam masque le bas-gauche de la fenêtre (sous la 4e rangée, zone vide)",
+  "mode_edition": "bandeau bleu « You're editing this dashboard. » + Cancel / Save ; barre d'outils (+ ajouter une question, T texte/titre, lien/iframe, onglet, filtre, « … ») ; filtres avec poignée de glissement et roue dentée ; onglet « + » ; au survol d'une carte : barre de 6 icônes (flèche-boîte, palette, Click behavior, ⇄, dupliquer, ×) ; panneau latéral droit « Click behavior for Revenue by state » : « Open the Metabase drill-through menu » (coché), « Go to a custom destination », « Update a dashboard filter »"
+ },
+ "valeurs_visibles": {
+  "tooltip_texas": "User → State : Texas ; Sum of Total : 108,466.6",
+  "filtre_apres_clic": "Location = TX",
+  "legende_carte_avant": "5 classes 1.4k-12.4k … 108.5k +",
+  "legende_carte_apres": "108.5k + seulement (Texas)"
+ },
+ "etat_initial": "Tableau de bord « E-commerce insights » (collection Examples), ONGLET DEMOGRAPHICS déjà sélectionné, 4 filtres vides (Vendor, Date Range, Category, Location), sans défilement, aucun menu ouvert ; curseur flèche posé en (0,389 ; 0,323) de la fenêtre dès 7,5 s",
+ "changements_ecran": [
+  7.22,
+  7.85,
+  17.25,
+  19.48,
+  22.18,
+  24.27,
+  25.3,
+  27.15,
+  27.55,
+  28.6,
+  30.1,
+  30.97,
+  33.8,
+  38.67,
+  39.6
+ ],
+ "notes_pour_l_orchestrateur": [
+  "Aucune saisie au clavier. Ordre exact : (1) survol Texas 11,8 sans clic ; (2) clic crayon 17,2 ; (3) survol de la carte « Revenue by state » (la barre d'icônes apparaît) ; (4) clic icône « Click behavior » 19,4 ; (5) clic « Update a dashboard filter » 22,15 ; (6) clic « Location » 24,2 ; (7) clic « User → State » 25,25 ; (8) clic Save 27,1 ; (9) clic Texas 30,05 ; (10) curseur vers le filtre Location, immobile jusqu'à la fin. Aucun défilement, aucune molette.",
+  "Temps morts du curseur : immobile 7,5-11,3 s ; 12,5-16,0 s ; 17,1-17,65 s ; 19,4-20,7 s ; 21,4-22,1 s ; 25,5-26,0 s ; 33,5-38,67 s. Les clics PRÉCÈDENT parfois les mots (Save : le clic à 27,1 vient APRÈS « click » 26,5 ; User → State : le clic 25,25 précède « user » 25,52).",
+  "Le curseur est une FLÈCHE sur la carte avant la configuration (survol du Texas à 11,8) et une MAIN (pointer) sur tout élément cliquable, y compris le Texas à 29,6-30,3 s une fois le comportement configuré : vérifier que le Texas montre bien la main après Save sur la 0.65.",
+  "Silences de voix : 20,72-21,08 s, 22,96-23,30 s, 27,32-28,74 s (1,4 s : enregistrement de la sauvegarde, zoom arrière, le curseur revient vers la carte) ; 7,48-7,82 s et 13,56-13,94 s entre phrases. La voix suit l'écran de près : pas de grand temps mort.",
+  "La transcription small.en rate/déforme 23-30 s (« Let's do that on Texas ») : transcription_en.json a été produite avec le modèle medium.en (mots : 'Let's do it by location, user state, and we'll click save. Next, when I click on Texas…'), cohérente avec les sous-titres incrustés.",
+  "Panoramique du zoom 1 (20,75-21,9 s) : la barre latérale s'ouvre à droite à 19,48 s, la caméra glisse ensuite vers le bord droit de la fenêtre (x fixe 230 -> 1032 en px du cadre) ; pendant ce temps le curseur va de la carte vers l'option « Update a dashboard filter ». Pas de panoramique vertical.",
+  "Pendant les deux zooms le curseur ne suit pas la caméra : la caméra est fixe ; les coordonnées de curseur lues dans les images zoomées ne sont PAS celles de la page (utiliser boundingBox des éléments).",
+  "Après Save (27,1) la page repasse en mode vue : le curseur réapparaît à 27,9 s sur le graphique « Revenue per individual age » (infobulles 28,0-28,9 s, non essentielles, peuvent apparaître ou non), puis glisse vers le Texas en 0,8 s (28,9 -> 29,6) en décélérant, et se pose 0,45 s avant le clic (29,6 -> 30,05).",
+  "Après le clic Texas (30,05) les cartes affichent des indicateurs de chargement 30,1-31,5 s puis se redessinent (carte gauche/droite 1re rangée ≈ 31,8 s, autres ≈ 32,0-32,5 s) : prévoir un attente ≥ 1,5 s avant la sortie de zoom (32,75 s).",
+  "Fin : la fenêtre reste affichée jusqu'à la coupe sèche de 38,67 s (pas de fondu ; fin_logo.logo_retard ≈ 0,11 s, logo en points qui grossit 38,78-39,5 s) ; le présentateur fait le V de la paix dans la bulle de 37,6 à 38,6 s.",
+  "Phrase 1-2 (0-7,5 s) et fondu 7,22-7,85 s : face cam, aucun écran ; l'écran n'existe qu'à partir de 7,85 s (curseur déjà en place). Le fondu enchaîné (montage.fondus [[7.22,7.85]]) et la carte de fin (fond #ECF5FA, motif identique à 014) sont à reproduire comme dans 014.",
+  "Les instants de clic sont déduits du premier changement visible de la page (30 i/s) moins ≈ 0,05 s ; les arrivées de curseur à 10 i/s (±0,05 s) ; les positions de curseur dans le cadre zoomé n'ont pas été converties en coordonnées de page sauf indication.",
+  "Mise en page 0.65.6.1 à vérifier : l'original montre l'onglet Demographics du tableau « E-commerce insights » avec carte « Revenue by state » + « Buyers by age group » en 1re rangée ; il faudra que la carte de la 1re rangée soit à gauche et que l'icône « Click behavior » apparaisse en 3e position au survol."
+ ]
+}

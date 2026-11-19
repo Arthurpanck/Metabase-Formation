@@ -1,0 +1,827 @@
+{
+ "segments": [
+  {
+   "start": 0.49999999999999833,
+   "end": 5.98,
+   "text": " What's up guys, this is Matthew from MetaBase, and I'm going to show you how you can add custom click behaviors to your dashboard.",
+   "words": [
+    [
+     0.49999999999999833,
+     0.92,
+     " What's"
+    ],
+    [
+     0.92,
+     1.04,
+     " up"
+    ],
+    [
+     1.04,
+     1.3,
+     " guys,"
+    ],
+    [
+     1.36,
+     1.54,
+     " this"
+    ],
+    [
+     1.54,
+     1.7,
+     " is"
+    ],
+    [
+     1.7,
+     1.88,
+     " Matthew"
+    ],
+    [
+     1.88,
+     2.12,
+     " from"
+    ],
+    [
+     2.12,
+     2.46,
+     " MetaBase,"
+    ],
+    [
+     2.58,
+     2.74,
+     " and"
+    ],
+    [
+     2.74,
+     2.92,
+     " I'm"
+    ],
+    [
+     2.92,
+     3.02,
+     " going"
+    ],
+    [
+     3.02,
+     3.08,
+     " to"
+    ],
+    [
+     3.08,
+     3.22,
+     " show"
+    ],
+    [
+     3.22,
+     3.38,
+     " you"
+    ],
+    [
+     3.38,
+     3.5,
+     " how"
+    ],
+    [
+     3.5,
+     3.64,
+     " you"
+    ],
+    [
+     3.64,
+     3.82,
+     " can"
+    ],
+    [
+     3.82,
+     4.02,
+     " add"
+    ],
+    [
+     4.02,
+     4.42,
+     " custom"
+    ],
+    [
+     4.42,
+     4.66,
+     " click"
+    ],
+    [
+     4.66,
+     5.1,
+     " behaviors"
+    ],
+    [
+     5.1,
+     5.38,
+     " to"
+    ],
+    [
+     5.38,
+     5.62,
+     " your"
+    ],
+    [
+     5.62,
+     5.98,
+     " dashboard."
+    ]
+   ]
+  },
+  {
+   "start": 6.3,
+   "end": 7.48,
+   "text": " Let's jump right into it.",
+   "words": [
+    [
+     6.3,
+     6.46,
+     " Let's"
+    ],
+    [
+     6.46,
+     6.6,
+     " jump"
+    ],
+    [
+     6.6,
+     6.76,
+     " right"
+    ],
+    [
+     6.76,
+     7.04,
+     " into"
+    ],
+    [
+     7.04,
+     7.48,
+     " it."
+    ]
+   ]
+  },
+  {
+   "start": 7.82,
+   "end": 13.56,
+   "text": " Here, I'm looking at our example demographics dashboard, and when I click on Texas, I want it to filter this dashboard.",
+   "words": [
+    [
+     7.82,
+     7.96,
+     " Here,"
+    ],
+    [
+     8.16,
+     8.38,
+     " I'm"
+    ],
+    [
+     8.38,
+     8.62,
+     " looking"
+    ],
+    [
+     8.62,
+     8.76,
+     " at"
+    ],
+    [
+     8.76,
+     8.86,
+     " our"
+    ],
+    [
+     8.86,
+     9.26,
+     " example"
+    ],
+    [
+     9.26,
+     9.9,
+     " demographics"
+    ],
+    [
+     9.9,
+     10.58,
+     " dashboard,"
+    ],
+    [
+     10.8,
+     10.94,
+     " and"
+    ],
+    [
+     10.94,
+     11.02,
+     " when"
+    ],
+    [
+     11.02,
+     11.1,
+     " I"
+    ],
+    [
+     11.1,
+     11.3,
+     " click"
+    ],
+    [
+     11.3,
+     11.56,
+     " on"
+    ],
+    [
+     11.56,
+     11.88,
+     " Texas,"
+    ],
+    [
+     12.12,
+     12.22,
+     " I"
+    ],
+    [
+     12.22,
+     12.36,
+     " want"
+    ],
+    [
+     12.36,
+     12.48,
+     " it"
+    ],
+    [
+     12.48,
+     12.62,
+     " to"
+    ],
+    [
+     12.62,
+     12.9,
+     " filter"
+    ],
+    [
+     12.9,
+     13.12,
+     " this"
+    ],
+    [
+     13.12,
+     13.56,
+     " dashboard."
+    ]
+   ]
+  },
+  {
+   "start": 13.94,
+   "end": 16.06,
+   "text": " So how do we add a custom click behavior?",
+   "words": [
+    [
+     13.94,
+     14.08,
+     " So"
+    ],
+    [
+     14.08,
+     14.34,
+     " how"
+    ],
+    [
+     14.34,
+     14.44,
+     " do"
+    ],
+    [
+     14.44,
+     14.56,
+     " we"
+    ],
+    [
+     14.56,
+     14.84,
+     " add"
+    ],
+    [
+     14.84,
+     15.04,
+     " a"
+    ],
+    [
+     15.04,
+     15.34,
+     " custom"
+    ],
+    [
+     15.34,
+     15.62,
+     " click"
+    ],
+    [
+     15.62,
+     16.06,
+     " behavior?"
+    ]
+   ]
+  },
+  {
+   "start": 16.32,
+   "end": 20.72,
+   "text": " Well, we can come up here to edit. If you hover over this card, we can click on click behavior.",
+   "words": [
+    [
+     16.32,
+     16.46,
+     " Well,"
+    ],
+    [
+     16.6,
+     16.66,
+     " we"
+    ],
+    [
+     16.66,
+     16.8,
+     " can"
+    ],
+    [
+     16.8,
+     16.96,
+     " come"
+    ],
+    [
+     16.96,
+     17.12,
+     " up"
+    ],
+    [
+     17.12,
+     17.24,
+     " here"
+    ],
+    [
+     17.24,
+     17.48,
+     " to"
+    ],
+    [
+     17.48,
+     17.64,
+     " edit."
+    ],
+    [
+     18.04,
+     18.2,
+     " If"
+    ],
+    [
+     18.2,
+     18.3,
+     " you"
+    ],
+    [
+     18.3,
+     18.48,
+     " hover"
+    ],
+    [
+     18.48,
+     18.68,
+     " over"
+    ],
+    [
+     18.68,
+     18.92,
+     " this"
+    ],
+    [
+     18.92,
+     19.22,
+     " card,"
+    ],
+    [
+     19.42,
+     19.54,
+     " we"
+    ],
+    [
+     19.54,
+     19.68,
+     " can"
+    ],
+    [
+     19.68,
+     19.84,
+     " click"
+    ],
+    [
+     19.84,
+     20.06,
+     " on"
+    ],
+    [
+     20.06,
+     20.24,
+     " click"
+    ],
+    [
+     20.24,
+     20.72,
+     " behavior."
+    ]
+   ]
+  },
+  {
+   "start": 21.08,
+   "end": 27.32,
+   "text": " We're going to update a dashboard filter. Let's do it by location, user state, and we'll click save.",
+   "words": [
+    [
+     21.08,
+     21.36,
+     " We're"
+    ],
+    [
+     21.36,
+     21.44,
+     " going"
+    ],
+    [
+     21.44,
+     21.52,
+     " to"
+    ],
+    [
+     21.52,
+     21.86,
+     " update"
+    ],
+    [
+     21.86,
+     22.08,
+     " a"
+    ],
+    [
+     22.08,
+     22.42,
+     " dashboard"
+    ],
+    [
+     22.42,
+     22.96,
+     " filter."
+    ],
+    [
+     23.3,
+     23.7,
+     " Let's"
+    ],
+    [
+     23.7,
+     23.82,
+     " do"
+    ],
+    [
+     23.82,
+     24.0,
+     " it"
+    ],
+    [
+     24.0,
+     24.26,
+     " by"
+    ],
+    [
+     24.26,
+     24.86,
+     " location,"
+    ],
+    [
+     25.52,
+     25.82,
+     " user"
+    ],
+    [
+     25.82,
+     26.2,
+     " state,"
+    ],
+    [
+     26.22,
+     26.58,
+     " and"
+    ],
+    [
+     26.58,
+     26.8,
+     " we'll"
+    ],
+    [
+     26.8,
+     27.02,
+     " click"
+    ],
+    [
+     27.02,
+     27.32,
+     " save."
+    ]
+   ]
+  },
+  {
+   "start": 28.74,
+   "end": 34.94,
+   "text": " Next, when I click on Texas, you can see the location updates to Texas, and all the visuals get updated.",
+   "words": [
+    [
+     28.74,
+     29.2,
+     " Next,"
+    ],
+    [
+     29.54,
+     29.62,
+     " when"
+    ],
+    [
+     29.62,
+     29.76,
+     " I"
+    ],
+    [
+     29.76,
+     29.98,
+     " click"
+    ],
+    [
+     29.98,
+     30.2,
+     " on"
+    ],
+    [
+     30.2,
+     30.5,
+     " Texas,"
+    ],
+    [
+     30.74,
+     30.76,
+     " you"
+    ],
+    [
+     30.76,
+     30.92,
+     " can"
+    ],
+    [
+     30.92,
+     31.12,
+     " see"
+    ],
+    [
+     31.12,
+     31.3,
+     " the"
+    ],
+    [
+     31.3,
+     31.76,
+     " location"
+    ],
+    [
+     31.76,
+     32.26,
+     " updates"
+    ],
+    [
+     32.26,
+     32.5,
+     " to"
+    ],
+    [
+     32.5,
+     32.88,
+     " Texas,"
+    ],
+    [
+     33.34,
+     33.48,
+     " and"
+    ],
+    [
+     33.48,
+     33.68,
+     " all"
+    ],
+    [
+     33.68,
+     33.9,
+     " the"
+    ],
+    [
+     33.9,
+     34.22,
+     " visuals"
+    ],
+    [
+     34.22,
+     34.48,
+     " get"
+    ],
+    [
+     34.48,
+     34.94,
+     " updated."
+    ]
+   ]
+  },
+  {
+   "start": 35.28,
+   "end": 38.14,
+   "text": " And just like that, we have a custom click behavior. Cheers!",
+   "words": [
+    [
+     35.28,
+     35.3,
+     " And"
+    ],
+    [
+     35.3,
+     35.48,
+     " just"
+    ],
+    [
+     35.48,
+     35.66,
+     " like"
+    ],
+    [
+     35.66,
+     35.88,
+     " that,"
+    ],
+    [
+     36.0,
+     36.06,
+     " we"
+    ],
+    [
+     36.06,
+     36.24,
+     " have"
+    ],
+    [
+     36.24,
+     36.4,
+     " a"
+    ],
+    [
+     36.4,
+     36.66,
+     " custom"
+    ],
+    [
+     36.66,
+     36.92,
+     " click"
+    ],
+    [
+     36.92,
+     37.34,
+     " behavior."
+    ],
+    [
+     37.88,
+     38.14,
+     " Cheers!"
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.49999999999999833,
+   1.3,
+   "What's up guys,"
+  ],
+  [
+   1.36,
+   2.46,
+   "this is Matthew from MetaBase,"
+  ],
+  [
+   2.58,
+   4.66,
+   "and I'm going to show you how you can add custom click"
+  ],
+  [
+   4.66,
+   5.98,
+   "behaviors to your dashboard."
+  ],
+  [
+   6.3,
+   7.48,
+   "Let's jump right into it."
+  ],
+  [
+   7.82,
+   7.96,
+   "Here,"
+  ],
+  [
+   8.16,
+   10.58,
+   "I'm looking at our example demographics dashboard,"
+  ],
+  [
+   10.8,
+   11.88,
+   "and when I click on Texas,"
+  ],
+  [
+   12.12,
+   13.56,
+   "I want it to filter this dashboard."
+  ],
+  [
+   13.94,
+   16.06,
+   "So how do we add a custom click behavior?"
+  ],
+  [
+   16.32,
+   16.46,
+   "Well,"
+  ],
+  [
+   16.6,
+   17.64,
+   "we can come up here to edit."
+  ],
+  [
+   18.04,
+   19.22,
+   "If you hover over this card,"
+  ],
+  [
+   19.42,
+   20.72,
+   "we can click on click behavior."
+  ],
+  [
+   21.08,
+   22.96,
+   "We're going to update a dashboard filter."
+  ],
+  [
+   23.3,
+   24.86,
+   "Let's do it by location,"
+  ],
+  [
+   25.52,
+   26.2,
+   "user state,"
+  ],
+  [
+   26.22,
+   27.32,
+   "and we'll click save."
+  ],
+  [
+   28.74,
+   29.2,
+   "Next,"
+  ],
+  [
+   29.54,
+   30.5,
+   "when I click on Texas,"
+  ],
+  [
+   30.74,
+   32.88,
+   "you can see the location updates to Texas,"
+  ],
+  [
+   33.34,
+   34.94,
+   "and all the visuals get updated."
+  ],
+  [
+   35.28,
+   35.88,
+   "And just like that,"
+  ],
+  [
+   36.0,
+   37.34,
+   "we have a custom click behavior."
+  ],
+  [
+   37.88,
+   38.14,
+   "Cheers!"
+  ]
+ ]
+}

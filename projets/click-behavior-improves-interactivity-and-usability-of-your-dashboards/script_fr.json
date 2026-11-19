@@ -1,0 +1,18 @@
+{
+ "_doc": "Doublage FR (voix Clémence, narratrice anonyme) de « Click Behavior improves interactivity and usability of your dashboards » (short vertical, 40,6 s), rejoué dans Metabase 0.65.6.1 en français. Vouvoiement, ton léger et direct. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou instant d'un mot de transcription_en.json pour coller aux clics : 26.22 « and » (clic « Sauvegarder » à 27,1), 30.74 « you » (filtre « Emplacement: TX » à 30,1, zoom sur le filtre 30,97-33,8). Phrase 8 découpée en deux (23.3 / 26.22), phrase 9 en deux (28.74 / 30.74) : 13 répliques pour 11 phrases. Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale ; texte_oral, quand il existe, est le texte à synthétiser. 0-7,85 s : carte titre au lieu de la face cam ; « this is Matthew from Metabase » omis (narratrice anonyme). « example demographics dashboard » = onglet « Démographie » du tableau de bord « Aperçu e-commerce ». « come up here to edit » = crayon (infobulle « Modifier le tableau de bord », trop longue pour le créneau de 1,7 s) : « On passe en édition » (bandeau « Vous êtes en train d'éditer ce tableau de bord. »). « click on click behavior » = icône de la barre de la carte, infobulle « Comportement au clic ». « update a dashboard filter » = option « Mettre à jour un filtre de tableau de bord », dite « mettre à jour un filtre » (créneau de 2,2 s). « location, user state » = filtre « Emplacement » puis colonne « State » (0.65 : la colonne s'appelle « State », sans « User → ») ; « State » prononcé à l'anglaise : texte_oral « stéïte ». « save » = bouton « Sauvegarder » du bandeau d'édition (le bouton « Terminé » du panneau n'est pas cliqué). « the location updates to Texas » : le filtre affiche « Emplacement: TX », dit « passe au Texas » (pas de sigle à prononcer). « all the visuals get updated » = « tout se met à jour ». « Cheers! » → « À bientôt ! ». Aucune invitation à s'abonner / liker. Écrit en voyant les 11 planches de travail/click-behavior/contexte/ et les captures de travail/click-behavior/ecran/.",
+ "repliques": [
+  {"t": 0.5, "texte": "Salut à tous ! Personnalisons le comportement au clic d'un tableau de bord."},
+  {"t": 6.3, "texte": "C'est parti !"},
+  {"t": 7.82, "texte": "Voici l'onglet « Démographie ». Un clic sur le Texas doit filtrer ce tableau de bord."},
+  {"t": 13.94, "texte": "Où se règle ce comportement ?"},
+  {"t": 16.32, "texte": "On passe en édition."},
+  {"t": 18.04, "texte": "Sur la carte : « Comportement au clic »."},
+  {"t": 21.08, "texte": "On va mettre à jour un filtre."},
+  {"t": 23.3, "texte": "Par « Emplacement », colonne « State »,", "texte_oral": "Par Emplacement, colonne stéïte,"},
+  {"t": 26.22, "texte": "puis « Sauvegarder »."},
+  {"t": 28.74, "texte": "Je clique sur le Texas :"},
+  {"t": 30.74, "texte": "« Emplacement » passe au Texas, et tout se met à jour."},
+  {"t": 35.28, "texte": "Voilà, comportement au clic réglé !"},
+  {"t": 37.88, "texte": "À bientôt !"}
+ ]
+}
