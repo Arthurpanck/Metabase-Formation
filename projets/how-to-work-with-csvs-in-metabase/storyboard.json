@@ -1,0 +1,2684 @@
+{
+ "source": "videos_en/022_Intermediaire_How_to_work_with_CSVs_in_Metabase_Metabase_tutorial.mp4",
+ "duree": 267.63,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 3.08,
+   "texte_en": "So, do you have a CSV file and you want to upload it to Metabase?",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 3.54,
+   "fin": 5.6,
+   "texte_en": "In this video, I will show you how to do it."
+  },
+  {
+   "t": 6.6,
+   "fin": 10.04,
+   "texte_en": "Alright, before you upload the CSV, there is a quick checklist to go through."
+  },
+  {
+   "t": 10.74,
+   "fin": 12.98,
+   "texte_en": "Number one, make sure your file has a header row."
+  },
+  {
+   "t": 13.26,
+   "fin": 15.8,
+   "texte_en": "That means the first row should contain the column names."
+  },
+  {
+   "t": 17.0,
+   "fin": 18.24,
+   "texte_en": "Number two, check the file size."
+  },
+  {
+   "t": 18.52,
+   "fin": 20.24,
+   "texte_en": "It needs to be under 50 MB."
+  },
+  {
+   "t": 20.66,
+   "fin": 23.0,
+   "texte_en": "If it's bigger, just split it into small parts."
+  },
+  {
+   "t": 23.74,
+   "fin": 25.26,
+   "texte_en": "Next, keep your column consistent."
+  },
+  {
+   "t": 25.26,
+   "fin": 29.08,
+   "texte_en": "Don't mix text with numbers or integers with decimals."
+  },
+  {
+   "t": 29.2,
+   "fin": 32.2,
+   "texte_en": "That can confuse Metabase when it tries to guess the column type.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 32.64,
+   "fin": 34.4,
+   "texte_en": "And last one, check your date format."
+  },
+  {
+   "t": 34.56,
+   "fin": 37.52,
+   "texte_en": "Use this for regular dates and this if you have a time stamps."
+  },
+  {
+   "t": 38.28,
+   "fin": 43.22,
+   "texte_en": "Okay, to upload the CSV in Metabase, you have to go to any collection that you want to upload your CSV to.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 43.76,
+   "fin": 46.3,
+   "texte_en": "And you need to press on this button to upload the data."
+  },
+  {
+   "t": 46.66,
+   "fin": 52.9,
+   "texte_en": "And since this is the first time we are doing this, Metabase tells me that I need to enable uploads in the admin settings.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 53.16,
+   "fin": 53.84,
+   "texte_en": "So, I will go to setup."
+  },
+  {
+   "t": 53.84,
+   "fin": 58.94,
+   "texte_en": "And here, Metabase asks me for the connected database to save the uploaded data.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 59.14,
+   "fin": 61.4,
+   "texte_en": "Metabase doesn't store the files itself.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 61.68,
+   "fin": 68.84,
+   "texte_en": "But if you add Metabase storage to your account, you'll be able to upload CSVs directly to Metabase, no external database needed.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 69.24,
+   "fin": 73.48,
+   "texte_en": "And if you're using your own database, there are a few supported for uploads.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 73.64,
+   "fin": 76.14,
+   "texte_en": "Postgres, MySQL, Redshift, and ClickHouse.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 76.78,
+   "fin": 78.98,
+   "texte_en": "And for this example, I will be connected to Postgres."
+  },
+  {
+   "t": 79.56,
+   "fin": 85.4,
+   "texte_en": "If you press on the Sample Database that comes with Metabase, you will see a warning that your data will not stick around.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 85.72,
+   "fin": 87.34,
+   "texte_en": "You can use it for testing only."
+  },
+  {
+   "t": 88.1,
+   "fin": 89.92,
+   "texte_en": "And then I will be pressing on Postgres."
+  },
+  {
+   "t": 90.1,
+   "fin": 91.84,
+   "texte_en": "The schema will be selecting public."
+  },
+  {
+   "t": 92.46,
+   "fin": 94.86,
+   "texte_en": "And you can optionally add the prefix for your table."
+  },
+  {
+   "t": 95.12,
+   "fin": 96.18,
+   "texte_en": "Press on enable uploads."
+  },
+  {
+   "t": 96.76,
+   "fin": 100.08,
+   "texte_en": "And I will go back to the collection here."
+  },
+  {
+   "t": 100.1,
+   "fin": 103.14,
+   "texte_en": "And then I'll press on upload data to the Data dropzone here.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 103.62,
+   "fin": 106.86,
+   "texte_en": "And this is the simple CSV file that I want to upload it."
+  },
+  {
+   "t": 106.98,
+   "fin": 109.9,
+   "texte_en": "When I press on open, you can see the file is uploaded."
+  },
+  {
+   "t": 111.76,
+   "fin": 114.98,
+   "texte_en": "Once the upload is complete, Metabase creates three things.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 115.44,
+   "fin": 122.66,
+   "texte_en": "A table in the connected database, a model in your collection, and a new column called _mb_row_id.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 123.3,
+   "fin": 127.28,
+   "texte_en": "This is an auto-generated primary key which Metabase generates for each row.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 127.58,
+   "fin": 132.48,
+   "texte_en": "If your CSV already has a column with a similar name, Metabase will ignore it to avoid a naming conflict.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 133.48,
+   "fin": 137.82,
+   "texte_en": "And if you want to update the metadata for your file, you can do it right here in this model."
+  },
+  {
+   "t": 137.82,
+   "fin": 140.42,
+   "texte_en": "Press on the three dots and press on Edit metadata.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 141.28,
+   "fin": 143.96,
+   "texte_en": "For example, we can change the column type of the order date."
+  },
+  {
+   "t": 144.4,
+   "fin": 148.16,
+   "texte_en": "It's written no semantic type, but we will just make it as a creation date."
+  },
+  {
+   "t": 148.32,
+   "fin": 149.02,
+   "texte_en": "Save changes.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 149.68,
+   "fin": 150.84,
+   "texte_en": "And you can do more as well."
+  },
+  {
+   "t": 151.52,
+   "fin": 153.62,
+   "texte_en": "Now let's say you want to upload more data later."
+  },
+  {
+   "t": 153.72,
+   "fin": 155.86,
+   "texte_en": "Maybe an updated CSV with more rows."
+  },
+  {
+   "t": 156.32,
+   "fin": 160.76,
+   "texte_en": "For example, here I have this one with the 300 rows and the new one have the double of them."
+  },
+  {
+   "t": 161.46,
+   "fin": 163.78,
+   "texte_en": "In this case, we can upload the new one."
+  },
+  {
+   "t": 164.06,
+   "fin": 166.5,
+   "texte_en": "Metabase will be asking you three things.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 166.5,
+   "fin": 168.72,
+   "texte_en": "One, do you want to create a new model?"
+  },
+  {
+   "t": 168.72,
+   "fin": 171.32,
+   "texte_en": "Which will just create a whole new model.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 171.94,
+   "fin": 179.08,
+   "texte_en": "You can append it to a model which will add the rows to the existing table or you can replace the data and the model."
+  },
+  {
+   "t": 179.24,
+   "fin": 181.86,
+   "texte_en": "In this case, I will append to this model."
+  },
+  {
+   "t": 182.56,
+   "fin": 186.48,
+   "texte_en": "And now when I check it out, I can see that I have more."
+  },
+  {
+   "t": 186.94,
+   "fin": 188.28,
+   "texte_en": "Oops, it's not showing."
+  },
+  {
+   "t": 188.52,
+   "fin": 191.16,
+   "texte_en": "Okay, I have like more 100 rows have been added."
+  },
+  {
+   "t": 192.46,
+   "fin": 196.66,
+   "texte_en": "To let your users upload a CSV, you need to give them the permissions to do that."
+  },
+  {
+   "t": 196.92,
+   "fin": 206.6,
+   "texte_en": "Let's go to the settings, admin settings, and we go to permissions and then we select databases and we select the database that we allowed the uploading CSV."
+  },
+  {
+   "t": 207.1,
+   "fin": 209.12,
+   "texte_en": "Here we created CSV Uploaders.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 209.44,
+   "fin": 212.08,
+   "texte_en": "Now for View data, you should set it as Can view.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 212.46,
+   "fin": 220.92,
+   "texte_en": "And for Create queries, you have to select Query builder only or Query builder and native, because uploading a CSV is creating a model.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 221.52,
+   "fin": 226.04,
+   "texte_en": "And when you save the changes, now your people in this group can upload a CSV."
+  },
+  {
+   "t": 227.22,
+   "fin": 229.88,
+   "texte_en": "One more thing before we finish, here's a quick bonus for you."
+  },
+  {
+   "t": 230.02,
+   "fin": 233.22,
+   "texte_en": "If you're using Metabase Cloud, you can connect directly to Google Sheets."
+  },
+  {
+   "t": 233.6,
+   "fin": 237.44,
+   "texte_en": "You can import a single sheet or an even entire folder of spreadsheets."
+  },
+  {
+   "t": 237.92,
+   "fin": 244.08,
+   "texte_en": "Just copy this email and add it as a viewer and paste the link of the folder and then you press on import folder."
+  },
+  {
+   "t": 244.54,
+   "fin": 250.06,
+   "texte_en": "This will take a while but then you will see your folders inside of the bases and inside Metabase Cloud Storage."
+  },
+  {
+   "t": 250.58,
+   "fin": 256.44,
+   "texte_en": "And this will give you live connection to your data, no need to upload a new CSV every time something change."
+  },
+  {
+   "t": 257.0,
+   "fin": 257.72,
+   "texte_en": "And that's it."
+  },
+  {
+   "t": 257.98,
+   "fin": 258.62,
+   "texte_en": "Thank you for watching."
+  },
+  {
+   "t": 258.78,
+   "fin": 261.5,
+   "texte_en": "If you have any questions, please let me know in the comments."
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|attente|carte|annotation, cible, xy_px (px 1920x1080 de la video AU REPOS hors zoom ; +-25 px pour les elements vus au repos, +-40 px pour ceux deduits d'un etat zoome par la transformation inverse x=fp+(x'-fp)/s ; modale 'Select upload destination' +-60), ecran, phrase (indice dans phrases[]), arrivee_curseur?, note?} ; t = instant du clic/de la saisie (survol : arrivee du curseur). Instants releves a 4 i/s (+-0.25 s) ; les planches a 2 s de planches.sh sont decalees de +0.5 a +1 s (NE PAS dater avec). Les clics marques '+-0.3 s' sont deduits de la reaction de l'UI. transcription_en.json reste brute (champ text_corrige = termes Metabase corriges ; phrases[].texte_en = corrige).",
+ "zooms": [
+  [
+   43.4,
+   44.5,
+   46.85,
+   48.0,
+   2.107
+  ],
+  [
+   54.4,
+   55.4,
+   97.45,
+   98.4,
+   2.107
+  ],
+  [
+   102.65,
+   103.85,
+   107.35,
+   108.4,
+   2.107
+  ],
+  [
+   122.25,
+   123.35,
+   132.6,
+   133.75,
+   2.107
+  ],
+  [
+   137.85,
+   138.95,
+   141.6,
+   142.7,
+   2.107
+  ],
+  [
+   156.65,
+   157.75,
+   160.05,
+   161.2,
+   2.107
+  ],
+  [
+   165.9,
+   167.0,
+   182.35,
+   183.4,
+   2.107
+  ],
+  [
+   187.15,
+   188.25,
+   190.3,
+   191.4,
+   2.107
+  ],
+  [
+   206.95,
+   208.05,
+   219.3,
+   220.45,
+   2.107
+  ]
+ ],
+ "zooms_note": "detecter_zooms.py renvoie 0 zoom ici (fond bleu en degrade, fenetre non centree, cartes pleine page) : les 9 zooms ont ete mesures par SIFT + estimateAffinePartial2D image par image a 4 i/s contre une image au repos de meme contenu (x'=fp+s(x-fp)), puis chainage entre images zoomees quand aucun repos n'existait. Facteur CONSTANT 2.107 (bulle face cam 334 -> 234 px) ; entree ~1.1 s, sortie ~1.15 s (easing), (debut entree, fin entree, debut sortie, fin sortie) +-0.15 s. Style 'auto-zoom' : la camera suit le curseur. Les zooms 2, 5 et 9 se DEPLACENT (voir pans). Zoom 7 : centre ESTIME (+-60 px).",
+ "zooms_detail": [
+  {
+   "n": 1,
+   "entree": [
+    43.4,
+    44.5
+   ],
+   "sortie": [
+    46.85,
+    48.0
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    1599,
+    110
+   ],
+   "mesure": "SIFT 4 i/s",
+   "contenu": "coin haut droit : icône Upload data (infobulle) de la collection Data dropzone",
+   "phrase": 14,
+   "pans": [
+    {
+     "t": [
+      45.4,
+      45.6
+     ],
+     "point_fixe_px": [
+      1594,
+      156
+     ],
+     "note": "léger glissement quand la fenêtre modale s'ouvre"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "entree": [
+    54.4,
+    55.4
+   ],
+   "sortie": [
+    97.45,
+    98.4
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    806,
+    326
+   ],
+   "mesure": "SIFT 4 i/s contre l'image au repos 54.0 (page Uploads de l'admin)",
+   "contenu": "Admin > Paramètres > Uploads, très long palier (55.4-96.0) puis panoramique vers 'Exit admin'",
+   "phrases": [
+    16,
+    29
+   ],
+   "pans": [
+    {
+     "t": [
+      55.4,
+      95.9
+     ],
+     "point_fixe_px": [
+      806,
+      326
+     ]
+    },
+    {
+     "t": [
+      96.0,
+      96.6
+     ],
+     "point_fixe_px": [
+      1573,
+      119
+     ],
+     "note": "le point fixe glisse de (806,326) à (1573,119) ; (1524,134) à 96.5 ; palier jusqu'à 97.45 (vérifié 96.5-96.75, hors mesure ensuite car la page change)"
+    }
+   ],
+   "note": "à 96.1-96.3 l'image est floue (mouvement + changement de page) ; ne pas déclencher d'ancre pendant ce flou"
+  },
+  {
+   "n": 3,
+   "entree": [
+    102.65,
+    103.85
+   ],
+   "sortie": [
+    107.35,
+    108.4
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    990,
+    522
+   ],
+   "mesure": "SIFT 4 i/s",
+   "contenu": "fenêtre macOS « Ouvrir » du sélecteur de fichier (centre de la fenêtre)",
+   "phrase": 31
+  },
+  {
+   "n": 4,
+   "entree": [
+    122.25,
+    123.35
+   ],
+   "sortie": [
+    132.6,
+    133.75
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    322,
+    117
+   ],
+   "mesure": "SIFT 4 i/s",
+   "contenu": "coin haut gauche du modèle : fil d'Ariane 'Data dropzone / Sample Csv Data', en-têtes, info-bulle de _mb_row_id",
+   "phrases": [
+    33,
+    34,
+    35,
+    36
+   ]
+  },
+  {
+   "n": 5,
+   "entree": [
+    137.85,
+    138.95
+   ],
+   "sortie": [
+    141.6,
+    142.7
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    1597,
+    117
+   ],
+   "mesure": "SIFT 4 i/s",
+   "contenu": "coin haut droit : menu '...' puis éditeur de métadonnées",
+   "phrases": [
+    38,
+    39
+   ],
+   "pans": [
+    {
+     "t": [
+      139.3,
+      139.5
+     ],
+     "point_fixe_px": [
+      1366,
+      254
+     ]
+    },
+    {
+     "t": [
+      140.9,
+      141.5
+     ],
+     "point_fixe_px": [
+      1105,
+      254
+     ],
+     "note": "glissé de (1366,254) à (1105,254) entre 140.9 et 141.5"
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "entree": [
+    156.65,
+    157.75
+   ],
+   "sortie": [
+    160.05,
+    161.2
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    1596,
+    964
+   ],
+   "mesure": "SIFT (sortie) ; entrée même centre",
+   "contenu": "bas droite du tableau : pied 'Showing 330 rows' + durée 54 ms",
+   "phrase": 45
+  },
+  {
+   "n": 7,
+   "entree": [
+    165.9,
+    167.0
+   ],
+   "sortie": [
+    182.35,
+    183.4
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    980,
+    520
+   ],
+   "incertitude_px": 60,
+   "mesure": "estimé : aucune image au repos avec la fenêtre modale ; centre déduit du centrage de la modale 'Select upload destination' ; facteur supposé 2.107 (même que tous les autres, bulle face cam 234 px)",
+   "contenu": "fenêtre modale 'Select upload destination' (166.4-181.7) puis liste de la collection jusqu'à la sortie",
+   "phrases": [
+    47,
+    48,
+    49,
+    50,
+    51
+   ]
+  },
+  {
+   "n": 8,
+   "entree": [
+    187.15,
+    188.25
+   ],
+   "sortie": [
+    190.3,
+    191.4
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    1597,
+    960
+   ],
+   "mesure": "SIFT (sortie)",
+   "contenu": "pied du tableau : 'Showing 445 rows' + 81 ms",
+   "phrases": [
+    53,
+    54
+   ],
+   "note": "la sortie se confond avec le fondu vers la carte 5 (190.9-191.4)"
+  },
+  {
+   "n": 9,
+   "entree": [
+    206.95,
+    208.05
+   ],
+   "sortie": [
+    219.3,
+    220.45
+   ],
+   "facteur": 2.107,
+   "point_fixe_px": [
+    559,
+    451
+   ],
+   "mesure": "SIFT 4 i/s",
+   "contenu": "tableau des permissions de PostgreSQL (groupes x colonnes)",
+   "phrases": [
+    57,
+    58,
+    59
+   ],
+   "pans": [
+    {
+     "t": [
+      212.4,
+      213.3
+     ],
+     "point_fixe_px": [
+      1128,
+      530
+     ],
+     "note": "(559,451) -> (888,496) à 212.5 -> (1054,520) à 212.75 -> (1128,530) à 213.25 ; palier jusqu'à 219.3"
+    }
+   ]
+  }
+ ],
+ "centres_fenetre": "voir zooms_detail.point_fixe_px (convention composer.py zoom_point_fixe=true : px de la video 1920x1080)",
+ "fondus": [
+  [
+   5.4,
+   5.9
+  ],
+  [
+   39.4,
+   39.9
+  ],
+  [
+   110.35,
+   110.9
+  ],
+  [
+   113.7,
+   114.2
+  ],
+  [
+   150.7,
+   151.2
+  ],
+  [
+   153.2,
+   153.7
+  ],
+  [
+   190.9,
+   191.4
+  ],
+  [
+   195.4,
+   196.0
+  ],
+  [
+   226.0,
+   226.4
+  ],
+  [
+   229.0,
+   229.4
+  ]
+ ],
+ "fondus_note": "fondus enchaines : face cam->carte 1 (5.4-5.9), carte 2->fenetre (39.4-39.9), fenetre->carte 3 (110.35-110.9), carte 3->fenetre (113.7-114.2), fenetre->carte 4 (150.7-151.2), carte 4->fenetre (153.2-153.7), fenetre->carte 5 (190.9-191.4), carte 5->fenetre (195.4-196.0), fenetre->carte 6 (226.0-226.4), carte 6->fenetre cloud (229.0-229.4). Coupes nettes : 53.7 (Go to setup), 97.0 (Exit admin), 257.8-258.1 (carte de fin, 3 images). Les cartes 6 et de fin ne sont PAS des fonds unis : la carte 6 est le texte superpose a l'ecran precedent/suivant pali.",
+ "fenetre_ref": [
+  226,
+  118,
+  1468,
+  844
+ ],
+ "fenetre_visible_px": [
+  226,
+  118,
+  1468,
+  844
+ ],
+ "fenetre_ref_cloud": [
+  177,
+  122,
+  1566,
+  836
+ ],
+ "fenetre_note": "Fenetre Metabase (clair, coins arrondis + ombre/liseré rose pale) sur fond bleu RGB(79,156,226) (#4F9CE2) en leger degrade vertical (bas ~(78,154,221)) : au repos x 226-1694, y 118-962 (mesure en pixels >200 sur l'image 41 s ; ombre jusqu'a x 173-1746). La fenetre Metabase CLOUD (229.4-257.8) est plus large : x 177-1743, y 122-958 (ombre 116-1803). Les fenetres ne bougent que par les zooms.",
+ "changements_ecran": [
+  0.6,
+  3.6,
+  5.4,
+  39.4,
+  43.6,
+  45.4,
+  47.0,
+  47.6,
+  53.8,
+  54.6,
+  96.0,
+  96.8,
+  97.4,
+  98.2,
+  101.8,
+  102.8,
+  103.4,
+  107.0,
+  107.8,
+  110.4,
+  113.6,
+  122.4,
+  132.8,
+  133.6,
+  138.0,
+  139.4,
+  141.0,
+  141.8,
+  142.6,
+  148.6,
+  150.8,
+  153.2,
+  156.8,
+  157.6,
+  160.2,
+  160.8,
+  163.8,
+  166.0,
+  171.6,
+  181.6,
+  182.8,
+  187.2,
+  187.8,
+  190.4,
+  191.2,
+  195.4,
+  198.2,
+  207.2,
+  212.4,
+  219.4,
+  220.2,
+  222.4,
+  223.2,
+  226.0,
+  229.0,
+  232.8,
+  245.2,
+  257.8
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action : présentateur face cam plein cadre (hors Metabase)",
+   "xy_px": null,
+   "ecran": "Plein cadre face cam",
+   "phrase": 0
+  },
+  {
+   "t": 5.9,
+   "type": "carte",
+   "cible": "Carte 1 'What to check before uploading' (puce bleue 1) puis puces cochées une à une (voir hors_metabase.cartes)",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 2
+  },
+  {
+   "t": 11.3,
+   "type": "carte",
+   "cible": "Puce : Header row with column names",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 3
+  },
+  {
+   "t": 17.0,
+   "type": "carte",
+   "cible": "Puce : File size under 50 MB",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 5
+  },
+  {
+   "t": 24.0,
+   "type": "carte",
+   "cible": "Puce : Consistent data types (no mix of text & numbers)",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 8
+  },
+  {
+   "t": 29.5,
+   "type": "carte",
+   "cible": "Puce : icône petite télé triste apparait sous la puce",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 10
+  },
+  {
+   "t": 33.5,
+   "type": "carte",
+   "cible": "Puce : Date: yyyy-MM-dd (format en bleu)",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 11
+  },
+  {
+   "t": 36.0,
+   "type": "carte",
+   "cible": "Puce : + ligne Datetime: yyyy-MM-ddTHH:mm:ss.SSS",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 12
+  },
+  {
+   "t": 37.9,
+   "type": "carte",
+   "cible": "Carte 2 'Uploading your CSV' (puce 2)",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 13
+  },
+  {
+   "t": 39.9,
+   "type": "attente",
+   "cible": "Fenêtre Metabase apparait (fondu) : collection Data dropzone vide ('This collection is empty') ; curseur flèche immobile",
+   "xy_px": [
+    1563,
+    415
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu",
+   "phrase": 13,
+   "note": "curseur au repos jusqu'à 43.0"
+  },
+  {
+   "t": 44.3,
+   "type": "survol",
+   "cible": "Icône 'Upload data to Data dropzone' (2e icône d'action du titre de collection) ; infobulle 'Upload data to Data dropzone .csv, .tsv (50 MB max)'",
+   "xy_px": [
+    1465,
+    245
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu",
+   "phrase": 14,
+   "arrivee_curseur": 44.3,
+   "note": "le curseur devient une main"
+  },
+  {
+   "t": 45.3,
+   "type": "clic",
+   "cible": "Icône 'Upload data to Data dropzone' ; ouvre la fenêtre 'Upload CSVs to Metabase'",
+   "xy_px": [
+    1465,
+    245
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu",
+   "phrase": 14,
+   "arrivee_curseur": 44.3
+  },
+  {
+   "t": 45.4,
+   "type": "attente",
+   "cible": "Fenêtre modale 'Upload CSVs to Metabase' (badge 'New') : 'Team members will be able to upload CSV files and work with them just like any other data source.' / 'You'll be able to pick the default database where the data should be stored when enabling the feature.' ; bouton bleu 'Go to setup' ; X de fermeture",
+   "xy_px": [
+    960,
+    560
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu",
+   "phrase": 15
+  },
+  {
+   "t": 53.6,
+   "type": "clic",
+   "cible": "Bouton 'Go to setup' de la modale (main appuyée à 53.5, page admin à 53.8)",
+   "xy_px": [
+    975,
+    685
+   ],
+   "ecran": "Modale Upload CSVs to Metabase",
+   "phrase": 16,
+   "note": "zoom 2 démarre à 54.4"
+  },
+  {
+   "t": 54.4,
+   "type": "survol",
+   "cible": "Page 'ALLOW PEOPLE TO UPLOAD DATA TO COLLECTIONS' : 'People will be able to upload CSV files that will be stored in the database you choose and turned into models.' ; 'Database to use for uploads' = 'Select a database' ; bouton gris 'Enable uploads' (désactivé)",
+   "xy_px": [
+    750,
+    395
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 17,
+   "note": "le curseur (main) reste sur 'Enable uploads' du 55 s au 77 s"
+  },
+  {
+   "t": 73.4,
+   "type": "annotation",
+   "cible": "Logos PostgreSQL + MySQL puis Amazon Redshift + ClickHouse incrustés (hors Metabase)",
+   "xy_px": null,
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 21,
+   "fin": 76.8
+  },
+  {
+   "t": 77.6,
+   "type": "clic",
+   "cible": "Liste 'Database to use for uploads' (champ 'Select a database', flèche)",
+   "xy_px": [
+    775,
+    348
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 22,
+   "note": "arrivée ~77.2 ; la liste (PostgreSQL / Sample Database) est ouverte à 78.0"
+  },
+  {
+   "t": 78.0,
+   "type": "survol",
+   "cible": "Options de la liste : 'PostgreSQL' (surligné, 657,405) puis 'Sample Database' (655,440)",
+   "xy_px": [
+    657,
+    405
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 22
+  },
+  {
+   "t": 81.7,
+   "type": "clic",
+   "cible": "Option 'Sample Database' ; apparait un encadré jaune 'Warning: uploads to the Sample Database are for testing only and may disappear. If you want your data to stick around, you should upload to a PostgreSQL or MySQL database.' + champs 'Schema' (Select a schema) et 'Upload Table Prefix (optional)' (placeholder 'upload_')",
+   "xy_px": [
+    655,
+    440
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 23,
+   "note": "le clic est déduit de l'apparition de l'encadré à 82.0 ; bouton 'Enable uploads' toujours gris"
+  },
+  {
+   "t": 88.8,
+   "type": "clic",
+   "cible": "Liste 'Database to use for uploads' (valeur Sample Database)",
+   "xy_px": [
+    700,
+    348
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 25
+  },
+  {
+   "t": 89.85,
+   "type": "clic",
+   "cible": "Option 'PostgreSQL' ; l'encadré jaune disparait, champs Schema / Prefix restent",
+   "xy_px": [
+    657,
+    405
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 25,
+   "note": "selection visible à 90.0"
+  },
+  {
+   "t": 90.6,
+   "type": "clic",
+   "cible": "Liste 'Schema' (Select a schema)",
+   "xy_px": [
+    880,
+    368
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 26
+  },
+  {
+   "t": 91.8,
+   "type": "clic",
+   "cible": "Option 'public' de la liste Schema ; bouton 'Enable uploads' devient bleu actif",
+   "xy_px": [
+    907,
+    397
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 26,
+   "note": "valeur public visible à 92.0"
+  },
+  {
+   "t": 92.5,
+   "type": "survol",
+   "cible": "Champ 'Upload Table Prefix (optional)' (placeholder 'upload_') : simple passage du curseur flèche, pas de saisie",
+   "xy_px": [
+    1000,
+    368
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 27
+  },
+  {
+   "t": 94.9,
+   "type": "clic",
+   "cible": "Bouton 'Enable uploads' ; devient vert 'Uploads enabled' (coche) à 95.0",
+   "xy_px": [
+    740,
+    450
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 28,
+   "arrivee_curseur": 94.5
+  },
+  {
+   "t": 96.0,
+   "type": "survol",
+   "cible": "Pan de la caméra vers le coin haut droit : barre violette de l'admin, bouton 'Exit admin'",
+   "xy_px": [
+    1640,
+    160
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 29,
+   "arrivee_curseur": 96.6
+  },
+  {
+   "t": 97.0,
+   "type": "clic",
+   "cible": "Bouton 'Exit admin' (barre d'admin, haut droite)",
+   "xy_px": [
+    1640,
+    160
+   ],
+   "ecran": "Admin > Paramètres > Uploads (zoom x2.1)",
+   "phrase": 29,
+   "note": "coupe nette 97.0 vers l'accueil"
+  },
+  {
+   "t": 97.3,
+   "type": "attente",
+   "cible": "Accueil Metabase 'Hey there, Admin' ; 'Pick up where you left off' : Products, Feedback, Orders, Invoices, Secret dashboard ; lien 'Metabase tips' ; en-tête 'Ask Metabot or search', + New, engrenage ; lien 'Customize' ; sidebar avec nouveau bouton 'Add Data'",
+   "xy_px": [
+    1640,
+    160
+   ],
+   "ecran": "Accueil Metabase",
+   "phrase": 29
+  },
+  {
+   "t": 98.6,
+   "type": "clic",
+   "cible": "Collection 'Data dropzone' dans la barre latérale (COLLECTIONS > Data dropzone)",
+   "xy_px": [
+    330,
+    505
+   ],
+   "ecran": "Accueil Metabase",
+   "phrase": 29,
+   "arrivee_curseur": 98.2,
+   "note": "±0.3 s : clic déduit (curseur sur l'item à 98.0, collection chargée à 99.0)"
+  },
+  {
+   "t": 99.0,
+   "type": "attente",
+   "cible": "Collection Data dropzone vide ; toast noir bas gauche 'Uploads enabled' (✓, X) ; curseur main",
+   "xy_px": [
+    640,
+    488
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu + bouton 'Add Data' dans la sidebar",
+   "phrase": 29
+  },
+  {
+   "t": 100.8,
+   "type": "survol",
+   "cible": "Icône 'Upload data to Data dropzone' (infobulle)",
+   "xy_px": [
+    1465,
+    245
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu",
+   "phrase": 30,
+   "arrivee_curseur": 100.8
+  },
+  {
+   "t": 101.7,
+   "type": "clic",
+   "cible": "Icône 'Upload data to Data dropzone' ; ouvre le sélecteur de fichier macOS",
+   "xy_px": [
+    1465,
+    245
+   ],
+   "ecran": "Collection vide 'Data dropzone' (Metabase admin), fenêtre sur fond bleu",
+   "phrase": 30,
+   "note": "la fenêtre du système (Finder 'Open') apparait à 101.8"
+  },
+  {
+   "t": 102.0,
+   "type": "attente",
+   "cible": "Fenêtre macOS 'Open' : dossier 'CSVs Demo', colonnes Name / Size / Kind / Date Added ; une seule ligne : 'Sample-csv-data.csv' 8 KB, CSV Document, 'Today at AM 10:28' ; boutons 'Show Options', 'Cancel', 'Open' (bleu)",
+   "xy_px": [
+    960,
+    425
+   ],
+   "ecran": "Sélecteur de fichier macOS (Finder), hors navigateur, zoom x2.1",
+   "phrase": 31
+  },
+  {
+   "t": 103.7,
+   "type": "clic",
+   "cible": "Ligne 'Sample-csv-data.csv' (se surligne en bleu à 104.0)",
+   "xy_px": [
+    960,
+    424
+   ],
+   "ecran": "Sélecteur de fichier macOS (Finder), hors navigateur, zoom x2.1",
+   "phrase": 31,
+   "note": "±0.3 s"
+  },
+  {
+   "t": 107.0,
+   "type": "clic",
+   "cible": "Bouton 'Open' (bas droite de la fenêtre macOS, ~(1290,740))",
+   "xy_px": [
+    1290,
+    740
+   ],
+   "ecran": "Sélecteur de fichier macOS (Finder), hors navigateur, zoom x2.1",
+   "phrase": 32,
+   "note": "la fenêtre se ferme à 107.0-107.3"
+  },
+  {
+   "t": 108.0,
+   "type": "attente",
+   "cible": "Collection Data dropzone : liste (case, Type=icône modèle, Name 'Sample Csv Data', Last edited by 'Admin', Last edited at 'June 9, 2025', ...) ; toast bleu bas droite 'Data added to Data dropzone' avec la ligne 'Sample Csv Data' ; curseur flèche",
+   "xy_px": [
+    1120,
+    590
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 32
+  },
+  {
+   "t": 110.4,
+   "type": "carte",
+   "cible": "Carte 3 'What Metabase creates' (puce 3), fondu 110.35-110.9",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 33
+  },
+  {
+   "t": 114.0,
+   "type": "attente",
+   "cible": "Page 'Databases' : cartes PostgreSQL, Sample Database, 'Add a database' (… 20+ data connectors) ; sidebar Browse > Databases actif",
+   "xy_px": [
+    1000,
+    520
+   ],
+   "ecran": "Databases",
+   "phrase": 34
+  },
+  {
+   "t": 115.2,
+   "type": "clic",
+   "cible": "Carte 'PostgreSQL' de la page Databases",
+   "xy_px": [
+    680,
+    388
+   ],
+   "ecran": "Databases",
+   "phrase": 34,
+   "note": "±0.3 s ; fil d'Ariane 'DATABASES > POSTGRESQL' visible à 115.5, tables : 'Products', 'Sample Csv Data'"
+  },
+  {
+   "t": 115.5,
+   "type": "survol",
+   "cible": "Cartes de tables : curseur sur 'Products' puis sur 'Sample Csv Data' (survol, pas de clic) ; démontre la TABLE créée dans la base connectée",
+   "xy_px": [
+    1056,
+    372
+   ],
+   "ecran": "Databases > PostgreSQL",
+   "phrase": 34
+  },
+  {
+   "t": 118.3,
+   "type": "clic",
+   "cible": "Collection 'Data dropzone' (barre latérale)",
+   "xy_px": [
+    400,
+    510
+   ],
+   "ecran": "Databases > PostgreSQL",
+   "phrase": 34,
+   "note": "±0.3 s ; collection visible à 118.5"
+  },
+  {
+   "t": 120.5,
+   "type": "clic",
+   "cible": "Nom 'Sample Csv Data' (lien) dans la liste de la collection ; ouvre le modèle",
+   "xy_px": [
+    790,
+    425
+   ],
+   "ecran": "Collection Data dropzone",
+   "phrase": 34,
+   "arrivee_curseur": 120.0
+  },
+  {
+   "t": 121.4,
+   "type": "survol",
+   "cible": "En-tête de la colonne '_mb_row_id' : infobulle 'No description' / 'Entity Key' (jusqu'à 133.5)",
+   "xy_px": [
+    375,
+    285
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 35,
+   "arrivee_curseur": 121.4
+  },
+  {
+   "t": 135.8,
+   "type": "survol",
+   "cible": "Curseur déplacé au centre du tableau (rien n'est cliqué)",
+   "xy_px": [
+    1056,
+    690
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 37
+  },
+  {
+   "t": 138.2,
+   "type": "clic",
+   "cible": "Bouton '...' (en-tête du modèle, plus à droite de la rangée d'icônes) ; infobulle 'Move, trash, and more…' ; menu : Verify this model, Edit query definition, Edit metadata, Turn back to saved question, Edit settings, Move, Duplicate, Move to trash",
+   "xy_px": [
+    1620,
+    213
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 38,
+   "arrivee_curseur": 138.0,
+   "note": "±0.3 s"
+  },
+  {
+   "t": 139.35,
+   "type": "clic",
+   "cible": "Entrée 'Edit metadata' du menu '...' ; ouvre l'éditeur de métadonnées (onglets Query / Metadata, boutons Cancel / Save changes grisés)",
+   "xy_px": [
+    1528,
+    333
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 38,
+   "arrivee_curseur": 139.0
+  },
+  {
+   "t": 141.9,
+   "type": "clic",
+   "cible": "Étiquette de la colonne 'Order Date' (rangée d'en-têtes de l'éditeur) : panneau droit Display name 'Order Date', Description, Column type 'No semantic type', onglets Settings/Formatting",
+   "xy_px": [
+    1025,
+    228
+   ],
+   "ecran": "Éditeur de métadonnées",
+   "phrase": 39,
+   "note": "±0.3 s ; le panneau affichait d'abord _mb_row_id (Entity Key) à 140-141.5 ; toast bas gauche 'Use the tab key to navigate through settings and columns.'"
+  },
+  {
+   "t": 144.6,
+   "type": "clic",
+   "cible": "Liste 'Column type' (valeur 'No semantic type')",
+   "xy_px": [
+    1400,
+    405
+   ],
+   "ecran": "Éditeur de métadonnées",
+   "phrase": 40,
+   "note": "±0.3 s ; liste ouverte à 145.0"
+  },
+  {
+   "t": 146.8,
+   "type": "clic",
+   "cible": "Option 'Creation date' (groupe Date and Time : Creation date, Creation time, Creation timestamp, Join date, Join time, Join timestamp ; autres groupes : Common > Category ; Profile > Birthday ; Other > Field containing JSON, No semantic type)",
+   "xy_px": [
+    1415,
+    690
+   ],
+   "ecran": "Éditeur de métadonnées",
+   "phrase": 40,
+   "note": "±0.3 s ; Column type = 'Creation date' à 147.0"
+  },
+  {
+   "t": 148.5,
+   "type": "clic",
+   "cible": "Bouton 'Save changes' (haut droite, devient actif après le changement)",
+   "xy_px": [
+    1600,
+    160
+   ],
+   "ecran": "Éditeur de métadonnées",
+   "phrase": 41,
+   "note": "retour au modèle à 148.6"
+  },
+  {
+   "t": 149.0,
+   "type": "attente",
+   "cible": "Modèle de retour ; curseur flèche à droite",
+   "xy_px": [
+    1750,
+    330
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 42
+  },
+  {
+   "t": 150.8,
+   "type": "carte",
+   "cible": "Carte 4 'Add or replace rows' (puce 4)",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 43
+  },
+  {
+   "t": 153.6,
+   "type": "attente",
+   "cible": "Retour sur le modèle (curseur flèche vers le centre)",
+   "xy_px": [
+    1149,
+    624
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 44
+  },
+  {
+   "t": 156.7,
+   "type": "survol",
+   "cible": "Zoom vers le pied du tableau : 'Showing 330 rows' (bleu, lien) + éclair '54' (ms) ; curseur flèche au-dessus de 'Showing 330 rows'",
+   "xy_px": [
+    1493,
+    931
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 45,
+   "arrivee_curseur": 157.8,
+   "note": "le texte lu est 330 alors que la voix dit 300"
+  },
+  {
+   "t": 162.6,
+   "type": "clic",
+   "cible": "Fil d'Ariane 'Data dropzone' du modèle (retour à la collection)",
+   "xy_px": [
+    330,
+    213
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 46,
+   "note": "±0.4 s ; collection visible à 163.0"
+  },
+  {
+   "t": 163.8,
+   "type": "clic",
+   "cible": "Icône 'Upload data to Data dropzone' (infobulle) ; ouvre le sélecteur macOS",
+   "xy_px": [
+    1461,
+    246
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 46,
+   "arrivee_curseur": 163.5
+  },
+  {
+   "t": 164.0,
+   "type": "attente",
+   "cible": "Fenêtre macOS 'Open' : dossier 'CSVs Demo' ; 2 lignes : 'Sample-csv-data.csv' 8 KB CSV Document 'Today at AM 10:28' ; 'Sample-csv-data-extra.csv' 10 KB CSV Document 'Today at PM 8:08'",
+   "xy_px": [
+    960,
+    423
+   ],
+   "ecran": "Sélecteur de fichier macOS (pas de zoom, fenêtre à ~(960,430))",
+   "phrase": 46
+  },
+  {
+   "t": 164.7,
+   "type": "clic",
+   "cible": "Ligne 'Sample-csv-data-extra.csv' (surlignée bleu à 165.0)",
+   "xy_px": [
+    960,
+    447
+   ],
+   "ecran": "Sélecteur de fichier macOS (pas de zoom, fenêtre à ~(960,430))",
+   "phrase": 46,
+   "note": "±0.3 s"
+  },
+  {
+   "t": 165.9,
+   "type": "clic",
+   "cible": "Bouton 'Open'",
+   "xy_px": [
+    1293,
+    729
+   ],
+   "ecran": "Sélecteur de fichier macOS (pas de zoom, fenêtre à ~(960,430))",
+   "phrase": 46,
+   "note": "fenêtre floutée à 166.0 puis modale à 166.4"
+  },
+  {
+   "t": 166.4,
+   "type": "attente",
+   "cible": "Modale : titre 'Select upload destination' ; texte 'If your CSV has the same columns as a model from a previously uploaded file, you can append data to that model. Otherwise, you can create a new model.' ; 3 radios : 'Create a new model' (coché), 'Append to a model', 'Replace data in a model' ; boutons 'Cancel' et 'Create model' (bleu) ; X de fermeture ; fond gris",
+   "xy_px": [
+    980,
+    520
+   ],
+   "ecran": "Modale 'Select upload destination' (zoom x2.1)",
+   "phrase": 48
+  },
+  {
+   "t": 168.0,
+   "type": "survol",
+   "cible": "Curseur flèche dans la modale, sans clic (explication 'Create a new model')",
+   "xy_px": [
+    1030,
+    470
+   ],
+   "ecran": "Modale 'Select upload destination' (zoom x2.1)",
+   "phrase": 48,
+   "fin": 171.5
+  },
+  {
+   "t": 171.6,
+   "type": "clic",
+   "cible": "Radio 'Append to a model' (une liste déroulante 'Sample Csv Data' apparait ; bouton 'Append to model')",
+   "xy_px": [
+    711,
+    492
+   ],
+   "ecran": "Modale 'Select upload destination' (zoom x2.1)",
+   "phrase": 50,
+   "note": "±0.3 s ; estimé en repère au repos (modale absente de l'image de repos) ; diff d'écran à 171.6"
+  },
+  {
+   "t": 177.4,
+   "type": "clic",
+   "cible": "Radio 'Replace data in a model' (bouton devient 'Replace model data') : démonstration, annulée aussitôt",
+   "xy_px": [
+    711,
+    528
+   ],
+   "ecran": "Modale 'Select upload destination' (zoom x2.1)",
+   "phrase": 50,
+   "note": "coché à 177.5"
+  },
+  {
+   "t": 179.4,
+   "type": "clic",
+   "cible": "Radio 'Append to a model' de nouveau (bouton redevient 'Append to model')",
+   "xy_px": [
+    711,
+    492
+   ],
+   "ecran": "Modale 'Select upload destination' (zoom x2.1)",
+   "phrase": 51,
+   "note": "coché à 179.5"
+  },
+  {
+   "t": 181.1,
+   "type": "clic",
+   "cible": "Bouton 'Append to model' (main appuyée)",
+   "xy_px": [
+    1190,
+    635
+   ],
+   "ecran": "Modale 'Select upload destination' (zoom x2.1)",
+   "phrase": 51,
+   "arrivee_curseur": 180.4,
+   "note": "modale fermée à 181.7"
+  },
+  {
+   "t": 182.0,
+   "type": "attente",
+   "cible": "Retour à la collection (image zoomée floue) puis sortie du zoom à 182.35",
+   "xy_px": [
+    470,
+    420
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 52
+  },
+  {
+   "t": 183.3,
+   "type": "clic",
+   "cible": "Nom 'Sample Csv Data' dans la liste de la collection ; toast bleu bas droite 'Data added to Data dropzone…' toujours visible",
+   "xy_px": [
+    501,
+    420
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 52,
+   "arrivee_curseur": 183.0,
+   "note": "±0.3 s ; modèle chargé à 183.5"
+  },
+  {
+   "t": 184.0,
+   "type": "attente",
+   "cible": "Modèle ouvert : mêmes 18 premières lignes visibles ; toast 'Data added to…' bas droite ; curseur vers le toast (187.0)",
+   "xy_px": [
+    1461,
+    930
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 52
+  },
+  {
+   "t": 187.5,
+   "type": "survol",
+   "cible": "Pied du tableau : le texte devient 'Showing 445 rows' (gris) + éclair '81' ms ; curseur flèche sur le texte",
+   "xy_px": [
+    1493,
+    935
+   ],
+   "ecran": "Modèle Sample Csv Data (liste 18 lignes visibles)",
+   "phrase": 54,
+   "arrivee_curseur": 187.0
+  },
+  {
+   "t": 191.0,
+   "type": "carte",
+   "cible": "Carte 5 'Set the right permissions' (puce 5), fondu 190.9-191.4 depuis la dernière image zoomée",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 55
+  },
+  {
+   "t": 196.0,
+   "type": "attente",
+   "cible": "Collection Data dropzone (liste avec le modèle) ; curseur flèche",
+   "xy_px": [
+    1075,
+    384
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 56
+  },
+  {
+   "t": 197.3,
+   "type": "clic",
+   "cible": "Engrenage (haut droite) ; menu : Account settings, Admin settings, Keyboard shortcuts, Help, Report an issue, About Metabase, Sign out",
+   "xy_px": [
+    1640,
+    175
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 56,
+   "note": "±0.3 s"
+  },
+  {
+   "t": 198.2,
+   "type": "clic",
+   "cible": "Entrée 'Admin settings' du menu engrenage",
+   "xy_px": [
+    1560,
+    205
+   ],
+   "ecran": "Collection Data dropzone avec le modèle importé",
+   "phrase": 56,
+   "note": "±0.3 s ; page Admin > Paramètres > Général (Site name Metabase, Site URL http://localhost:3000, Custom homepage, Landing page, Email address for help requests) à 199.0"
+  },
+  {
+   "t": 199.4,
+   "type": "clic",
+   "cible": "Onglet 'Permissions' de la barre violette (Settings, Databases, Table Metadata, People, Permissions, Performance, Tools, Troubleshooting ; Exit admin)",
+   "xy_px": [
+    845,
+    160
+   ],
+   "ecran": "Admin > Paramètres",
+   "phrase": 56,
+   "note": "±0.3 s ; main sur l'onglet à 199.0"
+  },
+  {
+   "t": 200.5,
+   "type": "attente",
+   "cible": "Admin > Permissions > Data : bascule 'Groups | Databases' (Groups actif) ; liste Administrators, All Users, CSV Uploaders ; bandeau 'You've made changes to permissions' + boutons Cancel / Save changes déjà présents (affichage tel quel, sans modification) ; 'Select a group to see its data permissions'",
+   "xy_px": [
+    1650,
+    200
+   ],
+   "ecran": "Admin > Permissions",
+   "phrase": 56
+  },
+  {
+   "t": 201.8,
+   "type": "clic",
+   "cible": "Bascule 'Databases' (à côté de 'Groups')",
+   "xy_px": [
+    395,
+    355
+   ],
+   "ecran": "Admin > Permissions",
+   "phrase": 56,
+   "note": "±0.3 s ; dans l'image 202.0 la liste montre PostgreSQL, Sample Database"
+  },
+  {
+   "t": 202.8,
+   "type": "clic",
+   "cible": "Entrée 'PostgreSQL' de la liste de bases",
+   "xy_px": [
+    326,
+    425
+   ],
+   "ecran": "Admin > Permissions",
+   "phrase": 56,
+   "note": "±0.3 s ; 'Permissions for PostgreSQL' à 203.5"
+  },
+  {
+   "t": 203.5,
+   "type": "attente",
+   "cible": "Page 'Permissions for PostgreSQL' : liste de tables à gauche (Products, Sample Csv Data, Sample Csv Data, Sample Data, Users) ; champ 'Search for a group' ; tableau Group name / View data / Create queries / Download results / Manage table metadata / Manage database : Administrators (Can view | Query builder and native | 1 million rows | Yes | Yes), All Users (Can view | No | 1 million rows | No | No), CSV Uploaders (Can view | Query builder and native | 1 million rows | No | No)",
+   "xy_px": [
+    920,
+    722
+   ],
+   "ecran": "Admin > Permissions > PostgreSQL",
+   "phrase": 56
+  },
+  {
+   "t": 207.9,
+   "type": "clic",
+   "cible": "Libellé 'CSV Uploaders' (curseur I et texte surligné 'Uploaders') dans le tableau",
+   "xy_px": [
+    580,
+    534
+   ],
+   "ecran": "Permissions for PostgreSQL (zoom x2.1)",
+   "phrase": 57,
+   "note": "double-clic de sélection, pas d'action"
+  },
+  {
+   "t": 210.5,
+   "type": "survol",
+   "cible": "En-tête 'View data' (texte surligné ~211.0) puis valeur 'Can view' de CSV Uploaders",
+   "xy_px": [
+    740,
+    425
+   ],
+   "ecran": "Permissions for PostgreSQL (zoom x2.1)",
+   "phrase": 58
+  },
+  {
+   "t": 213.9,
+   "type": "survol",
+   "cible": "En-tête 'Create queries' (texte surligné à 214.0)",
+   "xy_px": [
+    957,
+    424
+   ],
+   "ecran": "Permissions for PostgreSQL (zoom x2.1)",
+   "phrase": 59
+  },
+  {
+   "t": 215.3,
+   "type": "clic",
+   "cible": "Valeur 'Query builder and native' de CSV Uploaders (colonne Create queries) ; menu : Query builder only, Granular, No",
+   "xy_px": [
+    1021,
+    541
+   ],
+   "ecran": "Permissions for PostgreSQL (zoom x2.1)",
+   "phrase": 59,
+   "note": "±0.3 s ; menu ouvert à 215.5"
+  },
+  {
+   "t": 215.6,
+   "type": "survol",
+   "cible": "Option 'Query builder only' (surlignée violet ; pas cliquée) ; 'Granular' (997,620), 'No' (997,655)",
+   "xy_px": [
+    997,
+    585
+   ],
+   "ecran": "Permissions for PostgreSQL (zoom x2.1)",
+   "phrase": 59,
+   "fin": 218.0
+  },
+  {
+   "t": 220.9,
+   "type": "clic",
+   "cible": "Clic dans le vide pour fermer le menu (la valeur reste 'Query builder and native')",
+   "xy_px": [
+    1229,
+    684
+   ],
+   "ecran": "Permissions for PostgreSQL",
+   "phrase": 59,
+   "note": "±0.5 s ; menu encore ouvert à 220.0, fermé à 221.5"
+  },
+  {
+   "t": 222.35,
+   "type": "clic",
+   "cible": "Bouton 'Save changes' (barre d'avertissement violette, haut droite)",
+   "xy_px": [
+    1600,
+    155
+   ],
+   "ecran": "Admin > Permissions",
+   "phrase": 60,
+   "note": "modale à 222.5"
+  },
+  {
+   "t": 223.3,
+   "type": "clic",
+   "cible": "Bouton rouge 'Yes' de la modale 'Save permissions?' : 'CSV Uploaders will be able to use the query builder and write native queries for PostgreSQL.' / 'Are you sure you want to do this?' ; boutons Cancel / Yes",
+   "xy_px": [
+    1230,
+    626
+   ],
+   "ecran": "Modale Save permissions?",
+   "phrase": 60,
+   "arrivee_curseur": 223.0
+  },
+  {
+   "t": 224.5,
+   "type": "attente",
+   "cible": "Permissions enregistrées (bandeau disparu) ; 'CSV Uploaders' toujours sélectionné",
+   "xy_px": [
+    580,
+    534
+   ],
+   "ecran": "Admin > Permissions",
+   "phrase": 60
+  },
+  {
+   "t": 226.0,
+   "type": "carte",
+   "cible": "Carte 6 'Connect to Google Sheets' (puce 6) incrustée sur l'écran des permissions pâli (fondu 226.0-226.4) puis sur la fenêtre Cloud pâlie (229.0-229.4)",
+   "xy_px": null,
+   "ecran": "Carte",
+   "phrase": 61,
+   "fin": 229.4
+  },
+  {
+   "t": 229.4,
+   "type": "attente",
+   "cible": "Page 'Databases' de Metabase Cloud : fil d'Ariane 'DATABASES > METABASE CLOUD STORAGE', tables Accounts, Data For Charts Column Hi…, Feedback, Sample Data, Sample Data, Secret Data Accounts Acco…, Taxi Zone Lookup ; lien 'Learn about our data' · 'Connect Google Sheets' (vert) en haut droite",
+   "xy_px": [
+    1230,
+    440
+   ],
+   "ecran": "Metabase CLOUD (autre instance), page Databases (fenêtre plus large)",
+   "phrase": 62
+  },
+  {
+   "t": 230.6,
+   "type": "clic",
+   "cible": "Bouton 'Add Data' (sidebar) : menu 'Upload CSV' / 'Connect Google Sheets'",
+   "xy_px": [
+    330,
+    300
+   ],
+   "ecran": "Metabase CLOUD (autre instance), page Databases (fenêtre plus large)",
+   "phrase": 62,
+   "note": "±0.4 s ; menu ouvert à 231.0"
+  },
+  {
+   "t": 232.8,
+   "type": "clic",
+   "cible": "Entrée 'Connect Google Sheets' du menu Add Data",
+   "xy_px": [
+    613,
+    316
+   ],
+   "ecran": "Metabase CLOUD (autre instance), page Databases (fenêtre plus large)",
+   "phrase": 62,
+   "note": "modale à 233.0"
+  },
+  {
+   "t": 233.0,
+   "type": "attente",
+   "cible": "Modale 'Import Google Sheets' : onglets 'Entire folder' (actif, bleu) / 'Single Sheet' ; 1. In Google Drive, right-click on the folder and click Share ; 2. Enter: service@metabase-storage.iam.gserviceaccount.com [icône copier] ; 3. Select Viewer permissions, and click on Send ; 'Paste the sharing link for the folder' (placeholder https://drive.google.com/drive/folders/abc123-xyz456) ; aide 'In Google Drive, right-click on the folder → Share → Copy link' ; bouton 'Import folder' (grisé)",
+   "xy_px": [
+    960,
+    470
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 63
+  },
+  {
+   "t": 235.0,
+   "type": "survol",
+   "cible": "Onglet 'Single Sheet' (survol sans clic, 'Entire folder' reste actif)",
+   "xy_px": [
+    1103,
+    383
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 63,
+   "arrivee_curseur": 234.6
+  },
+  {
+   "t": 237.0,
+   "type": "survol",
+   "cible": "Onglet 'Entire folder'",
+   "xy_px": [
+    815,
+    383
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 63
+  },
+  {
+   "t": 239.0,
+   "type": "survol",
+   "cible": "Ligne 2 : adresse e-mail du compte de service (curseur I)",
+   "xy_px": [
+    950,
+    492
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 64
+  },
+  {
+   "t": 241.2,
+   "type": "clic",
+   "cible": "Champ 'Paste the sharing link for the folder'",
+   "xy_px": [
+    960,
+    635
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 64,
+   "note": "±0.3 s"
+  },
+  {
+   "t": 242.0,
+   "type": "saisie",
+   "cible": "Collage du lien https://drive.google.com/drive/folders/17bU_cGqbpp5Mq7PKoffoudJKfpjjyNZZ?usp=s… (texte grisé, long, tronqué)",
+   "xy_px": [
+    960,
+    635
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 64,
+   "note": "le lien est visible à 243.0"
+  },
+  {
+   "t": 245.1,
+   "type": "clic",
+   "cible": "Bouton 'Import folder' (spinner de chargement dessus à 243.6-245.0)",
+   "xy_px": [
+    1190,
+    710
+   ],
+   "ecran": "Modale 'Import Google Sheets'",
+   "phrase": 64,
+   "arrivee_curseur": 243.4,
+   "note": "modale fermée à 245.2"
+  },
+  {
+   "t": 245.2,
+   "type": "attente",
+   "cible": "Page 'Databases > Metabase Cloud Storage' : tables ci-dessus + en haut droite 'Google Sheets connecting…' ; toast bleu bas droite 'Importing…' avec icône Google Drive",
+   "xy_px": [
+    1230,
+    440
+   ],
+   "ecran": "Metabase CLOUD (autre instance), page Databases (fenêtre plus large)",
+   "phrase": 65
+  },
+  {
+   "t": 247.6,
+   "type": "clic",
+   "cible": "'Databases' dans la sidebar (Browse) : cartes 'Metabase Cloud Storage', 'Sample Database', 'Add a database' (20+ data connectors) ; toast 'Importing…' toujours là",
+   "xy_px": [
+    330,
+    720
+   ],
+   "ecran": "Metabase CLOUD (autre instance), page Databases (fenêtre plus large)",
+   "phrase": 65,
+   "note": "±0.5 s ; estimé"
+  },
+  {
+   "t": 249.0,
+   "type": "survol",
+   "cible": "Curseur main sur la carte 'Metabase Cloud Storage' puis immobile au centre jusqu'à 257.7",
+   "xy_px": [
+    1000,
+    700
+   ],
+   "ecran": "Metabase CLOUD (autre instance), page Databases (fenêtre plus large)",
+   "phrase": 66
+  },
+  {
+   "t": 257.9,
+   "type": "carte",
+   "cible": "Coupe nette vers la carte de fin (hors Metabase)",
+   "xy_px": null,
+   "ecran": "Carte de fin",
+   "phrase": 67
+  }
+ ],
+ "etat_initial": {
+  "t0": 39.9,
+  "description": "0-5.5 : face cam PLEIN CADRE (presentateur, micro, fond rideau orange), bandes noires gauche/droite (video ~x150-1770). 5.9-39.4 : cartes sur fond blanc casse (#FAFBFD) avec texte gris fonce Lato. 39.9 : fenetre Metabase au repos sur fond bleu : collection 'Data dropzone' VIDE (icone dossier, 'This collection is empty', 'Use collections to organize questions, dashboards, models, and other collections.', bouton '+ New'), titre 'Data dropzone' avec 5 icones d'action (nouveau dossier, UPLOAD data, evenements/calendrier, signet, info, '...'), lien 'Add description' ; sidebar : Home ; GETTING STARTED (How to use Metabase, Examples) ; COLLECTIONS (Our analytics, Your personal collection, Data dropzone [actif], Usage analytics, Other users' personal collections) ; BROWSE (Models, Databases, Metrics) ; Trash. PAS de bouton 'Add Data' (il apparait apres l'activation des uploads). En-tete 'Ask Metabot or search', '+ New', engrenage. Curseur fleche (~(1563,415)). Bulle face cam bas droite des 39.75.",
+  "page": "/collection/<id> (Data dropzone)",
+  "theme": "clair",
+  "utilisateur": "Admin (accueil : 'Hey there, Admin')",
+  "langue_ui": "anglais"
+ },
+ "objets_existants": [
+  {
+   "nom_en": "Data dropzone",
+   "type": "collection",
+   "note": "vide au depart, au premier niveau (sous Our analytics, visible dans la sidebar entre 'Your personal collection' et 'Usage analytics') ; recevra le modele 'Sample Csv Data'"
+  },
+  {
+   "nom_en": "PostgreSQL",
+   "type": "base de donnees connectee (la base d'upload choisie)",
+   "tables_visibles": [
+    "Products",
+    "Sample Csv Data (creee par l'upload)"
+   ],
+   "note": "page Databases : PostgreSQL, Sample Database, 'Add a database' ; schema 'public' ; prefixe d'upload laisse vide (placeholder 'upload_'). Dans le panneau de permissions la liste de tables est : Products, Sample Csv Data, Sample Csv Data, Sample Data, Users (deux 'Sample Csv Data' : cause inconnue, a ne pas reproduire a l'identique)"
+  },
+  {
+   "nom_en": "Sample Database",
+   "type": "base d'exemple Metabase",
+   "note": "proposee dans la liste 'Database to use for uploads' ; son choix affiche l'avertissement jaune"
+  },
+  {
+   "nom_en": "CSV Uploaders",
+   "type": "groupe de permissions",
+   "note": "existe deja ; permissions de depart sur PostgreSQL : View data = Can view, Create queries = Query builder and native (deja !), Download results = 1 million rows, Manage table metadata = No, Manage database = No. Autres groupes : Administrators, All Users (Can view | No | 1 million rows | No | No)"
+  },
+  {
+   "nom_en": "Home : cartes 'Pick up where you left off'",
+   "type": "elements de l'accueil",
+   "contenu": [
+    "Products",
+    "Feedback",
+    "Orders",
+    "Invoices",
+    "Secret dashboard"
+   ],
+   "note": "visibles 3 s a 97.3-98.2"
+  },
+  {
+   "nom_en": "Metabase Cloud Storage (autre instance Cloud)",
+   "type": "base Cloud",
+   "tables": [
+    "Accounts",
+    "Data For Charts Column Hi…",
+    "Feedback",
+    "Sample Data",
+    "Sample Data",
+    "Secret Data Accounts Acco…",
+    "Taxi Zone Lookup"
+   ],
+   "note": "scene 6 uniquement : instance Metabase Cloud, Google Sheets impossible a rejouer en local"
+  },
+  {
+   "nom_en": "Sample-csv-data.csv (a creer comme fichier local)",
+   "type": "fichier CSV 1",
+   "note": "voir donnees.csv_1"
+  },
+  {
+   "nom_en": "Sample-csv-data-extra.csv (a creer comme fichier local)",
+   "type": "fichier CSV 2 (ajout)",
+   "note": "voir donnees.csv_2"
+  }
+ ],
+ "objets_a_creer_pendant_la_demo": {
+  "upload_settings": "Admin > Settings > Uploads : Database to use for uploads = PostgreSQL ; Schema = public ; Upload Table Prefix vide ; bouton 'Enable uploads' -> 'Uploads enabled'. (Le montage tourne par ces ecrans : l'etat de depart doit avoir les uploads DESACTIVES, la collection 'Data dropzone' vide, et la sidebar sans 'Add Data'.)",
+  "modele_cree_par_upload": "modele 'Sample Csv Data' dans Data dropzone (fichier Sample-csv-data.csv, 330 lignes, colonne technique _mb_row_id ajoutee) + table 'Sample Csv Data' dans PostgreSQL ; 'Last edited by Admin, June 9, 2025'",
+  "metadonnees": "colonne 'Order Date' : Column type 'No semantic type' -> 'Creation date' (Save changes)",
+  "append": "upload de Sample-csv-data-extra.csv : 'Select upload destination' > 'Append to a model' > 'Sample Csv Data' > 'Append to model' -> 445 lignes (330 + 115) ; operations 'Create a new model' et 'Replace data in a model' seulement survolees/cochees (Replace coche puis decoche, jamais valide)",
+  "permissions": "CSV Uploaders sur PostgreSQL : Create queries ouvert puis laisse a 'Query builder and native' ; Save changes > 'Save permissions?' > Yes. Rien ne change de valeur (deja 'Query builder and native' au depart) : l'ecran de confirmation apparait quand meme parce que le bandeau 'You've made changes to permissions' etait deja affiche ; a reproduire en modifiant puis restaurant la valeur ou en acceptant l'ecart",
+  "questions_construites": "AUCUNE : pas de question, de filtre ni de graphique dans cette video"
+ },
+ "donnees": {
+  "csv_1": {
+   "fichier": "Sample-csv-data.csv",
+   "dossier_macos": "CSVs Demo",
+   "taille_affichee": "8 KB",
+   "kind": "CSV Document",
+   "date_ajout_affichee": "Today at AM 10:28",
+   "nombre_lignes_metabase": 330,
+   "incoherence": "8 KB pour 330 lignes est impossible (~70 o/ligne => ~23 KB) ; la taille du fichier n'a aucune importance dans la video, ne pas chercher a la reproduire",
+   "colonnes": [
+    "Order ID (texte)",
+    "Customer ID (texte)",
+    "Product Name (texte)",
+    "Category (texte)",
+    "Order Date (date, affichee 'June 28, 2024', format MMMM D, YYYY)",
+    "Quantity (entier)",
+    "Unit Price (decimal)",
+    "Total Price (decimal, = Quantity x Unit Price)",
+    "Country (texte)",
+    "Payment Method (texte)"
+   ],
+   "colonne_technique": "_mb_row_id (entier 1..N, 'Entity Key', infobulle 'No description / Entity Key'), colonne de gauche, cercles bleus",
+   "en_tetes_csv_attendus": [
+    "Order ID",
+    "Customer ID",
+    "Product Name",
+    "Category",
+    "Order Date",
+    "Quantity",
+    "Unit Price",
+    "Total Price",
+    "Country",
+    "Payment Method"
+   ],
+   "format_dates": "yyyy-MM-dd (dit en voix et sur la carte) ; affichage Metabase 'June 28, 2024'",
+   "conventions_ids": "Order ID = ORD2025 + numero sur 4 chiffres (ORD20250001...ORD20250330 par la suite) ; Customer ID = CUST + 3 chiffres alignes sur l'Order ID (CUST001...)",
+   "valeurs_possibles": {
+    "Product Name -> Category": {
+     "Blender": "Home & Kitchen",
+     "Cookbook": "Books",
+     "Puzzle": "Toys",
+     "Camera": "Electronics",
+     "Novel": "Books",
+     "Headphones": "Electronics",
+     "Vacuum Cleaner": "Home & Kitchen",
+     "T-shirt": "Clothing",
+     "Board Game": "Toys",
+     "Jeans": "Clothing",
+     "Science Fiction": "Books"
+    },
+    "Country": [
+     "France",
+     "Australia",
+     "USA",
+     "Canada",
+     "Germany",
+     "UK"
+    ],
+    "Payment Method": [
+     "Credit Card",
+     "Bank Transfer",
+     "PayPal",
+     "Gift Card"
+    ],
+    "Quantity": "1 a 5",
+    "Order Date": "entre mai 2024 et avril 2025 (mai 28 2024 ... avril 16 2025)"
+   },
+   "nota": "les 18 premieres lignes sont affichees a 135 s (+3 lignes partielles dans l'editeur) : recopiees dans csv_visibles ; le reste des 330 lignes n'est jamais montre : a generer selon les conventions ci-dessus (Total = Quantity x Unit Price, arrondi a 2 decimales ; Metabase affiche 1,050.32 mais 786.6 / 69.2 / 23.3 sans zero final)"
+  },
+  "csv_visibles": [
+   [
+    "Order ID",
+    "Customer ID",
+    "Product Name",
+    "Category",
+    "Order Date",
+    "Quantity",
+    "Unit Price",
+    "Total Price",
+    "Country",
+    "Payment Method"
+   ],
+   [
+    "ORD20250001",
+    "CUST001",
+    "Blender",
+    "Home & Kitchen",
+    "June 28, 2024",
+    5,
+    157.32,
+    786.6,
+    "France",
+    "Credit Card"
+   ],
+   [
+    "ORD20250002",
+    "CUST002",
+    "Cookbook",
+    "Books",
+    "August 24, 2024",
+    2,
+    110.44,
+    220.88,
+    "France",
+    "Credit Card"
+   ],
+   [
+    "ORD20250003",
+    "CUST003",
+    "Puzzle",
+    "Toys",
+    "May 28, 2024",
+    2,
+    217.42,
+    434.84,
+    "Australia",
+    "Bank Transfer"
+   ],
+   [
+    "ORD20250004",
+    "CUST004",
+    "Camera",
+    "Electronics",
+    "January 27, 2025",
+    4,
+    122.71,
+    490.84,
+    "USA",
+    "PayPal"
+   ],
+   [
+    "ORD20250005",
+    "CUST005",
+    "Camera",
+    "Electronics",
+    "August 13, 2024",
+    4,
+    39.93,
+    159.72,
+    "France",
+    "Gift Card"
+   ],
+   [
+    "ORD20250006",
+    "CUST006",
+    "Novel",
+    "Books",
+    "December 8, 2024",
+    3,
+    69.2,
+    207.6,
+    "Canada",
+    "Gift Card"
+   ],
+   [
+    "ORD20250007",
+    "CUST007",
+    "Headphones",
+    "Electronics",
+    "April 16, 2025",
+    3,
+    105.02,
+    315.06,
+    "Canada",
+    "Credit Card"
+   ],
+   [
+    "ORD20250008",
+    "CUST008",
+    "Vacuum Cleaner",
+    "Home & Kitchen",
+    "September 26, 2024",
+    4,
+    262.58,
+    1050.32,
+    "Australia",
+    "Bank Transfer"
+   ],
+   [
+    "ORD20250009",
+    "CUST009",
+    "T-shirt",
+    "Clothing",
+    "February 28, 2025",
+    1,
+    22.18,
+    22.18,
+    "France",
+    "Bank Transfer"
+   ],
+   [
+    "ORD20250010",
+    "CUST010",
+    "Headphones",
+    "Electronics",
+    "October 18, 2024",
+    2,
+    100.24,
+    200.48,
+    "Germany",
+    "Bank Transfer"
+   ],
+   [
+    "ORD20250011",
+    "CUST011",
+    "Puzzle",
+    "Toys",
+    "February 8, 2025",
+    3,
+    233.83,
+    701.49,
+    "Germany",
+    "Bank Transfer"
+   ],
+   [
+    "ORD20250012",
+    "CUST012",
+    "T-shirt",
+    "Clothing",
+    "January 28, 2025",
+    2,
+    40.78,
+    81.56,
+    "France",
+    "Gift Card"
+   ],
+   [
+    "ORD20250013",
+    "CUST013",
+    "Vacuum Cleaner",
+    "Home & Kitchen",
+    "August 7, 2024",
+    2,
+    173.04,
+    346.08,
+    "UK",
+    "Bank Transfer"
+   ],
+   [
+    "ORD20250014",
+    "CUST014",
+    "T-shirt",
+    "Clothing",
+    "October 4, 2024",
+    4,
+    233.43,
+    933.72,
+    "Australia",
+    "Gift Card"
+   ],
+   [
+    "ORD20250015",
+    "CUST015",
+    "Vacuum Cleaner",
+    "Home & Kitchen",
+    "August 22, 2024",
+    2,
+    23.3,
+    46.6,
+    "UK",
+    "PayPal"
+   ],
+   [
+    "ORD20250016",
+    "CUST016",
+    "Camera",
+    "Electronics",
+    "July 13, 2024",
+    1,
+    225.14,
+    225.14,
+    "Australia",
+    "Gift Card"
+   ],
+   [
+    "ORD20250017",
+    "CUST017",
+    "Novel",
+    "Books",
+    "June 8, 2024",
+    2,
+    287.04,
+    574.08,
+    "Canada",
+    "Credit Card"
+   ],
+   [
+    "ORD20250018",
+    "CUST018",
+    "Board Game",
+    "Toys",
+    "December 12, 2024",
+    5,
+    108.47,
+    542.35,
+    "Australia",
+    "PayPal"
+   ],
+   [
+    "ORD20250019",
+    "CUST019",
+    "Jeans",
+    "Clothing",
+    "November ? 2024 (jour non lu)",
+    "?",
+    152.6,
+    "?",
+    "?",
+    "?"
+   ],
+   [
+    "ORD20250020",
+    "CUST020",
+    "Science Fiction",
+    "Books",
+    "September 10, 2024",
+    4,
+    202,
+    808,
+    "?",
+    "?"
+   ],
+   [
+    "ORD20250021",
+    "CUST021",
+    "Science Fiction",
+    "Books",
+    "October 28, 2024",
+    2,
+    47.32,
+    94.64,
+    "?",
+    "?"
+   ]
+  ],
+  "csv_visibles_note": "lignes 1-18 lues sur une image au repos a 135.5 s (certaines) ; lignes 19-21 seulement partiellement visibles (editeur de metadonnees a 143-146 s) : '?' = non lu ; le total des lignes 20-21 est CALCULE. Prix affiches : Metabase supprime les zeros de fin (23.3, 69.2, 786.6, 202).",
+  "csv_2": {
+   "fichier": "Sample-csv-data-extra.csv",
+   "dossier_macos": "CSVs Demo",
+   "taille_affichee": "10 KB",
+   "kind": "CSV Document",
+   "date_ajout_affichee": "Today at PM 8:08",
+   "lignes_ajoutees": 115,
+   "total_apres_append": 445,
+   "colonnes": "IDENTIQUES a csv_1 (obligatoire pour 'Append to a model')",
+   "contenu": "jamais montre ligne a ligne ; la voix dit qu'il a le DOUBLE de lignes (300 -> 600) mais Metabase affiche 330 -> 445 (+115, 'more 100 rows' dit la voix) ; a generer : 115 lignes de plus que le CSV 1, memes conventions, ORD20250331... suggere",
+   "nota": "le nom de fichier est visible : Sample-csv-data-extra.csv"
+  },
+  "affichages_ligne_de_pied": {
+   "avant_append": "Showing 330 rows + éclair 54 (ms)",
+   "apres_append": "Showing 445 rows + éclair 81 (ms)",
+   "note": "les durees (54, 81) dependent de la machine : ecart accepte"
+  },
+  "admin_uploads": {
+   "base": "PostgreSQL",
+   "schema": "public",
+   "prefixe": "(vide, placeholder 'upload_')",
+   "avertissement_sample_database": "Warning: uploads to the Sample Database are for testing only and may disappear. If you want your data to stick around, you should upload to a PostgreSQL or MySQL database.",
+   "bases_proposees": [
+    "PostgreSQL",
+    "Sample Database"
+   ],
+   "types_supportes_dits": "Postgres, MySQL, Redshift, ClickHouse (logos 73.4-76.8)"
+  },
+  "menu_Add_Data": [
+   "Upload CSV",
+   "Connect Google Sheets"
+  ],
+  "menu_trois_points_modele": [
+   "Verify this model",
+   "Edit query definition",
+   "Edit metadata",
+   "Turn back to saved question",
+   "Edit settings",
+   "Move",
+   "Duplicate",
+   "Move to trash"
+  ],
+  "modale_upload_destination": {
+   "titre": "Select upload destination",
+   "texte": "If your CSV has the same columns as a model from a previously uploaded file, you can append data to that model. Otherwise, you can create a new model.",
+   "options": [
+    "Create a new model (defaut, bouton 'Create model')",
+    "Append to a model (liste 'Sample Csv Data', bouton 'Append to model')",
+    "Replace data in a model (liste 'Sample Csv Data', bouton 'Replace model data')"
+   ],
+   "boutons": [
+    "Cancel",
+    "Create model | Append to model | Replace model data"
+   ]
+  },
+  "permissions_tableau": {
+   "colonnes": [
+    "Group name",
+    "View data",
+    "Create queries",
+    "Download results",
+    "Manage table metadata",
+    "Manage database"
+   ],
+   "lignes": {
+    "Administrators": [
+     "Can view",
+     "Query builder and native",
+     "1 million rows",
+     "Yes",
+     "Yes"
+    ],
+    "All Users": [
+     "Can view",
+     "No",
+     "1 million rows",
+     "No",
+     "No"
+    ],
+    "CSV Uploaders": [
+     "Can view",
+     "Query builder and native",
+     "1 million rows",
+     "No",
+     "No"
+    ]
+   },
+   "liste_create_queries": [
+    "Query builder only",
+    "Granular",
+    "No"
+   ],
+   "modale_save": "Save permissions? / CSV Uploaders will be able to use the query builder and write native queries for PostgreSQL. / Are you sure you want to do this? / Cancel, Yes (rouge)"
+  }
+ },
+ "notes_version": [
+  "Metabase ~0.54-0.55 (juin 2025 : 'Last edited at June 9, 2025', 'Ask Metabot or search', bouton sidebar 'Add Data', modale d'introduction 'Upload CSVs to Metabase' badge 'New', Admin > Settings > Uploads avec Schema + Upload Table Prefix, bascule Permissions 'Groups | Databases'). La version actuelle (0.65.x) a sans doute change : (a) la modale d'intro 'Upload CSVs to Metabase' et le bouton 'Go to setup', (b) l'emplacement/l'intitule de la page Uploads de l'admin, (c) le bouton 'Add Data' de la sidebar, (d) les barres d'en-tete ('Ask Metabot or search' -> autre), (e) le panneau metadonnees (barre 'Use the tab key...'), (f) la liste des types semantiques, (g) la fenetre 'Select upload destination', (h) la liste des permissions Create queries. A verifier avec --debug --explore.",
+  "Le fichier est choisi dans un selecteur macOS (hors navigateur) : A REJOUER par `setInputFiles` Playwright sur l'input de fichier de la collection ; la scene 'selecteur de fichier' (102-108 s et 164-166 s) est un ecran SYSTEME en anglais (Finder 'Open', 'CSVs Demo', 'Show Options', 'Cancel', 'Open') non rejouable : a recreer comme page HTML injectee ou a traiter comme element hors Metabase (traduire 'Today at', 'Name/Size/Kind/Date Added' ? ecran systeme : choix a faire par le principal).",
+  "Le montage affiche le dernier bandeau 'You've made changes to permissions' des 200.5 (avant toute modification) : dans 0.65 le bandeau n'apparait peut-etre qu'apres changement ; la modale 'Save permissions?' demande une vraie modification : prevoir de changer puis remettre 'Query builder and native' (ou accepter l'ecart).",
+  "Le groupe 'CSV Uploaders' doit exister et avoir deja 'Query builder and native' (a creer dans preparer_donnees.py).",
+  "Scene 6 (Google Sheets) : fonction reservee a Metabase CLOUD (service@metabase-storage.iam.gserviceaccount.com, 'Metabase Cloud Storage', ~230-258 s) : NON rejouable sur une instance locale ; a traiter comme ecran filme ou page de remplacement fidele (voir hors_metabase) ; l'etat final montre la page Databases de Cloud avec 'Metabase Cloud Storage'.",
+  "Aucune question, aucun tableau de bord, aucun graphique n'est construit."
+ ],
+ "hors_metabase": {
+  "face_cam_plein_cadre": {
+   "debut": 0.0,
+   "fin": 5.5,
+   "description": "Face cam sur toute la video, rendue avec bandes noires (~x 150-1770 sur 1920) ; fondu vers la carte 1 a 5.4-5.9 ; le presentateur parle (phrases 0-1). Non rejouable.",
+   "note": "un changement de prise a 0.5-0.8 et 3.5-3.7 (coupes dans la face cam)"
+  },
+  "face_cam_bulle": {
+   "debut": 39.75,
+   "fin": 257.9,
+   "description": "Bulle face cam en carre arrondi (rayon ~60 px) ancree en bas a droite de la video : au repos 334 px de cote, x 1526-1860, y ~686-1020 ; pendant chaque zoom 2.107 elle RETRECIT a 234 px (x 1628-1862, y ~786-1020) en suivant l'easing du zoom (entree/sortie meme duree). Absente pendant les cartes 3, 4 et 5 (110.4-113.9, 150.8-153.4, 191.0-195.7), presente (pali) sous la carte 6 (226-229.4).",
+   "mesure": "detection de rouge (rideau) a 4 i/s ; ymax/ymin non mesures au pixel (+-15 px) ; le bas de la bulle est environ a y=1020"
+  },
+  "cartes": [
+   {
+    "n": 1,
+    "debut": 5.9,
+    "fin": 37.6,
+    "fond": "#FAFBFD (blanc casse, sans motif)",
+    "titre": "1  What to check before uploading (puce bleue ronde '1' + texte gras gris fonce, centre ~(640,540))",
+    "sequence": [
+     {
+      "t": [
+       5.9,
+       10.0
+      ],
+      "texte": "What to check before uploading (titre)"
+     },
+     {
+      "t": [
+       11.3,
+       16.3
+      ],
+      "texte": "✓ Header row with column names (coche verte ronde)"
+     },
+     {
+      "t": [
+       17.0,
+       23.4
+      ],
+      "texte": "✓ File size under 50 MB"
+     },
+     {
+      "t": [
+       24.0,
+       33.0
+      ],
+      "texte": "✓ Consistent data types / (no mix of text & numbers) (2 lignes) ; a 29.5-33.0 une petite télé bleue triste inclinée au-dessus du texte"
+     },
+     {
+      "t": [
+       33.5,
+       36.0
+      ],
+      "texte": "✓ Date: yyyy-MM-dd (format en bleu #3B8FD6)"
+     },
+     {
+      "t": [
+       36.0,
+       37.6
+      ],
+      "texte": "✓ Date: yyyy-MM-dd + ✓ Datetime: yyyy-MM-ddTHH:mm:ss.SSS (en bleu)"
+     }
+    ],
+    "note": "apparitions animees (fondu/glissement < 0.3 s) ; les transitions de contenu sont aux instants releves a 10 i/s (10.0, 11.3, 16.3, 17.0, 23.4, 24.0, 29.5, 33.0, 33.5, 36.0, 37.6)"
+   },
+   {
+    "n": 2,
+    "debut": 37.9,
+    "fin": 39.4,
+    "titre": "2  Uploading your CSV (puce bleue '2')"
+   },
+   {
+    "n": 3,
+    "debut": 110.4,
+    "fin": 114.0,
+    "titre": "3  What Metabase creates (puce bleue '3')"
+   },
+   {
+    "n": 4,
+    "debut": 150.8,
+    "fin": 153.4,
+    "titre": "4  Add or replace rows (puce bleue '4')"
+   },
+   {
+    "n": 5,
+    "debut": 191.0,
+    "fin": 195.7,
+    "titre": "5  Set the right permissions (puce bleue '5')"
+   },
+   {
+    "n": 6,
+    "debut": 226.0,
+    "fin": 229.4,
+    "titre": "6  Connect to Google Sheets (puce bleue '6') : texte au-dessus de l'ecran precedent/suivant pali (pas de fond uni)"
+   }
+  ],
+  "annotations": [
+   {
+    "t": [
+     73.4,
+     76.8
+    ],
+    "description": "Logos incrustes sur la page Uploads : PostgreSQL (elephant) + MySQL (dauphin) a 73.4-74.2, puis Amazon Redshift et ClickHouse (barres jaunes) ; en bas gauche de l'ecran, sans fond ; a mesurer au besoin sur 10 i/s ; disparaissent a 76.8"
+   }
+  ],
+  "carte_de_fin": {
+   "debut": 257.9,
+   "fin": 267.63,
+   "description": "Fond bleu uni RGB(79,157,226) sans titre ; 2 rectangles arrondis blancs translucides (haut, ~x 96-738 et 1182-1824, y ~108-468, emplacements de videos YouTube) ; grand disque blanc translucide en bas (centre ~(960,810), rayon ~150) avec, au-dessus, texte manuscrit blanc 'Subscribe' + fleche courbe (centre ~(972,579)) qui s'anime vers 258.7 ; coupe nette 257.8-258.1. Aucune voix apres 261.5 ; a traduire ('Subscribe' -> « S'abonner »)."
+  },
+  "cartes_hors_voix": "la voix ne lit pas les puces de la carte 1 mot a mot : elle les dit aux instants des phrases 3, 5, 8, 11-12"
+ },
+ "mesure": {
+  "methode": "ffmpeg fps=4/10 sur toute la video ; fenetre/zoom : SIFT 2500 pts + estimateAffinePartial2D image par image contre des images au repos (fenetre bleue detectee par couleur) puis chainage ; bulle face cam : masque rouge ; instants de clics = apparition de la reaction de l'UI (diff d'images a 10 i/s) + position du curseur a 4 i/s ; coordonnees xy_px : lecture sur planches 4 i/s converties au repos par la transformation inverse du zoom (precision +-25 a +-60 px) ; texte du CSV et des modales : lu sur des images pleine resolution (1920x1080).",
+  "doute": [
+   "Phrase 0 : le segment Whisper 'upload a new meta base' est corrige en 'upload it to Metabase' (a verifier a l'oreille).",
+   "Instants des clics deduits : 81.7 (Sample Database), 88.8, 89.85, 90.6, 91.8, 98.6, 115.2, 118.3, 141.9, 144.6, 146.8, 162.6, 164.7, 171.6, 177.4, 179.4, 181.1, 183.3, 198.2, 199.4, 201.8, 202.8, 215.3, 220.9, 230.6, 241.2, 247.6 : +-0.3 s.",
+   "Centre du zoom 7 (modale) estime a +-60 px ; facteur suppose 2.107.",
+   "Les coordonnees xy_px des clics dans la modale 'Select upload destination' et dans les fenetres macOS sont des conversions : +-50 px.",
+   "Nombre de lignes des CSV : 330 et 445 lus a l'ecran ; la voix dit 300 / 'double' / '100' : l'ecran fait foi.",
+   "Contenu des lignes 19+ du CSV 1 et du CSV 2 : jamais montre.",
+   "Selecteur de fichier macOS : ecran systeme anglais non rejouable.",
+   "Scene Google Sheets (Cloud) : non rejouable en local ; lien affiche 'https://drive.google.com/drive/folders/17bU_cGqbpp5Mq7PKoffoudJKfpjjyNZZ?usp=s…' (tronque)."
+  ]
+ },
+ "scenes_proposees": [
+  {
+   "nom": "intro_face_cam",
+   "debut": 0.0,
+   "fin": 5.5,
+   "contenu": "Face cam plein cadre (hors Metabase)"
+  },
+  {
+   "nom": "checklist_cartes",
+   "debut": 5.5,
+   "fin": 39.4,
+   "contenu": "Carte 1 : 5 points de controle animes ; carte 2 'Uploading your CSV' (hors Metabase, a recreer en PNG/HTML, textes FR apres glossaire)"
+  },
+  {
+   "nom": "activer_les_uploads",
+   "debut": 39.4,
+   "fin": 97.4,
+   "contenu": "Collection vide, icone Upload, modale 'Upload CSVs to Metabase', Go to setup, Admin > Uploads : PostgreSQL / schema public, avertissement Sample Database, Enable uploads, Exit admin (zooms 1 et 2)"
+  },
+  {
+   "nom": "premier_import",
+   "debut": 97.4,
+   "fin": 110.4,
+   "contenu": "Retour a la collection, icone Upload, selecteur de fichier macOS (Sample-csv-data.csv), Open, modele cree (zoom 3)"
+  },
+  {
+   "nom": "ce_que_cree_metabase",
+   "debut": 110.4,
+   "fin": 150.8,
+   "contenu": "Carte 3 ; page Databases > PostgreSQL (table), modele, _mb_row_id, '...' > Edit metadata, Order Date > Creation date, Save changes (zooms 4 et 5)"
+  },
+  {
+   "nom": "ajouter_ou_remplacer",
+   "debut": 150.8,
+   "fin": 191.0,
+   "contenu": "Carte 4 ; Showing 330 rows ; 2e import (extra.csv) ; modale Select upload destination (Create / Append / Replace) ; Append ; Showing 445 rows (zooms 6, 7, 8)"
+  },
+  {
+   "nom": "permissions",
+   "debut": 191.0,
+   "fin": 226.0,
+   "contenu": "Carte 5 ; engrenage > Admin settings > Permissions > Databases > PostgreSQL ; CSV Uploaders : Can view / Query builder and native ; Save changes > Yes (zoom 9)"
+  },
+  {
+   "nom": "google_sheets_cloud",
+   "debut": 226.0,
+   "fin": 257.8,
+   "contenu": "Carte 6 ; Metabase Cloud : Add Data > Connect Google Sheets, Import folder, Databases > Metabase Cloud Storage (NON rejouable en local)"
+  },
+  {
+   "nom": "carte_fin",
+   "debut": 257.9,
+   "fin": 267.63,
+   "contenu": "Carte de fin 'Subscribe' (hors Metabase)"
+  }
+ ]
+}

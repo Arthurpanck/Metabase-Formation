@@ -85,7 +85,9 @@
      3.08,
      " base?"
     ]
-   ]
+   ],
+   "text_corrige": "So, do you have a CSV file and you want to upload it to Metabase?",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 3.54,
@@ -625,7 +627,9 @@
      32.2,
      " type."
     ]
-   ]
+   ],
+   "text_corrige": "That can confuse Metabase when it tries to guess the column type.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 32.64,
@@ -821,7 +825,9 @@
      41.7,
      " collection"
     ]
-   ]
+   ],
+   "text_corrige": "Okay, to upload the CSV in Metabase, you have to go to any collection",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 41.7,
@@ -1069,7 +1075,9 @@
      52.9,
      " settings."
     ]
-   ]
+   ],
+   "text_corrige": "Metabase tells me that I need to enable uploads in the admin settings.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 53.16,
@@ -1163,7 +1171,9 @@
      57.4,
      " database"
     ]
-   ]
+   ],
+   "text_corrige": "And here, Metabase ask me for that connected database",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 57.4,
@@ -1237,7 +1247,9 @@
      61.4,
      " itself."
     ]
-   ]
+   ],
+   "text_corrige": "Metabase doesn't store the files itself.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 61.68,
@@ -1294,7 +1306,9 @@
      63.82,
      " account,"
     ]
-   ]
+   ],
+   "text_corrige": "But if you add Metabase storage to your account,",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 64.02,
@@ -1351,7 +1365,9 @@
      67.26,
      " base,"
     ]
-   ]
+   ],
+   "text_corrige": "you'll be able to upload CSV directly to Metabase,",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 67.36,
@@ -1462,7 +1478,9 @@
      73.48,
      " uploads."
     ]
-   ]
+   ],
+   "text_corrige": "there are a few supported for uploads.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 73.64,
@@ -1494,7 +1512,9 @@
      76.14,
      " Clickhouse."
     ]
-   ]
+   ],
+   "text_corrige": "Postgres, MySQL, Redshift, and ClickHouse.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 76.78,
@@ -1618,7 +1638,9 @@
      82.18,
      " base,"
     ]
-   ]
+   ],
+   "text_corrige": "If you press on the sample database that comes with Metabase,",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 82.18,
@@ -2014,7 +2036,9 @@
      103.14,
      " here."
     ]
-   ]
+   ],
+   "text_corrige": "And then I'll press on upload data to Data dropzone here.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 103.62,
@@ -2210,7 +2234,9 @@
      114.98,
      " things."
     ]
-   ]
+   ],
+   "text_corrige": "Once the upload is complete, Metabase creates three things.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 115.44,
@@ -2324,7 +2350,9 @@
      122.66,
      " ID."
     ]
-   ]
+   ],
+   "text_corrige": "and a new column called _mb_row_id.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 123.3,
@@ -2401,7 +2429,9 @@
      127.28,
      " row."
     ]
-   ]
+   ],
+   "text_corrige": "This is an auto generated primary key which Metabase generates for each row.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 127.58,
@@ -2515,7 +2545,9 @@
      132.48,
      " conflict."
     ]
-   ]
+   ],
+   "text_corrige": "Metabase will ignore it to avoid naming conflict.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 133.48,
@@ -2686,7 +2718,9 @@
      140.42,
      " metadata."
     ]
-   ]
+   ],
+   "text_corrige": "Press on the three dots and press on Edit metadata.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 141.28,
@@ -2857,7 +2891,9 @@
      149.02,
      " changes."
     ]
-   ]
+   ],
+   "text_corrige": "Save changes.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 149.68,
@@ -3211,7 +3247,9 @@
      166.5,
      " things."
     ]
-   ]
+   ],
+   "text_corrige": "Metabase will be asking you three things.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 166.5,
@@ -3315,7 +3353,9 @@
      171.32,
      " model."
     ]
-   ]
+   ],
+   "text_corrige": "Which will just create a whole new model.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 171.94,
@@ -3964,7 +4004,9 @@
      209.12,
      " uploaders."
     ]
-   ]
+   ],
+   "text_corrige": "Here we created CSV uploaders.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 209.44,
@@ -4031,7 +4073,9 @@
      212.08,
      " view."
     ]
-   ]
+   ],
+   "text_corrige": "Now for view data, you should set it as can view.",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 212.46,
@@ -4708,7 +4752,9 @@
      247.88,
      " bases"
     ]
-   ]
+   ],
+   "text_corrige": "This will take a while but then you will see your folders inside of Databases",
+   "corrige_depuis_whisper": true
   },
   {
    "start": 247.88,

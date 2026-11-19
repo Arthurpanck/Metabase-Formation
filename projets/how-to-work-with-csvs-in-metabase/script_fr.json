@@ -1,0 +1,198 @@
+{
+ "_doc": "Doublage FR de « How to work with CSVs in Metabase » (4 min 28 ; voix EN jusqu'à 261,5 s), rejoué dans Metabase 0.65.6.1 en français, narratrice anonyme, vouvoiement. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases courtes regroupées : 1-2, 4-5, 6-8, 9-11, 12-13, 17-18, 19-20, 21-22, 24-25, 26-27, 28-29, 30-31, 38-39, 40-41, 42-43, 44-45, 49-50, 54-55, 58-59, 68-70). Les « » marquent des libellés visibles à l'écran FR ; texte_oral retire les guillemets là où un nom se lit mal. Écrit en voyant les 70 planches de travail/<slug>/contexte/. Choix : face cam retirée, « I will show you » rendu par « Voici comment faire » ; checklist suivant les puces de la carte 1 (« 50 Mo » lu « 50 mégaoctets » ; formats de date dits « année, mois, jour » sans lire yyyy-MM-dd) ; collection « Zone de dépôt » ; retour par « Appli principale » (pas Exit admin) ; Sample Database absente de la liste en 0.65 (SQLite) : dit qu'elle n'apparaît pas, pas d'avertissement ; liste Postgres/MySQL/Redshift/ClickHouse dite seulement ; _mb_row_id lu « M B row I D » ; nombres de lignes de l'écran (330, puis 445 = 115 de plus) au lieu de 300 / le double / 100 ; « Oops, it's not showing » omis ; autorisations : une seule colonne « Créer des requêtes » en 0.65 open source (pas de View data / Can view) : phrase 59 remplacée par la valeur de départ « Non » ; on choisit « Constructeur de requêtes et natif » ; Google Sheets : fonction de Metabase Cloud décrite sans citer de libellé de la fenêtre Google Sheets (absente de l'écran, qui montre la page admin « Cloud » puis « Bases de données ») ; PostgreSQL lu « Postgres ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Vous avez un fichier CSV à importer dans Metabase ? Voici comment faire."
+  },
+  {
+   "t": 6.6,
+   "texte": "Avant d'importer, quelques vérifications rapides."
+  },
+  {
+   "t": 10.74,
+   "texte": "Un : un en-tête, avec les noms des colonnes sur la première ligne."
+  },
+  {
+   "t": 17.0,
+   "texte": "Deux : la taille. Moins de 50 Mo ; sinon, découpez-le en plusieurs fichiers.",
+   "texte_oral": "Deux : la taille. Moins de 50 mégaoctets ; sinon, découpez-le en plusieurs fichiers."
+  },
+  {
+   "t": 23.74,
+   "texte": "Ensuite, ne mélangez ni texte et nombres, ni entiers et décimaux : Metabase devinerait mal le type de colonne."
+  },
+  {
+   "t": 32.64,
+   "texte": "Enfin, les dates : année, mois, jour ; et ce second format pour l'heure."
+  },
+  {
+   "t": 38.28,
+   "texte": "Pour importer, ouvrez la collection voulue, ici « Zone de dépôt »."
+  },
+  {
+   "t": 43.76,
+   "texte": "Puis cliquez sur ce bouton d'import."
+  },
+  {
+   "t": 46.66,
+   "texte": "C'est une première : il faut d'abord activer les uploads dans l'administration."
+  },
+  {
+   "t": 53.16,
+   "texte": "« Aller à la configuration » : choisissez la base qui stockera les données."
+  },
+  {
+   "t": 59.14,
+   "texte": "Metabase ne stocke pas les fichiers. Mais avec Metabase Storage, importez vos CSV directement, sans base externe."
+  },
+  {
+   "t": 69.24,
+   "texte": "Avec votre propre base, plusieurs sont compatibles : Postgres, MySQL, Redshift et ClickHouse."
+  },
+  {
+   "t": 76.78,
+   "texte": "Pour cet exemple, ce sera PostgreSQL.",
+   "texte_oral": "Pour cet exemple, ce sera Postgres."
+  },
+  {
+   "t": 79.56,
+   "texte": "La base de données d'exemple n'apparaît pas ici : elle n'accepte pas les imports, et ne sert qu'aux essais."
+  },
+  {
+   "t": 88.1,
+   "texte": "Je choisis « PostgreSQL », puis le schéma « public ».",
+   "texte_oral": "Je choisis Postgres, puis le schéma public."
+  },
+  {
+   "t": 92.46,
+   "texte": "Un préfixe en option, et « Activer les uploads »."
+  },
+  {
+   "t": 96.76,
+   "texte": "Retour par « Appli principale », puis dans la collection, je clique sur l'icône d'import."
+  },
+  {
+   "t": 103.62,
+   "texte": "Voici mon fichier CSV, tout simple."
+  },
+  {
+   "t": 106.98,
+   "texte": "Je clique sur Ouvrir : le fichier est importé."
+  },
+  {
+   "t": 111.76,
+   "texte": "À l'import, Metabase crée trois choses."
+  },
+  {
+   "t": 115.44,
+   "texte": "Une table dans la base connectée, un modèle dans votre collection, et une colonne « _mb_row_id ».",
+   "texte_oral": "Une table dans la base connectée, un modèle dans votre collection, et une colonne M B row I D."
+  },
+  {
+   "t": 123.3,
+   "texte": "Une clé primaire que Metabase génère pour chaque ligne."
+  },
+  {
+   "t": 127.58,
+   "texte": "Si votre CSV contient déjà une colonne de ce nom, elle est ignorée."
+  },
+  {
+   "t": 133.48,
+   "texte": "Pour modifier les métadonnées, c'est dans le modèle : les trois points, puis l'option du même nom."
+  },
+  {
+   "t": 141.28,
+   "texte": "Pour « Date Commande », je remplace « Aucun type sémantique » par « Date de création »."
+  },
+  {
+   "t": 148.32,
+   "texte": "Puis « Enregistrer les modifications »."
+  },
+  {
+   "t": 151.52,
+   "texte": "Et pour ajouter des lignes plus tard, avec un CSV mis à jour ?"
+  },
+  {
+   "t": 156.32,
+   "texte": "Ce modèle compte 330 lignes ; un second fichier en ajoute d'autres."
+  },
+  {
+   "t": 161.46,
+   "texte": "J'importe ce nouveau fichier."
+  },
+  {
+   "t": 164.06,
+   "texte": "Metabase propose trois choix."
+  },
+  {
+   "t": 166.5,
+   "texte": "« Créer un nouveau modèle » crée un modèle entièrement neuf."
+  },
+  {
+   "t": 171.94,
+   "texte": "« Ajouter à un modèle » complète la table ; « Remplacer les données dans un modèle » l'écrase."
+  },
+  {
+   "t": 179.24,
+   "texte": "Ici, je clique sur « Ajouter au modèle »."
+  },
+  {
+   "t": 182.56,
+   "texte": "Je rouvre le modèle pour vérifier."
+  },
+  {
+   "t": 186.94,
+   "texte": "« Affichage de 445 lignes » : 115 lignes de plus, bien ajoutées."
+  },
+  {
+   "t": 192.46,
+   "texte": "Vos utilisateurs ont besoin d'autorisations pour importer."
+  },
+  {
+   "t": 196.92,
+   "texte": "Via « Paramètres » puis « Admin », j'ouvre « Autorisations », puis « Bases de données », et la base des uploads : « PostgreSQL ».",
+   "texte_oral": "Via Paramètres puis Admin, j'ouvre Autorisations, puis Bases de données, et la base des uploads : Postgres."
+  },
+  {
+   "t": 207.1,
+   "texte": "Voici notre groupe « Importeurs CSV » : pour l'instant, « Non »."
+  },
+  {
+   "t": 212.46,
+   "texte": "Un import crée un modèle : il faut pouvoir « Créer des requêtes ». Je choisis « Constructeur de requêtes et natif »."
+  },
+  {
+   "t": 221.52,
+   "texte": "« Enregistrer les modifications », « Oui » : ce groupe peut importer."
+  },
+  {
+   "t": 227.22,
+   "texte": "Avant de finir, un petit bonus."
+  },
+  {
+   "t": 230.02,
+   "texte": "Metabase Cloud se connecte à Google Sheets."
+  },
+  {
+   "t": 233.6,
+   "texte": "Importez une seule feuille, ou un dossier entier."
+  },
+  {
+   "t": 237.92,
+   "texte": "Partagez le dossier avec l'e-mail de Metabase, collez son lien et importez le dossier."
+  },
+  {
+   "t": 244.54,
+   "texte": "Après un moment, vos feuilles apparaissent dans le stockage Metabase Cloud."
+  },
+  {
+   "t": 250.58,
+   "texte": "Une connexion en direct : plus besoin de réimporter un CSV à chaque changement."
+  },
+  {
+   "t": 257.0,
+   "texte": "Et voilà ! Merci d'avoir regardé. Une question ? Posez-la en commentaire."
+  }
+ ]
+}
