@@ -1,0 +1,73 @@
+{
+ "source": "videos_en/018_Intermediaire_New_in_Metabase_53_Conditional_expressions_with_if.mp4",
+ "duree": 32.9,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 2.56,
+   "texte_en": "Spreadsheet users, we heard you."
+  },
+  {
+   "t": 2.74,
+   "fin": 6.42,
+   "texte_en": "You can now use if for conditional custom expression just like in Excel."
+  },
+  {
+   "t": 7.3,
+   "fin": 11.3,
+   "texte_en": "Here we have the order is tables, and let's say we want to know which order have a discount."
+  },
+  {
+   "t": 11.8,
+   "fin": 20.7,
+   "texte_en": "We can create a custom column with the following expression, if with the condition discount is greater than zero, if it's true, then show me discount available."
+  },
+  {
+   "t": 21.04,
+   "fin": 23.22,
+   "texte_en": "If it's false, show me no discount available."
+  },
+  {
+   "t": 23.94,
+   "fin": 24.84,
+   "texte_en": "Here are the results."
+  },
+  {
+   "t": 25.96,
+   "fin": 28.66,
+   "texte_en": "In case you're thinking about the case expression, don't worry."
+  },
+  {
+   "t": 28.66,
+   "fin": 29.76,
+   "texte_en": "It is still here."
+  },
+  {
+   "t": 30.28,
+   "fin": 31.98,
+   "texte_en": "If is just a shorter way to write it."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.6,
+  1.8,
+  3.0,
+  3.6,
+  5.8,
+  6.4,
+  7.2,
+  13.8,
+  22.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
