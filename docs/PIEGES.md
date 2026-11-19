@@ -415,3 +415,13 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Carte « Avril » (camembert) sans secteurs pendant 0,7 s | secteurs dessinés après la légende | attendre ≥ 3 `svg path` dans la carte, puis 400 ms |
 | Diapositive « carte en évidence » : les autres cartes doivent paraître estompées | pas de style de texte dans les cartes Markdown | cartes inactives en **citation** (`> `, texte gris + filet) sans fond (`dashcard.background: false`), carte active avec fond |
 | Survol de la légende d'un graphique empilé | — | Metabase grise lui-même les autres séries : équivalent exact du grisage animé de l'original |
+## Ajouts v32 (short vertical 035 « Click Behavior improves interactivity and usability of your dashboards », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Filtre « Fournisseur » absent de la barre de l'onglet (l'original montre ses 4 filtres) | Metabase masque un filtre relié à **aucune carte de l'onglet courant** | relier toutes les cartes de l'onglet à chaque filtre (`join-alias` « Products » si la carte a une jointure explicite, sinon `source-field` Product ID) |
+| Comportement au clic encore réglé au début de l'essai suivant | stocké dans `visualization_settings.click_behavior` du dashcard | `--reset` : `vs.pop('click_behavior')` avant le `PUT` du tableau de bord |
+| Infobulle ECharts figée sur une carte dès le départ | position initiale de la souris du moteur (0,56 × 0,66 du viewport) sur un graphique pendant son rendu : pas de `mouseout` ensuite | pendant la mise en place : repasser sur ce point puis sortir **pas à pas** (`mouse.move(…, {steps: 12})`) ; contrôler `[role=tooltip]` visible avant `anchor(0)` |
+| Chemin SVG d'un État de la carte des régions | chemins sans nom | parcourir les ~12 plus grands chemins (`boundingBox`), survoler leur centre et lire l'infobulle « State: Texas » ; garder la position **relative à la carte** (même géométrie avant et après la sauvegarde) |
+| Bulle d'URL de Chrome « localhost:3000/question#eyJ… » quand le curseur traverse un **titre de carte** | les titres de dashcard sont des liens | retirer leur `href` dans un `MutationObserver` (`sansBulleUrl`, `projets/click-behavior-…/scenes.js`) si on ne clique jamais ces titres |
+| Carte titre (`montage.cartes`, forme dict) qui reste pleine 0,6 s de trop | le fondu (`fondu`) commence **à** `fin` | `fin` = début du fondu de l'original (7,22), pas sa fin |
+| Fenêtre portrait plus haute que dans 014 (1758 CSS à dpr 1,5 + 87 px de barre = 2 767 px) | Xvfb 2400×2700 trop bas | `Xvfb :99 -screen 0 2400x2800x24` |

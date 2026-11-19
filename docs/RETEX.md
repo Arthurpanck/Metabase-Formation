@@ -1431,3 +1431,46 @@ Tokens des sous-agents : Analyse 348 k ; Traducteur 204 k ; Voix 93 k ; QA 241 k
 
 ### Reste imparfait
 Pas de face cam ni de carte de fin ; transitions en coupes franches au lieu de fondus et d'animations (barres qui poussent, axes qui glissent) ; pas de cote « 0,8 pt », de flèches ni de ligne pointillée (survols à la place) ; l'écart entre les deux extrémités de juin (64 s) est moins net que dans l'original (l'axe droit ne peut pas être réglé seul) ; légende « Région B · Région A » dans l'ordre inverse (barres empilées) ; pourcentages de l'infobulle du camembert au format anglais (« 68.24 % ») ; abscisses T1-T4 légèrement décalées entre les deux panneaux (150 s) ; curseur au repos dans le coin bas droit ; graphiques plus tôt que dans l'original dans les panneaux « Médiateur » (construction en 5 étapes au lieu d'une animation continue).
+
+## 38. « Click Behavior improves interactivity and usability of your dashboards » (035, short vertical, 41 s) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Le comportement au clic dans les tableaux de bord - FR (doublage Clémence).mp4`, 40,57 s (= original), short vertical 1080×1920, 30 i/s, -17,0 LUFS (true peak -1,5 dBTP), voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit pour le contrôle, non incrusté). Metabase **0.65.6.1** (fr), glossaire déjà extrait. Consigne de l'utilisateur respectée : la voix ne parle ni d'abonnement à une chaîne, ni de tutoriel en description, ni de pouce en l'air (l'original n'en parlait pas ; vérifié par le QA sur la transcription). Démo : régler sur la carte « Chiffre d'affaires par État » un comportement au clic « Mettre à jour un filtre de tableau de bord » → « Emplacement » (colonne « State »), sauvegarder, puis cliquer sur le Texas : « Emplacement: TX » filtre tout l'onglet.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 20:42:46 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), `main` vérifié (pas de doublon), vidéo par Git LFS, aperçu rapide de l'original, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~1 min (→ 20:43:40) | 0:01 |
+| Analyse : planches, transcription (`small.en` ratait 23-30 s → `medium.en`), `detecter_zooms` (0 zoom, attendu), SIFT à 10 i/s (2 zooms ×1,85, panoramique), 13 actions relevées à 4-10 i/s (arrivée / clic), fin et logo | **Analyse** (Sonnet 5.5, `medium`) | 13 min 12 (20:43:40 → 20:56:52) | 0:14 |
+| En parallèle : fin d'`installer.sh`, Metabase neuf, configuration FR, glossaire ; `preparer_donnees.py` adapté de 014 (onglet « Démographie » aux 8 cartes, « Acheteurs par tranche d'âge » créée, filtres reliés à tout l'onglet) ; 2ᵉ Metabase neuf pour valider le script de bout en bout ; instantané | principal | 5 min 30 (→ 20:48:22) | — |
+| En parallèle : exploration du parcours 0.65 (`--explore`) : icône `click icon`, panneau, « Emplacement » → « State », « Sauvegarder » sans « Terminé », chemin SVG du Texas, clic → « Emplacement: TX » | principal | ~8 min (→ 20:56) | — |
+| Scénario minuté d'après le storyboard (6 scènes), 4 essais `--debug`, TERMINÉ ×2 (le second avec `--explore` pour le traducteur), `contexte_ecran.py` | principal | 4 min (20:56:52 → 21:00:46) | 0:18 |
+| Traduction voyante : 13 répliques pour 11 phrases (2 phrases découpées sur l'instant d'un mot), sous-titres, 0 bloquant ×2 ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 40 (21:01:00 → 21:04:40) | 0:22 |
+| Prise 1 (retard max 1,7 s), carte titre (`carte_intro.py` de 014, découpe changée), rendu muet et comparaison à 6 instants | principal, en parallèle de la traduction | 3 min 45 (21:01:45 → 21:05:30) | — |
+| Voix : test de la réplique 1, 12 autres en une passe, assemblage (décalage max 0,06 s), transcription `medium` (dont la réplique « State » seule), LUFS, crédits | **Voix** (Haiku 5.5, `low`) | 1 min 44 (21:06:15 → 21:08:00) | 0:25 |
+| En parallèle de la voix : curseur final rapproché du filtre, prise 2, rendu muet, contrôle | principal | 2 min 30 (→ 21:08:40) | — |
+| Rendu avec la voix (`rendu_parallele.py`) | principal | 1 min 16 (21:08:49 → 21:10:05) | 0:27 (première version livrable) |
+| Contrôle qualité : actions à 4 i/s (toutes à ±0,25 s), zooms, artefacts, voix transcrite | **QA** (Opus 5.5, `high`) | 4 min 47 (21:10:30 → 21:15:17) | 0:32 |
+| Corrections QA : `href` des titres de cartes retiré (bulle d'URL), carte titre `fin` 7,22, curseur qui quitte le Texas dès 30,2 ; `--debug`, prise 3, rendu final, contrôle à 6-10 i/s | principal | 3 min 30 (21:15:20 → 21:18:47) | 0:36 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v32, fusion de `main`, commit, push sur la branche puis sur `main` | principal | ~5 min | **≈ 41 min** |
+
+ElevenLabs : **201 crédits** au compteur (57 973 → 58 174 / 131 000, offre Creator) : 13 répliques en une prise, aucune régénération (les corrections QA ne touchaient que l'image).
+
+Tokens des sous-agents : Analyse 238 k ; Traducteur 152 k ; Voix 81 k ; QA 157 k.
+
+### Ce qui a marché
+- **Le short 014 comme gabarit** : même tableau de bord d'exemple remanié, même mise en page portrait, même carte titre et même logo de fin ; seuls l'onglet « Démographie », la fenêtre (980×1723 → viewport 1000×1758) et les zooms ont changé. Scénario écrit et validé en 4 min une fois le parcours exploré pendant l'analyse.
+- **Exploration du parcours 0.65 pendant l'analyse** (aucune dépendance au storyboard) : les sélecteurs (`img "click icon"`, « Mettre à jour un filtre », « Emplacement » → « State », « Sauvegarder ») et la vérification par API du `click_behavior` enregistré étaient prêts à l'arrivée du storyboard.
+- Zoom 2 recentré par le calcul (même position à l'écran de « Emplacement » que de « Location » dans l'original, malgré l'ordre des filtres différent) : confirmé par le QA.
+- Très peu de crédits (201) : texte adapté court, une génération par réplique, aucune relance.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v32 »)
+1. Filtre masqué sur un onglet sans carte reliée (« Fournisseur ») : tout relier.
+2. `click_behavior` persistant entre deux essais : retiré au `--reset`.
+3. Infobulle ECharts orpheline sous la position initiale de la souris du moteur.
+4. Bulle d'URL de Chrome au passage sur un titre de carte (vu par le QA) : `href` retiré.
+5. Carte titre en forme dict : le fondu commence à `fin` (vu par le QA).
+6. Xvfb à monter à 2400×2800 pour une fenêtre portrait de 1758 CSS.
+
+### Reste imparfait
+Pas de face cam (carte titre) ni de bulle et de sous-titres incrustés (voulu) ; voix anonyme ; icône et colonne 0.65 (« State » sans « User → ») ; rechargement en squelettes gris au lieu de roues ; une infobulle « State: Texas » ≈ 0,1 s vers 30,7 s pendant que le curseur quitte la carte ; montants au format anglais ; -17,0 LUFS (dans la tolérance, un peu sous la cible de -16).
