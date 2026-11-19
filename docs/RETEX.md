@@ -759,7 +759,174 @@ ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62
 ### Reste imparfait (QA, mineur)
 « Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.
 
-## 22. « How to create custom columns | Getting started with Metabase » (015, 5 min 38) avec `/traduire-video`
+## 22. Short vertical « How to download data from Metabase dashboards » (014, 49 s) avec `/traduire-video`
+
+J'ai traité cette nouvelle vidéo de bout en bout, par sous-agents, sans validation humaine. Elle est livrée dans `videos_fr/Télécharger les données d'un tableau de bord - FR (doublage Clémence).mp4` : **1080×1920**, 49,07 s (original 49,06 s), -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr) ; le glossaire `i18n/metabase-v0.65.6.1/` existait déjà.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:20:11 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, planche d'aperçu, lancement de `installer.sh` | principal (Opus 5.5, effort de la session, non réglé explicitement) | 1 min 18 | 0:01 |
+| Analyse : planches, transcription, géométrie (fenêtre 982×1612 sans barre d'adresse), 2 zooms ×2,777 à point fixe avec 3 panoramiques (SIFT à 10 i/s), 15 actions relevées à 4-10 i/s, chiffres de l'original | **Analyse** (Sonnet 5.5, `medium`) | 9 min 26 | 0:11 |
+| En parallèle : Metabase 0.65.6.1 neuf, configuration FR, `preparer_donnees.py` (exemple remanié de 013, tableau croisé remonté), exploration en `--debug --explore` (menu, fenêtre de téléchargement, toast), test en prise réelle de la bulle de téléchargement de Chrome et de sa neutralisation, instantané | principal | ~9 min | 0:11 |
+| Scénario (`scenes.js`, 5 scènes), zooms recalculés pour la fenêtre 0.65, TERMINÉ ×2 | principal | 5 min 04 | 0:16 |
+| Traduction voyante : 10 répliques + 15 sous-titres, 7 planches regardées, 0 bloquant ; relecture (réplique 1 reformulée, revérifiée) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 56 | 0:20 |
+| En parallèle : prise 1 (TERMINÉ, aucun retard notable), carte titre (`carte_intro.py`), rendu muet (91 s), contrôle côte à côte des zooms | principal | ~4 min | 0:20 |
+| Voix : test sur la réplique 1, 9 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 23 | 0:22 |
+| Rendu 1 avec la voix (`rendu_parallele.py`, 4 segments) | principal | 1 min 37 | **0:24 (première version livrable)** |
+| Contrôle qualité : 15 actions mesurées, 2 zooms et panoramiques, fondus, voix transcrite | **QA** (Opus 5.5, `high`) | 6 min 13 | 0:30 |
+| Corrections QA (séries « Revenue / Orders » et colonnes de l'infobulle traduites, survol de l'infobulle recalé, carte titre recadrée), 2 tests `--debug`, prise 2, rendu final (93 s) | principal | ~6 min | 0:36 |
+| README, RETEX, PIÈGES, commit, fusion et push sur main | principal | ~3 min | **≈ 0 h 40** |
+
+Tokens des sous-agents : Analyse 235 k ; Traducteur 156 k ; Voix 86 k ; QA 165 k.
+ElevenLabs : **254 crédits** (compteur 44 120 → 44 374, offre Creator). 10 répliques, une prise chacune, aucune régénération : les corrections QA n'ont touché que l'image.
+
+### Ce qui a marché
+- **Réutiliser le contenu d'exemple remanié de 013** : `preparer_donnees.py` reprend sa partie 1 telle quelle. Seule nouveauté : des **rangées fixes** pour l'onglet 1, avec le tableau croisé remonté sous le graphique mixte. L'original montre tout le tableau de bord sans défiler, la version FR aussi. Les rangées sont absolues, pas décalées à chaque appel, donc `--reset` reste idempotent.
+- **Tester le téléchargement réel en prise réelle avant d'écrire le scénario** : en headless, rien de visible. En mode fenêtré, Chrome affiche sa bulle de téléchargement (« Anyone using this device can see downloaded files ») en haut de la page filmée. Neutraliser `HTMLAnchorElement.prototype.click` sur les liens `download`/`blob:` (un `page.evaluate` au début du scénario) supprime la bulle. La requête d'export part quand même et Metabase affiche son toast « Terminé ! ».
+- **Zoom recalculé plutôt que recopié** : la fenêtre « Télécharger les données » de 0.65 fait 360 px CSS, contre environ 240 en 0.51. Au facteur ×2,777 de l'original, elle aurait été coupée. J'ai pris ×2,3, avec le point fixe au bord droit comme l'original. Les points fixes sont calculés pour que l'ellipse puis le bouton tombent à la **même hauteur d'écran** que dans l'original : `py = (f·y − y_écran) / (f − 1)`. Les instants des zooms et panoramiques sont gardés à ±0,1 s (QA).
+- **Prise sans retard** : l'attente de mise en place (ligne « Modifié il y a… ») est suivie de `M.recaler(0)`. Le survol final tient 8 s réelles avant l'ancre de fin (piège v11).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
+1. Bulle de téléchargement de Chrome sur tout export réel (CSV, XLSX…) en prise fenêtrée : voir ci-dessus.
+2. En 0.65, la fenêtre de téléchargement a une **case** « Conserver les données formatées » au lieu des boutons Formatted / Unformatted. La voix dit « Cochez ou non… ». La fenêtre se ferme au clic, environ 0,5 s plus tôt que l'original, et un toast « Terminé ! » apparaît en bas à droite.
+3. Le graphique d'exemple « Chiffre d'affaires et commandes dans le temps » affichait sa légende **« Revenue / Orders »** et l'infobulle « Somme de Discount / Nombre ». La QA l'a vu, pas l'orchestrateur. Les titres des séries sont dans `series_settings.*.title`. Les colonnes supplémentaires de l'infobulle (`graph.tooltip_columns`) ignorent `column_settings` : il faut renommer l'**agrégation** (`display-name` dans `dataset_query`).
+4. Survol d'une barre pour son infobulle : en partant d'en haut à gauche, le curseur traversait d'autres barres, et l'infobulle apparaissait 0,9 s trop tôt. Il faut arriver par le bord droit au-dessus des barres, puis entrer en 0,45 s. Reste un écart de +0,2 à 0,3 s.
+
+### Reste imparfait (QA, mineur)
+- Infobulle du graphique vers 29,6 s au lieu de 29,8 s.
+- Menu de la 1ʳᵉ carte ouvert +0,25 s après l'original.
+- Toast « Terminé ! » visible environ 26,5-30,5 s.
+- Mise en page 0.65 de l'exemple : 3 cartes de chiffres par rangée au lieu de 4, autres cartes.
+- Étiquettes de valeurs superposées sur le graphique mixte (rendu 0.65).
+- Données 2025-2026 : la voix ne cite aucun chiffre.
+
+## 23. « New in Metabase 53: Conditional expressions with if » (018, 33 s) avec `/traduire-video`
+
+Nouvelle vidéo courte traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Expressions conditionnelles avec if - FR (doublage Clémence).mp4`, 32,9 s (original 32,9 s), 1080p, -16,8 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur, `sous_titres_fr.json` non produit). Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà extrait.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:22:04 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS | principal (Opus 5.5, effort de la session) | < 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR (en parallèle de l'analyse) | principal | 1 min 51 | — |
+| Analyse : planches, transcription, 1 zoom ×1,95 mesuré par SIFT (`detecter_zooms.py` : 0 zoom, face cam plein cadre), storyboard (13 actions à 4 i/s) | **Analyse** (Sonnet 5.5, `medium`) | 3 min 43 | 0:05 |
+| En parallèle : essai de l'éditeur d'expressions 0.65 (formule `if` acceptée en MBQL, réaffichée sur 5 lignes), `preparer_donnees.py` (aucun objet : question ad hoc par l'URL) | principal | ~3 min | — |
+| Scénario (1 scène) : 12 essais `--debug`, dont 2 × 2 `--explore` TERMINÉ ; `contexte_ecran.py` | principal | 8 min 20 | 0:13 |
+| Traduction voyante : 8 répliques, 9 planches regardées, 0 bloquant ; relecture (2 formules d'ouverture retouchées) | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 00 | 0:14 |
+| Prise 1 (en parallèle de la traduction), puis prises 2 et 3 (ancres non croissantes en fin de vidéo, voir PIÈGES v17) | principal | 4 min 30 | 0:18 |
+| Voix : test sur la réplique 1, 7 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 0 min 56, en parallèle des prises | — |
+| « case » lu « kaz » : réplique 7 régénérée **une fois** avec `texte_oral` ; test du zoom (`composer.py --debut/--fin`) ; rendu complet (2 min 18) | principal | 7 min | **0:25 (première version livrable)** |
+| Contrôle qualité : tempo au quart de seconde, zoom, voix transcrite, carte de titre ; 0 bloquant, 1 à corriger, 5 mineurs | **QA** (Opus 5.5, `high`) | 2 min 57 | 0:28 |
+| Corrections QA : éditeur vide 3-4 images, pastille coupée, curseur qui cache le texte, voix en avance (réplique découpée aux silences, **sans crédit**), zone de l'intro ; prise 4, rendu final (2 min 12) | principal | 9 min | 0:35 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~6 min | **≈ 0 h 41** |
+
+Tokens des sous-agents : Analyse 157 k ; Traducteur 90 k ; Voix 84 k ; QA 142 k.
+ElevenLabs : **768 crédits** (compteur 43 938 → 44 706, offre Creator) : 8 répliques en une prise + 1 régénération corrective (« case »). Le compteur `/v1/user/subscription` lu juste après les générations n'avait pas bougé : il se met à jour avec retard.
+
+### Ce qui a marché
+- **Vidéo courte, une seule scène, pas de sous-agent de scénario** : l'orchestrateur a écrit et mis au point `scenes.js` pendant que l'analyse finissait ; 41 min de bout en bout.
+- **Formule jamais tapée dans l'original** (l'analyse l'a vu) : la colonne existe au départ, passée dans l'URL de la question ad hoc (`expressions` avec l'opérateur MBQL `if`). Valeurs traduites (« Remise disponible » / « Aucune remise », colonne « Statut de la remise ») ; le champ `[Discount]` reste en anglais comme la base d'exemple.
+- **Pointage de mots dans CodeMirror** : `posTexte()` mesure une plage de texte (`document.createRange`) dans `.cm-content` ; le curseur se pose juste à droite de l'extrait (le pointer dessus le cache).
+- **Curseur absent 7,5-12,6 s comme l'original** : `visibility` du curseur factice ; défilements par JS (`scrollTop` animé), sans curseur.
+- **Correction de la voix sans crédit** : la réplique de 11,8 s (« …avec if et la condition… ») découpée en trois à ses silences (creux d'énergie mesurés), le « if » retombe sur l'ouverture de la formule.
+- **Carte de titre** `montage.intro` à la place de la face cam plein cadre (même fondu enchaîné 7,2-7,5 s que l'original).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v17 »)
+1. Le popover de colonne personnalisée **s'ouvre vers le bas** (et sort du cadre) si la pastille est trop haute : la garder près du bas de la fenêtre (y ≈ 765 CSS sur 808).
+2. Défilement lancé en parallèle d'un survol : ancre de fin du défilement (24,2) **après** l'ancre de début du survol suivant (24,15) → ancres non croissantes ; et la cible du survol mesurée pendant le défilement (curseur sur la ligne 9 au lieu de 10). Finir le défilement avant de viser.
+3. `page.addStyleTag` refusé par la CSP de Metabase (`style-src` à nonce) : passer par le CSSOM (`element.style`) dans un `MutationObserver`.
+4. L'éditeur d'expressions affiche son texte d'aide 3-4 images avant de se remplir.
+5. « case » lu « kaz » par la voix française.
+
+### Reste imparfait (QA, mineur)
+Défilement final en 0,7 s au lieu de 1,6 s (il doit finir avant le survol de la ligne 5) ; prononciation de « case » (« kéïsse ») entendue « kis » / « k-i » par Whisper, plus proche de l'anglais mais imparfaite ; fondu 7,2-7,5 s chargé (deux échelles d'interface superposées, comme le fondu face cam → écran de l'original) ; bulle face cam non reproduite ; 30 i/s.
+
+## 24. « New in Metabase 54: Custom expression UI and new functions » (017, 1 min 12) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions - FR (doublage Clémence).mp4`, 71,6 s (original 71,61 s), 1080p, -16,6 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà présent. Première vidéo « Nouveautés » (une fonction montrée sur une table d'une base PostgreSQL du présentateur).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:21:43 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS | principal (Opus 5.5, effort de la session, non réglé par l'agent) | < 1 min | 0:01 |
+| `installer.sh`, Metabase 0.65.6.1 neuf, configuration FR, `preparer_donnees.py` (PostgreSQL frère `supapg`, table « Abonnés »), instantané ; exploration de l'éditeur d'expression FR (`--explore`, 3 essais) | principal, en parallèle de l'analyse | 5 min + 4 min | — |
+| Analyse : planches, transcription, 3 zooms ×1,8 remesurés par SIFT (`detecter_zooms.py` : 0), storyboard : 19 phrases, 23 actions à 4 i/s | **Analyse** (Sonnet 5.5, `medium`) | 8 min 10 | 0:09 |
+| Scénario (une scène, 6 essais `--debug`, TERMINÉ ×2), `contexte_ecran.py` | principal | 6 min 40 | 0:16 |
+| Traduction voyante : 17 répliques + sous-titres, 0 bloquant ; relecture (« instruction case » → « une condition ») | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 40, en parallèle de la prise 1 | 0:19 |
+| Prise 1 (TERMINÉ, aucun retard), carte de fin, rendu muet (2 min), contrôle des zooms côte à côte | principal | 4 min | — |
+| Voix : test sur la réplique 1, 16 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 26 | — |
+| Correction des survols de la liste et de la dérive du curseur, prise 2, rendu avec la voix | principal | 6 min | **0:27 (première version livrable)** |
+| Contrôle qualité : 15 actions mesurées (toutes à ±0,25 s), 3 zooms, voix transcrite | **QA** (Opus 5.5, `high`) | 7 min 23 | 0:34 |
+| Corrections QA (étapes de zoom, clip découpé, défilement, fondu au noir, zooms avancés de 0,15 s, curseur), prise 3, rendu final, contrôle | principal | 6 min | 0:40 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~4 min | **≈ 0 h 45** |
+
+Tokens des sous-agents : Analyse 235 k ; Traducteur 131 k ; Voix 86 k ; QA 186 k.
+ElevenLabs : **288 crédits** (compteur 44 374 → 44 662, offre Creator) : 17 répliques en une prise, aucune régénération (la correction QA de la voix a découpé un clip existant).
+
+### Ce qui a marché
+- **Exploration de l'interface pendant l'analyse** : dès Metabase prêt, trois passages `--explore` ont montré que l'éditeur 0.65 FR reprend tous les éléments de la 54 (« Combiner des colonnes », « Navigateur de fonctions », aide en ligne, autocomplétion par Tab, erreur « Colonne inconnue : value ») ; le scénario s'est écrit d'un trait sur le storyboard.
+- **Base de l'original recréée en PostgreSQL** (comme la 011) : « for Postgres » reste vrai, les conversions `date` / `integer` / `text` existent ; noms affichés traduits par l'API (`display_name`), départ sur `/question/notebook#…` sans aucun clic de mise en place.
+- **Frappe au clavier réelle** (`keyboard.type` lettre par lettre aux instants relevés, `Tab`) : listes d'autocomplétion et aides identiques à l'original.
+- **Correction de voix sans crédit** : la réplique « … des fonctions de conversion : en date, en entier ou en texte » coupée dans son silence, la 2ᵉ partie posée sur les survols.
+- Vidéo courte : pas de sous-agents de scénario ; 45 min de bout en bout, dont 27 min pour la première version livrable.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v18 »)
+1. Focus perdu par CodeMirror après un clic sur un bouton : `Control+A` sélectionnait la page.
+2. Clic en fin de ligne qui place le curseur après la parenthèse fermante (`cm-lineWrapping`).
+3. Liste du navigateur de fonctions qui défile au survol d'une ligne coupée (5 conversions en 0.65, fenêtre moins haute).
+4. **Zooms à étapes** : des étapes contiguës donnent un saut sec. Écrire les glissements comme des intervalles entre étapes (`_zooms_format` de `config.json` précisé).
+5. Deuxième vidéo qui a besoin de corriger les apostrophes doublées de la traduction 0.65.6.1 (`corrigerTraduction`, copiée de la 013). **Piste** : la déplacer dans `outils/enregistrement/` en option de `config.json` (`corriger_traduction: true`).
+
+### Reste imparfait (QA, mineur)
+Éditeur visible ≈ 0,25 s après l'original au clic « Colonne personnalisée » ; liste des conversions légèrement défilée (5 entrées au lieu de 3) ; l'aide de `text(value)` masque en partie « Terminé » (mise en page 0.65, comme l'original pour « Done ») ; infobulle « Auto-format » en anglais ; pas de face cam.
+
+## 25. « Custom expressions | Metabase tutorial » (016, 4 min 18) avec `/traduire-video`
+
+Nouvelle vidéo, de bout en bout, sans validation humaine. Livrée : `videos_fr/Expressions personnalisées - FR (doublage Clémence).mp4`, 258,1 s (original 258,1 s), **1920×954 plein cadre comme l'original**, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà extrait.
+
+### Temps par phase (horloge murale, 19/11/2026, départ 13:20:57 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, `installer.sh` (≈ 2 min) | principal (Opus 5.5 ; effort de la session, non réglé explicitement) | 4 min | 0:04 |
+| Analyse : planches, transcription, zooms (0 retenu : plan continu), storyboard 38 phrases / 70 actions à 4 i/s, saisies relevées lettre par lettre | **Analyse** (Sonnet 5.5, `medium`) | 8 min 11, en parallèle | 0:10 |
+| Metabase neuf + FR, `preparer_donnees.py` (aucun objet à créer), chiffres de l'original retrouvés par API (1 673 lignes, 0,38, 0,40 / 0,36 / 0,45 / 0,31), instantané + test de création | principal | ~4 min, en parallèle de l'analyse | — |
+| Exploration de l'interface 0.65 (éditeur CodeMirror, autocomplétion, menu d'en-tête, Style, opérateurs), choix du viewport 1920×954 | principal | ~16 min | 0:20 |
+| Écriture de `scenes.js` (3 scènes) et 6 passages `--debug` jusqu'à TERMINÉ ×2 (le second en `--explore`), `contexte_ecran.py` | principal | 10 min 19 | 0:31 |
+| Traduction voyante : 38 répliques + sous-titres, 0 bloquant ; relecture (graphies phonétiques des catégories retirées) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 40, en parallèle de la prise 1 | 0:36 |
+| Prise 1 (TERMINÉ, retard max 2,3 s) | principal | 4 min 36 | 0:36 |
+| Voix : test sur la réplique 1, 37 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 5 min 11 | 0:42 |
+| Rendu v1 avec la voix (`rendu_parallele.py`) | principal | 5 min 33 | **0:47 (première version livrable)** |
+| Contrôle qualité : 57 actions mesurées (55 à ±0,3 s, 2 à −0,45/−0,5 s), artefacts, voix | **QA** (Opus 5.5, `high`) | 10 min 54 | 0:59 |
+| Corrections (fondu final, 2 clips découpés, survols, ancres monotones dans `moteur.js`), test `--debug`, prise 2 (TERMINÉ, retard max 1,9 s), rendu v2 (5 min 47), contrôle côte à côte des points corrigés | principal | 13 min 33 | 1:12 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 1 h 18** |
+
+Tokens des sous-agents : Analyse 302 k ; Traducteur 158 k ; Voix 94 k ; QA 229 k. Pas de sous-agent de scénario : vidéo de 4 min, un seul écran (l'éditeur de requête), écrite par le principal.
+ElevenLabs : **1 275 crédits** (44 706 → 45 981 caractères, offre Creator), 38 générations, aucune relance ; les deux corrections de voix du QA ont été faites en **découpant les clips déjà payés**.
+
+### Ce qui a marché
+- **Plein cadre au lieu de la fenêtre sur fond** : l'original est une capture du navigateur seul (1920×954). `sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` : `composer.py` supprime coins et ombre dès que la page remplit l'image (rien à changer dans l'outil).
+- **Viewport 1920×954 CSS à dpr 1,25** plutôt que 1600×796 à 1,5 : à 796 px de haut, le popover d'expression du résumé sortait de l'écran (champ de nom invisible). La capture reste à 2400 px de large.
+- **Saisie fidèle à l'original** : `taper(t0, t1, texte)` (lettres réparties sur l'intervalle mesuré) et `valider(t, 'Discount')` (attend la suggestion surlignée qui contient le nom, puis Tab). Les suggestions sont acceptées au même instant que dans l'original.
+- **Écran 0.65 identique à l'original par endroits** : après suppression des deux filtres, la 0.65 affiche la même barre d'étapes « Filtre / Résumer / Joindre des données / … » ; le menu d'en-tête a toujours l'engrenage.
+- **Chiffres identiques à l'original** (la colonne Rating et les montants ne dépendent pas de la date) : 1 673 lignes, 38 %, 45 / 40 / 36 / 31 %.
+- **Première version livrable en 47 min**, version finale en 1 h 12 (record pour une vidéo de cette longueur, sans scénario existant).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v19 »)
+1. Ancres **non monotones** quand le `dur` d'un déplacement dépasse l'écart avec l'action précédente : `composer.py` les trie et l'effet du clic précédent apparaît trop tôt (« Terminé » −0,45 s, liste des tables −0,5 s). **Corrigé de façon générique** dans `moteur.js` (`ancreDepart` : l'ancre de début de déplacement n'est posée que si elle suit la dernière ancre) ; prise 2 : 0 ancre non monotone.
+2. `Share` accepté par l'autocomplétion arrive avec « () » : retaper « ) » donne `Share(…))` et « Terminé » reste inactif.
+3. Tab sans suggestion ouverte insère une tabulation : attendre l'option surlignée qui contient le nom attendu (une autre liste peut être ouverte).
+4. `detecter_zooms.py` signale un « fondu » de 22,7 à 258 s sur un plan continu sans zoom : faux, écarté par l'analyse ; le fondu de fin par défaut de `composer.py` (DUR − 2,9 s) doit être neutralisé quand l'original n'en a pas.
+5. Voix en avance sur une saisie longue ou sur des survols : découper le clip au silence et poser la 2e partie à l'instant de l'action (méthode v8, ici deux fois).
+
+### Reste imparfait (mineur)
+Bandeau rouge de validation de l'éditeur pendant les pauses de frappe (validation réelle de la 0.65, en grande partie sous la liste de suggestions) ; carte « Aucune description » au survol des en-têtes ; barres affichées dès le regroupement (pas de tableau intermédiaire) ; « Category » lu « catégorie », « Barres » entendu « Bar » ; `sous_titres_fr.json` garde 38 répliques (version sous-titrée non rendue).
+
+## 26. « How to create custom columns | Getting started with Metabase » (015, 5 min 38) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Créer des colonnes personnalisées - FR (doublage Clémence).mp4`, 338,0 s (original 338,0 s), 1080p, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` réextrait.
 
@@ -780,7 +947,7 @@ Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humain
 | Rendu final (9 min 54), planches de comparaison, LUFS, README, RETEX, PIÈGES, commit, push sur main | principal | ~15 min | **≈ 1 h 45** |
 
 Tokens des sous-agents : Analyse 377 k ; Traducteur 182 k ; Voix 95 k ; QA 238 k.
-ElevenLabs : **≈ 3 680 crédits** (compteur 43 938 → 47 616, offre Creator, en supposant qu'aucune autre session n'a généré entre-temps) ; 3 712 caractères envoyés, 60 répliques en une prise, aucune régénération.
+ElevenLabs : **3 712 caractères envoyés** (≈ autant de crédits ; le compteur de l'offre Creator est passé de 43 938 à 47 616 pendant la session, mais d'autres sessions ont doublé 014, 016, 017 et 018 en parallèle), 60 répliques en une prise, aucune régénération.
 
 ### Ce qui a marché
 - **Exploration de l'éditeur 0.65 pendant l'analyse** : le refus de `regexExtract` par H2 est apparu dès la 15ᵉ minute, avant d'écrire la moindre scène ; la copie Postgres a gardé exactement les données de l'original (mêmes jours, mêmes semaines, mêmes valeurs dans l'aperçu), donc une démo identique.
@@ -789,8 +956,8 @@ ElevenLabs : **≈ 3 680 crédits** (compteur 43 938 → 47 616, offre Creator, 
 - **Prise 2 pendant le QA**, puis corrections groupées et prise 3 : le QA a tourné sur v1 sans bloquer la chaîne.
 - **Correction de voix sans crédit** : « Voici les semaines » découpée au silence du clip 47 et posée quand la colonne apparaît.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
-1. La base d'exemple H2 de la 0.65 ne prend pas en charge les expressions régulières, donc ni `regexExtract`, ni l'extraction d'hôte ou de chemin. Toute vidéo qui les utilise (016, 017, 019…) devra passer par la copie Postgres. **Piste** : rendre la copie générique dans `outils/metabase/`, avec la liste des tables en paramètre.
+### Problèmes nouveaux (voir PIÈGES « Ajouts v20 »)
+1. La base d'exemple H2 de la 0.65 ne prend pas en charge les expressions régulières, donc ni `regexExtract`, ni l'extraction d'hôte ou de chemin. Toute vidéo qui les utilise (019…) devra passer par la copie Postgres. **Piste** : rendre la copie générique dans `outils/metabase/`, avec la liste des tables en paramètre.
 2. Éditeur d'expression 0.65 : modèles d'arguments, aide qui s'agrandit au survol, éditeur plus large. Il faut des zooms plus larges que ceux de l'original.
 3. `detecter_zooms.py` ne trouve aucun zoom quand les transitions de l'original sont floutées : il a fallu les mesurer à l'œil et par SIFT, comme pour 008, 010 et 011.
 

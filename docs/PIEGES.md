@@ -233,7 +233,48 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Panoramique de l'original pendant un zoom (la caméra suit le menu) | un seul centre par zoom dans `composer.py` | 8ᵉ élément du zoom : liste d'étapes `[[de, a, cx, cy, facteur], …]` (`"auto"` permis, le facteur peut changer), reprises des `phases` du storyboard (composer.py, fait) ; variante sans changement de facteur : `{"pan": …}` (v12) |
 | Page blanche ≈ 7 images après « Sauvegarder » | ancre posée après la sortie du mode édition, avant le rendu | `anchor(t + 0.1)` juste après le clic, `anchor(t + 0.134)` après le rendu (`ecart_ancres_min: 0.02`) |
 | Logo de fin trop tôt | l'original garde le fond uni ~5 s avant le logo | `fin_logo.debut` = instant d'apparition du logo, pas du fondu |
-## Ajouts v16 (vidéo 015 « How to create custom columns », Metabase 0.65.6.1)
+## Ajouts v16 (short vertical 014 « How to download data from Metabase dashboards », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Bulle de téléchargement de Chrome (en anglais) en haut de la page filmée après « Télécharger » | vrai téléchargement en mode fenêtré (invisible en `--debug` headless) | au début du scénario, `page.evaluate` qui neutralise `HTMLAnchorElement.prototype.click` pour les liens `download` / `blob:` ; l'export part, le toast « Terminé ! » de Metabase reste (`projets/how-to-download-data-from-metabase-dashboards/scenes.js`) |
+| Légende « Revenue / Orders » et infobulle « Somme de Discount / Nombre » sur la carte d'exemple « Chiffre d'affaires et commandes dans le temps » | titres de séries en anglais dans le contenu d'exemple ; les colonnes supplémentaires de l'infobulle ignorent `column_settings` | `series_settings.<série>.title` **et** `display-name` sur l'agrégation dans `dataset_query` (`traduire_series()` du `preparer_donnees.py` de 014) |
+| Fenêtre de téléchargement coupée dans le zoom de l'original | la fenêtre 0.65 (360 px CSS) est ~50 % plus large qu'en 0.51 | baisser le facteur (×2,3 au lieu de ×2,777) ; point fixe calculé pour garder la hauteur d'écran de l'élément actif : `py = (f·y − y_écran) / (f − 1)` |
+| Infobulle d'une barre ECharts ~0,9 s trop tôt | le trajet du curseur traverse d'autres barres | arriver au-dessus des barres par le bord, puis entrer sur la barre en ≤ 0,5 s à l'instant de l'original |
+| Disposition du tableau de bord d'exemple qui oblige à défiler (l'original montre tout) | ordre des cartes de la 0.65 | rangées **absolues** par `card_id` / texte dans `preparer_donnees.py` (des décalages relatifs s'additionneraient à chaque `--reset`) |
+## Ajouts v17 (vidéo 018 « Conditional expressions with if », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| La formule montrée n'est jamais tapée dans l'original | colonne personnalisée déjà créée | question ad hoc par l'URL : `query.expressions = {"Nom": ["if", [[cond, "vrai"]], {"default": "faux"}]}` (MBQL `if` accepté en 0.65, réaffiché `if(` sur plusieurs lignes) ; aperçus des étapes ouverts par les boutons `play icon` pendant la mise en place |
+| Le popover de la colonne personnalisée s'ouvre vers le bas et sort du cadre | placement automatique selon la place disponible | laisser la pastille près du bas de la fenêtre (ici y ≈ 765 CSS / 808) ; vérifier en `--debug` |
+| Le curseur pointe la ligne du dessous / cache le mot désigné | les `.cm-line` font toute la largeur ; la flèche couvre ce qu'elle montre | mesurer l'extrait par `document.createRange` dans `.cm-content` (`posTexte`, `projets/conditional-expressions-with-if/scenes.js`) et se poser juste à droite, à mi-hauteur |
+| Éditeur vide (« Saisissez votre expression… ») 3-4 images à l'ouverture du popover | CodeMirror se remplit après l'ouverture | attendre `.cm-content` contenant le texte puis `anchor(t)` ; masquer `.cm-placeholder` |
+| `page.addStyleTag` → « violates the following Content Security Policy directive 'style-src' » | CSP de Metabase à nonce | modifier `element.style` par script (CSSOM permis), dans un `MutationObserver` |
+| Ancres non croissantes (`[24.2, …]` puis `[24.15, …]`), survol sur la mauvaise ligne | défilement et survol lancés en parallèle : ancre de fin du défilement après le début du survol ; cible mesurée pendant le défilement | finir le défilement avant de viser ; contrôler `anchors.json` (temps visés croissants) après chaque prise |
+| « case » lu « kaz » par Clémence | mot anglais lu à la française | `texte_oral` « kéïsse » (une régénération) ; vérifier la réplique seule par transcription `medium` |
+| Réplique qui annonce trop tôt ce que le curseur va montrer | réplique longue sur plusieurs actions | découper le clip déjà généré à ses **creux d'énergie** (RMS sur ±10 ms autour des fins de mots Whisper), aucun crédit (v8) |
+## Ajouts v18 (vidéo 017 « New in Metabase 54: Custom expression UI and new functions », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| `Control+A` sélectionne toute la page au lieu de l'expression | le focus a quitté CodeMirror (clic sur le bouton de mise en forme) | cliquer dans l'éditeur (`.cm-content`, `ox: 0.04`) juste avant |
+| Clic « en fin de ligne » de l'éditeur d'expression : retour arrière qui mange `)` puis `]` | avec `cm-lineWrapping`, la ligne fait toute la largeur : le clic à droite place le curseur après la parenthèse fermante | viser la fin du dernier `span` de la ligne (+30 px), puis `End` + `ArrowLeft` |
+| Bouton de mise en forme automatique introuvable par son nom | pas d'`aria-label` (infobulle « Auto-format », non traduite en 0.65.6.1) | `getByLabel('Navigateur de fonctions').locator('xpath=following-sibling::button[1]')` ; la voix dit « un bouton de formatage » |
+| Le survol d'une ligne coupée du navigateur de fonctions fait défiler la liste : le curseur se retrouve sur une autre fonction | la liste ramène l'élément survolé dans le champ | petit défilement à la molette (`wheel(0, 45)`) avant les survols, puis encore un peu avant la dernière ligne |
+| Panoramiques en **saut sec** au montage (zooms à étapes) | dans `composer.py`, deux étapes contiguës (`a` d'une étape = `de` de la suivante) ne laissent aucun intervalle à interpoler | une étape = un palier ; un glissement = l'**intervalle** entre deux étapes (`[[19.4, 25.5, …], [26.6, 26.6, …]]` pour glisser de 25,5 à 26,6) |
+| Mots énumérés (« date, entier, texte ») dits avant les survols correspondants | réplique de 5 s posée au début de la phrase EN | découper le clip dans son silence (`silencedetect`, `ffmpeg -t` / `-ss`), poser la 2ᵉ partie comme réplique séparée et renuméroter les clips : aucun crédit |
+| « instruction case » : prononciation incertaine (« kéïsse ») | nom de fonction anglais | reformuler sans le nom (« Je colle une condition ») : aucun test de prononciation ; sinon `texte_oral` « kéïsse » (v17) |
+| `detecter_zooms.py` : 0 zoom, `fenetre_ref` [0,0,1920,948] faux | fenêtre centrée sur fond bleu uni, zooms ×1,8 lents | mesure par SIFT (sous-agent Analyse) ; viewport = 1600 × (hauteur / largeur de la fenêtre mesurée) |
+## Ajouts v19 (vidéo 016 « Custom expressions », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Original plein cadre (navigateur seul, 1920×954), pas de fenêtre sur fond | capture d'écran sans montage | `montage.sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` (plus de coins ni d'ombre), viewport au même rapport |
+| Popover d'expression du résumé coupé en bas, champ du nom invisible | viewport trop bas (796 px CSS) | viewport plus grand à dpr plus faible (1920×954 à 1,25 = même capture de 2400 px) |
+| Clic qui apparaît 0,45 s trop tôt alors que la prise est bonne | `dur` du déplacement suivant plus long que l'écart entre les deux actions : ancre `t − dur` antérieure au clic précédent, triée par `composer.py` | `ancreDepart` dans `moteur.js` (fait) : pas d'ancre de début si elle ne suit pas la dernière ; vérifier `anchors.json` monotone |
+| `Share([Rating] > 4))`, « Terminé » inactif | une fonction acceptée par l'autocomplétion arrive avec ses deux parenthèses | ne pas retaper « ) » : `End` (invisible) ; « ( » tapée à la main, elle, s'écrase en tapant « ) » |
+| Tabulation insérée au lieu de la suggestion | Tab envoyé avant l'ouverture de la liste (mode `--debug` instantané) ou sur une autre liste | attendre `getByRole('listbox')` → option `selected` contenant le nom attendu, puis Tab |
+| Fondu au blanc à la fin alors que l'original reste sur l'image | `fondu_fin` par défaut = durée − 2,9 s | `montage.fondu_fin` au-delà de la durée |
+| Cartes de description en anglais (« Discount amount. ») pendant un survol de l'aperçu | survol de l'en-tête de colonne | survoler la 1re ligne de données ; après un glisser d'en-tête, redescendre dans le tableau |
+| Infobulle ECharts qui disparaît sur une barre immobile, infobulles parasites en chemin | arrivée en traversant d'autres barres, pas de mouvement final | arriver par le bas (sous l'axe x), puis micro-déplacement de 2-3 px |
+## Ajouts v20 (vidéo 015 « How to create custom columns », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | « Fonction non prise en charge regexExtract » ; pas d'« Extraire domaine, sous-domaine… » dans le menu de Page URL ; API : `->honeysql called on something already compiled` pour `host` / `path` / `regex-match-first` | la base d'exemple **H2** de la 0.65 n'a pas la fonctionnalité expressions régulières | recopier les tables utiles (export `/api/dataset/csv`, `format_rows=false`) dans un **Postgres** frère, clés étrangères comprises, ajouté sous le nom « Sample Database » ; retirer la base H2 ; poser `semantic_type` URL / FK par API (`projets/how-to-create-custom-columns/preparer_donnees.py`) |
