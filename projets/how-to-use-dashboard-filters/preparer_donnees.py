@@ -93,6 +93,12 @@ def exemple_initial(ids):
         if vs.get('text'):
             vs['text'] = TEXTES.get(vs['text'].strip(), vs['text']).replace('{{product_category}}', '{{categorie}}')
         maps = [m for m in c['parameter_mappings'] if m['parameter_id'] != P_GROUP]
+        if c.get('card_id') in (2, 4, 28, 33):           # onglet Démographie : aussi Période et Catégorie (« apply across tabs »)
+            cat = (["field", P_CATEGORY, {"base-type": "type/Text", "join-alias": "Products"}] if c['card_id'] == 4   # jointure explicite
+                   else ["field", P_CATEGORY, {"base-type": "type/Text", "source-field": O_PRODUCT}])
+            for pid, f in ((P_DATE, ["field", "CREATED_AT", {"base-type": "type/DateTime"}]), (P_CAT, cat)):
+                if not any(m['parameter_id'] == pid for m in maps):
+                    maps.append({"parameter_id": pid, "card_id": c['card_id'], "target": ["dimension", f, {"stage-number": 0}]})
         if c.get('card_id') and str(c['card_id']) in ids['loc_cartes'] and not any(m['parameter_id'] == P_LOC for m in maps):
             maps.append({"parameter_id": P_LOC, "card_id": c['card_id'], "target": ids['loc_cartes'][str(c['card_id'])]})
         dcs.append({k: c[k] for k in ('id', 'card_id', 'row', 'col', 'size_x', 'size_y', 'dashboard_tab_id', 'series')}
