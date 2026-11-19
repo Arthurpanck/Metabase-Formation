@@ -15,17 +15,20 @@
   {
    "t": 7.3,
    "fin": 11.3,
-   "texte_en": "Here we have the order is tables, and let's say we want to know which order have a discount."
+   "texte_en": "Here we have the orders table, and let's say we want to know which orders have a discount.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 11.8,
    "fin": 20.7,
-   "texte_en": "We can create a custom column with the following expression, if with the condition discount is greater than zero, if it's true, then show me discount available."
+   "texte_en": "We can create a custom column with the following expression: if, with the condition Discount is greater than zero; if it's true, then show me \"Discount Available\".",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 21.04,
    "fin": 23.22,
-   "texte_en": "If it's false, show me no discount available."
+   "texte_en": "If it's false, show me \"No Discount Available\".",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 23.94,
@@ -35,7 +38,8 @@
   {
    "t": 25.96,
    "fin": 28.66,
-   "texte_en": "In case you're thinking about the case expression, don't worry."
+   "texte_en": "In case you're thinking about the case expression, don't worry.",
+   "corrige_depuis_whisper": true
   },
   {
    "t": 28.66,
@@ -48,14 +52,32 @@
    "texte_en": "If is just a shorter way to write it."
   }
  ],
- "zooms": [],
- "centres_fenetre": [],
- "fondus": [],
+ "zooms": [
+  [
+   13.8,
+   14.1,
+   22.55,
+   22.9,
+   1.949
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.022,
+   1.0
+  ]
+ ],
+ "fondus": [
+  [
+   7.2,
+   7.5
+  ]
+ ],
  "fenetre_ref": [
-  0,
-  0,
-  1920,
-  948
+  157,
+  123,
+  1605,
+  835
  ],
  "changements_ecran": [
   0.6,
@@ -68,6 +90,359 @@
   13.8,
   22.6
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Face cam plein cadre (aucune interface)",
+   "ecran": "Presentateur seul, plein cadre",
+   "phrase": 0,
+   "fin": 7.2
+  },
+  {
+   "t": 7.5,
+   "type": "attente",
+   "cible": "Fenetre Metabase apparue en fondu (7.2-7.5) : editeur de requete Orders, Preview 10 lignes, section « Custom column » en bas (pastille hors champ)",
+   "ecran": "Notebook Orders + Preview, curseur ABSENT",
+   "phrase": 2,
+   "fin": 8.7
+  },
+  {
+   "t": 8.7,
+   "type": "defilement",
+   "cible": "Page de l'editeur defile vers le bas (~230 px) : barre grise « Custom column » puis pastille « Discount Status » (x) et « + » apparaissent (pastille visible des 9.1 s)",
+   "ecran": "Editeur, colonne personnalisee « Discount Status » visible en bas de la fenetre (~(281,888) apres defilement, valeur mesuree a 13.0 s)",
+   "phrase": 2,
+   "t_fin": 9.1,
+   "note": "defilement automatique/coupe de montage, pas de curseur visible ; 2e petit defilement ~11.3-11.6 s (~10 px)"
+  },
+  {
+   "t": 11.3,
+   "type": "defilement",
+   "cible": "Petit defilement de la page (~10 px)",
+   "ecran": "idem",
+   "phrase": 3,
+   "t_fin": 11.6
+  },
+  {
+   "t": 12.6,
+   "type": "survol",
+   "cible": "Curseur (fleche) entre dans le champ a ~(1180,550) dans le tableau Preview puis descend vers la gauche vers la pastille",
+   "ecran": "Editeur, aucune fenetre ouverte",
+   "phrase": 3,
+   "t_arrivee": 12.6,
+   "note": "trajectoire 12.6 (1180,550) -> 12.75 (990,630) -> 13.0 (450,832) -> 13.25 (488,820) -> 13.5 (416,840) -> pastille a 13.67"
+  },
+  {
+   "t": 13.75,
+   "type": "clic",
+   "cible": "Pastille grise « Discount Status » (corps de la pastille, pas le x) dans la section « Custom column », ~(281,888) px au repos ; curseur main",
+   "ecran": "-> fenetre d'edition de l'expression (popover) : EXPRESSION (i) / zone de code ; NAME = « Discount Status » ; boutons « Cancel » et « Update » (bleu)",
+   "phrase": 3,
+   "t_arrivee": 13.67,
+   "zoom": 1,
+   "note": "le zoom x1.95 demarre a 13.8 (flou 13.83-14.08), le popover est lisible a 14.1 s ; en coordonnees zoomees la pastille est ~(339,822)"
+  },
+  {
+   "t": 14.1,
+   "type": "attente",
+   "cible": "Fenetre d'edition ouverte, curseur main sur la pastille puis fleche",
+   "ecran": "popover : « = if([Discount] > 0, \"Discount Available\", \"No Discount Available\")» sur 2 lignes (retour a la ligne apres « \"No »), curseur de texte apres la parenthese fermante ; NAME « Discount Status »",
+   "phrase": 3,
+   "zoom": 1
+  },
+  {
+   "t": 14.75,
+   "type": "survol",
+   "cible": "Curseur flèche monte de la pastille vers la zone EXPRESSION ; pointe successivement : ~(360,384) a 15.0 s, « > 0 » ~(570,345) a 17.0 s, fin de la 1re ligne/« Discount Available » ~(585,360) a 18-19 s, « \"No » ~(840,375) a 20-21 s, ~(975,360) a 22.0 s (coordonnees ZOOMEES)",
+   "ecran": "popover ouvert, texte inchange",
+   "phrase": "3-4",
+   "t_arrivee": 14.75,
+   "t_fin": 22.4,
+   "note": "le presentateur commente la formule en pointant son texte ; AUCUNE frappe, aucun clic dans la zone de code, aucune autocompletion"
+  },
+  {
+   "t": 22.5,
+   "type": "survol",
+   "cible": "Curseur descend vers les boutons : ~(976,480) a 22.5 s puis « Cancel » ~(870,678) zoome a 22.8-23.0 s (curseur main)",
+   "ecran": "popover, zoom de sortie 22.55-22.9",
+   "phrase": 4,
+   "t_arrivee": 22.75,
+   "zoom": 1
+  },
+  {
+   "t": 23.0,
+   "type": "clic",
+   "cible": "Bouton du bas du popover : le curseur main est sur « Cancel » (a gauche du bouton bleu « Update »), ~(870,678) zoome / ~(627,... ) au repos. Popover ferme a 23.1 s",
+   "ecran": "Editeur de requete (zoom revenu au repos), pastille « Discount Status » conservee, popover ferme",
+   "phrase": 4,
+   "note": "AMBIGU : le curseur est lisiblement sur « Cancel » (texte « Cancel » flou sous la main, animation de fermeture) ; Update et Cancel donnent le meme resultat visuel (colonne inchangee). Le texte de la voix dit « Here are the results »"
+  },
+  {
+   "t": 23.4,
+   "type": "defilement",
+   "cible": "Molette sur la page : l'editeur defile vers le bas (23.4 -> 25.0 s) ; le curseur (fleche) est a ~(1245,... ) puis suit ; apparait sous la section « Custom column » un 2e « Preview » avec la colonne « Discount Status » (visible 23.6, 10 lignes lisibles a 24.4-25.0)",
+   "ecran": "Preview de l'etape « Custom column » : colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount ($), Created At, Quantity, **Discount Status**",
+   "phrase": 5,
+   "t_fin": 25.0
+  },
+  {
+   "t": 24.2,
+   "type": "survol",
+   "cible": "Curseur sur les cellules du tableau Preview : « October 10, 2024, 3:34 AM » (ligne 5) a 24.4-25.0 puis « January 17, 2026, 1:44 AM » (ligne 10) a 25.2-32 (la cellule est surlignee en bleu clair)",
+   "ecran": "tableau avec colonne Discount Status : lignes 3, 8, 9 = « Discount Available », les 7 autres = « No Discount Available »",
+   "phrase": "5-8",
+   "t_arrivee": 24.2,
+   "t_fin": 32.9
+  },
+  {
+   "t": 25.0,
+   "type": "attente",
+   "cible": "Page stable : section « Custom column » en haut, Preview avec Discount Status en dessous, curseur immobile ~(1202,1005)",
+   "ecran": "idem",
+   "phrase": "6-8",
+   "t_fin": 32.9
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi. saisies[] vide ici (aucune frappe).",
+ "fenetre_visible_px": [
+  157,
+  123,
+  1605,
+  835
+ ],
+ "fenetre_note": "Mesure sur l'image 13.0 s (repos) : fenetre Metabase x 157-1762, y 123-958 (coins arrondis, ombre ; elle est coupee en bas a y~958 : le contenu defile sous ce bord). Fond uni (236,245,250). detecter_zooms.py a donne fenetre_ref [0,0,1920,948] et 0 zoom : FAUX (face cam plein cadre au debut, bulle face cam) ; zoom mesure a la main + SIFT.",
+ "zooms_detail": [
+  {
+   "entree": [
+    13.8,
+    14.1
+   ],
+   "sortie": [
+    22.55,
+    22.9
+   ],
+   "phases": [
+    {
+     "de": 14.1,
+     "a": 22.55,
+     "facteur": 1.949,
+     "point_fixe_px": [
+      193,
+      957
+     ]
+    }
+   ],
+   "phrase": "3-4",
+   "contenu": "coin bas-gauche de la fenetre : pastille « Discount Status » + fenetre d'edition de l'expression. Mesure SIFT entre 13.0 s et 20.0 s (246 inliers). Pas de panoramique. Entree : flou de mouvement 13.83-14.08 ; sortie : flou 22.6-22.85, retour au repos a 22.9. Conversion zoom->repos : p_repos = fp + (p_zoom - fp)/1.949."
+  }
+ ],
+ "zooms_note": "1 seul zoom (x1.95, point fixe = coin bas-gauche de la fenetre) ; detecter_zooms.py : 0 zoom (faux negatif, voir fenetre_note). Valeurs « Discount Status » : lignes 3, 8, 9 (Discount 6.42, 8.65, 3.59) = « Discount Available » ; 1,2,4,5,6,7,10 = « No Discount Available ».",
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Question « Orders » (Sample Database / Orders) en mode EDITEUR DE REQUETE (notebook), non enregistree (bouton « Save » visible), fenetre d'expression FERMEE",
+  "description": "0 -> ~7.2 s : FACE CAM PLEIN CADRE (le presentateur parle, 1920x1080, aucun element Metabase) ; fondu enchaine 7.2-7.5 vers la fenetre Metabase. De 7.5 : fond uni (236,245,250), fenetre Metabase (x 157-1762, y 123-958) avec barre superieure (menu, logo, champ « Search », bouton bleu « New », engrenage), fil d'Ariane « Sample Database / Orders » (i), « View SQL » et « Save » a droite. Etape « Data » : pastille bleue « Orders » avec fleche. Panneau « Preview » ouvert sous l'etape : tableau de 10 lignes, colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount ($), Created At, Quantity (PAS de colonne Discount Status dans ce Preview). Sous le Preview, section « Custom column » (etape d'editeur) qui contient deja la pastille grise « Discount Status » (x) et un bouton « + » ; hors champ au debut (la fenetre defile vers 8.7-9.1 s et la revele). Bulle face cam arrondie en bas a droite (x 1523-1866, y 682-1026, ~343 px) pendant tout le temps ou la fenetre est affichee.",
+  "mise_en_page": {
+   "face_cam_plein_cadre": [
+    0.0,
+    7.2
+   ],
+   "fondu_vers_fenetre": [
+    7.2,
+    7.5
+   ],
+   "fenetre_metabase": [
+    157,
+    123,
+    1762,
+    958
+   ],
+   "bulle_face_cam": [
+    1523,
+    682,
+    1866,
+    1026
+   ],
+   "fond_rgb": [
+    236,
+    245,
+    250
+   ],
+   "carte_titre": "aucune",
+   "logo_fin": "aucun (la video finit sur la fenetre a 32.9 s)"
+  },
+  "fenetre_ref": [
+   157,
+   123,
+   1605,
+   835
+  ],
+  "fenetre_visible_px": [
+   157,
+   123,
+   1605,
+   835
+  ]
+ },
+ "objets_existants": {
+  "note": "La formule n'est JAMAIS tapee dans la video : la colonne personnalisee existe deja au depart (elle est revelee par un defilement a ~9 s, puis rouverte par clic a 13.75 s). A RECREER par API avant la prise (MBQL, requete ad hoc ou question non enregistree ouverte dans l'editeur).",
+  "question": {
+   "table": "Orders (Sample Database)",
+   "base": "Sample Database",
+   "filtres": [],
+   "resume": [],
+   "tri": [],
+   "limite": "aucune visible (Preview = 10 lignes par defaut)",
+   "etat": "non enregistree"
+  },
+  "colonnes_personnalisees": [
+   {
+    "nom": "Discount Status",
+    "expression_affichee": "if([Discount] > 0, \"Discount Available\", \"No Discount Available\")",
+    "mbql": "[\"if\", [\"field\", <Orders.DISCOUNT>, null], ...] equivalent a case : [\"case\", [[[\">\", [\"field\", DISCOUNT], 0], \"Discount Available\"]], {\"default\": \"No Discount Available\"}]",
+    "remarque": "colonne d'en-tete de la table affichee « Discount ($) » ; la formule affichee dit [Discount] (nom de champ). Verifier dans Metabase 0.65 FR comment le champ est affiche (« Remise » ? ) et que `if` est accepte et reaffiche tel quel."
+   }
+  ],
+  "donnees_preview_10_premieres_lignes": {
+   "ID": "1..10",
+   "User ID": "1 pour toutes",
+   "Product ID": [
+    14,
+    123,
+    105,
+    94,
+    132,
+    60,
+    55,
+    65,
+    184,
+    6
+   ],
+   "Subtotal": [
+    37.65,
+    110.93,
+    52.72,
+    109.22,
+    127.88,
+    29.8,
+    95.77,
+    68.23,
+    77.4,
+    97.44
+   ],
+   "Tax": [
+    2.07,
+    6.1,
+    2.9,
+    6.01,
+    7.03,
+    1.64,
+    5.27,
+    3.75,
+    4.26,
+    5.36
+   ],
+   "Total": [
+    39.72,
+    117.03,
+    49.21,
+    115.23,
+    134.91,
+    31.44,
+    101.04,
+    63.32,
+    78.06,
+    102.8
+   ],
+   "Discount": {
+    "3": 6.42,
+    "8": 8.65,
+    "9": 3.59,
+    "autres": "vide"
+   },
+   "Quantity": [
+    2,
+    3,
+    2,
+    6,
+    5,
+    3,
+    5,
+    7,
+    3,
+    2
+   ],
+   "Created At": [
+    "February 11, 2025, 9:40 PM",
+    "May 15, 2024, 8:04 AM",
+    "December 6, 2025, 10:22 PM",
+    "August 22, 2025, 4:30 PM",
+    "October 10, 2024, 3:34 AM",
+    "November 6, 2025, 4:38 PM",
+    "September 11, 2024, 11:22 AM",
+    "June 17, 2025, 2:37 AM",
+    "May 3, 2023, 4:00 PM",
+    "January 17, 2026, 1:44 AM"
+   ],
+   "note": "ce sont les 10 premieres lignes de la table Orders de la base d'exemple (cloud) ; les valeurs d'une 0.65 auto-hebergee different probablement (dates, montants) : l'ecran FR fera foi, seule la structure (3 lignes avec remise > 0 parmi 10) compte."
+  }
+ },
+ "saisies": [],
+ "saisies_note": "AUCUNE SAISIE dans la video : la formule est deja dans la colonne ; le texte est montre dans la fenetre d'edition (14.1-22.9 s) et lu par la voix. Texte exact affiche (lu en x4 sur zoom 20.0 s) : if([Discount] > 0, \"Discount Available\", \"No Discount Available\") — precede du signe « = » de l'interface ; guillemets droits doubles, un espace apres chaque virgule, espaces autour de « > » ; nom de la colonne « Discount Status ».",
+ "hors_metabase": {
+  "face_cam_plein_cadre": {
+   "debut": 0.0,
+   "fin": 7.2,
+   "description": "presentateur seul, plein cadre 16:9 (chambre d'hotel, tableau bleu au fond), voix 0-6.4 s (phrases 0-1)"
+  },
+  "fondu_croise": {
+   "debut": 7.2,
+   "fin": 7.5,
+   "description": "fondu enchaine face cam plein cadre -> fenetre Metabase + bulle"
+  },
+  "bulle_face_cam": {
+   "debut": 7.4,
+   "fin": 32.9,
+   "description": "carre arrondi ~343 px, x 1523-1866, y 682-1026, au-dessus de la fenetre (masque son coin bas-droit) ; constante, y compris pendant le zoom (ne zoome pas)"
+  },
+  "carte_titre": "aucune",
+  "logo_fin": "aucun",
+  "texte_incruste": "aucun"
+ },
+ "fondus_note": "Un seul fondu : face cam plein cadre -> fenetre (7.2-7.5 s). Aucun fondu de fin.",
+ "notes_version": [
+  "Version filmee ~0.53 cloud. L'editeur d'expression affiche « EXPRESSION (i) » avec signe « = » en prefixe, zone de code sur 2 lignes, champ « NAME », boutons « Cancel » et « Update » (pas « Done ») : verifier la 0.65 FR (libelles, presence du bouton « Done »/« Mettre a jour », signe =).",
+  "La fonction `if` : dans 0.65 elle existe (alias de case). A verifier : liste des fonctions, reecriture eventuelle de la formule en `case(...)` a la sauvegarde, coloration, guillemets.",
+  "En-tete « Discount ($) » dans le Preview vs [Discount] dans la formule : ecran 0.65 FR a verifier (nom d'affichage du champ en francais, p. ex. « Remise »).",
+  "Sections de l'editeur : « Data », « Custom column », « Preview » (le Preview de l'etape Data est ouvert au depart ; un 2e Preview apparait pour l'etape colonne personnalisee).",
+  "Valeurs de la table Orders : celles de la base d'exemple cloud ; la 0.65 auto-hebergee (SQLite) peut avoir d'autres dates/montants : seule la structure compte.",
+  "Le curseur est ABSENT 7.5-12.5 s (video montee) : le moteur doit seulement faire apparaitre le curseur a ~12.6 s.",
+  "Le zoom est du montage (x1.95) ; sur la face cam, rien a rejouer."
+ ],
+ "donnees": {
+  "discount_status": {
+   "Discount Available": "lignes 3, 8, 9 (Discount 6.42, 8.65, 3.59)",
+   "No Discount Available": "lignes 1, 2, 4, 5, 6, 7, 10"
+  },
+  "formule": "if([Discount] > 0, \"Discount Available\", \"No Discount Available\")",
+  "nom_colonne": "Discount Status"
+ },
+ "scenes_proposees": [
+  {
+   "nom": "scene_unique",
+   "debut": 0.0,
+   "fin": 32.9,
+   "contenu": "Face cam 0-7.2 (hors Metabase) ; editeur Orders avec colonne « Discount Status » deja creee ; defilement ~8.7 ; clic sur la pastille 13.75 ; fenetre d'expression 14.1-23.0 (zoom x1.95) ; fermeture ~23.0 ; defilement 23.4-25.0 ; Preview avec Discount Status ; reste = discours.",
+   "etat_depart": "Editeur de requete Orders, colonne personnalisee deja presente (hors champ), Preview Data ouvert",
+   "etat_fin": "Editeur, 2e Preview avec colonne Discount Status, curseur sur la cellule Created At de la ligne 10"
+  }
+ ],
+ "mesure": {
+  "methode": "planches 1/s, puis tuiles 4-12 i/s (instants ±0.1-0.25 s) ; facteur/point fixe du zoom par SIFT entre 13.0 s et 20.0 s ; texte de la formule lu sur l'image zoomee a 20.0 s.",
+  "doutes": [
+   "Clic de fermeture : Cancel (curseur dessus) ou Update ? ; resultat visuel identique",
+   "Positions px au repos de la pastille mesurees a 13.0 s (apres defilement)",
+   "Trajectoire du curseur en zoom approximative (±20 px)"
+  ]
+ }
 }
