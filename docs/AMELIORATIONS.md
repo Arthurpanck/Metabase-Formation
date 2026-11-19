@@ -60,5 +60,4 @@ Règle générale : **un modèle fort (Opus ou équivalent) partout où il faut 
 2. **Relevé automatique des instants de clic** sur l'original : détecter le curseur et l'animation de clic par différence d'images à 10 i/s, puis remplir `storyboard.actions[].t` sans planches.
 3. **Brouillon de `scenes.js` généré** à partir du storyboard et des arbres d'accessibilité (`--explore`), que l'agent corrige ensuite.
 4. **Plus de cœurs** (8 ou plus) : moins de retard pendant la prise, rendu ×2, et 60 i/s possible.
-5. **Courbe d'entrée des zooms** paramétrable dans `composer.py` (entrée rapide puis ralentie, comme les vidéos Metabase) : aujourd'hui l'easing symétrique atteint ×1,3 0,1 à 0,4 s après l'original (vidéo 011, compensé en avançant les entrées de 0,15 s).
-6. **Curseur « barre de texte »** dans `cursor.js` au-dessus des champs de saisie (011 : flèche à la place).
+5. **Curseur « barre de texte »** dans `cursor.js` au-dessus des champs de saisie (011 : flèche à la place).

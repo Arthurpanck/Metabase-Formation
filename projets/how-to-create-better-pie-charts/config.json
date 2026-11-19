@@ -46,26 +46,28 @@
     0,
     273.4,
     1.595,
-    [
-     [
-      20.5,
-      21.8,
-      0,
-      778.9
-     ],
-     [
-      22.0,
-      23.0,
-      514.1,
-      705.0
-     ],
-     [
-      25.3,
-      25.8,
-      62.4,
-      775.1
+    {
+     "pan": [
+      [
+       20.5,
+       21.8,
+       0,
+       778.9
+      ],
+      [
+       22.0,
+       23.0,
+       514.1,
+       705.0
+      ],
+      [
+       25.3,
+       25.8,
+       62.4,
+       775.1
+      ]
      ]
-    ]
+    }
    ],
    [
     31.95,
@@ -75,14 +77,16 @@
     0,
     785.6,
     1.595,
-    [
-     [
-      33.4,
-      34.6,
-      0,
-      238.8
+    {
+     "pan": [
+      [
+       33.4,
+       34.6,
+       0,
+       238.8
+      ]
      ]
-    ]
+    }
    ],
    [
     45.95,
@@ -164,21 +168,23 @@
     0,
     305.0,
     1.595,
-    [
-     [
-      91.3,
-      92.5,
-      0,
-      619.7
+    {
+     "pan": [
+      [
+       91.3,
+       92.5,
+       0,
+       619.7
+      ]
      ]
-    ]
+    }
    ]
   ],
   "fondu_fin": [
    105.25,
    105.45
   ],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur, pans?] ; point fixe = storyboard.zooms_detail (px de l'original) rapporté à la fenêtre 126-1794 x 128-962 × viewport 1600x800 ; pans = [[t0, t1, cx, cy], ...]",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur, {\"pan\": …}?] ; point fixe = storyboard.zooms_detail (px de l'original) rapporté à la fenêtre 126-1794 x 128-962 × viewport 1600x800 ; 8e élément facultatif {\"pan\": [[t0, t1, cx, cy], ...]} (format de composer.py sur main)",
   "cartes": [
    {
     "image": "fin_fr.png",

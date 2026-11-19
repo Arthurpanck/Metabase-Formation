@@ -177,14 +177,32 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Filtre « previous year » de l'original vide ou maigre | base d'exemple décalée (+3 ans) par rapport à la date du jour | calculer par API les comptes de chaque période ; « Cette année » (onglet « Actuel » → « Année ») redonnait ici exactement les chiffres de l'original |
 | Libellé cité mal prononcé (« Axes » → « Access », « Product → Category » → « Product vers Category ») | synthèse vocale | `texte_oral` dans `script_fr.json` (lu à la place de `texte`) ; la flèche est retirée du texte lu (`generer_voix_api.py`, fait) |
 | Clic sur un interrupteur de réglage sans effet (délai dépassé) | l'`input` est couvert par sa piste | cliquer la piste (élément visible) |
-## Ajouts v11 (vidéo 011 « How to create better pie charts »)
+## Ajouts v11 (premier short vertical, 010 « donut chart »)
 | Symptôme | Cause | Solution |
 |---|---|---|
-| L'original est filmé en **thème sombre** | réglage d'apparence de l'utilisateur filmé | `"color_scheme": "dark"` dans `config.json` : le moteur émule `prefers-color-scheme` (Playwright `colorScheme`) et Metabase 0.65 (réglage `color-scheme` = auto) suit |
+| Vidéo d'origine verticale 1080×1920, fenêtre étroite et haute dans le cadre | navigateur filmé **en portrait** | mesurer la fenêtre (px du cadre) ; viewport au même rapport (ici 1000×1658 CSS), Xvfb plus haut (2400×2700) ; `montage.sortie: [1080, 1920]`, `fenetre_largeur`/`fenetre_haut` mesurés, `montage.fond` |
+| `detecter_zooms.py` : 0 zoom sur un short | outil prévu pour du 16:9 | différences d'images à 10 i/s + SIFT (sous-agent Analyse) ; zooms des shorts : départ rapide → `montage.zoom_courbe: "sortie"` |
+| Survol final figé sur son arrivée, infobulle jamais visible au montage | retard accumulé : `at(37.5)` rend la main tout de suite, deux ancres à 0,02 s d'écart → image figée | `M.recaler(0)` avant `anchor(0)` ; pour un survol tenu, imposer une durée **réelle** minimale avant l'ancre de fin |
+| Survol d'une part d'anneau sans infobulle | point visé dans le trou de l'anneau | rayon = 0,75 × demi-côté du plus grand `svg` du graphique, centre = libellé « Total » |
+| Logo de fin au mauvais motif, apparu d'un coup sur l'image | motif figé dans `composer.py`, logo dessiné dans l'image de fin | `fin_logo.motif` (relevé sur l'original), `fin_logo.logo_retard` / `logo_fondu` |
+| `comparer.py` écrase les vidéos verticales | vignettes 480×270 fixes | proportions de l'original (fait) |
+## Ajouts v12 (vidéo 008 « How to create better bar charts », thème sombre)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Original en thème sombre, prise en thème clair | `color-scheme` est une préférence **par utilisateur** (défaut `auto` = clair sous Xvfb), perdue avec le compte neuf | `"theme": "dark"` dans `config.json` : `nouvel_utilisateur.py` la pose avec une session du compte neuf (fait) |
+| Fond beige au montage, l'original est sur fond bleu uni | fond codé en dur dans `composer.py` | `montage.fond: "#4E9BE0"` (fait) |
+| Caméra qui suit le curseur (zoom presque permanent, panoramiques) ; `detecter_zooms.py` → un faux zoom | zooms de l'original faits à la main au montage | remesure par SIFT (sous-agent Analyse) ; panoramique = 8ᵉ élément du zoom `{"pan": [[t1, t2, x, y]]}` (fait) ; vérifier chaque zoom sur une paire d'images |
+| Élément cliqué hors champ pendant un zoom | point fixe mal estimé (sur l'original, c'est le **bord de la fenêtre** qui reste en place) | point fixe = bord de fenêtre visible immobile pendant le zoom ; contrôle sur `composer.py --debut/--fin` |
+| Molette sur le graphique au lieu du panneau, infobulle parasite | coordonnée du storyboard relevée dans une image **zoomée** | viser un élément (`boundingBox()` du panneau), pas un point de l'original pendant un zoom |
+| Carte de fin visible 1,35 s trop tôt | `fondu_entree` d'une carte s'applique avant `debut` | `debut` = fin du fondu voulu |
+| `--record` : capture 2628 px plus large que l'écran virtuel | Xvfb 2400×1488 par défaut | `Xvfb :99 -screen 0 2700x1488x24` |
+## Ajouts v13 (vidéo 011 « How to create better pie charts »)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Thème sombre : autre moyen que `"theme"` (v12) | le réglage `color-scheme` du compte vaut `auto` par défaut | `"color_scheme": "dark"` dans `config.json` : le moteur émule `prefers-color-scheme` (Playwright `colorScheme`) et Metabase suit, sans toucher au compte ; les deux options peuvent coexister |
 | L'original travaille sur un **CSV importé** (« Taco Shop Orders ») et non sur la base d'exemple | la base d'exemple n'accepte pas les imports | conteneur Postgres frère (`mirror.gcr.io/library/postgres:16-alpine`, réseau hôte, port 5433), `POST /api/database`, `PUT /api/setting/uploads-settings`, puis `POST /api/upload/csv` (multipart `file` + `collection_id`) : table + modèle dans la collection (voir `projets/how-to-create-better-pie-charts/preparer_donnees.py`) |
 | La base d'import apparaît dans « Choisissez vos données de départ » (absente de l'original) | toute base visible y figure ; masquer la table ne la retire pas (cache) | écart mineur, accepté |
-| `detecter_zooms.py` donne un zoom ×0,8 et prend la carte de fin pour un zoom | face cam, fenêtre très large, carte de fin claire | remesurer à l'œil et par SIFT (sous-agent Analyse) ; zooms qui **se déplacent** pendant le palier : panoramiques `[[t0, t1, cx, cy]]` (8ᵉ élément, composer.py) |
-| Fond bleu vif autour de la fenêtre dans l'original | habillage | `montage.fond: "#59A0DE"` (composer.py) |
+| `detecter_zooms.py` donne un zoom ×0,8 et prend la carte de fin pour un zoom | face cam, fenêtre très large, carte de fin claire | remesurer à l'œil et par SIFT (sous-agent Analyse) ; zooms qui **se déplacent** pendant le palier : panoramiques `{"pan": [[t0, t1, cx, cy]]}` (8ᵉ élément, composer.py) |
 | 2ᵉ pastille de couleur visée = la 1ʳᵉ (même couleur après le 1ᵉʳ changement) | pastilles nommées par leur couleur (`#227FD2`) | choisir la pastille **à la hauteur du nom de la ligne** (`box()` du nom, bouton `/^#[0-9A-F]{6}$/` le plus proche en y) ; la palette s'ouvre en fin de page : `.last()` |
 | « Fries » écrit « Fraïze » lu « fraise » | synthèse française | traduire le nom dans `texte_oral` (« frites carne asada ») ; écran inchangé |
 | Le message d'accueil change à chaque compte (« Salutations », « Content de te voir », « Salut ») | texte aléatoire de Metabase | attendre un autre élément stable (`/^Un aperçu de/`) |
