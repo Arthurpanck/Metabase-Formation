@@ -7,7 +7,7 @@
  "locale": "fr-FR",
  "viewport": {
   "w": 1000,
-  "h": 1642
+  "h": 1758
  },
  "dpr": 1.5,
  "chrome_ui_px": 87,
@@ -19,23 +19,52 @@
    1920
   ],
   "fps": 30,
-  "fenetre_largeur": 982,
-  "fenetre_haut": 154,
+  "fenetre_largeur": 980,
+  "fenetre_haut": 98,
   "fond": "#4F9CE2",
-  "zooms": [],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur, {pan}] ; point fixe = bord droit de la fenêtre (Analyse, SIFT 10 i/s)",
+  "zooms": [
+   [
+    17.83,
+    19.0,
+    27.55,
+    28.6,
+    183,
+    56,
+    1.85,
+    {
+     "pan": [
+      [
+       20.75,
+       21.9,
+       1000,
+       56
+      ]
+     ]
+    }
+   ],
+   [
+    30.97,
+    32.1,
+    32.75,
+    33.8,
+    510,
+    56,
+    1.85
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur, {pan}] ; instants et facteur mesurés par l'Analyse (SIFT 10 i/s) ; points fixes = original × 1000/980 ; zoom 2 : point fixe 510 au lieu de 862 pour que le filtre « Emplacement » (4e filtre en 0.65, plus à gauche) tombe à la même place à l'écran que « Location »",
   "fondu_fin": [
-   46.1,
-   46.6
+   38.66,
+   38.67
   ],
   "fin_logo": {
-   "debut": 46.1,
-   "fondu": 0.5,
-   "fond": "#EEF4FA",
+   "debut": 38.67,
+   "fondu": 0.01,
+   "fond": "#ECF5FA",
    "pas": 62.5,
    "rayon": 22,
-   "logo_retard": 0.5,
-   "logo_fondu": 0.8,
+   "logo_retard": 0.11,
+   "logo_fondu": 0.7,
    "motif": [
     "..o..",
     "xooox",
@@ -45,7 +74,14 @@
     "..o.."
    ]
   },
-  "cartes": [],
+  "cartes": [
+   {
+    "image": "intro_fr.png",
+    "debut": 0,
+    "fin": 7.85,
+    "fondu": 0.63
+   }
+  ],
   "zoom_courbe": "sortie",
   "zoom_point_fixe": true
  },

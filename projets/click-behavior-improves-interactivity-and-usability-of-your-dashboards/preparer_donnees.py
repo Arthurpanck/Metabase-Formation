@@ -41,7 +41,12 @@ ORDERS, PRODUCTS = 2, 3
 O_ID, O_CREATED, O_QTY, O_PRODUCT, O_USER = 9, 13, 2, 14, 11
 P_ID, P_TITLE, P_CATEGORY, P_STATE, P_VENDOR_F = 8, 17, 18, 1, 34
 EX = 1   # tableau de bord d'exemple
+HAUTEUR = 6   # rangées de 6 : cartes de la même hauteur que dans l'original (≈ 266 px), tout tient à l'écran
 DEMO_CARTES = [2, 4, 28, 33, 18, 35, 36]   # 035 : cartes de l'onglet Démographie (+ « Acheteurs », créée)
+POS_DEMO = {2: (1, 0, 10, HAUTEUR), 'acheteurs': (1, 10, 14, HAUTEUR), 28: (2 + HAUTEUR, 0, 10, HAUTEUR),
+            33: (2 + HAUTEUR, 10, 14, HAUTEUR), 4: (2 + 2 * HAUTEUR, 0, 10, HAUTEUR), 18: (2 + 2 * HAUTEUR, 10, 14, HAUTEUR),
+            36: (2 + 3 * HAUTEUR, 0, 10, HAUTEUR), 35: (2 + 3 * HAUTEUR, 10, 14, HAUTEUR)}
+POS_TITRES = {"Qui sont nos clients, et où sont-ils ?": (0, 0, 24, 1), "Analyse par âge": (1 + HAUTEUR, 0, 24, 1)}
 PIVOT = 10   # « Orders according to source per quarter » (tableau croisé)
 # rangées fixes de l'onglet 1 (idempotent) : tableau croisé en 14, puis « Analyse approfondie » et ses cartes décalées de 8
 RANGEES = {PIVOT: 14, 20: 24, 13: 24, 24: 31}
@@ -116,6 +121,10 @@ def exemple_initial(ids):
             maps.append({"parameter_id": P_LOC, "card_id": c['card_id'], "target": ids['loc_cartes'][str(c['card_id'])]})
         dc = ({k: c[k] for k in ('id', 'card_id', 'row', 'col', 'size_x', 'size_y', 'dashboard_tab_id', 'series')}
               | {"visualization_settings": vs, "parameter_mappings": maps})
+        if c['dashboard_tab_id'] == t3:                  # 035 : disposition absolue de l'onglet Démographie (idempotent)
+            pos = POS_DEMO.get(c.get('card_id') if c.get('card_id') != ids['acheteurs'] else 'acheteurs') if c.get('card_id') \
+                else POS_TITRES.get((vs.get('text') or '').strip())
+            if pos: dc.update(zip(('row', 'col', 'size_x', 'size_y'), pos))
         # 014 : comme l'original, le tableau croisé « Commandes par source et par trimestre » juste sous le graphique
         # « Chiffre d'affaires et commandes dans le temps » (rangée 14), tout le dessous de l'onglet décalé de 8 rangées
         if c['dashboard_tab_id'] == t1:
@@ -190,7 +199,7 @@ def titre(texte, row, i):
 def carte(i, cid, row, col, sx, sy):
     return {"id": -i, "card_id": cid, "row": row, "col": col, "size_x": sx, "size_y": sy, "dashboard_tab_id": t3, "series": [],
             "visualization_settings": {}, "parameter_mappings": []}
-H = 7   # hauteur d'une rangée de cartes (tout l'onglet tient à l'écran, comme l'original)
+H = HAUTEUR
 demo = [titre("Qui sont nos clients, et où sont-ils ?", 0, 1),
         carte(2, 2, 1, 0, 10, H), carte(3, acheteurs, 1, 10, 14, H),
         titre("Analyse par âge", 1 + H, 4),

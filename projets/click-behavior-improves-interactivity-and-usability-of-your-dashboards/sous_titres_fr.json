@@ -1,0 +1,151 @@
+{
+ "_doc": "Sous-titres FR fidèles à la voix anglaise d'origine (version sous-titrée), adaptés à l'écran FR (Metabase 0.65.6.1). repliques : {t, texte}, t = instant (s) dans la vidéo d'origine (début d'une phrase de storyboard.json ou instant d'un mot de transcription_en.json : 2.58 « and », 10.8 « and », 26.22 « and », 30.74 « you », 33.34 « and »). sous_titres : mêmes textes en [début, fin, texte] pour outils/montage/sous_titres.py (fin = début du suivant − 0,05 s ; dernier jusqu'à 38,6 s, juste avant la coupe sèche de 38,67 s vers le logo). Présentateur non nommé (carte titre au lieu de la face cam) : « this is Matthew from Metabase » omis. Libellés entre « » = écran FR : onglet « Démographie » (tableau de bord « Aperçu e-commerce ») ; « click behavior » = infobulle « Comportement au clic » ; « update a dashboard filter » = option « Mettre à jour un filtre de tableau de bord », écrite sans guillemets (« On va mettre à jour… ») ; « location » = filtre « Emplacement » ; « user state » = colonne « State » (0.65 : sans « User → ») ; « save » = bouton « Sauvegarder » du bandeau d'édition. « come up here to edit » = crayon (infobulle « Modifier le tableau de bord ») : « On clique ici pour modifier ». « the location updates to Texas » : le filtre affiche « Emplacement: TX », écrit « passer au Texas » comme la voix. « visuals » = « cartes ». « Cheers! » = « À bientôt ! ». Vitesse de lecture ≤ 23 car./s. Aucune invitation à s'abonner / liker.",
+ "repliques": [
+  {
+   "t": 0.5,
+   "texte": "Salut à tous ! Je vais vous montrer comment"
+  },
+  {
+   "t": 2.58,
+   "texte": "ajouter un comportement au clic personnalisé à vos tableaux de bord."
+  },
+  {
+   "t": 6.3,
+   "texte": "Entrons dans le vif du sujet."
+  },
+  {
+   "t": 7.82,
+   "texte": "Voici notre exemple, l'onglet « Démographie »."
+  },
+  {
+   "t": 10.8,
+   "texte": "Quand je clique sur le Texas, je veux filtrer ce tableau de bord."
+  },
+  {
+   "t": 13.94,
+   "texte": "Alors, comment ajouter ce comportement au clic ?"
+  },
+  {
+   "t": 16.32,
+   "texte": "On clique ici pour modifier."
+  },
+  {
+   "t": 18.04,
+   "texte": "Survolez la carte, puis cliquez sur « Comportement au clic »."
+  },
+  {
+   "t": 21.08,
+   "texte": "On va mettre à jour un filtre de tableau de bord."
+  },
+  {
+   "t": 23.3,
+   "texte": "Faisons-le par « Emplacement », colonne « State »,"
+  },
+  {
+   "t": 26.22,
+   "texte": "et on clique sur « Sauvegarder »."
+  },
+  {
+   "t": 28.74,
+   "texte": "Ensuite, quand je clique sur le Texas,"
+  },
+  {
+   "t": 30.74,
+   "texte": "vous voyez « Emplacement » passer au Texas,"
+  },
+  {
+   "t": 33.34,
+   "texte": "et toutes les cartes se mettent à jour."
+  },
+  {
+   "t": 35.28,
+   "texte": "Et voilà : un comportement au clic personnalisé !"
+  },
+  {
+   "t": 37.88,
+   "texte": "À bientôt !"
+  }
+ ],
+ "sous_titres": [
+  [
+   0.5,
+   2.53,
+   "Salut à tous ! Je vais vous montrer comment"
+  ],
+  [
+   2.58,
+   6.25,
+   "ajouter un comportement au clic personnalisé à vos tableaux de bord."
+  ],
+  [
+   6.3,
+   7.77,
+   "Entrons dans le vif du sujet."
+  ],
+  [
+   7.82,
+   10.75,
+   "Voici notre exemple, l'onglet « Démographie »."
+  ],
+  [
+   10.8,
+   13.89,
+   "Quand je clique sur le Texas, je veux filtrer ce tableau de bord."
+  ],
+  [
+   13.94,
+   16.27,
+   "Alors, comment ajouter ce comportement au clic ?"
+  ],
+  [
+   16.32,
+   17.99,
+   "On clique ici pour modifier."
+  ],
+  [
+   18.04,
+   21.03,
+   "Survolez la carte, puis cliquez sur « Comportement au clic »."
+  ],
+  [
+   21.08,
+   23.25,
+   "On va mettre à jour un filtre de tableau de bord."
+  ],
+  [
+   23.3,
+   26.17,
+   "Faisons-le par « Emplacement », colonne « State »,"
+  ],
+  [
+   26.22,
+   28.69,
+   "et on clique sur « Sauvegarder »."
+  ],
+  [
+   28.74,
+   30.69,
+   "Ensuite, quand je clique sur le Texas,"
+  ],
+  [
+   30.74,
+   33.29,
+   "vous voyez « Emplacement » passer au Texas,"
+  ],
+  [
+   33.34,
+   35.23,
+   "et toutes les cartes se mettent à jour."
+  ],
+  [
+   35.28,
+   37.83,
+   "Et voilà : un comportement au clic personnalisé !"
+  ],
+  [
+   37.88,
+   38.6,
+   "À bientôt !"
+  ]
+ ]
+}
