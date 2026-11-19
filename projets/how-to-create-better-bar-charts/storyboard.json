@@ -1,0 +1,165 @@
+{
+ "source": "videos_en/008_Debutant_How_to_create_better_bar_charts_in_Metabase_readability_tips.mp4",
+ "duree": 105.47,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 9.8,
+   "texte_en": "What's up guys, so I did a post on how bar chart should help people compare values quickly, and so I'm going to show you how to create a bar chart in Medbase and how we can optimize for readability."
+  },
+  {
+   "t": 10.24,
+   "fin": 17.38,
+   "texte_en": "So I'll come up here to new, and we'll go question, let's go to our sample database, and we'll go to our products table."
+  },
+  {
+   "t": 17.92,
+   "fin": 25.74,
+   "texte_en": "Next, for summarize, let's do an average of price, and for pick a column to group by, let's click category and visualize."
+  },
+  {
+   "t": 25.74,
+   "fin": 32.94,
+   "texte_en": "So now we have a nice bar chart, but if I glance at this, it's hard for me to see the average price."
+  },
+  {
+   "t": 33.26,
+   "fin": 41.26,
+   "texte_en": "The bars are really close in height, I have to come over here to the Y axis and compare, or I have to hover, so it takes a second to digest."
+  },
+  {
+   "t": 41.74,
+   "fin": 42.98,
+   "texte_en": "So how can we optimize this?"
+  },
+  {
+   "t": 43.36,
+   "fin": 51.82,
+   "texte_en": "Well I'm going to come here to settings, and the first thing we'll do under Y axis, let's come over here to formatting, and let's change this to a currency."
+  },
+  {
+   "t": 51.82,
+   "fin": 59.32,
+   "texte_en": "Next, we'll go to display, let's show values on data points, so you can see that's already looking better."
+  },
+  {
+   "t": 59.76,
+   "fin": 88.54,
+   "texte_en": "Maybe we want to sort this, so we'll go to editor, we'll go to sort, we'll go to average price, we'll hit visualize, so this is looking good, and now that it's sorted, we have the value here, the Y axis is a little redundant, so we can come here to settings, axis, let's come down here to the Y axis, the show label, we'll click that, and for show lines and tick marks, we'll go ahead and hit hide, and we'll hit done."
+  },
+  {
+   "t": 89.22,
+   "fin": 93.76,
+   "texte_en": "So now, at a quick glance, it's easy for me to see the average price by category."
+  },
+  {
+   "t": 94.3,
+   "fin": 94.54,
+   "texte_en": "Cheers!"
+  }
+ ],
+ "zooms": [
+  [
+   10.6,
+   11.0,
+   43.6,
+   43.8,
+   1.0
+  ],
+  [
+   47.3,
+   47.8,
+   66.8,
+   67.1,
+   1.006
+  ],
+  [
+   72.4,
+   72.6,
+   76.5,
+   76.7,
+   1.005
+  ],
+  [
+   95.3,
+   95.4,
+   105.3,
+   105.4,
+   null
+  ]
+ ],
+ "centres_fenetre": [
+  null,
+  [
+   0.077,
+   0.235
+  ],
+  [
+   0.258,
+   0.396
+  ],
+  null
+ ],
+ "fondus": [
+  [
+   44.0,
+   44.9
+  ],
+  [
+   77.0,
+   77.9
+  ],
+  [
+   79.0,
+   87.8
+  ]
+ ],
+ "fenetre_ref": [
+  56,
+  0,
+  1864,
+  948
+ ],
+ "changements_ecran": [
+  12.6,
+  13.8,
+  16.6,
+  18.2,
+  20.2,
+  21.6,
+  24.0,
+  24.6,
+  25.4,
+  26.0,
+  36.2,
+  37.2,
+  38.0,
+  38.6,
+  39.2,
+  40.0,
+  45.0,
+  45.6,
+  49.0,
+  51.2,
+  52.0,
+  53.0,
+  53.6,
+  56.2,
+  57.0,
+  57.6,
+  58.2,
+  60.8,
+  61.4,
+  62.0,
+  63.0,
+  67.4,
+  71.8,
+  73.0,
+  73.8,
+  78.0,
+  88.0,
+  95.8
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}

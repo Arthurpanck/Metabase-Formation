@@ -22,5 +22,15 @@ req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})
 # fenêtre « Vous pouvez tester des questions enregistrées… » montrée à un compte neuf : marquée vue (sinon elle couvre l'écran)
 try: req('PUT', f"/user/{u['id']}/modal/qbnewb")
 except Exception as e: print('modal qbnewb :', e)
+# optionnel : "theme": "dark" | "light" dans config.json -> préférence « color-scheme » (propre à chaque utilisateur,
+# donc posée avec une session du compte neuf). Défaut Metabase : "auto" (suit le navigateur, donc clair sous Xvfb).
+if cfg.get('theme'):
+    r = urllib.request.Request(base + '/api/session', method='POST', headers={'Content-Type': 'application/json'},
+                               data=json.dumps({"username": email, "password": cfg['password']}).encode())
+    with urllib.request.urlopen(r) as x: usid = json.loads(x.read())['id']
+    r = urllib.request.Request(base + '/api/setting/color-scheme', method='PUT', data=json.dumps({"value": cfg['theme']}).encode(),
+                               headers={'X-Metabase-Session': usid, 'Content-Type': 'application/json'})
+    urllib.request.urlopen(r).read()
+    print('thème', cfg['theme'])
 open(os.path.join(projet, 'fresh_user.txt'), 'w').write(email)
 print(email)
