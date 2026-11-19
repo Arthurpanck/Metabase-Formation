@@ -1,0 +1,231 @@
+{
+ "source": "videos_en/021_Intermediaire_From_XLOOKUP_to_database_joins.mp4",
+ "duree": 226.0,
+ "phrases": [
+  {
+   "t": 0.64,
+   "fin": 6.74,
+   "texte_en": "If you're familiar with spreadsheets like Excel and Google Sheets, you may have used the VLOOKUP or XLOOKUP functions before."
+  },
+  {
+   "t": 7.7,
+   "fin": 12.04,
+   "texte_en": "But you might not have realized that you are basically performing the same operation as a database join."
+  },
+  {
+   "t": 12.92,
+   "fin": 20.74,
+   "texte_en": "In this video, I'll show you how XLOOKUP works, why it's essentially the same thing as a basic join, and how you can create that join in a database."
+  },
+  {
+   "t": 22.08,
+   "fin": 24.06,
+   "texte_en": "We'll use these two tables as our example."
+  },
+  {
+   "t": 24.84,
+   "fin": 29.26,
+   "texte_en": "The one on the left contains a list of orders, while the one on the right has information about products."
+  },
+  {
+   "t": 29.96,
+   "fin": 33.6,
+   "texte_en": "Each order only has one kind of product, but can have different quantities."
+  },
+  {
+   "t": 34.62,
+   "fin": 36.38,
+   "texte_en": "We want to compute the total for each order."
+  },
+  {
+   "t": 36.92,
+   "fin": 39.34,
+   "texte_en": "The result will be another spreadsheet, which will look like this."
+  },
+  {
+   "t": 40.62,
+   "fin": 45.3,
+   "texte_en": "The orders and product sheets have some data in common, which allows us to link products to orders."
+  },
+  {
+   "t": 46.54,
+   "fin": 55.22,
+   "texte_en": "To compute the total for each order, we have to look up the product in the products table, get its price from the price column, and then multiply it by the entry in the order's quantity column."
+  },
+  {
+   "t": 56.28,
+   "fin": 58.96,
+   "texte_en": "And that is why we need to specify when using XLOOKUP."
+  },
+  {
+   "t": 59.64,
+   "fin": 68.64,
+   "texte_en": "First, the value to look up, then where to look it up, which is our product ID column, and then once we found it, what to return, which in our case is the price column."
+  },
+  {
+   "t": 69.4,
+   "fin": 73.54,
+   "texte_en": "XLOOKUP now scans the column for the product ID value we want until it finds a match."
+  },
+  {
+   "t": 74.24,
+   "fin": 79.1,
+   "texte_en": "Once it has found it, it then returns a value from the price column in the same row as where the match occurred."
+  },
+  {
+   "t": 79.8,
+   "fin": 83.84,
+   "texte_en": "And this is the result of our function call and gets inserted into our total sheet."
+  },
+  {
+   "t": 84.4,
+   "fin": 93.02,
+   "texte_en": "We then multiply it by the order's quantity to get the order total, and repeat this operation for the second order and then for all the remaining ones down the list until our table is complete."
+  },
+  {
+   "t": 95.2,
+   "fin": 99.0,
+   "texte_en": "In a database, the same operation we just performed is done with a join."
+  },
+  {
+   "t": 99.98,
+   "fin": 104.24,
+   "texte_en": "A join works basically the same way as XLOOKUP, but operates on the entire table at once."
+  },
+  {
+   "t": 104.9,
+   "fin": 108.64,
+   "texte_en": "But on the hood, it looks up each row in the order's table, just like XLOOKUP."
+  },
+  {
+   "t": 109.88,
+   "fin": 113.24,
+   "texte_en": "Here you have a database with the same tables as in our spreadsheet example."
+  },
+  {
+   "t": 114.0,
+   "fin": 118.84,
+   "texte_en": "We'll first use Metabase's question editor and then look at how to write this join using a SQL query."
+  },
+  {
+   "t": 120.88,
+   "fin": 130.24,
+   "texte_en": "Here we're picking the two tables to be joined on the left, orders and products, and then we define how to join them on the right, which is done by comparing their respective product ID columns."
+  },
+  {
+   "t": 131.1,
+   "fin": 137.24,
+   "texte_en": "We can then create a custom field that multiplies the values in the quality column of the orders table by the price in products."
+  },
+  {
+   "t": 138.36,
+   "fin": 142.78,
+   "texte_en": "And we end up with the same result as using XLOOKUP above, except now coming from our database."
+  },
+  {
+   "t": 144.44,
+   "fin": 148.42,
+   "texte_en": "This visual editor is great, but a native way of talking to the database is SQL."
+  },
+  {
+   "t": 149.54,
+   "fin": 150.88,
+   "texte_en": "Our query looks like this in SQL."
+  },
+  {
+   "t": 151.56,
+   "fin": 152.76,
+   "texte_en": "It consists of three parts."
+  },
+  {
+   "t": 153.46,
+   "fin": 158.12,
+   "texte_en": "First, we select the relevant fields for the orders table, like order ID, quantity, and so on."
+  },
+  {
+   "t": 159.1,
+   "fin": 162.68,
+   "texte_en": "Then we multiply the price value by the quantity and call it the total."
+  },
+  {
+   "t": 164.16,
+   "fin": 169.14,
+   "texte_en": "And finally, we create a join using the left join statement and specify which fields have to match."
+  },
+  {
+   "t": 169.14,
+   "fin": 172.1,
+   "texte_en": "In our case, they're called product ID in both tables."
+  },
+  {
+   "t": 173.16,
+   "fin": 177.66,
+   "texte_en": "There are other types of joins, but we're only covering what's technically called a left outer join here."
+  },
+  {
+   "t": 178.94,
+   "fin": 186.3,
+   "texte_en": "So just like with XLOOKUP, our join is defined using one column each from two different tables and we're selecting the values we need to then process further."
+  },
+  {
+   "t": 188.22,
+   "fin": 193.06,
+   "texte_en": "Where database is really shine, of course, is more complex operations or much larger amounts of data."
+  },
+  {
+   "t": 193.56,
+   "fin": 202.14,
+   "texte_en": "But the goal of this video was to show you the basic principle of how a join works and that they're really not all that different from what you might have already done in Excel or Google Sheets."
+  },
+  {
+   "t": 203.36,
+   "fin": 207.84,
+   "texte_en": "We have more materials on our website for people who are familiar with spreadsheets and want to learn more about databases."
+  },
+  {
+   "t": 208.64,
+   "fin": 211.1,
+   "texte_en": "You'll find links to them in the description below this video."
+  },
+  {
+   "t": 212.0,
+   "fin": 213.5,
+   "texte_en": "Thanks for watching and have a great day."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.2,
+  21.2,
+  23.2,
+  93.8,
+  94.4,
+  95.6,
+  96.4,
+  110.2,
+  111.0,
+  118.2,
+  119.0,
+  121.4,
+  123.2,
+  124.0,
+  131.6,
+  138.6,
+  139.6,
+  144.0,
+  188.0,
+  213.6,
+  223.2,
+  225.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
