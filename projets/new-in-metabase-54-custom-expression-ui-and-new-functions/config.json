@@ -1,0 +1,135 @@
+{
+ "titre": "New in Metabase 54: Custom expression UI and new functions",
+ "source": "videos_en/017_Intermediaire_New_in_Metabase_54_Custom_expression_UI_and_new_functions.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 852
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/question/notebook#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDIsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiA5fX0sICJkaXNwbGF5IjogInRhYmxlIiwgInZpc3VhbGl6YXRpb25fc2V0dGluZ3MiOiB7fX0=",
+ "montage": {
+  "duree": 71.61,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1558,
+  "fenetre_haut": 120,
+  "zoom_point_fixe": true,
+  "fondu_fin": [
+   61.4,
+   61.6
+  ],
+  "ecart_ancres_min": 0.02,
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, etapes [[de, a, cx, cy, facteur], ...])] ; point fixe = point_fixe_px du storyboard, CSS = (px-181, py-120) x 1600/1558",
+  "zooms": [
+   [
+    6.0,
+    6.75,
+    14.7,
+    15.45,
+    225,
+    675,
+    1.8
+   ],
+   [
+    18.45,
+    19.25,
+    32.55,
+    33.35,
+    77,
+    675,
+    1.8,
+    [
+     [
+      19.4,
+      25.5,
+      77,
+      675,
+      1.8
+     ],
+     [
+      26.6,
+      26.6,
+      77,
+      850,
+      1.8
+     ],
+     [
+      28.0,
+      28.9,
+      112,
+      488,
+      1.8
+     ],
+     [
+      30.3,
+      31.8,
+      873,
+      669,
+      1.787
+     ],
+     [
+      32.6,
+      32.6,
+      876,
+      789,
+      1.786
+     ]
+    ]
+   ],
+   [
+    38.2,
+    38.95,
+    55.5,
+    56.25,
+    595,
+    723,
+    1.8,
+    [
+     [
+      39.1,
+      41.2,
+      595,
+      723,
+      1.8
+     ],
+     [
+      42.7,
+      55.65,
+      77,
+      463,
+      1.8
+     ]
+    ]
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "noir.png",
+    "debut": 61.6,
+    "fin": 62.4,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "fin_fr.png",
+    "debut": 62.3,
+    "fin": 71.61,
+    "fondu": 0,
+    "fondu_entree": 0.65
+   }
+  ],
+  "_zooms_note": "entrées / sorties avancées de 0,15 s (QA : l'easing de composer.py atteint le facteur plus tard que l'original) ; étapes séparées par un intervalle = glissement (panoramique), étapes contiguës = saut sec"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "_start": "éditeur d'une question neuve : base 2 « Supabase de Matt », table 9 « Abonnés » (ids.json ; à régénérer si les ids changent)"
+}

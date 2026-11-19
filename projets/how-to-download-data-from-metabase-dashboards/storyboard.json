@@ -1,0 +1,1628 @@
+{
+ "source": "videos_en/014_Debutant_How_to_download_data_from_Metabase_dashboards.mp4",
+ "duree": 49.06,
+ "format": "vertical 1080x1920, 30 i/s, h264, 49,06 s (audio 49,0 s)",
+ "phrases": [
+  {
+   "t": 0.42,
+   "fin": 6.44,
+   "texte_en": "What's up guys, this is Matthew from Metabase, and have you ever built an amazing dashboard and then the users say, can we get this in Excel?",
+   "mots": [
+    [
+     0.42,
+     0.82,
+     "What's"
+    ],
+    [
+     0.82,
+     0.9,
+     "up"
+    ],
+    [
+     0.9,
+     1.18,
+     "guys"
+    ],
+    [
+     1.18,
+     1.38,
+     "this"
+    ],
+    [
+     1.38,
+     1.56,
+     "is"
+    ],
+    [
+     1.56,
+     1.76,
+     "Matthew"
+    ],
+    [
+     1.76,
+     2.0,
+     "from"
+    ],
+    [
+     2.0,
+     2.38,
+     "Metabase"
+    ],
+    [
+     2.38,
+     2.58,
+     "and"
+    ],
+    [
+     2.58,
+     2.72,
+     "have"
+    ],
+    [
+     2.72,
+     2.82,
+     "you"
+    ],
+    [
+     2.82,
+     2.98,
+     "ever"
+    ],
+    [
+     2.98,
+     3.16,
+     "built"
+    ],
+    [
+     3.16,
+     3.34,
+     "an"
+    ],
+    [
+     3.34,
+     3.72,
+     "amazing"
+    ],
+    [
+     3.72,
+     4.34,
+     "dashboard"
+    ],
+    [
+     4.34,
+     4.8,
+     "and"
+    ],
+    [
+     4.8,
+     4.92,
+     "then"
+    ],
+    [
+     4.92,
+     5.06,
+     "the"
+    ],
+    [
+     5.06,
+     5.26,
+     "users"
+    ],
+    [
+     5.26,
+     5.54,
+     "say"
+    ],
+    [
+     5.54,
+     5.68,
+     "can"
+    ],
+    [
+     5.68,
+     5.76,
+     "we"
+    ],
+    [
+     5.76,
+     5.9,
+     "get"
+    ],
+    [
+     5.9,
+     6.06,
+     "this"
+    ],
+    [
+     6.06,
+     6.18,
+     "in"
+    ],
+    [
+     6.18,
+     6.44,
+     "Excel?"
+    ]
+   ],
+   "i": 1
+  },
+  {
+   "t": 6.94,
+   "fin": 9.68,
+   "texte_en": "It's the worst, but I'm gonna show you how they can get it in Excel.",
+   "mots": [
+    [
+     6.94,
+     7.2,
+     "It's"
+    ],
+    [
+     7.2,
+     7.32,
+     "the"
+    ],
+    [
+     7.32,
+     7.52,
+     "worst"
+    ],
+    [
+     7.52,
+     7.8,
+     "but"
+    ],
+    [
+     7.8,
+     7.96,
+     "I'm"
+    ],
+    [
+     7.96,
+     8.04,
+     "gonna"
+    ],
+    [
+     8.04,
+     8.26,
+     "show"
+    ],
+    [
+     8.26,
+     8.46,
+     "you"
+    ],
+    [
+     8.46,
+     8.76,
+     "how"
+    ],
+    [
+     8.76,
+     8.9,
+     "they"
+    ],
+    [
+     8.9,
+     9.02,
+     "can"
+    ],
+    [
+     9.02,
+     9.16,
+     "get"
+    ],
+    [
+     9.16,
+     9.26,
+     "it"
+    ],
+    [
+     9.26,
+     9.34,
+     "in"
+    ],
+    [
+     9.34,
+     9.68,
+     "Excel."
+    ]
+   ],
+   "i": 2
+  },
+  {
+   "t": 10.62,
+   "fin": 18.0,
+   "texte_en": "Here I'm looking at our example e-commerce dashboard, and if I come over here to a question, I can click on the ellipsis and say download results,",
+   "mots": [
+    [
+     10.62,
+     11.02,
+     "Here"
+    ],
+    [
+     11.02,
+     11.32,
+     "I'm"
+    ],
+    [
+     11.32,
+     11.48,
+     "looking"
+    ],
+    [
+     11.48,
+     11.64,
+     "at"
+    ],
+    [
+     11.64,
+     11.74,
+     "our"
+    ],
+    [
+     11.74,
+     12.04,
+     "example"
+    ],
+    [
+     12.04,
+     12.62,
+     "ecommerce"
+    ],
+    [
+     12.62,
+     13.24,
+     "dashboard"
+    ],
+    [
+     13.24,
+     13.7,
+     "and"
+    ],
+    [
+     13.7,
+     13.82,
+     "if"
+    ],
+    [
+     13.82,
+     13.92,
+     "I"
+    ],
+    [
+     13.92,
+     14.06,
+     "come"
+    ],
+    [
+     14.06,
+     14.24,
+     "over"
+    ],
+    [
+     14.24,
+     14.4,
+     "here"
+    ],
+    [
+     14.4,
+     14.52,
+     "to"
+    ],
+    [
+     14.52,
+     14.66,
+     "a"
+    ],
+    [
+     14.66,
+     15.04,
+     "question"
+    ],
+    [
+     15.04,
+     15.44,
+     "I"
+    ],
+    [
+     15.44,
+     15.56,
+     "can"
+    ],
+    [
+     15.56,
+     15.76,
+     "click"
+    ],
+    [
+     15.76,
+     15.9,
+     "on"
+    ],
+    [
+     15.9,
+     16.06,
+     "the"
+    ],
+    [
+     16.06,
+     16.58,
+     "ellipsis"
+    ],
+    [
+     16.58,
+     16.9,
+     "and"
+    ],
+    [
+     16.9,
+     17.16,
+     "say"
+    ],
+    [
+     17.16,
+     17.58,
+     "download"
+    ],
+    [
+     17.58,
+     18.0,
+     "results"
+    ]
+   ],
+   "i": 3
+  },
+  {
+   "t": 18.0,
+   "fin": 25.72,
+   "texte_en": "and we can download as a CSV, Excel, JSON, PNG. You can keep the results formatted or unformatted, and click download.",
+   "mots": [
+    [
+     18.0,
+     18.54,
+     "and"
+    ],
+    [
+     18.54,
+     18.64,
+     "we"
+    ],
+    [
+     18.64,
+     18.76,
+     "can"
+    ],
+    [
+     18.76,
+     19.04,
+     "download"
+    ],
+    [
+     19.04,
+     19.24,
+     "as"
+    ],
+    [
+     19.24,
+     19.4,
+     "a"
+    ],
+    [
+     19.4,
+     19.66,
+     "CSV"
+    ],
+    [
+     19.66,
+     20.04,
+     "and"
+    ],
+    [
+     20.04,
+     20.48,
+     "Excel"
+    ],
+    [
+     20.48,
+     21.02,
+     "JSON"
+    ],
+    [
+     21.02,
+     21.48,
+     "PNG"
+    ],
+    [
+     21.48,
+     22.16,
+     "you"
+    ],
+    [
+     22.16,
+     22.3,
+     "can"
+    ],
+    [
+     22.3,
+     22.46,
+     "keep"
+    ],
+    [
+     22.46,
+     22.6,
+     "the"
+    ],
+    [
+     22.6,
+     22.86,
+     "results"
+    ],
+    [
+     22.86,
+     23.36,
+     "formatted"
+    ],
+    [
+     23.36,
+     23.82,
+     "or"
+    ],
+    [
+     23.82,
+     24.62,
+     "unformatted"
+    ],
+    [
+     24.62,
+     24.96,
+     "and"
+    ],
+    [
+     24.96,
+     25.26,
+     "click"
+    ],
+    [
+     25.26,
+     25.72,
+     "download."
+    ]
+   ],
+   "i": 4
+  },
+  {
+   "t": 26.18,
+   "fin": 33.42,
+   "texte_en": "But a really cool feature that just came out in v51 is, if we go to a pivot table, I can click on the ellipsis, download results,",
+   "mots": [
+    [
+     26.18,
+     26.36,
+     "But"
+    ],
+    [
+     26.36,
+     26.46,
+     "a"
+    ],
+    [
+     26.46,
+     26.72,
+     "really"
+    ],
+    [
+     26.72,
+     26.98,
+     "cool"
+    ],
+    [
+     26.98,
+     27.26,
+     "feature"
+    ],
+    [
+     27.26,
+     27.5,
+     "that"
+    ],
+    [
+     27.5,
+     27.66,
+     "just"
+    ],
+    [
+     27.66,
+     27.86,
+     "came"
+    ],
+    [
+     27.86,
+     28.04,
+     "out"
+    ],
+    [
+     28.04,
+     28.16,
+     "in"
+    ],
+    [
+     28.16,
+     28.78,
+     "v51"
+    ],
+    [
+     28.78,
+     29.4,
+     "is"
+    ],
+    [
+     29.4,
+     29.54,
+     "if"
+    ],
+    [
+     29.54,
+     29.68,
+     "we"
+    ],
+    [
+     29.68,
+     29.84,
+     "go"
+    ],
+    [
+     29.84,
+     29.98,
+     "to"
+    ],
+    [
+     29.98,
+     30.12,
+     "a"
+    ],
+    [
+     30.12,
+     30.34,
+     "pivot"
+    ],
+    [
+     30.34,
+     30.76,
+     "table"
+    ],
+    [
+     30.76,
+     31.24,
+     "I"
+    ],
+    [
+     31.24,
+     31.42,
+     "can"
+    ],
+    [
+     31.42,
+     31.6,
+     "click"
+    ],
+    [
+     31.6,
+     31.76,
+     "on"
+    ],
+    [
+     31.76,
+     31.88,
+     "the"
+    ],
+    [
+     31.88,
+     32.34,
+     "ellipsis"
+    ],
+    [
+     32.34,
+     32.92,
+     "download"
+    ],
+    [
+     32.92,
+     33.42,
+     "results"
+    ]
+   ],
+   "i": 5,
+   "note": "« v51 » = Metabase v0.51 (nouveauté : case « Keep data pivoted »). L'original dit « v51 » tel quel."
+  },
+  {
+   "t": 33.42,
+   "fin": 44.94,
+   "texte_en": "you can download as a CSV, Excel, JSON, formatted, unformatted, but we have this new checkbox to keep data pivoted so your users can download the results pivoted, keeping everybody happy.",
+   "mots": [
+    [
+     33.42,
+     33.76,
+     "you"
+    ],
+    [
+     33.76,
+     33.88,
+     "can"
+    ],
+    [
+     33.88,
+     34.14,
+     "download"
+    ],
+    [
+     34.14,
+     34.36,
+     "as"
+    ],
+    [
+     34.36,
+     34.5,
+     "a"
+    ],
+    [
+     34.5,
+     34.78,
+     "CSV,"
+    ],
+    [
+     35.1,
+     35.42,
+     "Excel,"
+    ],
+    [
+     35.62,
+     35.94,
+     "JSON"
+    ],
+    [
+     35.94,
+     36.54,
+     "formatted,"
+    ],
+    [
+     36.8,
+     37.36,
+     "unformatted"
+    ],
+    [
+     37.36,
+     37.86,
+     "but"
+    ],
+    [
+     37.86,
+     37.98,
+     "we"
+    ],
+    [
+     37.98,
+     38.1,
+     "have"
+    ],
+    [
+     38.1,
+     38.22,
+     "this"
+    ],
+    [
+     38.22,
+     38.42,
+     "new"
+    ],
+    [
+     38.42,
+     38.84,
+     "checkbox"
+    ],
+    [
+     38.84,
+     39.16,
+     "to"
+    ],
+    [
+     39.16,
+     39.38,
+     "keep"
+    ],
+    [
+     39.38,
+     39.76,
+     "data"
+    ],
+    [
+     39.76,
+     40.26,
+     "pivoted"
+    ],
+    [
+     40.26,
+     40.88,
+     "so"
+    ],
+    [
+     40.88,
+     41.06,
+     "your"
+    ],
+    [
+     41.06,
+     41.38,
+     "users"
+    ],
+    [
+     41.38,
+     41.68,
+     "can"
+    ],
+    [
+     41.68,
+     42.1,
+     "download"
+    ],
+    [
+     42.1,
+     42.5,
+     "the"
+    ],
+    [
+     42.5,
+     42.86,
+     "results"
+    ],
+    [
+     42.86,
+     43.68,
+     "pivoted"
+    ],
+    [
+     43.68,
+     44.06,
+     "keeping"
+    ],
+    [
+     44.06,
+     44.44,
+     "everybody"
+    ],
+    [
+     44.44,
+     44.94,
+     "happy."
+    ]
+   ],
+   "i": 6
+  },
+  {
+   "t": 45.28,
+   "fin": 45.5,
+   "texte_en": "Cheers!",
+   "mots": [
+    [
+     45.28,
+     45.5,
+     "Cheers!"
+    ]
+   ],
+   "i": 7
+  }
+ ],
+ "zooms": [
+  [
+   14.65,
+   16.0,
+   25.9,
+   27.3,
+   983,
+   195,
+   2.777,
+   {
+    "pan": [
+     [
+      17.95,
+      19.0,
+      983,
+      266
+     ],
+     [
+      23.35,
+      24.4,
+      983,
+      383
+     ]
+    ]
+   }
+  ],
+  [
+   30.65,
+   32.0,
+   42.25,
+   43.6,
+   983,
+   668,
+   2.777,
+   {
+    "pan": [
+     [
+      38.03,
+      39.0,
+      983,
+      836
+     ]
+    ]
+   }
+  ]
+ ],
+ "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur, {pan:[[t1,t2,cx,cy]]}] ; (cx,cy) = POINT FIXE en px CSS de la page (origine = coin haut-gauche de la fenêtre, 1 px de cadre = 1 px CSS à ±10 %) ; cx=983 = bord droit de la fenêtre, qui reste en place ; à utiliser avec montage.zoom_point_fixe=true. Entrées/sorties rapides (montage.zoom_courbe:'sortie'). detecter_zooms.py non utilisé (short) : SIFT sur images à 10 i/s contre l'image de référence de la fenêtre à 12,0 s.",
+ "zooms_mesure_brute": [
+  {
+   "zoom": 1,
+   "facteur_entree": [
+    [
+     14.6,
+     1.0
+    ],
+    [
+     14.7,
+     1.119
+    ],
+    [
+     14.8,
+     1.558
+    ],
+    [
+     14.9,
+     1.953
+    ],
+    [
+     15.0,
+     2.241
+    ],
+    [
+     15.2,
+     2.56
+    ],
+    [
+     15.5,
+     2.722
+    ],
+    [
+     16.0,
+     2.771
+    ],
+    [
+     17.0,
+     2.777
+    ]
+   ],
+   "facteur_sortie": [
+    [
+     25.8,
+     2.777
+    ],
+    [
+     25.9,
+     2.746
+    ],
+    [
+     26.0,
+     2.372
+    ],
+    [
+     26.1,
+     1.943
+    ],
+    [
+     26.2,
+     1.622
+    ],
+    [
+     26.4,
+     1.253
+    ],
+    [
+     26.6,
+     1.101
+    ],
+    [
+     26.8,
+     1.04
+    ],
+    [
+     27.1,
+     1.01
+    ],
+    [
+     27.5,
+     1.002
+    ]
+   ],
+   "point_fixe_cadre_px": [
+    1033,
+    349
+   ],
+   "pans_point_fixe_y_cadre": [
+    [
+     17.95,
+     19.0,
+     349,
+     420
+    ],
+    [
+     23.35,
+     24.4,
+     422,
+     537
+    ]
+   ]
+  },
+  {
+   "zoom": 2,
+   "facteur_entree": [
+    [
+     30.6,
+     1.0
+    ],
+    [
+     30.7,
+     1.186
+    ],
+    [
+     30.8,
+     1.629
+    ],
+    [
+     30.9,
+     2.008
+    ],
+    [
+     31.0,
+     2.279
+    ],
+    [
+     31.2,
+     2.577
+    ],
+    [
+     31.5,
+     2.727
+    ],
+    [
+     32.0,
+     2.771
+    ]
+   ],
+   "facteur_sortie": [
+    [
+     42.2,
+     2.777
+    ],
+    [
+     42.3,
+     2.77
+    ],
+    [
+     42.4,
+     2.445
+    ],
+    [
+     42.5,
+     2.012
+    ],
+    [
+     42.6,
+     1.668
+    ],
+    [
+     42.8,
+     1.273
+    ],
+    [
+     43.0,
+     1.109
+    ],
+    [
+     43.2,
+     1.043
+    ],
+    [
+     43.5,
+     1.011
+    ]
+   ],
+   "point_fixe_cadre_px": [
+    1033,
+    822
+   ],
+   "pans_point_fixe_y_cadre": [
+    [
+     38.03,
+     39.0,
+     822,
+     990
+    ]
+   ]
+  }
+ ],
+ "centres_fenetre": [],
+ "fondus": [
+  [
+   10.15,
+   10.5
+  ],
+  [
+   46.1,
+   46.6
+  ]
+ ],
+ "fenetre_ref": [
+  50,
+  154,
+  982,
+  1612
+ ],
+ "geometrie": {
+  "cadre": [
+   1080,
+   1920
+  ],
+  "fenetre_px_cadre": {
+   "x": 50,
+   "y": 154,
+   "largeur": 982,
+   "hauteur": 1612,
+   "rapport_l_sur_h": 0.609,
+   "bord_droit": 1032,
+   "bord_bas": 1766,
+   "coins": "arrondis (~16 px) + ombre portée sombre (~12 px) sur le fond"
+  },
+  "sans_barre_navigateur": "IDENTIQUE : ni onglets ni barre d'URL ; le haut de la fenêtre est directement la barre Metabase (hamburger, logo, fil « Examples », champ Search, bouton « + New », roue dentée) : fenetre_haut = 154 pour la fenêtre entière, chrome_ui_px = 0",
+  "fond_uni": "#4F9CE2 (79,156,226) derrière la fenêtre ; ombre autour à ~(51,103,153)",
+  "viewport_css_estime": {
+   "largeur": 982,
+   "hauteur": 1612,
+   "echelle_px_cadre_par_px_css": 1.0,
+   "incertitude": "±10 % : échelle estimée d'après des éléments à taille fixe (champs de filtre hauts de 36 px, bouton « + New » de 32 px, capitale du texte courant ≈ 10 px = police 14 px) ; contraintes : 4 cartes par rangée => largeur >= 752 px CSS (sinon une seule colonne) ; grille 24 colonnes"
+  },
+  "grille_cartes": "4 cartes scalaires de 6 colonnes ; rangée 2 : « Revenue goal for this qua… » (6 col.) + « Revenue and orders over time » (18 col.) ; rangée 3 : tableau croisé pleine largeur ; rangée 4 : « Value of orders over time (before taxes) » pleine largeur",
+  "version_metabase_filmee": "≈ 0.51/0.52 (« v51 » dit par le présentateur) : fil d'Ariane « Examples », champ Search large ; popover Download avec pastilles .csv .xlsx .json .png ; 0.65.6.1 à adapter (PROCEDURE §3 bis)"
+ },
+ "camera": [
+  {
+   "id": "C0",
+   "t_debut": 0.0,
+   "t_fin": 10.15,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre vertical (homme barbu, casque, hoodie gris, fond bleu cyan dégradé), sans interface ; sous-titres mot à mot centrés"
+  },
+  {
+   "id": "C1",
+   "t_debut": 10.15,
+   "t_fin": 10.5,
+   "type": "fondu_enchaine",
+   "description": "Fondu enchaîné face cam -> fenêtre Metabase (mélange ~50 % à 10,3 s) ; la bulle ronde de face cam apparaît pendant ce fondu ; le curseur est déjà visible sur la carte « Number of orders per month » (10,2 s)"
+  },
+  {
+   "id": "C2",
+   "t_debut": 10.5,
+   "t_fin": 14.65,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "description": "Plan large : toute la fenêtre portrait sur fond bleu uni #4F9CE2, tableau de bord « E-commerce insights » onglet Overview"
+  },
+  {
+   "id": "Z1",
+   "t_debut": 14.65,
+   "t_fin": 27.3,
+   "type": "zoom",
+   "facteur": 2.777,
+   "description": "Zoom ×2,777 avec POINT FIXE sur le bord droit de la fenêtre (le bord droit reste en place, ≈50 px de fond bleu visibles à droite) ; entrée 14,65-16,0 s (rapide puis ralenti : 90 % fait à 15,2 s) ; 2 panoramiques verticaux pendant le palier (le point fixe descend) ; sortie 25,9-27,3 s (rapide : 1,16 à 26,5 s)"
+  },
+  {
+   "id": "C3",
+   "t_debut": 27.3,
+   "t_fin": 30.65,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "description": "Plan large ; le curseur reste à ~(0,85 ; 0,26) puis glisse vers l'ellipse de la carte tableau croisé"
+  },
+  {
+   "id": "Z2",
+   "t_debut": 30.65,
+   "t_fin": 43.6,
+   "type": "zoom",
+   "facteur": 2.777,
+   "description": "Zoom ×2,777, même point fixe (bord droit) ; entrée 30,65-32,0 s (point fixe à y=668 CSS) ; 1 panoramique vertical 38,03-39,0 s ; sortie 42,25-43,6 s"
+  },
+  {
+   "id": "C4",
+   "t_debut": 43.6,
+   "t_fin": 46.1,
+   "type": "plan_fixe",
+   "zoom": 1.0,
+   "description": "Plan large : popover « Download » de la carte tableau croisé resté ouvert, curseur sur le bouton Download ; le présentateur salue de la main dans la bulle (45,25-45,75 s)"
+  },
+  {
+   "id": "C5",
+   "t_debut": 46.1,
+   "t_fin": 46.6,
+   "type": "fondu_vers_fond_clair",
+   "description": "Tout (fenêtre, bulle, sous-titres) fond vers le fond uni clair #EEF4FA"
+  },
+  {
+   "id": "C6",
+   "t_debut": 46.6,
+   "t_fin": 49.06,
+   "type": "carte_fin_logo",
+   "description": "Fond #EEF4FA + logo Metabase en points, centré (540, 960) ; apparaît à 46,6 s en petits points clairs qui grossissent et foncent jusqu'à 47,4 s, puis fixe jusqu'à la fin"
+  }
+ ],
+ "hors_metabase": [
+  {
+   "type": "face_cam_plein_cadre",
+   "t_debut": 0.0,
+   "t_fin": 10.15,
+   "note": "fondu vers l'écran 10,15-10,5 s ; PAS de carte titre : la vidéo démarre directement sur la face cam, parole à 0,42 s"
+  },
+  {
+   "type": "sous_titres_incrustes",
+   "t_debut": 0.5,
+   "t_fin": 45.8,
+   "style": "UN MOT À LA FOIS, police sans-serif humaniste grasse (type Lato Bold/Black ~100 px), texte bleu #4F9CE2 (82,157,225) avec contour noir épais et légère ombre, casse comme prononcé (« what's », « Matthew », « CSV », « JSON », « PNG », « v51 »)",
+   "position": "face cam : centré x=540, ligne de base y≈1690 ; sur l'écran (après 10,5 s) : centré x≈700, ligne de base y≈1720, à droite de la bulle ; ne suit pas le zoom caméra ; disparaît avant le fondu final (absent à 45,9 s)",
+   "mots": "un mot à l'instant de départ Whisper de chaque mot (transcription_en.json), précision ±0,125 s ; vides pendant les pauses (≈ 6,5-6,9 s, 9,7-10,6 s)"
+  },
+  {
+   "type": "bulle_face_cam",
+   "t_debut": 10.2,
+   "t_fin": 46.5,
+   "geometrie": "disque centré (240, 1680), diamètre ≈ 375 px (x 52-427, y 1495-1865), mord sur le coin bas-gauche de la fenêtre (qui finit à y=1766), liseré clair + ombre ; apparaît dans le fondu 10,2-10,5 s, disparaît dans le fondu final 46,1-46,5 s"
+  },
+  {
+   "type": "carte_fin_logo",
+   "t_debut": 46.1,
+   "t_fin": 49.06,
+   "fond": "#EEF4FA (238,244,250)",
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "motif_note": "relevé sur l'image 48,9 s : 6 rangées de 5 colonnes ; rangées 0 et 5 = 1 point central clair ; 'x' = point FONCÉ #4F9CE2, 'o' = point CLAIR (194,216,240) ; identique au motif de la vidéo 010",
+   "pas": 62.5,
+   "rayon": 22,
+   "centre": [
+    540,
+    960
+   ],
+   "apparition": "fondu de tout le contenu vers le fond 46,1-46,6 s ; logo : points clairs minuscules à 46,6 s qui grossissent (rayon ≈ 8 -> 22) jusqu'à 47,3 s, points 'x' qui foncent entre 46,9 et 47,4 s ; fixe de 47,4 à 49,06 s"
+  }
+ ],
+ "actions": [
+  {
+   "t": 10.2,
+   "t_arrivee": 10.2,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "carte scalaire « Number of orders per month » (3e des 4 cartes de la rangée « Overall business health ») : le curseur y repose, les icônes « i » et « … » de la carte apparaissent au survol",
+   "pos_fenetre": [
+    0.58,
+    0.21
+   ],
+   "ecran": "Tableau de bord E-commerce insights, plan large",
+   "phrase": 3,
+   "note": "curseur flèche immobile ~10,2-13,4 s (bouge à peine) pendant « Here I'm looking at our example e-commerce dashboard »"
+  },
+  {
+   "t": 13.5,
+   "t_arrivee": 13.5,
+   "t_clic": null,
+   "type": "deplacement",
+   "cible": "le curseur glisse vers la droite et le haut jusqu'à l'ellipse « … » de la carte « Revenue and orders over time » (point de départ de la caméra à 14,65 s)",
+   "pos_fenetre": [
+    0.64,
+    0.245
+   ],
+   "ecran": "Plan large puis début du zoom (14,65 s)",
+   "phrase": 3,
+   "note": "positions : 13,75 s (0,64 ; 0,245), 14,0 s (0,73 ; 0,27), 14,25 s (0,86 ; 0,27), 14,5 s (0,92 ; 0,27), arrivée sur l'ellipse 14,9 s ; le zoom démarre pendant ce trajet"
+  },
+  {
+   "t": 14.9,
+   "t_arrivee": 14.9,
+   "t_clic": 15.15,
+   "type": "clic",
+   "cible": "ellipse « … » (3 points) en haut à droite de la carte « Revenue and orders over time » (graphique mixte barres + courbe Revenue / Number of orders), à côté de l'icône « i »",
+   "pos_fenetre": [
+    0.955,
+    0.257
+   ],
+   "pos_css": [
+    938,
+    413
+   ],
+   "ecran": "Zoom ×2,777 : on voit le bord droit de la fenêtre, la carte « Unique customers per m… » au-dessus, la carte combo en dessous",
+   "phrase": 3,
+   "note": "menu ouvert (Edit question / Download results) vu à 15,2 s, absent à 15,1 s ; le clic PRÉCÈDE la parole « click on the ellipsis » (15,56-16,06 s)"
+  },
+  {
+   "t": 16.5,
+   "t_arrivee": 16.5,
+   "t_clic": 16.95,
+   "type": "clic",
+   "cible": "entrée « Download results » (2e entrée, icône nuage, sous « Edit question ») du menu de la carte « Revenue and orders over time » ; le curseur passe en main et l'entrée est surlignée dès 16,5 s",
+   "pos_fenetre": [
+    0.879,
+    0.305
+   ],
+   "pos_css": [
+    863,
+    492
+   ],
+   "ecran": "Menu « Edit question / Download results » ouvert",
+   "phrase": 3,
+   "note": "popover « Download » vu à 17,0 s (absent à 16,9 s) ; parole « say download results » 16,9-18,0 s ; le curseur reste en main (pointeur) sur le popover jusqu'à ~17,5 s"
+  },
+  {
+   "t": 17.0,
+   "t_arrivee": 17.0,
+   "t_clic": null,
+   "type": "popover",
+   "cible": "popover « Download » sous la carte : titre « Download », pastilles de format .csv (sélectionnée, bleu foncé) .xlsx .json .png, boutons radio « Formatted » (coché) / « Unformatted », texte « E.g. September 6, 2024 or $187.50, like in Metabase », gros bouton bleu « Download » avec icône nuage. Pas de case « Keep data pivoted » sur cette carte.",
+   "pos_fenetre": null,
+   "positions_css": {
+    "csv": [
+     718,
+     489
+    ],
+    "xlsx": [
+     785,
+     489
+    ],
+    "json": [
+     846,
+     489
+    ],
+    "png": [
+     906,
+     489
+    ],
+    "Formatted_radio": [
+     708,
+     528
+    ],
+    "Unformatted_radio": [
+     810,
+     528
+    ],
+    "bouton_Download": [
+     812,
+     603
+    ]
+   },
+   "ecran": "Popover ouvert (premier plan, zoom ×2,777)",
+   "phrase": 4,
+   "note": "l'état par défaut (csv + Formatted) ne change JAMAIS pendant toute la séquence : aucun clic sur les options"
+  },
+  {
+   "t": 17.0,
+   "t_arrivee": 17.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "le curseur erre dans le popover, SANS cliquer : 17,0-17,5 s main sur la pastille .json / « Unformatted » ; 17,75-19,75 s flèche sur le libellé « Formatted » ; 20,0-21,5 s balayage gauche->droite sous les pastilles (Formatted -> Unformatted -> bord droit) pendant « CSV, Excel, JSON, PNG » ; 21,75-22,25 s au bord droit près de la pastille .png ; 22,5-23,5 s sur « Formatted » ; 23,75-24,5 s sur « Unformatted »",
+   "ecran": "Popover Download ouvert",
+   "phrase": 4,
+   "note": "synchro utile à garder : « formatted » (22,86 s) avec le curseur sur Formatted (22,5-23,5 s), « unformatted » (23,82 s) avec le curseur sur Unformatted (23,75-24,5 s)"
+  },
+  {
+   "t": 24.75,
+   "t_arrivee": 24.75,
+   "t_clic": 25.85,
+   "type": "clic",
+   "cible": "bouton bleu « Download » du popover (pleine largeur) ; le curseur arrive dessus à 24,75 s (bouton plus clair au survol dès 24,8 s), reste immobile sur son bord bas ~1,1 s",
+   "pos_fenetre": null,
+   "pos_css": [
+    812,
+    603
+   ],
+   "ecran": "Popover Download, zoom ×2,777, après 2e panoramique",
+   "phrase": 4,
+   "note": "aucun retour visuel du clic (pas de spinner, bouton inchangé) ; clic estimé à 25,85 s = fin de « download. » (25,26-25,9 s), à l'instant où la caméra commence à dézoomer (25,9 s) ; hypothèse alternative 24,9 s (« click » 24,96 s) écartée car le popover reste ouvert jusqu'à 26,7 s sans état de chargement"
+  },
+  {
+   "t": 26.7,
+   "t_arrivee": 26.7,
+   "t_clic": null,
+   "type": "apres_download",
+   "cible": "le popover disparaît (entre 26,6 et 26,7 s, pendant le dézoom) ; AUCUN toast, AUCUNE bulle de téléchargement, AUCUN message",
+   "ecran": "Dézoom 25,9-27,3 s puis plan large",
+   "phrase": 5,
+   "note": "le curseur remonte à ~(0,85 ; 0,26) (près de l'ellipse de la carte combo) et y reste 27,3-29,0 s"
+  },
+  {
+   "t": 28.0,
+   "t_arrivee": 28.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "curseur sur le graphique « Revenue and orders over time » ; infobulle sombre (Revenue / Number of orders, mois Oct 2024) visible à 29,75 s sur une barre",
+   "pos_fenetre": [
+    0.88,
+    0.29
+   ],
+   "ecran": "Plan large",
+   "phrase": 5,
+   "note": "positions : 27,5 s (0,85 ; 0,26) ; 29,5 s (0,88 ; 0,29) ; 29,75 s infobulle ; 30,0 s (0,93 ; 0,33) ; 30,25 s (0,94 ; 0,37) : le curseur descend vers la carte tableau croisé"
+  },
+  {
+   "t": 30.5,
+   "t_arrivee": 30.5,
+   "t_clic": 30.95,
+   "type": "clic",
+   "cible": "ellipse « … » en haut à droite de la carte tableau croisé « Orders according to sources per quarter » (juste à droite de l'icône « i », au-dessus de la colonne « Organic »), curseur main",
+   "pos_fenetre": [
+    0.955,
+    0.389
+   ],
+   "pos_css": [
+    938,
+    627
+   ],
+   "ecran": "Plan large puis zoom ×2,777 (entrée 30,65-32,0 s)",
+   "phrase": 5,
+   "note": "menu ouvert vu à 31,0 s (absent à 30,9 s) ; le clic précède « I can click on the ellipsis » (31,24-31,9 s)"
+  },
+  {
+   "t": 32.0,
+   "t_arrivee": 32.0,
+   "t_clic": 32.55,
+   "type": "clic",
+   "cible": "entrée « Download results » (2e entrée) du menu de la carte « Orders according to sources per quarter » ; surlignée dès 32,0 s, main",
+   "pos_fenetre": [
+    0.879,
+    0.57
+   ],
+   "pos_css": [
+    863,
+    700
+   ],
+   "ecran": "Menu « Edit question / Download results »",
+   "phrase": 5,
+   "note": "popover vu à 32,6 s (absent à 32,5 s) ; parole « download results » 32,34-33,42 s"
+  },
+  {
+   "t": 32.6,
+   "t_arrivee": 32.6,
+   "t_clic": null,
+   "type": "popover",
+   "cible": "même popover « Download » mais AVEC la case « Keep data pivoted » DÉJÀ COCHÉE (carré bleu avec coche) entre le texte « E.g. September 6, 2024… » et le bouton Download ; csv et Formatted sélectionnés",
+   "positions_css": {
+    "csv": [
+     726,
+     703
+    ],
+    "xlsx": [
+     786,
+     703
+    ],
+    "json": [
+     846,
+     703
+    ],
+    "Formatted_radio": [
+     708,
+     742
+    ],
+    "Unformatted_radio": [
+     809,
+     742
+    ],
+    "case_Keep_data_pivoted": [
+     708,
+     809
+    ],
+    "bouton_Download": [
+     813,
+     852
+    ]
+   },
+   "ecran": "Popover Download de la carte tableau croisé",
+   "phrase": 6,
+   "note": "la case n'est JAMAIS cliquée : elle est cochée par défaut et le restera"
+  },
+  {
+   "t": 33.0,
+   "t_arrivee": 33.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "le curseur (flèche) reste immobile au sommet du popover, entre les pastilles .xlsx/.json (≈ (0,88 du popover)), de 33,0 à 37,75 s ; main sur .json à 32,5-32,75 s au sortir du menu",
+   "ecran": "Popover ouvert",
+   "phrase": 6,
+   "note": "pas de clic ; pendant la parole « CSV, Excel, JSON, formatted, unformatted » (34,5-37,4 s)"
+  },
+  {
+   "t": 38.0,
+   "t_arrivee": 38.4,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "le curseur descend en passant sur « Unformatted »/« Keep data pivoted » (38,0-38,25 s) et se pose sur le bouton « Download » dès 38,4 s ; il y reste jusqu'à la fin (46,1 s), bouton plus clair (survol) ; PAS de clic sur Download, PAS de clic sur la case",
+   "pos_css": [
+    813,
+    852
+   ],
+   "ecran": "Popover ouvert, panoramique 38,03-39,0 s",
+   "phrase": 6,
+   "note": "le popover reste OUVERT de 32,6 s jusqu'à la fin (le fondu final) : aucun téléchargement montré ; parole « new checkbox » 38,22-38,84 s"
+  },
+  {
+   "t": 42.25,
+   "t_arrivee": 42.25,
+   "t_clic": null,
+   "type": "camera",
+   "cible": "dézoom 42,25-43,6 s puis plan large fixe jusqu'à 46,1 s : popover toujours ouvert sur la carte tableau croisé, curseur sur le bouton Download (≈ (0,80 ; 0,48) de la fenêtre au plan large)",
+   "ecran": "Plan large",
+   "phrase": 6,
+   "note": "le présentateur fait un signe de la main dans la bulle à 45,25-45,75 s (« Cheers! »)"
+  }
+ ],
+ "ecran_apres_download": "Carte 1 : aucun toast, aucune bulle de téléchargement du navigateur, aucun message ; le popover disparaît 0,85 s après le clic (26,7 s). Carte tableau croisé : le bouton Download n'est PAS cliqué, le popover reste ouvert jusqu'au fondu final",
+ "options_choisies": {
+  "carte_1": "« Revenue and orders over time » : .csv + Formatted (valeurs par défaut, jamais modifiées) ; clic sur Download à 25,85 s",
+  "carte_2": "« Orders according to sources per quarter » (tableau croisé) : .csv + Formatted + « Keep data pivoted » COCHÉ PAR DÉFAUT (non cliqué) ; Download non cliqué"
+ },
+ "dashboard": {
+  "titre": "E-commerce insights",
+  "collection_fil_ariane": "Examples",
+  "onglets": [
+   "Overview (actif)",
+   "Portfolio performance",
+   "Demographics"
+  ],
+  "filtres": [
+   "Vendor (icône T)",
+   "Date Range (icône calendrier)",
+   "Category (icône T)",
+   "Location (icône épingle)"
+  ],
+  "icones_entete_dashboard": "crayon, export, horloge, signet, « i », « … » (en haut à droite du titre)",
+  "titre_section": "Overall business health",
+  "cartes_dans_l_ordre": [
+   {
+    "titre": "Revenue per quarter",
+    "type": "scalaire",
+    "valeur": "132.6k",
+    "sous": "Q3 2024",
+    "variation": "flèche verte haut 7.06% • vs. previous quarter"
+   },
+   {
+    "titre": "Discount given per quarter",
+    "type": "scalaire",
+    "valeur": "$658.31",
+    "sous": "Q3 2024",
+    "variation": "flèche rouge bas 6.87% • vs. previous quarter"
+   },
+   {
+    "titre": "Number of orders per mo… (tronqué)",
+    "type": "scalaire",
+    "valeur": "2,857",
+    "sous": "Oct 2024",
+    "variation": "flèche verte haut 12.7% • vs. previous month: 2.5k"
+   },
+   {
+    "titre": "Unique customers per m… (tronqué)",
+    "type": "scalaire",
+    "valeur": "68",
+    "sous": "Oct 2024",
+    "variation": "flèche verte haut 9.68% • vs. previous month: 62"
+   },
+   {
+    "titre": "Revenue goal for this qua… (tronqué)",
+    "type": "progression",
+    "valeur": "$142,402.93",
+    "barre": "verte, 0 à gauche, « Goal $250,000.00 » à droite, petit triangle au-dessus de la valeur"
+   },
+   {
+    "titre": "Revenue and orders over time",
+    "type": "barres (Number of orders, violet) + courbe (Revenue, verte)",
+    "legende": "Revenue (vert), Number of orders (violet)",
+    "axe_gauche": "0 à 50,000",
+    "axe_droit": "0 à 4,000 (1,000 / 2,000 / 3,000 / 4,000)",
+    "axe_x": "January 2023, April 2023, July 2023, January 2024, April 2024, July 2024, October 2024"
+   },
+   {
+    "titre": "Orders according to sources per quarter",
+    "type": "tableau croisé (heatmap rouge -> vert)",
+    "colonnes": [
+     "Created At: Quarter",
+     "Affiliate",
+     "Facebook",
+     "Google",
+     "Organic"
+    ],
+    "lignes_visibles": [
+     [
+      "Q4 2022",
+      "3,379.89",
+      "2,910.58",
+      "3,233.82"
+     ],
+     [
+      "Q1 2023",
+      "6,414.82",
+      "8,212.57",
+      "6,302.38"
+     ],
+     [
+      "Q2 2023",
+      "7,909.77",
+      "9,428.63",
+      "8,266.63"
+     ],
+     [
+      "Q3 2023",
+      "10,897.61",
+      "10,652",
+      "12,211.56"
+     ],
+     [
+      "Q4 2023",
+      "11,310.47",
+      "14,220.55",
+      "13,035.58"
+     ],
+     [
+      "Q1 2024",
+      "18,478.06",
+      "23,037.56",
+      "20,729.7"
+     ],
+     [
+      "Q2 2024",
+      "21,513.83",
+      "25,680.32",
+      "22,949.31"
+     ]
+    ],
+    "note": "colonne Organic coupée à droite (valeurs jamais lisibles) ; 7 lignes visibles, pas de Q3/Q4 2024 sans défilement ; Facebook Q3 2023 affiché « 10,652 » ; « i » et « … » en haut à droite de la carte"
+   },
+   {
+    "titre": "Value of orders over time (before taxes)",
+    "type": "barres empilées par mois",
+    "legende": "Doohickey (violet foncé), Gadget (violet clair), Gizmo (bleu très clair), Widget (bleu)",
+    "axe_y": "Sum of Subtotal, 0 à 50,000 (pas de 10,000)",
+    "axe_x": "January 2023, April 2023, July 2023, October 2023, January 2024, April 2024, July 2024, October 2024",
+    "sommet": "≈ 45,000 (Oct 2024)"
+   }
+  ]
+ },
+ "notes_pour_l_orchestrateur": [
+  "Aucune saisie : survols et 3 types de clics (ellipse, entrée « Download results », bouton Download). Le seul clic sur Download est celui de la carte 1 (25,85 s).",
+  "Sur le tableau croisé, la case « Keep data pivoted » est cochée par défaut et jamais cliquée : vérifier l'état par défaut sur 0.65.",
+  "Les clics sur l'ellipse et sur « Download results » PRÉCÈDENT de 0,4 à 1 s les mots correspondants.",
+  "Panoramiques = caméra qui suit le popover vers le bas : 17,95-19,0 s (+71 px CSS), 23,35-24,4 s (+117 px), 38,03-39,0 s (+168 px).",
+  "Clics relevés à 4 i/s (±0,125 s) puis affinés à 10 i/s (±0,05 s) pour 15,15 / 16,95 / 30,95 / 32,55 ; clic de 25,85 s déduit (pas de retour visuel)."
+ ],
+ "changements_ecran": [
+  10.15,
+  10.5,
+  15.2,
+  17.0,
+  25.9,
+  26.7,
+  27.3,
+  30.65,
+  31.0,
+  32.6,
+  42.25,
+  43.6,
+  46.1,
+  46.6
+ ],
+ "etat_initial": "Tableau de bord « E-commerce insights » (collection Examples, onglet Overview) déjà ouvert, sans défilement ; aucun menu ouvert ; curseur sur la carte « Number of orders per month » dès 10,2 s"
+}

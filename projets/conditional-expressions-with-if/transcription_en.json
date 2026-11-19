@@ -1,0 +1,670 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.56,
+   "text": " Spreadsheet users, we heard you.",
+   "words": [
+    [
+     0.0,
+     0.84,
+     " Spreadsheet"
+    ],
+    [
+     0.84,
+     1.18,
+     " users,"
+    ],
+    [
+     1.68,
+     1.9,
+     " we"
+    ],
+    [
+     1.9,
+     2.14,
+     " heard"
+    ],
+    [
+     2.14,
+     2.56,
+     " you."
+    ]
+   ]
+  },
+  {
+   "start": 2.74,
+   "end": 6.42,
+   "text": " You can now use if for conditional custom expression just like in Excel.",
+   "words": [
+    [
+     2.74,
+     2.88,
+     " You"
+    ],
+    [
+     2.88,
+     3.02,
+     " can"
+    ],
+    [
+     3.02,
+     3.26,
+     " now"
+    ],
+    [
+     3.26,
+     3.52,
+     " use"
+    ],
+    [
+     3.52,
+     3.8,
+     " if"
+    ],
+    [
+     3.8,
+     4.08,
+     " for"
+    ],
+    [
+     4.08,
+     4.36,
+     " conditional"
+    ],
+    [
+     4.36,
+     4.74,
+     " custom"
+    ],
+    [
+     4.74,
+     5.18,
+     " expression"
+    ],
+    [
+     5.18,
+     5.82,
+     " just"
+    ],
+    [
+     5.82,
+     6.02,
+     " like"
+    ],
+    [
+     6.02,
+     6.14,
+     " in"
+    ],
+    [
+     6.14,
+     6.42,
+     " Excel."
+    ]
+   ]
+  },
+  {
+   "start": 7.3,
+   "end": 8.64,
+   "text": " Here we have the order is tables,",
+   "words": [
+    [
+     7.3,
+     7.6,
+     " Here"
+    ],
+    [
+     7.6,
+     7.7,
+     " we"
+    ],
+    [
+     7.7,
+     7.86,
+     " have"
+    ],
+    [
+     7.86,
+     8.02,
+     " the"
+    ],
+    [
+     8.02,
+     8.2,
+     " order"
+    ],
+    [
+     8.2,
+     8.38,
+     " is"
+    ],
+    [
+     8.38,
+     8.64,
+     " tables,"
+    ]
+   ]
+  },
+  {
+   "start": 9.02,
+   "end": 11.3,
+   "text": " and let's say we want to know which order have a discount.",
+   "words": [
+    [
+     9.02,
+     9.04,
+     " and"
+    ],
+    [
+     9.04,
+     9.26,
+     " let's"
+    ],
+    [
+     9.26,
+     9.46,
+     " say"
+    ],
+    [
+     9.46,
+     9.64,
+     " we"
+    ],
+    [
+     9.64,
+     9.82,
+     " want"
+    ],
+    [
+     9.82,
+     9.96,
+     " to"
+    ],
+    [
+     9.96,
+     10.12,
+     " know"
+    ],
+    [
+     10.12,
+     10.32,
+     " which"
+    ],
+    [
+     10.32,
+     10.6,
+     " order"
+    ],
+    [
+     10.6,
+     10.82,
+     " have"
+    ],
+    [
+     10.82,
+     10.94,
+     " a"
+    ],
+    [
+     10.94,
+     11.3,
+     " discount."
+    ]
+   ]
+  },
+  {
+   "start": 11.8,
+   "end": 14.56,
+   "text": " We can create a custom column with the following expression,",
+   "words": [
+    [
+     11.8,
+     11.94,
+     " We"
+    ],
+    [
+     11.94,
+     12.1,
+     " can"
+    ],
+    [
+     12.1,
+     12.32,
+     " create"
+    ],
+    [
+     12.32,
+     12.46,
+     " a"
+    ],
+    [
+     12.46,
+     12.7,
+     " custom"
+    ],
+    [
+     12.7,
+     13.02,
+     " column"
+    ],
+    [
+     13.02,
+     13.2,
+     " with"
+    ],
+    [
+     13.2,
+     13.34,
+     " the"
+    ],
+    [
+     13.34,
+     13.56,
+     " following"
+    ],
+    [
+     13.56,
+     14.56,
+     " expression,"
+    ]
+   ]
+  },
+  {
+   "start": 14.94,
+   "end": 17.82,
+   "text": " if with the condition discount is greater than zero,",
+   "words": [
+    [
+     14.94,
+     15.26,
+     " if"
+    ],
+    [
+     15.26,
+     15.88,
+     " with"
+    ],
+    [
+     15.88,
+     16.0,
+     " the"
+    ],
+    [
+     16.0,
+     16.4,
+     " condition"
+    ],
+    [
+     16.4,
+     16.86,
+     " discount"
+    ],
+    [
+     16.86,
+     17.08,
+     " is"
+    ],
+    [
+     17.08,
+     17.28,
+     " greater"
+    ],
+    [
+     17.28,
+     17.6,
+     " than"
+    ],
+    [
+     17.6,
+     17.82,
+     " zero,"
+    ]
+   ]
+  },
+  {
+   "start": 18.34,
+   "end": 20.7,
+   "text": " if it's true, then show me discount available.",
+   "words": [
+    [
+     18.34,
+     18.58,
+     " if"
+    ],
+    [
+     18.58,
+     18.82,
+     " it's"
+    ],
+    [
+     18.82,
+     19.24,
+     " true,"
+    ],
+    [
+     19.6,
+     19.66,
+     " then"
+    ],
+    [
+     19.66,
+     19.88,
+     " show"
+    ],
+    [
+     19.88,
+     20.02,
+     " me"
+    ],
+    [
+     20.02,
+     20.36,
+     " discount"
+    ],
+    [
+     20.36,
+     20.7,
+     " available."
+    ]
+   ]
+  },
+  {
+   "start": 21.04,
+   "end": 23.22,
+   "text": " If it's false, show me no discount available.",
+   "words": [
+    [
+     21.04,
+     21.18,
+     " If"
+    ],
+    [
+     21.18,
+     21.4,
+     " it's"
+    ],
+    [
+     21.4,
+     21.62,
+     " false,"
+    ],
+    [
+     21.76,
+     21.98,
+     " show"
+    ],
+    [
+     21.98,
+     22.16,
+     " me"
+    ],
+    [
+     22.16,
+     22.38,
+     " no"
+    ],
+    [
+     22.38,
+     22.76,
+     " discount"
+    ],
+    [
+     22.76,
+     23.22,
+     " available."
+    ]
+   ]
+  },
+  {
+   "start": 23.94,
+   "end": 24.84,
+   "text": " Here are the results.",
+   "words": [
+    [
+     23.94,
+     24.22,
+     " Here"
+    ],
+    [
+     24.22,
+     24.38,
+     " are"
+    ],
+    [
+     24.38,
+     24.54,
+     " the"
+    ],
+    [
+     24.54,
+     24.84,
+     " results."
+    ]
+   ]
+  },
+  {
+   "start": 25.96,
+   "end": 28.66,
+   "text": " In case you're thinking about the case expression, don't worry.",
+   "words": [
+    [
+     25.96,
+     26.08,
+     " In"
+    ],
+    [
+     26.08,
+     26.28,
+     " case"
+    ],
+    [
+     26.28,
+     26.5,
+     " you're"
+    ],
+    [
+     26.5,
+     26.68,
+     " thinking"
+    ],
+    [
+     26.68,
+     26.96,
+     " about"
+    ],
+    [
+     26.96,
+     27.14,
+     " the"
+    ],
+    [
+     27.14,
+     27.32,
+     " case"
+    ],
+    [
+     27.32,
+     27.86,
+     " expression,"
+    ],
+    [
+     28.26,
+     28.46,
+     " don't"
+    ],
+    [
+     28.46,
+     28.66,
+     " worry."
+    ]
+   ]
+  },
+  {
+   "start": 28.66,
+   "end": 29.76,
+   "text": " It is still here.",
+   "words": [
+    [
+     28.66,
+     29.1,
+     " It"
+    ],
+    [
+     29.1,
+     29.26,
+     " is"
+    ],
+    [
+     29.26,
+     29.44,
+     " still"
+    ],
+    [
+     29.44,
+     29.76,
+     " here."
+    ]
+   ]
+  },
+  {
+   "start": 30.28,
+   "end": 31.98,
+   "text": " If is just a shorter way to write it.",
+   "words": [
+    [
+     30.28,
+     30.32,
+     " If"
+    ],
+    [
+     30.32,
+     30.56,
+     " is"
+    ],
+    [
+     30.56,
+     30.72,
+     " just"
+    ],
+    [
+     30.72,
+     30.86,
+     " a"
+    ],
+    [
+     30.86,
+     31.06,
+     " shorter"
+    ],
+    [
+     31.06,
+     31.34,
+     " way"
+    ],
+    [
+     31.34,
+     31.5,
+     " to"
+    ],
+    [
+     31.5,
+     31.66,
+     " write"
+    ],
+    [
+     31.66,
+     31.98,
+     " it."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   1.18,
+   "Spreadsheet users,"
+  ],
+  [
+   1.68,
+   2.56,
+   "we heard you."
+  ],
+  [
+   2.74,
+   5.18,
+   "You can now use if for conditional custom expression"
+  ],
+  [
+   5.18,
+   6.42,
+   "just like in Excel."
+  ],
+  [
+   7.3,
+   8.64,
+   "Here we have the order is tables,"
+  ],
+  [
+   9.02,
+   11.3,
+   "and let's say we want to know which order have a discount."
+  ],
+  [
+   11.8,
+   14.56,
+   "We can create a custom column with the following expression,"
+  ],
+  [
+   14.94,
+   17.82,
+   "if with the condition discount is greater than zero,"
+  ],
+  [
+   18.34,
+   19.24,
+   "if it's true,"
+  ],
+  [
+   19.6,
+   20.7,
+   "then show me discount available."
+  ],
+  [
+   21.04,
+   21.62,
+   "If it's false,"
+  ],
+  [
+   21.76,
+   23.22,
+   "show me no discount available."
+  ],
+  [
+   23.94,
+   24.84,
+   "Here are the results."
+  ],
+  [
+   25.96,
+   27.86,
+   "In case you're thinking about the case expression,"
+  ],
+  [
+   28.26,
+   28.66,
+   "don't worry."
+  ],
+  [
+   28.66,
+   29.76,
+   "It is still here."
+  ],
+  [
+   30.28,
+   31.98,
+   "If is just a shorter way to write it."
+  ]
+ ]
+}
