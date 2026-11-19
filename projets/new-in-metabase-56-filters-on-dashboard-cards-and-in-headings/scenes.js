@@ -41,7 +41,7 @@ module.exports = (M) => {
       await carte('Cumul des commandes').waitFor({ timeout: 30000 });
       await carte('Cumul des commandes').getByText(/Trimestres/).filter({ visible: true }).first().waitFor();
       await carte('Total des ventes quotidiennes').getByText('Gizmo').filter({ visible: true }).first().waitFor();
-      const c0 = css(1100, 640); await moveTo(c0.x, c0.y, 0.05);
+      await moveTo(1100, 150, 0.05);   // départ sur la ligne du titre (comme l'original), hors des graphiques
       await sleep(1500);
       M.recaler(0); anchor(0); await shot('depart');
 
@@ -67,11 +67,12 @@ module.exports = (M) => {
       await page.waitForFunction(() => ![...document.querySelectorAll('[data-testid="dashcard"]')].some(c => c.querySelector('[data-testid="loading-indicator"], .LoadingSpinner')), null, { timeout: 15000 }).catch(() => {});
       await sleep(400); anchor(15.2); await shot('categorie_2');
       // le curseur quitte le bouton (l'original le laisse dans la carte)
-      await hoverAt(16.2, null, { xy: css(1460, 560), dur: 1.0 });
+      await hoverAt(16.2, null, { xy: { x: 1300, y: 520 }, dur: 1.0 });   // garé dans la marge droite, hors des graphiques (pas d'infobulle)
 
       // 22,0 → 22,3 : crayon « Modifier le tableau de bord »
       const crayon = page.getByLabel(/Modifier le tableau de bord/).first();
-      await hoverAt(22.0, crayon, { dur: 1.2 });
+      await hoverAt(21.0, null, { xy: { x: 1300, y: 140 }, dur: 0.8 });   // remonte par la marge droite
+      await hoverAt(22.0, crayon, { dur: 0.8 });
       await clickAt(22.3, crayon, { dur: 0.1 });
       await page.getByText(/Vous êtes en train d.éditer ce tableau de bord/).waitFor();
       await sleep(200); anchor(22.5); await shot('edition');
@@ -110,7 +111,7 @@ module.exports = (M) => {
       // 35,1 : « Terminé » ; 36,2 : « Sauvegarder »
       await clickAt(35.1, page.getByRole('button', { name: 'Terminé' }).first(), { dur: 0.5 });
       await clickAt(36.2, page.getByRole('button', { name: 'Sauvegarder' }).first(), { dur: 0.7 });
-      await moveTo(1180, 125, 0.25);   // le bouton Metabot apparaît sous le curseur (infobulle) : s'en écarter
+      await moveTo(1300, 260, 0.3);     // le bouton Metabot apparaît sous le curseur (infobulle) : s'en écarter
       await page.getByText(/Vous êtes en train d.éditer ce tableau de bord/).waitFor({ state: 'hidden' });
       await page.getByText('Gadget').filter({ visible: true }).first().waitFor();
       await sleep(300); anchor(37.0); await shot('sauvegarde');
@@ -127,7 +128,7 @@ module.exports = (M) => {
       await carte('Cumul des commandes').getByText('2027').filter({ visible: true }).first().waitFor({ state: 'hidden' });
       await sleep(600); anchor(40.5); await shot('date_applique');
       // le curseur s'écarte (la main disparaît vers 41 s dans l'original)
-      await hoverAt(41.5, null, { xy: css(1640, 700), dur: 1.0 });
+      await hoverAt(41.5, null, { xy: { x: 1372, y: 893 }, dur: 1.0 });   // coin bas-droit, au bord du cadre (le curseur sort de l'image dans l'original)
       await at(57.0); anchor(57.0); await shot('fin');
     },
   };

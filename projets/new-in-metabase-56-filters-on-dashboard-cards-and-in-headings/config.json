@@ -48,7 +48,7 @@
             14.75,
             15.95,
             1175,
-            602,
+            560,
             1.732
           ]
         ]
@@ -76,15 +76,17 @@
         690,
         150,
         530,
-        315
+        410
       ],
       "position": [
         930,
-        230
+        190
       ],
       "echelle": 1.75,
       "style": {
-        "taille_titre": 112
+        "taille_titre": 112,
+        "taille_surtitre": 56,
+        "couleur_surtitre": "#FFFFFF"
       }
     },
     "_intro": "carte de titre FR à la place de la face cam plein cadre (0-7,6 s, fondu 7,6-8,2) ; la bulle face cam (7,7-56,9 s) n'est pas reproduite",

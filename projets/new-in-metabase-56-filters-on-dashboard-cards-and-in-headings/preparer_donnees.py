@@ -63,14 +63,14 @@ def etat_depart(ids):
     if TXT.get('cat_defaut'): p_cat["default"] = TXT['cat_defaut']
     dashcards = [
         entete(-1, 0, TXT['entete1']),
-        {"id": -2, "card_id": ids['q1'], "row": 1, "col": 0, "size_x": 12, "size_y": 6, "inline_parameters": ["p_trim"],
+        {"id": -2, "card_id": ids['q1'], "row": 1, "col": 0, "size_x": 12, "size_y": 8, "inline_parameters": ["p_trim"],
          "parameter_mappings": [{"parameter_id": "p_trim", "card_id": ids['q1'], "target": ["dimension", ["field", CREATED_AT, None]]}],
          "series": [], "visualization_settings": {}},
-        {"id": -3, "card_id": ids['q2'], "row": 1, "col": 12, "size_x": 12, "size_y": 6, "inline_parameters": ["p_cat"],
+        {"id": -3, "card_id": ids['q2'], "row": 1, "col": 12, "size_x": 12, "size_y": 8, "inline_parameters": ["p_cat"],
          "parameter_mappings": [{"parameter_id": "p_cat", "card_id": ids['q2'], "target": ["dimension", CAT]}],
          "series": [], "visualization_settings": {}},
-        entete(-4, 7, TXT['entete2']),
-        {"id": -5, "card_id": ids['q3'], "row": 8, "col": 0, "size_x": 24, "size_y": 6, "inline_parameters": [],
+        entete(-4, 9, TXT['entete2']),
+        {"id": -5, "card_id": ids['q3'], "row": 10, "col": 0, "size_x": 24, "size_y": 8, "inline_parameters": [],
          "parameter_mappings": [], "series": [], "visualization_settings": {}},
     ]
     api('PUT', f"/dashboard/{ids['dash']}", {"dashcards": [], "parameters": []})

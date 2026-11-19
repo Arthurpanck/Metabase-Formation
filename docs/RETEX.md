@@ -1138,3 +1138,47 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « Visualiser » en plus : tableau à 13,25 s au lieu de 12,5 s, une image « Chargement… » à 9,65 s) ; glissé de la carte ajouté, 2 crans de molette au lieu de 3 sur la carte de chaleur ; aide de Leaflet en anglais pendant le tracé du rectangle ; « Annuler le filtre » 0,5 s après l'original (54,6 s) ; quelques infobulles de passage différentes de l'original (épingle 1970 vers 62 s, South Dakota au lieu de West Virginia vers 99 s, cases voisines vers 141,7 et 154,6 s), la voix ne cite aucun de ces chiffres ; curseur flèche / main de clic sur les cartes au lieu de la main de glissé (`cursor.js` ne dessine pas `grab`) ; « + » de Latitude au bord droit du panneau ; tuiles grises en chargement < 1 s (26-27, 59, 135 s) comme dans l'original.
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
+
+## 31. « New in Metabase 56: Filters on dashboard cards and in headings » (032, 1 min 07) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 56 - filtres sur les cartes et les titres - FR (doublage Clémence).mp4`, 66,8 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr). Consigne particulière : aucune invitation à s'abonner, à regarder un tutoriel en description ni à mettre un pouce en l'air (la voix d'origine n'en contenait pas ; « Subscribe » et sa flèche ont été **effacés** de la carte de fin).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:41:14 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 40 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom : face cam + fond dégradé) → 2 zooms ×1,732 remesurés par SIFT (le 1ᵉʳ à 3 points fixes), storyboard : 6 phrases / 14 sous-segments, 33 actions à 4 i/s | **Analyse** (Sonnet 5.5, `medium`) | 6 min 44 (19:41:50 → 19:48:34) | 0:07 |
+| En parallèle : `installer.sh`, Metabase 0.65.6.1 neuf (miroir), configuration FR, glossaire ; `preparer_donnees.py` (tableau de bord, 3 questions, 2 en-têtes, 2 **filtres de carte** par `inline_parameters`), 3 explorations `--debug --explore` (filtre replié en icône, viewport), carte de fin FR | principal | 8 min (19:41:36 → 19:49:15) | 0:08 |
+| Scénario : une scène, 11 essais `--debug`, TERMINÉ ×2 après `--reset` + compte neuf ; `contexte_ecran.py` | principal (Opus 5.5) | 11 min 43 (19:49:15 → 20:00:58) | 0:20 |
+| Traduction voyante : 13 répliques + 16 sous-titres, 0 bloquant ; relecture (1ʳᵉ réplique reformulée) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 20, en parallèle des prises 1 et 2 | 0:22 |
+| Prise 1 (attente de 30 s sur un texte absent), prise 2 (retard max 2,1 s) | principal | 3 min (20:01:45 → 20:04:33) | — |
+| Voix : test sur la réplique 1, 12 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 04 (20:04:50 → 20:05:54) | 0:25 |
+| Rendu partiel 0-31 s (3 min 10), contrôle côte à côte ; réécoute `medium` des répliques 1, 3, 7, 13 ; ancre du rechargement de la carte, prise 3 ; rendu complet avec la voix (`rendu_parallele.py`, 2 min 37) | principal | 9 min (20:05:20 → 20:14:27) | **0:33 (première version livrable)** |
+| Contrôle qualité : 18 clics et survols mesurés (tous à ±0,35 s sauf 2 à −0,55 s), 2 zooms, artefacts, voix transcrite, volume | **QA** (Opus 5.5, `high`) | 4 min 29 (20:14:40 → 20:19:09) | 0:38 |
+| Corrections QA : surtitre de la carte de titre (blanc, 56 px), cartes plus hautes (`size_y` 8, proportions de l'original), 3ᵉ palier du zoom 1, trajets du curseur hors des graphiques, curseur écarté du widget Date et sorti du cadre en fin ; `--debug` TERMINÉ, prise 4, rendu final, contrôle | principal | 4 min 50 (20:19:39 → 20:24:29) | 0:43 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~4 min | **≈ 0 h 47** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (vidéo courte, une scène).
+
+Tokens des sous-agents : Analyse 191 k ; Traducteur 117 k ; Voix 81 k ; QA 175 k.
+ElevenLabs : **1 073 crédits** (compteur 53 123 → 54 196, offre payante) pour 13 répliques en une prise, aucune régénération.
+
+### Ce qui a marché
+- **Filtres de carte créés par l'API** : un dashcard 0.65 porte `inline_parameters: [id]` ; le paramètre reste dans `dashboard.parameters` et se relie par `parameter_mappings` comme un filtre ordinaire. Un en-tête est un dashcard virtuel `display: "heading"`. Le filtre d'exclusion « Trimestres » se donne par sa valeur `exclude-quarters-2-3-4`.
+- La fonction de la 56 existe telle quelle en 0.65 FR : entonnoir « Ajouter un filtre » au survol des cartes et des en-têtes, menu « Ajouter un filtre ou un paramètre », « Colonne à filtrer » / « Sélectionner… » sur chaque carte, « Déplacer le filtre », « Déconnecter des cartes ». Le scénario a suivi le storyboard sans adaptation de parcours.
+- Viewport dérivé de la fenêtre de l'original **par l'échelle de l'interface** (barre du haut 56 px dans l'image ↔ 52 px CSS) : 1380×896 au lieu de 1600 ; les cartes ont alors la même largeur relative et les filtres de carte ne se replient plus.
+- Carte de titre FR à la place de la face cam plein cadre (`montage.intro`, comme la 018), carte de fin de l'original effacée et réécrite (`carte_fin.py`).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. **Filtre de carte replié en icône** (« entonnoir 1 ») quand la carte est trop étroite pour le titre + le libellé « Trimestres : Exclure 3 sélections » : viewport plus petit (échelle de l'original) et titre plus court (« Cumul des commandes »).
+2. `getByText('Trimestres')`, `'Gizmo'`, `/2 sélections/` → `.first()` vise un élément **caché** (mesure de texte de Metabase) : toujours `.filter({ visible: true })`.
+3. Les icônes de la barre d'outils d'une carte en édition sont des `img "filter icon"` (pas de bouton nommé) ; l'infobulle « Ajouter un filtre » n'est pas dans l'arbre d'accessibilité.
+4. Valeurs de filtre de carte **mémorisées par utilisateur** : « Catégorie : 2 sélections » au départ de l'essai suivant → compte neuf à chaque essai (`essai.sh` dans `travail/`).
+5. Après « Sauvegarder », le bouton « Discuter avec Metabot » apparaît sous le curseur (infobulle) : écarter le curseur dans la marge.
+6. Menu de date : « 12 derniers mois » ; le widget affiche ensuite « 12 mois précédents ». « Aujourd''hui » corrigé à l'affichage (`corrigerTraduction`).
+7. Whisper `small` hallucine « Merci d'avoir regardé » sur les 10 s de silence de la carte de fin (signal à −91 dB) : ne pas le prendre pour une réplique de trop.
+8. Le surtitre de `montage.intro` a la couleur par défaut `#509EE3`, invisible sur un fond `#4F9CE2` : `style.couleur_surtitre`.
+
+### Reste imparfait
+Pas de face cam ; collection « Nos analyses » au lieu de la collection personnelle ; montants sans « $ » et séparateurs à l'anglaise (« 180,000 ») ; « Trimestres: » sans espace avant les deux-points (Metabase) ; « Orders.Created At » en anglais (noms de colonnes, comme l'original) ; filtre « Trimestres » sans l'icône de réinitialisation de l'original ; résultat du filtre « Catégorie » 0,55 s avant l'original (Metabase local plus rapide) ; graphiques vides 0,2 s après « Terminé » ; petites infobulles natives (« Catégorie », barre d'outils, « Sélectionner… ») ; curseur visible dans la vignette de la carte de titre ; « titres » (traduction officielle de *headings*) plutôt qu'« en-têtes ».

@@ -338,3 +338,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | « Click and drag to draw rectangle. » / « Release mouse to finish drawing. » en anglais près du curseur | aide de Leaflet.draw non traduite par Metabase 0.65 | écart mineur, noté |
 | La voix cite « Ajouter une dimension » alors que l'écran affiche « Ajouter un regroupement » | le « + » d'une ligne de « Regrouper par » a un aria-label différent de son infobulle ; le vérificateur accepte l'aria-label | citer l'**infobulle**, vue sur une capture `--explore` prise pendant le survol (une régénération ici) |
 | Le « + » d'une ligne de « Regrouper par » est hors cadre, le curseur sort de l'image | au survol, la ligne (« Regroupement en classes automatique ») déborde du panneau à droite | `bouton.scrollIntoViewIfNeeded()` après le survol de la ligne, viser `ox: 0.3` |
+## Ajouts v25 (vidéo 032 « New in Metabase 56: Filters on dashboard cards and in headings », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Filtre de carte affiché en icône « entonnoir 1 » au lieu de « Trimestres : Exclure 3 sélections » | carte trop étroite pour titre + libellé du filtre | viewport à l'échelle de l'original (mesurer une barre d'interface, ici 1380×896) et titres courts ; contrôle en `--debug` |
+| Créer un filtre **sur une carte** ou **dans un en-tête** par l'API | — | paramètre dans `dashboard.parameters` + `parameter_mappings` habituels, et `inline_parameters: ["id"]` sur le dashcard (carte ou en-tête virtuel `display: "heading"`) ; exclusion de trimestres : `"default": "exclude-quarters-2-3-4"` |
+| `getByText(...).first()` jamais visible (libellé de filtre, légende) | Metabase garde des copies cachées des textes (mesure de largeur) | `.filter({ visible: true }).first()` |
+| Entonnoir « Ajouter un filtre » d'une carte en édition introuvable par son nom | `img "filter icon"`, infobulle hors de l'arbre d'accessibilité | survoler la carte (`data-testid="dashcard"` filtré par son titre), puis `getByRole('img', {name: 'filter icon'})` |
+| « Catégorie : 2 sélections » déjà rempli au début de l'essai suivant | valeurs de filtre mémorisées par utilisateur | compte neuf **à chaque essai** `--debug`, pas seulement à chaque prise |
+| Infobulle « Discuter avec Metabot (Ctrl+E) » après « Sauvegarder » | le bouton apparaît sous le curseur | `moveTo` dans la marge juste après le clic |
+| Surtitre de la carte de titre invisible | couleur par défaut `#509EE3` ≈ fond bleu `#4F9CE2` | `montage.intro.style.couleur_surtitre` (`#FFFFFF`), `taille_surtitre` |
+| « Merci d'avoir regardé » dans la transcription de la voix FR, à la fin | hallucination de Whisper sur un silence numérique | vérifier le niveau du signal (−91 dB) avant d'y voir une réplique |
