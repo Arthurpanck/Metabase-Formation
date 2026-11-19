@@ -759,7 +759,7 @@ ElevenLabs : **1 565 crédits** (compteur 42 373 → 43 938, offre Creator) : 62
 ### Reste imparfait (QA, mineur)
 « Sauvegarder » du filtre « Titre » +0,95 s (la table se relie à la main en 0.65) ; voix légèrement en avance à 163-165 s et 218 s ; curseur visible 132,8-145,5 s ; infobulles ECharts furtives à 129,5 et 278,3 s ; légende « Revenue / Orders » en anglais (contenu d'exemple) ; chiffres de « Période » et « 12 derniers mois » qui dépendent du jour de la prise.
 
-## 22. « Custom expressions | Metabase tutorial » (016, 4 min 18) avec `/traduire-video`
+## 25. « Custom expressions | Metabase tutorial » (016, 4 min 18) avec `/traduire-video`
 
 Nouvelle vidéo, de bout en bout, sans validation humaine. Livrée : `videos_fr/Expressions personnalisées - FR (doublage Clémence).mp4`, 258,1 s (original 258,1 s), **1920×954 plein cadre comme l'original**, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` déjà extrait.
 
@@ -791,7 +791,7 @@ ElevenLabs : **1 275 crédits** (44 706 → 45 981 caractères, offre Creator), 
 - **Chiffres identiques à l'original** (la colonne Rating et les montants ne dépendent pas de la date) : 1 673 lignes, 38 %, 45 / 40 / 36 / 31 %.
 - **Première version livrable en 47 min**, version finale en 1 h 12 (record pour une vidéo de cette longueur, sans scénario existant).
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v16 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v19 »)
 1. Ancres **non monotones** quand le `dur` d'un déplacement dépasse l'écart avec l'action précédente : `composer.py` les trie et l'effet du clic précédent apparaît trop tôt (« Terminé » −0,45 s, liste des tables −0,5 s). **Corrigé de façon générique** dans `moteur.js` (`ancreDepart` : l'ancre de début de déplacement n'est posée que si elle suit la dernière ancre) ; prise 2 : 0 ancre non monotone.
 2. `Share` accepté par l'autocomplétion arrive avec « () » : retaper « ) » donne `Share(…))` et « Terminé » reste inactif.
 3. Tab sans suggestion ouverte insère une tabulation : attendre l'option surlignée qui contient le nom attendu (une autre liste peut être ouverte).

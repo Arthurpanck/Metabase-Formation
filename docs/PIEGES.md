@@ -233,7 +233,7 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Panoramique de l'original pendant un zoom (la caméra suit le menu) | un seul centre par zoom dans `composer.py` | 8ᵉ élément du zoom : liste d'étapes `[[de, a, cx, cy, facteur], …]` (`"auto"` permis, le facteur peut changer), reprises des `phases` du storyboard (composer.py, fait) ; variante sans changement de facteur : `{"pan": …}` (v12) |
 | Page blanche ≈ 7 images après « Sauvegarder » | ancre posée après la sortie du mode édition, avant le rendu | `anchor(t + 0.1)` juste après le clic, `anchor(t + 0.134)` après le rendu (`ecart_ancres_min: 0.02`) |
 | Logo de fin trop tôt | l'original garde le fond uni ~5 s avant le logo | `fin_logo.debut` = instant d'apparition du logo, pas du fondu |
-## Ajouts v16 (vidéo 016 « Custom expressions », Metabase 0.65.6.1)
+## Ajouts v19 (vidéo 016 « Custom expressions », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Original plein cadre (navigateur seul, 1920×954), pas de fenêtre sur fond | capture d'écran sans montage | `montage.sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` (plus de coins ni d'ombre), viewport au même rapport |

@@ -1,6 +1,6 @@
 # Custom expressions | Metabase tutorial (016) → « Expressions personnalisées »
 
-Livrée : `videos_fr/Expressions personnalisées - FR (doublage Clémence).mp4` (258,1 s comme l'original, **1920×954 plein cadre**, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres ; prise 2 après QA). Détail : `docs/RETEX.md` §22.
+Livrée : `videos_fr/Expressions personnalisées - FR (doublage Clémence).mp4` (258,1 s comme l'original, **1920×954 plein cadre**, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres ; prise 2 après QA). Détail : `docs/RETEX.md` §25.
 
 | Fichier | Rôle |
 |---|---|
