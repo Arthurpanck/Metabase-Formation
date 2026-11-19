@@ -1,0 +1,115 @@
+{
+  "titre": "New in Metabase 56: Filters on dashboard cards and in headings",
+  "source": "videos_en/032_Intermediaire_New_in_Metabase_56_Filters_on_dashboard_cards_and_in_headings.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1380,
+    "h": 896
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/dashboard/2",
+  "montage": {
+    "duree": 66.8,
+    "fond": "#4F9CE2",
+    "fenetre_largeur": 1475,
+    "fenetre_haut": 62,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, etapes [[de, a, cx, cy, facteur], ...])] ; point fixe = point_fixe_px du storyboard, CSS = (px-222, py-62) x 1380/1475 ; étapes séparées par un intervalle = glissement",
+    "zooms": [
+      [
+        9.1,
+        9.5,
+        15.55,
+        15.95,
+        777,
+        0,
+        1.732,
+        [
+          [
+            9.1,
+            10.75,
+            777,
+            0,
+            1.732
+          ],
+          [
+            11.25,
+            14.5,
+            1153,
+            282,
+            1.732
+          ],
+          [
+            14.75,
+            15.95,
+            1175,
+            560,
+            1.732
+          ]
+        ]
+      ],
+      [
+        23.1,
+        23.7,
+        30.1,
+        30.5,
+        1175,
+        22,
+        1.732
+      ]
+    ],
+    "intro": {
+      "fin": 8.2,
+      "fondu": 0.6,
+      "surtitre": "Nouveau dans Metabase 56",
+      "titre": [
+        "Filtres sur",
+        "les cartes",
+        "et les titres"
+      ],
+      "zone": [
+        690,
+        150,
+        530,
+        410
+      ],
+      "position": [
+        930,
+        190
+      ],
+      "echelle": 1.75,
+      "style": {
+        "taille_titre": 112,
+        "taille_surtitre": 56,
+        "couleur_surtitre": "#FFFFFF"
+      }
+    },
+    "_intro": "carte de titre FR à la place de la face cam plein cadre (0-7,6 s, fondu 7,6-8,2) ; la bulle face cam (7,7-56,9 s) n'est pas reproduite",
+    "fondu_fin": [
+      56.75,
+      57.25
+    ],
+    "cartes": [
+      {
+        "image": "fin_fr.png",
+        "debut": 57.25,
+        "fin": 66.8,
+        "fondu": 0,
+        "fondu_entree": 0.5
+      }
+    ],
+    "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » (carte_fin.py)"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}

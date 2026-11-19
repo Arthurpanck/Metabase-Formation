@@ -1139,7 +1139,131 @@ Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « 
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
 
-## 31. « Highlight one bar in a bar chart | Metabase tutorial » (026, 3 min 39) avec `/traduire-video`
+## 31. « New in Metabase 51: Add time grouping to your dashboards » (034, 37 s) avec `/traduire-video`
+
+Nouvelle vidéo courte traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord - FR (doublage Clémence).mp4`, 37,5 s (= original), 1920×1080, fenêtre 1502×845 sur fond clair comme l'original, 30 i/s, -16,9 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit pour le contrôle, non incrusté). Metabase **0.65.6.1** (fr), glossaire déjà extrait. Consigne de l'utilisateur respectée : le texte ne parle ni d'abonnement à une chaîne, ni de tutoriel en description, ni de pouce en l'air (l'original n'en parlait pas non plus).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:41:47 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 50 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, confirmé), storyboard : 7 phrases, 33 actions à 4 i/s, 8 cartes décrites, coupe à 22,9 s | **Analyse** (Sonnet 5.5, `medium`) | 3 min 22 (19:42:38 → 19:46:00) | 0:04 |
+| En parallèle : Metabase 0.65.6.1 (image en cache), configuration FR, glossaire ; relevé des données de l'original (base d'exemple = original +3 ans, mesures identifiées par les valeurs) ; `preparer_donnees.py` (8 questions, 2 tableaux de bord) | principal | ~6 min (19:42 → 19:48:32) | 0:07 |
+| Scénario : 11 scènes, 8 essais `--debug`, TERMINÉ ×2 (dont `--explore`) ; `contexte_ecran.py` | principal | 5 min 49 (19:48:32 → 19:54:21) | 0:13 |
+| Traduction voyante : 7 répliques, 7 planches regardées, 0 bloquant ; relecture (1 réplique reformulée) | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 27, en parallèle de la prise 1 | 0:14 |
+| Prise 1, rendu d'essai avec la voix anglaise, comparaison aux mêmes instants : ligne « Modifié il y a… », bulle d'URL, chargements longs → corrections, prise 2 et rendu (67 s) | principal | 7 min (19:54:57 → 20:01:51) | 0:20 |
+| Voix : test sur la réplique 1, 6 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 0 min 50, en parallèle des corrections | — |
+| Contrôle qualité : 15 clics à 4 i/s (tous à ±0,25 s sauf la connexion automatique, +0,6 s), voix transcrite ; 0 bloquant, 3 à corriger, 5 mineurs | **QA** (Opus 5.5, `high`) | 3 min 35 (20:01:51 → 20:05:26) | 0:24 |
+| Corrections QA : réplique 3 découpée dans son silence (**sans crédit**), viewport 1600×900 (marge basse de la fenêtre), ancre sur la confirmation de connexion, curseur au défilement et au repos final ; prise 3, rendu `composer.py` (2 min 44), calage à 37,5 s | principal | 6 min (20:05:26 → 20:11:31) | 0:30 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 0 h 35** |
+
+Tokens des sous-agents : Analyse 149 k ; Traducteur 101 k ; Voix 81 k ; QA 137 k.
+ElevenLabs : 7 générations (une prise par réplique), 438 caractères envoyés. Compteur `/v1/user/subscription` : 51 758 avant et juste après les générations (mise à jour en différé), 54 196 quinze minutes plus tard : l'écart (+2 438) dépasse les caractères envoyés et inclut probablement d'autres usages du compte ; à vérifier sur le tableau de bord ElevenLabs.
+
+### Ce qui a marché
+- **Données retrouvées par les valeurs** : la base d'exemple 0.65 est exactement celle de l'original décalée de +3 ans (T3 = 132 631,24, sept. = 43 988,54). Les mesures de chaque carte ont été identifiées en comparant les séries : barres « Number of orders » = somme de Quantity (axe droit), tableau croisé = somme de Subtotal (1 531,78), et chiffres clés limités aux 6 derniers mois (la vue Année de l'original vaut T2 + T3 = 256 520,85, d'où « N/A vs previous year »).
+- **Deux tableaux de bord de part et d'autre de la coupe** : A avec le filtre déjà réglé, B sans filtre ; un `goto` entre deux ancres à 22,86 et 22,9 s. Aucun appel d'API pendant la prise.
+- **Écrans 0.65 très proches de la 0.51** : mêmes étapes (crayon, entonnoir, « Regroupement temporel », « Connecter à / Sélectionner… », notification « Connexion automatique », « Sauvegarder »), aucun chemin à réinventer.
+- **Voix en avance corrigée sans crédit** : la réplique « Désormais, un filtre de temps fait basculer tout le tableau de bord : par mois, par trimestre, par année ou par semaine » coupée à sa pause (3,76 s, `silencedetect`), la 2ᵉ moitié posée à 15,7 s : « trimestre » tombe sur le clic Trimestre (16,4 s).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+1. La ligne « Modifié il y a quelques secondes par … » réapparaît sous le titre à chaque chargement après un `--reset` (PUT) ; en prise, elle était encore visible après l'attente d'opacité. Masquée par CSSOM dans un `MutationObserver` (`masquerRevision`).
+2. Hauteur de viewport prise sur la hauteur visible jusqu'au bas de l'image (1025) alors que la fenêtre de l'original s'arrête à 845 px (marge basse et coins arrondis) : le QA l'a vu. Prendre la hauteur de `fenetre_ref` (storyboard), pas celle du cadre.
+3. Effet d'un clic arrivé 0,6 s après l'original en prise (« Connexion automatique » : requêtes de connexion des 5 cartes) : ancre posée sur l'apparition de la confirmation.
+4. Chargements après un changement d'unité étirés (3 cartes en squelettes ~1,5 s) : ancre à la fin du chargement (`cartesPretes()` puis `anchor(t + 0,6)`), comme les ≈ 0,6 s de l'original.
+5. `rendu_parallele.py` : 1 121 images au lieu de 1 126 (segments) ; `composer.py` seul : 1 123 (fin de `raw.mkv`) → dernière image prolongée (`tpad`) jusqu'à 37,5 s.
+
+### Reste imparfait
+Pas de face cam ; infobulle « Sélectionner… » (libellé tronqué) 26,6-27,3 s ; deux notifications brièvement superposées vers 29 s (« Connecter automatiquement… » qui se ferme, « Le filtre a été connecté… » sur 2 lignes) ; chargement en squelettes gris au lieu de roues ; semaine partielle différente ; colonnes du tableau croisé réordonnées en vue Semaine (rendu 0.65) ; défilement initial un peu plus bas que l'original.
+
+## 32. « New in Metabase 56: Filters on dashboard cards and in headings » (032, 1 min 07) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 56 - filtres sur les cartes et les titres - FR (doublage Clémence).mp4`, 66,8 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr). Consigne particulière : aucune invitation à s'abonner, à regarder un tutoriel en description ni à mettre un pouce en l'air (la voix d'origine n'en contenait pas ; « Subscribe » et sa flèche ont été **effacés** de la carte de fin).
+
+### Temps par phase (horloge murale, 19/11/2026, départ 19:41:14 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 40 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom : face cam + fond dégradé) → 2 zooms ×1,732 remesurés par SIFT (le 1ᵉʳ à 3 points fixes), storyboard : 6 phrases / 14 sous-segments, 33 actions à 4 i/s | **Analyse** (Sonnet 5.5, `medium`) | 6 min 44 (19:41:50 → 19:48:34) | 0:07 |
+| En parallèle : `installer.sh`, Metabase 0.65.6.1 neuf (miroir), configuration FR, glossaire ; `preparer_donnees.py` (tableau de bord, 3 questions, 2 en-têtes, 2 **filtres de carte** par `inline_parameters`), 3 explorations `--debug --explore` (filtre replié en icône, viewport), carte de fin FR | principal | 8 min (19:41:36 → 19:49:15) | 0:08 |
+| Scénario : une scène, 11 essais `--debug`, TERMINÉ ×2 après `--reset` + compte neuf ; `contexte_ecran.py` | principal (Opus 5.5) | 11 min 43 (19:49:15 → 20:00:58) | 0:20 |
+| Traduction voyante : 13 répliques + 16 sous-titres, 0 bloquant ; relecture (1ʳᵉ réplique reformulée) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 20, en parallèle des prises 1 et 2 | 0:22 |
+| Prise 1 (attente de 30 s sur un texte absent), prise 2 (retard max 2,1 s) | principal | 3 min (20:01:45 → 20:04:33) | — |
+| Voix : test sur la réplique 1, 12 autres, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 04 (20:04:50 → 20:05:54) | 0:25 |
+| Rendu partiel 0-31 s (3 min 10), contrôle côte à côte ; réécoute `medium` des répliques 1, 3, 7, 13 ; ancre du rechargement de la carte, prise 3 ; rendu complet avec la voix (`rendu_parallele.py`, 2 min 37) | principal | 9 min (20:05:20 → 20:14:27) | **0:33 (première version livrable)** |
+| Contrôle qualité : 18 clics et survols mesurés (tous à ±0,35 s sauf 2 à −0,55 s), 2 zooms, artefacts, voix transcrite, volume | **QA** (Opus 5.5, `high`) | 4 min 29 (20:14:40 → 20:19:09) | 0:38 |
+| Corrections QA : surtitre de la carte de titre (blanc, 56 px), cartes plus hautes (`size_y` 8, proportions de l'original), 3ᵉ palier du zoom 1, trajets du curseur hors des graphiques, curseur écarté du widget Date et sorti du cadre en fin ; `--debug` TERMINÉ, prise 4, rendu final, contrôle | principal | 4 min 50 (20:19:39 → 20:24:29) | 0:43 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~4 min | **≈ 0 h 47** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (vidéo courte, une scène).
+
+Tokens des sous-agents : Analyse 191 k ; Traducteur 117 k ; Voix 81 k ; QA 175 k.
+ElevenLabs : **1 073 crédits** (compteur 53 123 → 54 196, offre payante) pour 13 répliques en une prise, aucune régénération.
+
+### Ce qui a marché
+- **Filtres de carte créés par l'API** : un dashcard 0.65 porte `inline_parameters: [id]` ; le paramètre reste dans `dashboard.parameters` et se relie par `parameter_mappings` comme un filtre ordinaire. Un en-tête est un dashcard virtuel `display: "heading"`. Le filtre d'exclusion « Trimestres » se donne par sa valeur `exclude-quarters-2-3-4`.
+- La fonction de la 56 existe telle quelle en 0.65 FR : entonnoir « Ajouter un filtre » au survol des cartes et des en-têtes, menu « Ajouter un filtre ou un paramètre », « Colonne à filtrer » / « Sélectionner… » sur chaque carte, « Déplacer le filtre », « Déconnecter des cartes ». Le scénario a suivi le storyboard sans adaptation de parcours.
+- Viewport dérivé de la fenêtre de l'original **par l'échelle de l'interface** (barre du haut 56 px dans l'image ↔ 52 px CSS) : 1380×896 au lieu de 1600 ; les cartes ont alors la même largeur relative et les filtres de carte ne se replient plus.
+- Carte de titre FR à la place de la face cam plein cadre (`montage.intro`, comme la 018), carte de fin de l'original effacée et réécrite (`carte_fin.py`).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v26 »)
+1. **Filtre de carte replié en icône** (« entonnoir 1 ») quand la carte est trop étroite pour le titre + le libellé « Trimestres : Exclure 3 sélections » : viewport plus petit (échelle de l'original) et titre plus court (« Cumul des commandes »).
+2. `getByText('Trimestres')`, `'Gizmo'`, `/2 sélections/` → `.first()` vise un élément **caché** (mesure de texte de Metabase) : toujours `.filter({ visible: true })`.
+3. Les icônes de la barre d'outils d'une carte en édition sont des `img "filter icon"` (pas de bouton nommé) ; l'infobulle « Ajouter un filtre » n'est pas dans l'arbre d'accessibilité.
+4. Valeurs de filtre de carte **mémorisées par utilisateur** : « Catégorie : 2 sélections » au départ de l'essai suivant → compte neuf à chaque essai (`essai.sh` dans `travail/`).
+5. Après « Sauvegarder », le bouton « Discuter avec Metabot » apparaît sous le curseur (infobulle) : écarter le curseur dans la marge.
+6. Menu de date : « 12 derniers mois » ; le widget affiche ensuite « 12 mois précédents ». « Aujourd''hui » corrigé à l'affichage (`corrigerTraduction`).
+7. Whisper `small` hallucine « Merci d'avoir regardé » sur les 10 s de silence de la carte de fin (signal à −91 dB) : ne pas le prendre pour une réplique de trop.
+8. Le surtitre de `montage.intro` a la couleur par défaut `#509EE3`, invisible sur un fond `#4F9CE2` : `style.couleur_surtitre`.
+
+### Reste imparfait
+Pas de face cam ; collection « Nos analyses » au lieu de la collection personnelle ; montants sans « $ » et séparateurs à l'anglaise (« 180,000 ») ; « Trimestres: » sans espace avant les deux-points (Metabase) ; « Orders.Created At » en anglais (noms de colonnes, comme l'original) ; filtre « Trimestres » sans l'icône de réinitialisation de l'original ; résultat du filtre « Catégorie » 0,55 s avant l'original (Metabase local plus rapide) ; graphiques vides 0,2 s après « Terminé » ; petites infobulles natives (« Catégorie », barre d'outils, « Sélectionner… ») ; curseur visible dans la vignette de la carte de titre ; « titres » (traduction officielle de *headings*) plutôt qu'« en-têtes ».
+## 33. « New in Metabase 51: Add more context in your tooltips » (027, 3 min 14) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Plus de contexte dans les infobulles - FR (doublage Clémence).mp4`, 194,0 s (original 194,03 s), 1920×1080 plein cadre, 30 i/s, -16,1 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), sans sous-titres (demande de l'utilisateur). Metabase **0.65.6.1** (fr). Démo d'une fonction de la 0.51 : choisir les colonnes affichées dans l'infobulle d'un graphique (barres par pays, puis entonnoir hebdomadaire en courbes). Consigne de l'utilisateur respectée : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce en l'air (l'original n'en parlait pas ; vérifié par le QA sur la transcription).
+
+### Temps par phase (horloge murale, 19/11/2026, départ ≈ 19:39 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~2 min (→ 19:40:42) | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, confirmé ; `fenetre_ref` corrigé en plein écran), storyboard : 31 phrases, 40 actions à 4 i/s, contenus des infobulles | **Analyse** (Sonnet 5.5, `medium`) | 6 min 38 (19:41 → 19:47) | 0:08 |
+| En parallèle : Metabase 0.65.6.1 neuf (miroir), configuration FR, glossaire ; lecture de l'original à pleine résolution ; vérification des chiffres d'Invoices par API (identiques) ; entonnoir recréé dans un Postgres frère (`preparer_donnees.py`) ; exploration des écrans 0.65 (titre, tooltip_columns, réglages, couleurs, formats) | principal | ~12 min (19:41 → 19:52) | 0:13 |
+| Scénario : 2 scènes, 5 essais `--debug`, TERMINÉ ×2 (dont un après `--reset` avec compte neuf, captures `--explore` pour le traducteur), instantané | principal | 8 min (19:52:37 → 20:00:40) | 0:21 |
+| Traduction voyante : 29 répliques pour 31 phrases, 0 bloquant ; relecture (2 répliques reformulées) | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 20 (20:00:41 → 20:02:01) | 0:23 |
+| Prise 1 (TERMINÉ, retard max 0,74 s) ; contrôle des images de `raw.mkv` : survol d'un en-tête du tableau (fiche ouverte) | principal | 3 min 30 (20:00:50 → 20:04:22) | — |
+| Voix : test sur la réplique 1, 28 autres en une passe, assemblage (décalage max +0,10 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 30 (20:02:50 → 20:05:20), en parallèle de la prise 1 | — |
+| Réécoute `medium` des répliques signalées (3, 5, 7, 22, 25 : correctes) ; correction de l'index des cellules, prise 2 (retard max 1,0 s), contrôle des images | principal | 5 min (20:04:22 → 20:09:08) | 0:30 |
+| Rendu avec la voix (`rendu_parallele.py`) | principal | 5 min 24 (20:09:19 → 20:14:43) | 0:35 (première version livrable) |
+| Contrôle qualité : 30 actions mesurées à 4 i/s (toutes à ±0,4 s sauf 2), infobulles vérifiées, voix transcrite `medium` | **QA** (Opus 5.5, `high`) | 7 min 56 (20:15:20 → 20:23:16) | 0:44 |
+| Corrections QA : `ecart_ancres_min` 0,02 (coupe de 89 s), coupe à 89,07 s, arrivée sur US à 38,8 s, trajet vers la roue par le haut ; `--debug` de la scène, prise 3 (retard max 0,83 s), rendu final (5 min 20), contrôle de la coupe et des survols à 4-6 i/s | principal | 11 min (20:23:30 → 20:34) | 0:55 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES, commit, push sur la branche puis sur `main` | principal | ~6 min | **≈ 1 h** |
+
+ElevenLabs : **1 172 crédits** au compteur (51 951 → 53 123 / 131 000, offre Creator) : 29 répliques en une prise, aucune régénération (les corrections QA ne touchaient que l'image).
+
+Tokens des sous-agents : Analyse 198 k ; Traducteur 110 k ; Voix 90 k ; QA 201 k.
+
+### Ce qui a marché
+- **Données identiques sans rien inventer** pour la question 1 : la table Invoices de la base d'exemple 0.65 redonne au centime près les chiffres de l'original (US 769 903,90 $, 1 620 commandes, moyenne 475,25, min 10,8, max 5 254 ; 20 pays dans le même ordre).
+- **Jeu de données externe recréé à partir de l'image** : l'entonnoir e-commerce public de l'original (90 400 visiteurs, janvier-avril 2015) n'est pas disponible ; les étiquettes de l'original (visiteurs, ordinateur / mobile une semaine sur deux, % recherche / paiement / confirmation de chaque semaine) suffisent pour le regénérer utilisateur par utilisateur (entonnoir emboîté), avec deux semaines ajustées pour retrouver les variations des infobulles (+94 %, -54 %, +18 %, -2,5 %). Courbes, chute du 1er mars et infobulles finales (3 821 / 2 505 / 1 316) identiques à l'original.
+- Réglages de visualisation posés dans l'URL de la question ad hoc (couleurs des séries de l'original, un seul axe Y comme l'original, 1 décimale, `graph.tooltip_columns`) : aucun objet enregistré, `--reset` trivial.
+- Scénario court (2 scènes) et prises peu en retard (≤ 1 s) : aucune page lourde, Metabase local.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v27 »)
+1. **Titre automatique mal traduit** (« métriques 5 par… ») : corrigé dans la page par `corrigerTraduction` (table `msgid → msgstr`).
+2. **Liste d'infobulle vide par défaut en 0.65** (l'original 0.51 part avec toutes les métriques) : préremplie dans la question ; elle n'apparaît dans une courbe qu'une fois des séries retirées de l'axe Y.
+3. **Clés `column_settings` avec espace** (`json.dumps` par défaut) : ignorées par Metabase.
+4. **`cell-data` compte les en-têtes** : le premier survol « ligne 0 » ouvrait la fiche d'un en-tête (vu sur les images de la prise 1, nouvelle prise).
+5. **`grille()` + `ecart_ancres_min: 0.03`** (valeur reprise du projet 025) : la 2ᵉ ancre de la coupe ignorée, 1,7 s de page blanche et de « Chargement… » (vu par le QA, corrigé par la configuration seule).
+6. Trajets du curseur au travers des barres : infobulles parasites ou trop tôt (QA) ; sortir par le haut du graphique.
+
+### Reste imparfait
+Pas de face cam ni de barre du navigateur (voulu) ; voix anonyme (pas de « Thomas ») ; « Colonnes d'infobulle supplémentaires » au lieu de « Additional tooltip metrics » ; question 1 avec la liste préremplie (0.65) ; coupe à 89,07 s directement vers l'éditeur (l'original montre d'abord 2 s de la question 2) ; variations semaine / semaine des infobulles à quelques dixièmes de l'original ; dates au format 0.65 (« avril 26 – mai 2, 2015 ») et nombres au format anglais comme l'original ; noms de colonnes de la base d'exemple en anglais (« Account → Country », « Moyenne de Payment ») ; silences de 6,5 s (18-25 s) et 4 s (55-59 s) sur une image fixe, le texte adapté étant plus court ; infobulle finale gardée jusqu'à 194 s (l'original la perd à 193 s).
+
+**Piste** : `grille()` pourrait vivre dans `moteur.js` (M.grille) et imposer elle-même un écart ≥ `ecart_ancres_min`, ou `composer.py` pourrait accepter une paire d'ancres marquée « coupe » quel que soit l'écart.
+## 34. « Highlight one bar in a bar chart | Metabase tutorial » (026, 3 min 39) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Faire ressortir une seule barre - FR (doublage Clémence).mp4`, 219,0 s (= original), 1920×1080, fenêtre sur fond clair `#EAF3F9`, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, même voix que `metabase-en-2-min`), sans sous-titres (demande de l'utilisateur). Metabase **0.65.6.1** (fr). Démo : deux métriques `CountIf` (« Gizmos », « Hors Gizmos »), retrait de la série « Nombre », « Empiler », couleur de chaque série. Consigne de l'utilisateur respectée : aucune mention d'abonnement, de pouce ni de tutoriel en description (l'original n'en avait pas ; vérifié par le QA).
 
@@ -1169,7 +1293,7 @@ ElevenLabs : **1 279 crédits** au compteur (52 917 → 54 196, offre payante) p
 - **Découper plutôt que régénérer** : les deux répliques qui annonçaient l'action trop tôt (« …je la nomme Gizmos, puis Terminé », « …différente de Gizmo ») ont été coupées dans leur silence (horodatage Whisper des mots) : aucun crédit pour le découpage.
 - **QA décisif** : deux défauts majeurs invisibles en `--debug` sans regarder la vidéo (mauvaise ligne survolée pendant que la voix dit « zéro partout sauf… », formule tapée 5 s trop tôt).
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v28 »)
 1. `fenetre_ref` du storyboard faux : fenêtre remesurée à la main (132-1787 × 57-1021 px) avant de convertir les points fixes des zooms.
 2. Séries de l'« Axe Y » en `button` (et chevron ajouté après un retrait) ; `listitem` ne trouve rien.
 3. `cellule()` prenait les cellules des colonnes voisines (tableau étroit) : y dédoublonnés.

@@ -21,4 +21,4 @@ Version FR : `videos_fr/Faire ressortir une seule barre - FR (doublage Clémence
 - Aide de CountIf « s''évaluer » (apostrophe doublée de la traduction 0.65.6.1) corrigée dans le document HTML (`corrigerTraduction`).
 
 ## Écarts de version (0.65)
-Voir la ligne de `videos_fr/README.md` et `docs/RETEX.md` §31.
+Voir la ligne de `videos_fr/README.md` et `docs/RETEX.md` §34.
