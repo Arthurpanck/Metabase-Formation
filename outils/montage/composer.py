@@ -20,6 +20,9 @@
   "\n" dans le texte = plusieurs lignes.
 - montage.zoom_point_fixe = true : le centre d'un zoom est un POINT FIXE (il reste à la même place à l'écran, comme les
   « centres_fenetre » × viewport de detecter_zooms.py) ; sinon (défaut) il est amené au centre de l'écran, fenêtre bloquée aux bords.
+- montage.fond = "#RRGGBB" (fond uni, ex. bleu de l'original 008) ou ["#haut", "#bas"] (dégradé) ; défaut : beige clair.
+- Panoramique pendant un zoom : 8ᵉ élément facultatif {"pan": [[t1, t2, cx, cy], ...]} : de t1 à t2, le centre (ou point
+  fixe) glisse vers (cx, cy) px CSS, avec easing (caméra qui suit le curseur sans dézoomer).
 - Fondu d'entrée (optionnel) : montage.fondu_debut = [a, b] -> fenêtre absente avant a, apparaît de a à b (carte de titre,
   passage face cam de l'original remplacé par un titre sur le fond).
 Usage :
@@ -93,12 +96,25 @@ def auto_center(a, b, c, d):
 
 
 ZOOMS = []
+PANS = {}   # indice du zoom -> [(t1, t2, cx, cy), ...] : panoramiques pendant le zoom (le centre glisse de t1 à t2)
 for z in mt.get('zooms', []):
-    a, b, c, d, cx, cy, f = z
+    a, b, c, d, cx, cy, f = z[:7]
     if cx == 'auto' or cx is None or cy is None:
         cx, cy = auto_center(a, b, c, d)
         print(f'zoom {a}-{d}s : centre auto = ({cx:.0f}, {cy:.0f})', flush=True)
+    if len(z) > 7 and isinstance(z[7], dict) and z[7].get('pan'):
+        PANS[len(ZOOMS)] = [tuple(map(float, p)) for p in z[7]['pan']]
     ZOOMS.append((a, b, c, d, float(cx), float(cy), f))
+
+
+def centre_zoom(i, tau, cx, cy):
+    """centre du zoom i à l'instant tau, après les panoramiques déjà commencés (option 8 : {"pan": [[t1, t2, cx, cy], ...]})"""
+    for t1, t2, nx, ny in PANS.get(i, []):
+        if tau <= t1:
+            break
+        e = ease((tau - t1) / (t2 - t1)) if tau < t2 else 1.0
+        cx, cy = cx + (nx - cx) * e, cy + (ny - cy) * e
+    return cx, cy
 
 
 def ease(p):
@@ -108,8 +124,9 @@ def ease(p):
 
 def camera(tau):
     """returns scale (out px per CSS px), left, top of window, zoom factor e (0..1)"""
-    for a, b, c, d, cx, cy, z in ZOOMS:
+    for i, (a, b, c, d, cx, cy, z) in enumerate(ZOOMS):
         if a <= tau <= d:
+            cx, cy = centre_zoom(i, tau, cx, cy)
             e = ease((tau - a) / (b - a)) if tau < b else (1 - ease((tau - c) / (d - c)) if tau > c else 1)
             sz = K0 * z
             p0 = (OX + K0 * cx, OY + K0 * cy)
@@ -136,6 +153,9 @@ def in_transition(tau):
 # background: soft vertical gradient
 yy = np.linspace(0, 1, H)[:, None]
 top, bot = np.array([246, 241, 236.0]), np.array([250, 248, 245.0])  # BGR
+if mt.get('fond'):   # montage.fond = "#RRGGBB" (fond uni, ex. bleu de l'original) ou ["#haut", "#bas"] (dégradé vertical)
+    _f = mt['fond'] if isinstance(mt['fond'], list) else [mt['fond'], mt['fond']]
+    top, bot = [np.array([int(c[i:i + 2], 16) for i in (5, 3, 1)], float) for c in _f]
 BG = (top * (1 - yy[..., None]) + bot * yy[..., None]).repeat(W, 1).astype(np.float32)
 BG = np.broadcast_to(BG, (H, W, 3)).copy()
 # tramage léger (fixe) : le dégradé ne couvre que quelques niveaux de gris -> bandes visibles sur les fonds unis (QA 004)
