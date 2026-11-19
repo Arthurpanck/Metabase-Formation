@@ -1,0 +1,112 @@
+{
+ "source": "videos_en/024_Intermediaire_Pivot_tables_Metabase_tutorial.mp4",
+ "duree": 130.31,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 2.08,
+   "texte_en": "Hello and welcome back to Metabase."
+  },
+  {
+   "t": 2.9,
+   "fin": 7.72,
+   "texte_en": "This short video will show you how to use pivot tables to present data in more readable ways."
+  },
+  {
+   "t": 8.84,
+   "fin": 13.96,
+   "texte_en": "Let's say we want to know the annual pre-tax revenue by state and by product category."
+  },
+  {
+   "t": 14.58,
+   "fin": 17.86,
+   "texte_en": "We'll start with our orders data set and construct this summary."
+  },
+  {
+   "t": 20.08,
+   "fin": 31.9,
+   "texte_en": "Sum of the subtotal, group by the year and the product category, and the state."
+  },
+  {
+   "t": 35.8,
+   "fin": 42.46,
+   "texte_en": "When we run this query, we get a table with all the information we asked for, but it's a bit hard to understand."
+  },
+  {
+   "t": 43.16,
+   "fin": 47.28,
+   "texte_en": "Let's click on visualization and select pivot table."
+  },
+  {
+   "t": 48.4,
+   "fin": 59.98,
+   "texte_en": "Metabase immediately creates a table in which the state and year label the rows as major and minor headings and the categories label the columns."
+  },
+  {
+   "t": 63.22,
+   "fin": 72.5,
+   "texte_en": "Across each row, we can see a total in the right hand column, and if we scroll all the way down to the bottom, we can see column totals as well."
+  },
+  {
+   "t": 75.58,
+   "fin": 80.6,
+   "texte_en": "If we want to hide or show some of this detail, we can click on the minus and plus signs."
+  },
+  {
+   "t": 82.58,
+   "fin": 90.48,
+   "texte_en": "Or we can come over here to the control panel on the left, select a major category, and turn off the totals entirely."
+  },
+  {
+   "t": 97.12,
+   "fin": 100.56,
+   "texte_en": "This visualization is useful, but others might give you more insight."
+  },
+  {
+   "t": 101.32,
+   "fin": 107.66,
+   "texte_en": "For example, we might decide that we want to have the state on one axis and the year end category on the other."
+  },
+  {
+   "t": 112.34,
+   "fin": 115.72,
+   "texte_en": "Which one helps you most depends on what problems you're trying to solve."
+  },
+  {
+   "t": 117.3,
+   "fin": 122.66,
+   "texte_en": "If you'd like to know more about pivot tables, please read the full tutorial or check out our excellent documentation."
+  },
+  {
+   "t": 123.58,
+   "fin": 127.86,
+   "texte_en": "And if you'd like more videos like this one, please give us a thumbs up or subscribe to our channel."
+  },
+  {
+   "t": 128.42,
+   "fin": 128.72,
+   "texte_en": "Thank you."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1280,
+  632
+ ],
+ "changements_ecran": [
+  9.4,
+  24.8,
+  28.8,
+  33.0,
+  35.4,
+  37.4,
+  74.0,
+  74.8
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
