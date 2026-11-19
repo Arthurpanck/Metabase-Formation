@@ -1139,7 +1139,7 @@ Pas de barre de navigateur ni d'utilisateur « Greg » ; parcours 0.65 (clic « 
 
 **Piste** (`cursor.js`) : dessiner la main de glissé quand le style calculé est `grab` / `grabbing` (cartes Leaflet).
 
-## 31. « New in Metabase 51: Add more context in your tooltips » (027, 3 min 14) avec `/traduire-video`
+## 33. « New in Metabase 51: Add more context in your tooltips » (027, 3 min 14) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Plus de contexte dans les infobulles - FR (doublage Clémence).mp4`, 194,0 s (original 194,03 s), 1920×1080 plein cadre, 30 i/s, -16,1 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), sans sous-titres (demande de l'utilisateur). Metabase **0.65.6.1** (fr). Démo d'une fonction de la 0.51 : choisir les colonnes affichées dans l'infobulle d'un graphique (barres par pays, puis entonnoir hebdomadaire en courbes). Consigne de l'utilisateur respectée : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce en l'air (l'original n'en parlait pas ; vérifié par le QA sur la transcription).
 
@@ -1170,7 +1170,7 @@ Tokens des sous-agents : Analyse 198 k ; Traducteur 110 k ; Voix 90 k ; QA 201 k
 - Réglages de visualisation posés dans l'URL de la question ad hoc (couleurs des séries de l'original, un seul axe Y comme l'original, 1 décimale, `graph.tooltip_columns`) : aucun objet enregistré, `--reset` trivial.
 - Scénario court (2 scènes) et prises peu en retard (≤ 1 s) : aucune page lourde, Metabase local.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v25 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v27 »)
 1. **Titre automatique mal traduit** (« métriques 5 par… ») : corrigé dans la page par `corrigerTraduction` (table `msgid → msgstr`).
 2. **Liste d'infobulle vide par défaut en 0.65** (l'original 0.51 part avec toutes les métriques) : préremplie dans la question ; elle n'apparaît dans une courbe qu'une fois des séries retirées de l'axe Y.
 3. **Clés `column_settings` avec espace** (`json.dumps` par défaut) : ignorées par Metabase.

@@ -338,7 +338,7 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | « Click and drag to draw rectangle. » / « Release mouse to finish drawing. » en anglais près du curseur | aide de Leaflet.draw non traduite par Metabase 0.65 | écart mineur, noté |
 | La voix cite « Ajouter une dimension » alors que l'écran affiche « Ajouter un regroupement » | le « + » d'une ligne de « Regrouper par » a un aria-label différent de son infobulle ; le vérificateur accepte l'aria-label | citer l'**infobulle**, vue sur une capture `--explore` prise pendant le survol (une régénération ici) |
 | Le « + » d'une ligne de « Regrouper par » est hors cadre, le curseur sort de l'image | au survol, la ligne (« Regroupement en classes automatique ») déborde du panneau à droite | `bouton.scrollIntoViewIfNeeded()` après le survol de la ligne, viser `ox: 0.3` |
-## Ajouts v25 (vidéo 027 « New in Metabase 51: Add more context in your tooltips », Metabase 0.65.6.1)
+## Ajouts v27 (vidéo 027 « New in Metabase 51: Add more context in your tooltips », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Titre automatique « métriques 5 par Account → Country » | traduction officielle 0.65 de `${ 0 } metric` : « métrique ${ 0 } » / « métriques ${ 0 } » | `corrigerTraduction` (v15) avec une table `msgid → msgstr` : `'${ 0 } metric': ['${ 0 } métrique', '${ 0 } métriques']` (`projets/new-in-metabase-51-add-more-context-in-your-tooltips/scenes.js`) |
