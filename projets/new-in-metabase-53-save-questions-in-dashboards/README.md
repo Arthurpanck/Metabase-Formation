@@ -1,6 +1,6 @@
 # New in Metabase 53: Save questions in dashboards (036) → « Nouveautés de Metabase 53 : enregistrer des questions dans les tableaux de bord »
 
-Livrée : `videos_fr/Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4` (79,5 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §34.
+Livrée : `videos_fr/Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4` (79,5 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §39.
 
 | Fichier | Rôle |
 |---|---|

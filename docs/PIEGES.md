@@ -372,7 +372,7 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Infobulle parasite d'une barre voisine en allant vers la roue « Visualisation » | trajet en arc du curseur au travers des barres | sortir par le haut du graphique, puis descendre le long de l'axe Y |
 | Infobulle d'une barre 0,7 s trop tôt | le curseur entre dans une barre haute pendant son trajet | arrivée = instant d'apparition de l'infobulle dans l'original, `dur` court (0,5 s) |
 | Données d'un CSV public importé dans l'original (entonnoir e-commerce) | absent de la base d'exemple | Postgres frère, données **recréées semaine par semaine** d'après les étiquettes de l'original (visiteurs, appareils, %), métriques `share` / `count-where` ; fixer les semaines dont l'infobulle montre une variation (`preparer_donnees.py` de 027) |
-## Ajouts v28 (vidéo 036 « New in Metabase 53: Save questions in dashboards », Metabase 0.65.6.1)
+## Ajouts v33 (vidéo 036 « New in Metabase 53: Save questions in dashboards », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Retard de 70 s en fin de prise, pauses de l'original disparues après chaque coupe | original = montage de clips : chaque coupe ouvre une page (goto, attentes, nettoyage par API) hors tempo, et le retard s'additionne | `M.recaler(b)` juste après l'ancre de fin de chaque coupe (`coupe()` de `projets/new-in-metabase-53-save-questions-in-dashboards/scenes.js`) : retard max 4 s |

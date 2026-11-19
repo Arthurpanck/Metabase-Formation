@@ -1264,7 +1264,7 @@ Pas de face cam ni de barre du navigateur (voulu) ; voix anonyme (pas de « Thom
 
 **Piste** : `grille()` pourrait vivre dans `moteur.js` (M.grille) et imposer elle-même un écart ≥ `ecart_ancres_min`, ou `composer.py` pourrait accepter une paire d'ancres marquée « coupe » quel que soit l'écart.
 
-## 34. « New in Metabase 53: Save questions in dashboards » (036, 1 min 20) avec `/traduire-video`
+## 39. « New in Metabase 53: Save questions in dashboards » (036, 1 min 20) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4`, 79,53 s (= original), 1080p, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.1** (fr). Consigne particulière respectée : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce en l'air (l'original n'en contenait pas, vérifié par le QA sur la transcription `medium`) ; « Subscribe » et sa flèche **effacés** de la carte de fin (`carte_fin.py`).
 
@@ -1298,7 +1298,7 @@ ElevenLabs : 15 répliques en une prise, aucune régénération ; ≈ 940 caract
 - Contenu d'exemple traduit en reprenant les tables de noms des vidéos 001/002/014 (aucune nouvelle traduction à inventer).
 - Viewport tiré de l'échelle d'interface de l'original (1698×954 à dpr 1,4, capture 2376 px qui tient dans Xvfb 2400) : fenêtres et menus à la même taille relative que dans l'original.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v28 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v33 »)
 1. Retard cumulé de 70 s : les mises en place des coupes (goto, attentes, API) consomment l'horloge du tempo → `M.recaler(b)` après chaque coupe.
 2. `getByText(/^1 - 25 sur \d+$/).waitFor().catch()` : 30 s perdues sans erreur à chaque ouverture de collection.
 3. Pluriel de la traduction 0.65 jamais rempli (« Déplacer ces ${ 0 } questions… », même avec `{0}`) → nombre réel injecté par `corrigerTraduction`.
