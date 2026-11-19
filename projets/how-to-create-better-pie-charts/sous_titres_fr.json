@@ -1,0 +1,187 @@
+{
+ "_doc": "Sous-titres FR fidèles à la voix anglaise d'origine (version sous-titrée), adaptés à l'écran FR (Metabase 0.65.6.1, thème sombre). repliques : {t, texte}, t = début de phrase de storyboard.json (20 phrases, une réplique chacune). sous_titres : mêmes textes en [début, fin, texte] pour outils/montage/sous_titres.py (fin = début du suivant − 0,05 s ; dernier jusqu'à 105,3 s, avant la carte de fin à 105,5 s). Libellés entre « » = écran FR : « Nos analyses », « Taco Shop », « Commandes Taco Shop » (Taco Shop Orders), « Résumer », « Somme de ... », « Commandes », « Plat » (Menu Items), « Visualiser », « Visualisation », « Camembert », « Autre », « Affichage », « Afficher les pourcentages », « Les deux », « Nombre de décimales », « Données ». « Settings » = l'engrenage (pas de libellé « Paramètres » à cet endroit). Parts = écran FR (49 %, 34 %, 17 %). « What's up guys » → « Salut à tous ! », « Cheers » → « À bientôt ! ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Salut à tous ! Certains adorent les camemberts, d'autres les détestent, mais ils montrent bien les parts d'un tout. Créons-en un !"
+  },
+  {
+   "t": 9.84,
+   "texte": "Je vais ici sur « Nouveau », puis « Question »."
+  },
+  {
+   "t": 13.32,
+   "texte": "Dans « Nos analyses », « Taco Shop », « Commandes Taco Shop ». Puis « Résumer » :"
+  },
+  {
+   "t": 19.5,
+   "texte": "on prend la somme des « Commandes », on choisit de regrouper par « Plat », et je clique sur « Visualiser »."
+  },
+  {
+   "t": 27.72,
+   "texte": "OK, mais je veux le voir en camembert : je vais dans « Visualisation »,"
+  },
+  {
+   "t": 33.32,
+   "texte": "je clique sur « Camembert », et c'est déjà pas mal."
+  },
+  {
+   "t": 38.18,
+   "texte": "Metabase regroupe bien le reste dans « Autre », mais rendons-le encore plus lisible."
+  },
+  {
+   "t": 44.5,
+   "texte": "Je vais ici sur l'engrenage, et dans « Affichage »,"
+  },
+  {
+   "t": 49.88,
+   "texte": "« Afficher les pourcentages » : je les aime sur le graphique, donc « Les deux »."
+  },
+  {
+   "t": 56.42,
+   "texte": "« Nombre de décimales » : supprimons-les. Et pour les secteurs,"
+  },
+  {
+   "t": 61.06,
+   "texte": "je veux juste montrer ce qui domine."
+  },
+  {
+   "t": 64.66,
+   "texte": "Je mets six, et là, je vois facilement que ces 49 %"
+  },
+  {
+   "t": 70.64,
+   "texte": "viennent du California Burrito,"
+  },
+  {
+   "t": 73.16,
+   "texte": "34 % viennent des Carne Asada Fries, et dans « Autre », tous nos autres plats,"
+  },
+  {
+   "t": 79.94,
+   "texte": "qui font ces 17 %."
+  },
+  {
+   "t": 82.38,
+   "texte": "Autre chose à faire ici : allons dans « Données »."
+  },
+  {
+   "t": 86.1,
+   "texte": "Regardez ces couleurs : très proches,"
+  },
+  {
+   "t": 88.94,
+   "texte": "alors passons celle-ci en bleu foncé, et celle-là en violet."
+  },
+  {
+   "t": 95.1,
+   "texte": "Maintenant, on voit bien que le California Burrito et les Carne Asada Fries font la majorité des commandes."
+  },
+  {
+   "t": 104.3,
+   "texte": "À bientôt !"
+  }
+ ],
+ "sous_titres": [
+  [
+   0.0,
+   9.79,
+   "Salut à tous ! Certains adorent les camemberts, d'autres les détestent, mais ils montrent bien les parts d'un tout. Créons-en un !"
+  ],
+  [
+   9.84,
+   13.27,
+   "Je vais ici sur « Nouveau », puis « Question »."
+  ],
+  [
+   13.32,
+   19.45,
+   "Dans « Nos analyses », « Taco Shop », « Commandes Taco Shop ». Puis « Résumer » :"
+  ],
+  [
+   19.5,
+   27.67,
+   "on prend la somme des « Commandes », on choisit de regrouper par « Plat », et je clique sur « Visualiser »."
+  ],
+  [
+   27.72,
+   33.27,
+   "OK, mais je veux le voir en camembert : je vais dans « Visualisation »,"
+  ],
+  [
+   33.32,
+   38.13,
+   "je clique sur « Camembert », et c'est déjà pas mal."
+  ],
+  [
+   38.18,
+   44.45,
+   "Metabase regroupe bien le reste dans « Autre », mais rendons-le encore plus lisible."
+  ],
+  [
+   44.5,
+   49.83,
+   "Je vais ici sur l'engrenage, et dans « Affichage »,"
+  ],
+  [
+   49.88,
+   56.37,
+   "« Afficher les pourcentages » : je les aime sur le graphique, donc « Les deux »."
+  ],
+  [
+   56.42,
+   61.01,
+   "« Nombre de décimales » : supprimons-les. Et pour les secteurs,"
+  ],
+  [
+   61.06,
+   64.61,
+   "je veux juste montrer ce qui domine."
+  ],
+  [
+   64.66,
+   70.59,
+   "Je mets six, et là, je vois facilement que ces 49 %"
+  ],
+  [
+   70.64,
+   73.11,
+   "viennent du California Burrito,"
+  ],
+  [
+   73.16,
+   79.89,
+   "34 % viennent des Carne Asada Fries, et dans « Autre », tous nos autres plats,"
+  ],
+  [
+   79.94,
+   82.33,
+   "qui font ces 17 %."
+  ],
+  [
+   82.38,
+   86.05,
+   "Autre chose à faire ici : allons dans « Données »."
+  ],
+  [
+   86.1,
+   88.89,
+   "Regardez ces couleurs : très proches,"
+  ],
+  [
+   88.94,
+   95.05,
+   "alors passons celle-ci en bleu foncé, et celle-là en violet."
+  ],
+  [
+   95.1,
+   104.25,
+   "Maintenant, on voit bien que le California Burrito et les Carne Asada Fries font la majorité des commandes."
+  ],
+  [
+   104.3,
+   105.3,
+   "À bientôt !"
+  ]
+ ]
+}

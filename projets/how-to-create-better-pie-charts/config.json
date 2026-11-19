@@ -1,144 +1,203 @@
 {
-  "titre": "See what Metabase can do in 2 mins",
-  "source": "videos_en/See_what_Metabase_can_do_in_2_mins.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1600,
-    "h": 900
-  },
-  "dpr": 1.5,
-  "chrome_ui_px": 87,
-  "start": "/",
-  "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
-    "fondu_fin": [
-      117.0,
-      117.8
-    ],
-    "zooms": [
-      [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
-      ],
-      [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
-      ],
-      [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
-      ]
-    ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
-      [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
-      ],
-      [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
-        250,
-        1.9
-      ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
-      ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
-      ]
+ "titre": "How to create better pie charts in Metabase | readability tips",
+ "source": "videos_en/011_Debutant_How_to_create_better_pie_charts_in_Metabase_readability_tips.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "color_scheme": "dark",
+ "viewport": {
+  "w": 1600,
+  "h": 800
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 115.54,
+  "fond": "#59A0DE",
+  "fenetre_largeur": 1668,
+  "fenetre_haut": 128,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    10.6,
+    11.7,
+    12.5,
+    13.4,
+    1600,
+    5.8,
+    1.595
+   ],
+   [
+    13.7,
+    14.6,
+    16.9,
+    17.9,
+    0,
+    308.9,
+    1.595
+   ],
+   [
+    18.6,
+    19.6,
+    25.9,
+    26.9,
+    0,
+    273.4,
+    1.595,
+    [
+     [
+      20.5,
+      21.8,
+      0,
+      778.9
+     ],
+     [
+      22.0,
+      23.0,
+      514.1,
+      705.0
+     ],
+     [
+      25.3,
+      25.8,
+      62.4,
+      775.1
+     ]
     ]
-  },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+   ],
+   [
+    32.1,
+    33.3,
+    35.4,
+    36.4,
+    0,
+    785.6,
+    1.595,
+    [
+     [
+      33.4,
+      34.6,
+      0,
+      238.8
+     ]
+    ]
+   ],
+   [
+    46.1,
+    47.2,
+    47.4,
+    48.4,
+    0,
+    5.8,
+    1.595
+   ],
+   [
+    48.6,
+    49.7,
+    50.9,
+    52.0,
+    0,
+    207.2,
+    1.595
+   ],
+   [
+    54.9,
+    55.7,
+    55.9,
+    56.9,
+    0,
+    576.5,
+    1.595
+   ],
+   [
+    57.1,
+    58.0,
+    58.3,
+    59.3,
+    0,
+    783.7,
+    1.595
+   ],
+   [
+    60.9,
+    62.0,
+    66.2,
+    67.4,
+    0,
+    784.7,
+    1.595
+   ],
+   [
+    69.1,
+    70.1,
+    72.8,
+    73.8,
+    1600,
+    478.7,
+    1.595
+   ],
+   [
+    74.1,
+    75.1,
+    76.1,
+    77.1,
+    902.6,
+    784.7,
+    1.595
+   ],
+   [
+    77.4,
+    78.4,
+    82.0,
+    82.9,
+    1068.6,
+    145.8,
+    1.595
+   ],
+   [
+    85.15,
+    86.2,
+    93.9,
+    94.9,
+    0,
+    305.0,
+    1.595,
+    [
+     [
+      91.3,
+      92.5,
+      0,
+      619.7
+     ]
+    ]
+   ]
+  ],
+  "fondu_fin": [
+   105.25,
+   105.5
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur, pans?] ; point fixe = storyboard.zooms_detail (px de l'original) rapporté à la fenêtre 126-1794 x 128-962 × viewport 1600x800 ; pans = [[t0, t1, cx, cy], ...]",
+  "cartes": [
+   {
+    "image": "fin_fr.png",
+    "debut": 105.25,
+    "fin": 115.54,
+    "fondu": 0,
+    "fondu_entree": 0.25
+   }
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Y."
+ }
 }

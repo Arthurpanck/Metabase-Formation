@@ -94,11 +94,14 @@ def auto_center(a, b, c, d):
 
 ZOOMS = []
 for z in mt.get('zooms', []):
-    a, b, c, d, cx, cy, f = z
+    a, b, c, d, cx, cy, f = z[:7]
+    # 8e élément facultatif : panoramiques pendant le palier, [[t_debut, t_fin, cx, cy], ...] (CSS) : le centre glisse
+    # (même courbe que les zooms) de sa valeur précédente vers (cx, cy) entre t_debut et t_fin
+    pans = [tuple(map(float, p)) for p in (z[7] if len(z) > 7 else [])]
     if cx == 'auto' or cx is None or cy is None:
         cx, cy = auto_center(a, b, c, d)
         print(f'zoom {a}-{d}s : centre auto = ({cx:.0f}, {cy:.0f})', flush=True)
-    ZOOMS.append((a, b, c, d, float(cx), float(cy), f))
+    ZOOMS.append((a, b, c, d, float(cx), float(cy), f, pans))
 
 
 def ease(p):
@@ -108,8 +111,12 @@ def ease(p):
 
 def camera(tau):
     """returns scale (out px per CSS px), left, top of window, zoom factor e (0..1)"""
-    for a, b, c, d, cx, cy, z in ZOOMS:
+    for a, b, c, d, cx, cy, z, pans in ZOOMS:
         if a <= tau <= d:
+            for p0_, p1_, px_, py_ in pans:
+                if tau >= p0_:
+                    k_ = ease((tau - p0_) / max(1e-6, p1_ - p0_))
+                    cx, cy = cx + (px_ - cx) * k_, cy + (py_ - cy) * k_
             e = ease((tau - a) / (b - a)) if tau < b else (1 - ease((tau - c) / (d - c)) if tau > c else 1)
             sz = K0 * z
             p0 = (OX + K0 * cx, OY + K0 * cy)
@@ -136,6 +143,8 @@ def in_transition(tau):
 # background: soft vertical gradient
 yy = np.linspace(0, 1, H)[:, None]
 top, bot = np.array([246, 241, 236.0]), np.array([250, 248, 245.0])  # BGR
+if mt.get('fond'):  # couleur de fond unie de l'original, « #RRGGBB » (défaut : dégradé clair)
+    _f = mt['fond']; top = bot = np.array([int(_f[i:i + 2], 16) for i in (5, 3, 1)], np.float64)
 BG = (top * (1 - yy[..., None]) + bot * yy[..., None]).repeat(W, 1).astype(np.float32)
 BG = np.broadcast_to(BG, (H, W, 3)).copy()
 # tramage léger (fixe) : le dégradé ne couvre que quelques niveaux de gris -> bandes visibles sur les fonds unis (QA 004)
