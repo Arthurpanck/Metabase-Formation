@@ -1,6 +1,6 @@
 # How to create better pie charts in Metabase | readability tips (011) → « Créer de meilleurs camemberts »
 
-Livrée : `videos_fr/Créer de meilleurs camemberts - FR (doublage Clémence).mp4` (115,5 s, Metabase 0.65.6.1 FR, **thème sombre**, voix Clémence). Détail : `docs/RETEX.md` §17.
+Livrée : `videos_fr/Créer de meilleurs camemberts - FR (doublage Clémence).mp4` (115,5 s, Metabase 0.65.6.1 FR, **thème sombre**, voix Clémence ; prise 2 après QA). Détail : `docs/RETEX.md` §17.
 
 | Fichier | Rôle |
 |---|---|

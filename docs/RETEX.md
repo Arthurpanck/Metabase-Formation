@@ -543,3 +543,47 @@ ElevenLabs : **1 422 crédits** (compteur 37 930 → 39 352, offre Creator) : 67
 
 ### Reste imparfait (QA, mineur)
 Logo de fin fixe (l'original anime ses points) ; curseur visible pendant les temps morts où l'original le masque ; survol de « Tax » au lieu de « Created At » vers 158,6 s ; couleurs des trimestres après l'échange des dimensions différentes de l'original (automatiques).
+
+## 17. « How to create better pie charts in Metabase | readability tips » (011, 1 min 55) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Créer de meilleurs camemberts - FR (doublage Clémence).mp4`, 115,53 s (original 115,54 s), 1080p, -16,1 LUFS, voix Clémence (`eleven_v4`, API REST), sans sous-titres. Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/` extrait pour l'occasion.
+
+**Nouveautés de l'original :** interface filmée en **thème sombre** ; données issues d'un **CSV importé** (« Taco Shop Orders », 10 plats, total 20 600) et non de la base d'exemple ; **13 zooms** ×1,595, dont 3 qui se déplacent pendant le palier ; fond bleu vif autour de la fenêtre ; face cam ; carte de fin « Thanks for watching! ».
+
+### Temps par phase (horloge murale, 19/11/2026, départ 08:16 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vidéo (Git LFS), `installer.sh` | principal (Opus 5.5, effort de la session) | 3 min | 0:03 |
+| Analyse : planches, transcription, zooms (detecter_zooms faux ici → 13 zooms remesurés par SIFT, panoramiques), storyboard : 20 phrases, 38 actions à 4 i/s, données exactes des parts | **Analyse** (Sonnet 5.5, `medium`) | 8 min 59 | 0:10 |
+| En parallèle : Metabase 0.65.6.1 neuf + FR + glossaire, option `color_scheme` du moteur (thème sombre vérifié par capture), conteneur Postgres | principal | ~7 min | — |
+| `preparer_donnees.py` (Postgres + base + collection + **import CSV réel**), `scenes.js` (6 scènes) mis au point en 14 passages `--debug --explore`, TERMINÉ ×2 | principal | 12 min | 0:22 |
+| `--debug --explore` final, `contexte_ecran.py`, prise 1 (réussie, retard max 1,1 s), zooms dans `config.json`, test de montage, carte de fin FR | principal | ~6 min | 0:28 |
+| Traduction voyante : 20 répliques + 20 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 58, en parallèle de la prise | 0:27 |
+| Voix : test réplique 1, 19 répliques, assemblage, transcription clip par clip, LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 23, en parallèle du rendu | 0:32 |
+| Rendu muet (`rendu_parallele.py`, 4 parts) | principal | 4 min 47 | 0:33 |
+| Contrôle Whisper `medium` des clips douteux, 2 répliques régénérées (« Fraïze » lu « fraise »), remultiplexage : **première version livrable** | principal | 1 min 30 | **0:34** |
+| Contrôle qualité : 1 bloquant, 0 gênant, 7 mineurs ; 30 actions mesurées (écart -0,4 à +0,4 s) | **QA** (Opus 5.5, `high`) | 8 min 34 | 0:43 |
+| Corrections (survols, carte de fin, entrée des zooms), test `--debug`, prise 2, test de montage, rendu final (3 min 20), remultiplexage | principal | 8 min 40 | 0:52 |
+| README, RETEX, PIÈGES, commit, push sur main | principal | ~5 min | **≈ 57 min** |
+
+Tokens des sous-agents : Analyse 219 k ; Traducteur 135 k ; Voix 86 k ; QA 216 k.
+ElevenLabs : **≈ 660 crédits** (compteur 40 028 → 40 574 pour les 20 répliques, puis 2 répliques régénérées après correction du texte lu, ≈ 210 caractères) ; offre Creator.
+
+### Ce qui a marché
+- **Thème sombre sans réglage Metabase** : Metabase 0.65 a un réglage `color-scheme` (défaut `auto`) qui suit la préférence système ; le moteur émule `prefers-color-scheme: dark` (`config.color_scheme`). Rendu identique au style de l'original, graphiques compris.
+- **Un vrai import CSV** plutôt qu'une question SQL à données littérales : Postgres en conteneur frère, `POST /api/upload/csv` dans la collection « Taco Shop ». Le parcours du sélecteur (« Nos analyses » → « Taco Shop » → « Commandes Taco Shop »), le fil d'Ariane, l'icône de modèle et la colonne `_mb_row_id` sont ceux de l'original. Les en-têtes du CSV en français (« Plat », « Commandes ») donnent directement le titre « Somme de Commandes par Plat ».
+- **Mêmes chiffres que l'original** : 48,54 / 33,98 / 5,83 / 2,91 / Autre 8,74 %, puis 49 / 34 / 17 % au seuil 6 ; infobulle « Autre » identique (8 plats, 3 600).
+- **Viewport aux proportions de la fenêtre de l'original** (1600×800 pour 1668×834) : les points fixes des zooms mesurés sur l'original se transposent sans retouche (QA : centres à ±10 px).
+- Vidéo courte : première version livrable à 34 min, version corrigée à 52 min.
+
+### Problèmes nouveaux et corrections (voir PIÈGES « Ajouts v11 »)
+1. **Outils, évolutions génériques** : `moteur.js` → `config.color_scheme` ; `composer.py` → `montage.fond` (couleur unie de l'original) et **panoramiques** pendant un zoom (8ᵉ élément `[[t0, t1, cx, cy], …]`). Anciens projets inchangés (options absentes = comportement d'avant).
+2. **Survol raté sur la prise réelle (QA, bloquant)** : le curseur allait d'une part à l'autre en ligne droite à travers le trou de l'anneau ; l'infobulle de la part précédente, encore affichée, interceptait le survol de « Autre ». En `--debug` (curseur en 2 pas) tout passait. Correction : approcher chaque part **par l'extérieur de l'anneau**, entrer sur sa partie externe, vérifier l'infobulle attendue (« Rolled Tacos ») et réessayer sinon.
+3. **Pastilles de couleur nommées par leur couleur** : après le 1ᵉʳ changement, deux pastilles portent `#227FD2` ; la 2ᵉ se choisit à la hauteur du nom de la ligne.
+4. **Prononciation** : « Carne Asada Fraïze » est lu « fraise » ; `texte_oral` = « frites carne asada » (le sens exact). « Camembert » et « Données » sont bien prononcés (Whisper `small` les entendait mal, `medium` les entend bien).
+5. **Carte de fin** posée 0,6 s trop tôt (QA) : `fondu_entree` s'applique **avant** `debut` dans `composer.py` ; carte à 105,6 avec fondu de 0,15 s.
+6. **Entrée des zooms** 0,1 à 0,4 s après l'original (courbe d'easing symétrique de composer.py contre une entrée rapide dans l'original) : entrées avancées de 0,15 s dans `config.json`. Une courbe « sortie lente » générique reste à faire (AMELIORATIONS).
+
+### Reste imparfait (QA, mineur)
+Pas de face cam ; base « Taco Shop » en plus dans le sélecteur de données ; accueil « Voici quelques explorations de Taco Shop » au lieu des radiographies de la base d'exemple ; curseur main (et non flèche) sur les parts et flèche (et non barre de texte) dans les champs (`cursor.js` ne dessine que flèche et main) ; pas d'ombre portée sous la fenêtre ; pourcentages des infobulles au point décimal (« 48.54 % », Metabase) ; fondu vers le fond bleu au lieu d'un noir de 0,2 s avant la carte de fin.

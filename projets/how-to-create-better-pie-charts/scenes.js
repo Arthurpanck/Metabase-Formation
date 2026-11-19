@@ -98,14 +98,28 @@ module.exports = (M) => {
         return { x: b.x, y: b.y, width: b.width, height: b.height };
       });
       const c = { x: g.x + g.width / 2, y: g.y + g.height / 2 };
-      const r = Math.min(g.width, g.height) * 0.40;
-      const pt = (deg) => ({ x: c.x + r * Math.sin(deg * Math.PI / 180), y: c.y - r * Math.cos(deg * Math.PI / 180) });
-      log('anneau', JSON.stringify(g), r);
-      await hoverAt(69.3, null, { xy: pt(95), dur: 1.4 });
+      const R = Math.min(g.width, g.height) / 2;   // demi-côté du svg ; l'anneau va de ≈ 0,55 R à ≈ 0,88 R
+      const pt = (deg, k) => ({ x: c.x + k * R * Math.sin(deg * Math.PI / 180), y: c.y - k * R * Math.cos(deg * Math.PI / 180) });
+      log('anneau', JSON.stringify(g), R);
+      // QA : traverser l'anneau (ou son trou) fait surgir l'infobulle d'une autre part, qui intercepte ensuite le survol.
+      // On approche toujours chaque part PAR L'EXTÉRIEUR (k ≈ 1,02, hors de l'anneau), puis on entre sur sa partie externe (k = 0,8).
+      await hoverAt(68.7, null, { xy: pt(95, 1.02), dur: 1.4 });
+      await hoverAt(69.3, null, { xy: pt(95, 0.8), dur: 0.5 });
       await shot('survol_california');
-      await hoverAt(73.8, null, { xy: pt(232), dur: 1.4 });
+      // vers Carne Asada Fries : sortie à droite, tour par le bas à l'extérieur, entrée à 225°
+      await hoverAt(71.9, null, { xy: pt(150, 1.02), dur: 1.0 });
+      await hoverAt(73.3, null, { xy: pt(225, 1.02), dur: 1.3 });
+      await hoverAt(73.8, null, { xy: pt(225, 0.8), dur: 0.45 });
       await shot('survol_carne');
-      await hoverAt(77.6, null, { xy: pt(325), dur: 1.2 });
+      // vers Autre : sortie à gauche, tour par l'extérieur, entrée sur la partie externe de la part grise
+      await hoverAt(76.5, null, { xy: pt(270, 1.02), dur: 0.8 });
+      await hoverAt(77.2, null, { xy: pt(325, 1.02), dur: 0.6 });
+      await hoverAt(77.6, null, { xy: pt(325, 0.8), dur: 0.35 });
+      for (let i = 0; i < 4 && !(await vis(page.getByText('Rolled Tacos', { exact: true }).first())); i++) {
+        log('infobulle Autre absente : nouvel essai'); await M.moveTo(pt(325, 1.02).x, pt(325, 1.02).y, 0.15); await sleep(150);
+        await M.moveTo(pt(322, 0.78).x, pt(322, 0.78).y, 0.2); await sleep(250);
+      }
+      anchor(78.4);
       await shot('survol_autre2');
       await hoverAt(83.0, null, { xy: { x: 560, y: 520 }, dur: 1.5 });
     },
