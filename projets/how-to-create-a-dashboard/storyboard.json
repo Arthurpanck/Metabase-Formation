@@ -1,0 +1,2233 @@
+{
+ "source": "videos_en/012_Debutant_How_to_create_a_dashboard_Getting_started_with_Metabase.mp4",
+ "duree": 315.4,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 0.88,
+   "texte_en": "Hey everyone,"
+  },
+  {
+   "t": 1.06,
+   "fin": 5.16,
+   "texte_en": "this is Abed and in this video I will show you how you can create dashboards in Metabase."
+  },
+  {
+   "t": 5.52,
+   "fin": 9.72,
+   "texte_en": "Now, dashboards in Metabase are collections of questions that you have asked before.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 10.28,
+   "fin": 14.46,
+   "texte_en": "Here we have an example of a dashboard that you can find when deploying Metabase for the first time.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 14.52,
+   "fin": 17.4,
+   "texte_en": "It's called the e-commerce, so you can go and check it out."
+  },
+  {
+   "t": 17.98,
+   "fin": 24.14,
+   "texte_en": "Now we can see here we have several cards with charts and tables as well as headings and text."
+  },
+  {
+   "t": 24.54,
+   "fin": 26.76,
+   "texte_en": "We also have several tabs up here."
+  },
+  {
+   "t": 27.76,
+   "fin": 31.48,
+   "texte_en": "Of course you can add filters to your dashboard, which we will cover in a separate video.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 32.16,
+   "fin": 37.62,
+   "texte_en": "We can also have linked cards, in which you can connect to any tables, models,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 37.9,
+   "fin": 45.44,
+   "texte_en": "dashboards or even collections, so you can organize your dashboard and make it easier to navigate between related data or jump directly to something else.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 46.0,
+   "fin": 48.48,
+   "texte_en": "For example, here we have a dashboard collection,"
+  },
+  {
+   "t": 48.56,
+   "fin": 52.7,
+   "texte_en": "let's check it out, and this is easier from the dashboard, we come up here."
+  },
+  {
+   "t": 53.08,
+   "fin": 56.32,
+   "texte_en": "Now to create a new dashboard, press on New, select Dashboard,"
+  },
+  {
+   "t": 57.42,
+   "fin": 58.22,
+   "texte_en": "let's give it a name,"
+  },
+  {
+   "t": 58.4,
+   "fin": 61.82,
+   "texte_en": "Example Dashboard, and let's save it in the Dashboard collection."
+  },
+  {
+   "t": 62.16,
+   "fin": 67.14,
+   "texte_en": "Of course you can create a new collection, or you can choose the collection where you saved all your questions, which makes more sense."
+  },
+  {
+   "t": 67.8,
+   "fin": 74.08,
+   "texte_en": "Now here we are in the edit mode of the dashboard, so you can add questions or you can ask a new one."
+  },
+  {
+   "t": 74.92,
+   "fin": 78.34,
+   "texte_en": "If you don't know how to ask a new question, make sure to watch our video about it."
+  },
+  {
+   "t": 78.7,
+   "fin": 80.72,
+   "texte_en": "Now for this example, let's add a few questions,"
+  },
+  {
+   "t": 81.1,
+   "fin": 83.08,
+   "texte_en": "for example Number of accounts,"
+  },
+  {
+   "t": 84.68,
+   "fin": 86.12,
+   "texte_en": "Revenue and orders over time,"
+  },
+  {
+   "t": 87.62,
+   "fin": 91.4,
+   "texte_en": "Sum of total by category and the Cumulative count of accounts."
+  },
+  {
+   "t": 91.92,
+   "fin": 94.16,
+   "texte_en": "Okay, you can adjust each card,"
+  },
+  {
+   "t": 94.34,
+   "fin": 101.62,
+   "texte_en": "you can resize them or you can move them anywhere you want, so let's just adjust it to make this dashboard a beautiful one."
+  },
+  {
+   "t": 102.36,
+   "fin": 104.4,
+   "texte_en": "Okay, this one like this, that,"
+  },
+  {
+   "t": 104.84,
+   "fin": 106.02,
+   "texte_en": "okay, let's add a heading,"
+  },
+  {
+   "t": 106.46,
+   "fin": 110.88,
+   "texte_en": "press on T and let's call it Sales Analysis, for example,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 110.88,
+   "fin": 113.98,
+   "texte_en": "and let's add some text in the text."
+  },
+  {
+   "t": 114.14,
+   "fin": 121.06,
+   "texte_en": "You can use markdown. For example you can add a heading here, or a text variable, like let's call this heading one,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 121.06,
+   "fin": 124.1,
+   "texte_en": "and here are some text about this dashboard,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 124.92,
+   "fin": 130.68,
+   "texte_en": "anything that can fit. And I will link an article about using markdown in your dashboard in the description box,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 130.76,
+   "fin": 133.58,
+   "texte_en": "make sure to check it out. And when you save it,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 133.58,
+   "fin": 137.68,
+   "texte_en": "you can see this is the heading and this is the text, but let's move them up here,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 137.88,
+   "fin": 139.02,
+   "texte_en": "let's edit again,"
+  },
+  {
+   "t": 139.74,
+   "fin": 141.44,
+   "texte_en": "okay, and let's move them up here."
+  },
+  {
+   "t": 142.24,
+   "fin": 149.46,
+   "texte_en": "So now the best way to add your cards directly to the dashboard is actually by using the preset layouts that we have under the section here.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 149.68,
+   "fin": 153.52,
+   "texte_en": "Let's create a new tab and let's select the section,"
+  },
+  {
+   "t": 153.54,
+   "fin": 155.62,
+   "texte_en": "we can see we have several layout options,"
+  },
+  {
+   "t": 156.08,
+   "fin": 163.12,
+   "texte_en": "let's select the first one, and you can see directly we have four cards and the heading,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 163.12,
+   "fin": 168.84,
+   "texte_en": "so this will be way easier than adding your questions from the beginning, you have a preset layout, it's a pretty cool one.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 169.8,
+   "fin": 175.38,
+   "texte_en": "So let's type the heading here, and you can add each question,"
+  },
+  {
+   "t": 175.56,
+   "fin": 182.02,
+   "texte_en": "you can add a question to each card by pressing on the card and add any question you want from your collection,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 182.02,
+   "fin": 185.46,
+   "texte_en": "and let's do another one here, okay."
+  },
+  {
+   "t": 185.9,
+   "fin": 188.5,
+   "texte_en": "Now of course we can add a filter from here,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 188.64,
+   "fin": 194.32,
+   "texte_en": "again we will discuss this in a separate video, and also you can adjust the width of the dashboard",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 194.32,
+   "fin": 200.08,
+   "texte_en": "if you want to make it full width or you don't want, depends on your screen size or whatever you want.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 200.58,
+   "fin": 204.0,
+   "texte_en": "Now on the card level you can edit each card,"
+  },
+  {
+   "t": 204.16,
+   "fin": 209.32,
+   "texte_en": "you can move them to another tab, let's for example move this one to tab number one,"
+  },
+  {
+   "t": 210.02,
+   "fin": 217.82,
+   "texte_en": "you can even edit the visualization on each card, but for charts you can edit the text or change the color of it,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 217.82,
+   "fin": 223.34,
+   "texte_en": "like this one for example, but for the text card let's go back to the first tab,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 224.32,
+   "fin": 226.06,
+   "texte_en": "here we have this text card,"
+  },
+  {
+   "t": 227.12,
+   "fin": 228.9,
+   "texte_en": "you can make the background transparent,"
+  },
+  {
+   "t": 229.64,
+   "fin": 232.7,
+   "texte_en": "you can even adjust the alignment of the text, whatever you want."
+  },
+  {
+   "t": 233.6,
+   "fin": 235.1,
+   "texte_en": "Also let's save it,"
+  },
+  {
+   "t": 235.52,
+   "fin": 238.84,
+   "texte_en": "also you can replace the cards themselves by another question,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 239.28,
+   "fin": 244.2,
+   "texte_en": "for example here, let's check it out, and you can duplicate them as well."
+  },
+  {
+   "t": 244.82,
+   "fin": 250.46,
+   "texte_en": "Now this is all done in the edit mode of the dashboard, so let's save it, and I want to show you something else,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 250.46,
+   "fin": 257.6,
+   "texte_en": "that here we can export this dashboard as a PDF, or this tab actually only, so we can see how it looks,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 257.72,
+   "fin": 260.72,
+   "texte_en": "you can share it with your clients or with your managers or colleagues,"
+  },
+  {
+   "t": 261.18,
+   "fin": 268.36,
+   "texte_en": "you can also duplicate the whole dashboard, which is, if you have like a preset of a dashboard and you just want to do some edits,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 268.48,
+   "fin": 272.86,
+   "texte_en": "this will be a great one, or you can even move it to another collection if you want."
+  },
+  {
+   "t": 273.82,
+   "fin": 277.16,
+   "texte_en": "If you want to embed it, you press on the sharing button here,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 277.16,
+   "fin": 281.8,
+   "texte_en": "we will have a separate video about embedding, and the last thing I want to show you",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 281.8,
+   "fin": 285.6,
+   "texte_en": "is that you can edit each question on the dashboard when you are not in the edit mode,",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 285.84,
+   "fin": 288.34,
+   "texte_en": "like for example here, you can edit this question,"
+  },
+  {
+   "t": 288.64,
+   "fin": 292.04,
+   "texte_en": "so when you are in the edit mode you can customize the cards,"
+  },
+  {
+   "t": 292.12,
+   "fin": 294.42,
+   "texte_en": "you can move them anywhere you want, and when you're",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 294.42,
+   "fin": 300.15,
+   "texte_en": "not in the edit mode you can just directly edit the question on any card."
+  },
+  {
+   "t": 300.75,
+   "fin": 304.59,
+   "texte_en": "And yeah, that's it, this is the basics of creating a dashboard in Metabase,"
+  },
+  {
+   "t": 304.95,
+   "fin": 310.17,
+   "texte_en": "give it a try and give it a thumbs up for this video if you like it, and see you in the next one!"
+  }
+ ],
+ "zooms": [
+  [
+   33.5,
+   33.8,
+   38.9,
+   39.4,
+   1.532
+  ],
+  [
+   152.5,
+   152.9,
+   157.4,
+   158.0,
+   2.0
+  ],
+  [
+   187.1,
+   187.6,
+   194.8,
+   195.3,
+   1.999
+  ],
+  [
+   204.4,
+   204.7,
+   210.7,
+   211.2,
+   2.0
+  ],
+  [
+   224.7,
+   224.9,
+   228.7,
+   229.1,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.338,
+   0.893
+  ],
+  [
+   0.871,
+   0.005
+  ],
+  [
+   0.871,
+   0.005
+  ],
+  [
+   0.283,
+   0.216
+  ],
+  [
+   0.761,
+   0.309
+  ]
+ ],
+ "fondus": [
+  [
+   309.8,
+   315.3
+  ]
+ ],
+ "fenetre_ref": [
+  240,
+  108,
+  1440,
+  840
+ ],
+ "changements_ecran": [
+  5.6,
+  27.6,
+  47.2,
+  56.4,
+  61.6,
+  64.6,
+  67.8,
+  130.8,
+  134.0,
+  137.8,
+  177.2,
+  178.8,
+  180.8,
+  182.0,
+  182.8,
+  184.0,
+  185.0,
+  186.4,
+  216.2,
+  221.4,
+  227.8,
+  233.6,
+  240.4,
+  241.4,
+  243.4,
+  247.0,
+  248.2,
+  249.0,
+  250.4,
+  257.4,
+  263.4
+ ],
+ "actions": [
+  {
+   "t": 5.7,
+   "type": "attente",
+   "cible": "Aucun curseur visible jusqu'à 25.7 ; la voix parle sur le dashboard exemple",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Overview, mode lecture",
+   "phrase": 2
+  },
+  {
+   "t": 26.0,
+   "type": "survol",
+   "cible": "Le curseur (flèche) apparaît à droite (~(1420,338)) puis descend vers les onglets",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Overview",
+   "phrase": 6
+  },
+  {
+   "t": 27.25,
+   "type": "clic",
+   "cible": "Onglet « Demographics » (~(730,246))",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Overview → Demographics (charge 27.5, cartes prêtes ~28.0)",
+   "phrase": 6
+  },
+  {
+   "t": 29.0,
+   "type": "survol",
+   "cible": "Filtre « Location » (~(1090,293), 4e filtre après Vendor / Date Range / Category)",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics",
+   "phrase": 7
+  },
+  {
+   "t": 29.2,
+   "type": "clic",
+   "cible": "Filtre « Location »",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics ; popover : champ « Search the list », cases AK, AL, AR, AZ, CA, CO, CT, DE…, bouton « Add filter » grisé",
+   "phrase": 7
+  },
+  {
+   "t": 29.9,
+   "type": "clic",
+   "cible": "Case « AK » (~(1050,385))",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics ; AK coché, bouton « Add filter » bleu (~(1248,670))",
+   "phrase": 7
+  },
+  {
+   "t": 30.75,
+   "type": "survol",
+   "cible": "Bouton « Add filter » (~(1248,670))",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics, popover Location",
+   "phrase": 7
+  },
+  {
+   "t": 31.25,
+   "type": "clic",
+   "cible": "Bouton « Add filter »",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics ; popover fermé 31.5, pastille « Location : AK » (bord bleu), cartes se rechargent, carte « Revenue by state » ne montre plus que l'Alaska",
+   "phrase": 7
+  },
+  {
+   "t": 32.8,
+   "type": "defilement",
+   "cible": "Molette vers le bas (page défile jusqu'en bas, ~50 px visibles en plus) 32.8→33.3 ; curseur flèche à droite (~(1560,280))",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics, filtre Location=AK",
+   "phrase": 8
+  },
+  {
+   "t": 35.0,
+   "type": "survol",
+   "cible": "Carte lien « Dashboard collection » (icône dossier + texte, tout en bas du dashboard, ~(680,907)) ; le curseur y reste jusqu'au clic (main, hors cadre de la capture à 44-47) ; bulle d'état Chrome « localhost:3000/collection/9-dashboard-collection » en bas à gauche dès ~36",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics (zoom ×1.532 de 33.5 à 39.4)",
+   "phrase": 8,
+   "zoom": 0
+  },
+  {
+   "t": 47.1,
+   "type": "clic",
+   "cible": "Carte lien « Dashboard collection »",
+   "ecran": "Dashboard « E-commerce insights » (collection E-commerce), onglet Demographics → page collection (47.25)",
+   "phrase": 10
+  },
+  {
+   "t": 47.8,
+   "type": "survol",
+   "cible": "Curseur main qui erre sur la liste (lignes Revenue and orders over time, Plan… ; bulles d'état d'URL de question) puis monte à droite ~(1400,415) à 52.0",
+   "ecran": "Page collection « Dashboard collection » : titre avec médaille jaune, section « Dashboards » (carte épinglée « Company Performance Overview / A dashboard »), tableau Type / Name / Last edited by / Last edited at",
+   "phrase": 10
+  },
+  {
+   "t": 54.25,
+   "type": "survol",
+   "cible": "Bouton bleu « + New » (~(1556,136)) ; arrivée 54.25",
+   "ecran": "Page « Dashboard collection »",
+   "phrase": 12
+  },
+  {
+   "t": 54.75,
+   "type": "clic",
+   "cible": "Bouton « + New »",
+   "ecran": "Menu : Question, SQL query, Dashboard, Collection, Model (visible dès 55.0)",
+   "phrase": 12
+  },
+  {
+   "t": 55.75,
+   "type": "survol",
+   "cible": "Entrée « Dashboard » du menu (~(1520,290))",
+   "ecran": "Menu « + New » ouvert",
+   "phrase": 12
+  },
+  {
+   "t": 56.1,
+   "type": "clic",
+   "cible": "Entrée « Dashboard »",
+   "ecran": "Modale « New dashboard » (visible 56.5) : champs Name (placeholder « What is the name of your dashboard? »), Description (« It's optional but oh, so helpful »), « Which collection should this go in? » = Dashboard collection ; boutons Cancel / Create (grisé)",
+   "phrase": 12
+  },
+  {
+   "t": 57.0,
+   "type": "survol",
+   "cible": "Curseur main près du « × » de la modale (~(1227,357)), immobile jusqu'à 57.5",
+   "ecran": "Modale New dashboard",
+   "phrase": 12
+  },
+  {
+   "t": 57.5,
+   "type": "saisie",
+   "cible": "Texte exact tapé dans « Name » : « Example Dashboard » (frappe 57.7→60.75, ~5 car/s, sans clic préalable visible)",
+   "ecran": "Modale New dashboard ; bouton Create devient bleu dès le 1er caractère",
+   "phrase": 13,
+   "texte": "Example Dashboard",
+   "fin": 60.75
+  },
+  {
+   "t": 61.0,
+   "type": "survol",
+   "cible": "Champ collection « Dashboard collection » (~(960,660)), texte bleu au survol",
+   "ecran": "Modale New dashboard",
+   "phrase": 14
+  },
+  {
+   "t": 61.5,
+   "type": "clic",
+   "cible": "Champ collection",
+   "ecran": "Modale « Select a collection » (61.75) : onglets Recents / Collections, groupe « Today » : E-commerce, Dashboard collection (surligné bleu = sélectionnée) ; boutons Cancel / Select en bas à droite",
+   "phrase": 14
+  },
+  {
+   "t": 62.75,
+   "type": "survol",
+   "cible": "Ligne « Dashboard collection » (~(953,452))",
+   "ecran": "Modale Select a collection",
+   "phrase": 15
+  },
+  {
+   "t": 63.5,
+   "type": "clic",
+   "cible": "Ligne « Dashboard collection » (déjà sélectionnée, aucun changement visible)",
+   "ecran": "Modale Select a collection",
+   "phrase": 15,
+   "doute": true
+  },
+  {
+   "t": 64.0,
+   "type": "survol",
+   "cible": "Bouton « Select » en bas à droite de la modale (~(1465,846), en partie sous la bulle face cam)",
+   "ecran": "Modale Select a collection",
+   "phrase": 15
+  },
+  {
+   "t": 64.3,
+   "type": "clic",
+   "cible": "Bouton « Select »",
+   "ecran": "Retour modale New dashboard (64.5), collection = Dashboard collection",
+   "phrase": 15
+  },
+  {
+   "t": 66.0,
+   "type": "survol",
+   "cible": "Bouton bleu « Create » (~(1191,718))",
+   "ecran": "Modale New dashboard, Name = Example Dashboard",
+   "phrase": 15
+  },
+  {
+   "t": 67.5,
+   "type": "clic",
+   "cible": "Bouton « Create » (l'original marque ~1.5 s sur le bouton ; pointeur main à l'appui)",
+   "ecran": "Bouton grisé 67.75 puis éditeur du dashboard (68.0)",
+   "phrase": 16
+  },
+  {
+   "t": 68.0,
+   "type": "attente",
+   "cible": "Curseur main immobile au centre (~(1200,750)) jusqu'à 71, puis masqué (71→76.25) ; la voix décrit le mode édition",
+   "ecran": "Dashboard « Example Dashboard » en mode édition : bandeau bleu « You're editing this dashboard. » + Cancel / Save, titre « Example Dashboard » (sous-titre « Edited a few seconds ago by you »), onglet « Tab 1 » avec chevron et « + », barre d'icônes (+, T, lien, section, filtre, …), état vide « This dashboard is looking empty. Add a saved question, or ask a new one »",
+   "phrase": 16
+  },
+  {
+   "t": 76.25,
+   "type": "survol",
+   "cible": "Le curseur réapparaît (~(1000,640)) et glisse vers le lien « Add a saved question » (~(730,451)), arrivée 79.75",
+   "ecran": "Dashboard vide, mode édition",
+   "phrase": 17
+  },
+  {
+   "t": 80.2,
+   "type": "clic",
+   "cible": "Lien « Add a saved question »",
+   "ecran": "Panneau latéral droit (80.5 chargement, 80.75 liste) : champ « Search… », fil « OUR ANALYTICS > DASHBOARD COLLECTION », 9 questions : Active and non-active accounts, Cumulative count of accounts, Customers, Number of accounts, Order per month, Orders, Plan, Revenue and orders over time, Sum of total by category",
+   "phrase": 18
+  },
+  {
+   "t": 83.25,
+   "type": "survol",
+   "cible": "Ligne « Number of accounts » (~(1398,482))",
+   "ecran": "Panneau de questions",
+   "phrase": 19
+  },
+  {
+   "t": 83.85,
+   "type": "clic",
+   "cible": "Ligne « Number of accounts »",
+   "ecran": "Carte scalaire « 2,495 / Number of accounts » posée en haut à gauche (84.0), petite (6 col × 3 lignes)",
+   "phrase": 19
+  },
+  {
+   "t": 84.5,
+   "type": "survol",
+   "cible": "Ligne « Revenue and orders over time » (~(1426,642))",
+   "ecran": "Panneau de questions",
+   "phrase": 20
+  },
+  {
+   "t": 85.6,
+   "type": "clic",
+   "cible": "Ligne « Revenue and orders over time »",
+   "ecran": "Carte combo posée à droite du scalaire (85.75), 12 col × 6 lignes, colonne 6",
+   "phrase": 20
+  },
+  {
+   "t": 86.9,
+   "type": "survol",
+   "cible": "Ligne « Sum of total by category » (~(1410,682))",
+   "ecran": "Panneau de questions",
+   "phrase": 20
+  },
+  {
+   "t": 87.15,
+   "type": "clic",
+   "cible": "Ligne « Sum of total by category »",
+   "ecran": "Carte barres vertes posée sous (chargement 87.25, rendue 87.75), 12×6 à gauche",
+   "phrase": 20
+  },
+  {
+   "t": 91.5,
+   "type": "survol",
+   "cible": "Ligne « Cumulative count of accounts » (~(1426,402))",
+   "ecran": "Panneau de questions",
+   "phrase": 21
+  },
+  {
+   "t": 91.65,
+   "type": "clic",
+   "cible": "Ligne « Cumulative count of accounts »",
+   "ecran": "Carte courbe bleue posée à droite de la précédente (chargement 91.75, rendue 92.25), 12×6 ; layout 1 : Number (6×3) + Revenue (12×6, col 6) en haut ; Sum + Cumulative (12×6 chacune) en dessous",
+   "phrase": 22
+  },
+  {
+   "t": 98.5,
+   "type": "survol",
+   "cible": "Titre de la carte « Revenue and orders over time » (~(770,307))",
+   "ecran": "Edition, panneau de questions encore ouvert",
+   "phrase": 23
+  },
+  {
+   "t": 98.6,
+   "type": "glisser",
+   "cible": "Glisser la carte « Revenue and orders over time » de (770,307) vers (1002,299) : décalée d'environ 6 colonnes vers la droite (colonne 6 → colonne 12), 98.6→99.5",
+   "ecran": "Pendant le glissé la carte est surélevée ; au dépôt (99.5) elle occupe la moitié droite de la 1re rangée, la carte Sum of total remonte sous le scalaire",
+   "phrase": 23,
+   "depart": [
+    770,
+    307
+   ],
+   "arrivee": [
+    1002,
+    299
+   ],
+   "fin": 99.5
+  },
+  {
+   "t": 100.0,
+   "type": "survol",
+   "cible": "Coin bas-droit de la carte « Number of accounts » (poignée de redimensionnement, ~(531,413))",
+   "ecran": "Edition",
+   "phrase": 23
+  },
+  {
+   "t": 100.2,
+   "type": "glisser",
+   "cible": "Redimensionner la carte « Number of accounts » en tirant la poignée bas-droit de (531,413) vers (760,509) : de 6×3 à 12×6 cases, 100.2→102.9 (la carte Sum of total est repoussée vers le bas à chaque cran)",
+   "ecran": "Scalaire 2,495 en grand, même taille que les cartes voisines",
+   "phrase": 23,
+   "depart": [
+    531,
+    413
+   ],
+   "arrivee": [
+    760,
+    509
+   ],
+   "fin": 102.9
+  },
+  {
+   "t": 103.25,
+   "type": "survol",
+   "cible": "Cartes « Sum of total by category » puis « Cumulative count of accounts » (barre d'icônes de carte visible au survol)",
+   "ecran": "Edition",
+   "phrase": 24
+  },
+  {
+   "t": 104.0,
+   "type": "glisser",
+   "cible": "Appui court sur l'en-tête de la carte « Cumulative count of accounts » (carte grisée 104.0-104.5, aucun déplacement net)",
+   "ecran": "Edition, 4 cartes en grille 2×2",
+   "phrase": 24,
+   "doute": true,
+   "fin": 104.5
+  },
+  {
+   "t": 106.5,
+   "type": "survol",
+   "cible": "Icône « T » (Add a heading or text) de la barre d'icônes (~(1083,193) panneau ouvert)",
+   "ecran": "Edition, panneau de questions ouvert",
+   "phrase": 26
+  },
+  {
+   "t": 106.9,
+   "type": "clic",
+   "cible": "Icône « T »",
+   "ecran": "Menu : Heading / Text (107.0)",
+   "phrase": 26
+  },
+  {
+   "t": 107.25,
+   "type": "survol",
+   "cible": "Entrée « Heading » (~(1090,225))",
+   "ecran": "Menu T",
+   "phrase": 26
+  },
+  {
+   "t": 108.35,
+   "type": "clic",
+   "cible": "Entrée « Heading »",
+   "ecran": "Carte titre « Heading » (placeholder gris) ajoutée sous les 4 cartes (108.5), 24 col × 1 ligne, en focus",
+   "phrase": 26
+  },
+  {
+   "t": 109.4,
+   "type": "saisie",
+   "cible": "Texte exact : « Sales Analysis » dans la carte titre (frappe 109.4→112.5)",
+   "ecran": "Carte titre",
+   "phrase": 26,
+   "texte": "Sales Analysis",
+   "fin": 112.5
+  },
+  {
+   "t": 114.25,
+   "type": "survol",
+   "cible": "Icône « T »",
+   "ecran": "Edition",
+   "phrase": 28
+  },
+  {
+   "t": 114.6,
+   "type": "clic",
+   "cible": "Icône « T »",
+   "ecran": "Menu Heading / Text",
+   "phrase": 28
+  },
+  {
+   "t": 115.0,
+   "type": "survol",
+   "cible": "Entrée « Text » (~(1090,250))",
+   "ecran": "Menu T",
+   "phrase": 28
+  },
+  {
+   "t": 115.2,
+   "type": "clic",
+   "cible": "Entrée « Text »",
+   "ecran": "Carte texte vide ajoutée sous « Sales Analysis » (115.25), 12 col environ × 3 lignes, éditeur Markdown (police mono)",
+   "phrase": 28
+  },
+  {
+   "t": 116.6,
+   "type": "clic",
+   "cible": "Dans la carte texte (zone d'édition, main à 116.5)",
+   "ecran": "Carte texte en focus",
+   "phrase": 28
+  },
+  {
+   "t": 117.0,
+   "type": "saisie",
+   "cible": "Ligne 1 exacte : « # heading 1 » (117.0→119.6), Entrée (~120.8), puis ligne 2 exacte : « This Dashboard is about sales » (121.2→126.9)",
+   "ecran": "Carte texte (markdown brut visible pendant la frappe)",
+   "phrase": 28,
+   "texte": "# heading 1\nThis Dashboard is about sales",
+   "fin": 126.9
+  },
+  {
+   "t": 128.6,
+   "type": "clic",
+   "cible": "Clic hors de la carte texte (zone vide en dessous, curseur flèche ~(1060,830) puis ~(420,820))",
+   "ecran": "Carte texte rendue : « heading 1 » (titre gras) + « This Dashboard is about sales »",
+   "phrase": 30
+  },
+  {
+   "t": 130.5,
+   "type": "defilement",
+   "cible": "Molette vers le bas (130.5→131.0) : la page défile jusqu'en bas",
+   "ecran": "Edition, vue du bas",
+   "phrase": 31
+  },
+  {
+   "t": 133.0,
+   "type": "survol",
+   "cible": "Bouton blanc « Save » (~(1594,134))",
+   "ecran": "Edition",
+   "phrase": 31
+  },
+  {
+   "t": 133.6,
+   "type": "clic",
+   "cible": "Bouton « Save »",
+   "ecran": "Mode lecture (134.0) : fil d'Ariane « Dashboard collection », icônes crayon / abonnement / partage / horloge / signet / info / « … », cartes avec titres",
+   "phrase": 32
+  },
+  {
+   "t": 134.5,
+   "type": "survol",
+   "cible": "Carte texte (main) ; double-clic / sélection de « heading 1 » 135.6→136.25 (texte surligné bleu, parasite)",
+   "ecran": "Mode lecture",
+   "phrase": 32,
+   "doute": true
+  },
+  {
+   "t": 137.25,
+   "type": "survol",
+   "cible": "Icône crayon « Edit dashboard » (~(1174,191), tooltip à 137.75)",
+   "ecran": "Mode lecture",
+   "phrase": 32
+  },
+  {
+   "t": 137.9,
+   "type": "clic",
+   "cible": "Icône crayon « Edit dashboard »",
+   "ecran": "Mode édition (138.0), sans panneau latéral",
+   "phrase": 33
+  },
+  {
+   "t": 138.5,
+   "type": "survol",
+   "cible": "Carte titre « Sales Analysis » (en bas, ~(1209,810) côté droit de la carte)",
+   "ecran": "Edition",
+   "phrase": 33
+  },
+  {
+   "t": 139.9,
+   "type": "glisser",
+   "cible": "Glisser la carte titre « Sales Analysis » de (1215,810) vers (1215,295), tout en haut du dashboard, 139.9→140.9",
+   "ecran": "Titre en première ligne, les cartes descendent",
+   "phrase": 34,
+   "depart": [
+    1215,
+    810
+   ],
+   "arrivee": [
+    1215,
+    295
+   ],
+   "fin": 140.9
+  },
+  {
+   "t": 141.8,
+   "type": "survol",
+   "cible": "Coin bas-droit de la carte texte « heading 1 » (barre d'icônes de carte visible, ~(858,926))",
+   "ecran": "Edition",
+   "phrase": 34
+  },
+  {
+   "t": 142.2,
+   "type": "glisser",
+   "cible": "Glisser la carte texte de (858,926) vers (873,422) : placée juste sous « Sales Analysis », 142.2→143.9",
+   "ecran": "Carte texte en 2e ligne, au-dessus des 4 cartes",
+   "phrase": 35,
+   "depart": [
+    858,
+    926
+   ],
+   "arrivee": [
+    873,
+    422
+   ],
+   "fin": 143.9
+  },
+  {
+   "t": 144.6,
+   "type": "glisser",
+   "cible": "Redimensionner la carte texte vers la droite (poignée bas-droit, ~(1040,440) → ~(1435,440)) : de 12 à 24 colonnes, 144.6→145.5 ; texte parasite sélectionné en bleu 144.75-145.75",
+   "ecran": "Carte texte pleine largeur (24 col × 3 lignes)",
+   "phrase": 35,
+   "depart": [
+    1040,
+    440
+   ],
+   "arrivee": [
+    1435,
+    440
+   ],
+   "fin": 145.5,
+   "doute": true
+  },
+  {
+   "t": 148.0,
+   "type": "survol",
+   "cible": "Icône « Add section » (4e icône, ~(1354,192), tooltip à 148.0)",
+   "ecran": "Edition, sans panneau latéral",
+   "phrase": 35
+  },
+  {
+   "t": 148.6,
+   "type": "clic",
+   "cible": "Icône « Add section »",
+   "ecran": "Menu des 3 dispositions de section (148.75)",
+   "phrase": 35
+  },
+  {
+   "t": 150.0,
+   "type": "clic",
+   "cible": "Clic ailleurs (~(1000,290), sur le titre) : ferme le menu sans choisir (menu estompé 150.0)",
+   "ecran": "Edition",
+   "phrase": 36,
+   "doute": true
+  },
+  {
+   "t": 151.0,
+   "type": "survol",
+   "cible": "Icône « + » à droite de « Tab 1 » (~(558,241))",
+   "ecran": "Edition",
+   "phrase": 36
+  },
+  {
+   "t": 151.05,
+   "type": "clic",
+   "cible": "Icône « + » (add tab)",
+   "ecran": "Nouvel onglet « Tab 2 » sélectionné (151.25), vide : « There's nothing here, yet. » ; onglets « Tab 1 » / « Tab 2 »",
+   "phrase": 36
+  },
+  {
+   "t": 152.25,
+   "type": "survol",
+   "cible": "Icône « Add section » (~(1354,192)), tooltip « Add section » à 152.5",
+   "ecran": "Tab 2 vide ; début du zoom ×2 (152.5)",
+   "phrase": 36
+  },
+  {
+   "t": 152.65,
+   "type": "clic",
+   "cible": "Icône « Add section »",
+   "ecran": "Menu des 3 dispositions (152.75→157.0) : 1) titre + 4 cartes 2×2 (~(1301,277)), 2) titre + grande carte + 3 petites à droite (~(1301,371)), 3) titre + 4 petites en haut + grande carte (~(1301,470)) ; le curseur reste sur l'icône jusqu'à ~155.5",
+   "phrase": 36
+  },
+  {
+   "t": 156.0,
+   "type": "survol",
+   "cible": "1re disposition (titre + 4 cartes, ~(1301,277)), surlignée bleu à 156.25",
+   "ecran": "Menu des dispositions",
+   "phrase": 38,
+   "zoom": 1
+  },
+  {
+   "t": 156.9,
+   "type": "clic",
+   "cible": "1re disposition",
+   "ecran": "Section insérée (157.0) : placeholder « Heading » (24×1) + 4 cartes « Select question » (12×5 chacune, 2×2) ; zoom ×2 terminé 157.4→158.0",
+   "phrase": 38,
+   "zoom": 1
+  },
+  {
+   "t": 158.0,
+   "type": "attente",
+   "cible": "Curseur main immobile sur la barre d'outils du titre (~(1180,300)) 158→169, aucun clic visible",
+   "ecran": "Section vide Tab 2",
+   "phrase": 38
+  },
+  {
+   "t": 169.4,
+   "type": "saisie",
+   "cible": "Texte exact tapé dans le titre de la section : « Here Type your heading » (169.4→174.3)",
+   "ecran": "Titre de section",
+   "phrase": 39,
+   "texte": "Here Type your heading",
+   "fin": 174.3
+  },
+  {
+   "t": 176.0,
+   "type": "survol",
+   "cible": "« Select question » de la carte haut-gauche (~(708,430)), texte bleu à 176.25",
+   "ecran": "Section, titre saisi",
+   "phrase": 41
+  },
+  {
+   "t": 176.85,
+   "type": "clic",
+   "cible": "« Select question » carte haut-gauche",
+   "ecran": "Modale « Choose a question or model » (177.25) : champ Search, onglets Recents / Questions / Models, « Today » : Cumulative count of accounts, Sum of total by category, Revenue and orders over time, Number of accounts, Plan, Order per month, Best selling products ⓘ (E-commerce), Revenue and orders over time ⓘ (E-commerce), Active and non-active accounts… ; colonne droite « in Dashboard collection » / « in E-commerce »",
+   "phrase": 41
+  },
+  {
+   "t": 178.0,
+   "type": "survol",
+   "cible": "Ligne « Cumulative count of accounts » (1re de la liste)",
+   "ecran": "Modale",
+   "phrase": 41
+  },
+  {
+   "t": 178.55,
+   "type": "clic",
+   "cible": "Ligne « Cumulative count of accounts »",
+   "ecran": "Carte haut-gauche remplie (courbe bleue, 178.75)",
+   "phrase": 41
+  },
+  {
+   "t": 179.75,
+   "type": "survol",
+   "cible": "« Select question » carte haut-droite (~(1198,430))",
+   "ecran": "Section",
+   "phrase": 41
+  },
+  {
+   "t": 180.65,
+   "type": "clic",
+   "cible": "« Select question » carte haut-droite",
+   "ecran": "Modale (l'ordre des Recents a changé)",
+   "phrase": 41
+  },
+  {
+   "t": 181.5,
+   "type": "survol",
+   "cible": "Ligne « Number of accounts » (4e ligne)",
+   "ecran": "Modale",
+   "phrase": 41
+  },
+  {
+   "t": 181.85,
+   "type": "clic",
+   "cible": "Ligne « Number of accounts »",
+   "ecran": "Carte haut-droite : scalaire 2,495 (182.0)",
+   "phrase": 42
+  },
+  {
+   "t": 182.5,
+   "type": "survol",
+   "cible": "« Select question » carte bas-droite (~(1198,645))",
+   "ecran": "Section",
+   "phrase": 42
+  },
+  {
+   "t": 182.65,
+   "type": "clic",
+   "cible": "« Select question » carte bas-droite",
+   "ecran": "Modale",
+   "phrase": 42
+  },
+  {
+   "t": 183.5,
+   "type": "survol",
+   "cible": "Ligne « Order per month » (6e ligne)",
+   "ecran": "Modale",
+   "phrase": 42
+  },
+  {
+   "t": 184.0,
+   "type": "clic",
+   "cible": "Ligne « Order per month »",
+   "ecran": "Carte bas-droite : courbe verte (chargement 184.0, rendue 184.5)",
+   "phrase": 42
+  },
+  {
+   "t": 184.75,
+   "type": "survol",
+   "cible": "« Select question » carte bas-gauche (~(708,645))",
+   "ecran": "Section",
+   "phrase": 42
+  },
+  {
+   "t": 184.9,
+   "type": "clic",
+   "cible": "« Select question » carte bas-gauche",
+   "ecran": "Modale",
+   "phrase": 42
+  },
+  {
+   "t": 186.25,
+   "type": "survol",
+   "cible": "Ligne « Plan »",
+   "ecran": "Modale",
+   "phrase": 43
+  },
+  {
+   "t": 186.4,
+   "type": "clic",
+   "cible": "Ligne « Plan »",
+   "ecran": "Carte bas-gauche : donut Plan (Basic 95.31 %, Premium 3.45 %, Business 1.24 %, centre « 2,495 TOTAL »)",
+   "phrase": 43
+  },
+  {
+   "t": 187.0,
+   "type": "survol",
+   "cible": "Icône « Add a filter » (5e icône, ~(1392,192)), tooltip « Add a filter »",
+   "ecran": "Tab 2 complet ; zoom ×2 (187.1)",
+   "phrase": 43
+  },
+  {
+   "t": 187.3,
+   "type": "clic",
+   "cible": "Icône « Add a filter »",
+   "ecran": "Popover « What do you want to filter? » : Time (Date range, relative date, time of day, etc.), Location (City, State, Country, ZIP code.), ID (User ID, Product ID, Event ID, etc.), Number (Subtotal, Age, Price, Quantity, etc.), Text or Category (Name, Rating, Description, etc.)",
+   "phrase": 43
+  },
+  {
+   "t": 188.5,
+   "type": "survol",
+   "cible": "Entrée « Time » (surlignée bleu), curseur flèche immobile jusqu'à 191.75, aucun clic",
+   "ecran": "Popover de filtre",
+   "phrase": 44,
+   "zoom": 2
+  },
+  {
+   "t": 191.9,
+   "type": "clic",
+   "cible": "Fermeture du popover (clic ailleurs ou Échap, non visible) 191.9→192.0",
+   "ecran": "Tab 2",
+   "phrase": 44,
+   "zoom": 2,
+   "doute": true
+  },
+  {
+   "t": 192.5,
+   "type": "survol",
+   "cible": "Icône « … » (6e icône, ~(1430,192)), tooltip « Toggle width » à 192.75",
+   "ecran": "Tab 2",
+   "phrase": 44,
+   "zoom": 2
+  },
+  {
+   "t": 192.85,
+   "type": "clic",
+   "cible": "Icône « … »",
+   "ecran": "Petit popover avec interrupteur « Full width » (gris) à 193.0",
+   "phrase": 44,
+   "zoom": 2
+  },
+  {
+   "t": 193.25,
+   "type": "survol",
+   "cible": "Interrupteur « Full width »",
+   "ecran": "Popover",
+   "phrase": 44,
+   "zoom": 2
+  },
+  {
+   "t": 193.85,
+   "type": "clic",
+   "cible": "Interrupteur « Full width » (activé)",
+   "ecran": "Interrupteur bleu (194.0), le dashboard s'élargit à toute la largeur (194.0→194.8, zoom terminé 195.3)",
+   "phrase": 44,
+   "zoom": 2
+  },
+  {
+   "t": 195.25,
+   "type": "survol",
+   "cible": "Interrupteur « Full width » (~(1470,200)) qui se rapproche",
+   "ecran": "Dashboard pleine largeur",
+   "phrase": 45
+  },
+  {
+   "t": 196.1,
+   "type": "clic",
+   "cible": "Interrupteur « Full width » (désactivé)",
+   "ecran": "Interrupteur gris (196.25), dashboard à largeur normale",
+   "phrase": 45
+  },
+  {
+   "t": 196.5,
+   "type": "attente",
+   "cible": "Curseur flèche immobile (~(1490,324)) jusqu'à 202.5",
+   "ecran": "Tab 2 : 4 cartes",
+   "phrase": 45
+  },
+  {
+   "t": 203.0,
+   "type": "survol",
+   "cible": "Le curseur va vers la carte « Cumulative count of accounts » (barre d'icônes de carte apparaît 203.25)",
+   "ecran": "Tab 2 ; zoom ×2 (204.4)",
+   "phrase": 46
+  },
+  {
+   "t": 204.9,
+   "type": "survol",
+   "cible": "1re icône de la barre de la carte (« Move to tab », ~(717,341))",
+   "ecran": "Barre d'icônes de carte (7 icônes)",
+   "phrase": 47,
+   "zoom": 3
+  },
+  {
+   "t": 205.15,
+   "type": "clic",
+   "cible": "1re icône (« Move to tab »)",
+   "ecran": "Popover « Move to tab » avec l'entrée « Tab 1 »",
+   "phrase": 47,
+   "zoom": 3
+  },
+  {
+   "t": 206.75,
+   "type": "survol",
+   "cible": "Entrée « Tab 1 » (~(702,398))",
+   "ecran": "Popover Move to tab",
+   "phrase": 47,
+   "zoom": 3
+  },
+  {
+   "t": 208.6,
+   "type": "clic",
+   "cible": "Entrée « Tab 1 »",
+   "ecran": "La carte disparaît de Tab 2 (208.75), la carte Plan remonte en haut à gauche ; snackbar bas-gauche « Card moved: Cumulative count of accounts » + « Undo » (~208.8→213)",
+   "phrase": 47,
+   "zoom": 3
+  },
+  {
+   "t": 209.25,
+   "type": "survol",
+   "cible": "Carte « Plan » (curseur main au centre)",
+   "ecran": "Tab 2 : Plan (haut-gauche), Number of accounts (haut-droite), Order per month (bas-droite) ; zoom terminé 211.2",
+   "phrase": 47,
+   "zoom": 3
+  },
+  {
+   "t": 213.0,
+   "type": "survol",
+   "cible": "Carte « Order per month » (bas-droite), curseur monte vers sa barre d'icônes",
+   "ecran": "Tab 2",
+   "phrase": 48
+  },
+  {
+   "t": 215.5,
+   "type": "survol",
+   "cible": "2e icône « Visualization options » (tooltip) de la carte « Order per month »",
+   "ecran": "Barre d'icônes de carte",
+   "phrase": 48
+  },
+  {
+   "t": 216.1,
+   "type": "clic",
+   "cible": "Icône « Visualization options »",
+   "ecran": "Modale de réglages « Order per month » : onglets Display / Axes ; Title, Description, « Hide this card if there are no results », Goal line, Trend line, Show values on data points, Auto formatting (Auto | Compact | Full), série « Sum of Total » (pastille verte), Display type (ligne / aire / barres), Line shape, Line style ; pied : Reset to defaults, Cancel, Done",
+   "phrase": 48
+  },
+  {
+   "t": 217.4,
+   "type": "survol",
+   "cible": "Onglet « Axes » (survol seul, pas de clic)",
+   "ecran": "Modale réglages",
+   "phrase": 48
+  },
+  {
+   "t": 218.9,
+   "type": "survol",
+   "cible": "Pastille de couleur verte de la série « Sum of Total »",
+   "ecran": "Modale réglages",
+   "phrase": 49
+  },
+  {
+   "t": 219.2,
+   "type": "clic",
+   "cible": "Pastille verte",
+   "ecran": "Palette de 8 colonnes × 3 lignes (219.5)",
+   "phrase": 49
+  },
+  {
+   "t": 220.1,
+   "type": "clic",
+   "cible": "Couleur rouge/saumon (4e pastille de la 1re ligne, ~(1229,403 dans la planche))",
+   "ecran": "Courbe rouge dans l'aperçu (220.25), palette fermée",
+   "phrase": 49
+  },
+  {
+   "t": 221.35,
+   "type": "clic",
+   "cible": "Bouton « Done » (bas-droit de la modale)",
+   "ecran": "Retour Tab 2 : Order per month en rouge (221.5)",
+   "phrase": 49
+  },
+  {
+   "t": 223.25,
+   "type": "survol",
+   "cible": "Onglet « Tab 1 » (~(495,241))",
+   "ecran": "Tab 2",
+   "phrase": 49
+  },
+  {
+   "t": 223.5,
+   "type": "clic",
+   "cible": "Onglet « Tab 1 »",
+   "ecran": "Tab 1 (223.75) : Sales Analysis, heading 1 / This Dashboard is about sales, 2,495, Revenue and orders, Sum of total by category, Cumulative count of accounts (+ la carte déplacée sous elles)",
+   "phrase": 49
+  },
+  {
+   "t": 224.5,
+   "type": "survol",
+   "cible": "Carte texte « heading 1 » puis sa barre d'icônes de carte",
+   "ecran": "Tab 1 ; zoom ×2 (224.7→229.1, point fixe (1335,367))",
+   "phrase": 50
+  },
+  {
+   "t": 226.5,
+   "type": "survol",
+   "cible": "2e icône « Visualization options » (tooltip) de la carte texte",
+   "ecran": "Barre d'icônes (carte texte : 4 icônes)",
+   "phrase": 50,
+   "zoom": 4
+  },
+  {
+   "t": 227.65,
+   "type": "clic",
+   "cible": "Icône « Visualization options » de la carte texte",
+   "ecran": "Modale (228.75) : « Vertical Alignment » [Top], « Horizontal Alignment » [Left], « Show background » [activé, bleu] ; aperçu « heading 1 / This Dashboard is about sales » ; Cancel / Done",
+   "phrase": 51,
+   "zoom": 4
+  },
+  {
+   "t": 229.0,
+   "type": "survol",
+   "cible": "Interrupteur « Show background »",
+   "ecran": "Modale texte",
+   "phrase": 51
+  },
+  {
+   "t": 229.9,
+   "type": "clic",
+   "cible": "Interrupteur « Show background » (désactivé)",
+   "ecran": "Interrupteur gris (230.0)",
+   "phrase": 52
+  },
+  {
+   "t": 230.75,
+   "type": "survol",
+   "cible": "Liste « Horizontal Alignment » [Left]",
+   "ecran": "Modale texte",
+   "phrase": 52
+  },
+  {
+   "t": 230.9,
+   "type": "clic",
+   "cible": "Liste « Horizontal Alignment »",
+   "ecran": "Liste Left ✓ / Center / Right (231.0) ; refermée ~231.9 sans choix visible",
+   "phrase": 52
+  },
+  {
+   "t": 232.2,
+   "type": "clic",
+   "cible": "Liste « Vertical Alignment » [Top]",
+   "ecran": "Liste Top ✓ / Middle / Bottom (232.25)",
+   "phrase": 52
+  },
+  {
+   "t": 233.4,
+   "type": "clic",
+   "cible": "Bouton « Done » (curseur traverse depuis 233.0)",
+   "ecran": "Retour Tab 1 (233.5), carte texte sans fond",
+   "phrase": 53
+  },
+  {
+   "t": 236.0,
+   "type": "survol",
+   "cible": "Icône « Replace » (tooltip « Replace », 4e icône) de la barre de la carte « Number of accounts » (2,495), le curseur y reste 236.0→240.0",
+   "ecran": "Tab 1, mode édition",
+   "phrase": 54
+  },
+  {
+   "t": 240.1,
+   "type": "clic",
+   "cible": "Icône « Replace »",
+   "ecran": "Modale « Choose a question or model » (240.5) : Plan, Order per month (surlignée), Number of accounts…",
+   "phrase": 55
+  },
+  {
+   "t": 240.5,
+   "type": "survol",
+   "cible": "Ligne « Order per month »",
+   "ecran": "Modale",
+   "phrase": 55
+  },
+  {
+   "t": 241.1,
+   "type": "clic",
+   "cible": "Ligne « Order per month »",
+   "ecran": "La carte 2,495 devient la courbe verte « Order per month » (chargement 241.25) ; snackbar « Question replaced » + « Undo » (241.5→244)",
+   "phrase": 55
+  },
+  {
+   "t": 243.0,
+   "type": "survol",
+   "cible": "Icône « Duplicate » (tooltip) de la barre de la carte remplacée",
+   "ecran": "Barre d'icônes",
+   "phrase": 55
+  },
+  {
+   "t": 243.2,
+   "type": "clic",
+   "cible": "Icône « Duplicate »",
+   "ecran": "Une copie « Order per month » est ajoutée en bas à droite (3e rangée), à côté de « Cumulative count of accounts » (déplacée) ; la vue défile en bas (243.25)",
+   "phrase": 55
+  },
+  {
+   "t": 244.25,
+   "type": "survol",
+   "cible": "Carte dupliquée (curseur main, ~(1100,830) selon vue défilée) jusqu'à 245.75",
+   "ecran": "Tab 1, 3 rangées",
+   "phrase": 55
+  },
+  {
+   "t": 246.7,
+   "type": "defilement",
+   "cible": "Molette vers le haut (246.7→247.0) : retour en haut de page",
+   "ecran": "Tab 1",
+   "phrase": 56
+  },
+  {
+   "t": 247.5,
+   "type": "survol",
+   "cible": "Bouton « Save » (arrive 247.75)",
+   "ecran": "Edition",
+   "phrase": 56
+  },
+  {
+   "t": 248.05,
+   "type": "clic",
+   "cible": "Bouton « Save » (~(1594,134))",
+   "ecran": "Mode lecture (248.25), Tab 1 / Tab 2",
+   "phrase": 56
+  },
+  {
+   "t": 248.9,
+   "type": "defilement",
+   "cible": "Molette vers le bas (248.9) pour voir la 3e rangée, retour en haut 250.3",
+   "ecran": "Mode lecture",
+   "phrase": 56
+  },
+  {
+   "t": 252.0,
+   "type": "survol",
+   "cible": "Icône « … » (~(1422,191)) en haut à droite, tooltip à 252.25",
+   "ecran": "Mode lecture",
+   "phrase": 57
+  },
+  {
+   "t": 252.6,
+   "type": "clic",
+   "cible": "Icône « … »",
+   "ecran": "Menu : Enter fullscreen, Export tab as PDF, Move, Duplicate, Usage insights, Archive (252.75)",
+   "phrase": 57
+  },
+  {
+   "t": 253.25,
+   "type": "survol",
+   "cible": "Entrée « Export tab as PDF »",
+   "ecran": "Menu",
+   "phrase": 57
+  },
+  {
+   "t": 254.4,
+   "type": "clic",
+   "cible": "Entrée « Export tab as PDF »",
+   "ecran": "Menu fermé (254.5) ; téléchargement du PDF : animation de l'OS (voir hors_metabase) 255.4→257.3 puis aperçu PDF plein écran 257.4→263.4",
+   "phrase": 57
+  },
+  {
+   "t": 264.25,
+   "type": "survol",
+   "cible": "Icône « … » (tooltip)",
+   "ecran": "Mode lecture, Tab 1",
+   "phrase": 59
+  },
+  {
+   "t": 264.4,
+   "type": "clic",
+   "cible": "Icône « … »",
+   "ecran": "Menu ouvert (264.5), il reste ouvert pendant que la voix décrit Duplicate (261→268) et Move (268→273) ; curseur masqué",
+   "phrase": 59
+  },
+  {
+   "t": 271.1,
+   "type": "clic",
+   "cible": "Icône « … » (ferme puis rouvre le menu : fermé à 271.25, rouvert à 272.0 avec main sur l'icône)",
+   "ecran": "Mode lecture",
+   "phrase": 60,
+   "doute": true
+  },
+  {
+   "t": 275.4,
+   "type": "clic",
+   "cible": "Icône « … » (ferme le menu)",
+   "ecran": "Mode lecture",
+   "phrase": 61
+  },
+  {
+   "t": 276.25,
+   "type": "survol",
+   "cible": "Icône « Sharing » (3e icône, ~(1249,191)), tooltip « Sharing »",
+   "ecran": "Mode lecture",
+   "phrase": 61
+  },
+  {
+   "t": 276.6,
+   "type": "clic",
+   "cible": "Icône « Sharing »",
+   "ecran": "Menu : « Create a public link », « Embed » (276.75→280.4)",
+   "phrase": 61
+  },
+  {
+   "t": 280.4,
+   "type": "clic",
+   "cible": "Clic ailleurs / Échap (menu fermé 280.5)",
+   "ecran": "Mode lecture",
+   "phrase": 62,
+   "doute": true
+  },
+  {
+   "t": 281.0,
+   "type": "survol",
+   "cible": "Carte « Order per month » (haut-gauche), coin haut-droit (~(930,445)), une icône « … » y apparaît à 282.25",
+   "ecran": "Mode lecture",
+   "phrase": 62
+  },
+  {
+   "t": 282.4,
+   "type": "clic",
+   "cible": "Icône « … » de la carte « Order per month »",
+   "ecran": "Menu de carte : « Edit question », « Download results » (282.5)",
+   "phrase": 63
+  },
+  {
+   "t": 283.0,
+   "type": "survol",
+   "cible": "Entrée « Edit question »",
+   "ecran": "Menu de carte",
+   "phrase": 63
+  },
+  {
+   "t": 283.55,
+   "type": "clic",
+   "cible": "Entrée « Edit question »",
+   "ecran": "Chargement 283.75 ; éditeur de question « Order per month » (284.0) : Data = Orders, Summarize = Sum of Total / Created At: Month, boutons Filter, Summarize, Join data, Sort, Row limit, Custom column, bouton « Visualize »",
+   "phrase": 63
+  },
+  {
+   "t": 284.0,
+   "type": "attente",
+   "cible": "Curseur main immobile (~(895,512)) 284→288.8 pendant que la voix explique",
+   "ecran": "Question « Order per month » en éditeur",
+   "phrase": 63
+  },
+  {
+   "t": 288.9,
+   "type": "clic",
+   "cible": "Retour au dashboard (navigation arrière, sans clic visible)",
+   "ecran": "Dashboard rechargé (289.25, cartes en chargement, prêtes ~289.9)",
+   "phrase": 65,
+   "doute": true
+  },
+  {
+   "t": 290.5,
+   "type": "survol",
+   "cible": "Icône crayon (tooltip « Edit dashboard » 290.75)",
+   "ecran": "Mode lecture",
+   "phrase": 65
+  },
+  {
+   "t": 290.9,
+   "type": "clic",
+   "cible": "Icône crayon",
+   "ecran": "Mode édition (291.0)",
+   "phrase": 65
+  },
+  {
+   "t": 291.5,
+   "type": "survol",
+   "cible": "Curseur flèche sur les cartes ; sélection de texte parasite 292.5→293.75",
+   "ecran": "Mode édition",
+   "phrase": 65,
+   "doute": true
+  },
+  {
+   "t": 294.75,
+   "type": "survol",
+   "cible": "Bouton « Save »",
+   "ecran": "Mode édition",
+   "phrase": 67
+  },
+  {
+   "t": 294.9,
+   "type": "clic",
+   "cible": "Bouton « Save »",
+   "ecran": "Mode lecture (295.0)",
+   "phrase": 67
+  },
+  {
+   "t": 295.5,
+   "type": "survol",
+   "cible": "Carte « Revenue and orders over time » (haut-droite), coin haut-droit",
+   "ecran": "Mode lecture",
+   "phrase": 67
+  },
+  {
+   "t": 296.7,
+   "type": "clic",
+   "cible": "Icône « … » de la carte « Revenue and orders over time »",
+   "ecran": "Menu « Edit question » / « Download results » (296.75) qui reste affiché jusqu'à la fin ; le curseur reste sur l'icône",
+   "phrase": 67
+  },
+  {
+   "t": 309.4,
+   "type": "attente",
+   "cible": "Fondu de sortie de la fenêtre et de la bulle face cam 309.4→309.9",
+   "ecran": "Fin",
+   "phrase": 69
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente|defilement, cible (libelle EN exact + position px 1920x1080, ±20 px), ecran, phrase (indice dans phrases[]), zoom? (indice dans zooms[] quand l'action a lieu pendant un zoom : positions alors en px de l'image zoomee), doute? , texte? (saisie), depart/arrivee/fin? (glisser)} ; t = instant d'arrivee du curseur (survol) ou d'appui (clic) dans l'original, mesure a 4 i/s. phrases[].texte_en corrige (reconnaissance vocale) quand corrige_depuis_whisper=true ; transcription_en.json reste brute. Les phrases sont decoupees par propositions (70) ; t/fin viennent des horodatages de mots.",
+ "zooms_note": "5 zooms detectes par detecter_zooms.py, tous verifies a l'oeil (images avant / pendant) et remesures par SIFT entre images pleine resolution (face cam masquee) : x1.532 point fixe (727,858) ; x2.0 (1494,112) deux fois ; x2.0 (648,289) ; x2.0 (1335,367). Aucun faux zoom (la face cam est une bulle fixe, jamais plein cadre). Attention zoom 1 : la page defile pendant le zoom, l'appariement doit se faire entre images de meme defilement (33.4 vs 34.0). centres_fenetre suit la convention de l'outil (fenetre_ref [240,108,1440,840]) ; relatif a la fenetre visible reelle [270,112,1380,854] voir centre_fenetre_visible. Preferer les points fixes en px.",
+ "zooms_detail": [
+  {
+   "entree": [
+    33.5,
+    33.8
+   ],
+   "sortie": [
+    38.9,
+    39.4
+   ],
+   "facteur": 1.532,
+   "point_fixe_px": [
+    727,
+    858
+   ],
+   "centre_fenetre_ref": [
+    0.338,
+    0.893
+   ],
+   "centre_fenetre_visible": [
+    0.331,
+    0.874
+   ],
+   "contenu": "bas du dashboard Demographics : cartes « Age insights breakdowns » + carte lien « Dashboard collection » ; la page defile jusqu'en bas avant le zoom (32.8-33.3)"
+  },
+  {
+   "entree": [
+    152.5,
+    152.9
+   ],
+   "sortie": [
+    157.4,
+    158.0
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    1494,
+    112
+   ],
+   "centre_fenetre_ref": [
+    0.871,
+    0.005
+   ],
+   "centre_fenetre_visible": [
+    0.887,
+    0.0
+   ],
+   "contenu": "barre d'icones du dashboard en edition (haut droite) : menu « Add section » avec les 3 dispositions, choix de la 1re"
+  },
+  {
+   "entree": [
+    187.1,
+    187.6
+   ],
+   "sortie": [
+    194.8,
+    195.3
+   ],
+   "facteur": 1.999,
+   "point_fixe_px": [
+    1494,
+    112
+   ],
+   "centre_fenetre_ref": [
+    0.871,
+    0.005
+   ],
+   "centre_fenetre_visible": [
+    0.887,
+    0.001
+   ],
+   "contenu": "barre d'icones : popover « What do you want to filter? », puis « … » > « Full width » on/off (le dashboard s'elargit pendant le zoom)"
+  },
+  {
+   "entree": [
+    204.4,
+    204.7
+   ],
+   "sortie": [
+    210.7,
+    211.2
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    648,
+    289
+   ],
+   "centre_fenetre_ref": [
+    0.283,
+    0.216
+   ],
+   "centre_fenetre_visible": [
+    0.274,
+    0.207
+   ],
+   "contenu": "barre d'icones d'une carte (haut gauche de Tab 2) : « Move to tab » > « Tab 1 »"
+  },
+  {
+   "entree": [
+    224.7,
+    224.9
+   ],
+   "sortie": [
+    228.7,
+    229.1
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    1335,
+    367
+   ],
+   "centre_fenetre_ref": [
+    0.761,
+    0.309
+   ],
+   "centre_fenetre_visible": [
+    0.772,
+    0.299
+   ],
+   "contenu": "carte texte de Tab 1 et sa modale de reglages (Vertical / Horizontal Alignment, Show background)"
+  }
+ ],
+ "fenetre_visible_px": [
+  270,
+  112,
+  1380,
+  854
+ ],
+ "fenetre_visible_note": "Fenetre blanche Metabase mesuree sur l'image 10 s : x 270 -> 1650, y 112 -> 966 (1380 x 854 px, coins arrondis ~20 px, ombre douce vers l'exterieur surtout a droite/bas) sur fond (236,245,252). Proportions dans l'image 1920x1080 : x 0.141-0.859, y 0.104-0.894 ; largeur 0.719, hauteur 0.791 ; rapport 1.616 -> viewport 1440x890 (1.618) convient, fenetre_largeur=1380 pour composer.py. Le contenu Metabase est plus etroit que la fenetre : la barre de navigation de gauche est fermee, le contenu des dashboards est centre (~467-1440 px en X).",
+ "etat_initial": {
+  "t0": 5.8,
+  "description": "Apres la carte titre (0-5.4) et le fondu enchaine (5.5-6.2), Metabase affiche le dashboard « E-commerce insights » (collection « E-commerce ») en mode lecture, onglet « Overview » : fil d'Ariane (icone dossier) « E-commerce », champ « Search », bouton bleu « + New », engrenage ; titre « E-commerce insights » avec icones crayon / abonnement / partage / horloge / signet / info / « … » ; onglets « Overview » (actif), « Portfolio performance », « Demographics » ; titre de section « Overall business health », texte « This dashboard presents the overall performance of our business. » ; ligne de 4 cartes tendance : Revenue per quarter 123,889.6 (Q2 2024, hausse 11.49 % vs previous quarter), Discount given per quarter $706.88 (Q2 2024, baisse 11.19 %), Number of orders per mo… 2,650 (Jul 2024, baisse 5.46 % vs previous month 2,803), Unique customers per mo… 78 (Jul 2024, hausse 9.86 % vs previous month 71) ; carte jauge « Revenue goal for this quar… » ($132,631.24, Goal $250,000.00) ; carte combo « Revenue and orders over time » (ligne verte Revenue + barres violettes Number of orders, octobre 2022 -> juillet 2024) ; tableau croise « Orders according to sources per quarter » (Created At: Quarter x Affiliate / Facebook / Google / Organic, degrade rouge).",
+  "page": "/dashboard/<id>-e-commerce-insights#tab=overview (dashboard exemple de Metabase, collection « E-commerce ») ; barre laterale de navigation fermee",
+  "fenetre_ecran": "Fenetre Metabase a coins arrondis avec ombre, sur fond (236,245,252), visible x 270-1650, y 112-966.",
+  "bulle_face_cam": "Disque ~248 px de diametre, centre ~(1591,893), chevauchant le coin bas-droit de la fenetre, constant de 5.7 a 309.4 (fondu de sortie avec la fenetre 309.4-309.9). Le presentateur parle en continu.",
+  "curseur": "Absent jusqu'a 25.75 ; fleche normale (macOS), main (pointeur) sur les elements cliquables, I-beam sur les champs ; flou de deplacement lors des mouvements rapides ; le curseur est masque quand il est immobile (71-76) ou hors cadre."
+ },
+ "objets_existants": [
+  {
+   "type": "collection",
+   "nom": "E-commerce",
+   "note": "collection exemple de Metabase : contient le dashboard « E-commerce insights » et des questions (« Best selling products », « Revenue and orders over time » avec icone info = description). Ne rien recreer si l'instance 0.65 possede deja le contenu exemple ; sinon recreer au minimum le dashboard « E-commerce insights » avec les onglets Overview / Portfolio performance / Demographics."
+  },
+  {
+   "type": "dashboard",
+   "nom": "E-commerce insights",
+   "collection": "E-commerce",
+   "onglets": [
+    "Overview",
+    "Portfolio performance",
+    "Demographics"
+   ],
+   "overview": "heading « Overall business health » ; texte « This dashboard presents the overall performance of our business. » ; 4 cartes scalaires avec comparaison (Revenue per quarter, Discount given per quarter, Number of orders per mo…, Unique customers per mo…) ; jauge « Revenue goal for this quar… » ($250,000.00) ; combo « Revenue and orders over time » ; pivot « Orders according to sources per quarter »",
+   "demographics": {
+    "filtres": [
+     "Vendor",
+     "Date Range",
+     "Category",
+     "Location (liste de valeurs : AK, AL, AR, AZ, CA, CO, CT, DE…)"
+    ],
+    "contenu": "heading « Who and where are our customers » ; cartes « Revenue by state » (carte des Etats-Unis, legende « 1.4k - 12.4k / 14.8k - 27.2k / 30.0k - 42.6k / 44.7k - 64.0k / 108.5k + » avant filtre) et « Buyers by age group » (barres violettes 25-30 ... 65-70 : 9, 5, 10, 7, 12, 8, 8, 6, 3 apres filtre AK, axe 0-12, axe X « Age », axe Y « Buyers ») ; heading « Age insights breakdowns » ; cartes « Revenue per age group » (barres vertes avec etiquettes 6.3k, 2.9k, 2.5k, 4.1k, 7.1k, 3.1k, 4.9k, 4.2k, 996.59 ; axe Y « Sum of Total ») et « Revenue per individual age » (ages 26..66, axe Y « Total revenue », etiquettes 1.1k, 126.91, 4.1k, 1.7k, 1.2k, 673.12, 1.4k, 1.6k, 1.8k, 4.6k, 712.8, 1.5k, 377.12, 943.42, 2.0k, 294.88, 1.1k, 3.1k, 996.59) ; en bas : CARTE LIEN « Dashboard collection » (icone dossier) vers la collection « Dashboard collection » (ajoutee par le presentateur : verifier/creer)."
+   },
+   "note": "Avec le filtre Location = AK, « Revenue by state » ne colore que l'Alaska (legende « 36.2k + ») et « Buyers by age group » montre les valeurs ci-dessus. Les valeurs dependent des donnees de l'exemple."
+  },
+  {
+   "type": "collection",
+   "nom": "Dashboard collection",
+   "officielle": true,
+   "note": "icone medaille jaune (collection officielle) ; derniere edition « Abed », juillet-aout 2024. Tout ce qui suit s'y trouve ; le nouveau dashboard « Example Dashboard » y est cree."
+  },
+  {
+   "type": "dashboard",
+   "nom": "Company Performance Overview",
+   "collection": "Dashboard collection",
+   "epingle": true,
+   "note": "carte epinglee en haut de la collection (« A dashboard »), l'image de la carte titre (« Company Stats ») en est probablement l'apercu ; contenu non filme."
+  },
+  {
+   "type": "dashboard",
+   "nom": "a new example",
+   "collection": "Dashboard collection",
+   "note": "liste uniquement, contenu non filme (derniere edition July 25, 2024)"
+  },
+  {
+   "type": "dashboard",
+   "nom": "Example dashboard",
+   "collection": "Dashboard collection",
+   "note": "liste uniquement (derniere edition August 9, 2024) ; l'export PDF du nouveau dashboard s'appelle « Example dashboard (1).pdf » car un « Example dashboard.pdf » existait deja dans les telechargements. Le nouveau dashboard « Example Dashboard » (D majuscule) est donc un doublon de nom a creer en direct."
+  },
+  {
+   "type": "question",
+   "nom": "Number of accounts",
+   "viz": "scalaire",
+   "source": "table Accounts de la base d'exemple",
+   "agregation": "Count",
+   "valeur": "2,495",
+   "affichage": "2,495 en gros, sous-titre « Number of accounts »",
+   "note": "en 0.65 le comptage d'Accounts peut differer (2 495 ici) ; adapter ou fixer par un filtre"
+  },
+  {
+   "type": "question",
+   "nom": "Cumulative count of accounts",
+   "viz": "courbe avec points",
+   "source": "Accounts",
+   "agregation": "Cumulative count of rows par Created At: Quarter",
+   "axes": "Y « Cumulative count » 0-2,500 (graduations 500) ; X « Created At » (etiquettes Q1 2023, Q1 2024, Q1 2025)",
+   "donnees": "13 points trimestriels de Q2 2022 (~200) a Q2 2025 (~2,495), croissance quasi lineaire, couleur bleue (#509EE3)"
+  },
+  {
+   "type": "question",
+   "nom": "Plan",
+   "viz": "donut (pie)",
+   "source": "Accounts",
+   "agregation": "Count par Plan",
+   "donnees": "Basic 95.31 % (~2,378), Premium 3.45 % (~86), Business 1.24 % (~31) ; centre « 2,495 TOTAL » ; legende a gauche avec pourcentages ; couleurs Basic turquoise (#98D9D9), Premium violet (#7172AD), Business bleu (#509EE3)"
+  },
+  {
+   "type": "question",
+   "nom": "Active and non-active accounts",
+   "viz": "donut (icone camembert)",
+   "source": "Accounts",
+   "agregation": "Count par Active Subscription (probable)",
+   "note": "liste seulement, non affichee dans la video"
+  },
+  {
+   "type": "question",
+   "nom": "Customers",
+   "viz": "scalaire (icone nombre)",
+   "source": "inconnue (People ?)",
+   "note": "liste seulement"
+  },
+  {
+   "type": "question",
+   "nom": "Orders",
+   "viz": "scalaire (icone nombre)",
+   "source": "Orders (count probable)",
+   "note": "liste seulement"
+  },
+  {
+   "type": "question",
+   "nom": "Order per month",
+   "viz": "courbe sans points, verte (#88BF4D)",
+   "source": "Orders",
+   "agregation": "Sum of Total par Created At: Month (editeur : Data = Orders ; Summarize = Sum of Total, by Created At: Month ; metadonnees « Sample Database · Orders »)",
+   "axes": "Y « Sum of Total » 0-60,000 (graduations 10,000) ; X « Created At » (Jan 2023, Jan 2024, Jan 2025, Jan 2026)",
+   "donnees": "de ~0 (avril 2022) a ~38k (jan 2024) puis 45-52k en 2025 ; derniere valeur (mois en cours) ~31k : chute finale ; la courbe devient rouge dans la copie Tab 2 (reglage de carte, pas de la question)"
+  },
+  {
+   "type": "question",
+   "nom": "Revenue and orders over time",
+   "viz": "combo barres + ligne avec points",
+   "source": "Orders",
+   "agregation": "Sum of Total et Sum of Quantity par Created At: Month, ~12 mois (aout 2023 -> juillet 2024)",
+   "axes": "axe gauche 0-50.0k titre « Revenue », axe droit 0-3.0k titre « Revenue », X titre « Orders date » (etiquettes Oct 2023, Jan 2024, Apr 2024, Jul 2024) ; legende : « Sum of Total » (point vert), « Sum of Quantity » (point violet)",
+   "donnees": "barres violettes 8k-47k sur l'axe gauche (~ Sum of Total mensuelle), ligne verte avec marqueurs 1.0k-2.7k sur l'axe droit (~ Sum of Quantity) ; ATTENTION : couleurs de la legende et des marques semblent inversees : a verifier dans Metabase 0.65 en ouvrant la question",
+   "note": "a ne pas confondre avec la question du meme nom de la collection E-commerce (legende Revenue / Number of orders)"
+  },
+  {
+   "type": "question",
+   "nom": "Sum of total by category",
+   "viz": "barres vertes (#88BF4D)",
+   "source": "Orders",
+   "agregation": "Sum of Total par Product → Category",
+   "axes": "Y « Sum of Total » 0-500,000 ; X « Product → Category »",
+   "donnees": "Doohickey ~300k, Gadget ~410k, Gizmo ~385k, Widget ~425k"
+  }
+ ],
+ "objets_existants_note": "Ce qui EXISTE avant d'etre manipule (a recreer/verifier avant la prise) : le dashboard exemple « E-commerce insights » (collection E-commerce) avec son onglet Demographics (filtres, cartes, carte lien « Dashboard collection » a ajouter en bas) ; la collection « Dashboard collection » (officielle) avec 9 questions (Active and non-active accounts, Cumulative count of accounts, Customers, Number of accounts, Order per month, Orders, Plan, Revenue and orders over time, Sum of total by category) et 3 dashboards (Company Performance Overview epingle, a new example, Example dashboard) ; dans la modale de choix de question : « Best selling products » et « Revenue and orders over time » de la collection E-commerce. Les « Recents » de la modale 'Choose a question or model' ont les questions Dashboard collection en tete (ordre d'usage recent) : visiter ces questions avant la prise (cf. PIEGES v4). Sources : tables Accounts et Orders de la base d'exemple (verifier qu'Accounts existe en 0.65 : oui dans Sample Database recente). Les « Last edited » de la liste (July 24/25, August 9, 2024, Abed) ne sont pas reproductibles ; le panneau de la liste montre aussi « Last edited by Abed ».",
+ "objets_crees": [
+  {
+   "nom": "Example Dashboard",
+   "collection": "Dashboard collection",
+   "cree_a": 67.5,
+   "note": "titre exact « Example Dashboard », sans description ; 2 onglets au final « Tab 1 » (defaut) et « Tab 2 » ; largeur normale (Full width active puis desactive)"
+  },
+  {
+   "onglet": "Tab 1",
+   "grille": "24 colonnes (~40.5 px par colonne dans l'original, hauteur de rangee ~41.6 px) ; px = coordonnees ecran 467-1440 en X",
+   "cartes": [
+    {
+     "carte": "titre « Sales Analysis »",
+     "type": "heading",
+     "taille": "24 x 1",
+     "position": "tout en haut (x0,y0)"
+    },
+    {
+     "carte": "texte Markdown « # heading 1 / This Dashboard is about sales »",
+     "type": "text",
+     "taille": "24 x 3 (fini a 12 x 3 puis elargi a 24)",
+     "position": "x0,y1",
+     "options": "Show background desactive ; alignement Top / Left (inchange)"
+    },
+    {
+     "carte": "Order per month",
+     "type": "question (a la place de Number of accounts, via Replace)",
+     "taille": "12 x 6",
+     "position": "x0,y4"
+    },
+    {
+     "carte": "Revenue and orders over time",
+     "type": "question",
+     "taille": "12 x 6",
+     "position": "x12,y4",
+     "historique": "posee a x6, glissee de 6 colonnes a droite"
+    },
+    {
+     "carte": "Sum of total by category",
+     "type": "question",
+     "taille": "12 x 6",
+     "position": "x0,y10"
+    },
+    {
+     "carte": "Cumulative count of accounts (copie)",
+     "type": "question",
+     "taille": "12 x 6",
+     "position": "x12,y10",
+     "historique": "posee en 4e a l'origine"
+    },
+    {
+     "carte": "Cumulative count of accounts",
+     "type": "question deplacee depuis Tab 2 (Move to tab)",
+     "taille": "12 x 5 environ",
+     "position": "3e rangee, gauche"
+    },
+    {
+     "carte": "Order per month (copie par Duplicate)",
+     "type": "question",
+     "taille": "12 x 6",
+     "position": "3e rangee, droite"
+    }
+   ],
+   "note": "Ordre de creation : (1) 4 questions : Number of accounts, Revenue and orders over time, Sum of total by category, Cumulative count of accounts ; (2) glisser Revenue a droite ; (3) redimensionner Number of accounts 6x3 -> 12x6 ; (4) heading ; (5) texte ; (6) Save/Edit ; (7) deplacer heading puis texte en haut ; (8) elargir le texte ; (9) plus tard Replace du scalaire par Order per month, Duplicate, Move to tab depuis Tab 2. Pour un rejeu, le plus simple est de creer ces cartes par API a l'etat final de la partie correspondante (voir scenes_proposees)."
+  },
+  {
+   "onglet": "Tab 2",
+   "cartes": [
+    {
+     "carte": "titre de section « Here Type your heading »",
+     "type": "heading",
+     "taille": "24 x 1",
+     "position": "x0,y0"
+    },
+    {
+     "carte": "Cumulative count of accounts",
+     "type": "question",
+     "taille": "12 x 5",
+     "position": "x0,y1",
+     "note": "deplacee ensuite vers Tab 1"
+    },
+    {
+     "carte": "Number of accounts",
+     "type": "question (scalaire)",
+     "taille": "12 x 5",
+     "position": "x12,y1"
+    },
+    {
+     "carte": "Plan",
+     "type": "question (donut)",
+     "taille": "12 x 5",
+     "position": "x0,y6",
+     "note": "remonte en haut a gauche apres le deplacement"
+    },
+    {
+     "carte": "Order per month",
+     "type": "question",
+     "taille": "12 x 5",
+     "position": "x12,y6",
+     "options": "couleur de la serie « Sum of Total » changee en rouge/saumon (4e pastille de la 1re ligne de la palette)"
+    }
+   ],
+   "note": "cree par « Add section » > 1re disposition (titre + 4 cartes) apres creation de l'onglet Tab 2 ; le bouton filtre n'est pas utilise (popover ouvert puis ferme). Etat final de Tab 2 : titre, Plan (haut-gauche), Number of accounts (haut-droite), vide en bas a gauche, Order per month rouge (bas-droite)."
+  }
+ ],
+ "donnees": {
+  "base": "Sample Database (Accounts, Orders, Products)",
+  "valeurs": {
+   "accounts": {
+    "total": 2495,
+    "plan": {
+     "Basic": "95.31 %",
+     "Premium": "3.45 %",
+     "Business": "1.24 %"
+    },
+    "cumul_trimestriel": "~200 (Q2 2022) -> ~2,495 (Q2 2025), 13 points"
+   },
+   "orders_sum_total_par_categorie": {
+    "Doohickey": "~300,000",
+    "Gadget": "~410,000",
+    "Gizmo": "~385,000",
+    "Widget": "~425,000",
+    "axe_y": "0-500,000"
+   },
+   "order_per_month": "~0 (avril 2022) -> ~38k (jan 2024) -> 45-52k en 2025 ; dernier mois partiel ~31k ; axe 0-60,000 ; X Jan 2023 ... Jan 2026",
+   "revenue_and_orders_over_time": "12 mois aout 2023 - juillet 2024 ; barres 8k-47k (axe 0-50.0k), ligne 1.0k-2.7k (axe 0-3.0k)",
+   "ecommerce_insights": {
+    "Revenue per quarter": "123,889.6 (Q2 2024, +11.49 %)",
+    "Discount given per quarter": "$706.88 (Q2 2024, -11.19 %)",
+    "Number of orders per mo…": "2,650 (Jul 2024, -5.46 %, precedent 2,803)",
+    "Unique customers per mo…": "78 (Jul 2024, +9.86 %, precedent 71)",
+    "Revenue goal": "$132,631.24 / $250,000.00",
+    "Orders according to sources per quarter": "Q3 2022 Affiliate 1,714.98 Facebook 2,732.86 Google 1,694.4 ; Q4 2022 4,911.67 / 4,172.14 / 4,938.26 ; Q1 2023 6,414.82 / 8,212.57 / 6,302.38 ; Q2 2023 7,909.77 / 9,428.63 / 8,266.63 ; Q3 2023 10,897.61 / 10,652 / 12,211.56 ; Q4 2023 11,310.47 / 14,220.55 / 13,035.58"
+   },
+   "demographics_AK": {
+    "Buyers by age group": "25-30:9, 30-35:5, 35-40:10, 40-45:7, 45-50:12, 50-55:8, 55-60:8, 60-65:6, 65-70:3",
+    "Revenue per age group": "6.3k, 2.9k, 2.5k, 4.1k, 7.1k, 3.1k, 4.9k, 4.2k, 996.59",
+    "Revenue by state": "Alaska seul colore, legende « 36.2k + »"
+   },
+   "note_dates": "Dans l'original (mi 2024) « Order per month » s'etend jusqu'en 2026 (donnees d'exemple decalees) : la voix ne cite aucune date ni valeur numerique, seulement des noms de cartes ; aucune adaptation de chiffres n'est donc necessaire, mais les etiquettes d'axes dependront de la date du jour."
+  }
+ },
+ "notes_version": [
+  "Version filmee : Metabase ~0.50/0.51 (juillet-aout 2024 d'apres les dates « Last edited »), interface avec barre d'icones « + / T / lien / Add section / filtre / … » en edition, onglets Tab 1 / Tab 2, « Toggle width » (Full width). A verifier dans 0.65 par captures --debug --explore : positions et libelles des icones, tooltips (« Add a heading or text », « Add section », « Add a filter », « Toggle width »).",
+  "Edition : bandeau bleu « You're editing this dashboard. » + Cancel / Save. En 0.65 l'en-tete et les actions d'edition ont change (bouton « Enregistrer », barre d'outils flottante possible) ; les 3 dispositions de « Add section » existent mais peuvent avoir ete renommees/etendues. Verifier que « 1re disposition » = titre + 4 cartes 2x2.",
+  "Modale « Choose a question or model » (Recents / Questions / Models) : en 0.65 elle peut s'appeler « Choisir une question ou un modele » et classer les Recents par vues (PIEGES v4 : visiter les questions pour qu'elles apparaissent en tete).",
+  "Barre d'icones de carte (edition) : Move to tab, Visualization options, Click behavior, Replace, Duplicate, Add series, Remove : l'ordre/les icones ont evolue ; le survol donne un tooltip (« Visualization options », « Replace », « Duplicate »). « Move to tab » n'existe que s'il y a plusieurs onglets.",
+  "Reglages de carte (modale) : onglets Display / Axes (carte courbe) ; pour la carte texte : Vertical Alignment (Top/Middle/Bottom), Horizontal Alignment (Left/Center/Right), Show background. Palette 8 x 3. En 0.65 cette modale peut etre un panneau lateral.",
+  "Menu « … » du dashboard : Enter fullscreen, Export tab as PDF, Move, Duplicate, Usage insights (offre Pro), Archive : en 0.65 les libelles FR et la presence de « Usage insights » (inexistant en open source) sont a verifier ; l'export PDF telecharge « Example dashboard (1).pdf » et ouvre l'aperçu macOS (non rejouable, voir hors_metabase).",
+  "Partage : icone « Sharing » > « Create a public link » / « Embed » (en 0.65 : « Partage », « Créer un lien public », « Intégrer »). L'export PDF peut etre dans un menu « Exporter ».",
+  "Menu de carte en lecture (« … » au survol) : Edit question, Download results. Editeur de question de 0.65 (notebook) : « Visualize » devient « Visualiser », en-tete avec chemin de source.",
+  "Le curseur macOS (fleche/main) est dessine par le moteur d'enregistrement ; les deplacements de carte au glisser s'appuient sur react-grid-layout (poignees invisibles au coin bas-droit) : tester mouse.down/move/up en --debug.",
+  "Texte tape « Here Type your heading » : fautes/anglais du presentateur, a rendre en francais par le traducteur voyant (tout texte saisi dans l'interface est a traduire, la voix le cite)."
+ ],
+ "hors_metabase": {
+  "carte_titre": {
+   "debut": 0.0,
+   "fin": 5.4,
+   "description": "Fond uni bleu tres pale (236,245,252) ; logo Metabase en points (grille ~5x5, bleus) en haut a gauche (~(141,144)) ; a gauche sous-titre « Getting started » (bleu clair, ~(100,640)) et titre « How to create a dashboard » en 2 lignes (« How to create » / « a dashboard », bleu fonce gras, ~(100,720-960), lignes a y~775 et ~915) ; a droite une capture de dashboard « Company Stats » rognee par le bord droit (cartes $43,652 Revenue, 2,346 Total Customers, aire « Visitors », donut « Enterprise Revenue by Tier » $10,023.45, barres vertes « Net Revenue Retention (NRR) », barre « Customers »). Statique. La voix (0.0-5.16) parle deja sur la carte titre."
+  },
+  "fondu_entree": {
+   "debut": 5.5,
+   "fin": 6.2,
+   "type": "fondu enchaine carte titre -> fenetre Metabase + bulle face cam (apparue ~5.7)"
+  },
+  "bulle_face_cam": {
+   "debut": 5.7,
+   "fin": 309.4,
+   "description": "Disque ~248 px, centre ~(1591,893), chevauche le coin bas-droit de la fenetre ; fixe, jamais plein cadre ; elle n'est pas zoomee pendant les zooms camera."
+  },
+  "face_cam_plein_cadre": null,
+  "annotations": [],
+  "textes_incrustes": "aucun",
+  "overlays_os": [
+   {
+    "debut": 255.4,
+    "fin": 257.3,
+    "description": "Apres « Export tab as PDF » : animation macOS du telechargement, une pastille ronde avec fleche vers le bas vole du haut-centre vers le coin bas-gauche (le Dock) ; aucune interface Metabase"
+   },
+   {
+    "debut": 257.4,
+    "fin": 263.4,
+    "description": "Apercu rapide macOS (Quick Look) du fichier « Example dashboard (1).pdf », fenetre blanche ~(424,200)-(1500,860) centree, fond assombri (voile gris ~50 %), bouton « Open in Preview » en haut a droite ; la page du PDF montre « Example Dashboard » et les cartes de Tab 1 (heading 1 + 4 graphiques) ; curseur fleche flottant ; ce n'est pas rejouable dans Metabase : a recreer comme carte plein ecran (PNG/HTML) montrant le PDF du dashboard francais, avec le meme voile, ou a couper (la voix continue : « you can share it with your clients… »)."
+   }
+  ],
+  "fondus": [
+   {
+    "type": "croise carte titre -> ecran",
+    "debut": 5.5,
+    "fin": 6.2
+   },
+   {
+    "type": "fondu de sortie fenetre + bulle",
+    "debut": 309.4,
+    "fin": 309.9
+   }
+  ],
+  "carte_de_fin": {
+   "debut": 309.9,
+   "fin": 315.4,
+   "description": "Fond uni (236,245,252) vide 309.9-310.6 puis logo Metabase en points (animation de points, ~240 px de cote) centre (960,~520) jusqu'a la fin, sans texte ; la voix finit a 310.17 (« see you in the next one ») ; apres 311 silence. Le detecteur donne fondu [309.8,315.3]."
+  },
+  "curseur_ecran": "curseur dessine par l'outil d'enregistrement (fleche/main, flou de deplacement)"
+ },
+ "mesure": {
+  "methode": "Planches 2 s (ffmpeg) pour reperer les phases, puis pour CHAQUE action relevee, planches de 20 images a 4 images/s (ffmpeg -ss T -vf fps=4, rognage de la fenetre, tuiles 5x4 horodatees au quart de seconde) ; t = arrivee du curseur (survol) ou appui (clic = derniere image avant la reaction de l'interface). Positions px estimees sur ces tuiles et sur des images pleine resolution (±20 px) ; positions de la barre d'icones calculees depuis l'image zoomee × facteur. Zooms remesures par SIFT. Instants du texte tape = premiere et derniere lettre visibles a 4 i/s. Precision +-0.25 s.",
+  "doute": "Actions marquees doute: true (fermetures de menus sans reaction visible, sélections de texte parasites, appui court sur la carte Cumulative 104.0, cliquer la ligne deja selectionnee 63.5, double clic 135.6, retour arriere 288.9, menu « … » ouvert/ferme 271-275) ; les redimensionnements 100.2-102.9 et 144.6-145.5 sont des glisses continus dont seuls le depart et l'arrivee sont certains.",
+  "voix": "Whisper small.en : 123 segments ; reecrit en 70 phrases par proposition (t/fin = horodatages de mots) ; 28 phrases corrigees (Metabase ecrit en un mot, noms de cartes, ponctuation)."
+ },
+ "scenes_proposees": [
+  {
+   "nom": "partie_1_creation_du_dashboard",
+   "debut": 0.0,
+   "fin": 105.0,
+   "contenu": "Carte titre, dashboard exemple E-commerce insights (onglets, filtre Location=AK sur Demographics, carte lien), clic sur le lien « Dashboard collection », liste de la collection, New > Dashboard, nom « Example Dashboard », choix de collection, Create, mode edition, ajout des 4 questions (Number of accounts, Revenue and orders over time, Sum of total by category, Cumulative count of accounts), glisser/redimensionner.",
+   "etat_depart": "Rien d'ouvert : carte titre puis dashboard « E-commerce insights » onglet Overview en lecture ; compte neuf avec la collection « Dashboard collection » et ses 9 questions/3 dashboards, aucun dashboard « Example Dashboard » (a creer dans la prise).",
+   "etat_fin": "Dashboard « Example Dashboard » (dossier Dashboard collection) EN MODE EDITION, Tab 1 seul, panneau latéral de questions ouvert (liste de 9 questions), 4 cartes : Number of accounts (12x6, haut-gauche), Revenue and orders over time (12x6, haut-droite), Sum of total by category (12x6, bas-gauche), Cumulative count of accounts (12x6, bas-droite) ; curseur au repos ; pas encore de titre ni de texte.",
+   "coupe": "calme entre « that, » (104.4) et « okay, let's add a heading » (104.84) ; curseur au repos 104.5-106.4"
+  },
+  {
+   "nom": "partie_2_titres_texte_onglet_section",
+   "debut": 105.0,
+   "fin": 209.7,
+   "contenu": "Heading « Sales Analysis », carte texte Markdown, Save, Edit, deplacement du titre et du texte en haut, menu Add section, nouvel onglet Tab 2, section 1re disposition, titre « Here Type your heading », 4 questions (Cumulative count of accounts, Number of accounts, Order per month, Plan), icone filtre (popover), Toggle width / Full width, Move to tab.",
+   "etat_depart": "= etat_fin de la partie 1 : Example Dashboard en edition, Tab 1, panneau de questions ouvert, 4 cartes 2x2 12x6 ; aucun titre ni texte.",
+   "etat_fin": "Example Dashboard EN EDITION, Tab 2 actif : titre « Here Type your heading », Plan (haut-gauche), Number of accounts (haut-droite), vide (bas-gauche), Order per month verte (bas-droite) ; Tab 1 contient Sales Analysis (heading 24x1), carte texte « # heading 1 / This Dashboard is about sales » (24x3), 4 cartes (Number of accounts, Revenue, Sum of total, Cumulative) + la carte Cumulative count of accounts deplacee depuis Tab 2 ; Full width desactive ; snackbar « Card moved » en cours ; curseur sur la carte Plan.",
+   "coupe": "calme 209.3-210.0 (aucune parole entre « tab number one » et « you can even edit the visualization »)"
+  },
+  {
+   "nom": "partie_3_reglages_carte_enregistrement_export",
+   "debut": 209.7,
+   "fin": 315.4,
+   "contenu": "Modale de reglages de la courbe Order per month (couleur rouge), carte texte (fond, alignements), Replace, Duplicate, Save, export PDF (+ overlay macOS), menu « … » (Move/Duplicate), partage, Edit question depuis une carte (notebook), retour, Edit/Save, menu de carte « Edit question », carte de fin.",
+   "etat_depart": "= etat_fin de la partie 2 (Tab 2 actif, en edition, Plan / Number of accounts / vide / Order per month verte) ; Tab 1 deja complete avec la carte Cumulative deplacee.",
+   "etat_fin": "Example Dashboard en LECTURE, Tab 1 : Sales Analysis, heading 1 / This Dashboard is about sales (sans fond), Order per month, Revenue and orders over time, Sum of total by category, Cumulative count of accounts, puis Cumulative count of accounts + Order per month (3e rangee) ; menu de carte « Edit question / Download results » ouvert sur Revenue and orders over time ; fondu 309.4 vers la carte de fin.",
+   "coupe": "idem 209.7"
+  }
+ ]
+}
