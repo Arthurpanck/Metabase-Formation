@@ -1,0 +1,1831 @@
+{
+ "source": "videos_en/015_Intermediaire_How_to_create_custom_columns_Getting_started_with_Metabase.mp4",
+ "duree": 338.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 1.04,
+   "texte_en": "Hey everyone!"
+  },
+  {
+   "t": 1.22,
+   "fin": 7.44,
+   "texte_en": "In this video, we will explore how to create new data fields based on existing values using Metabase's custom column feature.",
+   "texte_en_whisper": "In this video, we will explore how to create new data fields based on existing values using Metabase's custom column feature.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 8.16,
+   "fin": 11.12,
+   "texte_en": "So what you can do with custom columns, or when you can use them.",
+   "texte_en_whisper": "So what you can do with custom columns, or when you can use them.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 11.34,
+   "fin": 13.92,
+   "texte_en": "You can use them when you want to do manipulation for a string."
+  },
+  {
+   "t": 14.1,
+   "fin": 16.9,
+   "texte_en": "For example, you want to extract a part from a URL."
+  },
+  {
+   "t": 17.76,
+   "fin": 23.08,
+   "texte_en": "Also you can use them when you want to do date calculations, such as calculating the number of days between two dates."
+  },
+  {
+   "t": 23.2,
+   "fin": 26.44,
+   "texte_en": "And actually that's my favorite one I use every time whenever I'm dealing with dates."
+  },
+  {
+   "t": 26.94,
+   "fin": 29.36,
+   "texte_en": "I create new custom columns and I get what I want."
+  },
+  {
+   "t": 30.0,
+   "fin": 34.76,
+   "texte_en": "Also you can use them when you want to do math operations like adding or dividing column values."
+  },
+  {
+   "t": 35.32,
+   "fin": 40.9,
+   "texte_en": "This is very useful when you have a lot of numerical data and you would like to calculate the total or a discount of something."
+  },
+  {
+   "t": 41.22,
+   "fin": 42.02,
+   "texte_en": "It's a very handy one."
+  },
+  {
+   "t": 42.62,
+   "fin": 48.34,
+   "texte_en": "And the last one you can use them when you want to use the if-then logic to create a conditional statement based on your data."
+  },
+  {
+   "t": 48.82,
+   "fin": 56.82,
+   "texte_en": "Now just to clarify, creating custom columns in Metabase is not the same as doing aggregations like counting and summing values.",
+   "texte_en_whisper": "Now just to clarify, creating custom columns in Metabase is not the same as doing aggregations like counting and summing values.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 57.54,
+   "fin": 66.6,
+   "texte_en": "Also you can use expressions in the custom columns and you can use them in your chart and you can filter them and even you can summarize them."
+  },
+  {
+   "t": 66.98,
+   "fin": 69.88,
+   "texte_en": "Now let's dive in and show you how you can do it in Metabase.",
+   "texte_en_whisper": "Now let's dive in and show you how you can do it in Metabase.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 70.34,
+   "fin": 73.98,
+   "texte_en": "We will be using the analytic event table that you can find it in our sample database."
+  },
+  {
+   "t": 74.3,
+   "fin": 83.2,
+   "texte_en": "So to create a new custom column, you can create it from this table view directly or you can create it from using the query builder when you want to use the custom expressions which I will show you later."
+  },
+  {
+   "t": 83.64,
+   "fin": 86.66,
+   "texte_en": "So let's say for example you want to extract the hours from this timestamp."
+  },
+  {
+   "t": 87.76,
+   "fin": 94.02,
+   "texte_en": "Press on the heading, click on extract, and here Metabase is asking you which part you want to extract, and let's select the hour of the day.",
+   "texte_en_whisper": "Press on the heading, click on extract, and here Metabase is asking you which part you want to extract, and let's select the hour of the day.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 94.38,
+   "fin": 100.68,
+   "texte_en": "And now you can see we have a new column has been created for the hours and then you can use this hours to analyze the event for example."
+  },
+  {
+   "t": 101.38,
+   "fin": 104.86,
+   "texte_en": "Another example, let's take the page URL column."
+  },
+  {
+   "t": 105.72,
+   "fin": 108.84,
+   "texte_en": "Here you can extract the domain or the host or the subdomain."
+  },
+  {
+   "t": 109.04,
+   "fin": 112.72,
+   "texte_en": "Let's extract the host for example and yeah now we can see I have a new column."
+  },
+  {
+   "t": 112.98,
+   "fin": 115.88,
+   "texte_en": "Again this is not real data but with your data it will make more sense."
+  },
+  {
+   "t": 116.48,
+   "fin": 123.84,
+   "texte_en": "But what if you want to extract another part of the URL, not the host or the domain."
+  },
+  {
+   "t": 124.32,
+   "fin": 127.1,
+   "texte_en": "In this case we have to create custom column in the query builder."
+  },
+  {
+   "t": 127.34,
+   "fin": 135.66,
+   "texte_en": "Let's open the query builder and here you can see that we have the two columns have been created, the hours of days and the host and here and the custom columns."
+  },
+  {
+   "t": 136.02,
+   "fin": 139.48,
+   "texte_en": "So I want to, let's check the table again and this page URL."
+  },
+  {
+   "t": 139.9,
+   "fin": 144.36,
+   "texte_en": "Okay I want to extract the path segment of the URL after the slash."
+  },
+  {
+   "t": 145.44,
+   "fin": 146.82,
+   "texte_en": "Let's add the new custom column."
+  },
+  {
+   "t": 147.12,
+   "fin": 148.94,
+   "texte_en": "Here we need to add a custom expression."
+  },
+  {
+   "t": 149.44,
+   "fin": 152.94,
+   "texte_en": "We can check our docs for all the custom expressions that you can use with Metabase.",
+   "texte_en_whisper": "We can check our docs for all the custom expressions that you can use with Metabase.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 153.3,
+   "fin": 157.96,
+   "texte_en": "And in this case we will use the regular expression extract which only works with strings."
+  },
+  {
+   "t": 158.42,
+   "fin": 164.52,
+   "texte_en": "Let's add the column name which is the page URL and we want the part after the slash."
+  },
+  {
+   "t": 164.72,
+   "fin": 169.62,
+   "texte_en": "So add slash dot okay and let's name it as URL path."
+  },
+  {
+   "t": 170.5,
+   "fin": 176.14,
+   "texte_en": "Okay refresh and now we can see that we have a new column has been created for the URL path."
+  },
+  {
+   "t": 176.74,
+   "fin": 183.8,
+   "texte_en": "Alright let's check another example and let's say we want to know how many days between the event and the account creation time."
+  },
+  {
+   "t": 184.86,
+   "fin": 189.84,
+   "texte_en": "So let's add the new column and here we want to calculate the differences difference between the two dates."
+  },
+  {
+   "t": 190.3,
+   "fin": 195.88,
+   "texte_en": "So write date and select date time difference the expression this one."
+  },
+  {
+   "t": 196.3,
+   "fin": 213.04,
+   "texte_en": "Okay so we need to add the first date which is actually the event time which is it's called the timestamp column that we need to edit and we need the account creation time which is actually coming from another table which is the account table and then we need to add the unit."
+  },
+  {
+   "t": 213.28,
+   "fin": 218.14,
+   "texte_en": "Let's put day and let's name this column as days since creation."
+  },
+  {
+   "t": 218.9,
+   "fin": 222.02,
+   "texte_en": "Press refresh and then you can see the days here."
+  },
+  {
+   "t": 222.6,
+   "fin": 224.64,
+   "texte_en": "But what if you want to see them in weeks?"
+  },
+  {
+   "t": 225.2,
+   "fin": 234.24,
+   "texte_en": "You can put weeks into this expression um the the days expression but this will only give you integer number of weeks."
+  },
+  {
+   "t": 234.56,
+   "fin": 238.78,
+   "texte_en": "Instead you can do math operation on these numbers by dividing them by seven."
+  },
+  {
+   "t": 239.04,
+   "fin": 240.5,
+   "texte_en": "So let's create a new column again."
+  },
+  {
+   "t": 241.08,
+   "fin": 243.08,
+   "texte_en": "Let's add the days since creation."
+  },
+  {
+   "t": 243.92,
+   "fin": 252.32,
+   "texte_en": "Days since creation divided by seven and name it as weeks since creation and here's the number of weeks."
+  },
+  {
+   "t": 253.44,
+   "fin": 260.96,
+   "texte_en": "Okay finally, let's label the accounts as new members and existing members based on how much time has passed since the account creation.",
+   "texte_en_whisper": "Okay finally, let's label the accounts as new members and existing members based on how much time has passed since the account creation.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 261.3,
+   "fin": 269.84,
+   "texte_en": "So let's say for example any account that have been created less than two weeks then we will label it as new."
+  },
+  {
+   "t": 270.1,
+   "fin": 272.68,
+   "texte_en": "Other than that we will call it as old or existing one."
+  },
+  {
+   "t": 273.08,
+   "fin": 280.72,
+   "texte_en": "So here we need to use the logic expression case and our condition will be weeks since creation less than two."
+  },
+  {
+   "t": 280.94,
+   "fin": 286.24,
+   "texte_en": "If it was a true name them as a new and if it's not name them as existing."
+  },
+  {
+   "t": 286.74,
+   "fin": 293.22,
+   "texte_en": "We will call this column as account status and now we can know who is the new member and who is not."
+  },
+  {
+   "t": 293.82,
+   "fin": 300.21,
+   "texte_en": "Okay the last thing I want to show you is that you can use these columns as if they were normal columns."
+  },
+  {
+   "t": 300.51,
+   "fin": 313.39,
+   "texte_en": "So let's go to the table view and for example let's filter our account to show only the new members and then let's see the distribution of these accounts from which URL path they come from."
+  },
+  {
+   "t": 313.93,
+   "fin": 321.33,
+   "texte_en": "You can see Metabase created a bar chart for us showing the distribution of these accounts, and there you have it.",
+   "texte_en_whisper": "You can see Metabase created a bar chart for us showing the distribution of these accounts, and there you have it.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 321.83,
+   "fin": 326.59,
+   "texte_en": "With Metabase you can easily create custom columns to get the insights you need.",
+   "texte_en_whisper": "With Metabase you can easily create custom columns to get the insights you need.",
+   "corrige_depuis_whisper": true
+  },
+  {
+   "t": 327.01,
+   "fin": 331.77,
+   "texte_en": "If you found this video helpful make sure to give it a thumbs up and subscribe for more videos."
+  },
+  {
+   "t": 332.23,
+   "fin": 334.13,
+   "texte_en": "Thanks for watching and see you in the next one!"
+  }
+ ],
+ "zooms": [
+  [
+   77.3,
+   77.7,
+   82.75,
+   83.0,
+   2.0
+  ],
+  [
+   87.6,
+   87.95,
+   95.65,
+   96.0,
+   2.0
+  ],
+  [
+   103.4,
+   103.75,
+   112.0,
+   112.5,
+   2.0
+  ],
+  [
+   130.2,
+   130.5,
+   136.4,
+   136.7,
+   2.0
+  ],
+  [
+   140.3,
+   140.67,
+   170.85,
+   171.2,
+   2.0
+  ],
+  [
+   186.25,
+   186.75,
+   221.3,
+   221.7,
+   1.805
+  ],
+  [
+   227.5,
+   228.0,
+   252.0,
+   252.4,
+   1.798
+  ],
+  [
+   271.3,
+   271.7,
+   290.5,
+   290.8,
+   1.718
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.617,
+   -0.001
+  ],
+  [
+   0.183,
+   0.046
+  ],
+  [
+   0.512,
+   0.062
+  ],
+  [
+   0.113,
+   0.384
+  ],
+  [
+   0.189,
+   0.758
+  ],
+  [
+   0.208,
+   0.676
+  ],
+  [
+   0.268,
+   0.754
+  ],
+  [
+   0.762,
+   0.665
+  ]
+ ],
+ "fondus": [
+  [
+   8.4,
+   8.9
+  ],
+  [
+   50.3,
+   50.8
+  ],
+  [
+   70.0,
+   70.6
+  ],
+  [
+   331.5,
+   332.5
+  ]
+ ],
+ "fenetre_ref": [
+  269,
+  113,
+  1382,
+  854
+ ],
+ "changements_ecran": [
+  8.4,
+  70.0,
+  77.4,
+  82.8,
+  87.8,
+  95.8,
+  103.6,
+  112.0,
+  130.4,
+  136.6,
+  140.4,
+  171.0,
+  186.6,
+  220.6,
+  221.4,
+  227.8,
+  250.8,
+  252.0,
+  255.2,
+  271.4,
+  290.2,
+  290.8,
+  312.8,
+  332.0
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Carte de titre « Getting started / Custom columns » : « Getting started » bleu clair, « Custom columns » en gros gras bleu foncé sur 2 lignes à gauche (x≈96, y≈640-920) ; logo Metabase en points en haut à gauche (~(141,144)) ; à droite, capture floue de l'éditeur d'expression (« EXPRESSION », « = | », « Common functions » : case, concat (surligné), contains, between ; bouton Cancel) rognée par le bord droit (x≥930)",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 0
+  },
+  {
+   "t": 8.4,
+   "type": "attente",
+   "cible": "Fondu 8.4-8.9 vers la diapo « What Can You Do with Custom Columns? » : fond blanc, illustration très pâle de phare/pont en bas, logo Metabase en points en haut au centre (~(960,108)), titre gras à gauche (~(186,246))",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 2
+  },
+  {
+   "t": 12.4,
+   "type": "attente",
+   "cible": "Apparition de la ligne « Manipulating strings » (sous le titre, ~(186,438), pas de ligne ≈ 117 px)",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 3
+  },
+  {
+   "t": 18.8,
+   "type": "attente",
+   "cible": "Apparition de la ligne « Performing date arithmetic »",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 5
+  },
+  {
+   "t": 30.3,
+   "type": "attente",
+   "cible": "Apparition de la ligne « Doing math »",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 8
+  },
+  {
+   "t": 43.1,
+   "type": "attente",
+   "cible": "Apparition de la ligne « Using if-then logic »",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 11
+  },
+  {
+   "t": 50.3,
+   "type": "attente",
+   "cible": "Nouvelle diapo (fondu 50.3-50.8) : puce « Creating custom columns in Metabase is **not the same** as doing aggregations like counting and summing values. » (2 lignes, gras sur « not the same »)",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 12
+  },
+  {
+   "t": 57.7,
+   "type": "attente",
+   "cible": "2e puce : « You can use **expressions** in custom columns. »",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 13
+  },
+  {
+   "t": 61.2,
+   "type": "attente",
+   "cible": "3e puce : « Custom columns can be used in your **filters, summaries, and charts**. »",
+   "ecran": "HORS METABASE (diapo HTML à recréer)",
+   "phrase": 13
+  },
+  {
+   "t": 70.0,
+   "type": "attente",
+   "cible": "Fondu 70.0-70.6 : la diapo cède la place à la fenêtre Metabase (table « Sample Database / Analytic Events ») + bulle face cam ; aucun curseur visible jusqu'à 76.5",
+   "ecran": "Vue tableau Analytic Events (données brutes, 6 colonnes), non zoomée",
+   "phrase": 14
+  },
+  {
+   "t": 76.75,
+   "type": "survol",
+   "cible": "Le curseur (flèche) apparaît près de l'en-tête et glisse vers le bouton « + » (ajout de colonne) à droite de « Button Label » : ~(1049,236)",
+   "ecran": "Vue tableau Analytic Events",
+   "phrase": 16,
+   "t_arrivee": 77.3,
+   "note": "arrivée sur le + vers 77.3, au début du zoom 1"
+  },
+  {
+   "t": 77.9,
+   "type": "clic",
+   "cible": "Bouton « + » (ajout de colonne, à droite de « Button Label ») ~(1049,236)",
+   "ecran": "Vue tableau -> menu « New column » : « Extract part of column », « Combine columns » (pas d'option « Custom expression/Formula » dans ce menu)",
+   "phrase": 16,
+   "zoom": 1,
+   "t_arrivee": 77.3,
+   "note": "menu visible dès 78.0-78.25 ; le curseur reste sur le + jusqu'à ~80.5 puis flotte dessous, RIEN n'est cliqué dans ce menu"
+  },
+  {
+   "t": 82.75,
+   "type": "attente",
+   "cible": "Le menu se ferme (Échap ou clic ailleurs) au moment de la sortie du zoom 1 (82.75-83.0) ; pas d'action ; le curseur disparaît à ~84.0",
+   "ecran": "Vue tableau Analytic Events, 6 colonnes",
+   "phrase": 16,
+   "zoom": 1
+  },
+  {
+   "t": 86.25,
+   "type": "survol",
+   "cible": "En-tête « Timestamp » ~(625,236) : le curseur arrive (86.25-86.5), carte d'infos de la colonne (description/valeurs, ~87.0-87.5) ; position image zoomée au clic : (730,320)",
+   "ecran": "Vue tableau Analytic Events",
+   "phrase": 17,
+   "t_arrivee": 86.25
+  },
+  {
+   "t": 87.65,
+   "type": "clic",
+   "cible": "En-tête « Timestamp » ~(625,236) (zoom 2 : vu à (730,320))",
+   "ecran": "Menu de colonne : boutons tri ↑ ↓, masquer (œil), engrenage, puis « Filter by this column », « Distribution », « Distinct values », « Extract day, month… »",
+   "phrase": 18,
+   "zoom": 2,
+   "t_arrivee": 86.25,
+   "note": "menu visible à 88.0 (début du zoom 2, 87.6-87.95)"
+  },
+  {
+   "t": 89.85,
+   "type": "clic",
+   "cible": "« Extract day, month… » dans le menu de colonne ~(694,431) en coord. dézoomées (vu à (866,710))",
+   "ecran": "Sous-menu « Select a part to extract » : Hour of day (0, 1), Day of month (1, 2), Day of week (Monday, Tuesday), Month of year (Jan, Feb), Quarter of year (Q1, Q2), Year (2023, 2024)",
+   "phrase": 18,
+   "zoom": 2,
+   "t_arrivee": 89.25,
+   "note": "le curseur descend de « Distinct values » (89.0) vers l'item ; sous-menu à 90.0"
+  },
+  {
+   "t": 90.0,
+   "type": "survol",
+   "cible": "Dans le sous-menu, le curseur reste sur « Month of year » (surlignée, 90.0-92.75) pendant la voix, sans cliquer",
+   "ecran": "Sous-menu « Select a part to extract »",
+   "phrase": 18,
+   "zoom": 2
+  },
+  {
+   "t": 93.95,
+   "type": "clic",
+   "cible": "« Hour of day » dans le sous-menu ~(646,323) dézoomé (vu à (770,494)) ; curseur arrivé sur l'item vers 93.0-93.25",
+   "ecran": "Sous-menu -> « On fait de la science… » 94.25 puis nouvelle colonne « Hour of day » (valeurs 0, 0, 0 … 1, 1, 2 …) à droite de « Button Label » ; zoom 2 sort 95.65-96.0",
+   "phrase": 18,
+   "zoom": 2,
+   "t_arrivee": 93.25,
+   "note": "résultat : colonne « Hour of day » valeurs entières 0,0,0,0,0,0,0,0,1,1,2,2,2,2,2,2,2,2,2,2…"
+  },
+  {
+   "t": 96.0,
+   "type": "attente",
+   "cible": "Le curseur balade sur les cellules de la nouvelle colonne (~(1790,530)) puis reste sur les valeurs ; aucune action jusqu'à 103.4",
+   "ecran": "Vue tableau avec colonne Hour of day",
+   "phrase": 19
+  },
+  {
+   "t": 103.5,
+   "type": "survol",
+   "cible": "En-tête « Page URL » ~(780,236) : le curseur arrive en même temps que le zoom 3",
+   "ecran": "Vue tableau avec colonne Hour of day",
+   "phrase": 20,
+   "t_arrivee": 103.5
+  },
+  {
+   "t": 103.9,
+   "type": "clic",
+   "cible": "En-tête « Page URL » ~(780,236) (zoom 3 : vu à (580,306))",
+   "ecran": "Menu de colonne : « Filter by this column », « Distribution », « Distinct values », « Combine columns », « Extract domain, subdomain… »",
+   "phrase": 20,
+   "zoom": 3,
+   "t_arrivee": 103.5,
+   "note": "menu visible à 104.25"
+  },
+  {
+   "t": 106.8,
+   "type": "clic",
+   "cible": "« Extract domain, subdomain… » ~(878,467) dézoomé (vu à (780,768)) ; le curseur descend le long des items (105.5-106.5)",
+   "ecran": "Sous-menu « Select a part to extract » : Domain (example, online), Subdomain (www, maps), Host (example.com, online.com)",
+   "phrase": 21,
+   "zoom": 3,
+   "t_arrivee": 106.25,
+   "note": "sous-menu à 107.0 ; le curseur sort ensuite sur les cellules de la colonne Page URL (107.0-110.0) pendant que la voix énumère"
+  },
+  {
+   "t": 110.8,
+   "type": "clic",
+   "cible": "« Host » dans le sous-menu ~(783,396) dézoomé (vu à (590,626)) ; curseur arrivé à 110.25",
+   "ecran": "Sous-menu -> nouvelle colonne « Host » (valeur « piespace.example », vide pour la ligne 1) ; zoom 3 sort 112.0-112.5",
+   "phrase": 22,
+   "zoom": 3,
+   "t_arrivee": 110.25
+  },
+  {
+   "t": 112.5,
+   "type": "survol",
+   "cible": "Le curseur oscille sur une cellule de la colonne Host (112.5-118.7), puis disparaît jusqu'à ~125.2",
+   "ecran": "Vue tableau : colonnes Hour of day et Host",
+   "phrase": 23
+  },
+  {
+   "t": 126.75,
+   "type": "survol",
+   "cible": "Icône « Show editor » (liste) de la barre d'outils, entre « Summarize » et ↻ : ~(1520,190) ; info-bulle « Show editor » 126.8-128.3",
+   "ecran": "Vue tableau, 8 colonnes",
+   "phrase": 25,
+   "t_arrivee": 126.75
+  },
+  {
+   "t": 128.35,
+   "type": "clic",
+   "cible": "Icône « Show editor » ~(1520,190)",
+   "ecran": "Éditeur de requêtes (notebook) : étape « Data » (Analytic Events), étape « Custom column » avec 2 puces [Hour of day ×] [Host ×] [+], boutons Filter / Summarize / Sort / Row limit, bouton bleu « Visualize »",
+   "phrase": 26,
+   "t_arrivee": 126.75,
+   "note": "notebook visible à 128.5 ; le curseur s'écarte à droite (129.0-130.0)"
+  },
+  {
+   "t": 130.2,
+   "type": "attente",
+   "cible": "Zoom 4 sur l'éditeur (130.2-130.5), curseur absent 130.5-136.6 ; la voix décrit les colonnes créées",
+   "ecran": "Notebook zoomé ×2",
+   "phrase": 26,
+   "zoom": 4
+  },
+  {
+   "t": 138.35,
+   "type": "survol",
+   "cible": "Bouton « ▶ Preview » à droite de l'étape Custom column ~(1432,456) ; info-bulle « Preview » 138.33",
+   "ecran": "Notebook (dézoomé, sortie du zoom 4 à 136.4-136.7)",
+   "phrase": 27,
+   "t_arrivee": 138.35
+  },
+  {
+   "t": 138.55,
+   "type": "clic",
+   "cible": "Bouton « ▶ Preview » ~(1432,456)",
+   "ecran": "Aperçu « Preview » (10 lignes) sous l'étape : colonnes ID, Account ID, Event, Timestamp, Page URL, Button Label, Hour of day, Host",
+   "phrase": 27,
+   "t_arrivee": 138.35,
+   "note": "aperçu à 139.0, zoom 5 de 140.3 à 140.67"
+  },
+  {
+   "t": 140.9,
+   "type": "glisser",
+   "cible": "Dans l'aperçu, cellule Page URL de la ligne 2 (« www.piespace.example/invite ») : le texte « /invite » est surligné (sélection par double-clic ou glissé) ; le curseur y reste 140.7-148.5 (zoom 5, vu ~(1150-1570,460-690))",
+   "ecran": "Aperçu, zoom 5",
+   "phrase": 28,
+   "zoom": 5,
+   "note": "pas de modification ; surlignage visible dès 141.0 et jusqu'à ≈148.7 (voix : « the path segment of the URL after the slash »)"
+  },
+  {
+   "t": 148.75,
+   "type": "survol",
+   "cible": "Bouton « + » (ajout d'une colonne) à droite de [Host ×] : vu (494,158) dans l'image zoomée ×2 (point fixe 530,760)",
+   "ecran": "Notebook zoomé, aperçu ouvert",
+   "phrase": 29,
+   "zoom": 5,
+   "t_arrivee": 148.75
+  },
+  {
+   "t": 148.9,
+   "type": "clic",
+   "cible": "Bouton « + » de l'étape Custom column (vu (494,158) zoom 5)",
+   "ecran": "Éditeur d'expression (popover) : « EXPRESSION ⓘ », champ « = | », « Common functions » (case, concat, contains, between, coalesce), « Shortcuts » (Combine columns, Extract columns), « Documentation », boutons Cancel / Done (grisé)",
+   "phrase": 30,
+   "zoom": 5,
+   "t_arrivee": 148.75,
+   "note": "popover visible à 149.0 ; le curseur disparaît ; rien n'est saisi avant 153.85"
+  },
+  {
+   "t": 153.85,
+   "type": "saisie",
+   "cible": "Champ « Expression » : taper « reg » puis accepter l'autocomplétion « regexextract » par clavier (Entrée/Tab ; le curseur souris n'est pas visible)",
+   "ecran": "Editeur d'expression, suggestions : regexextract(…) puis, après acceptation, infobulle de la fonction : regexextract(text, regular_expression) « Extracts matching substrings according to a regular expression. » (text : « The column or text to search through. », regular_expression : « The regular expression to match. », exemple regexextract([Address], \"[0-9]+\"), lien « Learn more »)",
+   "phrase": 32,
+   "zoom": 5,
+   "texte": "reg",
+   "debut": 153.85,
+   "fin": 154.25,
+   "autocompletion": "oui : « regexextract( » inséré à 155.1-155.25 par clavier (Entrée/Tab)",
+   "note": "r à ~153.9, re 154.0, reg 154.25 ; « regexextract( » affiché à 155.25"
+  },
+  {
+   "t": 159.0,
+   "type": "saisie",
+   "cible": "Même champ : taper « page » puis accepter la suggestion de colonne [Page URL] par clavier (Entrée/Tab)",
+   "ecran": "Suggestions de colonnes puis `regexextract([Page URL] |`",
+   "phrase": 33,
+   "zoom": 5,
+   "texte": "page",
+   "debut": 158.95,
+   "fin": 159.5,
+   "autocompletion": "oui : « [Page URL] » inséré vers 160.1-160.25 (clavier, avec espace final)",
+   "note": "p 159.0, pag 159.25, page 159.5 ; `[Page URL] ` à 160.25"
+  },
+  {
+   "t": 160.9,
+   "type": "saisie",
+   "cible": "Même champ : taper « , » puis la chaîne « \"/.*\" » (guillemets, barre oblique, point, étoile) ; l'éditeur reformate `, ` avec espace",
+   "ecran": "`regexextract([Page URL] , \"/.*\"|` (la parenthèse fermante est ajoutée par l'éditeur à la validation)",
+   "phrase": 33,
+   "zoom": 5,
+   "texte": ",\"/.*\"",
+   "debut": 160.85,
+   "fin": 164.65,
+   "autocompletion": "non",
+   "note": ", à 160.9-161.0 ; \" à 162.2 ; / à 162.9 ; . à 163.4 ; * à 164.2 ; \" fermant à 164.6 ; expression finale affichée `regexextract([Page URL], \"/.*\")` à 166.0 ; validation (Entrée/Tab) ≈165.35 -> apparition du champ NAME à 165.5"
+  },
+  {
+   "t": 166.0,
+   "type": "survol",
+   "cible": "Champ « NAME » (« Something nice and descriptive »), vu ~(900,482) zoom 5 : le curseur arrive vers 166.0",
+   "ecran": "Popover : expression repliée + champ NAME + Cancel / Done (grisé)",
+   "phrase": 34,
+   "zoom": 5,
+   "t_arrivee": 166.0
+  },
+  {
+   "t": 166.2,
+   "type": "clic",
+   "cible": "Champ « NAME » (vu (900,482) zoom 5)",
+   "ecran": "Champ NAME actif",
+   "phrase": 34,
+   "zoom": 5,
+   "t_arrivee": 166.0
+  },
+  {
+   "t": 166.7,
+   "type": "saisie",
+   "cible": "Champ « NAME » : taper « URL Path » (à la souris + clavier, pas d'autocomplétion)",
+   "ecran": "Popover, NAME = « URL Path », Done bleu actif",
+   "phrase": 34,
+   "zoom": 5,
+   "texte": "URL Path",
+   "debut": 166.65,
+   "fin": 169.0,
+   "autocompletion": "non",
+   "note": "UR 166.75, URL 167.25, URL Pa 168.25-168.5, URL Path 169.0"
+  },
+  {
+   "t": 170.25,
+   "type": "survol",
+   "cible": "Bouton « Done » (vu (1230,614) zoom 5)",
+   "ecran": "Popover NAME = URL Path",
+   "phrase": 35,
+   "zoom": 5,
+   "t_arrivee": 170.25
+  },
+  {
+   "t": 170.75,
+   "type": "clic",
+   "cible": "Bouton « Done » (vu (1230,614) zoom 5)",
+   "ecran": "Popover se ferme (170.88), l'aperçu devient « Refresh » puis recharge (spinner 171.0) ; sortie du zoom 5 à 170.85-171.2",
+   "phrase": 35,
+   "zoom": 5,
+   "t_arrivee": 170.25,
+   "note": "la puce [URL Path ×] est ajoutée ; l'aperçu se relance quasi immédiatement (≈170.95), le curseur reste sur Done : pas de vrai clic sur Refresh ici"
+  },
+  {
+   "t": 172.0,
+   "type": "attente",
+   "cible": "L'aperçu recharge et affiche la colonne « URL Path » (valeurs « /invite », « /home », « /pies », « /help », « /login » ; vide ligne 1) ; le curseur flotte sur les cellules de cette colonne jusqu'à ~178.3 puis disparaît",
+   "ecran": "Notebook dézoomé, aperçu avec colonne URL Path",
+   "phrase": 35
+  },
+  {
+   "t": 185.75,
+   "type": "survol",
+   "cible": "Bouton « + » de l'étape Custom column (à droite de [URL Path ×]) ; le curseur y arrive à 185.75",
+   "ecran": "Notebook (dézoomé jusqu'à 186.25), aperçu 10 lignes",
+   "phrase": 37,
+   "t_arrivee": 185.75
+  },
+  {
+   "t": 185.95,
+   "type": "clic",
+   "cible": "Bouton « + » de l'étape Custom column (vu (656,170) zoom 6)",
+   "ecran": "Éditeur d'expression « = | » avec Common functions ; zoom 6 de 186.25 à 186.75",
+   "phrase": 37,
+   "zoom": 6,
+   "t_arrivee": 185.75,
+   "note": "le curseur reste sur le + jusqu'à ~190.9"
+  },
+  {
+   "t": 190.9,
+   "type": "saisie",
+   "cible": "Champ « Expression » : taper « date » ; la liste propose datetimeAdd, datetimeDiff, datetimeSubtract ; flèche bas sur datetimeDiff (~193.7) puis Entrée/Tab (~195.9)",
+   "ecran": "Suggestions : datetimeAdd (surligné), datetimeDiff, datetimeSubtract ; puis `datetimeDiff(|` avec infobulle « datetimeDiff(datetime1, datetime2, unit) — Get the difference between two datetime values (datetime2 minus datetime1) using the specified unit of time. … unit : Choose from: year, quarter, month, week, day, hour, minute, second, or millisecond. Exemple datetimeDiff([Created At], [Shipped At], \"month\") »",
+   "phrase": 38,
+   "zoom": 6,
+   "texte": "date",
+   "debut": 190.9,
+   "fin": 191.5,
+   "autocompletion": "oui : datetimeDiff( inséré à 195.9-196.0 (flèche bas + Entrée/Tab, clavier)",
+   "note": "da 191.0, dat 191.25, date 191.5 ; pause de 191.5 à 195.9 pendant la voix"
+  },
+  {
+   "t": 199.95,
+   "type": "saisie",
+   "cible": "Même champ : taper « time » puis choisir la colonne [Timestamp] dans la liste (« timeSpan » fonction, puis « Timestamp » colonne ; flèche bas + Entrée/Tab ≈201.9)",
+   "ecran": "`datetimeDiff([Timestamp] |`",
+   "phrase": 39,
+   "zoom": 6,
+   "texte": "time",
+   "debut": 199.95,
+   "fin": 200.5,
+   "autocompletion": "oui : « [Timestamp] » inséré à ≈201.9-202.0",
+   "note": "ti 200.0, tim 200.25, time 200.5"
+  },
+  {
+   "t": 203.2,
+   "type": "saisie",
+   "cible": "Même champ : taper « , »",
+   "ecran": "`datetimeDiff([Timestamp] , |`",
+   "phrase": 39,
+   "zoom": 6,
+   "texte": ",",
+   "debut": 203.2,
+   "fin": 203.3,
+   "autocompletion": "non"
+  },
+  {
+   "t": 205.5,
+   "type": "saisie",
+   "cible": "Même champ : taper « account » ; la liste montre Account ID (clé étrangère) puis les champs de la table liée : Account → ID, → Email, → First Name, → Last Name, → Plan, → Source, → Seats, → Created At, → Trial Ends At, → Canceled At, → Trial Converted, → Active Subscription, … ; sélectionner « Account → Created At »",
+   "ecran": "Liste d'autocomplétion de champs liés (barre de défilement)",
+   "phrase": 39,
+   "zoom": 6,
+   "texte": "account",
+   "debut": 205.5,
+   "fin": 206.3,
+   "autocompletion": "oui : « [Account → Created At] » inséré vers 207.8-207.9 ; le curseur souris descend dans la liste (207.0-207.4) puis plus visible ; sélection probablement au clavier/molette (raccord possible)",
+   "note": "co 205.75, accoun 206.0, account 206.25 ; le pointeur en I est sur le champ 204.75-206.9"
+  },
+  {
+   "t": 209.25,
+   "type": "saisie",
+   "cible": "Même champ : taper « , » puis « \"Day\" » (D majuscule tapé, remplacé par « \"day\" » minuscule par l'éditeur à la validation) puis « ) »",
+   "ecran": "`datetimeDiff([Timestamp], [Account → Created At], \"Day\")` ; à 215.05 affichage normalisé `\"day\")`",
+   "phrase": 40,
+   "zoom": 6,
+   "texte": ",\"day\")",
+   "debut": 209.25,
+   "fin": 214.8,
+   "autocompletion": "non",
+   "note": ", 209.25 ; \" 210.0 ; D 211.5 ; a 211.75 ; y 212.2 ; \" fermant 212.7 ; ) ≈214.7 ; Entrée/Tab ≈214.85 -> champ NAME. Saisir \"day\" en minuscules"
+  },
+  {
+   "t": 215.0,
+   "type": "saisie",
+   "cible": "Champ « NAME » (le focus y passe tout seul ; I-beam à (1623,1335)) : taper « Days since creation »",
+   "ecran": "Popover : NAME = « Days since creation » (D 215.05, « Days » 216.0, « Days since » ~217, complet ~218.7), Done actif",
+   "phrase": 40,
+   "zoom": 6,
+   "texte": "Days since creation",
+   "debut": 215.0,
+   "fin": 218.7,
+   "autocompletion": "non"
+  },
+  {
+   "t": 220.25,
+   "type": "survol",
+   "cible": "Bouton « Done » (vu (1320,610) zoom 6)",
+   "ecran": "Popover NAME rempli",
+   "phrase": 41,
+   "zoom": 6,
+   "t_arrivee": 220.25
+  },
+  {
+   "t": 220.4,
+   "type": "clic",
+   "cible": "Bouton « Done » (vu (1320,610) zoom 6)",
+   "ecran": "Popover fermé 220.5 ; l'aperçu passe à « Refresh » puis recharge (spinner 220.63) ; sortie du zoom 6 à 221.3-221.7",
+   "phrase": 41,
+   "zoom": 6,
+   "t_arrivee": 220.25,
+   "note": "Refresh ≈ 220.55 (clic ou rechargement automatique, comme à 170.95)"
+  },
+  {
+   "t": 222.0,
+   "type": "attente",
+   "cible": "Aperçu avec la colonne « Days since creation » (valeurs −406 pour les lignes 1 à 7, −256 ligne 8, 138 ligne 9, 493 ligne 10…) ; le curseur survole la colonne (222-227)",
+   "ecran": "Notebook dézoomé, 4 puces",
+   "phrase": 41
+  },
+  {
+   "t": 227.0,
+   "type": "survol",
+   "cible": "Puce « Days since creation » ~(660,458) (dézoomé) ; le curseur arrive à 227.0",
+   "ecran": "Notebook dézoomé",
+   "phrase": 43,
+   "t_arrivee": 227.0
+  },
+  {
+   "t": 227.4,
+   "type": "clic",
+   "cible": "Puce « Days since creation » ~(660,458) : rouvre l'éditeur",
+   "ecran": "Popover d'édition avec l'expression `datetimeDiff([Timestamp], [Account → Created At], \"day\")`, NAME = Days since creation, Cancel / Update ; zoom 7 (227.5-228.0)",
+   "phrase": 43,
+   "zoom": 7,
+   "t_arrivee": 227.0
+  },
+  {
+   "t": 229.1,
+   "type": "clic",
+   "cible": "Double-clic sur « \"day\" » (l'unité) dans l'expression : le mot est sélectionné (surlignage bleu 229.25 à ~233.0) pour montrer qu'on pourrait écrire \"week\" ; aucun texte modifié",
+   "ecran": "Popover d'édition, « day » surligné ; à ≈233.0 le champ expression perd le focus (affichage compact Name/Update)",
+   "phrase": 43,
+   "zoom": 7,
+   "note": "geste ±0.3 s ; la voix dit que « week » ne donnerait que des semaines entières"
+  },
+  {
+   "t": 236.25,
+   "type": "survol",
+   "cible": "Bouton « + » de l'étape Custom column (à droite de [Days since creation ×]) ; arrivée 236.25, le curseur y attend ~3 s (le popover d'édition reste ouvert)",
+   "ecran": "Popover d'édition encore ouvert",
+   "phrase": 44,
+   "zoom": 7,
+   "t_arrivee": 236.25
+  },
+  {
+   "t": 239.6,
+   "type": "clic",
+   "cible": "Bouton « + » de l'étape Custom column (vu (872,220) zoom 7)",
+   "ecran": "Le popover d'édition se ferme sans enregistrer ; nouvel éditeur « = | »",
+   "phrase": 45,
+   "zoom": 7,
+   "t_arrivee": 236.25,
+   "note": "nouvel éditeur visible à 239.75"
+  },
+  {
+   "t": 242.1,
+   "type": "saisie",
+   "cible": "Champ « Expression » : taper « days » ; la suggestion de colonne « Days since creation » (icône #) est surlignée ; CLIC SOURIS sur la suggestion (≈244.4)",
+   "ecran": "Liste : « # Days since creation » ; après clic : `[Days since creation] |`",
+   "phrase": 46,
+   "zoom": 7,
+   "texte": "days",
+   "debut": 242.1,
+   "fin": 242.5,
+   "autocompletion": "oui : clic souris sur la suggestion « Days since creation » vers 244.4 (curseur main sur l'item 244.0-244.25, puis flèche)",
+   "note": "da 242.25, days 242.5 ; liste intermédiaire datetimeAdd/datetimeDiff/datetimeSubtract puis day, dayName, Hour of day pour « da »"
+  },
+  {
+   "t": 245.85,
+   "type": "saisie",
+   "cible": "Même champ : taper « /7 » (reformaté `/ 7`)",
+   "ecran": "`[Days since creation] / 7`",
+   "phrase": 47,
+   "zoom": 7,
+   "texte": "/7",
+   "debut": 245.85,
+   "fin": 246.3,
+   "autocompletion": "non",
+   "note": "/ 246.0 ; 7 246.25 ; reformatage `/ 7` à 247.5"
+  },
+  {
+   "t": 247.4,
+   "type": "clic",
+   "cible": "Champ « NAME » (curseur I arrivé à 247.25, focus 247.5)",
+   "ecran": "Champ NAME actif ; liste d'autofill Chrome (« Weeks since creation », « URL Path », « Days since creation ») proposée",
+   "phrase": 47,
+   "zoom": 7,
+   "t_arrivee": 247.25
+  },
+  {
+   "t": 248.5,
+   "type": "saisie",
+   "cible": "Champ « NAME » : « Weeks since creation » apparaît en entier en ≤0,25 s (248.5 -> 248.75, fond bleu pâle = AUTOFILL du navigateur : l'auteur clique l'entrée mémorisée) ; à reproduire en tapant normalement",
+   "ecran": "NAME = « Weeks since creation »",
+   "phrase": 47,
+   "zoom": 7,
+   "texte": "Weeks since creation",
+   "debut": 248.4,
+   "fin": 248.75,
+   "autocompletion": "oui mais il s'agit de l'autofill du NAVIGATEUR (clic sur l'entrée mémorisée ≈248.7) : sans objet pour la rejouer, taper le texte"
+  },
+  {
+   "t": 250.25,
+   "type": "survol",
+   "cible": "Bouton « Done » (vu ≈(1524,640) zoom 7)",
+   "ecran": "Popover NAME rempli",
+   "phrase": 47,
+   "zoom": 7,
+   "t_arrivee": 250.25
+  },
+  {
+   "t": 250.6,
+   "type": "clic",
+   "cible": "Bouton « Done »",
+   "ecran": "Popover fermé 250.75 ; l'aperçu affiche un bouton « Refresh » (vide)",
+   "phrase": 47,
+   "zoom": 7,
+   "t_arrivee": 250.25
+  },
+  {
+   "t": 251.65,
+   "type": "clic",
+   "cible": "Bouton « Refresh » au centre de l'aperçu (zone centrale, sous la rangée de puces, aperçu vidé) ; le curseur y arrive à 251.5",
+   "ecran": "Aperçu rechargé (spinner 251.75) avec la colonne « Weeks since creation » (−58 pour −406 j ; −36.57 ; 19.71 ; 70.43) ; sortie du zoom 7 à 252.0-252.4",
+   "phrase": 47,
+   "zoom": 7,
+   "t_arrivee": 251.5
+  },
+  {
+   "t": 252.5,
+   "type": "attente",
+   "cible": "Aperçu avec 5 puces (Hour of day, Host, URL Path, Days since creation, Weeks since creation) ; le curseur survole la colonne Weeks since creation (253-256) puis disparaît ; la voix parle jusqu'à ~270.5",
+   "ecran": "Notebook dézoomé",
+   "phrase": 48
+  },
+  {
+   "t": 271.0,
+   "type": "survol",
+   "cible": "Bouton « + » de l'étape Custom column (tout à droite des 5 puces) ; le curseur (flèche) y arrive à 271.0",
+   "ecran": "Notebook dézoomé, aperçu ouvert",
+   "phrase": 51,
+   "t_arrivee": 271.0
+  },
+  {
+   "t": 271.3,
+   "type": "clic",
+   "cible": "Bouton « + » (vu (660,176) zoom 8)",
+   "ecran": "Éditeur d'expression « = | » ; zoom 8 de 271.3 à 271.7 ; la page est décalée vers la droite (les premières puces sortent du cadre)",
+   "phrase": 51,
+   "zoom": 8,
+   "t_arrivee": 271.0
+  },
+  {
+   "t": 274.6,
+   "type": "saisie",
+   "cible": "Champ « Expression » : taper « cas » puis accepter « case » par clavier (Entrée/Tab)",
+   "ecran": "Suggestion « case » surlignée -> `case(|` avec infobulle « case(condition, output, …) — Tests an expression against a list of cases and returns the corresponding value of the first matching case, with an optional default value if nothing else is met. condition : Something that should evaluate to true or false. output : The value that will be returned if the preceding condition is true. … : You can add more conditions to test. Exemple case([Weight] > 200, \"Large\", [Weight] > 150, \"Medium\", \"Small\") »",
+   "phrase": 51,
+   "zoom": 8,
+   "texte": "cas",
+   "debut": 274.6,
+   "fin": 275.25,
+   "autocompletion": "oui : « case( » inséré à 275.4 (clavier)",
+   "note": "ca 274.75, cas 275.25, case( 275.5"
+  },
+  {
+   "t": 278.1,
+   "type": "saisie",
+   "cible": "Même champ : taper « wee » puis choisir la colonne [Weeks since creation] (la liste propose d'abord la fonction « week », puis « weekday », puis la colonne ; flèche bas + Entrée/Tab ≈280.0)",
+   "ecran": "`case([Weeks since creation] |`",
+   "phrase": 51,
+   "zoom": 8,
+   "texte": "wee",
+   "debut": 278.1,
+   "fin": 279.6,
+   "autocompletion": "oui : « [Weeks since creation] » inséré à ≈280.0 (la colonne, pas la fonction week)",
+   "note": "w 278.25 (« case(w »), wee 279.25"
+  },
+  {
+   "t": 280.4,
+   "type": "saisie",
+   "cible": "Même champ : taper « <2, » (reformaté `< 2,`) puis la chaîne « \"New\" » puis « , » puis « \"Existing\" » puis « ) »",
+   "ecran": "`case([Weeks since creation] < 2, \"New\", \"Existing\")`",
+   "phrase": 52,
+   "zoom": 8,
+   "texte": "<2, \"New\", \"Existing\")",
+   "debut": 280.4,
+   "fin": 287.1,
+   "autocompletion": "non",
+   "note": "< 280.45 ; 2 281.2 ; , 282.2 ; \" 283.0 ; New 283.25-283.75 ; \" fermant 284.0 ; , 284.25 ; \" 285.0 ; Existing 285.25-286.5 ; \" fermant 286.75 ; ) 287.0 ; reformatage complet à 288.0 ; validation Entrée/Tab ≈287.3 -> NAME apparaît 287.5"
+  },
+  {
+   "t": 287.75,
+   "type": "survol",
+   "cible": "Champ « NAME » (curseur I à 287.75)",
+   "ecran": "Popover NAME vide",
+   "phrase": 53,
+   "zoom": 8,
+   "t_arrivee": 287.75
+  },
+  {
+   "t": 287.85,
+   "type": "clic",
+   "cible": "Champ « NAME »",
+   "ecran": "Champ actif",
+   "phrase": 53,
+   "zoom": 8,
+   "t_arrivee": 287.75
+  },
+  {
+   "t": 288.0,
+   "type": "saisie",
+   "cible": "Champ « NAME » : taper « Account status »",
+   "ecran": "Popover NAME = « Account status »",
+   "phrase": 53,
+   "zoom": 8,
+   "texte": "Account status",
+   "debut": 288.0,
+   "fin": 289.6,
+   "autocompletion": "non",
+   "note": "A 288.0, Acco 288.25, Account 288.5, Account st 289.0, Account stat 289.25, Account status 289.5"
+  },
+  {
+   "t": 289.75,
+   "type": "survol",
+   "cible": "Bouton « Done »",
+   "ecran": "Popover NAME rempli",
+   "phrase": 53,
+   "zoom": 8,
+   "t_arrivee": 289.75
+  },
+  {
+   "t": 290.05,
+   "type": "clic",
+   "cible": "Bouton « Done »",
+   "ecran": "Popover fermé 290.25 ; puce [Account status ×] ajoutée ; aperçu vide + bouton « Refresh »",
+   "phrase": 53,
+   "zoom": 8,
+   "t_arrivee": 289.75
+  },
+  {
+   "t": 290.4,
+   "type": "clic",
+   "cible": "Bouton « Refresh » (aperçu) ; spinner à 290.5",
+   "ecran": "Aperçu rechargé 290.75 avec la colonne « Account status » ; sortie du zoom 8 à 290.5-290.8",
+   "phrase": 53,
+   "zoom": 8,
+   "note": "Refresh à ±0,25 s"
+  },
+  {
+   "t": 292.8,
+   "type": "defilement",
+   "cible": "La page (notebook) défile verticalement/ l'aperçu bouge (292.8-293.2) ; le curseur longe la barre de défilement à droite (293.5-300.0)",
+   "ecran": "Notebook dézoomé, aperçu avec 6 puces",
+   "phrase": 54
+  },
+  {
+   "t": 300.55,
+   "type": "clic",
+   "cible": "Petit « × » de fermeture de l'aperçu (à droite de « Preview ») : l'aperçu disparaît à 300.5",
+   "ecran": "Notebook sans aperçu (puces + Filter / Summarize / Sort / Row limit + Visualize)",
+   "phrase": 54,
+   "note": "geste inféré (curseur en haut à droite de l'aperçu à 300.0-300.5, aperçu fermé 300.5)"
+  },
+  {
+   "t": 301.0,
+   "type": "survol",
+   "cible": "Bouton bleu « Visualize » ~(400,626)",
+   "ecran": "Notebook",
+   "phrase": 55,
+   "t_arrivee": 301.0
+  },
+  {
+   "t": 301.2,
+   "type": "clic",
+   "cible": "Bouton bleu « Visualize » ~(400,626)",
+   "ecran": "Chargement « Doing science… » 301.33-301.7 puis vue tableau complète (Showing first 2,000 rows) avec toutes les colonnes ; barre Filter / Summarize / ⇅ / ↻ / Save",
+   "phrase": 55,
+   "t_arrivee": 301.0
+  },
+  {
+   "t": 302.0,
+   "type": "attente",
+   "cible": "Le curseur parcourt la table vers la droite (302.0-304.4) vers la colonne « Account status » (valeurs New / Existing)",
+   "ecran": "Vue tableau, colonnes à droite visibles (Days since creation, Weeks since creation, Account status)",
+   "phrase": 55
+  },
+  {
+   "t": 304.4,
+   "type": "survol",
+   "cible": "Cellule « New » de la colonne « Account status », ligne 2 ~(1514,304)",
+   "ecran": "Vue tableau",
+   "phrase": 55,
+   "t_arrivee": 304.4
+  },
+  {
+   "t": 304.6,
+   "type": "clic",
+   "cible": "Cellule « New » de la colonne « Account status », ligne 2 ~(1514,304)",
+   "ecran": "Popover « Filter by Account status » : « = Is New », « ≠ Is not New », « View details »",
+   "phrase": 55,
+   "t_arrivee": 304.4,
+   "note": "popover à 304.75"
+  },
+  {
+   "t": 305.8,
+   "type": "clic",
+   "cible": "« Is New » ~(1404,386) (le curseur y arrive à ≈305.4)",
+   "ecran": "« Doing science… » 306.0, puis table filtrée ; pastille « Account status is New » sous l'en-tête, bouton filtre violet « 1 » ; les lignes Existing disparaissent",
+   "phrase": 55,
+   "t_arrivee": 305.4,
+   "note": "résultat à 307.25-307.5"
+  },
+  {
+   "t": 309.75,
+   "type": "survol",
+   "cible": "En-tête « URL Path » ~(1302,274) (la pastille de filtre décale les en-têtes de 22 px vers le bas)",
+   "ecran": "Vue tableau filtrée",
+   "phrase": 55,
+   "t_arrivee": 309.75
+  },
+  {
+   "t": 310.0,
+   "type": "clic",
+   "cible": "En-tête « URL Path » ~(1302,274)",
+   "ecran": "Menu de colonne : tri ↑ ↓, masquer, engrenage, « Filter by this column », « Distribution », « Distinct values », « Combine columns »",
+   "phrase": 55,
+   "t_arrivee": 309.75,
+   "note": "menu à 310.25"
+  },
+  {
+   "t": 312.3,
+   "type": "clic",
+   "cible": "« Distribution » ~(1352,394) (le curseur y arrive à ≈311.9)",
+   "ecran": "« Doing science… » 312.5 puis graphique en barres « Count by URL Path » (sous-titre « Sample Database · Analytic Events ») avec pastille « Account status is New » : 6 barres (empty), /help, /home, /invite, /login, /pies ; axe des ordonnées jusqu'à 6,000 ; barres ≈ 3,700 / 5,500 / 5,450 / 5,400 / 5,500 / 5,450",
+   "phrase": 56,
+   "t_arrivee": 311.9,
+   "note": "graphique à 312.75"
+  },
+  {
+   "t": 312.75,
+   "type": "survol",
+   "cible": "Le curseur se pose sur une barre (~(1830,970) ; il se déplace vers la barre 5 à 313.25) puis disparaît ~315.5",
+   "ecran": "Graphique en barres",
+   "phrase": 56
+  },
+  {
+   "t": 315.5,
+   "type": "attente",
+   "cible": "Graphique fixe, curseur absent ; la voix termine (« there you have it », « With Metabase you can easily create custom columns… », appel à s'abonner)",
+   "ecran": "Graphique « Count by URL Path »",
+   "phrase": 57
+  },
+  {
+   "t": 331.5,
+   "type": "attente",
+   "cible": "Fondu de sortie : la fenêtre et la bulle face cam disparaissent (331.5-332.5) vers le fond bleu pâle uni",
+   "ecran": "HORS METABASE (fin)",
+   "phrase": 58
+  },
+  {
+   "t": 332.75,
+   "type": "attente",
+   "cible": "Logo Metabase en points (loader animé) au centre (~(960,540)) sur fond bleu pâle, jusqu'à la fin (338.0) ; voix 332.23-334.13 « Thanks for watching… »",
+   "ecran": "HORS METABASE (carte de fin)",
+   "phrase": 59
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente|defilement, cible (libellé EN exact + position px dans l'image 1920×1080 ; hors zoom = coordonnées de l'image ; pendant un zoom, la position vue à l'écran est indiquée « zoom N » et, quand c'est utile, convertie en coordonnées dézoomées par p = pf + (v − pf)/facteur), ecran, phrase (indice dans phrases[]), zoom? (indice 1-based dans zooms[])} ; t = instant du clic ou de l'arrivée du curseur (survol), t_arrivee = arrivée du curseur quand elle précède le clic ; mesures à 4 i/s (±0,25 s), saisies à l'image près à 4 i/s ; saisie = {texte, debut, fin, autocompletion}. phrases[].texte_en corrigé quand corrige_depuis_whisper=true (texte brut dans texte_en_whisper) ; transcription_en.json reste brute. Les planches à 2 s sont décalées d'≈+1 s : ne pas s'en servir pour dater.",
+ "zooms_detail": [
+  {
+   "entree": [
+    77.3,
+    77.7
+   ],
+   "sortie": [
+    82.75,
+    83.0
+   ],
+   "phases": [
+    {
+     "de": 77.7,
+     "a": 82.75,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      1122,
+      112
+     ]
+    }
+   ],
+   "phrase": "2",
+   "contenu": "menu « New column » du bouton + de l'en-tête (vue tableau)"
+  },
+  {
+   "entree": [
+    87.6,
+    87.95
+   ],
+   "sortie": [
+    95.65,
+    96.0
+   ],
+   "phases": [
+    {
+     "de": 87.95,
+     "a": 95.65,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      522,
+      152
+     ]
+    }
+   ],
+   "phrase": "18",
+   "contenu": "menu de l'en-tête Timestamp puis sous-menu « Select a part to extract »"
+  },
+  {
+   "entree": [
+    103.4,
+    103.75
+   ],
+   "sortie": [
+    112.0,
+    112.5
+   ],
+   "phases": [
+    {
+     "de": 103.75,
+     "a": 112.0,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      977,
+      166
+     ]
+    }
+   ],
+   "phrase": "20-22",
+   "contenu": "menu de l'en-tête Page URL, sous-menu domaine/sous-domaine/hôte, colonne Host créée"
+  },
+  {
+   "entree": [
+    130.2,
+    130.5
+   ],
+   "sortie": [
+    136.4,
+    136.7
+   ],
+   "phases": [
+    {
+     "de": 130.5,
+     "a": 136.4,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      425,
+      441
+     ]
+    }
+   ],
+   "phrase": "26",
+   "contenu": "éditeur de requêtes : étape « Custom column » avec les puces Hour of day et Host"
+  },
+  {
+   "entree": [
+    140.3,
+    140.67
+   ],
+   "sortie": [
+    170.85,
+    171.2
+   ],
+   "phases": [
+    {
+     "de": 140.67,
+     "a": 170.85,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      530,
+      760
+     ]
+    }
+   ],
+   "phrase": "27-35",
+   "contenu": "aperçu (Preview) + éditeur d'expression regexextract + nom « URL Path » + Done + Refresh"
+  },
+  {
+   "entree": [
+    186.25,
+    186.75
+   ],
+   "sortie": [
+    221.3,
+    221.7
+   ],
+   "phases": [
+    {
+     "de": 186.75,
+     "a": 221.3,
+     "facteur": 1.805,
+     "point_fixe_px": [
+      557,
+      690
+     ]
+    }
+   ],
+   "phrase": "37-41",
+   "contenu": "éditeur datetimeDiff + nom « Days since creation » + Done + Refresh"
+  },
+  {
+   "entree": [
+    227.5,
+    228.0
+   ],
+   "sortie": [
+    252.0,
+    252.4
+   ],
+   "phases": [
+    {
+     "de": 228.0,
+     "a": 252.0,
+     "facteur": 1.798,
+     "point_fixe_px": [
+      639,
+      757
+     ]
+    }
+   ],
+   "phrase": "43-47",
+   "contenu": "réouverture de « Days since creation », puis nouvelle colonne [Days since creation] / 7 « Weeks since creation »"
+  },
+  {
+   "entree": [
+    271.3,
+    271.7
+   ],
+   "sortie": [
+    290.5,
+    290.8
+   ],
+   "phases": [
+    {
+     "de": 271.7,
+     "a": 290.5,
+     "facteur": 1.718,
+     "point_fixe_px": [
+      1322,
+      681
+     ]
+    }
+   ],
+   "phrase": "51-53",
+   "contenu": "éditeur case(...) + nom « Account status » + Done + Refresh"
+  }
+ ],
+ "zooms_note": "detecter_zooms.py n'a trouvé AUCUN zoom (face cam + fenêtre étroite sur fond clair) : les 8 zooms ont été relevés à l'œil (planches puis tuiles 4 i/s) et mesurés par SIFT+RANSAC (transformation de similitude entre une image dézoomée de référence et plusieurs images du palier, face cam masquée). Facteur et point fixe sont STABLES pendant chaque palier (aucun panoramique, donc une seule phase par zoom) ; le point fixe est le point de l'image qui ne bouge pas (x = tx/(1-s)). Les transitions sont des fondus floutés de ≈0,3-0,4 s ; entrées/sorties à ±0,25 s. Facteurs : 2,0 (zooms 1-5), 1,805 (6), 1,798 (7), 1,718 (8). centres_fenetre = point fixe rapporté à fenetre_ref (fraction x,y). La face cam ne zoome pas (reste fixe). Aucun faux zoom parmi les 8 ; aucun zoom pendant les diapos (0-70) ni pendant la fin (312-332, vue tableau puis graphique dézoomés).",
+ "fondus_note": "8.4-8.9 : carte de titre -> diapo « What Can You Do… » (fondu enchaîné) ; 50.3-50.8 : changement de diapo (liste -> 3 puces) ; 70.0-70.6 : diapo -> fenêtre Metabase + bulle face cam (fondu enchaîné, la bulle apparaît dans le même fondu) ; 331.5-332.5 : la fenêtre et la bulle disparaissent en fondu vers le fond bleu pâle (235,244,251).",
+ "fenetre_visible_px": [
+  269,
+  113,
+  1382,
+  854
+ ],
+ "fenetre_note": "Fenêtre Metabase arrondie avec ombre, x 269-1651, y 113-967 (1382×854), fond bleu très pâle (235,244,251) autour ; identique du début à la fin de la partie Metabase (70.6-331.5), y compris en mode éditeur. Pas de barre de navigateur visible. Barre supérieure : menu hamburger, logo, champ « Search », bouton bleu « + New », engrenage (aucun avatar).",
+ "etat_initial": {
+  "t0": 70.6,
+  "page": "Table « Analytic Events » de « Sample Database » (vue tableau d'une table de la base d'exemple, question ad hoc non enregistrée), AUCUN objet enregistré à créer",
+  "description": "Les 70 premières secondes ne sont PAS Metabase (carte de titre + 2 diapos HTML). À 70.6 : fenêtre Metabase (x 269-1651, y 113-967) sur fond bleu pâle, barre supérieure (menu, logo, « Search », « + New », engrenage ; pas d'avatar), fil d'Ariane « Sample Database / Analytic Events ⓘ » à gauche, boutons « Filter », « Summarize », icône « Show editor », ↻, « Save » à droite. En-têtes : ID, Account ID, Event, Timestamp, Page URL, Button Label, puis le bouton « + » (ajout de colonne). Barre du bas : « Visualization » + engrenage à gauche, « Showing first 2,000 rows » à droite. Bulle face cam ronde (centre ~(1576,903), rayon ~124, x 1452-1700, y 779-1027) en bas à droite, chevauche le coin de la fenêtre.",
+  "curseur": "absent jusqu'à 76.5 (apparaît près du bouton +)",
+  "compte": "aucune info de compte visible (pas d'avatar) ; langue interface de la vidéo : anglais"
+ },
+ "objets_existants": {
+  "note": "Aucune question, collection ni tableau de bord à préparer : la vidéo part de la table Analytic Events de la base d'exemple (Sample Database) et ne sauvegarde rien (pas de clic sur « Save »). Pré-requis : la base d'exemple 0.65 doit contenir la table « Analytic Events » avec une clé étrangère « Account ID » vers la table « Accounts » (nécessaire pour [Account → Created At]) ; la base d'exemple doit avoir été ANALYSÉE (cartes d'infos de colonnes, « Distinct values », « Distribution »).",
+  "a_verifier_avant_prise": [
+   "Analytic Events : colonnes ID, Account ID, Event, Timestamp, Page URL, Button Label ; 2 000 lignes affichées ; ligne 1 = Button Clicked / Invite, sans Page URL",
+   "Account ID -> Accounts (FK) : [Account → Created At] doit exister",
+   "Accueil/historique : aucun besoin de « récents »"
+  ]
+ },
+ "donnees": {
+  "analytic_events_20_premieres_lignes": [
+   {
+    "ID": 1,
+    "Account ID": 83,
+    "Event": "Button Clicked",
+    "Timestamp": "March 15, 2022, 12:18 AM",
+    "Page URL": "",
+    "Button Label": "Invite"
+   },
+   {
+    "ID": 2,
+    "Account ID": 83,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:20 AM",
+    "Page URL": "www.piespace.example/invite"
+   },
+   {
+    "ID": 3,
+    "Account ID": 83,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:20 AM",
+    "Page URL": "www.piespace.example/home"
+   },
+   {
+    "ID": 4,
+    "Account ID": 83,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:25 AM",
+    "Page URL": "www.piespace.example/home"
+   },
+   {
+    "ID": 5,
+    "Account ID": 83,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:26 AM",
+    "Page URL": "www.piespace.example/invite"
+   },
+   {
+    "ID": 6,
+    "Account ID": 83,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:26 AM",
+    "Page URL": "www.piespace.example/pies"
+   },
+   {
+    "ID": 7,
+    "Account ID": 83,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:43 AM",
+    "Page URL": "www.piespace.example/pies"
+   },
+   {
+    "ID": 8,
+    "Account ID": 217,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 12:43 AM",
+    "Page URL": "www.piespace.example/help"
+   },
+   {
+    "ID": 9,
+    "Account ID": 478,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 1:16 AM",
+    "Page URL": "www.piespace.example/home"
+   },
+   {
+    "ID": 10,
+    "Account ID": 738,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 1:51 AM",
+    "Page URL": "www.piespace.example/invite"
+   },
+   {
+    "ID": 11,
+    "Account ID": 738,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:06 AM",
+    "Page URL": "www.piespace.example/login"
+   },
+   {
+    "ID": 12,
+    "Account ID": 200,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:07 AM",
+    "Page URL": "www.piespace.example/login"
+   },
+   {
+    "ID": 13,
+    "Account ID": 738,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:09 AM",
+    "Page URL": "www.piespace.example/home"
+   },
+   {
+    "ID": 14,
+    "Account ID": 24,
+    "Event": "Button Clicked",
+    "Timestamp": "March 15, 2022, 2:12 AM",
+    "Page URL": "",
+    "Button Label": "Invite"
+   },
+   {
+    "ID": 15,
+    "Account ID": 24,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:13 AM",
+    "Page URL": "www.piespace.example/invite"
+   },
+   {
+    "ID": 16,
+    "Account ID": 200,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:14 AM",
+    "Page URL": "www.piespace.example/invite"
+   },
+   {
+    "ID": 17,
+    "Account ID": 10,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:53 AM",
+    "Page URL": "www.piespace.example/pies"
+   },
+   {
+    "ID": 18,
+    "Account ID": 12,
+    "Event": "Page Viewed",
+    "Timestamp": "March 15, 2022, 2:57 AM",
+    "Page URL": "www.piespace.example/login"
+   },
+   {
+    "ID": 19,
+    "Account ID": 31,
+    "Event": "Button Clicked",
+    "Timestamp": "March 15, 2022, 2:58 AM",
+    "Page URL": "",
+    "Button Label": "Create Item"
+   },
+   {
+    "ID": 20,
+    "Account ID": 31,
+    "Event": "Button Clicked",
+    "Timestamp": "March 15, 2022, 2:58 AM",
+    "Page URL": "",
+    "Button Label": "Signup"
+   }
+  ],
+  "colonnes_creees": {
+   "Hour of day": "extraction depuis Timestamp (en-tête > Extract day, month… > Hour of day) ; valeurs 0 (lignes 1-8), 1 (lignes 9-10), 2 (lignes 11+)",
+   "Host": "extraction depuis Page URL (Extract domain, subdomain… > Host) ; valeur « piespace.example », vide si Page URL vide",
+   "URL Path": "regexextract([Page URL], \"/.*\") ; valeurs /invite, /home, /home, /invite, /pies, /pies, /help, /home, /invite, /login… ; vide ligne 1",
+   "Days since creation": "datetimeDiff([Timestamp], [Account → Created At], \"day\") ; valeurs lues : lignes 1-7 (compte 83) −406 ; ligne 8 (217) −256 ; ligne 9 (478) 138 ; ligne 10 (738) 493 ; ligne 11 (738) 493 ; ligne 12 (200) −273 ; ligne 13 (738) 493 ; lignes 14-15 (24) −509 ; ligne 16 (200) −273 ; ligne 17 (10) −533 ; ligne 18 (12) −530 ; lignes 19-20 (31) −496",
+   "Weeks since creation": "[Days since creation] / 7 ; valeurs : −58 (pour −406), −36.57 (−256), 19.71 (138), 70.43 (493), −72.71 (−509), −39 (−273), −76.14 (−533), −75.71 (−530), ≈−70.9 (−496)",
+   "Account status": "case([Weeks since creation] < 2, \"New\", \"Existing\") ; New pour toute valeur < 2 (donc toutes les valeurs négatives), Existing sinon (19.71, 70.43…)"
+  },
+  "resultat_final": "Filtre « Account status is New », distribution de URL Path : graphique « Count by URL Path » (barres) avec 6 barres : (empty) ≈ 3,700 ; /help ≈ 5,500 ; /home ≈ 5,450 ; /invite ≈ 5,400 ; /login ≈ 5,500 ; /pies ≈ 5,450 (la dernière est masquée par la bulle face cam) ; axe Y 0-6,000, axe X « URL Path », axe Y « Count ».",
+  "carte_info_timestamp": "survol de l'en-tête Timestamp (≈87.0-87.5) : carte d'infos de colonne (pas de description, pas de type spécial, fuseau horaire, plus ancienne/dernière date) ; texte exact non relevé (petit)"
+ },
+ "notes_version": [
+  "Version filmée : Metabase récente (≥ 0.53-0.54) d'après (a) l'éditeur d'expression à zone « EXPRESSION ⓘ » avec « Common functions », « Shortcuts » (Combine columns, Extract columns), « Documentation » et infobulle de fonction avec « Learn more », (b) le menu d'en-tête de colonne avec boutons tri/masquer/engrenage puis « Filter by this column / Distribution / Distinct values / Combine columns / Extract day, month… », (c) le bouton « + » d'ajout de colonne en bout d'en-tête avec menu « New column » (Extract part of column / Combine columns). En 0.65 : vérifier ces libellés FR sur l'écran RÉEL (écran fait foi), en particulier « Extraire le jour, le mois… », « Extraire un domaine… », « Sélectionnez une partie à extraire », « Expression », « Fonctions courantes », « Raccourcis », « Documentation ».",
+  "Le menu « New column » du bouton + n'a PAS d'option « Custom expression / Formula » dans la vidéo (seulement Extract part of column / Combine columns) : en 0.65 il peut en avoir une ; ne rien cliquer dedans de toute façon (le menu est seulement ouvert 77.9-82.75 puis fermé).",
+  "Éditeur de requêtes : bouton « Show editor » (icône liste) à droite de « Summarize » ; en 0.65 son libellé FR et son emplacement sont à vérifier (PIEGES v2 : ne pas citer « Afficher l'éditeur » sans l'avoir vu). Le notebook de la vidéo montre l'étape « Custom column » avec puces et un bouton « ▶ Preview » (aperçu 10 lignes + bouton « Refresh ») ; en 0.65 l'aperçu et le bouton Refresh existent aussi, mais le rechargement après « Done » peut être automatique (comparer 170.95 / 220.55 / 251.65 / 290.4).",
+  "Éditeur d'expression 0.65 (PIEGES v7) : la liste des fonctions / le sélecteur de colonne restent parfois ouverts après un choix -> Échap seulement si un dialog est visible ; l'autocomplétion (Entrée/Tab) est utilisée 6 fois dans la vidéo (regexextract, [Page URL], datetimeDiff, [Timestamp], [Account → Created At], case, [Weeks since creation]) + 1 clic souris sur « Days since creation » ; en FR, les NOMS DE FONCTIONS (regexextract, datetimeDiff, case) restent en anglais mais les colonnes sont traduites (Page URL -> « URL de la page », Timestamp -> « Horodatage », Account → Created At -> « Compte → Créé le »…) : taper les libellés FR réellement affichés (explorer avec --debug --explore).",
+  "Données : la base d'exemple 0.65 est décalée dans le temps (+3 ans environ, voir PIEGES v7/v15) : les dates « March 15, 2022 » de la vidéo deviendront d'autres dates, et surtout « Days since creation » (−406, −256, 138, 493 j) et « Weeks since creation » dépendent de [Account → Created At] : les valeurs, le nombre de New/Existing et les hauteurs de barres du graphique final peuvent différer ; calculer par API (MBQL) avant d'écrire la voix et donner à la voix les valeurs réellement affichées. L'heure « Hour of day » (0, 1, 2…) dépend du fuseau de l'instance.",
+  "Nom de colonne [Account → Created At] : dans l'éditeur l'item de la liste s'écrit « Account → Created At » (flèche →, icône calendrier) ; dans 0.65 vérifier qu'une saisie de « account » (ou « compte ») atteint ce champ lié et combien d'entrées précèdent « Created At » (≈10 dans la vidéo : Account ID, → ID, → Email, → First Name, → Last Name, → Plan, → Source, → Seats, → Created At).",
+  "Effets de la vidéo non rejouables : saisie du nom « Weeks since creation » par l'autofill de Chrome (fond bleu pâle, liste mémorisée) -> taper le texte ; « Day » tapé avec majuscule puis normalisé en « day » -> taper « day » ; zooms floutés (montage)."
+ ],
+ "hors_metabase": {
+  "bulle_face_cam": {
+   "debut": 70.0,
+   "fin": 332.2,
+   "description": "Disque (~248 px de diamètre, rayon ~124), centre ~(1576,903) (x 1452-1700, y 779-1027), chevauche le coin bas-droit de la fenêtre ; apparaît avec la fenêtre (fondu 70.0-70.6) et disparaît avec elle (331.5-332.5) ; reste FIXE pendant les zooms (ne zoome pas) ; jamais plein cadre. ABSENTE de 0 à 70.0 (diapos) et après 332.5."
+  },
+  "carte_titre": {
+   "debut": 0.0,
+   "fin": 8.4,
+   "description": "« Getting started » (bleu clair) / « Custom columns » (gras, bleu foncé, 2 lignes) à gauche, fond bleu très pâle, logo Metabase en points en haut à gauche ; à droite une capture floue de l'éditeur d'expression (voir actions[0]). Fixe pendant 8 s (l'animation d'apparition éventuelle n'est pas visible : image présente dès t=0)."
+  },
+  "diapos": [
+   {
+    "debut": 8.9,
+    "fin": 50.3,
+    "titre": "What Can You Do with Custom Columns?",
+    "lignes": [
+     {
+      "t": 12.4,
+      "texte": "Manipulating strings"
+     },
+     {
+      "t": 18.8,
+      "texte": "Performing date arithmetic"
+     },
+     {
+      "t": 30.3,
+      "texte": "Doing math"
+     },
+     {
+      "t": 43.1,
+      "texte": "Using if-then logic"
+     }
+    ],
+    "style": "fond blanc, illustration pâle phare+pont en bas, logo Metabase en points en haut au centre (~(960,108)), titre gras gris-bleu foncé à ~(186,246), lignes de ~(186,438) espacées de ≈117 px, texte gris-bleu ; les lignes apparaissent l'une après l'autre sans fondu visible à 4 i/s"
+   },
+   {
+    "debut": 50.3,
+    "fin": 70.1,
+    "puces": [
+     {
+      "t": 50.3,
+      "texte": "Creating custom columns in Metabase is **not the same** as doing aggregations like counting and summing values."
+     },
+     {
+      "t": 57.7,
+      "texte": "You can use **expressions** in custom columns."
+     },
+     {
+      "t": 61.2,
+      "texte": "Custom columns can be used in your **filters, summaries, and charts**."
+     }
+    ],
+    "style": "même fond ; puces « • » en haut à gauche (~(180,324), 2 lignes pour la 1re et la 3e), pas de titre"
+   }
+  ],
+  "coupes": [
+   {
+    "t": 8.4,
+    "description": "fondu enchaîné carte de titre -> diapo (8.4-8.9)"
+   },
+   {
+    "t": 50.3,
+    "description": "changement de diapo (50.3-50.8)"
+   },
+   {
+    "t": 70.0,
+    "description": "fondu enchaîné diapo -> fenêtre Metabase + bulle (70.0-70.6)"
+   }
+  ],
+  "fondu_fin": {
+   "debut": 331.5,
+   "fin": 332.5,
+   "description": "la fenêtre et la bulle s'estompent vers le fond bleu pâle (235,244,251) uni"
+  },
+  "carte_fin": {
+   "debut": 332.75,
+   "fin": 338.0,
+   "description": "fond bleu pâle uni, logo Metabase en points BLEUS animé (loader : les points clignotent), au centre (~(960,540)) ; voix 332.23-334.13 puis silence jusqu'à 338.0"
+  },
+  "incrustations": "aucune (pas de sous-titres, pas de flèches, pas de texte à l'écran sur la partie Metabase)",
+  "recreation": "Les 70.6 premières secondes et la carte de fin ne sont pas de l'interface : à recréer en HTML (projets/<slug>/intro/, PIEGES v6) ; fond de la carte de fin/ fondu = (235,244,251)."
+ },
+ "mesure": {
+  "methode": "Planches 2 s (lues, non utilisées pour dater) ; tuiles à 4 i/s autour de chaque action (±0,25 s) ; saisies relevées à 4 i/s sur la zone de l'éditeur (recadrage ×2) ; zooms mesurés par SIFT+RANSAC (face cam masquée) entre une image dézoomée et plusieurs images du palier ; diapos datées par détection de changement de scène à 10 i/s. Image 1920×1080, 60 i/s, 338 s. Les coordonnées des éléments en zoom sont lues dans l'image zoomée puis converties en coordonnées dézoomées (p = pf + (v − pf)/facteur) quand c'est indiqué.",
+  "doutes": [
+   "Sélection de « Account → Created At » (≈207.8) : la liste défile ou le montage coupe entre 207.4 et 207.8 ; geste (clavier vs molette/clic) non vu.",
+   "Autocomplétions au clavier (Entrée ou Tab) : indiscernables à l'image ; dans tous les cas la suggestion surlignée est acceptée.",
+   "Refresh après Done : 170.95, 220.55, 290.4 = rechargement quasi immédiat (clic ou automatique) ; 251.65 = vrai clic sur Refresh visible.",
+   "Double-clic sur \"day\" (229.1) et fermeture de l'aperçu (300.55) : gestes inférés (surlignage et disparition seuls visibles).",
+   "Positions px en zoom 6-8 : lues sur l'image zoomée (non converties en dézoomé) car la page défile verticalement/horizontalement entre les paliers.",
+   "Valeurs Days/Weeks lues sur 10 lignes de l'aperçu à 4 i/s : lignes 11+ non lues avec certitude ; hauteurs de barres du graphique approximatives (±150).",
+   "Carte d'infos de la colonne Timestamp (87.0-87.5) : texte trop petit pour être relevé.",
+   "Zoom 3 : sortie 112.0-112.5 estimée (transition floue).",
+   "Zoom 1 dure 5,5 s sans action (le menu « + » reste ouvert pendant la voix 78-83)."
+  ]
+ },
+ "scenes_proposees": [
+  {
+   "nom": "extraction_depuis_la_vue_tableau",
+   "debut": 70.0,
+   "fin": 128.3,
+   "contenu": "Vue tableau Analytic Events : bouton + (menu New column, rien cliqué), en-tête Timestamp > Extract day, month… > Hour of day ; en-tête Page URL > Extract domain, subdomain… > Host. Zooms 1 à 3.",
+   "etat_depart": "Table Analytic Events brute (6 colonnes), aucun curseur.",
+   "etat_fin": "Table avec 8 colonnes (… Button Label, Hour of day, Host), curseur sur l'icône Show editor."
+  },
+  {
+   "nom": "editeur_regexextract_url_path",
+   "debut": 128.3,
+   "fin": 176.1,
+   "contenu": "Clic sur Show editor, notebook avec étape Custom column [Hour of day, Host], Preview, + > regexextract([Page URL], \"/.*\") nommé URL Path, Done, aperçu rechargé. Zooms 4 et 5.",
+   "etat_depart": "Table 8 colonnes.",
+   "etat_fin": "Notebook dézoomé avec 3 puces (Hour of day, Host, URL Path) et aperçu ouvert montrant la colonne URL Path."
+  },
+  {
+   "nom": "datetimediff_et_division",
+   "debut": 176.1,
+   "fin": 253.0,
+   "contenu": "+ > datetimeDiff([Timestamp], [Account → Created At], \"day\") nommé Days since creation ; réouverture et surlignage de \"day\" ; + > [Days since creation] / 7 nommé Weeks since creation ; Refresh. Zooms 6 et 7.",
+   "etat_depart": "Notebook avec 3 puces.",
+   "etat_fin": "Notebook avec 5 puces, aperçu avec Days since creation et Weeks since creation."
+  },
+  {
+   "nom": "case_filtre_distribution",
+   "debut": 253.0,
+   "fin": 338.0,
+   "contenu": "+ > case([Weeks since creation] < 2, \"New\", \"Existing\") nommé Account status ; Refresh ; fermeture de l'aperçu ; Visualize ; clic sur la cellule New > Is New ; en-tête URL Path > Distribution ; graphique Count by URL Path ; fondu de sortie et carte de fin. Zoom 8.",
+   "etat_depart": "Notebook avec 5 puces.",
+   "etat_fin": "Graphique en barres « Count by URL Path » filtré sur Account status is New, puis fondu et logo."
+  }
+ ],
+ "intro_hors_metabase_note": "Avant la scène 1 : 70.0 s de diapos HTML (voir hors_metabase) à créer à part.",
+ "phrases_attente": {
+  "1": "carte de titre (0-8.4), aucune action",
+  "4": "diapo, ligne « Manipulating strings » affichée",
+  "6": "diapo, ligne « Performing date arithmetic »",
+  "7": "diapo, même état",
+  "9": "diapo, ligne « Doing math »",
+  "10": "diapo, même état",
+  "15": "fenêtre Metabase dézoomée, table Analytic Events, curseur absent (70.6-76.5)",
+  "24": "112.5-125 : table avec colonnes Hour of day + Host, curseur sur une cellule Host (112.5-118.7) puis absent",
+  "31": "149-153.8 : éditeur d'expression ouvert (« = | », liste Common functions), rien n'est saisi, curseur absent (la voix évoque la documentation ; le lien « Documentation » n'est pas cliqué)",
+  "36": "176-184.8 : aperçu avec colonne URL Path, curseur sur la colonne (176-178.3) puis absent",
+  "42": "222.6-224.6 : aperçu avec la colonne Days since creation, curseur sur la colonne",
+  "49": "261-270 : notebook avec 5 puces et aperçu, curseur sur la colonne Weeks since creation (253-256) puis absent ; rien ne se passe",
+  "50": "270.1-272.7 : idem, le curseur apparaît à 269.25-271.0 et rejoint le « + »"
+ }
+}

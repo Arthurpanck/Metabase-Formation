@@ -1,6 +1,6 @@
 # Pivot tables | Metabase tutorial (024) → « Tableaux croisés dynamiques »
 
-Livrée : `videos_fr/Tableaux croisés dynamiques - FR (doublage Clémence).mp4` (130,3 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres ; prise 4, après QA). Détail : `docs/RETEX.md` §25.
+Livrée : `videos_fr/Tableaux croisés dynamiques - FR (doublage Clémence).mp4` (130,3 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres ; prise 4, après QA). Détail : `docs/RETEX.md` §27.
 
 | Fichier | Rôle |
 |---|---|
@@ -12,4 +12,4 @@ Livrée : `videos_fr/Tableaux croisés dynamiques - FR (doublage Clémence).mp4`
 | `script_fr.json` (20 répliques, dont une découpée dans le clip de la précédente), `sous_titres_fr.json` | texte FR écrit en voyant l'écran (0 bloquant au vérificateur) |
 | `anchors_reference.json`, `raw_reference.t0` | ancres de la prise 4 **après** `geler_vides.py` |
 
-Refaire : `preparer_donnees.py` (une fois) puis `--reset`, compte neuf, `moteur.js --record`. Mesurer l'encre de la zone des valeurs dans `raw.mkv` entre 68 et 81 s réelles (pts − t0 ; seuil < 0,4 % de pixels sombres, voir RETEX §25) dans un `ink.json` `{pts, ink}`, puis `python3 geler_vides.py anchors.json ink.json anchors.json`. Voix : `generer_voix_api.py` puis `assembler_voix.py` ; `rendu_parallele.py`.
+Refaire : `preparer_donnees.py` (une fois) puis `--reset`, compte neuf, `moteur.js --record`. Mesurer l'encre de la zone des valeurs dans `raw.mkv` entre 68 et 81 s réelles (pts − t0 ; seuil < 0,4 % de pixels sombres, voir RETEX §27) dans un `ink.json` `{pts, ink}`, puis `python3 geler_vides.py anchors.json ink.json anchors.json`. Voix : `generer_voix_api.py` puis `assembler_voix.py` ; `rendu_parallele.py`.

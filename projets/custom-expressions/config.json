@@ -1,0 +1,39 @@
+{
+  "titre": "Custom expressions | Metabase tutorial",
+  "source": "videos_en/016_Intermediaire_Custom_expressions_Metabase_tutorial.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1920,
+    "h": 954
+  },
+  "dpr": 1.25,
+  "chrome_ui_px": 87,
+  "start": "/",
+  "montage": {
+    "duree": 258.1,
+    "fenetre_largeur": 1920,
+    "fenetre_haut": 0,
+    "fondu_fin": [
+      258.5,
+      259.0
+    ],
+    "zooms": [],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
+    "sortie": [
+      1920,
+      954
+    ],
+    "ecart_ancres_min": 0.02,
+    "_fondu_fin": "pas de fondu : l'original reste sur le graphique jusqu'à 258,1 s"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}

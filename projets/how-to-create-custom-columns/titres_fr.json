@@ -1,0 +1,62 @@
+{
+ "_doc": "Incrustations FR (hors Metabase) : carte de titre (0-8.4 s), diapo 1 « What Can You Do with Custom Columns? » (8.9-50.3 s, lignes à 12.4 / 18.8 / 30.3 / 43.1 s) et diapo 2 à 3 puces (50.3-70.1 s, puces à 50.3 / 57.7 / 61.2 s), mêmes instants que storyboard.json/hors_metabase. Gras repris de l'original (not the same / expressions / filters, summaries, and charts).",
+ "carte_titre": {
+  "surtitre": "Premiers pas",
+  "titre": "Colonnes\npersonnalisées"
+ },
+ "diapo1": {
+  "titre": "Que faire avec les colonnes personnalisées ?",
+  "lignes": [
+   "Manipuler du texte",
+   "Calculer sur des dates",
+   "Faire des calculs",
+   "Appliquer une logique si-alors"
+  ]
+ },
+ "diapo2": {
+  "puces": [
+   [
+    [
+     "Créer des colonnes personnalisées ",
+     false
+    ],
+    [
+     "n'est pas la même chose",
+     true
+    ],
+    [
+     " qu'agréger : compter ou additionner des valeurs.",
+     false
+    ]
+   ],
+   [
+    [
+     "Les colonnes personnalisées acceptent des ",
+     false
+    ],
+    [
+     "expressions",
+     true
+    ],
+    [
+     ".",
+     false
+    ]
+   ],
+   [
+    [
+     "Les colonnes personnalisées s'utilisent dans vos ",
+     false
+    ],
+    [
+     "filtres, résumés et graphiques",
+     true
+    ],
+    [
+     ".",
+     false
+    ]
+   ]
+  ]
+ }
+}

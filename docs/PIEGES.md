@@ -263,7 +263,28 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Mots énumérés (« date, entier, texte ») dits avant les survols correspondants | réplique de 5 s posée au début de la phrase EN | découper le clip dans son silence (`silencedetect`, `ffmpeg -t` / `-ss`), poser la 2ᵉ partie comme réplique séparée et renuméroter les clips : aucun crédit |
 | « instruction case » : prononciation incertaine (« kéïsse ») | nom de fonction anglais | reformuler sans le nom (« Je colle une condition ») : aucun test de prononciation ; sinon `texte_oral` « kéïsse » (v17) |
 | `detecter_zooms.py` : 0 zoom, `fenetre_ref` [0,0,1920,948] faux | fenêtre centrée sur fond bleu uni, zooms ×1,8 lents | mesure par SIFT (sous-agent Analyse) ; viewport = 1600 × (hauteur / largeur de la fenêtre mesurée) |
-## Ajouts v19 (vidéo 024 « Pivot tables », Metabase 0.65.6.1)
+## Ajouts v19 (vidéo 016 « Custom expressions », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Original plein cadre (navigateur seul, 1920×954), pas de fenêtre sur fond | capture d'écran sans montage | `montage.sortie: [1920, 954]`, `fenetre_largeur: 1920`, `fenetre_haut: 0` (plus de coins ni d'ombre), viewport au même rapport |
+| Popover d'expression du résumé coupé en bas, champ du nom invisible | viewport trop bas (796 px CSS) | viewport plus grand à dpr plus faible (1920×954 à 1,25 = même capture de 2400 px) |
+| Clic qui apparaît 0,45 s trop tôt alors que la prise est bonne | `dur` du déplacement suivant plus long que l'écart entre les deux actions : ancre `t − dur` antérieure au clic précédent, triée par `composer.py` | `ancreDepart` dans `moteur.js` (fait) : pas d'ancre de début si elle ne suit pas la dernière ; vérifier `anchors.json` monotone |
+| `Share([Rating] > 4))`, « Terminé » inactif | une fonction acceptée par l'autocomplétion arrive avec ses deux parenthèses | ne pas retaper « ) » : `End` (invisible) ; « ( » tapée à la main, elle, s'écrase en tapant « ) » |
+| Tabulation insérée au lieu de la suggestion | Tab envoyé avant l'ouverture de la liste (mode `--debug` instantané) ou sur une autre liste | attendre `getByRole('listbox')` → option `selected` contenant le nom attendu, puis Tab |
+| Fondu au blanc à la fin alors que l'original reste sur l'image | `fondu_fin` par défaut = durée − 2,9 s | `montage.fondu_fin` au-delà de la durée |
+| Cartes de description en anglais (« Discount amount. ») pendant un survol de l'aperçu | survol de l'en-tête de colonne | survoler la 1re ligne de données ; après un glisser d'en-tête, redescendre dans le tableau |
+| Infobulle ECharts qui disparaît sur une barre immobile, infobulles parasites en chemin | arrivée en traversant d'autres barres, pas de mouvement final | arriver par le bas (sous l'axe x), puis micro-déplacement de 2-3 px |
+## Ajouts v20 (vidéo 015 « How to create custom columns », Metabase 0.65.6.1)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| « Fonction non prise en charge regexExtract » ; pas d'« Extraire domaine, sous-domaine… » dans le menu de Page URL ; API : `->honeysql called on something already compiled` pour `host` / `path` / `regex-match-first` | la base d'exemple **H2** de la 0.65 n'a pas la fonctionnalité expressions régulières | recopier les tables utiles (export `/api/dataset/csv`, `format_rows=false`) dans un **Postgres** frère, clés étrangères comprises, ajouté sous le nom « Sample Database » ; retirer la base H2 ; poser `semantic_type` URL / FK par API (`projets/how-to-create-custom-columns/preparer_donnees.py`) |
+| Expression tapée « regexExtract([Page URL], "/.*", regular_expression) » | l'autocomplétion 0.65 insère un **modèle d'arguments** (`regexExtract(value, regular_expression)`) ; le 1er emplacement est remplacé par la frappe, pas les suivants | taper avec de vrais événements clavier (`keyboard.type`, l'éditeur ferme crochets et guillemets), puis **Tab + Retour arrière** pour passer à l'argument suivant (`argSuivant`), et vérifier le texte de `.cm-content` dans le scénario |
+| `.cm-tooltip-autocomplete` introuvable | la liste de suggestions est un `listbox` Metabase | `getByRole('listbox')`, option surlignée `getByRole('option', { selected: true })` |
+| Le champ « Donnez un nom à votre colonne… » ne reçoit pas le clic | l'aide de la fonction s'**agrandit au survol** et recouvre le champ | viser la partie gauche du champ (`ox: 0.15`) pour que le trajet du curseur évite l'aide |
+| Zooms qui coupent la formule ou « Terminé » | l'éditeur d'expression 0.65 (et son aide) est bien plus large que celui de l'original | recentrer (cx) et baisser le facteur des zooms concernés ; contrôle par rendu partiel |
+| Infobulle « Ajouter une colonne » au milieu du tableau pendant 7 s | le curseur reste sur le « + » de l'en-tête après le clic | survoler le menu ouvert juste après le clic |
+| Une attente « fin du rendu » sort trop tôt | `grep -q terminé` trouve aussi « segments terminés » dans le journal de `rendu_parallele.py` | attendre la ligne `^terminé ` (ou vérifier `ffprobe` avant d'utiliser le fichier) |
+## Ajouts v21 (vidéo 024 « Pivot tables », Metabase 0.65.6.1)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Coupe sèche ratée : le menu reste visible 4 images alors que `anchor(t)` et `anchor(t + 0.02)` encadrent les clics | `ecart_ancres_min: 0.02` et écart d'**exactement** 0,02 : l'arrondi flottant le rend inférieur, l'ancre est ignorée | écart ≥ 0,03 (`anchor(19.64)` après `anchor(19.6)`) ; vérifier l'image au montage |
