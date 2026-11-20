@@ -1,7 +1,7 @@
 # New in Metabase 57: Metabase documents (075) → « Les documents de Metabase »
 
 Livrée : `videos_fr/Les documents de Metabase - FR (doublage Clémence).mp4` (102,6 s = original, Metabase 0.65.6.2 FR, édition
-libre, thème clair, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §57.
+libre, thème clair, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §59.
 
 | Fichier | Rôle |
 |---|---|
