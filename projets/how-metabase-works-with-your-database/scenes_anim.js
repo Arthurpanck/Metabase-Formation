@@ -15,6 +15,7 @@ module.exports = (M) => {
   const { coupe } = require('./commun.js')(M);
   const DIR = path.join(__dirname, 'anim');
   const CAPT = path.join(__dirname, '../../travail/how-metabase-works-with-your-database/captures_anim');
+  const FR_TABLEAU = {"E-commerce Insights": "Indicateurs e-commerce", "Overview": "Vue d'ensemble", "Portfolio Performance": "Performance du catalogue", "Website Analysis": "Analyse du site", "Date Range": "Période", "Date Grouping": "Regroupement", "Product Category": "Catégorie de produit", "Vendor": "Fournisseur", "Overall Business Health": "Santé de l'activité", "Business KPIs look strong based on the consistent MoM revenue growth following the growth in the number of orders": "Des indicateurs solides : le chiffre d'affaires progresse chaque mois, au rythme des commandes", "Revenue per quarter": "Chiffre d'affaires du trimestre", "Revenue goal for this quarter": "Objectif de chiffre d'affaires du trimestre", "Total orders this quarter": "Commandes du trimestre", "Revenue and orders over time": "Chiffre d'affaires et commandes dans le temps", "Revenue": "Chiffre d'affaires", "Orders": "Commandes"};
   const TYPES = { html: 'text/html; charset=utf-8', ttf: 'font/ttf', png: 'image/png', json: 'application/json' };
   // éléments déjà dessinés (rétablis sans animation à chaque retour sur le schéma)
   const deja = ['t_metabase', 'g_axe_y', 'g_axe_x', 'g_courbe', 'c_votre', 't_votre'];
@@ -45,6 +46,13 @@ module.exports = (M) => {
     if (await page.getByRole('link', { name: 'Accueil' }).isVisible().catch(() => false)) await page.keyboard.press('[');
     await page.mouse.move(1517, 843);
     await sleep(2500);
+    // libellés du contenu d'exemple (anglais) traduits à l'affichage pour la vignette (QA : vignette entièrement en anglais)
+    await page.evaluate(fr => {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) { const t = n.data.trim(); if (fr[t]) n.data = n.data.replace(t, fr[t]); else if (/^Product Category:?$/.test(t)) n.data = n.data.replace('Product Category', fr['Product Category']); }
+      document.querySelectorAll('svg text').forEach(e => { const t = e.textContent.trim(); if (fr[t]) e.textContent = fr[t]; });
+    }, FR_TABLEAU);
+    await sleep(300);
     // cadrage : du titre du tableau de bord au bas de la 2ᵉ rangée de cartes, sur la largeur des cartes
     const cl = await page.evaluate(() => {
       const r = [...document.querySelectorAll('[data-testid="dashcard"]')].map(e => e.getBoundingClientRect()).filter(b => b.width > 50);
@@ -79,8 +87,8 @@ module.exports = (M) => {
       await etape(24.6, 'f_requete', 1.6);
       await etape(26.4, 'flux:f_requete');
       await etape(26.6, 't_requete', 1.3); await shot('requete');
-      await etape(31.25, 'f_resultats', 1.05);
-      await etape(32.3, 't_resultats', 1.1);
+      await etape(31.0, 'f_resultats', 1.05);
+      await etape(32.05, 't_resultats', 1.1);
       await etape(33.6, 'flux:f_resultats'); await shot('resultats');
       await etape(34.2, 'montrer:' + graphe);
       await etape(38.0, 'montrer:c_votre,t_votre');
@@ -115,7 +123,7 @@ module.exports = (M) => {
       await retour(203.4);
       await etape(207.5, 'montrer:f_requete,t_requete');
       await etape(217.5, 'c_appli', 1.5);
-      await etape(219.0, 't_appli', 1.3);
+      await etape(218.75, 't_appli', 1.3);
       await etape(220.25, 'f_meta', 0.5);
       await etape(221.0, 't_meta', 2.1);
       await etape(223.4, 'flux:f_meta'); await shot('meta');
@@ -136,7 +144,7 @@ module.exports = (M) => {
       await etape(305.0, 'montrer:f_requete,t_requete,f_resultats,t_resultats');
       await etape(326.0, 'montrer:f_appli');
       await etape(328.0, 'montrer:c_votre,t_votre');
-      await etape(331.0, 't_cache', 2.6); await shot('cache');
+      await etape(330.9, 't_cache', 2.75); await shot('cache');
       await etape(335.5, 'montrer:c_appli,t_appli');
       await etape(338.0, 'flux:f_appli');
       await etape(340.0, 'montrer:f_requete,t_requete');
@@ -147,7 +155,7 @@ module.exports = (M) => {
     async s15() {
       await retour(389.4);
       await etape(400.1, 'f_modeles', 1.1);
-      await etape(401.4, 't_modeles', 1.6); await shot('modeles');
+      await etape(401.15, 't_modeles', 1.6); await shot('modeles');
       await etape(406.0, 'flux:f_modeles');
       await etape(410.0, 'montrer:c_votre,t_votre');
       await etape(418.0, 'montrer:t_metabase,' + graphe);

@@ -38,7 +38,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
   background: radial-gradient(closest-side, rgba(255, 225, 150, .20), rgba(255, 225, 150, .07) 60%, rgba(255, 225, 150, 0)); }
 .point { fill: #FFF6D8; filter: url(#lueur-forte); }
 #vignette { position: absolute; left: 24px; top: 556px; width: 440px; border-radius: 10px; opacity: 0; transform: translateY(18px) scale(.96);
-  transition: opacity .45s ease, transform .45s ease; box-shadow: 0 0 0 2px rgba(255,255,255,.65), 0 10px 40px rgba(0,0,0,.7), 0 0 30px rgba(160,220,255,.25); }
+  transition: opacity .12s linear, transform .12s linear; box-shadow: 0 0 0 2px rgba(255,255,255,.65), 0 10px 40px rgba(0,0,0,.7), 0 0 30px rgba(160,220,255,.25); }
 #vignette.on { opacity: 1; transform: none; }
 </style>
 </head>
@@ -170,13 +170,13 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
     const e = E[id]; if (!e) throw new Error('élément inconnu ' + id);
     dur = (dur ?? DUREES[e.type]) * 1000;
     if (e.type === 'texte') {
-      e.el.style.transition = `clip-path ${dur}ms cubic-bezier(.45,.1,.6,1), filter .35s ease, transform .35s ease, opacity .5s ease`;
+      e.el.style.transition = `clip-path ${dur}ms cubic-bezier(.2,.35,.5,1), filter .35s ease, transform .35s ease, opacity .5s ease`;
       void e.el.offsetWidth; e.el.style.clipPath = 'inset(-20px -40px -20px -20px)'; return;
     }
     const tot = e.parts.reduce((s, p) => s + p.len, 0); let t0 = 0;
     for (const p of e.parts) {
       const d = dur * p.len / tot;
-      p.el.style.transition = `stroke-dashoffset ${d}ms cubic-bezier(.4,.05,.6,.95) ${t0}ms`;
+      p.el.style.transition = `stroke-dashoffset ${d}ms cubic-bezier(.25,.3,.55,1) ${t0}ms`;
       void p.el.getBoundingClientRect(); p.el.style.strokeDashoffset = 0; t0 += d;
     }
   }

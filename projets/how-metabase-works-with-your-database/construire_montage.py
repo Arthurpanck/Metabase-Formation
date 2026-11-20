@@ -3,7 +3,7 @@
 + zooms des passages Metabase (zooms_mb.json, écrits par le sous-agent scénario), triés par début.
 Plein cadre : la fenêtre 1518×844 (posée en (201, 118), centrée) est agrandie ×1080/844 autour de son centre (759, 422) CSS ;
 11 px du cadre sont rognés à gauche et à droite."""
-import json, os
+import json, math, os
 H = os.path.dirname(os.path.abspath(__file__))
 sb = json.load(open(os.path.join(H, 'storyboard.json')))
 cfg = json.load(open(os.path.join(H, 'config.json')))
@@ -17,6 +17,11 @@ for s in sb['segments']:
 mb = os.path.join(H, 'zooms_mb.json')
 if os.path.exists(mb):
     zooms += json.load(open(mb))
+coupes = [s['debut'] for s in sb['segments']] + [s['fin'] for s in sb['segments']]
+grille = lambda t: (math.ceil(t * 30 - 1e-6) - 1) / 30 + 0.01     # entre la dernière image avant la coupe et la 1re après
+for z in zooms:   # une borne posée sur une coupe passe juste avant la 1re image du nouveau plan (sinon cette image garde l'ancien cadrage)
+    if any(abs(z[0] - c) < 1e-6 for c in coupes) and z[0] == z[1]: z[0] = z[1] = round(grille(z[0]), 4)
+    if any(abs(z[3] - c) < 1e-6 for c in coupes) and z[2] == z[3]: z[2] = z[3] = round(grille(z[3]), 4)
 zooms.sort(key=lambda z: z[0])
 cfg['montage']['zooms'] = zooms
 # fin : l'original montre une carte YouTube « Subscribe » (consigne : pas d'appel à s'abonner) -> logo Metabase animé

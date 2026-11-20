@@ -672,3 +672,18 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Cartes du montage en avance de 0,55 à 0,9 s | dans `composer.py`, `debut` est la **fin** du fondu d'entrée (fondu sur [debut − fondu_entree, debut]) | `debut` = instant de l'original où la carte est pleine |
 | Zoom sur une section en bas de page : champs coupés au bas du cadre | mise en page FR plus haute ; point « auto » = curseur | point fixe explicite au **bas de la fenêtre** (y = hauteur du viewport), comme le point de l'original au pied de la fenêtre |
 | Fin de l'original au noir (150,05-150,2) absente | `fondu_fin` après la durée | carte `noir.png` (`debut` 150,2, `fondu_entree` 0,15) |
+## Ajouts v51 (vidéo 062 « How Metabase works with your database », tableau lumineux, Metabase 0.65.6.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Présentatrice qui dessine un schéma au feutre lumineux pendant 80 % de la vidéo | face cam : rien à rejouer dans Metabase | schéma animé HTML (`projets/how-metabase-works-with-your-database/anim/anim.html`) : traits SVG tremblés (Catmull-Rom), lueur `feGaussianBlur`, textes Caveat révélés par `clip-path`, chaque élément tracé à l'instant relevé (4 i/s) ; gestes → `montrer:` (surbrillance + halo), trajets → `flux:` (point lumineux sur la flèche) ; plein cadre au montage par un zoom ×(1080 / hauteur de fenêtre) autour du centre |
+| Interface FR 6 % plus grande que l'original | `fenetre_ref` du storyboard mesurée avec l'**ombre** de la fenêtre (1610×933 au lieu de 1518×844) | mesurer le **blanc** de la fenêtre sur plusieurs plans non zoomés (pixels ≥ 250) ; viewport = taille mesurée, dpr = 2400 / largeur |
+| Première image de chaque passage au cadrage du plan précédent (plein cadre du schéma sur Metabase, ou zoom absent) | borne de zoom posée **exactement** sur l'instant de coupe : `camera()` prend le 1er zoom actif, l'ancien couvre encore l'image de la coupe | caler les bornes sur la grille 30 i/s : `(ceil(30·t) − 1)/30 + 0,01` (`construire_montage.py` de 062) |
+| Tout ce qui est peint arrive 0,27 s après son ancre (spinner étiré au montage) | latence de peinture / capture sous charge, uniforme | corriger au montage : `--t0` = `raw.mkv.t0` + 0,27 (mesuré sur un changement d'écran connu), pas d'attente ajoutée dans chaque ancre |
+| Deux agents font chacun des essais `--debug` / `--record` sur le même projet | `moteur.js` ne lisait que `config.base` ; `anchors.json` et `fresh_user.txt` écrits dans le dossier du projet | `MB_BASE=http://localhost:300N` (moteur.js, générique) + `MB_USER` ; prises du sous-agent sur une **copie** du projet ; un écran Xvfb par agent |
+| Ligne « Joindre des données » centrée dans un carnet ouvert par URL | `align-items: center` ajouté après le rendu | `align-items: flex-start` reposé toutes les 150 ms (`scenes_mb.js` de 062) |
+| Question SQL ouverte par URL non exécutée, éditeur plus bas (256 px au lieu de 304) | 0.65 | tirer le bord bas de l'éditeur, puis exécuter, pendant la mise en place |
+| Carnet ouvert par URL sans étape « Résumer » | requête sans agrégation | cliquer le bouton « Résumer » pendant la mise en place |
+| Infobulle « Masquer le SQL » qui reste après le clic | focus | `blur()` juste après |
+| `goto` vers la même page avec un autre `#` : rien ne change | pas de rechargement | `reload()` dans la mise en place de la coupe |
+| Jours du calendrier introuvables / en double | `button "2 mars 2026"` ; jours hors du mois dupliqués et cachés | `.filter({ visible: true })` |
+| Voix FR finie 2 à 4 s avant l'action qu'elle annonce | réplique longue, texte FR plus court que l'anglais | découper le clip payé au creux d'énergie entre deux mots (Whisper `word_timestamps` + RMS 10 ms) et poser la 2ᵉ partie à l'instant de l'action : aucun crédit |

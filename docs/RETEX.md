@@ -2327,3 +2327,60 @@ ElevenLabs : 35 répliques en une prise, aucune régénération, ≈ 1 650 carac
 
 ### Reste imparfait
 Pas de bulle face cam (voulu). Onglets « Inspect » et « Dependencies », et sélecteur de branche « main », absents (édition libre). « Staging » est construite dans l'éditeur de requête (SQL dans l'original). Page d'arrivée du Studio = « Guide » (tables dans l'original). Après sa modification, « Staging » reste 2ᵉ (ordre de création), comme l'original. Les onglets « Jobs » et « Runs » s'appellent tous deux « Exécutions » (traduction officielle). « B-Tree » lu « bi-tri » (Whisper entend « bitri »). Rendu à 30 i/s (original à 60 i/s). Données de pizzas recréées (mêmes colonnes, autres valeurs).
+
+## 57. « How Metabase works with your database » (062, 7 min 19) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Comment Metabase travaille avec votre base de données - FR (doublage Clémence).mp4`, 439,37 s (= original), 1080p, 30 i/s, -16 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition libre).
+
+**Choix de la vidéo.** Cinq sessions « vidéo suivante » lancées en 1 min ; coordination par `send_message` et commits de réservation poussés (PIÈGES v49). 057, 058, 060, 063, 064 et 066 sont des fonctions Pro ou d'IA (jeton de l'édition libre) ; la 062 est la première vidéo libre faisable sans Pro. Réservation poussée à 21:25:28 (`EN_COURS.md`), confirmée aux autres sessions.
+
+**L'original : un « tableau lumineux ».** Une présentatrice face caméra dessine au feutre lumineux un schéma (METABASE + graphique, Your DB, Query / Results, QB & SQL, App DB, META DATA, CACHE, MODELS) pendant ≈ 80 % de la durée ; 7 passages Metabase (fenêtre 1518×844 sur fond `#ECF5FA`), 3 incrustations Metabase et une vignette de tableau de bord posées sur la face cam ; carte de fin YouTube « Subscribe ».
+
+**Consignes particulières respectées.**
+- Aucune mention d'abonnement, de pouce, de description ni de version : « check out the links in the description » → « La documentation de Metabase détaille chacun de ces processus. » ; « See you next time » → « À bientôt ! ».
+- **Motion design de l'original répliqué** : le schéma du tableau lumineux devient un **schéma animé français** (`anim/anim.html`) : même composition, traits « à la main » (courbes de Catmull-Rom légèrement tremblées, lueur SVG, police Caveat), chaque élément tracé à l'instant où la présentatrice le trace (20 éléments relevés à 4 i/s). Ses gestes qui désignent un élément deviennent une **surbrillance avec halo** ; des **points lumineux** parcourent les flèches quand la voix parle de la requête, des résultats, des métadonnées, du cache ou des modèles. La mascotte « boîte noire » posée sur le code SQL et la vignette de tableau de bord sont refaites (SVG injecté ; capture réelle du tableau de bord d'exemple, libellés traduits).
+- Carte de fin « Subscribe » → logo Metabase animé (`fin_logo` « assemblage ») sur le fond clair de la carte.
+
+### Temps par phase (horloge murale, 20-21/11/2026, départ 21:23:40 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, état de `main` et des branches, coordination des 5 sessions, réservation poussée, vidéo par Git LFS, planche d'aperçu | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 5 min | 0:05 |
+| Analyse : planches, transcription, `detecter_zooms` (inutilisable : face cam / fond clair) → 10 zooms par SIFT ; 16 segments (coupes à ±1 image), 20 éléments de schéma et 20 pointages relevés, 109 actions à 4 i/s, 4 incrustations | **Analyse** (Sonnet 5.5, `medium`) | 16 min (968 s) | 0:21 |
+| En parallèle : `installer.sh`, Metabase 0.65.6.2 FR, glossaire, requête SQL testée (« 2027-01-01 » redonne 12/21/21/17), `preparer_donnees.py`, instantané, schéma animé v1 | principal | 16 min | — |
+| Scénario des 10 passages Metabase (instance dédiée sur le port 3001, prise de test à lui, TERMINÉ ×2, `--explore`) | **Scénario par scène** (Opus 5.5, `xhigh`) | 87 min | 1:50 |
+| En parallèle : schéma calé sur les instants mesurés, fenêtre remesurée (1518×844, signalée par le sous-agent), prise d'essai du schéma, plein cadre au montage (×1080/844), vignette, logo de fin | principal | ≈ 35 min | — |
+| Test à vide complet (`--debug --explore`, 156 s), `contexte_ecran.py` | principal | 3 min | 1:53 |
+| Traduction voyante : 53 répliques + 94 sous-titres + libellés du schéma, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min (223 s) | 1:57 |
+| En parallèle : prise 1 (8 min, retard max 2,8 s) | principal | 8 min | — |
+| Voix : test sur la réplique 1, 52 autres, assemblage (décalage max 0,11 s), transcription, -16,1 LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 30 | 2:02 |
+| Rendu 1 (4 segments, 830 s) + piste FR | principal | 14 min | **2:16 (première version livrable)** |
+| Contrôle qualité : 21 coupes, tracés, clics, zooms, voix, LUFS mesurés dans les deux vidéos | **QA** (Opus 5.5, `high`) | 12 min (716 s) | 2:28 |
+| Corrections QA (bornes des zooms sur la grille des images, dézoom de 86 s, 4 répliques découpées dans leurs silences, départ des tracés, vignette traduite), prise 2, rendu final | principal | ≈ 30 min | ≈ 3:00 |
+| README, RETEX, PIÈGES v51, fusion de `main`, commit, push | principal | ~8 min | **≈ 3 h 05** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Scénario par scène (passages Metabase) : **Opus 5.5 `xhigh`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Analyse 307 k ; Scénario 626 k ; Traducteur 166 k ; Voix 95 k ; QA 235 k.
+ElevenLabs : 53 répliques en une prise, aucune régénération, ≈ 4 910 caractères envoyés ; compteur 79 213 avant, 81 370 relevé ensuite (compteur en retard et partagé avec d'autres sessions) / 131 000 (offre Creator).
+
+### Ce qui a marché
+- **Schéma rejoué au lieu d'être effacé** : la face cam (≈ 80 % de la vidéo) n'est pas une perte, le schéma animé porte le propos ; tracés calés à ±0,3 s, surbrillances aux gestes de la présentatrice.
+- **Partage du travail** : sous-agent Opus `xhigh` sur les 10 passages Metabase avec **sa propre instance** (`docker run … metabase-fr-pret` sur le port 3001, `MB_BASE`, copie du projet pour ses prises), pendant que le principal faisait le schéma, le montage et la fin. `scenes.js` fusionne `scenes_anim.js` et `scenes_mb.js` dans l'ordre de la vidéo ; `commun.js` partage `coupe()`.
+- **Découper les clips déjà payés** (Whisper mot à mot + creux d'énergie RMS) pour que 4 répliques tombent sur l'action : 0 crédit.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v51 »)
+1. `fenetre_ref` du storyboard incluait l'ombre (1610×933) : la vraie fenêtre fait 1518×844 ; mesurée sur le blanc de 8 plans.
+2. Latence de peinture uniforme de 0,27 s (prise réelle) : corrigée globalement par `--t0` (t0 + 0,27) plutôt que dans chaque ancre.
+3. Première image de chaque passage au cadrage du plan précédent : bornes de zoom posées exactement sur l'instant de coupe.
+4. Une réplique longue qui finit avant l'action (texte FR plus court) : découpée dans ses silences.
+
+### Reste imparfait
+Pas de présentatrice (voulu) ; au début, le schéma n'occupe que la droite du cadre (la base de l'application apparaît à gauche à 217 s, comme dans l'original). Incrustations rendues en coupes vers la fenêtre complète zoomée (le schéma disparaît 4 à 6 s). Données décalées : requête SQL sur « 2027-01-01 », Doohickey 713 au lieu de 1 251, calendrier en 2026. Petits sélecteurs de données de la 0.65 au lieu des fenêtres « Pick your starting data / Pick data to join » (un clic de plus). Vignette : tableau de bord d'exemple « E-commerce Insights » (libellés traduits à l'affichage, nombres au format anglais) au lieu de « Quarterly KPIs ». Flou de mouvement pendant les zooms (composer.py). Curseur absent pendant le passage de 84-92 s (présent dans l'original vers 88 s). Rendu à 30 i/s.
