@@ -1,0 +1,1999 @@
+{
+ "source": "videos_en/051_Avance_Sankey_charts_Metabase_tutorial.mp4",
+ "duree": 220.8,
+ "duree_note": "Conteneur 221.0 s (audio AAC 221.0 s) ; flux vidéo 220.8 s : dernière image ≈ 220.77 (carte de fin immobile). 1920×1080, 30 i/s.",
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 1.8,
+   "texte_en": "Let's build a Sankey chart in Metabase."
+  },
+  {
+   "t": 2.84,
+   "fin": 6.18,
+   "texte_en": "Sankey charts show how a metric, like a count, changes through stages."
+  },
+  {
+   "t": 7.04,
+   "fin": 10.74,
+   "texte_en": "A common example is showing how many users move through different parts of the product."
+  },
+  {
+   "t": 11.72,
+   "fin": 14.98,
+   "texte_en": "You can also use a Sankey chart to show mappings between categories."
+  },
+  {
+   "t": 16.56,
+   "fin": 20.32,
+   "texte_en": "Sankey chart consists of a bunch of nodes and edges going from one node to another."
+  },
+  {
+   "t": 20.96,
+   "fin": 29.86,
+   "texte_en": "And so to build this chart in Metabase, you'll need a query that returns columns with source and target nodes, and a column with a metric, where each row represents an edge from source to target."
+  },
+  {
+   "t": 30.6,
+   "fin": 37.4,
+   "texte_en": "As long as your data is in this shape, whether coming from a SQL query or summarizing a query builder, you'll be able to build a Sankey chart.",
+   "texte_en_note": "Whisper : « in its shape » ; probablement « in this shape » (à l'oreille impossible de trancher ; sens identique)."
+  },
+  {
+   "t": 38.06,
+   "fin": 39.66,
+   "texte_en": "It's easier to see on an example."
+  },
+  {
+   "t": 40.6,
+   "fin": 47.92,
+   "texte_en": "Here's some data storing every page visit to an example e-commerce website, like homepage, search, checkout, and so on."
+  },
+  {
+   "t": 48.6,
+   "fin": 55.82,
+   "texte_en": "We want to track people through this journey, for example how many people see the product and then add it to cart, and identify where they drop off."
+  },
+  {
+   "t": 57.06,
+   "fin": 63.72,
+   "texte_en": "The data for page visits has referrer path, where people are coming from, and page path, where they end up."
+  },
+  {
+   "t": 64.18,
+   "fin": 69.62,
+   "texte_en": "So we'll use the referrer path as the source node, and page path as the target."
+  },
+  {
+   "t": 70.02,
+   "fin": 72.12,
+   "texte_en": "And my metric will be just the count of visits."
+  },
+  {
+   "t": 72.82,
+   "fin": 77.78,
+   "texte_en": "Let's go to the editor, add a count by referrer and page path, and visualize.",
+   "texte_en_corrige": "Let's go to the editor, add a count by referrer and page path, and visualize."
+  },
+  {
+   "t": 79.86,
+   "fin": 89.12,
+   "texte_en": "Depending on your data, Metabase will probably make a bar chart or a pivot table by default, but I can go to the visualization settings, and switch to Sankey."
+  },
+  {
+   "t": 90.7,
+   "fin": 91.76,
+   "texte_en": "And that's really it."
+  },
+  {
+   "t": 92.52,
+   "fin": 93.34,
+   "texte_en": "Take a look at the result."
+  },
+  {
+   "t": 93.48,
+   "fin": 103.08,
+   "texte_en": "For example, I have this edge from cart to checkout, and if I hover over it, I see the number of people gone from cart to checkout, which corresponds to a row in the query result."
+  },
+  {
+   "t": 104.14,
+   "fin": 108.46,
+   "texte_en": "Keep in mind that for the Sankey chart to work, there shouldn't be any circular references."
+  },
+  {
+   "t": 108.76,
+   "fin": 116.66,
+   "texte_en": "If there is a row going from cart to checkout, there shouldn't be another one going from checkout to cart that would create a circle, which can't work on a Sankey chart."
+  },
+  {
+   "t": 118.02,
+   "fin": 123.88,
+   "texte_en": "If you have multiple columns and metrics in your result, you'll be able to pick the one you want to display in the data settings."
+  },
+  {
+   "t": 124.66,
+   "fin": 127.7,
+   "texte_en": "This is also where you can format how the metric is displayed."
+  },
+  {
+   "t": 127.7,
+   "fin": 132.54,
+   "texte_en": "For example, I can make it a currency, or a suffix, like visits."
+  },
+  {
+   "t": 133.74,
+   "fin": 135.28,
+   "texte_en": "And I see it appearing in the tooltip."
+  },
+  {
+   "t": 136.98,
+   "fin": 143.34,
+   "texte_en": "Metabase will choose the colors and positions for the nodes that make the most sense for your data, but you can adjust some of it to better suit your needs."
+  },
+  {
+   "t": 144.22,
+   "fin": 148.18,
+   "texte_en": "To put more emphasis on either source or target, you can change how the edges are colored."
+  },
+  {
+   "t": 148.76,
+   "fin": 153.9,
+   "texte_en": "For example, in this default view, you can quickly distinguish where each part of the target node is coming from."
+  },
+  {
+   "t": 153.9,
+   "fin": 160.76,
+   "texte_en": "If you instead want to emphasize how the data is distributed within a source, by target, you can switch the edge color."
+  },
+  {
+   "t": 161.98,
+   "fin": 166.36,
+   "texte_en": "Or you can change the edge color to gray to remove any specific emphasis on an edge at all."
+  },
+  {
+   "t": 168.5,
+   "fin": 170.9,
+   "texte_en": "Another way to add emphasis to your chart is alignment."
+  },
+  {
+   "t": 171.46,
+   "fin": 174.94,
+   "texte_en": "In my data, there are several entry nodes and several exit nodes."
+  },
+  {
+   "t": 175.58,
+   "fin": 181.9,
+   "texte_en": "You can choose to either left-align the chart, the default view, which means align all the entry nodes on the left."
+  },
+  {
+   "t": 181.9,
+   "fin": 190.42,
+   "texte_en": "This is helpful when all the entry nodes are kind of on equal standing, and you want to really visually emphasize the exit points in a journey."
+  },
+  {
+   "t": 190.58,
+   "fin": 193.6,
+   "texte_en": "See how easy it is to locate this intermediate drop-off?"
+  },
+  {
+   "t": 194.82,
+   "fin": 195.98,
+   "texte_en": "Right-align is the opposite."
+  },
+  {
+   "t": 196.2,
+   "fin": 201.14,
+   "texte_en": "You align the exit nodes in the right, instead making intermediate entry nodes much more prominent."
+  },
+  {
+   "t": 202.08,
+   "fin": 205.08,
+   "texte_en": "Or you can choose justify to align both at the same time."
+  },
+  {
+   "t": 206.28,
+   "fin": 208.86,
+   "texte_en": "You can also choose whether to display edge labels or not."
+  },
+  {
+   "t": 208.86,
+   "fin": 215.24,
+   "texte_en": "You can see the counts with the visit suffix that we added earlier, but keep in mind that this can make your chart pretty cluttered."
+  },
+  {
+   "t": 216.2,
+   "fin": 217.78,
+   "texte_en": "And that's it for this Sankey chart.",
+   "texte_en_corrige": "And that's it for this Sankey chart."
+  },
+  {
+   "t": 218.6,
+   "fin": 219.38,
+   "texte_en": "I'll see you next time."
+  }
+ ],
+ "zooms": [
+  [
+   24.85,
+   25.4,
+   35.93,
+   36.15,
+   1.812
+  ],
+  [
+   50.97,
+   51.4,
+   55.67,
+   56.0,
+   1.969
+  ],
+  [
+   102.05,
+   102.3,
+   114.05,
+   114.4,
+   1.911
+  ],
+  [
+   179.85,
+   180.4,
+   194.45,
+   195.2,
+   1.492
+  ]
+ ],
+ "centres": [
+  [
+   322,
+   308
+  ],
+  [
+   741,
+   283
+  ],
+  [
+   785,
+   362
+  ],
+  [
+   753,
+   622
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.075,
+   0.223
+  ],
+  [
+   0.354,
+   0.194
+  ],
+  [
+   0.384,
+   0.287
+  ],
+  [
+   0.362,
+   0.596
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  208,
+  117,
+  1503,
+  846
+ ],
+ "fenetre_note": "Mesurée sur images hors zoom (0,5 s ; 60 s ; 200 s) : pixels blancs, bord gauche x=208 (ombre douce jusqu'à x≈190), bord droit x=1708, haut y≈117, bas y=961 ; [x,y,w,h] = [208,117,1503,846], coins arrondis ≈ 12 px, ombre portée douce vers le bas (≈ 70 px, couleur #d8dce0 → fond en 70 px). La fenêtre CONTIENT la barre d'application Metabase (logo à points, « Our analytics », champ « Search », bouton bleu « + New », engrenage) puis l'en-tête de question. detecter_zooms.py donnait [180,112,1560,836] (faux) : ne pas l'utiliser. Le bord droit est partiellement recouvert par la face cam (bas droite).",
+ "fond": "#ecf5fa (RGB 236,245,250) quasi uni (mesuré en haut gauche, haut milieu, bas gauche, bas milieu), très léger dégradé vers #eef4fc (238,244,252) au bord droit ; l'ombre de la fenêtre l'assombrit jusqu'à #dce1e8. Pas de bande ni de motif.",
+ "barre_haut_px": 105,
+ "echelle_interface": {
+  "barre_px_image": 105,
+  "note": "Barre d'application + en-tête de question = 105 px (haut de la fenêtre y=117 → trait de séparation y≈222). Éléments mesurés au repos (px image) : bouton « Filter » ≈ 58 × 35 ; bouton « + New » 62 × 32 ; barre latérale de réglages 310 px de large (x 208 → 518) ; bouton « Done » 142 × 36 ; pas de lignes du tableau (36 px CSS en 0.5x) = 31,5 px image (mesuré sur le zoom 2 : 62,0 px / 1,969) ; champ « Search » ≈ 208 px. ⇒ échelle ≈ 31,5/36 = 0,875 (barre latérale 310/350 ≈ 0,886). Viewport à viser ≈ 1503/0,875 ≈ 1717 × 967 px CSS (largeur de fenêtre / échelle), à confirmer par le principal avec boundingBox (ligne de tableau 36 px CSS ↔ 31,5 px image).",
+  "echelle_estimee": 0.875,
+  "viewport_estime": [
+   1717,
+   967
+  ]
+ },
+ "zooms_note": "detecter_zooms.py ne détecte que 3 zooms (50.8-56.0, 102.0-114.3, 179.8-195.2) avec fenêtre de référence fausse ; le zoom 1 (24.85-36.15, ×1,81) est raté. REMESURÉ : SIFT (cv2.estimateAffinePartial2D) entre une image au repos (24.4 s, 50.5 s, 101.5 s, 179 s) et des images zoomées de même contenu, à 30 i/s sur les entrées/sorties : facteurs 1,812 / 1,969 / 1,911 / 1,492 (+ 1,907 en fin de zoom 4) ; points fixes p = (I − sR)⁻¹ t, stables à ±1 px sur tout le palier. Le zoom 4 contient un panoramique + zoom progressif (190.85-191.7) vers le noeud /help (point fixe (1713,721) = bord droit de la fenêtre). Rampes quasi linéaires (+0,2 par 0,1 s pour le zoom 2) avec attaque rapide (zooms 1 et 3). La face cam (calque supérieur) n'est pas affectée par les zooms.",
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    24.85,
+    25.4
+   ],
+   "sortie": [
+    35.93,
+    36.15
+   ],
+   "facteur": 1.812,
+   "point_fixe_px": [
+    322,
+    308
+   ],
+   "point_fixe_norm": [
+    0.075,
+    0.223
+   ],
+   "phases": [
+    {
+     "de": 25.4,
+     "a": 35.93,
+     "facteur": 1.812,
+     "point_fixe_px": [
+      322,
+      308
+     ],
+     "contenu": "tableau Source / Target / Count (10 lignes), bord gauche de la fenêtre presque visible (x'=16 sur 1920 → fenêtre débordante), face cam à sa place"
+    }
+   ],
+   "courbe": "entrée rapide en ease-out (×1,14 à 24.9, ×1,70 à 25.1, ×1,81 à 25.4), sortie rapide ease-in/out (×1,32 à 36.0)",
+   "contenu": "tableau de données du Sankey « User flow »"
+  },
+  {
+   "i": 1,
+   "entree": [
+    50.97,
+    51.4
+   ],
+   "sortie": [
+    55.67,
+    56.0
+   ],
+   "facteur": 1.969,
+   "point_fixe_px": [
+    741,
+    283
+   ],
+   "point_fixe_norm": [
+    0.354,
+    0.194
+   ],
+   "phases": [
+    {
+     "de": 51.4,
+     "a": 55.67,
+     "facteur": 1.969,
+     "point_fixe_px": [
+      741,
+      283
+     ],
+     "contenu": "en-têtes (View At … Is Returning) et premières lignes du modèle ; le titre « / User Page Views » se voit en haut"
+    }
+   ],
+   "courbe": "entrée linéaire ≈ 0,4 s (×1,207 par 0,1 s), sortie ≈ 0,33 s",
+   "contenu": "colonnes du modèle"
+  },
+  {
+   "i": 2,
+   "entree": [
+    102.05,
+    102.3
+   ],
+   "sortie": [
+    114.05,
+    114.4
+   ],
+   "facteur": 1.911,
+   "point_fixe_px": [
+    785,
+    362
+   ],
+   "point_fixe_norm": [
+    0.384,
+    0.287
+   ],
+   "phases": [
+    {
+     "de": 102.3,
+     "a": 114.05,
+     "facteur": 1.911,
+     "point_fixe_px": [
+      785,
+      362
+     ],
+     "contenu": "tableau Referer Path / Page Path / Count (10 lignes) avec le panneau des types à gauche partiellement visible"
+    }
+   ],
+   "courbe": "entrée très rapide ≈ 0,25 s (×1,30 à 102.1, ×1,76 à 102.2), sortie ≈ 0,35 s",
+   "contenu": "tableau issu de la requête"
+  },
+  {
+   "i": 3,
+   "entree": [
+    179.85,
+    180.4
+   ],
+   "sortie": [
+    194.45,
+    195.2
+   ],
+   "facteur": 1.492,
+   "point_fixe_px": [
+    753,
+    622
+   ],
+   "point_fixe_norm": [
+    0.362,
+    0.596
+   ],
+   "phases": [
+    {
+     "de": 180.4,
+     "a": 190.85,
+     "facteur": 1.492,
+     "point_fixe_px": [
+      753,
+      622
+     ],
+     "contenu": "graphique Sankey aligné à gauche (partie basse/centre) ; barre latérale partiellement hors champ"
+    },
+    {
+     "de": 190.85,
+     "a": 191.7,
+     "facteur": "1.492 → 1.907",
+     "point_fixe_px": "[753,622] → [1713,721]",
+     "contenu": "panoramique + zoom progressif vers le noeud /help (bord droit) : pose intermédiaire ×1,56 (1012,649) à 191.0, ×1,72 (1411,691) à 191.3"
+    },
+    {
+     "de": 191.7,
+     "a": 194.45,
+     "facteur": 1.907,
+     "point_fixe_px": [
+      1713,
+      721
+     ],
+     "point_fixe_norm": [
+      1.003,
+      0.714
+     ],
+     "contenu": "noeuds /checkout, /help et /logout à droite (le bord droit de la fenêtre reste en place)"
+    }
+   ],
+   "panoramiques": [
+    [
+     190.85,
+     191.7
+    ]
+   ],
+   "courbe": "entrée ≈ 0,55 s linéaire (+0,077 par 0,1 s) ; sortie 194.45-195.2 (×1,91 → 1)",
+   "contenu": "alignement : Left, puis chute intermédiaire /help"
+  }
+ ],
+ "changements_ecran": [
+  12.4,
+  18.4,
+  23.75,
+  36.95,
+  39.5,
+  73.7,
+  79.4,
+  87.8,
+  89.4,
+  100.85,
+  115.45,
+  120.05,
+  197.5
+ ],
+ "changements_ecran_note": {
+  "0.0-12.4": "Sankey « User flow » au repos (survols 5.75-8.9)",
+  "12.4-18.4": "coupe : « Category to source »",
+  "18.4-23.75": "coupe : retour « User flow »",
+  "23.75-36.95": "tableau Source/Target/Count (zoom 1 24.85-36.15)",
+  "36.95-39.5": "Sankey « User flow »",
+  "39.5-73.7": "coupe : modèle « User Page Views » (zoom 2 50.97-56.0)",
+  "73.7-79.4": "éditeur de requête (Summarize → Visualize)",
+  "79.4-87.8": "graphique en barres",
+  "87.8-89.4": "panneau des types de visualisation",
+  "89.4-100.85": "Sankey du modèle (panneau des types ouvert)",
+  "100.85-115.45": "tableau (zoom 3 102.05-114.4)",
+  "115.45-120.05": "Sankey, panneau des types ouvert",
+  "120.05-147.9": "panneau Data (Target, formatage de la valeur)",
+  "147.9-217.88": "panneau Display (couleur d'arêtes, alignement, étiquettes) ; zoom 4 179.85-195.2",
+  "217.88-218.1": "fond seul",
+  "218.1-220.8": "carte de fin : logo Metabase"
+ },
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action : le Sankey « User flow » est déjà affiché, face cam en bas à droite",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 0
+  },
+  {
+   "t": 5.75,
+   "type": "survol",
+   "cible": "Arrivée du curseur au-dessus du graphique (≈ (1075,180) px vidéo), puis survol des arêtes du Sankey « User flow » : Home → Category (6.0-6.45, infobulle « Home → Category / Count 78 »), noeud Category (6.5), arête Category → View (6.75, 88), noeud View (7.0), arête View → Cart (7.25-7.7, 80), arête Cart → Checkout (7.75-8.7, 42), arête Cart → Logout (8.75, 18). Les autres arêtes s'estompent pendant le survol",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 1,
+   "arrivee": 5.75,
+   "survols": [
+    [
+     6.0,
+     "Home → Category",
+     78
+    ],
+    [
+     6.5,
+     "Category (noeud)",
+     88
+    ],
+    [
+     6.75,
+     "Category → View",
+     88
+    ],
+    [
+     7.0,
+     "View (noeud)",
+     null
+    ],
+    [
+     7.25,
+     "View → Cart",
+     80
+    ],
+    [
+     7.75,
+     "Cart → Checkout",
+     42
+    ],
+    [
+     8.75,
+     "Cart → Logout",
+     18
+    ]
+   ],
+   "note": "± 0,25 s ; seul le survol compte, le curseur ne clique pas"
+  },
+  {
+   "t": 9.0,
+   "type": "attente",
+   "cible": "Le curseur remonte et reste immobile vers le titre (≈ (1075,180) px), graphique entier de nouveau visible",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 2,
+   "arrivee": 9.0
+  },
+  {
+   "t": 12.4,
+   "type": "coupe",
+   "cible": "Coupe franche (montage) vers la question « Category to source »",
+   "ecran": "Question enregistrée « Category to source », Sankey 4 → 5 noeuds : à gauche Widget, Gadget, Gizmo, Doohickey ; à droite Facebook, Organic, Google, Twitter, Affiliate ; « Showing 20 rows »",
+   "phrase": 3,
+   "note": "pas de curseur visible de 12.4 à 18.3"
+  },
+  {
+   "t": 18.4,
+   "type": "coupe",
+   "cible": "Coupe franche (montage) retour au Sankey « User flow », tel qu'au début",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 4
+  },
+  {
+   "t": 19.0,
+   "type": "survol",
+   "cible": "Arrivée du curseur en haut, puis survol de l'arête View → Cart (infobulle « View → Cart / Count 80 »), tenu de 19.5 à 21.9",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 4,
+   "arrivee": 19.0,
+   "survol_arete": 19.5,
+   "fin_survol": 21.95
+  },
+  {
+   "t": 22.1,
+   "type": "survol",
+   "cible": "Arête Login → Cart (infobulle « Login → Cart / Count 30 », 22.25) puis le curseur descend vers l'icône tableau du bas",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 5,
+   "arrivee": 22.25
+  },
+  {
+   "t": 23.4,
+   "type": "survol",
+   "cible": "Icône « tableau » (à gauche de l'icône Sankey, bas centre, ≈ (910,942) px) : curseur main",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 5,
+   "arrivee": 23.4
+  },
+  {
+   "t": 23.75,
+   "type": "clic",
+   "cible": "Icône « tableau » de la bascule du bas (ouvre les données du Sankey)",
+   "ecran": "Tableau Source / Target / Count, 10 lignes (voir objets_existants) ; le zoom 1 démarre à 24.85",
+   "phrase": 5,
+   "arrivee": 23.4,
+   "clic": 23.75
+  },
+  {
+   "t": 25.4,
+   "type": "survol",
+   "cible": "Zoom 1 en cours ; le curseur va se poser sur la dernière ligne du tableau : cellule « View » (≈ 26.0-29.4, surlignage de la cellule) puis cellule « Cart » (≈ 29.5-35.8, ligne View / Cart / 80)",
+   "ecran": "Tableau Source / Target / Count zoomé ×1,81",
+   "phrase": 6,
+   "arrivee": 25.9,
+   "survols": [
+    [
+     26.0,
+     "cellule View (dernière ligne)"
+    ],
+    [
+     29.5,
+     "cellule Cart (dernière ligne)"
+    ]
+   ],
+   "note": "± 0,3 s ; le curseur reste immobile sur « Cart » de ≈ 30 à 35.8"
+  },
+  {
+   "t": 36.5,
+   "type": "survol",
+   "cible": "Icône « Sankey » (droite de la bascule du bas, ≈ (938,942) px)",
+   "ecran": "Tableau (après sortie du zoom 1 à 36.15)",
+   "phrase": 6,
+   "arrivee": 36.85
+  },
+  {
+   "t": 36.95,
+   "type": "clic",
+   "cible": "Icône « Sankey » de la bascule du bas (retour au graphique)",
+   "ecran": "Question enregistrée « User flow » (collection « Our analytics »), Sankey, bas : bascule table/graphique",
+   "phrase": 7,
+   "arrivee": 36.85,
+   "clic": 36.95
+  },
+  {
+   "t": 39.5,
+   "type": "coupe",
+   "cible": "Coupe franche (montage) vers la page du modèle « User Page Views » : tableau de 506 lignes (Our analytics / User Page Views, icône modèle). Le curseur main reste sur la bascule du bas (≈ (925,942)), icône tableau active",
+   "ecran": "Modèle « User Page Views » en tableau (506 lignes)",
+   "phrase": 8,
+   "note": "rien d'autre ne bouge jusqu'à 50.9 ; la voix décrit les données"
+  },
+  {
+   "t": 50.97,
+   "type": "zoom",
+   "cible": "Zoom 2 (×1,97) sur les en-têtes de colonnes et les premières lignes du tableau",
+   "ecran": "Modèle « User Page Views » en tableau (506 lignes) zoomé",
+   "phrase": 9,
+   "fin": 56.0
+  },
+  {
+   "t": 56.6,
+   "type": "survol",
+   "cible": "Le curseur monte vers le tableau (arrive à droite des lignes ≈ 56.8)",
+   "ecran": "Modèle « User Page Views » en tableau (506 lignes)",
+   "phrase": 9,
+   "arrivee": 56.8
+  },
+  {
+   "t": 57.6,
+   "type": "survol",
+   "cible": "En-tête de colonne « Referer Path » (survol 57.7-59.4) : popover d'infos de colonne (« No description », « Category », « N distinct values », liste « /cart, /category, /checkout, /home, /login, /search… », 58.8-59.3)",
+   "ecran": "Modèle « User Page Views » en tableau (506 lignes)",
+   "phrase": 10,
+   "arrivee": 57.7,
+   "popover": [
+    58.7,
+    59.4
+   ],
+   "note": "le popover est flou (chargement) à 58.8-59.2"
+  },
+  {
+   "t": 59.6,
+   "type": "survol",
+   "cible": "Curseur main sur les cellules des colonnes « Page Path » et « Referer Path », une ligne à la fois (59.6-72.0) : ligne surlignée en bleu clair sous le curseur. Passages : 59.6-60.2 (ligne 11), 60.4-61.0, 61.2, 61.6-62.4 (lignes basses), 62.8-63.2 (colonne Page Path), 63.6 (en-tête Page Path), 64.0 (ligne 2), 64.5-72.0 (ligne 13 environ, colonne « Page Path »/« Referer Path »)",
+   "ecran": "Modèle « User Page Views » en tableau (506 lignes)",
+   "phrase": 11,
+   "arrivee": 59.6,
+   "note": "déplacements illustratifs ; le principal peut survoler quelques lignes dans les colonnes Page Path / Referer Path au rythme de la voix"
+  },
+  {
+   "t": 72.2,
+   "type": "survol",
+   "cible": "Le curseur monte vers « Show Editor » (en-tête, ≈ (1449,191) px)",
+   "ecran": "Modèle « User Page Views » en tableau (506 lignes)",
+   "phrase": 13,
+   "arrivee": 73.3
+  },
+  {
+   "t": 73.7,
+   "type": "clic",
+   "cible": "Bouton « Show Editor » de l'en-tête (≈ (1449,191) px)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views » : source « User Page Views » (pastille bleue avec icône modèle et chevron), icônes Filter / Summarize / Join data / Custom column / Sort / Row limit, bouton bleu « Visualize »",
+   "phrase": 13,
+   "arrivee": 73.3,
+   "clic": 73.7,
+   "note": "en-tête devenu « Our analytics / User Page Views » (titre = nom du modèle)"
+  },
+  {
+   "t": 74.4,
+   "type": "survol",
+   "cible": "Bouton « Summarize » de la rangée du notebook (≈ (375,384) px)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views »",
+   "phrase": 13,
+   "arrivee": 74.4
+  },
+  {
+   "t": 74.7,
+   "type": "clic",
+   "cible": "« Summarize » : ajoute l'étape Summarize et ouvre aussitôt le sélecteur « Pick a function or metric » (recherche « Find… », groupe « Basic functions » : Count of rows, Sum of …, Average of …, Number of distinct values of …, Cumulative sum of …, Cumulative count of rows, Standard deviation of …, Minimum of …, Maximum of …, puis « Custom Expression »)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views » : étape Summarize avec « Pick a function or metric » ouvert",
+   "phrase": 13,
+   "arrivee": 74.4,
+   "clic": 74.7
+  },
+  {
+   "t": 75.5,
+   "type": "clic",
+   "cible": "« Count of rows » dans la liste (la liste s'ouvre sous « Pick a function or metric »)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views » : chip verte « Count »",
+   "phrase": 13,
+   "arrivee": 75.1,
+   "clic": 75.5
+  },
+  {
+   "t": 76.1,
+   "type": "clic",
+   "cible": "Champ « Pick a column to group by » (à droite de « by »)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views » : liste de colonnes « User Page Views » : ID, View At, Page Path, Referer Path, Os, Time Engaged, Location, Is Returning",
+   "phrase": 13,
+   "arrivee": 75.8,
+   "clic": 76.1
+  },
+  {
+   "t": 77.2,
+   "type": "clic",
+   "cible": "Colonne « Referer Path » (4ᵉ élément de la liste) ; le curseur passe d'abord sur « Page Path » (76.7) puis descend",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views » : chip « Referer Path » (titre devient « Count by Referer Path »)",
+   "phrase": 13,
+   "arrivee": 76.95,
+   "clic": 77.2
+  },
+  {
+   "t": 77.7,
+   "type": "clic",
+   "cible": "Bouton « + » à droite de la chip « Referer Path » (ajoute un second regroupement ; la liste de colonnes s'ouvre)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views »",
+   "phrase": 13,
+   "arrivee": 77.55,
+   "clic": 77.7
+  },
+  {
+   "t": 78.45,
+   "type": "clic",
+   "cible": "Colonne « Page Path » (3ᵉ élément de la liste ; le curseur arrive par le haut de la liste)",
+   "ecran": "Éditeur de requête (notebook) sur le modèle « User Page Views » : chips « Referer Path × » « Page Path × » ; titre « Count by Referer Path and Page Path »",
+   "phrase": 13,
+   "arrivee": 78.2,
+   "clic": 78.45
+  },
+  {
+   "t": 79.1,
+   "type": "clic",
+   "cible": "Bouton bleu « Visualize » (≈ (332,460) px, sous la rangée Filter / Summarize ; spinner pendant le chargement)",
+   "ecran": "Graphique en barres par défaut (79.4) : axe X « Referer Path » (/view, /search, /login, /home, /checkout, /category, /cart), légende « Page Path » (/cart, /view, /category, /search, /logout, /checkout, /help), axe Y « Count » 0-100",
+   "phrase": 14,
+   "arrivee": 78.9,
+   "clic": 79.1
+  },
+  {
+   "t": 79.6,
+   "type": "attente",
+   "cible": "Le curseur (flèche) reste à gauche de la première barre, ≈ (1195,310), de 79.4 à 87.2 ; la voix explique",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée) : graphique en barres",
+   "phrase": 14
+  },
+  {
+   "t": 87.4,
+   "type": "survol",
+   "cible": "Bouton « Visualization » (bas gauche, ≈ (280,942) px)",
+   "ecran": "Graphique en barres",
+   "phrase": 14,
+   "arrivee": 87.45
+  },
+  {
+   "t": 87.65,
+   "type": "clic",
+   "cible": "Bouton « Visualization » (ouvre le panneau des types de visualisation à gauche, bouton bleu « Done » en bas)",
+   "ecran": "Panneau : Table, Bar (sélectionné), Line, Pie ; Row, Area, Combo, Pivot Table ; Detail, Map, Scatter, Waterfall ; Sankey ; OTHER CHARTS : Number, Trend, Gauge, Progress, Funnel",
+   "phrase": 14,
+   "arrivee": 87.45,
+   "clic": 87.65
+  },
+  {
+   "t": 88.2,
+   "type": "survol",
+   "cible": "Le curseur (main) se promène dans le panneau (88.2-88.5 vers Trend / Number) puis descend vers l'icône « Sankey » (88.6-88.9)",
+   "ecran": "Panneau des types de visualisation",
+   "phrase": 14,
+   "arrivee": 88.8
+  },
+  {
+   "t": 89.2,
+   "type": "clic",
+   "cible": "Icône « Sankey » (4ᵉ rangée, première icône, ≈ (260,480) px ; icône engrenage visible au survol)",
+   "ecran": "Sankey : Sankey (89.4) avec le panneau des types encore ouvert",
+   "phrase": 14,
+   "arrivee": 88.8,
+   "clic": 89.2
+  },
+  {
+   "t": 90.0,
+   "type": "attente",
+   "cible": "Le curseur reste sur l'icône Sankey (main) jusqu'à 93.2",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), panneau des types ouvert",
+   "phrase": 15
+  },
+  {
+   "t": 93.5,
+   "type": "survol",
+   "cible": "Survol de l'arête /home → /category (infobulle « /home → /category / Count 78 »)",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), panneau des types ouvert",
+   "phrase": 16,
+   "arrivee": 93.5
+  },
+  {
+   "t": 94.0,
+   "type": "survol",
+   "cible": "Survol de l'arête /cart → /checkout (infobulle « /cart → /checkout / Count 42 »), tenu jusqu'à 99.9 ; le curseur (main) est posé sur le noeud /cart, à ≈ (745,610) px dans la fenêtre",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), panneau des types ouvert",
+   "phrase": 17,
+   "arrivee": 94.0,
+   "fin_survol": 99.9
+  },
+  {
+   "t": 100.0,
+   "type": "survol",
+   "cible": "Arête /category → /view (infobulle « Count 88 ») qui passe, puis le curseur redescend vers la bascule du bas (arrive à 100.6)",
+   "ecran": "Sankey",
+   "phrase": 17,
+   "arrivee": 100.6
+  },
+  {
+   "t": 100.85,
+   "type": "clic",
+   "cible": "Icône « tableau » de la bascule du bas avec la barre latérale ouverte (≈ (1070,942) px)",
+   "ecran": "Tableau Referer Path / Page Path / Count, 10 lignes ; zoom 3 (×1,91) de 102.05 à 114.4",
+   "phrase": 17,
+   "arrivee": 100.7,
+   "clic": 100.85
+  },
+  {
+   "t": 102.3,
+   "type": "survol",
+   "cible": "Curseur sur la ligne « /cart | /checkout | 42 » (cellule « /cart », ligne surlignée en bleu clair), immobile de ≈ 102.4 à 114.7",
+   "ecran": "Tableau zoomé ×1,91",
+   "phrase": 17,
+   "arrivee": 102.4,
+   "note": "le curseur est dans le zoom ; ligne n°8 (de haut en bas) du tableau"
+  },
+  {
+   "t": 114.7,
+   "type": "survol",
+   "cible": "Le curseur quitte la ligne et va vers l'icône Sankey (≈ (1098,942) px)",
+   "ecran": "Tableau",
+   "phrase": 19,
+   "arrivee": 115.15
+  },
+  {
+   "t": 115.45,
+   "type": "clic",
+   "cible": "Icône « Sankey » de la bascule du bas (barre latérale ouverte)",
+   "ecran": "Sankey avec panneau des types",
+   "phrase": 19,
+   "arrivee": 115.15,
+   "clic": 115.45
+  },
+  {
+   "t": 119.6,
+   "type": "survol",
+   "cible": "Engrenage à droite du bouton « Visualization » (bas gauche, barre latérale : ≈ (648,942) px)",
+   "ecran": "Sankey + panneau des types",
+   "phrase": 20,
+   "arrivee": 119.65
+  },
+  {
+   "t": 120.05,
+   "type": "clic",
+   "cible": "Engrenage « réglages de la visualisation » (à droite du bouton « Visualization »)",
+   "ecran": "Panneau « Data / Display » : onglet Data actif : Source = « Referer Path », Target = « Page Path », Value = « Count » (avec « … » à droite) ; bouton « Done »",
+   "phrase": 20,
+   "arrivee": 119.65,
+   "clic": 120.05
+  },
+  {
+   "t": 121.1,
+   "type": "survol",
+   "cible": "Le curseur (main) se promène vers le champ Target (≈ (362,330) px)",
+   "ecran": "Onglet Data",
+   "phrase": 20,
+   "arrivee": 121.5
+  },
+  {
+   "t": 121.8,
+   "type": "clic",
+   "cible": "Menu déroulant « Target » (« Page Path ») : liste « Referer Path » / « Page Path » (coché, surligné bleu) ; ouvert de 122.0 à 124.2, aucune sélection",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte : onglet Data",
+   "phrase": 20,
+   "arrivee": 121.5,
+   "clic": 121.8,
+   "note": "la liste se ferme à ≈ 124.2 sans changement (Échap ou clic ailleurs)"
+  },
+  {
+   "t": 124.9,
+   "type": "survol",
+   "cible": "Le curseur descend vers le champ « Value » (≈ (362,440) px)",
+   "ecran": "Onglet Data",
+   "phrase": 21,
+   "arrivee": 125.9
+  },
+  {
+   "t": 126.9,
+   "type": "clic",
+   "cible": "Les trois points « … » à droite du champ Value (« Count ») : popover de formatage",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte : popover « Style / Separator style / Number of decimal places / Multiply by a number / Add a prefix / Add a suffix » (127.0)",
+   "phrase": 21,
+   "arrivee": 126.5,
+   "clic": 126.9
+  },
+  {
+   "t": 128.9,
+   "type": "clic",
+   "cible": "Menu « Style » (valeur « Normal ») : liste « Normal ✓ », « Percent », « Scientific », « Currency » (ouverte 129.0-130.5)",
+   "ecran": "Popover de formatage",
+   "phrase": 22,
+   "arrivee": 128.6,
+   "clic": 128.9,
+   "note": "aucune sélection : Style reste « Normal » ; ≈ 130.5 la liste se ferme"
+  },
+  {
+   "t": 131.45,
+   "type": "clic",
+   "cible": "Champ « Add a suffix » (le curseur passe d'abord sur « Add a prefix » à 131.4 puis descend)",
+   "ecran": "Popover de formatage",
+   "phrase": 22,
+   "arrivee": 131.2,
+   "clic": 131.45
+  },
+  {
+   "t": 132.3,
+   "type": "saisie",
+   "cible": "Saisie « visits » dans « Add a suffix » (caret à 132.1 ; « v » 132.4 ; « visits » complet à 132.9)",
+   "ecran": "Popover de formatage : suffixe « visits »",
+   "phrase": 22,
+   "debut": 132.3,
+   "fin": 132.9,
+   "texte": "visits",
+   "note": "les infobulles suivantes affichent « 88 visits » : probablement suffixe « ␣visits » (avec espace)"
+  },
+  {
+   "t": 133.75,
+   "type": "clic",
+   "cible": "Clic dans le vide à gauche du graphique (≈ (240,720) px) pour fermer le popover (le curseur est à (30,575) tuile ≈ (290,760) px)",
+   "ecran": "Sankey, popover fermé",
+   "phrase": 23,
+   "arrivee": 133.5,
+   "clic": 133.75
+  },
+  {
+   "t": 134.3,
+   "type": "survol",
+   "cible": "Survol des arêtes /home → /category (tooltip « Count 78 visits », 134.3-136.2) puis noeud/arête d'un autre bloc (136.7, tooltip « … visits »)",
+   "ecran": "Sankey, onglet Data",
+   "phrase": 23,
+   "arrivee": 134.3,
+   "note": "le suffixe « visits » est visible dans les infobulles"
+  },
+  {
+   "t": 137.1,
+   "type": "attente",
+   "cible": "Le curseur repose à gauche (≈ (230,730) px, zone vide de la barre latérale) de 137.1 à 146.5",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte",
+   "phrase": 24
+  },
+  {
+   "t": 146.7,
+   "type": "survol",
+   "cible": "Le curseur monte vers l'onglet « Display » (≈ (436,237) px)",
+   "ecran": "Barre latérale",
+   "phrase": 25,
+   "arrivee": 147.5
+  },
+  {
+   "t": 147.9,
+   "type": "clic",
+   "cible": "Onglet « Display » de la barre latérale",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte : onglet Display : Align = Left, Show edge labels (interrupteur éteint), Edge color : Gray / Source (sélectionné) / Target",
+   "phrase": 25,
+   "arrivee": 147.5,
+   "clic": 147.9
+  },
+  {
+   "t": 152.4,
+   "type": "survol",
+   "cible": "Le curseur va sur le graphique : arête /home → /category (infobulle 152.6-153.2), noeud /category → /view (153.4), /home → /category (153.9), /search → /view (154.3-154.9), de nouveau /home (155.1-155.7) ; puis repose en haut (155.9-157.0)",
+   "ecran": "Sankey, couleur d'arêtes = Source (par défaut)",
+   "phrase": 26,
+   "arrivee": 152.6
+  },
+  {
+   "t": 157.3,
+   "type": "survol",
+   "cible": "Le curseur revient vers le groupe de boutons « Edge color » : arrive sur « Target » (≈ (446,439) px) à 157.7",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte : Display",
+   "phrase": 27,
+   "arrivee": 157.7
+  },
+  {
+   "t": 158.2,
+   "type": "clic",
+   "cible": "Bouton « Target » du groupe Edge color",
+   "ecran": "Sankey : arêtes colorées selon la cible (158.3)",
+   "phrase": 27,
+   "arrivee": 157.7,
+   "clic": 158.2
+  },
+  {
+   "t": 159.5,
+   "type": "survol",
+   "cible": "Survol du noeud/arête /home (infobulle « /home / Count … visits », 159.9-161.8) pour montrer la répartition",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte, arêtes colorées par la cible",
+   "phrase": 27,
+   "arrivee": 159.9,
+   "fin_survol": 161.9
+  },
+  {
+   "t": 162.3,
+   "type": "survol",
+   "cible": "Retour sur le groupe Edge color : passe sur « Source » (162.5), puis « Gray » (arrive 162.9)",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte, arêtes par cible",
+   "phrase": 28,
+   "arrivee": 162.9
+  },
+  {
+   "t": 163.9,
+   "type": "clic",
+   "cible": "Bouton « Gray » (≈ (274,439) px)",
+   "ecran": "Sankey : toutes les arêtes grises (#e0e0e3 environ) (164.1)",
+   "phrase": 28,
+   "arrivee": 162.9,
+   "clic": 163.9
+  },
+  {
+   "t": 168.5,
+   "type": "attente",
+   "cible": "Le curseur quitte le panneau (≈ (80,500) px puis (470,720)) : aucune action ; la voix parle d'alignement",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte, arêtes grises",
+   "phrase": 29
+  },
+  {
+   "t": 172.8,
+   "type": "survol",
+   "cible": "Survol de l'arête /login → /cart (tooltip « /login → /cart / Count 30 visits », 173.0-173.6) puis Cart → Help (174.0), puis noeud /help (175.0, « Count 25 visits »)",
+   "ecran": "Sankey Left, arêtes grises",
+   "phrase": 30,
+   "arrivee": 173.0
+  },
+  {
+   "t": 175.6,
+   "type": "attente",
+   "cible": "Le curseur sort vers le bas droite (176-177), puis remonte au panneau ; arrive sur « Align » à 178.5 (main)",
+   "ecran": "Sankey Left",
+   "phrase": 31,
+   "arrivee": 178.5
+  },
+  {
+   "t": 179.85,
+   "type": "zoom",
+   "cible": "Zoom 4 (×1,49, point fixe (753,622)) sur le graphique aligné à gauche ; à 190.85-191.7 panoramique + zoom (×1,91, point fixe (1713,721)) vers /help ; sortie 194.45-195.2",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte, Left, arêtes grises",
+   "phrase": 32,
+   "fin": 195.2,
+   "note": "la voix : « see how easy it is to locate this intermediate drop-off »"
+  },
+  {
+   "t": 195.9,
+   "type": "clic",
+   "cible": "Menu « Align » (« Left ») : liste « Left ✓ », « Right », « Justify »",
+   "ecran": "Barre latérale Display, liste ouverte",
+   "phrase": 34,
+   "arrivee": 195.7,
+   "clic": 195.9
+  },
+  {
+   "t": 197.1,
+   "type": "clic",
+   "cible": "Option « Right » (survolée dès 196.5)",
+   "ecran": "Sankey aligné à droite (nœuds de sortie à droite ; /login se décale en colonne juste avant /cart, /help au bord droit), 197.5",
+   "phrase": 34,
+   "arrivee": 196.6,
+   "clic": 197.1
+  },
+  {
+   "t": 198.7,
+   "type": "survol",
+   "cible": "Survol du noeud /login (infobulle « /login / Count 30 visits », 198.7-199.5) puis noeud /cart (199.9-200.9, infobulle « Count … visits »)",
+   "ecran": "Sankey Right",
+   "phrase": 35,
+   "arrivee": 198.7
+  },
+  {
+   "t": 201.3,
+   "type": "clic",
+   "cible": "Menu « Align » (« Right ») de nouveau ouvert",
+   "ecran": "Liste ouverte (Left, Right ✓, Justify)",
+   "phrase": 36,
+   "arrivee": 201.2,
+   "clic": 201.3
+  },
+  {
+   "t": 202.7,
+   "type": "clic",
+   "cible": "Option « Justify »",
+   "ecran": "Sankey Justify (/login en première colonne, /help au bord droit), 203.0",
+   "phrase": 36,
+   "arrivee": 202.2,
+   "clic": 202.7
+  },
+  {
+   "t": 205.0,
+   "type": "attente",
+   "cible": "Le curseur sort à gauche (≈ (240,740)), aucune action",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte, Justify",
+   "phrase": 36
+  },
+  {
+   "t": 208.7,
+   "type": "survol",
+   "cible": "Interrupteur « Show edge labels » (≈ (466,370) px)",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte",
+   "phrase": 37,
+   "arrivee": 208.7
+  },
+  {
+   "t": 209.1,
+   "type": "clic",
+   "cible": "Interrupteur « Show edge labels » (allumé, bleu)",
+   "ecran": "Étiquettes d'arêtes visibles (« 78 visits », « 88 visits »…) ; apparaît « Auto formatting » : Auto (sélectionné) / Compact / Full ; Edge color descend d'une ligne",
+   "phrase": 37,
+   "arrivee": 208.7,
+   "clic": 209.1
+  },
+  {
+   "t": 210.7,
+   "type": "attente",
+   "cible": "Le curseur (main) reste sur l'interrupteur puis disparaît (≈ 211) ; Sankey avec étiquettes de 209.2 à 217.85",
+   "ecran": "Sankey « Count by Referer Path and Page Path » (question non enregistrée), barre latérale de réglages ouverte, Justify, étiquettes",
+   "phrase": 38
+  },
+  {
+   "t": 217.73,
+   "type": "fin",
+   "cible": "Plus de face cam (217.73) ; plus de fenêtre (217.88) ; fond seul 217.9-218.1 ; logo Metabase animé de 218.1 (voir hors_metabase.carte_fin)",
+   "ecran": "Carte de fin",
+   "phrase": 39
+  }
+ ],
+ "phrases_detail": [
+  {
+   "i": 0,
+   "t": 0.0,
+   "fin": 1.8,
+   "ecran": "Sankey « User flow », face cam",
+   "action": "aucune"
+  },
+  {
+   "i": 1,
+   "t": 2.84,
+   "fin": 6.18,
+   "ecran": "Sankey « User flow »",
+   "action": "aucune ; curseur arrive à 5.75"
+  },
+  {
+   "i": 2,
+   "t": 7.04,
+   "fin": 10.74,
+   "ecran": "Sankey « User flow »",
+   "action": "survols des arêtes 6.0-8.9, curseur au repos à 9.0"
+  },
+  {
+   "i": 3,
+   "t": 11.72,
+   "fin": 14.98,
+   "ecran": "« Category to source » (coupe à 12.4)",
+   "action": "coupe 12.4"
+  },
+  {
+   "i": 4,
+   "t": 16.56,
+   "fin": 20.32,
+   "ecran": "« Category to source » puis « User flow » (coupe 18.4)",
+   "action": "coupe 18.4 ; survol View → Cart dès 19.5"
+  },
+  {
+   "i": 5,
+   "t": 20.96,
+   "fin": 29.86,
+   "ecran": "« User flow » puis tableau (23.75), zoom 1 dès 24.85",
+   "action": "survol View → Cart 19.5-21.9, Login → Cart 22.25, clic icône tableau 23.75, zoom 1 (24.85-25.4), survols de cellules"
+  },
+  {
+   "i": 6,
+   "t": 30.6,
+   "fin": 37.4,
+   "ecran": "tableau zoomé puis « User flow »",
+   "action": "curseur immobile sur « Cart » ; sortie du zoom 35.93-36.15 ; clic icône Sankey 36.95"
+  },
+  {
+   "i": 7,
+   "t": 38.06,
+   "fin": 39.66,
+   "ecran": "« User flow » puis modèle « User Page Views » (coupe 39.5)",
+   "action": "coupe 39.5"
+  },
+  {
+   "i": 8,
+   "t": 40.6,
+   "fin": 47.92,
+   "ecran": "modèle « User Page Views » (506 lignes)",
+   "action": "aucune (curseur immobile sur la bascule)"
+  },
+  {
+   "i": 9,
+   "t": 48.6,
+   "fin": 55.82,
+   "ecran": "modèle ; zoom 2 de 50.97 à 56.0",
+   "action": "zoom 2 sur les colonnes"
+  },
+  {
+   "i": 10,
+   "t": 57.06,
+   "fin": 63.72,
+   "ecran": "modèle",
+   "action": "survol en-tête « Referer Path » 57.7-59.4 (popover), cellules 59.6-63.7"
+  },
+  {
+   "i": 11,
+   "t": 64.18,
+   "fin": 69.62,
+   "ecran": "modèle",
+   "action": "survol de cellules (colonnes Page Path / Referer Path)"
+  },
+  {
+   "i": 12,
+   "t": 70.02,
+   "fin": 72.12,
+   "ecran": "modèle",
+   "action": "curseur sur une ligne ; remonte à 72.2"
+  },
+  {
+   "i": 13,
+   "t": 72.82,
+   "fin": 77.78,
+   "ecran": "tableau puis éditeur",
+   "action": "Show Editor 73.7 ; Summarize 74.7 ; Count of rows 75.5 ; Pick a column 76.1 ; Referer Path 77.2 ; « + » 77.7 ; Page Path 78.45 (Visualize 79.1)"
+  },
+  {
+   "i": 14,
+   "t": 79.86,
+   "fin": 89.12,
+   "ecran": "barres puis panneau types",
+   "action": "Visualization 87.65 ; Sankey 89.2"
+  },
+  {
+   "i": 15,
+   "t": 90.7,
+   "fin": 91.76,
+   "ecran": "Sankey + panneau types",
+   "action": "aucune"
+  },
+  {
+   "i": 16,
+   "t": 92.52,
+   "fin": 93.34,
+   "ecran": "Sankey",
+   "action": "aucune (survol à 93.5)"
+  },
+  {
+   "i": 17,
+   "t": 93.48,
+   "fin": 103.08,
+   "ecran": "Sankey puis tableau zoom 3 (102.05)",
+   "action": "survol /cart → /checkout 94.0-99.9 ; clic icône tableau 100.85 ; zoom 3 ; curseur sur ligne /cart | /checkout"
+  },
+  {
+   "i": 18,
+   "t": 104.14,
+   "fin": 108.46,
+   "ecran": "tableau zoomé",
+   "action": "curseur immobile"
+  },
+  {
+   "i": 19,
+   "t": 108.76,
+   "fin": 116.66,
+   "ecran": "tableau zoomé puis Sankey",
+   "action": "sortie du zoom 114.05-114.4 ; clic icône Sankey 115.45"
+  },
+  {
+   "i": 20,
+   "t": 118.02,
+   "fin": 123.88,
+   "ecran": "Sankey ; panneau Data",
+   "action": "clic engrenage 120.05 ; menu Target 121.8 (ouvre sans choisir)"
+  },
+  {
+   "i": 21,
+   "t": 124.66,
+   "fin": 127.7,
+   "ecran": "onglet Data",
+   "action": "clic « … » du champ Value 126.9"
+  },
+  {
+   "i": 22,
+   "t": 127.7,
+   "fin": 132.54,
+   "ecran": "popover de formatage",
+   "action": "menu Style 128.9 (liste ouverte), champ suffixe 131.45, saisie « visits » 132.3-132.9"
+  },
+  {
+   "i": 23,
+   "t": 133.74,
+   "fin": 135.28,
+   "ecran": "Sankey",
+   "action": "clic hors popover 133.75 ; survols avec infobulles « visits » 134.3-136.7"
+  },
+  {
+   "i": 24,
+   "t": 136.98,
+   "fin": 143.34,
+   "ecran": "Sankey, onglet Data",
+   "action": "curseur au repos"
+  },
+  {
+   "i": 25,
+   "t": 144.22,
+   "fin": 148.18,
+   "ecran": "Data puis Display",
+   "action": "clic onglet Display 147.9"
+  },
+  {
+   "i": 26,
+   "t": 148.76,
+   "fin": 153.9,
+   "ecran": "Display, Edge color = Source",
+   "action": "survols des arêtes 152.6-155.7"
+  },
+  {
+   "i": 27,
+   "t": 153.9,
+   "fin": 160.76,
+   "ecran": "Display",
+   "action": "clic « Target » 158.2 ; survol noeud /home 159.9-161.8"
+  },
+  {
+   "i": 28,
+   "t": 161.98,
+   "fin": 166.36,
+   "ecran": "Display",
+   "action": "clic « Gray » 163.9"
+  },
+  {
+   "i": 29,
+   "t": 168.5,
+   "fin": 170.9,
+   "ecran": "Display, arêtes grises",
+   "action": "aucune"
+  },
+  {
+   "i": 30,
+   "t": 171.46,
+   "fin": 174.94,
+   "ecran": "Display",
+   "action": "survols 173.0-175.0 (Login → Cart, Cart → Help, noeud /help)"
+  },
+  {
+   "i": 31,
+   "t": 175.58,
+   "fin": 181.9,
+   "ecran": "Display ; zoom 4 dès 179.85",
+   "action": "curseur sur Align 178.5 ; zoom 4"
+  },
+  {
+   "i": 32,
+   "t": 181.9,
+   "fin": 190.42,
+   "ecran": "zoom 4",
+   "action": "aucune"
+  },
+  {
+   "i": 33,
+   "t": 190.58,
+   "fin": 193.6,
+   "ecran": "zoom 4 (panoramique 190.85-191.7 vers /help)",
+   "action": "panoramique"
+  },
+  {
+   "i": 34,
+   "t": 194.82,
+   "fin": 195.98,
+   "ecran": "sortie zoom 194.45-195.2 ; menu Align",
+   "action": "clic Align 195.9"
+  },
+  {
+   "i": 35,
+   "t": 196.2,
+   "fin": 201.14,
+   "ecran": "Sankey Right",
+   "action": "clic Right 197.1 ; survols 198.7-200.9"
+  },
+  {
+   "i": 36,
+   "t": 202.08,
+   "fin": 205.08,
+   "ecran": "Align ouvert puis Justify",
+   "action": "Align 201.3 ; Justify 202.7"
+  },
+  {
+   "i": 37,
+   "t": 206.28,
+   "fin": 208.86,
+   "ecran": "Justify",
+   "action": "curseur arrive sur l'interrupteur 208.7"
+  },
+  {
+   "i": 38,
+   "t": 208.86,
+   "fin": 215.24,
+   "ecran": "Justify + étiquettes",
+   "action": "clic interrupteur 209.1"
+  },
+  {
+   "i": 39,
+   "t": 216.2,
+   "fin": 217.78,
+   "ecran": "Justify + étiquettes (la fenêtre disparaît à 217.88)",
+   "action": "aucune"
+  },
+  {
+   "i": 40,
+   "t": 218.6,
+   "fin": 219.38,
+   "ecran": "carte de fin : logo Metabase",
+   "action": "aucune"
+  }
+ ],
+ "saisies": {
+  "suffixe_valeur": {
+   "contexte": "popover de formatage de la valeur « Count » du Sankey, champ « Add a suffix »",
+   "texte_final": "visits",
+   "debut_frappe": 132.3,
+   "fin_frappe": 132.9,
+   "evenements": [
+    [
+     131.45,
+     "clic dans le champ (focus bleu)"
+    ],
+    [
+     132.1,
+     "caret clignotant"
+    ],
+    [
+     132.4,
+     "« v »"
+    ],
+    [
+     132.9,
+     "« visits » complet"
+    ]
+   ],
+   "effet": "infobulles et étiquettes d'arêtes : « 88 visits », « 30 visits » (de 133.8 à 217.85)"
+  }
+ },
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Question enregistrée « User flow » (collection « Our analytics ») ouverte en mode graphique Sankey, Metabase en anglais (version ≈ 0.5x), thème clair",
+  "description": "Barre d'application : menu hamburger, logo Metabase (points bleus), fil « Our analytics » (icône dossier), champ « Search », bouton bleu « + New », engrenage. En-tête : titre « User flow » (20 px, gris foncé), boutons « Filter », « Summarize », « Show Editor », icônes rafraîchir, partager (flèche sortante), puis signet, info « i », « … ». Pied de fenêtre : bouton « Visualization » + engrenage (bas gauche), bascule tableau / Sankey au centre (icône Sankey active, bleue), à droite « Showing 10 rows » et « ⚡ 29 ms » (coupé par la face cam). Sankey sans étiquette d'arête, étiquettes de noeuds (« Home », « Login », « Category », « Search », « View », « Cart », « Checkout », « Help », « Logout »). Face cam en bas à droite."
+ },
+ "objets_existants": {
+  "a_recreer_par_api": "1) un MODÈLE « User Page Views » (collection racine « Our analytics ») de 506 lignes ; 2) une question enregistrée « User flow » (Sankey, 10 lignes) ; 3) une question enregistrée « Category to source » (Sankey, 20 lignes, base d'exemple). La question « Count by Referer Path and Page Path » (barres puis Sankey) est CRÉÉE pendant la démo, non enregistrée (lien « Save » visible).",
+  "base_modele": "Le modèle est visiblement bâti sur une table de journal de visites (base d'exemple ou base de la démo) ; colonnes dans l'ordre : ID (clé primaire, valeur type « 0562F147-A916-3C78-B7CB-DB8EDD73A11E », affichée en pastille bleue cliquable), View At (TEXTE, format « 2023-12-05 10:48:33 », affiché tel quel, pas de type date : icône T dans le sélecteur), Page Path (catégorie), Referer Path (texte), Os (texte : Linux, macOS, Android OS, Windows, iOS), Time Engaged (entier 26-32, aligné à droite), Location (pays), Is Returning (booléen true/false). Titre du modèle : « User Page Views » ; icône « cube » (modèle) dans l'en-tête et dans la pastille de source de l'éditeur.",
+  "modele_user_page_views": {
+   "lignes": 506,
+   "pied": "« Showing 506 rows » (⚡ 8xx ms)",
+   "tri": "par View At croissant (2023-12-05 → …)",
+   "colonnes": [
+    "ID",
+    "View At",
+    "Page Path",
+    "Referer Path",
+    "Os",
+    "Time Engaged",
+    "Location",
+    "Is Returning"
+   ],
+   "premieres_lignes_vues_au_zoom_2": [
+    [
+     "4-CADE-3B38DBFDFE00",
+     "2023-12-05 10:48:33",
+     "/view",
+     "/search",
+     "Linux",
+     28,
+     "United States",
+     true
+    ],
+    [
+     "DE-1146-8C15521D5FD7",
+     "2023-12-08 23:37:40",
+     "/checkout",
+     "/cart",
+     "macOS",
+     31,
+     "Belgium",
+     false
+    ],
+    [
+     "6-7B73-172BEE239DE1",
+     "2023-12-10 5:45:28",
+     "/view",
+     "/search",
+     "Android OS",
+     30,
+     "Costa Rica",
+     true
+    ],
+    [
+     "1-BE3B-13F4B8BAD951",
+     "2023-12-21 2:29:28",
+     "/cart",
+     "/view",
+     "macOS",
+     31,
+     "Spain",
+     false
+    ],
+    [
+     "4D-C3CB-25E7A1F57C57",
+     "2023-12-24 0:01:00",
+     "/cart",
+     "/view",
+     "Windows",
+     30,
+     "China",
+     false
+    ],
+    [
+     "1A-3690-396D0E23247D",
+     "2023-12-24 6:39:56",
+     "/view",
+     "/category",
+     "Linux",
+     30,
+     "Pakistan",
+     true
+    ],
+    [
+     "5-C3CA-0DB412494F03",
+     "2023-12-26 6:48:59",
+     "/cart",
+     "/view",
+     "iOS",
+     31,
+     "Costa Rica",
+     false
+    ],
+    [
+     "C-09FD-9A5E8E94F194",
+     "2023-12-28 21:20:53",
+     "/search",
+     "/home",
+     "macOS",
+     30,
+     "Mexico",
+     false
+    ],
+    [
+     "5-41DA-F18022341D5A",
+     "2023-12-28 7:03:38",
+     "/cart",
+     "/view",
+     "Android OS",
+     32,
+     "France",
+     false
+    ],
+    [
+     "3-94A8-DF9A079843E5",
+     "2024-01-02 21:47:25",
+     "/cart",
+     "/view",
+     "Windows",
+     31,
+     "United Kingdom",
+     true
+    ],
+    [
+     "D-AAA3-58C38FE7EE12",
+     "2024-01-03 16:10:06",
+     "/category",
+     "/home",
+     "Windows",
+     31,
+     "India",
+     false
+    ],
+    [
+     "7-C23E-BEA3A8129E67",
+     "2024-01-03 7:58:54",
+     "/help",
+     "/cart",
+     "macOS",
+     29,
+     "Pakistan",
+     false
+    ],
+    [
+     "F-C719-BF323B10BAAC",
+     "2024-01-03 9:48:47",
+     "/view",
+     "/search",
+     "Linux",
+     29,
+     "Vietnam",
+     false
+    ],
+    [
+     "E-C679-5927563CBD17",
+     "2024-01-05 9:43:51",
+     "/cart",
+     "/view",
+     "macOS",
+     26,
+     "Indonesia",
+     false
+    ]
+   ],
+   "note_ids": "les ID visibles sont tronqués à gauche (4 premiers caractères hors champ au zoom) ; format UUID en MAJUSCULES sans accolades ; dernière ligne visible au repos : 0562F147-A916-3C78-B7CB-DB8EDD73A11E | 2024-01-17 0:58:42 | /view | /category | Windows | 29 | United States | false",
+   "regle_des_chemins": "seules 10 paires (Referer Path → Page Path) existent, aucune boucle ; les 506 lignes se répartissent exactement selon les comptes du Sankey ci-dessous (somme 506)",
+   "paires_et_comptes": [
+    [
+     "/view",
+     "/cart",
+     80
+    ],
+    [
+     "/search",
+     "/view",
+     63
+    ],
+    [
+     "/login",
+     "/cart",
+     30
+    ],
+    [
+     "/home",
+     "/category",
+     78
+    ],
+    [
+     "/home",
+     "/search",
+     55
+    ],
+    [
+     "/checkout",
+     "/logout",
+     27
+    ],
+    [
+     "/category",
+     "/view",
+     88
+    ],
+    [
+     "/cart",
+     "/checkout",
+     42
+    ],
+    [
+     "/cart",
+     "/help",
+     25
+    ],
+    [
+     "/cart",
+     "/logout",
+     18
+    ]
+   ]
+  },
+  "question_user_flow": {
+   "nom": "User flow",
+   "collection": "Our analytics",
+   "affichage": "sankey",
+   "lignes": 10,
+   "colonnes": [
+    "Source",
+    "Target",
+    "Count"
+   ],
+   "valeurs_affichees_en_tableau_dans_cet_ordre": [
+    [
+     "Category",
+     "View",
+     88
+    ],
+    [
+     "Search",
+     "View",
+     63
+    ],
+    [
+     "Home",
+     "Search",
+     55
+    ],
+    [
+     "Cart",
+     "Logout",
+     18
+    ],
+    [
+     "Checkout",
+     "Logout",
+     27
+    ],
+    [
+     "Cart",
+     "Help",
+     25
+    ],
+    [
+     "Cart",
+     "Checkout",
+     42
+    ],
+    [
+     "Home",
+     "Category",
+     78
+    ],
+    [
+     "Login",
+     "Cart",
+     30
+    ],
+    [
+     "View",
+     "Cart",
+     80
+    ]
+   ],
+   "note": "noms capitalisés (« Home », « Cart »…), sans « / » : ce n'est PAS la requête sur le modèle ; probablement une requête SQL native ou une question sur autre table : à recréer en SQL avec VALUES (ou UNION ALL) et colonnes nommées Source / Target / Count ; réglages Sankey : source = Source, cible = Target, valeur = Count ; Align = Left, Edge color = Source (défauts), pas d'étiquettes d'arêtes, aucune mise en forme. Temps affiché « 29 ms » (coupé)",
+   "noeuds_et_colonnes_sankey": "gauche → droite : (Home, Login) → (Category, Search) → View → Cart → (Checkout, Help) → Logout ; Logout est la dernière colonne (Checkout → Logout, Cart → Logout)"
+  },
+  "question_category_to_source": {
+   "nom": "Category to source",
+   "collection": "Our analytics",
+   "affichage": "sankey",
+   "lignes": 20,
+   "definition": "Base d'exemple : Orders, nombre de commandes (Count) groupé par Product → Category (Doohickey, Gadget, Gizmo, Widget) et User → Source (Affiliate, Facebook, Google, Organic, Twitter) = 4 × 5 = 20 lignes ; Sankey source = Category, cible = Source, valeur = Count",
+   "noeuds": "gauche (haut → bas) : Widget (violet), Gadget (vert clair), Gizmo (vert foncé), Doohickey (bleu) ; droite : Facebook (violet), Organic (rouge), Google (rose), Twitter (jaune), Affiliate (bleu foncé) ; arêtes colorées par la source (défaut Edge color = Source) ; pied « Showing 20 rows »"
+  },
+  "question_construite_pendant_la_demo": {
+   "point_de_depart": "ouvrir le modèle « User Page Views » → « Show Editor »",
+   "etapes": [
+    "Summarize : Count of rows",
+    "Group by : Referer Path puis Page Path (dans cet ordre)",
+    "Visualize → barres par défaut",
+    "Visualization → Sankey",
+    "réglages Data : Source = Referer Path, Target = Page Path, Value = Count ; suffixe « visits » (formatage de Count)",
+    "Display : Edge color Source (défaut) → Target → Gray ; Align Left → Right → Justify ; Show edge labels = on (Auto formatting = Auto)"
+   ],
+   "titre_auto": "Count by Referer Path and Page Path",
+   "sous_titre": "Our analytics / User Page Views (icône modèle)",
+   "resultat_tableau_dans_cet_ordre": [
+    [
+     "/view",
+     "/cart",
+     80
+    ],
+    [
+     "/search",
+     "/view",
+     63
+    ],
+    [
+     "/login",
+     "/cart",
+     30
+    ],
+    [
+     "/home",
+     "/category",
+     78
+    ],
+    [
+     "/home",
+     "/search",
+     55
+    ],
+    [
+     "/checkout",
+     "/logout",
+     27
+    ],
+    [
+     "/category",
+     "/view",
+     88
+    ],
+    [
+     "/cart",
+     "/checkout",
+     42
+    ],
+    [
+     "/cart",
+     "/help",
+     25
+    ],
+    [
+     "/cart",
+     "/logout",
+     18
+    ]
+   ],
+   "note_tri": "ordre de la 1ʳᵉ colonne décroissant (/view, /search, /login, /home, /home, /checkout, /category, /cart ×3) : décroissant en Referer Path ? (ordre naturel du moteur d'origine) ; le principal peut laisser le tri par défaut",
+   "reglages_visualisation_finaux": {
+    "display": "sankey",
+    "sankey.source": "REFERER_PATH",
+    "sankey.target": "PAGE_PATH",
+    "sankey.value": "count",
+    "column_settings(count)": "suffixe « visits » (peut-être « ␣visits »)",
+    "sankey.node_align": "justify",
+    "sankey.show_edge_labels": true,
+    "sankey.edge_color": "gray"
+   }
+  },
+  "valeurs_visibles_tooltips": [
+   "/home → /category : 78",
+   "/cart → /checkout : 42",
+   "/category → /view : 88",
+   "/login : 30 visits (noeud)",
+   "/help : 25 visits (noeud)",
+   "/search → /view : 63"
+  ],
+  "etat_final_a_reproduire": "Sankey Justify, arêtes grises, étiquettes d'arêtes visibles, suffixe « visits »"
+ },
+ "hors_metabase": {
+  "montage_general": "Toute la vidéo est une capture d'écran « mise en scène » (style Screen Studio) : une fenêtre blanche à coins arrondis et ombre portée centrée sur un fond bleu très pâle, un curseur de souris rendu (voir curseur), des zooms caméra (zooms_detail), et une bulle face cam permanente en bas à droite. AUCUN texte incrusté, AUCUNE flèche, AUCUN titre, AUCUN schéma ni motion design pendant 217,7 s. Seules séquences non-Metabase : la face cam (bulle, 0-217.73) et la carte de fin (218.1-220.8).",
+  "fond": {
+   "couleur": "#ecf5fa (236,245,250) uni sur tout le cadre, légère teinte #eef4fc (238,244,252) à droite",
+   "image": "travail/sankey-charts/analyse/hors_metabase/repos_fenetre_facecam_0.5.png"
+  },
+  "fenetre": {
+   "bbox_px": [
+    208,
+    117,
+    1708,
+    963
+   ],
+   "taille": [
+    1500,
+    846
+   ],
+   "coins": "≈ 12 px",
+   "ombre": "douce, décalée vers le bas : #d8dce0 sous le bord (y=963) → #dde2ea à y≈980 → fond à y≈1040 (≈ 75 px), côtés gauche/droit ≈ 20 px (#dfe5ec à x=196)",
+   "contenu": "capture Metabase non rognée avec la barre d'application ; reste en place pendant les zooms (le zoom agrandit la fenêtre, qui dépasse du cadre)",
+   "images": [
+    "travail/sankey-charts/analyse/hors_metabase/repos_13.png",
+    "travail/sankey-charts/analyse/hors_metabase/repos_88.png",
+    "travail/sankey-charts/analyse/hors_metabase/repos_130.png"
+   ]
+  },
+  "face_cam": {
+   "debut": 0.0,
+   "fin": 217.73,
+   "forme": "carré arrondi (squircle) de 264 × 264 px, coins ≈ 44 px, bord net sans liseré, ombre très légère (non mesurable) ; bbox [1636,794,1900,1058] ; rien ne bouge (position fixe tout du long), calque au-dessus de la fenêtre ET des zooms (non affecté par la caméra)",
+   "contenu": "vidéo réelle de la présentatrice : jeune femme, cheveux longs châtains, casque audio noir (serre-tête), micro noir à gauche du menton, fond neutre gris clair, regard caméra, elle parle (synchronisée avec la voix). Non recréable ; disparaît d'un coup à 217.73 (3 images avant la fenêtre). Elle recouvre le coin bas droit de la fenêtre (« ⚡ 29 ms » coupé, fin du pied de page).",
+   "a_decider_par_le_principal": "conserver la bulle telle quelle (désynchronisée du doublage), ou la masquer (rectangle arrondi #ecf5fa) ou la remplacer",
+   "images": [
+    "travail/sankey-charts/analyse/hors_metabase/facecam_crop_216.png",
+    "travail/sankey-charts/analyse/hors_metabase/facecam_crop_100.png",
+    "travail/sankey-charts/analyse/hors_metabase/facecam_216.png"
+   ]
+  },
+  "coupes_montage": [
+   {
+    "t": 12.4,
+    "desc": "coupe franche vers « Category to source » (aucun fondu)"
+   },
+   {
+    "t": 18.4,
+    "desc": "coupe franche retour vers « User flow »"
+   },
+   {
+    "t": 39.5,
+    "desc": "coupe franche vers le modèle « User Page Views » (le curseur reste au même endroit)"
+   }
+  ],
+  "curseur": {
+   "desc": "curseur rendu en post (grosse flèche noire à contour blanc ; main blanche à contour noir quand il est sur un élément cliquable ; petit rond gris tournant (spinner) pendant les chargements), flou de mouvement sur les déplacements rapides ; taille ≈ 26 px de haut. Il n'est PAS dessiné par Metabase.",
+   "image": "travail/sankey-charts/analyse/hors_metabase/curseur_toggles.jpg"
+  },
+  "transition_sortie": {
+   "debut": 217.73,
+   "fin": 218.1,
+   "description": "pas de fondu : à 217.73 la bulle face cam disparaît, à 217.88 la fenêtre disparaît d'un coup (coupe franche, 30 i/s), le fond uni #ecf5fa reste vide de 217.9 à 218.1.",
+   "images": [
+    "travail/sankey-charts/analyse/hors_metabase/sortie_fenetre_217.5-218.17_30fps.jpg",
+    "travail/sankey-charts/analyse/hors_metabase/fin_217.7.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_217.8.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_217.9.png"
+   ]
+  },
+  "carte_fin": {
+   "debut": 218.1,
+   "fin": 220.8,
+   "fond": "#ecf5fa (236,245,250) uni",
+   "element": "logo Metabase en points : grille de 5 colonnes × 4 lignes + 1 point en haut + 1 point en bas, centré (959-960, 540), pas de 35 px (x = 889, 924, 959, 994, 1029 ; y = 487, 522, 557, 592 ; point haut (959,452), point bas (959,627)), diamètre ≈ 24 px ; bbox [876,440,1043,639]. Points FONCÉS #509ee3 (80,157,227) : ligne 1 colonnes 1 et 5 ; ligne 2 colonnes 1, 2, 4, 5 ; ligne 3 colonnes 1, 3, 5 ; ligne 4 colonnes 1 et 5. Points CLAIRS #c4d8ef (196,216,239) : tous les autres, dont le point du haut et celui du bas.",
+   "animation": "218.1 : points minuscules (≈ 5 px) très espacés (pas ≈ 53 px, grille 5 × 2 visible) ; 218.2-218.4 : les points grossissent (≈ 14 → 20 px), légers flous, pas qui se resserre de 53 à ≈ 40 px, d'abord les clairs ; 218.5-218.7 : les points foncés du bord gauche/droit apparaissent (de gauche à droite) et le pas continue de se resserrer ; 218.8 : pas 36 px, tous les points de la bonne taille ; 218.9-219.2 : fin du resserrement (pas 35), les 4 rangées s'écartent verticalement depuis le centre (le point du haut apparaît en dernier) ; ≥ 219.2 : logo fixe jusqu'à la dernière image (220.77). Aucun texte, aucun son particulier. Animation en fondu + zoom arrière, ≈ 1,1 s.",
+   "images": [
+    "travail/sankey-charts/analyse/hors_metabase/fin_218.1.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_218.2.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_218.3.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_218.5.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_218.7.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_218.9.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_219.2.png",
+    "travail/sankey-charts/analyse/hors_metabase/carte_fin_219.8.png",
+    "travail/sankey-charts/analyse/hors_metabase/fin_220.6.png",
+    "travail/sankey-charts/analyse/hors_metabase/dots_sheet.jpg",
+    "travail/sankey-charts/analyse/hors_metabase/fin_sheet.jpg"
+   ],
+   "note": "pas de « Thanks for watching », pas de bulle d'abonnement : carte différente de celle du projet 049"
+  },
+  "zooms_images": [
+   "travail/sankey-charts/analyse/hors_metabase/zoom_30.png",
+   "travail/sankey-charts/analyse/hors_metabase/zoom_53.png",
+   "travail/sankey-charts/analyse/hors_metabase/zoom_108.png",
+   "travail/sankey-charts/analyse/hors_metabase/zoom_185.png",
+   "travail/sankey-charts/analyse/hors_metabase/zoom_192.5.png"
+  ]
+ },
+ "notes_version": [
+  "Vidéo ≈ Metabase 0.5x en anglais (barre d'application avec logo à points, pied « Visualization ⚙ » + bascule tableau/graphique, « Show Editor »). La version cible est 0.65 en français : vérifier chaque libellé à l'écran (--explore).",
+  "Sankey : onglet Data (Source / Target / Value), onglet Display (Align : Left/Right/Justify ; Show edge labels ; « Auto formatting » Auto/Compact/Full qui n'apparaît QUE quand les étiquettes sont activées ; Edge color : Gray/Source/Target). En 0.65, d'autres options peuvent exister (couleurs de noeuds, tri, étiquettes de noeuds) : relever l'arbre d'accessibilité.",
+  "Le sélecteur de visualisation de l'original est un panneau latéral (Table, Bar, Line, Pie…, Sankey, OTHER CHARTS : Number, Trend, Gauge, Progress, Funnel). En 0.65 il y a aussi Boxplot (0.59) et peut-être des libellés renommés ; la position de l'icône Sankey peut changer.",
+  "« Show Editor » (« Afficher l'éditeur ») existe sur les questions et modèles ; sur un modèle ouvert, 0.65 peut afficher d'abord « Explorer les résultats » / « Modifier la définition » : vérifier le chemin pour obtenir le notebook avec la source = modèle.",
+  "Clic sur « Summarize » : l'original ouvre AUTOMATIQUEMENT le sélecteur de fonction (« Pick a function or metric ») ; 0.65 peut afficher une étape Summarize fermée, ou proposer l'onglet « Métriques » : clic supplémentaire éventuel (le faire plus vite, dur 0.3, pour garder 75.5 / 77.2 / 78.45).",
+  "Dans la liste « Pick a column to group by », l'ordre original est ID, View At, Page Path, Referer Path, Os, Time Engaged, Location, Is Returning (l'ordre de colonnes du modèle) ; 0.65 peut regrouper par type ou ajouter des sections (colonnes liées).",
+  "Le titre automatique « Count by Referer Path and Page Path » sera traduit (« Nombre de lignes par Referer Path et Page Path » ou similaire) : relever le libellé réel.",
+  "Par défaut, avec deux regroupements texte, l'original donne un graphique en barres (la voix dit « bar chart or pivot table »). 0.65 peut proposer un tableau croisé : cliquer sur Sankey dans le panneau de types dans tous les cas.",
+  "Les noms de colonnes du modèle (« Referer Path », « Page Path », « Os », « View At ») sont des noms d'affichage dérivés de colonnes snake_case ; en français ils seront identiques sauf si on renomme dans le modèle (garder les mêmes noms, hors glossaire).",
+  "Metabot / IA : non montré, ne pas ajouter.",
+  "Le popover d'infos de colonne (survol d'un en-tête, 58.7-59.4) existe encore mais le texte (« Aucune description », « Catégorie », « N valeurs distinctes ») sera traduit ; il dépend de l'analyse (fingerprint) de la colonne.",
+  "Infobulles du Sankey : format « <noeud> → <noeud> / Count <valeur> » ; suffixe « visits » appliqué ; les libellés « Count » seront traduits (« Nombre ») ; si la colonne s'appelle « count » côté requête, 0.65 FR affiche « Nombre de lignes » ou « Count » selon l'agrégation.",
+  "Les icônes de la bascule du bas (tableau / Sankey) et le bouton « Visualization » avec engrenage : en 0.65 le libellé est « Visualisation » ; la bascule existe toujours en bas centre."
+ ],
+ "mesure": {
+  "methode": "planches 2 s + images 10 i/s (f10) pour les coupes et la détection de fenêtre ; planches 4 i/s (recadrées sur la fenêtre) pour les actions ; SIFT cv2.estimateAffinePartial2D (images 30 i/s) pour les zooms ; fenêtre par pixels blancs ; couleurs au pipette sur images pleine résolution ; saisie lue sur bandes recadrées à 5 i/s.",
+  "precision": "clics ±0,25 s (±0,15 s pour les clics sur la bascule, le Display, l'engrenage, le suffixe) ; arrivées ±0,25 s ; saisie ±0,1 s ; zooms ±0,05 s ; coupes ±0,15 s (les images échantillonnées à 4 i/s diffèrent de ±1 image selon la méthode) ; points fixes ±2 px",
+  "doutes": [
+   "Hovers de l'intro (5.75-8.9) et des cellules (59.6-72.0) : relevés à 2-4 i/s, positions indicatives.",
+   "Contenu exact des infobulles à 134.3-136.7, 159.9-161.8, 198.7-200.9 : chiffres non lus (floue/petit) ; valeurs plausibles depuis les arêtes.",
+   "Suffixe « visits » avec ou sans espace initial : infobulles « 88 visits ».",
+   "La requête source de « User flow » (noms capitalisés) est inconnue : proposition SQL VALUES.",
+   "Dernière ligne exacte du modèle (506ᵉ) non visible ; seules les premières lignes sont connues.",
+   "Face cam : désynchronisation avec la voix française à gérer par le principal.",
+   "Échelle de l'interface estimée à 0,875 (lignes de 31,5 px) ; à confirmer par boundingBox."
+  ],
+  "transcription": "corrections Whisper : « add an account » → « add a count » ; « this anchor chart » → « this Sankey chart » ; « its shape » → probablement « this shape » (phrase 6, corrigé dans transcription_en.json et dans la phrase 6 du storyboard, incertain)."
+ }
+}

@@ -1981,8 +1981,184 @@ ElevenLabs : 38 répliques en une prise, aucune régénération (une réplique c
 
 ### Reste imparfait
 Pas de bulle face cam (voulu) ; série « Il y a 1 an » violette au lieu de rose dans la question construite (couleur automatique 0.65) ; axe Y jamais séparé, l'interrupteur ne change rien à l'image ; janvier-mars 2026 sans barre « Il y a 1 an » ; carte de tendance « avr. 2029 vs avr. 2028 » (dates futures de la base d'exemple) ; montants au format anglais (« 11,094.7 ») ; « Orders » / « Created At » dits « table des commandes » / « date de création » (noms anglais à l'écran) ; pas d'onglet « récents » dans le sélecteur de données ; la question ouverte depuis le tableau de bord n'a pas de flèche de retour (ouverte par `goto`).
+## 50. « New in Metabase 59: Boxplot charts » (052, 1 min 19) avec `/traduire-video`
 
-## 50. « New in Metabase 59: Data studio » (054, 5 min 17) avec `/traduire-video`
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Les boîtes à moustaches - FR (doublage Clémence).mp4`, 79,0 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce, ni de **nouvelle version** (« Box plots are now in Metabase » → « Voici les boîtes à moustaches dans Metabase », « a new option for box plots » → « “Visualisation” propose la “Boîte à moustaches” ») ; le seul motion design de l'original, la **carte de fin**, est refait en français **avec son animation** (voile clair qui descend, paysage, emplacements et titre en fondu), « Subscribe » effacé, emplacements vides illustrés (logo de points, capture réelle de la démo FR).
+
+L'original : fenêtre Metabase sur fond bleu, bulle face cam ; question ad hoc « Sum of Price by Category and Price » déjà en Box Plot : survol de la boîte Gizmo (infobulle quartiles), « Editor » (une métrique, deux dimensions, Price « Unbinned »), « Visualize », « Visualization » (vignette Box Plot), roue de la vignette → « Box Plot options » → « Display » → « Show values on data points ». Un seul zoom ×1,481 à panoramiques (18,97-35,3).
+
+### Temps par phase (horloge murale, 20/11/2026, départ 14:05 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (050 et 051 en cours dans d'autres sessions, une session parallèle interrompue sans travail), lecture des consignes, vidéo par Git LFS, dossier, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min 22 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, faux) → 1 zoom ×1,481 remesuré par SIFT avec ses panoramiques, 15 phrases, actions à 4-20 i/s, infobulle relevée, carte de fin décrite image par image | **Analyse** (Sonnet 5.5, `medium`) | 10 min 28 | 0:12 |
+| En parallèle : Metabase 0.65.6.2 (image en cache), configuration FR, glossaire, `preparer_donnees.py` (Price en devise), 3 explorations (boîte à moustaches, réglages, sélecteur), carte de fin reprise de 046, instantané | principal | ~10 min | — |
+| Scénario : 3 essais `--debug` (1 sélecteur ambigu), TERMINÉ ×2 | principal | 2 min 27 | 0:14 |
+| Traduction voyante : 17 répliques + 17 sous-titres, 0 bloquant ; relecture : passage 53-61 s recalé sur l'original (moustaches dites dès 54 s), « Essayez-les » | **Traducteur voyant** (Opus 5.5, `high`) + principal | 4 min 05 + 40 s | 0:19 |
+| En parallèle : prise 1 (1 min 15, retard max 0,9 s), carte de fin en calques animés, `revelation: "haut_bas"` (composer.py), zoom à étapes | principal | ~6 min | — |
+| Voix : test sur la réplique 1, 16 autres en une passe, assemblage (décalage max 0,10 s), transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 39 | 0:23 |
+| En parallèle : rendus d'essai du zoom (15-41 s) et de la fin (68-79 s) comparés image par image → bande de fond au zoom de l'éditeur, point fixe explicite | principal | 3 min | — |
+| Rendu complet avec voix (2 min 36) | principal | 3 min | **0:27 (première version livrable)** |
+| Contrôle qualité : 10 effets mesurés dans les deux vidéos (tous à 0,1 s), zoom à 7 instants, artefacts, voix `medium` + `large-v3` | **QA** (Opus 5.5, `high`) | 5 min 02 | 0:32 |
+| Corrections QA : approche de la boîte Gizmo hors de la moustache (infobulle 1,25 s trop tôt), sortie de l'infobulle, étape 3 du zoom avancée à 27,45, `zoom_courbe: "sortie"`, voile de fin plus lent ; prise 2, 3 ancres décalées de +0,25 s, rendu final (2 min 32), contrôle par paires d'images | principal | 7 min | 0:39 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v44, fusion de `main`, commit, push sur la branche puis sur `main` | principal | ~6 min | **≈ 45 min** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : vidéo courte, une seule question.
+
+Tokens des sous-agents : Analyse 251 k ; Traducteur 132 k ; Voix 93 k ; QA 157 k.
+ElevenLabs : 17 répliques en une prise, aucune régénération ; compteur **69 256 → 69 651 (+395)** sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **Fonction 0.59 présente telle quelle en 0.65 FR** : même question ad hoc (URL encodée, `display: "boxplot"`), mêmes boîtes et même valeur aberrante, **infobulle identique au centime** (Moustache supérieure 147,91 … Moustache inférieure 15,69), même panneau « Options Boîte à moustaches » et mêmes médianes affichées. Un seul réglage de données : Price en devise (`semantic_type: type/Currency`) pour retrouver « $180.00 ».
+- **Barre de navigation masquée** (`[data-testid="app-bar"]`, CSSOM) : la fenêtre de l'original n'en a pas ; le cadrage FR se superpose presque à l'original, zooms compris.
+- **Échelle de l'interface** prise sur la largeur du volet de réglages (416 px dans l'original pour 400 px CSS) plutôt que sur un bouton (libellés FR plus longs) : viewport 1510×803.
+- **Carte de fin animée comme l'original**, en calques (`fin_uni`, `fin_fond`, `fin_elements`, `fin_titre`) et une option générique de `composer.py` (`revelation: "haut_bas"`, voile qui descend avec bord adouci) : rien d'autre à coder.
+- Rendus d'essai du zoom et de la fin **pendant** la génération de la voix : la bande de fond du zoom de l'éditeur a été corrigée avant le premier rendu complet.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v44 »)
+1. Infobulle de boîte à moustaches dès que le curseur touche la boîte **ou sa moustache** (1,25 s trop tôt) → approche à côté de la boîte.
+2. Point fixe « auto » près du bord gauche : bande de fond de 60 px (marge `zoom_auto_marge`) alors que l'original n'en montre pas → point fixe explicite qui met le bord de la fenêtre juste hors champ.
+3. Transition de fin en voile descendant → `revelation: "haut_bas"`.
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; titre d'axe « Somme de Price » (l'original : « Price ») et noms de colonnes anglais ; « Masquer les libellés qui se chevauchent » activé par défaut en 0.65 (désactivé dans l'original) ; la synthèse prononce « quartiles » [kaʁtil] (prononciation admise ; Whisper entend « cartilles ») ; curseur flèche (et non main) sur les boutons radio de l'onglet « Affichage » (0.65) ; vignette de la carte de fin avec le curseur visible.
+
+## 51. « Sankey charts | Metabase tutorial » (051, 3 min 41) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Les diagrammes de Sankey - FR (doublage Clémence).mp4`, 220,8 s (= original), 1080p, 30 i/s, -16,0 LUFS (crête -1,4 dBTP), voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce, ni de nouvelle version ; la fin « I'll see you next time » devient « À bientôt ! ». Le **seul motion design** de l'original (aucun schéma, titre ni texte incrusté pendant 217,7 s) est le **logo de points qui s'assemble** sur la carte de fin : il est refait en animation (`fin_logo.animation: "assemblage"`, composer.py, générique) plutôt qu'en simple fondu.
+
+L'original : fenêtre Metabase sur fond `#ECF5FA`, bulle face cam permanente ; Sankey « User flow » survolé → coupe vers « Category to source » → retour, tableau des données → coupe vers le modèle « User Page Views » (506 vues de pages) → Show Editor → Count by Referer Path and Page Path → barres → Sankey → réglages Data (Target, format de Count, suffixe « visits ») et Display (Edge color Target puis Gray, Align Right puis Justify, Show edge labels).
+
+### Temps par phase (horloge murale, 20/11/2026, départ 13:55 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (050 en cours dans une autre session, une session parallèle interrompue sans travail ; 051 libre sur toutes les branches), lecture des consignes, vidéo par Git LFS, dossier, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (3 zooms, fenêtre fausse, le 1ᵉʳ manqué) → 4 zooms remesurés par SIFT (dont un panoramique avec changement de facteur), 41 phrases, 74 actions à 4 i/s, données de l'original relevées (10 couples, 506 lignes), logo de fin décrit point par point | **Analyse** (Sonnet 5.5, `medium`) | 15 min 34 | 0:18 |
+| En parallèle : Metabase 0.65.6.2 (image en cache), configuration FR, glossaire, PostgreSQL frère et `preparer_donnees.py` (modèle, 2 questions Sankey, 3ᵉ ajoutée après l'analyse), exploration des réglages du Sankey, instantané | principal | ~15 min | — |
+| Scénario : 6 essais `--debug` (« + » de regroupement = `img`, valeur « Nombre » et non « Nombre de lignes », Échap ferme toute la fenêtre de format, interrupteur masqué, deux engrenages), TERMINÉ ×2 | principal | 14 min | 0:32 |
+| Traduction voyante : 40 répliques + 54 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 16 | 0:36 |
+| En parallèle : prise 1 (3 min 40, un survol à cible absente : 14 s de retard rattrapés), rendu d'essai 0-40 s comparé image par image, animation du logo (composer.py) réglée sur l'original, prise 2 | principal | ~16 min | — |
+| Voix : test sur la réplique 1, 39 autres en une passe, assemblage (décalage max 0,10 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min | 0:46 |
+| Rendu complet avec voix (6 min sur 4 cœurs) | principal | 6 min | **0:56 (première version livrable)** |
+| Contrôle qualité : planches, ~30 actions mesurées (écarts 0-0,3 s), zooms, survols, voix `medium`, fin image par image | **QA** (Opus 5.5, `high`) | 7 min 15 | 1:03 |
+| Corrections QA (curseur garé sur Metabot au départ, liste « Style » rouverte, repos et trajets du curseur sur des liens, rebond du logo) : prise 3, rendu, contrôle par paires d'images ; 2 infobulles restantes → prise 4, contrôle des passages, rendu final | principal | 23 min | 1:26 |
+| Redémarrage du processus de la session (≈ 20 min d'arrêt, rien perdu) ; fusion de `main` (052 livrée entre-temps, conflit de commentaire dans composer.py), README, RETEX, PIÈGES v45, commit, push | principal | ~12 min | **≈ 1 h 38 hors arrêt** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : une seule question construite en continu, scénario écrit d'un bloc.
+
+Tokens des sous-agents : Analyse 326 k ; Traducteur 159 k ; Voix 97 k ; QA 206 k.
+ElevenLabs : 40 répliques en une prise, aucune régénération ; 2 732 caractères, compteur **70 854** / 131 000 après génération (offre Creator).
+
+### Ce qui a marché
+- **Données recréées à l'identique** : les 10 couples provenance → page et leurs effectifs (somme 506) suffisent à rejouer tout le Sankey ; même disposition des nœuds que l'original (même ordre de lignes), noms traduits (`/accueil`, `/panier`…).
+- **Survol des liens et nœuds d'un Sankey sans sélecteur** : `geo()` lit le SVG d'ECharts (nœuds = chemins `l20 0l0 h`, liens = bandes en `C`, `getScreenCTM`) et vise le milieu de la bande ; robuste aux changements d'alignement.
+- Viewport choisi d'après l'échelle mesurée par l'Analyse (0,878) : zooms de l'original convertis en px CSS sans « auto », bien cadrés du premier coup.
+- Coupes franches de l'original rejouées par `goto` compressé dans une image (`ecart_ancres_min`, comme 006).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v45 »)
+1. Échap sur une liste déroulante de la fenêtre de format ferme toute la fenêtre ; cliquer le libellé du champ rouvre la liste.
+2. Curseur masqué garé sur un bouton : infobulle « Discuter avec Metabot » visible avant son apparition.
+3. Points de repos relevés sur l'original qui tombent sur un lien du Sankey FR (graphique plus haut) ; trajets en arc qui traversent le graphique.
+4. Un survol dont la cible n'existe pas (`.or()` sur des testid inventés) coûte 15 s d'attente de `box()` pendant la prise.
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; sous-titre de question (source, « Modifié il y a… ») sous le titre, absent de l'original ; liste des types de visualisation de la 0.65 (« Autres graphiques » repliés) ; couleurs de nœuds choisies par Metabase (différentes de l'original pour le Sankey du modèle) ; infobulle furtive (≈ 0,4 s) sur le nœud /accueil vers 157,3 s, sur le trajet vers « Cible » ; animation du logo proche de l'original mais pas identique au point près.
+
+## 52. « New in Metabase 59: Transforms » (055, 2 min 25) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Les transformations - FR (doublage Clémence).mp4`, 144,9 s (= original), 1080p, 30 i/s, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), **édition libre**.
+Consignes particulières respectées : la voix et les cartes ne parlent ni d'abonnement, ni de tutoriel, de lien en description ou de documentation, ni de pouce, ni de version (« Metabase 59 », « que nous avons sortie » supprimés). **Motion design de l'original répliqué** (consigne) : les incrustations posées sur la face cam (liste de tables Stripe qui défile, aperçu d'événements qui défile en largeur, schéma du pipeline de 23 boîtes en 6 colonnes) sont recréées en HTML (`anim/anim.html`), en français et en plein écran, dans le même style (cartes blanches, tuiles à icône bleue, liens en S, sorties vertes, groupe estompé en pointillés) ; l'écran de fin (noir, ciel qui grandit depuis le centre, disque, emplacements, nuages) est refait sans « Subscribe ».
+
+L'original : face cam (0-29,6 s) avec incrustations, puis Data Studio : nouvelle transformation SQL collée et enregistrée, exécution, transformation incrémentale, table produite, transformation qui en dépend, graphe de dépendances (DAG), tags (intégré « daily », personnalisé), job planifié en cron et ordre d'exécution ; face cam ; script Python ; face cam ; Metabot qui écrit puis corrige le SQL ; face cam ; outils du Data Studio ; face cam ; carte de fin.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 14:41 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (051, 052, 054 en cours ailleurs, coordination par messages avec les sessions sœurs : 055 pour celle-ci, 056 pour la suivante), consignes, vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom : face cam) → 8 zooms par SIFT, 76 actions à 4 i/s, segments, 3 incrustations décrites au pixel, objets existants (5 transformations, SQL, jobs) | **Analyse** (Sonnet 5.5, `medium`) | 15 min | 0:17 |
+| En parallèle : Metabase 0.65.6.2, configuration FR, sondage de l'édition libre (Data Studio, `transforms-enabled`, routes, pages Pro, Metabot sans modèle), entrepôt Postgres frère, `preparer_donnees.py` | principal | ~16 min | — |
+| Adaptation (Python, Metabot, DAG), page d'animation et textes, premier `scenes.js` | principal | 13 min | 0:30 |
+| Scénario : 11 essais `--debug --explore` (bouton « Créer une transformation », onglets en liens, variables de table, champ « Nom » de l'exécution, étiquette parasite) ; redémarrage du processus de la session au milieu : dockerd tué, H2 corrompue (violation de clé primaire) → Metabase reconstruit (~8 min) ; TERMINÉ ×2 | principal | 43 min | 1:13 |
+| Traduction voyante : 27 répliques + 32 sous-titres, textes des cartes relus, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 40 | 1:18 |
+| En parallèle : prise 1 (3 min), rendu muet (4 min 36), comparaison → **rendu en avance de 3,5 s** (diagnostic, `moteur.js` corrigé) | principal | ~13 min | — |
+| Voix : test réplique 1, 26 autres en une passe, assemblage (décalage max 0,30 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 20 | 1:25 |
+| Rendu complet avec voix (prise 1, `.t0` corrigé à la main) | principal | 4 min 30 | 1:32 **(première version livrable)** |
+| Contrôle qualité : 35 actions mesurées dans les deux vidéos, zooms, artefacts, voix `medium`, consignes | **QA** (Opus 5.5, `high`) | 8 min | 1:40 |
+| Corrections QA (notification sur l'interrupteur, trajet du menu des applications, bulle « mailto: », tag posé hors champ, cron d'un coup, Z6, adresse neutre, « Chargement… »), prises 2 et 3, rendus | principal | 20 min | 2:00 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v46, commit, fusion de `main`, push | principal | ~8 min | **≈ 2 h 08** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : une seule démonstration continue de 60 s, mise au point par le principal.
+
+Tokens des sous-agents : Analyse 329 k ; Traducteur 165 k ; Voix 87 k ; QA 222 k.
+ElevenLabs : 27 répliques en une prise (le test de la réplique 1 réutilisé), aucune régénération ; compteur **70 854 → 71 629 (+775)**.
+
+### Ce qui a marché
+- **Data Studio en édition libre** : `PUT /api/setting/transforms-enabled` active les transformations SQL ; une base compatible suffit (Postgres frère avec les tables Accounts et Analytic Events de la base d'exemple). Les transformations, étiquettes et exécutions (« jobs ») se créent par l'API (`/api/transform`, `/api/transform-tag`, `/api/transform-job`).
+- **Dépendances détectées par Metabase** : « Comptes - enrichis » lit `events_transform`, table de « Événements transformés » ; l'exécution « Jours ouvrés 9 h » (tag sur la seule « Comptes - enrichis ») liste les deux dans l'ordre, comme l'original.
+- **Fonctions Pro ou IA absentes** : même intention, geste réel le plus proche (menu « Nouveau », page Pro du graphe de dépendances), puis **illustrations animées** dans le style des incrustations de l'original (script Python → DataFrame → table ; conversation Metabot avec diff vert accepté) ; la voix dit honnêtement « réservé à Metabase Pro et Enterprise » et « relié à un modèle d'IA ».
+- Tous les passages sans interface dans une seule page HTML (`anim.html`), servie sur l'origine de Metabase, agrandie ×1920/1420 au montage.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v46 »)
+1. **`.t0` faux de 3,5 s** : sous charge, x11grab a capturé sa première image 3,5 s après le lancement de ffmpeg ; les pts du fichier partent de cette image, le `.t0` (« 2 s après le lancement ») était donc trop grand et **tout le rendu en avance** (−3,5 s dans la démo, visible dès les planches de `comparer.py`). `moteur.js` lit désormais `-progress` de ffmpeg et écrit le `.t0` depuis la 1ʳᵉ image réelle (prises 2 et 3 : 0,32-0,35 s ; contrôle par différences d'images : ±0,3 s).
+2. **Redémarrage du processus de la session** pendant la mise au point : dockerd tué, base H2 de Metabase corrompue (création d'utilisateur → violation de clé primaire, PIÈGES v3) ; Metabase reconstruit puis instantané immédiat.
+3. Incrémental en SQL natif refusé sans **variable de table** ; enregistrement refusé avec des `{{…}}` non typés : SQL simple collé, puis variables de table posées par l'API pendant la coupe.
+4. La notification « Paramètres de transformation incrémentale mis à jour », plus longue en français, couvre l'interrupteur : le 2ᵉ clic tombait dessus ; clic sur le libellé.
+5. Libellés 0.65 : bouton « Créer une transformation » (texte « Nouveau »), onglets et lignes en **liens**, menu des applications = bouton « Paramètres » de la barre du haut, « Jobs » traduits « Exécutions ».
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; Python, Metabot et graphe de dépendances illustrés et non rejoués (édition libre) ; « Dependency diagnostics » absent ; définition affichée avec `{{analytic_events}}` / `{{accounts}}` ; « Exécution en cours… » au lieu du « Ran successfully » vert ; textes anglais de Metabase (cron « at 09:00 AM, Monday through Friday », guide du Studio) ; page « Guide » au lieu de « Data structure » à l'arrivée dans le Studio (0,3 s) ; deux chargements ≈ 0,3-0,4 s plus lents (graphe de dépendances 59,4 s, 134 s) ; « Passer à Pro » visible sur les pages Pro ; adresse du compte neuf remplacée à l'affichage ; noms de tables et identifiants anglais (données).
+
+## 53. « How to use models in Metabase | Getting started with Metabase » (056, 6 min 05) avec `/traduire-video`
+
+Nouvelle vidéo longue traitée de bout en bout par sous-agents, sans validation humaine, **scénario écrit en quatre parties par quatre sous-agents en parallèle** (une instance Metabase chacun, depuis l'instantané). Livrée : `videos_fr/Utiliser les modèles dans Metabase - FR (doublage Clémence).mp4`, 365,1 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : ni abonnement, ni tutoriel ou lien en description, ni pouce, ni mention de version ; les deux renvois de l'original vers d'autres vidéos (133 s « custom columns », 264,6 s « dashboard filters ») remplacés par une phrase qui décrit l'écran. Habillage de l'original : aucune carte, aucun schéma, aucun motion design, aucun zoom — seulement la bulle face cam (non reprise, comme pour les vidéos précédentes) et l'**écran de fin** (fenêtre coupée, logo de points, noir), refait à l'identique (`montage.fin_logo`).
+Choix de la vidéo : 051, 052, 054 et 055 étaient pris par des sessions parallèles (vérifié par `list_sessions` / `list_events` et les branches poussées) ; 056 annoncée aux sessions sœurs par `send_message`.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 14:39 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (sessions en cours interrogées, coordination), consignes, vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Analyse : planches, transcription, `detecter_zooms` (faux zoom de fin écarté : aucun zoom), 51 phrases, 144 actions, objets existants, écran de fin mesuré | **Analyse** (Sonnet 5.5, `medium`) | 16 min 32 | 0:19 |
+| En parallèle : Metabase 0.65.6.2, configuration FR, glossaire, exploration 0.65 (pas de « Modèle » dans « Nouveau », page « Modèles » avec « + », « Persistance des modèles »), `preparer_donnees.py` (modèle préexistant, 8 cartes, 642 lignes, 3,36 et 52 comme l'original), instantané, 4 instances | principal | ~24 min | 0:27 |
+| Scénario en 4 parties (0-101,5 / 101,5-230 / 230-305,83 / 305,83-362,72), TERMINÉ ×2 chacune ; **interrompu ≈ 25 min par la limite mensuelle de dépenses d'API**, puis redémarrage du conteneur (dockerd relancé, `docker start`, sous-agents repris par message) | **4 × Scénario par scène** (Opus 5.5, `xhigh`) : 31 / 37 / 29 / 36 min de travail | 1 h 15 (pause comprise) | 1:42 |
+| Intégration : correctifs de données demandés (cartes, seuil, remappage), corrections de traduction regroupées dans `commun.js`, fusion `scenes.js`, `--debug --explore` complet : TERMINÉ au 1er essai | principal | ~10 min (pendant les sous-agents) | 1:53 |
+| Traduction voyante : 59 répliques + 84 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 9 min 11 | 2:03 |
+| En parallèle : prise 1 (7 min 7, retard max 3,5 s), rendu muet (9 min 57) | principal | 17 min | — |
+| Voix : test réplique 1, 58 autres en une passe, assemblage (décalage max 0,10 s), transcription, LUFS ; puis réplique 20 reformulée (« l'âge » entendu « lâche ») et régénérée seule | **Voix** (Haiku 5.5, `low`) + principal | 5 min 21 + 3 min | 2:11 |
+| Voix posée sur le rendu muet (ffmpeg, sans re-rendu) | principal | 1 min | 2:12 **(première version livrable)** |
+| Contrôle qualité : ~110 changements d'écran comparés (30 cités), artefacts, voix `medium`, LUFS | **QA** (Opus 5.5, `high`) | 12 min 11 | 2:24 |
+| Corrections QA (infobulle « Ctrl+clic », défilement 137,1, fenêtre d'enregistrement du modèle, aperçu, deux infobulles parasites, curseur), `--debug` complet TERMINÉ, prise 2 (7 min), rendu final avec voix (~10 min) | principal | ~25 min | 2:49 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v47, fusion de `main`, commit, push | principal | ~6 min (rédigés pendant les rendus) | **≈ 2 h 55** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; 4 × Scénario par scène **Opus 5.5 `xhigh`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`).
+
+Tokens des sous-agents : Analyse 328 k ; Scénario A 485 k, B 500 k, C 415 k, D 504 k ; Traducteur 253 k ; Voix 86 k ; QA 222 k.
+ElevenLabs : 59 répliques en une prise (test de la réplique 1 réutilisé) + 1 régénération reformulée (39 caractères) ; compteur **73 353 → 75 336 (+1 983)** pour ≈ 4 500 caractères envoyés (compteur partagé avec les sessions parallèles et mis à jour en différé, voir PIÈGES v22).
+
+### Ce qui a marché
+- **Quatre sous-agents de scénario en parallèle**, chacun sur sa propre instance (`MB_BASE`, `MB_IDS`), dossier `travail/<slug>/part_X/`, consigne commune écrite une fois (`CONSIGNE_SCENARIO.md`) ; chaque partie commence par une **coupe autonome** qui retrouve ou crée ce dont elle a besoin : la fusion (`scenes.js` = `{...A, ...B, ...C, ...D}`) passe au premier essai. Les demandes des sous-agents (correctifs de données, outils communs) passent par leurs `NOTES.md`, intégrées par l'orchestrateur.
+- **Mêmes chiffres que l'original** : Feedback non décalé (2020-2021), jointure **interne** sur Feedback (642 lignes), note 3,36, 52 jours, « Dayne 16 » ; seuil « forte valeur » à 1000 (l'original affiche 2000 mais ses chiffres, 3.44 / 3.36 et 62 réponses, correspondent à 1000).
+- Saut de l'original vers un modèle déjà construit : nouveau modèle rempli par `/model/query#…`, requête automatique retenue puis annulée → état non exécuté, « Sauvegarder » ouvre « Enregistrer le modèle ».
+- Récapitulatif de l'original (images rejouées) : **rejoué réellement** en français par des coupes rapides.
+- Voix posée sur le rendu muet par ffmpeg (`-c:v copy`) : version QA disponible 1 min après la voix.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v47 »)
+1. Limite mensuelle de dépenses d'API atteinte par les quatre sous-agents en même temps, puis redémarrage du conteneur : reprise par message sans perte (dockerd + `docker start`).
+2. En 0.65 une colonne booléenne calculée n'est **jamais** proposée à un filtre « Texte ou catégorie » (même typée « Catégorie ») : démonstration des métadonnées faite avec « Accounts → Country » (type « Pays » → « Catégorie »).
+3. 0.65 : pas de « Modèle » dans « Nouveau » ; administration par « Paramètres » → « Admin », sortie par « Appli principale » ; texte de la persistance resté en anglais (clé `$${ 0 }`), corrigé à l'affichage.
+4. Infobulle « Ctrl+clic pour ouvrir dans un nouvel onglet » sur les pastilles de données du carnet ; fenêtre « datasetnewb » sur la page d'un modèle pour un compte neuf (`nouvel_utilisateur.py` la marque vue, générique).
+5. Remappage « Account ID → Email » de la base d'exemple 0.65 (l'original affiche les nombres) : retiré à chaque `--reset`.
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; accueil, page « Modèles » (« Orders + People », grand bandeau, 7 modèles en fin de vidéo) et sélecteurs de données dans leur forme 0.65 ; fiche du compte en panneau latéral, pastille « ID is 16 » en anglais ; booléens 1 / 0 (SQLite) ; 69 / 98 réponses au lieu de 64 / 82 et tableau croisé 52 / 492 / 10 / 88 au lieu de 54 / 503 / 8 / 77 (`contains` insensible à la casse) ; « > 1000 » à l'écran au lieu de « > 2000 » ; filtre démontré sur « Accounts → Country » au lieu de « Mentions smell » ; aperçu du modèle plus bas que dans l'original ; question enregistrée directement dans le tableau de bord (pas de « Yes please! ») ; curseur visible là où l'original le cache (47,5-54 ; 336,7-344,5).
+
+## 54. « New in Metabase 59: Data studio » (054, 5 min 17) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Le Studio de données - FR (doublage Clémence).mp4`, 317,27 s (= original), 1080p, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), **édition gratuite**.
 Consignes particulières respectées : ni abonnement, ni lien en description, ni pouce, ni mention de version (« vient de sortir » de la phrase 1 remplacé par « nous sommes ravis de vous présenter ») ; titre de fichier sans numéro de version. **Motion design de l'original répliqué** : 4 cartes de titre (mêmes corps, couleur, position, coupes franches), 5 captures incrustées sur la face cam (refaites en captures réelles du Metabase FR), transition « rectangle qui grandit » et carte de fin animée (nuages qui dérivent, texte manuscrit écrit lettre à lettre, « Merci d'avoir regardé ! » au lieu de « Subscribe »).
@@ -2011,7 +2187,7 @@ L'original : face cam plein cadre 46 % du temps ; démo du Studio de données (M
 | Prise 2, rendu complet avec voix (9 min 15) | principal | 16 min | 2:30 **(première version livrable)** |
 | Contrôle qualité : 66 actions mesurées dans les deux vidéos, zooms, artefacts, voix `medium` | **QA** (Opus 5.5, `high`) | 12 min 48 | 2:43 |
 | Corrections QA (fondu de fin, remise à zéro des métadonnées, croix du panneau du champ, coupe vers « Données connectées », 2 zooms, page animée ×1,3436, 7 étapes du graphe recalées sur l'original : aucun crédit), prise 3, rendu final (9 min 17) | principal | 18 min | 3:01 |
-| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v44, commit, push sur la branche puis sur `main` | principal | ~10 min | **≈ 3 h 11** |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v48, commit, push sur la branche puis sur `main` | principal | ~10 min | **≈ 3 h 11** |
 
 Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; motion design (rôle « Scénario par scène ») **Opus 5.5 `xhigh`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Le scénario des passages d'interface a été écrit par le principal (une démo continue par section).
 
@@ -2024,7 +2200,7 @@ ElevenLabs : 53 répliques en une prise, aucune régénération ; compteur **71 
 - **Transformations OSS** : `/api/transform` (création, `…/run`), tags renommés par l'API ; la table créée pendant la prise est traduite par l'API dans la scène (session du navigateur).
 - Segment et mesure de l'original recréés par l'API (`/api/segment`, `/api/measure`, requête MBQL complète avec `database` et `type`).
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v44 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v48 »)
 1. Transformation impossible vers une table existante (« Une table portant ce nom existe déjà ») : la table de la transformation déjà présente est renommée le temps de la créer.
 2. Bouton du menu des applications = `button "Paramètres"` ; menu « Nouveau » des transformations = `button "Créer une transformation"` ; onglets d'une transformation homonymes de la barre latérale (« Paramètres »).
 3. Barre latérale du Studio repliée d'elle-même à l'ouverture directe d'une page de table ; croix des panneaux = liens (sans rôle « button »).

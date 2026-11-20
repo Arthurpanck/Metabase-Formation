@@ -1,6 +1,6 @@
 # New in Metabase 59: Data studio (054) → « Le Studio de données »
 
-Livrée : `videos_fr/Le Studio de données - FR (doublage Clémence).mp4` (317,27 s = original, Metabase 0.65.6.2 **édition gratuite** FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §50.
+Livrée : `videos_fr/Le Studio de données - FR (doublage Clémence).mp4` (317,27 s = original, Metabase 0.65.6.2 **édition gratuite** FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §54.
 
 L'original alterne face cam plein cadre (46 % de la durée) et démo du Studio de données : transformations (SQL, Python), Data structure, segments et mesures, bibliothèque, graphe et diagnostic des dépendances. En 0.65 gratuite, le Studio existe (« Studio de données ») avec « Données connectées », « Transformation des données » (constructeur de requêtes, requête SQL, copie de question ; **pas de Python**), segments, mesures et glossaire ; « Couche sémantique » (bibliothèque), « Graphe de dépendances » et le diagnostic sont **Pro** (page « Passer à Pro »).
 
