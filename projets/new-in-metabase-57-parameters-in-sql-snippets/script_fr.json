@@ -1,0 +1,37 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 57: Parameters in SQL snippets » (047, 48,1 s), rejoué dans Metabase 0.65.6.2 en français, voix Clémence, « je » comme l'auteur. t = instant (s) dans la vidéo d'origine : début de la phrase Whisper, ou instant d'une action du storyboard quand la phrase 16,04 est découpée (19,5 clic « Category » : champ mappé, type « Filtre de champ » visible ; 22,3 clic « Regroupement temporel »). Écrit en voyant les planches de travail/new-in-metabase-57-parameters-in-sql-snippets/contexte/ et les captures ecran/. Consignes : aucune mention de version, de nouveauté ni de « désormais » ; phrases 1-2 (« has had… for a while. Now, in version 57… ») rendues comme une présentation neutre ; rien après 38,6 s (écran de fin muet). Choix : « snippet » = « extrait SQL » / « extrait » (panneau « Extraits de code », infobulle « Extraits SQL ») ; « a parameter » → « deux paramètres » (l'extrait « catégories et période » en contient deux à l'écran) ; variables décrites (category_name = « la catégorie », time_grouping = « la période », comme le nom de l'extrait) et non lues ; types cités tels qu'à l'écran : « Filtre de champ », « Regroupement temporel » ; « default values » = « valeur par défaut » (champ « Valeur par défaut du widget de filtre » visible à 25,4) ; « little widgets » au singulier (« Chacun devient un widget ») pour éviter le s final prononcé ; dernière phrase (« reuse values from other queries, similar to the query editor ») comprise comme la réutilisation de l'extrait et de ses paramètres dans d'autres requêtes, sans « now » ni comparaison à l'éditeur (créneau 4,7 s jusqu'à 38,6). Aucun texte_oral nécessaire (pas de mot anglais lu, Doohickey non cité).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Metabase propose des paramètres SQL et des extraits SQL."
+  },
+  {
+   "t": 4.98,
+   "texte": "Et les deux se combinent : un extrait SQL peut contenir des paramètres."
+  },
+  {
+   "t": 11.1,
+   "texte": "Voici un extrait avec deux paramètres, entre doubles accolades."
+  },
+  {
+   "t": 16.04,
+   "texte": "J'ajoute l'extrait et je règle ses paramètres :"
+  },
+  {
+   "t": 19.5,
+   "texte": "la catégorie en « Filtre de champ »,"
+  },
+  {
+   "t": 22.3,
+   "texte": "la période en « Regroupement temporel », avec une valeur par défaut si besoin."
+  },
+  {
+   "t": 27.88,
+   "texte": "Chacun devient un widget où mes utilisateurs choisissent leurs valeurs."
+  },
+  {
+   "t": 33.88,
+   "texte": "L'extrait et ses paramètres se réutilisent dans d'autres requêtes."
+  }
+ ]
+}
