@@ -1,0 +1,91 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 56: Reference already defined aggregations » — titre FR : « Référencer des agrégations déjà définies » (96,2 s ; voix EN de 0 à 85,3 s, carte de fin muette ensuite), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début du sous-segment Whisper correspondant, ou d'un mot de ce sous-segment (horodatage par mot de transcription_en.json) quand le sous-segment couvre plusieurs actions (17.04-28.14, 32.38-46.32, 48.72-60.66), pour ne jamais annoncer une action avant qu'elle ait lieu. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les 10 planches de travail/<slug>/contexte/. Choix (consignes utilisateur) : aucune mention de version ni de nouveauté (« That changes in version 56 » supprimée, la fin « in Metabase 56 » reformulée) : la fonction est présentée comme une possibilité de Metabase ; aucun appel à s'abonner / liker / tutoriel. « Created At » et « Orders » sont cités à l'écran mais lus « date de commande » / « table des commandes » (prononciation anglaise incertaine) ; « case » n'est pas nommé (« J'y écris une condition », PIÈGES v17/v18) ; « 5 000 » lu « cinq mille » ; « Sum of totals » = « Somme de ... » puis « Total » (ordre des clics) ; « Unbinned → Year » = « Année » (bouton « Compartiment temporel ») ; « Great month » / « meh » = « Super mois » / « Bof » (valeurs tapées à l'écran) ; « assessment » = « Évaluation » (nom de colonne). Aucune année citée (données décalées de 3 ans : avril 2025 à l'écran). « Custom fields » de la conclusion = « colonnes personnalisées » (terme de l'écran).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Dans vos questions Metabase, vous pouvez créer des agrégations,"
+  },
+  {
+   "t": 4.76,
+   "texte": "puis les réutiliser dans d'autres agrégations ou des expressions personnalisées."
+  },
+  {
+   "t": 11.08,
+   "texte": "Voici une question sur la table « Orders », avec un total et une date de commande.",
+   "texte_oral": "Voici une question sur les commandes, avec un total et une date de commande."
+  },
+  {
+   "t": 17.04,
+   "texte": "Je clique sur « Résumer »,"
+  },
+  {
+   "t": 20.1,
+   "texte": "je choisis « Somme de ... », puis « Total »,",
+   "texte_oral": "je choisis Somme de, puis Total,"
+  },
+  {
+   "t": 24.1,
+   "texte": "par « Created At », au mois.",
+   "texte_oral": "par date de commande, au mois."
+  },
+  {
+   "t": 27.6,
+   "texte": "Et voilà, pour chaque mois, le total des commandes."
+  },
+  {
+   "t": 32.38,
+   "texte": "J'ajoute un second niveau d'agrégation :"
+  },
+  {
+   "t": 35.6,
+   "texte": "le « Maximum de ... » de la « Somme de Total »,",
+   "texte_oral": "le maximum de la somme du total,"
+  },
+  {
+   "t": 39.5,
+   "texte": "par « Année ».",
+   "texte_oral": "par année."
+  },
+  {
+   "t": 42.0,
+   "texte": "Je vois ainsi le meilleur mois de ventes de chaque année."
+  },
+  {
+   "t": 48.72,
+   "texte": "Je peux aussi créer une « Colonne personnalisée »."
+  },
+  {
+   "t": 52.2,
+   "texte": "J'y écris une condition,"
+  },
+  {
+   "t": 54.5,
+   "texte": "avec ma colonne « Somme de Total » :"
+  },
+  {
+   "t": 57.8,
+   "texte": "et si elle est supérieure à 5 000 ?",
+   "texte_oral": "et si elle est supérieure à cinq mille ?"
+  },
+  {
+   "t": 61.02,
+   "texte": "Alors, c'est un « Super mois »,"
+  },
+  {
+   "t": 64.4,
+   "texte": "sinon, c'est juste « Bof »."
+  },
+  {
+   "t": 68.06,
+   "texte": "Je la nomme « Évaluation »."
+  },
+  {
+   "t": 72.64,
+   "texte": "Pour chaque mois, j'obtiens une évaluation de ses résultats."
+  },
+  {
+   "t": 78.5,
+   "texte": "Voilà comment réutiliser vos agrégations dans d'autres agrégations ou dans des colonnes personnalisées."
+  }
+ ]
+}

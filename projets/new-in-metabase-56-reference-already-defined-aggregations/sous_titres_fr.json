@@ -1,0 +1,110 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »).",
+ "sous_titres": [
+  [
+   0.0,
+   4.65,
+   "Dans vos questions Metabase,\\Nvous pouvez créer des agrégations,"
+  ],
+  [
+   4.76,
+   10.9,
+   "puis les réutiliser dans d'autres agrégations\\Nou des expressions personnalisées."
+  ],
+  [
+   11.08,
+   16.9,
+   "Voici une question sur la table « Orders »,\\Navec un total et une date de commande."
+  ],
+  [
+   17.04,
+   19.9,
+   "Je clique sur « Résumer »,"
+  ],
+  [
+   20.1,
+   23.3,
+   "je choisis « Somme de ... », puis « Total »,"
+  ],
+  [
+   24.1,
+   27.45,
+   "par « Created At », au mois."
+  ],
+  [
+   27.6,
+   31.5,
+   "Et voilà, pour chaque mois,\\Nle total des commandes."
+  ],
+  [
+   32.38,
+   35.45,
+   "J'ajoute un second niveau d'agrégation :"
+  ],
+  [
+   35.6,
+   39.35,
+   "le « Maximum de ... »\\Nde la « Somme de Total »,"
+  ],
+  [
+   39.5,
+   41.85,
+   "par « Année »."
+  ],
+  [
+   42.0,
+   46.4,
+   "Je vois ainsi le meilleur mois\\Nde ventes de chaque année."
+  ],
+  [
+   48.72,
+   52.1,
+   "Je peux aussi créer\\Nune « Colonne personnalisée »."
+  ],
+  [
+   52.2,
+   54.35,
+   "J'y écris une condition,"
+  ],
+  [
+   54.5,
+   57.65,
+   "avec ma colonne « Somme de Total » :"
+  ],
+  [
+   57.8,
+   60.9,
+   "et si elle est supérieure à 5 000 ?"
+  ],
+  [
+   61.02,
+   64.25,
+   "Alors, c'est un « Super mois »,"
+  ],
+  [
+   64.4,
+   67.1,
+   "sinon, c'est juste « Bof »."
+  ],
+  [
+   68.06,
+   70.6,
+   "Je la nomme « Évaluation »."
+  ],
+  [
+   72.64,
+   77.9,
+   "Pour chaque mois, j'obtiens\\Nune évaluation de ses résultats."
+  ],
+  [
+   78.5,
+   82.6,
+   "Voilà comment réutiliser vos agrégations\\Ndans d'autres agrégations"
+  ],
+  [
+   82.6,
+   86.0,
+   "ou dans des colonnes personnalisées."
+  ]
+ ]
+}
