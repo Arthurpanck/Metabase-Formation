@@ -1,0 +1,116 @@
+{
+ "titre": "Metabase demo: See Metabase in action in 5 mins",
+ "source": "videos_en/071_Hors_glossaire_Metabase_demo_See_Metabase_in_action_in_5_mins.mp4",
+ "base": "http://localhost:3001",
+ "sans_connexion": true,
+ "start": "/setup",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1478,
+  "h": 846
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "montage": {
+  "duree": 281.0,
+  "sortie": [
+   1710,
+   1080
+  ],
+  "fond": "#E0E9F6",
+  "fenetre_largeur": 1478,
+  "fenetre_haut": 117,
+  "zoom_point_fixe": true,
+  "zoom_courbe": "sortie",
+  "ecart_ancres_min": 0.02,
+  "zoom_auto_marge": 40,
+  "fondu_fin": [
+   282,
+   283
+  ],
+  "_fenetre": "fenêtre de l'original [116, 117, 1478, 846] dans le cadre 1710×1080, échelle 1:1 (storyboard.echelle) ; face cam non reproduite",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, auto, null, facteur] : instants et facteurs de l'original (storyboard.zooms_detail, SIFT)",
+  "zooms": [
+   [
+    49.0,
+    49.4,
+    51.2,
+    51.7,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    81.4,
+    81.7,
+    95.8,
+    96.1,
+    1478,
+    0,
+    2.0
+   ],
+   [
+    99.2,
+    99.6,
+    102.3,
+    102.8,
+    0,
+    218,
+    2.0
+   ],
+   [
+    153.15,
+    153.4,
+    158.8,
+    159.3,
+    660,
+    846,
+    1.7
+   ],
+   [
+    160.8,
+    161.1,
+    167.5,
+    167.9,
+    1353,
+    846,
+    1.332
+   ],
+   [
+    201.85,
+    202.3,
+    203.55,
+    204.0,
+    0,
+    21,
+    2.0
+   ],
+   [
+    206.1,
+    206.3,
+    209.7,
+    210.05,
+    1477,
+    0,
+    1.597
+   ],
+   [
+    250.5,
+    250.6,
+    258.5,
+    258.85,
+    991,
+    0,
+    2.0
+   ]
+  ],
+  "_zooms": "points fixes de l'original (storyboard.zooms_detail, px du cadre) convertis en CSS (x-116, y-117) ; zoom 3 : point abaissé au bas de la fenêtre (liste Product → Category plus basse en 0.65) ; zoom 0 : curseur (en-tête Total)"
+ }
+}
