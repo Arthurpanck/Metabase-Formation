@@ -32,11 +32,20 @@ module.exports = (M) => {
     };
     f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true });
   }).catch(() => {});
+  /** libellés de filtre non traduits par la 0.65 (« is true », « is not », « is false ») : corrigés à l'affichage */
+  const traductions = () => P().evaluate(() => {
+    const R = [[/ is not /g, ' n’est pas '], [/ is true\b/g, ' est vrai'], [/ is false\b/g, ' est faux'], [/ et (\S+ \S+ est faux)/g, ' et $1']];
+    const f = () => {
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) { let v = n.nodeValue; if (!/ is (not|true|false)/.test(v)) continue; for (const [a, b] of R) v = v.replace(a, b); n.nodeValue = v; }
+    };
+    f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }).catch(() => {});
   /** page Metabase prête (plus de « Chargement… ») */
   async function pret() {
     await P().waitForLoadState('domcontentloaded');
     await P().waitForFunction(() => !document.querySelector('[data-testid="loading-indicator"], .LoadingSpinner'), null, { timeout: 20000 }).catch(() => log('chargement long'));
-    await sansIA(); await sleep(400);
+    await sansIA(); await traductions(); await sleep(400);
   }
   /** coupe franche vers une page : image figée entre les deux ancres pendant le chargement */
   async function coupe(t, url, attente) {
@@ -233,6 +242,194 @@ module.exports = (M) => {
       await hoverAt(84.25, null, { xy: pm, dur: 0.6 });
       await at(84.4); await page.mouse.dblclick(pm.x, pm.y); anchor(84.4);
       await shot('mot_selectionne');
+      await hoverAt(86.2, null, { xy: { x: 760, y: 700 }, dur: 0.8 });
     },
+
+    // 87,17-103,9 : pipeline de transformation (face cam), Python
+    async pipeline() { await anim(87.17, 103.9); },
+
+    // 103,9-109,6 : menu « Nouveau » ; pas de script Python dans l'édition gratuite : constructeur de requêtes
+    async nouveau_menu() {
+      const page = P();
+      const nouveau = page.getByRole('button', { name: 'Créer une transformation' }).filter({ visible: true }).first();
+      await coupe(103.9, '/data-studio/transforms', () => nouveau.waitFor());
+      await hoverAt(104.1, nouveau, { dur: 0.15 });
+      await clickAt(104.5, nouveau, { dur: 0.2 });
+      await menu().waitFor();
+      await hoverAt(105.15, menu().getByRole('menuitem', { name: /Requête SQL/ }), { dur: 0.4 });
+      await hoverAt(105.55, menu().getByRole('menuitem', { name: /Copie d'une question/ }), { dur: 0.3 });
+      await hoverAt(105.8, menu().getByRole('menuitem', { name: /Constructeur de requêtes/ }), { dur: 0.2 });
+      await clickAt(105.95, menu().getByRole('menuitem', { name: /Constructeur de requêtes/ }), { dur: 0.1 });
+      await page.getByText('Données', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('éditeur QB non vu'));
+      anchor(106.2); await shot('transfo_qb');
+      await hoverAt(108.0, null, { xy: { x: 700, y: 400 }, dur: 1.5 });
+    },
+
+    async carte_donnees() { await anim(109.6, 111.07); },
+
+    // 111,07-131 : données connectées
+    async donnees() {
+      const page = P();
+      await coupe(111.07, '/data-studio/transforms', () => barre('Données connectées').waitFor());
+      await clickAt(111.1, barre('Données connectées'), { dur: 0.05 });
+      const ent = page.getByText('Notre merveilleux entrepôt de données').filter({ visible: true }).first();
+      await ent.waitFor(); anchor(111.5);
+      await hoverAt(112.1, ent, { dur: 0.5 });
+      await clickAt(112.95, ent, { dur: 0.3 });
+      const ce = page.getByText('Comptes enrichis', { exact: true }).filter({ visible: true }).first();
+      await ce.waitFor(); anchor(113.15); await shot('tables');
+      await hoverAt(114.15, ce, { dur: 0.8 });
+      await clickAt(115.0, ce, { dur: 0.3 });
+      await page.getByText('Détails de la table').filter({ visible: true }).first().waitFor();
+      anchor(115.5); await shot('details');
+      const opt = (n) => page.getByRole('option', { name: n }).filter({ visible: true }).first();
+      await clickAt(116.15, page.getByRole('textbox', { name: 'Propriétaire' }), { dur: 0.5 });
+      await opt(/Camille Martin/).waitFor(); await shot('proprietaires');
+      await clickAt(116.85, opt(/Camille Martin/), { dur: 0.4 });
+      await clickAt(117.5, page.getByRole('textbox', { name: 'Couche de visibilité' }), { dur: 0.5 });
+      await opt(/Final/).waitFor(); await shot('couches');
+      await clickAt(118.15, opt(/Final/), { dur: 0.4 });
+      await clickAt(119.2, page.getByRole('tab', { name: 'Champs' }), { dur: 0.6 });
+      const champ = page.getByText('Dernière activité', { exact: true }).filter({ visible: true }).first();
+      await champ.waitFor(); await shot('champs');
+      const bc = await box(champ);
+      await clickAt(119.85, null, { xy: { x: bc.x + 230, y: bc.y + 4 }, dur: 0.5 });
+      await sleep(400); anchor(120.3); await shot('champ');
+      // 121 : défilement du panneau jusqu'au style de date
+      const style = page.getByRole('textbox', { name: 'Style de date' });
+      await at(120.6); anchor(120.6);
+      for (let i = 0; i < 12; i++) {
+        const b = await style.boundingBox();
+        if (b && b.y < 520) break;
+        await page.mouse.wheel(0, 120); await sleep(M.DEBUG ? 30 : 45);
+      }
+      anchor(121.0);
+      await clickAt(121.4, style, { dur: 0.35 });
+      await opt('31/1/2018').waitFor(); await shot('styles');
+      await clickAt(122.0, opt('31/1/2018'), { dur: 0.35 });
+      await hoverAt(122.8, page.getByRole('radio', { name: 'HH:MM', exact: true }), { dur: 0.6 });
+      await hoverAt(123.4, page.getByRole('radio', { name: /^17:24/ }), { dur: 0.5 });
+      await shot('style_choisi');
+      await hoverAt(124.0, page.getByText('Nom du compte', { exact: true }).filter({ visible: true }).first(), { dur: 0.6 });
+      const fermer = page.getByRole('button', { name: /Fermer/ }).filter({ visible: true }).last();
+      await hoverAt(127.2, fermer, { dur: 1.0 });
+      await clickAt(127.6, fermer, { dur: 0.2 });
+      await clickAt(129.7, page.getByRole('tab', { name: 'Segments' }), { dur: 0.8 });
+      await sleep(400); await shot('onglet_segments');
+    },
+
+    async actifs() { await anim(131, 139.5); },
+
+    // 139,5-172,2 : segment, mesure, puis la question qui les utilise
+    async segments() {
+      const page = P();
+      const urlTable = `/data-studio/data/database/${ids.db}/schema/${ids.db}:public/table/${ids.tables.accounts_enriched}`;
+      const carte = () => page.getByRole('listitem', { name: 'Utilisateurs actifs' }).filter({ visible: true }).first();
+      await coupe(139.5, urlTable, async () => {
+        await page.getByRole('tab', { name: 'Segments' }).click();
+        await carte().waitFor();
+      });
+      await hoverAt(140.3, carte(), { dur: 0.5, ox: 0.3 });
+      await clickAt(141.6, carte(), { dur: 0.4, ox: 0.3 });
+      await sleep(800); anchor(141.9); await shot('segment');
+      await hoverAt(143.6, page.getByRole('button', { name: /Abonnement actif/ }).first(), { dur: 1.2, ox: 0.3 });
+      await clickAt(145.4, page.getByRole('link', { name: 'Comptes enrichis', exact: true }).filter({ visible: true }).first(), { dur: 0.9 });
+      const mes = page.getByRole('tab', { name: 'Mesures' });
+      await mes.waitFor(); anchor(145.9); await shot('retour_table');
+      await clickAt(147.8, mes, { dur: 0.8 });
+      const ltv = page.getByRole('listitem', { name: 'LTV' }).filter({ visible: true }).first();
+      await ltv.waitFor(); await shot('mesures');
+      await hoverAt(149.1, ltv, { dur: 0.6, ox: 0.3 });
+      await clickAt(149.55, ltv, { dur: 0.2, ox: 0.3 });
+      await sleep(800); anchor(149.9); await shot('mesure');
+      const puce = page.getByRole('button', { name: 'LTV close icon' });
+      await hoverAt(153.3, puce, { dur: 1.2, ox: 0.3 });
+      await clickAt(153.9, puce, { dur: 0.2, ox: 0.3 });
+      await page.locator('.cm-content').filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await sleep(400); anchor(154.3); await shot('expression');
+      await hoverAt(155.6, page.locator('.cm-line').nth(2), { dur: 1.0, ox: 0.2 });
+      await clickAt(157.2, page.getByRole('button', { name: 'Mettre à jour' }), { dur: 0.9 });
+      // 160,1 : retour à l'app principale, nouvelle question sur Comptes enrichis
+      await menuApps(160.1, 0.8);
+      await clickAt(160.75, menu().getByRole('menuitem', { name: /Appli principale/ }), { dur: 0.4 });
+      await page.waitForURL(u => !/data-studio/.test(u.pathname), { timeout: 15000 }); await pret();
+      const nouv = page.getByRole('button', { name: 'Nouveau', exact: true }).filter({ visible: true }).first();
+      await nouv.waitFor(); anchor(161.3); await shot('accueil');
+      await clickAt(162.4, nouv, { dur: 0.8 });
+      await clickAt(162.6, menu().getByRole('menuitem', { name: /icon Question$/ }), { dur: 0.15 });
+      const entrepot = menu().getByRole('menuitem', { name: /Notre merveilleux entrepôt/ });
+      await entrepot.waitFor({ timeout: 15000 });
+      await clickAt(163.45, entrepot, { dur: 0.4 });
+      const ce = menu().getByRole('menuitem', { name: /Comptes enrichis/ });
+      await ce.waitFor();
+      await clickAt(164.5, ce, { dur: 0.5 });
+      const filtre = page.getByText('Ajoutez des filtres pour affiner votre réponse').filter({ visible: true }).first();
+      await filtre.waitFor({ timeout: 15000 }); anchor(164.9);
+      await clickAt(165.5, filtre, { dur: 0.5 });
+      const seg = page.getByRole('option', { name: 'Utilisateurs actifs' }).filter({ visible: true }).first();
+      await seg.waitFor(); await shot('filtres');
+      await hoverAt(166.4, seg, { dur: 0.5 });
+      await clickAt(166.9, seg, { dur: 0.2 });
+      const resume = page.getByText('Choisissez une fonction ou une métrique').filter({ visible: true }).first();
+      await resume.waitFor();
+      await clickAt(168.0, resume, { dur: 0.7 });
+      const grp = page.getByRole('heading', { name: 'Mesures', exact: true }).filter({ visible: true }).first();
+      await grp.waitFor(); await shot('fonctions');
+      await clickAt(169.15, grp, { dur: 0.8 });
+      const ltv2 = page.getByRole('option', { name: 'LTV' }).filter({ visible: true }).first();
+      await ltv2.waitFor({ timeout: 8000 }).catch(() => log('LTV non visible'));
+      await hoverAt(170.35, ltv2, { dur: 0.7 });
+      await shot('ltv');
+    },
+
+    async bibliotheque_intro() { await anim(172.2, 184.83); },
+
+    // 184,83-209,13 : bibliothèque (Pro dans l'édition gratuite : page réelle « Passer à Pro »), puis app principale
+    async bibliotheque() {
+      const page = P();
+      await coupe(184.83, '/data-studio/data', () => barre('Couche sémantique').waitFor());
+      await hoverAt(185.0, barre('Données connectées'), { dur: 0.05 });
+      await clickAt(185.4, barre('Couche sémantique'), { dur: 0.3 });
+      await page.getByText('Passer à Pro').filter({ visible: true }).first().waitFor();
+      anchor(186.0); await shot('couche_pro');
+      const illu = page.locator('main img, main svg').filter({ visible: true }).last();
+      await hoverAt(188.5, page.getByText(/Mettez plus d.ordre/).first(), { dur: 1.5 });
+      await hoverAt(192.5, null, { xy: { x: 1040, y: 330 }, dur: 2.0 });
+      await hoverAt(195.5, null, { xy: { x: 1040, y: 420 }, dur: 1.5 });
+      // 197,2 : app principale (accueil), parcourir les données
+      await coupe(197.2, '/', () => page.getByRole('link', { name: /Bases de données/ }).first().waitFor());
+      await hoverAt(198.8, page.getByRole('link', { name: /Bases de données/ }).first(), { dur: 1.0 });
+      await hoverAt(199.3, page.getByRole('link', { name: /Modèles/ }).first(), { dur: 0.4 });
+      await hoverAt(199.9, page.getByRole('link', { name: /Bases de données/ }).first(), { dur: 0.4 });
+      await clickAt(200.9, page.getByRole('link', { name: /Bases de données/ }).first(), { dur: 0.4 });
+      await sleep(800); anchor(201.4); await shot('bases');
+      const nouv = page.getByRole('button', { name: 'Nouveau', exact: true }).filter({ visible: true }).first();
+      await clickAt(203.0, nouv, { dur: 1.0 });
+      await clickAt(204.2, menu().getByRole('menuitem', { name: /icon Question$/ }), { dur: 0.5 });
+      const entrepot = menu().getByRole('menuitem', { name: /Notre merveilleux entrepôt/ });
+      await entrepot.waitFor({ timeout: 15000 });
+      await clickAt(205.95, entrepot, { dur: 0.8 });
+      const ce = menu().getByRole('menuitem', { name: /Comptes enrichis/ });
+      await ce.waitFor();
+      await hoverAt(206.9, ce, { dur: 0.6 });
+      await clickAt(207.4, ce, { dur: 0.2 });
+      await page.getByText('Filtre', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 15000 });
+      anchor(207.9); await shot('question_ce');
+    },
+
+    async dependances_intro() { await anim(209.13, 237.27); },
+
+    // 237,27-240,2 : graphe de dépendances (Pro : page réelle « Passer à Pro »), puis illustration animée
+    async graphe() {
+      const page = P();
+      await coupe(237.27, '/data-studio/glossary', () => barre('Graphe de dépendances').waitFor());
+      await hoverAt(237.65, barre('Graphe de dépendances'), { dur: 0.3 });
+      await clickAt(238.0, barre('Graphe de dépendances'), { dur: 0.15 });
+      await page.getByText('Voir comment tout se connecte').filter({ visible: true }).first().waitFor();
+      anchor(238.4); await shot('graphe_pro');
+      await hoverAt(239.7, null, { xy: { x: 1000, y: 320 }, dur: 1.0 });
+    },
+
+    async fin() { await anim(240.2, 317.28); await at(317.28); anchor(317.28); },
   };
 };
