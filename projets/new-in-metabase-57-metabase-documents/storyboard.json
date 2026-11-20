@@ -1,0 +1,174 @@
+{
+ "source": "videos_en/075_Hors_glossaire_New_in_Metabase_57_Metabase_documents.mp4",
+ "duree": 102.61,
+ "phrases": [
+  {
+   "t": 0.76,
+   "fin": 2.4,
+   "texte_en": "introducing meta-based document."
+  },
+  {
+   "t": 2.6,
+   "fin": 7.22,
+   "texte_en": "It's for when you want your data to actually tell a story instead of throwing them on a dashboard."
+  },
+  {
+   "t": 7.64,
+   "fin": 10.22,
+   "texte_en": "Here we have a customer behavior report as you can see."
+  },
+  {
+   "t": 10.5,
+   "fin": 16.98,
+   "texte_en": "It's mixed between writings, having charts, so you can make your data storytelling way better."
+  },
+  {
+   "t": 17.56,
+   "fin": 20.66,
+   "texte_en": "For the charts you can resize them as you want."
+  },
+  {
+   "t": 20.76,
+   "fin": 26.36,
+   "texte_en": "You can have two charts next to each others and for the writings you can have formatting."
+  },
+  {
+   "t": 26.66,
+   "fin": 30.56,
+   "texte_en": "For example, you can change them to headings or having a link."
+  },
+  {
+   "t": 31.08,
+   "fin": 33.08,
+   "texte_en": "And to add a new chart, let's add a new section."
+  },
+  {
+   "t": 33.38,
+   "fin": 34.12,
+   "texte_en": "Let's call it payment."
+  },
+  {
+   "t": 34.68,
+   "fin": 36.56,
+   "texte_en": "Let's make it as heading 1."
+  },
+  {
+   "t": 38.42,
+   "fin": 40.72,
+   "texte_en": "And to add a new chart just press on slash."
+  },
+  {
+   "t": 41.22,
+   "fin": 52.9,
+   "texte_en": "Here you can see at the top we can ask Meribot to add a new chart or press on chart and then you can select one of your collection or you can create a new one that will be living in the inside this document."
+  },
+  {
+   "t": 53.28,
+   "fin": 53.92,
+   "texte_en": "But you know what?"
+  },
+  {
+   "t": 54.04,
+   "fin": 55.36,
+   "texte_en": "Let's try with Meribot."
+  },
+  {
+   "t": 55.84,
+   "fin": 58.98,
+   "texte_en": "We'll tell him using and let's tag our database."
+  },
+  {
+   "t": 59.48,
+   "fin": 63.66,
+   "texte_en": "Show me the average of purchase amount for each payment method and create a bar chart comparing them."
+  },
+  {
+   "t": 63.98,
+   "fin": 69.32,
+   "texte_en": "And as you can see Meribot have created a bar chart for us and we can see that credit card is the highest."
+  },
+  {
+   "t": 69.7,
+   "fin": 77.8,
+   "texte_en": "If you don't like it simply you can just edit the query, you can edit the visualization or even you can replace it with your existing question."
+  },
+  {
+   "t": 78.24,
+   "fin": 81.96,
+   "texte_en": "And the best part is you can add comment like for example here."
+  },
+  {
+   "t": 82.82,
+   "fin": 84.42,
+   "texte_en": "Hey Matthew, what do you think about this one?"
+  },
+  {
+   "t": 85.04,
+   "fin": 93.12,
+   "texte_en": "And Matthew will get an email that I have tagged him inside this document and Matthew can add reaction to the comment as well."
+  },
+  {
+   "t": 93.46,
+   "fin": 95.44,
+   "texte_en": "Give it a try with Meribot 57."
+  }
+ ],
+ "zooms": [
+  [
+   41.2,
+   41.4,
+   49.9,
+   50.6,
+   1.684
+  ],
+  [
+   81.8,
+   82.2,
+   102.5,
+   102.6,
+   1.684
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.319,
+   0.513
+  ],
+  [
+   0.929,
+   0.185
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  80,
+  80,
+  1768,
+  868
+ ],
+ "changements_ecran": [
+  12.4,
+  13.2,
+  14.4,
+  16.0,
+  16.6,
+  17.4,
+  18.0,
+  21.6,
+  24.0,
+  30.8,
+  41.8,
+  42.6,
+  45.6,
+  49.6,
+  63.6,
+  64.8,
+  69.4,
+  74.8,
+  76.0,
+  80.6,
+  92.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
