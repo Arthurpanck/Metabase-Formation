@@ -5,387 +5,2940 @@
   {
    "t": 1.02,
    "fin": 6.12,
-   "texte_en": "We at Metabase just released something I think is super exciting, Data Studio."
+   "texte_en": "We at Metabase just released something I think is super exciting, Data Studio.",
+   "i": 0,
+   "segment": "S00",
+   "texte_en_corrige": "We at Metabase just released something I think is super exciting, Data Studio."
   },
   {
    "t": 7.28,
    "fin": 18.94,
-   "texte_en": "So we kept hearing from teams that as your Metabase grows, it gets harder to manage all the stuff in it, even to answer basic questions like, which one of these 200 tables should I be using?"
+   "texte_en": "So we kept hearing from teams that as your Metabase grows, it gets harder to manage all the stuff in it, even to answer basic questions like, which one of these 200 tables should I be using?",
+   "i": 1,
+   "segment": "S00",
+   "texte_en_corrige": "So we kept hearing from teams that as your Metabase grows, it gets harder to manage all the stuff in it, even to answer basic questions like, which one of these 200 tables should I be using?"
   },
   {
    "t": 19.16,
    "fin": 21.26,
-   "texte_en": "Or why is this chart broken?"
+   "texte_en": "Or why is this chart broken?",
+   "i": 2,
+   "segment": "S00",
+   "texte_en_corrige": "Or why is this chart broken?"
   },
   {
    "t": 21.42,
    "fin": 23.3,
-   "texte_en": "Or where did this number even come from?"
+   "texte_en": "Or where did this number even come from?",
+   "i": 3,
+   "segment": "S00",
+   "texte_en_corrige": "Or where did this number even come from?"
   },
   {
    "t": 23.9,
    "fin": 26.32,
-   "texte_en": "So we built Data Studio as an answer to this."
+   "texte_en": "So we built Data Studio as an answer to this.",
+   "i": 4,
+   "segment": "S00",
+   "texte_en_corrige": "So we built Data Studio as an answer to this."
   },
   {
    "t": 26.32,
    "fin": 30.94,
-   "texte_en": "It's a set of tools to manage your data platform inside Metabase."
+   "texte_en": "It's a set of tools to manage your data platform inside Metabase.",
+   "i": 5,
+   "segment": "S00",
+   "texte_en_corrige": "It's a set of tools to manage your data platform inside Metabase."
   },
   {
    "t": 32.06,
    "fin": 36.58,
-   "texte_en": "There are a couple of pieces to Data Studio, and let me give you a quick overview of each one."
+   "texte_en": "There are a couple of pieces to Data Studio, and let me give you a quick overview of each one.",
+   "i": 6,
+   "segment": "S00",
+   "texte_en_corrige": "There are a couple of pieces to Data Studio, and let me give you a quick overview of each one."
   },
   {
    "t": 36.96,
    "fin": 38.08,
-   "texte_en": "Let's start with transforms."
+   "texte_en": "Let's start with transforms.",
+   "i": 7,
+   "segment": "S02",
+   "texte_en_corrige": "Let's start with transforms."
   },
   {
    "t": 38.86,
    "fin": 43.3,
-   "texte_en": "The gist is you write SQL or Python code that transforms your data."
+   "texte_en": "The gist is you write SQL or Python code that transforms your data.",
+   "i": 8,
+   "segment": "S02",
+   "texte_en_corrige": "The gist is you write SQL or Python code that transforms your data."
   },
   {
    "t": 43.68,
    "fin": 52.88,
-   "texte_en": "For example, cleans up some columns, joins another table, and Metabase will write the results of this query back to your database as a new table."
+   "texte_en": "For example, cleans up some columns, joins another table, and Metabase will write the results of this query back to your database as a new table.",
+   "i": 9,
+   "segment": "S04",
+   "texte_en_corrige": "For example, cleans up some columns, joins another table, and Metabase will write the results of this query back to your database as a new table."
   },
   {
    "t": 53.64,
    "fin": 65.7,
-   "texte_en": "For example, if I run this transform, it'll create an actual new table with the transform data that I can use, for example, in the Query Builder as any old table."
+   "texte_en": "For example, if I run this transform, it'll create an actual new table with the transform data that I can use, for example, in the Query Builder as any old table.",
+   "i": 10,
+   "segment": "S04",
+   "texte_en_corrige": "For example, if I run this transform, it'll create an actual new table with the transform data that I can use, for example, in the Query Builder as any old table."
   },
   {
    "t": 66.78,
    "fin": 70.6,
-   "texte_en": "And I can tell Metabase to do this on a schedule."
+   "texte_en": "And I can tell Metabase to do this on a schedule.",
+   "i": 11,
+   "segment": "S04",
+   "texte_en_corrige": "And I can tell Metabase to do this on a schedule."
   },
   {
    "t": 71.2,
    "fin": 77.9,
-   "texte_en": "So every day at midnight, pull the source, transform it, and write the results to a table."
+   "texte_en": "So every day at midnight, pull the source, transform it, and write the results to a table.",
+   "i": 12,
+   "segment": "S04",
+   "texte_en_corrige": "So every day at midnight, pull the source, transform it, and write the results to a table."
   },
   {
    "t": 79.1,
    "fin": 84.8,
-   "texte_en": "And of course, I can continue building on these transform tables, like using them in further transformations."
+   "texte_en": "And of course, I can continue building on these transform tables, like using them in further transformations.",
+   "i": 13,
+   "segment": "S04",
+   "texte_en_corrige": "And of course, I can continue building on these transform tables, like using them in further transformations."
   },
   {
    "t": 86.44,
    "fin": 100.08,
-   "texte_en": "So that means that your entire data transformation pipeline can now live right in Metabase, instead of having these transformations scattered across various ingestion modeling tools and random scripts."
+   "texte_en": "So that means that your entire data transformation pipeline can now live right in Metabase, instead of having these transformations scattered across various ingestion modeling tools and random scripts.",
+   "i": 14,
+   "segment": "S04",
+   "texte_en_corrige": "So that means that your entire data transformation pipeline can now live right in Metabase, instead of having these transformations scattered across various ingestion modeling tools and random scripts."
   },
   {
    "t": 101.44,
    "fin": 102.96,
-   "texte_en": "And yes, you heard it right."
+   "texte_en": "And yes, you heard it right.",
+   "i": 15,
+   "segment": "S05",
+   "texte_en_corrige": "And yes, you heard it right."
   },
   {
    "t": 103.26,
    "fin": 107.8,
-   "texte_en": "You can now use Python right in Metabase to do these data transformations."
+   "texte_en": "You can now use Python right in Metabase to do these data transformations.",
+   "i": 16,
+   "segment": "S05",
+   "texte_en_corrige": "You can now use Python right in Metabase to do these data transformations."
   },
   {
    "t": 109.18,
    "fin": 118.22,
-   "texte_en": "In data structure, you can see all your tables, including the ones created by transforms, and you can prep those tables for people to use."
+   "texte_en": "In data structure, you can see all your tables, including the ones created by transforms, and you can prep those tables for people to use.",
+   "i": 17,
+   "segment": "S06",
+   "texte_en_corrige": "In data structure, you can see all your tables, including the ones created by transforms, and you can prep those tables for people to use."
   },
   {
    "t": 118.42,
    "fin": 122.4,
-   "texte_en": "You can set owners, visibility, and column metadata like formatting."
+   "texte_en": "You can set owners, visibility, and column metadata like formatting.",
+   "i": 18,
+   "segment": "S08",
+   "texte_en_corrige": "You can set owners, visibility, and column metadata like formatting."
   },
   {
    "t": 123.94,
    "fin": 126.64,
-   "texte_en": "What's really exciting, though, is segments and measures."
+   "texte_en": "What's really exciting, though, is segments and measures.",
+   "i": 19,
+   "segment": "S08",
+   "texte_en_corrige": "What's really exciting, though, is segments and measures."
   },
   {
    "t": 128.04,
    "fin": 129.7,
-   "texte_en": "Segments are saved filters."
+   "texte_en": "Segments are saved filters.",
+   "i": 20,
+   "segment": "S08",
+   "texte_en_corrige": "Segments are saved filters."
   },
   {
    "t": 130.56,
    "fin": 131.04,
-   "texte_en": "Think about it."
+   "texte_en": "Think about it.",
+   "i": 21,
+   "segment": "S08",
+   "texte_en_corrige": "Think about it."
   },
   {
    "t": 131.14,
    "fin": 136.18,
-   "texte_en": "When you say active users, does everyone in your org actually know what that means?"
+   "texte_en": "When you say active users, does everyone in your org actually know what that means?",
+   "i": 22,
+   "segment": "S09",
+   "texte_en_corrige": "When you say active users, does everyone in your org actually know what that means?"
   },
   {
    "t": 136.8,
    "fin": 137.52,
-   "texte_en": "What's active?"
+   "texte_en": "What's active?",
+   "i": 23,
+   "segment": "S09",
+   "texte_en_corrige": "What's active?"
   },
   {
    "t": 137.88,
    "fin": 139.0,
-   "texte_en": "What counts as a user?"
+   "texte_en": "What counts as a user?",
+   "i": 24,
+   "segment": "S09",
+   "texte_en_corrige": "What counts as a user?"
   },
   {
    "t": 139.86,
    "fin": 143.06,
-   "texte_en": "You can codify the definition as a segment on the table."
+   "texte_en": "You can codify the definition as a segment on the table.",
+   "i": 25,
+   "segment": "S10",
+   "texte_en_corrige": "You can codify the definition as a segment on the table."
   },
   {
    "t": 144.48,
    "fin": 146.84,
-   "texte_en": "Similarly, measures are saved aggregations."
+   "texte_en": "Similarly, measures are saved aggregations.",
+   "i": 26,
+   "segment": "S10",
+   "texte_en_corrige": "Similarly, measures are saved aggregations."
   },
   {
    "t": 147.68,
    "fin": 159.48,
-   "texte_en": "You can define how you calculate revenue or lifetime value, and these become the official definitions that people can use instead of everyone writing their own versions or asking the data team."
+   "texte_en": "You can define how you calculate revenue or lifetime value, and these become the official definitions that people can use instead of everyone writing their own versions or asking the data team.",
+   "i": 27,
+   "segment": "S10",
+   "texte_en_corrige": "You can define how you calculate revenue or lifetime value, and these become the official definitions that people can use instead of everyone writing their own versions or asking the data team."
   },
   {
    "t": 160.94,
    "fin": 168.94,
-   "texte_en": "People see these definitions in the Query Builder when asking questions on this table, segments as filter options, and measures as aggregations."
+   "texte_en": "People see these definitions in the Query Builder when asking questions on this table, segments as filter options, and measures as aggregations.",
+   "i": 28,
+   "segment": "S10",
+   "texte_en_corrige": "People see these definitions in the Query Builder when asking questions on this table, segments as filter options, and measures as aggregations."
   },
   {
    "t": 171.64,
    "fin": 181.82,
-   "texte_en": "Once you trust from the tables and you prep them for people to use, maybe define segments and measures, it's time to let people know that this is the data that they should be using."
+   "texte_en": "Once you trust from the tables and you prep them for people to use, maybe define segments and measures, it's time to let people know that this is the data that they should be using.",
+   "i": 29,
+   "segment": "S10",
+   "texte_en_corrige": "Once you trust from the tables and you prep them for people to use, maybe define segments and measures, it's time to let people know that this is the data that they should be using."
   },
   {
    "t": 182.68,
    "fin": 184.5,
-   "texte_en": "And that's what the library is for."
+   "texte_en": "And that's what the library is for.",
+   "i": 30,
+   "segment": "S11",
+   "texte_en_corrige": "And that's what the library is for."
   },
   {
    "t": 185.32,
    "fin": 196.44,
-   "texte_en": "You can publish your clean tables to the library, as well as metrics and SQL snippets if you want, to create a set of curated, high-trust content."
+   "texte_en": "You can publish your clean tables to the library, as well as metrics and SQL snippets if you want, to create a set of curated, high-trust content.",
+   "i": 31,
+   "segment": "S13",
+   "texte_en_corrige": "You can publish your clean tables to the library, as well as metrics and SQL snippets if you want, to create a set of curated, high-trust content."
   },
   {
    "t": 197.6,
    "fin": 201.2,
-   "texte_en": "The tables and metrics in the library will be surfaced in navigation and search."
+   "texte_en": "The tables and metrics in the library will be surfaced in navigation and search.",
+   "i": 32,
+   "segment": "S13",
+   "texte_en_corrige": "The tables and metrics in the library will be surfaced in navigation and search."
   },
   {
    "t": 201.96,
    "fin": 207.96,
-   "texte_en": "And when people create questions, library tables and metrics show up first like this table that I transformed before."
+   "texte_en": "And when people create questions, library tables and metrics show up first like this table that I transformed before.",
+   "i": 33,
+   "segment": "S13",
+   "texte_en_corrige": "And when people create questions, library tables and metrics show up first like this table that I transformed before."
   },
   {
    "t": 208.7,
    "fin": 219.08,
-   "texte_en": "So instead of scrolling through 200 raw tables wondering which one should we be using, people can see the official high-trust clean tables that you've chosen to publish."
+   "texte_en": "So instead of scrolling through 200 raw tables wondering which one should we be using, people can see the official high-trust clean tables that you've chosen to publish.",
+   "i": 34,
+   "segment": "S13",
+   "texte_en_corrige": "So instead of scrolling through 200 raw tables wondering which one should we be using, people can see the official high-trust clean tables that you've chosen to publish."
   },
   {
    "t": 219.8,
    "fin": 222.3,
-   "texte_en": "And you can version control your library with Git Sync."
+   "texte_en": "And you can version control your library with Git Sync.",
+   "i": 35,
+   "segment": "S14",
+   "texte_en_corrige": "And you can version control your library with Git Sync."
   },
   {
    "t": 223.34,
    "fin": 224.24,
-   "texte_en": "And here's the key part."
+   "texte_en": "And here's the key part.",
+   "i": 36,
+   "segment": "S14",
+   "texte_en_corrige": "And here's the key part."
   },
   {
    "t": 224.84,
    "fin": 234.7,
-   "texte_en": "Because all your data transformations can be in meta-base, and your questions are in meta-base, we can show you the complete picture of all dependencies in your data."
+   "texte_en": "Because all your data transformations can be in meta-base, and your questions are in meta-base, we can show you the complete picture of all dependencies in your data.",
+   "i": 37,
+   "segment": "S14",
+   "texte_en_corrige": "Because all your data transformations can be in meta-base, and your questions are in meta-base, we can show you the complete picture of all dependencies in your data."
   },
   {
    "t": 235.46,
    "fin": 237.48,
-   "texte_en": "That's what dependency graph is about."
+   "texte_en": "That's what dependency graph is about.",
+   "i": 38,
+   "segment": "S15",
+   "texte_en_corrige": "That's what dependency graph is about."
   },
   {
    "t": 238.14,
    "fin": 251.52,
-   "texte_en": "I can pick a dashboard and track where each number on this dashboard is coming from, which question, which segment, which measure, table is involved, and which transformations were used to create those tables."
+   "texte_en": "I can pick a dashboard and track where each number on this dashboard is coming from, which question, which segment, which measure, table is involved, and which transformations were used to create those tables.",
+   "i": 39,
+   "segment": "S16",
+   "texte_en_corrige": "I can pick a dashboard and track where each number on this dashboard is coming from, which question, which segment, which measure, table is involved, and which transformations were used to create those tables."
   },
   {
    "t": 252.08,
    "fin": 258.74,
-   "texte_en": "So you can see the complete lineage, including transforms, and track and verify where each piece of the data comes from."
+   "texte_en": "So you can see the complete lineage, including transforms, and track and verify where each piece of the data comes from.",
+   "i": 40,
+   "segment": "S16",
+   "texte_en_corrige": "So you can see the complete lineage, including transforms, and track and verify where each piece of the data comes from."
   },
   {
    "t": 259.94,
    "fin": 261.72,
-   "texte_en": "And the other way around works too."
+   "texte_en": "And the other way around works too.",
+   "i": 41,
+   "segment": "S16",
+   "texte_en_corrige": "And the other way around works too."
   },
   {
    "t": 262.02,
    "fin": 265.48,
-   "texte_en": "You can see which entities depend on any particular data source."
+   "texte_en": "You can see which entities depend on any particular data source.",
+   "i": 42,
+   "segment": "S16",
+   "texte_en_corrige": "You can see which entities depend on any particular data source."
   },
   {
    "t": 265.94,
    "fin": 273.46,
-   "texte_en": "So for example, if I may need to make any changes to a table, I know exactly what will be affected by those changes."
+   "texte_en": "So for example, if I may need to make any changes to a table, I know exactly what will be affected by those changes.",
+   "i": 43,
+   "segment": "S16",
+   "texte_en_corrige": "So for example, if I may need to make any changes to a table, I know exactly what will be affected by those changes."
   },
   {
    "t": 274.4,
    "fin": 278.6,
-   "texte_en": "And if something breaks, it'll show up in dependency diagnostics."
+   "texte_en": "And if something breaks, it'll show up in dependency diagnostics.",
+   "i": 44,
+   "segment": "S16",
+   "texte_en_corrige": "And if something breaks, it'll show up in dependency diagnostics."
   },
   {
    "t": 279.54,
    "fin": 283.98,
-   "texte_en": "Maybe a column got renamed, and now the query doesn't work."
+   "texte_en": "Maybe a column got renamed, and now the query doesn't work.",
+   "i": 45,
+   "segment": "S16",
+   "texte_en_corrige": "Maybe a column got renamed, and now the query doesn't work."
   },
   {
    "t": 284.54,
    "fin": 289.88,
-   "texte_en": "Here you can see what's broken, what the error is, and which questions need to be fixed."
+   "texte_en": "Here you can see what's broken, what the error is, and which questions need to be fixed.",
+   "i": 46,
+   "segment": "S16",
+   "texte_en_corrige": "Here you can see what's broken, what the error is, and which questions need to be fixed."
   },
   {
    "t": 291.44,
    "fin": 292.7,
-   "texte_en": "So that's the idea."
+   "texte_en": "So that's the idea.",
+   "i": 47,
+   "segment": "S16",
+   "texte_en_corrige": "So that's the idea."
   },
   {
    "t": 293.04,
    "fin": 294.66,
-   "texte_en": "You can have everything in meta-base."
+   "texte_en": "You can have everything in meta-base.",
+   "i": 48,
+   "segment": "S17",
+   "texte_en_corrige": "You can have everything in meta-base."
   },
   {
    "t": 295.08,
    "fin": 310.92,
-   "texte_en": "Your transforms, definitions, segments, and measures, and also your questions and charts, which means you can see the full lineage of your data, verify and track what's going on every step of the way, and publish the content you trust for other people to use."
+   "texte_en": "Your transforms, definitions, segments, and measures, and also your questions and charts, which means you can see the full lineage of your data, verify and track what's going on every step of the way, and publish the content you trust for other people to use.",
+   "i": 49,
+   "segment": "S17",
+   "texte_en_corrige": "Your transforms, definitions, segments, and measures, and also your questions and charts, which means you can see the full lineage of your data, verify and track what's going on every step of the way, and publish the content you trust for other people to use."
   }
  ],
- "zooms": [],
- "centres_fenetre": [],
- "fondus": [],
+ "zooms": [
+  [
+   32.47,
+   32.47,
+   34.5,
+   35.3,
+   2.0
+  ],
+  [
+   34.9,
+   35.3,
+   36.6,
+   36.7,
+   3.06
+  ],
+  [
+   42.47,
+   42.77,
+   45.0,
+   45.25,
+   2.02
+  ],
+  [
+   52.37,
+   52.85,
+   54.25,
+   54.8,
+   3.88
+  ],
+  [
+   61.2,
+   61.55,
+   63.0,
+   63.3,
+   3.12
+  ],
+  [
+   68.5,
+   69.0,
+   74.4,
+   74.85,
+   1.51
+  ],
+  [
+   84.0,
+   84.3,
+   85.95,
+   86.2,
+   2.14
+  ],
+  [
+   104.55,
+   104.85,
+   106.0,
+   106.15,
+   2.14
+  ],
+  [
+   106.13,
+   106.2,
+   106.85,
+   107.1,
+   1.76
+  ],
+  [
+   111.07,
+   111.07,
+   111.65,
+   112.05,
+   2.14
+  ],
+  [
+   113.97,
+   114.45,
+   115.5,
+   116.0,
+   1.54
+  ],
+  [
+   117.0,
+   117.45,
+   118.5,
+   118.85,
+   1.51
+  ],
+  [
+   139.9,
+   140.3,
+   141.65,
+   141.7,
+   2.64
+  ],
+  [
+   147.5,
+   147.9,
+   149.55,
+   149.65,
+   2.64
+  ],
+  [
+   166.4,
+   166.8,
+   167.0,
+   167.3,
+   2.21
+  ],
+  [
+   168.4,
+   168.8,
+   172.15,
+   172.2,
+   2.64
+  ],
+  [
+   184.83,
+   184.83,
+   185.65,
+   186.0,
+   2.42
+  ],
+  [
+   198.5,
+   199.05,
+   201.15,
+   201.7,
+   3.12
+  ],
+  [
+   205.55,
+   206.1,
+   207.55,
+   208.0,
+   2.63
+  ],
+  [
+   237.27,
+   237.27,
+   238.9,
+   239.4,
+   3.12
+  ],
+  [
+   284.0,
+   284.5,
+   286.6,
+   287.1,
+   1.8
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.674,
+   0.234
+  ],
+  [
+   0.214,
+   0.256
+  ],
+  [
+   0.71,
+   0.247
+  ],
+  [
+   0.39,
+   0.537
+  ],
+  [
+   0.807,
+   0.16
+  ],
+  [
+   0.478,
+   0.462
+  ],
+  [
+   0.356,
+   0.4
+  ],
+  [
+   0.724,
+   0.233
+  ],
+  [
+   0.68,
+   0.287
+  ],
+  [
+   0.276,
+   0.241
+  ],
+  [
+   0.454,
+   0.4
+  ],
+  [
+   0.613,
+   0.536
+  ],
+  [
+   0.774,
+   0.81
+  ],
+  [
+   0.774,
+   0.81
+  ],
+  [
+   0.256,
+   0.617
+  ],
+  [
+   0.223,
+   0.211
+  ],
+  [
+   0.239,
+   0.206
+  ],
+  [
+   0.189,
+   0.292
+  ],
+  [
+   0.225,
+   0.3
+  ],
+  [
+   0.189,
+   0.16
+  ],
+  [
+   0.672,
+   0.521
+  ]
+ ],
+ "fondus": [
+  [
+   311.33,
+   311.7
+  ]
+ ],
  "fenetre_ref": [
-  0,
-  0,
-  1920,
-  948
+  246,
+  115,
+  1429,
+  849
  ],
  "changements_ecran": [
-  1.2,
-  2.6,
-  3.8,
-  5.2,
-  7.2,
-  8.0,
-  9.6,
-  11.2,
-  12.2,
-  12.8,
-  14.4,
-  15.2,
-  16.0,
-  16.6,
-  18.0,
-  18.6,
-  19.4,
-  20.0,
-  21.2,
-  21.8,
-  22.6,
-  23.8,
-  24.6,
-  25.6,
-  31.6,
-  32.2,
-  36.8,
-  39.6,
-  40.6,
-  41.2,
-  42.2,
-  50.8,
-  52.4,
-  54.4,
+  32.47,
+  34.4,
+  36.7,
+  39.53,
+  42.23,
+  45.2,
+  50.65,
   55.4,
   61.2,
-  63.0,
-  68.6,
-  74.6,
-  84.0,
-  86.0,
-  87.2,
-  89.6,
-  92.2,
-  95.4,
-  96.4,
-  98.2,
-  99.4,
-  100.8,
-  101.4,
-  103.6,
-  104.4,
-  106.2,
+  63.2,
+  65.5,
+  67.4,
+  74.4,
+  81.0,
+  83.4,
+  86.2,
+  87.17,
+  103.9,
+  106.15,
   109.6,
-  111.0,
-  114.0,
-  115.6,
-  117.0,
-  118.6,
+  111.07,
+  127.85,
   131.0,
-  132.6,
-  133.4,
-  134.6,
-  136.8,
-  138.4,
-  139.4,
-  140.2,
-  141.6,
-  147.4,
-  149.6,
-  166.4,
-  167.2,
-  168.4,
-  169.4,
-  170.2,
+  139.5,
+  141.7,
+  145.5,
+  149.8,
+  161.0,
+  162.66,
+  164.66,
   172.2,
-  173.8,
-  175.2,
-  175.8,
-  178.2,
-  178.8,
-  180.8,
-  182.4,
-  184.8,
+  183.03,
+  184.83,
+  186.0,
   187.2,
-  188.0,
-  190.0,
-  198.6,
-  201.2,
+  190.05,
+  197.2,
+  201.15,
+  204.46,
   207.8,
-  209.2,
-  210.2,
-  216.6,
-  217.6,
-  219.8,
-  222.6,
-  223.4,
-  225.4,
-  228.2,
-  228.8,
-  230.6,
-  232.2,
-  234.0,
-  235.0,
-  237.2,
-  239.0,
-  284.0,
-  286.8,
-  292.2,
-  293.8,
-  294.6,
-  296.0,
-  297.2,
-  298.6,
-  299.4,
-  301.0,
-  302.2,
-  304.6,
-  308.0,
-  308.8,
-  309.6,
-  311.4
+  209.13,
+  235.33,
+  237.27,
+  240.15,
+  265.05,
+  271.3,
+  278.2,
+  281.85,
+  292.23,
+  311.33,
+  311.7
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "face_cam",
+   "cible": "Face cam plein cadre, voix d'introduction",
+   "ecran": "face cam",
+   "phrase": 0
+  },
+  {
+   "t": 16.37,
+   "type": "incrustation",
+   "cible": "Carte A apparait (haut droite x1319-1754, y134-435) : sélecteur « Data », champ de recherche contenant « account », liste « Account / Account / Account / Accounts »",
+   "ecran": "face cam",
+   "fin": 23.8,
+   "phrase": 1
+  },
+  {
+   "t": 20.27,
+   "type": "incrustation",
+   "cible": "Carte B apparait (x1325-1765, y503-833) : « There was a problem with your question » (Survey Jan 2023 Model - Final), « Here's the full error message : ERROR: column source.Question 4521_id does not exist  Position: 1249 »",
+   "ecran": "face cam",
+   "fin": 23.8,
+   "phrase": 2
+  },
+  {
+   "t": 32.4,
+   "type": "clic",
+   "cible": "Icône grille (menu applications) en haut à droite à côté de « + New » (clic juste avant la coupe, non visible)",
+   "ecran": "app principale",
+   "note": "déduit : menu déjà ouvert à la première image UI",
+   "phrase": 6
+  },
+  {
+   "t": 32.47,
+   "type": "coupe",
+   "cible": "Coupe franche face cam -> app principale Metabase (accueil « A look at Orders », « A summary of Analytic Events », « Some insights about Reviews », « Metabase tips ») zoomée x2,0 sur le coin haut droit ; le menu applications est DEJA ouvert",
+   "ecran": "app principale",
+   "phrase": 6
+  },
+  {
+   "t": 32.9,
+   "type": "deplacement",
+   "cible": "Curseur descend le long du menu : « Admin Admin admin@example.com » (avatar AA), « Main app », « Data studio », « Admin », « Help ▸ », « Sign out »",
+   "ecran": "app principale",
+   "phrase": 6
+  },
+  {
+   "t": 33.65,
+   "type": "survol",
+   "cible": "« Data studio » du menu applications",
+   "ecran": "app principale",
+   "phrase": 6
+  },
+  {
+   "t": 34.2,
+   "type": "clic",
+   "cible": "« Data studio » (menu applications)",
+   "ecran": "app principale",
+   "resultat": "page Data structure à 34.4",
+   "phrase": 6
+  },
+  {
+   "t": 34.4,
+   "type": "survol",
+   "cible": "En-tête de colonne « Published » (Name / Owner / Rows / Published) de Data structure, curseur main",
+   "ecran": "Data structure",
+   "phrase": 6
+  },
+  {
+   "t": 34.9,
+   "type": "camera",
+   "cible": "Panoramique flou (34.9-35.3) vers la barre latérale, zoom x3,06 (voir zooms_detail Z2)",
+   "ecran": "Data structure",
+   "phrase": 6
+  },
+  {
+   "t": 35.3,
+   "type": "attente",
+   "cible": "Barre latérale Data Studio visible (Library, Data structure surligné, Glossary, Dependency graph, Dependency diagnostics, Transforms) ; liste « Our Wonderful Data Warehouse », « Sample Database » ; pas de curseur",
+   "ecran": "Data structure",
+   "phrase": 6
+  },
+  {
+   "t": 36.7,
+   "type": "carte_titre",
+   "cible": "Carte « Transforms » (coupe franche)",
+   "ecran": "carte",
+   "phrase": 7
+  },
+  {
+   "t": 39.5,
+   "type": "face_cam",
+   "cible": "Face cam plein cadre (explication SQL/Python)",
+   "ecran": "face cam",
+   "phrase": 8
+  },
+  {
+   "t": 42.23,
+   "type": "coupe",
+   "cible": "Coupe franche face cam -> Data Studio > Transforms zoomé x2,02 ; bulle face cam apparait",
+   "ecran": "Transforms",
+   "phrase": 8
+  },
+  {
+   "t": 42.3,
+   "type": "survol",
+   "cible": "Bouton « + New » (haut droite) avec infobulle noire « Create a transform »",
+   "ecran": "Transforms",
+   "phrase": 8
+  },
+  {
+   "t": 42.5,
+   "type": "clic",
+   "cible": "« + New » (liste Transforms)",
+   "ecran": "Transforms",
+   "resultat": "menu « Create your transform with… » à 42.7",
+   "phrase": 8
+  },
+  {
+   "t": 42.95,
+   "type": "survol",
+   "cible": "Menu : « Query builder »",
+   "ecran": "menu New",
+   "phrase": 8
+  },
+  {
+   "t": 43.2,
+   "type": "survol",
+   "cible": "Menu : « SQL query » (surligné)",
+   "ecran": "menu New",
+   "phrase": 8
+  },
+  {
+   "t": 44.95,
+   "type": "clic",
+   "cible": "« SQL query » (menu « Create your transform with… » : Query builder, SQL query, Python script, Copy of a saved question, Transform folder)",
+   "ecran": "menu New",
+   "resultat": "éditeur « New transform » à 45.2",
+   "phrase": 9
+  },
+  {
+   "t": 45.55,
+   "type": "collage",
+   "cible": "Code SQL collé en une fois dans l'éditeur (15 lignes), base « Our Wonderful Data Warehouse » ; aucune frappe lente",
+   "ecran": "éditeur SQL",
+   "texte": "voir analyse.md §SQL1",
+   "phrase": 9
+  },
+  {
+   "t": 46.0,
+   "type": "attente",
+   "cible": "Éditeur SQL, panneau « Results preview » vide (« To see results, click on the Run button or type (⌘ + return) »), curseur flèche immobile",
+   "ecran": "éditeur SQL",
+   "fin": 50.0,
+   "phrase": 9
+  },
+  {
+   "t": 50.1,
+   "type": "deplacement",
+   "cible": "Curseur vers le bouton bleu « Save » (haut droite)",
+   "ecran": "éditeur SQL",
+   "phrase": 9
+  },
+  {
+   "t": 50.4,
+   "type": "clic",
+   "cible": "« Save » (en-tête New transform)",
+   "ecran": "éditeur SQL",
+   "resultat": "modale « Save your transform » à 50.65",
+   "phrase": 9
+  },
+  {
+   "t": 50.95,
+   "type": "modale",
+   "cible": "Modale « Save your transform » : Name « Events transformed », Schema « public », Table name « events_transformed », Collection « Transforms », case « Incremental transformation » (« Only process new and changed data », éteinte), boutons Back / Save",
+   "ecran": "modale",
+   "phrase": 9
+  },
+  {
+   "t": 52.4,
+   "type": "camera",
+   "cible": "Zoom x3,88 sur Table name / Collection / Incremental (voir Z4)",
+   "ecran": "modale",
+   "phrase": 9
+  },
+  {
+   "t": 54.8,
+   "type": "survol",
+   "cible": "Curseur I-beam sur le champ Table name (pas de saisie)",
+   "ecran": "modale",
+   "phrase": 10
+  },
+  {
+   "t": 55.1,
+   "type": "clic",
+   "cible": "« Save » (modale Save your transform, bas droite)",
+   "ecran": "modale",
+   "resultat": "page de la transform à 55.4",
+   "phrase": 10
+  },
+  {
+   "t": 55.4,
+   "type": "changement_ecran",
+   "cible": "Page « Events transformed » : onglets Definition / Run / Settings / Dependencies, code SQL en lecture, « Our Wonderful Data Warehouse »",
+   "ecran": "transform",
+   "phrase": 10
+  },
+  {
+   "t": 56.1,
+   "type": "clic",
+   "cible": "Onglet « Run »",
+   "ecran": "transform",
+   "resultat": "onglet Run à 56.25",
+   "phrase": 10
+  },
+  {
+   "t": 57.3,
+   "type": "clic",
+   "cible": "Bouton bleu « Run now » (onglet Run, à droite de « This transform hasn't been run… »)",
+   "ecran": "transform Run",
+   "resultat": "« Run transform… » (spinner) à 57.5",
+   "phrase": 10
+  },
+  {
+   "t": 58.25,
+   "type": "changement_ecran",
+   "cible": "Exécution terminée : « Last ran a few seconds ago successfully » avec bouton vert (« Run succeeded »)",
+   "ecran": "transform Run",
+   "phrase": 10
+  },
+  {
+   "t": 60.0,
+   "type": "clic",
+   "cible": "Onglet « Settings »",
+   "ecran": "transform",
+   "resultat": "Ownership (Owner : Admin Person), Transform target (Our Wonderful Data Warehouse · public · events_transformed, « Change target », « Edit this table's metadata »), Incremental transformation",
+   "phrase": 10
+  },
+  {
+   "t": 60.75,
+   "type": "clic",
+   "cible": "Lien de la table cible « Our Wonderful Data Warehouse > public > events_transformed » ou ouverture de l'app principale (à confirmer visuellement : floue)",
+   "ecran": "transform Settings",
+   "incertain": true,
+   "phrase": 10
+  },
+  {
+   "t": 61.2,
+   "type": "changement_ecran",
+   "cible": "Navigation (flou) vers l'app principale, page question ; zoom x3,12 sur Search / « + New »",
+   "ecran": "app principale",
+   "phrase": 10
+  },
+  {
+   "t": 62.15,
+   "type": "survol",
+   "cible": "« + New » (haut droite, curseur main)",
+   "ecran": "app principale",
+   "phrase": 10
+  },
+  {
+   "t": 62.5,
+   "type": "clic",
+   "cible": "« + New » (app principale)",
+   "ecran": "app principale",
+   "resultat": "menu Question / SQL query / Dashboard / Document",
+   "phrase": 10
+  },
+  {
+   "t": 62.9,
+   "type": "clic",
+   "cible": "« Question » (menu + New)",
+   "ecran": "menu New",
+   "resultat": "« Pick your starting data » à 63.2",
+   "phrase": 10
+  },
+  {
+   "t": 63.5,
+   "type": "survol",
+   "cible": "Modale « Pick your starting data » : liste de bases (Our Wonderful Data Warehouse, Sample Database…)",
+   "ecran": "sélecteur de données",
+   "phrase": 10
+  },
+  {
+   "t": 63.9,
+   "type": "clic",
+   "cible": "« Our Wonderful Data Warehouse » (liste de bases) puis liste de tables (64.16)",
+   "ecran": "sélecteur de données",
+   "incertain": true,
+   "phrase": 10
+  },
+  {
+   "t": 64.85,
+   "type": "survol",
+   "cible": "« Events Transformed » dans la liste de tables (défilement par la molette entre 64.2 et 64.8)",
+   "ecran": "sélecteur de données",
+   "phrase": 10
+  },
+  {
+   "t": 65.1,
+   "type": "clic",
+   "cible": "« Events Transformed » (liste de tables)",
+   "ecran": "sélecteur de données",
+   "resultat": "Query Builder « Our Wonderful Data Warehouse > Events Transformed » à 65.5 : Data, Filter, Summarize",
+   "phrase": 10
+  },
+  {
+   "t": 66.0,
+   "type": "attente",
+   "cible": "Éditeur de question (Data : Events Transformed ; Filter ; Summarize ; Visualize), curseur immobile",
+   "ecran": "question",
+   "fin": 67.3,
+   "phrase": 10
+  },
+  {
+   "t": 67.4,
+   "type": "coupe",
+   "cible": "Retour à la page de la transform (onglet Run) : « Run it on a schedule with tags »",
+   "ecran": "transform Run",
+   "phrase": 11
+  },
+  {
+   "t": 68.5,
+   "type": "camera",
+   "cible": "Zoom x1,51 sur « Run it on a schedule with tags »",
+   "ecran": "transform Run",
+   "phrase": 11
+  },
+  {
+   "t": 68.95,
+   "type": "clic",
+   "cible": "Champ « Run it on a schedule with tags » (curseur I-beam à droite)",
+   "ecran": "transform Run",
+   "resultat": "liste de balises à 69.3",
+   "phrase": 11
+  },
+  {
+   "t": 69.3,
+   "type": "menu",
+   "cible": "Liste : « daily », « hourly », « monthly », « weekly »",
+   "ecran": "transform Run",
+   "phrase": 11
+  },
+  {
+   "t": 70.0,
+   "type": "survol",
+   "cible": "« daily » (surligné)",
+   "ecran": "liste de balises",
+   "phrase": 11
+  },
+  {
+   "t": 70.95,
+   "type": "clic",
+   "cible": "« daily » (balise)",
+   "ecran": "liste de balises",
+   "resultat": "pastille « daily ▾ » dans le champ à 71.0",
+   "phrase": 12
+  },
+  {
+   "t": 72.0,
+   "type": "attente",
+   "cible": "Liste encore affichée puis refermée vers 73.0 ; curseur flèche en bas",
+   "ecran": "transform Run",
+   "phrase": 12
+  },
+  {
+   "t": 75.5,
+   "type": "toast",
+   "cible": "Toast sombre en bas à gauche (visible 75.4-76.0) confirmant la mise à jour de la planification",
+   "ecran": "transform Run",
+   "incertain": true,
+   "phrase": 12
+  },
+  {
+   "t": 80.8,
+   "type": "clic",
+   "cible": "Entrée « Transforms » de la barre latérale (curseur vu vers 80.5-80.9)",
+   "ecran": "transform Run",
+   "incertain": true,
+   "resultat": "liste Transforms à 81.0 (5 lignes + Python library)",
+   "phrase": 13
+  },
+  {
+   "t": 81.5,
+   "type": "survol",
+   "cible": "Liste Transforms : curseur descend entre les lignes (Event funnel, Accounts - transformed, Page views, Events transformed, Accounts - enriched, Python library)",
+   "ecran": "Transforms",
+   "phrase": 13
+  },
+  {
+   "t": 83.2,
+   "type": "clic",
+   "cible": "Ligne « Accounts - enriched »",
+   "ecran": "Transforms",
+   "resultat": "page Accounts - enriched (onglet Definition, SQL 22 lignes) à 83.4",
+   "phrase": 13
+  },
+  {
+   "t": 84.0,
+   "type": "camera",
+   "cible": "Zoom x2,14 sur le code SQL (Z7)",
+   "ecran": "transform",
+   "phrase": 13
+  },
+  {
+   "t": 84.4,
+   "type": "double_clic",
+   "cible": "Mot « events_transformed » (ligne 6, FROM) dans le code : sélection surlignée en bleu",
+   "ecran": "transform",
+   "resultat": "mot sélectionné 84.5-85.9",
+   "phrase": 13
+  },
+  {
+   "t": 86.2,
+   "type": "changement_ecran",
+   "cible": "Retour au plan large (sortie du zoom) ; curseur flèche",
+   "ecran": "transform",
+   "phrase": 14
+  },
+  {
+   "t": 87.17,
+   "type": "coupe",
+   "cible": "Coupe franche vers face cam plein cadre",
+   "ecran": "face cam",
+   "phrase": 14
+  },
+  {
+   "t": 92.43,
+   "type": "incrustation",
+   "cible": "Carte C apparait (haut droite x1198-1895, y19-454) : liste Transforms avec barre latérale (Transforms surligné)",
+   "ecran": "face cam",
+   "fin": 95.43,
+   "phrase": 14
+  },
+  {
+   "t": 103.9,
+   "type": "coupe",
+   "cible": "Coupe franche face cam -> Transforms (liste à 6 lignes avec « Output table »), bulle face cam",
+   "ecran": "Transforms",
+   "phrase": 16
+  },
+  {
+   "t": 104.1,
+   "type": "survol",
+   "cible": "« + New » avec infobulle « Create a transform »",
+   "ecran": "Transforms",
+   "phrase": 16
+  },
+  {
+   "t": 104.5,
+   "type": "clic",
+   "cible": "« + New »",
+   "ecran": "Transforms",
+   "resultat": "menu à 104.8",
+   "phrase": 16
+  },
+  {
+   "t": 105.15,
+   "type": "survol",
+   "cible": "« SQL query » (surligné)",
+   "ecran": "menu New",
+   "phrase": 16
+  },
+  {
+   "t": 105.55,
+   "type": "survol",
+   "cible": "« Python script »",
+   "ecran": "menu New",
+   "phrase": 16
+  },
+  {
+   "t": 105.95,
+   "type": "clic",
+   "cible": "« Python script »",
+   "ecran": "menu New",
+   "resultat": "éditeur Python (modèle par défaut) à 106.15",
+   "phrase": 16
+  },
+  {
+   "t": 106.2,
+   "type": "changement_ecran",
+   "cible": "Éditeur Python « New transform » : « # Write your Python transformation script here / import common / import pandas as pd / def transform(): … return pd.DataFrame([{\"message\": \"Hello from Python transform!\"}]) » ; zoom x1,76",
+   "ecran": "éditeur Python",
+   "phrase": 16
+  },
+  {
+   "t": 106.95,
+   "type": "saisie",
+   "cible": "Script Python complet remplace le modèle (sélection bleue à 107.1-107.5 puis collage) ; volet « Pick tables and alias them » à gauche (Select a table…, Enter alias, Add a table)",
+   "ecran": "éditeur Python",
+   "texte": "voir analyse.md §PY1",
+   "phrase": 16
+  },
+  {
+   "t": 109.1,
+   "type": "attente",
+   "cible": "Éditeur Python, volet gauche, panneau Results preview / Output vides ; curseur fixe",
+   "ecran": "éditeur Python",
+   "fin": 109.55,
+   "phrase": 17
+  },
+  {
+   "t": 109.6,
+   "type": "carte_titre",
+   "cible": "Carte « Data structure » (coupe franche)",
+   "ecran": "carte",
+   "phrase": 17
+  },
+  {
+   "t": 111.07,
+   "type": "coupe",
+   "cible": "Coupe franche vers Data Studio, zoom x2,14 sur la barre latérale, curseur main sur « Data structure » (déjà surligné)",
+   "ecran": "Data structure",
+   "phrase": 17
+  },
+  {
+   "t": 111.1,
+   "type": "clic",
+   "cible": "« Data structure » (barre latérale)",
+   "ecran": "barre latérale",
+   "note": "surbrillance déjà active à la première image ; clic a lieu à ±0,1 s de la coupe",
+   "phrase": 17
+  },
+  {
+   "t": 112.1,
+   "type": "survol",
+   "cible": "Chevron / ligne « Our Wonderful Data Warehouse » (liste Name / Owner / Rows / Published)",
+   "ecran": "Data structure",
+   "phrase": 17
+  },
+  {
+   "t": 112.95,
+   "type": "clic",
+   "cible": "« Our Wonderful Data Warehouse » (chevron de dépliage)",
+   "ecran": "Data structure",
+   "resultat": "10 tables dépliées à 113.15",
+   "phrase": 17
+  },
+  {
+   "t": 113.15,
+   "type": "changement_ecran",
+   "cible": "Tables : Accounts 2,495 ; Accounts Enriched (vide) ; Analytic Events 37,169 ; Events Transformed 37,137 ; Feedback 642 ; Invoices 13,856 ; Orders 18,760 ; People 2,500 ; Products 200 ; Reviews 1,112 ; puis « Sample Database » replié",
+   "ecran": "Data structure",
+   "phrase": 17
+  },
+  {
+   "t": 114.15,
+   "type": "survol",
+   "cible": "Ligne « Accounts Enriched » (zoom x1,54 ; curseur main)",
+   "ecran": "Data structure",
+   "phrase": 17
+  },
+  {
+   "t": 115.0,
+   "type": "clic",
+   "cible": "Ligne « Accounts Enriched »",
+   "ecran": "Data structure",
+   "resultat": "panneau « Table details » à droite à 115.15",
+   "phrase": 17
+  },
+  {
+   "t": 115.5,
+   "type": "changement_ecran",
+   "cible": "Panneau Table details : Accounts Enriched, « Give this table a description », boutons Publish / Sync settings, Attributes (Owner « No owner », Visibility layer « Internal », Entity type « Person », Source « Metabase transform » + puce « Accounts - enriched »), Metadata",
+   "ecran": "Data structure",
+   "phrase": 17
+  },
+  {
+   "t": 116.15,
+   "type": "clic",
+   "cible": "Liste déroulante « Owner » (No owner)",
+   "ecran": "Table details",
+   "resultat": "liste d'utilisateurs 116.45",
+   "phrase": 17
+  },
+  {
+   "t": 116.85,
+   "type": "clic",
+   "cible": "« Admin Person » dans la liste Owner",
+   "ecran": "Table details",
+   "resultat": "Owner = Admin Person à 117.25",
+   "phrase": 17
+  },
+  {
+   "t": 117.5,
+   "type": "clic",
+   "cible": "Liste « Visibility layer » (Internal)",
+   "ecran": "Table details",
+   "resultat": "options Hidden / Internal / Final (117.5-117.9)",
+   "phrase": 17
+  },
+  {
+   "t": 118.15,
+   "type": "clic",
+   "cible": "« Final » (Visibility layer)",
+   "ecran": "Table details",
+   "resultat": "valeur Final à 118.13-118.25 ; toast sombre en bas à gauche à 118.5",
+   "phrase": 17
+  },
+  {
+   "t": 119.2,
+   "type": "défilement",
+   "cible": "Liste des champs du panneau (Fields : ID, Acct Name, Last Active At, Source Clean, Created At, Legacy Plan, …)",
+   "ecran": "Table details",
+   "phrase": 18
+  },
+  {
+   "t": 119.85,
+   "type": "clic",
+   "cible": "Champ « Last Active At »",
+   "ecran": "Table details",
+   "resultat": "panneau « Field details » à droite à 120.15",
+   "phrase": 18
+  },
+  {
+   "t": 121.0,
+   "type": "défilement",
+   "cible": "Panneau Field details défile vers « Date style »",
+   "ecran": "Field details",
+   "phrase": 18
+  },
+  {
+   "t": 121.4,
+   "type": "clic",
+   "cible": "Liste « Date style » (January 31, 2018)",
+   "ecran": "Field details",
+   "resultat": "options : January 31, 2018 / 31 January, 2018 / Wednesday, January 31, 2018 / 1/31/2018 / 31/1/2018 / 2018/1/31",
+   "phrase": 18
+  },
+  {
+   "t": 122.0,
+   "type": "clic",
+   "cible": "« 31/1/2018 » dans Date style",
+   "ecran": "Field details",
+   "resultat": "Date style = 31/1/2018 ; options Date separators (D/M/YYYY, D-M-YYYY, D.M.YYYY) ; toast « Updated Last Active At » 122.2-126.6",
+   "phrase": 18
+  },
+  {
+   "t": 122.8,
+   "type": "survol",
+   "cible": "Options « Show the time » (Off, HH:MM, HH:MM:SS, HH:MM:SS.MS) et « Time style »",
+   "ecran": "Field details",
+   "incertain": true,
+   "phrase": 18
+  },
+  {
+   "t": 124.0,
+   "type": "survol",
+   "cible": "Champ « Acct Name » (curseur main dans la liste de gauche)",
+   "ecran": "Table details",
+   "phrase": 19
+  },
+  {
+   "t": 127.6,
+   "type": "clic",
+   "cible": "Croix de fermeture du panneau « Field details » (en haut à droite)",
+   "ecran": "Field details",
+   "resultat": "panneau champ fermé à 127.85",
+   "incertain": true,
+   "phrase": 20
+  },
+  {
+   "t": 129.7,
+   "type": "clic",
+   "cible": "Onglet « Segments » (sous Fields / Segments / Measures)",
+   "ecran": "Table details",
+   "incertain": true,
+   "phrase": 20
+  },
+  {
+   "t": 131.0,
+   "type": "coupe",
+   "cible": "Coupe franche vers face cam plein cadre",
+   "ecran": "face cam",
+   "phrase": 21
+  },
+  {
+   "t": 139.5,
+   "type": "coupe",
+   "cible": "Coupe franche : Data structure (panneau Table details, onglet Segments déjà actif à 139.83) ; zoom x2,64 sur le bas du panneau (Z12)",
+   "ecran": "Table details",
+   "phrase": 25
+  },
+  {
+   "t": 139.9,
+   "type": "changement_ecran",
+   "cible": "Onglet « Segments » : « + New segment » et carte « Active users — Filtered by Last Active At in the previous 12 months, Active Subscription is true, ID is not 99999 and Legacy Plan is false »",
+   "ecran": "Table details",
+   "phrase": 25
+  },
+  {
+   "t": 140.3,
+   "type": "survol",
+   "cible": "Carte segment « Active users »",
+   "ecran": "Table details",
+   "phrase": 25
+  },
+  {
+   "t": 141.6,
+   "type": "clic",
+   "cible": "Carte segment « Active users »",
+   "ecran": "Table details",
+   "resultat": "page du segment à 141.7",
+   "phrase": 25
+  },
+  {
+   "t": 141.7,
+   "type": "changement_ecran",
+   "cible": "Page du segment « Active users » : fil d'Ariane Our Wonderful Data Warehouse > Accounts Enriched > Active users, onglets Definition / Revision history / Dependencies, 4 puces violettes + bouton +, « Give it a description : Active users »",
+   "ecran": "segment",
+   "phrase": 25
+  },
+  {
+   "t": 145.4,
+   "type": "clic",
+   "cible": "Retour au panneau de la table (fil d'Ariane ou croix) : Data structure avec panneau Table details",
+   "ecran": "segment",
+   "incertain": true,
+   "phrase": 26
+  },
+  {
+   "t": 147.8,
+   "type": "clic",
+   "cible": "Onglet « Measures » (Fields / Segments / Measures)",
+   "ecran": "Table details",
+   "resultat": "« + New measure » et mesure « LTV » (description « LTV ») à 148.0",
+   "phrase": 27
+  },
+  {
+   "t": 149.55,
+   "type": "clic",
+   "cible": "Carte mesure « LTV »",
+   "ecran": "Table details",
+   "resultat": "page de la mesure à 149.8",
+   "phrase": 27
+  },
+  {
+   "t": 149.8,
+   "type": "changement_ecran",
+   "cible": "Page de la mesure « LTV » : fil d'Ariane Our Wonderful Data Warehouse > Accounts Enriched > LTV, onglets Definition / Revision history / Dependencies, puce verte « LTV ✕ », « Give it a description : LTV »",
+   "ecran": "mesure",
+   "phrase": 27
+  },
+  {
+   "t": 153.9,
+   "type": "clic",
+   "cible": "Puce verte « LTV »",
+   "ecran": "mesure",
+   "resultat": "éditeur « Custom Expression » à 154.2 (Sum(case([Legacy Plan], [Seats] * 350, [Seats] * 500)) * 12 ; pied : LTV, Cancel, Update)",
+   "phrase": 27
+  },
+  {
+   "t": 157.2,
+   "type": "clic",
+   "cible": "Bouton bleu « Update » (ou Cancel) de l'éditeur d'expression",
+   "ecran": "mesure",
+   "resultat": "éditeur fermé à 157.4",
+   "incertain": true,
+   "phrase": 27
+  },
+  {
+   "t": 160.1,
+   "type": "clic",
+   "cible": "Icône grille (menu applications) en haut à droite",
+   "ecran": "mesure",
+   "resultat": "menu Main app / Data studio / Admin",
+   "phrase": 27
+  },
+  {
+   "t": 160.75,
+   "type": "clic",
+   "cible": "« Main app »",
+   "ecran": "menu applications",
+   "resultat": "accueil « Howdy, Admin » à 161.0",
+   "phrase": 28
+  },
+  {
+   "t": 162.4,
+   "type": "clic",
+   "cible": "« + New » (app principale)",
+   "ecran": "app principale",
+   "resultat": "menu Question / SQL query / Dashboard / Document",
+   "phrase": 28
+  },
+  {
+   "t": 162.6,
+   "type": "clic",
+   "cible": "« Question »",
+   "ecran": "menu New",
+   "resultat": "« Pick your starting data » à 162.66",
+   "phrase": 28
+  },
+  {
+   "t": 163.45,
+   "type": "clic",
+   "cible": "« Our Wonderful Data Warehouse »",
+   "ecran": "sélecteur de données",
+   "incertain": true,
+   "phrase": 28
+  },
+  {
+   "t": 164.5,
+   "type": "clic",
+   "cible": "« Accounts Enriched » (liste de tables)",
+   "ecran": "sélecteur de données",
+   "resultat": "éditeur de question à 164.66",
+   "phrase": 28
+  },
+  {
+   "t": 165.5,
+   "type": "clic",
+   "cible": "« Add filters to narrow your answer » (étape Filter)",
+   "ecran": "question",
+   "resultat": "sélecteur de colonnes à 165.7",
+   "phrase": 28
+  },
+  {
+   "t": 166.0,
+   "type": "menu",
+   "cible": "Sélecteur : table « Accounts Enriched », segment « Active users », colonnes ID, Acct Name, Last Active At, Source Clean, Created At, Legacy Plan, Active Subscription, Seats",
+   "ecran": "question",
+   "phrase": 28
+  },
+  {
+   "t": 166.9,
+   "type": "clic",
+   "cible": "« Active users » (segment, surligné violet dans le sélecteur de filtre)",
+   "ecran": "question",
+   "resultat": "puce violette « Active users ✕ » à 167.35",
+   "phrase": 28
+  },
+  {
+   "t": 168.0,
+   "type": "clic",
+   "cible": "« Pick a function or metric » (étape Summarize)",
+   "ecran": "question",
+   "resultat": "liste de fonctions à 168.35 (… Standard deviation of…, Minimum of…, Maximum of…, Measures ▾, Custom Expression)",
+   "phrase": 28
+  },
+  {
+   "t": 169.15,
+   "type": "clic",
+   "cible": "Groupe « Measures » dans la liste de fonctions",
+   "ecran": "question",
+   "resultat": "« LTV » listé sous Measures à 170.0",
+   "phrase": 28
+  },
+  {
+   "t": 170.35,
+   "type": "survol",
+   "cible": "« LTV » (surligné vert) dans Measures, curseur main fixe jusqu'à 172.15 ; zoom x2,64 (Z15)",
+   "ecran": "question",
+   "phrase": 28
+  },
+  {
+   "t": 172.2,
+   "type": "coupe",
+   "cible": "Coupe franche vers face cam plein cadre",
+   "ecran": "face cam",
+   "phrase": 29
+  },
+  {
+   "t": 183.03,
+   "type": "carte_titre",
+   "cible": "Carte « Library » (coupe franche)",
+   "ecran": "carte",
+   "phrase": 30
+  },
+  {
+   "t": 184.83,
+   "type": "coupe",
+   "cible": "Coupe franche vers Data Studio zoomé x2,42 sur la barre latérale",
+   "ecran": "Data structure",
+   "phrase": 31
+  },
+  {
+   "t": 185.0,
+   "type": "survol",
+   "cible": "Curseur flèche près de « Data structure » puis main sur « Library »",
+   "ecran": "barre latérale",
+   "phrase": 31
+  },
+  {
+   "t": 185.4,
+   "type": "clic",
+   "cible": "« Library » (barre latérale)",
+   "ecran": "barre latérale",
+   "resultat": "page Library à 186.0",
+   "phrase": 31
+  },
+  {
+   "t": 186.0,
+   "type": "changement_ecran",
+   "cible": "Page Library (sections Data / Metrics / SQL snippets, vide à ce stade), curseur monte vers un bouton à droite de la liste",
+   "ecran": "Library",
+   "phrase": 31
+  },
+  {
+   "t": 186.75,
+   "type": "clic",
+   "cible": "Bouton d'ajout / de publication de la section Data (à droite)",
+   "ecran": "Library",
+   "incertain": true,
+   "resultat": "modale « Select a table to publish » à 187.2",
+   "phrase": 31
+  },
+  {
+   "t": 187.2,
+   "type": "modale",
+   "cible": "Modale « Select a table to publish » : champ Search…, colonnes Databases ▸ / Our Wonderful Data Warehouse, Sample Database / liste de tables, boutons Cancel, Publish (grisé)",
+   "ecran": "Library",
+   "phrase": 31
+  },
+  {
+   "t": 187.7,
+   "type": "clic",
+   "cible": "« Our Wonderful Data Warehouse » (colonne bases)",
+   "ecran": "modale",
+   "resultat": "liste de 10 tables à 188.0",
+   "phrase": 31
+  },
+  {
+   "t": 188.55,
+   "type": "survol",
+   "cible": "« Accounts Enriched » dans la liste",
+   "ecran": "modale",
+   "phrase": 31
+  },
+  {
+   "t": 188.95,
+   "type": "clic",
+   "cible": "« Accounts Enriched » (ligne surlignée bleu à 189.0)",
+   "ecran": "modale",
+   "phrase": 31
+  },
+  {
+   "t": 189.7,
+   "type": "clic",
+   "cible": "Bouton bleu « Publish »",
+   "ecran": "modale",
+   "resultat": "modale fermée à 190.05 ; toast sombre en bas à gauche 190.1-196.8",
+   "phrase": 31
+  },
+  {
+   "t": 190.1,
+   "type": "attente",
+   "cible": "Page Library avec la table publiée (section Data > Accounts Enriched), toast en bas à gauche, curseur fixe",
+   "ecran": "Library",
+   "fin": 197.0,
+   "phrase": 31
+  },
+  {
+   "t": 197.2,
+   "type": "coupe",
+   "cible": "Coupe vers l'app principale : accueil « Howdy, Admin » avec barre latérale (GETTING STARTED / LIBRARY / COLLECTIONS / DATA) ",
+   "ecran": "app principale",
+   "phrase": 32
+  },
+  {
+   "t": 198.5,
+   "type": "camera",
+   "cible": "Zoom x3,12 sur la barre latérale (Z17)",
+   "ecran": "app principale",
+   "phrase": 32
+  },
+  {
+   "t": 198.8,
+   "type": "survol",
+   "cible": "« Data » (section LIBRARY, surligné)",
+   "ecran": "app principale",
+   "phrase": 32
+  },
+  {
+   "t": 199.3,
+   "type": "survol",
+   "cible": "« Metrics » (section LIBRARY)",
+   "ecran": "app principale",
+   "phrase": 32
+  },
+  {
+   "t": 199.9,
+   "type": "survol",
+   "cible": "« Data » (retour)",
+   "ecran": "app principale",
+   "phrase": 32
+  },
+  {
+   "t": 200.9,
+   "type": "clic",
+   "cible": "« Data » (LIBRARY)",
+   "ecran": "app principale",
+   "resultat": "page « Data » à 201.15 : colonnes Type, Name, Last edited by, Last edited at ; ligne Accounts Enriched",
+   "phrase": 32
+  },
+  {
+   "t": 203.0,
+   "type": "clic",
+   "cible": "Menu « + New » (en haut à droite) : Question / SQL query / Dashboard / Document",
+   "ecran": "Data",
+   "incertain": true,
+   "phrase": 33
+  },
+  {
+   "t": 204.2,
+   "type": "clic",
+   "cible": "« Question »",
+   "ecran": "menu New",
+   "resultat": "« Pick your starting data » à 204.46 : Data, Metrics, Browse all",
+   "phrase": 33
+  },
+  {
+   "t": 205.95,
+   "type": "clic",
+   "cible": "« Data » (sélecteur Data ▸ / Metrics ▸ / Browse all)",
+   "ecran": "sélecteur de données",
+   "resultat": "« < Data » + « Accounts Enriched » à 206.1 (une seule table publiée)",
+   "phrase": 33
+  },
+  {
+   "t": 207.4,
+   "type": "clic",
+   "cible": "« Accounts Enriched »",
+   "ecran": "sélecteur de données",
+   "resultat": "éditeur de question à 207.8",
+   "phrase": 33
+  },
+  {
+   "t": 209.13,
+   "type": "coupe",
+   "cible": "Coupe franche vers face cam plein cadre",
+   "ecran": "face cam",
+   "phrase": 34
+  },
+  {
+   "t": 225.4,
+   "type": "incrustation",
+   "cible": "Carte D (liste Transforms, x1287-1816, y107-497) apparait",
+   "ecran": "face cam",
+   "fin": 232.1,
+   "phrase": 37
+  },
+  {
+   "t": 229.47,
+   "type": "incrustation",
+   "cible": "Carte E (éditeur de question Accounts Enriched, x1291-1812, y541-997) apparait",
+   "ecran": "face cam",
+   "fin": 232.1,
+   "phrase": 37
+  },
+  {
+   "t": 235.33,
+   "type": "carte_titre",
+   "cible": "Carte « Dependency graph » (coupe franche)",
+   "ecran": "carte",
+   "phrase": 38
+  },
+  {
+   "t": 237.27,
+   "type": "coupe",
+   "cible": "Coupe vers Data Studio zoomé x3,12 sur la barre latérale (Library surligné)",
+   "ecran": "Library",
+   "phrase": 38
+  },
+  {
+   "t": 237.65,
+   "type": "survol",
+   "cible": "« Dependency graph » (barre latérale)",
+   "ecran": "barre latérale",
+   "phrase": 39
+  },
+  {
+   "t": 238.0,
+   "type": "clic",
+   "cible": "« Dependency graph »",
+   "ecran": "barre latérale",
+   "resultat": "sélecteur « Pick an item to see its dependencies » à 238.15",
+   "phrase": 39
+  },
+  {
+   "t": 238.2,
+   "type": "menu",
+   "cible": "Liste : KPI dashboard, Accounts Enriched, Feedback, Events Transformed, Accounts, Invoices, Analytic Events, …",
+   "ecran": "Dependency graph",
+   "phrase": 39
+  },
+  {
+   "t": 239.7,
+   "type": "clic",
+   "cible": "« KPI dashboard » (premier élément de la liste)",
+   "ecran": "Dependency graph",
+   "resultat": "graphe à 240.15",
+   "phrase": 39
+  },
+  {
+   "t": 240.2,
+   "type": "changement_ecran",
+   "cible": "Graphe du tableau de bord « KPI dashboard » : onglet « KPI dashboard ✕ » + loupe, nœuds Table / Transform / Question / Segment / Measure / Dashboard (voir analyse.md)",
+   "ecran": "Dependency graph",
+   "phrase": 39
+  },
+  {
+   "t": 242.2,
+   "type": "défilement",
+   "cible": "Curseur main : le canvas est déplacé / zoomé vers la gauche (242.0-256.0, minuscules mouvements de caméra du graphe)",
+   "ecran": "Dependency graph",
+   "incertain": true,
+   "phrase": 39
+  },
+  {
+   "t": 245.0,
+   "type": "survol",
+   "cible": "Cartes Accounts Enriched / Active users / LTV / 4 questions : curseur main à droite",
+   "ecran": "Dependency graph",
+   "phrase": 39
+  },
+  {
+   "t": 256.2,
+   "type": "clic",
+   "cible": "Bouton « ajuster à l'écran » (carré avec coins, en bas à gauche du canvas) ou dézoom : vue d'ensemble complète",
+   "ecran": "Dependency graph",
+   "incertain": true,
+   "phrase": 40
+  },
+  {
+   "t": 258.0,
+   "type": "survol",
+   "cible": "Curseur main en haut à gauche du canvas (vue d'ensemble : 17 nœuds)",
+   "ecran": "Dependency graph",
+   "phrase": 40
+  },
+  {
+   "t": 263.1,
+   "type": "clic",
+   "cible": "Onglet « KPI dashboard » (en haut du canvas) pour changer d'élément",
+   "ecran": "Dependency graph",
+   "resultat": "liste d'éléments à 263.3 (KPI dashboard, Accounts Enriched, Feedback, Events Transformed, Accounts, Invoices, Analytic Events, Browse all)",
+   "phrase": 42
+  },
+  {
+   "t": 264.55,
+   "type": "survol",
+   "cible": "« Accounts Enriched » (2e élément de la liste)",
+   "ecran": "Dependency graph",
+   "phrase": 42
+  },
+  {
+   "t": 264.9,
+   "type": "clic",
+   "cible": "« Accounts Enriched »",
+   "ecran": "Dependency graph",
+   "resultat": "graphe centré sur la table à 265.05 (onglet « Accounts Enriched ✕ »)",
+   "phrase": 42
+  },
+  {
+   "t": 266.0,
+   "type": "attente",
+   "cible": "Graphe : Analytic Events, Accounts -> Events transformed -> Events Transformed -> Accounts - enriched -> Accounts Enriched",
+   "ecran": "Dependency graph",
+   "phrase": 43
+  },
+  {
+   "t": 268.65,
+   "type": "survol",
+   "cible": "Puce « 4 questions » (carte Accounts Enriched, bleue au survol)",
+   "ecran": "Dependency graph",
+   "phrase": 43
+  },
+  {
+   "t": 271.2,
+   "type": "clic",
+   "cible": "Puce « 4 questions »",
+   "ecran": "Dependency graph",
+   "resultat": "panneau « Questions that use Accounts Enriched » à 271.3 : Total accounts (6 views, Our analytics), LTV by plan (4 views, KPI dashboard), Active accounts (3 views, KPI dashboard), Satisfaction by plan (1 view, KPI dashboard) ; champ Search, tri, filtre",
+   "phrase": 43
+  },
+  {
+   "t": 277.9,
+   "type": "deplacement",
+   "cible": "Curseur main vers « Dependency diagnostics » dans la barre latérale",
+   "ecran": "Dependency graph",
+   "phrase": 44
+  },
+  {
+   "t": 278.1,
+   "type": "clic",
+   "cible": "« Dependency diagnostics » (barre latérale)",
+   "ecran": "barre latérale",
+   "resultat": "page Dependency diagnostics à 278.2",
+   "phrase": 44
+  },
+  {
+   "t": 278.2,
+   "type": "changement_ecran",
+   "cible": "Dependency diagnostics : onglets « Broken dependencies » (actif) / « Unreferenced entities », Search…, Filter ; colonnes Dependency | Location | Problems | Broken dependents ; ligne « Orders + People | Examples | 3 missing columns | 8 »",
+   "ecran": "Dependency diagnostics",
+   "phrase": 44
+  },
+  {
+   "t": 281.65,
+   "type": "clic",
+   "cible": "Ligne « Orders + People »",
+   "ecran": "Dependency diagnostics",
+   "resultat": "panneau de détail à 281.85",
+   "phrase": 45
+  },
+  {
+   "t": 283.9,
+   "type": "changement_ecran",
+   "cible": "Panneau : « Sample orders joined with products » (Created by Metabase Internal March 1, 2026 ; Last edited by Admin Person March 4, 2026), « 3 Missing columns : TOTAL, Age, CREATED_AT », « 8 Broken dependents » ; zoom x1,80 (Z20)",
+   "ecran": "Dependency diagnostics",
+   "phrase": 45
+  },
+  {
+   "t": 285.4,
+   "type": "défilement",
+   "cible": "Liste « Broken dependents » défile : Revenue per individual age ; Orders by source per age group ; Product category orders per age… ; Revenue per age… ; Product category orders per age ; Unique customers per month ; Orders by source per individual age (chacun 0 views, collection Examples)",
+   "ecran": "Dependency diagnostics",
+   "phrase": 46
+  },
+  {
+   "t": 287.8,
+   "type": "clic",
+   "cible": "Élément de la liste « Broken dependents » (ou ses « … ») ",
+   "ecran": "Dependency diagnostics",
+   "incertain": true,
+   "resultat": "petit menu « Go to this » / « View in dependency graph » à 289.4",
+   "phrase": 46
+  },
+  {
+   "t": 289.4,
+   "type": "survol",
+   "cible": "« Go to this » (menu contextuel)",
+   "ecran": "Dependency diagnostics",
+   "fin": 291.9,
+   "phrase": 46
+  },
+  {
+   "t": 292.23,
+   "type": "coupe",
+   "cible": "Coupe franche vers face cam plein cadre (conclusion)",
+   "ecran": "face cam",
+   "phrase": 47
+  },
+  {
+   "t": 311.33,
+   "type": "transition",
+   "cible": "Rectangle bleu clair qui grandit depuis le centre sur fond noir (311.33-311.6) puis carte de fin",
+   "ecran": "transition",
+   "phrase": 49
+  },
+  {
+   "t": 311.7,
+   "type": "carte_de_fin",
+   "cible": "Carte de fin « Subscribe » (voir analyse.md)",
+   "ecran": "carte de fin",
+   "phrase": 49
+  }
+ ],
+ "centres": [
+  [
+   1458,
+   88
+  ],
+  [
+   354,
+   231
+  ],
+  [
+   1554,
+   114
+  ],
+  [
+   748,
+   582
+  ],
+  [
+   1606,
+   115
+  ],
+  [
+   868,
+   442
+  ],
+  [
+   575,
+   380
+  ],
+  [
+   1561,
+   114
+  ],
+  [
+   1557,
+   121
+  ],
+  [
+   359,
+   127
+  ],
+  [
+   775,
+   298
+  ],
+  [
+   1440,
+   629
+  ],
+  [
+   1591,
+   963
+  ],
+  [
+   1591,
+   963
+  ],
+  [
+   324,
+   721
+  ],
+  [
+   324,
+   144
+  ],
+  [
+   326,
+   114
+  ],
+  [
+   307,
+   280
+  ],
+  [
+   326,
+   266
+  ],
+  [
+   307,
+   115
+  ],
+  [
+   1516,
+   578
+  ]
+ ],
+ "zooms_detail": [
+  {
+   "i": 1,
+   "id": "Z1",
+   "entree": [
+    32.47,
+    32.47
+   ],
+   "sortie": [
+    34.5,
+    35.3
+   ],
+   "facteur": 2.0,
+   "centre_ecran_px": [
+    1209,
+    314
+   ],
+   "point_visé": "coin haut droit de l'app principale : icône grille (menu applications) à côté de « + New » ; zoom déjà en place à la coupe ; pan flou 34.9-35.3 vers Z2",
+   "fiabilité": "facteur ±0,15 ; centre déduit de l'icône (réf. page différente)",
+   "centre_fenetre": [
+    0.674,
+    0.234
+   ],
+   "point_fixe_px": [
+    1458,
+    88
+   ]
+  },
+  {
+   "i": 2,
+   "id": "Z2",
+   "entree": [
+    34.9,
+    35.3
+   ],
+   "sortie": [
+    36.6,
+    36.7
+   ],
+   "facteur": 3.06,
+   "centre_ecran_px": [
+    552,
+    332
+   ],
+   "point_visé": "barre latérale Data Studio (Library … Transforms) et début de la liste de tables",
+   "fiabilité": "SIFT n=58 ; sortie = coupe sur carte « Transforms »",
+   "centre_fenetre": [
+    0.214,
+    0.256
+   ],
+   "point_fixe_px": [
+    354,
+    231
+   ]
+  },
+  {
+   "i": 3,
+   "id": "Z3",
+   "entree": [
+    42.47,
+    42.77
+   ],
+   "sortie": [
+    45.0,
+    45.25
+   ],
+   "facteur": 2.02,
+   "centre_ecran_px": [
+    1260,
+    325
+   ],
+   "point_visé": "« + New » et le menu « Create your transform with… » (haut droite de la liste Transforms)",
+   "fiabilité": "SIFT n=2000 ; sortie fusionnée avec le changement de page (45.03-45.3)",
+   "centre_fenetre": [
+    0.71,
+    0.247
+   ],
+   "point_fixe_px": [
+    1554,
+    114
+   ]
+  },
+  {
+   "i": 4,
+   "id": "Z4",
+   "entree": [
+    52.37,
+    52.85
+   ],
+   "sortie": [
+    54.25,
+    54.8
+   ],
+   "facteur": 3.88,
+   "centre_ecran_px": [
+    803,
+    571
+   ],
+   "point_visé": "champs Table name / Collection / Incremental transformation de la modale « Save your transform »",
+   "fiabilité": "SIFT n=1700",
+   "centre_fenetre": [
+    0.39,
+    0.537
+   ],
+   "point_fixe_px": [
+    748,
+    582
+   ]
+  },
+  {
+   "i": 5,
+   "id": "Z5",
+   "entree": [
+    61.2,
+    61.55
+   ],
+   "sortie": [
+    63.0,
+    63.3
+   ],
+   "facteur": 3.12,
+   "centre_ecran_px": [
+    1399,
+    251
+   ],
+   "point_visé": "en-tête de l'app principale : Search et « + New » (haut droite), menu Question / SQL query / Dashboard / Document ; la page change pendant le palier (flou 63.1)",
+   "fiabilité": "SIFT n=12 seulement (pages différentes) ; facteur cohérent avec Z17 (3,12)",
+   "centre_fenetre": [
+    0.807,
+    0.16
+   ],
+   "point_fixe_px": [
+    1606,
+    115
+   ]
+  },
+  {
+   "i": 6,
+   "id": "Z6",
+   "entree": [
+    68.5,
+    69.0
+   ],
+   "sortie": [
+    74.4,
+    74.85
+   ],
+   "facteur": 1.51,
+   "centre_ecran_px": [
+    929,
+    507
+   ],
+   "point_visé": "bloc « Run it on a schedule with tags » de l'onglet Run",
+   "fiabilité": "SIFT n=1000",
+   "centre_fenetre": [
+    0.478,
+    0.462
+   ],
+   "point_fixe_px": [
+    868,
+    442
+   ]
+  },
+  {
+   "i": 7,
+   "id": "Z7",
+   "entree": [
+    84.0,
+    84.3
+   ],
+   "sortie": [
+    85.95,
+    86.2
+   ],
+   "facteur": 2.14,
+   "centre_ecran_px": [
+    755,
+    455
+   ],
+   "point_visé": "code SQL de « Accounts - enriched » (lignes 1-22, mot events_transformed ligne 6)",
+   "fiabilité": "SIFT n=150-2800",
+   "centre_fenetre": [
+    0.356,
+    0.4
+   ],
+   "point_fixe_px": [
+    575,
+    380
+   ]
+  },
+  {
+   "i": 8,
+   "id": "Z8",
+   "entree": [
+    104.55,
+    104.85
+   ],
+   "sortie": [
+    106.0,
+    106.15
+   ],
+   "facteur": 2.14,
+   "centre_ecran_px": [
+    1280,
+    313
+   ],
+   "point_visé": "« + New » et menu « Create your transform with… » (Python script)",
+   "fiabilité": "SIFT n=2500 ; fin = changement de page 106.13",
+   "centre_fenetre": [
+    0.724,
+    0.233
+   ],
+   "point_fixe_px": [
+    1561,
+    114
+   ]
+  },
+  {
+   "i": 9,
+   "id": "Z8b",
+   "entree": [
+    106.13,
+    106.2
+   ],
+   "sortie": [
+    106.85,
+    107.1
+   ],
+   "facteur": 1.76,
+   "centre_ecran_px": [
+    1218,
+    359
+   ],
+   "point_visé": "éditeur Python (haut droite : Cancel / Save ; code)",
+   "fiabilité": "SIFT n=19 (faible) ; ±0,1 sur le facteur",
+   "centre_fenetre": [
+    0.68,
+    0.287
+   ],
+   "point_fixe_px": [
+    1557,
+    121
+   ]
+  },
+  {
+   "i": 10,
+   "id": "Z9",
+   "entree": [
+    111.07,
+    111.07
+   ],
+   "sortie": [
+    111.65,
+    112.05
+   ],
+   "facteur": 2.14,
+   "centre_ecran_px": [
+    640,
+    320
+   ],
+   "point_visé": "barre latérale (« Data structure » surligné, curseur main) et en-tête de la page",
+   "fiabilité": "SIFT n=1540 ; déjà zoomé à la coupe",
+   "centre_fenetre": [
+    0.276,
+    0.241
+   ],
+   "point_fixe_px": [
+    359,
+    127
+   ]
+  },
+  {
+   "i": 11,
+   "id": "Z10",
+   "entree": [
+    113.97,
+    114.45
+   ],
+   "sortie": [
+    115.5,
+    116.0
+   ],
+   "facteur": 1.54,
+   "centre_ecran_px": [
+    895,
+    455
+   ],
+   "point_visé": "liste des tables (ligne Accounts Enriched) ; léger panoramique vers la droite 114.8-115.5 (T x -418 -> -481)",
+   "fiabilité": "SIFT n=1700",
+   "centre_fenetre": [
+    0.454,
+    0.4
+   ],
+   "point_fixe_px": [
+    775,
+    298
+   ]
+  },
+  {
+   "i": 12,
+   "id": "Z11",
+   "entree": [
+    117.0,
+    117.45
+   ],
+   "sortie": [
+    118.5,
+    118.85
+   ],
+   "facteur": 1.51,
+   "centre_ecran_px": [
+    1122,
+    570
+   ],
+   "point_visé": "bloc Attributes du panneau Table details (Owner, Visibility layer, Entity type, Source)",
+   "fiabilité": "SIFT n=2500",
+   "centre_fenetre": [
+    0.613,
+    0.536
+   ],
+   "point_fixe_px": [
+    1440,
+    629
+   ]
+  },
+  {
+   "i": 13,
+   "id": "Z12",
+   "entree": [
+    139.9,
+    140.3
+   ],
+   "sortie": [
+    141.65,
+    141.7
+   ],
+   "facteur": 2.64,
+   "centre_ecran_px": [
+    1352,
+    803
+   ],
+   "point_visé": "onglets Fields / Segments / Measures et liste des segments (bas du panneau Table details) ; sortie = coupe sur la page du segment",
+   "fiabilité": "SIFT n=2100",
+   "centre_fenetre": [
+    0.774,
+    0.81
+   ],
+   "point_fixe_px": [
+    1591,
+    963
+   ]
+  },
+  {
+   "i": 14,
+   "id": "Z13",
+   "entree": [
+    147.5,
+    147.9
+   ],
+   "sortie": [
+    149.55,
+    149.65
+   ],
+   "facteur": 2.64,
+   "centre_ecran_px": [
+    1352,
+    803
+   ],
+   "point_visé": "même zone : onglet « Measures » puis carte « LTV » ; sortie = changement de page (LTV)",
+   "fiabilité": "SIFT n=500-1000 ; centre supposé identique à Z12",
+   "centre_fenetre": [
+    0.774,
+    0.81
+   ],
+   "point_fixe_px": [
+    1591,
+    963
+   ]
+  },
+  {
+   "i": 15,
+   "id": "Z14",
+   "entree": [
+    166.4,
+    166.8
+   ],
+   "sortie": [
+    167.0,
+    167.3
+   ],
+   "facteur": 2.21,
+   "centre_ecran_px": [
+    612,
+    639
+   ],
+   "point_visé": "menu du filtre (Active users) de l'étape Filter ; zoom très court",
+   "fiabilité": "SIFT n=1700",
+   "centre_fenetre": [
+    0.256,
+    0.617
+   ],
+   "point_fixe_px": [
+    324,
+    721
+   ]
+  },
+  {
+   "i": 16,
+   "id": "Z15",
+   "entree": [
+    168.4,
+    168.8
+   ],
+   "sortie": [
+    172.15,
+    172.2
+   ],
+   "facteur": 2.64,
+   "centre_ecran_px": [
+    565,
+    294
+   ],
+   "point_visé": "étape Summarize : liste de fonctions, groupe Measures > LTV ; sortie = coupe sur face cam à 172.2 (pas de dézoom)",
+   "fiabilité": "SIFT n=1000 (172 s)",
+   "centre_fenetre": [
+    0.223,
+    0.211
+   ],
+   "point_fixe_px": [
+    324,
+    144
+   ]
+  },
+  {
+   "i": 17,
+   "id": "Z16",
+   "entree": [
+    184.83,
+    184.83
+   ],
+   "sortie": [
+    185.65,
+    186.0
+   ],
+   "facteur": 2.42,
+   "centre_ecran_px": [
+    588,
+    290
+   ],
+   "point_visé": "barre latérale Data Studio : entrée « Library » ; déjà zoomé à la sortie de la carte",
+   "fiabilité": "SIFT n=1800",
+   "centre_fenetre": [
+    0.239,
+    0.206
+   ],
+   "point_fixe_px": [
+    326,
+    114
+   ]
+  },
+  {
+   "i": 18,
+   "id": "Z17",
+   "entree": [
+    198.5,
+    199.05
+   ],
+   "sortie": [
+    201.15,
+    201.7
+   ],
+   "facteur": 3.12,
+   "centre_ecran_px": [
+    516,
+    363
+   ],
+   "point_visé": "barre latérale de l'app principale : section LIBRARY (Data, Metrics)",
+   "fiabilité": "SIFT n=1500",
+   "centre_fenetre": [
+    0.189,
+    0.292
+   ],
+   "point_fixe_px": [
+    307,
+    280
+   ]
+  },
+  {
+   "i": 19,
+   "id": "Z18",
+   "entree": [
+    205.55,
+    206.1
+   ],
+   "sortie": [
+    207.55,
+    208.0
+   ],
+   "facteur": 2.63,
+   "centre_ecran_px": [
+    567,
+    370
+   ],
+   "point_visé": "modale « Pick your starting data » (Data / Metrics / Browse all puis Accounts Enriched)",
+   "fiabilité": "SIFT n=900",
+   "centre_fenetre": [
+    0.225,
+    0.3
+   ],
+   "point_fixe_px": [
+    326,
+    266
+   ]
+  },
+  {
+   "i": 20,
+   "id": "Z19",
+   "entree": [
+    237.27,
+    237.27
+   ],
+   "sortie": [
+    238.9,
+    239.4
+   ],
+   "facteur": 3.12,
+   "centre_ecran_px": [
+    516,
+    251
+   ],
+   "point_visé": "barre latérale (Dependency graph) et sélecteur « Pick an item to see its dependencies » ; déjà zoomé à la sortie de la carte ; flou 238.9-239.0",
+   "fiabilité": "SIFT n=1400",
+   "centre_fenetre": [
+    0.189,
+    0.16
+   ],
+   "point_fixe_px": [
+    307,
+    115
+   ]
+  },
+  {
+   "i": 21,
+   "id": "Z20",
+   "entree": [
+    284.0,
+    284.5
+   ],
+   "sortie": [
+    286.6,
+    287.1
+   ],
+   "facteur": 1.8,
+   "centre_ecran_px": [
+    1207,
+    557
+   ],
+   "point_visé": "panneau de droite de Dependency diagnostics (Missing columns, Broken dependents) ; le contenu défile dans le panneau (pas de panoramique caméra)",
+   "fiabilité": "SIFT n=2000",
+   "centre_fenetre": [
+    0.672,
+    0.521
+   ],
+   "point_fixe_px": [
+    1516,
+    578
+   ]
+  }
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom, fenetre_ref [0,0,1920,948] faux (fond gris des faces cam pris pour le fond). Remesure SIFT (cv2.SIFT_create, estimateAffinePartial2D RANSAC 3-4 px, bulle face cam masquée x1510-1870 y710-1075, image à 30 i/s autour des paliers, référence = image au repos de la même page). Pose = frame = s·P + T ; centre_ecran_px = point de l'image au repos affiché au centre de l'écran (960,540) ; point_fixe_px = point invariant du zoom (mêmes conventions que year-over-year-charts). Les paliers durent 0,3-0,5 s (entrée) et 0,3-0,6 s (sortie), ease-out ; ils tombent souvent sur un changement de page (flou de mouvement), voir fiabilité par zoom. Les facteurs sont répartis : 1,51 / 1,54 / 1,76 / 1,8 / 2,0-2,14 / 2,21 / 2,42 / 2,63-2,64 / 3,06-3,12 / 3,88.",
+ "fenetre_note": "Mesurée sur l'image à 46 s (repos) : pixels blancs/gris clair x 246-1675, y 115-964 (largeur 1429, hauteur 849, rapport 1,683) ; PAS de barre de titre ni de barre de navigation dans la fenêtre : le haut est directement le contenu (logo Metabase en points x≈270,y≈147). Fond autour #ecf5fa (236,245,250) uni ; ombre portée douce visible jusqu'à ≈x 140, y 1050, x 1745, y 65 (dégradé #dfe7ed près du bord -> #ecf5fa). Coins arrondis ≈ 20 px (à confirmer).",
+ "fond": "#ecf5fa (RGB 236,245,250) uni autour de la fenêtre ; face cam plein cadre : gris #6e7070 (110,112,112) autour de la présentatrice",
+ "echelle_interface": {
+  "note": "Bouton « Cancel » de la page New transform 66 x 36 px (x1487-1553, y188-224) = hauteur de bouton Mantine « md » 36 px CSS -> échelle ≈ 1,0 ; barre latérale Data Studio 291 px (x 246-537) ; ligne de la barre latérale 40 px de pas (Library y 199, Data structure 239, Glossary 279, Dependency graph 319, Dependency diagnostics 359, Transforms 399) ; puce « Transforms » surlignée 250 x 30 (x 255-505, y 384-414).",
+  "viewport_conseille": [
+   1429,
+   849
+  ],
+  "echelle_estimee": 1.0
+ },
+ "barre_haut_px": 0,
+ "segments": [
+  {
+   "id": "S00",
+   "debut": 0.0,
+   "fin": 32.5,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre ; incrustations carte A (16.37-23.8) et B (20.27-23.8)"
+  },
+  {
+   "id": "S01",
+   "debut": 32.5,
+   "fin": 36.7,
+   "type": "interface_zoomee",
+   "description": "App principale Metabase (accueil) -> menu applications -> Data studio ; puis page Data structure, bulle face cam"
+  },
+  {
+   "id": "S02",
+   "debut": 36.7,
+   "fin": 39.5,
+   "type": "carte_titre",
+   "description": "Carte de titre « Transforms »"
+  },
+  {
+   "id": "S03",
+   "debut": 39.5,
+   "fin": 42.23,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre"
+  },
+  {
+   "id": "S04",
+   "debut": 42.23,
+   "fin": 87.17,
+   "type": "interface_bulle",
+   "description": "Data Studio > Transforms (liste, SQL, sauvegarde, exécution, planification, transform enchaîné)"
+  },
+  {
+   "id": "S05",
+   "debut": 87.17,
+   "fin": 103.9,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre ; incrustation carte C (92.43-95.43)"
+  },
+  {
+   "id": "S06",
+   "debut": 103.9,
+   "fin": 109.6,
+   "type": "interface_bulle",
+   "description": "Transforms > + New > Python script"
+  },
+  {
+   "id": "S07",
+   "debut": 109.6,
+   "fin": 111.07,
+   "type": "carte_titre",
+   "description": "Carte de titre « Data structure »"
+  },
+  {
+   "id": "S08",
+   "debut": 111.07,
+   "fin": 131.0,
+   "type": "interface_bulle",
+   "description": "Data structure : tables, Accounts Enriched, propriétaire, visibilité, format de champ"
+  },
+  {
+   "id": "S09",
+   "debut": 131.0,
+   "fin": 139.5,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre"
+  },
+  {
+   "id": "S10",
+   "debut": 139.5,
+   "fin": 172.2,
+   "type": "interface_bulle",
+   "description": "Segments (Active users), Measures (LTV), puis question dans le Query Builder utilisant les deux"
+  },
+  {
+   "id": "S11",
+   "debut": 172.2,
+   "fin": 183.03,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre"
+  },
+  {
+   "id": "S12",
+   "debut": 183.03,
+   "fin": 184.83,
+   "type": "carte_titre",
+   "description": "Carte de titre « Library »"
+  },
+  {
+   "id": "S13",
+   "debut": 184.83,
+   "fin": 209.13,
+   "type": "interface_bulle",
+   "description": "Library : publier Accounts Enriched, puis app principale : Data > Accounts Enriched en premier"
+  },
+  {
+   "id": "S14",
+   "debut": 209.13,
+   "fin": 235.33,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre ; incrustations carte D (225.4-232.1) et E (229.47-232.1)"
+  },
+  {
+   "id": "S15",
+   "debut": 235.33,
+   "fin": 237.27,
+   "type": "carte_titre",
+   "description": "Carte de titre « Dependency graph »"
+  },
+  {
+   "id": "S16",
+   "debut": 237.27,
+   "fin": 292.23,
+   "type": "interface_bulle",
+   "description": "Dependency graph (KPI dashboard, Accounts Enriched, 4 questions) puis Dependency diagnostics"
+  },
+  {
+   "id": "S17",
+   "debut": 292.23,
+   "fin": 311.37,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam plein cadre (conclusion)"
+  },
+  {
+   "id": "S18",
+   "debut": 311.37,
+   "fin": 311.7,
+   "type": "transition",
+   "description": "Rectangle bleu clair #e4f2fd qui grandit depuis le centre (fond noir) -> carte de fin"
+  },
+  {
+   "id": "S19",
+   "debut": 311.7,
+   "fin": 317.28,
+   "type": "carte_de_fin",
+   "description": "Carte de fin « Subscribe » animée (nuages, 2 vignettes vidéo, disque)"
+  }
+ ],
+ "hors_metabase": {
+  "face_cam_plein_cadre": [
+   [
+    0.0,
+    32.5
+   ],
+   [
+    39.5,
+    42.23
+   ],
+   [
+    87.17,
+    103.9
+   ],
+   [
+    131.0,
+    139.5
+   ],
+   [
+    172.2,
+    183.03
+   ],
+   [
+    209.13,
+    235.33
+   ],
+   [
+    292.23,
+    311.37
+   ]
+  ],
+  "bulle_face_cam": {
+   "present_pendant": "toutes les séquences d'interface (S01, S04, S06, S08, S10, S13, S16) ; absente sur les cartes de titre et la carte de fin",
+   "forme": "carré arrondi (squircle) ≈317 x 314 px, bbox x 1527-1844, y 733-1047, rayon ≈ 70 px, ombre douce ; contient la présentatrice (cheveux châtains, casque noir) ; immobile, calque supérieur non affecté par les zooms ; elle recouvre le coin bas droit de la fenêtre (la fenêtre s'arrête à x 1675 / y 964)"
+  },
+  "cartes_titre": [
+   {
+    "texte": "Transforms",
+    "debut": 36.7,
+    "fin": 39.5,
+    "bbox": [
+     522,
+     468,
+     1386,
+     588
+    ]
+   },
+   {
+    "texte": "Data structure",
+    "debut": 109.6,
+    "fin": 111.07,
+    "bbox": [
+     414,
+     468,
+     1506,
+     588
+    ]
+   },
+   {
+    "texte": "Library",
+    "debut": 183.03,
+    "fin": 184.83,
+    "bbox": null
+   },
+   {
+    "texte": "Dependency graph",
+    "debut": 235.33,
+    "fin": 237.27,
+    "bbox": [
+     258,
+     462,
+     1662,
+     618
+    ]
+   }
+  ],
+  "cartes_titre_style": "fond #edf6fb uni, texte centré bleu #4e9be0 (sans empattement gras type Lato Bold, hauteur de majuscule ≈ 95 px, corps ≈ 130 px), pas d'animation d'entrée ni de sortie : coupes franches (différence d'image 125/255 à chaque coupe), pas de bulle",
+  "incrustations_face_cam": [
+   {
+    "id": "A",
+    "debut": 16.37,
+    "fin": 23.8,
+    "bbox": [
+     1319,
+     134,
+     435,
+     301
+    ],
+    "contenu": "capture : sélecteur « Data » avec recherche « account » et liste Account/Account/Account/Accounts",
+    "apparition": "coupe franche (1 image)"
+   },
+   {
+    "id": "B",
+    "debut": 20.27,
+    "fin": 23.8,
+    "bbox": [
+     1325,
+     503,
+     440,
+     330
+    ],
+    "contenu": "capture : question « Survey Jan 2023 Model - Final », message « There was a problem with your question », « Here's the full error message : ERROR: column source.Question 4521_id does not exist  Position: 1249 »",
+    "apparition": "coupe franche"
+   },
+   {
+    "id": "C",
+    "debut": 92.43,
+    "fin": 95.43,
+    "bbox": [
+     1198,
+     19,
+     697,
+     435
+    ],
+    "contenu": "capture : liste Transforms avec barre latérale",
+    "apparition": "coupe franche"
+   },
+   {
+    "id": "D",
+    "debut": 225.4,
+    "fin": 232.1,
+    "bbox": [
+     1287,
+     107,
+     529,
+     390
+    ],
+    "contenu": "capture : liste Transforms (Event funnel, Accounts - transformed, Page views, Events transformed, Accounts - enriched, Python library ; Owner Admin Person)",
+    "apparition": "coupe franche"
+   },
+   {
+    "id": "E",
+    "debut": 229.47,
+    "fin": 232.1,
+    "bbox": [
+     1291,
+     541,
+     521,
+     456
+    ],
+    "contenu": "capture : éditeur de question sur Accounts Enriched (Data, Filter, Summarize, Visualize)",
+    "apparition": "coupe franche"
+   }
+  ],
+  "transition_fin": {
+   "debut": 311.33,
+   "fin": 311.7,
+   "description": "un rectangle bleu clair #e4f2fd apparait au centre de la face cam (311.33), grandit sur fond noir (311.4-311.5) jusqu'à remplir l'écran (311.6)"
+  },
+  "carte_de_fin": {
+   "debut": 311.7,
+   "fin": 317.28,
+   "description": "voir analyse.md §Carte de fin"
+  }
+ },
+ "video": {
+  "largeur": 1920,
+  "hauteur": 1080,
+  "fps": 30,
+  "codec": "h264",
+  "audio_duree": 317.28
+ },
+ "mesure": {
+  "methode": "faster-whisper small.en ; planches 2 s ; images 10 i/s (960 px) pour toute la durée ; 30 i/s en niveaux de gris 320x180 pour les coupes ; SIFT + estimateAffinePartial2D pour les zooms ; planches 3-4 i/s autour des clics ; différences d'image pour les coupes.",
+  "precision": "clics ±0,25 s (±0,35 s dans le graphe de dépendances et les passages marqués incertain) ; zooms ±0,07 s ; coupes ±0,04 s",
+  "doutes": [
+   "Clics marqués incertain=true : curseur non visible ou image floue",
+   "Le menu applications est déjà ouvert à la première image UI (32.47) : le clic sur l'icône grille est caché par la coupe",
+   "Paliers de zoom qui tombent sur un changement de page : facteur fiable, trajectoire de sortie approximative"
+  ]
+ }
 }

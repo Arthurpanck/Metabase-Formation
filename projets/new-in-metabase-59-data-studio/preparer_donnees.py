@@ -46,6 +46,152 @@ def postgres():
     time.sleep(2)
 
 
+SQL_EVENEMENTS = """SELECT
+  ae.id AS id,
+  ae.account_id AS account_id,
+  ae.event AS event,
+  ae.timestamp AS timestamp,
+  SPLIT_PART(ae.page_url, '/', 2) as page_path,
+  COALESCE(
+     SPLIT_PART(ae.page_url, '/', 2),
+     ae.button_label
+  ) AS target,
+  a.email AS acc_email
+FROM
+  analytic_events as ae join accounts as a on ae.account_id = a.id
+WHERE
+  a.legacy_plan = FALSE"""
+SQL_ENRICHIS = """WITH activity AS (
+    SELECT
+      max(timestamp) AS last_active_at,
+      account_id
+    FROM
+      events_transformed
+    GROUP BY
+      account_id
+  )
+SELECT
+  acct.id,
+  concat(acct.first_name, ' ', acct.last_name) AS acct_name,
+  activity.last_active_at,
+  CASE
+    WHEN acct.source IS NULL THEN 'Direct'
+    WHEN TRIM(acct.source) = '' THEN 'Direct'
+    ELSE INITCAP(acct.source)
+  END AS source_clean,
+  acct.created_at,
+  acct.legacy_plan,
+  acct.active_subscription,
+  acct.seats
+FROM
+  accounts AS acct
+  JOIN activity ON acct.id = activity.account_id"""
+# transformations déjà présentes dans l'original (noms traduits ; code des trois premières jamais montré)
+TRANSFOS = [("Entonnoir d'événements", "event_funnel", "SELECT\n  event,\n  count(*) AS events\nFROM\n  analytic_events\nGROUP BY\n  event"),
+            ("Comptes - transformés", "accounts_clean", "SELECT\n  id,\n  lower(email) AS email,\n  plan,\n  seats,\n  created_at\nFROM\n  accounts"),
+            ("Pages vues", "events_clean", "SELECT\n  *\nFROM\n  analytic_events\nWHERE\n  event = 'Page Viewed'"),
+            ("Comptes - enrichis", "accounts_enriched", SQL_ENRICHIS)]
+NOM_LIVE = "Événements transformés"   # créée pendant la prise (table events_transformed)
+TAGS = {"daily": "tous les jours", "hourly": "toutes les heures", "weekly": "toutes les semaines", "monthly": "tous les mois"}
+NOMS_TABLES = {"accounts": "Comptes", "analytic_events": "Événements analytiques", "feedback": "Avis", "invoices": "Factures",
+               "orders": "Commandes", "people": "Personnes", "products": "Produits", "reviews": "Évaluations",
+               "events_transformed": "Événements transformés", "accounts_enriched": "Comptes enrichis"}
+NOMS_CHAMPS = {"accounts_enriched": {"id": "ID", "acct_name": "Nom du compte", "last_active_at": "Dernière activité",
+                                     "source_clean": "Source nettoyée", "created_at": "Date de création", "legacy_plan": "Ancienne offre",
+                                     "active_subscription": "Abonnement actif", "seats": "Licences"}}
+
+
+def tables_db(db):
+    return {t['name']: t for t in api('GET', f"/database/{db}/metadata")['tables']}
+
+
+def sync(db, attendu=(), absent=()):
+    api('POST', f"/database/{db}/sync_schema", {})
+    for i in range(60):
+        T = tables_db(db)
+        if all(n in T for n in attendu) and not any(n in T for n in absent): return T
+        time.sleep(2)
+    raise SystemExit(f"sync : {attendu} {absent} non atteints")
+
+
+def traduire(db):
+    T = tables_db(db)
+    for n, t in T.items():
+        if n in NOMS_TABLES and t['display_name'] != NOMS_TABLES[n]:
+            api('PUT', f"/table/{t['id']}", {"display_name": NOMS_TABLES[n]})
+        for f in t['fields']:
+            nom = NOMS_CHAMPS.get(n, {}).get(f['name'])
+            if nom and f['display_name'] != nom:
+                api('PUT', f"/field/{f['id']}", {"display_name": nom})
+    return T
+
+
+def objets(ids):
+    """état de départ d'une prise : 4 transformations, pas de « Événements transformés » ni de sa table"""
+    db = ids['db']
+    # comptes neufs des prises précédentes désactivés (sinon ils s'accumulent dans la liste « Propriétaire »)
+    for u in api('GET', '/user')['data']:
+        if u['email'].startswith('metabot') and u['email'].endswith('@example.com'):
+            api('DELETE', f"/user/{u['id']}")
+    for tg in api('GET', '/transform-tag'):
+        if tg.get('built_in_type') in TAGS and tg['name'] != TAGS[tg['built_in_type']]:
+            api('PUT', f"/transform-tag/{tg['id']}", {"name": TAGS[tg['built_in_type']]})
+    existantes = {t['name']: t for t in api('GET', '/transform')}
+    for t in existantes.values():
+        if t['name'] not in [n for n, _, _ in TRANSFOS]:
+            api('DELETE', f"/transform/{t['id']}")
+    psql("DROP TABLE IF EXISTS events_transformed")
+    T = sync(db, absent=('events_transformed',))
+    # « Comptes - enrichis » lit events_transformed : sa table de sortie est construite une fois, à la première préparation
+    if 'accounts_enriched' not in T:
+        psql("CREATE TABLE events_transformed AS " + SQL_EVENEMENTS)
+        psql("CREATE TABLE accounts_enriched AS " + SQL_ENRICHIS)
+        psql("DROP TABLE events_transformed")
+        T = sync(db, attendu=('accounts_enriched',), absent=('events_transformed',))
+    out = {}
+    for nom, cible, sql in TRANSFOS:
+        t = existantes.get(nom)
+        if not t:
+            if cible == 'accounts_enriched':   # table déjà là : on la renomme le temps de créer la transformation
+                psql("ALTER TABLE accounts_enriched RENAME TO accounts_enriched_tmp")
+                sync(db, absent=('accounts_enriched',))
+            t = api('POST', '/transform', {"name": nom, "source": {"type": "query", "query": {"database": db, "type": "native",
+                    "native": {"query": sql}}}, "target": {"type": "table", "schema": "public", "name": cible}})
+            if cible == 'accounts_enriched':
+                psql("ALTER TABLE accounts_enriched_tmp RENAME TO accounts_enriched")
+                sync(db, attendu=('accounts_enriched',))
+        out[cible] = t['id']
+    T = traduire(db)
+    # segment et mesure de l'original sur « Comptes enrichis » (Active users, LTV), noms traduits
+    te = T['accounts_enriched']['id']; F = {f['name']: f['id'] for f in T['accounts_enriched']['fields']}
+    f = lambda n: ["field", F[n], None]
+    q = lambda inner: {"database": db, "type": "query", "query": dict({"source-table": te}, **inner)}
+    if not [x for x in api('GET', '/segment') if x['table_id'] == te and not x.get('archived')]:
+        api('POST', '/segment', {"name": "Utilisateurs actifs", "description": "Utilisateurs actifs", "table_id": te, "definition": q({"filter": [
+            "and", ["time-interval", f('last_active_at'), -12, "month"], ["=", f('active_subscription'), True], ["!=", f('id'), 99999],
+            ["=", f('legacy_plan'), False]]})})
+    if not [x for x in api('GET', '/measure') if x['table_id'] == te and not x.get('archived')]:
+        api('POST', '/measure', {"name": "LTV", "description": "LTV", "table_id": te, "definition": q({"aggregation": [["aggregation-options",
+            ["*", ["sum", ["case", [[f('legacy_plan'), ["*", f('seats'), 350]]], {"default": ["*", f('seats'), 500]}]], 12],
+            {"name": "LTV", "display-name": "LTV"}]]})})
+    # question en erreur (capture B de l'introduction : « pourquoi ce graphique est cassé ? »)
+    nom_err = "Enquête janv. 2023 - modèle - final"
+    err = next((c for c in api('GET', '/card?f=all') if c['name'] == nom_err and not c.get('archived')), None)
+    if not err:
+        err = api('POST', '/card', {"name": nom_err, "collection_id": None, "display": "table", "visualization_settings": {},
+                  "dataset_query": {"database": db, "type": "native", "native": {"query": 'SELECT source."Question 4521_id", count(*)\nFROM accounts AS source\nGROUP BY 1', "template-tags": {}}}})
+    ids['question_erreur'] = err['id']
+    ids['transforms'] = out
+    ids['tables'] = {n: t['id'] for n, t in T.items()}
+    return ids
+
+
+if __name__ == '__main__' and '--reset' in sys.argv:
+    ids = json.load(open(ids_path)); postgres()
+    ids = objets(ids)
+    json.dump(ids, open(ids_path, 'w'), indent=1)
+    print('reset ok', ids)
+
 if __name__ == '__main__' and '--reset' not in sys.argv:
     # 1. export des tables de la base d'exemple SQLite + types des colonnes
     os.makedirs(DONNEES, exist_ok=True)
@@ -91,6 +237,9 @@ if __name__ == '__main__' and '--reset' not in sys.argv:
         tables = api('GET', f"/database/{db['id']}/metadata")['tables']
         if len(tables) >= len(schema) and all(t.get('initial_sync_status') == 'complete' for t in tables): break
         time.sleep(2)
-    ids = {"db": db['id'], "sample": ech['id'], "tables": {t['name']: t['id'] for t in tables}}
+    ids = {"db": db['id'], "sample": ech['id']}
+    api('PUT', '/user/1', {"first_name": "Camille", "last_name": "Martin"})   # « Admin Person » de l'original
+    api('PUT', '/setting/transforms-enabled', {"value": True})
+    ids = objets(ids)
     json.dump(ids, open(ids_path, 'w'), indent=1)
     print('ok', ids)
