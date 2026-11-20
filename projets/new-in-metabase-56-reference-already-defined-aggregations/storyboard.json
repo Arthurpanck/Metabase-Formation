@@ -1,0 +1,89 @@
+{
+ "source": "videos_en/049_Avance_New_in_Metabase_56_Reference_already_defined_aggregations.mp4",
+ "duree": 96.22,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 7.6,
+   "texte_en": "Metabase lets you create aggregations in your questions, but up until now, you couldn't use those in other aggregations or custom expressions."
+  },
+  {
+   "t": 8.22,
+   "fin": 9.5,
+   "texte_en": "That changes in version 56."
+  },
+  {
+   "t": 11.08,
+   "fin": 16.36,
+   "texte_en": "So you have a question based on a table of orders that has, among other things, a total and an order date."
+  },
+  {
+   "t": 17.04,
+   "fin": 31.5,
+   "texte_en": "And I will now define a sum of totals by the order date by month, and so now for each month I have the total of those orders."
+  },
+  {
+   "t": 32.38,
+   "fin": 46.32,
+   "texte_en": "And now I can add another level of aggregation here by having the maximum of the sum of total by year, and then looking at which one was the best sales month for each of my years."
+  },
+  {
+   "t": 48.72,
+   "fin": 60.66,
+   "texte_en": "I could also go and make a custom column here, where I'm using a case statement, and I'm using my sum of total field here, and I'm saying, well, what if this is greater than 5,000?"
+  },
+  {
+   "t": 61.02,
+   "fin": 67.02,
+   "texte_en": "We'll call this a great month, and otherwise, we'll just see it's kind of meh."
+  },
+  {
+   "t": 68.06,
+   "fin": 69.92,
+   "texte_en": "And I call this my assessment."
+  },
+  {
+   "t": 72.64,
+   "fin": 77.86,
+   "texte_en": "And now for each month, I have an assessment of how well we're doing in that month."
+  },
+  {
+   "t": 78.5,
+   "fin": 85.34,
+   "texte_en": "So that is aggregations based on other aggregations or custom fields based on aggregations in metabase 56."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  10.2,
+  10.8,
+  17.0,
+  17.8,
+  19.2,
+  24.2,
+  26.0,
+  27.2,
+  28.2,
+  34.0,
+  37.0,
+  37.6,
+  39.8,
+  41.8,
+  45.0,
+  48.2,
+  50.2,
+  51.4,
+  70.0,
+  86.4
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
