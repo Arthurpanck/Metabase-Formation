@@ -58,7 +58,8 @@ module.exports = (M) => {
       await clickAt(T.nom - 0.55, dlg().getByText(/Enregistrer en tant que nouvelle question/).first(), { dur: 0.4, ox: 0.3 });
     }
     const nom = dlg().getByRole('textbox').first();
-    await nom.waitFor(); await sleep(200); anchor(T.save + 0.35);
+    await nom.waitFor(); await sleep(200);
+    if (!(await vis(nouvelle))) anchor(T.save + 0.35);
     await shot('fenetre_enregistrer');
     await clickAt(T.nom, nom, { dur: 0.5, ox: 0.5 });
     await page.keyboard.press('Control+A');
