@@ -147,14 +147,28 @@
   ],
   "cartes": [
    {
+    "image": "fin_noir.png",
+    "debut": 57.85,
+    "fin": 57.95,
+    "fondu": 0.3,
+    "fondu_entree": 0.15
+   },
+   {
+    "image": "fin_fond.png",
+    "debut": 58.2,
+    "fin": 67.85,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
     "image": "fin_fr.png",
     "debut": 59.1,
     "fin": 67.85,
     "fondu": 0,
-    "fondu_entree": 1.2
+    "fondu_entree": 0.8
    }
   ],
-  "_cartes": "carte de fin de l'original recréée en français (carte_fin.py), sans « Subscribe »"
+  "_cartes": "fin de l'original : la fenêtre passe au noir (57,7-57,9), fond clair uni (58,2), puis les éléments de la carte en fondu (58,3-59,1). Carte de fin recréée en français (carte_fin.py) sans « Subscribe » ; disque et vignette vides de l'original illustrés (logo de points, image de la démo FR)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
