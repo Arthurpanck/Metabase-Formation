@@ -1,0 +1,15 @@
+{
+  "titre_a": "Deux types de variables SQL",
+  "titre_c": "Relier des variables SQL aux filtres du tableau de bord",
+  "champ": "Filtres de champ",
+  "simple": "Paramètres SQL simples",
+  "code_champ": "where {{plan}}",
+  "code_simple": "where plan = {{plan}}",
+  "colonnes": "Sur de vraies colonnes de la base",
+  "associes": "Associés à des colonnes de la base",
+  "impossible": "Impossibles à associer à une colonne",
+  "widget_champ": "Plan",
+  "valeurs": ["Basic", "Business", "Premium"],
+  "widget_simple": "Plan",
+  "valeur_simple": "Basic"
+}

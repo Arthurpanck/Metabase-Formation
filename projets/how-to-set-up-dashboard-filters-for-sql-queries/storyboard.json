@@ -1,0 +1,1710 @@
+{
+ "source": "videos_en/044_Avance_How_to_set_up_dashboard_filters_for_SQL_queries_Metabase_tutorial.mp4",
+ "duree": 362.35,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 9.94,
+   "texte_en": "When working with questions built in the Query Builder, MetaBase has all the information about all the query pieces, so you can connect dashboard filters directly to any columns in the query."
+  },
+  {
+   "t": 10.6,
+   "fin": 13.78,
+   "texte_en": "Check out our intro tutorial for dashboard filters, for more on that."
+  },
+  {
+   "t": 14.42,
+   "fin": 17.8,
+   "texte_en": "For native queries, like SQL, it's more complicated."
+  },
+  {
+   "t": 18.5,
+   "fin": 25.44,
+   "texte_en": "Because MetaBase doesn't parse the native queries, it doesn't know which columns you're using in the query, so it doesn't know how to connect filters to it."
+  },
+  {
+   "t": 26.26,
+   "fin": 34.28,
+   "texte_en": "But you can add variables into your SQL questions first, and then MetaBase will be able to connect dashboard filters to these variables."
+  },
+  {
+   "t": 35.7,
+   "fin": 41.48,
+   "texte_en": "MetaBase has two types of variables for SQL questions, field filters and basic SQL parameters."
+  },
+  {
+   "t": 42.58,
+   "fin": 50.32,
+   "texte_en": "Check out our in-depth tutorials for each type, if you aren't familiar with them, but let's talk about how both of these types are handled on the dashboards."
+  },
+  {
+   "t": 51.16,
+   "fin": 52.92,
+   "texte_en": "Let's create a question first."
+  },
+  {
+   "t": 53.44,
+   "fin": 59.4,
+   "texte_en": "I'm going to look at the sample accounts table, with filters for plan and created date."
+  },
+  {
+   "t": 60.22,
+   "fin": 64.32,
+   "texte_en": "I make plan a field filter and connect it to the plan column."
+  },
+  {
+   "t": 66.44,
+   "fin": 80.96,
+   "texte_en": "So even though MetaBase doesn't know what's going on inside my SQL query, I'm explicitly detailing it that I'm using a specific database column, and MetaBase will know what type and values it should be using for filtering, just like if this wasn't a query builder."
+  },
+  {
+   "t": 82.42,
+   "fin": 87.02,
+   "texte_en": "I do the same for created at date, field filter and connect to column."
+  },
+  {
+   "t": 89.28,
+   "fin": 94.88,
+   "texte_en": "Alright, let's save the question and add it to a dashboard."
+  },
+  {
+   "t": 96.94,
+   "fin": 99.16,
+   "texte_en": "On a dashboard, I'll add a filter."
+  },
+  {
+   "t": 99.42,
+   "fin": 100.44,
+   "texte_en": "Let's pick category."
+  },
+  {
+   "t": 100.96,
+   "fin": 105.86,
+   "texte_en": "MetaBase will give me an option to connect it to the plan field filter in my SQL question."
+  },
+  {
+   "t": 106.18,
+   "fin": 117.1,
+   "texte_en": "That's because I told MetaBase that this filter is connected to the plan column, and MetaBase knows that the plan column is a category type column, so a category filter makes sense for it."
+  },
+  {
+   "t": 118.2,
+   "fin": 123.84,
+   "texte_en": "If I use this filter, I get the values from the column in this nice dropdown."
+  },
+  {
+   "t": 125.18,
+   "fin": 127.8,
+   "texte_en": "It also behaves intelligently if I don't select anything."
+  },
+  {
+   "t": 129.7,
+   "fin": 131.52,
+   "texte_en": "Same with created filter."
+  },
+  {
+   "t": 131.9,
+   "fin": 144.9,
+   "texte_en": "I add a new date filter, get the option to connect it to the created field filter, because that filter is connected to a date column, and as a result, I have this smart date picker."
+  },
+  {
+   "t": 145.84,
+   "fin": 147.76,
+   "texte_en": "I can even change how it looks."
+  },
+  {
+   "t": 147.98,
+   "fin": 155.22,
+   "texte_en": "I can edit the dashboard, go to filter settings, and change it to, say, month and year."
+  },
+  {
+   "t": 157.44,
+   "fin": 157.98,
+   "texte_en": "There we go."
+  },
+  {
+   "t": 159.02,
+   "fin": 170.48,
+   "texte_en": "So as long as you're filtering on an actual column from a table, you can and should use field filters, because then MetaBase will know what data to search and what kind of filter to use on the dashboard."
+  },
+  {
+   "t": 171.8,
+   "fin": 179.72,
+   "texte_en": "But sometimes you can't connect a filter to a specific column, for example, if you're filtering results over CTE or a union."
+  },
+  {
+   "t": 180.68,
+   "fin": 183.16,
+   "texte_en": "In this case, you can use basic SQL variables."
+  },
+  {
+   "t": 184.16,
+   "fin": 192.32,
+   "texte_en": "Let's create the same question, accounts filtered by plan and date, but with SQL variables instead of field filters."
+  },
+  {
+   "t": 194.12,
+   "fin": 198.42,
+   "texte_en": "You see that the syntax is different, and I have something equals filter."
+  },
+  {
+   "t": 199.08,
+   "fin": 205.86,
+   "texte_en": "I choose explicitly that my plan is a text filter, and created at is a date filter."
+  },
+  {
+   "t": 208.08,
+   "fin": 217.22,
+   "texte_en": "Basic SQL variables can only insert a single value into the query, and they don't know anything about the underlying data, so I have to tell MetaBase what the types are."
+  },
+  {
+   "t": 218.18,
+   "fin": 232.88,
+   "texte_en": "I also have to cast the timestamp to date to account for the fact that the date filter only substitute dates, but my data has times in it."
+  },
+  {
+   "t": 234.18,
+   "fin": 238.62,
+   "texte_en": "So now I'll save and also add it to the same dashboard."
+  },
+  {
+   "t": 241.74,
+   "fin": 246.9,
+   "texte_en": "I go back to my dashboard filter, and I try to connect it to my new question."
+  },
+  {
+   "t": 247.7,
+   "fin": 254.12,
+   "texte_en": "I have the option to connect it to my plan variable, but it's not because this filters on a plan column."
+  },
+  {
+   "t": 254.9,
+   "fin": 266.3,
+   "texte_en": "I only get this option because I told MetaBase that this basic parameter contains text, so it knows that it can try to connect any text type dashboard filter to it."
+  },
+  {
+   "t": 267.64,
+   "fin": 271.46,
+   "texte_en": "As for the date filter, I can't connect it to this card at all right now."
+  },
+  {
+   "t": 272.62,
+   "fin": 287.12,
+   "texte_en": "Remember I picked the month and year widget for this field filter before, but SQL parameters can only accept one value, not a whole month of them, so I need to change the filter type to single date, and then I can connect it to the SQL parameter."
+  },
+  {
+   "t": 288.28,
+   "fin": 299.54,
+   "texte_en": "Now I can only select one value for the filter, and in fact I actually have to type out the value, even though it's connected to a filter on the other card."
+  },
+  {
+   "t": 300.24,
+   "fin": 307.7,
+   "texte_en": "I can specify drop-down values in filter settings, but I can no longer use the column to populate these values automatically."
+  },
+  {
+   "t": 308.58,
+   "fin": 311.38,
+   "texte_en": "I did the same for the created date filter."
+  },
+  {
+   "t": 311.76,
+   "fin": 314.58,
+   "texte_en": "I can only use a single date in this filter."
+  },
+  {
+   "t": 315.1,
+   "fin": 318.74,
+   "texte_en": "So this is two different ways to use filters in SQL questions."
+  },
+  {
+   "t": 320.22,
+   "fin": 327.6,
+   "texte_en": "So to summarize, to connect dashboard filters to SQL questions, you need to add SQL variables into the question."
+  },
+  {
+   "t": 328.28,
+   "fin": 332.8,
+   "texte_en": "There are two types of SQL variables, field filters and parameters."
+  },
+  {
+   "t": 333.76,
+   "fin": 342.78,
+   "texte_en": "When you are filtering on a real database column, you can use a field filter in your query connected to that column, and then you get full functionality of MetaBase dashboard filters."
+  },
+  {
+   "t": 343.96,
+   "fin": 358.5,
+   "texte_en": "Otherwise, you add a basic parameter into the query that works through simple substitution, and you can still kind of connect those filters to dashboard filters, but behavior of those filters will become limited and only allow you to select a single value to filter on."
+  },
+  {
+   "t": 359.68,
+   "fin": 360.6,
+   "texte_en": "See you next time!"
+  }
+ ],
+ "zooms": [
+  {
+   "debut_entree": 25.5,
+   "fin_entree": 26.25,
+   "debut_sortie": 32.6,
+   "fin_sortie": 33.25,
+   "facteur": 2.299,
+   "centre_point_fixe": [
+    1036,
+    333
+   ],
+   "ecran": "tableau de bord en édition, carte « SQL question » (message d'incompatibilité)",
+   "mesure": "SIFT image par image : x1.21 à 25.75, x2.17 à 26.0, x2.30 de 26.25 à 32.5, x1.88 à 32.75, x1.085 à 33.0, x1.0 à 33.25 ; point fixe constant (1036,333). Pas de panoramique."
+  },
+  {
+   "debut_entree": 176.75,
+   "fin_entree": 177.25,
+   "debut_sortie": 183.4,
+   "fin_sortie": 183.5,
+   "facteur": 1.545,
+   "centre_point_fixe": [
+    299,
+    132
+   ],
+   "ecran": "éditeur SQL (nouvelle question)",
+   "mesure": "SIFT toutes les 0.5 s de 177.25 à 183.4 : scale 1.544-1.545 et translation (-162.7,-71.9) CONSTANTS => aucun panoramique, point fixe (299,132) au début comme à la fin. A 176.75 x0.997 (au repos) ; sortie quasi instantanée entre 183.4 (x1.544) et 183.5 (x1.0)."
+  },
+  {
+   "debut_entree": 186.5,
+   "fin_entree": 187.0,
+   "debut_sortie": 200.0,
+   "fin_sortie": 200.5,
+   "facteur": 1.549,
+   "centre_point_fixe": [
+    305,
+    131
+   ],
+   "ecran": "éditeur SQL (modification de la requête)",
+   "mesure": "SIFT : x1.0 à 186.5, x1.55 à 187.0 ; constant x1.549 jusqu'à 200.0 ; x1.212 à 200.25 ; x1.0 à 200.5 ; translation constante (-167.7,-71.7) => pas de panoramique."
+  }
+ ],
+ "centres_fenetre": [],
+ "fondus": [
+  {
+   "debut": 35.25,
+   "fin": 35.5,
+   "type": "bulle face cam -> plein cadre (agrandissement)"
+  },
+  {
+   "debut": 50.4,
+   "fin": 51.0,
+   "type": "plein cadre face cam -> bulle + accueil Metabase"
+  },
+  {
+   "debut": 160.5,
+   "fin": 160.75,
+   "type": "démo -> face cam plein cadre (agrandissement de la bulle)"
+  },
+  {
+   "debut": 176.25,
+   "fin": 177.0,
+   "type": "face cam -> démo (bulle réduite, entrée du zoom x1.545 à 176.5)"
+  },
+  {
+   "debut": 320.5,
+   "fin": 320.75,
+   "type": "démo -> face cam plein cadre"
+  },
+  {
+   "debut": 358.9,
+   "fin": 359.25,
+   "type": "coupe vers fond bleu clair, logo qui apparaît (359.0-359.75)"
+  }
+ ],
+ "fenetre_ref": {
+  "app_au_repos": [
+   176,
+   112,
+   1566,
+   896
+  ],
+  "note": "x 176..1742, y ~112..1008 en px du cadre 1920x1080 (bords mesurés à 4 i/s sur la ligne mi-hauteur et la colonne x=640, fond de page (252,244,238)). La fenêtre n'a PAS de barre de navigateur : capture de l'app avec une ombre douce, coins arrondis, sur fond bleu très clair dégradé. Bord haut de la barre Metabase en édition = bandeau bleu y 112-135. Face cam : voir facecam.",
+  "fond": [
+   252,
+   244,
+   238
+  ],
+  "echelle_interface": "Bouton « New » bleu 30 px de haut (y 126-155 à t=57) ; ligne de tableau SQL pas 31,5 px (y 638, 669, 700, 732…). Un bouton Mantine 'sm' fait 36 px CSS et une ligne de tableau 36 px => échelle ~0,85-0,88 => viewport équivalent ~1790-1840 x 1020-1050 px CSS pour remplir 1566 x 896 ; à confirmer par comparaison de captures. Titre 'New question' ~ 14 px de haut texte (police Lato).",
+  "viewport_suggere": "environ 1800x1030 px CSS affiché dans 1566x896 (échelle 0,87) ; à ajuster avec comparer.py",
+  "centres_zooms_note": "voir zooms"
+ },
+ "changements_ecran": [
+  2.6,
+  3.2,
+  13.8,
+  35.4,
+  37.6,
+  50.4,
+  51.0,
+  91.0,
+  92.8,
+  94.2,
+  95.4,
+  160.4,
+  163.8,
+  165.4,
+  170.6,
+  171.4,
+  172.4,
+  173.8,
+  175.6,
+  177.4,
+  233.2,
+  235.6,
+  237.0,
+  239.4,
+  320.4,
+  321.6,
+  325.8,
+  331.0,
+  332.4,
+  339.0,
+  339.8,
+  343.0,
+  343.8,
+  345.0,
+  349.4,
+  350.0,
+  354.8,
+  359.0
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "coupe",
+   "cible": "Démarrage : fenêtre Metabase avec question « Orders by category and month » (notebook)",
+   "ecran": "notebook",
+   "phrase": 0,
+   "precision": "4 i/s",
+   "note": "bulle face cam présente dès 0.0 ; curseur en haut gauche ~ (160,120)"
+  },
+  {
+   "t": 5.75,
+   "type": "survol",
+   "cible": "bouton retour/flèche « < » en haut à gauche de la question puis titre 'Orders by category and month'",
+   "ecran": "notebook",
+   "phrase": 0,
+   "precision": "4 i/s",
+   "note": "tooltip 'Back to Order dashboard' à 6.25 ; clic ≈ 6.4 ; chargement 6.5 ; arrive sur « Order dashboard » 6.75"
+  },
+  {
+   "t": 6.4,
+   "type": "clic",
+   "cible": "flèche « Back to Order dashboard »",
+   "ecran": "notebook -> tableau de bord",
+   "phrase": 0,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 7.75,
+   "type": "survol",
+   "cible": "icône crayon (Edit dashboard) en haut droite du tableau de bord (~x 1565,y 335)",
+   "ecran": "Order dashboard",
+   "phrase": 0,
+   "precision": "4 i/s",
+   "note": "tooltip 'Edit dashboard' 7.75 ; clic ≈ 7.9 ; mode édition 8.0 (bandeau bleu)"
+  },
+  {
+   "t": 7.9,
+   "type": "clic",
+   "cible": "icône Edit dashboard",
+   "ecran": "Order dashboard",
+   "phrase": 0,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 8.25,
+   "type": "survol",
+   "cible": "bouton « + Filter » (icône entonnoir) en haut du mode édition",
+   "ecran": "édition dashboard",
+   "phrase": 0,
+   "precision": "4 i/s",
+   "note": "tooltip 'Add a filter or parameter' ; menu des types ouvert 8.75-9.0 ?"
+  },
+  {
+   "t": 9.0,
+   "type": "clic",
+   "cible": "« Text or Category » (ou 1er type) dans le menu des filtres ; panneau « Filter settings » ouvert à 9.25",
+   "ecran": "édition dashboard",
+   "phrase": 0,
+   "precision": "4 i/s",
+   "note": "précision ±0.5 s : intro rejouée librement (déjà vue à l'écran)"
+  },
+  {
+   "t": 10.0,
+   "type": "clic",
+   "cible": "bouton « Select… » de la carte « Orders by category and month »",
+   "ecran": "édition dashboard",
+   "phrase": 1,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 10.5,
+   "type": "survol",
+   "cible": "liste des colonnes à relier (PRODUCT / USER / ...) ; surbrillance 10.75",
+   "ecran": "édition dashboard",
+   "phrase": 1,
+   "precision": "4 i/s",
+   "note": "clic ≈ 11.0 sur 'Category' (PRODUCT)"
+  },
+  {
+   "t": 13.75,
+   "type": "survol",
+   "cible": "carte « SQL question » (curseur en haut milieu 14.0)",
+   "ecran": "question SQL ouverte",
+   "phrase": 2,
+   "precision": "4 i/s",
+   "note": "éditeur SQL en haut + aire graphique ; curseur I-beam sur l'éditeur 18.0-18.5"
+  },
+  {
+   "t": 24.5,
+   "type": "coupe",
+   "cible": "Retour au tableau de bord en édition : cartes « Orders by category and month » et « SQL question »",
+   "ecran": "édition dashboard",
+   "phrase": 4,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 24.75,
+   "type": "survol",
+   "cible": "bouton « Filter » (+ Filter) sous le titre à gauche",
+   "ecran": "édition dashboard",
+   "phrase": 4,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 25.25,
+   "type": "clic",
+   "cible": "bouton « Filter » ; type existant ; panneau Filter settings ouvert à 25.5",
+   "ecran": "édition dashboard",
+   "phrase": 4,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 25.5,
+   "type": "survol",
+   "cible": "carte « SQL question » : message « A text variable in this card can only be connected to a text filter with Is operator. Learn how »",
+   "ecran": "édition dashboard (zoom x2.3 25.5-33.1)",
+   "phrase": 4,
+   "precision": "4 i/s",
+   "note": "curseur main (survol) 26.0-32.5 près de 'Learn how'"
+  },
+  {
+   "t": 51.0,
+   "type": "survol",
+   "cible": "accueil Metabase : curseur à droite, vers 'New' 51.25-52.0",
+   "ecran": "accueil",
+   "phrase": 7,
+   "precision": "4 i/s",
+   "note": "entrée depuis face cam 50.5-51.0"
+  },
+  {
+   "t": 52.25,
+   "type": "clic",
+   "cible": "bouton bleu « + New » (haut droite ~x 1740,y 130)",
+   "ecran": "accueil",
+   "phrase": 7,
+   "precision": "4 i/s",
+   "note": "menu 52.75"
+  },
+  {
+   "t": 53.25,
+   "type": "survol",
+   "cible": "item « SQL query » du menu New (2e item sous Question) ; curseur arrive 53.25-53.5",
+   "ecran": "menu New",
+   "phrase": 8,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 53.75,
+   "type": "clic",
+   "cible": "« SQL query »",
+   "ecran": "menu New",
+   "phrase": 8,
+   "precision": "4 i/s",
+   "note": "chargement 54.0 ; éditeur 54.25"
+  },
+  {
+   "t": 54.25,
+   "type": "saisie",
+   "cible": "éditeur SQL : « SELECT * FROM accounts » (formaté 4 lignes) ; fin 55.25 : lignes 'SELECT' '  *' 'FROM' '  accounts'",
+   "ecran": "éditeur SQL",
+   "phrase": 8,
+   "precision": "4 i/s",
+   "note": "ligne 1 visible à 54.25 (curseur de texte) ; 4 lignes à 55.0 ; saisie 54.25-55.0 : très rapide / texte collé"
+  },
+  {
+   "t": 55.75,
+   "type": "survol",
+   "cible": "bouton ▶ (Run query) bas droite de l'éditeur (~x 1560,y 405)",
+   "ecran": "éditeur SQL",
+   "phrase": 8,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 56.25,
+   "type": "clic",
+   "cible": "bouton ▶ Run",
+   "ecran": "éditeur SQL",
+   "phrase": 8,
+   "precision": "4 i/s",
+   "note": "'DOING SCIENCE...' 56.25 ; résultats (tableau accounts : ID, EMAIL, FIRST_NAME, LAST_NAME, PLAN, SOURCE, SEATS, CREATED_AT, TRIAL_ENDS_AT, CANCELED_AT, TRIAL_CONVERTED, ACTIVE_SUBSCRIPTION, LEGACY_PLAN, LATITUDE, LONGITUDE, COUNTRY) 56.75-57.0"
+  },
+  {
+   "t": 59.75,
+   "type": "survol",
+   "cible": "éditeur SQL zone de texte (curseur I-beam ~ (1230,155)) puis ligne 5",
+   "ecran": "éditeur SQL",
+   "phrase": 9,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 60.0,
+   "type": "saisie",
+   "cible": "début de « where {{plan}} » sur la ligne 5 (saisie 60.25-62.0, I-beam 60.0-61.5)",
+   "ecran": "éditeur SQL",
+   "phrase": 9,
+   "precision": "4 i/s",
+   "note": "popup auto-complétion colonnes (PLAN ACCOUNTS :type/Text :type/Category ; LEGACY_PLAN ACCOUNTS :type/Boolean :type/Category) visible 61.75-62.5 ; texte final « where {{plan}} » 62.0-62.5 ; panneau Variables s'ouvre 62.0 (SETTINGS/HELP)"
+  },
+  {
+   "t": 62.5,
+   "type": "survol",
+   "cible": "panneau « Variables » : Variable name « plan », Variable type (liste déroulante, valeur initiale « Text »), Filter widget label « Plan »",
+   "ecran": "panneau Variables",
+   "phrase": 9,
+   "precision": "4 i/s",
+   "note": "badge 'T Plan' dans la barre au-dessus de l'éditeur"
+  },
+  {
+   "t": 63.5,
+   "type": "clic",
+   "cible": "liste déroulante « Variable type » (Text) ~ (1595,215)",
+   "ecran": "panneau Variables",
+   "phrase": 9,
+   "precision": "4 i/s",
+   "note": "liste ouverte 64.0 : Text (surligné), Number, Date, Field Filter ; survol Field Filter 64.5-65.0 ; ≈ 65.0 clic « Field Filter » (curseur main 64.75-65.0)"
+  },
+  {
+   "t": 65.0,
+   "type": "clic",
+   "cible": "« Field Filter »",
+   "ecran": "panneau Variables",
+   "phrase": 9,
+   "precision": "4 i/s",
+   "note": "panneau passe à 'Field to map to' 65.25"
+  },
+  {
+   "t": 65.9,
+   "t_clic": 66.35,
+   "type": "clic",
+   "cible": "table « Accounts » dans la liste de « Field to map to » (Sample Database : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews)",
+   "ecran": "panneau Variables",
+   "phrase": 10,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "curseur main sur Accounts dès 66.0 ; la liste des champs s'affiche à 66.5"
+  },
+  {
+   "t": 66.5,
+   "type": "survol",
+   "cible": "champ « Find… » (curseur flèche 66.5-67.0, passe sur « Last Name » à 67.0)",
+   "ecran": "panneau Variables",
+   "phrase": 10,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 67.25,
+   "t_clic": 81.22,
+   "type": "clic",
+   "cible": "champ « Plan » (Accounts) : le curseur main ARRIVE sur « Plan » à 67.25 et y reste immobile ; la liste reste OUVERTE pendant toute la voix 67.25-81.1 (« Plan » surligné en bleu) ; le clic a lieu à ≈ 81.2 (à 81.2 la liste est encore ouverte, à 81.25 elle est fermée et « ACCOUNTS / Plan » est affiché)",
+   "ecran": "panneau Variables",
+   "phrase": 10,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "liste fermée = 81.25 ; Filter widget type devient « String », Filter widget label « Plan »"
+  },
+  {
+   "t": 83.0,
+   "t_clic": 83.2,
+   "type": "clic",
+   "cible": "fin de la ligne 5 de l'éditeur (curseur I-beam 83.0-83.5)",
+   "ecran": "éditeur SQL",
+   "phrase": 11,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 88.35,
+   "t_clic": 88.6,
+   "type": "clic",
+   "cible": "champ « Created At » (Accounts) dans la liste de « Field to map to » de la variable created (survol de Source à 88.0 puis Created At à 88.25-88.5, main à 88.5)",
+   "ecran": "panneau Variables",
+   "phrase": 11,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "mapping affiché 88.75 : « ACCOUNTS / Created At » ; « Filter widget type » vaut déjà « Month and Year » dès 88.75 (valeur par défaut, PAS choisie par l'utilisatrice)"
+  },
+  {
+   "t": 89.0,
+   "type": "survol",
+   "cible": "bas du panneau Variables : curseur sur « Always require a value » (89.0-90.25), widget type = « Month and Year », label du widget « Plan » (variable plan) / « Created » (variable created)",
+   "ecran": "panneau Variables",
+   "phrase": 11,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 90.5,
+   "type": "clic",
+   "cible": "bouton « Save » (haut droite ~ (1700,155))",
+   "ecran": "éditeur SQL",
+   "phrase": 12,
+   "precision": "4 i/s",
+   "note": "dialogue 'Save new question' 91.0 (Name, Description, Which collection should this go in? 'Our analytics')"
+  },
+  {
+   "t": 91.5,
+   "type": "clic",
+   "cible": "champ « Name »",
+   "ecran": "dialogue Save new question",
+   "phrase": 12,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 91.5,
+   "type": "saisie",
+   "cible": "nom : « Sql question with field filters » (91.5-91.75 déjà saisi à 91.75 ; auto-complétion tooltip)",
+   "ecran": "dialogue Save new question",
+   "phrase": 12,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 92.5,
+   "type": "clic",
+   "cible": "bouton « Save » du dialogue (bas droit ~ (1730,440 sur la miniature))",
+   "ecran": "dialogue Save new question",
+   "phrase": 12,
+   "precision": "4 i/s",
+   "note": "curseur sur Save 92.25-92.5 ; question enregistrée 92.75"
+  },
+  {
+   "t": 93.5,
+   "type": "clic",
+   "cible": "bouton « Yes please! » du dialogue « Saved! Add this to a dashboard? »",
+   "ecran": "dialogue",
+   "phrase": 12,
+   "precision": "4 i/s",
+   "note": "dialogue 93.0 ; clic ≈ 93.75-94.0 (curseur 93.5-94.0) "
+  },
+  {
+   "t": 94.25,
+   "type": "survol",
+   "cible": "liste Recents du sélecteur « Add this question to a dashboard » : ligne « Accounts dashboard » surlignée",
+   "ecran": "sélecteur dashboard",
+   "phrase": 12,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 94.5,
+   "type": "survol",
+   "cible": "ligne « E-commerce insights » en bas (curseur 94.25-94.75) puis « Orders dashboard » 94.75",
+   "ecran": "sélecteur dashboard",
+   "phrase": 12,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 95.25,
+   "type": "clic",
+   "cible": "bouton « Select » (bas droit du sélecteur) pour 'Accounts dashboard' ≈ 95.25",
+   "ecran": "sélecteur dashboard",
+   "phrase": 12,
+   "precision": "4 i/s",
+   "note": "chargement 95.5 ; dashboard avec la nouvelle carte 96.0"
+  },
+  {
+   "t": 96.0,
+   "type": "survol",
+   "cible": "carte ajoutée « Sql question with field filters » dans « Accounts dashboard » (mode édition, bandeau bleu 'You're editing this dashboard')",
+   "ecran": "édition dashboard",
+   "phrase": 13,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 99.25,
+   "type": "survol",
+   "cible": "icône « Add a filter » (entonnoir) en haut droite de la barre d'édition (~x 1525, y 130)",
+   "ecran": "édition dashboard",
+   "phrase": 13,
+   "precision": "4 i/s",
+   "note": "tooltip 99.5-99.75"
+  },
+  {
+   "t": 99.75,
+   "type": "clic",
+   "cible": "icône Add a filter",
+   "ecran": "édition dashboard",
+   "phrase": 13,
+   "precision": "4 i/s",
+   "note": "menu 100.0 : Time/Date, Time grouping, Location, Text or Category, Number, ID (6 items)"
+  },
+  {
+   "t": 100.5,
+   "type": "clic",
+   "cible": "« Text or Category » (dit 'Let's pick category')",
+   "ecran": "menu filtre",
+   "phrase": 14,
+   "precision": "4 i/s",
+   "note": "surbrillance 100.5-101.0 sur 4e item ; panneau 101.25"
+  },
+  {
+   "t": 101.75,
+   "type": "survol",
+   "cible": "bouton « Select… » de la carte « Sql question with field filters »",
+   "ecran": "édition dashboard",
+   "phrase": 15,
+   "precision": "4 i/s",
+   "note": "curseur main 101.75-102.5 ; clic ≈ 102.5"
+  },
+  {
+   "t": 103.0,
+   "type": "clic",
+   "cible": "« Select… » -> option « Plan » (liste de champs : Plan…) ; bouton bleu 'Plan' 103.25-105.5",
+   "ecran": "édition dashboard",
+   "phrase": 15,
+   "precision": "4 i/s",
+   "note": "prec ±0.5 s (planche 0.25 s) "
+  },
+  {
+   "t": 103.0,
+   "t_clic": 116.4,
+   "type": "clic",
+   "cible": "« Select… » (Column to filter on) de la carte « Sql question with field filters » puis ligne « Plan » : la liste s'ouvre vers 102.7 ; le curseur arrive sur « Plan » à 103.0-103.25 ; reste jusqu'au clic à ≈ 116.4 (chip « Plan × » affiché à 116.5)",
+   "ecran": "édition dashboard",
+   "phrase": 15,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "panneau : Label « Text », Filter or parameter type « Text or Category », Filter operator « Is », How should people filter : Dropdown list (coché), People can pick : Multiple values"
+  },
+  {
+   "t": 118.75,
+   "t_clic": 119.1,
+   "type": "clic",
+   "cible": "bouton « Save » du bandeau bleu (haut droite) ; « Saving… » 119.25-120.0 ; sortie d'édition 120.25",
+   "ecran": "édition dashboard",
+   "phrase": 17,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "curseur arrive sur Save à 118.75 (main), reste jusqu'à 120.0"
+  },
+  {
+   "t": 121.0,
+   "t_clic": 121.4,
+   "type": "clic",
+   "cible": "widget de filtre « Text » (haut gauche de la carte) -> popover : « Search the list », « Select all », cases « Basic », « Business », « Premium », bouton « Add filter »",
+   "ecran": "dashboard",
+   "phrase": 17,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "chargement 121.5 ; liste affichée 122.0"
+  },
+  {
+   "t": 123.0,
+   "t_clic": 124.85,
+   "type": "clic",
+   "cible": "case « Basic » : curseur flèche arrive sur Basic à 123.0 (passe sur Business 123.0, Premium 123.5, Basic 124.5), clic ≈ 124.85 (coché à 125.0)",
+   "ecran": "dashboard",
+   "phrase": 17,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "valeur cochée : Basic"
+  },
+  {
+   "t": 125.25,
+   "t_clic": 125.4,
+   "type": "clic",
+   "cible": "case « Business » (cochée à 125.5)",
+   "ecran": "dashboard",
+   "phrase": 17,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "valeurs cochées : Basic et Business (Premium non coché)"
+  },
+  {
+   "t": 126.0,
+   "t_clic": 126.2,
+   "type": "clic",
+   "cible": "bouton « Add filter » (bleu) ; table en chargement 126.5, affichée 127.0",
+   "ecran": "dashboard",
+   "phrase": 17,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 127.5,
+   "t_clic": 127.85,
+   "type": "clic",
+   "cible": "filtre « Text » (valeur Basic, Business) / icône × (curseur main en haut 127.5-130.5) pour vider ; chargement 128.0 ; table de nouveau complète 128.5",
+   "ecran": "dashboard",
+   "phrase": 18,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "phrase 18 : 'behaves intelligently if I don't select anything'"
+  },
+  {
+   "t": 131.0,
+   "t_clic": 131.4,
+   "type": "clic",
+   "cible": "icône crayon « Edit dashboard » (tooltip à 131.25) ; mode édition 131.5",
+   "ecran": "dashboard",
+   "phrase": 19,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 132.25,
+   "t_clic": 132.55,
+   "type": "clic",
+   "cible": "icône « Add a filter or parameter » (entonnoir) ; tooltip 132.25 ; menu des types 133.0",
+   "ecran": "édition dashboard",
+   "phrase": 20,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "menu : Date picker, Time grouping, Location, Text or Category, Number, ID"
+  },
+  {
+   "t": 133.75,
+   "t_clic": 134.7,
+   "type": "clic",
+   "cible": "« Date picker » (1er item) : curseur flèche arrive 133.75, item surligné 134.25-134.5, panneau ouvert 134.75",
+   "ecran": "menu filtre",
+   "phrase": 20,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "panneau : Label « All Options », Filter or parameter type « Date picker », Filter operator « All Options »"
+  },
+  {
+   "t": 135.75,
+   "t_clic": 136.1,
+   "type": "clic",
+   "cible": "bouton « Select… » (Column to filter on) de la carte ; liste 136.25 avec un seul item « Created »",
+   "ecran": "édition dashboard",
+   "phrase": 20,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 137.0,
+   "t_clic": 138.15,
+   "type": "clic",
+   "cible": "item « Created » de la liste (curseur main arrive 137.0, reste ; chip « Created × » à 138.25)",
+   "ecran": "édition dashboard",
+   "phrase": 20,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 141.5,
+   "t_clic": 141.9,
+   "type": "clic",
+   "cible": "bouton « Save » (« Saving » 142.0 ; sortie d'édition 142.25) ; arrivée sur Save 141.5",
+   "ecran": "édition dashboard",
+   "phrase": 20,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 143.5,
+   "t_clic": 143.8,
+   "type": "clic",
+   "cible": "widget de filtre « All Options » (icône calendrier, haut gauche) ; menu ouvert 144.0 : Today, Yesterday, Last Week, Last 7 Days, Last 30 Days, Last Month, Last 3 Months, Last 12 Months, …",
+   "ecran": "dashboard",
+   "phrase": 20,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "aucune option choisie : le menu reste ouvert 144.0-149.0 pendant la voix (curseur sur le widget jusqu'à 148.0)"
+  },
+  {
+   "t": 148.5,
+   "t_clic": 149.25,
+   "type": "clic",
+   "cible": "icône crayon « Edit dashboard » (tooltip 149.0) ; édition 149.5",
+   "ecran": "dashboard",
+   "phrase": 22,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 151.0,
+   "t_clic": 151.2,
+   "type": "clic",
+   "cible": "chip de filtre « All Options » dans la barre d'édition ; panneau Filter settings ouvert 151.5",
+   "ecran": "édition dashboard",
+   "phrase": 22,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 152.75,
+   "t_clic": 153.0,
+   "type": "clic",
+   "cible": "liste « Filter operator » (valeur « All Options ») ; liste ouverte 153.25 (options dont « Month and Year »)",
+   "ecran": "panneau Filter settings",
+   "phrase": 22,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 153.5,
+   "t_clic": 153.9,
+   "type": "clic",
+   "cible": "option « Month and Year » (« Filter operator » affiche « Month and Year » à 154.0)",
+   "ecran": "panneau Filter settings",
+   "phrase": 22,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 155.0,
+   "t_clic": 155.25,
+   "type": "clic",
+   "cible": "bouton « Save » (haut droite) ; dashboard enregistré 155.5 ; chargement 156.0",
+   "ecran": "édition dashboard",
+   "phrase": 23,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 160.75,
+   "type": "coupe",
+   "cible": "Face cam plein cadre (160.75-176.5)",
+   "ecran": "face cam",
+   "phrase": 24,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 176.5,
+   "type": "coupe",
+   "cible": "Retour à la démo : zoom x1.545 sur l'éditeur SQL d'une nouvelle question « New question » (« Started from Lead funnel », base « Sample Database ») ; éditeur contenant d'abord un exemple de requête UNION (Leads/Contacted/Converted)",
+   "ecran": "éditeur SQL",
+   "phrase": 26,
+   "precision": "4 i/s",
+   "note": "CONTENU DE FOND vu à 179-183 : « Started from Lead funnel » ; ligne 1 select 'Leads' as stage, \"count\" as ct from {{#116-leads}} ; 2 UNION ; 3 select 'Contacted' as stage, \"count\" as ct from {{#117-contacted}} ; 4 UNION ; 5 select 'Converted' as stage, \"adjusted\" as ct from {{#118-converted}} ; 6 where stage = 'Leads' ; 7 order by ct desc; ; 8 (vide). C'est l'exemple de 'CTE ou union' (phrase 25 : 'filtering results over a CTE or a union'). Position du zoom : fixe (299,132)."
+  },
+  {
+   "t": 183.5,
+   "type": "coupe",
+   "cible": "Sortie du zoom ; écran « New question » vide ? (retour à l'éditeur au repos, L172 183.5-186.25)",
+   "ecran": "éditeur SQL",
+   "phrase": 27,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 186.4,
+   "type": "saisie",
+   "cible": "éditeur SQL : le texte de la 1re requête (« SELECT * FROM accounts where {{plan}} and {{created}} ») est DÉJÀ présent à 186.5 (collé/restauré entre 186.0 et 186.5 ; à 186.0 l'éditeur est vide) ; badges « T Plan » et « T Created » (Text)",
+   "ecran": "éditeur SQL",
+   "phrase": 27,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "PAS de retapage : modification de la 1re requête"
+  },
+  {
+   "t": 187.5,
+   "t_clic": 187.9,
+   "type": "clic",
+   "cible": "début de la ligne 5 (devant {{plan}}) (curseur I-beam sur « where » 187.5-188.0)",
+   "ecran": "éditeur SQL",
+   "phrase": 28,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 188.0,
+   "type": "saisie",
+   "cible": "« plan= » devant {{plan}} (début ≈ 188.1, fin ≈ 188.5)",
+   "ecran": "éditeur SQL",
+   "phrase": 28,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "résultat : where plan={{plan}} and {{created}}"
+  },
+  {
+   "t": 189.0,
+   "t_clic": 189.4,
+   "type": "clic",
+   "cible": "devant {{created}} (I-beam sur « and » 189.0-189.75)",
+   "ecran": "éditeur SQL",
+   "phrase": 28,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 189.75,
+   "type": "saisie",
+   "cible": "« created_at= » devant {{created}} (« created_ » à 190.0, « created_at » à 190.5, « = » à 191.0 ; fin ≈ 191.0)",
+   "ecran": "éditeur SQL",
+   "phrase": 28,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "résultat : where plan={{plan}} and created_at={{created}} ; texte stable 191.0-199.0"
+  },
+  {
+   "t": 204.5,
+   "t_clic": 204.8,
+   "type": "clic",
+   "cible": "liste « Variable type » de la variable « created » (Text) ; panneau défilé de plan à created entre 203.0 et 203.75 ; arrivée main 204.5",
+   "ecran": "panneau Variables",
+   "phrase": 29,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "liste : Text (surligné), Number, Date, Field Filter ; ouverte 205.25"
+  },
+  {
+   "t": 206.0,
+   "t_clic": 206.5,
+   "type": "clic",
+   "cible": "« Date » (survol de Number à 206.0) ; « Date » affiché à 206.75 ; badge « Created » prend l'icône calendrier",
+   "ecran": "panneau Variables",
+   "phrase": 29,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "variable plan : type « Text » inchangé (déjà Text par défaut ; curseur flèche sur 'Filter widget label' de plan à 203.0, aucune sélection filmée) ; Input box coché pour plan ET created ; le curseur reste sur « Variable type » (Date) de 207.5 à 219.0"
+  },
+  {
+   "t": 221.0,
+   "t_clic": 221.1,
+   "type": "clic",
+   "cible": "début de « created_at » (ligne 5), I-beam arrive à 221.0",
+   "ecran": "éditeur SQL",
+   "phrase": 31,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 221.5,
+   "type": "saisie",
+   "cible": "« cast( » devant created_at (autocomplétion « created / case / cast / char » à 221.5 ; « cast( » présent à 222.0)",
+   "ecran": "éditeur SQL",
+   "phrase": 31,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 222.75,
+   "t_clic": 222.9,
+   "type": "clic",
+   "cible": "fin de « created_at » (avant le =)",
+   "ecran": "éditeur SQL",
+   "phrase": 31,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 223.75,
+   "type": "saisie",
+   "cible": "« as date » après created_at (autocomplétion « database / date / default / update » 225.0-226.5) ; fin 226.25",
+   "ecran": "éditeur SQL",
+   "phrase": 31,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 226.5,
+   "type": "saisie",
+   "cible": "« ) » de fermeture ; texte final « where plan={{plan}} and cast(created_at as date)={{created}} » à 227.0",
+   "ecran": "éditeur SQL",
+   "phrase": 31,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "saisie du cast : 221.5 -> 227.0 (cast( 221.5-222.0 ; as date 223.75-226.25 ; ) 226.5-227.0)"
+  },
+  {
+   "t": 233.25,
+   "t_clic": 233.5,
+   "type": "clic",
+   "cible": "bouton « Save » (haut droite) ; dialogue « Save new question » à 233.5",
+   "ecran": "éditeur SQL",
+   "phrase": 32,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 234.0,
+   "t_clic": 234.2,
+   "type": "clic",
+   "cible": "champ « Name » (I-beam arrive 234.0) ; focus 234.25 ; suggestions (« SQL basic params », « Sql question with field filters ») s'affichent sous le champ",
+   "ecran": "dialogue Save new question",
+   "phrase": 32,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 234.5,
+   "t_clic": 234.7,
+   "type": "clic",
+   "cible": "suggestion « SQL basic params » (curseur sur la suggestion 234.5) -> nom = « SQL basic params » (champ rempli 234.5-235.25)",
+   "ecran": "dialogue Save new question",
+   "phrase": 32,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "NOM DE LA 2e QUESTION : « SQL basic params » (la 1re : « Sql question with field filters »)"
+  },
+  {
+   "t": 235.25,
+   "t_clic": 235.4,
+   "type": "clic",
+   "cible": "bouton « Save » du dialogue (curseur arrive ≈ 235.25, dialogue fermé à 235.5) ; « Saved! Add this to a dashboard? » (Yes please! / Not now) à 235.75",
+   "ecran": "dialogue Save new question",
+   "phrase": 32,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 236.4,
+   "type": "survol",
+   "cible": "« Yes please! » (clic non filmé à 4 i/s entre 236.25 et 237.0 : relever)",
+   "ecran": "dialogue",
+   "phrase": 32,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "à refaire si besoin"
+  },
+  {
+   "t": 241.75,
+   "type": "survol",
+   "cible": "dashboard en édition à 241 (cartes « Sql question with field filters » et « SQL basic params » avec ⚠ ; filtres « Plan » et « Created » déjà présents dans la barre (labels « Plan » / « Created »)",
+   "ecran": "édition dashboard",
+   "phrase": 33,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "les chips s'appellent « Plan » et « Created » (et non plus « Text » / « All Options ») : renommés hors champ entre 156 et 241"
+  },
+  {
+   "t": 243.25,
+   "t_clic": 243.4,
+   "type": "clic",
+   "cible": "chip « Plan » : panneau Filter settings (Label « Plan », Text or Category, Is, Dropdown list, Multiple values, Default value « No default »)",
+   "ecran": "édition dashboard",
+   "phrase": 33,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "curseur main sur la barre de filtres 243.25-246.0"
+  },
+  {
+   "t": 248.9,
+   "t_clic": 249.4,
+   "type": "clic",
+   "cible": "bouton « Select… » de la carte « SQL basic params » (bas, y≈345 miniature) ; liste ouverte 249.5 : un seul item « Plan » surligné",
+   "ecran": "édition dashboard",
+   "phrase": 34,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "liste ouverte 249.5-260.4 pendant la voix (phrases 34-35)"
+  },
+  {
+   "t": 249.5,
+   "t_clic": 260.4,
+   "type": "clic",
+   "cible": "item « Plan » (variable plan de la carte 2) ; chip « Plan × » à 260.5 ; le widget du filtre Plan passe à « Input box » (coché 260.5-261.0 : auto)",
+   "ecran": "édition dashboard",
+   "phrase": 35,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 267.75,
+   "t_clic": 267.95,
+   "type": "clic",
+   "cible": "chip « Created » ; panneau : Label « Created », Filter or parameter type « Date picker », Filter operator « Month and Year » ; carte 2 affiche le message d'incompatibilité (« A date variable in this card can only be connected to a single date filter with Is operator. ») ",
+   "ecran": "édition dashboard",
+   "phrase": 36,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 275.0,
+   "t_clic": 283.1,
+   "type": "clic",
+   "cible": "liste « Filter operator » (Month and Year) : curseur main arrive 275.0 et reste ; liste ouverte 283.0 (Month and Year, Quarter and Year, Single Date, Date Range, Relative Date, All Options)",
+   "ecran": "panneau Filter settings",
+   "phrase": 37,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "voix 272-282"
+  },
+  {
+   "t": 283.7,
+   "t_clic": 283.9,
+   "type": "clic",
+   "cible": "option « Single Date » (survol 283.75, opérateur « Single Date » affiché 284.0)",
+   "ecran": "panneau Filter settings",
+   "phrase": 37,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 284.25,
+   "t_clic": 284.6,
+   "type": "clic",
+   "cible": "bouton « Select… » de la carte 2 (liste ouverte 285.0 avec « Created » surligné)",
+   "ecran": "édition dashboard",
+   "phrase": 37,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 285.25,
+   "t_clic": 285.7,
+   "type": "clic",
+   "cible": "item « Created » de la carte 2 ; chip « Created × » à 286.0",
+   "ecran": "édition dashboard",
+   "phrase": 37,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 286.75,
+   "t_clic": 287.0,
+   "type": "clic",
+   "cible": "bouton « Save » ; dashboard en lecture 288.0",
+   "ecran": "édition dashboard",
+   "phrase": 37,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 291.5,
+   "t_clic": 291.9,
+   "type": "clic",
+   "cible": "filtre « Plan » (champ texte, Input box) ; focus 292.0 (label « Plan » flotte)",
+   "ecran": "dashboard",
+   "phrase": 38,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 293.0,
+   "type": "saisie",
+   "cible": "valeur « Basic » tapée dans le filtre Plan (« B » 293.25, « Bas » 293.5, « Basic » 294.0-295.0)",
+   "ecran": "dashboard",
+   "phrase": 38,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "valeur tapée : Basic ; validation par Entrée ≈ 307.5-308.0 (le × / 'Clear' apparaît 308.0, rechargement 308.0-308.5)"
+  },
+  {
+   "t": 295.5,
+   "type": "survol",
+   "cible": "curseur sur le filtre « Created » (flèche 295.5-308.0 ; positions 296.0-300.5 sur Plan/ Created) – pas de clic",
+   "ecran": "dashboard",
+   "phrase": 38,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 309.0,
+   "t_clic": 309.3,
+   "type": "clic",
+   "cible": "filtre « Created » (icône calendrier) ; popover calendrier 309.5 : champ « 12/02/2024 », « December 2024 », jour 2 sélectionné, « Add a time », bouton « Add filter »",
+   "ecran": "dashboard",
+   "phrase": 40,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 311.0,
+   "t_clic": 311.4,
+   "type": "clic",
+   "cible": "jour « 21 » du calendrier (décembre 2024) ; champ « 12/21/2024 » à 311.5",
+   "ecran": "dashboard",
+   "phrase": 40,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "jour choisi : 21 ; mois affiché : December 2024"
+  },
+  {
+   "t": 312.0,
+   "t_clic": 312.25,
+   "type": "clic",
+   "cible": "bouton « Add filter » ; chip « Created: December 21, 2024 » à 312.5 ; carte « SQL basic params » : 1 ligne (ID 1,065, elvis.goyette@hotmail.example, Elvis Goyette, Plan Basic) à 312.5",
+   "ecran": "dashboard",
+   "phrase": 40,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)",
+   "note": "valeurs finales : Plan = Basic ; Created = December 21, 2024"
+  },
+  {
+   "t": 313.0,
+   "type": "survol",
+   "cible": "curseur flèche en bas du dashboard (313.0-319.5)",
+   "ecran": "dashboard",
+   "phrase": 41,
+   "precision": "arrivée et clic mesurés à 4 i/s (±0.25 s)"
+  },
+  {
+   "t": 320.75,
+   "type": "coupe",
+   "cible": "Face cam plein cadre (320.75-359.0)",
+   "ecran": "face cam",
+   "phrase": 43,
+   "precision": "4 i/s"
+  },
+  {
+   "t": 359.0,
+   "type": "coupe",
+   "cible": "Carte de fin : fond bleu clair + logo Metabase",
+   "ecran": "carte de fin",
+   "phrase": 47,
+   "precision": "4 i/s"
+  }
+ ],
+ "_doc": "actions[] = {t (arrivée du curseur), t_clic (clic), type, cible, ecran, phrase, precision}, triées par t. Remesure à 4 i/s pour 66-90, 116-160, 186-320.",
+ "zooms_rejetes_ou_notes": [
+  "detecter_zooms.py : 0 zoom, fenetre_ref [0,0,1920,948] FAUX (fond de la face cam) -> zooms.json corrigé à la main (travail/.../analyse/zooms.json ; brut dans zooms_auto_FAUX.json).",
+  "Passages face cam plein cadre (0 zoom caméra applicable)."
+ ],
+ "version_interface": {
+  "constat": "Metabase récent (~v0.5x/0.6x) : champ « Search » en haut, bouton bleu « + New » (menu : Question, SQL query, Dashboard, Collection, Model, Metric), accueil « Here's the going, Metabot? » avec suggestions « A glance at Accounts… », barre d'outils de l'éditeur SQL (icônes doc, livre, {x}, {=}, œil), bouton ▶ bleu, panneau « Variables » (onglets SETTINGS / HELP), types de variable (Text, Number, Date, Field Filter), « Filter widget label », « How should users filter on this variable? » (Dropdown list / Search box / Input box), « Default filter widget value », « Always require a value », « Variable name », « Variable type », « Field to map to », « Filter widget type » ; tableau de bord en édition : bandeau bleu 'You're editing this dashboard', boutons Cancel / Save, panneau « Filter settings / Linked filters », « Filter operator », « People can pick », « Default value », « Remove ». Thème clair. Mini dialogue « Saved! Add this to a dashboard? » (Yes please! / Not now) puis sélecteur « Add this question to a dashboard » avec Recents.",
+  "note": "Les versions actuelles (0.65) peuvent différer : enregistrement direct dans un tableau de bord possible ; adapter (PROCEDURE §3 bis)."
+ },
+ "facecam": {
+  "intervalles": [
+   [
+    0,
+    0
+   ],
+   [
+    35.5,
+    50.4
+   ],
+   [
+    160.75,
+    176.5
+   ],
+   [
+    320.75,
+    359.0
+   ]
+  ],
+  "description": "Intervenante (femme, casque audio, micro à mousse noir, pull noir) sur fond gris-vert clair, plein cadre 1920x1080, tête centrée x~960. Pendant les démos : bulle face cam arrondie (rayon ~30 px) en bas à droite, environ x 1585-1887, y 755-1058 (302x303, déborde à droite/bas ; passe à plein cadre via un agrandissement rapide 0,25 s : à 35.25 la bulle grandit vers le plein cadre, 35.5 plein cadre ; 50.5 le plein cadre se réduit en bulle (50.5 la bulle est large x~1160-1650 puis à 51.0 elle est déjà petite). Sur 0-35.25 la bulle est déjà présente. Variantes de position/taille aux fondus : 160.5 (bulle moyenne x~1000-1500) ; 176.5 idem ; 320.5 idem.",
+  "remarque": "La face cam est une vidéo ; non rejouée. Doublage : bouche non synchronisée. Aucun appel à s'abonner n'est dit à l'oral dans cette vidéo (voir mentions).",
+  "bulle_mesure": {
+   "x": 1585,
+   "y": 755,
+   "w": 302,
+   "h": 303,
+   "note": "mesuré par masque sur 4 images (100 s : x1585-1887, y755-1058 ; 300 s : x1569-1903, y720-1054 : la bulle grandit légèrement/dérive)"
+  }
+ },
+ "segments": [
+  {
+   "debut": 0.0,
+   "fin": 14.0,
+   "type": "demo",
+   "description": "Intro : question Query Builder « Orders by category and month » (notebook : Data Orders ; Filter: Created At is in the previous 12 months ; Summarize: Count by Product→Category and Created At: Month) puis (6.5) tableau de bord « Order dashboard » avec la carte (courbe de commandes par catégorie et par mois). Édition du tableau de bord à 8.0, bouton Filter (+ Filter) 8.75-9.1, panneau « Filter settings » (Label Filter ; Filter or parameter type : Text or Category ; Filter operator ; ‘How should people filter on this column?’ Dropdown list ; People can pick Multiple values ; Default value ; Remove). Clic « Select… » sur la carte 10.0-10.5 -> liste Columns (PRODUCT: ID, Title, Category, Vendor ; USER: Address, Email…, Category) 10.5-11.25. Phrases 0-1."
+  },
+  {
+   "debut": 14.0,
+   "fin": 25.4,
+   "type": "demo",
+   "description": "Question SQL « SQL question » (2e carte : aire empilée de commandes, SQL avec UNION et sous-requêtes, éditeur SQL en haut) montrée immobile avec curseur I-beam à 18.0. Phrases 2-3."
+  },
+  {
+   "debut": 24.4,
+   "fin": 35.25,
+   "type": "demo",
+   "description": "Retour sur « Order dashboard » en édition (carte Orders by category and month + carte « SQL question ») ; clic « Filter » 24.75-25.25 ; à 25.5 le panneau Filter settings s'ouvre (le filtre Product Category est relié à la 1re carte, la 2e affiche « A text variable in this card can only be connected to a text filter with Is operator. Learn how »). ZOOM x2,3 25.5-33.1 sur cette carte (curseur main). Phrase 4. Bulle face cam en bas à droite -> 35.25 agrandissement."
+  },
+  {
+   "debut": 35.5,
+   "fin": 50.4,
+   "type": "facecam_plein",
+   "description": "Face cam plein cadre ; incrustations texte (voir incrustations). Phrases 5-6."
+  },
+  {
+   "debut": 50.5,
+   "fin": 160.5,
+   "type": "demo",
+   "description": "Démo : accueil Metabase -> + New -> SQL query -> saisie requête accounts avec filtres plan/created field filters -> enregistrement -> ajout au tableau de bord « Accounts dashboard » -> édition, ajout filtre Category puis Date -> utilisation. Phrases 7-23."
+  },
+  {
+   "debut": 160.75,
+   "fin": 176.5,
+   "type": "facecam_plein",
+   "description": "Face cam plein cadre avec incrustations « Basic SQL parameters » (haut droite) et « Use on DB columns » (gauche). Phrases 24-25 début. Entrée/sortie par agrandissement/réduction de la bulle."
+  },
+  {
+   "debut": 176.5,
+   "fin": 320.5,
+   "type": "demo",
+   "description": "Démo 2 : variables SQL basiques. Phrases 25 (fin)-42. Bulle face cam bas droite."
+  },
+  {
+   "debut": 320.75,
+   "fin": 359.0,
+   "type": "facecam_plein",
+   "description": "Résumé : face cam plein cadre + incrustations texte animées (voir incrustations). Phrases 43-46."
+  },
+  {
+   "debut": 359.0,
+   "fin": 362.35,
+   "type": "carte_fin",
+   "description": "Fond bleu très clair (≈ #EDF5FA) avec le logo Metabase (grille de points bleus) qui apparaît 359.0 (points pâles, petits) -> 359.75 logo net (x~930-990, y~650-715, ~ 70 px) au centre ; reste fixe jusqu'à 362.35. Voix 359.68-360.6 « See you next time! » (la voix tombe sur la carte, pas de face cam). Aucun texte, pas d'incrustation 'Subscribe'."
+  }
+ ],
+ "incrustations": [
+  {
+   "texte": "Field filters",
+   "debut": 38.9,
+   "fin": 50.3,
+   "x": 76,
+   "y": 58,
+   "w": 560,
+   "h": 82,
+   "alignement": "gauche (haut gauche)",
+   "taille_police_px": "~100 (gras)",
+   "couleur_rvb": [
+    100,
+    104,
+    112
+   ],
+   "animation": "apparition instantanée (coupure franche, 1 image à 30 i/s, 38.87-38.93), sans fondu ; disparition franche à 50.3 avec la face cam plein cadre qui devient bulle",
+   "image": "incrustations/fc_field_filters_39.50.png"
+  },
+  {
+   "texte": "Basic\nSQL parameters",
+   "debut": 39.93,
+   "fin": 50.3,
+   "x": 1364,
+   "y": 22,
+   "w": 532,
+   "h": 194,
+   "alignement": "centré, 2 lignes (haut droite)",
+   "taille_police_px": "~75-80 (gras)",
+   "couleur_rvb": [
+    101,
+    104,
+    112
+   ],
+   "animation": "coupure franche (apparition 1 image à 39.93)",
+   "image": "incrustations/fc_basic_params_40.50.png"
+  },
+  {
+   "texte": "Field filters",
+   "debut": 160.9,
+   "fin": 176.35,
+   "x": 76,
+   "y": 58,
+   "w": 560,
+   "h": 82,
+   "alignement": "gauche (haut gauche)",
+   "taille_police_px": "~100 (gras)",
+   "couleur_rvb": [
+    101,
+    105,
+    113
+   ],
+   "animation": "présent dès l'arrivée de la face cam (160.9, coupure franche) et jusqu'à 176.35 ; position identique à celle de 38.9-50.3",
+   "image": "incrustations/fc_use_on_db_162.50.png"
+  },
+  {
+   "texte": "Basic\nSQL parameters",
+   "debut": 160.9,
+   "fin": 176.35,
+   "x": 1364,
+   "y": 22,
+   "w": 532,
+   "h": 194,
+   "alignement": "centré, 2 lignes (haut droite)",
+   "taille_police_px": "~75-80 (gras)",
+   "couleur_rvb": [
+    101,
+    105,
+    113
+   ],
+   "animation": "coupure franche à 160.9"
+  },
+  {
+   "texte": "Use on\nDB columns",
+   "debut": 161.83,
+   "fin": 176.35,
+   "x": 52,
+   "y": 324,
+   "w": 446,
+   "h": 140,
+   "alignement": "gauche, 2 lignes (milieu gauche)",
+   "taille_police_px": "~65-70 (normal, plus léger que les titres)",
+   "couleur_rvb": [
+    101,
+    104,
+    113
+   ],
+   "animation": "coupure franche (apparition 1 image à 161.83)"
+  },
+  {
+   "texte": "Connect SQL vars to dashboard filters",
+   "debut": 323.97,
+   "fin": 358.9,
+   "x": 138,
+   "y": 18,
+   "w": 1622,
+   "h": 82,
+   "alignement": "centré horizontalement (centre x~949), tout en haut",
+   "taille_police_px": "~80 (gras)",
+   "couleur_rvb": [
+    100,
+    103,
+    108
+   ],
+   "animation": "coupure franche à 323.97 (1 image)",
+   "image": "incrustations/fc_connect_324.50.png"
+  },
+  {
+   "texte": "Field filters",
+   "debut": 330.93,
+   "fin": 358.9,
+   "x": 28,
+   "y": 448,
+   "w": 478,
+   "h": 72,
+   "alignement": "gauche, milieu vertical",
+   "taille_police_px": "~86 (gras)",
+   "couleur_rvb": [
+    101,
+    104,
+    113
+   ],
+   "animation": "coupure franche à 330.93",
+   "image": "incrustations/fc_field_filters_title_331.50.png"
+  },
+  {
+   "texte": "Basic\nSQL parameters",
+   "debut": 332.43,
+   "fin": 358.9,
+   "x": 1282,
+   "y": 396,
+   "w": 618,
+   "h": 162,
+   "alignement": "centré, 2 lignes (ligne 1 x1488-1675, ligne 2 x1282-1899), milieu vertical droite",
+   "taille_police_px": "~85 (gras)",
+   "couleur_rvb": [
+    101,
+    105,
+    113
+   ],
+   "animation": "coupure franche à 332.43",
+   "image": "incrustations/fc_basic_params_333.50.png"
+  },
+  {
+   "texte": "Mapped to\nDB columns",
+   "debut": 336.4,
+   "fin": 358.9,
+   "x": 84,
+   "y": 616,
+   "w": 352,
+   "h": 112,
+   "alignement": "gauche, 2 lignes (ligne 1 x84-401, ligne 2 x84-435), sous « Field filters »",
+   "taille_police_px": "~63 (normal)",
+   "couleur_rvb": [
+    99,
+    103,
+    109
+   ],
+   "animation": "coupure franche à 336.4",
+   "image": "incrustations/fc_mapped_336.50.png"
+  },
+  {
+   "texte": "Can't be mapped\nto DB columns",
+   "debut": 345.43,
+   "fin": 358.9,
+   "x": 1308,
+   "y": 628,
+   "w": 514,
+   "h": 116,
+   "alignement": "gauche, 2 lignes (x1308-1821 et 1308-1749), sous « Basic SQL parameters »",
+   "taille_police_px": "~63 (normal)",
+   "couleur_rvb": [
+    101,
+    104,
+    113
+   ],
+   "animation": "coupure franche à 345.43",
+   "image": "incrustations/fc_final_354.00.png"
+  }
+ ],
+ "incrustations_note": "Mesures sur images 1920x1080 par masque (b-r>14, texte gris-bleu), bbox par bloc ; instants à 30 i/s (animations : toutes des coupures franches, pas de fondu ni de lettre à lettre visible). Les sauts de comptage de pixels toutes les ~6 s (162.0, 168.0, 174.0, 329.75, 335.75, 341.75, 347.75, 353.75) sont des images clés de l'encodage (le texte devient plus net), PAS des apparitions. Police type Open Sans gras (titres) / normal (sous-libellés). Tailles de police estimées par la largeur du texte. Images pleines dans analyse/incrustations/. Disparition : 50.3 (face cam -> bulle), 176.35 (cut vers la démo), 358.9-359.0 (cut vers carte de fin).",
+ "carte_fin": {
+  "apparition": 359.0,
+  "logo_net": 359.75,
+  "fin": 362.35,
+  "fond": [
+   237,
+   245,
+   250
+  ],
+  "elements": [
+   {
+    "nom": "logo Metabase (grille 5x5 de points bleus dégradés)",
+    "x": 930,
+    "y": 640,
+    "w": 70,
+    "h": 80,
+    "apparait": [
+     359.0,
+     359.75
+    ]
+   }
+  ],
+  "texte_a_traduire": [],
+  "note": "Pas de texte."
+ },
+ "coupes": [
+  35.5,
+  50.5,
+  160.75,
+  176.5,
+  320.75,
+  359.0
+ ],
+ "sql": {
+  "q_etape1_field_filters": "SELECT\n  *\nFROM\n  accounts\nwhere {{plan}} and {{created}}",
+  "q_etape1_note": "Tapé 54.5-60 (SELECT * FROM accounts, formaté sur 4 lignes : 'SELECT' / '  *' / 'FROM' / '  accounts'), puis ligne 5 « where {{plan}} » tapée vers 60.5-62.5 avec auto-complétion (liste PLAN ACCOUNTS :type/Text :type/Category ; LEGACY_PLAN :type/Boolean :type/Category) ; « and {{created}} » ajouté vers 83.0-85.0 (clic en fin de ligne 83.0-83.5, liste de colonnes à 83.75-84.25).",
+  "q_etape2_variables_basiques": "SELECT\n  *\nFROM\n  accounts\nwhere plan={{plan}} and cast(created_at as date)={{created}}",
+  "q_etape2_note": "Version intermédiaire à 200.5-221 : « where plan={{plan}} and created_at={{created}} » ; le « cast(created_at as date) » est ajouté vers 221-230 (curseur I-beam sur « created_at » à 221.0 ; popup d'auto-complétion à 222-226 ; fin à ~228).",
+  "sql_intro_carte_sql_question": "requête déjà présente (aire empilée) : « select ... UNION ... » non lisible (carte existante, non rejouée)."
+ },
+ "questions_dashboards": {
+  "preexistants": [
+   {
+    "nom": "Orders by category and month",
+    "type": "query builder",
+    "detail": "Data: Orders ; Filter: Created At is in the previous 12 months ; Summarize: Count by Product → Category and Created At: Month ; visualisation courbes, 4 séries (Doohickey, Gadget, Gizmo, Widget) ; dans l'intro la question est ouverte (6.0) puis dashboard",
+    "visible": "0-6.5"
+   },
+   {
+    "nom": "SQL question",
+    "type": "SQL",
+    "detail": "aire empilée de commandes par date, requête SQL multi-lignes (UNION), carte du tableau de bord « Order dashboard » ; visible 14-25 et 25.5-35",
+    "visible": "13.75-35.25"
+   },
+   {
+    "nom": "Order dashboard",
+    "detail": "tableau de bord avec 2 cartes côte à côte : « Orders by category and month » (gauche) et « SQL question » (droite) ; un filtre « Product Category »/Category déjà relié à la 1re carte pendant l'intro (bouton bleu « Product Category » sous la carte)",
+    "visible": "6.5-35.25"
+   },
+   {
+    "nom": "Accounts dashboard",
+    "detail": "tableau de bord vide au départ (accueil de collection : « Our analytics » ; choisi dans le sélecteur 'Add this question to a dashboard' parmi Recents : 'Accounts dashboard' (en 1er, surligné), 'Orders dashboard' (ou 'Order dashboard'), 'E-commerce insights' (dernier)). Le tableau de bord est créé avant la vidéo."
+   }
+  ],
+  "crees_dans_la_video": [
+   {
+    "nom": "Sql question with field filters",
+    "t_sauvegarde": [
+     90.5,
+     92.75
+    ],
+    "nom_saisi": "Sql question with field filters (saisi 91.5-92.0)"
+   },
+   {
+    "nom": "SQL basic params",
+    "t_sauvegarde": [
+     233.25,
+     235.5
+    ],
+    "nom_saisi": "choisi dans la liste de suggestions du champ Name (234.5)"
+   }
+  ]
+ },
+ "filtres_dashboard": {
+  "filtre_texte": {
+   "libelle_pendant_la_creation": "Text",
+   "libelle_final": "Plan",
+   "type": "Text or Category",
+   "operateur": "Is",
+   "widget": "Dropdown list, People can pick Multiple values (puis Input box imposé quand relié à la variable de SQL basic params)",
+   "valeurs_proposees": [
+    "Basic",
+    "Business",
+    "Premium"
+   ],
+   "valeurs_cochees_121_126": [
+    "Basic",
+    "Business"
+   ],
+   "relie_a": "carte « Sql question with field filters » (Column to filter on = Plan) puis, dans le dashboard final, carte « SQL basic params » (variable plan)"
+  },
+  "filtre_date": {
+   "libelle_pendant_la_creation": "All Options",
+   "libelle_final": "Created",
+   "type": "Date picker",
+   "operateur_initial": "All Options -> Month and Year (153.9) -> Single Date (283.8)",
+   "relie_a": "carte 1 (Created) ; carte 2 : variable created (Single Date)",
+   "menu_144_149": "Today, Yesterday, Last Week, Last 7 Days, Last 30 Days, Last Month, Last 3 Months, Last 12 Months, …"
+  },
+  "valeurs_finales_demo2": {
+   "Plan": "Basic",
+   "Created": "December 21, 2024 (calendrier : December 2024, jour 21)"
+  },
+  "note_renommage": "Les filtres s'appellent « Text » et « All Options » jusqu'à 156 s ; à 241 s ils s'appellent « Plan » et « Created » (renommage hors champ)."
+ },
+ "mentions_a_supprimer": [],
+ "mentions_note": "Aucun appel à s'abonner, pouce, description ou « nouvelle version » dans la voix (transcription entière relue). « Check out our intro tutorial for dashboard filters » (10.6-13.78) et « Check out our in-depth tutorials for each type » (42.58-45.96) = renvois à d'autres tutoriels : à conserver ou adapter en « d'autres tutoriels » (pas d'écran correspondant). « See you next time! » (359.68-360.6) conservé.",
+ "donnees_necessaires": "Base d'exemple Metabase : table ACCOUNTS (colonnes ID, EMAIL, FIRST_NAME, LAST_NAME, PLAN (Basic/Business/Premium/Pro), SOURCE, SEATS, CREATED_AT, TRIAL_ENDS_AT, CANCELED_AT, TRIAL_CONVERTED, ACTIVE_SUBSCRIPTION, LEGACY_PLAN, LATITUDE, LONGITUDE, COUNTRY), analysée (Plan = category pour le dropdown), CREATED_AT = date/heure. Objets à préexister : question query builder « Orders by category and month » (Orders ; filtre Created At previous 12 months ; Count par Product→Category et Created At: Month ; courbes), question SQL « SQL question » (aire empilée, éditeur multi-lignes UNION), tableau de bord « Order dashboard » avec ces deux cartes (+ filtre Product Category sur la 1re), tableau de bord vide « Accounts dashboard », collection 'E-commerce insights' ou tableau de bord du même nom dans Recents, question source « Lead funnel » (cf. 'Started from Lead funnel' avec 3 questions #116-leads, #117-contacted, #118-converted : à recréer ou à remplacer par un autre exemple).",
+ "incertitudes": [
+  "Clic « Yes please! » de la 2e sauvegarde (236.25-237.0) et sélecteur de dashboard 237-240 : non remesurés (aucune différence visible : même geste qu'à 93.5-95.25).",
+  "Position verticale exacte des incrustations de face cam : mesurée sur images 1920x1080 (voir incrustations) ; polices estimées par la largeur.",
+  "Échelle d'interface déduite (non confirmée).",
+  "Valeur 'Basic' validée par Entrée (non filmée au clavier)."
+ ]
+}
