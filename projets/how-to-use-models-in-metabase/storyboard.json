@@ -1,0 +1,1527 @@
+{
+ "source": "videos_en/056_Avance_How_to_use_models_in_Metabase_Getting_started_with_Metabase.mp4",
+ "duree": 365.09,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 2.28,
+   "texte_en": "Let's talk about Metabase models.",
+   "i": 0,
+   "texte_en_corrige": "Let's talk about Metabase models."
+  },
+  {
+   "t": 3.72,
+   "fin": 14.12,
+   "texte_en": "Models are derived data sources that are built directly in Metabase that present data in a form that might be more convenient or intuitive for asking questions compared to your raw database tables.",
+   "i": 1,
+   "texte_en_corrige": "Models are derived data sources that are built directly in Metabase that present data in a form that might be more convenient or intuitive for asking questions compared to your raw database tables."
+  },
+  {
+   "t": 14.84,
+   "fin": 15.64,
+   "texte_en": "Let's look at an example.",
+   "i": 2,
+   "texte_en_corrige": "Let's look at an example."
+  },
+  {
+   "t": 16.82,
+   "fin": 21.66,
+   "texte_en": "Let's say I have customer survey results, like this feedback table in the sample database.",
+   "i": 3,
+   "texte_en_corrige": "Let's say I have customer survey results, like this feedback table in the sample database."
+  },
+  {
+   "t": 22.64,
+   "fin": 29.34,
+   "texte_en": "To put the survey results in context, I'd want to see not just the feedback itself, but how it depends on customer attributes.",
+   "i": 4,
+   "texte_en_corrige": "To put the survey results in context, I'd want to see not just the feedback itself, but how it depends on customer attributes."
+  },
+  {
+   "t": 30.7,
+   "fin": 33.62,
+   "texte_en": "Here's an example of a report I might want to build about the survey.",
+   "i": 5,
+   "texte_en_corrige": "Here's an example of a report I might want to build about the survey."
+  },
+  {
+   "t": 34.2,
+   "fin": 45.06,
+   "texte_en": "It includes stuff like how the rating varies with customer plan, where in their journey people are when they fill the survey, or whether high-paying customers mentions their features more often.",
+   "i": 6,
+   "texte_en_corrige": "It includes stuff like how the rating varies with customer plan, where in their journey people are when they fill the survey, or whether high-paying customers mentions their features more often."
+  },
+  {
+   "t": 46.54,
+   "fin": 60.92,
+   "texte_en": "To build a report like this, I'd need the feedback data like rating, but also the data about the account and payments, and maybe even some bespoke business logic like determining whether the account is high value or what is the age of the account.",
+   "i": 7,
+   "texte_en_corrige": "To build a report like this, I'd need the feedback data like rating, but also the data about the account and payments, and maybe even some bespoke business logic like determining whether the account is high value or what is the age of the account."
+  },
+  {
+   "t": 62.3,
+   "fin": 71.52,
+   "texte_en": "In reality, customer data, payment data, and survey data probably come from different tools, so they probably live in separate tables in the database.",
+   "i": 8,
+   "texte_en_corrige": "In reality, customer data, payment data, and survey data probably come from different tools, so they probably live in separate tables in the database."
+  },
+  {
+   "t": 72.54,
+   "fin": 80.24,
+   "texte_en": "To build a report, I'd have to join all the tables, write some custom logic over and over again for every single chart.",
+   "i": 9,
+   "texte_en_corrige": "To build a report, I'd have to join all the tables, write some custom logic over and over again for every single chart."
+  },
+  {
+   "t": 81.3,
+   "fin": 96.28,
+   "texte_en": "I can go back and forth with my data team and ask them to build out new views in a database that I could use as a data source, but because I know the data better than my data engineering team, I'd like to just build this data source within Metabase myself and reuse it for my report.",
+   "i": 10,
+   "texte_en_corrige": "I can go back and forth with my data team and ask them to build out new views in a database that I could use as a data source, but because I know the data better than my data engineering team, I'd like to just build this data source within Metabase myself and reuse it for my report."
+  },
+  {
+   "t": 97.36,
+   "fin": 99.86,
+   "texte_en": "And that's exactly what Metabase models allow you to do.",
+   "i": 11,
+   "texte_en_corrige": "And that's exactly what Metabase models allow you to do."
+  },
+  {
+   "t": 101.04,
+   "fin": 110.08,
+   "texte_en": "To make a model, you just click on New, Model, and use the Query Builder, or SQL if you want, just like you'd use it to build a question.",
+   "i": 12,
+   "texte_en_corrige": "To make a model, you just click on New, Model, and use the Query Builder, or SQL if you want, just like you'd use it to build a question."
+  },
+  {
+   "t": 111.06,
+   "fin": 113.66,
+   "texte_en": "Here's a model I created to analyze the survey results.",
+   "i": 13,
+   "texte_en_corrige": "Here's a model I created to analyze the survey results."
+  },
+  {
+   "t": 114.2,
+   "fin": 132.5,
+   "texte_en": "It pulls the data about the invoices, account, and feedback together, looks at the account's average payment, and based on that whether a customer is high paying or not, also has columns that determine whether or not feedback mentions some features and how old the account was when it received the survey.",
+   "i": 14,
+   "texte_en_corrige": "It pulls the data about the invoices, account, and feedback together, looks at the account's average payment, and based on that whether a customer is high paying or not, also has columns that determine whether or not feedback mentions some features and how old the account was when it received the survey."
+  },
+  {
+   "t": 133.06,
+   "fin": 136.76,
+   "texte_en": "Check out our video on custom columns for more info on all that.",
+   "i": 15,
+   "texte_en_corrige": "Check out our video on custom columns for more info on all that."
+  },
+  {
+   "t": 137.6,
+   "fin": 142.02,
+   "texte_en": "So I built out the definition of this model exactly the same way as I would build a question.",
+   "i": 16,
+   "texte_en_corrige": "So I built out the definition of this model exactly the same way as I would build a question."
+  },
+  {
+   "t": 142.68,
+   "fin": 151.76,
+   "texte_en": "Because a model is intended as a data source, it doesn't come with a visualization, you'll build them on top of the model, but I can preview the contents of the model in this window below.",
+   "i": 17,
+   "texte_en_corrige": "Because a model is intended as a data source, it doesn't come with a visualization, you'll build them on top of the model, but I can preview the contents of the model in this window below."
+  },
+  {
+   "t": 152.16,
+   "fin": 156.76,
+   "texte_en": "Here are my custom columns, and I see data from three tables.",
+   "i": 18,
+   "texte_en_corrige": "Here are my custom columns, and I see data from three tables."
+  },
+  {
+   "t": 158.64,
+   "fin": 168.1,
+   "texte_en": "This question is pretty complicated, but I do this prep work once, and then I can reuse this model as a source to ask any questions I can think of about my survey results.",
+   "i": 19,
+   "texte_en_corrige": "This question is pretty complicated, but I do this prep work once, and then I can reuse this model as a source to ask any questions I can think of about my survey results."
+  },
+  {
+   "t": 169.28,
+   "fin": 177.4,
+   "texte_en": "So let's save this model, and start a new question where I use this model as a source, just like I'd use a table.",
+   "i": 20,
+   "texte_en_corrige": "So let's save this model, and start a new question where I use this model as a source, just like I'd use a table."
+  },
+  {
+   "t": 178.4,
+   "fin": 182.0,
+   "texte_en": "For example, I can ask for average rating by plan.",
+   "i": 21,
+   "texte_en_corrige": "For example, I can ask for average rating by plan."
+  },
+  {
+   "t": 182.68,
+   "fin": 185.8,
+   "texte_en": "Remember originally, those lived in different tables.",
+   "i": 22,
+   "texte_en_corrige": "Remember originally, those lived in different tables."
+  },
+  {
+   "t": 185.8,
+   "fin": 192.92,
+   "texte_en": "But now I just use my survey results model as a source, and all I need is to add a summary, and I can make a chart.",
+   "i": 23,
+   "texte_en_corrige": "But now I just use my survey results model as a source, and all I need is to add a summary, and I can make a chart."
+  },
+  {
+   "t": 194.5,
+   "fin": 201.8,
+   "texte_en": "Or I start with survey results and ask for the number of feature mentions for high value accounts.",
+   "i": 24,
+   "texte_en_corrige": "Or I start with survey results and ask for the number of feature mentions for high value accounts."
+  },
+  {
+   "t": 202.04,
+   "fin": 206.54,
+   "texte_en": "And this is using the custom logic I added to determine whether our account is high value.",
+   "i": 25,
+   "texte_en_corrige": "And this is using the custom logic I added to determine whether our account is high value."
+  },
+  {
+   "t": 206.64,
+   "fin": 210.08,
+   "texte_en": "But it's already incorporated into the model, so I just reuse it.",
+   "i": 26,
+   "texte_en_corrige": "But it's already incorporated into the model, so I just reuse it."
+  },
+  {
+   "t": 211.2,
+   "fin": 215.18,
+   "texte_en": "So, I use this model just like I'd use a table to build new questions.",
+   "i": 27,
+   "texte_en_corrige": "So, I use this model just like I'd use a table to build new questions."
+  },
+  {
+   "t": 216.3,
+   "fin": 223.04,
+   "texte_en": "But if you know your way around Metabase, you might ask, why use models instead of saved questions?",
+   "i": 28,
+   "texte_en_corrige": "But if you know your way around Metabase, you might ask, why use models instead of saved questions?"
+  },
+  {
+   "t": 223.82,
+   "fin": 227.08,
+   "texte_en": "And there are two reasons, metadata and model persistence.",
+   "i": 29,
+   "texte_en_corrige": "And there are two reasons, metadata and model persistence."
+  },
+  {
+   "t": 228.74,
+   "fin": 229.42,
+   "texte_en": "First, metadata.",
+   "i": 30,
+   "texte_en_corrige": "First, metadata."
+  },
+  {
+   "t": 230.14,
+   "fin": 240.14,
+   "texte_en": "When you're working with a table, Metabase decides what charts or filters are appropriate based on the information it has about the table, like data types and values and columns.",
+   "i": 31,
+   "texte_en_corrige": "When you're working with a table, Metabase decides what charts or filters are appropriate based on the information it has about the table, like data types and values and columns."
+  },
+  {
+   "t": 241.18,
+   "fin": 248.9,
+   "texte_en": "When you add a new column, like I did in my model, or when you use SQL to build a model, Metabase does not have this additional information about types.",
+   "i": 32,
+   "texte_en_corrige": "When you add a new column, like I did in my model, or when you use SQL to build a model, Metabase does not have this additional information about types."
+  },
+  {
+   "t": 249.92,
+   "fin": 255.42,
+   "texte_en": "For example, let's take this mentions account value question and save it to a dashboard.",
+   "i": 33,
+   "texte_en_corrige": "For example, let's take this mentions-by-account-value question and save it to a dashboard. (Whisper: 'mentions account value question', douteux)"
+  },
+  {
+   "t": 256.94,
+   "fin": 263.36,
+   "texte_en": "There is a boolean column that mentions smell, and let's say I wanted to connect a dashboard filter to it.",
+   "i": 34,
+   "texte_en_corrige": "There is a boolean column that mentions smell, and let's say I wanted to connect a dashboard filter to it."
+  },
+  {
+   "t": 264.58,
+   "fin": 267.54,
+   "texte_en": "Check out the video on dashboard filters for more info on how to do that.",
+   "i": 35,
+   "texte_en_corrige": "Check out the video on dashboard filters for more info on how to do that."
+  },
+  {
+   "t": 268.68,
+   "fin": 273.96,
+   "texte_en": "If I try to add a category filter, my mentions smell column doesn't pop up as an option.",
+   "i": 36,
+   "texte_en_corrige": "If I try to add a category filter, my mentions smell column doesn't pop up as an option."
+  },
+  {
+   "t": 274.58,
+   "fin": 282.38,
+   "texte_en": "And that's because Metabase doesn't know that this custom column that I defined is a categorical column, but I can add this information to the model.",
+   "i": 37,
+   "texte_en_corrige": "And that's because Metabase doesn't know that this custom column that I defined is a categorical column, but I can add this information to the model."
+  },
+  {
+   "t": 283.2,
+   "fin": 293.24,
+   "texte_en": "So back in my model, I click on three dots, select edit metadata, and add the information about the field, like the description, and type category.",
+   "i": 38,
+   "texte_en_corrige": "So back in my model, I click on three dots, select edit metadata, and add the information about the field, like the description, and type category."
+  },
+  {
+   "t": 294.88,
+   "fin": 300.54,
+   "texte_en": "Now if I try to connect a category dashboard filter to this question, I'll be able to connect it to that field.",
+   "i": 39,
+   "texte_en_corrige": "Now if I try to connect a category dashboard filter to this question, I'll be able to connect it to that field."
+  },
+  {
+   "t": 301.92,
+   "fin": 304.46,
+   "texte_en": "And another reason to use models is model persistence.",
+   "i": 40,
+   "texte_en_corrige": "And another reason to use models is model persistence."
+  },
+  {
+   "t": 306.08,
+   "fin": 309.02,
+   "texte_en": "Tables live in your database, but questions don't.",
+   "i": 41,
+   "texte_en_corrige": "Tables live in your database, but questions don't."
+  },
+  {
+   "t": 309.62,
+   "fin": 319.02,
+   "texte_en": "When you ask a question, Metabase sends a query to your database, so every time you use a saved question, the database will have to do the computation to produce the result of that question.",
+   "i": 42,
+   "texte_en_corrige": "When you ask a question, Metabase sends a query to your database, so every time you use a saved question, the database will have to do the computation to produce the result of that question."
+  },
+  {
+   "t": 320.02,
+   "fin": 324.88,
+   "texte_en": "If you try to build a dashboard reusing a saved question a lot, this can degrade performance pretty quickly.",
+   "i": 43,
+   "texte_en_corrige": "If you try to build a dashboard reusing a saved question a lot, this can degrade performance pretty quickly."
+  },
+  {
+   "t": 326.04,
+   "fin": 333.54,
+   "texte_en": "With models, admins can enable model persistence, where the results of the model will be saved in a special schema in the database.",
+   "i": 44,
+   "texte_en_corrige": "With models, admins can enable model persistence, where the results of the model will be saved in a special schema in the database."
+  },
+  {
+   "t": 334.22,
+   "fin": 338.56,
+   "texte_en": "So your database will not need to recompute the results every time that you reuse the model.",
+   "i": 45,
+   "texte_en_corrige": "So your database will not need to recompute the results every time that you reuse the model."
+  },
+  {
+   "t": 339.34,
+   "fin": 343.1,
+   "texte_en": "Make a model somewhere in between real tables and saved questions.",
+   "i": 46,
+   "texte_en_corrige": "Make a model somewhere in between real tables and saved questions."
+  },
+  {
+   "t": 344.66,
+   "fin": 345.74,
+   "texte_en": "So, to recap.",
+   "i": 47,
+   "texte_en_corrige": "So, to recap."
+  },
+  {
+   "t": 346.8,
+   "fin": 350.56,
+   "texte_en": "Models are derived reusable data sources that anyone can build inside Metabase.",
+   "i": 48,
+   "texte_en_corrige": "Models are derived reusable data sources that anyone can build inside Metabase."
+  },
+  {
+   "t": 351.3,
+   "fin": 355.32,
+   "texte_en": "You build them just like you'd build a question, and you use them just like you'd use a table.",
+   "i": 49,
+   "texte_en_corrige": "You build them just like you'd build a question, and you use them just like you'd use a table."
+  },
+  {
+   "t": 356.3,
+   "fin": 362.94,
+   "texte_en": "And you can add metadata to your models to support filters and charts, and admins can use model persistence to store results in the database.",
+   "i": 50,
+   "texte_en_corrige": "And you can add metadata to your models to support filters and charts, and admins can use model persistence to store results in the database."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  206,
+  118,
+  1507,
+  844
+ ],
+ "changements_ecran": [
+  27.4,
+  30.4,
+  64.2,
+  79.4,
+  82.4,
+  87.8,
+  92.6,
+  93.2,
+  94.2,
+  108.4,
+  110.0,
+  122.6,
+  169.6,
+  172.2,
+  175.4,
+  177.6,
+  193.6,
+  195.8,
+  242.2,
+  250.2,
+  254.8,
+  256.0,
+  256.6,
+  257.4,
+  281.8,
+  286.8,
+  295.6,
+  305.8,
+  327.4,
+  346.2,
+  351.6,
+  353.8,
+  355.0,
+  357.2,
+  359.6
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Accueil Metabase, salutation 'Hey there, Metabot' (aleatoire ; 'Howdy, Metabot' a 102), curseur absent jusqu'a ~5,3. Barre laterale : COLLECTIONS Our analytics / Your personal collection / Examples / Metabase analytics ; BROWSE Models, Databases ; bouton 'Add your own data'. Tuiles : A glance at Accounts, Some insights about People, Some insights about Orders, A glance at Analytic Events, A summary of Products, A summary of Feedback, A look at Reviews, A look at Invoices, Metabase tips. Phare dessine en bas.",
+   "ecran": "Accueil"
+  },
+  {
+   "t": 5.9,
+   "type": "survol",
+   "cible": "Barre laterale > BROWSE > 'Models'",
+   "ecran": "Accueil",
+   "arrivee": 5.9
+  },
+  {
+   "t": 6.2,
+   "type": "clic",
+   "cible": "Barre laterale > 'Models'",
+   "ecran": "Accueil",
+   "clic": 6.2
+  },
+  {
+   "t": 7.0,
+   "type": "attente",
+   "cible": "Page 'Models' : bandeau 'Models help curate data to make it easier to find answers to questions all in one place.', tableau Name/Collection/Description : Orders with People (Examples), Campaign results, Page views, Qualified leads, Support tickets, User activity (Our analytics) ; description 'A model'",
+   "ecran": "Models"
+  },
+  {
+   "t": 10.5,
+   "type": "survol",
+   "cible": "Parcours des lignes du tableau des modeles (Orders with People -> Page views -> User activity), sans clic",
+   "ecran": "Models"
+  },
+  {
+   "t": 16.25,
+   "type": "survol",
+   "cible": "Barre laterale > 'Databases'",
+   "ecran": "Models",
+   "arrivee": 16.25
+  },
+  {
+   "t": 16.6,
+   "type": "clic",
+   "cible": "Barre laterale > 'Databases'",
+   "ecran": "Models",
+   "clic": 16.6
+  },
+  {
+   "t": 17.5,
+   "type": "survol",
+   "cible": "Carte 'Sample Database'",
+   "ecran": "Databases",
+   "arrivee": 17.5
+  },
+  {
+   "t": 17.75,
+   "type": "clic",
+   "cible": "Carte 'Sample Database' (Loading... a 18,0 ; tables a 18,25)",
+   "ecran": "Databases",
+   "clic": 17.75
+  },
+  {
+   "t": 18.5,
+   "type": "survol",
+   "cible": "Tables : Accounts (18,5-19,3) puis Analytic Events (19,75-20,25) puis Feedback (20,5-21,0)",
+   "ecran": "Sample Database"
+  },
+  {
+   "t": 21.05,
+   "type": "clic",
+   "cible": "Carte table 'Feedback'",
+   "ecran": "Sample Database",
+   "clic": 21.05
+  },
+  {
+   "t": 21.5,
+   "type": "attente",
+   "cible": "Table Feedback (Sample Database / Feedback) : colonnes ID, Account ID, Email, Date Received, Rating, Rating Mapped, Body. Ligne 1 : ID 1, Account ID 11, leannon-clay@gmail.example, 'November 20, 2020, 12:00 AM', 4, Good ; ligne 2 : 2, 14, connell.lisette.o@yahoo.example, November 22 2020, 3, Average",
+   "ecran": "Feedback"
+  },
+  {
+   "t": 21.75,
+   "type": "survol",
+   "cible": "Curseur dans les lignes du tableau (lignes 3-4) puis ID de ligne",
+   "ecran": "Feedback"
+  },
+  {
+   "t": 26.0,
+   "type": "survol",
+   "cible": "Cellule 'Account ID' de la ligne 1 (valeur 11) : bouton d'expansion/lien",
+   "ecran": "Feedback",
+   "arrivee": 26.0
+  },
+  {
+   "t": 26.25,
+   "type": "clic",
+   "cible": "Clic sur la valeur d'Account ID : menu contextuel 'View this Account's Feedback' / 'View details'",
+   "ecran": "Feedback",
+   "clic": 26.25
+  },
+  {
+   "t": 27.0,
+   "type": "survol",
+   "cible": "Entree 'View details' surlignee (26,75 la premiere entree)",
+   "ecran": "Feedback"
+  },
+  {
+   "t": 27.2,
+   "type": "clic",
+   "cible": "'View details'",
+   "ecran": "Feedback",
+   "clic": 27.2
+  },
+  {
+   "t": 27.5,
+   "type": "attente",
+   "cible": "Chargement (Accounts) puis modale fiche compte 'Dayne 16' (27,75) : ID 16, Email dayne.strosin@hotmail.example, First Name Dayne, Last Name Strosin, Plan Basic, Source Empty, Seats 1, Created At October 6, 2020, 5:53 AM, Trial Ends At October 20, 2020, 12:00 PM, Canceled At October 31, 2020, 1:01 PM, Trial Converted false, Active Subscription false, Legacy Plan false, Latitude 18.02926000 N, Longitude 77.18540000 W, Country JM ; colonne droite 'Dayne is connected to:' 46 Analytic Events / 1 Feedback / 7 Invoices. Curseur fleche immobile a gauche.",
+   "ecran": "Fiche compte"
+  },
+  {
+   "t": 30.33,
+   "type": "coupe",
+   "cible": "COUPE : tableau de bord 'Survey report' (collection personnelle de la presentatrice, 'Edited 2 hours ago by you'). Cartes : Average rating (jauge 3.36 ; 0,2,3.5,5), '52 days active on average', Rating distribution by plan (barres empilees 100% Basic/Business/Premium ; legende Great, Good, Average, Below Average, Poor ; axe 'Accounts -> Plan'), Rating by account value (barres High value 3.44 / Regular 3.36 ; axes 'Average of Feedback - Account -> Rating', 'Is high value account'), Feature mention (barres High value / Regular ; legende Mentions color, Doesn't mention color), '64 Responses mention color', '82 Responses mention smell', Survey responses by month (courbe, Count 6-21). Barre d'icones : crayon, ajouter, partager, horloge, signet bleu, info, ...",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 35.3,
+   "type": "survol",
+   "cible": "Barres de 'Rating distribution by plan' : info-bulle sombre Basic (35,5-36,25) puis Business (36,5-37,6) avec Good/Average/Below Average/Poor/Total",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 40.5,
+   "type": "survol",
+   "cible": "Carte '52 days active on average' (chiffre bleu au survol ~40,9) ; puis curseur a gauche",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 46.0,
+   "type": "survol",
+   "cible": "Carte 'Feature mention' (46,0) ; barre High value mettant les autres en retrait (47-48) ; retour a ~55",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 56.0,
+   "type": "survol",
+   "cible": "Barre 'High value' de Feature mention : info-bulle HIGH VALUE (Great/False/Total...) 56,0-58,5",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 61.0,
+   "type": "survol",
+   "cible": "Curseur a gauche de la carte 'Rating distribution by plan' (61-62,5)",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 63.0,
+   "type": "survol",
+   "cible": "Survol d'onglets du navigateur : surcouche de selection d'onglets (ctrl+tab) avec 4 vignettes : 'Survey report ...', 'Question - Meta...' (selectionnee), 'Metabase', 'Survey results ...' de 63,0 a 64,2. N'EXISTE PAS dans l'interface Metabase.",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 64.25,
+   "type": "coupe",
+   "cible": "COUPE sur l'onglet Databases / Sample Database (tables Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews) ; curseur main haut-gauche",
+   "ecran": "Databases"
+  },
+  {
+   "t": 68.0,
+   "type": "survol",
+   "cible": "Va-et-vient de curseur sur les tables : Accounts (68,0), Feedback (69,0-69,5), Invoices (70-72, 77-79), Orders (76). Barre de statut URL en bas a gauche. Aucun clic (illustre 'go back and forth with data team')",
+   "ecran": "Databases"
+  },
+  {
+   "t": 79.42,
+   "type": "coupe",
+   "cible": "Bascule d'onglet : retour sur 'Survey report' (79,4-82,4)",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 82.42,
+   "type": "coupe",
+   "cible": "Bascule d'onglet : retour sur Databases/Sample Database (82,4-87,7)",
+   "ecran": "Databases"
+  },
+  {
+   "t": 87.75,
+   "type": "coupe",
+   "cible": "Bascule d'onglet : retour sur 'Survey report' (curseur a gauche) ; le curseur monte vers la carte 'Rating distribution by plan' (91,0)",
+   "ecran": "Survey report"
+  },
+  {
+   "t": 92.25,
+   "type": "clic",
+   "cible": "Titre de la carte 'Rating distribution by plan' (arrivee 92,0) -> question ouverte (loading 92,5 ; graphique barres empilees orange/violet/turquoise Basic/Business/Premium a 92,75)",
+   "ecran": "Survey report",
+   "arrivee": 92.0,
+   "clic": 92.25
+  },
+  {
+   "t": 94.0,
+   "type": "clic",
+   "cible": "Icone 'editeur' (notebook) a droite de l'en-tete de la question (info-bulle) -> carnet : Data 'Survey results' (modele) ; Summarize : Count par Accounts -> Plan et Feedback - Account -> Rating Mapped ; boutons Filter/Summarize/Join data/Sort/Row limit/Custom column ; bouton Visualize",
+   "ecran": "Question",
+   "clic": 94.0
+  },
+  {
+   "t": 95.0,
+   "type": "survol",
+   "cible": "Pastille de donnee 'Survey results' (survol 95,0-100,5)",
+   "ecran": "Notebook question"
+  },
+  {
+   "t": 101.5,
+   "type": "coupe",
+   "cible": "COUPE vers l'accueil ('Howdy, Metabot'), meme barre laterale",
+   "ecran": "Accueil"
+  },
+  {
+   "t": 103.4,
+   "type": "survol",
+   "cible": "Bouton bleu '+ New' en haut a droite",
+   "ecran": "Accueil",
+   "arrivee": 103.4
+  },
+  {
+   "t": 103.6,
+   "type": "clic",
+   "cible": "'+ New' -> menu : Question, SQL query, Dashboard, Collection, Model",
+   "ecran": "Accueil",
+   "clic": 103.6
+  },
+  {
+   "t": 104.9,
+   "type": "clic",
+   "cible": "Entree 'Model' du menu New (arrivee 104,75)",
+   "ecran": "Accueil",
+   "arrivee": 104.75,
+   "clic": 104.9
+  },
+  {
+   "t": 105.0,
+   "type": "attente",
+   "cible": "Ecran 'Use the notebook editor' / 'Use a native query' + lien 'What's a model?'",
+   "ecran": "Nouveau modele"
+  },
+  {
+   "t": 106.3,
+   "type": "survol",
+   "cible": "Carte 'Use a native query' (106,3-106,5) puis 'Use the notebook editor' (106,75)",
+   "ecran": "Nouveau modele"
+  },
+  {
+   "t": 107.3,
+   "type": "clic",
+   "cible": "Carte 'Use the notebook editor' (This automatically inherits metadata from your source tables, and gives you drill-through.)",
+   "ecran": "Nouveau modele",
+   "clic": 107.3
+  },
+  {
+   "t": 108.5,
+   "type": "attente",
+   "cible": "Fond du modele (en-tete bleu 'Query | Metadata', Cancel, Save) ; modale 'Pick your starting data' (Recents / Models / Tables / Saved questions) listant Today : Invoices, Accounts, Feedback (In Sample Database (Public))",
+   "ecran": "Nouveau modele"
+  },
+  {
+   "t": 109.05,
+   "type": "survol",
+   "cible": "Curseur sur 'Feedback' (109,05) puis monte vers 'Accounts' (109,55) puis 'Invoices' (109,8)",
+   "ecran": "Pick your starting data"
+  },
+  {
+   "t": 109.9,
+   "type": "clic",
+   "cible": "Ligne 'Invoices' de la modale",
+   "ecran": "Pick your starting data",
+   "clic": 109.9
+  },
+  {
+   "t": 111.0,
+   "type": "coupe",
+   "cible": "SAUT : le modele deja construit apparait. Editeur : Data Invoices ; Summarize 'Average of Payment' by 'Account ID' ; Join data 1 : 'Previous results' + 'Feedback' on Account ID = Account ID ; Join data 2 : 'Previous results' + 'Accounts' on Account ID = ID ; Custom columns : Is High Value, Mentions color, Mentions smell, Days since account creation ; bouton apercu rond bleu en bas ('Here's where your results will appear')",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 115.0,
+   "type": "survol",
+   "cible": "Pastille 'Invoices' (115,0), 'Feedback' de la jointure (116,0)",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 117.0,
+   "type": "defilement",
+   "cible": "Defilement vers le bas jusqu'a la 2e jointure 'Accounts' (118) et retour (curseur sur 'Average of Payment' 119,5-121)",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 123.5,
+   "type": "clic",
+   "cible": "Pastille de colonne personnalisee 'Is High Value' (arrivee 123,3) -> editeur d'expression",
+   "ecran": "Editeur modele",
+   "arrivee": 123.3,
+   "clic": 123.5
+  },
+  {
+   "t": 124.0,
+   "type": "attente",
+   "cible": "Expression Is High Value : case([Average of Payment] > 2000, \"High value\", \"Regular\") ; NAME : Is High Value ; boutons Cancel / Update",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 126.9,
+   "type": "clic",
+   "cible": "Pastille 'Mentions color' : case(contains([Feedback - Account -> Body], \"color\"), True, False) ; NAME Mentions color",
+   "ecran": "Editeur modele",
+   "clic": 126.9
+  },
+  {
+   "t": 128.3,
+   "type": "clic",
+   "cible": "Pastille 'Mentions smell' : case(contains([Feedback - Account -> Body], \"smell\") OR contains([Feedback - Account -> Body], \"aroma\") OR contains([Feedback - Account -> Body], \"noses\"), True, False) ; NAME Mentions smell",
+   "ecran": "Editeur modele",
+   "clic": 128.3
+  },
+  {
+   "t": 130.2,
+   "type": "clic",
+   "cible": "Pastille 'Days since account creation' : datetimeDiff([Accounts -> Created At], [Feedback - Account -> Date Received], \"day\") ; NAME Days since account creation",
+   "ecran": "Editeur modele",
+   "clic": 130.2
+  },
+  {
+   "t": 131.5,
+   "type": "survol",
+   "cible": "Curseur flèche au milieu droit (131-136) ; popover ferme a ~131,5 (clic hors popover ou Escape)",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 136.5,
+   "type": "defilement",
+   "cible": "Defilement vers le haut (136,5-137,2) : on revoit Data/Summarize/Join",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 150.3,
+   "type": "clic",
+   "cible": "Bouton rond bleu d'apercu (play) en bas du carnet -> apercu des donnees a 151,0",
+   "ecran": "Editeur modele",
+   "clic": 150.3
+  },
+  {
+   "t": 151.0,
+   "type": "attente",
+   "cible": "Apercu : colonnes Account ID, Average of Payment, Is High Value, Mentions color, Mentions smell, Days since account creation, Feedback - Account -> ID, Feedback - Account -> Account ID, Feedback - Account -> Email, Feedback - Account -> Date Received, ... (valeurs 321.21, Regular, true/false...) ; ligne 'High value' 2,619.05 etc.",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 152.0,
+   "type": "survol",
+   "cible": "Cellules de l'apercu (colonnes Mentions smell/ Is High Value)",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 156.0,
+   "type": "defilement",
+   "cible": "Defilement horizontal de l'apercu vers la droite (156-168) : colonnes Feedback - Account -> ..., puis Accounts -> Plan, Source, Seats, Created At, Trial Ends At...",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 169.6,
+   "type": "clic",
+   "cible": "Bouton 'Save' en haut a droite -> modale 'Save model'",
+   "ecran": "Editeur modele",
+   "clic": 169.6
+  },
+  {
+   "t": 170.0,
+   "type": "saisie",
+   "cible": "Champ Name : 'Feedback + Accounts' (defaut) remplace par 'Survey results' (170,0-170,5, saisie instantanee, suggestion d'autocompletion navigateur) ; Description placeholder 'It's optional but oh, so helpful' ; collection 'Our analytics'",
+   "ecran": "Save model",
+   "texte": "Survey results"
+  },
+  {
+   "t": 171.6,
+   "type": "clic",
+   "cible": "Bouton bleu 'Save' de la modale (arrivee 171,5)",
+   "ecran": "Save model",
+   "arrivee": 171.5,
+   "clic": 171.6
+  },
+  {
+   "t": 172.1,
+   "type": "coupe",
+   "cible": "Chargement ('Doing science...') puis page du modele 'Our analytics / Survey results' (table complete, 642 lignes 'Showing 642 rows')",
+   "ecran": "Modele Survey results"
+  },
+  {
+   "t": 173.5,
+   "type": "clic",
+   "cible": "Bouton '+ New' (arrivee 173,2)",
+   "ecran": "Modele Survey results",
+   "arrivee": 173.2,
+   "clic": 173.5
+  },
+  {
+   "t": 174.3,
+   "type": "clic",
+   "cible": "Entree 'Question' du menu New",
+   "ecran": "Modele Survey results",
+   "clic": 174.3
+  },
+  {
+   "t": 175.3,
+   "type": "attente",
+   "cible": "Modale 'Pick your starting data' : Today > Survey results (In Our analytics)",
+   "ecran": "Pick your starting data"
+  },
+  {
+   "t": 177.0,
+   "type": "clic",
+   "cible": "Ligne 'Survey results' (arrivee 176,5)",
+   "ecran": "Pick your starting data",
+   "arrivee": 176.5,
+   "clic": 177.0
+  },
+  {
+   "t": 178.4,
+   "type": "clic",
+   "cible": "Bloc Summarize : 'Pick the metric you want to see'",
+   "ecran": "Notebook",
+   "clic": 178.4
+  },
+  {
+   "t": 179.6,
+   "type": "clic",
+   "cible": "Menu Basic Metrics : 'Average of ...' -> liste de colonnes du modele (Survey result : Average of Payment, Is High Value, Mentions color, Mentions smell, Days since account creation, Feedback - Account -> ID...)",
+   "ecran": "Notebook",
+   "clic": 179.6
+  },
+  {
+   "t": 181.0,
+   "type": "clic",
+   "cible": "Colonne 'Feedback - Account -> Rating' (ligne verte, arrivee 180,75) -> pastille 'Average of Feedback - Account -> Rating' a 181,25",
+   "ecran": "Notebook",
+   "arrivee": 180.75,
+   "clic": 181.0
+  },
+  {
+   "t": 182.7,
+   "type": "clic",
+   "cible": "'Pick a column to group by' (arrivee 182,5) -> liste Survey result : Account ID, Average of Payment, Is High Value, Mentions color, Mentions smell, Days since account creation...",
+   "ecran": "Notebook",
+   "arrivee": 182.5,
+   "clic": 182.7
+  },
+  {
+   "t": 183.4,
+   "type": "saisie",
+   "cible": "Recherche dans la liste de colonnes",
+   "ecran": "Notebook",
+   "texte": "pl",
+   "debut_frappe": 183.3
+  },
+  {
+   "t": 185.0,
+   "type": "clic",
+   "cible": "Resultat 'Accounts -> Plan' (section SURVEY RESULT ; autres : Accounts -> Legacy Plan ; ACCOUNT : Plan, Legacy Plan ; FEEDBACK - ACCOUNT -> ACCOUNT : Plan, Legacy Plan) (arrivee 184,75)",
+   "ecran": "Notebook",
+   "arrivee": 184.75,
+   "clic": 185.0
+  },
+  {
+   "t": 185.25,
+   "type": "attente",
+   "cible": "Apparaissent les boutons Filter / Summarize / Join data / Sort / Row limit / Custom column sous le bloc",
+   "ecran": "Notebook"
+  },
+  {
+   "t": 193.0,
+   "type": "clic",
+   "cible": "Bouton bleu 'Visualize' (arrivee 192,75) -> 'Doing science...' 193,25 -> graphique de 3 barres violettes (Basic, Business, Premium ; axe 'Average of Feedback - Account -> Rating', 'Accounts -> Plan'), 'Showing 3 rows'",
+   "ecran": "Notebook",
+   "arrivee": 192.75,
+   "clic": 193.0
+  },
+  {
+   "t": 195.3,
+   "type": "clic",
+   "cible": "'+ New' (arrivee 195,0) -> menu (195,25)",
+   "ecran": "Question",
+   "arrivee": 195.0,
+   "clic": 195.3
+  },
+  {
+   "t": 195.6,
+   "type": "clic",
+   "cible": "Entree 'Question' du menu",
+   "ecran": "Question",
+   "clic": 195.6
+  },
+  {
+   "t": 196.4,
+   "type": "clic",
+   "cible": "Ligne 'Survey results' de la modale (arrivee 196,25)",
+   "ecran": "Pick your starting data",
+   "arrivee": 196.25,
+   "clic": 196.4
+  },
+  {
+   "t": 197.6,
+   "type": "clic",
+   "cible": "'Pick the metric you want to see' (arrivee 197,4)",
+   "ecran": "Notebook",
+   "arrivee": 197.4,
+   "clic": 197.6
+  },
+  {
+   "t": 198.6,
+   "type": "clic",
+   "cible": "Menu Basic Metrics : 'Count of rows' (surligne 198,4) -> pastille 'Count' a 198,75",
+   "ecran": "Notebook",
+   "arrivee": 198.4,
+   "clic": 198.6
+  },
+  {
+   "t": 199.6,
+   "type": "clic",
+   "cible": "'Pick a column to group by' (arrivee 199,4)",
+   "ecran": "Notebook",
+   "arrivee": 199.4,
+   "clic": 199.6
+  },
+  {
+   "t": 200.9,
+   "type": "clic",
+   "cible": "Colonne 'Is High Value' (apres survol de 'Mentions color' 200,5)",
+   "ecran": "Notebook",
+   "clic": 200.9
+  },
+  {
+   "t": 201.75,
+   "type": "clic",
+   "cible": "Bouton '+' a droite de la pastille de regroupement (arrivee 201,5)",
+   "ecran": "Notebook",
+   "arrivee": 201.5,
+   "clic": 201.75
+  },
+  {
+   "t": 203.0,
+   "type": "clic",
+   "cible": "Colonne 'Mentions smell' (surlignee 202,25-203,0) -> pastilles 'Is High Value' et 'Mentions smell'",
+   "ecran": "Notebook",
+   "arrivee": 202.4,
+   "clic": 203.0
+  },
+  {
+   "t": 211.8,
+   "type": "clic",
+   "cible": "'Visualize' (arrivee 211,5 ; curseur descend depuis 209) -> chargement 212,0 ; resultat 213 : tableau croise 'Count by Is High Value and Mentions smell', 'Our analytics / Survey results' : en-tetes Mentions smell | High Value | Regular ; false 54 503 ; true 8 77 ; 'Showing 4 rows'",
+   "ecran": "Notebook",
+   "arrivee": 211.5,
+   "clic": 211.8
+  },
+  {
+   "t": 230.0,
+   "type": "coupe",
+   "cible": "COUPE : page Databases > Sample Database (Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews), curseur sur Accounts",
+   "ecran": "Sample Database"
+  },
+  {
+   "t": 231.0,
+   "type": "clic",
+   "cible": "Carte table 'Accounts' (arrivee 230,5) -> table Accounts a 231,5 (colonnes ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan...)",
+   "ecran": "Sample Database",
+   "arrivee": 230.5,
+   "clic": 231.0
+  },
+  {
+   "t": 233.25,
+   "type": "clic",
+   "cible": "En-tete de colonne 'Plan' (survol 232,5) -> menu : 'Filter by this column', 'Distribution', 'Distinct values', 'Combine columns' (+ icones de tri en haut)",
+   "ecran": "Table Accounts",
+   "arrivee": 232.75,
+   "clic": 233.25
+  },
+  {
+   "t": 234.5,
+   "type": "clic",
+   "cible": "'Filter by this column' (arrivee 234,25)",
+   "ecran": "Table Accounts",
+   "arrivee": 234.25,
+   "clic": 234.5
+  },
+  {
+   "t": 235.0,
+   "type": "attente",
+   "cible": "Popover de filtre sur Plan : champ de recherche 'Search the list', cases Basic / Business / Premium, bouton 'Add filter'. Aucun choix coche.",
+   "ecran": "Table Accounts"
+  },
+  {
+   "t": 237.0,
+   "type": "clic",
+   "cible": "Bouton 'Summarize' de l'en-tete (arrivee 236,9) -> panneau 'Summarize by' (Count) / 'Group by' (liste de colonnes ACCOUNT : ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, Latitude...)",
+   "ecran": "Table Accounts",
+   "arrivee": 236.9,
+   "clic": 237.0
+  },
+  {
+   "t": 239.0,
+   "type": "clic",
+   "cible": "'Created At' (by month) du Group by (arrivee 238,75) -> courbe 'Count' par mois (239,25)",
+   "ecran": "Table Accounts",
+   "arrivee": 238.75,
+   "clic": 239.0
+  },
+  {
+   "t": 239.5,
+   "type": "survol",
+   "cible": "Survol des autres colonnes datees (Trial Ends At, Canceled At) 239,5-241,75 ; courbe visible sous le panneau",
+   "ecran": "Table Accounts"
+  },
+  {
+   "t": 242.08,
+   "type": "coupe",
+   "cible": "COUPE : editeur de modele (en-tete bleu) defile jusqu'aux Custom columns : Is High Value, Mentions color, Mentions smell, Days since account creation",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 243.0,
+   "type": "clic",
+   "cible": "Pastille 'Is High Value' (arrivee 242,0) -> editeur d'expression ouvert (243,0-250) montrant case([Average of Payment] > 2000, ...) ; le curseur y reste",
+   "ecran": "Editeur modele",
+   "arrivee": 242.0,
+   "clic": 243.0
+  },
+  {
+   "t": 250.25,
+   "type": "coupe",
+   "cible": "COUPE : retour au resultat 'Count by Is High Value and Mentions smell' (Our analytics / Survey results)",
+   "ecran": "Question"
+  },
+  {
+   "t": 254.7,
+   "type": "clic",
+   "cible": "'Save' en haut a droite (arrivee 254,5)",
+   "ecran": "Question",
+   "arrivee": 254.5,
+   "clic": 254.7
+  },
+  {
+   "t": 255.0,
+   "type": "attente",
+   "cible": "Modale 'Save new question' : Name 'Survey results, Count, Grouped by Is High Value and Mentions smell' ; Description (placeholder 'It's optional but oh, so helpful') ; 'Which collection should this go in?' Our analytics ; Cancel / Save",
+   "ecran": "Save new question"
+  },
+  {
+   "t": 255.75,
+   "type": "clic",
+   "cible": "Bouton 'Save' (arrivee 255,5)",
+   "ecran": "Save new question",
+   "arrivee": 255.5,
+   "clic": 255.75
+  },
+  {
+   "t": 256.1,
+   "type": "attente",
+   "cible": "Modale 'Saved! Add this to a dashboard?' [Yes please!] [Not now]",
+   "ecran": "Question"
+  },
+  {
+   "t": 256.45,
+   "type": "clic",
+   "cible": "'Yes please!'",
+   "ecran": "Question",
+   "clic": 256.45
+  },
+  {
+   "t": 256.75,
+   "type": "attente",
+   "cible": "Modale 'Add this question to a dashboard' : Recents/Dashboards ; Today : 'Delightful Dashboard' (In Our analytics) ; Cancel / Select",
+   "ecran": "Add to dashboard"
+  },
+  {
+   "t": 257.4,
+   "type": "clic",
+   "cible": "Bouton bleu 'Select' (arrivee 257,25) -> dashboard 'Delightful Dashboard' en mode edition (carte chargee 258,0)",
+   "ecran": "Add to dashboard",
+   "arrivee": 257.25,
+   "clic": 257.4
+  },
+  {
+   "t": 259.0,
+   "type": "survol",
+   "cible": "Curseur vers la barre d'outils du dashboard (260,5-261,0) : icone entonnoir 'Add a filter' (info-bulle 261,0)",
+   "ecran": "Dashboard edition"
+  },
+  {
+   "t": 261.3,
+   "type": "clic",
+   "cible": "Icone filtre 'Add a filter' -> menu 'What do you want to filter?' : Time (Date range, relative date, time of day, etc.) ; Location (City, State, Country, ZIP code) ; ID (User ID, Product ID, Event ID, etc.) ; Number (Subtotal, Age, Price, Quantity, etc.) ; Text or Category (Name, Rating, Description, etc.)",
+   "ecran": "Dashboard edition",
+   "clic": 261.3
+  },
+  {
+   "t": 262.5,
+   "type": "survol",
+   "cible": "Entree 'Text or Category' surlignee ; le curseur y reste 262,75-269,9",
+   "ecran": "Dashboard edition",
+   "arrivee": 262.5
+  },
+  {
+   "t": 269.9,
+   "type": "clic",
+   "cible": "'Text or Category' -> panneau Filter settings a droite (Label Text, Filter type Text or Category, Filter operator Is, 'How should people filter on this column?' Dropdown list / Search box / Input box, People can pick Multiple values / A single value, Default value, Always require a value, Remove) + carte avec 'Column to filter on  [Select...]'",
+   "ecran": "Dashboard edition",
+   "clic": 269.9
+  },
+  {
+   "t": 271.5,
+   "type": "clic",
+   "cible": "Selecteur 'Select...' de la carte (arrivee 271,3) -> liste SURVEY RESULT : Is High Value, Feedback - Account -> Email, Feedback - Account -> Rating Mapped, Feedback - Account -> Body, Accounts -> Email, Accounts -> First Name, Accounts -> Last Name, Accounts -> Plan, Accounts -> Source ... ; (PAS de Mentions smell)",
+   "ecran": "Dashboard edition",
+   "arrivee": 271.3,
+   "clic": 271.5
+  },
+  {
+   "t": 272.5,
+   "type": "saisie",
+   "cible": "Saisie dans la recherche de la liste ('Find...') : lettres tapees 272,6-274,5, aboutit a 'ment' / 'men' : 'Didn't find any results' (liste vide a partir de 274,25 ; 'me' donne First Name/Last Name)",
+   "ecran": "Dashboard edition",
+   "texte": "men(tions)",
+   "debut_frappe": 272.6
+  },
+  {
+   "t": 277.0,
+   "type": "attente",
+   "cible": "Liste vide 'Didn't find any results', curseur immobile ; texte saisi 'men' (275,5 lu)",
+   "ecran": "Dashboard edition"
+  },
+  {
+   "t": 281.75,
+   "type": "coupe",
+   "cible": "COUPE : page du modele 'Our analytics / Survey results' (table large, colonnes Account ID, Average of Payment, Is High Value, Mentions color, Mentions smell, Days since account creation, Feedback - Account -> ...)",
+   "ecran": "Modele Survey results"
+  },
+  {
+   "t": 283.75,
+   "type": "survol",
+   "cible": "Bouton '...' en haut a droite (info-bulle 'Move, archive, and more...' 284,0)",
+   "ecran": "Modele Survey results",
+   "arrivee": 283.75
+  },
+  {
+   "t": 284.4,
+   "type": "clic",
+   "cible": "Bouton '...' -> menu : Verify this model, Edit query definition, Edit metadata (badge rouge/etiquette), Move, Duplicate, Turn back to saved question, Usage insights, Archive",
+   "ecran": "Modele Survey results",
+   "clic": 284.4
+  },
+  {
+   "t": 286.4,
+   "type": "clic",
+   "cible": "'Edit metadata' (arrivee 285,75, surligne 286,25) -> editeur de metadonnees (en-tete bleu 'Query | Metadata', Cancel, Save changes) ; a droite 'Display name' Account ID, Description, Column type Foreign Key / Accounts -> ID...",
+   "ecran": "Modele Survey results",
+   "arrivee": 285.75,
+   "clic": 286.4
+  },
+  {
+   "t": 289.0,
+   "type": "clic",
+   "cible": "En-tete de colonne 'Mentions smell' dans le bandeau de colonnes du haut (arrivee 288,75 ; panneau mis a jour a 289,75 : Display name 'Mentions smell', Column type 'No special type', Display as Automatic)",
+   "ecran": "Edition metadonnees",
+   "arrivee": 288.75,
+   "clic": 289.0
+  },
+  {
+   "t": 290.9,
+   "type": "clic",
+   "cible": "Champ Description (curseur I-beam 291,0)",
+   "ecran": "Edition metadonnees",
+   "clic": 290.9
+  },
+  {
+   "t": 291.0,
+   "type": "saisie",
+   "cible": "Description : 'Does the review mention smell?' (apparait entre 291,0 et 291,25 : collage/frappe instantanee)",
+   "ecran": "Edition metadonnees",
+   "texte": "Does the review mention smell?",
+   "debut_frappe": 291.0
+  },
+  {
+   "t": 292.3,
+   "type": "clic",
+   "cible": "Liste deroulante 'Column type' (No special type) (arrivee 292,0) -> liste groupee : DATE AND TIME (Cancellation date/time/timestamp, Creation date..., Join...), COMMON, LOCATION, FINANCIAL...",
+   "ecran": "Edition metadonnees",
+   "arrivee": 292.0,
+   "clic": 292.3
+  },
+  {
+   "t": 292.75,
+   "type": "defilement",
+   "cible": "Defilement de la liste vers COMMON : Category, Comment, Description, Title ; LOCATION City, Country, Latitude, Longitude, State, Zip Code ; FINANCIAL Cost, Currency, Discount, Gross margin...",
+   "ecran": "Edition metadonnees"
+  },
+  {
+   "t": 293.6,
+   "type": "clic",
+   "cible": "Option 'Category' (arrivee 293,4) -> Column type = Category",
+   "ecran": "Edition metadonnees",
+   "arrivee": 293.4,
+   "clic": 293.6
+  },
+  {
+   "t": 295.0,
+   "type": "clic",
+   "cible": "Bouton 'Save changes' en haut a droite (arrivee 294,75 ; Saving 295,25) -> retour sur le dashboard 'Delightful Dashboard' a 295,75",
+   "ecran": "Edition metadonnees",
+   "arrivee": 294.75,
+   "clic": 295.0
+  },
+  {
+   "t": 296.5,
+   "type": "survol",
+   "cible": "Icones du dashboard (info-bulle 'Subscriptions' 296,5, puis 'Edit dashboard' 296,75-297,0)",
+   "ecran": "Delightful Dashboard"
+  },
+  {
+   "t": 297.1,
+   "type": "clic",
+   "cible": "Icone crayon 'Edit dashboard' -> mode edition (barre bleue Cancel/Save) 297,25",
+   "ecran": "Delightful Dashboard",
+   "clic": 297.1
+  },
+  {
+   "t": 298.3,
+   "type": "clic",
+   "cible": "Icone filtre 'Add a filter' (arrivee 298,0 ; info-bulle 298,25) -> menu 'What do you want to filter?'",
+   "ecran": "Dashboard edition",
+   "arrivee": 298.0,
+   "clic": 298.3
+  },
+  {
+   "t": 298.9,
+   "type": "clic",
+   "cible": "'Text or Category' (surlignee 298,75)",
+   "ecran": "Dashboard edition",
+   "clic": 298.9
+  },
+  {
+   "t": 300.4,
+   "type": "clic",
+   "cible": "Selecteur 'Select...' (arrivee 300,25) -> liste SURVEY RESULT : Is High Value, Mentions smell, Feedback - Account -> Email, ... (Mentions smell maintenant disponible)",
+   "ecran": "Dashboard edition",
+   "arrivee": 300.25,
+   "clic": 300.4
+  },
+  {
+   "t": 302.3,
+   "type": "clic",
+   "cible": "Option 'Mentions smell' (survol 301,25-302,25) -> chip 'Survey result -> Mentions smell' sur la carte (302,5)",
+   "ecran": "Dashboard edition",
+   "arrivee": 301.25,
+   "clic": 302.3
+  },
+  {
+   "t": 305.83,
+   "type": "coupe",
+   "cible": "COUPE : page du modele Survey results (table)",
+   "ecran": "Modele Survey results"
+  },
+  {
+   "t": 309.0,
+   "type": "clic",
+   "cible": "'+ New' (curseur en haut a droite 306-309 ; menu ouvert a 309,0)",
+   "ecran": "Modele Survey results",
+   "clic": 309.0
+  },
+  {
+   "t": 310.0,
+   "type": "coupe",
+   "cible": "SAUT : carnet 'Average of Payment by Date Received: Month' (Sample Database / Invoices ; Data Invoices ; Summarize Average of Payment by Date Received: Month ; Filter vide) ; curseur sur 'Visualize'",
+   "ecran": "Notebook"
+  },
+  {
+   "t": 312.7,
+   "type": "clic",
+   "cible": "Bouton 'Visualize' (curseur dessus des 310,0) -> graphique courbe 'Average of Payment' par Date Received: Month (313,5 ; axes 0-700, 2022-2026) 'Showing 132 rows'",
+   "ecran": "Notebook",
+   "clic": 312.7
+  },
+  {
+   "t": 317.0,
+   "type": "attente",
+   "cible": "Retour au carnet puis nouveau clic sur 'Visualize' (~319,7) -> meme courbe (320) : deux prises montees bout a bout",
+   "ecran": "Notebook"
+  },
+  {
+   "t": 326.4,
+   "type": "clic",
+   "cible": "Icone engrenage en haut a droite (arrivee 326,0) -> menu : Account settings, Admin settings, Help, About Metabase, Sign out",
+   "ecran": "Question",
+   "arrivee": 326.0,
+   "clic": 326.4
+  },
+  {
+   "t": 326.9,
+   "type": "clic",
+   "cible": "'Admin settings' (page admin 'Getting set up' a 328 : barre violette Metabase Admin, onglets Settings, Databases, Table Metadata, People, Permissions, Performance, Tools, Troubleshooting, Exit admin)",
+   "ecran": "Admin",
+   "clic": 326.9
+  },
+  {
+   "t": 328.5,
+   "type": "clic",
+   "cible": "Onglet 'Performance' (arrivee 328,3) -> 'Database caching settings' : Default policy 'No caching', Sample Database 'No caching'",
+   "ecran": "Admin",
+   "arrivee": 328.3,
+   "clic": 328.5
+  },
+  {
+   "t": 329.5,
+   "type": "clic",
+   "cible": "Sous-onglet 'Model persistence' (arrivee 329,3) -> 'Enable model persistence to make your models (and the queries that use them) load faster. This will create a table for each of your models in a dedicated schema. Metabase will refresh them on a schedule. Questions and queries that use your models will query those tables. Learn more' + interrupteur 'Disabled'",
+   "ecran": "Admin Performance",
+   "arrivee": 329.3,
+   "clic": 329.5
+  },
+  {
+   "t": 330.3,
+   "type": "clic",
+   "cible": "Interrupteur 'Disabled' -> 'Enabled' (331,0) ; toast 'Saved' (bas gauche, 331,0-334,5) ; apparait 'Refresh models every...' [6 hours]",
+   "ecran": "Admin Performance",
+   "arrivee": 330.0,
+   "clic": 330.3
+  },
+  {
+   "t": 334.8,
+   "type": "clic",
+   "cible": "Liste 'Refresh models every...' (335,0 ouverte : Hour, 2 hours, 3 hours, 6 hours (selectionnee), 12 hours, 24 hours, Custom...) ; refermee ~336 sans changement",
+   "ecran": "Admin Performance",
+   "clic": 334.8
+  },
+  {
+   "t": 345.9,
+   "type": "clic",
+   "cible": "'Exit admin' (haut droite) -> page Models (346,25)",
+   "ecran": "Admin Performance",
+   "clic": 345.9
+  },
+  {
+   "t": 346.25,
+   "type": "coupe",
+   "cible": "Page 'Models' (comme a 7,0)",
+   "ecran": "Models"
+  },
+  {
+   "t": 351.5,
+   "type": "coupe",
+   "cible": "RECAP en images deja filmees (replay accelere) : editeur de modele (351,5-353,7, curseur sur 'Average of Payment')",
+   "ecran": "Editeur modele"
+  },
+  {
+   "t": 353.83,
+   "type": "coupe",
+   "cible": "Modale 'Pick your starting data' > Survey results (353,8-354,9 ; clic ~354,6)",
+   "ecran": "Pick your starting data"
+  },
+  {
+   "t": 355.0,
+   "type": "coupe",
+   "cible": "Nouveau carnet Survey results : Summarize 'Pick the metric' (355,6 menu Basic Metrics ; 356,2 sous-menu 'Average of ...' ; 356,8 'Feedback - Account -> Rating' surligne)",
+   "ecran": "Notebook"
+  },
+  {
+   "t": 357.17,
+   "type": "coupe",
+   "cible": "Editeur de metadonnees, colonne 'Mentions smell' (description 'Does the review mention smell?'), liste Column type deroulee (357,4-359,4)",
+   "ecran": "Edition metadonnees"
+  },
+  {
+   "t": 359.58,
+   "type": "coupe",
+   "cible": "Admin > Performance > Model persistence ; clic sur interrupteur (361,0-361,6 Disabled -> Enabled, 'Refresh models every... 6 hours')",
+   "ecran": "Admin Performance"
+  },
+  {
+   "t": 362.72,
+   "type": "coupe",
+   "cible": "FIN : la fenetre disparait d'un coup (fond #ECF5FA) ; apparition du loader Metabase en points (voir hors_metabase)",
+   "ecran": "Fin"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "video": {
+  "largeur": 1920,
+  "hauteur": 1080,
+  "fps": 30,
+  "audio_duree": 365.09
+ },
+ "centres": [],
+ "zooms_note": "AUCUN zoom camera. Bords de fenetre stables (gauche 206-208, droite 1708-1713) sur toute la video. Le 'zoom' de detecter_zooms (362.6-365.0, facteur None) est la disparition de la fenetre en fin de video : faux, supprime. Les variations de bord (175.4, 195.8, 255-257, 353.8) sont des modales assombrissant le fond.",
+ "fenetre_note": "Mesure sur image 5 s : pixels blancs, bord gauche x=206, bord droit x=1713, haut y=118, bas ~962 ; coins arrondis ~12 px ; ombre douce a gauche (jusqu'a x~150). La fenetre CONTIENT la barre de navigation Metabase (pas de barre de navigateur). Fond uni #ECF5FA (236,245,250). Passages 'barre de statut' du navigateur (URL au survol d'un lien) en bas a gauche de la fenetre, ex. 19-21, 69-77.",
+ "fond": "#ecf5fa",
+ "saisies": {
+  "nom_modele": {
+   "champ": "Save model > Name",
+   "texte": "Survey results",
+   "t": 170.0
+  },
+  "recherche_colonne": {
+   "texte": "pl",
+   "t": 183.3
+  },
+  "recherche_filtre_dashboard": {
+   "texte": "men (jusqu'a 'ment...', liste vide)",
+   "t": 272.6
+  },
+  "description_colonne": {
+   "champ": "Description de Mentions smell",
+   "texte": "Does the review mention smell?",
+   "t": 291.0
+  },
+  "expressions_modele": {
+   "Is High Value": "case([Average of Payment] > 2000, \"High value\", \"Regular\")",
+   "Mentions color": "case(contains([Feedback - Account → Body], \"color\"), True, False)",
+   "Mentions smell": "case(contains([Feedback - Account → Body], \"smell\") OR contains([Feedback - Account → Body], \"aroma\") OR contains([Feedback - Account → Body], \"noses\"), True, False)",
+   "Days since account creation": "datetimeDiff([Accounts → Created At], [Feedback - Account → Date Received], \"day\")",
+   "_note": "Lues sur images pleine resolution (124,6 ; 127,4 ; 129,2 ; 131,5). Seuil 2000 a confirmer, c'est un exemple ; non tapees dans la video (deja ecrites)."
+  }
+ },
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Accueil Metabase (greeting aleatoire), curseur absent, face cam deja presente en bas a droite. Aucune carte de titre : la fenetre est la des 0,0."
+ },
+ "objets_existants": {
+  "collections": [
+   "Our analytics (racine)",
+   "Your personal collection (nom de la presentatrice dans le fil d'Ariane du dashboard : « Alex Yarosh's Personal Collection » -> a remplacer par la collection personnelle du compte)",
+   "Examples",
+   "Metabase analytics"
+  ],
+  "modeles_page_Models": [
+   "Orders with People (Examples)",
+   "Campaign results (Our analytics)",
+   "Page views (Our analytics)",
+   "Qualified leads (Our analytics)",
+   "Support tickets (Our analytics)",
+   "User activity (Our analytics)"
+  ],
+  "dashboard_Survey_report": "« Survey report » (collection personnelle), 'Edited 2 hours ago by you', 6 cartes : Average rating (jauge 3.36), « 52 days active on average », Rating distribution by plan, Rating by account value, Feature mention (+ scalaires 64 Responses mention color, 82 Responses mention smell), Survey responses by month. Cartes construites sur un modele « Survey results » (le meme que celui qui sera sauvegarde a 170 : incoherence de continuite, a gerer en pre-creant ce modele ou en nommant l'ancien autrement).",
+  "question_Rating_distribution_by_plan": "Notebook : Data = Survey results (modele) ; Summarize Count by Accounts -> Plan et Feedback - Account -> Rating Mapped ; graphique barres empilees 100 % (Great/Good/Average/Below Average/Poor)",
+  "dashboard_Delightful_Dashboard": "Dashboard par defaut vide cree a la volee (nom auto) dans Our analytics, existe deja a 256,75 (liste Recents : 'Delightful Dashboard'). Le sous-titre 'Edited a minute ago by you'.",
+  "table_Sample_Database": [
+   "Accounts",
+   "Analytic Events",
+   "Feedback",
+   "Invoices",
+   "Orders",
+   "People",
+   "Products",
+   "Reviews"
+  ],
+  "tables_utilisees": "Feedback (ID, Account ID, Email, Date Received, Rating, Rating Mapped, Body), Accounts (ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At, Trial Converted, Active Subscription, Legacy Plan, Latitude, Longitude, Country), Invoices (Account ID, Payment, Date Received...). NB : ces tables Sample Database 'Accounts/Feedback/Invoices/Analytic Events' existent dans la base d'exemple de la version recente.",
+  "valeurs_visibles": {
+   "fiche_compte": "Dayne 16 (voir actions 27,5)",
+   "pivot_226": "false : High Value 54, Regular 503 ; true : High Value 8, Regular 77",
+   "moyennes_dashboard": "3.36 ; 52 ; 3.44 / 3.36 ; 64 ; 82",
+   "Feedback_ligne1": "ID 1, Account ID 11, leannon-clay@gmail.example, Nov 20 2020 12:00 AM, Rating 4, Good",
+   "admin_persistance": "Refresh models every... 6 hours (defaut)"
+  }
+ },
+ "hors_metabase": {
+  "face_cam_plein_cadre": [],
+  "bulle_face_cam": {
+   "debut": 0.0,
+   "fin": 363.82,
+   "forme": "carre arrondi (squircle) ~317x311 px, bbox x 1570-1887, y 750-1060, rayon de coin ~55 px ; contient la presentatrice (cheveux chatain, casque noir, micro bleu/noir en bas) sur fond gris ; immobile, par-dessus la fenetre (recouvre son coin bas-droit) ; disparait d'un coup a 363,82",
+   "image": "travail/how-to-use-models-in-metabase/analyse/habillage/cam_crop.png"
+  },
+  "carte_titre_debut": "AUCUNE",
+  "annotations": "AUCUNE (pas de fleches, encadres ni sous-titres incrustes)",
+  "curseur": "Curseur du film : main pointante (macOS) au survol d'elements cliquables, fleche sinon, avec flou de mouvement (trainees) ; peut disparaitre (8-10, 31-35...).",
+  "incrustation_navigateur": "Barre de statut URL (bas gauche de la fenetre) au survol de liens ; surcouche de selecteur d'onglets a 63,0-64,2 ; fenetre SANS chrome navigateur.",
+  "fin": {
+   "fenetre_disparait": 362.72,
+   "loader_debut": 362.85,
+   "cam_disparait": 363.82,
+   "noir": 364.83,
+   "duree": 365.09,
+   "description": "Fond #ECF5FA uni. Loader Metabase en points : grille 5 colonnes x 4 lignes + 1 point en haut et 1 point en bas (centre x=959). Centres : x 889/924/959/994/1029 ; y 487/522/557/592 ; haut (959,452), bas (959,627) ; pas 35 px, diametre ~25 px. Points clairs #C2D8EF (194,216,239) et fonces #509DE5 (80,157,229). Apparition 362,85-363,3 : petits points gris-bleu qui grossissent en 0,45 s (taille puis couleur), puis dessin du logo 'M' en points fonces : colonnes gauche et droite completes (4 pts chacune), points (col1,rang1)=(924,522)... soit (924,522),(994,522) et (959,557) fonces ; reste clair. Pulsation lente 363,3-364,0 (la teinte des points centraux oscille), stable de 364,0 a 364,8, puis ecran noir 364,83-365,09.",
+   "images": [
+    "cle_fin_362.9.png",
+    "cle_fin_363.1.png",
+    "cle_fin_363.3.png",
+    "cle_fin_363.6.png",
+    "cle_fin_364.0.png",
+    "cle_fin_364.5.png",
+    "_fin_dots.png"
+   ]
+  },
+  "signaux_a_retirer": "Aucun appel a s'abonner / pouce / lien description. Renvois a d'autres videos a adapter : 133,1-136,8 'Check out our video on custom columns' ; 264,6-267,5 'Check out the video on dashboard filters' (pas de lien a l'ecran). Aucune mention de version."
+ },
+ "notes_version": [
+  "Interface filmee : Metabase 0.5x (bouton 'Models' dans Browse, notebook avec boutons-icones sous chaque etape, 'Doing science...', modale 'Pick your starting data', 'Database caching settings'). Dans la version actuelle l'ordre/emplacement des boutons peut differer ; les cartes 'Use the notebook editor / Use a native query' et le menu New (Question, SQL query, Dashboard, Collection, Model) sont a verifier. 'Edit metadata' / 'Verify this model' / 'Turn back to saved question' idem.",
+  "L'accueil change de salutation (Hey there / Howdy).",
+  "Le sous-menu 'Add your own data' et 'Metabase analytics' collection a conserver au demarrage."
+ ],
+ "mesure": {
+  "methode": "planches 2 s (183 images) + feuilles 4 i/s (cropped fenetre) pour 0-35, 61-210, 226-306, 326-362 ; montages 1-2 i/s ailleurs ; detection de coupes par difference d'images a 12 i/s ; mesures pleine resolution pour fenetre, face cam, loader.",
+  "precision": "clics +-0,25 s dans les zones a 4 i/s (170-211, 226-306, 326-346), +-0,4 s ailleurs (montages 1-2 i/s : 35-60, 64-92, 113-168)",
+  "points_douteux": [
+   "Frappe de 'men' (272,6-274,5) : texte exact non lu, la liste est vide donc la saisie finale est un mot absent (ex. 'mentions')",
+   "Seuil 2000 de Is High Value et mots 'aroma'/'noses' lus sur image 700 px, fiables mais a recouper",
+   "Phrase 33 'mentions account value question' (Whisper) vs question reelle 'Count by Is High Value and Mentions smell'",
+   "Recap 351-362 = replay des plans precedents, a rejouer reellement en FR plus vite ou reutiliser les prises",
+   "310-326 : deux clics Visualize (312,7 et ~319,7) ; la 2e prise est probablement un raccord"
+  ]
+ }
+}

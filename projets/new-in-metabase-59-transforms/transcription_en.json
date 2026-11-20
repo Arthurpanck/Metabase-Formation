@@ -1,0 +1,2342 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.28,
+   "text": " Today I want to show you transforms in MetaBase 89.",
+   "words": [
+    [
+     0.0,
+     0.42,
+     " Today"
+    ],
+    [
+     0.42,
+     0.68,
+     " I"
+    ],
+    [
+     0.68,
+     0.8,
+     " want"
+    ],
+    [
+     0.8,
+     0.9,
+     " to"
+    ],
+    [
+     0.9,
+     1.16,
+     " show"
+    ],
+    [
+     1.16,
+     1.44,
+     " you"
+    ],
+    [
+     1.44,
+     1.98,
+     " transforms"
+    ],
+    [
+     1.98,
+     2.58,
+     " in"
+    ],
+    [
+     2.58,
+     2.92,
+     " MetaBase"
+    ],
+    [
+     2.92,
+     3.28,
+     " 89."
+    ]
+   ]
+  },
+  {
+   "start": 4.72,
+   "end": 9.82,
+   "text": " So here's the thing. Your raw data is never quite ready to use as is.",
+   "words": [
+    [
+     4.72,
+     4.98,
+     " So"
+    ],
+    [
+     4.98,
+     5.42,
+     " here's"
+    ],
+    [
+     5.42,
+     5.54,
+     " the"
+    ],
+    [
+     5.54,
+     5.76,
+     " thing."
+    ],
+    [
+     6.22,
+     6.5,
+     " Your"
+    ],
+    [
+     6.5,
+     6.84,
+     " raw"
+    ],
+    [
+     6.84,
+     7.14,
+     " data"
+    ],
+    [
+     7.14,
+     7.66,
+     " is"
+    ],
+    [
+     7.66,
+     8.02,
+     " never"
+    ],
+    [
+     8.02,
+     8.28,
+     " quite"
+    ],
+    [
+     8.28,
+     8.6,
+     " ready"
+    ],
+    [
+     8.6,
+     8.78,
+     " to"
+    ],
+    [
+     8.78,
+     9.08,
+     " use"
+    ],
+    [
+     9.08,
+     9.34,
+     " as"
+    ],
+    [
+     9.34,
+     9.82,
+     " is."
+    ]
+   ]
+  },
+  {
+   "start": 10.44,
+   "end": 15.28,
+   "text": " Stuff is scattered across 50 different tables, there are missing values and consistencies,",
+   "words": [
+    [
+     10.44,
+     10.54,
+     " Stuff"
+    ],
+    [
+     10.54,
+     10.9,
+     " is"
+    ],
+    [
+     10.9,
+     11.34,
+     " scattered"
+    ],
+    [
+     11.34,
+     11.76,
+     " across"
+    ],
+    [
+     11.76,
+     12.16,
+     " 50"
+    ],
+    [
+     12.16,
+     12.48,
+     " different"
+    ],
+    [
+     12.48,
+     12.9,
+     " tables,"
+    ],
+    [
+     13.1,
+     13.22,
+     " there"
+    ],
+    [
+     13.22,
+     13.48,
+     " are"
+    ],
+    [
+     13.48,
+     13.88,
+     " missing"
+    ],
+    [
+     13.88,
+     14.28,
+     " values"
+    ],
+    [
+     14.28,
+     14.54,
+     " and"
+    ],
+    [
+     14.54,
+     15.28,
+     " consistencies,"
+    ]
+   ]
+  },
+  {
+   "start": 15.44,
+   "end": 21.4,
+   "text": " you name it. To handle this, usually you build a data pipeline to progressively clean and shape",
+   "words": [
+    [
+     15.44,
+     15.56,
+     " you"
+    ],
+    [
+     15.56,
+     15.68,
+     " name"
+    ],
+    [
+     15.68,
+     15.98,
+     " it."
+    ],
+    [
+     16.48,
+     16.7,
+     " To"
+    ],
+    [
+     16.7,
+     16.9,
+     " handle"
+    ],
+    [
+     16.9,
+     17.24,
+     " this,"
+    ],
+    [
+     17.36,
+     17.56,
+     " usually"
+    ],
+    [
+     17.56,
+     17.88,
+     " you"
+    ],
+    [
+     17.88,
+     18.08,
+     " build"
+    ],
+    [
+     18.08,
+     18.48,
+     " a"
+    ],
+    [
+     18.48,
+     18.92,
+     " data"
+    ],
+    [
+     18.92,
+     19.36,
+     " pipeline"
+    ],
+    [
+     19.36,
+     19.66,
+     " to"
+    ],
+    [
+     19.66,
+     20.1,
+     " progressively"
+    ],
+    [
+     20.1,
+     20.68,
+     " clean"
+    ],
+    [
+     20.68,
+     21.04,
+     " and"
+    ],
+    [
+     21.04,
+     21.4,
+     " shape"
+    ]
+   ]
+  },
+  {
+   "start": 21.4,
+   "end": 27.48,
+   "text": " your data and then just point MetaBase at the final results. But now you can do all that",
+   "words": [
+    [
+     21.4,
+     21.6,
+     " your"
+    ],
+    [
+     21.6,
+     21.88,
+     " data"
+    ],
+    [
+     21.88,
+     22.4,
+     " and"
+    ],
+    [
+     22.4,
+     22.56,
+     " then"
+    ],
+    [
+     22.56,
+     22.78,
+     " just"
+    ],
+    [
+     22.78,
+     23.1,
+     " point"
+    ],
+    [
+     23.1,
+     23.72,
+     " MetaBase"
+    ],
+    [
+     23.72,
+     23.98,
+     " at"
+    ],
+    [
+     23.98,
+     24.12,
+     " the"
+    ],
+    [
+     24.12,
+     24.38,
+     " final"
+    ],
+    [
+     24.38,
+     24.84,
+     " results."
+    ],
+    [
+     25.5,
+     25.8,
+     " But"
+    ],
+    [
+     25.8,
+     26.12,
+     " now"
+    ],
+    [
+     26.12,
+     26.38,
+     " you"
+    ],
+    [
+     26.38,
+     26.58,
+     " can"
+    ],
+    [
+     26.58,
+     26.86,
+     " do"
+    ],
+    [
+     26.86,
+     27.26,
+     " all"
+    ],
+    [
+     27.26,
+     27.48,
+     " that"
+    ]
+   ]
+  },
+  {
+   "start": 27.48,
+   "end": 35.66,
+   "text": " shaping in MetaBase as well. Here's how this works. I make a new transform with some SQL or Python code.",
+   "words": [
+    [
+     27.48,
+     27.9,
+     " shaping"
+    ],
+    [
+     27.9,
+     28.56,
+     " in"
+    ],
+    [
+     28.56,
+     29.02,
+     " MetaBase"
+    ],
+    [
+     29.02,
+     29.26,
+     " as"
+    ],
+    [
+     29.26,
+     29.52,
+     " well."
+    ],
+    [
+     30.8,
+     31.0,
+     " Here's"
+    ],
+    [
+     31.0,
+     31.14,
+     " how"
+    ],
+    [
+     31.14,
+     31.26,
+     " this"
+    ],
+    [
+     31.26,
+     31.48,
+     " works."
+    ],
+    [
+     31.86,
+     31.98,
+     " I"
+    ],
+    [
+     31.98,
+     32.26,
+     " make"
+    ],
+    [
+     32.26,
+     32.44,
+     " a"
+    ],
+    [
+     32.44,
+     32.58,
+     " new"
+    ],
+    [
+     32.58,
+     33.08,
+     " transform"
+    ],
+    [
+     33.08,
+     33.48,
+     " with"
+    ],
+    [
+     33.48,
+     33.92,
+     " some"
+    ],
+    [
+     33.92,
+     34.66,
+     " SQL"
+    ],
+    [
+     34.66,
+     34.98,
+     " or"
+    ],
+    [
+     34.98,
+     35.28,
+     " Python"
+    ],
+    [
+     35.28,
+     35.66,
+     " code."
+    ]
+   ]
+  },
+  {
+   "start": 36.78,
+   "end": 42.52,
+   "text": " Then when I run it in MetaBase, it executes the query and writes the results to my database",
+   "words": [
+    [
+     36.78,
+     37.06,
+     " Then"
+    ],
+    [
+     37.06,
+     37.3,
+     " when"
+    ],
+    [
+     37.3,
+     37.48,
+     " I"
+    ],
+    [
+     37.48,
+     37.66,
+     " run"
+    ],
+    [
+     37.66,
+     37.78,
+     " it"
+    ],
+    [
+     37.78,
+     37.9,
+     " in"
+    ],
+    [
+     37.9,
+     38.38,
+     " MetaBase,"
+    ],
+    [
+     38.7,
+     38.98,
+     " it"
+    ],
+    [
+     38.98,
+     39.46,
+     " executes"
+    ],
+    [
+     39.46,
+     39.72,
+     " the"
+    ],
+    [
+     39.72,
+     40.08,
+     " query"
+    ],
+    [
+     40.08,
+     40.6,
+     " and"
+    ],
+    [
+     40.6,
+     40.86,
+     " writes"
+    ],
+    [
+     40.86,
+     41.06,
+     " the"
+    ],
+    [
+     41.06,
+     41.52,
+     " results"
+    ],
+    [
+     41.52,
+     41.96,
+     " to"
+    ],
+    [
+     41.96,
+     42.12,
+     " my"
+    ],
+    [
+     42.12,
+     42.52,
+     " database"
+    ]
+   ]
+  },
+  {
+   "start": 42.52,
+   "end": 46.32,
+   "text": " as a new table. And I can even choose to do this incrementally.",
+   "words": [
+    [
+     42.52,
+     43.16,
+     " as"
+    ],
+    [
+     43.16,
+     43.28,
+     " a"
+    ],
+    [
+     43.28,
+     43.44,
+     " new"
+    ],
+    [
+     43.44,
+     43.74,
+     " table."
+    ],
+    [
+     44.26,
+     44.42,
+     " And"
+    ],
+    [
+     44.42,
+     44.64,
+     " I"
+    ],
+    [
+     44.64,
+     44.78,
+     " can"
+    ],
+    [
+     44.78,
+     45.0,
+     " even"
+    ],
+    [
+     45.0,
+     45.22,
+     " choose"
+    ],
+    [
+     45.22,
+     45.42,
+     " to"
+    ],
+    [
+     45.42,
+     45.5,
+     " do"
+    ],
+    [
+     45.5,
+     45.68,
+     " this"
+    ],
+    [
+     45.68,
+     46.32,
+     " incrementally."
+    ]
+   ]
+  },
+  {
+   "start": 47.040000000000006,
+   "end": 53.08,
+   "text": " The table will show up in MetaBase just like any other table. Now I can have other transforms",
+   "words": [
+    [
+     47.040000000000006,
+     47.6,
+     " The"
+    ],
+    [
+     47.6,
+     47.86,
+     " table"
+    ],
+    [
+     47.86,
+     48.08,
+     " will"
+    ],
+    [
+     48.08,
+     48.26,
+     " show"
+    ],
+    [
+     48.26,
+     48.42,
+     " up"
+    ],
+    [
+     48.42,
+     48.56,
+     " in"
+    ],
+    [
+     48.56,
+     49.02,
+     " MetaBase"
+    ],
+    [
+     49.02,
+     49.48,
+     " just"
+    ],
+    [
+     49.48,
+     49.8,
+     " like"
+    ],
+    [
+     49.8,
+     50.08,
+     " any"
+    ],
+    [
+     50.08,
+     50.34,
+     " other"
+    ],
+    [
+     50.34,
+     50.62,
+     " table."
+    ],
+    [
+     51.2,
+     51.54,
+     " Now"
+    ],
+    [
+     51.54,
+     51.68,
+     " I"
+    ],
+    [
+     51.68,
+     51.86,
+     " can"
+    ],
+    [
+     51.86,
+     52.1,
+     " have"
+    ],
+    [
+     52.1,
+     52.44,
+     " other"
+    ],
+    [
+     52.44,
+     53.08,
+     " transforms"
+    ]
+   ]
+  },
+  {
+   "start": 53.08,
+   "end": 58.36,
+   "text": " built on top of this table, so I can build out a whole data transformation pipeline",
+   "words": [
+    [
+     53.08,
+     53.38,
+     " built"
+    ],
+    [
+     53.38,
+     53.6,
+     " on"
+    ],
+    [
+     53.6,
+     53.78,
+     " top"
+    ],
+    [
+     53.78,
+     53.98,
+     " of"
+    ],
+    [
+     53.98,
+     54.1,
+     " this"
+    ],
+    [
+     54.1,
+     54.5,
+     " table,"
+    ],
+    [
+     54.84,
+     55.26,
+     " so"
+    ],
+    [
+     55.26,
+     55.54,
+     " I"
+    ],
+    [
+     55.54,
+     55.72,
+     " can"
+    ],
+    [
+     55.72,
+     55.96,
+     " build"
+    ],
+    [
+     55.96,
+     56.24,
+     " out"
+    ],
+    [
+     56.24,
+     56.46,
+     " a"
+    ],
+    [
+     56.46,
+     56.84,
+     " whole"
+    ],
+    [
+     56.84,
+     57.14,
+     " data"
+    ],
+    [
+     57.14,
+     57.72,
+     " transformation"
+    ],
+    [
+     57.72,
+     58.36,
+     " pipeline"
+    ]
+   ]
+  },
+  {
+   "start": 58.36,
+   "end": 65.34,
+   "text": " and even see the pipeline's DAG directly in MetaBase. Of course, for this to be a real pipeline,",
+   "words": [
+    [
+     58.36,
+     59.0,
+     " and"
+    ],
+    [
+     59.0,
+     59.3,
+     " even"
+    ],
+    [
+     59.3,
+     59.54,
+     " see"
+    ],
+    [
+     59.54,
+     59.7,
+     " the"
+    ],
+    [
+     59.7,
+     60.32,
+     " pipeline's"
+    ],
+    [
+     60.32,
+     60.64,
+     " DAG"
+    ],
+    [
+     60.64,
+     61.18,
+     " directly"
+    ],
+    [
+     61.18,
+     61.58,
+     " in"
+    ],
+    [
+     61.58,
+     61.96,
+     " MetaBase."
+    ],
+    [
+     63.42,
+     63.54,
+     " Of"
+    ],
+    [
+     63.54,
+     63.7,
+     " course,"
+    ],
+    [
+     63.82,
+     63.96,
+     " for"
+    ],
+    [
+     63.96,
+     64.14,
+     " this"
+    ],
+    [
+     64.14,
+     64.3,
+     " to"
+    ],
+    [
+     64.3,
+     64.46,
+     " be"
+    ],
+    [
+     64.46,
+     64.66,
+     " a"
+    ],
+    [
+     64.66,
+     64.88,
+     " real"
+    ],
+    [
+     64.88,
+     65.34,
+     " pipeline,"
+    ]
+   ]
+  },
+  {
+   "start": 65.64,
+   "end": 71.44,
+   "text": " I need to run it on a schedule. And for that, I can tag a transform with a built-in tag like",
+   "words": [
+    [
+     65.64,
+     65.68,
+     " I"
+    ],
+    [
+     65.68,
+     65.84,
+     " need"
+    ],
+    [
+     65.84,
+     65.98,
+     " to"
+    ],
+    [
+     65.98,
+     66.12,
+     " run"
+    ],
+    [
+     66.12,
+     66.22,
+     " it"
+    ],
+    [
+     66.22,
+     66.34,
+     " on"
+    ],
+    [
+     66.34,
+     66.52,
+     " a"
+    ],
+    [
+     66.52,
+     66.86,
+     " schedule."
+    ],
+    [
+     67.7,
+     67.74,
+     " And"
+    ],
+    [
+     67.74,
+     67.9,
+     " for"
+    ],
+    [
+     67.9,
+     68.16,
+     " that,"
+    ],
+    [
+     68.3,
+     68.44,
+     " I"
+    ],
+    [
+     68.44,
+     68.68,
+     " can"
+    ],
+    [
+     68.68,
+     69.0,
+     " tag"
+    ],
+    [
+     69.0,
+     69.18,
+     " a"
+    ],
+    [
+     69.18,
+     69.56,
+     " transform"
+    ],
+    [
+     69.56,
+     69.94,
+     " with"
+    ],
+    [
+     69.94,
+     70.28,
+     " a"
+    ],
+    [
+     70.28,
+     70.64,
+     " built"
+    ],
+    [
+     70.64,
+     70.88,
+     "-in"
+    ],
+    [
+     70.88,
+     71.16,
+     " tag"
+    ],
+    [
+     71.16,
+     71.44,
+     " like"
+    ]
+   ]
+  },
+  {
+   "start": 71.44,
+   "end": 78.54,
+   "text": " daily. Or I can assign a custom tag, then create a job with a custom schedule,",
+   "words": [
+    [
+     71.44,
+     71.84,
+     " daily."
+    ],
+    [
+     72.22,
+     72.68,
+     " Or"
+    ],
+    [
+     72.68,
+     72.9,
+     " I"
+    ],
+    [
+     72.9,
+     73.04,
+     " can"
+    ],
+    [
+     73.04,
+     73.36,
+     " assign"
+    ],
+    [
+     73.36,
+     73.68,
+     " a"
+    ],
+    [
+     73.68,
+     73.98,
+     " custom"
+    ],
+    [
+     73.98,
+     74.36,
+     " tag,"
+    ],
+    [
+     74.9,
+     75.3,
+     " then"
+    ],
+    [
+     75.3,
+     75.9,
+     " create"
+    ],
+    [
+     75.9,
+     76.26,
+     " a"
+    ],
+    [
+     76.26,
+     76.58,
+     " job"
+    ],
+    [
+     76.58,
+     77.2,
+     " with"
+    ],
+    [
+     77.2,
+     77.56,
+     " a"
+    ],
+    [
+     77.56,
+     78.02,
+     " custom"
+    ],
+    [
+     78.02,
+     78.54,
+     " schedule,"
+    ]
+   ]
+  },
+  {
+   "start": 79.41999999999999,
+   "end": 83.36,
+   "text": " and tell it to run all the transforms tagged with my custom tag.",
+   "words": [
+    [
+     79.41999999999999,
+     79.96,
+     " and"
+    ],
+    [
+     79.96,
+     80.2,
+     " tell"
+    ],
+    [
+     80.2,
+     80.34,
+     " it"
+    ],
+    [
+     80.34,
+     80.54,
+     " to"
+    ],
+    [
+     80.54,
+     80.74,
+     " run"
+    ],
+    [
+     80.74,
+     81.06,
+     " all"
+    ],
+    [
+     81.06,
+     81.22,
+     " the"
+    ],
+    [
+     81.22,
+     81.7,
+     " transforms"
+    ],
+    [
+     81.7,
+     82.16,
+     " tagged"
+    ],
+    [
+     82.16,
+     82.48,
+     " with"
+    ],
+    [
+     82.48,
+     82.68,
+     " my"
+    ],
+    [
+     82.68,
+     82.96,
+     " custom"
+    ],
+    [
+     82.96,
+     83.36,
+     " tag."
+    ]
+   ]
+  },
+  {
+   "start": 84.98,
+   "end": 89.08,
+   "text": " MetaBase knows when transforms depend on each other, and it will schedule all the dependencies",
+   "words": [
+    [
+     84.98,
+     85.24,
+     " MetaBase"
+    ],
+    [
+     85.24,
+     85.58,
+     " knows"
+    ],
+    [
+     85.58,
+     85.9,
+     " when"
+    ],
+    [
+     85.9,
+     86.28,
+     " transforms"
+    ],
+    [
+     86.28,
+     86.66,
+     " depend"
+    ],
+    [
+     86.66,
+     86.8,
+     " on"
+    ],
+    [
+     86.8,
+     86.98,
+     " each"
+    ],
+    [
+     86.98,
+     87.18,
+     " other,"
+    ],
+    [
+     87.46,
+     87.52,
+     " and"
+    ],
+    [
+     87.52,
+     87.64,
+     " it"
+    ],
+    [
+     87.64,
+     87.8,
+     " will"
+    ],
+    [
+     87.8,
+     88.14,
+     " schedule"
+    ],
+    [
+     88.14,
+     88.5,
+     " all"
+    ],
+    [
+     88.5,
+     88.64,
+     " the"
+    ],
+    [
+     88.64,
+     89.08,
+     " dependencies"
+    ]
+   ]
+  },
+  {
+   "start": 89.08,
+   "end": 96.02,
+   "text": " to run in order intelligently. Now, for many things, SQL will do the job, but if you're",
+   "words": [
+    [
+     89.08,
+     89.46,
+     " to"
+    ],
+    [
+     89.46,
+     89.68,
+     " run"
+    ],
+    [
+     89.68,
+     89.96,
+     " in"
+    ],
+    [
+     89.96,
+     90.26,
+     " order"
+    ],
+    [
+     90.26,
+     91.34,
+     " intelligently."
+    ],
+    [
+     92.96,
+     92.98,
+     " Now,"
+    ],
+    [
+     93.3,
+     93.4,
+     " for"
+    ],
+    [
+     93.4,
+     93.7,
+     " many"
+    ],
+    [
+     93.7,
+     94.24,
+     " things,"
+    ],
+    [
+     94.38,
+     94.56,
+     " SQL"
+    ],
+    [
+     94.56,
+     94.86,
+     " will"
+    ],
+    [
+     94.86,
+     95.02,
+     " do"
+    ],
+    [
+     95.02,
+     95.16,
+     " the"
+    ],
+    [
+     95.16,
+     95.42,
+     " job,"
+    ],
+    [
+     95.54,
+     95.68,
+     " but"
+    ],
+    [
+     95.68,
+     95.86,
+     " if"
+    ],
+    [
+     95.86,
+     96.02,
+     " you're"
+    ]
+   ]
+  },
+  {
+   "start": 96.02,
+   "end": 101.42,
+   "text": " doing something more complex, you can also use Python in MetaBase now. Just write a script that",
+   "words": [
+    [
+     96.02,
+     96.22,
+     " doing"
+    ],
+    [
+     96.22,
+     96.48,
+     " something"
+    ],
+    [
+     96.48,
+     96.8,
+     " more"
+    ],
+    [
+     96.8,
+     97.26,
+     " complex,"
+    ],
+    [
+     97.46,
+     97.58,
+     " you"
+    ],
+    [
+     97.58,
+     97.72,
+     " can"
+    ],
+    [
+     97.72,
+     98.0,
+     " also"
+    ],
+    [
+     98.0,
+     98.28,
+     " use"
+    ],
+    [
+     98.28,
+     98.62,
+     " Python"
+    ],
+    [
+     98.62,
+     98.82,
+     " in"
+    ],
+    [
+     98.82,
+     99.2,
+     " MetaBase"
+    ],
+    [
+     99.2,
+     99.48,
+     " now."
+    ],
+    [
+     100.1,
+     100.42,
+     " Just"
+    ],
+    [
+     100.42,
+     100.84,
+     " write"
+    ],
+    [
+     100.84,
+     101.02,
+     " a"
+    ],
+    [
+     101.02,
+     101.2,
+     " script"
+    ],
+    [
+     101.2,
+     101.42,
+     " that"
+    ]
+   ]
+  },
+  {
+   "start": 101.42,
+   "end": 106.34,
+   "text": " returns the pandas data frame, and MetaBase will write it to your database as a table.",
+   "words": [
+    [
+     101.42,
+     101.8,
+     " returns"
+    ],
+    [
+     101.8,
+     102.02,
+     " the"
+    ],
+    [
+     102.02,
+     102.44,
+     " pandas"
+    ],
+    [
+     102.44,
+     102.6,
+     " data"
+    ],
+    [
+     102.6,
+     102.98,
+     " frame,"
+    ],
+    [
+     103.5,
+     104.02,
+     " and"
+    ],
+    [
+     104.02,
+     104.56,
+     " MetaBase"
+    ],
+    [
+     104.56,
+     104.82,
+     " will"
+    ],
+    [
+     104.82,
+     105.1,
+     " write"
+    ],
+    [
+     105.1,
+     105.24,
+     " it"
+    ],
+    [
+     105.24,
+     105.36,
+     " to"
+    ],
+    [
+     105.36,
+     105.46,
+     " your"
+    ],
+    [
+     105.46,
+     105.8,
+     " database"
+    ],
+    [
+     105.8,
+     106.0,
+     " as"
+    ],
+    [
+     106.0,
+     106.1,
+     " a"
+    ],
+    [
+     106.1,
+     106.34,
+     " table."
+    ]
+   ]
+  },
+  {
+   "start": 107.22,
+   "end": 113.12,
+   "text": " And, of course, you don't need to do all that coding by hand. Our Metabot AI will help you",
+   "words": [
+    [
+     107.22,
+     107.86,
+     " And,"
+    ],
+    [
+     107.86,
+     108.0,
+     " of"
+    ],
+    [
+     108.0,
+     108.16,
+     " course,"
+    ],
+    [
+     108.26,
+     108.34,
+     " you"
+    ],
+    [
+     108.34,
+     108.46,
+     " don't"
+    ],
+    [
+     108.46,
+     108.8,
+     " need"
+    ],
+    [
+     108.8,
+     108.96,
+     " to"
+    ],
+    [
+     108.96,
+     109.22,
+     " do"
+    ],
+    [
+     109.22,
+     109.5,
+     " all"
+    ],
+    [
+     109.5,
+     109.76,
+     " that"
+    ],
+    [
+     109.76,
+     110.18,
+     " coding"
+    ],
+    [
+     110.18,
+     110.44,
+     " by"
+    ],
+    [
+     110.44,
+     110.8,
+     " hand."
+    ],
+    [
+     111.26,
+     111.26,
+     " Our"
+    ],
+    [
+     111.26,
+     111.72,
+     " Metabot"
+    ],
+    [
+     111.72,
+     112.08,
+     " AI"
+    ],
+    [
+     112.08,
+     112.68,
+     " will"
+    ],
+    [
+     112.68,
+     112.9,
+     " help"
+    ],
+    [
+     112.9,
+     113.12,
+     " you"
+    ]
+   ]
+  },
+  {
+   "start": 113.12,
+   "end": 119.2,
+   "text": " write transforms, either SQL or Python. You can just describe what you want, and Metabit",
+   "words": [
+    [
+     113.12,
+     113.34,
+     " write"
+    ],
+    [
+     113.34,
+     113.86,
+     " transforms,"
+    ],
+    [
+     114.36,
+     114.6,
+     " either"
+    ],
+    [
+     114.6,
+     114.9,
+     " SQL"
+    ],
+    [
+     114.9,
+     115.14,
+     " or"
+    ],
+    [
+     115.14,
+     115.5,
+     " Python."
+    ],
+    [
+     116.02,
+     116.1,
+     " You"
+    ],
+    [
+     116.1,
+     116.3,
+     " can"
+    ],
+    [
+     116.3,
+     116.86,
+     " just"
+    ],
+    [
+     116.86,
+     117.34,
+     " describe"
+    ],
+    [
+     117.34,
+     117.52,
+     " what"
+    ],
+    [
+     117.52,
+     117.68,
+     " you"
+    ],
+    [
+     117.68,
+     117.98,
+     " want,"
+    ],
+    [
+     118.58,
+     118.88,
+     " and"
+    ],
+    [
+     118.88,
+     119.2,
+     " Metabit"
+    ]
+   ]
+  },
+  {
+   "start": 119.2,
+   "end": 124.56,
+   "text": " will generate the code. You can keep refining it conversationally until you get what you need.",
+   "words": [
+    [
+     119.2,
+     119.66,
+     " will"
+    ],
+    [
+     119.66,
+     120.16,
+     " generate"
+    ],
+    [
+     120.16,
+     120.38,
+     " the"
+    ],
+    [
+     120.38,
+     120.66,
+     " code."
+    ],
+    [
+     121.36,
+     121.46,
+     " You"
+    ],
+    [
+     121.46,
+     121.66,
+     " can"
+    ],
+    [
+     121.66,
+     122.1,
+     " keep"
+    ],
+    [
+     122.1,
+     122.5,
+     " refining"
+    ],
+    [
+     122.5,
+     122.76,
+     " it"
+    ],
+    [
+     122.76,
+     123.56,
+     " conversationally"
+    ],
+    [
+     123.56,
+     123.9,
+     " until"
+    ],
+    [
+     123.9,
+     124.04,
+     " you"
+    ],
+    [
+     124.04,
+     124.18,
+     " get"
+    ],
+    [
+     124.18,
+     124.3,
+     " what"
+    ],
+    [
+     124.3,
+     124.42,
+     " you"
+    ],
+    [
+     124.42,
+     124.56,
+     " need."
+    ]
+   ]
+  },
+  {
+   "start": 126.24,
+   "end": 132.7,
+   "text": " Transforms are part of Data Studio, our new data management suite that we released in MetaBase 59.",
+   "words": [
+    [
+     126.24,
+     126.64,
+     " Transforms"
+    ],
+    [
+     126.64,
+     126.98,
+     " are"
+    ],
+    [
+     126.98,
+     127.34,
+     " part"
+    ],
+    [
+     127.34,
+     127.9,
+     " of"
+    ],
+    [
+     127.9,
+     128.22,
+     " Data"
+    ],
+    [
+     128.22,
+     128.54,
+     " Studio,"
+    ],
+    [
+     128.92,
+     129.16,
+     " our"
+    ],
+    [
+     129.16,
+     129.52,
+     " new"
+    ],
+    [
+     129.52,
+     130.0,
+     " data"
+    ],
+    [
+     130.0,
+     130.48,
+     " management"
+    ],
+    [
+     130.48,
+     130.86,
+     " suite"
+    ],
+    [
+     130.86,
+     131.1,
+     " that"
+    ],
+    [
+     131.1,
+     131.28,
+     " we"
+    ],
+    [
+     131.28,
+     131.6,
+     " released"
+    ],
+    [
+     131.6,
+     131.88,
+     " in"
+    ],
+    [
+     131.88,
+     132.22,
+     " MetaBase"
+    ],
+    [
+     132.22,
+     132.7,
+     " 59."
+    ]
+   ]
+  },
+  {
+   "start": 132.7,
+   "end": 139.1,
+   "text": " There is a ton more functionality there, so check out the docs and let us know what you think!",
+   "words": [
+    [
+     132.7,
+     133.66,
+     " There"
+    ],
+    [
+     133.66,
+     134.0,
+     " is"
+    ],
+    [
+     134.0,
+     134.26,
+     " a"
+    ],
+    [
+     134.26,
+     134.68,
+     " ton"
+    ],
+    [
+     134.68,
+     134.92,
+     " more"
+    ],
+    [
+     134.92,
+     135.32,
+     " functionality"
+    ],
+    [
+     135.32,
+     136.0,
+     " there,"
+    ],
+    [
+     136.16,
+     136.58,
+     " so"
+    ],
+    [
+     136.58,
+     136.94,
+     " check"
+    ],
+    [
+     136.94,
+     137.16,
+     " out"
+    ],
+    [
+     137.16,
+     137.32,
+     " the"
+    ],
+    [
+     137.32,
+     137.62,
+     " docs"
+    ],
+    [
+     137.62,
+     138.12,
+     " and"
+    ],
+    [
+     138.12,
+     138.28,
+     " let"
+    ],
+    [
+     138.28,
+     138.42,
+     " us"
+    ],
+    [
+     138.42,
+     138.6,
+     " know"
+    ],
+    [
+     138.6,
+     138.76,
+     " what"
+    ],
+    [
+     138.76,
+     138.88,
+     " you"
+    ],
+    [
+     138.88,
+     139.1,
+     " think!"
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   3.28,
+   "Today I want to show you transforms in MetaBase 89."
+  ],
+  [
+   4.72,
+   5.76,
+   "So here's the thing."
+  ],
+  [
+   6.22,
+   9.82,
+   "Your raw data is never quite ready to use as is."
+  ],
+  [
+   10.44,
+   12.9,
+   "Stuff is scattered across 50 different tables,"
+  ],
+  [
+   13.1,
+   15.28,
+   "there are missing values and consistencies,"
+  ],
+  [
+   15.44,
+   15.98,
+   "you name it."
+  ],
+  [
+   16.48,
+   17.24,
+   "To handle this,"
+  ],
+  [
+   17.36,
+   20.1,
+   "usually you build a data pipeline to progressively"
+  ],
+  [
+   20.1,
+   23.72,
+   "clean and shape your data and then just point MetaBase"
+  ],
+  [
+   23.72,
+   24.84,
+   "at the final results."
+  ],
+  [
+   25.5,
+   29.26,
+   "But now you can do all that shaping in MetaBase as"
+  ],
+  [
+   29.26,
+   29.52,
+   "well."
+  ],
+  [
+   30.8,
+   31.48,
+   "Here's how this works."
+  ],
+  [
+   31.86,
+   35.66,
+   "I make a new transform with some SQL or Python code."
+  ],
+  [
+   36.78,
+   38.38,
+   "Then when I run it in MetaBase,"
+  ],
+  [
+   38.7,
+   42.12,
+   "it executes the query and writes the results to my"
+  ],
+  [
+   42.12,
+   43.74,
+   "database as a new table."
+  ],
+  [
+   44.26,
+   46.32,
+   "And I can even choose to do this incrementally."
+  ],
+  [
+   47.040000000000006,
+   50.34,
+   "The table will show up in MetaBase just like any other"
+  ],
+  [
+   50.34,
+   50.62,
+   "table."
+  ],
+  [
+   51.2,
+   54.1,
+   "Now I can have other transforms built on top of this"
+  ],
+  [
+   54.1,
+   54.5,
+   "table,"
+  ],
+  [
+   54.84,
+   58.36,
+   "so I can build out a whole data transformation pipeline"
+  ],
+  [
+   58.36,
+   61.96,
+   "and even see the pipeline's DAG directly in MetaBase."
+  ],
+  [
+   63.42,
+   63.7,
+   "Of course,"
+  ],
+  [
+   63.82,
+   65.34,
+   "for this to be a real pipeline,"
+  ],
+  [
+   65.64,
+   66.86,
+   "I need to run it on a schedule."
+  ],
+  [
+   67.7,
+   68.16,
+   "And for that,"
+  ],
+  [
+   68.3,
+   71.84,
+   "I can tag a transform with a built-in tag like daily."
+  ],
+  [
+   72.22,
+   74.36,
+   "Or I can assign a custom tag,"
+  ],
+  [
+   74.9,
+   78.54,
+   "then create a job with a custom schedule,"
+  ],
+  [
+   79.41999999999999,
+   82.48,
+   "and tell it to run all the transforms tagged with"
+  ],
+  [
+   82.48,
+   83.36,
+   "my custom tag."
+  ],
+  [
+   84.98,
+   87.18,
+   "MetaBase knows when transforms depend on each other,"
+  ],
+  [
+   87.46,
+   89.96,
+   "and it will schedule all the dependencies to run in"
+  ],
+  [
+   89.96,
+   91.34,
+   "order intelligently."
+  ],
+  [
+   92.96,
+   92.98,
+   "Now,"
+  ],
+  [
+   93.3,
+   94.24,
+   "for many things,"
+  ],
+  [
+   94.38,
+   95.42,
+   "SQL will do the job,"
+  ],
+  [
+   95.54,
+   97.26,
+   "but if you're doing something more complex,"
+  ],
+  [
+   97.46,
+   99.48,
+   "you can also use Python in MetaBase now."
+  ],
+  [
+   100.1,
+   102.98,
+   "Just write a script that returns the pandas data frame,"
+  ],
+  [
+   103.5,
+   106.34,
+   "and MetaBase will write it to your database as a table."
+  ],
+  [
+   107.22,
+   107.86,
+   "And,"
+  ],
+  [
+   107.86,
+   108.16,
+   "of course,"
+  ],
+  [
+   108.26,
+   110.8,
+   "you don't need to do all that coding by hand."
+  ],
+  [
+   111.26,
+   113.86,
+   "Our Metabot AI will help you write transforms,"
+  ],
+  [
+   114.36,
+   115.5,
+   "either SQL or Python."
+  ],
+  [
+   116.02,
+   117.98,
+   "You can just describe what you want,"
+  ],
+  [
+   118.58,
+   120.66,
+   "and Metabit will generate the code."
+  ],
+  [
+   121.36,
+   124.04,
+   "You can keep refining it conversationally until you"
+  ],
+  [
+   124.04,
+   124.56,
+   "get what you need."
+  ],
+  [
+   126.24,
+   128.54,
+   "Transforms are part of Data Studio,"
+  ],
+  [
+   128.92,
+   131.88,
+   "our new data management suite that we released in"
+  ],
+  [
+   131.88,
+   132.7,
+   "MetaBase 59."
+  ],
+  [
+   132.7,
+   136.0,
+   "There is a ton more functionality there,"
+  ],
+  [
+   136.16,
+   139.1,
+   "so check out the docs and let us know what you think!"
+  ]
+ ]
+}

@@ -20,8 +20,10 @@ u = req('POST', '/user', {"first_name": nom.get('prenom', 'Metabot'), "last_name
 req('PUT', f"/user/{u['id']}", {"is_superuser": True})
 req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})
 # fenêtre « Vous pouvez tester des questions enregistrées… » montrée à un compte neuf : marquée vue (sinon elle couvre l'écran)
-try: req('PUT', f"/user/{u['id']}/modal/qbnewb")
-except Exception as e: print('modal qbnewb :', e)
+# idem pour « Vous pouvez filtrer et résumer n'importe quel modèle… » (fenêtre « datasetnewb » de la page d'un modèle, vidéo 056)
+for modal in ('qbnewb', 'datasetnewb'):
+    try: req('PUT', f"/user/{u['id']}/modal/{modal}")
+    except Exception as e: print('modal', modal, ':', e)
 # optionnel : "theme": "dark" | "light" dans config.json -> préférence « color-scheme » (propre à chaque utilisateur,
 # donc posée avec une session du compte neuf). Défaut Metabase : "auto" (suit le navigateur, donc clair sous Xvfb).
 if cfg.get('theme'):

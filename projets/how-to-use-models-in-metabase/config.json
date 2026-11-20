@@ -1,0 +1,55 @@
+{
+ "titre": "How to use models in Metabase | Getting started with Metabase",
+ "source": "videos_en/056_Avance_How_to_use_models_in_Metabase_Getting_started_with_Metabase.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1432,
+  "h": 802
+ },
+ "dpr": 1.676,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 365.09,
+  "fond": "#ECF5FA",
+  "fenetre_largeur": 1507,
+  "fenetre_haut": 118,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zooms": [],
+  "fondu_fin": [
+   362.72,
+   362.75
+  ],
+  "fin_logo": {
+   "debut": 362.72,
+   "fondu": 0.03,
+   "fond": "#ECF5FA",
+   "pas": 35,
+   "rayon": 12,
+   "logo_retard": 0.13,
+   "logo_fondu": 0.45,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "noir": 364.83
+  },
+  "_fin": "la fenêtre disparaît d'un coup à 362,72 (fondu_fin de 0,03 s), fond uni #ECF5FA, logo de points de l'original (motif relevé, pas 35 px, points de 25 px) en fondu 362,85-363,3, coupe au noir à 364,83 (fin_logo.noir) ; bulle face cam de l'original non reprise",
+  "_zooms": "aucun zoom caméra dans l'original (bords de la fenêtre immobiles du début à la fin, sous-agent Analyse)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

@@ -1,0 +1,218 @@
+{
+ "_doc": "Doublage FR (voix Clémence, sans sous-titres incrustés) de « New in Metabase 59: Data studio » (317,28 s), rejoué dans Metabase 0.65.6.2 édition gratuite, en français. t = instant (s) dans la vidéo d'origine : début du fragment Whisper ou d'un mot (horodatage par mot de transcription_en.json), ou instant de l'étape de la page animée (anim/etapes.json), pour ne jamais annoncer une action avant qu'elle ait lieu. Contrôle : longueur lue / 14 ≤ t suivant − t pour chaque réplique (dernière : jusqu'à la transition 311,37). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py --ecran) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les planches de travail/new-in-metabase-59-data-studio/contexte/ et les images anim_tests/reel/. Choix : aucune mention de version ni de « vient de sortir » (1,02 : « nous sommes ravis de vous présenter ») ; aucune invitation à s'abonner ni à un lien. Python : l'édition gratuite n'a pas de script Python ; 101,44 (pastille « Python — avec Metabase Pro ») « du Python aussi, avec Metabase Pro », puis 105,0 (menu « Nouveau » ouvert à 104,5) « Sans Pro, le Constructeur de requêtes permet d'en créer sans code » (clic à 105,95) ; la phrase 18 commence à 110,2 (carte « Données connectées »). Bibliothèque : fonction Pro dans l'édition filmée (page « Couche sémantique » réelle de 186 à 197) ; 185,32 « Avec Metabase Pro, vous y publiez… » ; 201,96 « elles passent en premier » est dit de la bibliothèque, sans prétendre le montrer, puis « Je prends ici Comptes enrichis » (survol 206,9, clic 207,4). Graphe et diagnostic : page Pro réelle 237,3-240,2 puis illustration animée ; « Avec Metabase Pro » une fois, au début de la description (238,14). 16,08 « laquelle de ces 200 tables » : 200 gardé comme l'original. 21,55 (et non 21,42) et 147,75 (et non 147,68) : décalés de 0,1 s pour laisser la réplique précédente finir. Fusions : 03-04 de la transcription séparés en deux répliques calées sur les cartes ; 21-22 (« Think about it » omis), 24-25, 48-49 fusionnées ; 50 réparti sur trois répliques calées sur la conclusion animée. « Comptes - enrichis » (transformation) lu « comptes enrichis ». Rien n'est dit sur la carte de fin (311,7 « Merci d'avoir regardé ! », écrit à l'image ; l'original est muet à cet instant).",
+ "repliques": [
+  {
+   "t": 1.02,
+   "texte": "Chez Metabase, nous sommes ravis de vous présenter le « Studio de données »."
+  },
+  {
+   "t": 7.28,
+   "texte": "On nous le dit souvent : quand votre Metabase grandit, tout devient plus dur à gérer, même les questions simples, comme :"
+  },
+  {
+   "t": 16.08,
+   "texte": "laquelle de ces 200 tables utiliser ?"
+  },
+  {
+   "t": 19.16,
+   "texte": "Pourquoi ce graphique est cassé ?"
+  },
+  {
+   "t": 21.55,
+   "texte": "Ou d'où vient ce chiffre ?"
+  },
+  {
+   "t": 23.9,
+   "texte": "Notre réponse : le « Studio de données ». Des outils pour gérer votre plateforme de données, dans Metabase."
+  },
+  {
+   "t": 32.06,
+   "texte": "Le « Studio de données » a plusieurs briques : en voici un aperçu."
+  },
+  {
+   "t": 36.96,
+   "texte": "Place aux transformations."
+  },
+  {
+   "t": 38.86,
+   "texte": "Le principe : du code SQL ou Python qui transforme vos données."
+  },
+  {
+   "t": 43.68,
+   "texte": "Par exemple, nettoyer des colonnes, faire une jointure… Metabase écrit le résultat de la requête dans votre base, comme une nouvelle table."
+  },
+  {
+   "t": 53.64,
+   "texte": "Si j'exécute cette transformation, elle crée une vraie nouvelle table, avec les données transformées,"
+  },
+  {
+   "t": 61.34,
+   "texte": "utilisable dans le « Constructeur de requêtes », comme toute autre table."
+  },
+  {
+   "t": 66.78,
+   "texte": "Et Metabase peut le faire selon une planification."
+  },
+  {
+   "t": 71.2,
+   "texte": "Par exemple « tous les jours » à minuit : lire la source, la transformer, et écrire le résultat dans une table."
+  },
+  {
+   "t": 79.1,
+   "texte": "Et bien sûr, ces tables peuvent servir à d'autres transformations, comme « Comptes - enrichis ».",
+   "texte_oral": "Et bien sûr, ces tables peuvent servir à d'autres transformations, comme comptes enrichis."
+  },
+  {
+   "t": 86.44,
+   "texte": "Autrement dit, tout votre pipeline de transformation des données peut vivre directement dans Metabase,"
+  },
+  {
+   "t": 95.36,
+   "texte": "au lieu d'être éparpillé entre outils d'ingestion, de modélisation, et scripts épars."
+  },
+  {
+   "t": 101.44,
+   "texte": "Eh oui : du Python aussi, avec Metabase Pro."
+  },
+  {
+   "t": 105.0,
+   "texte": "Sans Pro, le « Constructeur de requêtes » permet d'en créer sans code."
+  },
+  {
+   "t": 110.2,
+   "texte": "« Données connectées » liste toutes vos tables, y compris celles des transformations, et vous les préparez pour tous."
+  },
+  {
+   "t": 118.42,
+   "texte": "Vous réglez propriétaire, visibilité et métadonnées, comme la mise en forme."
+  },
+  {
+   "t": 123.94,
+   "texte": "Mais le plus intéressant : les segments et les mesures."
+  },
+  {
+   "t": 128.04,
+   "texte": "Un segment, c'est un filtre enregistré."
+  },
+  {
+   "t": 131.14,
+   "texte": "Quand vous dites « Utilisateurs actifs », tout le monde sait-il de quoi on parle ?"
+  },
+  {
+   "t": 136.8,
+   "texte": "Actif, c'est quoi ? Et un utilisateur ?"
+  },
+  {
+   "t": 139.86,
+   "texte": "Vous fixez cette définition dans un segment de la table."
+  },
+  {
+   "t": 144.48,
+   "texte": "Une mesure, c'est une agrégation enregistrée."
+  },
+  {
+   "t": 147.75,
+   "texte": "Vous définissez le calcul du chiffre d'affaires ou de la « LTV » : ce sont les définitions officielles,"
+  },
+  {
+   "t": 155.66,
+   "texte": "plutôt que chacun écrive sa version ou sollicite l'équipe data."
+  },
+  {
+   "t": 160.94,
+   "texte": "On les retrouve dans le constructeur de requêtes :"
+  },
+  {
+   "t": 165.4,
+   "texte": "le segment, comme filtre, et la mesure, dans le groupe « Mesures »."
+  },
+  {
+   "t": 172.2,
+   "texte": "Une fois vos tables fiables et préparées, et vos segments et mesures définis, il reste à montrer à tous quelles données utiliser."
+  },
+  {
+   "t": 182.68,
+   "texte": "C'est le rôle de la bibliothèque."
+  },
+  {
+   "t": 185.32,
+   "texte": "Avec Metabase Pro, vous y publiez vos tables propres, ainsi que des métriques et des extraits SQL, pour former un contenu soigné, de haute fiabilité."
+  },
+  {
+   "t": 197.6,
+   "texte": "Elles ressortent alors dans la navigation et la recherche."
+  },
+  {
+   "t": 201.96,
+   "texte": "Et quand on crée une question, elles passent en premier. Je prends ici « Comptes enrichis »."
+  },
+  {
+   "t": 209.13,
+   "texte": "Au lieu de parcourir 200 tables brutes en se demandant laquelle prendre, chacun voit les tables officielles et fiables que vous avez publiées."
+  },
+  {
+   "t": 219.8,
+   "texte": "Et la bibliothèque se versionne avec Git."
+  },
+  {
+   "t": 223.34,
+   "texte": "Et voici l'essentiel."
+  },
+  {
+   "t": 224.84,
+   "texte": "Comme vos transformations de données et vos questions sont dans Metabase, on peut vous montrer la vue complète des dépendances de vos données."
+  },
+  {
+   "t": 235.46,
+   "texte": "D'où le « Graphe de dépendances »."
+  },
+  {
+   "t": 238.14,
+   "texte": "Avec Metabase Pro, je choisis un tableau de bord et je vois d'où vient chaque chiffre : quelle question, quel segment, quelle mesure, quelle table, et quelles transformations ont créé ces tables."
+  },
+  {
+   "t": 252.08,
+   "texte": "Vous voyez toute la lignée, transformations comprises, et vérifiez d'où vient chaque donnée."
+  },
+  {
+   "t": 259.94,
+   "texte": "Et l'inverse marche aussi."
+  },
+  {
+   "t": 262.02,
+   "texte": "Vous voyez les entités qui dépendent d'une source."
+  },
+  {
+   "t": 265.94,
+   "texte": "Par exemple, si je dois modifier une table, je sais exactement ce qui sera touché."
+  },
+  {
+   "t": 274.4,
+   "texte": "Si quelque chose casse, le diagnostic des dépendances le signale."
+  },
+  {
+   "t": 279.54,
+   "texte": "Une colonne a été renommée, et la requête ne fonctionne plus."
+  },
+  {
+   "t": 284.54,
+   "texte": "Vous voyez ce qui est cassé, quelle est l'erreur, et quelles questions corriger."
+  },
+  {
+   "t": 291.44,
+   "texte": "Voilà l'idée : tout réunir dans Metabase."
+  },
+  {
+   "t": 295.08,
+   "texte": "Vos transformations, vos définitions, segments et mesures, vos questions et graphiques."
+  },
+  {
+   "t": 301.4,
+   "texte": "Vous voyez toute la lignée de vos données, vous vérifiez et suivez chaque étape,"
+  },
+  {
+   "t": 307.56,
+   "texte": "et vous publiez le contenu de confiance pour tous."
+  }
+ ]
+}
