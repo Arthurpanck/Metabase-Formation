@@ -5,495 +5,2394 @@
   {
    "t": 0.0,
    "fin": 7.76,
-   "texte_en": "In this video, I'm going to give you a very high-level overview of the important ways that MetaBase interacts with your database."
+   "texte_en": "In this video, I'm going to give you a very high-level overview of the important ways that MetaBase interacts with your database.",
+   "segment": 1,
+   "texte_en_corrige": "In this video, I'm going to give you a very high-level overview of the important ways that Metabase interacts with your database."
   },
   {
    "t": 9.78,
    "fin": 18.54,
-   "texte_en": "MetaBase is a tool for querying data in a database and visualizing the results, sort of like a visualization layer on top of your database."
+   "texte_en": "MetaBase is a tool for querying data in a database and visualizing the results, sort of like a visualization layer on top of your database.",
+   "segment": 1,
+   "texte_en_corrige": "Metabase is a tool for querying data in a database and visualizing the results, sort of like a visualization layer on top of your database."
   },
   {
    "t": 19.5,
    "fin": 21.4,
-   "texte_en": "You build queries in MetaBase."
+   "texte_en": "You build queries in MetaBase.",
+   "segment": 1,
+   "texte_en_corrige": "You build queries in Metabase."
   },
   {
    "t": 22.14,
    "fin": 26.06,
-   "texte_en": "MetaBase connects to your database and sends the query to the database."
+   "texte_en": "MetaBase connects to your database and sends the query to the database.",
+   "segment": 1,
+   "texte_en_corrige": "Metabase connects to your database and sends the query to the database."
   },
   {
    "t": 27.9,
    "fin": 36.3,
-   "texte_en": "The database executes the query, sends the results back, and then MetaBase builds a charge from the results."
+   "texte_en": "The database executes the query, sends the results back, and then MetaBase builds a charge from the results.",
+   "segment": 1,
+   "texte_en_corrige": "The database executes the query, sends the results back, and then Metabase builds a chart from the results."
   },
   {
    "t": 37.86,
    "fin": 40.7,
-   "texte_en": "Your data always stays in your database."
+   "texte_en": "Your data always stays in your database.",
+   "segment": 1
   },
   {
    "t": 41.22,
    "fin": 43.04,
-   "texte_en": "MetaBase doesn't pull or store it."
+   "texte_en": "MetaBase doesn't pull or store it.",
+   "segment": 1,
+   "texte_en_corrige": "Metabase doesn't pull or store it."
   },
   {
    "t": 43.38,
    "fin": 46.8,
-   "texte_en": "All that MetaBase sees is the query and the results."
+   "texte_en": "All that MetaBase sees is the query and the results.",
+   "segment": 1,
+   "texte_en_corrige": "All that Metabase sees is the query and the results."
   },
   {
    "t": 47.26,
    "fin": 59.6,
-   "texte_en": "There are two ways to build queries in MetaBase, using SQL or if you're connecting to MongoDB query language, and using the graphical query builder."
+   "texte_en": "There are two ways to build queries in MetaBase, using SQL or if you're connecting to MongoDB query language, and using the graphical query builder.",
+   "segment": 1,
+   "texte_en_corrige": "There are two ways to build queries in Metabase, using SQL or if you're connecting to MongoDB query language, and using the graphical query builder."
   },
   {
    "t": 62.38,
    "fin": 66.96,
-   "texte_en": "When you write a query using SQL, MetaBase just sends it to the database."
+   "texte_en": "When you write a query using SQL, MetaBase just sends it to the database.",
+   "segment": 1,
+   "texte_en_corrige": "When you write a query using SQL, Metabase just sends it to the database."
   },
   {
    "t": 68.68,
    "fin": 72.32,
-   "texte_en": "As far as MetaBase is concerned, your SQL query is a black box."
+   "texte_en": "As far as MetaBase is concerned, your SQL query is a black box.",
+   "segment": 2,
+   "texte_en_corrige": "As far as Metabase is concerned, your SQL query is a black box."
   },
   {
    "t": 73.16,
    "fin": 82.18,
-   "texte_en": "MetaBase doesn't parse the SQL code, so it doesn't know which tables you're querying, which columns you're selecting, what aggregations you're using, and so on."
+   "texte_en": "MetaBase doesn't parse the SQL code, so it doesn't know which tables you're querying, which columns you're selecting, what aggregations you're using, and so on.",
+   "segment": 2,
+   "texte_en_corrige": "Metabase doesn't parse the SQL code, so it doesn't know which tables you're querying, which columns you're selecting, what aggregations you're using, and so on."
   },
   {
    "t": 83.24,
    "fin": 88.2,
-   "texte_en": "And because MetaBase doesn't know what's inside your SQL query, it can't do much with the results."
+   "texte_en": "And because MetaBase doesn't know what's inside your SQL query, it can't do much with the results.",
+   "segment": 3,
+   "texte_en_corrige": "And because Metabase doesn't know what's inside your SQL query, it can't do much with the results."
   },
   {
    "t": 88.74,
    "fin": 94.96,
-   "texte_en": "For example, it can't offer you breakouts or drill downs, it can't build automatic charts, and so on."
+   "texte_en": "For example, it can't offer you breakouts or drill downs, it can't build automatic charts, and so on.",
+   "segment": 4
   },
   {
    "t": 96.22,
    "fin": 100.42,
-   "texte_en": "But there is another way to build queries in MetaBase using the query builder."
+   "texte_en": "But there is another way to build queries in MetaBase using the query builder.",
+   "segment": 5,
+   "texte_en_corrige": "But there is another way to build queries in Metabase using the query builder."
   },
   {
    "t": 101.24,
    "fin": 109.2,
-   "texte_en": "In the query builder, you assemble a query from building blocks like tables, columns, joins, filters, summaries."
+   "texte_en": "In the query builder, you assemble a query from building blocks like tables, columns, joins, filters, summaries.",
+   "segment": 5
   },
   {
    "t": 110.5,
    "fin": 125.24,
-   "texte_en": "And because MetaBase knows exactly what's going on inside the query, it can offer you a lot of useful functionality, like if it knows that you're aggregating your data, it can offer you to disaggregate it, so drill down to individual records."
+   "texte_en": "And because MetaBase knows exactly what's going on inside the query, it can offer you a lot of useful functionality, like if it knows that you're aggregating your data, it can offer you to disaggregate it, so drill down to individual records.",
+   "segment": 6,
+   "texte_en_corrige": "And because Metabase knows exactly what's going on inside the query, it can offer you a lot of useful functionality, like if it knows that you're aggregating your data, it can offer you to disaggregate it, so drill down to individual records."
   },
   {
    "t": 125.82,
    "fin": 132.62,
-   "texte_en": "Or if MetaBase knows that you're using a date column in your query, it can give you a calendar widget as a filter."
+   "texte_en": "Or if MetaBase knows that you're using a date column in your query, it can give you a calendar widget as a filter.",
+   "segment": 8,
+   "texte_en_corrige": "Or if Metabase knows that you're using a date column in your query, it can give you a calendar widget as a filter."
   },
   {
    "t": 133.44,
    "fin": 140.38,
-   "texte_en": "Or if MetaBase notices that you are grouping by categorical variable, then it can automatically build a bar chart for you."
+   "texte_en": "Or if MetaBase notices that you are grouping by categorical variable, then it can automatically build a bar chart for you.",
+   "segment": 9,
+   "texte_en_corrige": "Or if Metabase notices that you are grouping by categorical variable, then it can automatically build a bar chart for you."
   },
   {
    "t": 141.66,
    "fin": 151.1,
-   "texte_en": "At the end of the day, all the queries that you build in the step-by-step query builder gets translated to SQL, and you can actually see the SQL that MetaBase generates."
+   "texte_en": "At the end of the day, all the queries that you build in the step-by-step query builder gets translated to SQL, and you can actually see the SQL that MetaBase generates.",
+   "segment": 10,
+   "texte_en_corrige": "At the end of the day, all the queries that you build in the step-by-step query builder gets translated to SQL, and you can actually see the SQL that Metabase generates."
   },
   {
    "t": 151.62,
    "fin": 159.44,
-   "texte_en": "But because MetaBase is aware of everything that's going on in the query, unlike with SQL queries, it enables a lot of MetaBase magic."
+   "texte_en": "But because MetaBase is aware of everything that's going on in the query, unlike with SQL queries, it enables a lot of MetaBase magic.",
+   "segment": 11,
+   "texte_en_corrige": "But because Metabase is aware of everything that's going on in the query, unlike with SQL queries, it enables a lot of Metabase magic."
   },
   {
    "t": 160.92,
    "fin": 172.1,
-   "texte_en": "Now you might ask, but how does MetaBase know when I have a date column or which categories I have in my categorical variable, if MetaBase doesn't store my data?"
+   "texte_en": "Now you might ask, but how does MetaBase know when I have a date column or which categories I have in my categorical variable, if MetaBase doesn't store my data?",
+   "segment": 11,
+   "texte_en_corrige": "Now you might ask, but how does Metabase know when I have a date column or which categories I have in my categorical variable, if Metabase doesn't store my data?"
   },
   {
    "t": 173.72,
    "fin": 175.38,
-   "texte_en": "The answer is syncs and scans."
+   "texte_en": "The answer is syncs and scans.",
+   "segment": 11
   },
   {
    "t": 176.52,
    "fin": 183.36,
-   "texte_en": "Syncs, that's S, Y, and C, are a process of getting the information about the structure of your database."
+   "texte_en": "Syncs, that's S, Y, and C, are a process of getting the information about the structure of your database.",
+   "segment": 11,
+   "texte_en_corrige": "Syncs, that's S, Y, N and C, are a process of getting the information about the structure of your database."
   },
   {
    "t": 183.74,
    "fin": 190.48,
-   "texte_en": "So stuff like what tables are there, what columns are in those tables, and what types are those columns."
+   "texte_en": "So stuff like what tables are there, what columns are in those tables, and what types are those columns.",
+   "segment": 11
   },
   {
    "t": 192.66,
    "fin": 199.24,
-   "texte_en": "Scans take samples from columns to do stuff like pre-populate drop-downs for filter widgets."
+   "texte_en": "Scans take samples from columns to do stuff like pre-populate drop-downs for filter widgets.",
+   "segment": 13
   },
   {
    "t": 200.12,
    "fin": 206.48,
-   "texte_en": "We only take samples of your columns, we don't store the entire column, and you can also disable this process if you'd like."
+   "texte_en": "We only take samples of your columns, we don't store the entire column, and you can also disable this process if you'd like.",
+   "segment": 13
   },
   {
    "t": 207.2,
    "fin": 209.92,
-   "texte_en": "This doesn't happen on every query."
+   "texte_en": "This doesn't happen on every query.",
+   "segment": 13
   },
   {
    "t": 210.64,
    "fin": 216.88,
-   "texte_en": "MetaBase uses those syncs and scans to retrieve the table metadata and store it in the Application Database."
+   "texte_en": "MetaBase uses those syncs and scans to retrieve the table metadata and store it in the Application Database.",
+   "segment": 13,
+   "texte_en_corrige": "Metabase uses those syncs and scans to retrieve the table metadata and store it in the Application Database."
   },
   {
    "t": 223.46,
    "fin": 230.58,
-   "texte_en": "Application Database is a separate database that MetaBase uses to store data about MetaBase."
+   "texte_en": "Application Database is a separate database that MetaBase uses to store data about MetaBase.",
+   "segment": 13,
+   "texte_en_corrige": "Application Database is a separate database that Metabase uses to store data about Metabase."
   },
   {
    "t": 230.98,
    "fin": 239.54,
-   "texte_en": "So stuff like users, settings, queries that you write, dashboards that you build, logs, and metadata about your database."
+   "texte_en": "So stuff like users, settings, queries that you write, dashboards that you build, logs, and metadata about your database.",
+   "segment": 13
   },
   {
    "t": 239.76,
    "fin": 242.08,
-   "texte_en": "So those column types and field values."
+   "texte_en": "So those column types and field values.",
+   "segment": 13
   },
   {
    "t": 243.76,
    "fin": 247.6,
-   "texte_en": "Application Database is separate from the database where your data lives."
+   "texte_en": "Application Database is separate from the database where your data lives.",
+   "segment": 13
   },
   {
    "t": 248.42,
    "fin": 255.12,
-   "texte_en": "If you're on a MetaBase cloud plan, you never have to worry about Application Database, that's something that we handle for you."
+   "texte_en": "If you're on a MetaBase cloud plan, you never have to worry about Application Database, that's something that we handle for you.",
+   "segment": 13,
+   "texte_en_corrige": "If you're on a Metabase cloud plan, you never have to worry about Application Database, that's something that we handle for you."
   },
   {
    "t": 255.5,
    "fin": 263.82,
-   "texte_en": "But if you're self-hosting MetaBase, you need to provision a separate database to serve as MetaBase Application Database, preferably a Postgres database."
+   "texte_en": "But if you're self-hosting MetaBase, you need to provision a separate database to serve as MetaBase Application Database, preferably a Postgres database.",
+   "segment": 13,
+   "texte_en_corrige": "But if you're self-hosting Metabase, you need to provision a separate database to serve as Metabase Application Database, preferably a Postgres database."
   },
   {
    "t": 266.26,
    "fin": 284.68,
-   "texte_en": "So once MetaBase syncs and scans your database and puts the metadata into Application Database, then when you build a question in the Query Builder, MetaBase will know that a column that you told it to use has the type date because that information is stored in the Application Database."
+   "texte_en": "So once MetaBase syncs and scans your database and puts the metadata into Application Database, then when you build a question in the Query Builder, MetaBase will know that a column that you told it to use has the type date because that information is stored in the Application Database.",
+   "segment": 13,
+   "texte_en_corrige": "So once Metabase syncs and scans your database and puts the metadata into Application Database, then when you build a question in the Query Builder, Metabase will know that a column that you told it to use has the type date because that information is stored in the Application Database."
   },
   {
    "t": 285.96,
    "fin": 290.78,
-   "texte_en": "Now imagine if you have a dashboard that a lot of people look at all the time."
+   "texte_en": "Now imagine if you have a dashboard that a lot of people look at all the time.",
+   "segment": 13
   },
   {
    "t": 290.98,
    "fin": 293.1,
-   "texte_en": "For example, a dashboard with company metrics."
+   "texte_en": "For example, a dashboard with company metrics.",
+   "segment": 13
   },
   {
    "t": 293.76,
    "fin": 301.88,
-   "texte_en": "Then every time every user looks at the dashboard, this process of querying, executing, and pulling the result has to happen."
+   "texte_en": "Then every time every user looks at the dashboard, this process of querying, executing, and pulling the result has to happen.",
+   "segment": 13
   },
   {
    "t": 302.8,
    "fin": 307.7,
-   "texte_en": "So you can tell MetaBase that you want to cache the results of frequent queries."
+   "texte_en": "So you can tell MetaBase that you want to cache the results of frequent queries.",
+   "segment": 13,
+   "texte_en_corrige": "So you can tell Metabase that you want to cache the results of frequent queries."
   },
   {
    "t": 308.74,
    "fin": 322.22,
-   "texte_en": "For example, if your data doesn't change much, like let's say you're looking at quarterly metrics for your company, you don't need to do this retrieval process every time you open a dashboard because the results only change once a quarter."
+   "texte_en": "For example, if your data doesn't change much, like let's say you're looking at quarterly metrics for your company, you don't need to do this retrieval process every time you open a dashboard because the results only change once a quarter.",
+   "segment": 13
   },
   {
    "t": 323.6,
    "fin": 332.92,
-   "texte_en": "So if you enable caching, then the query, execute it, and then store the results in the Application Database."
+   "texte_en": "So if you enable caching, then the query, execute it, and then store the results in the Application Database.",
+   "segment": 13
   },
   {
    "t": 335.04,
    "fin": 343.96,
-   "texte_en": "That means when someone executes the cached query, instead of executing in the database, it will just pull the results from the Application Database."
+   "texte_en": "That means when someone executes the cached query, instead of executing in the database, it will just pull the results from the Application Database.",
+   "segment": 13
   },
   {
    "t": 345.76,
    "fin": 348.46,
-   "texte_en": "Now MetaBase only caches the query results."
+   "texte_en": "Now MetaBase only caches the query results.",
+   "segment": 13,
+   "texte_en_corrige": "Now Metabase only caches the query results."
   },
   {
    "t": 348.98,
    "fin": 361.78,
-   "texte_en": "So for example, if your query is computing the number of customers in this quarter, then MetaBase will cache only this number and not the data about the customers that go into computing this number."
+   "texte_en": "So for example, if your query is computing the number of customers in this quarter, then MetaBase will cache only this number and not the data about the customers that go into computing this number.",
+   "segment": 13,
+   "texte_en_corrige": "So for example, if your query is computing the number of customers in this quarter, then Metabase will cache only this number and not the data about the customers that go into computing this number."
   },
   {
    "t": 362.16,
    "fin": 364.68,
-   "texte_en": "Your data always stays in your database."
+   "texte_en": "Your data always stays in your database.",
+   "segment": 13
   },
   {
    "t": 367.5,
    "fin": 371.5,
-   "texte_en": "The final thing I want to talk about is model persistence."
+   "texte_en": "The final thing I want to talk about is model persistence.",
+   "segment": 13
   },
   {
    "t": 373.34,
    "fin": 388.76,
-   "texte_en": "Models are derived data sets in MetaBase, sort of like pre-joined, pre-computed alternative data sources that other people in your organization can use to build the queries instead of building them just based on the database tables."
+   "texte_en": "Models are derived data sets in MetaBase, sort of like pre-joined, pre-computed alternative data sources that other people in your organization can use to build the queries instead of building them just based on the database tables.",
+   "segment": 13,
+   "texte_en_corrige": "Models are derived data sets in Metabase, sort of like pre-joined, pre-computed alternative data sources that other people in your organization can use to build the queries instead of building them just based on the database tables."
   },
   {
    "t": 389.98,
    "fin": 399.64,
-   "texte_en": "So on some databases, you can choose to enable model persistence, in which case the model that you built is persisted in your database as a table."
+   "texte_en": "So on some databases, you can choose to enable model persistence, in which case the model that you built is persisted in your database as a table.",
+   "segment": 15
   },
   {
    "t": 403.02,
    "fin": 415.24,
-   "texte_en": "So whenever someone builds a query based on a model, instead of executing the query for a model every time, it just goes to your database and retrieves the information from the already pre-populated table."
+   "texte_en": "So whenever someone builds a query based on a model, instead of executing the query for a model every time, it just goes to your database and retrieves the information from the already pre-populated table.",
+   "segment": 15
   },
   {
    "t": 416.9,
    "fin": 422.42,
-   "texte_en": "This was a very high level overview of some of the important ways that MetaBase works with your database."
+   "texte_en": "This was a very high level overview of some of the important ways that MetaBase works with your database.",
+   "segment": 15,
+   "texte_en_corrige": "This was a very high level overview of some of the important ways that Metabase works with your database."
   },
   {
    "t": 423.2,
    "fin": 427.78,
-   "texte_en": "If you'd like more details, check out the links in the description for each one of these processes."
+   "texte_en": "If you'd like more details, check out the links in the description for each one of these processes.",
+   "segment": 15
   },
   {
    "t": 429.08,
    "fin": 429.9,
-   "texte_en": "See you next time."
+   "texte_en": "See you next time.",
+   "segment": 15
   }
  ],
  "zooms": [
-  [
-   62.7,
-   62.8,
-   92.5,
-   92.7,
-   null
-  ],
-  [
-   101.3,
-   101.4,
-   115.7,
-   115.8,
-   null
-  ],
-  [
-   118.5,
-   118.6,
-   142.6,
-   142.7,
-   1.0
-  ],
-  [
-   183.7,
-   183.8,
-   190.9,
-   191.0,
-   null
-  ],
-  [
-   373.7,
-   373.8,
-   389.3,
-   389.4,
-   null
-  ],
-  [
-   430.3,
-   430.5,
-   439.2,
-   439.3,
-   null
-  ]
+  {
+   "segment": 2,
+   "entree": [
+    69.7,
+    70.45
+   ],
+   "sortie": null,
+   "facteur": 2.05,
+   "centre": [
+    230,
+    156
+   ],
+   "note": "sur le code SQL (haut gauche de la fenêtre) ; maintenu jusqu'à la coupe 78.93"
+  },
+  {
+   "segment": 4,
+   "entree": null,
+   "sortie": [
+    86.1,
+    87.6
+   ],
+   "facteur": 2.05,
+   "centre": [
+    230,
+    156
+   ],
+   "note": "le passage 4 démarre dans l'état zoomé du passage 2 (mascotte) ; dézoom jusqu'à 1,0"
+  },
+  {
+   "segment": 4,
+   "entree": [
+    87.6,
+    88.9
+   ],
+   "sortie": null,
+   "facteur": 2.0,
+   "centre": [
+    285,
+    934
+   ],
+   "note": "sur le tableau de résultats (bas gauche) ; maintenu jusqu'à 92.57"
+  },
+  {
+   "segment": 6,
+   "entree": [
+    112.8,
+    113.2
+   ],
+   "sortie": null,
+   "facteur": 2.23,
+   "centre": [
+    376,
+    453
+   ],
+   "note": "sur jointure/filtre/summarize ; maintenu jusqu'à 115.43"
+  },
+  {
+   "segment": 8,
+   "entree": [
+    118.6,
+    118.98
+   ],
+   "sortie": [
+    120.45,
+    120.75
+   ],
+   "facteur": 2.21,
+   "centre": [
+    373,
+    778
+   ],
+   "note": "sur Filter/Summarize/Visualize ; entrée immédiate après la coupe"
+  },
+  {
+   "segment": 8,
+   "entree": [
+    121.45,
+    121.98
+   ],
+   "sortie": [
+    123.55,
+    124.0
+   ],
+   "facteur": 1.55,
+   "centre": [
+    296,
+    40
+   ],
+   "note": "sur le tableau de résultats (haut gauche)"
+  },
+  {
+   "segment": 10,
+   "entree": [
+    135.9,
+    136.4
+   ],
+   "sortie": [
+    140.6,
+    141.0
+   ],
+   "facteur": 1.73,
+   "centre": [
+    486,
+    377
+   ],
+   "note": "sur le bloc Summarize"
+  },
+  {
+   "segment": 12,
+   "entree": [
+    184.4,
+    185.05
+   ],
+   "sortie": [
+    190.4,
+    190.7
+   ],
+   "facteur": 1.58,
+   "centre": [
+    1377,
+    312
+   ],
+   "note": "sur la liste des tables / Accounts (haut droit)"
+  },
+  {
+   "segment": 14,
+   "entree": [
+    374.2,
+    374.65
+   ],
+   "sortie": [
+    378.4,
+    378.8
+   ],
+   "facteur": 1.49,
+   "centre": [
+    592,
+    388
+   ],
+   "note": "sur le menu latéral Models puis liste"
+  },
+  {
+   "segment": 14,
+   "entree": [
+    380.0,
+    380.45
+   ],
+   "sortie": [
+    385.15,
+    385.65
+   ],
+   "facteur": 1.49,
+   "centre": [
+    387,
+    285
+   ],
+   "note": "sur le carnet (Filter)"
+  }
  ],
  "centres_fenetre": [
-  null,
-  null,
-  null,
-  null,
-  null,
-  null
+  [
+   0.12,
+   0.144
+  ],
+  [
+   0.12,
+   0.144
+  ],
+  [
+   0.148,
+   0.865
+  ],
+  [
+   0.196,
+   0.419
+  ],
+  [
+   0.194,
+   0.72
+  ],
+  [
+   0.154,
+   0.037
+  ],
+  [
+   0.253,
+   0.349
+  ],
+  [
+   0.717,
+   0.289
+  ],
+  [
+   0.308,
+   0.359
+  ],
+  [
+   0.202,
+   0.264
+  ]
  ],
  "fondus": [
   [
-   0.0,
-   36.4
+   429.97,
+   430.4
   ]
  ],
  "fenetre_ref": [
-  40,
-  12,
-  1844,
-  936
+  155,
+  97,
+  1610,
+  933
  ],
  "changements_ecran": [
-  38.0,
-  41.6,
-  42.2,
-  43.2,
-  44.8,
-  45.8,
-  47.0,
-  52.6,
-  56.8,
-  61.2,
-  79.0,
-  80.4,
-  84.2,
-  102.6,
-  103.6,
-  104.6,
-  105.4,
-  112.8,
-  115.4,
-  118.2,
-  119.0,
-  120.6,
-  126.4,
-  128.2,
-  128.8,
-  131.0,
+  0.27,
+  62.8,
+  78.93,
+  84.1,
+  92.57,
+  101.43,
+  115.43,
+  118.6,
+  126.33,
+  128.87,
   133.8,
-  135.6,
-  140.6,
-  144.6,
-  148.0,
-  148.8,
-  152.2,
-  152.8,
-  153.6,
-  156.2,
-  157.8,
-  160.2,
-  163.6,
-  166.6,
-  170.6,
-  173.8,
-  176.2,
-  177.4,
-  179.2,
-  181.2,
-  182.0,
-  190.4,
-  191.8,
-  196.4,
-  197.4,
-  198.2,
-  200.6,
-  202.6,
+  135.8,
+  142.67,
+  148.47,
+  152.23,
+  160.27,
+  183.8,
+  191.03,
+  197.07,
   203.4,
-  204.2,
-  205.2,
-  206.8,
-  207.8,
-  208.6,
-  210.8,
-  212.8,
-  214.6,
-  220.2,
-  223.2,
-  223.8,
-  225.6,
-  227.2,
-  229.2,
-  230.2,
-  231.6,
-  232.8,
-  234.0,
-  235.0,
-  235.8,
-  237.0,
-  237.8,
-  238.6,
-  239.8,
-  240.8,
-  241.6,
-  243.4,
-  245.0,
-  248.2,
-  251.0,
-  254.0,
-  255.4,
-  260.2,
-  262.2,
-  262.8,
-  270.8,
-  273.0,
-  275.6,
-  277.4,
-  278.2,
-  280.2,
-  280.8,
-  283.6,
-  285.8,
-  288.0,
-  288.6,
-  290.0,
-  291.2,
-  291.8,
-  294.2,
-  295.4,
-  297.4,
-  298.4,
-  300.2,
-  301.0,
+  291.13,
   302.2,
-  302.8,
-  305.6,
-  306.6,
-  309.8,
-  313.6,
-  317.6,
-  318.4,
-  319.0,
-  320.8,
-  321.6,
-  326.8,
-  328.4,
-  333.8,
-  336.6,
-  339.8,
-  341.0,
-  341.8,
-  345.6,
-  348.8,
-  351.4,
-  356.2,
-  359.6,
-  362.8,
-  364.0,
-  372.8,
-  374.4,
-  378.4,
-  385.4,
-  390.0,
-  395.4,
-  397.6,
-  399.8,
-  401.0,
-  403.0,
-  407.4,
-  408.0,
-  408.6,
-  409.4,
-  410.6,
-  412.0,
-  415.0,
-  416.0,
-  417.6,
-  419.2,
-  421.2,
-  423.6,
-  424.4,
-  428.8,
+  373.77,
+  389.4,
   430.0
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 62.8,
+   "type": "survol",
+   "cible": "bouton bleu « + New » (en haut à droite, près de la loupe « Search »)",
+   "ecran": "Accueil « How's it going, Metabot? » (2 lignes de cartes x-ray : A glance at Accounts, A summary of People, A look at Orders, Some insights about Analytic Events, Some insights about Products, A summary of Feedback, A glance at Reviews, A look at Invoices ; « Metabase tips »)",
+   "segment": 2,
+   "note": "le curseur y est déjà à la coupe"
+  },
+  {
+   "t": 62.95,
+   "type": "clic",
+   "cible": "bouton « + New »",
+   "ecran": "Accueil « How's it going, Metabot? » (2 lignes de cartes x-ray : A glance at Accounts, A summary of People, A look at Orders, Some insights about Analytic Events, Some insights about Products, A summary of Feedback, A glance at Reviews, A look at Invoices ; « Metabase tips »)",
+   "segment": 2,
+   "note": "menu : Question, SQL query, Dashboard, Collection, Model, Metric (ouvert à 63.0)"
+  },
+  {
+   "t": 63.3,
+   "type": "survol",
+   "cible": "entrée « SQL query » du menu",
+   "ecran": "Accueil « How's it going, Metabot? » (2 lignes de cartes x-ray : A glance at Accounts, A summary of People, A look at Orders, Some insights about Analytic Events, Some insights about Products, A summary of Feedback, A glance at Reviews, A look at Invoices ; « Metabase tips ») + menu New",
+   "segment": 2
+  },
+  {
+   "t": 63.55,
+   "type": "clic",
+   "cible": "« SQL query »",
+   "ecran": "menu New",
+   "segment": 2
+  },
+  {
+   "t": 63.75,
+   "type": "attente",
+   "cible": "chargement (« Loading… »)",
+   "ecran": "écran blanc + roue",
+   "segment": 2
+  },
+  {
+   "t": 64.0,
+   "type": "attente",
+   "cible": "éditeur SQL vide « New question » / Sample Database ; panneau de droite : 1 model (Orders + People), 8 tables (ACCOUNTS, ANALYTIC_EVENTS, FEEDBACK, INVOICES, ORDERS, PEOPLE, PRODUCTS, REVIEWS)",
+   "ecran": "éditeur SQL",
+   "segment": 2
+  },
+  {
+   "t": 64.25,
+   "type": "saisie",
+   "cible": "éditeur SQL : « SELECT count(*), CATEGORY / FROM PRODUCTS / WHERE created_at > '2024-01-01' / GROUP BY category; » (4 lignes, saisie accélérée, autocomplétion visible 64.5-65.0)",
+   "ecran": "éditeur SQL",
+   "segment": 2,
+   "fin": 66.0
+  },
+  {
+   "t": 66.25,
+   "type": "déplacement",
+   "cible": "le curseur sort de l'éditeur vers la droite (haut)",
+   "ecran": "éditeur SQL",
+   "segment": 2
+  },
+  {
+   "t": 67.0,
+   "type": "survol",
+   "cible": "liste des tables du panneau droit (ANALYTIC_EVENTS puis PRODUCTS vers 67.3)",
+   "ecran": "éditeur SQL",
+   "segment": 2
+  },
+  {
+   "t": 67.75,
+   "type": "survol",
+   "cible": "bouton ▶ bleu « Run query » à droite de l'éditeur ; infobulle « Run query (⌘ + return) » visible 68.0-69.75",
+   "ecran": "éditeur SQL",
+   "segment": 2
+  },
+  {
+   "t": 68.4,
+   "type": "clic",
+   "cible": "bouton ▶ (Run query)",
+   "ecran": "éditeur SQL",
+   "segment": 2
+  },
+  {
+   "t": 68.5,
+   "type": "attente",
+   "cible": "« DOING SCIENCE… » (loader)",
+   "ecran": "résultats en cours",
+   "segment": 2
+  },
+  {
+   "t": 68.75,
+   "type": "résultat",
+   "cible": "tableau : colonnes COUNT(*), CATEGORY ; lignes 12 Doohickey, 21 Gadget, 21 Gizmo, 17 Widget ; pied « Visualization » + « Showing 4 rows »",
+   "ecran": "éditeur + résultats",
+   "segment": 2
+  },
+  {
+   "t": 69.7,
+   "type": "zoom",
+   "cible": "entrée de zoom x2,05 centre (230,156) sur l'éditeur (code lisible)",
+   "ecran": "éditeur zoomé",
+   "segment": 2,
+   "fin": 70.45
+  },
+  {
+   "t": 72.83,
+   "type": "incrustation",
+   "cible": "la mascotte Metabot (écran bleu souriant, ≈475x355 px dans le cadre zoomé, en (210,390)) apparaît en 1 image par-dessus la zone du code ; le code disparaît",
+   "ecran": "éditeur zoomé + robot",
+   "segment": 2,
+   "note": "effet de montage (mascotte = icône de l'accueil Metabase) ; reste jusqu'à la coupe 78.93"
+  },
+  {
+   "t": 84.1,
+   "type": "état",
+   "cible": "même état : zoom x2,05 sur l'éditeur, mascotte visible, curseur absent",
+   "ecran": "éditeur zoomé + robot",
+   "segment": 4
+  },
+  {
+   "t": 86.1,
+   "type": "zoom",
+   "cible": "dézoom progressif jusqu'à la fenêtre entière (1,0) à 87.6 ; on voit le tableau de résultats sous l'éditeur et le panneau de tables à droite",
+   "ecran": "éditeur + résultats",
+   "segment": 4,
+   "fin": 87.6
+  },
+  {
+   "t": 87.6,
+   "type": "zoom",
+   "cible": "zoom x2,0 centre (285,934) sur le tableau de résultats (COUNT(*) / CATEGORY / 12 Doohickey / 21 Gadget / 21 Gizmo / 17 Widget) et le bouton « Visualization » ⚙",
+   "ecran": "résultats",
+   "segment": 4,
+   "fin": 88.9
+  },
+  {
+   "t": 88.0,
+   "type": "survol",
+   "cible": "petit curseur noir en bas (≈(1060,400) dans la fenêtre dézoomée), se déplace vers la droite jusqu'à 88.5 puis sort",
+   "ecran": "résultats",
+   "segment": 4,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 101.5,
+   "type": "état",
+   "cible": "accueil « Good to see you, Metabot » ; curseur sur « + New »",
+   "ecran": "accueil",
+   "segment": 6
+  },
+  {
+   "t": 101.75,
+   "type": "clic",
+   "cible": "« + New » (menu ouvert à 101.75)",
+   "ecran": "accueil",
+   "segment": 6
+  },
+  {
+   "t": 102.3,
+   "type": "clic",
+   "cible": "« Question » du menu New",
+   "ecran": "menu New",
+   "segment": 6,
+   "note": "survol à 102.0, clic ≈102.3"
+  },
+  {
+   "t": 102.5,
+   "type": "modal",
+   "cible": "fenêtre grisée « Pick your starting data » : champ Search, onglets Recents / Tables / Collections ; lignes Products, Orders (« in Sample Database (Public) »)",
+   "ecran": "modal",
+   "segment": 6
+  },
+  {
+   "t": 103.25,
+   "type": "survol",
+   "cible": "ligne « Orders » du modal",
+   "ecran": "modal",
+   "segment": 6
+  },
+  {
+   "t": 103.55,
+   "type": "clic",
+   "cible": "« Orders »",
+   "ecran": "modal",
+   "segment": 6
+  },
+  {
+   "t": 103.75,
+   "type": "état",
+   "cible": "carnet : Data = Orders ; Filter ; Summarize ; boutons Filter / Summarize / Join data / Sort / Row limit / Custom column",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 104.0,
+   "type": "survol",
+   "cible": "petite icône « Join data » sous la case Data (infobulle noire à 104.25)",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 104.4,
+   "type": "clic",
+   "cible": "icône « Join data »",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 104.5,
+   "type": "modal",
+   "cible": "fenêtre « Pick data to join » (Products, Orders)",
+   "ecran": "modal",
+   "segment": 6
+  },
+  {
+   "t": 105.0,
+   "type": "survol",
+   "cible": "ligne « Products »",
+   "ecran": "modal",
+   "segment": 6
+  },
+  {
+   "t": 105.25,
+   "type": "clic",
+   "cible": "« Products »",
+   "ecran": "modal",
+   "segment": 6
+  },
+  {
+   "t": 105.5,
+   "type": "état",
+   "cible": "ligne Join data : Orders ⊕ Products « on » Orders → Product ID = Products → ID (+)",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 106.0,
+   "type": "clic",
+   "cible": "case « Add filters to narrow your answer »",
+   "ecran": "carnet",
+   "segment": 6,
+   "note": "survol 105.75, clic ≈106.0"
+  },
+  {
+   "t": 106.25,
+   "type": "liste",
+   "cible": "menu de colonnes : Orders (ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity), Products ▾, User ▾",
+   "ecran": "carnet + menu",
+   "segment": 6
+  },
+  {
+   "t": 106.5,
+   "type": "survol",
+   "cible": "descente dans la liste jusqu'à « Created At » (surligné violet 106.75-107.0)",
+   "ecran": "menu",
+   "segment": 6
+  },
+  {
+   "t": 107.0,
+   "type": "clic",
+   "cible": "« Created At »",
+   "ecran": "menu",
+   "segment": 6
+  },
+  {
+   "t": 107.25,
+   "type": "liste",
+   "cible": "sous-menu de dates (Today, Yesterday, Previous week, Previous 7 days, Previous 30 days, Previous month, Previous 3 months, Previous 12 months…)",
+   "ecran": "menu",
+   "segment": 6
+  },
+  {
+   "t": 107.5,
+   "type": "clic",
+   "cible": "« Previous 12 months »",
+   "ecran": "menu",
+   "segment": 6,
+   "note": "puce « Created At is in the previous 12 months » visible à 107.75 ; ±0,25 s"
+  },
+  {
+   "t": 108.25,
+   "type": "clic",
+   "cible": "case « Pick a function or metric » (Summarize)",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 109.0,
+   "type": "survol",
+   "cible": "liste « Basic functions » : Count of rows, Sum of…, Average of…, Number of distinct values of…, Cumulative sum of…, Cumulative count of rows, Standard deviation of…, Minimum of…, Maximum of…, Metrics, Custom Expression ; survol de « Count of rows » (surligné vert 109.25-109.5)",
+   "ecran": "menu",
+   "segment": 6
+  },
+  {
+   "t": 109.6,
+   "type": "clic",
+   "cible": "« Count of rows »",
+   "ecran": "menu",
+   "segment": 6,
+   "note": "chip « Count » visible 109.75"
+  },
+  {
+   "t": 110.3,
+   "type": "clic",
+   "cible": "case « Pick a column to group by »",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 110.5,
+   "type": "liste",
+   "cible": "colonnes Orders puis Products : le curseur descend jusqu'à la section Products",
+   "ecran": "menu",
+   "segment": 6
+  },
+  {
+   "t": 111.5,
+   "type": "survol",
+   "cible": "« Category » (surligné vert 111.5)",
+   "ecran": "menu",
+   "segment": 6
+  },
+  {
+   "t": 111.8,
+   "type": "clic",
+   "cible": "« Category » (Products)",
+   "ecran": "menu",
+   "segment": 6,
+   "note": "chip « Products → Category » visible 112.0"
+  },
+  {
+   "t": 112.0,
+   "type": "état",
+   "cible": "carnet complet : Data Orders ; Join Products ; Filter Created At is in the previous 12 months ; Summarize Count by Products → Category ; rangée de boutons Filter/Summarize/Join data/Sort/Row limit/Custom column ; Visualize",
+   "ecran": "carnet",
+   "segment": 6
+  },
+  {
+   "t": 112.8,
+   "type": "zoom",
+   "cible": "zoom x2,23 centre (376,453) sur Join data/Filter/Summarize",
+   "ecran": "carnet zoomé",
+   "segment": 6,
+   "fin": 113.2
+  },
+  {
+   "t": 113.2,
+   "type": "survol",
+   "cible": "curseur main (pointeur) fixe à droite des puces (≈ (1640,700) dans la vue zoomée) jusqu'à la coupe",
+   "ecran": "carnet zoomé",
+   "segment": 6,
+   "note": "statique 113.2-115.43"
+  },
+  {
+   "t": 118.6,
+   "type": "zoom",
+   "cible": "coupe sur le carnet puis zoom x2,21 centre (373,778) en 0,4 s : Filter, Summarize, boutons, Visualize",
+   "ecran": "carnet zoomé",
+   "segment": 8,
+   "fin": 118.98
+  },
+  {
+   "t": 119.0,
+   "type": "survol",
+   "cible": "curseur main en haut à droite de la vue zoomée (≈(1720,15)), statique jusqu'à 120.4",
+   "ecran": "carnet zoomé",
+   "segment": 8
+  },
+  {
+   "t": 120.45,
+   "type": "zoom",
+   "cible": "dézoom jusqu'à 120.75",
+   "ecran": "carnet",
+   "segment": 8
+  },
+  {
+   "t": 120.75,
+   "type": "survol",
+   "cible": "bouton bleu « Visualize » (en bas du carnet, (283,254) dans la vue réduite)",
+   "ecran": "carnet",
+   "segment": 8
+  },
+  {
+   "t": 121.0,
+   "type": "clic",
+   "cible": "« Visualize »",
+   "ecran": "carnet",
+   "segment": 8,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 121.45,
+   "type": "zoom",
+   "cible": "zoom x1,55 centre (296,40) sur le haut gauche ; résultat « Count by Products → Category » : Doohickey 1,251 …, Gadget, Gizmo, Widget (colonne Count)",
+   "ecran": "résultats zoomés",
+   "segment": 8,
+   "fin": 121.98
+  },
+  {
+   "t": 122.0,
+   "type": "survol",
+   "cible": "valeur « 1,251 » de Doohickey (curseur main)",
+   "ecran": "résultats",
+   "segment": 8
+  },
+  {
+   "t": 122.4,
+   "type": "clic",
+   "cible": "« 1,251 »",
+   "ecran": "résultats",
+   "segment": 8,
+   "note": "±0,25 s ; menu contextuel 122.6"
+  },
+  {
+   "t": 122.6,
+   "type": "menu",
+   "cible": "popover : « See these Orders », « Break out by… », « Automatic insights… », « Filter by this value » (< > = ≠)",
+   "ecran": "résultats + popover",
+   "segment": 8
+  },
+  {
+   "t": 123.0,
+   "type": "survol",
+   "cible": "« See these Orders » (surligné bleu à 123.25)",
+   "ecran": "popover",
+   "segment": 8
+  },
+  {
+   "t": 123.5,
+   "type": "clic",
+   "cible": "« See these Orders »",
+   "ecran": "popover",
+   "segment": 8
+  },
+  {
+   "t": 123.55,
+   "type": "zoom",
+   "cible": "dézoom jusqu'à 124.0",
+   "ecran": "résultats",
+   "segment": 8,
+   "fin": 124.0
+  },
+  {
+   "t": 123.75,
+   "type": "attente",
+   "cible": "chargement (« Doing science… »)",
+   "ecran": "—",
+   "segment": 8
+  },
+  {
+   "t": 124.25,
+   "type": "résultat",
+   "cible": "tableau « Sample Database / Orders / Products » : 1,251 lignes (colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity, puis colonnes Products : ID, Ean, Title, Category, Vendor, Price, Rating, Created At) ; curseur main ≈(1807,862) en bas, statique jusqu'à la coupe 126.33",
+   "ecran": "tableau Orders ⊕ Products",
+   "segment": 8
+  },
+  {
+   "t": 135.75,
+   "type": "état",
+   "cible": "nouvelle question sur Products : Data = Products ; Filter « Created At is in the previous 12 months » ; Summarize vides (Pick a function or metric / Pick a column to group by) ; Visualize",
+   "ecran": "carnet",
+   "segment": 10
+  },
+  {
+   "t": 135.9,
+   "type": "zoom",
+   "cible": "zoom x1,73 centre (486,377) sur Summarize",
+   "ecran": "carnet zoomé",
+   "segment": 10,
+   "fin": 136.4
+  },
+  {
+   "t": 136.0,
+   "type": "clic",
+   "cible": "case « Pick a function or metric »",
+   "ecran": "carnet",
+   "segment": 10,
+   "note": "survol 135.8, clic ≈136.1 ; menu ouvert 136.25"
+  },
+  {
+   "t": 136.5,
+   "type": "survol",
+   "cible": "liste des fonctions (Count of rows en haut, Sum of… surligné vert à 136.5, puis retour sur « Count of rows » 137.0-137.25)",
+   "ecran": "menu",
+   "segment": 10
+  },
+  {
+   "t": 137.25,
+   "type": "clic",
+   "cible": "« Count of rows »",
+   "ecran": "menu",
+   "segment": 10
+  },
+  {
+   "t": 137.5,
+   "type": "état",
+   "cible": "chip « Count »",
+   "ecran": "carnet zoomé",
+   "segment": 10
+  },
+  {
+   "t": 138.25,
+   "type": "clic",
+   "cible": "case « Pick a column to group by »",
+   "ecran": "carnet zoomé",
+   "segment": 10,
+   "note": "survol 138.0-138.25 ; liste Products ouverte 138.5 : ID, Ean, Title, Category, Vendor, Price, Rating, Created At"
+  },
+  {
+   "t": 139.0,
+   "type": "survol",
+   "cible": "descente vers « Category » (surligné vert 139.25)",
+   "ecran": "menu",
+   "segment": 10
+  },
+  {
+   "t": 139.4,
+   "type": "clic",
+   "cible": "« Category »",
+   "ecran": "menu",
+   "segment": 10
+  },
+  {
+   "t": 139.75,
+   "type": "survol",
+   "cible": "bouton « Visualize »",
+   "ecran": "carnet zoomé",
+   "segment": 10
+  },
+  {
+   "t": 140.3,
+   "type": "clic",
+   "cible": "« Visualize »",
+   "ecran": "carnet zoomé",
+   "segment": 10,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 140.5,
+   "type": "attente",
+   "cible": "« DOING SCIENCE… »",
+   "ecran": "chargement",
+   "segment": 10
+  },
+  {
+   "t": 140.6,
+   "type": "zoom",
+   "cible": "dézoom jusqu'à 141.0",
+   "ecran": "—",
+   "segment": 10,
+   "fin": 141.0
+  },
+  {
+   "t": 140.75,
+   "type": "résultat",
+   "cible": "diagramme à barres (Count by Category) : 4 barres bleues, la 2e et la 4e les plus hautes ; curseur main en bas à gauche du graphique ; statique jusqu'à 142.67",
+   "ecran": "graphique",
+   "segment": 10
+  },
+  {
+   "t": 183.8,
+   "type": "état",
+   "cible": "page « Databases » : carte « Sample Database » (icône base) et carte « Add a database » ; menu latéral BROWSE > Databases surligné ; curseur sur Sample Database",
+   "ecran": "Databases",
+   "segment": 12
+  },
+  {
+   "t": 184.4,
+   "type": "zoom",
+   "cible": "zoom x1,58 centre (1377,312)",
+   "ecran": "Databases",
+   "segment": 12,
+   "fin": 185.05
+  },
+  {
+   "t": 185.0,
+   "type": "état",
+   "cible": "liste des tables en cartes : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews (fil d'Ariane « DATABASES > SAMPLE DATABASE »)",
+   "ecran": "tables",
+   "segment": 12
+  },
+  {
+   "t": 185.0,
+   "type": "survol",
+   "cible": "carte « Accounts » (curseur main ; infobulle noire 186.25-186.5)",
+   "ecran": "tables",
+   "segment": 12
+  },
+  {
+   "t": 186.6,
+   "type": "clic",
+   "cible": "carte « Accounts »",
+   "ecran": "tables",
+   "segment": 12,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 186.75,
+   "type": "attente",
+   "cible": "« Loading… »",
+   "ecran": "—",
+   "segment": 12
+  },
+  {
+   "t": 187.0,
+   "type": "état",
+   "cible": "page « Accounts » (DATABASES > SAMPLE DATABASE > ACCOUNTS) ; boutons « See this table » et « Edit » ; menu : Details (actif), Fields in this table, Questions about this table, X-ray this table ; texte : « Description : Information on customer accounts registered with Piespace. Each account represents a new organization signing up for on-demand pies. », « Actual name in database : ACCOUNTS », « Why this table is interesting : Is it? We'll let you be the judge of that. », « Things to be aware of about this table : Piespace's business operates with a two week trial period. If you see that « Canceled At » is null then that account is still happily paying for their pies. », « Potentially useful questions : Count of Accounts / See raw data for Accounts »",
+   "ecran": "Accounts > Details",
+   "segment": 12
+  },
+  {
+   "t": 187.5,
+   "type": "survol",
+   "cible": "menu latéral : curseur descend vers « Fields in this table »",
+   "ecran": "Accounts",
+   "segment": 12
+  },
+  {
+   "t": 188.4,
+   "type": "clic",
+   "cible": "« Fields in this table »",
+   "ecran": "Accounts",
+   "segment": 12,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 188.5,
+   "type": "état",
+   "cible": "« Fields in Accounts » : colonnes Field name / Field type / Data type ; lignes ID (Entity Key, type/BigInteger), Email (Email, type/Text), First Name (Entity Name, type/Text), Last Name (Entity Name, type/Text), Plan (Category, type/Text), Source (Source, type/Text), Seats (No field type, type/Integer), Created At (Creation timestamp, type/DateTime), Trial Ends At (No field type, type/DateTime), Canceled At (Cancellation timestamp, type/DateTime), Trial Converted (Category, type/Boolean), Active Subscription (Category, type/Boolean), Legacy Plan (Category, type/Boolean), Latitude (Latitude, type/Float)…",
+   "ecran": "Fields in Accounts",
+   "segment": 12
+  },
+  {
+   "t": 190.4,
+   "type": "zoom",
+   "cible": "dézoom jusqu'à 190.70 ; vue complète avec menu latéral gauche (Home, How to use Metabase, Collections…, Browse…) puis coupe 191.03",
+   "ecran": "Fields in Accounts",
+   "segment": 12,
+   "fin": 190.7
+  },
+  {
+   "t": 373.77,
+   "type": "état",
+   "cible": "accueil « Good to see you, Metabot » ; curseur à gauche du menu latéral",
+   "ecran": "accueil",
+   "segment": 14
+  },
+  {
+   "t": 374.2,
+   "type": "zoom",
+   "cible": "zoom x1,49 centre (592,388)",
+   "ecran": "accueil",
+   "segment": 14,
+   "fin": 374.65
+  },
+  {
+   "t": 374.5,
+   "type": "survol",
+   "cible": "BROWSE > « Models » (menu latéral, surligné à 374.75)",
+   "ecran": "accueil",
+   "segment": 14
+  },
+  {
+   "t": 375.0,
+   "type": "clic",
+   "cible": "« Models »",
+   "ecran": "accueil",
+   "segment": 14,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 375.25,
+   "type": "état",
+   "cible": "page « Models » : colonnes Name / Collection / Description ; une ligne « Orders + People » / Examples / « Sample orders joined with products »",
+   "ecran": "Models",
+   "segment": 14
+  },
+  {
+   "t": 375.5,
+   "type": "survol",
+   "cible": "ligne « Orders + People »",
+   "ecran": "Models",
+   "segment": 14
+  },
+  {
+   "t": 376.9,
+   "type": "clic",
+   "cible": "« Orders + People »",
+   "ecran": "Models",
+   "segment": 14,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 377.25,
+   "type": "attente",
+   "cible": "« DOING SCIENCE… »",
+   "ecran": "—",
+   "segment": 14
+  },
+  {
+   "t": 377.5,
+   "type": "résultat",
+   "cible": "tableau du modèle (colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity, puis colonnes de People) ; curseur main près de la barre d'outils à droite",
+   "ecran": "tableau modèle",
+   "segment": 14
+  },
+  {
+   "t": 378.4,
+   "type": "zoom",
+   "cible": "dézoom jusqu'à 378.8",
+   "ecran": "tableau",
+   "segment": 14,
+   "fin": 378.8
+  },
+  {
+   "t": 379.5,
+   "type": "clic",
+   "cible": "icône éditeur (notebook) en haut à droite de la barre d'outils",
+   "ecran": "tableau",
+   "segment": 14,
+   "note": "curseur en haut à droite 379.25-379.75 ; carnet affiché à 379.75"
+  },
+  {
+   "t": 379.75,
+   "type": "état",
+   "cible": "carnet : Data = Orders + People ; boutons Filter / Summarize / Join data / Custom column / Sort / Row limit ; Visualize",
+   "ecran": "carnet",
+   "segment": 14
+  },
+  {
+   "t": 380.0,
+   "type": "zoom",
+   "cible": "zoom x1,49 centre (387,285)",
+   "ecran": "carnet",
+   "segment": 14,
+   "fin": 380.45
+  },
+  {
+   "t": 380.25,
+   "type": "survol",
+   "cible": "curseur de la droite vers les boutons (Filter en premier à gauche), atteint « Filter » à 381.25",
+   "ecran": "carnet",
+   "segment": 14
+  },
+  {
+   "t": 381.5,
+   "type": "clic",
+   "cible": "bouton « Filter »",
+   "ecran": "carnet",
+   "segment": 14,
+   "note": "±0,25 s ; case « Add filters to narrow your answer » à 382.0"
+  },
+  {
+   "t": 382.25,
+   "type": "liste",
+   "cible": "menu colonnes « Orders + People » : ID, User ID, Product ID, Subtotal, Tax, Total, Discount… (le curseur est sur la case filtre à 382.25-382.75)",
+   "ecran": "menu",
+   "segment": 14
+  },
+  {
+   "t": 382.75,
+   "type": "survol",
+   "cible": "descente dans la liste ; « Created At » surligné en violet à 383.25-383.5",
+   "ecran": "menu",
+   "segment": 14
+  },
+  {
+   "t": 383.6,
+   "type": "clic",
+   "cible": "« Created At »",
+   "ecran": "menu",
+   "segment": 14,
+   "note": "±0,25 s"
+  },
+  {
+   "t": 384.0,
+   "type": "liste",
+   "cible": "sous-menu « < Created At » : Today, Yesterday, Previous week, Previous 7 days, Previous 30 days, Previous month, Previous 3 months…",
+   "ecran": "menu",
+   "segment": 14
+  },
+  {
+   "t": 384.8,
+   "type": "clic",
+   "cible": "« Previous 12 months » (hors de la liste visible : défilement non vu)",
+   "ecran": "menu",
+   "segment": 14,
+   "note": "incertain ±0,5 s ; puce « Created At is in the previous 12 months » à 385.5"
+  },
+  {
+   "t": 385.15,
+   "type": "zoom",
+   "cible": "dézoom jusqu'à 385.65",
+   "ecran": "carnet",
+   "segment": 14,
+   "fin": 385.65
+  },
+  {
+   "t": 385.65,
+   "type": "état",
+   "cible": "carnet : Data Orders + People ; Filter chip ; boutons Summarize / Sort / Row limit ; Visualize ; curseur flèche en bas à gauche (≈(230,1400) dans la vue), statique jusqu'à la coupe 389.4",
+   "ecran": "carnet",
+   "segment": 14
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "segments": [
+  {
+   "id": 1,
+   "debut": 0.0,
+   "fin": 62.8,
+   "type": "schema",
+   "description": "Présentatrice face caméra devant le tableau lumineux ; schéma initial (METABASE + graphique, Your DB) puis dessin de Query, Results, SQL, QB.",
+   "transition_fin": "coupe franche vers Metabase à 62.80",
+   "_note": "Sauts de plan de la présentatrice (schéma intact) à 0.27 et 160.27."
+  },
+  {
+   "id": 2,
+   "debut": 62.8,
+   "fin": 78.93,
+   "type": "metabase",
+   "description": "Écran Metabase plein cadre : accueil, + New > SQL query, saisie d'une requête SQL, exécution, résultats ; zoom x2,05 sur le code (69.7-70.45) ; remplacement du code par la mascotte Metabot à 72.83 (la requête est une « boîte noire »).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 3,
+   "debut": 78.93,
+   "fin": 84.1,
+   "type": "schema",
+   "description": "Retour présentatrice, schéma inchangé.",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 4,
+   "debut": 84.1,
+   "fin": 92.57,
+   "type": "metabase",
+   "description": "Suite du même écran, même état zoomé x2,05 sur la mascotte (84.1-86.1), dézoom (86.1-87.6), zoom x2,0 sur le tableau de résultats en bas à gauche (87.6-88.9).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 5,
+   "debut": 92.57,
+   "fin": 101.43,
+   "type": "schema",
+   "description": "Présentatrice + schéma inchangé.",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 6,
+   "debut": 101.43,
+   "fin": 115.43,
+   "type": "metabase",
+   "description": "Accueil > + New > Question > « Pick your starting data » (Orders) > jointure Products > filtre Created At previous 12 months > Summarize Count par Products → Category ; zoom x2,23 (112.8-113.2).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 7,
+   "debut": 115.43,
+   "fin": 118.6,
+   "type": "schema",
+   "description": "Présentatrice + schéma inchangé.",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 8,
+   "debut": 118.6,
+   "fin": 126.33,
+   "type": "metabase",
+   "description": "Carnet zoomé x2,2, Visualize, tableau Count by Products → Category, clic sur 1,251 > « See these Orders » > tableau des commandes jointes (124.25).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 9,
+   "debut": 126.33,
+   "fin": 135.8,
+   "type": "schema",
+   "description": "Présentatrice + schéma inchangé ; incrustation Metabase (calendrier de filtre) 128.87-133.80.",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 10,
+   "debut": 135.8,
+   "fin": 142.67,
+   "type": "metabase",
+   "description": "Nouvelle question sur Products : Summarize Count by Category > Visualize > diagramme à 4 barres ; zoom x1,73 (135.9-140.6).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 11,
+   "debut": 142.67,
+   "fin": 183.8,
+   "type": "schema",
+   "description": "Présentatrice + schéma ; « & » dessiné à 147.0-147.75 ; incrustation Metabase (View SQL) 148.47-152.23 ; saut de plan présentatrice à 160.27.",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 12,
+   "debut": 183.8,
+   "fin": 191.03,
+   "type": "metabase",
+   "description": "Databases > Sample Database (tables) > Accounts (Details) > « Fields in this table » ; zoom x1,58 (184.4-190.4).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 13,
+   "debut": 191.03,
+   "fin": 373.77,
+   "type": "schema",
+   "description": "Présentatrice + schéma ; ajout App DB, flèche Your DB → App DB, META DATA (217.5-223.1), flèche App DB → QB & SQL (282.9-283.5), CACHE (331.0-333.6) ; incrustations filtre Gadget/Gizmo 197.07-203.40 et miniature de tableau de bord 291.13-302.20.",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 14,
+   "debut": 373.77,
+   "fin": 389.4,
+   "type": "metabase",
+   "description": "Accueil > Models > modèle « Orders + People » > tableau > éditeur (notebook) > Filter > Created At > Previous 12 months ; deux zooms x1,49 (374.2-378.8 puis 380.0-385.65).",
+   "transition_fin": "coupe franche"
+  },
+  {
+   "id": 15,
+   "debut": 389.4,
+   "fin": 430.0,
+   "type": "schema",
+   "description": "Présentatrice + schéma complet ; flèche rose + MODELS dessinés à 400.1-403.0.",
+   "transition_fin": "ouverture de la carte de fin en zoom-pop (429.97-430.40)"
+  },
+  {
+   "id": 16,
+   "debut": 430.0,
+   "fin": 439.37,
+   "type": "carte_fin",
+   "description": "Carte de fin « Subscribe » sur fond bleu ciel : nuages, disque, deux rectangles (suggestions de vidéos).",
+   "transition_fin": "fin de vidéo"
+  }
+ ],
+ "_mesure_coupes": "Coupes mesurées à 30 i/s (différence d'images consécutives) : toutes franches (1 image, ±0,033 s) ; seule la carte de fin a une entrée progressive (zoom-pop 0,43 s). Les incrustations apparaissent/disparaissent aussi en 1 image.",
+ "phrases_note": "texte_en_corrige : « MetaBase » → « Metabase » (graphie officielle) ; « charge » → « chart » (phrase 27.9) ; « S, Y, and C » → épellation S-Y-N-C (Whisper a perdu le N). Aucun nombre dans la voix ; Postgres, MongoDB, Application Database corrects.",
+ "_changements_ecran_note": "Remplace la liste auto (160 valeurs parasites dues à la face cam) : coupes de segments + incrustations + sauts de plan présentatrice.",
+ "_fenetre_ref_note": "Fenêtre Metabase au repos (dézoomée) dans le cadre 1920x1080, ombre comprise : x 153..1767, y 96..1032 (mesure à 30 i/s sur 12 instants, ±3 px), identique pour tous les passages plein cadre.",
+ "fond_metabase": {
+  "hex": "#ECF5FA",
+  "uni": "quasi : léger halo vert pâle (≈#ECF6F1) sur les bords de certaines images, pas de dégradé marqué"
+ },
+ "_zooms_note": "Mesurés par SIFT image à image (8 i/s, transformation cumulée). Format : entree=[début, fin], sortie=[début, fin] ; courbe ease-out (80 % de la variation en ≈0,25 s). centre = point fixe du zoom (px du cadre 1920x1080), facteurs ±5 %. detecter_zooms.py est INUTILISABLE ici (fenêtre sur fond clair alternant avec la face cam : ses 6 plages ne marquent que les alternances noir/clair, facteurs None).",
+ "schema": {
+  "_doc": "Éléments dessinés, dans l'ordre. debut_trace/fin_trace : instants relevés à 4 i/s sur planches de crops (±0,25 s) ; None = présent dès 0.0. boite_px = [x,y,l,h] dans l'image 1920x1080 de la VIDÉO (planche finale 410-429 s). Dessin cumulatif : AUCUN élément n'est effacé ; la présentatrice l'occulte parfois (bras/tête) mais il reste.",
+  "cadre": "la vidéo est un plan fixe ; le tableau couvre le cadre, bandes noires 0-40 px à gauche et 10 px en haut ; perche verticale du décor à x≈1850-1890. Le schéma occupe la moitié droite (x>820). Les traits sont des feutres lumineux (blanc crème avec halo).",
+  "elements": [
+   {
+    "id": "e01",
+    "texte_en": "METABASE",
+    "type": "texte (M grande + ETABASE petites capitales)",
+    "boite_px": [
+     1345,
+     12,
+     395,
+     108
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": null,
+    "fin_trace": null,
+    "note": "présent dès 0.0, aucun tracé vu",
+    "present_au_debut_du_passage_schema_1": true
+   },
+   {
+    "id": "e02",
+    "texte_en": "(axes du graphique)",
+    "type": "forme : axe vertical avec pointe + axe horizontal avec pointe",
+    "boite_px": [
+     1352,
+     150,
+     285,
+     228
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": null,
+    "fin_trace": null,
+    "note": "présent dès 0.0 ; axe vertical x≈1365 (y 155-365), horizontal y≈365 (x 1365-1630)",
+    "present_au_debut_du_passage_schema_1": true
+   },
+   {
+    "id": "e03",
+    "texte_en": "(courbe en zigzag montante)",
+    "type": "forme : flèche en éclair montante",
+    "boite_px": [
+     1400,
+     180,
+     190,
+     125
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": null,
+    "fin_trace": null,
+    "note": "présent dès 0.0 ; départ bas-gauche (1405,300), pointe haut-droite (1590,185)",
+    "present_au_debut_du_passage_schema_1": true
+   },
+   {
+    "id": "e04",
+    "texte_en": "(cylindre de base de données « Your DB »)",
+    "type": "forme : cylindre à 3 étages (2 bandes)",
+    "boite_px": [
+     1352,
+     760,
+     230,
+     315
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": null,
+    "fin_trace": null,
+    "note": "présent dès 0.0 ; rogné par le bas du cadre",
+    "present_au_debut_du_passage_schema_1": true
+   },
+   {
+    "id": "e05",
+    "texte_en": "Your DB",
+    "type": "texte (2 lignes : Your / DB)",
+    "boite_px": [
+     1620,
+     850,
+     160,
+     170
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": null,
+    "fin_trace": null,
+    "note": "présent dès 0.0",
+    "present_au_debut_du_passage_schema_1": true
+   },
+   {
+    "id": "e06",
+    "texte_en": "(flèche courbe « Query »)",
+    "type": "flèche courbe (parenthèse ouvrante)",
+    "boite_px": [
+     1318,
+     392,
+     70,
+     355
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 24.6,
+    "fin_trace": 26.2,
+    "sens": "de METABASE/graphique (haut, ≈(1355,395)) vers Your DB (bas, pointe ≈(1370,740) vers le bas)",
+    "note": "tracé d'un seul geste haut→bas",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e07",
+    "texte_en": "Query",
+    "type": "texte",
+    "boite_px": [
+     1150,
+     515,
+     155,
+     100
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 26.6,
+    "fin_trace": 27.9,
+    "note": "à gauche de la flèche e06 ; le y descend en boucle",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e08",
+    "texte_en": "(flèche courbe « Results »)",
+    "type": "flèche courbe (parenthèse fermante)",
+    "boite_px": [
+     1580,
+     403,
+     100,
+     395
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": 31.25,
+    "fin_trace": 32.3,
+    "sens": "de Your DB (bas, ≈(1580,790)) vers le graphique (haut, pointe ≈(1635,410), double trait de pointe)",
+    "note": "tracé bas→haut",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e09",
+    "texte_en": "Results",
+    "type": "texte",
+    "boite_px": [
+     1470,
+     560,
+     175,
+     60
+    ],
+    "couleur": "blanc crème légèrement chaud #ECE6D6",
+    "debut_trace": 32.3,
+    "fin_trace": 33.4,
+    "note": "« Re sults » avec espace entre e et s",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e10",
+    "texte_en": "SQL",
+    "type": "texte",
+    "boite_px": [
+     1213,
+     288,
+     112,
+     50
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 51.5,
+    "fin_trace": 52.5,
+    "note": "à gauche de l'axe vertical du graphique",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e11",
+    "texte_en": "QB",
+    "type": "texte",
+    "boite_px": [
+     1228,
+     200,
+     102,
+     62
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 59.9,
+    "fin_trace": 61.0,
+    "note": "au-dessus de SQL ; ensemble « QB / SQL »",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e12",
+    "texte_en": "& (esperluette stylisée, petit 6 couché)",
+    "type": "symbole",
+    "boite_px": [
+     1203,
+     250,
+     28,
+     40
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 147.0,
+    "fin_trace": 147.75,
+    "note": "entre QB et SQL, à gauche ; transforme « QB / SQL » en « QB & SQL » ; très petit",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e13",
+    "texte_en": "(cylindre « App DB »)",
+    "type": "forme : cylindre simple (1 bande)",
+    "boite_px": [
+     872,
+     178,
+     125,
+     135
+    ],
+    "couleur": "cyan pâle #A9D2DB",
+    "debut_trace": 217.5,
+    "fin_trace": 219.0,
+    "note": "montants gauche/droit 217.5-218.0, ellipses 218.2-219.0",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e14",
+    "texte_en": "App DB",
+    "type": "texte",
+    "boite_px": [
+     865,
+     80,
+     235,
+     65
+    ],
+    "couleur": "cyan pâle #A9D2DB",
+    "debut_trace": 219.0,
+    "fin_trace": 220.3,
+    "note": "au-dessus du cylindre e13 ; « App » puis « DB »",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e15",
+    "texte_en": "(flèche courbe Your DB → App DB)",
+    "type": "flèche courbe (arc concave vers le bas-gauche)",
+    "boite_px": [
+     922,
+     328,
+     392,
+     590
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 220.25,
+    "fin_trace": 220.75,
+    "sens": "de Your DB (bas-droite, départ ≈(1310,908) à gauche du cylindre) vers App DB (haut-gauche, pointe ≈(930,335) sous le cylindre e13)",
+    "note": "geste très rapide (≈0,3 s) ; la flèche passe à gauche de « Query »/« Results »",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e16",
+    "texte_en": "META DATA",
+    "type": "texte (2 lignes : META / DATA)",
+    "boite_px": [
+     828,
+     625,
+     235,
+     110
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 221.0,
+    "fin_trace": 223.1,
+    "note": "« META » 221.0-221.8 ; « DATA » 221.9-223.1 ; posé le long de la flèche e15",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e17",
+    "texte_en": "(flèche App DB → QB & SQL)",
+    "type": "flèche droite horizontale, pointe ouverte",
+    "boite_px": [
+     1010,
+     198,
+     180,
+     50
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 282.9,
+    "fin_trace": 283.5,
+    "sens": "de gauche (App DB, ≈(1010,215)) vers la droite (QB & SQL, pointe ≈(1185,230))",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e18",
+    "texte_en": "CACHE",
+    "type": "texte (C A C H E, C majuscule + « ache »)",
+    "boite_px": [
+     885,
+     775,
+     265,
+     90
+    ],
+    "couleur": "blanc crème #ECE6E0 (halo lumineux)",
+    "debut_trace": 331.0,
+    "fin_trace": 333.6,
+    "note": "écrit en 2,6 s ; sous META DATA, à gauche de Your DB",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e19",
+    "texte_en": "(flèche courbe rose, Models)",
+    "type": "flèche courbe (arc convexe vers la droite)",
+    "boite_px": [
+     1672,
+     290,
+     135,
+     545
+    ],
+    "couleur": "rose #F0A5B8",
+    "debut_trace": 400.1,
+    "fin_trace": 401.2,
+    "sens": "de METABASE/graphique (haut, ≈(1678,295)) vers Your DB (bas, pointe ≈(1690,815))",
+    "note": "tracé haut→bas à droite de « Results »",
+    "present_au_debut_du_passage_schema_1": false
+   },
+   {
+    "id": "e20",
+    "texte_en": "MODELS (visible : « MODEL », le S est hors champ/masqué par le bord)",
+    "type": "texte rose",
+    "boite_px": [
+     1688,
+     230,
+     200,
+     60
+    ],
+    "couleur": "rose #F0A5B8",
+    "debut_trace": 401.4,
+    "fin_trace": 403.0,
+    "note": "écrit jusqu'au bord droit (x≈1885) ; le stylo sort du cadre à 402.75 ; « L » tronqué par la perche verticale du décor (x≈1850-1890)",
+    "present_au_debut_du_passage_schema_1": false
+   }
+  ],
+  "presents_au_debut_de_chaque_passage_schema": {
+   "1": {
+    "debut": 0.0,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "3": {
+    "debut": 78.93,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "5": {
+    "debut": 92.57,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "7": {
+    "debut": 115.43,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "9": {
+    "debut": 126.33,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "11": {
+    "debut": 142.67,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "13": {
+    "debut": 191.03,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11",
+     "e12"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   },
+   "15": {
+    "debut": 389.4,
+    "elements": [
+     "e01",
+     "e02",
+     "e03",
+     "e04",
+     "e05",
+     "e06",
+     "e07",
+     "e08",
+     "e09",
+     "e10",
+     "e11",
+     "e12",
+     "e13",
+     "e14",
+     "e15",
+     "e16",
+     "e17",
+     "e18"
+    ],
+    "en_cours_de_trace_a_la_coupe": []
+   }
+  },
+  "ordre_de_dessin": [
+   "e01",
+   "e02",
+   "e03",
+   "e04",
+   "e05",
+   "e06",
+   "e07",
+   "e08",
+   "e09",
+   "e10",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15",
+   "e16",
+   "e17",
+   "e18",
+   "e19",
+   "e20"
+  ],
+  "couleurs_feutre": "Capuchon vert (0-36 s), puis noir, cyan/teal (≈2:40-6:20), rouge/rose (6:38+) : l'encre est blanc crème sauf App DB (cyan pâle) et la flèche + MODELS (rose). Les éléments de départ (METABASE, graphique, Your DB, Results) sont un peu plus chauds/crème que Query/SQL/QB/META DATA/CACHE (blanc neutre) : différence faible.",
+  "elements_effaces": "aucun",
+  "pointages_presentatrice": [
+   {
+    "t": 16.0,
+    "element": "e02/e03 (graphique)",
+    "note": "paume ouverte sur le graphique, « visualization layer on top of your database » ; ±0,75 s (relevé 2 s)"
+   },
+   {
+    "t": 18.0,
+    "element": "zone entre graphique et e04 (Your DB)",
+    "note": "avant-bras horizontal du graphique vers la base"
+   },
+   {
+    "t": 34.0,
+    "element": "e02/e03 (graphique)",
+    "note": "main au-dessus du graphique : « builds a chart from the results »"
+   },
+   {
+    "t": 36.0,
+    "element": "e08 (Results)",
+    "note": "main sur la flèche Results/graphique"
+   },
+   {
+    "t": 38.0,
+    "element": "e04 (Your DB)",
+    "note": "main vers le haut du cylindre : « Your data always stays in your database »"
+   },
+   {
+    "t": 40.0,
+    "element": "e04 (Your DB)",
+    "note": "main balaie le cylindre"
+   },
+   {
+    "t": 42.0,
+    "element": "e02 (graphique)",
+    "note": "main sur le graphique : « doesn't pull or store it »"
+   },
+   {
+    "t": 46.0,
+    "element": "e06+e08 (Query et Results)",
+    "note": "deux mains encadrent Query/Results : « all that Metabase sees is the query and the results »"
+   },
+   {
+    "t": 50.0,
+    "element": "e07 (Query)",
+    "note": "le stylo touche « Query » juste avant d'écrire SQL"
+   },
+   {
+    "t": 234.0,
+    "element": "e16 (META DATA)",
+    "note": "main sur META DATA : « metadata about your database »"
+   },
+   {
+    "t": 236.0,
+    "element": "e04 (pied de la flèche e15, Your DB)",
+    "note": "main balaie la base"
+   },
+   {
+    "t": 246.0,
+    "element": "e15 (flèche Your DB → App DB)",
+    "note": "paume à plat sur la flèche : « separate from the database where your data lives »"
+   },
+   {
+    "t": 266.0,
+    "element": "e16 (META DATA)",
+    "note": "stylo sur « DATA » : « puts the metadata into Application Database »"
+   },
+   {
+    "t": 274.0,
+    "element": "e10/e11 (QB & SQL)",
+    "note": "main levée sur QB/graphique : « build a question in the Query Builder »"
+   },
+   {
+    "t": 326.0,
+    "element": "e17 (flèche App DB → QB & SQL) / QB",
+    "note": "main sur la flèche : « if you enable caching »"
+   },
+   {
+    "t": 328.0,
+    "element": "e04 (Your DB)",
+    "note": "main sur le haut du cylindre : « execute it »"
+   },
+   {
+    "t": 336.0,
+    "element": "e02 (graphique)",
+    "note": "main ouverte sur le graphique/QB"
+   },
+   {
+    "t": 340.0,
+    "element": "e06 (Query)",
+    "note": "main balaie Query : « executes in the database »"
+   },
+   {
+    "t": 410.0,
+    "element": "e04 (Your DB)",
+    "note": "main à plat sur la base : « goes to your database and retrieves… »"
+   },
+   {
+    "t": 412.0,
+    "element": "e04 (Your DB)",
+    "note": "idem"
+   }
+  ],
+  "_pointages_note": "Relevé sur planches 2 s : instants ±1 s ; seuls ceux-ci sont nets, les autres gestes sont des mouvements d'illustration sans cible. 428.0 : pouces levés (fin) sans cible."
+ },
+ "incrustations": [
+  {
+   "id": "inc1",
+   "debut": 128.87,
+   "fin": 133.8,
+   "segment_hote": 9,
+   "boite_px": [
+    1166,
+    0,
+    739,
+    603
+   ],
+   "entree": "apparition en 1 image",
+   "contenu": "recadrage de la fenêtre Metabase (question « Count by Products → Category ») : étapes Data Orders, Join data Orders ⊕ Products, Filter « Created At is Mar 2 – Apr 1, 2025 » ; le sélecteur de dates s'ouvre vers 129.5 (onglets Between / Before / On / After, mois March 2025 et April 2025) ; clics sur les jours (≈130.5 survol, 131.2 clic 2 mars, 132.5-133.5 choix de la date de fin) ; voix : « calendar widget as a filter » (125.8-132.6).",
+   "fond": "blanc (UI claire) sur le tableau noir"
+  },
+  {
+   "id": "inc2",
+   "debut": 148.47,
+   "fin": 152.23,
+   "segment_hote": 11,
+   "boite_px": [
+    1088,
+    0,
+    792,
+    704
+   ],
+   "entree": "apparition en 1 image",
+   "contenu": "recadrage Metabase : carnet (barres Data/Filter/Summarize vides) ; le curseur va sur « View SQL » (haut droite ; survol 149.0, clic ≈149.3) ; le panneau « SQL for this question » s'ouvre (149.5) avec la requête générée (SELECT … FROM \"PUBLIC\".\"PRODUCTS\" … GROUP BY …, lisible seulement en gros plan : texte illisible à cette échelle) ; réduction du contenu vers 150.75.",
+   "fond": "blanc"
+  },
+  {
+   "id": "inc3",
+   "debut": 197.07,
+   "fin": 203.4,
+   "segment_hote": 13,
+   "boite_px": [
+    1161,
+    0,
+    759,
+    762
+   ],
+   "entree": "apparition en 1 image",
+   "contenu": "recadrage Metabase : question « Count by Created At: Month », sous-titre « Sample Database / Orders », puce de filtre « Product → Category is Gadget ×» ; le curseur (main) est déjà sur la puce (197.0-198.1), clic ≈198.1 → fenêtre « < Product → Category » « Is ▾ », champ « Search the list », cases « Select all » (partiel), ☑ Gadget, ☐ Doohickey, ☐ Gizmo, (Widget coupé), bouton « Update filter » ; curseur descend (198.75 → 199.75) jusqu'à Gizmo, clic ≈200.0 : ☑ Gizmo ; ensuite statique jusqu'à 203.40 ; en fond un graphique en ligne (axe Count : 60, 90, 120, 150, 180).",
+   "fond": "blanc"
+  },
+  {
+   "id": "inc4",
+   "debut": 291.13,
+   "fin": 302.2,
+   "segment_hote": 13,
+   "boite_px": [
+    0,
+    0,
+    555,
+    436
+   ],
+   "entree": "apparition en 1 image (1re image 291.0 noire ; contenu à 291.25)",
+   "contenu": "capture STATIQUE d'un tableau de bord Metabase « Quarterly KPIs » (miniature) : rangée de filtres (Date Range, Date Grouping, Product Category, Vendor), graphique barres+ligne « Revenue and orders over time » (barres violettes, ligne verte), grand nombre « 141,761.54 » (Q1 2025, variation vs trimestre précédent), barre de progression verte « Revenue goal for this quarter » (objectif 150,000), anneau « Total orders by product category » (16,766 total ; Doohickey 22 %, Gadget 26 %, Gizmo 26 %, Widget 27 %), barres empilées « Revenue by product category » (4 mois). Aucune animation.",
+   "fond": "blanc"
+  }
+ ],
+ "incrustations_note": "Boîtes mesurées à 10 i/s (±10 px). Les incrustations couvrent le haut du tableau (inc1 et inc3 : à droite sur METABASE/graphique ; inc2 : droite ; inc4 : coin haut-gauche sur App DB) sans que le dessin en dessous soit modifié. Pendant inc1/inc2/inc3 la présentatrice parle devant l'incrustation (bras et tête visibles devant/à côté).",
+ "actions_note": "Instants relevés à 4 i/s (±0,25 s ; « clic ≈ » = instant déduit du changement d'écran suivant, ±0,25 s). Les coordonnées de curseur sont indicatives. Les passages en incrustation sont décrits dans incrustations[].",
+ "passages_metabase": [
+  {
+   "segment": 2,
+   "debut": 62.8,
+   "fin": 78.93,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "Accueil « How's it going, Metabot? » (sidebar : Home, How to use Metabase, COLLECTIONS : Our analytics / Your personal collection / Examples / Usage analytics ; BROWSE : Models / Databases / Metrics ; Trash ; « + Add database »), curseur sur « + New ».",
+   "donnees": "Sample Database (Metabase) ; langue de l'interface : anglais",
+   "sql": "SELECT count(*), CATEGORY\nFROM PRODUCTS\nWHERE created_at > '2024-01-01'\nGROUP BY category;",
+   "resultat_attendu": "4 lignes : 12 Doohickey, 21 Gadget, 21 Gizmo, 17 Widget (les nombres dépendent du jeu de données d'exemple ; ils sont ceux de la vidéo)",
+   "zooms": "x2,05 centre (230,156) à 69.70-70.45",
+   "particularite": "mascotte Metabot posée sur le code à 72.83 (effet de montage, absent de l'UI)"
+  },
+  {
+   "segment": 4,
+   "debut": 84.1,
+   "fin": 92.57,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "même éditeur SQL qu'à 78.9, zoomé x2,05, mascotte visible, requête déjà exécutée (résultats sous l'éditeur)",
+   "donnees": "idem",
+   "sql": "(idem, masquée par la mascotte)",
+   "zooms": "dézoom 86.1-87.6 ; zoom x2,0 centre (285,934) 87.6-88.9",
+   "particularite": "à 87.0-88.0 on voit la fenêtre entière avec l'éditeur, le panneau de tables à droite et le tableau de résultats"
+  },
+  {
+   "segment": 6,
+   "debut": 101.43,
+   "fin": 115.43,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "Accueil « Good to see you, Metabot » avec menu « + New » ouvert à 101.75",
+   "donnees": "Sample Database : tables Orders, Products ; filtre « Created At is in the previous 12 months »",
+   "sql": null,
+   "zooms": "x2,23 centre (376,453) à 112.8-113.2",
+   "particularite": "modal grisé « Pick your starting data » puis « Pick data to join » (fond de la fenêtre assombri en gris #8B8F95, modal blanc)"
+  },
+  {
+   "segment": 8,
+   "debut": 118.6,
+   "fin": 126.33,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "carnet de 112.0 (Orders ⊕ Products, filtre 12 months, Count by Products → Category) à l'échelle 1,0 sur la 1re image, puis zoom immédiat",
+   "donnees": "résultats : Doohickey 1,251 (valeur lue à l'image 122.0 ; les autres valeurs ne sont pas lisibles à 4 i/s)",
+   "sql": null,
+   "zooms": "x2,21 (118.6-118.98 / 120.45-120.75) ; x1,55 (121.45-121.98 / 123.55-124.0)",
+   "particularite": "drill-through « See these Orders » (menu contextuel sur une valeur)"
+  },
+  {
+   "segment": 10,
+   "debut": 135.8,
+   "fin": 142.67,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "carnet Products avec filtre 12 months, Summarize vide",
+   "donnees": "Sample Database > Products ; 4 catégories",
+   "sql": null,
+   "zooms": "x1,73 centre (486,377) 135.9-140.6",
+   "particularite": "diagramme en barres bleues (Count par Category) en fin de passage"
+  },
+  {
+   "segment": 12,
+   "debut": 183.8,
+   "fin": 191.03,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "page Databases (Sample Database + Add a database) ; BROWSE > Databases actif",
+   "donnees": "table Accounts de la Sample Database (champs listés dans actions)",
+   "sql": null,
+   "zooms": "x1,58 centre (1377,312) 184.4-190.4",
+   "particularite": "pages « Learn about our data » (Détails, Fields in this table, Questions about this table, X-ray this table)"
+  },
+  {
+   "segment": 14,
+   "debut": 373.77,
+   "fin": 389.4,
+   "fenetre_ref": [
+    155,
+    97,
+    1610,
+    933
+   ],
+   "fond": "#ECF5FA",
+   "etat_initial": "accueil « Good to see you, Metabot »",
+   "donnees": "modèle « Orders + People » (collection Examples, description « Sample orders joined with products »)",
+   "sql": null,
+   "zooms": "x1,49 centre (592,388) 374.2-378.8 ; x1,49 centre (387,285) 380.0-385.65",
+   "particularite": "ouverture de l'éditeur à partir d'un modèle puis filtre Created At → Previous 12 months"
+  }
+ ],
+ "carte_fin": {
+  "debut": 430.0,
+  "fin": 439.37,
+  "entree": "zoom-pop 429.97-430.40 : rectangle clair centré (≈75 % du cadre) qui s'agrandit jusqu'au plein cadre ; le noir du tableau reste visible autour à 430.0-430.25 ; pas de sortie (fin de vidéo, aucune image noire de fin)",
+  "fond": "#E4F2FD (228,242,253), plat",
+  "elements": [
+   {
+    "id": "disque",
+    "type": "disque (avatar de chaîne, vide)",
+    "boite_px": [
+     424,
+     400,
+     305,
+     305
+    ],
+    "couleur": "#F0F9FE",
+    "apparition": "présent dès 430.4"
+   },
+   {
+    "id": "rect1",
+    "type": "rectangle arrondi (suggestion de vidéo)",
+    "boite_px": [
+     1175,
+     156,
+     640,
+     360
+    ],
+    "couleur": "#F0F9FE",
+    "apparition": "dès 430.4"
+   },
+   {
+    "id": "rect2",
+    "type": "rectangle arrondi",
+    "boite_px": [
+     1174,
+     564,
+     640,
+     360
+    ],
+    "couleur": "#F0F9FE",
+    "apparition": "dès 430.4"
+   },
+   {
+    "id": "texte",
+    "type": "texte manuscrit « Subscribe » (graphie cursive) + petite flèche courbe pointant vers le haut-droite (vers le disque)",
+    "boite_px": [
+     489,
+     700,
+     245,
+     103
+    ],
+    "couleur": "bleu Metabase ≈#579EE1",
+    "apparition": "écriture progressive : « Sub » 430.75, « Subscr » 431.25-431.5, mot complet ≈432.0, flèche tracée 432.0-432.25"
+   },
+   {
+    "id": "nuages",
+    "type": "nuages bleu pâle (≈#CDE1F8) décoratifs : 3 petits en haut, 1 grand en bas-gauche, 1 entre le disque et le rect2",
+    "apparition": "dès 430.4 ; dérivent lentement vers la gauche (≈20 px sur 8 s) ; les nuages passent derrière les rectangles"
+   }
+  ],
+  "contenu": "aucun texte de contenu hormis « Subscribe » ; les rectangles/disque sont des emplacements vides (end-screen YouTube)",
+  "voix": "« See you next time. » (429.08-429.90) précède l'entrée ; aucune parole sur la carte"
+ },
+ "incertitudes": [
+  "Tous les instants des tracés : ±0,25 s (4 i/s) ; la main/bras de la présentatrice masque parfois le tracé (arrêt estimé).",
+  "Pointages de la présentatrice : relevés seulement sur planches à 2 s (±1 s) ; seuls les gestes nets sont listés.",
+  "Textes d'écran lus sur miniatures 250-330 px : valeurs de tableaux (Doohickey 1,251 sauf les autres), libellés d'éditeur et SQL de l'incrustation inc2 non recopiables ; la requête SQL du passage 2 est lue sur le zoom (nette).",
+  "Facteurs/centres de zoom : ±5 % et ±20 px ; l'état initial du passage 8 (118.6) est ambigu (échelle 0,9 relative au 1er cadre).",
+  "Instants de clic Metabase : déduits du changement d'écran qui suit (±0,25 s) ; position exacte du curseur indicative.",
+  "Fenêtre des incrustations : boîtes mesurées à 10 px près ; contenu d'inc1 (dates cliquées) peu lisible.",
+  "Couleur des feutres : teintes mesurées sur la planche finale ; différence crème/blanc entre éléments faible, à ignorer si besoin.",
+  "MODELS : le « S » est probablement hors champ (bord droit/perche) ; texte visible = « MODEL ». L'animation FR devra dire « MODÈLES » (à adapter par le traducteur).",
+  "Fond Metabase #ECF5FA : légère variation (halo) non mesurée en détail.",
+  "Segment 2 : instant exact de la mascotte 72.83 mesuré à 30 i/s ; zoom du passage 4 supposé continu avec la fin du passage 2 (même état visuel, non prouvé image à image)."
+ ]
 }

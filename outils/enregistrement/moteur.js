@@ -29,6 +29,7 @@ const DBG = opt('--dbg', path.join(projet, 'debug'));
 const ONLY = opt('--scene', null);
 const EXPLORE = !!opt('--explore', false); // sauvegarde l'arbre d'accessibilité à chaque capture (aide à trouver les sélecteurs)
 const cfg = JSON.parse(fs.readFileSync(path.join(projet, 'config.json')));
+if (process.env.MB_BASE) cfg.base = process.env.MB_BASE;  // instance parallèle (sous-agent sur un autre port)
 const BASE = cfg.base || 'http://localhost:3000';
 const VW = cfg.viewport?.w || 1600, VH = cfg.viewport?.h || 900, DPR = cfg.dpr || 1.5;
 const CHROME_UI = cfg.chrome_ui_px ?? 87; // hauteur (px CSS) de la barre d'onglets/adresse de Chromium en mode fenêtré

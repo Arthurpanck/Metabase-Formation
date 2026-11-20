@@ -12,13 +12,13 @@
 <style>
 @font-face { font-family: Caveat; font-weight: 600; src: url(Caveat-SemiBold.ttf) format('truetype'); }
 @font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
-html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; cursor: none; background: #07080B; }
+html, body { margin: 0; width: 1610px; height: 933px; overflow: hidden; cursor: none; background: #07080B; }
 #__fakecur { display: none !important; }
 #fond { position: absolute; inset: 0; background:
   radial-gradient(ellipse 70% 60% at 52% 46%, rgba(42, 52, 72, .55) 0%, rgba(14, 16, 22, .2) 60%, rgba(0, 0, 0, 0) 100%),
   radial-gradient(ellipse 120% 90% at 50% 50%, #0E1015 0%, #07080B 70%, #030304 100%); }
-#grain { position: absolute; inset: 0; width: 1600px; height: 900px; opacity: .5; mix-blend-mode: screen; }
-#scene { position: absolute; inset: 0; transition: opacity .6s ease, transform .6s ease; }
+#grain { position: absolute; inset: 0; width: 1610px; height: 933px; opacity: .5; mix-blend-mode: screen; }
+#scene { position: absolute; left: 5px; top: 16px; width: 1600px; height: 900px; transition: opacity .6s ease, transform .6s ease; }
 svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visible; }
 .f { fill: none; stroke-width: 5.2; stroke-linecap: round; stroke-linejoin: round; }
 .blanc { stroke: #F6F1E4; color: #F6F1E4; }
@@ -37,7 +37,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
 #halo { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .4s ease, left .5s ease, top .5s ease, width .5s ease, height .5s ease;
   background: radial-gradient(closest-side, rgba(255, 225, 150, .20), rgba(255, 225, 150, .07) 60%, rgba(255, 225, 150, 0)); }
 .point { fill: #FFF6D8; filter: url(#lueur-forte); }
-#vignette { position: absolute; left: 1120px; top: 360px; width: 400px; border-radius: 10px; opacity: 0; transform: translateY(18px) scale(.96);
+#vignette { position: absolute; left: 24px; top: 556px; width: 440px; border-radius: 10px; opacity: 0; transform: translateY(18px) scale(.96);
   transition: opacity .45s ease, transform .45s ease; box-shadow: 0 0 0 2px rgba(255,255,255,.65), 0 10px 40px rgba(0,0,0,.7), 0 0 30px rgba(160,220,255,.25); }
 #vignette.on { opacity: 1; transform: none; }
 </style>
@@ -69,7 +69,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
 (() => {
   // ---------- textes (validés par le traducteur ; défauts = brouillon) ----------
   const T = Object.assign({
-    metabase: 'METABASE', editeur: 'Éditeur\n& SQL', appli: "Base de l'appli", votre: 'Votre\nbase',
+    metabase: 'METABASE', editeur: 'Éditeur', et: '&', sql: 'SQL', appli: "Base de l'appli", votre: 'Votre\nbase',
     requete: 'Requête', resultats: 'Résultats', meta: 'Métadonnées', cache: 'Cache', modeles: 'Modèles'
   }, window.TEXTES || {});
   const DX = -50, DY = 0;          // décalage global : le schéma est recentré (pas de présentatrice à gauche)
@@ -146,7 +146,9 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
   fleche('g_axe_y', 'blanc', [[880, 312], [879, 210], [881, 118]], { taille: 20 });
   fleche('g_axe_x', 'blanc', [[872, 304], [1010, 306], [1150, 302]], { taille: 20 });
   fleche('g_courbe', 'blanc', [[912, 268], [975, 205], [990, 236], [1098, 140]], { trem: 1, taille: 22 });
-  texte('t_editeur', 'blanc', 'editeur', 850, 148, 50, { align: 'droite' });
+  texte('t_editeur', 'blanc', 'editeur', 852, 136, 52, { align: 'droite' });
+  texte('t_sql', 'blanc', 'sql', 852, 196, 52, { align: 'droite' });
+  texte('t_et', 'blanc', 'et', 768, 201, 40, { align: 'droite' });
   cylindre('c_votre', 'blanc', 1020, 588, 186, 258, 3);
   texte('t_votre', 'blanc', 'votre', 1150, 700, 62);
   fleche('f_requete', 'blanc', [[905, 332], [858, 420], [872, 540], [930, 606]], { taille: 24 });
