@@ -5,7 +5,8 @@
   {
    "t": 0.76,
    "fin": 2.4,
-   "texte_en": "introducing meta-based document."
+   "texte_en": "introducing meta-based document.",
+   "texte_en_corrige": "Introducing Metabase documents."
   },
   {
    "t": 2.6,
@@ -60,7 +61,8 @@
   {
    "t": 41.22,
    "fin": 52.9,
-   "texte_en": "Here you can see at the top we can ask Meribot to add a new chart or press on chart and then you can select one of your collection or you can create a new one that will be living in the inside this document."
+   "texte_en": "Here you can see at the top we can ask Meribot to add a new chart or press on chart and then you can select one of your collection or you can create a new one that will be living in the inside this document.",
+   "texte_en_corrige": "Here you can see at the top we can ask Metabot to add a new chart, or press on Chart and then you can select one of your collection or you can create a new one that will be living inside this document."
   },
   {
    "t": 53.28,
@@ -70,7 +72,8 @@
   {
    "t": 54.04,
    "fin": 55.36,
-   "texte_en": "Let's try with Meribot."
+   "texte_en": "Let's try with Meribot.",
+   "texte_en_corrige": "Let's try with Metabot."
   },
   {
    "t": 55.84,
@@ -85,7 +88,8 @@
   {
    "t": 63.98,
    "fin": 69.32,
-   "texte_en": "And as you can see Meribot have created a bar chart for us and we can see that credit card is the highest."
+   "texte_en": "And as you can see Meribot have created a bar chart for us and we can see that credit card is the highest.",
+   "texte_en_corrige": "And as you can see, Metabot has created a bar chart for us and we can see that credit card is the highest."
   },
   {
    "t": 69.7,
@@ -110,65 +114,1230 @@
   {
    "t": 93.46,
    "fin": 95.44,
-   "texte_en": "Give it a try with Meribot 57."
+   "texte_en": "Give it a try with Meribot 57.",
+   "texte_en_corrige": "Give it a try with Metabase 57."
   }
  ],
  "zooms": [
   [
    41.2,
-   41.4,
-   49.9,
+   42.2,
+   49.55,
    50.6,
    1.684
   ],
   [
    81.8,
-   82.2,
-   102.5,
-   102.6,
+   82.9,
+   92.6,
+   92.6,
    1.684
   ]
  ],
  "centres_fenetre": [
   [
-   0.319,
-   0.513
+   0.303,
+   0.482
   ],
   [
-   0.929,
-   0.185
+   0.973,
+   0.138
   ]
  ],
  "fondus": [],
  "fenetre_ref": [
-  80,
-  80,
-  1768,
-  868
+  154,
+  124,
+  1612,
+  831
  ],
  "changements_ecran": [
-  12.4,
-  13.2,
-  14.4,
-  16.0,
-  16.6,
-  17.4,
+  8.25,
   18.0,
-  21.6,
-  24.0,
-  30.8,
-  41.8,
-  42.6,
-  45.6,
-  49.6,
-  63.6,
-  64.8,
-  69.4,
-  74.8,
+  21.7,
+  24.5,
+  26.3,
+  30.7,
+  31.85,
+  37.72,
+  40.05,
+  45.4,
+  53.5,
+  54.85,
+  59.05,
+  63.3,
+  70.3,
+  74.7,
   76.0,
-  80.6,
+  80.3,
+  84.6,
   92.6
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "curseur noir immobile sur la page, à (1023,684) à côté du titre de section « Who our customers are »",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – haut",
+   "phrase": 0,
+   "fin": 8.25
+  },
+  {
+   "t": 2.6,
+   "type": "attente",
+   "cible": "page fixe, curseur immobile (1023,684) ; rien ne bouge (face cam seulement)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – haut",
+   "phrase": 1,
+   "fin": 7.22
+  },
+  {
+   "t": 7.64,
+   "type": "attente",
+   "cible": "page fixe jusqu'à 8,25 puis le défilement démarre (phrase « Here we have a customer behavior report »)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – haut",
+   "phrase": 2,
+   "fin": 10.22
+  },
+  {
+   "t": 8.25,
+   "type": "defilement",
+   "cible": "molette douce sur la page, le curseur ne bouge pas (1023,690). Début 8,25, fin 18,0. Titres : « Who our customers are » en haut à ≈12,0 ; graphique « Distribution of customers by age group » 12-13,5 ; carte « Purchase Distribution by Location » 14-15,5 ; titre « What customers buy — and when they buy it » arrive en haut (y≈303) à 18,0 avec « Category Popularity » dessous",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – défilement",
+   "phrase": 3,
+   "fin": 18.0,
+   "titre_en_haut": "What customers buy — and when they buy it"
+  },
+  {
+   "t": 18.3,
+   "type": "survol",
+   "cible": "poignée de redimensionnement en bas du graphique « Category Popularity » (≈945,660), curseur de redimensionnement vertical (trait gris foncé sous la carte)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphiques",
+   "phrase": 4
+  },
+  {
+   "t": 19.0,
+   "type": "glisser",
+   "cible": "tirer la poignée du bas du graphique « Category Popularity » (≈945,660) vers le bas puis relâcher (hauteur +≈20 px ; incertain), de 19,0 à 19,8",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphiques",
+   "phrase": 4,
+   "fin": 19.8,
+   "incertain": true
+  },
+  {
+   "t": 20.6,
+   "type": "survol",
+   "cible": "en-tête de la carte « Average Spend by Season » (≈780,832) : curseur main « attraper »",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphiques",
+   "phrase": 5
+  },
+  {
+   "t": 20.7,
+   "type": "glisser",
+   "cible": "glisser-déposer la carte « Average Spend by Season » (poignée = haut de la carte) vers le bord DROIT de « Category Popularity » : fantôme de la carte, repère bleu vertical + pastille verte « + » à 21,1-21,6, dépôt à (1396,540) à 21,7",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphiques",
+   "phrase": 5,
+   "fin": 21.7,
+   "t_clic": 21.7
+  },
+  {
+   "t": 22.35,
+   "type": "survol",
+   "cible": "séparateur vertical entre les deux graphiques (x≈948, y≈552)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – 2 graphiques côte à côte",
+   "phrase": 5
+  },
+  {
+   "t": 22.8,
+   "type": "glisser",
+   "cible": "tirer le séparateur vertical de x≈948 vers x≈992 (curseur flèches 4 directions) ; les deux cartes changent de largeur, de 22,8 à 23,4",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – 2 graphiques côte à côte",
+   "phrase": 5,
+   "fin": 23.4
+  },
+  {
+   "t": 23.8,
+   "type": "defilement",
+   "cible": "léger défilement vers le bas, fin ≈24,5 : le paragraphe « Clothing is the dominant category… » arrive en haut",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – défilement",
+   "phrase": 5,
+   "fin": 24.5
+  },
+  {
+   "t": 24.65,
+   "type": "survol",
+   "cible": "curseur I-beam traverse la ligne du paragraphe « Clothing is the dominant category… » de droite à gauche, jusqu'au début du mot « Clothing » (512,528) à 26,1",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – texte",
+   "phrase": 5
+  },
+  {
+   "t": 26.1,
+   "type": "selection_texte",
+   "cible": "triple-clic sur le paragraphe « Clothing is the dominant category by volume… » (début à 512,528) : le paragraphe entier est sélectionné (bleu) à 26,4-26,65",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – texte sélectionné",
+   "phrase": 6,
+   "t_clic": 26.3
+  },
+  {
+   "t": 26.9,
+   "type": "attente",
+   "cible": "la barre de mise en forme apparaît au-dessus de la sélection (B, I, S, code en ligne, lien, H1, H2, H3, puces, liste numérotée, citation, bloc de code)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – barre de mise en forme",
+   "phrase": 6
+  },
+  {
+   "t": 27.25,
+   "type": "survol",
+   "cible": "barre de mise en forme : curseur flèche arrive à gauche de la barre (≈535,565) puis survole « Inline code » (658,490) à 27,5 (infobulle « Inline code »)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – barre de mise en forme",
+   "phrase": 6
+  },
+  {
+   "t": 28.0,
+   "type": "survol",
+   "cible": "bouton « H1 » de la barre (735,490), infobulle « Heading 1 », de 28,0 à 29,4",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – barre de mise en forme",
+   "phrase": 6,
+   "fin": 29.4
+  },
+  {
+   "t": 29.5,
+   "type": "survol",
+   "cible": "boutons « Link » (697,490) puis « Inline code » (658,490) à 29,75-30,5 ; « Italic » (582,490) à 30,65 (aller-retour sur la barre)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – barre de mise en forme",
+   "phrase": 6,
+   "fin": 30.65,
+   "incertain": true
+  },
+  {
+   "t": 30.7,
+   "type": "defilement",
+   "cible": "la sélection disparaît (clic ailleurs) à 30,7 puis défilement vers le bas jusqu'à 31,5 : « This sets the stage for season-specific merchandising and promotions. » puis le titre « What drives high spending » et la carte « Average Purchase Amount by Category: Subscribers vs Non-Subscribers » montent",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – défilement",
+   "phrase": 7,
+   "fin": 31.5
+  },
+  {
+   "t": 31.85,
+   "type": "saisie",
+   "cible": "touche Entrée à la fin de « …merchandising and promotions. » (curseur I-beam fixe à 997,500) : un nouveau paragraphe vide avec caret apparaît (titre suivant descend de ≈14 px)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – nouveau paragraphe",
+   "phrase": 7,
+   "t_clic": 31.85
+  },
+  {
+   "t": 33.2,
+   "type": "saisie",
+   "cible": "frappe de « Payment method » dans le nouveau paragraphe ; « P » 33,25, « Pa » 33,5, « Pay » 33,75, « Paymen » 34,0, texte complet 34,5",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – nouveau paragraphe",
+   "phrase": 8,
+   "fin": 34.5,
+   "texte": "Payment method"
+  },
+  {
+   "t": 34.9,
+   "type": "selection_texte",
+   "cible": "(parasite) double-clic sur le mot « What » du titre suivant (sélection bleue, barre d'outils réduite, infobulle « Heading 2 » à 35,5) ; annulé à 36,0",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – sélection parasite",
+   "phrase": 9,
+   "t_clic": 35.0,
+   "optionnel": true
+  },
+  {
+   "t": 36.0,
+   "type": "selection_texte",
+   "cible": "triple-clic sur la ligne « Payment method » (519,634) : paragraphe sélectionné à 36,5, barre de mise en forme à 36,75",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – sélection",
+   "phrase": 9,
+   "t_clic": 36.35
+  },
+  {
+   "t": 37.25,
+   "type": "clic",
+   "cible": "bouton « H1 » de la barre (516,597), main + infobulle « Heading 1 » à 37,5",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – barre de mise en forme",
+   "phrase": 9,
+   "t_clic": 37.72
+  },
+  {
+   "t": 38.5,
+   "type": "saisie",
+   "cible": "Entrée après le titre « Payment method » : ligne vide avec caret",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – nouveau paragraphe",
+   "phrase": 10,
+   "t_clic": 38.5
+  },
+  {
+   "t": 39.95,
+   "type": "saisie",
+   "cible": "frappe du caractère « / » : le menu s'ouvre à 40,05 sous le caret (474,700) ; la souris (715,650) reste immobile et survole « Code block »",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu /",
+   "phrase": 10,
+   "t_clic": 39.95,
+   "texte": "/"
+  },
+  {
+   "t": 41.2,
+   "type": "attente",
+   "cible": "zoom ×1,684 sur le menu (point fixe 643,525), face cam rétrécie",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu / (zoom)",
+   "phrase": 11,
+   "fin": 42.2
+  },
+  {
+   "t": 42.2,
+   "type": "attente",
+   "cible": "VOILE : l'écran s'assombrit (noir 50 %, fondu 42,2→42,7) sauf un rectangle blanc aux coins arrondis qui met en valeur « Ask Metabot » et « Chart » (zoomé : x357-922, y56-206 ; repos : x473-809, y247-336) ; le voile part de 45,35 à 45,65",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu / (voile)",
+   "phrase": 11,
+   "fin": 45.65
+  },
+  {
+   "t": 42.9,
+   "type": "survol",
+   "cible": "le curseur remonte du bas du menu (Code block) vers le haut : main sur « Chart » (665,313 au repos) à 43,4-45,4",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu /",
+   "phrase": 11
+  },
+  {
+   "t": 45.4,
+   "type": "clic",
+   "cible": "entrée « Chart » du menu / (537,313 au repos)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu /",
+   "phrase": 11,
+   "t_clic": 45.4
+  },
+  {
+   "t": 46.0,
+   "type": "survol",
+   "cible": "liste après « Chart » : survol de « Car Models » (2ᵉ ligne, ≈(560,451)) 46,0-47,6 puis « People with age » (≈(560,562)) à 48,0 puis « New chart » (≈(540,617)) à 48,4 jusqu'à 52,0. Entrées : Shopping behavior data, Car Models, Car Models, Orders + People, People with age, séparateur, + New chart, loupe Browse all",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – liste des questions/modèles",
+   "phrase": 11,
+   "fin": 52.0
+  },
+  {
+   "t": 49.55,
+   "type": "attente",
+   "cible": "sortie du zoom (49,55→50,6) pendant que le curseur reste sur « New chart »",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – liste",
+   "phrase": 11
+  },
+  {
+   "t": 52.3,
+   "type": "survol",
+   "cible": "le curseur I-beam passe sous la liste ; « Browse all » surligné (navigation clavier) de 52,5 à 53,4",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – liste",
+   "phrase": 11
+  },
+  {
+   "t": 53.5,
+   "type": "attente",
+   "cible": "Échap : la liste se ferme, la ligne vide reste avec caret",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – paragraphe vide",
+   "phrase": 12,
+   "t_clic": 53.5
+  },
+  {
+   "t": 53.75,
+   "type": "saisie",
+   "cible": "nouvelle frappe de « / » : menu rouvert à 53,8 (souris fixe puis flèche sur Code block à 54,2)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu /",
+   "phrase": 13,
+   "t_clic": 53.75
+  },
+  {
+   "t": 54.3,
+   "type": "survol",
+   "cible": "curseur monte sur « Ask Metabot » (≈(555,276), main à 54,5-54,8)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu /",
+   "phrase": 13
+  },
+  {
+   "t": 54.85,
+   "type": "clic",
+   "cible": "entrée « Ask Metabot » du menu / : une carte d'invite grise apparaît à 55,0 (placeholder « Ask Metabot to generate a chart for you, and use @ to select a specific Database to use », bouton « Run » en bas à droite, croix en haut à droite)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – carte Metabot",
+   "phrase": 13,
+   "t_clic": 54.85
+  },
+  {
+   "t": 55.4,
+   "type": "saisie",
+   "cible": "frappe de « using » dans la carte Metabot (55,4→55,9)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – carte Metabot",
+   "phrase": 14,
+   "fin": 55.9,
+   "texte": "using"
+  },
+  {
+   "t": 57.35,
+   "type": "saisie",
+   "cible": "frappe de « @ » : liste de 2 bases (Metabase Cloud Storage surlignée, Sample Database) à 57,4",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – carte Metabot",
+   "phrase": 14,
+   "t_clic": 57.35,
+   "texte": "@"
+  },
+  {
+   "t": 57.95,
+   "type": "saisie",
+   "cible": "Entrée : puce « Metabase Cloud Storage » (icône base de données, texte bleu) insérée à 58,0-58,2",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – carte Metabot",
+   "phrase": 14,
+   "t_clic": 57.95
+  },
+  {
+   "t": 59.05,
+   "type": "saisie",
+   "cible": "COUPURE de montage : de 59,0 à 59,1 le texte complet « show me the average purchase amount for each payment method, and create a bar chart comparing them. » apparaît et est lancé (« Working on it… » + bouton ×) ; la page défile de ≈15 px ; curseur flèche arrive en bas (1090,480 puis 820,735) et reste là jusqu'à 64",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – Metabot au travail",
+   "phrase": 15,
+   "t_clic": 59.05
+  },
+  {
+   "t": 59.1,
+   "type": "attente",
+   "cible": "« Working on it… » de 59,1 à 63,3 (carte grise, texte de l'invite, croix)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – Metabot au travail",
+   "phrase": 15,
+   "fin": 63.3
+  },
+  {
+   "t": 63.3,
+   "type": "attente",
+   "cible": "le graphique « Average Purchase Amount by Payment Method » (barres violettes) remplace la carte ; légende en dessous « Bar chart comparing the average purchase amount across different payment methods » et « Created with Metabot » (gras italique)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphique Payment method",
+   "phrase": 16
+  },
+  {
+   "t": 64.4,
+   "type": "defilement",
+   "cible": "défilement vers le bas de 64,4 à 65,6 puis ajustement jusqu'à 66,0 : « Payment method » en y≈300, graphique en y 357-770",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – défilement",
+   "phrase": 16,
+   "fin": 66.0
+  },
+  {
+   "t": 66.4,
+   "type": "survol",
+   "cible": "barres du graphique : « Cash » (infobulle $69.16) 66,9-67,3 ; « Credit Card » (infobulle $100.25) 67,4-69,3 ; « PayPal » (infobulle $95.37) 69,5-69,8 ; les autres barres s'éclaircissent",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphique Payment method",
+   "phrase": 16,
+   "fin": 69.8
+  },
+  {
+   "t": 70.0,
+   "type": "survol",
+   "cible": "bouton « ⋯ » en haut à droite du graphique (≈1412,360)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphique Payment method",
+   "phrase": 17
+  },
+  {
+   "t": 70.3,
+   "type": "clic",
+   "cible": "bouton « ⋯ » : menu Comment (grisé), Edit Visualization, Edit Query, Replace, Download results, Remove Chart (x 1219-1408 ; y≈411, 449, 486, 524, 563, 601)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu du graphique",
+   "phrase": 17,
+   "t_clic": 70.3
+  },
+  {
+   "t": 70.9,
+   "type": "survol",
+   "cible": "« Edit Visualization » 70,9-71,1 puis « Edit Query » 71,2-72,2 puis « Edit Visualization » 72,4-74,1",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu du graphique",
+   "phrase": 17,
+   "fin": 74.1
+  },
+  {
+   "t": 74.2,
+   "type": "clic",
+   "cible": "« Replace » (≈1240,524)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – menu du graphique",
+   "phrase": 17,
+   "t_clic": 74.7
+  },
+  {
+   "t": 74.8,
+   "type": "attente",
+   "cible": "fenêtre modale « Choose a question or model » (x469-1452, y207-870) : champ Search, onglets Recents / Questions / Models, groupe Today : Shopping behavior data (modèle, in Customer behavior), Car Models (modèle, in Marketing, collection officielle), Car Models (modèle, in personal), Orders + People (modèle, info, in Examples), People with age (question/table, in Examples), Most recent subscription (modèle, info, in Examples) ; fond voilé gris",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – Choose a question or model",
+   "phrase": 17,
+   "fin": 75.85
+  },
+  {
+   "t": 75.4,
+   "type": "survol",
+   "cible": "le curseur va de la liste vers la croix de fermeture en haut à droite de la fenêtre (1404,291)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – Choose a question or model",
+   "phrase": 17
+  },
+  {
+   "t": 75.85,
+   "type": "clic",
+   "cible": "croix « × » de la fenêtre : fermée à 76,0",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – Choose a question or model",
+   "phrase": 17,
+   "t_clic": 75.85
+  },
+  {
+   "t": 76.0,
+   "type": "survol",
+   "cible": "curseur main vers la droite du graphique ; léger défilement vers le haut 77,3-78,0 (« Payment method » descend de ≈57 px)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphique Payment method",
+   "phrase": 18
+  },
+  {
+   "t": 79.2,
+   "type": "survol",
+   "cible": "curseur flèche vers le bord droit du graphique ; l'icône de commentaire (bulle avec +) apparaît à droite du bloc (≈1475,355) à 79,5",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – graphique Payment method",
+   "phrase": 18
+  },
+  {
+   "t": 80.2,
+   "type": "clic",
+   "cible": "icône de commentaire à droite du graphique (≈1478,360), main : le panneau « Comments about this » s'ouvre à 80,5 (champ « Add a comment… » en haut, croix) ; la page se réduit à gauche, icône bulle bleue",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments",
+   "phrase": 18,
+   "t_clic": 80.3
+  },
+  {
+   "t": 80.8,
+   "type": "clic",
+   "cible": "champ « Add a comment… » (≈1370,315), curseur flèche, caret à 81,5",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments",
+   "phrase": 18,
+   "t_clic": 81.1
+  },
+  {
+   "t": 81.7,
+   "type": "saisie",
+   "cible": "frappe de « @Matthew what do you think about it? » : « @Matthew » en bleu (mention), texte complet vers 83,0 ; zoom ×1,684 à partir de 81,8",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments (zoom)",
+   "phrase": 19,
+   "fin": 83.0,
+   "texte": "@Matthew what do you think about it?"
+  },
+  {
+   "t": 84.4,
+   "type": "survol",
+   "cible": "bouton d'envoi (flèche papier-avion bleue) du champ, à (1710,≈300 au repos) ; main + infobulle « Send (⌘ + Enter) » à 84,5",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments (zoom)",
+   "phrase": 20
+  },
+  {
+   "t": 84.6,
+   "type": "clic",
+   "cible": "bouton d'envoi : champ vidé à 84,7, commentaire publié à 85,1 (« abed habli  a few seconds ago », « @Matthew what do you think about it? », champ « Reply… », compteur bulle « 1 »)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments (zoom)",
+   "phrase": 20,
+   "t_clic": 84.6
+  },
+  {
+   "t": 85.0,
+   "type": "survol",
+   "cible": "icônes au survol du commentaire (réaction, ✓ Resolve, ⋯) ; infobulle « Resolve » à 85,0 ; curseur redescend sur le champ « Reply… » (≈1520,255 au repos) à 85,3 et reste immobile jusqu'à 89,9",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments (zoom)",
+   "phrase": 20,
+   "fin": 89.9
+  },
+  {
+   "t": 90.0,
+   "type": "survol",
+   "cible": "le curseur remonte sur l'icône de réaction (smiley +) du commentaire (≈1645,301 au repos) ; infobulle « Add reaction » à 90,2",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments (zoom)",
+   "phrase": 20
+  },
+  {
+   "t": 90.5,
+   "type": "clic",
+   "cible": "icône « Add reaction » : le sélecteur d'émojis s'ouvre à 90,6 (champ Search, « Smileys & emotion », grille d'émojis 9 colonnes x 6)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – sélecteur d'émojis",
+   "phrase": 20,
+   "t_clic": 90.5
+  },
+  {
+   "t": 92.0,
+   "type": "survol",
+   "cible": "le curseur descend dans le sélecteur (flou de mouvement) puis disparaît ; le sélecteur est fermé à 92,4 (aucune réaction visible ensuite) ; curseur flèche à (≈930,625)",
+   "ecran": "Document « Customer shopping behavior report (Q4) » – panneau Comments (zoom)",
+   "phrase": 20,
+   "fin": 92.4,
+   "incertain": true
+  },
+  {
+   "t": 92.6,
+   "type": "attente",
+   "cible": "CARTE DE FIN : balayage bleu très clair du haut vers le bas (92,6→93,35) qui recouvre l'écran zoomé, puis apparition en fondu de « Thanks for watching! », du cercle blanc, du rectangle blanc, de « Subscribe » (écrit à la main) et de l'illustration (phare, ponts, collines) ; stable dès 94,1 jusqu'à 102,6",
+   "ecran": "Carte de fin",
+   "phrase": 21,
+   "fin": 102.6
+  }
+ ],
+ "_doc": "actions[] = {t (arrivée du curseur), t_clic (appui), type, cible (libellé EN visible + position px vidéo 1920x1078 au repos sauf mention « zoom »), ecran, phrase (index)}. Instants mesurés à 4-10 i/s avec -ss + fps (ATTENTION : planches.sh sans -ss est décalé de +0,98 s : l'image étiquetée 30,0 montre en réalité ≈30,98 ; les planches du dossier planches/ sont donc à lire avec ce décalage, les relevés de ce fichier sont corrigés).",
+ "phrases_note": "texte_en = sortie Whisper small.en ; texte_en_corrige = lecture corrigée (Whisper entend « Meribot » pour Metabot, « meta-based » pour Metabase, « 57 » = Metabase 57). Les instants des phrases sont ceux de l'audio (fiables). Phrase 20 : « Matthew can add reaction to the comment » = geste de réaction emoji (90,2-92,3).",
+ "fenetre_note": "Fenêtre MESURÉE au repos (pixels blancs sur ligne et colonne, image 1920x1078 hors zoom) : x 154→1765, y 124→954, soit 1612 x 831 px, coins arrondis (~14 px), ombre portée bleu foncé. Le [80,80,1768,868] de detecter_zooms.py est FAUX (englobe l'ombre). Pas de chrome de navigateur : la fenêtre montre directement l'interface Metabase (barre du haut de 46 px puis le document). Face cam par-dessus.",
+ "centres_fenetre_note": "Recalculés avec fenetre_ref corrigé. Points fixes en px de la vidéo : zoom 1 (643, 525), zoom 2 (1723, 239) (mesurés par SIFT : ces points restent immobiles, x'=P+1,684(x-P)).",
+ "centres_px": [
+  [
+   643,
+   525
+  ],
+  [
+   1723,
+   239
+  ]
+ ],
+ "zooms_note": "Mesure SIFT image par image (10 i/s, -ss + fps) : facteur 1,684 constant pour les deux zooms. Entrée : échelle 1,00 à 41,2 ; 1,13 à 41,3 ; 1,43 à 41,5 ; 1,58 à 41,7 ; 1,64 à 41,9 (ease-out, ≈ 1 s). Sortie du zoom 1 : 1,61 à 49,6 ; 1,30 à 49,8 ; 1,12 à 50,0 ; 1,03 à 50,3 (rapide au début, ≈ 1 s). Zoom 2 : même courbe à partir de 81,8 (1,13 à 81,9 ; 1,64 à 82,5) ; PAS de sortie : le balayage de la carte de fin (92,6→93,35) recouvre l'image zoomée. detecter_zooms.py avait donné fin du zoom 2 à 102,6 (FAUX : la carte de fin est prise pour un zoom). Pendant les zooms la face cam RÉTRÉCIT (345 → 240 px, coin bas-droit fixe (1865,1025)) au même rythme que le zoom.",
+ "zooms_detail": [
+  {
+   "n": 1,
+   "entree": [
+    41.2,
+    42.2
+   ],
+   "sortie": [
+    49.55,
+    50.6
+   ],
+   "facteur": 1.684,
+   "point_fixe_px": [
+    643,
+    525
+   ],
+   "contenu": "menu « / » (Ask Metabot, Chart, Link, Formatting…) puis liste des modèles ; le zoom agrandit le menu à gauche de l'écran"
+  },
+  {
+   "n": 2,
+   "entree": [
+    81.8,
+    82.9
+   ],
+   "sortie": null,
+   "facteur": 1.684,
+   "point_fixe_px": [
+    1723,
+    239
+   ],
+   "contenu": "panneau « Comments about this » à droite de la fenêtre (saisie du commentaire, envoi, réaction)"
+  }
+ ],
+ "echelle": {
+  "scale_metabase": "≈ 1:1 (interface à 100 %, police du document ≈ 16-17 px) ; viewport de prise conseillé = largeur de fenêtre mesurée : 1612 x 831 px (puis recadrage/habillage identique à l'original)",
+  "fenetre_page_px_video": {
+   "x": 154,
+   "y": 124,
+   "largeur": 1612,
+   "hauteur": 831
+  },
+  "barre_du_haut": {
+   "hauteur_px": 46,
+   "champ_recherche": {
+    "x": 1298,
+    "y": 129,
+    "largeur": 256,
+    "hauteur": 38
+   },
+   "bouton_New": {
+    "x": 1580,
+    "y": 129,
+    "largeur": 76,
+    "hauteur": 37
+   },
+   "bouton_Metabot": {
+    "x": 1668,
+    "largeur": 34
+   },
+   "bouton_reglages": {
+    "x": 1712,
+    "largeur": 38
+   },
+   "fil_ariane": "icône dossier + « Customer behavior » à x 290"
+  },
+  "colonne_document": {
+   "x_gauche": 471,
+   "x_droite": 1432,
+   "largeur": 961
+  },
+  "face_cam": {
+   "repos": {
+    "x": 1520,
+    "y": 678,
+    "largeur": 345,
+    "hauteur": 347,
+    "forme": "squircle (coins très arrondis) + ombre"
+   },
+   "pendant_zoom": {
+    "x": 1625,
+    "y": 785,
+    "largeur": 240,
+    "hauteur": 240
+   }
+  },
+  "fond": "bleu uni (81,156,226) #519CE2",
+  "video": "1920x1078, 60 i/s, 102,6 s",
+  "carte_fin": "plein cadre 1920x1078, fond (235,244,251)"
+ },
+ "fond_rvb": [
+  81,
+  156,
+  226
+ ],
+ "theme": "Metabase clair (fond blanc), curseur macOS noir à contour blanc, pointeur main blanche, I-beam ; police Lato",
+ "rapport_viewport": "1612x831 (fenêtre)",
+ "changements_ecran_note": "Instants mesurés à 4-10 i/s : défilement 8,25→18,0 ; dépôt du graphique 21,7 ; sélection 26,3 ; défilement 30,7→31,5 ; nouveau paragraphe 31,85 ; H1 37,72 ; menu / 40,05 ; clic Chart 45,4 ; Échap 53,5 ; Ask Metabot 54,85 ; invite lancée 59,05 ; graphique 63,3 ; menu ⋯ 70,3 ; Replace 74,7 ; panneau commentaires 80,3 ; envoi 84,6 ; carte de fin 92,6.",
+ "nature_de_la_video": "Démonstration d'une nouveauté de Metabase 57 (« documents ») : un seul écran Metabase dans une fenêtre sur fond bleu + face cam, 2 zooms, 1 voile de mise en valeur, carte de fin animée. Whisper small.en.",
+ "mesure": {
+  "outil_planches_decale": "+0,98 s (fps sans -ss) ; mesures refaites avec -ss + fps et select(n)",
+  "zooms": "SIFT : 1,684 / points fixes (643,525) et (1723,239)",
+  "tooltip_valeurs": [
+   "Cash $69.16",
+   "Credit Card $100.25",
+   "PayPal $95.37"
+  ]
+ },
+ "description": "CADRE : fond bleu uni (81,156,226). Fenêtre Metabase claire (thème clair, aucun chrome de navigateur) de 1612 x 831 px en x154-1765, y124-954 (coins arrondis ~14 px, grosse ombre portée). Face cam en bulle « squircle » (345 x 347 px) en bas à droite, x1520-1865, y678-1025, qui dépasse sur le coin de la fenêtre (elle masque le bas droit du document). Curseur macOS noir à contour blanc (flèche), main blanche (pointeur), I-beam. Vidéo 1920x1078, 60 i/s. ÉCRAN UNIQUE : le document « Customer shopping behavior report (Q4) » dans la collection « Customer behavior » (fil d'Ariane en haut à gauche, champ Search, bouton + New, bouton Metabot, réglages). Barre du haut de 46 px ; colonne du document x471-1432. Tout se passe dans ce document, aucun changement de page. CHRONOLOGIE : 0-8,25 page fixe (titre en haut) ; 8,25-18 défilement ; 18-24 redimensionnement/déplacement de graphiques (carte « Average Spend by Season » glissée à droite de « Category Popularity ») ; 26,3-30,7 sélection d'un paragraphe et barre de mise en forme ; 31,5-34,5 nouveau paragraphe « Payment method » ; 36,3-37,8 passage en titre H1 ; 40-53,5 menu « / » (Ask Metabot, Chart, Link, Formatting : Heading 1-3, Bullet list, Numbered list, Quote, Code block) et liste « Chart » ; 54,85-63,3 carte Metabot (invite avec @Metabase Cloud Storage) ; 63,3-70 graphique « Average Purchase Amount by Payment Method » ; 70,3-76 menu ⋯ du graphique et fenêtre « Choose a question or model » ; 80,3-92,4 commentaires (mention @Matthew, envoi, réaction emoji) ; 92,6-102,6 carte de fin. MOTION DESIGN / POST-PRODUCTION : (1) ZOOM 1, ×1,684, point fixe (643,525) : entrée 41,2→42,2 (ease-out), sortie 49,55→50,6 ; il agrandit le menu « / » et la liste des modèles. (2) VOILE DE MISE EN VALEUR 42,2→45,65 (dans le zoom 1) : noir à 50 % d'opacité sur toute l'image (le blanc devient 128) sauf la face cam, avec un rectangle blanc aux coins arrondis (rayon ≈20 px) laissé clair autour des deux premières entrées du menu « Ask Metabot » et « Chart » (zoomé x357-922, y56-206 ; au repos x473-809, y247-336) ; fondu d'entrée 42,2→42,7, fondu de sortie 45,35→45,65. (3) FACE CAM qui rétrécit pendant chaque zoom : 345 px → 240 px, ancrée au coin bas-droit (1865,1025), au même rythme que le zoom (entrée 41,2→42,2, retour 49,55→50,6) ; idem pour le zoom 2. (4) ZOOM 2, ×1,684, point fixe (1723,239) : entrée 81,8→82,9 sur le panneau « Comments about this » à droite ; PAS de sortie, il est recouvert par la carte de fin à 92,6. (5) CARTE DE FIN, plein cadre 1920x1078 : un panneau bleu très clair (235,244,251) descend du haut vers le bas en balayant l'image de 92,6 à 93,35 (on voit encore le bas du graphique violet qui disparaît) ; ensuite, en fondu 93,1→94,1 : « Thanks for watching! » (Lato Bold ≈46 px, bleu marine (16,58,97), centré en (1303,276), largeur 583 px), cercle blanc (centre (430,540), diamètre ≈297) pour l'avatar de la chaîne, rectangle blanc aux coins arrondis x994-1625, y356-705 (631x349) pour la vidéo suggérée, mot « Subscribe » en écriture manuscrite bleue (87,147,199) avec une flèche courbe qui monte vers le cercle (x340-559, y720-796), et une illustration au trait bleu pâle en bas (collines, phare, ponts, y≈800-1078) qui apparaît à 93,6-94,0. Le mot Subscribe s'écrit de gauche à droite de 93,2 à 94,0, la flèche apparaît à 93,9-94,0. La carte est ensuite immobile jusqu'à 102,6 (8,5 s). (6) Aucune carte de titre ni sous-titre incrusté ; pas d'autre voile ni flèche. Les petites bulles d'aide (« Inline code », « Heading 1 », « Add reaction », « Send (⌘ + Enter) », « Resolve ») sont de l'interface Metabase, pas du montage. (7) Coupure de montage vers 59,0-59,1 : la frappe de la longue invite Metabot est coupée (le texte apparaît d'un coup avec « Working on it… »).",
+ "hors_metabase": {
+  "carte_fin": {
+   "debut_balayage": 92.6,
+   "fin_balayage": 93.35,
+   "statique_a_partir_de": 94.1,
+   "fin": 102.6,
+   "couleur_fond_rvb": [
+    235,
+    244,
+    251
+   ],
+   "titre": {
+    "texte": "Thanks for watching!",
+    "couleur_rvb": [
+     16,
+     58,
+     97
+    ],
+    "bbox": [
+     1012,
+     247,
+     1595,
+     305
+    ]
+   },
+   "cercle": {
+    "centre": [
+     430,
+     540
+    ],
+    "diametre": 297,
+    "couleur": "blanc"
+   },
+   "rectangle": {
+    "bbox": [
+     994,
+     356,
+     1625,
+     705
+    ],
+    "couleur": "blanc",
+    "coins_arrondis": true
+   },
+   "subscribe": {
+    "couleur_rvb": [
+     87,
+     147,
+     199
+    ],
+    "bbox": [
+     339,
+     720,
+     559,
+     796
+    ],
+    "police": "manuscrite (type Caveat)",
+    "fleche": "courbe, pointe vers le haut-droite vers le cercle"
+   },
+   "illustration": "phare + ponts + collines au trait bleu pâle, y 800-1078, très peu contrastée"
+  },
+  "voile": {
+   "debut": 42.2,
+   "plein": 42.7,
+   "fin": 45.65,
+   "opacite_noir": 0.5,
+   "decoupe_repos": [
+    473,
+    247,
+    809,
+    336
+   ],
+   "decoupe_zoom": [
+    357,
+    56,
+    922,
+    206
+   ]
+  },
+  "cam": {
+   "repos": [
+    1520,
+    678,
+    345,
+    347
+   ],
+   "zoom": [
+    1625,
+    785,
+    240,
+    240
+   ]
+  }
+ },
+ "etat_initial": "Compte avec une collection « Customer behavior » contenant déjà le document « Customer shopping behavior report (Q4) » (auteur abed habli, 16 novembre 2025) complet jusqu'à « What drives high spending » ; AUCUN paragraphe/titre « Payment method » ni graphique Payment method. Un modèle « Shopping behavior data » est visible dans « Customer behavior ». Base « Metabase Cloud Storage » (et « Sample Database ») disponibles pour Metabot ; utilisateur « Matthew » mentionnable.",
+ "objets_existants": [
+  "collection « Customer behavior »",
+  "document « Customer shopping behavior report (Q4) »",
+  "modèle « Shopping behavior data » (in Customer behavior)",
+  "Car Models (in Marketing)",
+  "Car Models (in personal)",
+  "Orders + People (in Examples)",
+  "People with age (question/table, in Examples)",
+  "Most recent subscription (in Examples)",
+  "utilisateur Matthew (mention)"
+ ],
+ "objets_a_creer_pendant_la_demo": [
+  "titre H1 « Payment method » (nouveau paragraphe devenu titre)",
+  "graphique intégré au document « Average Purchase Amount by Payment Method » créé par Metabot (barres, 6 moyens de paiement) avec légende « Bar chart comparing the average purchase amount across different payment methods » et « Created with Metabot »",
+  "commentaire « @Matthew what do you think about it? » sur ce graphique"
+ ],
+ "document": {
+  "titre": "Customer shopping behavior report (Q4)",
+  "auteur": "abed habli",
+  "date": "November 16, 2025",
+  "collection": "Customer behavior",
+  "style": "police Lato ; titre ≈29 px gras ; titres de section ≈26 px gras (Heading 1) ; texte ≈16-17 px ; colonne 961 px de large ; correcteur orthographique actif (soulignés pointillés rouges sous analyzes, behavior, ecommerce, centers, Jewelry, stabilizes)",
+  "blocs": [
+   {
+    "type": "paragraphe",
+    "style": "italique",
+    "texte": "A  deep dive into who buys, what they buy, and what drives customer value.",
+    "note": "deux espaces après « A »"
+   },
+   {
+    "type": "paragraphe",
+    "texte": "Understanding how customers shop tells us more than which items sell — it reveals spending habits, loyalty patterns, and what drives long-term value.",
+    "suite_meme_bloc_apres_saut_de_ligne": "This report analyzes **3,900 customer transactions**, uncovering demographic trends, category preferences, payment behavior, and seasonal spending shifts.",
+    "gras": [
+     "3,900 customer transactions"
+    ]
+   },
+   {
+    "type": "paragraphe",
+    "texte": "The goal is to answer a key question:"
+   },
+   {
+    "type": "citation",
+    "style": "gras italique, fond gris clair, barre gauche grise",
+    "texte": "Who are our highest-value customers, and what behaviors drive their spending?"
+   },
+   {
+    "type": "titre",
+    "niveau": "Heading 1",
+    "texte": "Who our customers are"
+   },
+   {
+    "type": "paragraphe",
+    "texte": "Distribution of customers by age group, showing the count of rows for each age bracket77",
+    "note": "« 77 » parasite à la fin (faute de frappe d'origine)"
+   },
+   {
+    "type": "graphique",
+    "titre": "Distribution of customers by age group",
+    "genre": "barres verticales violettes (A786C2), étiquettes de valeur au-dessus des barres, pas de titres d'axes",
+    "axe_y": "0 à 350, graduations tous les 50",
+    "categories_x_valeurs": [
+     [
+      "18-25",
+      161
+     ],
+     [
+      "26-35",
+      324
+     ],
+     [
+      "36-45",
+      259
+     ],
+     [
+      "46-55",
+      161
+     ],
+     [
+      "56-65",
+      71
+     ],
+     [
+      "65+",
+      24
+     ]
+    ]
+   },
+   {
+    "type": "paragraphe",
+    "texte": "Our customer base centers around the 25–44 age group, the golden years where people are old enough to know what they want and young enough to still click “Add to Cart” without overthinking it."
+   },
+   {
+    "type": "graphique",
+    "titre": "Purchase Distribution by Location",
+    "genre": "carte des États-Unis (région/États), grisé = pas de donnée ; légende verticale à gauche, 5 classes du clair au foncé : $5.0k - $5.2k ; $6.4k - $7.5k ; $8.2k - $9.1k ; $11.4k ; $15.3k +",
+    "etats_colores": {
+     "$15.3k + (bleu foncé)": [
+      "California",
+      "New York"
+     ],
+     "$11.4k (bleu moyen)": [
+      "Texas"
+     ],
+     "$8.2k - $9.1k (bleu clair moyen)": [
+      "Illinois",
+      "Florida"
+     ],
+     "$6.4k - $7.5k (bleu clair)": [
+      "Washington",
+      "Georgia",
+      "Massachusetts"
+     ],
+     "$5.0k - $5.2k (très clair)": [
+      "Oregon",
+      "Colorado"
+     ]
+    },
+    "note": "affectation des classes lue à la couleur (±1 classe sur les États clairs) ; valeur probable = somme (ou moyenne) du montant d'achat par État ; seuls ces 10 États ont une valeur"
+   },
+   {
+    "type": "paragraphe",
+    "texte": "Most purchases come from **New York, California, Texas, and Florida**. These states combine high population, strong ecommerce adoption, and climates that swing between “I need a jacket” and “I need another jacket”",
+    "suite_meme_bloc_apres_saut_de_ligne": "Secondary pockets in Massachusetts, Washington, and Oregon show consistent engagement, especially for seasonal categories.",
+    "gras": [
+     "New York, California, Texas, and Florida"
+    ]
+   },
+   {
+    "type": "titre",
+    "niveau": "Heading 1",
+    "texte": "What customers buy — and when they buy it"
+   },
+   {
+    "type": "graphique",
+    "titre": "Category Popularity",
+    "genre": "barres HORIZONTALES bleues (509EE3), étiquette de valeur au bout de chaque barre, tri décroissant",
+    "axe_x": "0 à 350 (tous les 50 ; ≈ 0,100,200,300 une fois la carte rétrécie)",
+    "categories_valeurs": [
+     [
+      "Clothing",
+      347
+     ],
+     [
+      "Footwear",
+      207
+     ],
+     [
+      "Accessories",
+      135
+     ],
+     [
+      "Outerwear",
+      106
+     ],
+     [
+      "Sportswear",
+      104
+     ],
+     [
+      "Home Goods",
+      60
+     ],
+     [
+      "Jewelry",
+      41
+     ]
+    ],
+    "disposition": "au début pleine largeur ; après la démo (21,7) il est à gauche, côte à côte avec Average Spend by Season"
+   },
+   {
+    "type": "paragraphe",
+    "texte": "Clothing is the dominant category by volume, followed by Footwear, Accessories, and Outerwear. High-price categories like Jewelry appear less frequently but contribute disproportionately to revenue.",
+    "gras": [
+     "Clothing",
+     "Footwear",
+     "Accessories",
+     "Outerwear"
+    ]
+   },
+   {
+    "type": "graphique",
+    "titre": "Average Spend by Season",
+    "genre": "barres verticales violettes avec étiquettes $ au-dessus",
+    "axe_y": "$0 à $120.00, graduations tous les $20.00",
+    "categories_valeurs": [
+     [
+      "Fall",
+      "$96.34"
+     ],
+     [
+      "Spring",
+      "$84.72"
+     ],
+     [
+      "Summer",
+      "$66.14"
+     ],
+     [
+      "Winter",
+      "$116.10"
+     ]
+    ],
+    "disposition": "au début pleine largeur sous le paragraphe « Clothing… » ; déplacé à droite de Category Popularity par glisser-déposer à 21,7"
+   },
+   {
+    "type": "paragraphe",
+    "texte": "Seasonality plays a major role in spending:"
+   },
+   {
+    "type": "liste_a_puces",
+    "items": [
+     [
+      "Winter",
+      " drives the highest average basket size (+40%)"
+     ],
+     [
+      "Fall",
+      " shows strong pre-holiday spending"
+     ],
+     [
+      "Spring",
+      " stabilizes"
+     ],
+     [
+      "Summer",
+      " dips due to lighter items and lower demand"
+     ]
+    ],
+    "note": "premier mot en gras"
+   },
+   {
+    "type": "paragraphe",
+    "texte": "This sets the stage for season-specific merchandising and promotions."
+   },
+   {
+    "type": "AJOUT_PENDANT_LA_DEMO",
+    "bloc": {
+     "type": "titre",
+     "niveau": "Heading 1",
+     "texte": "Payment method",
+     "note": "créé en 31,85-37,8 : nouveau paragraphe tapé « Payment method » puis passé en H1 ; inséré entre « This sets the stage… » et « What drives high spending »"
+    }
+   },
+   {
+    "type": "AJOUT_PENDANT_LA_DEMO",
+    "bloc": {
+     "type": "carte_metabot",
+     "invite": "using @Metabase Cloud Storage show me the average purchase amount for each payment method, and create a bar chart comparing them.",
+     "note": "puce de base de données « Metabase Cloud Storage » ; bouton Run ; « Working on it… » 59,1-63,3"
+    }
+   },
+   {
+    "type": "AJOUT_PENDANT_LA_DEMO",
+    "bloc": {
+     "type": "graphique",
+     "titre": "Average Purchase Amount by Payment Method",
+     "genre": "barres verticales violettes SANS étiquettes de valeur ; infobulle au survol (nom de la catégorie + « Average of Purchase Amount Usdx » + valeur)",
+     "axe_y": "$0 à $120.00, tous les $20.00 ; titre d'axe « Average of Purchase Amount Usdx » (sic)",
+     "axe_x": "titre « Payment Method »",
+     "categories_valeurs_lues": [
+      [
+       "Bank Transfer",
+       "≈$64"
+      ],
+      [
+       "Cash",
+       "$69.16"
+      ],
+      [
+       "Credit Card",
+       "$100.25"
+      ],
+      [
+       "Debit Card",
+       "≈$74.4"
+      ],
+      [
+       "PayPal",
+       "$95.37"
+      ],
+      [
+       "Venmo",
+       "≈$90.5"
+      ]
+     ],
+     "note": "valeurs exactes lues dans les infobulles pour Cash, Credit Card, PayPal ; les autres déduites de la hauteur des barres (±0,4 $)",
+     "paragraphes_sous_le_graphique": [
+      "Bar chart comparing the average purchase amount across different payment methods",
+      "Created with Metabot (gras italique, souligné ondulé sous Metabot)"
+     ]
+    }
+   },
+   {
+    "type": "titre",
+    "niveau": "Heading 1",
+    "texte": "What drives high spending"
+   },
+   {
+    "type": "graphique",
+    "titre": "Average Purchase Amount by Category: Subscribers vs Non-Subscribers",
+    "genre": "barres verticales EMPILÉES, 7 catégories, légende « No » (orange F2A86F) et « Yes » (vert 88BF4D) sous le titre ; total au-dessus de chaque pile",
+    "axe_y": "$0 à $400.00, tous les $100.00 (seul le haut est visible à l'écran, le bas est coupé par le bas de la fenêtre)",
+    "totaux_piles_gauche_a_droite": [
+     "$90.92",
+     "$153.26",
+     "$204.47",
+     "$140.78",
+     "$373.53",
+     "$302.54",
+     "$179.96"
+    ],
+    "segments_orange_lus": {
+     "2e": "$69.84",
+     "3e": "$92.82",
+     "4e": "$68.60",
+     "5e": "$174.74",
+     "6e": "$139.72",
+     "7e": "$85.52"
+    },
+    "segments_verts_lus": {
+     "5e": "$198.79",
+     "6e": "≈$162.8"
+    },
+    "note": "les noms des 7 catégories (axe X) ne sont JAMAIS visibles dans la vidéo (axe coupé par le bas de la fenêtre, vu seulement de 30,6 à 40 s) ; 7 piles = probablement les 7 catégories de Category Popularity ; à choisir librement par l'orchestrateur (rien n'est dit ni montré)"
+   }
+  ],
+  "ordre_note": "Le graphique abonnés/non-abonnés est vu seulement de 30,6 à 40 s (en bas de fenêtre, jamais en entier). Données 'Yes/No' : champ abonnement (Subscription Status)."
+ },
+ "donnees": {
+  "nom_collection": "Customer behavior",
+  "document": "Customer shopping behavior report (Q4)",
+  "source_probable": "un jeu « Shopping behavior » (modèle « Shopping behavior data » dans la collection Customer behavior), ~1000 lignes (somme des tranches d'âge = 1000 = somme des catégories ; le texte du document dit « 3,900 customer transactions », incohérent avec les graphiques)",
+  "colonnes_devinees": [
+   "Customer ID",
+   "Age (tranches 18-25, 26-35, 36-45, 46-55, 56-65, 65+ calculées)",
+   "Gender",
+   "Item Purchased",
+   "Category (Clothing, Footwear, Accessories, Outerwear, Sportswear, Home Goods, Jewelry)",
+   "Purchase Amount (USD) (libellé du graphique : « Purchase Amount Usdx »)",
+   "Location / State (CA, NY, TX, FL, IL, WA, GA, MA, OR, CO)",
+   "Season (Fall, Spring, Summer, Winter)",
+   "Subscription Status (Yes/No)",
+   "Payment Method (Bank Transfer, Cash, Credit Card, Debit Card, PayPal, Venmo)"
+  ],
+  "choose_a_question_or_model": {
+   "onglets": [
+    "Recents",
+    "Questions",
+    "Models"
+   ],
+   "groupe": "Today",
+   "elements": [
+    {
+     "nom": "Shopping behavior data",
+     "type": "modèle",
+     "collection": "Customer behavior"
+    },
+    {
+     "nom": "Car Models",
+     "type": "modèle",
+     "collection": "Marketing (collection officielle, icône médaille)"
+    },
+    {
+     "nom": "Car Models",
+     "type": "modèle",
+     "collection": "personal"
+    },
+    {
+     "nom": "Orders + People",
+     "type": "modèle (icône info)",
+     "collection": "Examples"
+    },
+    {
+     "nom": "People with age",
+     "type": "question/table",
+     "collection": "Examples"
+    },
+    {
+     "nom": "Most recent subscription",
+     "type": "modèle (icône info)",
+     "collection": "Examples"
+    }
+   ]
+  },
+  "liste_du_menu_slash_Chart": [
+   "Shopping behavior data",
+   "Car Models",
+   "Car Models",
+   "Orders + People",
+   "People with age",
+   "+ New chart",
+   "Browse all"
+  ],
+  "bases_pour_Metabot": [
+   "Metabase Cloud Storage",
+   "Sample Database"
+  ],
+  "valeurs_a_reproduire": {
+   "age": {
+    "18-25": 161,
+    "26-35": 324,
+    "36-45": 259,
+    "46-55": 161,
+    "56-65": 71,
+    "65+": 24
+   },
+   "categorie": {
+    "Clothing": 347,
+    "Footwear": 207,
+    "Accessories": 135,
+    "Outerwear": 106,
+    "Sportswear": 104,
+    "Home Goods": 60,
+    "Jewelry": 41
+   },
+   "saison_montant_moyen": {
+    "Fall": 96.34,
+    "Spring": 84.72,
+    "Summer": 66.14,
+    "Winter": 116.1
+   },
+   "moyen_de_paiement_montant_moyen": {
+    "Bank Transfer": 64.1,
+    "Cash": 69.16,
+    "Credit Card": 100.25,
+    "Debit Card": 74.4,
+    "PayPal": 95.37,
+    "Venmo": 90.5
+   },
+   "abonnes_par_categorie_total": [
+    90.92,
+    153.26,
+    204.47,
+    140.78,
+    373.53,
+    302.54,
+    179.96
+   ]
+  },
+  "remarque": "Rien de la vidéo ne dépend du schéma exact : un jeu de données synthétique avec ces agrégats suffit ; les nouveautés montrées sont l'éditeur de documents, le menu « / », Ask Metabot, les commentaires."
+ },
+ "notes_analyse": [
+  "Les relevés planches.sh sont décalés de +0,98 s (fps sans -ss) : utiliser les instants de ce fichier.",
+  "detecter_zooms.py : les 2 zooms sont corrects (×1,684, points fixes (643,525) et (1723,239)) mais fenetre_ref [80,80,1768,868] est faux (corrigé : [154,124,1612,831]) et la fin du zoom 2 (102,6) est fausse (carte de fin) : elle est à 92,6.",
+  "Après 'Payment method', le titre « What drives high spending » se retrouve sous le graphique Metabot : l'ordre final du document est Payment method → graphique → caption → Created with Metabot → What drives high spending.",
+  "La carte Metabot est créée avec l'IA Metabot : si Metabot n'est pas disponible dans l'instance de prise, un graphique inséré par « Chart > New chart » ou un graphique pré-créé est un plan B (le doublage dit « Let's try with Metabot »).",
+  "Typage de l'invite : coupure de montage à 59,0-59,1, donc taper le texte complet d'un coup est fidèle.",
+  "Sélection du paragraphe : triple-clic à 26,3 ; barre d'outils survolée de 27,25 à 30,65 ; sélection annulée à 30,7."
+ ]
 }
