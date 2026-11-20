@@ -1,0 +1,260 @@
+{
+ "_doc": "Doublage FR de « How to use models in Metabase | Getting started with Metabase » (365,09 s), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début de la phrase Whisper, ou d'un mot (horodatage par mot de transcription_en.json), décalé quand il le faut pour ne jamais annoncer une action avant l'écran FR (101,04 « Créer un nouveau modèle » dit pendant l'infobulle du « + », clic 104,75 ; 106,0 éditeur de notebook (survols 106,4/106,9) ; 122,74 / 126,4 / 130,7 : une réplique par pastille d'expression, clics 123,8 / 126,3-128,3 / 130,25 ; 149,0 aperçu (clic ▶ 150,3) ; 173,3 « Question » (Nouveau 174,0) ; 269,9 clic « Texte ou catégorie » puis recherche vide ; 290,1 métadonnées (en-tête 289,3, description 291,05, type 292,2-293,6) ; 297,0 filtre (entonnoir 298,35, colonne proposée 301,05) ; 326,2 Admin / Performances / Persistance (clics 327,3 / 328,62 / 329,62 / 330,85)). Contrôle : longueur lue / 14 ≤ t suivant − t pour chaque réplique ; dernière réplique finie avant 362,72 (disparition de la fenêtre). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les planches de travail/how-to-use-models-in-metabase/contexte/ et les NOTES_A à D. Choix : les deux renvois vers d'autres vidéos sont remplacés (133,5 : « Chacune n'est qu'une simple expression, rien de plus. », les quatre pastilles de « Colonne personnalisée » à l'écran ; 264,58 : « Le type le plus adapté : Texte ou catégorie », survolé dans le menu des filtres) ; aucune mention de version, d'abonnement, de tutoriel ou de lien. Démonstration des métadonnées adaptée à l'écran 0.65 (NOTES_C §1) : la colonne est « Accounts → Country » (typée Pays, absente du filtre « Texte ou catégorie », puis « Catégorie » dans « Type de colonne ») au lieu de « Mentions smell » ; la réplique sur les nouvelles colonnes (241,18) reste une généralité. Seuil « Compte à forte valeur » dit 1000 (écran : > 1000) ; booléens 1 / 0 à l'écran : jamais « vrai / faux » ; aucun chiffre de l'original cité. Création par la page « Modèles » et « Créer un nouveau modèle » (pas « Nouveau ») ; administration par « Admin », onglet Performances (non capturé par --explore, donc cité sans « »), « Persistance des modèles » ; sortie non commentée (ni engrenage, ni « Quitter l'administration ») ; infobulle Ctrl+clic jamais citée. Prononciation (texte_oral) : noms anglais de la base d'exemple dits en français (Invoices → les factures, Feedback → les avis, Accounts → les comptes, « Moyenne de Payment » → le paiement moyen, « Accounts → Country » → le pays du compte) ; « Feedback » gardé une fois (16,82, mot passé en français) ; 1000 lu « mille » ; libellés cités lus en minuscules sans « ». ",
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor"
+ },
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Parlons des modèles de Metabase."
+  },
+  {
+   "t": 3.72,
+   "texte": "Les modèles sont des sources de données dérivées, construites dans Metabase, qui rendent les données plus faciles à interroger que les tables brutes."
+  },
+  {
+   "t": 14.84,
+   "texte": "Prenons un exemple."
+  },
+  {
+   "t": 16.82,
+   "texte": "J'ai des résultats d'enquête client : la table « Feedback » de la base d'exemple.",
+   "texte_oral": "J'ai des résultats d'enquête client : la table feedback de la base d'exemple."
+  },
+  {
+   "t": 22.64,
+   "texte": "Pour mettre ces réponses en contexte, je veux voir comment elles varient selon le profil du client."
+  },
+  {
+   "t": 30.7,
+   "texte": "Voici un rapport que j'aimerais construire."
+  },
+  {
+   "t": 34.2,
+   "texte": "On y voit la note selon l'offre du client, l'ancienneté du compte au moment de répondre, ou si les clients qui paient le plus parlent davantage de la couleur."
+  },
+  {
+   "t": 46.54,
+   "texte": "Pour ce rapport, il me faut les réponses à l'enquête, comme la note, mais aussi les données du compte et des paiements, et même une logique métier sur mesure : le compte est-il à forte valeur, quel est son âge ?"
+  },
+  {
+   "t": 62.3,
+   "texte": "En réalité, clients, paiements et enquêtes viennent sans doute d'outils différents : ils sont donc dans des tables séparées de la base."
+  },
+  {
+   "t": 72.54,
+   "texte": "Pour un rapport, il faudrait joindre toutes ces tables, et réécrire la même logique pour chaque graphique."
+  },
+  {
+   "t": 81.3,
+   "texte": "Je pourrais demander à l'équipe data de créer de nouvelles vues dans la base. Mais je connais mieux ces données qu'elle : je préfère construire cette source moi-même, dans Metabase, et la réutiliser pour mon rapport."
+  },
+  {
+   "t": 97.36,
+   "texte": "C'est exactement ce que permettent les modèles."
+  },
+  {
+   "t": 101.04,
+   "texte": "Pour créer un modèle, je clique sur « Créer un nouveau modèle »,"
+  },
+  {
+   "t": 106.0,
+   "texte": "puis l'éditeur de notebook, ou du SQL, comme pour une question."
+  },
+  {
+   "t": 111.06,
+   "texte": "Voici mon modèle, créé pour l'enquête."
+  },
+  {
+   "t": 114.2,
+   "texte": "Il réunit « Invoices », « Feedback » et « Accounts »,",
+   "texte_oral": "Il réunit les factures, les avis et les comptes,"
+  },
+  {
+   "t": 119.22,
+   "texte": "calcule la « Moyenne de Payment » par compte,",
+   "texte_oral": "calcule le paiement moyen par compte,"
+  },
+  {
+   "t": 122.74,
+   "texte": "puis le « Compte à forte valeur », au-delà de 1000.",
+   "texte_oral": "puis le compte à forte valeur, au-delà de mille."
+  },
+  {
+   "t": 126.4,
+   "texte": "Il dit aussi si l'avis « Mentionne la couleur » ou « Mentionne l'odeur »,",
+   "texte_oral": "Il dit aussi si l'avis mentionne la couleur ou l'odeur,"
+  },
+  {
+   "t": 130.7,
+   "texte": "et l'âge du compte à la réponse."
+  },
+  {
+   "t": 133.4,
+   "texte": "Chacune n'est qu'une simple expression, rien de plus."
+  },
+  {
+   "t": 137.6,
+   "texte": "J'ai donc défini ce modèle exactement comme une question."
+  },
+  {
+   "t": 142.68,
+   "texte": "Un modèle sert de source : il n'a pas de visualisation, on en crée à partir de lui."
+  },
+  {
+   "t": 149.0,
+   "texte": "Mais j'en vois un aperçu en dessous."
+  },
+  {
+   "t": 152.16,
+   "texte": "Voici mes colonnes personnalisées, et des données de trois tables."
+  },
+  {
+   "t": 158.64,
+   "texte": "C'est une requête assez complexe, mais je ne la prépare qu'une fois. Ensuite, ce modèle sert de source à toutes mes questions sur l'enquête."
+  },
+  {
+   "t": 169.28,
+   "texte": "J'enregistre ce modèle : « Résultats de l'enquête ».",
+   "texte_oral": "J'enregistre ce modèle : résultats de l'enquête."
+  },
+  {
+   "t": 173.3,
+   "texte": "Puis je crée une « Question » qui part de ce modèle, comme d'une table."
+  },
+  {
+   "t": 178.4,
+   "texte": "Par exemple : la note moyenne, par offre."
+  },
+  {
+   "t": 182.68,
+   "texte": "Au départ, elles viennent de deux tables."
+  },
+  {
+   "t": 186.0,
+   "texte": "Mais ici, j'utilise simplement mon modèle comme source : il suffit de résumer pour obtenir un graphique."
+  },
+  {
+   "t": 194.5,
+   "texte": "Ou bien je pars de « Résultats de l'enquête » pour compter les mentions selon la valeur du compte.",
+   "texte_oral": "Ou bien je pars des résultats de l'enquête pour compter les mentions selon la valeur du compte."
+  },
+  {
+   "t": 202.04,
+   "texte": "Cela repose sur ma logique de « Compte à forte valeur ».",
+   "texte_oral": "Cela repose sur ma logique de compte à forte valeur."
+  },
+  {
+   "t": 206.64,
+   "texte": "Mais elle est déjà dans le modèle : je la réutilise."
+  },
+  {
+   "t": 211.2,
+   "texte": "J'utilise donc ce modèle comme une table, pour créer des questions."
+  },
+  {
+   "t": 216.3,
+   "texte": "Si vous connaissez Metabase, vous vous demandez peut-être : pourquoi pas des questions enregistrées ?"
+  },
+  {
+   "t": 223.82,
+   "texte": "Deux raisons : les métadonnées, et la persistance des modèles."
+  },
+  {
+   "t": 228.74,
+   "texte": "D'abord, les métadonnées."
+  },
+  {
+   "t": 230.8,
+   "texte": "Sur une table, Metabase choisit les graphiques et les filtres adaptés grâce à ce qu'il sait d'elle : types de données, valeurs, colonnes."
+  },
+  {
+   "t": 241.18,
+   "texte": "Mais pour une nouvelle colonne, comme dans mon modèle, ou un modèle en SQL, Metabase n'a pas ces informations."
+  },
+  {
+   "t": 249.92,
+   "texte": "Prenons cette question sur les mentions, et enregistrons-la dans un tableau de bord."
+  },
+  {
+   "t": 256.94,
+   "texte": "Le modèle contient le pays du compte, « Accounts → Country » : j'aimerais y relier un filtre.",
+   "texte_oral": "Le modèle contient le pays du compte : j'aimerais y relier un filtre."
+  },
+  {
+   "t": 264.58,
+   "texte": "Le type le plus adapté : « Texte ou catégorie ».",
+   "texte_oral": "Le type le plus adapté : texte ou catégorie."
+  },
+  {
+   "t": 269.9,
+   "texte": "Je le prends, mais le pays du compte n'est pas proposé : aucun résultat."
+  },
+  {
+   "t": 275.4,
+   "texte": "Pour Metabase, cette colonne est un pays, pas une catégorie. Mais je peux le préciser dans le modèle."
+  },
+  {
+   "t": 283.2,
+   "texte": "De retour dans le modèle, je clique sur les trois points, puis sur Modifier les métadonnées."
+  },
+  {
+   "t": 290.1,
+   "texte": "Sur « Accounts → Country », j'ajoute une description, et je passe le « Type de colonne » à « Catégorie ».",
+   "texte_oral": "Sur la colonne du pays, j'ajoute une description, et je passe le type de colonne à catégorie."
+  },
+  {
+   "t": 297.0,
+   "texte": "Maintenant, avec un filtre « Texte ou catégorie », la colonne est proposée.",
+   "texte_oral": "Maintenant, avec un filtre texte ou catégorie, la colonne est proposée."
+  },
+  {
+   "t": 302.6,
+   "texte": "Deuxième raison : la persistance des modèles."
+  },
+  {
+   "t": 306.08,
+   "texte": "Une table vit dans la base, pas une question."
+  },
+  {
+   "t": 309.62,
+   "texte": "Quand vous posez une question, Metabase interroge votre base : à chaque usage d'une question enregistrée, la base refait tout le calcul."
+  },
+  {
+   "t": 320.02,
+   "texte": "Un tableau de bord qui réutilise beaucoup une question enregistrée ralentit vite."
+  },
+  {
+   "t": 326.2,
+   "texte": "Dans « Admin », onglet Performances, un administrateur peut activer la « Persistance des modèles ».",
+   "texte_oral": "Dans admin, onglet performances, un administrateur peut activer la persistance des modèles."
+  },
+  {
+   "t": 333.0,
+   "texte": "Ses résultats sont stockés dans un schéma dédié : plus besoin de tout recalculer."
+  },
+  {
+   "t": 339.34,
+   "texte": "Un modèle se situe entre la table et la question enregistrée."
+  },
+  {
+   "t": 344.66,
+   "texte": "En résumé :"
+  },
+  {
+   "t": 346.8,
+   "texte": "Un modèle est une source réutilisable, créée dans Metabase."
+  },
+  {
+   "t": 351.3,
+   "texte": "On le construit comme une question, et l'utilise comme une table."
+  },
+  {
+   "t": 356.3,
+   "texte": "Ses métadonnées aident les filtres, et sa persistance stocke ses résultats."
+  }
+ ]
+}

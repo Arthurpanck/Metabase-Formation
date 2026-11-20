@@ -1,0 +1,440 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »). Une réplique longue est répartie sur plusieurs sous-titres, au prorata des caractères ; fin = min(t suivant − 0,1 ; t + longueur/13 + 0,4) ; dernier sous-titre fini avant 362,72.",
+ "sous_titres": [
+  [
+   0.0,
+   2.86,
+   "Parlons des modèles de Metabase."
+  ],
+  [
+   3.72,
+   9.38,
+   "Les modèles sont des sources de données\\Ndérivées, construites dans Metabase,"
+  ],
+  [
+   9.38,
+   14.74,
+   "qui rendent les données plus faciles\\Nà interroger que les tables brutes."
+  ],
+  [
+   14.84,
+   16.7,
+   "Prenons un exemple."
+  ],
+  [
+   16.82,
+   22.54,
+   "J'ai des résultats d'enquête client : la\\Ntable « Feedback » de la base d'exemple."
+  ],
+  [
+   22.64,
+   25.65,
+   "Pour mettre ces réponses en contexte,"
+  ],
+  [
+   25.65,
+   30.6,
+   "je veux voir comment elles\\Nvarient selon le profil du client."
+  ],
+  [
+   30.7,
+   34.1,
+   "Voici un rapport que\\Nj'aimerais construire."
+  ],
+  [
+   34.2,
+   37.5,
+   "On y voit la note selon l'offre du client,"
+  ],
+  [
+   37.5,
+   41.03,
+   "l'ancienneté du compte\\Nau moment de répondre,"
+  ],
+  [
+   41.03,
+   46.44,
+   "ou si les clients qui paient le plus\\Nparlent davantage de la couleur."
+  ],
+  [
+   46.54,
+   50.53,
+   "Pour ce rapport, il me faut\\Nles réponses à l'enquête,"
+  ],
+  [
+   50.53,
+   55.42,
+   "comme la note, mais aussi les\\Ndonnées du compte et des paiements,"
+  ],
+  [
+   55.42,
+   58.36,
+   "et même une logique métier sur mesure :"
+  ],
+  [
+   58.36,
+   62.2,
+   "le compte est-il à forte\\Nvaleur, quel est son âge ?"
+  ],
+  [
+   62.3,
+   68.66,
+   "En réalité, clients, paiements et enquêtes\\Nviennent sans doute d'outils différents :"
+  ],
+  [
+   68.66,
+   72.44,
+   "ils sont donc dans des\\Ntables séparées de la base."
+  ],
+  [
+   72.54,
+   77.02,
+   "Pour un rapport, il faudrait\\Njoindre toutes ces tables,"
+  ],
+  [
+   77.02,
+   81.09,
+   "et réécrire la même logique\\Npour chaque graphique."
+  ],
+  [
+   81.3,
+   87.07,
+   "Je pourrais demander à l'équipe data de\\Ncréer de nouvelles vues dans la base."
+  ],
+  [
+   87.07,
+   90.29,
+   "Mais je connais mieux\\Nces données qu'elle :"
+  ],
+  [
+   90.29,
+   93.59,
+   "je préfère construire\\Ncette source moi-même,"
+  ],
+  [
+   93.59,
+   97.26,
+   "dans Metabase, et la\\Nréutiliser pour mon rapport."
+  ],
+  [
+   97.36,
+   100.94,
+   "C'est exactement ce que\\Npermettent les modèles."
+  ],
+  [
+   101.04,
+   105.9,
+   "Pour créer un modèle, je clique\\Nsur « Créer un nouveau modèle »,"
+  ],
+  [
+   106.0,
+   110.96,
+   "puis l'éditeur de notebook, ou\\Ndu SQL, comme pour une question."
+  ],
+  [
+   111.06,
+   114.1,
+   "Voici mon modèle, créé pour l'enquête."
+  ],
+  [
+   114.2,
+   118.29,
+   "Il réunit « Invoices »,\\N« Feedback » et « Accounts »,"
+  ],
+  [
+   119.22,
+   122.47,
+   "calcule la « Moyenne de Payment »\\Npar compte,"
+  ],
+  [
+   122.74,
+   126.3,
+   "puis le « Compte à forte valeur »,\\Nau-delà de 1000."
+  ],
+  [
+   126.4,
+   128.38,
+   "Il dit aussi si l'avis « Mentionne"
+  ],
+  [
+   128.38,
+   130.6,
+   "la couleur » ou « Mentionne l'odeur »,"
+  ],
+  [
+   130.7,
+   133.3,
+   "et l'âge du compte à la réponse."
+  ],
+  [
+   133.4,
+   137.5,
+   "Chacune n'est qu'une simple\\Nexpression, rien de plus."
+  ],
+  [
+   137.6,
+   142.38,
+   "J'ai donc défini ce modèle\\Nexactement comme une question."
+  ],
+  [
+   142.68,
+   148.9,
+   "Un modèle sert de source : il n'a pas de\\Nvisualisation, on en crée à partir de lui."
+  ],
+  [
+   149.0,
+   152.06,
+   "Mais j'en vois un aperçu en dessous."
+  ],
+  [
+   152.16,
+   157.64,
+   "Voici mes colonnes personnalisées,\\Net des données de trois tables."
+  ],
+  [
+   158.64,
+   163.8,
+   "C'est une requête assez complexe,\\Nmais je ne la prépare qu'une fois."
+  ],
+  [
+   163.8,
+   169.18,
+   "Ensuite, ce modèle sert de source à\\Ntoutes mes questions sur l'enquête."
+  ],
+  [
+   169.28,
+   173.2,
+   "J'enregistre ce modèle :\\N« Résultats de l'enquête »."
+  ],
+  [
+   173.3,
+   178.3,
+   "Puis je crée une « Question » qui\\Npart de ce modèle, comme d'une table."
+  ],
+  [
+   178.4,
+   181.95,
+   "Par exemple : la note moyenne, par offre."
+  ],
+  [
+   182.68,
+   185.9,
+   "Au départ, elles viennent de deux tables."
+  ],
+  [
+   186.0,
+   190.57,
+   "Mais ici, j'utilise simplement\\Nmon modèle comme source :"
+  ],
+  [
+   190.57,
+   194.4,
+   "il suffit de résumer pour\\Nobtenir un graphique."
+  ],
+  [
+   194.5,
+   198.34,
+   "Ou bien je pars de\\N« Résultats de l'enquête » pour"
+  ],
+  [
+   198.34,
+   201.94,
+   "compter les mentions\\Nselon la valeur du compte."
+  ],
+  [
+   202.04,
+   206.44,
+   "Cela repose sur ma logique\\Nde « Compte à forte valeur »."
+  ],
+  [
+   206.64,
+   211.04,
+   "Mais elle est déjà dans le\\Nmodèle : je la réutilise."
+  ],
+  [
+   211.2,
+   216.2,
+   "J'utilise donc ce modèle comme une\\Ntable, pour créer des questions."
+  ],
+  [
+   216.3,
+   220.68,
+   "Si vous connaissez Metabase,\\Nvous vous demandez peut-être :"
+  ],
+  [
+   220.68,
+   223.72,
+   "pourquoi pas des questions enregistrées ?"
+  ],
+  [
+   223.82,
+   228.64,
+   "Deux raisons : les métadonnées,\\Net la persistance des modèles."
+  ],
+  [
+   228.74,
+   230.7,
+   "D'abord, les métadonnées."
+  ],
+  [
+   230.8,
+   231.87,
+   "Sur une table,"
+  ],
+  [
+   231.87,
+   234.79,
+   "Metabase choisit les graphiques et les"
+  ],
+  [
+   234.79,
+   238.32,
+   "filtres adaptés grâce à\\Nce qu'il sait d'elle :"
+  ],
+  [
+   238.32,
+   241.08,
+   "types de données, valeurs, colonnes."
+  ],
+  [
+   241.18,
+   245.46,
+   "Mais pour une nouvelle\\Ncolonne, comme dans mon modèle,"
+  ],
+  [
+   245.46,
+   249.82,
+   "ou un modèle en SQL, Metabase\\Nn'a pas ces informations."
+  ],
+  [
+   249.92,
+   256.78,
+   "Prenons cette question sur les mentions,\\Net enregistrons-la dans un tableau de bord."
+  ],
+  [
+   256.94,
+   259.24,
+   "Le modèle contient le pays du compte,"
+  ],
+  [
+   259.24,
+   262.65,
+   "« Accounts → Country » :\\Nj'aimerais y relier un filtre."
+  ],
+  [
+   264.58,
+   268.36,
+   "Le type le plus adapté :\\N« Texte ou catégorie »."
+  ],
+  [
+   269.9,
+   275.3,
+   "Je le prends, mais le pays du compte\\Nn'est pas proposé : aucun résultat."
+  ],
+  [
+   275.4,
+   278.56,
+   "Pour Metabase, cette colonne est un pays,"
+  ],
+  [
+   278.56,
+   283.1,
+   "pas une catégorie. Mais je peux\\Nle préciser dans le modèle."
+  ],
+  [
+   283.2,
+   287.46,
+   "De retour dans le modèle, je\\Nclique sur les trois points,"
+  ],
+  [
+   287.46,
+   290.0,
+   "puis sur Modifier les métadonnées."
+  ],
+  [
+   290.1,
+   293.57,
+   "Sur « Accounts → Country »,\\Nj'ajoute une description,"
+  ],
+  [
+   293.57,
+   296.9,
+   "et je passe le « Type de colonne »\\Nà « Catégorie »."
+  ],
+  [
+   297.0,
+   300.72,
+   "Maintenant, avec un filtre\\N« Texte ou catégorie »,"
+  ],
+  [
+   300.72,
+   302.5,
+   "la colonne est proposée."
+  ],
+  [
+   302.6,
+   305.98,
+   "Deuxième raison : la\\Npersistance des modèles."
+  ],
+  [
+   306.08,
+   309.52,
+   "Une table vit dans la\\Nbase, pas une question."
+  ],
+  [
+   309.62,
+   314.35,
+   "Quand vous posez une question,\\NMetabase interroge votre base :"
+  ],
+  [
+   314.35,
+   319.92,
+   "à chaque usage d'une question enregistrée,\\Nla base refait tout le calcul."
+  ],
+  [
+   320.02,
+   326.1,
+   "Un tableau de bord qui réutilise beaucoup\\Nune question enregistrée ralentit vite."
+  ],
+  [
+   326.2,
+   328.66,
+   "Dans « Admin », onglet Performances,"
+  ],
+  [
+   328.66,
+   332.9,
+   "un administrateur peut activer\\Nla « Persistance des modèles »."
+  ],
+  [
+   333.0,
+   339.24,
+   "Ses résultats sont stockés dans un schéma\\Ndédié : plus besoin de tout recalculer."
+  ],
+  [
+   339.34,
+   344.43,
+   "Un modèle se situe entre la\\Ntable et la question enregistrée."
+  ],
+  [
+   344.66,
+   345.91,
+   "En résumé :"
+  ],
+  [
+   346.8,
+   351.2,
+   "Un modèle est une source\\Nréutilisable, créée dans Metabase."
+  ],
+  [
+   351.3,
+   356.2,
+   "On le construit comme une question,\\Net l'utilise comme une table."
+  ],
+  [
+   356.3,
+   362.47,
+   "Ses métadonnées aident les filtres, et\\Nsa persistance stocke ses résultats."
+  ]
+ ]
+}
