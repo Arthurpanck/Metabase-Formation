@@ -2327,3 +2327,60 @@ ElevenLabs : 35 répliques en une prise, aucune régénération, ≈ 1 650 carac
 
 ### Reste imparfait
 Pas de bulle face cam (voulu). Onglets « Inspect » et « Dependencies », et sélecteur de branche « main », absents (édition libre). « Staging » est construite dans l'éditeur de requête (SQL dans l'original). Page d'arrivée du Studio = « Guide » (tables dans l'original). Après sa modification, « Staging » reste 2ᵉ (ordre de création), comme l'original. Les onglets « Jobs » et « Runs » s'appellent tous deux « Exécutions » (traduction officielle). « B-Tree » lu « bi-tri » (Whisper entend « bitri »). Rendu à 30 i/s (original à 60 i/s). Données de pizzas recréées (mêmes colonnes, autres valeurs).
+
+## 57. « New in Metabase 51: Multiple time breakouts » (072, 59 s) avec `/traduire-video`
+
+Nouvelle vidéo courte traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Plusieurs regroupements par date - FR (doublage Clémence).mp4`, 58,86 s (= original), 1920×1080, 30 i/s, -16,6 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit pour le contrôle, non incrusté). Metabase **0.65.6.2** (fr, édition libre, thème clair).
+
+**Choix de la vidéo.** Cinq sessions lancées à 21:23 avec la même consigne (`list_sessions`). Deux propositions de répartition contradictoires ont circulé par `send_message`. Celle-ci a pris la seule vidéo attribuée à personne d'autre dans les deux propositions, la **072**, et a poussé sa réservation sur `main` dès 21:26 (`projets/<slug>/RESERVATION`, retirée à la livraison). Les sœurs ont ensuite constaté que 057, 058, 060, 063, 064 et 066 sont Pro (jeton) et se sont réparti 062, 071, 074 et 075.
+
+**Consignes particulières respectées.** La voix ne parle ni de version (« In Metabase 51, you can now… » → « Désormais, découpez vos graphiques… »), ni d'abonnement, de pouce ou de description. L'original n'a ni motion design ni schéma, seulement une face cam plein cadre (0-6 s) qui se réduit en bulle. Elle est remplacée par une **carte titre animée** dans le style de la démo (fond `#F0F4FC`, logo de points) : titre, sous-titre, et un schéma qui se construit pendant la 1re réplique. Une carte « Created At » s'affiche, puis deux flèches vers les pastilles vertes de l'éditeur, « Created At: Année » et « Created At: Mois de l’année ». Ensuite, la fenêtre apparaît en fondu comme la face cam qui s'efface.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 21:24 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (5 sessions sœurs, coordination, réservation poussée sur `main`), consignes, vidéo par Git LFS, dossier, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, confirmé), storyboard de 15 phrases et 48 actions relevées à 4 i/s, rapport | **Analyse** (Sonnet 5.5, `medium`) | 5 min 27 (21:26:20 → 21:31:47) | 0:08 |
+| En parallèle : Metabase 0.65.6.2 (image neuve), configuration FR, glossaire, `preparer_donnees.py` (1 question, axes inversés au 1er essai), instantané, 5 essais d'exploration de l'interface (« Plus… », apostrophe `’`, palette) | principal | ~9 min | — |
+| Scénario minuté : 6 essais `--debug` (barre de navigation ouverte, clic sur « Infos », caractères nuls), TERMINÉ ×2 dont `--explore`, `contexte_ecran.py` | principal | ~10 min (→ 21:45:21) | 0:21 |
+| Traduction voyante : 11 répliques, sous-titres, textes de la carte titre, 0 bloquant ; relecture (réplique 2 raccourcie) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 07 | 0:24 |
+| En parallèle : prise 1 (retard max 5,3 s, rattrapé par les ancres), `cartes.py`, rendu d'essai avec la voix anglaise | principal | ~6 min | — |
+| Voix : test sur la réplique 1, 10 autres, assemblage (décalage max 0,06 s), transcription, -16,6 LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 04 | 0:26 |
+| Rendu v1 avec la voix FR (1 min 43) | principal | 2 min | 0:28 (première version livrable) |
+| Contrôle qualité : clics mesurés à 4 i/s dans les deux vidéos, voix transcrite, artefacts ; 1 bloquant, 3 à corriger, 2 mineurs | **QA** (Opus 5.5, `high`) | 5 min 12 | 0:34 |
+| Corrections : `fondu_fin`, infobulle, bouton « par mois » avancé, bulle d'URL, heures en 24 h, réplique 4 coupée dans son silence (aucun crédit), sous-titre de la carte ; prises 2 et 3, rendus | principal | 8 min | 0:42 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v51, commit, push | principal | ~5 min | **≈ 0 h 47** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous ont été lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`. Pas de sous-agent de scénario : vidéo de 59 s, un seul écran.
+
+Tokens des sous-agents : Analyse 206 k ; Traducteur 122 k ; Voix 85 k ; QA 210 k.
+ElevenLabs : 11 générations (une prise par réplique), 715 caractères envoyés, aucune régénération.
+
+### Ce qui a marché
+- **Données identiques à +3 ans** : « Graphique annuel » recrée « YoY chart » (somme de Total, mois en abscisse, une série par année). Le tableau croisé redonne exactement les valeurs de l'original : minuit 22, 50, 113, 123, 108, 49, 27, total 492.
+- **Exploration avant le scénario minuté** : un brouillon `scenes.js` sans tempo, lancé 5 fois en `--debug --explore`, a fait apparaître tous les écarts 0.65 avant d'écrire les instants : base puis table, bouton « par mois », bouton « Plus… », roue des options du tableau croisé, onglet « Mise en forme conditionnelle », palette.
+- **Réplique coupée dans son silence** (méthode v8) : « …et, c'est nouveau, par Mois de l'année » posée à 21,9 s. « Mois » tombe à ≈ 23,3 s, contre 23,4 s pour « months of the year » dans l'original. Aucun crédit.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v51 »)
+1. La bulle d'URL de Chrome persiste après la navigation si le `href` est remis avant le clic. Les éléments du menu « Nouveau » naviguent sans `href`.
+2. Le sous-menu temporel s'ouvre au clic en 0.65 (au survol en 0.51) : le clic doit tomber à l'instant d'ouverture de l'original.
+3. Traduction 0.65.6.2 : caractères nuls et de contrôle. Le correctif `corrigerTraduction` est généralisé.
+4. `fondu_fin` par défaut de `composer.py` : la fenêtre disparaissait 2,9 s avant la fin.
+5. Format 12 h des heures dans une interface française : réglage `custom-formatting`.
+
+### Reste imparfait
+- Pas de bulle face cam (voulu).
+- Nombres au format anglais (60,000), réglage de Metabase.
+- Les noms de colonnes et de tables restent en anglais (« Created At », « Timestamp », « Analytic Events »), comme les données d'exemple.
+- Le choix de la table se fait en deux temps : la 0.65 n'affiche pas les « Récents » de l'original.
+- La barre de navigation 0.65 est fermée au départ.
+- À 47,2 s, le sélecteur de visualisations s'ouvre ≈ 0,3 s plus tard.
+- Couleurs des séries différentes de l'original (palette 0.65).

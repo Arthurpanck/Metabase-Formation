@@ -22,6 +22,9 @@ ORDERS, CREATED_AT, TOTAL = 2, 13, 5
 ids_path = os.path.join(HERE, 'ids.json')
 NOM = "Graphique annuel"
 
+# heures au format 24 h (« 14:00 » et non « 2:00 PM ») : le tableau croisé affiche l'heure de la journée
+api('PUT', '/setting/custom-formatting', {"value": {"type/Temporal": {"time_style": "HH:mm"}}})
+
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
     for c in api('GET', '/card'):

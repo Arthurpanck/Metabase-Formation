@@ -49,8 +49,6 @@ module.exports = (M) => {
       f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
     });
   }
-  /** lien à URL très longue : bulle d'état de Chrome au survol -> href court (navigation par le routeur) */
-  const hrefCourt = (loc, h) => loc.evaluate((e, h) => { const a = e.closest('a') || e.querySelector('a'); if (a && a.getAttribute('href')) a.setAttribute('href', h); }, h).catch(() => {});
 
   const nouveau = () => P().getByRole('button', { name: 'Nouveau' }).first();
   const fonction = () => P().getByText('Choisissez une fonction ou une métrique');
@@ -69,11 +67,14 @@ module.exports = (M) => {
     await hoverAt(tNouveau - 0.1, nouveau(), { dur: 0.6 });
     await clickAt(tNouveau, nouveau(), { dur: 0.1 });
     const q = page.getByRole('menuitem', { name: 'Question' });
-    await q.waitFor(); await hrefCourt(q, '/question/notebook');
+    await q.waitFor();
+    // bulle d'URL de Chrome (QA) : le menu navigue par le routeur (onClick), le href n'est pas nécessaire -> retiré
+    // pour de bon (le remettre avant le clic laisse la bulle affichée après la navigation)
+    await q.evaluate(e => e.removeAttribute('href'));
     await hoverAt(tQuestion - 0.1, q, { dur: 0.5 });
-    await clickAt(tQuestion, q, { dur: 0.1 });
+    await clickAt(tQuestion, q, { dur: 0.05 });
     const sd = page.getByRole('menuitem', { name: /Sample Database/ }).first();
-    await sd.waitFor({ timeout: 20000 }); anchor(tQuestion + 0.25);
+    await sd.waitFor({ timeout: 20000 }); await sleep(150); anchor(tQuestion + 0.25);
     await shot('donnees');
     // étape en plus de la 0.65 (base puis table), faite vite
     await clickAt(tTable - 0.45, sd, { dur: 0.25 });
@@ -120,7 +121,7 @@ module.exports = (M) => {
       await vers(11.75, 420, 700, 0.6);
       await vers(12.4, 900, 680, 0.6); await shot('barres');
       await vers(13.3, 1520, 640, 0.85);
-      await vers(14.4, 1600, 400, 0.9);
+      await vers(14.4, 1700, 520, 0.9);   // hors des barres (pas d'infobulle, QA)
     },
     // 15 → 25,5 : nouvelle question sur Orders, Année + Mois de l'année
     async orders() {
@@ -135,12 +136,12 @@ module.exports = (M) => {
       await hoverAt(19.8, regrouper(), { dur: 0.5 });
       await clickAt(19.95, regrouper(), { dur: 0.1 });
       await colonne('Created At').waitFor(); await shot('colonnes');
-      await regroupement(20.7, 21.15, null, 21.55, 'Created At', 'Année');
+      await regroupement(20.35, 20.7, null, 21.4, 'Created At', 'Année');
       await P().getByText('Created At: Année', { exact: true }).first().waitFor(); await shot('annee');
       await hoverAt(22.2, plus(), { dur: 0.5 });
       await clickAt(22.3, plus(), { dur: 0.1 });
       await colonne('Created At').waitFor();
-      await regroupement(22.75, 23.3, 23.8, 24.3, 'Created At', 'Mois de l’année');
+      await regroupement(22.6, 23.0, 23.6, 24.15, 'Created At', 'Mois de l’année');
       await P().getByText('Created At: Mois de l’année', { exact: true }).first().waitFor(); await shot('deux_regroupements');
       await hoverAt(25.4, visualiser(), { dur: 0.7 });
       await clickAt(25.5, visualiser(), { dur: 0.1 });
@@ -172,12 +173,12 @@ module.exports = (M) => {
       await hoverAt(38.75, regrouper(), { dur: 0.5 });
       await clickAt(38.85, regrouper(), { dur: 0.1 });
       await colonne('Timestamp').waitFor();
-      await regroupement(39.5, 40.1, 40.7, 41.15, 'Timestamp', 'Jour de la semaine');
+      await regroupement(39.2, 39.55, 40.45, 41.0, 'Timestamp', 'Jour de la semaine');
       await P().getByText('Timestamp: Jour de la semaine', { exact: true }).first().waitFor(); await shot('jour');
       await hoverAt(41.75, plus(), { dur: 0.45 });
       await clickAt(41.85, plus(), { dur: 0.1 });
       await colonne('Timestamp').waitFor();
-      await regroupement(42.4, 42.85, 43.3, 44.1, 'Timestamp', 'Heure de la journée');
+      await regroupement(42.15, 42.5, 43.15, 43.95, 'Timestamp', 'Heure de la journée');
       await P().getByText('Timestamp: Heure de la journée', { exact: true }).first().waitFor(); await shot('heure');
       await hoverAt(45.25, visualiser(), { dur: 0.8 });
       await clickAt(45.4, visualiser(), { dur: 0.1 });

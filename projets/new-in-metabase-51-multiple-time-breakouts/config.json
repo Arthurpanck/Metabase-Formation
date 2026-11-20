@@ -67,7 +67,12 @@
         "fondu_entree": 0.4
       }
     ],
-    "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam plein cadre (0-6,5 s), schéma « une colonne de date -> deux regroupements » construit pendant la 1re réplique ; la fenêtre apparaît en fondu 5,95-6,5 s comme la face cam qui se réduit dans l'original. Pas de bulle face cam ensuite. « debut » = fin du fondu d'entrée."
+    "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam plein cadre (0-6,5 s), schéma « une colonne de date -> deux regroupements » construit pendant la 1re réplique ; la fenêtre apparaît en fondu 5,95-6,5 s comme la face cam qui se réduit dans l'original. Pas de bulle face cam ensuite. « debut » = fin du fondu d'entrée.",
+    "fondu_fin": [
+      59.5,
+      60
+    ],
+    "_fondu_fin": "pas de fondu de fin : l'original garde la carte de chaleur jusqu'à 58,86 s (défaut composer.py = DUR-2,9)"
   },
   "voix": {
     "fournisseur": "ElevenLabs",
