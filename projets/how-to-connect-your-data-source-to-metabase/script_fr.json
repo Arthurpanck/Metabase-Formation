@@ -1,0 +1,158 @@
+{
+ "_doc": "Doublage FR de « How to connect your data source to Metabase » (160 s ; voix EN de 0 à 156,1 s), rejoué dans Metabase 0.65.6.2 en français (assistant d'installation de Clémence, base PostgreSQL « Taco Shop »). t = instant (s) dans la vidéo d'origine : début de phrase, ou instant de l'action quand la phrase EN couvre plusieurs actions (curseur sur PostgreSQL 23,5 ; « Connecter la base de données » 59,5 ; « Emmenez-moi sur Metabase » 65,7 ; « Bases de données » 79,5 ; survol Item 90,6 ; survol Price 95,75 ; « Total » 105,0 ; survol de novembre 120,3), pour ne jamais annoncer une action avant qu'elle ait lieu. Phrases fusionnées (créneaux trop courts) : 1-2 (0-6,7), 27-28 (« Cool » + par semaine), 29-30 (par mois), 37-38 (remerciement + invitation). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe (SQL, SSL, SSH épelés ; PostgreSQL lu « Postgres » ; Price lu « prix » ; 13 % en toutes lettres). Champ Schemas non traduit à l'écran : dit « les schémas », sans guillemets. Écrit en voyant les 39 planches de travail/<slug>/contexte/. Consignes utilisateur : pas d'auto-présentation (« This is Matthew from Metabase » supprimé), aucune mention de version ni de nouveauté, aucun appel à s'abonner / liker / tutoriel ; l'argument commercial final (essai gratuit de 14 jours) est remplacé par une invitation neutre à connecter sa base et analyser ses données, puis « À bientôt ! ». Noms de colonnes et de plats (Item, Price, Total, California Burrito) laissés en anglais : ce sont des données.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour ! Voyons comme il est rapide de connecter votre base de données et de l'analyser."
+  },
+  {
+   "t": 6.7,
+   "texte": "Que vous sachiez coder ou non."
+  },
+  {
+   "t": 9.12,
+   "texte": "Allons-y !"
+  },
+  {
+   "t": 10.9,
+   "texte": "Voici un Metabase tout neuf."
+  },
+  {
+   "t": 13.82,
+   "texte": "J'ai fait les premières étapes. Reste à ajouter vos données : une base ou un entrepôt de données."
+  },
+  {
+   "t": 20.84,
+   "texte": "Ici, on se connecte à PostgreSQL.",
+   "texte_oral": "Ici, on se connecte à Postgres."
+  },
+  {
+   "t": 23.5,
+   "texte": "Je clique dessus."
+  },
+  {
+   "t": 25.32,
+   "texte": "Comme « Nom d’affichage », je saisis Taco Shop."
+  },
+  {
+   "t": 29.62,
+   "texte": "Vos utilisateurs verront ce nom, modifiable à tout moment."
+  },
+  {
+   "t": 33.92,
+   "texte": "Récupérez l'« Hôte », le « Port », le « Nom de la base de données », le « Nom d’utilisateur » et le « Mot de passe ». À tout de suite !"
+  },
+  {
+   "t": 43.86,
+   "texte": "Une fois saisis, passons aux schémas."
+  },
+  {
+   "t": 47.14,
+   "texte": "On peut tout garder, ou « Uniquement ceux-ci... » : ici, le schéma public."
+  },
+  {
+   "t": 52.5,
+   "texte": "C'est fait."
+  },
+  {
+   "t": 53.5,
+   "texte": "Plus de sécurité aussi : SSL ou tunnel SSH.",
+   "texte_oral": "Plus de sécurité aussi : S S L ou tunnel S S H."
+  },
+  {
+   "t": 58.45,
+   "texte": "À activer au besoin."
+  },
+  {
+   "t": 60.15,
+   "texte": "Et je clique sur « Connecter la base de données »."
+  },
+  {
+   "t": 63.14,
+   "texte": "Ensuite, je clique sur « Terminer »,"
+  },
+  {
+   "t": 65.7,
+   "texte": "puis sur « Emmenez-moi sur Metabase »."
+  },
+  {
+   "t": 68.68,
+   "texte": "Selon la taille de votre base, la synchronisation peut prendre un moment."
+  },
+  {
+   "t": 74.64,
+   "texte": "Une fois prête, chacun peut se connecter et explorer les données."
+  },
+  {
+   "t": 79.5,
+   "texte": "Allons dans « Bases de données », puis « Taco Shop », et ouvrons la table « Taco Shop Orders »."
+  },
+  {
+   "t": 86.92,
+   "texte": "Une fois chargée, il y a de quoi faire."
+  },
+  {
+   "t": 90.6,
+   "texte": "Au survol d'« Item », on voit les six plats du menu."
+  },
+  {
+   "t": 95.75,
+   "texte": "Sur « Price » : la « Moyenne », le « Min » et le « Max ».",
+   "texte_oral": "Sur le prix : la moyenne, le min et le max."
+  },
+  {
+   "t": 99.38,
+   "texte": "Sans écrire de SQL, je veux suivre nos ventes.",
+   "texte_oral": "Sans écrire de S Q L, je veux suivre nos ventes."
+  },
+  {
+   "t": 103.26,
+   "texte": "Comment faire ?"
+  },
+  {
+   "t": 105.0,
+   "texte": "Il suffit de cliquer sur « Total », puis « Somme au fil du temps »."
+  },
+  {
+   "t": 109.98,
+   "texte": "Super ! On voit le total des ventes, par semaine."
+  },
+  {
+   "t": 114.42,
+   "texte": "Je préfère par mois : je clique sur « Mois »."
+  },
+  {
+   "t": 118.06,
+   "texte": "Et voilà une belle courbe."
+  },
+  {
+   "t": 120.3,
+   "texte": "Au survol, l'infobulle affiche la date et la « Somme de Total »."
+  },
+  {
+   "t": 125.42,
+   "texte": "Soit moins 13 % par rapport au mois précédent.",
+   "texte_oral": "Soit moins treize pour cent par rapport au mois précédent."
+  },
+  {
+   "t": 130.84,
+   "texte": "Ici, il y a un pic : on veut comprendre pourquoi."
+  },
+  {
+   "t": 135.02,
+   "texte": "Sans rien paramétrer, je clique sur ce point, puis « Ventiler par… » et « Item »."
+  },
+  {
+   "t": 141.44,
+   "texte": "On retrouve nos six plats : le California Burrito arrive en tête des ventes."
+  },
+  {
+   "t": 148.62,
+   "texte": "Merci ! À vous de connecter votre base de données et de commencer à analyser vos données."
+  },
+  {
+   "t": 155.82,
+   "texte": "À bientôt !"
+  }
+ ]
+}

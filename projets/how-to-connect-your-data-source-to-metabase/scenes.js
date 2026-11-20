@@ -40,15 +40,14 @@ module.exports = (M) => {
   const pastille = (visible) => P().evaluate((v) => {
     let e = document.getElementById('__pastille');
     if (!e) {
-      e = document.createElement('div'); e.id = '__pastille';
-      const touche = (t) => `<span style="display:inline-block;min-width:22px;padding:3px 8px;margin:0 3px;border-radius:6px;background:#3b3f45;border:1px solid #5a5f66;box-shadow:0 2px 0 #1c1e21;font:600 15px Lato,sans-serif;color:#f4f5f6;text-align:center">${t}</span>`;
-      e.innerHTML = touche('Ctrl') + '<span style="color:#c9ced4;font:600 14px Lato,sans-serif">+</span>' + touche('V');
-      Object.assign(e.style, { position: 'fixed', left: '50%', bottom: '34px', transform: 'translateX(-50%) scale(.92)', zIndex: 2147483646,
-        padding: '8px 12px', borderRadius: '10px', background: 'rgba(32,34,38,.92)', boxShadow: '0 6px 18px rgba(0,0,0,.25)',
-        opacity: '0', transition: 'opacity .12s ease, transform .12s ease', pointerEvents: 'none', display: 'flex', alignItems: 'center' });
+      e = document.createElement('div'); e.id = '__pastille'; e.textContent = 'Ctrl V';
+      Object.assign(e.style, { position: 'fixed', left: '50%', bottom: '26px', transform: 'translateX(-50%) scale(.94)', zIndex: 2147483646,
+        padding: '9px 20px', borderRadius: '12px', background: 'rgba(38,40,44,.9)', boxShadow: '0 6px 18px rgba(0,0,0,.22)',
+        color: '#fff', font: '700 26px Lato, "Helvetica Neue", Arial, sans-serif', letterSpacing: '1px',
+        opacity: '0', transition: 'opacity .08s ease, transform .08s ease', pointerEvents: 'none' });
       document.body.appendChild(e);
     }
-    e.style.opacity = v ? '1' : '0'; e.style.transform = `translateX(-50%) scale(${v ? 1 : 0.92})`;
+    e.style.opacity = v ? '1' : '0'; e.style.transform = `translateX(-50%) scale(${v ? 1 : 0.94})`;
   }, visible);
 
   /** défilement doux de la page de l'assistant (molette en plusieurs pas, sur la durée dur) */
@@ -63,7 +62,10 @@ module.exports = (M) => {
     const d = b.y - y; if (Math.abs(d) > 4) await defiler(d, dur);
   }
   /** saisie lettre par lettre dans un champ de formulaire (pas d'Échap, v6) */
-  async function taper(t, txt, msParCar) { await at(t); anchor(t); await P().keyboard.type(txt, { delay: M.DEBUG ? 0 : msParCar }); }
+  async function taper(t, txt, msParCar, tFin) {
+    await at(t); anchor(t); await P().keyboard.type(txt, { delay: M.DEBUG ? 0 : msParCar });
+    if (tFin) anchor(tFin);   // fin de saisie de l'original : le montage recale une frappe ralentie par la charge
+  }
   /** marqueurs ECharts d'une courbe (carrés de 4 à 16 px), triés par x (projet 005) */
   async function points() {
     await P().waitForFunction(() => document.querySelectorAll('[data-testid="chart-container"] svg path').length > 10, null, { timeout: 30000 });
@@ -98,6 +100,8 @@ module.exports = (M) => {
     }, nom);
   }
   const entete = (n) => P().getByTestId('header-cell').filter({ hasText: new RegExp('^' + n + '$') }).first();
+  /** libellé (pastille) de l'en-tête : la carte d'infos ne s'ouvre qu'à son survol (v1 : cellule visée à droite du texte) */
+  const libelleEntete = (n) => entete(n).getByText(n, { exact: true });
   const menu = () => P().getByRole('dialog').filter({ visible: true }).last();
 
   return {
@@ -136,7 +140,7 @@ module.exports = (M) => {
       // ---------- 25-29 : Nom d'affichage « Taco Shop »
       await hoverAt(25.9, nom, { dur: 0.4, ox: 0.25 });
       await clickAt(26.4, nom, { dur: 0.25, ox: 0.2 });
-      await taper(27.4, 'Taco Shop', 160);
+      await taper(27.4, 'Taco Shop', 160, 28.9);
       await shot('nom_affichage');
       // ---------- 33-39 : le curseur parcourt Hôte, Port, Nom de la base de données, Nom d'utilisateur, Mot de passe
       const champ = (n) => page.getByRole('textbox', { name: n, exact: true });
@@ -172,7 +176,7 @@ module.exports = (M) => {
       const zone = page.locator('textarea').filter({ visible: true }).last();
       await zone.waitFor(); anchor(50.1);
       await clickAt(50.7, zone, { dur: 0.5, ox: 0.2 });
-      await taper(51.4, 'public', 150);
+      await taper(51.4, 'public', 150, 52.3);
       await shot('schemas');
       // ---------- 53,3-58,5 : SSL / tunnel SSH (survols)
       const ssl = page.getByText('Utiliser une connexion sécurisée (SSL)', { exact: true });
@@ -233,15 +237,15 @@ module.exports = (M) => {
     async table() {
       const page = P();
       // ---------- 90,6 : survol d'Item ; 95,75 : survol de Price
-      await hoverAt(90.6, entete('Item'), { dur: 1.6 });
+      await hoverAt(90.6, libelleEntete('Item'), { dur: 1.6 });
       await page.getByText(/valeurs distinctes/).first().waitFor({ timeout: 5000 }).catch(() => log('carte Item absente'));
       await shot('carte_item');
-      await hoverAt(95.75, entete('Price'), { dur: 0.5 });
+      await hoverAt(95.75, libelleEntete('Price'), { dur: 0.5 });
       await page.getByText('Moyenne', { exact: true }).first().waitFor({ timeout: 5000 }).catch(() => log('carte Price absente'));
       await shot('carte_price');
       // ---------- 105,7 : Total → Somme au fil du temps
-      await hoverAt(105.3, entete('Total'), { dur: 0.6 });
-      await clickAt(105.7, entete('Total'), { dur: 0.1 });
+      await hoverAt(105.3, libelleEntete('Total'), { dur: 0.6 });
+      await clickAt(105.7, libelleEntete('Total'), { dur: 0.1 });
       const somme = page.getByText('Somme au fil du temps', { exact: true }).filter({ visible: true }).first();
       await somme.waitFor(); await sleep(150); anchor(106.0);
       await shot('menu_total');
