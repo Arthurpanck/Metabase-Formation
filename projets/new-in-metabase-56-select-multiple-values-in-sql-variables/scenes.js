@@ -91,6 +91,13 @@ module.exports = (M) => {
     const cells = P().getByTestId('cell-data');
     return cells.nth((rang + 1) * 8 + col);
   }
+  /** défilement à la molette du tableau de résultats, étalé de t0 à t1 (curseur sur le tableau) */
+  async function defiler(t0, t1, dy) {
+    await at(t0); anchor(t0);
+    const n = 6;
+    for (let i = 0; i < n; i++) { await P().mouse.wheel(0, dy / n); if (!M.DEBUG) await at(t0 + (t1 - t0) * (i + 1) / n); }
+    await sleep(80); anchor(t1);
+  }
   /** masques permanents (CSSOM, CSP de Metabase) : boutons Metabot, « Exploration IA » et « Document » du menu « Nouveau »
    *  (fonctions absentes de l'original) */
   async function masquer() {
@@ -144,13 +151,29 @@ module.exports = (M) => {
       // 13,6 : collage (aucun geste) ; la 0.65 ouvre aussitôt « Variables et paramètres » : refermé dans la foulée
       // et rouvert à 20,25 comme dans l'original
       await at(13.6);
+      // la 0.65 ouvre aussitôt le panneau : masqué jusqu'à sa fermeture, pour qu'aucune image ne le montre (QA)
+      await P().evaluate(() => {
+        window.__cacherPanneau = true;
+        // panneau latéral = <aside data-testid="sidebar-right"> (rôle implicite) ; display:none : l'éditeur garde sa largeur
+        const f = () => document.querySelectorAll('[data-testid="sidebar-right"]').forEach(e => {
+          if (window.__cacherPanneau && e.style.display !== 'none') e.style.display = 'none';
+        });
+        f();
+        window.__obsPanneau = new MutationObserver(f); window.__obsPanneau.observe(document.body, { childList: true, subtree: true });
+      });
+      anchor(13.6);
       await P().locator('.cm-content').first().focus();
       await P().keyboard.insertText(SQL0);
       await verifierSql(SQL0, 'le collage');
       // bouton « Variables » {x} de la barre d'outils : bascule le panneau (pas de croix nommée dans le panneau)
       const basculer = () => P().getByRole('img', { name: 'variable icon' }).filter({ visible: true }).first().dispatchEvent('click');
-      await panneau().waitFor({ timeout: 3000 }).then(basculer).catch(e => log('panneau', e.message.split('\n')[0]));
-      await panneau().waitFor({ state: 'hidden', timeout: 3000 }).catch(e => log('panneau ouvert', e.message.split('\n')[0]));
+      const cache = () => P().locator('[data-testid="sidebar-right"]').filter({ hasText: 'Variables et paramètres' });
+      await cache().first().waitFor({ state: 'attached', timeout: 3000 }).then(basculer).catch(e => log('panneau', e.message.split('\n')[0]));
+      await cache().first().waitFor({ state: 'detached', timeout: 3000 }).catch(e => log('panneau ouvert', e.message.split('\n')[0]));
+      await P().evaluate(() => {
+        window.__cacherPanneau = false; window.__obsPanneau.disconnect();
+        document.querySelectorAll('[data-testid="sidebar-right"]').forEach(e => { if (e.style.display === 'none') e.style.display = ''; });
+      });
       anchor(13.65); await shot('colle');
       await hoverAt(15.0, null, { dur: 0.9, xy: css(600, 420) });
       await hoverAt(16.8, null, { dur: 1.0, xy: css(330, 330) });
@@ -161,12 +184,12 @@ module.exports = (M) => {
       await hoverAt(18.7, null, { dur: 0.5, xy: { x: (p.x1 + p.x2) / 2, y: p.y } });
       await clickAt(18.9, null, { dur: 0.15, xy: { x: (p.x1 + p.x2) / 2 + 1, y: p.y } });
       // 20,25 : le panneau des variables s'ouvre (bouton « Variables » de la barre d'outils, sans geste du curseur)
-      await at(20.25);
+      await at(20.2); anchor(20.2);
       if (!await panneau().isVisible().catch(() => false))
         await P().getByRole('img', { name: 'variable icon' }).filter({ visible: true }).first().dispatchEvent('click');
       else log('panneau déjà ouvert à 20,25');
       await panneau().getByText('Nom de variable').first().waitFor({ timeout: 5000 });
-      anchor(20.3); await shot('panneau');
+      await sleep(100); anchor(20.3); await shot('panneau');
     },
 
     // 21-31 : Texte, une seule valeur ; « Widget » ; exécution (54 lignes)
@@ -184,8 +207,11 @@ module.exports = (M) => {
       await shot('resultat_54');
       // 31,8-38,5 : le curseur parcourt les cellules « Widget » de la colonne CATEGORY
       await hoverAt(31.8, await cellule(1, 3), { dur: 0.9 });
-      await hoverAt(33.6, await cellule(3, 3), { dur: 1.0 });
-      await hoverAt(36.0, await cellule(5, 4), { dur: 1.2 });
+      const c3 = await (await cellule(3, 3)).boundingBox(), c5 = await (await cellule(5, 4)).boundingBox();
+      await defiler(32.75, 32.95, 8 * 36);
+      await defiler(33.35, 33.55, -8 * 36);
+      await hoverAt(34.4, null, { dur: 0.8, xy: { x: c3.x + c3.width / 2, y: c3.y + c3.height / 2 } });
+      await hoverAt(36.0, null, { dur: 1.2, xy: { x: c5.x + c5.width / 2, y: c5.y + c5.height / 2 } });
     },
 
     // 38,7-48 : « Plusieurs valeurs » (infobulle IN), « = » → « IN »
@@ -198,7 +224,7 @@ module.exports = (M) => {
       await hoverAt(43.6, null, { dur: 0.3, xy: css(1395, 810) });
       await P().getByText(/^La plupart du temps/).filter({ visible: true }).first().waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
       await hoverAt(44.1, panneau().getByRole('radio', { name: 'Une seule valeur' }).last(), { dur: 0.4 });
-      await clickAt(44.65, panneau().getByRole('radio', { name: /Plusieurs valeurs/ }).last(), { dur: 0.5 });
+      await clickAt(44.65, panneau().getByRole('radio', { name: /Plusieurs valeurs/ }).last(), { dur: 0.5, oy: 0.1 });
       await shot('plusieurs');
       // 46,2 : clic juste après « = », retour arrière à 46,9, « IN » à 47,55-47,7
       await at(45.6);
