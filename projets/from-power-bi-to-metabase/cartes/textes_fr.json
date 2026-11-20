@@ -1,0 +1,10 @@
+{
+ "_doc": "Textes des cartes FR (relus par le traducteur voyant). intro = carte de titre (remplace la face cam 0-30,95 s) ; s1..s5 = cartes de section de l'original (« Connect and browse data », « Workflow », « How to select and customize a visualization », « Calculations », « Dashboard ») ; outro = remplace la face cam de conclusion et la carte « Subscribe » (427,667-446 s), sans appel à s'abonner. Listes de lignes, ≤ ~32 car. par ligne.",
+ "intro": ["De Power BI", "à Metabase"],
+ "s1_connecter": ["Connecter et parcourir", "les données"],
+ "s2_workflow": ["Flux de travail"],
+ "s3_visualisation": ["Choisir et personnaliser", "une visualisation"],
+ "s4_calculs": ["Calculs"],
+ "s5_tableau_de_bord": ["Tableau de bord"],
+ "outro": ["Merci d'avoir regardé !"]
+}

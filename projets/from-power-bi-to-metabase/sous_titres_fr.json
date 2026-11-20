@@ -1,0 +1,470 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (= original, même tempo) ; mêmes formulations que script_fr.json ; \\N = saut de ligne (≤ 2 lignes de 42 car.). Fin = fin de la voix anglaise, prolongée si le texte FR le demande (≈ 14,5 car./s), sans chevaucher la réplique suivante.",
+ "sous_titres": [
+  [
+   0.96,
+   5.58,
+   "Vous connaissez Power BI et voulez\\Napprendre Metabase ? Bienvenue !"
+  ],
+  [
+   5.76,
+   9.53,
+   "Nous verrons chaque étape\\Nd'abord dans Power BI,"
+  ],
+  [
+   9.53,
+   12.2,
+   "puis son équivalent dans Metabase."
+  ],
+  [
+   12.8,
+   16.01,
+   "Pour cela, nous accueillons Greg Deckler,"
+  ],
+  [
+   16.01,
+   20.54,
+   "grand spécialiste de Power BI.\\NMerci à lui pour son aide !"
+  ],
+  [
+   22.24,
+   27.38,
+   "Greg va d'abord vous montrer\\Ncomment on travaille dans Power BI,"
+  ],
+  [
+   27.38,
+   30.68,
+   "avant de passer à Metabase. C'est parti !"
+  ],
+  [
+   35.92,
+   39.28,
+   "Power BI se connecte à\\Ntoutes sortes de sources."
+  ],
+  [
+   39.76,
+   44.14,
+   "Ici, on importe depuis Excel les\\Ndonnées d'exemple de Metabase."
+  ],
+  [
+   45.26,
+   49.67,
+   "Le navigateur s'ouvre : on y\\Nprévisualise et choisit les tables."
+  ],
+  [
+   50.22,
+   52.01,
+   "On les sélectionne toutes."
+  ],
+  [
+   52.94,
+   57.33,
+   "Au lieu de les charger, on choisit\\Nde transformer les données :"
+  ],
+  [
+   57.33,
+   59.42,
+   "l'éditeur Power Query s'ouvre."
+  ],
+  [
+   61.34,
+   63.15,
+   "On y nettoie les données :"
+  ],
+  [
+   63.15,
+   67.41,
+   "l'icône près d'un nom de colonne\\Nchange par exemple son type."
+  ],
+  [
+   67.78,
+   70.36,
+   "Et bien d'autres transformations."
+  ],
+  [
+   70.72,
+   73.09,
+   "Ensuite, on ferme et on applique :"
+  ],
+  [
+   73.09,
+   76.86,
+   "en quelques secondes, les\\Ndonnées sont dans le modèle."
+  ],
+  [
+   77.4,
+   83.5,
+   "Dans Metabase, vos bases connectées sont\\Nsous « Bases de données », à gauche."
+  ],
+  [
+   84.22,
+   87.74,
+   "De là, vous consultez les\\Ntables brutes de la base."
+  ],
+  [
+   88.42,
+   93.84,
+   "Pour modifier les métadonnées d'une\\Ntable, comme le type ou le nom des champs,"
+  ],
+  [
+   93.84,
+   98.42,
+   "ouvrez « Paramètres », « Admin »,\\Npuis « Métadonnées des tables »."
+  ],
+  [
+   99.22,
+   102.63,
+   "Choisissez la table, puis\\Nfaites vos changements,"
+  ],
+  [
+   102.63,
+   107.7,
+   "ici le « Type sémantique », pour que\\NMetabase comprenne bien vos données."
+  ],
+  [
+   108.92,
+   114.3,
+   "Importez aussi un CSV, et avec Metabase\\NCloud, même une feuille Google Sheets."
+  ],
+  [
+   117.24,
+   120.62,
+   "De retour dans Power BI,\\Ntrois vues principales."
+  ],
+  [
+   121.4,
+   126.62,
+   "La vue Modèle montre les tables du\\Nmodèle sémantique et leurs relations."
+  ],
+  [
+   127.5,
+   129.18,
+   "Pour créer une relation,"
+  ],
+  [
+   129.18,
+   133.16,
+   "il suffit de glisser un champ\\Nd'une table vers une autre."
+  ],
+  [
+   134.38,
+   138.66,
+   "La vue Données affiche les\\Ndonnées brutes de vos tables."
+  ],
+  [
+   140.68,
+   142.33,
+   "Enfin, la vue Rapport :"
+  ],
+  [
+   142.33,
+   146.7,
+   "on y glisse des champs sur le\\Ncanevas pour créer des visuels."
+  ],
+  [
+   147.46,
+   150.28,
+   "Dans Metabase, pas de vues séparées."
+  ],
+  [
+   150.78,
+   155.18,
+   "À gauche, des collections : des\\Ndossiers pour vous organiser."
+  ],
+  [
+   155.82,
+   158.86,
+   "Vous y rangez questions\\Net tableaux de bord."
+  ],
+  [
+   159.4,
+   163.74,
+   "Pour créer une requête :\\N« Question », ou bien « Requête SQL »."
+  ],
+  [
+   164.12,
+   167.29,
+   "Son résultat, Metabase\\Nl'appelle une question."
+  ],
+  [
+   167.64,
+   170.12,
+   "L'éditeur permet beaucoup de choses."
+  ],
+  [
+   170.42,
+   175.4,
+   "Prenez une table, puis joignez-en\\Nune autre, ici de la même base."
+  ],
+  [
+   175.9,
+   178.11,
+   "Créez une colonne personnalisée,"
+  ],
+  [
+   178.42,
+   181.49,
+   "ajoutez un filtre pour\\Naffiner vos données,"
+  ],
+  [
+   181.49,
+   186.0,
+   "puis résumez-les et regroupez-les\\Npar n'importe quelle colonne."
+  ],
+  [
+   186.5,
+   191.19,
+   "Vous pouvez aussi « Trier », et\\Nmême fixer une « Limite de lignes »."
+  ],
+  [
+   191.5,
+   195.64,
+   "Cliquez sur « Visualiser » :\\Nvoici le résultat en graphique."
+  ],
+  [
+   196.04,
+   199.58,
+   "Vous pouvez aussi l'afficher\\Nsous forme de tableau."
+  ],
+  [
+   200.1,
+   205.32,
+   "Enregistrez-la dans une collection ou\\Ndirectement dans un tableau de bord :"
+  ],
+  [
+   205.32,
+   207.76,
+   "ici, « Mon super tableau de bord »."
+  ],
+  [
+   211.58,
+   216.36,
+   "Power BI choisit un visuel\\Nselon les données qu'on y place."
+  ],
+  [
+   216.72,
+   222.2,
+   "Le volet Visualisations permet\\Nd'en changer : barres, tableau…"
+  ],
+  [
+   222.8,
+   226.11,
+   "On peut même ajouter des\\Ninformations au visuel,"
+  ],
+  [
+   227.54,
+   232.02,
+   "qui s'afficheront ensuite\\Ndans chaque type de visuel."
+  ],
+  [
+   234.36,
+   237.55,
+   "Dans Metabase, pour\\Nchanger de visualisation,"
+  ],
+  [
+   237.55,
+   239.75,
+   "cliquez sur « Visualisation » :"
+  ],
+  [
+   239.75,
+   244.44,
+   "« Courbe », « Camembert », « Aire »…\\Nici, « Barres horizontales »."
+  ],
+  [
+   244.98,
+   248.87,
+   "Pour la personnaliser,\\Ncliquez sur l'engrenage :"
+  ],
+  [
+   248.87,
+   253.08,
+   "réglez par exemple la\\N« Mise en forme » des nombres."
+  ],
+  [
+   253.82,
+   259.2,
+   "Changez aussi les libellés et autres\\Nréglages, pour un graphique à votre goût."
+  ],
+  [
+   262.32,
+   266.74,
+   "Dans Power BI, les calculs\\Npersonnalisés s'écrivent en DAX."
+  ],
+  [
+   267.02,
+   271.71,
+   "Ici, on calcule simplement la moyenne\\Ndes notes de la table Reviews."
+  ],
+  [
+   272.8,
+   278.18,
+   "On crée cette mesure, puis on\\Nl'utilise dans des visuels, comme ici."
+  ],
+  [
+   280.48,
+   284.14,
+   "Puis on trie, pour voir les\\Nproduits les mieux notés."
+  ],
+  [
+   285.26,
+   288.34,
+   "Metabase a les expressions\\Npersonnalisées :"
+  ],
+  [
+   288.34,
+   293.2,
+   "des formules pour créer une colonne,\\Nfiltrer ou résumer vos données."
+  ],
+  [
+   293.52,
+   298.86,
+   "Par exemple, dans la table Orders,\\Ncréons vite une colonne de prix unitaire."
+  ],
+  [
+   299.24,
+   305.52,
+   "Divisez Subtotal par Quantity, nommez-la\\N« Prix unitaire », et voici le résultat."
+  ],
+  [
+   306.08,
+   311.44,
+   "On les utilise aussi pour résumer :\\Nchoisissez « Expression personnalisée »."
+  ],
+  [
+   312.02,
+   315.63,
+   "Le bouton F ouvre le\\N« Navigateur de fonctions »,"
+  ],
+  [
+   315.63,
+   317.18,
+   "qui les liste toutes."
+  ],
+  [
+   318.14,
+   323.78,
+   "Disons qu'on veut la part des\\Ncommandes dont le total dépasse 50."
+  ],
+  [
+   324.2,
+   329.6,
+   "On écrit Share([Total] > 50), on lui\\Ndonne un nom, et voici le résultat."
+  ],
+  [
+   330.38,
+   333.84,
+   "On peut aussi regrouper par dimension."
+  ],
+  [
+   334.06,
+   339.72,
+   "Cliquez sur « Résumer » et, sous\\N« Regrouper par », choisissez la colonne."
+  ],
+  [
+   339.82,
+   341.82,
+   "Ici, la catégorie du produit."
+  ],
+  [
+   347.96,
+   353.7,
+   "Power BI réunit plusieurs visuels sur\\Nune page : rapport ou tableau de bord."
+  ],
+  [
+   356.14,
+   359.17,
+   "Et tous ces visuels\\Ninteragissent entre eux."
+  ],
+  [
+   360.52,
+   364.53,
+   "Dans Metabase : « Nouveau »,\\Npuis « Tableau de bord » ;"
+  ],
+  [
+   364.53,
+   367.3,
+   "nommez-le et choisissez sa collection."
+  ],
+  [
+   367.56,
+   370.87,
+   "Ajoutez ensuite des\\Nquestions déjà enregistrées."
+  ],
+  [
+   371.34,
+   373.6,
+   "Sélectionnons-en plusieurs."
+  ],
+  [
+   374.62,
+   380.28,
+   "Déplacez et redimensionnez facilement les\\Ncartes pour composer votre mise en page."
+  ],
+  [
+   381.04,
+   386.07,
+   "Ajoutez aussi une zone de texte, ou\\Nun « Titre », ici « Vue d'ensemble »."
+  ],
+  [
+   387.2,
+   391.11,
+   "Et des filtres : par exemple\\Nun filtre « Emplacement »,"
+  ],
+  [
+   391.11,
+   394.3,
+   "que l'on relie aux cartes\\Ndu tableau de bord."
+  ],
+  [
+   397.0,
+   400.43,
+   "Pour le rendre interactif,\\Nsurvolez une carte,"
+  ],
+  [
+   400.43,
+   403.19,
+   "cliquez sur « Comportement au clic »,"
+  ],
+  [
+   403.19,
+   407.08,
+   "puis Mettre à jour un\\Nfiltre de tableau de bord."
+  ],
+  [
+   407.5,
+   412.52,
+   "Choisissez le filtre « Emplacement »,\\Npuis la colonne à filtrer."
+  ],
+  [
+   413.64,
+   419.78,
+   "Désormais, un clic sur la carte du\\Nmonde filtre tout le tableau de bord."
+  ],
+  [
+   420.66,
+   423.36,
+   "Pour creuser, explorez le détail :"
+  ],
+  [
+   423.64,
+   427.78,
+   "cliquez sur un graphique, puis\\N« Voir ces enregistrements »."
+  ],
+  [
+   428.22,
+   431.39,
+   "Et voilà : vous savez\\Nrefaire dans Metabase"
+  ],
+  [
+   431.39,
+   433.9,
+   "ce que vous faisiez dans Power BI."
+  ],
+  [
+   434.86,
+   437.41,
+   "Merci d'avoir regardé, et à bientôt !"
+  ]
+ ]
+}

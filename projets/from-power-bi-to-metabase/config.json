@@ -1,0 +1,322 @@
+{
+  "titre": "From Power BI to Metabase",
+  "source": "videos_en/040_Intermediaire_From_Power_BI_to_Metabase.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1600,
+    "h": 827
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/",
+  "utilisateur": {
+    "prenom": "Abed",
+    "nom": "K."
+  },
+  "montage": {
+    "duree": 446.0,
+    "_fenetre": "fenêtre de l'original au repos (Analyse) : [153,123,1614,834] px -> viewport 1600×827",
+    "fenetre_largeur": 1614,
+    "fenetre_haut": 123,
+    "fond": "#4F9CE2",
+    "fondu_fin": [
+      447,
+      448
+    ],
+    "ecart_ancres_min": 0.02,
+    "zoom_point_fixe": true,
+    "zooms": [
+      [
+        81.55,
+        82.5,
+        85.85,
+        86.8,
+        0,
+        0,
+        1.229
+      ],
+      [
+        104.05,
+        104.8,
+        107.65,
+        108.3,
+        1600,
+        827,
+        1.229
+      ],
+      [
+        112.05,
+        113.0,
+        115.05,
+        115.15,
+        65,
+        366,
+        1.4
+      ],
+      [
+        160.55,
+        161.4,
+        168.8,
+        170.1,
+        1600,
+        0,
+        1.981
+      ],
+      [
+        174.95,
+        175.8,
+        180.75,
+        181.8,
+        0,
+        377,
+        1.579
+      ],
+      [
+        187.05,
+        187.85,
+        190.0,
+        190.95,
+        0,
+        827,
+        1.577
+      ],
+      [
+        243.6,
+        244.5,
+        256.9,
+        258.0,
+        54,
+        241,
+        1.58,
+        {
+          "pan": [
+            [
+              249.9,
+              250.7,
+              52,
+              276
+            ]
+          ]
+        }
+      ],
+      [
+        298.55,
+        299.45,
+        303.3,
+        304.1,
+        175,
+        508,
+        1.578
+      ],
+      [
+        304.1,
+        304.75,
+        306.8,
+        307.8,
+        1548,
+        126,
+        1.577
+      ],
+      [
+        324.3,
+        325.2,
+        329.2,
+        330.2,
+        54,
+        573,
+        1.585,
+        {
+          "pan": [
+            [
+              326.9,
+              328.0,
+              209,
+              819
+            ]
+          ]
+        }
+      ],
+      [
+        338.5,
+        339.3,
+        344.5,
+        344.6,
+        1067,
+        557,
+        1.558,
+        [
+          [
+            339.3,
+            340.55,
+            1067,
+            557,
+            1.558
+          ],
+          [
+            342.7,
+            344.5,
+            383,
+            14,
+            1.07
+          ]
+        ]
+      ]
+    ],
+    "plans_originaux": [
+      {
+        "debut": 35.8,
+        "fin": 77.533,
+        "fondu": 0.567,
+        "_": "Power BI 1 -> fondu vers Metabase M1"
+      },
+      {
+        "debut": 118.067,
+        "fin": 147.033,
+        "fondu": 0.467,
+        "_": "Power BI 2"
+      },
+      {
+        "debut": 211.567,
+        "fin": 234.2,
+        "fondu": 0.47,
+        "_": "Power BI 3"
+      },
+      {
+        "debut": 263.3,
+        "fin": 285.37,
+        "fondu": 0.46,
+        "_": "Power BI 4"
+      },
+      {
+        "debut": 348.633,
+        "fin": 360.37,
+        "fondu": 0.2,
+        "_": "Power BI 5"
+      }
+    ],
+    "cartes": [
+      {
+        "image": "cartes/fond.png",
+        "debut": 0,
+        "fin": 31.6,
+        "_": "remplace la face cam (0-30,95)"
+      },
+      {
+        "image": "cartes/intro_texte.png",
+        "debut": 1.6,
+        "fin": 30.0,
+        "fondu_entree": 1.2,
+        "fondu": 0.6,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 31.6,
+        "fin": 36.25,
+        "fondu_entree": 0.65,
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/s1_connecter_texte.png",
+        "debut": 33.0,
+        "fin": 36.25,
+        "fondu_entree": 1.1,
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 115.033,
+        "fin": 118.55,
+        "fondu_entree": 0.533,
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/s2_workflow_texte.png",
+        "debut": 115.85,
+        "fin": 118.55,
+        "fondu_entree": 0.4,
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 208.167,
+        "fin": 212.1,
+        "fondu_entree": 0.234,
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/s3_visualisation_texte.png",
+        "debut": 210.7,
+        "fin": 212.1,
+        "fondu_entree": 2.15,
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 259.6,
+        "fin": 263.75,
+        "fondu_entree": 0.533,
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/s4_calculs_texte.png",
+        "debut": 260.6,
+        "fin": 263.75,
+        "fondu_entree": 0.7,
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 344.55,
+        "fin": 349.1,
+        "fondu_entree": 0.45,
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/s5_tableau_de_bord_texte.png",
+        "debut": 345.4,
+        "fin": 349.1,
+        "fondu_entree": 0.4,
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
+      },
+      {
+        "image": "cartes/fond.png",
+        "debut": 427.667,
+        "fin": 447,
+        "_": "remplace la face cam de conclusion et la carte Subscribe"
+      },
+      {
+        "image": "cartes/outro_texte.png",
+        "debut": 429.6,
+        "fin": 447,
+        "fondu_entree": 1.2,
+        "revelation": "gauche_droite"
+      }
+    ]
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}
