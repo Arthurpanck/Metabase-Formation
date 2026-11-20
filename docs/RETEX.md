@@ -1756,3 +1756,46 @@ ElevenLabs : 8 répliques en une prise, aucune régénération, ≈ 480 caractè
 
 ### Reste imparfait
 Pas de face cam ; résultat de départ d'une seule ligne (l'original montre plusieurs lignes Gizmo d'une exécution précédente) ; « Champ à associer » ouvert par un clic 0,5 s après l'original (18,6 au lieu de 18,05) et, pour le regroupement temporel, à 24,75 au lieu de 22,5 ; tables People, Orders, Products… (original alphabétique) ; infobulles « Category Name » / « Time Grouping » ≈ 0,2 s avant les clics ; curseur plus grand que celui de l'original ; pas d'infobulle sur le nom de l'extrait (15,8) ; bulle de fin plus large (texte FR plus long) ; données 2025-2028.
+
+## 45. « New in Metabase 56: Select multiple values in SQL variables » (045, 1 min 14) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Plusieurs valeurs dans les variables SQL - FR (doublage Clémence).mp4`, 74,0 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : aucune invitation à s'abonner, à regarder un tutoriel en description ni à mettre un pouce en l'air ; **aucune mention de version ni de nouveauté** (la 1ʳᵉ phrase « In Metabase version 56 we introduced… » devient « Voyons comment choisir plusieurs valeurs dans une variable SQL », et la carte de titre n'a pas de surtitre « Nouveau dans Metabase 56 », contrairement à la 032) ; « Subscribe » et sa flèche effacés de la carte de fin. L'original n'a **ni motion design ni schéma** (face cam plein cadre, bulle face cam, carte de fin YouTube) : rien d'autre à répliquer que la carte de titre et la carte de fin.
+
+L'original : face cam plein cadre (0-9,4, fondu flou 9,4-9,8), puis une démo continue dans l'éditeur SQL (bulle face cam) : « New » → « SQL query », requête collée `SELECT * FROM PRODUCTS WHERE CATEGORY = ({{CATEGORY}})`, valeur « Widget » (54 lignes), infobulle de « Multiple values », « = » → « IN », ajout de « Gizmo » (105 lignes), 9 zooms ×1,766 ; carte de fin 63,7-74.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 10:33 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` et des branches (pas de doublon 045), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 0 min 30 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom) → 9 zooms remesurés par SIFT (dont un à panoramique), 30 actions à 4 i/s, SQL exact (parenthèses autour de la variable), réglages de la variable, passages hors Metabase décrits (face cam, carte de fin animée) | **Analyse** (Sonnet 5.5, `medium`) | 8 min 49 | 0:10 |
+| En parallèle : Metabase 0.65.6.2 (miroir, 1 min 30), configuration FR, glossaire, `preparer_donnees.py` (rien à créer : le SQL passe sur la base SQLite), instantané, exploration de l'éditeur SQL, carte de fin FR | principal | ~10 min | — |
+| Scénario : une scène continue, échelle de l'interface mesurée (1:1, viewport 1440×846), 4 essais `--debug` (croix du panneau sans nom, radio au nom composé, champ du widget en `combobox`), TERMINÉ ×2 dont un `--explore`, `contexte_ecran.py` | principal (Opus 5.5) | 5 min 06 | 0:15 |
+| Traduction voyante : 21 répliques + 21 sous-titres, 0 bloquant ; relecture (« Je coche » → « Je choisis » pour un bouton radio) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 08 | 0:18 |
+| En parallèle : prise 1, rendu d'essai complet (3 min), planches EN/FR à 20 instants : panneau « Référence des données » ouvert, fondu de fin 0,35 s trop tôt | principal | 5 min | 0:22 |
+| Voix : test sur la réplique 1, 20 autres en une passe, assemblage, transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 29 | — |
+| Corrections (panneau « Référence des données » refermé, invite d'IA de l'éditeur vide masquée, fondu de fin), prises 2 et 3, rendu complet avec la voix (3 min 10) | principal | 7 min | **0:30 (première version livrable)** |
+| Contrôle qualité : 15 actions mesurées dans les deux vidéos (toutes à ±0,4 s), 9 zooms, artefacts, voix transcrite, volume ; verdict « livrable », 6 écarts mineurs | **QA** (Opus 5.5, `high`) | 6 min 08 | 0:36 |
+| Corrections QA : flash du panneau au collage (3 images), ancre du panneau à 20,25, sorties des zooms 3, 5, 9 avancées de 0,25 s, rendu sans flou de mouvement (zooms nets dans l'original), défilement du tableau 32,75-33,55, clic du radio plus haut, carte de titre sur deux lignes ; sonde du DOM, prises 4 et 5, rendus partiels, rendu final (3 min 02) | principal | 9 min | 0:45 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v39, commit, push sur la branche puis fusion sur `main` (conflit avec la livraison 047 parallèle : §45 et v39) | principal | ~5 min | **≈ 0 h 50** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (vidéo courte, une seule question éditée en continu).
+
+Tokens des sous-agents : Analyse 248 k ; Traducteur 114 k ; Voix 86 k ; QA 166 k.
+ElevenLabs : 21 répliques en une prise, aucune régénération (≈ 640 caractères) ; compteur **66 777 / 131 000 avant et juste après** (mise à jour différée, comme en v22 : à vérifier sur le tableau de bord).
+
+### Ce qui a marché
+- **Pas de PostgreSQL cette fois** : le SQL de l'original (`=` puis `IN (…)`) est du SQL standard, la base d'exemple SQLite de la 0.65 le passe tel quel, avec les **colonnes en majuscules** de l'original et exactement les mêmes nombres de lignes (54 Widget, 105 Widget + Gizmo). Vérifier par `/api/dataset` avant de recopier la base.
+- La fonction de la 56 existe telle quelle en 0.65 FR : « Les gens peuvent choisir » → « Plusieurs valeurs » / « Une seule valeur », infobulle IN traduite, fenêtre du widget avec pastilles (« Widget × », « Saisir du texte », « Mettre à jour le filtre »), widget « Category: 2 sélections ». Le scénario suit le storyboard sans adaptation de parcours.
+- **Échelle de l'interface mesurée sur l'image** (espacement des lignes de l'éditeur, écart entre « New question » et la barre « Sample Database ») : 1 px de l'original = 1 px CSS, d'où un viewport 1440×846 pour une fenêtre de 1447 px, au lieu des 1600×940 proposés d'après le seul rapport largeur/hauteur. Les zooms en point fixe de l'original tombent alors juste.
+- Rendu `--sans-flou` : les zooms de l'original sont nets.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v39 »)
+1. Le panneau « Variables et paramètres » s'ouvre **dès le collage** d'une balise `{{…}}` (l'original l'ouvre 6,6 s plus tard) ; pas de croix nommée ; c'est un `<aside data-testid="sidebar-right">` dont le rôle `complementary` est implicite (un sélecteur CSS `[role=complementary]` ne le trouve pas) : 3 images de flash au collage, vues par le QA.
+2. Radio « Plusieurs valeurs » au nom accessible composé (« Les gens peuvent choisir Plusieurs valeurs info icon Une seule valeur ») ; infobulle de l'icône (i) sans rôle `tooltip` ; champ de la fenêtre du widget multi-valeurs = `combobox` « Saisir du texte ».
+3. Éditeur SQL vide : invite de génération par l'IA (« … pour faire générer du SQL pour vous ») ; menu « Nouveau » avec « Exploration IA » et « Document » ; panneau « Référence des données » ouvert avec l'éditeur (prise seulement).
+4. Défilement rapide du tableau (aller-retour en 0,8 s pendant un zoom) absent du storyboard, vu par le QA.
+
+### Reste imparfait
+Pas de face cam ni de bulle (voulu) ; zones blanches de la carte de fin (emplacements des liens YouTube de l'original) gardées vides ; dates au format Metabase (« février 7, 2028, 8:26 AM ») et décalées de +3 ans ; « Category » (libellé du widget, nom de la variable de l'original) en anglais ; accueil « Salut, Matthew » (formule aléatoire de la 0.65) ; panneau des variables visible 0,4 s plus tard que l'original pendant la sortie du zoom 2 ; compteur de crédits ElevenLabs non confirmé.
