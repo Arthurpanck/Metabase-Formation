@@ -1519,3 +1519,55 @@ ElevenLabs : 15 répliques en une prise, aucune régénération ; ≈ 940 caract
 
 ### Reste imparfait
 Pas de bulle face cam ; T3 déjà en mode édition au début du plan 3,4 s (l'original y passe à 4,5 s) ; « Éléments récents » sans les collections de l'original (Feature usage, 2024-Q3, Campaigns) ; emplacement proposé « Indicateurs de l'entreprise » au lieu de « Our analytics » à 45,8 s ; 22 questions déplacées au lieu de 20 ; collection « Usage analytics » absente (Pro) ; « Bien démarrer » dans la barre latérale ; infobulles natives (nom tronqué du T3, « Déplacer, mettre à la corbeille… ») et message « Enregistré / Ajouter ceci à un tableau de bord » ; une image sans voile vers 70,0 s (fondu 0.65 entre les deux fenêtres « Déplacer… ») ; noms de colonnes en anglais (« Orders », « Created At ») ; données 2025-2029.
+
+## 40. « From Power BI to Metabase » (040, 7 min 26) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/De Power BI à Metabase - FR (doublage Clémence).mp4`, 446,0 s (= original), 1920×1080, 30 i/s, -16,5 LUFS (true peak -1,4 dBTP), voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit et vérifié, non incrusté). Metabase **0.65.6.1** (fr), glossaire déjà extrait. Consignes de l'utilisateur respectées : la voix ne parle ni d'abonnement à une chaîne, ni de tutoriel ou de lien en description (l'« aide-mémoire à télécharger en description » de la conclusion est supprimé), ni de pouce en l'air, ni de nouvelle version de Metabase (vérifié par le QA sur la transcription).
+
+**Nature de l'original : une comparaison entre deux logiciels.** Cinq passages **Power BI Desktop** (invité Greg Deckler, bulle face cam, ≈ 110 s), cinq passages **Metabase** (≈ 250 s, zooms caméra), cinq cartes de section manuscrites, face cam plein cadre au début (31 s, deux personnes) et à la fin, carte « Subscribe ».
+- **Metabase** rejoué en français (trois parties de scénario, une instance chacune) ;
+- **Power BI repris tels quels de l'original** : ce n'est pas Metabase, rien ne se rejoue ; le recréer en HTML aurait imité l'interface d'un tiers. Nouveau `montage.plans_originaux` dans `composer.py` (plans de la vidéo d'origine, fondus enchaînés avec la fenêtre composée) ; la prise continue pendant ces passages et sert de mise en place ;
+- **cartes FR** dans le style de l'original : fond à nuages pris sur la carte « Dashboard » (titre effacé), titre en Caveat (OFL) « écrit » de gauche à droite (nouveau `"revelation": "gauche_droite"` des `montage.cartes`) ; carte de conclusion « Merci d'avoir regardé ! » au lieu de « Subscribe » ;
+- **une seule voix** : l'échange présentateur / invité (« Greg, over to you » / « Thanks, hey everybody, I'm Greg ») est reformulé en narration.
+
+### Temps par phase (horloge murale, UTC, 19-20/11/2026)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul actif |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT, RETEX), vidéo par Git LFS, aperçu 1 image / 8 s, choix (Power BI repris, cartes), `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ≈ 6 min (→ 21:25) | 0:06 |
+| Analyse : planches, transcription `small.en` + `medium.en`, `detecter_zooms` (0 zoom, attendu avec les bulles), 11 zooms remesurés par SIFT à 10 i/s, 18 segments bornés à ±1/30 s, 135 actions (arrivée / clic), inventaire, corrections de transcription (« Parabag » → Power BI, 15 → 50) | **Analyse** (Sonnet 5.5, `medium`) | 41 min (21:25:30 → 22:06:45) | 0:47 |
+| En parallèle : Metabase neuf, configuration FR ; `preparer_donnees.py` (7 questions aux chiffres de l'original, « Mon super tableau de bord ») ; instantané ; 3 instances (3001-3003) ; `plans_originaux` dans `composer.py` ; config (fenêtre mesurée) | principal | ≈ 15 min | — |
+| Scénario A (0 → 207,9), B (207,9 → 344,1), C (344,1 → 446), lancés pendant la fin de l'analyse (exploration du parcours 0.65 d'abord) | **Scénario A, B, C** (Opus 5.5, `xhigh`) | 16 min chacun avant la coupure, puis B 20 min, A 33 min, C 56 min | — |
+| En parallèle : cartes FR (fond, police, révélation), zooms SIFT convertis en px CSS, essai de rendu des cartes | principal | ≈ 10 min | — |
+| ***Coupure*** : limite mensuelle de dépenses d'API (22:20), puis redémarrage du conteneur (Docker arrêté) ; reprise 07:28 (`dockerd`, `docker start`, reprise des 3 sous-agents par message) | — | *≈ 9 h 08 (hors temps actif)* | — |
+| Fin du scénario (C à 08:27), zooms A recalés, fusion (A+B testés à 08:10), correctif « aucun résultat » pour CA, TERMINÉ ×2 (dont `--explore`, 308 captures), `contexte_ecran.py` | principal | 07:28 → 08:37 | 1:56 |
+| Traduction voyante : 71 répliques (82 phrases, 7 fusions, conclusion neutre), 4 972 caractères, 93 sous-titres, textes des cartes, 0 bloquant ×2 ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 6 min 35 (08:34:16 → 08:40:51) | — |
+| Prise 1 (TERMINÉ, retard max 4,2 s, 610 ancres monotones) | principal | 8 min (08:37:57 → 08:46:09) | 2:05 |
+| Voix : test réplique 1 (Power BI bien prononcé), 70 autres en une passe, assemblage (décalage max 0,06 s, une accélération ×1,07), transcription `medium`, LUFS, crédits | **Voix** (Haiku 5.5, `low`) | 9 min (08:41:16 → 08:50:11), en parallèle de la prise | — |
+| Rendu muet (`rendu_parallele.py`, 4 segments) puis voix par `-c:v copy` ; contrôle sur planche : titre anglais qui transparaît à 36 s, corrigé | principal | 10 min 36 + 2 min | 2:18 |
+| Contrôle qualité : 72 actions mesurées (médiane 0 à +0,25 s), zooms, coupes, voix ; 0 bloquant, 2 gênants, 6 mineurs | **QA** (Opus 5.5, `high`) | 14 min 40 (08:58:22 → 09:13) | 2:33 |
+| Corrections QA sans nouvelle prise (ancres du clic « Barres horizontales » −0,65 s, point fixe du 1er zoom), rendus partiels de contrôle | principal | 4 min | 2:37 |
+| Rendu final avec la voix | `rendu_parallele.py` | 9 min 17 (→ 09:24) | 2:46 |
+| Contrôle final (durée, LUFS, images), README, RETEX, PIÈGES, fusion de `main` (vidéo 036 livrée entre-temps), commit, push | principal | ≈ 8 min | **≈ 2 h 55** |
+
+Modèle et effort réellement utilisés : chef d'orchestre Opus 5.5 à l'effort de la session (non réglé par l'agent) ; Analyse Sonnet 5.5 `medium` ; Scénario A/B/C Opus 5.5 `xhigh` ; Traducteur voyant Opus 5.5 `high` ; Voix Haiku 5.5 `low` ; QA Opus 5.5 `high` (tous fixés explicitement par le paramètre `effort` de l'outil `Agent`).
+Tokens des sous-agents : Analyse 392 k ; Scénario A 465 k, B 419 k, C 526 k ; Traducteur 215 k ; Voix 119 k ; QA 265 k.
+ElevenLabs : **3 665 crédits** (58 604 → 62 269 / 131 000, offre Creator), 71 répliques en une prise, aucune régénération (les corrections QA ne touchaient que l'image).
+
+### Ce qui a marché
+- **Reprendre l'autre logiciel au lieu de l'imiter** : 5 plans Power BI en quelques lignes de `config.json`, aucun risque d'interface fausse ; la voix FR passe dessus sans citer de libellé Power BI entre « » (le vérificateur ne connaît que l'écran Metabase).
+- **Lancer les scénarios pendant la fin de l'analyse** : chaque sous-agent explore le parcours 0.65 (sélecteurs, écrans) avec la transcription, puis cale les instants dès que `storyboard.actions` arrive. Les trois parties fusionnées passent TERMINÉ du premier coup (A+B, puis A+B+C).
+- **Données de l'original retrouvées par l'API** : 25 745 / 464 / 14 718 / 2 031, légende de la carte, filtre RU (1 638 / 14 / 312 / 65) identiques ; la courbe « Active subscriptions by month » de l'original est en fait le nombre de comptes créés de juillet 2024 à avril 2025 (pic de 39 en octobre).
+- **Couleur de série choisie par le nom** (B) : « Part des commandes > 50 » garde le vert de l'original, « … à forte valeur » donnait du violet.
+- **QA corrigé sans nouvelle prise** : décalage des ancres du geste dans `anchors.json` + scénario corrigé pour la suite.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v34 »)
+1. Titre anglais de l'original qui transparaît quand la carte FR sort avant le fondu de l'original vers Power BI.
+2. Bulles d'URL de Chrome sur presque tous les liens en prise (A : `SANS_BULLE`).
+3. Liste d'autocomplétion restée ouverte après un collage, en prise seulement (B).
+4. Indicateur « null » au lieu de l'état vide (C) : regroupement sur le booléen du filtre.
+5. Glisser du titre qui échange deux cartes (C).
+6. Limite mensuelle d'API puis redémarrage du conteneur : 9 h de pause, aucun travail perdu (reprise par message).
+
+### Reste imparfait
+Passages Power BI en anglais (interface d'un tiers, voulu) avec la bulle de l'invité ; pas de face cam ni de bulle du présentateur ; cartes FR fixes (l'original anime un rectangle qui grandit) ; coupe Power BI → Metabase à 360,4 s plus franche que le passage noir/bleu de l'original ; voix « Dans Metabase… » 0,3 s sur l'image Power BI ; « Admin » et « Subtotal » entendus « Admins » / « subtotale » par Whisper (non régénérés) ; cinq actions à +0,5 s (limite de tolérance) ; montants du graphique M3 ≈ moitié de l'original (données décalées) ; pastille « Account → Country is US » ; séparateurs de milliers à l'anglaise.
