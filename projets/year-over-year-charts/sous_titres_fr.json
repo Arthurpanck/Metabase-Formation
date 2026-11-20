@@ -1,0 +1,260 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »). Une réplique longue est répartie sur plusieurs sous-titres, au prorata des caractères.",
+ "sous_titres": [
+  [
+   1.54,
+   7.28,
+   "Bonjour à tous ! Voyons comment comparer\\Ndes périodes de temps dans Metabase."
+  ],
+  [
+   7.28,
+   10.42,
+   "Voici quelques représentations possibles :"
+  ],
+  [
+   10.6,
+   16.1,
+   "la tendance récente, un tableau\\Nd'évolution, ou un graphique sur un an."
+  ],
+  [
+   17.0,
+   23.26,
+   "Je vais vous montrer comment construire\\Nce graphique : chaque mois de cette année,"
+  ],
+  [
+   24.1,
+   26.7,
+   "comparé au même mois, un an plus tôt."
+  ],
+  [
+   26.8,
+   31.88,
+   "Les barres vertes, c'est « Cette année »,\\Net les roses, « Il y a 1 an »."
+  ],
+  [
+   34.5,
+   39.17,
+   "J'utilise la base d'exemple de\\NMetabase : suivez avec moi !"
+  ],
+  [
+   39.58,
+   43.49,
+   "Je crée une « Question »\\Nsur la table « Orders »,"
+  ],
+  [
+   43.78,
+   48.72,
+   "et je calcule la « Somme de ... »\\Nde « Total », par « Created At », au mois."
+  ],
+  [
+   49.04,
+   53.92,
+   "Voyons l'« Aperçu » : un tableau\\Navec une ligne agrégée par mois."
+  ],
+  [
+   55.48,
+   58.34,
+   "C'est la forme à donner à vos données"
+  ],
+  [
+   58.34,
+   61.67,
+   "avant de construire un\\Ngraphique sur un an."
+  ],
+  [
+   63.5,
+   67.55,
+   "Pour voir les deux périodes\\Nsur un même graphique,"
+  ],
+  [
+   68.26,
+   72.79,
+   "il faut une colonne pour\\Nchacune d'elles dans le tableau."
+  ],
+  [
+   74.14,
+   79.64,
+   "Voici l'astuce : dans « Résumer »,\\Nj'ajoute une « Expression personnalisée »."
+  ],
+  [
+   80.34,
+   84.11,
+   "J'écris Offset, appliqué\\Nà la somme de « Total »,"
+  ],
+  [
+   86.4,
+   88.86,
+   "je la nomme « Il y a 1 mois »,"
+  ],
+  [
+   89.7,
+   91.96,
+   "je valide, et j'actualise."
+  ],
+  [
+   92.06,
+   97.35,
+   "Voici une nouvelle colonne : la\\N« Somme de Total », décalée d'une ligne."
+  ],
+  [
+   97.74,
+   101.14,
+   "Chaque cellule reprend\\Nla « Somme de Total »"
+  ],
+  [
+   101.14,
+   105.17,
+   "décalée de -1, c'est-à-dire\\Ncelle du mois précédent."
+  ],
+  [
+   106.52,
+   110.24,
+   "Bien sûr, je peux décaler\\Ndu nombre de mois voulu :"
+  ],
+  [
+   110.34,
+   113.42,
+   "si -1 donne le mois précédent,"
+  ],
+  [
+   115.12,
+   118.3,
+   "-12 donne le même mois, un an plus tôt."
+  ],
+  [
+   118.3,
+   122.2,
+   "Je la renomme « Il y a 1 an »\\Net je mets à jour."
+  ],
+  [
+   122.72,
+   126.84,
+   "Dans l'aperçu, rien de\\Nparlant : il est trop petit."
+  ],
+  [
+   127.86,
+   132.87,
+   "Je passe donc en visualisation,\\Npuis je bascule vers le tableau."
+  ],
+  [
+   133.88,
+   138.81,
+   "Voilà. Regardez avril 2026 :\\Nsa valeur réelle et,"
+  ],
+  [
+   138.81,
+   143.24,
+   "dans la colonne voisine,\\Ncelle d'avril 2025."
+  ],
+  [
+   147.3,
+   153.35,
+   "Bien, on y est presque. Il manque une\\Nchose : je ne veux pas tout l'historique."
+  ],
+  [
+   155.84,
+   161.2,
+   "Je veux seulement les mois de cette\\Nannée, face à ceux de l'an passé."
+  ],
+  [
+   161.32,
+   165.07,
+   "Je retourne dans l'« Éditeur »\\Net j'ajoute un « Filtre »"
+  ],
+  [
+   165.07,
+   168.89,
+   "sur « Created At: Mois »,\\Npériode « Actuel » : « Année »."
+  ],
+  [
+   171.46,
+   175.82,
+   "Point clé : ce filtre doit\\Nvenir après le bloc « Résumer »."
+  ],
+  [
+   175.92,
+   181.09,
+   "Si j'ajoute ce filtre avant,\\Nil restreint juste les données de départ,"
+  ],
+  [
+   181.09,
+   185.9,
+   "et le décalage ne trouvera aucune\\Ndonnée pour l'année précédente."
+  ],
+  [
+   187.74,
+   192.27,
+   "Je clique donc sur « Visualiser »,\\Npuis je passe en « Barres »."
+  ],
+  [
+   196.5,
+   200.17,
+   "Encore quelques réglages\\Navant que ce soit prêt."
+  ],
+  [
+   200.17,
+   203.31,
+   "Un détail qui passe facilement inaperçu :"
+  ],
+  [
+   205.56,
+   210.25,
+   "Metabase peut séparer l'axe si\\Nles séries sont très éloignées."
+  ],
+  [
+   210.25,
+   213.19,
+   "Pour comparer, il faut la même échelle."
+  ],
+  [
+   213.96,
+   217.19,
+   "Dans « Options Barres », onglet « Axes »,"
+  ],
+  [
+   217.19,
+   221.53,
+   "je désactive donc la séparation\\Nde l'axe des ordonnées."
+  ],
+  [
+   222.46,
+   225.76,
+   "Je renomme aussi la série\\Nde l'année en cours :"
+  ],
+  [
+   225.76,
+   228.78,
+   "« Somme de Total »\\Ndevient « Cette année »."
+  ],
+  [
+   231.68,
+   236.21,
+   "Je change aussi l'ordre des séries :\\Nles barres « Il y a 1 an »"
+  ],
+  [
+   236.21,
+   239.59,
+   "doivent passer avant\\Ncelles de « Cette année »."
+  ],
+  [
+   243.96,
+   247.78,
+   "Et voilà un graphique\\Nd'une année sur l'autre !"
+  ],
+  [
+   247.88,
+   251.69,
+   "En résumé : une\\N« Expression personnalisée » Offset,"
+  ],
+  [
+   251.69,
+   255.79,
+   "un filtre sur cette année,\\Net des réglages du graphique."
+  ],
+  [
+   256.08,
+   259.37,
+   "Et voici le résultat final. À bientôt !"
+  ]
+ ]
+}

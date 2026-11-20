@@ -37,13 +37,14 @@ def filtre_annee():
     # comme dans la démo : « Created At: Mois » est « cette année » (filtre relatif, après le résumé)
     return ['time-interval', ['field', 'CREATED_AT', {'base-type': 'type/DateTime', 'temporal-unit': 'month'}], 'current', 'year']
 
-def requete_yoy(avec_variation=False):
+def requete_yoy(avec_variation=False, decroissant=False):
     ag = [nom(['offset', {}, SOMME, -12], TXT['il_y_a_1_an']), nom(SOMME, TXT['cette_annee'])]
     if avec_variation:
         ag.append(nom(['-', ['/', SOMME, ['offset', {}, SOMME, -12]], 1], TXT['variation']))
     return {'database': 1, 'type': 'query',
             'query': {'source-query': {'source-table': orders['id'], 'aggregation': ag, 'breakout': [MOIS]},
-                      'filter': filtre_annee()}}
+                      'filter': filtre_annee(),
+                      **({'order-by': [['desc', ['field', 'CREATED_AT', {'base-type': 'type/DateTime', 'temporal-unit': 'month'}]]]} if decroissant else {})}}
 
 def cartes(coll):
     c = {}
@@ -56,7 +57,7 @@ def cartes(coll):
             'column_settings': {ck('sum'): {'number_style': 'currency', 'currency': 'USD'}}}})['id']
     c['tableau'] = api('POST', '/card', {
         'name': TXT['ajoute'], 'collection_id': coll, 'display': 'table',
-        'dataset_query': requete_yoy(True),
+        'dataset_query': requete_yoy(True, decroissant=True),   # derniers mois en haut (janv.-mars 2026 n'ont pas d'« il y a 1 an » : début des données en avril 2025)
         'visualization_settings': {'version': 2, 'column_settings': {
             ck('CREATED_AT'): {'column_title': TXT['mois'], 'date_style': 'MMM', 'date_abbreviate': True},
             ck(TXT['variation']): {'number_style': 'percent', 'decimals': 2}},

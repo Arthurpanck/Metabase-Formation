@@ -124,9 +124,13 @@ module.exports = (M) => {
       M.recaler(0); anchor(0); await shot('tableau');
 
       // 16,7 → 18,0 : le curseur entre par la gauche et monte vers le titre de la carte ; 18,85 : clic
+      // titres de cartes = liens : sans href pendant le survol (bulle d'URL de Chrome, PIÈGES v32) ; la navigation se fait par goto
+      await page.evaluate(() => { const f = () => document.querySelectorAll('[data-testid="dashcard"] a[href]').forEach(a => a.removeAttribute('href'));
+        f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true }); });
       const titre = page.getByTestId('dashcard').filter({ hasText: TXT.yoy }).getByText(TXT.yoy, { exact: true }).first();
       await hoverAt(18.0, titre, { dur: 1.3, ox: 0.3 });
       await at(18.85); anchor(18.85); await clicSouris();
+      await page.goto(M.cfg.base + `/question/${ids.cartes.barres}`); await sansIA();
       await page.waitForURL(/\/question\//, { timeout: 15000 });
       await graphique();
       await sleep(300); anchor(20.25); await shot('question');
@@ -406,7 +410,7 @@ module.exports = (M) => {
       const g1 = await box(s1.getByRole('img', { name: 'grabber icon' }));
       const b0 = await s0.boundingBox();
       await M.dragAt(232.7, g1, { x: g1.x, y: b0.y + 4 }, 0.9);
-      await sleep(300); anchor(234.0); await shot('ordre');
+      await sleep(300); anchor(234.7); await shot('ordre');
       await hoverAt(240.0, null, { xy: { x: 900, y: 450 }, dur: 2.0 });
       // 249,5 : éditeur ; 256,1 : Visualiser
       const editeurBt = page.getByRole('button', { name: /Éditeur$/ }).filter({ visible: true }).first();
