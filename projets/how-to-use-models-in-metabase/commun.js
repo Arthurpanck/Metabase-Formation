@@ -14,6 +14,8 @@ module.exports = (M) => {
   /** Fautes de la traduction 0.65 (« Aujourd''hui » : apostrophes doublées) corrigées à l'affichage (PIÈGES v15).
    *  À installer une fois, avant le premier goto. */
   async function corrigerTraduction() {
+    if (M.__corrige || process.env.TRADUCTION_BRUTE === '1') return;   // une seule route, quelle que soit la partie qui l'installe
+    M.__corrige = true;
     const page = P(), origine = new URL(M.cfg.base).origin;
     await page.route((u) => u.origin === origine && !/^\/(api|app)\//.test(u.pathname), async (route) => {
       if (route.request().resourceType() !== 'document') return route.fallback();
@@ -24,6 +26,15 @@ module.exports = (M) => {
             const j = JSON.parse(json);
             for (const msgs of Object.values(j.translations || {})) for (const v of Object.values(msgs)) {
               if (v && Array.isArray(v.msgstr)) v.msgstr = v.msgstr.map(x => x.replace(/''/g, "'"));
+            }
+            // texte de la persistance des modèles resté en anglais en 0.65.6.2 : la clé officielle porte « $${ 0 } » (partie D)
+            const tr = j.translations || {};
+            for (const msgs of Object.values(tr)) for (const [k, v] of Object.entries(msgs)) {
+              if (/^This will create a table for each of your models/.test(k) && k.includes('$${ 0 }')) {
+                const k2 = k.replace('$${ 0 }', '${ 0 }');
+                const v2 = { ...v, msgid: k2, msgstr: (v.msgstr || []).map(x => x.replace('$${ 0 }', '${ 0 }')) };
+                msgs[k2] = v2; (tr[''] = tr[''] || {})[k2] = v2;
+              }
             }
             return a + JSON.stringify(j).replace(/</g, '\\u003c') + c;
           } catch (e) { return m; }

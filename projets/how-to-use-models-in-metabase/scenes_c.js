@@ -98,7 +98,7 @@ module.exports = (M) => {
     // ---------------------------------------------------------------- 230,0 → 242,08 : une table (Accounts) : filtres et graphiques proposés
     async c_table() {
       const page = P();
-      if (!M.__corrige) { M.__corrige = true; await K.corrigerTraduction(); }
+      await K.corrigerTraduction();   // sans effet si déjà installée
       accepterDialogues();
       const accounts = page.getByText('Accounts', { exact: true }).filter({ visible: true }).first();
       await K.coupe(230.0, '/browse/databases/1', async () => {
