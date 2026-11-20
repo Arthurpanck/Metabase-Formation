@@ -1,0 +1,2568 @@
+{
+ "source": "videos_en/050_Avance_Year_over_year_charts_Metabase_tutorial.mp4",
+ "duree": 265.28,
+ "video": {
+  "largeur": 1916,
+  "hauteur": 1080,
+  "fps": 60,
+  "codec": "h264",
+  "audio_duree": 265.33
+ },
+ "phrases": [
+  {
+   "i": 0,
+   "t": 1.54,
+   "fin": 2.1,
+   "texte_en": "Hey all,",
+   "texte_en_corrige": "Hey all,"
+  },
+  {
+   "i": 1,
+   "t": 2.6,
+   "fin": 4.54,
+   "texte_en": "wanted to show you some tips on how to compare things",
+   "texte_en_corrige": "wanted to show you some tips on how to compare things"
+  },
+  {
+   "i": 2,
+   "t": 4.54,
+   "fin": 6.24,
+   "texte_en": "over different time periods in metabase.",
+   "texte_en_corrige": "over different time periods in Metabase."
+  },
+  {
+   "i": 3,
+   "t": 6.9,
+   "fin": 8.82,
+   "texte_en": "There are lots of ways to represent this information,",
+   "texte_en_corrige": "There are lots of ways to represent this information,"
+  },
+  {
+   "i": 4,
+   "t": 9.24,
+   "fin": 10.1,
+   "texte_en": "here are some of them.",
+   "texte_en_corrige": "here are some of them."
+  },
+  {
+   "i": 5,
+   "t": 10.6,
+   "fin": 12.14,
+   "texte_en": "You can show the latest trend,",
+   "texte_en_corrige": "You can show the latest trend,"
+  },
+  {
+   "i": 6,
+   "t": 12.9,
+   "fin": 14.38,
+   "texte_en": "a table with a percentage change,",
+   "texte_en_corrige": "a table with a percentage change,"
+  },
+  {
+   "i": 7,
+   "t": 14.66,
+   "fin": 16.22,
+   "texte_en": "or a year-over-year bar chart.",
+   "texte_en_corrige": "or a year-over-year bar chart."
+  },
+  {
+   "i": 8,
+   "t": 17.0,
+   "fin": 17.92,
+   "texte_en": "In this video,",
+   "texte_en_corrige": "In this video,"
+  },
+  {
+   "i": 9,
+   "t": 17.98,
+   "fin": 20.74,
+   "texte_en": "I'll show you how to build this year-over-year bar",
+   "texte_en_corrige": "I'll show you how to build this year-over-year bar"
+  },
+  {
+   "i": 10,
+   "t": 20.74,
+   "fin": 21.12,
+   "texte_en": "chart,",
+   "texte_en_corrige": "chart,"
+  },
+  {
+   "i": 11,
+   "t": 21.16,
+   "fin": 23.84,
+   "texte_en": "where we have a metric for each month of the current",
+   "texte_en_corrige": "where we have a metric for each month of the current"
+  },
+  {
+   "i": 12,
+   "t": 23.84,
+   "fin": 26.8,
+   "texte_en": "year and compare it to the value a year before.",
+   "texte_en_corrige": "year and compare it to the value a year before."
+  },
+  {
+   "i": 13,
+   "t": 26.8,
+   "fin": 29.22,
+   "texte_en": "And you can check out the link in the description",
+   "texte_en_corrige": "And you can check out the link in the description"
+  },
+  {
+   "i": 14,
+   "t": 29.22,
+   "fin": 32.48,
+   "texte_en": "of the video for a tutorial on those other options.",
+   "texte_en_corrige": "of the video for a tutorial on those other options."
+  },
+  {
+   "i": 15,
+   "t": 34.5,
+   "fin": 36.6,
+   "texte_en": "I'm going to use the sample database that comes with",
+   "texte_en_corrige": "I'm going to use the sample database that comes with"
+  },
+  {
+   "i": 16,
+   "t": 36.6,
+   "fin": 37.3,
+   "texte_en": "every metabase,",
+   "texte_en_corrige": "every Metabase,"
+  },
+  {
+   "i": 17,
+   "t": 37.58,
+   "fin": 38.56,
+   "texte_en": "so you can follow along.",
+   "texte_en_corrige": "so you can follow along."
+  },
+  {
+   "i": 18,
+   "t": 39.58,
+   "fin": 39.76,
+   "texte_en": "First,",
+   "texte_en_corrige": "First,"
+  },
+  {
+   "i": 19,
+   "t": 40.02,
+   "fin": 41.22,
+   "texte_en": "I'll create a new question,",
+   "texte_en_corrige": "I'll create a new question,"
+  },
+  {
+   "i": 20,
+   "t": 41.64,
+   "fin": 42.86,
+   "texte_en": "starting with the orders table,",
+   "texte_en_corrige": "starting with the orders table,"
+  },
+  {
+   "i": 21,
+   "t": 43.78,
+   "fin": 48.2,
+   "texte_en": "and compute the sum of total column by months.",
+   "texte_en_corrige": "and compute the sum of total column by months."
+  },
+  {
+   "i": 22,
+   "t": 49.04,
+   "fin": 49.5,
+   "texte_en": "Let me preview.",
+   "texte_en_corrige": "Let me preview."
+  },
+  {
+   "i": 23,
+   "t": 50.74,
+   "fin": 54.6,
+   "texte_en": "This gives me a table with a row of aggregated data",
+   "texte_en_corrige": "This gives me a table with a row of aggregated data"
+  },
+  {
+   "i": 24,
+   "t": 54.6,
+   "fin": 55.48,
+   "texte_en": "for every month.",
+   "texte_en_corrige": "for every month."
+  },
+  {
+   "i": 25,
+   "t": 55.48,
+   "fin": 58.1,
+   "texte_en": "This is the shape that you need to get your data into",
+   "texte_en_corrige": "This is the shape that you need to get your data into"
+  },
+  {
+   "i": 26,
+   "t": 58.1,
+   "fin": 60.56,
+   "texte_en": "before building a year-over-year chart.",
+   "texte_en_corrige": "before building a year-over-year chart."
+  },
+  {
+   "i": 27,
+   "t": 63.5,
+   "fin": 66.32,
+   "texte_en": "If I want the data for both the current and previous",
+   "texte_en_corrige": "If I want the data for both the current and previous"
+  },
+  {
+   "i": 28,
+   "t": 66.32,
+   "fin": 67.88,
+   "texte_en": "periods in the same chart,",
+   "texte_en_corrige": "periods in the same chart,"
+  },
+  {
+   "i": 29,
+   "t": 68.26,
+   "fin": 70.8,
+   "texte_en": "I need to have the columns for both the current and",
+   "texte_en_corrige": "I need to have the columns for both the current and"
+  },
+  {
+   "i": 30,
+   "t": 70.8,
+   "fin": 72.66,
+   "texte_en": "previous periods in the table.",
+   "texte_en_corrige": "previous periods in the table."
+  },
+  {
+   "i": 31,
+   "t": 74.14,
+   "fin": 75.04,
+   "texte_en": "So here's the trick.",
+   "texte_en_corrige": "So here's the trick."
+  },
+  {
+   "i": 32,
+   "t": 75.5,
+   "fin": 76.98,
+   "texte_en": "I go to the summarize block,",
+   "texte_en_corrige": "I go to the summarize block,"
+  },
+  {
+   "i": 33,
+   "t": 77.32,
+   "fin": 79.3,
+   "texte_en": "and I add a custom expression.",
+   "texte_en_corrige": "and I add a custom expression."
+  },
+  {
+   "i": 34,
+   "t": 80.34,
+   "fin": 81.1,
+   "texte_en": "Offset,",
+   "texte_en_corrige": "Offset,"
+  },
+  {
+   "i": 35,
+   "t": 82.46,
+   "fin": 83.16,
+   "texte_en": "sum of total,",
+   "texte_en_corrige": "sum of total,"
+  },
+  {
+   "i": 36,
+   "t": 84.06,
+   "fin": 88.9,
+   "texte_en": "call it one month ago,",
+   "texte_en_corrige": "call it one month ago,"
+  },
+  {
+   "i": 37,
+   "t": 89.7,
+   "fin": 90.24,
+   "texte_en": "and preview.",
+   "texte_en_corrige": "and preview."
+  },
+  {
+   "i": 38,
+   "t": 92.06,
+   "fin": 95.58,
+   "texte_en": "We now have a new column that's just the sum of total",
+   "texte_en_corrige": "We now have a new column that's just the sum of total"
+  },
+  {
+   "i": 39,
+   "t": 95.58,
+   "fin": 95.98,
+   "texte_en": "column,",
+   "texte_en_corrige": "column,"
+  },
+  {
+   "i": 40,
+   "t": 96.16,
+   "fin": 97.32,
+   "texte_en": "but shifted down.",
+   "texte_en_corrige": "but shifted down."
+  },
+  {
+   "i": 41,
+   "t": 97.74,
+   "fin": 98.72,
+   "texte_en": "So for every cell,",
+   "texte_en_corrige": "So for every cell,"
+  },
+  {
+   "i": 42,
+   "t": 99.24,
+   "fin": 103.52,
+   "texte_en": "I'm looking up the sum of total value offset by minus",
+   "texte_en_corrige": "I'm looking up the sum of total value offset by minus"
+  },
+  {
+   "i": 43,
+   "t": 103.52,
+   "fin": 103.82,
+   "texte_en": "one,",
+   "texte_en_corrige": "one,"
+  },
+  {
+   "i": 44,
+   "t": 104.06,
+   "fin": 105.48,
+   "texte_en": "meaning previous months.",
+   "texte_en_corrige": "meaning previous months."
+  },
+  {
+   "i": 45,
+   "t": 106.52,
+   "fin": 107.12,
+   "texte_en": "But,",
+   "texte_en_corrige": "But,"
+  },
+  {
+   "i": 46,
+   "t": 107.6,
+   "fin": 107.94,
+   "texte_en": "of course,",
+   "texte_en_corrige": "of course,"
+  },
+  {
+   "i": 47,
+   "t": 108.06,
+   "fin": 109.92,
+   "texte_en": "I can offset it by any integer,",
+   "texte_en_corrige": "I can offset it by any integer,"
+  },
+  {
+   "i": 48,
+   "t": 110.34,
+   "fin": 113.78,
+   "texte_en": "so if minus one looks up a number from one months",
+   "texte_en_corrige": "so if minus one looks up a number from one months"
+  },
+  {
+   "i": 49,
+   "t": 113.78,
+   "fin": 114.16,
+   "texte_en": "ago,",
+   "texte_en_corrige": "ago,"
+  },
+  {
+   "i": 50,
+   "t": 115.12,
+   "fin": 119.46,
+   "texte_en": "then minus twelve will give me twelve months ago,",
+   "texte_en_corrige": "then minus twelve will give me twelve months ago,"
+  },
+  {
+   "i": 51,
+   "t": 119.7,
+   "fin": 121.12,
+   "texte_en": "or last year.",
+   "texte_en_corrige": "or last year."
+  },
+  {
+   "i": 52,
+   "t": 122.72,
+   "fin": 123.68,
+   "texte_en": "If I preview again,",
+   "texte_en_corrige": "If I preview again,"
+  },
+  {
+   "i": 53,
+   "t": 123.92,
+   "fin": 126.18,
+   "texte_en": "I won't see anything interesting,",
+   "texte_en_corrige": "I won't see anything interesting,"
+  },
+  {
+   "i": 54,
+   "t": 126.18,
+   "fin": 127.76,
+   "texte_en": "because the preview window is too small.",
+   "texte_en_corrige": "because the preview window is too small."
+  },
+  {
+   "i": 55,
+   "t": 127.86,
+   "fin": 132.18,
+   "texte_en": "But let me go to visualization and switch to table.",
+   "texte_en_corrige": "But let me go to visualization and switch to table."
+  },
+  {
+   "i": 56,
+   "t": 133.88,
+   "fin": 134.58,
+   "texte_en": "There it is.",
+   "texte_en_corrige": "There it is."
+  },
+  {
+   "i": 57,
+   "t": 134.92,
+   "fin": 136.86,
+   "texte_en": "So take a look here at April,",
+   "texte_en_corrige": "So take a look here at April,"
+  },
+  {
+   "i": 58,
+   "t": 136.98,
+   "fin": 137.8,
+   "texte_en": "2023.",
+   "texte_en_corrige": "2023."
+  },
+  {
+   "i": 59,
+   "t": 138.36,
+   "fin": 140.6,
+   "texte_en": "It's showing me the actual value for April,",
+   "texte_en_corrige": "It's showing me the actual value for April,"
+  },
+  {
+   "i": 60,
+   "t": 140.88,
+   "fin": 141.34,
+   "texte_en": "2023,",
+   "texte_en_corrige": "2023,"
+  },
+  {
+   "i": 61,
+   "t": 141.74,
+   "fin": 143.38,
+   "texte_en": "and in the next column,",
+   "texte_en_corrige": "and in the next column,"
+  },
+  {
+   "i": 62,
+   "t": 143.54,
+   "fin": 145.14,
+   "texte_en": "the value from April,",
+   "texte_en_corrige": "the value from April,"
+  },
+  {
+   "i": 63,
+   "t": 145.28,
+   "fin": 145.72,
+   "texte_en": "2022.",
+   "texte_en_corrige": "2022."
+  },
+  {
+   "i": 64,
+   "t": 147.3,
+   "fin": 147.56,
+   "texte_en": "Okay.",
+   "texte_en_corrige": "Okay."
+  },
+  {
+   "i": 65,
+   "t": 149.5,
+   "fin": 150.38,
+   "texte_en": "We're almost there.",
+   "texte_en_corrige": "We're almost there."
+  },
+  {
+   "i": 66,
+   "t": 150.7,
+   "fin": 153.34,
+   "texte_en": "There is one piece missing is that I don't actually",
+   "texte_en_corrige": "There is one piece missing is that I don't actually"
+  },
+  {
+   "i": 67,
+   "t": 153.34,
+   "fin": 155.36,
+   "texte_en": "want the data from the beginning of time.",
+   "texte_en_corrige": "want the data from the beginning of time."
+  },
+  {
+   "i": 68,
+   "t": 155.84,
+   "fin": 158.76,
+   "texte_en": "I want to see just the months in the current year",
+   "texte_en_corrige": "I want to see just the months in the current year"
+  },
+  {
+   "i": 69,
+   "t": 158.76,
+   "fin": 161.32,
+   "texte_en": "and how they compare two months in the previous year.",
+   "texte_en_corrige": "and how they compare two months in the previous year."
+  },
+  {
+   "i": 70,
+   "t": 161.32,
+   "fin": 164.02,
+   "texte_en": "So I'll go back to the editor,",
+   "texte_en_corrige": "So I'll go back to the editor,"
+  },
+  {
+   "i": 71,
+   "t": 164.26,
+   "fin": 169.84,
+   "texte_en": "and I'll add a filter for created at current year.",
+   "texte_en_corrige": "and I'll add a filter for created at current year."
+  },
+  {
+   "i": 72,
+   "t": 171.46,
+   "fin": 174.52,
+   "texte_en": "And key point here is that I have to add this filter",
+   "texte_en_corrige": "And key point here is that I have to add this filter"
+  },
+  {
+   "i": 73,
+   "t": 174.52,
+   "fin": 175.56,
+   "texte_en": "after the summary.",
+   "texte_en_corrige": "after the summary."
+  },
+  {
+   "i": 74,
+   "t": 175.92,
+   "fin": 178.32,
+   "texte_en": "If I add a filter before the summary,",
+   "texte_en_corrige": "If I add a filter before the summary,"
+  },
+  {
+   "i": 75,
+   "t": 178.4,
+   "fin": 181.02,
+   "texte_en": "I'll just restrict the data selection,",
+   "texte_en_corrige": "I'll just restrict the data selection,"
+  },
+  {
+   "i": 76,
+   "t": 181.52,
+   "fin": 183.58,
+   "texte_en": "and I won't be able to offset,",
+   "texte_en_corrige": "and I won't be able to offset,"
+  },
+  {
+   "i": 77,
+   "t": 183.94,
+   "fin": 186.76,
+   "texte_en": "because there will be no data for the previous year.",
+   "texte_en_corrige": "because there will be no data for the previous year."
+  },
+  {
+   "i": 78,
+   "t": 187.74,
+   "fin": 189.0,
+   "texte_en": "So at this point,",
+   "texte_en_corrige": "So at this point,"
+  },
+  {
+   "i": 79,
+   "t": 189.14,
+   "fin": 189.98,
+   "texte_en": "I'll hit visualize,",
+   "texte_en_corrige": "I'll hit visualize,"
+  },
+  {
+   "i": 80,
+   "t": 190.62,
+   "fin": 194.14,
+   "texte_en": "and I can change this to a bar chart.",
+   "texte_en_corrige": "and I can change this to a bar chart."
+  },
+  {
+   "i": 81,
+   "t": 196.5,
+   "fin": 199.52,
+   "texte_en": "A few more things I need to do before this is really",
+   "texte_en_corrige": "A few more things I need to do before this is really"
+  },
+  {
+   "i": 82,
+   "t": 199.52,
+   "fin": 201.18,
+   "texte_en": "ready for prime time.",
+   "texte_en_corrige": "ready for prime time."
+  },
+  {
+   "i": 83,
+   "t": 201.78,
+   "fin": 202.82,
+   "texte_en": "It's very easy to miss,",
+   "texte_en_corrige": "It's very easy to miss,"
+  },
+  {
+   "i": 84,
+   "t": 202.96,
+   "fin": 205.02,
+   "texte_en": "but this chart has a split axis.",
+   "texte_en_corrige": "but this chart has a split axis."
+  },
+  {
+   "i": 85,
+   "t": 205.56,
+   "fin": 207.62,
+   "texte_en": "This can happen when there is a large discrepancy",
+   "texte_en_corrige": "This can happen when there is a large discrepancy"
+  },
+  {
+   "i": 86,
+   "t": 207.62,
+   "fin": 208.52,
+   "texte_en": "into Sirius,",
+   "texte_en_corrige": "in series,"
+  },
+  {
+   "i": 87,
+   "t": 208.68,
+   "fin": 210.08,
+   "texte_en": "and Metabase tries to help you.",
+   "texte_en_corrige": "and Metabase tries to help you."
+  },
+  {
+   "i": 88,
+   "t": 210.48,
+   "fin": 211.7,
+   "texte_en": "But because we want a comparison,",
+   "texte_en_corrige": "But because we want a comparison,"
+  },
+  {
+   "i": 89,
+   "t": 212.06,
+   "fin": 213.96,
+   "texte_en": "we want both Sirius on the same scale.",
+   "texte_en_corrige": "we want both series on the same scale."
+  },
+  {
+   "i": 90,
+   "t": 213.96,
+   "fin": 220.4,
+   "texte_en": "So I'll go to the axis tab and turn off split y-axis.",
+   "texte_en_corrige": "So I'll go to the axis tab and turn off split y-axis."
+  },
+  {
+   "i": 91,
+   "t": 222.46,
+   "fin": 226.14,
+   "texte_en": "I also want to rename the Sirius for my current year.",
+   "texte_en_corrige": "I also want to rename the series for my current year."
+  },
+  {
+   "i": 92,
+   "t": 227.4,
+   "fin": 229.34,
+   "texte_en": "It's just sum of total right now,",
+   "texte_en_corrige": "It's just sum of total right now,"
+  },
+  {
+   "i": 93,
+   "t": 229.38,
+   "fin": 231.12,
+   "texte_en": "I'll rename it current year.",
+   "texte_en_corrige": "I'll rename it current year."
+  },
+  {
+   "i": 94,
+   "t": 231.68,
+   "fin": 235.16,
+   "texte_en": "And I will reorder the Sirius as well,",
+   "texte_en_corrige": "And I will reorder the series as well,"
+  },
+  {
+   "i": 95,
+   "t": 235.2,
+   "fin": 240.02,
+   "texte_en": "because I want the bars for one year ago to come before",
+   "texte_en_corrige": "because I want the bars for one year ago to come before"
+  },
+  {
+   "i": 96,
+   "t": 240.02,
+   "fin": 241.68,
+   "texte_en": "the bars for the current year.",
+   "texte_en_corrige": "the bars for the current year."
+  },
+  {
+   "i": 97,
+   "t": 243.96,
+   "fin": 244.42,
+   "texte_en": "There you go,",
+   "texte_en_corrige": "There you go,"
+  },
+  {
+   "i": 98,
+   "t": 245.22,
+   "fin": 247.06,
+   "texte_en": "a year over year bar chart in Metabase.",
+   "texte_en_corrige": "a year over year bar chart in Metabase."
+  },
+  {
+   "i": 99,
+   "t": 247.88,
+   "fin": 250.56,
+   "texte_en": "We used the offset custom expression to get the data",
+   "texte_en_corrige": "We used the offset custom expression to get the data"
+  },
+  {
+   "i": 100,
+   "t": 250.56,
+   "fin": 251.42,
+   "texte_en": "from a year ago,",
+   "texte_en_corrige": "from a year ago,"
+  },
+  {
+   "i": 101,
+   "t": 251.86,
+   "fin": 253.22,
+   "texte_en": "then filtered for current year,",
+   "texte_en_corrige": "then filtered for current year,"
+  },
+  {
+   "i": 102,
+   "t": 253.5,
+   "fin": 255.22,
+   "texte_en": "and did some predefined on the chart.",
+   "texte_en_corrige": "and did some formatting on the chart."
+  },
+  {
+   "i": 103,
+   "t": 256.08,
+   "fin": 258.26,
+   "texte_en": "Don't forget to check out the link to the expanded",
+   "texte_en_corrige": "Don't forget to check out the link to the expanded"
+  },
+  {
+   "i": 104,
+   "t": 258.26,
+   "fin": 260.98,
+   "texte_en": "tutorial on time series comparison in the description,",
+   "texte_en_corrige": "tutorial on time series comparison in the description,"
+  },
+  {
+   "i": 105,
+   "t": 261.52,
+   "fin": 262.98,
+   "texte_en": "and I'll see you next time!",
+   "texte_en_corrige": "and I'll see you next time!"
+  }
+ ],
+ "zooms": [
+  [
+   8.75,
+   9.3,
+   14.95,
+   15.45,
+   1.703
+  ],
+  [
+   53.15,
+   53.75,
+   60.05,
+   60.55,
+   1.998
+  ],
+  [
+   75.35,
+   75.85,
+   90.2,
+   90.8,
+   2.0
+  ],
+  [
+   94.35,
+   94.85,
+   99.55,
+   100.05,
+   2.0
+  ],
+  [
+   107.25,
+   107.85,
+   119.95,
+   120.45,
+   1.997
+  ],
+  [
+   161.3,
+   161.85,
+   162.85,
+   163.4,
+   1.998
+  ],
+  [
+   215.85,
+   216.4,
+   218.05,
+   218.55,
+   1.998
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.626,
+   0.444
+  ],
+  [
+   0.139,
+   0.512
+  ],
+  [
+   0.298,
+   1.004
+  ],
+  [
+   0.083,
+   0.693
+  ],
+  [
+   0.114,
+   0.663
+  ],
+  [
+   0.921,
+   -0.001
+  ],
+  [
+   0.081,
+   0.795
+  ]
+ ],
+ "centres": [
+  [
+   1142,
+   492
+  ],
+  [
+   433,
+   550
+  ],
+  [
+   665,
+   967
+  ],
+  [
+   352,
+   704
+  ],
+  [
+   397,
+   678
+  ],
+  [
+   1569,
+   116
+  ],
+  [
+   349,
+   790
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  232,
+  116,
+  1452,
+  848
+ ],
+ "fenetre_note": "Mesurée sur images au repos (1,0 s ; 30,0 s ; 200,0 s) : pixels blancs, bord gauche x=232, bord droit x=1683/1684, haut y=116 ; bas ≈ 959-964 (coins arrondis ≈ 36 px, ombre douce autour jusqu'à x≈140 / y≈1040). [x, y, w, h] = [232,116,1452,848]. Le bas est celui de la fenêtre (rapport 1,712). La fenêtre CONTIENT la barre de navigation Metabase (y 116-167). Bulle face cam par-dessus (voir hors_metabase).",
+ "fond": "#ecf5fa (RGB 236,245,250), uni",
+ "barre_haut_px": 51,
+ "echelle_interface": {
+  "note": "Mesures en px image (repos) : barre de navigation y 116→167 = 51 px ; bouton « + New » 74 × 30 (x 1540-1613) bord bleu à bord bleu, hauteur utile 38 (y 122-160) ; champ Search 256 × 38 (x 1264-1520) ; en-tête de question (sous la barre) : 167→238 = 71 px, trait de séparation y≈238 ; bouton « Filter » de l'en-tête 80 × 48 (x 1215-1295, y 180-228) ; bouton « Visualize » du notebook 234 × 40 (x 264-497, y 782-821) ; pastille « Orders » 130 × 40 ; bouton « Visualization » du pied de page 106 × 32 (x 264-370, y 925-957) ; titre de la question « YoY revenue » : capitale ≈ 20 px de haut ; titre du tableau de bord « Revenue performance » ≈ 22 px. Le principal calcule échelle = px image / px CSS (boundingBox) puis viewport = 1452 / échelle (largeur) et 848 / échelle (hauteur).",
+  "barre_px_image": 51,
+  "visualize_px": [
+   234,
+   40
+  ],
+  "new_px": [
+   74,
+   38
+  ],
+  "filter_header_px": [
+   80,
+   48
+  ],
+  "entete_question_px": 71
+ },
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    8.75,
+    9.3
+   ],
+   "sortie": [
+    14.95,
+    15.45
+   ],
+   "facteur": 1.703,
+   "note": "zoom en 4 paliers sur le tableau de bord, chaque palier = glissement ease-out de ~0,5 s",
+   "phases": [
+    {
+     "de": 8.75,
+     "a": 10.95,
+     "facteur": 1.703,
+     "point_fixe_px": [
+      895,
+      516
+     ],
+     "point_fixe_norm": [
+      0.457,
+      0.471
+     ],
+     "centre_ecran_px": [
+      932,
+      530
+     ],
+     "contenu": "vue d'ensemble de la fenêtre (léger zoom centré)"
+    },
+    {
+     "de": 10.95,
+     "a": 12.45,
+     "facteur": 3.448,
+     "point_fixe_px": [
+      493,
+      246
+     ],
+     "point_fixe_norm": [
+      0.18,
+      0.153
+     ],
+     "centre_ecran_px": [
+      628,
+      331
+     ],
+     "contenu": "carte « Revenue trend » plein écran (valeur, deux comparaisons)"
+    },
+    {
+     "de": 12.45,
+     "a": 13.75,
+     "facteur": 2.685,
+     "point_fixe_px": [
+      502,
+      583
+     ],
+     "point_fixe_norm": [
+      0.186,
+      0.551
+     ],
+     "centre_ecran_px": [
+      672,
+      567
+     ],
+     "contenu": "carte « Added revenue » (tableau), glissement vers le bas-droite"
+    },
+    {
+     "de": 13.75,
+     "a": 14.95,
+     "facteur": 2.004,
+     "point_fixe_px": [
+      1142,
+      492
+     ],
+     "point_fixe_norm": [
+      0.626,
+      0.444
+     ],
+     "centre_ecran_px": [
+      1050,
+      516
+     ],
+     "contenu": "carte « YoY revenue » (barres), glissement vers la droite"
+    }
+   ],
+   "courbe": "entrée 8,7→9,3 : s=1,117 (8,8) 1,429 (8,9) 1,605 (9,0) 1,675 (9,1) 1,698 (9,2) 1,703 (9,3) ; paliers 10,95→11,45 (2,28 à 11,0 ; 2,95 à 11,1 ; 3,29 à 11,2 ; 3,45 à 11,4), 12,45→13,0 (3,09 à 12,6 ; 2,73 à 12,8), 13,75→14,3 ; sortie 14,95→15,45 : 1,956 (15,0) 1,53 (15,1) 1,21 (15,2) 1,07 (15,3) 1,017 (15,4)"
+  },
+  {
+   "i": 1,
+   "entree": [
+    53.15,
+    53.75
+   ],
+   "sortie": [
+    60.05,
+    60.55
+   ],
+   "facteur": 1.998,
+   "phases": [
+    {
+     "de": 53.15,
+     "a": 60.05,
+     "facteur": 1.998,
+     "point_fixe_px": [
+      433,
+      550
+     ],
+     "point_fixe_norm": [
+      0.139,
+      0.512
+     ],
+     "centre_ecran_px": [
+      696,
+      545
+     ],
+     "contenu": "aperçu (Preview) sous le bloc Summarize : tableau Created At: Month / Sum of Total"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "entree": [
+    75.35,
+    75.85
+   ],
+   "sortie": [
+    90.2,
+    90.8
+   ],
+   "facteur": 2.0,
+   "phases": [
+    {
+     "de": 75.35,
+     "a": 76.4,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      352,
+      786
+     ],
+     "point_fixe_norm": [
+      0.083,
+      0.79
+     ],
+     "centre_ecran_px": [
+      655,
+      663
+     ],
+     "contenu": "bloc Summarize, bouton « + », liste de fonctions (Count of rows … Custom Expression)"
+    },
+    {
+     "de": 76.4,
+     "a": 78.45,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      350,
+      964
+     ],
+     "point_fixe_norm": [
+      0.081,
+      1.0
+     ],
+     "centre_ecran_px": [
+      654,
+      752
+     ],
+     "contenu": "glissement vers le bas (76,4→76,85) : bas de la liste, ligne « Custom Expression », fenêtre ouverte"
+    },
+    {
+     "de": 78.45,
+     "a": 89.6,
+     "facteur": 1.994,
+     "point_fixe_px": [
+      665,
+      967
+     ],
+     "point_fixe_norm": [
+      0.298,
+      1.004
+     ],
+     "centre_ecran_px": [
+      812,
+      753
+     ],
+     "contenu": "glissement vers la droite avec flou de mouvement (78,45→78,95) : éditeur « Custom Expression » (champ EXPRESSION, NAME, Cancel/Done)"
+    },
+    {
+     "de": 89.6,
+     "a": 90.2,
+     "facteur": 1.994,
+     "contenu": "après « Done » (89,6) : panoramique rapide vers le bas (le carnet se réorganise : Preview vide + « Refresh », rangée Summarize/Join data/Sort/Row limit/Custom column/Visualize), flou de mouvement 89,85→90,1 ; pose non mesurable (SIFT n=0) ; centre ≈ (815, 724) à 89,7"
+    }
+   ],
+   "note": "sortie lente 90,2→90,8 avec flou ; l'écran change de contenu pendant la sortie"
+  },
+  {
+   "i": 3,
+   "entree": [
+    94.35,
+    94.85
+   ],
+   "sortie": [
+    99.55,
+    100.05
+   ],
+   "facteur": 2.0,
+   "phases": [
+    {
+     "de": 94.35,
+     "a": 94.85,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      610,
+      716
+     ],
+     "point_fixe_norm": [
+      0.26,
+      0.708
+     ],
+     "centre_ecran_px": [
+      784,
+      628
+     ],
+     "contenu": "entrée : Summarize (Sum of Total, 1 month ago) et début du Preview"
+    },
+    {
+     "de": 94.85,
+     "a": 95.5,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      610,
+      806
+     ],
+     "point_fixe_norm": [
+      0.26,
+      0.814
+     ],
+     "centre_ecran_px": [
+      784,
+      673
+     ],
+     "contenu": "léger glissement vers le bas"
+    },
+    {
+     "de": 95.6,
+     "a": 99.55,
+     "facteur": 2.0,
+     "point_fixe_px": [
+      352,
+      704
+     ],
+     "point_fixe_norm": [
+      0.083,
+      0.693
+     ],
+     "centre_ecran_px": [
+      655,
+      622
+     ],
+     "contenu": "glissement vers la gauche (95,6→96,05) : colonnes Created At: Month / Sum of Total / 1 month ago, curseur sur les cellules"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "entree": [
+    107.25,
+    107.85
+   ],
+   "sortie": [
+    119.95,
+    120.45
+   ],
+   "facteur": 1.997,
+   "phases": [
+    {
+     "de": 107.25,
+     "a": 119.95,
+     "facteur": 1.997,
+     "point_fixe_px": [
+      397,
+      678
+     ],
+     "point_fixe_norm": [
+      0.114,
+      0.663
+     ],
+     "centre_ecran_px": [
+      678,
+      609
+     ],
+     "contenu": "popover « Custom Expression » (EXPRESSION, NAME, Cancel / Update) ouvert sous le chip « 1 month ago » ; ouvre pendant l'entrée"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "entree": [
+    161.3,
+    161.85
+   ],
+   "sortie": [
+    162.85,
+    163.4
+   ],
+   "facteur": 1.998,
+   "phases": [
+    {
+     "de": 161.3,
+     "a": 162.85,
+     "facteur": 1.998,
+     "point_fixe_px": [
+      1569,
+      116
+     ],
+     "point_fixe_norm": [
+      0.921,
+      -0.001
+     ],
+     "centre_ecran_px": [
+      1263,
+      328
+     ],
+     "contenu": "coin haut-droit de la fenêtre : barre d'outils Filter / Summarize / bascule éditeur / rafraîchir / Save ; clic sur l'icône éditeur"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "entree": [
+    215.85,
+    216.4
+   ],
+   "sortie": [
+    218.05,
+    218.55
+   ],
+   "facteur": 1.998,
+   "phases": [
+    {
+     "de": 215.85,
+     "a": 218.05,
+     "facteur": 1.998,
+     "point_fixe_px": [
+      349,
+      790
+     ],
+     "point_fixe_norm": [
+      0.081,
+      0.795
+     ],
+     "centre_ecran_px": [
+      654,
+      665
+     ],
+     "contenu": "panneau de réglages Bar options > Axes, section Y-AXIS : « Show label », « Label », « Split y-axis when necessary », « Auto y-axis range », « Scale », « Show lines and marks » ; l'entrée est précédée d'un défilement flou du panneau 215,5→216,2"
+    }
+   ],
+   "note": "chaîne SIFT non fiable à la sortie (n faible)"
+  }
+ ],
+ "zooms_note": "detecter_zooms.py (auto) : 7 zooms plausibles mais le premier est à 1 palier (×3,46) alors qu'il en a 4 ; seule la remesure par SIFT (cv2.estimateAffinePartial2D, SIFT 3000 pts, images 10 i/s 960 px, référence = image au repos précédant le zoom, bulle masquée) donne les paliers. Pose = frame = s·P + T ; centre_ecran_px = point du repos au centre de l'écran (958,540) ; point_fixe = T/(1−s). Les chaînes image-à-image dérivent (±100 px) : seules les mesures directes contre une image de repos sont retenues. Facteurs : ×2,0 partout sauf zoom 1 (1,70 / 3,45 / 2,69 / 2,00) ; entrée ease-out ≈ 0,55 s (s ≈ 1,09 → 1,55 → 1,83 → 1,95 → 1,99 → 2,0 par 0,1 s) ; sortie ≈ 0,5 s (1,957 → 1,53 → 1,21 → 1,07 → 1,017). Les zooms 5 et 7 n'ont pas de panoramique ; les zooms 3 (3 paliers, flou de mouvement horizontal 78,45-78,95) et 4 (3 paliers) en ont. Le zoom 6 (162-163) a peu de points SIFT (n≈20) mais pose cohérente avec la chaîne (centre (1263,328)). À 40,6-42,5 l'assombrissement de la boîte « Pick your starting data » n'est PAS un zoom ; 259,1-265,3 = carte de fin, pas un zoom.",
+ "changements_ecran": [
+  19.0,
+  20.2,
+  36.4,
+  39.5,
+  40.5,
+  42.5,
+  49.6,
+  62.9,
+  63.2,
+  67.6,
+  89.7,
+  90.2,
+  126.3,
+  129.9,
+  163.0,
+  169.6,
+  172.6,
+  188.0,
+  189.6,
+  213.5,
+  222.3,
+  224.0,
+  249.6,
+  256.1,
+  259.05,
+  265.13
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Tableau de bord « Revenue performance » au repos, curseur immobile en (160,695) ; voix d'introduction",
+   "ecran": "tableau de bord",
+   "phrase": 0
+  },
+  {
+   "t": 8.75,
+   "type": "camera",
+   "cible": "Zoom caméra en 4 paliers (voir zooms_detail[0]) : Revenue trend 11,0-12,4 ; Added revenue 12,45-13,75 ; YoY revenue 13,75-14,95 ; sortie 15,4",
+   "ecran": "tableau de bord",
+   "phrase": 4
+  },
+  {
+   "t": 16.7,
+   "type": "deplacement",
+   "cible": "Le curseur entre dans l'image par la gauche (≈(5,700) à 16,75) et monte vers le titre de la carte « YoY revenue » (884,281) : arrivée 18,0",
+   "ecran": "tableau de bord",
+   "arrivee": 18.0
+  },
+  {
+   "t": 18.85,
+   "type": "clic",
+   "cible": "Titre de la carte « YoY revenue » (≈(879,281), px image ; le curseur y est depuis 18,0 et bouge de 15 px) : ouvre la question. Avant : tableau de bord (18,75). Après : « Loading... » (19,0-19,6), « Doing science... » (19,75-20,0), graphique à barres (20,25)",
+   "ecran": "tableau de bord -> question YoY revenue",
+   "phrase": 9,
+   "clic": 18.85,
+   "arrivee": 18.0
+  },
+  {
+   "t": 20.2,
+   "type": "attente",
+   "cible": "Question « YoY revenue » ouverte (en-tête : flèche retour, titre, bouton filtre « 1 », Filter, Summarize, icône éditeur, rafraîchir, favori, info, … ) : barres 1 year ago / This year ; le curseur reste ≈(1805,195) puis disparaît ; aucune action 20,5-36",
+   "ecran": "question YoY revenue",
+   "phrase": 12
+  },
+  {
+   "t": 36.4,
+   "type": "navigation",
+   "cible": "Retour à la page d'accueil Metabase (« Good to see you, Metabot ») : changement net entre 36,25 et 36,5 ; curseur invisible ; geste non visible (probablement clic sur le logo / raccourci)",
+   "ecran": "accueil",
+   "phrase": 15,
+   "clic": 36.4,
+   "incertitude": "±0,2 ; cause non visible"
+  },
+  {
+   "t": 38.0,
+   "type": "survol",
+   "cible": "Bouton bleu « + New » (1576,141) : arrivée du curseur",
+   "ecran": "accueil",
+   "arrivee": 38.0
+  },
+  {
+   "t": 39.4,
+   "type": "clic",
+   "cible": "Bouton « + New » : le menu apparaît à 39,5 (39,25 : absent)",
+   "ecran": "accueil -> menu New",
+   "clic": 39.4,
+   "arrivee": 38.0,
+   "menu": [
+    "Question",
+    "SQL query",
+    "Dashboard",
+    "Collection",
+    "Model (liste lue à 39,5 ; libellés à relire sur l'image 40,0)"
+   ]
+  },
+  {
+   "t": 40.35,
+   "type": "clic",
+   "cible": "Entrée « Question » du menu New (haut ≈ (1830,225) dans la fenêtre) : le fond s'assombrit à 40,5 et la boîte « Pick your starting data » apparaît à 40,75",
+   "ecran": "menu -> sélecteur de données",
+   "clic": 40.35,
+   "phrase": 19
+  },
+  {
+   "t": 41.5,
+   "type": "survol",
+   "cible": "Dans « Pick your starting data » (onglets Recents / Models / Tables / Saved questions) : le curseur descend sur la ligne « Orders » de « Today » (sous « YoY revenue »), arrivée ≈ 41,6",
+   "ecran": "sélecteur de données",
+   "arrivee": 41.6
+  },
+  {
+   "t": 42.35,
+   "type": "clic",
+   "cible": "Ligne « Orders » (Sample Database) : ferme la boîte, ouvre l'éditeur sur la table Orders (42,5 : transition ; 42,75 : éditeur)",
+   "ecran": "sélecteur -> notebook Orders",
+   "clic": 42.35,
+   "phrase": 20
+  },
+  {
+   "t": 44.0,
+   "type": "clic",
+   "cible": "« Pick the metric you want to see » (≈(394,650), px image) du bloc Summarize : liste « Basic Metrics » (Count of rows, Sum of…, Average of…, Number of distinct values of…, Cumulative sum of…, Cumulative count of rows, Standard deviation of…, Minimum of…, Maximum of…, Custom Expression)",
+   "ecran": "notebook Orders",
+   "clic": 44.0,
+   "arrivee": 43.8,
+   "phrase": 21
+  },
+  {
+   "t": 45.0,
+   "type": "clic",
+   "cible": "« Sum of… » dans la liste (ligne verte surlignée à 44,85) : la liste des colonnes d'Orders apparaît (Order : ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity ; Product…)",
+   "ecran": "liste de colonnes",
+   "clic": 45.0
+  },
+  {
+   "t": 46.0,
+   "type": "clic",
+   "cible": "Colonne « Total » (surlignée 45,8) : la puce « Sum of Total » apparaît à 46,5 et le titre devient « Sum of Total »",
+   "ecran": "notebook : Sum of Total",
+   "clic": 46.0
+  },
+  {
+   "t": 47.0,
+   "type": "clic",
+   "cible": "« Pick a column to group by » (≈(1037,650)) : liste de colonnes (Order, Product…) à 47,2",
+   "ecran": "notebook",
+   "clic": 47.0,
+   "arrivee": 46.6
+  },
+  {
+   "t": 48.0,
+   "type": "clic",
+   "cible": "Colonne « Created At » (surlignée 47,8) : puce « Created At: Month » (unité par défaut Month), le titre devient « Sum of Total by Created At: Month » ; la rangée Filter / Summarize / Join data / Sort / Row limit / Custom column apparaît à 48,3",
+   "ecran": "notebook",
+   "clic": 48.0,
+   "phrase": 21
+  },
+  {
+   "t": 49.6,
+   "type": "clic",
+   "cible": "Flèche ▶ d'aperçu à droite du bloc Summarize (≈(1560,812) px image ; infobulle « Preview » à 49,5) : « Loading » à 49,83 puis aperçu à 50,2",
+   "ecran": "notebook -> aperçu",
+   "clic": 49.6,
+   "arrivee": 49.2,
+   "phrase": 22
+  },
+  {
+   "t": 50.5,
+   "type": "defilement",
+   "cible": "L'aperçu occupe le bas du carnet ; la page défile (50,0 → 52,0) pour le montrer ; ensuite zoom 2 (53,15)",
+   "ecran": "aperçu"
+  },
+  {
+   "t": 54.1,
+   "type": "survol",
+   "cible": "Cellule « 52.76 »/« 3,734.69 » de la colonne Sum of Total, ligne July 2022 (curseur main, cellule surlignée en bleu clair) ; puis curseur au centre à droite (56,1 ; 58,0)",
+   "ecran": "aperçu zoomé",
+   "phrase": 23
+  },
+  {
+   "t": 62.0,
+   "type": "raccourci",
+   "cible": "Raccourci de changement de fenêtre (⌘ + `) : sélecteur de fenêtres macOS visible 62,9-63,15 (« Question · Meta… » / « YoY revenue · M… »)",
+   "ecran": "sélecteur de fenêtres",
+   "phrase": 27,
+   "clic": 63.0,
+   "incertitude": "±0,15 ; superposition macOS, pas Metabase"
+  },
+  {
+   "t": 63.3,
+   "type": "survol",
+   "cible": "Fenêtre « YoY revenue » (graphique à barres enregistré) : le curseur survole les barres de May 2024 (63,3-64,7) puis de la série 1 year ago (65,0-66,5) : info-bulle sombre (Created At / Sum of Total / valeurs) ; l'autre série s'estompe",
+   "ecran": "question YoY revenue",
+   "phrase": 28
+  },
+  {
+   "t": 67.4,
+   "type": "raccourci",
+   "cible": "Retour à la fenêtre de l'éditeur (coupe sèche entre 67,33 et 67,67), curseur en haut vers (1840,45)",
+   "ecran": "notebook Orders",
+   "clic": 67.5,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 68.2,
+   "type": "survol",
+   "cible": "Le curseur parcourt l'aperçu (68,2-73,0) : cellules de la colonne Sum of Total, bas du tableau (70,5 ; 71,2) ; à 72,0 il remonte vers le bloc Summarize",
+   "ecran": "aperçu",
+   "phrase": 29
+  },
+  {
+   "t": 74.5,
+   "type": "clic",
+   "cible": "Bouton « + » à droite de la puce « Sum of Total » (≈(1425,845) à l'échelle de la vue non zoomée, voir 74,0) : liste « Basic Metrics » à 74,67-75,0 (la page a défilé : le bloc Filter est apparu en haut à 73,5)",
+   "ecran": "notebook",
+   "clic": 74.5,
+   "arrivee": 74.0,
+   "phrase": 31
+  },
+  {
+   "t": 76.6,
+   "type": "survol",
+   "cible": "Le curseur descend dans la liste : « Cumulative count of rows » (76,2) → « Maximum of… » (76,5) → « Custom Expression » (≈(1125,533) zoomé, 76,7-77,2)",
+   "ecran": "liste de fonctions",
+   "arrivee": 76.7,
+   "phrase": 32
+  },
+  {
+   "t": 77.15,
+   "type": "clic",
+   "cible": "« Custom Expression » (Σ) : ouvre le panneau « ‹ Custom Expression » (EXPRESSION, liste « Common aggregations » : Count, Distinct, CountIf, Sum, Average, Documentation ; NAME ; Cancel / Done grisé) à 77,3",
+   "ecran": "liste -> éditeur d'expression",
+   "clic": 77.15
+  },
+  {
+   "t": 78.4,
+   "type": "survol",
+   "cible": "Le curseur se place dans le champ EXPRESSION (curseur texte à 78,7) ; glissement de caméra avec flou 78,45-78,95",
+   "ecran": "éditeur d'expression",
+   "arrivee": 78.7
+  },
+  {
+   "t": 79.0,
+   "type": "saisie",
+   "cible": "Saisie de « Offset(Sum([Total]), -1) » (voir saisies.expression_1) ; auto-complétion Offset (79,3), Sum (81,0), colonnes (82,3)",
+   "ecran": "éditeur d'expression",
+   "phrase": 34,
+   "debut": 79.1,
+   "fin": 86.1
+  },
+  {
+   "t": 86.4,
+   "type": "clic",
+   "cible": "Champ NAME (« Something nice and descriptive », ≈(1500,665) zoomé) : une liste de suggestions du navigateur (1 year ago / 1 month ago / 1 / 2 years ago) apparaît à 86,67",
+   "ecran": "éditeur d'expression",
+   "clic": 86.4,
+   "phrase": 36
+  },
+  {
+   "t": 88.2,
+   "type": "saisie",
+   "cible": "NAME = « 1 month ago » : valeur choisie dans la liste de suggestions (la valeur est affichée à 88,3 ; le curseur est sur l'entrée « 1 month ago ×» de la liste) ; frappe éventuelle non distinguée",
+   "ecran": "éditeur d'expression",
+   "phrase": 36,
+   "debut": 87.3,
+   "fin": 88.3,
+   "incertitude": "±0,5 : frappe ou sélection ?"
+  },
+  {
+   "t": 89.55,
+   "type": "clic",
+   "cible": "Bouton bleu « Done » (≈(1590,925)→ en bas à droite du panneau) : le panneau se ferme à 89,7 ; la puce « 1 month ago » apparaît à côté de « Sum of Total » ; l'aperçu devient vide avec un bouton « Refresh »",
+   "ecran": "éditeur -> notebook",
+   "clic": 89.55,
+   "arrivee": 89.4
+  },
+  {
+   "t": 90.95,
+   "type": "clic",
+   "cible": "Bouton « Refresh » de l'aperçu (≈(1535,1035) non zoomé, au centre de la zone d'aperçu) : aperçu rechargé à 91,33 avec 3 colonnes Created At: Month / Sum of Total / 1 month ago",
+   "ecran": "aperçu",
+   "clic": 90.95,
+   "phrase": 37,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 94.4,
+   "type": "camera",
+   "cible": "Zoom 4 : curseur sur les cellules : (95,7) cellule April 2022 de Sum of Total, (96,3-97,7) cellule May 2022 de 1 month ago = 52,76, (98,7) April 2022 : la valeur de la ligne précédente apparaît décalée",
+   "ecran": "aperçu zoomé",
+   "phrase": 38
+  },
+  {
+   "t": 106.85,
+   "type": "clic",
+   "cible": "Puce « 1 month ago » dans le bloc Summarize (≈(1442,860) non zoomé ; arrivée du curseur 106,5) : s'ouvre le panneau d'édition (EXPRESSION = Offset(Sum([Total]), -1), NAME = 1 month ago, Cancel / Update)",
+   "ecran": "notebook -> éditeur d'expression",
+   "clic": 106.85,
+   "arrivee": 106.5,
+   "phrase": 47
+  },
+  {
+   "t": 113.0,
+   "type": "saisie",
+   "cible": "Dans EXPRESSION, le « 1 » de « -1 » est remplacé par « 12 » (« -12 », vu à 1:54-1:58 ; curseur texte à droite du « -1 » depuis 108,0 ; le geste exact n'a pas été relevé) : Offset(Sum([Total]), -12)",
+   "ecran": "éditeur d'expression",
+   "phrase": 50,
+   "debut": 112.0,
+   "fin": 114.0,
+   "incertitude": "±1 s : saisie masquée par la lecture à 3 i/s ; à relever"
+  },
+  {
+   "t": 115.5,
+   "type": "clic",
+   "cible": "Champ NAME (clic vers 115,5 ; curseur texte à 115,3-116,0) puis frappe « 1 year ago » (116,5-118,0) remplaçant « 1 month ago »",
+   "ecran": "éditeur d'expression",
+   "phrase": 51,
+   "clic": 115.5,
+   "debut": 116.5,
+   "fin": 118.0,
+   "incertitude": "±0,7"
+  },
+  {
+   "t": 120.5,
+   "type": "clic",
+   "cible": "Bouton bleu « Update » (≈(1590,925), 120,33 survol) : le panneau se ferme à 121,0 ; la puce devient « 1 year ago » ; l'aperçu redevient vide (« Refresh »)",
+   "ecran": "éditeur -> notebook",
+   "clic": 120.5,
+   "arrivee": 120.3
+  },
+  {
+   "t": 121.45,
+   "type": "clic",
+   "cible": "« Refresh » de l'aperçu (≈(1535,1033) à 121,0 : curseur) : aperçu chargé à 122,0",
+   "ecran": "aperçu",
+   "clic": 121.45,
+   "phrase": 52
+  },
+  {
+   "t": 122.3,
+   "type": "survol",
+   "cible": "Curseur sur les lignes du bas de l'aperçu (cellule surlignée en bleu) 122,3-125,0 : la colonne 1 year ago est quasi vide (« preview window is too small »)",
+   "ecran": "aperçu",
+   "phrase": 53
+  },
+  {
+   "t": 126.1,
+   "type": "clic",
+   "cible": "Bouton bleu « Visualize » (≈(380,802) à l'échelle de l'éditeur non défilé ; en réalité bas du carnet, ≈(127*3,720)) : « Doing science… » à 126,33, graphique en courbes à deux axes à 126,67 (légende Sum of Total / 1 year ago)",
+   "ecran": "notebook -> résultats (courbes)",
+   "clic": 126.1,
+   "phrase": 55
+  },
+  {
+   "t": 129.85,
+   "type": "clic",
+   "cible": "Bascule « table » en bas au centre (icône grille à gauche de la bascule graphique, ≈(957,314)×3 ≈ (960,942) non zoomé) : la table 49 lignes (Created At: Month / Sum of Total / 1 year ago) apparaît à 130,0 ; sélecteurs « View All time by Month » sous la table",
+   "ecran": "résultats -> table",
+   "clic": 129.85,
+   "arrivee": 129.2,
+   "phrase": 55,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 134.3,
+   "type": "survol",
+   "cible": "Le curseur parcourt la table : (134,3-135,0) cellule April 2023 de Sum of Total (13,013.82), (135,0-146) colonne 1 year ago : 52.76 (April 2023 = valeur de April 2022) ; tableau montrant Apr 2023 ligne 15 et May 2023 en dernière ligne visible",
+   "ecran": "table",
+   "phrase": 57,
+   "arrivee": 134.3
+  },
+  {
+   "t": 160.0,
+   "type": "survol",
+   "cible": "Le curseur quitte la table et monte vers le coin haut-droit (icône éditeur ≈(1449,204))",
+   "ecran": "table",
+   "arrivee": 161.3,
+   "phrase": 70
+  },
+  {
+   "t": 162.45,
+   "type": "clic",
+   "cible": "Icône « Afficher l'éditeur » (≈(1449,204), infobulle à 162,0) de la barre d'outils : l'éditeur notebook s'ouvre (162,67 flou ; 163,33 éditeur)",
+   "ecran": "résultats -> notebook",
+   "clic": 162.45,
+   "arrivee": 161.9,
+   "phrase": 70
+  },
+  {
+   "t": 163.5,
+   "type": "clic",
+   "cible": "Petit bouton « Filter » (entonnoir violet, ≈(112,107)×3=(336?) sous la puce Orders / ≈(1043,107)) à gauche de la rangée d'icônes sous Summarize : liste de colonnes (Created At: Month, Sum of Total, 1 year ago, Custom Expression) à 163,67",
+   "ecran": "notebook",
+   "clic": 163.5,
+   "phrase": 71
+  },
+  {
+   "t": 165.1,
+   "type": "clic",
+   "cible": "« Created At: Month » (surlignée 164,67) : la liste de périodes (Today, Yesterday, Last week, Last 7 days, Last 30 days, Last month, Last 3 months, Last 12 months, Specific dates…, Relative dates… ; défilante) apparaît à 165,33",
+   "ecran": "liste de colonnes -> liste de dates",
+   "clic": 165.1,
+   "phrase": 71
+  },
+  {
+   "t": 166.0,
+   "type": "defilement",
+   "cible": "Le curseur défile/survole la liste de dates (165,67-166,5) jusqu'à « Relative dates… » (≈ 166,5)",
+   "ecran": "liste de dates",
+   "phrase": 71
+  },
+  {
+   "t": 166.55,
+   "type": "clic",
+   "cible": "« Relative dates… » : panneau avec onglets Previous / Current / Next, champ numérique « 30 », unité « days », champ date « Jun 29 – Jul 28, 2024 », bouton Add filter (166,67)",
+   "ecran": "panneau de dates",
+   "clic": 166.55,
+   "incertitude": "±0,2 ; libellés à relire"
+  },
+  {
+   "t": 167.6,
+   "type": "clic",
+   "cible": "Onglet « Current » (≈(1415,505)) à 167,0-167,3 puis choix de l'unité « Year » (≈ (1740,515)) à 167,67-168,0 : la puce « Created At: Month is this year » apparaît dans le bloc Filter à 168,33",
+   "ecran": "panneau de dates -> notebook",
+   "clic": 168.0,
+   "phrase": 71,
+   "incertitude": "±0,35 ; deux clics à 4 i/s : Current ≈ 167,1 ; Year ≈ 167,9"
+  },
+  {
+   "t": 169.4,
+   "type": "clic",
+   "cible": "Bouton « Visualize » (≈(1415,515)/(400,600) selon défilement ; en bas du carnet) : « Doing science… » à 169,67 ; table à 170,0 (12 lignes : January 2024 … December 2024)",
+   "ecran": "notebook -> table filtrée",
+   "clic": 169.4,
+   "phrase": 72
+  },
+  {
+   "t": 172.5,
+   "type": "clic",
+   "cible": "Icône « éditeur » (≈(1601,221)×… coin haut-droit ; infobulle 172,33) : retour au notebook à 172,67",
+   "ecran": "résultats -> notebook",
+   "clic": 172.45,
+   "phrase": 72,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 173.0,
+   "type": "survol",
+   "cible": "Pendant l'explication (172-187) le curseur oscille au-dessus du bloc Filter / Summarize (≈(1100,100)-(1400,150) en tuile) ; aucun clic",
+   "ecran": "notebook",
+   "phrase": 73
+  },
+  {
+   "t": 187.8,
+   "type": "clic",
+   "cible": "Bouton « Visualize » (≈(1415,515) tuile ; ≈(380,800)) : table à 188,0-188,33 (« Doing science » absent ; résultats immédiats)",
+   "ecran": "notebook -> table",
+   "clic": 187.8,
+   "phrase": 79,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 189.2,
+   "type": "clic",
+   "cible": "Bouton « Visualization » (⚙, bas gauche ≈(316,940)) : le panneau de sélection du type de graphique s'ouvre à 189,67 (Table, Bar, Line, Row, Area, Combo, Trend, Detail, Scatter, Waterfall ; Other charts : Pie, Number, Pivot Table, Gauge, Progress, Funnel, Map ; bouton Done)",
+   "ecran": "résultats -> sélecteur de visualisation",
+   "clic": 189.2,
+   "phrase": 80
+  },
+  {
+   "t": 190.85,
+   "type": "clic",
+   "cible": "Icône « Bar » (≈(Bar) en haut du panneau, 2e icône) : graphique à barres à 191,0 (clic visible à 190,67-190,83)",
+   "ecran": "sélecteur -> barres",
+   "clic": 190.85,
+   "phrase": 80,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 192.0,
+   "type": "survol",
+   "cible": "Curseur immobile puis déplacé vers le graphique (201,0-203,0) pendant la voix 196-212",
+   "ecran": "barres + panneau",
+   "phrase": 81
+  },
+  {
+   "t": 213.3,
+   "type": "clic",
+   "cible": "Roue crantée de l'icône « Bar » (≈(775,832)×… bas-gauche du panneau) : panneau « ‹ Bar options » (onglets Data / Display / Axes) à 213,5",
+   "ecran": "sélecteur -> options de barres",
+   "clic": 213.3,
+   "phrase": 90,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 214.4,
+   "type": "clic",
+   "cible": "Onglet « Axes » (≈(1458,855) en tuile) : contenu X-AXIS (Show label, Label = Created At, Show lines and marks = Show, Scale = Timeseries) et Y-AXIS à 214,83",
+   "ecran": "options > Axes",
+   "clic": 214.4,
+   "phrase": 90,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 215.5,
+   "type": "defilement",
+   "cible": "Défilement du panneau Axes (molette, 215,5-216,2, flou) jusqu'à Y-AXIS : Show label (activé), Label (vide), Split y-axis when necessary (activé), Auto y-axis range (activé), Scale (Linear), Show lines and marks (Show) ; bouton Done en bas",
+   "ecran": "options > Axes",
+   "phrase": 90
+  },
+  {
+   "t": 217.3,
+   "type": "clic",
+   "cible": "Interrupteur « Split y-axis when necessary » (≈(1450,172) en tuile ≈ position (1446,172)) : désactivé (devient gris) ; le graphique n'a plus qu'un axe à gauche ; changement visible à 218,3-220,0",
+   "ecran": "options > Axes",
+   "clic": 217.3,
+   "phrase": 90,
+   "incertitude": "±0,35 : coupé par la sortie de zoom"
+  },
+  {
+   "t": 221.8,
+   "type": "clic",
+   "cible": "Flèche « ‹ Bar options » en haut du panneau (≈(1370,54)) : retour à la grille de types de graphique à 222,33",
+   "ecran": "options -> sélecteur",
+   "clic": 221.8,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 223.8,
+   "type": "clic",
+   "cible": "Roue crantée de « Bar » à nouveau : « Bar options » (onglet Data : X-axis = Created At, Y-axis = Sum of Total, 1 year ago) à 224,0",
+   "ecran": "sélecteur -> options > Data",
+   "clic": 223.8,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 225.4,
+   "type": "clic",
+   "cible": "Menu « … » (ou pastille de couleur) de la ligne « Sum of Total » dans Y-axis (≈(95,473) tuile) : fenêtre à onglets Formatting / Style ; arrive en Formatting à 225,67",
+   "ecran": "options > Data",
+   "clic": 225.4,
+   "phrase": 91,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 226.2,
+   "type": "clic",
+   "cible": "Onglet « Style » de la fenêtre : champ de nom (pastille verte + « Sum of Total »), Display type (3 icônes ligne/aire/barres, barres actives), Y-axis position (Auto / Left / Right)",
+   "ecran": "fenêtre de série",
+   "clic": 226.2,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 227.0,
+   "type": "saisie",
+   "cible": "Le nom « Sum of Total » est sélectionné et remplacé par « Current year » (frappe ≈ 227,2-229,0 ; l'infobulle de saisie montre « Curre » à 227,67)",
+   "ecran": "fenêtre de série",
+   "phrase": 93,
+   "debut": 227.2,
+   "fin": 229.0
+  },
+  {
+   "t": 230.8,
+   "type": "clic",
+   "cible": "Clic hors de la fenêtre (curseur en ≈(1250,420) du panneau) : la fenêtre se ferme à 231,0 ; la légende devient « Current year / 1 year ago »",
+   "ecran": "options > Data",
+   "clic": 230.8,
+   "incertitude": "±0,4"
+  },
+  {
+   "t": 232.7,
+   "type": "glisser",
+   "cible": "Poignée de la ligne « 1 year ago » (à gauche, ≈(1040,483) tuile) glissée au-dessus de « Current year » (232,7 → 233,9) : ordre Y-axis = 1 year ago, Current year ; la légende passe à « 1 year ago (rose) / Current year (vert) » (234,0)",
+   "ecran": "options > Data",
+   "debut": 232.7,
+   "fin": 233.9,
+   "phrase": 94,
+   "incertitude": "±0,3"
+  },
+  {
+   "t": 235.0,
+   "type": "attente",
+   "cible": "Curseur immobile ; aucune action (235-248) pendant la voix 235-247",
+   "ecran": "options > Data",
+   "phrase": 96
+  },
+  {
+   "t": 249.5,
+   "type": "clic",
+   "cible": "Icône « éditeur » du coin haut-droit (≈(1617,38) tuile ; infobulle 249,17) : retour au notebook à 249,67 (Data Orders ; Summarize Sum of Total, 1 year ago by Created At: Month ; Filter Created At: Month is this year ; Summarize / Sort / Row limit ; Visualize)",
+   "ecran": "résultats -> notebook",
+   "clic": 249.5,
+   "phrase": 99,
+   "incertitude": "±0,2"
+  },
+  {
+   "t": 251.0,
+   "type": "survol",
+   "cible": "Curseur qui erre à droite (250,5-255) pendant la récapitulation 247-256",
+   "ecran": "notebook",
+   "phrase": 100
+  },
+  {
+   "t": 256.1,
+   "type": "clic",
+   "cible": "Bouton « Visualize » (≈(1067,155) tuile, bas-gauche du carnet) : graphique à barres final à 256,2 (« 1 year ago » rose / « Current year » vert, filtre « Created At: Month is this year »)",
+   "ecran": "notebook -> résultats (barres)",
+   "clic": 256.1,
+   "arrivee": 255.3,
+   "phrase": 102,
+   "incertitude": "±0,15"
+  },
+  {
+   "t": 257.0,
+   "type": "attente",
+   "cible": "Barres finales, curseur sous l'axe (≈(142,1010)) jusqu'à 259,0 ; voix « Don't forget to check out the link… »",
+   "ecran": "barres finales",
+   "phrase": 103
+  },
+  {
+   "t": 259.1,
+   "type": "coupe",
+   "cible": "Coupe sèche : la fenêtre Metabase disparaît (259,0 → 259,1) ; reste le fond clair et la bulle face cam",
+   "ecran": "carte de fin",
+   "phrase": 105
+  },
+  {
+   "t": 260.4,
+   "type": "habillage",
+   "cible": "Apparition du logo Metabase en points au centre (voir hors_metabase.carte_fin)",
+   "ecran": "carte de fin",
+   "phrase": 105
+  }
+ ],
+ "phrases_detail": [
+  {
+   "phrases": [
+    0,
+    1,
+    2
+   ],
+   "t": 1.54,
+   "fin": 6.24,
+   "ecran": "tableau de bord au repos",
+   "action": "aucune"
+  },
+  {
+   "phrases": [
+    3,
+    4
+   ],
+   "t": 6.9,
+   "fin": 10.1,
+   "ecran": "tableau de bord au repos puis zoom (8,75)",
+   "action": "aucune ; zoom palier 1 à 8,75"
+  },
+  {
+   "phrases": [
+    5
+   ],
+   "t": 10.6,
+   "fin": 12.14,
+   "ecran": "zoom ×3,45 sur Revenue trend",
+   "action": "caméra 10,95-12,45 (« latest trend »)"
+  },
+  {
+   "phrases": [
+    6
+   ],
+   "t": 12.9,
+   "fin": 14.38,
+   "ecran": "zoom ×2,69 sur Added revenue",
+   "action": "caméra 12,45-13,75 (« percentage change »)"
+  },
+  {
+   "phrases": [
+    7
+   ],
+   "t": 14.66,
+   "fin": 16.22,
+   "ecran": "zoom ×2,0 sur YoY revenue puis repos",
+   "action": "caméra 13,75-15,45 (« year-over-year bar chart »)"
+  },
+  {
+   "phrases": [
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "t": 17.0,
+   "fin": 26.8,
+   "ecran": "tableau de bord -> question YoY revenue",
+   "action": "curseur 17-18 ; clic carte 18,85 ; chargement 19,0-20,2 ; question ouverte"
+  },
+  {
+   "phrases": [
+    13,
+    14
+   ],
+   "t": 26.8,
+   "fin": 32.48,
+   "ecran": "question YoY revenue",
+   "action": "aucune"
+  },
+  {
+   "phrases": [
+    15,
+    16,
+    17
+   ],
+   "t": 34.5,
+   "fin": 38.56,
+   "ecran": "accueil",
+   "action": "retour accueil 36,4 ; curseur vers « + New » 38,0"
+  },
+  {
+   "phrases": [
+    18,
+    19,
+    20
+   ],
+   "t": 39.58,
+   "fin": 42.86,
+   "ecran": "New > Question > Orders",
+   "action": "clic New 39,4 ; Question 40,35 ; Orders 42,35"
+  },
+  {
+   "phrases": [
+    21
+   ],
+   "t": 43.78,
+   "fin": 48.2,
+   "ecran": "notebook Orders",
+   "action": "metric 44,0 ; Sum of… 45,0 ; Total 46,0 ; group by 47,0 ; Created At 48,0"
+  },
+  {
+   "phrases": [
+    22
+   ],
+   "t": 49.04,
+   "fin": 49.5,
+   "ecran": "notebook",
+   "action": "clic aperçu 49,6"
+  },
+  {
+   "phrases": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "t": 50.74,
+   "fin": 60.56,
+   "ecran": "aperçu, zoom 2 (53,15-60,55)",
+   "action": "survol de cellules"
+  },
+  {
+   "phrases": [
+    27,
+    28,
+    29,
+    30
+   ],
+   "t": 63.5,
+   "fin": 72.66,
+   "ecran": "fenêtre YoY revenue puis éditeur",
+   "action": "sélecteur de fenêtres 63,0 ; survol barres 63,3-66,5 ; retour 67,5 ; curseur dans l'aperçu"
+  },
+  {
+   "phrases": [
+    31
+   ],
+   "t": 74.14,
+   "fin": 75.04,
+   "ecran": "notebook",
+   "action": "clic « + » 74,5"
+  },
+  {
+   "phrases": [
+    32,
+    33
+   ],
+   "t": 75.5,
+   "fin": 79.3,
+   "ecran": "liste de fonctions -> éditeur d'expression, zoom 3",
+   "action": "clic Custom Expression 77,15"
+  },
+  {
+   "phrases": [
+    34,
+    35
+   ],
+   "t": 80.34,
+   "fin": 83.16,
+   "ecran": "éditeur d'expression",
+   "action": "saisie Offset( Sum( [Total] ... 79,1-84"
+  },
+  {
+   "phrases": [
+    36
+   ],
+   "t": 84.06,
+   "fin": 88.9,
+   "ecran": "éditeur d'expression",
+   "action": "fin de l'expression -1) 85-86,1 ; nom 86,4-88,3 « 1 month ago »"
+  },
+  {
+   "phrases": [
+    37
+   ],
+   "t": 89.7,
+   "fin": 90.24,
+   "ecran": "éditeur -> notebook",
+   "action": "Done 89,55 ; Refresh 90,95"
+  },
+  {
+   "phrases": [
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+   ],
+   "t": 92.06,
+   "fin": 105.48,
+   "ecran": "aperçu (zoom 4 puis repos)",
+   "action": "survol de cellules ; aucun clic"
+  },
+  {
+   "phrases": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+   ],
+   "t": 106.52,
+   "fin": 121.12,
+   "ecran": "éditeur d'expression (zoom 5)",
+   "action": "clic puce 106,85 ; -1 -> -12 ; nom 1 year ago ; Update 120,5"
+  },
+  {
+   "phrases": [
+    52,
+    53,
+    54
+   ],
+   "t": 122.72,
+   "fin": 127.76,
+   "ecran": "aperçu puis résultats",
+   "action": "Refresh 121,45 ; Visualize 126,1"
+  },
+  {
+   "phrases": [
+    55,
+    56
+   ],
+   "t": 127.86,
+   "fin": 134.58,
+   "ecran": "courbes -> table",
+   "action": "bascule table 129,85"
+  },
+  {
+   "phrases": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "t": 134.92,
+   "fin": 145.72,
+   "ecran": "table",
+   "action": "survol des cellules April 2023 / 2022"
+  },
+  {
+   "phrases": [
+    64,
+    65,
+    66,
+    67,
+    68,
+    69
+   ],
+   "t": 147.3,
+   "fin": 161.32,
+   "ecran": "table",
+   "action": "aucune ; curseur vers l'icône éditeur"
+  },
+  {
+   "phrases": [
+    70,
+    71
+   ],
+   "t": 161.32,
+   "fin": 169.84,
+   "ecran": "éditeur + filtre (zoom 6)",
+   "action": "éditeur 162,45 ; filtre 163,5-168,0"
+  },
+  {
+   "phrases": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77
+   ],
+   "t": 171.46,
+   "fin": 186.76,
+   "ecran": "table filtrée puis éditeur",
+   "action": "Visualize 169,4 ; retour éditeur 172,45 ; explication"
+  },
+  {
+   "phrases": [
+    78,
+    79,
+    80
+   ],
+   "t": 187.74,
+   "fin": 194.14,
+   "ecran": "table -> barres",
+   "action": "Visualize 187,8 ; Visualization 189,2 ; Bar 190,85"
+  },
+  {
+   "phrases": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89
+   ],
+   "t": 196.5,
+   "fin": 213.96,
+   "ecran": "barres + panneau de types",
+   "action": "aucune ; roue crantée 213,3"
+  },
+  {
+   "phrases": [
+    90
+   ],
+   "t": 213.96,
+   "fin": 220.4,
+   "ecran": "options Axes (zoom 7)",
+   "action": "Axes 214,4 ; interrupteur Split y-axis 217,3"
+  },
+  {
+   "phrases": [
+    91,
+    92,
+    93
+   ],
+   "t": 222.46,
+   "fin": 231.12,
+   "ecran": "options Data",
+   "action": "série renommée Current year 227-229"
+  },
+  {
+   "phrases": [
+    94,
+    95,
+    96
+   ],
+   "t": 231.68,
+   "fin": 241.68,
+   "ecran": "options Data",
+   "action": "glisser 1 year ago 232,7-233,9"
+  },
+  {
+   "phrases": [
+    97,
+    98,
+    99,
+    100,
+    101,
+    102
+   ],
+   "t": 243.96,
+   "fin": 255.22,
+   "ecran": "barres puis notebook puis barres",
+   "action": "éditeur 249,5 ; Visualize 256,1"
+  },
+  {
+   "phrases": [
+    103,
+    104,
+    105
+   ],
+   "t": 256.08,
+   "fin": 262.98,
+   "ecran": "barres finales puis carte de fin",
+   "action": "aucune ; coupe 259,1"
+  }
+ ],
+ "saisies": {
+  "expression_1": {
+   "contexte": "éditeur « Custom Expression » du bloc Summarize ; police monospace, couleurs : Offset noir, Sum noir, [Total] bleu",
+   "texte_final": "Offset(Sum([Total]), -1)",
+   "debut_frappe": 79.1,
+   "fin_frappe": 86.1,
+   "evenements": [
+    [
+     79.0,
+     "champ vide « = | » ; liste Common aggregations (Count, Distinct, CountIf, Sum, Average)"
+    ],
+    [
+     79.3,
+     "« O » ; suggestion « Offset »"
+    ],
+    [
+     79.67,
+     "« Of(f) » ; Offset surligné"
+    ],
+    [
+     80.3,
+     "« Offset( » : info-bulle d'aide Offset([Total], -1) « Learn more »"
+    ],
+    [
+     81.0,
+     "« Offset(Su » ; suggestions Sum, SumIf, substring, subdomain, Subtotal"
+    ],
+    [
+     81.67,
+     "« Offset(Sum » ; suggestions Sum, SumIf"
+    ],
+    [
+     82.0,
+     "« Offset(Sum( » ; info-bulle Sum([Subtotal])"
+    ],
+    [
+     82.33,
+     "« Offset(Sum([ » ; liste de colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount…"
+    ],
+    [
+     82.67,
+     "« Offset(Sum([To » ; suggestion Total surlignée"
+    ],
+    [
+     83.0,
+     "« Offset(Sum([Total]) » (auto-fermeture des crochets et parenthèses)"
+    ],
+    [
+     84.0,
+     "« Offset(Sum([Total]), » ; info-bulle Offset([Total], -1)"
+    ],
+    [
+     84.33,
+     "espace puis début de nombre"
+    ],
+    [
+     85.0,
+     "« -»"
+    ],
+    [
+     85.33,
+     "« -1 »"
+    ],
+    [
+     86.0,
+     "« ... -1) »"
+    ]
+   ],
+   "incertitude": "±0,15 s ; à 3 i/s, début de la frappe « Offset » entre 79,0 et 79,3"
+  },
+  "nom_1": {
+   "texte_final": "1 month ago",
+   "debut": 86.4,
+   "fin": 88.3,
+   "note": "liste de suggestions du navigateur à 86,67 (1 year ago, 1 month ago, 1, 2 years ago) ; valeur « 1 month ago » affichée à 88,3 ; non établi si elle est tapée ou choisie dans la liste (le curseur est sur l'entrée « 1 month ago » à 88,3)"
+  },
+  "expression_2": {
+   "contexte": "éditeur ouvert sur la puce « 1 month ago » (clic 106,85)",
+   "texte_final": "Offset(Sum([Total]), -12)",
+   "debut_frappe": 112.0,
+   "fin_frappe": 114.0,
+   "note": "seul « 2 » est ajouté après « -1 » (caret à la fin) ; instant à relever à 10 i/s par le QA"
+  },
+  "nom_2": {
+   "texte_final": "1 year ago",
+   "debut": 116.5,
+   "fin": 118.0,
+   "note": "« month » remplacé par « year » (planche 1:56-1:58)"
+  },
+  "serie": {
+   "texte_final": "Current year",
+   "debut": 227.2,
+   "fin": 229.0,
+   "note": "champ de nom de série dans l'onglet Style ; ancien nom « Sum of Total »"
+  },
+  "filtre_dates": {
+   "contenu": "Relative dates… > Current > Year (chip « Created At: Month is this year ») ; la saisie de 30 days de l'écran par défaut n'est pas modifiée"
+  }
+ },
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "tableau de bord existant « Revenue performance » (collection du même nom), au repos, curseur en (160,695)",
+  "description": "Fenêtre de navigateur avec la barre Metabase : hamburger (270,141), logo en points, fil « 📁 Revenue performance » (collection, x 365-515), champ Search, bouton bleu « + New », engrenage. Sous la barre : titre « Revenue performance » (397,215, 22 px, gris foncé #4c5773) et, à droite, 6 icônes (crayon = modifier, ajouter à un onglet/info, partager/export, horloge = historique, séparateur, favori marque-page, i = info, … = autres). Fond de page gris-bleu très pâle (#f9fbfc) ; 3 cartes blanches à coins arrondis."
+ },
+ "objets_existants": {
+  "a_recreer_par_api": "1 collection « Revenue performance » (nom FR choisi par le principal : « Performance du chiffre d'affaires », voir noms.json) ; dedans le tableau de bord « Revenue performance » avec 3 cartes (questions enregistrées sur la table Orders de la Sample Database), et un « Edited 4 days ago by you » (sous-titre de la question YoY, en 20,0 : « Sample Database • Orders • Edited 4 days ago by you », lu flou). Aussi visibles à l'accueil (38,0) : « YoY revenue », « Orders », « Revenue performance », « Revenue trend », « Added revenue », « Metabase tips » dans « Pick up where you left off ». Collections à gauche de l'accueil : Our analytics, Your personal collection, Examples, Revenue performance, Metabase analytics ; navigation BROWSE : Models, Databases ; bouton bleu « + Add your own data » ; en 40,5 le sélecteur « Pick your starting data » liste (Today) « YoY revenue » (en Revenue performance) et « Orders » (en Sample Database), (Last week) « Revenue trend », « Added revenue » (en Revenue performance).",
+  "tableau_de_bord": {
+   "titre": "Revenue performance",
+   "disposition_px_image": "colonne gauche x 397-812 : « Revenue trend » (y 262-402) puis « Added revenue » (y 410-698) ; colonne droite x 820-1520 : « YoY revenue » (y 262-698) ; marge gauche 165 px sous le titre (le contenu est centré/aligné à gauche à x=397) ; 24 colonnes de grille : gauche ≈ 9 colonnes, droite ≈ 15 colonnes, hauteur ≈ 11 lignes (6 + 5 pour la colonne de gauche) ; largeur « fixed » (plus étroite que la fenêtre : marges ≈ 165 px à gauche, ≈ 165 px à droite) ; en-dessous : vide jusqu'au bas de la fenêtre ; aucun filtre de tableau de bord, un seul onglet.",
+   "cartes": [
+    {
+     "titre": "Revenue trend",
+     "type": "Trend (tendance « smartscalar »)",
+     "position_px": [
+      397,
+      262,
+      415,
+      140
+     ],
+     "contenu": "valeur « $30,759.47 » (format monétaire USD, 22 px) ; sous-titre de période « Apr 2026 » ; ligne 1 : flèche vers le bas rouge + « 32.67% » (rouge) • « vs. previous month: » + « $45,683.68 » (gris) ; ligne 2 : flèche rouge + « 35.32% » • « vs. Apr 2025: » + « $47,555.12 » (gris). Deux comparaisons : mois précédent, et il y a 12 périodes (« periodsAgo 12 » : même mois un an plus tôt)",
+     "requete": "Sum of Total par Created At: Month sur Orders ; dernier mois Apr 2026"
+    },
+    {
+     "titre": "Added revenue",
+     "type": "Tableau",
+     "position_px": [
+      397,
+      410,
+      415,
+      288
+     ],
+     "colonnes": [
+      "Month (titre de colonne personnalisé, tri croissant visible : chevron ^)",
+      "1 year ago",
+      "This year",
+      "% change"
+     ],
+     "lignes_visibles": [
+      [
+       "Jan 2024",
+       "11,094.7",
+       "38,569.7",
+       "247.64%"
+      ],
+      [
+       "Feb 2024",
+       "11,243.57",
+       "34,367.6",
+       "205.66%"
+      ],
+      [
+       "Mar 2024",
+       "14,115.66",
+       "38,183.96",
+       "170.51%"
+      ],
+      [
+       "Apr 2024",
+       "13,013.82",
+       "37,080.9",
+       "184.93%"
+      ]
+     ],
+     "pagination": "« Rows 1-4 of 12 » avec chevrons ‹ (grisé) et › ; 12 lignes au total (Jan → Dec 2024)",
+     "mise_en_forme_conditionnelle": "colonne « % change » : dégradé de vert (échelle de plages blanc → #84bb4c : plus la valeur est haute, plus c'est foncé : 247,64 % vert moyen foncé #a8d27b, 205,66 % #bddb9d, 170,51 % #d3e6bd (le plus clair), 184,93 % #c3de9f) ; cellule entière colorée, pas la ligne",
+     "formats": "dates « Jan 2024 » (mois abrégé + année) ; nombres sans symbole monétaire, séparateur de milliers « , », décimales variables (11,094.7 ; 38,183.96) ; % à 2 décimales",
+     "requete": "Offset(Sum(Total), -12) AS « 1 year ago », Sum(Total) AS « This year », + colonne calculée (This year / 1 year ago − 1) nommée « % change », par mois, après agrégation filtré sur l'année 2024 (original)"
+    },
+    {
+     "titre": "YoY revenue",
+     "type": "Barres groupées (bar)",
+     "position_px": [
+      820,
+      262,
+      700,
+      436
+     ],
+     "series": [
+      {
+       "nom": "1 year ago",
+       "couleur": "#ef8c8c (rose/corail)",
+       "valeurs_k": [
+        11.1,
+        11.2,
+        14.1,
+        13.0,
+        15.7,
+        15.5,
+        18.5,
+        19.0,
+        19.2,
+        20.6,
+        22.6,
+        24.7
+       ]
+      },
+      {
+       "nom": "This year",
+       "couleur": "#88bf4d (vert)",
+       "valeurs_k": [
+        38.6,
+        34.4,
+        38.2,
+        37.1,
+        45.5,
+        41.3,
+        44.4,
+        44.4,
+        44.0,
+        47.8,
+        46.5,
+        48.2
+       ]
+      }
+     ],
+     "axes": "axe X : « Created At » (titre), étiquettes un mois sur trois « January 2024 », « April 2024 », « July 2024 », « October 2024 » (la dernière barre n'a pas d'étiquette) ; axe Y gauche 0 → 50,000 par 10,000 (un seul axe, pas de titre), quadrillage horizontal pointillé gris clair ; légende en haut à gauche sous le titre : pastille rose « 1 year ago », pastille verte « This year » (ordre : 1 year ago d'abord) ; barres adjacentes (pas empilées) 12 groupes (Jan → Dec 2024)",
+     "valeurs_tableau": "mêmes que Added revenue (voir tableau)",
+     "requete": "identique au tableau, sans la colonne % : Offset(Sum(Total), -12) = « 1 year ago », Sum(Total) = « This year », par mois, filtre année après agrégation"
+    }
+   ]
+  },
+  "question_yoy_revenue_ouverte": {
+   "t": 20.2,
+   "description": "même requête que la carte YoY revenue ; en-tête : flèche retour ‹ (cercle), titre « YoY revenue » (20 px), sous-titre « Sample Database • Orders • Edited 4 days ago by you » ; à droite pastille violette « ▽ 1 » (un filtre actif), boutons « Filter », « Summarize », icône éditeur, rafraîchir, favori, info, … ; sous l'en-tête la légende (1 year ago / This year) et le graphique pleine largeur ; pied : bouton « Visualization » (+ roue), bascule table/graphique (graphique actif, bleu), « Showing 12 rows » « 269 ms », icône de téléchargement. L'axe X affiche « January 2024 / March 2024 / May 2024 / July 2024 / September 2024 / November 2024 » (un mois sur deux) ; axe Y 0-50,000"
+  },
+  "base": "Sample Database, table Orders : la 1re valeur mensuelle de Sum of Total est April 2022 = 52.76 (puis 1,265.72 ; 2,072.94 ; 3,734.69 ; 4,960.64 ; 5,372.08 ; 7,702.86 ; 7,926.74 ; 9,068.45 ; January 2023 = 11,094.7 ; February 2023 = 11,243.57 ; March 2023 = 14,115.66 ; April 2023 = 13,013.82 ; May 2023 = 15,720.52 ; …). Valeurs « This year » de 2024 : 38,569.7 ; 34,367.6 ; 38,183.96 ; 37,080.9 ; 45,506.82 ; 41,301.88 ; 44,280.98 ; 44,361.73 ; 43,988.54 ; 47,728.74 ; 46,431.95 ; 48,242.24 (lues à 3:08-3:10) ; « 1 year ago » (2023) : 11,094.7 ; 11,243.57 ; 14,115.66 ; 13,013.82 ; 15,720.52 ; 15,517.71 ; 18,570.56 ; 18,976.96 ; 19,139.13 ; 20,555.39 ; 22,577.58 ; 24,730.43. Dernier mois des données : Apr 2026 (partiel). Note du principal : base 0.65 = original + 3 ans, l'année montrée devient 2027."
+ },
+ "notes_version": [
+  "Version filmée : Metabase 0.5x (carnet avec « Filter » AU-DESSUS de « Summarize », petits boutons-icônes sous chaque étape (jointure, colonne personnalisée ; tri, limite de lignes), flèche ▶ d'aperçu à droite de chaque bloc, panneau « Pick your starting data »). En 0.65 le carnet a peut-être changé : vérifier l'ordre Data / Filter / Summarize et l'emplacement du bouton « + » après les puces d'agrégation.",
+  "L'éditeur « Custom Expression » s'ouvre dans un petit panneau sous la puce (EXPRESSION / NAME / Cancel / Done) ; en 0.65 l'éditeur d'expression est plus large et propose une aide (Learn more) ; la liste « Common aggregations » sous le champ vide est visible ; le bouton est « Done » à la création et « Update » en modification.",
+  "La fonction Offset(Sum([Total]), -1) : en 0.65 la syntaxe est Offset(Sum([Total]), -1) mais l'agrégation doit rester dans un bloc Summarize ; l'aperçu (« Preview ») utilise un bouton « Refresh » après chaque modification d'une agrégation. Si la 0.65 ré-exécute automatiquement, le clic « Refresh » (90,95 ; 121,45) n'existera pas.",
+  "Après la 1re version de la requête (« Sum of Total » seule), l'aperçu montre 10 lignes (April 2022 → January 2023). Avec 1 month ago, la colonne décalée affiche 52.76 en face de May 2022 (valeur du mois précédent) ; avec -12 elle n'est remplie qu'à partir d'April 2023 (le 13e mois).",
+  "Page des résultats : bascule table/graphique en bas au centre, bouton « Visualization » en bas à gauche (ouvre la grille de types : Table, Bar, Line, Row, Area, Combo, Trend, Detail, Scatter, Waterfall ; Other charts : Pie, Number, Pivot Table, Gauge, Progress, Funnel, Map) ; les options (roue) sont « Bar options » avec onglets Data / Display / Axes. En 0.65 la barre latérale de visualisation et ses onglets peuvent avoir changé.",
+  "Réglages Axes d'un graphique à barres : X-AXIS (Show label, Label, Show lines and marks, Scale), Y-AXIS (Show label, Label, « Split y-axis when necessary », « Auto y-axis range », Scale, Show lines and marks). En 0.65 le nom de l'interrupteur « Split y-axis when necessary » existe-t-il encore ? À vérifier ; piège PIEGES.md l. 408 : en 0.65 graph.y_axis.min/max s'applique aux deux axes.",
+  "Réglages de série : dans Data > Y-axis, chaque ligne a une poignée (⋮⋮), une pastille de couleur et « … » ; le « … » ouvre une fenêtre à onglets Formatting / Style (Style : nom, type d'affichage ligne/aire/barres, position de l'axe Auto/Left/Right). Réordonner = glisser la poignée. En 0.65 ces réglages sont probablement dans le même endroit, mais la fenêtre peut s'appeler autrement.",
+  "Les chaînes à traduire d'après l'écran FR 0.65 seulement : « Offset », « Sum », « Total », « Created At: Month », « Relative dates… », « Current », « Year », « Split y-axis when necessary » ; la présentatrice dit « Sirius » (erreur Whisper : « series »).",
+  "Filtre « Created At: Month is this year » : en 0.65 la base est décalée de 3 ans, les mois de 2024 (original) deviennent 2027 : « this year » (2026 selon la date du jour) donnera d'autres mois ; le principal a prévu de filtrer sur 2027 : vérifier la cohérence entre le filtre relatif du notebook (« Current > Year ») et le tableau de bord.",
+  "Menu New : après « New » le menu propose des éléments à relever à 40,0 (voir image) ; en 0.65 le menu « + New » peut proposer « Question / SQL query / Dashboard / Collection / Model / Metric / Document… »."
+ ],
+ "mesure": {
+  "methode": "transcription faster-whisper small.en ; planches 2 s (270 images) ; images à 10 i/s (960 px) pour toute la durée et à 3-4 i/s en 480/400 px pour les clics ; zooms par SIFT + estimateAffinePartial2D (référence au repos) ; fenêtre par pixels blancs ; couleur du fond et du logo mesurées sur images pleine résolution ; carte de fin à 30 i/s (logo).",
+  "precision": "clics ±0,2 s (3 i/s : ±0,17 s) ; arrivées ±0,25 s ; frappes ±0,15 s (début), le détail de la saisie « -12 » et du nom « 1 year ago » est à ±0,7 s ; zooms ±0,05 s ; centres ±8 px ; bulle ±3 px",
+  "doutes": [
+   "Clics pas relevés à 4 i/s mais à 3 i/s sur planches de 8 s : à confirmer par le QA pour 49,6 ; 90,95 ; 106,85 ; 120,5 ; 126,1 ; 129,85 ; 163,5 ; 169,4 ; 187,8 ; 189,2 ; 190,85 ; 213,3 ; 214,4 ; 217,3 ; 225,4 ; 226,2 ; 249,5 ; 256,1.",
+   "36,4 : le retour à l'accueil n'a pas de curseur visible ; geste inconnu (clic sur le logo ? raccourci ?).",
+   "Le curseur affiché est la flèche/la main macOS ; sa forme change selon la cible.",
+   "88,2 : nom saisi ou choisi dans la liste de suggestions du navigateur : la liste (« 1 year ago », « 1 month ago », « 1 », « 2 years ago ») est un historique de saisie du navigateur de la présentatrice, pas Metabase ; en 0.65 filmé sous Chromium (Playwright) elle n'existe pas : taper simplement « 1 month ago ».",
+   "Le zoom 3 : paliers au-delà de 89,6 non mesurables (flou, SIFT n=0).",
+   "Coordonnées de survol mélangées zoom / non zoom : celles de la colonne « cible » sont indicatives (certaines en px de tuile) ; les éléments sont décrits par leur libellé exact, à retrouver par sélecteur.",
+   "Les valeurs de la base viennent de la lecture des images (les chiffres du tableau à 3:08 sont lisibles à ±1 chiffre)."
+  ]
+ },
+ "hors_metabase": {
+  "face_cam_plein_cadre": [],
+  "face_cam_note": "Aucun passage face cam plein cadre : la vidéo ne comporte pas de whip-pan. La fenêtre Metabase est présente dès 0,0.",
+  "bulle_face_cam": {
+   "debut": 0.0,
+   "fin": 265.1,
+   "forme": "carré arrondi (squircle) de 321 × 342 px, bbox x 1565-1886, y 704-1047, rayon de coin ≈ 70 px, ombre portée douce ; contient la vidéo de la présentatrice (femme, cheveux longs châtains, casque audio noir, micro à bras bleu/noir au premier plan, fond mur gris clair) ; immobile du début à la fin, calque supérieur non affecté par les zooms (elle recouvre le coin bas droit de la fenêtre)",
+   "position_px_image": [
+    1565,
+    704,
+    321,
+    342
+   ],
+   "image": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/hors_metabase/bulle_face_cam_30.0.png",
+   "note": "vidéo réelle non recréable ; à retirer ou remplacer (portrait) au doublage"
+  },
+  "fond": "#ecf5fa (RGB 236,245,250), uni avec un très léger dégradé (coins ≈ #eef4f8)",
+  "fenetre": "fenêtre de navigateur (Metabase 0.5x) à coins arrondis ≈ 36 px et ombre bleutée diffuse, SANS barre d'URL/onglets visible ; contient la barre de navigation Metabase (hamburger, logo en points, fil d'Ariane de collection, recherche, « + New », engrenage)",
+  "selecteur_fenetres": {
+   "debut": 62.9,
+   "fin": 63.15,
+   "description": "surimpression du sélecteur de fenêtres macOS (⌘+`) : pastille grise arrondie centrée en (960,525), deux vignettes : « Question · Meta… » (gauche, éditeur) et « YoY revenue · M… » (droite, surlignée en violet clair #c9c6f7) avec icône Metabase ; durée ≈ 0,3 s ; sans animation visible",
+   "image": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/hors_metabase/selecteur_onglets_63.0.png",
+   "image_plein_cadre": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/hors_metabase/frame_63.0.png",
+   "note": "surimpression système (non Metabase) ; les libellés sont des titres d'onglets : en français « Question · Metabase » et « Chiffre d'affaires sur un an · M… »"
+  },
+  "cartes_titre": [],
+  "motion_design": [],
+  "incrustations_texte": [],
+  "carte_fin": {
+   "coupe": {
+    "t": 259.05,
+    "description": "coupe sèche : la fenêtre Metabase disparaît d'une image à l'autre (259,0 présente / 259,1 absente) ; reste le fond #ecf5fa et la bulle face cam bas droite"
+   },
+   "logo": {
+    "debut": 260.27,
+    "pleine_taille": 261.0,
+    "fin": 265.1,
+    "description": "logo Metabase en points au centre exact du cadre (bbox x 874-1041, y 439-639, centre (957,539)) : grille de points 5 colonnes × 4 lignes (pas ≈ 36 px, diamètre pleine taille ≈ 25 px) + un point au centre au-dessus (y≈439) et un au centre au-dessous (y≈639) ; points foncés #509ee3 (RGB 80,158,227) formant la lettre M (colonnes 1 et 5 pleines, diagonales aux lignes 2-3) et points clairs #c5d6ee pour le reste. Animation d'apparition : à 260,27 les points sont des pointillés minuscules (≈4 px, quasi invisibles) ; ils grossissent ensemble jusqu'à 260,65 (≈ 40 % : tous bleu clair) ; la grille se resserre (échelle ≈ ×1,5 de 260,67 à 261,0 : pas 52 → 36 px) pendant que les points « M » passent du clair au foncé (ordre : colonnes de droite puis de gauche, 260,5-261,0) ; fixe de 261,17 à 265,1. Aucune autre animation (pas de texte, pas de « Subscribe »).",
+    "image": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/hors_metabase/logo_metabase_points_262.0.png",
+    "image_plein_cadre": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/hors_metabase/frame_262.0.png",
+    "image_sans_logo": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/hors_metabase/frame_259.5.png",
+    "frames_animation": "/home/user/Metabase-Formation/travail/year-over-year-charts/analyse/s/logo.png"
+   },
+   "noir": {
+    "debut": 265.13,
+    "fin": 265.28,
+    "description": "écran noir sur les 2-3 dernières images (265,13 → fin)"
+   }
+  },
+  "barres_de_la_bulle": "la bulle reste visible pendant tout le montage, y compris sur la carte de fin"
+ }
+}

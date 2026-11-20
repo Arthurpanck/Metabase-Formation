@@ -1,6 +1,6 @@
 # Sankey charts | Metabase tutorial (051) → « Les diagrammes de Sankey »
 
-Livrée : `videos_fr/Les diagrammes de Sankey - FR (doublage Clémence).mp4` (220,8 s = original, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §49.
+Livrée : `videos_fr/Les diagrammes de Sankey - FR (doublage Clémence).mp4` (220,8 s = original, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §51.
 
 | Fichier | Rôle |
 |---|---|
@@ -9,7 +9,7 @@ Livrée : `videos_fr/Les diagrammes de Sankey - FR (doublage Clémence).mp4` (22
 | `scenes.js` | une scène : survols du Sankey « Parcours utilisateur » → coupe « Catégorie vers source » → retour, tableau (zoom 1) → coupe vers le modèle (zoom 2) → « Éditeur » → « Résumer » « Nombre de lignes » par « Chemin de provenance » et « Chemin de la page » → « Visualiser » (barres) → « Visualisation » → « Sankey » → survols, tableau (zoom 3) → réglages : « Données » (« Cible », format de « Valeur », « Style », suffixe « visites ») et « Affichage » (« Couleur des liens » Cible puis Gris, « Aligner » Droite puis Justifier, « Afficher les étiquettes des liens ») ; liens et nœuds survolés d'après la géométrie SVG du graphique (`geo()`) |
 | `config.json` | viewport 1712×965 à dpr 1,4 (échelle de l'interface de l'original : 0,878 px vidéo par px CSS) ; zooms de l'original convertis en px CSS ; fin : logo de points qui s'assemble (`fin_logo.animation: "assemblage"`, composer.py) |
 | `script_fr.json` (40 répliques), `sous_titres_fr.json` (54) | texte FR écrit en voyant l'écran (0 bloquant au vérificateur) ; sans mention de version, d'abonnement ni de pouce |
-| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée (prise 2) |
+| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée (prise 4) |
 
 Refaire une prise :
 ```bash

@@ -1,0 +1,90 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »). Doublage sans sous-titres incrustés (consigne utilisateur) : fichier fourni pour un éventuel sous-titrage séparé.",
+ "sous_titres": [
+  [
+   0.0,
+   10.19,
+   "Voici les boîtes à moustaches dans Metabase :\\Npour voir comment vos données se répartissent,\\Nau-delà du total ou de la moyenne, c'est l'idéal."
+  ],
+  [
+   10.34,
+   17.45,
+   "Ici, on analyse le prix des produits par catégorie :\\Nchaque boîte montre leur distribution."
+  ],
+  [
+   17.6,
+   23.69,
+   "Au survol, on lit la « Médiane », les quartiles,\\Nla « Moyenne » et l'étendue des moustaches."
+  ],
+  [
+   23.84,
+   26.4,
+   "Pour créer une boîte à moustaches,"
+  ],
+  [
+   26.55,
+   30.49,
+   "il faut une métrique\\Net une ou deux dimensions."
+  ],
+  [
+   30.64,
+   35.45,
+   "La métrique est ici la « Somme de Price »,\\Nregroupée par « Category »,"
+  ],
+  [
+   35.6,
+   38.35,
+   "et « Price », sans regroupement."
+  ],
+  [
+   38.5,
+   39.57,
+   "On visualise,"
+  ],
+  [
+   39.72,
+   42.95,
+   "et « Visualisation » propose\\Nla « Boîte à moustaches »."
+  ],
+  [
+   43.1,
+   47.49,
+   "Quartiles, médiane, valeurs aberrantes :\\NMetabase calcule tout."
+  ],
+  [
+   47.64,
+   51.15,
+   "Vous pouvez aussi personnaliser l'affichage :"
+  ],
+  [
+   51.3,
+   53.45,
+   "je clique sur la petite roue,"
+  ],
+  [
+   53.6,
+   57.49,
+   "puis sur « Affichage » :\\Non règle les moustaches,"
+  ],
+  [
+   57.64,
+   60.7,
+   "on affiche ou on masque les points,"
+  ],
+  [
+   60.85,
+   63.87,
+   "et on affiche les valeurs,\\Nici les médianes."
+  ],
+  [
+   64.02,
+   64.83,
+   "Et voilà."
+  ],
+  [
+   64.98,
+   70.3,
+   "Essayez-les dès qu'un groupe a plusieurs valeurs,\\Net voyez ce qui ressort."
+  ]
+ ]
+}
