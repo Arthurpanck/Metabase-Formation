@@ -36,6 +36,7 @@ def fld(table, col, **o):
 
 # --- requête du modèle : Invoices → Moyenne de Payment par Account ID, puis jointures sur le résultat ----------------------
 FB, AC = 'Feedback - Account', 'Accounts'
+SEUIL = 1000   # « Compte à forte valeur » : avec 1000, mêmes chiffres que l'original (3.44 / 3.36, 62 réponses) ; l'original affiche 2000
 def requete_modele():
     acc_id = ['field', 'ACCOUNT_ID', {'base-type': 'type/BigInteger'}]
     avg = ['field', 'avg', {'base-type': 'type/Float'}]
@@ -50,7 +51,7 @@ def requete_modele():
             {'source-table': T['ACCOUNTS']['id'], 'alias': AC, 'fields': 'all', 'strategy': 'left-join',
              'condition': ['=', acc_id, fld('ACCOUNTS', 'ID', **{'join-alias': AC})]}],
         'expressions': {
-            N['valeur_elevee']: ['case', [[['>', avg, 2000], N['forte']]], {'default': N['standard']}],
+            N['valeur_elevee']: ['case', [[['>', avg, SEUIL], N['forte']]], {'default': N['standard']}],
             N['couleur']: ['case', [[['contains', body, 'color'], True]], {'default': False}],
             N['odeur']: ['case', [[['or', ['contains', body, 'smell'], ['contains', body, 'aroma'], ['contains', body, 'noses']], True]],
                          {'default': False}],
@@ -82,14 +83,22 @@ def cartes_rapport(mid):
                               {'min': 3.5, 'max': 5, 'color': '#98D9D9', 'label': ''}]})
     carte('jours_actifs', 'scalar', sur_modele(mid, [['avg', mf(N['jours'], 'type/Integer')]]),
           {'column_settings': {ck('avg'): {'decimals': 0}}})
+    NOTES = [('Great', '#689636'), ('Good', '#98D9D9'), ('Average', '#85BBEA'), ('Below Average', '#C7B4D8'), ('Poor', '#A48FC4')]
     carte('repartition', 'row', sur_modele(mid, [['count']], [mf(f'{AC}__PLAN'), mf(f'{FB}__RATING_MAPPED')]),
-          {'stackable.stack_type': 'normalized', 'graph.dimensions': [f'{AC}__PLAN', f'{FB}__RATING_MAPPED'], 'graph.metrics': ['count']})
+          {'stackable.stack_type': 'normalized', 'graph.dimensions': ['PLAN', 'RATING_MAPPED'], 'graph.metrics': ['count'],
+           'series_settings': {k: {'color': c} for k, c in NOTES},
+           'graph.series_order': [{'key': k, 'name': k, 'color': c, 'enabled': True} for k, c in NOTES],
+           'graph.series_order_dimension': 'RATING_MAPPED'})
     carte('note_valeur', 'bar', sur_modele(mid, [['avg', rating]], [mf(N['valeur_elevee'])]),
           {'graph.show_values': True, 'series_settings': {'avg': {'color': '#C7B3DE'}}})
+    oui, non = N['series_mention']['true'], N['series_mention']['false']   # booléen SQLite = 1 / 0 (légende « 0 / 1 » sinon)
+    ss = {**{k: {'title': oui, 'color': '#69C8C8'} for k in ('1', 'true')}, **{k: {'title': non, 'color': '#F7C1C7'} for k in ('0', 'false')}}
     carte('mention', 'row', sur_modele(mid, [['count']], [mf(N['valeur_elevee']), mf(N['couleur'], 'type/Boolean')]),
           {'stackable.stack_type': 'normalized', 'graph.dimensions': [N['valeur_elevee'], N['couleur']], 'graph.metrics': ['count'],
-           'series_settings': {'true': {'title': N['series_mention']['true'], 'color': '#69C8C8'},
-                               'false': {'title': N['series_mention']['false'], 'color': '#F7C1C7'}}})
+           'series_settings': ss,
+           'graph.series_order': [{'key': '1', 'name': oui, 'color': '#69C8C8', 'enabled': True},
+                                  {'key': '0', 'name': non, 'color': '#F7C1C7', 'enabled': True}],
+           'graph.series_order_dimension': N['couleur']})
     carte('mention_couleur', 'scalar', sur_modele(mid, [['count']], filtre=['=', mf(N['couleur'], 'type/Boolean'), True]))
     carte('mention_odeur', 'scalar', sur_modele(mid, [['count']], filtre=['=', mf(N['odeur'], 'type/Boolean'), True]))
     carte('par_mois', 'line', sur_modele(mid, [['count']], [mf(f'{FB}__DATE_RECEIVED', 'type/DateTime', **{'temporal-unit': 'month'})]))
@@ -97,7 +106,7 @@ def cartes_rapport(mid):
 
 DISPOSITION = [  # (carte, col, rangée, largeur, hauteur) sur la grille de 24 colonnes
     ('note_moyenne', 0, 0, 9, 5), ('jours_actifs', 0, 5, 9, 2), ('repartition', 9, 0, 15, 7),
-    ('note_valeur', 0, 7, 9, 6), ('mention', 9, 7, 10, 6), ('mention_couleur', 19, 7, 5, 3), ('mention_odeur', 19, 10, 5, 3),
+    ('note_valeur', 0, 7, 9, 6), ('mention', 9, 7, 9, 6), ('mention_couleur', 18, 7, 6, 3), ('mention_odeur', 18, 10, 6, 3),
     ('par_mois', 0, 13, 24, 5)]
 
 def tableau_rapport(cartes):
@@ -117,6 +126,10 @@ def tout_supprimer():
         if c['name'] in noms_cartes or N['modele'] in c['name'] or c['name'] == N['question_paiement']:
             if c['id'] != 1:
                 api('DELETE', f"/card/{c['id']}")
+    # l'original affiche les Account ID en nombres : retirer le remappage « Account ID → Accounts.Email » de la base d'exemple 0.65
+    for t, c in (('FEEDBACK', 'ACCOUNT_ID'), ('INVOICES', 'ACCOUNT_ID')):
+        try: api('DELETE', f"/field/{F[t][c]}/dimension")
+        except Exception as e: print('remappage', t, c, e)
     try: api('PUT', '/setting/persisted-models-enabled', {'value': False})
     except Exception as e: print('persistance :', e)
 
