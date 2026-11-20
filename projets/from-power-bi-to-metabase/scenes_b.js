@@ -128,11 +128,12 @@ module.exports = (M) => {
       await tuileHoriz().waitFor({ timeout: 15000 });
       await sleep(200); anchor(238.55);
       await shot('liste_types');
-      // 238,55 → 243,5 : curseur immobile en bas à gauche (sur « Terminé » dans l'original) ; arrivée sur Barres horizontales
-      await arriverCliquer(244.2, 244.45, tuileHoriz().getByRole('button', { name: 'horizontal_bar icon' }), { dur: 0.7 });
+      // 238,55 → 242,85 : curseur immobile en bas à gauche (sur « Terminé » dans l'original) ; arrivée sur Barres horizontales
+      // à 243,55, clic à 243,8 (QA : l'original bascule à 243,9 ; le storyboard donnait 244,45)
+      await arriverCliquer(243.55, 243.8, tuileHoriz().getByRole('button', { name: 'horizontal_bar icon' }), { dur: 0.7 });
       await page.waitForFunction(() => !!document.querySelector('[aria-selected="true"]') &&
         /Barres horizontales/.test(document.querySelector('[role=option][aria-selected="true"]')?.innerText || ''), null, { timeout: 15000 }).catch(() => log('sélection Barres horizontales non vue'));
-      await sleep(300); anchor(244.55);
+      await sleep(300); anchor(243.9);
       await shot('barres_horizontales');
       // « … press on the gear icon … » : engrenage de la tuile sélectionnée
       const roue = tuileHoriz().getByRole('button', { name: 'gear icon' });
