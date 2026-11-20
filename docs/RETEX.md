@@ -2263,3 +2263,67 @@ ElevenLabs : 37 répliques en une prise, aucune régénération ; 1 898 caractè
 
 ### Reste imparfait
 Pas de bulle face cam ; fenêtre unique ; nombres au format anglais dans les infobulles (format de Metabase) ; filtre « Date: Mois est déc. 1–31, 2024 » (traduction Metabase) ; fondus par le noir plus sombres que l'original (noir complet au milieu, ≈ 45 % de luminosité dans l'original à 10,65 s) ; flou de mouvement des zooms un peu plus long que l'original ; petits retards de 0,2-0,5 s sur quelques clics (latence d'affichage).
+
+## 56. « New in Metabase 64: Transform indexes, lookback windows, and more » (059, 2 min 30) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents. Livrée : `videos_fr/Index et fenêtre de lookback des transformations - FR (doublage Clémence).mp4`, 150,3 s (= original), 1080p, 30 i/s, -16,5 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition libre, thème sombre).
+
+**Choix de la vidéo.** La suivante dans l'ordre, 057 « Library », porte entièrement sur la Bibliothèque. Or le jeton de l'édition libre a `library: false`, et « Couche sémantique » n'y affiche que « Passer à Pro ». La 058 « Dependencies » est dans le même cas (`dependencies: false`). L'utilisateur a choisi de passer à la 059.
+Une session lancée 8 s plus tard avec la même consigne s'est coordonnée par `send_message` : elle a laissé la 058 et pris la 061. Les vidéos 054, 055 et 056 étaient en cours dans d'autres sessions.
+
+**Consignes particulières respectées.**
+- La voix ne parle ni de version (« In Metabase version 64, we released… » → « Voici quelques améliorations de la transformation des données »), ni d'abonnement, ni de pouce, ni de description.
+- Elle ne renvoie pas non plus à la documentation (« check out our transform docs » → « Voilà ce qu'il faut savoir ! »).
+- Motion design de l'original refait en français : la **carte de fin**, avec son voile clair qui descend, sans « Subscribe ».
+- Ajouté pour illustrer les passages sans interface : une carte titre animée, dont les trois améliorations apparaissent quand la voix les cite, et une carte finale, toutes deux à la place de la face cam. Un **schéma animé** de la chaîne de transformations remplace l'onglet « Dependencies », absent de l'édition libre : nœuds qui apparaissent comme le graphe de l'original, puis flèche « Exécuter ceci et toutes les transformations en amont ».
+
+**L'original.** Fenêtre de navigateur sombre sur fond `#58A2DF`, bulle face cam, 11 zooms ×1,6 à glissements. Déroulé :
+- « Mart: pizza crime report » → Indexes → Create index (B-Tree, customer) → Pending → Run → Succeeded ;
+- « Staging: Clean orders » → Settings → incrémental (Ordered At, lookback 3 days, merge key Order ID) → Run ;
+- Mart → Dependencies → Run ▾ → « Run this and all upstream transforms » → Run all ;
+- Settings → interrupteur Transforms.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 16:29 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo : 054-056 en cours ailleurs ; 057 et 058 Pro (jeton vérifié, page « Passer à Pro »), question posée à l'utilisateur, coordination avec la session sœur ; vidéo par Git LFS, `installer.sh`, Metabase | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 16 min (dont l'attente de la réponse) | 0:16 |
+| Redémarrage du processus de la session : Docker arrêté, relancé avec l'entrepôt PostgreSQL | principal | 2 min | 0:18 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, fenêtre fausse) → 11 zooms remesurés par SIFT à 10 i/s, 37 phrases, 104 actions (31 clics, `t_clic` à 10 i/s), carte de fin décrite | **Analyse** (Sonnet 5.5, `medium`) | 33 min | 0:51 |
+| En parallèle : sondage de l'édition libre (onglets Index, incrémental, menu « en amont / en aval » présents ; Dependencies et Inspect absents ; API des index), `preparer_donnees.py` (3 000 commandes de pizzas, 2 transformations, remise à zéro testée), `config.json` (échelle 0,935, thème sombre) | principal | ~25 min | — |
+| Scénario : 7 essais `--debug` (onglets sans rôle `link` après le retrait des `href`, option B-Tree, colonnes en libellés, champs lookback, lien « Paramètres »), TERMINÉ ×2, `--explore` | principal | 14 min | 1:05 |
+| Traduction voyante : 35 répliques + 44 sous-titres + textes des cartes, 0 bloquant ; relecture sans retouche | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 14 | 1:09 |
+| En parallèle : prise 1 (un survol à cible absente : 14 s de retard), cartes animées (`cartes.py`) | principal | ~6 min | — |
+| Voix : test sur la réplique 1, 34 autres en une passe, assemblage (décalage max 0,27 s), transcription `medium`, -16,4 LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 16 | 1:12 |
+| En parallèle : prise 2 (0 retard), points de la carte titre calés sur la voix FR | principal | 4 min | — |
+| Rendu complet avec voix (5 min sur 4 cœurs) | principal | 5 min | **1:14 (première version livrable)** |
+| Contrôle qualité : 32 clics mesurés dans les deux vidéos (écarts −0,2 à +0,3 s), zooms, infobulles, cartes, voix, LUFS | **QA** (Opus 5.5, `high`) | 7 min 25 | 1:22 |
+| Corrections QA : cartes recalées (`debut` = fin du fondu d'entrée), noir final, zoom de 51 s, point fixe au bas de la fenêtre pour le lookback, infobulles évitées, Mart avant Staging (ordre de création) ; prise 3 (15 s de retard : survol d'une ligne disparue) → correction → prise 4 (retard max 0,7 s), rendu final | principal | 15 min | 1:37 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v50, fusion de `main`, commit, push | principal | ~8 min | **≈ 1 h 45** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous ont été lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`. Pas de sous-agent de scénario : vidéo de 2 min 30, un seul écran (le Studio de données), scénario écrit d'un bloc.
+
+Tokens des sous-agents : Analyse 331 k ; Traducteur 159 k ; Voix 85 k ; QA 315 k.
+ElevenLabs : 35 répliques en une prise, aucune régénération, ≈ 1 650 caractères envoyés ; compteur **76 866** / 131 000 après génération (offre Creator).
+
+### Ce qui a marché
+- **Fonctions présentes telles quelles dans l'édition libre 0.65** : onglet « Index » et fenêtre « Créer un index » (B-Tree, GIN, GiST, BRIN), statut « En attente » puis « Réussi » à l'exécution suivante, « Transformation incrémentale » avec « Fenêtre de lookback » et « Clé de fusion », menu de « Exécuter maintenant » (en amont / en aval), confirmation « Tout exécuter », réglage « Transformations » du Studio.
+- **Sonder l'édition libre avant d'écrire le scénario** (5 min de Playwright sur des transformations de test, appels d'API relevés) : API des index et format de l'incrémental connus d'emblée, d'où une remise à zéro testée avant la première prise.
+- **Échelle mesurée sur la barre latérale du Studio** (280 px dans l'original, 300 px CSS) : 0,935, viewport 1504×924 ; la fenêtre FR se superpose à celle de l'original, zooms « auto » bien cadrés.
+- **Cartes en calques PIL** (`cartes.py`) plutôt qu'une page HTML : fondus enchaînés natifs de `composer.py`, paysage de la carte de fin réutilisé (« Subscribe » effacé) pour un habillage cohérent.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v50 »)
+1. Vidéos entièrement Pro (057, 058) : `token-features` à vérifier avant de commencer.
+2. `debut` d'une carte = **fin** de son fondu d'entrée : cartes 0,55-0,9 s en avance au premier rendu.
+3. Liste des transformations triée par ordre de création.
+4. Liens sans `href` : plus de rôle `link` ; survol d'écartement après un clic qui change de page = cible disparue, 15 s de retard.
+
+### Reste imparfait
+Pas de bulle face cam (voulu). Onglets « Inspect » et « Dependencies », et sélecteur de branche « main », absents (édition libre). « Staging » est construite dans l'éditeur de requête (SQL dans l'original). Page d'arrivée du Studio = « Guide » (tables dans l'original). Après sa modification, « Staging » reste 2ᵉ (ordre de création), comme l'original. Les onglets « Jobs » et « Runs » s'appellent tous deux « Exécutions » (traduction officielle). « B-Tree » lu « bi-tri » (Whisper entend « bitri »). Rendu à 30 i/s (original à 60 i/s). Données de pizzas recréées (mêmes colonnes, autres valeurs).

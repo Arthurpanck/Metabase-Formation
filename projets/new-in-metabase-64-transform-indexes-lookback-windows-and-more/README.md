@@ -1,7 +1,7 @@
 # New in Metabase 64: Transform indexes, lookback windows, and more (059) → « Index, fenêtre de lookback et retraitement en un clic »
 
 Livrée : `videos_fr/Index et fenêtre de lookback des transformations - FR (doublage Clémence).mp4` (150,3 s = original,
-Metabase 0.65.6.2 FR, édition libre, thème sombre, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md`.
+Metabase 0.65.6.2 FR, édition libre, thème sombre, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §56.
 
 | Fichier | Rôle |
 |---|---|
@@ -29,6 +29,6 @@ python3 projets/new-in-metabase-64-transform-indexes-lookback-windows-and-more/c
 
 Écarts avec l'original : édition libre (pas d'onglets « Inspect » ni « Dependencies », pas de sélecteur de branche « main ») ;
 l'onglet « Dependencies » est remplacé par un schéma animé ; « Staging » est construite dans l'éditeur de requête (SQL dans
-l'original) ; la page d'arrivée du Studio de données est le « Guide » (les tables dans l'original) ; après la modification de
-« Staging », la liste la place en tête (tri par dernière modification) ; les deux onglets « Jobs » et « Runs » s'appellent tous
+l'original) ; la page d'arrivée du Studio de données est le « Guide » (les tables dans l'original) ; la liste des transformations suit
+l'ordre de création (« Staging » recréée après « Mart » pour garder l'ordre de l'original) ; les deux onglets « Jobs » et « Runs » s'appellent tous
 deux « Exécutions » dans la traduction officielle ; données de pizzas recréées (mêmes colonnes, valeurs différentes).
