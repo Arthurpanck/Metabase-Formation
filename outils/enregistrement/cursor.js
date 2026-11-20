@@ -30,6 +30,8 @@
     document.getElementById('__fc_h').style.display = hand ? 'block' : 'none';
   };
   window.addEventListener('mousemove', e => window.__fcSet(e.clientX, e.clientY), true);
+  // glisser-déposer HTML5 : le navigateur n'envoie plus de mousemove pendant le drag (curseur figé, vidéo 075)
+  for (const ev of ['drag', 'dragover']) window.addEventListener(ev, e => { if (e.clientX || e.clientY) window.__fcSet(e.clientX, e.clientY); }, true);
   window.addEventListener('mousedown', () => { sc = 0.85; const c = document.getElementById('__fakecur'); if (c) window.__fcSet(+c.dataset.x, +c.dataset.y); }, true);
   window.addEventListener('mouseup', () => { sc = 1; const c = document.getElementById('__fakecur'); if (c) window.__fcSet(+c.dataset.x, +c.dataset.y); }, true);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', make); else make();

@@ -2442,3 +2442,71 @@ ElevenLabs : 11 générations (une prise par réplique), 715 caractères envoyé
 - La barre de navigation 0.65 est fermée au départ.
 - À 47,2 s, le sélecteur de visualisations s'ouvre ≈ 0,3 s plus tard.
 - Couleurs des séries différentes de l'original (palette 0.65).
+
+## 59. « New in Metabase 57: Metabase documents » (075, 1 min 43) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents. Livrée : `videos_fr/Les documents de Metabase - FR (doublage Clémence).mp4`, 102,6 s (= original), 1080p, 30 i/s, -16,1 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition libre, thème clair).
+
+**Choix de la vidéo.** Cinq sessions « Vidéo suivante Clémence » ont été lancées à quelques secondes d'écart. Celle-ci, la plus ancienne, a envoyé une répartition par `send_message` et poussé une réservation sur `main`. La 060 « Schema viewer » était prévue, mais elle est entièrement Pro (`schema-viewer: false`, page « Passer à Pro ») ; 063, 064 et 066 aussi (`content_verification`, `cache_preemptive`, `metabot-v3`). Elle a été abandonnée comme 057/058 (choix de l'utilisateur en §56) au profit de la 075, le secours annoncé. Répartition finale : 062, 071, 072, 074, 075 ; 077 libre.
+
+**Consignes particulières respectées.**
+- La voix ne parle ni de version (« Give it a try with Metabase 57 » → « À vous de raconter vos données ! »), ni de nouveauté (« Introducing… » → « Voici les documents. »), ni d'abonnement, de pouce ou de description.
+- Motion design de l'original refait en français : le **voile noir de mise en valeur** du menu « / » (sur « Graphique » et « Lien », à la place de « Ask Metabot » et « Chart ») et la **carte de fin** (voile clair qui descend, paysage, emplacements, vignette du document FR, sans « Subscribe »).
+
+**L'original.** Fenêtre claire 1612×831 sur fond `#519CE2`, interface à l'échelle 1:1, bulle face cam, 2 zooms ×1,684 à point fixe. Un seul écran, le document « Customer shopping behavior report (Q4) » :
+- défilement, graphique agrandi, graphique glissé à côté d'un autre, séparateur ;
+- triple-clic et barre de mise en forme, nouveau titre « Payment method » ;
+- menu « / » → « Chart » (liste des éléments récents), puis « Ask Metabot » qui crée un graphique « Average Purchase Amount by Payment Method » ;
+- infobulles, menu « … » (Edit Query, Edit Visualization, Replace) ;
+- commentaire « @Matthew… », réaction.
+
+### Adaptation à l'édition libre 0.65
+- **Documents présents** : menu « Nouveau » → « Document », menu « / » (« Graphique », « Lien », « Mise en forme »), graphiques intégrés redimensionnables et côte à côte (`flexContainer`), commentaires avec mention, réactions, menu « … » (« Modifier la visualisation », « Modifier la requête », « Remplacer »).
+- **« Ask Metabot » absent** : le graphique est construit en direct par « Graphique » → « Nouveau graphique » → « Nouvelle Question » (fenêtre « Créer une nouvelle question » : recherche « comportement », Résumer « Moyenne de Montant d'achat » par « Moyen de paiement », « Enregistrer et utiliser »), dans le créneau où Metabot « travaille » (54-63 s). La voix le décrit.
+- **Données** : `generer_achats.py`, 1 000 achats synthétiques dont les agrégats sont ceux de l'original (effectifs par tranche d'âge et par catégorie, moyennes par saison, par moyen de paiement — infobulles 69,16 / 100,25 / 95,37 —, piles par catégorie × abonné, totaux par État), libellés français, euros. Ajustement multiplicatif (IPF) puis correction au centime. Le « 3,900 transactions » de l'original, incohérent avec ses graphiques (somme 1 000), devient « 1 000 ».
+- **Document** créé par l'API (`POST /api/document`, cartes `cards` à ids négatifs) au nom du compte de chaque prise, pour que l'auteur affiché soit « Camille Laurent ».
+
+### Temps par phase (horloge murale, 20/11/2026, départ 21:23 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo : 5 sessions parallèles (répartition par `send_message`, réservation poussée), 060 Pro (jeton et page vérifiés, analyse arrêtée), 063/064/066 Pro → 075 ; Git LFS, `installer.sh`, Metabase | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 5 min | 0:05 |
+| Analyse : planches, transcription, zooms SIFT (2 × 1,684, `fenetre_ref` corrigée), 22 phrases, 63 actions (clics à 10 i/s), contenu complet du document et valeurs de chaque graphique, motion design | **Analyse** (Sonnet 5.5, `medium`) | 16 min | 0:21 |
+| En parallèle : sondage de l'édition libre (Documents, menu « / », « Nouvelle Question », commentaires, format ProseMirror de `POST /api/document`, nœud `flexContainer`), `generer_achats.py`, `preparer_donnees.py` | principal | ~17 min | — |
+| Données et document : import CSV (virgule décimale), noms des champs, noms techniques dans les réglages, normalisation ProseMirror | principal | 13 min | 0:34 |
+| Scénario : ~20 essais `--debug` (poignées par curseur CSS, glisser HTML5, barre de mise en forme, Échap qui garde le « / », menu « / » coupé → ligne vers y = 300, éléments récents par pages consultées, fenêtre « Créer une nouvelle question », panneau des commentaires, mention, émojis), TERMINÉ ×2, `--explore`, `contexte_ecran.py` | principal | 25 min | 0:59 |
+| Traduction voyante : 22 répliques + sous-titres, 0 bloquant ; relecture sans retouche | **Traducteur voyant** (Opus 5.5, `high`) | 3 min | 1:02 |
+| En parallèle : prise 1, `cartes.py` (voile, carte de fin) | principal | ~4 min | — |
+| Voix : test sur la réplique 1, 21 autres en une passe, assemblage (décalage max 0,06 s), transcription `medium`, -16,1 LUFS | **Voix** (Haiku 5.5, `low`) | 2 min | 1:04 |
+| En parallèle : rendu de contrôle muet, comparaison ; corrections (résultat de recherche visé dans la liste et non le fil d'Ariane, voile sur deux entrées, point fixe du zoom 1), prise 2, rendu avec voix | principal | 8 min | **1:12 (première version livrable)** |
+| Contrôle qualité : instants mesurés à 10 i/s, zooms, voile, voix, consignes | **QA** (Opus 5.5, `high`) | 9 min | 1:21 |
+| Corrections QA : infobulles (micro-mouvement, temps réel d'affichage), glisser (curseur sur `dragover`, amorce, image de glissement), ancre du graphique créé (libellés d'axe), commentaire sur le titre, bulle d'URL, comptes et exemples hors de la liste des mentions, clics avancés, défilement en trois paliers, réplique 21 recalée ; prise 3, prise 4 (échec : ligne « / » créée au-dessus du titre), diagnostic, prise 5, rendu final | principal | 37 min | 1:58 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v53, fusion de `main`, commit, push | principal | ~8 min | **≈ 2 h 06** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous ont été lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`. Pas de sous-agent de scénario : vidéo de 1 min 43, un seul écran. Une première analyse (Sonnet `medium`, vidéo 060) a été arrêtée après 2 min, à l'abandon de la 060.
+
+Tokens des sous-agents : Analyse 343 k ; Traducteur 135 k ; Voix 86 k ; QA 214 k.
+ElevenLabs : 22 répliques en une prise, aucune régénération (la réplique 21 a été déplacée de 85,04 à 86,6 s par simple réassemblage), 1 061 caractères envoyés ; compteur **79 213** / 131 000 après génération (offre Creator).
+
+### Ce qui a marché
+- **Sonder l'édition libre avant d'écrire** (Playwright sans tempo) : format exact de `POST /api/document` relevé sur la requête du navigateur, nom des nœuds (`flexContainer`, `resizeNode`, `cardEmbed`) lu dans le paquet JavaScript du document.
+- **Données construites à rebours depuis les graphiques** : toutes les valeurs lues dans l'original (étiquettes, infobulles) retombent au centime.
+- **Remplacer Metabot par un geste réel** de même durée plutôt qu'une illustration : l'écran reste entièrement réel et la voix suit.
+- **Point fixe du zoom recalé** pour un menu qui s'ouvre dans l'autre sens, en gardant les instants de l'original ; bas de la fenêtre au bas du cadre (pas de bande de fond).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v53 »)
+1. Import CSV en texte à cause de la virgule décimale française déjà réglée.
+2. Contenu ProseMirror à normaliser (sinon « Sauvegarder » dès l'ouverture) ; réglages de graphique par nom technique de colonne.
+3. Glisser HTML5 : curseur factice figé et pas d'image de glissement sous Xvfb → `cursor.js` suit `drag`/`dragover` (**outil modifié, générique**), amorce, copie translucide de la carte.
+4. Sélection de ProseMirror en retard après « H1 » : Entrée effaçait le titre ou créait la ligne au-dessus, de façon intermittente (prise 4) → clic en fin de titre + 350 ms + contrôle.
+5. Prise en retard de 3 s dans la fenêtre de requête : une attente entre deux survols est comprimée à rien, l'infobulle n'a pas le temps d'apparaître → temps réel d'affichage avant une ancre.
+
+### Reste imparfait
+Pas de bulle face cam (voulu). « Ask Metabot » remplacé par « Nouvelle Question » ; titre automatique du graphique, long (« Données de comportement d'achat, Moyenne de Montant d'achat, Regroupé par Moyen de paiement »). Menu « / » ouvert vers le bas (vers le haut dans l'original), d'où une page défilée d'environ 300 px de plus de 31 à 41 s. Image de glissement imitée (copie translucide). Curseur flèche (et non de redimensionnement) sur les poignées. Bouton « Sauvegarder » visible après les premières modifications. C'est l'autrice du commentaire qui ajoute la réaction. Montants affichés « €96,34 » (format 0.65). Tables « Accounts » et « People » de la base d'exemple dans la liste des mentions (l'original montre aussi des éléments anglais). « s'y mêlent » transcrit « similaires » par Whisper (prononciation correcte). Rendu à 30 i/s (original à 60 i/s).

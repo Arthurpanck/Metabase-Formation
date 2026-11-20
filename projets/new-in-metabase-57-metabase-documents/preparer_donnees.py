@@ -51,6 +51,11 @@ if '--reset' in sys.argv:
         if c.get('document_id') or (c['collection_id'] == ids['collection'] and c['id'] not in ids['gardees'] + [ids['modele']] and c.get('type') != 'model'):
             try: api('DELETE', f"/card/{c['id']}")
             except Exception as e: print('carte', c['id'], e)
+    # comptes des prises précédentes désactivés (sinon « Camille Laurent » ×N dans la liste des mentions)
+    for u in items(api('GET', '/user')):
+        if u['email'].startswith('metabot') and u['email'].endswith('@example.com'):
+            try: api('DELETE', f"/user/{u['id']}")
+            except Exception as e: print('utilisateur', u['id'], e)
     print('reset ok'); sys.exit()
 
 # ------------------------------------------------------------------------------------------------ document (compte neuf)
@@ -220,6 +225,10 @@ for nom, disp, qq in [
                                    "dataset_query": {"database": db['id'], "type": "query", "query": dict({"source-table": table}, **qq)}})
     gardees.append(ex['id'])
 
+# contenu d'exemple en anglais (« Examples ») archivé : il apparaîtrait dans la liste des mentions
+for c in api('GET', '/collection'):
+    if c.get('name') == 'Examples' and not c.get('archived') and isinstance(c.get('id'), int):
+        api('PUT', f"/collection/{c['id']}", {"archived": True})
 # utilisateur mentionné
 if not any(u['email'] == 'mathieu.durand@exemple.fr' for u in items(api('GET', '/user'))):
     api('POST', '/user', {"first_name": "Mathieu", "last_name": "Durand", "email": "mathieu.durand@exemple.fr",

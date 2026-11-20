@@ -70,6 +70,25 @@ module.exports = (M) => {
     for (const ch of texte) { await P().keyboard.type(ch); if (!M.DEBUG) await sleep(ms); }
   }
   async function touche(t, k) { await at(t); anchor(t); await P().keyboard.press(k); }
+  /** image de glissement : Chromium sous Xvfb n'affiche pas l'image native du drag HTML5 (la carte qui suit le curseur
+   *  dans l'original) ; copie translucide de la carte, déplacée sur dragover, retirée au dépôt */
+  const fantome = () => P().evaluate(() => {
+    if (window.__fantome) return; window.__fantome = true;
+    let g = null, dx = 0, dy = 0;
+    document.addEventListener('dragstart', e => {
+      // la cible du drag est l'enveloppe .node-cardEmbed, parente de la carte
+      const c = (e.target.closest && e.target.closest('[data-testid="document-card-embed"]')) || (e.target.querySelector && e.target.querySelector('[data-testid="document-card-embed"]'));
+      if (!c) return;
+      const r = c.getBoundingClientRect(); dx = e.clientX - r.x; dy = e.clientY - r.y;
+      g = c.cloneNode(true);
+      g.style.cssText = `position:fixed;left:0;top:0;width:${r.width}px;height:${r.height}px;opacity:.55;pointer-events:none;z-index:2147483000;transform:translate(${r.x}px,${r.y}px) scale(.6);transform-origin:${dx}px ${dy}px;background:var(--mb-color-bg-white, #fff);border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)`;
+      document.body.appendChild(g);
+    }, true);
+    const suivre = e => { if (g && (e.clientX || e.clientY)) g.style.transform = `translate(${e.clientX - dx}px,${e.clientY - dy}px) scale(.6)`; };
+    document.addEventListener('dragover', suivre, true); document.addEventListener('drag', suivre, true);
+    const fin = () => { if (g) { g.remove(); g = null; } };
+    document.addEventListener('drop', fin, true); document.addEventListener('dragend', fin, true);
+  });
   /** élément du DOM dont le curseur CSS correspond (poignées sans nom accessible) */
   async function poignee(conteneur, curseur) {
     return conteneur.evaluate((n, c) => {
@@ -88,6 +107,7 @@ module.exports = (M) => {
       }
       await page.goto(`${B}/document/${ids.document}`);
       await attendre(page.getByText('Qui sont nos clients', { exact: true }));
+      await fantome();
       await page.waitForFunction(() => document.querySelectorAll('[data-testid="chart-container"] svg path').length > 10, null, { timeout: 30000 });
       await sleep(1500);
       const c0 = V(1023, 684);
@@ -95,7 +115,9 @@ module.exports = (M) => {
       M.recaler(0); anchor(0); if (M.DEBUG) await shot('haut');
 
       // 8,25 → 18,0 : défilement doux, « Ce que nos clients achètent, et quand » en haut (y ≈ 303 px de l'original)
-      await defiler(8.25, 18.0, titre('Ce que nos clients achètent'), V(0, 303).y - 20);
+      await defiler(8.25, 11.9, titre('Qui sont nos clients'), 70);
+      await defiler(12.1, 15.4, carte('Achats par État'), 120);
+      await defiler(15.6, 18.0, titre('Ce que nos clients achètent'), V(0, 303).y - 20);
       if (M.DEBUG) await shot('categories');
 
       // 18,3 : poignée sous « Popularité des catégories » ; 19,0 → 19,8 : tirée vers le bas
@@ -108,9 +130,14 @@ module.exports = (M) => {
       // 20,6 : en-tête de « Dépense moyenne par saison » ; 20,7 → 21,7 : déposée à droite de « Popularité des catégories »
       const sai = carte('Dépense moyenne par saison'), cat = carte('Popularité des catégories');
       const hs = await box(sai.getByTestId('card-embed-title'), 0.5, 0.5);
-      await hoverAt(20.6, null, { xy: { x: hs.x + 120, y: hs.y }, dur: 0.6 });
+      await hoverAt(20.45, null, { xy: { x: hs.x + 120, y: hs.y }, dur: 0.5 });
       const bc = await cat.boundingBox();
-      await glisser(20.7, null, { x: bc.x + bc.width - 25, y: bc.y + bc.height * 0.45 }, 0.9);
+      // amorce : la session de glisser du navigateur ne démarre qu'après quelques px et ~0,5 s (curseur figé sinon)
+      await at(20.45); await P().mouse.down(); await moveTo(hs.x + 126, hs.y + 4, M.DEBUG ? 0.05 : 0.2);
+      await moveTo(hs.x + 132, hs.y + 8, M.DEBUG ? 0.05 : 0.3);
+      await at(20.7); anchor(20.7);
+      await moveTo(bc.x + bc.width - 25, bc.y + bc.height * 0.45, M.DEBUG ? 0.3 : 0.9);
+      await sleep(120); await P().mouse.up(); anchor(21.85);
       await sleep(400);
       if (M.DEBUG) await shot('cote_a_cote');
 
@@ -158,13 +185,24 @@ module.exports = (M) => {
       const pm = para('Moyen de paiement');
       const bm = await pm.boundingBox();
       await hoverAt(35.0, null, { xy: { x: bm.x + 160, y: bm.y + bm.height + 22 }, dur: 0.6 });
-      await tripleClic(36.35, { x: bm.x + 40, y: bm.y + bm.height / 2 }, 0.6);
+      await tripleClic(36.0, { x: bm.x + 40, y: bm.y + bm.height / 2 }, 0.6);   // sélection visible ≈ 0,4 s après
       await sleep(250);
-      await clickAt(37.72, bouton('H1'), { dur: 0.5 });
+      await clickAt(37.2, bouton('H1'), { dur: 0.5 });   // titre appliqué ≈ 0,5 s après le clic (QA : +0,6)
       if (M.DEBUG) await shot('titre1');
       // 38,5 : Entrée (nouvelle ligne) ; 39,95 : « / »  (flèche droite : la sélection du titre se réduit à sa fin)
-      await P().keyboard.press('ArrowRight'); await P().keyboard.press('End');
+      // caret à la fin du titre par un clic : après « H1 », la sélection de ProseMirror n'est pas fiable (prises 4-5 : Entrée
+      // au DÉBUT du titre, la ligne « / » et le graphique passaient au-dessus) ; une sélection posée dans le DOM est ignorée
+      await page.waitForFunction(() => [...document.querySelectorAll('.ProseMirror h1')].some(e => e.textContent.trim() === 'Moyen de paiement'));
+      const finTitre = await titre('Moyen de paiement').evaluate(h => { const r = document.createRange(); r.selectNodeContents(h); const q = r.getClientRects(); const l = q[q.length - 1]; return { x: l.right + 3, y: l.top + l.height / 2 }; });
+      await clickAt(37.95, null, { xy: finTitre, dur: 0.3 });
+      await sleep(350);   // la sélection de l'éditeur suit le clic avec un temps de retard (Entrée trop tôt : titre effacé)
+      if (M.DEBUG) await shot('clic_fin_titre');
+      await P().keyboard.press('End'); await sleep(80);
       await touche(38.5, 'Enter');
+      await sleep(150);
+      // la ligne vide doit suivre le titre
+      const ok = await page.evaluate(() => { const h = [...document.querySelectorAll('.ProseMirror h1')].find(e => e.textContent.trim() === 'Moyen de paiement'); const n = h.closest('.react-renderer') || h; const s = n.nextElementSibling; return !!s && s.textContent.trim() === ''; });
+      if (!ok) throw new Error('la ligne vide ne suit pas le titre « Moyen de paiement »');
       await hoverAt(39.6, null, { xy: V(715, 650), dur: 0.6 });
       await frappe(39.95, '/');
       await attendre(page.getByRole('option', { name: 'Graphique' }));
@@ -238,8 +276,11 @@ module.exports = (M) => {
       await clickAt(62.65, fen.getByRole('button', { name: 'Enregistrer et utiliser' }), { dur: 0.1 });
       const nouveau = cartes().filter({ hasText: 'Moyen de paiement' }).filter({ has: page.getByTestId('chart-container') }).first();
       await attendre(nouveau.getByTestId('chart-container'), 30000);
-      await page.waitForFunction(() => [...document.querySelectorAll('[data-testid="document-card-embed"]')].some(c => /Moyen de paiement/.test(c.innerText) && c.querySelectorAll('svg path').length > 6), null, { timeout: 30000 });
-      anchor(63.3);
+      // le squelette de chargement est aussi en svg : attendre les libellés de l'axe, puis la peinture
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-testid="document-card-embed"] svg text')].some(t => t.textContent.trim() === 'Carte de crédit'), null, { timeout: 30000 });
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await sleep(80);
+      anchor(63.5);
       if (M.DEBUG) await shot('graphique_cree');
     },
 
@@ -247,6 +288,7 @@ module.exports = (M) => {
     async commentaire() {
       const page = P();
       const nouveau = cartes().filter({ hasText: 'Moyen de paiement' }).filter({ has: page.getByTestId('chart-container') }).first();
+      await hoverAt(64.2, null, { xy: { x: 230, y: 600 }, dur: 0.6 });   // hors des icônes de commentaire (bulle d'URL)
       // 64,4 → 66,0 : défilement, « Moyen de paiement » en y ≈ 300 px de l'original
       await defiler(64.4, 66.0, titre('Moyen de paiement'), V(0, 300).y - 20, 0);
       // 66,9 → 69,8 : infobulles des barres Espèces, Carte de crédit, PayPal
@@ -254,13 +296,18 @@ module.exports = (M) => {
         const t = [...c.querySelectorAll('svg text')].find(e => e.textContent.trim() === n); const r = t.getBoundingClientRect();
         return { x: r.x + r.width / 2, y: r.y - 40 };
       }, nom);
-      await hoverAt(66.9, null, { xy: await barre('Espèces'), dur: 0.5 });
-      await hoverAt(67.45, null, { xy: await barre('Carte de crédit'), dur: 0.35 });
+      const bE = await barre('Espèces'), bC = await barre('Carte de crédit'), bP = await barre('PayPal');
+      // ECharts ne met l'infobulle à jour qu'au mousemove suivant l'arrivée : micro-mouvement de 2 px (PIEGES v44)
+      const frisson = async (b) => { await moveTo(b.x + 2, b.y - 2, 0.05); await moveTo(b.x, b.y, 0.05); };
+      // la prise peut être en retard ici : sans temps réel d'affichage, l'attente est comprimée et l'infobulle n'apparaît
+      // qu'à l'action suivante (QA : « Carte de crédit » à 69,4) -> 350 ms réels puis ancre
+      await hoverAt(66.9, null, { xy: bE, dur: 0.5 }); await frisson(bE); await sleep(350); anchor(67.05);
+      await hoverAt(67.4, null, { xy: bC, dur: 0.3 }); await frisson(bC); await sleep(350); anchor(67.6);
       if (M.DEBUG) await shot('infobulle');
-      await hoverAt(69.5, null, { xy: await barre('PayPal'), dur: 0.4 });
+      await hoverAt(69.5, null, { xy: bP, dur: 0.4 }); await frisson(bP); await sleep(250); anchor(69.75);
       // 70,3 : « … » du graphique ; survol des entrées ; 74,7 : « Remplacer » ; 75,85 : fenêtre fermée
       const menu = nouveau.getByRole('button', { name: 'ellipsis icon' });
-      await clickAt(70.3, menu, { dur: 0.45 });
+      await hoverAt(69.9, menu, { dur: 0.3 }); await clickAt(70.3, menu, { dur: 0.1 });
       const item = (n) => page.getByRole('menuitem', { name: n }).filter({ visible: true }).first();
       await attendre(item('Remplacer'));
       if (M.DEBUG) await shot('menu_graphique');
@@ -280,12 +327,15 @@ module.exports = (M) => {
       await defiler(77.3, 78.0, titre('Moyen de paiement'), (await titre('Moyen de paiement').boundingBox()).y + 57, 0);
       // 79,2 : bord droit du bloc -> icône de commentaire ; 80,3 : clic -> panneau des commentaires
       const bn2 = await nouveau.boundingBox();
-      await hoverAt(79.2, null, { xy: { x: bn2.x + bn2.width - 30, y: bn2.y + 60 }, dur: 0.6 });
+      const bh = await titre('Moyen de paiement').boundingBox();
+      await hoverAt(79.2, null, { xy: { x: bn2.x + bn2.width - 40, y: bh.y + bh.height / 2 }, dur: 0.6 });
       const ic = page.getByRole('link', { name: 'Commentaires' }).filter({ visible: true });
       await attendre(ic);
       // l'icône la plus proche du haut du graphique
       let best = null, bd = 1e9;
-      for (let i = 0; i < await ic.count(); i++) { const b = await ic.nth(i).boundingBox(); if (b && b.y > bn2.y - 4 && b.y - bn2.y < bd) { bd = b.y - bn2.y; best = ic.nth(i); } }
+      // l'original commente le titre « Payment method » (icône à droite du titre, au-dessus du graphique)
+      const bt = await titre('Moyen de paiement').boundingBox();
+      for (let i = 0; i < await ic.count(); i++) { const b = await ic.nth(i).boundingBox(); const e = b && Math.abs(b.y + b.height / 2 - (bt.y + bt.height / 2)); if (b && e < bd) { bd = e; best = ic.nth(i); } }
       await clickAt(80.3, best, { dur: 0.5 });
       const pan = page.getByRole('complementary').filter({ has: page.getByRole('heading', { name: 'Commentaires à ce sujet' }) });
       await attendre(pan);
@@ -308,13 +358,13 @@ module.exports = (M) => {
       await hoverAt(85.0, pan.getByRole('button', { name: 'Résoudre' }), { dur: 0.3 });
       await hoverAt(85.3, rep, { dur: 0.3, ox: 0.3 });
       const bm = await box(pan.getByText(/qu'en penses-tu/).first(), 0.5, 0.5);
-      await hoverAt(89.7, null, { xy: bm, dur: 0.3 });
-      await clickAt(90.5, pan.getByRole('button', { name: 'Ajouter une réaction' }), { dur: 0.4 });
+      await hoverAt(89.4, null, { xy: bm, dur: 0.3 });
+      await clickAt(90.0, pan.getByRole('button', { name: 'Ajouter une réaction' }), { dur: 0.4 });   // sélecteur visible ≈ 0,6 s après
       const emo = page.getByLabel('Smiling face with smiling eyes', { exact: true }).filter({ visible: true }).first();
       await attendre(emo);
       if (M.DEBUG) await shot('emojis');
       await clickAt(92.0, emo, { dur: 0.6 });
-      await hoverAt(92.4, null, { xy: V(930, 625), dur: 0.35 });
+      await hoverAt(92.4, null, { xy: { x: 1380, y: 560 }, dur: 0.35 });   // dans le panneau : pas d'infobulle de barre
       if (M.DEBUG) await shot('reaction');
       // 92,6 : carte de fin (montage) ; la prise continue jusqu'à la couverture complète
       await at(94.6); anchor(94.6);
