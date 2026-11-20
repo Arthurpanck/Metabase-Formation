@@ -1,0 +1,151 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 64: Transform indexes, lookback windows and more » (150,3 s), rejoué dans Metabase 0.65.6.2 en français (thème sombre). t = instant (s) dans la vidéo d'origine : début de phrase, ou instant de l'action décrite. Écrit en voyant les 37 planches de travail/<slug>/contexte/. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; les onglets (Index, Exécuter) ne sont pas entre « » car l'arbre d'accessibilité les regroupe dans une barre de navigation que le vérificateur ne lit pas ; texte_oral est lu à la place de texte quand il existe. Consignes utilisateur : aucune version ni « nouveauté » (phrase 0 → « Voici quelques améliorations… ») ; aucun renvoi à la documentation (phrase 34 → courte conclusion « Voilà ce qu'il faut savoir ! », qui couvre aussi le terme « Learn more ») ; « Cheers » → « À bientôt ! » ; « Thank you » → « Merci ! ». Fusions : phrases 1-2 (5,1 s, créneau de 1,4 s trop court), 14-15 (« Cool. Run was successful » → « Et voilà, c'est réussi ! »), 22 coupée à l'instant du clic « Clé de fusion »/« ID de commande » comme l'original. Phrases 28-29 : l'onglet « Dependencies » n'existe pas dans l'édition filmée ; un schéma animé (103,9-110,3) montre pizza_orders → Staging → pizza_orders_clean → Mart, d'où « Il dépend de Staging… » (103,9) et « Toute cette chaîne se retraite en un clic » (107,24, « DAG » évité). Prononciation : « B-Tree » lu « bi-tri », « lookback » lu « loukbak », « ID » lu « i-dé ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Voici quelques améliorations de la transformation des données."
+  },
+  {
+   "t": 5.1,
+   "texte": "Index conservés, fenêtre de lookback pour les données en retard, retraitement en un clic.",
+   "texte_oral": "Index conservés, fenêtre de loukbak pour les données en retard, retraitement en un clic."
+  },
+  {
+   "t": 11.6,
+   "texte": "Voyons ça."
+  },
+  {
+   "t": 12.58,
+   "texte": "On va créer un index."
+  },
+  {
+   "t": 14.16,
+   "texte": "J'ouvre ce menu, puis « Studio de données »."
+  },
+  {
+   "t": 17.4,
+   "texte": "Puis « Transformation des données », ma transformation Mart, l'onglet Index et « Créer un index »."
+  },
+  {
+   "t": 25.88,
+   "texte": "Je donne un nom : je colle le mien."
+  },
+  {
+   "t": 28.98,
+   "texte": "Puis le « Type d’index » :"
+  },
+  {
+   "t": 31.12,
+   "texte": "je garde « B-Tree », puis dans « Colonnes »,",
+   "texte_oral": "je garde bi-tri, puis dans colonnes,"
+  },
+  {
+   "t": 34.54,
+   "texte": "je choisis « Client » et je clique sur « Créer un index »."
+  },
+  {
+   "t": 39.4,
+   "texte": "Le statut est « En attente »."
+  },
+  {
+   "t": 41.86,
+   "texte": "Je passe à l'onglet Exécuter, puis « Exécuter maintenant »."
+  },
+  {
+   "t": 46.12,
+   "texte": "Ça ne prend que quelques secondes."
+  },
+  {
+   "t": 49.0,
+   "texte": "Et voilà, c'est réussi !"
+  },
+  {
+   "t": 51.28,
+   "texte": "Je reviens sur l'onglet Index : le statut est « Réussi », et mon index est bien conservé."
+  },
+  {
+   "t": 58.34,
+   "texte": "Plutôt pratique !"
+  },
+  {
+   "t": 60.54,
+   "texte": "Retour aux « Transformations » : j'ouvre « Staging : commandes nettoyées », puis « Paramètres », pour la « Transformation incrémentale ».",
+   "texte_oral": "Retour aux transformations : j'ouvre Staging, commandes nettoyées, puis Paramètres, pour la transformation incrémentale."
+  },
+  {
+   "t": 70.58,
+   "texte": "Je l'active, et comme champ à vérifier, je prends « Commandée le »."
+  },
+  {
+   "t": 76.44,
+   "texte": "Voici la fenêtre de lookback.",
+   "texte_oral": "Voici la fenêtre de loukbak."
+  },
+  {
+   "t": 79.06,
+   "texte": "Si des données arrivent en retard, on la règle ici."
+  },
+  {
+   "t": 83.04,
+   "texte": "Je mets trois jours. Pour la « Clé de fusion »,",
+   "texte_oral": "Je mets trois jours. Pour la clé de fusion,"
+  },
+  {
+   "t": 86.68,
+   "texte": "ce sera « ID de commande ».",
+   "texte_oral": "ce sera i-dé de commande."
+  },
+  {
+   "t": 88.7,
+   "texte": "C'est prêt."
+  },
+  {
+   "t": 89.96,
+   "texte": "Là aussi : onglet Exécuter, puis « Exécuter maintenant »."
+  },
+  {
+   "t": 94.1,
+   "texte": "Encore quelques secondes, et c'est réussi."
+  },
+  {
+   "t": 98.96,
+   "texte": "Je reviens aux « Transformations » et j'ouvre mon Mart."
+  },
+  {
+   "t": 103.9,
+   "texte": "Il dépend de Staging, qui nettoie les données."
+  },
+  {
+   "t": 107.24,
+   "texte": "Toute cette chaîne se retraite en un clic."
+  },
+  {
+   "t": 110.32,
+   "texte": "Dans l'onglet Exécuter, la flèche à côté de « Exécuter maintenant » propose d'exécuter aussi les transformations en amont, ou en aval."
+  },
+  {
+   "t": 119.96,
+   "texte": "Je prends la première option, puis « Tout exécuter »."
+  },
+  {
+   "t": 124.02,
+   "texte": "C'est parti."
+  },
+  {
+   "t": 125.82,
+   "texte": "Dernier point : si vous n'utilisez pas les transformations, dans « Paramètres », l'interrupteur « Transformations » permet de les désactiver."
+  },
+  {
+   "t": 136.46,
+   "texte": "Voilà ce qu'il faut savoir !"
+  },
+  {
+   "t": 139.62,
+   "texte": "À bientôt !"
+  },
+  {
+   "t": 148.94,
+   "texte": "Merci !"
+  }
+ ]
+}

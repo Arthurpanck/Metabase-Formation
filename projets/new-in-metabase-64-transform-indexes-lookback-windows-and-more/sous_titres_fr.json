@@ -1,0 +1,225 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne (≤ 2 lignes de 42 caractères). Même texte que script_fr.json (libellés de l'écran FR entre « »), découpé en plusieurs sous-titres pour les répliques longues.",
+ "sous_titres": [
+  [
+   0.0,
+   4.95,
+   "Voici quelques améliorations\\Nde la transformation des données."
+  ],
+  [
+   5.1,
+   6.27,
+   "Index conservés,"
+  ],
+  [
+   6.27,
+   9.7,
+   "fenêtre de lookback\\Npour les données en retard,"
+  ],
+  [
+   9.7,
+   11.45,
+   "retraitement en un clic."
+  ],
+  [
+   11.6,
+   12.43,
+   "Voyons ça."
+  ],
+  [
+   12.58,
+   14.01,
+   "On va créer un index."
+  ],
+  [
+   14.16,
+   17.25,
+   "J'ouvre ce menu,\\Npuis « Studio de données »."
+  ],
+  [
+   17.4,
+   22.55,
+   "Puis « Transformation des données »,\\Nma transformation Mart,"
+  ],
+  [
+   22.55,
+   25.73,
+   "l'onglet Index\\Net « Créer un index »."
+  ],
+  [
+   25.88,
+   28.83,
+   "Je donne un nom :\\Nje colle le mien."
+  ],
+  [
+   28.98,
+   30.97,
+   "Puis le « Type d’index » :"
+  ],
+  [
+   31.12,
+   34.39,
+   "je garde « B-Tree »,\\Npuis dans « Colonnes »,"
+  ],
+  [
+   34.54,
+   39.25,
+   "je choisis « Client »\\Net je clique sur « Créer un index »."
+  ],
+  [
+   39.4,
+   41.71,
+   "Le statut est « En attente »."
+  ],
+  [
+   41.86,
+   45.97,
+   "Je passe à l'onglet Exécuter,\\Npuis « Exécuter maintenant »."
+  ],
+  [
+   46.12,
+   48.85,
+   "Ça ne prend que quelques secondes."
+  ],
+  [
+   49.0,
+   51.13,
+   "Et voilà, c'est réussi !"
+  ],
+  [
+   51.28,
+   55.76,
+   "Je reviens sur l'onglet Index :\\Nle statut est « Réussi »,"
+  ],
+  [
+   55.76,
+   58.19,
+   "et mon index est bien conservé."
+  ],
+  [
+   58.34,
+   60.39,
+   "Plutôt pratique !"
+  ],
+  [
+   60.54,
+   62.88,
+   "Retour aux « Transformations » :"
+  ],
+  [
+   62.88,
+   65.96,
+   "j'ouvre « Staging : commandes nettoyées »,"
+  ],
+  [
+   65.96,
+   70.43,
+   "puis « Paramètres »,\\Npour la « Transformation incrémentale »."
+  ],
+  [
+   70.58,
+   76.29,
+   "Je l'active, et comme champ à vérifier,\\Nje prends « Commandée le »."
+  ],
+  [
+   76.44,
+   78.91,
+   "Voici la fenêtre de lookback."
+  ],
+  [
+   79.06,
+   82.89,
+   "Si des données arrivent en retard,\\Non la règle ici."
+  ],
+  [
+   83.04,
+   86.53,
+   "Je mets trois jours.\\NPour la « Clé de fusion »,"
+  ],
+  [
+   86.68,
+   88.55,
+   "ce sera « ID de commande »."
+  ],
+  [
+   88.7,
+   89.81,
+   "C'est prêt."
+  ],
+  [
+   89.96,
+   93.95,
+   "Là aussi : onglet Exécuter,\\Npuis « Exécuter maintenant »."
+  ],
+  [
+   94.1,
+   98.81,
+   "Encore quelques secondes,\\Net c'est réussi."
+  ],
+  [
+   98.96,
+   103.75,
+   "Je reviens aux « Transformations »\\Net j'ouvre mon Mart."
+  ],
+  [
+   103.9,
+   107.09,
+   "Il dépend de Staging,\\Nqui nettoie les données."
+  ],
+  [
+   107.24,
+   110.17,
+   "Toute cette chaîne\\Nse retraite en un clic."
+  ],
+  [
+   110.32,
+   115.1,
+   "Dans l'onglet Exécuter, la flèche\\Nà côté de « Exécuter maintenant »"
+  ],
+  [
+   115.1,
+   119.81,
+   "propose d'exécuter aussi\\Nles transformations en amont, ou en aval."
+  ],
+  [
+   119.96,
+   123.87,
+   "Je prends la première option,\\Npuis « Tout exécuter »."
+  ],
+  [
+   124.02,
+   125.67,
+   "C'est parti."
+  ],
+  [
+   125.82,
+   130.27,
+   "Dernier point : si vous n'utilisez pas\\Nles transformations,"
+  ],
+  [
+   130.27,
+   134.42,
+   "dans « Paramètres »,\\Nl'interrupteur « Transformations »"
+  ],
+  [
+   134.42,
+   136.31,
+   "permet de les désactiver."
+  ],
+  [
+   136.46,
+   139.47,
+   "Voilà ce qu'il faut savoir !"
+  ],
+  [
+   139.62,
+   141.92,
+   "À bientôt !"
+  ],
+  [
+   148.94,
+   150.15,
+   "Merci !"
+  ]
+ ]
+}

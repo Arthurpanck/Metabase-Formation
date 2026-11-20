@@ -139,6 +139,10 @@ def etat_initial(ids):
     for tid in ids['transforms'].values():
         api('POST', f'/transform/{tid}/run', {}); attendre_execution(tid)
     api('PUT', '/setting/anon-tracking-enabled', {"value": False})
+    # liste des transformations triée par dernière modification : « Mart » en tête, comme l'original
+    time.sleep(1.1)
+    for d in ('Clients et pizzas les plus controversées.', 'Clients et pizzas les plus controversées'):
+        api('PUT', f"/transform/{ids['transforms']['mart']}", {"description": d})
 
 
 if '--reset' in sys.argv:
