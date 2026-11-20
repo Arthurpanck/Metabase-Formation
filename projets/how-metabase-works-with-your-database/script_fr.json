@@ -1,0 +1,218 @@
+{
+ "_doc": "Doublage FR de « How Metabase works with your database » (439,4 s), voix féminine, sans sous-titres à l'image. ~80 % du temps : schéma animé FR plein cadre (anim/anim.html, libellés anim/textes_fr.json : METABASE, Votre base, Requête, Résultats, SQL, Éditeur & SQL, Base de l'appli, Métadonnées, Cache, Modèles) ; le reste : Metabase 0.65 FR rejoué (scenes_mb.js). t = instant (s) dans la vidéo d'origine : début de la phrase EN. Écrit en voyant les 53 planches de travail/<slug>/contexte/. Une réplique par phrase (53), aucune fusion. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; aucun « » sur les mots du schéma animé ; texte_oral est lu à la place de texte quand il existe. Terminologie : « query builder » → « éditeur graphique (de requêtes) » / « éditeur » (bouton « Éditeur » de la 0.65 et libellé du schéma) ; « syncs and scans » → « synchronisation et analyse » (officiel : Synchroniser / Réanalyser les valeurs des champs) ; « Application Database » → « base de données de l'application » puis « base de l'application » (schéma : « Base de l'appli ») ; « Your DB » → « votre base » ; « summaries » → « résumés » (section « Résumer » à l'écran) ; « breakouts / drill downs » → « ventilation / exploration détaillée » ; « table metadata » → « métadonnées des tables » ; « model persistence » → « persistance des modèles » ; « caching » → « mise en cache ». Phrase 17 : le clic sur la valeur (713 pour Doohickey) puis « Voir ces enregistrements » (123,5 s) ; phrase 20 : interrupteur « Afficher le SQL » (149,3 s). Phrase 38 : la vignette montre le tableau de bord d'exemple FR, d'où « indicateurs de l'entreprise » sans titre précis. Consignes utilisateur : vouvoiement, aucune version ni « nouveauté », aucun appel à s'abonner / liens / description ; phrase 52 (« check out the links in the description ») → « La documentation de Metabase détaille chacun de ces processus. » ; « See you next time » → « À bientôt ! ». Prononciation : « Metabase » est le nom du produit (à l'anglaise) ; « MongoDB » lu « Mongo DB ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Voici un tour d'horizon rapide des principales façons dont Metabase interagit avec votre base de données."
+  },
+  {
+   "t": 9.78,
+   "texte": "Metabase sert à interroger une base de données et à en visualiser les résultats : une couche visuelle posée sur votre base."
+  },
+  {
+   "t": 19.5,
+   "texte": "La requête se crée dans Metabase."
+  },
+  {
+   "t": 22.14,
+   "texte": "Metabase se connecte à votre base et lui envoie la requête."
+  },
+  {
+   "t": 27.9,
+   "texte": "La base exécute la requête et renvoie les résultats, puis Metabase en fait un graphique."
+  },
+  {
+   "t": 37.86,
+   "texte": "Vos données restent dans votre base."
+  },
+  {
+   "t": 41.22,
+   "texte": "Metabase ne les stocke pas."
+  },
+  {
+   "t": 43.38,
+   "texte": "Il ne voit que la requête et les résultats."
+  },
+  {
+   "t": 47.26,
+   "texte": "Il y a deux façons de créer une requête dans Metabase : en SQL, ou en langage de requête MongoDB si vous y êtes connecté, et avec l'éditeur graphique.",
+   "texte_oral": "Il y a deux façons de créer une requête dans Metabase : en SQL, ou en langage de requête Mongo DB si vous y êtes connecté, et avec l'éditeur graphique."
+  },
+  {
+   "t": 62.38,
+   "texte": "Quand vous écrivez une requête SQL, Metabase l'envoie telle quelle à la base."
+  },
+  {
+   "t": 68.68,
+   "texte": "Pour Metabase, votre requête SQL est une boîte noire."
+  },
+  {
+   "t": 73.16,
+   "texte": "Metabase ne lit pas le code SQL : il ne sait pas quelles tables, quelles colonnes ni quelles agrégations vous utilisez."
+  },
+  {
+   "t": 83.24,
+   "texte": "Sans comprendre la requête SQL, il ne peut pas en faire grand-chose."
+  },
+  {
+   "t": 88.74,
+   "texte": "Par exemple, pas de ventilation, pas d'exploration détaillée, pas de graphique automatique."
+  },
+  {
+   "t": 96.22,
+   "texte": "Mais il y a une autre façon : l'éditeur graphique de requêtes."
+  },
+  {
+   "t": 101.24,
+   "texte": "Dans l'éditeur, vous assemblez la requête avec des briques : tables, colonnes, jointures, filtres, résumés."
+  },
+  {
+   "t": 110.5,
+   "texte": "Et comme Metabase sait exactement ce que fait la requête, il vous offre plein de fonctions utiles : si vous agrégez vos données, il propose de les détailler, avec « Voir ces enregistrements »."
+  },
+  {
+   "t": 125.82,
+   "texte": "Ou, si la requête utilise une colonne de date, il vous propose un calendrier comme filtre."
+  },
+  {
+   "t": 133.44,
+   "texte": "Ou, s'il voit que vous regroupez par une variable catégorielle, il crée tout seul un diagramme en barres."
+  },
+  {
+   "t": 141.66,
+   "texte": "Au final, toute requête créée dans l'éditeur graphique est traduite en SQL, et vous pouvez voir ce SQL avec « Afficher le SQL »."
+  },
+  {
+   "t": 151.62,
+   "texte": "Et comme, contrairement au SQL, Metabase comprend toute la requête, il peut déployer toute sa magie."
+  },
+  {
+   "t": 160.92,
+   "texte": "Vous vous demandez sans doute : comment Metabase sait-il qu'une colonne est une date, ou quelles catégories elle contient, s'il ne stocke pas les données ?"
+  },
+  {
+   "t": 173.72,
+   "texte": "Réponse : synchronisation et analyse."
+  },
+  {
+   "t": 176.52,
+   "texte": "La synchronisation, c'est le processus qui récupère la structure de votre base :"
+  },
+  {
+   "t": 183.74,
+   "texte": "quelles tables existent, quelles colonnes elles contiennent, et de quel type sont ces colonnes."
+  },
+  {
+   "t": 192.66,
+   "texte": "L'analyse échantillonne les colonnes, par exemple pour préremplir les listes des filtres."
+  },
+  {
+   "t": 200.12,
+   "texte": "Seuls des échantillons sont lus, jamais la colonne entière ; et l'analyse peut être désactivée."
+  },
+  {
+   "t": 207.2,
+   "texte": "Ça ne se fait pas à chaque requête."
+  },
+  {
+   "t": 210.64,
+   "texte": "Metabase s'en sert pour récupérer les métadonnées des tables et les stocker dans la base de données de l'application."
+  },
+  {
+   "t": 223.46,
+   "texte": "La base de l'application est une base distincte, où Metabase range ses propres données :"
+  },
+  {
+   "t": 230.98,
+   "texte": "utilisateurs, paramètres, requêtes, tableaux de bord, logs, et métadonnées de votre base."
+  },
+  {
+   "t": 239.76,
+   "texte": "Les types de colonnes, les valeurs des champs…"
+  },
+  {
+   "t": 243.76,
+   "texte": "Elle est distincte de la base où vivent vos données."
+  },
+  {
+   "t": 248.42,
+   "texte": "Avec une offre Metabase Cloud, pas besoin de vous en soucier : on s'en occupe pour vous."
+  },
+  {
+   "t": 255.5,
+   "texte": "Mais si vous hébergez Metabase vous-même, prévoyez une base séparée pour l'application, de préférence Postgres."
+  },
+  {
+   "t": 266.26,
+   "texte": "Une fois que Metabase a synchronisé et analysé votre base, et rangé les métadonnées dans la base de l'application, quand vous créez une question dans l'éditeur, il sait qu'une colonne est de type date, grâce à la base de l'application."
+  },
+  {
+   "t": 285.96,
+   "texte": "Imaginez un tableau de bord que tout le monde consulte."
+  },
+  {
+   "t": 290.98,
+   "texte": "Les chiffres clés de l'entreprise."
+  },
+  {
+   "t": 293.76,
+   "texte": "À chaque consultation, par chaque utilisateur, tout recommence : requête, exécution, récupération des résultats."
+  },
+  {
+   "t": 302.8,
+   "texte": "Vous pouvez alors mettre en cache les résultats des requêtes fréquentes."
+  },
+  {
+   "t": 308.74,
+   "texte": "Par exemple, avec des indicateurs trimestriels, vos données changent peu : inutile de tout relancer à chaque ouverture du tableau de bord, les résultats ne changent qu'une fois par trimestre."
+  },
+  {
+   "t": 323.6,
+   "texte": "Avec la mise en cache, la requête est exécutée, puis ses résultats sont stockés dans la base de l'application."
+  },
+  {
+   "t": 335.04,
+   "texte": "Ensuite, quand quelqu'un relance cette requête, les résultats viennent de la base de l'application, et non de votre base."
+  },
+  {
+   "t": 345.76,
+   "texte": "Seuls les résultats sont mis en cache."
+  },
+  {
+   "t": 348.98,
+   "texte": "Si votre requête compte les clients de ce trimestre, Metabase ne garde en cache que ce nombre, pas les données des clients qui ont servi à le calculer."
+  },
+  {
+   "t": 362.16,
+   "texte": "Vos données restent toujours dans votre base."
+  },
+  {
+   "t": 367.5,
+   "texte": "Dernier point : la persistance des modèles."
+  },
+  {
+   "t": 373.34,
+   "texte": "Les modèles sont des jeux de données dérivés dans Metabase : des sources prêtes à l'emploi, déjà jointes et calculées, sur lesquelles vos collègues bâtissent leurs requêtes, plutôt que de partir des tables de la base."
+  },
+  {
+   "t": 389.98,
+   "texte": "Sur certaines bases de données, vous pouvez activer la persistance des modèles : le modèle est alors enregistré dans votre base sous forme de table."
+  },
+  {
+   "t": 403.02,
+   "texte": "Quand quelqu'un crée une requête à partir d'un modèle, Metabase ne réexécute plus la requête du modèle : il lit directement la table déjà remplie dans votre base."
+  },
+  {
+   "t": 416.9,
+   "texte": "Voilà un aperçu rapide des façons dont Metabase travaille avec votre base."
+  },
+  {
+   "t": 423.2,
+   "texte": "La documentation de Metabase détaille chacun de ces processus."
+  },
+  {
+   "t": 429.08,
+   "texte": "À bientôt !"
+  }
+ ]
+}

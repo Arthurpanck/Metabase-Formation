@@ -1,0 +1,475 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne (≤ 2 lignes de 42 caractères). Même texte que script_fr.json (libellés de l'écran FR entre « »), découpé en plusieurs sous-titres pour les répliques longues. Non incrustés dans la vidéo livrée (consigne : doublage seul) ; fournis pour un .srt éventuel.",
+ "sous_titres": [
+  [
+   0.0,
+   4.91,
+   "Voici un tour d'horizon\\Nrapide des principales façons"
+  ],
+  [
+   4.91,
+   9.63,
+   "dont Metabase interagit\\Navec votre base de données."
+  ],
+  [
+   9.78,
+   16.13,
+   "Metabase sert à interroger une base de\\Ndonnées et à en visualiser les résultats :"
+  ],
+  [
+   16.13,
+   19.35,
+   "une couche visuelle posée sur votre base."
+  ],
+  [
+   19.5,
+   21.99,
+   "La requête se crée dans Metabase."
+  ],
+  [
+   22.14,
+   27.75,
+   "Metabase se connecte à votre\\Nbase et lui envoie la requête."
+  ],
+  [
+   27.9,
+   33.76,
+   "La base exécute la requête\\Net renvoie les résultats,"
+  ],
+  [
+   33.76,
+   37.71,
+   "puis Metabase en fait un graphique."
+  ],
+  [
+   37.86,
+   41.07,
+   "Vos données restent dans votre base."
+  ],
+  [
+   41.22,
+   43.23,
+   "Metabase ne les stocke pas."
+  ],
+  [
+   43.38,
+   47.11,
+   "Il ne voit que la\\Nrequête et les résultats."
+  ],
+  [
+   47.26,
+   53.63,
+   "Il y a deux façons de créer une\\Nrequête dans Metabase : en SQL,"
+  ],
+  [
+   53.63,
+   59.4,
+   "ou en langage de requête\\NMongoDB si vous y êtes connecté,"
+  ],
+  [
+   59.4,
+   62.23,
+   "et avec l'éditeur graphique."
+  ],
+  [
+   62.38,
+   68.53,
+   "Quand vous écrivez une requête SQL,\\NMetabase l'envoie telle quelle à la base."
+  ],
+  [
+   68.68,
+   73.01,
+   "Pour Metabase, votre requête\\NSQL est une boîte noire."
+  ],
+  [
+   73.16,
+   78.55,
+   "Metabase ne lit pas le code SQL\\N: il ne sait pas quelles tables,"
+  ],
+  [
+   78.55,
+   83.09,
+   "quelles colonnes ni quelles\\Nagrégations vous utilisez."
+  ],
+  [
+   83.24,
+   88.59,
+   "Sans comprendre la requête SQL, il\\Nne peut pas en faire grand-chose."
+  ],
+  [
+   88.74,
+   91.35,
+   "Par exemple, pas de ventilation,"
+  ],
+  [
+   91.35,
+   96.07,
+   "pas d'exploration détaillée,\\Npas de graphique automatique."
+  ],
+  [
+   96.22,
+   101.09,
+   "Mais il y a une autre façon :\\Nl'éditeur graphique de requêtes."
+  ],
+  [
+   101.24,
+   106.4,
+   "Dans l'éditeur, vous assemblez\\Nla requête avec des briques :"
+  ],
+  [
+   106.4,
+   110.35,
+   "tables, colonnes,\\Njointures, filtres, résumés."
+  ],
+  [
+   110.5,
+   115.05,
+   "Et comme Metabase sait exactement\\Nce que fait la requête,"
+  ],
+  [
+   115.05,
+   120.64,
+   "il vous offre plein de fonctions\\Nutiles : si vous agrégez vos données,"
+  ],
+  [
+   120.64,
+   125.67,
+   "il propose de les détailler, avec\\N« Voir ces enregistrements »."
+  ],
+  [
+   125.82,
+   129.68,
+   "Ou, si la requête utilise\\Nune colonne de date,"
+  ],
+  [
+   129.68,
+   133.29,
+   "il vous propose un\\Ncalendrier comme filtre."
+  ],
+  [
+   133.44,
+   138.33,
+   "Ou, s'il voit que vous regroupez\\Npar une variable catégorielle,"
+  ],
+  [
+   138.33,
+   141.51,
+   "il crée tout seul un diagramme en barres."
+  ],
+  [
+   141.66,
+   147.45,
+   "Au final, toute requête créée dans\\Nl'éditeur graphique est traduite en SQL,"
+  ],
+  [
+   147.45,
+   151.47,
+   "et vous pouvez voir ce SQL\\Navec « Afficher le SQL »."
+  ],
+  [
+   151.62,
+   157.81,
+   "Et comme, contrairement au SQL,\\NMetabase comprend toute la requête,"
+  ],
+  [
+   157.81,
+   160.77,
+   "il peut déployer toute sa magie."
+  ],
+  [
+   160.92,
+   163.48,
+   "Vous vous demandez sans doute :"
+  ],
+  [
+   163.48,
+   167.86,
+   "comment Metabase sait-il\\Nqu'une colonne est une date,"
+  ],
+  [
+   167.86,
+   173.57,
+   "ou quelles catégories elle contient,\\Ns'il ne stocke pas les données ?"
+  ],
+  [
+   173.72,
+   176.37,
+   "Réponse : synchronisation et analyse."
+  ],
+  [
+   176.52,
+   183.59,
+   "La synchronisation, c'est le processus\\Nqui récupère la structure de votre base :"
+  ],
+  [
+   183.74,
+   189.34,
+   "quelles tables existent, quelles\\Ncolonnes elles contiennent,"
+  ],
+  [
+   189.34,
+   192.51,
+   "et de quel type sont ces colonnes."
+  ],
+  [
+   192.66,
+   195.73,
+   "L'analyse échantillonne les colonnes,"
+  ],
+  [
+   195.73,
+   199.97,
+   "par exemple pour préremplir\\Nles listes des filtres."
+  ],
+  [
+   200.12,
+   204.54,
+   "Seuls des échantillons sont\\Nlus, jamais la colonne entière ;"
+  ],
+  [
+   204.54,
+   207.05,
+   "et l'analyse peut être désactivée."
+  ],
+  [
+   207.2,
+   210.49,
+   "Ça ne se fait pas à chaque requête."
+  ],
+  [
+   210.64,
+   217.19,
+   "Metabase s'en sert pour récupérer\\Nles métadonnées des tables"
+  ],
+  [
+   217.19,
+   223.31,
+   "et les stocker dans la base\\Nde données de l'application."
+  ],
+  [
+   223.46,
+   227.53,
+   "La base de l'application\\Nest une base distincte,"
+  ],
+  [
+   227.53,
+   230.83,
+   "où Metabase range ses propres données :"
+  ],
+  [
+   230.98,
+   234.41,
+   "utilisateurs, paramètres, requêtes,"
+  ],
+  [
+   234.41,
+   239.61,
+   "tableaux de bord, logs, et\\Nmétadonnées de votre base."
+  ],
+  [
+   239.76,
+   243.61,
+   "Les types de colonnes,\\Nles valeurs des champs…"
+  ],
+  [
+   243.76,
+   248.27,
+   "Elle est distincte de la\\Nbase où vivent vos données."
+  ],
+  [
+   248.42,
+   250.81,
+   "Avec une offre Metabase Cloud,"
+  ],
+  [
+   250.81,
+   255.35,
+   "pas besoin de vous en soucier\\N: on s'en occupe pour vous."
+  ],
+  [
+   255.5,
+   259.45,
+   "Mais si vous hébergez Metabase vous-même,"
+  ],
+  [
+   259.45,
+   266.11,
+   "prévoyez une base séparée pour\\Nl'application, de préférence Postgres."
+  ],
+  [
+   266.26,
+   271.15,
+   "Une fois que Metabase a\\Nsynchronisé et analysé votre base,"
+  ],
+  [
+   271.15,
+   275.78,
+   "et rangé les métadonnées dans\\Nla base de l'application,"
+  ],
+  [
+   275.78,
+   279.57,
+   "quand vous créez une\\Nquestion dans l'éditeur,"
+  ],
+  [
+   279.57,
+   285.81,
+   "il sait qu'une colonne est de type\\Ndate, grâce à la base de l'application."
+  ],
+  [
+   285.96,
+   290.83,
+   "Imaginez un tableau de bord\\Nque tout le monde consulte."
+  ],
+  [
+   290.98,
+   293.61,
+   "Les chiffres clés de l'entreprise."
+  ],
+  [
+   293.76,
+   298.89,
+   "À chaque consultation, par chaque\\Nutilisateur, tout recommence :"
+  ],
+  [
+   298.89,
+   302.65,
+   "requête, exécution,\\Nrécupération des résultats."
+  ],
+  [
+   302.8,
+   308.59,
+   "Vous pouvez alors mettre en cache les\\Nrésultats des requêtes fréquentes."
+  ],
+  [
+   308.74,
+   314.5,
+   "Par exemple, avec des indicateurs\\Ntrimestriels, vos données changent peu :"
+  ],
+  [
+   314.5,
+   319.4,
+   "inutile de tout relancer à chaque\\Nouverture du tableau de bord,"
+  ],
+  [
+   319.4,
+   323.45,
+   "les résultats ne changent\\Nqu'une fois par trimestre."
+  ],
+  [
+   323.6,
+   328.47,
+   "Avec la mise en cache,\\Nla requête est exécutée,"
+  ],
+  [
+   328.47,
+   334.89,
+   "puis ses résultats sont stockés\\Ndans la base de l'application."
+  ],
+  [
+   335.04,
+   339.18,
+   "Ensuite, quand quelqu'un\\Nrelance cette requête,"
+  ],
+  [
+   339.18,
+   345.61,
+   "les résultats viennent de la base de\\Nl'application, et non de votre base."
+  ],
+  [
+   345.76,
+   348.83,
+   "Seuls les résultats sont mis en cache."
+  ],
+  [
+   348.98,
+   353.53,
+   "Si votre requête compte les\\Nclients de ce trimestre,"
+  ],
+  [
+   353.53,
+   357.12,
+   "Metabase ne garde en cache que ce nombre,"
+  ],
+  [
+   357.12,
+   362.01,
+   "pas les données des clients\\Nqui ont servi à le calculer."
+  ],
+  [
+   362.16,
+   367.35,
+   "Vos données restent\\Ntoujours dans votre base."
+  ],
+  [
+   367.5,
+   373.19,
+   "Dernier point : la\\Npersistance des modèles."
+  ],
+  [
+   373.34,
+   377.96,
+   "Les modèles sont des jeux de\\Ndonnées dérivés dans Metabase :"
+  ],
+  [
+   377.96,
+   382.35,
+   "des sources prêtes à l'emploi,\\Ndéjà jointes et calculées,"
+  ],
+  [
+   382.35,
+   386.51,
+   "sur lesquelles vos collègues\\Nbâtissent leurs requêtes,"
+  ],
+  [
+   386.51,
+   389.83,
+   "plutôt que de partir\\Ndes tables de la base."
+  ],
+  [
+   389.98,
+   392.72,
+   "Sur certaines bases de données,"
+  ],
+  [
+   392.72,
+   396.96,
+   "vous pouvez activer la\\Npersistance des modèles :"
+  ],
+  [
+   396.96,
+   402.87,
+   "le modèle est alors enregistré dans\\Nvotre base sous forme de table."
+  ],
+  [
+   403.02,
+   407.65,
+   "Quand quelqu'un crée une\\Nrequête à partir d'un modèle,"
+  ],
+  [
+   407.65,
+   411.85,
+   "Metabase ne réexécute plus\\Nla requête du modèle :"
+  ],
+  [
+   411.85,
+   416.75,
+   "il lit directement la table\\Ndéjà remplie dans votre base."
+  ],
+  [
+   416.9,
+   423.05,
+   "Voilà un aperçu rapide des façons dont\\NMetabase travaille avec votre base."
+  ],
+  [
+   423.2,
+   428.93,
+   "La documentation de Metabase\\Ndétaille chacun de ces processus."
+  ],
+  [
+   429.08,
+   429.85,
+   "À bientôt !"
+  ]
+ ]
+}
