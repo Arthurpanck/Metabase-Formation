@@ -1,6 +1,6 @@
 # New in Metabase 56: Joins with custom expressions (048) → « Jointures avec des expressions personnalisées »
 
-Livrée : `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4` (78,0 s, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §43.
+Livrée : `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4` (78,0 s, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §46.
 
 | Fichier | Rôle |
 |---|---|
@@ -19,7 +19,7 @@ python3 projets/new-in-metabase-56-joins-with-custom-expressions/preparer_donnee
 DISPLAY=:99 node outils/enregistrement/moteur.js projets/new-in-metabase-56-joins-with-custom-expressions --record travail/new-in-metabase-56-joins-with-custom-expressions/raw.mkv
 ```
 
-Pièges propres à cette vidéo (voir aussi `docs/PIEGES.md` v37) :
+Pièges propres à cette vidéo (voir aussi `docs/PIEGES.md` v40) :
 - Dans l'éditeur d'expression d'une condition de jointure, **Entrée ajoute une ligne** : valider par « Terminé » (nouvelle expression) ou « Mettre à jour » (expression existante).
 - **Échap ferme tout l'éditeur** d'expression (et perd la saisie) : ne pas l'envoyer après le collage.
 - Après le choix de la table jointe, la liste des colonnes de gauche s'ouvre d'office ; après validation de la gauche, celle de droite aussi (comme dans l'original).

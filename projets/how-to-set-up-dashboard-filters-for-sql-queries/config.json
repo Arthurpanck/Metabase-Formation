@@ -1,0 +1,109 @@
+{
+ "titre": "How to set up dashboard filters for SQL queries | Metabase tutorial",
+ "source": "videos_en/044_Avance_How_to_set_up_dashboard_filters_for_SQL_queries_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1700,
+  "h": 940
+ },
+ "dpr": 1.4,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 362.35,
+  "fenetre_largeur": 1518,
+  "fenetre_haut": 119,
+  "fond": "#EEF4FC",
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "fondu_fin": [
+   358.95,
+   359.0
+  ],
+  "zooms": [
+   [
+    25.5,
+    26.25,
+    32.6,
+    33.25,
+    1066,
+    461,
+    2.3
+   ],
+   [
+    35.5,
+    35.75,
+    50.2,
+    50.45,
+    850,
+    470,
+    1.286
+   ],
+   [
+    160.75,
+    161.0,
+    176.2,
+    176.45,
+    850,
+    470,
+    1.286
+   ],
+   [
+    176.75,
+    177.25,
+    183.4,
+    183.5,
+    110,
+    15,
+    1.545
+   ],
+   [
+    186.5,
+    187.0,
+    200.0,
+    200.5,
+    116,
+    13,
+    1.549
+   ],
+   [
+    320.75,
+    321.0,
+    359.5,
+    359.6,
+    850,
+    470,
+    1.286
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; points fixes (zoom_point_fixe) ; Z 25,5 : message de la carte SQL centré (P = (f·c − S)/(f − 1), c = centre du message 0.65, S = (850, 470)) ; Z 176,75 / 186,5 : points fixes de l'original (px 1080p) convertis en CSS = (px − 201, py − 119) × 1700/1518 ; ×1,286 centrés : passages face cam remplacés par anim/anim.html, montrés plein cadre (840 px de fenêtre → 1080)",
+  "fin_logo": {
+   "debut": 359.0,
+   "fondu": 0.01,
+   "fond": "#EDF5FA",
+   "pas": 35,
+   "rayon": 13,
+   "logo_retard": 0.05,
+   "logo_fondu": 0.7,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  "_fin": "carte de fin de l'original : fond bleu clair et logo seul (359-362,35), sans texte ; bulle face cam (0-359) non reproduite"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

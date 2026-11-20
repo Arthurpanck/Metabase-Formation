@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Variables SQL</title>
+<!-- Remplace les passages face cam plein cadre de l'original (35,5-50,4 / 160,75-176,5 / 320,75-359 s) et leurs incrustations
+     (« Field filters », « Basic SQL parameters », « Use on / Mapped to / Can't be mapped to DB columns », « Connect SQL vars to
+     dashboard filters »), aux mêmes instants. Servie sur l'origine de Metabase (page.route dans scenes.js) : polices Lato de Metabase.
+     Pilotage : window.etape('<nom>') ; textes : textes_fr.json (window.TEXTES). Page 1700×940 CSS, montrée plein cadre au montage
+     (zoom ×1,286) : contenu utile entre x 40 et 1660. -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+:root { --fond: #EEF4FC; --encre: #2E353B; --doux: #5A6472; --bleu: #509EE3; --violet: #7172AD; --vert: #84BB4C; --rouge: #ED6E6E; }
+html, body { margin: 0; width: 1700px; height: 940px; overflow: hidden; font-family: Lato, sans-serif; cursor: none;
+  background: radial-gradient(ellipse at 50% 38%, #F7FAFE 0%, var(--fond) 62%, #E3ECF8 100%); color: var(--encre); }
+#__fakecur { display: none !important; }
+/* motif discret de points (logo Metabase) en fond */
+#points { position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(circle, rgba(80,158,227,.16) 2px, transparent 2.5px); background-size: 34px 34px; }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.on { display: block; }
+.titre { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; font-size: 58px; letter-spacing: -.5px; color: var(--encre);
+  transition: opacity .45s ease, transform .45s ease; }
+.titre .sous { display: block; width: 120px; height: 6px; border-radius: 3px; background: var(--bleu); margin: 22px auto 0; }
+.carte { position: absolute; top: 250px; width: 720px; height: 520px; background: #fff; border-radius: 22px; box-sizing: border-box;
+  padding: 46px 52px 0; box-shadow: 0 10px 34px rgba(46,53,59,.10), 0 2px 6px rgba(46,53,59,.06);
+  transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.3,1), box-shadow .4s ease; overflow: hidden; }
+.carte::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 9px; }
+.carte.g { left: 110px; } .carte.g::before { background: var(--bleu); }
+.carte.d { left: 870px; } .carte.d::before { background: var(--violet); }
+.entete { display: flex; align-items: center; gap: 24px; }
+.pastille { width: 72px; height: 72px; border-radius: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
+.g .pastille { background: #E5F1FC; } .d .pastille { background: #ECECF7; }
+.nom { font-size: 45px; white-space: nowrap; font-weight: 900; line-height: 1.08; letter-spacing: -.4px; }
+.code { margin-top: 34px; display: inline-block; font-family: Monaco, 'DejaVu Sans Mono', monospace; font-size: 30px; padding: 14px 22px;
+  border-radius: 12px; background: #F6F8FB; border: 1.5px solid #E4E9F0; color: #4C5773; }
+.code b { font-weight: 400; color: var(--bleu); }
+.d .code b { color: var(--violet); }
+.puce { margin-top: 34px; display: flex; align-items: center; gap: 18px; font-size: 32px; white-space: nowrap; color: var(--doux); font-weight: 700;
+  transition: opacity .4s ease, transform .4s cubic-bezier(.2,.8,.3,1); }
+.puce .ic { width: 46px; height: 46px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; }
+.oui .ic { background: #EAF4DF; } .non .ic { background: #FCE8E8; }
+/* petites illustrations de widgets (fin) */
+.widget { position: absolute; left: 52px; top: 336px; display: flex; gap: 26px; align-items: flex-start; transition: opacity .45s ease .15s, transform .45s cubic-bezier(.2,.8,.3,1) .15s; }
+.chip { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 700; color: var(--encre); height: 52px; padding: 0 20px;
+  border: 1.5px solid #DCE1E8; border-radius: 10px; background: #fff; box-sizing: border-box; }
+.liste { width: 250px; background: #fff; border-radius: 12px; padding: 12px 18px;
+  box-shadow: 0 6px 20px rgba(46,53,59,.14); box-sizing: border-box; }
+.liste div { display: flex; align-items: center; gap: 14px; font-size: 24px; height: 44px; color: var(--encre); }
+.cb { width: 22px; height: 22px; border-radius: 5px; border: 2px solid #C5CCD6; box-sizing: border-box; }
+.cb.x { background: var(--bleu); border-color: var(--bleu); }
+.saisie { display: inline-flex; align-items: center; height: 52px; padding: 0 20px; border: 2px solid var(--violet); border-radius: 10px;
+  font-size: 26px; color: var(--encre); background: #fff; min-width: 240px; box-sizing: border-box; }
+.saisie::after { content: ''; width: 2px; height: 30px; background: var(--encre); margin-left: 6px; animation: clign 1s steps(1) infinite; }
+@keyframes clign { 50% { opacity: 0; } }
+#A .carte { top: 290px; height: 330px; } #B .carte { top: 250px; height: 420px; }
+.cache { opacity: 0 !important; }
+.carte.cache { transform: translateY(36px) scale(.98); }
+.puce.cache { transform: translateX(-26px); }
+.widget.cache { transform: translateY(20px); }
+.titre.cache { transform: translateY(-16px); }
+.actif { box-shadow: 0 14px 44px rgba(80,158,227,.28), 0 0 0 3px rgba(80,158,227,.55); }
+</style>
+</head>
+<body>
+<div id="points"></div>
+
+<!-- 35,5-50,4 : deux types de variables -->
+<section class="scene" id="A">
+  <div class="titre" style="top:96px" id="a_titre"><span data-t="titre_a"></span><span class="sous"></span></div>
+  <div class="carte g cache" id="a_champ"></div>
+  <div class="carte d cache" id="a_simple"></div>
+</section>
+
+<!-- 160,75-176,5 : les filtres de champ s'utilisent sur de vraies colonnes -->
+<section class="scene" id="B">
+  <div class="carte g actif" id="b_champ"><div class="puce oui cache" id="b_colonnes"></div></div>
+  <div class="carte d" id="b_simple"></div>
+</section>
+
+<!-- 320,75-359 : récapitulatif -->
+<section class="scene" id="C">
+  <div class="titre cache" style="top:92px" id="c_titre"><span data-t="titre_c"></span><span class="sous"></span></div>
+  <div class="carte g cache" id="c_champ"><div class="puce oui cache" id="c_associes"></div>
+    <div class="widget cache" id="c_w_champ"></div></div>
+  <div class="carte d cache" id="c_simple"><div class="puce non cache" id="c_impossible"></div>
+    <div class="widget cache" id="c_w_simple"></div></div>
+</section>
+
+<script>
+const T = window.TEXTES || {};
+const ICONE_COLONNE = `<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16"/><rect x="9" y="4" width="6" height="16" fill="#509EE3" fill-opacity=".25" stroke="none"/></svg>`;
+const ICONE_VAR = `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#7172AD" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 4c-2 0-2.5 1-2.5 3v2c0 1.5-.8 2.3-2 3 1.2.7 2 1.5 2 3v2c0 2 .5 3 2.5 3M16 4c2 0 2.5 1 2.5 3v2c0 1.5.8 2.3 2 3-1.2.7-2 1.5-2 3v2c0 2-.5 3-2.5 3"/>
+  <path d="M10 9.5l4 5M14 9.5l-4 5"/></svg>`;
+const OUI = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5E9A2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const NON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D95252" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
+const code = (s) => (s || '').replace(/(\{\{[^}]+\}\})/g, '<b>$1</b>');
+function entete(nom, icone) { return `<div class="entete"><div class="pastille">${icone}</div><div class="nom">${nom}</div></div>`; }
+function remplir() {
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = T[e.dataset.t] || ''; });
+  for (const id of ['a_champ', 'b_champ', 'c_champ']) document.getElementById(id).insertAdjacentHTML('afterbegin',
+    entete(T.champ, ICONE_COLONNE) + `<div class="code">${code(T.code_champ)}</div>`);
+  for (const id of ['a_simple', 'b_simple', 'c_simple']) document.getElementById(id).insertAdjacentHTML('afterbegin',
+    entete(T.simple, ICONE_VAR) + `<div class="code">${code(T.code_simple)}</div>`);
+  document.getElementById('b_colonnes').innerHTML = `<div class="ic">${OUI}</div><span>${T.colonnes}</span>`;
+  document.getElementById('c_associes').innerHTML = `<div class="ic">${OUI}</div><span>${T.associes}</span>`;
+  document.getElementById('c_impossible').innerHTML = `<div class="ic">${NON}</div><span>${T.impossible}</span>`;
+  const vals = (T.valeurs || []).map((v, i) => `<div><span class="cb ${i < 2 ? 'x' : ''}"></span>${v}</div>`).join('');
+  document.getElementById('c_w_champ').innerHTML = `<div class="chip">${T.widget_champ} <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E353B" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></div>
+    <div class="liste">${vals}</div>`;
+  document.getElementById('c_w_simple').insertAdjacentHTML('afterbegin', '');
+  document.getElementById('c_w_simple').innerHTML = `<div class="chip">${T.widget_simple}</div><div class="saisie">${T.valeur_simple}</div>`;
+}
+const $ = (id) => document.getElementById(id);
+const montrer = (...ids) => ids.forEach(id => $(id).classList.remove('cache'));
+const ETAPES = {
+  A: () => { document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === 'A')); },
+  a_champ: () => montrer('a_champ'),
+  a_simple: () => montrer('a_simple'),
+  B: () => { document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === 'B')); },
+  b_colonnes: () => montrer('b_colonnes'),
+  C: () => { document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === 'C')); },
+  c_titre: () => montrer('c_titre'),
+  c_champ: () => montrer('c_champ'),
+  c_simple: () => montrer('c_simple'),
+  c_associes: () => montrer('c_associes', 'c_w_champ'),
+  c_impossible: () => montrer('c_impossible', 'c_w_simple'),
+};
+window.etape = (n) => { (ETAPES[n] || (() => console.warn('étape inconnue', n)))(); };
+let pret = false;
+document.fonts.ready.then(() => { remplir(); pret = true; });
+window.animPrete = () => pret;
+</script>
+</body>
+</html>

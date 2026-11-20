@@ -1,0 +1,194 @@
+{
+ "_doc": "Doublage FR de « How to set up dashboard filters for SQL queries » (362,35 s), rejoué dans Metabase 0.65.6.2 en français, voix féminine (Clémence), vouvoiement / « on » / « je » de démonstration, jamais de tutoiement. t = début de la phrase anglaise d'origine (storyboard.json > phrases). Écrit en voyant les 48 planches de travail/<slug>/contexte/ et NOTES_SCENARIO.md. Les « » marquent uniquement des libellés visibles à l'écran FR (contrôle glossaire.py --ecran) ; noms de variables (plan, created) et de colonnes (Plan, accounts) non cités. Choix : field filters = « filtres de champ », basic SQL parameters/variables = « paramètres SQL simples » (comme l'animation anim/textes_fr.json) ; « Filter settings » = paramètres du filtre ; « Edit » = mode édition. Renvois aux tutoriels supprimés : 10,6 s commente le choix de la colonne « Category » ; 42,58 s commente la syntaxe des deux cartes de l'animation puis « voyons comment le tableau de bord gère chacun des deux ». 14,42/18,5 : « requêtes natives » = « SQL natif ». 96,94 + 99,42 (« Let's pick category ») regroupés : « J'ajoute un filtre « Texte ou catégorie » ». 89,28 et 234,18 : en 0.65 la question s'enregistre directement dans le « Tableau de bord des comptes » (pas de « Yes please! »). 218,18 : la base d'exemple SQLite impose date(created_at) au lieu de cast(... as date) : la voix dit « j'entoure la colonne de la fonction date » (pas « cast ») ; texte_oral lit « created at » sans tiret bas. 38 (272,62) : le « widget Month and Year » de l'original est l'« Opérateur de filtre » en 0.65. 39 (288,28) : « Plan » devient un « Champ de saisie ». « See you next time! » = « À bientôt ! ». Aucun appel à s'abonner / liker / regarder un autre tutoriel, aucune mention de nouvelle version.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Avec le constructeur de requêtes, Metabase connaît toute la requête : les filtres de tableau de bord se relient à ses colonnes."
+  },
+  {
+   "t": 10.6,
+   "texte": "Je choisis la colonne « Category »."
+  },
+  {
+   "t": 14.42,
+   "texte": "Avec du SQL natif, c'est plus compliqué."
+  },
+  {
+   "t": 18.5,
+   "texte": "Metabase n'analyse pas le SQL : sans connaître les colonnes, il ne sait pas y relier un filtre."
+  },
+  {
+   "t": 26.26,
+   "texte": "Mais si on ajoute d'abord des variables à la question SQL, Metabase peut y relier les filtres du tableau de bord."
+  },
+  {
+   "t": 35.7,
+   "texte": "Deux types de variables SQL : les filtres de champ, et les paramètres SQL simples."
+  },
+  {
+   "t": 42.58,
+   "texte": "Leur syntaxe diffère, vous le voyez ici. Voyons comment le tableau de bord gère chacun des deux."
+  },
+  {
+   "t": 51.16,
+   "texte": "D'abord, une question SQL."
+  },
+  {
+   "t": 53.44,
+   "texte": "J'interroge la table accounts, filtrée par plan et par date de création."
+  },
+  {
+   "t": 60.22,
+   "texte": "La variable plan devient un « Filtre de champ », relié à la colonne Plan."
+  },
+  {
+   "t": 66.44,
+   "texte": "Metabase ne lit pas ma requête SQL, mais je lui indique explicitement la colonne de la base utilisée : il en connaît le type et les valeurs, comme avec le constructeur de requêtes."
+  },
+  {
+   "t": 82.42,
+   "texte": "Même chose pour la variable created : « Filtre de champ », relié à « Created At »."
+  },
+  {
+   "t": 89.28,
+   "texte": "Je sauvegarde la question, directement dans le « Tableau de bord des comptes »."
+  },
+  {
+   "t": 96.94,
+   "texte": "J'ajoute un filtre « Texte ou catégorie »."
+  },
+  {
+   "t": 100.96,
+   "texte": "Metabase me propose le filtre de champ plan de ma question SQL."
+  },
+  {
+   "t": 106.18,
+   "texte": "J'ai indiqué à Metabase que ce filtre porte sur la colonne Plan ; il sait que c'est une colonne de catégories, donc un filtre de catégorie s'impose."
+  },
+  {
+   "t": 118.2,
+   "texte": "J'utilise ce filtre : les valeurs de la colonne s'affichent en liste déroulante."
+  },
+  {
+   "t": 125.18,
+   "texte": "Et sans valeur choisie, il ne filtre rien."
+  },
+  {
+   "t": 129.7,
+   "texte": "Même chose pour la date."
+  },
+  {
+   "t": 131.9,
+   "texte": "J'ajoute un « Sélecteur de date » : il me propose le filtre de champ created, relié à une colonne de date. Résultat : un sélecteur de dates très pratique."
+  },
+  {
+   "t": 145.84,
+   "texte": "Son aspect se règle aussi."
+  },
+  {
+   "t": 147.98,
+   "texte": "En mode édition, dans les paramètres du filtre, je règle l'« Opérateur de filtre » sur « Mois et année »."
+  },
+  {
+   "t": 157.44,
+   "texte": "Et voilà."
+  },
+  {
+   "t": 159.02,
+   "texte": "Bref : si vous filtrez sur une vraie colonne d'une table, utilisez les filtres de champ. Metabase saura quelles données chercher et quel filtre proposer."
+  },
+  {
+   "t": 171.8,
+   "texte": "Mais parfois, impossible de relier le filtre à une colonne précise : par exemple, sur une CTE ou une union."
+  },
+  {
+   "t": 180.68,
+   "texte": "Place alors aux paramètres SQL simples."
+  },
+  {
+   "t": 184.16,
+   "texte": "Recréons la même question, comptes filtrés par plan et date, mais avec des variables SQL au lieu de filtres de champ."
+  },
+  {
+   "t": 194.12,
+   "texte": "La syntaxe diffère : la colonne est égale à la variable."
+  },
+  {
+   "t": 199.08,
+   "texte": "Je précise explicitement que plan est de type « Texte », et created de type « Date »."
+  },
+  {
+   "t": 208.08,
+   "texte": "Un paramètre simple n'insère qu'une seule valeur dans la requête et ignore les données : à moi d'indiquer les types."
+  },
+  {
+   "t": 218.18,
+   "texte": "J'entoure aussi la colonne created_at de la fonction date : le filtre de date ne transmet qu'une date, alors que mes données contiennent aussi l'heure.",
+   "texte_oral": "J'entoure aussi la colonne created at de la fonction date : le filtre de date ne transmet qu'une date, alors que mes données contiennent aussi l'heure."
+  },
+  {
+   "t": 234.18,
+   "texte": "Je la sauvegarde, elle aussi, dans le « Tableau de bord des comptes »."
+  },
+  {
+   "t": 241.74,
+   "texte": "Je reprends le filtre « Plan » pour le relier à ma nouvelle question."
+  },
+  {
+   "t": 247.7,
+   "texte": "On me propose bien la variable plan, mais pas parce qu'elle filtre une colonne Plan."
+  },
+  {
+   "t": 254.9,
+   "texte": "Je l'obtiens seulement parce que j'ai déclaré ce paramètre simple en texte : Metabase peut donc y relier n'importe quel filtre de texte."
+  },
+  {
+   "t": 267.64,
+   "texte": "« Date de création », lui, ne se relie pas à cette carte."
+  },
+  {
+   "t": 272.62,
+   "texte": "J'avais choisi « Mois et année » pour le filtre de champ. Or un paramètre SQL n'accepte qu'une valeur, pas un mois entier : je passe l'« Opérateur de filtre » à « Date unique », et je le relie."
+  },
+  {
+   "t": 288.28,
+   "texte": "Le filtre n'accepte plus qu'une seule valeur, à taper dans un « Champ de saisie », même s'il est aussi relié à l'autre carte."
+  },
+  {
+   "t": 300.24,
+   "texte": "On peut saisir des valeurs dans les paramètres du filtre, mais la colonne ne les fournit plus."
+  },
+  {
+   "t": 308.58,
+   "texte": "Pareil pour « Date de création » :"
+  },
+  {
+   "t": 311.76,
+   "texte": "il n'accepte qu'une date unique."
+  },
+  {
+   "t": 315.1,
+   "texte": "Voilà deux façons de filtrer les questions SQL."
+  },
+  {
+   "t": 320.22,
+   "texte": "En résumé : pour relier des filtres de tableau de bord à une question SQL, il faut des variables SQL."
+  },
+  {
+   "t": 328.28,
+   "texte": "Deux types de variables : filtres de champ et paramètres simples."
+  },
+  {
+   "t": 333.76,
+   "texte": "Sur une vraie colonne de la base, un filtre de champ relié à cette colonne offre toute la puissance des filtres de tableau de bord."
+  },
+  {
+   "t": 343.96,
+   "texte": "Sinon, ajoutez à la requête un paramètre simple, qui fonctionne par substitution. Il se relie encore à un filtre du tableau de bord, mais ce filtre sera limité : une seule valeur à la fois."
+  },
+  {
+   "t": 359.68,
+   "texte": "À bientôt !"
+  }
+ ]
+}

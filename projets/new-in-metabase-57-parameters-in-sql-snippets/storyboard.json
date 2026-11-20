@@ -1,0 +1,551 @@
+{
+ "source": "videos_en/047_Avance_New_in_Metabase_57_Parameters_in_SQL_snippets.mp4",
+ "duree": 48.11,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.08,
+   "texte_en": "Metabase has the SQL parameters and SQL snippets for a while.",
+   "texte_en_corrige": "Metabase has had SQL parameters and SQL snippets for a while.",
+   "note": "Whisper : « for a while » ; la voix dit probablement « has had ». À l'écoute le sens est identique."
+  },
+  {
+   "t": 4.98,
+   "fin": 8.62,
+   "texte_en": "Now in Metabase version 57, you can use SQL parameters in SQL snippets.",
+   "texte_en_corrige": "Now, in Metabase version 57, you can use SQL parameters in SQL snippets."
+  },
+  {
+   "t": 11.1,
+   "fin": 15.16,
+   "texte_en": "Here, I have a snippet that uses a parameter, which is the value in double curly braces.",
+   "texte_en_corrige": "Here, I have a snippet that uses a parameter, which is the value in double curly braces.",
+   "image": "sélection du texte du snippet à la souris (12.0-12.25) puis clic sur le nom du snippet (15.9)"
+  },
+  {
+   "t": 16.04,
+   "fin": 20.86,
+   "texte_en": "When I add the snippet to a query, I can specify the types and default values of the parameters.",
+   "texte_en_corrige": "When I add the snippet to a query, I can specify the types and default values of the parameters.",
+   "image": "clic sur le nom du snippet (16.0) puis réglages de category_name : la voix parle des types (Text → Field Filter) et valeurs par défaut (champ « Default filter widget value » visible dès 21.0)"
+  },
+  {
+   "t": 27.88,
+   "fin": 32.5,
+   "texte_en": "These then turn into little widgets that allow my users to more easily pick the values that they want.",
+   "texte_en_corrige": "These then turn into little widgets that allow my users to more easily pick the values that they want.",
+   "image": "clic sur le widget Category Name (29.4), cocher Doohickey, Add filter, puis widget Time Grouping → Week ; la voix commence à 27.88, le widget Category Name est ouvert à 29.5"
+  },
+  {
+   "t": 33.88,
+   "fin": 38.6,
+   "texte_en": "This also now lets me reuse values from other queries, similar to the way it works in the Query Editor.",
+   "texte_en_corrige": "This also now lets me reuse values from other queries, similar to the way it works in the query editor.",
+   "image": "Run query (33.5) : résultats Doohickey. La phrase sur « reuse values from other queries » (liste de valeurs) n'a PAS d'écran dédié ; la voix finit à 38.6, l'écran de fin démarre à 38.25"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  1080
+ ],
+ "changements_ecran": [
+  {
+   "t": 16.0,
+   "ce": "Panneau Snippets → Variables and parameters (le clic sur le snippet insère {{snippet: categories and time}} et ouvre le panneau)"
+  },
+  {
+   "t": 25.5,
+   "ce": "Widget Time Grouping devient de type temporel (icône horloge)"
+  },
+  {
+   "t": 25.6,
+   "ce": "La face cam glisse de gauche à droite (arrivée à 26.5)"
+  },
+  {
+   "t": 38.25,
+   "ce": "Début du balayage bleu clair vers l'écran de fin (plein à 38.7)"
+  }
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "curseur immobile à droite du texte du snippet (≈1862,448)",
+   "ecran": "Éditeur SQL + panneau Snippets",
+   "phrase": 0,
+   "note": "0 → 11.9 : aucune action ; curseur fixe. Le panneau Snippets est déjà ouvert"
+  },
+  {
+   "t": 11.9,
+   "type": "glisser",
+   "cible": "texte du snippet « WHERE {{category_name}} / GROUP BY category, {{time_grouping}} » (sélection à la souris de droite à gauche)",
+   "ecran": "Panneau Snippets",
+   "phrase": 2,
+   "note": "départ (1862,448) à ≈11.9 ; texte entièrement sélectionné (surligné #a5c6e8) à 12.25 ; curseur arrêté à (1420,410) de 12.25 à 15.4 (légère attente)"
+  },
+  {
+   "t": 15.5,
+   "type": "survol",
+   "cible": "categories and time",
+   "ecran": "Panneau Snippets",
+   "phrase": 2,
+   "note": "curseur arrive sur le titre du snippet à 15.5 ; infobulle « categories and time » à 15.75"
+  },
+  {
+   "t": 15.9,
+   "type": "clic",
+   "cible": "categories and time (nom du snippet)",
+   "ecran": "Panneau Snippets",
+   "phrase": 3,
+   "t_clic": 15.9,
+   "note": "à 16.0 le panneau Variables and parameters est ouvert et la ligne 2 contient {{snippet: categories and time}}. Pas de frappe : insertion par clic"
+  },
+  {
+   "t": 16.4,
+   "type": "survol",
+   "cible": "onglet Settings (curseur main, ≈1493,330)",
+   "ecran": "Variables and parameters",
+   "phrase": 3
+  },
+  {
+   "t": 17.0,
+   "type": "survol",
+   "cible": "Variable type (select, Text)",
+   "ecran": "Variables and parameters",
+   "phrase": 3
+  },
+  {
+   "t": 17.2,
+   "type": "clic",
+   "cible": "Variable type = Text (ouvre la liste Text/Number/Date/Boolean/Field Filter/Time grouping)",
+   "ecran": "Variables and parameters",
+   "phrase": 3,
+   "t_clic": 17.2
+  },
+  {
+   "t": 17.5,
+   "type": "survol",
+   "cible": "Boolean puis Field Filter (survol dans la liste)",
+   "ecran": "Variables and parameters",
+   "phrase": 3
+  },
+  {
+   "t": 18.0,
+   "type": "clic",
+   "cible": "Field Filter",
+   "ecran": "Variables and parameters",
+   "phrase": 3,
+   "t_clic": 18.05,
+   "note": "le chip Category Name disparaît de la barre à 18.0 (changement de type) ; la liste « Field to map to » s'ouvre aussitôt (arbre Sample Database)"
+  },
+  {
+   "t": 18.5,
+   "type": "defilement",
+   "cible": "liste des tables (Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products…)",
+   "ecran": "Field to map to",
+   "phrase": 3,
+   "note": "défilement douce dans la liste 18.5-19.0, curseur arrive sur Products à 19.0"
+  },
+  {
+   "t": 19.0,
+   "type": "clic",
+   "cible": "Products",
+   "ecran": "Field to map to",
+   "phrase": 3,
+   "t_clic": 19.15,
+   "note": "liste des colonnes à 19.25 (ID, Ean, Title, Category, Vendor, ...)"
+  },
+  {
+   "t": 19.5,
+   "type": "clic",
+   "cible": "Category",
+   "ecran": "Field to map to > Products",
+   "phrase": 3,
+   "t_clic": 19.65,
+   "note": "champ mappé « PRODUCTS Category » à 19.75 ; le chip « T Category Name » réapparaît dans la barre"
+  },
+  {
+   "t": 20.2,
+   "type": "defilement",
+   "cible": "panneau Variables and parameters (molette ≈1590,910)",
+   "ecran": "Variables and parameters",
+   "phrase": 3,
+   "note": "défile de 20.25 à 21.5 : Table and field alias, Filter widget type (String), Filter widget label, How should users filter (Dropdown list), People can pick (Multiple values), Default filter widget value (Enter a default value…), Always require a value (off), jusqu'à Variable name time_grouping. Valeurs Dropdown list + Multiple values = défauts du Field Filter, AUCUN clic"
+  },
+  {
+   "t": 21.7,
+   "type": "survol",
+   "cible": "Variable type de time_grouping (select, Text)",
+   "ecran": "Variables and parameters",
+   "phrase": 3
+  },
+  {
+   "t": 21.8,
+   "type": "clic",
+   "cible": "Variable type = Text (time_grouping)",
+   "ecran": "Variables and parameters",
+   "phrase": 3,
+   "t_clic": 21.85
+  },
+  {
+   "t": 22.0,
+   "type": "survol",
+   "cible": "Date puis Time grouping (dans la liste)",
+   "ecran": "Variables and parameters",
+   "phrase": 3
+  },
+  {
+   "t": 22.3,
+   "type": "clic",
+   "cible": "Time grouping",
+   "ecran": "Variables and parameters",
+   "phrase": 3,
+   "t_clic": 22.4,
+   "note": "Variable type = Time grouping à 22.5 ; « Field to map to (required) » avec liste Sample Database ouverte à 22.5"
+  },
+  {
+   "t": 23.0,
+   "type": "survol",
+   "cible": "liste des tables (Accounts, Analytic Events)",
+   "ecran": "Field to map to",
+   "phrase": 3,
+   "note": "curseur quasi immobile 22.5-24.2, la liste défile à partir de 24.25 (Invoices, Orders, People)"
+  },
+  {
+   "t": 24.9,
+   "type": "clic",
+   "cible": "Products",
+   "ecran": "Field to map to",
+   "phrase": 3,
+   "t_clic": 25.2,
+   "note": "People surligné à 24.75, Products à 25.0, liste des colonnes avec champ « Find… » à 25.25 (Created At surligné)"
+  },
+  {
+   "t": 25.3,
+   "type": "clic",
+   "cible": "Created At",
+   "ecran": "Field to map to > Products",
+   "phrase": 3,
+   "t_clic": 25.4,
+   "note": "champ mappé « PRODUCTS Created At » à 25.5 ; chip Time Grouping avec icône horloge ; Table and field alias, Parameter widget label"
+  },
+  {
+   "t": 25.6,
+   "type": "coupe",
+   "cible": "face cam glisse du bas-gauche vers le bas-droite (≈0,9 s, accélération douce)",
+   "ecran": "Éditeur",
+   "phrase": 3,
+   "note": "après le glissement, le tableau de résultats (Category / SUM(price), lignes Gizmo) est visible"
+  },
+  {
+   "t": 29.2,
+   "type": "survol",
+   "cible": "Category Name (widget de filtre dans la barre, ≈1415,72 → 1555,72 dans le cadre)",
+   "ecran": "Éditeur",
+   "phrase": 4,
+   "note": "curseur arrive ≈29.25 ; avant, curseur absent / immobile ≈ (1484,508) de 26 à 29.0"
+  },
+  {
+   "t": 29.4,
+   "type": "clic",
+   "cible": "Category Name (widget)",
+   "ecran": "Éditeur",
+   "phrase": 4,
+   "t_clic": 29.45,
+   "note": "liste Search the list / Select all / Doohickey / Gizmo / Gadget / Widget, bouton Add filter grisé"
+  },
+  {
+   "t": 30.2,
+   "type": "survol",
+   "cible": "Doohickey",
+   "ecran": "Widget Category Name",
+   "phrase": 4
+  },
+  {
+   "t": 30.6,
+   "type": "clic",
+   "cible": "Doohickey (case à cocher)",
+   "ecran": "Widget Category Name",
+   "phrase": 4,
+   "t_clic": 30.65,
+   "note": "coché à 30.75, bouton Add filter actif (bleu)"
+  },
+  {
+   "t": 31.1,
+   "type": "survol",
+   "cible": "Add filter",
+   "ecran": "Widget Category Name",
+   "phrase": 4
+  },
+  {
+   "t": 31.35,
+   "type": "clic",
+   "cible": "Add filter",
+   "ecran": "Widget Category Name",
+   "phrase": 4,
+   "t_clic": 31.4,
+   "note": "chip « Category Name: Doohickey × » à 31.5"
+  },
+  {
+   "t": 31.7,
+   "type": "survol",
+   "cible": "Time Grouping (widget)",
+   "ecran": "Éditeur",
+   "phrase": 4
+  },
+  {
+   "t": 31.85,
+   "type": "clic",
+   "cible": "Time Grouping (widget)",
+   "ecran": "Éditeur",
+   "phrase": 4,
+   "t_clic": 31.9,
+   "note": "liste Minute, Hour, Day, Week, Month, Quarter, Year, More… à 32.0 ; Hour surligné 32.25"
+  },
+  {
+   "t": 32.3,
+   "type": "survol",
+   "cible": "Week",
+   "ecran": "Widget Time Grouping",
+   "phrase": 4
+  },
+  {
+   "t": 32.55,
+   "type": "clic",
+   "cible": "Week",
+   "ecran": "Widget Time Grouping",
+   "phrase": 4,
+   "t_clic": 32.6,
+   "note": "chip « Time Grouping: Week × » à 32.75"
+  },
+  {
+   "t": 33.2,
+   "type": "survol",
+   "cible": "bouton Run query (triangle bleu ≈1333,586)",
+   "ecran": "Éditeur",
+   "phrase": 5,
+   "note": "curseur arrive ≈33.25 sur le bouton ; infobulle « Run query (⌘ + enter) » à 33.5"
+  },
+  {
+   "t": 33.5,
+   "type": "clic",
+   "cible": "Run query",
+   "ecran": "Éditeur",
+   "phrase": 5,
+   "t_clic": 33.5,
+   "note": "résultats à 33.75 : lignes Doohickey 78.7, 33.59, 31.83, 51.19, 31.73, 103.75…, « Showing 40 rows », 8ms ; icône de la barre devient l'icône d'actualisation. Ensuite aucune action (curseur masqué, infobulle Run query reste)"
+  },
+  {
+   "t": 38.25,
+   "type": "coupe",
+   "cible": "balayage bleu vers l'écran de fin",
+   "ecran": "Éditeur → carte de fin",
+   "phrase": 5
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "centres": [],
+ "zooms_note": "AUCUN zoom caméra. detecter_zooms a renvoyé un faux zoom ×1.0 (25.9-48.1) : c'est le glissement de la face cam (25.6→26.5) puis l'écran de fin. Vérifié par paires d'images (0, 13, 21, 33, 37.5) : barre supérieure, champ Search (x≈1330-1690), bouton New, panneau droit (x≥1388) identiques à tous les instants. Le panneau de droite DÉFILE seul (molette) mais l'interface ne bouge pas.",
+ "fenetre_note": "Mesuré : l'interface Metabase occupe tout le cadre 1920×1080 (pas de fenêtre de navigateur, pas de marge, pas de bord arrondi, une fine ligne grise #ebebeb de 1 px en haut y=0). C'est un enregistrement plein cadre de la page. Cadre dont le facteur d'échelle est ≈1,28 : barre Metabase haute de ≈77 px (=60 px CSS).",
+ "barre_haut_px": 0,
+ "fond": {
+  "hex": "#f9f8fb",
+  "note": "Pas de fond autour de la fenêtre. Fond de l'éditeur #f9f8fb, panneaux #fdfdfd, bas de l'éditeur #efefef. Fond de la carte de fin : #e3ebf9."
+ },
+ "echelle_interface": {
+  "hauteur_barre_superieure_px": 77,
+  "ligne_separation_sous_titre_px": 173,
+  "ligne_barre_outils_editeur_px": [
+   174,
+   257
+  ],
+  "largeur_panneau_droit_px": 532,
+  "x_debut_panneau_droit": 1388,
+  "hauteur_ligne_editeur_px": 24,
+  "note": "Interface plus grande qu'en 0.65 à 1600 px : viewport équivalent ≈ 1500×844 CSS à dpr 1.28 (à ajuster : mettre le viewport à 1920/1.28=1500 px de large)"
+ },
+ "actions_note": "Toutes les valeurs mesurées à 4 i/s (0,25 s) sur la vidéo d'origine. t_clic = instant de l'image où le changement d'état apparaît moins ≈0.1 s. Le curseur n'est pas visible en continu (il disparaît entre 26 et 29, après 33.7).",
+ "saisies_sql": {
+  "_note": "AUCUNE frappe dans toute la vidéo : tout est déjà présent ; le snippet est inséré par un clic sur son nom.",
+  "requete": {
+   "ligne_1": "SELECT category, SUM(price) FROM PRODUCTS",
+   "ligne_2_avant_16.0": "(vide)",
+   "ligne_2_apres_15.9": "{{snippet: categories and time}}",
+   "base": "Sample Database",
+   "coloration": "{{snippet: …}} en bleu clair"
+  },
+  "snippet": {
+   "nom": "categories and time",
+   "contenu": "WHERE {{category_name}}\nGROUP BY category, {{time_grouping}}",
+   "icone": "{=}"
+  },
+  "variables_detectees": [
+   "category_name",
+   "time_grouping"
+  ],
+  "sql_effectif_apres_remplissage": "SELECT category, SUM(price) FROM PRODUCTS WHERE category IN ('Doohickey') GROUP BY category, DATE_TRUNC('week', …)  (déduit, non visible)",
+  "note_semantique": "{{category_name}} = Field Filter sur PRODUCTS.CATEGORY (WHERE seul, sans nom de colonne) ; {{time_grouping}} = Time grouping sur PRODUCTS.CREATED_AT. Création de snippet NON montrée."
+ },
+ "variables": {
+  "category_name": {
+   "type_initial": "Text",
+   "libelle_widget": "Category Name",
+   "filtre_initial": "Input box",
+   "valeurs": "A single value",
+   "type_final": "Field Filter",
+   "champ": "Products > Category (affiché « PRODUCTS / Category »)",
+   "champ_de_table_et_alias": "Table and field alias (placeholder MY_ALIAS.FIELD) laissé vide",
+   "filter_widget_type": "String",
+   "filter_widget_label": "Category Name",
+   "comment_filtrer": "Dropdown list (+ lien Edit)",
+   "valeurs_choisies": "Multiple values",
+   "valeur_par_defaut": "vide « Enter a default value… »",
+   "always_require_a_value": "désactivé",
+   "ordre_dans_panneau": 1
+  },
+  "time_grouping": {
+   "type_initial": "Text",
+   "libelle_widget": "Time Grouping",
+   "type_final": "Time grouping",
+   "champ": "Products > Created At (« PRODUCTS / Created At »)",
+   "table_and_field_alias": "vide",
+   "parameter_widget_label": "Time Grouping (en dessous, partiellement masqué par la face cam)",
+   "valeur_par_defaut": "aucune",
+   "ordre_dans_panneau": 2
+  },
+  "panneau": "Variables and parameters (onglets Settings / Help) ; Settings actif. Boutons de la barre d'outils éditeur : œil, livre, {=} (snippets), {x} (variables, actif), {⚙} (?) , réduire.",
+  "widgets_barre": "« T Category Name » / « ◷ Time Grouping » à gauche de la barre d'outils, entre « Sample Database » et les icônes ; après filtre : « Category Name: Doohickey ✕ », « Time Grouping: Week ✕ »"
+ },
+ "etat_initial": {
+  "question": "question SQL native ouverte, titre « New question », sous-titre « Started from Test question » (nav : « Started from Test question », « Test question » en bleu)",
+  "base": "Sample Database",
+  "requete": "SELECT category, SUM(price) FROM PRODUCTS (2 lignes dans l'éditeur, 2ᵉ vide)",
+  "panneau_droit": "Snippets (…, recherche, +) avec 1 snippet « categories and time » DÉPLIÉ montrant son contenu + bouton Edit ; « Archived snippets » en bas",
+  "resultats": "tableau déjà exécuté : colonnes CATEGORY, SUM(PRICE) ; lignes Gizmo 87.29, 75.09, 83.26, 87.12, 142.37, 54.58… ; durée 10ms ; pas de « Showing 40 rows » avant l'exécution finale (affiché après : « Showing 40 rows », 8ms). Le tableau est en grande partie masqué par la face cam",
+  "variables_au_depart": "aucune (le panneau Variables est fermé, pas de widget dans la barre)",
+  "utilisateur": "admin (icône réglages visible)"
+ },
+ "objets_existants": {
+  "snippets": [
+   {
+    "nom": "categories and time",
+    "contenu": "WHERE {{category_name}}\nGROUP BY category, {{time_grouping}}"
+   }
+  ],
+  "questions": [
+   "Test question (la question de départ « Started from Test question » ; la requête SELECT … FROM PRODUCTS est préchargée)"
+  ],
+  "tableau_de_bord": "aucun",
+  "note": "Il faut créer le snippet (collection racine, non archivé) et une question SQL non enregistrée pré-remplie avec la requête ci-dessus et son résultat. Le « Started from Test question » provient d'une question enregistrée dont on est parti ; en 0.65 ce libellé peut ne pas exister (à constater)."
+ },
+ "hors_metabase": [
+  {
+   "id": "face_cam",
+   "debut": 0.0,
+   "fin": 38.85,
+   "description": "Face cam en incrustation, vidéo réelle d'un homme chauve à lunettes, pull sombre, fond gris clair uni (#d9d9d9 environ) ; masque ELLIPSE (pas cercle) avec ombre portée douce. Position 1 (0 → 25.6) : x 75-562, y 488-1028 (≈488×540 px) au bas à gauche, recouvre le bas de l'éditeur et du tableau. Glisse (≈0,9 s) de 25.6 à 26.5 vers la droite. Position 2 (26.5 → 38.7) : x ≈1390-1888, y ≈480-1032, recouvre le bas du panneau de droite. À partir de 38.7 elle se fond (opacité qui baisse, teinte bleutée, 38.85-39.15) et disparaît à 39.2. Média source : non recréable, à retirer ou remplacer par un disque uni.",
+   "recreable": false
+  },
+  {
+   "id": "carte_fin",
+   "debut": 38.25,
+   "fin": 48.11,
+   "description": "Carte de fin « Thanks for watching! » (écran YouTube end screen).",
+   "animation": [
+    "38.25-38.7 : un rectangle bleu clair (#e3ebf9) grandit depuis le bas au centre (38.25 : x≈680-1240, y≈765-1080) jusqu'à couvrir tout le cadre (plein à 38.7), l'interface Metabase disparaît dessous ; la face cam reste au-dessus.",
+    "38.85-39.15 : fondu : face cam se grise et s'efface ; apparaissent en fondu une carte blanche translucide à gauche (x≈1370-1560/…, plus petite) et un disque blanc translucide en haut à droite de la face cam (≈ x 1290-1490, y 490-690) qui glisse vers sa place.",
+    "39.0-39.3 : la carte (rectangle arrondi blanc) se positionne à x 236-868, y 448-799 ; le disque se place à x 1270-1568, y 391-689 (diamètre 298, centre 1419,540).",
+    "39.3-39.6 : le robot-écran (petit téléviseur souriant) MONTE derrière le bord supérieur de la carte (apparaît à 39.15 en fondu, sort jusqu'à y 288 vers 39.6, ressort comme s'il se dressait).",
+    "39.75-40.2 : la bulle « Thanks for watching! » apparaît à droite du robot (pop/fondu, texte révélé à 39.9) ;",
+    "39.9-40.6 : « Subscribe » s'écrit à la main (révélation de gauche à droite, police scripte), puis la flèche courbe vers le disque se trace. Ensuite statique jusqu'à 48.11."
+   ],
+   "mise_en_page_finale_1920x1080": {
+    "fond": "#e3ebf9 uni",
+    "carte": {
+     "x": 236,
+     "y": 448,
+     "w": 632,
+     "h": 351,
+     "rayon": 24,
+     "remplissage": "#fdfdfd",
+     "bordure": "2px #ccdfed",
+     "note": "emplacement vide (vidéo suggérée YouTube) : rien dedans"
+    },
+    "disque": {
+     "centre": [
+      1419,
+      540
+     ],
+     "diametre": 298,
+     "remplissage": "#fdfdfd",
+     "bordure": "2px #d3e4f5",
+     "note": "emplacement vide (bouton s'abonner YouTube)"
+    },
+    "robot": {
+     "x": 374,
+     "y": 288,
+     "w": 226,
+     "h": 155,
+     "description": "petit écran de télévision ou robot Metabase : boîtier arrondi bleu clair #cbdff4 avec bordure bleue #4f9bec (≈6 px), écran intérieur #ecf5fc bordé de bleu, 2 yeux ronds (disques #529fe9 ø≈14 aux (455,348) et (517,348)), sourire en arc (≈ (487,372)), 2 petits cercles (boutons) en bas à droite (543,431) et (565,431) ; le bas est masqué par la carte (y>445)"
+    },
+    "bulle": {
+     "x": 651,
+     "y": 277,
+     "w": 228,
+     "h": 127,
+     "remplissage": "#fbfcff",
+     "rayon": 10,
+     "queue": "triangle à gauche pointant vers le robot (≈ (625,340))",
+     "texte": "Thanks for watching!",
+     "lignes": [
+      "Thanks for",
+      "watching!"
+     ],
+     "police": "Lato Black / Heavy (sans-serif géométrique gras), ≈ 38 px, couleur #0c3b55 (bleu marine)",
+     "alignement": "gauche, x 675"
+    },
+    "subscribe": {
+     "texte": "Subscribe",
+     "police": "script manuscrit gras (type Caveat Brush / Kalam bold), ≈ 52 px, couleur ≈ #4a9bf0 (bleu ≈ #48a3fc au plus saturé)",
+     "x": 1327,
+     "y": 748,
+     "w": 206,
+     "h": 52,
+     "fleche": "flèche courbe en arc vers le haut et la droite, x 1545-1580, y 693-762, même bleu, pointe en haut qui désigne le disque"
+    }
+   }
+  },
+  {
+   "id": "annotations",
+   "debut": null,
+   "fin": null,
+   "description": "Aucune annotation (flèche, ellipse, texte) pendant la partie Metabase. Seules infobulles Metabase natives : « categories and time » (15.75), « Run query (⌘ + enter) » (à partir de 33.5)."
+  }
+ ],
+ "notes_version": [
+  "Fonction NOUVELLE de 57 : paramètres ({{var}}) dans les snippets. Le snippet « categories and time » contient {{category_name}} et {{time_grouping}} ; une fois inséré {{snippet: categories and time}}, les variables du snippet apparaissent dans le panneau Variables and parameters comme des variables normales (type, libellé, widget, valeur par défaut).",
+  "Vérifier en 0.65 : (1) le clic sur le nom du snippet l'insère-t-il et ouvre-t-il le panneau Variables ? (2) type « Time grouping » encore proposé ; (3) « Field Filter » : libellé « Field to map to » ; (4) « Table and field alias » ; (5) widget « Time Grouping » liste Minute/Hour/Day/Week/Month/Quarter/Year/More…",
+  "La dernière phrase (« reuse values from other queries, similar to the query editor ») correspond à l'écran où la liste de valeurs est partagée ; l'original ne montre que la liste Doohickey/Gizmo/Gadget/Widget. Rien à rejouer de plus.",
+  "Le sous-titre « Started from Test question » : à reproduire en lançant la question depuis une question enregistrée « Test question »."
+ ],
+ "scenes_proposees": [
+  "A (0-11.9) : attente éditeur + panneau Snippets (hors action)",
+  "B (11.9-16.0) : sélection du texte du snippet, clic sur son nom",
+  "C (16-25.5) : réglages category_name (Field Filter → Products > Category) et time_grouping (Time grouping → Products > Created At)",
+  "D (25.6-33.7) : widgets : Category Name = Doohickey, Time Grouping = Week, Run",
+  "E (38.25-48.11) : carte de fin en motion design (HTML)"
+ ],
+ "mesure": {
+  "methode": "planches 2 s + feuilles de 16 images à 4 i/s (étiquette = pts réel) lues à l'œil, images pleine résolution aux instants clés, échantillonnage de pixels (hex) sur f_47 et f_13. Aucun SIFT : pas de zoom.",
+  "precision": "±0,25 s sur les clics (images à 4 i/s, 't_clic' ≈ premier changement d'état − 0,1 s), ±0,05 s sur les mesures de géométrie",
+  "incertitudes": [
+   "Les clics de sélection de liste (Products / Category) : l'ordre exact défilement/clic dans la liste n'est visible qu'à ±0,25 s",
+   "L'état du widget Time Grouping « Parameter widget label » est masqué par la face cam"
+  ]
+ }
+}
