@@ -1,0 +1,63 @@
+{
+ "source": "videos_en/074_Hors_glossaire_New_in_Metabase_55_Keyboard_shortcuts_everywhere.mp4",
+ "duree": 45.05,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 3.8,
+   "texte_en": "In meta base version 55 we got keyboard shortcuts everywhere."
+  },
+  {
+   "t": 4.1,
+   "fin": 14.36,
+   "texte_en": "Maybe you want to toggle between these tabs You just press 1 2 3 2 maybe you want to toggle sidebar BAM BAM Maybe you want to create a dashboard BAM."
+  },
+  {
+   "t": 14.5,
+   "fin": 29.8,
+   "texte_en": "Maybe you want to create a model BAM If you want to play around with them, just hit question mark and you can see all our shortcuts We have them general shortcuts You have them in dashboard collection querying in the notebook and admin."
+  },
+  {
+   "t": 29.94,
+   "fin": 33.54,
+   "texte_en": "So play around Enjoy, let me know what your favorite is."
+  },
+  {
+   "t": 33.54,
+   "fin": 34.04,
+   "texte_en": "Cheers"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  5.8,
+  6.4,
+  7.6,
+  8.8,
+  9.6,
+  10.4,
+  11.4,
+  12.2,
+  12.8,
+  13.6,
+  14.4,
+  15.2,
+  16.6,
+  17.6,
+  20.0,
+  25.6,
+  32.2,
+  34.6,
+  35.2
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
