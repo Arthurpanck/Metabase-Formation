@@ -1,0 +1,93 @@
+{
+ "_doc": "Doublage FR (voix féminine Clémence) de « New in Metabase 56: Select multiple values in SQL variables » (74 s ; voix EN 0-62,6 s, carte de fin muette), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début du mot EN correspondant (transcription_en.json, horodatage par mot), choisi pour que chaque réplique tombe sur l'action qu'elle décrit : 10.14 « let's » (« Nouveau » 10,85, « Requête SQL » 11,9) ; 13.68 « gonna » (collage 13,6) ; 15.72 « it's » (lecture de la requête) ; 19.94 « This » (clic dans la variable 18,9, panneau 20,25) ; 22.66 « it's » (survol « Type de variable » 22,6) ; 23.88 « It's » ; 25.34 « So » (clic widget 25,4) ; 27.38 « say » (saisie 27,4-28,6, Entrée 29,4) ; 30.72 « if » (exécution 30,6, 54 lignes 31,0) ; 34.18 « but » ; 38.58 « where » (infobulle 38,7-43,6) ; 41.84 « says » ; 44.2 « so » (clic « Plusieurs valeurs » 44,65) ; 46.44 « Let's » (= → IN 46,2-47,7) ; 50.38 « to » (clic widget « Category: Widget » 50,35, saisie Gizmo 52,4-53,9) ; 54.22 « So » ; 56.08 « I'll » (« Mettre à jour le filtre » 56,5) ; 58.34 « when » (exécution 58,1, 105 lignes) ; 62.04 « Cheers » → « À bientôt ! ». Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral, quand il existe, est le texte à synthétiser (IN lu « inne » à l'anglaise ; Gizmo écrit « Guizmo » pour éviter « jizmo » ; « = » lu « égal »). Choix : pas de mention de version ni de nouveauté (consigne) : « In Metabase version 56 we introduced… » → présentation de la fonction ; requête décrite et non lue mot à mot ; widget de filtre « Category » désigné par « le filtre » (pas de prononciation anglaise à risque) ; Widget laissé tel quel (mot courant en français) ; « hit play » = « j'exécute » (infobulle « Exécuter la requête ») ; aucune invitation à s'abonner / regarder / liker. Écrit en voyant les 8 planches de travail/<slug>/contexte/ et les captures de travail/<slug>/ecran/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Voyons comment choisir plusieurs valeurs dans une variable SQL."
+  },
+  {
+   "t": 7.34,
+   "texte": "Je vous montre."
+  },
+  {
+   "t": 10.14,
+   "texte": "Je clique sur « Nouveau », puis « Requête SQL »."
+  },
+  {
+   "t": 13.68,
+   "texte": "Je colle une requête :"
+  },
+  {
+   "t": 15.72,
+   "texte": "elle garde les produits d'une catégorie donnée."
+  },
+  {
+   "t": 19.94,
+   "texte": "Voici la variable."
+  },
+  {
+   "t": 22.66,
+   "texte": "C'est du « Texte »,"
+  },
+  {
+   "t": 23.88,
+   "texte": "« Une seule valeur »."
+  },
+  {
+   "t": 25.34,
+   "texte": "Voyons comment ça marche."
+  },
+  {
+   "t": 27.38,
+   "texte": "Je saisis Widget, puis Entrée."
+  },
+  {
+   "t": 30.72,
+   "texte": "J'exécute : il ne reste que Widget."
+  },
+  {
+   "t": 34.18,
+   "texte": "Et si on veut ajouter une autre valeur ?"
+  },
+  {
+   "t": 38.58,
+   "texte": "Près de « Plusieurs valeurs », une infobulle"
+  },
+  {
+   "t": 41.84,
+   "texte": "conseille une clause IN.",
+   "texte_oral": "conseille une clause inne."
+  },
+  {
+   "t": 44.2,
+   "texte": "Je choisis « Plusieurs valeurs »."
+  },
+  {
+   "t": 46.44,
+   "texte": "Je remplace = par IN.",
+   "texte_oral": "Je remplace égal par inne."
+  },
+  {
+   "t": 50.38,
+   "texte": "Dans le filtre, j'ajoute une autre catégorie :"
+  },
+  {
+   "t": 54.22,
+   "texte": "je prends Gizmo,",
+   "texte_oral": "je prends Guizmo,"
+  },
+  {
+   "t": 56.08,
+   "texte": "puis « Mettre à jour le filtre »."
+  },
+  {
+   "t": 58.34,
+   "texte": "J'exécute : on a bien Gizmo et Widget.",
+   "texte_oral": "J'exécute : on a bien Guizmo et Widget."
+  },
+  {
+   "t": 62.04,
+   "texte": "À bientôt !"
+  }
+ ]
+}

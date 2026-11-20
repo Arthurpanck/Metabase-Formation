@@ -5,12 +5,14 @@
   {
    "t": 0.0,
    "fin": 9.14,
-   "texte_en": "In meta base version 56 we introduced the ability to select multiple values in SQL variables Let me show you what that means."
+   "texte_en": "In meta base version 56 we introduced the ability to select multiple values in SQL variables Let me show you what that means.",
+   "texte_en_corrige": "In Metabase version 56, we introduced the ability to select multiple values in SQL variables. Let me show you what that means."
   },
   {
    "t": 9.92,
    "fin": 22.18,
-   "texte_en": "All right, let's come up here to new and we'll say SQL query I'm gonna paste in a query so you can see it's a select star from products where category equals category This is our variable."
+   "texte_en": "All right, let's come up here to new and we'll say SQL query I'm gonna paste in a query so you can see it's a select star from products where category equals category This is our variable.",
+   "texte_en_corrige": "All right, let's come up here to New, and we'll say SQL query. I'm gonna paste in a query. So you can see it's a SELECT * FROM products WHERE category = {{category}}. This is our variable."
   },
   {
    "t": 22.18,
@@ -25,32 +27,146 @@
   {
    "t": 25.34,
    "fin": 37.08,
-   "texte_en": "So let me show you how that works I can say widget hit enter and if I hit play now the category is Widget, but what if we want to add an additional value?"
+   "texte_en": "So let me show you how that works I can say widget hit enter and if I hit play now the category is Widget, but what if we want to add an additional value?",
+   "texte_en_corrige": "So let me show you how that works. I can say Widget, hit enter, and if I hit play now, the category is Widget. But what if we want to add an additional value?"
   },
   {
    "t": 37.26,
    "fin": 46.16,
-   "texte_en": "Well, I can come over here where it says multiple values and there's a nice little tooltip here that says we'll want to use The in clause, so we'll go to multiple values."
+   "texte_en": "Well, I can come over here where it says multiple values and there's a nice little tooltip here that says we'll want to use The in clause, so we'll go to multiple values.",
+   "texte_en_corrige": "Well, I can come over here where it says Multiple values, and there's a nice little tooltip here that says we'll want to use the IN clause. So we'll go to Multiple values."
   },
   {
    "t": 46.44,
    "fin": 61.76,
-   "texte_en": "Let's change this to in Now if I come up here to category I can go ahead and select another category So I'll select gizmo and I'll hit update filter and when we hit play now You can see we have gizmo and widget."
+   "texte_en": "Let's change this to in Now if I come up here to category I can go ahead and select another category So I'll select gizmo and I'll hit update filter and when we hit play now You can see we have gizmo and widget.",
+   "texte_en_corrige": "Let's change this to IN. Now if I come up here to Category, I can go ahead and select another category. So I'll select Gizmo and I'll hit Update filter. And when we hit play now, you can see we have Gizmo and Widget."
   },
   {
    "t": 62.04,
    "fin": 62.64,
-   "texte_en": "Cheers"
+   "texte_en": "Cheers",
+   "texte_en_corrige": "Cheers!"
   }
  ],
- "zooms": [],
- "centres_fenetre": [],
- "fondus": [],
+ "zooms": [
+  [
+   10.6,
+   11.8,
+   12.3,
+   13.3,
+   1.765
+  ],
+  [
+   13.45,
+   14.5,
+   20.25,
+   21.25,
+   1.767
+  ],
+  [
+   22.05,
+   23.0,
+   23.1,
+   24.2,
+   1.75
+  ],
+  [
+   26.05,
+   27.0,
+   29.8,
+   30.9,
+   1.767
+  ],
+  [
+   31.85,
+   32.8,
+   33.45,
+   34.5,
+   1.764
+  ],
+  [
+   38.1,
+   39.1,
+   45.15,
+   46.2,
+   1.767
+  ],
+  [
+   46.75,
+   47.75,
+   48.55,
+   49.6,
+   1.767
+  ],
+  [
+   50.55,
+   51.5,
+   54.75,
+   55.8,
+   1.767
+  ],
+  [
+   59.0,
+   59.95,
+   61.85,
+   62.9,
+   1.765
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.891,
+   0.0
+  ],
+  [
+   0.109,
+   0.2
+  ],
+  [
+   0.891,
+   0.302
+  ],
+  [
+   0.109,
+   -0.001
+  ],
+  [
+   0.236,
+   0.852
+  ],
+  [
+   0.89,
+   1.0
+  ],
+  [
+   0.108,
+   0.195
+  ],
+  [
+   0.109,
+   -0.001
+  ],
+  [
+   0.266,
+   1.0
+  ]
+ ],
+ "fondus": [
+  [
+   9.4,
+   9.8
+  ],
+  [
+   63.7,
+   64.3
+  ]
+ ],
  "fenetre_ref": [
-  0,
-  0,
-  1920,
-  948
+  237,
+  115,
+  1447,
+  850
  ],
  "changements_ecran": [
   0.4,
@@ -93,6 +209,1025 @@
   62.6,
   64.0
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Face cam plein cadre (présentateur parle)",
+   "pos_px": null,
+   "fin": 9.5,
+   "phrase": 0
+  },
+  {
+   "t": 10.5,
+   "type": "survol",
+   "cible": "bouton bleu « + New » (barre Metabase, haut droite de la page d'accueil « Howdy, Matthew »)",
+   "pos_px": [
+    1580,
+    139
+   ],
+   "t_clic": 10.85,
+   "type_fin": "clic",
+   "phrase": 1,
+   "note": "curseur arrive à 10,5 (déjà sur le bouton à 10,5), ménage un temps, clic ≈10,85 (menu visible à 11,0)"
+  },
+  {
+   "t": 11.7,
+   "type": "survol",
+   "cible": "item « SQL query » du menu déroulant (Question / SQL query / Dashboard)",
+   "pos_px": [
+    1508,
+    233
+   ],
+   "t_clic": 11.9,
+   "type_fin": "clic",
+   "phrase": 1,
+   "note": "le curseur descend de New via Question (11,5) ; « SQL query » surligné à 11,75 ; l'éditeur SQL vide est affiché à 12,0 (ouverture instantanée)"
+  },
+  {
+   "t": 13.6,
+   "type": "collage",
+   "cible": "éditeur SQL natif (Sample Database)",
+   "pos_px": null,
+   "phrase": 1,
+   "note": "Cmd+V sans geste souris ; texte voir saisies_sql[0]"
+  },
+  {
+   "t": 14.0,
+   "type": "survol_libre",
+   "cible": "curseur qui flâne dans la zone vide de l'éditeur puis vers SELECT/FROM (14,0-18,5)",
+   "pos_px": null,
+   "fin": 18.5,
+   "phrase": 1,
+   "note": "mouvements lents de lecture accompagnant « select star from products where category equals category » ; aucun clic"
+  },
+  {
+   "t": 18.7,
+   "type": "survol",
+   "cible": "balise {{CATEGORY}} (ligne 6)",
+   "pos_px": [
+    415,
+    392
+   ],
+   "t_clic": 18.9,
+   "type_fin": "clic",
+   "phrase": 1,
+   "note": "clic dans la balise (surlignée en bleu à 19,0) ; le curseur s'éloigne vers la droite 19,5-20,2"
+  },
+  {
+   "t": 20.25,
+   "type": "affichage",
+   "cible": "ouverture du panneau « Variables and parameters » (sans clic visible)",
+   "pos_px": null,
+   "phrase": 2
+  },
+  {
+   "t": 21.0,
+   "type": "survol",
+   "cible": "« Variable name CATEGORY » puis « Variable type »",
+   "pos_px": [
+    1400,
+    300
+   ],
+   "phrase": 2
+  },
+  {
+   "t": 22.6,
+   "type": "survol",
+   "cible": "liste déroulante « Variable type » (valeur « Text »)",
+   "pos_px": [
+    1435,
+    492
+   ],
+   "fin": 23.9,
+   "phrase": 3,
+   "note": "survol sans clic pendant « it's just text right now / a single value »"
+  },
+  {
+   "t": 24.25,
+   "type": "survol",
+   "cible": "icône (i) de « Multiple values » puis bouton Run (tooltip)",
+   "pos_px": [
+    1485,
+    809
+   ],
+   "phrase": 3,
+   "note": "passage rapide, voir reglages_variables"
+  },
+  {
+   "t": 25.25,
+   "type": "survol",
+   "cible": "widget de filtre « Category » en haut de l'éditeur",
+   "pos_px": [
+    500,
+    259
+   ],
+   "t_clic": 25.4,
+   "type_fin": "clic",
+   "phrase": 4,
+   "note": "caret dans le champ à 25,5"
+  },
+  {
+   "t": 27.4,
+   "type": "saisie",
+   "cible": "champ du widget Category : « Widget »",
+   "pos_px": [
+    500,
+    259
+   ],
+   "fin": 28.6,
+   "phrase": 4
+  },
+  {
+   "t": 29.4,
+   "type": "touche",
+   "cible": "Entrée (valide le widget : texte bleu)",
+   "pos_px": null,
+   "phrase": 4
+  },
+  {
+   "t": 30.3,
+   "type": "survol",
+   "cible": "bouton Run (triangle bleu, à droite de l'éditeur) ; tooltip « Run query (⌘ + enter) »",
+   "pos_px": [
+    1287,
+    511
+   ],
+   "t_clic": 30.6,
+   "type_fin": "clic",
+   "phrase": 4,
+   "note": "« Doing science... » à 30,75 ; 54 lignes à 31,0"
+  },
+  {
+   "t": 31.8,
+   "type": "survol",
+   "cible": "cellules « Widget » de la colonne CATEGORY du tableau (curseur flâne dans le tableau)",
+   "pos_px": [
+    690,
+    640
+   ],
+   "fin": 38.5,
+   "phrase": 5,
+   "note": "31,8-38,5 : le curseur reste dans le tableau (cellule Widget surlignée), pendant « but what if we want to add an additional value »"
+  },
+  {
+   "t": 38.7,
+   "type": "survol",
+   "cible": "icône (i) à droite de « Multiple values » (tooltip IN)",
+   "pos_px": [
+    1485,
+    809
+   ],
+   "fin": 43.6,
+   "phrase": 5
+  },
+  {
+   "t": 44.0,
+   "type": "survol",
+   "cible": "radios « A single value » puis « Multiple values »",
+   "pos_px": [
+    1359,
+    834
+   ],
+   "phrase": 5
+  },
+  {
+   "t": 44.65,
+   "type": "clic",
+   "cible": "radio « Multiple values » (People can pick)",
+   "pos_px": [
+    1359,
+    809
+   ],
+   "phrase": 5
+  },
+  {
+   "t": 46.1,
+   "type": "survol",
+   "cible": "« = » dans la ligne 6 de l'éditeur (« CATEGORY = ({{CATEGORY}}) »)",
+   "pos_px": [
+    357,
+    385
+   ],
+   "t_clic": 46.2,
+   "type_fin": "clic",
+   "phrase": 6,
+   "note": "le curseur est amené de la zone du panneau (45,5) vers l'éditeur ; le curseur souris quitte la ligne après le clic"
+  },
+  {
+   "t": 46.9,
+   "type": "edition",
+   "cible": "suppression de « = » puis frappe « IN » (I ≈47,55, N ≈47,7)",
+   "pos_px": null,
+   "fin": 47.75,
+   "phrase": 6
+  },
+  {
+   "t": 48.5,
+   "type": "deplacement",
+   "cible": "le curseur descend puis remonte vers le widget « Category: Widget » (arrivée 49,5)",
+   "pos_px": [
+    497,
+    259
+   ],
+   "phrase": 6
+  },
+  {
+   "t": 49.5,
+   "type": "survol",
+   "cible": "widget « Category: Widget × » (infobulle « Clear » sur la croix à 49,75-50,25)",
+   "pos_px": [
+    497,
+    259
+   ],
+   "t_clic": 50.35,
+   "type_fin": "clic",
+   "phrase": 6,
+   "note": "clic ≈50,35 : popover multi-valeurs visible à 50,5"
+  },
+  {
+   "t": 51.4,
+   "type": "survol",
+   "cible": "champ « Enter some text » du popover (déjà focalisé)",
+   "pos_px": [
+    545,
+    297
+   ],
+   "fin": 54.0,
+   "phrase": 6
+  },
+  {
+   "t": 52.4,
+   "type": "saisie",
+   "cible": "champ du popover : « Gizmo » puis Entrée à 53,9 (chip Gizmo × à 54,0)",
+   "pos_px": [
+    545,
+    297
+   ],
+   "fin": 53.9,
+   "phrase": 6
+  },
+  {
+   "t": 55.4,
+   "type": "survol",
+   "cible": "bouton « Update filter » du popover",
+   "pos_px": [
+    720,
+    366
+   ],
+   "t_clic": 56.5,
+   "type_fin": "clic",
+   "phrase": 6,
+   "note": "widget -> « Category: 2 selections » à 56,75"
+  },
+  {
+   "t": 56.8,
+   "type": "deplacement",
+   "cible": "curseur dans la zone de l'éditeur (57,0-57,5) puis vers Run",
+   "pos_px": null,
+   "phrase": 6
+  },
+  {
+   "t": 57.75,
+   "type": "survol",
+   "cible": "bouton Run (tooltip)",
+   "pos_px": [
+    1287,
+    511
+   ],
+   "t_clic": 58.1,
+   "type_fin": "clic",
+   "phrase": 6,
+   "note": "« Doing science... » 58,25 ; 105 lignes affichées à 58,5-58,75"
+  },
+  {
+   "t": 59.0,
+   "type": "survol",
+   "cible": "cellules Gizmo / Widget du tableau (curseur sur une cellule Widget, ligne id 9)",
+   "pos_px": [
+    690,
+    640
+   ],
+   "fin": 62.0,
+   "phrase": 6
+  },
+  {
+   "t": 62.0,
+   "type": "attente",
+   "cible": "fin : présentateur salue de la main dans la bulle (« Cheers »)",
+   "pos_px": null,
+   "fin": 63.7,
+   "phrase": 7
+  },
+  {
+   "t": 63.75,
+   "type": "fin",
+   "cible": "carte de fin « Thanks for watching! »",
+   "pos_px": null,
+   "fin": 74.0
+  }
+ ],
+ "_doc": "Storyboard Analyse (vidéo 045, Metabase 56 multi-valeurs). zooms[] = [debut_entree, fin_entree, debut_sortie, fin_sortie, facteur] mesurés par SIFT ; zooms_detail : point fixe px/CSS + pan Z9. actions : t = arrivée du curseur, t_clic = clic (4 i/s ±0,25 s). fenetre_ref mesurée à la main.",
+ "zooms_detail": [
+  {
+   "n": 1,
+   "entree": [
+    10.6,
+    11.8
+   ],
+   "sortie": [
+    12.3,
+    13.3
+   ],
+   "facteur": 1.765,
+   "point_fixe_px": [
+    1526,
+    115
+   ],
+   "point_fixe_fenetre": [
+    0.891,
+    0.0
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    1425,
+    0
+   ],
+   "contenu": "bouton + New et menu (Question / SQL query / Dashboard) de la page d'accueil",
+   "note": "entrée mesurée contre l'image au repos 10,2 (accueil) ; la page devient l'éditeur à ~11,95 pendant le palier ; sortie 12,3-13,3 (la fenêtre reste ×1,56 à 12,4).",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 2,
+   "entree": [
+    13.45,
+    14.5
+   ],
+   "sortie": [
+    20.25,
+    21.25
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    394,
+    285
+   ],
+   "point_fixe_fenetre": [
+    0.109,
+    0.2
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    174,
+    188
+   ],
+   "contenu": "éditeur SQL (requête collée, curseur qui flâne), clic dans {{CATEGORY}}",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 3,
+   "entree": [
+    22.05,
+    23.0
+   ],
+   "sortie": [
+    23.1,
+    24.2
+   ],
+   "facteur": 1.75,
+   "point_fixe_px": [
+    1526,
+    372
+   ],
+   "point_fixe_fenetre": [
+    0.891,
+    0.302
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    1425,
+    284
+   ],
+   "contenu": "panneau Variables : survol du menu Variable type = Text (palier quasi nul, ~0,1 s)",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 4,
+   "entree": [
+    26.05,
+    27.0
+   ],
+   "sortie": [
+    29.8,
+    30.9
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    394,
+    114
+   ],
+   "point_fixe_fenetre": [
+    0.109,
+    -0.001
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    174,
+    -1
+   ],
+   "contenu": "widget de filtre Category en haut de l'éditeur : saisie « Widget » + Entrée",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 5,
+   "entree": [
+    31.85,
+    32.8
+   ],
+   "sortie": [
+    33.45,
+    34.5
+   ],
+   "facteur": 1.764,
+   "point_fixe_px": [
+    578,
+    839
+   ],
+   "point_fixe_fenetre": [
+    0.236,
+    0.852
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    377,
+    801
+   ],
+   "contenu": "bas du tableau de résultats (colonne CATEGORY = Widget), curseur dans le tableau",
+   "note": "après 33,0 peu d'inliers SIFT (tableau qui défile/rafraîchi) mais le point fixe reste (578,839) : pas de pan.",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 6,
+   "entree": [
+    38.1,
+    39.1
+   ],
+   "sortie": [
+    45.15,
+    46.2
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1525,
+    965
+   ],
+   "point_fixe_fenetre": [
+    0.89,
+    1.0
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    1424,
+    940
+   ],
+   "contenu": "bas du panneau : People can pick (i) tooltip puis radio Multiple values",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 7,
+   "entree": [
+    46.75,
+    47.75
+   ],
+   "sortie": [
+    48.55,
+    49.6
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    393,
+    281
+   ],
+   "point_fixe_fenetre": [
+    0.108,
+    0.195
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    172,
+    184
+   ],
+   "contenu": "ligne 6 de l'éditeur : « = » remplacé par « IN » (palier ~0,8 s)",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 8,
+   "entree": [
+    50.55,
+    51.5
+   ],
+   "sortie": [
+    54.75,
+    55.8
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    394,
+    114
+   ],
+   "point_fixe_fenetre": [
+    0.109,
+    -0.001
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    174,
+    -1
+   ],
+   "contenu": "widget Category ouvert : chips Widget puis Gizmo, Update filter",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  },
+  {
+   "n": 9,
+   "entree": [
+    59.0,
+    59.95
+   ],
+   "sortie": [
+    61.85,
+    62.9
+   ],
+   "facteur": 1.765,
+   "point_fixe_px": [
+    622,
+    965
+   ],
+   "point_fixe_fenetre": [
+    0.266,
+    1.0
+   ],
+   "point_fixe_css_viewport_1600x940": [
+    426,
+    940
+   ],
+   "contenu": "résultats Gizmo + Widget ; PAN pendant le palier",
+   "pan": [
+    [
+     59.75,
+     60.7,
+     [
+      622,
+      965
+     ],
+     [
+      636,
+      703
+     ]
+    ]
+   ],
+   "pan_note": "le point fixe passe de (622,965) à (636,703) entre 59,75 et 60,7 (même facteur 1,765) : le champ de vision remonte de ~113 px (centre visible rest-px : (813,724) -> (820,611)) pour montrer la ligne SQL « CATEGORY IN ({{CATEGORY}}) » en haut du cadre et le tableau dessous. Centre visible = ((960 - px*(1-s))/s, (540 - py*(1-s))/s).",
+   "mesure": "SIFT (opencv) à 10 i/s, images 960x540, bulle face cam masquée, estimateAffinePartial2D ; facteur ×1,767 stable à ±0,002 ; point fixe p = t/(1-s)·2 (px 1920x1080) ; fonction d'accélération : ease-out ~1,0 s (facteur: 1,08, 1,27, 1,44, 1,55, 1,63, 1,68, 1,71, 1,73, 1,75, 1,76 toutes les 0,1 s), même profil en sortie. Précision ±0,1 s. CSS = ((px-237)/0,9044, (py-115)/0,9044)."
+  }
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom (face cam + fenêtre centrée sur fond bleu). Remesuré par SIFT : 9 zooms ×1,765 (=1,767), tous à ~1,0 s d'entrée et de sortie.",
+ "fenetre_note": "Mesurée à la main (images 36 s et 58 s, hors zoom) : fenêtre blanche x 237-1684 (largeur 1447), y 115-965 (hauteur 850) ; ratio 1,702 -> viewport 1600x940 (échelle 0,9044). Fond bleu uni #4f9ce4 (rgb 79,156,228) sur toute l'image, SANS dégradé ; coins arrondis ~10-12 px ; ombre portée douce sombre en dessous (~20-30 px, noir ~35 %) et un peu sur les côtés. AUCUNE barre d'adresse : le haut de la fenêtre est directement la barre Metabase (hamburger x=276, logo Metabase en points x=313, champ Search x 1290-1525, bouton bleu + New x 1545-1617, roue x 1651, centre y=139) : barre de navigation ≈ 60 px CSS (54 px image, 115->169), puis ligne « New question » (y=198) + icônes partager/Save (y=197) jusqu'au trait y≈229 ; l'éditeur (Sample Database + widget Category, y=259) commence à 229 : ≈126 px CSS de bandeau au-dessus de l'éditeur. Panneau « Variables and parameters » à droite de x≈1325 (largeur ≈ 360 px image). Zone résultats : tableau à partir de y≈547, pied « Visualization / Showing N rows / 14ms » y=941. Bulle face cam ronde SUPERPOSÉE, fixe pendant les zooms : centre ≈ (1719,880), diamètre ≈ 294 px (x 1572-1866, y 733-1027), déborde de la fenêtre en bas à droite, ombre légère, bord clair. Elle apparaît dès 9,6 s (fondu) et reste jusqu'à 63,8 s.",
+ "hors_metabase": [
+  {
+   "t": [
+    0.0,
+    9.5
+   ],
+   "type": "face_cam_plein_cadre",
+   "description": "Présentateur (homme barbu, casque-micro noir, t-shirt noir) plein cadre 1920x1080, fond mur gris clair avec vignette lumineuse en haut (≈ #c4c4c1 coins hauts, #aaaca9 coins bas, #fff au centre haut). Aucun texte, aucun logo. Voix off de 0 à 9,1 s (phrase 0). Image de référence : travail/new-in-metabase-56-select-multiple-values-in-sql-variables/analyse/hors_metabase/t_2.0.png",
+   "remplacement": "vidéo FR : garder la face cam d'origine (non traduisible) ou la remplacer par la bulle ; à décider au montage"
+  },
+  {
+   "t": [
+    9.4,
+    9.8
+   ],
+   "type": "transition_flou_fondu",
+   "description": "Fondu enchaîné avec flou : la face cam plein cadre se floute (9,5), à 9,6 elle est à ~50 % fondue sur la fenêtre Metabase floutée + fond bleu #4f9ce4 et la bulle face cam apparaît en bas à droite ; à 9,7 fenêtre encore légèrement floue ; nette à 9,8. Réf. : hors_metabase/t_9.6.png"
+  },
+  {
+   "t": [
+    0.0,
+    9.5
+   ],
+   "type": "note",
+   "description": "Aucune carte de titre ni texte incrusté dans toute la vidéo (hors carte de fin)."
+  },
+  {
+   "t": [
+    63.7,
+    74.0
+   ],
+   "type": "carte_de_fin",
+   "description": "À 63,5 la fenêtre est nette (présentateur qui salue de la main dans la bulle) ; 63,75 flou de sortie de la fenêtre + bulle ; ~64,0 une image noire/partielle (artefact de coupe, 1 image) ; 64,25 fond uni #ebf4fb. Puis carte de fin statique « Thanks for watching! » (animations 64,25-65,5, ensuite fixe jusqu'à 74,0). Fond #ebf4fb. Titre « Thanks for watching! » police gras type Lato Bold ~62 px, couleur #05305f, centré à x≈1305, y≈272 (au-dessus du rectangle droit). Cercle blanc #ffffff (emplacement de la vidéo/avatar de chaîne), centre (430,540), diamètre ≈ 300 (x 280-577, y 391-689), fin liseré #f5faff. Rectangle blanc arrondi (rayon ≈ 20 px), x 994-1626, y 355-706 (emplacement d'une vidéo suggérée), liseré #f5faff. Texte manuscrit « Subscribe » bleu #3b9ef5 (police script type Caveat Brush, ~60 px) centré à (440,775), avec une flèche courbe bleue en tracé (de (550,760) vers (548,697), pointe vers le cercle). Bas de l'image (y 760-1050) : illustration filaire bleu très clair (#cbe1f4 / #e9f2fc) : montagnes à gauche (x 20-620), phare au centre (x≈822, y 765-1030), pont suspendu à 3 arches (x 1110-1450, y 885-935), bateau à voile (x 1340, y 995), maisons, arbres, collines en courbes ; opacité très faible (se fond dans le fond). Aucun logo Metabase, aucun autre texte.",
+   "animation": "64,25 fond seul ; 64,45 « Su » du mot Subscribe commence à s'écrire (écriture manuscrite progressive) ; 64,5 cercle et rectangle apparaissent en fondu (≈ 15 %) ; 64,75 titre à ~35 % d'opacité, « Subs » ; 65,0 titre ~70 %, « Subscr », illustration du bas apparaît (fondu) ; 65,25 titre 100 %, « Subscribe » écrit, flèche en cours de tracé ; 65,5 tout complet ; fixe jusqu'à 74,0 (aucune autre animation). Images de référence : hors_metabase/t_64.5.png, t_65.0.png, t_65.25.png, t_70.0.png, t_74.0_fin_complet.png (toutes dans travail/<slug>/analyse/hors_metabase/).",
+   "remplacement": "texte à traduire : « Merci d'avoir regardé ! » ; « Abonnez-vous » (le script manuscrit est une police à recréer)"
+  },
+  {
+   "t": [
+    9.6,
+    63.7
+   ],
+   "type": "bulle_face_cam",
+   "description": "Bulle ronde face cam (voir fenetre_ref) en bas à droite pendant toute la démo, sans bordure marquée ; le présentateur la regarde/lit l'écran ; à 62-63,5 il sourit, fait le signe de paix puis salue."
+  }
+ ],
+ "camera": [
+  {
+   "t_debut": 0,
+   "t_fin": 9.5,
+   "type": "face_cam_plein_cadre"
+  },
+  {
+   "t_debut": 9.5,
+   "t_fin": 63.75,
+   "type": "fenetre_au_repos_et_zooms",
+   "description": "9 zooms ×1,767 de ~1 s, point fixe variable ; face cam en bulle"
+  },
+  {
+   "t_debut": 63.75,
+   "t_fin": 74.0,
+   "type": "carte_de_fin"
+  }
+ ],
+ "coupures": [
+  [
+   9.6,
+   9.7
+  ],
+  [
+   63.9,
+   64.1
+  ]
+ ],
+ "phrases_note": "Whisper small.en : horodatage mot à mot décalé (ex. « widget » donné à 28,8 alors que la saisie est à 27,4-28,6 ; « hit enter » à 29,4 coïncide avec l'Entrée vue à 29,4). L'index des phrases[] est celui de storyboard.py (8 phrases) ; transcription_en.json a 23 répliques.",
+ "version_metabase_originale": "0.56 (panneau « Variables and parameters », option « People can pick : Multiple values / A single value » nouvelle en v56, accueil « Howdy, Matthew », widget Category en haut de l'éditeur)",
+ "donnees": {
+  "base": "Sample Database (H2)",
+  "table": "PRODUCTS",
+  "colonnes": [
+   "ID",
+   "EAN",
+   "TITLE",
+   "CATEGORY",
+   "VENDOR",
+   "PRICE",
+   "RATING",
+   "CREATED_AT"
+  ],
+  "valeurs_category": [
+   "Widget",
+   "Gizmo"
+  ],
+  "annees_visibles": "CREATED_AT de 2022 à 2025 (ex. February 7, 2025, 8:26 AM)",
+  "resultats_Widget": {
+   "lignes": 54,
+   "temps": "14 ms",
+   "premieres": [
+    [
+     9,
+     "7217466997444",
+     "Practical Bronze Computer",
+     "Widget",
+     "Keely Stehr Group",
+     58.31,
+     4.2,
+     "February 7, 2025, 8:26 AM"
+    ],
+    [
+     14,
+     "8833419218504",
+     "Awesome Concrete Shoes",
+     "Widget",
+     "McClure-Lockman",
+     25.1,
+     4,
+     "December 31, 2023, 2:41 PM"
+    ],
+    [
+     15,
+     "5881647583898",
+     "Aerodynamic Paper Computer",
+     "Widget",
+     "Friesen-Anderson",
+     25.1,
+     4,
+     "September 8, 2022, 2:42 PM"
+    ],
+    [
+     23,
+     "1576499102253",
+     "Fantastic Aluminum Bottle",
+     "Widget",
+     "Reichert, Johnson and Roob",
+     77.91,
+     3.8,
+     "February 1, 2024, 4:00 PM"
+    ],
+    [
+     25,
+     "4863291591550",
+     "Durable Marble Watch",
+     "Widget",
+     "Ritchie, Haley and Pacocha",
+     45.75,
+     0,
+     "October 17, 2024, 3:54 AM"
+    ],
+    [
+     26,
+     "3987140172453",
+     "Ergonomic Aluminum Plate",
+     "Widget",
+     "Tia Goyette Group",
+     45.42,
+     0,
+     "November 2, 2023, 9:54 AM"
+    ],
+    [
+     29,
+     "2434890445616",
+     "Durable Steel Toucan",
+     "Widget",
+     "Odessa Emmerich Inc",
+     82.38,
+     4.5,
+     "September 14, 2023, 3:30 PM"
+    ],
+    [
+     41,
+     "1144906750559",
+     "Aerodynamic Paper Coat",
+     "Widget",
+     "Robyn Padberg Inc",
+     42.34,
+     4.2,
+     "July 16, 2024, 1:10 AM"
+    ],
+    [
+     42,
+     "4893655420066",
+     "Awesome Rubber Wallet",
+     "Widget",
+     "Schamberger-Maggio",
+     25.34,
+     4,
+     "September 17, 2022, 6:21 PM"
+    ]
+   ]
+  },
+  "resultats_Gizmo_Widget": {
+   "lignes": 105,
+   "temps": "14 ms",
+   "premieres": [
+    [
+     1,
+     "1018947080336",
+     "Rustic Paper Wallet",
+     "Gizmo",
+     "Swaniawski, Casper and Hilll",
+     29.46,
+     4.6,
+     "July 19, 2023, 7:44 PM"
+    ],
+    [
+     9,
+     "7217466997444",
+     "Practical Bronze Computer",
+     "Widget",
+     "Keely Stehr Group",
+     58.31,
+     4.2,
+     "February 7, 2025, 8:26 AM"
+    ],
+    [
+     10,
+     "1807963902339",
+     "Mediocre Wooden Table",
+     "Gizmo",
+     "Larson, Pfeffer and Klocko",
+     31.79,
+     4.3,
+     "January 9, 2023, 9:51 AM"
+    ],
+    [
+     12,
+     "9482467478850",
+     "Sleek Paper Toucan",
+     "Gizmo",
+     "Mueller-Dare",
+     77.34,
+     4.4,
+     "November 12, 2023, 2:51 PM"
+    ],
+    [
+     13,
+     "0399569209871",
+     "Synergistic Steel Chair",
+     "Gizmo",
+     "Mr. Tanya Stracke and Sons",
+     75.09,
+     0,
+     "May 24, 2022, 11:09 PM"
+    ],
+    [
+     14,
+     "8833419218504",
+     "Awesome Concrete Shoes",
+     "Widget",
+     "McClure-Lockman",
+     25.1,
+     4,
+     "December 31, 2023, 2:41 PM"
+    ],
+    [
+     15,
+     "5881647583898",
+     "Aerodynamic Paper Computer",
+     "Widget",
+     "Friesen-Anderson",
+     25.1,
+     4,
+     "September 8, 2022, 2:42 PM"
+    ],
+    [
+     20,
+     "5099742600901",
+     "Intelligent Wooden Gloves",
+     "Gizmo",
+     "Ora Monahan and Sons",
+     24.88,
+     4,
+     "August 25, 2023, 6:18 PM"
+    ],
+    [
+     22,
+     "7595223735110",
+     "Enormous Marble Shoes",
+     "Gizmo",
+     "Maver, Kiehn and Turcotte",
+     21.42,
+     4.2,
+     "November 24, 2023, 8:14 PM"
+    ]
+   ]
+  },
+  "note": "Le tri est par ID croissant (ordre naturel). Valeurs exactes à recontrôler sur la base de la version actuelle (EAN et dates peuvent changer) ; les NOMBRES de lignes (54 puis 105) sont ceux de la base d'exemple et doivent être identiques."
+ },
+ "saisies_sql": [
+  {
+   "t": 13.6,
+   "evenement": "collage (Cmd+V) dans l'éditeur SQL natif vide (placeholder « SELECT * FROM TABLE_NAME » visible à 13,25 ; texte collé visible à 13,75 ; précision ±0,15 s, pendant la montée du zoom 2). Le widget « T Category » apparaît immédiatement dans la barre d'outils, dès 13,75.",
+   "texte": "SELECT\n  *\nFROM\n  PRODUCTS\nWHERE\n  CATEGORY = ({{CATEGORY}})",
+   "note": "les parenthèses autour de la balise sont RÉELLES (lues en haute résolution), variable en MAJUSCULES : {{CATEGORY}} ; 6 lignes, indentation 2 espaces (SELECT / * / FROM / PRODUCTS / WHERE / CATEGORY…), mots-clés en majuscules."
+  },
+  {
+   "t": [
+    18.9,
+    19.9
+   ],
+   "evenement": "clic dans la balise {{CATEGORY}} : la balise est surlignée en bleu (19,0-19,75)",
+   "texte": "idem"
+  },
+  {
+   "t": [
+    46.2,
+    47.75
+   ],
+   "evenement": "clic sur « = » (46,2), suppression (≈46,9, caret visible à 47,0-47,25, ligne sans opérateur à 47,5), frappe « I » (≈47,55) puis « N » (≈47,7) ; caret après IN à 47,75-48,0",
+   "texte": "SELECT\n  *\nFROM\n  PRODUCTS\nWHERE\n  CATEGORY IN ({{CATEGORY}})",
+   "note": "c'est pourquoi les parenthèses sont là (clause IN). Texte final identique jusqu'à la fin ; le tooltip de Metabase donne l'exemple « WHERE category IN ({{categories}}) »."
+  }
+ ],
+ "widgets_filtre": [
+  {
+   "t": 13.75,
+   "etat": "« T Category » : widget texte vide (libellé seul, sans « : »), à droite de « Sample Database » en haut de l'éditeur"
+  },
+  {
+   "t": 25.5,
+   "etat": "widget actif, champ avec caret : « Category: | »"
+  },
+  {
+   "t": [
+    27.4,
+    28.6
+   ],
+   "evenement": "saisie de « Widget » lettre par lettre (W 27,4 ; i 27,65 ; d 27,9 ; g 28,15 ; e 28,4 ; t 28,6) ; une croix × apparaît à droite dès la première lettre"
+  },
+  {
+   "t": 29.4,
+   "evenement": "Entrée : le widget devient « Category: Widget × » (texte bleu = valeur appliquée)"
+  },
+  {
+   "t": 50.4,
+   "evenement": "clic sur le widget : popover (nouveau widget multi-valeurs) avec chip bleue « Widget × » + champ « Enter some text » (+ icône (i) à droite) + bouton « Update filter » grisé ; le champ est déjà focalisé"
+  },
+  {
+   "t": [
+    52.4,
+    53.5
+   ],
+   "evenement": "saisie « Gizmo » (G 52,4 ; i 52,7 ; z 53,1 ; m 53,3 ; o 53,45) ; « Update filter » devient bleu dès la 1re lettre (52,5)"
+  },
+  {
+   "t": 53.9,
+   "evenement": "Entrée : chip « Gizmo × » ajoutée à droite de « Widget × » (visible à 54,0)"
+  },
+  {
+   "t": 56.5,
+   "evenement": "clic sur « Update filter » (curseur sur le bouton depuis 55,5, popover fermé à 56,75) : le widget devient « Category: 2 selections × »"
+  }
+ ],
+ "reglages_variables": [
+  {
+   "t": 20.25,
+   "etat": "panneau « Variables and parameters » ouvert (onglets SETTINGS actif bleu / HELP) ; aucun clic visible sur son ouverture (ouvert 1,3 s après le clic dans la balise ; la barre d'outils montre l'icône {x} bleue). Contenu : « Variable name » : CATEGORY (en bleu, mono) ; « Variable type » : liste « Text » (chevron) ; « Filter widget label » : champ « Category » ; « How should users filter on this variable? » : radios Dropdown list / Search box / Input box (Input box coché) ; « People can pick » : radios « Multiple values (i) » / « A single value » (A single value coché) ; « Default filter widget value » : champ « Enter a default value… » ; dessous (coupé) interrupteur « Always require a value »."
+  },
+  {
+   "t": [
+    22.5,
+    23.9
+   ],
+   "evenement": "curseur sur « Variable type » puis sur la liste « Text » (survol seul, pas de clic) pendant « So it's just text right now »"
+  },
+  {
+   "t": [
+    24.2,
+    24.5
+   ],
+   "evenement": "le curseur traverse l'icône (i) de « Multiple values » (tooltip court visible à 24,25) puis part vers le bouton Run (tooltip « Run query (⌘ + enter) » à 24,75) : passage sans arrêt"
+  },
+  {
+   "t": [
+    38.7,
+    43.6
+   ],
+   "evenement": "curseur sur l'icône (i) à droite de « Multiple values » (arrivée 38,7) ; tooltip : « Most of the time you'll want to use this with an IN clause, like WHERE category IN ({{categories}}) » (texte en 2 lignes, « IN » et le code en monospace) ; reste jusqu'à 43,5 ; le curseur redescend (43,75-44,25)"
+  },
+  {
+   "t": 44.65,
+   "evenement": "clic sur le radio « Multiple values » (sélectionné à 44,75) ; à 44,75 le bouton d'actualisation (↻) au-dessus du tableau passe en style encadré (requête modifiée). Aucun autre réglage touché : Variable type reste Text, widget Input box, label « Category », pas de valeur par défaut."
+  }
+ ],
+ "etat_initial": "Accueil Metabase « Howdy, Matthew » (sidebar Home, Our analytics…, cartes x-ray) ; aucun objet préexistant. Rien à préparer sauf compte neuf + Sample Database analysée.",
+ "scenes": [
+  {
+   "nom": "Intro face cam",
+   "t": [
+    0,
+    9.5
+   ]
+  },
+  {
+   "nom": "Nouvelle requête SQL",
+   "t": [
+    9.6,
+    13.5
+   ],
+   "resume": "accueil, + New, SQL query"
+  },
+  {
+   "nom": "Collage de la requête et variable CATEGORY (texte)",
+   "t": [
+    13.6,
+    24.5
+   ],
+   "resume": "paste, clic dans {{CATEGORY}}, panneau Variables, Variable type = Text"
+  },
+  {
+   "nom": "Valeur unique : Widget",
+   "t": [
+    25.2,
+    34.5
+   ],
+   "resume": "widget Category, saisie Widget, Entrée, Run -> 54 lignes"
+  },
+  {
+   "nom": "Multiple values",
+   "t": [
+    34.5,
+    48.6
+   ],
+   "resume": "tooltip IN, radio Multiple values, = remplacé par IN"
+  },
+  {
+   "nom": "Sélection Gizmo + Widget",
+   "t": [
+    49.5,
+    62.9
+   ],
+   "resume": "popover du widget, Gizmo, Update filter, Run -> 105 lignes"
+  },
+  {
+   "nom": "Carte de fin",
+   "t": [
+    63.7,
+    74.0
+   ]
+  }
+ ],
+ "notes": [
+  "Face cam plein cadre 0-9,5 puis bulle ; aucune annotation. Voix off continue de 0 à 62,6 ; silence 62,6-74 (carte de fin).",
+  "Curseur : flèche noire classique (macOS), grande ; passe par moments en flou de mouvement (rapide).",
+  "Instants des actions relevés à 4 i/s (±0,25 s) ; saisies relevées à 4 i/s.",
+  "Incertitudes : (1) ouverture du panneau Variables à 20,25 sans geste visible ; (2) instant exact du collage 13,6±0,15 ; (3) tooltip (i) 24,25 non confirmé comme survol voulu ; (4) frame noire 64,0.",
+  "Dans la version actuelle, le widget Category en haut de l'éditeur et le popover multi-valeurs peuvent différer : adapter sans changer le tempo."
+ ]
 }

@@ -1,0 +1,110 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo d'origine (même tempo que la vidéo finale) ; \\N = retour à la ligne.",
+ "sous_titres": [
+  [
+   0.0,
+   7.2,
+   "Voyons comment choisir plusieurs valeurs\\Ndans une variable SQL."
+  ],
+  [
+   7.34,
+   9.4,
+   "Je vous montre."
+  ],
+  [
+   10.14,
+   13.5,
+   "Je clique sur « Nouveau »,\\Npuis « Requête SQL »."
+  ],
+  [
+   13.68,
+   15.6,
+   "Je colle une requête :"
+  ],
+  [
+   15.72,
+   19.8,
+   "elle garde les produits\\Nd'une catégorie donnée."
+  ],
+  [
+   19.94,
+   22.5,
+   "Voici la variable."
+  ],
+  [
+   22.66,
+   23.8,
+   "C'est du « Texte »,"
+  ],
+  [
+   23.88,
+   25.2,
+   "« Une seule valeur »."
+  ],
+  [
+   25.34,
+   27.25,
+   "Voyons comment ça marche."
+  ],
+  [
+   27.38,
+   30.6,
+   "Je saisis Widget, puis Entrée."
+  ],
+  [
+   30.72,
+   34.05,
+   "J'exécute : il ne reste que Widget."
+  ],
+  [
+   34.18,
+   37.1,
+   "Et si on veut ajouter\\Nune autre valeur ?"
+  ],
+  [
+   38.58,
+   41.75,
+   "Près de « Plusieurs valeurs »,\\Nune infobulle"
+  ],
+  [
+   41.84,
+   44.1,
+   "conseille une clause IN."
+  ],
+  [
+   44.2,
+   46.3,
+   "Je choisis « Plusieurs valeurs »."
+  ],
+  [
+   46.44,
+   49.0,
+   "Je remplace = par IN."
+  ],
+  [
+   50.38,
+   54.1,
+   "Dans le filtre, j'ajoute\\Nune autre catégorie :"
+  ],
+  [
+   54.22,
+   56.0,
+   "je prends Gizmo,"
+  ],
+  [
+   56.08,
+   58.2,
+   "puis « Mettre à jour le filtre »."
+  ],
+  [
+   58.34,
+   61.9,
+   "J'exécute : on a bien\\NGizmo et Widget."
+  ],
+  [
+   62.04,
+   63.6,
+   "À bientôt !"
+  ]
+ ]
+}
