@@ -1519,3 +1519,50 @@ ElevenLabs : 15 répliques en une prise, aucune régénération ; ≈ 940 caract
 
 ### Reste imparfait
 Pas de bulle face cam ; T3 déjà en mode édition au début du plan 3,4 s (l'original y passe à 4,5 s) ; « Éléments récents » sans les collections de l'original (Feature usage, 2024-Q3, Campaigns) ; emplacement proposé « Indicateurs de l'entreprise » au lieu de « Our analytics » à 45,8 s ; 22 questions déplacées au lieu de 20 ; collection « Usage analytics » absente (Pro) ; « Bien démarrer » dans la barre latérale ; infobulles natives (nom tronqué du T3, « Déplacer, mettre à la corbeille… ») et message « Enregistré / Ajouter ceci à un tableau de bord » ; une image sans voile vers 70,0 s (fondu 0.65 entre les deux fenêtres « Déplacer… ») ; noms de colonnes en anglais (« Orders », « Created At ») ; données 2025-2029.
+
+## 40. « How to set up dashboard filters for SQL queries | Metabase tutorial » (044, 6 min 02) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Filtres de tableau de bord pour les questions SQL - FR (doublage Clémence).mp4`, 362,3 s (original 362,35 s), 1080p, 30 i/s, −16,2 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), première vidéo filmée sur cette version. Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce, ni de nouvelle version (vérifié par le QA sur la transcription `medium`) ; les deux renvois de l'original à d'autres tutoriels (10,6 s et 42,6 s) sont remplacés par des phrases qui commentent l'écran ; les incrustations des passages face cam sont **recréées en motion design** français.
+
+L'original alterne démo et face cam : intro (éditeur de requête → tableau de bord → la carte SQL refuse le filtre), face cam « Field filters / Basic SQL parameters », démo 1 (variables `{{plan}}` / `{{created}}` en filtres de champ, filtres du tableau de bord « Text or Category » et « Date picker », passage en « Month and Year »), face cam « Use on DB columns », démo 2 (UNION, paramètres SQL simples, « Single Date », valeur tapée), face cam de récapitulatif, logo de fin.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 07:50:53 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES en entier, MODÈLES, ENVIRONNEMENT, RETEX §28/§39), vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~1 min (→ 07:51:18) | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, fenêtre de référence fausse) → 3 zooms par SIFT, storyboard 48 phrases / 106 actions, SQL, incrustations, structure face cam | **Analyse** (Sonnet 5.5, `medium`) | 11 min 40 (07:51:40 → 08:03:32) | 0:13 |
+| Remesure demandée par le principal : clics à 4 i/s sur 116-160 et 186-320 s, nom de la 2ᵉ question, valeurs des filtres, incrustations sur images pleines (positions, couleurs, instants à 0,25 s) | **Analyse** (même agent relancé, Sonnet 5.5, `medium`) | 19 min (08:04 → 08:23), en parallèle du scénario | — |
+| En parallèle : Docker relancé (deux `dockerd` concurrents), Metabase 0.65.6.2 neuf, configuration FR, glossaire 0.65.6.2 ; exploration de l'éditeur SQL 0.65 ; `preparer_donnees.py` | principal | ~12 min (07:52 → 08:04) | — |
+| Scénario : 11 scènes, animation HTML des 3 passages face cam, ~40 essais `--debug` (clic de titre de carte, sélecteur « Champ à associer » vide ou hors écran, défilement du panneau, déconnexion des cartes au changement d'opérateur, SQLite) → TERMINÉ ×2 sans `--explore` | principal | 1 h 14 (08:04 → 09:17:36) | 1:27 |
+| Capture `--explore` de référence (sélecteur encore instable en `--explore` → repli « rechoisir le type »), `contexte_ecran.py` | principal | 18 min (→ 09:35:43) | 1:45 |
+| Traduction voyante : 47 répliques + 125 sous-titres, 0 bloquant, textes de l'animation relus | **Traducteur voyant** (Opus 5.5, `high`) | 8 min (09:36 → 09:44:32) | 1:54 |
+| En parallèle : zooms et écran de fin dans `config.json`, prise 1 (7 min), rendu d'aperçu (11 min) | principal | — | — |
+| Voix : test sur la réplique 1, 46 autres, assemblage (décalage max +0,10 s), transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 7 min 30 (09:44:50 → 09:52:23), en parallèle du rendu d'aperçu | 2:01 |
+| Aperçu : panneau « référence des données » resté ouvert → prise 2 (même défaut : `[role=complementary]` ne trouve pas l'`aside`) → correction → prise 3, rendu final avec la voix (9 min 23) | principal | 33 min (09:52 → 10:25) | **2:35 (première version livrable)** |
+| Contrôle qualité : ~40 instants à 4 i/s, zooms, artefacts, voix `medium`, volume ; 0 bloquant, 5 majeurs, 11 mineurs | **QA** (Opus 5.5, `high`) | 10 min 44 (10:25:30 → 10:36:14) | 2:45 |
+| Corrections QA (retour au tableau de bord rejoué au lieu d'une coupe, carte SQL ajoutée hors champ, saisie `where etape = 'Prospects'` pendant le zoom, liste « Plan » et sortie d'édition à l'heure, bulles d'URL de Chrome supprimées, saisies SQL recalées), test, prise 4, rendu final, contrôle | principal | 22 min (10:36 → 10:58 : test 4 min, prise 4 6 min 30, rendu 9 min 15, contrôle des passages corrigés) | 3:07 |
+| README, ligne `videos_fr/README.md`, RETEX, PIÈGES, commit, push sur la branche puis sur `main` | principal | ~5 min | **≈ 3 h 12** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** (deux passes) ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario par scène : la vidéo est longue (6 min) mais un seul Metabase suffisait, et les difficultés étaient enchaînées (état du tableau de bord d'une scène à l'autre).
+
+Tokens des sous-agents : Analyse 235 k + 347 k (remesure) ; Traducteur 220 k ; Voix 89 k ; QA 281 k.
+ElevenLabs : 47 répliques en une prise, aucune régénération ; ≈ 3 994 caractères envoyés.
+
+### Ce qui a marché
+- **Motion design à la place de la face cam** : une page HTML (`anim/anim.html`) au style de Metabase (fond bleu clair de l'original, Lato, cartes blanches, liseré bleu / violet), avec la syntaxe de chaque type (`where {{plan}}` / `where plan = {{plan}}`) et, au récapitulatif, deux petits widgets (liste à cases vs champ de saisie) qui illustrent la différence ; chaque incrustation de l'original devient une étape `window.etape()` à son instant mesuré (coupure franche → apparition douce de 0,4 s) ; plein cadre au montage par un zoom ×1,286 (840 px de fenêtre → 1 080).
+- **Remesure ciblée** par le même sous-agent Analyse (SendMessage) : le premier storyboard laissait 100 s d'actions à ±1 s ; la seconde passe a donné arrivée et clic séparés, le nom de la 2ᵉ question et les valeurs tapées.
+- **Messages de Metabase identiques à l'original** : « Une variable de texte dans cette carte ne peut être connectée qu'à un filtre de texte avec l'opérateur Est » (carte SQL sans variable) et « Une variable de date… avec l'option de date unique » : la démo garde tout son sens en 0.65.
+- **Enregistrement direct dans le tableau de bord** (0.65) à la place de « Save » + « Yes please! » + choix du tableau de bord : mêmes instants de saisie du nom et de « Sauvegarder ».
+- Voix : décalage max 0,10 s, une seule réplique accélérée (×1,08), aucune régénération.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v34 »)
+1. Panneau « référence des données » : `aside` à rôle implicite (`[role=complementary]` ne le trouve pas), croix hors de l'arbre d'accessibilité, ouverture tardive en prise réelle → deux prises perdues ; clic synthétique sur `.Icon-close` + surveillance en tâche de fond.
+2. Sélecteur « Champ à associer » ouvert tout seul et parfois vide (« Aucune table trouvée… ») → rechoisir le type de variable.
+3. Panneau des variables insensible à la molette → défilement du conteneur par script.
+4. 0.65 déconnecte les cartes quand l'opérateur d'un filtre de date change → reconnexion rapide.
+5. Base d'exemple SQLite : `cast(… as date)` et `date_trunc` → `date(…)`.
+6. Le storyboard notait une coupe à 24,5 s là où l'original clique « retour » puis le crayon (QA M1) : vérifier chaque « coupe » du storyboard sur l'original à 4 i/s.
+
+### Écarts connus de la vidéo livrée
+Pas de face cam (ni bulle, ni plein cadre : animation française à la place) ; noms FR des questions et tableaux de bord, colonnes et tables en anglais (`ACCOUNTS`, `PLAN`, `CREATED_AT`), collection « Examples » ; filtres « Texte » / « Date » en démo 1 (libellés par défaut de la 0.65, l'original : « Text » / « All Options »), renommés « Plan » / « Date de création » hors champ comme dans l'original ; reconnexions de cartes après « Mois et année » et « Date unique » (étapes en plus, rapides) ; `date(created_at)` au lieu de `cast(created_at as date)` (SQLite) ; date choisie 18 novembre 2026 (données décalées 2020-2031) ; « Affichage des 2,000 lignes premiers » (traduction Metabase) ; curseur flèche (et non texte) sur l'éditeur SQL ; cartes de tableau de bord en demi-largeur (taille par défaut de la 0.65).
