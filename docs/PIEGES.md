@@ -570,3 +570,25 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Ancres non monotones après `dragAt` | `dragAt` pose déjà `anchor(t + 1,05 + dur)` | l'ancre suivante doit être postérieure (ici `anchor(234.7)` et non 234,0) |
 | Zoom « auto » d'un passage d'édition qui coupe le début de l'expression | point fixe = curseur à droite de l'expression | point fixe explicite relevé dans `anchors.json` (position du curseur sur le champ du nom) : toute la fenêtre d'expression reste dans le champ |
 | Carte noire de fin (`montage.cartes`) invisible après l'écran de fin | `fin_logo` est composé par-dessus les cartes | `montage.fin_logo.noir: t` (composer.py, générique) : coupe au noir à t, par-dessus le logo |
+
+## Ajouts v44 (vidéo 054 « New in Metabase 59: Data studio », édition gratuite, Metabase 0.65.6.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Studio de données : « Couche sémantique », « Graphe de dépendances », « Explorateur de schéma », Python absents ou « Passer à Pro » | fonctions Pro (`token-features` à false) | page Pro réelle + illustration animée du contenu de l'original (page HTML filmée, bandeau « Illustration… (Metabase Pro) ») ; la voix dit « avec Metabase Pro » |
+| « Aucune connexion à une base de données compatible » dans « Transformation des données » | transformations : base inscriptible requise (pas la base d'exemple SQLite) | PostgreSQL frère (`dwpg`) + `PUT /api/setting/transforms-enabled {"value": true}` |
+| `POST /api/transform` → « Une table portant ce nom existe déjà » | la cible ne doit pas exister | renommer la table le temps de créer la transformation ; supprimer la table de la transformation créée pendant la prise au `--reset` |
+| Bouton du menu des applications introuvable (« Apps », grille) | `button "Paramètres"` en 0.65 FR | `getByRole('button', {name: 'Paramètres', exact: true})` ; menu : « Appli principale », « Studio de données » |
+| « Nouveau » des transformations introuvable | `button "Créer une transformation"` | idem ; items `menuitem` « Constructeur de requêtes », « Requête SQL », « Copie d'une question enregistrée » |
+| Onglet « Paramètres » d'une transformation : clic sur les paramètres du Studio | lien homonyme dans la barre latérale | viser `a[href*="/data-studio/transforms/"]` (ou `data-href` si les href sont retirés) |
+| Item « Question » du menu « Nouveau » introuvable par `/^Question/` | nom accessible « insight icon Question » | `/icon Question$/` |
+| Table créée pendant la prise en anglais dans le sélecteur (« Events Transformed ») | nom d'affichage par défaut | `PUT /api/table/:id {display_name}` dans la scène, juste après l'exécution (`page.request`) |
+| Clic sur le nom d'un champ (« Données connectées » > Champs) : édition du nom au lieu du panneau du champ | le nom est un `textbox` | cliquer sur la carte, à droite du nom |
+| Croix du panneau « Détails du champ » : clic sur « Fermer la barre latérale » | la croix est un lien, pas un bouton | position : x = largeur − 39, y = titre du panneau |
+| Barre latérale du Studio repliée (icônes seules) après une coupe vers une page de table | repli automatique à l'ouverture directe | après chaque chargement : `button /^Ouvrir la barre latérale/` cliqué s'il existe |
+| Bulle d'URL de Chrome sur les liens de la barre latérale du Studio | `href` | `MutationObserver` qui déplace `href` en `data-href` (navigation par le routeur, testée) ; un `<a>` sans `href` n'a plus le rôle « link » : viser par texte (`locator('a').filter({hasText})`) |
+| « Abonnement actif is true », « ID is not 99999 » (segment, filtres) | traduction 0.65 incomplète | correction à l'affichage (nœuds de texte, `MutationObserver`) |
+| Image figée d'une coupe déjà sur la page suivante (page blanche ou page animée sous un zoom d'interface) | l'image retenue à l'ancre peut être postérieure au `goto` | `anchor(a)` puis 250 ms avant le `goto` |
+| Ancres non monotones à une coupe dont l'attente ouvre un menu avec `clickAt` | `clickAt` pose ses ancres avant l'ancre de fin de coupe | dans l'attente d'une coupe, `moveTo` + `click()` natif, sans ancre |
+| Carte de fin filmée effacée 2,9 s avant la fin | `montage.fondu_fin` par défaut `[durée − 2,9, durée − 2,1]` | `fondu_fin` après la durée (ex. `[318, 319]`) |
+| Page animée plein cadre ×1080/849 : bandes de fond et coins de fenêtre sur les côtés | rapport 1429/849 ≠ 16/9 | zoom ×1920/largeur (×1,3436) : 22 px CSS rognés en haut et en bas, contenu à garder hors de ces marges |
+| Zooms simultanés à une coupe | `camera()` prend le premier zoom actif de la liste | zooms instantanés `[t, t, fin, fin, …]` aux coupes, triés par début |
