@@ -1,0 +1,116 @@
+{
+ "_doc": "Doublage FR (voix Clémence, sans sous-titres incrustés) de « New in Metabase 59: Transforms » (144,9 s), rejoué dans Metabase 0.65.6.2 édition libre en français. t = instant (s) dans la vidéo d'origine, rattaché à l'horodatage par mot de transcription_en.json ou à l'action à l'écran, jamais avant l'action annoncée (47,60 « table » après le clic sur events_transform ; 59,30 « see », la page « Voir comment tout se connecte » s'affiche ; 75,30 « create » au clic sur « Exécutions » ; 79,96 « tell » ; 97,65 au clic sur « Nouveau » ; 101,20 « returns »). Contrôle : longueur lue / 14 ≤ t suivant − t (dernière réplique : jusqu'à l'écran de fin, 139,4). Les « » marquent des libellés visibles à l'écran FR (glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les planches de travail/new-in-metabase-59-transforms/contexte/. Adaptations : aucun numéro ni nouveauté de version, aucun renvoi à la documentation ; « So here's the thing » fondu dans 4,72 « Le constat : » ; « 50 tables » → « des dizaines de tables » (carte animée) ; le DAG de l'original → « Graphe de dépendances » disponible avec Metabase Pro (page de présentation à l'écran) ; « job » → « exécution » et « tag » gardé tel quel (libellés de l'écran FR : « Exécutions », « Nouvelle exécution », « Ajouter des tags », « Tags à exécuter ») ; Python : absent du menu « Nouveau » de l'édition libre → « réservé à Metabase Pro et Enterprise » (badge de l'illustration) ; Metabot : « Relié à un modèle d'IA » (l'édition libre exige un modèle connecté), sans prétendre montrer l'éditeur réel. Prononciation : « Comptes - enrichis » lu « comptes enrichis », jours_ouvres_9h lu « jours ouvrés 9 h », DataFrame lu « data frame ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Aujourd'hui, je vous présente les transformations dans Metabase."
+  },
+  {
+   "t": 4.72,
+   "texte": "Le constat : vos données brutes ne sont jamais prêtes à l'emploi."
+  },
+  {
+   "t": 10.44,
+   "texte": "Tout est éparpillé sur des dizaines de tables, avec des manques et des incohérences."
+  },
+  {
+   "t": 16.48,
+   "texte": "D'habitude, un pipeline de données les nettoie et les façonne étape par étape, puis Metabase se branche sur le résultat."
+  },
+  {
+   "t": 25.8,
+   "texte": "Et maintenant, tout cela se fait aussi dans Metabase."
+  },
+  {
+   "t": 30.8,
+   "texte": "En pratique :"
+  },
+  {
+   "t": 31.86,
+   "texte": "je crée une nouvelle transformation avec une « Requête SQL »."
+  },
+  {
+   "t": 36.78,
+   "texte": "Je l'enregistre, je l'exécute : Metabase lance la requête et écrit le résultat dans une nouvelle table."
+  },
+  {
+   "t": 44.26,
+   "texte": "Et je peux même la rendre incrémentale."
+  },
+  {
+   "t": 47.6,
+   "texte": "La table s'ouvre comme n'importe quelle autre."
+  },
+  {
+   "t": 51.2,
+   "texte": "D'autres transformations reposent sur cette table, comme « Comptes - enrichis » : tout un pipeline de transformations.",
+   "texte_oral": "D'autres transformations reposent sur cette table, comme comptes enrichis : tout un pipeline de transformations."
+  },
+  {
+   "t": 59.3,
+   "texte": "Le « Graphe de dépendances » est réservé à Metabase Pro."
+  },
+  {
+   "t": 63.42,
+   "texte": "Bien sûr, un vrai pipeline doit tourner régulièrement."
+  },
+  {
+   "t": 67.7,
+   "texte": "Pour ça, j'ajoute un tag prédéfini, comme « quotidien »."
+  },
+  {
+   "t": 72.22,
+   "texte": "Ou bien mon propre tag : « jours_ouvres_9h ».",
+   "texte_oral": "Ou bien mon propre tag : jours ouvrés 9 h."
+  },
+  {
+   "t": 75.3,
+   "texte": "Puis je crée une exécution, avec une planification sur mesure,"
+  },
+  {
+   "t": 79.96,
+   "texte": "qui lancera toutes les transformations portant ce tag."
+  },
+  {
+   "t": 84.98,
+   "texte": "Metabase connaît les dépendances entre transformations, et les exécute dans le bon ordre."
+  },
+  {
+   "t": 92.96,
+   "texte": "Le SQL suffit souvent ; pour les cas complexes, il y a Python."
+  },
+  {
+   "t": 97.65,
+   "texte": "Python est réservé à Metabase Pro et Enterprise :"
+  },
+  {
+   "t": 101.2,
+   "texte": "le script renvoie un DataFrame pandas, que Metabase écrit en table dans votre base.",
+   "texte_oral": "le script renvoie un data frame pandas, que Metabase écrit en table dans votre base."
+  },
+  {
+   "t": 107.22,
+   "texte": "Et bien sûr, pas besoin de tout coder à la main."
+  },
+  {
+   "t": 111.26,
+   "texte": "Metabot, l'assistant IA, vous aide à écrire vos transformations."
+  },
+  {
+   "t": 116.02,
+   "texte": "Relié à un modèle d'IA, il génère le code que vous décrivez."
+  },
+  {
+   "t": 121.36,
+   "texte": "Puis vous l'affinez en discutant, jusqu'à obtenir le bon résultat."
+  },
+  {
+   "t": 126.24,
+   "texte": "Les transformations font partie du Studio de données, notre suite de gestion des données."
+  },
+  {
+   "t": 132.7,
+   "texte": "Il y a bien d'autres fonctions à découvrir : dites-nous ce que vous en pensez !"
+  }
+ ]
+}

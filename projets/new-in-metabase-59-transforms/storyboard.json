@@ -123,14 +123,104 @@
    "texte_en": "There is a ton more functionality there, so check out the docs and let us know what you think!"
   }
  ],
- "zooms": [],
- "centres_fenetre": [],
+ "zooms": [
+  [
+   29.6,
+   29.6,
+   30.88,
+   31.22,
+   2.16
+  ],
+  [
+   42.33,
+   42.73,
+   46.4,
+   46.85,
+   2.16
+  ],
+  [
+   54.17,
+   54.45,
+   56.9,
+   57.23,
+   2.16
+  ],
+  [
+   70.6,
+   70.95,
+   74.37,
+   74.67,
+   2.16
+  ],
+  [
+   86.7,
+   87.03,
+   91.5,
+   91.5,
+   2.16
+  ],
+  [
+   97.47,
+   97.95,
+   100.1,
+   100.45,
+   2.14
+  ],
+  [
+   112.52,
+   112.92,
+   117.72,
+   117.9,
+   2.16
+  ],
+  [
+   128.17,
+   128.6,
+   136.733,
+   136.733,
+   2.16
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.917,
+   -0.004
+  ],
+  [
+   0.289,
+   0.874
+  ],
+  [
+   0.189,
+   0.216
+  ],
+  [
+   0.421,
+   0.461
+  ],
+  [
+   0.315,
+   1.0
+  ],
+  [
+   0.923,
+   -0.002
+  ],
+  [
+   0.917,
+   0.0
+  ],
+  [
+   0.913,
+   -0.001
+  ]
+ ],
  "fondus": [],
  "fenetre_ref": [
-  0,
-  0,
-  1920,
-  948
+  250,
+  115,
+  1420,
+  850
  ],
  "changements_ecran": [
   0.4,
@@ -187,6 +277,1466 @@
   138.0,
   139.4
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t": 29.6,
+   "type": "survol",
+   "cible": "menu des applications ouvert (Main app coché) ; curseur main près de « Main app »",
+   "ecran": "Main app (Metabase, zoom Z1)",
+   "phrase": 6,
+   "note": "la démo commence menu déjà ouvert (coupe 29,6)"
+  },
+  {
+   "t": 30.1,
+   "type": "clic",
+   "cible": "Data studio (menu applications)",
+   "ecran": "Main app (Metabase, zoom Z1)",
+   "phrase": 6,
+   "t_clic": 30.45
+  },
+  {
+   "t": 30.65,
+   "type": "attente",
+   "cible": "page Data structure chargée ; curseur main sur l'en-tête « Published »",
+   "ecran": "Data structure (zoomé)",
+   "phrase": 6
+  },
+  {
+   "t": 31.45,
+   "type": "clic",
+   "cible": "Transforms (barre latérale)",
+   "ecran": "Data structure",
+   "phrase": 6,
+   "t_clic": 31.7
+  },
+  {
+   "t": 32.0,
+   "type": "survol",
+   "cible": "liste Transforms (lignes Page views… survolées 32,4-32,8)",
+   "ecran": "Transforms (liste)",
+   "phrase": 7
+  },
+  {
+   "t": 33.15,
+   "type": "clic",
+   "cible": "+ New (infobulle « Create a transform »)",
+   "ecran": "Transforms (liste)",
+   "phrase": 7,
+   "t_clic": 33.4
+  },
+  {
+   "t": 34.0,
+   "type": "clic",
+   "cible": "SQL query (menu : Query builder / SQL query / Python script / Copy of a saved question / Transform folder)",
+   "ecran": "Menu New",
+   "phrase": 7,
+   "t_clic": 34.5
+  },
+  {
+   "t": 34.8,
+   "type": "clic",
+   "cible": "éditeur SQL (clic dans l'éditeur)",
+   "ecran": "New transform (SQL)",
+   "phrase": 7,
+   "t_clic": 34.85
+  },
+  {
+   "t": 35.1,
+   "type": "saisie",
+   "cible": "éditeur SQL : requête de 15 lignes collée d'un coup (voir objets_existants.sql_events_transformed)",
+   "ecran": "New transform (SQL)",
+   "phrase": 7,
+   "note": "collage instantané entre 35,0 et 35,25 ; curseur flèche dans l'éditeur"
+  },
+  {
+   "t": 36.2,
+   "type": "clic",
+   "cible": "Save (bouton bleu en haut à droite)",
+   "ecran": "New transform (SQL)",
+   "phrase": 8,
+   "t_clic": 36.4
+  },
+  {
+   "t": 36.6,
+   "type": "attente",
+   "cible": "modale « Save your transform » (nom déjà « Events transformed », table events_transformed) ; coupe franche à 36,6",
+   "ecran": "Modale",
+   "phrase": 8
+  },
+  {
+   "t": 36.95,
+   "type": "clic",
+   "cible": "Save (modale, bouton bleu en bas à droite)",
+   "ecran": "Modale",
+   "phrase": 8,
+   "t_clic": 37.05,
+   "note": "coupe à 37,267 vers la page enregistrée"
+  },
+  {
+   "t": 38.0,
+   "type": "clic",
+   "cible": "onglet Run",
+   "ecran": "Transform « Events transformed » (Definition)",
+   "phrase": 8,
+   "t_clic": 38.35
+  },
+  {
+   "t": 39.35,
+   "type": "clic",
+   "cible": "Run now (bouton bleu)",
+   "ecran": "Run",
+   "phrase": 8,
+   "t_clic": 39.6,
+   "note": "39,75-40,1 : « Running… » spinner ; 40,2 : « Last ran a few seconds ago successfully » + pastille verte"
+  },
+  {
+   "t": 41.1,
+   "type": "clic",
+   "cible": "onglet Settings",
+   "ecran": "Run",
+   "phrase": 8,
+   "t_clic": 41.3
+  },
+  {
+   "t": 42.5,
+   "type": "survol",
+   "cible": "lien events_transform (Transform target > Our Wonderful Data Warehouse > public > events_transform)",
+   "ecran": "Settings (zoom Z2)",
+   "phrase": 8,
+   "note": "survol 42,5-43,5, curseur flèche"
+  },
+  {
+   "t": 44.0,
+   "type": "clic",
+   "cible": "interrupteur « Only process new and changed data » (activé)",
+   "ecran": "Settings (Z2)",
+   "phrase": 9,
+   "t_clic": 44.3,
+   "note": "panoramique léger 44,0-44,25 ; toast « Incremental transformation settings updated » 44,5 ; apparaît « Column to check for new values / Pick a column »"
+  },
+  {
+   "t": 45.2,
+   "type": "clic",
+   "cible": "même interrupteur (désactivé)",
+   "ecran": "Settings (Z2)",
+   "phrase": 9,
+   "t_clic": 45.4,
+   "note": "2e toast empilé ; sortie du zoom 46,4"
+  },
+  {
+   "t": 46.8,
+   "type": "survol",
+   "cible": "lien events_transform",
+   "ecran": "Settings",
+   "phrase": 10
+  },
+  {
+   "t": 47.3,
+   "type": "clic",
+   "cible": "lien events_transform (ouvre la table)",
+   "ecran": "Settings",
+   "phrase": 10,
+   "t_clic": 47.55,
+   "note": "chargement blanc 47,75 ; table 48,0"
+  },
+  {
+   "t": 48.0,
+   "type": "survol",
+   "cible": "lignes du tableau « Events Transform » (curseur main sur la colonne Acc Email, ligne ~11)",
+   "ecran": "Table Events Transform",
+   "phrase": 10,
+   "note": "survol 48,0-50,5"
+  },
+  {
+   "t": 50.8,
+   "type": "clic",
+   "cible": "pastille bas-gauche (retour Data studio / Transforms)",
+   "ecran": "Table Events Transform",
+   "phrase": 11,
+   "t_clic": 51.3
+  },
+  {
+   "t": 51.55,
+   "type": "survol",
+   "cible": "barre latérale > Transforms",
+   "ecran": "Transforms (liste)",
+   "phrase": 11
+  },
+  {
+   "t": 52.0,
+   "type": "clic",
+   "cible": "ligne « Accounts - enriched » (5e)",
+   "ecran": "Transforms (liste)",
+   "phrase": 11,
+   "t_clic": 52.6
+  },
+  {
+   "t": 53.0,
+   "type": "survol",
+   "cible": "code SQL (curseur main puis flèche, descend de la ligne 8 à la ligne 6)",
+   "ecran": "Accounts - enriched (Definition)",
+   "phrase": 11
+  },
+  {
+   "t": 54.25,
+   "type": "clic",
+   "cible": "double-clic sur « events_transform » (ligne 6) : le mot est sélectionné",
+   "ecran": "Accounts - enriched (zoom Z3)",
+   "phrase": 11,
+   "t_clic": 54.6,
+   "note": "curseur I (texte) ; sélection bleue visible dès 54,6 ; maintenue jusqu'à 57"
+  },
+  {
+   "t": 57.5,
+   "type": "survol",
+   "cible": "onglet Dependencies",
+   "ecran": "Accounts - enriched",
+   "phrase": 11
+  },
+  {
+   "t": 58.0,
+   "type": "clic",
+   "cible": "onglet Dependencies",
+   "ecran": "Accounts - enriched",
+   "phrase": 11,
+   "t_clic": 59.0,
+   "note": "la main reste sur l'onglet 58,0-59,3 (chargement) ; graphe visible à 59,4"
+  },
+  {
+   "t": 59.4,
+   "type": "attente",
+   "cible": "graphe de dépendances (Analytic Events, Accounts, Events transformed, Events Transform, Accounts - enriched)",
+   "ecran": "Dependencies",
+   "phrase": 11,
+   "note": "curseur immobile sur l'onglet puis invisible de 60,5 à 65,5 ; graphe statique ; rien n'est cliqué dessus"
+  },
+  {
+   "t": 66.5,
+   "type": "clic",
+   "cible": "onglet Run",
+   "ecran": "Dependencies",
+   "phrase": 12,
+   "t_clic": 67.2
+  },
+  {
+   "t": 68.4,
+   "type": "clic",
+   "cible": "champ « Add tags » (curseur I)",
+   "ecran": "Run (Accounts - enriched)",
+   "phrase": 13,
+   "t_clic": 68.8,
+   "note": "liste : daily, hourly, monthly, weekly (69,0)"
+  },
+  {
+   "t": 69.5,
+   "type": "survol",
+   "cible": "options daily / hourly (daily surligné 70,5-71,9)",
+   "ecran": "Run (Z4)",
+   "phrase": 13,
+   "note": "zoom Z4 à 70,6 ; curseur main sur l'option « daily » 70,7-71,0 puis « hourly »"
+  },
+  {
+   "t": 71.8,
+   "type": "saisie",
+   "cible": "champ Add tags : « weekday_9am » (tapé d'un coup entre 71,75 et 72,0)",
+   "ecran": "Run (Z4)",
+   "phrase": 14,
+   "note": "apparaît l'option « Create weekday_9am »"
+  },
+  {
+   "t": 72.5,
+   "type": "clic",
+   "cible": "option « Create weekday_9am »",
+   "ecran": "Run (Z4)",
+   "phrase": 14,
+   "t_clic": 73.05,
+   "note": "puce « weekday_9am × » à 73,25 ; la liste daily/hourly/monthly/weekly reste ouverte"
+  },
+  {
+   "t": 73.4,
+   "type": "survol",
+   "cible": "liste ouverte (curseur main sur « daily » 73,25-73,75 puis descend vers la gauche)",
+   "ecran": "Run (Z4)",
+   "phrase": 14,
+   "note": "sortie de zoom 74,37 ; toast « Transform tags updated » + « Undo » à 74,5"
+  },
+  {
+   "t": 75.2,
+   "type": "clic",
+   "cible": "Jobs (barre latérale, en bas)",
+   "ecran": "Run",
+   "phrase": 14,
+   "t_clic": 75.4
+  },
+  {
+   "t": 76.0,
+   "type": "clic",
+   "cible": "+ New (liste des jobs)",
+   "ecran": "Jobs (liste)",
+   "phrase": 14,
+   "t_clic": 76.3
+  },
+  {
+   "t": 77.1,
+   "type": "clic",
+   "cible": "titre « New job »",
+   "ecran": "New job",
+   "phrase": 14,
+   "t_clic": 77.3
+  },
+  {
+   "t": 77.5,
+   "type": "saisie",
+   "cible": "titre : « Weekday 9 am » (tapé d'un coup entre 77,5 et 77,75)",
+   "ecran": "New job",
+   "phrase": 14
+  },
+  {
+   "t": 77.9,
+   "type": "clic",
+   "cible": "menu de fréquence « daily »",
+   "ecran": "New job",
+   "phrase": 14,
+   "t_clic": 78.05,
+   "note": "options à 78,25 : hourly, daily, weekly, monthly, custom"
+  },
+  {
+   "t": 78.4,
+   "type": "clic",
+   "cible": "option « custom » (dernière)",
+   "ecran": "New job (liste fréquences)",
+   "phrase": 14,
+   "t_clic": 78.85,
+   "note": "curseur main descend jusqu'à la dernière option à 78,75"
+  },
+  {
+   "t": 79.2,
+   "type": "survol",
+   "cible": "champ cron (flèche, apparaît « 0 * * * ? »)",
+   "ecran": "New job (custom)",
+   "phrase": 14
+  },
+  {
+   "t": 79.7,
+   "type": "saisie",
+   "cible": "champ cron : « 0 9 * * MON-FRI » (remplace « 0 * * * ? » entre 79,75 et 80,0)",
+   "ecran": "New job (custom)",
+   "phrase": 14,
+   "note": "texte : « This job will run at 09:00 AM, Monday through Friday, GMT »"
+  },
+  {
+   "t": 80.4,
+   "type": "clic",
+   "cible": "champ « Add tags » (Tags to run)",
+   "ecran": "New job",
+   "phrase": 14,
+   "t_clic": 80.6,
+   "note": "liste : daily, hourly, monthly, weekday_9am, weekly (80,75)"
+  },
+  {
+   "t": 81.4,
+   "type": "clic",
+   "cible": "option « weekday_9am »",
+   "ecran": "New job",
+   "phrase": 14,
+   "t_clic": 82.1,
+   "note": "survol 81,4-82,0 ; puce « weekday_9am × » 82,25"
+  },
+  {
+   "t": 82.7,
+   "type": "survol",
+   "cible": "zone vide (la liste se ferme)",
+   "ecran": "New job",
+   "phrase": 14
+  },
+  {
+   "t": 84.4,
+   "type": "clic",
+   "cible": "Save (haut droite)",
+   "ecran": "New job",
+   "phrase": 15,
+   "t_clic": 85.15,
+   "note": "85,5 : écran de chargement ; 85,75 : job enregistré (Run now actif, table des transforms, toast « Job created »)"
+  },
+  {
+   "t": 86.7,
+   "type": "survol",
+   "cible": "zone « Transforms will be run in this order » (zoom Z5) ; curseur flèche autour de l'en-tête Transform / Target",
+   "ecran": "Job Weekday 9 am (Z5)",
+   "phrase": 15,
+   "note": "reste zoomé jusqu'à la coupe de 91,5 ; curseur à peine mobile"
+  },
+  {
+   "t": 97.4,
+   "type": "survol",
+   "cible": "+ New (infobulle « Create a transform »)",
+   "ecran": "Transforms (liste) (Z6)",
+   "phrase": 16,
+   "note": "1re image de la prise à 97,13 au repos ; zoom Z6 dès 97,47"
+  },
+  {
+   "t": 97.55,
+   "type": "clic",
+   "cible": "+ New",
+   "ecran": "Transforms (liste)",
+   "phrase": 16,
+   "t_clic": 97.65
+  },
+  {
+   "t": 98.4,
+   "type": "survol",
+   "cible": "menu New : SQL query puis Python script",
+   "ecran": "Menu New",
+   "phrase": 16
+  },
+  {
+   "t": 98.75,
+   "type": "clic",
+   "cible": "Python script",
+   "ecran": "Menu New",
+   "phrase": 16,
+   "t_clic": 99.1
+  },
+  {
+   "t": 99.25,
+   "type": "attente",
+   "cible": "éditeur Python (gabarit par défaut) ; curseur I dans l'éditeur",
+   "ecran": "New transform (Python)",
+   "phrase": 17,
+   "note": "sortie du zoom 100,1"
+  },
+  {
+   "t": 100.4,
+   "type": "saisie",
+   "cible": "éditeur : Ctrl/Cmd+A (tout le gabarit surligné bleu à 100,5) puis collage du script de 30 lignes à 100,7",
+   "ecran": "New transform (Python)",
+   "phrase": 17
+  },
+  {
+   "t": 103.85,
+   "type": "glisser",
+   "cible": "molette dans l'éditeur Python (défilement doux vers le bas de ≈ 8 lignes, 104,0-106,1 ; curseur flèche immobile dans le code)",
+   "ecran": "New transform (Python)",
+   "phrase": 17,
+   "note": "le curseur est resté fixe à ≈ (700,745)/1920 ; défilement continu"
+  },
+  {
+   "t": 111.25,
+   "type": "survol",
+   "cible": "haut-droite : icône Metabot",
+   "ecran": "New transform (SQL, Sample Database PG)",
+   "phrase": 19
+  },
+  {
+   "t": 112.55,
+   "type": "survol",
+   "cible": "icône Metabot (infobulle « Chat with Metabot (⌘+E) »)",
+   "ecran": "New transform (SQL) (zoom Z7)",
+   "phrase": 19,
+   "note": "main + infobulle 112,6-114,0"
+  },
+  {
+   "t": 113.9,
+   "type": "clic",
+   "cible": "icône Metabot",
+   "ecran": "New transform (SQL) (Z7)",
+   "phrase": 19,
+   "t_clic": 114.1,
+   "note": "panneau de chat visible à 114,25"
+  },
+  {
+   "t": 114.3,
+   "type": "survol",
+   "cible": "panneau de chat (curseur main qui descend dans le panneau)",
+   "ecran": "Chat Metabot",
+   "phrase": 19,
+   "note": "panoramique Z7 vers le bas-droit 115,35-115,95"
+  },
+  {
+   "t": 115.7,
+   "type": "clic",
+   "cible": "champ de saisie « How can I help? Type @ to mention items » (curseur I)",
+   "ecran": "Chat Metabot",
+   "phrase": 20,
+   "t_clic": 115.8
+  },
+  {
+   "t": 116.3,
+   "type": "saisie",
+   "cible": "chat : « write a sql transform that adds information about last activity from [Analytic Events] to [Accounts] » (deux mentions de tables avec icône, tapées/collées en 116,25-116,5)",
+   "ecran": "Chat Metabot (Z7)",
+   "phrase": 20
+  },
+  {
+   "t": 117.4,
+   "type": "saisie",
+   "cible": "Entrée : envoi (champ vidé à 117,5 ; bulle utilisateur à 117,75)",
+   "ecran": "Chat Metabot",
+   "phrase": 20,
+   "note": "sortie du zoom 117,72"
+  },
+  {
+   "t": 117.9,
+   "type": "attente",
+   "cible": "réponse Metabot en continu : « I'll help you create a SQL transform that enriches the Accounts table with last activity information from Analytic Events. Let me first gather the details about these tables to understand their structure. » puis « Perfect! I can see that the analytic_events table has an account_id field that links to the accounts table, and a timestamp field for when events occurred. I'll create a SQL transform that enriches accounts with their last activity information. » (118,0-119,2) ; carte « Accounts with Last Activity » [Revision] avec le SQL en vert ; texte « What It Does / Key Features »",
+   "ecran": "Chat Metabot",
+   "phrase": 20,
+   "note": "pastilles de chargement 3 points ; diff vert dans l'éditeur à 119,2 avec ✓ (vert), ✗ (rouge) et un 3e bouton à droite"
+  },
+  {
+   "t": 120.6,
+   "type": "survol",
+   "cible": "curseur main vers les boutons de validation du diff (✓ vert à droite de l'éditeur)",
+   "ecran": "Chat Metabot / éditeur",
+   "phrase": 21
+  },
+  {
+   "t": 121.3,
+   "type": "clic",
+   "cible": "bouton ✓ vert (accepter les changements ; infobulle 121,25)",
+   "ecran": "New transform (SQL)",
+   "phrase": 21,
+   "t_clic": 121.4,
+   "note": "le code remplace le placeholder (WITH last_activity AS … 19 lignes) ; Save devient bleu à 121,5"
+  },
+  {
+   "t": 122.4,
+   "type": "clic",
+   "cible": "champ du chat (curseur I)",
+   "ecran": "Chat Metabot",
+   "phrase": 21,
+   "t_clic": 122.5
+  },
+  {
+   "t": 122.7,
+   "type": "saisie",
+   "cible": "chat : « remove legacy accounts »",
+   "ecran": "Chat Metabot",
+   "phrase": 21,
+   "note": "envoi ≈ 123,1 ; la conversation précédente est remplacée : seule la nouvelle bulle reste en haut à droite"
+  },
+  {
+   "t": 123.3,
+   "type": "attente",
+   "cible": "réponse : « I'll update the transform to exclude legacy accounts from the results. » + 3 points ; petit diff dans l'éditeur à 124,5 (ligne ajoutée « WHERE a.legacy_plan = FALSE » en vert, boutons ✓ ✗)",
+   "ecran": "Chat Metabot",
+   "phrase": 21
+  },
+  {
+   "t": 125.3,
+   "type": "clic",
+   "cible": "bouton ✓ vert (infobulle à 125,5)",
+   "ecran": "New transform (SQL)",
+   "phrase": 21,
+   "t_clic": 125.55,
+   "note": "coupe sur la face cam à 125,77"
+  },
+  {
+   "t": 128.4,
+   "type": "clic",
+   "cible": "icône grille (menu des applications), zoom Z8",
+   "ecran": "Accueil Metabase (Main app)",
+   "phrase": 22,
+   "t_clic": 128.7,
+   "note": "menu ouvert à 128,75 : Admin / Main app / Data studio / Admin / Help / Sign out"
+  },
+  {
+   "t": 129.4,
+   "type": "survol",
+   "cible": "menu : Main app puis Data studio",
+   "ecran": "Menu applications",
+   "phrase": 22
+  },
+  {
+   "t": 130.0,
+   "type": "clic",
+   "cible": "Data studio",
+   "ecran": "Menu applications",
+   "phrase": 22,
+   "t_clic": 130.75,
+   "note": "survol 129,75-130,6 ; Data structure chargé à 130,8 ; zoom ×3,3 vers la barre latérale à 131,25-131,6"
+  },
+  {
+   "t": 132.1,
+   "type": "survol",
+   "cible": "barre latérale : Glossary -> Dependency graph",
+   "ecran": "Data structure (zoom Z8 ×3,3)",
+   "phrase": 23
+  },
+  {
+   "t": 133.2,
+   "type": "clic",
+   "cible": "Dependency graph",
+   "ecran": "Data structure",
+   "phrase": 23,
+   "t_clic": 133.9,
+   "note": "page du graphe (sélecteur : Accounts / Analytic Events / Browse all) à 134,0"
+  },
+  {
+   "t": 134.7,
+   "type": "clic",
+   "cible": "Dependency diagnostics",
+   "ecran": "Dependency graph",
+   "phrase": 23,
+   "t_clic": 135.1,
+   "note": "page : onglets « Broken dependencies » / « Unreferenced … », champ Search… à 135,25"
+  },
+  {
+   "t": 136.0,
+   "type": "survol",
+   "cible": "Transforms (barre latérale), main",
+   "ecran": "Dependency diagnostics",
+   "phrase": 23,
+   "note": "arrêt sur la face cam à 136,73 avant tout clic"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "note_instants": "Instants relevés à 4 i/s (±0,15 s, le filtre fps décale les planches de ≈+0,1 s) ; coupes, zooms et habillages mesurés à 30 i/s (±0,03 s). t = arrivée du curseur, t_clic = appui. Transcription Whisper : 'MetaBase 89' = Metabase 59, 'Metabit' = Metabot.",
+ "fps": 30,
+ "duree_video": 144.9,
+ "taille_video": [
+  1920,
+  1080
+ ],
+ "fenetre_ref_doc": "[x,y,w,h] px de l'original, fenêtre au repos (mesurée sur 9 images hors zoom, identique partout), ombre douce autour (~35 px, plus marquée vers le bas).",
+ "fenetre_coins_rayon": 7,
+ "fond": {
+  "couleur_hex": "#ECF5FA",
+  "rgb": [
+   236,
+   245,
+   250
+  ],
+  "doc": "fond uni autour de la fenêtre pendant toutes les démos"
+ },
+ "bulle_face_cam": {
+  "rect": [
+   1534,
+   717,
+   342,
+   336
+  ],
+  "rayon_coins": 55,
+  "doc": "vignette face cam en bas à droite, coins arrondis, par-dessus la fenêtre (chevauche son coin bas-droit). Présente à toutes les démos (29,6-91,5 ; 97,13-107,8 ; 111,17-125,77 ; 128,2-136,73), y compris pendant les zooms (elle reste fixe, non zoomée)."
+ },
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 29.6,
+   "type": "face_cam_plein_cadre",
+   "phrases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "habillage": [
+    "liste_tables",
+    "table_apercu",
+    "dag"
+   ]
+  },
+  {
+   "t0": 29.6,
+   "t1": 30.88,
+   "type": "demo_zoomee",
+   "phrases": [
+    6
+   ],
+   "zoom": "Z1",
+   "note": "démo commence déjà zoomée ×2,16 (coupe franche), menu des applications ouvert"
+  },
+  {
+   "t0": 30.88,
+   "t1": 42.33,
+   "type": "demo",
+   "phrases": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "t0": 42.33,
+   "t1": 46.85,
+   "type": "demo_zoomee",
+   "zoom": "Z2",
+   "phrases": [
+    8,
+    9
+   ]
+  },
+  {
+   "t0": 46.85,
+   "t1": 54.17,
+   "type": "demo",
+   "phrases": [
+    10,
+    11
+   ]
+  },
+  {
+   "t0": 54.17,
+   "t1": 57.23,
+   "type": "demo_zoomee",
+   "zoom": "Z3",
+   "phrases": [
+    11
+   ]
+  },
+  {
+   "t0": 57.23,
+   "t1": 70.6,
+   "type": "demo",
+   "phrases": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "t0": 70.6,
+   "t1": 74.67,
+   "type": "demo_zoomee",
+   "zoom": "Z4",
+   "phrases": [
+    13,
+    14
+   ]
+  },
+  {
+   "t0": 74.67,
+   "t1": 86.7,
+   "type": "demo",
+   "phrases": [
+    14
+   ]
+  },
+  {
+   "t0": 86.7,
+   "t1": 91.5,
+   "type": "demo_zoomee",
+   "zoom": "Z5",
+   "phrases": [
+    15
+   ]
+  },
+  {
+   "t0": 91.5,
+   "t1": 97.133,
+   "type": "face_cam_plein_cadre",
+   "phrases": [
+    15,
+    16
+   ]
+  },
+  {
+   "t0": 97.133,
+   "t1": 97.47,
+   "type": "demo",
+   "phrases": [
+    16
+   ]
+  },
+  {
+   "t0": 97.47,
+   "t1": 100.45,
+   "type": "demo_zoomee",
+   "zoom": "Z6",
+   "phrases": [
+    16,
+    17
+   ]
+  },
+  {
+   "t0": 100.45,
+   "t1": 107.8,
+   "type": "demo",
+   "phrases": [
+    17
+   ]
+  },
+  {
+   "t0": 107.8,
+   "t1": 111.167,
+   "type": "face_cam_plein_cadre",
+   "phrases": [
+    18
+   ]
+  },
+  {
+   "t0": 111.167,
+   "t1": 112.52,
+   "type": "demo",
+   "phrases": [
+    19
+   ]
+  },
+  {
+   "t0": 112.52,
+   "t1": 117.9,
+   "type": "demo_zoomee",
+   "zoom": "Z7",
+   "phrases": [
+    19,
+    20
+   ]
+  },
+  {
+   "t0": 117.9,
+   "t1": 125.767,
+   "type": "demo",
+   "phrases": [
+    20,
+    21
+   ]
+  },
+  {
+   "t0": 125.767,
+   "t1": 128.2,
+   "type": "face_cam_plein_cadre",
+   "phrases": []
+  },
+  {
+   "t0": 128.2,
+   "t1": 136.733,
+   "type": "demo_zoomee",
+   "zoom": "Z8",
+   "phrases": [
+    22,
+    23
+   ],
+   "note": "zoomé sur toute la durée (×2,16 puis ×3,3), jamais de retour au repos avant la coupe"
+  },
+  {
+   "t0": 136.733,
+   "t1": 139.4,
+   "type": "face_cam_plein_cadre",
+   "phrases": [
+    23
+   ]
+  },
+  {
+   "t0": 139.4,
+   "t1": 144.9,
+   "type": "ecran_fin",
+   "note": "noir 139,4-139,45 puis carte qui grandit du centre"
+  }
+ ],
+ "coupes": {
+  "doc": "toutes franches (aucun fondu : différence d'images > 110 sur 255 en 1 image), à 30 i/s",
+  "franches": [
+   29.6,
+   91.5,
+   97.133,
+   107.8,
+   111.167,
+   125.767,
+   128.2,
+   136.733,
+   139.4
+  ],
+  "sauts_dans_demo": [
+   {
+    "t": 36.6,
+    "doc": "coupe franche : écran d'édition -> modale 'Save your transform' déjà remplie (nom saisi hors champ)"
+   },
+   {
+    "t": 37.267,
+    "doc": "coupe franche : modale -> page du transform enregistré (attente de l'enregistrement coupée)"
+   }
+  ],
+  "fondus": []
+ },
+ "zooms_detail": [
+  {
+   "id": "Z1",
+   "zoom": [
+    29.6,
+    29.6,
+    30.88,
+    31.22,
+    2.16
+   ],
+   "point_fixe_px": [
+    1552,
+    112
+   ],
+   "centre_fenetre": [
+    0.917,
+    -0.004
+   ],
+   "doc": "coin haut-droit de la fenêtre ; déjà zoomé à la coupe de 29,6 ; sortie douce 0,34 s (flou de mouvement visible)"
+  },
+  {
+   "id": "Z2",
+   "zoom": [
+    42.33,
+    42.73,
+    46.4,
+    46.85,
+    2.16
+   ],
+   "point_fixe_px": [
+    661,
+    858
+   ],
+   "centre_fenetre": [
+    0.289,
+    0.874
+   ],
+   "doc": "entrée 0,40 s (facteur 1,11 à 42,37 -> 2,16 à ~42,73) ; point fixe bas-gauche de la fenêtre ; sortie 0,45 s",
+   "phases": [
+    [
+     42.73,
+     43.95,
+     0.289,
+     0.874,
+     2.16
+    ],
+    [
+     44.25,
+     46.4,
+     0.27,
+     0.951,
+     2.16
+    ]
+   ]
+  },
+  {
+   "id": "Z3",
+   "zoom": [
+    54.17,
+    54.45,
+    56.9,
+    57.23,
+    2.16
+   ],
+   "point_fixe_px": [
+    518,
+    299
+   ],
+   "centre_fenetre": [
+    0.189,
+    0.216
+   ],
+   "doc": "éditeur de code (début du SQL, ligne 6)"
+  },
+  {
+   "id": "Z4",
+   "zoom": [
+    70.6,
+    70.95,
+    74.37,
+    74.67,
+    2.16
+   ],
+   "point_fixe_px": [
+    848,
+    507
+   ],
+   "centre_fenetre": [
+    0.421,
+    0.461
+   ],
+   "doc": "champ des tags + liste déroulante"
+  },
+  {
+   "id": "Z5",
+   "zoom": [
+    86.7,
+    87.03,
+    91.5,
+    91.5,
+    2.16
+   ],
+   "point_fixe_px": [
+    698,
+    965
+   ],
+   "centre_fenetre": [
+    0.315,
+    1.0
+   ],
+   "doc": "bas de la fenêtre (tags à exécuter + table des transforms) ; reste zoomé jusqu'à la coupe de 91,5 (pas de sortie)"
+  },
+  {
+   "id": "Z6",
+   "zoom": [
+    97.47,
+    97.95,
+    100.1,
+    100.45,
+    2.14
+   ],
+   "point_fixe_px": [
+    1561,
+    113
+   ],
+   "centre_fenetre": [
+    0.923,
+    -0.002
+   ],
+   "doc": "coin haut-droit (bouton New + menu) ; reste zoomé à l'ouverture de l'éditeur Python (99,3), sort à 100,1"
+  },
+  {
+   "id": "Z7",
+   "zoom": [
+    112.52,
+    112.92,
+    117.72,
+    117.9,
+    2.16
+   ],
+   "point_fixe_px": [
+    1552,
+    115
+   ],
+   "centre_fenetre": [
+    0.917,
+    0.0
+   ],
+   "doc": "haut-droit (icône Metabot) puis panoramique vers le bas-droit (champ de saisie du chat) ; sortie très rapide 0,18 s",
+   "phases": [
+    [
+     112.92,
+     115.35,
+     0.917,
+     0.0,
+     2.16
+    ],
+    [
+     115.35,
+     115.95,
+     0.916,
+     1.001,
+     2.16
+    ]
+   ]
+  },
+  {
+   "id": "Z8",
+   "zoom": [
+    128.17,
+    128.6,
+    136.733,
+    136.733,
+    2.16
+   ],
+   "point_fixe_px": [
+    1547,
+    114
+   ],
+   "centre_fenetre": [
+    0.913,
+    -0.001
+   ],
+   "doc": "phase 1 : haut-droit de la fenêtre sur la page d'accueil (menu des applications) ; phase 2 dès 131,25 : plus fort (×3,3) sur la barre latérale gauche (Library, Data structure, Glossary, Dependency graph, Dependency diagnostics, Transforms) ; pas de sortie avant la coupe de 136,73",
+   "phases": [
+    [
+     128.6,
+     131.25,
+     0.913,
+     -0.001,
+     2.16
+    ],
+    [
+     131.25,
+     131.6,
+     0.07,
+     0.124,
+     3.3
+    ],
+    [
+     131.6,
+     136.733,
+     0.07,
+     0.124,
+     3.3
+    ]
+   ]
+  }
+ ],
+ "zooms_doc": "detecter_zooms.py : 0 zoom, fenetre_ref [0,0,1920,948] faux (face cam, fond uni) -> tout remesuré par SIFT (image de repos de la même page vs image zoomée, bulle masquée) puis bords affinés à 30 i/s. Facteur constant ×2,16 (sauf Z6 ×2,14 et Z8 phase 2 ×3,3). Point fixe : x'=f(x-P)+P. centres_fenetre = point fixe normalisé dans fenetre_ref (v=1,0 : bord bas, v=0 : bord haut). Courbe : entrée/sortie type ease-out ~0,35-0,45 s, quelques images floues (flou de mouvement) à l'entrée comme à la sortie.",
+ "habillage": [
+  {
+   "id": "liste_tables",
+   "type": "carte_incrustee_sur_face_cam",
+   "t0": 9.833,
+   "t1": 17.367,
+   "rect_px": [
+    1392,
+    61,
+    420,
+    353
+   ],
+   "apparition": "coupe franche à 9,833 (aucun fondu), disparition franche à 17,367 en même temps que le tableau du bas",
+   "forme": "carte blanche (#FFFFFF, ombre légère, coins ~3 px) contenant la liste du sélecteur de tables en 2 colonnes ; chaque entrée = tuile blanche à fine bordure gris très clair (#EEF0F2), icône de table bleue (#509EE3) + libellé gris-bleu foncé (#4C5773), ~11 px, hauteur de ligne ~43 px, 8 lignes visibles",
+   "animation": "le contenu DÉFILE vers le haut en continu de 9,83 à 17,37 (la carte reste fixe) : de « Application Fee / Application Fee Refund / Attribute / Au Becs Debit / Authorization / Balance Transaction / Bank Account / Card / Cardholder / Cash Balance / Cash Balance Transaction / Charge / Charge Payment Method Details / Coupon / Coupon Product / Credit Note … » (A→C à 10 s, reste jusqu'à 12,2 s : Credit Note Line Item / Credit Note Line Item Tax Rate / Customer / Customer Balance Transaction / Customer Discount / Customer Tax / Discount / Dispute) jusqu'à « Payment Intent / Payment Method / Payment Method Card / Payment Method Card Present / Payout / Payout Balance Transaction / Person / Phase / Phase Plan / Plan / Price / Price Currency Option / Product / Promotion Code / Quote / Quote Computed Upfront Line Item » à 16 s, ≈ 40 tables par 2 colonnes, défilement accéléré (≈ 85 px/s au début, plus vite ensuite). Noms de tables = base Stripe (anglais, à garder tels quels : ce sont des noms de données)",
+   "images": [
+    "travail/new-in-metabase-59-transforms/analyse/habillage/liste_haut_10.0.png",
+    "travail/new-in-metabase-59-transforms/analyse/habillage/liste_haut_12.0.png",
+    "travail/new-in-metabase-59-transforms/analyse/habillage/liste_haut_16.0.png"
+   ],
+   "phrases": [
+    3
+   ],
+   "texte_a_traduire": "aucun (noms de tables de données)"
+  },
+  {
+   "id": "table_apercu",
+   "type": "carte_incrustee_sur_face_cam",
+   "t0": 12.5,
+   "t1": 17.367,
+   "rect_px": [
+    1387,
+    504,
+    431,
+    348
+   ],
+   "apparition": "coupe franche à 12,5 ; disparition franche à 17,367",
+   "forme": "carte blanche (ombre légère) montrant un aperçu de tableau de données très dense : ~21 lignes visibles, texte 7-8 px gris foncé, en-têtes bleu clair (#509EE3, atténués), colonnes : Timestamp / Date Created Timestamp / Event / Event ID / Ced ID / Name Tracker / … puis plus loin Page Title / Page Referrer / Page Urlscheme / Page Urlhost / Page Urlport / Ref Urlscheme…",
+   "animation": "le tableau DÉFILE HORIZONTALEMENT vers la gauche de 12,5 à 17,0 (lignes fixes, colonnes qui passent : d'abord dates « Dec 31, 2025, 10:43 PM », « Jan 1, 2026, 4:47 AM », événements « page_view », identifiants uuid, « anon », « js-2.18.0 » ; puis titres de pages « Dashboard for Sales Teams | Metabase », « Events », « Work with data from your CSV files | Metabase », « Database users, roles, and privileges | Metabase Documentation »…, « https », « metabase.com », « 443 ») ; données d'événements web (Snowplow) en anglais, à garder",
+   "images": [
+    "travail/new-in-metabase-59-transforms/analyse/habillage/table_bas_12.6.png",
+    "travail/new-in-metabase-59-transforms/analyse/habillage/table_bas_14.0.png",
+    "travail/new-in-metabase-59-transforms/analyse/habillage/table_bas_16.9.png"
+   ],
+   "phrases": [
+    3,
+    4
+   ],
+   "texte_a_traduire": "aucun (données)"
+  },
+  {
+   "id": "dag",
+   "type": "schema_incruste_sur_face_cam",
+   "t0": 17.7,
+   "t1": 26.4,
+   "rect_px": [
+    1255,
+    45,
+    625,
+    260
+   ],
+   "apparition": "coupe franche à 17,70 (0,33 s après la disparition des cartes : fond face cam seul de 17,37 à 17,70) ; disparition franche à 26,40 ; face cam seule de 26,4 à 29,6",
+   "forme": "schéma de pipeline = DAG de 6 colonnes de boîtes reliées par des courbes de Bézier. 23 boîtes blanches (#F7F9FA, opacité ~0,95, coins ~3 px, ombre fine), taille 75×25 px ; en haut de chaque boîte un petit libellé de type en MAJUSCULES gris (#9AA4A8, ~4 px), dessous le nom en gras foncé (#222, ~6 px). Colonnes (x gauche px) : 1261 SOURCE, 1367 INGEST, 1472 STAGING, 1578 INTERMEDIATE, 1684 MART, 1790 OUTPUT ; largeur boîte 75, pas 105,7.",
+   "noeuds": [
+    {
+     "col": "SOURCE",
+     "nom": "events_raw",
+     "y": 54
+    },
+    {
+     "col": "SOURCE",
+     "nom": "users_db",
+     "y": 171
+    },
+    {
+     "col": "SOURCE",
+     "nom": "ext_api",
+     "y": 274,
+     "estompe": true
+    },
+    {
+     "col": "INGEST",
+     "nom": "queue_a",
+     "y": 63
+    },
+    {
+     "col": "INGEST",
+     "nom": "queue_b",
+     "y": 104
+    },
+    {
+     "col": "INGEST",
+     "nom": "stream_c",
+     "y": 147
+    },
+    {
+     "col": "INGEST",
+     "nom": "batch_d",
+     "y": 189
+    },
+    {
+     "col": "INGEST",
+     "nom": "webhook_e",
+     "y": 274,
+     "estompe": true
+    },
+    {
+     "col": "STAGING",
+     "nom": "stg_events",
+     "y": 75
+    },
+    {
+     "col": "STAGING",
+     "nom": "stg_users",
+     "y": 116
+    },
+    {
+     "col": "STAGING",
+     "nom": "stg_orders",
+     "y": 158
+    },
+    {
+     "col": "STAGING",
+     "nom": "stg_payments",
+     "y": 200
+    },
+    {
+     "col": "STAGING",
+     "nom": "stg_ext_attrs",
+     "y": 243,
+     "estompe": true
+    },
+    {
+     "col": "INTERMEDIATE",
+     "nom": "int_sessions",
+     "y": 96
+    },
+    {
+     "col": "INTERMEDIATE",
+     "nom": "int_clicks",
+     "y": 137
+    },
+    {
+     "col": "INTERMEDIATE",
+     "nom": "int_users_clean",
+     "y": 181
+    },
+    {
+     "col": "INTERMEDIATE",
+     "nom": "int_orders",
+     "y": 224,
+     "estompe": true
+    },
+    {
+     "col": "MART",
+     "nom": "mart_engagement",
+     "y": 96
+    },
+    {
+     "col": "MART",
+     "nom": "mart_users",
+     "y": 137
+    },
+    {
+     "col": "MART",
+     "nom": "mart_churn",
+     "y": 268,
+     "estompe": true
+    },
+    {
+     "col": "OUTPUT",
+     "nom": "warehouse",
+     "y": 96,
+     "bordure": "#2FC8A0",
+     "texte": "#1E8F6E"
+    },
+    {
+     "col": "OUTPUT",
+     "nom": "dashboard",
+     "y": 137,
+     "bordure": "#2FC8A0",
+     "texte": "#1E8F6E"
+    },
+    {
+     "col": "OUTPUT",
+     "nom": "reporting",
+     "y": 224,
+     "estompe": true
+    }
+   ],
+   "liens": "events_raw->queue_a, events_raw->queue_b ; queue_a->stg_events ; queue_b->stg_users ; users_db->stream_c, users_db->batch_d ; stream_c->stg_orders ; batch_d->stg_payments ; stg_events->int_sessions, stg_events->int_clicks ; stg_users->int_sessions ; stg_orders->int_clicks, stg_orders->int_users_clean ; stg_payments->int_users_clean ; int_sessions->mart_engagement->warehouse ; int_clicks->mart_users->dashboard. Groupe estompé (opacité ~0,5, liens en POINTILLÉS) : ext_api->webhook_e->stg_ext_attrs->int_orders ; stg_payments->int_orders (pointillé) ; int_orders->mart_churn->reporting. Liens gris clair (#C9D0D3, 1 px) avec pointe de flèche, courbes en S.",
+   "animation": "AUCUNE construction progressive : le schéma entier apparaît d'un coup à 17,70 et reste statique ; seules de très légères variations de luminosité (pulsation du groupe estompé, ±2 %) entre 20 et 26 s. Fond = face cam (pas de carte)",
+   "images": [
+    "travail/new-in-metabase-59-transforms/analyse/habillage/dag_crop_20.png",
+    "travail/new-in-metabase-59-transforms/analyse/habillage/dag_plein_20.png",
+    "travail/new-in-metabase-59-transforms/analyse/habillage/dag_cmp.png"
+   ],
+   "phrases": [
+    4
+   ],
+   "texte_a_traduire": "libellés de type SOURCE / INGEST / STAGING / INTERMEDIATE / MART / OUTPUT (anglais ; à franciser si la voix le justifie : SOURCE, INGESTION, STAGING, INTERMÉDIAIRE, MART, SORTIE) ; noms de nœuds = identifiants techniques, à garder"
+  }
+ ],
+ "face_cam_plein_cadre": {
+  "doc": "fond gris-bleu (#6B7B84 environ), femme casque + micro, sans retouche ; durée 0-29,6 s : voix off enchaînée (phrases 0-5) ; aucune carte de titre ni sous-titre incrusté dans l'original"
+ },
+ "ecran_fin": {
+  "t0": 139.4,
+  "t1": 144.9,
+  "description": "noir pur de 139,40 à 139,45 ; puis un rectangle bleu clair grandit depuis le centre (960,540) en 16:9 jusqu'au plein cadre (ease-out) : 139,47 (20 px) -> 139,63 (780×436) -> 139,80 (1630×916) -> plein cadre 140,13. Carte de fin YouTube : fond bleu ciel uni (#E0EFFB env.), un grand disque clair (#F0F9FE, centre ≈ (572,548), rayon ≈150) à gauche, deux rectangles clairs arrondis à droite (x 1176-1812 ; y 160-508 et 572-920) = emplacements de vidéos suggérées, 3 nuages bleu pâle (#C9E0F6 et #E4F2FD, coins haut-gauche, bas-gauche (x 100-450,y 900-1000), milieu-droit (x 1050-1150,y 580-700)), texte manuscrit bleu « Subscribe » (#4A90D9, écriture cursive type Caveat, ~44 px haut ≈ 40 px, centré ≈(592,780)) dessiné lettre à lettre de 140,3 à 141,5 puis petite flèche courbe vers le haut à droite du texte (≈(712,728)) tracée 141,2-141,7 ; statique jusqu'à la fin (144,9). Pas de logo Metabase, pas de fondu de sortie.",
+  "images": [
+   "travail/new-in-metabase-59-transforms/analyse/habillage/ecran_fin_144.png"
+  ],
+  "phrases": []
+ },
+ "objets_existants": {
+  "bases": [
+   "Our Wonderful Data Warehouse (base cible des transforms, schéma public)",
+   "Sample Database (liste « Data structure » ; en 2:00 le transform IA utilise « Sample Database PG »)"
+  ],
+  "tables_utilisees": {
+   "Analytic Events": "colonnes id, account_id, event, timestamp, page_url, button_label (utilisé par 2 transforms)",
+   "Accounts": "colonnes id, first_name, last_name, source, created_at, legacy_plan, active_subscription, seats, email (utilisé par 4 transforms, 1 segment, 1 mesure)",
+   "Invoices/events (Python)": "accounts_df, invoices_df (ACCOUNT_ID, PAYMENT, DATE_RECEIVED), events_df (ACCOUNT_ID, EVENT, TIMESTAMP)"
+  },
+  "transforms_avant_demo_1_(32 s)": [
+   {
+    "nom": "Event funnel",
+    "createur": "Admin Person",
+    "modifie": "March 1, 2026, 10:21 PM",
+    "table_cible": "event_funnel"
+   },
+   {
+    "nom": "Accounts - transformed",
+    "createur": "Admin Person",
+    "modifie": "March 4, 2026, 3:46 AM",
+    "table_cible": "accounts_clean"
+   },
+   {
+    "nom": "Page views",
+    "createur": "Admin Person",
+    "modifie": "March 4, 2026, 10:17 AM",
+    "table_cible": "events_clean"
+   },
+   {
+    "nom": "Account subscriptions - staging",
+    "createur": "Admin Person",
+    "modifie": "March 11, 2026, 6:17 PM",
+    "table_cible": "events_transformed_1"
+   },
+   {
+    "nom": "Accounts - enriched",
+    "createur": "Admin Person",
+    "modifie": "March 4, 2026, 11:33 AM",
+    "table_cible": "accounts_enriched"
+   }
+  ],
+  "transforms_liste_a_97_s": "même liste MAIS la 4e ligne est « Events transformed » (modifié March 4, 2026, 10:27 AM, cible events_transformed) : l'original a été monté à partir de deux prises ; à recréer : 5 transforms, dont « Events transformed » créé en direct à 35-37 s (puis 7 lignes si on garde les deux : choisir une liste cohérente de 5 à 6 lignes ; icône astérisque bleue devant chaque nom, colonnes Name / Owner / Last Modified / Output table, bouton « + New », champ Search…)",
+  "sql_events_transformed_(colle_a_35,1_s)": "SELECT\n  ae.id AS id,\n  ae.account_id AS account_id,\n  ae.event AS event,\n  ae.timestamp AS timestamp,\n  SPLIT_PART(ae.page_url, '/', 2) as page_path,\n  COALESCE(\n    SPLIT_PART(ae.page_url, '/', 2),\n    ae.button_label\n  ) AS target,\n  a.email AS acc_email\nFROM\n  analytic_events as ae join accounts as a on ae.account_id = a.id\nWHERE\n  a.legacy_plan = FALSE",
+  "modale_enregistrement": "« Save your transform » : Name « Events transformed » ; Schema « public » ; Table name « events_transformed » (devient « events_transform » dans la page Settings ensuite) ; Collection « Transforms » ; section « Incremental transformation » (case « Only process new and changed data » décochée) ; boutons Back / Save (bleu)",
+  "page_transform": "onglets Definition / Run / Settings / Dependencies ; Run : « This transform hasn't been run before. » + bouton « Run now » (bleu) ; après : « Last ran a few seconds ago successfully. See runs » + pastille verte « Ran successfully » ; « Run it on a schedule with tags » / « Jobs will run all transforms with their tags. » / champ « Add tags » ; Settings : Ownership/Owner « Admin Person », Transform target « Our Wonderful Data Warehouse > public > events_transform » + boutons « Change target » / « Edit this table's metadata », « Incremental transformation » avec interrupteur « Only process new and changed data » ; interrupteur activé -> « Column to check for new values / Pick the column that we should scan to determine which records are new or changed / Pick a column » ; toast noir « Incremental transformation settings updated » (apparaît 2 fois, empilés)",
+  "table_events_transform": "question de la table « Events Transform » (Our Wonderful Data Warehouse > Events Transform) : colonnes ID, Account ID, Event, Timestamp, Page Path, Target, Acc Email ; lignes ~20 visibles (ex. Account ID 63, Button Clicked, March 15, 2022, 12:16 AM, … , invite, … ; Page Viewed, home, play, login ; courriels « …@…example »), « Showing first 2,000 rows », boutons Filter / Summarize / Editor, pastille bas-gauche (retour Data studio)",
+  "sql_accounts_enriched": "WITH activity AS (\n  SELECT\n    max(timestamp) AS last_active_at,\n    account_id\n  FROM\n    events_transform\n  GROUP BY\n    account_id\n)\nSELECT\n  acct.id,\n  concat(acct.first_name, ' ', acct.last_name) AS acct_name,\n  activity.last_active_at,\n  CASE\n    WHEN acct.source IS NULL THEN 'Direct'\n    WHEN TRIM(acct.source) = '' THEN 'Direct'\n    ELSE INITCAP(acct.source)\n  END AS source_clean,\n  acct.created_at,\n  acct.legacy_plan,\n  acct.active_subscription,\n  acct.seats\nFROM\n  accounts AS acct\n  JOIN activity ON acct.id = activity.account_id   (25 lignes, bouton « Edit definition », en-tête de base « Our Wonderful Data Warehouse »)",
+  "graphe_dependances_(Dependencies,_59,5-67_s)": {
+   "noeuds": [
+    {
+     "nom": "Analytic Events",
+     "type": "Table",
+     "detail": "Used by 2 transforms",
+     "pos_px": [
+      300,
+      505
+     ]
+    },
+    {
+     "nom": "Accounts",
+     "type": "Table",
+     "detail": "Used by 4 transforms · 1 segment · 1 measure",
+     "pos_px": [
+      300,
+      610
+     ]
+    },
+    {
+     "nom": "Events transformed",
+     "type": "Transform",
+     "detail": "Generates 1 table",
+     "pos_px": [
+      520,
+      495
+     ]
+    },
+    {
+     "nom": "Events Transform",
+     "type": "Table",
+     "detail": "Used by 1 transform",
+     "pos_px": [
+      740,
+      495
+     ]
+    },
+    {
+     "nom": "Accounts - enriched",
+     "type": "Transform",
+     "detail": "Generates 1 table",
+     "pos_px": [
+      1030,
+      535
+     ]
+    }
+   ],
+   "liens": [
+    "Analytic Events -> Events transformed",
+    "Accounts -> Events transformed",
+    "Events transformed -> Events Transform",
+    "Events Transform -> Accounts - enriched",
+    "Accounts -> Accounts - enriched (courbe longue)"
+   ],
+   "style": "cartes blanches 3-4 px de coins, ombre douce, étiquette « Table » (icône bleue) ou « Transform » (astérisque jaune #F2C94C), titre en gras, « Used by » / « Generates » + pastille grise ; fond à points ; boutons zoom +/−/cadrage en bas-gauche ; loupe en haut-gauche ; pas de curseur visible de 60,5 à 65,5"
+  },
+  "tags": {
+   "integres": [
+    "daily",
+    "hourly",
+    "monthly",
+    "weekly"
+   ],
+   "cree_en_direct": "weekday_9am (« Create weekday_9am »)"
+  },
+  "jobs_existants": [
+   {
+    "nom": "Hourly job",
+    "dernier_run": "March 11, 2026, 7:00 PM"
+   },
+   {
+    "nom": "Daily job",
+    "dernier_run": "March 11, 2026, 12:00 AM"
+   },
+   {
+    "nom": "Weekly job",
+    "dernier_run": "March 9, 2026, 12:19 PM"
+   },
+   {
+    "nom": "Monthly job",
+    "dernier_run": null
+   }
+  ],
+  "job_cree": "« Weekday 9 am » : planification custom, cron « 0 9 * * MON-FRI » (texte : « This job will run at 09:00 AM, Monday through Friday, GMT »), tag weekday_9am ; page enregistrée : « Transforms will be run in this order » : Events transformed -> events_transform ; Accounts - enriched -> accounts_enriched ; toast noir « Job created » en bas-gauche",
+  "fenetre_job_nouveau": "« New job » : « Schedule / Configure when this job should run. » ; « Run [daily v] at [12:00 v] [AM|PM] GMT » (frequence : hourly, daily, weekly, monthly, custom) ; « This job hasn't been run before. » + « Run now » grisé ; « Tags to run / This job will run all transforms tagged with any of the tags you pick here. » + « Add tags » ; Cancel / Save",
+  "python_editeur": {
+   "gabarit_initial": "# Write your Python transformation script here\nimport common\nimport pandas as pd\n\ndef transform():\n    \"\"\"\n    Your transformation function.\n\n    Select tables above to add them as function parameters.\n\n    Returns:\n        DataFrame to write to the destination table\n    \"\"\"\n    # Your transformation logic here\n    return pd.DataFrame([{\"message\": \"Hello from Python transform!\"}])",
+   "panneau_gauche": "« Pick tables and alias them / Select data sources and provide aliases that can be referenced in your Python script » ; liste vide « Select a table… » / « Enter alias » ; lien « Add a table »",
+   "code_colle_(30_lignes,_100,7_s)": "# Write your Python transformation script here\nimport common\nimport pandas as pd\nimport numpy as np\nfrom datetime import datetime, timedelta\n\ndef transform(accounts_df, invoices_df, events_df):\n    \"\"\"\n    Calculate account health scores based on multiple factors:\n    - Payment consistency and recency\n    - User engagement from analytic events\n    - Account tenure and subscription status\n    - Plan type and seats\n    \"\"\"\n\n    # Calculate payment metrics per account\n    payment_metrics = invoices_df.groupby('ACCOUNT_ID').agg({\n        'PAYMENT': ['sum', 'mean', 'count'],\n        'DATE_RECEIVED': 'max'\n    }).reset_index()\n\n    payment_metrics.columns = ['ACCOUNT_ID', 'total_revenue', 'avg_payment', 'payment_count', 'last_payment_date']\n\n    # Calculate engagement metrics from events\n    engagement_metrics = events_df.groupby('ACCOUNT_ID').agg({\n        'EVENT': 'count',\n        'TIMESTAMP': 'max'\n    }).reset_index()\n\n    engagement_metrics.columns = ['ACCOUNT_ID', 'total_events', 'last_event_date']\n    ... (suite hors champ après la ligne 30 ; défile jusqu'à ≈106 s : le bas du code, non lisible, ne dépasse pas ~8 lignes de plus)",
+   "bas": "onglets « Results preview » / « Output » ; zone vide « To run your code, click on the Run button or type (⌘ + return) / Here's where your results will appear » ; bouton Run bleu rond (carré arrondi) à droite de l'éditeur"
+  },
+  "metabot_(Data_Studio_nouveau_transform_SQL)": {
+   "base": "Sample Database PG",
+   "editeur": "« SELECT * FROM TABLE_NAME » grisé en placeholder",
+   "icones_haut_droit": "icône Metabot (« Chat with Metabot (⌘+E) ») + icône grille ; barre d'outils éditeur : livre, {=}, {x}, {9}",
+   "panneau_chat": "en-tête « Metabot isn't perfect. Double-check results. » + icônes recommencer et fermer ; état vide « Let's transform your data together! » ; champ en bas « How can I help? Type @ to mention items »"
+  },
+  "accueil_application": "page d'accueil Metabase : barre « Search… », bouton « + New », icône grille, lien « Customize » ; pastilles de suggestion : « A look at Orders », « A summary of Analytic Events », « A glance at Products », « … Invoices » (coupée), « Some insights about Reviews », « Metabase tips » ; menu de l'icône grille : Admin (AP, admin@example.com), Main app (coche bleue), Data studio, Admin ; Help (›), Sign out",
+  "menu_new_transform": "« Create your transform with… » : Query builder, SQL query, Python script, Copy of a saved question, Transform folder",
+  "sidebar_data_studio": "logo, bouton réduire ; Library, Data structure, Glossary, Dependency graph, Dependency diagnostics, Transforms ; en bas : Set up git sync, Jobs, Runs",
+  "data_structure": "tableau « Name » avec cases à cocher : Our Wonderful Data Warehouse, Sample Database (chevrons) ; colonnes Owner / Rows / Published ; champ « Search tables » ; bouton filtre/info",
+  "dependency_graph_page": "sélecteur : Accounts, Analytic Events, Browse all (loupe)",
+  "dependency_diagnostics_page": "onglets « Broken dependencies » (sélectionné) et « Unreferenced … » ; champ « Search… » ; liste vide/chargement"
+ },
+ "corrections_transcription": {
+  "MetaBase 89": "Metabase 59",
+  "Metabit": "Metabot"
+ },
+ "difficultes": [
+  "detecter_zooms.py a échoué (0 zoom) -> mesures SIFT + 30 i/s",
+  "deux prises montées : liste des transforms différente à 32 s et à 97 s ; table events_transformed / events_transform",
+  "fenêtre sans bordure franche : rect mesuré [250,115,1420,850] (ombre non comprise)",
+  "Z8 : zoom ×3,3 mesuré avec peu d'appariements (n≈5-12) mais cohérent à 3 % près (largeur du libellé 'Data structure' : 82 -> 272 px)",
+  "Z1 et Z8 (pages du Main app) : point fixe estimé haut-droit ; facteur supposé 2,16 comme les autres"
+ ]
 }

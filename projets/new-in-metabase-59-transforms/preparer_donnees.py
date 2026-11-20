@@ -58,9 +58,14 @@ if '--reset' in sys.argv:
     for j in api('GET', '/transform-job'):
         if j['id'] not in set(ids.get('jobs', {}).values()) and not j.get('built_in_type'):
             api('DELETE', f"/transform-job/{j['id']}")
+    for t in api('GET', '/transform-tag'):
+        if t['id'] not in set(ids['tags'].values()):
+            api('DELETE', f"/transform-tag/{t['id']}")
     for c in api('GET', '/card?f=all'):
         if c.get('database_id') == ids['db']:
             api('DELETE', f"/card/{c['id']}")
+    psql("DROP TABLE IF EXISTS public.events_transform CASCADE")
+    api('POST', f"/database/{ids['db']}/sync_schema", {})
     print('reset ok'); sys.exit()
 
 # --------------------------------------------------------------------------------------------------- 1. export H2
@@ -116,8 +121,56 @@ api('PUT', f"/field/{champs[('analytic_events', 'account_id')]['id']}",
 api('PUT', f"/field/{champs[('accounts', 'email')]['id']}", {"semantic_type": "type/Email"})
 api('PUT', f"/field/{champs[('analytic_events', 'page_url')]['id']}", {"semantic_type": "type/URL"})
 
-# --------------------------------------------------------------------------------------------------- 4. transformations existantes
-TRANSFORMS = []   # rempli d'après le storyboard (objets_existants)
+# --------------------------------------------------------------------------------------------------- 4. étiquettes, propriétaire
+# étiquettes intégrées créées dans la langue du site au 1er démarrage, à moitié traduites (« daily », « toutes les heures ») :
+# renommées en français cohérent (l'original : daily / hourly / weekly / monthly)
+TAGS = {'hourly': 'toutes_les_heures', 'daily': 'quotidien', 'weekly': 'hebdomadaire', 'monthly': 'mensuel'}
+tags = {}
+for t in api('GET', '/transform-tag'):
+    if t.get('built_in_type') in TAGS and t['name'] != TAGS[t['built_in_type']]:
+        api('PUT', f"/transform-tag/{t['id']}", {"name": TAGS[t['built_in_type']]})
+    tags[t.get('built_in_type') or t['name']] = t['id']
+# propriétaire affiché « Admin Démo » (original : « Admin Person ») ; le compte neuf de la prise porte le même nom (config.json)
+api('PUT', '/user/1', {"first_name": "Admin", "last_name": "Démo"})
+
+# --------------------------------------------------------------------------------------------------- 5. transformations existantes
+# liste de l'original à 32 s (même ordre de création) ; noms traduits, tables cibles = identifiants de l'original
+SQL_ENRICHI = """WITH activity AS (
+  SELECT
+    max(timestamp) AS last_active_at,
+    account_id
+  FROM
+    events_transform
+  GROUP BY
+    account_id
+)
+SELECT
+  acct.id,
+  concat(acct.first_name, ' ', acct.last_name) AS acct_name,
+  activity.last_active_at,
+  CASE
+    WHEN acct.source IS NULL THEN 'Direct'
+    WHEN TRIM(acct.source) = '' THEN 'Direct'
+    ELSE INITCAP(acct.source)
+  END AS source_clean,
+  acct.created_at,
+  acct.legacy_plan,
+  acct.active_subscription,
+  acct.seats
+FROM
+  accounts AS acct
+  JOIN activity ON acct.id = activity.account_id"""
+TRANSFORMS = [
+    {"name": "Entonnoir d'événements", "table": "event_funnel", "tags": ['daily'], "executer": True,
+     "sql": "SELECT\n  event,\n  count(*) AS events,\n  count(DISTINCT account_id) AS accounts\nFROM\n  analytic_events\nGROUP BY\n  event"},
+    {"name": "Comptes - transformés", "table": "accounts_clean", "tags": ['daily'], "executer": True,
+     "sql": "SELECT\n  id,\n  lower(email) AS email,\n  initcap(first_name) AS first_name,\n  initcap(last_name) AS last_name,\n  plan,\n  seats,\n  created_at\nFROM\n  accounts\nWHERE\n  email IS NOT NULL"},
+    {"name": "Pages vues", "table": "events_clean", "tags": ['hourly'], "executer": True,
+     "sql": "SELECT\n  id,\n  account_id,\n  timestamp,\n  page_url\nFROM\n  analytic_events\nWHERE\n  event = 'Page Viewed'"},
+    {"name": "Abonnements des comptes - staging", "table": "account_subscriptions", "tags": ['weekly'], "executer": True,
+     "sql": "SELECT\n  id AS account_id,\n  plan,\n  active_subscription,\n  trial_converted,\n  trial_ends_at,\n  canceled_at\nFROM\n  accounts"},
+    {"name": "Comptes - enrichis", "table": "accounts_enriched", "tags": [], "executer": False, "sql": SQL_ENRICHI},
+]
 
 ids = {"db": db['id'], "tables": {t['name']: t['id'] for t in tables}, "transforms": {}, "jobs": {}}
 existants = {t['name']: t for t in api('GET', '/transform')}
@@ -126,9 +179,16 @@ for tr in TRANSFORMS:
     if not t:
         t = api('POST', '/transform', {"name": tr['name'], "source": {"type": "query", "query": {"database": db['id'], "type": "native",
                 "native": {"query": tr['sql']}}}, "target": {"type": "table", "schema": "public", "name": tr['table']},
-                "tag_ids": tr.get('tags', [])})
-        api('POST', f"/transform/{t['id']}/run", {})
+                "tag_ids": [tags[x] for x in tr['tags']]})
+        if tr['executer']:
+            api('POST', f"/transform/{t['id']}/run", {}); time.sleep(2)
     ids['transforms'][tr['name']] = t['id']
+# tâches intégrées déjà exécutées une fois (« Dernière exécution » remplie, comme l'original), sauf la mensuelle
+for j in api('GET', '/transform-job'):
+    ids['jobs'][j['name']] = j['id']
+    if j.get('built_in_type') in ('hourly', 'daily', 'weekly') and not j.get('last_run'):
+        api('POST', f"/transform-job/{j['id']}/run", {}); time.sleep(3)
+ids['tags'] = tags
 json.dump(ids, open(ids_path, 'w'), indent=1)
 api('POST', '/search/force-reindex', {})
 print('ok', json.dumps(ids)[:300])

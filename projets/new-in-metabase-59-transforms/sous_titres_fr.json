@@ -1,0 +1,165 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »). Une réplique longue est répartie sur plusieurs sous-titres, au prorata des caractères. Livraison doublée sans sous-titres incrustés : fichier fourni pour un usage optionnel (piste séparée).",
+ "sous_titres": [
+  [
+   0.0,
+   4.62,
+   "Aujourd'hui, je vous présente les\\Ntransformations dans Metabase."
+  ],
+  [
+   4.72,
+   9.92,
+   "Le constat : vos données brutes\\Nne sont jamais prêtes à l'emploi."
+  ],
+  [
+   10.44,
+   16.38,
+   "Tout est éparpillé sur des dizaines de\\Ntables, avec des manques et des incohérences."
+  ],
+  [
+   16.48,
+   22.52,
+   "D'habitude, un pipeline de données les\\Nnettoie et les façonne étape par étape,"
+  ],
+  [
+   22.52,
+   25.7,
+   "puis Metabase se branche sur le résultat."
+  ],
+  [
+   25.8,
+   30.04,
+   "Et maintenant, tout cela se\\Nfait aussi dans Metabase."
+  ],
+  [
+   30.8,
+   31.76,
+   "En pratique :"
+  ],
+  [
+   31.86,
+   36.42,
+   "je crée une nouvelle transformation\\Navec une « Requête SQL »."
+  ],
+  [
+   36.78,
+   39.02,
+   "Je l'enregistre, je l'exécute :"
+  ],
+  [
+   39.02,
+   44.16,
+   "Metabase lance la requête et écrit\\Nle résultat dans une nouvelle table."
+  ],
+  [
+   44.26,
+   47.38,
+   "Et je peux même la rendre incrémentale."
+  ],
+  [
+   47.6,
+   51.1,
+   "La table s'ouvre comme\\Nn'importe quelle autre."
+  ],
+  [
+   51.2,
+   56.74,
+   "D'autres transformations reposent sur\\Ncette table, comme « Comptes - enrichis » :"
+  ],
+  [
+   56.74,
+   59.2,
+   "tout un pipeline de transformations."
+  ],
+  [
+   59.3,
+   63.32,
+   "Le « Graphe de dépendances »\\Nest réservé à Metabase Pro."
+  ],
+  [
+   63.42,
+   67.6,
+   "Bien sûr, un vrai pipeline\\Ndoit tourner régulièrement."
+  ],
+  [
+   67.7,
+   71.86,
+   "Pour ça, j'ajoute un tag\\Nprédéfini, comme « quotidien »."
+  ],
+  [
+   72.22,
+   75.2,
+   "Ou bien mon propre tag :\\N« jours_ouvres_9h »."
+  ],
+  [
+   75.3,
+   79.86,
+   "Puis je crée une exécution, avec\\Nune planification sur mesure,"
+  ],
+  [
+   79.96,
+   84.28,
+   "qui lancera toutes les\\Ntransformations portant ce tag."
+  ],
+  [
+   84.98,
+   89.43,
+   "Metabase connaît les dépendances\\Nentre transformations,"
+  ],
+  [
+   89.43,
+   92.1,
+   "et les exécute dans le bon ordre."
+  ],
+  [
+   92.96,
+   97.55,
+   "Le SQL suffit souvent ; pour les\\Ncas complexes, il y a Python."
+  ],
+  [
+   97.65,
+   101.1,
+   "Python est réservé à\\NMetabase Pro et Enterprise :"
+  ],
+  [
+   101.2,
+   107.12,
+   "le script renvoie un DataFrame pandas, que\\NMetabase écrit en table dans votre base."
+  ],
+  [
+   107.22,
+   111.06,
+   "Et bien sûr, pas besoin\\Nde tout coder à la main."
+  ],
+  [
+   111.26,
+   115.92,
+   "Metabot, l'assistant IA, vous aide\\Nà écrire vos transformations."
+  ],
+  [
+   116.02,
+   120.82,
+   "Relié à un modèle d'IA, il génère\\Nle code que vous décrivez."
+  ],
+  [
+   121.36,
+   126.14,
+   "Puis vous l'affinez en discutant,\\Njusqu'à obtenir le bon résultat."
+  ],
+  [
+   126.24,
+   130.07,
+   "Les transformations font\\Npartie du Studio de données,"
+  ],
+  [
+   130.07,
+   132.6,
+   "notre suite de gestion des données."
+  ],
+  [
+   132.7,
+   139.02,
+   "Il y a bien d'autres fonctions à découvrir :\\Ndites-nous ce que vous en pensez !"
+  ]
+ ]
+}
