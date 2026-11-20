@@ -67,7 +67,8 @@ module.exports = (M) => {
   });
   /** bouton « Laissez Metabot le corriger » sous l'erreur SQL (fonction IA absente de l'original) : masqué */
   const sansMetabot = () => P().evaluate(() => new MutationObserver(() => document.querySelectorAll('button').forEach(b => {
-    if (/Metabot/.test(b.textContent) && b.closest('main')) b.style.visibility = 'hidden'; })).observe(document.body, { childList: true, subtree: true }));
+    if (/Metabot/.test(b.textContent) && b.closest('main')) b.style.visibility = 'hidden';
+    if (/Metabot/.test(b.getAttribute('aria-label') || '')) b.style.display = 'none'; })).observe(document.body, { childList: true, subtree: true }));
   /** question en lecture : en 0.65, un changement de filtre ne relance pas la requête (l'original 0.50, si) :
    *  exécution invisible au clavier (Ctrl+Entrée), puis attente du résultat */
   async function relancer(t) {
@@ -101,6 +102,14 @@ module.exports = (M) => {
     await dlg.first().waitFor({ timeout: 5000 });
     anchor(t + 0.2);
   }
+  /** lien sans bulle d'URL de Chrome : href retiré pendant l'approche, remis juste avant le clic (PIÈGES v23) */
+  async function cliquerLien(t, loc, dur) {
+    await loc.waitFor({ timeout: 15000 });
+    await loc.evaluate(e => { e.dataset.href = e.getAttribute('href'); e.removeAttribute('href'); });
+    await hoverAt(t - 0.05, loc, { dur: dur - 0.05 });
+    await loc.evaluate(e => e.setAttribute('href', e.dataset.href));
+    await clickAt(t, loc, { dur: 0.05 });
+  }
   /** widget de paramètre de la barre (au-dessus de l'éditeur ou de la question) */
   const widget = (nom) => P().locator('[data-testid="parameter-widget"], [data-testid="parameter-value-widget-target"]').filter({ hasText: nom }).filter({ visible: true }).first();
   const pop = () => P().locator('[data-testid="parameter-value-dropdown"], [role=dialog], [data-position]').filter({ visible: true }).last();
@@ -115,7 +124,7 @@ module.exports = (M) => {
       // compte neuf : la barre latérale est fermée ; question avec filtres, menu « Catégorie de produit » ouvert, Gizmo coché
       await page.goto(M.cfg.base + `/question/${ids.q_filtres}`);
       await widget('Catégorie de produit').waitFor({ timeout: 30000 });
-      await masquerRevision();
+      await masquerRevision(); await sansMetabot();
       await page.getByText(/^Affichage de \d+ lignes$/).waitFor({ timeout: 20000 });
       if (await vis(page.getByRole('link', { name: /Accueil/ }))) { await page.mouse.click(800, 600); await page.keyboard.press('['); }
       await widget('Catégorie de produit').click();
@@ -155,7 +164,7 @@ module.exports = (M) => {
     async exemple() {
       const page = P();
       // coupe 45,4 : « Exemple SQL - Produits créés par semaine » avec l'éditeur ouvert
-      const [a, b] = grille(45.4);
+      const [a, b] = grille(46.07);
       await at(a); anchor(a);
       await page.goto(M.cfg.base + `/question/${ids.q_base}`);
       await masquerRevision();
@@ -178,11 +187,15 @@ module.exports = (M) => {
       await page.keyboard.press('Enter');
       // ligne 6 sans retrait (comme l'original : WHERE aligné sur FROM)
       for (let i = 0; i < 4 && /\n +\n$/.test((await sql()).split('GROUP BY')[0]); i++) await page.keyboard.press('Backspace');
-      await taper(65.4, 70.4, "WHERE category = 'Gizmo");
+      await taper(65.4, 66.3, 'WHERE ');
+      await taper(66.4, 67.3, 'category');
+      await taper(67.6, 68.0, ' = ');
+      await taper(68.4, 70.0, "'Gizmo");
       await page.keyboard.press('End');
       await shot('where_gizmo');
       log('SQL :', JSON.stringify(await sql()));
       await lancer(71.9); await shot('resultat_gizmo');
+      await hoverAt(72.9, null, { xy: { x: 900, y: 250 }, dur: 0.5 });   // pas d'infobulle « Exécuter la requête » (QA)
       const p = await posTexte("'Gizmo'", 0.5);
       await hoverAt(89.3, null, { xy: { x: p.x + 20, y: p.y + 30 }, dur: 2.0 });
     },
@@ -220,21 +233,23 @@ module.exports = (M) => {
       await clickAt(136.2, page.getByRole('option', { name: 'Filtre de champ' }), { dur: 0.5 }); await shot('filtre_champ');
       const choisir = panneau().getByText(/^Sélectionner(…|\.\.\.)$/).filter({ visible: true }).first();
       await ouvrirChamp(138.6, choisir, 0.9); await shot('tables');
-      await clickAt(140.1, page.getByText('Products', { exact: true }).filter({ visible: true }).last(), { dur: 0.7 }); await shot('champs');
-      await hoverAt(141.4, page.getByText('Vendor', { exact: true }).filter({ visible: true }).last(), { dur: 0.6 });
+      await clickAt(140.9, page.getByText('Products', { exact: true }).filter({ visible: true }).last(), { dur: 0.7 }); await shot('champs');
+      await hoverAt(141.6, page.getByText('Vendor', { exact: true }).filter({ visible: true }).last(), { dur: 0.4 });
       await clickAt(142.3, page.getByText('Category', { exact: true }).filter({ visible: true }).last(), { dur: 0.4 }); await shot('category');
       await hoverAt(143.2, panneau().getByText('category_filter', { exact: true }).first(), { dur: 0.7 });
       // widget devenu liste : Gizmo
-      await clickAt(147.4, widget('Category Filter'), { dur: 1.2 }); await shot('liste_valeurs');
+      await clickAt(148.2, widget('Category Filter'), { dur: 1.2 }); await shot('liste_valeurs');
       await hoverAt(149.7, caseValeur('Doohickey'), { dur: 0.8 });
       await clickAt(150.7, caseValeur('Gizmo'), { dur: 0.4 });
       const ajouter = () => page.getByRole('button', { name: /^(Ajouter un filtre|Mettre à jour le filtre)$/ }).filter({ visible: true }).last();
       await clickAt(151.4, ajouter(), { dur: 0.4 });
       await lancer(152.5); await shot('gizmo');
+      await hoverAt(153.5, null, { xy: { x: 900, y: 250 }, dur: 0.5 });
       await clickAt(156.8, widget('Gizmo'), { dur: 0.9 });
       await clickAt(157.9, caseValeur('Gadget'), { dur: 0.6 });
       await clickAt(159.5, ajouter(), { dur: 0.7 }); await shot('gizmo_gadget');
       await lancer(160.8);
+      await hoverAt(161.8, null, { xy: { x: 900, y: 250 }, dur: 0.5 });
       const croix = widget('Category Filter').or(widget('Gizmo')).getByRole('button').or(widget('Gizmo').locator('.Icon-close')).filter({ visible: true }).last();
       await clickAt(164.4, croix, { dur: 0.9 }); await shot('vide');
       await lancer(166.4);
@@ -251,6 +266,7 @@ module.exports = (M) => {
       await taper(180.6, 182.8, 'category=');
       log('SQL :', JSON.stringify(await sql()));
       await lancer(186.4); await shot('erreur');
+      await hoverAt(187.4, null, { xy: { x: 1000, y: 600 }, dur: 0.5 });
       // correction : sélection de « category= », suppression
       const d = await posTexte('category=', 0), f = await posTexte('category=', 1);
       await hoverAt(202.9, null, { xy: d, dur: 1.2 });
@@ -289,6 +305,16 @@ module.exports = (M) => {
       await clickAt(250.0, widget('Date Filter'), { dur: 1.4 }); await shot('widget_date');
       await clickAt(259.7, null, { xy: { x: 700, y: 330 }, dur: 0.6 });
       const tw = bloc('date_filter').getByText('Type de widget de filtre').locator('xpath=following::input[1]');
+      // le champ est sous le bas du panneau : défilement doux avant le zoom 16 (QA : sinon hors champ jusqu'au clic)
+      await at(262.0); anchor(262.0);
+      await tw.evaluate(async (e, d) => {
+        let sc = e.parentElement; while (sc && !(sc.scrollHeight > sc.clientHeight + 5 && /(auto|scroll)/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+        if (!sc) return; const r = e.getBoundingClientRect(), rs = sc.getBoundingClientRect();
+        const dy = (r.top + r.height / 2) - (rs.top + rs.height * 0.5); const y0 = sc.scrollTop, t0 = performance.now();
+        sc.style.scrollBehavior = 'auto';
+        await new Promise(f => { const k = n => { const p = Math.min(1, (n - t0) / d); sc.scrollTop = y0 + dy * (p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); p < 1 ? requestAnimationFrame(k) : f(); }; requestAnimationFrame(k); });
+      }, M.DEBUG ? 50 : 800);
+      anchor(262.8);
       await hoverAt(267.5, tw, { dur: 1.5 });
       await hoverAt(269.5, bloc('date_filter').getByText('Libellé du widget de filtre').first(), { dur: 1.0 });
       await hoverAt(272.5, tw, { dur: 1.0 });
@@ -334,7 +360,7 @@ module.exports = (M) => {
       await hoverAt(340.5, page.getByText(/^12 derniers mois$/).filter({ visible: true }).last(), { dur: 0.8 });
       await hoverAt(341.0, page.getByText(/^3 derniers mois$/).filter({ visible: true }).last(), { dur: 0.3 });
       await clickAt(341.5, page.getByText(/^3 derniers mois$/).filter({ visible: true }).last(), { dur: 0.2 }); await shot('defaut_3mois');
-      await hoverAt(343.0, widget('Date Filter'), { dur: 1.2 });
+      await hoverAt(343.0, widget('Date Filter'), { dur: 1.2, ox: 0.15 });
       await lancer(345.8);
     },
 
@@ -358,15 +384,19 @@ module.exports = (M) => {
       // 0.65 : notification « Enregistré · Ajouter ceci à un tableau de bord » au lieu de la fenêtre « Saved! Add this to a
       // dashboard? » de l'original ; sa croix tient lieu de « Not now »
       const fermerToast = page.getByRole('status').filter({ hasText: 'Enregistré' }).getByRole('img', { name: 'close icon' });
-      if (await fermerToast.isVisible({ timeout: 4000 }).catch(() => false)) await clickAt(357.9, fermerToast, { dur: 0.6 });
+      if (await fermerToast.waitFor({ timeout: 4000 }).then(() => true).catch(() => false)) {
+        await clickAt(357.9, fermerToast, { dur: 0.6 });
+        await fermerToast.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+      }
       await shot('enregistre');
-      await clickAt(358.4, page.getByRole('link', { name: /Nos analyses/ }).or(page.getByText('Nos analyses', { exact: true })).filter({ visible: true }).first(), { dur: 0.5 });
+      await cliquerLien(358.4, page.locator('a').filter({ hasText: /^Nos analyses$/ }).filter({ visible: true }).first(), 0.5);
       const ligne = page.getByRole('link', { name: 'Valeurs par défaut', exact: true }).or(page.getByText('Valeurs par défaut', { exact: true })).filter({ visible: true }).first();
       await ligne.waitFor({ timeout: 15000 }); anchor(358.9); await shot('collection');
-      await clickAt(360.1, ligne, { dur: 0.9 });
-      await masquerRevision();
+      await cliquerLien(360.1, page.locator('a').filter({ hasText: /^Valeurs par défaut$/ }).filter({ visible: true }).first(), 0.9);
+      await masquerRevision(); await sansMetabot();
       await page.getByText(/^Affichage de \d+ lignes$/).waitFor({ timeout: 20000 }); anchor(360.6);
-      await hoverAt(361.2, widget('Date Filter'), { dur: 0.6 }); await shot('question_finale');
+      await hoverAt(361.2, widget('Date Filter'), { dur: 0.6, ox: 0.12 }); await shot('question_finale');
+      await hoverAt(365.4, null, { xy: { x: 820, y: 300 }, dur: 0.5 });
       await at(413.5); anchor(413.5);
     },
   };

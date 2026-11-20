@@ -1,5 +1,5 @@
 {
- "_doc": "Doublage FR (voix féminine, vouvoiement) de « Field filters: smart filters for SQL questions » (418 s), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, sauf : phrases 13-14 regroupées (t 99,52) ; phrase 54 découpée (2e moitié à 358,4, clic sur « Nos analyses ») ; phrases 55-56 regroupées (366,28) ; phrases 59-60 regroupées (390,52) ; phrases 61-62 regroupées (397,46). La voix suit l'écran FR : questions « Question SQL avec filtres - Nombre de produits créés par semaine » et « Exemple SQL - Produits créés par semaine », panneau « Variables et paramètres », type de widget « Toutes les options » (au lieu de « Date Filter » dans l'original), erreur PostgreSQL décrite sans citer le message, question enregistrée « Valeurs par défaut » dans « Nos analyses », année en cours 2026. La phrase « they don't work with table aliases » est retirée (fausse ici : le panneau propose « Alias de table et de champ ») ; « in the next video » reformulé sans promesse. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; texte_oral = texte lu par la synthèse (noms SQL, WHERE, Gizmo, chiffres). Écrit en voyant les planches de travail/field-filters-smart-filters-for-sql-questions/contexte/.",
+ "_doc": "Doublage FR (voix féminine, vouvoiement) de « Field filters: smart filters for SQL questions » (418 s), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, sauf : phrases 13-14 regroupées (t 99,52) ; phrase 54 découpée (2e moitié à 358,4, clic sur « Nos analyses ») ; phrases 55-56 regroupées (366,28) ; phrases 59-60 regroupées (390,52) ; phrases 61-62 regroupées (397,46). La voix suit l'écran FR : questions « Question SQL avec filtres - Nombre de produits créés par semaine » et « Exemple SQL - Produits créés par semaine », panneau « Variables et paramètres », type de widget « Toutes les options » (au lieu de « Date Filter » dans l'original), erreur PostgreSQL décrite sans citer le message, question enregistrée « Valeurs par défaut » dans « Nos analyses », année en cours 2026. La phrase « they don't work with table aliases » est retirée (fausse ici : le panneau propose « Alias de table et de champ ») ; « in the next video » reformulé sans promesse. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; texte_oral = texte lu par la synthèse (noms SQL, WHERE, Gizmo, chiffres). Écrit en voyant les planches de travail/field-filters-smart-filters-for-sql-questions/contexte/. Après QA : répliques 9 et 26 découpées dans leur clip (silences), 3 répliques décalées ; aucun crédit.",
  "repliques": [
   {
    "t": 0.0,
@@ -36,8 +36,16 @@
   },
   {
    "t": 59.78,
-   "texte": "Pour ne garder qu'une catégorie, je peux écrire WHERE category = 'Gizmo', puis exécuter la requête.",
-   "texte_oral": "Pour ne garder qu'une catégorie, je peux écrire : ouère category égale Guizmo, puis exécuter la requête."
+   "texte": "Pour ne garder qu'une catégorie, je peux écrire :"
+  },
+  {
+   "t": 65.4,
+   "texte": "WHERE category = 'Gizmo',",
+   "texte_oral": "ouère category égale Guizmo,"
+  },
+  {
+   "t": 70.9,
+   "texte": "puis exécuter la requête."
   },
   {
    "t": 73.64,
@@ -48,7 +56,7 @@
    "texte": "Metabase a donc une syntaxe spéciale pour les filtres en SQL."
   },
   {
-   "t": 89.72,
+   "t": 91.6,
    "texte": "Au lieu d'écrire la catégorie en dur, je tape des doubles accolades, {{ }}, et un nom : category_filter.",
    "texte_oral": "Au lieu d'écrire la catégorie en dur, je tape des doubles accolades, et un nom : category underscore filter."
   },
@@ -107,7 +115,11 @@
   },
   {
    "t": 156.82,
-   "texte": "Je peux aussi cocher Gadget, « Mettre à jour le filtre », exécuter… ou tout retirer, exécuter, et retrouver toutes les catégories."
+   "texte": "Je peux aussi cocher Gadget, « Mettre à jour le filtre », exécuter…"
+  },
+  {
+   "t": 164.2,
+   "texte": "ou tout retirer, exécuter, et retrouver toutes les catégories."
   },
   {
    "t": 172.04,
@@ -154,7 +166,7 @@
    "texte": "Un autre champ de saisie apparaît, et dans le panneau, une deuxième variable."
   },
   {
-   "t": 240.18,
+   "t": 240.9,
    "texte": "Je choisis encore « Filtre de champ », avec « Products », « Created At » comme source.",
    "texte_oral": "Je choisis encore Filtre de champ, avec Products, Created At, comme source."
   },
@@ -209,7 +221,7 @@
    "texte": "Je voudrais peut-être montrer par défaut les trois derniers mois, tout en laissant mes utilisateurs réduire ou élargir la période."
   },
   {
-   "t": 333.72,
+   "t": 335.5,
    "texte": "Dans le panneau, sous « Valeur par défaut du widget de filtre », je choisis « 3 derniers mois ».",
    "texte_oral": "Dans le panneau, sous Valeur par défaut du widget de filtre, je choisis trois derniers mois."
   },
