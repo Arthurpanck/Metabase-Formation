@@ -1,0 +1,258 @@
+{
+ "_doc": "Doublage FR (voix féminine, vouvoiement) de « Field filters: smart filters for SQL questions » (418 s), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, sauf : phrases 13-14 regroupées (t 99,52) ; phrase 54 découpée (2e moitié à 358,4, clic sur « Nos analyses ») ; phrases 55-56 regroupées (366,28) ; phrases 59-60 regroupées (390,52) ; phrases 61-62 regroupées (397,46). La voix suit l'écran FR : questions « Question SQL avec filtres - Nombre de produits créés par semaine » et « Exemple SQL - Produits créés par semaine », panneau « Variables et paramètres », type de widget « Toutes les options » (au lieu de « Date Filter » dans l'original), erreur PostgreSQL décrite sans citer le message, question enregistrée « Valeurs par défaut » dans « Nos analyses », année en cours 2026. La phrase « they don't work with table aliases » est retirée (fausse ici : le panneau propose « Alias de table et de champ ») ; « in the next video » reformulé sans promesse. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; texte_oral = texte lu par la synthèse (noms SQL, WHERE, Gizmo, chiffres). Écrit en voyant les planches de travail/field-filters-smart-filters-for-sql-questions/contexte/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour à tous ! Voyons les filtres de champ : des filtres intelligents, qui connaissent vos données, pour vos questions SQL."
+  },
+  {
+   "t": 9.6,
+   "texte": "Une question SQL filtrée par « Catégorie de produit »."
+  },
+  {
+   "t": 13.98,
+   "texte": "Le menu ne liste que les catégories présentes dans la table. Et pour la date, « Plage de dates » propose des choix pratiques pour limiter la période."
+  },
+  {
+   "t": 26.58,
+   "texte": "Deux filtres de champ."
+  },
+  {
+   "t": 28.7,
+   "texte": "C'est d'ailleurs ce type de filtre qu'il faut pour relier une question SQL à des filtres de tableau de bord."
+  },
+  {
+   "t": 38.7,
+   "texte": "Dans le constructeur de requêtes, ils sont automatiques."
+  },
+  {
+   "t": 43.6,
+   "texte": "Mais prenons une question SQL : celle-ci compte les produits créés chaque semaine, dans la base « Sample Database ».",
+   "texte_oral": "Mais prenons une question SQL : celle-ci compte les produits créés chaque semaine, dans la base Sample Database."
+  },
+  {
+   "t": 54.16,
+   "texte": "Elle est livrée avec Metabase : vous pouvez reproduire la démo."
+  },
+  {
+   "t": 59.78,
+   "texte": "Pour ne garder qu'une catégorie, je peux écrire WHERE category = 'Gizmo', puis exécuter la requête.",
+   "texte_oral": "Pour ne garder qu'une catégorie, je peux écrire : ouère category égale Guizmo, puis exécuter la requête."
+  },
+  {
+   "t": 73.64,
+   "texte": "Mais si ce graphique figure sur un tableau de bord, mon public ne va pas modifier le SQL à chaque fois qu'il veut filtrer !"
+  },
+  {
+   "t": 84.2,
+   "texte": "Metabase a donc une syntaxe spéciale pour les filtres en SQL."
+  },
+  {
+   "t": 89.72,
+   "texte": "Au lieu d'écrire la catégorie en dur, je tape des doubles accolades, {{ }}, et un nom : category_filter.",
+   "texte_oral": "Au lieu d'écrire la catégorie en dur, je tape des doubles accolades, et un nom : category underscore filter."
+  },
+  {
+   "t": 99.52,
+   "texte": "Ce n'est qu'un nom, il est libre."
+  },
+  {
+   "t": 102.96,
+   "texte": "Dès la saisie, deux choses se sont passées."
+  },
+  {
+   "t": 108.18,
+   "texte": "Un champ de saisie en haut,"
+  },
+  {
+   "t": 110.94,
+   "texte": "je peux y taper du texte, mais pour l'instant, ça ne fait rien."
+  },
+  {
+   "t": 116.5,
+   "texte": "Et à droite, « Variables et paramètres »."
+  },
+  {
+   "t": 119.88,
+   "texte": "Avec peu de catégories, inutile d'obliger mes utilisateurs à les connaître toutes par cœur pour les taper."
+  },
+  {
+   "t": 128.6,
+   "texte": "Elles doivent venir du champ lui-même."
+  },
+  {
+   "t": 131.98,
+   "texte": "Voici la clé :"
+  },
+  {
+   "t": 133.7,
+   "texte": "« Type de variable » : « Filtre de champ »."
+  },
+  {
+   "t": 137.62,
+   "texte": "Metabase demande : quel champ ?"
+  },
+  {
+   "t": 140.46,
+   "texte": "« Products », « Category »."
+  },
+  {
+   "t": 142.76,
+   "texte": "C'est la source de ma liste déroulante."
+  },
+  {
+   "t": 146.42,
+   "texte": "Le champ de saisie est devenu une liste : je coche Gizmo, « Ajouter un filtre », j'exécute, et je ne vois que les Gizmo.",
+   "texte_oral": "Le champ de saisie est devenu une liste : je coche Guizmo, Ajouter un filtre, j'exécute, et je ne vois que les Guizmo."
+  },
+  {
+   "t": 156.82,
+   "texte": "Je peux aussi cocher Gadget, « Mettre à jour le filtre », exécuter… ou tout retirer, exécuter, et retrouver toutes les catégories."
+  },
+  {
+   "t": 172.04,
+   "texte": "Notez la syntaxe spéciale du filtre de champ."
+  },
+  {
+   "t": 175.76,
+   "texte": "Si vous connaissez déjà les variables SQL de Metabase, vous écririez sans doute category= devant les accolades.",
+   "texte_oral": "Si vous connaissez déjà les variables SQL de Metabase, vous écririez sans doute : category égale, devant les accolades."
+  },
+  {
+   "t": 185.18,
+   "texte": "Avec un filtre de champ, cela provoque une erreur."
+  },
+  {
+   "t": 189.35,
+   "texte": "En effet, pour ce filtrage intelligent, qui tire les valeurs d'un vrai champ, Metabase insère une sous-requête à la place du bloc entre accolades."
+  },
+  {
+   "t": 202.3,
+   "texte": "D'où l'erreur de syntaxe : on obtient category = sous-requête.",
+   "texte_oral": "D'où l'erreur de syntaxe : on obtient category égale sous-requête."
+  },
+  {
+   "t": 207.8,
+   "texte": "Avec un filtre de champ, donc, pas d'égalité, rien : juste WHERE et le bloc du filtre.",
+   "texte_oral": "Avec un filtre de champ, donc, pas d'égalité, rien : juste ouère, et le bloc du filtre."
+  },
+  {
+   "t": 215.2,
+   "texte": "J'exécute, et voici la liste déroulante, avec les valeurs du champ."
+  },
+  {
+   "t": 221.58,
+   "texte": "Ça marche aussi avec d'autres champs, par exemple une date."
+  },
+  {
+   "t": 226.62,
+   "texte": "J'ajoute une condition : date_filter, entre accolades.",
+   "texte_oral": "J'ajoute une condition : date underscore filter, entre accolades."
+  },
+  {
+   "t": 232.36,
+   "texte": "Un autre champ de saisie apparaît, et dans le panneau, une deuxième variable."
+  },
+  {
+   "t": 240.18,
+   "texte": "Je choisis encore « Filtre de champ », avec « Products », « Created At » comme source.",
+   "texte_oral": "Je choisis encore Filtre de champ, avec Products, Created At, comme source."
+  },
+  {
+   "t": 248.02,
+   "texte": "Le champ de saisie devient un sélecteur de date : Metabase a lu le champ Created At, compris que c'est une date, et propose un filtre adapté."
+  },
+  {
+   "t": 259.72,
+   "texte": "Mais ce filtre de date ne me plaît pas trop."
+  },
+  {
+   "t": 263.82,
+   "texte": "Mon type de filtre préféré propose bien plus de choix."
+  },
+  {
+   "t": 271.16,
+   "texte": "Dans « Type de widget de filtre », je remplace « Mois et année »…"
+  },
+  {
+   "t": 276.94,
+   "texte": "…par « Toutes les options » : toutes les façons de filtrer une date."
+  },
+  {
+   "t": 282.48,
+   "texte": "Par exemple : « Plage de dates relative… », « Actuel », puis « Année ».",
+   "texte_oral": "Par exemple : Plage de dates relative, Actuel, puis Année."
+  },
+  {
+   "t": 288.24,
+   "texte": "J'exécute : voici les données de cette année, 2026.",
+   "texte_oral": "J'exécute : voici les données de cette année, deux mille vingt-six."
+  },
+  {
+   "t": 293.54,
+   "texte": "Là encore, aucune égalité : juste un bloc de filtre entre doubles accolades, là où Metabase insère sa magie SQL."
+  },
+  {
+   "t": 305.48,
+   "texte": "Dernière chose à vous montrer : les valeurs par défaut."
+  },
+  {
+   "t": 310.36,
+   "texte": "Si je rouvre la question, les filtres sont vides : j'ai toutes les données, toutes dates et catégories confondues."
+  },
+  {
+   "t": 319.36,
+   "texte": "Pas toujours idéal."
+  },
+  {
+   "t": 320.94,
+   "texte": "Je voudrais peut-être montrer par défaut les trois derniers mois, tout en laissant mes utilisateurs réduire ou élargir la période."
+  },
+  {
+   "t": 333.72,
+   "texte": "Dans le panneau, sous « Valeur par défaut du widget de filtre », je choisis « 3 derniers mois ».",
+   "texte_oral": "Dans le panneau, sous Valeur par défaut du widget de filtre, je choisis trois derniers mois."
+  },
+  {
+   "t": 342.72,
+   "texte": "La valeur s'affiche en haut."
+  },
+  {
+   "t": 345.42,
+   "texte": "J'exécute la question."
+  },
+  {
+   "t": 347.6,
+   "texte": "Je clique sur « Sauvegarder », en tant que nouvelle question, nommée « Valeurs par défaut »."
+  },
+  {
+   "t": 358.4,
+   "texte": "Je la rouvre depuis « Nos analyses » : « 3 mois précédents » s'affiche bien par défaut.",
+   "texte_oral": "Je la rouvre depuis Nos analyses : trois mois précédents s'affiche bien par défaut."
+  },
+  {
+   "t": 366.28,
+   "texte": "Bref, les filtres de champ ajoutent à vos questions SQL des filtres liés à un champ."
+  },
+  {
+   "t": 372.96,
+   "texte": "Ils connaissent donc le type de données, pour proposer le bon widget de filtre, et les valeurs du champ, pour offrir par exemple une liste déroulante."
+  },
+  {
+   "t": 388.02,
+   "texte": "Ils ont toutefois des limites."
+  },
+  {
+   "t": 390.52,
+   "texte": "Ils gèrent les catégories et les dates, mais pas tous les types de données."
+  },
+  {
+   "t": 397.46,
+   "texte": "La documentation détaille toutes ces limites."
+  },
+  {
+   "t": 404.14,
+   "texte": "Et comme je le disais, c'est ce type de filtre qu'il faut pour relier une question SQL à un filtre de tableau de bord."
+  }
+ ]
+}

@@ -1,0 +1,475 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; mêmes mots que script_fr.json, découpés en lignes de 42 caractères au plus.",
+ "sous_titres": [
+  [
+   0.0,
+   3.36,
+   "Bonjour à tous !\\NVoyons les filtres de champ :"
+  ],
+  [
+   3.36,
+   5.15,
+   "des filtres intelligents,"
+  ],
+  [
+   5.15,
+   8.94,
+   "qui connaissent vos données,\\Npour vos questions SQL."
+  ],
+  [
+   9.6,
+   13.84,
+   "Une question SQL filtrée par\\N« Catégorie de produit »."
+  ],
+  [
+   13.98,
+   18.95,
+   "Le menu ne liste que les\\Ncatégories présentes dans la table."
+  ],
+  [
+   18.95,
+   20.25,
+   "Et pour la date,"
+  ],
+  [
+   20.25,
+   26.12,
+   "« Plage de dates » propose des choix\\Npratiques pour limiter la période."
+  ],
+  [
+   26.58,
+   28.2,
+   "Deux filtres de champ."
+  ],
+  [
+   28.7,
+   33.33,
+   "C'est d'ailleurs ce type de\\Nfiltre qu'il faut pour relier"
+  ],
+  [
+   33.33,
+   37.4,
+   "une question SQL à des\\Nfiltres de tableau de bord."
+  ],
+  [
+   38.7,
+   42.9,
+   "Dans le constructeur de requêtes,\\Nils sont automatiques."
+  ],
+  [
+   43.6,
+   46.43,
+   "Mais prenons une question SQL :"
+  ],
+  [
+   46.43,
+   51.09,
+   "celle-ci compte les produits\\Ncréés chaque semaine,"
+  ],
+  [
+   51.09,
+   54.11,
+   "dans la base « Sample Database »."
+  ],
+  [
+   54.16,
+   58.66,
+   "Elle est livrée avec Metabase :\\Nvous pouvez reproduire la démo."
+  ],
+  [
+   59.78,
+   63.85,
+   "Pour ne garder qu'une catégorie,"
+  ],
+  [
+   63.85,
+   72.38,
+   "je peux écrire WHERE category =\\N'Gizmo', puis exécuter la requête."
+  ],
+  [
+   73.64,
+   77.73,
+   "Mais si ce graphique figure\\Nsur un tableau de bord,"
+  ],
+  [
+   77.73,
+   83.4,
+   "mon public ne va pas modifier le SQL\\Nà chaque fois qu'il veut filtrer !"
+  ],
+  [
+   84.2,
+   88.78,
+   "Metabase a donc une syntaxe\\Nspéciale pour les filtres en SQL."
+  ],
+  [
+   89.72,
+   93.08,
+   "Au lieu d'écrire la catégorie en dur,"
+  ],
+  [
+   93.08,
+   99.16,
+   "je tape des doubles accolades,\\N{{ }}, et un nom : category_filter."
+  ],
+  [
+   99.52,
+   101.88,
+   "Ce n'est qu'un nom, il est libre."
+  ],
+  [
+   102.96,
+   107.54,
+   "Dès la saisie,\\Ndeux choses se sont passées."
+  ],
+  [
+   108.18,
+   110.89,
+   "Un champ de saisie en haut,"
+  ],
+  [
+   110.94,
+   115.62,
+   "je peux y taper du texte,\\Nmais pour l'instant, ça ne fait rien."
+  ],
+  [
+   116.5,
+   119.43,
+   "Et à droite, « Variables et paramètres »."
+  ],
+  [
+   119.88,
+   121.69,
+   "Avec peu de catégories,"
+  ],
+  [
+   121.69,
+   128.22,
+   "inutile d'obliger mes utilisateurs à les\\Nconnaître toutes par cœur pour les taper."
+  ],
+  [
+   128.6,
+   131.5,
+   "Elles doivent venir du champ lui-même."
+  ],
+  [
+   131.98,
+   133.34,
+   "Voici la clé :"
+  ],
+  [
+   133.7,
+   136.96,
+   "« Type de variable » :\\N« Filtre de champ »."
+  ],
+  [
+   137.62,
+   140.3,
+   "Metabase demande : quel champ ?"
+  ],
+  [
+   140.46,
+   142.54,
+   "« Products », « Category »."
+  ],
+  [
+   142.76,
+   145.55,
+   "C'est la source de ma liste déroulante."
+  ],
+  [
+   146.42,
+   151.07,
+   "Le champ de saisie est devenu\\Nune liste : je coche Gizmo,"
+  ],
+  [
+   151.07,
+   156.12,
+   "« Ajouter un filtre », j'exécute,\\Net je ne vois que les Gizmo."
+  ],
+  [
+   156.82,
+   164.33,
+   "Je peux aussi cocher Gadget,\\N« Mettre à jour le filtre », exécuter…"
+  ],
+  [
+   164.33,
+   171.28,
+   "ou tout retirer, exécuter,\\Net retrouver toutes les catégories."
+  ],
+  [
+   172.04,
+   175.25,
+   "Notez la syntaxe spéciale\\Ndu filtre de champ."
+  ],
+  [
+   175.76,
+   180.09,
+   "Si vous connaissez déjà les\\Nvariables SQL de Metabase,"
+  ],
+  [
+   180.09,
+   184.58,
+   "vous écririez sans doute\\Ncategory= devant les accolades."
+  ],
+  [
+   185.18,
+   188.75,
+   "Avec un filtre de champ,\\Ncela provoque une erreur."
+  ],
+  [
+   189.35,
+   192.69,
+   "En effet, pour ce filtrage intelligent,"
+  ],
+  [
+   192.69,
+   195.85,
+   "qui tire les valeurs d'un vrai champ,"
+  ],
+  [
+   195.85,
+   201.76,
+   "Metabase insère une sous-requête à\\Nla place du bloc entre accolades."
+  ],
+  [
+   202.3,
+   207.08,
+   "D'où l'erreur de syntaxe :\\Non obtient category = sous-requête."
+  ],
+  [
+   207.8,
+   211.88,
+   "Avec un filtre de champ,\\Ndonc, pas d'égalité, rien :"
+  ],
+  [
+   211.88,
+   214.42,
+   "juste WHERE et le bloc du filtre."
+  ],
+  [
+   215.2,
+   220.82,
+   "J'exécute, et voici la liste déroulante,\\Navec les valeurs du champ."
+  ],
+  [
+   221.58,
+   226.12,
+   "Ça marche aussi avec d'autres\\Nchamps, par exemple une date."
+  ],
+  [
+   226.62,
+   230.82,
+   "J'ajoute une condition :\\Ndate_filter, entre accolades."
+  ],
+  [
+   232.36,
+   235.84,
+   "Un autre champ de saisie apparaît,"
+  ],
+  [
+   235.84,
+   240.13,
+   "et dans le panneau, une deuxième variable."
+  ],
+  [
+   240.18,
+   243.29,
+   "Je choisis encore « Filtre de champ »,"
+  ],
+  [
+   243.29,
+   247.22,
+   "avec « Products »,\\N« Created At » comme source."
+  ],
+  [
+   248.02,
+   251.92,
+   "Le champ de saisie devient\\Nun sélecteur de date :"
+  ],
+  [
+   251.92,
+   254.57,
+   "Metabase a lu le champ Created At,"
+  ],
+  [
+   254.57,
+   259.02,
+   "compris que c'est une date,\\Net propose un filtre adapté."
+  ],
+  [
+   259.72,
+   263.77,
+   "Mais ce filtre de date\\Nne me plaît pas trop."
+  ],
+  [
+   263.82,
+   269.9,
+   "Mon type de filtre préféré\\Npropose bien plus de choix."
+  ],
+  [
+   271.16,
+   276.88,
+   "Dans « Type de widget de filtre »,\\Nje remplace « Mois et année »…"
+  ],
+  [
+   276.94,
+   282.26,
+   "…par « Toutes les options » :\\Ntoutes les façons de filtrer une date."
+  ],
+  [
+   282.48,
+   285.69,
+   "Par exemple :\\N« Plage de dates relative… »,"
+  ],
+  [
+   285.69,
+   287.66,
+   "« Actuel », puis « Année »."
+  ],
+  [
+   288.24,
+   292.66,
+   "J'exécute : voici les\\Ndonnées de cette année, 2026."
+  ],
+  [
+   293.54,
+   296.08,
+   "Là encore, aucune égalité :"
+  ],
+  [
+   296.08,
+   300.7,
+   "juste un bloc de filtre\\Nentre doubles accolades,"
+  ],
+  [
+   300.7,
+   304.0,
+   "là où Metabase insère sa magie SQL."
+  ],
+  [
+   305.48,
+   309.42,
+   "Dernière chose à vous montrer :\\Nles valeurs par défaut."
+  ],
+  [
+   310.36,
+   314.17,
+   "Si je rouvre la question,\\Nles filtres sont vides :"
+  ],
+  [
+   314.17,
+   318.96,
+   "j'ai toutes les données, toutes\\Ndates et catégories confondues."
+  ],
+  [
+   319.36,
+   320.89,
+   "Pas toujours idéal."
+  ],
+  [
+   320.94,
+   327.05,
+   "Je voudrais peut-être montrer par\\Ndéfaut les trois derniers mois,"
+  ],
+  [
+   327.05,
+   333.06,
+   "tout en laissant mes utilisateurs\\Nréduire ou élargir la période."
+  ],
+  [
+   333.72,
+   339.54,
+   "Dans le panneau, sous\\N« Valeur par défaut du widget de filtre »,"
+  ],
+  [
+   339.54,
+   342.32,
+   "je choisis « 3 derniers mois »."
+  ],
+  [
+   342.72,
+   345.16,
+   "La valeur s'affiche en haut."
+  ],
+  [
+   345.42,
+   346.99,
+   "J'exécute la question."
+  ],
+  [
+   347.6,
+   350.86,
+   "Je clique sur « Sauvegarder »,"
+  ],
+  [
+   350.86,
+   357.6,
+   "en tant que nouvelle question,\\Nnommée « Valeurs par défaut »."
+  ],
+  [
+   358.4,
+   361.15,
+   "Je la rouvre depuis « Nos analyses » :"
+  ],
+  [
+   361.15,
+   364.7,
+   "« 3 mois précédents »\\Ns'affiche bien par défaut."
+  ],
+  [
+   366.28,
+   372.28,
+   "Bref, les filtres de champ ajoutent à vos\\Nquestions SQL des filtres liés à un champ."
+  ],
+  [
+   372.96,
+   376.74,
+   "Ils connaissent donc le type de données,"
+  ],
+  [
+   376.74,
+   380.33,
+   "pour proposer le bon widget de filtre,"
+  ],
+  [
+   380.33,
+   387.04,
+   "et les valeurs du champ, pour offrir\\Npar exemple une liste déroulante."
+  ],
+  [
+   388.02,
+   390.42,
+   "Ils ont toutefois des limites."
+  ],
+  [
+   390.52,
+   393.85,
+   "Ils gèrent les catégories et les dates,"
+  ],
+  [
+   393.85,
+   396.84,
+   "mais pas tous les types de données."
+  ],
+  [
+   397.46,
+   403.28,
+   "La documentation détaille\\Ntoutes ces limites."
+  ],
+  [
+   404.14,
+   405.9,
+   "Et comme je le disais,"
+  ],
+  [
+   405.9,
+   409.65,
+   "c'est ce type de filtre\\Nqu'il faut pour relier"
+  ],
+  [
+   409.65,
+   413.56,
+   "une question SQL à un\\Nfiltre de tableau de bord."
+  ]
+ ]
+}
