@@ -672,7 +672,17 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Cartes du montage en avance de 0,55 à 0,9 s | dans `composer.py`, `debut` est la **fin** du fondu d'entrée (fondu sur [debut − fondu_entree, debut]) | `debut` = instant de l'original où la carte est pleine |
 | Zoom sur une section en bas de page : champs coupés au bas du cadre | mise en page FR plus haute ; point « auto » = curseur | point fixe explicite au **bas de la fenêtre** (y = hauteur du viewport), comme le point de l'original au pied de la fenêtre |
 | Fin de l'original au noir (150,05-150,2) absente | `fondu_fin` après la durée | carte `noir.png` (`debut` 150,2, `fondu_entree` 0,15) |
-## Ajouts v51 (vidéo 072 « New in Metabase 51: Multiple time breakouts », Metabase 0.65.6.2)
+
+## Ajouts v51 (vidéo 074 « New in Metabase 55: Keyboard shortcuts everywhere », Metabase 0.65.6.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| 4 à 5 s de retard pendant un défilement de liste à la molette (prise réelle) ; rien en `--debug` | `page.mouse.wheel` sous Xvfb en mode fenêtré : chaque cran peut attendre ~1 s | défiler par la page : `element.scrollTo({top, behavior: 'smooth'})` dans un `evaluate` (`defiler()` de `projets/new-in-metabase-55-keyboard-shortcuts-everywhere/scenes.js`) |
+| Raccourci clavier : l'écran change 0,3 à 0,6 s après l'instant de l'original (onglets de tableau de bord, fenêtres) | ancre posée à l'appui de la touche ; Metabase rend l'onglet, ou ouvre la fenêtre en fondu, plus tard | `touches(t, ks, pret)` : ancre `t − 0,05` avant la dernière touche, attente du nouvel état (`tab` `selected`, graphiques dessinés, dialogue visible), deux `requestAnimationFrame`, puis ancre `t` = instant où l'original **affiche** le résultat |
+| Encore +0,2 s sur l'apparition des fenêtres Mantine et sur le changement de liste des catégories, malgré l'ancre « écran peint » | latence entre le DOM peint et l'image capturée par x11grab (fondu d'apparition compris) | mesurer à 10 i/s sur un rendu (bandes original/FR), puis avancer ces ancres d'autant (`LAT = 0.2`) ; les onglets du tableau de bord, eux, tombaient juste |
+| Détection automatique des changements d'écran (différence d'images) inutilisable pour la QA | les zooms et le flou de mouvement bougent toute l'image | bandes d'images à 10 i/s côte à côte (original au-dessus, FR en dessous), lues à l'œil |
+| « BAM » d'une réplique 1,2 s après l'action | réplique « Créer un modèle ? C puis M… et hop ! » plus longue que le créneau | `silencedetect` sur `voix_fr.wav`, puis segments déplacés en raccourcissant les silences internes. Rendre le temps gagné **après** le clip, pour garder la durée totale et la réplique suivante. Aucun crédit |
+| Plusieurs sessions « vidéo suivante » lancées en même temps proposent des répartitions contradictoires | chacune calcule la sienne | pousser tôt `projets/<slug>/RESERVATION` sur `main` ; la réservation poussée la plus ancienne l'emporte ; vérifier les vidéos Pro (`token-features`) avant de réserver |
+## Ajouts v52 (vidéo 072 « New in Metabase 51: Multiple time breakouts », Metabase 0.65.6.2)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | Bulle d'URL de Chrome au clic sur « Nouveau » → « Question », même avec `href` raccourci ou retiré pendant l'approche | la bulle reste affichée après la navigation si le `href` est remis avant le clic | les éléments du menu « Nouveau » naviguent par le routeur (onClick) : **retirer le `href` pour de bon** (`e.removeAttribute('href')`), le clic navigue quand même (testé) |

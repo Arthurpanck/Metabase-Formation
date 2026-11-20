@@ -1,7 +1,7 @@
 # New in Metabase 51: Multiple time breakouts (072) → « Plusieurs regroupements par date »
 
 Livrée : `videos_fr/Plusieurs regroupements par date - FR (doublage Clémence).mp4` (58,86 s = original, 1920×1080, 30 i/s,
-Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §57.
+Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §58.
 
 | Fichier | Rôle |
 |---|---|

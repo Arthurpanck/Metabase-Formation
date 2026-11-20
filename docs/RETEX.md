@@ -2328,7 +2328,65 @@ ElevenLabs : 35 répliques en une prise, aucune régénération, ≈ 1 650 carac
 ### Reste imparfait
 Pas de bulle face cam (voulu). Onglets « Inspect » et « Dependencies », et sélecteur de branche « main », absents (édition libre). « Staging » est construite dans l'éditeur de requête (SQL dans l'original). Page d'arrivée du Studio = « Guide » (tables dans l'original). Après sa modification, « Staging » reste 2ᵉ (ordre de création), comme l'original. Les onglets « Jobs » et « Runs » s'appellent tous deux « Exécutions » (traduction officielle). « B-Tree » lu « bi-tri » (Whisper entend « bitri »). Rendu à 30 i/s (original à 60 i/s). Données de pizzas recréées (mêmes colonnes, autres valeurs).
 
-## 57. « New in Metabase 51: Multiple time breakouts » (072, 59 s) avec `/traduire-video`
+## 57. « New in Metabase 55: Keyboard shortcuts everywhere » (074, 0 min 45) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Des raccourcis clavier partout - FR (doublage Clémence).mp4`, 45,05 s (= original), 1080p, 30 i/s, -16,6 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy, même voix que `metabase-en-2-min`), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, thème clair).
+
+**Choix de la vidéo.** Cinq sessions lancées à 21:23-21:24 avec la même consigne (« vidéo suivante pas encore faite »). Cette session a d'abord réservé la 057 « Library » (première vidéo libre), puis l'a abandonnée : elle est entièrement Pro (RETEX §56, PIÈGES v50). Les sessions se sont coordonnées par `send_message` et par des fichiers `RESERVATION` poussés sur `main` (« la réservation poussée la plus ancienne l'emporte »). 057, 058, 060, 063, 064 et 066 sont toutes Pro ou exigent Metabot. Répartition finale : 062, 071, 072, **074 (cette session)**, 075.
+
+**Consignes particulières respectées.** La voix ne parle ni de version (« In Metabase version 55 we got… » → « Metabase a des raccourcis clavier partout ! »), ni d'abonnement, ni de pouce, ni de description. « Let me know what your favorite is » ne devient pas un appel à commenter : « Amusez-vous bien, et trouvez votre préféré ! ». « Cheers » → « À bientôt ! ». **Motion design de l'original** : il n'y a ni pastille de touches ni schéma, seulement la carte de fin. Elle est identique au pixel près à celle de la 059 et a été refaite en français par la même méthode (`cartes.py` réduit à la carte de fin) : coupe au noir, voile clair qui descend, paysage, disque au logo de points, vignette = capture réelle du tableau de bord FR, « Merci de votre attention ! », sans « Subscribe ».
+
+**L'original.** Fenêtre Chrome claire sur fond `#4F9CE2`, bulle face cam, 5 zooms ×1,77. Déroulé : tableau de bord d'exemple « E-commerce Insights » ; touches 1, 2, 3, 2 (onglets) ; `[` deux fois (barre latérale) ; C puis D (« New dashboard », fermé par la croix) ; C puis M (nouveau modèle) ; `?` (fenêtre « Shortcuts ») ; défilement de « General » ; catégories Dashboard, Collection, Querying & the notebook, Admin, puis retour.
+
+### Choix d'adaptation
+- **Tout existe tel quel en 0.65 FR** : raccourcis identiques (« C puis Q/N/D/M… », `[`, `?`, chiffres des onglets), fenêtre « Raccourcis » avec ses 5 catégories (« Querying & the notebook » s'appelle « Questions »), « Nouveau tableau de bord », page « Utiliser l'éditeur de notebook / Utiliser une requête native ».
+- **Données** : l'exemple « E-commerce Insights » de la 0.65 est celui de l'original ; il est traduit par l'API avec les noms de 001/037 (« Aperçu e-commerce »). Valeurs relatives à la date du jour, d'où des chiffres différents. L'onglet « Performance du portefeuille » montre des boîtes à moustaches au lieu du nuage de points.
+- **Touches déduites de l'image** (aucune pastille dans l'original) : instants relevés à 30 i/s sur le changement d'écran.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 21:24 UTC = création de la session)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo : branches, réservation de 057 puis abandon (Pro), coordination avec 4 sessions sœurs, réservation de 074 sur `main`, vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min (+ ~1 min de messages de coordination plus tard) | 0:03 |
+| Analyse : planches, transcription, 5 zooms remesurés par SIFT (`detecter_zooms` : 0, fenêtre fausse), 25 actions à 30 i/s, touches déduites, contenu complet de la fenêtre « Shortcuts », carte de fin | **Analyse** (Sonnet 5.5, `medium`) | 6 min 49 | 0:10 |
+| En parallèle : Metabase 0.65.6.2 FR, glossaire, `preparer_donnees.py` (exemple traduit), instantané, sondage des raccourcis (Playwright), `cartes.py` de fin (comparée au pixel à celle de 059) | principal | ~7 min | — |
+| Scénario écrit d'un bloc : 2 essais `--debug --explore`, TERMINÉ ×2 | principal | 3 min | 0:13 |
+| Traduction voyante : 11 répliques + 15 sous-titres, 0 bloquant ; relecture sans retouche | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 40 | 0:16 |
+| En parallèle : prise 1 (4 s de retard : molette), défilement rejoué par la page, prise 2 (0 retard), rendu d'essai sans voix, `comparer.py`, vignette de la carte de fin | principal | ~4 min | — |
+| Voix : test sur la réplique 1, 10 autres en une passe, assemblage (décalage max 0,47 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 50 s | 0:18 |
+| Rendu complet avec voix (1 min 20 sur 4 cœurs) | principal | 1 min 30 | **0:20 (première version livrable)** |
+| Contrôle qualité : planches à 1 s, changements mesurés à 10 i/s dans les deux vidéos, zooms, voix `medium`, carte de fin : 0 bloquant, 5 gênants | **QA** (Opus 5.5, `high`) | 5 min 55 | 0:26 |
+| Corrections QA : ancres posées à l'affichage réel (onglets, barre latérale, fenêtres, catégories), « et hop ! » recalé en raccourcissant deux silences du clip (aucun crédit), sortie du zoom 5, voile de fin ; prise 3, rendu, contrôle à 10 i/s (+0,2 s restants sur fenêtres et catégories), latence compensée, prise 4, rendu final, contrôle | principal | 10 min | 0:36 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v51, fusion de `main`, commit, push | principal | ~6 min | **≈ 0 h 42** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous ont été lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`. Pas de sous-agent de scénario : vidéo de 45 s, un seul parcours.
+
+Tokens des sous-agents : Analyse 203 k ; Traducteur 121 k ; Voix 85 k ; QA 164 k.
+ElevenLabs : 11 répliques en une prise, aucune régénération, 401 caractères envoyés.
+
+### Ce qui a marché
+- **Sonder l'interface avant d'écrire le scénario** (2 scripts Playwright de 1 min) : tous les raccourcis de l'original vérifiés en FR, donc scénario écrit d'un bloc et TERMINÉ dès le 1ᵉʳ essai.
+- **Carte de fin réutilisée** : comparaison au pixel avec la 059 (écart moyen 0,9/255), puis le `cartes.py` de 059 réduit à la carte de fin.
+- **Recalage de la voix sans crédit** : `silencedetect` sur `voix_fr.wav`, puis segments du clip déplacés (silences raccourcis, durée totale conservée, réplique suivante inchangée).
+- **Contrôle par bandes à 10 i/s original/FR** plutôt que par détection automatique (faussée par les zooms) : un décalage résiduel systématique de +0,2 s a été mesuré, puis compensé.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v51 »)
+1. `mouse.wheel` sous Xvfb en mode fenêtré : 6 crans = 5 s de retard → défilement rejoué par la page (`scrollTo` « smooth »).
+2. Ancre posée à l'appui de la touche : l'image change 0,3 à 0,6 s plus tard (rendu de l'onglet, fondu des fenêtres) → ancre avant la touche + ancre à l'affichage réel.
+3. Même à l'affichage réel (DOM + 2 images), les fenêtres Mantine et la liste des catégories apparaissent encore +0,2 s plus tard dans la capture → décalage `LAT = 0.2` dans le scénario.
+4. Cinq sessions lancées en même temps : propositions de répartition contradictoires. Le fichier `RESERVATION` poussé sur `main` tranche.
+
+### Reste imparfait
+Pas de barre Chrome ni de bulle face cam (voulu). Le chargement des onglets reste figé ~0,05 s, compressé. « Hop ! » du tableau de bord à 13,9 s pour une fenêtre à 13,4 s ; « et hop ! » du modèle à 17,2 s pour une page à 16,5 s (le « BAM » de l'original est à 16,84 s). La croix de « Nouveau tableau de bord » ne fait pas passer le champ « Nom » en rouge (« Required » dans l'original). Il manque le bref clic sur « Dashboard » avant « General » (32,0-32,3 dans l'original). Curseur au bord droit du cadre pendant le zoom 1, comme l'original. Audio 48 kHz mono.
+
+## 58. « New in Metabase 51: Multiple time breakouts » (072, 59 s) avec `/traduire-video`
 
 Nouvelle vidéo courte traitée de bout en bout, sans validation humaine. Livrée : `videos_fr/Plusieurs regroupements par date - FR (doublage Clémence).mp4`, 58,86 s (= original), 1920×1080, 30 i/s, -16,6 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit pour le contrôle, non incrusté). Metabase **0.65.6.2** (fr, édition libre, thème clair).
 
@@ -2369,7 +2427,7 @@ ElevenLabs : 11 générations (une prise par réplique), 715 caractères envoyé
 - **Exploration avant le scénario minuté** : un brouillon `scenes.js` sans tempo, lancé 5 fois en `--debug --explore`, a fait apparaître tous les écarts 0.65 avant d'écrire les instants : base puis table, bouton « par mois », bouton « Plus… », roue des options du tableau croisé, onglet « Mise en forme conditionnelle », palette.
 - **Réplique coupée dans son silence** (méthode v8) : « …et, c'est nouveau, par Mois de l'année » posée à 21,9 s. « Mois » tombe à ≈ 23,3 s, contre 23,4 s pour « months of the year » dans l'original. Aucun crédit.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v51 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v52 »)
 1. La bulle d'URL de Chrome persiste après la navigation si le `href` est remis avant le clic. Les éléments du menu « Nouveau » naviguent sans `href`.
 2. Le sous-menu temporel s'ouvre au clic en 0.65 (au survol en 0.51) : le clic doit tomber à l'instant d'ouverture de l'original.
 3. Traduction 0.65.6.2 : caractères nuls et de contrôle. Le correctif `corrigerTraduction` est généralisé.
