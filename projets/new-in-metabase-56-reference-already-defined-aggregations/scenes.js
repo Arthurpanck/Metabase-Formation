@@ -167,9 +167,10 @@ module.exports = (M) => {
       await page.getByRole('button', { name: /^Created At: Année/ }).first().waitFor(); anchor(40.8); await shot('etape2');
       await hoverAt(41.9, lecture(2), { dur: 0.9 });
       await clickAt(42.9, lecture(2), { dur: 0.15 });
-      await apercuPret('Max de Somme de Total'); anchor(43.5); await shot('apercu_max');
+      await apercuPret('Max de Somme de Total'); anchor(43.15); await shot('apercu_max');
       const croix3 = await croixApercu();
-      await hoverAt(45.0, null, { xy: await box(croix3).then(p => ({ x: p.x - 60, y: p.y + 40 })), dur: 1.0 });
+      await at(44.5); anchor(44.5);   // le curseur reste sur ▶ (infobulle) comme dans l'original
+      await hoverAt(45.3, null, { xy: await box(croix3).then(p => ({ x: p.x - 60, y: p.y + 40 })), dur: 0.8 });
       await hoverAt(47.7, croix3, { dur: 0.5 });
       await clickAt(48.1, croix3, { dur: 0.1 });
       await page.getByText('Max de Somme de Total', { exact: true }).filter({ visible: true }).nth(1).waitFor({ state: 'hidden' }).catch(() => {});
@@ -227,8 +228,10 @@ module.exports = (M) => {
       await hoverAt(72.7, l3, { dur: 0.8 });
       await clickAt(73.4, l3, { dur: 0.1 });
       await apercuPret('Évaluation'); anchor(74.0);
-      await page.getByText('Super mois', { exact: true }).filter({ visible: true }).first().scrollIntoViewIfNeeded();
-      anchor(74.5); await shot('apercu_evaluation');
+      // le carnet défile pour que l'aperçu occupe la fenêtre (titre « Aperçu » en haut), comme dans l'original (74,0-74,5)
+      await page.getByText('Aperçu', { exact: true }).filter({ visible: true }).first()
+        .evaluate(e => e.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+      await sleep(700); anchor(74.5); await shot('apercu_evaluation');
       await hoverAt(75.5, null, { xy: { x: 1000, y: 600 }, dur: 0.8 });
       await at(86.2); anchor(86.2);
     },

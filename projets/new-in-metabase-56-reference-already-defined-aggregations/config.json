@@ -117,7 +117,7 @@
     51.97,
     69.95,
     70.55,
-    95,
+    360,
     915,
     1.732
    ]
@@ -156,21 +156,29 @@
   ],
   "cartes": [
    {
-    "image": "fin_a.png",
+    "image": "fin_vide.png",
     "debut": 86.8,
-    "fin": 87.6,
+    "fin": 87.3,
     "fondu": 0,
-    "fondu_entree": 0.5
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "fin_a.png",
+    "debut": 87.3,
+    "fin": 88.0,
+    "fondu": 0,
+    "fondu_entree": 0.2
    },
    {
     "image": "fin_fr.png",
-    "debut": 87.6,
+    "debut": 88.0,
     "fin": 96.3,
     "fondu": 0,
-    "fondu_entree": 0.35
+    "fondu_entree": 0.4
    }
   ],
-  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » ni sa flèche (carte_fin.py) : cadres d'abord, puis robot et bulle « Merci d'avoir regardé ! » comme l'animation de l'original"
+  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » ni sa flèche (carte_fin.py) : cadres d'abord, puis robot et bulle « Merci d'avoir regardé ! » comme l'animation de l'original",
+  "zoom_auto_marge": 60
  },
  "voix": {
   "fournisseur": "ElevenLabs",

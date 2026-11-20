@@ -32,3 +32,5 @@ a[270:445, 360:622] = fond      # robot (posé sur le bord du cadre, y < 445)
 a[268:441, 600:890] = fond      # bulle
 a[443:448, 360:622] = a[443:448, 700:701]   # bord du cadre caché sous le robot : recopié du bord voisin
 Image.fromarray(a).save(os.path.join(HERE, 'fin_a.png')); print('fin_a.png')
+# fin_vide.png : fond bleu pâle seul (transition de l'original : la fenêtre laisse place au fond de la carte, 86,2-86,8 s)
+Image.fromarray(np.broadcast_to(fond, a.shape).copy()).save(os.path.join(HERE, 'fin_vide.png')); print('fin_vide.png')

@@ -1666,3 +1666,47 @@ ElevenLabs : 82 répliques en une prise, aucune régénération ; compteur **62 
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; mise en page de l'animation adaptée (panneaux au lieu de textes dans les coins) ; noms de colonnes en minuscules (PostgreSQL) ; 7 types de variable au lieu de 4 ; nombres au format anglais (« 2,000 », « 1,039 ») ; dates « novembre 3, 2024, 12:28 PM » (format Metabase) ; message d'erreur PostgreSQL (« ERROR: syntax error at end of input ») au lieu du message H2 ; variable sélectionnée au lieu d'être effacée et rétablie (199,6-203,7) ; « and » lu à l'anglaise (entendu « end ») ; un décalage de voix de +0,64 s à 201,7 s ; pas de page de documentation à 379,9-383,3.
+## 43. « New in Metabase 56: Reference already defined aggregations » (049, 1 min 36) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Référencer des agrégations déjà définies - FR (doublage Clémence).mp4`, 96,2 s (= original), 1080p, 30 i/s, -16,0 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce, ni de **nouvelle version** (« That changes in version 56 » supprimée, « … in Metabase 56 » → « Voilà comment réutiliser vos agrégations… », « up until now you couldn't » omis ; la carte de titre ne dit pas non plus « Nouveau dans Metabase 56 », contrairement à 032) ; le seul habillage animé de l'original, la **carte de fin** (fond, cadres, robot, bulle), est refait en français et en 3 temps comme l'original, « Subscribe » effacé. L'intro (face cam sans incrustation) devient une carte de titre FR.
+
+L'original : face cam plein cadre (0-10,1), puis démo continue dans l'éditeur de requête (bulle face cam) : Somme de Total par mois, 2ᵉ niveau « Max de Somme de Total » par année (liste « Summaries »), suppression de cette étape, colonne personnalisée `case([Sum of Total] > 5000, "Great month", "meh")` nommée « Assessment », aperçu.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 10:34 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon 049), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, faux) → 3 zooms ×1,732 remesurés par SIFT avec 9 étapes de panoramique, 10 phrases, 56 actions à 4 i/s, saisie de l'expression caractère par caractère, carte de fin décrite | **Analyse** (Sonnet 5.5, `medium`) | 15 min 7 | 0:17 |
+| En parallèle : Metabase 0.65.6.2 (image déjà en cache), configuration FR, glossaire, `preparer_donnees.py` (aucun objet), 3 explorations de l'éditeur de requête 0.65, carte de fin FR (`carte_fin.py`, repris de 032) | principal | ~15 min | — |
+| Scénario : 4 essais `--debug` (croix de l'aperçu sans nom, viewport trop bas pour l'éditeur d'expression), TERMINÉ ×2 | principal | 8 min 30 | 0:26 |
+| Traduction voyante : 20 répliques + 21 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 18 | 0:29 |
+| En parallèle : prise 1 (1 min 30, retard max 0,5 s), montage (carte de titre, zooms « auto » à étapes, cartes de fin), rendu d'essai 0-30 s comparé image par image | principal | 6 min | 0:32 |
+| Voix : test sur la réplique 1, 19 autres en une passe, assemblage (décalage max 0,10 s), transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 23 | 0:34 |
+| Rendu complet muet (4 min 24 sur 4 cœurs) puis voix ajoutée | principal | 5 min | **0:37 (première version livrable)** |
+| Contrôle qualité : 23 clics mesurés dans les deux vidéos (aucun écart > 0,5 s), zooms, artefacts, voix `medium` | **QA** (Opus 5.5, `high`) | 6 min 13 | 0:43 |
+| Corrections QA : bornage générique des points de zoom « auto » (`composer.py`, `zoom_auto_marge`), point fixe du zoom 3, défilement de l'aperçu final, survol de ▶ tenu à 43-44,5 s, carte de fin en 3 temps calée sur l'original ; essai `--debug`, prise 2, rendu final (3 min 36), contrôle par paires d'images EN/FR | principal | 7 min | 0:51 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v37, commit, push sur la branche puis sur `main` | principal | ~8 min | **≈ 59 min** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : vidéo courte, une seule question construite en continu.
+
+Tokens des sous-agents : Analyse 359 k ; Traducteur 133 k ; Voix 92 k ; QA 162 k.
+ElevenLabs : 20 répliques en une prise, aucune régénération ; compteur **67 671 → 68 056 (+385)** sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **Démo rejouée à l'identique** : l'éditeur de requête 0.65 a encore tout le parcours (« Synthèses » au 2ᵉ niveau, « Compartiment temporel » → « Année », colonne personnalisée sur une agrégation) ; la base d'exemple (SQLite) calcule `case` sur une agrégation d'étape précédente ; mêmes sommes mensuelles que l'original (+3 ans).
+- **Expression tapée au tempo de l'original, caractère par caractère** (vrais événements clavier : parenthèses et guillemets fermés par l'éditeur, suggestion « Somme de Total » acceptée par Entrée) et **vérifiée** dans le scénario : bonne du premier coup.
+- **Viewport choisi d'après l'échelle de l'interface** (bouton « Visualiser » mesuré dans l'original) puis agrandi au même rapport pour l'éditeur d'expression : au rendu, la mise en page FR se superpose presque à l'original.
+- Zooms : instants et facteur de l'original, points fixes = curseur FR (« auto ») à chaque étape de panoramique, bornés au bord de la fenêtre : aucun point à mesurer à la main.
+- Chemin critique court : rendu muet lancé pendant la voix, voix ajoutée ensuite sans re-rendu (`ffmpeg -c:v copy`).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v37 »)
+1. Éditeur d'expression coupé en bas avec un viewport bas (popover qui ne se retourne pas).
+2. Croix de l'« Aperçu » sans nom ; « Supprimer l’étape » avec apostrophe typographique.
+3. Bande de fond visible pendant un zoom à point fixe « auto » près du bord → `zoom_auto_marge` (composer.py, générique, désactivé par défaut).
+4. Défilement de l'aperçu final insuffisant (`scrollIntoViewIfNeeded`).
+5. Fausse manœuvre de l'agent : `mv anchors.json /dev/null` a remplacé `/dev/null` par un fichier (réparé par `mknod`) et perdu les ancres de la prise livrée (pas d'`anchors_reference.json`).
+
+### Reste imparfait
+Pas de face cam ni de bulle (voulu) ; barre de navigation de Metabase 0.65 en haut de la fenêtre ; aide de `case` coupée en bas (section « Exemple ») ; 60 px de fond visibles au bord gauche pendant deux étapes du zoom 1 et deux du zoom 2 ; montants sans « USD » et au format anglais (« 1,265.72 ») ; dates « avril 2025 » (+3 ans) ; « Orders » et « Created At » dits « les commandes » / « date de commande » (noms de colonnes anglais à l'écran) ; robot et bulle de la carte de fin apparaissent ensemble (87,6-88,0) au lieu de 0,4 s d'écart.

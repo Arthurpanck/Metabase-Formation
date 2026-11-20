@@ -5,7 +5,8 @@
   Les anchors de début de déplacement (t - dur) gardent la vitesse du curseur naturelle : seules les attentes sont compressées.
 - Fenêtre aux coins arrondis + ombre sur fond clair (style vidéo Metabase), zooms « caméra » avec easing
   et flou de mouvement pendant les transitions, fondu de fin, sous-titres .ass incrustés (optionnel), audio (optionnel).
-- Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom.
+- Zoom au centre "auto" : centre = position du curseur (anchors avec x,y) la plus proche du milieu du zoom ;
+  avec zoom_point_fixe, montage.zoom_auto_marge = m borne ce point pour qu'au plus m px de fond restent visibles au bord.
 - Carte-titre d'introduction (montage.intro), écran de fin avec logo (montage.fin_logo) et annotations incrustées (montage.annotations : étiquettes jaunes,
   cadres pointillés, accolades, en px CSS de la page ou en px de l'écran) : voir les blocs correspondants ci-dessous.
 - Cartes plein écran (optionnel) : montage.cartes = [{"image": "intro_fr.png", "debut": 0, "fin": 8.0, "fondu": 1.0}]
@@ -110,6 +111,27 @@ def auto_center(a, b, c, d):
     return float(x), float(y)
 
 
+# montage.zoom_auto_marge = m (px de sortie, optionnel, avec zoom_point_fixe) : un point fixe "auto" (position du curseur)
+# est borné pour que la fenêtre zoomée ne laisse pas plus de m px de fond visible sur un bord (QA 049 : curseur près du
+# bord gauche -> bande de fond de 190-250 px pendant le zoom, l'original garde le bord à ≤ 60 px). Points explicites inchangés.
+MARGE_AUTO = mt.get('zoom_auto_marge')
+
+
+def borner_auto(cx, cy, f):
+    if MARGE_AUTO is None or not POINT_FIXE or f <= 1:
+        return cx, cy
+    m, d = float(MARGE_AUTO), K0 * f - K0
+    sz = K0 * f
+    xmin, xmax = (OX - m) / d, (OX + VW * sz - W + m) / d
+    ymin, ymax = (OY - m) / d, (OY + VH * sz - H + m) / d
+    nx = min(max(cx, xmin), xmax) if xmin <= xmax else cx
+    ny = min(max(cy, ymin), ymax) if ymin <= ymax else cy
+    nx, ny = min(max(nx, 0), VW), min(max(ny, 0), VH)
+    if (round(nx), round(ny)) != (round(cx), round(cy)):
+        print(f'  point auto ({cx:.0f},{cy:.0f}) borné -> ({nx:.0f},{ny:.0f}) (zoom_auto_marge {m:g})', flush=True)
+    return nx, ny
+
+
 ZOOMS = []
 PANS = {}   # indice du zoom -> [(t1, t2, cx, cy), ...] : panoramiques pendant le zoom (le centre glisse de t1 à t2)
 for z in mt.get('zooms', []):
@@ -119,13 +141,13 @@ for z in mt.get('zooms', []):
         E = []
         for e0, e1, ex, ey, ef in etapes:
             if ex == 'auto' or ex is None or ey is None:
-                ex, ey = auto_center(e0, e0, e1, e1)
+                ex, ey = borner_auto(*auto_center(e0, e0, e1, e1), ef)
             E.append((e0, e1, float(ex), float(ey), ef))
         cx, cy, f = E[0][2], E[0][3], E[0][4]
         etapes = E
         print(f'zoom {a}-{d}s : {len(E)} étapes ' + ' '.join(f'({x:.0f},{y:.0f})x{g}' for _, _, x, y, g in E), flush=True)
     elif cx == 'auto' or cx is None or cy is None:
-        cx, cy = auto_center(a, b, c, d)
+        cx, cy = borner_auto(*auto_center(a, b, c, d), f)
         print(f'zoom {a}-{d}s : centre auto = ({cx:.0f}, {cy:.0f})', flush=True)
     if len(z) > 7 and isinstance(z[7], dict) and z[7].get('pan'):
         PANS[len(ZOOMS)] = [tuple(map(float, p)) for p in z[7]['pan']]
