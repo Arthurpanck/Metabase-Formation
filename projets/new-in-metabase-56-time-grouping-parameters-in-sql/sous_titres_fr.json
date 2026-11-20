@@ -1,0 +1,27 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne.",
+ "sous_titres": [
+  [0.0, 5.5, "Voyons les paramètres de regroupement temporel\\Ndans une requête SQL."],
+  [5.64, 7.1, "Je vous montre."],
+  [7.26, 10.1, "Dans « Nouveau »,\\Nje choisis « Requête SQL »."],
+  [10.28, 12.1, "Je colle une requête."],
+  [12.26, 17.4, "Un simple count(*) sur products,\\Navec deux fois la variable date."],
+  [17.64, 20.6, "À droite, le « Nom de variable » est date,"],
+  [20.6, 22.8, "et le « Type de variable », « Texte »."],
+  [22.92, 25.5, "Je choisis « Regroupement temporel »."],
+  [25.62, 27.8, "Puis, le champ à associer :"],
+  [27.9, 29.4, "on veut « Products » :"],
+  [29.52, 33.8, "je clique dessus,\\Npuis sur « Created At »."],
+  [33.98, 36.6, "Dans « Date », on a les regroupements :"],
+  [36.6, 38.7, "« Année », « Trimestre », « Mois »."],
+  [38.82, 40.4, "Je prends « Année »."],
+  [40.56, 42.6, "J'exécute."],
+  [42.6, 45.4, "Pour un plus joli rendu,\\Nj'ouvre « Visualisation »."],
+  [45.56, 47.2, "Disons une « Courbe »."],
+  [47.36, 48.2, "Parfait."],
+  [48.36, 51.0, "Maintenant, je passe à « Trimestre »."],
+  [51.14, 52.3, "J'exécute."],
+  [52.46, 54.9, "Puis « Mois », et j'exécute."],
+  [55.0, 57.6, "Voilà pour le regroupement temporel."]
+ ]
+}

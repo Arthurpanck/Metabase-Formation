@@ -1,0 +1,1064 @@
+{
+ "source": "videos_en/046_Avance_New_in_Metabase_56_Time_grouping_parameters_in_SQL.mp4",
+ "duree": 67.85,
+ "_doc": "Storyboard Analyse (new-in-metabase-56-time-grouping-parameters-in-sql). zooms[] = [debut_entree, fin_entree, debut_sortie, fin_sortie, facteur] mesures par SIFT (10 i/s, 1920x1080, bulle face cam masquee) ; centres_px = POINTS FIXES en px du cadre 1920x1080 (formule P = t/(1-s)) ; centres_fenetre = meme point normalise dans fenetre_ref. actions[] : t = instant de l'action ; t_arrivee = arrivee du curseur ; t_clic = clic (None = pas de clic) ; pos_px = position de la cible dans la fenetre AU REPOS (curseur detecte par template, +-15 px) ; phrase = index dans phrases[]. detecter_zooms.py a echoue (0 zoom, fenetre_ref [0,0,1920,948] faux) -> tout remesure a la main/SIFT. ATTENTION : les planches planches.sh sont decalees (~2 s vs reel), tout a ete releve sur des images extraites a 10 i/s.",
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 5.16,
+   "texte_en": "In meta base version 56 we introduced time grouping parameters in SQL.",
+   "texte_en_corrige": "In Metabase version 56 we introduced time grouping parameters in SQL.",
+   "note": "Whisper : « meta base » = Metabase"
+  },
+  {
+   "t": 5.64,
+   "fin": 6.56,
+   "texte_en": "Let me show you how that works.",
+   "texte_en_corrige": "Let me show you how that works."
+  },
+  {
+   "t": 7.26,
+   "fin": 9.68,
+   "texte_en": "Let's come up here to new and we'll say SQL query.",
+   "texte_en_corrige": "Let's come up here to new and we'll say SQL query."
+  },
+  {
+   "t": 10.28,
+   "fin": 11.8,
+   "texte_en": "Let's go ahead and paste in a query.",
+   "texte_en_corrige": "Let's go ahead and paste in a query."
+  },
+  {
+   "t": 12.26,
+   "fin": 17.32,
+   "texte_en": "So this is just the count star from products with two date variables.",
+   "texte_en_corrige": "So this is just the count star from products with two date variables."
+  },
+  {
+   "t": 17.64,
+   "fin": 22.5,
+   "texte_en": "So if we come over here you can see the variable name is date and the variable type right now is text.",
+   "texte_en_corrige": "So if we come over here you can see the variable name is date and the variable type right now is text."
+  },
+  {
+   "t": 22.92,
+   "fin": 25.26,
+   "texte_en": "Let's go ahead and change that to time grouping.",
+   "texte_en_corrige": "Let's go ahead and change that to time grouping."
+  },
+  {
+   "t": 25.62,
+   "fin": 27.9,
+   "texte_en": "So I'll select that and then fill to map to.",
+   "texte_en_corrige": "So I'll select that and then Field to map to.",
+   "note": "Whisper : « fill to map to » = libellé écran « Field to map to »"
+  },
+  {
+   "t": 27.9,
+   "fin": 29.24,
+   "texte_en": "We're looking at products.",
+   "texte_en_corrige": "We're looking at products."
+  },
+  {
+   "t": 29.52,
+   "fin": 33.98,
+   "texte_en": "So let's go ahead and click on products and we'll click on created at next.",
+   "texte_en_corrige": "So let's go ahead and click on products and we'll click on created at next."
+  },
+  {
+   "t": 33.98,
+   "fin": 38.82,
+   "texte_en": "If we come up here to date you can see our grouping so year quarter month.",
+   "texte_en_corrige": "If we come up here to date you can see our grouping so year quarter month."
+  },
+  {
+   "t": 38.82,
+   "fin": 40.48,
+   "texte_en": "So let's go ahead and select here.",
+   "texte_en_corrige": "So let's go ahead and select here."
+  },
+  {
+   "t": 40.56,
+   "fin": 44.2,
+   "texte_en": "Maybe we'll hit play and to make this look a little bit better.",
+   "texte_en_corrige": "Maybe we'll hit play."
+  },
+  {
+   "t": 44.2,
+   "fin": 45.34,
+   "texte_en": "Let's go to visualization.",
+   "texte_en_corrige": "And to make this look a little bit better, let's go to Visualization."
+  },
+  {
+   "t": 45.56,
+   "fin": 46.94,
+   "texte_en": "Maybe we'll make it a line.",
+   "texte_en_corrige": "Maybe we'll make it a line."
+  },
+  {
+   "t": 47.36,
+   "fin": 47.84,
+   "texte_en": "Perfect.",
+   "texte_en_corrige": "Perfect."
+  },
+  {
+   "t": 48.36,
+   "fin": 50.7,
+   "texte_en": "And now if we come up we can change this to quarter.",
+   "texte_en_corrige": "And now if we come up we can change this to quarter."
+  },
+  {
+   "t": 51.14,
+   "fin": 51.94,
+   "texte_en": "I could hit play.",
+   "texte_en_corrige": "I could hit play."
+  },
+  {
+   "t": 52.46,
+   "fin": 55.0,
+   "texte_en": "We could change it to month and hit play.",
+   "texte_en_corrige": "We could change it to month and hit play."
+  },
+  {
+   "t": 55.0,
+   "fin": 56.22,
+   "texte_en": "Hope you enjoy.",
+   "texte_en_corrige": "Hope you enjoy."
+  },
+  {
+   "t": 56.84,
+   "fin": 57.12,
+   "texte_en": "Cheers.",
+   "texte_en_corrige": "Cheers."
+  }
+ ],
+ "zooms": [
+  [
+   7.65,
+   9.0,
+   9.15,
+   10.6,
+   1.765
+  ],
+  [
+   10.75,
+   12.2,
+   17.25,
+   18.3,
+   1.765
+  ],
+  [
+   18.5,
+   20.0,
+   25.5,
+   26.5,
+   1.765
+  ],
+  [
+   26.7,
+   27.6,
+   27.7,
+   28.8,
+   1.752
+  ],
+  [
+   29.7,
+   31.2,
+   33.0,
+   34.0,
+   1.767
+  ],
+  [
+   35.5,
+   37.0,
+   39.5,
+   40.4,
+   1.765
+  ],
+  [
+   44.7,
+   45.6,
+   45.8,
+   46.8,
+   1.747
+  ],
+  [
+   48.9,
+   49.8,
+   50.1,
+   51.0,
+   1.743
+  ],
+  [
+   52.55,
+   53.4,
+   53.7,
+   54.6,
+   1.743
+  ]
+ ],
+ "centres_px": [
+  [
+   1526,
+   115
+  ],
+  [
+   391,
+   257
+  ],
+  [
+   1526,
+   511
+  ],
+  [
+   1526,
+   627
+  ],
+  [
+   1526,
+   965
+  ],
+  [
+   391,
+   363
+  ],
+  [
+   393,
+   296
+  ],
+  [
+   393,
+   209
+  ],
+  [
+   393,
+   163
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.891,
+   0.0
+  ],
+  [
+   0.107,
+   0.167
+  ],
+  [
+   0.891,
+   0.467
+  ],
+  [
+   0.891,
+   0.604
+  ],
+  [
+   0.891,
+   1.002
+  ],
+  [
+   0.107,
+   0.292
+  ],
+  [
+   0.108,
+   0.213
+  ],
+  [
+   0.108,
+   0.111
+  ],
+  [
+   0.108,
+   0.057
+  ]
+ ],
+ "zooms_detail": [
+  {
+   "n": 1,
+   "entree": [
+    7.65,
+    9.0
+   ],
+   "sortie": [
+    9.15,
+    10.6
+   ],
+   "facteur": 1.765,
+   "point_fixe_px": [
+    1526,
+    115
+   ],
+   "contenu": "coin haut droit : bouton New et menu (New -> SQL query) ; la sortie (1,4 s, lente) suit l'ouverture de l'éditeur",
+   "mesure": "SIFT 10 i/s, 1920x1080, bulle masquée ; pas de plateau (pic à 9,0-9,1)"
+  },
+  {
+   "n": 2,
+   "entree": [
+    10.75,
+    12.2
+   ],
+   "sortie": [
+    17.25,
+    18.3
+   ],
+   "facteur": 1.765,
+   "point_fixe_px": [
+    391,
+    257
+   ],
+   "contenu": "éditeur SQL (requête collée), coin haut gauche de la fenêtre"
+  },
+  {
+   "n": 3,
+   "entree": [
+    18.5,
+    20.0
+   ],
+   "sortie": [
+    25.5,
+    26.5
+   ],
+   "facteur": 1.765,
+   "point_fixe_px": [
+    1526,
+    511
+   ],
+   "pans": [
+    [
+     23.5,
+     25.3,
+     1526,
+     881
+    ]
+   ],
+   "contenu": "panneau Variables and parameters : variable name, Variable type et sa liste ; panoramique vers le bas (le point fixe passe de y=512 à y=881 entre 23,5 et 25,3) pour garder la liste visible",
+   "mesure": "SIFT ; P mesuré chaque 0,1 s"
+  },
+  {
+   "n": 4,
+   "entree": [
+    26.7,
+    27.6
+   ],
+   "sortie": [
+    27.7,
+    28.8
+   ],
+   "facteur": 1.752,
+   "point_fixe_px": [
+    1526,
+    627
+   ],
+   "contenu": "champ Field to map to et liste Sample Database ; aucun plateau"
+  },
+  {
+   "n": 5,
+   "entree": [
+    29.7,
+    31.2
+   ],
+   "sortie": [
+    33.0,
+    34.0
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1526,
+    965
+   ],
+   "contenu": "bas du panneau : Products, Created At, puis réglages affichés (Parameter widget label…)"
+  },
+  {
+   "n": 6,
+   "entree": [
+    35.5,
+    37.0
+   ],
+   "sortie": [
+    39.5,
+    40.4
+   ],
+   "facteur": 1.765,
+   "point_fixe_px": [
+    391,
+    363
+   ],
+   "contenu": "widget Date et sa liste de regroupements (haut gauche de l'éditeur)"
+  },
+  {
+   "n": 7,
+   "entree": [
+    44.7,
+    45.6
+   ],
+   "sortie": [
+    45.8,
+    46.8
+   ],
+   "facteur": 1.747,
+   "point_fixe_px": [
+    393,
+    296
+   ],
+   "point_fixe_sortie_px": [
+    393,
+    410
+   ],
+   "contenu": "bouton Visualization (bas gauche) puis sélecteur de visualisations ; le point fixe de la sortie diffère de celui de l'entrée (panoramique) ; mesure incertaine pendant le flou 45,1-45,9 (SIFT instable)",
+   "incertain": true
+  },
+  {
+   "n": 8,
+   "entree": [
+    48.9,
+    49.8
+   ],
+   "sortie": [
+    50.1,
+    51.0
+   ],
+   "facteur": 1.743,
+   "point_fixe_px": [
+    393,
+    209
+   ],
+   "contenu": "widget Date: Year et sa liste (Quarter)"
+  },
+  {
+   "n": 9,
+   "entree": [
+    52.55,
+    53.4
+   ],
+   "sortie": [
+    53.7,
+    54.6
+   ],
+   "facteur": 1.743,
+   "point_fixe_px": [
+    393,
+    163
+   ],
+   "contenu": "widget Date: Quarter et sa liste (Month) ; point fixe y=163 (la fenêtre est plus haute dans l'image que pour Z8 car le cadrage vise le haut de la liste)"
+  }
+ ],
+ "fondus": [
+  [
+   6.4,
+   7.1
+  ],
+  [
+   57.7,
+   57.9
+  ]
+ ],
+ "fenetre_ref": [
+  237,
+  115,
+  1446,
+  848
+ ],
+ "fenetre_note": "Fenetre au repos mesuree sur images 29,5 s et 55,5 s (pixels blancs R,G>225 sur lignes/colonnes) : x 237-1683, y 115-963 (largeur 1446, hauteur 848, ratio 1,705 -> viewport 1600 x 938, chrome_ui_px 0 : aucune barre d'adresse, le haut est la barre Metabase hamburger/logo/Search/+ New/roue). Coins arrondis + ombre portee, fond bleu (RGB ~(88,162,225) en BGR (225,162,88) -> #58A2E1) avec leger degrade plus fonce vers le bas. Bulle face cam ronde diametre ~304 px, x 1562-1866, y 728-1030 (centre ~(1714,880)), fixe pendant les zooms, bord blanc + ombre.",
+ "changements_ecran": [
+  6.4,
+  7.1,
+  10.65,
+  25.4,
+  33.5,
+  40.9,
+  44.4,
+  46.0,
+  51.7,
+  54.75,
+  57.7
+ ],
+ "camera": [
+  {
+   "t_debut": 0.0,
+   "t_fin": 6.4,
+   "type": "face_cam_plein_cadre",
+   "description": "Face cam seule en plein cadre 1920x1080, mur gris clair, le présentateur (casque audio, barbe) centré"
+  },
+  {
+   "t_debut": 6.4,
+   "t_fin": 7.1,
+   "type": "fondu_enchaine",
+   "description": "face cam floute puis fenetre Metabase apparait en transparence ; la bulle face cam ronde apparait en bas a droite des 7,0 s"
+  },
+  {
+   "t_debut": 7.1,
+   "t_fin": 57.7,
+   "type": "fenetre_au_repos_et_zooms",
+   "description": "Fenetre Metabase sur fond bleu avec bulle face cam ronde ; 9 zooms x1,75 (voir zooms_detail)"
+  },
+  {
+   "t_debut": 57.7,
+   "t_fin": 67.85,
+   "type": "carte_de_fin",
+   "description": "voir hors_metabase"
+  }
+ ],
+ "hors_metabase": {
+  "face_cam_ouverture": {
+   "t": [
+    0.0,
+    6.4
+   ],
+   "mise_en_page": "video face cam plein cadre (pas a recreer : meme video, voix a doubler). Pas de texte, pas de titre incruste, pas de sous-titre.",
+   "transition": "6,4-7,1 : flou gaussien croissant + fondu enchaine vers la fenetre Metabase (accueil « Greetings, Matthew ») qui apparait en transparence sur fond bleu ; la bulle ronde apparait a 7,0"
+  },
+  "fondu_sortie": {
+   "t": [
+    57.7,
+    57.9
+   ],
+   "description": "la fenetre se floute et passe en gris puis noir (57,7-57,85), puis la carte de fin claire arrive. Une bande noire en bas d'image (hauteur decroissante de 57,9 a ~59,6) ressemble a un defaut d'encodage de la source (images I consecutives 57,73-57,83) : ne pas la reproduire ; fond uni clair des 57,95."
+  },
+  "carte_de_fin": {
+   "t": [
+    57.9,
+    67.85
+   ],
+   "fond": "bleu tres clair uni (~#EAF3FA) avec dessin au trait tres pale en bas (montagnes/maisons, phare au centre-gauche vers x 570-640, ponts suspendus, voiliers) a ~8 % d'opacite, bande y 840-1080",
+   "elements": [
+    {
+     "nom": "titre",
+     "texte": "Thanks for watching!",
+     "position": "centre x ~1305 (milieu de la moitie droite), y ~273, largeur ~600 px",
+     "style": "gras sans-serif (Lato Bold), bleu marine fonce (~#0E3A5F), ~58 px"
+    },
+    {
+     "nom": "emplacement video",
+     "forme": "rectangle blanc arrondi (rayon ~10 px) x 996-1629, y 354-711 (ratio 16:9), ombre legere, vide (emplacement d'une vignette YouTube ajoutee par YouTube)"
+    },
+    {
+     "nom": "emplacement chaine",
+     "forme": "disque blanc diametre ~300 px centre (429,540), vide (avatar de chaine YouTube)"
+    },
+    {
+     "nom": "Subscribe",
+     "texte": "Subscribe",
+     "position": "sous le disque, centre ~ (441,774), ecriture manuscrite (script cursive, type Caveat Brush) bleu Metabase (#509EE3), ~50 px ; petite fleche courbe pointant vers le haut-droite (vers le disque) a sa droite (x ~ 540-575, y ~ 745-790)"
+    }
+   ],
+   "animation": "58,2 fond clair ; 58,3-59,1 apparition en fondu du disque, du rectangle et de « Subscribe » (le mot s'ecrit lettre par lettre : « Su », « Subs », « Subscr »... entre 58,3 et 59,0) ; 58,5-59,1 titre en fondu ; dessin du bas apparait en fondu ~59,0 ; ensuite statique jusqu'a 67,85 (derniere image). Pas de voix pendant la carte (voix finie a 57,12)."
+  }
+ },
+ "incrustations": [
+  {
+   "t": [
+    0,
+    67.85
+   ],
+   "type": "face_cam",
+   "contenu": "plein cadre 0-6,4 ; bulle ronde fixe en bas a droite 7,0-57,7 ; aucun sous-titre incruste ; aucune fleche ni annotation sur l'interface"
+  }
+ ],
+ "etat_initial": "Accueil Metabase connecte (« Greetings, Matthew », x-rays « A look at Accounts… », « Metabase tips », barre laterale gauche visible a 7,1 : Home, Add data, Our analytics, Databases, Models, Metrics, Trash). Instance en version ~0.56. Base « Sample Database ». Aucune question ouverte.",
+ "textes_sql": {
+  "colle_10_65": "SELECT\n  count(*),\n  {{date}}\nFROM\n  products\nGROUP BY\n  {{date}}",
+  "note": "7 lignes numerotees ; indentation 2 espaces sur count(*), {{date}} (ligne 3), products (ligne 5) et {{date}} (ligne 7) ; mots-cles SQL en majuscules ; virgule apres count(*) ; pas de point-virgule ; la meme variable {{date}} sert deux fois (SELECT et GROUP BY). Avant le collage l'editeur contient un modele gris « SELECT * FROM TABLE_NAME » (incertain). Collage unique (pas de frappe)."
+ },
+ "variables": [
+  {
+   "nom": "date",
+   "creation": "automatique a 10,65 (ouverture auto du panneau « Variables and parameters », onglets SETTINGS/HELP)",
+   "type_initial": "Text",
+   "libelle_widget_initial": "Date (Filter widget label)",
+   "reglages_initiaux": "How should users filter on this variable? Dropdown list / Search box / Input box (Input box coche) ; People can pick : Multiple values (i) / A single value (coche) ; Default filter widget value : Enter a default value… ; toggle Always require a value (non active)",
+   "type_final": "Time grouping (changement 25,3)",
+   "field_to_map_to": "Products > Created At (affiche « PRODUCTS / Created At », libelle (required) rouge tant que non rempli)",
+   "table_and_field_alias": "vide, placeholder MY_ALIAS.FIELD, icone (i)",
+   "parameter_widget_label": "Date (inchange)",
+   "time_grouping_options": "All (inchange)",
+   "default_parameter_widget_value": "vide (inchange)",
+   "widget_editeur": "icone horloge + « Date » + chevron ; une fois Year choisi : « Date: Year ✕ » ; puis « Date: Quarter ✕ », « Date: Month ✕ »",
+   "valeurs_proposees": "Minute, Hour, Day, Week, Month, Quarter, Year, More…"
+  }
+ ],
+ "valeurs_filtres": {
+  "widget_Date": [
+   "Year (39,3)",
+   "Quarter (50,4)",
+   "Month (53,7)"
+  ]
+ },
+ "objets_existants": [
+  {
+   "nom_en": "Sample Database",
+   "type": "base",
+   "note": "seule dependance ; table Products, champ Created At ; aucune question ni tableau de bord prealable. Question non sauvegardee (« New question », jamais enregistree)"
+  }
+ ],
+ "nom_question_sauvegardee": null,
+ "messages_erreur": [],
+ "notes": [
+  "Aucune erreur dans la demo, aucun enregistrement (pas de Save).",
+  "Resultats a reproduire (donnees d'exemple, a reverifier sur la version actuelle) : par annee 54/75/53/18 (total 200) ; par trimestre ~13 points ; par mois 37 lignes.",
+  "Zooms : x1,765 fixe (x1,75 pour les derniers) ; entrees/sorties de ~1,2 s chacune ; zoom Z1 sans plateau.",
+  "Version Metabase de l'original : ~0.56 (nouveau type « Time grouping » du panneau Variables) ; la version installee peut presenter des libelles/ordres differents : adapter en gardant les instants (PROCEDURE 3 bis).",
+  "Le panneau Variables est ouvert automatiquement au collage ; il n'y a pas de bouton {x} cliqué.",
+  "Les planches 2 s de planches.sh sont decalees d'environ 2 s ; ne pas s'y fier."
+ ],
+ "coupures": [
+  [
+   6.4,
+   7.1
+  ],
+  [
+   57.7,
+   57.9
+  ]
+ ],
+ "scenes": [
+  {
+   "nom": "Face cam",
+   "t": [
+    0,
+    6.4
+   ],
+   "resume": "introduction face cam"
+  },
+  {
+   "nom": "Nouvelle requete SQL",
+   "t": [
+    7.1,
+    12.3
+   ],
+   "resume": "New > SQL query ; collage de la requete"
+  },
+  {
+   "nom": "Variable date : type Text",
+   "t": [
+    12.3,
+    22.9
+   ],
+   "resume": "requete, panneau Variables, nom et type de la variable"
+  },
+  {
+   "nom": "Type Time grouping + Field to map to",
+   "t": [
+    22.9,
+    34.0
+   ],
+   "resume": "changer le type, Products > Created At"
+  },
+  {
+   "nom": "Widget Date : Year + Run",
+   "t": [
+    34.0,
+    41.8
+   ],
+   "resume": "ouvrir le widget, choisir Year, Run : tableau 4 lignes"
+  },
+  {
+   "nom": "Visualisation en courbe",
+   "t": [
+    43.8,
+    47.8
+   ],
+   "resume": "Visualization > Line"
+  },
+  {
+   "nom": "Quarter puis Month",
+   "t": [
+    48.4,
+    57.1
+   ],
+   "resume": "changer le regroupement et Run (courbe trimestrielle puis mensuelle) ; Hope you enjoy / Cheers"
+  },
+  {
+   "nom": "Carte de fin",
+   "t": [
+    57.9,
+    67.85
+   ],
+   "resume": "Thanks for watching! / Subscribe"
+  }
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Face cam plein cadre (hors Metabase)",
+   "ecran": "Face cam",
+   "phrase": 0,
+   "fin": 6.4
+  },
+  {
+   "t": 6.4,
+   "type": "fondu",
+   "cible": "Fondu enchaîné flou face cam -> fenêtre Metabase (voir hors_metabase)",
+   "ecran": "Accueil Metabase « Greetings, Matthew »",
+   "phrase": 1,
+   "fin": 7.1
+  },
+  {
+   "t": 7.9,
+   "type": "survol",
+   "cible": "« New » (bouton bleu en haut à droite, + New)",
+   "ecran": "Accueil Metabase (page d'accueil, carte « Greetings, Matthew », x-rays)",
+   "phrase": 2,
+   "t_arrivee": 7.9,
+   "t_clic": 8.05,
+   "pos_px": [
+    1580,
+    143
+   ],
+   "zoom": "Z1"
+  },
+  {
+   "t": 8.6,
+   "type": "survol",
+   "cible": "« SQL query » dans le menu déroulant (Question / SQL query / Dashboard)",
+   "ecran": "Menu New ouvert",
+   "phrase": 2,
+   "t_arrivee": 8.6,
+   "t_clic": 8.8,
+   "pos_px": [
+    1540,
+    227
+   ],
+   "note": "entrée en éditeur SQL vers 9,0 (panneau Data Reference « Sample Database » ouvert à droite, éditeur vide avec modèle « SELECT * FROM TABLE_NAME »)"
+  },
+  {
+   "t": 10.65,
+   "type": "coller",
+   "cible": "Coller la requête dans l'éditeur SQL (ctrl+V, saisie instantanée, pas de frappe)",
+   "ecran": "Éditeur SQL « New question », Sample Database ; le panneau Data Reference est remplacé par « Variables and parameters » (ouvert tout seul) dès 10,7 ; widget « Date » (icône T = type Text) apparaît en haut de l'éditeur",
+   "phrase": 3,
+   "t_arrivee": 10.3,
+   "t_clic": 10.65,
+   "pos_px": [
+    465,
+    321
+   ],
+   "note": "curseur immobile dans l'éditeur 10,2-10,6 puis légère dérive jusqu'à (654,429) à 12,0 ; zoom Z2 à partir de 10,75"
+  },
+  {
+   "t": 12.3,
+   "type": "attente",
+   "cible": "Requête visible en gros (zoom Z2) pendant « count star from products with two date variables » ; le curseur se promène sous la requête puis monte vers la ligne 7 (14,0-15,4) puis redescend",
+   "ecran": "Éditeur SQL, requête collée, aucun résultat",
+   "phrase": 4,
+   "fin": 17.3,
+   "note": "curseur : (654,429) 12,0 -> (628,464) 13,0 -> (332,340) 15,4 -> (362,409) 17,0 ; pas de clic"
+  },
+  {
+   "t": 19.0,
+   "type": "survol",
+   "cible": "Nom de variable « date » (lien bleu sous « Variable name ») dans le panneau « Variables and parameters » (onglet SETTINGS)",
+   "ecran": "Panneau variables ouvert à droite : Variable name = date ; Variable type = Text ; Filter widget label = Date ; Radio « Dropdown list / Search box / Input box » (Input box coché) ; People can pick : Multiple values / A single value (coché) ; Default filter widget value « Enter a default value… » ; toggle « Always require a value »",
+   "phrase": 5,
+   "t_arrivee": 19.0,
+   "t_clic": null,
+   "pos_px": [
+    1388,
+    413
+   ],
+   "fin": 20.5,
+   "note": "le curseur désigne « date » 18,2-20,5 sans clic"
+  },
+  {
+   "t": 21.5,
+   "type": "survol",
+   "cible": "Menu « Variable type » (liste déroulante, valeur Text)",
+   "ecran": "Panneau variables",
+   "phrase": 5,
+   "t_arrivee": 22.2,
+   "t_clic": 22.6,
+   "pos_px": [
+    1560,
+    499
+   ],
+   "note": "liste ouverte visible à 23,0 : Text, Number, Date, Boolean, Field Filter, Time grouping"
+  },
+  {
+   "t": 24.0,
+   "type": "survol",
+   "cible": "Option « Time grouping » (dernière de la liste)",
+   "ecran": "Liste Variable type ouverte",
+   "phrase": 6,
+   "t_arrivee": 24.0,
+   "t_clic": 25.3,
+   "pos_px": [
+    1493,
+    740
+   ],
+   "note": "curseur immobile 24,0-25,3 ; panoramique du zoom Z3 vers le bas 23,5-25,3"
+  },
+  {
+   "t": 25.4,
+   "type": "attente",
+   "cible": "Après le choix, le sélecteur « Field to map to (required) » s'ouvre tout seul : liste « Sample Database » : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products (ordre alphabétique, chevrons >)",
+   "ecran": "Variable type = Time grouping ; Field to map to = Select… (liste ouverte)",
+   "phrase": 7,
+   "fin": 29.7,
+   "note": "curseur survole Analytic Events (surligné) 25,4-26,6 sans clic, remonte vers « Select… » 26,8-27,8 (rest ~ (1436,582)->(1522,584)), puis zoom Z4 (26,7-28,8) ; rest immobile 28,4-29,5"
+  },
+  {
+   "t": 29.8,
+   "type": "survol",
+   "cible": "« Products » (dernière ligne visible de la liste Sample Database)",
+   "ecran": "Liste des tables ouverte",
+   "phrase": 9,
+   "t_arrivee": 29.8,
+   "t_clic": 30.3,
+   "pos_px": [
+    1465,
+    926
+   ],
+   "note": "Products surligné ; au clic la liste devient « < Products » + champ « Find… » + « Created At » (visible 30,5)"
+  },
+  {
+   "t": 31.4,
+   "type": "survol",
+   "cible": "« Created At » (icône calendrier) sous « < Products / Find… »",
+   "ecran": "Liste des champs de Products",
+   "phrase": 9,
+   "t_arrivee": 31.4,
+   "t_clic": 32.4,
+   "pos_px": [
+    1455,
+    777
+   ],
+   "note": "Created At déjà surligné en bleu 31,1-32,3 (la ligne est la seule du sous-menu) ; sélection effective vers 32,5 : champ affiché « PRODUCTS / Created At »"
+  },
+  {
+   "t": 33.2,
+   "type": "survol",
+   "cible": "Zone « Parameter widget label » (valeur Date)",
+   "ecran": "Panneau variables défilé : Variable type = Time grouping ; Field to map to = Products / Created At ; Table and field alias (i) = placeholder MY_ALIAS.FIELD ; Parameter widget label = Date ; Time grouping options = All ; Default parameter widget value (vide)",
+   "phrase": 9,
+   "t_arrivee": 33.2,
+   "t_clic": null,
+   "pos_px": [
+    1493,
+    809
+   ],
+   "note": "le panneau défile de lui-même sous le curseur 32,5-33,0 ; aucun réglage modifié (tous les défauts). Le widget « Date » (icône horloge) apparaît dans l'éditeur à 33,5"
+  },
+  {
+   "t": 34.4,
+   "type": "clic",
+   "cible": "Widget « Date » (icône horloge + chevron) en haut à gauche de l'éditeur, à droite de « Sample Database »",
+   "ecran": "Éditeur : requête à gauche, panneau à droite, zone résultats vide « To run your code, click on the Run button or type (⌘ + return) / Here's where your results will appear »",
+   "phrase": 10,
+   "t_arrivee": 34.4,
+   "t_clic": 34.8,
+   "pos_px": [
+    467,
+    262
+   ],
+   "zoom": "Z6",
+   "note": "liste ouverte à 35,0 : Minute, Hour, Day, Week, Month, Quarter, Year, More…"
+  },
+  {
+   "t": 36.2,
+   "type": "survol",
+   "cible": "« Year » dans la liste des regroupements (puis « Quarter » 38,0-38,6, puis retour sur « Year » 39,0)",
+   "ecran": "Liste des regroupements ouverte (Year surligné)",
+   "phrase": 10,
+   "t_arrivee": 36.2,
+   "t_clic": 39.3,
+   "pos_px": [
+    464,
+    512
+   ],
+   "note": "aller-retour du curseur Year -> Quarter -> Year ; clic sur Year ~39,3 ; widget devient « Date: Year ✕ » (vu à 40,0)"
+  },
+  {
+   "t": 40.8,
+   "type": "clic",
+   "cible": "Bouton Run (carré bleu avec triangle, à droite de l'éditeur)",
+   "ecran": "Widget Date: Year ; résultats vides",
+   "phrase": 12,
+   "t_arrivee": 40.8,
+   "t_clic": 40.9,
+   "pos_px": [
+    1291,
+    516
+   ],
+   "note": "infobulle « Run query (⌘ + return) » visible 41,0-41,8"
+  },
+  {
+   "t": 41.0,
+   "type": "resultat",
+   "cible": "Tableau 4 lignes : colonnes COUNT(*) et DATE_TRUNC(YEAR, PUBLIC.PRODUCTS.CREATED_AT) : 54 / January 1, 2022, 12:00 AM ; 75 / January 1, 2023 ; 53 / January 1, 2024 ; 18 / January 1, 2025",
+   "ecran": "Résultats en tableau, pied : bouton « Visualization », « Showing 4 rows », durée 15ms",
+   "phrase": 12
+  },
+  {
+   "t": 43.8,
+   "type": "clic",
+   "cible": "Bouton « Visualization » (bas à gauche, à côté de l'icône réglages)",
+   "ecran": "Tableau 4 lignes",
+   "phrase": 13,
+   "t_arrivee": 43.8,
+   "t_clic": 44.4,
+   "pos_px": [
+    332,
+    944
+   ],
+   "zoom": "Z7",
+   "note": "le sélecteur de visualisations s'ouvre (flou de transition 44,7-45,3)"
+  },
+  {
+   "t": 45.4,
+   "type": "clic",
+   "cible": "« Line » dans la grille de visualisations (Table, Bar, Line, Pie / Row, Area, Combo, Trend / Funnel, Detail, Scatter, Waterfall / OTHER CHARTS : Number, Pivot Table, Gauge, Progress, Map, Sankey)",
+   "ecran": "Sélecteur de visualisations ouvert",
+   "phrase": 14,
+   "t_arrivee": 45.2,
+   "t_clic": 45.6,
+   "pos_px": [
+    450,
+    298
+   ],
+   "note": "Line cerclé de bleu à 46,0 ; la courbe apparaît déjà derrière le sélecteur"
+  },
+  {
+   "t": 46.4,
+   "type": "clic",
+   "cible": "« Visualization » (même bouton) pour refermer le sélecteur",
+   "ecran": "Courbe visible",
+   "phrase": 14,
+   "t_arrivee": 46.4,
+   "t_clic": 46.55,
+   "pos_px": [
+    437,
+    930
+   ],
+   "note": "sélecteur refermé à 47,0 ; hypothèse : clic sur Visualization (le curseur y reste 46,4-47,3)"
+  },
+  {
+   "t": 47.0,
+   "type": "resultat",
+   "cible": "Courbe 4 points 2022-2025 : axe X « DATE_TRUNC(YEAR, PUBLIC.PRODUCTS.CREATED_AT) » graduations 2022, 2023, 2024, 2025 ; axe Y « COUNT(*) » 0-80 ; valeurs 54, 75, 53, 18 (monte puis descend) ; pied « Showing 4 rows »",
+   "ecran": "Courbe unique en ligne",
+   "phrase": 15
+  },
+  {
+   "t": 48.8,
+   "type": "clic",
+   "cible": "Widget « Date: Year ✕ » en haut à gauche de l'éditeur",
+   "ecran": "Courbe annuelle",
+   "phrase": 16,
+   "t_arrivee": 48.8,
+   "t_clic": 48.9,
+   "pos_px": [
+    481,
+    267
+   ],
+   "zoom": "Z8"
+  },
+  {
+   "t": 49.8,
+   "type": "clic",
+   "cible": "« Quarter » dans la liste (Minute, Hour, Day, Week, Month, Quarter, Year, More…)",
+   "ecran": "Liste ouverte, Year surligné au départ",
+   "phrase": 16,
+   "t_arrivee": 49.8,
+   "t_clic": 50.4,
+   "pos_px": [
+    478,
+    486
+   ],
+   "note": "widget « Date: Quarter ✕ » à 51,0 ; la courbe n'est pas encore recalculée"
+  },
+  {
+   "t": 51.4,
+   "type": "clic",
+   "cible": "Bouton Run (carré bleu)",
+   "ecran": "Widget Date: Quarter ; courbe annuelle",
+   "phrase": 17,
+   "t_arrivee": 51.4,
+   "t_clic": 51.7,
+   "pos_px": [
+    1306,
+    515
+   ],
+   "note": "infobulle Run query visible 51,4-52,0"
+  },
+  {
+   "t": 52.0,
+   "type": "resultat",
+   "cible": "Courbe par trimestre : axe X « DATE_TRUNC(QUARTER, PUBLIC.PRODUCTS.CREATED_AT) » graduations Q2 2022, Q1 2023, Q3 2023, Q1 2024, Q3 2024… ; axe Y « COUNT(*) » 0-25 ; environ 13 points (14, 22, 18, 18, 19, 16, 22, 16, 15, 10, 12…)",
+   "ecran": "Courbe trimestrielle",
+   "phrase": 17
+  },
+  {
+   "t": 52.4,
+   "type": "clic",
+   "cible": "Widget « Date: Quarter ✕ »",
+   "ecran": "Courbe trimestrielle",
+   "phrase": 18,
+   "t_arrivee": 52.4,
+   "t_clic": 52.8,
+   "pos_px": [
+    476,
+    266
+   ],
+   "zoom": "Z9"
+  },
+  {
+   "t": 53.4,
+   "type": "clic",
+   "cible": "« Month » dans la liste (Quarter surligné au départ)",
+   "ecran": "Liste ouverte",
+   "phrase": 18,
+   "t_arrivee": 53.4,
+   "t_clic": 53.7,
+   "pos_px": [
+    490,
+    442
+   ],
+   "note": "widget « Date: Month ✕ » à 54,0 ; courbe encore trimestrielle"
+  },
+  {
+   "t": 54.4,
+   "type": "clic",
+   "cible": "Bouton Run (carré bleu)",
+   "ecran": "Widget Date: Month ; courbe trimestrielle",
+   "phrase": 18,
+   "t_arrivee": 54.4,
+   "t_clic": 54.75,
+   "pos_px": [
+    1284,
+    509
+   ],
+   "note": "infobulle Run query à 55,0"
+  },
+  {
+   "t": 55.0,
+   "type": "resultat",
+   "cible": "Courbe mensuelle : « Showing 37 rows », 17ms ; axe X « DATE_TRUNC(MONTH, PUBLIC.PRODUCTS.CREATED_AT) » graduations January 2023, January 2024, January 2025 ; axe Y « COUNT(*) » 0-10 ; courbe en dents de scie (10 max)",
+   "ecran": "Courbe mensuelle",
+   "phrase": 19,
+   "fin": 57.7
+  },
+  {
+   "t": 55.4,
+   "type": "attente",
+   "cible": "Curseur immobile au milieu du panneau (rest (1143,494)) jusqu'à la fin ; le présentateur fait le signe de la paix (V) dans la bulle face cam dès ~56,6",
+   "ecran": "Courbe mensuelle, aucun changement",
+   "phrase": 20,
+   "fin": 57.7
+  },
+  {
+   "t": 57.7,
+   "type": "fondu",
+   "cible": "Fondu de la fenêtre vers noir/gris foncé puis carte de fin claire (voir hors_metabase)",
+   "ecran": "Carte de fin",
+   "fin": 58.6
+  },
+  {
+   "t": 58.6,
+   "type": "attente",
+   "cible": "Carte de fin « Thanks for watching! » + Subscribe (voir hors_metabase)",
+   "ecran": "Carte de fin",
+   "fin": 67.85
+  }
+ ]
+}

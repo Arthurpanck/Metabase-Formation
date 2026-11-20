@@ -1,0 +1,86 @@
+{
+ "_doc": "Doublage FR de « Time grouping parameters in SQL » (046, 67,85 s ; voix EN jusqu'à 57,1 s, carte de fin muette), rejoué dans Metabase 0.65.6.2 en français, voix féminine Clémence, vouvoiement / « on ». t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (phrases 13-14 regroupées à 40,56 ; 20-21 regroupées à 55,0 ; la phrase 9 « We're looking at products » introduit le clic de la phrase 10). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py ; « champ à associer » écrit sans guillemets : l’arbre d’accessibilité le capte fusionné, « Champ à associer(obligatoire) Sélectionner... », alors qu’il est bien affiché) ; ils sont retirés du texte lu (texte_oral : SQL lu « S Q L », count(*) lu « count étoile », products sans s final, Created At en minuscules). Consignes : aucune mention de version ni de nouveauté (1re phrase = présentation neutre du sujet, voix sur la carte de titre 0-7 s) ; « Hope you enjoy. Cheers. » = conclusion neutre ; aucun appel à s'abonner. Écran 0.65 : « Nouveau » → « Requête SQL », panneau « Variables et paramètres », « Type de variable » « Texte » → « Regroupement temporel », « Champ à associer » → « Products » → « Created At », widget « Date » (« Année », « Trimestre », « Mois »), bouton d'exécution, « Visualisation » → « Courbe » (fermeture par « Terminé », non dite). « two date variables » = deux fois la variable date (une seule variable {{date}}). Aucune année citée (données +3 ans). Écrit en voyant les 21 planches de travail/<slug>/contexte/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Voyons les paramètres de regroupement temporel dans une requête SQL.",
+   "texte_oral": "Voyons les paramètres de regroupement temporel dans une requête S Q L."
+  },
+  {
+   "t": 5.64,
+   "texte": "Je vous montre."
+  },
+  {
+   "t": 7.26,
+   "texte": "Dans « Nouveau », je choisis « Requête SQL ».",
+   "texte_oral": "Dans Nouveau, je choisis Requête S Q L."
+  },
+  {
+   "t": 10.28,
+   "texte": "Je colle une requête."
+  },
+  {
+   "t": 12.26,
+   "texte": "Un simple count(*) sur products, avec deux fois la variable date.",
+   "texte_oral": "Un simple count étoile sur product, avec deux fois la variable date."
+  },
+  {
+   "t": 17.64,
+   "texte": "À droite, le « Nom de variable » est date, et le « Type de variable », « Texte »."
+  },
+  {
+   "t": 22.92,
+   "texte": "Je choisis « Regroupement temporel »."
+  },
+  {
+   "t": 25.62,
+   "texte": "Puis, le champ à associer :"
+  },
+  {
+   "t": 27.9,
+   "texte": "on veut « Products » :",
+   "texte_oral": "on veut Product :"
+  },
+  {
+   "t": 29.52,
+   "texte": "je clique dessus, puis sur « Created At ».",
+   "texte_oral": "je clique dessus, puis sur created at."
+  },
+  {
+   "t": 33.98,
+   "texte": "Dans « Date », on a les regroupements : « Année », « Trimestre », « Mois »."
+  },
+  {
+   "t": 38.82,
+   "texte": "Je prends « Année »."
+  },
+  {
+   "t": 40.56,
+   "texte": "J'exécute. Pour un plus joli rendu, j'ouvre « Visualisation »."
+  },
+  {
+   "t": 45.56,
+   "texte": "Disons une « Courbe »."
+  },
+  {
+   "t": 47.36,
+   "texte": "Parfait."
+  },
+  {
+   "t": 48.36,
+   "texte": "Maintenant, je passe à « Trimestre »."
+  },
+  {
+   "t": 51.14,
+   "texte": "J'exécute."
+  },
+  {
+   "t": 52.46,
+   "texte": "Puis « Mois », et j'exécute."
+  },
+  {
+   "t": 55.0,
+   "texte": "Voilà pour le regroupement temporel."
+  }
+ ]
+}

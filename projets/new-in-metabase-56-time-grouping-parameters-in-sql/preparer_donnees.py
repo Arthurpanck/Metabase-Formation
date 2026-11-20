@@ -36,9 +36,20 @@ def api(m, p, b=None, raw=None, ctype='application/json'):
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
 
 
+SQL = "SELECT\n  count(*),\n  {{date}}\nFROM\n  products\nGROUP BY\n  {{date}}"
+
+
 def questions(ids):
-    """Aucune question de départ dans l'original."""
-    return {}
+    """Aucune question de départ dans l'original. Une seule question, pour la carte de titre (motion design à la place
+    de la face cam) : la même requête, enregistrée, dont on filme le widget « Date » ouvert (Minute … Année)."""
+    tag = {"id": "5e6a1d1e-0046-4c3b-9a1e-000000000046", "name": "date", "display-name": "Date", "type": "temporal-unit",
+           "dimension": ["field", ids['champs']['PRODUCTS.CREATED_AT'], None]}
+    q = api('POST', '/card', {"name": "Produits par période", "display": "line", "collection_id": None,
+             "visualization_settings": {"graph.dimensions": ["date_trunc"], "graph.metrics": ["count"]},
+             "dataset_query": {"database": ids['db'], "type": "native", "native": {"query": SQL, "template-tags": {"date": tag}}},
+             "parameters": [{"id": tag['id'], "type": "temporal-unit", "target": ["dimension", ["template-tag", "date"]],
+                             "name": "Date", "slug": "date", "default": "month"}]})
+    return {"q_titre": q['id']}
 
 
 if '--reset' in sys.argv:
