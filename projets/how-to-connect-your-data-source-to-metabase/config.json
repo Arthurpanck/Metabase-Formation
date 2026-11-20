@@ -1,0 +1,261 @@
+{
+ "titre": "How to connect your data source to Metabase",
+ "source": "videos_en/061_Avance_How_to_connect_your_data_source_to_Metabase.mp4",
+ "base": "http://localhost:3001",
+ "sans_connexion": true,
+ "start": "/setup",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1566,
+  "h": 838
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "montage": {
+  "duree": 160.0,
+  "fond": "#EDEDED",
+  "fenetre_largeur": 1566,
+  "fenetre_haut": 121,
+  "zoom_point_fixe": true,
+  "zoom_courbe": "sortie",
+  "ecart_ancres_min": 0.02,
+  "zoom_auto_marge": 40,
+  "fondu_fin": [
+   161,
+   162
+  ],
+  "_fenetre": "fenêtre de l'original [177, 121, 1566, 838] (clip B), échelle 1:1 ; clips A (0-10,4) et C (148,7-156,7) plus étroits dans l'original : même fenêtre ici ; bulle face cam non reproduite",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, auto, null, facteur(, etapes)] : instants et facteurs de l'original (storyboard.zooms_detail, SIFT), point fixe = curseur FR (auto) ; panoramiques de l'original = glissement entre deux étapes",
+  "zooms": [
+   [
+    24.0,
+    24.8,
+    29.6,
+    30.4,
+    "auto",
+    null,
+    1.56
+   ],
+   [
+    34.5,
+    35.4,
+    39.2,
+    40.1,
+    "auto",
+    null,
+    1.97,
+    [
+     [
+      34.5,
+      38.5,
+      "auto",
+      null,
+      1.97
+     ],
+     [
+      39.1,
+      40.1,
+      "auto",
+      null,
+      1.97
+     ]
+    ]
+   ],
+   [
+    47.2,
+    48.0,
+    53.1,
+    53.9,
+    "auto",
+    null,
+    1.56
+   ],
+   [
+    55.9,
+    56.7,
+    60.7,
+    61.6,
+    "auto",
+    null,
+    1.96,
+    [
+     [
+      55.9,
+      59.3,
+      "auto",
+      null,
+      1.96
+     ],
+     [
+      60.0,
+      61.6,
+      "auto",
+      null,
+      1.96
+     ]
+    ]
+   ],
+   [
+    63.9,
+    64.7,
+    67.0,
+    67.9,
+    "auto",
+    null,
+    1.58
+   ],
+   [
+    79.6,
+    80.5,
+    86.1,
+    86.9,
+    "auto",
+    null,
+    1.55,
+    [
+     [
+      79.6,
+      80.8,
+      "auto",
+      null,
+      1.55
+     ],
+     [
+      81.6,
+      86.9,
+      "auto",
+      null,
+      1.55
+     ]
+    ]
+   ],
+   [
+    90.3,
+    91.2,
+    94.0,
+    94.9,
+    "auto",
+    null,
+    1.97
+   ],
+   [
+    95.6,
+    96.4,
+    98.9,
+    99.8,
+    "auto",
+    null,
+    1.96
+   ],
+   [
+    105.5,
+    106.3,
+    108.0,
+    108.9,
+    "auto",
+    null,
+    1.56
+   ],
+   [
+    113.9,
+    114.7,
+    115.8,
+    116.6,
+    "auto",
+    null,
+    1.485,
+    [
+     [
+      113.9,
+      114.8,
+      "auto",
+      null,
+      1.485
+     ],
+     [
+      115.6,
+      116.6,
+      "auto",
+      null,
+      1.485
+     ]
+    ]
+   ],
+   [
+    120.8,
+    121.7,
+    128.6,
+    129.6,
+    "auto",
+    null,
+    1.965
+   ],
+   [
+    130.9,
+    131.7,
+    133.4,
+    134.3,
+    "auto",
+    null,
+    1.54
+   ],
+   [
+    136.8,
+    137.6,
+    139.7,
+    140.6,
+    "auto",
+    null,
+    1.56
+   ]
+  ],
+  "cartes": [
+   [
+    10.4,
+    10.9,
+    "voile.png",
+    0.25
+   ],
+   [
+    148.1,
+    148.7,
+    "voile.png",
+    0.3
+   ],
+   {
+    "image": "gris.png",
+    "debut": 156.7,
+    "fin": 157.1,
+    "fondu": 0
+   }
+  ],
+  "_cartes": "voiles sombres des deux fondus par le noir de l'original (10,4-10,9 ; 148,1-148,7), coupe sur gris sombre (156,7-157,1) avant l'écran de fin",
+  "fin_logo": {
+   "debut": 157.1,
+   "fondu": 0.01,
+   "fond": "#ECF5FA",
+   "pas": 35,
+   "rayon": 12,
+   "logo_retard": 0.0,
+   "animation": "assemblage",
+   "anim_duree": 0.9,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "noir": 159.97
+  },
+  "_fin": "écran de fin de l'original : fond bleu très pâle et logo de points qui s'assemble (157,1-160), sans texte, dernière image noire"
+ }
+}

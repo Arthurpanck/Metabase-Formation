@@ -5,363 +5,490 @@
   {
    "t": 0.0,
    "fin": 0.72,
-   "texte_en": "What's up guys?"
+   "texte_en": "What's up guys?",
+   "actions": [
+    0
+   ],
+   "segment": "A intro, curseur immobile"
   },
   {
    "t": 0.8,
    "fin": 6.34,
-   "texte_en": "This is Matthew from Metabase, and I want to show you how fast you can get connected to your database and start analyzing your data."
+   "texte_en": "This is Matthew from Metabase, and I want to show you how fast you can get connected to your database and start analyzing your data.",
+   "actions": [],
+   "segment": "A intro"
   },
   {
    "t": 6.7,
    "fin": 8.92,
-   "texte_en": "And you can do this whether you're technical or non-technical."
+   "texte_en": "And you can do this whether you're technical or non-technical.",
+   "actions": [],
+   "segment": "A intro"
   },
   {
    "t": 9.12,
    "fin": 10.64,
-   "texte_en": "So let's jump right into it."
+   "texte_en": "So let's jump right into it.",
+   "actions": [],
+   "segment": "A intro, fondu à 10,4"
   },
   {
    "t": 10.9,
    "fin": 13.36,
-   "texte_en": "Here we have a fresh instance of Metabase running."
+   "texte_en": "Here we have a fresh instance of Metabase running.",
+   "actions": [],
+   "segment": "B : assistant"
   },
   {
    "t": 13.82,
    "fin": 20.6,
-   "texte_en": "I've gone through the first couple steps, but the next step is to add your data, and you can connect to your database or your data warehouse."
+   "texte_en": "I've gone through the first couple steps, but the next step is to add your data, and you can connect to your database or your data warehouse.",
+   "actions": [],
+   "segment": "B : étape Add your data"
   },
   {
    "t": 20.84,
    "fin": 22.82,
-   "texte_en": "In this example, we'll be connecting to Postgres."
+   "texte_en": "In this example, we'll be connecting to Postgres.",
+   "actions": [],
+   "segment": "B"
   },
   {
    "t": 23.24,
    "fin": 25.32,
-   "texte_en": "So I'll go ahead and click on Postgres."
+   "texte_en": "So I'll go ahead and click on Postgres.",
+   "actions": [
+    1,
+    2
+   ],
+   "segment": "B : clic PostgreSQL 23,9"
   },
   {
    "t": 25.32,
    "fin": 29.1,
-   "texte_en": "For our display name, I'm going to put in taco shop."
+   "texte_en": "For our display name, I'm going to put in taco shop.",
+   "actions": [
+    3,
+    4
+   ],
+   "segment": "B : Display name (clic 26,4, frappe 27,4->28,9)"
   },
   {
    "t": 29.62,
    "fin": 33.24,
-   "texte_en": "You can always change this later, but this is how it shows up for your users in Metabase."
+   "texte_en": "You can always change this later, but this is how it shows up for your users in Metabase.",
+   "actions": [
+    5
+   ],
+   "segment": "B : formulaire, curseur sur Host"
   },
   {
    "t": 33.92,
    "fin": 40.26,
-   "texte_en": "Next, go ahead and get the host name, the port, the database name, username, and password, and I'll see you in a second."
+   "texte_en": "Next, go ahead and get the host name, the port, the database name, username, and password, and I'll see you in a second.",
+   "actions": [],
+   "segment": "B : zoom 34,5 puis collages ⌘V 41,1-43,3"
   },
   {
    "t": 43.86,
    "fin": 46.9,
-   "texte_en": "Once you have that added, we can come over here to schemas."
+   "texte_en": "Once you have that added, we can come over here to schemas.",
+   "actions": [
+    11
+   ],
+   "segment": "B : curseur vers Schemas"
   },
   {
    "t": 47.14,
    "fin": 52.68,
-   "texte_en": "You can select all, or I'm going to go only these, and I only want to see our public schema."
+   "texte_en": "You can select all, or I'm going to go only these, and I only want to see our public schema.",
+   "actions": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "segment": "B : Schemas > Only these… > public"
   },
   {
    "t": 52.96,
    "fin": 53.94,
-   "texte_en": "So I'll put that in there."
+   "texte_en": "So I'll put that in there.",
+   "actions": [
+    16
+   ],
+   "segment": "B"
   },
   {
    "t": 54.2,
    "fin": 57.26,
-   "texte_en": "And we have more advanced security like SSL or SSH."
+   "texte_en": "And we have more advanced security like SSL or SSH.",
+   "actions": [],
+   "segment": "B : survol SSL/SSH"
   },
   {
    "t": 57.68,
    "fin": 59.06,
-   "texte_en": "So you can turn that on if you want."
+   "texte_en": "So you can turn that on if you want.",
+   "actions": [
+    17
+   ],
+   "segment": "B"
   },
   {
    "t": 59.26,
    "fin": 61.04,
-   "texte_en": "And then we're going to hit connect database."
+   "texte_en": "And then we're going to hit connect database.",
+   "actions": [
+    17,
+    18
+   ],
+   "segment": "B : clic Connect database 60,3"
   },
   {
    "t": 63.14,
    "fin": 67.64,
-   "texte_en": "Next, we'll go ahead and click finish and take me to Metabase."
+   "texte_en": "Next, we'll go ahead and click finish and take me to Metabase.",
+   "actions": [
+    19,
+    20
+   ],
+   "segment": "B : Finish 64,6 ; Take me to Metabase 66,5"
   },
   {
    "t": 68.68,
    "fin": 74.36,
-   "texte_en": "And depending on the size of your data warehouse, or your database, this may take a little bit time to sync."
+   "texte_en": "And depending on the size of your data warehouse, or your database, this may take a little bit time to sync.",
+   "actions": [],
+   "segment": "B : accueil en chargement"
   },
   {
    "t": 74.64,
    "fin": 78.84,
-   "texte_en": "But once it's there, any user can log in and start playing around with the data."
+   "texte_en": "But once it's there, any user can log in and start playing around with the data.",
+   "actions": [],
+   "segment": "B : explorations visibles 77,8"
   },
   {
    "t": 79.2,
    "fin": 85.42,
-   "texte_en": "So we'll go to databases, we'll go to taco shop, and we'll click on taco shop orders."
+   "texte_en": "So we'll go to databases, we'll go to taco shop, and we'll click on taco shop orders.",
+   "actions": [
+    21,
+    22,
+    23
+   ],
+   "segment": "B : Databases 79,9 ; Taco Shop 81,6 ; Taco Shop Orders 83,5"
   },
   {
    "t": 86.92,
    "fin": 90.04,
-   "texte_en": "Once this loads, there's some really cool things that we can do."
+   "texte_en": "Once this loads, there's some really cool things that we can do.",
+   "actions": [],
+   "segment": "B : table en chargement « Doing science… »"
   },
   {
    "t": 90.24,
    "fin": 98.86,
-   "texte_en": "Like if I hover over item, I can see the six distinct menu items, I can hover over here and I can see average min and max for the price."
+   "texte_en": "Like if I hover over item, I can see the six distinct menu items, I can hover over here and I can see average min and max for the price.",
+   "actions": [
+    24,
+    25
+   ],
+   "segment": "B : survol Item 90,6 ; Price 95,8"
   },
   {
    "t": 99.38,
    "fin": 102.94,
-   "texte_en": "But say I don't know SQL, I want to see our sales over time."
+   "texte_en": "But say I don't know SQL, I want to see our sales over time.",
+   "actions": [],
+   "segment": "B : curseur sur Price"
   },
   {
    "t": 103.26,
    "fin": 104.48,
-   "texte_en": "How could I do something like that?"
+   "texte_en": "How could I do something like that?",
+   "actions": [],
+   "segment": "B"
   },
   {
    "t": 104.68,
    "fin": 108.58,
-   "texte_en": "Well, I could just click on total, and I can say sum over time."
+   "texte_en": "Well, I could just click on total, and I can say sum over time.",
+   "actions": [
+    26,
+    27
+   ],
+   "segment": "B"
   },
   {
    "t": 109.98,
    "fin": 110.1,
-   "texte_en": "Cool."
+   "texte_en": "Cool.",
+   "actions": [],
+   "segment": "B : clic Total 105,7"
   },
   {
    "t": 110.26,
    "fin": 114.08,
-   "texte_en": "Now we're looking at our total sales over time, we're looking at it by week."
+   "texte_en": "Now we're looking at our total sales over time, we're looking at it by week.",
+   "actions": [
+    28
+   ],
+   "segment": "B : Sum over time 107,5"
   },
   {
    "t": 114.42,
    "fin": 115.8,
-   "texte_en": "But let's look at this by month."
+   "texte_en": "But let's look at this by month.",
+   "actions": [
+    28,
+    29
+   ],
+   "segment": "B : chargement"
   },
   {
    "t": 116.24,
    "fin": 117.34,
-   "texte_en": "So we can click that."
+   "texte_en": "So we can click that.",
+   "actions": [],
+   "segment": "B : courbe par semaine"
   },
   {
    "t": 118.06,
    "fin": 119.8,
-   "texte_en": "And we have this nice line chart."
+   "texte_en": "And we have this nice line chart.",
+   "actions": [],
+   "segment": "B : by Week 114,3"
   },
   {
    "t": 119.94,
    "fin": 125.1,
-   "texte_en": "If I go here and hover, you can see that in the tooltip, we have a date, we have a sum of total."
+   "texte_en": "If I go here and hover, you can see that in the tooltip, we have a date, we have a sum of total.",
+   "actions": [
+    30
+   ],
+   "segment": "B : Month 115,8"
   },
   {
    "t": 125.42,
    "fin": 130.32,
-   "texte_en": "And you can see that we're down negative 13% compared to the previous month."
+   "texte_en": "And you can see that we're down negative 13% compared to the previous month.",
+   "actions": [
+    31,
+    32
+   ],
+   "segment": "B : chargement"
   },
   {
    "t": 130.84,
    "fin": 134.42,
-   "texte_en": "Maybe here we have like this spike, we want to know what happened."
+   "texte_en": "Maybe here we have like this spike, we want to know what happened.",
+   "actions": [
+    31,
+    32
+   ],
+   "segment": "B : courbe mensuelle"
   },
   {
    "t": 135.02,
    "fin": 140.18,
-   "texte_en": "So right out of the box, I can just click on this and I can say let's break this out by item."
+   "texte_en": "So right out of the box, I can just click on this and I can say let's break this out by item.",
+   "actions": [
+    32,
+    33,
+    34
+   ],
+   "segment": "B : survol point novembre 120,5"
   },
   {
    "t": 141.44,
    "fin": 148.14,
-   "texte_en": "This loads and now I see our six menu items and I can see our California burrito have the top sales."
+   "texte_en": "This loads and now I see our six menu items and I can see our California burrito have the top sales.",
+   "actions": [
+    36,
+    37,
+    38
+   ],
+   "segment": "B : infobulle -13,18 %"
   },
   {
    "t": 148.62,
    "fin": 149.42,
-   "texte_en": "Thanks for watching guys."
+   "texte_en": "Thanks for watching guys.",
+   "actions": [
+    39
+   ],
+   "segment": "B : point décembre 131,2"
   },
   {
    "t": 149.62,
    "fin": 155.46,
-   "texte_en": "And if you want to connect to your own database and start analyzing data with meta base, you can try it free for 14 days."
+   "texte_en": "And if you want to connect to your own database and start analyzing data with meta base, you can try it free for 14 days.",
+   "actions": [],
+   "segment": "B : clic 137,3 ; Break out by… 138,5 ; Item 139,6"
   },
   {
    "t": 155.82,
    "fin": 156.14,
-   "texte_en": "See ya."
+   "texte_en": "See ya.",
+   "actions": [],
+   "segment": "B : barres ; survol California Burrito 142,3 puis 145,3"
   }
  ],
  "zooms": [
   [
    24.0,
-   24.1,
-   29.8,
+   24.8,
+   29.6,
    30.4,
-   1.556
+   1.56
   ],
   [
-   34.4,
-   34.6,
-   39.5,
-   40.2,
-   1.966
+   34.5,
+   35.4,
+   39.2,
+   40.1,
+   1.97
   ],
   [
-   47.1,
-   47.3,
-   53.3,
-   54.0,
-   1.556
+   47.2,
+   48.0,
+   53.1,
+   53.9,
+   1.56
   ],
   [
-   55.8,
    55.9,
-   60.6,
-   61.8,
-   1.973
+   56.7,
+   60.7,
+   61.6,
+   1.96
   ],
   [
-   63.8,
-   64.1,
-   66.9,
-   67.8,
-   1.558
+   63.9,
+   64.7,
+   67.0,
+   67.9,
+   1.58
   ],
   [
    79.6,
-   80.3,
-   86.2,
+   80.5,
+   86.1,
    86.9,
-   1.595
+   1.55
   ],
   [
    90.3,
-   90.6,
+   91.2,
    94.0,
-   95.1,
-   1.988
+   94.9,
+   1.97
   ],
   [
-   95.5,
-   95.9,
-   99.4,
-   100.0,
-   1.984
+   95.6,
+   96.4,
+   98.9,
+   99.8,
+   1.96
   ],
   [
-   105.4,
-   105.8,
-   108.1,
-   109.0,
-   1.557
+   105.5,
+   106.3,
+   108.0,
+   108.9,
+   1.56
   ],
   [
    113.9,
-   114.1,
-   115.9,
+   114.7,
+   115.8,
    116.6,
-   1.477
+   1.485
   ],
   [
    120.8,
-   121.3,
+   121.7,
    128.6,
-   129.7,
-   1.964
+   129.6,
+   1.965
   ],
   [
-   130.8,
-   131.4,
+   130.9,
+   131.7,
    133.4,
-   134.4,
-   1.585
+   134.3,
+   1.54
   ],
   [
-   136.7,
-   137.3,
+   136.8,
+   137.6,
    139.7,
-   140.7,
-   1.557
-  ],
-  [
-   148.1,
-   148.2,
-   159.8,
-   159.9,
-   1.015
+   140.6,
+   1.56
   ]
  ],
  "centres_fenetre": [
   [
-   0.429,
-   0.951
+   0.416,
+   0.512
   ],
   [
-   0.308,
-   0.825
+   0.285,
+   0.798
   ],
   [
-   0.329,
-   1.005
+   0.31,
+   0.99
   ],
   [
-   0.481,
-   0.942
+   0.474,
+   0.926
   ],
   [
-   0.498,
-   1.013
+   0.492,
+   0.999
   ],
   [
-   0.564,
-   0.705
+   0.064,
+   0.309
   ],
   [
-   0.274,
-   0.055
+   0.25,
+   -0.002
   ],
   [
-   0.47,
-   0.058
+   0.46,
+   -0.002
   ],
   [
-   0.701,
-   0.158
+   0.713,
+   0.106
   ],
   [
-   0.599,
-   0.768
+   0.61,
+   0.894
   ],
   [
-   0.93,
-   0.269
+   0.962,
+   0.22
   ],
   [
-   0.898,
-   0.078
+   0.941,
+   -0.15
   ],
   [
-   0.905,
-   0.229
-  ],
-  [
-   -2.986,
-   -0.501
+   0.934,
+   0.185
   ]
  ],
  "fondus": [],
  "fenetre_ref": [
-  100,
-  72,
-  1704,
-  876
+  177,
+  121,
+  1566,
+  838
  ],
  "changements_ecran": [
   10.6,
@@ -377,6 +504,1114 @@
   148.4,
   156.6
  ],
- "actions": [],
- "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+ "actions": [
+  {
+   "t_arrivee": 0.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur fixe à droite de la fenêtre (1600,610), assistant d'installation étape « Add your data » ; état avant : 3 étapes cochées",
+   "ecran": "clip A",
+   "t": 0.0
+  },
+  {
+   "t_arrivee": 23.5,
+   "t_clic": 23.95,
+   "type": "clic",
+   "cible": "tuile « PostgreSQL »",
+   "avant": "liste de 6 tuiles + « Show more options »",
+   "apres": "tuile surlignée, formulaire PostgreSQL ouvert (page défile, 24.5-25.7)",
+   "ecran": "Add your data",
+   "t": 23.5
+  },
+  {
+   "t_arrivee": 25.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "champ « Display name » (curseur main 25,0-25,5 puis I-beam 26,25)",
+   "ecran": "formulaire PostgreSQL",
+   "t": 25.5
+  },
+  {
+   "t_arrivee": 26.25,
+   "t_clic": 26.4,
+   "type": "clic",
+   "cible": "champ « Display name » (placeholder « Our PostgreSQL »)",
+   "apres": "champ actif, bordure bleue",
+   "t": 26.4
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": null,
+   "type": "saisie",
+   "cible": "champ « Display name » : texte « Taco Shop » (T 27,5 ; « Taco S » 28,5 ; complet 28,9), ≈ 0,16 s/caractère",
+   "t_debut": 27.4,
+   "t_fin": 28.9,
+   "texte": "Taco Shop",
+   "t": 27.4
+  },
+  {
+   "t_arrivee": 33.9,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "curseur I-beam descend sur Host, Port, Database name, Username puis Password (33 -> 39) pendant que la voix lit la liste, zoom ×1,97 + défilement du formulaire (rien n'est saisi)",
+   "t": 33.0
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": 41.17,
+   "type": "clic",
+   "cible": "champ « Host » puis coller (⌘ V)",
+   "texte": "aws-0-us-west-1.pooler.supabase.com (valeur d'origine, à remplacer)",
+   "incrustation": "pastille « ⌘ V » en bas centre",
+   "t": 41.1
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": 41.5,
+   "type": "clic+saisie",
+   "cible": "champ « Port » : collé (⌘ V)",
+   "texte": "6543",
+   "t": 41.5
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": 41.83,
+   "type": "clic+saisie",
+   "cible": "champ « Database name » : collé (⌘ V)",
+   "texte": "postgres",
+   "t": 41.9
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": 42.3,
+   "type": "clic+saisie",
+   "cible": "champ « Username » : collé (⌘ V)",
+   "texte": "postgres.xhqznfeqgbfsuhyktrku",
+   "t": 42.35
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": 43.0,
+   "type": "clic+saisie",
+   "cible": "champ « Password » : collé (⌘ V), 19 caractères masqués",
+   "texte": "(secret, à remplacer par une valeur fictive)",
+   "note": "pastilles ⌘ V vues avec certitude à 41,2-41,4 et 42,5 ; les autres déduites des collages (±0,2 s)",
+   "t": 43.1
+  },
+  {
+   "t_arrivee": 47.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche réapparaît à (1100,560) à 43,5 et glisse lentement vers Schemas (arrivée 47,5)",
+   "t": 44.0
+  },
+  {
+   "t_arrivee": 47.5,
+   "t_clic": 47.9,
+   "type": "clic",
+   "cible": "liste déroulante « Schemas » (valeur All)",
+   "apres": "liste All / Only these… / All except… ouverte à 48,4",
+   "t": 47.9
+  },
+  {
+   "t_arrivee": 49.2,
+   "t_clic": 49.85,
+   "type": "clic",
+   "cible": "option « Only these… » (curseur main 49,2-49,75)",
+   "apres": "zone de texte « Comma separated names of schemas… » apparaît",
+   "t": 49.9
+  },
+  {
+   "t_arrivee": 50.4,
+   "t_clic": 50.7,
+   "type": "clic",
+   "cible": "zone de texte des schémas",
+   "t": 50.7
+  },
+  {
+   "t_arrivee": null,
+   "t_clic": null,
+   "type": "saisie",
+   "cible": "zone de texte : « public » (p 51,5 ; complet 52,25)",
+   "t_debut": 51.4,
+   "t_fin": 52.3,
+   "texte": "public",
+   "t": 51.4
+  },
+  {
+   "t_arrivee": 55.8,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "curseur flèche remonte vers « Use a secure connection (SSL) » / « Use an SSH-tunnel » (55,5-58,5) sans cliquer ; zoom ×1,96 à 55,9",
+   "t": 53.3
+  },
+  {
+   "t_arrivee": 59.75,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "curseur vers le bouton « Connect database » (pan caméra à droite 59,3-60,0)",
+   "t": 59.2
+  },
+  {
+   "t_arrivee": 59.75,
+   "t_clic": 60.25,
+   "type": "clic",
+   "cible": "bouton « Connect database »",
+   "apres": "bouton grisé (connexion) ; à 62,5 l'étape 5 « Usage data preferences » est ouverte, étape 4 devenue « Connecting to Taco Shop »",
+   "t": 60.25
+  },
+  {
+   "t_arrivee": 64.25,
+   "t_clic": 64.6,
+   "type": "clic",
+   "cible": "bouton « Finish » (étape Usage data preferences, curseur flèche 62,5 -> main 64,25)",
+   "apres": "« Thanks for helping us improve », carte « You're all set up! » (64,75)",
+   "t": 64.3
+  },
+  {
+   "t_arrivee": 65.6,
+   "t_clic": 66.5,
+   "type": "clic",
+   "cible": "bouton « Take me to Metabase »",
+   "apres": "page blanche 66,75-67,2, appli Metabase à 67,3, accueil « Hey there, Matthew » Loading…",
+   "t": 66.0
+  },
+  {
+   "t_arrivee": 79.5,
+   "t_clic": 79.9,
+   "type": "clic",
+   "cible": "barre latérale > BROWSE > « Databases »",
+   "avant": "accueil avec explorations",
+   "apres": "page Databases (cartes Sample Database, Taco Shop) à 80,25",
+   "t": 79.6
+  },
+  {
+   "t_arrivee": 81.25,
+   "t_clic": 81.6,
+   "type": "clic",
+   "cible": "carte « Taco Shop » (curseur main 81,25)",
+   "apres": "page « DATABASES > TACO SHOP » (Loading puis liste de tables)",
+   "t": 81.6
+  },
+  {
+   "t_arrivee": 83.25,
+   "t_clic": 83.55,
+   "type": "clic",
+   "cible": "table « Taco Shop Orders » (curseur main 83,25-83,5)",
+   "apres": "« Doing science… » 84,25-87,4 ; table à 87,5 (curseur flèche immobile en bas à droite 84,3-87,5)",
+   "t": 83.5
+  },
+  {
+   "t_arrivee": 90.6,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "en-tête de colonne « Item »",
+   "fin": 95.3,
+   "apres": "carte Item visible dès ≈ 91,0 : No description, Category, 6 distinct values, 3 Rolled Tacos with Guacamole, Al Pastor Taco…",
+   "t": 90.6
+  },
+  {
+   "t_arrivee": 95.75,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "en-tête de colonne « Price »",
+   "fin": 104.6,
+   "apres": "carte Price : Average Min Max 8.57 5.30 13.06 (≈ 96,0)",
+   "t": 95.75
+  },
+  {
+   "t_arrivee": 105.3,
+   "t_clic": 105.7,
+   "type": "clic",
+   "cible": "en-tête de colonne « Total »",
+   "apres": "menu : Filter by this column, Distribution, Sum over time, Summarize (Sum, Avg)",
+   "t": 105.7
+  },
+  {
+   "t_arrivee": 107.0,
+   "t_clic": 107.55,
+   "type": "clic",
+   "cible": "option « Sum over time » (curseur main 107,0-107,5, surlignée 107,25)",
+   "apres": "« Doing science… » 107,75-108,7 ; courbe « Sum of Total by Date: Week » à 109,0 ; curseur main immobile au milieu du graphique 109-113",
+   "t": 107.55
+  },
+  {
+   "t_arrivee": 113.9,
+   "t_clic": 114.3,
+   "type": "clic",
+   "cible": "sélecteur « by Week » sous le graphique (View All time by Week)",
+   "apres": "liste de regroupement ouverte (114,5)",
+   "t": 114.3
+  },
+  {
+   "t_arrivee": 115.4,
+   "t_clic": 115.8,
+   "type": "clic",
+   "cible": "option « Month » de la liste (curseur main, surlignée 115,25)",
+   "apres": "rechargement 116,0-116,9 ; courbe mensuelle « Sum of Total by Date: Month » à 117,0",
+   "t": 115.8
+  },
+  {
+   "t_arrivee": 120.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "point de novembre 2024 de la courbe mensuelle (curseur main)",
+   "fin": 129.0,
+   "apres": "infobulle Date November 2024 / Sum of Total 123,442.68 / Compared to previous month -13.18 % dès 120,75",
+   "t": 120.5
+  },
+  {
+   "t_arrivee": 130.6,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "point de décembre 2024 (dernier point, haut droit)",
+   "fin": 137.2,
+   "apres": "infobulle December 2024 / 156,012.28 / Compared to previous month +26.38 %",
+   "t": 131.2
+  },
+  {
+   "t_arrivee": 130.6,
+   "t_clic": 137.3,
+   "type": "clic",
+   "cible": "point de décembre 2024",
+   "apres": "menu d'actions : See these Taco Shop Orders, See this month by week, Break out by…, Automatic insights…, Filter by this value",
+   "t": 137.3
+  },
+  {
+   "t_arrivee": 138.25,
+   "t_clic": 138.5,
+   "type": "clic",
+   "cible": "« Break out by… » du menu d'actions",
+   "apres": "sous-menu champ Find… + « Taco Shop Order » > « Item » surligné (138,75)",
+   "t": 138.5
+  },
+  {
+   "t_arrivee": 138.75,
+   "t_clic": 139.6,
+   "type": "clic",
+   "cible": "champ « Item » du sous-menu",
+   "apres": "« Doing science… » 139,75-140,9 ; barres « Sum of Total by Item » à 141,0 avec filtre « Date is Dec 1–31, 2024 »",
+   "t": 139.6
+  },
+  {
+   "t_arrivee": 141.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche immobile à droite (≈ 1500 ; 560), zoom sorti",
+   "t": 141.0
+  },
+  {
+   "t_arrivee": 142.3,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "barre « California Burrito »",
+   "fin": 143.0,
+   "apres": "infobulle Item California Burrito / Sum of Total 53,911.68 (142,67)",
+   "t": 142.3
+  },
+  {
+   "t_arrivee": 143.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "barres de gauche (3 Rolled Tacos with Guacamole ≈ 143,3 ; Al Pastor Taco ; Bean and Cheese Burrito ; Fish Taco 144,3) : survols rapides, infobulles à peine visibles",
+   "fin": 145.0,
+   "t": 143.0
+  },
+  {
+   "t_arrivee": 145.3,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "barre « California Burrito » (maintenue)",
+   "fin": 148.2,
+   "apres": "infobulle California Burrito 53,911.68, autres barres atténuées",
+   "t": 145.3
+  },
+  {
+   "t_arrivee": 148.7,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "clip C : graphique figé sans survol, curseur flèche à droite de la fenêtre (≈ 1900,565)",
+   "fin": 156.6,
+   "t": 148.7
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    24.0,
+    24.8
+   ],
+   "sortie": [
+    29.6,
+    30.4
+   ],
+   "facteur": 1.56,
+   "point_fixe_px_video": [
+    829,
+    550
+   ],
+   "centre_fenetre": [
+    0.416,
+    0.512
+   ],
+   "pan": [],
+   "note": "formulaire PostgreSQL ouvert ; le défilement du formulaire à 25.5-25.7 est un défilement de PAGE, pas un panoramique"
+  },
+  {
+   "i": 1,
+   "entree": [
+    34.5,
+    35.4
+   ],
+   "sortie": [
+    39.2,
+    40.1
+   ],
+   "facteur": 1.97,
+   "point_fixe_px_video": [
+    624,
+    790
+   ],
+   "centre_fenetre": [
+    0.285,
+    0.798
+   ],
+   "pan": [
+    {
+     "t1": 38.5,
+     "t2": 39.1,
+     "point_fixe_px_video": [
+      550,
+      1130
+     ],
+     "centre_fenetre": [
+      0.238,
+      1.204
+     ]
+    }
+   ],
+   "note": "panoramique vers le bas + défilement formulaire (mot de passe -> Schemas) ; bord bas de fenêtre visible à 39.1"
+  },
+  {
+   "i": 2,
+   "entree": [
+    47.2,
+    48.0
+   ],
+   "sortie": [
+    53.1,
+    53.9
+   ],
+   "facteur": 1.56,
+   "point_fixe_px_video": [
+    663,
+    951
+   ],
+   "centre_fenetre": [
+    0.31,
+    0.99
+   ],
+   "pan": [],
+   "note": "Schemas / liste / zone de texte ; point fixe en bas de fenêtre"
+  },
+  {
+   "i": 3,
+   "entree": [
+    55.9,
+    56.7
+   ],
+   "sortie": [
+    60.7,
+    61.6
+   ],
+   "facteur": 1.96,
+   "point_fixe_px_video": [
+    919,
+    897
+   ],
+   "centre_fenetre": [
+    0.474,
+    0.926
+   ],
+   "pan": [
+    {
+     "t1": 59.3,
+     "t2": 60.0,
+     "point_fixe_px_video": [
+      1280,
+      949
+     ],
+     "centre_fenetre": [
+      0.704,
+      0.988
+     ]
+    }
+   ],
+   "note": "SSL/SSH puis panoramique vers la droite sur « Connect database »"
+  },
+  {
+   "i": 4,
+   "entree": [
+    63.9,
+    64.7
+   ],
+   "sortie": [
+    67.0,
+    67.9
+   ],
+   "facteur": 1.58,
+   "point_fixe_px_video": [
+    948,
+    958
+   ],
+   "centre_fenetre": [
+    0.492,
+    0.999
+   ],
+   "pan": [],
+   "note": "Usage data preferences > Finish, puis « You're all set up! » > Take me to Metabase (la page change à 66.7)"
+  },
+  {
+   "i": 5,
+   "entree": [
+    79.6,
+    80.5
+   ],
+   "sortie": [
+    86.1,
+    86.9
+   ],
+   "facteur": 1.55,
+   "point_fixe_px_video": [
+    277,
+    380
+   ],
+   "centre_fenetre": [
+    0.064,
+    0.309
+   ],
+   "pan": [
+    {
+     "t1": 80.8,
+     "t2": 81.6,
+     "point_fixe_px_video": [
+      909,
+      490
+     ],
+     "centre_fenetre": [
+      0.467,
+      0.44
+     ]
+    }
+   ],
+   "note": "barre latérale Databases puis panoramique vers les cartes de bases (Taco Shop) ; sortie à 86.1 depuis P=(909,490)"
+  },
+  {
+   "i": 6,
+   "entree": [
+    90.3,
+    91.2
+   ],
+   "sortie": [
+    94.0,
+    94.9
+   ],
+   "facteur": 1.97,
+   "point_fixe_px_video": [
+    568,
+    119
+   ],
+   "centre_fenetre": [
+    0.25,
+    -0.002
+   ],
+   "pan": [],
+   "note": "survol de l'en-tête Item (carte « 6 distinct values »)"
+  },
+  {
+   "i": 7,
+   "entree": [
+    95.6,
+    96.4
+   ],
+   "sortie": [
+    98.9,
+    99.8
+   ],
+   "facteur": 1.96,
+   "point_fixe_px_video": [
+    898,
+    119
+   ],
+   "centre_fenetre": [
+    0.46,
+    -0.002
+   ],
+   "pan": [],
+   "note": "survol de l'en-tête Price (carte Average/Min/Max)"
+  },
+  {
+   "i": 8,
+   "entree": [
+    105.5,
+    106.3
+   ],
+   "sortie": [
+    108.0,
+    108.9
+   ],
+   "facteur": 1.56,
+   "point_fixe_px_video": [
+    1293,
+    210
+   ],
+   "centre_fenetre": [
+    0.713,
+    0.106
+   ],
+   "pan": [],
+   "note": "clic sur l'en-tête Total puis « Sum over time »"
+  },
+  {
+   "i": 9,
+   "entree": [
+    113.9,
+    114.7
+   ],
+   "sortie": [
+    115.8,
+    116.6
+   ],
+   "facteur": 1.485,
+   "point_fixe_px_video": [
+    1133,
+    870
+   ],
+   "centre_fenetre": [
+    0.61,
+    0.894
+   ],
+   "pan": [
+    {
+     "t1": 114.8,
+     "t2": 115.6,
+     "point_fixe_px_video": [
+      1074,
+      341
+     ],
+     "centre_fenetre": [
+      0.573,
+      0.263
+     ]
+    }
+   ],
+   "note": "liste « by Week » (bas de fenêtre) puis panoramique vers le haut jusqu'à « Month »"
+  },
+  {
+   "i": 10,
+   "entree": [
+    120.8,
+    121.7
+   ],
+   "sortie": [
+    128.6,
+    129.6
+   ],
+   "facteur": 1.965,
+   "point_fixe_px_video": [
+    1684,
+    305
+   ],
+   "centre_fenetre": [
+    0.962,
+    0.22
+   ],
+   "pan": [],
+   "note": "infobulle novembre 2024 (coin haut droit)"
+  },
+  {
+   "i": 11,
+   "entree": [
+    130.9,
+    131.7
+   ],
+   "sortie": [
+    133.4,
+    134.3
+   ],
+   "facteur": 1.54,
+   "point_fixe_px_video": [
+    1650,
+    -5
+   ],
+   "centre_fenetre": [
+    0.941,
+    -0.15
+   ],
+   "pan": [],
+   "note": "point de décembre (haut droit) ; point fixe au bord haut de la fenêtre"
+  },
+  {
+   "i": 12,
+   "entree": [
+    136.8,
+    137.6
+   ],
+   "sortie": [
+    139.7,
+    140.6
+   ],
+   "facteur": 1.56,
+   "point_fixe_px_video": [
+    1640,
+    276
+   ],
+   "centre_fenetre": [
+    0.934,
+    0.185
+   ],
+   "pan": [],
+   "note": "clic sur le point : menu d'actions, Break out by…, Item"
+  }
+ ],
+ "zooms_note": "Les 13 zooms réels sont des « Screen Studio » : entrée ET sortie en ease-out rapide (≈0,8 s : 90 % du facteur en 0,4 s), donc montage.zoom_courbe='sortie'. Facteurs mesurés par SIFT à 10 i/s (chaînage image à image) : ×1,56 (≈1/0,64) ou ×1,97 (≈1/0,51), 1,485-1,58 pour quelques-uns. Points FIXES (px de la vidéo 1920x1080) ; centre_fenetre = (x-177)/1566, (y-121)/838 pour la fenêtre B (v>1 ou <0 : hors fenêtre, borner). Le zoom 'faux' de detecter_zooms à 148,1 (×1,015) est le changement de clip A/B/C, à ignorer. detecter_zooms avait un mauvais fenetre_ref [100,72,1704,876] : ne pas l'utiliser. Les entrées/sorties de detecter_zooms sont décalées de 0 à +0,1 s par rapport au premier changement d'échelle mesuré ici ; celles de ce fichier = premier ds>1 % (entrée) et dernier plateau (sortie). Les planches 2 s sont décalées d'≈ +0,8 s sur les zooms rapides.",
+ "fenetre_ref_note": "Clip B (10,9 -> 148,1, tout le corps de la démo) : x 177..1743, y 121..959 (1566x838, rapport 1,869), coins arrondis ≈10 px, grande ombre douce diffuse. Clips A (0 -> 10,4) et C (148,7 -> 156,7) : fenêtre PLUS ÉTROITE x 259..1660, y 113..966 (1401x853) au même grossissement du contenu (carte d'installation 658 px vs 664). Aucune barre de navigateur, onglets ni favoris : le haut de la fenêtre est directement la page Metabase (assistant : logo centré ; appli : barre « logo, Search, + New, engrenage »).",
+ "fenetre_ref_clips": {
+  "A_intro": [
+   259,
+   113,
+   1401,
+   853,
+   0.0,
+   10.4
+  ],
+  "B_corps": [
+   177,
+   121,
+   1566,
+   838,
+   10.9,
+   148.1
+  ],
+  "C_outro": [
+   259,
+   113,
+   1401,
+   853,
+   148.7,
+   156.7
+  ]
+ },
+ "fond": {
+  "nature": "gris très clair (237,237,237) en coins, quasi uni avec léger dégradé radial plus clair vers la fenêtre ; ombre portée de la fenêtre large (≈60 px) vers le bas",
+  "couleur": "#EDEDED"
+ },
+ "echelle": {
+  "px_cadre_par_px_css": 1.0,
+  "incertitude": "±0,04",
+  "mesures": [
+   "interligne du tableau Taco Shop Orders : 36 px de cadre au repos (ROW_HEIGHT 36 px CSS de Metabase)",
+   "barre de navigation de l'appli ≈ 46-48 px sous le haut de la fenêtre (48 px CSS)",
+   "carte de l'assistant d'installation 664 px de cadre (Metabase ≈ 660 px CSS)",
+   "bouton « + New » ≈ 70 px"
+  ],
+  "viewport_css_propose": {
+   "w": 1566,
+   "h": 838,
+   "dpr": 1.5,
+   "note": "= la fenêtre B ; capture 2349x1257 (arrondir au pair 2350x1258), Xvfb 2400x1500 ; montage.fenetre_largeur=1566, fenetre_haut=121 ; hauteur = largeur*838/1566. Pour les clips A et C (fenêtre 1401x853) : fenêtre B plus large, à tolérer ou à masquer par plans_originaux/fondu"
+  }
+ },
+ "segments": [
+  {
+   "t": [
+    0.0,
+    10.4
+   ],
+   "type": "clip A",
+   "note": "assistant d'installation, étape « Add your data » (fenêtre étroite 1401x853), bulle face cam, curseur immobile à droite (1600,610)"
+  },
+  {
+   "t": [
+    10.4,
+    10.9
+   ],
+   "type": "fondu par le noir",
+   "note": "descend à ~50 % de luminosité (voile sombre), la fenêtre s'élargit à 1566x838 : coupe + fondu, pas de zoom"
+  },
+  {
+   "t": [
+    10.9,
+    148.1
+   ],
+   "type": "clip B",
+   "note": "corps de la démo, fenêtre 1566x838, bulle face cam, 13 zooms caméra"
+  },
+  {
+   "t": [
+    148.1,
+    148.7
+   ],
+   "type": "fondu par le noir",
+   "note": "même voile sombre, retour à la fenêtre étroite"
+  },
+  {
+   "t": [
+    148.7,
+    156.7
+   ],
+   "type": "clip C",
+   "note": "graphique en barres figé, fenêtre étroite 1401x853, curseur immobile à droite de la fenêtre (1900,565), le présentateur sourit et salue (main à 156.0)"
+  },
+  {
+   "t": [
+    156.7,
+    157.1
+   ],
+   "type": "coupe franche",
+   "note": "gris sombre (34,33,36) à 156,9 puis écran de fin"
+  },
+  {
+   "t": [
+    157.1,
+    160.0
+   ],
+   "type": "écran de fin",
+   "note": "fond uni #ECF5FA (236,245,250), loader Metabase (grille 3x? de points bleus qui pulsent) centré (960,540) ≈ 60 px de large ; dernière image noire à 160,0 ; aucun texte ; pas de voix après 156,14"
+  }
+ ],
+ "face_cam": {
+  "forme": "cercle",
+  "diametre_repos_px": 366,
+  "centre_repos": [
+   1683,
+   842
+  ],
+  "cadre_repos": [
+   1500,
+   659,
+   1866,
+   1025
+  ],
+  "diametre_zoom_px": 258,
+  "centre_zoom": [
+   1740,
+   900
+  ],
+  "note": "ancrée au coin bas-droit (bord droit 1866-1869, bas 1025-1026) ; rétrécit à ×0,70 pendant les zooms (en même temps que le facteur), reprend 366 px à la sortie ; déborde de la fenêtre en bas à droite (cache coin des cartes) ; fond de la bulle dégradé bleu-violet/cyan qui change de teinte (animé) ; visible 0 -> 156,6 sans interruption ; présentateur barbu avec casque, jamais plein cadre",
+  "plein_cadre": "aucun passage face cam plein cadre"
+ },
+ "objets": {
+  "utilisateur": {
+   "prenom": "Matthew",
+   "message_accueil": "Hey there, Matthew",
+   "assistant": "« Hi, Matthew. Nice to meet you! »"
+  },
+  "assistant_installation": {
+   "etapes_deja_remplies": [
+    "Your language is set to English",
+    "Hi, Matthew. Nice to meet you!",
+    "I'll do self-service analytics for my own company"
+   ],
+   "etape_4": {
+    "titre": "Add your data",
+    "texte": "Are you ready to start exploring your data? Add it below. Not ready? Skip and play around with our Sample Database.",
+    "recherche": "Search for a database…",
+    "tuiles": [
+     "MySQL",
+     "PostgreSQL",
+     "SQL Server",
+     "Amazon Redshift",
+     "BigQuery",
+     "Snowflake"
+    ],
+    "bouton_bleu": "Show more options",
+    "lien": "I'll add my data later"
+   },
+   "formulaire_postgres": {
+    "bandeau": "PostgreSQL (x)",
+    "Display name": "placeholder « Our PostgreSQL » ; tapé : Taco Shop",
+    "Host": "placeholder name.database.com ; collé ≈ aws-0-us-west-1.pooler.supabase.com (hors écran avant)",
+    "Port": "placeholder 5432 ; collé 6543",
+    "Database name": "placeholder birds_of_the_world ; collé postgres",
+    "Username": "placeholder username ; collé postgres.xhqznfeqgbfsuhyktrku",
+    "lien": "Use an authentication provider",
+    "Password": "collé, 19 points (valeur non lisible : à remplacer)",
+    "Schemas": "liste All (coché) / Only these… / All except…",
+    "zone_schemas": "Comma separated names of schemas that should appear in Metabase ; placeholder E.g. public,auth* ; tapé : public",
+    "bascules": [
+     "Use a secure connection (SSL)",
+     "Use an SSH-tunnel (If a direct connection to your database isn't possible, you may want to use an SSH tunnel. Learn more.)"
+    ],
+    "lien2": "Show advanced options",
+    "boutons": [
+     "Skip",
+     "Connect database"
+    ],
+    "aide_a_droite": "Need help connecting? See our docs for step-by-step instructions on how to connect…"
+   },
+   "etape_5": {
+    "titre": "Usage data preferences",
+    "texte": "In order to help us improve Metabase, we'd like to collect certain data about product usage. Here's a full list of what we track and why.",
+    "bascule": "Allow Metabase to anonymously collect usage events (activée)",
+    "puces": [
+     "Metabase never collects anything about your data or question results.",
+     "All collection is completely anonymous.",
+     "Collection can be turned off at any point in your admin settings."
+    ],
+    "bouton": "Finish",
+    "pied": "If you feel stuck, our getting started guide is just a click away."
+   },
+   "apres_connexion": [
+    "étape 3 devenue « Connecting to Taco Shop » (coche verte)",
+    "« Thanks for helping us improve » (coche verte)",
+    "carte « You're all set up! » ; bascule « Get infrequent emails about new releases and feature updates » (désactivée) ; bouton bleu « Take me to Metabase »"
+   ]
+  },
+  "base": {
+   "nom": "Taco Shop",
+   "type": "PostgreSQL",
+   "schema_visible": "public (Only these…)",
+   "note": "la base Sample Database existe aussi (carte « Sample Database » sur la page Databases)"
+  },
+  "accueil": {
+   "titre": "Hey there, Matthew",
+   "chargement": "Loading… puis « Here are some explorations of [icône] Taco Shop » (apparaît ≈ 77,8) avec 2 cartes : « A look at Taco Shop Orders » (éclair jaune) et « Metabase tips »; bouton « Customize » en haut à droite; illustration phare en bas",
+   "barre_laterale": {
+    "Home": "sélectionnée",
+    "COLLECTIONS": [
+     "Our analytics",
+     "Your personal collection",
+     "Examples"
+    ],
+    "BROWSE": [
+     "Models",
+     "Databases"
+    ]
+   },
+   "barre_haut": "menu, logo, Search, + New (bleu), engrenage"
+  },
+  "page_databases": {
+   "titre": "Databases",
+   "cartes": [
+    "Sample Database",
+    "Taco Shop"
+   ],
+   "page_taco_shop": "fil d'Ariane « DATABASES > TACO SHOP » ; une table : « Taco Shop Orders »"
+  },
+  "table_Taco_Shop_Orders": {
+   "colonnes": [
+    "Date",
+    "Customer ID",
+    "Customer",
+    "Item",
+    "Price",
+    "Quantity",
+    "Total",
+    "[+ ajouter une colonne]"
+   ],
+   "lignes_visibles": [
+    [
+     "January 1, 2024",
+     "fccd7429-4326-43b5-9d45-ff66b1320bf7",
+     "Brandi King",
+     "Ham Breakfast Burrito",
+     11.5,
+     2,
+     23
+    ],
+    [
+     "January 1, 2024",
+     "fc836103-5328-4134-8389-1cf8b75ac9fd",
+     "Jennifer Ferguson",
+     "Fish Taco",
+     5.3,
+     2,
+     10.6
+    ],
+    [
+     "January 1, 2024",
+     "cfebfe91-a33f-42a5-90b5-0744660834e6",
+     "Matthew Torres",
+     "Bean and Cheese Burrito",
+     8.5,
+     1,
+     8.5
+    ],
+    [
+     "January 1, 2024",
+     "cfebfe91-a33f-42a5-90b5-0744660834e6",
+     "Matthew Torres",
+     "Fish Taco",
+     5.3,
+     3,
+     15.9
+    ],
+    [
+     "January 1, 2024",
+     "cfebfe91-a33f-42a5-90b5-0744660834e6",
+     "Matthew Torres",
+     "California Burrito",
+     13.06,
+     1,
+     13.06
+    ],
+    [
+     "January 1, 2024",
+     "44f07050-4ad7-4eb4-aa59-b48c77a94228",
+     "Rodney Marsh",
+     "California Burrito",
+     13.06,
+     1,
+     13.06
+    ],
+    [
+     "January 1, 2024",
+     "44f07050-4ad7-4eb4-aa59-b48c77a94228",
+     "Rodney Marsh",
+     "Al Pastor Taco",
+     5.5,
+     3,
+     16.5
+    ],
+    [
+     "January 1, 2024",
+     "9e6332d2-bf37-4b1f-8cfe-22dd36208d57",
+     "Corey Smith",
+     "Fish Taco",
+     5.3,
+     1,
+     5.3
+    ],
+    [
+     "January 1, 2024",
+     "9e6332d2-bf37-4b1f-8cfe-22dd36208d57",
+     "Corey Smith",
+     "California Burrito",
+     13.06,
+     1,
+     13.06
+    ]
+   ],
+   "autres_valeurs_vues": [
+    "3 Rolled Tacos with Guacamole (prix 7,3)",
+    "Daniel Burns",
+    "Kristine Adams",
+    "Paul Castro",
+    "George Johnson"
+   ],
+   "nb_lignes": "≈ 18 lignes visibles ; pied « Showing first 2,000 rows » (partiellement caché par la bulle) ; boutons bas-gauche « Visualization » + engrenage ; bascule table/graphique au centre",
+   "periode": "données du 1er janvier 2024 au 31 décembre 2024",
+   "titre_page": "« Taco Shop / Taco Shop Orders » (i), actions Filter, Summarize, Save",
+   "infobulle_Item": "No description / T Category / 6 distinct values / 3 Rolled Tacos with Guacamole, Al Pastor Taco…",
+   "infobulle_Price": "No description / No special type / Average Min Max : 8.57  5.30  13.06 (affichage « Average  Min  Max » puis valeurs)",
+   "menu_Total": "icônes de tri (haut/bas) + « Filter by this column », « Distribution », « Sum over time », bloc « Summarize » avec boutons Sum, Avg (… Distinct)"
+  },
+  "items": [
+   "3 Rolled Tacos with Guacamole",
+   "Al Pastor Taco",
+   "Bean and Cheese Burrito",
+   "California Burrito",
+   "Fish Taco",
+   "Ham Breakfast Burrito (sixième, caché sous la bulle ; libellé coupé « Ham… » à 2:28)"
+  ],
+  "graphique_courbe": {
+   "titre": "Sum of Total by Date: Week puis Sum of Total by Date: Month",
+   "sous_titre": "Taco Shop / Taco Shop Orders",
+   "axe_y": "Sum of Total",
+   "axe_x": "Date (graduations January 2024, March 2024, May 2024, July 2024, September 2024, November 2024)",
+   "pied": "View All time by Week (puis Month) ; « Showing 53 rows » puis « Showing 12 rows »",
+   "courbe": "verte ; semaine : 17-45 k, pic ≈ 42 k début décembre puis chute brutale à la dernière semaine (semaine incomplète) ; mois : 76 k (janv.) à 156 k (déc.) avec creux en novembre (≈123 k)",
+   "liste_regroupement": [
+    "Day",
+    "Week",
+    "Month",
+    "Quarter",
+    "Year",
+    "Day of week",
+    "Day of month",
+    "Day of year",
+    "Week of year",
+    "Month of year",
+    "Quarter of year",
+    "Year of era",
+    "Don't bin"
+   ],
+   "infobulle_nov": {
+    "Date": "November 2024",
+    "Sum of Total": "123,442.68",
+    "Compared to previous month": "-13.18%"
+   },
+   "infobulle_dec": {
+    "Date": "December 2024",
+    "Sum of Total": "156,012.28",
+    "Compared to previous month": "+26.38%"
+   },
+   "menu_point": [
+    "See these Taco Shop Orders",
+    "See this month by week",
+    "Break out by…",
+    "Automatic insights…",
+    "Filter by this value (icônes < > = ≠)"
+   ],
+   "sous_menu_break_out": "champ « Find… » + groupe « Taco Shop Order » avec « Item » sélectionné"
+  },
+  "graphique_barres": {
+   "titre": "Sum of Total by Item",
+   "sous_titre": "Taco Shop / Taco Shop Orders",
+   "filtre": "pastille violette « 1 » et puce « Date is Dec 1–31, 2024 (x) »",
+   "axe_y": "Sum of Total, 0 à 60,000 par 10,000",
+   "axe_x": "Item",
+   "valeurs": {
+    "3 Rolled Tacos with Guacamole": "≈19 500",
+    "Al Pastor Taco": "≈15 000",
+    "Bean and Cheese Burrito": "≈22 500",
+    "California Burrito": "53,911.68 (infobulle « Item: California Burrito / Sum of Total: 53,911.68 »)",
+    "Fish Taco": "≈14 300 (survolé brièvement, infobulle ≈ 14 17x)",
+    "Ham Breakfast Burrito": "≈31 400"
+   },
+   "couleur": "vert Metabase 8DC650",
+   "pied": "Showing 6 rows"
+  }
+ },
+ "motion_design": {
+  "incrustations": [
+   {
+    "type": "pastille de touches « ⌘ V »",
+    "de": 41.1,
+    "a": 43.4,
+    "note": "petit rectangle sombre arrondi (≈ 70x24 px) en bas centre de la fenêtre, texte clair ; ≈ 0,35 s par collage ×5 (Host, Port, Database name, Username, Password) ; sur la vidéo FR : « ⌘ V » ou « Ctrl V » + incrustation à recréer en overlay (aucune interface à rejouer)"
+   }
+  ],
+  "titres": "aucun titre ni sous-titre incrusté",
+  "schemas": "aucun schéma ni animation hors interface",
+  "bulle_face_cam": "voir face_cam (rétrécit ×0,7 pendant les zooms)",
+  "curseur": "curseur flèche (déplacements) / main pointeur sur éléments cliquables / I-beam dans les champs ; grossi par le zoom de la caméra (ex. ×1,97)",
+  "fondus": [
+   [
+    10.4,
+    10.9
+   ],
+   [
+    148.1,
+    148.7
+   ]
+  ],
+  "ecran_de_fin": {
+   "debut": 157.1,
+   "fin": 160.0,
+   "fond": "#ECF5FA",
+   "element": "loader Metabase : grille de points bleus (3 colonnes x 5 lignes environ, 2 bleus + gris clair) qui s'allument à tour de rôle, centré (960,540), ≈ 55x80 px",
+   "precede_de": "coupe sur gris sombre (34,33,36) 156,7-157,0",
+   "note": "le texte « Thanks for watching » n'est PAS à l'écran ; la voix termine à 156,14 (« See ya ») ; dernière image noire à 160,0"
+  }
+ },
+ "_remarques": [
+  "transcription : 81 segments Whisper small.en ; mots clés mal reconnus : « meta base » (Metabase), « taco shop » en minuscules",
+  "l'assistant d'installation en FR sera visible en version actuelle : étapes ajoutées éventuelles (la démo d'origine date d'un Metabase 0.5x : « Doing science… », « Models/Databases » dans BROWSE) ; l'instance neuve doit être placée à l'étape « Ajoutez vos données » avec les 3 premières étapes cochées",
+  "la connexion à une vraie base distante (Supabase) est montrée : en FR, utiliser le PostgreSQL local du conteneur (nom d'affichage « Taco Shop » comme dans l'original) ou une base de démonstration locale contenant la table taco shop orders (colonnes ci-dessus, 2 000+ lignes de 2024, 6 plats) ; ne pas reproduire le mot de passe ni l'identifiant d'origine",
+  "scenes : le zoom z6 (79,6-86,9) change de page pendant le palier (Databases -> Taco Shop -> table) : le point fixe se déplace de la barre latérale vers la carte de base"
+ ]
 }
