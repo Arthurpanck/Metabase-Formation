@@ -1,0 +1,499 @@
+{
+ "source": "videos_en/062_Avance_How_Metabase_works_with_your_database_Metabase_tutorials.mp4",
+ "duree": 439.37,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 7.76,
+   "texte_en": "In this video, I'm going to give you a very high-level overview of the important ways that MetaBase interacts with your database."
+  },
+  {
+   "t": 9.78,
+   "fin": 18.54,
+   "texte_en": "MetaBase is a tool for querying data in a database and visualizing the results, sort of like a visualization layer on top of your database."
+  },
+  {
+   "t": 19.5,
+   "fin": 21.4,
+   "texte_en": "You build queries in MetaBase."
+  },
+  {
+   "t": 22.14,
+   "fin": 26.06,
+   "texte_en": "MetaBase connects to your database and sends the query to the database."
+  },
+  {
+   "t": 27.9,
+   "fin": 36.3,
+   "texte_en": "The database executes the query, sends the results back, and then MetaBase builds a charge from the results."
+  },
+  {
+   "t": 37.86,
+   "fin": 40.7,
+   "texte_en": "Your data always stays in your database."
+  },
+  {
+   "t": 41.22,
+   "fin": 43.04,
+   "texte_en": "MetaBase doesn't pull or store it."
+  },
+  {
+   "t": 43.38,
+   "fin": 46.8,
+   "texte_en": "All that MetaBase sees is the query and the results."
+  },
+  {
+   "t": 47.26,
+   "fin": 59.6,
+   "texte_en": "There are two ways to build queries in MetaBase, using SQL or if you're connecting to MongoDB query language, and using the graphical query builder."
+  },
+  {
+   "t": 62.38,
+   "fin": 66.96,
+   "texte_en": "When you write a query using SQL, MetaBase just sends it to the database."
+  },
+  {
+   "t": 68.68,
+   "fin": 72.32,
+   "texte_en": "As far as MetaBase is concerned, your SQL query is a black box."
+  },
+  {
+   "t": 73.16,
+   "fin": 82.18,
+   "texte_en": "MetaBase doesn't parse the SQL code, so it doesn't know which tables you're querying, which columns you're selecting, what aggregations you're using, and so on."
+  },
+  {
+   "t": 83.24,
+   "fin": 88.2,
+   "texte_en": "And because MetaBase doesn't know what's inside your SQL query, it can't do much with the results."
+  },
+  {
+   "t": 88.74,
+   "fin": 94.96,
+   "texte_en": "For example, it can't offer you breakouts or drill downs, it can't build automatic charts, and so on."
+  },
+  {
+   "t": 96.22,
+   "fin": 100.42,
+   "texte_en": "But there is another way to build queries in MetaBase using the query builder."
+  },
+  {
+   "t": 101.24,
+   "fin": 109.2,
+   "texte_en": "In the query builder, you assemble a query from building blocks like tables, columns, joins, filters, summaries."
+  },
+  {
+   "t": 110.5,
+   "fin": 125.24,
+   "texte_en": "And because MetaBase knows exactly what's going on inside the query, it can offer you a lot of useful functionality, like if it knows that you're aggregating your data, it can offer you to disaggregate it, so drill down to individual records."
+  },
+  {
+   "t": 125.82,
+   "fin": 132.62,
+   "texte_en": "Or if MetaBase knows that you're using a date column in your query, it can give you a calendar widget as a filter."
+  },
+  {
+   "t": 133.44,
+   "fin": 140.38,
+   "texte_en": "Or if MetaBase notices that you are grouping by categorical variable, then it can automatically build a bar chart for you."
+  },
+  {
+   "t": 141.66,
+   "fin": 151.1,
+   "texte_en": "At the end of the day, all the queries that you build in the step-by-step query builder gets translated to SQL, and you can actually see the SQL that MetaBase generates."
+  },
+  {
+   "t": 151.62,
+   "fin": 159.44,
+   "texte_en": "But because MetaBase is aware of everything that's going on in the query, unlike with SQL queries, it enables a lot of MetaBase magic."
+  },
+  {
+   "t": 160.92,
+   "fin": 172.1,
+   "texte_en": "Now you might ask, but how does MetaBase know when I have a date column or which categories I have in my categorical variable, if MetaBase doesn't store my data?"
+  },
+  {
+   "t": 173.72,
+   "fin": 175.38,
+   "texte_en": "The answer is syncs and scans."
+  },
+  {
+   "t": 176.52,
+   "fin": 183.36,
+   "texte_en": "Syncs, that's S, Y, and C, are a process of getting the information about the structure of your database."
+  },
+  {
+   "t": 183.74,
+   "fin": 190.48,
+   "texte_en": "So stuff like what tables are there, what columns are in those tables, and what types are those columns."
+  },
+  {
+   "t": 192.66,
+   "fin": 199.24,
+   "texte_en": "Scans take samples from columns to do stuff like pre-populate drop-downs for filter widgets."
+  },
+  {
+   "t": 200.12,
+   "fin": 206.48,
+   "texte_en": "We only take samples of your columns, we don't store the entire column, and you can also disable this process if you'd like."
+  },
+  {
+   "t": 207.2,
+   "fin": 209.92,
+   "texte_en": "This doesn't happen on every query."
+  },
+  {
+   "t": 210.64,
+   "fin": 216.88,
+   "texte_en": "MetaBase uses those syncs and scans to retrieve the table metadata and store it in the Application Database."
+  },
+  {
+   "t": 223.46,
+   "fin": 230.58,
+   "texte_en": "Application Database is a separate database that MetaBase uses to store data about MetaBase."
+  },
+  {
+   "t": 230.98,
+   "fin": 239.54,
+   "texte_en": "So stuff like users, settings, queries that you write, dashboards that you build, logs, and metadata about your database."
+  },
+  {
+   "t": 239.76,
+   "fin": 242.08,
+   "texte_en": "So those column types and field values."
+  },
+  {
+   "t": 243.76,
+   "fin": 247.6,
+   "texte_en": "Application Database is separate from the database where your data lives."
+  },
+  {
+   "t": 248.42,
+   "fin": 255.12,
+   "texte_en": "If you're on a MetaBase cloud plan, you never have to worry about Application Database, that's something that we handle for you."
+  },
+  {
+   "t": 255.5,
+   "fin": 263.82,
+   "texte_en": "But if you're self-hosting MetaBase, you need to provision a separate database to serve as MetaBase Application Database, preferably a Postgres database."
+  },
+  {
+   "t": 266.26,
+   "fin": 284.68,
+   "texte_en": "So once MetaBase syncs and scans your database and puts the metadata into Application Database, then when you build a question in the Query Builder, MetaBase will know that a column that you told it to use has the type date because that information is stored in the Application Database."
+  },
+  {
+   "t": 285.96,
+   "fin": 290.78,
+   "texte_en": "Now imagine if you have a dashboard that a lot of people look at all the time."
+  },
+  {
+   "t": 290.98,
+   "fin": 293.1,
+   "texte_en": "For example, a dashboard with company metrics."
+  },
+  {
+   "t": 293.76,
+   "fin": 301.88,
+   "texte_en": "Then every time every user looks at the dashboard, this process of querying, executing, and pulling the result has to happen."
+  },
+  {
+   "t": 302.8,
+   "fin": 307.7,
+   "texte_en": "So you can tell MetaBase that you want to cache the results of frequent queries."
+  },
+  {
+   "t": 308.74,
+   "fin": 322.22,
+   "texte_en": "For example, if your data doesn't change much, like let's say you're looking at quarterly metrics for your company, you don't need to do this retrieval process every time you open a dashboard because the results only change once a quarter."
+  },
+  {
+   "t": 323.6,
+   "fin": 332.92,
+   "texte_en": "So if you enable caching, then the query, execute it, and then store the results in the Application Database."
+  },
+  {
+   "t": 335.04,
+   "fin": 343.96,
+   "texte_en": "That means when someone executes the cached query, instead of executing in the database, it will just pull the results from the Application Database."
+  },
+  {
+   "t": 345.76,
+   "fin": 348.46,
+   "texte_en": "Now MetaBase only caches the query results."
+  },
+  {
+   "t": 348.98,
+   "fin": 361.78,
+   "texte_en": "So for example, if your query is computing the number of customers in this quarter, then MetaBase will cache only this number and not the data about the customers that go into computing this number."
+  },
+  {
+   "t": 362.16,
+   "fin": 364.68,
+   "texte_en": "Your data always stays in your database."
+  },
+  {
+   "t": 367.5,
+   "fin": 371.5,
+   "texte_en": "The final thing I want to talk about is model persistence."
+  },
+  {
+   "t": 373.34,
+   "fin": 388.76,
+   "texte_en": "Models are derived data sets in MetaBase, sort of like pre-joined, pre-computed alternative data sources that other people in your organization can use to build the queries instead of building them just based on the database tables."
+  },
+  {
+   "t": 389.98,
+   "fin": 399.64,
+   "texte_en": "So on some databases, you can choose to enable model persistence, in which case the model that you built is persisted in your database as a table."
+  },
+  {
+   "t": 403.02,
+   "fin": 415.24,
+   "texte_en": "So whenever someone builds a query based on a model, instead of executing the query for a model every time, it just goes to your database and retrieves the information from the already pre-populated table."
+  },
+  {
+   "t": 416.9,
+   "fin": 422.42,
+   "texte_en": "This was a very high level overview of some of the important ways that MetaBase works with your database."
+  },
+  {
+   "t": 423.2,
+   "fin": 427.78,
+   "texte_en": "If you'd like more details, check out the links in the description for each one of these processes."
+  },
+  {
+   "t": 429.08,
+   "fin": 429.9,
+   "texte_en": "See you next time."
+  }
+ ],
+ "zooms": [
+  [
+   62.7,
+   62.8,
+   92.5,
+   92.7,
+   null
+  ],
+  [
+   101.3,
+   101.4,
+   115.7,
+   115.8,
+   null
+  ],
+  [
+   118.5,
+   118.6,
+   142.6,
+   142.7,
+   1.0
+  ],
+  [
+   183.7,
+   183.8,
+   190.9,
+   191.0,
+   null
+  ],
+  [
+   373.7,
+   373.8,
+   389.3,
+   389.4,
+   null
+  ],
+  [
+   430.3,
+   430.5,
+   439.2,
+   439.3,
+   null
+  ]
+ ],
+ "centres_fenetre": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "fondus": [
+  [
+   0.0,
+   36.4
+  ]
+ ],
+ "fenetre_ref": [
+  40,
+  12,
+  1844,
+  936
+ ],
+ "changements_ecran": [
+  38.0,
+  41.6,
+  42.2,
+  43.2,
+  44.8,
+  45.8,
+  47.0,
+  52.6,
+  56.8,
+  61.2,
+  79.0,
+  80.4,
+  84.2,
+  102.6,
+  103.6,
+  104.6,
+  105.4,
+  112.8,
+  115.4,
+  118.2,
+  119.0,
+  120.6,
+  126.4,
+  128.2,
+  128.8,
+  131.0,
+  133.8,
+  135.6,
+  140.6,
+  144.6,
+  148.0,
+  148.8,
+  152.2,
+  152.8,
+  153.6,
+  156.2,
+  157.8,
+  160.2,
+  163.6,
+  166.6,
+  170.6,
+  173.8,
+  176.2,
+  177.4,
+  179.2,
+  181.2,
+  182.0,
+  190.4,
+  191.8,
+  196.4,
+  197.4,
+  198.2,
+  200.6,
+  202.6,
+  203.4,
+  204.2,
+  205.2,
+  206.8,
+  207.8,
+  208.6,
+  210.8,
+  212.8,
+  214.6,
+  220.2,
+  223.2,
+  223.8,
+  225.6,
+  227.2,
+  229.2,
+  230.2,
+  231.6,
+  232.8,
+  234.0,
+  235.0,
+  235.8,
+  237.0,
+  237.8,
+  238.6,
+  239.8,
+  240.8,
+  241.6,
+  243.4,
+  245.0,
+  248.2,
+  251.0,
+  254.0,
+  255.4,
+  260.2,
+  262.2,
+  262.8,
+  270.8,
+  273.0,
+  275.6,
+  277.4,
+  278.2,
+  280.2,
+  280.8,
+  283.6,
+  285.8,
+  288.0,
+  288.6,
+  290.0,
+  291.2,
+  291.8,
+  294.2,
+  295.4,
+  297.4,
+  298.4,
+  300.2,
+  301.0,
+  302.2,
+  302.8,
+  305.6,
+  306.6,
+  309.8,
+  313.6,
+  317.6,
+  318.4,
+  319.0,
+  320.8,
+  321.6,
+  326.8,
+  328.4,
+  333.8,
+  336.6,
+  339.8,
+  341.0,
+  341.8,
+  345.6,
+  348.8,
+  351.4,
+  356.2,
+  359.6,
+  362.8,
+  364.0,
+  372.8,
+  374.4,
+  378.4,
+  385.4,
+  390.0,
+  395.4,
+  397.6,
+  399.8,
+  401.0,
+  403.0,
+  407.4,
+  408.0,
+  408.6,
+  409.4,
+  410.6,
+  412.0,
+  415.0,
+  416.0,
+  417.6,
+  419.2,
+  421.2,
+  423.6,
+  424.4,
+  428.8,
+  430.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}

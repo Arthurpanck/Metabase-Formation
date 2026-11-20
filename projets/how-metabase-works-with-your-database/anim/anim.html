@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Schéma</title>
+<!-- Le « tableau lumineux » de l'original (présentatrice qui dessine le schéma au feutre lumineux), rejoué en français
+     SANS la présentatrice : même schéma, même ordre et mêmes instants de tracé, libellés français (textes_fr.json).
+     Servie sur l'origine de Metabase (page.route dans scenes.js). Pilotage : window.etape('<id>', durée_s),
+     window.etat([...ids]) (posé sans animation), window.montrer('<id>') (surbrillance quand l'original pointe un élément),
+     window.flux('<id flèche>') (point lumineux qui parcourt la flèche), window.vignette(on). -->
+<style>
+@font-face { font-family: Caveat; font-weight: 600; src: url(Caveat-SemiBold.ttf) format('truetype'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; cursor: none; background: #07080B; }
+#__fakecur { display: none !important; }
+#fond { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 60% at 52% 46%, rgba(42, 52, 72, .55) 0%, rgba(14, 16, 22, .2) 60%, rgba(0, 0, 0, 0) 100%),
+  radial-gradient(ellipse 120% 90% at 50% 50%, #0E1015 0%, #07080B 70%, #030304 100%); }
+#grain { position: absolute; inset: 0; width: 1600px; height: 900px; opacity: .5; mix-blend-mode: screen; }
+#scene { position: absolute; inset: 0; transition: opacity .6s ease, transform .6s ease; }
+svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visible; }
+.f { fill: none; stroke-width: 5.2; stroke-linecap: round; stroke-linejoin: round; }
+.blanc { stroke: #F6F1E4; color: #F6F1E4; }
+.bleu { stroke: #9FDCFF; color: #9FDCFF; }
+.rose { stroke: #FF8DB8; color: #FF8DB8; }
+.jaune { stroke: #FFE08A; color: #FFE08A; }
+.txt { position: absolute; font-family: Caveat, cursive; font-weight: 600; line-height: .98; white-space: pre; letter-spacing: 1.5px;
+  clip-path: inset(-20px 100% -20px -20px); }
+.txt.blanc { text-shadow: 0 0 6px rgba(255, 246, 225, .65), 0 0 18px rgba(255, 236, 200, .28); }
+.txt.bleu { text-shadow: 0 0 6px rgba(160, 220, 255, .7), 0 0 18px rgba(120, 200, 255, .3); }
+.txt.rose { text-shadow: 0 0 6px rgba(255, 140, 185, .7), 0 0 18px rgba(255, 120, 170, .3); }
+.el { transition: filter .35s ease, transform .35s ease, opacity .5s ease; transform-box: fill-box; transform-origin: center; }
+.vif { filter: brightness(1.35) drop-shadow(0 0 10px rgba(255, 240, 200, .55)); }
+.txt.vif { transform: scale(1.06); }
+.efface { opacity: 0 !important; }
+#halo { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .4s ease, left .5s ease, top .5s ease, width .5s ease, height .5s ease;
+  background: radial-gradient(closest-side, rgba(255, 225, 150, .20), rgba(255, 225, 150, .07) 60%, rgba(255, 225, 150, 0)); }
+.point { fill: #FFF6D8; filter: url(#lueur-forte); }
+#vignette { position: absolute; left: 1120px; top: 360px; width: 400px; border-radius: 10px; opacity: 0; transform: translateY(18px) scale(.96);
+  transition: opacity .45s ease, transform .45s ease; box-shadow: 0 0 0 2px rgba(255,255,255,.65), 0 10px 40px rgba(0,0,0,.7), 0 0 30px rgba(160,220,255,.25); }
+#vignette.on { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div id="fond"></div>
+<canvas id="grain" width="800" height="450"></canvas>
+<div id="scene">
+  <div id="halo"></div>
+  <svg id="s" viewBox="0 0 1600 900">
+    <defs>
+      <filter id="lueur" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="b1"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b2"/>
+        <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="lueur-forte" x="-200%" y="-200%" width="500%" height="500%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <g id="formes" filter="url(#lueur)"></g>
+    <g id="points"></g>
+  </svg>
+  <div id="textes"></div>
+  <img id="vignette" alt="">
+</div>
+<script>
+(() => {
+  // ---------- textes (validés par le traducteur ; défauts = brouillon) ----------
+  const T = Object.assign({
+    metabase: 'METABASE', editeur: 'Éditeur\n& SQL', appli: "Base de l'appli", votre: 'Votre\nbase',
+    requete: 'Requête', resultats: 'Résultats', meta: 'Métadonnées', cache: 'Cache', modeles: 'Modèles'
+  }, window.TEXTES || {});
+  const DX = -50, DY = 0;          // décalage global : le schéma est recentré (pas de présentatrice à gauche)
+
+  // ---------- grain du tableau ----------
+  (() => { const c = document.getElementById('grain'), g = c.getContext('2d'), im = g.createImageData(800, 450);
+    let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < im.data.length; i += 4) { const v = r() < .5 ? 0 : Math.floor(r() * 26); im.data[i] = v; im.data[i + 1] = v; im.data[i + 2] = v + 3; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0); })();
+
+  // ---------- tracé « à la main » ----------
+  let graine = 12345; const alea = () => (graine = (graine * 16807) % 2147483647) / 2147483647 - .5;
+  const P = (x, y) => [x + DX, y + DY];
+  /** courbe lisse (Catmull-Rom) par des points, légèrement tremblée */
+  function chemin(pts, trem = 1.2) {
+    const q = pts.map(([x, y], i) => (i === 0 || i === pts.length - 1) ? P(x, y) : P(x + alea() * trem, y + alea() * trem));
+    if (q.length === 2) { const [a, b] = q; const m = [(a[0] + b[0]) / 2 + alea() * trem, (a[1] + b[1]) / 2 + alea() * trem];
+      return `M${a} Q${m} ${b}`; }
+    let d = `M${q[0]}`;
+    for (let i = 0; i < q.length - 1; i++) {
+      const p0 = q[i - 1] || q[i], p1 = q[i], p2 = q[i + 1], p3 = q[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      d += ` C${c1} ${c2} ${p2}`;
+    }
+    return d;
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  const formes = document.getElementById('formes'), points = document.getElementById('points'), textes = document.getElementById('textes');
+  const E = {};   // id -> { parts: [{el, len}], type, el (groupe ou div) }
+  function groupe(id, couleur) { const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'el ' + couleur); g.id = id; formes.appendChild(g); E[id] = { type: 'trace', el: g, parts: [] }; return g; }
+  function ajout(id, d) {
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', 'f');
+    E[id].el.appendChild(p); const len = p.getTotalLength() + 2;
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len; E[id].parts.push({ el: p, len }); return p;
+  }
+  /** pointe de flèche à la fin du chemin p */
+  function pointe(id, p, taille = 22, ouverture = 0.5) {
+    const L = p.getTotalLength(), a = p.getPointAtLength(L), b = p.getPointAtLength(Math.max(0, L - 14));
+    const ang = Math.atan2(a.y - b.y, a.x - b.x);
+    const pt = (s) => [a.x - taille * Math.cos(ang + s * ouverture), a.y - taille * Math.sin(ang + s * ouverture)];
+    const p1 = pt(1), p2 = pt(-1);
+    ajout(id, `M${p1[0] + alea()},${p1[1] + alea()} L${a.x},${a.y} L${p2[0] + alea()},${p2[1] + alea()}`);
+  }
+  function fleche(id, couleur, pts, opts = {}) {
+    groupe(id, couleur); const p = ajout(id, chemin(pts, opts.trem ?? 2)); if (opts.pointe !== false) pointe(id, p, opts.taille || 22);
+    E[id].axe = p;
+  }
+  /** cylindre de base de données : ellipse du haut, côtés, fond, bandes */
+  function cylindre(id, couleur, cx, haut, l, h, bandes) {
+    groupe(id, couleur); const rx = l / 2, ry = l * 0.16; const [x, y] = P(cx, haut);
+    const ell = (yc, demi) => demi
+      ? `M${x - rx},${yc} C${x - rx},${yc + ry * 1.33} ${x + rx},${yc + ry * 1.33} ${x + rx},${yc}`
+      : `M${x - rx},${yc} C${x - rx},${yc - ry * 1.33} ${x + rx},${yc - ry * 1.33} ${x + rx},${yc} C${x + rx},${yc + ry * 1.33} ${x - rx},${yc + ry * 1.33} ${x - rx + 1},${yc + 1}`;
+    ajout(id, ell(y + ry, false));
+    ajout(id, `M${x - rx},${y + ry} L${x - rx + alea() * 2},${y + h - ry}`);
+    ajout(id, ell(y + h - ry, true));
+    ajout(id, `M${x + rx},${y + h - ry} L${x + rx + alea() * 2},${y + ry}`);
+    for (let k = 1; k <= bandes; k++) ajout(id, ell(y + ry + (h - 2 * ry) * k / (bandes + 1), true));
+  }
+  function texte(id, couleur, cle, x, y, taille, opts = {}) {
+    const d = document.createElement('div'); d.className = 'txt el ' + couleur; d.id = id;
+    const [px, py] = P(x, y);
+    d.style.left = px + 'px'; d.style.top = py + 'px'; d.style.fontSize = taille + 'px';
+    if (opts.align === 'droite') { d.style.left = 'auto'; d.style.right = (1600 - px) + 'px'; d.style.textAlign = 'right'; }
+    if (opts.align === 'centre') { d.style.transform = 'translateX(-50%)'; d.style.textAlign = 'center'; }
+    if (opts.html) d.innerHTML = opts.html; else d.textContent = T[cle];
+    if (opts.espace) d.style.letterSpacing = opts.espace + 'px';
+    textes.appendChild(d); E[id] = { type: 'texte', el: d };
+  }
+
+  // ---------- le schéma (coordonnées de conception 1600×900, recentrées par DX) ----------
+  const titre = T.metabase; // « METABASE » : grande initiale, petites capitales
+  texte('t_metabase', 'blanc', 'metabase', 905, 28, 64, { html: `<span style="font-size:96px">${titre[0]}</span>${titre.slice(1)}`, espace: 6 });
+  fleche('g_axe_y', 'blanc', [[880, 312], [879, 210], [881, 118]], { taille: 20 });
+  fleche('g_axe_x', 'blanc', [[872, 304], [1010, 306], [1150, 302]], { taille: 20 });
+  fleche('g_courbe', 'blanc', [[912, 268], [975, 205], [990, 236], [1098, 140]], { trem: 1, taille: 22 });
+  texte('t_editeur', 'blanc', 'editeur', 850, 148, 50, { align: 'droite' });
+  cylindre('c_votre', 'blanc', 1020, 588, 186, 258, 3);
+  texte('t_votre', 'blanc', 'votre', 1150, 700, 62);
+  fleche('f_requete', 'blanc', [[905, 332], [858, 420], [872, 540], [930, 606]], { taille: 24 });
+  texte('t_requete', 'blanc', 'requete', 842, 418, 52, { align: 'droite' });
+  fleche('f_resultats', 'blanc', [[1102, 598], [1158, 500], [1150, 400], [1110, 324]], { taille: 24 });
+  texte('t_resultats', 'blanc', 'resultats', 1012, 438, 48, { align: 'centre' });
+  cylindre('c_appli', 'bleu', 470, 168, 128, 104, 1);
+  texte('t_appli', 'bleu', 'appli', 470, 82, 50, { align: 'centre' });
+  fleche('f_appli', 'blanc', [[560, 214], [640, 210], [712, 214]], { taille: 20 });
+  fleche('f_meta', 'blanc', [[915, 792], [760, 740], [610, 560], [492, 300]], { taille: 24 });
+  texte('t_meta', 'blanc', 'meta', 520, 470, 48, { align: 'droite' });
+  texte('t_cache', 'blanc', 'cache', 560, 556, 72, { align: 'droite' });
+  fleche('f_modeles', 'rose', [[1232, 232], [1300, 380], [1286, 520], [1210, 612]], { taille: 24 });
+  texte('t_modeles', 'rose', 'modeles', 1238, 150, 56);
+
+  // ---------- pilotage ----------
+  const DUREES = { texte: 0.9, trace: 1.0 };
+  function dessiner(id, dur) {
+    const e = E[id]; if (!e) throw new Error('élément inconnu ' + id);
+    dur = (dur ?? DUREES[e.type]) * 1000;
+    if (e.type === 'texte') {
+      e.el.style.transition = `clip-path ${dur}ms cubic-bezier(.45,.1,.6,1), filter .35s ease, transform .35s ease, opacity .5s ease`;
+      void e.el.offsetWidth; e.el.style.clipPath = 'inset(-20px -40px -20px -20px)'; return;
+    }
+    const tot = e.parts.reduce((s, p) => s + p.len, 0); let t0 = 0;
+    for (const p of e.parts) {
+      const d = dur * p.len / tot;
+      p.el.style.transition = `stroke-dashoffset ${d}ms cubic-bezier(.4,.05,.6,.95) ${t0}ms`;
+      void p.el.getBoundingClientRect(); p.el.style.strokeDashoffset = 0; t0 += d;
+    }
+  }
+  function poser(id) {
+    const e = E[id];
+    if (e.type === 'texte') { e.el.style.transition = 'none'; e.el.style.clipPath = 'inset(-20px -40px -20px -20px)'; }
+    else for (const p of e.parts) { p.el.style.transition = 'none'; p.el.style.strokeDashoffset = 0; }
+  }
+  function effacer(id) {
+    const e = E[id];
+    if (e.type === 'texte') { e.el.style.transition = 'none'; e.el.style.clipPath = 'inset(-20px 100% -20px -20px)'; }
+    else for (const p of e.parts) { p.el.style.transition = 'none'; p.el.style.strokeDashoffset = p.len; }
+  }
+  const minuteurs = {};
+  /** surbrillance d'un ou plusieurs éléments (gestes de la présentatrice qui pointent) + halo derrière */
+  function montrer(ids, duree = 1.6) {
+    ids = [].concat(ids); const halo = document.getElementById('halo');
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const id of ids) {
+      const e = E[id]; e.el.classList.add('vif'); clearTimeout(minuteurs[id]);
+      minuteurs[id] = setTimeout(() => e.el.classList.remove('vif'), duree * 1000);
+      const b = e.el.getBoundingClientRect(); x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
+    }
+    const m = 70, w = x1 - x0 + 2 * m, h = y1 - y0 + 2 * m;
+    Object.assign(halo.style, { left: (x0 - m) + 'px', top: (y0 - m) + 'px', width: w + 'px', height: h + 'px', opacity: 1 });
+    clearTimeout(minuteurs.__halo); minuteurs.__halo = setTimeout(() => { halo.style.opacity = 0; }, duree * 1000);
+  }
+  /** point lumineux qui parcourt une flèche (la requête part, les résultats reviennent…) */
+  function flux(id, duree = 1.4, n = 1) {
+    const axe = E[id].axe, L = axe.getTotalLength();
+    for (let k = 0; k < n; k++) {
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 7); c.setAttribute('class', 'point'); points.appendChild(c);
+      const t0 = performance.now() + k * 350;
+      const pas = (now) => { const u = (now - t0) / (duree * 1000);
+        if (u < 0) { c.style.opacity = 0; return requestAnimationFrame(pas); }
+        if (u >= 1) return c.remove();
+        const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; const p = axe.getPointAtLength(e * L);
+        c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.style.opacity = Math.min(1, u * 6, (1 - u) * 6);
+        requestAnimationFrame(pas); };
+      requestAnimationFrame(pas);
+    }
+  }
+  window.etape = (id, dur) => {
+    if (id.startsWith('montrer:')) return montrer(id.slice(8).split(','));
+    if (id.startsWith('flux:')) return flux(id.slice(5));
+    if (id.startsWith('effacer:')) return effacer(id.slice(8));
+    if (id === 'vignette_on') return document.getElementById('vignette').classList.add('on');
+    if (id === 'vignette_off') return document.getElementById('vignette').classList.remove('on');
+    dessiner(id, dur);
+  };
+  window.etat = (ids) => ids.forEach(poser);
+  window.ids = () => Object.keys(E);
+  window.vignette = (src) => { document.getElementById('vignette').src = src; };
+  window.animPrete = () => document.fonts.status === 'loaded' && document.fonts.check('600 40px Caveat');
+  document.fonts.load('600 40px Caveat');
+})();
+</script>
+</body>
+</html>
