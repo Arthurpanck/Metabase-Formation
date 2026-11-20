@@ -1666,3 +1666,50 @@ ElevenLabs : 82 répliques en une prise, aucune régénération ; compteur **62 
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; mise en page de l'animation adaptée (panneaux au lieu de textes dans les coins) ; noms de colonnes en minuscules (PostgreSQL) ; 7 types de variable au lieu de 4 ; nombres au format anglais (« 2,000 », « 1,039 ») ; dates « novembre 3, 2024, 12:28 PM » (format Metabase) ; message d'erreur PostgreSQL (« ERROR: syntax error at end of input ») au lieu du message H2 ; variable sélectionnée au lieu d'être effacée et rétablie (199,6-203,7) ; « and » lu à l'anglaise (entendu « end ») ; un décalage de voix de +0,64 s à 201,7 s ; pas de page de documentation à 379,9-383,3.
+## 43. « New in Metabase 56: Time grouping parameters in SQL » (046, 1 min 08) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Paramètres de regroupement temporel en SQL - FR (doublage Clémence).mp4`, 67,83 s (= original, à une image près), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées (vérifiées par le QA sur la transcription `medium`) : ni abonnement, ni tutoriel en description, ni pouce ; **aucune mention de version ni de nouveauté** (« In Metabase version 56 we introduced… » → « Voyons les paramètres de regroupement temporel dans une requête SQL ») ; le **motion design existant est répliqué** : carte de fin de l'original refaite en français (titre réécrit, « Subscribe » effacé, disque et vignette vides de l'original illustrés par le logo de points et une image réelle de la démo FR, même transition noir → fond clair → éléments en fondu) ; face cam d'ouverture remplacée par une carte de titre (capture réelle du widget « Date » ouvert).
+
+L'original (0.56, face cam 0-6,4 s puis démo avec bulle) : nouvelle requête SQL collée (`SELECT count(*), {{date}} FROM products GROUP BY {{date}}`), variable « date » Text → Time grouping → Products.Created At, widget Year → exécution → Visualization → Line, puis Quarter et Month. 9 zooms (dont un panoramique), carte de fin YouTube.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 10:33:38 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), vérification de `main` (pas de doublon 046), vidéo par Git LFS, dossier du projet, `installer.sh` lancé | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~1 min (→ 10:34:10) | 0:01 |
+| Analyse : planches, transcription `small.en`, `detecter_zooms` (0 zoom, fenêtre fausse) → 9 zooms par SIFT, `fenetre_ref` mesurée, 21 phrases, actions relevées à 10 i/s, SQL exact, réglages, carte de fin décrite | **Analyse** (Sonnet 5.5, `medium`) | 10 min 31 (10:34:10 → 10:44:40) | 0:11 |
+| En parallèle : image Metabase (miroir), configuration FR ; essai du regroupement temporel sur SQLite (**texte**, pas de courbe) → copie PostgreSQL (préparation de 043 reprise) ; instantané ; 3 explorations `--debug --explore` de l'éditeur SQL 0.65 | principal | ~10 min (10:34 → 10:44) | — |
+| Scénario : viewport à l'échelle de l'original (1446×848), config des zooms, `scenes.js` (5 scènes), 3 essais `--debug` (ligne vide finale, masquage IA après la coupe, « Terminé »), TERMINÉ ×2 dont le passage `--explore` ; `contexte_ecran.py` | principal | 6 min (10:45 → 10:51) | 0:18 |
+| Traduction voyante : 19 répliques + 22 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 31 (10:51:15 → 10:53:46) | 0:20 |
+| En parallèle : prise 1 (retard max 2,1 s), carte de fin FR (`carte_fin.py`, 2 versions), rendu d'essai 0-20 s (2 min 50) et comparaison | principal | 6 min (10:51:36 → 10:57) | — |
+| Voix : test réplique 1, 18 autres en une passe, assemblage (décalage max 0,27 s), transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 5 min 15 (10:57:00 → 11:02:15) | 0:29 |
+| En parallèle : rendu complet sans voix (4 min 15), contrôle des 9 zooms par paires d'images, transition de fin refaite (noir, fond clair, carte) | principal | 6 min (10:57:45 → 11:03) | — |
+| Rendu final avec la voix (3 min 19) | principal | 3 min 20 (11:03:07 → 11:06:26) | **0:33 (première version livrable)** |
+| Contrôle qualité : clics mesurés dans les deux vidéos (effet visible, 10-30 i/s), 9 zooms, artefacts, voix `medium`, consignes, cartes | **QA** (Opus 5.5, `high`) | 9 min 11 (11:07 → 11:16:15) | 0:43 |
+| Corrections QA : 8 clics avancés de 0,15-0,35 s (44-55 s, widget 34,65), survol court du widget (infobulle « Date »), ancre de l'éditeur après la liste des tables, ligne vide retirée (`Delete`), entrées des zooms 1/2/3/5/6 avancées de 0,2 s, fondu d'intro 0,25 s ; 2 essais `--debug`, prise 2, carte de fin régénérée, rendu final (3 min 9), contrôle par paires d'images | principal | 7 min (11:16:15 → 11:23) | 0:50 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v37, commit, push sur la branche puis sur `main` | principal | ~5 min (en partie pendant les rendus) | **≈ 0 h 55** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : vidéo courte, une seule question SQL éditée en continu.
+
+Tokens des sous-agents : Analyse 198 k ; Traducteur 135 k ; Voix 88 k ; QA 196 k.
+ElevenLabs : 19 répliques en une prise, aucune régénération ; ≈ 670 caractères ; compteur **67 671** sur 131 000 après la génération (valeur avant non relevée par le sous-agent).
+Incident : le sous-agent Voix a tenté par erreur un appel `interrupt_session` sans rapport avec sa tâche ; refusé par le classifieur de permissions, sans effet.
+
+### Ce qui a marché
+- **Tester le type renvoyé** par la fonction filmée (`/api/dataset`, `base_type`) avant d'écrire le scénario : la base SQLite de la 0.65 rendait le regroupement temporel en texte ; la copie PostgreSQL de 043 (générique) a réglé le problème en 2 min.
+- **Viewport à l'échelle de l'original** (panneau de 358 px ≈ 354 px CSS) : tous les zooms de l'original (points fixes SIFT convertis par simple translation) tombent sur les mêmes éléments, sans recentrage.
+- La fonction 0.56 existe telle quelle en 0.65 FR : même liste auto-ouverte du champ à associer, même widget, même exécution manuelle. Le scénario n'a demandé que 3 essais.
+- Carte de fin : réutiliser le fond de l'original (dessin au trait) et **remplir ses emplacements vides** (disque, vignette) donne une fin française soignée sans invitation à s'abonner.
+- Rendu sans voix lancé pendant la génération de la voix : les zooms sont contrôlés avant que la voix soit prête, puis le rendu final ne prend que 3 min.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v37 »)
+1. Regroupement temporel en texte sur SQLite → PostgreSQL.
+2. Base d'exemple SQLite recréée à chaque démarrage de Metabase (deux bases dans l'éditeur) → supprimée à chaque `--reset`.
+3. Collage de la requête (`insertText`) et saut de ligne déjà présent après le curseur.
+4. Observateur de masquage (IA) perdu après un `goto`.
+5. Carte de fin claire sur fond bleu : cartes empilées noir → fond clair → carte.
+6. Instants `t_clic` du storyboard 0,25-0,35 s trop tard sur une série de clics (relevé sur l'effet visible par le QA).
+
+### Reste imparfait
+Pas de face cam ni de bulle (voulu) ; noms de colonnes `count` / `date_trunc` (PostgreSQL) au lieu de `COUNT(*)` / `DATE_TRUNC(YEAR, PUBLIC.PRODUCTS.CREATED_AT)` ; champ « Alias de table et de champ » en plus ; dates au format Metabase (« janvier 1, 2025, 12:00 AM ») ; données 2025-2028 ; voix « trimestre » et « mois » ≈ 0,4 s avant le clic ; message « Pour exécuter votre code… » hors du zoom 2 (éditeur FR plus haut) ; entrées de zoom à vitesse régulière (l'original démarre vite) ; vignette de la carte de fin avec le curseur visible.

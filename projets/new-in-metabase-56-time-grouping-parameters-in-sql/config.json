@@ -22,7 +22,7 @@
   "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, {pan})] ; point fixe = point_fixe_px du storyboard (SIFT), CSS = (px - 237, py - 115) (interface de l'original à l'échelle 1:1 : fenêtre 1446 px = viewport 1446 CSS)",
   "zooms": [
    [
-    7.65,
+    7.45,
     9.0,
     9.15,
     10.6,
@@ -31,7 +31,7 @@
     1.765
    ],
    [
-    10.75,
+    10.55,
     12.2,
     17.25,
     18.3,
@@ -40,7 +40,7 @@
     1.765
    ],
    [
-    18.5,
+    18.3,
     20.0,
     25.5,
     26.5,
@@ -68,7 +68,7 @@
     1.752
    ],
    [
-    29.7,
+    29.5,
     31.2,
     33.0,
     34.0,
@@ -77,7 +77,7 @@
     1.767
    ],
    [
-    35.5,
+    35.3,
     37.0,
     39.5,
     40.4,
@@ -115,7 +115,7 @@
   ],
   "intro": {
    "fin": 7.1,
-   "fondu": 0.7,
+   "fondu": 0.25,
    "gel": 6.2,
    "surtitre": "Questions SQL",
    "titre": [

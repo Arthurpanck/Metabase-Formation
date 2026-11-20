@@ -122,7 +122,9 @@ module.exports = (M) => {
       await hoverAt(8.6, sqlItem, { dur: 0.35 });
       await clickAt(8.8, sqlItem, { dur: 0.1 });
       await ed().waitFor({ timeout: 15000 });
-      await sleep(300); anchor(9.1); await shot('editeur_vide');
+      // QA : attendre la liste des tables du panneau de référence (sinon « Chargement » puis panneau vide à la coupe)
+      await page.getByText('accounts', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 10000 }).catch(() => {});
+      await sleep(100); anchor(8.97); await shot('editeur_vide');
       // requête collée d'un coup (Ctrl+V dans l'original) : texte inséré tel quel, sans indentation automatique
       await hoverAt(10.3, null, { xy: { x: 228, y: 206 }, dur: 0.8 });
       await clickAt(10.5, null, { xy: { x: 228, y: 206 }, dur: 0.1 });
@@ -130,9 +132,11 @@ module.exports = (M) => {
       await page.keyboard.insertText(SQL);
       anchor(10.65);
       await sleep(200);
+      // ligne vide finale (absente de l'original) : retirée
+      if ((await sql()).endsWith('\n')) await page.keyboard.press('Delete');   // le saut de ligne est après le curseur
       if (await vis(page.getByRole('listbox').first())) await page.keyboard.press('Escape');
       const s = await sql();
-      if (s.trimEnd() !== SQL) throw new Error('SQL inattendu : ' + JSON.stringify(s));
+      if (s !== SQL) throw new Error('SQL inattendu : ' + JSON.stringify(s));
       await panneau().getByRole('heading', { name: 'date', exact: true }).waitFor({ timeout: 8000 });
       await sleep(150); anchor(10.9); await shot('requete');
       // le curseur se promène sous la requête pendant « count star from products… »
@@ -173,7 +177,8 @@ module.exports = (M) => {
 
     async annee() {
       const page = P();
-      await ouvrirWidget(34.4, 34.8, 1.0); await shot('menu_date');
+      // QA : survol court (infobulle « Date » sinon), clic de l'original à 34,65
+      await ouvrirWidget(34.5, 34.65, 1.0); await shot('menu_date');
       await hoverAt(36.2, optionWidget('Année'), { dur: 1.0 });
       await hoverAt(38.0, optionWidget('Trimestre'), { dur: 0.4 });
       await hoverAt(39.0, optionWidget('Année'), { dur: 0.4 });
@@ -182,12 +187,12 @@ module.exports = (M) => {
       await hoverAt(42.2, null, { xy: { x: 1000, y: 470 }, dur: 0.8 });
       const visu = page.getByRole('button', { name: 'Visualisation', exact: true });
       await hoverAt(43.8, visu, { dur: 1.3 });
-      await clickAt(44.4, visu, { dur: 0.1 });
+      await clickAt(44.15, visu, { dur: 0.1 });   // QA : t_clic du storyboard 0,25-0,35 s trop tard de 44 à 55 s
       const ligne = page.getByRole('button', { name: 'line icon' }).filter({ visible: true }).first();
-      await ligne.waitFor({ timeout: 5000 }); anchor(44.6); await shot('types_graphique');
+      await ligne.waitFor({ timeout: 5000 }); anchor(44.35); await shot('types_graphique');
       await hoverAt(45.2, ligne, { dur: 0.6 });
-      await clickAt(45.6, ligne, { dur: 0.1 });
-      await sleep(400); anchor(45.9); await shot('ligne');
+      await clickAt(45.35, ligne, { dur: 0.1 });
+      await sleep(400); anchor(45.75); await shot('ligne');
       // l'original referme le sélecteur au même endroit (bas du panneau) : bouton « Terminé » en 0.65
       const termine = page.getByRole('button', { name: 'Terminé', exact: true }).filter({ visible: true }).first();
       await hoverAt(46.4, termine, { dur: 0.5 });
@@ -199,11 +204,11 @@ module.exports = (M) => {
     async trimestreMois() {
       const page = P();
       await ouvrirWidget(48.8, 48.9, 1.3);
-      await choisir('Trimestre', 49.8, 50.4, 0.6); await shot('trimestre');
-      await lancer(51.4, 51.7, '1[0-9]', 0.9); await shot('courbe_trimestre');
-      await ouvrirWidget(52.4, 52.8, 0.6);
-      await choisir('Mois', 53.4, 53.7, 0.5);
-      await lancer(54.4, 54.75, 37, 0.6); await shot('courbe_mois');
+      await choisir('Trimestre', 49.8, 50.05, 0.6); await shot('trimestre');
+      await lancer(51.3, 51.45, '1[0-9]', 0.9); await shot('courbe_trimestre');
+      await ouvrirWidget(52.4, 52.55, 0.6);
+      await choisir('Mois', 53.3, 53.45, 0.5);
+      await lancer(54.4, 54.65, 37, 0.6); await shot('courbe_mois');
       await hoverAt(55.6, null, { xy: { x: 906, y: 379 }, dur: 0.8 });
       await at(57.9); anchor(57.9); await shot('fin');
     },
