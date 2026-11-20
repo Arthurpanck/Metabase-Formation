@@ -1,0 +1,62 @@
+{
+ "titre": "New in Metabase 59: Boxplot charts",
+ "source": "videos_en/052_Avance_New_in_Metabase_59_Boxplot_charts.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1540,
+  "h": 820
+ },
+ "dpr": 1.5585,
+ "chrome_ui_px": 87,
+ "start": "/question#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiAzLCAiYWdncmVnYXRpb24iOiBbWyJzdW0iLCBbImZpZWxkIiwgNDQsIG51bGxdXV0sICJicmVha291dCI6IFtbImZpZWxkIiwgMTgsIG51bGxdLCBbImZpZWxkIiwgNDQsIG51bGxdXX19LCAiZGlzcGxheSI6ICJib3hwbG90IiwgImRpc3BsYXlJc0xvY2tlZCI6IHRydWUsICJ2aXN1YWxpemF0aW9uX3NldHRpbmdzIjoge319",
+ "montage": {
+  "duree": 96.2,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1376,
+  "fenetre_haut": 59,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zooms": [],
+  "_intro": "carte de titre FR à la place de la face cam plein cadre (0-10,1 s, transition 10,1-11,0) ; la bulle face cam (10,3-86,4 s) n'est pas reproduite",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|auto, cy_css, facteur(, etapes [[de, a, cx|auto, cy, facteur]...])] ; instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; points fixes = curseur sur l'écran FR (auto), zoom 3 = éditeur d'expression FR (bord bas du viewport)",
+  "fondu_fin": [
+   86.2,
+   86.8
+  ],
+  "cartes": [
+   {
+    "image": "fin_vide.png",
+    "debut": 86.8,
+    "fin": 87.3,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "fin_a.png",
+    "debut": 87.3,
+    "fin": 88.0,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "fin_fr.png",
+    "debut": 88.0,
+    "fin": 96.3,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   }
+  ],
+  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » ni sa flèche (carte_fin.py) : cadres d'abord, puis robot et bulle « Merci d'avoir regardé ! » comme l'animation de l'original",
+  "zoom_auto_marge": 60
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
