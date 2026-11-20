@@ -35,13 +35,19 @@ module.exports = (M) => {
   const texteVisible = (t) => P().getByText(t, { exact: true }).filter({ visible: true }).last();
   /** fenêtre « Champ à associer » (liste des tables) */
   const listeTables = () => P().getByRole('dialog').filter({ has: P().getByText('Products', { exact: true }) }).filter({ visible: true });
-  /** « Champ à associer » : ouvert automatiquement dans l'original ; en 0.65, clic sur « Sélectionner… »
-   *  (le 1er clic peut être absorbé par la liste des types qui se ferme : second clic natif si besoin, PIÈGES v35) */
+  /** « Champ à associer » : en 0.65, après le choix du type, une liste s'ouvre seule mais VIDE (« Aucune table trouvée
+   *  dans cette base de données ») ; elle est refermée aussitôt (Échap), puis ouverte par un vrai clic sur « Sélectionner… »
+   *  (1er clic parfois absorbé : second clic natif, PIÈGES v35) */
+  const listeAuto = () => P().getByRole('dialog').filter({ hasText: 'Sample Database' }).filter({ visible: true });
+  async function fermerAuto() {
+    if (await listeAuto().first().waitFor({ timeout: 700 }).then(() => true).catch(() => false)) {
+      await P().keyboard.press('Escape');
+      await listeAuto().first().waitFor({ state: 'hidden', timeout: 3000 }).catch(() => {});
+    }
+  }
   async function ouvrirChamp(t, nom, dur) {
-    const page = P();
-    if (await vis(listeTables().first())) { anchor(t); return; }
     const loc = bloc(nom).getByText(/^Sélectionner(…|\.\.\.)$/).filter({ visible: true }).first();
-    await clickAt(t, loc, { dur });
+    await clickAt(t, loc, { dur, ox: 0.3 });
     for (let i = 0; i < 3; i++) {
       if (await listeTables().first().waitFor({ timeout: 600 }).then(() => true).catch(() => false)) break;
       await loc.click();
@@ -101,11 +107,11 @@ module.exports = (M) => {
       const b2 = await l2.boundingBox(), b1 = await l1.boundingBox();
       const fin2 = await l2.evaluate(e => { const r = document.createRange(); r.selectNodeContents(e); const rs = [...r.getClientRects()]; const z = rs[rs.length - 1]; return { x: z.right, y: z.top + z.height / 2 }; });
       const deb1 = { x: b1.x - 1, y: b1.y + Math.min(b1.height, 16) / 2 };
-      await hoverAt(11.85, null, { xy: { x: fin2.x + 4, y: fin2.y }, dur: 0.4 });
+      await hoverAt(11.95, null, { xy: { x: fin2.x + 4, y: fin2.y }, dur: 0.4 });
       await page.mouse.down();
-      await moveTo(deb1.x, deb1.y, M.DEBUG ? 0.05 : 0.33);
+      await moveTo(deb1.x, deb1.y, M.DEBUG ? 0.05 : 0.4);
       await page.mouse.up();
-      anchor(12.25);
+      anchor(12.4);
       await shot('selection');
       // 15,5 survol du nom, 15,9 clic : insertion
       const nom = page.getByText('catégories et période', { exact: true }).filter({ visible: true }).first();
@@ -123,6 +129,7 @@ module.exports = (M) => {
       await clickAt(17.2, typeDe('category_name'), { dur: 0.15 }); await shot('types');
       await hoverAt(17.5, option('Booléen'), { dur: 0.25 });
       await clickAt(18.05, option('Filtre de champ'), { dur: 0.4 });
+      await fermerAuto(); anchor(18.15);
       await ouvrirChamp(18.5, 'category_name', 0.35); await shot('tables');
       await clickAt(19.15, texteVisible('Products'), { dur: 0.5 });
       await clickAt(19.65, texteVisible('Category'), { dur: 0.4 }); await shot('category');
@@ -146,28 +153,35 @@ module.exports = (M) => {
       await clickAt(21.85, typeDe('time_grouping'), { dur: 0.1 }); await shot('types2');
       await hoverAt(22.0, option('Date'), { dur: 0.15 });
       await clickAt(22.4, option('Regroupement temporel'), { dur: 0.3 });
-      await ouvrirChamp(23.0, 'time_grouping', 0.5); await shot('tables2');
-      await hoverAt(24.75, texteVisible('People'), { dur: 0.6 });
-      await clickAt(25.2, texteVisible('Products'), { dur: 0.3 });
+      // liste auto refermée ; ouverte par clic à 24,75 seulement : elle s'ouvre VERS LE HAUT (panneau au bout de son
+      // défilement) et cacherait « Regroupement temporel » pendant que la voix le cite (QA)
+      await fermerAuto(); anchor(22.55);
+      await shot('type_visible');
+      const sel = bloc('time_grouping').getByText(/^Sélectionner(…|\.\.\.)$/).filter({ visible: true }).first();
+      await hoverAt(23.0, sel, { dur: 0.5, ox: 0.3 });
+      await ouvrirChamp(24.75, 'time_grouping', 0.1); await shot('tables2');
+      await clickAt(25.2, texteVisible('Products'), { dur: 0.25 });
       await clickAt(25.4, texteVisible('Created At'), { dur: 0.2 }); await shot('created_at');
       await hoverAt(26.4, null, { xy: { x: 1030, y: 360 }, dur: 0.9 });
     },
 
     async filtres() {
       const page = P();
-      await hoverAt(29.25, widget('Category Name'), { dur: 1.0 });
-      await clickAt(29.45, widget('Category Name'), { dur: 0.15 }); await shot('liste');
+      // approche sous la barre, arrivée sur le widget 0,15 s avant le clic (QA : infobulle « Category Name » sinon)
+      const bw = await M.box(widget('Category Name'));
+      await hoverAt(29.2, null, { xy: { x: bw.x, y: bw.y + 45 }, dur: 1.0 });
+      await clickAt(29.45, widget('Category Name'), { dur: 0.2 }); await shot('liste');
       const caseV = (v) => page.getByRole('checkbox', { name: v }).filter({ visible: true }).last();
       await hoverAt(30.2, caseV('Doohickey'), { dur: 0.6 });
       await clickAt(30.65, caseV('Doohickey'), { dur: 0.2 });
       const ajouter = page.getByRole('button', { name: /^(Ajouter un filtre|Mettre à jour le filtre)$/ }).filter({ visible: true }).last();
-      await hoverAt(31.1, ajouter, { dur: 0.4 });
+      await hoverAt(31.2, ajouter, { dur: 0.35 });
       await clickAt(31.4, ajouter, { dur: 0.1 }); await shot('doohickey');
-      await hoverAt(31.7, widget('Time Grouping'), { dur: 0.3 });
-      await clickAt(31.9, widget('Time Grouping'), { dur: 0.15 }); await shot('unites');
-      const semaine = page.getByText('Semaine', { exact: true }).filter({ visible: true }).last();
-      await hoverAt(32.3, semaine, { dur: 0.35 });
-      await clickAt(32.6, semaine, { dur: 0.15 }); await shot('semaine');
+      await clickAt(31.9, widget('Time Grouping'), { dur: 0.4 }); await shot('unites');
+      const unite = (u) => page.getByText(u, { exact: true }).filter({ visible: true }).last();
+      await hoverAt(32.3, unite('Minute'), { dur: 0.3 });
+      await hoverAt(32.45, unite('Jour'), { dur: 0.12 });
+      await clickAt(32.6, unite('Semaine'), { dur: 0.12 }); await shot('semaine');
       const lancer = page.getByRole('button', { name: /^(Obtenir une réponse|Actualiser)$/ }).filter({ visible: true }).first();
       await hoverAt(33.25, lancer, { dur: 0.6 });
       const rep = page.waitForResponse(r => /\/api\/dataset$/.test(r.url()) && r.request().method() === 'POST', { timeout: 20000 }).catch(() => null);

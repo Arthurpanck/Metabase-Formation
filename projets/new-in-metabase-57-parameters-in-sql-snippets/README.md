@@ -22,5 +22,6 @@ DISPLAY=:98 node outils/enregistrement/moteur.js projets/new-in-metabase-57-para
 
 ## Adaptations à la version actuelle
 - Extrait déplié par son chevron pendant la mise en place (l'original l'affiche déplié) ; un clic sur le nom insère `{{snippet: …}}` et ouvre « Variables et paramètres », comme dans l'original.
-- « Champ à associer » : la liste des tables ne s'ouvre pas seule après le choix du type (0.57 : si) ; clic rapide sur « Sélectionner… ».
+- « Champ à associer » : en 0.65, une liste s'ouvre seule après le choix du type mais **vide** (« Aucune table trouvée ») ; refermée (Échap) puis ouverte par un clic sur « Sélectionner… » (18,5). Pour le regroupement temporel, ouverte à 24,75 seulement : elle s'ouvre vers le haut et cacherait le type cité par la voix (22,3-24,5).
+- Écran de fin : `scenes_fin.js` + `fin/fin.html` (iframe servie par `page.route` par-dessus Metabase) ; `essai_fin.js` = scénario de test de l'animation seule.
 - Tables listées dans l'ordre People, Orders, Products… (original : alphabétique).
