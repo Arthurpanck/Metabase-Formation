@@ -82,8 +82,9 @@ module.exports = (M) => {
       await attendre(ligneTransfo(MART));
       await sleep(200); anchor(18.6);
       await hoverAt(20.9, cellule(MART), { dur: 1.2 });
+      const bm = await box(cellule(MART));
       await clickAt(21.2, cellule(MART), { dur: 0.2 });
-      await hoverAt(21.45, cellule(MART), { dur: 0.2, dy: 70 }).catch(() => {});   // pas d'infobulle du nom tronqué
+      await hoverAt(21.45, null, { xy: { x: bm.x, y: bm.y + 70 }, dur: 0.2 });   // pas d'infobulle du nom tronqué
       await attendre(onglet('Index'));
       await attendre(page.locator('.cm-content').filter({ hasText: 'SELECT' }), 20000);
       await sleep(300); anchor(21.5);
@@ -212,8 +213,9 @@ module.exports = (M) => {
       await clickAt(99.15, filAriane(), { dur: 0.6 });
       await attendre(ligneTransfo(MART)); anchor(99.5);
       await hoverAt(101.2, cellule(MART), { dur: 1.0 });
+      const bm = await box(cellule(MART));
       await clickAt(101.75, cellule(MART), { dur: 0.3 });
-      await hoverAt(102.0, cellule(MART), { dur: 0.2, dy: 70 }).catch(() => {});
+      await hoverAt(102.0, null, { xy: { x: bm.x, y: bm.y + 70 }, dur: 0.2 });
       await attendre(onglet('Index'));
       await attendre(page.locator('.cm-content').filter({ hasText: 'SELECT' }), 20000); anchor(102.3);
       // 103,9 → 110,3 : onglet Dépendances (Pro) → schéma animé de la chaîne, posé au montage par-dessus la fenêtre
