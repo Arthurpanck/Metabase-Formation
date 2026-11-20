@@ -2112,3 +2112,48 @@ ElevenLabs : 27 répliques en une prise (le test de la réplique 1 réutilisé),
 
 ### Reste imparfait
 Pas de bulle face cam (voulu) ; Python, Metabot et graphe de dépendances illustrés et non rejoués (édition libre) ; « Dependency diagnostics » absent ; définition affichée avec `{{analytic_events}}` / `{{accounts}}` ; « Exécution en cours… » au lieu du « Ran successfully » vert ; textes anglais de Metabase (cron « at 09:00 AM, Monday through Friday », guide du Studio) ; page « Guide » au lieu de « Data structure » à l'arrivée dans le Studio (0,3 s) ; deux chargements ≈ 0,3-0,4 s plus lents (graphe de dépendances 59,4 s, 134 s) ; « Passer à Pro » visible sur les pages Pro ; adresse du compte neuf remplacée à l'affichage ; noms de tables et identifiants anglais (données).
+
+## 53. « How to use models in Metabase | Getting started with Metabase » (056, 6 min 05) avec `/traduire-video`
+
+Nouvelle vidéo longue traitée de bout en bout par sous-agents, sans validation humaine, **scénario écrit en quatre parties par quatre sous-agents en parallèle** (une instance Metabase chacun, depuis l'instantané). Livrée : `videos_fr/Utiliser les modèles dans Metabase - FR (doublage Clémence).mp4`, 365,1 s (= original), 1080p, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : ni abonnement, ni tutoriel ou lien en description, ni pouce, ni mention de version ; les deux renvois de l'original vers d'autres vidéos (133 s « custom columns », 264,6 s « dashboard filters ») remplacés par une phrase qui décrit l'écran. Habillage de l'original : aucune carte, aucun schéma, aucun motion design, aucun zoom — seulement la bulle face cam (non reprise, comme pour les vidéos précédentes) et l'**écran de fin** (fenêtre coupée, logo de points, noir), refait à l'identique (`montage.fin_logo`).
+Choix de la vidéo : 051, 052, 054 et 055 étaient pris par des sessions parallèles (vérifié par `list_sessions` / `list_events` et les branches poussées) ; 056 annoncée aux sessions sœurs par `send_message`.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 14:39 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (sessions en cours interrogées, coordination), consignes, vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Analyse : planches, transcription, `detecter_zooms` (faux zoom de fin écarté : aucun zoom), 51 phrases, 144 actions, objets existants, écran de fin mesuré | **Analyse** (Sonnet 5.5, `medium`) | 16 min 32 | 0:19 |
+| En parallèle : Metabase 0.65.6.2, configuration FR, glossaire, exploration 0.65 (pas de « Modèle » dans « Nouveau », page « Modèles » avec « + », « Persistance des modèles »), `preparer_donnees.py` (modèle préexistant, 8 cartes, 642 lignes, 3,36 et 52 comme l'original), instantané, 4 instances | principal | ~24 min | 0:27 |
+| Scénario en 4 parties (0-101,5 / 101,5-230 / 230-305,83 / 305,83-362,72), TERMINÉ ×2 chacune ; **interrompu ≈ 25 min par la limite mensuelle de dépenses d'API**, puis redémarrage du conteneur (dockerd relancé, `docker start`, sous-agents repris par message) | **4 × Scénario par scène** (Opus 5.5, `xhigh`) : 31 / 37 / 29 / 36 min de travail | 1 h 15 (pause comprise) | 1:42 |
+| Intégration : correctifs de données demandés (cartes, seuil, remappage), corrections de traduction regroupées dans `commun.js`, fusion `scenes.js`, `--debug --explore` complet : TERMINÉ au 1er essai | principal | ~10 min (pendant les sous-agents) | 1:53 |
+| Traduction voyante : 59 répliques + 84 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 9 min 11 | 2:03 |
+| En parallèle : prise 1 (7 min 7, retard max 3,5 s), rendu muet (9 min 57) | principal | 17 min | — |
+| Voix : test réplique 1, 58 autres en une passe, assemblage (décalage max 0,10 s), transcription, LUFS ; puis réplique 20 reformulée (« l'âge » entendu « lâche ») et régénérée seule | **Voix** (Haiku 5.5, `low`) + principal | 5 min 21 + 3 min | 2:11 |
+| Voix posée sur le rendu muet (ffmpeg, sans re-rendu) | principal | 1 min | 2:12 **(première version livrable)** |
+| Contrôle qualité : ~110 changements d'écran comparés (30 cités), artefacts, voix `medium`, LUFS | **QA** (Opus 5.5, `high`) | 12 min 11 | 2:24 |
+| Corrections QA (infobulle « Ctrl+clic », défilement 137,1, fenêtre d'enregistrement du modèle, aperçu, deux infobulles parasites, curseur), `--debug` complet TERMINÉ, prise 2 (7 min), rendu final avec voix (~10 min) | principal | ~25 min | 2:49 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v47, fusion de `main`, commit, push | principal | ~6 min (rédigés pendant les rendus) | **≈ 2 h 55** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; 4 × Scénario par scène **Opus 5.5 `xhigh`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`).
+
+Tokens des sous-agents : Analyse 328 k ; Scénario A 485 k, B 500 k, C 415 k, D 504 k ; Traducteur 253 k ; Voix 86 k ; QA 222 k.
+ElevenLabs : 59 répliques en une prise (test de la réplique 1 réutilisé) + 1 régénération reformulée (39 caractères) ; compteur **73 353 → 75 336 (+1 983)** pour ≈ 4 500 caractères envoyés (compteur partagé avec les sessions parallèles et mis à jour en différé, voir PIÈGES v22).
+
+### Ce qui a marché
+- **Quatre sous-agents de scénario en parallèle**, chacun sur sa propre instance (`MB_BASE`, `MB_IDS`), dossier `travail/<slug>/part_X/`, consigne commune écrite une fois (`CONSIGNE_SCENARIO.md`) ; chaque partie commence par une **coupe autonome** qui retrouve ou crée ce dont elle a besoin : la fusion (`scenes.js` = `{...A, ...B, ...C, ...D}`) passe au premier essai. Les demandes des sous-agents (correctifs de données, outils communs) passent par leurs `NOTES.md`, intégrées par l'orchestrateur.
+- **Mêmes chiffres que l'original** : Feedback non décalé (2020-2021), jointure **interne** sur Feedback (642 lignes), note 3,36, 52 jours, « Dayne 16 » ; seuil « forte valeur » à 1000 (l'original affiche 2000 mais ses chiffres, 3.44 / 3.36 et 62 réponses, correspondent à 1000).
+- Saut de l'original vers un modèle déjà construit : nouveau modèle rempli par `/model/query#…`, requête automatique retenue puis annulée → état non exécuté, « Sauvegarder » ouvre « Enregistrer le modèle ».
+- Récapitulatif de l'original (images rejouées) : **rejoué réellement** en français par des coupes rapides.
+- Voix posée sur le rendu muet par ffmpeg (`-c:v copy`) : version QA disponible 1 min après la voix.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v47 »)
+1. Limite mensuelle de dépenses d'API atteinte par les quatre sous-agents en même temps, puis redémarrage du conteneur : reprise par message sans perte (dockerd + `docker start`).
+2. En 0.65 une colonne booléenne calculée n'est **jamais** proposée à un filtre « Texte ou catégorie » (même typée « Catégorie ») : démonstration des métadonnées faite avec « Accounts → Country » (type « Pays » → « Catégorie »).
+3. 0.65 : pas de « Modèle » dans « Nouveau » ; administration par « Paramètres » → « Admin », sortie par « Appli principale » ; texte de la persistance resté en anglais (clé `$${ 0 }`), corrigé à l'affichage.
+4. Infobulle « Ctrl+clic pour ouvrir dans un nouvel onglet » sur les pastilles de données du carnet ; fenêtre « datasetnewb » sur la page d'un modèle pour un compte neuf (`nouvel_utilisateur.py` la marque vue, générique).
+5. Remappage « Account ID → Email » de la base d'exemple 0.65 (l'original affiche les nombres) : retiré à chaque `--reset`.
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; accueil, page « Modèles » (« Orders + People », grand bandeau, 7 modèles en fin de vidéo) et sélecteurs de données dans leur forme 0.65 ; fiche du compte en panneau latéral, pastille « ID is 16 » en anglais ; booléens 1 / 0 (SQLite) ; 69 / 98 réponses au lieu de 64 / 82 et tableau croisé 52 / 492 / 10 / 88 au lieu de 54 / 503 / 8 / 77 (`contains` insensible à la casse) ; « > 1000 » à l'écran au lieu de « > 2000 » ; filtre démontré sur « Accounts → Country » au lieu de « Mentions smell » ; aperçu du modèle plus bas que dans l'original ; question enregistrée directement dans le tableau de bord (pas de « Yes please! ») ; curseur visible là où l'original le cache (47,5-54 ; 336,7-344,5).
