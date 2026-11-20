@@ -1,0 +1,86 @@
+{
+  "_doc": "Noms FR des objets de l'original (036). Clés = rôle ; valeurs = nom affiché à l'écran.",
+  "collections": {
+    "ingenierie": [
+      "Ingénierie",
+      null
+    ],
+    "devops": [
+      "DevOps",
+      "ingenierie"
+    ],
+    "qualite": [
+      "Qualité",
+      "ingenierie"
+    ],
+    "marketing": [
+      "Marketing",
+      null
+    ],
+    "campagnes": [
+      "Campagnes",
+      "marketing"
+    ],
+    "produit": [
+      "Produit",
+      null
+    ],
+    "fonctionnalites": [
+      "Utilisation des fonctionnalités",
+      "produit"
+    ],
+    "chatons": [
+      "Expérience chatons",
+      "fonctionnalites"
+    ],
+    "metriques": [
+      "Métriques",
+      "produit"
+    ],
+    "ventes": [
+      "Ventes",
+      null
+    ],
+    "t3": [
+      "2024-T3",
+      "ventes"
+    ],
+    "t1": [
+      "2025-T1",
+      "ventes"
+    ]
+  },
+  "dashboards": {
+    "ventes_t3": [
+      "Tableau de bord des ventes du T3",
+      "t3",
+      ""
+    ],
+    "chatons": [
+      "Un aperçu des chatons",
+      "chatons",
+      "Une exploration de vos chatons pour bien démarrer."
+    ],
+    "entreprise": [
+      "Indicateurs de l'entreprise",
+      "ventes",
+      ""
+    ],
+    "revenus": [
+      "Tableau de bord du chiffre d'affaires",
+      "ventes",
+      ""
+    ]
+  },
+  "questions_chatons": [
+    "Par coordonnées",
+    "Croissance des chatons",
+    "Nouveaux chatons des 30 derniers jours",
+    "Nouveaux chatons par mois",
+    "Par ville",
+    "Par source",
+    "Par État",
+    "Total des chatons"
+  ],
+  "q_commandes": "Orders, Nombre, Regroupé par Created At: Mois"
+}
