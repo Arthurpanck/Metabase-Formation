@@ -1,0 +1,391 @@
+{
+ "source": "videos_en/054_Avance_New_in_Metabase_59_Data_studio.mp4",
+ "duree": 317.28,
+ "phrases": [
+  {
+   "t": 1.02,
+   "fin": 6.12,
+   "texte_en": "We at Metabase just released something I think is super exciting, Data Studio."
+  },
+  {
+   "t": 7.28,
+   "fin": 18.94,
+   "texte_en": "So we kept hearing from teams that as your Metabase grows, it gets harder to manage all the stuff in it, even to answer basic questions like, which one of these 200 tables should I be using?"
+  },
+  {
+   "t": 19.16,
+   "fin": 21.26,
+   "texte_en": "Or why is this chart broken?"
+  },
+  {
+   "t": 21.42,
+   "fin": 23.3,
+   "texte_en": "Or where did this number even come from?"
+  },
+  {
+   "t": 23.9,
+   "fin": 26.32,
+   "texte_en": "So we built Data Studio as an answer to this."
+  },
+  {
+   "t": 26.32,
+   "fin": 30.94,
+   "texte_en": "It's a set of tools to manage your data platform inside Metabase."
+  },
+  {
+   "t": 32.06,
+   "fin": 36.58,
+   "texte_en": "There are a couple of pieces to Data Studio, and let me give you a quick overview of each one."
+  },
+  {
+   "t": 36.96,
+   "fin": 38.08,
+   "texte_en": "Let's start with transforms."
+  },
+  {
+   "t": 38.86,
+   "fin": 43.3,
+   "texte_en": "The gist is you write SQL or Python code that transforms your data."
+  },
+  {
+   "t": 43.68,
+   "fin": 52.88,
+   "texte_en": "For example, cleans up some columns, joins another table, and Metabase will write the results of this query back to your database as a new table."
+  },
+  {
+   "t": 53.64,
+   "fin": 65.7,
+   "texte_en": "For example, if I run this transform, it'll create an actual new table with the transform data that I can use, for example, in the Query Builder as any old table."
+  },
+  {
+   "t": 66.78,
+   "fin": 70.6,
+   "texte_en": "And I can tell Metabase to do this on a schedule."
+  },
+  {
+   "t": 71.2,
+   "fin": 77.9,
+   "texte_en": "So every day at midnight, pull the source, transform it, and write the results to a table."
+  },
+  {
+   "t": 79.1,
+   "fin": 84.8,
+   "texte_en": "And of course, I can continue building on these transform tables, like using them in further transformations."
+  },
+  {
+   "t": 86.44,
+   "fin": 100.08,
+   "texte_en": "So that means that your entire data transformation pipeline can now live right in Metabase, instead of having these transformations scattered across various ingestion modeling tools and random scripts."
+  },
+  {
+   "t": 101.44,
+   "fin": 102.96,
+   "texte_en": "And yes, you heard it right."
+  },
+  {
+   "t": 103.26,
+   "fin": 107.8,
+   "texte_en": "You can now use Python right in Metabase to do these data transformations."
+  },
+  {
+   "t": 109.18,
+   "fin": 118.22,
+   "texte_en": "In data structure, you can see all your tables, including the ones created by transforms, and you can prep those tables for people to use."
+  },
+  {
+   "t": 118.42,
+   "fin": 122.4,
+   "texte_en": "You can set owners, visibility, and column metadata like formatting."
+  },
+  {
+   "t": 123.94,
+   "fin": 126.64,
+   "texte_en": "What's really exciting, though, is segments and measures."
+  },
+  {
+   "t": 128.04,
+   "fin": 129.7,
+   "texte_en": "Segments are saved filters."
+  },
+  {
+   "t": 130.56,
+   "fin": 131.04,
+   "texte_en": "Think about it."
+  },
+  {
+   "t": 131.14,
+   "fin": 136.18,
+   "texte_en": "When you say active users, does everyone in your org actually know what that means?"
+  },
+  {
+   "t": 136.8,
+   "fin": 137.52,
+   "texte_en": "What's active?"
+  },
+  {
+   "t": 137.88,
+   "fin": 139.0,
+   "texte_en": "What counts as a user?"
+  },
+  {
+   "t": 139.86,
+   "fin": 143.06,
+   "texte_en": "You can codify the definition as a segment on the table."
+  },
+  {
+   "t": 144.48,
+   "fin": 146.84,
+   "texte_en": "Similarly, measures are saved aggregations."
+  },
+  {
+   "t": 147.68,
+   "fin": 159.48,
+   "texte_en": "You can define how you calculate revenue or lifetime value, and these become the official definitions that people can use instead of everyone writing their own versions or asking the data team."
+  },
+  {
+   "t": 160.94,
+   "fin": 168.94,
+   "texte_en": "People see these definitions in the Query Builder when asking questions on this table, segments as filter options, and measures as aggregations."
+  },
+  {
+   "t": 171.64,
+   "fin": 181.82,
+   "texte_en": "Once you trust from the tables and you prep them for people to use, maybe define segments and measures, it's time to let people know that this is the data that they should be using."
+  },
+  {
+   "t": 182.68,
+   "fin": 184.5,
+   "texte_en": "And that's what the library is for."
+  },
+  {
+   "t": 185.32,
+   "fin": 196.44,
+   "texte_en": "You can publish your clean tables to the library, as well as metrics and SQL snippets if you want, to create a set of curated, high-trust content."
+  },
+  {
+   "t": 197.6,
+   "fin": 201.2,
+   "texte_en": "The tables and metrics in the library will be surfaced in navigation and search."
+  },
+  {
+   "t": 201.96,
+   "fin": 207.96,
+   "texte_en": "And when people create questions, library tables and metrics show up first like this table that I transformed before."
+  },
+  {
+   "t": 208.7,
+   "fin": 219.08,
+   "texte_en": "So instead of scrolling through 200 raw tables wondering which one should we be using, people can see the official high-trust clean tables that you've chosen to publish."
+  },
+  {
+   "t": 219.8,
+   "fin": 222.3,
+   "texte_en": "And you can version control your library with Git Sync."
+  },
+  {
+   "t": 223.34,
+   "fin": 224.24,
+   "texte_en": "And here's the key part."
+  },
+  {
+   "t": 224.84,
+   "fin": 234.7,
+   "texte_en": "Because all your data transformations can be in meta-base, and your questions are in meta-base, we can show you the complete picture of all dependencies in your data."
+  },
+  {
+   "t": 235.46,
+   "fin": 237.48,
+   "texte_en": "That's what dependency graph is about."
+  },
+  {
+   "t": 238.14,
+   "fin": 251.52,
+   "texte_en": "I can pick a dashboard and track where each number on this dashboard is coming from, which question, which segment, which measure, table is involved, and which transformations were used to create those tables."
+  },
+  {
+   "t": 252.08,
+   "fin": 258.74,
+   "texte_en": "So you can see the complete lineage, including transforms, and track and verify where each piece of the data comes from."
+  },
+  {
+   "t": 259.94,
+   "fin": 261.72,
+   "texte_en": "And the other way around works too."
+  },
+  {
+   "t": 262.02,
+   "fin": 265.48,
+   "texte_en": "You can see which entities depend on any particular data source."
+  },
+  {
+   "t": 265.94,
+   "fin": 273.46,
+   "texte_en": "So for example, if I may need to make any changes to a table, I know exactly what will be affected by those changes."
+  },
+  {
+   "t": 274.4,
+   "fin": 278.6,
+   "texte_en": "And if something breaks, it'll show up in dependency diagnostics."
+  },
+  {
+   "t": 279.54,
+   "fin": 283.98,
+   "texte_en": "Maybe a column got renamed, and now the query doesn't work."
+  },
+  {
+   "t": 284.54,
+   "fin": 289.88,
+   "texte_en": "Here you can see what's broken, what the error is, and which questions need to be fixed."
+  },
+  {
+   "t": 291.44,
+   "fin": 292.7,
+   "texte_en": "So that's the idea."
+  },
+  {
+   "t": 293.04,
+   "fin": 294.66,
+   "texte_en": "You can have everything in meta-base."
+  },
+  {
+   "t": 295.08,
+   "fin": 310.92,
+   "texte_en": "Your transforms, definitions, segments, and measures, and also your questions and charts, which means you can see the full lineage of your data, verify and track what's going on every step of the way, and publish the content you trust for other people to use."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  1.2,
+  2.6,
+  3.8,
+  5.2,
+  7.2,
+  8.0,
+  9.6,
+  11.2,
+  12.2,
+  12.8,
+  14.4,
+  15.2,
+  16.0,
+  16.6,
+  18.0,
+  18.6,
+  19.4,
+  20.0,
+  21.2,
+  21.8,
+  22.6,
+  23.8,
+  24.6,
+  25.6,
+  31.6,
+  32.2,
+  36.8,
+  39.6,
+  40.6,
+  41.2,
+  42.2,
+  50.8,
+  52.4,
+  54.4,
+  55.4,
+  61.2,
+  63.0,
+  68.6,
+  74.6,
+  84.0,
+  86.0,
+  87.2,
+  89.6,
+  92.2,
+  95.4,
+  96.4,
+  98.2,
+  99.4,
+  100.8,
+  101.4,
+  103.6,
+  104.4,
+  106.2,
+  109.6,
+  111.0,
+  114.0,
+  115.6,
+  117.0,
+  118.6,
+  131.0,
+  132.6,
+  133.4,
+  134.6,
+  136.8,
+  138.4,
+  139.4,
+  140.2,
+  141.6,
+  147.4,
+  149.6,
+  166.4,
+  167.2,
+  168.4,
+  169.4,
+  170.2,
+  172.2,
+  173.8,
+  175.2,
+  175.8,
+  178.2,
+  178.8,
+  180.8,
+  182.4,
+  184.8,
+  187.2,
+  188.0,
+  190.0,
+  198.6,
+  201.2,
+  207.8,
+  209.2,
+  210.2,
+  216.6,
+  217.6,
+  219.8,
+  222.6,
+  223.4,
+  225.4,
+  228.2,
+  228.8,
+  230.6,
+  232.2,
+  234.0,
+  235.0,
+  237.2,
+  239.0,
+  284.0,
+  286.8,
+  292.2,
+  293.8,
+  294.6,
+  296.0,
+  297.2,
+  298.6,
+  299.4,
+  301.0,
+  302.2,
+  304.6,
+  308.0,
+  308.8,
+  309.6,
+  311.4
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
