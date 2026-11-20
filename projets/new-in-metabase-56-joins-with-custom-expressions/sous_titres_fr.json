@@ -1,0 +1,95 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne.",
+ "sous_titres": [
+  [
+   0.0,
+   6.06,
+   "Voyons comment faire des jointures\\Navec des expressions personnalisées."
+  ],
+  [
+   6.85,
+   10.48,
+   "Je vous montre :\\N« Nouveau », puis « Question »."
+  ],
+  [
+   10.6,
+   13.18,
+   "Je choisis la table « Accounts »,"
+  ],
+  [
+   13.3,
+   16.59,
+   "puis « Joindre des données »\\Net « People »."
+  ],
+  [
+   17.2,
+   21.58,
+   "Pour la condition de jointure,\\Ndisons une constante."
+  ],
+  [
+   21.7,
+   24.68,
+   "Je choisis « Expression personnalisée »."
+  ],
+  [
+   24.8,
+   27.32,
+   "Je tape 1, puis « Terminé »."
+  ],
+  [
+   29.2,
+   32.78,
+   "À droite aussi :\\N« Expression personnalisée », 1."
+  ],
+  [
+   32.9,
+   34.48,
+   "1 = 1 : génial !"
+  ],
+  [
+   34.6,
+   37.88,
+   "Mais ici, je clique sur ce 1,\\Nje reviens,"
+  ],
+  [
+   38.0,
+   42.28,
+   "et côté « People », une colonne\\N« Name » : je la prends."
+  ],
+  [
+   42.4,
+   45.18,
+   "À gauche, je reviens à « Accounts » :"
+  ],
+  [
+   45.3,
+   49.13,
+   "il n'y a qu'un « First Name »\\Net un « Last Name »."
+  ],
+  [
+   49.3,
+   53.18,
+   "Donc, encore une\\N« Expression personnalisée » :"
+  ],
+  [
+   53.3,
+   58.36,
+   "je colle la formule, un concat\\Nde « First Name » et « Last Name »."
+  ],
+  [
+   58.5,
+   62.02,
+   "« Mettre à jour » : voilà notre condition."
+  ],
+  [
+   62.2,
+   65.38,
+   "« Aperçu » : la jointure marche.\\NPlutôt cool !"
+  ],
+  [
+   65.5,
+   67.48,
+   "Amusez-vous bien !"
+  ]
+ ]
+}
