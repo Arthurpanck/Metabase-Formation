@@ -1,0 +1,84 @@
+{
+ "source": "videos_en/048_Avance_New_in_Metabase_56_Joins_with_custom_expressions.mp4",
+ "duree": 78.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.86,
+   "texte_en": "In meta-base version 56 we introduce joins with custom expressions."
+  },
+  {
+   "t": 5.36,
+   "fin": 21.2,
+   "texte_en": "Let me show you how it works Let's come up here to new and we'll say question I'm gonna connect to the accounts table and let's go ahead and join that with the people table Next for our join conditions Maybe we want to do a constant."
+  },
+  {
+   "t": 21.22,
+   "fin": 32.62,
+   "texte_en": "So let's come here to custom expression and now we have the ability to do constant So like I could do like a 1 equals 1 which is awesome."
+  },
+  {
+   "t": 33.0,
+   "fin": 48.04,
+   "texte_en": "But for this example, let's go ahead and click on this one We'll go back and for people you can see we have a column called name So I'm gonna select that if we go back here for the accounts table We only have a first name and last name."
+  },
+  {
+   "t": 48.04,
+   "fin": 65.32,
+   "texte_en": "So maybe what we want to do is create another custom expression So I'm gonna go ahead and paste that in so we have a concat of a first name and last name So I can hit update So now we have this awesome join condition when I hit play you can see it joins pretty cool."
+  },
+  {
+   "t": 65.36,
+   "fin": 66.48,
+   "texte_en": "Have fun with it."
+  },
+  {
+   "t": 66.64,
+   "fin": 67.12,
+   "texte_en": "Cheers"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.2,
+  1.0,
+  3.2,
+  4.6,
+  5.4,
+  6.8,
+  8.0,
+  9.2,
+  9.8,
+  11.8,
+  12.8,
+  14.0,
+  14.8,
+  15.8,
+  16.6,
+  23.4,
+  25.8,
+  31.2,
+  32.4,
+  37.0,
+  37.6,
+  41.4,
+  42.0,
+  45.2,
+  49.2,
+  50.0,
+  52.2,
+  58.0,
+  58.6,
+  67.4
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
