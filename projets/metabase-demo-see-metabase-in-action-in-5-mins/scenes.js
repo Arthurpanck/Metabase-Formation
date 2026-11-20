@@ -24,6 +24,13 @@ module.exports = (M) => {
       document.querySelectorAll('button').forEach(e => { if (/Metabot/.test(e.getAttribute('aria-label') || '')) e.style.display = 'none'; });
       document.querySelectorAll('[role=menuitem]').forEach(e => { if (/Exploration IA|^Document$/.test(e.textContent.trim())) e.style.display = 'none'; });
       document.querySelectorAll('[title]').forEach(e => e.removeAttribute('title'));
+      // encart IA de « Tout est prêt ! » (absent de l'original)
+      document.querySelectorAll('button').forEach(e => {
+        if (/^Configurer l.IA$/.test(e.textContent.trim())) { let b = e; for (let i = 0; i < 4 && b.parentElement; i++) { b = b.parentElement; if (/Vous voulez utiliser l.IA/.test(b.textContent) && !/Tout est prêt/.test(b.textContent)) { b.style.display = 'none'; break; } } }
+      });
+      // faute de la traduction officielle 0.65.6.2 (apostrophe doublée)
+      const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) if (n.nodeValue.includes("''")) n.nodeValue = n.nodeValue.replace(/''/g, "'");
     };
     f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true });
   }).catch(() => {});
@@ -426,7 +433,16 @@ module.exports = (M) => {
       const ca = page.getByText('Created At', { exact: true }).filter({ visible: true }).first();
       await clickAt(212.1, ca, { dur: 0.4 });
       await sleep(400); await shot('colonne_choisie');
-      // 0.65.6.2 : connexion automatique immédiate (notification « Le filtre a été connecté automatiquement… »), comme l'original
+      // 0.65.6.2 : connexion automatique (notification « Le filtre a été connecté automatiquement… »), comme l'original ;
+      // prise 1 : pas toujours faite à temps -> attente, puis connexion manuelle de la courbe en repli
+      const libre = () => carte(NOMS.courbe).getByRole('button', { name: /^Sélectionner/ });
+      for (let i = 0; i < 40 && (await vis(libre())); i++) await sleep(100);
+      if (await vis(libre())) {
+        log('connexion automatique absente : courbe reliée à la main');
+        await clickAt(212.7, libre().first(), { dur: 0.4 });
+        await clickAt(213.1, page.getByText('Created At', { exact: true }).filter({ visible: true }).first(), { dur: 0.3 });
+      }
+      await sleep(300); await shot('connectes');
       await sleep(400); await shot('connectes');
       await clickAt(213.6, page.getByRole('button', { name: 'Terminé', exact: true }).filter({ visible: true }).first(), { dur: 0.5 });
       // ---------- 216,15 : Sauvegarder
@@ -467,8 +483,12 @@ module.exports = (M) => {
       const page = P();
       // téléchargement neutralisé (pas de bulle de Chrome)
       await page.evaluate(() => {
+        const vise = (a) => a instanceof HTMLAnchorElement && (a.download || /^blob:/.test(a.href));
+        const od = EventTarget.prototype.dispatchEvent;
+        EventTarget.prototype.dispatchEvent = function (e) { if (e && e.type === 'click' && vise(this)) { window.__dl = (window.__dl || 0) + 1; return true; } return od.call(this, e); };
         const o = HTMLAnchorElement.prototype.click;
-        HTMLAnchorElement.prototype.click = function () { if (this.download || /^blob:/.test(this.href)) { window.__dl = (window.__dl || 0) + 1; return; } return o.call(this); };
+        HTMLAnchorElement.prototype.click = function () { if (vise(this)) { window.__dl = (window.__dl || 0) + 1; return; } return o.call(this); };
+        window.open = ((wo) => function (u, ...r) { if (/^blob:/.test(String(u))) { window.__dl = (window.__dl || 0) + 1; return null; } return wo.call(window, u, ...r); })(window.open);
       });
       // ---------- 238,3 : menu de partage (export PDF en 0.65 ; « … » dans l'original) → 240 : Exporter l'onglet en PDF
       const part = page.getByLabel('Part', { exact: true }).first();
@@ -479,6 +499,7 @@ module.exports = (M) => {
       await hoverAt(239.3, pdf, { dur: 0.5, ox: 0.35 });
       await clickAt(240.0, pdf, { dur: 0.1, ox: 0.35 });
       await sleep(600); await shot('export_pdf');
+      log('téléchargements interceptés :', await page.evaluate(() => window.__dl || 0));
       // ---------- 242,6 : Abonnements
       const abo = page.getByLabel('Abonnements', { exact: true }).first();
       await hoverAt(241.8, abo, { dur: 1.0 });
@@ -511,7 +532,7 @@ module.exports = (M) => {
   }
   async function legende() {
     return P().evaluate(() => {
-      const t = [...document.querySelectorAll('main *')].filter(e => e.children.length === 0 && /\+$/.test((e.textContent || '').trim())).pop();
+      const t = [...document.querySelectorAll('main *')].filter(e => e.children.length === 0 && /^\d+ ?\+$/.test((e.textContent || '').trim())).pop();
       if (!t) return null; const r = t.getBoundingClientRect(); return { x: r.x - 12, y: r.y + r.height / 2 };
     });
   }
