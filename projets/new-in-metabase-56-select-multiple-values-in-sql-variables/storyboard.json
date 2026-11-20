@@ -1,0 +1,98 @@
+{
+ "source": "videos_en/045_Avance_New_in_Metabase_56_Select_multiple_values_in_SQL_variables.mp4",
+ "duree": 74.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 9.14,
+   "texte_en": "In meta base version 56 we introduced the ability to select multiple values in SQL variables Let me show you what that means."
+  },
+  {
+   "t": 9.92,
+   "fin": 22.18,
+   "texte_en": "All right, let's come up here to new and we'll say SQL query I'm gonna paste in a query so you can see it's a select star from products where category equals category This is our variable."
+  },
+  {
+   "t": 22.18,
+   "fin": 23.88,
+   "texte_en": "So it's just text right now."
+  },
+  {
+   "t": 23.88,
+   "fin": 25.34,
+   "texte_en": "It's a single value."
+  },
+  {
+   "t": 25.34,
+   "fin": 37.08,
+   "texte_en": "So let me show you how that works I can say widget hit enter and if I hit play now the category is Widget, but what if we want to add an additional value?"
+  },
+  {
+   "t": 37.26,
+   "fin": 46.16,
+   "texte_en": "Well, I can come over here where it says multiple values and there's a nice little tooltip here that says we'll want to use The in clause, so we'll go to multiple values."
+  },
+  {
+   "t": 46.44,
+   "fin": 61.76,
+   "texte_en": "Let's change this to in Now if I come up here to category I can go ahead and select another category So I'll select gizmo and I'll hit update filter and when we hit play now You can see we have gizmo and widget."
+  },
+  {
+   "t": 62.04,
+   "fin": 62.64,
+   "texte_en": "Cheers"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.4,
+  1.0,
+  2.4,
+  3.4,
+  4.2,
+  5.6,
+  6.2,
+  7.0,
+  7.8,
+  9.6,
+  10.6,
+  12.8,
+  13.6,
+  20.4,
+  21.0,
+  22.2,
+  23.2,
+  23.8,
+  26.2,
+  30.0,
+  31.8,
+  33.0,
+  33.6,
+  34.2,
+  38.2,
+  45.2,
+  46.0,
+  46.8,
+  48.6,
+  49.2,
+  50.6,
+  55.0,
+  55.6,
+  59.0,
+  59.6,
+  60.2,
+  62.0,
+  62.6,
+  64.0
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
