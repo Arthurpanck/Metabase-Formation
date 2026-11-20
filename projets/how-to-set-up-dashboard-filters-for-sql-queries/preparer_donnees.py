@@ -42,8 +42,9 @@ if '--reset' in sys.argv:
             api('DELETE', f"/card/{c['id']}")
     api('PUT', f"/dashboard/{ids['dash_comptes']}", {"dashcards": [], "parameters": [], "tabs": [], "width": "full"})
     d = api('GET', f"/dashboard/{ids['dash_cmd']}")
+    # au départ, une seule carte (comme l'original) : la « Question SQL » est ajoutée par le scénario à 13,75 s, hors champ
     dcs = [{k: dc[k] for k in ('id', 'card_id', 'row', 'col', 'size_x', 'size_y', 'visualization_settings')} | {"parameter_mappings": []}
-           for dc in d['dashcards']]
+           for dc in d['dashcards'] if dc['card_id'] == ids['q_cmd']]
     api('PUT', f"/dashboard/{ids['dash_cmd']}", {"dashcards": dcs, "parameters": [], "width": "full"})
     print('reset ok'); sys.exit()
 

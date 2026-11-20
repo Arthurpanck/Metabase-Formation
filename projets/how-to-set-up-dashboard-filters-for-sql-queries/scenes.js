@@ -49,6 +49,12 @@ module.exports = (M) => {
     await sleep(400); anchor(b);
     M.recaler(b);
   }
+  /** bulle d'URL de Chrome au survol d'un lien (PIÈGES v3/v23) : href retiré tant que le curseur approche, remis au mousedown */
+  const sansBulle = (loc) => loc.evaluate(e => {
+    const a = e.closest('a') || e; const h = a.getAttribute('href'); if (!h) return;
+    a.dataset.hrefCache = h; a.removeAttribute('href');
+    a.addEventListener('mousedown', () => { if (a.dataset.hrefCache) a.setAttribute('href', a.dataset.hrefCache); }, { once: true, capture: true });
+  }).catch(() => {});
   /** clic « humain » (survol, pause, clic souris) : nécessaire sur les titres de carte (un clic Playwright ne navigue pas) */
   async function clicSouris(loc) {
     const b = await loc.boundingBox();
@@ -214,12 +220,12 @@ module.exports = (M) => {
     await shot('dans_comptes');
   }
   /** « Sauvegarder » du mode édition (arrivée ta, clic tc), puis attente du tableau rendu */
-  async function sauvegarderTdb(ta, tc) {
+  async function sauvegarderTdb(ta, tc, fin = 1.1, dur = 0.7) {
     const b = P().getByRole('button', { name: 'Sauvegarder', exact: true }).filter({ visible: true }).first();
-    await hoverAt(ta, b, { dur: 0.7 });
+    await hoverAt(ta, b, { dur });
     await clickAt(tc, b, { dur: 0.05 });
-    await enEdition().waitFor({ state: 'hidden', timeout: 20000 }); anchor(tc + 1.1);
-    await attendreTableau(); anchor(tc + 1.2);
+    await enEdition().waitFor({ state: 'hidden', timeout: 20000 }); anchor(tc + fin);
+    await attendreTableau(); anchor(tc + fin + 0.1);
     await moveTo(css(1450, 330).x, css(1450, 330).y, M.DEBUG ? 0.01 : 0.25);   // pas d'infobulle « Metabot » sous le curseur
     await shot('sauvegarde');
   }
@@ -293,6 +299,7 @@ module.exports = (M) => {
       M.recaler(0); anchor(0);
       await shot('notebook');
       const retour = page.getByLabel('Retour à Tableau de bord des commandes').first();
+      await sansBulle(retour);
       await hoverAt(5.75, retour, { dur: 1.0 });
       await clickAt(6.4, retour, { dur: 0.2 });
       await attendreGraphes(); anchor(6.75);
@@ -362,7 +369,21 @@ module.exports = (M) => {
     async question_sql() {
       const page = P();
       await coupe(13.75, async () => {
-        await page.goto(M.cfg.base + `/question/${ids.q_sql}`);
+        // hors champ : la carte « Question SQL » rejoint le tableau de bord (l'original ne la montre qu'au retour, 22,75),
+        // et le filtre « Texte » (relié à Product → Category) est enregistré
+        const d = await api('GET', `/dashboard/${ids.dash_cmd}`);
+        const PID = 'f1a2b3c4';
+        const dashcards = d.dashcards.map(dc => ({ id: dc.id, card_id: dc.card_id, row: dc.row, col: dc.col, size_x: dc.size_x, size_y: dc.size_y,
+          visualization_settings: dc.visualization_settings,
+          parameter_mappings: [{ parameter_id: PID, card_id: ids.q_cmd,
+            target: ['dimension', ['field', ids.champs.category, { 'base-type': 'type/Text', 'source-field': ids.champs.product_id }], { 'stage-number': 0 }] }] }));
+        dashcards.push({ id: -1, card_id: ids.q_sql, row: 0, col: 12, size_x: 12, size_y: 8, visualization_settings: {}, parameter_mappings: [] });
+        await api('PUT', `/dashboard/${ids.dash_cmd}`, { dashcards, parameters: [{ id: PID, name: 'Texte', slug: 'texte', type: 'string/=', sectionId: 'string' }] });
+        // question ouverte DEPUIS le tableau de bord (flèche « Retour à … » comme l'original)
+        await page.goto(M.cfg.base + `/dashboard/${ids.dash_cmd}`);
+        await attendreGraphes();
+        await clicSouris(page.getByRole('link', { name: 'Question SQL', exact: true }).first());
+        await page.waitForURL(/\/question/, { timeout: 15000 });
         await page.locator('main svg path').first().waitFor({ timeout: 30000 });
         await page.getByText(/^ouvrir l.éditeur$/i).first().click();
         await page.locator('.cm-content').waitFor({ timeout: 15000 });
@@ -374,25 +395,22 @@ module.exports = (M) => {
       const l6 = await box(page.locator('.cm-line').nth(5), 0.5, 0.5);
       await hoverAt(18.0, null, { xy: l6, dur: 2.0 });
       await shot('question_sql_curseur');
+      // 22,5 → 24 : retour au tableau de bord, puis édition (QA M1)
+      const retour = page.getByLabel('Retour à Tableau de bord des commandes').first();
+      await sansBulle(retour);
+      await hoverAt(22.2, retour, { dur: 1.2 });
+      await clickAt(22.5, retour, { dur: 0.1 });
+      await attendreGraphes(); anchor(22.75);
+      const crayon = page.getByLabel('Modifier le tableau de bord');
+      await hoverAt(23.5, crayon, { dur: 0.6 });
+      await clickAt(23.9, crayon, { dur: 0.1 });
+      await enEdition().waitFor(); anchor(24.0);
+      await moveTo(css(700, 330).x, css(700, 330).y, M.DEBUG ? 0.01 : 0.4);
     },
 
     // ------------------------------------------------------------ 24,5 → 35,25 : la carte SQL ne se relie pas au filtre
     async message() {
       const page = P();
-      await coupe(24.5, async () => {
-        const d = await api('GET', `/dashboard/${ids.dash_cmd}`);
-        const PID = 'f1a2b3c4';
-        const dashcards = d.dashcards.map(dc => ({ id: dc.id, card_id: dc.card_id, row: dc.row, col: dc.col, size_x: dc.size_x, size_y: dc.size_y,
-          visualization_settings: dc.visualization_settings,
-          parameter_mappings: dc.card_id === ids.q_cmd ? [{ parameter_id: PID, card_id: ids.q_cmd,
-            target: ['dimension', ['field', ids.champs.category, { 'base-type': 'type/Text', 'source-field': ids.champs.product_id }], { 'stage-number': 0 }] }] : [] }));
-        await api('PUT', `/dashboard/${ids.dash_cmd}`, { dashcards, parameters: [{ id: PID, name: 'Texte', slug: 'texte', type: 'string/=', sectionId: 'string' }] });
-        await page.goto(M.cfg.base + `/dashboard/${ids.dash_cmd}`);
-        await attendreGraphes();
-        await page.getByLabel('Modifier le tableau de bord').click();
-        await enEdition().waitFor();
-        await sleep(800);
-      }, css(700, 330));
       await shot('message_depart');
       const chip = page.getByTestId('edit-dashboard-parameters-widget-container').getByText('Texte', { exact: true }).first()
         .or(page.getByText('Texte', { exact: true }).filter({ visible: true }).first());
@@ -401,9 +419,9 @@ module.exports = (M) => {
       const msg = page.getByText(/Une variable de texte dans cette carte/).first();
       await msg.waitFor(); anchor(25.5);
       await shot('message');
-      const voir = page.getByText('Voir comment', { exact: true }).first();
-      await hoverAt(26.5, voir, { dur: 1.0, dx: 40, dy: 6 });
-      await hoverAt(32.5, voir, { dur: 3.0, dx: 10, dy: 4 });
+      // QA M5 : la main reste sur le chip (comme l'original), puis se gare sous la carte de gauche ; jamais sur « Voir comment »
+      await hoverAt(29.0, chip, { dur: 0.3, dx: 8 });
+      await hoverAt(33.0, null, { xy: css(560, 720), dur: 1.5 });
     },
 
     // ------------------------------------------------------------ 35,5 → 50,4 : face cam de l'original → « Deux types de variables SQL »
@@ -433,15 +451,16 @@ module.exports = (M) => {
       const reqSql = page.getByRole('menuitem', { name: /Requête SQL/ }).first();
       await reqSql.waitFor(); anchor(52.75);
       await shot('menu_nouveau');
+      await sansBulle(reqSql);
       await hoverAt(53.4, reqSql, { dur: 0.5 });
       await clickAt(53.75, reqSql, { dur: 0.1 });
       await editeur().waitFor(); anchor(54.1);
       surveillerReference(20000);
       await fermerReference(1500);
       await editeur().click();
-      await at(54.4); anchor(54.4);
+      await at(55.0); anchor(55.0);
       await page.keyboard.insertText('SELECT\n  *\nFROM\n  accounts');   // collé d'un coup comme l'original
-      await sleep(150); await page.keyboard.press('Escape'); anchor(55.0);
+      await sleep(150); await page.keyboard.press('Escape'); anchor(55.1);
       await shot('requete');
       const executer = page.getByRole('button', { name: 'Obtenir une réponse' }).first();
       await hoverAt(55.75, executer, { dur: 0.6 });
@@ -452,7 +471,7 @@ module.exports = (M) => {
       await hoverAt(59.75, null, { xy: await finLigne(4), dur: 1.2 });
       await clickAt(60.0, null, { xy: await finLigne(4), dur: 0.1 });
       await page.keyboard.press('End');
-      await frappe(60.25, 62.0, '\nwhere {{plan}}');   // insertText : pas d'indentation automatique (ligne 5 en colonne 0, comme l'original)
+      await frappe(61.2, 62.0, '\nwhere {{plan}}');   // insertText : pas d'indentation automatique (ligne 5 en colonne 0, comme l'original)
       const pv = panneauVariables();
       await pv.waitFor({ timeout: 10000 }); anchor(62.1);
       await shot('variables');
@@ -588,14 +607,16 @@ module.exports = (M) => {
         await editeur().waitFor({ timeout: 15000 });
         surveillerReference(10000);
         await fermerReference(6000);
-        // comme l'original : « where etape = » commencé avant le « order by »
+        // ligne vide avant le « order by » : l'original y tape « where stage = 'Leads' » pendant le zoom (QA M2)
         const p6 = await posTexte(6, 'order');
         await page.mouse.click(p6.x, p6.y); await page.keyboard.press('Home');
-        await page.keyboard.insertText('where etape = \n'); await page.keyboard.press('ArrowUp'); await page.keyboard.press('End');
+        await page.keyboard.insertText('\n'); await page.keyboard.press('ArrowUp');
         await page.keyboard.press('Escape');
         await sleep(800);
       }, css(1200, 600));
       await shot('union');
+      await frappe(177.4, 181.0, "where etape = 'Prospects'");
+      await shot('union_where');
     },
 
     // ------------------------------------------------------------ 183,5 → 241 : la même question avec des paramètres SQL simples
@@ -654,12 +675,12 @@ module.exports = (M) => {
       const sel2 = carte2.getByRole('button', { name: /^Sélectionner/ });
       await sel2.waitFor(); anchor(243.6);
       await shot('plan2');
-      await hoverAt(248.9, sel2, { dur: 1.0 });
-      await clickAt(249.4, sel2, { dur: 0.1 });
+      await hoverAt(246.75, sel2, { dur: 1.0 });
+      await clickAt(247.1, sel2, { dur: 0.1 });
       const optPlan = page.getByRole('option', { name: 'Plan', exact: true }).filter({ visible: true }).first();
-      await optPlan.waitFor(); anchor(249.5);
+      await optPlan.waitFor(); anchor(247.25);
       await shot('liste_plan2');
-      await hoverAt(249.9, optPlan, { dur: 0.3, ox: 0.25 });
+      await hoverAt(247.7, optPlan, { dur: 0.3, ox: 0.25 });
       await clickAt(260.4, optPlan, { dur: 0.05, ox: 0.25 });
       await carte2.getByText('Plan', { exact: true }).first().waitFor(); anchor(260.5);
       await shot('plan2_relie');
@@ -677,10 +698,10 @@ module.exports = (M) => {
       await unique.waitFor(); anchor(283.3);
       await hoverAt(283.75, unique, { dur: 0.35 });
       await clickAt(283.9, unique, { dur: 0.1 });
-      await reconnecter(carte2, 'Created', 284.6, 285.7);
-      await reconnecter(carte1, 'Created', 286.1, 286.5);   // 0.65 : la carte à filtres de champ a été déconnectée aussi
+      await reconnecter(carte2, 'Created', 284.6, 285.25);
+      await reconnecter(carte1, 'Created', 285.55, 285.9);   // 0.65 : la carte à filtres de champ a été déconnectée aussi
       await shot('dates_reliees');
-      await sauvegarderTdb(287.0, 287.25);
+      await sauvegarderTdb(286.2, 286.4, 0.2, 0.25);   // QA M4 : lecture à ≈ 286,6 comme l'original
       // 291,5 → 313 : valeur unique, tapée ; puis une seule date
       const wPlan = page.getByTestId('dashboard-parameters-widget-container').getByPlaceholder('Plan').first();
       await clickAt(291.9, wPlan, { dur: 0.4 });
