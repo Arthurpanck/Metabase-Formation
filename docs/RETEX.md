@@ -2211,3 +2211,55 @@ ElevenLabs : 53 répliques en une prise, aucune régénération ; compteur **71 
 
 ### Reste imparfait
 Bulle face cam non reproduite (voulu) ; bibliothèque, graphe et diagnostic montrés en page Pro + illustration (édition gratuite) ; menu « Nouveau » sans Python ; « Comptes - enrichis » déjà présente dans la liste au début ; description du segment « est dans le/la 12 mois précédents » (traduction 0.65) ; adresse metabot…@example.com visible dans le menu des applications ; brèves pages « Chargement… » (45,1 ; 60,9 ; 83,3 ; 106,2) ; flou de mouvement des zooms (composer.py) absent de l'original ; « elles passent en premier » dit de la bibliothèque Pro alors que le sélecteur filmé est alphabétique ; quelques retards de 0,4 s.
+
+## 55. « How to connect your data source to Metabase » (061, 2 min 40) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Connecter sa source de données à Metabase - FR (doublage Clémence).mp4`, 160,0 s (= original), 1080p, 30 i/s, -16,5 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), édition gratuite.
+Consignes particulières respectées : ni abonnement, ni description, ni pouce, ni version ; « This is Matthew from Metabase » et l'« essai gratuit de 14 jours » supprimés (fin neutre « À vous de connecter votre base de données… À bientôt ! »). **Motion design de l'original répliqué** : la pastille de touches « ⌘ V » des cinq collages (rejouée dans la page, « Ctrl V »), les fondus par le noir, le fondu au noir de fin et le logo de points qui s'assemble (`fin_logo.animation: "assemblage"`). Aucun autre schéma ni titre dans l'original.
+
+**Choix de la vidéo.** Demande « vidéo suivante pas encore faite ». 054-056 en cours dans d'autres sessions ; une session sœur lancée **8 s avant** avec la même consigne (repérée par `list_sessions`, coordination par `send_message`). 058 « Dependencies » essayée d'abord : tout son sujet (graphe et diagnostic des dépendances) n'est qu'une page « Passer à Pro » dans l'édition gratuite, et le serveur de jetons (`token-check.metabase.com`) est bloqué par le proxy → **question à l'utilisateur**, qui a choisi « Autre vidéo ». 059 prise par la session sœur, d'où **061** (édition gratuite de bout en bout).
+
+L'original : Metabase 0.5x sur fond gris clair, bulle face cam permanente ; instance neuve, étape « Add your data » → PostgreSQL « Taco Shop » (identifiants Supabase collés), Schemas « Only these… » public, Connect database, Finish, Take me to Metabase ; accueil « Here are some explorations of Taco Shop » ; Databases → Taco Shop → Taco Shop Orders ; cartes d'Item (6 valeurs) et de Price (8,57 / 5,30 / 13,06) ; Total → Sum over time → Month ; infobulles novembre (−13,18 %) et décembre ; Break out by → Item → barres (California Burrito 53 911,68).
+
+### Choix d'adaptation
+- **Assistant d'installation réellement filmé** : instance Metabase **vierge** à chaque prise (`preparer_donnees.py --reset` : `docker run` de l'image, 45 s) ; moteur sans connexion (`config.json > sans_connexion`, moteur.js, générique) ; étapes 1-2 (utilisatrice « Clémence », « Analytique en libre-service ») remplies pendant la mise en place, hors champ. En 0.65 la langue est sur la page de l'étape 1 : 2 étapes cochées au lieu de 3.
+- **Identifiants fictifs** : hôte `db.tacoshop.exemple` = alias `/etc/hosts` posé dans le conteneur Metabase, port 6543 et base `postgres` comme l'original, rôle `analyste_tacos` ; rien de l'original (mot de passe et identifiant Supabase lisibles à l'écran) n'est reproduit.
+- **Données recréées avec les chiffres exacts** : ≈ 92 700 lignes 2024 tirées avec des totaux mensuels imposés au centime (rendu de monnaie par programmation dynamique sur les 6 prix), lignes du 1er janvier de l'original en tête, Price calé sur l'**empreinte** de Metabase (10 000 premières lignes) : 8,57 / 5,30 / 13,06.
+- Masqués (absents de l'original) : « Connection string (optional) » (non traduit), sélecteur de langue, encart IA de « Tout est prêt ! », Metabot, notifications « Connecté à Taco Shop » / « Synchronisation… », infobulles noires Mantine des champs et des en-têtes. Explorations de l'accueil cachées jusqu'à leur instant de l'original (la synchronisation est quasi immédiate ici).
+
+### Temps par phase (horloge murale, 20/11/2026, départ 16:30 UTC = lecture de la demande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo : branches et sessions, coordination avec la session sœur, 058 explorée (pages Pro, jeton bloqué), question à l'utilisateur, 059 testée puis laissée à la session sœur | principal (Opus 5.5, effort de la session) | 11 min | 0:11 |
+| Analyse : planches, transcription, `detecter_zooms` (fenêtre fausse, faux zoom final) → 13 zooms remesurés par SIFT, 40 actions à 4 i/s, inventaire des données (lignes, cartes, infobulles), écran de fin | **Analyse** (Sonnet 5.5, `medium`) ; une 1ʳᵉ analyse de 058 arrêtée au changement de vidéo | 12 min 34 | 0:24 |
+| En parallèle : installation, Metabase 0.65.6.2 FR, glossaire, prototype de l'assistant sur une instance vierge (port 3001), `sans_connexion` dans moteur.js, correctif `.t0` repris de 055 | principal | ~13 min | — |
+| Données (chiffres exacts, recherche de graine pour la moyenne), scénario écrit d'un bloc, 3 essais `--debug --explore` (carte d'Item : viser le libellé), TERMINÉ ×2 | principal | 16 min | 0:40 |
+| Traduction voyante : 37 répliques + sous-titres, 0 bloquant ; une réplique reformulée à la relecture | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 31 | 0:45 |
+| En parallèle : prise 1, rendu d'essai 22-44 s comparé à l'original (frappe en retard, pastille trop petite), prise 2 | principal | ~13 min | — |
+| Voix : test sur la réplique 1, 36 autres, assemblage, transcription ; 2 répliques recalées dans leur silence (aucun crédit) | **Voix** (Haiku 5.5, `low`) | 2 min 30 | 0:48 |
+| Rendu complet v1 (5 min 19) | principal | 6 min | **0:58 (première version livrable)** |
+| Contrôle qualité : planches, clics à 10 i/s, zooms, voix, LUFS, fin image par image : 0 bloquant, 7 gênants | **QA** (Opus 5.5, `high`) | 9 min 57 | 1:09 |
+| Corrections QA (explorations, collages, cartes d'en-tête, chargement de la table, infobulles et notifications, voiles noirs, fondu de fin, réplique California Burrito déplacée), 2 essais `--debug`, prise 3, rendu v2, contrôle par mesures de pixels, 5 paires d'ancres recalées, rendu v3, contrôle | principal | 24 min | 1:33 |
+| Fusion de `main` (054, 055, 056 livrées entre-temps), livraison, README, RETEX, PIÈGES v49, commit, push | principal | ~8 min | **≈ 1 h 41** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (2 min 40, un seul parcours).
+
+Tokens des sous-agents : Analyse 238 k (+ l'analyse de 058 arrêtée) ; Traducteur 157 k ; Voix 86 k ; QA 218 k.
+ElevenLabs : 37 répliques en une prise, aucune régénération ; 1 898 caractères.
+
+### Ce qui a marché
+- **Filmer l'installation de Metabase** : une instance vierge par prise suffit (45 s), l'assistant FR enchaîne exactement les étapes de l'original ; la connexion PostgreSQL et la synchronisation sont réelles.
+- **Chiffres de l'original retrouvés au centime** à l'écran (infobulles, cartes de colonnes, barres) grâce à des totaux imposés et à l'empreinte des 10 000 premières lignes.
+- **Mesure plutôt que lecture de planches** pour la QA finale : présence de la pastille et des explorations détectée image par image dans le rendu ; une planche mal lue (vignette) avait fait croire à un défaut corrigé.
+- Recalage de 5 paires d'ancres sur ce que la prise montre vraiment : pas de 4ᵉ prise.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v49 »)
+1. L'assistant crée l'utilisateur dès l'étape 1 : impossible de rejouer une prise sur la même instance.
+2. La moyenne de la carte d'une colonne vient de l'empreinte (10 000 premières lignes), pas de toute la table.
+3. Carte d'infos d'en-tête : elle ne s'ouvre qu'au survol du libellé, pas du centre de la cellule.
+4. Ancres posées au changement du DOM : sous charge, l'écran est peint plus tard (collage affiché 0,6 s après son ancre, table 0,9 s avant la sienne).
+5. Attente d'un élément qu'on masque soi-même (`isVisible`) : boucle de 90 s puis rechargement.
+
+### Reste imparfait
+Pas de bulle face cam ; fenêtre unique ; nombres au format anglais dans les infobulles (format de Metabase) ; filtre « Date: Mois est déc. 1–31, 2024 » (traduction Metabase) ; fondus par le noir plus sombres que l'original (noir complet au milieu, ≈ 45 % de luminosité dans l'original à 10,65 s) ; flou de mouvement des zooms un peu plus long que l'original ; petits retards de 0,2-0,5 s sur quelques clics (latence d'affichage).

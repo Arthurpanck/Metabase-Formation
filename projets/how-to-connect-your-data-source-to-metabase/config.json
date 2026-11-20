@@ -220,26 +220,27 @@
    [
     10.4,
     10.9,
-    "voile.png",
+    "noir.png",
     0.25
    ],
    [
     148.1,
     148.7,
-    "voile.png",
+    "noir.png",
     0.3
    ],
    {
-    "image": "gris.png",
-    "debut": 156.7,
-    "fin": 157.1,
+    "image": "noir.png",
+    "debut": 156.87,
+    "fin": 157.3,
+    "fondu_entree": 0.2,
     "fondu": 0
    }
   ],
-  "_cartes": "voiles sombres des deux fondus par le noir de l'original (10,4-10,9 ; 148,1-148,7), coupe sur gris sombre (156,7-157,1) avant l'écran de fin",
+  "_cartes": "fondus par le noir de l'original (10,4-10,9 ; 148,1-148,7) et fondu au noir 156,67-156,87 avant l'écran de fin",
   "fin_logo": {
-   "debut": 157.1,
-   "fondu": 0.01,
+   "debut": 156.87,
+   "fondu": 0.2,
    "fond": "#ECF5FA",
    "pas": 35,
    "rayon": 12,
@@ -253,9 +254,8 @@
     "xoxox",
     "xooox",
     "..o.."
-   ],
-   "noir": 159.97
+   ]
   },
-  "_fin": "écran de fin de l'original : fond bleu très pâle et logo de points qui s'assemble (157,1-160), sans texte, dernière image noire"
+  "_fin": "écran de fin de l'original : fondu au noir (156,67-156,87), puis fond bleu très pâle et logo de points qui s'assemble (157,1-160), sans texte"
  }
 }

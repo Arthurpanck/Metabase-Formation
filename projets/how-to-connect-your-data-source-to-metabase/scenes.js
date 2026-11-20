@@ -32,6 +32,27 @@ module.exports = (M) => {
         if (/Metabot/.test(e.getAttribute('aria-label') || '')) e.style.display = 'none';
       });
       document.querySelectorAll('[role=menuitem]').forEach(e => { if (/Exploration IA|^Document$/.test(e.textContent.trim())) e.style.display = 'none'; });
+      // infobulles noires des champs et des en-têtes (QA : « Hôte », « Port », « Item »… absentes de l'original)
+      document.querySelectorAll('.mb-mantine-Tooltip-tooltip').forEach(e => { if (!e.closest('[data-garder]')) e.style.display = 'none'; });
+      document.querySelectorAll('[title]').forEach(e => e.removeAttribute('title'));
+      // notification « Connecté à Taco Shop » et carte « Synchronisation… / Terminé ! » (absentes de l'original)
+      document.querySelectorAll('[aria-label="undo-list"], [data-testid="undo-list"]').forEach(e => e.style.display = 'none');
+      document.querySelectorAll('div,section,aside').forEach(e => {
+        if (e.children.length > 6 || !/^(Synchronisation|Terminé !)/.test((e.textContent || '').trim())) return;
+        let b = e; while (b && b !== document.body && getComputedStyle(b).position !== 'fixed') b = b.parentElement;
+        if (b && b !== document.body) b.style.display = 'none';
+      });
+      // sélecteur de langue de l'assistant (absent de l'original)
+      const lg = document.querySelector('input[aria-label="Sélectionner une langue"]');
+      if (lg) { let b = lg; for (let i = 0; i < 4 && b.parentElement && !b.parentElement.querySelector('main, [role=list]'); i++) b = b.parentElement; b.style.visibility = 'hidden'; }
+      // explorations de l'accueil : visibles seulement à leur instant de l'original (window.__explo)
+      // (bloc entier : titre + cartes « Un aperçu de… » / « Astuces Metabase », sans le message d'accueil ni « Personnaliser »)
+      const titre = [...document.querySelectorAll('div, h2, h3, span')].find(e => /^Voici quelques explorations de/.test((e.textContent || '').trim()) && e.children.length < 6);
+      if (titre) {
+        let b = titre;
+        while (b.parentElement && !/Astuces Metabase/.test(b.textContent) && !/Personnaliser/.test(b.parentElement.textContent)) b = b.parentElement;
+        if (/Astuces Metabase/.test(b.textContent) && !/Personnaliser/.test(b.textContent)) { b.dataset.explo = '1'; b.style.visibility = window.__explo ? 'visible' : 'hidden'; }
+      }
     };
     f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true });
   }).catch(() => {});
@@ -50,6 +71,8 @@ module.exports = (M) => {
     e.style.opacity = v ? '1' : '0'; e.style.transform = `translateX(-50%) scale(${v ? 1 : 0.94})`;
   }, visible);
 
+  /** deux images peintes : l'ancre suivante correspond à ce qui est VU (QA : collages étirés ×6 au montage) */
+  const peint = async () => { await P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).catch(() => {}); await sleep(80); };
   /** défilement doux de la page de l'assistant (molette en plusieurs pas, sur la durée dur) */
   async function defiler(dy, dur = 0.8) {
     const n = Math.max(4, Math.round(dur * 30));
@@ -154,7 +177,7 @@ module.exports = (M) => {
       // ---------- 41,1-43,1 : cinq collages (pastille « Ctrl V »)
       const coller = async (t, n, v, dur) => {
         await clickAt(t, champ(n), { dur, ox: n === 'Port' ? 0.3 : 0.15 });
-        await pastille(true); await page.keyboard.insertText(v); anchor(t + 0.05);
+        await pastille(true); await page.keyboard.insertText(v); await peint(); anchor(t + 0.05);
         await sleep(M.DEBUG ? 0 : 230); await pastille(false);
       };
       await coller(41.17, 'Hôte', IDENT.hote, 0.6);
@@ -165,7 +188,7 @@ module.exports = (M) => {
       await shot('identifiants');
       // ---------- 43,5-52,3 : Schemas « Uniquement ceux-ci… » public
       const schemas = page.getByRole('textbox', { name: 'Schemas' });
-      await at(43.6); await amener(schemas, 560, 0.9); anchor(44.6);
+      await sleep(M.DEBUG ? 0 : 300); await at(43.6); await amener(schemas, 560, 0.9); anchor(44.6);
       await hoverAt(47.5, schemas, { dur: 2.6, ox: 0.4 });
       await clickAt(47.9, schemas, { dur: 0.2, ox: 0.4 });
       const seul = page.getByRole('option', { name: /^Uniquement ceux-ci/ });
@@ -205,13 +228,17 @@ module.exports = (M) => {
       await page.waitForURL(/localhost:\d+\/($|\?)/, { timeout: 30000 }).catch(() => {});
       await masques();
       await page.getByRole('link', { name: /Bases de données/ }).first().waitFor({ timeout: 30000 });
-      anchor(67.3);
+      await peint(); anchor(67.3); M.recaler(67.3);
       await shot('accueil_chargement');
       // explorations de Taco Shop : apparaissent quand la synchronisation est faite (≈ 77,8 dans l'original)
       const explo = page.getByText(/Voici quelques explorations de/);
-      for (let i = 0; i < 90 && !(await explo.isVisible().catch(() => false)); i++) await sleep(1000);
-      if (!(await explo.isVisible().catch(() => false))) { log('explorations absentes : rechargement'); await page.reload(); await masques(); await explo.waitFor({ timeout: 30000 }); }
-      await sleep(300); M.recaler(77.8); anchor(77.8);
+      const present = async () => (await explo.count().catch(() => 0)) > 0;   // masquées (visibility) jusqu'à 77,8
+      for (let i = 0; i < 180 && !(await present()); i++) await sleep(500);
+      if (!(await present())) { log('explorations absentes : rechargement'); await page.reload(); await masques(); await explo.waitFor({ state: 'attached', timeout: 30000 }); }
+      await at(77.75); anchor(77.75);
+      await page.evaluate(() => { window.__explo = true; document.body.appendChild(document.createComment('explo')); });
+      await page.waitForFunction(() => [...document.querySelectorAll('[data-explo]')].some(e => e.style.visibility === 'visible'), null, { timeout: 5000 }).catch(() => log('explorations : visibilité non confirmée'));
+      await peint(); anchor(77.8);
       await shot('accueil');
       // ---------- 79,9 : Bases de données → Taco Shop → Taco Shop Orders
       const bd = page.getByRole('link', { name: /Bases de données/ }).first();
@@ -228,6 +255,8 @@ module.exports = (M) => {
       await shot('tables');
       await hoverAt(83.25, table, { dur: 1.0 });
       await clickAt(83.55, table, { dur: 0.1 });
+      await page.waitForURL(/\/(question|table|auto)/, { timeout: 15000 }).catch(() => {}); await peint(); anchor(83.9);
+      await page.getByText(/On fait de la science/).first().waitFor({ timeout: 6000 }).then(async () => { await peint(); anchor(84.6); }).catch(() => log('pas de « On fait de la science »'));
       await moveTo(vid(1500, 860).x, vid(1500, 860).y, M.DEBUG ? 0.05 : 0.6);
       await entete('Item').waitFor({ timeout: 30000 });
       await page.getByText('Brandi King').first().waitFor({ timeout: 30000 }); await sleep(300); anchor(87.5);
@@ -237,10 +266,10 @@ module.exports = (M) => {
     async table() {
       const page = P();
       // ---------- 90,6 : survol d'Item ; 95,75 : survol de Price
-      await hoverAt(90.6, libelleEntete('Item'), { dur: 1.6 });
+      await hoverAt(90.0, libelleEntete('Item'), { dur: 1.4 });
       await page.getByText(/valeurs distinctes/).first().waitFor({ timeout: 5000 }).catch(() => log('carte Item absente'));
       await shot('carte_item');
-      await hoverAt(95.75, libelleEntete('Price'), { dur: 0.5 });
+      await hoverAt(95.0, libelleEntete('Price'), { dur: 0.5 });
       await page.getByText('Moyenne', { exact: true }).first().waitFor({ timeout: 5000 }).catch(() => log('carte Price absente'));
       await shot('carte_price');
       // ---------- 105,7 : Total → Somme au fil du temps
@@ -266,7 +295,9 @@ module.exports = (M) => {
         .or(menu().getByText('Mois', { exact: true })).first();
       await mois.waitFor(); await sleep(150); anchor(114.5);
       await shot('liste_unite');
-      await hoverAt(115.4, mois, { dur: 0.8 });
+      const bm = await mois.boundingBox();
+      await hoverAt(115.0, null, { xy: { x: bm.x + bm.width + 70, y: bm.y + bm.height / 2 + 40 }, dur: 0.5 });
+      await hoverAt(115.3, mois, { dur: 0.3, ox: 0.6 });
       await clickAt(115.8, mois, { dur: 0.1 });
       await page.getByText(/Mois/).first().waitFor();
       let pts = await points();
@@ -309,7 +340,7 @@ module.exports = (M) => {
       const page = P();
       const b = async (n) => { let p = null; for (let i = 0; i < 10 && !p; i++) { p = await barre(n); if (!p) await sleep(150); } return p; };
       const cb = await b('California Burrito');
-      await hoverAt(142.3, null, { xy: cb, dur: 0.9 });
+      await hoverAt(142.6, null, { xy: cb, dur: 1.0 });
       await P().mouse.move(cb.x + 2, cb.y + 1);
       await shot('infobulle_cb');
       for (const [t, n] of [[143.3, '3 Rolled Tacos with Guacamole'], [143.7, 'Al Pastor Taco'], [144.0, 'Bean and Cheese Burrito'], [144.3, 'Fish Taco']]) {
@@ -319,7 +350,7 @@ module.exports = (M) => {
       await P().mouse.move(cb.x + 2, cb.y + 2);
       await shot('infobulle_cb_2');
       // ---------- 148,1 : fondu par le noir (montage) ; clip C : graphique sans survol, curseur à droite
-      await at(148.3); await moveTo(VWD(), cb.y, 0.05); anchor(148.4);
+      await at(148.15); await moveTo(VWD(), cb.y, 0.05); await P().mouse.move(VWD() + 2, cb.y + 3); await sleep(M.DEBUG ? 0 : 300); anchor(148.4);
       await at(157.1); anchor(157.1);
       await at(160.0); anchor(160.0);
     },
