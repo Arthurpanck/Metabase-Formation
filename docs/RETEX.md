@@ -1666,3 +1666,47 @@ ElevenLabs : 82 répliques en une prise, aucune régénération ; compteur **62 
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; mise en page de l'animation adaptée (panneaux au lieu de textes dans les coins) ; noms de colonnes en minuscules (PostgreSQL) ; 7 types de variable au lieu de 4 ; nombres au format anglais (« 2,000 », « 1,039 ») ; dates « novembre 3, 2024, 12:28 PM » (format Metabase) ; message d'erreur PostgreSQL (« ERROR: syntax error at end of input ») au lieu du message H2 ; variable sélectionnée au lieu d'être effacée et rétablie (199,6-203,7) ; « and » lu à l'anglaise (entendu « end ») ; un décalage de voix de +0,64 s à 201,7 s ; pas de page de documentation à 379,9-383,3.
+
+## 43. « New in Metabase 56: Joins with custom expressions » (048, 1 min 18) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4`, 78,0 s (= original), 1080p, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : aucune invitation à s'abonner, à regarder un tutoriel en description ni à mettre un pouce (« Subscribe » effacé de la carte de fin) ; **aucune mention de version ni de nouveauté** (« In Metabase version 56 we introduce joins with custom expressions » → « Voyons comment faire des jointures avec des expressions personnalisées. » ; carte de titre **sans** surtitre « Nouveau dans Metabase 56 ») ; motion design de l'original répliqué : il n'y en a pas pendant la démo (analyse : aucun titre, flèche ni surlignage) ; seuls la face cam plein cadre (→ carte de titre FR, même style que la série) et la carte de fin (→ refaite en français sur le fond de l'original) sont repris.
+
+L'original : face cam plein cadre 0-6,65 s, puis démo continue avec bulle face cam : Nouveau → Question → Accounts → jointure avec People → condition par **expression personnalisée** des deux côtés (constante « 1 = 1 »), puis « 1 = People.Name », puis `concat([First Name], " ", [Last Name]) = People.Name` collée, « Update », aperçu ; 8 zooms ×1,767 ; carte de fin muette 67,6-77,5 s.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 10:34 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon 048), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, fenêtre fausse) → 8 zooms remesurés par SIFT, fenêtre 1446×849 mesurée, 29 actions à 4 i/s, formule lue sur l'image, carte de fin décrite | **Analyse** (Sonnet 5.5, `medium`) | 12 min 50 | 0:14 |
+| En parallèle : Metabase (image déjà présente, 3 min), configuration FR, glossaire 0.65.6.2, vérification de la jointure par l'API (SQLite : OK), instantané, 5 explorations de l'éditeur de jointure 0.65, carte de fin FR | principal | ~13 min | — |
+| Scénario minuté : 2 essais `--debug` (Échap qui fermait l'éditeur), 2 TERMINÉ `--debug --explore` | principal | 6 min | 0:20 |
+| `contexte_ecran.py` puis traduction voyante : 18 répliques + 18 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 3 min 22 | 0:25 |
+| En parallèle : prise 1 (69 s, retard max 0,96 s), carte de titre, rendus d'essai de deux passages | principal | — | — |
+| Voix : test sur la réplique 1, 17 autres en une passe, assemblage, transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 17 | 0:28 |
+| Rendu complet v1 (`rendu_parallele.py`) | principal | 3 min 22 | 0:35 |
+| Contrôle qualité : 20 actions mesurées à 10-30 i/s dans les deux vidéos, zooms, voix `medium`, volume | **QA** (Opus 5.5, `high`) | 5 min 16 | **0:40 (première version livrable)** |
+| Corrections QA (puce gauche −0,45 s, retour −0,5 s, Name −0,35 s, 3ᵉ « Expression personnalisée » +0,45 s, défilement du zoom 7, éditeur vidé avant le collage, clips 08-09 avancés), `--debug`, prise 2, réassemblage, rendu v2, contrôle par paires d'images EN/FR | principal | 7 min | 0:47 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v37, commit, push sur la branche puis sur `main` | principal | ~7 min | **≈ 0 h 55** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario (vidéo courte, une seule scène dont chaque étape dépend de la précédente).
+
+Tokens des sous-agents : Analyse 222 k ; Traducteur 135 k ; Voix 89 k ; QA 201 k.
+ElevenLabs : 18 répliques en une prise (755 caractères lus), aucune régénération ; compteur 67 351 → 68 056 (+705, relevé 20 min après la génération : le compteur est mis à jour en différé) sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **L'interface 0.65 de la condition de jointure est celle de l'original** : listes de colonnes ouvertes d'office, « Expression personnalisée » en bas de liste, éditeur avec flèche de retour, puce « 1 = 1 », « Mettre à jour » (= « Update »), ▶ « Aperçu » de l'étape. Toute la démo est rejouée réellement, sans contournement ; la base d'exemple **SQLite** accepte `concat` dans la condition (vérifié par l'API avant d'écrire le scénario : 2 000 lignes appariées).
+- Échelle d'interface mesurée par l'Analyse (bouton « New » 36 px, « Visualize » 40 px dans une fenêtre de 1446 px) → viewport 1450×851 : la mise en page FR se superpose à celle de l'original, et les zooms `"auto"` en point fixe (curseur) cadrent juste du premier coup, sauf un (5ᵉ, puce « 1 = 1 » : point fixe de l'original converti en px CSS).
+- Le texte de l'éditeur est **vérifié dans le scénario** après chaque saisie (`verifier()`) : un essai échoue au lieu de filmer une formule fausse.
+- Chemin critique court : l'exploration de l'éditeur pendant l'analyse, la traduction pendant la prise 1, la voix pendant les rendus d'essai.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v37 »)
+1. Entrée = retour à la ligne dans l'éditeur d'expression de la jointure : validation par « Terminé » / « Mettre à jour ».
+2. Échap ferme tout l'éditeur d'expression.
+3. Éditeur rouvert depuis la liste encore rempli de l'ancienne expression.
+4. Instants de clic du storyboard 0,4-0,6 s trop tard sur deux clics enchaînés (relevés par le QA).
+5. Une réplique 1,7 s après son geste, rattrapée en déplaçant deux clips déjà payés.
+
+### Reste imparfait
+Pas de face cam ni de bulle (voulu) ; mini-menu « Sample Database » → table au lieu des fenêtres « Pick your starting data » / « Pick data to join » (étape en plus, faite vite) ; accueil « Salut, Metabot » au lieu de « Greetings, Matthew » ; carte de fin en fondu au lieu de la coupe au noir ; pas de défilement de la page à l'affichage de l'aperçu (l'original masque « Filtre » / « Résumer ») ; silence de 3 s sur la carte de titre (l'original parle jusqu'à 6,3 s) ; défilement de la liste ≈ 0,3 s tôt à 49 s ; bouton « Mettre à jour » au bord droit du 8ᵉ zoom (caché par la bulle dans l'original).

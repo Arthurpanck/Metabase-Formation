@@ -134,29 +134,32 @@ module.exports = (M) => {
       await hoverAt(38.5, option('City'), { dur: 0.9, ox: 0.5 });
       await hoverAt(39.3, option('Email'), { dur: 0.6, ox: 0.5 });
       await hoverAt(40.1, option('Password'), { dur: 0.6, ox: 0.5 });
-      await clic(40.75, 41.05, option('Name'), { dur: 0.5, ox: 0.4 });
-      await droite().filter({ hasText: 'Name' }).waitFor({ timeout: 10000 }); await sleep(100); anchor(41.4);
+      await clic(40.45, 40.8, option('Name'), { dur: 0.4, ox: 0.4 });          // QA : puce « Name » à 40,83 dans l'original
+      await droite().filter({ hasText: 'Name' }).waitFor({ timeout: 10000 }); await sleep(100); anchor(41.1);
       await shot('un_egal_name');
 
       // ---- 42,5 → 50,05 : puce de gauche → retour → First Name / Last Name → « Expression personnalisée » ----
-      await clic(42.5, 43.25, gauche(), { dur: 0.8 });
-      await retour().waitFor({ timeout: 10000 }); await sleep(100); anchor(43.5);
-      await clic(43.75, 44.4, retour(), { dur: 0.4, ox: 0.3 });
-      await attendreListe('Accounts'); anchor(44.7);
+      await clic(42.4, 42.8, gauche(), { dur: 0.8 });                          // QA : éditeur ouvert à 42,83
+      await retour().waitFor({ timeout: 10000 }); await sleep(100); anchor(43.05);
+      await clic(43.5, 43.9, retour(), { dur: 0.4, ox: 0.3 });                 // QA : liste revenue à 43,93
+      await attendreListe('Accounts'); anchor(44.2);
       await shot('liste_gauche_2');
       await hoverAt(45.8, option('First Name'), { dur: 0.9, ox: 0.5 });
       await hoverAt(47.0, option('Last Name'), { dur: 0.6, ox: 0.5 });
-      await hoverAt(48.0, option('Seats'), { dur: 0.7, ox: 0.45 });
-      await molette(48.1, 49.2, 700);
-      await clic(49.5, 50.05, exprPerso(), { dur: 0.4, ox: 0.35 });
-      await editeur().waitFor({ timeout: 10000 }); await sleep(150); anchor(50.3);
+      await hoverAt(48.0, option('First Name'), { dur: 0.5, ox: 0.45 });       // QA : retour sur First Name, défilement vers 48,8
+      await molette(48.6, 49.3, 700);
+      await clic(50.1, 50.5, exprPerso(), { dur: 0.4, ox: 0.35 });
+      await editeur().waitFor({ timeout: 10000 }); await sleep(150); anchor(50.75);
       await shot('editeur_gauche_2');
 
       // ---- 52,0 → 58,97 : collage de la formule, lecture, Mettre à jour ----
       const p0 = await M.box(editeur(), 0.4, 0.5);
       await hoverAt(52.0, null, { xy: p0, dur: 1.2 });
+      // l'éditeur rouvert contient l'ancienne expression « 1 » : l'original part d'un éditeur vide
+      await at(52.9); anchor(52.9);
+      await P().keyboard.press('Control+A'); await P().keyboard.press('Backspace');
+      await sleep(80); anchor(52.98);
       await at(53.55); anchor(53.55);
-      await P().keyboard.press('Control+A');
       await P().keyboard.insertText(FORMULE);             // collage (l'original colle la formule)
       await sleep(80); anchor(53.9);
       // pas d'Échap : il fermerait l'éditeur entier
