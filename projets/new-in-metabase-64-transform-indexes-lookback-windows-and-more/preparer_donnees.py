@@ -139,10 +139,7 @@ def etat_initial(ids):
     for tid in ids['transforms'].values():
         api('POST', f'/transform/{tid}/run', {}); attendre_execution(tid)
     api('PUT', '/setting/anon-tracking-enabled', {"value": False})
-    # liste des transformations triée par dernière modification : « Mart » en tête, comme l'original
-    time.sleep(1.1)
-    for d in ('Clients et pizzas les plus controversées.', 'Clients et pizzas les plus controversées'):
-        api('PUT', f"/transform/{ids['transforms']['mart']}", {"description": d})
+
 
 
 if '--reset' in sys.argv:
@@ -188,6 +185,7 @@ if STAGING not in existants:
          "expressions": {"customer": ["trim", ["field", champ['customer'], None]]},
          "fields": [["field", champ[c], None] for c in ('order_id', 'pizzeria', 'toppings', 'controversy_level', 'price', 'ordered_at')]
                    + [["expression", "customer"]]}
+    psql("DROP TABLE IF EXISTS public.pizza_orders_clean CASCADE")
     existants[STAGING] = api('POST', '/transform', {"name": STAGING, "source": {"type": "query", "query": {"database": db['id'], "type": "query", "query": q}},
                              "target": {"type": "table", "schema": "public", "name": "pizza_orders_clean"}})
 sid_ = existants[STAGING]['id']
@@ -200,6 +198,15 @@ if MART not in existants:
     existants[MART] = api('POST', '/transform', {"name": MART, "source": {"type": "query", "query": {"database": db['id'], "type": "native",
                           "native": {"query": SQL_MART}}}, "target": {"type": "table", "schema": "public", "name": "pizza_crimes"}})
 mid = existants[MART]['id']
+# liste des transformations triée par création : Mart avant Staging, comme l'original -> Staging recréée après Mart
+# (sa table pizza_orders_clean reste en place)
+if sid_ < mid:
+    st = api('GET', f'/transform/{sid_}')
+    api('DELETE', f'/transform/{sid_}')
+    psql("DROP TABLE IF EXISTS public.pizza_orders_clean CASCADE")
+    sid_ = api('POST', '/transform', {"name": STAGING, "source": {"type": "query", "query": st['source']['query']},
+               "target": {"type": "table", "schema": "public", "name": "pizza_orders_clean"}})['id']
+    api('POST', f'/transform/{sid_}/run', {}); print('staging recréée :', attendre_execution(sid_))
 api('POST', f'/transform/{mid}/run', {}); print('mart :', attendre_execution(mid))
 api('POST', f"/database/{db['id']}/sync_schema", {})
 tables = tables_pretes(db['id'], {'pizza_orders', 'pizza_orders_clean', 'pizza_crimes'})

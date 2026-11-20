@@ -84,6 +84,7 @@ module.exports = (M) => {
       await hoverAt(20.9, cellule(MART), { dur: 1.2 });
       await clickAt(21.2, cellule(MART), { dur: 0.2 });
       await attendre(onglet('Index'));
+      await attendre(page.locator('.cm-content').filter({ hasText: 'SELECT' }), 20000);
       await sleep(300); anchor(21.5);
       await hoverAt(22.4, page.locator('.cm-content, [data-testid="native-query-editor"]').filter({ visible: true }).first(), { dur: 0.5, ox: 0.3, oy: 0.2 }).catch(() => {});
       await clickAt(22.8, onglet('Index'), { dur: 0.4 });
@@ -208,7 +209,8 @@ module.exports = (M) => {
       await attendre(ligneTransfo(MART)); anchor(99.5);
       await hoverAt(101.2, cellule(MART), { dur: 1.0 });
       await clickAt(101.95, cellule(MART), { dur: 0.3 });
-      await attendre(onglet('Index')); anchor(102.3);
+      await attendre(onglet('Index'));
+      await attendre(page.locator('.cm-content').filter({ hasText: 'SELECT' }), 20000); anchor(102.3);
       // 103,9 → 110,3 : onglet Dépendances (Pro) → schéma animé de la chaîne, posé au montage par-dessus la fenêtre
       await hoverAt(103.6, onglet('Index'), { dur: 1.0, dx: 60 });
       await at(103.9); anchor(103.9);
