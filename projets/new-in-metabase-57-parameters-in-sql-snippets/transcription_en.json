@@ -1,0 +1,648 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.08,
+   "text": " Metabase has the SQL parameters and SQL snippets for a while.",
+   "words": [
+    [
+     0.0,
+     0.84,
+     " Metabase"
+    ],
+    [
+     0.84,
+     1.24,
+     " has"
+    ],
+    [
+     1.24,
+     1.4,
+     " the"
+    ],
+    [
+     1.4,
+     1.58,
+     " SQL"
+    ],
+    [
+     1.58,
+     1.96,
+     " parameters"
+    ],
+    [
+     1.96,
+     2.62,
+     " and"
+    ],
+    [
+     2.62,
+     2.9,
+     " SQL"
+    ],
+    [
+     2.9,
+     3.2,
+     " snippets"
+    ],
+    [
+     3.2,
+     3.72,
+     " for"
+    ],
+    [
+     3.72,
+     3.84,
+     " a"
+    ],
+    [
+     3.84,
+     4.08,
+     " while."
+    ]
+   ]
+  },
+  {
+   "start": 4.98,
+   "end": 6.08,
+   "text": " Now in Metabase version 57,",
+   "words": [
+    [
+     4.98,
+     5.12,
+     " Now"
+    ],
+    [
+     5.12,
+     5.2,
+     " in"
+    ],
+    [
+     5.2,
+     5.44,
+     " Metabase"
+    ],
+    [
+     5.44,
+     5.58,
+     " version"
+    ],
+    [
+     5.58,
+     6.08,
+     " 57,"
+    ]
+   ]
+  },
+  {
+   "start": 6.64,
+   "end": 8.62,
+   "text": " you can use SQL parameters in SQL snippets.",
+   "words": [
+    [
+     6.64,
+     6.68,
+     " you"
+    ],
+    [
+     6.68,
+     6.78,
+     " can"
+    ],
+    [
+     6.78,
+     6.96,
+     " use"
+    ],
+    [
+     6.96,
+     7.2,
+     " SQL"
+    ],
+    [
+     7.2,
+     7.54,
+     " parameters"
+    ],
+    [
+     7.54,
+     8.06,
+     " in"
+    ],
+    [
+     8.06,
+     8.38,
+     " SQL"
+    ],
+    [
+     8.38,
+     8.62,
+     " snippets."
+    ]
+   ]
+  },
+  {
+   "start": 11.1,
+   "end": 12.98,
+   "text": " Here, I have a snippet that uses a parameter,",
+   "words": [
+    [
+     11.1,
+     11.58,
+     " Here,"
+    ],
+    [
+     11.66,
+     11.68,
+     " I"
+    ],
+    [
+     11.68,
+     11.7,
+     " have"
+    ],
+    [
+     11.7,
+     11.78,
+     " a"
+    ],
+    [
+     11.78,
+     12.06,
+     " snippet"
+    ],
+    [
+     12.06,
+     12.38,
+     " that"
+    ],
+    [
+     12.38,
+     12.52,
+     " uses"
+    ],
+    [
+     12.52,
+     12.66,
+     " a"
+    ],
+    [
+     12.66,
+     12.98,
+     " parameter,"
+    ]
+   ]
+  },
+  {
+   "start": 13.22,
+   "end": 15.16,
+   "text": " which is the value in double curly braces.",
+   "words": [
+    [
+     13.22,
+     13.46,
+     " which"
+    ],
+    [
+     13.46,
+     13.6,
+     " is"
+    ],
+    [
+     13.6,
+     13.76,
+     " the"
+    ],
+    [
+     13.76,
+     14.0,
+     " value"
+    ],
+    [
+     14.0,
+     14.24,
+     " in"
+    ],
+    [
+     14.24,
+     14.52,
+     " double"
+    ],
+    [
+     14.52,
+     14.76,
+     " curly"
+    ],
+    [
+     14.76,
+     15.16,
+     " braces."
+    ]
+   ]
+  },
+  {
+   "start": 16.04,
+   "end": 17.34,
+   "text": " When I add the snippet to a query,",
+   "words": [
+    [
+     16.04,
+     16.22,
+     " When"
+    ],
+    [
+     16.22,
+     16.32,
+     " I"
+    ],
+    [
+     16.32,
+     16.44,
+     " add"
+    ],
+    [
+     16.44,
+     16.58,
+     " the"
+    ],
+    [
+     16.58,
+     16.74,
+     " snippet"
+    ],
+    [
+     16.74,
+     16.98,
+     " to"
+    ],
+    [
+     16.98,
+     17.06,
+     " a"
+    ],
+    [
+     17.06,
+     17.34,
+     " query,"
+    ]
+   ]
+  },
+  {
+   "start": 17.7,
+   "end": 20.86,
+   "text": " I can specify the types and default values of the parameters.",
+   "words": [
+    [
+     17.7,
+     17.8,
+     " I"
+    ],
+    [
+     17.8,
+     17.92,
+     " can"
+    ],
+    [
+     17.92,
+     18.34,
+     " specify"
+    ],
+    [
+     18.34,
+     18.58,
+     " the"
+    ],
+    [
+     18.58,
+     18.86,
+     " types"
+    ],
+    [
+     18.86,
+     19.12,
+     " and"
+    ],
+    [
+     19.12,
+     19.52,
+     " default"
+    ],
+    [
+     19.52,
+     19.88,
+     " values"
+    ],
+    [
+     19.88,
+     20.3,
+     " of"
+    ],
+    [
+     20.3,
+     20.42,
+     " the"
+    ],
+    [
+     20.42,
+     20.86,
+     " parameters."
+    ]
+   ]
+  },
+  {
+   "start": 27.88,
+   "end": 29.78,
+   "text": " These then turn into little widgets that",
+   "words": [
+    [
+     27.88,
+     28.36,
+     " These"
+    ],
+    [
+     28.36,
+     28.54,
+     " then"
+    ],
+    [
+     28.54,
+     28.7,
+     " turn"
+    ],
+    [
+     28.7,
+     28.9,
+     " into"
+    ],
+    [
+     28.9,
+     29.06,
+     " little"
+    ],
+    [
+     29.06,
+     29.4,
+     " widgets"
+    ],
+    [
+     29.4,
+     29.78,
+     " that"
+    ]
+   ]
+  },
+  {
+   "start": 29.78,
+   "end": 32.5,
+   "text": " allow my users to more easily pick the values that they want.",
+   "words": [
+    [
+     29.78,
+     29.96,
+     " allow"
+    ],
+    [
+     29.96,
+     30.1,
+     " my"
+    ],
+    [
+     30.1,
+     30.32,
+     " users"
+    ],
+    [
+     30.32,
+     30.54,
+     " to"
+    ],
+    [
+     30.54,
+     30.7,
+     " more"
+    ],
+    [
+     30.7,
+     31.04,
+     " easily"
+    ],
+    [
+     31.04,
+     31.3,
+     " pick"
+    ],
+    [
+     31.3,
+     31.5,
+     " the"
+    ],
+    [
+     31.5,
+     31.78,
+     " values"
+    ],
+    [
+     31.78,
+     32.1,
+     " that"
+    ],
+    [
+     32.1,
+     32.24,
+     " they"
+    ],
+    [
+     32.24,
+     32.5,
+     " want."
+    ]
+   ]
+  },
+  {
+   "start": 33.88,
+   "end": 36.32,
+   "text": " This also now lets me reuse values from other queries,",
+   "words": [
+    [
+     33.88,
+     34.16,
+     " This"
+    ],
+    [
+     34.16,
+     34.42,
+     " also"
+    ],
+    [
+     34.42,
+     34.64,
+     " now"
+    ],
+    [
+     34.64,
+     34.8,
+     " lets"
+    ],
+    [
+     34.8,
+     34.96,
+     " me"
+    ],
+    [
+     34.96,
+     35.22,
+     " reuse"
+    ],
+    [
+     35.22,
+     35.6,
+     " values"
+    ],
+    [
+     35.6,
+     35.82,
+     " from"
+    ],
+    [
+     35.82,
+     36.04,
+     " other"
+    ],
+    [
+     36.04,
+     36.32,
+     " queries,"
+    ]
+   ]
+  },
+  {
+   "start": 36.74,
+   "end": 38.6,
+   "text": " similar to the way it works in the Query Editor.",
+   "words": [
+    [
+     36.74,
+     36.96,
+     " similar"
+    ],
+    [
+     36.96,
+     37.16,
+     " to"
+    ],
+    [
+     37.16,
+     37.22,
+     " the"
+    ],
+    [
+     37.22,
+     37.34,
+     " way"
+    ],
+    [
+     37.34,
+     37.42,
+     " it"
+    ],
+    [
+     37.42,
+     37.66,
+     " works"
+    ],
+    [
+     37.66,
+     38.02,
+     " in"
+    ],
+    [
+     38.02,
+     38.16,
+     " the"
+    ],
+    [
+     38.16,
+     38.32,
+     " Query"
+    ],
+    [
+     38.32,
+     38.6,
+     " Editor."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   3.72,
+   "Metabase has the SQL parameters and SQL snippets for"
+  ],
+  [
+   3.72,
+   4.08,
+   "a while."
+  ],
+  [
+   4.98,
+   6.08,
+   "Now in Metabase version 57,"
+  ],
+  [
+   6.64,
+   8.62,
+   "you can use SQL parameters in SQL snippets."
+  ],
+  [
+   11.1,
+   11.58,
+   "Here,"
+  ],
+  [
+   11.66,
+   12.98,
+   "I have a snippet that uses a parameter,"
+  ],
+  [
+   13.22,
+   15.16,
+   "which is the value in double curly braces."
+  ],
+  [
+   16.04,
+   17.34,
+   "When I add the snippet to a query,"
+  ],
+  [
+   17.7,
+   20.42,
+   "I can specify the types and default values of the"
+  ],
+  [
+   20.42,
+   20.86,
+   "parameters."
+  ],
+  [
+   27.88,
+   30.1,
+   "These then turn into little widgets that allow my"
+  ],
+  [
+   30.1,
+   32.5,
+   "users to more easily pick the values that they want."
+  ],
+  [
+   33.88,
+   36.32,
+   "This also now lets me reuse values from other queries,"
+  ],
+  [
+   36.74,
+   38.6,
+   "similar to the way it works in the Query Editor."
+  ]
+ ]
+}
