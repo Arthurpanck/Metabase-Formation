@@ -1977,6 +1977,7 @@ ElevenLabs : 38 répliques en une prise, aucune régénération (une réplique c
 3. Filtre « cette année » = 2026 : janvier-mars sans « Il y a 1 an » (données à partir d'avril 2025).
 4. Attentes de graphique sur `svg path` « visibles » : 20 s perdues par graphique (retard de 19 s en prise 1, rattrapé au montage).
 5. Bulles d'URL de Chrome sur le titre de carte et sur l'entrée « Question » du menu « Nouveau » (liens) : `href` retiré, navigation par `goto`.
+6. Noir final de l'original impossible avec une carte : l'écran de fin (`fin_logo`) est posé par-dessus les cartes → option générique `montage.fin_logo.noir` (instant de la coupe au noir) ajoutée à `composer.py`.
 
 ### Reste imparfait
 Pas de bulle face cam (voulu) ; série « Il y a 1 an » violette au lieu de rose dans la question construite (couleur automatique 0.65) ; axe Y jamais séparé, l'interrupteur ne change rien à l'image ; janvier-mars 2026 sans barre « Il y a 1 an » ; carte de tendance « avr. 2029 vs avr. 2028 » (dates futures de la base d'exemple) ; montants au format anglais (« 11,094.7 ») ; « Orders » / « Created At » dits « table des commandes » / « date de création » (noms anglais à l'écran) ; pas d'onglet « récents » dans le sélecteur de données ; la question ouverte depuis le tableau de bord n'a pas de flèche de retour (ouverte par `goto`).

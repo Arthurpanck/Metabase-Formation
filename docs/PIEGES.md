@@ -569,3 +569,4 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Bulle d'URL de Chrome au survol du titre d'une carte de tableau de bord | lien du titre | retirer les `href` des titres (`MutationObserver`), puis `goto` vers la question au clic |
 | Ancres non monotones après `dragAt` | `dragAt` pose déjà `anchor(t + 1,05 + dur)` | l'ancre suivante doit être postérieure (ici `anchor(234.7)` et non 234,0) |
 | Zoom « auto » d'un passage d'édition qui coupe le début de l'expression | point fixe = curseur à droite de l'expression | point fixe explicite relevé dans `anchors.json` (position du curseur sur le champ du nom) : toute la fenêtre d'expression reste dans le champ |
+| Carte noire de fin (`montage.cartes`) invisible après l'écran de fin | `fin_logo` est composé par-dessus les cartes | `montage.fin_logo.noir: t` (composer.py, générique) : coupe au noir à t, par-dessus le logo |

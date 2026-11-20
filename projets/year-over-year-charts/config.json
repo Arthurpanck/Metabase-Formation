@@ -164,19 +164,11 @@
     "xoxox",
     "xooox",
     "..o.."
-   ]
+   ],
+   "noir": 265.13
   },
   "_zooms": "instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; zoom 1 : points fixes calculés pour centrer chaque carte du tableau de bord FR (P = (f·c − S)/(f − 1)) ; autres : curseur FR (auto, borné par zoom_auto_marge), une étape par geste (expression puis nom)",
-  "cartes": [
-   {
-    "image": "noir.png",
-    "debut": 265.13,
-    "fin": 265.3,
-    "fondu": 0,
-    "fondu_entree": 0
-   }
-  ],
-  "_fin": "coupe sèche de la fenêtre à 259,05 (fondu_fin), fond uni, logo de points de l'original (motif relevé) en fondu 260,25-261,0, noir à 265,13 ; pas de « Subscribe » dans l'original"
+  "_fin": "coupe sèche de la fenêtre à 259,05 (fondu_fin), fond uni, logo de points de l'original (motif relevé) en fondu 260,25-261,0, coupe au noir à 265,13 (fin_logo.noir) ; pas de « Subscribe » dans l'original"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
