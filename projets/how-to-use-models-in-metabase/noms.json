@@ -20,15 +20,36 @@
   "mention_odeur": "réponses mentionnent l'odeur",
   "par_mois": "Réponses à l'enquête par mois"
  },
- "series_mention": {"true": "Mentionne la couleur", "false": "Ne mentionne pas la couleur"},
+ "series_mention": {
+  "true": "Mentionne la couleur",
+  "false": "Ne mentionne pas la couleur"
+ },
  "tableau_vide": "Superbe tableau de bord",
  "modeles_exemple": [
-  ["Résultats de campagne", "ANALYTIC_EVENTS"],
-  ["Pages vues", "ANALYTIC_EVENTS"],
-  ["Prospects qualifiés", "ACCOUNTS"],
-  ["Tickets d'assistance", "FEEDBACK"],
-  ["Activité des utilisateurs", "ANALYTIC_EVENTS"]
+  [
+   "Résultats de campagne",
+   "ANALYTIC_EVENTS"
+  ],
+  [
+   "Pages vues",
+   "ANALYTIC_EVENTS"
+  ],
+  [
+   "Prospects qualifiés",
+   "ACCOUNTS"
+  ],
+  [
+   "Tickets d'assistance",
+   "FEEDBACK"
+  ],
+  [
+   "Activité des utilisateurs",
+   "ANALYTIC_EVENTS"
+  ]
  ],
  "description_modele": "Un modèle",
- "question_paiement": "Moyenne de Payment par Date Received: Mois"
+ "question_paiement": "Moyenne de Payment par Date Received: Mois",
+ "colonne_filtre": "Accounts → Country",
+ "recherche_filtre": "country",
+ "description_colonne_filtre": "Pays du compte (code ISO à deux lettres)"
 }
