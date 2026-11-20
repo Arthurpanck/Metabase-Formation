@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Animation</title>
+<!-- Passages SANS interface Metabase de l'original (face cam plein cadre et ses incrustations : liste de tables brutes,
+     aperçu d'événements, schéma du pipeline ; carte de fin), rejoués en français et en plein écran, plus deux illustrations
+     des fonctions absentes de l'édition libre filmée (Python, Metabot). Servie sur l'origine de Metabase (page.route dans
+     scenes.js : polices Lato de Metabase). Pilotage : window.etape('<nom>') depuis scenes.js aux instants de l'original.
+     Zone utile : 1380 × 776 px CSS centrée (y 25-801) : le montage agrandit la fenêtre ×1920/1420 (plein cadre).
+     Textes : textes_fr.json (window.TEXTES, validés par le traducteur voyant). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+:root { --bleu: #509EE3; --encre: #2E353B; --gris: #696E7B; --bord: #EEF0F2; --fond1: #F4F8FB; --fond2: #DDEBF6; }
+html, body { margin: 0; width: 1380px; height: 826px; overflow: hidden; font-family: Lato, sans-serif; cursor: none; color: var(--encre);
+  background: radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, var(--fond1) 45%, var(--fond2) 100%); }
+#__fakecur { display: none !important; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
+.scene.on { opacity: 1; }
+.sec .vite, .instant .scene { transition: none !important; }
+.carte { position: absolute; background: #fff; border-radius: 10px; box-shadow: 0 6px 24px rgba(28, 60, 90, .13), 0 1px 3px rgba(0,0,0,.06); overflow: hidden; }
+.etiquette { position: absolute; font-size: 15px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; color: var(--bleu); }
+.grand { position: absolute; left: 0; right: 0; text-align: center; font-weight: 900; color: var(--encre); }
+.moyen { position: absolute; left: 0; right: 0; text-align: center; font-weight: 400; color: var(--gris); }
+.logo { position: absolute; }
+.monte { transform: translateY(18px); opacity: 0; transition: transform .6s cubic-bezier(.2,.7,.2,1), opacity .6s ease; }
+.on .monte, .monte.on { transform: none; opacity: 1; }
+/* ---------- titre ---------- */
+#titre .etoile { position: absolute; left: 640px; top: 196px; width: 100px; height: 100px; }
+/* ---------- données brutes ---------- */
+#liste { left: 120px; top: 150px; width: 540px; height: 560px; }
+#liste .defil { position: absolute; left: 14px; right: 14px; top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.tuile { height: 46px; border: 1px solid var(--bord); border-radius: 6px; display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  font-size: 15.5px; color: #4C5773; white-space: nowrap; overflow: hidden; }
+.tuile svg { flex: none; }
+#apercu { left: 700px; top: 150px; width: 560px; height: 560px; }
+#apercu table { position: absolute; left: 0; top: 0; border-collapse: collapse; font-size: 12.5px; color: #4C5773; white-space: nowrap; }
+#apercu th { color: var(--bleu); font-weight: 700; text-align: left; padding: 12px 14px 9px; border-bottom: 1px solid var(--bord); position: sticky; top: 0; background: #fff; }
+#apercu td { padding: 6px 14px; border-bottom: 1px solid #F3F5F7; font-family: 'Lato', sans-serif; }
+#apercu .voile { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 85%, #fff); pointer-events: none; }
+.titreCarte { position: absolute; font-size: 19px; font-weight: 900; color: var(--encre); }
+.sousCarte { position: absolute; font-size: 15px; color: var(--gris); }
+/* ---------- schéma ---------- */
+#dag svg.liens { position: absolute; left: 0; top: 0; }
+.noeud { position: absolute; width: 170px; height: 58px; background: #fff; border-radius: 7px; box-shadow: 0 2px 8px rgba(28,60,90,.12);
+  border: 1.5px solid #E3E8EC; text-align: center; box-sizing: border-box; transition: opacity .35s ease, transform .35s ease; }
+.noeud .type { font-size: 10.5px; letter-spacing: 1.2px; color: #9AA4A8; margin-top: 8px; }
+.noeud .nom { font-size: 16.5px; font-weight: 900; color: #222; margin-top: 2px; font-family: 'Lato', sans-serif; }
+.noeud.sortie { border-color: #2FC8A0; } .noeud.sortie .nom { color: #1E8F6E; } .noeud.sortie .type { color: #2FC8A0; }
+.noeud.estompe { opacity: .55; }
+.dagcache .noeud, .dagcache .lien { opacity: 0 !important; transform: translateX(-12px); }
+.lien { fill: none; stroke: #B9C3C9; stroke-width: 1.6; transition: opacity .35s ease; }
+.lien.pointille { stroke-dasharray: 5 5; opacity: .6; }
+/* ---------- python ---------- */
+.code { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 14.2px; line-height: 23px; white-space: pre; color: #3B4252; }
+.code .n { display: inline-block; width: 30px; color: #A8B0B6; text-align: right; margin-right: 14px; }
+.code .kw { color: #7B61C7; } .code .str { color: #4F9A47; } .code .com { color: #94A0A8; font-style: italic; } .code .fn { color: #2F80D1; }
+.ligne { transition: background .35s ease, opacity .25s ease; }
+.ligne.cachee { opacity: 0; }
+.ligne.ajout { background: #E3F6E6; } .ligne.ajout .n { color: #3E9B51; }
+#py_code { left: 70px; top: 190px; width: 650px; height: 470px; }
+#py_code .entete, #mb_code .entete { position: absolute; left: 0; right: 0; top: 0; height: 46px; border-bottom: 1px solid var(--bord);
+  font-size: 15px; font-weight: 700; padding: 14px 20px; box-sizing: border-box; color: var(--encre); }
+#py_code .code { position: absolute; left: 16px; top: 62px; }
+#py_fleche { position: absolute; left: 735px; top: 390px; width: 150px; height: 70px; }
+#py_fleche .txt { position: absolute; left: -20px; right: -20px; top: -14px; text-align: center; font-size: 14px; font-weight: 700; color: var(--bleu); }
+#py_table { left: 900px; top: 270px; width: 420px; height: 300px; }
+#py_table table { border-collapse: collapse; font-size: 13.5px; color: #4C5773; margin: 0; width: 100%; }
+#py_table th { color: var(--bleu); text-align: left; padding: 12px 12px 9px; border-bottom: 1px solid var(--bord); font-weight: 700; }
+#py_table td { padding: 8px 12px; border-bottom: 1px solid #F3F5F7; }
+.badge { position: absolute; padding: 7px 14px 7px 12px; border-radius: 20px; background: #EAF3FC; color: #2F7FD1; font-size: 15px; font-weight: 700;
+  display: flex; gap: 8px; align-items: center; }
+/* ---------- metabot ---------- */
+#mb_code { left: 60px; top: 120px; width: 760px; height: 600px; }
+#mb_code .code { position: absolute; left: 14px; top: 60px; right: 14px; }
+#mb_code .code .ligne { display: block; padding-left: 2px; border-radius: 3px; }
+#mb_chat { left: 850px; top: 120px; width: 470px; height: 600px; transform: translateX(40px); opacity: 0; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .35s ease; }
+#mb_chat.on { transform: none; opacity: 1; }
+#mb_chat .entete { position: absolute; left: 0; right: 0; top: 0; height: 52px; border-bottom: 1px solid var(--bord); display: flex; align-items: center;
+  gap: 10px; padding: 0 18px; font-weight: 900; font-size: 16px; }
+#mb_fil { position: absolute; left: 18px; right: 18px; top: 70px; bottom: 80px; display: flex; flex-direction: column; gap: 12px; }
+.bulle { max-width: 86%; padding: 11px 14px; border-radius: 12px; font-size: 15px; line-height: 21px; opacity: 0; transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s ease; }
+.bulle.on { opacity: 1; transform: none; }
+.bulle.moi { align-self: flex-end; background: #509EE3; color: #fff; border-bottom-right-radius: 4px; }
+.bulle.bot { align-self: flex-start; background: #F3F6F9; color: var(--encre); border-bottom-left-radius: 4px; }
+#mb_saisie { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 46px; border: 1.5px solid #DCE3E8; border-radius: 10px;
+  font-size: 15px; color: #A1A8AE; padding: 13px 14px; box-sizing: border-box; white-space: nowrap; overflow: hidden; transition: border-color .2s; }
+#mb_saisie.actif { border-color: var(--bleu); color: var(--encre); }
+#mb_valider { position: absolute; right: 18px; top: 8px; display: flex; gap: 8px; opacity: 0; transition: opacity .25s ease; }
+#mb_valider.on { opacity: 1; }
+#mb_valider span { padding: 6px 12px; border-radius: 6px; font-size: 14px; font-weight: 700; }
+#mb_valider .ok { background: #4CAF6A; color: #fff; transition: transform .15s ease, box-shadow .15s; }
+#mb_valider .ok.appui { transform: scale(.92); box-shadow: 0 0 0 4px rgba(76,175,106,.25); }
+#mb_valider .non { background: #F3F6F9; color: var(--gris); }
+/* ---------- studio ---------- */
+#st_items { position: absolute; left: 0; right: 0; top: 470px; display: flex; justify-content: center; gap: 14px; }
+#st_items .puce { background: #fff; border-radius: 22px; padding: 11px 18px; font-size: 16.5px; font-weight: 700; color: #4C5773;
+  box-shadow: 0 3px 12px rgba(28,60,90,.10); opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
+#studio.on #st_items .puce { opacity: 1; transform: none; }
+/* ---------- fin ---------- */
+#fin { background: #000; transition: none; }
+#fin_ciel { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: translate(-50%, -50%); background: #E3F0FB; overflow: hidden; }
+#fin_ciel.grandit { width: 1380px; height: 826px; transition: width .66s cubic-bezier(.15,.75,.25,1), height .66s cubic-bezier(.15,.75,.25,1); }
+#fin_ciel .dedans { position: absolute; left: 50%; top: 50%; width: 1380px; height: 826px; transform: translate(-50%, -50%); }
+.nuage { position: absolute; }
+.vide { position: absolute; background: rgba(255,255,255,.45); border-radius: 14px; }
+</style>
+</head>
+<body>
+<!-- titre (face cam 0-9,8) -->
+<div class="scene" id="titre">
+  <svg class="etoile monte" viewBox="0 0 16 16"><path fill="#509EE3" d="M8 .5c.4 0 .75.33.75.75v4.94l3.5-3.5a.75.75 0 1 1 1.06 1.06l-3.5 3.5h4.94a.75.75 0 0 1 0 1.5h-4.94l3.5 3.5a.75.75 0 1 1-1.06 1.06l-3.5-3.5v4.94a.75.75 0 0 1-1.5 0v-4.94l-3.5 3.5a.75.75 0 1 1-1.06-1.06l3.5-3.5H1.25a.75.75 0 0 1 0-1.5h4.94l-3.5-3.5a.75.75 0 0 1 1.06-1.06l3.5 3.5V1.25c0-.42.34-.75.75-.75z"/></svg>
+  <div class="etiquette monte" style="left:0;right:0;top:330px;text-align:center" data-t="titre_surtitre"></div>
+  <div class="grand monte" style="top:362px;font-size:88px" data-t="titre"></div>
+  <div class="moyen monte" style="top:486px;font-size:27px" data-t="titre_sous"></div>
+</div>
+<!-- données brutes (incrustations 9,8-17,4) -->
+<div class="scene" id="brut">
+  <div class="titreCarte monte" style="left:120px;top:96px" data-t="liste_titre"></div>
+  <div class="sousCarte monte" style="left:122px;top:122px" data-t="liste_sous"></div>
+  <div class="carte" id="liste"><div class="defil" id="liste_defil"></div></div>
+  <div id="apercu_bloc" style="opacity:0;transition:opacity .3s ease">
+    <div class="titreCarte" style="left:700px;top:96px" data-t="apercu_titre"></div>
+    <div class="sousCarte" style="left:702px;top:122px">snowplow.events</div>
+    <div class="carte" id="apercu"><table id="apercu_table"></table><div class="voile"></div></div>
+  </div>
+</div>
+<!-- schéma du pipeline (17,7-26,4) -->
+<div class="scene dagcache" id="dag">
+  <div class="etiquette" style="left:0;right:0;top:72px;text-align:center" data-t="dag_titre"></div>
+  <svg class="liens" width="1380" height="826" id="dag_liens"></svg>
+  <div id="dag_noeuds"></div>
+</div>
+<!-- … dans Metabase (26,4-29,6) -->
+<div class="scene" id="metabase">
+  <img class="logo monte" src="logo_studio.svg" style="left:630px;top:250px;width:120px;height:120px">
+  <div class="grand monte" style="top:420px;font-size:52px" data-t="metabase_titre"></div>
+</div>
+<!-- SQL ou Python (face cam 91,5-97,1) -->
+<div class="scene" id="sqlpython">
+  <div class="grand monte" style="top:300px;font-size:64px" data-t="sqlpython_titre"></div>
+  <div class="monte" style="position:absolute;left:0;right:0;top:420px;display:flex;justify-content:center;gap:22px">
+    <span class="badge" style="position:static;font-size:22px;padding:12px 26px;background:#fff;box-shadow:0 3px 12px rgba(28,60,90,.12);color:#2E353B">SELECT …</span>
+    <span class="badge" style="position:static;font-size:22px;padding:12px 26px;background:#fff;box-shadow:0 3px 12px rgba(28,60,90,.12);color:#2E353B">def transform(): …</span>
+  </div>
+</div>
+<!-- Python (illustration, 99,25-107,8) -->
+<div class="scene" id="python">
+  <div class="badge" style="left:70px;top:132px"><svg width="16" height="16" viewBox="0 0 16 16"><path fill="#2F7FD1" d="M8 1l2 4.5 4.8.4-3.6 3.2 1.1 4.7L8 11.3 3.7 13.8l1.1-4.7L1.2 5.9 6 5.5z"/></svg><span data-t="python_badge"></span></div>
+  <div class="carte" id="py_code"><div class="entete" data-t="python_fichier"></div><div class="code" id="py_lignes"></div></div>
+  <div id="py_fleche" style="opacity:0;transition:opacity .35s ease">
+    <div class="txt" data-t="python_fleche"></div>
+    <svg width="150" height="70" viewBox="0 0 150 70"><path id="py_trait" d="M6 40 H130" stroke="#509EE3" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="130"/><path d="M118 28 L134 40 L118 52" stroke="#509EE3" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="carte" id="py_table" style="opacity:0;transform:translateX(16px);transition:opacity .4s ease, transform .4s ease">
+    <div style="display:flex;align-items:center;gap:9px;padding:14px 14px 4px;font-weight:900;font-size:16px">
+      <svg width="18" height="18" viewBox="0 0 16 16"><path fill="#509EE3" d="M1.5 2h13a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zM2 5v3h5V5zm6 0v3h6V5zM2 9v4h5V9zm6 0v4h6V9z"/></svg>account_health</div>
+    <div style="padding:0 14px 6px;font-size:13.5px;color:#696E7B" data-t="python_table"></div>
+    <table><tr><th>id</th><th>total_paye</th><th>nb_evenements</th><th>score_sante</th></tr>
+      <tr><td>1</td><td>1 524,30</td><td>212</td><td>81,4</td></tr>
+      <tr><td>2</td><td>389,00</td><td>37</td><td>42,9</td></tr>
+      <tr><td>3</td><td>2 870,75</td><td>466</td><td>95,2</td></tr>
+      <tr><td>4</td><td>96,50</td><td>8</td><td>12,7</td></tr>
+      <tr><td>5</td><td>1 105,20</td><td>154</td><td>70,3</td></tr></table>
+  </div>
+</div>
+<!-- pas besoin de tout coder (face cam 107,8-111,2) -->
+<div class="scene" id="aide">
+  <svg class="monte" style="position:absolute;left:640px;top:220px" width="100" height="100" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="5" fill="none" stroke="#509EE3" stroke-width="2.2"/><circle cx="11.5" cy="16" r="2" fill="#509EE3"/><circle cx="20.5" cy="16" r="2" fill="#509EE3"/><path d="M12 21.5c2.4 1.6 5.6 1.6 8 0" stroke="#509EE3" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M16 7V3.5" stroke="#509EE3" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <div class="grand monte" style="top:350px;font-size:58px" data-t="aide_titre"></div>
+  <div class="moyen monte" style="top:438px;font-size:27px" data-t="aide_sous"></div>
+</div>
+<!-- Metabot (illustration, 111,2-125,8) -->
+<div class="scene" id="metabot">
+  <div class="carte" id="mb_code">
+    <div class="entete"><span data-t="metabot_editeur"></span><span style="color:#949AAB;font-weight:400;margin-left:14px">· Notre formidable entrepôt de données</span></div>
+    <div id="mb_valider"><span class="ok" data-t="metabot_accepter"></span><span class="non">✕</span></div>
+    <div class="code" id="mb_lignes"></div>
+  </div>
+  <div class="carte" id="mb_chat">
+    <div class="entete"><svg width="22" height="22" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="19" rx="5" fill="none" stroke="#509EE3" stroke-width="2.6"/><circle cx="11.5" cy="16" r="2.2" fill="#509EE3"/><circle cx="20.5" cy="16" r="2.2" fill="#509EE3"/></svg><span data-t="metabot_titre"></span></div>
+    <div id="mb_fil"></div>
+    <div id="mb_saisie"></div>
+  </div>
+</div>
+<!-- studio de données (face cam 125,8-128,2) -->
+<div class="scene" id="studio">
+  <img class="logo monte" src="logo_studio.svg" style="left:650px;top:190px;width:80px;height:80px">
+  <div class="moyen monte" style="top:300px;font-size:27px" data-t="studio_surtitre"></div>
+  <div class="grand monte" style="top:342px;font-size:76px" data-t="studio_titre"></div>
+  <div id="st_items"></div>
+</div>
+<!-- bien plus encore (face cam 136,7-139,4) -->
+<div class="scene" id="plus">
+  <div class="grand monte" style="top:318px;font-size:70px" data-t="plus_titre"></div>
+  <div class="moyen monte" style="top:420px;font-size:29px" data-t="plus_sous"></div>
+</div>
+<!-- écran de fin (139,4-144,9) : noir, ciel qui grandit depuis le centre, carte de fin de l'original sans « Subscribe » -->
+<div class="scene" id="fin">
+  <div id="fin_ciel"><div class="dedans">
+    <svg class="nuage" style="left:79px;top:115px" width="80" height="40" viewBox="0 0 80 40"><path d="M8 40a14 14 0 0 1 14-14 17 17 0 0 1 32 0 12 12 0 0 1 12 14z" fill="#C9E0F6"/></svg>
+    <svg class="nuage" style="left:483px;top:162px" width="160" height="40" viewBox="0 0 160 40"><path d="M0 40a18 18 0 0 1 32-8 40 40 0 0 1 76 0 18 18 0 0 1 32 8z" fill="#C9E0F6"/></svg>
+    <svg class="nuage" style="left:1250px;top:150px" width="140" height="45" viewBox="0 0 140 45"><path d="M0 45a24 24 0 0 1 44-10 40 40 0 0 1 96 10z" fill="#D6E8F8"/></svg>
+    <svg class="nuage" style="left:180px;top:595px" width="290" height="60" viewBox="0 0 290 60"><path d="M0 60a40 40 0 0 1 68-10 70 70 0 0 1 140 0 40 40 0 0 1 82 10z" fill="#C9E0F6"/></svg>
+    <div style="position:absolute;left:266px;top:258px;width:224px;height:224px;border-radius:50%;background:#F0F8FE"></div>
+    <img src="logo_studio.svg" style="position:absolute;left:328px;top:320px;width:100px;height:100px">
+    <div class="vide" style="left:860px;top:105px;width:468px;height:256px"></div>
+    <div class="vide" style="left:860px;top:440px;width:468px;height:256px"></div>
+    <svg class="nuage" style="left:822px;top:398px" width="150" height="70" viewBox="0 0 150 70"><path d="M0 70a32 32 0 0 1 56-22 40 40 0 0 1 94 22z" fill="#C9E0F6" opacity=".8"/></svg>
+  </div></div>
+</div>
+<script>
+const T = window.TEXTES || {};
+const DEBUG = !!window.ANIM_DEBUG;
+document.querySelectorAll('[data-t]').forEach(e => { if (T[e.dataset.t] !== undefined) e.textContent = T[e.dataset.t]; });
+const $ = (s) => document.querySelector(s);
+const ICONE_TABLE = '<svg width="15" height="15" viewBox="0 0 16 16"><path fill="#509EE3" d="M1.5 2h13a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5zM2 5v3h5V5zm6 0v3h6V5zM2 9v4h5V9zm6 0v4h6V9z"/></svg>';
+// ---- liste de tables (données de l'original : base Stripe, noms gardés)
+const TABLES = ['Application Fee','Application Fee Refund','Attribute','Au Becs Debit','Authorization','Balance Transaction','Bank Account','Card',
+  'Cardholder','Cash Balance','Cash Balance Transaction','Charge','Charge Payment Method Details','Coupon','Coupon Product','Credit Note',
+  'Credit Note Line Item','Credit Note Line Item Tax Rate','Customer','Customer Balance Transaction','Customer Discount','Customer Tax','Discount','Dispute',
+  'Dispute Balance Transaction','Dlt Loads','Dlt Pipeline State','Dlt Version','Early Fraud Warning','Fee','File','File Link','Fraud Audit','Ideal',
+  'Invoice','Invoice Custom Field','Invoice Discount','Invoice Item','Invoice Line Item','Invoice Line Item Tax Rate','Invoice Tax Rate','Issuing Card',
+  'Issuing Dispute','Issuing Transaction','Payment Intent','Payment Method','Payment Method Card','Payment Method Card Present','Payout',
+  'Payout Balance Transaction','Person','Phase','Phase Plan','Plan','Price','Price Currency Option','Product','Promotion Code','Quote',
+  'Quote Computed Upfront Line Item','Quote Line Item','Quote Tax Rate','Refund','Review','Setup Intent','Subscription','Subscription Item','Tax Rate'];
+$('#liste_defil').innerHTML = TABLES.map(n => `<div class="tuile">${ICONE_TABLE}<span>${n}</span></div>`).join('');
+// ---- aperçu d'événements web (données synthétiques au format de l'original)
+(function () {
+  const cols = ['app_id','platform','etl_tstamp','collector_tstamp','dvce_created_tstamp','event','event_id','user_id','name_tracker','v_tracker',
+    'page_title','page_referrer','page_urlscheme','page_urlhost','page_urlport','page_urlpath','refr_urlscheme','refr_urlhost'];
+  const pages = ['Dashboard for Sales Teams | Metabase','Events','Work with data from your CSV files | Metabase','Database users, roles, and privileges | Metabase Documentation',
+    'Pricing | Metabase','Embedded analytics | Metabase','Learn Metabase','Models | Metabase Documentation'];
+  const chemins = ['/dashboards/sales','/events','/docs/latest/databases/uploads','/docs/latest/databases/users-roles-privileges','/pricing','/product/embedded-analytics','/learn','/docs/latest/data-modeling/models'];
+  let x = 1234567; const r = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const hex = (n) => Array.from({ length: n }, () => '0123456789abcdef'[Math.floor(r() * 16)]).join('');
+  let h = '<tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr>';
+  for (let i = 0; i < 24; i++) {
+    const j = Math.floor(r() * pages.length), d = `2026-01-0${1 + Math.floor(r() * 6)} ${String(Math.floor(r() * 24)).padStart(2, '0')}:${String(Math.floor(r() * 60)).padStart(2, '0')}:${String(Math.floor(r() * 60)).padStart(2, '0')}`;
+    const v = ['anon-www','web',d,d,d,'page_view',`${hex(8)}-${hex(4)}-${hex(4)}-${hex(4)}-${hex(12)}`, r() < .3 ? '' : 'u_' + hex(6),'cf','js-2.18.0',
+      pages[j], r() < .5 ? 'https://www.google.com/' : '', 'https','www.metabase.com','443', chemins[j], r() < .5 ? 'https' : '', r() < .5 ? 'www.google.com' : ''];
+    h += '<tr>' + v.map(c => `<td>${c}</td>`).join('') + '</tr>';
+  }
+  $('#apercu_table').innerHTML = h;
+})();
+// ---- schéma (positions de l'original × 2,15 ; colonnes x 1261 + k × 105,7 px du cadre)
+const TY = T.dag_types || {};
+const NOEUDS = [['SOURCE','events_raw',54],['SOURCE','users_db',171],['SOURCE','ext_api',274,1],['INGEST','queue_a',63],['INGEST','queue_b',104],
+  ['INGEST','stream_c',147],['INGEST','batch_d',189],['INGEST','webhook_e',274,1],['STAGING','stg_events',75],['STAGING','stg_users',116],
+  ['STAGING','stg_orders',158],['STAGING','stg_payments',200],['STAGING','stg_ext_attrs',243,1],['INTERMEDIATE','int_sessions',96],
+  ['INTERMEDIATE','int_clicks',137],['INTERMEDIATE','int_users_clean',181],['INTERMEDIATE','int_orders',224,1],['MART','mart_engagement',96],
+  ['MART','mart_users',137],['MART','mart_churn',268,1],['OUTPUT','warehouse',96,0,1],['OUTPUT','dashboard',137,0,1],['OUTPUT','reporting',224,1]];
+const COLS = ['SOURCE','INGEST','STAGING','INTERMEDIATE','MART','OUTPUT'];
+const LIENS = [['events_raw','queue_a'],['events_raw','queue_b'],['queue_a','stg_events'],['queue_b','stg_users'],['users_db','stream_c'],['users_db','batch_d'],
+  ['stream_c','stg_orders'],['batch_d','stg_payments'],['stg_events','int_sessions'],['stg_events','int_clicks'],['stg_users','int_sessions'],
+  ['stg_orders','int_clicks'],['stg_orders','int_users_clean'],['stg_payments','int_users_clean'],['int_sessions','mart_engagement'],
+  ['mart_engagement','warehouse'],['int_clicks','mart_users'],['mart_users','dashboard'],
+  ['ext_api','webhook_e',1],['webhook_e','stg_ext_attrs',1],['stg_ext_attrs','int_orders',1],['stg_payments','int_orders',1],['int_orders','mart_churn',1],['mart_churn','reporting',1]];
+const POS = {};
+(function () {
+  const X0 = 52, PAS = 218, Y0 = 118, KY = 2.38;
+  let html = '';
+  for (const [col, nom, y, est, sortie] of NOEUDS) {
+    const k = COLS.indexOf(col), x = X0 + k * PAS, yy = Y0 + (y - 54) * KY;
+    POS[nom] = [x, yy, k];
+    html += `<div class="noeud${est ? ' estompe' : ''}${sortie ? ' sortie' : ''}" data-col="${k}" style="left:${x}px;top:${yy}px"><div class="type">${TY[col] || col}</div><div class="nom">${nom}</div></div>`;
+  }
+  $('#dag_noeuds').innerHTML = html;
+  let s = '<defs><marker id="pt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#B9C3C9"/></marker></defs>';
+  for (const [a, b, p] of LIENS) {
+    const [x1, y1, k] = POS[a], [x2, y2] = POS[b];
+    const xa = x1 + 170, ya = y1 + 29, xb = x2 - 2, yb = y2 + 29, m = (xa + xb) / 2;
+    s += `<path class="lien${p ? ' pointille' : ''}" data-col="${k}" marker-end="url(#pt)" d="M${xa} ${ya} C${m} ${ya} ${m} ${yb} ${xb} ${yb}"/>`;
+  }
+  $('#dag_liens').innerHTML = s;
+})();
+$('#st_items').innerHTML = (T.studio_items || []).map(t => `<span class="puce">${t}</span>`).join('');
+// ---- code Python (illustration ; commentaires en français)
+const PY = [
+  ['<span class="kw">import</span> pandas <span class="kw">as</span> pd'],
+  [''],
+  ['<span class="kw">def</span> <span class="fn">transform</span>(accounts, invoices, events):'],
+  ['    <span class="com"># paiements et activité de chaque compte</span>'],
+  ['    paiements = invoices.groupby(<span class="str">"account_id"</span>)[<span class="str">"payment"</span>].sum()'],
+  ['    activite = events.groupby(<span class="str">"account_id"</span>)[<span class="str">"event"</span>].count()'],
+  [''],
+  ['    df = accounts.set_index(<span class="str">"id"</span>)'],
+  ['    df[<span class="str">"total_paye"</span>] = paiements'],
+  ['    df[<span class="str">"nb_evenements"</span>] = activite'],
+  ['    <span class="com"># score de santé de 0 à 100</span>'],
+  ['    df[<span class="str">"score_sante"</span>] = (df[<span class="str">"total_paye"</span>].rank(pct=<span class="kw">True</span>) * 50'],
+  ['                         + df[<span class="str">"nb_evenements"</span>].rank(pct=<span class="kw">True</span>) * 50)'],
+  [''],
+  ['    <span class="kw">return</span> df.reset_index()'],
+];
+$('#py_lignes').innerHTML = PY.map((l, i) => `<div class="ligne cachee"><span class="n">${i + 1}</span>${l[0]}</div>`).join('');
+// ---- SQL écrit par « Metabot » (illustration)
+const SQL1 = ['<span class="kw">SELECT</span>', '  a.id,', '  a.email,', '  a.plan,', '  <span class="fn">MAX</span>(e.timestamp) <span class="kw">AS</span> last_active_at',
+  '<span class="kw">FROM</span>', '  accounts <span class="kw">AS</span> a', '  <span class="kw">LEFT JOIN</span> analytic_events <span class="kw">AS</span> e',
+  '    <span class="kw">ON</span> e.account_id = a.id', '<span class="kw">GROUP BY</span>', '  a.id, a.email, a.plan'];
+const WHERE = ['<span class="kw">WHERE</span>', '  a.legacy_plan = <span class="kw">FALSE</span>'];
+function lignesMB(n, ajout, avecWhere, whereAjout) {
+  let l = SQL1.slice(0, n).map(x => [x, ajout]);
+  if (avecWhere) l = [...l.slice(0, 9), ...WHERE.map(x => [x, whereAjout]), ...l.slice(9)];
+  $('#mb_lignes').innerHTML = l.map(([x, a], i) => `<div class="ligne${a ? ' ajout' : ''}"><span class="n">${i + 1}</span>${x}</div>`).join('')
+    || '<div class="ligne"><span class="n">1</span><span class="com">SELECT * FROM table_name</span></div>';
+}
+lignesMB(0);
+// ---- pilotage
+let minuteurs = [];
+const plus_tard = (ms, f) => { if (DEBUG) f(); else minuteurs.push(setTimeout(f, ms)); };
+function montrer(id) { document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === id)); }
+function taper(el, texte, ms) {
+  el.classList.add('actif');
+  if (DEBUG) { el.textContent = texte; return; }
+  const n = texte.length, t0 = performance.now();
+  const f = () => { const k = Math.min(n, Math.round((performance.now() - t0) / ms * n)); el.textContent = texte.slice(0, k); if (k < n) requestAnimationFrame(f); };
+  f();
+}
+function bulle(cls, texte, flux) {
+  const b = document.createElement('div'); b.className = 'bulle ' + cls; $('#mb_fil').appendChild(b);
+  requestAnimationFrame(() => b.classList.add('on'));
+  if (flux && !DEBUG) { const mots = texte.split(' '); let k = 0; const it = setInterval(() => { b.textContent = mots.slice(0, ++k).join(' '); if (k >= mots.length) clearInterval(it); }, 70); minuteurs.push(it); }
+  else b.textContent = texte;
+}
+const ETAPES = {
+  titre() { montrer('titre'); },
+  brut() {
+    montrer('brut'); const d = $('#liste_defil');
+    d.style.transition = 'none'; d.style.transform = 'translateY(0)';
+    const fin = -(d.scrollHeight - 530);
+    requestAnimationFrame(() => requestAnimationFrame(() => { d.style.transition = DEBUG ? 'none' : 'transform 7.5s cubic-bezier(.45,.05,.75,.95)'; d.style.transform = `translateY(${DEBUG ? fin / 2 : fin}px)`; }));
+  },
+  apercu() {
+    $('#apercu_bloc').style.opacity = 1; const t = $('#apercu_table');
+    t.style.transition = 'none'; t.style.transform = 'translateX(0)';
+    const fin = -(t.scrollWidth - 560);
+    requestAnimationFrame(() => requestAnimationFrame(() => { t.style.transition = DEBUG ? 'none' : 'transform 4.6s cubic-bezier(.4,0,.7,1)'; t.style.transform = `translateX(${DEBUG ? fin / 2 : fin}px)`; }));
+  },
+  vide() { montrer(''); },
+  dag() {
+    montrer('dag'); const g = $('#dag');
+    document.querySelectorAll('#dag .noeud, #dag .lien').forEach(e => { e.style.transitionDelay = DEBUG ? '0s' : (e.dataset.col * 0.09) + 's'; });
+    requestAnimationFrame(() => requestAnimationFrame(() => g.classList.remove('dagcache')));
+  },
+  metabase() { montrer('metabase'); },
+  sqlpython() { montrer('sqlpython'); },
+  python() { montrer('python'); },
+  python_code() { document.querySelectorAll('#py_lignes .ligne').forEach((l, i) => plus_tard(i * 28, () => l.classList.remove('cachee'))); },
+  python_fleche() { $('#py_fleche').style.opacity = 1; const t = $('#py_trait'); t.style.transition = DEBUG ? 'none' : 'stroke-dashoffset .6s ease'; t.style.strokeDashoffset = 0; },
+  python_table() { const t = $('#py_table'); t.style.opacity = 1; t.style.transform = 'none'; },
+  aide() { montrer('aide'); },
+  metabot() { montrer('metabot'); },
+  mb_ouvrir() { $('#mb_chat').classList.add('on'); $('#mb_saisie').textContent = T.metabot_saisie || ''; },
+  mb_taper1() { taper($('#mb_saisie'), T.metabot_msg1 || '', 1000); },
+  mb_envoyer1() { $('#mb_saisie').classList.remove('actif'); $('#mb_saisie').textContent = T.metabot_saisie || ''; bulle('moi', T.metabot_msg1 || ''); },
+  mb_reponse1() {
+    bulle('bot', T.metabot_rep1 || '', true);
+    SQL1.forEach((_, i) => plus_tard(500 + i * 170, () => lignesMB(i + 1, true)));
+    plus_tard(500 + SQL1.length * 170, () => $('#mb_valider').classList.add('on'));
+  },
+  mb_accepter1() { const ok = $('#mb_valider .ok'); ok.classList.add('appui'); plus_tard(180, () => { ok.classList.remove('appui'); $('#mb_valider').classList.remove('on'); lignesMB(SQL1.length, false); }); },
+  mb_taper2() { taper($('#mb_saisie'), T.metabot_msg2 || '', 550); },
+  mb_envoyer2() { $('#mb_saisie').classList.remove('actif'); $('#mb_saisie').textContent = T.metabot_saisie || ''; bulle('moi', T.metabot_msg2 || ''); },
+  mb_reponse2() { bulle('bot', T.metabot_rep2 || '', true); plus_tard(600, () => { lignesMB(SQL1.length, false, true, true); $('#mb_valider').classList.add('on'); }); },
+  mb_accepter2() { const ok = $('#mb_valider .ok'); ok.classList.add('appui'); plus_tard(180, () => { ok.classList.remove('appui'); $('#mb_valider').classList.remove('on'); lignesMB(SQL1.length, false, true, false); }); },
+  studio() { montrer('studio'); },
+  plus() { montrer('plus'); },
+  fin() { montrer('fin'); plus_tard(50, () => $('#fin_ciel').classList.add('grandit')); },
+};
+window.etape = (n) => { if (!ETAPES[n]) throw new Error('étape inconnue ' + n); ETAPES[n](); };
+window.animPrete = () => document.fonts.status === 'loaded';
+</script>
+</body>
+</html>

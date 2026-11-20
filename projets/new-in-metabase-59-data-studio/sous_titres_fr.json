@@ -1,0 +1,375 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »). Une réplique longue est répartie sur plusieurs sous-titres, au prorata des caractères. Doublage diffusé sans sous-titres incrustés : fichier fourni pour le .srt.",
+ "sous_titres": [
+  [
+   1.02,
+   6.96,
+   "Chez Metabase, nous sommes ravis de vous\\Nprésenter le « Studio de données »."
+  ],
+  [
+   7.28,
+   11.2,
+   "On nous le dit souvent :\\Nquand votre Metabase grandit,"
+  ],
+  [
+   11.2,
+   15.98,
+   "tout devient plus dur à gérer, même\\Nles questions simples, comme :"
+  ],
+  [
+   16.08,
+   19.06,
+   "laquelle de ces 200 tables utiliser ?"
+  ],
+  [
+   19.16,
+   21.45,
+   "Pourquoi ce graphique est cassé ?"
+  ],
+  [
+   21.55,
+   23.8,
+   "Ou d'où vient ce chiffre ?"
+  ],
+  [
+   23.9,
+   27.02,
+   "Notre réponse : le « Studio de données »."
+  ],
+  [
+   27.02,
+   31.96,
+   "Des outils pour gérer votre\\Nplateforme de données, dans Metabase."
+  ],
+  [
+   32.06,
+   36.86,
+   "Le « Studio de données » a plusieurs\\Nbriques : en voici un aperçu."
+  ],
+  [
+   36.96,
+   38.76,
+   "Place aux transformations."
+  ],
+  [
+   38.86,
+   43.58,
+   "Le principe : du code SQL ou\\NPython qui transforme vos données."
+  ],
+  [
+   43.68,
+   47.61,
+   "Par exemple, nettoyer des\\Ncolonnes, faire une jointure…"
+  ],
+  [
+   47.61,
+   53.54,
+   "Metabase écrit le résultat de la requête\\Ndans votre base, comme une nouvelle table."
+  ],
+  [
+   53.64,
+   56.22,
+   "Si j'exécute cette transformation,"
+  ],
+  [
+   56.22,
+   61.24,
+   "elle crée une vraie nouvelle table,\\Navec les données transformées,"
+  ],
+  [
+   61.34,
+   66.68,
+   "utilisable dans le « Constructeur de requêtes »,\\Ncomme toute autre table."
+  ],
+  [
+   66.78,
+   71.03,
+   "Et Metabase peut le faire\\Nselon une planification."
+  ],
+  [
+   71.2,
+   75.24,
+   "Par exemple « tous les jours »\\Nà minuit : lire la source,"
+  ],
+  [
+   75.24,
+   79.0,
+   "la transformer, et écrire\\Nle résultat dans une table."
+  ],
+  [
+   79.1,
+   84.13,
+   "Et bien sûr, ces tables peuvent\\Nservir à d'autres transformations,"
+  ],
+  [
+   84.13,
+   86.34,
+   "comme « Comptes - enrichis »."
+  ],
+  [
+   86.44,
+   90.69,
+   "Autrement dit, tout votre\\Npipeline de transformation"
+  ],
+  [
+   90.69,
+   94.69,
+   "des données peut vivre\\Ndirectement dans Metabase,"
+  ],
+  [
+   95.36,
+   98.92,
+   "au lieu d'être éparpillé\\Nentre outils d'ingestion,"
+  ],
+  [
+   98.92,
+   101.34,
+   "de modélisation, et scripts épars."
+  ],
+  [
+   101.44,
+   104.9,
+   "Eh oui : du Python aussi, avec Metabase Pro."
+  ],
+  [
+   105.0,
+   110.1,
+   "Sans Pro, le « Constructeur de requêtes »\\Npermet d'en créer sans code."
+  ],
+  [
+   110.2,
+   113.49,
+   "« Données connectées »\\Nliste toutes vos tables,"
+  ],
+  [
+   113.49,
+   118.32,
+   "y compris celles des transformations,\\Net vous les préparez pour tous."
+  ],
+  [
+   118.42,
+   123.84,
+   "Vous réglez propriétaire, visibilité et\\Nmétadonnées, comme la mise en forme."
+  ],
+  [
+   123.94,
+   127.94,
+   "Mais le plus intéressant :\\Nles segments et les mesures."
+  ],
+  [
+   128.04,
+   131.04,
+   "Un segment, c'est un filtre enregistré."
+  ],
+  [
+   131.14,
+   136.7,
+   "Quand vous dites « Utilisateurs actifs »,\\Ntout le monde sait-il de quoi on parle ?"
+  ],
+  [
+   136.8,
+   139.76,
+   "Actif, c'est quoi ? Et un utilisateur ?"
+  ],
+  [
+   139.86,
+   144.38,
+   "Vous fixez cette définition\\Ndans un segment de la table."
+  ],
+  [
+   144.48,
+   147.65,
+   "Une mesure, c'est une\\Nagrégation enregistrée."
+  ],
+  [
+   147.75,
+   152.8,
+   "Vous définissez le calcul du chiffre\\Nd'affaires ou de la « LTV » :"
+  ],
+  [
+   152.8,
+   155.56,
+   "ce sont les définitions officielles,"
+  ],
+  [
+   155.66,
+   160.84,
+   "plutôt que chacun écrive sa version\\Nou sollicite l'équipe data."
+  ],
+  [
+   160.94,
+   165.19,
+   "On les retrouve dans le\\Nconstructeur de requêtes :"
+  ],
+  [
+   165.4,
+   170.65,
+   "le segment, comme filtre, et la\\Nmesure, dans le groupe « Mesures »."
+  ],
+  [
+   172.2,
+   178.41,
+   "Une fois vos tables fiables et préparées,\\Net vos segments et mesures définis,"
+  ],
+  [
+   178.41,
+   182.52,
+   "il reste à montrer à tous\\Nquelles données utiliser."
+  ],
+  [
+   182.68,
+   185.22,
+   "C'est le rôle de la bibliothèque."
+  ],
+  [
+   185.32,
+   189.6,
+   "Avec Metabase Pro, vous y\\Npubliez vos tables propres,"
+  ],
+  [
+   189.6,
+   193.15,
+   "ainsi que des métriques et des extraits SQL,"
+  ],
+  [
+   193.15,
+   197.18,
+   "pour former un contenu\\Nsoigné, de haute fiabilité."
+  ],
+  [
+   197.6,
+   201.86,
+   "Elles ressortent alors dans la\\Nnavigation et la recherche."
+  ],
+  [
+   201.96,
+   206.31,
+   "Et quand on crée une question,\\Nelles passent en premier."
+  ],
+  [
+   206.31,
+   209.03,
+   "Je prends ici « Comptes enrichis »."
+  ],
+  [
+   209.13,
+   214.53,
+   "Au lieu de parcourir 200 tables brutes\\Nen se demandant laquelle prendre,"
+  ],
+  [
+   214.53,
+   219.7,
+   "chacun voit les tables officielles\\Net fiables que vous avez publiées."
+  ],
+  [
+   219.8,
+   223.24,
+   "Et la bibliothèque se versionne avec Git."
+  ],
+  [
+   223.34,
+   224.74,
+   "Et voici l'essentiel."
+  ],
+  [
+   224.84,
+   230.29,
+   "Comme vos transformations de données\\Net vos questions sont dans Metabase,"
+  ],
+  [
+   230.29,
+   235.36,
+   "on peut vous montrer la vue complète\\Ndes dépendances de vos données."
+  ],
+  [
+   235.46,
+   238.04,
+   "D'où le « Graphe de dépendances »."
+  ],
+  [
+   238.14,
+   241.82,
+   "Avec Metabase Pro, je choisis\\Nun tableau de bord et"
+  ],
+  [
+   241.82,
+   245.56,
+   "je vois d'où vient chaque\\Nchiffre : quelle question,"
+  ],
+  [
+   245.56,
+   248.59,
+   "quel segment, quelle mesure, quelle table,"
+  ],
+  [
+   248.59,
+   251.98,
+   "et quelles transformations\\Nont créé ces tables."
+  ],
+  [
+   252.08,
+   256.52,
+   "Vous voyez toute la lignée,\\Ntransformations comprises,"
+  ],
+  [
+   256.52,
+   259.56,
+   "et vérifiez d'où vient chaque donnée."
+  ],
+  [
+   259.94,
+   261.92,
+   "Et l'inverse marche aussi."
+  ],
+  [
+   262.02,
+   265.84,
+   "Vous voyez les entités qui\\Ndépendent d'une source."
+  ],
+  [
+   265.94,
+   272.65,
+   "Par exemple, si je dois modifier une table,\\Nje sais exactement ce qui sera touché."
+  ],
+  [
+   274.4,
+   279.44,
+   "Si quelque chose casse, le diagnostic\\Ndes dépendances le signale."
+  ],
+  [
+   279.54,
+   284.44,
+   "Une colonne a été renommée, et\\Nla requête ne fonctionne plus."
+  ],
+  [
+   284.54,
+   291.09,
+   "Vous voyez ce qui est cassé, quelle est\\Nl'erreur, et quelles questions corriger."
+  ],
+  [
+   291.44,
+   294.98,
+   "Voilà l'idée : tout réunir dans Metabase."
+  ],
+  [
+   295.08,
+   297.76,
+   "Vos transformations, vos définitions,"
+  ],
+  [
+   297.76,
+   301.3,
+   "segments et mesures, vos\\Nquestions et graphiques."
+  ],
+  [
+   301.4,
+   307.46,
+   "Vous voyez toute la lignée de vos données,\\Nvous vérifiez et suivez chaque étape,"
+  ],
+  [
+   307.56,
+   311.27,
+   "et vous publiez le contenu\\Nde confiance pour tous."
+  ]
+ ]
+}
