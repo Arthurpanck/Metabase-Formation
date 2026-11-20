@@ -1981,3 +1981,46 @@ ElevenLabs : 38 répliques en une prise, aucune régénération (une réplique c
 
 ### Reste imparfait
 Pas de bulle face cam (voulu) ; série « Il y a 1 an » violette au lieu de rose dans la question construite (couleur automatique 0.65) ; axe Y jamais séparé, l'interrupteur ne change rien à l'image ; janvier-mars 2026 sans barre « Il y a 1 an » ; carte de tendance « avr. 2029 vs avr. 2028 » (dates futures de la base d'exemple) ; montants au format anglais (« 11,094.7 ») ; « Orders » / « Created At » dits « table des commandes » / « date de création » (noms anglais à l'écran) ; pas d'onglet « récents » dans le sélecteur de données ; la question ouverte depuis le tableau de bord n'a pas de flèche de retour (ouverte par `goto`).
+## 50. « New in Metabase 59: Boxplot charts » (052, 1 min 19) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Les boîtes à moustaches - FR (doublage Clémence).mp4`, 79,0 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce, ni de **nouvelle version** (« Box plots are now in Metabase » → « Voici les boîtes à moustaches dans Metabase », « a new option for box plots » → « “Visualisation” propose la “Boîte à moustaches” ») ; le seul motion design de l'original, la **carte de fin**, est refait en français **avec son animation** (voile clair qui descend, paysage, emplacements et titre en fondu), « Subscribe » effacé, emplacements vides illustrés (logo de points, capture réelle de la démo FR).
+
+L'original : fenêtre Metabase sur fond bleu, bulle face cam ; question ad hoc « Sum of Price by Category and Price » déjà en Box Plot : survol de la boîte Gizmo (infobulle quartiles), « Editor » (une métrique, deux dimensions, Price « Unbinned »), « Visualize », « Visualization » (vignette Box Plot), roue de la vignette → « Box Plot options » → « Display » → « Show values on data points ». Un seul zoom ×1,481 à panoramiques (18,97-35,3).
+
+### Temps par phase (horloge murale, 20/11/2026, départ 14:05 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (050 et 051 en cours dans d'autres sessions, une session parallèle interrompue sans travail), lecture des consignes, vidéo par Git LFS, dossier, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min 22 | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, faux) → 1 zoom ×1,481 remesuré par SIFT avec ses panoramiques, 15 phrases, actions à 4-20 i/s, infobulle relevée, carte de fin décrite image par image | **Analyse** (Sonnet 5.5, `medium`) | 10 min 28 | 0:12 |
+| En parallèle : Metabase 0.65.6.2 (image en cache), configuration FR, glossaire, `preparer_donnees.py` (Price en devise), 3 explorations (boîte à moustaches, réglages, sélecteur), carte de fin reprise de 046, instantané | principal | ~10 min | — |
+| Scénario : 3 essais `--debug` (1 sélecteur ambigu), TERMINÉ ×2 | principal | 2 min 27 | 0:14 |
+| Traduction voyante : 17 répliques + 17 sous-titres, 0 bloquant ; relecture : passage 53-61 s recalé sur l'original (moustaches dites dès 54 s), « Essayez-les » | **Traducteur voyant** (Opus 5.5, `high`) + principal | 4 min 05 + 40 s | 0:19 |
+| En parallèle : prise 1 (1 min 15, retard max 0,9 s), carte de fin en calques animés, `revelation: "haut_bas"` (composer.py), zoom à étapes | principal | ~6 min | — |
+| Voix : test sur la réplique 1, 16 autres en une passe, assemblage (décalage max 0,10 s), transcription `medium`, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 39 | 0:23 |
+| En parallèle : rendus d'essai du zoom (15-41 s) et de la fin (68-79 s) comparés image par image → bande de fond au zoom de l'éditeur, point fixe explicite | principal | 3 min | — |
+| Rendu complet avec voix (2 min 36) | principal | 3 min | **0:27 (première version livrable)** |
+| Contrôle qualité : 10 effets mesurés dans les deux vidéos (tous à 0,1 s), zoom à 7 instants, artefacts, voix `medium` + `large-v3` | **QA** (Opus 5.5, `high`) | 5 min 02 | 0:32 |
+| Corrections QA : approche de la boîte Gizmo hors de la moustache (infobulle 1,25 s trop tôt), sortie de l'infobulle, étape 3 du zoom avancée à 27,45, `zoom_courbe: "sortie"`, voile de fin plus lent ; prise 2, 3 ancres décalées de +0,25 s, rendu final (2 min 32), contrôle par paires d'images | principal | 7 min | 0:39 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v44, fusion de `main`, commit, push sur la branche puis sur `main` | principal | ~6 min | **≈ 45 min** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : vidéo courte, une seule question.
+
+Tokens des sous-agents : Analyse 251 k ; Traducteur 132 k ; Voix 93 k ; QA 157 k.
+ElevenLabs : 17 répliques en une prise, aucune régénération ; compteur **69 256 → 69 651 (+395)** sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **Fonction 0.59 présente telle quelle en 0.65 FR** : même question ad hoc (URL encodée, `display: "boxplot"`), mêmes boîtes et même valeur aberrante, **infobulle identique au centime** (Moustache supérieure 147,91 … Moustache inférieure 15,69), même panneau « Options Boîte à moustaches » et mêmes médianes affichées. Un seul réglage de données : Price en devise (`semantic_type: type/Currency`) pour retrouver « $180.00 ».
+- **Barre de navigation masquée** (`[data-testid="app-bar"]`, CSSOM) : la fenêtre de l'original n'en a pas ; le cadrage FR se superpose presque à l'original, zooms compris.
+- **Échelle de l'interface** prise sur la largeur du volet de réglages (416 px dans l'original pour 400 px CSS) plutôt que sur un bouton (libellés FR plus longs) : viewport 1510×803.
+- **Carte de fin animée comme l'original**, en calques (`fin_uni`, `fin_fond`, `fin_elements`, `fin_titre`) et une option générique de `composer.py` (`revelation: "haut_bas"`, voile qui descend avec bord adouci) : rien d'autre à coder.
+- Rendus d'essai du zoom et de la fin **pendant** la génération de la voix : la bande de fond du zoom de l'éditeur a été corrigée avant le premier rendu complet.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v44 »)
+1. Infobulle de boîte à moustaches dès que le curseur touche la boîte **ou sa moustache** (1,25 s trop tôt) → approche à côté de la boîte.
+2. Point fixe « auto » près du bord gauche : bande de fond de 60 px (marge `zoom_auto_marge`) alors que l'original n'en montre pas → point fixe explicite qui met le bord de la fenêtre juste hors champ.
+3. Transition de fin en voile descendant → `revelation: "haut_bas"`.
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; titre d'axe « Somme de Price » (l'original : « Price ») et noms de colonnes anglais ; « Masquer les libellés qui se chevauchent » activé par défaut en 0.65 (désactivé dans l'original) ; la synthèse prononce « quartiles » [kaʁtil] (prononciation admise ; Whisper entend « cartilles ») ; curseur flèche (et non main) sur les boutons radio de l'onglet « Affichage » (0.65) ; vignette de la carte de fin avec le curseur visible.
