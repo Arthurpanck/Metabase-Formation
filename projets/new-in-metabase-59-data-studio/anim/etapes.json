@@ -1,0 +1,408 @@
+[
+ {
+  "t": 0.0,
+  "nom": "intro",
+  "note": "Carte de titre « Studio de données » (face cam de l'original, phrase 0)",
+  "debut_scene": true
+ },
+ {
+  "t": 7.3,
+  "nom": "intro_tables",
+  "note": "« So we kept hearing from teams » : le titre s'efface, premières tables"
+ },
+ {
+  "t": 9.3,
+  "nom": "intro_croissance",
+  "note": "« as your Metabase grows » : la grille atteint 200 tables"
+ },
+ {
+  "t": 16.1,
+  "nom": "q_tables",
+  "note": "« which one of these 200 tables… »"
+ },
+ {
+  "t": 16.37,
+  "nom": "cap_a",
+  "note": "Incrustation A (sélecteur de données, recherche « compte ») + 4 tables surlignées"
+ },
+ {
+  "t": 19.2,
+  "nom": "q_graphique",
+  "note": "« Or why is this chart broken? »"
+ },
+ {
+  "t": 20.27,
+  "nom": "cap_b",
+  "note": "Incrustation B (question 40 en erreur)"
+ },
+ {
+  "t": 21.4,
+  "nom": "q_chiffre",
+  "note": "« Or where did this number even come from? »"
+ },
+ {
+  "t": 23.9,
+  "nom": "reponse",
+  "note": "« So we built Data Studio… » : coupe (A et B disparaissent), titre Studio de données"
+ },
+ {
+  "t": 26.3,
+  "nom": "reponse_outils",
+  "note": "« It's a set of tools to manage your data platform »"
+ },
+ {
+  "t": 27.1,
+  "nom": "brique_transformations",
+  "note": "brique 1"
+ },
+ {
+  "t": 28.0,
+  "nom": "brique_donnees",
+  "note": "brique 2"
+ },
+ {
+  "t": 28.8,
+  "nom": "brique_bibliotheque",
+  "note": "brique 3"
+ },
+ {
+  "t": 29.8,
+  "nom": "brique_graphe",
+  "note": "brique 4 ; interface à 32,5"
+ },
+ {
+  "t": 36.7,
+  "nom": "titre_transformations",
+  "note": "Carte de titre (coupe franche, sans animation) jusqu'à 39,5",
+  "debut_scene": true
+ },
+ {
+  "t": 39.5,
+  "nom": "code",
+  "note": "SQL ou Python : deux pastilles de code",
+  "debut_scene": true
+ },
+ {
+  "t": 40.9,
+  "nom": "code_table",
+  "note": "« …code that transforms your data » : les pastilles deviennent une table ; interface à 42,23"
+ },
+ {
+  "t": 87.17,
+  "nom": "pipeline",
+  "note": "Pipeline dans Metabase : titre + cadre",
+  "debut_scene": true
+ },
+ {
+  "t": 88.3,
+  "nom": "pipe_sources",
+  "note": "« your entire data »"
+ },
+ {
+  "t": 89.6,
+  "nom": "pipe_transformations",
+  "note": "« transformation »"
+ },
+ {
+  "t": 90.3,
+  "nom": "pipe_tables",
+  "note": "« pipeline »"
+ },
+ {
+  "t": 91.4,
+  "nom": "pipe_questions",
+  "note": "« can now live right in Metabase »"
+ },
+ {
+  "t": 92.43,
+  "nom": "cap_c",
+  "note": "Incrustation C (liste des transformations avec la barre latérale)"
+ },
+ {
+  "t": 95.43,
+  "nom": "cap_c_fin",
+  "note": "fin de C"
+ },
+ {
+  "t": 96.4,
+  "nom": "epars_ingestion",
+  "note": "« scattered across various ingestion »"
+ },
+ {
+  "t": 98.1,
+  "nom": "epars_modelisation",
+  "note": "« modeling tools »"
+ },
+ {
+  "t": 99.3,
+  "nom": "epars_scripts",
+  "note": "« and random scripts »"
+ },
+ {
+  "t": 100.1,
+  "nom": "pipe_converge",
+  "note": "les outils épars convergent vers Transformations"
+ },
+ {
+  "t": 101.4,
+  "nom": "pipe_python",
+  "note": "« And yes, you heard it right » : pastille Python + « avec Metabase Pro » ; interface à 103,9"
+ },
+ {
+  "t": 109.6,
+  "nom": "titre_donnees",
+  "note": "Carte de titre jusqu'à 111,07",
+  "debut_scene": true
+ },
+ {
+  "t": 131.0,
+  "nom": "actifs",
+  "note": "« When you say active users »",
+  "debut_scene": true
+ },
+ {
+  "t": 131.7,
+  "nom": "actifs_foule",
+  "note": "les personnes de l'organisation"
+ },
+ {
+  "t": 133.2,
+  "nom": "actifs_doute",
+  "note": "« does everyone in your org actually know… »"
+ },
+ {
+  "t": 136.8,
+  "nom": "actifs_quoi",
+  "note": "« What's active? »"
+ },
+ {
+  "t": 137.9,
+  "nom": "actifs_qui",
+  "note": "« What counts as a user? » ; interface à 139,5"
+ },
+ {
+  "t": 172.2,
+  "nom": "confiance",
+  "note": "« Once you trust the tables » : tables préparées",
+  "debut_scene": true
+ },
+ {
+  "t": 175.6,
+  "nom": "conf_definitions",
+  "note": "« maybe define segments and measures »"
+ },
+ {
+  "t": 177.5,
+  "nom": "conf_partager",
+  "note": "« it's time to let people know… »"
+ },
+ {
+  "t": 182.7,
+  "nom": "conf_bibliotheque",
+  "note": "« And that's what the library is for » : la bibliothèque s'allume"
+ },
+ {
+  "t": 183.03,
+  "nom": "titre_bibliotheque",
+  "note": "Carte de titre jusqu'à 184,83",
+  "debut_scene": true
+ },
+ {
+  "t": 209.13,
+  "nom": "biblio",
+  "note": "« scrolling through 200 raw tables »",
+  "debut_scene": true
+ },
+ {
+  "t": 209.5,
+  "nom": "biblio_defile",
+  "note": "la liste défile"
+ },
+ {
+  "t": 214.2,
+  "nom": "biblio_bib",
+  "note": "« people can see the official… »"
+ },
+ {
+  "t": 216.4,
+  "nom": "biblio_publiees",
+  "note": "« clean tables that you've chosen to publish »"
+ },
+ {
+  "t": 219.8,
+  "nom": "biblio_git",
+  "note": "« version control your library with Git Sync »"
+ },
+ {
+  "t": 223.3,
+  "nom": "essentiel",
+  "note": "« And here's the key part »",
+  "debut_scene": true
+ },
+ {
+  "t": 224.8,
+  "nom": "ess_transformations",
+  "note": "« Because all your data transformations… »"
+ },
+ {
+  "t": 225.4,
+  "nom": "cap_d",
+  "note": "Incrustation D (liste des transformations)"
+ },
+ {
+  "t": 228.8,
+  "nom": "ess_questions",
+  "note": "« and your questions are in Metabase »"
+ },
+ {
+  "t": 229.47,
+  "nom": "cap_e",
+  "note": "Incrustation E (éditeur de requête, Comptes enrichis)"
+ },
+ {
+  "t": 232.1,
+  "nom": "ess_vue",
+  "note": "fin de D et E ; « the complete picture of all dependencies »"
+ },
+ {
+  "t": 235.33,
+  "nom": "titre_graphe",
+  "note": "Carte de titre jusqu'à 237,27 (page Pro réelle de 237,27 à 240)",
+  "debut_scene": true
+ },
+ {
+  "t": 240.2,
+  "nom": "graphe",
+  "note": "Illustration du graphe : le tableau de bord seul",
+  "debut_scene": true
+ },
+ {
+  "t": 242.2,
+  "nom": "graphe_questions",
+  "note": "« each number on this dashboard » : questions"
+ },
+ {
+  "t": 245.0,
+  "nom": "graphe_definitions",
+  "note": "« which segment, which measure »"
+ },
+ {
+  "t": 246.6,
+  "nom": "graphe_comptes_enrichis",
+  "note": "« table is involved »"
+ },
+ {
+  "t": 248.8,
+  "nom": "graphe_transformations",
+  "note": "« which transformations were used »"
+ },
+ {
+  "t": 251.0,
+  "nom": "graphe_sources",
+  "note": "« to create those tables » : tables sources, vue d'ensemble"
+ },
+ {
+  "t": 252.1,
+  "nom": "graphe_ensemble",
+  "note": "« the complete lineage » : la vue d'ensemble pulse"
+ },
+ {
+  "t": 259.9,
+  "nom": "graphe_inverse",
+  "note": "« And the other way around » : centré sur Comptes enrichis"
+ },
+ {
+  "t": 262.5,
+  "nom": "graphe_dependants",
+  "note": "« which entities depend on any particular data source »"
+ },
+ {
+  "t": 268.6,
+  "nom": "graphe_panneau",
+  "note": "« make any changes to a table » : panneau des 4 questions"
+ },
+ {
+  "t": 274.4,
+  "nom": "diagnostic",
+  "note": "« And if something breaks »",
+  "debut_scene": true
+ },
+ {
+  "t": 276.8,
+  "nom": "diag_detail",
+  "note": "« it'll show up in dependency diagnostics »"
+ },
+ {
+  "t": 279.5,
+  "nom": "diag_renommee",
+  "note": "« Maybe a column got renamed »"
+ },
+ {
+  "t": 281.7,
+  "nom": "diag_casse",
+  "note": "« and now the query doesn't work »"
+ },
+ {
+  "t": 284.5,
+  "nom": "diag_questions",
+  "note": "« Here you can see what's broken »"
+ },
+ {
+  "t": 288.4,
+  "nom": "diag_corriger",
+  "note": "« which questions need to be fixed »"
+ },
+ {
+  "t": 292.23,
+  "nom": "conclusion",
+  "note": "« You can have everything in Metabase »",
+  "debut_scene": true
+ },
+ {
+  "t": 295.1,
+  "nom": "conc_transformations",
+  "note": "« Your transforms »"
+ },
+ {
+  "t": 296.6,
+  "nom": "conc_definitions",
+  "note": "« definitions, segments, and measures »"
+ },
+ {
+  "t": 299.3,
+  "nom": "conc_questions",
+  "note": "« your questions and charts »"
+ },
+ {
+  "t": 301.7,
+  "nom": "conc_lignee",
+  "note": "« the full lineage of your data »"
+ },
+ {
+  "t": 304.0,
+  "nom": "conc_suivi",
+  "note": "« verify and track… every step of the way »"
+ },
+ {
+  "t": 308.0,
+  "nom": "conc_publier",
+  "note": "« publish the content you trust »"
+ },
+ {
+  "t": 311.37,
+  "nom": "transition",
+  "note": "Rectangle bleu clair qui grandit sur fond noir (0,3 s)",
+  "debut_scene": true
+ },
+ {
+  "t": 311.7,
+  "nom": "fin",
+  "note": "Carte de fin : disque, vignettes, nuages qui dérivent",
+  "debut_scene": true
+ },
+ {
+  "t": 311.9,
+  "nom": "fin_ecriture",
+  "note": "« Merci d'avoir regardé ! » écrit lettre à lettre (≈ 1,1 s)"
+ }
+]

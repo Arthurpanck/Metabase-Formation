@@ -22,7 +22,10 @@ module.exports = (M) => {
   const grille = (t) => { const k = Math.ceil(t * 30 - 1e-6); return [(k - 1) / 30 + 0.004, k / 30 - 0.002]; };
   const dlg = () => P().getByRole('dialog').filter({ visible: true }).last();
   const menu = () => P().getByRole('menu').filter({ visible: true }).last();
-  const barre = (nom) => P().getByRole('link', { name: nom, exact: true }).filter({ visible: true }).first();
+  const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  /** lien par son texte (les href sont retirés par sansURL : un <a> sans href n'a plus le rôle « link ») */
+  const lien = (nom) => P().locator('a').filter({ hasText: nom instanceof RegExp ? nom : new RegExp('^\\s*' + esc(nom) + '\\s*$') }).filter({ visible: true }).first();
+  const barre = (nom) => lien(nom);
 
   /** fonctions d'IA de la 0.65 absentes de l'original (Metabot, Document, Exploration IA) : masquées */
   const sansIA = () => P().evaluate(() => {
@@ -41,16 +44,24 @@ module.exports = (M) => {
     };
     f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
   }).catch(() => {});
+  /** bulle d'URL de Chrome au survol des liens (absente de l'original) : href retirés, la navigation passe par le routeur */
+  const sansURL = () => P().evaluate(() => {
+    const f = () => document.querySelectorAll('a[href]').forEach(a => { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); });
+    f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+  }).catch(() => {});
   /** page Metabase prête (plus de « Chargement… ») */
   async function pret() {
     await P().waitForLoadState('domcontentloaded');
     await P().waitForFunction(() => !document.querySelector('[data-testid="loading-indicator"], .LoadingSpinner'), null, { timeout: 20000 }).catch(() => log('chargement long'));
-    await sansIA(); await traductions(); await sleep(400);
+    await sansIA(); await traductions(); await sansURL(); await sleep(400);
+    // barre latérale du Studio repliée d'elle-même à l'ouverture directe d'une table : dépliée (comme l'original)
+    const ouvrir = P().getByRole('button', { name: /^Ouvrir la barre latérale/ }).filter({ visible: true });
+    if (await ouvrir.count()) { await ouvrir.first().click(); await sleep(500); }
   }
   /** coupe franche vers une page : image figée entre les deux ancres pendant le chargement */
   async function coupe(t, url, attente) {
     const [a, b] = grille(t);
-    await at(a); anchor(a);
+    await at(a); anchor(a); await sleep(250);
     await P().goto(M.cfg.base + url);
     await pret();
     if (attente) await attente();
@@ -61,13 +72,12 @@ module.exports = (M) => {
   let animOuverte = false;
   async function ouvrirAnim(t) {
     const [a, b] = grille(t);
-    await at(a); anchor(a);
+    await at(a); anchor(a); await sleep(250);
     await P().goto(M.cfg.base + '/anim-fr/anim.html');
     await P().waitForFunction(() => !window.animPrete || window.animPrete(), null, { timeout: 15000 });
-    // état de la scène : toutes les étapes de début de scène jusqu'à t (une étape est idempotente)
+    // état de la scène reconstitué sans animation jusqu'à la dernière étape datée <= t
     const avant = ETAPES.filter(e => e.t <= t + 1e-3);
-    const debut = avant.map(e => !!e.debut_scene).lastIndexOf(true);
-    for (const e of avant.slice(Math.max(0, debut))) await P().evaluate(n => window.etape && window.etape(n), e.nom);
+    if (avant.length) await P().evaluate(n => window.etatJusqua ? window.etatJusqua(n) : window.etape(n, true), avant[avant.length - 1].nom);
     await moveTo(1500, 900, 0.05);
     await sleep(300);
     anchor(b); animOuverte = true;
@@ -96,7 +106,7 @@ module.exports = (M) => {
     log('table ' + nom + ' introuvable');
   }
   /** onglet de la page d'une transformation (liens Définition / Exécuter / Paramètres / Index sous le titre) */
-  const onglet = (nom) => P().locator('main a[href*="/data-studio/transforms/"]').filter({ hasText: new RegExp('^' + nom + '$') }).filter({ visible: true }).first();
+  const onglet = (nom) => P().locator('a[data-href*="/data-studio/transforms/"], a[href*="/data-studio/transforms/"]').filter({ hasText: new RegExp('^' + nom + '$') }).filter({ visible: true }).first();
   async function menuApps(t, dur = 0.6) {
     const bt = P().getByRole('button', { name: 'Paramètres', exact: true }).filter({ visible: true }).first();
     await clickAt(t, bt, { dur });
@@ -133,7 +143,8 @@ module.exports = (M) => {
     async studio() {
       const page = P();
       await coupe(32.47, '/', async () => {
-        await menuApps(32.47 + 0.15, 0.05);
+        const bt = page.getByRole('button', { name: 'Paramètres', exact: true }).filter({ visible: true }).first();
+        const p = await box(bt); await moveTo(p.x, p.y, 0.05); await bt.click();
         await menu().waitFor({ timeout: 8000 });
       });
       await shot('menu_apps');
@@ -191,7 +202,7 @@ module.exports = (M) => {
       await shot('parametres');
       const urlTransfo = new URL(page.url()).pathname.replace(/\/settings$/, '');
       // 60,75 : la table de sortie, ouverte dans l'app principale
-      await clickAt(60.75, page.getByRole('link', { name: /events_transformed/ }).filter({ visible: true }).first(), { dur: 0.6 });
+      await clickAt(60.75, lien(/events_transformed/), { dur: 0.6 });
       await page.waitForURL(/\/question/, { timeout: 15000 }); await pret();
       await page.getByTestId('cell-data').nth(10).waitFor({ timeout: 20000 }).catch(() => log('table non affichée'));
       anchor(61.3); await shot('table_sortie');
@@ -223,7 +234,7 @@ module.exports = (M) => {
       await hoverAt(74.2, null, { xy: { x: 700, y: 560 }, dur: 1.0 });
       await shot('tag_ok');
       // 80,8 : liste des transformations, puis la transformation enchaînée « Comptes - enrichis »
-      await clickAt(80.8, page.getByRole('link', { name: 'Transformations', exact: true }).filter({ visible: true }).first(), { dur: 1.2 });
+      await clickAt(80.8, lien('Transformations'), { dur: 1.2 });
       const ligne = page.getByRole('row').filter({ hasText: 'Comptes - enrichis' }).first();
       await ligne.waitFor({ timeout: 15000 }); await sleep(300); anchor(81.0); await shot('liste_transfos');
       await hoverAt(81.5, page.getByRole('row').filter({ hasText: "Entonnoir d'événements" }).first(), { dur: 0.4, ox: 0.15 });
@@ -333,7 +344,7 @@ module.exports = (M) => {
       await clickAt(141.6, carte(), { dur: 0.4, ox: 0.3 });
       await sleep(800); anchor(141.9); await shot('segment');
       await hoverAt(143.6, page.getByRole('button', { name: /Abonnement actif/ }).first(), { dur: 1.2, ox: 0.3 });
-      await clickAt(145.4, page.getByRole('link', { name: 'Comptes enrichis', exact: true }).filter({ visible: true }).first(), { dur: 0.9 });
+      await clickAt(145.4, lien('Comptes enrichis'), { dur: 0.9 });
       const mes = page.getByRole('tab', { name: 'Mesures' });
       await mes.waitFor(); anchor(145.9); await shot('retour_table');
       await clickAt(147.8, mes, { dur: 0.8 });
@@ -397,11 +408,11 @@ module.exports = (M) => {
       await hoverAt(192.5, null, { xy: { x: 1040, y: 330 }, dur: 2.0 });
       await hoverAt(195.5, null, { xy: { x: 1040, y: 420 }, dur: 1.5 });
       // 197,2 : app principale (accueil), parcourir les données
-      await coupe(197.2, '/', () => page.getByRole('link', { name: /Bases de données/ }).first().waitFor());
-      await hoverAt(198.8, page.getByRole('link', { name: /Bases de données/ }).first(), { dur: 1.0 });
-      await hoverAt(199.3, page.getByRole('link', { name: /Modèles/ }).first(), { dur: 0.4 });
-      await hoverAt(199.9, page.getByRole('link', { name: /Bases de données/ }).first(), { dur: 0.4 });
-      await clickAt(200.9, page.getByRole('link', { name: /Bases de données/ }).first(), { dur: 0.4 });
+      await coupe(197.2, '/', () => lien('Bases de données').waitFor());
+      await hoverAt(198.8, lien('Bases de données'), { dur: 1.0 });
+      await hoverAt(199.3, lien('Modèles'), { dur: 0.4 });
+      await hoverAt(199.9, lien('Bases de données'), { dur: 0.4 });
+      await clickAt(200.9, lien('Bases de données'), { dur: 0.4 });
       await sleep(800); anchor(201.4); await shot('bases');
       const nouv = page.getByRole('button', { name: 'Nouveau', exact: true }).filter({ visible: true }).first();
       await clickAt(203.0, nouv, { dur: 1.0 });
