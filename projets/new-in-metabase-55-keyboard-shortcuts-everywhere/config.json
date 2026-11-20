@@ -1,395 +1,132 @@
 {
- "titre": "New in Metabase 64: Transform indexes, lookback windows, and more",
- "source": "videos_en/059_Avance_New_in_Metabase_64_Transform_indexes_lookback_windows_and_more.mp4",
+ "titre": "New in Metabase 55: Keyboard shortcuts everywhere",
+ "source": "videos_en/074_Hors_glossaire_New_in_Metabase_55_Keyboard_shortcuts_everywhere.mp4",
  "base": "http://localhost:3000",
  "user": "demo@example.com",
  "password": "Demo-Pass-2026!",
  "locale": "fr-FR",
- "_viewport": "fenêtre de l'original [257,114,1406,864] (chrome macOS compris) ; échelle de l'interface 0,935 (barre latérale du Studio : 280 px dans l'original, 300 px CSS en 0.65 ; pas des entrées : 30 px contre 32) -> viewport 1504×924 CSS, capture 2400×1474 (dpr 1,5957) ; Xvfb 2400x1700",
+ "_viewport": "fenêtre de l'original [290,110,1340,860] (barre Chrome comprise, 80 px) ; échelle de l'interface 0,907 (barre latérale : 294 px dans l'original, 324 px CSS en 0.65) -> viewport 1477×948 CSS (la page FR couvre aussi la place de la barre Chrome), capture 2400×1540 (dpr 1,6249) ; Xvfb 2400x1700",
  "viewport": {
-  "w": 1504,
-  "h": 924
+  "w": 1477,
+  "h": 948
  },
- "dpr": 1.5957,
+ "dpr": 1.6249,
  "chrome_ui_px": 87,
- "theme": "dark",
- "color_scheme": "dark",
- "start": "/",
+ "start": "/dashboard/1",
  "utilisateur": {
   "prenom": "Admin",
   "nom": "Démo"
  },
  "montage": {
-  "duree": 150.3,
-  "fond": "#58A2DF",
-  "fenetre_largeur": 1406,
-  "fenetre_haut": 114,
+  "duree": 45.05,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1340,
+  "fenetre_haut": 110,
   "zoom_point_fixe": true,
   "ecart_ancres_min": 0.02,
   "fondu_fin": [
-   151,
-   152
-  ],
-  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, cx CSS | auto, cy, facteur(, étapes [[de, à, cx|auto, cy, f], ...])] ; instants, facteur ×1,6 et glissements (phases) de l'original (storyboard.zooms_detail, SIFT) ; points fixes = curseur FR (auto)",
-  "zooms": [
-   [
-    14.08,
-    15.1,
-    16.47,
-    17.4,
-    "auto",
-    null,
-    1.6
-   ],
-   [
-    17.44,
-    18.4,
-    24.85,
-    25.6,
-    "auto",
-    null,
-    1.6,
-    [
-     [
-      17.44,
-      21.95,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      22.9,
-      23.55,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      24.4,
-      25.6,
-      "auto",
-      null,
-      1.6
-     ]
-    ]
-   ],
-   [
-    27.45,
-    28.4,
-    38.17,
-    39.5,
-    752,
-    456,
-    1.6
-   ],
-   [
-    40.66,
-    41.55,
-    44.55,
-    45.2,
-    "auto",
-    null,
-    1.6,
-    [
-     [
-      40.66,
-      41.55,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      42.4,
-      43.1,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      44.1,
-      45.2,
-      "auto",
-      null,
-      1.6
-     ]
-    ]
-   ],
-   [
-    51.55,
-    52.4,
-    56.05,
-    56.8,
-    752,
-    250,
-    1.6
-   ],
-   [
-    61.25,
-    62.1,
-    67.15,
-    67.9,
-    "auto",
-    null,
-    1.6,
-    [
-     [
-      61.25,
-      63.15,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      64.7,
-      65.95,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      66.9,
-      67.9,
-      "auto",
-      null,
-      1.6
-     ]
-    ]
-   ],
-   [
-    69.97,
-    71.0,
-    89.55,
-    90.15,
-    457,
-    924,
-    1.6,
-    [
-     [
-      69.97,
-      76.95,
-      457,
-      924,
-      1.6
-     ],
-     [
-      77.8,
-      84.9,
-      1057,
-      924,
-      1.6
-     ],
-     [
-      85.6,
-      88.05,
-      543,
-      924,
-      1.6
-     ],
-     [
-      88.8,
-      90.15,
-      974,
-      924,
-      1.6
-     ]
-    ]
-   ],
-   [
-    98.84,
-    99.7,
-    103.0,
-    103.85,
-    "auto",
-    null,
-    1.6
-   ],
-   [
-    110.35,
-    111.2,
-    118.65,
-    119.4,
-    "auto",
-    null,
-    1.6,
-    [
-     [
-      110.35,
-      111.5,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      112.6,
-      119.4,
-      "auto",
-      null,
-      1.6
-     ]
-    ]
-   ],
-   [
-    120.45,
-    121.2,
-    123.567,
-    123.567,
-    "auto",
-    null,
-    1.6
-   ],
-   [
-    130.07,
-    131.0,
-    132.95,
-    133.7,
-    "auto",
-    null,
-    1.6,
-    [
-     [
-      130.07,
-      131.15,
-      "auto",
-      null,
-      1.6
-     ],
-     [
-      132.4,
-      133.7,
-      "auto",
-      null,
-      1.6
-     ]
-    ]
-   ]
+   46,
+   47
   ],
   "zoom_courbe": "sortie",
-  "zoom_auto_marge": 0,
+  "_zooms": "instants, facteur ×1,767 et points fixes de l'original (storyboard.zooms, SIFT) convertis en px CSS : ((x-290)/0,9073, (y-110)/0,9073)",
+  "zooms": [
+   [
+    5.8,
+    7.0,
+    9.2,
+    10.1,
+    374.8,
+    255.7,
+    1.767
+   ],
+   [
+    10.3,
+    11.5,
+    12.0,
+    12.9,
+    257.9,
+    262.3,
+    1.767
+   ],
+   [
+    13.3,
+    14.3,
+    14.3,
+    15.2,
+    738.5,
+    474.0,
+    1.727
+   ],
+   [
+    16.45,
+    17.4,
+    17.45,
+    18.5,
+    738.5,
+    474.0,
+    1.767
+   ],
+   [
+    25.5,
+    27.0,
+    34.93,
+    34.94,
+    563.2,
+    535.7,
+    1.767,
+    {
+     "pan": [
+      [
+       32.0,
+       33.4,
+       390.2,
+       216.0
+      ]
+     ]
+    }
+   ]
+  ],
   "cartes": [
    {
-    "image": "cartes/intro_fond.png",
-    "debut": 0,
-    "fin": 12.03,
-    "fondu": 0.77,
+    "image": "cartes/noir.png",
+    "debut": 34.93,
+    "fin": 45.05,
+    "fondu": 0,
     "fondu_entree": 0
    },
    {
-    "image": "cartes/intro_titre.png",
-    "debut": 0.85,
-    "fin": 12.03,
-    "fondu": 0.77,
-    "fondu_entree": 0.6
-   },
-   {
-    "image": "cartes/intro_p1.png",
-    "debut": 5.3,
-    "fin": 12.03,
-    "fondu": 0.77,
-    "fondu_entree": 0.4
-   },
-   {
-    "image": "cartes/intro_p2.png",
-    "debut": 6.55,
-    "fin": 12.03,
-    "fondu": 0.77,
-    "fondu_entree": 0.4
-   },
-   {
-    "image": "cartes/intro_p3.png",
-    "debut": 9.5,
-    "fin": 12.03,
-    "fondu": 0.77,
-    "fondu_entree": 0.4
-   },
-   {
-    "image": "cartes/schema_fond.png",
-    "debut": 104.2,
-    "fin": 110.0,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/schema_n1.png",
-    "debut": 104.4,
-    "fin": 110.0,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/schema_n2.png",
-    "debut": 104.75,
-    "fin": 110.0,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/schema_n3.png",
-    "debut": 105.1,
-    "fin": 110.0,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/schema_n4.png",
-    "debut": 105.45,
-    "fin": 110.0,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/schema_amont.png",
-    "debut": 107.6,
-    "fin": 110.0,
-    "fondu": 0.3,
-    "fondu_entree": 0.45
-   },
-   {
-    "image": "cartes/outro.png",
-    "debut": 136.55,
-    "fin": 141.9,
-    "fondu": 0,
-    "fondu_entree": 0.67
-   },
-   {
     "image": "cartes/fin_uni.png",
-    "debut": 141.2,
-    "fin": 142.3,
+    "debut": 36.2,
+    "fin": 45.05,
     "fondu": 0,
-    "fondu_entree": 0.87,
+    "fondu_entree": 1.07,
     "revelation": "haut_bas",
     "bord": 90
    },
    {
     "image": "cartes/fin_fond.png",
-    "debut": 141.65,
-    "fin": 150.3,
+    "debut": 36.6,
+    "fin": 45.05,
     "fondu": 0,
-    "fondu_entree": 0.45
+    "fondu_entree": 0.6
    },
    {
     "image": "cartes/fin_elements.png",
-    "debut": 141.7,
-    "fin": 150.3,
+    "debut": 36.6,
+    "fin": 45.05,
     "fondu": 0,
-    "fondu_entree": 0.7
+    "fondu_entree": 1.0
    },
    {
     "image": "cartes/fin_titre.png",
-    "debut": 141.8,
-    "fin": 150.3,
+    "debut": 36.4,
+    "fin": 45.05,
     "fondu": 0,
-    "fondu_entree": 0.7
-   },
-   {
-    "image": "cartes/noir.png",
-    "debut": 150.2,
-    "fin": 150.3,
-    "fondu": 0,
-    "fondu_entree": 0.15
+    "fondu_entree": 0.5
    }
   ],
-  "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam d'intro (points aux instants où la voix cite chaque amélioration), fondu enchaîné vers la démo 12,03-12,8 comme l'original ; schéma animé de la chaîne de transformations à la place de l'onglet « Dependencies » (Pro) 103,9-110,3, nœuds qui apparaissent comme le graphe de l'original (104,1-105,4) ; carte finale à la place de la face cam (fondu 135,88-136,55) ; carte de fin de l'original en français (voile clair qui descend 140,33-141,2, paysage, emplacements, titre), sans « Subscribe »",
-  "_cartes_debut": "composer.py : « debut » = FIN du fondu d'entrée (le fondu se fait sur [debut − fondu_entree, debut]) ; « fin » = début du fondu de sortie"
+  "_cartes": "cartes.py : coupe au noir à 34,93 comme l'original, voile clair qui descend 35,13-36,2, paysage, disque au logo et vignette (capture réelle de l'écran FR), titre « Merci de votre attention ! » ; sans « Subscribe ». « debut » = fin du fondu d'entrée."
  },
  "voix": {
   "fournisseur": "ElevenLabs",
