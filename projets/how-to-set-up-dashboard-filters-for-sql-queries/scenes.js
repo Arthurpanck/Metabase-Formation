@@ -60,29 +60,34 @@ module.exports = (M) => {
     await P().waitForFunction(() => document.querySelectorAll('[data-testid="dashcard"] svg path').length > 20, null, { timeout: 30000 }).catch(() => {});
     await sleep(800);
   };
-  /** panneau « référence des données » ouvert avec l'éditeur SQL (absent de l'original) : fermé sans bouger le curseur */
+  /** panneau « référence des données » (aside, sans nom ; croix .Icon-close hors de l'arbre d'accessibilité) ouvert avec
+   *  l'éditeur SQL (absent de l'original) : fermé par un clic synthétique, sans bouger le curseur */
+  const panneauRef = () => P().getByRole('complementary').filter({ hasText: /\d+ tables/ }).first();
+  async function cliquerCroixRef() {
+    return P().evaluate(() => {
+      const t = [...document.querySelectorAll('aside, [role=complementary]')].find(e => /\d+ tables/.test(e.innerText || ''));
+      const x = t && t.querySelector('.Icon-close');
+      if (!x) return false;
+      const cible = x.closest('button, [role=button], a') || x.parentElement || x;
+      for (const type of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) cible.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, view: window }));
+      return true;
+    }).catch(() => false);
+  }
   async function fermerReference(attente = 4000) {
-    const pan = P().locator('[role=complementary]').filter({ hasText: /\d+ tables/ }).first();
+    const pan = panneauRef();
     try { await pan.waitFor({ timeout: attente }); } catch (e) { return; }
-    // bouton bascule de la barre d'outils (livre) : événement sans déplacer la souris
-    await P().getByRole('button', { name: 'En savoir plus sur vos données' }).first().dispatchEvent('click').catch(() => {});
-    if (!await pan.waitFor({ state: 'hidden', timeout: 3000 }).then(() => true, () => false)) {
-      log('panneau de référence resté ouvert : clic sur la croix');
-      await pan.getByRole('img', { name: 'close icon' }).first().click({ force: true }).catch(() => {});
-      await pan.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => log('panneau de référence TOUJOURS ouvert'));
+    for (let i = 0; i < 3; i++) {
+      await cliquerCroixRef();
+      if (await pan.waitFor({ state: 'hidden', timeout: 1500 }).then(() => true, () => false)) return;
     }
+    log('panneau de référence TOUJOURS ouvert');
   }
   /** en prise réelle, le panneau s'ouvre parfois plusieurs secondes après l'éditeur : surveillance en tâche de fond (ms) */
   function surveillerReference(ms = 15000) {
     const fin = Date.now() + ms;
     (async () => {
       while (Date.now() < fin) {
-        const pan = P().locator('[role=complementary]').filter({ hasText: /\d+ tables/ }).first();
-        if (await pan.isVisible().catch(() => false)) {
-          log('panneau de référence apparu : fermeture');
-          await P().getByRole('button', { name: 'En savoir plus sur vos données' }).first().dispatchEvent('click').catch(() => {});
-          await sleep(400);
-        }
+        if (await panneauRef().isVisible().catch(() => false)) { log('panneau de référence apparu : fermeture'); await cliquerCroixRef(); await sleep(400); }
         await sleep(100);
       }
     })();
