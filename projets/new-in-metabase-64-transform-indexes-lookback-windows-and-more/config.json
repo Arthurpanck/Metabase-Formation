@@ -1,144 +1,393 @@
 {
-  "titre": "See what Metabase can do in 2 mins",
-  "source": "videos_en/See_what_Metabase_can_do_in_2_mins.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1600,
-    "h": 900
-  },
-  "dpr": 1.5,
-  "chrome_ui_px": 87,
-  "start": "/",
-  "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
-    "fondu_fin": [
-      117.0,
-      117.8
-    ],
-    "zooms": [
-      [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
-      ],
-      [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
-      ],
-      [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
-      ]
-    ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
-      [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
-      ],
-      [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
-        250,
-        1.9
-      ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
-      ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
-      ]
+ "titre": "New in Metabase 64: Transform indexes, lookback windows, and more",
+ "source": "videos_en/059_Avance_New_in_Metabase_64_Transform_indexes_lookback_windows_and_more.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "fenêtre de l'original [257,114,1406,864] (chrome macOS compris) ; échelle de l'interface 0,935 (barre latérale du Studio : 280 px dans l'original, 300 px CSS en 0.65 ; pas des entrées : 30 px contre 32) -> viewport 1504×924 CSS, capture 2400×1474 (dpr 1,5957) ; Xvfb 2400x1700",
+ "viewport": {
+  "w": 1504,
+  "h": 924
+ },
+ "dpr": 1.5957,
+ "chrome_ui_px": 87,
+ "theme": "dark",
+ "color_scheme": "dark",
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Admin",
+  "nom": "Démo"
+ },
+ "montage": {
+  "duree": 150.3,
+  "fond": "#58A2DF",
+  "fenetre_largeur": 1406,
+  "fenetre_haut": 114,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "fondu_fin": [
+   151,
+   152
+  ],
+  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, cx CSS | auto, cy, facteur(, étapes [[de, à, cx|auto, cy, f], ...])] ; instants, facteur ×1,6 et glissements (phases) de l'original (storyboard.zooms_detail, SIFT) ; points fixes = curseur FR (auto)",
+  "zooms": [
+   [
+    14.08,
+    15.1,
+    16.47,
+    17.4,
+    "auto",
+    null,
+    1.6
+   ],
+   [
+    17.44,
+    18.4,
+    24.85,
+    25.6,
+    "auto",
+    null,
+    1.6,
+    [
+     [
+      17.44,
+      21.95,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      22.9,
+      23.55,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      24.4,
+      25.6,
+      "auto",
+      null,
+      1.6
+     ]
     ]
-  },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+   ],
+   [
+    27.45,
+    28.4,
+    38.17,
+    39.5,
+    752,
+    456,
+    1.6
+   ],
+   [
+    40.66,
+    41.55,
+    44.55,
+    45.2,
+    "auto",
+    null,
+    1.6,
+    [
+     [
+      40.66,
+      41.55,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      42.4,
+      43.1,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      44.1,
+      45.2,
+      "auto",
+      null,
+      1.6
+     ]
+    ]
+   ],
+   [
+    51.55,
+    52.4,
+    56.05,
+    56.8,
+    752,
+    456,
+    1.6
+   ],
+   [
+    61.25,
+    62.1,
+    67.15,
+    67.9,
+    "auto",
+    null,
+    1.6,
+    [
+     [
+      61.25,
+      63.15,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      64.7,
+      65.95,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      66.9,
+      67.9,
+      "auto",
+      null,
+      1.6
+     ]
+    ]
+   ],
+   [
+    69.97,
+    71.0,
+    89.55,
+    90.15,
+    "auto",
+    null,
+    1.6,
+    [
+     [
+      69.97,
+      76.95,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      77.8,
+      84.9,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      85.6,
+      88.05,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      88.8,
+      90.15,
+      "auto",
+      null,
+      1.6
+     ]
+    ]
+   ],
+   [
+    98.84,
+    99.7,
+    103.0,
+    103.85,
+    "auto",
+    null,
+    1.6
+   ],
+   [
+    110.35,
+    111.2,
+    118.65,
+    119.4,
+    "auto",
+    null,
+    1.6,
+    [
+     [
+      110.35,
+      111.5,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      112.6,
+      119.4,
+      "auto",
+      null,
+      1.6
+     ]
+    ]
+   ],
+   [
+    120.45,
+    121.2,
+    123.567,
+    123.567,
+    "auto",
+    null,
+    1.6
+   ],
+   [
+    130.07,
+    131.0,
+    132.95,
+    133.7,
+    "auto",
+    null,
+    1.6,
+    [
+     [
+      130.07,
+      131.15,
+      "auto",
+      null,
+      1.6
+     ],
+     [
+      132.4,
+      133.7,
+      "auto",
+      null,
+      1.6
+     ]
+    ]
+   ]
+  ],
+  "zoom_courbe": "sortie",
+  "zoom_auto_marge": 0,
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 12.03,
+    "fondu": 0.77,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.25,
+    "fin": 12.03,
+    "fondu": 0.77,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/intro_p1.png",
+    "debut": 5.1,
+    "fin": 12.03,
+    "fondu": 0.77,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_p2.png",
+    "debut": 7.1,
+    "fin": 12.03,
+    "fondu": 0.77,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_p3.png",
+    "debut": 9.62,
+    "fin": 12.03,
+    "fondu": 0.77,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/schema_fond.png",
+    "debut": 103.9,
+    "fin": 110.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/schema_n1.png",
+    "debut": 104.1,
+    "fin": 110.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/schema_n2.png",
+    "debut": 104.45,
+    "fin": 110.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/schema_n3.png",
+    "debut": 104.8,
+    "fin": 110.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/schema_n4.png",
+    "debut": 105.15,
+    "fin": 110.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/schema_amont.png",
+    "debut": 107.24,
+    "fin": 110.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/outro.png",
+    "debut": 135.88,
+    "fin": 141.3,
+    "fondu": 0,
+    "fondu_entree": 0.67
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 140.33,
+    "fin": 141.9,
+    "fondu": 0,
+    "fondu_entree": 0.87,
+    "revelation": "haut_bas",
+    "bord": 90
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 141.2,
+    "fin": 150.3,
+    "fondu": 0,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 141.0,
+    "fin": 150.3,
+    "fondu": 0,
+    "fondu_entree": 1.0
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 141.3,
+    "fin": 150.3,
+    "fondu": 0,
+    "fondu_entree": 0.8
+   }
+  ],
+  "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam d'intro (points aux instants où la voix cite chaque amélioration), fondu enchaîné vers la démo 12,03-12,8 comme l'original ; schéma animé de la chaîne de transformations à la place de l'onglet « Dependencies » (Pro) 103,9-110,3, nœuds qui apparaissent comme le graphe de l'original (104,1-105,4) ; carte finale à la place de la face cam (fondu 135,88-136,55) ; carte de fin de l'original en français (voile clair qui descend 140,33-141,2, paysage, emplacements, titre), sans « Subscribe »"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
 }

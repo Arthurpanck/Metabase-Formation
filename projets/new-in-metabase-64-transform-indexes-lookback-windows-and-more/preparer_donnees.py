@@ -76,21 +76,25 @@ def lignes_brutes(n=3000, graine=59):
 
 SQL_MART = """SELECT
   customer,
-  count(*) AS crimes,
-  max(controversy_level) AS worst_controversy,
-  sum(price) AS total_spent,
-  max(ordered_at) AS last_crime_at
+  pizzeria,
+  count(*) AS orders,
+  round(avg(controversy_level), 1) AS avg_controversy,
+  max(controversy_level) AS max_controversy,
+  sum(price) AS total_spent
 FROM
   pizza_orders_clean
-WHERE
-  controversy_level >= 3
 GROUP BY
-  customer"""
+  customer,
+  pizzeria
+ORDER BY
+  max_controversy DESC,
+  orders DESC"""
 
 # libellés FR des colonnes (identifiants de l'original conservés)
 LIBELLES = {'order_id': 'ID de commande', 'customer': 'Client', 'pizzeria': 'Pizzeria', 'toppings': 'Garnitures',
             'controversy_level': 'Niveau de controverse', 'price': 'Prix', 'ordered_at': 'Commandée le',
-            'crimes': 'Crimes', 'worst_controversy': 'Pire controverse', 'total_spent': 'Total dépensé', 'last_crime_at': 'Dernier crime le'}
+            'orders': 'Commandes', 'avg_controversy': 'Controverse moyenne', 'max_controversy': 'Controverse max',
+            'total_spent': 'Total dépensé'}
 
 
 def libeller(db_id, tables):
@@ -186,6 +190,8 @@ sid_ = existants[STAGING]['id']
 api('POST', f'/transform/{sid_}/run', {}); print('staging :', attendre_execution(sid_))
 api('POST', f"/database/{db['id']}/sync_schema", {})
 tables = tables_pretes(db['id'], {'pizza_orders', 'pizza_orders_clean'})
+if MART in existants and SQL_MART not in json.dumps(existants[MART]['source'], ensure_ascii=False).replace('\\n', '\n'):
+    api('DELETE', f"/transform/{existants.pop(MART)['id']}")
 if MART not in existants:
     existants[MART] = api('POST', '/transform', {"name": MART, "source": {"type": "query", "query": {"database": db['id'], "type": "native",
                           "native": {"query": SQL_MART}}}, "target": {"type": "table", "schema": "public", "name": "pizza_crimes"}})
