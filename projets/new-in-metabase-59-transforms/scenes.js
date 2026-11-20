@@ -94,6 +94,12 @@ module.exports = (M) => {
     f();
   }).catch(() => {});
   async function attendre(loc, ms = 20000) { await loc.first().waitFor({ state: 'visible', timeout: ms }); }
+  /** adresse technique du compte neuf (metabotNNN@example.com) remplacée à l'affichage par une adresse neutre (QA) */
+  const adresseNeutre = () => P().evaluate(() => {
+    const f = () => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) if (/metabot\d+@example\.com/.test(n.data)) n.data = n.data.replace(/metabot\d+@example\.com/g, 'admin@exemple.fr'); };
+    f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
+  }).catch(() => {});
 
   return {
     // ====================================================================================== 0 → 29,6 : animation
@@ -116,6 +122,7 @@ module.exports = (M) => {
       await coupe(29.6, '/', async () => {
         await attendre(page.getByText(/^Voici quelques explorations/), 30000);
         if (await page.getByRole('link', { name: 'Accueil' }).isVisible().catch(() => false)) await page.keyboard.press('[');
+        await adresseNeutre();
         await curseur(true);
         await page.getByRole('banner').getByRole('button', { name: 'Paramètres', exact: true }).click();
         await attendre(page.getByRole('menuitem', { name: /Studio de données/ }));
@@ -164,7 +171,7 @@ module.exports = (M) => {
         const tags = {};
         for (const [n, tid] of [['analytic_events', ids.tables.analytic_events], ['accounts', ids.tables.accounts]])
           tags[n] = { id: 'v_' + n, name: n, 'display-name': n, type: 'table', 'table-id': tid };
-        await api('PUT', `/transform/${id}`, { tag_ids: [ids.tags.daily], source: { type: 'query', query: { database: ids.db, type: 'native', native: { query: SQL_EVENEMENTS, 'template-tags': tags } } } });
+        await api('PUT', `/transform/${id}`, { source: { type: 'query', query: { database: ids.db, type: 'native', native: { query: SQL_EVENEMENTS, 'template-tags': tags } } } });
         M.idEvenements = id;
         await page.reload();
         await attendre(onglet('Exécuter'));
@@ -178,20 +185,28 @@ module.exports = (M) => {
       await clickAt(41.3, onglet('Paramètres'), { dur: 0.8 });
       const cible = page.getByRole('link', { name: 'events_transform' }).first();
       await attendre(page.getByText('Transformation incrémentale', { exact: true }));
-      await hoverAt(42.5, cible, { dur: 0.7 });
+      // l'interrupteur est en bas de page, sous la notification « … mis à jour » : défilement doux (≈ 200 px) avant le survol
+      await at(41.6); anchor(41.6);
+      for (let k = 0; k < 5; k++) { await page.mouse.wheel(0, 40); await sleep(M.DEBUG ? 10 : 40); }
+      await sleep(250); anchor(41.95);
+      await hoverAt(42.5, cible, { dur: 0.5 });
       const inter = page.getByText('Traiter uniquement les nouvelles données', { exact: true });
-      await clickAt(44.3, inter, { dur: 0.8, ox: 0.02, dx: -28 });
+      await clickAt(44.3, null, { dur: 0.8, xy: await box(inter, 0.75, 0.5) });
       await sleep(400); if (M.DEBUG) await shot('incremental_on');
-      await clickAt(45.4, inter, { dur: 0.4, ox: 0.02, dx: -28 });
+      await clickAt(45.4, null, { dur: 0.3, xy: await box(inter, 0.8, 0.5) });
+      await sleep(400); if (M.DEBUG) await shot('incremental_off');
       await hoverAt(46.8, cible, { dur: 0.8 });
       // la table produite s'ouvre comme n'importe quelle table
       await clickAt(47.55, cible, { dur: 0.3 });
       await attendre(page.getByTestId('cell-data').nth(10), 30000);
       anchor(48.0);
-      await hoverAt(48.6, page.getByTestId('cell-data').filter({ hasText: /@/ }).nth(10), { dur: 0.6 });
+      await hoverAt(48.6, page.getByTestId('cell-data').filter({ hasText: /^Page Viewed$/ }).nth(9), { dur: 0.6 });
       if (M.DEBUG) await shot('table');
       // retour au Studio de données → liste des transformations → « Comptes - enrichis »
-      await coupe(51.3, '/data-studio/transforms', async () => { await attendre(ligneTransfo('Comptes - enrichis')); await sleep(300); });
+      await coupe(51.3, '/data-studio/transforms', async () => {
+        if (M.idEvenements) await api('PUT', `/transform/${M.idEvenements}`, { tag_ids: [ids.tags.daily] });
+        await attendre(ligneTransfo('Comptes - enrichis')); await sleep(300);
+      });
       await hoverAt(51.55, page.getByText('Transformation des données', { exact: true }).first(), { dur: 0.2 });
       await clickAt(52.6, ligneTransfo('Comptes - enrichis').getByText('Comptes - enrichis'), { dur: 0.8 });
       await attendre(page.locator('.cm-content').filter({ hasText: 'events_transform' }));
@@ -250,8 +265,7 @@ module.exports = (M) => {
       await attendre(cron);
       await hoverAt(79.2, cron, { dur: 0.3 });
       await at(79.7); anchor(79.7);
-      await cron.fill('');
-      await cron.pressSequentially('0 9 ? * MON-FRI', { delay: M.DEBUG ? 0 : 20 });
+      await at(79.75); await cron.fill('0 9 ? * MON-FRI');
       anchor(80.1);
       if (M.DEBUG) await shot('cron');
       const tagsJob = page.getByPlaceholder('Ajouter des tags').filter({ visible: true }).first();
@@ -311,16 +325,20 @@ module.exports = (M) => {
       await coupe(128.2, '/', async () => {
         await attendre(page.getByText(/^Voici quelques explorations/), 30000);
         if (await page.getByRole('link', { name: 'Accueil' }).isVisible().catch(() => false)) await page.keyboard.press('[');
+        await adresseNeutre();
         await curseur(true);
         const b0 = await box(grilleApps());
-        await moveTo(b0.x - 40, b0.y + 40, 0.01); await sleep(300);
+        await moveTo(b0.x - 150, b0.y + 120, 0.01); await sleep(300);
       });
       await clickAt(128.7, grilleApps(), { dur: 0.3 });
       await attendre(page.getByRole('menuitem', { name: /Studio de données/ }));
-      await hoverAt(129.4, page.getByRole('menuitem').filter({ visible: true }).first(), { dur: 0.4 });
-      await clickAt(130.75, page.getByRole('menuitem', { name: /Studio de données/ }), { dur: 0.6 });
+      await hoverAt(129.4, page.getByRole('menuitem', { name: /Appli principale/ }), { dur: 0.4 });
+      await hoverAt(129.85, page.getByRole('menuitem', { name: /Studio de données/ }), { dur: 0.3 });
+      await clickAt(130.75, page.getByRole('menuitem', { name: /Studio de données/ }), { dur: 0.3 });
       await attendre(page.getByText('Glossaire', { exact: true }));
-      anchor(131.2);
+      await attendre(page.getByText('Sample Database', { exact: true }), 30000).catch(() => {});
+      await sleep(300);
+      anchor(130.85);
       await hoverAt(132.1, page.getByText('Glossaire', { exact: true }), { dur: 0.8 });
       await clickAt(133.9, page.getByText('Graphe de dépendances', { exact: true }), { dur: 0.7 });
       await clickAt(135.1, page.getByText('Explorateur de schéma', { exact: true }), { dur: 0.6 });

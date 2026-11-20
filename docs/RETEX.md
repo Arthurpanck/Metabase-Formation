@@ -2067,3 +2067,48 @@ ElevenLabs : 40 répliques en une prise, aucune régénération ; 2 732 caractè
 
 ### Reste imparfait
 Pas de bulle face cam (voulu) ; sous-titre de question (source, « Modifié il y a… ») sous le titre, absent de l'original ; liste des types de visualisation de la 0.65 (« Autres graphiques » repliés) ; couleurs de nœuds choisies par Metabase (différentes de l'original pour le Sankey du modèle) ; infobulle furtive (≈ 0,4 s) sur le nœud /accueil vers 157,3 s, sur le trajet vers « Cible » ; animation du logo proche de l'original mais pas identique au point près.
+
+## 52. « New in Metabase 59: Transforms » (055, 2 min 25) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Les transformations - FR (doublage Clémence).mp4`, 144,9 s (= original), 1080p, 30 i/s, -16,2 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), **édition libre**.
+Consignes particulières respectées : la voix et les cartes ne parlent ni d'abonnement, ni de tutoriel, de lien en description ou de documentation, ni de pouce, ni de version (« Metabase 59 », « que nous avons sortie » supprimés). **Motion design de l'original répliqué** (consigne) : les incrustations posées sur la face cam (liste de tables Stripe qui défile, aperçu d'événements qui défile en largeur, schéma du pipeline de 23 boîtes en 6 colonnes) sont recréées en HTML (`anim/anim.html`), en français et en plein écran, dans le même style (cartes blanches, tuiles à icône bleue, liens en S, sorties vertes, groupe estompé en pointillés) ; l'écran de fin (noir, ciel qui grandit depuis le centre, disque, emplacements, nuages) est refait sans « Subscribe ».
+
+L'original : face cam (0-29,6 s) avec incrustations, puis Data Studio : nouvelle transformation SQL collée et enregistrée, exécution, transformation incrémentale, table produite, transformation qui en dépend, graphe de dépendances (DAG), tags (intégré « daily », personnalisé), job planifié en cron et ordre d'exécution ; face cam ; script Python ; face cam ; Metabot qui écrit puis corrige le SQL ; face cam ; outils du Data Studio ; face cam ; carte de fin.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 14:41 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (051, 052, 054 en cours ailleurs, coordination par messages avec les sessions sœurs : 055 pour celle-ci, 056 pour la suivante), consignes, vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom : face cam) → 8 zooms par SIFT, 76 actions à 4 i/s, segments, 3 incrustations décrites au pixel, objets existants (5 transformations, SQL, jobs) | **Analyse** (Sonnet 5.5, `medium`) | 15 min | 0:17 |
+| En parallèle : Metabase 0.65.6.2, configuration FR, sondage de l'édition libre (Data Studio, `transforms-enabled`, routes, pages Pro, Metabot sans modèle), entrepôt Postgres frère, `preparer_donnees.py` | principal | ~16 min | — |
+| Adaptation (Python, Metabot, DAG), page d'animation et textes, premier `scenes.js` | principal | 13 min | 0:30 |
+| Scénario : 11 essais `--debug --explore` (bouton « Créer une transformation », onglets en liens, variables de table, champ « Nom » de l'exécution, étiquette parasite) ; redémarrage du processus de la session au milieu : dockerd tué, H2 corrompue (violation de clé primaire) → Metabase reconstruit (~8 min) ; TERMINÉ ×2 | principal | 43 min | 1:13 |
+| Traduction voyante : 27 répliques + 32 sous-titres, textes des cartes relus, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 40 | 1:18 |
+| En parallèle : prise 1 (3 min), rendu muet (4 min 36), comparaison → **rendu en avance de 3,5 s** (diagnostic, `moteur.js` corrigé) | principal | ~13 min | — |
+| Voix : test réplique 1, 26 autres en une passe, assemblage (décalage max 0,30 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 20 | 1:25 |
+| Rendu complet avec voix (prise 1, `.t0` corrigé à la main) | principal | 4 min 30 | 1:32 **(première version livrable)** |
+| Contrôle qualité : 35 actions mesurées dans les deux vidéos, zooms, artefacts, voix `medium`, consignes | **QA** (Opus 5.5, `high`) | 8 min | 1:40 |
+| Corrections QA (notification sur l'interrupteur, trajet du menu des applications, bulle « mailto: », tag posé hors champ, cron d'un coup, Z6, adresse neutre, « Chargement… »), prises 2 et 3, rendus | principal | 20 min | 2:00 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v46, commit, fusion de `main`, push | principal | ~8 min | **≈ 2 h 08** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : une seule démonstration continue de 60 s, mise au point par le principal.
+
+Tokens des sous-agents : Analyse 329 k ; Traducteur 165 k ; Voix 87 k ; QA 222 k.
+ElevenLabs : 27 répliques en une prise (le test de la réplique 1 réutilisé), aucune régénération ; compteur **70 854 → 71 629 (+775)**.
+
+### Ce qui a marché
+- **Data Studio en édition libre** : `PUT /api/setting/transforms-enabled` active les transformations SQL ; une base compatible suffit (Postgres frère avec les tables Accounts et Analytic Events de la base d'exemple). Les transformations, étiquettes et exécutions (« jobs ») se créent par l'API (`/api/transform`, `/api/transform-tag`, `/api/transform-job`).
+- **Dépendances détectées par Metabase** : « Comptes - enrichis » lit `events_transform`, table de « Événements transformés » ; l'exécution « Jours ouvrés 9 h » (tag sur la seule « Comptes - enrichis ») liste les deux dans l'ordre, comme l'original.
+- **Fonctions Pro ou IA absentes** : même intention, geste réel le plus proche (menu « Nouveau », page Pro du graphe de dépendances), puis **illustrations animées** dans le style des incrustations de l'original (script Python → DataFrame → table ; conversation Metabot avec diff vert accepté) ; la voix dit honnêtement « réservé à Metabase Pro et Enterprise » et « relié à un modèle d'IA ».
+- Tous les passages sans interface dans une seule page HTML (`anim.html`), servie sur l'origine de Metabase, agrandie ×1920/1420 au montage.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v46 »)
+1. **`.t0` faux de 3,5 s** : sous charge, x11grab a capturé sa première image 3,5 s après le lancement de ffmpeg ; les pts du fichier partent de cette image, le `.t0` (« 2 s après le lancement ») était donc trop grand et **tout le rendu en avance** (−3,5 s dans la démo, visible dès les planches de `comparer.py`). `moteur.js` lit désormais `-progress` de ffmpeg et écrit le `.t0` depuis la 1ʳᵉ image réelle (prises 2 et 3 : 0,32-0,35 s ; contrôle par différences d'images : ±0,3 s).
+2. **Redémarrage du processus de la session** pendant la mise au point : dockerd tué, base H2 de Metabase corrompue (création d'utilisateur → violation de clé primaire, PIÈGES v3) ; Metabase reconstruit puis instantané immédiat.
+3. Incrémental en SQL natif refusé sans **variable de table** ; enregistrement refusé avec des `{{…}}` non typés : SQL simple collé, puis variables de table posées par l'API pendant la coupe.
+4. La notification « Paramètres de transformation incrémentale mis à jour », plus longue en français, couvre l'interrupteur : le 2ᵉ clic tombait dessus ; clic sur le libellé.
+5. Libellés 0.65 : bouton « Créer une transformation » (texte « Nouveau »), onglets et lignes en **liens**, menu des applications = bouton « Paramètres » de la barre du haut, « Jobs » traduits « Exécutions ».
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; Python, Metabot et graphe de dépendances illustrés et non rejoués (édition libre) ; « Dependency diagnostics » absent ; définition affichée avec `{{analytic_events}}` / `{{accounts}}` ; « Exécution en cours… » au lieu du « Ran successfully » vert ; textes anglais de Metabase (cron « at 09:00 AM, Monday through Friday », guide du Studio) ; page « Guide » au lieu de « Data structure » à l'arrivée dans le Studio (0,3 s) ; deux chargements ≈ 0,3-0,4 s plus lents (graphe de dépendances 59,4 s, 134 s) ; « Passer à Pro » visible sur les pages Pro ; adresse du compte neuf remplacée à l'affichage ; noms de tables et identifiants anglais (données).
