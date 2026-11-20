@@ -135,6 +135,7 @@ module.exports = (M) => {
       await graphique();
       await sleep(300); anchor(20.25); await shot('question');
       await hoverAt(20.9, null, { xy: { x: 1368, y: 190 }, dur: 0.6 });   // marge droite, hors des boutons (pas d'infobulle)
+      await page.evaluate(() => window.__fcSet && window.__fcSet(1440, 190));   // puis hors du cadre, comme l'original (curseur disparu)
 
       // 36,4 : retour à l'accueil (coupe)
       const [a, b] = grille(36.4);
@@ -151,8 +152,11 @@ module.exports = (M) => {
       await clickAt(39.4, nouveau, { dur: 0.1 });
       const q = page.getByRole('menuitem', { name: /Question/ }).first();
       await q.waitFor(); anchor(39.55); await shot('menu_nouveau');
+      // l'entrée « Question » est un lien : sans href pendant le survol (bulle d'URL de Chrome), navigation par goto au clic
+      const lienQ = await q.evaluate(e => { const a = e.closest('a') || e.querySelector('a') || e; const h = a.getAttribute('href'); a.removeAttribute('href'); return h; });
       await hoverAt(40.1, q, { dur: 0.5 });
-      await clickAt(40.35, q, { dur: 0.1 });
+      if (lienQ) { await at(40.35); anchor(40.35); await sleep(80); await page.goto(M.cfg.base + lienQ); await sansIA(); }
+      else await clickAt(40.35, q, { dur: 0.1 });
       // 0.65 : petit sélecteur (Sample Database / Nos analyses / Parcourir tout) au lieu de la fenêtre « récents » : un clic de plus
       const base = page.getByRole('menuitem', { name: /Sample Database/ }).first();
       await base.waitFor({ timeout: 15000 }); anchor(40.75); await shot('selecteur');
@@ -357,7 +361,7 @@ module.exports = (M) => {
       await clickAt(190.85, bar, { dur: 0.1 });
       await graphique();
       await sleep(200); anchor(191.0); await shot('barres');
-      await hoverAt(203.0, null, { xy: { x: 900, y: 420 }, dur: 2.0 });
+      await hoverAt(203.0, null, { xy: { x: 466, y: 620 }, dur: 2.0 });   // à gauche des barres : pas d'infobulle en allant vers la roue
       // 213,3 : roue de « Barres » ; 214,4 : onglet Axes ; 217,3 : « Diviser l'axe Y » désactivé
       const roue = page.getByRole('option', { name: /Barres/ }).getByRole('button', { name: 'gear icon' }).first();
       await hoverAt(212.9, roue, { dur: 1.2 });
@@ -400,7 +404,7 @@ module.exports = (M) => {
       const champ = page.locator('[data-nom-serie]').first();
       await clickAt(226.9, champ, { dur: 0.4, ox: 0.6 });
       await page.keyboard.press('Control+A');
-      await taper(227.2, 229.0, TXT.cette_annee);
+      await taper(228.0, 229.6, TXT.cette_annee);   // QA : frappe de l'original 228,1-229,6
       await shot('renomme');
       await clickAt(230.8, null, { xy: { x: 200, y: 620 }, dur: 0.8 });   // zone vide du panneau : ferme la fenêtre de la série
       await sleep(300); anchor(231.0);
@@ -409,8 +413,8 @@ module.exports = (M) => {
       const s0 = page.getByRole('button', { name: /^grabber icon #[0-9A-F]{6} (Somme de Total|Cette année)/ }).first();   // la liste garde « Somme de Total »
       const g1 = await box(s1.getByRole('img', { name: 'grabber icon' }));
       const b0 = await s0.boundingBox();
-      await M.dragAt(232.7, g1, { x: g1.x, y: b0.y + 4 }, 0.9);
-      await sleep(300); anchor(234.7); await shot('ordre');
+      await M.dragAt(231.9, g1, { x: g1.x, y: b0.y + 4 }, 0.9);   // QA : ligne déplacée à 233,2 dans l'original
+      await sleep(300); anchor(233.9); await shot('ordre');
       await hoverAt(240.0, null, { xy: { x: 200, y: 650 }, dur: 2.0 });   // zone vide du panneau (pas d'infobulle de barre)
       // 249,5 : éditeur ; 256,1 : Visualiser
       const editeurBt = page.getByRole('button', { name: /Éditeur$/ }).filter({ visible: true }).first();
