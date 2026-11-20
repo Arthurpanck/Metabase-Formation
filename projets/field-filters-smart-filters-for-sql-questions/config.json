@@ -1,0 +1,308 @@
+{
+ "titre": "Field filters: smart filters for SQL questions",
+ "source": "videos_en/043_Avance_Field_filters_smart_filters_for_SQL_questions_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 932
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 418.0,
+  "fenetre_largeur": 1451,
+  "fenetre_haut": 117,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, etapes)] ; instants et facteurs mesurés sur l'original (SIFT) ; point fixe choisi sur l'écran FR (mise en page 0.65 différente)",
+  "zooms": [
+   [
+    10.4,
+    10.8,
+    18.6,
+    19.1,
+    330,
+    150,
+    2.0
+   ],
+   [
+    21.4,
+    21.7,
+    24.6,
+    25.0,
+    560,
+    300,
+    1.58
+   ],
+   [
+    46.8,
+    47.2,
+    71.3,
+    71.8,
+    40,
+    230,
+    2.0
+   ],
+   [
+    89.8,
+    90.2,
+    98.1,
+    98.5,
+    40,
+    240,
+    2.0
+   ],
+   [
+    108.2,
+    108.6,
+    113.8,
+    114.2,
+    60,
+    60,
+    1.99
+   ],
+   [
+    116.9,
+    117.2,
+    119.9,
+    120.2,
+    1560,
+    330,
+    1.42
+   ],
+   [
+    123.1,
+    123.5,
+    129.3,
+    129.7,
+    60,
+    100,
+    2.0
+   ],
+   [
+    133.9,
+    134.3,
+    145.3,
+    145.8,
+    1580,
+    400,
+    1.98,
+    [
+     [
+      134.3,
+      138.4,
+      1580,
+      400,
+      1.98
+     ],
+     [
+      138.9,
+      142.4,
+      1580,
+      620,
+      1.98
+     ],
+     [
+      142.8,
+      145.3,
+      1580,
+      400,
+      1.98
+     ]
+    ]
+   ],
+   [
+    146.6,
+    147.0,
+    151.7,
+    152.1,
+    60,
+    140,
+    2.0
+   ],
+   [
+    172.0,
+    172.4,
+    184.7,
+    185.1,
+    40,
+    240,
+    1.99
+   ],
+   [
+    199.6,
+    200.0,
+    218.5,
+    219.0,
+    640,
+    590,
+    2.0,
+    [
+     [
+      200.1,
+      202.4,
+      640,
+      590,
+      2.0
+     ],
+     [
+      202.8,
+      214.8,
+      40,
+      240,
+      2.0
+     ],
+     [
+      215.3,
+      215.6,
+      1209,
+      388,
+      2.0
+     ],
+     [
+      216.1,
+      218.5,
+      60,
+      140,
+      2.0
+     ]
+    ]
+   ],
+   [
+    224.2,
+    224.6,
+    232.9,
+    233.3,
+    40,
+    240,
+    2.0
+   ],
+   [
+    233.8,
+    234.2,
+    234.9,
+    235.4,
+    330,
+    60,
+    2.0
+   ],
+   [
+    236.1,
+    236.5,
+    247.3,
+    247.6,
+    1580,
+    450,
+    1.38
+   ],
+   [
+    249.5,
+    249.9,
+    259.4,
+    259.8,
+    330,
+    150,
+    2.0
+   ],
+   [
+    265.2,
+    265.6,
+    277.1,
+    277.5,
+    1580,
+    760,
+    2.0,
+    [
+     [
+      265.7,
+      275.3,
+      1580,
+      760,
+      2.0
+     ],
+     [
+      275.8,
+      277.0,
+      1580,
+      932,
+      2.0
+     ]
+    ]
+   ],
+   [
+    296.4,
+    296.8,
+    300.3,
+    300.7,
+    100,
+    240,
+    1.99
+   ],
+   [
+    337.3,
+    337.6,
+    342.2,
+    342.5,
+    1500,
+    800,
+    1.22
+   ],
+   [
+    343.3,
+    343.7,
+    344.6,
+    345.5,
+    330,
+    60,
+    2.0
+   ]
+  ],
+  "intro": {
+   "fin": 3.3,
+   "fondu": 0,
+   "gel": 3.0,
+   "surtitre": "Bien démarrer",
+   "titre": [
+    "Filtres de champ :",
+    "des filtres malins",
+    "pour le SQL"
+   ],
+   "zone": [
+    262,
+    124,
+    350,
+    345
+   ],
+   "position": [
+    965,
+    132
+   ],
+   "echelle": 2.75,
+   "style": {
+    "taille_titre": 92,
+    "taille_surtitre": 62,
+    "y_surtitre": 470
+   }
+  },
+  "_intro": "carte de titre de l'original refaite en français (0-3,3 s, coupe sèche) ; capture réelle du menu « Catégorie de produit » (Gizmo coché) ; face cam non reproduite",
+  "fondu_fin": [
+   413.5,
+   414.6
+  ],
+  "fin_logo": {
+   "debut": 414.9,
+   "fondu": 0.3
+  }
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

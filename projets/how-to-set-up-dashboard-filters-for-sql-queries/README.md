@@ -1,6 +1,6 @@
 # How to set up dashboard filters for SQL queries (044) → « Filtres de tableau de bord pour les questions SQL »
 
-Livrée : `videos_fr/Filtres de tableau de bord pour les questions SQL - FR (doublage Clémence).mp4` (362,35 s, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §40.
+Livrée : `videos_fr/Filtres de tableau de bord pour les questions SQL - FR (doublage Clémence).mp4` (362,35 s, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §43.
 
 | Fichier | Rôle |
 |---|---|

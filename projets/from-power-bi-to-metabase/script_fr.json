@@ -1,0 +1,294 @@
+{
+ "_doc": "t = début de la phrase anglaise d'origine (storyboard.phrases, s) ; texte = réplique française adaptée (≤ 14 car./s du créneau), libellés de l'écran Metabase 0.65.6.1 FR cités entre « » ; texte_oral = ce que lit la synthèse (sans « »). Voix unique : Clémence, eleven_v4. Intro (présentateur + Greg Deckler) en narration à une voix. Passages Power BI (images originales, interface anglaise) : libellés Power BI nommés en clair, jamais entre « ». Fusions : EN 03-05, 06-09, 29+30, 39+40, 54+55, 72+73, 79-81 (conclusion neutre à la place de l'aide-mémoire/lien en description). Écarts de version suivis : une seule base, Google Sheets = Metabase Cloud, « Barres horizontales », « Prix unitaire », Share([Total] > 50), filtre « Emplacement », « Comportement au clic », « Voir ces enregistrements » (pas de zoom), « Mon super tableau de bord » ; Power BI 53 : produits (colonne Title) et non vendeurs.",
+ "repliques": [
+  {
+   "t": 0.96,
+   "texte": "Vous connaissez Power BI et voulez apprendre Metabase ? Bienvenue !"
+  },
+  {
+   "t": 5.76,
+   "texte": "Nous verrons chaque étape d'abord dans Power BI, puis son équivalent dans Metabase."
+  },
+  {
+   "t": 12.8,
+   "texte": "Pour cela, nous accueillons Greg Deckler, grand spécialiste de Power BI. Merci à lui pour son aide !"
+  },
+  {
+   "t": 22.24,
+   "texte": "Greg va d'abord vous montrer comment on travaille dans Power BI, avant de passer à Metabase. C'est parti !"
+  },
+  {
+   "t": 35.92,
+   "texte": "Power BI se connecte à toutes sortes de sources."
+  },
+  {
+   "t": 39.76,
+   "texte": "Ici, on importe depuis Excel les données d'exemple de Metabase."
+  },
+  {
+   "t": 45.26,
+   "texte": "Le navigateur s'ouvre : on y prévisualise et choisit les tables."
+  },
+  {
+   "t": 50.22,
+   "texte": "On les sélectionne toutes."
+  },
+  {
+   "t": 52.94,
+   "texte": "Au lieu de les charger, on choisit de transformer les données : l'éditeur Power Query s'ouvre."
+  },
+  {
+   "t": 61.34,
+   "texte": "On y nettoie les données : l'icône près d'un nom de colonne change par exemple son type."
+  },
+  {
+   "t": 67.78,
+   "texte": "Et bien d'autres transformations."
+  },
+  {
+   "t": 70.72,
+   "texte": "Ensuite, on ferme et on applique : en quelques secondes, les données sont dans le modèle."
+  },
+  {
+   "t": 77.4,
+   "texte": "Dans Metabase, vos bases connectées sont sous « Bases de données », à gauche."
+  },
+  {
+   "t": 84.22,
+   "texte": "De là, vous consultez les tables brutes de la base."
+  },
+  {
+   "t": 88.42,
+   "texte": "Pour modifier les métadonnées d'une table, comme le type ou le nom des champs, ouvrez « Paramètres », « Admin », puis « Métadonnées des tables »."
+  },
+  {
+   "t": 99.22,
+   "texte": "Choisissez la table, puis faites vos changements, ici le « Type sémantique », pour que Metabase comprenne bien vos données."
+  },
+  {
+   "t": 108.92,
+   "texte": "Importez aussi un CSV, et avec Metabase Cloud, même une feuille Google Sheets."
+  },
+  {
+   "t": 117.24,
+   "texte": "De retour dans Power BI, trois vues principales."
+  },
+  {
+   "t": 121.4,
+   "texte": "La vue Modèle montre les tables du modèle sémantique et leurs relations."
+  },
+  {
+   "t": 127.5,
+   "texte": "Pour créer une relation, il suffit de glisser un champ d'une table vers une autre."
+  },
+  {
+   "t": 134.38,
+   "texte": "La vue Données affiche les données brutes de vos tables."
+  },
+  {
+   "t": 140.68,
+   "texte": "Enfin, la vue Rapport : on y glisse des champs sur le canevas pour créer des visuels."
+  },
+  {
+   "t": 147.46,
+   "texte": "Dans Metabase, pas de vues séparées."
+  },
+  {
+   "t": 150.78,
+   "texte": "À gauche, des collections : des dossiers pour vous organiser."
+  },
+  {
+   "t": 155.82,
+   "texte": "Vous y rangez questions et tableaux de bord."
+  },
+  {
+   "t": 159.4,
+   "texte": "Pour créer une requête : « Question », ou bien « Requête SQL ».",
+   "texte_oral": "Pour créer une requête : Question, ou bien Requête S Q L."
+  },
+  {
+   "t": 164.12,
+   "texte": "Son résultat, Metabase l'appelle une question."
+  },
+  {
+   "t": 167.64,
+   "texte": "L'éditeur permet beaucoup de choses."
+  },
+  {
+   "t": 170.42,
+   "texte": "Prenez une table, puis joignez-en une autre, ici de la même base."
+  },
+  {
+   "t": 175.9,
+   "texte": "Créez une colonne personnalisée,"
+  },
+  {
+   "t": 178.42,
+   "texte": "ajoutez un filtre pour affiner vos données, puis résumez-les et regroupez-les par n'importe quelle colonne."
+  },
+  {
+   "t": 186.5,
+   "texte": "Vous pouvez aussi « Trier », et même fixer une « Limite de lignes »."
+  },
+  {
+   "t": 191.5,
+   "texte": "Cliquez sur « Visualiser » : voici le résultat en graphique."
+  },
+  {
+   "t": 196.04,
+   "texte": "Vous pouvez aussi l'afficher sous forme de tableau."
+  },
+  {
+   "t": 200.1,
+   "texte": "Enregistrez-la dans une collection ou directement dans un tableau de bord : ici, « Mon super tableau de bord »."
+  },
+  {
+   "t": 211.58,
+   "texte": "Power BI choisit un visuel selon les données qu'on y place."
+  },
+  {
+   "t": 216.72,
+   "texte": "Le volet Visualisations permet d'en changer : barres, tableau…"
+  },
+  {
+   "t": 222.8,
+   "texte": "On peut même ajouter des informations au visuel,"
+  },
+  {
+   "t": 227.54,
+   "texte": "qui s'afficheront ensuite dans chaque type de visuel."
+  },
+  {
+   "t": 234.36,
+   "texte": "Dans Metabase, pour changer de visualisation, cliquez sur « Visualisation » : « Courbe », « Camembert », « Aire »… ici, « Barres horizontales »."
+  },
+  {
+   "t": 244.98,
+   "texte": "Pour la personnaliser, cliquez sur l'engrenage : réglez par exemple la « Mise en forme » des nombres."
+  },
+  {
+   "t": 253.82,
+   "texte": "Changez aussi les libellés et autres réglages, pour un graphique à votre goût."
+  },
+  {
+   "t": 262.32,
+   "texte": "Dans Power BI, les calculs personnalisés s'écrivent en DAX.",
+   "texte_oral": "Dans Power BI, les calculs personnalisés s'écrivent en dax."
+  },
+  {
+   "t": 267.02,
+   "texte": "Ici, on calcule simplement la moyenne des notes de la table Reviews."
+  },
+  {
+   "t": 272.8,
+   "texte": "On crée cette mesure, puis on l'utilise dans des visuels, comme ici."
+  },
+  {
+   "t": 280.48,
+   "texte": "Puis on trie, pour voir les produits les mieux notés."
+  },
+  {
+   "t": 285.26,
+   "texte": "Metabase a les expressions personnalisées : des formules pour créer une colonne, filtrer ou résumer vos données."
+  },
+  {
+   "t": 293.52,
+   "texte": "Par exemple, dans la table Orders, créons vite une colonne de prix unitaire."
+  },
+  {
+   "t": 299.24,
+   "texte": "Divisez Subtotal par Quantity, nommez-la « Prix unitaire », et voici le résultat."
+  },
+  {
+   "t": 306.08,
+   "texte": "On les utilise aussi pour résumer : choisissez « Expression personnalisée »."
+  },
+  {
+   "t": 312.02,
+   "texte": "Le bouton F ouvre le « Navigateur de fonctions », qui les liste toutes.",
+   "texte_oral": "Le bouton èf ouvre le Navigateur de fonctions, qui les liste toutes."
+  },
+  {
+   "t": 318.14,
+   "texte": "Disons qu'on veut la part des commandes dont le total dépasse 50.",
+   "texte_oral": "Disons qu'on veut la part des commandes dont le total dépasse cinquante."
+  },
+  {
+   "t": 324.2,
+   "texte": "On écrit Share([Total] > 50), on lui donne un nom, et voici le résultat.",
+   "texte_oral": "On écrit Share, Total supérieur à cinquante, on lui donne un nom, et voici le résultat."
+  },
+  {
+   "t": 330.38,
+   "texte": "On peut aussi regrouper par dimension."
+  },
+  {
+   "t": 334.06,
+   "texte": "Cliquez sur « Résumer » et, sous « Regrouper par », choisissez la colonne."
+  },
+  {
+   "t": 339.82,
+   "texte": "Ici, la catégorie du produit."
+  },
+  {
+   "t": 347.96,
+   "texte": "Power BI réunit plusieurs visuels sur une page : rapport ou tableau de bord."
+  },
+  {
+   "t": 356.14,
+   "texte": "Et tous ces visuels interagissent entre eux."
+  },
+  {
+   "t": 360.52,
+   "texte": "Dans Metabase : « Nouveau », puis « Tableau de bord » ; nommez-le et choisissez sa collection."
+  },
+  {
+   "t": 367.56,
+   "texte": "Ajoutez ensuite des questions déjà enregistrées."
+  },
+  {
+   "t": 371.34,
+   "texte": "Sélectionnons-en plusieurs."
+  },
+  {
+   "t": 374.62,
+   "texte": "Déplacez et redimensionnez facilement les cartes pour composer votre mise en page."
+  },
+  {
+   "t": 381.04,
+   "texte": "Ajoutez aussi une zone de texte, ou un « Titre », ici « Vue d'ensemble »."
+  },
+  {
+   "t": 387.2,
+   "texte": "Et des filtres : par exemple un filtre « Emplacement », que l'on relie aux cartes du tableau de bord."
+  },
+  {
+   "t": 397.0,
+   "texte": "Pour le rendre interactif, survolez une carte, cliquez sur « Comportement au clic », puis « Mettre à jour un filtre de tableau de bord »."
+  },
+  {
+   "t": 407.5,
+   "texte": "Choisissez le filtre « Emplacement », puis la colonne à filtrer."
+  },
+  {
+   "t": 413.64,
+   "texte": "Désormais, un clic sur la carte du monde filtre tout le tableau de bord."
+  },
+  {
+   "t": 420.66,
+   "texte": "Pour creuser, explorez le détail :"
+  },
+  {
+   "t": 423.64,
+   "texte": "cliquez sur un graphique, puis « Voir ces enregistrements »."
+  },
+  {
+   "t": 428.22,
+   "texte": "Et voilà : vous savez refaire dans Metabase ce que vous faisiez dans Power BI."
+  },
+  {
+   "t": 434.86,
+   "texte": "Merci d'avoir regardé, et à bientôt !"
+  }
+ ]
+}

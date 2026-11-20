@@ -1,0 +1,2458 @@
+{
+ "source": "travail/field-filters-smart-filters-for-sql-questions/original.mp4",
+ "duree": 418.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 8.94,
+   "texte_en": "Hey, I'm Alex from Metabase, and in this video, I want to show you how to create field filters, which are smart data-ware filters for your SQL questions."
+  },
+  {
+   "t": 9.6,
+   "fin": 13.84,
+   "texte_en": "For example, here is a SQL question with a filter for a category field."
+  },
+  {
+   "t": 13.98,
+   "fin": 26.12,
+   "texte_en": "It gives me a nice drop-down and only lists the values of product categories that actually exist in my table, where I have this one for date and it gives me some user-friendly options to restrict my date range."
+  },
+  {
+   "t": 26.58,
+   "fin": 28.2,
+   "texte_en": "These are both field filters."
+  },
+  {
+   "t": 28.7,
+   "fin": 37.4,
+   "texte_en": "This is also, by the way, the type of filter that you need if you want to be able to wire up your SQL question to dashboard filters, but I'll show you that in the next video."
+  },
+  {
+   "t": 38.7,
+   "fin": 42.9,
+   "texte_en": "If you create a question in our Graphical Query Builder, these kind of filters come for free."
+  },
+  {
+   "t": 43.6,
+   "fin": 54.16,
+   "texte_en": "But if you have a SQL question, I have one right here, just counting the number of products created every week, and by the way, I'm using Metabase simple database for this."
+  },
+  {
+   "t": 54.16,
+   "fin": 58.0,
+   "texte_en": "It comes with every Metabase instance, so you can follow along if you'd like."
+  },
+  {
+   "t": 59.78,
+   "fin": 72.38,
+   "texte_en": "If I want to restrict these products by category, I could do something like where category equals to, say, Gizmo, and run the question."
+  },
+  {
+   "t": 73.64,
+   "fin": 83.4,
+   "texte_en": "But if this chart is on a dashboard somewhere, I don't want my audience to have to go into the question and edit the SQL code every time they want to filter the data."
+  },
+  {
+   "t": 84.2,
+   "fin": 88.78,
+   "texte_en": "So Metabase gives you special syntax for introducing filters into SQL questions."
+  },
+  {
+   "t": 89.72,
+   "fin": 99.16,
+   "texte_en": "Instead of just hard coding category, I'm going to type double curly brackets and something like category filter."
+  },
+  {
+   "t": 99.52,
+   "fin": 100.76,
+   "texte_en": "This is just the name of the filter."
+  },
+  {
+   "t": 100.96,
+   "fin": 101.7,
+   "texte_en": "It can be anything."
+  },
+  {
+   "t": 102.96,
+   "fin": 107.54,
+   "texte_en": "You might have noticed that as soon as I typed these two things have happened."
+  },
+  {
+   "t": 108.18,
+   "fin": 110.94,
+   "texte_en": "I have an input field appear above the question."
+  },
+  {
+   "t": 110.94,
+   "fin": 115.62,
+   "texte_en": "I can type something in it, but it doesn't do anything yet."
+  },
+  {
+   "t": 116.5,
+   "fin": 118.82,
+   "texte_en": "And I have a variable sidebar appear on the right."
+  },
+  {
+   "t": 119.88,
+   "fin": 128.22,
+   "texte_en": "If I have a limited set of categories, I don't want my users to just have to type in the name of the category and remember every category that exists."
+  },
+  {
+   "t": 128.6,
+   "fin": 131.5,
+   "texte_en": "I want that data to come from the category field itself."
+  },
+  {
+   "t": 131.98,
+   "fin": 133.34,
+   "texte_en": "So this is key."
+  },
+  {
+   "t": 133.7,
+   "fin": 136.96,
+   "texte_en": "I change the variable type to field filter."
+  },
+  {
+   "t": 137.62,
+   "fin": 140.3,
+   "texte_en": "Metabase immediately asks me, which field do you want?"
+  },
+  {
+   "t": 140.46,
+   "fin": 142.54,
+   "texte_en": "And I say products category."
+  },
+  {
+   "t": 142.76,
+   "fin": 145.42,
+   "texte_en": "This is going to be the source for my dropdown."
+  },
+  {
+   "t": 146.42,
+   "fin": 156.12,
+   "texte_en": "You see that the input field changed to a dropdown and I can select Gizmo here, add filter, run the query and see just the results for Gizmos."
+  },
+  {
+   "t": 156.82,
+   "fin": 171.28,
+   "texte_en": "I could also select more than one category, update filter, run the query and get the result, or I could remove all the filters, run the query and get all of the data for all the categories."
+  },
+  {
+   "t": 172.04,
+   "fin": 175.2,
+   "texte_en": "Notice that we used a special syntax for the field filter."
+  },
+  {
+   "t": 175.76,
+   "fin": 184.58,
+   "texte_en": "If you used SQL variables in Metabase before, you might have used something like category equals double curly brackets."
+  },
+  {
+   "t": 185.18,
+   "fin": 188.36,
+   "texte_en": "This syntax will cause an error when you're using a field filter."
+  },
+  {
+   "t": 189.35,
+   "fin": 201.76,
+   "texte_en": "That's because to enable this smart data ware filtering where I'm pulling the data from an actual field, Metabase actually inserts a subquery into the filter block."
+  },
+  {
+   "t": 202.3,
+   "fin": 207.08,
+   "texte_en": "So this will then cause a syntax error because it does category equals subquery."
+  },
+  {
+   "t": 207.8,
+   "fin": 214.42,
+   "texte_en": "So when using a field filter, there is no equality, no nothing, just where and the filter block."
+  },
+  {
+   "t": 215.2,
+   "fin": 220.82,
+   "texte_en": "Run the query and you get this nice dropdown filter with values from a field."
+  },
+  {
+   "t": 221.58,
+   "fin": 226.12,
+   "texte_en": "And I can also do this for all kinds of fields, for example, for a date."
+  },
+  {
+   "t": 226.62,
+   "fin": 230.82,
+   "texte_en": "Let me add end and say date filter."
+  },
+  {
+   "t": 232.36,
+   "fin": 240.18,
+   "texte_en": "I see another input field appear and if I scroll through the variable sidebar, I have another variable up here."
+  },
+  {
+   "t": 240.18,
+   "fin": 247.22,
+   "texte_en": "Again, I'll change it to field filter and select products created at as a source."
+  },
+  {
+   "t": 248.02,
+   "fin": 259.02,
+   "texte_en": "I see that my input field changed to a date picker because Metabase read the created at field and realized that it's a date and gave you an appropriate type of filter."
+  },
+  {
+   "t": 259.72,
+   "fin": 263.82,
+   "texte_en": "But I actually don't really like this type of date filter."
+  },
+  {
+   "t": 263.82,
+   "fin": 269.9,
+   "texte_en": "My favorite type of filter is what's called a date filter."
+  },
+  {
+   "t": 271.16,
+   "fin": 276.88,
+   "texte_en": "And in this filter widget type, I can change month and year to a date filter."
+  },
+  {
+   "t": 276.94,
+   "fin": 282.26,
+   "texte_en": "It's called so generically because it gives you all possible options for filtering dates."
+  },
+  {
+   "t": 282.48,
+   "fin": 287.66,
+   "texte_en": "Like, for example, you can say relative dates, current and year."
+  },
+  {
+   "t": 288.24,
+   "fin": 292.66,
+   "texte_en": "And just get the data for the current year, which is currently 2024."
+  },
+  {
+   "t": 293.54,
+   "fin": 304.0,
+   "texte_en": "And again, notice that I just have end and then in double curly brackets, a filter block because that's where Metabase will insert some SQL magic."
+  },
+  {
+   "t": 305.48,
+   "fin": 309.42,
+   "texte_en": "Last thing I want to show you is the default values."
+  },
+  {
+   "t": 310.36,
+   "fin": 318.96,
+   "texte_en": "Right now, if I reopen this question, these filters will be cleared and I'll see all the data for all time, for all categories."
+  },
+  {
+   "t": 319.36,
+   "fin": 320.94,
+   "texte_en": "That might not be what I want."
+  },
+  {
+   "t": 320.94,
+   "fin": 333.06,
+   "texte_en": "Maybe I want to show my users, say, last three months by default when they see this question, but then give them the ability to maybe restrict or expand this time period."
+  },
+  {
+   "t": 333.72,
+   "fin": 342.32,
+   "texte_en": "So I can go into the variable sidebar and in the default filter, I can select, say, last three months."
+  },
+  {
+   "t": 342.72,
+   "fin": 345.16,
+   "texte_en": "I see that it appears up top here."
+  },
+  {
+   "t": 345.42,
+   "fin": 346.6,
+   "texte_en": "Let me run this question."
+  },
+  {
+   "t": 347.6,
+   "fin": 364.7,
+   "texte_en": "Now, if I save it, let's say, default values, save this question and then revisit it, I see that last three months appears there by default."
+  },
+  {
+   "t": 366.28,
+   "fin": 366.44,
+   "texte_en": "All right."
+  },
+  {
+   "t": 366.88,
+   "fin": 372.96,
+   "texte_en": "So field filters let you add filters to your SQL questions and they're connected to a field in your table."
+  },
+  {
+   "t": 372.96,
+   "fin": 387.04,
+   "texte_en": "That means they know what the data type is so they can give an appropriate type of filter widget and they're aware of what the values are in the field so they can give you something like a drop-down of values to choose from."
+  },
+  {
+   "t": 388.02,
+   "fin": 390.42,
+   "texte_en": "There are some limitations for field filters."
+  },
+  {
+   "t": 390.52,
+   "fin": 392.44,
+   "texte_en": "They don't work with all data types."
+  },
+  {
+   "t": 392.64,
+   "fin": 396.84,
+   "texte_en": "They work with category and date, but not every type in Metabase."
+  },
+  {
+   "t": 397.46,
+   "fin": 398.9,
+   "texte_en": "And they don't work with table aliases."
+  },
+  {
+   "t": 398.9,
+   "fin": 403.28,
+   "texte_en": "So make sure to check out our docs to read about those limitations."
+  },
+  {
+   "t": 404.14,
+   "fin": 413.56,
+   "texte_en": "And like I said before, this is exactly the type of filter that you need if you want to include your SQL question on a dashboard with a filter, which I'll tell you about in the next video."
+  }
+ ],
+ "zooms": [
+  [
+   10.4,
+   10.8,
+   18.6,
+   19.1,
+   2.0
+  ],
+  [
+   21.4,
+   21.7,
+   24.6,
+   25.0,
+   1.577
+  ],
+  [
+   46.8,
+   47.2,
+   71.3,
+   71.8,
+   2.0
+  ],
+  [
+   89.8,
+   90.2,
+   98.1,
+   98.5,
+   1.999
+  ],
+  [
+   108.2,
+   108.6,
+   113.8,
+   114.2,
+   1.988
+  ],
+  [
+   116.9,
+   117.2,
+   119.9,
+   120.2,
+   1.42
+  ],
+  [
+   123.1,
+   123.5,
+   129.3,
+   129.7,
+   1.999
+  ],
+  [
+   133.9,
+   134.3,
+   145.3,
+   145.8,
+   1.979
+  ],
+  [
+   146.6,
+   147.0,
+   151.7,
+   152.1,
+   1.999
+  ],
+  [
+   172.0,
+   172.4,
+   184.7,
+   185.1,
+   1.993
+  ],
+  [
+   199.6,
+   200.0,
+   218.5,
+   219.0,
+   2.0
+  ],
+  [
+   224.2,
+   224.6,
+   232.9,
+   233.3,
+   2.0
+  ],
+  [
+   233.8,
+   234.2,
+   234.9,
+   235.4,
+   2.0
+  ],
+  [
+   236.1,
+   236.5,
+   247.3,
+   247.6,
+   1.383
+  ],
+  [
+   249.5,
+   249.9,
+   259.4,
+   259.8,
+   2.0
+  ],
+  [
+   265.2,
+   265.6,
+   277.1,
+   277.5,
+   2.0
+  ],
+  [
+   296.4,
+   296.8,
+   300.3,
+   300.7,
+   1.993
+  ],
+  [
+   337.3,
+   337.6,
+   342.2,
+   342.5,
+   1.224
+  ],
+  [
+   343.3,
+   343.7,
+   344.6,
+   345.5,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.161,
+   0.234
+  ],
+  [
+   0.458,
+   0.525
+  ],
+  [
+   0.161,
+   0.269
+  ],
+  [
+   0.079,
+   0.252
+  ],
+  [
+   0.079,
+   0.059
+  ],
+  [
+   0.808,
+   0.393
+  ],
+  [
+   0.181,
+   0.123
+  ],
+  [
+   0.821,
+   0.353
+  ],
+  [
+   0.079,
+   0.209
+  ],
+  [
+   0.079,
+   0.187
+  ],
+  [
+   0.504,
+   0.433
+  ],
+  [
+   0.161,
+   0.276
+  ],
+  [
+   0.329,
+   -0.001
+  ],
+  [
+   0.789,
+   0.441
+  ],
+  [
+   0.402,
+   0.378
+  ],
+  [
+   0.919,
+   0.549
+  ],
+  [
+   0.108,
+   0.26
+  ],
+  [
+   0.6,
+   0.898
+  ],
+  [
+   0.344,
+   -0.002
+  ]
+ ],
+ "fondus": [
+  [
+   413.5,
+   414.9
+  ]
+ ],
+ "fenetre_ref": [
+  235,
+  117,
+  1451,
+  845
+ ],
+ "changements_ecran": [
+  3.3,
+  3.4,
+  45.5,
+  141.6,
+  142.4,
+  151.4,
+  202.6,
+  215.0,
+  215.8,
+  274.8,
+  275.6,
+  348.2,
+  349.4,
+  356.8,
+  358.0
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Carte d'intro (post-production) : titre « Getting started / Field filters: smart filters for SQL questions », fenêtre zoomée ×2,3 avec le menu Product category ouvert, face cam grande",
+   "ecran": "Carte titre",
+   "fin": 3.3,
+   "phrase": 0
+  },
+  {
+   "t": 3.4,
+   "type": "coupe",
+   "cible": "Coupe sèche (3,25-3,35 s) de la carte d'intro vers le plan large de la question Q1 (117 lignes, aucun filtre actif, titre visible « SQL question with Filters - Count of Products created by week »)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "fin": 10.3,
+   "phrase": 0
+  },
+  {
+   "t": 10.4,
+   "type": "zoom",
+   "cible": "Zoom ×2 sur la barre de filtres (voir zooms_detail 1)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "phrase": 1
+  },
+  {
+   "t": 13.0,
+   "type": "survol",
+   "cible": "widget « Product category » (barre de filtres, 1er widget, flèche puis main)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 13.0,
+   "t_clic": 13.5,
+   "phrase": 1
+  },
+  {
+   "t": 13.5,
+   "type": "clic",
+   "cible": "widget « Product category » -> menu déroulant (champ « Search the list », cases Doohickey, Gadget, Gizmo, Widget, bouton « Add filter » grisé)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 13.0,
+   "t_clic": 13.5,
+   "note": "menu visible dès 13,67",
+   "phrase": 1
+  },
+  {
+   "t": 16.5,
+   "type": "clic",
+   "cible": "case « Gizmo » (3e ligne, ordre Doohickey, Gadget, Gizmo, Widget)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 15.7,
+   "t_clic": 16.5,
+   "note": "le curseur passe d'abord sur Gadget (15,3) puis Gizmo (15,7) ; case cochée à 16,67 ; le bouton Add filter devient bleu",
+   "phrase": 2
+  },
+  {
+   "t": 17.5,
+   "type": "clic",
+   "cible": "case « Doohickey » (1re ligne) en plus de Gizmo",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 17.0,
+   "t_clic": 17.5,
+   "note": "2 cases cochées à 17,67",
+   "phrase": 2
+  },
+  {
+   "t": 18.4,
+   "type": "clic",
+   "cible": "bouton « Add filter » (bas du menu, bleu)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 18.0,
+   "t_clic": 18.4,
+   "note": "curseur sur le bouton dès 18,0 ; widget = « 2 selections » à 18,67 ; zoom de sortie 18,6-19,1 ; requête relancée (spinner 18,9), la ligne 74 lignes",
+   "phrase": 2
+  },
+  {
+   "t": 21.7,
+   "type": "clic",
+   "cible": "widget « Date range » (2e widget, à droite de Product category)",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 21.1,
+   "t_clic": 21.7,
+   "note": "zoom ×1,58 entre 21,4 et 21,8 ; menu ouvert à 22,0 : Today, Yesterday, Last Week, Last 7 Days, Last 30 Days / Last Month, Last 3 Months, Last 12 Months / Specific dates…, Relative dates…, Exclude…",
+   "phrase": 2
+  },
+  {
+   "t": 24.2,
+   "type": "clic",
+   "cible": "entrée « Last 12 Months » du menu Date range",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 23.7,
+   "t_clic": 24.2,
+   "note": "widget = « Previous 12 Months » à 24,33 ; graphique 27 lignes ; sortie de zoom 24,6-25,0",
+   "phrase": 2
+  },
+  {
+   "t": 25.0,
+   "type": "attente",
+   "cible": "Aucune action : face cam, curseur immobile (~1330,670 à 36 s) ; narration sur les filtres de dashboard",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "fin": 44.4,
+   "phrase": 2
+  },
+  {
+   "t": 44.8,
+   "type": "survol",
+   "cible": "curseur en haut de la fenêtre (vers 590,185 à 45,1) avant la coupe",
+   "ecran": "Q1 « SQL question with Filters - Count of Products created by week » (graphique ligne, filtres Product category + Date range), fenêtre au repos",
+   "t_arrivee": 44.8,
+   "note": "aucun clic visible",
+   "phrase": 6
+  },
+  {
+   "t": 45.4,
+   "type": "coupe",
+   "cible": "Coupe de montage 45,3-45,5 : on passe de Q1 à « SQL example - Products created by week » ouverte en éditeur SQL (SQL ci-dessous, 117 lignes, bouton « Explore results » en haut à droite) ; le curseur se retrouve à gauche, hors fenêtre (~135,415)",
+   "ecran": "Q2 « SQL example - Products created by week », plan large",
+   "fin": 46.7,
+   "phrase": 6
+  },
+  {
+   "t": 46.8,
+   "type": "zoom",
+   "cible": "Zoom ×2 sur l'éditeur SQL (fp 468,344) jusqu'à 71,3",
+   "ecran": "Q2 éditeur SQL",
+   "phrase": 6
+  },
+  {
+   "t": 63.2,
+   "type": "clic",
+   "cible": "fin de la ligne 5 « products » dans l'éditeur (curseur I-beam, caret en fin de ligne)",
+   "ecran": "Q2 éditeur SQL",
+   "t_arrivee": 62.8,
+   "t_clic": 63.2,
+   "phrase": 8
+  },
+  {
+   "t": 64.2,
+   "type": "saisie",
+   "cible": "touche Entrée : nouvelle ligne 6 vide entre « products » et « GROUP BY » (8 lignes)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "\\n",
+   "debut": 64.2,
+   "fin": 64.3,
+   "phrase": 8
+  },
+  {
+   "t": 65.4,
+   "type": "saisie",
+   "cible": "ligne 6 : « WHERE category = 'Gizmo' » (autocomplétion Ace : WHERE à 65,6-66,4 ; category 66,4-67,3 ; = 67,6-68,0 ; ' 68,4 ; Gizmo 68,8-70,0 ; ' fermant 70,4)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "WHERE category = 'Gizmo'",
+   "debut": 65.4,
+   "fin": 70.5,
+   "phrase": 8
+  },
+  {
+   "t": 71.9,
+   "type": "clic",
+   "cible": "bouton « Run query » (carré bleu à droite de l'éditeur) ; zoom de sortie 71,4-71,8",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 71.6,
+   "t_clic": 71.9,
+   "note": "tooltip « Run query » à 72,0 ; graphique : 67 lignes à 72,5",
+   "phrase": 8
+  },
+  {
+   "t": 72.5,
+   "type": "attente",
+   "cible": "Aucune action : face cam, curseur I-beam immobile (~1050,340) jusqu'à 89,0 ; narration 73-89 sur le dashboard et la syntaxe spéciale",
+   "ecran": "Q2 plan large",
+   "fin": 89.0,
+   "phrase": 8
+  },
+  {
+   "t": 89.3,
+   "type": "survol",
+   "cible": "curseur I-beam sur la ligne 6 (vers 'Gizmo') ; zoom ×2 89,8-90,2 (fp 350,330)",
+   "ecran": "Q2 éditeur SQL",
+   "t_arrivee": 89.3,
+   "phrase": 10
+  },
+  {
+   "t": 90.7,
+   "type": "glisser",
+   "cible": "sélection « category = 'Gizmo' » dans la ligne 6 (clic au début de 'category' à 90,75, glisser jusqu'après 'Gizmo' à 91,0 ; surlignage bleu 91,0-92,8)",
+   "ecran": "Q2 éditeur SQL",
+   "debut": 90.7,
+   "fin": 91.0,
+   "phrase": 11
+  },
+  {
+   "t": 92.9,
+   "type": "saisie",
+   "cible": "suppression de la sélection (Retour arrière) : la ligne 6 devient « WHERE » + espace",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "",
+   "debut": 92.8,
+   "fin": 93.0,
+   "phrase": 11
+  },
+  {
+   "t": 94.0,
+   "type": "saisie",
+   "cible": "« {{ » : ouverture d'accolades doubles (auto-fermées « {{}} » à 94,0-94,5)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "{{",
+   "debut": 93.9,
+   "fin": 94.5,
+   "phrase": 11
+  },
+  {
+   "t": 97.0,
+   "type": "saisie",
+   "cible": "nom de variable dans les accolades : « category_filter » (autocomplétion « category » PRODUCTS à 98,0 ; vu « {{category}} » à 98,0, « category_fil » à 99,0, final {{category_filter}} à ~99,5)",
+   "ecran": "Q2 éditeur SQL puis plan large",
+   "texte": "{{category_filter}}",
+   "debut": 96.6,
+   "fin": 99.5,
+   "note": "la frappe traverse la sortie de zoom (98,1-98,5) ; les accolades sont tapées à 94,0 puis une pause jusqu'à 96,4 (accolades vides visibles)",
+   "phrase": 11
+  },
+  {
+   "t": 98.3,
+   "type": "apparition",
+   "cible": "le panneau « Variables » (onglets SETTINGS / HELP) apparaît à droite ; le champ de saisie « Category » apparaît dans la barre au-dessus de l'éditeur (libellé qui suit la frappe : Category -> Category Fil -> Category Filter à ~101)",
+   "ecran": "Q2 plan large : panneau Variables : Variable name category_filter, Variable type Text, Filter widget label Category Filter, How should users filter on this variable? Input box (sélectionné), Dropdown list, Search box ; Default filter widget value",
+   "fin": 108.0,
+   "phrase": 11
+  },
+  {
+   "t": 110.7,
+   "type": "clic",
+   "cible": "champ de saisie « Category Filter » (type Text) dans la barre du haut ; zoom ×2 108,3-113,8",
+   "ecran": "Q2 zoomé barre du haut",
+   "t_arrivee": 108.8,
+   "t_clic": 110.7,
+   "note": "curseur I-beam sur le champ 108,8-110,6 ; bordure bleue/libellé flottant à 110,8",
+   "phrase": 16
+  },
+  {
+   "t": 111.5,
+   "type": "saisie",
+   "cible": "champ Category Filter : « kitten » (k 111,6 ; kit 112,0 ; kitte 112,4 ; kitten 112,9)",
+   "ecran": "Q2 zoomé",
+   "texte": "kitten",
+   "debut": 111.5,
+   "fin": 113.0,
+   "note": "le champ ne filtre rien (aucune exécution) ; sortie de zoom 113,8-114,2",
+   "phrase": 16
+  },
+  {
+   "t": 116.9,
+   "type": "survol",
+   "cible": "panneau Variables (plan ×1,42 sans curseur visible) : narration « variable sidebar appear on the right »",
+   "ecran": "Q2 panneau Variables",
+   "fin": 120.0,
+   "phrase": 17
+  },
+  {
+   "t": 123.1,
+   "type": "survol",
+   "cible": "champ Category Filter = kitten (zoom ×2) ; aucune action du curseur",
+   "ecran": "Q2 zoomé",
+   "fin": 129.2,
+   "phrase": 18
+  },
+  {
+   "t": 135.3,
+   "type": "clic",
+   "cible": "liste « Variable type » (valeur Text) dans le panneau Variables (zoom ×2, point fixe 1426,415)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 134.8,
+   "t_clic": 135.2,
+   "note": "liste ouverte à 135,4 : Text (surligné), Number, Date, Field Filter ; curseur main à 134,8 sur le libellé « Filter widget label » (passage)",
+   "phrase": 21
+  },
+  {
+   "t": 136.2,
+   "type": "clic",
+   "cible": "entrée « Field Filter » (4e entrée de la liste)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 135.9,
+   "t_clic": 136.2,
+   "note": "la liste de tables « Sample Database » (Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews) s'ouvre à 136,6 avec le champ « Field to map to (required) » : « Select… »",
+   "phrase": 21
+  },
+  {
+   "t": 138.6,
+   "type": "clic",
+   "cible": "champ « Field to map to » (« Select… » en bas du panneau)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 138.3,
+   "t_clic": 138.8,
+   "note": "le sélecteur de table est déjà ouvert à 136,6 ; le curseur arrive sur Select… à 138,4",
+   "phrase": 22
+  },
+  {
+   "t": 140.1,
+   "type": "clic",
+   "cible": "table « Products » dans la liste Sample Database",
+   "ecran": "Q2 sélecteur de champ",
+   "t_arrivee": 139.7,
+   "t_clic": 140.1,
+   "note": "mesure SIFT impossible 136,8-141,5 (menus) ; liste des champs à 141,4 : ID, Ean, Title, Category, Vendor, Price, Rating, Created At, champ « Find… »",
+   "phrase": 22
+  },
+  {
+   "t": 142.3,
+   "type": "clic",
+   "cible": "champ « Category » (type texte, 4e de la liste après ID, Ean, Title)",
+   "ecran": "Q2 sélecteur de champ",
+   "t_arrivee": 141.9,
+   "t_clic": 142.3,
+   "note": "curseur passe sur Vendor (141,4) puis Category (141,9) ; « PRODUCTS Category » affiché dans Field to map to à 142,6",
+   "phrase": 23
+  },
+  {
+   "t": 143.2,
+   "type": "survol",
+   "cible": "nom de variable « category_filter » (texte bleu dans le panneau, 143,2-145,4) ; sortie de zoom 145,4-145,8",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 143.2,
+   "fin": 145.4,
+   "phrase": 24
+  },
+  {
+   "t": 147.4,
+   "type": "clic",
+   "cible": "widget « Category Filter » dans la barre du haut (devenu une liste déroulante avec icône) ; zoom ×2 146,6-147,0",
+   "ecran": "Q2 zoomé barre du haut",
+   "t_arrivee": 146.9,
+   "t_clic": 147.5,
+   "note": "menu ouvert à 148,3 : champ « Search the list », Doohickey, Gizmo, Gadget, Widget (ordre différent de la Q1) et « Add filter » grisé",
+   "phrase": 25
+  },
+  {
+   "t": 150.7,
+   "type": "clic",
+   "cible": "case « Gizmo » (2e ligne) dans le menu du widget",
+   "ecran": "Q2 zoomé",
+   "t_arrivee": 150.3,
+   "t_clic": 150.7,
+   "note": "curseur arrive sur Doohickey 149,7 puis Gizmo 150,3",
+   "phrase": 25
+  },
+  {
+   "t": 151.4,
+   "type": "clic",
+   "cible": "bouton « Add filter » (bas du menu)",
+   "ecran": "Q2 zoomé -> plan large",
+   "t_arrivee": 151.0,
+   "t_clic": 151.4,
+   "note": "widget = « Gizmo » à 151,67 (sortie de zoom 151,3-152,1)",
+   "phrase": 25
+  },
+  {
+   "t": 152.5,
+   "type": "clic",
+   "cible": "bouton « Run query »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 152.3,
+   "t_clic": 152.5,
+   "note": "spinner « DOING SCIENCE » à 153,0 ; 67 lignes à 153,7",
+   "phrase": 25
+  },
+  {
+   "t": 156.8,
+   "type": "clic",
+   "cible": "widget « Gizmo » (barre du haut) pour le rouvrir",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 156.4,
+   "t_clic": 156.8,
+   "note": "menu ouvert à 157,0 : Gizmo coché en 1re ligne, puis Doohickey, Gadget, Widget ; bouton « Update filter »",
+   "phrase": 26
+  },
+  {
+   "t": 157.9,
+   "type": "clic",
+   "cible": "case « Gadget » (3e ligne)",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 157.5,
+   "t_clic": 157.9,
+   "note": "la valeur du widget devient « Gizmo, Gadget » (2 valeurs) ; à vérifier : la case cliquée est celle de Gadget (3e)",
+   "phrase": 26
+  },
+  {
+   "t": 159.5,
+   "type": "clic",
+   "cible": "bouton « Update filter »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 159.2,
+   "t_clic": 159.5,
+   "phrase": 26
+  },
+  {
+   "t": 160.8,
+   "type": "clic",
+   "cible": "bouton « Run query »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 160.5,
+   "t_clic": 160.8,
+   "note": "résultat environ 200 lignes à 161,3",
+   "phrase": 26
+  },
+  {
+   "t": 164.4,
+   "type": "clic",
+   "cible": "croix « x » du widget Category Filter (retire toutes les valeurs)",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 164.0,
+   "t_clic": 164.4,
+   "note": "widget vide (« Category Filter ») à 165,33",
+   "phrase": 26
+  },
+  {
+   "t": 166.4,
+   "type": "clic",
+   "cible": "bouton « Run query »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 166.0,
+   "t_clic": 166.4,
+   "note": "tooltip à 166,67 ; 117 lignes à 167,3 ; curseur immobile ~ (1590,675) ensuite jusqu'à 172",
+   "phrase": 26
+  },
+  {
+   "t": 172.0,
+   "type": "zoom",
+   "cible": "Zoom ×2 sur l'éditeur (fp 350,275 puis 350,327 à 178,3) : curseur main au bout de la ligne 6 (vers 1285,300) 172,6-178,0",
+   "ecran": "Q2 éditeur SQL",
+   "t_arrivee": 172.6,
+   "phrase": 27
+  },
+  {
+   "t": 178.7,
+   "type": "clic",
+   "cible": "début de la ligne 6, juste après « WHERE » (I-beam ; caret placé entre « WHERE » et « {{ »)",
+   "ecran": "Q2 éditeur SQL",
+   "t_arrivee": 178.5,
+   "t_clic": 178.8,
+   "phrase": 28
+  },
+  {
+   "t": 180.6,
+   "type": "saisie",
+   "cible": "« category= » inséré avant {{category_filter}} (autocomplétion « category_filter local » proposée à 181,0 et ignorée) -> « WHERE category={{category_filter}} » (sans espaces autour du =)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "category=",
+   "debut": 180.4,
+   "fin": 182.8,
+   "phrase": 28
+  },
+  {
+   "t": 186.4,
+   "type": "clic",
+   "cible": "bouton « Run query » ; sortie de zoom 184,7-185,1",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 186.0,
+   "t_clic": 186.4,
+   "note": "résultat à 187,0 : erreur (voir notes.erreur_sql)",
+   "phrase": 29
+  },
+  {
+   "t": 187.0,
+   "type": "apparition",
+   "cible": "message d'erreur « An error occurred in your query » (icône triangle rouge), encadré : Values of types \"BOOLEAN\" and \"INTEGER\" are not comparable; SQL statement: SELECT date_trunc ('week', created_at) AS week, count(*) AS ct FROM products WHERE category=1 = 1 GROUP BY week; [90110-214] ; lien « Learn how to debug SQL errors » ; « Showing 0 rows »",
+   "ecran": "Q2 plan large",
+   "fin": 199.0,
+   "phrase": 29
+  },
+  {
+   "t": 203.3,
+   "type": "glisser",
+   "cible": "sélection « category= » dans la ligne 6 (surlignage de 203,3 à ~214,0 ; caret entre « category= » et {{category_filter}}) ; zoom ×2 199,6-200,0",
+   "ecran": "Q2 éditeur SQL zoomé",
+   "debut": 203.0,
+   "fin": 204.0,
+   "note": "le surlignage reste de 203,3 à 214,0 (narration sur l'erreur) ; la sélection ressemble à un double-clic sur « category » puis maj+flèches",
+   "phrase": 31
+  },
+  {
+   "t": 214.3,
+   "type": "saisie",
+   "cible": "suppression de « category= » (Retour arrière) -> « WHERE {{category_filter}} » (sans égalité)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "",
+   "debut": 214.0,
+   "fin": 214.6,
+   "note": "date exacte ±0,3 : la coupe/pan à 215,0 masque l'image ; la requête est lancée à ~214,9",
+   "phrase": 32
+  },
+  {
+   "t": 214.9,
+   "type": "clic",
+   "cible": "bouton « Run query » (tooltip à 215,0, spinner « DOING SCIENCE »)",
+   "ecran": "Q2 zoomé -> plan large",
+   "t_arrivee": 214.7,
+   "t_clic": 214.9,
+   "note": "la caméra panote vers le bouton (215,0-215,6) puis vers la barre du haut (216,1)",
+   "phrase": 33
+  },
+  {
+   "t": 216.5,
+   "type": "clic",
+   "cible": "widget « Category Filter » (barre du haut)",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 216.0,
+   "t_clic": 216.5,
+   "note": "menu ouvert à 217,0 : Search the list, Doohickey, Gizmo, Gadget, Widget (aucune case cochée) ; sortie de zoom 218,5-219,0 ; menu visible jusqu'à ~222,5 (curseur sur le champ de recherche à 221,5)",
+   "phrase": 33
+  },
+  {
+   "t": 223.0,
+   "type": "clic",
+   "cible": "éditeur SQL, fin de la ligne 6 (caret après {{category_filter}}) ; zoom ×2 224,2-224,6",
+   "ecran": "Q2 éditeur SQL",
+   "t_arrivee": 222.4,
+   "t_clic": 223.5,
+   "note": "I-beam visible 222,2-223,8",
+   "phrase": 34
+  },
+  {
+   "t": 227.4,
+   "type": "saisie",
+   "cible": "« and » puis espace, après l'espace déjà présent en fin de ligne (autocomplétion « and keyword » à 227,5) -> ligne 6 « WHERE {{category_filter}}  and »",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "and ",
+   "debut": 227.2,
+   "fin": 228.3,
+   "phrase": 35
+  },
+  {
+   "t": 228.8,
+   "type": "saisie",
+   "cible": "« {{ » (accolades auto-fermées à 228,9)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "{{",
+   "debut": 228.6,
+   "fin": 229.2,
+   "phrase": 35
+  },
+  {
+   "t": 229.3,
+   "type": "saisie",
+   "cible": "nom de variable « date_filter » : « Dat » 229,8 ; « Date » 230,2 ; « Date_Fil… » 231,1 ; final {{date_filter}} à 232,0 ; autocomplétion date_trunc / date / update / database ignorée (le champ « Date Filter » apparaît dans la barre au fil de la frappe, type Text)",
+   "ecran": "Q2 éditeur SQL",
+   "texte": "date_filter",
+   "debut": 229.3,
+   "fin": 232.0,
+   "note": "résultat ligne 6 : WHERE {{category_filter}} and {{date_filter}}  (lu à 306 s : deux espaces avant « and » car un espace final existait déjà, un seul après)",
+   "phrase": 35
+  },
+  {
+   "t": 233.0,
+   "type": "apparition",
+   "cible": "sortie de zoom 233,0-233,3 : le champ « Date Filter » (libellé flottant) apparaît dans la barre du haut à droite de « Category Filter » ; le panneau Variables a défilé jusqu'à la variable date_filter (zoom ×2 sur la barre 233,8-235,4)",
+   "ecran": "Q2 plan large puis zoomé barre",
+   "fin": 235.4,
+   "phrase": 36
+  },
+  {
+   "t": 236.2,
+   "type": "survol",
+   "cible": "panneau Variables : variable « date_filter » (libellé « Filter widget label » Date Filter, « How should users filter on this variable? » : Dropdown list / Search box / Input box ; Default filter widget value : Enter a default value…, toggle « Always require a value ») ; zoom ×1,38 236,1-247,5",
+   "ecran": "Q2 panneau Variables",
+   "fin": 240.0,
+   "phrase": 36
+  },
+  {
+   "t": 241.3,
+   "type": "clic",
+   "cible": "liste « Variable type » de date_filter (valeur Text) dans le panneau",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 240.2,
+   "t_clic": 241.3,
+   "note": "liste ouverte à 241,5 : Text, Number, Date, Field Filter",
+   "phrase": 37
+  },
+  {
+   "t": 242.2,
+   "type": "clic",
+   "cible": "entrée « Field Filter »",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 241.8,
+   "t_clic": 242.2,
+   "note": "liste Sample Database ouverte à 242,5",
+   "phrase": 37
+  },
+  {
+   "t": 244.2,
+   "type": "clic",
+   "cible": "table « Products » (liste Sample Database)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 242.6,
+   "t_clic": 244.2,
+   "note": "curseur sur Products dès 242,6 ; liste des champs à 244,5 (ID, Ean, Title, Category, Vendor, Price, Rating, Created At) ; curseur passe sur Rating (244,5)",
+   "phrase": 37
+  },
+  {
+   "t": 245.8,
+   "type": "clic",
+   "cible": "champ « Created At » (dernier de la liste, icône calendrier)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 245.5,
+   "t_clic": 245.8,
+   "note": "« PRODUCTS Created At » ; Filter widget type = « Month and Year » (valeur par défaut) à 246,0",
+   "phrase": 37
+  },
+  {
+   "t": 246.5,
+   "type": "survol",
+   "cible": "panneau Variables : « Field to map to » Products Created At, Filter widget type Month and Year (curseur près du libellé « Field to map to » 246,5-247,2) ; sortie de zoom 247,3-247,6",
+   "ecran": "Q2 panneau Variables",
+   "fin": 249.0,
+   "phrase": 37
+  },
+  {
+   "t": 250.0,
+   "type": "clic",
+   "cible": "widget « Date Filter » (barre du haut ; devenu un sélecteur) ; zoom ×2 249,5-249,9 (fp 818,436)",
+   "ecran": "Q2 zoomé barre du haut",
+   "t_arrivee": 249.0,
+   "t_clic": 250.0,
+   "note": "sélecteur Month and Year ouvert 250,3-259,5 : année 2024 avec flèche, grille January…December (janvier à décembre en 4 lignes) ; curseur immobile",
+   "phrase": 38
+  },
+  {
+   "t": 259.7,
+   "type": "clic",
+   "cible": "clic hors du sélecteur (il se ferme ; sortie de zoom 259,4-259,8)",
+   "ecran": "Q2 plan large",
+   "t_clic": 259.7,
+   "phrase": 39
+  },
+  {
+   "t": 265.2,
+   "type": "zoom",
+   "cible": "Zoom ×2 sur le bas-droit du panneau Variables (fp 1568,581)",
+   "ecran": "Q2 panneau Variables",
+   "fin": 277.1,
+   "phrase": 40
+  },
+  {
+   "t": 270.0,
+   "type": "survol",
+   "cible": "liste « Filter widget type » (valeur Month and Year) : le curseur oscille sur la liste 267,5-274,2 (survol, puis sur le libellé « Date Filter » 269,5)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 267.5,
+   "fin": 274.2,
+   "phrase": 40
+  },
+  {
+   "t": 274.5,
+   "type": "clic",
+   "cible": "liste « Filter widget type » (Month and Year)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 274.0,
+   "t_clic": 274.6,
+   "note": "liste ouverte à 275,05 : Month and Year (surligné), Quarter and Year, Single Date, Date Range, Relative Date, Date Filter ; la caméra descend (pan 275,4-275,8) ; Date Filter est la dernière entrée",
+   "phrase": 41
+  },
+  {
+   "t": 276.9,
+   "type": "clic",
+   "cible": "entrée « Date Filter » (dernière de la liste)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 275.8,
+   "t_clic": 276.9,
+   "note": "menu défilant 275,3-276,8 (le curseur reste sur Date Filter dès 275,8) ; sélection visible à 277,05 ; ensuite le champ Date Filter dans la barre est 'Date Filter' ; sortie de zoom 277,1-277,5 ; au bas le toggle « Always require a value » avec texte « When enabled, people can change the value or reset it, but can't clear it entirely. »",
+   "phrase": 42
+  },
+  {
+   "t": 278.4,
+   "type": "clic",
+   "cible": "widget « Date Filter » (barre du haut, 2e widget)",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 278.0,
+   "t_clic": 278.4,
+   "note": "menu ouvert à 278,55 : Today, Yesterday, Last Week, Last 7 Days, Last 30 Days / Last Month, Last 3 Months, Last 12 Months / Specific dates…, Relative dates…, Exclude… ; le curseur reste sur le widget 278,3-282,3",
+   "phrase": 42
+  },
+  {
+   "t": 283.6,
+   "type": "survol",
+   "cible": "entrées « Specific dates… » (283,5) puis « Relative dates… » (283,75) du menu",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 283.5,
+   "phrase": 43
+  },
+  {
+   "t": 284.6,
+   "type": "clic",
+   "cible": "entrée « Relative dates… » du menu",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 283.8,
+   "t_clic": 284.6,
+   "note": "panneau à onglets Past / Current / Next à 284,75 (Past sélectionné par défaut, champ « 30 days », date range « May 28 - Jun 26 », bouton « Add filter »)",
+   "phrase": 43
+  },
+  {
+   "t": 285.9,
+   "type": "clic",
+   "cible": "onglet « Current »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 285.4,
+   "t_clic": 285.9,
+   "note": "onglet Current actif à 286,0 : unités Day, Week, Month, Quarter, Year",
+   "phrase": 43
+  },
+  {
+   "t": 287.1,
+   "type": "clic",
+   "cible": "unité « Year »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 286.8,
+   "t_clic": 287.1,
+   "note": "le widget devient « This Year » à 287,5 (filtre appliqué directement, pas de bouton Add filter pour ce choix à 287,3)",
+   "phrase": 43
+  },
+  {
+   "t": 288.6,
+   "type": "clic",
+   "cible": "bouton « Run query »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 288.3,
+   "t_clic": 288.6,
+   "note": "tooltip 288,5 ; spinner 288,75 ; « Showing 36 rows » 289,0 (courbe d'avril 2024 à janvier 2025 : axe mois)",
+   "phrase": 44
+  },
+  {
+   "t": 289.5,
+   "type": "survol",
+   "cible": "curseur I-beam immobile sur l'éditeur (~1330,320 à 290-293)",
+   "ecran": "Q2 plan large",
+   "fin": 296.0,
+   "phrase": 44
+  },
+  {
+   "t": 296.5,
+   "type": "clic",
+   "cible": "éditeur SQL : « and {{date_filter}} » de la ligne 6 (I-beam à gauche de {{date_filter}}, caret dans les accolades ; accolades surlignées jusqu'à ~305)",
+   "ecran": "Q2 éditeur SQL zoomé",
+   "t_arrivee": 296.0,
+   "t_clic": 296.5,
+   "note": "zoom ×2 296,4-300,4 (fp 392,337) ; la ligne 6 lit « WHERE {{category_filter}} and {{date_filter}} »",
+   "phrase": 45
+  },
+  {
+   "t": 305.3,
+   "type": "coupe",
+   "cible": "Entre 305,17 et 305,33 le widget passe de « This Year » (36 lignes) à « Previous 12 Months » (27 lignes) sans interaction visible : coupe de montage ou action non filmée ; le curseur est arrêté vers (1060,595) dès 305,0",
+   "ecran": "Q2 plan large",
+   "note": "pour rejouer : choisir « Last 12 Months » dans le menu Date Filter (comme à 24,2) avant 305,3",
+   "phrase": 46
+  },
+  {
+   "t": 313.9,
+   "type": "clic",
+   "cible": "croix « x » du widget Date Filter (valeur Previous 12 Months) pour la retirer",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 313.5,
+   "t_clic": 313.9,
+   "note": "curseur main à 313,5-313,8 sur le widget ; widget vidé (« Date Filter ») à 314,0",
+   "phrase": 47
+  },
+  {
+   "t": 315.0,
+   "type": "clic",
+   "cible": "bouton « Run query »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 314.7,
+   "t_clic": 315.0,
+   "note": "tooltip 315,0-315,25 ; 117 lignes à 315,5 ; curseur flèche ensuite immobile ~(1190,665) 316-318",
+   "phrase": 47
+  },
+  {
+   "t": 318.5,
+   "type": "attente",
+   "cible": "Aucune action visible : face cam, curseur flèche immobile (~1190,665) ; narration sur les valeurs par défaut (« last three months »)",
+   "ecran": "Q2 plan large",
+   "fin": 335.0,
+   "phrase": 47
+  },
+  {
+   "t": 335.3,
+   "type": "survol",
+   "cible": "curseur vers le panneau Variables, section Filter widget label / Default filter widget value ; à 335,67 le panneau défile brièvement vers le haut (variable category_filter visible) puis revient à date_filter à 336,0 ; zoom ×1,22 337,3-342,2 (fp 1105,876)",
+   "ecran": "Q2 panneau Variables",
+   "t_arrivee": 335.3,
+   "fin": 338.0,
+   "phrase": 50
+  },
+  {
+   "t": 339.0,
+   "type": "clic",
+   "cible": "champ « Default filter widget value » (« Select a default value… ») dans le panneau Variables",
+   "ecran": "Q2 panneau Variables zoomé",
+   "t_arrivee": 338.3,
+   "t_clic": 339.1,
+   "note": "menu des options à 339,67 : Today, Yesterday, Last Week, Last 7 Days, Last 30 Days / Last Month, Last 3 Months, Last 12 Months / Specific dates…, Relative dates…, Exclude… ; le curseur descend 340,0-341,0",
+   "phrase": 50
+  },
+  {
+   "t": 341.5,
+   "type": "clic",
+   "cible": "entrée « Last 3 Months » du menu (6e entrée, groupe Last Month, Last 3 Months, Last 12 Months)",
+   "ecran": "Q2 panneau Variables zoomé",
+   "t_arrivee": 341.0,
+   "t_clic": 341.5,
+   "note": "curseur passe sur Last 12 Months (340,5) puis revient sur Last 3 Months (341,0) ; champ = « Previous 3 Months » avec croix à 341,7 ; le widget du haut devient « Previous 3 Months » à 342,4",
+   "phrase": 50
+  },
+  {
+   "t": 343.0,
+   "type": "survol",
+   "cible": "widget « Date Filter : Previous 3 Months » (barre du haut) ; zoom ×2 sur la barre 343,3-345,5 (fp 734,115) ; narration « I see that it appears up top here »",
+   "ecran": "Q2 zoomé barre du haut",
+   "t_arrivee": 343.0,
+   "fin": 345.4,
+   "phrase": 51
+  },
+  {
+   "t": 345.8,
+   "type": "clic",
+   "cible": "bouton « Run query »",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 345.4,
+   "t_clic": 345.8,
+   "note": "tooltip 345,7-346,4 ; spinner 346,0 ; « Showing 10 rows » (courbe mars-mai 2024) à 346,4 ; curseur I-beam vers (1750,555) à 346,4",
+   "phrase": 52
+  },
+  {
+   "t": 347.9,
+   "type": "clic",
+   "cible": "lien « Save » (en haut à droite de la fenêtre)",
+   "ecran": "Q2 plan large",
+   "t_arrivee": 347.6,
+   "t_clic": 347.9,
+   "note": "modale « Save question » ouverte à 348,0",
+   "phrase": 53
+  },
+  {
+   "t": 348.7,
+   "type": "clic",
+   "cible": "bouton radio « Save as new question » (2e radio ; la 1re « Replace original question » est cochée à 348,0)",
+   "ecran": "Modale Save question",
+   "t_arrivee": 348.5,
+   "t_clic": 348.7,
+   "note": "la modale s'agrandit à 349,2 : Name pré-rempli « SQL example - Products created by week - Modified », Description (« It's optional but oh, so helpful »), « Which collection should this go in? » = Our analytics, boutons Cancel / Save",
+   "phrase": 53
+  },
+  {
+   "t": 350.2,
+   "type": "saisie",
+   "cible": "champ Name : sélection du texte (Ctrl+A ou triple clic ; surlignage bleu à 350,4) puis frappe « Default values » (rapide 351,3-354,5 ; visible : « Defaul » 353,4, « Default » 354,0, « Default values » 354,6)",
+   "ecran": "Modale Save question",
+   "texte": "Default values",
+   "debut": 351.2,
+   "fin": 354.6,
+   "note": "I-beam dans le champ 349,8-350,2",
+   "phrase": 53
+  },
+  {
+   "t": 356.7,
+   "type": "clic",
+   "cible": "bouton « Save » (bleu, en bas à droite de la modale)",
+   "ecran": "Modale Save question",
+   "t_arrivee": 356.3,
+   "t_clic": 356.7,
+   "note": "la modale « Saved! Add this to a dashboard? » apparaît à 357,0 (boutons « Yes please! » bleu et « Not now »)",
+   "phrase": 53
+  },
+  {
+   "t": 357.9,
+   "type": "clic",
+   "cible": "bouton « Not now » de la modale « Saved! Add this to a dashboard? »",
+   "ecran": "Modale Saved",
+   "t_arrivee": 357.5,
+   "t_clic": 357.9,
+   "note": "le curseur flèche est vers (1085,705) à 357,5 puis file vers le haut-gauche ; modale fermée à 358,2 (l'image montre la question « Default values » avec l'ancien SQL)",
+   "phrase": 53
+  },
+  {
+   "t": 358.4,
+   "type": "clic",
+   "cible": "fil d'Ariane / lien « Our analytics » (haut gauche de la fenêtre, curseur vers 550,185 à 358,2)",
+   "ecran": "Question Default values",
+   "t_arrivee": 358.2,
+   "t_clic": 358.4,
+   "note": "page de la collection « Our analytics » à 358,8 (liste : voir notes.collection_our_analytics)",
+   "phrase": 53
+  },
+  {
+   "t": 360.1,
+   "type": "clic",
+   "cible": "ligne « Default values » (1re ligne de la liste de la collection, tri par nom)",
+   "ecran": "Collection Our analytics",
+   "t_arrivee": 359.8,
+   "t_clic": 360.1,
+   "note": "le curseur passe sur la ligne « Examples » (dossier) à 359,6 avant de monter sur Default values à 360,0",
+   "phrase": 53
+  },
+  {
+   "t": 360.6,
+   "type": "apparition",
+   "cible": "la question enregistrée « Default values » s'affiche en mode vue : filtres « Category Filter » (vide) et « Date Filter : Previous 3 Months » (valeur par défaut), courbe 12 lignes (mars-mai 2024), « Showing 12 rows », sans éditeur SQL (bandeau « This question is written in SQL. »)",
+   "ecran": "Question Default values (vue, graphique plein)",
+   "fin": 413.4,
+   "phrase": 53
+  },
+  {
+   "t": 361.0,
+   "type": "survol",
+   "cible": "curseur flèche sur le widget « Date Filter : Previous 3 Months » (361,2-365,4), immobile ensuite ; face cam jusqu'à 413,5",
+   "ecran": "Question Default values",
+   "t_arrivee": 361.2,
+   "fin": 365.5,
+   "phrase": 53
+  },
+  {
+   "t": 413.5,
+   "type": "fondu",
+   "cible": "fondu de la fenêtre vers le fond uni (flou 413,7-414,3), fenêtre absente à 414,6",
+   "ecran": "Question Default values",
+   "fin": 414.9,
+   "phrase": 62
+  },
+  {
+   "t": 414.9,
+   "type": "carte",
+   "cible": "carte de fin : logo Metabase en points qui s'allume (points bleus progressifs) sur fond bleu clair, jusqu'à 418,0 ; aucun texte ; la voix s'est arrêtée à 413,6",
+   "ecran": "Carte de fin",
+   "fin": 418.0,
+   "phrase": 62
+  }
+ ],
+ "_doc": "Storyboard Analyse (field filters). zooms[] = [debut_entree, fin_entree, debut_sortie, fin_sortie, facteur] mesures par SIFT (voir zooms_detail pour point fixe px, pans). fenetre_ref mesuree a la main. actions[] : t = instant de l'action ; t_arrivee = arrivee du curseur ; t_clic = clic (releves a 4 i/s, +-0,25 s) ; phrase = index dans phrases[].",
+ "zooms_detail": [
+  {
+   "n": 1,
+   "entree": [
+    10.4,
+    10.8
+   ],
+   "sortie": [
+    18.6,
+    19.1
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    468,
+    315
+   ],
+   "point_fixe_fenetre": [
+    0.161,
+    0.234
+   ],
+   "etapes_mesurees": [
+    [
+     10.8,
+     18.6,
+     468,
+     315
+    ]
+   ],
+   "contenu": "barre de filtres de la question SQL (Product category / Date range)",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 2,
+   "entree": [
+    21.4,
+    21.7
+   ],
+   "sortie": [
+    24.6,
+    25.0
+   ],
+   "facteur": 1.577,
+   "point_fixe_px": [
+    899,
+    561
+   ],
+   "point_fixe_fenetre": [
+    0.458,
+    0.525
+   ],
+   "etapes_mesurees": [
+    [
+     21.8,
+     24.6,
+     899,
+     561
+    ]
+   ],
+   "contenu": "widget Date range et son menu",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 3,
+   "entree": [
+    46.8,
+    47.2
+   ],
+   "sortie": [
+    71.3,
+    71.8
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    468,
+    344
+   ],
+   "point_fixe_fenetre": [
+    0.161,
+    0.269
+   ],
+   "etapes_mesurees": [
+    [
+     47.2,
+     71.3,
+     468,
+     344
+    ]
+   ],
+   "contenu": "éditeur SQL de « SQL example - Products created by week »",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 4,
+   "entree": [
+    89.8,
+    90.2
+   ],
+   "sortie": [
+    98.1,
+    98.5
+   ],
+   "facteur": 1.999,
+   "point_fixe_px": [
+    350,
+    330
+   ],
+   "point_fixe_fenetre": [
+    0.079,
+    0.252
+   ],
+   "etapes_mesurees": [
+    [
+     90.3,
+     98.0,
+     350,
+     330
+    ]
+   ],
+   "contenu": "éditeur SQL : remplacement de category = 'Gizmo' par {{category_filter}}",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 5,
+   "entree": [
+    108.2,
+    108.6
+   ],
+   "sortie": [
+    113.8,
+    114.2
+   ],
+   "facteur": 1.988,
+   "point_fixe_px": [
+    350,
+    167
+   ],
+   "point_fixe_fenetre": [
+    0.079,
+    0.059
+   ],
+   "etapes_mesurees": [
+    [
+     108.7,
+     113.8,
+     350,
+     167
+    ]
+   ],
+   "contenu": "champ « Category Filter » en haut de l'éditeur (saisie de kitten)",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 6,
+   "entree": [
+    116.9,
+    117.2
+   ],
+   "sortie": [
+    119.9,
+    120.2
+   ],
+   "facteur": 1.42,
+   "point_fixe_px": [
+    1408,
+    449
+   ],
+   "point_fixe_fenetre": [
+    0.808,
+    0.393
+   ],
+   "etapes_mesurees": [
+    [
+     117.3,
+     119.8,
+     1408,
+     449
+    ]
+   ],
+   "contenu": "panneau Variables (apparu à droite), plan ×1,42",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 7,
+   "entree": [
+    123.1,
+    123.5
+   ],
+   "sortie": [
+    129.3,
+    129.7
+   ],
+   "facteur": 1.999,
+   "point_fixe_px": [
+    497,
+    221
+   ],
+   "point_fixe_fenetre": [
+    0.181,
+    0.123
+   ],
+   "etapes_mesurees": [
+    [
+     123.6,
+     129.2,
+     497,
+     221
+    ]
+   ],
+   "contenu": "champ Category Filter rempli (kitten) + éditeur",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 8,
+   "entree": [
+    133.9,
+    134.3
+   ],
+   "sortie": [
+    145.3,
+    145.8
+   ],
+   "facteur": 1.979,
+   "point_fixe_px": [
+    1426,
+    415
+   ],
+   "point_fixe_fenetre": [
+    0.821,
+    0.353
+   ],
+   "etapes_mesurees": [
+    [
+     134.5,
+     135.3,
+     1457,
+     423
+    ],
+    [
+     135.4,
+     145.3,
+     1426,
+     415
+    ]
+   ],
+   "contenu": "panneau Variables : type de variable -> Field Filter -> Products > Category",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)",
+   "pans": [
+    {
+     "t": [
+      135.3,
+      135.4
+     ],
+     "point_fixe_px": [
+      1426,
+      415
+     ],
+     "note": "derive de 31 px, negligeable ; 136.8-141.5 mesure impossible (menus deroulants), supposer constant"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "entree": [
+    146.6,
+    147.0
+   ],
+   "sortie": [
+    151.7,
+    152.1
+   ],
+   "facteur": 1.999,
+   "point_fixe_px": [
+    350,
+    294
+   ],
+   "point_fixe_fenetre": [
+    0.079,
+    0.209
+   ],
+   "etapes_mesurees": [
+    [
+     147.0,
+     151.2,
+     350,
+     294
+    ]
+   ],
+   "contenu": "widget Category Filter devenu liste déroulante, choix Gizmo",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)",
+   "pans": [
+    {
+     "t": [
+      178.2,
+      178.4
+     ],
+     "point_fixe_px": [
+      350,
+      327
+     ],
+     "note": "leger glissement vertical (275 -> 327)"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "entree": [
+    172.0,
+    172.4
+   ],
+   "sortie": [
+    184.7,
+    185.1
+   ],
+   "facteur": 1.993,
+   "point_fixe_px": [
+    350,
+    275
+   ],
+   "point_fixe_fenetre": [
+    0.079,
+    0.187
+   ],
+   "etapes_mesurees": [
+    [
+     172.5,
+     178.2,
+     350,
+     275
+    ],
+    [
+     178.4,
+     184.6,
+     350,
+     327
+    ]
+   ],
+   "contenu": "éditeur : réécriture de WHERE category={{category_filter}}",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)",
+   "pans": [
+    {
+     "t": [
+      202.4,
+      202.8
+     ],
+     "vers_px": [
+      350,
+      351
+     ],
+     "note": "du point (966,483) vers (350,351) apres l'apparition du message d'erreur"
+    },
+    {
+     "t": [
+      215.0,
+      215.4
+     ],
+     "vers_px": [
+      1200,
+      515
+     ],
+     "note": "vers le bouton Run / widget"
+    },
+    {
+     "t": [
+      215.6,
+      216.1
+     ],
+     "vers_px": [
+      576,
+      280
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "entree": [
+    199.6,
+    200.0
+   ],
+   "sortie": [
+    218.5,
+    219.0
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    966,
+    483
+   ],
+   "point_fixe_fenetre": [
+    0.504,
+    0.433
+   ],
+   "etapes_mesurees": [
+    [
+     200.1,
+     202.4,
+     966,
+     483
+    ],
+    [
+     202.8,
+     214.8,
+     350,
+     351
+    ],
+    [
+     215.3,
+     215.6,
+     1200,
+     515
+    ],
+    [
+     216.1,
+     218.5,
+     576,
+     280
+    ]
+   ],
+   "contenu": "erreur de requête puis correction du SQL ; liste déroulante Category Filter",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 12,
+   "entree": [
+    224.2,
+    224.6
+   ],
+   "sortie": [
+    232.9,
+    233.3
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    468,
+    350
+   ],
+   "point_fixe_fenetre": [
+    0.161,
+    0.276
+   ],
+   "etapes_mesurees": [
+    [
+     224.7,
+     232.9,
+     468,
+     350
+    ]
+   ],
+   "contenu": "éditeur : ajout de and {{date_filter}}",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 13,
+   "entree": [
+    233.8,
+    234.2
+   ],
+   "sortie": [
+    234.9,
+    235.4
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    712,
+    116
+   ],
+   "point_fixe_fenetre": [
+    0.329,
+    -0.001
+   ],
+   "etapes_mesurees": [
+    [
+     234.3,
+     234.9,
+     712,
+     116
+    ]
+   ],
+   "contenu": "barre du haut : apparition du champ Date Filter",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 14,
+   "entree": [
+    236.1,
+    236.5
+   ],
+   "sortie": [
+    247.3,
+    247.6
+   ],
+   "facteur": 1.383,
+   "point_fixe_px": [
+    1380,
+    490
+   ],
+   "point_fixe_fenetre": [
+    0.789,
+    0.441
+   ],
+   "etapes_mesurees": [
+    [
+     236.6,
+     245.1,
+     1380,
+     490
+    ],
+    [
+     245.2,
+     245.9,
+     1380,
+     491
+    ],
+    [
+     246.0,
+     247.2,
+     1374,
+     488
+    ]
+   ],
+   "contenu": "panneau Variables : date_filter -> Field Filter -> Products > Created At",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 15,
+   "entree": [
+    249.5,
+    249.9
+   ],
+   "sortie": [
+    259.4,
+    259.8
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    818,
+    436
+   ],
+   "point_fixe_fenetre": [
+    0.402,
+    0.378
+   ],
+   "etapes_mesurees": [
+    [
+     250.0,
+     259.3,
+     818,
+     436
+    ]
+   ],
+   "contenu": "sélecteur Month and Year ouvert depuis le widget Date Filter",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 16,
+   "entree": [
+    265.2,
+    265.6
+   ],
+   "sortie": [
+    277.1,
+    277.5
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    1568,
+    581
+   ],
+   "point_fixe_fenetre": [
+    0.919,
+    0.549
+   ],
+   "etapes_mesurees": [
+    [
+     265.7,
+     275.3,
+     1568,
+     581
+    ],
+    [
+     275.8,
+     277.0,
+     1568,
+     962
+    ]
+   ],
+   "contenu": "panneau Variables : Filter widget type -> Date Filter",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)",
+   "pans": [
+    {
+     "t": [
+      275.4,
+      275.8
+     ],
+     "vers_px": [
+      1568,
+      962
+     ],
+     "note": "la camera descend vers le bas du panneau (Always require a value) pendant l'ouverture du menu Filter widget type"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "entree": [
+    296.4,
+    296.8
+   ],
+   "sortie": [
+    300.3,
+    300.7
+   ],
+   "facteur": 1.993,
+   "point_fixe_px": [
+    392,
+    337
+   ],
+   "point_fixe_fenetre": [
+    0.108,
+    0.26
+   ],
+   "etapes_mesurees": [
+    [
+     296.8,
+     300.2,
+     392,
+     337
+    ]
+   ],
+   "contenu": "éditeur : accolades {{date_filter}} surlignées",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 18,
+   "entree": [
+    337.3,
+    337.6
+   ],
+   "sortie": [
+    342.2,
+    342.5
+   ],
+   "facteur": 1.224,
+   "point_fixe_px": [
+    1105,
+    876
+   ],
+   "point_fixe_fenetre": [
+    0.6,
+    0.898
+   ],
+   "etapes_mesurees": [
+    [
+     337.7,
+     342.2,
+     1105,
+     876
+    ]
+   ],
+   "contenu": "panneau Variables : Default filter widget value",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  },
+  {
+   "n": 19,
+   "entree": [
+    343.3,
+    343.7
+   ],
+   "sortie": [
+    344.6,
+    345.5
+   ],
+   "facteur": 2.0,
+   "point_fixe_px": [
+    734,
+    115
+   ],
+   "point_fixe_fenetre": [
+    0.344,
+    -0.002
+   ],
+   "etapes_mesurees": [
+    [
+     343.8,
+     344.6,
+     734,
+     115
+    ]
+   ],
+   "contenu": "barre du haut : Date Filter = Previous 3 Months",
+   "mesure": "SIFT 10 i/s (images 960x540, face cam masquee) contre l'image au repos la plus proche ; entree/sortie = images dont le facteur n'a pas atteint le palier (±0,1 s)"
+  }
+ ],
+ "fenetre_note": "Fenetre Metabase au repos (mesuree sur image 36 s) : x 235-1685 (largeur 1451), y 117-962 (hauteur ~845 ; le blanc franc s'arrete a 936, le pied de fenetre se fond ensuite jusqu'a 962, puis ombre), coins arrondis + ombre claire, sur fond bleu tres clair en degrade (RGB ~(233,243,250)). AUCUNE barre d'adresse ni onglets : le haut de la fenetre est directement la barre Metabase (hamburger, logo, fil d'Ariane, Search, + New, roue). Rapport 1451/845 = 1,717 -> viewport 1600 x ~932 (chrome_ui_px 0, fenetre_haut 117). Bulle face cam ronde (carre arrondi) ~300 px en bas a droite, x 1565-1865, y 722-1025, superposee a la fenetre, fixe pendant les zooms.",
+ "camera": [
+  {
+   "t_debut": 0.0,
+   "t_fin": 3.3,
+   "type": "carte_titre_incrustee",
+   "description": "Carte d'intro : fond bleu clair, texte a gauche « Getting started » (petit, bleu) puis « Field filters: smart filters for SQL questions » (gras, 3 lignes), a droite la fenetre Metabase zoomee ×~2,3 (menu Product category ouvert : Doohickey, Gadget, Gizmo coche, Widget ; widget Date range) ; face cam GRANDE (~380 px, forme blob arrondie) en bas a droite. Coupe seche a 3,3 s vers le plan large."
+  },
+  {
+   "t_debut": 3.3,
+   "t_fin": 413.5,
+   "type": "fenetre_au_repos_et_zooms",
+   "description": "Fenetre au repos avec bulle face cam ronde ~300 px, 19 zooms camera (liste zooms). Jamais de face cam plein cadre."
+  },
+  {
+   "t_debut": 413.5,
+   "t_fin": 414.9,
+   "type": "fondu",
+   "description": "Fondu (flou) de la fenetre vers un fond bleu clair uni"
+  },
+  {
+   "t_debut": 414.9,
+   "t_fin": 418.0,
+   "type": "carte_de_fin",
+   "description": "Fond bleu clair uni avec le logo Metabase en points qui s'anime (points se remplissent en bleu), centre ; pas de texte. Voix terminee a 413,6 s."
+  }
+ ],
+ "incrustations": [
+  {
+   "t": [
+    0.0,
+    3.3
+   ],
+   "type": "carte_titre",
+   "texte": [
+    "Getting started",
+    "Field filters: smart filters for SQL questions"
+   ],
+   "note": "texte de motion design a traduire/recreer (montage.cartes ou intro)"
+  },
+  {
+   "t": [
+    414.9,
+    418.0
+   ],
+   "type": "carte_de_fin",
+   "contenu": "logo Metabase anime (points), aucun texte"
+  },
+  {
+   "t": "toute la video",
+   "type": "face_cam",
+   "contenu": "bulle ronde fixe en bas a droite, aucun sous-titre incruste, pas de fleche ni d'annotation"
+  }
+ ],
+ "etat_initial": "Question « SQL question with Filters - Count of Products created by week » ouverte en vue (pas l'editeur SQL), graphique ligne, 117 lignes, 2 widgets de filtre (Product category, Date range) vides ; curseur au repos.",
+ "objets_existants": [
+  {
+   "nom_en": "SQL question with Filters - Count of Products created by week",
+   "type": "question SQL (ligne)",
+   "collection": "Our analytics",
+   "note": "SQL NON visible dans la video (jamais ouvert) : a reconstituer. Deux variables Field Filter : « Product category » (champ Products > Category, widget liste deroulante a cases : Doohickey, Gadget, Gizmo, Widget, ordre alphabetique, avec « Search the list » et « Add filter ») et « Date range » (champ Products > Created At, widget « Date Filter » avec Today/Yesterday/Last Week/Last 7 Days/Last 30 Days/Last Month/Last 3 Months/Last 12 Months/Specific dates/Relative dates/Exclude). Courbe par semaine (week), axe Y « ct ». Sans filtre : 117 lignes ; Doohickey+Gizmo : 74 lignes ; + Previous 12 Months : 27 lignes (juin 2023 - avril 2024). Libelles des widgets affiches : « Product category » et « Date range » (« 2 selections », « Previous 12 Months »). Suggestion de SQL : SELECT date_trunc('week', created_at) AS week, count(*) AS ct FROM products WHERE {{category}} AND {{created_at}} GROUP BY week;"
+  },
+  {
+   "nom_en": "SQL example - Products created by week",
+   "type": "question SQL (ligne, SANS filtre)",
+   "collection": "Our analytics",
+   "sql": "SELECT\n  date_trunc ('week', created_at) AS week,\n  count(*) AS ct\nFROM\n  products\nGROUP BY\n  week;",
+   "note": "117 lignes, courbe ligne ; espace entre date_trunc et la parenthese ; indentation 2 espaces ; point-virgule final. Elle est ouverte en editeur (« Started from SQL example - Products created by week » sur la nouvelle question)."
+  },
+  {
+   "nom_en": "collection Our analytics (liste a 359 s)",
+   "type": "collection",
+   "note": "Lignes : Default values (cree pendant la demo), example (question), Examples (dossier), Query builder question - Count of products by week (question), Revenue (dossier), SQL example - Products created by week, SQL example - Products created by week - Modified (question, existe deja), SQL question with Filters - Count of Products created by week, Metabase analytics (collection speciale). Dernier editeur « Metabase Admin », date June 27, 2024. Pas necessaire de creer example/Examples/Revenue/Modified/Query builder question pour le replay ; au minimum Q1 et Q2."
+  }
+ ],
+ "textes_sql": {
+  "depart_Q2": "SELECT\n  date_trunc ('week', created_at) AS week,\n  count(*) AS ct\nFROM\n  products\nGROUP BY\n  week;",
+  "apres_65_70": "... FROM\n  products\nWHERE category = 'Gizmo'\nGROUP BY\n  week;",
+  "apres_94_99": "... products\nWHERE {{category_filter}}\nGROUP BY\n  week;",
+  "apres_180_182_erreur": "... products\nWHERE category={{category_filter}}\nGROUP BY\n  week;",
+  "apres_214_correction": "... products\nWHERE {{category_filter}}\nGROUP BY\n  week;",
+  "apres_232_final": "SELECT\n  date_trunc ('week', created_at) AS week,\n  count(*) AS ct\nFROM\n  products\nWHERE {{category_filter}}  and {{date_filter}}\nGROUP BY\n  week;",
+  "note": "Les lignes SQL de 6 a 8 ; indentation de 'products' et de 'week;' : 2 espaces ; WHERE sans indentation ; « category= » sans espaces dans l'erreur."
+ },
+ "variables": [
+  {
+   "nom": "category_filter",
+   "creation": "98,3 s (apparait en tapant {{category_filter}})",
+   "type_initial": "Text",
+   "libelle_widget": "Category Filter",
+   "widget_initial": "Input box (radio « How should users filter on this variable? » : Dropdown list / Search box / Input box ; Input box coche)",
+   "type_final": "Field Filter",
+   "champ": "Products > Category",
+   "type_widget": "liste deroulante a cases (apparue automatiquement ; le panneau ne montre pas de reglage « Filter widget type » pour Category dans la video : valeur par defaut « String » vue sur l'ecran d'erreur a 192 s)",
+   "valeur_defaut": "aucune",
+   "always_require": "non"
+  },
+  {
+   "nom": "date_filter",
+   "creation": "229-232 s",
+   "type_initial": "Text",
+   "libelle_widget": "Date Filter",
+   "type_final": "Field Filter",
+   "champ": "Products > Created At",
+   "type_widget": "Month and Year (par defaut, 246 s) puis « Date Filter » (276,9 s)",
+   "valeur_defaut": "Previous 3 Months (choisi dans « Default filter widget value » : Last 3 Months, 341,5 s)",
+   "always_require": "non (toggle « Always require a value » desactive, jamais touche)"
+  }
+ ],
+ "valeurs_filtres": {
+  "Q1": [
+   "Doohickey + Gizmo (clics 16,5 / 17,5)",
+   "Date range : Last 12 Months -> « Previous 12 Months »"
+  ],
+  "Q2": [
+   "Category Filter (Text) : « kitten » (111,5-113 s)",
+   "Category Filter (Field Filter) : Gizmo (150,7) ; Gizmo + Gadget (157,9) ; vide (164,4)",
+   "Date Filter : Month and Year (sélecteur 2024, aucune valeur choisie) ; Date Filter widget : Relative dates > Current > Year -> « This Year » (284,6-287,1) ; puis « Previous 12 Months » (305,3) ; vide (313,9) ; defaut Previous 3 Months (341,5)"
+  ]
+ },
+ "nom_question_sauvegardee": "Default values",
+ "messages_erreur": [
+  {
+   "t": [
+    187.0,
+    215.0
+   ],
+   "titre": "An error occurred in your query",
+   "detail": "Values of types \"BOOLEAN\" and \"INTEGER\" are not comparable; SQL statement: SELECT date_trunc ('week', created_at) AS week, count(*) AS ct FROM products WHERE category=1 = 1 GROUP BY week; [90110-214]",
+   "lien": "Learn how to debug SQL errors",
+   "note": "message de la base H2 de l'exemple ; en FR le texte sera celui de Metabase/H2 de l'instance rejouee (a capturer). Dans la nouvelle version de Metabase le SQL affiche peut differer (WHERE category=1 = 1 est celui de la v0.50). Si l'erreur differe, adapter la narration sans changer le tempo."
+  }
+ ],
+ "notes": [
+  "Version de Metabase estimee de l'original : 0.50.x (juin 2024) — « Last edited at June 27, 2024 », panneau « Variables » avec onglets SETTINGS/HELP, toggle « Always require a value », widget « Date Filter » unifie, libelle « Previous 12 Months ». La version actuelle installee a l'interface differente : adapter la demo (PROCEDURE §3 bis) en gardant les instants.",
+  "Aucune barre d'adresse ni onglets : seule la fenetre Metabase est filmee (fenetre_ref [235,117,1451,845]) ; viewport conseille 1600 x ~932, chrome_ui_px 0.",
+  "Video 100 % demo (pas de diapositives ni de motion design) sauf la carte d'intro (0-3,3 s) et la carte de fin (logo anime 414,9-418 s). Pas de face cam plein cadre : bulle ronde ~300 px fixe en bas a droite (grande dans la seule carte d'intro).",
+  "19 zooms camera, verifies a l'oeil (paires d'images) et remesures par SIFT 10 i/s (SIFT_create + estimateAffinePartial2D, face cam masquee). detecter_zooms.py (ORB) donnait ici les memes 19 zooms (ecarts <=0,3 s, facteurs identiques) : pas de faux zoom malgre la face cam ; il ne gere pas les etapes/panoramiques (voir zooms_detail). Facteurs : x2,0 sauf 21,4 -> x1,577 ; 116,9 -> x1,42 ; 236,1 -> x1,383 ; 337,3 -> x1,224. Entrees ~0,4 s, sorties ~0,4-0,5 s.",
+  "Les zooms suivent le contenu : point fixe stable pendant chaque palier, sauf 199,6 (4 etapes), 133,9 (derive 31 px), 172,0 (275 -> 327 a 178,3), 265,2 (581 -> 962 a 275,4).",
+  "Le curseur est une fleche (zones sans interaction), une main (boutons, widgets) ou une I-beam (editeur SQL / champs de saisie) ; cible quasi immobile quand la narratrice parle sans agir (25-44, 73-89, 319-335, 365-413).",
+  "Coupes de montage : 3,3 (intro -> fenetre) ; 45,3-45,5 (Q1 -> Q2, aucun clic) ; ~305,2 (This Year -> Previous 12 Months sans clic) ; 202,5 et 215,0 : panoramique rapide pendant la frappe/clic (pas de coupe).",
+  "Ordre de la liste de valeurs de Category : Q1 (widget a cases) = Doohickey, Gadget, Gizmo, Widget ; Q2 (field filter) = Doohickey, Gizmo, Gadget, Widget a 148,3 s (la liste n'est pas alphabetique ici) ; à re-capturer sur l'instance.",
+  "Le texte tape « kitten » dans le champ Category Filter (111,5-113 s) est dit « I can type something in it, but it doesn't do anything yet » : pas d'execution.",
+  "Le panneau Variables s'ouvre automatiquement des l'apparition de {{...}} (98,3 s) ; sur la v. actuelle verifier. La variable date_filter apparait en haut du panneau (237,5 s, le panneau defile tout seul).",
+  "Doutes : (1) SQL de Q1 non visible ; (2) valeur exacte du 2e choix a 157,9 (Gadget ?) ; (3) deletion de « category= » a ~214,3 masquee par un pan ; (4) 305,2 s : changement d'etat non filme.",
+  "Transcription Whisper : verifier « Gizmo », « Doohickey », « Metabase simple database » (52 s, = Metabase's sample database) ; « end » aux 93, 119 et 295 s est « and »."
+ ],
+ "coupures": [
+  [
+   3.3,
+   3.3
+  ],
+  [
+   45.3,
+   45.5
+  ],
+  [
+   305.17,
+   305.33
+  ]
+ ],
+ "scenes": [
+  {
+   "nom": "Intro",
+   "t": [
+    0.0,
+    3.3
+   ],
+   "contenu": "carte titre"
+  },
+  {
+   "nom": "Presentation de la question Q1 avec filtres (Product category + Date range)",
+   "t": [
+    3.4,
+    44.4
+   ],
+   "resume": "Ouvrir Product category, cocher Gizmo puis Doohickey, Add filter ; ouvrir Date range, Last 12 Months"
+  },
+  {
+   "nom": "Q2 : codage en dur WHERE category = 'Gizmo'",
+   "t": [
+    45.4,
+    89.0
+   ],
+   "resume": "Ouvrir Q2 (SQL sans filtre) ; taper WHERE category = 'Gizmo' ; Run"
+  },
+  {
+   "nom": "Syntaxe {{category_filter}} + variable Text",
+   "t": [
+    89.3,
+    116.0
+   ],
+   "resume": "Remplacer par {{category_filter}} ; panneau Variables ; saisir kitten dans le champ"
+  },
+  {
+   "nom": "Passage en Field Filter (Products > Category)",
+   "t": [
+    116.9,
+    172.0
+   ],
+   "resume": "Type Field Filter, Products > Category ; liste a cases ; Gizmo, Add filter, Run ; Gizmo + Gadget ; retirer ; Run"
+  },
+  {
+   "nom": "Erreur de syntaxe category={{...}} et correction",
+   "t": [
+    172.0,
+    223.0
+   ],
+   "resume": "Reecrire category={{category_filter}} ; Run -> erreur ; supprimer category= ; Run ; ouvrir le widget"
+  },
+  {
+   "nom": "Second filtre date_filter (Field Filter Products > Created At)",
+   "t": [
+    224.2,
+    277.5
+   ],
+   "resume": "Taper and {{date_filter}} ; variable -> Field Filter -> Products > Created At ; Month and Year ; Filter widget type -> Date Filter"
+  },
+  {
+   "nom": "Date Filter : Relative dates > Current > Year",
+   "t": [
+    278.0,
+    296.0
+   ],
+   "resume": "Ouvrir widget ; Relative dates ; Current ; Year -> This Year ; Run"
+  },
+  {
+   "nom": "Rappel syntaxe filter block",
+   "t": [
+    296.4,
+    305.0
+   ],
+   "resume": "Survol de and {{date_filter}}"
+  },
+  {
+   "nom": "Valeur par defaut Last 3 Months",
+   "t": [
+    305.3,
+    347.0
+   ],
+   "resume": "Widget -> Previous 12 Months, vider, Run ; Default filter widget value -> Last 3 Months ; Run"
+  },
+  {
+   "nom": "Enregistrement « Default values » et verification",
+   "t": [
+    347.9,
+    365.0
+   ],
+   "resume": "Save -> Save as new question -> nom Default values -> Save -> Not now -> Our analytics -> Default values (Previous 3 Months par defaut)"
+  },
+  {
+   "nom": "Conclusion (face cam)",
+   "t": [
+    365.5,
+    413.6
+   ],
+   "resume": "Narration, curseur immobile"
+  },
+  {
+   "nom": "Fin",
+   "t": [
+    413.5,
+    418.0
+   ],
+   "resume": "Fondu puis logo anime"
+  }
+ ]
+}

@@ -1520,7 +1520,153 @@ ElevenLabs : 15 répliques en une prise, aucune régénération ; ≈ 940 caract
 ### Reste imparfait
 Pas de bulle face cam ; T3 déjà en mode édition au début du plan 3,4 s (l'original y passe à 4,5 s) ; « Éléments récents » sans les collections de l'original (Feature usage, 2024-Q3, Campaigns) ; emplacement proposé « Indicateurs de l'entreprise » au lieu de « Our analytics » à 45,8 s ; 22 questions déplacées au lieu de 20 ; collection « Usage analytics » absente (Pro) ; « Bien démarrer » dans la barre latérale ; infobulles natives (nom tronqué du T3, « Déplacer, mettre à la corbeille… ») et message « Enregistré / Ajouter ceci à un tableau de bord » ; une image sans voile vers 70,0 s (fondu 0.65 entre les deux fenêtres « Déplacer… ») ; noms de colonnes en anglais (« Orders », « Created At ») ; données 2025-2029.
 
-## 40. « How to set up dashboard filters for SQL queries | Metabase tutorial » (044, 6 min 02) avec `/traduire-video`
+## 40. « From Power BI to Metabase » (040, 7 min 26) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/De Power BI à Metabase - FR (doublage Clémence).mp4`, 446,0 s (= original), 1920×1080, 30 i/s, -16,5 LUFS (true peak -1,4 dBTP), voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` produit et vérifié, non incrusté). Metabase **0.65.6.1** (fr), glossaire déjà extrait. Consignes de l'utilisateur respectées : la voix ne parle ni d'abonnement à une chaîne, ni de tutoriel ou de lien en description (l'« aide-mémoire à télécharger en description » de la conclusion est supprimé), ni de pouce en l'air, ni de nouvelle version de Metabase (vérifié par le QA sur la transcription).
+
+**Nature de l'original : une comparaison entre deux logiciels.** Cinq passages **Power BI Desktop** (invité Greg Deckler, bulle face cam, ≈ 110 s), cinq passages **Metabase** (≈ 250 s, zooms caméra), cinq cartes de section manuscrites, face cam plein cadre au début (31 s, deux personnes) et à la fin, carte « Subscribe ».
+- **Metabase** rejoué en français (trois parties de scénario, une instance chacune) ;
+- **Power BI repris tels quels de l'original** : ce n'est pas Metabase, rien ne se rejoue ; le recréer en HTML aurait imité l'interface d'un tiers. Nouveau `montage.plans_originaux` dans `composer.py` (plans de la vidéo d'origine, fondus enchaînés avec la fenêtre composée) ; la prise continue pendant ces passages et sert de mise en place ;
+- **cartes FR** dans le style de l'original : fond à nuages pris sur la carte « Dashboard » (titre effacé), titre en Caveat (OFL) « écrit » de gauche à droite (nouveau `"revelation": "gauche_droite"` des `montage.cartes`) ; carte de conclusion « Merci d'avoir regardé ! » au lieu de « Subscribe » ;
+- **une seule voix** : l'échange présentateur / invité (« Greg, over to you » / « Thanks, hey everybody, I'm Greg ») est reformulé en narration.
+
+### Temps par phase (horloge murale, UTC, 19-20/11/2026)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul actif |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT, RETEX), vidéo par Git LFS, aperçu 1 image / 8 s, choix (Power BI repris, cartes), `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ≈ 6 min (→ 21:25) | 0:06 |
+| Analyse : planches, transcription `small.en` + `medium.en`, `detecter_zooms` (0 zoom, attendu avec les bulles), 11 zooms remesurés par SIFT à 10 i/s, 18 segments bornés à ±1/30 s, 135 actions (arrivée / clic), inventaire, corrections de transcription (« Parabag » → Power BI, 15 → 50) | **Analyse** (Sonnet 5.5, `medium`) | 41 min (21:25:30 → 22:06:45) | 0:47 |
+| En parallèle : Metabase neuf, configuration FR ; `preparer_donnees.py` (7 questions aux chiffres de l'original, « Mon super tableau de bord ») ; instantané ; 3 instances (3001-3003) ; `plans_originaux` dans `composer.py` ; config (fenêtre mesurée) | principal | ≈ 15 min | — |
+| Scénario A (0 → 207,9), B (207,9 → 344,1), C (344,1 → 446), lancés pendant la fin de l'analyse (exploration du parcours 0.65 d'abord) | **Scénario A, B, C** (Opus 5.5, `xhigh`) | 16 min chacun avant la coupure, puis B 20 min, A 33 min, C 56 min | — |
+| En parallèle : cartes FR (fond, police, révélation), zooms SIFT convertis en px CSS, essai de rendu des cartes | principal | ≈ 10 min | — |
+| ***Coupure*** : limite mensuelle de dépenses d'API (22:20), puis redémarrage du conteneur (Docker arrêté) ; reprise 07:28 (`dockerd`, `docker start`, reprise des 3 sous-agents par message) | — | *≈ 9 h 08 (hors temps actif)* | — |
+| Fin du scénario (C à 08:27), zooms A recalés, fusion (A+B testés à 08:10), correctif « aucun résultat » pour CA, TERMINÉ ×2 (dont `--explore`, 308 captures), `contexte_ecran.py` | principal | 07:28 → 08:37 | 1:56 |
+| Traduction voyante : 71 répliques (82 phrases, 7 fusions, conclusion neutre), 4 972 caractères, 93 sous-titres, textes des cartes, 0 bloquant ×2 ; relecture | **Traducteur voyant** (Opus 5.5, `high`) | 6 min 35 (08:34:16 → 08:40:51) | — |
+| Prise 1 (TERMINÉ, retard max 4,2 s, 610 ancres monotones) | principal | 8 min (08:37:57 → 08:46:09) | 2:05 |
+| Voix : test réplique 1 (Power BI bien prononcé), 70 autres en une passe, assemblage (décalage max 0,06 s, une accélération ×1,07), transcription `medium`, LUFS, crédits | **Voix** (Haiku 5.5, `low`) | 9 min (08:41:16 → 08:50:11), en parallèle de la prise | — |
+| Rendu muet (`rendu_parallele.py`, 4 segments) puis voix par `-c:v copy` ; contrôle sur planche : titre anglais qui transparaît à 36 s, corrigé | principal | 10 min 36 + 2 min | 2:18 |
+| Contrôle qualité : 72 actions mesurées (médiane 0 à +0,25 s), zooms, coupes, voix ; 0 bloquant, 2 gênants, 6 mineurs | **QA** (Opus 5.5, `high`) | 14 min 40 (08:58:22 → 09:13) | 2:33 |
+| Corrections QA sans nouvelle prise (ancres du clic « Barres horizontales » −0,65 s, point fixe du 1er zoom), rendus partiels de contrôle | principal | 4 min | 2:37 |
+| Rendu final avec la voix | `rendu_parallele.py` | 9 min 17 (→ 09:24) | 2:46 |
+| Contrôle final (durée, LUFS, images), README, RETEX, PIÈGES, fusion de `main` (vidéo 036 livrée entre-temps), commit, push | principal | ≈ 8 min | **≈ 2 h 55** |
+
+Modèle et effort réellement utilisés : chef d'orchestre Opus 5.5 à l'effort de la session (non réglé par l'agent) ; Analyse Sonnet 5.5 `medium` ; Scénario A/B/C Opus 5.5 `xhigh` ; Traducteur voyant Opus 5.5 `high` ; Voix Haiku 5.5 `low` ; QA Opus 5.5 `high` (tous fixés explicitement par le paramètre `effort` de l'outil `Agent`).
+Tokens des sous-agents : Analyse 392 k ; Scénario A 465 k, B 419 k, C 526 k ; Traducteur 215 k ; Voix 119 k ; QA 265 k.
+ElevenLabs : **3 665 crédits** (58 604 → 62 269 / 131 000, offre Creator), 71 répliques en une prise, aucune régénération (les corrections QA ne touchaient que l'image).
+
+### Ce qui a marché
+- **Reprendre l'autre logiciel au lieu de l'imiter** : 5 plans Power BI en quelques lignes de `config.json`, aucun risque d'interface fausse ; la voix FR passe dessus sans citer de libellé Power BI entre « » (le vérificateur ne connaît que l'écran Metabase).
+- **Lancer les scénarios pendant la fin de l'analyse** : chaque sous-agent explore le parcours 0.65 (sélecteurs, écrans) avec la transcription, puis cale les instants dès que `storyboard.actions` arrive. Les trois parties fusionnées passent TERMINÉ du premier coup (A+B, puis A+B+C).
+- **Données de l'original retrouvées par l'API** : 25 745 / 464 / 14 718 / 2 031, légende de la carte, filtre RU (1 638 / 14 / 312 / 65) identiques ; la courbe « Active subscriptions by month » de l'original est en fait le nombre de comptes créés de juillet 2024 à avril 2025 (pic de 39 en octobre).
+- **Couleur de série choisie par le nom** (B) : « Part des commandes > 50 » garde le vert de l'original, « … à forte valeur » donnait du violet.
+- **QA corrigé sans nouvelle prise** : décalage des ancres du geste dans `anchors.json` + scénario corrigé pour la suite.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v34 »)
+1. Titre anglais de l'original qui transparaît quand la carte FR sort avant le fondu de l'original vers Power BI.
+2. Bulles d'URL de Chrome sur presque tous les liens en prise (A : `SANS_BULLE`).
+3. Liste d'autocomplétion restée ouverte après un collage, en prise seulement (B).
+4. Indicateur « null » au lieu de l'état vide (C) : regroupement sur le booléen du filtre.
+5. Glisser du titre qui échange deux cartes (C).
+6. Limite mensuelle d'API puis redémarrage du conteneur : 9 h de pause, aucun travail perdu (reprise par message).
+
+### Reste imparfait
+Passages Power BI en anglais (interface d'un tiers, voulu) avec la bulle de l'invité ; pas de face cam ni de bulle du présentateur ; cartes FR fixes (l'original anime un rectangle qui grandit) ; coupe Power BI → Metabase à 360,4 s plus franche que le passage noir/bleu de l'original ; voix « Dans Metabase… » 0,3 s sur l'image Power BI ; « Admin » et « Subtotal » entendus « Admins » / « subtotale » par Whisper (non régénérés) ; cinq actions à +0,5 s (limite de tolérance) ; montants du graphique M3 ≈ moitié de l'original (données décalées) ; pastille « Account → Country is US » ; séparateurs de milliers à l'anglaise.
+
+## 41. « Field filters: smart filters for SQL questions | Metabase tutorial » (043, 6 min 58) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Filtres de champ - des filtres malins pour le SQL - FR (doublage Clémence).mp4`, 418,0 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), nouveau glossaire `i18n/metabase-v0.65.6.2/`. Consignes particulières respectées : ni abonnement, ni pouce, ni tutoriel « en description », ni mention de version ou de nouveauté (vérifié par le QA sur la transcription `medium`) ; la promesse « dans la prochaine vidéo » est remplacée par une phrase neutre (« c'est ce type de filtre qu'il faut pour relier une question SQL à un filtre de tableau de bord »). Motion design de l'original (carte de titre « Getting started » avec la liste de catégories agrandie) **répliqué** : `montage.intro` avec une capture réelle du menu « Catégorie de produit » (Gizmo coché), même mise en page, échelle ×2,75 ; logo de fin sur fond clair.
+
+L'original (≈ 0.50, juin 2024, face cam en bulle) est une démo continue de l'éditeur SQL : variable `{{category_filter}}` texte, passage en « Field Filter » → Products.Category, erreur avec `category={{…}}`, `{{date_filter}}` → Created At, type de widget, valeur par défaut, enregistrement. Trois coupes (3,3 / 46,07 / 305,25 s), 19 zooms dont 3 à étapes.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 07:50:23 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~2 min (→ 07:52) | 0:02 |
+| Analyse : planches, transcription `small.en`, 19 zooms (ORB et SIFT concordants), `fenetre_ref` 1451×845, storyboard 63 phrases / 99 actions à 4 i/s, SQL relevé image par image, réglages du panneau Variables | **Analyse** (Sonnet 5.5, `medium`) | 20 min 37 (07:52 → 08:12:40) | 0:22 |
+| En parallèle : Metabase 0.65.6.2 (miroir), configuration FR, glossaire 0.65.6.2 ; découverte de la base d'exemple **SQLite** (`date_trunc` inconnu) → `preparer_donnees.py` générique : 8 tables recopiées dans PostgreSQL avec clés et types sémantiques ; questions de départ ; 4 explorations `--debug` (liste de catégories, éditeur, panneau des variables, « Champ à associer ») | principal | ~20 min (07:53 → 08:13) | — |
+| Scénario : 10 scènes, 13 essais `--debug` (relance des questions SQL, référence des données, « Champ à associer » au 2ᵉ clic, `textbox` du type de variable, menus de dates 0.65, notification), TERMINÉ ×2 puis passage `--explore` → `contexte_ecran.py` ; zooms convertis puis **points fixes choisis sur l'écran FR** | principal | 25 min (08:13 → 08:38) | 0:48 |
+| Traduction voyante : 60 répliques, 85 sous-titres, titre FR, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 53 (08:38:10 → 08:44:03) | 0:54 |
+| Prise 1 (en parallèle de la traduction) | principal | 7 min (08:38:49 → 08:46) | — |
+| Voix : test réplique 1, 59 autres en une passe, assemblage (décalage max 0,10 s), transcription | **Voix** (Haiku 5.5, `low`) | 4 min 49 (08:44:50 → 08:49:40) | 0:59 |
+| Montage : essai 0-30 s, carte de titre (taille du titre, échelle de la capture), rendu complet (12 min 6 sur 4 cœurs) | principal | 16 min (08:46 → 09:02:30) | **1:12 (première version livrable)** |
+| Contrôle qualité : tempo des clics, 19 zooms, artefacts, voix `medium`, consignes | **QA** (Opus 5.5, `high`) | 10 min 38 (09:02:40 → 09:13:20) | 1:23 |
+| Corrections QA : zooms 8 (étapes) et 16 (défilement du panneau), notification fermée (`waitFor`), curseur écarté du bouton d'exécution, survols sans infobulle, instants 140,9 / 148,2 / 46,07, frappe découpée, Metabot masqué, liens sans bulle ; voix : 2 clips découpés à leurs silences et 3 répliques décalées (aucun crédit) ; prise 2 ; 4 rendus partiels de contrôle | principal | 16 min (09:14 → 09:30) | 1:40 |
+| Rendu final (11 min 41 sur 4 cœurs), contrôle d’images | principal | 12 min (09:30 → 09:42) | **1:52 (version livrée)** |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v34, commit, push sur la branche puis sur `main` | principal | ~6 min (en partie pendant les rendus) | **≈ 1 h 58** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : la démo est une seule question SQL construite pas à pas, chaque scène dépend de l'état laissé par la précédente.
+
+Tokens des sous-agents : Analyse 300 k ; Traducteur 181 k ; Voix 122 k ; QA 280 k.
+ElevenLabs : 60 répliques en une prise, aucune régénération ; 4 429 caractères envoyés, compteur **60 755 → 62 692** sur 131 000 au dernier relevé (compteur en retrait, comme en v22 / v33).
+
+### Ce qui a marché
+- **Copie PostgreSQL générique de la base d'exemple** (types de colonnes, clés, types sémantiques, FK lus dans les métadonnées) : le SQL de l'original tourne à l'identique, et les filtres de champ trouvent leurs valeurs (Doohickey, Gadget, Gizmo, Widget). Réutilisable pour toutes les vidéos SQL (042, 044…).
+- **Instants et facteurs des zooms de l'original, points fixes de l'écran FR** : la mise en page 0.65 (panneau « Variables et paramètres » plus long, barre de widgets au-dessus de l'éditeur) déplace tout ; convertir les points fixes de l'original aurait cadré à côté. Comparaison image original / capture FR pour chaque zoom avant le premier rendu.
+- Le panneau, l'ordre des réglages et presque tous les libellés existent encore en 0.65 : seule l'étape « Champ à associer » demande un second clic, et la relance d'une question enregistrée passe par Ctrl+Entrée invisible.
+- **Découpe des clips aux silences** pour les deux répliques qui annonçaient l'action trop tôt, contrôlée par Whisper morceau par morceau : aucun crédit.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v35 »)
+1. Base d'exemple 0.65.6.2 en SQLite : `date_trunc` inconnu → copie PostgreSQL.
+2. Question SQL enregistrée : plus de recalcul automatique après un filtre (Ctrl+Entrée).
+3. « Champ à associer » : premier clic absorbé.
+4. Valeur du type de variable dans un `textbox` ; panneau de référence des données à refermer par le bouton « livre ».
+5. `isVisible({timeout})` n'attend pas : notification « Enregistré » restée 5 s en prise (fermée en `--debug`).
+6. Infobulle « Exécuter la requête » laissée 15 s ; champ du panneau hors du zoom (défilement doux avant le zoom).
+
+### Reste imparfait
+Pas de bulle face cam ; curseur flèche (et non I-beam) dans l'éditeur, accolades de `{{date_filter}}` non surlignées à 298 s ; « WHERE » lu à l'anglaise (« ouère ») ; libellés de widgets « Category Filter » / « Date Filter » générés en anglais par Metabase ; brève page « On fait de la science… » et bulle d'URL courte vers 359-360 s ; voile « Ctrl + enter » une fraction de seconde après chaque filtre de la première question ; données 2025-2028 ; boutons Metabot masqués (absents de l'original).
+## 42. « SQL parameters and filters » (042, 7 min 14) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Paramètres et filtres SQL - FR (doublage Clémence).mp4`, 434,4 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), nouvelle image du miroir (glossaire `i18n/metabase-v0.65.6.2/`).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description (ni d'autres tutoriels : 25,9 / 133,7 / 379,4 supprimés), ni de pouce, ni de nouvelle version (« currently at least » omis) ; fin réduite à « Merci de votre attention. » ; les **incrustations et schémas** de l'original (textes sur la face cam, aperçus flottants, substitution `val={{placeholder}}`, diapo de résumé, logo de points) sont **recréés en motion design** (`anim/anim.html`), vérifié par le QA sur la transcription `medium`.
+
+L'original : face cam plein cadre avec incrustations (0-48,25 ; 68,8-76,4 ; 384,8-430,6), puis 5 min 10 de démo continue dans l'éditeur SQL (bulle face cam) : variable texte, liste personnalisée, valeur exigée, crochets `[[ ]]` (bon et mauvais exemple), variable date, `cast(created_at as date)`.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 07:43 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon 042), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, fenêtre fausse) → 6 zooms remesurés par SIFT, 65 phrases, 108 actions à 4 i/s, requêtes SQL exactes, réglages des variables, passages hors Metabase décrits | **Analyse** (Sonnet 5.5, `medium`) | 19 min 39 | 0:21 |
+| En parallèle : image Metabase (quota du miroir dépassé, nouvel essai 1 min plus tard), configuration FR, glossaire 0.65.6.2, exploration de l'éditeur SQL 0.65, base PostgreSQL (8 tables recopiées) et 2 questions SQL | principal | ~20 min | — |
+| Animation HTML (face cam → motion design FR, captures réelles de Metabase pour les aperçus), 2 TERMINÉ `--debug` + 2 courtes prises réelles | **Scénario par scène** (Opus 5.5, `xhigh`) | 36 min 35 (en parallèle du scénario Metabase) | — |
+| Scénario Metabase 48-385 s : 6 explorations, 12 essais `--debug` (bouton « Actualiser » / « Obtenir une réponse », Échap qui fermait la fenêtre des valeurs, format de date), TERMINÉ | principal | ~27 min | 0:48 |
+| Essai complet `--debug --explore` avec l'animation, `contexte_ecran.py` | principal | 3 min | 0:51 |
+| Traduction voyante : 82 répliques + 106 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 35 | 0:57 |
+| En parallèle : prise 1 (7 min 42, retard max 27 s rattrapé par les ancres) | principal | — | — |
+| Voix : test sur la réplique 1, 81 autres en une passe, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 6 min 24 | 1:04 |
+| Rendus d'essai (2 passages), rendu complet (13 min 39) | principal | 14 min | 1:18 |
+| Contrôle qualité : 7 planches, ~25 actions mesurées dans les deux vidéos, zooms, coupes, voix `medium` | **QA** (Opus 5.5, `high`) | 15 min 11 | **1:33 (première version livrable)** |
+| Corrections QA (interrupteur de la date à 302,6, variable mise en évidence à 199,6-203,7, infobulle d'exécution, type de variable 96,1, crochets 309,8-315,5, « Modifier » 159,0, erreur 178,3, cartes d'animation dès la coupe), 2 essais `--debug`, prise 2, rendu (13 min 7), contrôle par paires d'images EN/FR | principal | 25 min | 1:58 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v34, commit, push sur la branche puis sur `main` | principal | ~8 min | **≈ 2 h 15** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Animation (« scénario par scène ») **Opus 5.5 `xhigh`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Le scénario Metabase n'a pas été découpé en sous-agents : une seule question éditée en continu pendant 5 min (l'état de chaque scène dépend de la précédente) ; seule l'animation, indépendante, a été déléguée.
+
+Tokens des sous-agents : Analyse 372 k ; Animation 335 k ; Traducteur 193 k ; Voix 85 k ; QA 232 k.
+ElevenLabs : 82 répliques en une prise, aucune régénération ; compteur **62 692 → 64 807 (+2 115)** sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **PostgreSQL à la place de la base d'exemple SQLite** : le SQL de l'original (`date_trunc ('week', …)`, `cast(created_at as date)`) s'exécute tel quel et redonne exactement les mêmes lignes (3 comptes Basic du 3 novembre 2024, ID 1 039-1 041, 86 comptes Premium) ; erreur de syntaxe réelle pour le mauvais exemple `where plan = [[{{plan_param}}]]`.
+- L'éditeur SQL 0.65 est très proche de celui de l'original (« Démarré depuis Comptes par offre », « Nouvelle question », panneau « Variables et paramètres », fenêtre « Valeurs sélectionnables pour Plan ») : toute la démo est rejouée réellement, frappe caractère par caractère, accolades fermées par l'éditeur.
+- **`verifierSql()` après chaque modification du SQL** : une frappe ou un crochet mal placé fait échouer l'essai au lieu de produire une vidéo fausse.
+- Animation déléguée dès l'arrivée du storyboard, en parallèle du scénario Metabase (contrat d'interface `preparer / intro / interlude / resume`) : 37 min gagnées sur le chemin critique.
+- Aperçus flottants de l'animation = vraies captures de Metabase FR prises à chaque prise (aucune image figée à maintenir).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v36 »)
+1. Base d'exemple SQLite en 0.65 : `date_trunc` et `cast(… as date)` impossibles → PostgreSQL frère ; `GROUP BY` trié par `enable_hashagg = off`.
+2. Question SQL enregistrée ouverte repliée (« Ouvrir l'éditeur ») ; panneau « référence des données » ouvert avec l'éditeur.
+3. Bouton d'exécution renommé selon l'état (« Obtenir une réponse » / « Actualiser »).
+4. Échap envoyé avant chaque Entrée de la frappe multi-ligne : fermait la fenêtre de la liste personnalisée.
+5. Date par défaut tapée JJ/MM/AAAA lue MM/JJ ; le champ attend « novembre 3, 2024 ».
+6. Ctrl+Z après l'effacement d'une variable : réglages perdus → variable seulement sélectionnée.
+7. Storyboard : un clic « Mettre à jour » pris pour l'interrupteur (vu par le QA : voix sans geste pendant 4 s).
+8. Infobulle « Exécuter la requête » restée 30 s sous le curseur.
+9. Quota du miroir `mirror.gcr.io` dépassé au premier `docker pull` : un nouvel essai une minute plus tard suffit.
+
+### Reste imparfait
+Pas de face cam ni de bulle (voulu) ; mise en page de l'animation adaptée (panneaux au lieu de textes dans les coins) ; noms de colonnes en minuscules (PostgreSQL) ; 7 types de variable au lieu de 4 ; nombres au format anglais (« 2,000 », « 1,039 ») ; dates « novembre 3, 2024, 12:28 PM » (format Metabase) ; message d'erreur PostgreSQL (« ERROR: syntax error at end of input ») au lieu du message H2 ; variable sélectionnée au lieu d'être effacée et rétablie (199,6-203,7) ; « and » lu à l'anglaise (entendu « end ») ; un décalage de voix de +0,64 s à 201,7 s ; pas de page de documentation à 379,9-383,3.
+## 43. « How to set up dashboard filters for SQL queries | Metabase tutorial » (044, 6 min 02) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Filtres de tableau de bord pour les questions SQL - FR (doublage Clémence).mp4`, 362,3 s (original 362,35 s), 1080p, 30 i/s, −16,2 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), première vidéo filmée sur cette version. Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description, ni de pouce, ni de nouvelle version (vérifié par le QA sur la transcription `medium`) ; les deux renvois de l'original à d'autres tutoriels (10,6 s et 42,6 s) sont remplacés par des phrases qui commentent l'écran ; les incrustations des passages face cam sont **recréées en motion design** français.
 
@@ -1556,7 +1702,7 @@ ElevenLabs : 47 répliques en une prise, aucune régénération ; ≈ 3 994 cara
 - **Enregistrement direct dans le tableau de bord** (0.65) à la place de « Save » + « Yes please! » + choix du tableau de bord : mêmes instants de saisie du nom et de « Sauvegarder ».
 - Voix : décalage max 0,10 s, une seule réplique accélérée (×1,08), aucune régénération.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v34 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v37 »)
 1. Panneau « référence des données » : `aside` à rôle implicite (`[role=complementary]` ne le trouve pas), croix hors de l'arbre d'accessibilité, ouverture tardive en prise réelle → deux prises perdues ; clic synthétique sur `.Icon-close` + surveillance en tâche de fond.
 2. Sélecteur « Champ à associer » ouvert tout seul et parfois vide (« Aucune table trouvée… ») → rechoisir le type de variable.
 3. Panneau des variables insensible à la molette → défilement du conteneur par script.
