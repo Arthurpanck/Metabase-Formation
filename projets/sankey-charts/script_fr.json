@@ -1,0 +1,167 @@
+{
+ "_doc": "Doublage FR de « Sankey charts » (220,8 s ; voix EN de 0 à 219,4 s, carte de fin ensuite), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début de la phrase EN, ou d'un mot de la phrase quand elle couvre plusieurs actions (20.96/25.62, 79.86/86.6 avant le clic « Visualisation » à 87.65, 93.48/100.85 au clic sur le tableau), ou un peu après (195.5 : le menu « Aligner » s'ouvre à 195.9, « Droite » à 197.1). Phrases courtes fusionnées : 16+17 (90.7), 35+36 (195.5), 38+39 (206.28), 40+41 (216.2). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les planches de travail/sankey-charts/contexte/. Choix : la voix suit l'écran (données traduites) : « cart → checkout » = /panier → /paiement (42, lu « du panier au paiement », « quarante-deux ») ; homepage/search/checkout = accueil/recherche/paiement ; referrer path / page path = chemin de provenance / chemin de la page ; « Show Editor » = « Éditeur » ; « Count of rows » = « Nombre de lignes » ; bar chart = « Barres » (libellé du type à l'écran) ; edges = liens (« Couleur des liens », « Afficher les étiquettes des liens »), nodes = nœuds ; le suffixe tapé est « visites » (non cité entre « » : valeur saisie, pas un libellé). Aucune mention de version, ni d'abonnement / pouce / description ; fin « À bientôt ! ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Créons un diagramme de Sankey."
+  },
+  {
+   "t": 2.84,
+   "texte": "Il suit une métrique, comme un nombre, d'étape en étape."
+  },
+  {
+   "t": 7.04,
+   "texte": "Exemple classique : le parcours des utilisateurs dans un produit."
+  },
+  {
+   "t": 11.72,
+   "texte": "Il peut aussi montrer des correspondances entre catégories."
+  },
+  {
+   "t": 16.56,
+   "texte": "Un Sankey se compose de nœuds, reliés par des liens."
+  },
+  {
+   "t": 20.96,
+   "texte": "Il faut pour cela une requête avec des colonnes source et cible,"
+  },
+  {
+   "t": 25.62,
+   "texte": "plus une métrique : chaque ligne est un lien de la source à la cible."
+  },
+  {
+   "t": 30.6,
+   "texte": "Requête SQL ou constructeur de requêtes : si vos données ont cette forme, le Sankey est possible."
+  },
+  {
+   "t": 38.06,
+   "texte": "Voyons un exemple."
+  },
+  {
+   "t": 40.6,
+   "texte": "Voici chaque page vue sur un site marchand d'exemple : accueil, recherche, paiement, etc."
+  },
+  {
+   "t": 48.6,
+   "texte": "On veut suivre ce parcours : combien voient un produit puis l'ajoutent au panier, et où ils décrochent."
+  },
+  {
+   "t": 57.06,
+   "texte": "Le « Chemin de provenance » dit d'où l'on vient, le « Chemin de la page » où l'on arrive."
+  },
+  {
+   "t": 64.18,
+   "texte": "Le chemin de provenance sera la source, et le chemin de la page, la cible."
+  },
+  {
+   "t": 70.02,
+   "texte": "La métrique : le nombre de visites."
+  },
+  {
+   "t": 72.82,
+   "texte": "J'ouvre l'« Éditeur » : « Nombre de lignes », par provenance et par page, puis « Visualiser »."
+  },
+  {
+   "t": 79.86,
+   "texte": "Selon vos données, Metabase propose d'abord des « Barres » ou un « Tableau croisé dynamique »."
+  },
+  {
+   "t": 86.6,
+   "texte": "Mais j'ouvre « Visualisation » et je choisis « Sankey »."
+  },
+  {
+   "t": 90.7,
+   "texte": "Et voilà ! Regardons le résultat."
+  },
+  {
+   "t": 93.48,
+   "texte": "Par exemple, ce lien de /panier à /paiement : au survol, je vois que 42 personnes l'ont pris,",
+   "texte_oral": "Par exemple, ce lien du panier au paiement : au survol, je vois que quarante-deux personnes l'ont pris,"
+  },
+  {
+   "t": 100.85,
+   "texte": "soit une ligne du résultat de la requête."
+  },
+  {
+   "t": 104.14,
+   "texte": "Attention : un Sankey n'accepte pas les références circulaires."
+  },
+  {
+   "t": 108.76,
+   "texte": "Si une ligne va de /panier à /paiement, aucune ne doit aller de /paiement à /panier : cette boucle casserait le Sankey.",
+   "texte_oral": "Si une ligne va du panier au paiement, aucune ne doit aller du paiement au panier : cette boucle casserait le Sankey."
+  },
+  {
+   "t": 118.02,
+   "texte": "Avec plusieurs colonnes et métriques, choisissez celles à afficher dans l'onglet « Données »."
+  },
+  {
+   "t": 124.66,
+   "texte": "C'est aussi là qu'on formate la métrique."
+  },
+  {
+   "t": 127.7,
+   "texte": "Par exemple, je peux choisir « Devise », ou ajouter un suffixe : visites."
+  },
+  {
+   "t": 133.74,
+   "texte": "Et il apparaît dans l'infobulle."
+  },
+  {
+   "t": 136.98,
+   "texte": "Metabase choisit couleurs et positions des nœuds selon vos données, mais vous pouvez les ajuster."
+  },
+  {
+   "t": 144.22,
+   "texte": "Pour souligner source ou cible, changez la couleur des liens."
+  },
+  {
+   "t": 148.76,
+   "texte": "Par défaut, on voit vite d'où vient chaque partie d'un nœud cible."
+  },
+  {
+   "t": 153.9,
+   "texte": "Pour montrer plutôt la répartition d'une source par cible, passez la « Couleur des liens » sur « Cible »."
+  },
+  {
+   "t": 161.98,
+   "texte": "Ou choisissez « Gris » comme « Couleur des liens » : plus aucun lien n'est mis en avant."
+  },
+  {
+   "t": 168.5,
+   "texte": "On peut aussi jouer sur l'alignement."
+  },
+  {
+   "t": 171.46,
+   "texte": "Mes données ont plusieurs nœuds d'entrée et de sortie."
+  },
+  {
+   "t": 175.58,
+   "texte": "Par défaut, « Aligner » est sur « Gauche » : tous les nœuds d'entrée sont à gauche."
+  },
+  {
+   "t": 181.9,
+   "texte": "C'est utile quand les entrées se valent, et qu'on veut surtout faire ressortir les sorties du parcours."
+  },
+  {
+   "t": 190.58,
+   "texte": "Voyez comme cet abandon intermédiaire saute aux yeux !"
+  },
+  {
+   "t": 195.5,
+   "texte": "À « Droite », c'est l'inverse : sorties à droite, et les nœuds intermédiaires ressortent."
+  },
+  {
+   "t": 202.08,
+   "texte": "Ou « Justifier », pour aligner les deux à la fois."
+  },
+  {
+   "t": 206.28,
+   "texte": "On peut aussi « Afficher les étiquettes des liens » : les nombres avec le suffixe visites. Mais le graphique devient vite chargé."
+  },
+  {
+   "t": 216.2,
+   "texte": "Voilà pour le diagramme de Sankey. À bientôt !"
+  }
+ ]
+}

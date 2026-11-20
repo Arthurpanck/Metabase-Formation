@@ -570,3 +570,25 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Ancres non monotones après `dragAt` | `dragAt` pose déjà `anchor(t + 1,05 + dur)` | l'ancre suivante doit être postérieure (ici `anchor(234.7)` et non 234,0) |
 | Zoom « auto » d'un passage d'édition qui coupe le début de l'expression | point fixe = curseur à droite de l'expression | point fixe explicite relevé dans `anchors.json` (position du curseur sur le champ du nom) : toute la fenêtre d'expression reste dans le champ |
 | Carte noire de fin (`montage.cartes`) invisible après l'écran de fin | `fin_logo` est composé par-dessus les cartes | `montage.fin_logo.noir: t` (composer.py, générique) : coupe au noir à t, par-dessus le logo |
+## Ajouts v44 (vidéo 052 « New in Metabase 59: Boxplot charts », Metabase 0.65.6.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Infobulle d'une boîte à moustaches 1,25 s avant l'original | ECharts l'affiche dès que le curseur touche la boîte **ou la moustache** (trait fin au-dessus de la boîte) ; l'approche verticale de l'original la traverse | approcher à côté de la boîte (−60 px CSS en x), entrer à l'instant d'apparition de l'infobulle de l'original, micro-mouvement de 2 px (`projets/new-in-metabase-59-boxplot-charts/scenes.js`) |
+| Viser une boîte à moustaches sans sélecteur | pas de nom accessible | x = centre du libellé de catégorie de l'axe (`svg text`), y = graduation voisine de la médiane (`pointBoite`) |
+| Axe « $0 … $180.00 » de l'original affiché « 0 … 180 » | Price n'est pas une devise dans la base d'exemple 0.65 | `PUT /api/field/:id {"semantic_type": "type/Currency"}` dans `preparer_donnees.py` |
+| La fenêtre de l'original n'a pas la barre de navigation de Metabase (recadrage) | — | `[data-testid="app-bar"]` en `display: none` dans un `MutationObserver` (à réinstaller après chaque changement de page complet) |
+| Bande de fond bleu de 60 px au bord gauche pendant un zoom « auto », absente de l'original | `zoom_auto_marge: 60` repris d'un autre projet : le point est borné pour **laisser** 60 px | point fixe explicite : bord gauche de la fenêtre zoomée juste hors champ, `P = (f·OX + 20) / (f − 1)` en px du cadre, converti en CSS |
+| Transition de fin de l'original : voile clair qui **descend** sur la fenêtre | aucun effet de ce type dans `composer.py` | carte opaque avec `"revelation": "haut_bas"` (`"bord"` en px, easing ; composer.py, générique), puis calques en fondu (fond, emplacements, titre) |
+| Viewport estimé d'après un bouton : interface FR un peu trop petite | libellés FR plus longs (« Filtre » vs « Filter » : largeurs différentes) | mesurer un élément de largeur fixe (volet de réglages : 400 px CSS en 0.65) |
+
+## Ajouts v45 (vidéo 051 « Sankey charts | Metabase tutorial », Metabase 0.65.6.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Survoler un lien ou un nœud d'un Sankey : aucun sélecteur | graphique ECharts en SVG, chemins sans nom | nœuds = `path` dont le `d` contient `l20 0l0 h`, liens = bandes `M x0 y0 C … x1 y1 L x1 y2` ; milieu de bande `((x0+x1)/2, (y0+y1)/2 + (y2−y1)/2)` converti par `getScreenCTM()` ; nœud ↔ libellé par le `svg text` voisin (`geo()` de `projets/sankey-charts/scenes.js`) |
+| Fenêtre de format (« … » de « Valeur ») fermée d'un coup | **Échap** sur la liste « Style » ferme toute la fenêtre | fermer la liste par un clic dans une **zone vide** de la fenêtre (coin haut droit du `dialog`), pas sur le libellé « Style » (qui redonne le focus et rouvre la liste) |
+| Infobulle « Discuter avec Metabot (Ctrl+E) » au début alors que le curseur est masqué | curseur garé (invisible) sur le bouton Metabot ; le survol réel reste actif | garer le curseur masqué sur une zone vide (là où il apparaîtra), puis un `mouse.move` de quelques px pour relâcher la surbrillance ECharts |
+| Infobulle parasite d'un Sankey pendant un « repos » du curseur | point de repos relevé sur l'original : le Sankey FR commence plus haut | se reposer dans l'en-tête de la question, et faire longer le pied de fenêtre aux trajets vers la barre latérale (points de passage `hoverAt(t, null, {xy})`) |
+| Prise en retard de 14 s sur un simple survol | `.or()` sur des `data-testid` inventés : `box()` attend 15 s avant le `catch` | ne survoler qu'un élément vu dans une capture `--explore` (ici « Courbe ») |
+| « + » d'ajout de regroupement introuvable par `getByRole('button')` | c'est une `img "add icon"` | `getByRole('img', {name: 'add icon'}).filter({visible: true}).last()` |
+| Interrupteur « Afficher les étiquettes des liens » : clic refusé (timeout) | `input` du `switch` masqué sous sa piste | viser le parent : `getByRole('switch').locator('xpath=..')` |
+| Logo de fin de la série « Metabase tutorial » animé (points qui s'assemblent), rendu en simple fondu | `fin_logo` ne savait faire qu'un fondu | `fin_logo.animation: "assemblage"`, `anim_duree` (composer.py, générique) : points pâles minuscules et écartés ×1,5, resserrement lent puis rapide, points pleins qui foncent depuis les bords |
