@@ -1,0 +1,535 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Mêmes textes que script_fr.json (répliques supprimées : renvois aux tutoriels 25,88 et 133,66, à la doc 379,4 ; fin réduite à « Merci de votre attention. »).",
+ "sous_titres": [
+  [
+   0.66,
+   4.48,
+   "Pour relier vos questions SQL\\Nà un filtre de tableau de bord,"
+  ],
+  [
+   4.6,
+   8.73,
+   "ou laisser filtrer leurs résultats\\Nsans toucher au code,"
+  ],
+  [
+   10.02,
+   12.82,
+   "ajoutez des variables à votre requête."
+  ],
+  [
+   12.94,
+   16.01,
+   "Metabase a deux types de variables SQL :"
+  ],
+  [
+   16.32,
+   19.52,
+   "filtres de champ et paramètres SQL simples."
+  ],
+  [
+   19.64,
+   24.5,
+   "Pour ajouter un filtre sur\\Nune vraie colonne de la base,"
+  ],
+  [
+   24.62,
+   30.1,
+   "utilisez un filtre de champ :\\Nil est relié à une colonne de la base."
+  ],
+  [
+   30.38,
+   33.48,
+   "Mais parfois, aucune colonne ne correspond :"
+  ],
+  [
+   33.6,
+   38.13,
+   "en filtrant le résultat\\Nd'une CTE ou d'une UNION, par exemple."
+  ],
+  [
+   38.48,
+   42.68,
+   "on utilise alors des paramètres\\Nsimples, moins puissants."
+  ],
+  [
+   42.98,
+   45.31,
+   "C'est l'objet de cette vidéo."
+  ],
+  [
+   46.14,
+   49.04,
+   "D'abord, pourquoi en a-t-on besoin ?"
+  ],
+  [
+   49.26,
+   52.56,
+   "Metabase n'analyse pas votre SQL :"
+  ],
+  [
+   52.68,
+   54.94,
+   "il l'envoie tel quel à la base."
+  ],
+  [
+   55.06,
+   57.78,
+   "Il ignore donc que vous\\Nlisez la table accounts,"
+  ],
+  [
+   57.9,
+   61.5,
+   "en sélectionnant plan et\\Nen comptant les lignes,"
+  ],
+  [
+   62.38,
+   65.1,
+   "il ne peut pas ajouter de filtre tout seul,"
+  ],
+  [
+   65.22,
+   68.22,
+   "comme avec le constructeur de requêtes."
+  ],
+  [
+   68.88,
+   72.48,
+   "Un paramètre simple insère un espace réservé\\Ndans la requête,"
+  ],
+  [
+   72.6,
+   75.87,
+   "remplacé par la valeur du widget de filtre."
+  ],
+  [
+   76.76,
+   78.02,
+   "Voyons cela."
+  ],
+  [
+   78.28,
+   81.88,
+   "Voici une requête qui\\Naffiche la table accounts."
+  ],
+  [
+   82.16,
+   86.22,
+   "J'ajoute une clause where : plan égale,"
+  ],
+  [
+   86.34,
+   88.28,
+   "puis double accolade,"
+  ],
+  [
+   88.58,
+   91.28,
+   "et le nom de la variable : plan_param."
+  ],
+  [
+   91.4,
+   96.9,
+   "En haut, un widget de filtre apparaît ;\\Nà droite, le panneau des variables."
+  ],
+  [
+   97.34,
+   99.74,
+   "Plusieurs types de variables :"
+  ],
+  [
+   99.92,
+   103.5,
+   "« Texte », « Nombre » ou « Date »\\Npour les paramètres simples,"
+  ],
+  [
+   103.62,
+   108.54,
+   "et « Filtre de champ », qui relie\\Nune colonne : Metabase fait le reste."
+  ],
+  [
+   108.66,
+   115.74,
+   "Et oui, je sais : dans la réalité,\\Nun filtre de champ conviendrait mieux ici,"
+  ],
+  [
+   115.86,
+   120.4,
+   "puisque je filtre sur une vraie\\Ncolonne de la base : plan."
+  ],
+  [
+   120.52,
+   123.32,
+   "Mais je reste simple pour l'exemple."
+  ],
+  [
+   124.32,
+   129.48,
+   "Choisir « Texte », « Date » ou « Nombre »\\Ndétermine l'aspect du widget de filtre"
+  ],
+  [
+   129.6,
+   136.2,
+   "et les filtres de tableau de bord\\Nauxquels relier cette question."
+  ],
+  [
+   137.26,
+   141.66,
+   "Je choisis « Texte », car les\\Nnoms d'offre sont des chaînes."
+  ],
+  [
+   142.16,
+   147.66,
+   "Je tape maintenant Basic, je lance la\\Nrequête, et mes données sont filtrées."
+  ],
+  [
+   148.06,
+   151.22,
+   "Pour l'instant,\\Nun simple « Champ de saisie »."
+  ],
+  [
+   151.34,
+   155.74,
+   "Pour que vos utilisateurs n'aient\\Npas à retenir les valeurs,"
+  ],
+  [
+   155.98,
+   158.48,
+   "choisissez « Liste déroulante »,"
+  ],
+  [
+   158.6,
+   162.58,
+   "puis une « Liste personnalisée »\\Navec les valeurs : Basic,"
+  ],
+  [
+   162.7,
+   165.1,
+   "Premium et Business."
+  ],
+  [
+   167.98,
+   170.28,
+   "J'ai maintenant une liste déroulante."
+  ],
+  [
+   170.4,
+   174.07,
+   "Après avoir choisi,\\Npensez à relancer la requête."
+  ],
+  [
+   174.68,
+   178.9,
+   "Si je laisse ce widget vide\\Net que je lance la requête,"
+  ],
+  [
+   179.02,
+   180.62,
+   "j'obtiens une erreur."
+  ],
+  [
+   180.74,
+   185.22,
+   "Voici le point clé de\\Nces paramètres simples :"
+  ],
+  [
+   185.34,
+   188.88,
+   "ils se contentent de substituer une valeur."
+  ],
+  [
+   189.06,
+   190.86,
+   "Quand j'ai tapé Basic,"
+  ],
+  [
+   190.98,
+   196.1,
+   "Metabase a placé cette chaîne\\Ndans l'espace réservé."
+  ],
+  [
+   196.44,
+   198.12,
+   "Mais sans valeur,"
+  ],
+  [
+   198.24,
+   201.48,
+   "la requête devient where plan égale… rien,"
+  ],
+  [
+   201.66,
+   204.06,
+   "ce qui n'est pas du SQL valide."
+  ],
+  [
+   204.18,
+   206.76,
+   "Deux parades :"
+  ],
+  [
+   206.88,
+   210.18,
+   "« Toujours exiger une valeur »,\\Nou rendre le filtre facultatif."
+  ],
+  [
+   210.3,
+   212.02,
+   "D'abord, exiger une valeur,"
+  ],
+  [
+   212.14,
+   214.87,
+   "dans les paramètres de la variable."
+  ],
+  [
+   215.5,
+   220.7,
+   "En activant « Toujours exiger une valeur »,\\Nil faut une valeur par défaut."
+  ],
+  [
+   220.82,
+   223.58,
+   "Je ne peux plus vider le widget :"
+  ],
+  [
+   223.7,
+   225.9,
+   "il y a toujours une valeur."
+  ],
+  [
+   226.22,
+   231.24,
+   "Ou, à l'inverse, je rends le\\Nfiltre entièrement facultatif."
+  ],
+  [
+   232.24,
+   236.38,
+   "Je désactive d'abord\\N« Toujours exiger une valeur »."
+  ],
+  [
+   236.62,
+   241.64,
+   "Mais une valeur vide donnerait\\Nencore du SQL invalide."
+  ],
+  [
+   242.04,
+   244.36,
+   "Metabase a une syntaxe dédiée :"
+  ],
+  [
+   244.48,
+   249.82,
+   "j'entoure toute la clause\\Nwhere de doubles crochets."
+  ],
+  [
+   250.84,
+   254.6,
+   "Je retire Basic, et la requête fonctionne."
+  ],
+  [
+   254.98,
+   258.68,
+   "À retenir : Metabase ne retire\\Nce qui est entre crochets"
+  ],
+  [
+   258.8,
+   262.2,
+   "que si le filtre qu'ils\\Ncontiennent est vide."
+  ],
+  [
+   263.5,
+   268.44,
+   "Et ce qui reste, sans les crochets,\\Ndoit être du SQL valide."
+  ],
+  [
+   269.2,
+   273.07,
+   "Si je mets les crochets\\Nautour de la variable seule,"
+  ],
+  [
+   275.84,
+   279.48,
+   "ça ne marche pas : Metabase retire\\Nseulement cette partie,"
+  ],
+  [
+   279.6,
+   282.4,
+   "et le reste n'est pas du SQL valide."
+  ],
+  [
+   283.62,
+   290.04,
+   "Je mets donc entre crochets tout ce qui ne\\Ndoit pas s'exécuter sans offre choisie."
+  ],
+  [
+   290.18,
+   293.54,
+   "Ajoutons un autre filtre, sur une date."
+  ],
+  [
+   293.66,
+   300.66,
+   "J'écris and created_at égale\\Ndouble accolade created."
+  ],
+  [
+   300.94,
+   303.48,
+   "Je choisis « Date »,\\Nje la rends obligatoire,"
+  ],
+  [
+   303.6,
+   306.33,
+   "avec le 3 novembre 2024 par défaut."
+  ],
+  [
+   308.38,
+   311.08,
+   "Il faut d'abord mettre les crochets"
+  ],
+  [
+   311.2,
+   314.67,
+   "autour de la première condition\\Net du mot and."
+  ],
+  [
+   316.62,
+   321.48,
+   "Car la clause where doit rester\\Nquand le filtre d'offre est vide :"
+  ],
+  [
+   321.6,
+   324.13,
+   "il y a encore le filtre de date."
+  ],
+  [
+   327.4,
+   330.08,
+   "Mais même là, avec une date choisie,"
+  ],
+  [
+   330.2,
+   333.86,
+   "je lance la requête : « Aucun résultat »."
+  ],
+  [
+   334.8,
+   335.87,
+   "Pourquoi ?"
+  ],
+  [
+   336.58,
+   340.71,
+   "Toujours pareil : il ne fait\\Nque substituer des valeurs."
+  ],
+  [
+   340.9,
+   342.54,
+   "La valeur est une date,"
+  ],
+  [
+   342.66,
+   345.56,
+   "mais la table contient des horodatages."
+  ],
+  [
+   345.68,
+   347.95,
+   "Donc, pas d'égalité stricte."
+  ],
+  [
+   348.18,
+   351.7,
+   "Pour avoir les lignes d'une date précise,"
+  ],
+  [
+   351.82,
+   355.78,
+   "je convertis created_at en date\\Navec cast… as date,"
+  ],
+  [
+   355.9,
+   358.77,
+   "et je la compare à la date du filtre."
+  ],
+  [
+   360.82,
+   364.42,
+   "Et voilà : les trois\\Ncomptes du 3 novembre 2024."
+  ],
+  [
+   364.66,
+   369.64,
+   "Notez que j'ai mis une date fixe par défaut,"
+  ],
+  [
+   369.76,
+   373.6,
+   "et non une date dynamique,\\Ncomme la date du jour."
+  ],
+  [
+   374.12,
+   382.3,
+   "Il existe aussi un moyen de prendre\\Nla date du jour comme valeur par défaut."
+  ],
+  [
+   382.76,
+   385.8,
+   "Mais arrêtons-nous là, et résumons."
+  ],
+  [
+   387.06,
+   389.68,
+   "Les paramètres SQL simples servent"
+  ],
+  [
+   389.8,
+   394.04,
+   "quand le filtre ne correspond\\Nà aucune colonne de la base."
+  ],
+  [
+   394.16,
+   397.28,
+   "On l'écrit entre doubles accolades\\Ndans la requête,"
+  ],
+  [
+   397.4,
+   401.24,
+   "avec le type « Texte »,\\N« Date » ou « Nombre »."
+  ],
+  [
+   401.6,
+   405.74,
+   "Les paramètres SQL fonctionnent\\Npar simple substitution :"
+  ],
+  [
+   405.86,
+   409.33,
+   "la valeur du filtre\\Nremplace l'espace réservé."
+  ],
+  [
+   409.56,
+   413.28,
+   "On peut rendre un filtre obligatoire\\Ndans les paramètres,"
+  ],
+  [
+   413.4,
+   417.07,
+   "ou facultatif en l'entourant\\Nde doubles crochets."
+  ],
+  [
+   418.62,
+   420.28,
+   "Le SQL doit rester valide,"
+  ],
+  [
+   420.4,
+   424.93,
+   "avec la valeur substituée\\Ncomme sans la clause entre crochets."
+  ],
+  [
+   426.28,
+   432.42,
+   "Merci de votre attention."
+  ]
+ ]
+}

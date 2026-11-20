@@ -1,0 +1,338 @@
+{
+ "_doc": "Doublage FR de « SQL parameters and filters » (042, 434,4 s), rejoué dans Metabase 0.65.6.2 en français, voix féminine (Clémence), « on » / « je » / « vous » comme l'autrice. t = instant (s) dans la vidéo d'origine : début du sous-segment Whisper (phrases_detail de storyboard.json) ; sous-segments trop courts regroupés pour rester ≤ 14 car./s. Écrit en voyant les 65 planches de travail/sql-parameters-and-filters/contexte/ et les captures ecran/. Répliques SUPPRIMÉES (consignes : aucun renvoi à un tutoriel, à la doc, à la description, aucun abonnement / pouce / nouvelle version) : 25,88-29,7 « Check out the in-depth tutorial on field filters » (remplacé par la fin de la réplique 24,62 : « il est relié à une colonne de la base », comme l'animation « Reliés à une colonne de la base » à 25,63) ; 133,66-135,8 « Check out the dashboard filter tutorial » (silence, la réplique 124,32 déborde un peu) ; 379,4-381,9 « check out our docs » (la réplique 374,12 se suffit à elle-même ; page de doc non montrée) ; 426,28-432,0 réduit à « Merci de votre attention. ». « currently at least » omis (pas d'allusion à une évolution de Metabase). Choix : « this tutorial » = « cette vidéo » ; « basic SQL parameters » = « paramètres SQL simples » (titres de l'animation) ; « placeholder » = « espace réservé » ; « filter widget » = « widget de filtre » (libellé « Libellé du widget de filtre ») ; « plan » = « offre » quand c'est la notion (question « Comptes par offre »), « plan » quand c'est la colonne ; « four types of variables » → « Plusieurs types de variables » (0.65 en propose 7) et on cite « Texte », « Nombre », « Date » (survolés 97-103 s) puis « Filtre de champ » ; ordre « Texte », « Date », « Nombre » à 124,32 = ordre des survols ; « pro » → Premium (valeur tapée) ; « check require a value » (233,8) = désactiver « Toujours exiger une valeur » (geste réel) ; brackets « around the filter itself » → « autour de la variable seule » ({{plan_param}}) ; date par défaut « 3 novembre 2024 » et « les trois comptes du 3 novembre 2024 » (écran) ; « Every freighter on why it's needed » (Whisper) = « D'abord, pourquoi en a-t-on besoin ? ». Libellés cités entre « » = visibles à l'écran FR : « Texte », « Nombre », « Date », « Filtre de champ », « Champ de saisie », « Liste déroulante », « Liste personnalisée », « Toujours exiger une valeur », « Aucun résultat ». texte_oral (lu à la place de texte, sans « ») : CTE → « C T E », UNION → « union », plan_param → « plan param », created_at → « created at », « cast… as date » → « cast as date », « égale… rien » → « égale... rien ». Code SQL dit naturellement (where, and, double accolade, doubles crochets). Mots non traduits volontairement : accounts, plan, where, and, Basic / Premium / Business (valeurs à l'écran).",
+ "repliques": [
+  {
+   "t": 0.66,
+   "texte": "Pour relier vos questions SQL à un filtre de tableau de bord, ou laisser filtrer leurs résultats sans toucher au code,"
+  },
+  {
+   "t": 10.02,
+   "texte": "ajoutez des variables à votre requête."
+  },
+  {
+   "t": 12.94,
+   "texte": "Metabase a deux types de variables SQL :"
+  },
+  {
+   "t": 16.32,
+   "texte": "filtres de champ et paramètres SQL simples."
+  },
+  {
+   "t": 19.64,
+   "texte": "Pour ajouter un filtre sur une vraie colonne de la base,"
+  },
+  {
+   "t": 24.62,
+   "texte": "utilisez un filtre de champ : il est relié à une colonne de la base."
+  },
+  {
+   "t": 30.38,
+   "texte": "Mais parfois, aucune colonne ne correspond : en filtrant le résultat d'une CTE ou d'une UNION, par exemple.",
+   "texte_oral": "Mais parfois, aucune colonne ne correspond : en filtrant le résultat d'une C T E ou d'une union, par exemple."
+  },
+  {
+   "t": 38.48,
+   "texte": "on utilise alors des paramètres simples, moins puissants."
+  },
+  {
+   "t": 42.98,
+   "texte": "C'est l'objet de cette vidéo."
+  },
+  {
+   "t": 46.14,
+   "texte": "D'abord, pourquoi en a-t-on besoin ?"
+  },
+  {
+   "t": 49.26,
+   "texte": "Metabase n'analyse pas votre SQL : il l'envoie tel quel à la base."
+  },
+  {
+   "t": 55.06,
+   "texte": "Il ignore donc que vous lisez la table accounts, en sélectionnant plan et en comptant les lignes,"
+  },
+  {
+   "t": 62.38,
+   "texte": "il ne peut pas ajouter de filtre tout seul, comme avec le constructeur de requêtes."
+  },
+  {
+   "t": 68.88,
+   "texte": "Un paramètre simple insère un espace réservé dans la requête, remplacé par la valeur du widget de filtre."
+  },
+  {
+   "t": 76.76,
+   "texte": "Voyons cela."
+  },
+  {
+   "t": 78.28,
+   "texte": "Voici une requête qui affiche la table accounts."
+  },
+  {
+   "t": 82.16,
+   "texte": "J'ajoute une clause where : plan égale,"
+  },
+  {
+   "t": 86.34,
+   "texte": "puis double accolade,"
+  },
+  {
+   "t": 88.58,
+   "texte": "et le nom de la variable : plan_param.",
+   "texte_oral": "et le nom de la variable : plan param."
+  },
+  {
+   "t": 91.4,
+   "texte": "En haut, un widget de filtre apparaît ; à droite, le panneau des variables."
+  },
+  {
+   "t": 97.34,
+   "texte": "Plusieurs types de variables :"
+  },
+  {
+   "t": 99.92,
+   "texte": "« Texte », « Nombre » ou « Date » pour les paramètres simples,"
+  },
+  {
+   "t": 103.62,
+   "texte": "et « Filtre de champ », qui relie une colonne : Metabase fait le reste."
+  },
+  {
+   "t": 108.66,
+   "texte": "Et oui, je sais : dans la réalité, un filtre de champ conviendrait mieux ici,"
+  },
+  {
+   "t": 115.86,
+   "texte": "puisque je filtre sur une vraie colonne de la base : plan."
+  },
+  {
+   "t": 120.52,
+   "texte": "Mais je reste simple pour l'exemple."
+  },
+  {
+   "t": 124.32,
+   "texte": "Choisir « Texte », « Date » ou « Nombre » détermine l'aspect du widget de filtre et les filtres de tableau de bord auxquels relier cette question."
+  },
+  {
+   "t": 137.26,
+   "texte": "Je choisis « Texte », car les noms d'offre sont des chaînes."
+  },
+  {
+   "t": 142.16,
+   "texte": "Je tape maintenant Basic, je lance la requête, et mes données sont filtrées."
+  },
+  {
+   "t": 148.06,
+   "texte": "Pour l'instant, un simple « Champ de saisie »."
+  },
+  {
+   "t": 151.34,
+   "texte": "Pour que vos utilisateurs n'aient pas à retenir les valeurs,"
+  },
+  {
+   "t": 155.98,
+   "texte": "choisissez « Liste déroulante », puis une « Liste personnalisée » avec les valeurs : Basic,"
+  },
+  {
+   "t": 162.7,
+   "texte": "Premium et Business."
+  },
+  {
+   "t": 167.98,
+   "texte": "J'ai maintenant une liste déroulante. Après avoir choisi, pensez à relancer la requête."
+  },
+  {
+   "t": 174.68,
+   "texte": "Si je laisse ce widget vide et que je lance la requête,"
+  },
+  {
+   "t": 179.02,
+   "texte": "j'obtiens une erreur."
+  },
+  {
+   "t": 180.74,
+   "texte": "Voici le point clé de ces paramètres simples :"
+  },
+  {
+   "t": 185.34,
+   "texte": "ils se contentent de substituer une valeur."
+  },
+  {
+   "t": 189.06,
+   "texte": "Quand j'ai tapé Basic,"
+  },
+  {
+   "t": 190.98,
+   "texte": "Metabase a placé cette chaîne dans l'espace réservé."
+  },
+  {
+   "t": 196.44,
+   "texte": "Mais sans valeur,"
+  },
+  {
+   "t": 198.24,
+   "texte": "la requête devient where plan égale… rien,",
+   "texte_oral": "la requête devient where plan égale... rien,"
+  },
+  {
+   "t": 201.66,
+   "texte": "ce qui n'est pas du SQL valide."
+  },
+  {
+   "t": 204.18,
+   "texte": "Deux parades : « Toujours exiger une valeur », ou rendre le filtre facultatif."
+  },
+  {
+   "t": 210.3,
+   "texte": "D'abord, exiger une valeur, dans les paramètres de la variable."
+  },
+  {
+   "t": 215.5,
+   "texte": "En activant « Toujours exiger une valeur », il faut une valeur par défaut."
+  },
+  {
+   "t": 220.82,
+   "texte": "Je ne peux plus vider le widget : il y a toujours une valeur."
+  },
+  {
+   "t": 226.22,
+   "texte": "Ou, à l'inverse, je rends le filtre entièrement facultatif."
+  },
+  {
+   "t": 232.24,
+   "texte": "Je désactive d'abord « Toujours exiger une valeur »."
+  },
+  {
+   "t": 236.62,
+   "texte": "Mais une valeur vide donnerait encore du SQL invalide."
+  },
+  {
+   "t": 242.04,
+   "texte": "Metabase a une syntaxe dédiée :"
+  },
+  {
+   "t": 244.48,
+   "texte": "j'entoure toute la clause where de doubles crochets."
+  },
+  {
+   "t": 250.84,
+   "texte": "Je retire Basic, et la requête fonctionne."
+  },
+  {
+   "t": 254.98,
+   "texte": "À retenir : Metabase ne retire ce qui est entre crochets que si le filtre qu'ils contiennent est vide."
+  },
+  {
+   "t": 263.5,
+   "texte": "Et ce qui reste, sans les crochets, doit être du SQL valide."
+  },
+  {
+   "t": 269.2,
+   "texte": "Si je mets les crochets autour de la variable seule,"
+  },
+  {
+   "t": 275.84,
+   "texte": "ça ne marche pas : Metabase retire seulement cette partie, et le reste n'est pas du SQL valide."
+  },
+  {
+   "t": 283.62,
+   "texte": "Je mets donc entre crochets tout ce qui ne doit pas s'exécuter sans offre choisie."
+  },
+  {
+   "t": 290.18,
+   "texte": "Ajoutons un autre filtre, sur une date."
+  },
+  {
+   "t": 293.66,
+   "texte": "J'écris and created_at égale double accolade created.",
+   "texte_oral": "J'écris and created at égale double accolade created."
+  },
+  {
+   "t": 300.94,
+   "texte": "Je choisis « Date », je la rends obligatoire, avec le 3 novembre 2024 par défaut."
+  },
+  {
+   "t": 308.38,
+   "texte": "Il faut d'abord mettre les crochets autour de la première condition et du mot and."
+  },
+  {
+   "t": 316.62,
+   "texte": "Car la clause where doit rester quand le filtre d'offre est vide : il y a encore le filtre de date."
+  },
+  {
+   "t": 327.4,
+   "texte": "Mais même là, avec une date choisie, je lance la requête : « Aucun résultat »."
+  },
+  {
+   "t": 334.8,
+   "texte": "Pourquoi ?"
+  },
+  {
+   "t": 336.58,
+   "texte": "Toujours pareil : il ne fait que substituer des valeurs."
+  },
+  {
+   "t": 340.9,
+   "texte": "La valeur est une date,"
+  },
+  {
+   "t": 342.66,
+   "texte": "mais la table contient des horodatages."
+  },
+  {
+   "t": 345.68,
+   "texte": "Donc, pas d'égalité stricte."
+  },
+  {
+   "t": 348.18,
+   "texte": "Pour avoir les lignes d'une date précise,"
+  },
+  {
+   "t": 351.82,
+   "texte": "je convertis created_at en date avec cast… as date, et je la compare à la date du filtre.",
+   "texte_oral": "je convertis created at en date, avec cast as date, et je la compare à la date du filtre."
+  },
+  {
+   "t": 360.82,
+   "texte": "Et voilà : les trois comptes du 3 novembre 2024."
+  },
+  {
+   "t": 364.66,
+   "texte": "Notez que j'ai mis une date fixe par défaut,"
+  },
+  {
+   "t": 369.76,
+   "texte": "et non une date dynamique, comme la date du jour."
+  },
+  {
+   "t": 374.12,
+   "texte": "Il existe aussi un moyen de prendre la date du jour comme valeur par défaut."
+  },
+  {
+   "t": 382.76,
+   "texte": "Mais arrêtons-nous là, et résumons."
+  },
+  {
+   "t": 387.06,
+   "texte": "Les paramètres SQL simples servent quand le filtre ne correspond à aucune colonne de la base."
+  },
+  {
+   "t": 394.16,
+   "texte": "On l'écrit entre doubles accolades dans la requête, avec le type « Texte », « Date » ou « Nombre »."
+  },
+  {
+   "t": 401.6,
+   "texte": "Les paramètres SQL fonctionnent par simple substitution : la valeur du filtre remplace l'espace réservé."
+  },
+  {
+   "t": 409.56,
+   "texte": "On peut rendre un filtre obligatoire dans les paramètres, ou facultatif en l'entourant de doubles crochets."
+  },
+  {
+   "t": 418.62,
+   "texte": "Le SQL doit rester valide, avec la valeur substituée comme sans la clause entre crochets."
+  },
+  {
+   "t": 426.28,
+   "texte": "Merci de votre attention."
+  }
+ ]
+}
