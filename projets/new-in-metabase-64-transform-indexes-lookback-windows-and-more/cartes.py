@@ -215,6 +215,7 @@ a = Image.new('L', (W, H), 0); ImageDraw.Draw(a).rectangle((960, 225, 1660, 325)
 ti.putalpha(a.filter(ImageFilter.GaussianBlur(6))); ti.save(os.path.join(OUT, 'fin_titre.png'))
 full = Image.alpha_composite(Image.fromarray(fondf).convert('RGBA'), el); full = Image.alpha_composite(full, ti)
 full.convert('RGB').save(os.path.join(OUT, 'fin_fr.png'))
+Image.new('RGB', (W, H), (0, 0, 0)).save(os.path.join(OUT, 'noir.png'))   # coupe au noir finale (150,05-150,2)
 # planche de contrôle
 ctrl = Image.new('RGB', (W, H))
 for i, (n, base) in enumerate([('intro', ['intro_fond', 'intro_titre', 'intro_p1', 'intro_p2', 'intro_p3']),

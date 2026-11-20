@@ -83,11 +83,13 @@ module.exports = (M) => {
       await sleep(200); anchor(18.6);
       await hoverAt(20.9, cellule(MART), { dur: 1.2 });
       await clickAt(21.2, cellule(MART), { dur: 0.2 });
+      await hoverAt(21.45, cellule(MART), { dur: 0.2, dy: 70 }).catch(() => {});   // pas d'infobulle du nom tronqué
       await attendre(onglet('Index'));
       await attendre(page.locator('.cm-content').filter({ hasText: 'SELECT' }), 20000);
       await sleep(300); anchor(21.5);
       await hoverAt(22.4, page.locator('.cm-content, [data-testid="native-query-editor"]').filter({ visible: true }).first(), { dur: 0.5, ox: 0.3, oy: 0.2 }).catch(() => {});
       await clickAt(22.8, onglet('Index'), { dur: 0.4 });
+      await hoverAt(23.05, onglet('Index'), { dur: 0.2, dy: 55 });   // pas d'infobulle « Index »
       const creer = page.getByRole('button', { name: 'Créer un index', exact: true }).filter({ visible: true }).first();
       await attendre(creer); anchor(23.0);
       if (M.DEBUG) await shot('index_vide');
@@ -140,6 +142,7 @@ module.exports = (M) => {
       anchor(47.5);
       if (M.DEBUG) await shot('execute');
       await clickAt(51.9, onglet('Index'), { dur: 1.0 });
+      await hoverAt(52.15, onglet('Index'), { dur: 0.2, dy: 55 });
       await attendre(page.getByText('Réussi', { exact: true }), 20000).catch(() => log('statut Réussi absent'));
       anchor(52.2);
       await hoverAt(54.5, page.getByText('Réussi', { exact: true }).filter({ visible: true }).first(), { dur: 1.4 }).catch(() => {});
@@ -155,6 +158,7 @@ module.exports = (M) => {
       await attendre(onglet('Paramètres')); anchor(64.6);
       await hoverAt(65.2, null, { xy: { x: 640, y: 330 }, dur: 0.5 });
       await clickAt(66.3, onglet('Paramètres'), { dur: 0.7 });
+      await hoverAt(66.55, onglet('Paramètres'), { dur: 0.2, dy: 55 });
       const inter = page.getByText('Traiter uniquement les nouvelles données', { exact: true });
       await attendre(inter); anchor(66.5);
       if (M.DEBUG) await shot('parametres');
@@ -208,7 +212,8 @@ module.exports = (M) => {
       await clickAt(99.15, filAriane(), { dur: 0.6 });
       await attendre(ligneTransfo(MART)); anchor(99.5);
       await hoverAt(101.2, cellule(MART), { dur: 1.0 });
-      await clickAt(101.95, cellule(MART), { dur: 0.3 });
+      await clickAt(101.75, cellule(MART), { dur: 0.3 });
+      await hoverAt(102.0, cellule(MART), { dur: 0.2, dy: 70 }).catch(() => {});
       await attendre(onglet('Index'));
       await attendre(page.locator('.cm-content').filter({ hasText: 'SELECT' }), 20000); anchor(102.3);
       // 103,9 → 110,3 : onglet Dépendances (Pro) → schéma animé de la chaîne, posé au montage par-dessus la fenêtre

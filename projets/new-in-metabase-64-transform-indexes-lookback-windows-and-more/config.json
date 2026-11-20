@@ -120,7 +120,7 @@
     56.05,
     56.8,
     752,
-    456,
+    250,
     1.6
    ],
    [
@@ -160,36 +160,36 @@
     71.0,
     89.55,
     90.15,
-    "auto",
-    null,
+    457,
+    924,
     1.6,
     [
      [
       69.97,
       76.95,
-      "auto",
-      null,
+      457,
+      924,
       1.6
      ],
      [
       77.8,
       84.9,
-      "auto",
-      null,
+      1057,
+      924,
       1.6
      ],
      [
       85.6,
       88.05,
-      "auto",
-      null,
+      543,
+      924,
       1.6
      ],
      [
       88.8,
       90.15,
-      "auto",
-      null,
+      974,
+      924,
       1.6
      ]
     ]
@@ -275,7 +275,7 @@
    },
    {
     "image": "cartes/intro_titre.png",
-    "debut": 0.25,
+    "debut": 0.85,
     "fin": 12.03,
     "fondu": 0.77,
     "fondu_entree": 0.6
@@ -303,57 +303,57 @@
    },
    {
     "image": "cartes/schema_fond.png",
-    "debut": 103.9,
+    "debut": 104.2,
     "fin": 110.0,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/schema_n1.png",
-    "debut": 104.1,
+    "debut": 104.4,
     "fin": 110.0,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/schema_n2.png",
-    "debut": 104.45,
+    "debut": 104.75,
     "fin": 110.0,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/schema_n3.png",
-    "debut": 104.8,
+    "debut": 105.1,
     "fin": 110.0,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/schema_n4.png",
-    "debut": 105.15,
+    "debut": 105.45,
     "fin": 110.0,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/schema_amont.png",
-    "debut": 107.24,
+    "debut": 107.6,
     "fin": 110.0,
     "fondu": 0.3,
     "fondu_entree": 0.45
    },
    {
     "image": "cartes/outro.png",
-    "debut": 135.88,
-    "fin": 141.3,
+    "debut": 136.55,
+    "fin": 141.9,
     "fondu": 0,
     "fondu_entree": 0.67
    },
    {
     "image": "cartes/fin_uni.png",
-    "debut": 140.33,
-    "fin": 141.9,
+    "debut": 141.2,
+    "fin": 142.3,
     "fondu": 0,
     "fondu_entree": 0.87,
     "revelation": "haut_bas",
@@ -361,27 +361,35 @@
    },
    {
     "image": "cartes/fin_fond.png",
-    "debut": 141.2,
+    "debut": 141.65,
     "fin": 150.3,
     "fondu": 0,
     "fondu_entree": 0.45
    },
    {
     "image": "cartes/fin_elements.png",
-    "debut": 141.0,
+    "debut": 141.7,
     "fin": 150.3,
     "fondu": 0,
-    "fondu_entree": 1.0
+    "fondu_entree": 0.7
    },
    {
     "image": "cartes/fin_titre.png",
-    "debut": 141.3,
+    "debut": 141.8,
     "fin": 150.3,
     "fondu": 0,
-    "fondu_entree": 0.8
+    "fondu_entree": 0.7
+   },
+   {
+    "image": "cartes/noir.png",
+    "debut": 150.2,
+    "fin": 150.3,
+    "fondu": 0,
+    "fondu_entree": 0.15
    }
   ],
-  "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam d'intro (points aux instants où la voix cite chaque amélioration), fondu enchaîné vers la démo 12,03-12,8 comme l'original ; schéma animé de la chaîne de transformations à la place de l'onglet « Dependencies » (Pro) 103,9-110,3, nœuds qui apparaissent comme le graphe de l'original (104,1-105,4) ; carte finale à la place de la face cam (fondu 135,88-136,55) ; carte de fin de l'original en français (voile clair qui descend 140,33-141,2, paysage, emplacements, titre), sans « Subscribe »"
+  "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam d'intro (points aux instants où la voix cite chaque amélioration), fondu enchaîné vers la démo 12,03-12,8 comme l'original ; schéma animé de la chaîne de transformations à la place de l'onglet « Dependencies » (Pro) 103,9-110,3, nœuds qui apparaissent comme le graphe de l'original (104,1-105,4) ; carte finale à la place de la face cam (fondu 135,88-136,55) ; carte de fin de l'original en français (voile clair qui descend 140,33-141,2, paysage, emplacements, titre), sans « Subscribe »",
+  "_cartes_debut": "composer.py : « debut » = FIN du fondu d'entrée (le fondu se fait sur [debut − fondu_entree, debut]) ; « fin » = début du fondu de sortie"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
