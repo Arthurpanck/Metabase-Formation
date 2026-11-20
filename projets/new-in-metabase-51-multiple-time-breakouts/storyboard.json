@@ -1,0 +1,655 @@
+{
+ "source": "videos_en/072_Hors_glossaire_New_in_Metabase_51_Multiple_time_breakouts.mp4",
+ "duree": 58.86,
+ "phrases": [
+  {
+   "t": 0.88,
+   "fin": 7.14,
+   "texte_en": "In Metabase 51, you can now build charts that slice up your data along different breakouts for the same date column."
+  },
+  {
+   "t": 7.76,
+   "fin": 8.8,
+   "texte_en": "Take a year over year chart."
+  },
+  {
+   "t": 8.94,
+   "fin": 12.82,
+   "texte_en": "It's really a metric broken out by year and within each year by months."
+  },
+  {
+   "t": 13.4,
+   "fin": 14.42,
+   "texte_en": "And now you can do this in Metabase."
+  },
+  {
+   "t": 15.12,
+   "fin": 24.1,
+   "texte_en": "I can start a new question, add a metric, add a breakout by year and, this is new, by months of the year."
+  },
+  {
+   "t": 24.84,
+   "fin": 27.6,
+   "texte_en": "Let me visualize and make it a bar chart."
+  },
+  {
+   "t": 28.72,
+   "fin": 29.24,
+   "texte_en": "There we go."
+  },
+  {
+   "t": 29.24,
+   "fin": 30.84,
+   "texte_en": "A year over year chart."
+  },
+  {
+   "t": 32.02,
+   "fin": 37.7,
+   "texte_en": "Or maybe I want to know how the activity on my website varies based on time of day each day of the week."
+  },
+  {
+   "t": 38.44,
+   "fin": 42.78,
+   "texte_en": "I can add a breakout by day of the week and hour of day."
+  },
+  {
+   "t": 46.18,
+   "fin": 49.94,
+   "texte_en": "And let me make it a pivot table and add conditional formatting too."
+  },
+  {
+   "t": 52.02,
+   "fin": 52.6,
+   "texte_en": "There we go."
+  },
+  {
+   "t": 53.04,
+   "fin": 54.9,
+   "texte_en": "A heat map of hour of day activity."
+  },
+  {
+   "t": 55.92,
+   "fin": 56.76,
+   "texte_en": "Lots of possibilities."
+  },
+  {
+   "t": 56.76,
+   "fin": 58.26,
+   "texte_en": "Try it out yourself."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  210,
+  118,
+  1500,
+  844
+ ],
+ "changements_ecran": [
+  6.0
+ ],
+ "actions": [
+  {
+   "t": 9.9,
+   "type": "survol",
+   "cible": "légende '2022' (curseur arrive du haut droit ~(1470,280), mouvement 9.0-9.9)",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 2,
+   "xy": [
+    250,
+    245
+   ]
+  },
+  {
+   "t": 10.25,
+   "type": "survol",
+   "cible": "légende '2023' (les autres séries s'estompent)",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 2,
+   "xy": [
+    300,
+    245
+   ]
+  },
+  {
+   "t": 10.5,
+   "type": "survol",
+   "cible": "légende '2024'",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 2,
+   "xy": [
+    345,
+    245
+   ]
+  },
+  {
+   "t": 10.75,
+   "type": "survol",
+   "cible": "légende '2025'",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 2,
+   "xy": [
+    395,
+    245
+   ]
+  },
+  {
+   "t": 11.0,
+   "type": "survol",
+   "cible": "légende '2026'",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 2,
+   "xy": [
+    447,
+    245
+   ]
+  },
+  {
+   "t": 11.75,
+   "type": "survol",
+   "cible": "balayage des barres de gauche à droite avec infobulle (5 années) : ~(420,700) à 11.75, ~(1040,680) à 12.5, ~(1520,640) à 13.0 ; le curseur quitte le graphique vers 13.3",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 2
+  },
+  {
+   "t": 14.3,
+   "type": "survol",
+   "cible": "curseur au repos à droite du graphique (~1610,520) puis monte vers le bouton New",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 3
+  },
+  {
+   "t": 15.5,
+   "type": "clic",
+   "cible": "bouton '+ New' (1631,138)",
+   "ecran": "Question sauvegardée « YoY chart » (collection Our analytics), histogramme groupé",
+   "phrase": 4,
+   "t_clic": 15.6,
+   "xy": [
+    1631,
+    138
+   ]
+  },
+  {
+   "t": 16.3,
+   "type": "clic",
+   "cible": "menu New : premier item 'Question' (~1640,185 ; menu visible dès 15.9)",
+   "ecran": "Menu New",
+   "phrase": 4,
+   "t_clic": 16.4,
+   "xy": [
+    1640,
+    185
+   ]
+  },
+  {
+   "t": 17.25,
+   "type": "clic",
+   "cible": "modale 'Pick your starting data' : ligne 'Orders' (2e ligne, ~(450,438) ; 1re = Analytic Events)",
+   "ecran": "Modale données de départ",
+   "phrase": 4,
+   "t_clic": 17.35,
+   "xy": [
+    450,
+    438
+   ]
+  },
+  {
+   "t": 18.25,
+   "type": "clic",
+   "cible": "'Pick a function or metric' (316,545)",
+   "ecran": "Éditeur de requête (Data=Orders)",
+   "phrase": 4,
+   "t_clic": 18.3,
+   "xy": [
+    316,
+    545
+   ]
+  },
+  {
+   "t": 18.95,
+   "type": "clic",
+   "cible": "menu fonctions : 'Count of rows' (300,229)",
+   "ecran": "Menu Basic functions",
+   "phrase": 4,
+   "t_clic": 19.1,
+   "xy": [
+    300,
+    229
+   ]
+  },
+  {
+   "t": 19.8,
+   "type": "clic",
+   "cible": "'Pick a column to group by' (849,545)",
+   "ecran": "Éditeur : Count",
+   "phrase": 4,
+   "t_clic": 19.95,
+   "xy": [
+    849,
+    545
+   ]
+  },
+  {
+   "t": 20.7,
+   "type": "survol",
+   "cible": "colonne 'Created At' (835,440) -> apparaît le sous-menu de regroupement temporel (Minute…Year, More…)",
+   "ecran": "Sélecteur de colonne",
+   "phrase": 4,
+   "xy": [
+    835,
+    440
+   ]
+  },
+  {
+   "t": 21.4,
+   "type": "clic",
+   "cible": "sous-menu : 'Year' (1062,515)",
+   "ecran": "Sous-menu temporel",
+   "phrase": 4,
+   "t_clic": 21.55,
+   "xy": [
+    1062,
+    515
+   ]
+  },
+  {
+   "t": 22.25,
+   "type": "clic",
+   "cible": "bouton '+' à droite de la pastille 'Created At: Year' (~935,546)",
+   "ecran": "Éditeur : Count by Created At: Year",
+   "phrase": 4,
+   "t_clic": 22.3,
+   "xy": [
+    935,
+    546
+   ]
+  },
+  {
+   "t": 22.75,
+   "type": "survol",
+   "cible": "colonne 'Created At' dans le nouveau menu (menu décalé à droite, ancré ~x=930)",
+   "ecran": "Sélecteur de colonne",
+   "phrase": 4
+  },
+  {
+   "t": 23.75,
+   "type": "clic",
+   "cible": "sous-menu : 'More…' (lien bleu, bas du sous-menu ~(1200,548)) : étend la liste (Minute of hour … Don't bin)",
+   "ecran": "Sous-menu temporel",
+   "phrase": 4,
+   "t_clic": 23.8
+  },
+  {
+   "t": 24.2,
+   "type": "clic",
+   "cible": "'Month of year' (liste étendue, ~(1200,600))",
+   "ecran": "Sous-menu étendu",
+   "phrase": 4,
+   "t_clic": 24.3,
+   "xy": [
+    1200,
+    600
+   ]
+  },
+  {
+   "t": 25.4,
+   "type": "clic",
+   "cible": "bouton 'Visualize' (~(323,700) car la rangée d'icônes Filter/Summarize/… est apparue)",
+   "ecran": "Éditeur : Count by Created At: Year and Created At: Month of year",
+   "phrase": 5,
+   "t_clic": 25.5,
+   "xy": [
+    323,
+    700
+   ]
+  },
+  {
+   "t": 27.0,
+   "type": "clic",
+   "cible": "bouton 'Visualization' en bas à gauche (271,941)",
+   "ecran": "Graphique en courbes (5 séries, une par année)",
+   "phrase": 5,
+   "t_clic": 27.15,
+   "xy": [
+    271,
+    941
+   ]
+  },
+  {
+   "t": 28.1,
+   "type": "clic",
+   "cible": "icône 'Bar' du sélecteur de visualisations (321,258)",
+   "ecran": "Sélecteur de visualisations (Line sélectionné)",
+   "phrase": 5,
+   "t_clic": 28.2,
+   "xy": [
+    321,
+    258
+   ]
+  },
+  {
+   "t": 28.5,
+   "type": "attente",
+   "cible": "curseur immobile sur l'icône Bar jusqu'à ~31.5 ; l'histogramme groupé apparaît 28.5",
+   "ecran": "Histogramme Count by Year × Month of year",
+   "phrase": 6
+  },
+  {
+   "t": 31.75,
+   "type": "survol",
+   "cible": "légende du graphique (~(860,244) à 32.0, ~(1108,228) à 32.25) puis cap sur New",
+   "ecran": "Histogramme",
+   "phrase": 8
+  },
+  {
+   "t": 32.8,
+   "type": "clic",
+   "cible": "bouton '+ New' (1631,138)",
+   "ecran": "Histogramme",
+   "phrase": 8,
+   "t_clic": 32.9,
+   "xy": [
+    1631,
+    138
+   ]
+  },
+  {
+   "t": 34.0,
+   "type": "clic",
+   "cible": "menu New : 'Question' (~(1616,176))",
+   "ecran": "Menu New",
+   "phrase": 8,
+   "t_clic": 34.2,
+   "xy": [
+    1616,
+    176
+   ]
+  },
+  {
+   "t": 35.75,
+   "type": "clic",
+   "cible": "modale : ligne 'Analytic Events' (2e ligne cette fois, (471,438) ; Orders est maintenant 1re)",
+   "ecran": "Modale données de départ",
+   "phrase": 8,
+   "t_clic": 35.85,
+   "xy": [
+    471,
+    438
+   ]
+  },
+  {
+   "t": 36.7,
+   "type": "clic",
+   "cible": "'Pick a function or metric' (316,545)",
+   "ecran": "Éditeur (Data=Analytic Events)",
+   "phrase": 9,
+   "t_clic": 37.3,
+   "xy": [
+    316,
+    545
+   ]
+  },
+  {
+   "t": 38.0,
+   "type": "clic",
+   "cible": "'Count of rows' (300,229)",
+   "ecran": "Menu Basic functions",
+   "phrase": 9,
+   "t_clic": 38.1,
+   "xy": [
+    300,
+    229
+   ]
+  },
+  {
+   "t": 38.75,
+   "type": "clic",
+   "cible": "'Pick a column to group by' (849,545)",
+   "ecran": "Éditeur : Count",
+   "phrase": 9,
+   "t_clic": 38.85,
+   "xy": [
+    849,
+    545
+   ]
+  },
+  {
+   "t": 39.5,
+   "type": "survol",
+   "cible": "colonne 'Timestamp' (~(835,770) ; liste ID, Account ID, Event, Timestamp, Page URL, Button Label) -> sous-menu temporel",
+   "ecran": "Sélecteur de colonne",
+   "phrase": 9,
+   "xy": [
+    835,
+    770
+   ]
+  },
+  {
+   "t": 40.6,
+   "type": "clic",
+   "cible": "sous-menu : 'More…' (~(1070,875))",
+   "ecran": "Sous-menu temporel",
+   "phrase": 9,
+   "t_clic": 40.7,
+   "xy": [
+    1070,
+    875
+   ]
+  },
+  {
+   "t": 41.05,
+   "type": "clic",
+   "cible": "liste étendue : 'Day of week' (~(1083,760) ; le curseur passe par Quarter, Day of year…)",
+   "ecran": "Sous-menu étendu",
+   "phrase": 9,
+   "t_clic": 41.15,
+   "xy": [
+    1083,
+    760
+   ]
+  },
+  {
+   "t": 41.75,
+   "type": "clic",
+   "cible": "bouton '+' à droite de 'Timestamp: Day of week' (~(960,545))",
+   "ecran": "Éditeur",
+   "phrase": 9,
+   "t_clic": 41.85,
+   "xy": [
+    960,
+    545
+   ]
+  },
+  {
+   "t": 42.4,
+   "type": "survol",
+   "cible": "colonne 'Timestamp' (~(1008,769))",
+   "ecran": "Sélecteur de colonne",
+   "phrase": 9,
+   "xy": [
+    1008,
+    769
+   ]
+  },
+  {
+   "t": 43.2,
+   "type": "clic",
+   "cible": "sous-menu : 'More…'",
+   "ecran": "Sous-menu temporel",
+   "phrase": 9,
+   "t_clic": 43.3
+  },
+  {
+   "t": 44.0,
+   "type": "clic",
+   "cible": "liste étendue : 'Hour of day' (~(1255,730) ; le curseur passe par Month of year à 43.5)",
+   "ecran": "Sous-menu étendu",
+   "phrase": 9,
+   "t_clic": 44.1,
+   "xy": [
+    1255,
+    730
+   ]
+  },
+  {
+   "t": 45.25,
+   "type": "clic",
+   "cible": "bouton 'Visualize' (~(323,700))",
+   "ecran": "Éditeur : Count by Timestamp: Day of week and Timestamp: Hour of day",
+   "phrase": 9,
+   "t_clic": 45.4,
+   "xy": [
+    323,
+    700
+   ]
+  },
+  {
+   "t": 47.0,
+   "type": "clic",
+   "cible": "bouton 'Visualization' en bas à gauche (271,941)",
+   "ecran": "Graphique en courbes (7 séries, jours)",
+   "phrase": 10,
+   "t_clic": 47.15,
+   "xy": [
+    271,
+    941
+   ]
+  },
+  {
+   "t": 48.0,
+   "type": "clic",
+   "cible": "icône 'Pivot Table' du sélecteur (453,330)",
+   "ecran": "Sélecteur de visualisations",
+   "phrase": 10,
+   "t_clic": 48.15,
+   "xy": [
+    453,
+    330
+   ]
+  },
+  {
+   "t": 49.0,
+   "type": "clic",
+   "cible": "petit engrenage (badge) sur l'icône sélectionnée Pivot Table (~(468,317)) -> 'Pivot Table options'",
+   "ecran": "Tableau croisé dynamique",
+   "phrase": 10,
+   "t_clic": 49.15
+  },
+  {
+   "t": 49.45,
+   "type": "clic",
+   "cible": "onglet 'Conditional Formatting' (400,288)",
+   "ecran": "Pivot Table options (onglets Columns / Conditional Formatting)",
+   "phrase": 10,
+   "t_clic": 49.55,
+   "xy": [
+    400,
+    288
+   ]
+  },
+  {
+   "t": 49.8,
+   "type": "clic",
+   "cible": "bouton '+ Add a rule' (275,440)",
+   "ecran": "Conditional formatting vide",
+   "phrase": 10,
+   "t_clic": 49.9,
+   "xy": [
+    275,
+    440
+   ]
+  },
+  {
+   "t": 50.3,
+   "type": "clic",
+   "cible": "bouton radio 'Color range' (233,463) (colonne 'Count' déjà proposée par défaut)",
+   "ecran": "Formulaire de règle",
+   "phrase": 10,
+   "t_clic": 50.4,
+   "xy": [
+    233,
+    463
+   ]
+  },
+  {
+   "t": 50.8,
+   "type": "clic",
+   "cible": "barre 'Colors' rouge→vert (346,528) -> ouvre la palette",
+   "ecran": "Règle plage de couleurs (tableau rouge/vert)",
+   "phrase": 10,
+   "t_clic": 50.9,
+   "xy": [
+    346,
+    528
+   ]
+  },
+  {
+   "t": 51.3,
+   "type": "clic",
+   "cible": "pastille violette (3e de la 1re rangée, (315,572))",
+   "ecran": "Palette de couleurs",
+   "phrase": 10,
+   "t_clic": 51.4,
+   "xy": [
+    315,
+    572
+   ]
+  },
+  {
+   "t": 53.15,
+   "type": "clic",
+   "cible": "bouton 'Done' (353,931)",
+   "ecran": "Règle violette",
+   "phrase": 12,
+   "t_clic": 53.25,
+   "xy": [
+    353,
+    931
+   ]
+  },
+  {
+   "t": 54.0,
+   "type": "attente",
+   "cible": "curseur au repos ~(455,900) jusqu'à la fin (légères dérives, ~(728,944) à 58.5)",
+   "ecran": "Tableau croisé violet, plein largeur",
+   "phrase": 13
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "theme": "clair",
+ "fond_hex": "#F0F4FC",
+ "fond_rgb": [
+  240,
+  244,
+  252
+ ],
+ "_changements_ecran_note": "La liste auto (16 valeurs) correspondait aux changements d'écran Metabase (menus, modales) et pas à des coupes. Une seule vraie transition : 5.95-6.5 face cam plein cadre -> écran + vignette. Pas de zoom caméra (cadre fixe sur toute la vidéo), pas de fondu, pas de carte de titre/fin.",
+ "face_cam": {
+  "plein_cadre": [
+   0.0,
+   6.0
+  ],
+  "transition_vers_vignette": [
+   5.95,
+   6.5
+  ],
+  "vignette": {
+   "x": 1597,
+   "y": 773,
+   "w": 294,
+   "h": 303,
+   "rayon_coins_px": 55,
+   "visible": [
+    6.5,
+    58.86
+   ],
+   "position": "bas droite, chevauche le bord droit de la fenêtre (fenêtre finit à x=1710)"
+  },
+  "note": "La personne parle ; aucun doublage d'image possible : la face cam reste telle quelle (vidéo d'origine)."
+ },
+ "motion_design": "Aucun schéma ni texte incrusté. Seul effet : face cam qui rétrécit de plein cadre (0-6 s) vers la vignette en bas à droite (5.95-6.5 s, easing) pendant que la fenêtre Metabase apparaît derrière.",
+ "carte_fin": "Aucune : la vidéo s'arrête à 58.86 s sur le tableau croisé violet, face cam souriante."
+}
