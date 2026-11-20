@@ -64,7 +64,8 @@ module.exports = (M) => {
   const SQL_P2 = "select 'Prospects' as stage, 18760 as ct\nUNION\nselect 'Contactés' as stage, 13856 as ct\nUNION\nselect 'Convertis' as stage, 6350 as ct\norder by ct desc;\n";
   const carteP2 = () => ({
     dataset_query: { database: ids.db, type: 'native', native: { query: SQL_P2, 'template-tags': {} } },
-    display: 'table', visualization_settings: {}, displayIsLocked: true,
+    // nombres à la française (18 760) pour cette seule capture : l'instance garde son format (custom-formatting non posé)
+    display: 'table', visualization_settings: { column_settings: { '["name","ct"]': { number_separators: ', ' } } }, displayIsLocked: true,
   });
 
   // curseur factice du moteur masqué sur les photos (CSSOM : la CSP de Metabase refuse une balise <style> injectée)
@@ -161,10 +162,9 @@ module.exports = (M) => {
     const page = P();
     await ouvrirAdHoc(carteP2(), () => page.getByRole('gridcell').first().waitFor({ timeout: 20000 }));
     await sleep(600);
-    // partie gauche de la fenêtre (éditeur + tableau), à l'échelle du panneau de l'animation (701 × 530)
-    const vw = M.cfg.viewport.w, vh = M.cfg.viewport.h;
-    const h = vh - 24, w = Math.round(h * 701 / 530);
-    await photo('p2_entonnoir.png', { x: 0, y: 0, width: Math.min(w, vw), height: h });
+    // partie gauche de la fenêtre (éditeur + tableau, avant le champ de recherche), au format du cadre de l'animation (690 × 492)
+    const w = 930, h = Math.round(w * 492 / 690);
+    await photo('p2_entonnoir.png', { x: 0, y: 0, width: w, height: h });
     await curseurFactice(true);
   }
 
@@ -199,6 +199,7 @@ module.exports = (M) => {
       await etape(6.4, 'p1_vers_recherche');
       await etape(6.9, 'p1_basic'); await shot('p1_basic_choisi');
       await etape(7.0, 'p1_vers_maj');
+      await etape(7.25, 'p1_clic_maj');
       await etape(7.4, 'p1_chargement'); await shot('p1_chargement');
       await etape(8.6, 'p1_resultat'); await shot('p1_basic');
       await etape(10.7, 'p1_code'); await shot('p1_code');

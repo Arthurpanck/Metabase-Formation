@@ -42,8 +42,8 @@ html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-fam
 #curseur svg { position: absolute; left: 0; top: 0; }
 #curseur .main { display: none; left: -6px; top: -1px; }
 #curseur.main .fleche { display: none; } #curseur.main .main { display: block; }
-#curseur.clic { animation: clic .18s ease; }
-@keyframes clic { 50% { filter: drop-shadow(0 0 0 rgba(80, 158, 227, 0)); } }
+#curseur.clic svg { animation: appui .2s ease; transform-origin: 4px 2px; }
+@keyframes appui { 50% { transform: scale(.82); } }
 
 /* ---------- deux types de variables ---------- */
 .panneau { position: absolute; top: 40px; height: 700px; background: rgba(255, 255, 255, .86); border-radius: 26px; box-shadow: var(--ombre);
@@ -71,15 +71,15 @@ html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-fam
 #table.relie .col2 { background: #8EC2EE; }
 #table.relie .tete .col2 { background: var(--bleu); }
 /* illustration : texte SQL avec une variable */
-#code_deco { position: absolute; left: 44px; top: 160px; width: 693px; height: 470px; border: 1px solid #E4E9EE; border-radius: 16px; background: #FBFCFD;
+#code_deco { position: absolute; left: 44px; top: 190px; width: 693px; height: 330px; border: 1px solid #E4E9EE; border-radius: 16px; background: #FBFCFD;
   padding: 34px 36px; transition: opacity .35s ease; }
 #code_deco .l { display: flex; align-items: center; gap: 12px; height: 46px; }
 #code_deco .b { height: 12px; border-radius: 6px; background: #DDE3E9; }
 #code_deco .k { background: #B9C3EE; }
 #code_deco .jeton { font-family: var(--mono); font-size: 26px; font-weight: 600; color: var(--bleu-fonce); background: var(--bleu-pale);
   border-radius: 8px; padding: 2px 10px; line-height: 34px; }
-#p2 { left: 32px; top: 150px; width: 717px; padding: 8px; border-radius: 18px; box-shadow: 0 18px 44px rgba(46, 53, 59, .14), 0 2px 6px rgba(46, 53, 59, .06); }
-#p2 .ecran { width: 701px; height: 530px; border-radius: 11px; }
+#p2 { left: 37.5px; top: 146px; width: 706px; padding: 8px; border-radius: 18px; box-shadow: 0 18px 44px rgba(46, 53, 59, .14), 0 2px 6px rgba(46, 53, 59, .06); }
+#p2 .ecran { width: 690px; height: 492px; border-radius: 11px; }
 #p2.cache { transform: translateY(28px) scale(.98); }
 
 /* ---------- substitution ---------- */
@@ -90,8 +90,8 @@ html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-fam
 .code { font-family: var(--mono); font-size: 60px; line-height: 84px; font-weight: 500; color: #6B7280; display: flex; align-items: center; }
 .code .eq { margin-right: .5ch; }
 .jeton2 { position: relative; display: inline-block; height: 84px; border-radius: 14px; overflow: hidden; vertical-align: middle;
-  transition: width .55s cubic-bezier(.5, 0, .2, 1) .12s, background-color .5s ease .2s; background: var(--bleu-pale); }
-.jeton2 span { position: absolute; left: 0; top: 0; padding: 0 16px; white-space: pre; transition: transform .5s cubic-bezier(.5, 0, .2, 1) .12s, opacity .35s ease .12s; }
+  transition: width .42s cubic-bezier(.4, 0, .2, 1), background-color .5s ease .25s; background: var(--bleu-pale); }
+.jeton2 span { position: absolute; left: 0; top: 0; padding: 0 16px; white-space: pre; transition: transform .5s cubic-bezier(.5, 0, .2, 1) .18s, opacity .35s ease .18s; }
 .jeton2 .avant { color: var(--bleu-fonce); font-weight: 600; }
 .jeton2 .apres { color: #4C5773; transform: translateY(70px); opacity: 0; }
 .jeton2.subst { background: #F1F3F5; }
@@ -106,7 +106,7 @@ html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-fam
 #c_barre { position: absolute; left: 673px; top: 164px; width: 64px; height: 5px; border-radius: 3px; background: var(--bleu); transform-origin: 50% 50%;
   transition: transform .6s cubic-bezier(.2, .8, .2, 1) .15s; }
 #c_barre.cache { transform: scaleX(0); }
-.point { position: absolute; left: 266px; width: 880px; height: 98px; background: #fff; border-radius: 20px; box-shadow: var(--ombre);
+.point { position: absolute; left: 295.5px; width: 820px; height: 98px; background: #fff; border-radius: 20px; box-shadow: var(--ombre);
   display: flex; align-items: center; gap: 26px; padding: 0 34px 0 24px; }
 .point .txt { font-size: 32px; font-weight: 700; color: var(--titre); white-space: nowrap; }
 .point .pastille { width: 58px; height: 58px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1) .12s; }
@@ -117,10 +117,10 @@ html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-fam
 /* ---------- écran de fin ---------- */
 #fin { position: absolute; inset: 0; background: #ECF5FA; z-index: 50; }
 #logo { position: absolute; left: 645.5px; top: 316.5px; width: 120px; height: 145px; transform: scale(1.9); transform-origin: 60px 72.5px; }
-#logo.go { transform: scale(1); transition: transform .75s cubic-bezier(.16, .84, .3, 1); }
+#logo.go { transform: scale(1); transition: transform 1s cubic-bezier(.35, .55, .2, 1); }
 #logo i { position: absolute; width: 17.6px; height: 17.6px; margin: -8.8px 0 0 -8.8px; border-radius: 50%; background: var(--bleu); transform: scale(0); }
 #logo i.pale { background: #509EE3; opacity: .22; }
-#logo.go i { transform: scale(1); transition: transform .5s cubic-bezier(.2, .8, .3, 1.15); }
+#logo.go i { transform: scale(1); transition: transform .55s cubic-bezier(.25, .7, .3, 1); }
 </style>
 </head>
 <body>
@@ -181,8 +181,9 @@ html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-fam
   <h1 id="c_titre" class="entre cache"></h1>
   <div id="c_barre" class="cache"></div>
   <div id="c_colonne" class="point entre cache" style="top:212px">
-    <div class="pastille"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M12 9v12"/><path d="M2.5 21.5 21.5 2.5" stroke="#fff" stroke-width="4.5"/><path d="M2.5 21.5 21.5 2.5"/></svg></div>
+    <div class="pastille"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.2 15.8 7.6 17.4a3.4 3.4 0 0 1-4.8-4.8l2.8-2.8a3.4 3.4 0 0 1 4.3-.4"/><path d="M14.8 8.2l1.6-1.6a3.4 3.4 0 0 1 4.8 4.8l-2.8 2.8a3.4 3.4 0 0 1-4.3.4"/>
+      <path d="M8.5 3v2.5M3 8.5h2.5M15.5 21v-2.5M21 15.5h-2.5"/></svg></div>
     <div class="txt" id="t_c_colonne"></div>
   </div>
   <div id="c_val" class="point entre cache" style="top:328px">
@@ -241,7 +242,7 @@ function placerColonne() {   // cadre bleu autour de la 2ᵉ colonne de la table
   let h = '';
   for (const [x, y, f] of pts) {
     const d = Math.hypot(x - 105.5, y - 128) / 130;
-    h += `<i class="${f ? '' : 'pale'}" style="left:${(x * k).toFixed(2)}px;top:${(y * k).toFixed(2)}px;transition-delay:${(d * .22).toFixed(3)}s"></i>`;
+    h += `<i class="${f ? '' : 'pale'}" style="left:${(x * k).toFixed(2)}px;top:${(y * k).toFixed(2)}px;transition-delay:${(d * .12).toFixed(3)}s"></i>`;
   }
   $('logo').innerHTML = h;
 })();
@@ -250,13 +251,17 @@ function placerColonne() {   // cadre bleu autour de la 2ᵉ colonne de la table
 let POS = null;
 const ECH = 1001 / 1411;   // capture (viewport du projet) -> cadre de l'aperçu
 function image(id) { document.querySelectorAll('#p1 .ecran img').forEach(i => i.classList.toggle('on', i.id === id)); }
-function curseur(xy, o = {}) {
-  const c = $('curseur');
-  if (o.dur != null) c.style.transitionDuration = o.dur + 's, .25s';
+let minuteur = null;
+function curseur(xy, o = {}) {   // xy : px CSS de la capture (viewport du projet) ; main : pointeur « main » à l'arrivée
+  const c = $('curseur'), dur = o.dur ?? .4;
+  c.style.transitionDuration = dur + 's, .25s';
   c.style.transform = `translate(${xy[0] * ECH}px, ${xy[1] * ECH}px) scale(${ECH * 1.1})`;
-  c.classList.toggle('main', !!o.main);
+  clearTimeout(minuteur);
+  if (o.main && dur > .15) { c.classList.remove('main'); minuteur = setTimeout(() => c.classList.add('main'), dur * 850); }
+  else c.classList.toggle('main', !!o.main);
   if (o.vis !== undefined) c.classList.toggle('cache', !o.vis);
 }
+function clic() { const c = $('curseur'); c.classList.remove('clic'); c.offsetWidth; c.classList.add('clic'); }
 const voir = (id, v = true) => $(id).classList.toggle('cache', !v);
 const scene = (id) => ['intro', 'subst', 'resume'].forEach(s => { $(s).style.display = s === id ? '' : 'none'; });
 
@@ -264,10 +269,11 @@ const ETAPES = {
   // A : aperçu flottant n°1
   p1: () => { scene('intro'); image('i_premium'); curseur([POS.vw * 0.80, POS.vh * 0.09], { dur: 0, vis: true }); voir('p1'); },
   p1_vers_widget: () => curseur([POS.widget[0] + 8, POS.widget[1] + 6], { dur: .45, main: true }),
-  p1_liste: () => { image('i_liste'); },
+  p1_liste: () => { image('i_liste'); clic(); },
   p1_vers_recherche: () => curseur([POS.recherche[0] - 40, POS.recherche[1] + 4], { dur: .32, main: false }),
-  p1_basic: () => { image('i_basic_choisi'); curseur([POS.basic[0] - 10, POS.basic[1] + 4], { dur: .12, main: true }); },
-  p1_vers_maj: () => curseur([POS.maj[0], POS.maj[1] + 2], { dur: .3, main: true }),
+  p1_basic: () => { image('i_basic_choisi'); curseur([POS.basic[0] - 10, POS.basic[1] + 4], { dur: .12, main: true }); clic(); },
+  p1_vers_maj: () => curseur([POS.maj[0], POS.maj[1] + 2], { dur: .22, main: true }),
+  p1_clic_maj: () => clic(),
   p1_chargement: () => { image('i_chargement'); curseur([POS.vw * 0.66, POS.vh * 0.62], { dur: .6, main: false }); },
   p1_resultat: () => image('i_basic'),
   p1_code: () => { image('i_code'); voir('curseur', false); },
