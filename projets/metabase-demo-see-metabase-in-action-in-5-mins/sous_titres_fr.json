@@ -1,0 +1,270 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »), les répliques longues coupées en deux segments pour la lecture.",
+ "sous_titres": [
+  [
+   0.46,
+   5.99,
+   "Bonjour ! Voyons comme on passe vite de\\Nl'installation au premier graphique,"
+  ],
+  [
+   6.04,
+   8.61,
+   "puis aux tableaux de bord partagés."
+  ],
+  [
+   8.76,
+   10.53,
+   "Allons-y !"
+  ],
+  [
+   10.68,
+   16.23,
+   "Je configure ici un Metabase tout\\Nneuf, et je vais faire vite."
+  ],
+  [
+   16.38,
+   19.75,
+   "Ici, vos infos et l'usage prévu de Metabase."
+  ],
+  [
+   19.9,
+   23.65,
+   "Et c'est là que ça devient intéressant !"
+  ],
+  [
+   23.8,
+   30.47,
+   "Vous pouvez amener vos propres données :\\Nvous connecter à plus de 20 sources,"
+  ],
+  [
+   30.52,
+   37.15,
+   "bases de données ou entrepôts de données,\\Net même importer des fichiers CSV."
+  ],
+  [
+   37.3,
+   43.95,
+   "Entrons dans le vif ! Aujourd'hui :\\Nla santé de notre boutique en ligne."
+  ],
+  [
+   44.1,
+   50.05,
+   "On va suivre les commandes :\\Ncombien, et d'où elles viennent."
+  ],
+  [
+   50.2,
+   54.09,
+   "Voyons l'évolution :\\N« Somme au fil du temps »."
+  ],
+  [
+   54.24,
+   61.45,
+   "Et voilà ! Un graphique montre déjà\\Nque la valeur des commandes grimpe."
+  ],
+  [
+   61.6,
+   65.85,
+   "Enregistrons ce graphique\\Nen lui donnant un nom."
+  ],
+  [
+   66.0,
+   73.55,
+   "Pour tout garder au même endroit, je vais créer\\Nune nouvelle collection : « Boutique Acme »."
+  ],
+  [
+   73.7,
+   78.29,
+   "Enregistré ! On attendra pour\\Nl'ajouter à un tableau de bord."
+  ],
+  [
+   78.44,
+   82.37,
+   "Passons à des questions plus précises."
+  ],
+  [
+   82.52,
+   88.06,
+   "Pour cela, il y a la « Requête SQL » :\\Nl'éditeur offre l'autocomplétion,"
+  ],
+  [
+   88.11,
+   94.79,
+   "la mise en forme et la référence des données,\\Npour revoir vos colonnes et métadonnées."
+  ],
+  [
+   94.94,
+   101.51,
+   "Aujourd'hui, ce sera « Question » : le\\Nconstructeur de requêtes, sans SQL."
+  ],
+  [
+   101.66,
+   106.25,
+   "Je veux voir d'où viennent\\Nla plupart de nos commandes."
+  ],
+  [
+   106.4,
+   109.77,
+   "Pour cela, j'ai joint Orders et People."
+  ],
+  [
+   109.82,
+   115.95,
+   "Puis je ne garde que les commandes\\Nélevées, dont le Total dépasse 100."
+  ],
+  [
+   116.1,
+   123.81,
+   "Pour voir d'où elles viennent, je compte\\Nle « Nombre de lignes » par State."
+  ],
+  [
+   123.96,
+   126.89,
+   "Et voilà, une carte !"
+  ],
+  [
+   127.04,
+   131.53,
+   "On voit tout de suite que\\Nle Texas commande le plus."
+  ],
+  [
+   131.68,
+   139.48,
+   "Le Texas en compte 393.\\NEnregistrons aussi cette question,"
+  ],
+  [
+   140.6,
+   144.31,
+   "dans la même collection, « Boutique Acme »."
+  ],
+  [
+   144.46,
+   149.83,
+   "Pas de tableau de bord pour l'instant :\\Nje préfère creuser cette carte,"
+  ],
+  [
+   149.88,
+   154.15,
+   "pour voir ce que les clients\\Ndu Texas achètent vraiment."
+  ],
+  [
+   154.3,
+   158.01,
+   "Je choisis « Ventiler par… »"
+  ],
+  [
+   158.16,
+   161.23,
+   "Voyons par catégorie, en « Barres »."
+  ],
+  [
+   161.38,
+   168.47,
+   "Super ! Les Gizmos sont très populaires\\Nau Texas, et les Widgets aussi."
+  ],
+  [
+   168.62,
+   174.87,
+   "Je l'enregistre aussi, avec\\N« Enregistrer en tant que nouvelle question »."
+  ],
+  [
+   175.02,
+   181.95,
+   "Cette fois, je veux tout réunir dans un tableau\\Nde bord, pour voir mes stats côte à côte."
+  ],
+  [
+   182.1,
+   189.33,
+   "Toujours dans « Boutique Acme », je crée un\\N« Nouveau tableau de bord » : « Nos stats »."
+  ],
+  [
+   189.48,
+   191.69,
+   "Voici notre tableau de bord."
+  ],
+  [
+   191.84,
+   196.03,
+   "Ajoutons aussi les deux autres graphiques."
+  ],
+  [
+   196.18,
+   205.99,
+   "Super. Je préfère déplacer les catégories\\Ndans un onglet séparé, pour alléger la vue."
+  ],
+  [
+   206.14,
+   211.95,
+   "Reste à ajouter un filtre de date :\\N« Sélecteur de date », « Date relative »,"
+  ],
+  [
+   212.1,
+   215.01,
+   "sur Created At, pour les deux cartes."
+  ],
+  [
+   215.16,
+   218.71,
+   "Parfait, je clique sur « Sauvegarder »."
+  ],
+  [
+   218.86,
+   223.07,
+   "Concentrons-nous sur les\\Ncommandes de cette année."
+  ],
+  [
+   223.22,
+   229.85,
+   "La tendance du Texas se confirme : il\\Nreste parmi les plus forts cette année."
+  ],
+  [
+   230.0,
+   235.05,
+   "Et les commandes continuent\\Nde grimper : c'est solide."
+  ],
+  [
+   235.2,
+   238.57,
+   "Je suis prête à le partager avec l'équipe."
+  ],
+  [
+   238.72,
+   242.45,
+   "Plein d'options :\\N« Exporter l’onglet en PDF »,"
+  ],
+  [
+   242.6,
+   248.13,
+   "ou des « Abonnements » : configurer un\\Nenvoi régulier par e-mail ou sur Slack,"
+  ],
+  [
+   248.18,
+   250.25,
+   "pour tenir l'équipe informée."
+  ],
+  [
+   250.4,
+   260.09,
+   "Pour le reste de l'organisation : « Copier le lien »,\\Nou « Intégrer » dans une appli ou un site web."
+  ],
+  [
+   260.24,
+   268.05,
+   "Et voilà : un aperçu rapide de ce que permet\\NMetabase, pour apprendre de vos données tout de suite."
+  ],
+  [
+   268.2,
+   273.03,
+   "Le mieux, c'est de vous lancer :\\Nconnectez votre base de données,"
+  ],
+  [
+   273.08,
+   278.03,
+   "explorez vos données, et les premiers\\Ninsights arrivent très vite."
+  ],
+  [
+   278.18,
+   280.7,
+   "Merci de votre attention, à bientôt !"
+  ]
+ ]
+}
