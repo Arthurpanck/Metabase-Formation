@@ -72,6 +72,21 @@ module.exports = (M) => {
       await pan.waitFor({ state: 'hidden', timeout: 3000 }).catch(() => log('panneau de référence TOUJOURS ouvert'));
     }
   }
+  /** en prise réelle, le panneau s'ouvre parfois plusieurs secondes après l'éditeur : surveillance en tâche de fond (ms) */
+  function surveillerReference(ms = 15000) {
+    const fin = Date.now() + ms;
+    (async () => {
+      while (Date.now() < fin) {
+        const pan = P().locator('[role=complementary]').filter({ hasText: /\d+ tables/ }).first();
+        if (await pan.isVisible().catch(() => false)) {
+          log('panneau de référence apparu : fermeture');
+          await P().getByRole('button', { name: 'En savoir plus sur vos données' }).first().dispatchEvent('click').catch(() => {});
+          await sleep(400);
+        }
+        await sleep(100);
+      }
+    })();
+  }
   const editeur = () => P().locator('.cm-content').first();
   /** position (CSS) de la fin de la ligne n (1 = première) de l'éditeur SQL */
   const finLigne = (n) => P().evaluate((n) => {
@@ -346,7 +361,8 @@ module.exports = (M) => {
         await page.locator('main svg path').first().waitFor({ timeout: 30000 });
         await page.getByText(/^ouvrir l.éditeur$/i).first().click();
         await page.locator('.cm-content').waitFor({ timeout: 15000 });
-        await fermerReference();
+        surveillerReference(12000);
+        await fermerReference(6000);
         await sleep(1200);
       }, css(960, 100));
       await shot('question_sql');
@@ -415,7 +431,8 @@ module.exports = (M) => {
       await hoverAt(53.4, reqSql, { dur: 0.5 });
       await clickAt(53.75, reqSql, { dur: 0.1 });
       await editeur().waitFor(); anchor(54.1);
-      await fermerReference(2500);
+      surveillerReference(20000);
+      await fermerReference(1500);
       await editeur().click();
       await at(54.4); anchor(54.4);
       await page.keyboard.insertText('SELECT\n  *\nFROM\n  accounts');   // collé d'un coup comme l'original
@@ -564,7 +581,8 @@ module.exports = (M) => {
         await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 });
         await page.getByText(/^ouvrir l.éditeur$/i).first().click();
         await editeur().waitFor({ timeout: 15000 });
-        await fermerReference();
+        surveillerReference(10000);
+        await fermerReference(6000);
         // comme l'original : « where etape = » commencé avant le « order by »
         const p6 = await posTexte(6, 'order');
         await page.mouse.click(p6.x, p6.y); await page.keyboard.press('Home');
@@ -582,7 +600,8 @@ module.exports = (M) => {
         await page.goto(M.cfg.base + '/question#' + Buffer.from(JSON.stringify({ dataset_query: { database: 1, type: 'native',
           native: { query: '', 'template-tags': {} } }, display: 'table', visualization_settings: {} })).toString('base64'));
         await editeur().waitFor({ timeout: 20000 });
-        await fermerReference();
+        surveillerReference(15000);
+        await fermerReference(6000);
         await sleep(600);
       }, css(337, 268));
       await shot('nouvelle');
