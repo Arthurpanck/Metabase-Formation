@@ -1,0 +1,3003 @@
+{
+ "source": "videos_en/042_Avance_SQL_parameters_and_filters_Metabase_tutorial.mp4",
+ "duree": 434.4,
+ "phrases": [
+  {
+   "t": 0.66,
+   "fin": 12.14,
+   "texte_en": "Whenever you want to connect your SQL questions to a dashboard filter or just give people the option of filtering the results of a SQL question without going into the code, you can add SQL variables to your query."
+  },
+  {
+   "t": 12.94,
+   "fin": 18.54,
+   "texte_en": "There are two types of SQL variables in Metabase, field filters and basic SQL parameters."
+  },
+  {
+   "t": 19.64,
+   "fin": 25.88,
+   "texte_en": "The idea is that if you want to add a filter on an actual database column, you should just use the field filter."
+  },
+  {
+   "t": 25.88,
+   "fin": 29.7,
+   "texte_en": "Check out the in-depth tutorial on field filters if you're not familiar with them."
+  },
+  {
+   "t": 30.38,
+   "fin": 42.2,
+   "texte_en": "But in rare cases, when you can't map a filter to an actual database column like when you're filtering a result of a CTE or a union, you can use basic parameters instead, but with some loss in functionality."
+  },
+  {
+   "t": 42.98,
+   "fin": 44.76,
+   "texte_en": "And that's what this tutorial is about."
+  },
+  {
+   "t": 46.14,
+   "fin": 55.06,
+   "texte_en": "Every freighter on why it's needed. Metabase, currently at least, doesn't parse your SQL queries, it just sends them on their way to your database."
+  },
+  {
+   "t": 55.06,
+   "fin": 67.56,
+   "texte_en": "So Metabase doesn't know that you're, say, working with the accounts table and selecting plan and computing account, so it can't automatically add a filter, like it does with questions built with a query builder."
+  },
+  {
+   "t": 68.88,
+   "fin": 75.94,
+   "texte_en": "Basic SQL parameters insert a placeholder into your query that is replaced by a specific value passed through the filter widget."
+  },
+  {
+   "t": 76.76,
+   "fin": 77.62,
+   "texte_en": "Let's see how this works."
+  },
+  {
+   "t": 78.28,
+   "fin": 81.42,
+   "texte_en": "Here's a query just outputting the accounts table."
+  },
+  {
+   "t": 82.16,
+   "fin": 90.32,
+   "texte_en": "I'm going to add a where clause and type plan equals, then double curly brackets, name of the plans, a plan per am."
+  },
+  {
+   "t": 91.4,
+   "fin": 96.5,
+   "texte_en": "And you see a filter widget appeared on top and a variable sidebar open on the right."
+  },
+  {
+   "t": 97.34,
+   "fin": 107.64,
+   "texte_en": "There are four types of variables, text, data, number, are the data types for basic parameters, and field filter is the one where you connect a column and let Metabase do its magic."
+  },
+  {
+   "t": 108.66,
+   "fin": 120.1,
+   "texte_en": "And yes, before you ask, my specific example in the real world would actually be better served by a field filter, because I do have a field, a database column, plan that I'm filtering on."
+  },
+  {
+   "t": 120.52,
+   "fin": 122.28,
+   "texte_en": "But I'm keeping this simple for illustration."
+  },
+  {
+   "t": 124.32,
+   "fin": 133.46,
+   "texte_en": "So selecting text, date, or number determines what the filter widget looks like and what kind of dashboard filters you'll be able to connect this question to."
+  },
+  {
+   "t": 133.66,
+   "fin": 135.8,
+   "texte_en": "Check out the dashboard filter tutorial for more."
+  },
+  {
+   "t": 137.26,
+   "fin": 140.88,
+   "texte_en": "I'm going to select text because the plan names are strings."
+  },
+  {
+   "t": 142.16,
+   "fin": 147.26,
+   "texte_en": "So I now can type basic and run the query and get my data filtered."
+  },
+  {
+   "t": 148.06,
+   "fin": 164.7,
+   "texte_en": "So I just have a plain input box for values, but if you don't want your users to remember which values they can input, you can change the widget type to say drop down and list the possible values like basic, pro, and business."
+  },
+  {
+   "t": 168.26,
+   "fin": 172.78,
+   "texte_en": "So now I get a drop down widget and don't forget to run the query after picking a filter."
+  },
+  {
+   "t": 174.68,
+   "fin": 179.84,
+   "texte_en": "If I don't put anything into this widget and try to run the query, I get an error."
+  },
+  {
+   "t": 180.74,
+   "fin": 184.9,
+   "texte_en": "And here is the most important point to remember with these basic parameters."
+  },
+  {
+   "t": 185.34,
+   "fin": 188.48,
+   "texte_en": "All they do is substitute a value."
+  },
+  {
+   "t": 189.06,
+   "fin": 195.7,
+   "texte_en": "So when I typed basic, Metabase took this string and substituted basic into this placeholder."
+  },
+  {
+   "t": 196.44,
+   "fin": 202.64,
+   "texte_en": "But if I don't have a value, then the query is effectively plans equal nothing, which is invalid SQL."
+  },
+  {
+   "t": 204.18,
+   "fin": 206.14,
+   "texte_en": "So there are two ways around this."
+  },
+  {
+   "t": 206.88,
+   "fin": 209.54,
+   "texte_en": "Always require a value or make filters optional."
+  },
+  {
+   "t": 210.3,
+   "fin": 211.56,
+   "texte_en": "First, requiring a value."
+  },
+  {
+   "t": 212.14,
+   "fin": 214.24,
+   "texte_en": "I can set this in variable settings."
+  },
+  {
+   "t": 215.5,
+   "fin": 219.36,
+   "texte_en": "Once I select always require a value, I will also need to select the default value."
+  },
+  {
+   "t": 220.82,
+   "fin": 224.7,
+   "texte_en": "Now I can't remove a value from a widget. There will always be something."
+  },
+  {
+   "t": 226.22,
+   "fin": 230.84,
+   "texte_en": "Or I can go in the opposite direction and make the filter entirely optional."
+  },
+  {
+   "t": 232.24,
+   "fin": 235.98,
+   "texte_en": "First, I'm going to go to variable settings and then check require a value."
+  },
+  {
+   "t": 236.62,
+   "fin": 241.24,
+   "texte_en": "But there's still a problem of substituting empty value into the query and getting invalid SQL."
+  },
+  {
+   "t": 242.04,
+   "fin": 244.02,
+   "texte_en": "But Metabase gives you a special syntax for this."
+  },
+  {
+   "t": 244.48,
+   "fin": 249.42,
+   "texte_en": "So I surround the entire where clause with double square brackets."
+  },
+  {
+   "t": 250.84,
+   "fin": 254.2,
+   "texte_en": "Now I can remove basic and the query still works."
+  },
+  {
+   "t": 254.98,
+   "fin": 262.52,
+   "texte_en": "The key point to understand is that Metabase will only remove what's in the square brackets when the filter in the brackets is empty."
+  },
+  {
+   "t": 263.5,
+   "fin": 268.04,
+   "texte_en": "What remains when the brackets are removed must be valid SQL."
+  },
+  {
+   "t": 269.2,
+   "fin": 271.82,
+   "texte_en": "If I just put the brackets around the filter itself,"
+  },
+  {
+   "t": 275.84,
+   "fin": 282.76,
+   "texte_en": "it won't work because Metabase only removes this part and the remainder is not valid SQL."
+  },
+  {
+   "t": 283.62,
+   "fin": 289.64,
+   "texte_en": "So I put in brackets everything that shouldn't run when there is no plan passed into the filter."
+  },
+  {
+   "t": 290.18,
+   "fin": 293.22,
+   "texte_en": "Now let's say I want to add another filter, a date filter."
+  },
+  {
+   "t": 293.66,
+   "fin": 300.26,
+   "texte_en": "I can write and create it at equals new filter, set the filter to date."
+  },
+  {
+   "t": 301.26,
+   "fin": 305.26,
+   "texte_en": "Let me require it with a default date of November 3rd."
+  },
+  {
+   "t": 308.38,
+   "fin": 315.88,
+   "texte_en": "First, I now have to put the optionality brackets around the first condition and the word end."
+  },
+  {
+   "t": 316.62,
+   "fin": 326.76,
+   "texte_en": "That's because the where clause should still be in the query when there is no value in the plan filter because I have another filter for the date."
+  },
+  {
+   "t": 327.4,
+   "fin": 333.46,
+   "texte_en": "But even then, I select a value, I run my date filter and I get nothing."
+  },
+  {
+   "t": 334.8,
+   "fin": 335.36,
+   "texte_en": "Why is that?"
+  },
+  {
+   "t": 336.58,
+   "fin": 339.8,
+   "texte_en": "Still the same reason. It just substitutes values."
+  },
+  {
+   "t": 340.9,
+   "fin": 347.42,
+   "texte_en": "The value is a date. The values in a table are timestamps. So of course there is no strict equality."
+  },
+  {
+   "t": 348.42,
+   "fin": 359.32,
+   "texte_en": "If I just want to select records for a specific date, I can cast the created at field to a date and compare that to the date passed in the filter."
+  },
+  {
+   "t": 360.82,
+   "fin": 363.84,
+   "texte_en": "There you go. All the records on that date."
+  },
+  {
+   "t": 364.66,
+   "fin": 373.2,
+   "texte_en": "Note how I used a specific date for a default, not a dynamic say whatever day is today."
+  },
+  {
+   "t": 374.2,
+   "fin": 378.62,
+   "texte_en": "There is a way to pass today's date as default for date filters."
+  },
+  {
+   "t": 379.4,
+   "fin": 381.9,
+   "texte_en": "But check out our docs to learn more about that."
+  },
+  {
+   "t": 382.76,
+   "fin": 385.4,
+   "texte_en": "But we'll stop here. And let's summarize."
+  },
+  {
+   "t": 387.06,
+   "fin": 393.08,
+   "texte_en": "Basic SQL variables can be used in queries whenever you can't map a filter to a real database column."
+  },
+  {
+   "t": 394.16,
+   "fin": 400.84,
+   "texte_en": "To add a parameter, add it in double curly brackets into the query and select text, date or number type."
+  },
+  {
+   "t": 401.6,
+   "fin": 408.48,
+   "texte_en": "SQL parameters work by plain query substitution, just replacing the placeholder with filter values."
+  },
+  {
+   "t": 409.56,
+   "fin": 417.84,
+   "texte_en": "You can set the filters required in settings and you can set filter to optional by using special syntax surrounding your filter with double square brackets."
+  },
+  {
+   "t": 418.62,
+   "fin": 425.44,
+   "texte_en": "Keep in mind that SQL has to be valid both when the parameter is substituted and when the entire clause in square brackets is removed."
+  },
+  {
+   "t": 426.28,
+   "fin": 432.02,
+   "texte_en": "Check out our docs and tutorials in the description for more information and thanks for watching."
+  }
+ ],
+ "zooms": [
+  [
+   50.05,
+   50.55,
+   63.93,
+   64.7,
+   2.3
+  ],
+  [
+   82.35,
+   82.75,
+   91.35,
+   91.7,
+   1.395
+  ],
+  [
+   100.55,
+   100.95,
+   106.65,
+   107.0,
+   1.9
+  ],
+  [
+   115.85,
+   116.5,
+   121.15,
+   121.8,
+   1.912
+  ],
+  [
+   271.45,
+   271.95,
+   276.15,
+   276.65,
+   1.813
+  ],
+  [
+   355.55,
+   356.05,
+   357.75,
+   358.25,
+   1.815
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.039,
+   0.182
+  ],
+  [
+   0.131,
+   0.185
+  ],
+  [
+   1.129,
+   0.685
+  ],
+  [
+   0.019,
+   -0.012
+  ],
+  [
+   0.063,
+   0.013
+  ],
+  [
+   0.062,
+   0.175
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  198,
+  119,
+  1524,
+  842
+ ],
+ "changements_ecran": [
+  0.0,
+  3.9,
+  13.9,
+  34.8,
+  48.25,
+  48.75,
+  49.25,
+  68.6,
+  68.9,
+  76.4,
+  76.5,
+  77.6,
+  379.9,
+  383.3,
+  384.8,
+  430.6
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action Metabase",
+   "ecran": "face cam plein cadre (femme casque audio, micro bleu en bas), voix phrase 0",
+   "phrase": 0
+  },
+  {
+   "t": 4.0,
+   "type": "attente",
+   "cible": "Aperçu flottant n°1 (capture d'une question SQL « Accounts by plan - SQL question ») glisse depuis le bord droit vers x≈1250-1920, y≈130-650 (arrondi, ombre)",
+   "ecran": "FC + aperçu : « Accounts by plan - SQL question », texte « This question is written in SQL. », widget « Plan » = Premium, courbe de comptes (4 en pointe)",
+   "phrase": 0,
+   "note": "décor monté (pas rejouable en direct) : voir hors_metabase.apercus_flottants"
+  },
+  {
+   "t": 5.7,
+   "type": "clic",
+   "cible": "Widget « Plan » de l'aperçu (ouvre la liste : champ « Search the list », Basic / Premium (surligné) / Business, bouton « Update filter »)",
+   "ecran": "aperçu n°1",
+   "phrase": 0
+  },
+  {
+   "t": 6.8,
+   "type": "clic",
+   "cible": "« Basic » dans la liste, puis « Update filter »",
+   "ecran": "aperçu n°1",
+   "phrase": 0,
+   "note": "le graphique est grisé 7-8 s (chargement) puis courbe de « Basic » (échelle 0-60) à 9 s"
+  },
+  {
+   "t": 11.0,
+   "type": "attente",
+   "cible": "L'aperçu n°1 montre le code (éditeur : select date_trunc('month',created_at) as created_month, plan, count(*) from accounts where plan = {{Plan}} group by created_month, plan) ; widget « Plan » = Basic",
+   "ecran": "aperçu n°1",
+   "phrase": 0
+  },
+  {
+   "t": 13.9,
+   "type": "attente",
+   "cible": "Aperçu n°1 disparaît ; face cam seule",
+   "ecran": "FC",
+   "phrase": 1
+  },
+  {
+   "t": 15.8,
+   "type": "attente",
+   "cible": "Texte « Field filters » apparaît en haut à gauche",
+   "ecran": "face cam plein cadre",
+   "phrase": 1
+  },
+  {
+   "t": 17.0,
+   "type": "attente",
+   "cible": "Texte « Basic SQL parameters » apparaît en haut à droite",
+   "ecran": "face cam plein cadre",
+   "phrase": 1
+  },
+  {
+   "t": 25.8,
+   "type": "attente",
+   "cible": "Texte « Map to DB columns » apparaît sous « Field filters »",
+   "ecran": "face cam plein cadre",
+   "phrase": 3
+  },
+  {
+   "t": 34.8,
+   "type": "attente",
+   "cible": "Aperçu flottant n°2 (capture d'une question « Lead funnel ») glisse depuis le bord droit (x≈1290-1920, y≈190-830)",
+   "ecran": "FC + aperçu : « Started from Lead funnel », éditeur SQL avec UNION, tableau STAGE/CT",
+   "phrase": 4,
+   "note": "décor : voir hors_metabase.apercus_flottants"
+  },
+  {
+   "t": 48.25,
+   "type": "attente",
+   "cible": "Transition face cam → fenêtre (voir changements_ecran_note)",
+   "ecran": "« Weekly Count of Accounts by Plan »",
+   "phrase": 6
+  },
+  {
+   "t": 48.75,
+   "type": "attente",
+   "cible": "Question enregistrée « Weekly Count of Accounts by Plan » (collection « Our analytics »), SQL de 9 lignes déjà présent, résultat PLAN / CREATED WEEK / COUNT(*) (Basic, 13 sept 2020 … 3,3,3,4,…), curseur flèche vers (1610,393), bulle face cam qui se réduit",
+   "ecran": "Weekly Count of Accounts by Plan : éditeur + 10 lignes de résultat",
+   "phrase": 6
+  },
+  {
+   "t": 50.05,
+   "type": "attente",
+   "cible": "Zoom ×2,3 sur l'éditeur (zoom 0). Curseur flèche à (298,369) px de l'image au repos, près de « accounts » (ligne 6). Texte final entier visible, curseur de texte après « created_week; » (ligne 9)",
+   "ecran": "éditeur SQL zoomé",
+   "phrase": 6,
+   "note": "aucune frappe : le texte est DÉJÀ présent"
+  },
+  {
+   "t": 58.6,
+   "type": "survol",
+   "cible": "Sélection (clic ou double-clic) du mot « accounts » (ligne 6), curseur en I",
+   "ecran": "éditeur zoomé",
+   "phrase": 7,
+   "note": "surlignage bleu pâle de « accounts » ≈58,6-59,6"
+  },
+  {
+   "t": 60.6,
+   "type": "survol",
+   "cible": "Sélection de « plan, » (ligne 2) puis surlignage 60,6-61,5",
+   "ecran": "éditeur zoomé",
+   "phrase": 7
+  },
+  {
+   "t": 62.4,
+   "type": "survol",
+   "cible": "Sélection de « count(*) » (ligne 4) 62,4-63,6",
+   "ecran": "éditeur zoomé",
+   "phrase": 7,
+   "note": "l'autrice commente qu'elle SÉLECTIONNE plan et compte(*) : Metabase ne parse pas le SQL"
+  },
+  {
+   "t": 63.93,
+   "type": "attente",
+   "cible": "Sortie du zoom (≈0,75 s, point fixe glissant)",
+   "ecran": "éditeur → fenêtre au repos",
+   "phrase": 7
+  },
+  {
+   "t": 64.7,
+   "type": "survol",
+   "cible": "Curseur flèche au repos vers (1770,632) puis il traîne en bas-droit de la fenêtre jusqu'à 67,3",
+   "ecran": "fenêtre « Weekly Count… » au repos",
+   "phrase": 7
+  },
+  {
+   "t": 67.4,
+   "type": "attente",
+   "cible": "Bulle face cam grossit puis coupe franche vers face cam plein cadre 68,8",
+   "ecran": "fenêtre → face cam plein cadre",
+   "phrase": 7
+  },
+  {
+   "t": 70.5,
+   "type": "attente",
+   "cible": "Texte monospace `val={{placeholder}}` en haut à gauche (`{{placeholder}}` en bleu (56,125,178), `val=` en gris)",
+   "ecran": "face cam plein cadre",
+   "phrase": 8
+  },
+  {
+   "t": 74.0,
+   "type": "attente",
+   "cible": "Le texte devient `val= 'filter value'` (tout en gris, valeur entre quotes simples)",
+   "ecran": "face cam plein cadre",
+   "phrase": 8,
+   "note": "illustre la substitution d'un placeholder"
+  },
+  {
+   "t": 76.1,
+   "type": "attente",
+   "cible": "Fin du plein cadre ; la fenêtre « Accounts by plan » apparaît avec grande bulle qui se réduit (76,5-77,6)",
+   "ecran": "Accounts by plan : SQL `SELECT * FROM accounts`, tableau accounts (ID, EMAIL, FIRST_NAME, LAST_NAME, PLAN, SOURCE, SEATS, CREATED_AT, TRIAL_ENDS_AT, CANCELED_AT, [+])",
+   "phrase": 8
+  },
+  {
+   "t": 80.5,
+   "type": "survol",
+   "cible": "Curseur flèche arrive à (≈1170,1100/ zoom) puis vers l'éditeur ; curseur texte sur « accounts » ligne 4 vers 81,5",
+   "ecran": "Accounts by plan (non modifiée)",
+   "phrase": 10
+  },
+  {
+   "t": 82.1,
+   "type": "clic",
+   "cible": "Clic à la fin de la ligne 5 (ligne vide) de l'éditeur, curseur de texte clignotant ligne 5",
+   "ecran": "éditeur (zoom 1 commence à 82,35)",
+   "phrase": 11,
+   "note": "avant le clic la question s'appelle « Accounts by plan » ; dès l'édition l'en-tête devient « New question » + « Started from Accounts by plan » (≈83,0)"
+  },
+  {
+   "t": 84.2,
+   "type": "saisie",
+   "cible": "Frappe CARACTÈRE PAR CARACTÈRE dans l'éditeur, ligne 5 : `where plan = {{plan_param}}`",
+   "ecran": "éditeur SQL",
+   "phrase": 11,
+   "note": "fréquence ≈ 6-7 caractères/s ; autocomplétion : après « whe » (84,5) liste when/where ; après « p » (85,5) partition…; après « {{pl » (88,0) liste « plan (local) / PLAN (ACCOUNTS :type/Text :type/Category) / LEGACY_PLAN » ; les accolades se ferment toutes seules ({{ → {{}}), le curseur reste entre les accolades ; jalons : « whe » 84,5 ; « where » 85,0 ; « where plan » 86,0 ; « where plan = » 86,5 ; « {{ » 87,5 ; « {{pl » 88,0 ; « {{plan » 88,5 ; « {{plan_ » 89,0 ; « {{plan_pa » 89,5 ; « {{plan_param » 90,0-90,4 ; fin ≈ 90,4"
+  },
+  {
+   "t": 91.4,
+   "type": "attente",
+   "cible": "Un widget de filtre « T Plan Param » apparaît en haut de l'éditeur ET la barre latérale « Variables » s'ouvre à droite (onglets SETTINGS / HELP ; Variable name plan_param ; Variable type Text ; Filter widget label « Plan Param » ; How should users filter on this variable? Dropdown list / Search box / Input box (coché) ; Default filter widget value « Enter a default value… » ; interrupteur « Always require a value » éteint ; résultats précédents toujours là)",
+   "ecran": "éditeur + panneau Variables",
+   "phrase": 12,
+   "note": "la sortie du zoom 1 (91,35-91,7) coïncide"
+  },
+  {
+   "t": 92.0,
+   "type": "survol",
+   "cible": "Curseur flèche vers « Sample Database » puis I-beam sur le widget « Plan Param »",
+   "ecran": "éditeur",
+   "phrase": 12
+  },
+  {
+   "t": 93.0,
+   "type": "clic",
+   "cible": "Clic dans le widget « Plan Param » (champ de saisie vide, focus bleu, libellé « Plan Param » flottant en haut)",
+   "ecran": "widget de filtre",
+   "phrase": 12,
+   "note": "l'autrice n'a rien tapé ; elle ressort à 95,5 (widget retourne à l'état repos à 96,0)"
+  },
+  {
+   "t": 95.3,
+   "type": "clic",
+   "cible": "Clic sur la liste « Variable type » (Text) à (1530,532)",
+   "ecran": "panneau Variables",
+   "phrase": 12,
+   "note": "la liste s'ouvre à 96,0 : Text (surligné) / Number / Date / Field Filter"
+  },
+  {
+   "t": 96.0,
+   "type": "survol",
+   "cible": "Le curseur main survole les options de la liste Variable type (Text, Number, Date, Field Filter) pendant toute l'explication des 4 types",
+   "ecran": "liste ouverte",
+   "phrase": 12,
+   "note": "≈ survol « Field Filter » 98 s, « Text » 100-115 s (zoom 2 100,55-107), « Date » ≈ 126-127 s ; puis revient sur « Text » ; liste ouverte jusqu'à 139"
+  },
+  {
+   "t": 115.85,
+   "type": "attente",
+   "cible": "Zoom 3 sur le coin haut-gauche : barre « Started from Accounts by plan », « New question », « Sample Database », widget « T Plan Param », début du code",
+   "ecran": "zoom 3 (115,85-121,8)",
+   "phrase": 14
+  },
+  {
+   "t": 139.3,
+   "type": "clic",
+   "cible": "Clic sur « Text » dans la liste Variable type",
+   "ecran": "liste → fermée",
+   "phrase": 18
+  },
+  {
+   "t": 140.3,
+   "type": "clic",
+   "cible": "Clic dans le champ « Filter widget label » (valeur « Plan Param ») à (1530,636)",
+   "ecran": "panneau Variables",
+   "phrase": 18
+  },
+  {
+   "t": 141.3,
+   "type": "saisie",
+   "cible": "Modification de l'étiquette : suppression de « Param » (retour arrière 141,3-143,0 : « Plan Para » → « Plan »), étiquette finale « Plan »",
+   "ecran": "champ Filter widget label",
+   "phrase": 18,
+   "note": "le widget en haut devient « T Plan »"
+  },
+  {
+   "t": 143.2,
+   "type": "clic",
+   "cible": "Clic dans le widget de filtre « Plan » (champ de saisie)",
+   "ecran": "widget",
+   "phrase": 19
+  },
+  {
+   "t": 143.6,
+   "type": "saisie",
+   "cible": "Saisie de « Basic » dans le widget (apparaît 143,6-144,4 ; croix de remise à zéro à droite)",
+   "ecran": "widget « Plan » = Basic",
+   "phrase": 19
+  },
+  {
+   "t": 146.0,
+   "type": "clic",
+   "cible": "Clic sur le bouton « Exécuter la requête » (triangle bleu) à (1304,557), infobulle « Run query (⌘ + enter) »",
+   "ecran": "éditeur",
+   "phrase": 19,
+   "note": "« DOING SCIENCE… » à 146,3 ; résultat à 147 : tableau accounts filtré sur Basic, « Showing first 2,000 rows », 436 ms ; première ligne ID 1 kub.macy@gmail.example…"
+  },
+  {
+   "t": 150.0,
+   "type": "saisie",
+   "cible": "Effacement du contenu du widget (« Basic » supprimé) pour revenir à vide ≈150,0-151,0 puis curseur de texte vide 151-156",
+   "ecran": "widget vide",
+   "phrase": 20
+  },
+  {
+   "t": 156.7,
+   "type": "clic",
+   "cible": "Clic sur le bouton radio « Dropdown list » (« How should users filter on this variable? »)",
+   "ecran": "panneau Variables",
+   "phrase": 20,
+   "note": "le widget devient « T Plan ⌄ » (liste) à 157,0 ; un lien « Edit » apparaît à droite de la ligne"
+  },
+  {
+   "t": 158.4,
+   "type": "clic",
+   "cible": "Clic sur « Edit » → fenêtre modale « Selectable values for Plan » (« Where values should come from » : « From another model or question » coché par défaut / « Custom list » ; « Model or question to supply the values » avec liste « Pick a model or question… » ; bouton « Done » grisé) à 159-160",
+   "ecran": "modale",
+   "phrase": 20
+  },
+  {
+   "t": 160.9,
+   "type": "clic",
+   "cible": "Clic sur le bouton radio « Custom list » (texte d'aide : « Enter one value per line. You can optionally give each value a display label after a comma. »)",
+   "ecran": "modale",
+   "phrase": 20
+  },
+  {
+   "t": 162.0,
+   "type": "clic",
+   "cible": "Clic dans la zone de texte de la modale",
+   "ecran": "modale",
+   "phrase": 20
+  },
+  {
+   "t": 162.6,
+   "type": "saisie",
+   "cible": "Frappe dans la zone de texte, une valeur par ligne : `Basic` (≈162,6-163,1) ↵ `Premium` (163,4-164,2) ↵ `Business` (164,5-165,3)",
+   "ecran": "modale",
+   "phrase": 20,
+   "note": "texte final : « Basic\\nPremium\\nBusiness » ; ATTENTION : l'autrice dit « basic, pro, and business » mais tape « Premium » (une étiquette blanche « Premium » est incrustée sur la bulle à 162,9-164,0 pour corriger)"
+  },
+  {
+   "t": 166.2,
+   "type": "clic",
+   "cible": "Clic sur « Done » (bouton bleu de la modale) à (~1520,640 de la tuile)",
+   "ecran": "modale → fermée",
+   "phrase": 20
+  },
+  {
+   "t": 168.8,
+   "type": "clic",
+   "cible": "Clic sur le widget « Plan ⌄ » : liste « Search the list » + Basic / Premium / Business + bouton « Add filter »",
+   "ecran": "widget liste",
+   "phrase": 21
+  },
+  {
+   "t": 171.4,
+   "type": "clic",
+   "cible": "Clic sur « Premium » dans la liste, puis « Update filter » (le bouton devient « Update filter » grisé)",
+   "ecran": "widget liste",
+   "phrase": 21,
+   "note": "widget « Plan » = Premium (172)"
+  },
+  {
+   "t": 173.7,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter » ; résultat 86 lignes (Premium), 92 ms, à ≈174,5",
+   "ecran": "éditeur",
+   "phrase": 21,
+   "note": "premières lignes : ID 9 johno-milo@… Mikel Johns Premium …; ID 23 Alanis Kovacek; ID 52 Spencer Solon; 56 Kelley Turner; 77 Joan Langosh; 89 Jeanne Hudson"
+  },
+  {
+   "t": 176.8,
+   "type": "clic",
+   "cible": "Clic sur la croix du widget (« Clear » = remise à zéro) : widget vide « Plan ⌄ »",
+   "ecran": "widget",
+   "phrase": 22
+  },
+  {
+   "t": 178.6,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter »",
+   "ecran": "éditeur",
+   "phrase": 22,
+   "note": "résultat à 179,0 : icône d'avertissement rouge « An error occurred in your query » ; encadré : « Cannot run the query: missing required parameters: #{'plan_param'} » ; lien « Learn how to debug SQL errors » ; « Showing 0 rows 0 ms »"
+  },
+  {
+   "t": 180.7,
+   "type": "attente",
+   "cible": "Message d'erreur affiché 179-214 (voix : « when I don't put anything into this widget… », « effectively plan equals nothing »)",
+   "ecran": "erreur",
+   "phrase": 23
+  },
+  {
+   "t": 207.0,
+   "type": "survol",
+   "cible": "Le curseur reste sur le bouton « Exécuter/rafraîchir » (main) ≈207-212",
+   "ecran": "erreur",
+   "phrase": 28
+  },
+  {
+   "t": 213.2,
+   "type": "survol",
+   "cible": "Curseur flèche dans le panneau « Variables »",
+   "ecran": "erreur",
+   "phrase": 30
+  },
+  {
+   "t": 215.0,
+   "type": "defilement",
+   "cible": "Le panneau Variables défile vers le bas (pour atteindre « Default filter widget value » et « Always require a value »)",
+   "ecran": "panneau Variables",
+   "phrase": 30
+  },
+  {
+   "t": 216.0,
+   "type": "clic",
+   "cible": "Clic sur l'interrupteur « Always require a value » (s'allume en bleu) à (1396,932) avant défilement ≈ (1390,1020) après",
+   "ecran": "panneau Variables",
+   "phrase": 31,
+   "note": "texte d'aide : « When enabled, people can change the value or reset it, but can't clear it entirely. » ; étiquette « Default filter widget value (required) » apparaît"
+  },
+  {
+   "t": 217.3,
+   "type": "clic",
+   "cible": "Clic dans le champ « Default filter widget value » (« Enter a default value… »)",
+   "ecran": "panneau Variables",
+   "phrase": 31,
+   "note": "liste Basic / Premium / Business (218) avec champ de recherche"
+  },
+  {
+   "t": 219.4,
+   "type": "clic",
+   "cible": "Clic sur « Basic » dans la liste (valeur par défaut = Basic)",
+   "ecran": "liste",
+   "phrase": 31,
+   "note": "le widget en haut devient « Plan * » = Basic (étoile = requis) ; plus de croix pour l'effacer"
+  },
+  {
+   "t": 222.0,
+   "type": "clic",
+   "cible": "Clic sur le widget « Plan * » : liste Basic (surligné) / Premium / Business + bouton « Set to default »",
+   "ecran": "widget",
+   "phrase": 32,
+   "note": "l'autrice montre qu'on ne peut plus vider le widget (222-225)"
+  },
+  {
+   "t": 225.6,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter » ; résultat 2,000 lignes Basic, 708 ms puis 95 ms",
+   "ecran": "éditeur",
+   "phrase": 32,
+   "note": "« DOING SCIENCE… » 226,0"
+  },
+  {
+   "t": 228.0,
+   "type": "survol",
+   "cible": "Curseur flèche sur le tableau (ligne 5-6 colonne LAST_NAME) ≈228-233",
+   "ecran": "résultats",
+   "phrase": 33
+  },
+  {
+   "t": 233.8,
+   "type": "clic",
+   "cible": "Clic sur l'interrupteur « Always require a value » pour l'ÉTEINDRE (valeur par défaut « Basic » conservée dans le champ)",
+   "ecran": "panneau Variables",
+   "phrase": 34,
+   "note": "le widget redevient « Plan » avec croix (« Basic » encore sélectionné) ; l'autrice dit « check require a value » = décocher"
+  },
+  {
+   "t": 237.0,
+   "type": "survol",
+   "cible": "Curseur main au-dessus de l'interrupteur éteint (237-243)",
+   "ecran": "panneau",
+   "phrase": 35
+  },
+  {
+   "t": 246.2,
+   "type": "clic",
+   "cible": "Clic au début de la ligne 5 (avant « where »)",
+   "ecran": "éditeur",
+   "phrase": 37,
+   "note": "curseur de texte au début de la ligne"
+  },
+  {
+   "t": 247.2,
+   "type": "saisie",
+   "cible": "Frappe de `[[` au début de la ligne 5 → `[[where plan = {{plan_param}}`",
+   "ecran": "éditeur",
+   "phrase": 37,
+   "note": "les deux crochets apparaissent à 247,25-247,5"
+  },
+  {
+   "t": 248.0,
+   "type": "clic",
+   "cible": "Clic à la fin de la ligne 5 (après `}}`)",
+   "ecran": "éditeur",
+   "phrase": 37,
+   "note": "curseur en fin de ligne à 248,5"
+  },
+  {
+   "t": 249.0,
+   "type": "saisie",
+   "cible": "Frappe de `]]` en fin de ligne 5 → `[[where plan = {{plan_param}}]]`",
+   "ecran": "éditeur",
+   "phrase": 37,
+   "note": "`]` à 249,0 puis `]]` à 249,25 ; fin 249,5"
+  },
+  {
+   "t": 250.8,
+   "type": "clic",
+   "cible": "Clic sur la croix du widget (reset) : widget « Plan » vide ; infobulle « Reset filter to default state » à 251,0",
+   "ecran": "widget",
+   "phrase": 38,
+   "note": "valeur par défaut « Basic » encore au panneau mais interrupteur éteint"
+  },
+  {
+   "t": 253.0,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter » : tableau accounts COMPLET (toutes les offres, 2,000 lignes, 107 ms) à 254",
+   "ecran": "éditeur",
+   "phrase": 38,
+   "note": "la requête marche SANS valeur : [[where…]] est supprimé"
+  },
+  {
+   "t": 260.2,
+   "type": "defilement",
+   "cible": "Molette sur le tableau de résultats : défilement jusqu'aux dernières lignes (ID 52-57 : Solon, Alshire, O'Kon, Ila Johnston, Kelley Turner, Shanny Kuvalis ; plans Premium/Basic mélangés)",
+   "ecran": "résultats",
+   "phrase": 39,
+   "note": "≈260-262"
+  },
+  {
+   "t": 271.5,
+   "type": "clic",
+   "cible": "Clic dans l'éditeur à gauche de « where » ; le zoom 4 démarre (271,45-271,95)",
+   "ecran": "éditeur zoom 4",
+   "phrase": 41
+  },
+  {
+   "t": 272.0,
+   "type": "saisie",
+   "cible": "Déplacement des crochets : suppression de `[[` en début de ligne puis frappe de `[[` juste avant `{{plan_param}}` ; `]]` reste en fin → `where plan = [[{{plan_param}}]]`",
+   "ecran": "éditeur zoomé",
+   "phrase": 41,
+   "note": "273,0 : `where plan = {{plan_param}}]]` ; 275,0 : `where plan = [[{{plan_param}}]]` ; fin du zoom 276,6"
+  },
+  {
+   "t": 272.5,
+   "type": "attente",
+   "cible": "Texte manuscrit gris *cat noises* (rotation ≈ -4°) en haut au centre (x≈830-1090, y≈100-160)",
+   "ecran": "éditeur zoomé",
+   "phrase": 41,
+   "note": "visible 272,5-273,9 (début avant 272,5, fin avant 274,0)"
+  },
+  {
+   "t": 277.0,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter » (info-bulle) → erreur de syntaxe",
+   "ecran": "éditeur",
+   "phrase": 42,
+   "note": "texte d'erreur (relevé exact) : « Syntax error in SQL statement '-- Metabase:: userID: 1 queryType: native queryHash: c6631f29459505bf6996b52f19b505de07ebfcbb7f2fb5e94d1f7d45a058ac90 \\000aSELECT\\000a *\\000aFROM\\000a accounts\\000awhere plan =[*]'; expected 'ALL (, ANY (, SOME ('; SQL statement: SELECT * FROM accounts where plan = [42001-214] » ; arrive vers 278,0 ; erreur affichée jusqu'à ≈ 287,5"
+  },
+  {
+   "t": 279.8,
+   "type": "survol",
+   "cible": "Sélection (surlignage bleu) de `[[{{plan_param}}]]` à la souris 279,8-283,2",
+   "ecran": "éditeur",
+   "phrase": 42,
+   "note": "sélection à droite→gauche"
+  },
+  {
+   "t": 284.0,
+   "type": "saisie",
+   "cible": "Retour à `[[where plan = {{plan_param}}]]` (annulation / re-frappe des crochets autour de toute la clause) 284,0-287,0",
+   "ecran": "éditeur",
+   "phrase": 43,
+   "note": "287 : `[[where plan = {{plan_param}}]]` rétabli (ligne 5), curseur I-beam au début de la ligne"
+  },
+  {
+   "t": 293.6,
+   "type": "clic",
+   "cible": "Clic à la fin de la ligne 5 (après `]]`)",
+   "ecran": "éditeur",
+   "phrase": 45
+  },
+  {
+   "t": 295.2,
+   "type": "saisie",
+   "cible": "Ajout d'une nouvelle ligne et frappe : `and` (295,2-296,2) ↵ `created_at = {{created}}` (autocomplétion « created_at (ACCOUNTS :type/DateTime :type/CreationTimestamp) » à 297,0 et 299,0 ; `{{c` 298,0 ; `{{created}}` 299,0)",
+   "ecran": "éditeur",
+   "phrase": 45,
+   "note": "résultat : ligne 5 `[[where plan = {{plan_param}}]] and` ; ligne 6 `created_at = {{created}}`"
+  },
+  {
+   "t": 299.0,
+   "type": "attente",
+   "cible": "Une 2ᵉ variable « created » apparaît : widget « T Created » à côté de « T Plan ⌄ » ; la barre latérale défile sur la variable « created » (Variable name created ; Variable type Text ; Filter widget label « Created » ; Input box ; Default filter widget value ; Always require a value éteint)",
+   "ecran": "panneau Variables",
+   "phrase": 45
+  },
+  {
+   "t": 301.3,
+   "type": "clic",
+   "cible": "Clic sur « Variable type » (Text) → liste Text / Number / Date / Field Filter",
+   "ecran": "panneau Variables",
+   "phrase": 46
+  },
+  {
+   "t": 301.9,
+   "type": "clic",
+   "cible": "Clic sur « Date »",
+   "ecran": "liste",
+   "phrase": 46,
+   "note": "le widget devient « 📅 Created » (icône de calendrier)"
+  },
+  {
+   "t": 302.5,
+   "type": "clic",
+   "cible": "Clic dans « Default filter widget value » (« Select a default value… ») : sélecteur de date : champ texte « 12/02/2024 » + calendrier « December 2024 » (Su Mo Tu We Th Fr Sa, 2 surligné) + « Add a time » + « Set to default »",
+   "ecran": "calendrier",
+   "phrase": 46
+  },
+  {
+   "t": 304.0,
+   "type": "clic",
+   "cible": "Navigation : mois précédent (flèche « < ») → « November 2024 » ; saisie/clic de la date « 11/03/2024 » (3 novembre 2024 en rond bleu)",
+   "ecran": "calendrier",
+   "phrase": 46,
+   "note": "champ texte `11/03/2024` à 305,0 ; jour 3 sélectionné à 305,5"
+  },
+  {
+   "t": 306.4,
+   "type": "clic",
+   "cible": "Clic sur « Always require a value » (allumé) → étiquette (required) ; widget « Created * » = « November 3, 2024 » à 307,0",
+   "ecran": "panneau + widget",
+   "phrase": 46,
+   "note": "valeur par défaut « November 3, 2024 »"
+  },
+  {
+   "t": 310.4,
+   "type": "clic",
+   "cible": "Clic au début de la ligne 5 (avant `[[where`)",
+   "ecran": "éditeur",
+   "phrase": 47
+  },
+  {
+   "t": 311.0,
+   "type": "saisie",
+   "cible": "Suppression de `[[` en début de ligne 5 puis frappe de `[[` APRÈS `where ` (312,6) → `where [[plan = {{plan_param}}]] and`",
+   "ecran": "éditeur",
+   "phrase": 47
+  },
+  {
+   "t": 313.3,
+   "type": "saisie",
+   "cible": "Suppression de `]]` après `{{plan_param}}` (313,5-314,3) puis frappe de `]]` après `and` (314,8-315,3) → `where [[plan = {{plan_param}} and]]`",
+   "ecran": "éditeur",
+   "phrase": 47,
+   "note": "texte final lignes 1-6 (voir saisies_sql) ; curseur I-beam à droite de la ligne 5 (≈ x=900) jusqu'à 331"
+  },
+  {
+   "t": 331.3,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter »",
+   "ecran": "éditeur",
+   "phrase": 49,
+   "note": "« No results! » (bateau en papier, texte « This may be the answer you're looking for. If not, try removing or changing your filters to make them less specific. » + bouton « Back to previous results ») à 332,6 ; Showing 0 rows 118 ms"
+  },
+  {
+   "t": 334.9,
+   "type": "attente",
+   "cible": "Texte manuscrit gris *cat noises* en haut au centre (x≈830-1090, y≈100-160)",
+   "ecran": "résultats vides",
+   "phrase": 50,
+   "note": "visible 334,9-336,1"
+  },
+  {
+   "t": 340.4,
+   "type": "clic",
+   "cible": "Clic sur le widget « Created * » (calendrier ouvert, 11/03/2024 sélectionné ; 341-342)",
+   "ecran": "widget",
+   "phrase": 51
+  },
+  {
+   "t": 342.7,
+   "type": "clic",
+   "cible": "Clic sur l'icône « livre » (data reference) de la barre latérale droite du SQL (3ᵉ icône du bandeau)",
+   "ecran": "éditeur → barre latérale « Sample Database »",
+   "phrase": 52,
+   "note": "ouvre « Sample Database » : « 1 model », « Orders with People #6 » ; « 8 tables » : ACCOUNTS, ANALYTIC_EVENTS, FEEDBACK, INVOICES, ORDERS, PEOPLE, PRODUCTS, REVIEWS"
+  },
+  {
+   "t": 343.6,
+   "type": "clic",
+   "cible": "Clic sur « ACCOUNTS » → description + « 16 columns » : ID, EMAIL, FIRST_NAME, LAST_NAME, PLAN, SOURCE, SEATS, CREATED_AT, TRIAL_ENDS_AT, CANCELED_AT, TRIAL_CONVERTED, ACTIVE_SUBSCRIPTION, LEGACY_PLAN, LATITUDE, …",
+   "ecran": "barre latérale",
+   "phrase": 52
+  },
+  {
+   "t": 344.6,
+   "type": "clic",
+   "cible": "Clic sur « CREATED_AT » → fiche : « No description », « Creation timestamp », Timezone GMT, Earliest date September 15, 2020 4:11 PM, Latest date October 10, 2021 7:14 PM (≈345,3)",
+   "ecran": "barre latérale",
+   "phrase": 52,
+   "note": "la fiche reste affichée jusqu'à 367"
+  },
+  {
+   "t": 353.3,
+   "type": "clic",
+   "cible": "Clic au début de la ligne 6 (avant `created_at`)",
+   "ecran": "éditeur",
+   "phrase": 53
+  },
+  {
+   "t": 354.0,
+   "type": "saisie",
+   "cible": "Frappe de `cast(` au début de la ligne 6 (354,0 `cast`, 354,5 `cast(` ; la parenthèse fermante ne s'ajoute pas)",
+   "ecran": "éditeur",
+   "phrase": 53
+  },
+  {
+   "t": 355.0,
+   "type": "clic",
+   "cible": "Clic juste après `created_at` ligne 6 ; le zoom 5 démarre à 355,55",
+   "ecran": "éditeur zoom 5",
+   "phrase": 53
+  },
+  {
+   "t": 356.2,
+   "type": "saisie",
+   "cible": "Frappe de ` as date)` après `created_at` : `as` (356,5, autocomplétion « as keyword »), `date` (357,3 ; liste database/date…), `)` (358,8-359,0) → `cast(created_at as date) = {{created}}`",
+   "ecran": "éditeur zoomé",
+   "phrase": 53,
+   "note": "sortie du zoom 5 à 357,75-358,25 ; fin de saisie 359,0"
+  },
+  {
+   "t": 361.0,
+   "type": "clic",
+   "cible": "Clic sur « Exécuter » ; « DOING SCIENCE… » 362,0 ; résultats 363,0 : 3 lignes (Showing 3 rows, 298 ms)",
+   "ecran": "éditeur",
+   "phrase": 54,
+   "note": "colonnes ID, EMAIL, FIRST_NAME, LAST_NAME, PLAN, SOURCE, SEATS, CREATED_AT, TRIAL_ENDS_AT, CANCELED_AT ; ligne 1 : 1,039 fabian.hello… Fabian Heller Basic (source vide) 1 November 3, 2024… trial ends November 18, 2024… ; ligne 2 : 1,040 cedrick.kes… Cedrick Kessler Basic Google 3 November 3, 2024 ; ligne 3 : 1,041 schimmel-g… Green Schimmel Basic 30 November 3, 2024"
+  },
+  {
+   "t": 367.5,
+   "type": "clic",
+   "cible": "Clic sur l'icône « {x} » (variables) du bandeau → rouvre la barre latérale « Variables »",
+   "ecran": "éditeur",
+   "phrase": 55,
+   "note": "la fiche CREATED_AT se ferme"
+  },
+  {
+   "t": 369.0,
+   "type": "defilement",
+   "cible": "Le panneau défile jusqu'à la variable « created » (Variable type Date, Filter widget label Created, Default filter widget value)",
+   "ecran": "panneau Variables",
+   "phrase": 55
+  },
+  {
+   "t": 370.3,
+   "type": "clic",
+   "cible": "Clic dans « Default filter widget value » (calendrier 11/03/2024, « November 2024 », 3 en rond bleu, « Add a time », « Set to default ») puis curseur main sur le champ « November 3, 2024 » (371,0 → 379,5)",
+   "ecran": "panneau Variables",
+   "phrase": 55,
+   "note": "l'autrice insiste sur « a specific date, not dynamic »"
+  },
+  {
+   "t": 379.9,
+   "type": "attente",
+   "cible": "Page de documentation metabase.com : « Setting complex default values in the query » (voir hors_metabase.page_doc)",
+   "ecran": "page de doc",
+   "phrase": 57,
+   "note": "voix : « check out our docs to learn more about that »"
+  },
+  {
+   "t": 383.25,
+   "type": "attente",
+   "cible": "Retour face cam ; bulle qui grossit puis plein cadre",
+   "ecran": "FC",
+   "phrase": 58
+  },
+  {
+   "t": 387.5,
+   "type": "attente",
+   "cible": "Diapo texte « BASIC SQL PARAMETERS » en haut à droite (voir hors_metabase.resume_final)",
+   "ecran": "face cam plein cadre",
+   "phrase": 59
+  },
+  {
+   "t": 390.3,
+   "type": "attente",
+   "cible": "« Don't map to a DB column » apparaît sous le titre",
+   "ecran": "face cam plein cadre",
+   "phrase": 59
+  },
+  {
+   "t": 395.4,
+   "type": "attente",
+   "cible": "`val= {{placeholder}}` apparaît (`val=` gris, `{{placeholder}}` bleu)",
+   "ecran": "face cam plein cadre",
+   "phrase": 60
+  },
+  {
+   "t": 403.0,
+   "type": "attente",
+   "cible": "« Work by substitution » apparaît",
+   "ecran": "face cam plein cadre",
+   "phrase": 61
+  },
+  {
+   "t": 408.5,
+   "type": "attente",
+   "cible": "Texte manuscrit gris *cat noises* incliné (≈-17°) en bas à gauche (x≈100-370, y≈80-215), visible 408,4-409,1",
+   "ecran": "face cam plein cadre",
+   "phrase": 61
+  },
+  {
+   "t": 413.8,
+   "type": "attente",
+   "cible": "« Optional clauses in [[...]] » apparaît",
+   "ecran": "face cam plein cadre",
+   "phrase": 62
+  },
+  {
+   "t": 430.6,
+   "type": "attente",
+   "cible": "Coupe : fond #ecf5fa ; logo Metabase (matrice de points) animé 431,2-434,4",
+   "ecran": "carte de fin sans « Subscribe » ni cadre",
+   "phrase": 64
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "phrases_detail": [
+  {
+   "i": 0,
+   "t": 0.66,
+   "fin": 12.14,
+   "sous": [
+    [
+     0.66,
+     9.66,
+     "Whenever you want to connect your SQL questions to a dashboard filter or just give people the option of filtering the results of a SQL question without going into the code,"
+    ],
+    [
+     10.02,
+     12.14,
+     "you can add SQL variables to your query."
+    ]
+   ]
+  },
+  {
+   "i": 1,
+   "t": 12.94,
+   "fin": 18.54,
+   "sous": [
+    [
+     12.94,
+     15.58,
+     "There are two types of SQL variables in Metabase,"
+    ],
+    [
+     16.32,
+     18.54,
+     "field filters and basic SQL parameters."
+    ]
+   ]
+  },
+  {
+   "i": 2,
+   "t": 19.64,
+   "fin": 25.88,
+   "sous": [
+    [
+     19.64,
+     24.22,
+     "The idea is that if you want to add a filter on an actual database column,"
+    ],
+    [
+     24.62,
+     25.88,
+     "you should just use the field filter."
+    ]
+   ]
+  },
+  {
+   "i": 3,
+   "t": 25.88,
+   "fin": 29.7,
+   "sous": [
+    [
+     25.88,
+     29.7,
+     "Check out the in-depth tutorial on field filters if you're not familiar with them."
+    ]
+   ]
+  },
+  {
+   "i": 4,
+   "t": 30.38,
+   "fin": 42.2,
+   "sous": [
+    [
+     30.38,
+     38.02,
+     "But in rare cases, when you can't map a filter to an actual database column like when you're filtering a result of a CTE or a union,"
+    ],
+    [
+     38.48,
+     40.4,
+     "you can use basic parameters instead,"
+    ],
+    [
+     40.74,
+     42.2,
+     "but with some loss in functionality."
+    ]
+   ]
+  },
+  {
+   "i": 5,
+   "t": 42.98,
+   "fin": 44.76,
+   "sous": [
+    [
+     42.98,
+     44.76,
+     "And that's what this tutorial is about."
+    ]
+   ]
+  },
+  {
+   "i": 6,
+   "t": 46.14,
+   "fin": 55.06,
+   "sous": [
+    [
+     46.14,
+     48.64,
+     "Every freighter on why it's needed."
+    ],
+    [
+     49.26,
+     52.54,
+     "Metabase, currently at least, doesn't parse your SQL queries,"
+    ],
+    [
+     52.68,
+     55.06,
+     "it just sends them on their way to your database."
+    ]
+   ]
+  },
+  {
+   "i": 7,
+   "t": 55.06,
+   "fin": 67.56,
+   "sous": [
+    [
+     55.06,
+     57.6,
+     "So Metabase doesn't know that you're,"
+    ],
+    [
+     57.6,
+     62.0,
+     "say, working with the accounts table and selecting plan and computing account,"
+    ],
+    [
+     62.38,
+     64.9,
+     "so it can't automatically add a filter,"
+    ],
+    [
+     65.22,
+     67.56,
+     "like it does with questions built with a query builder."
+    ]
+   ]
+  },
+  {
+   "i": 8,
+   "t": 68.88,
+   "fin": 75.94,
+   "sous": [
+    [
+     68.88,
+     75.94,
+     "Basic SQL parameters insert a placeholder into your query that is replaced by a specific value passed through the filter widget."
+    ]
+   ]
+  },
+  {
+   "i": 9,
+   "t": 76.76,
+   "fin": 77.62,
+   "sous": [
+    [
+     76.76,
+     77.62,
+     "Let's see how this works."
+    ]
+   ]
+  },
+  {
+   "i": 10,
+   "t": 78.28,
+   "fin": 81.42,
+   "sous": [
+    [
+     78.28,
+     81.42,
+     "Here's a query just outputting the accounts table."
+    ]
+   ]
+  },
+  {
+   "i": 11,
+   "t": 82.16,
+   "fin": 90.32,
+   "sous": [
+    [
+     82.16,
+     86.0,
+     "I'm going to add a where clause and type plan equals,"
+    ],
+    [
+     86.34,
+     87.88,
+     "then double curly brackets,"
+    ],
+    [
+     88.58,
+     90.32,
+     "name of the plans, a plan per am."
+    ]
+   ]
+  },
+  {
+   "i": 12,
+   "t": 91.4,
+   "fin": 96.5,
+   "sous": [
+    [
+     91.4,
+     96.5,
+     "And you see a filter widget appeared on top and a variable sidebar open on the right."
+    ]
+   ]
+  },
+  {
+   "i": 13,
+   "t": 97.34,
+   "fin": 107.64,
+   "sous": [
+    [
+     97.34,
+     99.22,
+     "There are four types of variables,"
+    ],
+    [
+     99.92,
+     103.26,
+     "text, data, number, are the data types for basic parameters,"
+    ],
+    [
+     103.62,
+     107.64,
+     "and field filter is the one where you connect a column and let Metabase do its magic."
+    ]
+   ]
+  },
+  {
+   "i": 14,
+   "t": 108.66,
+   "fin": 120.1,
+   "sous": [
+    [
+     108.66,
+     109.4,
+     "And yes,"
+    ],
+    [
+     109.88,
+     115.84,
+     "before you ask, my specific example in the real world would actually be better served by a field filter,"
+    ],
+    [
+     115.86,
+     117.52,
+     "because I do have a field,"
+    ],
+    [
+     117.72,
+     120.1,
+     "a database column, plan that I'm filtering on."
+    ]
+   ]
+  },
+  {
+   "i": 15,
+   "t": 120.52,
+   "fin": 122.28,
+   "sous": [
+    [
+     120.52,
+     122.28,
+     "But I'm keeping this simple for illustration."
+    ]
+   ]
+  },
+  {
+   "i": 16,
+   "t": 124.32,
+   "fin": 133.46,
+   "sous": [
+    [
+     124.32,
+     133.46,
+     "So selecting text, date, or number determines what the filter widget looks like and what kind of dashboard filters you'll be able to connect this question to."
+    ]
+   ]
+  },
+  {
+   "i": 17,
+   "t": 133.66,
+   "fin": 135.8,
+   "sous": [
+    [
+     133.66,
+     135.8,
+     "Check out the dashboard filter tutorial for more."
+    ]
+   ]
+  },
+  {
+   "i": 18,
+   "t": 137.26,
+   "fin": 140.88,
+   "sous": [
+    [
+     137.26,
+     140.88,
+     "I'm going to select text because the plan names are strings."
+    ]
+   ]
+  },
+  {
+   "i": 19,
+   "t": 142.16,
+   "fin": 147.26,
+   "sous": [
+    [
+     142.16,
+     147.26,
+     "So I now can type basic and run the query and get my data filtered."
+    ]
+   ]
+  },
+  {
+   "i": 20,
+   "t": 148.06,
+   "fin": 164.7,
+   "sous": [
+    [
+     148.06,
+     151.22,
+     "So I just have a plain input box for values,"
+    ],
+    [
+     151.34,
+     155.3,
+     "but if you don't want your users to remember which values they can input,"
+    ],
+    [
+     155.98,
+     162.4,
+     "you can change the widget type to say drop down and list the possible values like basic,"
+    ],
+    [
+     162.7,
+     164.7,
+     "pro, and business."
+    ]
+   ]
+  },
+  {
+   "i": 21,
+   "t": 168.26,
+   "fin": 172.78,
+   "sous": [
+    [
+     167.98,
+     172.78,
+     "So now I get a drop down widget and don't forget to run the query after picking a filter."
+    ]
+   ]
+  },
+  {
+   "i": 22,
+   "t": 174.68,
+   "fin": 179.84,
+   "sous": [
+    [
+     174.68,
+     178.58,
+     "If I don't put anything into this widget and try to run the query,"
+    ],
+    [
+     179.02,
+     179.84,
+     "I get an error."
+    ]
+   ]
+  },
+  {
+   "i": 23,
+   "t": 180.74,
+   "fin": 184.9,
+   "sous": [
+    [
+     180.74,
+     184.9,
+     "And here is the most important point to remember with these basic parameters."
+    ]
+   ]
+  },
+  {
+   "i": 24,
+   "t": 185.34,
+   "fin": 188.48,
+   "sous": [
+    [
+     185.34,
+     188.48,
+     "All they do is substitute a value."
+    ]
+   ]
+  },
+  {
+   "i": 25,
+   "t": 189.06,
+   "fin": 195.7,
+   "sous": [
+    [
+     189.06,
+     190.4,
+     "So when I typed basic,"
+    ],
+    [
+     190.98,
+     195.7,
+     "Metabase took this string and substituted basic into this placeholder."
+    ]
+   ]
+  },
+  {
+   "i": 26,
+   "t": 196.44,
+   "fin": 202.64,
+   "sous": [
+    [
+     196.44,
+     198.0,
+     "But if I don't have a value,"
+    ],
+    [
+     198.24,
+     201.08,
+     "then the query is effectively plans equal nothing,"
+    ],
+    [
+     201.66,
+     202.64,
+     "which is invalid SQL."
+    ]
+   ]
+  },
+  {
+   "i": 27,
+   "t": 204.18,
+   "fin": 206.14,
+   "sous": [
+    [
+     204.18,
+     206.14,
+     "So there are two ways around this."
+    ]
+   ]
+  },
+  {
+   "i": 28,
+   "t": 206.88,
+   "fin": 209.54,
+   "sous": [
+    [
+     206.88,
+     209.54,
+     "Always require a value or make filters optional."
+    ]
+   ]
+  },
+  {
+   "i": 29,
+   "t": 210.3,
+   "fin": 211.56,
+   "sous": [
+    [
+     210.3,
+     211.56,
+     "First, requiring a value."
+    ]
+   ]
+  },
+  {
+   "i": 30,
+   "t": 212.14,
+   "fin": 214.24,
+   "sous": [
+    [
+     212.14,
+     214.24,
+     "I can set this in variable settings."
+    ]
+   ]
+  },
+  {
+   "i": 31,
+   "t": 215.5,
+   "fin": 219.36,
+   "sous": [
+    [
+     215.5,
+     217.32,
+     "Once I select always require a value,"
+    ],
+    [
+     217.4,
+     219.36,
+     "I will also need to select the default value."
+    ]
+   ]
+  },
+  {
+   "i": 32,
+   "t": 220.82,
+   "fin": 224.7,
+   "sous": [
+    [
+     220.82,
+     223.64,
+     "Now I can't remove a value from a widget."
+    ],
+    [
+     223.7,
+     224.7,
+     "There will always be something."
+    ]
+   ]
+  },
+  {
+   "i": 33,
+   "t": 226.22,
+   "fin": 230.84,
+   "sous": [
+    [
+     226.22,
+     230.84,
+     "Or I can go in the opposite direction and make the filter entirely optional."
+    ]
+   ]
+  },
+  {
+   "i": 34,
+   "t": 232.24,
+   "fin": 235.98,
+   "sous": [
+    [
+     232.24,
+     232.6,
+     "First,"
+    ],
+    [
+     233.06,
+     235.98,
+     "I'm going to go to variable settings and then check require a value."
+    ]
+   ]
+  },
+  {
+   "i": 35,
+   "t": 236.62,
+   "fin": 241.24,
+   "sous": [
+    [
+     236.62,
+     241.24,
+     "But there's still a problem of substituting empty value into the query and getting invalid SQL."
+    ]
+   ]
+  },
+  {
+   "i": 36,
+   "t": 242.04,
+   "fin": 244.02,
+   "sous": [
+    [
+     242.04,
+     244.02,
+     "But Metabase gives you a special syntax for this."
+    ]
+   ]
+  },
+  {
+   "i": 37,
+   "t": 244.48,
+   "fin": 249.42,
+   "sous": [
+    [
+     244.48,
+     249.42,
+     "So I surround the entire where clause with double square brackets."
+    ]
+   ]
+  },
+  {
+   "i": 38,
+   "t": 250.84,
+   "fin": 254.2,
+   "sous": [
+    [
+     250.84,
+     254.2,
+     "Now I can remove basic and the query still works."
+    ]
+   ]
+  },
+  {
+   "i": 39,
+   "t": 254.98,
+   "fin": 262.52,
+   "sous": [
+    [
+     254.98,
+     262.52,
+     "The key point to understand is that Metabase will only remove what's in the square brackets when the filter in the brackets is empty."
+    ]
+   ]
+  },
+  {
+   "i": 40,
+   "t": 263.5,
+   "fin": 268.04,
+   "sous": [
+    [
+     263.5,
+     268.04,
+     "What remains when the brackets are removed must be valid SQL."
+    ]
+   ]
+  },
+  {
+   "i": 41,
+   "t": 269.2,
+   "fin": 271.82,
+   "sous": [
+    [
+     269.2,
+     271.82,
+     "If I just put the brackets around the filter itself,"
+    ]
+   ]
+  },
+  {
+   "i": 42,
+   "t": 275.84,
+   "fin": 282.76,
+   "sous": [
+    [
+     275.84,
+     282.76,
+     "it won't work because Metabase only removes this part and the remainder is not valid SQL."
+    ]
+   ]
+  },
+  {
+   "i": 43,
+   "t": 283.62,
+   "fin": 289.64,
+   "sous": [
+    [
+     283.62,
+     289.64,
+     "So I put in brackets everything that shouldn't run when there is no plan passed into the filter."
+    ]
+   ]
+  },
+  {
+   "i": 44,
+   "t": 290.18,
+   "fin": 293.22,
+   "sous": [
+    [
+     290.18,
+     292.24,
+     "Now let's say I want to add another filter,"
+    ],
+    [
+     292.68,
+     293.22,
+     "a date filter."
+    ]
+   ]
+  },
+  {
+   "i": 45,
+   "t": 293.66,
+   "fin": 300.26,
+   "sous": [
+    [
+     293.66,
+     298.3,
+     "I can write and create it at equals new filter,"
+    ],
+    [
+     298.68,
+     300.26,
+     "set the filter to date."
+    ]
+   ]
+  },
+  {
+   "i": 46,
+   "t": 301.26,
+   "fin": 305.26,
+   "sous": [
+    [
+     300.94,
+     305.26,
+     "Let me require it with a default date of November 3rd."
+    ]
+   ]
+  },
+  {
+   "i": 47,
+   "t": 308.38,
+   "fin": 315.88,
+   "sous": [
+    [
+     308.38,
+     308.54,
+     "First,"
+    ],
+    [
+     309.16,
+     315.88,
+     "I now have to put the optionality brackets around the first condition and the word end."
+    ]
+   ]
+  },
+  {
+   "i": 48,
+   "t": 316.62,
+   "fin": 326.76,
+   "sous": [
+    [
+     316.62,
+     326.76,
+     "That's because the where clause should still be in the query when there is no value in the plan filter because I have another filter for the date."
+    ]
+   ]
+  },
+  {
+   "i": 49,
+   "t": 327.4,
+   "fin": 333.46,
+   "sous": [
+    [
+     327.4,
+     329.94,
+     "But even then, I select a value,"
+    ],
+    [
+     330.2,
+     333.46,
+     "I run my date filter and I get nothing."
+    ]
+   ]
+  },
+  {
+   "i": 50,
+   "t": 334.8,
+   "fin": 335.36,
+   "sous": [
+    [
+     334.8,
+     335.36,
+     "Why is that?"
+    ]
+   ]
+  },
+  {
+   "i": 51,
+   "t": 336.58,
+   "fin": 339.8,
+   "sous": [
+    [
+     336.58,
+     339.8,
+     "Still the same reason. It just substitutes values."
+    ]
+   ]
+  },
+  {
+   "i": 52,
+   "t": 340.9,
+   "fin": 347.42,
+   "sous": [
+    [
+     340.9,
+     342.18,
+     "The value is a date."
+    ],
+    [
+     342.66,
+     345.28,
+     "The values in a table are timestamps."
+    ],
+    [
+     345.68,
+     347.42,
+     "So of course there is no strict equality."
+    ]
+   ]
+  },
+  {
+   "i": 53,
+   "t": 348.42,
+   "fin": 359.32,
+   "sous": [
+    [
+     348.18,
+     351.64,
+     "If I just want to select records for a specific date,"
+    ],
+    [
+     351.82,
+     359.32,
+     "I can cast the created at field to a date and compare that to the date passed in the filter."
+    ]
+   ]
+  },
+  {
+   "i": 54,
+   "t": 360.82,
+   "fin": 363.84,
+   "sous": [
+    [
+     360.82,
+     363.84,
+     "There you go. All the records on that date."
+    ]
+   ]
+  },
+  {
+   "i": 55,
+   "t": 364.66,
+   "fin": 373.2,
+   "sous": [
+    [
+     364.66,
+     369.28,
+     "Note how I used a specific date for a default,"
+    ],
+    [
+     369.76,
+     373.2,
+     "not a dynamic say whatever day is today."
+    ]
+   ]
+  },
+  {
+   "i": 56,
+   "t": 374.2,
+   "fin": 378.62,
+   "sous": [
+    [
+     374.12,
+     378.62,
+     "There is a way to pass today's date as default for date filters."
+    ]
+   ]
+  },
+  {
+   "i": 57,
+   "t": 379.4,
+   "fin": 381.9,
+   "sous": [
+    [
+     379.4,
+     381.9,
+     "But check out our docs to learn more about that."
+    ]
+   ]
+  },
+  {
+   "i": 58,
+   "t": 382.76,
+   "fin": 385.4,
+   "sous": [
+    [
+     382.76,
+     383.82,
+     "But we'll stop here."
+    ],
+    [
+     384.68,
+     385.4,
+     "And let's summarize."
+    ]
+   ]
+  },
+  {
+   "i": 59,
+   "t": 387.06,
+   "fin": 393.08,
+   "sous": [
+    [
+     387.06,
+     393.08,
+     "Basic SQL variables can be used in queries whenever you can't map a filter to a real database column."
+    ]
+   ]
+  },
+  {
+   "i": 60,
+   "t": 394.16,
+   "fin": 400.84,
+   "sous": [
+    [
+     394.16,
+     399.32,
+     "To add a parameter, add it in double curly brackets into the query and select text,"
+    ],
+    [
+     399.52,
+     400.84,
+     "date or number type."
+    ]
+   ]
+  },
+  {
+   "i": 61,
+   "t": 401.6,
+   "fin": 408.48,
+   "sous": [
+    [
+     401.6,
+     405.16,
+     "SQL parameters work by plain query substitution,"
+    ],
+    [
+     405.86,
+     408.48,
+     "just replacing the placeholder with filter values."
+    ]
+   ]
+  },
+  {
+   "i": 62,
+   "t": 409.56,
+   "fin": 417.84,
+   "sous": [
+    [
+     409.56,
+     417.84,
+     "You can set the filters required in settings and you can set filter to optional by using special syntax surrounding your filter with double square brackets."
+    ]
+   ]
+  },
+  {
+   "i": 63,
+   "t": 418.62,
+   "fin": 425.44,
+   "sous": [
+    [
+     418.62,
+     425.44,
+     "Keep in mind that SQL has to be valid both when the parameter is substituted and when the entire clause in square brackets is removed."
+    ]
+   ]
+  },
+  {
+   "i": 64,
+   "t": 426.28,
+   "fin": 432.02,
+   "sous": [
+    [
+     426.28,
+     432.02,
+     "Check out our docs and tutorials in the description for more information and thanks for watching."
+    ]
+   ]
+  }
+ ],
+ "phrases_note": {
+  "supprimer_ou_adapter": [
+   {
+    "i": 64,
+    "t": 426.3,
+    "fin": 432.0,
+    "texte": "Check out our docs and tutorials in the description for more information and thanks for watching.",
+    "raison": "renvoi aux tutoriels/docs « dans la description » + remerciement : à supprimer ou remplacer par une formule neutre (« Merci d'avoir regardé »)"
+   },
+   {
+    "i": 3,
+    "t": 25.9,
+    "fin": 29.7,
+    "texte": "Check out the in-depth tutorial on field filters if you're not familiar with them.",
+    "raison": "renvoi vers un autre tutoriel (pas « en description ») : à garder reformulé ou supprimer"
+   },
+   {
+    "i": 17,
+    "t": 133.7,
+    "fin": 135.8,
+    "texte": "Check out the dashboard filter tutorial for more.",
+    "raison": "renvoi vers un autre tutoriel : idem"
+   },
+   {
+    "i": 57,
+    "t": 379.4,
+    "fin": 381.9,
+    "texte": "But check out our docs to learn more about that.",
+    "raison": "renvoi vers la doc (la page de doc metabase.com s'affiche à l'écran 379.9-383.3) : adapter"
+   }
+  ],
+  "aucune_invitation_abonnement_ni_pouce_ni_nouvelle_version": true,
+  "erreurs_whisper_a_relire_dans_transcription_en.json": {
+   "46.1-48.6": "« Every freighter on why it's needed » : probablement « First, a refresher on why it's needed » / « Let's first look at why it's needed » (incertain)",
+   "82.2-90.3": "« a plan per am » = plan_param (nom de la variable) ; « type plan equals, then double curly brackets, name of the plans » = « name of the variable »",
+   "97.3-107.6": "« four types of variables, text, data, number » = texte, date, nombre + Field Filter ; « data » = « date »",
+   "196.4-202.6": "« plans equal nothing » = « plan equals nothing » ; « effectively plans equal nothing » → `where plan =`",
+   "232.2-236.0": "« check require a value » = décocher « Always require a value » (voir actions 233.8)",
+   "293.7-300.3": "« I can write and create it at equals new filter » = « and created_at = {{created}} » (nouvelle variable « created »), « set the filter to date » = type Date",
+   "300.9-305.3": "« Let me require it with a default date of November 3rd »",
+   "308.4-315.9": "« First, I now have to put the optionality brackets around the first condition and the word end » = « and » (le mot AND)",
+   "359.3": "« created at field to a date » = cast(created_at as date)",
+   "toute_la_transcription": "« MetaBase » déjà remplacé par « Metabase » dans transcription_en.json"
+  },
+  "pauses_de_voix_significatives": [
+   [
+    12.14,
+    12.94
+   ],
+   [
+    18.54,
+    19.6
+   ],
+   [
+    29.7,
+    30.4
+   ],
+   [
+    42.2,
+    43.0
+   ],
+   [
+    44.8,
+    46.1
+   ],
+   [
+    48.6,
+    49.3
+   ],
+   [
+    67.6,
+    68.9
+   ],
+   [
+    75.9,
+    76.8
+   ],
+   [
+    77.6,
+    78.3
+   ],
+   [
+    96.5,
+    97.3
+   ],
+   [
+    107.6,
+    108.7
+   ],
+   [
+    120.1,
+    120.5
+   ],
+   [
+    122.3,
+    124.3
+   ],
+   [
+    135.8,
+    137.3
+   ],
+   [
+    140.9,
+    142.2
+   ],
+   [
+    147.3,
+    148.1
+   ],
+   [
+    164.7,
+    168.0
+   ],
+   [
+    172.8,
+    174.7
+   ],
+   [
+    179.8,
+    180.7
+   ],
+   [
+    195.7,
+    196.4
+   ],
+   [
+    202.6,
+    204.2
+   ],
+   [
+    214.2,
+    215.5
+   ],
+   [
+    219.4,
+    220.8
+   ],
+   [
+    224.7,
+    226.2
+   ],
+   [
+    230.8,
+    232.2
+   ],
+   [
+    236.0,
+    236.6
+   ],
+   [
+    241.2,
+    242.0
+   ],
+   [
+    254.2,
+    255.0
+   ],
+   [
+    262.5,
+    263.5
+   ],
+   [
+    268.0,
+    269.2
+   ],
+   [
+    282.8,
+    283.6
+   ],
+   [
+    289.6,
+    290.2
+   ],
+   [
+    305.3,
+    308.4
+   ],
+   [
+    333.5,
+    334.8
+   ],
+   [
+    361.8,
+    362.2
+   ],
+   [
+    366,
+    371
+   ],
+   [
+    373.2,
+    374.1
+   ],
+   [
+    381.9,
+    382.8
+   ],
+   [
+    385.4,
+    387.1
+   ]
+  ]
+ },
+ "centres": [
+  [
+   258,
+   272
+  ],
+  [
+   397,
+   275
+  ],
+  [
+   1919,
+   696
+  ],
+  [
+   227,
+   109
+  ],
+  [
+   294,
+   130
+  ],
+  [
+   293,
+   266
+  ]
+ ],
+ "centres_fenetre_note": "(x-198)/1524, (y-119)/842 ; points fixes en px image 1920x1080 non zoomée (p' = s·(p-P)+P). Le point fixe du zoom 3 (1919,696) est au bord droit de l'ÉCRAN (hors fenêtre : x > 1722) : v=1.13.",
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    50.05,
+    50.55
+   ],
+   "sortie": [
+    63.93,
+    64.7
+   ],
+   "facteur": 2.3,
+   "point_fixe_px": [
+    258,
+    272
+   ],
+   "phases": [
+    {
+     "de": 50.55,
+     "a": 63.93,
+     "facteur": 2.3,
+     "point_fixe_px": [
+      258,
+      272
+     ],
+     "contenu": "éditeur SQL de la question enregistrée « Weekly Count of Accounts by Plan » (titre, « Sample Database », 9 lignes de SQL) ; lignes 1-9 lisibles, en-têtes de résultat PLAN / CREATED WEEK / COUNT(*) en bas"
+    }
+   ],
+   "phrase": "55.1-67.6 (« Metabase doesn't parse your SQL… »)",
+   "courbe": "entrée : ease-out ≈0,5 s (50,07→50,55) ; mesuré s=1,04 / 1,22 / 1,44 / 1,63 / 1,79 / 1,93 / 2,04 / 2,11 / 2,17 / 2,22 / 2,25 / 2,27 / 2,28 à 30 i/s ; point fixe constant (258,272)",
+   "note_sortie": "sortie ease-out ≈0,75 s (63,93→64,7) ; une image perdue/floue vers 63,97-64,07 ; le point fixe GLISSE pendant la sortie : (340,493) à 64,1 → (363,560) à 64,3 → (371,593) à 64,5 (le recul n'est pas centré sur (258,272))"
+  },
+  {
+   "i": 1,
+   "entree": [
+    82.35,
+    82.75
+   ],
+   "sortie": [
+    91.35,
+    91.7
+   ],
+   "facteur": 1.395,
+   "point_fixe_px": [
+    397,
+    275
+   ],
+   "phases": [
+    {
+     "de": 82.75,
+     "a": 91.35,
+     "facteur": 1.395,
+     "point_fixe_px": [
+      397,
+      275
+     ],
+     "contenu": "éditeur SQL de « Accounts by plan » (4 lignes) pendant la frappe de `where plan = {{plan_param}}` ; la zone de saisie + curseur texte reste en vue"
+    }
+   ],
+   "phrase": "« I'm going to add a where clause… » 82.2-90.3",
+   "courbe": "entrée : 1,0→1,19→1,32→1,37→1,39 (≈0,4 s, ease-out) ; sortie 1,38→1,21→1,08→1,03→1,0 (≈0,3 s)"
+  },
+  {
+   "i": 2,
+   "entree": [
+    100.55,
+    100.95
+   ],
+   "sortie": [
+    106.65,
+    107.0
+   ],
+   "facteur": 1.9,
+   "point_fixe_px": [
+    1919,
+    696
+   ],
+   "phases": [
+    {
+     "de": 100.95,
+     "a": 106.65,
+     "facteur": 1.9,
+     "point_fixe_px": [
+      1919,
+      696
+     ],
+     "contenu": "panneau « Variables » à droite : liste déroulante « Variable type » ouverte (Text / Number / Date / Field Filter), « Input box », « Default filter widget value »"
+    }
+   ],
+   "phrase": "« There are four types of variables… » 97.3-107.6",
+   "courbe": "entrée quasi LINÉAIRE ≈0,35 s : 1,0→1,2→1,5→1,8→1,9 (pas 0,1 s) ; sortie linéaire 1,9→1,7→1,4→1,1→1,0 (0,35 s)",
+   "note": "point fixe au bord droit de l'écran : le panneau de droite reste cadré"
+  },
+  {
+   "i": 3,
+   "entree": [
+    115.85,
+    116.5
+   ],
+   "sortie": [
+    121.15,
+    121.8
+   ],
+   "facteur": 1.912,
+   "point_fixe_px": [
+    227,
+    109
+   ],
+   "phases": [
+    {
+     "de": 116.5,
+     "a": 121.15,
+     "facteur": 1.912,
+     "point_fixe_px": [
+      227,
+      109
+     ],
+     "contenu": "coin haut-gauche de la fenêtre : barre « ☰ Started from Accounts by plan », « New question », « Sample Database » + widget « T Plan Param », début du code `SELECT * FROM accounts where plan = {{plan_param}}`"
+    }
+   ],
+   "phrase": "« …my specific example in the real world would be better served by a field filter… » 108.7-122.3",
+   "courbe": "entrée linéaire ≈0,65 s (1,09→1,23→1,36→1,5→1,64→1,77→1,91, pas 0,1 s) ; sortie linéaire ≈0,65 s (1,82→1,68→1,55→1,41→1,27→1,14→1,0)"
+  },
+  {
+   "i": 4,
+   "entree": [
+    271.45,
+    271.95
+   ],
+   "sortie": [
+    276.15,
+    276.65
+   ],
+   "facteur": 1.813,
+   "point_fixe_px": [
+    294,
+    130
+   ],
+   "phases": [
+    {
+     "de": 271.95,
+     "a": 276.15,
+     "facteur": 1.813,
+     "point_fixe_px": [
+      294,
+      130
+     ],
+     "contenu": "éditeur SQL, ligne 5 : déplacement des crochets `[[ ]]` autour de `{{plan_param}}` seul (mauvais exemple), en haut-gauche ; la bulle face cam reste fixe dans le coin bas-droit de l'écran"
+    }
+   ],
+   "phrase": "« If I just put the brackets around the filter itself, it won't work… » 269.2-282.8",
+   "courbe": "entrée 1,0→1,08→1,45→1,68→1,77→1,80→1,81 (≈0,45 s) ; sortie 1,81→1,67→1,33→1,12→1,03→1,01 (≈0,4 s)"
+  },
+  {
+   "i": 5,
+   "entree": [
+    355.55,
+    356.05
+   ],
+   "sortie": [
+    357.75,
+    358.25
+   ],
+   "facteur": 1.815,
+   "point_fixe_px": [
+    293,
+    266
+   ],
+   "phases": [
+    {
+     "de": 356.05,
+     "a": 357.75,
+     "facteur": 1.815,
+     "point_fixe_px": [
+      293,
+      266
+     ],
+     "contenu": "éditeur SQL, ligne 6 : frappe de `cast(created_at as date)` (autocomplétion `date`)"
+    }
+   ],
+   "phrase": "« I can cast the created at field to a date… » 348.2-359.3",
+   "courbe": "entrée 1,0→1,2→1,54→1,72→1,79→1,81 (≈0,45 s) ; sortie 1,61→1,28→1,10→1,03→1,0 (≈0,4 s) ; mesure impossible 356,1-357,7 (texte en cours de frappe) mais le point fixe est constant d'après les images dézoomées (échelle 1,81 relevée à 356,0 / 356,5 / 357,0 / 357,5)"
+  }
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom, fenetre_ref [0,0,1920,948] FAUX (face cam plein cadre + fond gris : il n'a rien suivi). Remesure : SIFT image par image à 10 i/s sur 46-424 s (référence = image 154 s hors zoom, bulle face cam masquée), puis à 30 i/s sur les transitions du zoom 0 (réf. 65,5 s) : 6 zooms, tous avec UN SEUL palier, point fixe constant, aucun panoramique (sauf la sortie du zoom 0). Aucun zoom dans les 48 premières secondes, ni après 358,2 (le reste = face cam plein cadre ou page de doc). Facteurs : ×2,30 / ×1,395 / ×1,90 / ×1,912 / ×1,813 / ×1,815 (écart-type < 0,004 sur chaque palier). Les zooms 2 et 3 ont une entrée LINÉAIRE (pas de 0,1 s) ; les autres une entrée ease-out. Entre 49,9 et 64,5 s la fenêtre n'est pas 'au repos' : elle est zoomée ×2,3 sur l'éditeur.",
+ "fondus_note": "Aucun fondu enchaîné. Transitions : coupes franches ou animations de bulle (voir hors_metabase.transitions).",
+ "fenetre_note": "Mesurée sur image hors zoom (2:34, 154 s) : bord gauche x=198 (rupture 197→198), bord droit x=1722 (1716-1722 ombre), haut y=119, bas y≈961 (le contenu Metabase continue sous le bord bas et est coupé net à y=961). Largeur 1524, hauteur visible 842, rapport 1,81. Coins hauts légèrement arrondis, ombre portée diffuse. Barre du haut de Metabase : de y=119 à ≈175 (≈56 px, hamburger/logo/Recherche/Nouveau centrés à y=147), pas de ligne de séparation ; ligne de séparation sous l'en-tête de la question à y=244. Hauteur de ligne du tableau 39 px, bouton « New » 38 px de haut. Fenêtre IDENTIQUE du début à la fin des phases écran (aucune dérive). Fenêtre de la fin-de-bulle : coin bas-droit masqué par la bulle face cam (x 1579-1912, y 727-1062).",
+ "fond": "#f2f7fa à #ecf4f9 (très pâle, quasi uni, léger dégradé ; pixel (5,5) = RGB(236,245,250)) ; ombre portée sous la fenêtre",
+ "barre_haut_px": 56,
+ "echelle_interface": {
+  "barre_px_image": 56,
+  "barre_px_css": 52,
+  "px_image_par_px_css": 1.08,
+  "viewport_css_conseille": [
+   1411,
+   780
+  ],
+  "controle": "ligne de tableau 39 px / 36 px CSS = 1,083 ; bouton « New » 38 px / 36 = 1,06 ; barre 56/52 = 1,077",
+  "note": "interface rendue à échelle faible (≈1,08 px image par px CSS) : texte minuscule hors zoom, d'où les zooms ×1,4 à ×2,3. Viewport 1600×900 du config.json de départ → à régler à ≈1411×780 (même rapport 1,81), fenetre_largeur=1524"
+ },
+ "changements_ecran_note": {
+  "0.0-48.25": "face cam plein cadre (+ aperçus flottants et textes, voir hors_metabase) ; PAS de fenêtre Metabase au repos",
+  "48.25-48.75": "face cam plein cadre rétrécit en grand rectangle arrondi (≈ x 245-1310 sur 1920, centré) puis la fenêtre « Weekly Count of Accounts by Plan » apparaît derrière (48,5 : fenêtre à gauche à demi visible, 48,75 : fenêtre complète + grande bulle x≈1030-1850 y≈385-1060)",
+  "49.25": "bulle arrivée dans le coin bas-droit (petite)",
+  "50.05-64.7": "zoom ×2,3 sur l'éditeur (zoom 0)",
+  "67.4-68.9": "la bulle face cam grossit (≈68,0 : rectangle central), 68,6-68,9 face cam plein cadre ; coupe franche vers le plein cadre à 68,8",
+  "76.0-77.6": "fin du plein cadre : 76,25 face cam plein cadre sans overlay ; 76,4 coupe vers la fenêtre « Accounts by plan » avec GRANDE bulle (x≈1700→ rectangle 1100-1830 y≈520-900) qui se réduit par paliers jusqu'au coin bas-droit (76,5 grande / 76,75 moyenne / 77,0 / 77,25 / 77,5 petite ; finale à 77,6)",
+  "379.9-383.3": "page de documentation metabase.com plein cadre dans la fenêtre (diaporama incliné/zoom arrière lent)",
+  "383.25-384.8": "la bulle grossit (383,25 petit → 384,0 moyen → 384,5 grand rectangle → 384,8 plein cadre)",
+  "430.6": "coupe franche : fond uni #ecf5fa (430,6-431,2 vide) puis logo Metabase en points qui s'anime (431,2-434,4)"
+ },
+ "saisies_sql": {
+  "_note": "TOUT est tapé caractère par caractère (≈6-7 car./s) dans l'éditeur Metabase (autocomplétion visible, accolades auto-fermantes) ; sauf requêtes déjà présentes au départ.",
+  "R0_deja_present_48_75": {
+   "question": "Weekly Count of Accounts by Plan",
+   "db": "Sample Database",
+   "sql": "SELECT\n  plan,\n  date_trunc ('week', created_at) AS created_week,\n  count(*)\nFROM\n  accounts\nGROUP BY\n  plan,\n  created_week;",
+   "visible": "48,75-67,4 (zoom ×2,3 50,55-63,93)",
+   "resultat": "colonnes PLAN, CREATED WEEK, COUNT(*) ; lignes Basic / September 13, 2020, 12:00 AM / 3 ; September 20 / 3 ; September 27 / 3 ; October 4 / 4 ; October 11 / 3 ; October 18 / 3 ; October 25 / 3 ; November 1 / 7 ; November 8 / 3 …",
+   "note": "espace entre date_trunc et la parenthèse ; point-virgule final ; 2 espaces d'indentation sous SELECT/FROM/GROUP BY"
+  },
+  "R1_deja_present_76_5": {
+   "question": "Accounts by plan (collection Our analytics)",
+   "db": "Sample Database",
+   "sql": "SELECT\n  *\nFROM\n  accounts\n",
+   "note": "5 lignes dont la 5ᵉ vide ; mots-clés en majuscules, accounts indenté de 2 espaces"
+  },
+  "R1b_apercu_flottant_1": {
+   "sql": "select\n  date_trunc('month',created_at) as created_month,\n  plan,\n  count(*)\nfrom accounts\nwhere plan = {{Plan}}\ngroup by created_month, plan\n",
+   "visible": "11,0-13,9",
+   "note": "capture réduite, texte lisible à ±; peu important (décor de face cam)"
+  },
+  "R1c_apercu_flottant_2": {
+   "sql": "select 'Leads' as stage, \"count\" as ct from {{#116-leads}}\nUNION\nselect 'Contacted' as stage, \"count\" as ct from {{#117-contacted}}\nUNION\nselect 'Converted' as stage, \"adjusted\" as ct from {{#118-converted}}\nwhere stage = 'Leads'\norder by ct desc;",
+   "resultat": "STAGE/CT : Leads 18,760 ; Contacted 13,856 ; Converted 6,350",
+   "visible": "35,5-48,2 (décor, question « Lead funnel »)"
+  },
+  "R2_tape_82_1_a_90_4": {
+   "debut": 84.2,
+   "fin": 90.4,
+   "sql": "SELECT\n  *\nFROM\n  accounts\nwhere plan = {{plan_param}}",
+   "ajout": "ligne 5 : where plan = {{plan_param}}"
+  },
+  "R3_crochets_246_2_a_249_5": {
+   "debut": 247.2,
+   "fin": 249.5,
+   "sql": "SELECT\n  *\nFROM\n  accounts\n[[where plan = {{plan_param}}]]"
+  },
+  "R4_crochets_autour_du_filtre_272_a_276": {
+   "sql": "SELECT\n  *\nFROM\n  accounts\nwhere plan = [[{{plan_param}}]]",
+   "resultat": "erreur de syntaxe 42001-214 (voir action 277,0)",
+   "note": "MAUVAIS exemple volontaire"
+  },
+  "R5_retour_a_R3_284_a_287": {
+   "sql": "SELECT\n  *\nFROM\n  accounts\n[[where plan = {{plan_param}}]]"
+  },
+  "R6_deux_filtres_295_a_299": {
+   "sql": "SELECT\n  *\nFROM\n  accounts\n[[where plan = {{plan_param}}]] and\ncreated_at = {{created}}",
+   "note": "ligne 5 « [[where plan = {{plan_param}}]] and » et ligne 6 « created_at = {{created}} » (sans indentation)"
+  },
+  "R7_crochets_corriges_310_a_315": {
+   "sql": "SELECT\n  *\nFROM\n  accounts\nwhere [[plan = {{plan_param}} and]]\ncreated_at = {{created}}",
+   "note": "« where » reste hors crochets ; « and » DANS les crochets ; run 331,3 → No results car created_at (timestamp) = date"
+  },
+  "R8_FINALE_353_a_359": {
+   "sql": "SELECT\n  *\nFROM\n  accounts\nwhere [[plan = {{plan_param}} and]]\ncast(created_at as date) = {{created}}",
+   "resultat": "3 lignes (3 novembre 2024 : IDs 1,039 / 1,040 / 1,041, tous Basic) en 298 ms",
+   "note": "cast( au début de la ligne 6 (354-355), ` as date)` ajouté après created_at (356-359)"
+  }
+ },
+ "variables": {
+  "plan_param": {
+   "type": "Text",
+   "libelle_widget_initial": "Plan Param",
+   "libelle_widget_final": "Plan",
+   "widget": "d'abord « Input box » (saisie libre, valeur « Basic » tapée 143,6) puis « Dropdown list » (de 156,7) avec liste personnalisée Basic / Premium / Business (modale « Selectable values for Plan » → « Custom list » → « Done »)",
+   "valeur_par_defaut": "Basic (posée avec « Always require a value » activé 216,0 ; interrupteur éteint de nouveau 233,8 ; défaut « Basic » encore saisi dans le champ)",
+   "always_require": "allumé 216,0-233,8 (widget « Plan * », non effaçable) ; éteint ensuite et pour la suite"
+  },
+  "created": {
+   "type": "Date (changé de Text à Date à 301,9)",
+   "libelle_widget": "Created",
+   "widget": "sélecteur de date (champ texte + calendrier)",
+   "valeur_par_defaut": "November 3, 2024 (11/03/2024)",
+   "always_require": "allumé 306,4 (widget « Created * » = November 3, 2024)",
+   "note": "format de date du compte : MM/DD/YYYY ; le défaut est une date FIXE (pas dynamique)"
+  }
+ },
+ "hors_metabase": {
+  "face_cam_plein_cadre": [
+   {
+    "debut": 0.0,
+    "fin": 48.25
+   },
+   {
+    "debut": 68.8,
+    "fin": 76.4
+   },
+   {
+    "debut": 384.8,
+    "fin": 430.6
+   }
+  ],
+  "face_cam_description": "Plan fixe 16:9 plein cadre : femme aux cheveux longs châtain et casque audio noir, micro à condensateur noir/bleu au premier plan en bas centre, fond mur gris-vert uni (≈RGB 165-182, dégradé plus sombre en bas-droite). La personne bouge légèrement ; vidéo réelle (non recréable) → à TRAITER comme un média source : soit retirer, soit remplacer par fond uni #b6b6ad + carte titre.",
+  "bulle_face_cam": {
+   "debut": 49.25,
+   "fin": 383.25,
+   "description": "Bulle carrée aux coins très arrondis (rayon ≈ 55 px) x 1579-1912, y 727-1062 (≈333×335) dans le coin bas-droit, par-dessus la fenêtre ; FIXE pendant les zooms (au-dessus de la caméra) ; cache le bas-droit du panneau Variables et du tableau. Animations d'entrée 48,3-49,25 et de sortie 383,25-384,8, et re-réduction 76,4-77,6 (voir changements_ecran_note).",
+   "ne_pas_recreer": "face cam réelle : à supprimer au doublage ; la fenêtre reste visible sous la bulle"
+  },
+  "apercus_flottants": [
+   {
+    "i": 1,
+    "debut": 3.9,
+    "fin": 13.9,
+    "description": "Capture réduite d'une fenêtre Metabase (« Accounts by plan - SQL question », texte « This question is written in SQL. », widget « Plan ») dans un cadre blanc arrondi (rayon ≈ 60 px) qui glisse depuis le bord droit (x≈1720→1250), y≈130-650, ombre douce, par-dessus la face cam. Contenu animé : curseur, liste « Plan » (Search the list / Basic / Premium / Business / Update filter), courbe linéaire (pic à 4 / puis échelle 0-60 pour Basic), à 11,0 le code SQL (voir saisies_sql.R1b). Elle disparaît à ≈13,9.",
+    "a_recreer": "image fixe ou vidéo de la capture (≈ 10 s) ; non rejouable utilement"
+   },
+   {
+    "i": 2,
+    "debut": 34.8,
+    "fin": 48.2,
+    "description": "Capture réduite d'une fenêtre Metabase (question « Lead funnel » : « Started from Lead funnel », éditeur avec 3 SELECT + UNION + where, tableau STAGE/CT) dans un cadre blanc arrondi à droite (x≈1290-1920, y≈190-830), ombre douce. Le curseur se déplace (38 s : curseur texte dans l'éditeur ; surlignage de `{{#116-leads}}` ; 40-47 s curseur flèche en bas à droite).",
+    "a_recreer": "image fixe suffit"
+   }
+  ],
+  "textes_sur_face_cam": {
+   "police": "sans empattement type Open Sans / Noto Sans, gris moyen (≈ RGB 101,103,108 = #65676c) sur le fond gris-vert, semi-transparent ; monospace pour le code",
+   "ligne_1_champs": [
+    {
+     "texte": "Field filters",
+     "debut": 15.8,
+     "fin": 48.25,
+     "position": "haut gauche, x≈45-490, y≈15-90, 1 ligne, ≈54 px"
+    },
+    {
+     "texte": "Basic SQL\\nparameters",
+     "debut": 17.0,
+     "fin": 48.25,
+     "position": "haut droite, bloc x≈1413-1862 y≈19-184, 2 lignes alignées à droite, ≈60 px"
+    },
+    {
+     "texte": "Map to\\nDB columns",
+     "debut": 25.8,
+     "fin": 48.25,
+     "position": "sous « Field filters », x≈69-480 y≈190-250 (2 lignes, ≈42 px)"
+    }
+   ],
+   "ligne_2_val": [
+    {
+     "texte": "val={{placeholder}}",
+     "debut": 70.5,
+     "fin": 74.0,
+     "position": "haut gauche x≈39-750, y≈99 (centre), monospace ≈ 46 px ; `val=` gris (101,103,108), `{{placeholder}}` bleu (56,125,178 = #387db2)"
+    },
+    {
+     "texte": "val= 'filter value'",
+     "debut": 74.0,
+     "fin": 76.25,
+     "position": "idem, tout en gris"
+    }
+   ],
+   "resume_final": {
+    "debut": 387.5,
+    "fin": 430.6,
+    "description": "Diapo texte empilée à droite de la face cam, apparition instantanée (ou fondu très court) ligne après ligne, tout gris (100,101,110), alignée à gauche sauf le titre : « BASIC SQL PARAMETERS » (387,5 ; majuscules, 2 lignes, bloc x≈1350-1818 y≈15-165, ≈66 px, gras semi) ; « Don't map to a DB\\ncolumn » (390,3 ; x≈1272-1750, y≈285-350, ≈40 px) ; `val= {{placeholder}}` (395,4 ; monospace, x≈1278-1908, y≈465 ; `{{placeholder}}` en bleu #387db2) ; « Work by substitution » (403,0 ; x≈1272-1700, y≈573) ; « Optional clauses in [[...]] » (413,8 ; x≈1272-1900, y≈681). Tout reste jusqu'à 430,5."
+   },
+   "annotation_manuscrite": [
+    {
+     "texte": "*cat noises*",
+     "debut": 272.5,
+     "fin": 273.9,
+     "position": "x≈830-1090 y≈100-160, rotation ≈ -4°, gris (≈ #8a8d95), police manuscrite fine (Open Sans light italique)"
+    },
+    {
+     "texte": "*cat noises*",
+     "debut": 334.9,
+     "fin": 336.1,
+     "position": "idem"
+    },
+    {
+     "texte": "*cat noises*",
+     "debut": 408.4,
+     "fin": 409.1,
+     "position": "x≈100-370 y≈80-215, rotation ≈ -17°, en bas-gauche de l'image face cam (haut-gauche de la tuile)"
+    }
+   ],
+   "etiquette_correction": {
+    "texte": "Premium",
+    "debut": 162.9,
+    "fin": 164.0,
+    "description": "étiquette blanche arrondie, texte noir gras ≈ 46 px, sur la bulle face cam (x≈1090-1240 sur 1280, y≈590-625 de la vue 1280×720 → ≈ x1635-1860, y≈885-935 en 1920×1080) ; corrige « pro » en « Premium »"
+   }
+  },
+  "page_doc": {
+   "debut": 379.9,
+   "fin": 383.3,
+   "description": "Capture de la documentation en ligne metabase.com/docs : en-tête (logo « Metabase », Product / Features / Docs / Resources / Pricing, « Log in », bouton bleu « Get started »), navigation gauche (« Docs » / « Learn »), titre « Setting complex default values in the query », 2 blocs de code bleu foncé (`WHERE column = [[ {{ your_parameter }} -- ...` et un exemple `SELECT * FROM orders WHERE DATE(created_at) = [[ {{dateoffcreation}} -- CURRENT_DATE ]]`), texte explicatif, sommaire « On this page » à droite, titre suivant « Requiring a value for a filter widget ». Elle apparaît DANS la fenêtre (bulle face cam bas-droite conservée) avec un léger zoom arrière lent/incliné (échelle 0,94→0,87, rotation ≈ 1-2°) ; la bulle puis grossit.",
+   "a_recreer": "image de la page de doc (capture) ; non rejouable"
+  },
+  "carte_titre": "AUCUNE : la vidéo commence directement par la face cam",
+  "carte_fin": {
+   "debut": 430.6,
+   "fin": 434.4,
+   "description": "Fond uni #ecf5fa (236,245,250). 430,6-431,2 : vide. 431,2-434,4 : logo Metabase en matrice de points (≈ 166×200 px, centré ≈(960,539) ; bbox 877-1043 × 439-639) dont les points bleus (≈ #5387ae) s'allument/s'éteignent en boucle. AUCUN « Subscribe », aucun texte, aucun cadre.",
+   "a_recreer": "écran uni + animation de points (CSS)"
+  },
+  "transitions": "coupes franches sauf animations de bulle (voir changements_ecran_note)",
+  "voix_off_continue": "la voix off continue sur toute la vidéo (0,66 → 432,0) sauf pauses listées dans phrases_note"
+ },
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "face cam plein cadre à 0 s ; première vraie page Metabase : « Weekly Count of Accounts by Plan » (48,75) puis « Accounts by plan » (76,5)",
+  "description": "Metabase en ANGLAIS dans l'original (v ≈ 0.5x, interface à petite échelle), thème clair, fenêtre x198-1722 y119-961. Barre : ☰, logo, fil « Our analytics », Recherche, bouton bleu « + New », roue dentée. En-tête de question : titre, bouton « Explore results », ↗, favori, ⓘ, « … ». Éditeur SQL natif : « Sample Database », icônes à droite (🗎 fiche, 📖 data reference, {x} variables, {=} snippets, 👁 aperçu, ↻), gros bouton triangle bleu « Run », curseur éditeur/résultat séparé par une poignée. Pied : « Visualization », roue dentée, bascule tableau/graphique, « Showing first 2,000 rows », durée ms, icône de téléchargement."
+ },
+ "objets_existants": {
+  "bases": [
+   "Sample Database (ACCOUNTS, ANALYTIC_EVENTS, FEEDBACK, INVOICES, ORDERS, PEOPLE, PRODUCTS, REVIEWS ; ACCOUNTS 16 colonnes ≥ 2 000 lignes)"
+  ],
+  "collections": [
+   "Our analytics"
+  ],
+  "questions_enregistrees": [
+   {
+    "nom": "Weekly Count of Accounts by Plan",
+    "collection": "Our analytics",
+    "type": "SQL natif",
+    "sql": "voir saisies_sql.R0",
+    "utilisee": "48,75-67,4 (écran seul, sans modification)",
+    "traduire": "nom FR libre"
+   },
+   {
+    "nom": "Accounts by plan",
+    "collection": "Our analytics",
+    "type": "SQL natif",
+    "sql": "SELECT\\n  *\\nFROM\\n  accounts\\n",
+    "utilisee": "76,5-383 (point de départ de toute la démo ; on l'édite sans enregistrer : « Started from Accounts by plan »)"
+   },
+   {
+    "nom": "Lead funnel",
+    "utilisee": "seulement dans l'aperçu flottant 2 (35-48 s) : INUTILE à recréer"
+   },
+   {
+    "nom": "Accounts by plan - SQL question",
+    "utilisee": "seulement dans l'aperçu flottant 1 (4-14 s) : INUTILE à recréer"
+   }
+  ],
+  "tableaux_de_bord": [],
+  "variables": "aucune au départ",
+  "remarque": "toutes les actions des 5-6 min d'écran se font dans UNE question ad hoc issue de « Accounts by plan » ; RIEN n'est enregistré (pas de Save). Aucun tableau de bord."
+ },
+ "notes_version": [
+  "Original ≈ Metabase 0.5x (interface en anglais) ; le tutoriel date de ≈ Metabase 50-53 ; la barre latérale Variables 0.65 a la même structure : onglets SETTINGS/HELP, Variable name, Variable type (Text/Number/Date/Field Filter), Filter widget label, « How should users filter on this variable? » (Dropdown list / Search box / Input box) avec lien « Edit », Default filter widget value, « Always require a value » — à CONFIRMER en capture 0.65 (risque : libellés FR « Type de variable », « Libellé du widget de filtre », « Valeur par défaut du widget », « Toujours exiger une valeur »).",
+  "Fenêtre modale « Selectable values for Plan » (« Where values should come from » : « From another model or question » / « Custom list ») : à vérifier en 0.65 (la liste personnalisée est probablement identique ; dans les versions récentes le type « Text » peut proposer d'autres sources de valeurs).",
+  "Le widget « Dropdown list » affiche un bouton « Update filter »/« Add filter » (« Set to default » si requis) : libellés à relever en 0.65.",
+  "Sélecteur de date par défaut : champ texte + calendrier (« Add a time », « Set to default ») ; format du compte MM/DD/YYYY : en français, le format devient JJ/MM/AAAA (03/11/2024) : la date par défaut doit être saisie dans le format FR.",
+  "Données : les lignes ACCOUNTS ont des dates de création jusqu'à Oct 2021 d'après la fiche CREATED_AT, MAIS le résultat à 363 s montre 3 comptes « November 3, 2024 » (IDs 1,039-1,041) : la Sample Database de l'époque est décalée dans le temps ; en 0.65 il faut VÉRIFIER qu'il existe une date avec peu de lignes Basic/Premium (et adapter la date par défaut en conséquence). Voir doutes.",
+  "L'icône « Data reference » (livre) et la fiche de colonne CREATED_AT (« Creation timestamp », Timezone GMT, Earliest/Latest date) existent en 0.65 sous forme similaire, à vérifier.",
+  "Le message d'erreur « Cannot run the query: missing required parameters: #{'plan_param'} » est probablement identique (traduit en FR ?) ; l'erreur H2 « Syntax error in SQL statement … expected 'ALL (, ANY (, SOME (' » est une erreur de la base et reste en ANGLAIS.",
+  "Whisper : « plans equal nothing » etc. : voir phrases_note."
+ ],
+ "scenes_proposees": [
+  {
+   "nom": "intro_face_cam",
+   "debut": 0.0,
+   "fin": 48.25,
+   "contenu": "face cam + aperçus flottants + textes (hors Metabase, à monter/recréer ou remplacer par fond uni + textes HTML) ; voix phrases 0-5",
+   "etat_depart": "rien",
+   "etat_fin": "rien"
+  },
+  {
+   "nom": "requete_exemple_weekly",
+   "debut": 48.25,
+   "fin": 68.8,
+   "contenu": "question enregistrée « Weekly Count of Accounts by Plan » (R0), zoom ×2,3 50-64 : sélection de accounts / plan, / count(*)",
+   "etat_depart": "question enregistrée à recréer",
+   "etat_fin": "idem"
+  },
+  {
+   "nom": "val_placeholder",
+   "debut": 68.8,
+   "fin": 76.4,
+   "contenu": "face cam + texte `val={{placeholder}}` puis `val= 'filter value'`",
+   "etat_depart": "-",
+   "etat_fin": "-"
+  },
+  {
+   "nom": "ajout_variable_plan_param",
+   "debut": 76.4,
+   "fin": 97.5,
+   "contenu": "« Accounts by plan » : saisie de `where plan = {{plan_param}}` (84,2-90,4), barre latérale Variables s'ouvre (91,4), clic widget (93), liste Variable type (96) ; zoom 1",
+   "etat_depart": "Accounts by plan",
+   "etat_fin": "Variables ouverte, liste Variable type ouverte"
+  },
+  {
+   "nom": "types_et_widget_texte",
+   "debut": 97.5,
+   "fin": 150.0,
+   "contenu": "4 types, choix Text, étiquette « Plan », saisie « Basic », run ; zooms 2 et 3",
+   "etat_depart": "liste de types",
+   "etat_fin": "résultats filtrés Basic"
+  },
+  {
+   "nom": "liste_deroulante",
+   "debut": 150.0,
+   "fin": 179.8,
+   "contenu": "widget vidé, Dropdown list, Edit, modale liste personnalisée, widget Premium, run, vider, run → erreur",
+   "etat_depart": "-",
+   "etat_fin": "erreur missing required parameters"
+  },
+  {
+   "nom": "valeur_requise",
+   "debut": 179.8,
+   "fin": 233.0,
+   "contenu": "Always require a value, valeur par défaut Basic, run",
+   "etat_depart": "erreur",
+   "etat_fin": "résultats Basic"
+  },
+  {
+   "nom": "filtre_optionnel_crochets",
+   "debut": 233.0,
+   "fin": 290.0,
+   "contenu": "interrupteur éteint, `[[where …]]`, vider le widget, run (tout le tableau), mauvais exemple avec crochets autour du filtre (zoom 4), erreur de syntaxe, retour à R3",
+   "etat_depart": "-",
+   "etat_fin": "R3"
+  },
+  {
+   "nom": "second_filtre_date",
+   "debut": 290.0,
+   "fin": 340.0,
+   "contenu": "`and created_at = {{created}}`, type Date, défaut 3 novembre, déplacement des crochets, run → No results",
+   "etat_depart": "R3",
+   "etat_fin": "R7, No results"
+  },
+  {
+   "nom": "cast_date",
+   "debut": 340.0,
+   "fin": 380.0,
+   "contenu": "data reference ACCOUNTS/CREATED_AT, cast(created_at as date), run → 3 lignes ; zoom 5 ; défaut Date fixe",
+   "etat_depart": "R7",
+   "etat_fin": "R8, 3 lignes"
+  },
+  {
+   "nom": "outro",
+   "debut": 380.0,
+   "fin": 434.4,
+   "contenu": "page de doc (379,9-383,3), face cam + diapo de résumé, logo de fin",
+   "etat_depart": "-",
+   "etat_fin": "-"
+  }
+ ],
+ "mesure": {
+  "methode": "planches 2 s (décalées d'≈ +1 s : le filtre fps arrondit ; instants des planches corrigés) puis feuilles dézoomées : chaque image est recalée dans le repère de l'image de repos par SIFT (cv2.estimateAffinePartial2D, réf. 154 s, bulle masquée) à 1-4 i/s et rognée sur l'éditeur / la fenêtre, pour lire les saisies caractère par caractère à ±0,25 s ; zooms par SIFT à 10 i/s (46-424 s) et 30 i/s sur le zoom 0 ; fenêtre au repos mesurée sur image 154 s.",
+  "precision": "actions ±0,25-0,5 s ; clics du panneau latéral ±0,5 s ; saisies ±0,25 s ; zooms ±0,05 s ; textes sur face cam ±0,5 s (planche 1 s), « cat noises » ±0,25 s",
+  "doutes": [
+   "Instants de clic mal distingués de l'arrivée du curseur entre 96 et 140 s (liste de types ouverte 44 s) : à relever à 4 i/s au moment de la reproduction.",
+   "Date par défaut « November 3, 2024 » : dépend des données de la Sample Database ; le jeu actuel peut ne pas avoir 3 comptes ce jour-là (voir notes_version).",
+   "Transcription Whisper : plusieurs mots faux (voir phrases_note) ; la voix originale prononce « date » pour « data » etc.",
+   "Le texte « Premium » incrusté (162,9-164,0) corrige « pro » : le texte FR devra dire « Premium » (ou « Pro ») de façon cohérente avec la liste Basic / Premium / Business.",
+   "L'autrice édite la même requête à plusieurs reprises (retour à R3 en 287, déplacement des crochets 310-315) : le moteur devra rejouer ces corrections ou les remplacer par des saisies équivalentes de même durée.",
+   "Zoom 2 (point fixe hors fenêtre (1919,696)) à reconvertir avec soin si la largeur de fenêtre change.",
+   "Les aperçus flottants (4-14, 35-48) et la page de doc (380-383) ne sont pas Metabase rejouable : décors à monter."
+  ]
+ }
+}

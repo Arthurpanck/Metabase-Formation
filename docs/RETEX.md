@@ -1616,3 +1616,53 @@ ElevenLabs : 60 répliques en une prise, aucune régénération ; 4 429 caractè
 
 ### Reste imparfait
 Pas de bulle face cam ; curseur flèche (et non I-beam) dans l'éditeur, accolades de `{{date_filter}}` non surlignées à 298 s ; « WHERE » lu à l'anglaise (« ouère ») ; libellés de widgets « Category Filter » / « Date Filter » générés en anglais par Metabase ; brève page « On fait de la science… » et bulle d'URL courte vers 359-360 s ; voile « Ctrl + enter » une fraction de seconde après chaque filtre de la première question ; données 2025-2028 ; boutons Metabot masqués (absents de l'original).
+## 42. « SQL parameters and filters » (042, 7 min 14) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Paramètres et filtres SQL - FR (doublage Clémence).mp4`, 434,4 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), nouvelle image du miroir (glossaire `i18n/metabase-v0.65.6.2/`).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel en description (ni d'autres tutoriels : 25,9 / 133,7 / 379,4 supprimés), ni de pouce, ni de nouvelle version (« currently at least » omis) ; fin réduite à « Merci de votre attention. » ; les **incrustations et schémas** de l'original (textes sur la face cam, aperçus flottants, substitution `val={{placeholder}}`, diapo de résumé, logo de points) sont **recréés en motion design** (`anim/anim.html`), vérifié par le QA sur la transcription `medium`.
+
+L'original : face cam plein cadre avec incrustations (0-48,25 ; 68,8-76,4 ; 384,8-430,6), puis 5 min 10 de démo continue dans l'éditeur SQL (bulle face cam) : variable texte, liste personnalisée, valeur exigée, crochets `[[ ]]` (bon et mauvais exemple), variable date, `cast(created_at as date)`.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 07:43 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, vérification de `main` (pas de doublon 042), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 1 min | 0:01 |
+| Analyse : planches, transcription, `detecter_zooms` (0 zoom, fenêtre fausse) → 6 zooms remesurés par SIFT, 65 phrases, 108 actions à 4 i/s, requêtes SQL exactes, réglages des variables, passages hors Metabase décrits | **Analyse** (Sonnet 5.5, `medium`) | 19 min 39 | 0:21 |
+| En parallèle : image Metabase (quota du miroir dépassé, nouvel essai 1 min plus tard), configuration FR, glossaire 0.65.6.2, exploration de l'éditeur SQL 0.65, base PostgreSQL (8 tables recopiées) et 2 questions SQL | principal | ~20 min | — |
+| Animation HTML (face cam → motion design FR, captures réelles de Metabase pour les aperçus), 2 TERMINÉ `--debug` + 2 courtes prises réelles | **Scénario par scène** (Opus 5.5, `xhigh`) | 36 min 35 (en parallèle du scénario Metabase) | — |
+| Scénario Metabase 48-385 s : 6 explorations, 12 essais `--debug` (bouton « Actualiser » / « Obtenir une réponse », Échap qui fermait la fenêtre des valeurs, format de date), TERMINÉ | principal | ~27 min | 0:48 |
+| Essai complet `--debug --explore` avec l'animation, `contexte_ecran.py` | principal | 3 min | 0:51 |
+| Traduction voyante : 82 répliques + 106 sous-titres, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 35 | 0:57 |
+| En parallèle : prise 1 (7 min 42, retard max 27 s rattrapé par les ancres) | principal | — | — |
+| Voix : test sur la réplique 1, 81 autres en une passe, assemblage, transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 6 min 24 | 1:04 |
+| Rendus d'essai (2 passages), rendu complet (13 min 39) | principal | 14 min | 1:18 |
+| Contrôle qualité : 7 planches, ~25 actions mesurées dans les deux vidéos, zooms, coupes, voix `medium` | **QA** (Opus 5.5, `high`) | 15 min 11 | **1:33 (première version livrable)** |
+| Corrections QA (interrupteur de la date à 302,6, variable mise en évidence à 199,6-203,7, infobulle d'exécution, type de variable 96,1, crochets 309,8-315,5, « Modifier » 159,0, erreur 178,3, cartes d'animation dès la coupe), 2 essais `--debug`, prise 2, rendu (13 min 7), contrôle par paires d'images EN/FR | principal | 25 min | 1:58 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v34, commit, push sur la branche puis sur `main` | principal | ~8 min | **≈ 2 h 15** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Animation (« scénario par scène ») **Opus 5.5 `xhigh`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Le scénario Metabase n'a pas été découpé en sous-agents : une seule question éditée en continu pendant 5 min (l'état de chaque scène dépend de la précédente) ; seule l'animation, indépendante, a été déléguée.
+
+Tokens des sous-agents : Analyse 372 k ; Animation 335 k ; Traducteur 193 k ; Voix 85 k ; QA 232 k.
+ElevenLabs : 82 répliques en une prise, aucune régénération ; compteur **62 692 → 64 807 (+2 115)** sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **PostgreSQL à la place de la base d'exemple SQLite** : le SQL de l'original (`date_trunc ('week', …)`, `cast(created_at as date)`) s'exécute tel quel et redonne exactement les mêmes lignes (3 comptes Basic du 3 novembre 2024, ID 1 039-1 041, 86 comptes Premium) ; erreur de syntaxe réelle pour le mauvais exemple `where plan = [[{{plan_param}}]]`.
+- L'éditeur SQL 0.65 est très proche de celui de l'original (« Démarré depuis Comptes par offre », « Nouvelle question », panneau « Variables et paramètres », fenêtre « Valeurs sélectionnables pour Plan ») : toute la démo est rejouée réellement, frappe caractère par caractère, accolades fermées par l'éditeur.
+- **`verifierSql()` après chaque modification du SQL** : une frappe ou un crochet mal placé fait échouer l'essai au lieu de produire une vidéo fausse.
+- Animation déléguée dès l'arrivée du storyboard, en parallèle du scénario Metabase (contrat d'interface `preparer / intro / interlude / resume`) : 37 min gagnées sur le chemin critique.
+- Aperçus flottants de l'animation = vraies captures de Metabase FR prises à chaque prise (aucune image figée à maintenir).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v36 »)
+1. Base d'exemple SQLite en 0.65 : `date_trunc` et `cast(… as date)` impossibles → PostgreSQL frère ; `GROUP BY` trié par `enable_hashagg = off`.
+2. Question SQL enregistrée ouverte repliée (« Ouvrir l'éditeur ») ; panneau « référence des données » ouvert avec l'éditeur.
+3. Bouton d'exécution renommé selon l'état (« Obtenir une réponse » / « Actualiser »).
+4. Échap envoyé avant chaque Entrée de la frappe multi-ligne : fermait la fenêtre de la liste personnalisée.
+5. Date par défaut tapée JJ/MM/AAAA lue MM/JJ ; le champ attend « novembre 3, 2024 ».
+6. Ctrl+Z après l'effacement d'une variable : réglages perdus → variable seulement sélectionnée.
+7. Storyboard : un clic « Mettre à jour » pris pour l'interrupteur (vu par le QA : voix sans geste pendant 4 s).
+8. Infobulle « Exécuter la requête » restée 30 s sous le curseur.
+9. Quota du miroir `mirror.gcr.io` dépassé au premier `docker pull` : un nouvel essai une minute plus tard suffit.
+
+### Reste imparfait
+Pas de face cam ni de bulle (voulu) ; mise en page de l'animation adaptée (panneaux au lieu de textes dans les coins) ; noms de colonnes en minuscules (PostgreSQL) ; 7 types de variable au lieu de 4 ; nombres au format anglais (« 2,000 », « 1,039 ») ; dates « novembre 3, 2024, 12:28 PM » (format Metabase) ; message d'erreur PostgreSQL (« ERROR: syntax error at end of input ») au lieu du message H2 ; variable sélectionnée au lieu d'être effacée et rétablie (199,6-203,7) ; « and » lu à l'anglaise (entendu « end ») ; un décalage de voix de +0,64 s à 201,7 s ; pas de page de documentation à 379,9-383,3.
