@@ -215,77 +215,87 @@
       {
         "image": "cartes/fond.png",
         "debut": 31.6,
-        "fin": 35.8,
+        "fin": 36.25,
         "fondu_entree": 0.65,
-        "fondu": 0.45
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/s1_connecter_texte.png",
         "debut": 33.0,
-        "fin": 35.8,
+        "fin": 36.25,
         "fondu_entree": 1.1,
-        "fondu": 0.45,
-        "revelation": "gauche_droite"
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/fond.png",
         "debut": 115.033,
-        "fin": 118.067,
+        "fin": 118.55,
         "fondu_entree": 0.533,
-        "fondu": 0.483
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/s2_workflow_texte.png",
         "debut": 115.85,
-        "fin": 118.067,
+        "fin": 118.55,
         "fondu_entree": 0.4,
-        "fondu": 0.483,
-        "revelation": "gauche_droite"
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/fond.png",
         "debut": 208.167,
-        "fin": 211.567,
+        "fin": 212.1,
         "fondu_entree": 0.234,
-        "fondu": 0.533
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/s3_visualisation_texte.png",
         "debut": 210.7,
-        "fin": 211.567,
+        "fin": 212.1,
         "fondu_entree": 2.15,
-        "fondu": 0.533,
-        "revelation": "gauche_droite"
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/fond.png",
         "debut": 259.6,
-        "fin": 263.3,
+        "fin": 263.75,
         "fondu_entree": 0.533,
-        "fondu": 0.45
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/s4_calculs_texte.png",
         "debut": 260.6,
-        "fin": 263.3,
+        "fin": 263.75,
         "fondu_entree": 0.7,
-        "fondu": 0.45,
-        "revelation": "gauche_droite"
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/fond.png",
         "debut": 344.55,
-        "fin": 348.633,
+        "fin": 349.1,
         "fondu_entree": 0.45,
-        "fondu": 0.467
+        "fondu": 0.3,
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/s5_tableau_de_bord_texte.png",
         "debut": 345.4,
-        "fin": 348.633,
+        "fin": 349.1,
         "fondu_entree": 0.4,
-        "fondu": 0.467,
-        "revelation": "gauche_droite"
+        "fondu": 0.3,
+        "revelation": "gauche_droite",
+        "_fin": "tient jusqu'à la fin du fondu carte -> Power BI de l'original (sinon le titre anglais transparaît)"
       },
       {
         "image": "cartes/fond.png",
