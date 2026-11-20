@@ -13,6 +13,9 @@ module.exports = (M) => {
   const { at, anchor, sleep, clickAt, hoverAt, moveTo, log } = M;
   const P = () => M.page;
   const K = 1340 / 1477;                                       // px vidéo de l'original -> px CSS
+  // l'image capturée suit l'ancre posée « écran peint » d'environ 0,2 s pour les fenêtres (fondu d'apparition) et la liste
+  // des catégories (mesuré à 10 i/s sur le rendu de la prise 3 ; les onglets du tableau de bord, eux, tombent juste)
+  const LAT = 0.2;
   const css = (x, y) => ({ x: (x - 290) / K, y: (y - 110) / K });
 
   /** Metabot (absent de l'original) masqué ; bulles d'URL de Chrome : href retirés, navigation par le routeur */
@@ -31,14 +34,18 @@ module.exports = (M) => {
     }, true);
   }).catch(() => {});
 
-  /** touche(s) du clavier : la dernière tombe à t (instant du changement d'écran de l'original) */
-  async function touches(t, ks, ecart = 0.17) {
+  /** l'écran est peint (deux images) : une ancre posée au seul changement du DOM précède l'image (QA : +0,3 à +0,6 s) */
+  const peint = async () => { await P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).catch(() => {}); await sleep(60); };
+  /** touche(s) du clavier ; t = instant où l'original AFFICHE le résultat. Avec pret (attente du nouvel état), l'appui
+   *  est ancré juste avant t et le temps de réaction de Metabase est compressé : l'image change à t, pas 0,5 s après. */
+  async function touches(t, ks, pret = null, ecart = 0.17) {
     for (let i = 0; i < ks.length; i++) {
-      const ti = t - (ks.length - 1 - i) * ecart;
+      const ti = t - 0.05 - (ks.length - 1 - i) * ecart;
       await at(ti);
-      if (i === ks.length - 1) anchor(t);
+      if (i === ks.length - 1) anchor(pret ? t - 0.05 : t);
       await P().keyboard.press(ks[i]);
     }
+    if (pret) { await pret(); await peint(); anchor(t); }
     log('touches', ks.join(' '));
     if (M.DEBUG) { await cartesChargees(); await M.shot('touche_' + ks.join('_').replace(/[^a-zA-Z0-9_]/g, '')); }
   }
@@ -48,12 +55,32 @@ module.exports = (M) => {
     const d = [...document.querySelectorAll('[role=dialog] *')].find(e => e.scrollHeight > e.clientHeight + 20 &&
       /auto|scroll/.test(getComputedStyle(e).overflowY));
     if (!d) return 'aucun';
-    const de = d.scrollTop, a = vers ? d.scrollHeight - d.clientHeight : 0, t0 = performance.now();
-    const pas = (n) => { const p = Math.min(1, (n - t0) / ms), e = 1 - Math.pow(1 - p, 3); d.scrollTop = de + (a - de) * e; if (p < 1) requestAnimationFrame(pas); };
-    requestAnimationFrame(pas); return 'ok';
+    d.scrollTo({ top: vers ? d.scrollHeight : 0, behavior: 'smooth' }); return 'ok';
   }, [vers, ms]).then(r => log('défilement', r));
   const dlg = () => P().getByRole('dialog').filter({ visible: true }).last();
   const categorie = (n) => dlg().getByRole('tab', { name: n, exact: true });
+  /** onglet du tableau de bord sélectionné et graphiques dessinés (nombre de svg stable) */
+  const ongletPret = (n) => async () => {
+    await P().getByRole('main').getByRole('tab', { name: n, selected: true }).first().waitFor({ timeout: 15000 });
+    let prec = -1, stable = 0;
+    for (let i = 0; i < 100 && stable < 3; i++) {
+      const c = await P().locator('[data-testid=dashcard] svg, [data-testid=dashcard] canvas').count();
+      stable = c > 0 && c === prec ? stable + 1 : 0; prec = c; await sleep(60);
+    }
+  };
+  const barre = (etat) => () => P().getByText('Nos analyses', { exact: true }).first().waitFor({ state: etat, timeout: 10000 });
+  const visible = (loc) => () => loc.waitFor({ state: 'visible', timeout: 15000 });
+  /** clic sur une catégorie de la fenêtre « Raccourcis » : arrivée du curseur un peu avant, clic, ancre quand la nouvelle
+   *  liste est affichée (t = changement visible de l'original) */
+  async function categorieA(t, n, dur) {
+    const loc = categorie(n);
+    await hoverAt(t - 0.12, loc, { dur });
+    await at(t - 0.05); anchor(t - 0.05);
+    await loc.click({ delay: 40 });
+    await dlg().getByRole('tab', { name: n, exact: true, selected: true }).waitFor({ timeout: 10000 });
+    await peint(); anchor(t);
+    if (M.DEBUG) await M.shot('categorie');
+  }
   const cartesChargees = async () => {
     await sleep(400);
     for (let i = 0; i < 60; i++) {
@@ -76,47 +103,44 @@ module.exports = (M) => {
       anchor(0); M.recaler(0);
 
       await touches(7.2, ['1']);
-      await touches(7.4, ['2']);
-      await touches(8.03, ['3']);
-      await touches(8.67, ['2']);
-      await touches(10.3, ['BracketLeft']);
-      await touches(11.43, ['BracketLeft']);
+      await touches(7.43, ['2'], ongletPret('Performance du portefeuille'));
+      await touches(8.07, ['3'], ongletPret('Analyse du site web'));
+      await touches(8.7, ['2'], ongletPret('Performance du portefeuille'));
+      await touches(10.33, ['BracketLeft'], barre('visible'));
+      await touches(11.47, ['BracketLeft'], barre('hidden'));
     },
 
     nouveau: async () => {
-      await touches(13.37, ['c', 'd']);
+      await touches(13.4 - LAT, ['c', 'd'], visible(dlg().getByText('Nouveau tableau de bord')));
       const croix = dlg().getByRole('button', { name: /Fermer|Close/ }).first();
       await croix.waitFor({ state: 'visible', timeout: 10000 });
       await hoverAt(14.5, croix, { dur: 0.2 });
-      await clickAt(14.6, croix, { dur: 0.08 });
-      await dlg().waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
-      anchor(14.87);
+      await clickAt(14.6, croix, { dur: 0.08, pause: 0 });
+      await P().getByRole('dialog').waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+      await peint(); anchor(14.87);
       await P().evaluate(() => { document.activeElement && document.activeElement.blur(); });
-      await touches(16.47, ['c', 'm']);
-      await P().waitForURL(/model\/new/, { timeout: 15000 });
+      await touches(16.5, ['c', 'm'], async () => { await P().waitForURL(/model\/new/, { timeout: 15000 }); await visible(P().getByText(/requête native/).first())(); });
       await masques();
     },
 
     raccourcis: async () => {
-      await touches(20.03, ['Shift+Slash']);
+      await touches(20.07 - LAT - 0.1, ['Shift+Slash'], visible(P().getByRole('dialog').getByText('Raccourcis', { exact: true }).first()));
       await dlg().waitFor({ state: 'visible', timeout: 10000 });
       const liste = dlg().getByRole('tabpanel').first();
       // le curseur se promène sur la liste « Général » (20,4 → 24,2), défilement 22,4-22,7 puis retour 23,2-23,4
       const p1 = css(1000, 520), p2 = css(990, 525), p3 = css(1010, 600);
       await hoverAt(21.0, null, { xy: p1, dur: 0.6 });
       await hoverAt(22.2, null, { xy: p2, dur: 0.6 });
-      await at(22.4); anchor(22.4);
-      await defiler(1, 300);
-      await at(23.2); anchor(23.2);
-      await defiler(0, 200);
+      await at(22.4); await defiler(1, 300); anchor(22.4);
+      await at(23.2); await defiler(0, 200); anchor(23.2);
       await hoverAt(24.2, null, { xy: p3, dur: 0.6 });
-      await clickAt(25.93, categorie('Tableaux de bord'), { dur: 1.2 });
-      await clickAt(26.9, categorie('Collections'), { dur: 0.45 });
-      await clickAt(27.8, categorie('Questions'), { dur: 0.45 });
-      await clickAt(29.03, categorie('Admin'), { dur: 0.5 });
-      await clickAt(30.43, categorie('Questions'), { dur: 0.5 });
-      await clickAt(31.03, categorie('Collections'), { dur: 0.35 });
-      await clickAt(31.97, categorie('Général'), { dur: 0.45 });
+      await categorieA(25.96 - LAT, 'Tableaux de bord', 1.2);
+      await categorieA(26.93 - LAT, 'Collections', 0.45);
+      await categorieA(27.83 - LAT, 'Questions', 0.45);
+      await categorieA(29.07 - LAT, 'Admin', 0.5);
+      await categorieA(30.47 - LAT, 'Questions', 0.5);
+      await categorieA(31.07 - LAT, 'Collections', 0.35);
+      await categorieA(32.0 - LAT, 'Général', 0.45);
       await at(34.93); anchor(34.93);
       await sleep(600);
     },
