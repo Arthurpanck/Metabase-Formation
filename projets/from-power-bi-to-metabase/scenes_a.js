@@ -10,9 +10,32 @@
  *                 Somme de Total par Products → Category, Visualiser, vue tableau, Sauvegarder dans « Mon super tableau de
  *                 bord » (fenêtre « Sélectionner une collection ou un tableau de bord ») → tableau de bord en mode édition.
  * Mise en place (a_amorce, invisible) : type sémantique de PLAN remis à « Aucun » (la prise le passe à « Catégorie »),
- * éléments récents de l'accueil créés en VISITANT les pages (Accounts, Abonnements actifs par mois, Mon super tableau de
- * bord, Analytic Events, Invoices), retour à l'accueil.  Détails, écarts de version, état final : NOTES_A.md.
+ * tuiles de l'accueil créées en VISITANT les pages (Accounts, Abonnements actifs par mois, Mon super tableau de bord,
+ * Analytic Events, Invoices), « Aujourd''hui » corrigé (corrigerTraduction), retour à l'accueil.
+ * Détails, écarts de version, état final : NOTES_A.md.
  */
+/** traduction officielle 0.65.6.1 : apostrophes doublées (« Aujourd''hui » dans les raccourcis de date du filtre, 179,3 s) :
+ *  corrigées dans _metabaseUserLocalization du document HTML (PIEGES v15, même correction que how-to-use-dashboard-filters) */
+async function corrigerTraduction(page, base) {
+  const origine = new URL(base).origin;
+  const corrige = (x) => x.replace(/''/g, "'");
+  await page.route((u) => u.origin === origine && !/^\/(api|app)\//.test(u.pathname), async (route) => {
+    if (route.request().resourceType() !== 'document') return route.fallback();
+    const rep = await route.fetch();
+    const html = (await rep.text()).replace(/(<script type="application\/json" id="_metabase(?:User|Site)Localization">)([\s\S]*?)(<\/script>)/g,
+      (m, a, json, c) => {
+        try {
+          const j = JSON.parse(json);
+          for (const msgs of Object.values(j.translations || {})) for (const v of Object.values(msgs)) {
+            if (v && Array.isArray(v.msgstr)) v.msgstr = v.msgstr.map(corrige);
+          }
+          return a + JSON.stringify(j).replace(/</g, '\\u003c') + c;
+        } catch (e) { return m; }
+      });
+    await route.fulfill({ response: rep, body: html });
+  });
+}
+
 module.exports = (M) => {
   const { clickAt, hoverAt, at, anchor, shot, sleep, log, moveTo, box } = M;
   const P = () => M.page;
@@ -25,20 +48,41 @@ module.exports = (M) => {
   // ancres calées sur la grille 30 i/s autour d'une coupe (PIEGES v22, v31)
   const grille = (t) => { const k = Math.ceil(t * 30 - 1e-6); return [(k - 1) / 30 + 0.004, k / 30 - 0.002]; };
 
-  // ---------- liens sans bulle d'URL de Chrome pendant l'approche (PIEGES v23) ----------
+  // ---------- liens sans bulle d'URL de Chrome (« localhost:3001/… » en bas à gauche, vue en prise réelle) ----------
+  // sur TOUTE la page : chaque <a href> perd son href (gardé dans data-href, role="link" et curseur main conservés), remis au
+  // mousedown du clic (la navigation reste celle de Metabase) puis retiré 30 ms après le clic (PIEGES v23, v32 généralisés)
+  const SANS_BULLE = () => {
+    if (window.__sansBulle) return; window.__sansBulle = true;
+    const retirer = (a) => {
+      if (a.dataset.libre || !a.hasAttribute('href')) return;
+      a.dataset.href = a.getAttribute('href'); a.removeAttribute('href');
+      if (!a.hasAttribute('role')) a.setAttribute('role', 'link');
+      a.style.cursor = 'pointer';
+    };
+    const tout = () => document.querySelectorAll('a[href]').forEach(retirer);
+    tout();
+    new MutationObserver(tout).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    document.addEventListener('mousedown', (e) => {
+      const a = e.target.closest && e.target.closest('a[data-href]');
+      if (a) { a.dataset.libre = '1'; a.setAttribute('href', a.dataset.href); }
+    }, true);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[data-libre]');
+      if (a) setTimeout(() => { delete a.dataset.libre; tout(); }, 30);
+    }, true);
+  };
+  /** marque l'élément (attribut stable : le locator d'origine peut changer quand le DOM bouge) */
   let nCible = 0;
-  const sansBulle = async (loc) => {
+  const marquer = async (loc) => {
     const id = 'a' + (++nCible);
-    await loc.first().evaluate((e, id) => { const a = e.closest('a') || e; a.dataset.cible = id; if (a.hasAttribute('href')) { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); } }, id);
+    await loc.first().evaluate((e, id) => { (e.closest('a') || e).dataset.cible = id; }, id);
     return P().locator(`[data-cible="${id}"]`);
   };
-  const rendreHref = (loc) => loc.evaluate(e => { const a = e.closest('a') || e; if (a.dataset.href) a.setAttribute('href', a.dataset.href); }).catch(() => {});
-  /** arrivée à tA, clic à tC sur un lien, sans bulle d'URL */
+  /** arrivée à tA, clic à tC sur un lien */
   async function cliquerLien(tA, tC, loc, o = {}) {
-    const l = await sansBulle(loc);
+    const l = await marquer(loc);
     await hoverAt(tA, l, o);
-    await at(tC - 0.03); await rendreHref(l);
-    await clickAt(tC, l, { ...o, dur: 0.03 });
+    await clickAt(tC, l, { ...o, dur: Math.max(0.03, Math.min(0.1, tC - tA)) });
   }
   /** arrivée à tA (déplacement de durée o.dur), clic à tC sans bouger */
   async function arriverCliquer(tA, tC, loc, o = {}) {
@@ -46,6 +90,12 @@ module.exports = (M) => {
     await clickAt(tC, loc, { ...o, dur: Math.max(0.03, Math.min(0.1, tC - tA)) });
   }
   const dlg = () => P().getByRole('dialog').filter({ visible: true }).last();
+  /** --debug : position (px CSS) d'éléments agrandis par les zooms de l'original -> NOTES_A.md */
+  const mesure = async (nom, loc) => {
+    if (!M.DEBUG) return;
+    const b = await loc.boundingBox().catch(() => null);
+    log('MESURE', nom, b ? [b.x, b.y, b.x + b.width, b.y + b.height].map(Math.round).join(' ') : '?');
+  };
   const pop = () => P().locator('[data-element-id="mantine-popover"], [role="dialog"]').filter({ visible: true }).last();
   const barre = () => P().getByRole('complementary').first();
   const barreOuverte = async () => P().getByRole('link', { name: 'home icon Accueil' }).isVisible().catch(() => false);
@@ -70,11 +120,15 @@ module.exports = (M) => {
     async a_amorce() {
       const page = P();
       page.on('dialog', (d) => d.accept().catch(() => {}));
+      if (process.env.TRADUCTION_BRUTE !== '1') await corrigerTraduction(page, BASE);
+      await page.addInitScript(SANS_BULLE);
+      await page.evaluate(SANS_BULLE);
       const o = await objets();
       // original : PLAN « No semantic type » avant la démonstration (la prise le passe à « Catégorie »)
       await api('PUT', `/field/${o.plan.id}`, { semantic_type: null });
-      // « Reprenez là où vous vous êtes arrêté » : consultations réelles, de la plus ancienne à la plus récente
-      // (original à 78 s : Invoices, Analytic Events, My awesome dashboard, Active subscriptions by month, Accounts)
+      // tuiles de l'accueil (original à 78 s, « Pick up where you left off » : Invoices, Analytic Events, My awesome dashboard,
+      // Active subscriptions by month, Accounts) : consultations réelles, de la plus ancienne à la plus récente. Compte neuf :
+      // 0.65 les présente sous « Voici quelques éléments populaires » (mêmes objets, ordre propre à Metabase)
       const visites = [urlTable(o.tables.ACCOUNTS.id), `/question/${o.carte.id}`, `/dashboard/${o.tdb.id}`,
         urlTable(o.tables.ANALYTIC_EVENTS.id), urlTable(o.tables.INVOICES.id)];
       for (const u of visites) {
@@ -115,10 +169,18 @@ module.exports = (M) => {
       const tuile = page.getByRole('main').getByRole('link', { name: 'Sample Database' });
       await tuile.first().waitFor({ timeout: 20000 }); await sleep(200); anchor(82.1);
       await shot('bases');
-      await cliquerLien(83.9, 84.25, tuile, { dur: 0.8, ox: 0.4 });
+      await mesure('tuile Sample Database', tuile.first());
+      await mesure('tuile Ajouter une base', page.getByRole('main').getByText('Ajouter une base de données').first());
+      // clic sur l'icône de la tuile (toute la carte est cliquable) : sur le nom, une infobulle « Sample Database » s'ouvre
+      const hb = await box(page.getByRole('main').getByRole('heading', { name: 'Sample Database' }), 0, 0);
+      const icone = { x: hb.x + 16, y: hb.y - 52 };
+      await hoverAt(83.9, null, { xy: icone, dur: 0.8 });
+      await clickAt(84.25, null, { xy: icone, dur: 0.05 });
       const ae = page.getByRole('main').getByRole('link', { name: 'Analytic Events' });
       await ae.first().waitFor({ timeout: 20000 }); await sleep(200); anchor(84.35);
       await shot('tables');
+      await mesure('tuile Accounts', page.getByRole('main').getByRole('link', { name: 'Accounts' }).first());
+      await mesure('tuile Reviews', page.getByRole('main').getByRole('link', { name: 'Reviews' }).first());
       await cliquerLien(85.05, 85.45, ae, { dur: 0.6, ox: 0.35 });
       await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 });
       // original : table affichée sans barre latérale (0.65 la laisse ouverte) -> raccourci « [ » (invisible)
@@ -170,21 +232,32 @@ module.exports = (M) => {
       const sem = page.getByRole('textbox', { name: /Type sémantique/ }).or(page.getByPlaceholder(/type sémantique/i)).first();
       await sem.waitFor({ timeout: 15000 }); await sleep(250); anchor(105.0);
       await shot('champ_plan');
+      await mesure('carte Plan', plan.locator('xpath=ancestor::div[contains(@class, "Card") or @role="button"][1]'));
+      await mesure('nom Plan', plan);
+      await mesure('champ Type sémantique', sem);
       await arriverCliquer(105.35, 105.4, sem, { dur: 0.3, ox: 0.4 });
       const cat = page.getByRole('option', { name: /icon Catégorie$/ }).first();
       await cat.waitFor({ state: 'attached', timeout: 10000 });
       await shot('types_ouverts');
       // 105,6 → 106,7 : parcours de la liste (molette vers le haut jusqu'à « Catégorie », section « Commun »)
-      const liste = page.getByRole('listbox', { name: 'Type sémantique' }).filter({ visible: true }).last();
-      const lb = await liste.boundingBox();
-      await hoverAt(105.7, null, { xy: { x: lb.x + lb.width * 0.4, y: lb.y + Math.min(lb.height * 0.5, 120) }, dur: 0.3 });
-      for (let i = 0; i < 30; i++) {
-        const cb = await cat.boundingBox(); const l2 = await liste.boundingBox();
-        if (cb && l2 && cb.y > l2.y + 30 && cb.y + cb.height < Math.min(l2.y + l2.height, 820) - 20) break;
-        await page.mouse.wheel(0, cb && l2 && cb.y > l2.y ? 60 : -80);
-        await sleep(M.DEBUG ? 60 : 45);
+      // zone VISIBLE de la liste déroulante = conteneur défilant de l'option, coupé au bas de la fenêtre
+      const zone = () => cat.evaluate((e) => {
+        let p = e.parentElement;
+        while (p && !(p.scrollHeight > p.clientHeight + 5 && /(auto|scroll)/.test(getComputedStyle(p).overflowY))) p = p.parentElement;
+        const r = (p || e.parentElement).getBoundingClientRect(), o = e.getBoundingClientRect();
+        return { haut: Math.max(r.top, 0), bas: Math.min(r.bottom, innerHeight), x: r.left, l: r.width, oh: o.top, ob: o.bottom };
+      });
+      let z = await zone();
+      await hoverAt(105.7, null, { xy: { x: z.x + z.l * 0.45, y: (z.haut + z.bas) / 2 }, dur: 0.3 });
+      for (let i = 0; i < 40; i++) {
+        z = await zone();
+        if (z.oh > z.haut + 25 && z.ob < z.bas - 25) break;
+        await page.mouse.wheel(0, z.oh <= z.haut + 25 ? -60 : 60);
+        await sleep(M.DEBUG ? 80 : 50);
       }
-      anchor(106.4);
+      log('liste des types : Catégorie à y =', Math.round(z.oh), 'zone', Math.round(z.haut), '-', Math.round(z.bas));
+      await at(106.4); anchor(106.4);
+      log('MESURE liste des types (zone visible)', [z.x, z.haut, z.x + z.l, z.bas].map(Math.round).join(' '));
       await shot('liste_categorie');
       await arriverCliquer(106.75, 106.9, cat, { dur: 0.35, ox: 0.3 });
       await page.waitForFunction(() => [...document.querySelectorAll('input')].some(i => i.value === 'Catégorie'), null, { timeout: 10000 }).catch(() => log('valeur Catégorie non vue'));
@@ -229,6 +302,8 @@ module.exports = (M) => {
       const csv = dlg().getByText('CSV', { exact: true });
       await csv.waitFor({ timeout: 10000 }); await sleep(200); anchor(112.2);
       await shot('ajouter_des_donnees');
+      await mesure('fenêtre Ajouter des données', dlg());
+      await mesure('lien Ajoutez vos données', ajoutez);
       // original : menu « Upload CSV / Connect Google Sheets » ; 0.65 : fenêtre « Ajouter des données » (Base de données / CSV)
       await arriverCliquer(113.0, 113.15, csv, { dur: 0.5, ox: 0.3 });
       await page.getByText('Importer des fichiers CSV').first().waitFor({ timeout: 10000 }).catch(() => log('panneau CSV non vu'));
@@ -278,6 +353,8 @@ module.exports = (M) => {
       const question = page.getByRole('menuitem', { name: /Question/ }).first();
       await question.waitFor({ timeout: 10000 }); await sleep(150); anchor(161.1);
       await shot('menu_nouveau');
+      await mesure('bouton Nouveau', nouveau);
+      await mesure('menu Nouveau', page.getByRole('menu').filter({ visible: true }).last());
       await arriverCliquer(168.55, 168.8, question, { dur: 0.5, ox: 0.35 });
       // 0.65 : éditeur + petite liste (Sample Database / Nos analyses / Parcourir tout) au lieu de « Pick your starting data »
       const sdb = page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first();
@@ -308,6 +385,8 @@ module.exports = (M) => {
       await page.getByTestId('step-join-0-0').or(page.getByText('Products', { exact: true })).first().waitFor({ timeout: 15000 });
       await sleep(250); anchor(174.6);
       await shot('jointure');
+      for (const n of ['Données', 'Joindre des données', 'Filtre', 'Résumer']) await mesure('étape ' + n, page.getByText(n, { exact: true }).filter({ visible: true }).first());
+      await mesure('bouton Visualiser', page.getByRole('button', { name: 'Visualiser', exact: true }));
       // 176,5 → 177,9 : survol du bouton « Colonne personnalisée » (sous la jointure) avec son infobulle
       const perso = page.getByRole('button', { name: 'Colonne personnalisée' }).first();
       await hoverAt(176.5, perso, { dur: 1.0 });
@@ -354,6 +433,9 @@ module.exports = (M) => {
       const persoBas = page.getByText('Colonne personnalisée', { exact: true }).filter({ visible: true }).last();
       await hoverAt(187.4, persoBas, { dur: 0.4, oy: 0.7 });
       await shot('boutons_bas');
+      await mesure('bouton bas Filtre', page.getByText('Filtre', { exact: true }).filter({ visible: true }).last());
+      await mesure('bouton bas Colonne personnalisée', persoBas);
+      await mesure('bouton Visualiser', page.getByRole('button', { name: 'Visualiser', exact: true }));
       await hoverAt(189.8, persoBas, { dur: 1.2, ox: 0.6, oy: 0.85 });
     },
 
@@ -399,6 +481,7 @@ module.exports = (M) => {
       await page.getByTestId('dashcard').nth(2).waitFor({ timeout: 20000 }).catch(() => log('3e carte non vue'));
       await sleep(600); anchor(207.1);
       await shot('tableau_de_bord');
+      await mesure('nouvelle carte', page.getByTestId('dashcard').nth(2));
       await hoverAt(207.5, null, { xy: { x: 1150, y: 600 }, dur: 0.4 });
       await at(207.93); anchor(207.93);
       await shot('fin_partie_a');

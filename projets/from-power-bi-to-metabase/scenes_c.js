@@ -47,38 +47,42 @@ module.exports = (M) => {
       f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
     });
   }
-  /** titres de cartes = liens : bulle d'URL de Chrome quand le curseur les traverse (PIÈGES v32) ; jamais cliqués ici */
+  /** titres de cartes et cellules « Page URL » = liens : bulle d'URL de Chrome quand le curseur les survole (PIÈGES v32) ;
+   *  jamais cliqués ici */
   async function sansBulleUrl() {
     await P().evaluate(() => {
       if (window.__sansBulle) return; window.__sansBulle = true;
-      const f = () => document.querySelectorAll('[data-testid=dashcard] a[href]').forEach(a => a.removeAttribute('href'));
+      const f = () => document.querySelectorAll('[data-testid=dashcard] a[href], [data-testid=cell-data] a[href]').forEach(a => a.removeAttribute('href'));
       f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
     });
   }
   /** glisser (react-grid-layout) : le curseur est déjà sur `de` ; appui à t0, trajet jusqu'à t1 (arrivée sur `vers`),
-   *  maintien jusqu'à tLacher, relâché. `milieu` (option) : étape intermédiaire {xy, t} (+ fonction appelée à cet instant). */
-  async function glisser(t0, t1, tLacher, de, vers, o = {}) {
+   *  maintien jusqu'à tLacher, relâché */
+  async function glisser(t0, t1, tLacher, de, vers) {
     const page = P();
-    await at(t0 - 0.05);
+    await at(t0 - 0.15);
     await page.mouse.move(de.x, de.y); await page.mouse.down();
+    await sleep(150);                       // react-grid-layout : début du glisser pris en compte avant le 1er mouvement
     anchor(t0);
-    let tDep = t0;
-    if (o.milieu) {
-      await M.moveTo(o.milieu.xy.x, o.milieu.xy.y, M.DEBUG ? 0.3 : Math.max(0.2, o.milieu.t - t0 - 0.05));
-      anchor(o.milieu.t);
-      if (o.milieu.f) await o.milieu.f();
-      tDep = o.milieu.t + (o.milieu.pause || 0);
-      if (o.milieu.pause) { await at(tDep); anchor(tDep); }
-      vers = typeof vers === 'function' ? await vers() : vers;
-    }
-    await M.moveTo(vers.x, vers.y, M.DEBUG ? 0.4 : Math.max(0.2, t1 - tDep - 0.05));
+    await M.moveTo(vers.x, vers.y, M.DEBUG ? 0.4 : Math.max(0.2, t1 - t0 - 0.05));
     anchor(t1);
     await at(tLacher);
-    // petit mouvement final (le relâché se fait au repos, comme l'original)
-    await page.mouse.move(vers.x + 1, vers.y + 1, { steps: 2 });
+    await page.mouse.move(vers.x + 1, vers.y + 1, { steps: 2 });   // petit mouvement final, relâché au repos
     await page.mouse.up();
     anchor(tLacher);
     await sleep(250);
+  }
+  /** déplacement rectiligne à vitesse constante, par pas de ≤ 20 px, chacun suivi d'une image affichée (requestAnimationFrame) :
+   *  react-grid-layout calcule chaque position du glisser sur la disposition déjà rendue ; des mouvements plus rapides que le
+   *  rendu, ou en arc, réordonnent les cartes que le titre traverse. Garde la position du curseur du moteur. */
+  async function droit(de, vers, dur) {
+    const page = P();
+    const k = Math.max(20, Math.ceil(Math.hypot(vers.x - de.x, vers.y - de.y) / 20)), st = Date.now();
+    for (let i = 1; i <= k; i++) {
+      await M.moveTo(de.x + (vers.x - de.x) * i / k, de.y + (vers.y - de.y) * i / k, 0.017);
+      await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
+      const w = st + (i / k) * dur * 1000 - Date.now(); if (w > 0) await sleep(w);
+    }
   }
   /** infobulle ECharts / carte visible ? */
   const infobulles = () => P().locator('[role=tooltip]').filter({ visible: true }).count().catch(() => 0);
@@ -273,6 +277,7 @@ module.exports = (M) => {
       await clickAt(381.1, fermer, { dur: 0.05 });
       await lateral().waitFor({ state: 'hidden', timeout: 10000 });
       await sleep(200);
+      log('barre fermée :', JSON.stringify(await disposition()));
       anchor(381.25);
       const T = page.getByRole('button', { name: 'Ajouter un titre ou une zone de texte' });
       await hoverAt(381.7, T, { dur: 0.4 });                                  // infobulle (comme l'original)
@@ -295,6 +300,7 @@ module.exports = (M) => {
       const ct = cartes().filter({ has: page.getByTestId('editing-dashboard-heading-container') }).first();
       let hb = await ct.boundingBox();
       log('carte titre', JSON.stringify(hb), 'défilement', await defilement());
+      log('avant glisser titre :', JSON.stringify(await disposition()));
       await shot('titre_saisi');
       // le curseur descend sous le titre puis le saisit par sa marge BASSE (PIÈGES v14)
       await hoverAt(384.0, null, { xy: { x: hb.x + 230, y: Math.min(hb.y + hb.height + 30, 815) }, dur: 0.4 });
@@ -302,15 +308,26 @@ module.exports = (M) => {
       hb = await ct.boundingBox();
       const de = { x: hb.x + 220, y: hb.y + hb.height - 3 };
       await hoverAt(384.75, null, { xy: de, dur: 0.25 });
-      // glisser vers le haut ; à mi-course, la page remonte (molette), comme l'original (385,25)
-      await glisser(384.8, 385.6, 385.75, de, async () => {
-        const sab = await carte(SA).boundingBox();
-        return { x: de.x, y: sab.y + 2 };        // rangée 0 : le haut de « Sièges actifs » (avant la descente)
-      }, { milieu: { t: 385.15, xy: { x: de.x, y: 420 }, pause: 0.1, f: async () => {
-        for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -150); await sleep(30); }
-        await sleep(120);
-        await page.mouse.move(de.x, 421);
-      } } });
+      // glisser vers le haut jusqu'à la rangée 0 (384,8 → 385,5, relâché 385,75). En 0.65 :
+      // - le champ du titre, encore actif après la frappe, annule le glisser : il perd le focus juste avant l'appui (invisible) ;
+      // - un glisser progressif à travers « Sièges inactifs » puis « Sièges actifs » les intervertit (cartes déjà déplacées à la
+      //   main) : trajet régulier jusqu'à la rangée 7 (sous les indicateurs), puis saut rapide à la rangée 0 (2 événements), comme
+      //   le saut de l'original (défilement de la page pendant le glisser, 385,25)
+      await page.evaluate(() => document.activeElement && document.activeElement.blur());
+      const sab = await carte(SA).boundingBox(), neb = await carte(NE).boundingBox();
+      const y7 = { x: de.x, y: de.y + (neb.y + 46 - hb.y) }, rang0 = { x: de.x, y: de.y - (hb.y - sab.y) + 2 };
+      await at(384.8 - 0.15);
+      await page.mouse.move(de.x, de.y); await page.mouse.down();
+      await sleep(150);
+      anchor(384.8);
+      await droit(de, y7, 0.4);
+      await at(385.25); anchor(385.25);
+      await M.moveTo(rang0.x, rang0.y, 0.02);
+      anchor(385.3);
+      await at(385.75);
+      await page.mouse.move(rang0.x + 1, rang0.y + 1, { steps: 2 });
+      await page.mouse.up();
+      anchor(385.75);
       await sleep(200);
       log('après titre :', JSON.stringify(await disposition()), 'défilement', await defilement());
       await shot('titre_en_haut');
@@ -363,7 +380,9 @@ module.exports = (M) => {
       const q = page.getByText(/^Connecter automatiquement ce filtre/).first();
       await hoverAt(393.6, q, { dur: 0.3, ox: 0.7 });
       await hoverAt(393.9, auto, { dur: 0.25 });
+      const ab = await box(auto);
       await clickAt(394.0, auto, { dur: 0.05 });
+      await hoverAt(394.25, null, { xy: { x: ab.x + 150, y: ab.y - 55 }, dur: 0.2 });   // quitte la notification (« Annuler » dessous)
       await page.getByText(/connecté automatiquement/).first().waitFor({ timeout: 10000 });
       await page.waitForFunction(() => ![...document.querySelectorAll('button')].some(b => /^Sélectionner/.test(b.innerText || '') && b.offsetParent), null, { timeout: 10000 })
         .catch(() => log('ATTENTION : des cartes restent à relier'));
@@ -378,7 +397,8 @@ module.exports = (M) => {
       await hoverAt(396.85, sv, { dur: 1.2 });
       await clickAt(397.0, sv, { dur: 0.05 });
       // le curseur quitte aussitôt « Sauvegarder » (bouton Metabot dessous, PIÈGES v26) : original (653, 387) à 397,25
-      await hoverAt(397.4, null, { xy: css(653, 387), dur: 0.35 });
+      const vb = await carte(SA).boundingBox();
+      await hoverAt(397.4, null, { xy: { x: vb.x + 215, y: vb.y - 14 }, dur: 0.35 });   // au-dessus des indicateurs, à droite du titre
       await page.getByRole('button', { name: /Modifier le tableau de bord/ }).first().waitFor({ timeout: 20000 });
       await masquerRevision(); await sansBulleUrl();
       await chargement();
@@ -390,9 +410,10 @@ module.exports = (M) => {
     async c_comportement() {
       const page = P();
       const crayon = page.getByRole('button', { name: /Modifier le tableau de bord/ }).first();
-      await hoverAt(398.0, null, { xy: css(655, 375), dur: 0.5 });
-      await hoverAt(398.5, null, { xy: css(808, 381), dur: 0.5 });
-      await hoverAt(399.0, null, { xy: css(1395, 345), dur: 0.5 });
+      const vb = await carte(SA).boundingBox(), cr = await box(crayon);
+      await hoverAt(398.0, null, { xy: { x: vb.x + 220, y: vb.y - 18 }, dur: 0.5 });
+      await hoverAt(398.5, null, { xy: { x: vb.x + 350, y: vb.y - 24 }, dur: 0.5 });
+      await hoverAt(399.0, null, { xy: { x: cr.x - 260, y: (cr.y + vb.y) / 2 }, dur: 0.5 });
       await hoverAt(399.5, crayon, { dur: 0.5 });                           // infobulle « Modifier le tableau de bord »
       await clickAt(399.85, crayon, { dur: 0.05 });
       await sauvegarder().waitFor({ timeout: 15000 });
