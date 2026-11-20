@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Écrit config.json > montage.zooms : paliers plein cadre du schéma animé (segments « schema » du storyboard)
 + zooms des passages Metabase (zooms_mb.json, écrits par le sous-agent scénario), triés par début.
-Plein cadre : la fenêtre 1610×933 (posée en (155, 97) sur le cadre) est agrandie ×1920/1610 autour du point fixe
-P tel que son centre vienne au centre du cadre : Px = 960, Py = (540 − f·563,5)/(1 − f) → CSS (805, 588,6)."""
+Plein cadre : la fenêtre 1518×844 (posée en (201, 118), centrée) est agrandie ×1080/844 autour de son centre (759, 422) CSS ;
+11 px du cadre sont rognés à gauche et à droite."""
 import json, os
 H = os.path.dirname(os.path.abspath(__file__))
 sb = json.load(open(os.path.join(H, 'storyboard.json')))
 cfg = json.load(open(os.path.join(H, 'config.json')))
-f = 1920 / 1610
-py = (540 - f * (97 + 933 / 2)) / (1 - f)
+f = 1080 / 844          # fenêtre 1518×844 en (201, 118), centrée sur le cadre : zoom ×1,2796 autour de son centre
+
 zooms = []
 for s in sb['segments']:
     if s['type'] == 'schema':
         a, b = s['debut'], s['fin']
-        zooms.append([a, a, b, b, 805, round(py - 97, 1), round(f, 4)])
+        zooms.append([a, a, b, b, 759, 422, round(f, 4)])
 mb = os.path.join(H, 'zooms_mb.json')
 if os.path.exists(mb):
     zooms += json.load(open(mb))

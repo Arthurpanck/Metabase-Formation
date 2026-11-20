@@ -43,9 +43,18 @@ module.exports = (M) => {
     await page.getByTestId('dashcard').first().waitFor({ timeout: 30000 });
     await page.waitForFunction(() => document.querySelectorAll('[data-testid="dashcard"] svg path').length > 30, null, { timeout: 30000 }).catch(() => {});
     if (await page.getByRole('link', { name: 'Accueil' }).isVisible().catch(() => false)) await page.keyboard.press('[');
-    await page.mouse.move(1609, 932);
+    await page.mouse.move(1517, 843);
     await sleep(2500);
-    await page.screenshot({ path: path.join(CAPT, 'tableau.png'), clip: { x: 268, y: 62, width: 1072, height: 800 } });
+    // cadrage : du titre du tableau de bord au bas de la 2ᵉ rangée de cartes, sur la largeur des cartes
+    const cl = await page.evaluate(() => {
+      const r = [...document.querySelectorAll('[data-testid="dashcard"]')].map(e => e.getBoundingClientRect()).filter(b => b.width > 50);
+      const x0 = Math.min(...r.map(b => b.left)) - 14, x1 = Math.max(...r.map(b => b.right)) + 14;
+      const h = document.querySelector('[data-testid="dashboard-name-heading"]') || document.querySelector('h2');
+      const y0 = (h ? h.getBoundingClientRect().top : 60) - 18;
+      const w = x1 - x0, ht = Math.min(843 - y0, w * 0.75);
+      return { x: Math.max(0, x0), y: Math.max(0, y0), width: w, height: ht };
+    });
+    await page.screenshot({ path: path.join(CAPT, 'tableau.png'), clip: cl });
     await page.route(M.cfg.base + '/anim-fr/**', r => {
       const rel = decodeURIComponent(new URL(r.request().url()).pathname.replace('/anim-fr/', ''));
       const f = rel.startsWith('captures/') ? path.join(CAPT, rel.slice(9)) : path.join(DIR, rel);
@@ -56,7 +65,7 @@ module.exports = (M) => {
     await page.addInitScript(t => { if (location.pathname.startsWith('/anim-fr/')) window.TEXTES = JSON.parse(t); }, textes);
     await page.goto(M.cfg.base + '/anim-fr/anim.html');
     await pret();
-    await page.mouse.move(800, 466);
+    await page.mouse.move(759, 422);
     M.recaler(0);
   }
 
