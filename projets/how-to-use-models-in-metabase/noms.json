@@ -1,0 +1,34 @@
+{
+ "_doc": "Noms français des objets Metabase de la démo (l'écran fait foi pour la voix). Les données de la base d'exemple (Body, Rating Mapped, Plan…) restent en anglais.",
+ "modele": "Résultats de l'enquête",
+ "modele_nom_defaut_attendu": "nom proposé par Metabase à l'enregistrement, remplacé par « modele »",
+ "valeur_elevee": "Compte à forte valeur",
+ "forte": "Forte valeur",
+ "standard": "Standard",
+ "couleur": "Mentionne la couleur",
+ "odeur": "Mentionne l'odeur",
+ "jours": "Jours depuis la création du compte",
+ "description_odeur": "L'avis mentionne-t-il une odeur ?",
+ "rapport": "Rapport d'enquête",
+ "cartes": {
+  "note_moyenne": "Note moyenne",
+  "jours_actifs": "jours d'activité en moyenne",
+  "repartition": "Répartition des notes par offre",
+  "note_valeur": "Note selon la valeur du compte",
+  "mention": "Mention de la couleur",
+  "mention_couleur": "réponses mentionnent la couleur",
+  "mention_odeur": "réponses mentionnent l'odeur",
+  "par_mois": "Réponses à l'enquête par mois"
+ },
+ "series_mention": {"true": "Mentionne la couleur", "false": "Ne mentionne pas la couleur"},
+ "tableau_vide": "Superbe tableau de bord",
+ "modeles_exemple": [
+  ["Résultats de campagne", "ANALYTIC_EVENTS"],
+  ["Pages vues", "ANALYTIC_EVENTS"],
+  ["Prospects qualifiés", "ACCOUNTS"],
+  ["Tickets d'assistance", "FEEDBACK"],
+  ["Activité des utilisateurs", "ANALYTIC_EVENTS"]
+ ],
+ "description_modele": "Un modèle",
+ "question_paiement": "Moyenne de Payment par Date Received: Mois"
+}
