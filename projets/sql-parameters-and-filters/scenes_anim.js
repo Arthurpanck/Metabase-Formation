@@ -193,7 +193,7 @@ module.exports = (M) => {
       await sleep(600);
       M.recaler(0); anchor(0); await shot('anim_vide');
       // aperçu flottant n°1 : question SQL filtrée par la variable « Offre » (liste déroulante)
-      await etape(4.633, 'p1'); await shot('p1_premium');
+      await etape(0.7, 'p1'); await shot('p1_premium');
       await etape(5.2, 'p1_vers_widget');
       await etape(6.1, 'p1_liste'); await shot('p1_liste');
       await etape(6.4, 'p1_vers_recherche');
@@ -216,7 +216,7 @@ module.exports = (M) => {
     // 68,8 → 76,2 : val={{placeholder}} → val= 'filter value' (substitution animée)
     async interlude() {
       await coupe(68.8); await shot('b_vide');
-      await etape(70.733, 'b_val'); await shot('b_val');
+      await etape(69.1, 'b_val'); await shot('b_val');
       await etape(74.35, 'b_subst'); await sleep(M.DEBUG ? 900 : 0); await shot('b_subst');
       await etape(76.2, 'b_fin');
     },
@@ -224,7 +224,7 @@ module.exports = (M) => {
     // 384,8 → 434,3 : diapo de résumé, puis écran de fin (logo en points)
     async resume() {
       await coupe(384.8); await shot('c_vide');
-      await etape(387.467, 'c_titre'); await shot('c_titre');
+      await etape(385.1, 'c_titre'); await shot('c_titre');
       await etape(390.5, 'c_colonne');
       await etape(395.333, 'c_val');
       await etape(402.767, 'c_subst');

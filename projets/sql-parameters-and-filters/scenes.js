@@ -114,6 +114,9 @@ module.exports = (M) => {
     await rep; await sleep(250);
     await attente().catch(e => log('attente résultat', e.message.split('\n')[0]));
     anchor(t + (o.apres ?? 0.9));
+    // l'infobulle « Exécuter la requête (Ctrl + entrée) » resterait affichée tant que le curseur est sur le bouton (QA)
+    const b = await executer().boundingBox().catch(() => null);
+    if (b) { await moveTo(b.x - 90, b.y - 40, M.DEBUG ? 0.05 : 0.5); anchor(t + (o.apres ?? 0.9) + 0.5); }
   }
   const resultatPret = (n) => () => n === '' ? P().getByRole('gridcell').first().waitFor({ timeout: 15000 })
     : P().getByText(new RegExp(`^Affichage de ${n} lignes?$`)).first().waitFor({ timeout: 15000 });
@@ -210,17 +213,14 @@ module.exports = (M) => {
       await hoverAt(92.0, null, { dur: 0.6, xy: css(330, 214) });
       await clickAt(93.0, barre().getByPlaceholder('Plan Param').first(), { dur: 0.6 });
       await hoverAt(94.6, null, { dur: 0.6, xy: css(900, 330) });
-      await clickAt(95.3, typeVar(), { dur: 0.7 });
+      await clickAt(96.1, typeVar(), { dur: 0.7 });
       await P().getByRole('option', { name: 'Texte' }).first().waitFor({ timeout: 5000 });
       await shot('types');
       // 96-139 : survol des types pendant l'explication (Filtre de champ ≈ 98, Texte 100-115, Date ≈ 126)
       const opt = (n) => P().getByRole('option', { name: n, exact: true }).first();
-      await hoverAt(97.0, opt('Nombre'), { dur: 0.5 });
-      await hoverAt(98.0, opt('Filtre de champ'), { dur: 0.5 });
+      await hoverAt(98.0, opt('Nombre'), { dur: 0.5 });
+      await hoverAt(99.0, opt('Filtre de champ'), { dur: 0.5 });
       await hoverAt(100.0, opt('Texte'), { dur: 0.6 });
-      await hoverAt(102.5, opt('Date'), { dur: 0.5 });
-      await hoverAt(103.6, opt('Nombre'), { dur: 0.4 });
-      await hoverAt(106.0, opt('Texte'), { dur: 0.5 });
       await hoverAt(110.5, opt('Filtre de champ'), { dur: 0.6 });
       await hoverAt(124.6, opt('Texte'), { dur: 0.6 });
       await hoverAt(126.5, opt('Date'), { dur: 0.5 });
@@ -249,13 +249,13 @@ module.exports = (M) => {
     // 156-180 : liste déroulante, valeurs personnalisées, Premium, puis widget vide → erreur
     async liste() {
       await clickAt(156.7, panneau().getByText('Liste déroulante', { exact: true }).last(), { dur: 0.7 });
-      await clickAt(158.4, panneau().getByText('Modifier', { exact: true }).last(), { dur: 0.6 });
+      await clickAt(159.0, panneau().getByText('Modifier', { exact: true }).last(), { dur: 0.6 });
       const dlg = () => P().getByRole('dialog').filter({ visible: true }).last();
       // le lien « Modifier » peut ne pas réagir au premier clic (panneau encore en train de se mettre à jour)
       if (!await dlg().getByText('Liste personnalisée').waitFor({ timeout: 6000 }).then(() => true, () => false))
         await panneau().getByText('Modifier', { exact: true }).last().dispatchEvent('click');
       await dlg().getByText('Liste personnalisée').waitFor({ timeout: 8000 });
-      anchor(158.9); await shot('valeurs');
+      anchor(159.5); await shot('valeurs');
       await clickAt(160.9, dlg().getByText('Liste personnalisée', { exact: true }), { dur: 0.7 });
       await clickAt(162.0, dlg().locator('textarea'), { dur: 0.4, ox: 0.3, oy: 0.2 });
       await taper(162.6, 165.3, 'Basic\nPremium\nBusiness', { echap: false });
@@ -269,8 +269,10 @@ module.exports = (M) => {
       await lancer(173.7, resultatPret(86), { dur: 0.7 });
       await shot('premium');
       await clickAt(176.8, barre().getByRole('img', { name: 'close icon' }).first(), { dur: 0.8 });
-      await lancer(178.6, erreurPrete, { dur: 0.7 });
+      await lancer(178.3, erreurPrete, { dur: 0.7, apres: 0.25 });
       await shot('erreur');
+      // 199,6-203,7 : « where plan égale… rien » : {{plan_param}} sélectionné, effacé, puis rétabli (Ctrl+Z)
+      await demoVide();
       await hoverAt(207.0, executer(), { dur: 1.0, oy: 0.3 });
       await hoverAt(213.2, null, { dur: 0.8, xy: css(1530, 800) });
     },
@@ -359,27 +361,26 @@ module.exports = (M) => {
       await tv.scrollIntoViewIfNeeded(); await sleep(300);
       await clickAt(301.3, tv, { dur: 0.6 });
       await clickAt(301.9, P().getByRole('option', { name: 'Date', exact: true }).first(), { dur: 0.3 });
-      await clickAt(302.5, panneau().getByRole('button', { name: /Sélectionnez une valeur par défaut|Saisissez une valeur par défaut/ }).last(), { dur: 0.5 });
+      await clickAt(302.6, null, { dur: 0.5, xy: await pistePiste() });
+      await clickAt(303.2, panneau().getByRole('button', { name: /Sélectionnez une valeur par défaut|Saisissez une valeur par défaut/ }).last(), { dur: 0.5 });
       await shot('calendrier');
       await this_date_defaut();
-      const s = await pistePiste();
-      await clickAt(306.4, null, { dur: 0.6, xy: s });
       await shot('created_requis');
     },
 
     // 310-336 : crochets déplacés : where [[plan = {{plan_param}} and]] ; exécution → aucun résultat
     async deux_filtres() {
-      await clicTexte(310.4, 5, '[[', 'debut', { dur: 0.8 });
+      await clicTexte(309.8, 5, '[[', 'debut', { dur: 0.8 });
       await P().keyboard.press('Home');
-      await touches(311.0, 311.6, 'Delete', 2);
+      await touches(310.1, 310.4, 'Delete', 2);
       const w = await posTexte(5, 'where ');
-      await clickAt(312.3, null, { dur: 0.3, xy: { x: w.x2 - 0.5, y: w.y } });
-      await taper(312.6, 312.9, '[[', { echap: false });
+      await clickAt(311.9, null, { dur: 0.3, xy: { x: w.x2 - 0.5, y: w.y } });
+      await taper(312.2, 312.5, '[[', { echap: false });
       const f = await posTexte(5, ']]');
-      await clickAt(313.3, null, { dur: 0.3, xy: { x: f.x2 + 0.5, y: f.y } });
-      await touches(313.5, 314.3, 'Backspace', 2);
+      await clickAt(313.7, null, { dur: 0.3, xy: { x: f.x2 + 0.5, y: f.y } });
+      await touches(313.9, 314.7, 'Backspace', 2);
       await P().keyboard.press('End');
-      await taper(314.8, 315.3, ']]');
+      await taper(315.0, 315.5, ']]');
       await verifierSql('SELECT\n  *\nFROM\n  accounts\nwhere [[plan = {{plan_param}} and]]\ncreated_at = {{created}}', 'les crochets à deux filtres');
       await hoverAt(316.5, null, { dur: 0.6, xy: css(900, 300) });
       await lancer(331.3, () => P().getByText(/^Affichage de 0 ligne$/).first().waitFor({ timeout: 15000 }), { dur: 0.9, apres: 1.3 });
@@ -423,17 +424,28 @@ module.exports = (M) => {
     async resume() { await A.resume(); },
   };
 
+  /** 199,6-203,7 : « where plan égale… rien » : {{plan_param}} mis en évidence (sélection), puis désélectionné.
+   *  L'original efface la variable puis l'annule ; en 0.65, Ctrl+Z rétablit le texte mais PAS les réglages de la variable
+   *  (libellé, liste personnalisée) : on se contente de la sélection. */
+  async function demoVide() {
+    const p = await posTexte(5, '{{plan_param}}');
+    await hoverAt(199.4, null, { dur: 0.9, xy: { x: p.x1 + 0.5, y: p.y } });
+    await P().mouse.down(); await moveTo(p.x2, p.y, M.DEBUG ? 0.05 : 0.35); await P().mouse.up(); anchor(199.8);
+    await shot('variable_selectionnee');
+    await clickAt(203.7, null, { dur: 0.5, xy: { x: p.x2 + 80, y: p.y + 60 } });
+  }
+
   // date par défaut : 3 novembre 2024, dans le sélecteur de date français (champ de saisie JJ/MM/AAAA ou calendrier)
   async function this_date_defaut() {
     const pop = P().getByRole('dialog').filter({ visible: true }).last();
     const champ = pop.locator('input').first();
-    await clickAt(304.0, champ, { dur: 0.6, ox: 0.8 });
+    await clickAt(304.1, champ, { dur: 0.5, ox: 0.8 });
     await P().keyboard.press('Control+A');
-    await taper(304.4, 305.2, 'novembre 3, 2024', { echap: false });
+    await taper(304.5, 305.6, 'novembre 3, 2024', { echap: false });
     await P().keyboard.press('Enter');
     await sleep(200);
     const bouton = pop.getByRole('button', { name: /Mettre à jour le filtre|Ajouter un filtre|Valider/ });
-    if (await M.vis(bouton)) await clickAt(305.6, bouton, { dur: 0.4 });
-    anchor(305.8);
+    if (await M.vis(bouton)) await clickAt(306.4, bouton, { dur: 0.5 });
+    anchor(306.6);
   }
 };
