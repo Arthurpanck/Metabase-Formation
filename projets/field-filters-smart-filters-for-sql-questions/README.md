@@ -15,7 +15,7 @@ python3 projets/field-filters-smart-filters-for-sql-questions/preparer_donnees.p
 DISPLAY=:99 node outils/enregistrement/moteur.js projets/field-filters-smart-filters-for-sql-questions --record travail/field-filters-smart-filters-for-sql-questions/raw.mkv
 ```
 
-Essai rapide : `projets/field-filters-smart-filters-for-sql-questions/essai.sh dNN --explore` (reset + compte neuf + `--debug`), voir RETEX §40.
+Essai rapide : `projets/field-filters-smart-filters-for-sql-questions/essai.sh dNN --explore` (reset + compte neuf + `--debug`), voir RETEX §41.
 
 ## Fichiers
 - `preparer_donnees.py` : la base d'exemple 0.65 est en **SQLite** (`date_trunc` inconnu). Les 8 tables sont recopiées dans un PostgreSQL frère (`samplepg`, port 5435) avec clés et types sémantiques, ajouté sous le nom « Sample Database » ; la base SQLite est retirée. `--reset` supprime les questions de la base et recrée celles du départ.

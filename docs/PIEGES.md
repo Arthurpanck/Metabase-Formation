@@ -435,7 +435,7 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Clic sur le champ d'emplacement sans effet (sélecteur jamais ouvert) | fenêtre encore en animation d'ouverture | 300 ms d'attente, puis second clic si le sélecteur n'apparaît pas en 3 s (`ouvrirSelecteur`) |
 | Le sélecteur d'emplacement s'ouvre sur « Nos analyses » (l'original 0.53 sur « Recents ») et n'y montre que des tableaux de bord | 0.65 | clic rapide sur « Éléments récents » ; récents du compte neuf créés en visitant les pages pendant la mise en place |
 | Annuler « Déplacer les questions dans leurs tableaux de bord » entre deux prises | les questions d'exemple deviennent des questions de tableau de bord | `PUT /api/card/:id {"dashboard_id": null, "collection_id": <Exemples>}` dans `--reset` (testé : 22 → 0 → 22 candidates) |
-## Ajouts v34 (vidéo 043 « Field filters: smart filters for SQL questions », Metabase 0.65.6.2)
+## Ajouts v35 (vidéo 043 « Field filters: smart filters for SQL questions », Metabase 0.65.6.2)
 | Symptôme | Cause | Solution |
 |---|---|---|
 | `date_trunc('week', created_at)` → « no such function: date_trunc » | base d'exemple 0.65.6.2 en **SQLite** (le SQL de l'original est PostgreSQL/H2) | recopier les 8 tables (CSV `/api/dataset/csv`, types tirés de `/api/database/:id/metadata`) dans un Postgres frère, clés primaires/étrangères et types sémantiques recopiés, nommé « Sample Database » ; retirer la base SQLite (`projets/field-filters-smart-filters-for-sql-questions/preparer_donnees.py`, générique) |

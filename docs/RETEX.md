@@ -1519,3 +1519,48 @@ ElevenLabs : 15 répliques en une prise, aucune régénération ; ≈ 940 caract
 
 ### Reste imparfait
 Pas de bulle face cam ; T3 déjà en mode édition au début du plan 3,4 s (l'original y passe à 4,5 s) ; « Éléments récents » sans les collections de l'original (Feature usage, 2024-Q3, Campaigns) ; emplacement proposé « Indicateurs de l'entreprise » au lieu de « Our analytics » à 45,8 s ; 22 questions déplacées au lieu de 20 ; collection « Usage analytics » absente (Pro) ; « Bien démarrer » dans la barre latérale ; infobulles natives (nom tronqué du T3, « Déplacer, mettre à la corbeille… ») et message « Enregistré / Ajouter ceci à un tableau de bord » ; une image sans voile vers 70,0 s (fondu 0.65 entre les deux fenêtres « Déplacer… ») ; noms de colonnes en anglais (« Orders », « Created At ») ; données 2025-2029.
+
+## 41. « Field filters: smart filters for SQL questions | Metabase tutorial » (043, 6 min 58) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Filtres de champ - des filtres malins pour le SQL - FR (doublage Clémence).mp4`, 418,0 s (= original), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr), nouveau glossaire `i18n/metabase-v0.65.6.2/`. Consignes particulières respectées : ni abonnement, ni pouce, ni tutoriel « en description », ni mention de version ou de nouveauté (vérifié par le QA sur la transcription `medium`) ; la promesse « dans la prochaine vidéo » est remplacée par une phrase neutre (« c'est ce type de filtre qu'il faut pour relier une question SQL à un filtre de tableau de bord »). Motion design de l'original (carte de titre « Getting started » avec la liste de catégories agrandie) **répliqué** : `montage.intro` avec une capture réelle du menu « Catégorie de produit » (Gizmo coché), même mise en page, échelle ×2,75 ; logo de fin sur fond clair.
+
+L'original (≈ 0.50, juin 2024, face cam en bulle) est une démo continue de l'éditeur SQL : variable `{{category_filter}}` texte, passage en « Field Filter » → Products.Category, erreur avec `category={{…}}`, `{{date_filter}}` → Created At, type de widget, valeur par défaut, enregistrement. Trois coupes (3,3 / 46,07 / 305,25 s), 19 zooms dont 3 à étapes.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 07:50:23 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, MODÈLES, ENVIRONNEMENT), vérification de `main` (pas de doublon), vidéo par Git LFS, dossier du projet, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | ~2 min (→ 07:52) | 0:02 |
+| Analyse : planches, transcription `small.en`, 19 zooms (ORB et SIFT concordants), `fenetre_ref` 1451×845, storyboard 63 phrases / 99 actions à 4 i/s, SQL relevé image par image, réglages du panneau Variables | **Analyse** (Sonnet 5.5, `medium`) | 20 min 37 (07:52 → 08:12:40) | 0:22 |
+| En parallèle : Metabase 0.65.6.2 (miroir), configuration FR, glossaire 0.65.6.2 ; découverte de la base d'exemple **SQLite** (`date_trunc` inconnu) → `preparer_donnees.py` générique : 8 tables recopiées dans PostgreSQL avec clés et types sémantiques ; questions de départ ; 4 explorations `--debug` (liste de catégories, éditeur, panneau des variables, « Champ à associer ») | principal | ~20 min (07:53 → 08:13) | — |
+| Scénario : 10 scènes, 13 essais `--debug` (relance des questions SQL, référence des données, « Champ à associer » au 2ᵉ clic, `textbox` du type de variable, menus de dates 0.65, notification), TERMINÉ ×2 puis passage `--explore` → `contexte_ecran.py` ; zooms convertis puis **points fixes choisis sur l'écran FR** | principal | 25 min (08:13 → 08:38) | 0:48 |
+| Traduction voyante : 60 répliques, 85 sous-titres, titre FR, 0 bloquant ; relecture (aucune retouche) | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 53 (08:38:10 → 08:44:03) | 0:54 |
+| Prise 1 (en parallèle de la traduction) | principal | 7 min (08:38:49 → 08:46) | — |
+| Voix : test réplique 1, 59 autres en une passe, assemblage (décalage max 0,10 s), transcription | **Voix** (Haiku 5.5, `low`) | 4 min 49 (08:44:50 → 08:49:40) | 0:59 |
+| Montage : essai 0-30 s, carte de titre (taille du titre, échelle de la capture), rendu complet (12 min 6 sur 4 cœurs) | principal | 16 min (08:46 → 09:02:30) | **1:12 (première version livrable)** |
+| Contrôle qualité : tempo des clics, 19 zooms, artefacts, voix `medium`, consignes | **QA** (Opus 5.5, `high`) | 10 min 38 (09:02:40 → 09:13:20) | 1:23 |
+| Corrections QA : zooms 8 (étapes) et 16 (défilement du panneau), notification fermée (`waitFor`), curseur écarté du bouton d'exécution, survols sans infobulle, instants 140,9 / 148,2 / 46,07, frappe découpée, Metabot masqué, liens sans bulle ; voix : 2 clips découpés à leurs silences et 3 répliques décalées (aucun crédit) ; prise 2 ; 4 rendus partiels de contrôle | principal | 16 min (09:14 → 09:30) | 1:40 |
+| Rendu final | principal | RENDU2 | FIN |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v34, commit, push sur la branche puis sur `main` | principal | ~5 min (en partie pendant les rendus) | TOTAL |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : la démo est une seule question SQL construite pas à pas, chaque scène dépend de l'état laissé par la précédente.
+
+Tokens des sous-agents : Analyse 300 k ; Traducteur 181 k ; Voix 122 k ; QA 280 k.
+ElevenLabs : 60 répliques en une prise, aucune régénération ; 4 429 caractères envoyés, compteur **60 755 → 62 692** sur 131 000 au dernier relevé (compteur en retrait, comme en v22 / v33).
+
+### Ce qui a marché
+- **Copie PostgreSQL générique de la base d'exemple** (types de colonnes, clés, types sémantiques, FK lus dans les métadonnées) : le SQL de l'original tourne à l'identique, et les filtres de champ trouvent leurs valeurs (Doohickey, Gadget, Gizmo, Widget). Réutilisable pour toutes les vidéos SQL (042, 044…).
+- **Instants et facteurs des zooms de l'original, points fixes de l'écran FR** : la mise en page 0.65 (panneau « Variables et paramètres » plus long, barre de widgets au-dessus de l'éditeur) déplace tout ; convertir les points fixes de l'original aurait cadré à côté. Comparaison image original / capture FR pour chaque zoom avant le premier rendu.
+- Le panneau, l'ordre des réglages et presque tous les libellés existent encore en 0.65 : seule l'étape « Champ à associer » demande un second clic, et la relance d'une question enregistrée passe par Ctrl+Entrée invisible.
+- **Découpe des clips aux silences** pour les deux répliques qui annonçaient l'action trop tôt, contrôlée par Whisper morceau par morceau : aucun crédit.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v35 »)
+1. Base d'exemple 0.65.6.2 en SQLite : `date_trunc` inconnu → copie PostgreSQL.
+2. Question SQL enregistrée : plus de recalcul automatique après un filtre (Ctrl+Entrée).
+3. « Champ à associer » : premier clic absorbé.
+4. Valeur du type de variable dans un `textbox` ; panneau de référence des données à refermer par le bouton « livre ».
+5. `isVisible({timeout})` n'attend pas : notification « Enregistré » restée 5 s en prise (fermée en `--debug`).
+6. Infobulle « Exécuter la requête » laissée 15 s ; champ du panneau hors du zoom (défilement doux avant le zoom).
+
+### Reste imparfait
+Pas de bulle face cam ; curseur flèche (et non I-beam) dans l'éditeur, accolades de `{{date_filter}}` non surlignées à 298 s ; « WHERE » lu à l'anglaise (« ouère ») ; libellés de widgets « Category Filter » / « Date Filter » générés en anglais par Metabase ; brève page « On fait de la science… » et bulle d'URL courte vers 359-360 s ; voile « Ctrl + enter » une fraction de seconde après chaque filtre de la première question ; données 2025-2028 ; boutons Metabot masqués (absents de l'original).
