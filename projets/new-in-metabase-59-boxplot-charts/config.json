@@ -6,50 +6,91 @@
  "password": "Demo-Pass-2026!",
  "locale": "fr-FR",
  "viewport": {
-  "w": 1540,
-  "h": 820
+  "w": 1510,
+  "h": 803
  },
- "dpr": 1.5585,
+ "dpr": 1.5894,
  "chrome_ui_px": 87,
  "start": "/question#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiAzLCAiYWdncmVnYXRpb24iOiBbWyJzdW0iLCBbImZpZWxkIiwgNDQsIG51bGxdXV0sICJicmVha291dCI6IFtbImZpZWxkIiwgMTgsIG51bGxdLCBbImZpZWxkIiwgNDQsIG51bGxdXX19LCAiZGlzcGxheSI6ICJib3hwbG90IiwgImRpc3BsYXlJc0xvY2tlZCI6IHRydWUsICJ2aXN1YWxpemF0aW9uX3NldHRpbmdzIjoge319",
  "montage": {
-  "duree": 96.2,
-  "fond": "#4F9CE2",
-  "fenetre_largeur": 1376,
-  "fenetre_haut": 59,
+  "duree": 79.0,
+  "fond": "#4D9DE2",
+  "fenetre_largeur": 1570,
+  "fenetre_haut": 122,
   "zoom_point_fixe": true,
   "ecart_ancres_min": 0.02,
-  "zooms": [],
-  "_intro": "carte de titre FR à la place de la face cam plein cadre (0-10,1 s, transition 10,1-11,0) ; la bulle face cam (10,3-86,4 s) n'est pas reproduite",
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|auto, cy_css, facteur(, etapes [[de, a, cx|auto, cy, facteur]...])] ; instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; points fixes = curseur sur l'écran FR (auto), zoom 3 = éditeur d'expression FR (bord bas du viewport)",
+  "zooms": [
+   [
+    18.97,
+    20.25,
+    34.17,
+    35.3,
+    1407,
+    113,
+    1.481,
+    [
+     [
+      20.25,
+      25.9,
+      1407,
+      113,
+      1.481
+     ],
+     [
+      26.4,
+      26.9,
+      "auto",
+      null,
+      1.481
+     ],
+     [
+      28.5,
+      34.15,
+      390,
+      279,
+      1.481
+     ]
+    ]
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|auto, cy_css, facteur, etapes [[de, a, cx|auto, cy, facteur]...]] ; instants, facteur ×1,481 et point fixe de l'original (storyboard.zooms_detail, SIFT) ; px CSS = (px - 175, px - 122) / 1,0397 ; étapes 2 et 3 = curseur FR (auto) sur « Éditeur » puis sur le « + » de « Somme de Price », glissements entre les étapes comme les panoramiques de l'original ; étape 3 explicite (390, 279) : bord gauche de la fenêtre juste hors champ, comme l'original (pas de bande de fond)",
   "fondu_fin": [
-   86.2,
-   86.8
+   80,
+   81
   ],
   "cartes": [
    {
-    "image": "fin_vide.png",
-    "debut": 86.8,
-    "fin": 87.3,
+    "image": "fin_uni.png",
+    "debut": 70.8,
+    "fin": 71.8,
+    "fondu": 0,
+    "fondu_entree": 0.45,
+    "revelation": "haut_bas",
+    "bord": 90
+   },
+   {
+    "image": "fin_fond.png",
+    "debut": 71.75,
+    "fin": 79.5,
+    "fondu": 0,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "fin_elements.png",
+    "debut": 71.5,
+    "fin": 79.5,
     "fondu": 0,
     "fondu_entree": 0.6
    },
    {
-    "image": "fin_a.png",
-    "debut": 87.3,
-    "fin": 88.0,
+    "image": "fin_titre.png",
+    "debut": 71.7,
+    "fin": 79.5,
     "fondu": 0,
-    "fondu_entree": 0.2
-   },
-   {
-    "image": "fin_fr.png",
-    "debut": 88.0,
-    "fin": 96.3,
-    "fondu": 0,
-    "fondu_entree": 0.4
+    "fondu_entree": 0.55
    }
   ],
-  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » ni sa flèche (carte_fin.py) : cadres d'abord, puis robot et bulle « Merci d'avoir regardé ! » comme l'animation de l'original",
+  "_cartes": "carte de fin de l'original refaite en français (carte_fin.py), même animation : voile clair qui descend du haut (70,35-70,8), paysage au trait en fondu (71,3-71,75), disque et rectangle en fondu (70,9-71,5), titre « Merci de votre attention ! » en fondu (71,15-71,7) ; sans « Subscribe » ni sa flèche ; disque = logo de points, rectangle = image réelle de la démo FR",
   "zoom_auto_marge": 60
  },
  "voix": {

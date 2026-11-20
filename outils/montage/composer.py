@@ -16,6 +16,8 @@
   Une image PNG avec transparence se pose par-dessus la vidéo (légende, flèche, ellipse) ; plusieurs cartes peuvent se superposer.
   "revelation": "gauche_droite" (PNG transparent) : pendant fondu_entree, le contenu apparaît de gauche à droite (titre
   manuscrit « écrit » des cartes de section, vidéo 040) au lieu d'un fondu.
+  "revelation": "haut_bas" (avec "bord": px, défaut 80) : pendant fondu_entree, la carte recouvre l'image du haut vers le bas
+  (voile qui descend, bord adouci, easing ; carte de fin de 052) ; PNG opaque ou transparent.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"(, {style})], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
   Un 4ᵉ élément facultatif surcharge ce style pour un titre : {police, taille, couleur, y_centre, x (bord gauche, sinon centré),
@@ -507,7 +509,11 @@ for c in mt.get('cartes', []):
     if c.get('revelation') == 'gauche_droite' and al is not None:   # texte « écrit » de gauche à droite pendant fondu_entree
         cols = np.where(al[..., 0].max(axis=0) > 0.02)[0]
         if len(cols):
-            rev = (float(cols.min()), float(cols.max()))
+            rev = ('gd', float(cols.min()), float(cols.max()))
+    elif c.get('revelation') == 'haut_bas':   # voile qui descend du haut de l'image pendant fondu_entree (bord adouci, avec easing)
+        if al is None:
+            al = np.ones((H, W, 1), np.float32)
+        rev = ('hb', 0.0, float(H), float(c.get('bord', 80)))
     CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)),
                    np.ascontiguousarray(im[..., :3]), al, rev))
 
@@ -519,8 +525,15 @@ def carte(out, tau):
             k = 1.0
             if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
             if tau > fin and fo > 0: k = 1 - (tau - fin) / fo
+            if rev is not None and tau < deb and rev[0] == 'hb':   # révélation haut → bas (bord adouci de rev[3] px)
+                b = rev[3]
+                y = ease(min(1.0, max(0.0, k))) * (rev[2] + b)
+                m = np.clip((y - np.arange(H, dtype=np.float32)) / b, 0, 1)[:, None, None]
+                a = al * m
+                out = (out.astype(np.float32) * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
+                continue
             if rev is not None and tau < deb:   # révélation : masque qui avance de gauche à droite (bord adouci de 40 px)
-                x = rev[0] + min(1.0, max(0.0, k)) * (rev[1] - rev[0] + 40)
+                x = rev[1] + min(1.0, max(0.0, k)) * (rev[2] - rev[1] + 40)
                 m = np.clip((x - np.arange(W, dtype=np.float32)) / 40.0, 0, 1)[None, :, None]
                 a = al * m
                 out = (out.astype(np.float32) * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)

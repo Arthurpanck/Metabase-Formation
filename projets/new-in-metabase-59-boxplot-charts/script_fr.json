@@ -1,0 +1,75 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 59: Boxplot charts » (79 s ; voix EN de 0 à 70,3 s, carte de fin muette de 70,35 à 79 s), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début de phrase, ou instant de l'action quand la phrase EN couvre plusieurs actions (survol Gizmo 17,6 ; clic Price 35,6 ; Visualiser 38,5 ; Visualisation 39,72 ; roue 51,3 ; onglet Affichage 53,6 ; survol des moustaches puis des points 59,0-60,25 ; interrupteur des valeurs 61,35), pour ne jamais annoncer une action avant qu'elle ait lieu. Le clic sur « Éditeur » (26,55) n'est pas commenté (comme l'original) : la réplique est coupée à cet instant. Phrases 1-2 fusionnées (0-10,34) et 3-4 fusionnées (10,34-17,6), créneaux trop courts sinon. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les 15 planches de travail/<slug>/contexte/. Choix (consignes utilisateur) : aucune mention de nouveauté ni de version (« Box plots are now in Metabase » → « Voici les boîtes à moustaches dans Metabase » ; « a new option for box plots » → « Visualisation » propose la « Boîte à moustaches ») ; aucun appel à s'abonner / liker / tutoriel. Noms de colonnes anglais (Price, Category) cités à l'écran mais lus « prix » / « catégorie » ; « unbinned » = « sans regroupement » (l'écran affiche « Sans regroupement en classes », tronqué) ; « show the value on data points » = « les valeurs, ici les médianes » (l'interrupteur affiche les médianes $50.06…). Le survol des moustaches (59,0) ne permet pas de les nommer plus tôt : la réplique de 53,6 annonce les réglages, la liste vient au survol.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Voici les boîtes à moustaches dans Metabase : pour voir comment vos données se répartissent, au-delà du total ou de la moyenne, c'est l'idéal."
+  },
+  {
+   "t": 10.34,
+   "texte": "Ici, on analyse le prix des produits par catégorie : chaque boîte montre leur distribution."
+  },
+  {
+   "t": 17.6,
+   "texte": "Au survol, on lit la « Médiane », les quartiles, la « Moyenne » et l'étendue des moustaches."
+  },
+  {
+   "t": 23.84,
+   "texte": "Pour créer une boîte à moustaches,"
+  },
+  {
+   "t": 26.55,
+   "texte": "il faut une métrique et une ou deux dimensions."
+  },
+  {
+   "t": 30.64,
+   "texte": "La métrique est ici la « Somme de Price », regroupée par « Category »,",
+   "texte_oral": "La métrique est ici la somme des prix, regroupée par catégorie,"
+  },
+  {
+   "t": 35.6,
+   "texte": "et « Price », sans regroupement.",
+   "texte_oral": "et le prix, sans regroupement."
+  },
+  {
+   "t": 38.5,
+   "texte": "On visualise,"
+  },
+  {
+   "t": 39.72,
+   "texte": "et « Visualisation » propose la « Boîte à moustaches »."
+  },
+  {
+   "t": 43.1,
+   "texte": "Quartiles, médiane, valeurs aberrantes : Metabase calcule tout."
+  },
+  {
+   "t": 47.64,
+   "texte": "Vous pouvez aussi personnaliser l'affichage :"
+  },
+  {
+   "t": 51.3,
+   "texte": "je clique sur la petite roue,"
+  },
+  {
+   "t": 53.6,
+   "texte": "puis sur « Affichage » : on règle les moustaches,"
+  },
+  {
+   "t": 57.64,
+   "texte": "on affiche ou on masque les points,"
+  },
+  {
+   "t": 60.85,
+   "texte": "et on affiche les valeurs, ici les médianes."
+  },
+  {
+   "t": 64.02,
+   "texte": "Et voilà."
+  },
+  {
+   "t": 64.98,
+   "texte": "Essayez-les dès qu'un groupe a plusieurs valeurs, et voyez ce qui ressort."
+  }
+ ]
+}
