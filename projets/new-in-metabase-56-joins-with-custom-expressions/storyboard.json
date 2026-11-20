@@ -1,0 +1,1237 @@
+{
+ "source": "videos_en/048_Avance_New_in_Metabase_56_Joins_with_custom_expressions.mp4",
+ "duree": 77.53,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.86,
+   "texte_en": "In meta-base version 56 we introduce joins with custom expressions.",
+   "texte_en_corrige": "In Metabase version 56 we introduce joins with custom expressions."
+  },
+  {
+   "t": 5.36,
+   "fin": 21.2,
+   "texte_en": "Let me show you how it works Let's come up here to new and we'll say question I'm gonna connect to the accounts table and let's go ahead and join that with the people table Next for our join conditions Maybe we want to do a constant.",
+   "texte_en_corrige": "Let me show you how it works. Let's come up here to New, and we'll say Question. I'm going to connect to the Accounts table, and let's go ahead and join that with the People table. Next, for our join conditions, maybe we want to do a constant."
+  },
+  {
+   "t": 21.22,
+   "fin": 32.62,
+   "texte_en": "So let's come here to custom expression and now we have the ability to do constant So like I could do like a 1 equals 1 which is awesome.",
+   "texte_en_corrige": "So let's come here to Custom Expression, and now we have the ability to do a constant. So like I could do a 1 equals 1, which is awesome."
+  },
+  {
+   "t": 33.0,
+   "fin": 48.04,
+   "texte_en": "But for this example, let's go ahead and click on this one We'll go back and for people you can see we have a column called name So I'm gonna select that if we go back here for the accounts table We only have a first name and last name.",
+   "texte_en_corrige": "But for this example, let's go ahead and click on this one. We'll go back, and for People you can see we have a column called Name, so I'm going to select that. If we go back here for the Accounts table, we only have a first name and last name."
+  },
+  {
+   "t": 48.04,
+   "fin": 65.32,
+   "texte_en": "So maybe what we want to do is create another custom expression So I'm gonna go ahead and paste that in so we have a concat of a first name and last name So I can hit update So now we have this awesome join condition when I hit play you can see it joins pretty cool.",
+   "texte_en_corrige": "So maybe what we want to do is create another custom expression. So I'm going to go ahead and paste that in, so we have a concat of a first name and last name. So I can hit Update. So now we have this awesome join condition. When I hit play you can see it joins pretty cool."
+  },
+  {
+   "t": 65.36,
+   "fin": 66.48,
+   "texte_en": "Have fun with it.",
+   "texte_en_corrige": "Have fun with it."
+  },
+  {
+   "t": 66.64,
+   "fin": 67.12,
+   "texte_en": "Cheers",
+   "texte_en_corrige": "Cheers."
+  }
+ ],
+ "zooms": [
+  [
+   7.85,
+   8.9,
+   9.28,
+   10.25,
+   1.767
+  ],
+  [
+   11.7,
+   12.5,
+   12.6,
+   13.65,
+   1.767
+  ],
+  [
+   14.75,
+   15.45,
+   15.6,
+   16.7,
+   1.767
+  ],
+  [
+   23.25,
+   24.1,
+   25.65,
+   26.65,
+   1.767
+  ],
+  [
+   31.15,
+   32.0,
+   32.1,
+   33.05,
+   1.767
+  ],
+  [
+   37.05,
+   37.95,
+   41.2,
+   42.2,
+   1.767
+  ],
+  [
+   45.2,
+   46.05,
+   49.1,
+   50.1,
+   1.767
+  ],
+  [
+   52.0,
+   52.9,
+   57.6,
+   58.7,
+   1.767
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.891,
+   0.0
+  ],
+  [
+   0.136,
+   0.502
+  ],
+  [
+   0.107,
+   0.519
+  ],
+  [
+   0.609,
+   0.664
+  ],
+  [
+   0.624,
+   0.305
+  ],
+  [
+   0.678,
+   0.741
+  ],
+  [
+   0.586,
+   0.754
+  ],
+  [
+   0.671,
+   0.635
+  ]
+ ],
+ "fondus": [
+  [
+   6.65,
+   6.85
+  ],
+  [
+   67.4,
+   67.75
+  ]
+ ],
+ "fenetre_ref": [
+  238,
+  115,
+  1446,
+  849
+ ],
+ "changements_ecran": [
+  0.2,
+  1.0,
+  3.2,
+  4.6,
+  5.4,
+  6.8,
+  8.0,
+  9.2,
+  9.8,
+  11.8,
+  12.8,
+  14.0,
+  14.8,
+  15.8,
+  16.6,
+  23.4,
+  25.8,
+  31.2,
+  32.4,
+  37.0,
+  37.6,
+  41.4,
+  42.0,
+  45.2,
+  49.2,
+  50.0,
+  52.2,
+  58.0,
+  58.6,
+  67.4
+ ],
+ "actions": [
+  {
+   "t_arrivee": 0,
+   "t_clic": 6.65,
+   "type": "attente",
+   "cible": "Face cam plein cadre, voix seule",
+   "ecran": "Face cam plein cadre",
+   "phrase": 0,
+   "note": null
+  },
+  {
+   "t_arrivee": 6.7,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Fondu enchaîné face cam -> fenêtre Metabase (accueil « Greetings, Matthew »), curseur immobile",
+   "ecran": "Accueil Metabase",
+   "phrase": 1,
+   "note": null,
+   "curseur": {
+    "t_mesure": 7.0,
+    "px": [
+     1310,
+     309
+    ],
+    "fenetre": [
+     0.741,
+     0.229
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 8.0,
+   "t_clic": 8.15,
+   "type": "clic",
+   "cible": "Bouton « + New » (barre du haut, coin haut droit)",
+   "ecran": "Accueil, zoom Z1 (entrée 7,85) ; menu New ouvert à 8,25",
+   "phrase": 1,
+   "note": "Menu : Question / SQL query / Dashboard",
+   "curseur": {
+    "t_mesure": 8.0,
+    "px": [
+     1589,
+     145
+    ],
+    "fenetre": [
+     0.934,
+     0.035
+    ],
+    "zoom_f": 1.41
+   }
+  },
+  {
+   "t_arrivee": 8.75,
+   "t_clic": 9.15,
+   "type": "clic",
+   "cible": "Entrée « Question » du menu New",
+   "ecran": "Menu New zoomé",
+   "phrase": 1,
+   "note": "Modale « Pick your starting data » à 9,25",
+   "curseur": {
+    "t_mesure": 8.75,
+    "px": [
+     1536,
+     187
+    ],
+    "fenetre": [
+     0.897,
+     0.085
+    ],
+    "zoom_f": 1.76
+   }
+  },
+  {
+   "t_arrivee": 9.5,
+   "t_clic": 12.0,
+   "type": "survol",
+   "cible": "Ligne « People » de la modale « Pick your starting data » (curseur immobile/aller-retour, sans clic)",
+   "ecran": "Modale Pick your starting data, fenêtre au repos après Z1",
+   "phrase": 1,
+   "note": "Liste : People, Accounts, Products, Reviews, Orders + People ; la voix dit « connect to the accounts table »",
+   "curseur": {
+    "t_mesure": 10.0,
+    "px": [
+     1013,
+     482
+    ],
+    "fenetre": [
+     0.536,
+     0.432
+    ],
+    "zoom_f": 1.02
+   }
+  },
+  {
+   "t_arrivee": 11.75,
+   "t_clic": 12.05,
+   "type": "clic",
+   "cible": "Ligne « Accounts » de la modale",
+   "ecran": "Modale -> éditeur notebook (Data = Accounts), zoom Z2 (entrée 11,7, pic ~12,5, sortie fin 13,6)",
+   "phrase": 1,
+   "note": "Page change à ~12,2",
+   "curseur": {
+    "t_mesure": 12.0,
+    "px": [
+     625,
+     551
+    ],
+    "fenetre": [
+     0.268,
+     0.514
+    ],
+    "zoom_f": 1.6
+   }
+  },
+  {
+   "t_arrivee": 13.6,
+   "t_clic": 13.95,
+   "type": "clic",
+   "cible": "Icône « Join data » (1re icône sous le bloc Data, cercle bleu double)",
+   "ecran": "Notebook Data = Accounts ; modale « Pick data to join » à 14,05",
+   "phrase": 1,
+   "note": "Pas de zoom pendant le clic",
+   "curseur": {
+    "t_mesure": 14.0,
+    "px": [
+     277,
+     386
+    ],
+    "fenetre": [
+     0.027,
+     0.319
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 14.75,
+   "t_clic": 15.1,
+   "type": "clic",
+   "cible": "Ligne « People » de la modale « Pick data to join »",
+   "ecran": "Modale Pick data to join ; zoom Z3 (entrée 14,8, sortie 15,6-16,7)",
+   "phrase": 1,
+   "note": "Liste : Accounts, People, Products, Reviews, Orders + People ; dès 15,5 le sélecteur de colonne gauche est ouvert d’office",
+   "curseur": {
+    "t_mesure": 15.0,
+    "px": [
+     591,
+     551
+    ],
+    "fenetre": [
+     0.244,
+     0.513
+    ],
+    "zoom_f": 1.52
+   }
+  },
+  {
+   "t_arrivee": 17.75,
+   "t_clic": 20.0,
+   "type": "survol",
+   "cible": "Sélecteur gauche « Accounts : Pick a column… » de la condition (liste Accounts : ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At…)",
+   "ecran": "Dropdown de colonnes ouvert, pas de zoom",
+   "phrase": 1,
+   "note": "Curseur va-et-vient, la voix : « Maybe we want to do a constant »",
+   "curseur": {
+    "t_mesure": 18.5,
+    "px": [
+     1045,
+     475
+    ],
+    "fenetre": [
+     0.558,
+     0.424
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 20.25,
+   "t_clic": 21.6,
+   "type": "defilement",
+   "cible": "Molette sur la liste des colonnes Accounts jusqu’à « Custom Expression » en bas (… Trial Converted, Active Subscription, Legacy Plan, Latitude, Longitude, Country, Custom Expression)",
+   "ecran": "Liste défile",
+   "phrase": 1,
+   "note": null,
+   "curseur": {
+    "t_mesure": 21.0,
+    "px": [
+     1104,
+     602
+    ],
+    "fenetre": [
+     0.599,
+     0.574
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 22.0,
+   "t_clic": 22.35,
+   "type": "clic",
+   "cible": "Entrée « Custom Expression » en bas de la liste",
+   "ecran": "Éditeur « Custom Expression » (placeholder « Type your expression, press '[' for columns… », boutons Combine columns / Extract columns) ; zoom Z4 entrée 23,3",
+   "phrase": 2,
+   "note": null,
+   "curseur": {
+    "t_mesure": 22.25,
+    "px": [
+     1090,
+     923
+    ],
+    "fenetre": [
+     0.589,
+     0.952
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 24.5,
+   "t_clic": 24.6,
+   "type": "saisie",
+   "cible": "Éditeur de la condition gauche : texte tapé « 1 » (1 caractère, un seul appui ; curseur souris masqué)",
+   "ecran": "Zoom Z4 plateau 24,1-25,7",
+   "phrase": 2,
+   "note": "Validation (Entrée ou « Done ») non visible entre 25,7 et 27,2 : puce « 1 » à gauche à 27,25"
+  },
+  {
+   "t_arrivee": 27.25,
+   "t_clic": 28.25,
+   "type": "survol",
+   "cible": "Sélecteur droit « People : Pick a column… » (liste People ouverte d’office)",
+   "ecran": "Liste People : ID, Address, Email, Password, Name, City, Longitude, State, Source, Birth Date, Zip, Latitude, Created At",
+   "phrase": 2,
+   "note": null,
+   "curseur": {
+    "t_mesure": 27.5,
+    "px": [
+     1070,
+     461
+    ],
+    "fenetre": [
+     0.575,
+     0.408
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 28.75,
+   "t_clic": 29.85,
+   "type": "clic",
+   "cible": "Entrée « Custom Expression » en bas de la liste People (après molette)",
+   "ecran": "Éditeur Custom Expression à 30,25",
+   "phrase": 2,
+   "note": "Instant du clic ±0,1 (changement de la zone à 29,87)",
+   "curseur": {
+    "t_mesure": 29.75,
+    "px": [
+     1153,
+     949
+    ],
+    "fenetre": [
+     0.633,
+     0.982
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 30.5,
+   "t_clic": 31.0,
+   "type": "saisie",
+   "cible": "Éditeur de la condition droite : « 1 » tapé puis validé ; souris masquée",
+   "ecran": "Chip « 1 = 1 » à 31,0 ; zoom Z5 entrée 31,17, sortie à 32,05-33,0",
+   "phrase": 2,
+   "note": "Voix : « a 1 equals 1 which is awesome »"
+  },
+  {
+   "t_arrivee": 34.3,
+   "t_clic": 34.95,
+   "type": "clic",
+   "cible": "Puce droite « 1 » de la condition « 1 = 1 »",
+   "ecran": "Éditeur Custom Expression droit ouvert (35,5)",
+   "phrase": 3,
+   "note": null,
+   "curseur": {
+    "t_mesure": 34.5,
+    "px": [
+     997,
+     464
+    ],
+    "fenetre": [
+     0.525,
+     0.411
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 36.0,
+   "t_clic": 36.85,
+   "type": "clic",
+   "cible": "Flèche retour « < Custom Expression » en haut de l’éditeur",
+   "ecran": "Retour à la liste des colonnes People ; zoom Z6 entrée 37,05",
+   "phrase": 3,
+   "note": null,
+   "curseur": {
+    "t_mesure": 36.75,
+    "px": [
+     1012,
+     516
+    ],
+    "fenetre": [
+     0.535,
+     0.472
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 38.5,
+   "t_clic": 41.05,
+   "type": "clic",
+   "cible": "Colonne « Name » de People (survol de City/Email/Password, puis clic sur Name)",
+   "ecran": "Zoom Z6 plateau 37,9-41,2 ; chips « 1 = People Name » à 41,5",
+   "phrase": 3,
+   "note": "Instant du clic ±0,15 (curseur immobile à 40,75-41,0)",
+   "curseur": {
+    "t_mesure": 40.5,
+    "px": [
+     1093,
+     765
+    ],
+    "fenetre": [
+     0.592,
+     0.766
+    ],
+    "zoom_f": 1.77
+   }
+  },
+  {
+   "t_arrivee": 42.5,
+   "t_clic": 43.25,
+   "type": "clic",
+   "cible": "Puce gauche « 1 » de la condition",
+   "ecran": "Éditeur Custom Expression gauche ouvert à 43,5",
+   "phrase": 3,
+   "note": null,
+   "curseur": {
+    "t_mesure": 43.0,
+    "px": [
+     936,
+     462
+    ],
+    "fenetre": [
+     0.483,
+     0.409
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 43.75,
+   "t_clic": 44.4,
+   "type": "clic",
+   "cible": "Flèche retour « < Custom Expression »",
+   "ecran": "Liste Accounts : ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At… ; zoom Z7 entrée 45,2",
+   "phrase": 3,
+   "note": "Clic ±0,15",
+   "curseur": {
+    "t_mesure": 44.0,
+    "px": [
+     951,
+     513
+    ],
+    "fenetre": [
+     0.493,
+     0.469
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 45.5,
+   "t_clic": 49.5,
+   "type": "survol",
+   "cible": "Survol de « First Name » puis « Last Name » (la voix : seulement un prénom et un nom) puis défilement jusqu’en bas de la liste",
+   "ecran": "Zoom Z7 plateau 46,0-49,1",
+   "phrase": 3,
+   "note": null,
+   "curseur": {
+    "t_mesure": 46.0,
+    "px": [
+     1000,
+     571
+    ],
+    "fenetre": [
+     0.527,
+     0.537
+    ],
+    "zoom_f": 1.75
+   }
+  },
+  {
+   "t_arrivee": 49.5,
+   "t_clic": 50.05,
+   "type": "clic",
+   "cible": "Entrée « Custom Expression » en bas de la liste Accounts",
+   "ecran": "Éditeur Custom Expression gauche vide (50,1) ; Zoom Z7 sortie 49,1-50,1",
+   "phrase": 4,
+   "note": null,
+   "curseur": {
+    "t_mesure": 49.5,
+    "px": [
+     1087,
+     696
+    ],
+    "fenetre": [
+     0.587,
+     0.685
+    ],
+    "zoom_f": 1.11
+   }
+  },
+  {
+   "t_arrivee": 52.0,
+   "t_clic": 53.9,
+   "type": "survol",
+   "cible": "Curseur immobile dans l’éditeur vide (zoom Z8 entrée 52,0)",
+   "ecran": "Éditeur vide avec placeholder",
+   "phrase": 4,
+   "note": null,
+   "curseur": {
+    "t_mesure": 53.0,
+    "px": [
+     1004,
+     573
+    ],
+    "fenetre": [
+     0.53,
+     0.539
+    ],
+    "zoom_f": 1.76
+   }
+  },
+  {
+   "t_arrivee": 53.55,
+   "t_clic": 53.9,
+   "type": "saisie",
+   "cible": "COLLAGE de la formule concat([First Name], \" \", [Last Name]) (apparition en ~0,35 s, pas une frappe lettre à lettre) ; souris immobile",
+   "ecran": "Éditeur : « concat([First Name], \" \", [Last Name]) », icônes ƒ et [()] à droite ; suggestions Combine/Extract disparues",
+   "phrase": 4,
+   "note": "Texte lu sur image zoomée à 56,0",
+   "curseur": {
+    "t_mesure": 54.0,
+    "px": [
+     1004,
+     573
+    ],
+    "fenetre": [
+     0.53,
+     0.539
+    ],
+    "zoom_f": 1.77
+   }
+  },
+  {
+   "t_arrivee": 54.75,
+   "t_clic": 58.0,
+   "type": "survol",
+   "cible": "Curseur promené dans l’éditeur (lecture de la formule)",
+   "ecran": "Zoom Z8 plateau 52,8-57,7",
+   "phrase": 4,
+   "note": null,
+   "curseur": {
+    "t_mesure": 56.0,
+    "px": [
+     1038,
+     583
+    ],
+    "fenetre": [
+     0.553,
+     0.552
+    ],
+    "zoom_f": 1.77
+   }
+  },
+  {
+   "t_arrivee": 58.0,
+   "t_clic": 58.97,
+   "type": "clic",
+   "cible": "Bouton bleu « Update » (bas droite de l’éditeur, partiellement caché par la bulle face cam)",
+   "ecran": "Éditeur se ferme à 59,0 ; chip « Custom Expression = People Name » ; zoom Z8 sortie 57,6-58,6",
+   "phrase": 4,
+   "note": "Curseur caché derrière la bulle entre 58,25 et 60,25"
+  },
+  {
+   "t_arrivee": 60.5,
+   "t_clic": 61.75,
+   "type": "survol",
+   "cible": "Curseur vers la flèche ▸ (Preview) à droite de la condition",
+   "ecran": "Tooltip « Preview » à 61,5",
+   "phrase": 4,
+   "note": null,
+   "curseur": {
+    "t_mesure": 61.75,
+    "px": [
+     1515,
+     464
+    ],
+    "fenetre": [
+     0.883,
+     0.411
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 61.75,
+   "t_clic": 62.0,
+   "type": "clic",
+   "cible": "Bouton ▸ « Preview » (flèche à droite de la ligne de jointure)",
+   "ecran": "Aperçu : spinner à 62,1 ; tableau à 62,3",
+   "phrase": 4,
+   "note": null,
+   "curseur": {
+    "t_mesure": 62.0,
+    "px": [
+     1516,
+     464
+    ],
+    "fenetre": [
+     0.884,
+     0.411
+    ],
+    "zoom_f": 1.0
+   }
+  },
+  {
+   "t_arrivee": 62.5,
+   "t_clic": 67.3,
+   "type": "survol",
+   "cible": "Curseur immobile sur le tableau d’aperçu (ligne 7, colonne Created At) ; page défilée (Filter/Summarize masqués) dès 63,5",
+   "ecran": "Aperçu : ID, Email, First Name, Last Name, Plan, Source, Seats, Created At, Trial Ends At, Canceled At",
+   "phrase": 4,
+   "note": "Le présentateur fait le signe de paix dans la bulle à ~66,3",
+   "curseur": {
+    "t_mesure": 64.5,
+    "px": [
+     1209,
+     794
+    ],
+    "fenetre": [
+     0.672,
+     0.8
+    ],
+    "zoom_f": 1.0
+   }
+  }
+ ],
+ "_doc": "Voir actions[].curseur : px dans le cadre non zoomé et fraction de fenetre_ref.",
+ "phrases_note": "Whisper small.en : « meta-base » = Metabase ; la voix dit « paste that in » (collage), donc la formule n'est pas tapée. Aucune phrase après 67,12 s : la carte de fin (67,6-77,5) est muette. Voix du présentateur 0-67,1 s ; vidéo 77,53 s (audio 78 s).",
+ "zooms_detail": [
+  {
+   "id": "Z1",
+   "entree": [
+    7.85,
+    8.9
+   ],
+   "pic_debut": 8.9,
+   "sortie": [
+    9.28,
+    10.25
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1526,
+    115
+   ],
+   "contenu": "Accueil : bouton « + New » en haut à droite (y=115 = bord haut de la fenêtre), menu New puis « Question »",
+   "phrase": 1
+  },
+  {
+   "id": "Z2",
+   "entree": [
+    11.7,
+    12.5
+   ],
+   "pic": [
+    12.5,
+    12.6
+   ],
+   "sortie": [
+    12.6,
+    13.65
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    435,
+    541
+   ],
+   "contenu": "Modale « Pick your starting data » -> clic « Accounts » -> notebook Data = Accounts. Palier quasi nul (zoom en aller-retour ; entrée f=1,30 à 11,75, 1,60 à 12,0, 1,75 à 12,5, 1,49 à 12,75)",
+   "phrase": 1
+  },
+  {
+   "id": "Z3",
+   "entree": [
+    14.75,
+    15.45
+   ],
+   "pic": [
+    15.45,
+    15.6
+   ],
+   "sortie": [
+    15.6,
+    16.7
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    393,
+    556
+   ],
+   "contenu": "Modale « Pick data to join » -> clic « People » -> sélecteur gauche de la condition ouvert (f=1,52 à 15,0, 1,74 à 15,5, 1,64 à 15,75)",
+   "phrase": 1
+  },
+  {
+   "id": "Z4",
+   "entree": [
+    23.25,
+    24.1
+   ],
+   "pic": [
+    24.1,
+    25.65
+   ],
+   "sortie": [
+    25.65,
+    26.65
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1118,
+    679
+   ],
+   "contenu": "Éditeur Custom Expression gauche : saisie de « 1 »",
+   "phrase": 2
+  },
+  {
+   "id": "Z5",
+   "entree": [
+    31.15,
+    32.0
+   ],
+   "pic": [
+    32.0,
+    32.1
+   ],
+   "sortie": [
+    32.1,
+    33.05
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1140,
+    374
+   ],
+   "contenu": "Chip « 1 = 1 » de la condition (résultat de la saisie du 2e « 1 ») ; palier quasi nul",
+   "phrase": 2
+  },
+  {
+   "id": "Z6",
+   "entree": [
+    37.05,
+    37.95
+   ],
+   "pic": [
+    37.95,
+    41.2
+   ],
+   "sortie": [
+    41.2,
+    42.2
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1218,
+    744
+   ],
+   "contenu": "Liste des colonnes People : choix de « Name » (à 41,5 chip « 1 = People Name »)",
+   "phrase": 3
+  },
+  {
+   "id": "Z7",
+   "entree": [
+    45.2,
+    46.05
+   ],
+   "pic": [
+    46.05,
+    49.1
+   ],
+   "sortie": [
+    49.1,
+    50.1
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1085,
+    755
+   ],
+   "contenu": "Liste des colonnes Accounts (First Name, Last Name…), défilement jusqu'à « Custom Expression »",
+   "phrase": 3
+  },
+  {
+   "id": "Z8",
+   "entree": [
+    52.0,
+    52.9
+   ],
+   "pic": [
+    52.9,
+    57.6
+   ],
+   "sortie": [
+    57.6,
+    58.7
+   ],
+   "facteur": 1.767,
+   "point_fixe_px": [
+    1208,
+    654
+   ],
+   "contenu": "Éditeur Custom Expression : collage de concat([First Name], \" \", [Last Name]) puis lecture ; sortie juste avant « Update »",
+   "phrase": 4
+  }
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom, fenetre_ref [0,0,1920,948] FAUX (fond bleu uni mais ombre portée sous la fenêtre prise pour la fenêtre). Remesure SIFT (cv2.SIFT + estimateAffinePartial2D, bulle masquée) image à 4 i/s puis 30 i/s sur les transitions. FACTEUR CONSTANT 1,767 (=√3,12) pour les 8 zooms. Courbe : ease-out exponentielle, entrée ≈1,05-1,15 s (f=1,41 à +0,25 s ; 1,66 à +0,5 s ; 1,74 à +0,8 s), sortie ≈1,0-1,1 s (1,76 -> 1,50 à +0,15 ; 1,24 à +0,3 ; 1,10 à +0,55 ; 1,02 à +0,8). Chaque zoom a UN point fixe (aucun panoramique). Le point fixe Z1 a y=115 = bord haut de la fenêtre ; le curseur de la vidéo grossit avec le zoom (11x18 px au repos, 21x34 en zoom). Flou de mouvement léger pendant les transitions. Les zooms Z2, Z3, Z5 n'ont pas de palier (aller-retour continu).",
+ "fenetre_note": "Mesuré sur l'image à 36,0 s (hors zoom) : pixels quasi blancs (somme RVB>690) x 238-1683, y 115-963 => 1446 x 849 px, rapport l/h 1,703. L'ombre portée (foncée) s'étend de x 192-1727, y 100-1037 : ne pas la prendre pour la fenêtre. Coins arrondis ~10 px (haut-gauche : 9 px de décalage à y=115, 0 à y=121). Fenêtre complète (bas arrondi visible à y=963, contenu non coupé). Contenu de page sous la barre du navigateur : AUCUNE barre de navigateur dans la fenêtre : l'app Metabase commence à y=115 (barre d'app : hamburger, logo, champ Search, bouton « + New », engrenage, haut ≈ 46 px) ; séparateur sous le fil d'Ariane à y≈229. Viewport conseillé 1600 x 939 (=1600*849/1446). Échelle d'interface : bouton « + New » 36 px, « Visualize » 40 px, ligne d'en-tête app+fil d'Ariane 114 px => échelle ≈ 1,0 (largeur CSS d'origine ≈ 1446-1500 px ; non 1600) : cf. PIEGES v26.",
+ "fond": "#4f9ce4 (bleu uni ; léger dégradé sombre dû à l'ombre sous la fenêtre : #4d96da en bas, #4f9ae0 en haut)",
+ "fondus_note": "6,65-6,85 : fondu enchaîné rapide (~0,2 s) face cam plein cadre -> fenêtre Metabase + bulle (la bulle apparaît dans le même fondu, en bas à droite). 67,4-67,75 : fenêtre floutée et assombrie (67,4-67,5), noir (67,5-67,57), puis balayage de haut en bas d'un fond bleu très pâle (67,57-67,75) qui révèle la carte de fin. Aucune coupe sèche ailleurs.",
+ "hors_metabase": {
+  "face_cam_plein_cadre": {
+   "debut": 0.0,
+   "fin": 6.65,
+   "description": "Présentateur (barbe, casque, T-shirt noir) plein cadre 1920x1080 sur fond gris clair ; voix seule (phrase 0 : 0-4,86 s, puis silence 4,86-5,36 et début de phrase 1 à 5,36 sur la face cam). Aucun texte incrusté. Image: motion/facecam_plein.png"
+  },
+  "bulle_face_cam": {
+   "debut": 6.75,
+   "fin": 67.4,
+   "description": "Disque face cam, centre ≈ (1719, 879), rayon ≈ 146 px (x≈1572-1866, y≈733-1025, ±5 ; bord légèrement flou/ombré), en bas à droite, PAR-DESSUS la fenêtre qu'il cache en partie (coin bas droit : bouton « Update » vers 58 s, bas du tableau d'aperçu). Ne bouge ni ne grossit pendant les zooms. Le présentateur fait un signe de paix à ~66,3-67,3 s (motion/bulle_paix_66.4s.png). Image: motion/fenetre_repos_bulle.png"
+  },
+  "carte_fin": {
+   "debut": 67.6,
+   "fin": 77.53,
+   "description": "Fond uni #ebf4fb ; titre « Thanks for watching! » (gras/black, sans-serif type Lato Black, ~64 px, couleur #0d3f6f) bbox x 1012-1600, y 245-300, centré au-dessus du rectangle ; rectangle blanc #ffffff à coins arrondis (~20 px, fin liseré bleu pâle) x 994-1626, y 355-706 (emplacement vidéo YouTube suggérée, VIDE) ; disque blanc x 280-578, y 391-689 (centre ≈ (429,540), r≈149, emplacement logo de chaîne, VIDE) ; « Subscribe » en écriture manuscrite italique #4f9ae6 (~55 px) x 338-545, y 745-800, avec une flèche courbe bleue pointant vers le disque (x 540-580, y 695-765) ; en bas, illustration filaire bleu très pâle de paysage (montagnes, phare au centre x≈820, pont à haubans x≈1100-1450, voilier x≈1340, collines), y 760-1040. Muette. Statique de 68,5 à 77,5 s (diff d'images ≈0). Images: motion/fin_77s.png, fin_70s.png"
+  }
+ },
+ "motion_design": [
+  {
+   "quoi": "Fondu face cam -> fenêtre",
+   "t": [
+    6.65,
+    6.85
+   ],
+   "image": "motion/fenetre_repos_bulle.png",
+   "detail": "crossfade ~0,2 s"
+  },
+  {
+   "quoi": "Zooms caméra x1,767 (8)",
+   "t": "voir zooms_detail",
+   "detail": "ease-out, flou de mouvement léger, point fixe unique ; PAS un habillage interface : à rejouer au montage (composer.py)",
+   "image": "motion/zoom_plateau_40s.png"
+  },
+  {
+   "quoi": "Bulle face cam ronde",
+   "t": [
+    6.75,
+    67.4
+   ],
+   "detail": "voir hors_metabase.bulle_face_cam",
+   "image": "motion/bulle_paix_66.4s.png"
+  },
+  {
+   "quoi": "Transition vers la carte de fin",
+   "t": [
+    67.4,
+    67.75
+   ],
+   "detail": "flou+assombrissement -> noir -> balayage haut->bas bleu pâle",
+   "image": "motion/fin_noir_67.5.png"
+  },
+  {
+   "quoi": "Carte de fin « Thanks for watching! / Subscribe »",
+   "t": [
+    67.6,
+    77.53
+   ],
+   "detail": "voir hors_metabase.carte_fin",
+   "image": "motion/fin_77s.png"
+  },
+  {
+   "quoi": "AUCUN titre incrusté, flèche, surlignage ni schéma pendant la démo",
+   "t": [
+    6.75,
+    67.4
+   ],
+   "detail": "seul habillage = bulle + fond bleu + ombre sous la fenêtre"
+  }
+ ],
+ "mesure": {
+  "methode": "Planches 2 s pour le plan (décalées d'~1 s, cf. PIEGES) ; images 4 i/s (/analyse/q) pour curseur (détection blob noir) et fenêtre ; SIFT 4 i/s et 30 i/s pour zooms ; différences d'images 30 i/s pour clics (apparition d'un menu/popover) et collage. Coordonnées d'actions en px du cadre 1920x1080 NON zoomé (conversion : x = fp + (x_écran - fp)/f) et en fraction de fenetre_ref ((x-238)/1446, (y-115)/849). Curseur = coin haut-gauche du blob +1 px.",
+  "doutes": [
+   "Instants de clic ±0,1 s sauf mention ; plusieurs clics déduits de l'apparition du menu/éditeur, pas du curseur (qui ne montre pas d'animation de clic).",
+   "Validation de l'expression « 1 » (gauche) entre 25,7 et 27,2 : ni Done ni Entrée visibles (zoom/curseur caché). Idem 2e « 1 » à ~30,8.",
+   "Sélecteurs de colonne : dans 15,5-22 la liste gauche s'ouvre d'office après le choix de People (aucun clic) ; idem liste droite à 27,25 après validation de la gauche.",
+   "Le bouton « Update » est partiellement caché par la bulle : sa position exacte est estimée (clic 58,97 = fermeture de l'éditeur).",
+   "Valeurs de l'aperçu : lignes lues sur images 66 s (pas toutes lisibles).",
+   "Échelle d'interface ≈ 1,0 (New = 36 px) : largeur CSS d'origine ≈ 1450-1500 px, à confirmer par le contrôle de largeur des éléments."
+  ]
+ },
+ "etat_initial": {
+  "t0": 0.0,
+  "page": "Face cam plein cadre (0-6,65 s) puis page d'accueil Metabase « Greetings, Matthew » (bonjour + x-rays : A summary of Accounts, Some insights about People, A glance at Orders, Some insights about Analytic Events, A summary of Products, A glance at Feedback, A look at Reviews, A look at Invoices, Metabase tips ; barre latérale : Home, Add data, How to use Metabase, Examples ; Collections : Our analytics, Your personal collection ; Data : Databases, Models, Metrics ; Trash)",
+  "description": "Utilisateur « Matthew » (prénom), base « Sample Database » avec tables Accounts, People, Products, Reviews, Orders + People (modèle dans « Examples »). Table « Analytic Events », « Invoices », « Feedback » existent aussi (x-rays). « Orders + People » est un élément récent dans « In Examples »."
+ },
+ "donnees": {
+  "selection_depart": {
+   "modale_Pick_your_starting_data": [
+    "People (en Recents, en 1er, « In Sample Database (Public) »)",
+    "Accounts",
+    "Products",
+    "Reviews",
+    "Orders + People (« In Examples »)"
+   ],
+   "onglets": [
+    "Recents",
+    "Tables",
+    "Collections"
+   ],
+   "choix": "Accounts"
+  },
+  "jointure": {
+   "table_gauche": "Accounts",
+   "type_de_jointure": "icône diagramme de Venn (jointure gauche par défaut)",
+   "table_droite": "People",
+   "modale_Pick_data_to_join": [
+    "Accounts",
+    "People",
+    "Products",
+    "Reviews",
+    "Orders + People"
+   ],
+   "choix": "People"
+  },
+  "colonnes_Accounts": [
+   "ID",
+   "Email",
+   "First Name",
+   "Last Name",
+   "Plan",
+   "Source",
+   "Seats",
+   "Created At",
+   "Trial Ends At",
+   "Canceled At",
+   "Trial Converted",
+   "Active Subscription",
+   "Legacy Plan",
+   "Latitude",
+   "Longitude",
+   "Country",
+   "+ Custom Expression en bas"
+  ],
+  "colonnes_People": [
+   "ID",
+   "Address",
+   "Email",
+   "Password",
+   "Name",
+   "City",
+   "Longitude",
+   "State",
+   "Source",
+   "Birth Date",
+   "Zip",
+   "Latitude",
+   "Created At",
+   "+ Custom Expression en bas"
+  ],
+  "conditions": [
+   "Étape 1 : Custom Expression gauche = 1 ; Custom Expression droite = 1 -> chip « 1 = 1 » (+ bouton « + » à droite)",
+   "Étape 2 : droite remplacée par colonne « People > Name » : « 1 = People Name »",
+   "Étape 3 : gauche remplacée par Custom Expression collée : concat([First Name], \" \", [Last Name]) -> « Custom expression = People Name »"
+  ],
+  "formule_finale": "concat([First Name], \" \", [Last Name])",
+  "editeur_custom_expression": {
+   "titre": "< Custom Expression",
+   "placeholder": "Type your expression, press '[' for columns…",
+   "boutons_bas": [
+    "Combine columns",
+    "Extract columns",
+    "Cancel",
+    "Update"
+   ],
+   "icones": "ƒ et [()] à droite"
+  },
+  "apercu_final": {
+   "colonnes": [
+    "(ID ligne)",
+    "Email",
+    "First Name",
+    "Last Name",
+    "Plan",
+    "Source",
+    "Seats",
+    "Created At",
+    "Trial Ends At",
+    "Canceled At"
+   ],
+   "lignes": [
+    [
+     "1",
+     "kali-marc@gmail.example",
+     "Marc",
+     "Kali",
+     "Basic",
+     "Facebook",
+     "32",
+     "September 15, 2020, 4:11 PM",
+     "September 30, 2020, 12:00 PM",
+     ""
+    ],
+    [
+     "6",
+     "magnus.carroll@yahoo.example",
+     "Magnus",
+     "Carroll",
+     "Basic",
+     "",
+     "",
+     "September 23, 2020, 10:02 PM",
+     "October 8, 2020, 12:00 PM",
+     "October 7, 2020, 8:00 PM"
+    ],
+    [
+     "7",
+     "conner.o.mekhi@hotmail.example",
+     "Mekhi",
+     "O'Conner",
+     "Basic",
+     "Google",
+     "19",
+     "September 24, 2020, 2:59 PM",
+     "October 9, 2020, 12:00 PM",
+     ""
+    ],
+    [
+     "8",
+     "prince-schowalter@hotmail.example",
+     "Prince",
+     "Schowalter",
+     "Basic",
+     "",
+     "",
+     "September 24, 2020, 7:32 PM",
+     "October 9, 2020, 12:00 PM",
+     "November 3, 2021"
+    ],
+    [
+     "9",
+     "johns-mikel@gmail.example",
+     "Mikel",
+     "Johns",
+     "Premium",
+     "",
+     "1",
+     "September 26, 2020, 5:51 PM",
+     "October 11, 2020, 12:00 PM",
+     "October 12, 2020"
+    ],
+    [
+     "10",
+     "elijah-rohan@gmail.example",
+     "Elijah",
+     "Rohan",
+     "Basic",
+     "Invite",
+     "5",
+     "September 28, 2020, 10:49 PM",
+     "October 28, 2020, 1:31 AM",
+     "November 27, 2020"
+    ]
+   ],
+   "note": "10 lignes d'aperçu (Metabase limite à 10), défilement horizontal visible ; les colonnes de People ne sont pas visibles sans défilement. Lignes 2-5 non relues (seules les lignes 6-10 sont lisibles à pleine résolution)."
+  }
+ },
+ "notes_version": [
+  "Metabase 56 : nouveauté = « Custom Expression » dans une condition de jointure (gauche et droite), y compris des constantes (1 = 1) ; panneau « Custom Expression » avec boutons « Combine columns » / « Extract columns » (suggestions) et bouton « Update ».",
+  "Après choix de la table jointe, la liste de colonnes de la condition gauche s'ouvre toute seule ; après validation, la liste droite aussi.",
+  "Le bouton ▸ à droite de la ligne de jointure affiche « Preview » (aperçu de 10 lignes) au survol."
+ ],
+ "scenes_proposees": [
+  {
+   "nom": "intro_face_cam",
+   "debut": 0.0,
+   "fin": 6.65,
+   "contenu": "Face cam plein cadre (voix : phrase 0 et début phrase 1) ; à garder tel quel ou recomposer"
+  },
+  {
+   "nom": "nouvelle_question_accounts",
+   "debut": 6.65,
+   "fin": 13.6,
+   "contenu": "Accueil -> New -> Question -> Accounts (zoom Z1, Z2)"
+  },
+  {
+   "nom": "jointure_people",
+   "debut": 13.6,
+   "fin": 22.4,
+   "contenu": "icône Join -> People -> liste colonnes Accounts -> Custom Expression (Z3)"
+  },
+  {
+   "nom": "constante_1_egal_1",
+   "debut": 22.4,
+   "fin": 34.0,
+   "contenu": "saisie « 1 » gauche (Z4), liste People, Custom Expression droite, « 1 » (Z5)"
+  },
+  {
+   "nom": "colonne_name",
+   "debut": 34.3,
+   "fin": 44.5,
+   "contenu": "clic puce droite, retour, choix Name (Z6), puce gauche, retour"
+  },
+  {
+   "nom": "concat_et_apercu",
+   "debut": 44.5,
+   "fin": 67.4,
+   "contenu": "liste Accounts (Z7), Custom Expression, collage concat (Z8), Update, Preview, tableau"
+  },
+  {
+   "nom": "carte_fin",
+   "debut": 67.4,
+   "fin": 77.53,
+   "contenu": "carte « Thanks for watching! » muette"
+  }
+ ]
+}

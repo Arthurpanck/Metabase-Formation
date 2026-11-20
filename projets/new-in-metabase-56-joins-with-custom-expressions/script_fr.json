@@ -1,0 +1,81 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 56: Joins with custom expressions » (77,5 s ; voix EN 0-67,1 s, carte de fin muette 67,6-77,5), rejoué dans Metabase 0.65.6.2 en français, voix féminine (Clémence), « je » comme le présentateur. t = instant (s) dans la vidéo d'origine, posé sur le geste annoncé (actions[] de storyboard.json) ; les 7 phrases EN sont découpées en 18 répliques. Écrit en voyant les 7 planches de travail/<slug>/contexte/ et les captures travail/<slug>/ecran. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Choix : aucune mention de version ni de nouveauté (consigne : « In Metabase version 56 we introduce… » → « Voyons comment faire des jointures… ») ; tables et colonnes citées en anglais comme à l'écran (« Accounts », « People », « Name », « First Name », « Last Name ») sans aide de prononciation (précédents how-to-summarize-data, visualizing-data-with-maps) ; « 1 » et « 1 = 1 » lus « un », « un égal un » (texte_oral) ; « hit play » = bouton ▶ dont l'infobulle et le panneau affichent « Aperçu » ; l'étape FR en plus (mini-menu « Sample Database ») n'est pas commentée ; « Have fun with it. Cheers. » → « Amusez-vous bien ! » ; aucun appel à s'abonner.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Voyons comment faire des jointures avec des expressions personnalisées."
+  },
+  {
+   "t": 6.85,
+   "texte": "Je vous montre : « Nouveau », puis « Question »."
+  },
+  {
+   "t": 10.6,
+   "texte": "Je choisis la table « Accounts »,"
+  },
+  {
+   "t": 13.3,
+   "texte": "puis « Joindre des données » et « People »."
+  },
+  {
+   "t": 17.2,
+   "texte": "Pour la condition de jointure, disons une constante."
+  },
+  {
+   "t": 21.7,
+   "texte": "Je choisis « Expression personnalisée »."
+  },
+  {
+   "t": 24.8,
+   "texte": "Je tape 1, puis « Terminé ».",
+   "texte_oral": "Je tape un, puis « Terminé »."
+  },
+  {
+   "t": 28.3,
+   "texte": "À droite aussi : « Expression personnalisée », 1.",
+   "texte_oral": "À droite aussi : « Expression personnalisée », un."
+  },
+  {
+   "t": 31.95,
+   "texte": "1 = 1 : génial !",
+   "texte_oral": "Un égal un : génial !"
+  },
+  {
+   "t": 34.6,
+   "texte": "Mais ici, je clique sur ce 1, je reviens,",
+   "texte_oral": "Mais ici, je clique sur ce un, je reviens,"
+  },
+  {
+   "t": 38.0,
+   "texte": "et côté « People », une colonne « Name » : je la prends."
+  },
+  {
+   "t": 42.4,
+   "texte": "À gauche, je reviens à « Accounts » :"
+  },
+  {
+   "t": 45.3,
+   "texte": "il n'y a qu'un « First Name » et un « Last Name »."
+  },
+  {
+   "t": 49.3,
+   "texte": "Donc, encore une « Expression personnalisée » :"
+  },
+  {
+   "t": 53.3,
+   "texte": "je colle la formule, un concat de « First Name » et « Last Name »."
+  },
+  {
+   "t": 58.5,
+   "texte": "« Mettre à jour » : voilà notre condition."
+  },
+  {
+   "t": 62.2,
+   "texte": "« Aperçu » : la jointure marche. Plutôt cool !"
+  },
+  {
+   "t": 65.5,
+   "texte": "Amusez-vous bien !"
+  }
+ ]
+}

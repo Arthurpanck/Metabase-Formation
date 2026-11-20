@@ -1,0 +1,1257 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.34,
+   "text": " In meta-base version 56 we introduce joins with custom expressions. Let me show you how it works",
+   "words": [
+    [
+     0.0,
+     0.6,
+     " In"
+    ],
+    [
+     0.6,
+     0.78,
+     " meta"
+    ],
+    [
+     0.78,
+     1.0,
+     "-base"
+    ],
+    [
+     1.0,
+     1.28,
+     " version"
+    ],
+    [
+     1.28,
+     1.78,
+     " 56"
+    ],
+    [
+     1.78,
+     2.52,
+     " we"
+    ],
+    [
+     2.52,
+     3.02,
+     " introduce"
+    ],
+    [
+     3.02,
+     3.52,
+     " joins"
+    ],
+    [
+     3.52,
+     4.02,
+     " with"
+    ],
+    [
+     4.02,
+     4.36,
+     " custom"
+    ],
+    [
+     4.36,
+     4.86,
+     " expressions."
+    ],
+    [
+     5.36,
+     5.44,
+     " Let"
+    ],
+    [
+     5.44,
+     5.54,
+     " me"
+    ],
+    [
+     5.54,
+     5.7,
+     " show"
+    ],
+    [
+     5.7,
+     5.78,
+     " you"
+    ],
+    [
+     5.78,
+     5.92,
+     " how"
+    ],
+    [
+     5.92,
+     6.04,
+     " it"
+    ],
+    [
+     6.04,
+     6.34,
+     " works"
+    ]
+   ]
+  },
+  {
+   "start": 6.86,
+   "end": 10.06,
+   "text": " Let's come up here to new and we'll say question",
+   "words": [
+    [
+     6.86,
+     7.44,
+     " Let's"
+    ],
+    [
+     7.44,
+     7.54,
+     " come"
+    ],
+    [
+     7.54,
+     7.68,
+     " up"
+    ],
+    [
+     7.68,
+     7.88,
+     " here"
+    ],
+    [
+     7.88,
+     8.16,
+     " to"
+    ],
+    [
+     8.16,
+     8.5,
+     " new"
+    ],
+    [
+     8.5,
+     8.9,
+     " and"
+    ],
+    [
+     8.9,
+     9.12,
+     " we'll"
+    ],
+    [
+     9.12,
+     9.38,
+     " say"
+    ],
+    [
+     9.38,
+     10.06,
+     " question"
+    ]
+   ]
+  },
+  {
+   "start": 10.06,
+   "end": 16.42,
+   "text": " I'm gonna connect to the accounts table and let's go ahead and join that with the people table",
+   "words": [
+    [
+     10.06,
+     10.94,
+     " I'm"
+    ],
+    [
+     10.94,
+     11.06,
+     " gonna"
+    ],
+    [
+     11.06,
+     11.64,
+     " connect"
+    ],
+    [
+     11.64,
+     12.08,
+     " to"
+    ],
+    [
+     12.08,
+     12.32,
+     " the"
+    ],
+    [
+     12.32,
+     12.84,
+     " accounts"
+    ],
+    [
+     12.84,
+     13.3,
+     " table"
+    ],
+    [
+     13.3,
+     13.78,
+     " and"
+    ],
+    [
+     13.78,
+     14.02,
+     " let's"
+    ],
+    [
+     14.02,
+     14.14,
+     " go"
+    ],
+    [
+     14.14,
+     14.38,
+     " ahead"
+    ],
+    [
+     14.38,
+     14.68,
+     " and"
+    ],
+    [
+     14.68,
+     14.9,
+     " join"
+    ],
+    [
+     14.9,
+     15.18,
+     " that"
+    ],
+    [
+     15.18,
+     15.44,
+     " with"
+    ],
+    [
+     15.44,
+     15.68,
+     " the"
+    ],
+    [
+     15.68,
+     15.96,
+     " people"
+    ],
+    [
+     15.96,
+     16.42,
+     " table"
+    ]
+   ]
+  },
+  {
+   "start": 16.42,
+   "end": 18.48,
+   "text": " Next for our join conditions",
+   "words": [
+    [
+     16.42,
+     17.28,
+     " Next"
+    ],
+    [
+     17.28,
+     17.54,
+     " for"
+    ],
+    [
+     17.54,
+     17.64,
+     " our"
+    ],
+    [
+     17.64,
+     17.88,
+     " join"
+    ],
+    [
+     17.88,
+     18.48,
+     " conditions"
+    ]
+   ]
+  },
+  {
+   "start": 18.48,
+   "end": 26.08,
+   "text": " Maybe we want to do a constant. So let's come here to custom expression and now we have the ability to do constant",
+   "words": [
+    [
+     18.48,
+     19.38,
+     " Maybe"
+    ],
+    [
+     19.38,
+     19.96,
+     " we"
+    ],
+    [
+     19.96,
+     20.22,
+     " want"
+    ],
+    [
+     20.22,
+     20.4,
+     " to"
+    ],
+    [
+     20.4,
+     20.5,
+     " do"
+    ],
+    [
+     20.5,
+     20.64,
+     " a"
+    ],
+    [
+     20.64,
+     21.2,
+     " constant."
+    ],
+    [
+     21.22,
+     21.56,
+     " So"
+    ],
+    [
+     21.56,
+     21.86,
+     " let's"
+    ],
+    [
+     21.86,
+     22.02,
+     " come"
+    ],
+    [
+     22.02,
+     22.32,
+     " here"
+    ],
+    [
+     22.32,
+     22.54,
+     " to"
+    ],
+    [
+     22.54,
+     22.86,
+     " custom"
+    ],
+    [
+     22.86,
+     23.52,
+     " expression"
+    ],
+    [
+     23.52,
+     24.1,
+     " and"
+    ],
+    [
+     24.1,
+     24.3,
+     " now"
+    ],
+    [
+     24.3,
+     24.44,
+     " we"
+    ],
+    [
+     24.44,
+     24.62,
+     " have"
+    ],
+    [
+     24.62,
+     24.76,
+     " the"
+    ],
+    [
+     24.76,
+     25.08,
+     " ability"
+    ],
+    [
+     25.08,
+     25.46,
+     " to"
+    ],
+    [
+     25.46,
+     25.64,
+     " do"
+    ],
+    [
+     25.64,
+     26.08,
+     " constant"
+    ]
+   ]
+  },
+  {
+   "start": 26.08,
+   "end": 28.3,
+   "text": " So like I could do like a 1",
+   "words": [
+    [
+     26.08,
+     26.42,
+     " So"
+    ],
+    [
+     26.42,
+     26.76,
+     " like"
+    ],
+    [
+     26.76,
+     27.0,
+     " I"
+    ],
+    [
+     27.0,
+     27.12,
+     " could"
+    ],
+    [
+     27.12,
+     27.28,
+     " do"
+    ],
+    [
+     27.28,
+     27.5,
+     " like"
+    ],
+    [
+     27.5,
+     27.72,
+     " a"
+    ],
+    [
+     27.72,
+     28.3,
+     " 1"
+    ]
+   ]
+  },
+  {
+   "start": 28.82,
+   "end": 29.28,
+   "text": " equals",
+   "words": [
+    [
+     28.82,
+     29.28,
+     " equals"
+    ]
+   ]
+  },
+  {
+   "start": 30.64000000000001,
+   "end": 36.5,
+   "text": " 1 which is awesome. But for this example, let's go ahead and click on this one",
+   "words": [
+    [
+     30.64000000000001,
+     31.240000000000006,
+     " 1"
+    ],
+    [
+     31.240000000000006,
+     31.84,
+     " which"
+    ],
+    [
+     31.84,
+     32.04,
+     " is"
+    ],
+    [
+     32.04,
+     32.62,
+     " awesome."
+    ],
+    [
+     33.0,
+     33.02,
+     " But"
+    ],
+    [
+     33.02,
+     33.18,
+     " for"
+    ],
+    [
+     33.18,
+     33.38,
+     " this"
+    ],
+    [
+     33.38,
+     33.82,
+     " example,"
+    ],
+    [
+     34.36,
+     34.46,
+     " let's"
+    ],
+    [
+     34.46,
+     34.58,
+     " go"
+    ],
+    [
+     34.58,
+     34.88,
+     " ahead"
+    ],
+    [
+     34.88,
+     35.3,
+     " and"
+    ],
+    [
+     35.3,
+     35.68,
+     " click"
+    ],
+    [
+     35.68,
+     36.04,
+     " on"
+    ],
+    [
+     36.04,
+     36.24,
+     " this"
+    ],
+    [
+     36.24,
+     36.5,
+     " one"
+    ]
+   ]
+  },
+  {
+   "start": 36.5,
+   "end": 41.14,
+   "text": " We'll go back and for people you can see we have a column called name",
+   "words": [
+    [
+     36.5,
+     36.88,
+     " We'll"
+    ],
+    [
+     36.88,
+     37.02,
+     " go"
+    ],
+    [
+     37.02,
+     37.54,
+     " back"
+    ],
+    [
+     37.54,
+     38.02,
+     " and"
+    ],
+    [
+     38.02,
+     38.28,
+     " for"
+    ],
+    [
+     38.28,
+     38.72,
+     " people"
+    ],
+    [
+     38.72,
+     38.96,
+     " you"
+    ],
+    [
+     38.96,
+     39.14,
+     " can"
+    ],
+    [
+     39.14,
+     39.32,
+     " see"
+    ],
+    [
+     39.32,
+     39.48,
+     " we"
+    ],
+    [
+     39.48,
+     39.66,
+     " have"
+    ],
+    [
+     39.66,
+     39.82,
+     " a"
+    ],
+    [
+     39.82,
+     40.18,
+     " column"
+    ],
+    [
+     40.18,
+     40.64,
+     " called"
+    ],
+    [
+     40.64,
+     41.14,
+     " name"
+    ]
+   ]
+  },
+  {
+   "start": 41.14,
+   "end": 46.06,
+   "text": " So I'm gonna select that if we go back here for the accounts table",
+   "words": [
+    [
+     41.14,
+     41.62,
+     " So"
+    ],
+    [
+     41.62,
+     41.76,
+     " I'm"
+    ],
+    [
+     41.76,
+     41.82,
+     " gonna"
+    ],
+    [
+     41.82,
+     42.14,
+     " select"
+    ],
+    [
+     42.14,
+     42.52,
+     " that"
+    ],
+    [
+     42.52,
+     43.14,
+     " if"
+    ],
+    [
+     43.14,
+     43.38,
+     " we"
+    ],
+    [
+     43.38,
+     44.06,
+     " go"
+    ],
+    [
+     44.06,
+     44.42,
+     " back"
+    ],
+    [
+     44.42,
+     44.86,
+     " here"
+    ],
+    [
+     44.86,
+     45.24,
+     " for"
+    ],
+    [
+     45.24,
+     45.36,
+     " the"
+    ],
+    [
+     45.36,
+     45.7,
+     " accounts"
+    ],
+    [
+     45.7,
+     46.06,
+     " table"
+    ]
+   ]
+  },
+  {
+   "start": 46.06,
+   "end": 51.92,
+   "text": " We only have a first name and last name. So maybe what we want to do is create another custom expression",
+   "words": [
+    [
+     46.06,
+     46.36,
+     " We"
+    ],
+    [
+     46.36,
+     46.5,
+     " only"
+    ],
+    [
+     46.5,
+     46.66,
+     " have"
+    ],
+    [
+     46.66,
+     46.82,
+     " a"
+    ],
+    [
+     46.82,
+     47.06,
+     " first"
+    ],
+    [
+     47.06,
+     47.32,
+     " name"
+    ],
+    [
+     47.32,
+     47.48,
+     " and"
+    ],
+    [
+     47.48,
+     47.74,
+     " last"
+    ],
+    [
+     47.74,
+     48.04,
+     " name."
+    ],
+    [
+     48.04,
+     48.5,
+     " So"
+    ],
+    [
+     48.5,
+     48.74,
+     " maybe"
+    ],
+    [
+     48.74,
+     49.0,
+     " what"
+    ],
+    [
+     49.0,
+     49.14,
+     " we"
+    ],
+    [
+     49.14,
+     49.28,
+     " want"
+    ],
+    [
+     49.28,
+     49.44,
+     " to"
+    ],
+    [
+     49.44,
+     49.68,
+     " do"
+    ],
+    [
+     49.68,
+     50.04,
+     " is"
+    ],
+    [
+     50.04,
+     50.5,
+     " create"
+    ],
+    [
+     50.5,
+     50.84,
+     " another"
+    ],
+    [
+     50.84,
+     51.24,
+     " custom"
+    ],
+    [
+     51.24,
+     51.92,
+     " expression"
+    ]
+   ]
+  },
+  {
+   "start": 51.92,
+   "end": 58.28,
+   "text": " So I'm gonna go ahead and paste that in so we have a concat of a first name and last name",
+   "words": [
+    [
+     51.92,
+     52.74,
+     " So"
+    ],
+    [
+     52.74,
+     53.06,
+     " I'm"
+    ],
+    [
+     53.06,
+     53.16,
+     " gonna"
+    ],
+    [
+     53.16,
+     53.38,
+     " go"
+    ],
+    [
+     53.38,
+     53.58,
+     " ahead"
+    ],
+    [
+     53.58,
+     53.8,
+     " and"
+    ],
+    [
+     53.8,
+     54.04,
+     " paste"
+    ],
+    [
+     54.04,
+     54.24,
+     " that"
+    ],
+    [
+     54.24,
+     54.46,
+     " in"
+    ],
+    [
+     54.46,
+     54.94,
+     " so"
+    ],
+    [
+     54.94,
+     55.18,
+     " we"
+    ],
+    [
+     55.18,
+     55.42,
+     " have"
+    ],
+    [
+     55.42,
+     55.62,
+     " a"
+    ],
+    [
+     55.62,
+     56.06,
+     " concat"
+    ],
+    [
+     56.06,
+     56.44,
+     " of"
+    ],
+    [
+     56.44,
+     56.56,
+     " a"
+    ],
+    [
+     56.56,
+     56.8,
+     " first"
+    ],
+    [
+     56.8,
+     57.14,
+     " name"
+    ],
+    [
+     57.14,
+     57.58,
+     " and"
+    ],
+    [
+     57.58,
+     57.96,
+     " last"
+    ],
+    [
+     57.96,
+     58.28,
+     " name"
+    ]
+   ]
+  },
+  {
+   "start": 58.28,
+   "end": 59.58,
+   "text": " So I can hit update",
+   "words": [
+    [
+     58.28,
+     58.56,
+     " So"
+    ],
+    [
+     58.56,
+     58.74,
+     " I"
+    ],
+    [
+     58.74,
+     58.88,
+     " can"
+    ],
+    [
+     58.88,
+     59.12,
+     " hit"
+    ],
+    [
+     59.12,
+     59.58,
+     " update"
+    ]
+   ]
+  },
+  {
+   "start": 59.58,
+   "end": 67.12,
+   "text": " So now we have this awesome join condition when I hit play you can see it joins pretty cool. Have fun with it. Cheers",
+   "words": [
+    [
+     59.58,
+     60.12,
+     " So"
+    ],
+    [
+     60.12,
+     60.26,
+     " now"
+    ],
+    [
+     60.26,
+     60.36,
+     " we"
+    ],
+    [
+     60.36,
+     60.48,
+     " have"
+    ],
+    [
+     60.48,
+     60.62,
+     " this"
+    ],
+    [
+     60.62,
+     60.9,
+     " awesome"
+    ],
+    [
+     60.9,
+     61.22,
+     " join"
+    ],
+    [
+     61.22,
+     61.76,
+     " condition"
+    ],
+    [
+     61.76,
+     62.24,
+     " when"
+    ],
+    [
+     62.24,
+     62.38,
+     " I"
+    ],
+    [
+     62.38,
+     62.58,
+     " hit"
+    ],
+    [
+     62.58,
+     63.0,
+     " play"
+    ],
+    [
+     63.0,
+     63.54,
+     " you"
+    ],
+    [
+     63.54,
+     63.68,
+     " can"
+    ],
+    [
+     63.68,
+     63.92,
+     " see"
+    ],
+    [
+     63.92,
+     64.16,
+     " it"
+    ],
+    [
+     64.16,
+     64.46,
+     " joins"
+    ],
+    [
+     64.46,
+     65.02,
+     " pretty"
+    ],
+    [
+     65.02,
+     65.32,
+     " cool."
+    ],
+    [
+     65.36,
+     65.84,
+     " Have"
+    ],
+    [
+     65.84,
+     65.98,
+     " fun"
+    ],
+    [
+     65.98,
+     66.14,
+     " with"
+    ],
+    [
+     66.14,
+     66.48,
+     " it."
+    ],
+    [
+     66.64,
+     67.12,
+     " Cheers"
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   4.36,
+   "In meta-base version 56 we introduce joins with custom"
+  ],
+  [
+   4.36,
+   4.86,
+   "expressions."
+  ],
+  [
+   5.36,
+   8.16,
+   "Let me show you how it works Let's come up here to"
+  ],
+  [
+   8.16,
+   12.32,
+   "new and we'll say question I'm gonna connect to the"
+  ],
+  [
+   12.32,
+   15.44,
+   "accounts table and let's go ahead and join that with"
+  ],
+  [
+   15.44,
+   19.38,
+   "the people table Next for our join conditions Maybe"
+  ],
+  [
+   19.38,
+   21.2,
+   "we want to do a constant."
+  ],
+  [
+   21.22,
+   24.44,
+   "So let's come here to custom expression and now we"
+  ],
+  [
+   24.44,
+   27.28,
+   "have the ability to do constant So like I could do"
+  ],
+  [
+   27.28,
+   32.62,
+   "like a 1 equals 1 which is awesome."
+  ],
+  [
+   33.0,
+   33.82,
+   "But for this example,"
+  ],
+  [
+   34.36,
+   37.54,
+   "let's go ahead and click on this one We'll go back"
+  ],
+  [
+   37.54,
+   40.64,
+   "and for people you can see we have a column called"
+  ],
+  [
+   40.64,
+   45.24,
+   "name So I'm gonna select that if we go back here for"
+  ],
+  [
+   45.24,
+   47.74,
+   "the accounts table We only have a first name and last"
+  ],
+  [
+   47.74,
+   48.04,
+   "name."
+  ],
+  [
+   48.04,
+   51.24,
+   "So maybe what we want to do is create another custom"
+  ],
+  [
+   51.24,
+   54.46,
+   "expression So I'm gonna go ahead and paste that in"
+  ],
+  [
+   54.46,
+   58.28,
+   "so we have a concat of a first name and last name"
+  ],
+  [
+   58.28,
+   61.22,
+   "So I can hit update So now we have this awesome join"
+  ],
+  [
+   61.22,
+   65.02,
+   "condition when I hit play you can see it joins pretty"
+  ],
+  [
+   65.02,
+   65.32,
+   "cool."
+  ],
+  [
+   65.36,
+   66.48,
+   "Have fun with it."
+  ],
+  [
+   66.64,
+   67.12,
+   "Cheers"
+  ]
+ ],
+ "texte_en_corrige": [
+  {
+   "t": 0.0,
+   "fin": 4.86,
+   "texte_en_corrige": "In Metabase version 56 we introduce joins with custom expressions."
+  },
+  {
+   "t": 5.36,
+   "fin": 21.2,
+   "texte_en_corrige": "Let me show you how it works. Let's come up here to New, and we'll say Question. I'm going to connect to the Accounts table, and let's go ahead and join that with the People table. Next, for our join conditions, maybe we want to do a constant."
+  },
+  {
+   "t": 21.22,
+   "fin": 32.62,
+   "texte_en_corrige": "So let's come here to Custom Expression, and now we have the ability to do a constant. So like I could do a 1 equals 1, which is awesome."
+  },
+  {
+   "t": 33.0,
+   "fin": 48.04,
+   "texte_en_corrige": "But for this example, let's go ahead and click on this one. We'll go back, and for People you can see we have a column called Name, so I'm going to select that. If we go back here for the Accounts table, we only have a first name and last name."
+  },
+  {
+   "t": 48.04,
+   "fin": 65.32,
+   "texte_en_corrige": "So maybe what we want to do is create another custom expression. So I'm going to go ahead and paste that in, so we have a concat of a first name and last name. So I can hit Update. So now we have this awesome join condition. When I hit play you can see it joins pretty cool."
+  },
+  {
+   "t": 65.36,
+   "fin": 66.48,
+   "texte_en_corrige": "Have fun with it."
+  },
+  {
+   "t": 66.64,
+   "fin": 67.12,
+   "texte_en_corrige": "Cheers."
+  }
+ ],
+ "corrections_note": "Whisper small.en : « meta-base » -> Metabase ; majuscules des noms de tables/menus rétablies d'après l'écran ; « paste that in » = collage. Aucun nombre erroné."
+}

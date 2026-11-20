@@ -1,0 +1,1108 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 7.34,
+   "text": " In meta base version 56 we introduced the ability to select multiple values in SQL variables",
+   "words": [
+    [
+     0.0,
+     0.68,
+     " In"
+    ],
+    [
+     0.68,
+     0.86,
+     " meta"
+    ],
+    [
+     0.86,
+     1.1,
+     " base"
+    ],
+    [
+     1.1,
+     1.44,
+     " version"
+    ],
+    [
+     1.44,
+     2.12,
+     " 56"
+    ],
+    [
+     2.12,
+     2.7,
+     " we"
+    ],
+    [
+     2.7,
+     3.22,
+     " introduced"
+    ],
+    [
+     3.22,
+     3.5,
+     " the"
+    ],
+    [
+     3.5,
+     3.76,
+     " ability"
+    ],
+    [
+     3.76,
+     4.28,
+     " to"
+    ],
+    [
+     4.28,
+     4.66,
+     " select"
+    ],
+    [
+     4.66,
+     5.2,
+     " multiple"
+    ],
+    [
+     5.2,
+     5.86,
+     " values"
+    ],
+    [
+     5.86,
+     6.28,
+     " in"
+    ],
+    [
+     6.28,
+     6.7,
+     " SQL"
+    ],
+    [
+     6.7,
+     7.34,
+     " variables"
+    ]
+   ]
+  },
+  {
+   "start": 7.34,
+   "end": 12.98,
+   "text": " Let me show you what that means. All right, let's come up here to new and we'll say SQL query",
+   "words": [
+    [
+     7.34,
+     8.16,
+     " Let"
+    ],
+    [
+     8.16,
+     8.24,
+     " me"
+    ],
+    [
+     8.24,
+     8.4,
+     " show"
+    ],
+    [
+     8.4,
+     8.46,
+     " you"
+    ],
+    [
+     8.46,
+     8.56,
+     " what"
+    ],
+    [
+     8.56,
+     8.72,
+     " that"
+    ],
+    [
+     8.72,
+     9.14,
+     " means."
+    ],
+    [
+     9.92,
+     9.96,
+     " All"
+    ],
+    [
+     9.96,
+     10.12,
+     " right,"
+    ],
+    [
+     10.14,
+     10.52,
+     " let's"
+    ],
+    [
+     10.52,
+     10.62,
+     " come"
+    ],
+    [
+     10.62,
+     10.74,
+     " up"
+    ],
+    [
+     10.74,
+     10.88,
+     " here"
+    ],
+    [
+     10.88,
+     11.02,
+     " to"
+    ],
+    [
+     11.02,
+     11.28,
+     " new"
+    ],
+    [
+     11.28,
+     11.62,
+     " and"
+    ],
+    [
+     11.62,
+     11.82,
+     " we'll"
+    ],
+    [
+     11.82,
+     12.08,
+     " say"
+    ],
+    [
+     12.08,
+     12.58,
+     " SQL"
+    ],
+    [
+     12.58,
+     12.98,
+     " query"
+    ]
+   ]
+  },
+  {
+   "start": 12.98,
+   "end": 19.94,
+   "text": " I'm gonna paste in a query so you can see it's a select star from products where category equals category",
+   "words": [
+    [
+     12.98,
+     13.68,
+     " I'm"
+    ],
+    [
+     13.68,
+     13.8,
+     " gonna"
+    ],
+    [
+     13.8,
+     14.08,
+     " paste"
+    ],
+    [
+     14.08,
+     14.24,
+     " in"
+    ],
+    [
+     14.24,
+     14.4,
+     " a"
+    ],
+    [
+     14.4,
+     14.82,
+     " query"
+    ],
+    [
+     14.82,
+     15.1,
+     " so"
+    ],
+    [
+     15.1,
+     15.22,
+     " you"
+    ],
+    [
+     15.22,
+     15.38,
+     " can"
+    ],
+    [
+     15.38,
+     15.72,
+     " see"
+    ],
+    [
+     15.72,
+     16.0,
+     " it's"
+    ],
+    [
+     16.0,
+     16.1,
+     " a"
+    ],
+    [
+     16.1,
+     16.42,
+     " select"
+    ],
+    [
+     16.42,
+     16.78,
+     " star"
+    ],
+    [
+     16.78,
+     17.1,
+     " from"
+    ],
+    [
+     17.1,
+     17.6,
+     " products"
+    ],
+    [
+     17.6,
+     18.12,
+     " where"
+    ],
+    [
+     18.12,
+     18.62,
+     " category"
+    ],
+    [
+     18.62,
+     19.24,
+     " equals"
+    ],
+    [
+     19.24,
+     19.94,
+     " category"
+    ]
+   ]
+  },
+  {
+   "start": 19.94,
+   "end": 27.9,
+   "text": " This is our variable. So it's just text right now. It's a single value. So let me show you how that works I can say",
+   "words": [
+    [
+     19.94,
+     20.62,
+     " This"
+    ],
+    [
+     20.62,
+     21.02,
+     " is"
+    ],
+    [
+     21.02,
+     21.46,
+     " our"
+    ],
+    [
+     21.46,
+     22.18,
+     " variable."
+    ],
+    [
+     22.18,
+     22.66,
+     " So"
+    ],
+    [
+     22.66,
+     22.82,
+     " it's"
+    ],
+    [
+     22.82,
+     23.0,
+     " just"
+    ],
+    [
+     23.0,
+     23.3,
+     " text"
+    ],
+    [
+     23.3,
+     23.54,
+     " right"
+    ],
+    [
+     23.54,
+     23.88,
+     " now."
+    ],
+    [
+     23.88,
+     24.46,
+     " It's"
+    ],
+    [
+     24.46,
+     24.56,
+     " a"
+    ],
+    [
+     24.56,
+     24.84,
+     " single"
+    ],
+    [
+     24.84,
+     25.34,
+     " value."
+    ],
+    [
+     25.34,
+     25.68,
+     " So"
+    ],
+    [
+     25.68,
+     25.8,
+     " let"
+    ],
+    [
+     25.8,
+     25.88,
+     " me"
+    ],
+    [
+     25.88,
+     26.02,
+     " show"
+    ],
+    [
+     26.02,
+     26.12,
+     " you"
+    ],
+    [
+     26.12,
+     26.28,
+     " how"
+    ],
+    [
+     26.28,
+     26.44,
+     " that"
+    ],
+    [
+     26.44,
+     26.76,
+     " works"
+    ],
+    [
+     26.76,
+     27.16,
+     " I"
+    ],
+    [
+     27.16,
+     27.38,
+     " can"
+    ],
+    [
+     27.38,
+     27.9,
+     " say"
+    ]
+   ]
+  },
+  {
+   "start": 28.839999999999993,
+   "end": 33.74,
+   "text": " widget hit enter and if I hit play now the category is",
+   "words": [
+    [
+     28.839999999999993,
+     29.359999999999996,
+     " widget"
+    ],
+    [
+     29.359999999999996,
+     29.88,
+     " hit"
+    ],
+    [
+     29.88,
+     30.3,
+     " enter"
+    ],
+    [
+     30.3,
+     30.72,
+     " and"
+    ],
+    [
+     30.72,
+     30.84,
+     " if"
+    ],
+    [
+     30.84,
+     30.96,
+     " I"
+    ],
+    [
+     30.96,
+     31.14,
+     " hit"
+    ],
+    [
+     31.14,
+     31.46,
+     " play"
+    ],
+    [
+     31.46,
+     32.24,
+     " now"
+    ],
+    [
+     32.24,
+     32.62,
+     " the"
+    ],
+    [
+     32.62,
+     33.06,
+     " category"
+    ],
+    [
+     33.06,
+     33.74,
+     " is"
+    ]
+   ]
+  },
+  {
+   "start": 33.74,
+   "end": 37.08,
+   "text": " Widget, but what if we want to add an additional value?",
+   "words": [
+    [
+     33.74,
+     34.16,
+     " Widget,"
+    ],
+    [
+     34.18,
+     34.8,
+     " but"
+    ],
+    [
+     34.8,
+     35.08,
+     " what"
+    ],
+    [
+     35.08,
+     35.24,
+     " if"
+    ],
+    [
+     35.24,
+     35.36,
+     " we"
+    ],
+    [
+     35.36,
+     35.52,
+     " want"
+    ],
+    [
+     35.52,
+     35.64,
+     " to"
+    ],
+    [
+     35.64,
+     35.96,
+     " add"
+    ],
+    [
+     35.96,
+     36.2,
+     " an"
+    ],
+    [
+     36.2,
+     36.6,
+     " additional"
+    ],
+    [
+     36.6,
+     37.08,
+     " value?"
+    ]
+   ]
+  },
+  {
+   "start": 37.26,
+   "end": 42.96,
+   "text": " Well, I can come over here where it says multiple values and there's a nice little tooltip here that says we'll want to use",
+   "words": [
+    [
+     37.26,
+     37.54,
+     " Well,"
+    ],
+    [
+     37.66,
+     37.76,
+     " I"
+    ],
+    [
+     37.76,
+     37.9,
+     " can"
+    ],
+    [
+     37.9,
+     38.08,
+     " come"
+    ],
+    [
+     38.08,
+     38.3,
+     " over"
+    ],
+    [
+     38.3,
+     38.58,
+     " here"
+    ],
+    [
+     38.58,
+     38.88,
+     " where"
+    ],
+    [
+     38.88,
+     38.98,
+     " it"
+    ],
+    [
+     38.98,
+     39.12,
+     " says"
+    ],
+    [
+     39.12,
+     39.46,
+     " multiple"
+    ],
+    [
+     39.46,
+     40.02,
+     " values"
+    ],
+    [
+     40.02,
+     40.22,
+     " and"
+    ],
+    [
+     40.22,
+     40.4,
+     " there's"
+    ],
+    [
+     40.4,
+     40.48,
+     " a"
+    ],
+    [
+     40.48,
+     40.64,
+     " nice"
+    ],
+    [
+     40.64,
+     40.88,
+     " little"
+    ],
+    [
+     40.88,
+     41.24,
+     " tooltip"
+    ],
+    [
+     41.24,
+     41.58,
+     " here"
+    ],
+    [
+     41.58,
+     41.84,
+     " that"
+    ],
+    [
+     41.84,
+     42.14,
+     " says"
+    ],
+    [
+     42.14,
+     42.44,
+     " we'll"
+    ],
+    [
+     42.44,
+     42.54,
+     " want"
+    ],
+    [
+     42.54,
+     42.7,
+     " to"
+    ],
+    [
+     42.7,
+     42.96,
+     " use"
+    ]
+   ]
+  },
+  {
+   "start": 42.96,
+   "end": 47.94,
+   "text": " The in clause, so we'll go to multiple values. Let's change this to in",
+   "words": [
+    [
+     42.96,
+     43.38,
+     " The"
+    ],
+    [
+     43.38,
+     43.66,
+     " in"
+    ],
+    [
+     43.66,
+     44.02,
+     " clause,"
+    ],
+    [
+     44.2,
+     44.72,
+     " so"
+    ],
+    [
+     44.72,
+     45.06,
+     " we'll"
+    ],
+    [
+     45.06,
+     45.18,
+     " go"
+    ],
+    [
+     45.18,
+     45.3,
+     " to"
+    ],
+    [
+     45.3,
+     45.56,
+     " multiple"
+    ],
+    [
+     45.56,
+     46.16,
+     " values."
+    ],
+    [
+     46.44,
+     46.96,
+     " Let's"
+    ],
+    [
+     46.96,
+     47.14,
+     " change"
+    ],
+    [
+     47.14,
+     47.36,
+     " this"
+    ],
+    [
+     47.36,
+     47.6,
+     " to"
+    ],
+    [
+     47.6,
+     47.94,
+     " in"
+    ]
+   ]
+  },
+  {
+   "start": 49.059999999999995,
+   "end": 54.22,
+   "text": " Now if I come up here to category I can go ahead and select another category",
+   "words": [
+    [
+     49.059999999999995,
+     49.58,
+     " Now"
+    ],
+    [
+     49.58,
+     49.76,
+     " if"
+    ],
+    [
+     49.76,
+     49.88,
+     " I"
+    ],
+    [
+     49.88,
+     50.02,
+     " come"
+    ],
+    [
+     50.02,
+     50.18,
+     " up"
+    ],
+    [
+     50.18,
+     50.38,
+     " here"
+    ],
+    [
+     50.38,
+     50.56,
+     " to"
+    ],
+    [
+     50.56,
+     51.0,
+     " category"
+    ],
+    [
+     51.0,
+     51.68,
+     " I"
+    ],
+    [
+     51.68,
+     51.86,
+     " can"
+    ],
+    [
+     51.86,
+     52.06,
+     " go"
+    ],
+    [
+     52.06,
+     52.36,
+     " ahead"
+    ],
+    [
+     52.36,
+     52.68,
+     " and"
+    ],
+    [
+     52.68,
+     53.06,
+     " select"
+    ],
+    [
+     53.06,
+     53.56,
+     " another"
+    ],
+    [
+     53.56,
+     54.22,
+     " category"
+    ]
+   ]
+  },
+  {
+   "start": 54.22,
+   "end": 59.52,
+   "text": " So I'll select gizmo and I'll hit update filter and when we hit play now",
+   "words": [
+    [
+     54.22,
+     54.62,
+     " So"
+    ],
+    [
+     54.62,
+     54.76,
+     " I'll"
+    ],
+    [
+     54.76,
+     55.06,
+     " select"
+    ],
+    [
+     55.06,
+     55.58,
+     " gizmo"
+    ],
+    [
+     55.58,
+     56.08,
+     " and"
+    ],
+    [
+     56.08,
+     56.26,
+     " I'll"
+    ],
+    [
+     56.26,
+     56.54,
+     " hit"
+    ],
+    [
+     56.54,
+     57.0,
+     " update"
+    ],
+    [
+     57.0,
+     57.46,
+     " filter"
+    ],
+    [
+     57.46,
+     58.34,
+     " and"
+    ],
+    [
+     58.34,
+     58.48,
+     " when"
+    ],
+    [
+     58.48,
+     58.62,
+     " we"
+    ],
+    [
+     58.62,
+     58.8,
+     " hit"
+    ],
+    [
+     58.8,
+     59.1,
+     " play"
+    ],
+    [
+     59.1,
+     59.52,
+     " now"
+    ]
+   ]
+  },
+  {
+   "start": 59.52,
+   "end": 62.64,
+   "text": " You can see we have gizmo and widget. Cheers",
+   "words": [
+    [
+     59.52,
+     59.64,
+     " You"
+    ],
+    [
+     59.64,
+     59.78,
+     " can"
+    ],
+    [
+     59.78,
+     60.04,
+     " see"
+    ],
+    [
+     60.04,
+     60.22,
+     " we"
+    ],
+    [
+     60.22,
+     60.44,
+     " have"
+    ],
+    [
+     60.44,
+     60.96,
+     " gizmo"
+    ],
+    [
+     60.96,
+     61.42,
+     " and"
+    ],
+    [
+     61.42,
+     61.76,
+     " widget."
+    ],
+    [
+     62.04,
+     62.64,
+     " Cheers"
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   3.76,
+   "In meta base version 56 we introduced the ability"
+  ],
+  [
+   3.76,
+   8.24,
+   "to select multiple values in SQL variables Let me"
+  ],
+  [
+   8.24,
+   9.14,
+   "show you what that means."
+  ],
+  [
+   9.92,
+   10.12,
+   "All right,"
+  ],
+  [
+   10.14,
+   12.98,
+   "let's come up here to new and we'll say SQL query"
+  ],
+  [
+   12.98,
+   16.42,
+   "I'm gonna paste in a query so you can see it's a select"
+  ],
+  [
+   16.42,
+   19.94,
+   "star from products where category equals category"
+  ],
+  [
+   19.94,
+   22.18,
+   "This is our variable."
+  ],
+  [
+   22.18,
+   23.88,
+   "So it's just text right now."
+  ],
+  [
+   23.88,
+   25.34,
+   "It's a single value."
+  ],
+  [
+   25.34,
+   29.359999999999996,
+   "So let me show you how that works I can say widget"
+  ],
+  [
+   29.359999999999996,
+   34.16,
+   "hit enter and if I hit play now the category is Widget,"
+  ],
+  [
+   34.18,
+   37.08,
+   "but what if we want to add an additional value?"
+  ],
+  [
+   37.26,
+   37.54,
+   "Well,"
+  ],
+  [
+   37.66,
+   40.02,
+   "I can come over here where it says multiple values"
+  ],
+  [
+   40.02,
+   42.44,
+   "and there's a nice little tooltip here that says we'll"
+  ],
+  [
+   42.44,
+   44.02,
+   "want to use The in clause,"
+  ],
+  [
+   44.2,
+   46.16,
+   "so we'll go to multiple values."
+  ],
+  [
+   46.44,
+   51.0,
+   "Let's change this to in Now if I come up here to category"
+  ],
+  [
+   51.0,
+   54.76,
+   "I can go ahead and select another category So I'll"
+  ],
+  [
+   54.76,
+   58.62,
+   "select gizmo and I'll hit update filter and when we"
+  ],
+  [
+   58.62,
+   61.76,
+   "hit play now You can see we have gizmo and widget."
+  ],
+  [
+   62.04,
+   62.64,
+   "Cheers"
+  ]
+ ]
+}

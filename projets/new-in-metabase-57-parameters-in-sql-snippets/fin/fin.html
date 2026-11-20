@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Écran de fin</title>
+<!-- « New in Metabase 57: Parameters in SQL snippets » (047) : écran de fin de l'original (38,07 → 48,11), refait en français.
+     Servie sur l'origine de Metabase (page.route de scenes_fin.js) dans une IFRAME TRANSPARENTE posée par-dessus l'interface :
+     le balayage bleu recouvre la vraie page Metabase, sans coupe. Scène dessinée en px de l'original (1920 × 1080),
+     mise à l'échelle du viewport. Pilotage : window.etape('<nom>') aux instants de l'original (scenes_fin.js).
+     Polices : outils/montage/polices (Lato Black, Caveat SemiBold), servies sous /fin-fr/polices/. -->
+<style>
+@font-face { font-family: 'Lato FR'; font-weight: 900; src: url(polices/Lato-Black.ttf) format('truetype'); }
+@font-face { font-family: 'Caveat FR'; font-weight: 600; src: url(polices/Caveat-SemiBold.ttf) format('truetype'); }
+/* curseur factice du moteur : cursor.js (init script) s'injecte aussi dans l'iframe -> masqué ici */
+#__fakecur { display: none !important; }
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; cursor: none; }
+* { box-sizing: border-box; }
+#scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; pointer-events: none;
+  -webkit-font-smoothing: antialiased; }
+.invisible { opacity: 0; }
+
+/* balayage : rectangle plein cadre qui grandit depuis le bas, au centre (mesuré image par image sur l'original) */
+#balayage { position: absolute; left: -6px; top: -6px; width: 1932px; height: 1092px; background: #e3ebf9;
+  transform-origin: 50% 100%; transform: scale(0); will-change: transform; }
+
+/* robot-écran (derrière la carte, il en dépasse par le haut) */
+#robot { position: absolute; left: 371px; top: 284px; width: 231px; height: 200px; transform-origin: 116px 84px; opacity: 0; }
+
+/* carte : capture réelle de l'écran Metabase FR final */
+#carte { position: absolute; left: 235px; top: 446px; width: 634px; height: 364px; border-radius: 24px; background: #fdfdfd;
+  border: 2px solid #cde0f5; padding: 10px; opacity: 0; }
+#carte .ecran { position: relative; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; background: #fff;
+  border: 1px solid #d6e4f2; box-shadow: 0 1px 3px rgba(12, 59, 85, .06); }
+#carte .ecran img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; opacity: 0; }
+#carte .ecran img.prete { opacity: 1; }
+
+/* disque : icône « extrait de code » de Metabase */
+#disque { position: absolute; left: 1270px; top: 391px; width: 298px; height: 298px; border-radius: 50%; background: #fdfdfd;
+  border: 2px solid #d3e4f5; opacity: 0; display: flex; align-items: center; justify-content: center; }
+#icone { width: 150px; height: 150px; display: block; }
+
+/* bulle */
+#bulle { position: absolute; left: 651px; top: 277px; height: 127px; border-radius: 10px; background: #fdfdfd; padding: 0 21px 8px 22px;
+  display: flex; flex-direction: column; justify-content: center; opacity: 0; }
+#bulle .queue { position: absolute; left: -26px; top: 43px; width: 27px; height: 40px; }
+#bulle .ligne { font-family: 'Lato FR', Lato, sans-serif; font-weight: 900; font-size: 38px; line-height: 48px; color: #0c3b55;
+  white-space: nowrap; letter-spacing: 0; }
+#bulle .mot { display: inline-block; opacity: 0; }
+
+/* « Extraits SQL » manuscrit, révélé de gauche à droite, et flèche vers le disque */
+#ecrit { position: absolute; top: 738px; right: calc(1920px - 1536px); font-family: 'Caveat FR', cursive; font-weight: 600; font-size: 60px;
+  line-height: 76px; color: #4b9cea; white-space: nowrap; padding: 0 4px;
+  -webkit-mask-image: linear-gradient(90deg, #000 var(--rev), transparent calc(var(--rev) + 46px));
+          mask-image: linear-gradient(90deg, #000 var(--rev), transparent calc(var(--rev) + 46px)); }
+#fleche { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; opacity: 0; overflow: visible; }
+#fleche path { fill: none; stroke: #4b9cea; stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="scene">
+  <div id="balayage"></div>
+
+  <svg id="robot" viewBox="371 284 231 200" width="231" height="200">
+    <rect x="377" y="290" width="219" height="190" rx="9" fill="#c9dff4" stroke="#4f9bec" stroke-width="6"/>
+    <rect x="400.5" y="309.5" width="172" height="102" rx="7" fill="#ecf5fc" stroke="#4f9bec" stroke-width="5"/>
+    <circle cx="455" cy="348" r="6.8" fill="#529fe9"/>
+    <circle cx="517" cy="348" r="6.8" fill="#529fe9"/>
+    <path d="M476.5 366.5 Q487 383 497.5 366.5" fill="none" stroke="#529fe9" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="542.5" cy="431" r="5.4" fill="none" stroke="#4f9bec" stroke-width="3"/>
+    <circle cx="564.5" cy="431" r="5.4" fill="none" stroke="#4f9bec" stroke-width="3"/>
+  </svg>
+
+  <div id="carte"><div class="ecran"><img id="capture" alt=""></div></div>
+
+  <div id="disque">
+    <!-- icône « snippet » de Metabase (svg[aria-label="snippet icon"], viewBox 16 × 16) -->
+    <svg id="icone" viewBox="0 0 16 16" fill="#509EE3" aria-hidden="true"><path d="M1.25 4c0-.966.784-1.75 1.75-1.75a.75.75 0 0 1 0 1.5.25.25 0 0 0-.25.25v2.586c0 .464-.184.909-.513 1.237L2.061 8l.176.177c.329.328.513.773.513 1.237V12c0 .138.112.25.25.25a.75.75 0 0 1 0 1.5A1.75 1.75 0 0 1 1.25 12V9.414a.25.25 0 0 0-.073-.177L.47 8.53a.75.75 0 0 1 0-1.06l.707-.707a.25.25 0 0 0 .073-.177V4zM4.75 11a.75.75 0 0 1 .75-.75H8a.75.75 0 0 1 0 1.5H5.5a.75.75 0 0 1-.75-.75zM4.75 8a.75.75 0 0 1 .75-.75H11a.75.75 0 0 1 0 1.5H5.5A.75.75 0 0 1 4.75 8zM5.5 4.25a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5h-4zM13 13.75A1.75 1.75 0 0 0 14.75 12V9.414a.25.25 0 0 1 .073-.177l.707-.707a.75.75 0 0 0 0-1.06l-.707-.707a.25.25 0 0 1-.073-.177V4A1.75 1.75 0 0 0 13 2.25a.75.75 0 0 0 0 1.5.25.25 0 0 1 .25.25v2.586c0 .464.184.909.513 1.237l.176.177-.176.177a1.75 1.75 0 0 0-.513 1.237V12a.25.25 0 0 1-.25.25.75.75 0 0 0 0 1.5z"/></svg>
+  </div>
+
+  <div id="bulle">
+    <svg class="queue" viewBox="0 0 27 40" aria-hidden="true"><path d="M27 0 L2.2 18.2 Q0 20 2.2 21.8 L27 40 Z" fill="#fdfdfd"/></svg>
+    <div class="ligne" id="ligne1"></div>
+    <div class="ligne" id="ligne2"></div>
+  </div>
+
+  <div id="ecrit"></div>
+  <svg id="fleche" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path id="pointe" d="M1547.5 722 L1548.5 697.5 L1577 699.5"/>
+    <path id="tige" d="M1549.5 699 C1566 712 1582 731 1575.5 745 C1570.5 755.5 1556 758.5 1546.5 761"/>
+  </svg>
+</div>
+
+<script>
+// textes (scenes_fin.js peut les remplacer par window.TEXTES) ; espace insécable avant « ! »
+const T = Object.assign({ ligne1: 'Merci de votre', ligne2: 'attention !', ecrit: 'Extraits SQL' }, window.TEXTES || {});
+const $ = id => document.getElementById(id);
+function mots(id, s) { const el = $(id); el.textContent = ''; s.split(' ').forEach((m, i, a) => {
+  const sp = document.createElement('span'); sp.className = 'mot'; sp.textContent = m; el.appendChild(sp);
+  if (i < a.length - 1) el.appendChild(document.createTextNode(' ')); }); }
+mots('ligne1', T.ligne1); mots('ligne2', T.ligne2);
+$('ecrit').textContent = T.ecrit;
+
+// propriété animable pour la révélation gauche → droite (masque à bord doux)
+try { CSS.registerProperty({ name: '--rev', syntax: '<length>', inherits: false, initialValue: '-60px' }); } catch (e) {}
+$('ecrit').style.setProperty('--rev', '-60px');
+
+// mise à l'échelle : 1920 px de l'original = largeur du viewport (vidéo plein cadre)
+function echelle() { const k = Math.max(innerWidth / 1920, innerHeight / 1080); $('scene').style.transform = `scale(${k})`; }
+echelle(); addEventListener('resize', echelle);
+
+const EASE_OUT = 'cubic-bezier(.22, .75, .3, 1)';
+const anim = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'forwards', easing: 'linear' }, o));
+
+// balayage : hauteur relative mesurée sur l'original, une valeur par image (30 i/s), de 38,067 (0) à 39,0 (1)
+const BALAYAGE = [0, .017, .033, .061, .103, .173, .289, .445, .574, .663, .728, .778, .819, .850, .876, .900, .919, .934, .948, .959,
+  .969, .977, .983, .989, .993, .995, .997, .999, 1];
+
+const ETAPES = {
+  // 38,067 → 39,0
+  balayage: () => anim($('balayage'), BALAYAGE.map(s => ({ transform: `scale(${s})` })), { duration: (BALAYAGE.length - 1) / 30 * 1000 }),
+  // 38,933 : carte et disque apparaissent (fondu 0,3 s, échelle 0,84 → 1 en 0,4 s) ; l'icône suit avec un petit rebond
+  carte: () => {
+    anim($('carte'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    anim($('carte'), [{ transform: 'scale(.84)' }, { transform: 'scale(1)' }], { duration: 420, easing: EASE_OUT });
+    anim($('disque'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+    anim($('disque'), [{ transform: 'translate(-9px, -9px) scale(.8)' }, { transform: 'none' }], { duration: 420, easing: EASE_OUT });
+    anim($('icone'), [{ transform: 'scale(.55)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: .65 }, { transform: 'scale(1)', opacity: 1 }],
+      { duration: 520, delay: 110, easing: 'ease-out' });
+  },
+  // 39,233 : le robot se dresse derrière la carte (fondu, montée, ×1,1)
+  robot: () => {
+    anim($('robot'), [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+    anim($('robot'), [{ transform: 'translateY(40px) scale(1.1)' }, { transform: 'translateY(0) scale(1.1)' }], { duration: 340, easing: EASE_OUT, composite: 'replace' });
+  },
+  // 39,75 : il se pose (×1,1 → ×1)
+  robot_pose: () => anim($('robot'), [{ transform: 'translateY(0) scale(1.1)' }, { transform: 'translateY(0) scale(1)' }], { duration: 260, easing: 'ease-in-out' }),
+  // 39,633 : bulle, mots en fondu décalé
+  bulle: () => {
+    anim($('bulle'), [{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 30, easing: 'ease-out' });
+    document.querySelectorAll('#bulle .mot').forEach((m, i) =>
+      anim(m, [{ opacity: 0, transform: 'translateY(3px)' }, { opacity: 1, transform: 'none' }], { duration: 210, delay: i * 45, easing: 'ease-out' }));
+  },
+  // 39,633 : « Extraits SQL » s'écrit de gauche à droite à vitesse régulière (1re lettre à 39,67, dernière pleine à 40,75,
+  // comme « Subscribe ») ; --rev = bord opaque du masque, suivi de 46 px de fondu
+  ecrit: () => { const w = $('ecrit').offsetWidth; anim($('ecrit'), [{ '--rev': '-46px' }, { '--rev': w + 'px' }], { duration: 1110, easing: 'linear' }); },
+  // 40,167 : la flèche se trace depuis la pointe et se renforce
+  fleche: () => {
+    const tige = $('tige'), L = tige.getTotalLength();
+    tige.style.strokeDasharray = L; tige.style.strokeDashoffset = L;
+    anim($('fleche'), [{ opacity: 0 }, { opacity: 1 }], { duration: 330, easing: 'ease-out' });
+    anim(tige, [{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 300, easing: 'ease-out' });
+  },
+};
+window.etape = (n) => { if (!ETAPES[n]) throw new Error('étape inconnue : ' + n); ETAPES[n](); return true; };
+
+// capture de l'écran Metabase (servie par scenes_fin.js) : chargée et décodée avant l'apparition de la carte
+window.chargerCapture = (url) => { const i = $('capture'); i.src = url; return i.decode().then(() => { i.classList.add('prete'); return [i.naturalWidth, i.naturalHeight]; }); };
+
+let pret = false;
+Promise.all([document.fonts.load("900 38px 'Lato FR'"), document.fonts.load("600 60px 'Caveat FR'")])
+  .then(() => document.fonts.ready).then(() => { pret = true; });
+window.finPrete = () => pret && document.fonts.check("900 38px 'Lato FR'") && document.fonts.check("600 60px 'Caveat FR'");
+</script>
+</body>
+</html>

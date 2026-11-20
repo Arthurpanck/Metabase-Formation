@@ -1,6 +1,6 @@
 # New in Metabase 56: Time grouping parameters in SQL (046) → « Paramètres de regroupement temporel en SQL »
 
-Livrée : `videos_fr/Paramètres de regroupement temporel en SQL - FR (doublage Clémence).mp4` (67,85 s = original, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §43.
+Livrée : `videos_fr/Paramètres de regroupement temporel en SQL - FR (doublage Clémence).mp4` (67,85 s = original, Metabase 0.65.6.2 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §47.
 
 | Fichier | Rôle |
 |---|---|

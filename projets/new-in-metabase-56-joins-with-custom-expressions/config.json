@@ -1,0 +1,145 @@
+{
+ "titre": "New in Metabase 56: Joins with custom expressions",
+ "source": "videos_en/048_Avance_New_in_Metabase_56_Joins_with_custom_expressions.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1450,
+  "h": 851
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 78.0,
+  "zooms": [
+   [
+    7.85,
+    8.9,
+    9.28,
+    10.25,
+    "auto",
+    null,
+    1.767
+   ],
+   [
+    11.7,
+    12.5,
+    12.6,
+    13.65,
+    "auto",
+    null,
+    1.767
+   ],
+   [
+    14.75,
+    15.45,
+    15.6,
+    16.7,
+    "auto",
+    null,
+    1.767
+   ],
+   [
+    23.25,
+    24.1,
+    25.65,
+    26.65,
+    "auto",
+    null,
+    1.767
+   ],
+   [
+    31.15,
+    32.0,
+    32.1,
+    33.05,
+    904.5,
+    259.7,
+    1.767
+   ],
+   [
+    37.05,
+    37.95,
+    41.2,
+    42.2,
+    "auto",
+    null,
+    1.767
+   ],
+   [
+    45.2,
+    46.05,
+    49.1,
+    50.1,
+    "auto",
+    null,
+    1.767
+   ],
+   [
+    52.0,
+    52.9,
+    57.6,
+    58.7,
+    "auto",
+    null,
+    1.767
+   ]
+  ],
+  "fond": "#4F9CE4",
+  "fenetre_largeur": 1446,
+  "fenetre_haut": 115,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|'auto', cy_css, facteur] ; 8 zooms ×1,767 mesurés par SIFT (storyboard.zooms_detail) ; point fixe = curseur ('auto') sauf réglage explicite",
+  "intro": {
+   "fin": 6.85,
+   "fondu": 0.25,
+   "titre": [
+    "Jointures avec",
+    "des expressions",
+    "personnalisées"
+   ],
+   "zone": [
+    380,
+    70,
+    560,
+    430
+   ],
+   "position": [
+    960,
+    190
+   ],
+   "echelle": 1.75,
+   "style": {
+    "taille_titre": 104,
+    "y_surtitre": 330
+   }
+  },
+  "_intro": "carte de titre FR à la place de la face cam plein cadre (0-6,65 s) ; sans surtitre de version (consigne) ; la bulle face cam (6,75-67,4 s) n'est pas reproduite",
+  "fondu_fin": [
+   67.4,
+   67.75
+  ],
+  "cartes": [
+   {
+    "image": "fin_fr.png",
+    "debut": 67.75,
+    "fin": 78.0,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   }
+  ],
+  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » (carte_fin.py)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
