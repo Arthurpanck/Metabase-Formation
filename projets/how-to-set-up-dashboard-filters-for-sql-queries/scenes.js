@@ -490,7 +490,6 @@ module.exports = (M) => {
       await attendreTableau(); anchor(127.0);
       await shot('filtre_applique');
       const effacer = page.getByTestId('dashboard-parameters-widget-container').getByRole('button', { name: /Effacer|close icon|Réinitialiser/ }).first();
-      await M.dump();
       await hoverAt(127.5, effacer, { dur: 0.4 });
       await clickAt(127.85, effacer, { dur: 0.1 });
       await attendreTableau(); anchor(128.5);
@@ -520,7 +519,6 @@ module.exports = (M) => {
       await clickAt(143.8, widget('Date'), { dur: 0.1 });
       await sleep(900); anchor(144.3);
       await shot('menu_date');
-      await M.dump();
       await hoverAt(147.75, null, { xy: { x: (await box(widget('Date'))).x + 60, y: (await box(widget('Date'))).y + 4 }, dur: 0.6 });
       // 148,5 → 155,5 : type du widget → « Mois et année »
       await page.keyboard.press('Escape');
@@ -539,7 +537,7 @@ module.exports = (M) => {
       // 0.65 : changer l'opérateur déconnecte la carte → reconnexion rapide (étape en plus)
       await reconnecter(carte1, 'Created', 154.3, 154.75);
       await sauvegarderTdb(155.2, 155.45);
-      await hoverAt(156.5, null, { xy: css(1860, 1000), dur: 1.0 });
+      await hoverAt(157.2, null, { xy: css(1860, 1000), dur: 0.5 });
       await shot('fin_demo1');
     },
 
@@ -663,7 +661,6 @@ module.exports = (M) => {
       const wPlan = page.getByTestId('dashboard-parameters-widget-container').getByPlaceholder('Plan').first();
       await clickAt(291.9, wPlan, { dur: 0.4 });
       await sleep(400); await shot('plan_saisie');
-      await M.dump();
       await frappe(293.25, 295.0, 'Basic');
       await hoverAt(296.5, page.getByTestId('dashboard-parameters-widget-container').getByText('Date de création', { exact: true }).first(), { dur: 1.0 });
       await shot('avant_entree');
