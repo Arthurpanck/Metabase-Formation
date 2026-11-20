@@ -205,7 +205,7 @@
   {
    "start": 12.94,
    "end": 18.54,
-   "text": " There are two types of SQL variables in MetaBase, field filters and basic SQL parameters.",
+   "text": " There are two types of SQL variables in Metabase, field filters and basic SQL parameters.",
    "words": [
     [
      12.94,
@@ -250,7 +250,7 @@
     [
      15.16,
      15.58,
-     " MetaBase,"
+     " Metabase,"
     ],
     [
      16.32,
@@ -735,7 +735,7 @@
   {
    "start": 46.14,
    "end": 55.06,
-   "text": " Every freighter on why it's needed. MetaBase, currently at least, doesn't parse your SQL queries, it just sends them on their way to your database.",
+   "text": " Every freighter on why it's needed. Metabase, currently at least, doesn't parse your SQL queries, it just sends them on their way to your database.",
    "words": [
     [
      46.14,
@@ -770,7 +770,7 @@
     [
      49.26,
      49.5,
-     " MetaBase,"
+     " Metabase,"
     ],
     [
      49.9,
@@ -867,7 +867,7 @@
   {
    "start": 55.06,
    "end": 67.56,
-   "text": " So MetaBase doesn't know that you're, say, working with the accounts table and selecting plan and computing account, so it can't automatically add a filter, like it does with questions built with a query builder.",
+   "text": " So Metabase doesn't know that you're, say, working with the accounts table and selecting plan and computing account, so it can't automatically add a filter, like it does with questions built with a query builder.",
    "words": [
     [
      55.06,
@@ -877,7 +877,7 @@
     [
      56.0,
      56.34,
-     " MetaBase"
+     " Metabase"
     ],
     [
      56.34,
@@ -1454,7 +1454,7 @@
   {
    "start": 97.34,
    "end": 107.64,
-   "text": " There are four types of variables, text, data, number, are the data types for basic parameters, and field filter is the one where you connect a column and let MetaBase do its magic.",
+   "text": " There are four types of variables, text, data, number, are the data types for basic parameters, and field filter is the one where you connect a column and let Metabase do its magic.",
    "words": [
     [
      97.34,
@@ -1604,7 +1604,7 @@
     [
      106.32,
      107.04,
-     " MetaBase"
+     " Metabase"
     ],
     [
      107.04,
@@ -2723,7 +2723,7 @@
   {
    "start": 189.06,
    "end": 195.7,
-   "text": " So when I typed basic, MetaBase took this string and substituted basic into this placeholder.",
+   "text": " So when I typed basic, Metabase took this string and substituted basic into this placeholder.",
    "words": [
     [
      189.06,
@@ -2753,7 +2753,7 @@
     [
      190.98,
      191.14,
-     " MetaBase"
+     " Metabase"
     ],
     [
      191.14,
@@ -3470,7 +3470,7 @@
   {
    "start": 242.04,
    "end": 244.02,
-   "text": " But MetaBase gives you a special syntax for this.",
+   "text": " But Metabase gives you a special syntax for this.",
    "words": [
     [
      242.04,
@@ -3480,7 +3480,7 @@
     [
      242.16,
      242.42,
-     " MetaBase"
+     " Metabase"
     ],
     [
      242.42,
@@ -3641,7 +3641,7 @@
   {
    "start": 254.98,
    "end": 262.52,
-   "text": " The key point to understand is that MetaBase will only remove what's in the square brackets when the filter in the brackets is empty.",
+   "text": " The key point to understand is that Metabase will only remove what's in the square brackets when the filter in the brackets is empty.",
    "words": [
     [
      254.98,
@@ -3681,7 +3681,7 @@
     [
      256.74,
      257.04,
-     " MetaBase"
+     " Metabase"
     ],
     [
      257.04,
@@ -3887,7 +3887,7 @@
   {
    "start": 275.84,
    "end": 282.76,
-   "text": " it won't work because MetaBase only removes this part and the remainder is not valid SQL.",
+   "text": " it won't work because Metabase only removes this part and the remainder is not valid SQL.",
    "words": [
     [
      275.84,
@@ -3912,7 +3912,7 @@
     [
      277.82,
      278.42,
-     " MetaBase"
+     " Metabase"
     ],
     [
      278.42,
@@ -5935,7 +5935,7 @@
   [
    12.94,
    15.58,
-   "There are two types of SQL variables in MetaBase,"
+   "There are two types of SQL variables in Metabase,"
   ],
   [
    16.32,
@@ -6010,7 +6010,7 @@
   [
    49.26,
    49.5,
-   "MetaBase,"
+   "Metabase,"
   ],
   [
    49.9,
@@ -6030,7 +6030,7 @@
   [
    55.06,
    57.6,
-   "So MetaBase doesn't know that you're,"
+   "So Metabase doesn't know that you're,"
   ],
   [
    57.6,
@@ -6145,7 +6145,7 @@
   [
    105.8,
    107.64,
-   "and let MetaBase do its magic."
+   "and let Metabase do its magic."
   ],
   [
    108.66,
@@ -6320,7 +6320,7 @@
   [
    190.98,
    195.06,
-   "MetaBase took this string and substituted basic into"
+   "Metabase took this string and substituted basic into"
   ],
   [
    195.06,
@@ -6425,7 +6425,7 @@
   [
    242.04,
    244.02,
-   "But MetaBase gives you a special syntax for this."
+   "But Metabase gives you a special syntax for this."
   ],
   [
    244.48,
@@ -6445,7 +6445,7 @@
   [
    254.98,
    257.28,
-   "The key point to understand is that MetaBase will"
+   "The key point to understand is that Metabase will"
   ],
   [
    257.28,
@@ -6475,7 +6475,7 @@
   [
    275.84,
    280.52,
-   "it won't work because MetaBase only removes this part"
+   "it won't work because Metabase only removes this part"
   ],
   [
    280.52,

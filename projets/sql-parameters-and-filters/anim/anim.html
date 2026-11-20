@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Animation</title>
+<!-- « SQL parameters and filters » (042) : passages face cam plein cadre de l'original, rejoués en français.
+     Servie sur l'origine de Metabase (page.route de scenes_anim.js) : polices Lato de Metabase ; captures réelles sous captures/.
+     Page 1411 × 780 CSS (viewport du projet), agrandie au montage ×1,2825 autour du centre : ~25 px rognés à gauche et à droite.
+     Pilotage : window.etape('<nom>') aux instants de l'original ; textes : textes_fr.json (window.TEXTES). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+:root { --bleu: #509EE3; --bleu-pale: #E3F0FB; --bleu-fonce: #2D7CC6; --titre: #2E353B; --texte: #4C5773; --gris: #8A92A3;
+  --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace; --ombre: 0 14px 40px rgba(46, 53, 59, .10), 0 2px 6px rgba(46, 53, 59, .05); }
+html, body { margin: 0; width: 1411px; height: 780px; overflow: hidden; font-family: Lato, sans-serif; cursor: none; color: var(--titre);
+  background: linear-gradient(155deg, #F7FBFE 0%, #EEF6FB 50%, #E2EEF7 100%); -webkit-font-smoothing: antialiased; }
+#__fakecur { display: none !important; }
+* { box-sizing: border-box; }
+/* trame de points (rappel du logo), très discrète, plus marquée vers les bords */
+#trame { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(80, 158, 227, .16) 1.5px, transparent 1.9px) 7px 9px / 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 30%, #000 100%); }
+.scene { position: absolute; inset: 0; }
+.cache { opacity: 0 !important; pointer-events: none; }
+.entre { transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.entre.cache { transform: translateY(16px); }
+
+/* ---------- aperçu flottant n°1 (capture réelle, états successifs) ---------- */
+.apercu { position: absolute; background: #fff; border-radius: 22px; padding: 12px; box-shadow: 0 30px 70px rgba(46, 53, 59, .16), 0 4px 12px rgba(46, 53, 59, .06);
+  transition: opacity .35s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+.apercu .ecran { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid #E4E9EE; background: #fff; }
+.apercu .ecran img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; opacity: 0; }
+.apercu .ecran img.on { opacity: 1; }
+#p1 { left: 193px; top: 101px; width: 1025px; }
+#p1 .ecran { width: 1001px; height: 554px; }
+#p1.cache { transform: translateX(60px) scale(.97); }
+#p1.sort { opacity: 0; transform: scale(.96); transition: opacity .25s ease, transform .3s ease; }
+#curseur { position: absolute; left: 0; top: 0; width: 26px; height: 30px; transform-origin: 0 0; pointer-events: none; z-index: 5;
+  transition: transform .4s cubic-bezier(.45, 0, .25, 1), opacity .25s; }
+#curseur svg { position: absolute; left: 0; top: 0; }
+#curseur .main { display: none; left: -6px; top: -1px; }
+#curseur.main .fleche { display: none; } #curseur.main .main { display: block; }
+#curseur.clic { animation: clic .18s ease; }
+@keyframes clic { 50% { filter: drop-shadow(0 0 0 rgba(80, 158, 227, 0)); } }
+
+/* ---------- deux types de variables ---------- */
+.panneau { position: absolute; top: 40px; height: 700px; background: rgba(255, 255, 255, .86); border-radius: 26px; box-shadow: var(--ombre);
+  border: 1px solid rgba(255, 255, 255, .9); }
+#pg { left: 40px; width: 520px; }
+#pd { left: 590px; width: 781px; }
+.panneau h2 { position: absolute; left: 44px; top: 40px; margin: 0; font-size: 46px; line-height: 54px; font-weight: 900; letter-spacing: -.3px; color: var(--titre); white-space: nowrap; }
+.panneau .barre { position: absolute; left: 46px; top: 108px; width: 64px; height: 5px; border-radius: 3px; background: var(--bleu);
+  transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2, .8, .2, 1) .15s; }
+.panneau.cache .barre { transform: scaleX(0); }
+.sous { position: absolute; left: 44px; top: 142px; width: 440px; display: flex; align-items: center; gap: 16px; }
+.sous .txt { font-size: 27px; line-height: 34px; font-weight: 700; color: var(--texte); }
+.pastille { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--bleu-pale); display: flex; align-items: center; justify-content: center; }
+/* illustration : table de la base, une colonne reliée */
+#table { position: absolute; left: 44px; top: 290px; width: 432px; }
+#table .ligne { display: grid; grid-template-columns: 52px 1.25fr 1fr 1fr; gap: 0 14px; padding: 0 18px; height: 42px; align-items: center; border-top: 1px solid #EDF1F4; }
+#table .ligne.tete { height: 46px; background: #F6F8FA; border-top: none; border-radius: 12px 12px 0 0; }
+#table .cadre { border: 1px solid #E4E9EE; border-radius: 12px; overflow: hidden; background: #fff; }
+#table .b { height: 10px; border-radius: 5px; background: #E3E7EC; }
+#table .tete .b { height: 11px; background: #C9D0D8; }
+#table .col { transition: background .4s ease .1s; }
+#colonne { position: absolute; top: -8px; height: calc(100% + 16px); border: 3px solid var(--bleu); border-radius: 14px; background: rgba(80, 158, 227, .07);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.2, .8, .2, 1); }
+#colonne.cache { transform: scaleY(.6); }
+#table.relie .col2 { background: #8EC2EE; }
+#table.relie .tete .col2 { background: var(--bleu); }
+/* illustration : texte SQL avec une variable */
+#code_deco { position: absolute; left: 44px; top: 160px; width: 693px; height: 470px; border: 1px solid #E4E9EE; border-radius: 16px; background: #FBFCFD;
+  padding: 34px 36px; transition: opacity .35s ease; }
+#code_deco .l { display: flex; align-items: center; gap: 12px; height: 46px; }
+#code_deco .b { height: 12px; border-radius: 6px; background: #DDE3E9; }
+#code_deco .k { background: #B9C3EE; }
+#code_deco .jeton { font-family: var(--mono); font-size: 26px; font-weight: 600; color: var(--bleu-fonce); background: var(--bleu-pale);
+  border-radius: 8px; padding: 2px 10px; line-height: 34px; }
+#p2 { left: 32px; top: 150px; width: 717px; padding: 8px; border-radius: 18px; box-shadow: 0 18px 44px rgba(46, 53, 59, .14), 0 2px 6px rgba(46, 53, 59, .06); }
+#p2 .ecran { width: 701px; height: 530px; border-radius: 11px; }
+#p2.cache { transform: translateY(28px) scale(.98); }
+
+/* ---------- substitution ---------- */
+#b_carte { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #fff; border-radius: 28px; box-shadow: var(--ombre);
+  padding: 58px 70px; white-space: nowrap; transition: opacity .4s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+#b_carte.cache { transform: translate(-50%, calc(-50% + 18px)); }
+#b_carte.sort { opacity: 0; transition: opacity .2s ease; }
+.code { font-family: var(--mono); font-size: 60px; line-height: 84px; font-weight: 500; color: #6B7280; display: flex; align-items: center; }
+.code .eq { margin-right: .5ch; }
+.jeton2 { position: relative; display: inline-block; height: 84px; border-radius: 14px; overflow: hidden; vertical-align: middle;
+  transition: width .55s cubic-bezier(.5, 0, .2, 1) .12s, background-color .5s ease .2s; background: var(--bleu-pale); }
+.jeton2 span { position: absolute; left: 0; top: 0; padding: 0 16px; white-space: pre; transition: transform .5s cubic-bezier(.5, 0, .2, 1) .12s, opacity .35s ease .12s; }
+.jeton2 .avant { color: var(--bleu-fonce); font-weight: 600; }
+.jeton2 .apres { color: #4C5773; transform: translateY(70px); opacity: 0; }
+.jeton2.subst { background: #F1F3F5; }
+.jeton2.subst .avant { transform: translateY(-70px); opacity: 0; }
+.jeton2.subst .apres { transform: translateY(0); opacity: 1; }
+.jeton2.flash { animation: flash .5s ease; }
+@keyframes flash { 40% { box-shadow: 0 0 0 6px rgba(80, 158, 227, .28); } 100% { box-shadow: 0 0 0 0 rgba(80, 158, 227, 0); } }
+
+/* ---------- résumé ---------- */
+#c_titre { position: absolute; left: 0; right: 0; top: 92px; text-align: center; margin: 0; font-size: 50px; line-height: 58px; font-weight: 900;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--titre); }
+#c_barre { position: absolute; left: 673px; top: 164px; width: 64px; height: 5px; border-radius: 3px; background: var(--bleu); transform-origin: 50% 50%;
+  transition: transform .6s cubic-bezier(.2, .8, .2, 1) .15s; }
+#c_barre.cache { transform: scaleX(0); }
+.point { position: absolute; left: 266px; width: 880px; height: 98px; background: #fff; border-radius: 20px; box-shadow: var(--ombre);
+  display: flex; align-items: center; gap: 26px; padding: 0 34px 0 24px; }
+.point .txt { font-size: 32px; font-weight: 700; color: var(--titre); white-space: nowrap; }
+.point .pastille { width: 58px; height: 58px; transition: transform .45s cubic-bezier(.3, 1.5, .5, 1) .12s; }
+.point.cache .pastille { transform: scale(.5); }
+.point .mono { font-family: var(--mono); font-weight: 500; font-size: 31px; color: #6B7280; }
+.point .mono b { font-weight: 600; color: var(--bleu-fonce); background: var(--bleu-pale); border-radius: 8px; padding: 1px 10px; margin-left: 2px; }
+
+/* ---------- écran de fin ---------- */
+#fin { position: absolute; inset: 0; background: #ECF5FA; z-index: 50; }
+#logo { position: absolute; left: 645.5px; top: 316.5px; width: 120px; height: 145px; transform: scale(1.9); transform-origin: 60px 72.5px; }
+#logo.go { transform: scale(1); transition: transform .75s cubic-bezier(.16, .84, .3, 1); }
+#logo i { position: absolute; width: 17.6px; height: 17.6px; margin: -8.8px 0 0 -8.8px; border-radius: 50%; background: var(--bleu); transform: scale(0); }
+#logo i.pale { background: #509EE3; opacity: .22; }
+#logo.go i { transform: scale(1); transition: transform .5s cubic-bezier(.2, .8, .3, 1.15); }
+</style>
+</head>
+<body>
+<div id="trame"></div>
+
+<!-- ======================= A : intro ======================= -->
+<div id="intro" class="scene">
+  <div id="p1" class="apercu cache">
+    <div class="ecran">
+      <img id="i_premium" src="captures/p1_premium.png" alt="">
+      <img id="i_liste" src="captures/p1_liste.png" alt="">
+      <img id="i_basic_choisi" src="captures/p1_basic_choisi.png" alt="">
+      <img id="i_chargement" src="captures/p1_chargement.png" alt="">
+      <img id="i_basic" src="captures/p1_basic.png" alt="">
+      <img id="i_code" src="captures/p1_code.png" alt="">
+      <div id="curseur" class="cache">
+        <svg class="fleche" width="22" height="30" viewBox="0 0 22 30"><path d="M2 1 L2 23 L7.5 18 L11.5 27.5 L15 26 L11 16.8 L18.5 16.8 Z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="main" width="26" height="30" viewBox="0 0 26 30"><path d="M9 2.2c1.2 0 2 .9 2 2v8.3l.6-.1V9.6c0-1.2.8-2 2-2s2 .8 2 2v3l.5-.1v-1.8c0-1.2.8-2 2-2s2 .8 2 2v2.6l.4-.1c0-1 .8-1.8 1.8-1.8s1.9.8 1.9 1.9v6.4c0 4.6-3 8.3-7.8 8.3h-2.2c-2.8 0-4.6-1.3-6.2-3.6l-4.4-6.3c-.7-1-.5-2.2.4-2.8.9-.6 2-.4 2.7.4L7 17.6V4.2c0-1.1.8-2 2-2z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M11.6 14v6M15.6 14v6M19.5 14v6" stroke="#000" stroke-width="1.2" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="pg" class="panneau entre cache">
+    <h2 id="t_ff"></h2><div class="barre"></div>
+    <div id="ff_colonne" class="sous entre cache">
+      <div class="pastille"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10 13.5a4.5 4.5 0 0 0 6.4.2l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.2l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg></div>
+      <div class="txt" id="t_ff_colonne"></div>
+    </div>
+    <div id="table" class="entre cache"><div style="position:relative">
+      <div class="cadre" id="lignes"></div>
+      <div id="colonne" class="cache"></div>
+    </div></div>
+  </div>
+
+  <div id="pd" class="panneau entre cache">
+    <h2 id="t_bsp"></h2><div class="barre"></div>
+    <div id="code_deco">
+      <div class="l"><div class="b k" style="width:84px"></div><div class="b" style="width:150px"></div><div class="b" style="width:90px"></div></div>
+      <div class="l"><div class="b k" style="width:60px"></div><div class="b" style="width:120px"></div></div>
+      <div class="l"><div class="b k" style="width:76px"></div><div class="b" style="width:70px"></div><div class="b" style="width:22px"></div><span class="jeton">{{ }}</span></div>
+      <div class="l"><div class="b k" style="width:110px"></div><div class="b" style="width:170px"></div></div>
+      <div class="l" style="opacity:.6"><div class="b" style="width:220px"></div></div>
+    </div>
+    <div id="p2" class="apercu cache"><div class="ecran"><img class="on" id="i_p2" src="captures/p2_entonnoir.png" alt=""></div></div>
+  </div>
+</div>
+
+<!-- ======================= B : substitution ======================= -->
+<div id="subst" class="scene">
+  <div id="b_carte" class="cache">
+    <div class="code"><span>val</span>&nbsp;<span class="eq">=</span><span class="jeton2" id="b_jeton"><span class="avant" id="b_avant"></span><span class="apres" id="b_apres"></span></span></div>
+  </div>
+</div>
+
+<!-- ======================= C : résumé ======================= -->
+<div id="resume" class="scene">
+  <h1 id="c_titre" class="entre cache"></h1>
+  <div id="c_barre" class="cache"></div>
+  <div id="c_colonne" class="point entre cache" style="top:212px">
+    <div class="pastille"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M12 9v12"/><path d="M2.5 21.5 21.5 2.5" stroke="#fff" stroke-width="4.5"/><path d="M2.5 21.5 21.5 2.5"/></svg></div>
+    <div class="txt" id="t_c_colonne"></div>
+  </div>
+  <div id="c_val" class="point entre cache" style="top:328px">
+    <div class="pastille"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 4c-2 0-3 1-3 3v2.5c0 1.2-.8 2-2 2.5 1.2.5 2 1.3 2 2.5V17c0 2 1 3 3 3"/><path d="M16 4c2 0 3 1 3 3v2.5c0 1.2.8 2 2 2.5-1.2.5-2 1.3-2 2.5V17c0 2-1 3-3 3"/><circle cx="12" cy="12" r="1.4" fill="#509EE3"/></svg></div>
+    <div class="mono">val = <b id="t_c_var"></b></div>
+  </div>
+  <div id="c_subst" class="point entre cache" style="top:444px">
+    <div class="pastille"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 8h13l-3.5-3.5"/><path d="M20 16H7l3.5 3.5"/></svg></div>
+    <div class="txt" id="t_c_subst"></div>
+  </div>
+  <div id="c_crochets" class="point entre cache" style="top:560px">
+    <div class="pastille"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 3H4v18h4"/><path d="M16 3h4v18h-4"/><path d="M9.5 12h5" stroke-dasharray="1.6 2.2"/></svg></div>
+    <div class="txt"><span id="t_c_crochets"></span> <span class="mono"><b id="t_c_code"></b></span></div>
+  </div>
+</div>
+
+<!-- ======================= écran de fin ======================= -->
+<div id="fin" class="cache" style="transition:none"><div id="logo"></div></div>
+
+<script>
+const T = Object.assign({
+  ff: 'Filtres de champ', ff_colonne: 'Reliés à une colonne de la base', bsp: 'Paramètres SQL simples',
+  val_variable: '{{placeholder}}', val_valeur: "'valeur du filtre'",
+  c_titre: 'Paramètres SQL simples', c_colonne: 'Non reliés à une colonne de la base', c_subst: 'Fonctionnent par substitution',
+  c_crochets: 'Clauses facultatives entre', c_crochets_code: '[[...]]'
+}, window.TEXTES || {});
+const $ = id => document.getElementById(id);
+const txt = (id, s) => { $(id).textContent = s; };
+txt('t_ff', T.ff); txt('t_ff_colonne', T.ff_colonne); txt('t_bsp', T.bsp);
+txt('b_avant', T.val_variable); txt('b_apres', T.val_valeur);
+txt('c_titre', T.c_titre); txt('t_c_colonne', T.c_colonne); txt('t_c_var', T.val_variable); txt('t_c_subst', T.c_subst);
+txt('t_c_crochets', T.c_crochets); txt('t_c_code', T.c_crochets_code);
+
+// --- table stylisée (illustration « colonne de la base ») ---
+(function () {
+  const L = [[.7, .8, .6], [.9, .55, .7], [.6, .75, .5], [.8, .6, .8], [.65, .85, .55], [.85, .5, .65], [.55, .7, .75]];
+  let h = '<div class="ligne tete"><div class="b col0" style="width:60%"></div><div class="b col col2" style="width:62%"></div><div class="b" style="width:70%"></div><div class="b" style="width:55%"></div></div>';
+  for (const r of L) h += `<div class="ligne"><div class="b col0" style="width:45%"></div><div class="b col col2" style="width:${r[0] * 100}%"></div><div class="b" style="width:${r[1] * 100}%"></div><div class="b" style="width:${r[2] * 100}%"></div></div>`;
+  $('lignes').innerHTML = h;
+})();
+function placerColonne() {   // cadre bleu autour de la 2ᵉ colonne de la table (barre d'en-tête = 62 % de la piste)
+  const t = $('lignes').getBoundingClientRect(), c = document.querySelector('#lignes .tete .col2').getBoundingClientRect();
+  $('colonne').style.left = (c.left - t.left - 10) + 'px'; $('colonne').style.width = (c.width / 0.62 + 20) + 'px';
+}
+
+// --- logo de fin : points du logo Metabase (logo.svg : grille 5 × 4 au pas de 45, + un point en haut et en bas) ---
+(function () {
+  const pas = 45, x0 = 15.55, y0 = 60.53, k = 120 / 211.02;
+  const fonce = new Set(['0,0', '0,1', '0,2', '0,3', '4,0', '4,1', '4,2', '4,3', '1,1', '3,1', '2,2']);
+  const pts = [];
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) pts.push([x0 + c * pas, y0 + r * pas, fonce.has(c + ',' + r)]);
+  pts.push([105.51, 15.55, false], [105.51, 240.45, false]);
+  let h = '';
+  for (const [x, y, f] of pts) {
+    const d = Math.hypot(x - 105.5, y - 128) / 130;
+    h += `<i class="${f ? '' : 'pale'}" style="left:${(x * k).toFixed(2)}px;top:${(y * k).toFixed(2)}px;transition-delay:${(d * .22).toFixed(3)}s"></i>`;
+  }
+  $('logo').innerHTML = h;
+})();
+
+// --- aperçu 1 : états (captures) et curseur animé ---
+let POS = null;
+const ECH = 1001 / 1411;   // capture (viewport du projet) -> cadre de l'aperçu
+function image(id) { document.querySelectorAll('#p1 .ecran img').forEach(i => i.classList.toggle('on', i.id === id)); }
+function curseur(xy, o = {}) {
+  const c = $('curseur');
+  if (o.dur != null) c.style.transitionDuration = o.dur + 's, .25s';
+  c.style.transform = `translate(${xy[0] * ECH}px, ${xy[1] * ECH}px) scale(${ECH * 1.1})`;
+  c.classList.toggle('main', !!o.main);
+  if (o.vis !== undefined) c.classList.toggle('cache', !o.vis);
+}
+const voir = (id, v = true) => $(id).classList.toggle('cache', !v);
+const scene = (id) => ['intro', 'subst', 'resume'].forEach(s => { $(s).style.display = s === id ? '' : 'none'; });
+
+const ETAPES = {
+  // A : aperçu flottant n°1
+  p1: () => { scene('intro'); image('i_premium'); curseur([POS.vw * 0.80, POS.vh * 0.09], { dur: 0, vis: true }); voir('p1'); },
+  p1_vers_widget: () => curseur([POS.widget[0] + 8, POS.widget[1] + 6], { dur: .45, main: true }),
+  p1_liste: () => { image('i_liste'); },
+  p1_vers_recherche: () => curseur([POS.recherche[0] - 40, POS.recherche[1] + 4], { dur: .32, main: false }),
+  p1_basic: () => { image('i_basic_choisi'); curseur([POS.basic[0] - 10, POS.basic[1] + 4], { dur: .12, main: true }); },
+  p1_vers_maj: () => curseur([POS.maj[0], POS.maj[1] + 2], { dur: .3, main: true }),
+  p1_chargement: () => { image('i_chargement'); curseur([POS.vw * 0.66, POS.vh * 0.62], { dur: .6, main: false }); },
+  p1_resultat: () => image('i_basic'),
+  p1_code: () => { image('i_code'); voir('curseur', false); },
+  p1_fin: () => { $('p1').classList.add('sort'); },
+  // A : deux types de variables
+  ff: () => { $('p1').style.display = 'none'; voir('pg'); voir('table'); },
+  bsp: () => voir('pd'),
+  ff_colonne: () => { voir('ff_colonne'); placerColonne(); voir('colonne'); $('table').classList.add('relie'); },
+  // A : aperçu flottant n°2
+  p2: () => { $('code_deco').style.opacity = 0; voir('p2'); },
+  // B : substitution
+  b_val: () => { scene('subst'); const j = $('b_jeton'); j.style.transition = 'none'; j.style.width = $('b_avant').offsetWidth + 'px'; j.offsetWidth; j.style.transition = ''; voir('b_carte'); },
+  b_subst: () => { const j = $('b_jeton'); j.classList.add('flash'); j.style.width = $('b_apres').offsetWidth + 'px'; j.classList.add('subst'); },
+  b_fin: () => $('b_carte').classList.add('sort'),
+  // C : résumé
+  c_titre: () => { scene('resume'); voir('c_titre'); voir('c_barre'); },
+  c_colonne: () => voir('c_colonne'),
+  c_val: () => voir('c_val'),
+  c_subst: () => voir('c_subst'),
+  c_crochets: () => voir('c_crochets'),
+  c_fin: () => { $('fin').classList.remove('cache'); $('trame').style.display = 'none'; },
+  c_logo: () => { $('logo').classList.add('go'); },
+};
+window.etape = (n) => { if (!ETAPES[n]) throw new Error('étape inconnue : ' + n); ETAPES[n](); return true; };
+
+let pret = false;
+Promise.all([
+  fetch('captures/positions.json').then(r => r.json()).then(p => { POS = p; }),
+  document.fonts.load('900 46px Lato'), document.fonts.load('700 30px Lato'), document.fonts.load('400 20px Lato'),
+  document.fonts.load("500 60px 'JetBrains Mono'"), document.fonts.load("600 60px 'JetBrains Mono'"),
+  ...[...document.images].map(i => i.decode().catch(() => {})),
+]).then(() => document.fonts.ready).then(() => { pret = true; });
+window.animPrete = () => pret && [...document.images].every(i => i.complete && i.naturalWidth > 0);
+</script>
+</body>
+</html>
