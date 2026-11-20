@@ -35,10 +35,12 @@ def question(nom, display, query, vs=None, desc=None):
 
 
 QUESTIONS = [
+    # regroupement sur ACTIVE (une seule ligne, chiffre inchangé) : un pays sans compte actif (CA) donne l'état vide
+    # « aucun résultat » comme l'original, au lieu de « null » / « 0 » (NOTES_C)
     question("Sièges actifs", "scalar", {"source-table": ACCOUNTS, "aggregation": [["sum", F(SEATS)]],
-                                          "filter": ["=", F(ACTIVE), True]}),
+                                          "filter": ["=", F(ACTIVE), True], "breakout": [F(ACTIVE)]}, {"scalar.field": "sum"}),
     question("Abonnements actifs", "scalar", {"source-table": ACCOUNTS, "aggregation": [["count"]],
-                                               "filter": ["=", F(ACTIVE), True]}),
+                                               "filter": ["=", F(ACTIVE), True], "breakout": [F(ACTIVE)]}, {"scalar.field": "count"}),
     # original : comptes créés de juillet 2024 à avril 2025 (pic de 39 en octobre 2024), malgré le titre
     question("Abonnements actifs par mois", "line", {"source-table": ACCOUNTS, "aggregation": [["count"]],
              "filter": ["between", F(ACC_CREATED), "2024-07-01", "2025-04-30"],
@@ -75,6 +77,8 @@ def super_tableau(ids):
 
 if '--reset' in sys.argv:
     ids = json.load(open(ids_path))
+    for q in QUESTIONS:   # définitions à jour (idempotent : instances créées avant un changement de requête)
+        api('PUT', f"/card/{ids['questions'][q['name']]}", {k: q[k] for k in ('dataset_query', 'visualization_settings', 'display')})
     super_tableau(ids)
     garder = set(ids['questions'].values())
     items = api('GET', f"/collection/{ids['collection']}/items")

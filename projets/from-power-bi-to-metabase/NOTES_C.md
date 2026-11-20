@@ -1,8 +1,10 @@
 # 040 « From Power BI to Metabase » — partie C (344,1 s → fin 446 s)
 
-Scénario : `scenes_c.js` (Metabase 0.65.6.1, français). Instants = vidéo d'origine. Contrôle : `--debug` jusqu'à `TERMINÉ`
-deux fois de suite (d13 avec `--explore`, d14), compte neuf + `--reset` avant chaque essai, 259 ancres monotones ;
-disposition vérifiée dans le scénario (`verifierDisposition` → « disposition conforme » dans le journal).
+Scénario : `scenes_c.js` (Metabase 0.65.6.1, français). Instants = vidéo d'origine. Contrôle final : `--debug` jusqu'à
+`TERMINÉ` deux fois de suite (d21 avec `--explore`, d22), compte neuf + `--reset` avant chaque essai, 264 ancres monotones ;
+disposition vérifiée dans le scénario (`verifierDisposition` → « disposition conforme » dans le journal). Trois prises de
+contrôle `--record` sur un écran privé (:93) + rendu partiel `composer.py` comparé à l'original image par image (planches EN/FR
+toutes les 1-2 s de 361 à 427) : tempo et écrans conformes.
 
 ## Plage et mise en place
 | Segment de l'original | Instants | À filmer |
@@ -34,7 +36,7 @@ disposition vérifiée dans le scénario (`verifierDisposition` → « dispositi
 | | « Abonnements inactifs » → à côté | 379,0 / 379,6 / 380,5 |
 | c_titre | « Fermer la barre latérale » (étape 0.65, faite vite ; l'original la ferme à 381,2) | 381,1 |
 | | « T » (infobulle) / « Titre » | 381,7 → 382,35 / 382,65 |
-| | frappe « Vue d'ensemble » | 383,05 → 383,65 |
+| | curseur sur la carte titre, frappe « Vue d'ensemble » | 383,1 ; 383,15 → 383,7 |
 | | glisser du titre vers la rangée 0 | 384,8 → 385,5, relâché 385,75 |
 | c_filtre | entonnoir (infobulle) / « Emplacement » | 388,45 → 388,6 / 390,3 |
 | | « Sélectionner… » de « Sièges actifs » / « Country » | 392,15 / 393,15 |
@@ -42,7 +44,7 @@ disposition vérifiée dans le scénario (`verifierDisposition` → « dispositi
 | | « Terminé » / « Sauvegarder » | 395,05 / 397,0 |
 | c_comportement | crayon « Modifier le tableau de bord » | 399,5 → 399,85 |
 | | icônes de la carte du monde survolées : options de visualisation 401,2 · Visualiser autrement 401,95 · Comportement au clic 402,6, clic 402,8 | |
-| | « Mettre à jour un filtre de tableau de bord » | 404,0 / 404,15 |
+| | « Mettre à jour un filtre de tableau de bord » | 404,3 / 404,85 (panneau 405,0) |
 | | « Emplacement » (main immobile 405,6 → 407,9) | clic 407,95 |
 | | « Account → Country » | 409,2 / 410,0 |
 | | « Terminé » / « Sauvegarder » | 411,0 / 411,2 · 412,6 / 412,8 |
@@ -56,6 +58,7 @@ disposition vérifiée dans le scénario (`verifierDisposition` → « dispositi
 ### Relevés propres (4-10 i/s) qui corrigent `storyboard.actions`
 - Pays cliqués : **RU (415,0), CA (416,8), US (418,35)** (filtre affiché « Location RU / CA / US » dans l'original ; chiffres
   identiques dans la base d'exemple 0.65 : RU 1 638 / 14 / 312 / 65, CA vide / vide / 129 / 24, US 2 266 / 54 / 2 533 / 258).
+- « Update a dashboard filter » : arrivée 404,3, clic **404,85** (panneau « Pick one or more filters… » à 405,0), pas 404,15.
 - « Location » (comportement au clic) : clic **407,95** (liste visible 408,1), pas 408,6. « Accounts → Country » : arrivée 409,2,
   clic **410,0**. « Done » : 411,0 / **411,2**. « Save » : 412,6 / **412,8** (« Saving… » 413,0).
 - Carte du monde : saisie 375,0, en place 375,75, relâchée ≈ 376,4 (pas 377,0). Titre : en haut dès 385,75 ; de 385,75 à 388,0
@@ -130,3 +133,13 @@ Aucun zoom dans M5 (storyboard). Positions utiles (px CSS, viewport 1600×827, b
 - Bulle d'URL de Chrome : `href` retirés des titres de cartes et des cellules du tableau (`sansBulleUrl`) ; ligne « Modifié il y
   a… » masquée (`masquerRevision`).
 - Après « Connexion automatique », le bouton « Annuler » de la notification apparaît sous le curseur : le curseur s'écarte à 394,3.
+- Retard de prise (4 à 11 s sous charge, surtout après les 7 ajouts et autour des sauvegardes) : `resync(t)` recale l'horloge du
+  tempo (si `at(t)` ne fait pas attendre) avant chaque geste dont la durée réelle compte (frappes, glissers, survols tenus) ;
+  journal « recalé à … ». Le montage reste juste (les ancres gardent leur référence).
+- « Sauvegarder » recharge le tableau de bord (page vide quelques centaines de ms en prise) : curseur écarté en 0,08 s, ancres
+  serrées autour du rechargement (397,1 / 397,134 ; 413,0 / 413,034), puis repos de l'original.
+- La carte du monde se redessine après chaque filtre : `pays()` réessaie jusqu'à 15 s (en prise, échec sans cela à la 1ʳᵉ prise
+  de contrôle) ; pays repérés par `geoJson.features[i].properties.ISO_A2` (composant React parent des chemins
+  `choropleth-feature`, même ordre).
+- Colonne du comportement au clic visée par `getByRole('option', { name: 'Account → Country' })` (le même texte reste affiché
+  après le choix : une attente « disparu » sur le texte coûtait 10 s).

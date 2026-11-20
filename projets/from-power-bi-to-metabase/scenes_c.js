@@ -319,8 +319,11 @@ module.exports = (M) => {
       await page.waitForFunction((n) => document.querySelectorAll('[data-testid=dashcard]').length > n, n, { timeout: 15000 });
       await sleep(150);
       anchor(382.85); await shot('titre_ajoute');
-      // frappe « Vue d'ensemble » (383,05 → 383,65)
-      const d0 = 383.05, d1 = 383.65;
+      // le curseur descend sur la carte titre ajoutée en bas (original 383,0-383,25 : curseur texte sur le titre)
+      const ht = await cartes().filter({ has: page.getByTestId('editing-dashboard-heading-container') }).first().boundingBox();
+      await hoverAt(383.1, null, { xy: { x: ht.x + 230, y: ht.y + ht.height * 0.55 }, dur: 0.22 });
+      // frappe « Vue d'ensemble » (383,15 → 383,7)
+      const d0 = 383.15, d1 = 383.7;
       await resync(d0); anchor(d0);
       for (let i = 0; i < TITRE.length; i++) { await at(d0 + i * (d1 - d0) / (TITRE.length - 1)); await page.keyboard.type(TITRE[i]); }
       anchor(d1);
@@ -425,14 +428,19 @@ module.exports = (M) => {
       anchor(395.2); await shot('retour_edition');
       const sv = sauvegarder();
       await hoverAt(396.85, sv, { dur: 1.2 });
+      const svb = await box(sv);
       await clickAt(397.0, sv, { dur: 0.05 });
-      // le curseur quitte aussitôt « Sauvegarder » (bouton Metabot dessous, PIÈGES v26) : original (653, 387) à 397,25
-      const vb = await carte(SA).boundingBox();
-      await hoverAt(397.4, null, { xy: { x: vb.x + 215, y: vb.y - 14 }, dur: 0.35 });   // au-dessus des indicateurs, à droite du titre
+      // le curseur quitte aussitôt « Sauvegarder » (bouton Metabot dessous, PIÈGES v26) ; le tableau de bord se recharge (page
+      // vide en prise) : ancres serrées autour du rechargement (1 image), puis le curseur rejoint le repos de l'original (653, 387)
+      await hoverAt(397.1, null, { xy: { x: svb.x - 150, y: svb.y + 70 }, dur: 0.08 });
       await page.getByRole('button', { name: /Modifier le tableau de bord/ }).first().waitFor({ timeout: 20000 });
       await masquerRevision(); await sansBulleUrl();
+      await carte(SP).getByTestId('choropleth-feature').first().waitFor({ timeout: 20000 }).catch(() => {});
       await chargement();
-      anchor(397.45); await shot('sauve');
+      anchor(397.134);
+      const vb = await carte(SA).boundingBox();                            // disposition de lecture (après rechargement)
+      await hoverAt(397.45, null, { xy: { x: vb.x + 215, y: vb.y - 10 }, dur: 0.3 });   // au-dessus des indicateurs, à droite du titre
+      await shot('sauve');
     },
 
     // 397,45 → 413,2 : « And to make the dashboard interactive, hover over a card and click on Select a click behavior, then
@@ -462,14 +470,14 @@ module.exports = (M) => {
       const maj = page.getByText(/^Mettre à jour un filtre/).first();
       await maj.waitFor({ timeout: 10000 });
       anchor(403.45); await shot('panneau_comportement');
-      await hoverAt(404.0, maj, { dur: 0.5, ox: 0.3 });
-      await clickAt(404.15, maj, { dur: 0.05, ox: 0.3 });
+      await hoverAt(404.3, maj, { dur: 0.55, ox: 0.3 });                   // relevé à 10 i/s : arrivée 404,3, clic 404,85
+      await clickAt(404.85, maj, { dur: 0.05, ox: 0.3 });
       const empl = page.getByRole('complementary').getByText(FILTRE, { exact: true }).last();
       await empl.waitFor({ timeout: 10000 });
-      await resync(404.3); anchor(404.3); await shot('filtres_disponibles');
-      await hoverAt(405.6, empl, { dur: 1.0, ox: 0.6, dy: 4 });            // main immobile 405,6 → 407,9
+      await resync(405.0); anchor(405.0); await shot('filtres_disponibles');
+      await hoverAt(405.6, empl, { dur: 0.55, ox: 0.6, dy: 4 });           // main immobile 405,6 → 407,9
       await clickAt(407.95, empl, { dur: 0.05, ox: 0.6, dy: 4 });
-      const col = page.getByText(/^Account → Country$/).filter({ visible: true }).last();
+      const col = page.getByRole('option', { name: 'Account → Country', exact: true });   // liste « Colonnes »
       await col.waitFor({ timeout: 10000 });
       anchor(408.15); await shot('colonnes_comportement');
       const eb = await box(empl, 0.6, 0.5);
@@ -489,12 +497,12 @@ module.exports = (M) => {
       const sv = sauvegarder();
       await hoverAt(412.6, sv, { dur: 0.8, ox: 0.6 });
       await clickAt(412.8, sv, { dur: 0.05, ox: 0.6 });
+      await hoverAt(413.0, null, { xy: css(1621, 274), dur: 0.2 });         // s'écarte aussitôt (bouton Metabot dessous)
       await page.getByRole('button', { name: /Modifier le tableau de bord/ }).first().waitFor({ timeout: 20000 });
-      await hoverAt(413.0, null, { xy: css(1621, 274), dur: 0.2 });         // s'écarte (bouton Metabot)
       await masquerRevision(); await sansBulleUrl();
       await carte(SP).getByTestId('choropleth-feature').first().waitFor({ timeout: 20000 }).catch(() => {});
       await chargement();
-      anchor(413.2); await shot('sauve_2');
+      anchor(413.034); await shot('sauve_2');                              // rechargement après « Sauvegarder » : 1 image
     },
 
     // 413,2 → 420,5 : « And after that, when you click on the chart, the whole dashboard will be updated based on the filter… »
