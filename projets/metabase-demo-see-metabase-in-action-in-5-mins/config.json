@@ -62,7 +62,7 @@
     102.3,
     102.8,
     0,
-    218,
+    260,
     2.0
    ],
    [
@@ -71,7 +71,7 @@
     158.8,
     159.3,
     660,
-    846,
+    780,
     1.7
    ],
    [
@@ -99,7 +99,23 @@
     210.05,
     1477,
     0,
-    1.597
+    1.597,
+    [
+     [
+      206.1,
+      207.6,
+      1477,
+      0,
+      1.597
+     ],
+     [
+      208.1,
+      210.05,
+      1477,
+      300,
+      1.597
+     ]
+    ]
    ],
    [
     250.5,
@@ -111,6 +127,6 @@
     2.0
    ]
   ],
-  "_zooms": "points fixes de l'original (storyboard.zooms_detail, px du cadre) convertis en CSS (x-116, y-117) ; zoom 3 : point abaissé au bas de la fenêtre (liste Product → Category plus basse en 0.65) ; zoom 0 : curseur (en-tête Total)"
+  "_zooms": "points fixes de l'original (storyboard.zooms_detail, px du cadre) convertis en CSS (x-116, y-117) ; zoom 3 : point abaissé au bas de la fenêtre (liste Product → Category plus basse en 0.65) ; zoom 0 : curseur (en-tête Total) ; QA v1 : zoom C y 260 (liste plus haute), D y 780, G : glissement 207,6-208,1 vers y 300 (liste des opérateurs)"
  }
 }

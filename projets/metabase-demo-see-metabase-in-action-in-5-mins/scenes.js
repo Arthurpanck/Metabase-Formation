@@ -111,10 +111,17 @@ module.exports = (M) => {
       await clickAt(T.choisir, dlg().getByText(NOMS.collection, { exact: true }).first(), { dur: 0.5 });
     }
     const select = page.getByRole('button', { name: /^Sélectionner/ }).filter({ visible: true }).last();
-    if (await vis(select)) await clickAt(T.selection, select, { dur: 0.4 });
+    if (await vis(select)) {
+      await clickAt(T.selection, select, { dur: 0.4 });
+      await page.getByText(/Sélectionner une collection/).waitFor({ state: 'hidden', timeout: 10000 }).catch(() => {});
+      await peint(); anchor(T.selection + 0.15);
+    }
     await shot('pret_a_enregistrer');
     await clickAt(T.ok, dlg().getByRole('button', { name: 'Sauvegarder', exact: true }), { dur: 0.6 });
-    await sleep(600); await shot('apres_enregistrement');
+    await page.getByText(/^Enregistrer (une nouvelle question|la question)$/).waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
+    await peint(); anchor(T.ok + 0.2);
+    if (T.apres) await hoverAt(T.ok + 0.2 + T.apres.dur, null, { xy: T.apres.xy, dur: T.apres.dur });
+    await sleep(300); await shot('apres_enregistrement');
   }
 
   return {
@@ -125,8 +132,11 @@ module.exports = (M) => {
       await page.addInitScript(SANS_BULLE); await page.evaluate(SANS_BULLE);
       await masques();
       await moveTo(vid(140, 1000).x, vid(140, 950).y, 0.05);
+      const curseur = (v) => page.evaluate((v) => { const c = document.getElementById('__fakecur'); if (c) c.style.visibility = v ? 'visible' : 'hidden'; }, v).catch(() => {});
+      await curseur(false);   // l'original n'a pas de curseur avant 10,3
       await sleep(1200);
       M.recaler(0); anchor(0); await shot('depart');
+      await at(10.25); await curseur(true);
       // ---------- 10,3-14,1 : le curseur entre et clique « C'est parti » (« Next » de l'étape langue de l'original)
       await hoverAt(12.0, null, { xy: vid(560, 760), dur: 1.7 });
       const go = page.getByRole('button', { name: 'C’est parti' });
@@ -205,6 +215,7 @@ module.exports = (M) => {
       await clickAt(44.1, orders, { dur: 0.1 });
       const tot = page.getByTestId('header-cell').getByText('Total', { exact: true });
       await tot.waitFor({ timeout: 30000 }); await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 });
+      if (await page.locator('[data-testid="main-navbar-root"]').filter({ visible: true }).count().catch(() => 0)) await page.keyboard.press('[').catch(() => {});
       await peint(); anchor(45.3);
       await shot('table_orders');
     },
@@ -274,7 +285,7 @@ module.exports = (M) => {
       const filtre = page.getByText(/Ajoutez des filtres pour affiner votre réponse|Ajouter des filtres/).first();
       await clickAt(108.0, filtre, { dur: 0.8 });
       const totalCol = dlg().getByText('Total', { exact: true }).first();
-      await totalCol.waitFor(); await sleep(150);
+      await totalCol.waitFor(); await peint(); anchor(108.2);
       await shot('colonnes_filtre');
       await clickAt(109.3, totalCol, { dur: 0.5 });
       const op = page.getByRole('button', { name: 'Opérateur de filtre' }).filter({ visible: true }).last();
@@ -328,11 +339,11 @@ module.exports = (M) => {
       await hoverAt(134.6, null, { xy: tx, dur: 0.5 });
       await P().mouse.move(tx.x + 2, tx.y + 1);
       await shot('infobulle_texas');
-      await enregistrer({ save: 135.9, nom: 136.9, taper: [137.6, 139.5], texte: NOMS.carte, coll: 140.6, choisir: 142.1, selection: 142.5, ok: 143.4 });
-      await hoverAt(146.4, null, { xy: vid(420, 760), dur: 1.5 });
+      await enregistrer({ save: 135.9, nom: 136.9, taper: [137.6, 139.5], texte: NOMS.carte, coll: 140.6, choisir: 142.1, selection: 142.5, ok: 143.4,
+        apres: { xy: vid(1300, 870), dur: 0.5 } });
       // ---------- 147-153 : Texas, clic → Ventiler par… → Catégorie → Product → Category
       const tx2 = await etat();
-      await hoverAt(149.0, null, { xy: { x: tx2.x - 60, y: tx2.y + 10 }, dur: 1.5 });
+      await hoverAt(149.0, null, { xy: { x: tx2.x, y: M.cfg.viewport.h - 95 }, dur: 1.8 });
       await hoverAt(150.5, null, { xy: tx2, dur: 1.0 });
       await P().mouse.move(tx2.x + 2, tx2.y + 1);
       await clickAt(153.0, null, { xy: tx2, dur: 0.3 });
@@ -374,7 +385,8 @@ module.exports = (M) => {
 
     async tableau_de_bord() {
       const page = P();
-      await enregistrer({ save: 168.4, nom: 170.0, taper: [170.5, 173.8], texte: NOMS.barres, coll: 174.35, choisir: 175.85, selection: 176.2, ok: 179.1 });
+      await enregistrer({ save: 168.4, nom: 170.0, taper: [170.5, 173.8], texte: NOMS.barres, coll: 174.35, choisir: 175.85, selection: 176.2, ok: 179.1,
+        apres: { xy: vid(1000, 945), dur: 0.3 } });
       // ---------- 180,3 : « Ajouter ceci à un tableau de bord » (notification) → Boutique Acme → nouveau tableau de bord « Nos stats »
       const ajouter = page.getByRole('button', { name: /Ajouter ceci à un tableau de bord/ }).first();
       await clickAt(180.3, ajouter, { dur: 0.6 });
@@ -385,7 +397,7 @@ module.exports = (M) => {
       const nvTdb = page.getByRole('button', { name: /Nouveau tableau de bord|Créer un nouveau tableau de bord/ }).filter({ visible: true }).last();
       await clickAt(183.3, nvTdb, { dur: 0.6 });
       const nomTdb = dlg().getByRole('textbox').first();
-      await nomTdb.waitFor(); await sleep(150);
+      await nomTdb.waitFor(); await peint(); anchor(183.45);
       await shot('nouveau_tdb');
       await clickAt(184.7, nomTdb, { dur: 0.4 });
       await taper(185.0, NOMS.tdb, 185.8);
@@ -443,14 +455,17 @@ module.exports = (M) => {
       await sleep(400); await shot('types_filtre');
       const date = page.getByText('Sélecteur de date', { exact: true }).filter({ visible: true }).first();
       await clickAt(207.3, date, { dur: 0.5 });
-      await sleep(400); await shot('reglages_filtre');
+      await page.getByText('Opérateur de filtre', { exact: true }).waitFor(); await peint(); anchor(207.5);
+      await shot('reglages_filtre');
       // « Relative Date » de l'original : opérateur du filtre « Date relative »
       const oper = page.getByText('Opérateur de filtre', { exact: true }).locator('xpath=following::input[1]');
       await clickAt(208.3, oper, { dur: 0.5 });
-      await sleep(300); await shot('operateurs');
       const rel = page.getByRole('option', { name: /^Date relative/ }).filter({ visible: true }).first();
+      await rel.waitFor(); await peint(); anchor(208.45);
+      await shot('operateurs');
       await clickAt(209.3, rel, { dur: 0.5 });
-      await sleep(300); await shot('date_relative');
+      await rel.waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {}); await peint(); anchor(209.45);
+      await shot('date_relative');
       // ---------- 211,4 : colonne de la carte « Commandes par État » → Created At ; connexion automatique ; Terminé
       const sel = (n) => carte(n).getByRole('button', { name: /^Sélectionner/ }).first();
       await clickAt(211.4, sel(NOMS.carte), { dur: 0.8 });
@@ -475,6 +490,7 @@ module.exports = (M) => {
       await hoverAt(215.0, sauver, { dur: 1.0 });
       await clickAt(216.15, sauver, { dur: 0.1 });
       await page.getByText(/Vous êtes en train d.éditer/).waitFor({ state: 'hidden', timeout: 15000 });
+      await peint(); anchor(216.4);
       await sleep(600); await peint(); anchor(217.25);
       await shot('tdb_lecture');
     },
@@ -529,7 +545,12 @@ module.exports = (M) => {
       const abo = page.getByLabel('Abonnements', { exact: true }).first();
       await hoverAt(241.8, abo, { dur: 1.0 });
       await clickAt(242.6, abo, { dur: 0.1 });
-      await sleep(800); await shot('abonnements');
+      await at(243.0);
+      const toast = page.getByRole('status').filter({ hasText: /Terminé|Téléchargement/ }).getByRole('button', { name: /Fermer|close/i });
+      if (await vis(toast.first())) await toast.first().dispatchEvent('click').catch(() => {});
+      else await page.evaluate(() => document.querySelectorAll('[role=status], [data-testid*=toast], [class*=Toast]').forEach(e => { if (/Terminé|Téléchargement/.test(e.textContent)) e.style.display = 'none'; }));
+      anchor(243.0);
+      await sleep(500); await shot('abonnements');
       await hoverAt(244.5, null, { xy: vid(1580, 330), dur: 1.5 });
       // ---------- 250,4 : menu de partage (lien public, intégration) ; zoom ×2
       await hoverAt(249.75, part, { dur: 1.2 });
