@@ -1956,8 +1956,8 @@ L'original : tableau de bord « Revenue performance » (tendance, tableau avec v
 | Voix : test sur la réplique 1, 37 autres en une passe, assemblage (décalage max 0,06 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 38 | 1:15 |
 | Prise 2, rendu complet avec voix (7 min 44) | principal | 13 min | 1:34 **(première version livrable)** |
 | Contrôle qualité : ~35 clics mesurés dans les deux vidéos, zooms, artefacts, voix `medium` | **QA** (Opus 5.5, `high`) | 8 min 38 | 1:43 |
-| Corrections QA (zoom 77-78,6, renommage +0,8 s, glisser -0,8 s, zoom de l'interrupteur, bulle d'URL du menu « Nouveau », curseur garé hors champ, infobulle de barre, noir final, réplique coupée à son silence et posée au clic « Actuel » : aucun crédit), prise 3, rendu final | principal | ~22 min | 2:05 |
-| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v43, commit, push sur la branche puis sur `main` | principal | ~6 min | **≈ 2 h 11** |
+| Corrections QA (zoom 77-78,6, renommage +0,8 s, glisser -0,8 s, zoom de l'interrupteur, bulle d'URL du menu « Nouveau », curseur garé hors champ, infobulle de barre, noir final, réplique coupée à son silence et posée au clic « Actuel » : aucun crédit), prise 3, rendu ; noir final absent → option `fin_logo.noir` (composer.py), rendu final | principal | ~24 min | 2:07 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v43, commit, push sur la branche puis sur `main` | principal | ~4 min (rédigés pendant les rendus) | **≈ 2 h 11** |
 
 Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : une seule démonstration continue, mise au point par le principal.
 
