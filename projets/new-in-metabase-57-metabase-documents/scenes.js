@@ -211,14 +211,15 @@ module.exports = (M) => {
       // 56,3 → 58,0 : données « Données de comportement d'achat » (recherche)
       await clickAt(56.4, fen.getByPlaceholder(/Rechercher des tables/), { dur: 0.4 });
       await frappe(56.6, 'comportement', 60);
-      const res = page.getByText('Comportement client', { exact: true }).filter({ visible: true }).last();
+      // 1er résultat : le modèle (collection « Comportement client ») ; viser dans la liste, pas le fil d'Ariane
+      const pop = () => page.locator('[data-element-id="mantine-popover"], .mb-mantine-Popover-dropdown').filter({ visible: true }).last();
+      const res = pop().getByText("Données de comportement d'achat", { exact: true }).first();
       await attendre(res);
       if (M.DEBUG) await shot('recherche');
-      await clickAt(57.95, res, { dur: 0.4, dy: -8 });
+      await clickAt(57.95, res, { dur: 0.4 });
       await attendre(fen.getByText('Choisissez une fonction ou une métrique'));
       if (M.DEBUG) await shot('donnees_choisies');
       // 58,7 → 61,4 : Résumer : Moyenne de « Montant d'achat », par « Moyen de paiement »
-      const pop = () => page.locator('[data-element-id="mantine-popover"], .mb-mantine-Popover-dropdown').filter({ visible: true }).last();
       await clickAt(58.7, fen.getByText('Choisissez une fonction ou une métrique'), { dur: 0.5 });
       await attendre(pop().getByText(/^Moyenne de/));
       if (M.DEBUG) { await shot('fonctions'); }

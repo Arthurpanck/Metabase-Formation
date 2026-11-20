@@ -1,0 +1,94 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 57: Metabase documents » (102,6 s), rejoué dans Metabase 0.65.6.2 en français (édition libre, thème clair). t = début de la phrase d'origine (storyboard.json), 22 répliques pour 22 phrases. Écrit en voyant les 22 planches de travail/<slug>/contexte/. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe (« / » lu « slash »). Consignes utilisateur : aucune version de Metabase ni « nouveauté » (phrase 1 « Introducing Metabase documents » → « Voici les documents. ») ; « Give it a try with Metabase 57 » → conclusion neutre « À vous de raconter vos données ! ». Écarts dus à l'édition libre : « Ask Metabot » n'existe pas dans le menu « / » ; la phrase 12 ne parle que de « Graphique » (éléments des collections ou « Nouveau graphique ») ; « Let's try with Metabot » → « Essayons ! » puis « Nouveau graphique » → « Nouvelle Question » (modèle Données de comportement d'achat) → « Moyenne de Montant d'achat » par « Moyen de paiement » ; « Metabot has created a bar chart » → « Voici le diagramme en barres ». Titre de section tapé : « Moyen de paiement » (au lieu de « payment »). Commentaire : mention de Mathieu Durand (au lieu de Matthew) ; la réaction émoji est ajoutée par l'auteur du commentaire, d'où « l'on peut Ajouter une réaction ». Menu « … » du graphique dans l'ordre de l'écran FR : visualisation, requête, Remplacer.",
+ "repliques": [
+  {
+   "t": 0.76,
+   "texte": "Voici les documents."
+  },
+  {
+   "t": 2.6,
+   "texte": "Vos données racontent une histoire, pas juste un tableau de bord."
+  },
+  {
+   "t": 7.64,
+   "texte": "Ici, un rapport sur nos clients."
+  },
+  {
+   "t": 10.5,
+   "texte": "Texte et graphiques s'y mêlent : idéal pour raconter vos données."
+  },
+  {
+   "t": 17.56,
+   "texte": "Vous pouvez redimensionner les graphiques,"
+  },
+  {
+   "t": 20.76,
+   "texte": "les placer côte à côte, et soigner la mise en forme du texte."
+  },
+  {
+   "t": 26.66,
+   "texte": "Par exemple, en faire un titre, ou ajouter un lien."
+  },
+  {
+   "t": 31.08,
+   "texte": "Créons une nouvelle section :"
+  },
+  {
+   "t": 33.38,
+   "texte": "« Moyen de paiement »."
+  },
+  {
+   "t": 34.68,
+   "texte": "Je la passe en « Titre 1 »."
+  },
+  {
+   "t": 38.42,
+   "texte": "Pour un graphique, tapez /.",
+   "texte_oral": "Pour un graphique, tapez slash."
+  },
+  {
+   "t": 41.22,
+   "texte": "Avec « Graphique », vous choisissez un élément de vos collections, ou vous créez un « Nouveau graphique », qui vivra dans ce document."
+  },
+  {
+   "t": 53.28,
+   "texte": "Essayons !"
+  },
+  {
+   "t": 54.04,
+   "texte": "« Nouveau graphique »,"
+  },
+  {
+   "t": 55.84,
+   "texte": "« Nouvelle Question », sur nos données d'achat."
+  },
+  {
+   "t": 59.48,
+   "texte": "La « Moyenne de Montant d'achat » par « Moyen de paiement »."
+  },
+  {
+   "t": 63.98,
+   "texte": "Voici le diagramme en barres : la carte de crédit arrive en tête."
+  },
+  {
+   "t": 69.7,
+   "texte": "Vous pouvez aussi « Modifier la visualisation », « Modifier la requête », ou le « Remplacer » par une autre question."
+  },
+  {
+   "t": 78.24,
+   "texte": "Mieux encore : vous pouvez ajouter un commentaire, ici."
+  },
+  {
+   "t": 82.82,
+   "texte": "Je mentionne Mathieu Durand."
+  },
+  {
+   "t": 85.04,
+   "texte": "Mathieu est prévenu par e-mail. Et l'on peut « Ajouter une réaction » au commentaire."
+  },
+  {
+   "t": 93.46,
+   "texte": "À vous de raconter vos données !"
+  }
+ ]
+}

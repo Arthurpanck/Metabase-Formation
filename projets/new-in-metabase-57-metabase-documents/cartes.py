@@ -46,7 +46,7 @@ g = ref.get('graphique')            # boîte CSS {x, y, width, height} de l'entr
 if g is None: sys.exit('cartes_ref.json : boîte « graphique » absente (relevée par scenes.js en --debug)')
 z1 = mt['zooms'][0]
 x0, y0 = zoome(g['x'] - 8, g['y'] - 6, z1)
-x1, y1 = zoome(g['x'] + g['width'] + 8, g['y'] + g['height'] + 6, z1)
+x1, y1 = zoome(g['x'] + g['width'] + 8, g['y'] + g['height'] * ref.get('entrees', 2) + 6, z1)   # « Graphique » et « Lien »
 v = Image.new('RGBA', (W, H), (0, 0, 0, 128))
 trou = Image.new('L', (W, H), 0)
 ImageDraw.Draw(trou).rounded_rectangle((round(x0), round(y0), round(x1), round(y1)), 20, fill=255)
@@ -85,8 +85,8 @@ el = Image.fromarray(orig.copy()); d = ImageDraw.Draw(el)
 x0, y0, x1, y1, R = 997, 358, 1624, 705, 12
 ww, hh = x1 - x0, y1 - y0
 sw, sh = cap.size
-# vignette : la moitié gauche du document (graphique et infobulle)
-cap = cap.crop((round(sw * 0.05), round(sh * 0.12), round(sw * 0.72), round(sh * 0.98)))
+# vignette : la colonne du document (graphique et infobulle)
+cap = cap.crop((round(sw * 0.2), round(sh * 0.17), round(sw * 0.79), round(sh * 0.86)))
 sw, sh = cap.size
 k = max(ww / sw, hh / sh)
 vg = cap.resize((round(sw * k), round(sh * k)), Image.LANCZOS)

@@ -24,7 +24,7 @@
   "fenetre_haut": 124,
   "zoom_point_fixe": true,
   "ecart_ancres_min": 0.02,
-  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, cx CSS, cy CSS, facteur] ; instants et facteur ×1,684 de l'original (SIFT, storyboard.zooms_detail). Zoom 1 : point fixe (615,714) CSS, qui cadre le menu « / » de la 0.65 (ouvert vers le bas, ligne « / » vers y = 300) comme l'original cadre le sien ; zoom 2 : point fixe de l'original (1723,239) px -> (1569,115) CSS sur le panneau des commentaires, sans sortie (recouvert par la carte de fin)",
+  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, cx CSS, cy CSS, facteur] ; instants et facteur ×1,684 de l'original (SIFT, storyboard.zooms_detail). Zoom 1 : point fixe (615,640) CSS (bas de la fenêtre au bas du cadre, sans bande de fond), qui cadre le menu « / » de la 0.65 (ouvert vers le bas, ligne « / » vers y = 300) comme l'original cadre le sien ; zoom 2 : point fixe de l'original (1723,239) px -> (1569,115) CSS sur le panneau des commentaires, sans sortie (recouvert par la carte de fin)",
   "zooms": [
    [
     41.2,
@@ -32,7 +32,7 @@
     49.55,
     50.6,
     615,
-    714,
+    640,
     1.684
    ],
    [
