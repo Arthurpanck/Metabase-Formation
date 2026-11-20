@@ -1,0 +1,319 @@
+{
+ "source": "videos_en/056_Avance_How_to_use_models_in_Metabase_Getting_started_with_Metabase.mp4",
+ "duree": 365.09,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 2.28,
+   "texte_en": "Let's talk about Metabase models."
+  },
+  {
+   "t": 3.72,
+   "fin": 14.12,
+   "texte_en": "Models are derived data sources that are built directly in Metabase that present data in a form that might be more convenient or intuitive for asking questions compared to your raw database tables."
+  },
+  {
+   "t": 14.84,
+   "fin": 15.64,
+   "texte_en": "Let's look at an example."
+  },
+  {
+   "t": 16.82,
+   "fin": 21.66,
+   "texte_en": "Let's say I have customer survey results, like this feedback table in the sample database."
+  },
+  {
+   "t": 22.64,
+   "fin": 29.34,
+   "texte_en": "To put the survey results in context, I'd want to see not just the feedback itself, but how it depends on customer attributes."
+  },
+  {
+   "t": 30.7,
+   "fin": 33.62,
+   "texte_en": "Here's an example of a report I might want to build about the survey."
+  },
+  {
+   "t": 34.2,
+   "fin": 45.06,
+   "texte_en": "It includes stuff like how the rating varies with customer plan, where in their journey people are when they fill the survey, or whether high-paying customers mentions their features more often."
+  },
+  {
+   "t": 46.54,
+   "fin": 60.92,
+   "texte_en": "To build a report like this, I'd need the feedback data like rating, but also the data about the account and payments, and maybe even some bespoke business logic like determining whether the account is high value or what is the age of the account."
+  },
+  {
+   "t": 62.3,
+   "fin": 71.52,
+   "texte_en": "In reality, customer data, payment data, and survey data probably come from different tools, so they probably live in separate tables in the database."
+  },
+  {
+   "t": 72.54,
+   "fin": 80.24,
+   "texte_en": "To build a report, I'd have to join all the tables, write some custom logic over and over again for every single chart."
+  },
+  {
+   "t": 81.3,
+   "fin": 96.28,
+   "texte_en": "I can go back and forth with my data team and ask them to build out new views in a database that I could use as a data source, but because I know the data better than my data engineering team, I'd like to just build this data source within Metabase myself and reuse it for my report."
+  },
+  {
+   "t": 97.36,
+   "fin": 99.86,
+   "texte_en": "And that's exactly what Metabase models allow you to do."
+  },
+  {
+   "t": 101.04,
+   "fin": 110.08,
+   "texte_en": "To make a model, you just click on New, Model, and use the Query Builder, or SQL if you want, just like you'd use it to build a question."
+  },
+  {
+   "t": 111.06,
+   "fin": 113.66,
+   "texte_en": "Here's a model I created to analyze the survey results."
+  },
+  {
+   "t": 114.2,
+   "fin": 132.5,
+   "texte_en": "It pulls the data about the invoices, account, and feedback together, looks at the account's average payment, and based on that whether a customer is high paying or not, also has columns that determine whether or not feedback mentions some features and how old the account was when it received the survey."
+  },
+  {
+   "t": 133.06,
+   "fin": 136.76,
+   "texte_en": "Check out our video on custom columns for more info on all that."
+  },
+  {
+   "t": 137.6,
+   "fin": 142.02,
+   "texte_en": "So I built out the definition of this model exactly the same way as I would build a question."
+  },
+  {
+   "t": 142.68,
+   "fin": 151.76,
+   "texte_en": "Because a model is intended as a data source, it doesn't come with a visualization, you'll build them on top of the model, but I can preview the contents of the model in this window below."
+  },
+  {
+   "t": 152.16,
+   "fin": 156.76,
+   "texte_en": "Here are my custom columns, and I see data from three tables."
+  },
+  {
+   "t": 158.64,
+   "fin": 168.1,
+   "texte_en": "This question is pretty complicated, but I do this prep work once, and then I can reuse this model as a source to ask any questions I can think of about my survey results."
+  },
+  {
+   "t": 169.28,
+   "fin": 177.4,
+   "texte_en": "So let's save this model, and start a new question where I use this model as a source, just like I'd use a table."
+  },
+  {
+   "t": 178.4,
+   "fin": 182.0,
+   "texte_en": "For example, I can ask for average rating by plan."
+  },
+  {
+   "t": 182.68,
+   "fin": 185.8,
+   "texte_en": "Remember originally, those lived in different tables."
+  },
+  {
+   "t": 185.8,
+   "fin": 192.92,
+   "texte_en": "But now I just use my survey results model as a source, and all I need is to add a summary, and I can make a chart."
+  },
+  {
+   "t": 194.5,
+   "fin": 201.8,
+   "texte_en": "Or I start with survey results and ask for the number of feature mentions for high value accounts."
+  },
+  {
+   "t": 202.04,
+   "fin": 206.54,
+   "texte_en": "And this is using the custom logic I added to determine whether our account is high value."
+  },
+  {
+   "t": 206.64,
+   "fin": 210.08,
+   "texte_en": "But it's already incorporated into the model, so I just reuse it."
+  },
+  {
+   "t": 211.2,
+   "fin": 215.18,
+   "texte_en": "So, I use this model just like I'd use a table to build new questions."
+  },
+  {
+   "t": 216.3,
+   "fin": 223.04,
+   "texte_en": "But if you know your way around Metabase, you might ask, why use models instead of saved questions?"
+  },
+  {
+   "t": 223.82,
+   "fin": 227.08,
+   "texte_en": "And there are two reasons, metadata and model persistence."
+  },
+  {
+   "t": 228.74,
+   "fin": 229.42,
+   "texte_en": "First, metadata."
+  },
+  {
+   "t": 230.14,
+   "fin": 240.14,
+   "texte_en": "When you're working with a table, Metabase decides what charts or filters are appropriate based on the information it has about the table, like data types and values and columns."
+  },
+  {
+   "t": 241.18,
+   "fin": 248.9,
+   "texte_en": "When you add a new column, like I did in my model, or when you use SQL to build a model, Metabase does not have this additional information about types."
+  },
+  {
+   "t": 249.92,
+   "fin": 255.42,
+   "texte_en": "For example, let's take this mentions account value question and save it to a dashboard."
+  },
+  {
+   "t": 256.94,
+   "fin": 263.36,
+   "texte_en": "There is a boolean column that mentions smell, and let's say I wanted to connect a dashboard filter to it."
+  },
+  {
+   "t": 264.58,
+   "fin": 267.54,
+   "texte_en": "Check out the video on dashboard filters for more info on how to do that."
+  },
+  {
+   "t": 268.68,
+   "fin": 273.96,
+   "texte_en": "If I try to add a category filter, my mentions smell column doesn't pop up as an option."
+  },
+  {
+   "t": 274.58,
+   "fin": 282.38,
+   "texte_en": "And that's because Metabase doesn't know that this custom column that I defined is a categorical column, but I can add this information to the model."
+  },
+  {
+   "t": 283.2,
+   "fin": 293.24,
+   "texte_en": "So back in my model, I click on three dots, select edit metadata, and add the information about the field, like the description, and type category."
+  },
+  {
+   "t": 294.88,
+   "fin": 300.54,
+   "texte_en": "Now if I try to connect a category dashboard filter to this question, I'll be able to connect it to that field."
+  },
+  {
+   "t": 301.92,
+   "fin": 304.46,
+   "texte_en": "And another reason to use models is model persistence."
+  },
+  {
+   "t": 306.08,
+   "fin": 309.02,
+   "texte_en": "Tables live in your database, but questions don't."
+  },
+  {
+   "t": 309.62,
+   "fin": 319.02,
+   "texte_en": "When you ask a question, Metabase sends a query to your database, so every time you use a saved question, the database will have to do the computation to produce the result of that question."
+  },
+  {
+   "t": 320.02,
+   "fin": 324.88,
+   "texte_en": "If you try to build a dashboard reusing a saved question a lot, this can degrade performance pretty quickly."
+  },
+  {
+   "t": 326.04,
+   "fin": 333.54,
+   "texte_en": "With models, admins can enable model persistence, where the results of the model will be saved in a special schema in the database."
+  },
+  {
+   "t": 334.22,
+   "fin": 338.56,
+   "texte_en": "So your database will not need to recompute the results every time that you reuse the model."
+  },
+  {
+   "t": 339.34,
+   "fin": 343.1,
+   "texte_en": "Make a model somewhere in between real tables and saved questions."
+  },
+  {
+   "t": 344.66,
+   "fin": 345.74,
+   "texte_en": "So, to recap."
+  },
+  {
+   "t": 346.8,
+   "fin": 350.56,
+   "texte_en": "Models are derived reusable data sources that anyone can build inside Metabase."
+  },
+  {
+   "t": 351.3,
+   "fin": 355.32,
+   "texte_en": "You build them just like you'd build a question, and you use them just like you'd use a table."
+  },
+  {
+   "t": 356.3,
+   "fin": 362.94,
+   "texte_en": "And you can add metadata to your models to support filters and charts, and admins can use model persistence to store results in the database."
+  }
+ ],
+ "zooms": [
+  [
+   362.6,
+   362.7,
+   364.9,
+   365.0,
+   null
+  ]
+ ],
+ "centres_fenetre": [
+  null
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  180,
+  112,
+  1560,
+  836
+ ],
+ "changements_ecran": [
+  27.4,
+  30.4,
+  64.2,
+  79.4,
+  82.4,
+  87.8,
+  92.6,
+  93.2,
+  94.2,
+  108.4,
+  110.0,
+  122.6,
+  169.6,
+  172.2,
+  175.4,
+  177.6,
+  193.6,
+  195.8,
+  242.2,
+  250.2,
+  254.8,
+  256.0,
+  256.6,
+  257.4,
+  281.8,
+  286.8,
+  295.6,
+  305.8,
+  327.4,
+  346.2,
+  351.6,
+  353.8,
+  355.0,
+  357.2,
+  359.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
