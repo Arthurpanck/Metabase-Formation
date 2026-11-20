@@ -4,7 +4,7 @@ L'original part d'un tableau de bord existant « Revenue performance » (collect
   - « Revenue trend » : tendance (Somme de Total par mois, comparée au mois précédent et au même mois un an plus tôt) ;
   - « Added revenue » : tableau Mois / 1 year ago / This year / % change (mise en forme conditionnelle verte) ;
   - « YoY revenue » : barres « 1 year ago » (rose) et « This year » (vert), Offset(Sum(Total), -12), filtre après agrégation.
-Base d'exemple 0.65 = original + 3 ans au jour près : l'année montrée (2024 dans l'original) devient 2027.
+Base d'exemple 0.65 = original + 3 ans au jour près ; « cette année » = 2026 (date du jour), l'original montrait 2024.
   python3 preparer_donnees.py            # crée collection, questions, tableau de bord -> ids.json
   python3 preparer_donnees.py --reset    # avant CHAQUE prise : supprime et recrée tout (et les questions qu'une prise aurait enregistrées)
 Nécessite ../../outils/metabase/session.txt (ou MB_SESSION_FILE).
@@ -20,7 +20,7 @@ def api(m, p, b=None):
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
 
 TXT = json.load(open(os.path.join(HERE, 'noms.json')))
-ANNEE = TXT['annee']                       # 2027 (2024 + 3)
+
 
 meta = api('GET', '/database/1/metadata')
 orders = next(t for t in meta['tables'] if t['name'] == 'ORDERS')
@@ -34,7 +34,8 @@ def ck(n):  # clé de column_settings (sans espace : v27)
     return json.dumps(['name', n], separators=(',', ':'))
 
 def filtre_annee():
-    return ['between', ['field', 'CREATED_AT', {'base-type': 'type/DateTime'}], f'{ANNEE}-01-01', f'{ANNEE}-12-31']
+    # comme dans la démo : « Created At: Mois » est « cette année » (filtre relatif, après le résumé)
+    return ['time-interval', ['field', 'CREATED_AT', {'base-type': 'type/DateTime', 'temporal-unit': 'month'}], 'current', 'year']
 
 def requete_yoy(avec_variation=False):
     ag = [nom(['offset', {}, SOMME, -12], TXT['il_y_a_1_an']), nom(SOMME, TXT['cette_annee'])]

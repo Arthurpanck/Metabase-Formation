@@ -1,144 +1,197 @@
 {
-  "titre": "See what Metabase can do in 2 mins",
-  "source": "videos_en/See_what_Metabase_can_do_in_2_mins.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1600,
-    "h": 900
-  },
-  "dpr": 1.5,
-  "chrome_ui_px": 87,
-  "start": "/",
-  "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
-    "fondu_fin": [
-      117.0,
-      117.8
-    ],
-    "zooms": [
-      [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
-      ],
-      [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
-      ],
-      [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
-      ]
-    ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
-      [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
-      ],
-      [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
-        250,
-        1.9
-      ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
-      ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
-      ]
+ "titre": "Year over year charts | Metabase tutorial",
+ "source": "videos_en/050_Avance_Year_over_year_charts_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1380,
+  "h": 806
+ },
+ "dpr": 1.739,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 265.3,
+  "fond": "#ECF5FA",
+  "fenetre_largeur": 1452,
+  "fenetre_haut": 116,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_auto_marge": 60,
+  "zooms": [
+   [
+    8.75,
+    9.3,
+    14.95,
+    15.45,
+    630,
+    380,
+    1.703,
+    [
+     [
+      9.3,
+      10.95,
+      630,
+      380,
+      1.703
+     ],
+     [
+      11.45,
+      12.45,
+      227,
+      244,
+      3.448
+     ],
+     [
+      13.0,
+      13.75,
+      166,
+      609,
+      2.685
+     ],
+     [
+      14.3,
+      14.95,
+      1086,
+      397,
+      2.0
+     ]
     ]
+   ],
+   [
+    53.15,
+    53.75,
+    60.05,
+    60.55,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    75.35,
+    75.85,
+    90.2,
+    90.8,
+    "auto",
+    null,
+    2.0,
+    [
+     [
+      75.85,
+      76.4,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      76.85,
+      78.45,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      78.95,
+      90.2,
+      370,
+      806,
+      2.0
+     ]
+    ]
+   ],
+   [
+    94.35,
+    94.85,
+    99.55,
+    100.05,
+    "auto",
+    null,
+    2.0,
+    [
+     [
+      94.85,
+      95.4,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      95.9,
+      99.55,
+      "auto",
+      null,
+      2.0
+     ]
+    ]
+   ],
+   [
+    107.25,
+    107.85,
+    119.95,
+    120.45,
+    370,
+    806,
+    2.0
+   ],
+   [
+    161.3,
+    161.85,
+    162.85,
+    163.4,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    215.85,
+    216.4,
+    218.05,
+    218.55,
+    "auto",
+    null,
+    2.0
+   ]
+  ],
+  "fondu_fin": [
+   259.0,
+   259.05
+  ],
+  "fin_logo": {
+   "debut": 259.05,
+   "fondu": 0.05,
+   "fond": "#ECF5FA",
+   "pas": 35,
+   "rayon": 12,
+   "logo_retard": 1.2,
+   "logo_fondu": 0.75,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
   },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+  "_zooms": "instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; zoom 1 : points fixes calculés pour centrer chaque carte du tableau de bord FR (P = (f·c − S)/(f − 1)) ; éditeur d'expression (0.65, plus grand) : point fixe (370, 806) = bas du viewport ; autres : curseur (auto)",
+  "cartes": [
+   {
+    "image": "noir.png",
+    "debut": 265.13,
+    "fin": 265.4,
+    "fondu": 0,
+    "fondu_entree": 0
+   }
+  ],
+  "_fin": "coupe sèche de la fenêtre à 259,05 (fondu_fin), fond uni, logo de points de l'original (motif relevé) en fondu 260,25-261,0, noir à 265,13 ; pas de « Subscribe » dans l'original"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
 }
