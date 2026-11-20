@@ -1,0 +1,1276 @@
+{
+ "source": "videos_en/049_Avance_New_in_Metabase_56_Reference_already_defined_aggregations.mp4",
+ "duree": 96.22,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 7.6,
+   "texte_en": "Metabase lets you create aggregations in your questions, but up until now, you couldn't use those in other aggregations or custom expressions."
+  },
+  {
+   "t": 8.22,
+   "fin": 9.5,
+   "texte_en": "That changes in version 56."
+  },
+  {
+   "t": 11.08,
+   "fin": 16.36,
+   "texte_en": "So you have a question based on a table of orders that has, among other things, a total and an order date."
+  },
+  {
+   "t": 17.04,
+   "fin": 31.5,
+   "texte_en": "And I will now define a sum of totals by the order date by month, and so now for each month I have the total of those orders."
+  },
+  {
+   "t": 32.38,
+   "fin": 46.32,
+   "texte_en": "And now I can add another level of aggregation here by having the maximum of the sum of total by year, and then looking at which one was the best sales month for each of my years."
+  },
+  {
+   "t": 48.72,
+   "fin": 60.66,
+   "texte_en": "I could also go and make a custom column here, where I'm using a case statement, and I'm using my sum of total field here, and I'm saying, well, what if this is greater than 5,000?"
+  },
+  {
+   "t": 61.02,
+   "fin": 67.02,
+   "texte_en": "We'll call this a great month, and otherwise, we'll just see it's kind of meh."
+  },
+  {
+   "t": 68.06,
+   "fin": 69.92,
+   "texte_en": "And I call this my assessment."
+  },
+  {
+   "t": 72.64,
+   "fin": 77.86,
+   "texte_en": "And now for each month, I have an assessment of how well we're doing in that month."
+  },
+  {
+   "t": 78.5,
+   "fin": 85.34,
+   "texte_en": "So that is aggregations based on other aggregations or custom fields based on aggregations in metabase 56."
+  }
+ ],
+ "zooms": [
+  [
+   17.74,
+   18.3,
+   28.08,
+   28.65,
+   1.732
+  ],
+  [
+   33.9,
+   34.4,
+   41.65,
+   42.25,
+   1.732
+  ],
+  [
+   51.4,
+   51.97,
+   69.95,
+   70.55,
+   1.732
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.211,
+   0.341
+  ],
+  [
+   0.214,
+   0.48
+  ],
+  [
+   0.309,
+   0.341
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  272,
+  59,
+  1376,
+  961
+ ],
+ "changements_ecran": [
+  10.2,
+  10.8,
+  17.0,
+  17.8,
+  19.2,
+  24.2,
+  26.0,
+  27.2,
+  28.2,
+  34.0,
+  37.0,
+  37.6,
+  39.8,
+  41.8,
+  45.0,
+  48.2,
+  50.2,
+  51.4,
+  70.0,
+  86.4
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Aucune action Metabase : face cam plein cadre",
+   "ecran": "face cam",
+   "phrase": 0
+  },
+  {
+   "t": 8.22,
+   "type": "attente",
+   "cible": "Aucune action : face cam",
+   "ecran": "face cam",
+   "phrase": 1
+  },
+  {
+   "t": 10.1,
+   "type": "attente",
+   "cible": "Transition face cam -> fenêtre Metabase (whip-pan, flou de mouvement horizontal, voir hors_metabase.transition_entree)",
+   "ecran": "face cam -> éditeur Orders",
+   "phrase": 2
+  },
+  {
+   "t": 11.7,
+   "type": "survol",
+   "cible": "Chevron de la source « Orders » (infobulle « Pick columns »), puis pastille « Orders » (infobulle « ⌘+click to open in new tab »)",
+   "ecran": "Éditeur de requête : étape Data = Orders, boutons Filter / Summarize / Join data / Custom column / Sort / Row limit, bouton Visualize",
+   "phrase": 2,
+   "arrivee_chevron": 11.7,
+   "arrivee_orders": 12.0
+  },
+  {
+   "t": 12.85,
+   "type": "survol",
+   "cible": "Flèche ▶ d'aperçu (« Preview ») à droite de l'étape Data (curseur main, infobulle « Preview »)",
+   "ecran": "idem",
+   "phrase": 2,
+   "arrivee": 12.85
+  },
+  {
+   "t": 13.15,
+   "type": "clic",
+   "cible": "Flèche ▶ « Preview » de l'étape Data (ouvre l'aperçu de la table Orders : spinner 13.25, tableau chargé 13.5)",
+   "ecran": "aperçu : ID, User ID, Product ID, Tax ($), Total, Discount ($), Created At, Quantity ; 10 lignes",
+   "phrase": 2,
+   "arrivee": 12.85,
+   "clic": 13.15
+  },
+  {
+   "t": 14.25,
+   "type": "survol",
+   "cible": "Le curseur parcourt l'aperçu : colonne Product ID (14.25), en-tête « Total » (14.75), cellule USD 39.72 (15.25-15.5), cellule Created At ligne 1 (15.75-16.0)",
+   "ecran": "aperçu Orders",
+   "phrase": 2
+  },
+  {
+   "t": 16.75,
+   "type": "survol",
+   "cible": "Croix ✕ de fermeture de l'aperçu (haut droite du bloc Preview)",
+   "ecran": "aperçu Orders",
+   "phrase": 3,
+   "arrivee": 16.75
+  },
+  {
+   "t": 17.1,
+   "type": "clic",
+   "cible": "Croix ✕ « Preview » : ferme l'aperçu",
+   "ecran": "éditeur sans aperçu (Data + boutons)",
+   "phrase": 3,
+   "arrivee": 16.75,
+   "clic": 17.1
+  },
+  {
+   "t": 17.8,
+   "type": "survol",
+   "cible": "Bouton « Summarize » (vert) ; le zoom 1 démarre à 17.74",
+   "ecran": "éditeur zoomé x1,73",
+   "phrase": 3,
+   "arrivee": 17.8
+  },
+  {
+   "t": 18.15,
+   "type": "clic",
+   "cible": "Bouton « Summarize » : ajoute l'étape Summarize (apparaît à 18.3 avec « Pick a function or metric » / « by » / « Pick a column to group by », sélecteur ouvert avec champ « Find… » et liste « Basic functions »)",
+   "ecran": "étape Summarize + sélecteur de fonction",
+   "phrase": 3,
+   "arrivee": 17.8,
+   "clic": 18.15
+  },
+  {
+   "t": 19.5,
+   "type": "survol",
+   "cible": "Entrée « Count of rows » (flèche) puis « Sum of ... »",
+   "ecran": "liste Basic functions : Count of rows, Sum of ..., Average of ..., Number of distinct values of ..., Cumulative sum of ..., Cumulative count of rows, Standard deviation of ..., Minimum of ..., Maximum of ...",
+   "phrase": 3,
+   "arrivee_sum": 19.7
+  },
+  {
+   "t": 20.1,
+   "type": "clic",
+   "cible": "« Sum of ... » : ouvre la liste des colonnes (groupe « Orders » : Subtotal, Tax, Total, Discount, Quantity ; « User » repliable)",
+   "ecran": "liste colonnes Orders",
+   "phrase": 3,
+   "arrivee": 19.7,
+   "clic": 20.1
+  },
+  {
+   "t": 21.7,
+   "type": "survol",
+   "cible": "Colonne « Total » (survol Subtotal 21.0-21.5, puis Tax, puis Total)",
+   "ecran": "liste colonnes",
+   "phrase": 3,
+   "arrivee": 21.7
+  },
+  {
+   "t": 22.1,
+   "type": "clic",
+   "cible": "Colonne « Total » : l'agrégation « Sum of Total » est créée",
+   "ecran": "Summarize : Sum of Total / Pick a column to group by",
+   "phrase": 3,
+   "arrivee": 21.7,
+   "clic": 22.1
+  },
+  {
+   "t": 23.1,
+   "type": "survol",
+   "cible": "Bouton « Pick a column to group by » (curseur main) ; la caméra se déplace 22.7-23.2",
+   "ecran": "étape Summarize",
+   "phrase": 3,
+   "arrivee": 23.1
+  },
+  {
+   "t": 23.4,
+   "type": "clic",
+   "cible": "Bouton « Pick a column to group by » : ouvre le sélecteur (Find… / Orders : ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity)",
+   "ecran": "sélecteur de colonne",
+   "phrase": 3,
+   "arrivee": 23.1,
+   "clic": 23.4
+  },
+  {
+   "t": 23.75,
+   "type": "survol",
+   "cible": "Le curseur descend dans la liste : ID, User ID (24.0), Subtotal (24.5), Tax (24.75), Total (25.0), puis « Created At »",
+   "ecran": "liste de colonnes (Auto bin affiché à droite des numériques ; « by month » sur Created At)",
+   "phrase": 3,
+   "arrivee_created_at": 25.25
+  },
+  {
+   "t": 25.35,
+   "type": "clic",
+   "cible": "Colonne « Created At » : devient « Created At: Month » (groupement par mois par défaut)",
+   "ecran": "Summarize : Sum of Total by Created At: Month ; titre auto « Sum of Total by Created At: Month »",
+   "phrase": 3,
+   "arrivee": 25.25,
+   "clic": 25.35
+  },
+  {
+   "t": 26.5,
+   "type": "survol",
+   "cible": "Passage du curseur sur la rangée de boutons (Join data / Sort / Row limit / Custom column) puis vers ▶ à droite du groupement",
+   "ecran": "étape Summarize",
+   "phrase": 3
+  },
+  {
+   "t": 27.25,
+   "type": "survol",
+   "cible": "Flèche ▶ « Preview » de l'étape Summarize (infobulle 27.5)",
+   "ecran": "étape Summarize",
+   "phrase": 3,
+   "arrivee": 27.25
+  },
+  {
+   "t": 27.6,
+   "type": "clic",
+   "cible": "Flèche ▶ « Preview » : aperçu (spinner 27.75, tableau 28.0). Le zoom 1 sort 28.08-28.65",
+   "ecran": "aperçu : Created At: Month | Sum of Total ; April 2022 USD 52.76 ; May 2022 USD 1,265.72 ; June 2022 USD 2,072.94 ; July 2022 USD 3,734.69 ; August 2022 USD 4,960.64 ; September 2022 USD 5,372.08 ; October 2022 USD 7,702.86 ; November 2022 USD 7,926.74 ; December 2022 USD 9,068.45 ; January 2023 USD 11,094.70 ...",
+   "phrase": 3,
+   "arrivee": 27.25,
+   "clic": 27.6
+  },
+  {
+   "t": 28.9,
+   "type": "survol",
+   "cible": "Survol des cellules du tableau d'aperçu (May 2022 / 1,265.72 à 29.0, July 2022 / 3,734.69 à 29.25)",
+   "ecran": "aperçu Summarize",
+   "phrase": 3
+  },
+  {
+   "t": 30.35,
+   "type": "survol",
+   "cible": "Croix ✕ de l'aperçu (flèche 30.25 -> main 30.5)",
+   "ecran": "aperçu Summarize",
+   "phrase": 3,
+   "arrivee": 30.35
+  },
+  {
+   "t": 30.65,
+   "type": "clic",
+   "cible": "Croix ✕ de l'aperçu : ferme l'aperçu",
+   "ecran": "Summarize + boutons (Filter / Summarize / Join data / Sort / Row limit / Custom column) + Visualize",
+   "phrase": 3,
+   "arrivee": 30.35,
+   "clic": 30.65
+  },
+  {
+   "t": 31.75,
+   "type": "survol",
+   "cible": "Bouton « Summarize » (reste survolé jusqu'au clic, 31.75-33.8)",
+   "ecran": "idem",
+   "phrase": 4,
+   "arrivee": 31.75
+  },
+  {
+   "t": 33.85,
+   "type": "clic",
+   "cible": "Bouton « Summarize » : ajoute une 2e étape Summarize (menu de fonctions ouvert dès 34.25) ; zoom 2 démarre 33.90",
+   "ecran": "2e étape Summarize « Pick a function or metric »",
+   "phrase": 4,
+   "arrivee": 31.75,
+   "clic": 33.85
+  },
+  {
+   "t": 34.2,
+   "type": "survol",
+   "cible": "Entrée « Maximum of ... » (le menu s'ouvre sous le curseur immobile ; menu : ... Standard deviation of ..., Minimum of ..., Maximum of ..., puis « Custom Expression ›)",
+   "ecran": "menu de fonctions de la 2e étape",
+   "phrase": 4,
+   "arrivee": 34.2
+  },
+  {
+   "t": 35.35,
+   "type": "clic",
+   "cible": "« Maximum of ... » : ouvre la liste « Summaries » (Created At: Month, Sum of Total) avec champ Find…",
+   "ecran": "liste Summaries",
+   "phrase": 4,
+   "arrivee": 34.2,
+   "clic": 35.35
+  },
+  {
+   "t": 36.7,
+   "type": "survol",
+   "cible": "« Sum of Total » (survol aussi Created At: Month 36.25 avec bouton « Unbinned ›)",
+   "ecran": "liste Summaries",
+   "phrase": 4,
+   "arrivee": 36.7
+  },
+  {
+   "t": 36.9,
+   "type": "clic",
+   "cible": "« Sum of Total » (dans Summaries) : crée « Max of Sum of Total »",
+   "ecran": "2e étape : Max of Sum of Total / Pick a column to group by",
+   "phrase": 4,
+   "arrivee": 36.7,
+   "clic": 36.9
+  },
+  {
+   "t": 37.7,
+   "type": "survol",
+   "cible": "Bouton « Pick a column to group by » de la 2e étape (la caméra se déplace 37.45-37.9)",
+   "ecran": "2e étape",
+   "phrase": 4,
+   "arrivee": 37.7
+  },
+  {
+   "t": 37.9,
+   "type": "clic",
+   "cible": "« Pick a column to group by » (2e étape) : liste « Summaries » (Created At: Month, Sum of Total)",
+   "ecran": "sélecteur Summaries",
+   "phrase": 4,
+   "arrivee": 37.7,
+   "clic": 37.9
+  },
+  {
+   "t": 38.7,
+   "type": "survol",
+   "cible": "Ligne « Created At: Month » puis son bouton « Unbinned › » (infobulle « Unbinned » 39.25)",
+   "ecran": "sélecteur Summaries",
+   "phrase": 4,
+   "arrivee": 38.7
+  },
+  {
+   "t": 39.4,
+   "type": "clic",
+   "cible": "Bouton « Unbinned › » de Created At: Month : liste d'unités Minute / Hour / Day / Week / Month / Quarter / Year / More…",
+   "ecran": "liste des unités temporelles",
+   "phrase": 4,
+   "arrivee": 38.7,
+   "clic": 39.4
+  },
+  {
+   "t": 40.45,
+   "type": "survol",
+   "cible": "Flèche descend sur Quarter (40.0) puis Year",
+   "ecran": "liste des unités",
+   "phrase": 4,
+   "arrivee": 40.45
+  },
+  {
+   "t": 40.6,
+   "type": "clic",
+   "cible": "Unité « Year » : chip « Created At: Year »",
+   "ecran": "2e étape : Max of Sum of Total by Created At: Year",
+   "phrase": 4,
+   "arrivee": 40.45,
+   "clic": 40.6
+  },
+  {
+   "t": 41.75,
+   "type": "survol",
+   "cible": "Flèche ▶ « Preview » de la 2e étape (flèche, infobulle 42.0) ; zoom 2 sort 41.65-42.25",
+   "ecran": "2 étapes Summarize",
+   "phrase": 4,
+   "arrivee": 41.9
+  },
+  {
+   "t": 42.9,
+   "type": "clic",
+   "cible": "Flèche ▶ « Preview » de la 2e étape (survol main dès 42.7 ; spinner 43.0 ; tableau 43.5)",
+   "ecran": "aperçu : Created At: Year | Max of Sum of Total ; 2022 USD 9,068.45 ; 2023 USD 24,730.43 ; 2024 USD 48,242.24 ; 2025 USD 51,634.16 ; 2026 USD 52,249.59",
+   "phrase": 4,
+   "arrivee": 42.7,
+   "clic": 42.9
+  },
+  {
+   "t": 45.5,
+   "type": "attente",
+   "cible": "Curseur flèche au repos près du coin haut droit de l'aperçu (45.0-47.5) ; la voix dit « the best sales month for each year »",
+   "ecran": "aperçu 2e étape",
+   "phrase": 4
+  },
+  {
+   "t": 47.7,
+   "type": "survol",
+   "cible": "Croix ✕ de l'aperçu (main)",
+   "ecran": "aperçu",
+   "phrase": 5,
+   "arrivee": 47.7
+  },
+  {
+   "t": 48.1,
+   "type": "clic",
+   "cible": "Croix ✕ de l'aperçu : ferme l'aperçu",
+   "ecran": "2 étapes + boutons + Visualize",
+   "phrase": 5,
+   "arrivee": 47.7,
+   "clic": 48.1
+  },
+  {
+   "t": 48.9,
+   "type": "survol",
+   "cible": "Croix ✕ de la 2e étape Summarize (infobulle « Remove »)",
+   "ecran": "2 étapes",
+   "phrase": 5,
+   "arrivee": 48.9
+  },
+  {
+   "t": 49.35,
+   "type": "clic",
+   "cible": "Croix ✕ « Remove » de la 2e étape : supprime l'étape (titre redevient « Sum of Total by Created At: Month »)",
+   "ecran": "1 étape Summarize (Sum of Total by Created At: Month), boutons, Visualize",
+   "phrase": 5,
+   "arrivee": 48.9,
+   "clic": 49.35
+  },
+  {
+   "t": 50.0,
+   "type": "survol",
+   "cible": "Curseur sur Sort (50.0), puis vers « Custom column » (50.25-50.5)",
+   "ecran": "idem ; la bulle face cam redescend 49.6-50.55",
+   "phrase": 5,
+   "arrivee_custom_column": 50.45
+  },
+  {
+   "t": 50.9,
+   "type": "clic",
+   "cible": "Bouton « Custom column » : ouvre l'éditeur d'expression (placeholder « Type your expression, press '[' for columns… », boutons « Combine columns » / « Extract columns », champ « Give your column a name… », « Cancel » / « Done » grisé) ; zoom 3 démarre 51.40",
+   "ecran": "éditeur d'expression personnalisée",
+   "phrase": 5,
+   "arrivee": 50.45,
+   "clic": 50.9
+  },
+  {
+   "t": 52.3,
+   "type": "saisie",
+   "cible": "Expression tapée dans l'éditeur (voir saisies.expression) ; curseur main immobile en bas à droite (près de Cancel/Done)",
+   "ecran": "éditeur d'expression, zoom x1,73 fixe",
+   "phrase": 5
+  },
+  {
+   "t": 68.35,
+   "type": "saisie",
+   "cible": "Nom de la colonne : « Assessment » tapé dans le champ « Give your column a name… » (A à 68.35, s 68.55, s 68.75, fin vers 69.85)",
+   "ecran": "champ du nom (bouton « Done » devient bleu)",
+   "phrase": 7
+  },
+  {
+   "t": 70.9,
+   "type": "survol",
+   "cible": "Bouton « Done » (curseur main)",
+   "ecran": "éditeur + zoom 3 qui sort 69.95-70.55",
+   "phrase": 7,
+   "arrivee": 70.9
+  },
+  {
+   "t": 71.35,
+   "type": "clic",
+   "cible": "Bouton « Done » : ajoute l'étape « Custom column » avec la chip grise « Assessment » ; titre redevient « Sample Database / Orders »",
+   "ecran": "étapes Data / Summarize / Custom column",
+   "phrase": 7,
+   "arrivee": 70.9,
+   "clic": 71.35
+  },
+  {
+   "t": 72.7,
+   "type": "survol",
+   "cible": "Flèche ▶ « Preview » de l'étape Custom column (infobulle)",
+   "ecran": "idem",
+   "phrase": 8,
+   "arrivee": 72.7
+  },
+  {
+   "t": 73.4,
+   "type": "clic",
+   "cible": "Flèche ▶ « Preview » de l'étape Custom column ; le carnet défile (scroll interne) pour montrer l'aperçu (74.0-74.5)",
+   "ecran": "aperçu : Created At: Month | Sum of Total | Assessment ; April..August 2022 = meh ; September 2022 (5,372.08) à January 2023 (11,094.70) = Great month",
+   "phrase": 8,
+   "arrivee": 72.7,
+   "clic": 73.4
+  },
+  {
+   "t": 75.0,
+   "type": "attente",
+   "cible": "Curseur main immobile à droite (≈ 75-77) ; face cam de la bulle regarde la caméra",
+   "ecran": "aperçu Assessment",
+   "phrase": 8
+  },
+  {
+   "t": 78.5,
+   "type": "attente",
+   "cible": "Plan fixe : aperçu affiché, rien ne bouge (bulle seule)",
+   "ecran": "aperçu",
+   "phrase": 9
+  },
+  {
+   "t": 86.3,
+   "type": "attente",
+   "cible": "Transition de sortie vers la carte de fin (rectangle bleu pâle #e2eafa qui grandit depuis le bas de la fenêtre, 86.2-87.0)",
+   "ecran": "fenêtre -> carte de fin",
+   "phrase": 9
+  },
+  {
+   "t": 87.1,
+   "type": "attente",
+   "cible": "Carte de fin : cadre blanc + cercle blancs apparaissent (87.1), robot (87.4), bulle « Thanks for watching! » (87.8), « Subscribe » + flèche (88.0-88.9)",
+   "ecran": "carte de fin",
+   "phrase": 9
+  }
+ ],
+ "phrases_detail": [
+  {
+   "i": 0,
+   "t": 0.0,
+   "fin": 7.6,
+   "ecran": "face cam plein cadre",
+   "action": "aucune"
+  },
+  {
+   "i": 1,
+   "t": 8.22,
+   "fin": 9.5,
+   "ecran": "face cam plein cadre",
+   "action": "aucune (la transition démarre à 10.1, 0.6 s après la fin de la voix)"
+  },
+  {
+   "i": 2,
+   "t": 11.08,
+   "fin": 16.36,
+   "ecran": "éditeur Orders + aperçu",
+   "action": "survol Orders 11.7-12.4 ; clic aperçu 13.15 ; survol colonnes 14.25-16.0"
+  },
+  {
+   "i": 3,
+   "t": 17.04,
+   "fin": 31.5,
+   "ecran": "zoom 1 (17.74-28.65)",
+   "action": "fermeture aperçu 17.1 ; Summarize 18.15 ; Sum of ... 20.1 ; Total 22.1 ; group by 23.4 ; Created At 25.35 ; aperçu 27.6"
+  },
+  {
+   "i": 4,
+   "t": 32.38,
+   "fin": 46.32,
+   "ecran": "zoom 2 (33.90-42.25)",
+   "action": "Summarize 33.85 ; Maximum of 35.35 ; Sum of Total 36.9 ; group by 37.9 ; Unbinned 39.4 ; Year 40.6 ; aperçu 42.9"
+  },
+  {
+   "i": 5,
+   "t": 48.72,
+   "fin": 60.66,
+   "ecran": "zoom 3 (51.40-70.55)",
+   "action": "fermeture aperçu 48.1 ; suppression 2e étape 49.35 ; Custom column 50.9 ; frappe case( [Sum of Total] > 5000, (52.3-60.6)"
+  },
+  {
+   "i": 6,
+   "t": 61.02,
+   "fin": 67.02,
+   "ecran": "zoom 3",
+   "action": "frappe \"Great month\", \"meh\" (60.9-66.6)"
+  },
+  {
+   "i": 7,
+   "t": 68.06,
+   "fin": 69.92,
+   "ecran": "zoom 3",
+   "action": "nom Assessment 68.35-69.85"
+  },
+  {
+   "i": 8,
+   "t": 72.64,
+   "fin": 77.86,
+   "ecran": "fenêtre au repos",
+   "action": "Done 71.35 ; aperçu 73.4 ; tableau meh / Great month"
+  },
+  {
+   "i": 9,
+   "t": 78.5,
+   "fin": 85.34,
+   "ecran": "aperçu fixe puis carte de fin 86.2",
+   "action": "aucune"
+  }
+ ],
+ "fenetre_note": "Mesurée sur image hors zoom (12,0 s ; 30,0 s ; 80,0 s identiques) : pixels blancs, bord gauche x=272, bord droit x=1647, haut y=59, bas y=1020 (coins arrondis ≈ 40 px, ombre douce à l'extérieur jusqu'à x≈232). [x, y, w, h] = [272, 59, 1376, 961]. La fenêtre ne contient PAS la barre de navigation Metabase : seulement l'en-tête de question (« Sample Database / Orders ⓘ », « View SQL », « Save ») puis l'éditeur de requête. Fond bleu uni #4f9ce2 (RGB 79,156,226).",
+ "fond": "#4f9ce2 (RGB 79,156,226), uni, léger dégradé/ondulation seulement pendant la transition d'entrée",
+ "barre_haut_px": 76,
+ "echelle_interface": {
+  "barre_px_image": 76,
+  "note": "Pas de barre de navigation Metabase visible. Hauteur de l'en-tête de question (haut de fenêtre y=59 -> trait de séparation y=135) = 76 px. Autres éléments mesurés au repos (px image) : bouton Visualize 268 x 48 ; pastille « Orders » 44 de haut ; boutons d'action Filter 102 x 73 ; chaînes de caractères : « Custom column » 133 px de large. Le principal calcule l'échelle en mesurant les mêmes éléments en px CSS dans son rendu (boundingBox) : échelle = px image / px CSS ; viewport = largeur de fenêtre 1376 / échelle."
+ },
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    17.74,
+    18.3
+   ],
+   "sortie": [
+    28.08,
+    28.65
+   ],
+   "facteur": 1.732,
+   "point_fixe_px": [
+    562,
+    387
+   ],
+   "point_fixe_norm": [
+    0.211,
+    0.341
+   ],
+   "phases": [
+    {
+     "de": 18.3,
+     "a": 19.05,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      562,
+      387
+     ],
+     "point_fixe_norm": [
+      0.211,
+      0.341
+     ],
+     "contenu": "bouton Summarize, étape Data en haut, nouvelle étape Summarize puis menu de fonctions"
+    },
+    {
+     "de": 19.5,
+     "a": 22.7,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      643,
+      859
+     ],
+     "point_fixe_norm": [
+      0.27,
+      0.832
+     ],
+     "contenu": "menu Basic functions puis colonnes Orders (la caméra est descendue de 350 px zoomés ; bord gauche de la fenêtre hors champ)"
+    },
+    {
+     "de": 23.2,
+     "a": 24.1,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1046,
+      642
+     ],
+     "point_fixe_norm": [
+      0.562,
+      0.607
+     ],
+     "contenu": "rangée « by / Pick a column to group by » à droite, sélecteur de colonnes qui s'ouvre"
+    },
+    {
+     "de": 24.5,
+     "a": 25.85,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1122,
+      1017
+     ],
+     "point_fixe_norm": [
+      0.618,
+      0.997
+     ],
+     "contenu": "liste de colonnes en bas du carnet ; bord bas de la fenêtre visible (y'=1020 écran, bande bleue de 60 px)"
+    },
+    {
+     "de": 26.4,
+     "a": 27.0,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1290,
+      559
+     ],
+     "point_fixe_norm": [
+      0.74,
+      0.52
+     ],
+     "contenu": "chip Created At: Month et rangée Join data / Sort / Row limit / Custom column"
+    },
+    {
+     "de": 27.4,
+     "a": 28.07,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1357,
+      375
+     ],
+     "point_fixe_norm": [
+      0.789,
+      0.329
+     ],
+     "contenu": "bord droit de la fenêtre (x'=1860), flèche ▶ Preview, aperçu qui s'ouvre"
+    }
+   ],
+   "panoramiques": [
+    [
+     19.05,
+     19.5
+    ],
+    [
+     22.7,
+     23.2
+    ],
+    [
+     24.1,
+     24.5
+    ],
+    [
+     25.85,
+     26.4
+    ],
+    [
+     27.0,
+     27.4
+    ]
+   ],
+   "courbe": "entrée ease-out : s = 1,066 (17,77) 1,313 (17,83) 1,568 (17,93) 1,657 (18,00) 1,711 (18,10) 1,728 (18,20) 1,732 (≥18,3) ; sortie ease-out 28,08->28,65 : 1,693 (28,10) 1,275 (28,23) 1,097 (28,33) 1,043 (28,40) 1,011 (28,50) 1,0 (28,67) ; point fixe de sortie constant (1357,375). Panoramiques : 0,3-0,5 s avec flou de mouvement, suivent le curseur/le menu ; la caméra reste à ≥ 60 px du bord de la fenêtre (marge bleue)",
+   "phrase": "17.04-31.5"
+  },
+  {
+   "i": 1,
+   "entree": [
+    33.9,
+    34.4
+   ],
+   "sortie": [
+    41.65,
+    42.25
+   ],
+   "facteur": 1.732,
+   "point_fixe_px": [
+    566,
+    520
+   ],
+   "point_fixe_norm": [
+    0.214,
+    0.48
+   ],
+   "phases": [
+    {
+     "de": 34.4,
+     "a": 37.45,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      566,
+      520
+     ],
+     "point_fixe_norm": [
+      0.214,
+      0.48
+     ],
+     "contenu": "menu de fonctions de la 2e étape, liste Summaries, chip Max of Sum of Total (étapes 1 et 2 visibles)"
+    },
+    {
+     "de": 37.9,
+     "a": 39.75,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1065,
+      910
+     ],
+     "point_fixe_norm": [
+      0.576,
+      0.886
+     ],
+     "contenu": "2e rangée « Pick a column to group by » : Summaries, Unbinned, liste des unités"
+    },
+    {
+     "de": 40.15,
+     "a": 41.65,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      1354,
+      1020
+     ],
+     "point_fixe_norm": [
+      0.786,
+      1.0
+     ],
+     "contenu": "coin bas droit de la fenêtre (R'=1860, B'=1020) ; Year, chip Created At: Year"
+    }
+   ],
+   "panoramiques": [
+    [
+     37.45,
+     37.9
+    ],
+    [
+     39.75,
+     40.15
+    ]
+   ],
+   "courbe": "entrée : s = 1,066 (33,93) 1,311 (34,00) 1,501 (34,07) 1,620 (34,13) 1,681 (34,20) 1,713 (34,27) 1,728 (34,37) ; sortie 41,65->42,25 : 1,692 (41,67) 1,489 (41,73) 1,273 (41,80) 1,096 (41,90) 1,043 (41,97) 1,011 (42,07) 1,0 (42,23) ; point fixe de sortie (1357,1021)",
+   "phrase": "32.38-46.32"
+  },
+  {
+   "i": 2,
+   "entree": [
+    51.4,
+    51.97
+   ],
+   "sortie": [
+    69.95,
+    70.55
+   ],
+   "facteur": 1.732,
+   "point_fixe_px": [
+    697,
+    387
+   ],
+   "point_fixe_norm": [
+    0.309,
+    0.341
+   ],
+   "phases": [
+    {
+     "de": 51.97,
+     "a": 69.95,
+     "facteur": 1.732,
+     "point_fixe_px": [
+      697,
+      387
+     ],
+     "point_fixe_norm": [
+      0.309,
+      0.341
+     ],
+     "contenu": "éditeur d'expression personnalisée (popover), nom de colonne, Cancel / Done ; aucune panoramique pendant les 18 s"
+    }
+   ],
+   "courbe": "entrée : 1,066 (51,43) 1,311 (51,50) 1,502 (51,57) 1,656 (51,67) 1,719 (51,80) 1,730 (51,90) 1,732 (51,97) ; sortie 69,95->70,55 : 1,694 (69,97) 1,484 (70,03) 1,276 (70,10) 1,098 (70,20) 1,028 (70,30) 1,006 (70,40) 1,0 (70,53)",
+   "phrase": "48.72-69.92"
+  }
+ ],
+ "centres": [
+  [
+   562,
+   387
+  ],
+  [
+   566,
+   520
+  ],
+  [
+   697,
+   387
+  ]
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom (faux : fenetre_ref [0,0,1920,948], fond bleu). Remesuré par SIFT (cv2.estimateAffinePartial2D) sur images 10 i/s et 30 i/s sur les entrées/sorties, la fenêtre étant recalée sur l'image de repos ; les panoramiques sont mesurés contre une image zoomée de pose connue (même échelle). Facteur constant 1,732 (=√3) pour les 3 zooms. Zoom en mouvement = caméra qui suit le curseur (style Screen Studio) avec flou de mouvement sur les panoramiques. Le point fixe d'une phase p' = s(p-P)+P est donné relativement à la disposition du carnet au moment de la phase ; les points des panoramiques B-F du zoom 1 et B-C du zoom 2 sont déduits de poses de la fenêtre dont les bords sont connus (bord gauche à x'=59 en A ; bord bas y'=1020 en D ; bord droit x'=1860 en F), précision ±8 px. La bulle face cam n'est pas zoomée (calque au-dessus de la caméra).",
+ "fondus_note": "Aucun fondu au noir. Transition d'entrée 10.1-11.0 : fondu enchaîné avec flou de mouvement horizontal (face cam -> fenêtre). Sortie 86.2-87.0 : rectangle pâle qui grandit.",
+ "saisies": {
+  "expression_personnalisee": {
+   "contexte": "éditeur « Custom column » (étape Custom column), zoom 3 fixe",
+   "texte_final": "case([Sum of Total] > 5000, \"Great month\", \"meh\")",
+   "contenu_final_visible": "66.6-70.5, coloration : case et parenthèses noir, [Sum of Total] bleu, 5000 rouge, chaînes vertes ; l'éditeur auto-ferme ( [ \"",
+   "debut_frappe": 52.25,
+   "fin_frappe": 66.6,
+   "evenements": [
+    [
+     52.3,
+     "c (placeholder disparaît)"
+    ],
+    [
+     52.4,
+     "a"
+    ],
+    [
+     52.6,
+     "s"
+    ],
+    [
+     52.8,
+     "e (menu d'autocomplétion : case, coalesce)"
+    ],
+    [
+     52.95,
+     "( -> « case() », parenthèse fermante auto, infobulle d'aide « case(condition, output, …) » : Alias for if()…"
+    ],
+    [
+     53.0,
+     "pause (53.0-53.7) pendant que la voix décrit"
+    ],
+    [
+     53.75,
+     "[ -> « case([]) » (menu des colonnes : Created At: Month, Sum of Total)"
+    ],
+    [
+     54.15,
+     "s -> « case([s]) » (menu : Sum of Total seul)"
+    ],
+    [
+     55.5,
+     "Entrée/Tab : sélectionne « Sum of Total » -> « case([Sum of Total]) » (soulignement rouge = erreur « CASE… » tant que l'expression est incomplète)"
+    ],
+    [
+     58.1,
+     "espace"
+    ],
+    [
+     58.35,
+     ">"
+    ],
+    [
+     58.5,
+     "espace"
+    ],
+    [
+     58.95,
+     "5"
+    ],
+    [
+     59.15,
+     "0"
+    ],
+    [
+     59.35,
+     "0"
+    ],
+    [
+     59.75,
+     "0 -> « case([Sum of Total] > 5000) »"
+    ],
+    [
+     60.5,
+     ","
+    ],
+    [
+     60.65,
+     "espace"
+    ],
+    [
+     60.9,
+     "\" -> guillemet fermant auto : \"\""
+    ],
+    [
+     62.1,
+     "G"
+    ],
+    [
+     62.2,
+     "r"
+    ],
+    [
+     62.4,
+     "e"
+    ],
+    [
+     62.5,
+     "a, t, espace"
+    ],
+    [
+     62.75,
+     "m"
+    ],
+    [
+     63.0,
+     "o"
+    ],
+    [
+     63.15,
+     "n, t, h -> \"Great month\" (rythme ≈ 10 car./s en rafale)"
+    ],
+    [
+     64.3,
+     "\" (passe le guillemet fermant déjà présent)"
+    ],
+    [
+     64.7,
+     ", espace"
+    ],
+    [
+     65.1,
+     "\" -> \"\""
+    ],
+    [
+     65.5,
+     "m"
+    ],
+    [
+     65.55,
+     "e"
+    ],
+    [
+     65.75,
+     "h"
+    ],
+    [
+     66.5,
+     "\" (passe le guillemet fermant) -> expression finale ; la parenthèse fermante finale n'est pas retapée (auto-fermée)"
+    ]
+   ],
+   "popover_aide": "l'infobulle d'aide de la fonction case s'affiche de 53.0 à 68.5 (description, condition / output, exemple case([Weight] > 200, \"Large\", [Weight] > 150, \"Medium\", \"Small\")) ; fermée vers 68.3, l'éditeur affiche alors le champ du nom",
+   "note": "pas d'erreur visible à la fin : bouton Done devient bleu à partir de 68.4 (après saisie du nom)"
+  },
+  "nom_colonne": {
+   "texte_final": "Assessment",
+   "debut_frappe": 68.35,
+   "fin_frappe": 69.85,
+   "note": "3 premières lettres lues (A 68.35, s 68.55, s 68.75), le reste masqué par la bulle ; texte final lu en 70.5-71.3 dans le champ"
+  }
+ },
+ "etat_initial": {
+  "t0": 10.9,
+  "page": "Notebook (éditeur de requête) en mode « Nouvelle question » sur la table Orders de la Sample Database ; aucune question enregistrée, aucune étape autre que Data",
+  "description": "En-tête : icône base de données, « Sample Database / Orders ⓘ » (fil), bouton « View SQL », lien « Save ». Étape « Data » : pastille bleue « Orders » avec chevron (menu « Pick columns »), flèche ▶ à droite (Preview). Rangée de boutons : Filter (violet), Summarize (vert), Join data (bleu), Custom column (gris), Sort (gris), Row limit (gris). Bouton bleu large « Visualize » dessous. Aucun filtre, aucun regroupement, aucune agrégation, aucune colonne personnalisée. Thème clair, Metabase en anglais (≈0.56)."
+ },
+ "objets_existants": {
+  "a_recreer_par_api": "RIEN : le geste part d'une nouvelle question vide sur Orders (créée par un POST /api/dataset ou l'URL /question/notebook#… sur la table Orders). Aucune question enregistrée, aucune métrique, aucun filtre.",
+  "base": "Sample Database, table Orders (colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity)",
+  "etat_final_a_reproduire": "Étape Summarize : Sum of Total par Created At: Month ; étape Custom column : « Assessment » = case([Sum of Total] > 5000, \"Great month\", \"meh\")",
+  "valeurs_apercu_vues": {
+   "orders_10_premieres_lignes": "ID 1..10 ; User ID 1,1,1,1,1,1,1,1,1,1 ; Product ID 14,123,105,94,132,60,55,65,184,6 ; Tax 2.07,6.10,2.90,6.01,7.03,1.64,5.27,3.75,4.26,5.36 ; Total USD 39.72,117.03,49.21,115.23,134.91,31.44,101.04,63.32,78.06,102.80 ; Discount –,–,6.42,–,–,–,–,8.65,3.59,– ; Created At February 11, 2025 ... January 17, 2026 ; Quantity 2,3,2,6,5,3,5,7,3,2",
+   "sum_total_par_mois": "April 2022 52.76 ; May 1,265.72 ; June 2,072.94 ; July 3,734.69 ; August 4,960.64 ; September 5,372.08 ; October 7,702.86 ; November 7,926.74 ; December 9,068.45 ; January 2023 11,094.70",
+   "max_par_annee": "2022 9,068.45 ; 2023 24,730.43 ; 2024 48,242.24 ; 2025 51,634.16 ; 2026 52,249.59 (le max 2022 vaut décembre 2022 ; 2023 = max des mois)",
+   "seuil": "5000 : avril-août 2022 = meh, à partir de septembre 2022 = Great month"
+  }
+ },
+ "hors_metabase": {
+  "face_cam_plein_cadre": [
+   {
+    "debut": 0.0,
+    "fin": 10.1
+   }
+  ],
+  "face_cam_description": "Plan fixe 16:9 plein cadre, cadrage immuable (SIFT s=1,000 de 0 à 10 s) : homme chauve à lunettes rondes cerclées gris-bleu, barbe poivre et sel courte, t-shirt gris anthracite ; étagères à livres à gauche, tableau aquarelle bleu au centre-haut, rétroéclairage violet/bleu, fenêtre lumineuse à droite, micro noir à bras en bas à droite. Vidéo réelle non recréable : à retirer au doublage ou remplacer par un fond. Aucun texte incrusté ni titre.",
+  "image": "travail/new-in-metabase-56-reference-already-defined-aggregations/analyse/hors_metabase/face_cam_5.0.png",
+  "transition_entree": {
+   "debut": 10.1,
+   "fin": 11.0,
+   "description": "Whip-pan : à 10.1 la face cam commence à glisser, devient floue (flou de mouvement horizontal fort 10.2-10.5), se réduit en rectangle arrondi (fenêtre x272-1647, y59-1020) tandis que le fond devient bleu #4f9ce2 avec traînées horizontales ; la fenêtre Metabase (éditeur Orders) apparaît en fondu enchaîné dès 10.3 sous la face cam floue, qui s'efface ; la bulle ronde de face cam apparaît à 10.3 en bas à gauche (nette à 10.9) ; l'image est nette à 11.0.",
+   "image": "travail/new-in-metabase-56-reference-already-defined-aggregations/analyse/hors_metabase/transition_entree_10.5.png",
+   "planche": "travail/new-in-metabase-56-reference-already-defined-aggregations/analyse/sheets/trans_in.png"
+  },
+  "bulle_face_cam": {
+   "debut": 10.3,
+   "fin": 86.4,
+   "forme": "cercle de diamètre ≈ 344 px avec ombre portée douce vers le bas/droite, bord net, vidéo de la face cam recadrée sur le visage ; elle n'est PAS affectée par les zooms (calque supérieur)",
+   "positions_centre_px": {
+    "bas_gauche": [
+     240,
+     852
+    ],
+    "haut_gauche": [
+     240,
+     214
+    ]
+   },
+   "keyframes": [
+    [
+     10.3,
+     "apparition en bas gauche (240,852)"
+    ],
+    [
+     16.55,
+     "début déplacement vers le haut"
+    ],
+    [
+     17.4,
+     "arrivée haut gauche (240,214)"
+    ],
+    [
+     49.6,
+     "début déplacement vers le bas"
+    ],
+    [
+     50.55,
+     "arrivée bas gauche (240,852)"
+    ],
+    [
+     86.4,
+     "recouverte par la carte de fin"
+    ]
+   ],
+   "deplacement": "ease-in-out ≈ 0,85 s, x constant, y de 852 à 214 (et inverse) ; positions mesurées à ±6 px (rayon 170-176)",
+   "ne_pas_recreer": "face cam réelle : à supprimer ou remplacer ; la fenêtre reste visible dessous (la bulle masque le bas gauche du carnet et le titre de la question)"
+  },
+  "transition_sortie": {
+   "debut": 86.2,
+   "fin": 87.0,
+   "description": "Un rectangle pâle #e2eafa part du bas de la fenêtre (petit carré vers x≈1000, y≈1000 à 86.2), grandit en haut et sur les côtés (86.3-86.9) pour couvrir tout l'écran (87.0) ; le reste de la fenêtre et la bulle disparaissent dessous.",
+   "image": "travail/new-in-metabase-56-reference-already-defined-aggregations/analyse/hors_metabase/transition_sortie_86.7.png"
+  },
+  "carte_fin": {
+   "debut": 87.0,
+   "fin": 96.17,
+   "fond": "#e2eafa uni (226,234,250)",
+   "image": "travail/new-in-metabase-56-reference-already-defined-aggregations/analyse/hors_metabase/carte_fin_95.5.png",
+   "elements": [
+    {
+     "nom": "cadre vidéo à venir",
+     "type": "rectangle blanc #fdfdfd arrondi (rayon ≈ 14 px), liseré bleu clair",
+     "bbox": [
+      234,
+      446,
+      872,
+      802
+     ]
+    },
+    {
+     "nom": "cercle d'abonnement",
+     "type": "cercle blanc #fdfdfd, liseré bleu clair",
+     "bbox": [
+      1268,
+      390,
+      1572,
+      692
+     ],
+     "centre": [
+      1420,
+      541
+     ],
+     "rayon": 151
+    },
+    {
+     "nom": "robot mascotte",
+     "type": "petit écran bleu (cadre #4f9ce2 épais, intérieur bleu très pâle #eaf4fd, 2 yeux ronds et sourire, 2 boutons) dépassant derrière le haut du cadre blanc",
+     "bbox": [
+      375,
+      288,
+      600,
+      446
+     ]
+    },
+    {
+     "nom": "bulle de texte",
+     "type": "rectangle blanc arrondi avec pointe vers le robot, texte « Thanks for watching! » sur 2 lignes (Thanks for / watching!), gras sans empattement type Lato Heavy, bleu marine ≈ #0f3a6e, ≈ 40 px",
+     "bbox": [
+      651,
+      278,
+      879,
+      404
+     ]
+    },
+    {
+     "nom": "Subscribe",
+     "type": "texte manuscrit bleu #4f9ce2 (police script type Caveat Bold ≈ 54 px) « Subscribe » + flèche courbe pointant vers le haut-droite vers le cercle",
+     "bbox": [
+      1328,
+      693,
+      1580,
+      800
+     ]
+    }
+   ],
+   "animations": [
+    [
+     87.1,
+     "cadre et cercle apparaissent en fondu (opacité 0 -> 1 en ≈ 0,2 s, pop léger)"
+    ],
+    [
+     87.4,
+     "le robot monte derrière le cadre (≈ 0,3 s)"
+    ],
+    [
+     87.7,
+     "bulle « Thanks for watching! » en fondu (87.7-88.1)"
+    ],
+    [
+     87.9,
+     "« Subscribe » s'écrit lettre par lettre (87.9-88.6) puis la flèche se dessine (88.4-88.9)"
+    ],
+    [
+     88.9,
+     "image fixe jusqu'à la fin (96.17) ; un très léger clignement de l'écran du robot vers 92.8"
+    ]
+   ],
+   "fr": "Les textes « Thanks for watching! » et « Subscribe » sont à traduire/remplacer (ex. « Merci d'avoir regardé ! » / « Abonnez-vous ») ; le cadre blanc et le cercle sont des emplacements YouTube (suggestion de vidéo / avatar de la chaîne) laissés vides"
+  },
+  "textes_incrustes": "aucun hors carte de fin"
+ },
+ "changements_ecran_note": {
+  "0.0-10.1": "face cam plein cadre",
+  "10.1-11.0": "transition whip-pan",
+  "11.0-17.74": "fenêtre au repos, bulle bas gauche (jusqu'à 16.55) puis haut gauche",
+  "17.74-28.65": "zoom 1",
+  "28.65-33.90": "repos",
+  "33.90-42.25": "zoom 2",
+  "42.25-51.40": "repos (le carnet défile en interne quand un aperçu s'ouvre)",
+  "51.40-70.55": "zoom 3 (éditeur d'expression)",
+  "70.55-86.2": "repos ; le carnet est défilé en interne (aperçu en haut) à partir de 73.5",
+  "86.2-87.0": "transition de sortie",
+  "87.0-96.17": "carte de fin"
+ },
+ "notes_version": [
+  "Version filmée 0.56 (nouveauté : une agrégation peut référencer une autre agrégation). Metabase 0.65 gère cela nativement ; vérifier que, dans la 2e étape Summarize, la liste « Summaries » existe encore sous cette forme (Created At: Month / Sum of Total) et que « Maximum of ... » > « Sum of Total » est proposé.",
+  "Dans l'original le menu de fonctions s'ouvre automatiquement dès l'ajout d'une étape Summarize (le sélecteur « Basic functions » apparaît avec champ « Find… ») ; 0.65 peut afficher « Pick a function or metric » fermé : clic supplémentaire possible. Les groupes de fonctions (Basic functions, Custom Expression ›) peuvent être réordonnés.",
+  "Sur Created At la valeur par défaut « by month » devient « Created At: Month » dans 0.56 ; en 0.65 le groupement par défaut peut être Month aussi, mais vérifier. L'unité Year est atteinte via « Unbinned ›/Month › » puis liste Minute ... Year, More…",
+  "Les valeurs de la Sample Database : les dates sont décalées à chaque version (original : avril 2022 -> 2026, 5 années 2022-2026) ; sommes mensuelles et maxima par année différeront (seuil 5000 : le partage meh / Great month changera). Vérifier le premier mois et adapter la voix (« mois de septembre ») si elle cite un mois.",
+  "Le titre automatique de la question (« Sum of Total by Created At: Month », « Sum of Total by Created At: Year », « Sample Database / Orders » avec une colonne personnalisée) est une particularité du notebook ; vérifier son apparence.",
+  "L'éditeur d'expression 0.56 affiche un popover d'aide (case(condition, output, …), exemple [Weight] > 200 …) et des erreurs « CASE expects 2 arguments » en rouge pendant la frappe ; l'autocomplétion ouvre « case / coalesce » et propose les colonnes avec « [ ». En français, la fonction s'appelle toujours case ; la colonne devient [Somme de Total] (nom FR affiché) et les chaînes saisies sont libres (« Excellent mois », « bof » par ex.).",
+  "Boutons de l'éditeur : « Combine columns » / « Extract columns » (en FR « Combiner des colonnes » / « Extraire des colonnes »), « Cancel » / « Done » ; les libellés FR doivent être relevés à l'écran (--explore).",
+  "Un aperçu ouvert déclenche un défilement interne du carnet (aperçu amené en haut) ; à reproduire en s'assurant que le bas de page n'est pas masqué par les zooms.",
+  "Le fil « Sample Database / Orders ⓘ » en haut : la fenêtre filmée n'a pas la barre de navigation de Metabase (recadrage). Le viewport du rendu doit ne montrer que le contenu principal (cacher ou rogner la navbar)."
+ ],
+ "mesure": {
+  "methode": "planches 2 s + images 10 i/s (f10) pour tous les instants, 30 i/s pour les entrées/sorties de zoom ; clics relevés à 4 i/s sur fenêtres de 2,25 s ; zooms par SIFT (cv2.estimateAffinePartial2D) ; fenêtre par pixels blancs ; bulle par transformée de Hough ; saisies lues sur bandes recadrées toutes les 0,2 s.",
+  "precision": "clics ±0,15 s ; arrivées ±0,15 s ; saisies ±0,1 s (rafales) ; zooms ±0,04 s ; panoramiques ±0,1 s ; points fixes ±8 px ; bulle ±6 px",
+  "doutes": [
+   "Instant exact du clic « Maximum of ... » (35.35) et « Sum of Total » (36.9) : lus sur l'effet (changement de liste), pas sur le geste.",
+   "Fin de frappe de « Assessment » masquée par la bulle (≈ 69.85).",
+   "Le curseur change de forme (flèche/main) sans lien net avec le survol : main ≈ dès qu'il est sur un élément cliquable ; la flèche pendant les déplacements dans les listes.",
+   "Points fixes des panoramiques : relatifs à la disposition de l'original ; à reconvertir si la fenêtre ou le viewport changent."
+  ]
+ }
+}

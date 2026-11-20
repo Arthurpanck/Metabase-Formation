@@ -1,0 +1,1320 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.76,
+   "text": " Metabase lets you create aggregations in your questions, but up until now, you couldn't",
+   "words": [
+    [
+     0.0,
+     1.02,
+     " Metabase"
+    ],
+    [
+     1.02,
+     1.22,
+     " lets"
+    ],
+    [
+     1.22,
+     1.38,
+     " you"
+    ],
+    [
+     1.38,
+     1.6,
+     " create"
+    ],
+    [
+     1.6,
+     2.16,
+     " aggregations"
+    ],
+    [
+     2.16,
+     2.34,
+     " in"
+    ],
+    [
+     2.34,
+     2.44,
+     " your"
+    ],
+    [
+     2.44,
+     2.82,
+     " questions,"
+    ],
+    [
+     3.22,
+     3.46,
+     " but"
+    ],
+    [
+     3.46,
+     3.56,
+     " up"
+    ],
+    [
+     3.56,
+     3.76,
+     " until"
+    ],
+    [
+     3.76,
+     4.08,
+     " now,"
+    ],
+    [
+     4.38,
+     4.5,
+     " you"
+    ],
+    [
+     4.5,
+     4.76,
+     " couldn't"
+    ]
+   ]
+  },
+  {
+   "start": 4.76,
+   "end": 7.6,
+   "text": " use those in other aggregations or custom expressions.",
+   "words": [
+    [
+     4.76,
+     5.08,
+     " use"
+    ],
+    [
+     5.08,
+     5.36,
+     " those"
+    ],
+    [
+     5.36,
+     5.52,
+     " in"
+    ],
+    [
+     5.52,
+     5.68,
+     " other"
+    ],
+    [
+     5.68,
+     6.3,
+     " aggregations"
+    ],
+    [
+     6.3,
+     6.74,
+     " or"
+    ],
+    [
+     6.74,
+     7.06,
+     " custom"
+    ],
+    [
+     7.06,
+     7.6,
+     " expressions."
+    ]
+   ]
+  },
+  {
+   "start": 8.22,
+   "end": 9.5,
+   "text": " That changes in version 56.",
+   "words": [
+    [
+     8.22,
+     8.38,
+     " That"
+    ],
+    [
+     8.38,
+     8.66,
+     " changes"
+    ],
+    [
+     8.66,
+     8.88,
+     " in"
+    ],
+    [
+     8.88,
+     9.0,
+     " version"
+    ],
+    [
+     9.0,
+     9.5,
+     " 56."
+    ]
+   ]
+  },
+  {
+   "start": 11.08,
+   "end": 15.42,
+   "text": " So you have a question based on a table of orders that has, among other things, a total",
+   "words": [
+    [
+     11.08,
+     11.22,
+     " So"
+    ],
+    [
+     11.22,
+     11.28,
+     " you"
+    ],
+    [
+     11.28,
+     11.38,
+     " have"
+    ],
+    [
+     11.38,
+     11.44,
+     " a"
+    ],
+    [
+     11.44,
+     11.7,
+     " question"
+    ],
+    [
+     11.7,
+     11.96,
+     " based"
+    ],
+    [
+     11.96,
+     12.1,
+     " on"
+    ],
+    [
+     12.1,
+     12.22,
+     " a"
+    ],
+    [
+     12.22,
+     12.54,
+     " table"
+    ],
+    [
+     12.54,
+     12.78,
+     " of"
+    ],
+    [
+     12.78,
+     13.1,
+     " orders"
+    ],
+    [
+     13.1,
+     13.8,
+     " that"
+    ],
+    [
+     13.8,
+     14.22,
+     " has,"
+    ],
+    [
+     14.34,
+     14.44,
+     " among"
+    ],
+    [
+     14.44,
+     14.62,
+     " other"
+    ],
+    [
+     14.62,
+     14.94,
+     " things,"
+    ],
+    [
+     15.12,
+     15.14,
+     " a"
+    ],
+    [
+     15.14,
+     15.42,
+     " total"
+    ]
+   ]
+  },
+  {
+   "start": 15.42,
+   "end": 16.36,
+   "text": " and an order date.",
+   "words": [
+    [
+     15.42,
+     15.72,
+     " and"
+    ],
+    [
+     15.72,
+     15.88,
+     " an"
+    ],
+    [
+     15.88,
+     16.08,
+     " order"
+    ],
+    [
+     16.08,
+     16.36,
+     " date."
+    ]
+   ]
+  },
+  {
+   "start": 17.04,
+   "end": 28.14,
+   "text": " And I will now define a sum of totals by the order date by month, and so now for each",
+   "words": [
+    [
+     17.04,
+     17.56,
+     " And"
+    ],
+    [
+     17.56,
+     17.74,
+     " I"
+    ],
+    [
+     17.74,
+     17.82,
+     " will"
+    ],
+    [
+     17.82,
+     17.98,
+     " now"
+    ],
+    [
+     17.98,
+     18.48,
+     " define"
+    ],
+    [
+     18.48,
+     20.14,
+     " a"
+    ],
+    [
+     20.14,
+     20.82,
+     " sum"
+    ],
+    [
+     20.82,
+     21.34,
+     " of"
+    ],
+    [
+     21.34,
+     22.3,
+     " totals"
+    ],
+    [
+     22.3,
+     24.14,
+     " by"
+    ],
+    [
+     24.14,
+     24.7,
+     " the"
+    ],
+    [
+     24.7,
+     25.16,
+     " order"
+    ],
+    [
+     25.16,
+     25.8,
+     " date"
+    ],
+    [
+     25.8,
+     26.48,
+     " by"
+    ],
+    [
+     26.48,
+     26.86,
+     " month,"
+    ],
+    [
+     27.58,
+     27.62,
+     " and"
+    ],
+    [
+     27.62,
+     27.7,
+     " so"
+    ],
+    [
+     27.7,
+     27.84,
+     " now"
+    ],
+    [
+     27.84,
+     27.98,
+     " for"
+    ],
+    [
+     27.98,
+     28.14,
+     " each"
+    ]
+   ]
+  },
+  {
+   "start": 28.14,
+   "end": 31.5,
+   "text": " month I have the total of those orders.",
+   "words": [
+    [
+     28.14,
+     28.36,
+     " month"
+    ],
+    [
+     28.36,
+     28.6,
+     " I"
+    ],
+    [
+     28.6,
+     28.86,
+     " have"
+    ],
+    [
+     28.86,
+     29.08,
+     " the"
+    ],
+    [
+     29.08,
+     29.36,
+     " total"
+    ],
+    [
+     29.36,
+     29.86,
+     " of"
+    ],
+    [
+     29.86,
+     30.38,
+     " those"
+    ],
+    [
+     30.38,
+     31.5,
+     " orders."
+    ]
+   ]
+  },
+  {
+   "start": 32.38,
+   "end": 37.9,
+   "text": " And now I can add another level of aggregation here by having the maximum of the sum of total",
+   "words": [
+    [
+     32.38,
+     32.5,
+     " And"
+    ],
+    [
+     32.5,
+     32.6,
+     " now"
+    ],
+    [
+     32.6,
+     32.64,
+     " I"
+    ],
+    [
+     32.64,
+     32.72,
+     " can"
+    ],
+    [
+     32.72,
+     32.9,
+     " add"
+    ],
+    [
+     32.9,
+     33.34,
+     " another"
+    ],
+    [
+     33.34,
+     33.66,
+     " level"
+    ],
+    [
+     33.66,
+     33.82,
+     " of"
+    ],
+    [
+     33.82,
+     34.2,
+     " aggregation"
+    ],
+    [
+     34.2,
+     34.6,
+     " here"
+    ],
+    [
+     34.6,
+     35.04,
+     " by"
+    ],
+    [
+     35.04,
+     35.36,
+     " having"
+    ],
+    [
+     35.36,
+     35.6,
+     " the"
+    ],
+    [
+     35.6,
+     36.02,
+     " maximum"
+    ],
+    [
+     36.02,
+     36.52,
+     " of"
+    ],
+    [
+     36.52,
+     36.82,
+     " the"
+    ],
+    [
+     36.82,
+     37.16,
+     " sum"
+    ],
+    [
+     37.16,
+     37.38,
+     " of"
+    ],
+    [
+     37.38,
+     37.9,
+     " total"
+    ]
+   ]
+  },
+  {
+   "start": 37.9,
+   "end": 46.32,
+   "text": " by year, and then looking at which one was the best sales month for each of my years.",
+   "words": [
+    [
+     37.9,
+     38.62,
+     " by"
+    ],
+    [
+     38.62,
+     39.1,
+     " year,"
+    ],
+    [
+     39.54,
+     40.02,
+     " and"
+    ],
+    [
+     40.02,
+     40.26,
+     " then"
+    ],
+    [
+     40.26,
+     40.84,
+     " looking"
+    ],
+    [
+     40.84,
+     41.22,
+     " at"
+    ],
+    [
+     41.22,
+     41.64,
+     " which"
+    ],
+    [
+     41.64,
+     41.82,
+     " one"
+    ],
+    [
+     41.82,
+     41.96,
+     " was"
+    ],
+    [
+     41.96,
+     42.14,
+     " the"
+    ],
+    [
+     42.14,
+     42.86,
+     " best"
+    ],
+    [
+     42.86,
+     44.36,
+     " sales"
+    ],
+    [
+     44.36,
+     44.8,
+     " month"
+    ],
+    [
+     44.8,
+     45.4,
+     " for"
+    ],
+    [
+     45.4,
+     45.64,
+     " each"
+    ],
+    [
+     45.64,
+     45.8,
+     " of"
+    ],
+    [
+     45.8,
+     46.0,
+     " my"
+    ],
+    [
+     46.0,
+     46.32,
+     " years."
+    ]
+   ]
+  },
+  {
+   "start": 48.72,
+   "end": 54.22,
+   "text": " I could also go and make a custom column here, where I'm using a case statement, and I'm",
+   "words": [
+    [
+     48.72,
+     49.28,
+     " I"
+    ],
+    [
+     49.28,
+     49.38,
+     " could"
+    ],
+    [
+     49.38,
+     49.62,
+     " also"
+    ],
+    [
+     49.62,
+     50.02,
+     " go"
+    ],
+    [
+     50.02,
+     50.32,
+     " and"
+    ],
+    [
+     50.32,
+     50.52,
+     " make"
+    ],
+    [
+     50.52,
+     50.76,
+     " a"
+    ],
+    [
+     50.76,
+     51.12,
+     " custom"
+    ],
+    [
+     51.12,
+     51.56,
+     " column"
+    ],
+    [
+     51.56,
+     51.96,
+     " here,"
+    ],
+    [
+     52.22,
+     52.52,
+     " where"
+    ],
+    [
+     52.52,
+     52.64,
+     " I'm"
+    ],
+    [
+     52.64,
+     52.94,
+     " using"
+    ],
+    [
+     52.94,
+     53.18,
+     " a"
+    ],
+    [
+     53.18,
+     53.52,
+     " case"
+    ],
+    [
+     53.52,
+     53.98,
+     " statement,"
+    ],
+    [
+     54.06,
+     54.2,
+     " and"
+    ],
+    [
+     54.2,
+     54.52,
+     " I'm"
+    ]
+   ]
+  },
+  {
+   "start": 54.52,
+   "end": 59.62,
+   "text": " using my sum of total field here, and I'm saying, well, what if this is greater than",
+   "words": [
+    [
+     54.52,
+     54.68,
+     " using"
+    ],
+    [
+     54.68,
+     55.06,
+     " my"
+    ],
+    [
+     55.06,
+     55.62,
+     " sum"
+    ],
+    [
+     55.62,
+     55.8,
+     " of"
+    ],
+    [
+     55.8,
+     56.3,
+     " total"
+    ],
+    [
+     56.3,
+     56.98,
+     " field"
+    ],
+    [
+     56.98,
+     57.4,
+     " here,"
+    ],
+    [
+     57.78,
+     57.9,
+     " and"
+    ],
+    [
+     57.9,
+     58.02,
+     " I'm"
+    ],
+    [
+     58.02,
+     58.32,
+     " saying,"
+    ],
+    [
+     58.4,
+     58.5,
+     " well,"
+    ],
+    [
+     58.54,
+     58.7,
+     " what"
+    ],
+    [
+     58.7,
+     58.82,
+     " if"
+    ],
+    [
+     58.82,
+     58.98,
+     " this"
+    ],
+    [
+     58.98,
+     59.12,
+     " is"
+    ],
+    [
+     59.12,
+     59.32,
+     " greater"
+    ],
+    [
+     59.32,
+     59.62,
+     " than"
+    ]
+   ]
+  },
+  {
+   "start": 59.62,
+   "end": 60.66,
+   "text": " 5,000?",
+   "words": [
+    [
+     59.62,
+     60.06,
+     " 5"
+    ],
+    [
+     60.06,
+     60.66,
+     ",000?"
+    ]
+   ]
+  },
+  {
+   "start": 61.02,
+   "end": 67.02,
+   "text": " We'll call this a great month, and otherwise, we'll just see it's kind of meh.",
+   "words": [
+    [
+     61.02,
+     61.24,
+     " We'll"
+    ],
+    [
+     61.24,
+     61.52,
+     " call"
+    ],
+    [
+     61.52,
+     61.82,
+     " this"
+    ],
+    [
+     61.82,
+     62.28,
+     " a"
+    ],
+    [
+     62.28,
+     62.62,
+     " great"
+    ],
+    [
+     62.62,
+     63.08,
+     " month,"
+    ],
+    [
+     64.36,
+     64.74,
+     " and"
+    ],
+    [
+     64.74,
+     65.1,
+     " otherwise,"
+    ],
+    [
+     65.44,
+     65.62,
+     " we'll"
+    ],
+    [
+     65.62,
+     65.84,
+     " just"
+    ],
+    [
+     65.84,
+     66.2,
+     " see"
+    ],
+    [
+     66.2,
+     66.5,
+     " it's"
+    ],
+    [
+     66.5,
+     66.62,
+     " kind"
+    ],
+    [
+     66.62,
+     66.74,
+     " of"
+    ],
+    [
+     66.74,
+     67.02,
+     " meh."
+    ]
+   ]
+  },
+  {
+   "start": 68.06,
+   "end": 69.92,
+   "text": " And I call this my assessment.",
+   "words": [
+    [
+     68.06,
+     68.3,
+     " And"
+    ],
+    [
+     68.3,
+     68.42,
+     " I"
+    ],
+    [
+     68.42,
+     68.62,
+     " call"
+    ],
+    [
+     68.62,
+     68.78,
+     " this"
+    ],
+    [
+     68.78,
+     69.08,
+     " my"
+    ],
+    [
+     69.08,
+     69.92,
+     " assessment."
+    ]
+   ]
+  },
+  {
+   "start": 72.64,
+   "end": 77.86,
+   "text": " And now for each month, I have an assessment of how well we're doing in that month.",
+   "words": [
+    [
+     72.64,
+     72.88,
+     " And"
+    ],
+    [
+     72.88,
+     73.02,
+     " now"
+    ],
+    [
+     73.02,
+     73.14,
+     " for"
+    ],
+    [
+     73.14,
+     73.3,
+     " each"
+    ],
+    [
+     73.3,
+     73.66,
+     " month,"
+    ],
+    [
+     74.86,
+     74.92,
+     " I"
+    ],
+    [
+     74.92,
+     74.98,
+     " have"
+    ],
+    [
+     74.98,
+     75.06,
+     " an"
+    ],
+    [
+     75.06,
+     75.46,
+     " assessment"
+    ],
+    [
+     75.46,
+     76.1,
+     " of"
+    ],
+    [
+     76.1,
+     76.32,
+     " how"
+    ],
+    [
+     76.32,
+     76.44,
+     " well"
+    ],
+    [
+     76.44,
+     76.64,
+     " we're"
+    ],
+    [
+     76.64,
+     76.82,
+     " doing"
+    ],
+    [
+     76.82,
+     77.42,
+     " in"
+    ],
+    [
+     77.42,
+     77.56,
+     " that"
+    ],
+    [
+     77.56,
+     77.86,
+     " month."
+    ]
+   ]
+  },
+  {
+   "start": 78.5,
+   "end": 84.38,
+   "text": " So that is aggregations based on other aggregations or custom fields based on aggregations in",
+   "words": [
+    [
+     78.5,
+     78.68,
+     " So"
+    ],
+    [
+     78.68,
+     78.82,
+     " that"
+    ],
+    [
+     78.82,
+     79.1,
+     " is"
+    ],
+    [
+     79.1,
+     79.94,
+     " aggregations"
+    ],
+    [
+     79.94,
+     80.48,
+     " based"
+    ],
+    [
+     80.48,
+     80.88,
+     " on"
+    ],
+    [
+     80.88,
+     81.24,
+     " other"
+    ],
+    [
+     81.24,
+     81.82,
+     " aggregations"
+    ],
+    [
+     81.82,
+     82.22,
+     " or"
+    ],
+    [
+     82.22,
+     82.46,
+     " custom"
+    ],
+    [
+     82.46,
+     82.86,
+     " fields"
+    ],
+    [
+     82.86,
+     83.16,
+     " based"
+    ],
+    [
+     83.16,
+     83.3,
+     " on"
+    ],
+    [
+     83.3,
+     83.86,
+     " aggregations"
+    ],
+    [
+     83.86,
+     84.38,
+     " in"
+    ]
+   ]
+  },
+  {
+   "start": 84.38,
+   "end": 85.34,
+   "text": " metabase 56.",
+   "words": [
+    [
+     84.38,
+     84.82,
+     " metabase"
+    ],
+    [
+     84.82,
+     85.34,
+     " 56."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   2.82,
+   "Metabase lets you create aggregations in your questions,"
+  ],
+  [
+   3.22,
+   4.08,
+   "but up until now,"
+  ],
+  [
+   4.38,
+   7.06,
+   "you couldn't use those in other aggregations or custom"
+  ],
+  [
+   7.06,
+   7.6,
+   "expressions."
+  ],
+  [
+   8.22,
+   9.5,
+   "That changes in version 56."
+  ],
+  [
+   11.08,
+   13.1,
+   "So you have a question based on a table of orders"
+  ],
+  [
+   13.1,
+   14.22,
+   "that has,"
+  ],
+  [
+   14.34,
+   14.94,
+   "among other things,"
+  ],
+  [
+   15.12,
+   16.36,
+   "a total and an order date."
+  ],
+  [
+   17.04,
+   25.16,
+   "And I will now define a sum of totals by the order"
+  ],
+  [
+   25.16,
+   26.86,
+   "date by month,"
+  ],
+  [
+   27.58,
+   30.38,
+   "and so now for each month I have the total of those"
+  ],
+  [
+   30.38,
+   31.5,
+   "orders."
+  ],
+  [
+   32.38,
+   34.6,
+   "And now I can add another level of aggregation here"
+  ],
+  [
+   34.6,
+   39.1,
+   "by having the maximum of the sum of total by year,"
+  ],
+  [
+   39.54,
+   44.8,
+   "and then looking at which one was the best sales month"
+  ],
+  [
+   44.8,
+   46.32,
+   "for each of my years."
+  ],
+  [
+   48.72,
+   51.96,
+   "I could also go and make a custom column here,"
+  ],
+  [
+   52.22,
+   53.98,
+   "where I'm using a case statement,"
+  ],
+  [
+   54.06,
+   57.4,
+   "and I'm using my sum of total field here,"
+  ],
+  [
+   57.78,
+   58.32,
+   "and I'm saying,"
+  ],
+  [
+   58.4,
+   58.5,
+   "well,"
+  ],
+  [
+   58.54,
+   60.66,
+   "what if this is greater than 5,000?"
+  ],
+  [
+   61.02,
+   63.08,
+   "We'll call this a great month,"
+  ],
+  [
+   64.36,
+   65.1,
+   "and otherwise,"
+  ],
+  [
+   65.44,
+   67.02,
+   "we'll just see it's kind of meh."
+  ],
+  [
+   68.06,
+   69.92,
+   "And I call this my assessment."
+  ],
+  [
+   72.64,
+   73.66,
+   "And now for each month,"
+  ],
+  [
+   74.86,
+   77.56,
+   "I have an assessment of how well we're doing in that"
+  ],
+  [
+   77.56,
+   77.86,
+   "month."
+  ],
+  [
+   78.5,
+   81.82,
+   "So that is aggregations based on other aggregations"
+  ],
+  [
+   81.82,
+   84.82,
+   "or custom fields based on aggregations in metabase"
+  ],
+  [
+   84.82,
+   85.34,
+   "56."
+  ]
+ ]
+}

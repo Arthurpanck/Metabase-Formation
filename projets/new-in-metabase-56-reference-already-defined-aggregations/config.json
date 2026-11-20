@@ -1,0 +1,190 @@
+{
+ "titre": "New in Metabase 56: Reference already defined aggregations",
+ "source": "videos_en/049_Avance_New_in_Metabase_56_Reference_already_defined_aggregations.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1310,
+  "h": 915
+ },
+ "dpr": 1.6,
+ "chrome_ui_px": 87,
+ "start": "/question/notebook#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiAyfX0sICJkaXNwbGF5IjogInRhYmxlIiwgInZpc3VhbGl6YXRpb25fc2V0dGluZ3MiOiB7fX0=",
+ "montage": {
+  "duree": 96.2,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1376,
+  "fenetre_haut": 59,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    17.74,
+    18.3,
+    28.08,
+    28.65,
+    "auto",
+    null,
+    1.732,
+    [
+     [
+      18.3,
+      19.05,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      19.5,
+      22.7,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      23.2,
+      24.1,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      24.5,
+      25.85,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      26.4,
+      27.0,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      27.4,
+      28.07,
+      "auto",
+      null,
+      1.732
+     ]
+    ]
+   ],
+   [
+    33.9,
+    34.4,
+    41.65,
+    42.25,
+    "auto",
+    null,
+    1.732,
+    [
+     [
+      34.4,
+      35.35,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      35.9,
+      37.45,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      37.9,
+      39.75,
+      "auto",
+      null,
+      1.732
+     ],
+     [
+      40.15,
+      41.65,
+      "auto",
+      null,
+      1.732
+     ]
+    ]
+   ],
+   [
+    51.4,
+    51.97,
+    69.95,
+    70.55,
+    360,
+    915,
+    1.732
+   ]
+  ],
+  "intro": {
+   "fin": 10.7,
+   "fondu": 0.6,
+   "surtitre": "Éditeur de requête",
+   "titre": [
+    "Référencer des",
+    "agrégations",
+    "déjà définies"
+   ],
+   "zone": [
+    16,
+    140,
+    720,
+    262
+   ],
+   "position": [
+    880,
+    390
+   ],
+   "echelle": 1.6,
+   "style": {
+    "taille_titre": 104,
+    "taille_surtitre": 54,
+    "couleur_surtitre": "#FFFFFF"
+   }
+  },
+  "_intro": "carte de titre FR à la place de la face cam plein cadre (0-10,1 s, transition 10,1-11,0) ; la bulle face cam (10,3-86,4 s) n'est pas reproduite",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|auto, cy_css, facteur(, etapes [[de, a, cx|auto, cy, facteur]...])] ; instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; points fixes = curseur sur l'écran FR (auto), zoom 3 = éditeur d'expression FR (bord bas du viewport)",
+  "fondu_fin": [
+   86.2,
+   86.8
+  ],
+  "cartes": [
+   {
+    "image": "fin_vide.png",
+    "debut": 86.8,
+    "fin": 87.3,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "fin_a.png",
+    "debut": 87.3,
+    "fin": 88.0,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "fin_fr.png",
+    "debut": 88.0,
+    "fin": 96.3,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   }
+  ],
+  "_cartes": "carte de fin de l'original refaite en français, sans « Subscribe » ni sa flèche (carte_fin.py) : cadres d'abord, puis robot et bulle « Merci d'avoir regardé ! » comme l'animation de l'original",
+  "zoom_auto_marge": 60
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
