@@ -339,6 +339,7 @@ module.exports = (M) => {
       const pastille = page.getByRole('button', { name: 'model icon ' + N.modele });
       await pastille.waitFor({ timeout: 15000 });
       await page.getByRole('button', { name: 'Visualiser', exact: true }).waitFor({ timeout: 15000 });
+      await K.nettoyer();   // infobulle « Ctrl+clic… » de la pastille masquée (QA)
       await sleep(200); anchor(94.3); await shot('carnet');
       await vers(95.25, pastille, { dur: 0.75, ox: 0.45 });
       await shot('pastille');
@@ -346,7 +347,8 @@ module.exports = (M) => {
       await vers(96.75, pastille, { dur: 0.4, ox: 0.5, oy: 0.6 });
       await vers(98.25, pastille, { dur: 0.4, ox: 0.42, oy: 0.55 });
       await vers(99.75, pastille, { dur: 0.4, ox: 0.47, oy: 0.65 });
-      await at(100.5); anchor(100.5);
+      const bp = await M.box(pastille, 0.47, 0.65);
+      await hoverAt(100.8, null, { xy: { x: bp.x + 10, y: bp.y + 70 }, dur: 0.5 });   // l'original descend à 100,3 (QA)
     },
   };
 };

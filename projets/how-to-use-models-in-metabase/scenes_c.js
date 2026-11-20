@@ -101,6 +101,7 @@ module.exports = (M) => {
       await K.corrigerTraduction();   // sans effet si déjà installée
       accepterDialogues();
       const accounts = page.getByText('Accounts', { exact: true }).filter({ visible: true }).first();
+      const carteAccounts = () => { const c = page.locator('[data-testid=browse-card]').filter({ has: accounts }).first(); return c; };
       await K.coupe(230.0, '/browse/databases/1', async () => {
         await modele(); await viderTableau();
         await accounts.waitFor({ timeout: 30000 });
@@ -111,12 +112,12 @@ module.exports = (M) => {
           await page.getByText('Nos analyses', { exact: true }).filter({ visible: true }).first().waitFor({ state: 'hidden', timeout: 5000 }).catch(() => log('barre latérale encore ouverte'));
         }
         await sleep(600);
-        const b = await M.box(accounts, 0.3);
+        const b = await M.box(carteAccounts(), 0.85, 0.7);
         await moveTo(b.x - 8, b.y + 6, 0.05);   // l'original commence la coupe le curseur sur « Accounts »
         await sleep(300);
       });
       await shot('bases');
-      await hoverAt(230.5, accounts, { dur: 0.4, ox: 0.4 });
+      await hoverAt(230.5, carteAccounts(), { dur: 0.4, ox: 0.8, oy: 0.7 });   // hors du titre : pas d'infobulle « Accounts » (QA)
       await at(231.05); anchor(231.05); await K.cliquerLien(accounts);
       const plan = page.getByTestId('header-cell').getByText('Plan', { exact: true }).first();
       await plan.waitFor({ timeout: 30000 });

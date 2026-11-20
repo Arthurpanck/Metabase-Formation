@@ -51,6 +51,7 @@ module.exports = (M) => {
       document.querySelectorAll('[role=menuitem]').forEach(e => { if (/Exploration IA|^.{0,20}Document$/.test(e.textContent.trim())) e.style.display = 'none'; });
       document.querySelectorAll('button,a').forEach(b => { if (/Metabot/.test(b.getAttribute('aria-label') || '')) b.style.display = 'none'; });
       document.querySelectorAll('.cm-placeholder').forEach(e => { e.style.visibility = 'hidden'; });
+      document.querySelectorAll('[role=tooltip]').forEach(e => { if (/^Ctrl\+clic pour ouvrir/.test(e.textContent.trim())) e.style.visibility = 'hidden'; });
       document.querySelectorAll('a[href]:not([data-href])').forEach(a => { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); });
     };
     f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true });

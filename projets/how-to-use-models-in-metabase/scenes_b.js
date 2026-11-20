@@ -243,14 +243,14 @@ module.exports = (M) => {
       await hoverAt(132.4, null, { xy: { x: Math.min(perso.x + 830, 1300), y: perso.y + 120 }, dur: 0.6 });
       // 136,4-137,4 : retour en haut du carnet
       await shot('repos');
-      await defiler(136.4, 137.4, SEL, 0);
+      await defiler(137.1, 137.5, SEL, 0);
       await shot('retour_haut');
       await hoverAt(141.0, null, { xy: { x: Math.min(perso.x + 845, 1310), y: perso.y + 112 }, dur: 1.5 });
       // 150,3 : ▶ de l'aperçu
       await hoverAt(150.1, boutonExec(), { dur: 0.8 });
       await clickAt(150.3, boutonExec(), { dur: 0.1 });
       await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 });
-      await sleep(200); anchor(151.2); await shot('apercu');
+      await sleep(200); anchor(151.4); await shot('apercu');
       // 152,4-154,4 : survol des colonnes personnalisées de l'aperçu
       await hoverAt(152.4, cellule(1, 3), { dur: 0.9 });
       await hoverAt(153.4, cellule(1, 4), { dur: 0.6 });
@@ -276,9 +276,10 @@ module.exports = (M) => {
       if (!/Nos analyses/.test(txtLieu)) throw new Error('emplacement inattendu : ' + txtLieu);
       await shot('nom');
       const ok = dlg().getByRole('button', { name: 'Sauvegarder', exact: true });
-      await hoverAt(171.65, ok, { dur: 0.9 });
-      await clickAt(171.8, ok, { dur: 0.1 });
+      await hoverAt(171.45, ok, { dur: 0.9 });
+      await clickAt(171.6, ok, { dur: 0.1 });
       await page.waitForURL(/\/model\/\d+/, { timeout: 20000 });
+      await page.waitForFunction(() => ![...document.querySelectorAll('[role=dialog]')].some(d => d.offsetParent && /Enregistrer le modèle/.test(d.textContent)), null, { timeout: 15000 }).catch(() => log('fenêtre d\'enregistrement encore visible'));
       anchor(172.15);
       await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 });
       await sleep(200); anchor(172.65); await shot('page_modele');
@@ -333,7 +334,7 @@ module.exports = (M) => {
 
     async b_question2() {
       const page = P();
-      await nouvelleQuestion({ arrivee: 194.95, durArrivee: 0.75, clic: 195.05, menu: 195.15, question: 195.55, durQuestion: 0.25,
+      await nouvelleQuestion({ arrivee: 194.95, durArrivee: 0.2, clic: 195.05, menu: 195.15, question: 195.55, durQuestion: 0.25,
                                selecteur: 195.7, nos: 195.95, durNos: 0.2, modele: 196.3, durModele: 0.15, editeur: 196.45 });
       // 197,6 métrique ; 198,55 « Nombre de lignes » ; 199,55 regroupement ; 201,0 « Compte à forte valeur »
       await hoverAt(197.4, metrique(), { dur: 0.7 });
