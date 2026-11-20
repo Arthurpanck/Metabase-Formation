@@ -2443,7 +2443,71 @@ ElevenLabs : 11 générations (une prise par réplique), 715 caractères envoyé
 - À 47,2 s, le sélecteur de visualisations s'ouvre ≈ 0,3 s plus tard.
 - Couleurs des séries différentes de l'original (palette 0.65).
 
-## 59. « New in Metabase 57: Metabase documents » (075, 1 min 43) avec `/traduire-video`
+## 59. « Metabase demo: See Metabase in action in 5 mins » (071, 4 min 41) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Démo de Metabase en 5 minutes - FR (doublage Clémence).mp4`, 281,0 s (= original), **1710×1080** comme l'original, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition gratuite), instance **vierge** à chaque prise.
+
+**Choix de la vidéo.** Cinq sessions lancées à 21:23 avec la même consigne (`list_sessions`). Cette session (2ᵉ par ordre de création) a d'abord proposé une répartition par ordre de création et réservé la **058**, puis a relu PIÈGES v49/v50 : 057 et 058 sont entièrement Pro. Rectificatif envoyé aux sœurs (`send_message`) : 060, 063, 064, 066 sont aussi Pro ou IA ; restaient 062, 071, 072, 074, 075, 077. Une sœur a proposé une autre répartition en parallèle ; les réservations poussées sur `main` ont tranché (072, 074, 075 sur `main`, 062 sur une branche). **071** était libre : réservation poussée sur `main` (`projets/<slug>/RESERVATION`, retirée à la livraison).
+
+**Consignes particulières respectées.** Pas de présentation (« this is Jess from Metabase » supprimé), ni version, ni abonnement à une chaîne, ni pouce, ni description ; « starter instance » (offre Cloud) → « un Metabase tout neuf » ; l'essai gratuit de 14 jours → invitation neutre (« Le mieux, c'est de vous lancer : connectez votre base de données, explorez vos données… »), puis « Merci de votre attention, à bientôt ! ». **Aucun motion design ni schéma dans l'original** (une face cam en bulle du début à la fin, et l'animation de téléchargement du navigateur à 240,5 s) : rien à répliquer ; la face cam n'est pas reproduite, l'animation de téléchargement est remplacée par la notification de Metabase, fermée à 243 s.
+
+L'original : Metabase ≈ 0.52 sur fond bleu pâle `#E0E9F6`, fenêtre 1478×846 à l'échelle 1 dans un cadre 1710×1080. Assistant d'installation (langue, utilisateur pré-rempli, usage, « I'll add my data later », préférences, « Take me to Metabase ») ; Browse data → Sample Database → Orders → Total → Sum over time → enregistré dans une nouvelle collection « Acme store » ; New → Question → Orders + People, Total > 100, Count par State → carte (Texas 393) ; clic sur le Texas → Break out by → Category → barres ; nouveau tableau de bord « Our stats », deux autres cartes, Tab 2, filtre Relative Date auto-connecté, « This Year » ; export PDF, abonnements, partage.
+
+### Choix d'adaptation
+- **Assistant filmé sur une instance vierge** (méthode de 061, `sans_connexion`) : 0.65 n'a plus d'étape « langue » (sélecteur en haut à droite), « C'est parti » prend l'instant du « Next » de la langue ; formulaire rempli d'un coup (pré-rempli dans l'original) ; « Continuer avec les données d'exemple » = « I'll add my data later » ; réglages invisibles faits par l'API avec la session de l'utilisatrice créée (SMTP factice pour les abonnements, partage public).
+- **Même intention, nouveau chemin** : notification « Enregistré / Ajouter ceci à un tableau de bord » au lieu de la fenêtre « Saved! » ; sélecteur de collection en fenêtre (« Nouvelle collection », « Sélectionner cette collection ») ; « Enregistrer en tant que nouvelle question » pour la question issue de la carte ; « Visualisation → Barres » après « Ventiler par… » (0.65 garde une carte grise) ; « Sélecteur de date » + opérateur « Date relative » ; export PDF dans le menu de partage.
+- **Données de l'original retrouvées sans rien préparer** : Texas = 393 commandes de plus de 100, barres au Texas 68 / 92 / 117 / 116 (original ≈ 68 / 87 / 105 / 103). « Cette année » = 2026 (base d'exemple décalée) : la voix dit seulement que le Texas reste en tête et que la courbe grimpe.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 21:23 UTC = lecture de la demande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo : branches, `list_sessions`, répartition proposée, 058 réservée puis abandonnée (Pro), rectificatif, 071 réservée sur `main` ; consignes, vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 4 min (+ coordination en parallèle jusqu'à 21:35) | 0:04 |
+| Analyse : planches, transcription, `detecter_zooms` (6 zooms dont 2 faux) → 8 zooms remesurés par SIFT, 41 phrases, 113 actions à 4 i/s (recoupées à 10 i/s), objets, remarques de version | **Analyse** (Sonnet 5.5, `medium`) | 13 min (21:27 → 21:40) | 0:17 |
+| En parallèle : Metabase 0.65.6.2 FR, glossaire, `preparer_donnees.py` (instance vierge), sonde de l'assistant 0.65 | principal | ~12 min | — |
+| Scénario : 9 essais `--debug --explore` (fenêtre de collection, mesure « fonction ou métrique », carte grise après la ventilation, texte SVG, question dérivée, « Sélectionner », icône `move_card`, opérateur « Date relative »), TERMINÉ ×2, `contexte_ecran.py` | principal | 38 min (→ 22:19) | 0:56 |
+| Traduction voyante : 46 répliques + 52 sous-titres, 0 bloquant ; relecture (« insights » → « découvertes ») | **Traducteur voyant** (Opus 5.5, `high`) | 6 min | 1:02 |
+| En parallèle : prise 1 (retard max 3,8 s, une ancre non monotone retirée), rendu muet, comparaison image par image : courbe non filtrée (connexion automatique ratée), bulle de téléchargement de Chrome, encart IA | principal | ~15 min | — |
+| Voix : test sur la réplique 1, 45 autres, assemblage (décalage max 0,06 s), transcription ; puis contrôle `medium` des 4 répliques douteuses par le principal : réplique 41 reformulée et régénérée (« Plein d'options » entendu « Clins d'options ») | **Voix** (Haiku 5.5, `low`) + principal | 3 min 36 + 2 min | 1:08 |
+| Corrections (connexion du filtre avec repli, `dispatchEvent` du téléchargement, encart IA, « Aujourd''hui »), prise 2, rendu v1 avec la voix | principal | 16 min | **1:24 (première version livrable)** |
+| Contrôle qualité : 30 changements d'écran mesurés à 10 i/s dans les deux vidéos (±0,3 s), zooms, voix, artefacts : 0 bloquant, 4 gênants, 8 mineurs | **QA** (Opus 5.5, `high`) | 8 min | 1:32 |
+| En parallèle : bulles d'URL de Chrome sur les liens (méthode de 040), Texas mesuré sur carte stable, prise 3 | principal | ~8 min | — |
+| Corrections QA (ancres après « Sélectionner » et « Sauvegarder », zooms C/D/G recadrés, trajets du curseur sans infobulle, notification de téléchargement fermée, curseur caché avant 10,3 s, barre latérale fermée), `--debug`, prise 4, rendu final, contrôle pleine résolution | principal | 17 min | 1:49 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v53, fusion de `main`, commit, push | principal | ~8 min | **≈ 1 h 57** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous ont été lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`. Pas de sous-agent de scénario : un seul parcours continu (chaque étape dépend des objets créés aux étapes précédentes sur la même instance vierge), écrit et mis au point par le principal.
+
+Tokens des sous-agents : Analyse 297 k ; Traducteur 184 k ; Voix 88 k ; QA 260 k.
+ElevenLabs : 47 générations (46 + 1 réplique reformulée), ≈ 3 160 caractères ; compteur ≈ 78 780 / 131 000 après génération (offre Creator, compte partagé avec les sessions sœurs).
+
+### Ce qui a marché
+- **Une instance vierge par prise** suffit pour une démo complète de 5 min : aucune donnée à préparer, tout est créé pendant la prise (collection, 3 questions, tableau de bord à onglets, filtre).
+- **Rendu muet de la 1re prise comparé image par image à l'original** pendant la voix et avant la QA : 3 défauts invisibles en `--debug` (connexion automatique, bulle de téléchargement, encart IA) trouvés une prise plus tôt.
+- **QA en parallèle d'une prise de correction** : les défauts déjà connus sont donnés au QA pour qu'il ne les re-signale pas.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v53 »)
+1. Connexion automatique du filtre faite en `--debug` mais pas toujours en prise réelle : attendre puis relier à la main en repli.
+2. Export PDF 0.65 déclenché par `dispatchEvent` : la neutralisation de `click()` ne suffit pas.
+3. Fenêtre de choix de collection 0.65 : étape en plus et roue de « Sauvegarder » étirée au montage sans ancre de fermeture.
+4. Carte mesurée trop tôt en prise réelle (position du Texas fausse) ; curseur qui traverse la carte après un enregistrement (infobulles parasites).
+
+### Reste imparfait
+- Pas de bulle face cam (voulu).
+- Pas d'étape « langue » dans l'assistant 0.65.
+- Passage « Visualisation → Barres » (≈ 1,5 s) absent de l'original, avec le volet des types de graphiques.
+- La carte du tableau de bord sur « Cette année » est pâle (petits nombres, États gris), contrairement à l'original.
+- Nombres au format anglais (51,343.07), réglage de Metabase.
+- Noms de colonnes et de tables en anglais (données d'exemple), comme dans l'original.
+- Barre latérale ouverte sur l'accueil (fermée sur la table), menu de partage 0.65 plus riche (« Copier le lien », « Inviter quelqu'un à afficher ceci »).
+
+## 60. « New in Metabase 57: Metabase documents » (075, 1 min 43) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents. Livrée : `videos_fr/Les documents de Metabase - FR (doublage Clémence).mp4`, 102,6 s (= original), 1080p, 30 i/s, -16,1 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition libre, thème clair).
 
@@ -2501,7 +2565,7 @@ ElevenLabs : 22 répliques en une prise, aucune régénération (la réplique 21
 - **Remplacer Metabot par un geste réel** de même durée plutôt qu'une illustration : l'écran reste entièrement réel et la voix suit.
 - **Point fixe du zoom recalé** pour un menu qui s'ouvre dans l'autre sens, en gardant les instants de l'original ; bas de la fenêtre au bas du cadre (pas de bande de fond).
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v53 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v54 »)
 1. Import CSV en texte à cause de la virgule décimale française déjà réglée.
 2. Contenu ProseMirror à normaliser (sinon « Sauvegarder » dès l'ouverture) ; réglages de graphique par nom technique de colonne.
 3. Glisser HTML5 : curseur factice figé et pas d'image de glissement sous Xvfb → `cursor.js` suit `drag`/`dragover` (**outil modifié, générique**), amorce, copie translucide de la carte.
