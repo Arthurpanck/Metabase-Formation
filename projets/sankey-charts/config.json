@@ -1,0 +1,109 @@
+{
+ "titre": "Sankey charts | Metabase tutorial",
+ "source": "videos_en/051_Avance_Sankey_charts_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1712,
+  "h": 965
+ },
+ "dpr": 1.4,
+ "chrome_ui_px": 87,
+ "start": "/question/42",
+ "montage": {
+  "duree": 220.8,
+  "fond": "#ECF5FA",
+  "fenetre_largeur": 1503,
+  "fenetre_haut": 117,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_auto_marge": 40,
+  "zooms": [
+   [
+    24.85,
+    25.4,
+    35.93,
+    36.15,
+    130,
+    218,
+    1.812
+   ],
+   [
+    50.97,
+    51.4,
+    55.67,
+    56.0,
+    607,
+    189,
+    1.969
+   ],
+   [
+    102.05,
+    102.3,
+    114.05,
+    114.4,
+    657,
+    279,
+    1.911
+   ],
+   [
+    179.85,
+    180.4,
+    194.45,
+    195.2,
+    621,
+    575,
+    1.492,
+    [
+     [
+      180.4,
+      190.85,
+      621,
+      575,
+      1.492
+     ],
+     [
+      191.7,
+      194.45,
+      1700,
+      688,
+      1.907
+     ]
+    ]
+   ]
+  ],
+  "fondu_fin": [
+   217.86,
+   217.9
+  ],
+  "fin_logo": {
+   "debut": 218.1,
+   "fondu": 0.01,
+   "fond": "#ECF5FA",
+   "pas": 35,
+   "rayon": 12,
+   "logo_retard": 0.0,
+   "animation": "assemblage",
+   "anim_duree": 0.9,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  "_fin": "carte de fin de l'original : fond bleu très pâle et logo de points seul (218,1-220,8), sans texte ; bulle face cam (0-217,73) non reproduite",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur(, etapes)] ; instants, facteurs et points fixes de l'original (storyboard.zooms_detail, SIFT), convertis en CSS : ((x − 208), (y − 117)) / 0,878 (fenêtre 1503 px pour 1712 px CSS)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

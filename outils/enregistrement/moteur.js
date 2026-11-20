@@ -197,13 +197,26 @@ async function main() {
     // horodatage RÉEL de chaque image (-use_wallclock_as_timestamps + passthrough) : sous charge, x11grab prend les images en
     // retard mais leur donne l'heure prévue ; sans cela, le contenu dérive en avance de plusieurs secondes (composer.py lit les pts)
     ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-use_wallclock_as_timestamps', '1', '-f', 'x11grab', '-draw_mouse', '0', '-framerate', String(cfg.capture_fps || 30), '-video_size', `${W}x${H}`,
-      '-i', `${process.env.DISPLAY}.0+0,${yoff}`, '-fps_mode', 'passthrough', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p', RECORD], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-i', `${process.env.DISPLAY}.0+0,${yoff}`, '-fps_mode', 'passthrough', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '12', '-pix_fmt', 'yuv420p', '-progress', 'pipe:1', '-stats_period', '0.1', RECORD], { stdio: ['pipe', 'pipe', 'inherit'] });
+    // instant (horloge murale) de la 1ʳᵉ image capturée : sous charge, x11grab peut démarrer plusieurs secondes après spawn ;
+    // les pts du fichier partent de cette image (QA vidéo 055 : .t0 « 2 s après spawn » faux de 3,5 s, tout le rendu en avance)
+    let tPremiere = null;
+    ff.stdout.on('data', d => {
+      if (tPremiere !== null) return;
+      const m = String(d).match(/out_time_us=(\d+)/g);
+      if (m) { const us = +m[m.length - 1].split('=')[1]; if (us > 0) tPremiere = Date.now() - us / 1000; }
+    });
     let ffFini = false;   // ffmpeg arrêté tôt (dimensions refusées, DISPLAY absent…) : échouer au lieu d'attendre sans fin
     ff.on('exit', c => { ffFini = true; if (c) log('ffmpeg arrêté (code ' + c + ') : rien n\'est enregistré'); });
     ff.ffFini = () => ffFini;
     const tff = Date.now();
     await sleep(2000);
-    fs.writeFileSync(RECORD + '.t0', String((Date.now() - tff) / 1000));
+    for (let i = 0; i < 300 && tPremiere === null && !ffFini; i++) await sleep(50);   // jusqu'à 15 s de plus
+    await sleep(500);
+    const t0cap = tPremiere !== null ? (Date.now() - tPremiere) / 1000 : (Date.now() - tff) / 1000;
+    if (tPremiere === null) log('ATTENTION : 1ʳᵉ image de ffmpeg non détectée, .t0 estimé depuis le lancement');
+    else log(`capture : 1ʳᵉ image ${((tPremiere - tff) / 1000).toFixed(2)} s après le lancement de ffmpeg`);
+    fs.writeFileSync(RECORD + '.t0', String(t0cap));
   }
 
   const M = { get page() { return page; }, at, anchor, recaler, shot, moveTo, box, clickAt, hoverAt, dragAt, typeLines, vis, dump, sleep, log, DEBUG, cfg };

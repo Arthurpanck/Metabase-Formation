@@ -1,0 +1,275 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »), répliques longues découpées pour la lecture.",
+ "sous_titres": [
+  [
+   0.0,
+   2.69,
+   "Créons un diagramme de Sankey."
+  ],
+  [
+   2.84,
+   6.89,
+   "Il suit une métrique, comme\\Nun nombre, d'étape en étape."
+  ],
+  [
+   7.04,
+   11.57,
+   "Exemple classique : le parcours\\Ndes utilisateurs dans un produit."
+  ],
+  [
+   11.72,
+   16.41,
+   "Il peut aussi montrer des\\Ncorrespondances entre catégories."
+  ],
+  [
+   16.56,
+   20.81,
+   "Un Sankey se compose de nœuds,\\Nreliés par des liens."
+  ],
+  [
+   20.96,
+   25.47,
+   "Il faut pour cela une requête\\Navec des colonnes source et cible,"
+  ],
+  [
+   25.62,
+   30.45,
+   "plus une métrique : chaque ligne\\Nest un lien de la source à la cible."
+  ],
+  [
+   30.6,
+   33.67,
+   "Requête SQL ou constructeur de requêtes :"
+  ],
+  [
+   33.72,
+   37.91,
+   "si vos données ont cette forme,\\Nle Sankey est possible."
+  ],
+  [
+   38.06,
+   40.45,
+   "Voyons un exemple."
+  ],
+  [
+   40.6,
+   45.37,
+   "Voici chaque page vue sur\\Nun site marchand d'exemple :"
+  ],
+  [
+   45.42,
+   48.45,
+   "accueil, recherche, paiement, etc."
+  ],
+  [
+   48.6,
+   52.95,
+   "On veut suivre ce parcours :\\Ncombien voient un produit"
+  ],
+  [
+   53.0,
+   56.91,
+   "puis l'ajoutent au panier,\\Net où ils décrochent."
+  ],
+  [
+   57.06,
+   60.81,
+   "Le « Chemin de provenance »\\Ndit d'où l'on vient,"
+  ],
+  [
+   60.86,
+   64.03,
+   "le « Chemin de la page » où l'on arrive."
+  ],
+  [
+   64.18,
+   69.87,
+   "Le chemin de provenance sera la source,\\Net le chemin de la page, la cible."
+  ],
+  [
+   70.02,
+   72.67,
+   "La métrique : le nombre de visites."
+  ],
+  [
+   72.82,
+   76.1,
+   "J'ouvre l'« Éditeur » : « Nombre de lignes »,"
+  ],
+  [
+   76.15,
+   79.71,
+   "par provenance et par page,\\Npuis « Visualiser »."
+  ],
+  [
+   79.86,
+   86.45,
+   "Selon vos données, Metabase propose d'abord des\\N« Barres » ou un « Tableau croisé dynamique »."
+  ],
+  [
+   86.6,
+   90.55,
+   "Mais j'ouvre « Visualisation »\\Net je choisis « Sankey »."
+  ],
+  [
+   90.7,
+   93.33,
+   "Et voilà ! Regardons le résultat."
+  ],
+  [
+   93.48,
+   96.96,
+   "Par exemple, ce lien de /panier à /paiement :"
+  ],
+  [
+   97.01,
+   100.7,
+   "au survol, je vois que\\N42 personnes l'ont pris,"
+  ],
+  [
+   100.85,
+   103.99,
+   "soit une ligne du résultat de la requête."
+  ],
+  [
+   104.14,
+   108.61,
+   "Attention : un Sankey n'accepte\\Npas les références circulaires."
+  ],
+  [
+   108.76,
+   111.72,
+   "Si une ligne va de /panier à /paiement,"
+  ],
+  [
+   111.77,
+   117.87,
+   "aucune ne doit aller de /paiement à /panier :\\Ncette boucle casserait le Sankey."
+  ],
+  [
+   118.02,
+   120.58,
+   "Avec plusieurs colonnes et métriques,"
+  ],
+  [
+   120.63,
+   124.51,
+   "choisissez celles à afficher\\Ndans l'onglet « Données »."
+  ],
+  [
+   124.66,
+   127.55,
+   "C'est aussi là qu'on formate la métrique."
+  ],
+  [
+   127.7,
+   133.59,
+   "Par exemple, je peux choisir « Devise »,\\Nou ajouter un suffixe : visites."
+  ],
+  [
+   133.74,
+   136.83,
+   "Et il apparaît dans l'infobulle."
+  ],
+  [
+   136.98,
+   141.88,
+   "Metabase choisit couleurs et\\Npositions des nœuds selon vos données,"
+  ],
+  [
+   141.93,
+   144.07,
+   "mais vous pouvez les ajuster."
+  ],
+  [
+   144.22,
+   148.61,
+   "Pour souligner source ou cible,\\Nchangez la couleur des liens."
+  ],
+  [
+   148.76,
+   153.75,
+   "Par défaut, on voit vite d'où vient\\Nchaque partie d'un nœud cible."
+  ],
+  [
+   153.9,
+   158.27,
+   "Pour montrer plutôt la répartition\\Nd'une source par cible,"
+  ],
+  [
+   158.32,
+   161.83,
+   "passez la « Couleur des liens » sur « Cible »."
+  ],
+  [
+   161.98,
+   165.74,
+   "Ou choisissez « Gris » comme\\N« Couleur des liens » :"
+  ],
+  [
+   165.79,
+   168.35,
+   "plus aucun lien n'est mis en avant."
+  ],
+  [
+   168.5,
+   171.31,
+   "On peut aussi jouer sur l'alignement."
+  ],
+  [
+   171.46,
+   175.43,
+   "Mes données ont plusieurs\\Nnœuds d'entrée et de sortie."
+  ],
+  [
+   175.58,
+   181.75,
+   "Par défaut, « Aligner » est sur « Gauche » :\\Ntous les nœuds d'entrée sont à gauche."
+  ],
+  [
+   181.9,
+   185.2,
+   "C'est utile quand les entrées se valent,"
+  ],
+  [
+   185.25,
+   190.43,
+   "et qu'on veut surtout faire\\Nressortir les sorties du parcours."
+  ],
+  [
+   190.58,
+   195.35,
+   "Voyez comme cet abandon\\Nintermédiaire saute aux yeux !"
+  ],
+  [
+   195.5,
+   199.03,
+   "À « Droite », c'est l'inverse :\\Nsorties à droite,"
+  ],
+  [
+   199.08,
+   201.93,
+   "et les nœuds intermédiaires ressortent."
+  ],
+  [
+   202.08,
+   206.13,
+   "Ou « Justifier », pour\\Naligner les deux à la fois."
+  ],
+  [
+   206.28,
+   210.28,
+   "On peut aussi\\N« Afficher les étiquettes des liens » :"
+  ],
+  [
+   210.33,
+   216.05,
+   "les nombres avec le suffixe visites.\\NMais le graphique devient vite chargé."
+  ],
+  [
+   216.2,
+   220.0,
+   "Voilà pour le diagramme de Sankey. À bientôt !"
+  ]
+ ]
+}

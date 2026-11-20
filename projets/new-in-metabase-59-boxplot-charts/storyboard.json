@@ -1,0 +1,996 @@
+{
+ "source": "videos_en/052_Avance_New_in_Metabase_59_Boxplot_charts.mp4",
+ "duree": 78.6,
+ "taille_video": [
+  1920,
+  1078
+ ],
+ "fps": 60,
+ "note_duree": "vidéo 78,6 s (conteneur 79,0 s) ; voix de 0,0 à 70,26 s ; carte de fin figée de 71,5 à 78,6 s",
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 1.72,
+   "texte_en": "Box plots are now in meta-base.",
+   "texte_en_corrige": "Box plots are now in Metabase.",
+   "ecran": "Graphique en boîtes à moustaches, panneau Data ouvert (état de départ, déjà en place)",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 0.0,
+     "t_clic": null,
+     "cible": "Aucune action : fenêtre Metabase fixe (question « Sum of Price by Category and Price », Sample Database / Products), panneau de réglages ouvert à gauche (onglets Data / Display / Axes, X-axis Category, Y-axis Sum of Price, bouton Done), boîte à moustaches à 4 catégories. Curseur flèche immobile au-dessus de la fenêtre, à (1086,30) px.",
+     "note": "Bulle face cam en bas à droite, présentateur qui parle."
+    }
+   ]
+  },
+  {
+   "t": 2.2,
+   "fin": 9.78,
+   "texte_en": "If you ever needed to understand how your data is distributed, not just the total, not just the average, box plots are exactly what you need.",
+   "texte_en_corrige": "If you ever needed to understand how your data is distributed, not just the total, not just the average, box plots are exactly what you need.",
+   "ecran": "idem",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 2.2,
+     "t_clic": null,
+     "cible": "Aucune action : même image fixe (aucun mouvement du curseur de 0 à 16,4 s).",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "t": 10.34,
+   "fin": 12.98,
+   "texte_en": "Here we are analyzing product prices by category.",
+   "ecran": "idem",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 10.34,
+     "t_clic": null,
+     "cible": "Aucune action : image fixe ; l'axe X est « Category » (Doohickey, Gadget, Gizmo, Widget), l'axe Y « Price » ($0 à $180.00).",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "t": 13.42,
+   "fin": 16.14,
+   "texte_en": "Each box shows the price distribution per category",
+   "ecran": "idem",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 13.42,
+     "t_clic": null,
+     "cible": "Aucune action ; le curseur ne bouge qu'à partir de 16,4 s (entrée par le haut de l'écran, vers la boîte Gizmo).",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "t": 16.14,
+   "fin": 23.28,
+   "texte_en": "and on hover you can see the exact median, quartiles, mean, and the range behind it.",
+   "ecran": "Zoom ×1,48 sur la zone haut-droite de la fenêtre ; infobulle Gizmo affichée",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 17.6,
+     "t_clic": null,
+     "cible": "Boîte « Gizmo » (3e boîte, centre ≈ (1345,630) px, soit (0,745 ; 0,608) de la fenêtre) : le curseur flèche descend du haut de l'écran (départ 16,4 s, à (1086,30)) et entre dans la boîte à 17,6 s, centre à 17,9 s.",
+     "note": "L'infobulle apparaît à ≈ 18,4 s ; zoom caméra ×1,481 de 18,97 à 20,25 s. Infobulle sombre (#2e3640 env.) à droite de la boîte : « Gizmo » puis Upper whisker $147.91, Q3 (75th percentile) $81.59, Median $60.27, Mean $61.63, Q1 (25th percentile) $36.96, Lower whisker $15.69. Elle reste affichée, curseur immobile (micro-mouvements), de 18,4 à 25,6 s.",
+     "tooltip_apparait": 18.4,
+     "tooltip_disparait": 25.75,
+     "pos_curseur": {
+      "px": [
+       1345,
+       630
+      ],
+      "fenetre": [
+       0.745,
+       0.608
+      ]
+     }
+    },
+    {
+     "type": "attente",
+     "t_arrivee": 23.0,
+     "t_clic": null,
+     "cible": "Curseur immobile sur la boîte Gizmo, infobulle toujours affichée (voix : « the range behind it »).",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "t": 23.84,
+   "fin": 30.12,
+   "texte_en": "And to create a box plot in meta-base, you need to have one metric and one or two dimensions.",
+   "texte_en_corrige": "And to create a box plot in Metabase, you need to have one metric and one or two dimensions.",
+   "ecran": "Éditeur (Notebook) zoomé ×1,48 : Data = Products ; Summarize : Sum of Price [+] par Category, Price [+] ; boutons Filter / Summarize / Join data / Sort / Row limit / Custom column ; bouton Visualize",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 26.15,
+     "t_clic": 26.55,
+     "cible": "Bouton « Editor » (3e bouton de la barre d'en-tête après Filter et Summarize, à (1480,149) px ; (0,832 ; 0,032) de la fenêtre) : le curseur quitte la boîte Gizmo à 25,75 s (infobulle disparaît), file vers le bouton (flou de mouvement à 26,0), main (curseur « main ») sur le bouton à 26,15 s (bouton surligné bleu clair), clic à 26,55 s.",
+     "note": "Le clic bascule la vue chart en éditeur de requête (Notebook) : la page change à ≈ 26,6 s. Pendant ce temps la caméra panote vers le bouton (25,9 → 26,55 s). Pas de mot sur le geste dans la voix : le clic précède de 2,2 s le mot « metric ».",
+     "pos_curseur": {
+      "px": [
+       1480,
+       149
+      ],
+      "fenetre": [
+       0.831,
+       0.032
+      ]
+     }
+    },
+    {
+     "type": "survol",
+     "t_arrivee": 27.5,
+     "t_clic": null,
+     "cible": "Éditeur : le curseur main arrive à droite du chip « Sum of Price » (sur le « + » de la zone Summarize, ≈ (373,450) px) à 27,5 s après un déplacement rapide flou (26,8 → 27,1 s) et y reste immobile jusqu'à 34,0 s. Aucun clic.",
+     "note": "Voix : « one metric and one or two dimensions » : à l'écran, métrique « Sum of Price » et regroupements « Category » + « Price » du bloc Summarize.",
+     "pos_curseur": {
+      "px": [
+       373,
+       450
+      ],
+      "fenetre": [
+       0.126,
+       0.393
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "t": 30.64,
+   "fin": 37.5,
+   "texte_en": "And in this case, we are using the price metric and the grouping by category and keeping the individual price value unpinned.",
+   "texte_en_corrige": "And in this case, we are using the price metric and the grouping by category and keeping the individual price value unbinned.",
+   "ecran": "Éditeur sorti du zoom (35,3 s) ; popover de colonnes ouvert de 35,7 à 37,45 s",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 34.3,
+     "t_clic": null,
+     "cible": "Le curseur quitte le « + » de Sum of Price (34,0 s), traverse vers la droite (au-dessus de « Custom column » à 34,25 s) et atteint le chip « Price » du regroupement (« by Category, Price »), à ≈ (1001,451) px, à 35,3 s.",
+     "note": "Fin du zoom caméra (sortie 34,17 → 35,3 s)."
+    },
+    {
+     "type": "clic",
+     "t_arrivee": 35.3,
+     "t_clic": 35.6,
+     "cible": "Chip « Price » du regroupement (vert, avec ×), à (1001,451) px ; (0,526 ; 0,394) de la fenêtre. Le clic ouvre le sélecteur de colonne (champ « Find… », liste Products : ID, Title, Category, Vendor, Price [sélectionné, vert], Rating, Created At) apparu à 35,7 s.",
+     "note": "État avant : chip Price sans popover. Après : popover de colonnes."
+    },
+    {
+     "type": "survol",
+     "t_arrivee": 36.3,
+     "t_clic": null,
+     "cible": "Dans le sélecteur : le curseur descend sur la ligne « Price » (ligne verte, ≈ (1030,760) px) : arrivée sur ID/Vendor à 36,25 s, sur « Price » à 36,5 s ; à droite de la ligne apparaît « Unbinned » (liste déroulante de regroupement), visible 36,5–37,0 s.",
+     "note": "« unbinned » = valeur individuelle de Price (aucun regroupement en tranches). Voix « unbinned » à 36,9–37,5 s.",
+     "pos_curseur": {
+      "px": [
+       1030,
+       760
+      ],
+      "fenetre": [
+       0.545,
+       0.764
+      ]
+     }
+    },
+    {
+     "type": "clic",
+     "t_arrivee": 37.2,
+     "t_clic": 37.45,
+     "cible": "Hors du sélecteur (zone vide en bas à gauche du notebook, curseur flèche vers ≈ (400,700) px) : le popover se ferme entre 37,4 et 37,5 s.",
+     "note": "Le curseur sort du popover à 37,1 s (flou) ; fermeture sans choix visible (« Price » reste « Unbinned »). Clic hors popover supposé (incertain, ±0,15 s)."
+    }
+   ]
+  },
+  {
+   "t": 37.9,
+   "fin": 42.22,
+   "texte_en": "And when you visualize it, you will have a new option for box plots.",
+   "ecran": "Graphique en boîtes (4 catégories) puis volet des visualisations ouvert",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 37.8,
+     "t_clic": 38.5,
+     "cible": "Bouton bleu « Visualize » (en bas à gauche du notebook, ≈ (322,637) px ; (0,094 ; 0,617) de la fenêtre) : main arrivée à 37,8 s, clic à 38,5 s.",
+     "note": "Marque un temps de 0,7 s sur le bouton avant de cliquer. Après le clic : écran blanc (chargement) à 38,6 s, graphique en boîtes à 38,7 s (le bouton « Visualization » a le chrome de l'en-tête : Filter / Summarize / Editor).",
+     "pos_curseur": {
+      "px": [
+       322,
+       637
+      ],
+      "fenetre": [
+       0.094,
+       0.617
+      ]
+     }
+    },
+    {
+     "type": "survol",
+     "t_arrivee": 38.7,
+     "t_clic": null,
+     "cible": "Le curseur (flèche) traverse le graphique de ≈ (780,450) à (560,830) px vers le bas à gauche (38,7 → 39,4 s).",
+     "note": ""
+    },
+    {
+     "type": "clic",
+     "t_arrivee": 39.5,
+     "t_clic": 39.72,
+     "cible": "Bouton « Visualization » (bas gauche du graphique, ≈ (675,931) px ; (0,318 ; 0,969) de la fenêtre, à côté de l'engrenage « Settings » à (745,931)) : main à 39,5 s, clic à 39,72 s. Le volet de choix de visualisation s'ouvre à 39,75 s : grille Bar, Row, Pie, Line, Area, Combo, Scatter, Table, Pivot Table, puis « MORE CHARTS » : Detail, Map, Box Plot (sélectionné, rond bleu avec petit engrenage), Number, Trend, Gauge, Progress, Funnel, Waterfall, Sankey ; bouton Done.",
+     "note": "Avant : graphique plein cadre avec la barre Filter/Summarize/Editor. Après : volet gauche des visualisations.",
+     "pos_curseur": {
+      "px": [
+       675,
+       931
+      ],
+      "fenetre": [
+       0.318,
+       0.969
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "t": 42.86,
+   "fin": 47.64,
+   "texte_en": "Meta-base will automatically calculate the quartiles, median, and outliers.",
+   "texte_en_corrige": "Metabase will automatically calculate the quartiles, median, and outliers.",
+   "ecran": "Volet des visualisations ; boîte à moustaches inchangée (valeurs aberrante Gadget ≈ $172)",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 40.3,
+     "t_clic": null,
+     "cible": "Vignette « Box Plot » (« MORE CHARTS », 3e de la ligne Detail/Map/Box Plot/Number ; ≈ (427,563) px ; (0,161 ; 0,528) de la fenêtre) : main sur la vignette à partir de 40,3 s, immobile jusqu'à ≈ 50,7 s. La vignette est DÉJÀ sélectionnée (rond bleu) : aucun clic sur la vignette.",
+     "note": "Le geste couvre les 3 phrases 38 → 50 s. Petit engrenage visible en haut à droite de la vignette (≈ (460,544) px).",
+     "pos_curseur": {
+      "px": [
+       427,
+       563
+      ],
+      "fenetre": [
+       0.161,
+       0.528
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "t": 47.64,
+   "fin": 53.68,
+   "texte_en": "You can also customize the display if you press on the gear icon and you switch to the display.",
+   "texte_en_corrige": "You can also customize the display if you press on the gear icon and you switch to the Display tab.",
+   "ecran": "Volet « Box Plot options » : Data puis Display",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 51.0,
+     "t_clic": 51.3,
+     "cible": "Petit engrenage en haut à droite de la vignette « Box Plot » (≈ (460,544) px ; (0,182 ; 0,505) de la fenêtre) : le curseur main glisse de la vignette (50,7 s) à l'engrenage (51,0 s), clic à 51,3 s.",
+     "note": "Après : volet « < Box Plot options » avec onglets Data (actif) / Display / Axes, X-axis = Category, « Add series breakout », Y-axis = Sum of Price, bouton Done : apparu à 51,4 s. Le curseur repart vers le bas (≈ (1080,415) px à 51,5 s), puis remonte.",
+     "pos_curseur": {
+      "px": [
+       460,
+       544
+      ],
+      "fenetre": [
+       0.182,
+       0.505
+      ]
+     }
+    },
+    {
+     "type": "survol",
+     "t_arrivee": 52.1,
+     "t_clic": 53.6,
+     "cible": "Onglet « Display » (≈ (288,270) px ; (0,072 ; 0,177) de la fenêtre) : main sur l'onglet à 52,1 s, immobile, clic à 53,6 s (contenu « Display » à 53,66 s).",
+     "note": "Marque un temps de ≈ 1,5 s sur l'onglet avant de cliquer. Avant : onglet Data (X-axis/Y-axis). Après : réglages Display.",
+     "pos_curseur": {
+      "px": [
+       288,
+       270
+      ],
+      "fenetre": [
+       0.072,
+       0.177
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "t": 54.12,
+   "fin": 57.14,
+   "texte_en": "You can adjust how the whiskers behave,",
+   "ecran": "Display : Whiskers 1.5×IQR ; Show points Outliers only ; Show mean ON ; Show values OFF ; Goal line OFF",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 53.7,
+     "t_clic": null,
+     "cible": "Onglet Display affiché, curseur main immobile sur l'onglet Display jusqu'à 58,8 s. État des réglages : « Whiskers extend to » = « 1.5 × interquartile range » (coché, bleu) / « Min/Max » ; aucun changement.",
+     "note": "Réglages Display visibles : Whiskers extend to (1.5 × interquartile range | Min/Max), Show points (None | Outliers only [coché] | All points), Show mean [activé], Show values on data points [désactivé], Goal line [désactivé]."
+    }
+   ]
+  },
+  {
+   "t": 57.64,
+   "fin": 60.22,
+   "texte_en": "you can show or hide individual data points,",
+   "ecran": "idem",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 58.9,
+     "t_clic": null,
+     "cible": "Le curseur main descend de l'onglet Display (58,8 s) vers « Whiskers extend to » (59,0–59,2 s, ≈ (260,333) px), puis « Show points » (59,3 s) et le groupe None / Outliers only / All points (59,4–60,25 s, main sur « Outliers only » puis « All points » ≈ (267,523) px).",
+     "note": "Pointage seulement : aucune option modifiée (Outliers only reste coché, Min/Max et All points non choisis, graphique inchangé)."
+    }
+   ]
+  },
+  {
+   "t": 60.68,
+   "fin": 63.56,
+   "texte_en": "you can show the value on data points, and so on.",
+   "texte_en_corrige": "you can show the values on data points, and so on.",
+   "ecran": "Display avec Show values on data points activé ; étiquettes $50.06 / $53.41 / $60.27 / $55.13",
+   "actions": [
+    {
+     "type": "survol",
+     "t_arrivee": 60.85,
+     "t_clic": 61.35,
+     "cible": "Interrupteur « Show values on data points » (à droite de la ligne, ≈ (536,614) px ; (0,230 ; 0,589) de la fenêtre) : main arrivée à 60,85 s (traînée de 60,5 à 60,8 s), clic à 61,35 s.",
+     "note": "Avant : interrupteur gris (désactivé), pas d'étiquettes. Après (61,4 s) : interrupteur bleu activé ; le volet s'allonge avec « Values to display » (Median only [choisi, bleu] | All), « Hide overlapping labels » [désactivé], « Auto formatting » (Compact [choisi] | Full), « Goal line » ; sur le graphique, une étiquette de valeur à droite de chaque boîte : $50.06 (Doohickey), $53.41 (Gadget), $60.27 (Gizmo), $55.13 (Widget) = les médianes.",
+     "pos_curseur": {
+      "px": [
+       536,
+       614
+      ],
+      "fenetre": [
+       0.23,
+       0.589
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "t": 64.02,
+   "fin": 64.52,
+   "texte_en": "And that's it.",
+   "ecran": "idem",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 64.02,
+     "t_clic": null,
+     "cible": "Curseur main immobile sur l'interrupteur « Show values on data points » (de 61,4 à 70,3 s).",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "t": 64.98,
+   "fin": 70.26,
+   "texte_en": "Now you can try it on any question where you have a multiple value per group and see what stand out.",
+   "texte_en_corrige": "Now you can try it on any question where you have multiple values per group and see what stands out.",
+   "ecran": "idem puis carte de fin « Thanks for watching! » à 71 s",
+   "actions": [
+    {
+     "type": "attente",
+     "t_arrivee": 64.98,
+     "t_clic": null,
+     "cible": "Aucune action (image fixe, curseur sur l'interrupteur) jusqu'à 70,3 s ; transition vers la carte de fin : balayage depuis le haut de 70,35 à 71,5 s (voir habillage).",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "zooms": [
+  [
+   18.97,
+   20.25,
+   34.17,
+   35.3,
+   1.481
+  ]
+ ],
+ "centres": [
+  [
+   1638,
+   240
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.932,
+   0.14
+  ]
+ ],
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    18.97,
+    20.25
+   ],
+   "sortie": [
+    34.17,
+    35.3
+   ],
+   "facteur": 1.481,
+   "facteur_note": "SIFT estimateAffinePartial2D, identique sur ~60 mesures à 20 i/s (1,481 ±0,001) ; courbe d'entrée type ease-out : ×1,017 à 19,0 s, ×1,325 à 19,3 s, ×1,456 à 19,7 s, ×1,474 à 20,0 s ; sortie : ×1,447 à 34,3 s, ×1,224 à 34,5 s, ×1,074 à 34,75 s, ×1,023 à 35,0 s, ×1,007 à 35,25 s",
+   "point_fixe_px": [
+    1638,
+    240
+   ],
+   "point_fixe_norm": [
+    0.932,
+    0.14
+   ],
+   "note": "Un seul zoom ×1,481 de 18,97 à 35,3 s, qui survit au changement de page chart → éditeur (26,6 s). Le facteur reste constant ; seul le point fixe bouge (caméra qui suit le curseur). Point fixe p' = s(p-P)+P, P en px du cadre 1920×1078 (au repos : fenêtre [175,122,1570,835]). Pendant les phases éditeur, P est exprimé dans le repos de l'éditeur (fenêtre identique).",
+   "phases": [
+    {
+     "de": 19.0,
+     "a": 25.9,
+     "facteur": 1.481,
+     "point_fixe_px": [
+      1638,
+      240
+     ],
+     "point_fixe_norm": [
+      0.932,
+      0.14
+     ],
+     "page": "chart",
+     "contenu": "coin haut droit de la fenêtre : boîtes Gizmo/Widget, barre Filter/Summarize/Editor"
+    },
+    {
+     "de": 25.9,
+     "a": 26.55,
+     "panoramique": true,
+     "facteur": 1.481,
+     "point_fixe_px": [
+      [
+       1637,
+       239
+      ],
+      [
+       1604,
+       217
+      ],
+      [
+       1558,
+       188
+      ],
+      [
+       1522,
+       165
+      ],
+      [
+       1497,
+       149
+      ],
+      [
+       1466,
+       129
+      ]
+     ],
+     "instants": [
+      25.9,
+      26.0,
+      26.1,
+      26.2,
+      26.3,
+      26.55
+     ],
+     "page": "chart",
+     "contenu": "la caméra suit le curseur vers le bouton Editor (le point fixe monte)"
+    },
+    {
+     "de": 26.65,
+     "a": 26.9,
+     "facteur": 1.481,
+     "point_fixe_px": [
+      1460,
+      125
+     ],
+     "point_fixe_norm": [
+      0.819,
+      0.004
+     ],
+     "page": "éditeur",
+     "contenu": "éditeur de requête, haut droit : bouton Visualization, icône SQL, Save (page changée à 26,6 s)"
+    },
+    {
+     "de": 26.95,
+     "a": 27.1,
+     "flou_mouvement": true,
+     "contenu": "whip-pan horizontal rapide avec flou (SIFT impossible)"
+    },
+    {
+     "de": 27.1,
+     "a": 28.5,
+     "panoramique": true,
+     "facteur": 1.481,
+     "point_fixe_px": [
+      [
+       1070,
+       134
+      ],
+      [
+       795,
+       146
+      ],
+      [
+       584,
+       212
+      ],
+      [
+       451,
+       340
+      ],
+      [
+       412,
+       383
+      ],
+      [
+       396,
+       401
+      ],
+      [
+       389,
+       409
+      ],
+      [
+       387,
+       411
+      ]
+     ],
+     "instants": [
+      27.1,
+      27.25,
+      27.45,
+      27.7,
+      27.9,
+      28.1,
+      28.35,
+      28.5
+     ],
+     "page": "éditeur",
+     "contenu": "pan vers la gauche et le bas, vers le bloc Summarize"
+    },
+    {
+     "de": 28.5,
+     "a": 34.15,
+     "facteur": 1.481,
+     "point_fixe_px": [
+      386,
+      412
+     ],
+     "point_fixe_norm": [
+      0.134,
+      0.347
+     ],
+     "page": "éditeur",
+     "contenu": "bloc Summarize à gauche (Sum of Price [+] par Category, Price [+]), boutons, Visualize hors champ ou bas-gauche"
+    },
+    {
+     "de": 34.17,
+     "a": 35.3,
+     "facteur_de": 1.481,
+     "facteur_a": 1.0,
+     "point_fixe_px": [
+      570,
+      462
+     ],
+     "point_fixe_norm": [
+      0.252,
+      0.407
+     ],
+     "page": "éditeur",
+     "contenu": "sortie : P part de (423,423) à 34,2 s et se stabilise à (570,463) dès 34,4 s"
+    }
+   ]
+  }
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom (faux : fenetre_ref [0,76,1920,872], le fond bleu et la bulle le trompent). Remesuré par SIFT (cv2.SIFT_create + estimateAffinePartial2D, RANSAC 2,5 px, bulle masquée) entre l'image au repos (12 s ou 36 s) et des images à 20 i/s. Précision ±0,05 s sur les instants, ±0,001 sur le facteur, ±3 px sur le point fixe. Le facteur est constant : un seul zoom, avec panoramiques (phases ci-dessus). La bulle face cam n'est pas zoomée mais RÉDUITE pendant le zoom (voir habillage.bulle).",
+ "fenetre_ref": [
+  175,
+  122,
+  1570,
+  835
+ ],
+ "fenetre_note": "Mesurée sur images hors zoom (12, 36, 38, 60 s identiques) : pixels blancs, bord gauche x=175, bord droit x=1744, haut y=122, bas y=956 ; ombre portée sombre sous et autour (≈ 30 px) ; coins arrondis ≈ 20 px. Le bas de la fenêtre est partiellement masqué par la bulle. Rapport 1570/835 = 1,880. La fenêtre ne contient pas la barre de navigation Metabase : en-tête de question (titre + « Sample Database / Products » + boutons) puis contenu.",
+ "fond": "#4d9de2 (RGB 77,157,226), uni, sans dégradé",
+ "echelle_interface": {
+  "methode": "sans 049 (fichier LFS non récupéré) : étiquettes d'axe « $180.00 » = 49 px de large (Lato 12 px ≈ 46 px CSS), bouton Done 42 px de haut (≈ 40 px CSS), « Sample Database / Products » 166 px (≈ 160 px CSS), volet de réglages 414 px de large (≈ 391 px CSS) : échelle image/CSS ≈ 1,06 (même ordre que 049 : 1376/1310 = 1,05)",
+  "scale_image_par_css": 1.06,
+  "incertitude": "±0,05 : le principal doit comparer en --debug la largeur du volet (≈ 391 px CSS) et la largeur de « $180.00 » (≈ 46 px CSS)"
+ },
+ "viewport_propose": {
+  "w": 1480,
+  "h": 787,
+  "dpr": 1.6,
+  "capture_px": [
+   2368,
+   1259
+  ],
+  "xvfb": "2400x1488",
+  "raison": "1570/1,06 = 1481 ; hauteur au même rapport 1,880 que la fenêtre (835/1,06 = 788) ; même échelle que 049 (viewport = largeur fenêtre / 1,05). La fenêtre doit montrer le volet de réglages (≈ 391 px CSS) + le graphique à 4 boîtes avec axe Y de $0 à $180.00 sans défilement ; la bulle masque le bas droit (Widget, « Showing … »)."
+ },
+ "montage_propose": {
+  "sortie": [
+   1920,
+   1078
+  ],
+  "fenetre_largeur": 1570,
+  "fenetre_haut": 122,
+  "fenetre_gauche": 175,
+  "note": "vidéo d'origine 1920×1078 (pas 1080) ; fenêtre décalée vers le bas (122 px en haut, 122 px en bas ≈ centrée) ; fin_original.png rempli à 1920×1080 (2 lignes répétées)"
+ },
+ "fondus": [],
+ "changements_ecran": [
+  26.6,
+  38.6,
+  39.75,
+  51.4,
+  53.66,
+  61.4,
+  70.35
+ ],
+ "changements_ecran_note": "26,6 chart→éditeur ; 38,6 éditeur→graphique (blanc de chargement 38,6, graphique 38,7) ; 39,75 volet des visualisations ; 51,4 volet Box Plot options ; 53,66 onglet Display ; 61,4 Show values on data points activé ; 70,35 début du balayage vers la carte de fin",
+ "etat_initial": "Question « Sum of Price by Category and Price » (Sample Database / Products) DÉJÀ affichée en graphique Box Plot, panneau de réglages de la visualisation ouvert sur l'onglet Data (X-axis = Category, Add series breakout, Y-axis = Sum of Price [pastille verte, …], bouton Done en bas), barre Filter / Summarize / Editor, icônes d'actualisation, d'export (flèche) et d'incorporation, « Save ». En bas : « Visualization » + engrenage (bleu clair), bascule tableau/graphique (graphique actif), « Showing … » masqué par la bulle. Question non enregistrée (« Save »).",
+ "donnees_visibles": {
+  "question": "Sum of Price by Category and Price (Sample Database / Products)",
+  "axe_x": "Category : Doohickey, Gadget, Gizmo, Widget",
+  "axe_y": "Price, graduations $0, $30.00, $60.00, $90.00, $120.00, $150.00, $180.00",
+  "legende_axe": [
+   "Price",
+   "Category"
+  ],
+  "infobulle_Gizmo": {
+   "Upper whisker": "$147.91",
+   "Q3 (75th percentile)": "$81.59",
+   "Median": "$60.27",
+   "Mean": "$61.63",
+   "Q1 (25th percentile)": "$36.96",
+   "Lower whisker": "$15.69"
+  },
+  "boites_lecture_visuelle": {
+   "note": "lecture à l'image (±1 $), échelle 3,47 px/$ ; boîte = Q1 à Q3, trait = médiane, losange = moyenne",
+   "Doohickey": {
+    "upper_whisker": 99,
+    "Q3": 70,
+    "median": 50.06,
+    "mean": 52,
+    "Q1": 34,
+    "lower_whisker": 20
+   },
+   "Gadget": {
+    "upper_whisker": 96,
+    "Q3": 79,
+    "median": 53.41,
+    "mean": 59,
+    "Q1": 41,
+    "lower_whisker": 20,
+    "aberrante": 172
+   },
+   "Gizmo": {
+    "upper_whisker": 147.91,
+    "Q3": 81.59,
+    "median": 60.27,
+    "mean": 61.63,
+    "Q1": 36.96,
+    "lower_whisker": 15.69
+   },
+   "Widget": {
+    "upper_whisker": 102,
+    "Q3": 79,
+    "median": 55.13,
+    "mean": 60,
+    "Q1": 43,
+    "lower_whisker": 23
+   }
+  },
+  "etiquettes_medianes_apres_61_4s": {
+   "Doohickey": "$50.06",
+   "Gadget": "$53.41",
+   "Gizmo": "$60.27",
+   "Widget": "$55.13"
+  },
+  "couleur_boites": "fond vert très clair (#eaf3e0 env.), contour et moustaches vert #8fbf5a env., losange de moyenne vert foncé #5a8a2e env., point aberrant vert #a6cf6e",
+  "reglages_display_avant": {
+   "Whiskers extend to": "1.5 × interquartile range (coché) | Min/Max",
+   "Show points": "None | Outliers only (coché) | All points",
+   "Show mean": "activé",
+   "Show values on data points": "désactivé",
+   "Goal line": "désactivé"
+  },
+  "reglages_display_apres_61_4s": {
+   "Show values on data points": "activé",
+   "Values to display": "Median only (choisi) | All",
+   "Hide overlapping labels": "désactivé",
+   "Auto formatting": "Compact (choisi) | Full",
+   "Goal line": "désactivé",
+   "inchangés": "Whiskers 1.5 × IQR, Outliers only, Show mean activé"
+  },
+  "editeur": "Data = Products (+ 3 icônes filtre / jointure / colonne) ; Summarize : métrique « Sum of Price » (chip vert avec ×, bouton +) par regroupements « Category » et « Price » (chips verts avec ×, bouton +) ; boutons Filter, Summarize, Join data, Sort, Row limit, Custom column ; bouton « Visualize » bleu ; en-tête : bouton « Visualization », icône SQL, « Save »",
+  "selecteur_colonne_Price": "champ « Find… », groupe Products : ID, Title, Category, Vendor, Price (ligne verte sélectionnée, sous-liste « Unbinned » au survol), Rating, Created At"
+ },
+ "habillage": {
+  "bulle": {
+   "description": "bulle face cam (présentateur, cheveux bouclés, barbe, t-shirt blanc, chaise noire derrière), carré aux coins très arrondis, en bas à droite, fixe, non reproduite",
+   "repos": {
+    "x": [
+     1522,
+     1862
+    ],
+    "y": [
+     681,
+     1024
+    ],
+    "taille_px": 340
+   },
+   "pendant_zoom": {
+    "x": [
+     1626,
+     1862
+    ],
+    "y": [
+     783,
+     1024
+    ],
+    "taille_px": 236,
+    "note": "réduite d'un facteur ≈ 0,69 (≈ 1/1,481 : elle suit le zoom en sens inverse), ancrée au coin bas droit ; la réduction accompagne l'entrée 18,97 → 20,25 s et revient à 34,17 → 35,3 s"
+   },
+   "disparait": "balayage de fin à 70,35–70,9 s"
+  },
+  "titre_ou_schema": "aucun (pas de titre incrusté, pas de flèche, pas de surbrillance, pas de sous-titre)",
+  "curseur": "curseur macOS dessiné (flèche noire à bord blanc dans les graphiques ; main à index levé sur boutons, onglets, chips et interrupteurs), avec flou de mouvement sur les déplacements rapides",
+  "carte_fin": {
+   "debut": 70.35,
+   "fin": 78.6,
+   "image": "travail/new-in-metabase-59-boxplot-charts/analyse/fin_original.png",
+   "transition": "un voile clair (#ebf4fb, dégradé doux sur le bord) descend du haut de l'écran sur la fenêtre : 70,40 s bande en haut (≈ 5 %), 70,50 ≈ 15 %, 70,60 ≈ 45 %, 70,70 ≈ 70 %, 70,80 ≈ 100 % (la fenêtre et la bulle disparaissent sous le voile) ; un mince liseré bleu persiste au bord inférieur jusqu'à ≈ 71,5 s",
+   "fond": "#ebf4fb uni (≈ #e5f6ff en bas) avec un paysage au trait très pâle en bas de l'écran (collines, maisons, phare au centre-gauche, pont suspendu à droite, voilier) : traits #beccd9 env. à faible opacité, apparaît en fondu de 71,3 à 71,75 s",
+   "elements": [
+    {
+     "nom": "cercle blanc (emplacement de l'avatar de chaîne)",
+     "position_px": {
+      "x": [
+       284,
+       578
+      ],
+      "y": [
+       391,
+       687
+      ]
+     },
+     "centre": [
+      431,
+      539
+     ],
+     "rayon": 147,
+     "couleur": "#ffffff",
+     "apparition": "fondu ≈ 70,9 → 71,5 s (déjà visible, translucide, à 71,0 s)"
+    },
+    {
+     "nom": "rectangle blanc aux coins arrondis (emplacement d'une vidéo suggérée)",
+     "position_px": {
+      "x": [
+       993,
+       1623
+      ],
+      "y": [
+       354,
+       703
+      ]
+     },
+     "couleur": "#ffffff",
+     "ombre": "très légère",
+     "apparition": "fondu ≈ 70,9 → 71,5 s, en même temps que le cercle"
+    },
+    {
+     "nom": "« Subscribe »",
+     "police": "écriture manuscrite cursive penchée (type Caveat / Kalam), env. 28 px de haut",
+     "position_px": {
+      "x": [
+       336,
+       546
+      ],
+      "y": [
+       755,
+       797
+      ]
+     },
+     "couleur": "#4b8fc9 env. (bleu Metabase, mesure du centre des traits ≈ #458dc8)",
+     "apparition": "tracé lettre par lettre (effet d'écriture) de 70,9 s (« S ») à 71,6 s (mot complet)"
+    },
+    {
+     "nom": "flèche courbe vers le cercle (au-dessus de la fin de « Subscribe »)",
+     "position_px": {
+      "x": [
+       545,
+       590
+      ],
+      "y": [
+       690,
+       740
+      ]
+     },
+     "couleur": "#4f91c9 env.",
+     "apparition": "tracée juste après le mot, de 71,6 à 71,8 s"
+    },
+    {
+     "nom": "« Thanks for watching! »",
+     "police": "sans empattement gras (Lato Bold), env. 56 px de haut, centré au-dessus du rectangle",
+     "position_px": {
+      "x": [
+       1012,
+       1594
+      ],
+      "y": [
+       248,
+       305
+      ]
+     },
+     "couleur": "#0f3f6d (bleu marine)",
+     "apparition": "fondu de 71,15 à 71,7 s"
+    }
+   ],
+   "texte_present": [
+    "Thanks for watching!",
+    "Subscribe"
+   ],
+   "duree_figee": "de ≈ 71,8 à 78,6 s : image statique, aucun mouvement (cercle et rectangle vides, pour les éléments YouTube superposés)",
+   "a_reproduire_en_FR": "« Merci d'avoir regardé ! » + « Abonnez-vous » à l'emplacement exact (cercle et rectangle blancs inchangés) ; voir projets/new-in-metabase-56-reference-already-defined-aggregations/carte_fin.py pour le gabarit"
+  },
+  "images": {
+   "fin": "travail/new-in-metabase-59-boxplot-charts/analyse/fin_original.png (1920×1080, 77 s, 2 lignes de bordure répétées)",
+   "repos": "travail/new-in-metabase-59-boxplot-charts/analyse/repos.png (12 s, fenêtre au repos)"
+  }
+ },
+ "mesure": {
+  "methode": "planches 2 s ; planches 4 i/s de 14 à 78 s (pas de 0,25 s) ; recadrages 10-20 i/s autour de chaque clic ; zooms par SIFT (20 i/s) ; fenêtre par pixels blancs ; fin de vidéo à 10 i/s",
+  "precision": "arrivées ±0,15 s ; clics ±0,15 s (lus sur l'effet à l'écran) ; zooms ±0,05 s ; points fixes ±3 px",
+  "doutes": [
+   "Clic hors du sélecteur de colonne vers 37,4 s : supposé (on voit seulement le popover se fermer curseur ailleurs) ; pourrait être Échap.",
+   "Aucun clic sur la vignette Box Plot (déjà sélectionnée) : le curseur la survole de 40,3 à 50,7 s.",
+   "Aucun réglage Whiskers/Show points n'est modifié : la voix les mentionne, le curseur les pointe (58,9 → 60,3 s).",
+   "Échelle de l'interface estimée sans 049 (LFS vide dans ce dépôt) : ±0,05.",
+   "Valeurs de boîtes autres que Gizmo (infobulle) lues à l'image (±1 $) ; les médianes viennent des étiquettes lisibles à 62 s."
+  ]
+ },
+ "chronologie_curseur": [
+  [
+   0.0,
+   16.4,
+   "immobile au-dessus de la fenêtre, (1086,30)"
+  ],
+  [
+   16.4,
+   17.6,
+   "descend vers la boîte Gizmo"
+  ],
+  [
+   17.6,
+   25.75,
+   "sur la boîte Gizmo (infobulle 18,4 → 25,75)"
+  ],
+  [
+   25.75,
+   26.15,
+   "vers le bouton Editor"
+  ],
+  [
+   26.15,
+   26.55,
+   "sur Editor (survol), clic 26,55"
+  ],
+  [
+   26.8,
+   27.5,
+   "déplacement rapide dans l'éditeur"
+  ],
+  [
+   27.5,
+   34.0,
+   "immobile sur le + de Sum of Price"
+  ],
+  [
+   34.0,
+   35.3,
+   "vers le chip Price"
+  ],
+  [
+   35.3,
+   35.6,
+   "sur Price, clic 35,6"
+  ],
+  [
+   36.25,
+   37.1,
+   "dans le sélecteur, sur la ligne Price"
+  ],
+  [
+   37.1,
+   37.8,
+   "sort vers le bas à gauche"
+  ],
+  [
+   37.8,
+   38.5,
+   "sur Visualize, clic 38,5"
+  ],
+  [
+   38.7,
+   39.5,
+   "vers le bas à gauche du graphique"
+  ],
+  [
+   39.5,
+   39.72,
+   "sur Visualization, clic 39,72"
+  ],
+  [
+   40.3,
+   50.7,
+   "sur la vignette Box Plot"
+  ],
+  [
+   50.7,
+   51.3,
+   "vers l'engrenage, clic 51,3"
+  ],
+  [
+   51.5,
+   52.1,
+   "va-et-vient vers l'onglet Display"
+  ],
+  [
+   52.1,
+   53.6,
+   "sur Display, clic 53,6"
+  ],
+  [
+   53.6,
+   58.8,
+   "immobile sur Display"
+  ],
+  [
+   58.9,
+   60.3,
+   "pointe Whiskers, Show points (None / Outliers only / All points)"
+  ],
+  [
+   60.5,
+   60.85,
+   "vers l'interrupteur Show values"
+  ],
+  [
+   60.85,
+   61.35,
+   "sur l'interrupteur, clic 61,35"
+  ],
+  [
+   61.4,
+   70.3,
+   "immobile sur l'interrupteur"
+  ]
+ ]
+}

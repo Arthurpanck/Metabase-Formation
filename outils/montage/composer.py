@@ -16,6 +16,8 @@
   Une image PNG avec transparence se pose par-dessus la vidéo (légende, flèche, ellipse) ; plusieurs cartes peuvent se superposer.
   "revelation": "gauche_droite" (PNG transparent) : pendant fondu_entree, le contenu apparaît de gauche à droite (titre
   manuscrit « écrit » des cartes de section, vidéo 040) au lieu d'un fondu.
+  "revelation": "haut_bas" (avec "bord": px, défaut 80) : pendant fondu_entree, la carte recouvre l'image du haut vers le bas
+  (voile qui descend, bord adouci, easing ; carte de fin de 052) ; PNG opaque ou transparent.
 - Titres de section (optionnel) : montage.titres = [[debut, fin, "texte"(, {style})], ...] dessinés sur le fond, au-dessus de la fenêtre
   (sous la fenêtre quand elle est zoomée) ; style dans montage.titres_style {police, taille, couleur "#RRGGBB", y_centre, fondu}.
   Un 4ᵉ élément facultatif surcharge ce style pour un titre : {police, taille, couleur, y_centre, x (bord gauche, sinon centré),
@@ -306,7 +308,8 @@ def logo_points(dr, x, y, pas=20, r=7, motif=None):
 
 
 # ---------- écran de fin (optionnel) : montage.fin_logo = {"debut": t, "fondu": 0.8, "pas": 30, "rayon": 10,
-#   "fond": "#RRGGBB", "motif": ["..o..", ...] (voir logo_points), "logo_retard": s, "logo_fondu": s, "noir": t}
+#   "fond": "#RRGGBB", "motif": ["..o..", ...] (voir logo_points), "logo_retard": s, "logo_fondu": s, "noir": t,
+#   "animation": "assemblage", "anim_duree": s}  (animation : voir logo_anime)
 # "noir" : instant de la coupe au noir des dernières images (vidéo 050), posée par-dessus le logo
 # logo de points centré sur le fond, après le fondu de fin de la fenêtre (montage.fondu_fin) ; avec logo_retard, l'image
 # passe d'abord au fond uni, puis le logo apparaît en fondu (logo_fondu, défaut 0,4 s) logo_retard s après « debut »
@@ -321,6 +324,45 @@ if FIN:
     nl, nc = (len(mot_), max(len(l) for l in mot_)) if mot_ else (6, 5)
     logo_points(ImageDraw.Draw(im), W // 2 - int((nc - 1) / 2 * pas_), H // 2 - int((nl - 1) / 2 * pas_), pas_, ray_, mot_)
     FIN_IMG = np.asarray(im, np.float32)[..., ::-1].copy()
+    FIN_GRILLE = (nl, nc, mot_ or ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."], bool(mot_))
+
+
+# fin_logo.animation = "assemblage" (vidéos « Metabase tutorial », 051) : le logo s'assemble au lieu d'apparaître en fondu,
+# sur fin_logo.anim_duree s (défaut 0,8) à partir de debut (+ logo_retard) : tous les points naissent minuscules, pâles et
+# écartés (×1,5), grossissent et se resserrent ; les points pleins foncent ensuite, colonnes du bord d'abord.
+# Dessin suréchantillonné ×4 (bords lisses).
+def _lisse(u):
+    u = min(1.0, max(0.0, u)); return 1 - (1 - u) ** 3
+
+
+def logo_anime(u):
+    from PIL import Image, ImageDraw
+    nl, nc, mot, strict = FIN_GRILLE
+    pas, r, K = pas_, ray_, 4
+    cote = int(max(nl, nc) * pas * 1.6 + 4 * r)
+    x0, y0 = W // 2 - cote // 2, H // 2 - cote // 2
+    zone = FIN_FOND[y0:y0 + cote, x0:x0 + cote][..., ::-1].astype(np.uint8)
+    im = Image.fromarray(np.ascontiguousarray(zone)).resize((cote * K, cote * K))
+    dr = ImageDraw.Draw(im)
+    fond = np.array(zone[0, 0], np.float32)
+    e = 1.5 - 0.5 * min(1.0, u / 0.78) ** 2                            # resserrement lent puis rapide (×1,3 à 45 %)
+    g = _lisse(u / 0.6)                                                # taille et opacité
+    pale, fonce = np.array((190, 215, 240), np.float32), np.array((80, 158, 227), np.float32)
+    for i, ligne in enumerate(mot):
+        for j, ch in enumerate(ligne):
+            if ch == '.':
+                continue
+            plein = ch == 'x' or (not strict and ch == 'o' and (i + j) % 2 == 0)
+            f = _lisse((u - 0.25 - 0.3 * min(j, nc - 1 - j) / max(1, (nc - 1) / 2)) / 0.35) if plein else 0.0   # bords d'abord
+            col = pale + (fonce - pale) * f
+            col = tuple(int(c) for c in fond + (col - fond) * min(1.0, 0.25 + g))
+            cx = cote / 2 + (j - (nc - 1) / 2) * pas * e
+            cy = cote / 2 + (i - (nl - 1) / 2) * pas * e
+            rr = r * (0.25 + 0.75 * g)
+            dr.ellipse(((cx - rr) * K, (cy - rr) * K, (cx + rr) * K, (cy + rr) * K), fill=col)
+    out = FIN_FOND.copy()
+    out[y0:y0 + cote, x0:x0 + cote] = np.asarray(im.resize((cote, cote), Image.LANCZOS), np.float32)[..., ::-1]
+    return out
 INTRO = mt.get('intro')
 INTRO_GEL = None
 if INTRO:
@@ -508,7 +550,11 @@ for c in mt.get('cartes', []):
     if c.get('revelation') == 'gauche_droite' and al is not None:   # texte « écrit » de gauche à droite pendant fondu_entree
         cols = np.where(al[..., 0].max(axis=0) > 0.02)[0]
         if len(cols):
-            rev = (float(cols.min()), float(cols.max()))
+            rev = ('gd', float(cols.min()), float(cols.max()))
+    elif c.get('revelation') == 'haut_bas':   # voile qui descend du haut de l'image pendant fondu_entree (bord adouci, avec easing)
+        if al is None:
+            al = np.ones((H, W, 1), np.float32)
+        rev = ('hb', 0.0, float(H), float(c.get('bord', 80)))
     CARTES.append((float(c.get('debut', 0)), float(c['fin']), float(c.get('fondu', 0)), float(c.get('fondu_entree', 0)),
                    np.ascontiguousarray(im[..., :3]), al, rev))
 
@@ -520,8 +566,15 @@ def carte(out, tau):
             k = 1.0
             if tau < deb and fi > 0: k = (tau - (deb - fi)) / fi
             if tau > fin and fo > 0: k = 1 - (tau - fin) / fo
+            if rev is not None and tau < deb and rev[0] == 'hb':   # révélation haut → bas (bord adouci de rev[3] px)
+                b = rev[3]
+                y = ease(min(1.0, max(0.0, k))) * (rev[2] + b)
+                m = np.clip((y - np.arange(H, dtype=np.float32)) / b, 0, 1)[:, None, None]
+                a = al * m
+                out = (out.astype(np.float32) * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
+                continue
             if rev is not None and tau < deb:   # révélation : masque qui avance de gauche à droite (bord adouci de 40 px)
-                x = rev[0] + min(1.0, max(0.0, k)) * (rev[1] - rev[0] + 40)
+                x = rev[1] + min(1.0, max(0.0, k)) * (rev[2] - rev[1] + 40)
                 m = np.clip((x - np.arange(W, dtype=np.float32)) / 40.0, 0, 1)[None, :, None]
                 a = al * m
                 out = (out.astype(np.float32) * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
@@ -542,7 +595,10 @@ def compose(frame, tau):
     if FIN and tau >= FIN['debut']:
         k = min(1.0, (tau - FIN['debut']) / FIN.get('fondu', 0.8)) if FIN.get('fondu', 0.8) > 0 else 1.0
         fin = FIN_IMG
-        if FIN.get('logo_retard') is not None:   # fond uni d'abord, logo ensuite
+        if FIN.get('animation') == 'assemblage':   # le logo s'assemble (logo_anime)
+            u = (tau - FIN['debut'] - (FIN.get('logo_retard') or 0)) / max(1e-3, FIN.get('anim_duree', 0.8))
+            fin = FIN_FOND if u <= 0 else (FIN_IMG if u >= 1 else logo_anime(u))
+        elif FIN.get('logo_retard') is not None:   # fond uni d'abord, logo ensuite
             u = (tau - FIN['debut'] - FIN['logo_retard']) / max(1e-3, FIN.get('logo_fondu', 0.4))
             u = min(1.0, max(0.0, u))
             fin = FIN_FOND * (1 - u) + FIN_IMG * u
