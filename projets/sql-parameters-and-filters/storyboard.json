@@ -1,0 +1,452 @@
+{
+ "source": "videos_en/042_Avance_SQL_parameters_and_filters_Metabase_tutorial.mp4",
+ "duree": 434.4,
+ "phrases": [
+  {
+   "t": 0.66,
+   "fin": 12.14,
+   "texte_en": "Whenever you want to connect your SQL questions to a dashboard filter or just give people the option of filtering the results of a SQL question without going into the code, you can add SQL variables to your query."
+  },
+  {
+   "t": 12.94,
+   "fin": 18.54,
+   "texte_en": "There are two types of SQL variables in MetaBase, field filters and basic SQL parameters."
+  },
+  {
+   "t": 19.64,
+   "fin": 25.88,
+   "texte_en": "The idea is that if you want to add a filter on an actual database column, you should just use the field filter."
+  },
+  {
+   "t": 25.88,
+   "fin": 29.7,
+   "texte_en": "Check out the in-depth tutorial on field filters if you're not familiar with them."
+  },
+  {
+   "t": 30.38,
+   "fin": 42.2,
+   "texte_en": "But in rare cases, when you can't map a filter to an actual database column like when you're filtering a result of a CTE or a union, you can use basic parameters instead, but with some loss in functionality."
+  },
+  {
+   "t": 42.98,
+   "fin": 44.76,
+   "texte_en": "And that's what this tutorial is about."
+  },
+  {
+   "t": 46.14,
+   "fin": 48.64,
+   "texte_en": "Every freighter on why it's needed."
+  },
+  {
+   "t": 49.26,
+   "fin": 55.06,
+   "texte_en": "MetaBase, currently at least, doesn't parse your SQL queries, it just sends them on their way to your database."
+  },
+  {
+   "t": 55.06,
+   "fin": 67.56,
+   "texte_en": "So MetaBase doesn't know that you're, say, working with the accounts table and selecting plan and computing account, so it can't automatically add a filter, like it does with questions built with a query builder."
+  },
+  {
+   "t": 68.88,
+   "fin": 75.94,
+   "texte_en": "Basic SQL parameters insert a placeholder into your query that is replaced by a specific value passed through the filter widget."
+  },
+  {
+   "t": 76.76,
+   "fin": 77.62,
+   "texte_en": "Let's see how this works."
+  },
+  {
+   "t": 78.28,
+   "fin": 81.42,
+   "texte_en": "Here's a query just outputting the accounts table."
+  },
+  {
+   "t": 82.16,
+   "fin": 90.32,
+   "texte_en": "I'm going to add a where clause and type plan equals, then double curly brackets, name of the plans, a plan per am."
+  },
+  {
+   "t": 91.4,
+   "fin": 96.5,
+   "texte_en": "And you see a filter widget appeared on top and a variable sidebar open on the right."
+  },
+  {
+   "t": 97.34,
+   "fin": 107.64,
+   "texte_en": "There are four types of variables, text, data, number, are the data types for basic parameters, and field filter is the one where you connect a column and let MetaBase do its magic."
+  },
+  {
+   "t": 108.66,
+   "fin": 120.1,
+   "texte_en": "And yes, before you ask, my specific example in the real world would actually be better served by a field filter, because I do have a field, a database column, plan that I'm filtering on."
+  },
+  {
+   "t": 120.52,
+   "fin": 122.28,
+   "texte_en": "But I'm keeping this simple for illustration."
+  },
+  {
+   "t": 124.32,
+   "fin": 133.46,
+   "texte_en": "So selecting text, date, or number determines what the filter widget looks like and what kind of dashboard filters you'll be able to connect this question to."
+  },
+  {
+   "t": 133.66,
+   "fin": 135.8,
+   "texte_en": "Check out the dashboard filter tutorial for more."
+  },
+  {
+   "t": 137.26,
+   "fin": 140.88,
+   "texte_en": "I'm going to select text because the plan names are strings."
+  },
+  {
+   "t": 142.16,
+   "fin": 147.26,
+   "texte_en": "So I now can type basic and run the query and get my data filtered."
+  },
+  {
+   "t": 148.06,
+   "fin": 164.7,
+   "texte_en": "So I just have a plain input box for values, but if you don't want your users to remember which values they can input, you can change the widget type to say drop down and list the possible values like basic, pro, and business."
+  },
+  {
+   "t": 167.98,
+   "fin": 172.78,
+   "texte_en": "So now I get a drop down widget and don't forget to run the query after picking a filter."
+  },
+  {
+   "t": 174.68,
+   "fin": 179.84,
+   "texte_en": "If I don't put anything into this widget and try to run the query, I get an error."
+  },
+  {
+   "t": 180.74,
+   "fin": 184.9,
+   "texte_en": "And here is the most important point to remember with these basic parameters."
+  },
+  {
+   "t": 185.34,
+   "fin": 188.48,
+   "texte_en": "All they do is substitute a value."
+  },
+  {
+   "t": 189.06,
+   "fin": 195.7,
+   "texte_en": "So when I typed basic, MetaBase took this string and substituted basic into this placeholder."
+  },
+  {
+   "t": 196.44,
+   "fin": 202.64,
+   "texte_en": "But if I don't have a value, then the query is effectively plans equal nothing, which is invalid SQL."
+  },
+  {
+   "t": 204.18,
+   "fin": 206.14,
+   "texte_en": "So there are two ways around this."
+  },
+  {
+   "t": 206.88,
+   "fin": 209.54,
+   "texte_en": "Always require a value or make filters optional."
+  },
+  {
+   "t": 210.3,
+   "fin": 211.56,
+   "texte_en": "First, requiring a value."
+  },
+  {
+   "t": 212.14,
+   "fin": 214.24,
+   "texte_en": "I can set this in variable settings."
+  },
+  {
+   "t": 215.5,
+   "fin": 219.36,
+   "texte_en": "Once I select always require a value, I will also need to select the default value."
+  },
+  {
+   "t": 220.82,
+   "fin": 223.64,
+   "texte_en": "Now I can't remove a value from a widget."
+  },
+  {
+   "t": 223.7,
+   "fin": 224.7,
+   "texte_en": "There will always be something."
+  },
+  {
+   "t": 226.22,
+   "fin": 230.84,
+   "texte_en": "Or I can go in the opposite direction and make the filter entirely optional."
+  },
+  {
+   "t": 232.24,
+   "fin": 235.98,
+   "texte_en": "First, I'm going to go to variable settings and then check require a value."
+  },
+  {
+   "t": 236.62,
+   "fin": 241.24,
+   "texte_en": "But there's still a problem of substituting empty value into the query and getting invalid SQL."
+  },
+  {
+   "t": 242.04,
+   "fin": 244.02,
+   "texte_en": "But MetaBase gives you a special syntax for this."
+  },
+  {
+   "t": 244.48,
+   "fin": 249.42,
+   "texte_en": "So I surround the entire where clause with double square brackets."
+  },
+  {
+   "t": 250.84,
+   "fin": 254.2,
+   "texte_en": "Now I can remove basic and the query still works."
+  },
+  {
+   "t": 254.98,
+   "fin": 262.52,
+   "texte_en": "The key point to understand is that MetaBase will only remove what's in the square brackets when the filter in the brackets is empty."
+  },
+  {
+   "t": 263.5,
+   "fin": 268.04,
+   "texte_en": "What remains when the brackets are removed must be valid SQL."
+  },
+  {
+   "t": 269.2,
+   "fin": 282.76,
+   "texte_en": "If I just put the brackets around the filter itself, it won't work because MetaBase only removes this part and the remainder is not valid SQL."
+  },
+  {
+   "t": 283.62,
+   "fin": 289.64,
+   "texte_en": "So I put in brackets everything that shouldn't run when there is no plan passed into the filter."
+  },
+  {
+   "t": 290.18,
+   "fin": 293.22,
+   "texte_en": "Now let's say I want to add another filter, a date filter."
+  },
+  {
+   "t": 293.66,
+   "fin": 300.26,
+   "texte_en": "I can write and create it at equals new filter, set the filter to date."
+  },
+  {
+   "t": 300.94,
+   "fin": 305.26,
+   "texte_en": "Let me require it with a default date of November 3rd."
+  },
+  {
+   "t": 308.38,
+   "fin": 315.88,
+   "texte_en": "First, I now have to put the optionality brackets around the first condition and the word end."
+  },
+  {
+   "t": 316.62,
+   "fin": 326.76,
+   "texte_en": "That's because the where clause should still be in the query when there is no value in the plan filter because I have another filter for the date."
+  },
+  {
+   "t": 327.4,
+   "fin": 333.46,
+   "texte_en": "But even then, I select a value, I run my date filter and I get nothing."
+  },
+  {
+   "t": 334.8,
+   "fin": 335.36,
+   "texte_en": "Why is that?"
+  },
+  {
+   "t": 336.58,
+   "fin": 337.62,
+   "texte_en": "Still the same reason."
+  },
+  {
+   "t": 337.94,
+   "fin": 339.8,
+   "texte_en": "It just substitutes values."
+  },
+  {
+   "t": 340.9,
+   "fin": 342.18,
+   "texte_en": "The value is a date."
+  },
+  {
+   "t": 342.66,
+   "fin": 345.28,
+   "texte_en": "The values in a table are timestamps."
+  },
+  {
+   "t": 345.68,
+   "fin": 347.42,
+   "texte_en": "So of course there is no strict equality."
+  },
+  {
+   "t": 348.18,
+   "fin": 359.32,
+   "texte_en": "If I just want to select records for a specific date, I can cast the created at field to a date and compare that to the date passed in the filter."
+  },
+  {
+   "t": 360.82,
+   "fin": 361.8,
+   "texte_en": "There you go."
+  },
+  {
+   "t": 362.16,
+   "fin": 363.84,
+   "texte_en": "All the records on that date."
+  },
+  {
+   "t": 364.66,
+   "fin": 373.2,
+   "texte_en": "Note how I used a specific date for a default, not a dynamic say whatever day is today."
+  },
+  {
+   "t": 374.12,
+   "fin": 378.62,
+   "texte_en": "There is a way to pass today's date as default for date filters."
+  },
+  {
+   "t": 379.4,
+   "fin": 381.9,
+   "texte_en": "But check out our docs to learn more about that."
+  },
+  {
+   "t": 382.76,
+   "fin": 383.82,
+   "texte_en": "But we'll stop here."
+  },
+  {
+   "t": 384.68,
+   "fin": 385.4,
+   "texte_en": "And let's summarize."
+  },
+  {
+   "t": 387.06,
+   "fin": 393.08,
+   "texte_en": "Basic SQL variables can be used in queries whenever you can't map a filter to a real database column."
+  },
+  {
+   "t": 394.16,
+   "fin": 400.84,
+   "texte_en": "To add a parameter, add it in double curly brackets into the query and select text, date or number type."
+  },
+  {
+   "t": 401.6,
+   "fin": 408.48,
+   "texte_en": "SQL parameters work by plain query substitution, just replacing the placeholder with filter values."
+  },
+  {
+   "t": 409.56,
+   "fin": 417.84,
+   "texte_en": "You can set the filters required in settings and you can set filter to optional by using special syntax surrounding your filter with double square brackets."
+  },
+  {
+   "t": 418.62,
+   "fin": 425.44,
+   "texte_en": "Keep in mind that SQL has to be valid both when the parameter is substituted and when the entire clause in square brackets is removed."
+  },
+  {
+   "t": 426.28,
+   "fin": 432.02,
+   "texte_en": "Check out our docs and tutorials in the description for more information and thanks for watching."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  1.2,
+  2.0,
+  4.6,
+  5.2,
+  10.2,
+  12.0,
+  12.8,
+  14.0,
+  19.0,
+  19.6,
+  22.4,
+  23.0,
+  24.4,
+  25.2,
+  28.0,
+  28.6,
+  29.8,
+  33.8,
+  34.8,
+  35.4,
+  36.6,
+  38.6,
+  41.0,
+  43.0,
+  43.6,
+  45.6,
+  46.8,
+  48.0,
+  48.6,
+  49.2,
+  68.6,
+  76.4,
+  77.2,
+  82.4,
+  91.4,
+  100.6,
+  106.8,
+  116.0,
+  121.8,
+  159.4,
+  167.0,
+  358.0,
+  380.4,
+  384.0,
+  384.6,
+  385.6,
+  386.6,
+  387.4,
+  388.0,
+  389.2,
+  390.2,
+  392.4,
+  393.6,
+  394.4,
+  395.6,
+  397.2,
+  399.0,
+  401.0,
+  401.6,
+  402.4,
+  403.4,
+  406.6,
+  409.2,
+  410.6,
+  412.2,
+  413.8,
+  415.8,
+  416.6,
+  418.2,
+  418.8,
+  419.6,
+  421.0,
+  421.6,
+  422.6,
+  425.0,
+  426.4,
+  429.4,
+  430.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
