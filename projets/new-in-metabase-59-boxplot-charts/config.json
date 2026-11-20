@@ -38,13 +38,13 @@
      ],
      [
       26.4,
-      26.9,
+      26.95,
       "auto",
       null,
       1.481
      ],
      [
-      28.5,
+      27.45,
       34.15,
       390,
       279,
@@ -61,10 +61,10 @@
   "cartes": [
    {
     "image": "fin_uni.png",
-    "debut": 70.8,
+    "debut": 70.95,
     "fin": 71.8,
     "fondu": 0,
-    "fondu_entree": 0.45,
+    "fondu_entree": 0.6,
     "revelation": "haut_bas",
     "bord": 90
    },
@@ -91,7 +91,8 @@
    }
   ],
   "_cartes": "carte de fin de l'original refaite en français (carte_fin.py), même animation : voile clair qui descend du haut (70,35-70,8), paysage au trait en fondu (71,3-71,75), disque et rectangle en fondu (70,9-71,5), titre « Merci de votre attention ! » en fondu (71,15-71,7) ; sans « Subscribe » ni sa flèche ; disque = logo de points, rectangle = image réelle de la démo FR",
-  "zoom_auto_marge": 60
+  "zoom_auto_marge": 60,
+  "zoom_courbe": "sortie"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

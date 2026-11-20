@@ -47,15 +47,20 @@ module.exports = (M) => {
       await sleep(800);
       M.recaler(0); anchor(0); await shot('depart');
 
-      // 16,4 → 17,6 : le curseur descend dans la boîte Gizmo, centre à 17,9 ; infobulle ≈ 18,4
+      // 16,4 → 17,6 : le curseur descend tout près de la boîte Gizmo ; infobulle de l'original à 18,55.
+      // La 0.65 affiche l'infobulle dès que le curseur touche la boîte ou sa moustache (QA : 1,25 s trop tôt) :
+      // approche à gauche de la boîte, hors de la moustache, puis entrée à 18,45.
       const g = await pointBoite('Gizmo', '$60.00');
-      await hoverAt(17.6, null, { xy: { x: g.x + 4, y: g.y - 60 }, dur: 1.2 });
-      await hoverAt(17.9, null, { xy: { x: g.x, y: g.y - 20 }, dur: 0.3 });
+      await hoverAt(17.6, null, { xy: { x: g.x - 62, y: g.y - 55 }, dur: 1.2 });
+      await hoverAt(17.95, null, { xy: { x: g.x - 52, y: g.y - 30 }, dur: 0.35 });
+      await hoverAt(18.45, null, { xy: { x: g.x, y: g.y - 20 }, dur: 0.3 });
       await page.mouse.move(g.x + 2, g.y - 19, { steps: 2 });
       await tip().waitFor({ timeout: 5000 }).catch(() => log('infobulle absente'));
-      anchor(18.4); await shot('infobulle');
+      anchor(18.55); await shot('infobulle');
 
-      // 25,75 → 26,15 : vers « Éditeur », clic 26,55
+      // 25,6 → 25,75 : le curseur sort de la boîte par la gauche (l'infobulle s'éteint à 25,7 comme l'original),
+      // puis file vers « Éditeur » (26,15), clic 26,55
+      await hoverAt(25.75, null, { xy: { x: g.x - 48, y: g.y - 40 }, dur: 0.15 });
       const editeur = page.getByRole('button', { name: /Éditeur$/ });
       await hoverAt(26.15, editeur, { dur: 0.4 });
       await clickAt(26.55, editeur, { dur: 0.1 });
