@@ -91,12 +91,14 @@ module.exports = (M) => {
     async demo() {
       const page = P();
       await sankeyPret('Accueil');
-      await moveTo(vid(1650, 140).x, vid(1650, 140).y, 0.05); await curseur(false);   // pas de curseur avant 5,1 s
+      // pas de curseur avant 5,1 s ; garé dans une zone vide (pas sur Metabot, QA), surbrillance ECharts relâchée
+      await moveTo(vid(1075, 180).x, vid(1075, 180).y, 0.05); await curseur(false);
+      await P().mouse.move(vid(1075, 180).x + 3, vid(1075, 180).y + 2);
       await sleep(800);
       M.recaler(0); anchor(0); await shot('depart');
 
       // ---------- 0-12,4 : « Parcours utilisateur »
-      await at(5.05); await curseur(true);
+      await at(5.05); await moveTo(vid(1300, 150).x, vid(1300, 150).y, 0.05); await curseur(true);
       await hoverAt(5.75, null, { xy: vid(1075, 180), dur: 0.7 });
       await surv(6.0, 'Accueil', 'Catégorie', 0.25);
       await surv(6.5, 'Catégorie', null, 0.3);
@@ -118,8 +120,8 @@ module.exports = (M) => {
       await shot('retour_parcours');
       await hoverAt(19.0, null, { xy: vid(1075, 180), dur: 0.5 });
       await surv(19.5, 'Produit', 'Panier', 0.45);
-      await surv(22.25, 'Connexion', 'Panier', 0.35);
-      await hoverAt(23.4, bascule('donnees'), { dur: 0.6 });
+      await surv(22.25, 'Connexion', 'Panier', 0.2);
+      await hoverAt(22.9, bascule('donnees'), { dur: 0.5 });   // déjà sur la bascule à 22,9 dans l'image de l'original (QA)
       await clickAt(23.75, bascule('donnees'), { dur: 0.1 });
       await cellule('Accueil', 0).waitFor(); anchor(24.0); await shot('tableau_parcours');
       await hoverAt(25.9, cellule('Produit', 2), { dur: 1.0 });        // dernière ligne : Produit | Panier | 80
@@ -230,7 +232,9 @@ module.exports = (M) => {
       await clickAt(128.9, style, { dur: 0.3 });
       await shot('styles');
       // la liste se ferme à 130,5 sans choix (Échap fermerait toute la fenêtre de formatage)
-      await clickAt(130.5, page.getByRole('dialog').filter({ visible: true }).last().getByText('Style', { exact: true }), { dur: 0.35 });
+      // clic dans une zone vide de la fenêtre (le libellé « Style » redonnait le focus au champ, QA)
+      const fen = await page.getByRole('dialog').filter({ visible: true }).last().boundingBox();
+      await clickAt(130.5, null, { xy: { x: fen.x + fen.width - 22, y: fen.y + 12 }, dur: 0.35 });
       const prefixe = page.getByRole('textbox', { name: 'Ajouter un préfixe' });
       const suffixe = page.getByRole('textbox', { name: 'Ajouter un suffixe' });
       await hoverAt(131.2, prefixe, { dur: 0.5 });
@@ -253,7 +257,7 @@ module.exports = (M) => {
       await surv(153.9, '/accueil', '/categorie', 0.3);
       await surv(154.3, '/recherche', '/produit', 0.3);
       await surv(155.1, '/accueil', null, 0.4);
-      await hoverAt(155.9, null, { xy: vid(1100, 260), dur: 0.5 });
+      await hoverAt(155.9, null, { xy: { x: 909, y: 96 }, dur: 0.5 });   // repos au-dessus du graphique, dans l'en-tête (le Sankey FR commence plus haut)
       const couleur = (n) => page.getByTestId('chartsettings-sidebar').getByText(n, { exact: true }).last();
       await hoverAt(157.7, couleur('Cible'), { dur: 0.7 });
       await clickAt(158.2, couleur('Cible'), { dur: 0.1 });
@@ -270,16 +274,19 @@ module.exports = (M) => {
       await surv(173.0, '/connexion', '/panier', 0.6);
       await surv(174.0, '/panier', '/aide', 0.4);
       await surv(175.0, '/aide', null, 0.4);
-      await hoverAt(176.8, null, { xy: vid(1500, 880), dur: 0.8 });
+      await hoverAt(176.8, null, { xy: { x: 1472, y: 948 }, dur: 1.2 });
       const aligner = page.getByTestId('chartsettings-sidebar').getByRole('textbox').first();
-      await hoverAt(178.5, aligner, { dur: 1.2 });
+      await hoverAt(177.6, null, { xy: { x: 380, y: 948 }, dur: 0.4 });  // le long du pied de fenêtre, puis la barre latérale
+      await hoverAt(178.0, null, { xy: { x: 200, y: 700 }, dur: 0.4 });  // (pas d'infobulle sur le trajet, QA)
+      await hoverAt(178.5, aligner, { dur: 0.45 });
       await clickAt(195.9, aligner, { dur: 0.2 });
       await shot('liste_aligner');
       const option = (n) => page.getByRole('option', { name: n, exact: true });
       await hoverAt(196.6, option('Droite'), { dur: 0.3 });
       await clickAt(197.1, option('Droite'), { dur: 0.1 });
       anchor(197.3); await shot('droite');
-      await surv(198.7, '/connexion', null, 0.7);
+      await hoverAt(198.2, null, { xy: vid(560, 940), dur: 0.5 });        // passage sous le graphique (QA)
+      await surv(198.7, '/connexion', null, 0.5);
       await surv(199.9, '/panier', null, 0.5);
       await clickAt(201.3, aligner, { dur: 0.4 });
       await hoverAt(202.2, option('Justifier'), { dur: 0.3 });

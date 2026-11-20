@@ -342,7 +342,7 @@ def logo_anime(u):
     im = Image.fromarray(np.ascontiguousarray(zone)).resize((cote * K, cote * K))
     dr = ImageDraw.Draw(im)
     fond = np.array(zone[0, 0], np.float32)
-    e = 1.5 - 0.5 * _lisse(u)                                          # resserrement
+    e = 1.5 - 0.5 * min(1.0, u / 0.78) ** 2                            # resserrement lent puis rapide (×1,3 à 45 %)
     g = _lisse(u / 0.6)                                                # taille et opacité
     pale, fonce = np.array((190, 215, 240), np.float32), np.array((80, 158, 227), np.float32)
     for i, ligne in enumerate(mot):
