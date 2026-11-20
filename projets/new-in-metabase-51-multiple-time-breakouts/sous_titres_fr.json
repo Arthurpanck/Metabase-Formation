@@ -1,0 +1,100 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Calé sur les phrases de storyboard.json ; même texte que script_fr.json. Contrôle seulement : non incrusté (doublage sans sous-titres).",
+ "sous_titres": [
+  [
+   0.88,
+   3.9,
+   "Désormais, découpez vos graphiques"
+  ],
+  [
+   3.9,
+   7.3,
+   "selon plusieurs regroupements\\Nd’une même colonne de date."
+  ],
+  [
+   7.76,
+   10.6,
+   "Ce « Graphique annuel » :\\Nune métrique par année,"
+  ],
+  [
+   10.6,
+   13.2,
+   "et chaque année, par mois."
+  ],
+  [
+   13.4,
+   15.0,
+   "Metabase sait le faire."
+  ],
+  [
+   15.12,
+   18.3,
+   "Je crée une nouvelle question,\\Nj’ajoute une métrique,"
+  ],
+  [
+   18.3,
+   21.6,
+   "un regroupement par « Année »"
+  ],
+  [
+   21.6,
+   24.6,
+   "et, c’est nouveau,\\Npar « Mois de l’année »."
+  ],
+  [
+   24.84,
+   28.4,
+   "Un clic sur « Visualiser »,\\Npuis « Barres »."
+  ],
+  [
+   28.72,
+   31.8,
+   "Et voilà : chaque année,\\Nmois par mois !"
+  ],
+  [
+   32.02,
+   35.2,
+   "Autre idée : comment varie\\Nl’activité du site"
+  ],
+  [
+   35.2,
+   38.3,
+   "selon l’heure\\Net le jour de la semaine ?"
+  ],
+  [
+   38.44,
+   41.3,
+   "Je prends « Nombre de lignes »,\\Npar « Jour de la semaine »,"
+  ],
+  [
+   41.3,
+   44.4,
+   "puis par « Heure de la journée »."
+  ],
+  [
+   46.18,
+   48.8,
+   "Passons en\\N« Tableau croisé dynamique »,"
+  ],
+  [
+   48.8,
+   51.8,
+   "avec une\\N« Mise en forme conditionnelle »."
+  ],
+  [
+   52.02,
+   55.6,
+   "Et voilà : une carte de chaleur,\\Nheure par heure."
+  ],
+  [
+   55.92,
+   57.2,
+   "Que de possibilités !"
+  ],
+  [
+   57.2,
+   58.86,
+   "À vous de jouer !"
+  ]
+ ]
+}

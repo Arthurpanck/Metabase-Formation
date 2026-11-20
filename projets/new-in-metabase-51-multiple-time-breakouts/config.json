@@ -1,0 +1,80 @@
+{
+  "titre": "New in Metabase 51: Multiple time breakouts",
+  "source": "videos_en/072_Hors_glossaire_New_in_Metabase_51_Multiple_time_breakouts.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1600,
+    "h": 900
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/question/42",
+  "montage": {
+    "duree": 58.86,
+    "fenetre_largeur": 1500,
+    "fenetre_haut": 118,
+    "zooms": [],
+    "fond": "#F0F4FC",
+    "ecart_ancres_min": 0.02,
+    "fondu_debut": [
+      5.95,
+      6.5
+    ],
+    "cartes": [
+      {
+        "image": "cartes/intro_fond.png",
+        "debut": 0,
+        "fin": 5.95,
+        "fondu": 0.55,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/intro_titre.png",
+        "debut": 0.7,
+        "fin": 5.95,
+        "fondu": 0.55,
+        "fondu_entree": 0.5
+      },
+      {
+        "image": "cartes/intro_col.png",
+        "debut": 2.8,
+        "fin": 5.95,
+        "fondu": 0.55,
+        "fondu_entree": 0.4
+      },
+      {
+        "image": "cartes/intro_r1.png",
+        "debut": 3.55,
+        "fin": 5.95,
+        "fondu": 0.55,
+        "fondu_entree": 0.4
+      },
+      {
+        "image": "cartes/intro_r2.png",
+        "debut": 4.15,
+        "fin": 5.95,
+        "fondu": 0.55,
+        "fondu_entree": 0.4
+      },
+      {
+        "image": "cartes/intro_legende.png",
+        "debut": 5.1,
+        "fin": 5.95,
+        "fondu": 0.55,
+        "fondu_entree": 0.4
+      }
+    ],
+    "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR à la place de la face cam plein cadre (0-6,5 s), schéma « une colonne de date -> deux regroupements » construit pendant la 1re réplique ; la fenêtre apparaît en fondu 5,95-6,5 s comme la face cam qui se réduit dans l'original. Pas de bulle face cam ensuite. « debut » = fin du fondu d'entrée."
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  },
+  "_viewport": "fenêtre de l'original ≈ 1500×844 px (x 210, y 118) -> 1600×900 CSS"
+}

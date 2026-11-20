@@ -1,0 +1,49 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 51: Multiple time breakouts » (59 s, voix féminine Clémence, eleven_v4, sans sous-titres incrustés), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json ; phrases 02-03, 07-08, 12-13 et 14-15 regroupées (11 répliques pour 15 phrases). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Consignes : aucun numéro de version (« In Metabase 51, you can now » → « Désormais »), aucun appel à s'abonner ni lien ; « Try it out yourself » → « À vous de jouer ! ». 0-6,5 s : carte titre animée (cartes_fr.json) au lieu de la face cam. « YoY chart » = question « Graphique annuel » (séries 2025-2029, non citées). « add a metric » = « Nombre de lignes » (dit à la phrase 10, où il tombe juste après le clic ; à la phrase 05 « une métrique »). Les noms de colonnes « Created At » et « Timestamp » ne sont pas prononcés (seules les unités sont dites) : pas de texte_oral nécessaire. « heat map » = « carte de chaleur ». Écrit en voyant les 15 planches de travail/new-in-metabase-51-multiple-time-breakouts/contexte/.",
+ "repliques": [
+  {
+   "t": 0.88,
+   "texte": "Désormais, découpez vos graphiques selon plusieurs regroupements d’une même colonne de date."
+  },
+  {
+   "t": 7.76,
+   "texte": "Prenez ce « Graphique annuel » : une métrique par année, puis par mois."
+  },
+  {
+   "t": 13.4,
+   "texte": "Metabase sait le faire."
+  },
+  {
+   "t": 15.12,
+   "texte": "Je crée une nouvelle question, j’ajoute une métrique, un regroupement par « Année » et, c’est nouveau, par « Mois de l’année »."
+  },
+  {
+   "t": 24.84,
+   "texte": "Un clic sur « Visualiser », puis « Barres »."
+  },
+  {
+   "t": 28.72,
+   "texte": "Et voilà : chaque année, mois par mois !"
+  },
+  {
+   "t": 32.02,
+   "texte": "Autre idée : comment varie l’activité du site selon l’heure et le jour de la semaine ?"
+  },
+  {
+   "t": 38.44,
+   "texte": "Je prends « Nombre de lignes », par « Jour de la semaine », puis par « Heure de la journée »."
+  },
+  {
+   "t": 46.18,
+   "texte": "Passons en « Tableau croisé dynamique », avec une « Mise en forme conditionnelle »."
+  },
+  {
+   "t": 52.02,
+   "texte": "Et voilà : une carte de chaleur, heure par heure."
+  },
+  {
+   "t": 55.92,
+   "texte": "Que de possibilités ! À vous de jouer !"
+  }
+ ]
+}
