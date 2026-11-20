@@ -80,7 +80,7 @@ module.exports = (M) => {
       document.querySelectorAll('[role=menuitem]').forEach(e => { if (/Exploration IA|^.{0,20}Document$/.test(e.textContent.trim())) e.style.display = 'none'; });
       document.querySelectorAll('button,a').forEach(b => { if (/Metabot/.test(b.getAttribute('aria-label') || '')) b.style.display = 'none'; });
       document.querySelectorAll('.cm-placeholder').forEach(e => { e.style.visibility = 'hidden'; });
-      document.querySelectorAll('[role=tooltip]').forEach(e => { if (/^Ctrl\+clic pour ouvrir/.test(e.textContent.trim())) e.style.visibility = 'hidden'; });
+      document.querySelectorAll('[role=tooltip]').forEach(e => { if (/^Ctrl\+clic pour ouvrir|^Orders \+ People$/.test(e.textContent.trim())) e.style.visibility = 'hidden'; });
       document.querySelectorAll('a[href]:not([data-href])').forEach(a => { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); });
       document.querySelectorAll('[data-testid="filter-pill"]').forEach(p => {
         const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT); let n;
@@ -262,7 +262,6 @@ module.exports = (M) => {
       const rep = page.waitForResponse(r => /\/api\/dataset$/.test(r.url()) && r.request().method() === 'POST', { timeout: 20000 }).catch(() => null);
       await clickAt(68.4, executer(), { dur: 0.1 });
       await rep; await resultatSql(); await vu(68.75); await shot('resultat');
-      log('éditeur m02', JSON.stringify(await page.locator('.react-resizable').first().boundingBox({ timeout: 2000 }).catch(() => null)));
       // 69,75 : le curseur quitte le bouton (infobulle), hors du champ du zoom 69,7-70,4
       const ex = await box(executer());
       await hoverAt(70.3, null, { xy: { x: ex.x + 60, y: ex.y + 170 }, dur: 0.5 });
@@ -508,8 +507,10 @@ module.exports = (M) => {
       await page.getByText('SQL pour cette question', { exact: true }).first().waitFor({ timeout: 10000 });
       await page.locator('.cm-content').filter({ hasText: 'SELECT' }).first().waitFor({ timeout: 10000 }).catch(() => log('SQL généré non visible'));
       await vu(149.5); await shot('sql_genere');
+      // l'infobulle « Masquer le SQL » s'ouvre au survol ET au focus : curseur écarté, focus retiré (absente de l'original)
       const s = await box(sqlBtn());
-      await hoverAt(149.5, null, { xy: { x: s.x - 6, y: s.y + 40 }, dur: 0.15 });   // pas d'infobulle « Masquer le SQL »
+      await page.evaluate(() => document.activeElement && document.activeElement.blur());
+      await hoverAt(149.5, null, { xy: { x: s.x - 6, y: s.y + 60 }, dur: 0.15 });
       await at(152.0); anchor(152.0); await shot('fin_i2');
     },
 
