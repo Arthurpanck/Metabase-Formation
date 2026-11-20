@@ -1,0 +1,324 @@
+{
+ "source": "videos_en/071_Hors_glossaire_Metabase_demo_See_Metabase_in_action_in_5_mins.mp4",
+ "duree": 281.0,
+ "phrases": [
+  {
+   "t": 0.46,
+   "fin": 2.02,
+   "texte_en": "Hey there, this is Jess from Metabase."
+  },
+  {
+   "t": 2.38,
+   "fin": 7.82,
+   "texte_en": "Today I'm going to show you how quick it is to go from setup to creating your first chart all the way through the sharing dashboards."
+  },
+  {
+   "t": 8.76,
+   "fin": 10.36,
+   "texte_en": "So let's get into it."
+  },
+  {
+   "t": 10.68,
+   "fin": 16.32,
+   "texte_en": "You can see here I'm setting up a fresh new starter instance and I'll just take you through this very quickly."
+  },
+  {
+   "t": 16.38,
+   "fin": 23.64,
+   "texte_en": "Here is where you would add your details and tell us a little bit about why you're using Metabase and here's where it gets exciting."
+  },
+  {
+   "t": 23.8,
+   "fin": 35.3,
+   "texte_en": "You can start bringing in your own data so you can connect to more than 20 different data sources, databases, data warehouses and you can also upload CSV data as well."
+  },
+  {
+   "t": 37.3,
+   "fin": 39.2,
+   "texte_en": "Cool, but let's get into it."
+  },
+  {
+   "t": 39.58,
+   "fin": 43.1,
+   "texte_en": "So today we're going to be looking at the health of our e-commerce store."
+  },
+  {
+   "t": 44.1,
+   "fin": 49.26,
+   "texte_en": "So we're going to be looking at order trends, how much people are ordering, where they're ordering from."
+  },
+  {
+   "t": 50.2,
+   "fin": 52.9,
+   "texte_en": "So let's take a look at how our order value is going over time."
+  },
+  {
+   "t": 54.24,
+   "fin": 56.18,
+   "texte_en": "Alright, there we go, that's pretty cool."
+  },
+  {
+   "t": 56.42,
+   "fin": 60.54,
+   "texte_en": "We've already got a chart to see that we are trending upwards in terms of order value."
+  },
+  {
+   "t": 61.6,
+   "fin": 70.52,
+   "texte_en": "So let's save that chart and we'll create a new collection, just keep everything nice and organized in one place."
+  },
+  {
+   "t": 73.7,
+   "fin": 77.38,
+   "texte_en": "Alright, we'll hold off on a dashboard for now."
+  },
+  {
+   "t": 78.44,
+   "fin": 81.9,
+   "texte_en": "I think it's time to start getting a little bit more specific on the questions that we ask."
+  },
+  {
+   "t": 82.52,
+   "fin": 93.78,
+   "texte_en": "So of course to do that you can write SQL and the SQL editor has some cool features like autocomplete, formatting, data reference as well so that you can get a quick refresher on your column headers and metadata."
+  },
+  {
+   "t": 94.94,
+   "fin": 100.62,
+   "texte_en": "But for today I'm just going to be using the query builder which means I don't need to write SQL at all."
+  },
+  {
+   "t": 101.66,
+   "fin": 105.78,
+   "texte_en": "And I'm going to be looking at where most of our orders are coming in from."
+  },
+  {
+   "t": 106.4,
+   "fin": 119.28,
+   "texte_en": "So to do that I'll join the orders and people table and let's just look at higher value orders for now and find out where they're coming from."
+  },
+  {
+   "t": 123.96,
+   "fin": 126.58,
+   "texte_en": "Okay, awesome, we have a map."
+  },
+  {
+   "t": 127.04,
+   "fin": 131.26,
+   "texte_en": "We can see straight away that Texas is the place where we are getting most of our orders."
+  },
+  {
+   "t": 131.68,
+   "fin": 143.12,
+   "texte_en": "We've got 3,393 plus so let's save that one as well and we'll stash that in the same collection."
+  },
+  {
+   "t": 144.46,
+   "fin": 155.42,
+   "texte_en": "Alright, I'm gonna hold off one more time because I'm actually pretty keen to drill down into this map here and find out what people in Texas are actually ordering."
+  },
+  {
+   "t": 158.16,
+   "fin": 160.0,
+   "texte_en": "So let's look at category."
+  },
+  {
+   "t": 161.38,
+   "fin": 167.46,
+   "texte_en": "Awesome, straight away we can see that Gizmos are a very popular item in Texas and Widgets too."
+  },
+  {
+   "t": 168.62,
+   "fin": 181.16,
+   "texte_en": "So let's also save that one and this time I am ready to put this together into a dashboard and see all my stats side by side."
+  },
+  {
+   "t": 182.1,
+   "fin": 185.18,
+   "texte_en": "Make sure we're putting it in the same collection again."
+  },
+  {
+   "t": 189.48,
+   "fin": 190.92,
+   "texte_en": "Alright, our dashboard."
+  },
+  {
+   "t": 191.84,
+   "fin": 193.94,
+   "texte_en": "Let's add back those other charts as well."
+  },
+  {
+   "t": 196.18,
+   "fin": 209.5,
+   "texte_en": "Cool, I think I actually want to move my categories into a separate tab and just focus this down a little bit and let's add filter so that we can select a date range to check it."
+  },
+  {
+   "t": 215.16,
+   "fin": 217.44,
+   "texte_en": "Alright, cool, let's save that."
+  },
+  {
+   "t": 218.86,
+   "fin": 221.68,
+   "texte_en": "Okay, let's focus on orders just from this year."
+  },
+  {
+   "t": 223.22,
+   "fin": 228.7,
+   "texte_en": "Okay, so we can see that our Texas trend is holding, it's still going strong this year."
+  },
+  {
+   "t": 230.0,
+   "fin": 234.2,
+   "texte_en": "Orders are still trending up, that's cool, maybe not quite as strong as before but still solid."
+  },
+  {
+   "t": 235.2,
+   "fin": 237.96,
+   "texte_en": "So I think this is something that I'm ready to start sharing with my teammates."
+  },
+  {
+   "t": 238.72,
+   "fin": 240.34,
+   "texte_en": "So plenty of options for that."
+  },
+  {
+   "t": 240.62,
+   "fin": 258.5,
+   "texte_en": "I can export to PDF or I can set up a subscription to keep my teammates notified on a more regular cadence via email or via Slack and if there's anyone else in my organization that I wanted to keep up to date with this I could send it as a link or even embed it in my app or website."
+  },
+  {
+   "t": 260.24,
+   "fin": 267.02,
+   "texte_en": "So there you go, once again that is just a very quick overview of some of the cool things you can do with Metabase and start learning from your data immediately."
+  },
+  {
+   "t": 268.2,
+   "fin": 269.88,
+   "texte_en": "Best thing to do is just get stuck in."
+  },
+  {
+   "t": 270.2,
+   "fin": 277.3,
+   "texte_en": "You can start with a 14 day free trial, connect to your database and start playing around with your own data and finding insights almost straight away."
+  },
+  {
+   "t": 278.18,
+   "fin": 279.72,
+   "texte_en": "Thanks for watching and see you out there."
+  }
+ ],
+ "zooms": [
+  [
+   49.0,
+   49.2,
+   51.2,
+   51.6,
+   2.0
+  ],
+  [
+   81.4,
+   81.6,
+   95.5,
+   96.0,
+   2.0
+  ],
+  [
+   153.2,
+   153.3,
+   158.9,
+   159.2,
+   1.7
+  ],
+  [
+   160.8,
+   161.1,
+   167.3,
+   167.8,
+   1.332
+  ],
+  [
+   206.1,
+   206.4,
+   209.7,
+   209.9,
+   1.596
+  ],
+  [
+   250.5,
+   250.6,
+   258.5,
+   258.8,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.362,
+   0.029
+  ],
+  [
+   0.982,
+   0.007
+  ],
+  [
+   0.449,
+   0.822
+  ],
+  [
+   0.901,
+   1.013
+  ],
+  [
+   0.984,
+   0.006
+  ],
+  [
+   0.665,
+   0.008
+  ]
+ ],
+ "fondus": [
+  [
+   99.5,
+   102.7
+  ],
+  [
+   202.2,
+   203.9
+  ]
+ ],
+ "fenetre_ref": [
+  89,
+  110,
+  1532,
+  841
+ ],
+ "changements_ecran": [
+  60.2,
+  74.0,
+  76.2,
+  124.2,
+  136.0,
+  142.4,
+  143.6,
+  146.6,
+  153.6,
+  154.6,
+  162.2,
+  168.6,
+  174.6,
+  176.0,
+  179.4,
+  180.8,
+  182.4,
+  183.4,
+  188.4,
+  204.0,
+  209.4,
+  216.4,
+  250.8
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
