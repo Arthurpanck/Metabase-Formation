@@ -1935,3 +1935,48 @@ ElevenLabs : 20 répliques en une prise, aucune régénération ; compteur **67 
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; barre de navigation de Metabase 0.65 en haut de la fenêtre ; aide de `case` coupée en bas (section « Exemple ») ; 60 px de fond visibles au bord gauche pendant deux étapes du zoom 1 et deux du zoom 2 ; montants sans « USD » et au format anglais (« 1,265.72 ») ; dates « avril 2025 » (+3 ans) ; « Orders » et « Created At » dits « les commandes » / « date de commande » (noms de colonnes anglais à l'écran) ; robot et bulle de la carte de fin apparaissent ensemble (87,6-88,0) au lieu de 0,4 s d'écart.
+
+## 49. « Year over year charts | Metabase tutorial » (050, 4 min 25) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Graphiques d'une année sur l'autre - FR (doublage Clémence).mp4`, 265,3 s (= original), 1080p, 30 i/s, -16,3 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
+Consignes particulières respectées : la voix ne parle ni d'abonnement, ni de tutoriel ou de lien en description (les deux renvois de l'original, 26,8 s et 256 s, remplacés par une description de l'écran et « Et voici le résultat final. À bientôt ! »), ni de pouce, ni de version de Metabase. Seul habillage animé de l'original : l'**écran de fin** (coupe sèche, logo de points en fondu, noir final), refait à l'identique (motif du logo relevé sur l'original, `montage.fin_logo`). Pas de motion design ni de schéma dans l'original ; le sélecteur de fenêtres macOS (62,9-63,15) n'est pas recréé (interface système).
+
+L'original : tableau de bord « Revenue performance » (tendance, tableau avec variation, barres d'une année sur l'autre) avec tour caméra, ouverture de la question, puis construction pas à pas dans l'éditeur de requête : Somme de Total par mois, agrégation `Offset(Sum([Total]), -1)` puis `-12`, filtre « cette année » **après** le résumé, graphique en barres, axe Y non séparé, série renommée, séries réordonnées.
+
+### Temps par phase (horloge murale, 20/11/2026, départ 12:07 UTC = lecture des consignes)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo (sessions en cours vérifiées : une session parallèle interrompue, 050 libre), lecture des consignes, vidéo par Git LFS, dossier, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, `detecter_zooms` (7 zooms) remesurés par SIFT (4 paliers pour le tour du tableau de bord), 106 fragments, 74 actions, objets existants décrits | **Analyse** (Sonnet 5.5, `medium`) | 18 min 24 | 0:21 |
+| En parallèle : Metabase 0.65.6.2 (image en cache), configuration FR, glossaire, `preparer_donnees.py` (collection, tableau de bord à 3 cartes, Offset par API ; mêmes valeurs que l'original à +3 ans), instantané | principal | ~18 min | — |
+| Scénario : 16 essais `--debug --explore` (sélecteur de données 0.65, placeholders, champ du nom, bascule tableau, plage de dates relative, interrupteur, renommage), TERMINÉ ×2 | principal | 38 min | 1:03 |
+| Traduction voyante : 38 répliques + 51 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 7 min 21 | 1:11 |
+| En parallèle : prise 1 (4 min 50), montage (zooms à étapes, écran de fin), rendu complet muet (8 min 27), comparaison `comparer.py` → bulle d'URL, infobulles, zoom de l'éditeur | principal | 22 min | — |
+| Voix : test sur la réplique 1, 37 autres en une passe, assemblage (décalage max 0,06 s), transcription, LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 38 | 1:15 |
+| Prise 2, rendu complet avec voix (7 min 44) | principal | 13 min | 1:34 **(première version livrable)** |
+| Contrôle qualité : ~35 clics mesurés dans les deux vidéos, zooms, artefacts, voix `medium` | **QA** (Opus 5.5, `high`) | 8 min 38 | 1:43 |
+| Corrections QA (zoom 77-78,6, renommage +0,8 s, glisser -0,8 s, zoom de l'interrupteur, bulle d'URL du menu « Nouveau », curseur garé hors champ, infobulle de barre, noir final, réplique coupée à son silence et posée au clic « Actuel » : aucun crédit), prise 3, rendu final | principal | ~22 min | 2:05 |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v43, commit, push sur la branche puis sur `main` | principal | ~6 min | **≈ 2 h 11** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : une seule démonstration continue, mise au point par le principal.
+
+Tokens des sous-agents : Analyse 331 k ; Traducteur 186 k ; Voix 90 k ; QA 189 k.
+ElevenLabs : 38 répliques en une prise, aucune régénération (une réplique coupée en deux après coup) ; compteur **68 056 → 68 998 (+942)** sur 131 000 (offre Creator).
+
+### Ce qui a marché
+- **Mêmes chiffres que l'original** : la base d'exemple 0.65 est l'original + 3 ans au jour près (30 759,47 en avril 2029 = avril 2026 de l'original) ; `offset` en MBQL hérité (`["offset", {}, ["sum", …], -12]`) et filtre dans une 2ᵉ étape (`source-query`) recréent la question « YoY revenue » par l'API.
+- **Saisie réelle de l'expression** `Offset(Sum([Total]), -1)` puis `-1` → `-12`, contrôlée dans le scénario ; frappe au tempo de l'original.
+- **Coupe « changement de fenêtre »** : `goto` vers la question enregistrée, puis retour à une URL de carnet reconstruite et aperçu rouvert entre deux ancres.
+- **Zooms** : tour du tableau de bord à 4 paliers avec points fixes calculés pour centrer chaque carte FR ; ailleurs curseur (`auto`) ou point relevé dans `anchors.json`.
+- QA puis corrections ciblées : deux décalages de ~1 s corrigés dans le scénario, réplique en avance déplacée en découpant le clip déjà payé.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v43 »)
+1. Sélecteur de données 0.65 sans « récents » (un clic de plus) ; libellés 0.65 (« Choisissez une fonction ou une métrique », « Donnez un nom à votre agrégation… », « Plage de dates relative… », « Séparer l'axe des ordonnées si nécessaire »).
+2. 0.65 ne sépare pas l'axe Y de ce graphique (l'original oui) : geste gardé, la voix en fait une précaution.
+3. Filtre « cette année » = 2026 : janvier-mars sans « Il y a 1 an » (données à partir d'avril 2025).
+4. Attentes de graphique sur `svg path` « visibles » : 20 s perdues par graphique (retard de 19 s en prise 1, rattrapé au montage).
+5. Bulles d'URL de Chrome sur le titre de carte et sur l'entrée « Question » du menu « Nouveau » (liens) : `href` retiré, navigation par `goto`.
+
+### Reste imparfait
+Pas de bulle face cam (voulu) ; série « Il y a 1 an » violette au lieu de rose dans la question construite (couleur automatique 0.65) ; axe Y jamais séparé, l'interrupteur ne change rien à l'image ; janvier-mars 2026 sans barre « Il y a 1 an » ; carte de tendance « avr. 2029 vs avr. 2028 » (dates futures de la base d'exemple) ; montants au format anglais (« 11,094.7 ») ; « Orders » / « Created At » dits « table des commandes » / « date de création » (noms anglais à l'écran) ; pas d'onglet « récents » dans le sélecteur de données ; la question ouverte depuis le tableau de bord n'a pas de flèche de retour (ouverte par `goto`).
