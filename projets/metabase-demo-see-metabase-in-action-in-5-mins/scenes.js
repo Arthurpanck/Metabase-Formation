@@ -34,6 +34,28 @@ module.exports = (M) => {
     };
     f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true });
   }).catch(() => {});
+  /** liens sans bulle d'URL de Chrome (« localhost:3001/… » en bas à gauche) : href retiré (data-href), remis au mousedown
+   *  du clic puis retiré 30 ms après (repris de projets/from-power-bi-to-metabase/scenes_a.js) */
+  const SANS_BULLE = () => {
+    if (window.__sansBulle) return; window.__sansBulle = true;
+    const retirer = (a) => {
+      if (a.dataset.libre || !a.hasAttribute('href')) return;
+      a.dataset.href = a.getAttribute('href'); a.removeAttribute('href');
+      if (!a.hasAttribute('role')) a.setAttribute('role', 'link');
+      a.style.cursor = 'pointer';
+    };
+    const tout = () => document.querySelectorAll('a[href]').forEach(retirer);
+    tout();
+    new MutationObserver(tout).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    document.addEventListener('mousedown', (e) => {
+      const a = e.target.closest && e.target.closest('a[data-href]');
+      if (a) { a.dataset.libre = '1'; a.setAttribute('href', a.dataset.href); }
+    }, true);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[data-libre]');
+      if (a) setTimeout(() => { delete a.dataset.libre; tout(); }, 30);
+    }, true);
+  };
   /** deux images peintes : l'ancre suivante correspond à ce qui est VU */
   const peint = async () => { await P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))).catch(() => {}); await sleep(80); };
   async function defiler(dy, dur = 0.8) {
@@ -100,6 +122,7 @@ module.exports = (M) => {
       const page = P();
       // ---------- mise en place : page d'accueil de l'assistant, curseur hors de la fenêtre (en bas à gauche)
       await page.getByRole('button', { name: 'C’est parti' }).waitFor({ timeout: 60000 });
+      await page.addInitScript(SANS_BULLE); await page.evaluate(SANS_BULLE);
       await masques();
       await moveTo(vid(140, 1000).x, vid(140, 950).y, 0.05);
       await sleep(1200);
@@ -297,7 +320,9 @@ module.exports = (M) => {
       await sleep(400);
       await shot('carte_attente');
       // ---------- 131,8-134,8 : légende puis Texas (infobulle)
-      const tx = await etat('Texas');
+      await at(131.0);
+      let tx = await etat();
+      for (let i = 0; i < 20; i++) { await sleep(150); const t2 = await etat(); if (t2 && tx && Math.abs(t2.x - tx.x) < 1 && Math.abs(t2.y - tx.y) < 1) break; tx = t2; }
       const leg = await legende();
       if (leg) await hoverAt(133.9, null, { xy: leg, dur: 2.0 });
       await hoverAt(134.6, null, { xy: tx, dur: 0.5 });
@@ -306,7 +331,7 @@ module.exports = (M) => {
       await enregistrer({ save: 135.9, nom: 136.9, taper: [137.6, 139.5], texte: NOMS.carte, coll: 140.6, choisir: 142.1, selection: 142.5, ok: 143.4 });
       await hoverAt(146.4, null, { xy: vid(420, 760), dur: 1.5 });
       // ---------- 147-153 : Texas, clic → Ventiler par… → Catégorie → Product → Category
-      const tx2 = await etat('Texas');
+      const tx2 = await etat();
       await hoverAt(149.0, null, { xy: { x: tx2.x - 60, y: tx2.y + 10 }, dur: 1.5 });
       await hoverAt(150.5, null, { xy: tx2, dur: 1.0 });
       await P().mouse.move(tx2.x + 2, tx2.y + 1);
