@@ -63,13 +63,13 @@
   ],
   [
    50.53,
-   55.42,
-   "comme la note, mais aussi les\\Ndonnées du compte et des paiements,"
+   54.29,
+   "comme la note, mais aussi\\Nles données du compte et"
   ],
   [
-   55.42,
+   54.29,
    58.36,
-   "et même une logique métier sur mesure :"
+   "des paiements, et même une\\Nlogique métier sur mesure :"
   ],
   [
    58.36,
@@ -78,13 +78,13 @@
   ],
   [
    62.3,
-   68.66,
-   "En réalité, clients, paiements et enquêtes\\Nviennent sans doute d'outils différents :"
+   67.67,
+   "En réalité, clients, paiements et\\Nenquêtes viennent sans doute d'outils"
   ],
   [
-   68.66,
+   67.67,
    72.44,
-   "ils sont donc dans des\\Ntables séparées de la base."
+   "différents : ils sont donc dans\\Ndes tables séparées de la base."
   ],
   [
    72.54,
@@ -98,22 +98,22 @@
   ],
   [
    81.3,
-   87.07,
-   "Je pourrais demander à l'équipe data de\\Ncréer de nouvelles vues dans la base."
+   85.65,
+   "Je pourrais demander à l'équipe\\Ndata de créer de nouvelles"
   ],
   [
-   87.07,
-   90.29,
-   "Mais je connais mieux\\Nces données qu'elle :"
+   85.65,
+   90.3,
+   "vues dans la base. Mais je connais\\Nmieux ces données qu'elle :"
   ],
   [
-   90.29,
-   93.59,
+   90.3,
+   93.6,
    "je préfère construire\\Ncette source moi-même,"
   ],
   [
-   93.59,
-   97.26,
+   93.6,
+   97.27,
    "dans Metabase, et la\\Nréutiliser pour mon rapport."
   ],
   [
@@ -153,13 +153,13 @@
   ],
   [
    126.4,
-   128.38,
-   "Il dit aussi si l'avis « Mentionne"
+   129.14,
+   "Il dit aussi si l'avis\\N« Mentionne la couleur »"
   ],
   [
-   128.38,
+   129.14,
    130.6,
-   "la couleur » ou « Mentionne l'odeur »,"
+   "ou « Mentionne l'odeur »,"
   ],
   [
    130.7,
@@ -278,23 +278,13 @@
   ],
   [
    230.8,
-   231.87,
-   "Sur une table,"
+   236.02,
+   "Sur une table, Metabase choisit les\\Ngraphiques et les filtres adaptés"
   ],
   [
-   231.87,
-   234.79,
-   "Metabase choisit les graphiques et les"
-  ],
-  [
-   234.79,
-   238.32,
-   "filtres adaptés grâce à\\Nce qu'il sait d'elle :"
-  ],
-  [
-   238.32,
+   236.02,
    241.08,
-   "types de données, valeurs, colonnes."
+   "grâce à ce qu'il sait d'elle :\\Ntypes de données, valeurs, colonnes."
   ],
   [
    241.18,
@@ -398,13 +388,8 @@
   ],
   [
    326.2,
-   328.66,
-   "Dans « Admin », onglet Performances,"
-  ],
-  [
-   328.66,
-   332.9,
-   "un administrateur peut activer\\Nla « Persistance des modèles »."
+   331.98,
+   "Dans « Admin », un administrateur peut\\Nactiver la « Persistance des modèles »."
   ],
   [
    333.0,
