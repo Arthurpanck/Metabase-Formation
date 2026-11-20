@@ -1540,8 +1540,8 @@ L'original (≈ 0.50, juin 2024, face cam en bulle) est une démo continue de l'
 | Montage : essai 0-30 s, carte de titre (taille du titre, échelle de la capture), rendu complet (12 min 6 sur 4 cœurs) | principal | 16 min (08:46 → 09:02:30) | **1:12 (première version livrable)** |
 | Contrôle qualité : tempo des clics, 19 zooms, artefacts, voix `medium`, consignes | **QA** (Opus 5.5, `high`) | 10 min 38 (09:02:40 → 09:13:20) | 1:23 |
 | Corrections QA : zooms 8 (étapes) et 16 (défilement du panneau), notification fermée (`waitFor`), curseur écarté du bouton d'exécution, survols sans infobulle, instants 140,9 / 148,2 / 46,07, frappe découpée, Metabot masqué, liens sans bulle ; voix : 2 clips découpés à leurs silences et 3 répliques décalées (aucun crédit) ; prise 2 ; 4 rendus partiels de contrôle | principal | 16 min (09:14 → 09:30) | 1:40 |
-| Rendu final | principal | RENDU2 | FIN |
-| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v34, commit, push sur la branche puis sur `main` | principal | ~5 min (en partie pendant les rendus) | TOTAL |
+| Rendu final (11 min 41 sur 4 cœurs), contrôle d’images | principal | 12 min (09:30 → 09:42) | **1:52 (version livrée)** |
+| README du projet, ligne `videos_fr/README.md`, RETEX, PIÈGES v34, commit, push sur la branche puis sur `main` | principal | ~6 min (en partie pendant les rendus) | **≈ 1 h 58** |
 
 Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`** (paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`). Pas de sous-agent de scénario : la démo est une seule question SQL construite pas à pas, chaque scène dépend de l'état laissé par la précédente.
 
