@@ -4,24 +4,31 @@ Instance de mise au point : http://localhost:3001 (mb1, Metabase 0.65.6.1 FR, vi
 Instants = `storyboard.actions` (t_arrivee / t_clic, 4 i/s), vérifiés sur mes planches de l'original
 (`travail/from-power-bi-to-metabase/scen_A/orig/`, 1 i/s sur 76-116 s et 146-208 s).
 Fichiers : `scenes_a.js` (scènes `a_amorce`, `a_bases`, `a_metadonnees`, `a_ajout`, `a_transition`, `a_nouveau`, `a_editeur`,
-`a_resultat`). Essais : 6 explorations (`x01`-`x06`) puis 7 essais `--debug` (`d01`-`d07`) ; d06 (`--explore`) et d07 = deux
-TERMINÉ de suite avec le code final (compte neuf + `--reset` avant chaque).
+`a_resultat`). Essais : 6 explorations (`x01`-`x06`), 10 essais `--debug` (`d01`-`d10`) et 2 prises `--record` de contrôle sur
+un Xvfb privé (:91, `scen_A/raw_a.mkv`, `raw_a2.mkv`) ; d09 (`--explore`) et d10 = deux TERMINÉ de suite avec le code final (compte
+neuf + `--reset` avant chaque). La 1re prise a montré des bulles d'URL de Chrome : corrigé (point 1 ci-dessous) ; la 2e (code final)
+n'en a plus.
 
 ## Mise en place (`a_amorce`, invisible, avant `anchor(0)`)
-1. `corrigerTraduction` (copie de celle de `how-to-use-dashboard-filters`, sans la correction des trimestres) : « Aujourd''hui »
+1. **Aucune bulle d'URL de Chrome** (`SANS_BULLE`, script d'initialisation de la page) : chaque `<a href>` perd son `href`
+   (gardé dans `data-href`, `role="link"` et curseur main conservés), remis au `mousedown` du clic puis retiré 30 ms après.
+   Sans cela, la prise montrait « localhost:3001/browse/databases », « /table/6-accounts », « /admin », « /admin/datamodel/… »,
+   « /collection/2-examples », « /question/28-… » en bas à gauche (survols et pages qui changent sous le curseur).
+   Générique : pourrait passer dans `moteur.js` (option de `config.json`) si d'autres projets en ont besoin.
+2. `corrigerTraduction` (copie de celle de `how-to-use-dashboard-filters`, sans la correction des trimestres) : « Aujourd''hui »
    (raccourcis de date du filtre, visible 179,3-180,35 dans le zoom) devient « Aujourd'hui ». Désactivable : `TRADUCTION_BRUTE=1`.
-2. **Type sémantique de `ACCOUNTS.PLAN` remis à « Aucun »** par l'API (`PUT /api/field/:id`, champ trouvé par son nom). La base
+3. **Type sémantique de `ACCOUNTS.PLAN` remis à « Aucun »** par l'API (`PUT /api/field/:id`, champ trouvé par son nom). La base
    d'exemple 0.65 a « Catégorie » par défaut, et chaque prise le repasse à « Catégorie » : sans cela, la scène 105,4-106,9
    ne change rien. *À déplacer dans `preparer_donnees.py --reset` si le principal préfère* (aucun autre changement de données).
-3. Visites, de la plus ancienne à la plus récente : table Accounts, question « Abonnements actifs par mois », « Mon super tableau de
+4. Visites, de la plus ancienne à la plus récente : table Accounts, question « Abonnements actifs par mois », « Mon super tableau de
    bord », table Analytic Events, table Invoices ; attente de `/api/activity/recents?context=views` (2 à 12 s).
-4. Retour à `/`, barre latérale ouverte, curseur en (470, 560) ; `recaler(0)`, `anchor(0)`. Puis rien jusqu'à 77,5 (écran caché).
+5. Retour à `/`, barre latérale ouverte, curseur en (470, 560) ; `recaler(0)`, `anchor(0)`. Puis rien jusqu'à 77,5 (écran caché).
 Les objets sont retrouvés par leur nom (ids propres à chaque instance) : « Mon super tableau de bord » vient de `preparer_donnees.py`.
 
 ## Scènes (t = original)
 | Scène | Plage | Actions |
 |---|---|---|
-| `a_bases` | 77,5 → 92,2 | accueil fixe ; « Bases de données » (barre latérale, section DONNÉES) arrivée 81,4 / clic 81,52 → page « Bases de données » 82,1 ; tuile « Sample Database » 83,9 / 84,25 → tables 84,35 ; tuile « Analytic Events » 85,05 / 85,45 → table 86,1 (barre latérale refermée par `[`, comme l'original) ; main posée sur la 4ᵉ ligne (860, 286) à 86,6, immobile jusqu'à 92,2 |
+| `a_bases` | 77,5 → 92,2 | accueil fixe ; « Bases de données » (barre latérale, section DONNÉES) arrivée 81,4 / clic 81,52 → page « Bases de données » 82,1 ; tuile « Sample Database » 83,9 / 84,25 (sur son icône : le nom ouvre une infobulle) → tables 84,35 ; tuile « Analytic Events » 85,05 / 85,45 → table 86,1 (barre latérale refermée par `[`, comme l'original) ; main posée sur la 4ᵉ ligne (860, 286) à 86,6, immobile jusqu'à 92,2 |
 | `a_metadonnees` | 92,2 → 108,7 | bouton « Paramètres » (grille en haut à droite) 93,4 / 93,65 → menu 93,9 ; « Admin » survolé 94,9, clic 96,55 → admin 96,7 ; onglet « Métadonnées des tables » 98,3 / 98,4 → 98,6 ; survol de « Sample Database » 99,4 → 100,85 (sans clic) ; « Accounts » 101,95 / 102,65 → champs 102,75 ; clic sur la carte « Plan » 104,6 / 104,75 → panneau « Paramètres du champ » 105,0 ; champ « Type sémantique » 105,35 / 105,4 ; molette dans la liste 105,7 → 106,4 jusqu'à « Commun » ; « Catégorie » 106,75 / 106,9 → toast « Type sémantique de Plan mis à jour » 107,1 ; bouton de l'appli (grille de la barre d'admin) 107,85 / 107,95 → « Appli principale » 108,62 → accueil 108,7 (toast masqué au changement de page) |
 | `a_ajout` | 108,7 → 114,5 | accueil SANS barre latérale (comme l'original) ; main à droite de « + Nouveau » 109,4 ; bouton menu (burger) 110,8 / 110,95 → barre ouverte 111,1 ; « Ajoutez vos données » 111,85 / 112,0 → fenêtre « Ajouter des données » 112,2 ; onglet « CSV » 113,0 / 113,15 → « Importer des fichiers CSV » 113,3, tenu jusqu'au rectangle de la carte (114,5) |
 | `a_transition` | 115,07 → 147,0 | sous la carte « Workflow » / Power BI : Échap, `goto('/')`, barre ouverte, curseur (420, 545) ; ancres `grille(115.1)` = 115,071 / 115,098, puis `anchor(147.0)` |
@@ -118,6 +125,12 @@ Formule du point fixe pour un centre de vue c : `P = (f·c − S) / (f − 1)`, 
   (largeur 32-1232) ; listes ouvertes à gauche (x 30-430). Conseillé : point fixe (0, 377) (vue 0-1013 × 138-662).
 - **Zoom 187,05-190,95 (×1,577, rangée du bas)** : libellés Filtre 61-95 × 728-745 … Colonne personnalisée 692-834 × 728-745 ;
   « Visualiser » 32-252 × 789-829 (2 px sous le bas du viewport). Conseillé : point fixe (0, 827).
+
+## Prises de contrôle (`--record`, Xvfb :91)
+Mise en place 30 à 41 s, puis `RETARD` de 0,4 à 2,6 s (pages de l'admin, fenêtre « Ajouter des données », chargement du tableau de bord),
+tous suivis d'un `anchor` : rattrapés au montage. `anchors.json` monotone (198 ancres). Images vérifiées à 30 instants
+(`scen_A/rec_m1*.jpg`, `rec_m2*.jpg`, puis `rec2_*.jpg` pour la 2e prise) : écrans conformes, aucune bulle d'URL (2e prise), toast masqué, pas d'infobulle parasite hormis « Ctrl+clic pour ouvrir dans
+un nouvel onglet » sur la pastille Products à 180,5 (l'original montre la même, « click to open in new tab »).
 
 ## Points fragiles
 - Liste des types sémantiques : la position de « Catégorie » dépend du défilement (boucle de molette jusqu'à ce qu'elle soit dans la

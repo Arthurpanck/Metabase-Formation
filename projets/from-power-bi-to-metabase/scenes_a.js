@@ -61,7 +61,8 @@ module.exports = (M) => {
     };
     const tout = () => document.querySelectorAll('a[href]').forEach(retirer);
     tout();
-    new MutationObserver(tout).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
+    // le document lui-même (documentElement n'existe pas encore quand le script d'initialisation s'exécute)
+    new MutationObserver(tout).observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });
     document.addEventListener('mousedown', (e) => {
       const a = e.target.closest && e.target.closest('a[data-href]');
       if (a) { a.dataset.libre = '1'; a.setAttribute('href', a.dataset.href); }

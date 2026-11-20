@@ -36,6 +36,15 @@ module.exports = (M) => {
       return [e.innerText.split('\n').slice(0, 2).join(' / ').slice(0, 32), Math.round(b.x), Math.round(b.y), Math.round(b.width), Math.round(b.height)];
     }));
   }
+  /** disposition finale de l'original (2 × 2 indicateurs à gauche, carte à droite, histogramme et courbe dessous) */
+  function verifierDisposition(d, avecTitre) {
+    const p = (t) => d.find(x => x[0].includes(t));
+    const sa = p(SA), aa = p(AA), si = p(SI), ai = p(AI), sp = p(SP), ne = p(NE), am = p(AM);
+    const ok = sa && aa && si && ai && sp && ne && am && sa[2] === aa[2] && sa[2] === sp[2] && si[2] > sa[2] && si[2] === ai[2]
+      && si[1] === sa[1] && ai[1] === aa[1] && sp[1] > aa[1] && ne[2] > si[2] && ne[2] === am[2] && am[1] === sp[1]
+      && (!avecTitre || d.some(x => x[0] === '' && x[2] < sa[2]));
+    log(ok ? 'disposition conforme' : 'ATTENTION disposition NON conforme');
+  }
   /** conteneur de défilement de la grille (édition comme lecture) */
   const defilement = () => P().evaluate(() => { const c = document.querySelector('[data-testid=dashboard-parameters-and-cards]'); return c ? Math.round(c.scrollTop) : -1; });
   /** ligne « Modifié il y a … par … » sous le titre (PIÈGES v25) : masquée à chaque rendu */
@@ -84,6 +93,13 @@ module.exports = (M) => {
       const w = st + (i / k) * dur * 1000 - Date.now(); if (w > 0) await sleep(w);
     }
   }
+  /** rattrape le retard de la prise (CPU chargé : ajouts de cartes, rendus) avant un geste dont la durée réelle compte (frappe,
+   *  glisser, survol tenu) : si at(t) rend la main sans attendre, l'horloge du tempo est recalée sur t (PIÈGES v4 ; les ancres
+   *  gardent leur référence, le montage reste juste). Sans effet en --debug. */
+  async function resync(t) {
+    const d = Date.now(); await at(t);
+    if (!M.DEBUG && Date.now() - d < 5) { M.recaler(t); log('recalé à', t); }
+  }
   /** infobulle ECharts / carte visible ? */
   const infobulles = () => P().locator('[role=tooltip]').filter({ visible: true }).count().catch(() => 0);
 
@@ -91,7 +107,14 @@ module.exports = (M) => {
   /** point intérieur du pays `code` (ISO_A2) sur la carte des régions : le chemin d'indice i correspond à geoJson.features[i]
    *  (composant React parent) ; point le plus proche de (fx, fy) de la boîte du pays où elementFromPoint renvoie ce chemin */
   async function pays(code, fx = 0.5, fy = 0.5) {
-    const r = await P().evaluate(([code, fx, fy]) => {
+    // la carte se redessine après chaque filtre (vide quelques centaines de ms en prise) : on réessaie jusqu'à 15 s
+    let r = null;
+    for (const fin = Date.now() + 15000; !r && Date.now() < fin; ) { r = await paysUneFois(code, fx, fy); if (!r) await sleep(150); }
+    if (!r) throw new Error('pays introuvable ' + code);
+    return r;
+  }
+  async function paysUneFois(code, fx, fy) {
+    return P().evaluate(([code, fx, fy]) => {
       const paths = [...document.querySelectorAll('[data-testid=choropleth-feature]')];
       if (!paths.length) return null;
       const k = Object.keys(paths[0]).find(k => k.startsWith('__reactFiber'));
@@ -110,10 +133,11 @@ module.exports = (M) => {
         if (best) break;
       }
       return best && { ...best, nom: f.memoizedProps.geoJson.features[i].properties.NAME };
-    }, [code, fx, fy]);
-    if (!r) throw new Error('pays introuvable ' + code);
-    return r;
+    }, [code, fx, fy]).catch(() => null);
   }
+  /** carte du monde redessinée (chemins des pays présents) */
+  const carteDessinee = () => P().waitForFunction(() => document.querySelectorAll('[data-testid=choropleth-feature]').length > 100,
+    null, { timeout: 20000, polling: 100 }).catch(() => log('carte du monde non redessinée'));
 
   return {
     // ------------------------------------------------------------ amorce SANS tempo (SUPPRIMÉE à la fusion)
@@ -168,7 +192,7 @@ module.exports = (M) => {
       await nom.focus();
       // frappe rapide (l'original choisit une suggestion d'autocomplétion : nom rempli à 363,8)
       const d0 = 363.3, d1 = 364.1;
-      await at(d0); anchor(d0);
+      await resync(d0); anchor(d0);
       for (let i = 0; i < NOM.length; i++) { await at(d0 + i * (d1 - d0) / (NOM.length - 1)); await page.keyboard.type(NOM[i]); }
       anchor(d1);
       const champColl = fen.getByTestId('collection-picker-button');
@@ -221,7 +245,7 @@ module.exports = (M) => {
       await hoverAt(374.0, null, { xy: css(1185, 783), dur: 0.35 });
       await chargement();
       // molette vers le haut (374,25 → 374,5)
-      await at(374.25); anchor(374.25);
+      await resync(374.25); anchor(374.25);
       for (let i = 0; i < 4; i++) { await page.mouse.wheel(0, -150); await sleep(M.DEBUG ? 30 : 50); }
       await sleep(120);
       anchor(374.5);
@@ -264,13 +288,16 @@ module.exports = (M) => {
       const aab = await aa.boundingBox();
       await glisser(379.0, 379.6, 380.5, de3, { x: de3.x + (aab.x - aib.x), y: de3.y + (sib2.y - aib.y) });
       await sleep(300);
-      log('DISPOSITION :', JSON.stringify(await disposition()));
+      const disp = await disposition();
+      log('DISPOSITION :', JSON.stringify(disp));
+      verifierDisposition(disp, false);
       await shot('disposition');
     },
 
     // 381,0 → 388,4 : « You can also add a text box or a title or description for your dashboard. »
     async c_titre() {
       const page = P();
+      await resync(380.6);
       // la barre latérale se ferme (381,2 dans l'original) : bouton « Fermer la barre latérale » (étape 0.65, faite vite)
       const fermer = page.getByRole('button', { name: 'Fermer la barre latérale' });
       await hoverAt(381.0, fermer, { dur: 0.4 });
@@ -294,7 +321,7 @@ module.exports = (M) => {
       anchor(382.85); await shot('titre_ajoute');
       // frappe « Vue d'ensemble » (383,05 → 383,65)
       const d0 = 383.05, d1 = 383.65;
-      await at(d0); anchor(d0);
+      await resync(d0); anchor(d0);
       for (let i = 0; i < TITRE.length; i++) { await at(d0 + i * (d1 - d0) / (TITRE.length - 1)); await page.keyboard.type(TITRE[i]); }
       anchor(d1);
       const ct = cartes().filter({ has: page.getByTestId('editing-dashboard-heading-container') }).first();
@@ -329,7 +356,9 @@ module.exports = (M) => {
       await page.mouse.up();
       anchor(385.75);
       await sleep(200);
-      log('après titre :', JSON.stringify(await disposition()), 'défilement', await defilement());
+      const disp = await disposition();
+      log('après titre :', JSON.stringify(disp), 'défilement', await defilement());
+      verifierDisposition(disp, true);
       await shot('titre_en_haut');
       // le curseur glisse le long du titre vers la droite, jusqu'à l'icône de filtre (386,0 → 387,75)
       hb = await ct.boundingBox();
@@ -344,6 +373,7 @@ module.exports = (M) => {
     // the cards on your dashboard. »
     async c_filtre() {
       const page = P();
+      await resync(387.8);
       const filtre = page.getByRole('button', { name: 'Ajouter un filtre ou un paramètre' });
       await hoverAt(388.45, filtre, { dur: 0.4 });                          // infobulle
       await clickAt(388.6, filtre, { dur: 0.05 });
@@ -380,9 +410,9 @@ module.exports = (M) => {
       const q = page.getByText(/^Connecter automatiquement ce filtre/).first();
       await hoverAt(393.6, q, { dur: 0.3, ox: 0.7 });
       await hoverAt(393.9, auto, { dur: 0.25 });
-      const ab = await box(auto);
+      const vide = await pt(carte(AM), 0.8, 0.3);          // zone vide de « Abonnements actifs par mois », sur le chemin de « Terminé »
       await clickAt(394.0, auto, { dur: 0.05 });
-      await hoverAt(394.25, null, { xy: { x: ab.x + 150, y: ab.y - 55 }, dur: 0.2 });   // quitte la notification (« Annuler » dessous)
+      await hoverAt(394.3, null, { xy: vide, dur: 0.25 });   // quitte la notification (son bouton « Annuler » apparaît sous le curseur)
       await page.getByText(/connecté automatiquement/).first().waitFor({ timeout: 10000 });
       await page.waitForFunction(() => ![...document.querySelectorAll('button')].some(b => /^Sélectionner/.test(b.innerText || '') && b.offsetParent), null, { timeout: 10000 })
         .catch(() => log('ATTENTION : des cartes restent à relier'));
@@ -409,6 +439,7 @@ module.exports = (M) => {
     // change the action to update a dashboard filter. », « You need to pick up the filter, and then you need to choose the column… »
     async c_comportement() {
       const page = P();
+      await resync(397.5);
       const crayon = page.getByRole('button', { name: /Modifier le tableau de bord/ }).first();
       const vb = await carte(SA).boundingBox(), cr = await box(crayon);
       await hoverAt(398.0, null, { xy: { x: vb.x + 220, y: vb.y - 18 }, dur: 0.5 });
@@ -418,7 +449,7 @@ module.exports = (M) => {
       await clickAt(399.85, crayon, { dur: 0.05 });
       await sauvegarder().waitFor({ timeout: 15000 });
       await carte(SP).getByTestId('choropleth-feature').first().waitFor({ timeout: 20000 }).catch(() => {});
-      anchor(400.0); await shot('edition_2');
+      await resync(400.0); anchor(400.0); await shot('edition_2');
       // survol de la carte du monde : barre d'icônes ; trois icônes survolées (401,2 / 401,95 / 402,6)
       const cm = carte(SP);
       await hoverAt(400.5, null, { xy: await pt(cm, 0.3, 0.07), dur: 0.45 });
@@ -435,7 +466,7 @@ module.exports = (M) => {
       await clickAt(404.15, maj, { dur: 0.05, ox: 0.3 });
       const empl = page.getByRole('complementary').getByText(FILTRE, { exact: true }).last();
       await empl.waitFor({ timeout: 10000 });
-      anchor(404.3); await shot('filtres_disponibles');
+      await resync(404.3); anchor(404.3); await shot('filtres_disponibles');
       await hoverAt(405.6, empl, { dur: 1.0, ox: 0.6, dy: 4 });            // main immobile 405,6 → 407,9
       await clickAt(407.95, empl, { dur: 0.05, ox: 0.6, dy: 4 });
       const col = page.getByText(/^Account → Country$/).filter({ visible: true }).last();
@@ -453,7 +484,7 @@ module.exports = (M) => {
       await hoverAt(411.0, termine, { dur: 0.45 });
       await clickAt(411.2, termine, { dur: 0.05 });
       await termine.waitFor({ state: 'hidden', timeout: 10000 });
-      anchor(411.4);
+      await resync(411.4); anchor(411.4);
       await hoverAt(411.7, null, { xy: { x: tb.x + 30, y: tb.y - 40 }, dur: 0.3 });
       const sv = sauvegarder();
       await hoverAt(412.6, sv, { dur: 0.8, ox: 0.6 });
@@ -470,6 +501,7 @@ module.exports = (M) => {
     // Russie (415,0), Canada (416,8), États-Unis (418,35)
     async c_pays() {
       const page = P();
+      await resync(413.25);
       const filtreVu = (v) => page.getByText(new RegExp('^' + v + '$')).filter({ visible: true }).first();
       await hoverAt(413.5, null, { xy: css(1597, 444), dur: 0.4 });
       const ru = await pays('RU', 0.42, 0.55);
@@ -481,14 +513,14 @@ module.exports = (M) => {
       await clickAt(415.0, null, { xy: ru, dur: 0.05 });
       await filtreVu('RU').waitFor({ timeout: 10000 }).catch(() => log('filtre RU non vu'));
       await page.getByText('1,638').first().waitFor({ timeout: 20000 }).catch(() => log('1,638 non vu'));
-      await chargement();
+      await chargement(); await carteDessinee();
       anchor(415.45); await shot('russie');
       const ca = await pays('CA', 0.45, 0.62);
       await hoverAt(416.5, null, { xy: ca, dur: 1.0 });
       await clickAt(416.8, null, { xy: ca, dur: 0.05 });
       await filtreVu('CA').waitFor({ timeout: 10000 }).catch(() => log('filtre CA non vu'));
       await page.getByText('129').first().waitFor({ timeout: 20000 }).catch(() => log('129 non vu'));
-      await chargement();
+      await chargement(); await carteDessinee();
       anchor(417.0);
       await page.mouse.move(ca.x + 2, ca.y + 1, { steps: 2 });              // infobulle « Canada » (417,7)
       await shot('canada');
@@ -497,7 +529,7 @@ module.exports = (M) => {
       await clickAt(418.35, null, { xy: us, dur: 0.05 });
       await filtreVu('US').waitFor({ timeout: 10000 }).catch(() => log('filtre US non vu'));
       await page.getByText('2,266').first().waitFor({ timeout: 20000 }).catch(() => log('2,266 non vu'));
-      await chargement();
+      await chargement(); await carteDessinee();
       anchor(418.5);
       await page.mouse.move(us.x + 2, us.y + 1, { steps: 2 });
       await shot('etats_unis');
@@ -509,6 +541,7 @@ module.exports = (M) => {
     // in to see the data behind it. » : barre « mai 2022 » (infobulle 422,2), clic 422,8, « Voir ces … » 424,8
     async c_forage() {
       const page = P();
+      await resync(419.6);
       const ne = carte(NE);
       await ne.scrollIntoViewIfNeeded().catch(() => {});
       // barre « mai 2022 » : 3e rectangle de la série (ECharts), repérée par l'étiquette d'axe « mai 2022 »
