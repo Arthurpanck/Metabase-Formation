@@ -19,7 +19,7 @@ WHERE
 GROUP BY
   week;"""
 
-VIS = {"graph.dimensions": ["week"], "graph.metrics": ["ct"], "version": 2}
+VIS = {"graph.dimensions": ["week"], "graph.metrics": ["ct"], "line.marker_enabled": False, "version": 2}
 
 
 def tag(nom, libelle, champ, widget):
