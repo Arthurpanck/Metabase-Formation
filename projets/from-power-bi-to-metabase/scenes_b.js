@@ -10,7 +10,7 @@
  *   259,07 → 285,37 carte « Calculations » + Power BI n°4 : mise en place du notebook Orders (aperçu ouvert, étapes vides
  *                   « Colonne personnalisée » et « Résumer », comme l'original).
  *   285,37 → 344,1  M4 : colonne personnalisée « Prix unitaire » = [Subtotal] / [Quantity], aperçu ; Résumer → Expression
- *                   personnalisée, navigateur de fonctions, Share([Total] > 50) « Part des commandes à forte valeur » → 76,54 % ;
+ *                   personnalisée, navigateur de fonctions, Share([Total] > 50) « Part des commandes > 50 » → 76,54 % ;
  *                   Résumer (barre latérale) → regrouper par Product → Category → barres.
  * b_amorce (sans tempo, SUPPRIMÉE à la fusion) : accueil, puis recaler(207.93).  Détails, écarts, état final : NOTES_B.md.
  */
@@ -44,6 +44,11 @@ module.exports = (M) => {
     anchor(t1);
   }
   const pop = () => P().getByRole('dialog').filter({ visible: true }).last();
+  /** liste d'autocomplétion de l'éditeur d'expression ouverte après un collage : Échap la ferme sans fermer l'éditeur */
+  async function sansAutocompletion() {
+    await sleep(300);
+    if (await P().getByRole('listbox').filter({ visible: true }).count()) { log('autocomplétion fermée (Échap)'); await P().keyboard.press('Escape'); }
+  }
 
   // ---- requête de départ de M3 (= question de la partie A) : Orders ⨝ Products, Created At 3 derniers mois ----
   async function requeteM3() {
@@ -71,7 +76,7 @@ module.exports = (M) => {
     .locator('xpath=ancestor::*[.//*[@aria-label="add icon"]][1]');
   const editeur = () => P().locator('.cm-content').filter({ visible: true }).last();
   const NOM_CC = 'Prix unitaire';
-  const NOM_AGG = 'Part des commandes à forte valeur';
+  const NOM_AGG = 'Part des commandes > 50';   // « High value orders share » ; ce nom garde les barres VERTES de l'original (couleur = hachage du nom)
 
   return {
     // =================================================================================================================
@@ -259,8 +264,10 @@ module.exports = (M) => {
       await shot('editeur_cc');
       // 298,2 → 298,4 : formule collée d'un coup
       await at(298.2); anchor(298.2);
-      await page.keyboard.insertText('[Subtotal] / [Quantity]');
+      // espace final : sans lui, la liste d'autocomplétion « Quantity » s'ouvre (prise fenêtrée) et reste 3 s dans le zoom
+      await page.keyboard.insertText('[Subtotal] / [Quantity] ');
       await page.waitForFunction(() => /\[Subtotal\] \/ \[Quantity\]/.test(document.querySelector('.cm-content')?.innerText || ''), null, { timeout: 5000 });
+      await sansAutocompletion();
       anchor(298.4);
       await shot('formule_cc');
       const nom = page.getByPlaceholder(/Donnez un nom/).filter({ visible: true }).last();
@@ -331,6 +338,7 @@ module.exports = (M) => {
       await page.keyboard.insertText('Share([Total] > 50)');
       await page.waitForFunction(() => /Share\(\[Total\] > 50\)/.test(document.querySelector('.cm-content')?.innerText || ''), null, { timeout: 5000 })
         .catch(() => log('expression non vue'));
+      await sansAutocompletion();
       anchor(324.3);
       await shot('expression');
       const nom = page.getByPlaceholder(/Donnez un nom/).filter({ visible: true }).last();
@@ -352,13 +360,41 @@ module.exports = (M) => {
     async b_m4_regrouper() {
       const page = P();
       await hoverAt(330.9, null, { xy: { x: 300, y: 800 }, dur: 0.6 });   // main en bas à gauche (330,9 → 333,0)
-      const resumer = page.getByRole('button', { name: 'Résumer', exact: true }).filter({ visible: true }).first();
+      const resumer = page.getByRole('button', { name: 'sum icon Résumer', exact: true }).filter({ visible: true }).first();
       await arriverCliquer(333.6, 333.75, resumer, { dur: 0.6 });
-      const bar = page.getByRole('complementary').filter({ visible: true }).last();
-      await page.getByText(/Regrouper par/).filter({ visible: true }).first().waitFor({ timeout: 10000 });
+      await page.getByRole('heading', { name: 'Regrouper par' }).waitFor({ timeout: 10000 });
       await sleep(100); anchor(333.9);
       await shot('barre_resumer');
-      M.dump && await M.dump();
+      // 334,0 → 338,8 : la main descend dans la liste « Regrouper par », qui défile jusqu'à la section Product
+      const item = (n) => page.getByRole('listitem', { name: n, exact: true }).filter({ visible: true }).first();
+      await hoverAt(334.4, item('User ID'), { dur: 0.5, ox: 0.25 });
+      await hoverAt(335.2, item('Tax'), { dur: 0.7, ox: 0.3 });
+      const cat = item('Category');
+      const yCat = async () => (await cat.boundingBox())?.y ?? 9999;
+      const yVoulu = 560;   // Category à mi-hauteur du panneau (zoom de l'original 338,5 → 340,6)
+      let reste = (await yCat()) - yVoulu;
+      log('défilement liste', Math.round(reste));
+      await molette(335.6, Math.max(0, reste * 0.55), 1.2, 10);
+      await hoverAt(337.2, null, { xy: { x: 1340, y: 650 }, dur: 0.4 });
+      reste = (await yCat()) - yVoulu;
+      if (reste > 5) await molette(337.4, reste, 0.9, 8);
+      await shot('liste_product');
+      await arriverCliquer(338.95, 339.0, cat, { dur: 0.6, ox: 0.2 });
+      await page.getByText(/par Product → Category/).first().waitFor({ timeout: 30000 }).catch(() => log('titre regroupé non vu'));
+      await page.getByText('Widget', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 30000 });
+      await sleep(150); anchor(339.25);
+      await shot('regroupe');
+      await arriverCliquer(340.4, 340.55, termine(), { dur: 0.6 });
+      await page.getByRole('heading', { name: 'Regrouper par' }).waitFor({ state: 'hidden', timeout: 10000 }).catch(() => log('barre latérale toujours ouverte'));
+      await sleep(400); anchor(340.8);
+      // 341,0 → 341,5 : la main remonte en traversant les barres (infobulles), vers le haut de la fenêtre
+      const barre = async (n, dy) => { const b = await box(page.getByText(n, { exact: true }).filter({ visible: true }).first()); return { x: b.x, y: b.y - dy }; };
+      await hoverAt(341.0, null, { xy: await barre('Widget', 60), dur: 0.4 });
+      await hoverAt(341.3, null, { xy: await barre('Gizmo', 260), dur: 0.3 });
+      await shot('infobulle');
+      await hoverAt(341.6, null, { xy: { x: 900, y: 100 }, dur: 0.3 });
+      await at(344.1); anchor(344.1);
+      await shot('fin_partie_b');
     },
   };
 };
