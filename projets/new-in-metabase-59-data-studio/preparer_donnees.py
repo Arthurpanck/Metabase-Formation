@@ -162,6 +162,12 @@ def objets(ids):
                 sync(db, attendu=('accounts_enriched',))
         out[cible] = t['id']
     T = traduire(db)
+    # métadonnées de « Comptes enrichis » réglées pendant la prise (propriétaire, couche de visibilité, style de date) : remises à zéro
+    te = T['accounts_enriched']['id']
+    api('PUT', f"/table/{te}", {"owner_user_id": None, "data_layer": "internal"})
+    for fd in T['accounts_enriched']['fields']:
+        if fd.get('settings'):
+            api('PUT', f"/field/{fd['id']}", {"settings": None})
     # segment et mesure de l'original sur « Comptes enrichis » (Active users, LTV), noms traduits
     te = T['accounts_enriched']['id']; F = {f['name']: f['id'] for f in T['accounts_enriched']['fields']}
     f = lambda n: ["field", F[n], None]

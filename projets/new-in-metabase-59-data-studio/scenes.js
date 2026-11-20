@@ -151,8 +151,9 @@ module.exports = (M) => {
       const ds = menu().getByRole('menuitem', { name: /Studio de données/ });
       await hoverAt(33.65, ds, { dur: 0.7 });
       await clickAt(34.2, ds, { dur: 0.3 });
-      await page.waitForURL(/data-studio/, { timeout: 15000 }); await pret();
-      anchor(34.6);
+      await page.waitForURL(/data-studio/, { timeout: 15000 });
+      // l'original arrive sur « Data structure » : coupe vers « Données connectées » (la 0.65 ouvre le guide)
+      await coupe(34.4, '/data-studio/data', () => barre('Données connectées').waitFor());
       await hoverAt(35.6, barre('Données connectées'), { dur: 0.9 });
       await shot('studio');
     },
@@ -322,9 +323,12 @@ module.exports = (M) => {
       await hoverAt(123.4, page.getByRole('radio', { name: /^17:24/ }), { dur: 0.5 });
       await shot('style_choisi');
       await hoverAt(124.0, page.getByText('Nom du compte', { exact: true }).filter({ visible: true }).first(), { dur: 0.6 });
-      const fermer = page.getByRole('button', { name: /Fermer/ }).filter({ visible: true }).last();
-      await hoverAt(127.2, fermer, { dur: 1.0 });
-      await clickAt(127.6, fermer, { dur: 0.2 });
+      // croix du panneau « Détails du champ » (lien, à droite du titre du panneau)
+      const tp = await box(page.getByText('Détails du champ', { exact: true }).first());
+      const croix = { x: M.cfg.viewport.w - 39, y: tp.y };
+      await hoverAt(127.2, null, { xy: croix, dur: 1.0 });
+      await clickAt(127.6, null, { xy: croix, dur: 0.2 });
+      await page.getByText('Détails du champ', { exact: true }).waitFor({ state: 'hidden', timeout: 5000 }).catch(() => log('panneau du champ encore ouvert'));
       await clickAt(129.7, page.getByRole('tab', { name: 'Segments' }), { dur: 0.8 });
       await sleep(400); await shot('onglet_segments');
     },
