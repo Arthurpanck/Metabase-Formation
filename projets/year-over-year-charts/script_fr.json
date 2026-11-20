@@ -1,0 +1,177 @@
+{
+ "_doc": "Doublage FR de « Year over year charts | Metabase tutorial » (265,3 s), rejoué dans Metabase 0.65.6.2 en français. t = instant (s) dans la vidéo d'origine : début du fragment Whisper, ou d'un mot (horodatage par mot de transcription_en.json) pour ne jamais annoncer une action avant qu'elle ait lieu (24,10 « and » ; 86,40 « Il y a 1 mois » au clic dans le champ du nom). Contrôle : longueur lue / 14 ≤ t suivant − t pour chaque réplique. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe. Écrit en voyant les planches de travail/year-over-year-charts/contexte/. Choix : les deux renvois au lien de la description sont supprimés (26,80 : description des barres de la question ouverte, « Cette année » en vert / « Il y a 1 an » en rose ; 256,08 : « Et voici le résultat final. À bientôt ! ») ; aucune mention de version, d'abonnement ou de tutoriel. Offset lu « offsète » ; « Orders » lu « table des commandes » ; « Created At » lu « date de création » ; -1 / -12 lus « moins un » / « moins douze » ; « Il y a 1 an » lu « il y a un an » ; « Axes » lu « onglet des axes » (PIÈGES : « Access »). Années de l'écran FR (données décalées de +3 ans) : avril 2026 / avril 2025 au lieu d'avril 2023 / 2022. Axe séparé : en 0.65 le graphique n'a qu'un axe ; l'option est présentée comme une précaution (205,56 : « Metabase peut séparer l'axe si… » ; 213,96 : « je désactive donc »), sans dire que ce graphique est séparé. « metric » rendu sans « métrique » (lu à l'anglaise, PIÈGES v30). Réplique de 161,32 coupée après la génération (silence à 4,30 s du clip, aucun crédit) : « période actuelle : l'année » posée à 166,9, au clic sur « Actuel » (QA).",
+ "repliques": [
+  {
+   "t": 1.54,
+   "texte": "Bonjour à tous ! Voyons comment comparer des périodes de temps dans Metabase. Voici quelques représentations possibles :"
+  },
+  {
+   "t": 10.6,
+   "texte": "la tendance récente, un tableau d'évolution, ou un graphique sur un an."
+  },
+  {
+   "t": 17.0,
+   "texte": "Je vais vous montrer comment construire ce graphique : chaque mois de cette année,"
+  },
+  {
+   "t": 24.1,
+   "texte": "comparé au même mois, un an plus tôt."
+  },
+  {
+   "t": 26.8,
+   "texte": "Les barres vertes, c'est « Cette année », et les roses, « Il y a 1 an ».",
+   "texte_oral": "Les barres vertes, c'est cette année, et les roses, il y a un an."
+  },
+  {
+   "t": 34.5,
+   "texte": "J'utilise la base d'exemple de Metabase : suivez avec moi !"
+  },
+  {
+   "t": 39.58,
+   "texte": "Je crée une « Question » sur la table « Orders »,",
+   "texte_oral": "Je crée une question sur la table des commandes,"
+  },
+  {
+   "t": 43.78,
+   "texte": "et je calcule la « Somme de ... » de « Total », par « Created At », au mois.",
+   "texte_oral": "et je calcule la somme du total, par date de création, au mois."
+  },
+  {
+   "t": 49.04,
+   "texte": "Voyons l'« Aperçu » : un tableau avec une ligne agrégée par mois."
+  },
+  {
+   "t": 55.48,
+   "texte": "C'est la forme à donner à vos données avant de construire un graphique sur un an."
+  },
+  {
+   "t": 63.5,
+   "texte": "Pour voir les deux périodes sur un même graphique,"
+  },
+  {
+   "t": 68.26,
+   "texte": "il faut une colonne pour chacune d'elles dans le tableau."
+  },
+  {
+   "t": 74.14,
+   "texte": "Voici l'astuce : dans « Résumer », j'ajoute une « Expression personnalisée »."
+  },
+  {
+   "t": 80.34,
+   "texte": "J'écris Offset, appliqué à la somme de « Total »,",
+   "texte_oral": "J'écris offsète, appliqué à la somme de total,"
+  },
+  {
+   "t": 86.4,
+   "texte": "je la nomme « Il y a 1 mois »,",
+   "texte_oral": "je la nomme il y a un mois,"
+  },
+  {
+   "t": 89.7,
+   "texte": "je valide, et j'actualise."
+  },
+  {
+   "t": 92.06,
+   "texte": "Voici une nouvelle colonne : la « Somme de Total », décalée d'une ligne.",
+   "texte_oral": "Voici une nouvelle colonne : la somme du total, décalée d'une ligne."
+  },
+  {
+   "t": 97.74,
+   "texte": "Chaque cellule reprend la « Somme de Total » décalée de -1, c'est-à-dire celle du mois précédent.",
+   "texte_oral": "Chaque cellule reprend la somme du total décalée de moins un, c'est-à-dire celle du mois précédent."
+  },
+  {
+   "t": 106.52,
+   "texte": "Bien sûr, je peux décaler du nombre de mois voulu :"
+  },
+  {
+   "t": 110.34,
+   "texte": "si -1 donne le mois précédent,",
+   "texte_oral": "si moins un donne le mois précédent,"
+  },
+  {
+   "t": 115.12,
+   "texte": "-12 donne le même mois, un an plus tôt. Je la renomme « Il y a 1 an » et je mets à jour.",
+   "texte_oral": "moins douze donne le même mois, un an plus tôt. Je la renomme il y a un an, et je mets à jour."
+  },
+  {
+   "t": 122.72,
+   "texte": "Dans l'aperçu, rien de parlant : il est trop petit."
+  },
+  {
+   "t": 127.86,
+   "texte": "Je passe donc en visualisation, puis je bascule vers le tableau."
+  },
+  {
+   "t": 133.88,
+   "texte": "Voilà. Regardez avril 2026 : sa valeur réelle et, dans la colonne voisine, celle d'avril 2025.",
+   "texte_oral": "Voilà. Regardez avril deux mille vingt-six : sa valeur réelle et, dans la colonne voisine, celle d'avril deux mille vingt-cinq."
+  },
+  {
+   "t": 147.3,
+   "texte": "Bien, on y est presque. Il manque une chose : je ne veux pas tout l'historique."
+  },
+  {
+   "t": 155.84,
+   "texte": "Je veux seulement les mois de cette année, face à ceux de l'an passé."
+  },
+  {
+   "t": 161.32,
+   "texte": "Je retourne dans l'« Éditeur » et j'ajoute un « Filtre » sur « Created At: Mois »,",
+   "texte_oral": "Je retourne dans l'éditeur et j'ajoute un filtre sur la date de création,"
+  },
+  {
+   "t": 166.9,
+   "texte": "période « Actuel » : « Année ».",
+   "texte_oral": "période actuelle : l'année."
+  },
+  {
+   "t": 171.46,
+   "texte": "Point clé : ce filtre doit venir après le bloc « Résumer »."
+  },
+  {
+   "t": 175.92,
+   "texte": "Si j'ajoute ce filtre avant, il restreint juste les données de départ, et le décalage ne trouvera aucune donnée pour l'année précédente."
+  },
+  {
+   "t": 187.74,
+   "texte": "Je clique donc sur « Visualiser », puis je passe en « Barres »."
+  },
+  {
+   "t": 196.5,
+   "texte": "Encore quelques réglages avant que ce soit prêt. Un détail qui passe facilement inaperçu :"
+  },
+  {
+   "t": 205.56,
+   "texte": "Metabase peut séparer l'axe si les séries sont très éloignées. Pour comparer, il faut la même échelle."
+  },
+  {
+   "t": 213.96,
+   "texte": "Dans « Options Barres », onglet « Axes », je désactive donc la séparation de l'axe des ordonnées.",
+   "texte_oral": "Dans les options des barres, onglet des axes, je désactive donc la séparation de l'axe des ordonnées."
+  },
+  {
+   "t": 222.46,
+   "texte": "Je renomme aussi la série de l'année en cours : « Somme de Total » devient « Cette année ».",
+   "texte_oral": "Je renomme aussi la série de l'année en cours : somme de total devient cette année."
+  },
+  {
+   "t": 231.68,
+   "texte": "Je change aussi l'ordre des séries : les barres « Il y a 1 an » doivent passer avant celles de « Cette année ».",
+   "texte_oral": "Je change aussi l'ordre des séries : les barres d'il y a un an doivent passer avant celles de cette année."
+  },
+  {
+   "t": 243.96,
+   "texte": "Et voilà un graphique d'une année sur l'autre !"
+  },
+  {
+   "t": 247.88,
+   "texte": "En résumé : une « Expression personnalisée » Offset, un filtre sur cette année, et des réglages du graphique.",
+   "texte_oral": "En résumé : une expression personnalisée offsète, un filtre sur cette année, et des réglages du graphique."
+  },
+  {
+   "t": 256.08,
+   "texte": "Et voici le résultat final. À bientôt !"
+  }
+ ]
+}

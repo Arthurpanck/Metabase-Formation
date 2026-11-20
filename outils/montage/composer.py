@@ -308,7 +308,8 @@ def logo_points(dr, x, y, pas=20, r=7, motif=None):
 
 
 # ---------- écran de fin (optionnel) : montage.fin_logo = {"debut": t, "fondu": 0.8, "pas": 30, "rayon": 10,
-#   "fond": "#RRGGBB", "motif": ["..o..", ...] (voir logo_points), "logo_retard": s, "logo_fondu": s}
+#   "fond": "#RRGGBB", "motif": ["..o..", ...] (voir logo_points), "logo_retard": s, "logo_fondu": s, "noir": t}
+# "noir" : instant de la coupe au noir des dernières images (vidéo 050), posée par-dessus le logo
 # logo de points centré sur le fond, après le fondu de fin de la fenêtre (montage.fondu_fin) ; avec logo_retard, l'image
 # passe d'abord au fond uni, puis le logo apparaît en fondu (logo_fondu, défaut 0,4 s) logo_retard s après « debut »
 FIN = mt.get('fin_logo')
@@ -559,6 +560,8 @@ def compose(frame, tau):
             u = min(1.0, max(0.0, u))
             fin = FIN_FOND * (1 - u) + FIN_IMG * u
         out = np.clip(fin * k + out.astype(np.float32) * (1 - k), 0, 255).astype(np.uint8)
+        if FIN.get('noir') is not None and tau >= FIN['noir']:   # passage au noir final (coupe), après le logo
+            out = np.zeros_like(out)
     if ANNOT:
         out = np.clip(dessiner_annotations(out.astype(np.float32), tau), 0, 255).astype(np.uint8)
     if INTRO and tau < INTRO['fin']:

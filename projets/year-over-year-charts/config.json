@@ -1,0 +1,180 @@
+{
+ "titre": "Year over year charts | Metabase tutorial",
+ "source": "videos_en/050_Avance_Year_over_year_charts_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1380,
+  "h": 806
+ },
+ "dpr": 1.739,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 265.3,
+  "fond": "#ECF5FA",
+  "fenetre_largeur": 1452,
+  "fenetre_haut": 116,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_auto_marge": 60,
+  "zooms": [
+   [
+    8.75,
+    9.3,
+    14.95,
+    15.45,
+    630,
+    380,
+    1.703,
+    [
+     [
+      9.3,
+      10.95,
+      630,
+      380,
+      1.703
+     ],
+     [
+      11.45,
+      12.45,
+      227,
+      244,
+      3.448
+     ],
+     [
+      13.0,
+      13.75,
+      166,
+      609,
+      2.685
+     ],
+     [
+      14.3,
+      14.95,
+      1086,
+      397,
+      2.0
+     ]
+    ]
+   ],
+   [
+    53.15,
+    53.75,
+    60.05,
+    60.55,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    75.35,
+    75.85,
+    90.2,
+    90.8,
+    "auto",
+    null,
+    2.0,
+    [
+     [
+      75.85,
+      76.4,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      76.85,
+      77.15,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      77.55,
+      86.2,
+      408,
+      391,
+      2.0
+     ],
+     [
+      86.7,
+      90.2,
+      "auto",
+      null,
+      2.0
+     ]
+    ]
+   ],
+   [
+    94.35,
+    94.85,
+    99.55,
+    100.05,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    107.25,
+    107.85,
+    119.95,
+    120.45,
+    250,
+    752,
+    2.0
+   ],
+   [
+    161.3,
+    161.85,
+    162.85,
+    163.4,
+    "auto",
+    null,
+    2.0
+   ],
+   [
+    215.85,
+    216.4,
+    218.05,
+    218.55,
+    30,
+    505,
+    2.0
+   ]
+  ],
+  "fondu_fin": [
+   259.0,
+   259.05
+  ],
+  "fin_logo": {
+   "debut": 259.05,
+   "fondu": 0.05,
+   "fond": "#ECF5FA",
+   "pas": 35,
+   "rayon": 12,
+   "logo_retard": 1.2,
+   "logo_fondu": 0.75,
+   "motif": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "noir": 265.13
+  },
+  "_zooms": "instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; zoom 1 : points fixes calculés pour centrer chaque carte du tableau de bord FR (P = (f·c − S)/(f − 1)) ; autres : curseur FR (auto, borné par zoom_auto_marge), une étape par geste (expression puis nom)",
+  "_fin": "coupe sèche de la fenêtre à 259,05 (fondu_fin), fond uni, logo de points de l'original (motif relevé) en fondu 260,25-261,0, coupe au noir à 265,13 (fin_logo.noir) ; pas de « Subscribe » dans l'original"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
