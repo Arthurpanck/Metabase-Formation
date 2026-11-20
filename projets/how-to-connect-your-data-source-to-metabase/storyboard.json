@@ -1,0 +1,382 @@
+{
+ "source": "videos_en/061_Avance_How_to_connect_your_data_source_to_Metabase.mp4",
+ "duree": 160.0,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 0.72,
+   "texte_en": "What's up guys?"
+  },
+  {
+   "t": 0.8,
+   "fin": 6.34,
+   "texte_en": "This is Matthew from Metabase, and I want to show you how fast you can get connected to your database and start analyzing your data."
+  },
+  {
+   "t": 6.7,
+   "fin": 8.92,
+   "texte_en": "And you can do this whether you're technical or non-technical."
+  },
+  {
+   "t": 9.12,
+   "fin": 10.64,
+   "texte_en": "So let's jump right into it."
+  },
+  {
+   "t": 10.9,
+   "fin": 13.36,
+   "texte_en": "Here we have a fresh instance of Metabase running."
+  },
+  {
+   "t": 13.82,
+   "fin": 20.6,
+   "texte_en": "I've gone through the first couple steps, but the next step is to add your data, and you can connect to your database or your data warehouse."
+  },
+  {
+   "t": 20.84,
+   "fin": 22.82,
+   "texte_en": "In this example, we'll be connecting to Postgres."
+  },
+  {
+   "t": 23.24,
+   "fin": 25.32,
+   "texte_en": "So I'll go ahead and click on Postgres."
+  },
+  {
+   "t": 25.32,
+   "fin": 29.1,
+   "texte_en": "For our display name, I'm going to put in taco shop."
+  },
+  {
+   "t": 29.62,
+   "fin": 33.24,
+   "texte_en": "You can always change this later, but this is how it shows up for your users in Metabase."
+  },
+  {
+   "t": 33.92,
+   "fin": 40.26,
+   "texte_en": "Next, go ahead and get the host name, the port, the database name, username, and password, and I'll see you in a second."
+  },
+  {
+   "t": 43.86,
+   "fin": 46.9,
+   "texte_en": "Once you have that added, we can come over here to schemas."
+  },
+  {
+   "t": 47.14,
+   "fin": 52.68,
+   "texte_en": "You can select all, or I'm going to go only these, and I only want to see our public schema."
+  },
+  {
+   "t": 52.96,
+   "fin": 53.94,
+   "texte_en": "So I'll put that in there."
+  },
+  {
+   "t": 54.2,
+   "fin": 57.26,
+   "texte_en": "And we have more advanced security like SSL or SSH."
+  },
+  {
+   "t": 57.68,
+   "fin": 59.06,
+   "texte_en": "So you can turn that on if you want."
+  },
+  {
+   "t": 59.26,
+   "fin": 61.04,
+   "texte_en": "And then we're going to hit connect database."
+  },
+  {
+   "t": 63.14,
+   "fin": 67.64,
+   "texte_en": "Next, we'll go ahead and click finish and take me to Metabase."
+  },
+  {
+   "t": 68.68,
+   "fin": 74.36,
+   "texte_en": "And depending on the size of your data warehouse, or your database, this may take a little bit time to sync."
+  },
+  {
+   "t": 74.64,
+   "fin": 78.84,
+   "texte_en": "But once it's there, any user can log in and start playing around with the data."
+  },
+  {
+   "t": 79.2,
+   "fin": 85.42,
+   "texte_en": "So we'll go to databases, we'll go to taco shop, and we'll click on taco shop orders."
+  },
+  {
+   "t": 86.92,
+   "fin": 90.04,
+   "texte_en": "Once this loads, there's some really cool things that we can do."
+  },
+  {
+   "t": 90.24,
+   "fin": 98.86,
+   "texte_en": "Like if I hover over item, I can see the six distinct menu items, I can hover over here and I can see average min and max for the price."
+  },
+  {
+   "t": 99.38,
+   "fin": 102.94,
+   "texte_en": "But say I don't know SQL, I want to see our sales over time."
+  },
+  {
+   "t": 103.26,
+   "fin": 104.48,
+   "texte_en": "How could I do something like that?"
+  },
+  {
+   "t": 104.68,
+   "fin": 108.58,
+   "texte_en": "Well, I could just click on total, and I can say sum over time."
+  },
+  {
+   "t": 109.98,
+   "fin": 110.1,
+   "texte_en": "Cool."
+  },
+  {
+   "t": 110.26,
+   "fin": 114.08,
+   "texte_en": "Now we're looking at our total sales over time, we're looking at it by week."
+  },
+  {
+   "t": 114.42,
+   "fin": 115.8,
+   "texte_en": "But let's look at this by month."
+  },
+  {
+   "t": 116.24,
+   "fin": 117.34,
+   "texte_en": "So we can click that."
+  },
+  {
+   "t": 118.06,
+   "fin": 119.8,
+   "texte_en": "And we have this nice line chart."
+  },
+  {
+   "t": 119.94,
+   "fin": 125.1,
+   "texte_en": "If I go here and hover, you can see that in the tooltip, we have a date, we have a sum of total."
+  },
+  {
+   "t": 125.42,
+   "fin": 130.32,
+   "texte_en": "And you can see that we're down negative 13% compared to the previous month."
+  },
+  {
+   "t": 130.84,
+   "fin": 134.42,
+   "texte_en": "Maybe here we have like this spike, we want to know what happened."
+  },
+  {
+   "t": 135.02,
+   "fin": 140.18,
+   "texte_en": "So right out of the box, I can just click on this and I can say let's break this out by item."
+  },
+  {
+   "t": 141.44,
+   "fin": 148.14,
+   "texte_en": "This loads and now I see our six menu items and I can see our California burrito have the top sales."
+  },
+  {
+   "t": 148.62,
+   "fin": 149.42,
+   "texte_en": "Thanks for watching guys."
+  },
+  {
+   "t": 149.62,
+   "fin": 155.46,
+   "texte_en": "And if you want to connect to your own database and start analyzing data with meta base, you can try it free for 14 days."
+  },
+  {
+   "t": 155.82,
+   "fin": 156.14,
+   "texte_en": "See ya."
+  }
+ ],
+ "zooms": [
+  [
+   24.0,
+   24.1,
+   29.8,
+   30.4,
+   1.556
+  ],
+  [
+   34.4,
+   34.6,
+   39.5,
+   40.2,
+   1.966
+  ],
+  [
+   47.1,
+   47.3,
+   53.3,
+   54.0,
+   1.556
+  ],
+  [
+   55.8,
+   55.9,
+   60.6,
+   61.8,
+   1.973
+  ],
+  [
+   63.8,
+   64.1,
+   66.9,
+   67.8,
+   1.558
+  ],
+  [
+   79.6,
+   80.3,
+   86.2,
+   86.9,
+   1.595
+  ],
+  [
+   90.3,
+   90.6,
+   94.0,
+   95.1,
+   1.988
+  ],
+  [
+   95.5,
+   95.9,
+   99.4,
+   100.0,
+   1.984
+  ],
+  [
+   105.4,
+   105.8,
+   108.1,
+   109.0,
+   1.557
+  ],
+  [
+   113.9,
+   114.1,
+   115.9,
+   116.6,
+   1.477
+  ],
+  [
+   120.8,
+   121.3,
+   128.6,
+   129.7,
+   1.964
+  ],
+  [
+   130.8,
+   131.4,
+   133.4,
+   134.4,
+   1.585
+  ],
+  [
+   136.7,
+   137.3,
+   139.7,
+   140.7,
+   1.557
+  ],
+  [
+   148.1,
+   148.2,
+   159.8,
+   159.9,
+   1.015
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.429,
+   0.951
+  ],
+  [
+   0.308,
+   0.825
+  ],
+  [
+   0.329,
+   1.005
+  ],
+  [
+   0.481,
+   0.942
+  ],
+  [
+   0.498,
+   1.013
+  ],
+  [
+   0.564,
+   0.705
+  ],
+  [
+   0.274,
+   0.055
+  ],
+  [
+   0.47,
+   0.058
+  ],
+  [
+   0.701,
+   0.158
+  ],
+  [
+   0.599,
+   0.768
+  ],
+  [
+   0.93,
+   0.269
+  ],
+  [
+   0.898,
+   0.078
+  ],
+  [
+   0.905,
+   0.229
+  ],
+  [
+   -2.986,
+   -0.501
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  100,
+  72,
+  1704,
+  876
+ ],
+ "changements_ecran": [
+  10.6,
+  24.4,
+  25.6,
+  35.0,
+  59.4,
+  80.8,
+  91.0,
+  96.2,
+  99.0,
+  131.8,
+  148.4,
+  156.6
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}

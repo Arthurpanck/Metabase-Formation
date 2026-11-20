@@ -1,0 +1,3204 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.7,
+   "text": " What's up guys? This is Matthew from Metabase, and I want to show you how fast you can get",
+   "words": [
+    [
+     0.0,
+     0.44,
+     " What's"
+    ],
+    [
+     0.44,
+     0.5,
+     " up"
+    ],
+    [
+     0.5,
+     0.72,
+     " guys?"
+    ],
+    [
+     0.8,
+     0.9,
+     " This"
+    ],
+    [
+     0.9,
+     1.08,
+     " is"
+    ],
+    [
+     1.08,
+     1.32,
+     " Matthew"
+    ],
+    [
+     1.32,
+     1.56,
+     " from"
+    ],
+    [
+     1.56,
+     1.9,
+     " Metabase,"
+    ],
+    [
+     2.1,
+     2.18,
+     " and"
+    ],
+    [
+     2.18,
+     2.28,
+     " I"
+    ],
+    [
+     2.28,
+     2.38,
+     " want"
+    ],
+    [
+     2.38,
+     2.48,
+     " to"
+    ],
+    [
+     2.48,
+     2.64,
+     " show"
+    ],
+    [
+     2.64,
+     2.76,
+     " you"
+    ],
+    [
+     2.76,
+     2.96,
+     " how"
+    ],
+    [
+     2.96,
+     3.22,
+     " fast"
+    ],
+    [
+     3.22,
+     3.42,
+     " you"
+    ],
+    [
+     3.42,
+     3.56,
+     " can"
+    ],
+    [
+     3.56,
+     3.7,
+     " get"
+    ]
+   ]
+  },
+  {
+   "start": 3.7,
+   "end": 7.68,
+   "text": " connected to your database and start analyzing your data. And you can do this whether you're",
+   "words": [
+    [
+     3.7,
+     4.04,
+     " connected"
+    ],
+    [
+     4.04,
+     4.28,
+     " to"
+    ],
+    [
+     4.28,
+     4.44,
+     " your"
+    ],
+    [
+     4.44,
+     4.74,
+     " database"
+    ],
+    [
+     4.74,
+     5.02,
+     " and"
+    ],
+    [
+     5.02,
+     5.28,
+     " start"
+    ],
+    [
+     5.28,
+     5.78,
+     " analyzing"
+    ],
+    [
+     5.78,
+     6.04,
+     " your"
+    ],
+    [
+     6.04,
+     6.34,
+     " data."
+    ],
+    [
+     6.7,
+     6.78,
+     " And"
+    ],
+    [
+     6.78,
+     6.88,
+     " you"
+    ],
+    [
+     6.88,
+     7.0,
+     " can"
+    ],
+    [
+     7.0,
+     7.12,
+     " do"
+    ],
+    [
+     7.12,
+     7.26,
+     " this"
+    ],
+    [
+     7.26,
+     7.44,
+     " whether"
+    ],
+    [
+     7.44,
+     7.68,
+     " you're"
+    ]
+   ]
+  },
+  {
+   "start": 7.68,
+   "end": 13.04,
+   "text": " technical or non-technical. So let's jump right into it. Here we have a fresh instance of Metabase",
+   "words": [
+    [
+     7.68,
+     7.94,
+     " technical"
+    ],
+    [
+     7.94,
+     8.36,
+     " or"
+    ],
+    [
+     8.36,
+     8.54,
+     " non"
+    ],
+    [
+     8.54,
+     8.92,
+     "-technical."
+    ],
+    [
+     9.12,
+     9.2,
+     " So"
+    ],
+    [
+     9.2,
+     9.42,
+     " let's"
+    ],
+    [
+     9.42,
+     9.56,
+     " jump"
+    ],
+    [
+     9.56,
+     9.76,
+     " right"
+    ],
+    [
+     9.76,
+     10.06,
+     " into"
+    ],
+    [
+     10.06,
+     10.64,
+     " it."
+    ],
+    [
+     10.9,
+     11.12,
+     " Here"
+    ],
+    [
+     11.12,
+     11.36,
+     " we"
+    ],
+    [
+     11.36,
+     11.5,
+     " have"
+    ],
+    [
+     11.5,
+     11.64,
+     " a"
+    ],
+    [
+     11.64,
+     11.84,
+     " fresh"
+    ],
+    [
+     11.84,
+     12.28,
+     " instance"
+    ],
+    [
+     12.28,
+     12.58,
+     " of"
+    ],
+    [
+     12.58,
+     13.04,
+     " Metabase"
+    ]
+   ]
+  },
+  {
+   "start": 13.04,
+   "end": 17.48,
+   "text": " running. I've gone through the first couple steps, but the next step is to add your data,",
+   "words": [
+    [
+     13.04,
+     13.36,
+     " running."
+    ],
+    [
+     13.82,
+     13.9,
+     " I've"
+    ],
+    [
+     13.9,
+     14.04,
+     " gone"
+    ],
+    [
+     14.04,
+     14.2,
+     " through"
+    ],
+    [
+     14.2,
+     14.36,
+     " the"
+    ],
+    [
+     14.36,
+     14.56,
+     " first"
+    ],
+    [
+     14.56,
+     14.88,
+     " couple"
+    ],
+    [
+     14.88,
+     15.16,
+     " steps,"
+    ],
+    [
+     15.16,
+     15.64,
+     " but"
+    ],
+    [
+     15.64,
+     15.78,
+     " the"
+    ],
+    [
+     15.78,
+     15.96,
+     " next"
+    ],
+    [
+     15.96,
+     16.22,
+     " step"
+    ],
+    [
+     16.22,
+     16.52,
+     " is"
+    ],
+    [
+     16.52,
+     16.74,
+     " to"
+    ],
+    [
+     16.74,
+     16.98,
+     " add"
+    ],
+    [
+     16.98,
+     17.16,
+     " your"
+    ],
+    [
+     17.16,
+     17.48,
+     " data,"
+    ]
+   ]
+  },
+  {
+   "start": 17.48,
+   "end": 21.46,
+   "text": " and you can connect to your database or your data warehouse. In this example,",
+   "words": [
+    [
+     17.48,
+     17.88,
+     " and"
+    ],
+    [
+     17.88,
+     17.98,
+     " you"
+    ],
+    [
+     17.98,
+     18.16,
+     " can"
+    ],
+    [
+     18.16,
+     18.4,
+     " connect"
+    ],
+    [
+     18.4,
+     18.6,
+     " to"
+    ],
+    [
+     18.6,
+     18.74,
+     " your"
+    ],
+    [
+     18.74,
+     19.16,
+     " database"
+    ],
+    [
+     19.16,
+     19.62,
+     " or"
+    ],
+    [
+     19.62,
+     19.86,
+     " your"
+    ],
+    [
+     19.86,
+     20.16,
+     " data"
+    ],
+    [
+     20.16,
+     20.6,
+     " warehouse."
+    ],
+    [
+     20.84,
+     20.9,
+     " In"
+    ],
+    [
+     20.9,
+     21.06,
+     " this"
+    ],
+    [
+     21.06,
+     21.46,
+     " example,"
+    ]
+   ]
+  },
+  {
+   "start": 21.46,
+   "end": 25.32,
+   "text": " we'll be connecting to Postgres. So I'll go ahead and click on Postgres.",
+   "words": [
+    [
+     21.46,
+     21.74,
+     " we'll"
+    ],
+    [
+     21.74,
+     21.88,
+     " be"
+    ],
+    [
+     21.88,
+     22.18,
+     " connecting"
+    ],
+    [
+     22.18,
+     22.44,
+     " to"
+    ],
+    [
+     22.44,
+     22.82,
+     " Postgres."
+    ],
+    [
+     23.24,
+     23.42,
+     " So"
+    ],
+    [
+     23.42,
+     23.58,
+     " I'll"
+    ],
+    [
+     23.58,
+     23.72,
+     " go"
+    ],
+    [
+     23.72,
+     23.98,
+     " ahead"
+    ],
+    [
+     23.98,
+     24.28,
+     " and"
+    ],
+    [
+     24.28,
+     24.5,
+     " click"
+    ],
+    [
+     24.5,
+     24.72,
+     " on"
+    ],
+    [
+     24.72,
+     25.32,
+     " Postgres."
+    ]
+   ]
+  },
+  {
+   "start": 25.32,
+   "end": 30.64,
+   "text": " For our display name, I'm going to put in taco shop. You can always change this later,",
+   "words": [
+    [
+     25.32,
+     26.1,
+     " For"
+    ],
+    [
+     26.1,
+     26.32,
+     " our"
+    ],
+    [
+     26.32,
+     26.76,
+     " display"
+    ],
+    [
+     26.76,
+     27.1,
+     " name,"
+    ],
+    [
+     27.32,
+     27.42,
+     " I'm"
+    ],
+    [
+     27.42,
+     27.52,
+     " going"
+    ],
+    [
+     27.52,
+     27.64,
+     " to"
+    ],
+    [
+     27.64,
+     27.82,
+     " put"
+    ],
+    [
+     27.82,
+     28.18,
+     " in"
+    ],
+    [
+     28.18,
+     28.74,
+     " taco"
+    ],
+    [
+     28.74,
+     29.1,
+     " shop."
+    ],
+    [
+     29.62,
+     29.62,
+     " You"
+    ],
+    [
+     29.62,
+     29.74,
+     " can"
+    ],
+    [
+     29.74,
+     29.94,
+     " always"
+    ],
+    [
+     29.94,
+     30.22,
+     " change"
+    ],
+    [
+     30.22,
+     30.4,
+     " this"
+    ],
+    [
+     30.4,
+     30.64,
+     " later,"
+    ]
+   ]
+  },
+  {
+   "start": 30.64,
+   "end": 36.22,
+   "text": " but this is how it shows up for your users in Metabase. Next, go ahead and get the host name,",
+   "words": [
+    [
+     30.64,
+     30.88,
+     " but"
+    ],
+    [
+     30.88,
+     31.04,
+     " this"
+    ],
+    [
+     31.04,
+     31.18,
+     " is"
+    ],
+    [
+     31.18,
+     31.34,
+     " how"
+    ],
+    [
+     31.34,
+     31.48,
+     " it"
+    ],
+    [
+     31.48,
+     31.66,
+     " shows"
+    ],
+    [
+     31.66,
+     31.86,
+     " up"
+    ],
+    [
+     31.86,
+     32.02,
+     " for"
+    ],
+    [
+     32.02,
+     32.2,
+     " your"
+    ],
+    [
+     32.2,
+     32.54,
+     " users"
+    ],
+    [
+     32.54,
+     32.84,
+     " in"
+    ],
+    [
+     32.84,
+     33.24,
+     " Metabase."
+    ],
+    [
+     33.92,
+     34.32,
+     " Next,"
+    ],
+    [
+     34.78,
+     34.96,
+     " go"
+    ],
+    [
+     34.96,
+     35.12,
+     " ahead"
+    ],
+    [
+     35.12,
+     35.36,
+     " and"
+    ],
+    [
+     35.36,
+     35.5,
+     " get"
+    ],
+    [
+     35.5,
+     35.7,
+     " the"
+    ],
+    [
+     35.7,
+     35.9,
+     " host"
+    ],
+    [
+     35.9,
+     36.22,
+     " name,"
+    ]
+   ]
+  },
+  {
+   "start": 36.5,
+   "end": 40.26,
+   "text": " the port, the database name, username, and password, and I'll see you in a second.",
+   "words": [
+    [
+     36.5,
+     36.58,
+     " the"
+    ],
+    [
+     36.58,
+     36.86,
+     " port,"
+    ],
+    [
+     37.12,
+     37.18,
+     " the"
+    ],
+    [
+     37.18,
+     37.5,
+     " database"
+    ],
+    [
+     37.5,
+     37.96,
+     " name,"
+    ],
+    [
+     38.14,
+     38.36,
+     " username,"
+    ],
+    [
+     38.38,
+     38.86,
+     " and"
+    ],
+    [
+     38.86,
+     39.2,
+     " password,"
+    ],
+    [
+     39.38,
+     39.5,
+     " and"
+    ],
+    [
+     39.5,
+     39.62,
+     " I'll"
+    ],
+    [
+     39.62,
+     39.76,
+     " see"
+    ],
+    [
+     39.76,
+     39.84,
+     " you"
+    ],
+    [
+     39.84,
+     39.92,
+     " in"
+    ],
+    [
+     39.92,
+     40.02,
+     " a"
+    ],
+    [
+     40.02,
+     40.26,
+     " second."
+    ]
+   ]
+  },
+  {
+   "start": 43.86,
+   "end": 48.16,
+   "text": " Once you have that added, we can come over here to schemas. You can select all,",
+   "words": [
+    [
+     43.86,
+     44.26,
+     " Once"
+    ],
+    [
+     44.26,
+     44.4,
+     " you"
+    ],
+    [
+     44.4,
+     44.54,
+     " have"
+    ],
+    [
+     44.54,
+     44.7,
+     " that"
+    ],
+    [
+     44.7,
+     45.06,
+     " added,"
+    ],
+    [
+     45.26,
+     45.5,
+     " we"
+    ],
+    [
+     45.5,
+     45.68,
+     " can"
+    ],
+    [
+     45.68,
+     45.88,
+     " come"
+    ],
+    [
+     45.88,
+     46.04,
+     " over"
+    ],
+    [
+     46.04,
+     46.24,
+     " here"
+    ],
+    [
+     46.24,
+     46.46,
+     " to"
+    ],
+    [
+     46.46,
+     46.9,
+     " schemas."
+    ],
+    [
+     47.14,
+     47.18,
+     " You"
+    ],
+    [
+     47.18,
+     47.36,
+     " can"
+    ],
+    [
+     47.36,
+     47.76,
+     " select"
+    ],
+    [
+     47.76,
+     48.16,
+     " all,"
+    ]
+   ]
+  },
+  {
+   "start": 48.48,
+   "end": 53.74,
+   "text": " or I'm going to go only these, and I only want to see our public schema. So I'll put that in",
+   "words": [
+    [
+     48.48,
+     48.8,
+     " or"
+    ],
+    [
+     48.8,
+     49.14,
+     " I'm"
+    ],
+    [
+     49.14,
+     49.28,
+     " going"
+    ],
+    [
+     49.28,
+     49.54,
+     " to"
+    ],
+    [
+     49.54,
+     49.74,
+     " go"
+    ],
+    [
+     49.74,
+     50.1,
+     " only"
+    ],
+    [
+     50.1,
+     50.48,
+     " these,"
+    ],
+    [
+     50.82,
+     50.9,
+     " and"
+    ],
+    [
+     50.9,
+     51.08,
+     " I"
+    ],
+    [
+     51.08,
+     51.46,
+     " only"
+    ],
+    [
+     51.46,
+     51.64,
+     " want"
+    ],
+    [
+     51.64,
+     51.74,
+     " to"
+    ],
+    [
+     51.74,
+     51.9,
+     " see"
+    ],
+    [
+     51.9,
+     52.04,
+     " our"
+    ],
+    [
+     52.04,
+     52.28,
+     " public"
+    ],
+    [
+     52.28,
+     52.68,
+     " schema."
+    ],
+    [
+     52.96,
+     53.2,
+     " So"
+    ],
+    [
+     53.2,
+     53.32,
+     " I'll"
+    ],
+    [
+     53.32,
+     53.42,
+     " put"
+    ],
+    [
+     53.42,
+     53.58,
+     " that"
+    ],
+    [
+     53.58,
+     53.74,
+     " in"
+    ]
+   ]
+  },
+  {
+   "start": 53.74,
+   "end": 59.06,
+   "text": " there. And we have more advanced security like SSL or SSH. So you can turn that on if you want.",
+   "words": [
+    [
+     53.74,
+     53.94,
+     " there."
+    ],
+    [
+     54.2,
+     54.4,
+     " And"
+    ],
+    [
+     54.4,
+     54.52,
+     " we"
+    ],
+    [
+     54.52,
+     54.66,
+     " have"
+    ],
+    [
+     54.66,
+     54.94,
+     " more"
+    ],
+    [
+     54.94,
+     55.28,
+     " advanced"
+    ],
+    [
+     55.28,
+     55.68,
+     " security"
+    ],
+    [
+     55.68,
+     55.94,
+     " like"
+    ],
+    [
+     55.94,
+     56.32,
+     " SSL"
+    ],
+    [
+     56.32,
+     56.84,
+     " or"
+    ],
+    [
+     56.84,
+     57.26,
+     " SSH."
+    ],
+    [
+     57.68,
+     57.7,
+     " So"
+    ],
+    [
+     57.7,
+     57.84,
+     " you"
+    ],
+    [
+     57.84,
+     58.0,
+     " can"
+    ],
+    [
+     58.0,
+     58.18,
+     " turn"
+    ],
+    [
+     58.18,
+     58.36,
+     " that"
+    ],
+    [
+     58.36,
+     58.5,
+     " on"
+    ],
+    [
+     58.5,
+     58.7,
+     " if"
+    ],
+    [
+     58.7,
+     58.84,
+     " you"
+    ],
+    [
+     58.84,
+     59.06,
+     " want."
+    ]
+   ]
+  },
+  {
+   "start": 59.26,
+   "end": 66.74,
+   "text": " And then we're going to hit connect database. Next, we'll go ahead and click finish and take",
+   "words": [
+    [
+     59.26,
+     59.34,
+     " And"
+    ],
+    [
+     59.34,
+     59.46,
+     " then"
+    ],
+    [
+     59.46,
+     59.62,
+     " we're"
+    ],
+    [
+     59.62,
+     59.66,
+     " going"
+    ],
+    [
+     59.66,
+     59.8,
+     " to"
+    ],
+    [
+     59.8,
+     60.0,
+     " hit"
+    ],
+    [
+     60.0,
+     60.36,
+     " connect"
+    ],
+    [
+     60.36,
+     61.04,
+     " database."
+    ],
+    [
+     63.14,
+     63.62,
+     " Next,"
+    ],
+    [
+     63.86,
+     64.12,
+     " we'll"
+    ],
+    [
+     64.12,
+     64.26,
+     " go"
+    ],
+    [
+     64.26,
+     64.54,
+     " ahead"
+    ],
+    [
+     64.54,
+     64.8,
+     " and"
+    ],
+    [
+     64.8,
+     65.04,
+     " click"
+    ],
+    [
+     65.04,
+     65.4,
+     " finish"
+    ],
+    [
+     65.4,
+     66.2,
+     " and"
+    ],
+    [
+     66.2,
+     66.74,
+     " take"
+    ]
+   ]
+  },
+  {
+   "start": 66.74,
+   "end": 71.92,
+   "text": " me to Metabase. And depending on the size of your data warehouse, or your database,",
+   "words": [
+    [
+     66.74,
+     67.0,
+     " me"
+    ],
+    [
+     67.0,
+     67.26,
+     " to"
+    ],
+    [
+     67.26,
+     67.64,
+     " Metabase."
+    ],
+    [
+     68.68,
+     68.92,
+     " And"
+    ],
+    [
+     68.92,
+     69.18,
+     " depending"
+    ],
+    [
+     69.18,
+     69.38,
+     " on"
+    ],
+    [
+     69.38,
+     69.5,
+     " the"
+    ],
+    [
+     69.5,
+     69.66,
+     " size"
+    ],
+    [
+     69.66,
+     69.82,
+     " of"
+    ],
+    [
+     69.82,
+     69.96,
+     " your"
+    ],
+    [
+     69.96,
+     70.2,
+     " data"
+    ],
+    [
+     70.2,
+     70.64,
+     " warehouse,"
+    ],
+    [
+     70.64,
+     71.28,
+     " or"
+    ],
+    [
+     71.28,
+     71.46,
+     " your"
+    ],
+    [
+     71.46,
+     71.92,
+     " database,"
+    ]
+   ]
+  },
+  {
+   "start": 72.14,
+   "end": 77.04,
+   "text": " this may take a little bit time to sync. But once it's there, any user can log in",
+   "words": [
+    [
+     72.14,
+     72.36,
+     " this"
+    ],
+    [
+     72.36,
+     72.56,
+     " may"
+    ],
+    [
+     72.56,
+     72.78,
+     " take"
+    ],
+    [
+     72.78,
+     72.98,
+     " a"
+    ],
+    [
+     72.98,
+     73.1,
+     " little"
+    ],
+    [
+     73.1,
+     73.34,
+     " bit"
+    ],
+    [
+     73.34,
+     73.64,
+     " time"
+    ],
+    [
+     73.64,
+     73.96,
+     " to"
+    ],
+    [
+     73.96,
+     74.36,
+     " sync."
+    ],
+    [
+     74.64,
+     74.86,
+     " But"
+    ],
+    [
+     74.86,
+     75.04,
+     " once"
+    ],
+    [
+     75.04,
+     75.24,
+     " it's"
+    ],
+    [
+     75.24,
+     75.6,
+     " there,"
+    ],
+    [
+     75.76,
+     75.96,
+     " any"
+    ],
+    [
+     75.96,
+     76.26,
+     " user"
+    ],
+    [
+     76.26,
+     76.48,
+     " can"
+    ],
+    [
+     76.48,
+     76.72,
+     " log"
+    ],
+    [
+     76.72,
+     77.04,
+     " in"
+    ]
+   ]
+  },
+  {
+   "start": 77.04,
+   "end": 82.24,
+   "text": " and start playing around with the data. So we'll go to databases, we'll go to taco shop,",
+   "words": [
+    [
+     77.04,
+     77.4,
+     " and"
+    ],
+    [
+     77.4,
+     77.7,
+     " start"
+    ],
+    [
+     77.7,
+     78.0,
+     " playing"
+    ],
+    [
+     78.0,
+     78.24,
+     " around"
+    ],
+    [
+     78.24,
+     78.44,
+     " with"
+    ],
+    [
+     78.44,
+     78.56,
+     " the"
+    ],
+    [
+     78.56,
+     78.84,
+     " data."
+    ],
+    [
+     79.2,
+     79.36,
+     " So"
+    ],
+    [
+     79.36,
+     79.52,
+     " we'll"
+    ],
+    [
+     79.52,
+     79.66,
+     " go"
+    ],
+    [
+     79.66,
+     79.88,
+     " to"
+    ],
+    [
+     79.88,
+     80.32,
+     " databases,"
+    ],
+    [
+     80.92,
+     81.2,
+     " we'll"
+    ],
+    [
+     81.2,
+     81.32,
+     " go"
+    ],
+    [
+     81.32,
+     81.56,
+     " to"
+    ],
+    [
+     81.56,
+     81.86,
+     " taco"
+    ],
+    [
+     81.86,
+     82.24,
+     " shop,"
+    ]
+   ]
+  },
+  {
+   "start": 83.02,
+   "end": 89.68,
+   "text": " and we'll click on taco shop orders. Once this loads, there's some really cool things that we",
+   "words": [
+    [
+     83.02,
+     83.46,
+     " and"
+    ],
+    [
+     83.46,
+     83.7,
+     " we'll"
+    ],
+    [
+     83.7,
+     83.9,
+     " click"
+    ],
+    [
+     83.9,
+     84.28,
+     " on"
+    ],
+    [
+     84.28,
+     84.62,
+     " taco"
+    ],
+    [
+     84.62,
+     84.94,
+     " shop"
+    ],
+    [
+     84.94,
+     85.42,
+     " orders."
+    ],
+    [
+     86.92,
+     87.36,
+     " Once"
+    ],
+    [
+     87.36,
+     87.56,
+     " this"
+    ],
+    [
+     87.56,
+     87.88,
+     " loads,"
+    ],
+    [
+     88.22,
+     88.52,
+     " there's"
+    ],
+    [
+     88.52,
+     88.64,
+     " some"
+    ],
+    [
+     88.64,
+     88.86,
+     " really"
+    ],
+    [
+     88.86,
+     89.12,
+     " cool"
+    ],
+    [
+     89.12,
+     89.42,
+     " things"
+    ],
+    [
+     89.42,
+     89.58,
+     " that"
+    ],
+    [
+     89.58,
+     89.68,
+     " we"
+    ]
+   ]
+  },
+  {
+   "start": 89.68,
+   "end": 96.16,
+   "text": " can do. Like if I hover over item, I can see the six distinct menu items, I can hover over here and",
+   "words": [
+    [
+     89.68,
+     89.82,
+     " can"
+    ],
+    [
+     89.82,
+     90.04,
+     " do."
+    ],
+    [
+     90.24,
+     90.3,
+     " Like"
+    ],
+    [
+     90.3,
+     90.42,
+     " if"
+    ],
+    [
+     90.42,
+     90.56,
+     " I"
+    ],
+    [
+     90.56,
+     90.76,
+     " hover"
+    ],
+    [
+     90.76,
+     91.08,
+     " over"
+    ],
+    [
+     91.08,
+     91.4,
+     " item,"
+    ],
+    [
+     91.78,
+     91.96,
+     " I"
+    ],
+    [
+     91.96,
+     92.12,
+     " can"
+    ],
+    [
+     92.12,
+     92.46,
+     " see"
+    ],
+    [
+     92.46,
+     92.84,
+     " the"
+    ],
+    [
+     92.84,
+     93.14,
+     " six"
+    ],
+    [
+     93.14,
+     93.54,
+     " distinct"
+    ],
+    [
+     93.54,
+     94.02,
+     " menu"
+    ],
+    [
+     94.02,
+     94.64,
+     " items,"
+    ],
+    [
+     95.06,
+     95.2,
+     " I"
+    ],
+    [
+     95.2,
+     95.36,
+     " can"
+    ],
+    [
+     95.36,
+     95.6,
+     " hover"
+    ],
+    [
+     95.6,
+     95.82,
+     " over"
+    ],
+    [
+     95.82,
+     96.06,
+     " here"
+    ],
+    [
+     96.06,
+     96.16,
+     " and"
+    ]
+   ]
+  },
+  {
+   "start": 96.16,
+   "end": 102.3,
+   "text": " I can see average min and max for the price. But say I don't know SQL, I want to see our sales",
+   "words": [
+    [
+     96.16,
+     96.26,
+     " I"
+    ],
+    [
+     96.26,
+     96.38,
+     " can"
+    ],
+    [
+     96.38,
+     96.54,
+     " see"
+    ],
+    [
+     96.54,
+     97.04,
+     " average"
+    ],
+    [
+     97.04,
+     97.58,
+     " min"
+    ],
+    [
+     97.58,
+     97.74,
+     " and"
+    ],
+    [
+     97.74,
+     98.02,
+     " max"
+    ],
+    [
+     98.02,
+     98.3,
+     " for"
+    ],
+    [
+     98.3,
+     98.44,
+     " the"
+    ],
+    [
+     98.44,
+     98.86,
+     " price."
+    ],
+    [
+     99.38,
+     99.52,
+     " But"
+    ],
+    [
+     99.52,
+     99.74,
+     " say"
+    ],
+    [
+     99.74,
+     99.92,
+     " I"
+    ],
+    [
+     99.92,
+     100.12,
+     " don't"
+    ],
+    [
+     100.12,
+     100.32,
+     " know"
+    ],
+    [
+     100.32,
+     100.58,
+     " SQL,"
+    ],
+    [
+     101.14,
+     101.22,
+     " I"
+    ],
+    [
+     101.22,
+     101.36,
+     " want"
+    ],
+    [
+     101.36,
+     101.48,
+     " to"
+    ],
+    [
+     101.48,
+     101.8,
+     " see"
+    ],
+    [
+     101.8,
+     102.0,
+     " our"
+    ],
+    [
+     102.0,
+     102.3,
+     " sales"
+    ]
+   ]
+  },
+  {
+   "start": 102.3,
+   "end": 107.36,
+   "text": " over time. How could I do something like that? Well, I could just click on total, and I can say",
+   "words": [
+    [
+     102.3,
+     102.6,
+     " over"
+    ],
+    [
+     102.6,
+     102.94,
+     " time."
+    ],
+    [
+     103.26,
+     103.36,
+     " How"
+    ],
+    [
+     103.36,
+     103.48,
+     " could"
+    ],
+    [
+     103.48,
+     103.58,
+     " I"
+    ],
+    [
+     103.58,
+     103.74,
+     " do"
+    ],
+    [
+     103.74,
+     103.92,
+     " something"
+    ],
+    [
+     103.92,
+     104.26,
+     " like"
+    ],
+    [
+     104.26,
+     104.48,
+     " that?"
+    ],
+    [
+     104.68,
+     104.88,
+     " Well,"
+    ],
+    [
+     105.08,
+     105.2,
+     " I"
+    ],
+    [
+     105.2,
+     105.32,
+     " could"
+    ],
+    [
+     105.32,
+     105.52,
+     " just"
+    ],
+    [
+     105.52,
+     105.76,
+     " click"
+    ],
+    [
+     105.76,
+     105.96,
+     " on"
+    ],
+    [
+     105.96,
+     106.24,
+     " total,"
+    ],
+    [
+     106.56,
+     106.82,
+     " and"
+    ],
+    [
+     106.82,
+     106.96,
+     " I"
+    ],
+    [
+     106.96,
+     107.12,
+     " can"
+    ],
+    [
+     107.12,
+     107.36,
+     " say"
+    ]
+   ]
+  },
+  {
+   "start": 107.36,
+   "end": 114.08,
+   "text": " sum over time. Cool. Now we're looking at our total sales over time, we're looking at it by week.",
+   "words": [
+    [
+     107.36,
+     107.76,
+     " sum"
+    ],
+    [
+     107.76,
+     108.2,
+     " over"
+    ],
+    [
+     108.2,
+     108.58,
+     " time."
+    ],
+    [
+     109.98,
+     110.1,
+     " Cool."
+    ],
+    [
+     110.26,
+     110.38,
+     " Now"
+    ],
+    [
+     110.38,
+     110.52,
+     " we're"
+    ],
+    [
+     110.52,
+     110.74,
+     " looking"
+    ],
+    [
+     110.74,
+     110.9,
+     " at"
+    ],
+    [
+     110.9,
+     111.04,
+     " our"
+    ],
+    [
+     111.04,
+     111.32,
+     " total"
+    ],
+    [
+     111.32,
+     111.62,
+     " sales"
+    ],
+    [
+     111.62,
+     111.98,
+     " over"
+    ],
+    [
+     111.98,
+     112.38,
+     " time,"
+    ],
+    [
+     112.56,
+     112.72,
+     " we're"
+    ],
+    [
+     112.72,
+     112.98,
+     " looking"
+    ],
+    [
+     112.98,
+     113.2,
+     " at"
+    ],
+    [
+     113.2,
+     113.4,
+     " it"
+    ],
+    [
+     113.4,
+     113.72,
+     " by"
+    ],
+    [
+     113.72,
+     114.08,
+     " week."
+    ]
+   ]
+  },
+  {
+   "start": 114.42,
+   "end": 120.42,
+   "text": " But let's look at this by month. So we can click that. And we have this nice line chart. If I go",
+   "words": [
+    [
+     114.42,
+     114.7,
+     " But"
+    ],
+    [
+     114.7,
+     114.96,
+     " let's"
+    ],
+    [
+     114.96,
+     115.08,
+     " look"
+    ],
+    [
+     115.08,
+     115.18,
+     " at"
+    ],
+    [
+     115.18,
+     115.32,
+     " this"
+    ],
+    [
+     115.32,
+     115.5,
+     " by"
+    ],
+    [
+     115.5,
+     115.8,
+     " month."
+    ],
+    [
+     116.24,
+     116.48,
+     " So"
+    ],
+    [
+     116.48,
+     116.6,
+     " we"
+    ],
+    [
+     116.6,
+     116.74,
+     " can"
+    ],
+    [
+     116.74,
+     116.96,
+     " click"
+    ],
+    [
+     116.96,
+     117.34,
+     " that."
+    ],
+    [
+     118.06,
+     118.26,
+     " And"
+    ],
+    [
+     118.26,
+     118.36,
+     " we"
+    ],
+    [
+     118.36,
+     118.5,
+     " have"
+    ],
+    [
+     118.5,
+     118.66,
+     " this"
+    ],
+    [
+     118.66,
+     119.06,
+     " nice"
+    ],
+    [
+     119.06,
+     119.4,
+     " line"
+    ],
+    [
+     119.4,
+     119.8,
+     " chart."
+    ],
+    [
+     119.94,
+     120.12,
+     " If"
+    ],
+    [
+     120.12,
+     120.26,
+     " I"
+    ],
+    [
+     120.26,
+     120.42,
+     " go"
+    ]
+   ]
+  },
+  {
+   "start": 120.42,
+   "end": 125.7,
+   "text": " here and hover, you can see that in the tooltip, we have a date, we have a sum of total. And you",
+   "words": [
+    [
+     120.42,
+     120.8,
+     " here"
+    ],
+    [
+     120.8,
+     121.18,
+     " and"
+    ],
+    [
+     121.18,
+     121.42,
+     " hover,"
+    ],
+    [
+     121.68,
+     121.86,
+     " you"
+    ],
+    [
+     121.86,
+     122.04,
+     " can"
+    ],
+    [
+     122.04,
+     122.4,
+     " see"
+    ],
+    [
+     122.4,
+     122.68,
+     " that"
+    ],
+    [
+     122.68,
+     122.86,
+     " in"
+    ],
+    [
+     122.86,
+     122.98,
+     " the"
+    ],
+    [
+     122.98,
+     123.26,
+     " tooltip,"
+    ],
+    [
+     123.3,
+     123.48,
+     " we"
+    ],
+    [
+     123.48,
+     123.6,
+     " have"
+    ],
+    [
+     123.6,
+     123.72,
+     " a"
+    ],
+    [
+     123.72,
+     123.98,
+     " date,"
+    ],
+    [
+     123.98,
+     124.22,
+     " we"
+    ],
+    [
+     124.22,
+     124.38,
+     " have"
+    ],
+    [
+     124.38,
+     124.48,
+     " a"
+    ],
+    [
+     124.48,
+     124.62,
+     " sum"
+    ],
+    [
+     124.62,
+     124.76,
+     " of"
+    ],
+    [
+     124.76,
+     125.1,
+     " total."
+    ],
+    [
+     125.42,
+     125.62,
+     " And"
+    ],
+    [
+     125.62,
+     125.7,
+     " you"
+    ]
+   ]
+  },
+  {
+   "start": 125.7,
+   "end": 132.96,
+   "text": " can see that we're down negative 13% compared to the previous month. Maybe here we have like this",
+   "words": [
+    [
+     125.7,
+     125.82,
+     " can"
+    ],
+    [
+     125.82,
+     126.1,
+     " see"
+    ],
+    [
+     126.1,
+     126.38,
+     " that"
+    ],
+    [
+     126.38,
+     126.62,
+     " we're"
+    ],
+    [
+     126.62,
+     127.0,
+     " down"
+    ],
+    [
+     127.0,
+     128.0,
+     " negative"
+    ],
+    [
+     128.0,
+     128.6,
+     " 13"
+    ],
+    [
+     128.6,
+     128.98,
+     "%"
+    ],
+    [
+     128.98,
+     129.3,
+     " compared"
+    ],
+    [
+     129.3,
+     129.46,
+     " to"
+    ],
+    [
+     129.46,
+     129.58,
+     " the"
+    ],
+    [
+     129.58,
+     129.88,
+     " previous"
+    ],
+    [
+     129.88,
+     130.32,
+     " month."
+    ],
+    [
+     130.84,
+     131.08,
+     " Maybe"
+    ],
+    [
+     131.08,
+     132.04,
+     " here"
+    ],
+    [
+     132.04,
+     132.34,
+     " we"
+    ],
+    [
+     132.34,
+     132.52,
+     " have"
+    ],
+    [
+     132.52,
+     132.74,
+     " like"
+    ],
+    [
+     132.74,
+     132.96,
+     " this"
+    ]
+   ]
+  },
+  {
+   "start": 132.96,
+   "end": 138.54,
+   "text": " spike, we want to know what happened. So right out of the box, I can just click on this and I can",
+   "words": [
+    [
+     132.96,
+     133.26,
+     " spike,"
+    ],
+    [
+     133.4,
+     133.44,
+     " we"
+    ],
+    [
+     133.44,
+     133.58,
+     " want"
+    ],
+    [
+     133.58,
+     133.68,
+     " to"
+    ],
+    [
+     133.68,
+     133.82,
+     " know"
+    ],
+    [
+     133.82,
+     134.06,
+     " what"
+    ],
+    [
+     134.06,
+     134.42,
+     " happened."
+    ],
+    [
+     135.02,
+     135.2,
+     " So"
+    ],
+    [
+     135.2,
+     135.84,
+     " right"
+    ],
+    [
+     135.84,
+     136.0,
+     " out"
+    ],
+    [
+     136.0,
+     136.1,
+     " of"
+    ],
+    [
+     136.1,
+     136.2,
+     " the"
+    ],
+    [
+     136.2,
+     136.46,
+     " box,"
+    ],
+    [
+     136.58,
+     136.78,
+     " I"
+    ],
+    [
+     136.78,
+     136.9,
+     " can"
+    ],
+    [
+     136.9,
+     137.14,
+     " just"
+    ],
+    [
+     137.14,
+     137.56,
+     " click"
+    ],
+    [
+     137.56,
+     137.72,
+     " on"
+    ],
+    [
+     137.72,
+     137.94,
+     " this"
+    ],
+    [
+     137.94,
+     138.28,
+     " and"
+    ],
+    [
+     138.28,
+     138.4,
+     " I"
+    ],
+    [
+     138.4,
+     138.54,
+     " can"
+    ]
+   ]
+  },
+  {
+   "start": 138.54,
+   "end": 145.7,
+   "text": " say let's break this out by item. This loads and now I see our six menu items and I can see",
+   "words": [
+    [
+     138.54,
+     138.72,
+     " say"
+    ],
+    [
+     138.72,
+     139.0,
+     " let's"
+    ],
+    [
+     139.0,
+     139.18,
+     " break"
+    ],
+    [
+     139.18,
+     139.38,
+     " this"
+    ],
+    [
+     139.38,
+     139.6,
+     " out"
+    ],
+    [
+     139.6,
+     139.82,
+     " by"
+    ],
+    [
+     139.82,
+     140.18,
+     " item."
+    ],
+    [
+     141.44,
+     141.88,
+     " This"
+    ],
+    [
+     141.88,
+     142.18,
+     " loads"
+    ],
+    [
+     142.18,
+     142.44,
+     " and"
+    ],
+    [
+     142.44,
+     142.6,
+     " now"
+    ],
+    [
+     142.6,
+     142.78,
+     " I"
+    ],
+    [
+     142.78,
+     143.08,
+     " see"
+    ],
+    [
+     143.08,
+     143.42,
+     " our"
+    ],
+    [
+     143.42,
+     143.96,
+     " six"
+    ],
+    [
+     143.96,
+     144.34,
+     " menu"
+    ],
+    [
+     144.34,
+     144.82,
+     " items"
+    ],
+    [
+     144.82,
+     145.08,
+     " and"
+    ],
+    [
+     145.08,
+     145.22,
+     " I"
+    ],
+    [
+     145.22,
+     145.36,
+     " can"
+    ],
+    [
+     145.36,
+     145.7,
+     " see"
+    ]
+   ]
+  },
+  {
+   "start": 145.7,
+   "end": 150.5,
+   "text": " our California burrito have the top sales. Thanks for watching guys. And if you want to connect to",
+   "words": [
+    [
+     145.7,
+     146.04,
+     " our"
+    ],
+    [
+     146.04,
+     146.56,
+     " California"
+    ],
+    [
+     146.56,
+     147.02,
+     " burrito"
+    ],
+    [
+     147.02,
+     147.42,
+     " have"
+    ],
+    [
+     147.42,
+     147.6,
+     " the"
+    ],
+    [
+     147.6,
+     147.8,
+     " top"
+    ],
+    [
+     147.8,
+     148.14,
+     " sales."
+    ],
+    [
+     148.62,
+     148.8,
+     " Thanks"
+    ],
+    [
+     148.8,
+     148.94,
+     " for"
+    ],
+    [
+     148.94,
+     149.16,
+     " watching"
+    ],
+    [
+     149.16,
+     149.42,
+     " guys."
+    ],
+    [
+     149.62,
+     149.68,
+     " And"
+    ],
+    [
+     149.68,
+     149.78,
+     " if"
+    ],
+    [
+     149.78,
+     149.88,
+     " you"
+    ],
+    [
+     149.88,
+     149.98,
+     " want"
+    ],
+    [
+     149.98,
+     150.1,
+     " to"
+    ],
+    [
+     150.1,
+     150.32,
+     " connect"
+    ],
+    [
+     150.32,
+     150.5,
+     " to"
+    ]
+   ]
+  },
+  {
+   "start": 150.5,
+   "end": 155.46,
+   "text": " your own database and start analyzing data with meta base, you can try it free for 14 days.",
+   "words": [
+    [
+     150.5,
+     150.64,
+     " your"
+    ],
+    [
+     150.64,
+     150.9,
+     " own"
+    ],
+    [
+     150.9,
+     151.36,
+     " database"
+    ],
+    [
+     151.36,
+     151.62,
+     " and"
+    ],
+    [
+     151.62,
+     151.84,
+     " start"
+    ],
+    [
+     151.84,
+     152.34,
+     " analyzing"
+    ],
+    [
+     152.34,
+     152.72,
+     " data"
+    ],
+    [
+     152.72,
+     152.94,
+     " with"
+    ],
+    [
+     152.94,
+     153.12,
+     " meta"
+    ],
+    [
+     153.12,
+     153.38,
+     " base,"
+    ],
+    [
+     153.68,
+     153.82,
+     " you"
+    ],
+    [
+     153.82,
+     153.98,
+     " can"
+    ],
+    [
+     153.98,
+     154.26,
+     " try"
+    ],
+    [
+     154.26,
+     154.36,
+     " it"
+    ],
+    [
+     154.36,
+     154.56,
+     " free"
+    ],
+    [
+     154.56,
+     154.76,
+     " for"
+    ],
+    [
+     154.76,
+     155.12,
+     " 14"
+    ],
+    [
+     155.12,
+     155.46,
+     " days."
+    ]
+   ]
+  },
+  {
+   "start": 155.82,
+   "end": 156.14,
+   "text": " See ya.",
+   "words": [
+    [
+     155.82,
+     156.02,
+     " See"
+    ],
+    [
+     156.02,
+     156.14,
+     " ya."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   0.72,
+   "What's up guys?"
+  ],
+  [
+   0.8,
+   1.9,
+   "This is Matthew from Metabase,"
+  ],
+  [
+   2.1,
+   4.04,
+   "and I want to show you how fast you can get connected"
+  ],
+  [
+   4.04,
+   6.34,
+   "to your database and start analyzing your data."
+  ],
+  [
+   6.7,
+   8.54,
+   "And you can do this whether you're technical or non"
+  ],
+  [
+   8.54,
+   8.92,
+   "-technical."
+  ],
+  [
+   9.12,
+   10.64,
+   "So let's jump right into it."
+  ],
+  [
+   10.9,
+   13.36,
+   "Here we have a fresh instance of Metabase running."
+  ],
+  [
+   13.82,
+   15.16,
+   "I've gone through the first couple steps,"
+  ],
+  [
+   15.16,
+   17.48,
+   "but the next step is to add your data,"
+  ],
+  [
+   17.48,
+   20.16,
+   "and you can connect to your database or your data"
+  ],
+  [
+   20.16,
+   20.6,
+   "warehouse."
+  ],
+  [
+   20.84,
+   21.46,
+   "In this example,"
+  ],
+  [
+   21.46,
+   22.82,
+   "we'll be connecting to Postgres."
+  ],
+  [
+   23.24,
+   25.32,
+   "So I'll go ahead and click on Postgres."
+  ],
+  [
+   25.32,
+   27.1,
+   "For our display name,"
+  ],
+  [
+   27.32,
+   29.1,
+   "I'm going to put in taco shop."
+  ],
+  [
+   29.62,
+   30.64,
+   "You can always change this later,"
+  ],
+  [
+   30.64,
+   33.24,
+   "but this is how it shows up for your users in Metabase."
+  ],
+  [
+   33.92,
+   34.32,
+   "Next,"
+  ],
+  [
+   34.78,
+   36.22,
+   "go ahead and get the host name,"
+  ],
+  [
+   36.5,
+   36.86,
+   "the port,"
+  ],
+  [
+   37.12,
+   37.96,
+   "the database name,"
+  ],
+  [
+   38.14,
+   38.36,
+   "username,"
+  ],
+  [
+   38.38,
+   39.2,
+   "and password,"
+  ],
+  [
+   39.38,
+   40.26,
+   "and I'll see you in a second."
+  ],
+  [
+   43.86,
+   45.06,
+   "Once you have that added,"
+  ],
+  [
+   45.26,
+   46.9,
+   "we can come over here to schemas."
+  ],
+  [
+   47.14,
+   48.16,
+   "You can select all,"
+  ],
+  [
+   48.48,
+   50.48,
+   "or I'm going to go only these,"
+  ],
+  [
+   50.82,
+   52.68,
+   "and I only want to see our public schema."
+  ],
+  [
+   52.96,
+   53.94,
+   "So I'll put that in there."
+  ],
+  [
+   54.2,
+   57.26,
+   "And we have more advanced security like SSL or SSH."
+  ],
+  [
+   57.68,
+   59.06,
+   "So you can turn that on if you want."
+  ],
+  [
+   59.26,
+   61.04,
+   "And then we're going to hit connect database."
+  ],
+  [
+   63.14,
+   63.62,
+   "Next,"
+  ],
+  [
+   63.86,
+   67.64,
+   "we'll go ahead and click finish and take me to Metabase."
+  ],
+  [
+   68.68,
+   70.64,
+   "And depending on the size of your data warehouse,"
+  ],
+  [
+   70.64,
+   71.92,
+   "or your database,"
+  ],
+  [
+   72.14,
+   74.36,
+   "this may take a little bit time to sync."
+  ],
+  [
+   74.64,
+   75.6,
+   "But once it's there,"
+  ],
+  [
+   75.76,
+   78.44,
+   "any user can log in and start playing around with"
+  ],
+  [
+   78.44,
+   78.84,
+   "the data."
+  ],
+  [
+   79.2,
+   80.32,
+   "So we'll go to databases,"
+  ],
+  [
+   80.92,
+   82.24,
+   "we'll go to taco shop,"
+  ],
+  [
+   83.02,
+   85.42,
+   "and we'll click on taco shop orders."
+  ],
+  [
+   86.92,
+   87.88,
+   "Once this loads,"
+  ],
+  [
+   88.22,
+   90.04,
+   "there's some really cool things that we can do."
+  ],
+  [
+   90.24,
+   91.4,
+   "Like if I hover over item,"
+  ],
+  [
+   91.78,
+   94.64,
+   "I can see the six distinct menu items,"
+  ],
+  [
+   95.06,
+   97.74,
+   "I can hover over here and I can see average min and"
+  ],
+  [
+   97.74,
+   98.86,
+   "max for the price."
+  ],
+  [
+   99.38,
+   100.58,
+   "But say I don't know SQL,"
+  ],
+  [
+   101.14,
+   102.94,
+   "I want to see our sales over time."
+  ],
+  [
+   103.26,
+   104.48,
+   "How could I do something like that?"
+  ],
+  [
+   104.68,
+   104.88,
+   "Well,"
+  ],
+  [
+   105.08,
+   106.24,
+   "I could just click on total,"
+  ],
+  [
+   106.56,
+   108.58,
+   "and I can say sum over time."
+  ],
+  [
+   109.98,
+   110.1,
+   "Cool."
+  ],
+  [
+   110.26,
+   112.38,
+   "Now we're looking at our total sales over time,"
+  ],
+  [
+   112.56,
+   114.08,
+   "we're looking at it by week."
+  ],
+  [
+   114.42,
+   115.8,
+   "But let's look at this by month."
+  ],
+  [
+   116.24,
+   117.34,
+   "So we can click that."
+  ],
+  [
+   118.06,
+   119.8,
+   "And we have this nice line chart."
+  ],
+  [
+   119.94,
+   121.42,
+   "If I go here and hover,"
+  ],
+  [
+   121.68,
+   123.26,
+   "you can see that in the tooltip,"
+  ],
+  [
+   123.3,
+   123.98,
+   "we have a date,"
+  ],
+  [
+   123.98,
+   125.1,
+   "we have a sum of total."
+  ],
+  [
+   125.42,
+   129.3,
+   "And you can see that we're down negative 13% compared"
+  ],
+  [
+   129.3,
+   130.32,
+   "to the previous month."
+  ],
+  [
+   130.84,
+   133.26,
+   "Maybe here we have like this spike,"
+  ],
+  [
+   133.4,
+   134.42,
+   "we want to know what happened."
+  ],
+  [
+   135.02,
+   136.46,
+   "So right out of the box,"
+  ],
+  [
+   136.58,
+   139.18,
+   "I can just click on this and I can say let's break"
+  ],
+  [
+   139.18,
+   140.18,
+   "this out by item."
+  ],
+  [
+   141.44,
+   145.22,
+   "This loads and now I see our six menu items and I"
+  ],
+  [
+   145.22,
+   148.14,
+   "can see our California burrito have the top sales."
+  ],
+  [
+   148.62,
+   149.42,
+   "Thanks for watching guys."
+  ],
+  [
+   149.62,
+   151.62,
+   "And if you want to connect to your own database and"
+  ],
+  [
+   151.62,
+   153.38,
+   "start analyzing data with meta base,"
+  ],
+  [
+   153.68,
+   155.46,
+   "you can try it free for 14 days."
+  ],
+  [
+   155.82,
+   156.14,
+   "See ya."
+  ]
+ ]
+}
