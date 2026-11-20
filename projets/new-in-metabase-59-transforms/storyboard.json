@@ -1,0 +1,192 @@
+{
+ "source": "videos_en/055_Avance_New_in_Metabase_59_Transforms.mp4",
+ "duree": 144.94,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 3.28,
+   "texte_en": "Today I want to show you transforms in MetaBase 89."
+  },
+  {
+   "t": 4.72,
+   "fin": 5.76,
+   "texte_en": "So here's the thing."
+  },
+  {
+   "t": 6.22,
+   "fin": 9.82,
+   "texte_en": "Your raw data is never quite ready to use as is."
+  },
+  {
+   "t": 10.44,
+   "fin": 15.98,
+   "texte_en": "Stuff is scattered across 50 different tables, there are missing values and consistencies, you name it."
+  },
+  {
+   "t": 16.48,
+   "fin": 24.84,
+   "texte_en": "To handle this, usually you build a data pipeline to progressively clean and shape your data and then just point MetaBase at the final results."
+  },
+  {
+   "t": 25.5,
+   "fin": 29.52,
+   "texte_en": "But now you can do all that shaping in MetaBase as well."
+  },
+  {
+   "t": 30.8,
+   "fin": 31.48,
+   "texte_en": "Here's how this works."
+  },
+  {
+   "t": 31.86,
+   "fin": 35.66,
+   "texte_en": "I make a new transform with some SQL or Python code."
+  },
+  {
+   "t": 36.78,
+   "fin": 43.74,
+   "texte_en": "Then when I run it in MetaBase, it executes the query and writes the results to my database as a new table."
+  },
+  {
+   "t": 44.26,
+   "fin": 46.32,
+   "texte_en": "And I can even choose to do this incrementally."
+  },
+  {
+   "t": 47.04,
+   "fin": 50.62,
+   "texte_en": "The table will show up in MetaBase just like any other table."
+  },
+  {
+   "t": 51.2,
+   "fin": 61.96,
+   "texte_en": "Now I can have other transforms built on top of this table, so I can build out a whole data transformation pipeline and even see the pipeline's DAG directly in MetaBase."
+  },
+  {
+   "t": 63.42,
+   "fin": 66.86,
+   "texte_en": "Of course, for this to be a real pipeline, I need to run it on a schedule."
+  },
+  {
+   "t": 67.7,
+   "fin": 71.84,
+   "texte_en": "And for that, I can tag a transform with a built-in tag like daily."
+  },
+  {
+   "t": 72.22,
+   "fin": 83.36,
+   "texte_en": "Or I can assign a custom tag, then create a job with a custom schedule, and tell it to run all the transforms tagged with my custom tag."
+  },
+  {
+   "t": 84.98,
+   "fin": 91.34,
+   "texte_en": "MetaBase knows when transforms depend on each other, and it will schedule all the dependencies to run in order intelligently."
+  },
+  {
+   "t": 92.96,
+   "fin": 99.48,
+   "texte_en": "Now, for many things, SQL will do the job, but if you're doing something more complex, you can also use Python in MetaBase now."
+  },
+  {
+   "t": 100.1,
+   "fin": 106.34,
+   "texte_en": "Just write a script that returns the pandas data frame, and MetaBase will write it to your database as a table."
+  },
+  {
+   "t": 107.22,
+   "fin": 110.8,
+   "texte_en": "And, of course, you don't need to do all that coding by hand."
+  },
+  {
+   "t": 111.26,
+   "fin": 115.5,
+   "texte_en": "Our Metabot AI will help you write transforms, either SQL or Python."
+  },
+  {
+   "t": 116.02,
+   "fin": 120.66,
+   "texte_en": "You can just describe what you want, and Metabit will generate the code."
+  },
+  {
+   "t": 121.36,
+   "fin": 124.56,
+   "texte_en": "You can keep refining it conversationally until you get what you need."
+  },
+  {
+   "t": 126.24,
+   "fin": 132.7,
+   "texte_en": "Transforms are part of Data Studio, our new data management suite that we released in MetaBase 59."
+  },
+  {
+   "t": 132.7,
+   "fin": 139.1,
+   "texte_en": "There is a ton more functionality there, so check out the docs and let us know what you think!"
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.4,
+  1.8,
+  4.0,
+  4.8,
+  5.8,
+  8.0,
+  9.8,
+  10.8,
+  12.4,
+  13.2,
+  13.8,
+  14.6,
+  16.4,
+  17.4,
+  18.0,
+  19.6,
+  21.0,
+  22.0,
+  22.6,
+  23.6,
+  24.4,
+  25.6,
+  29.0,
+  29.6,
+  36.6,
+  37.2,
+  42.4,
+  46.4,
+  54.2,
+  57.0,
+  70.6,
+  74.6,
+  86.8,
+  91.6,
+  92.2,
+  93.0,
+  94.2,
+  95.0,
+  95.8,
+  97.2,
+  99.4,
+  107.8,
+  109.2,
+  110.2,
+  111.0,
+  117.8,
+  125.8,
+  126.6,
+  128.2,
+  131.4,
+  136.8,
+  138.0,
+  139.4
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
