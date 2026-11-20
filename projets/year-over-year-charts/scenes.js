@@ -134,7 +134,7 @@ module.exports = (M) => {
       await page.waitForURL(/\/question\//, { timeout: 15000 });
       await graphique();
       await sleep(300); anchor(20.25); await shot('question');
-      await hoverAt(20.9, null, { xy: { x: 1340, y: 70 }, dur: 0.6 });
+      await hoverAt(20.9, null, { xy: { x: 1368, y: 190 }, dur: 0.6 });   // marge droite, hors des boutons (pas d'infobulle)
 
       // 36,4 : retour à l'accueil (coupe)
       const [a, b] = grille(36.4);
@@ -411,7 +411,7 @@ module.exports = (M) => {
       const b0 = await s0.boundingBox();
       await M.dragAt(232.7, g1, { x: g1.x, y: b0.y + 4 }, 0.9);
       await sleep(300); anchor(234.7); await shot('ordre');
-      await hoverAt(240.0, null, { xy: { x: 900, y: 450 }, dur: 2.0 });
+      await hoverAt(240.0, null, { xy: { x: 200, y: 650 }, dur: 2.0 });   // zone vide du panneau (pas d'infobulle de barre)
       // 249,5 : éditeur ; 256,1 : Visualiser
       const editeurBt = page.getByRole('button', { name: /Éditeur$/ }).filter({ visible: true }).first();
       await hoverAt(249.2, editeurBt, { dur: 1.5 });

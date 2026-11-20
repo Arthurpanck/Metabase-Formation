@@ -94,9 +94,16 @@
      ],
      [
       78.95,
+      86.2,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      86.7,
       90.2,
-      370,
-      806,
+      "auto",
+      null,
       2.0
      ]
     ]
@@ -108,32 +115,32 @@
     100.05,
     "auto",
     null,
-    2.0,
-    [
-     [
-      94.85,
-      95.4,
-      "auto",
-      null,
-      2.0
-     ],
-     [
-      95.9,
-      99.55,
-      "auto",
-      null,
-      2.0
-     ]
-    ]
+    2.0
    ],
    [
     107.25,
     107.85,
     119.95,
     120.45,
-    370,
-    806,
-    2.0
+    "auto",
+    null,
+    2.0,
+    [
+     [
+      107.85,
+      114.6,
+      "auto",
+      null,
+      2.0
+     ],
+     [
+      115.1,
+      119.95,
+      "auto",
+      null,
+      2.0
+     ]
+    ]
    ],
    [
     161.3,
@@ -175,7 +182,7 @@
     "..o.."
    ]
   },
-  "_zooms": "instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; zoom 1 : points fixes calculés pour centrer chaque carte du tableau de bord FR (P = (f·c − S)/(f − 1)) ; éditeur d'expression (0.65, plus grand) : point fixe (370, 806) = bas du viewport ; autres : curseur (auto)",
+  "_zooms": "instants et facteurs de l'original (storyboard.zooms_detail, SIFT) ; zoom 1 : points fixes calculés pour centrer chaque carte du tableau de bord FR (P = (f·c − S)/(f − 1)) ; autres : curseur FR (auto, borné par zoom_auto_marge), une étape par geste (expression puis nom)",
   "cartes": [
    {
     "image": "noir.png",
