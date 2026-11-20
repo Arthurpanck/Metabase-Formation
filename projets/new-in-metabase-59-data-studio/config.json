@@ -283,7 +283,12 @@
    ]
   ],
   "_zooms": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|auto, cy_css, facteur] ; paliers ×1,272 centrés = page animée plein cadre (passages face cam de l'original) ; autres : mesurés par SIFT sur l'original (storyboard.zooms_detail)",
-  "zoom_auto_marge": 60
+  "zoom_auto_marge": 60,
+  "fondu_fin": [
+   318.0,
+   319.0
+  ],
+  "_fondu_fin": "pas de fondu de fin : la carte de fin (page animée) reste jusqu'à la dernière image, comme l'original"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
