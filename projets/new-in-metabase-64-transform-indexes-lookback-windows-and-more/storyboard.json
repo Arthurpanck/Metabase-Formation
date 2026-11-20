@@ -1,0 +1,256 @@
+{
+ "source": "videos_en/059_Avance_New_in_Metabase_64_Transform_indexes_lookback_windows_and_more.mp4",
+ "duree": 150.37,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.42,
+   "texte_en": "In meta-based version 64, we released some data transformation improvements."
+  },
+  {
+   "t": 5.1,
+   "fin": 6.66,
+   "texte_en": "Indexes now survive rebuilds."
+  },
+  {
+   "t": 6.74,
+   "fin": 11.42,
+   "texte_en": "We have incremental look back windows for late data and one click DAG reprocessing."
+  },
+  {
+   "t": 11.6,
+   "fin": 12.2,
+   "texte_en": "Let me show you."
+  },
+  {
+   "t": 12.58,
+   "fin": 13.9,
+   "texte_en": "Let's go ahead and create an index."
+  },
+  {
+   "t": 14.16,
+   "fin": 16.72,
+   "texte_en": "So I'll come up here and I'm going to go to data studio."
+  },
+  {
+   "t": 17.4,
+   "fin": 25.18,
+   "texte_en": "Then I'm going to go to data transformation and we'll click on my Mart and we'll go to indexes and create index."
+  },
+  {
+   "t": 25.88,
+   "fin": 28.98,
+   "texte_en": "So give your index a name, going to paste in my name here."
+  },
+  {
+   "t": 28.98,
+   "fin": 30.76,
+   "texte_en": "You have the index type."
+  },
+  {
+   "t": 31.12,
+   "fin": 34.06,
+   "texte_en": "I'm going to use B-tree and then columns."
+  },
+  {
+   "t": 34.54,
+   "fin": 38.66,
+   "texte_en": "I'm going to go ahead and use customer and I'll say create index."
+  },
+  {
+   "t": 39.4,
+   "fin": 41.3,
+   "texte_en": "So you can see the status here is pending."
+  },
+  {
+   "t": 41.86,
+   "fin": 45.52,
+   "texte_en": "I'm going to go to run and let's go ahead and give this a run."
+  },
+  {
+   "t": 46.12,
+   "fin": 48.62,
+   "texte_en": "This will just take a couple of seconds."
+  },
+  {
+   "t": 49.0,
+   "fin": 49.18,
+   "texte_en": "Cool."
+  },
+  {
+   "t": 49.66,
+   "fin": 50.58,
+   "texte_en": "Ran was successful."
+  },
+  {
+   "t": 51.28,
+   "fin": 58.34,
+   "texte_en": "Now, if I go back to indexes, you can see the status is succeeded and my index persists."
+  },
+  {
+   "t": 58.34,
+   "fin": 60.06,
+   "texte_en": "So this is pretty cool."
+  },
+  {
+   "t": 60.54,
+   "fin": 69.6,
+   "texte_en": "Next, let's go to transforms and let's go to staging and we're going to go to settings and we're going to talk about incremental transformations."
+  },
+  {
+   "t": 70.58,
+   "fin": 76.18,
+   "texte_en": "So we're going to turn that on and for field to check new values, let's look at order."
+  },
+  {
+   "t": 76.44,
+   "fin": 78.74,
+   "texte_en": "And you can see if we have this look back window."
+  },
+  {
+   "t": 79.06,
+   "fin": 82.82,
+   "texte_en": "So now if you have late data arriving, we can set a look back window."
+  },
+  {
+   "t": 83.04,
+   "fin": 86.68,
+   "texte_en": "So I'm going to say, let's look at three days for the merge key."
+  },
+  {
+   "t": 86.68,
+   "fin": 88.22,
+   "texte_en": "I'm going to do order ID."
+  },
+  {
+   "t": 88.7,
+   "fin": 89.62,
+   "texte_en": "We're good to go here."
+  },
+  {
+   "t": 89.96,
+   "fin": 93.86,
+   "texte_en": "So let's go ahead to run and I'm going to say run now."
+  },
+  {
+   "t": 94.1,
+   "fin": 98.26,
+   "texte_en": "And again, just takes a couple of seconds and it was successful."
+  },
+  {
+   "t": 98.96,
+   "fin": 100.34,
+   "texte_en": "Next, let's go back to transforms."
+  },
+  {
+   "t": 100.8,
+   "fin": 106.76,
+   "texte_en": "We're going to go back to our Mart and you can see if I go to dependencies, we have some dependencies."
+  },
+  {
+   "t": 107.24,
+   "fin": 110.12,
+   "texte_en": "So we have this one click DAG reprocessing now."
+  },
+  {
+   "t": 110.32,
+   "fin": 119.48,
+   "texte_en": "So if I go to run, I can come over here to this dropdown carrot and you have run this and all upstream transforms and run this with all downstream transforms."
+  },
+  {
+   "t": 119.96,
+   "fin": 123.2,
+   "texte_en": "So I'm going to go ahead and click this first one and I'll say run all."
+  },
+  {
+   "t": 124.02,
+   "fin": 125.22,
+   "texte_en": "So we'll kick that off."
+  },
+  {
+   "t": 125.82,
+   "fin": 135.82,
+   "texte_en": "And the last thing that I just wanted to mention is now you can also go to settings and for transforms, if you don't want transforms, you can go ahead and toggle that off."
+  },
+  {
+   "t": 136.46,
+   "fin": 139.22,
+   "texte_en": "Make sure you check out our transform docs to learn more."
+  },
+  {
+   "t": 139.62,
+   "fin": 139.86,
+   "texte_en": "Cheers."
+  },
+  {
+   "t": 148.94,
+   "fin": 150.34,
+   "texte_en": "Thank you."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.4,
+  1.0,
+  5.0,
+  12.0,
+  12.8,
+  14.2,
+  16.2,
+  16.8,
+  17.6,
+  22.0,
+  22.6,
+  23.6,
+  24.4,
+  25.0,
+  25.6,
+  27.6,
+  38.0,
+  38.6,
+  40.8,
+  41.8,
+  43.2,
+  44.6,
+  45.2,
+  51.6,
+  56.2,
+  61.4,
+  63.2,
+  66.0,
+  67.2,
+  70.0,
+  71.8,
+  85.4,
+  89.4,
+  90.2,
+  98.8,
+  99.4,
+  104.8,
+  110.4,
+  111.6,
+  118.8,
+  119.4,
+  120.4,
+  123.6,
+  130.0,
+  131.4,
+  133.2,
+  136.0,
+  136.8,
+  139.4,
+  140.2,
+  140.8,
+  150.2
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}

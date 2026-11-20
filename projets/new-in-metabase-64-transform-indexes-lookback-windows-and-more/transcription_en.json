@@ -1,0 +1,2775 @@
+{
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.42,
+   "text": " In meta-based version 64, we released some data transformation improvements.",
+   "words": [
+    [
+     0.0,
+     0.64,
+     " In"
+    ],
+    [
+     0.64,
+     0.84,
+     " meta"
+    ],
+    [
+     0.84,
+     1.1,
+     "-based"
+    ],
+    [
+     1.1,
+     1.38,
+     " version"
+    ],
+    [
+     1.38,
+     1.94,
+     " 64,"
+    ],
+    [
+     2.32,
+     2.34,
+     " we"
+    ],
+    [
+     2.34,
+     2.62,
+     " released"
+    ],
+    [
+     2.62,
+     2.82,
+     " some"
+    ],
+    [
+     2.82,
+     3.1,
+     " data"
+    ],
+    [
+     3.1,
+     3.7,
+     " transformation"
+    ],
+    [
+     3.7,
+     4.42,
+     " improvements."
+    ]
+   ]
+  },
+  {
+   "start": 5.1,
+   "end": 6.66,
+   "text": " Indexes now survive rebuilds.",
+   "words": [
+    [
+     5.1,
+     5.32,
+     " Indexes"
+    ],
+    [
+     5.32,
+     5.5,
+     " now"
+    ],
+    [
+     5.5,
+     5.8,
+     " survive"
+    ],
+    [
+     5.8,
+     6.66,
+     " rebuilds."
+    ]
+   ]
+  },
+  {
+   "start": 6.74,
+   "end": 11.42,
+   "text": " We have incremental look back windows for late data and one click DAG reprocessing.",
+   "words": [
+    [
+     6.74,
+     6.8,
+     " We"
+    ],
+    [
+     6.8,
+     7.1,
+     " have"
+    ],
+    [
+     7.1,
+     7.56,
+     " incremental"
+    ],
+    [
+     7.56,
+     7.94,
+     " look"
+    ],
+    [
+     7.94,
+     8.14,
+     " back"
+    ],
+    [
+     8.14,
+     8.48,
+     " windows"
+    ],
+    [
+     8.48,
+     8.74,
+     " for"
+    ],
+    [
+     8.74,
+     8.92,
+     " late"
+    ],
+    [
+     8.92,
+     9.3,
+     " data"
+    ],
+    [
+     9.3,
+     9.62,
+     " and"
+    ],
+    [
+     9.62,
+     9.88,
+     " one"
+    ],
+    [
+     9.88,
+     10.14,
+     " click"
+    ],
+    [
+     10.14,
+     10.56,
+     " DAG"
+    ],
+    [
+     10.56,
+     11.42,
+     " reprocessing."
+    ]
+   ]
+  },
+  {
+   "start": 11.6,
+   "end": 12.2,
+   "text": " Let me show you.",
+   "words": [
+    [
+     11.6,
+     11.78,
+     " Let"
+    ],
+    [
+     11.78,
+     11.88,
+     " me"
+    ],
+    [
+     11.88,
+     12.04,
+     " show"
+    ],
+    [
+     12.04,
+     12.2,
+     " you."
+    ]
+   ]
+  },
+  {
+   "start": 12.58,
+   "end": 13.9,
+   "text": " Let's go ahead and create an index.",
+   "words": [
+    [
+     12.58,
+     12.82,
+     " Let's"
+    ],
+    [
+     12.82,
+     12.94,
+     " go"
+    ],
+    [
+     12.94,
+     13.08,
+     " ahead"
+    ],
+    [
+     13.08,
+     13.2,
+     " and"
+    ],
+    [
+     13.2,
+     13.4,
+     " create"
+    ],
+    [
+     13.4,
+     13.58,
+     " an"
+    ],
+    [
+     13.58,
+     13.9,
+     " index."
+    ]
+   ]
+  },
+  {
+   "start": 14.16,
+   "end": 16.72,
+   "text": " So I'll come up here and I'm going to go to data studio.",
+   "words": [
+    [
+     14.16,
+     14.32,
+     " So"
+    ],
+    [
+     14.32,
+     14.44,
+     " I'll"
+    ],
+    [
+     14.44,
+     14.58,
+     " come"
+    ],
+    [
+     14.58,
+     14.74,
+     " up"
+    ],
+    [
+     14.74,
+     15.04,
+     " here"
+    ],
+    [
+     15.04,
+     15.34,
+     " and"
+    ],
+    [
+     15.34,
+     15.52,
+     " I'm"
+    ],
+    [
+     15.52,
+     15.6,
+     " going"
+    ],
+    [
+     15.6,
+     15.84,
+     " to"
+    ],
+    [
+     15.84,
+     15.84,
+     " go"
+    ],
+    [
+     15.84,
+     16.06,
+     " to"
+    ],
+    [
+     16.06,
+     16.3,
+     " data"
+    ],
+    [
+     16.3,
+     16.72,
+     " studio."
+    ]
+   ]
+  },
+  {
+   "start": 17.4,
+   "end": 22.9,
+   "text": " Then I'm going to go to data transformation and we'll click on my Mart and we'll go to",
+   "words": [
+    [
+     17.4,
+     17.66,
+     " Then"
+    ],
+    [
+     17.66,
+     17.86,
+     " I'm"
+    ],
+    [
+     17.86,
+     17.94,
+     " going"
+    ],
+    [
+     17.94,
+     18.06,
+     " to"
+    ],
+    [
+     18.06,
+     18.16,
+     " go"
+    ],
+    [
+     18.16,
+     18.32,
+     " to"
+    ],
+    [
+     18.32,
+     18.52,
+     " data"
+    ],
+    [
+     18.52,
+     19.18,
+     " transformation"
+    ],
+    [
+     19.18,
+     20.2,
+     " and"
+    ],
+    [
+     20.2,
+     20.42,
+     " we'll"
+    ],
+    [
+     20.42,
+     20.6,
+     " click"
+    ],
+    [
+     20.6,
+     20.96,
+     " on"
+    ],
+    [
+     20.96,
+     21.32,
+     " my"
+    ],
+    [
+     21.32,
+     21.76,
+     " Mart"
+    ],
+    [
+     21.76,
+     22.32,
+     " and"
+    ],
+    [
+     22.32,
+     22.5,
+     " we'll"
+    ],
+    [
+     22.5,
+     22.66,
+     " go"
+    ],
+    [
+     22.66,
+     22.9,
+     " to"
+    ]
+   ]
+  },
+  {
+   "start": 22.9,
+   "end": 25.18,
+   "text": " indexes and create index.",
+   "words": [
+    [
+     22.9,
+     23.6,
+     " indexes"
+    ],
+    [
+     23.6,
+     24.26,
+     " and"
+    ],
+    [
+     24.26,
+     24.72,
+     " create"
+    ],
+    [
+     24.72,
+     25.18,
+     " index."
+    ]
+   ]
+  },
+  {
+   "start": 25.88,
+   "end": 28.98,
+   "text": " So give your index a name, going to paste in my name here.",
+   "words": [
+    [
+     25.88,
+     25.96,
+     " So"
+    ],
+    [
+     25.96,
+     26.26,
+     " give"
+    ],
+    [
+     26.26,
+     26.38,
+     " your"
+    ],
+    [
+     26.38,
+     26.66,
+     " index"
+    ],
+    [
+     26.66,
+     26.88,
+     " a"
+    ],
+    [
+     26.88,
+     27.32,
+     " name,"
+    ],
+    [
+     27.68,
+     27.88,
+     " going"
+    ],
+    [
+     27.88,
+     28.0,
+     " to"
+    ],
+    [
+     28.0,
+     28.16,
+     " paste"
+    ],
+    [
+     28.16,
+     28.34,
+     " in"
+    ],
+    [
+     28.34,
+     28.48,
+     " my"
+    ],
+    [
+     28.48,
+     28.7,
+     " name"
+    ],
+    [
+     28.7,
+     28.98,
+     " here."
+    ]
+   ]
+  },
+  {
+   "start": 28.98,
+   "end": 30.76,
+   "text": " You have the index type.",
+   "words": [
+    [
+     28.98,
+     29.5,
+     " You"
+    ],
+    [
+     29.5,
+     29.86,
+     " have"
+    ],
+    [
+     29.86,
+     30.04,
+     " the"
+    ],
+    [
+     30.04,
+     30.38,
+     " index"
+    ],
+    [
+     30.38,
+     30.76,
+     " type."
+    ]
+   ]
+  },
+  {
+   "start": 31.12,
+   "end": 34.06,
+   "text": " I'm going to use B-tree and then columns.",
+   "words": [
+    [
+     31.12,
+     31.2,
+     " I'm"
+    ],
+    [
+     31.2,
+     31.28,
+     " going"
+    ],
+    [
+     31.28,
+     31.42,
+     " to"
+    ],
+    [
+     31.42,
+     31.8,
+     " use"
+    ],
+    [
+     31.8,
+     32.1,
+     " B"
+    ],
+    [
+     32.1,
+     32.36,
+     "-tree"
+    ],
+    [
+     32.36,
+     33.1,
+     " and"
+    ],
+    [
+     33.1,
+     33.5,
+     " then"
+    ],
+    [
+     33.5,
+     34.06,
+     " columns."
+    ]
+   ]
+  },
+  {
+   "start": 34.54,
+   "end": 38.66,
+   "text": " I'm going to go ahead and use customer and I'll say create index.",
+   "words": [
+    [
+     34.54,
+     34.68,
+     " I'm"
+    ],
+    [
+     34.68,
+     34.76,
+     " going"
+    ],
+    [
+     34.76,
+     34.88,
+     " to"
+    ],
+    [
+     34.88,
+     35.02,
+     " go"
+    ],
+    [
+     35.02,
+     35.32,
+     " ahead"
+    ],
+    [
+     35.32,
+     35.58,
+     " and"
+    ],
+    [
+     35.58,
+     35.92,
+     " use"
+    ],
+    [
+     35.92,
+     36.42,
+     " customer"
+    ],
+    [
+     36.42,
+     37.26,
+     " and"
+    ],
+    [
+     37.26,
+     37.44,
+     " I'll"
+    ],
+    [
+     37.44,
+     37.72,
+     " say"
+    ],
+    [
+     37.72,
+     38.22,
+     " create"
+    ],
+    [
+     38.22,
+     38.66,
+     " index."
+    ]
+   ]
+  },
+  {
+   "start": 39.4,
+   "end": 41.3,
+   "text": " So you can see the status here is pending.",
+   "words": [
+    [
+     39.4,
+     39.42,
+     " So"
+    ],
+    [
+     39.42,
+     39.48,
+     " you"
+    ],
+    [
+     39.48,
+     39.6,
+     " can"
+    ],
+    [
+     39.6,
+     39.74,
+     " see"
+    ],
+    [
+     39.74,
+     39.88,
+     " the"
+    ],
+    [
+     39.88,
+     40.2,
+     " status"
+    ],
+    [
+     40.2,
+     40.5,
+     " here"
+    ],
+    [
+     40.5,
+     40.9,
+     " is"
+    ],
+    [
+     40.9,
+     41.3,
+     " pending."
+    ]
+   ]
+  },
+  {
+   "start": 41.86,
+   "end": 45.52,
+   "text": " I'm going to go to run and let's go ahead and give this a run.",
+   "words": [
+    [
+     41.86,
+     41.94,
+     " I'm"
+    ],
+    [
+     41.94,
+     42.04,
+     " going"
+    ],
+    [
+     42.04,
+     42.24,
+     " to"
+    ],
+    [
+     42.24,
+     42.32,
+     " go"
+    ],
+    [
+     42.32,
+     42.56,
+     " to"
+    ],
+    [
+     42.56,
+     43.2,
+     " run"
+    ],
+    [
+     43.2,
+     43.62,
+     " and"
+    ],
+    [
+     43.62,
+     43.86,
+     " let's"
+    ],
+    [
+     43.86,
+     43.98,
+     " go"
+    ],
+    [
+     43.98,
+     44.18,
+     " ahead"
+    ],
+    [
+     44.18,
+     44.5,
+     " and"
+    ],
+    [
+     44.5,
+     44.72,
+     " give"
+    ],
+    [
+     44.72,
+     44.98,
+     " this"
+    ],
+    [
+     44.98,
+     45.24,
+     " a"
+    ],
+    [
+     45.24,
+     45.52,
+     " run."
+    ]
+   ]
+  },
+  {
+   "start": 46.12,
+   "end": 48.62,
+   "text": " This will just take a couple of seconds.",
+   "words": [
+    [
+     46.12,
+     46.46,
+     " This"
+    ],
+    [
+     46.46,
+     46.64,
+     " will"
+    ],
+    [
+     46.64,
+     47.02,
+     " just"
+    ],
+    [
+     47.02,
+     47.68,
+     " take"
+    ],
+    [
+     47.68,
+     47.86,
+     " a"
+    ],
+    [
+     47.86,
+     48.04,
+     " couple"
+    ],
+    [
+     48.04,
+     48.14,
+     " of"
+    ],
+    [
+     48.14,
+     48.62,
+     " seconds."
+    ]
+   ]
+  },
+  {
+   "start": 49.0,
+   "end": 49.18,
+   "text": " Cool.",
+   "words": [
+    [
+     49.0,
+     49.18,
+     " Cool."
+    ]
+   ]
+  },
+  {
+   "start": 49.66,
+   "end": 50.58,
+   "text": " Ran was successful.",
+   "words": [
+    [
+     49.66,
+     49.72,
+     " Ran"
+    ],
+    [
+     49.72,
+     50.06,
+     " was"
+    ],
+    [
+     50.06,
+     50.58,
+     " successful."
+    ]
+   ]
+  },
+  {
+   "start": 51.28,
+   "end": 58.34,
+   "text": " Now, if I go back to indexes, you can see the status is succeeded and my index persists.",
+   "words": [
+    [
+     51.28,
+     51.48,
+     " Now,"
+    ],
+    [
+     51.54,
+     51.72,
+     " if"
+    ],
+    [
+     51.72,
+     51.86,
+     " I"
+    ],
+    [
+     51.86,
+     52.04,
+     " go"
+    ],
+    [
+     52.04,
+     52.36,
+     " back"
+    ],
+    [
+     52.36,
+     52.58,
+     " to"
+    ],
+    [
+     52.58,
+     52.96,
+     " indexes,"
+    ],
+    [
+     53.14,
+     53.6,
+     " you"
+    ],
+    [
+     53.6,
+     53.72,
+     " can"
+    ],
+    [
+     53.72,
+     53.98,
+     " see"
+    ],
+    [
+     53.98,
+     54.42,
+     " the"
+    ],
+    [
+     54.42,
+     54.92,
+     " status"
+    ],
+    [
+     54.92,
+     55.26,
+     " is"
+    ],
+    [
+     55.26,
+     55.88,
+     " succeeded"
+    ],
+    [
+     55.88,
+     56.92,
+     " and"
+    ],
+    [
+     56.92,
+     57.4,
+     " my"
+    ],
+    [
+     57.4,
+     57.84,
+     " index"
+    ],
+    [
+     57.84,
+     58.34,
+     " persists."
+    ]
+   ]
+  },
+  {
+   "start": 58.34,
+   "end": 60.06,
+   "text": " So this is pretty cool.",
+   "words": [
+    [
+     58.34,
+     58.9,
+     " So"
+    ],
+    [
+     58.9,
+     59.04,
+     " this"
+    ],
+    [
+     59.04,
+     59.26,
+     " is"
+    ],
+    [
+     59.26,
+     59.68,
+     " pretty"
+    ],
+    [
+     59.68,
+     60.06,
+     " cool."
+    ]
+   ]
+  },
+  {
+   "start": 60.54,
+   "end": 66.84,
+   "text": " Next, let's go to transforms and let's go to staging and we're going to go to settings",
+   "words": [
+    [
+     60.54,
+     60.82,
+     " Next,"
+    ],
+    [
+     61.0,
+     61.32,
+     " let's"
+    ],
+    [
+     61.32,
+     61.52,
+     " go"
+    ],
+    [
+     61.52,
+     61.92,
+     " to"
+    ],
+    [
+     61.92,
+     62.54,
+     " transforms"
+    ],
+    [
+     62.54,
+     63.68,
+     " and"
+    ],
+    [
+     63.68,
+     63.96,
+     " let's"
+    ],
+    [
+     63.96,
+     64.12,
+     " go"
+    ],
+    [
+     64.12,
+     64.36,
+     " to"
+    ],
+    [
+     64.36,
+     64.78,
+     " staging"
+    ],
+    [
+     64.78,
+     65.7,
+     " and"
+    ],
+    [
+     65.7,
+     65.88,
+     " we're"
+    ],
+    [
+     65.88,
+     65.96,
+     " going"
+    ],
+    [
+     65.96,
+     66.08,
+     " to"
+    ],
+    [
+     66.08,
+     66.18,
+     " go"
+    ],
+    [
+     66.18,
+     66.44,
+     " to"
+    ],
+    [
+     66.44,
+     66.84,
+     " settings"
+    ]
+   ]
+  },
+  {
+   "start": 66.84,
+   "end": 69.6,
+   "text": " and we're going to talk about incremental transformations.",
+   "words": [
+    [
+     66.84,
+     67.22,
+     " and"
+    ],
+    [
+     67.22,
+     67.32,
+     " we're"
+    ],
+    [
+     67.32,
+     67.38,
+     " going"
+    ],
+    [
+     67.38,
+     67.5,
+     " to"
+    ],
+    [
+     67.5,
+     67.7,
+     " talk"
+    ],
+    [
+     67.7,
+     68.04,
+     " about"
+    ],
+    [
+     68.04,
+     68.62,
+     " incremental"
+    ],
+    [
+     68.62,
+     69.6,
+     " transformations."
+    ]
+   ]
+  },
+  {
+   "start": 70.58,
+   "end": 76.18,
+   "text": " So we're going to turn that on and for field to check new values, let's look at order.",
+   "words": [
+    [
+     70.58,
+     70.64,
+     " So"
+    ],
+    [
+     70.64,
+     70.94,
+     " we're"
+    ],
+    [
+     70.94,
+     70.98,
+     " going"
+    ],
+    [
+     70.98,
+     71.1,
+     " to"
+    ],
+    [
+     71.1,
+     71.24,
+     " turn"
+    ],
+    [
+     71.24,
+     71.42,
+     " that"
+    ],
+    [
+     71.42,
+     71.68,
+     " on"
+    ],
+    [
+     71.68,
+     72.84,
+     " and"
+    ],
+    [
+     72.84,
+     73.26,
+     " for"
+    ],
+    [
+     73.26,
+     73.58,
+     " field"
+    ],
+    [
+     73.58,
+     73.8,
+     " to"
+    ],
+    [
+     73.8,
+     74.0,
+     " check"
+    ],
+    [
+     74.0,
+     74.22,
+     " new"
+    ],
+    [
+     74.22,
+     74.8,
+     " values,"
+    ],
+    [
+     74.84,
+     75.3,
+     " let's"
+    ],
+    [
+     75.3,
+     75.48,
+     " look"
+    ],
+    [
+     75.48,
+     75.72,
+     " at"
+    ],
+    [
+     75.72,
+     76.18,
+     " order."
+    ]
+   ]
+  },
+  {
+   "start": 76.44,
+   "end": 78.74,
+   "text": " And you can see if we have this look back window.",
+   "words": [
+    [
+     76.44,
+     76.86,
+     " And"
+    ],
+    [
+     76.86,
+     77.02,
+     " you"
+    ],
+    [
+     77.02,
+     77.18,
+     " can"
+    ],
+    [
+     77.18,
+     77.36,
+     " see"
+    ],
+    [
+     77.36,
+     77.48,
+     " if"
+    ],
+    [
+     77.48,
+     77.6,
+     " we"
+    ],
+    [
+     77.6,
+     77.8,
+     " have"
+    ],
+    [
+     77.8,
+     78.02,
+     " this"
+    ],
+    [
+     78.02,
+     78.24,
+     " look"
+    ],
+    [
+     78.24,
+     78.44,
+     " back"
+    ],
+    [
+     78.44,
+     78.74,
+     " window."
+    ]
+   ]
+  },
+  {
+   "start": 79.06,
+   "end": 82.82,
+   "text": " So now if you have late data arriving, we can set a look back window.",
+   "words": [
+    [
+     79.06,
+     79.26,
+     " So"
+    ],
+    [
+     79.26,
+     79.44,
+     " now"
+    ],
+    [
+     79.44,
+     79.56,
+     " if"
+    ],
+    [
+     79.56,
+     79.66,
+     " you"
+    ],
+    [
+     79.66,
+     79.9,
+     " have"
+    ],
+    [
+     79.9,
+     80.36,
+     " late"
+    ],
+    [
+     80.36,
+     80.68,
+     " data"
+    ],
+    [
+     80.68,
+     81.08,
+     " arriving,"
+    ],
+    [
+     81.2,
+     81.64,
+     " we"
+    ],
+    [
+     81.64,
+     81.8,
+     " can"
+    ],
+    [
+     81.8,
+     82.02,
+     " set"
+    ],
+    [
+     82.02,
+     82.16,
+     " a"
+    ],
+    [
+     82.16,
+     82.3,
+     " look"
+    ],
+    [
+     82.3,
+     82.5,
+     " back"
+    ],
+    [
+     82.5,
+     82.82,
+     " window."
+    ]
+   ]
+  },
+  {
+   "start": 83.04,
+   "end": 86.68,
+   "text": " So I'm going to say, let's look at three days for the merge key.",
+   "words": [
+    [
+     83.04,
+     83.08,
+     " So"
+    ],
+    [
+     83.08,
+     83.22,
+     " I'm"
+    ],
+    [
+     83.22,
+     83.28,
+     " going"
+    ],
+    [
+     83.28,
+     83.4,
+     " to"
+    ],
+    [
+     83.4,
+     83.62,
+     " say,"
+    ],
+    [
+     83.62,
+     84.28,
+     " let's"
+    ],
+    [
+     84.28,
+     84.4,
+     " look"
+    ],
+    [
+     84.4,
+     84.58,
+     " at"
+    ],
+    [
+     84.58,
+     84.84,
+     " three"
+    ],
+    [
+     84.84,
+     85.28,
+     " days"
+    ],
+    [
+     85.28,
+     85.96,
+     " for"
+    ],
+    [
+     85.96,
+     86.08,
+     " the"
+    ],
+    [
+     86.08,
+     86.32,
+     " merge"
+    ],
+    [
+     86.32,
+     86.68,
+     " key."
+    ]
+   ]
+  },
+  {
+   "start": 86.68,
+   "end": 88.22,
+   "text": " I'm going to do order ID.",
+   "words": [
+    [
+     86.68,
+     87.18,
+     " I'm"
+    ],
+    [
+     87.18,
+     87.26,
+     " going"
+    ],
+    [
+     87.26,
+     87.36,
+     " to"
+    ],
+    [
+     87.36,
+     87.5,
+     " do"
+    ],
+    [
+     87.5,
+     87.86,
+     " order"
+    ],
+    [
+     87.86,
+     88.22,
+     " ID."
+    ]
+   ]
+  },
+  {
+   "start": 88.7,
+   "end": 89.62,
+   "text": " We're good to go here.",
+   "words": [
+    [
+     88.7,
+     89.02,
+     " We're"
+    ],
+    [
+     89.02,
+     89.14,
+     " good"
+    ],
+    [
+     89.14,
+     89.26,
+     " to"
+    ],
+    [
+     89.26,
+     89.4,
+     " go"
+    ],
+    [
+     89.4,
+     89.62,
+     " here."
+    ]
+   ]
+  },
+  {
+   "start": 89.96,
+   "end": 93.86,
+   "text": " So let's go ahead to run and I'm going to say run now.",
+   "words": [
+    [
+     89.96,
+     90.04,
+     " So"
+    ],
+    [
+     90.04,
+     90.46,
+     " let's"
+    ],
+    [
+     90.46,
+     90.6,
+     " go"
+    ],
+    [
+     90.6,
+     90.8,
+     " ahead"
+    ],
+    [
+     90.8,
+     91.04,
+     " to"
+    ],
+    [
+     91.04,
+     91.4,
+     " run"
+    ],
+    [
+     91.4,
+     92.32,
+     " and"
+    ],
+    [
+     92.32,
+     92.56,
+     " I'm"
+    ],
+    [
+     92.56,
+     92.6,
+     " going"
+    ],
+    [
+     92.6,
+     92.72,
+     " to"
+    ],
+    [
+     92.72,
+     92.94,
+     " say"
+    ],
+    [
+     92.94,
+     93.34,
+     " run"
+    ],
+    [
+     93.34,
+     93.86,
+     " now."
+    ]
+   ]
+  },
+  {
+   "start": 94.1,
+   "end": 98.26,
+   "text": " And again, just takes a couple of seconds and it was successful.",
+   "words": [
+    [
+     94.1,
+     94.28,
+     " And"
+    ],
+    [
+     94.28,
+     94.54,
+     " again,"
+    ],
+    [
+     94.8,
+     95.04,
+     " just"
+    ],
+    [
+     95.04,
+     95.34,
+     " takes"
+    ],
+    [
+     95.34,
+     95.56,
+     " a"
+    ],
+    [
+     95.56,
+     95.72,
+     " couple"
+    ],
+    [
+     95.72,
+     95.82,
+     " of"
+    ],
+    [
+     95.82,
+     96.24,
+     " seconds"
+    ],
+    [
+     96.24,
+     97.16,
+     " and"
+    ],
+    [
+     97.16,
+     97.42,
+     " it"
+    ],
+    [
+     97.42,
+     97.7,
+     " was"
+    ],
+    [
+     97.7,
+     98.26,
+     " successful."
+    ]
+   ]
+  },
+  {
+   "start": 98.96,
+   "end": 100.34,
+   "text": " Next, let's go back to transforms.",
+   "words": [
+    [
+     98.96,
+     99.14,
+     " Next,"
+    ],
+    [
+     99.24,
+     99.42,
+     " let's"
+    ],
+    [
+     99.42,
+     99.54,
+     " go"
+    ],
+    [
+     99.54,
+     99.72,
+     " back"
+    ],
+    [
+     99.72,
+     99.92,
+     " to"
+    ],
+    [
+     99.92,
+     100.34,
+     " transforms."
+    ]
+   ]
+  },
+  {
+   "start": 100.8,
+   "end": 104.66,
+   "text": " We're going to go back to our Mart and you can see if I go to dependencies,",
+   "words": [
+    [
+     100.8,
+     101.08,
+     " We're"
+    ],
+    [
+     101.08,
+     101.14,
+     " going"
+    ],
+    [
+     101.14,
+     101.26,
+     " to"
+    ],
+    [
+     101.26,
+     101.36,
+     " go"
+    ],
+    [
+     101.36,
+     101.6,
+     " back"
+    ],
+    [
+     101.6,
+     101.82,
+     " to"
+    ],
+    [
+     101.82,
+     102.0,
+     " our"
+    ],
+    [
+     102.0,
+     102.32,
+     " Mart"
+    ],
+    [
+     102.32,
+     102.88,
+     " and"
+    ],
+    [
+     102.88,
+     102.98,
+     " you"
+    ],
+    [
+     102.98,
+     103.14,
+     " can"
+    ],
+    [
+     103.14,
+     103.42,
+     " see"
+    ],
+    [
+     103.42,
+     103.64,
+     " if"
+    ],
+    [
+     103.64,
+     103.78,
+     " I"
+    ],
+    [
+     103.78,
+     103.9,
+     " go"
+    ],
+    [
+     103.9,
+     104.06,
+     " to"
+    ],
+    [
+     104.06,
+     104.66,
+     " dependencies,"
+    ]
+   ]
+  },
+  {
+   "start": 105.26,
+   "end": 106.76,
+   "text": " we have some dependencies.",
+   "words": [
+    [
+     105.26,
+     105.48,
+     " we"
+    ],
+    [
+     105.48,
+     105.7,
+     " have"
+    ],
+    [
+     105.7,
+     106.0,
+     " some"
+    ],
+    [
+     106.0,
+     106.76,
+     " dependencies."
+    ]
+   ]
+  },
+  {
+   "start": 107.24,
+   "end": 110.12,
+   "text": " So we have this one click DAG reprocessing now.",
+   "words": [
+    [
+     107.24,
+     107.54,
+     " So"
+    ],
+    [
+     107.54,
+     107.76,
+     " we"
+    ],
+    [
+     107.76,
+     107.92,
+     " have"
+    ],
+    [
+     107.92,
+     108.14,
+     " this"
+    ],
+    [
+     108.14,
+     108.42,
+     " one"
+    ],
+    [
+     108.42,
+     108.64,
+     " click"
+    ],
+    [
+     108.64,
+     109.02,
+     " DAG"
+    ],
+    [
+     109.02,
+     109.88,
+     " reprocessing"
+    ],
+    [
+     109.88,
+     110.12,
+     " now."
+    ]
+   ]
+  },
+  {
+   "start": 110.32,
+   "end": 115.14,
+   "text": " So if I go to run, I can come over here to this dropdown carrot and you have run",
+   "words": [
+    [
+     110.32,
+     110.36,
+     " So"
+    ],
+    [
+     110.36,
+     110.44,
+     " if"
+    ],
+    [
+     110.44,
+     110.56,
+     " I"
+    ],
+    [
+     110.56,
+     110.72,
+     " go"
+    ],
+    [
+     110.72,
+     110.88,
+     " to"
+    ],
+    [
+     110.88,
+     111.26,
+     " run,"
+    ],
+    [
+     111.74,
+     111.76,
+     " I"
+    ],
+    [
+     111.76,
+     111.9,
+     " can"
+    ],
+    [
+     111.9,
+     112.06,
+     " come"
+    ],
+    [
+     112.06,
+     112.24,
+     " over"
+    ],
+    [
+     112.24,
+     112.44,
+     " here"
+    ],
+    [
+     112.44,
+     112.62,
+     " to"
+    ],
+    [
+     112.62,
+     112.82,
+     " this"
+    ],
+    [
+     112.82,
+     113.38,
+     " dropdown"
+    ],
+    [
+     113.38,
+     113.74,
+     " carrot"
+    ],
+    [
+     113.74,
+     114.42,
+     " and"
+    ],
+    [
+     114.42,
+     114.56,
+     " you"
+    ],
+    [
+     114.56,
+     114.84,
+     " have"
+    ],
+    [
+     114.84,
+     115.14,
+     " run"
+    ]
+   ]
+  },
+  {
+   "start": 115.14,
+   "end": 119.48,
+   "text": " this and all upstream transforms and run this with all downstream transforms.",
+   "words": [
+    [
+     115.14,
+     115.42,
+     " this"
+    ],
+    [
+     115.42,
+     115.66,
+     " and"
+    ],
+    [
+     115.66,
+     115.88,
+     " all"
+    ],
+    [
+     115.88,
+     116.4,
+     " upstream"
+    ],
+    [
+     116.4,
+     117.1,
+     " transforms"
+    ],
+    [
+     117.1,
+     117.56,
+     " and"
+    ],
+    [
+     117.56,
+     117.78,
+     " run"
+    ],
+    [
+     117.78,
+     118.02,
+     " this"
+    ],
+    [
+     118.02,
+     118.22,
+     " with"
+    ],
+    [
+     118.22,
+     118.44,
+     " all"
+    ],
+    [
+     118.44,
+     118.92,
+     " downstream"
+    ],
+    [
+     118.92,
+     119.48,
+     " transforms."
+    ]
+   ]
+  },
+  {
+   "start": 119.96,
+   "end": 123.2,
+   "text": " So I'm going to go ahead and click this first one and I'll say run all.",
+   "words": [
+    [
+     119.96,
+     119.98,
+     " So"
+    ],
+    [
+     119.98,
+     120.12,
+     " I'm"
+    ],
+    [
+     120.12,
+     120.18,
+     " going"
+    ],
+    [
+     120.18,
+     120.28,
+     " to"
+    ],
+    [
+     120.28,
+     120.4,
+     " go"
+    ],
+    [
+     120.4,
+     120.56,
+     " ahead"
+    ],
+    [
+     120.56,
+     120.7,
+     " and"
+    ],
+    [
+     120.7,
+     120.84,
+     " click"
+    ],
+    [
+     120.84,
+     121.06,
+     " this"
+    ],
+    [
+     121.06,
+     121.26,
+     " first"
+    ],
+    [
+     121.26,
+     121.54,
+     " one"
+    ],
+    [
+     121.54,
+     122.08,
+     " and"
+    ],
+    [
+     122.08,
+     122.26,
+     " I'll"
+    ],
+    [
+     122.26,
+     122.48,
+     " say"
+    ],
+    [
+     122.48,
+     122.88,
+     " run"
+    ],
+    [
+     122.88,
+     123.2,
+     " all."
+    ]
+   ]
+  },
+  {
+   "start": 124.02,
+   "end": 125.22,
+   "text": " So we'll kick that off.",
+   "words": [
+    [
+     124.02,
+     124.1,
+     " So"
+    ],
+    [
+     124.1,
+     124.6,
+     " we'll"
+    ],
+    [
+     124.6,
+     124.74,
+     " kick"
+    ],
+    [
+     124.74,
+     124.96,
+     " that"
+    ],
+    [
+     124.96,
+     125.22,
+     " off."
+    ]
+   ]
+  },
+  {
+   "start": 125.82,
+   "end": 130.74,
+   "text": " And the last thing that I just wanted to mention is now you can also go to settings",
+   "words": [
+    [
+     125.82,
+     125.86,
+     " And"
+    ],
+    [
+     125.86,
+     126.02,
+     " the"
+    ],
+    [
+     126.02,
+     126.22,
+     " last"
+    ],
+    [
+     126.22,
+     126.58,
+     " thing"
+    ],
+    [
+     126.58,
+     126.98,
+     " that"
+    ],
+    [
+     126.98,
+     127.18,
+     " I"
+    ],
+    [
+     127.18,
+     127.5,
+     " just"
+    ],
+    [
+     127.5,
+     127.84,
+     " wanted"
+    ],
+    [
+     127.84,
+     128.12,
+     " to"
+    ],
+    [
+     128.12,
+     128.38,
+     " mention"
+    ],
+    [
+     128.38,
+     128.96,
+     " is"
+    ],
+    [
+     128.96,
+     129.26,
+     " now"
+    ],
+    [
+     129.26,
+     129.56,
+     " you"
+    ],
+    [
+     129.56,
+     129.68,
+     " can"
+    ],
+    [
+     129.68,
+     129.9,
+     " also"
+    ],
+    [
+     129.9,
+     130.16,
+     " go"
+    ],
+    [
+     130.16,
+     130.4,
+     " to"
+    ],
+    [
+     130.4,
+     130.74,
+     " settings"
+    ]
+   ]
+  },
+  {
+   "start": 131.34,
+   "end": 135.2,
+   "text": " and for transforms, if you don't want transforms, you can go ahead and toggle",
+   "words": [
+    [
+     131.34,
+     131.62,
+     " and"
+    ],
+    [
+     131.62,
+     131.8,
+     " for"
+    ],
+    [
+     131.8,
+     132.32,
+     " transforms,"
+    ],
+    [
+     132.48,
+     132.68,
+     " if"
+    ],
+    [
+     132.68,
+     132.82,
+     " you"
+    ],
+    [
+     132.82,
+     133.04,
+     " don't"
+    ],
+    [
+     133.04,
+     133.22,
+     " want"
+    ],
+    [
+     133.22,
+     133.7,
+     " transforms,"
+    ],
+    [
+     133.94,
+     134.16,
+     " you"
+    ],
+    [
+     134.16,
+     134.26,
+     " can"
+    ],
+    [
+     134.26,
+     134.42,
+     " go"
+    ],
+    [
+     134.42,
+     134.66,
+     " ahead"
+    ],
+    [
+     134.66,
+     134.94,
+     " and"
+    ],
+    [
+     134.94,
+     135.2,
+     " toggle"
+    ]
+   ]
+  },
+  {
+   "start": 135.2,
+   "end": 139.22,
+   "text": " that off. Make sure you check out our transform docs to learn more.",
+   "words": [
+    [
+     135.2,
+     135.48,
+     " that"
+    ],
+    [
+     135.48,
+     135.82,
+     " off."
+    ],
+    [
+     136.46,
+     136.74,
+     " Make"
+    ],
+    [
+     136.74,
+     136.94,
+     " sure"
+    ],
+    [
+     136.94,
+     137.14,
+     " you"
+    ],
+    [
+     137.14,
+     137.32,
+     " check"
+    ],
+    [
+     137.32,
+     137.52,
+     " out"
+    ],
+    [
+     137.52,
+     137.7,
+     " our"
+    ],
+    [
+     137.7,
+     138.12,
+     " transform"
+    ],
+    [
+     138.12,
+     138.48,
+     " docs"
+    ],
+    [
+     138.48,
+     138.76,
+     " to"
+    ],
+    [
+     138.76,
+     138.92,
+     " learn"
+    ],
+    [
+     138.92,
+     139.22,
+     " more."
+    ]
+   ]
+  },
+  {
+   "start": 139.62,
+   "end": 139.86,
+   "text": " Cheers.",
+   "words": [
+    [
+     139.62,
+     139.86,
+     " Cheers."
+    ]
+   ]
+  },
+  {
+   "start": 148.94,
+   "end": 150.34,
+   "text": " Thank you.",
+   "words": [
+    [
+     148.94,
+     150.34,
+     " Thank"
+    ],
+    [
+     150.34,
+     150.34,
+     " you."
+    ]
+   ]
+  }
+ ],
+ "repliques": [
+  [
+   0.0,
+   1.94,
+   "In meta-based version 64,"
+  ],
+  [
+   2.32,
+   4.42,
+   "we released some data transformation improvements."
+  ],
+  [
+   5.1,
+   6.66,
+   "Indexes now survive rebuilds."
+  ],
+  [
+   6.74,
+   9.3,
+   "We have incremental look back windows for late data"
+  ],
+  [
+   9.3,
+   11.42,
+   "and one click DAG reprocessing."
+  ],
+  [
+   11.6,
+   12.2,
+   "Let me show you."
+  ],
+  [
+   12.58,
+   13.9,
+   "Let's go ahead and create an index."
+  ],
+  [
+   14.16,
+   16.72,
+   "So I'll come up here and I'm going to go to data studio."
+  ],
+  [
+   17.4,
+   20.42,
+   "Then I'm going to go to data transformation and we'll"
+  ],
+  [
+   20.42,
+   24.72,
+   "click on my Mart and we'll go to indexes and create"
+  ],
+  [
+   24.72,
+   25.18,
+   "index."
+  ],
+  [
+   25.88,
+   27.32,
+   "So give your index a name,"
+  ],
+  [
+   27.68,
+   28.98,
+   "going to paste in my name here."
+  ],
+  [
+   28.98,
+   30.76,
+   "You have the index type."
+  ],
+  [
+   31.12,
+   34.06,
+   "I'm going to use B-tree and then columns."
+  ],
+  [
+   34.54,
+   37.72,
+   "I'm going to go ahead and use customer and I'll say"
+  ],
+  [
+   37.72,
+   38.66,
+   "create index."
+  ],
+  [
+   39.4,
+   41.3,
+   "So you can see the status here is pending."
+  ],
+  [
+   41.86,
+   44.72,
+   "I'm going to go to run and let's go ahead and give"
+  ],
+  [
+   44.72,
+   45.52,
+   "this a run."
+  ],
+  [
+   46.12,
+   48.62,
+   "This will just take a couple of seconds."
+  ],
+  [
+   49.0,
+   49.18,
+   "Cool."
+  ],
+  [
+   49.66,
+   50.58,
+   "Ran was successful."
+  ],
+  [
+   51.28,
+   51.48,
+   "Now,"
+  ],
+  [
+   51.54,
+   52.96,
+   "if I go back to indexes,"
+  ],
+  [
+   53.14,
+   58.34,
+   "you can see the status is succeeded and my index persists."
+  ],
+  [
+   58.34,
+   60.06,
+   "So this is pretty cool."
+  ],
+  [
+   60.54,
+   60.82,
+   "Next,"
+  ],
+  [
+   61.0,
+   65.7,
+   "let's go to transforms and let's go to staging and"
+  ],
+  [
+   65.7,
+   67.7,
+   "we're going to go to settings and we're going to talk"
+  ],
+  [
+   67.7,
+   69.6,
+   "about incremental transformations."
+  ],
+  [
+   70.58,
+   74.0,
+   "So we're going to turn that on and for field to check"
+  ],
+  [
+   74.0,
+   74.8,
+   "new values,"
+  ],
+  [
+   74.84,
+   76.18,
+   "let's look at order."
+  ],
+  [
+   76.44,
+   78.74,
+   "And you can see if we have this look back window."
+  ],
+  [
+   79.06,
+   81.08,
+   "So now if you have late data arriving,"
+  ],
+  [
+   81.2,
+   82.82,
+   "we can set a look back window."
+  ],
+  [
+   83.04,
+   83.62,
+   "So I'm going to say,"
+  ],
+  [
+   83.62,
+   86.68,
+   "let's look at three days for the merge key."
+  ],
+  [
+   86.68,
+   88.22,
+   "I'm going to do order ID."
+  ],
+  [
+   88.7,
+   89.62,
+   "We're good to go here."
+  ],
+  [
+   89.96,
+   93.34,
+   "So let's go ahead to run and I'm going to say run"
+  ],
+  [
+   93.34,
+   93.86,
+   "now."
+  ],
+  [
+   94.1,
+   94.54,
+   "And again,"
+  ],
+  [
+   94.8,
+   98.26,
+   "just takes a couple of seconds and it was successful."
+  ],
+  [
+   98.96,
+   99.14,
+   "Next,"
+  ],
+  [
+   99.24,
+   100.34,
+   "let's go back to transforms."
+  ],
+  [
+   100.8,
+   103.42,
+   "We're going to go back to our Mart and you can see"
+  ],
+  [
+   103.42,
+   104.66,
+   "if I go to dependencies,"
+  ],
+  [
+   105.26,
+   106.76,
+   "we have some dependencies."
+  ],
+  [
+   107.24,
+   110.12,
+   "So we have this one click DAG reprocessing now."
+  ],
+  [
+   110.32,
+   111.26,
+   "So if I go to run,"
+  ],
+  [
+   111.74,
+   114.56,
+   "I can come over here to this dropdown carrot and you"
+  ],
+  [
+   114.56,
+   117.78,
+   "have run this and all upstream transforms and run"
+  ],
+  [
+   117.78,
+   119.48,
+   "this with all downstream transforms."
+  ],
+  [
+   119.96,
+   121.54,
+   "So I'm going to go ahead and click this first one"
+  ],
+  [
+   121.54,
+   123.2,
+   "and I'll say run all."
+  ],
+  [
+   124.02,
+   125.22,
+   "So we'll kick that off."
+  ],
+  [
+   125.82,
+   128.96,
+   "And the last thing that I just wanted to mention is"
+  ],
+  [
+   128.96,
+   132.32,
+   "now you can also go to settings and for transforms,"
+  ],
+  [
+   132.48,
+   133.7,
+   "if you don't want transforms,"
+  ],
+  [
+   133.94,
+   135.82,
+   "you can go ahead and toggle that off."
+  ],
+  [
+   136.46,
+   138.92,
+   "Make sure you check out our transform docs to learn"
+  ],
+  [
+   138.92,
+   139.22,
+   "more."
+  ],
+  [
+   139.62,
+   139.86,
+   "Cheers."
+  ],
+  [
+   148.94,
+   150.34,
+   "Thank you."
+  ]
+ ]
+}
