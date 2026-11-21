@@ -1,0 +1,226 @@
+{
+ "titre": "New in Metabase 59: Library",
+ "source": "videos_en/057_Avance_New_in_Metabase_59_Library.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1747,
+  "h": 807
+ },
+ "dpr": 1.6,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 105.17,
+  "fond": "#4D9BE0",
+  "fenetre_largeur": 1677,
+  "fenetre_haut": 153,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    12.65,
+    13.8,
+    14.45,
+    15.4,
+    1747,
+    55,
+    1.59
+   ],
+   [
+    15.4,
+    16.1,
+    16.3,
+    17.5,
+    6,
+    127,
+    1.59
+   ],
+   [
+    20.25,
+    20.9,
+    24.9,
+    25.6,
+    875,
+    100,
+    1.59
+   ],
+   [
+    26.8,
+    27.5,
+    32.05,
+    32.85,
+    875,
+    300,
+    1.59
+   ],
+   [
+    35.0,
+    36.05,
+    36.6,
+    37.4,
+    1450,
+    700,
+    1.59
+   ],
+   [
+    38.2,
+    38.8,
+    50.6,
+    51.3,
+    1747,
+    60,
+    1.59
+   ],
+   [
+    54.4,
+    55.3,
+    56.15,
+    56.9,
+    1747,
+    55,
+    1.59
+   ],
+   [
+    57.6,
+    58.5,
+    61.2,
+    62.2,
+    3,
+    148,
+    1.59
+   ],
+   [
+    64.1,
+    65.1,
+    68.2,
+    68.9,
+    1747,
+    55,
+    1.59,
+    {
+     "pan": [
+      [
+       66.3,
+       67.5,
+       4,
+       55
+      ]
+     ]
+    }
+   ],
+   [
+    72.45,
+    73.3,
+    73.5,
+    74.1,
+    1747,
+    55,
+    1.59
+   ],
+   [
+    75.95,
+    76.7,
+    87.4,
+    88.2,
+    875,
+    200,
+    1.59,
+    {
+     "pan": [
+      [
+       77.0,
+       77.6,
+       1747,
+       200
+      ],
+      [
+       83.65,
+       84.1,
+       875,
+       250
+      ]
+     ]
+    }
+   ],
+   [
+    89.95,
+    90.6,
+    91.9,
+    92.9,
+    2,
+    780,
+    1.59,
+    {
+     "pan": [
+      [
+       90.7,
+       91.6,
+       560,
+       144
+      ]
+     ]
+    }
+   ]
+  ],
+  "zoom_auto_marge": 60,
+  "fondu_fin": [
+   106,
+   107
+  ],
+  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, point fixe x CSS, y CSS, facteur(, panoramiques)] : 12 paliers ×1,59 de l'original (storyboard.zooms_detail, ORB), points fixes convertis (x−120, y−153)/0,96 et recalés sur la mise en page FR (Bibliothèque en haut, panneau de la table à droite, fenêtres)",
+  "cartes": [
+   {
+    "image": "cartes/intro_a.png",
+    "debut": 0,
+    "fin": 11.45,
+    "fondu": 0.35
+   },
+   {
+    "image": "cartes/intro_b.png",
+    "debut": 5.9,
+    "fin": 11.45,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_c.png",
+    "debut": 8.6,
+    "fin": 11.45,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/noir.png",
+    "debut": 95.25,
+    "fin": 106,
+    "fondu_entree": 0.18
+   },
+   {
+    "image": "cartes/fin_fr.png",
+    "debut": 96.0,
+    "fin": 106,
+    "fondu_entree": 0.73,
+    "revelation": "haut_bas",
+    "bord": 60
+   }
+  ],
+  "_cartes": "face cam 0-11,45 -> carte de titre en trois temps sur la voix (cartes.py, style de la carte de fin de l'original) ; fin : noir puis carte de fin révélée du haut vers le bas comme l'original, « Merci d'avoir regardé ! » sans « Subscribe »"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Mathieu",
+  "nom": "Lefèvre"
+ },
+ "color_scheme": "dark",
+ "_viewport": "fenêtre de l'original 1677×775 à (120,153) sur fond bleu ; échelle de l'interface 0,96 (barre latérale du Studio 288 px dans l'original, 300 px CSS en 0.65) -> viewport 1747×807 CSS, capture 2794×1291 (dpr 1,6) ; Xvfb 2800x1500",
+ "theme": "dark"
+}

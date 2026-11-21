@@ -1,0 +1,125 @@
+{
+ "_doc": "Doublage FR (voix Clémence, sans sous-titres incrustés) de « New in Metabase 59: Library » (057, 105,17 s), rejoué dans Metabase 0.65.6.3 édition libre, en français. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json ou d'un mot (horodatage par mot de transcription_en.json), jamais avant l'action annoncée. Contrôle : longueur lue / 14 ≤ t suivant − t (dernière : jusqu'à 95,3, carte de fin). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py --ecran) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe (aucun ici : Products, Sample Database et Git dits tels quels, comme dans les projets précédents). Écrit en voyant les planches de travail/new-in-metabase-59-library/contexte/ et les captures d4/. Choix : aucune mention de version ni de sortie (« In Metabase version 59 we released… » → « La Bibliothèque du Studio de données est la source de vérité… », 0,5 s, sur la carte de titre 0-11,45) ; « disponible avec les offres Pro et Enterprise » gardé. « navigate to library » : menu des applis (13,4) → « Studio de données » (14,6) → « Couche sémantique » (16,1, page de la section Bibliothèque ; l'arrivée sur « Données connectées » n'est pas dite). Phrase 01 découpée 10,72 / 14,12 (mot « click »). « publish a table » + « hit publish table » fusionnées (25,08, clic 26,9 ; « Publier une table » cité sans « » : lien de l'illustration, capté à l'écran seulement dans la ligne complète du tableau) ; phrase 07 découpée 28,56 / 31,44 (« let's pretend ») ; 08-09 fusionnées (33,66). « nice overview » = onglet « Détails » de la fiche Products dans « Données connectées » : « vue d'ensemble ». « used by 13 questions » = nœud illustré « Utilisé par 13 questions ». Phrase 17 découpée 53,14 / 56,88 (« you can see in the sidebar », dit « À gauche ») ; phrase 18 à 59,72 (« we have this data collection », clic « Données » 59,4). Phrase 19 en trois (63,62 / 66,26 / 69,58), « Parcourir tout » non cité. « ellipses » = bouton « … » (Plus d'actions), dit « les trois points ». « Unpublish this table » : 85,06 « Je confirme : dépubliée. » (créneau de 2 s). « Git sync » = « Synchronisation à distance » (survol 90,2), dit « versionnez votre Bibliothèque avec Git » après « Et ce n'est pas tout : ». « check out the docs » → « Consultez la doc ! » ; « Cheers » → « À bientôt ! » (94,46). « Thank you » (103,78) = hallucination Whisper, non traduit. Aucun appel à s'abonner, ni lien, ni pouce.",
+ "repliques": [
+  {
+   "t": 0.5,
+   "texte": "La « Bibliothèque » du « Studio de données » est la source de vérité de vos analyses. Elle est disponible avec les offres Pro et Enterprise."
+  },
+  {
+   "t": 10.72,
+   "texte": "Pour y accéder, j'ouvre ce menu,"
+  },
+  {
+   "t": 14.12,
+   "texte": "« Studio de données », puis « Couche sémantique »."
+  },
+  {
+   "t": 17.4,
+   "texte": "C'est la source de vérité de toutes vos données."
+  },
+  {
+   "t": 21.12,
+   "texte": "Vous y publiez tables, métriques et extraits SQL."
+  },
+  {
+   "t": 25.08,
+   "texte": "Je clique sur Publier une table."
+  },
+  {
+   "t": 28.56,
+   "texte": "« Sample Database », puis Products."
+  },
+  {
+   "t": 31.44,
+   "texte": "Disons qu'elle est propre :"
+  },
+  {
+   "t": 33.66,
+   "texte": "la table pour mes utilisateurs."
+  },
+  {
+   "t": 36.28,
+   "texte": "Je clique sur « Publier »."
+  },
+  {
+   "t": 38.14,
+   "texte": "Un clic dessus, et voici une vue d'ensemble."
+  },
+  {
+   "t": 41.64,
+   "texte": "Je modifie les « Champs »,"
+  },
+  {
+   "t": 43.7,
+   "texte": "je crée des « Segments »,"
+  },
+  {
+   "t": 45.42,
+   "texte": "des « Mesures », et je vois les « Dépendances »."
+  },
+  {
+   "t": 49.02,
+   "texte": "Utilisée par 13 questions,"
+  },
+  {
+   "t": 51.26,
+   "texte": "que je peux ouvrir."
+  },
+  {
+   "t": 53.14,
+   "texte": "Elle est publiée : passons à l'« Appli principale »."
+  },
+  {
+   "t": 56.88,
+   "texte": "À gauche, voici la « Bibliothèque »,"
+  },
+  {
+   "t": 59.72,
+   "texte": "et sa collection « Données », avec la table Products."
+  },
+  {
+   "t": 63.62,
+   "texte": "Avec « Nouveau », puis « Question »,"
+  },
+  {
+   "t": 66.26,
+   "texte": "vos données fiables passent en premier,"
+  },
+  {
+   "t": 69.58,
+   "texte": "et le reste demeure accessible."
+  },
+  {
+   "t": 72.04,
+   "texte": "Revenons au « Studio de données »."
+  },
+  {
+   "t": 75.18,
+   "texte": "Via « Couche sémantique », je rouvre Products."
+  },
+  {
+   "t": 78.56,
+   "texte": "Pour dépublier cette table, c'est simple : les trois points, puis « Dépublier »."
+  },
+  {
+   "t": 85.06,
+   "texte": "Je confirme : dépubliée."
+  },
+  {
+   "t": 87.06,
+   "texte": "Et ce n'est pas tout :"
+  },
+  {
+   "t": 89.42,
+   "texte": "versionnez votre Bibliothèque avec Git."
+  },
+  {
+   "t": 92.62,
+   "texte": "Consultez la doc !"
+  },
+  {
+   "t": 94.46,
+   "texte": "À bientôt !"
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même texte que script_fr.json (texte affiché, libellés de l'écran FR entre « »). Une réplique longue est répartie sur deux sous-titres, au prorata des caractères ; fin = réplique suivante − 0,1 s (dernière : 95,3, juste après le début de la carte de fin à 95,0, le temps de dire « À bientôt ! »). Doublage diffusé sans sous-titres incrustés : fichier fourni pour le .srt.",
+ "sous_titres": [
+  [
+   0.5,
+   6.69,
+   "La « Bibliothèque » du « Studio de données »\\Nest la source de vérité de vos analyses."
+  ],
+  [
+   6.69,
+   10.62,
+   "Elle est disponible avec les\\Noffres Pro et Enterprise."
+  ],
+  [
+   10.72,
+   14.02,
+   "Pour y accéder, j'ouvre ce menu,"
+  ],
+  [
+   14.12,
+   17.3,
+   "« Studio de données », puis\\N« Couche sémantique »."
+  ],
+  [
+   17.4,
+   21.02,
+   "C'est la source de vérité\\Nde toutes vos données."
+  ],
+  [
+   21.12,
+   24.98,
+   "Vous y publiez tables,\\Nmétriques et extraits SQL."
+  ],
+  [
+   25.08,
+   28.46,
+   "Je clique sur Publier une table."
+  ],
+  [
+   28.56,
+   31.34,
+   "« Sample Database », puis Products."
+  ],
+  [
+   31.44,
+   33.56,
+   "Disons qu'elle est propre :"
+  ],
+  [
+   33.66,
+   36.18,
+   "la table pour mes utilisateurs."
+  ],
+  [
+   36.28,
+   38.04,
+   "Je clique sur « Publier »."
+  ],
+  [
+   38.14,
+   41.54,
+   "Un clic dessus, et voici\\Nune vue d'ensemble."
+  ],
+  [
+   41.64,
+   43.6,
+   "Je modifie les « Champs »,"
+  ],
+  [
+   43.7,
+   45.32,
+   "je crée des « Segments »,"
+  ],
+  [
+   45.42,
+   48.92,
+   "des « Mesures », et je\\Nvois les « Dépendances »."
+  ],
+  [
+   49.02,
+   51.16,
+   "Utilisée par 13 questions,"
+  ],
+  [
+   51.26,
+   53.04,
+   "que je peux ouvrir."
+  ],
+  [
+   53.14,
+   56.78,
+   "Elle est publiée : passons\\Nà l'« Appli principale »."
+  ],
+  [
+   56.88,
+   59.62,
+   "À gauche, voici la « Bibliothèque »,"
+  ],
+  [
+   59.72,
+   63.52,
+   "et sa collection « Données »,\\Navec la table Products."
+  ],
+  [
+   63.62,
+   66.16,
+   "Avec « Nouveau », puis « Question »,"
+  ],
+  [
+   66.26,
+   69.48,
+   "vos données fiables passent en premier,"
+  ],
+  [
+   69.58,
+   71.94,
+   "et le reste demeure accessible."
+  ],
+  [
+   72.04,
+   75.08,
+   "Revenons au « Studio de données »."
+  ],
+  [
+   75.18,
+   78.46,
+   "Via « Couche sémantique »,\\Nje rouvre Products."
+  ],
+  [
+   78.56,
+   84.96,
+   "Pour dépublier cette table, c'est simple :\\Nles trois points, puis « Dépublier »."
+  ],
+  [
+   85.06,
+   86.96,
+   "Je confirme : dépubliée."
+  ],
+  [
+   87.06,
+   89.32,
+   "Et ce n'est pas tout :"
+  ],
+  [
+   89.42,
+   92.52,
+   "versionnez votre Bibliothèque avec Git."
+  ],
+  [
+   92.62,
+   94.36,
+   "Consultez la doc !"
+  ],
+  [
+   94.46,
+   95.3,
+   "À bientôt !"
+  ]
+ ]
+}

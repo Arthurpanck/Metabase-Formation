@@ -1,0 +1,2246 @@
+{
+ "source": "videos_en/057_Avance_New_in_Metabase_59_Library.mp4",
+ "duree": 105.21,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 10.44,
+   "texte_en": "In meta base version 59 we released library and data studio library helps you create a source of truth for your analytics and is available on pro and enterprise plans.",
+   "i": 0,
+   "texte_en_corrige": "In Metabase version 59 we released Library and Data Studio. Library helps you create a source of truth for your analytics and is available on Pro and Enterprise plans.",
+   "segment": "S00"
+  },
+  {
+   "t": 10.72,
+   "fin": 16.92,
+   "texte_en": "Let me show you to navigate to library will come up here will click on data studio and will click on library.",
+   "i": 1,
+   "texte_en_corrige": "Let me show you how to navigate to Library. We'll come up here, we'll click on Data Studio, and we'll click on Library.",
+   "segment": "S00>S01"
+  },
+  {
+   "t": 17.4,
+   "fin": 20.62,
+   "texte_en": "And as I mentioned libraries your source of truth for all your data.",
+   "i": 2,
+   "texte_en_corrige": "And as I mentioned, Library is your source of truth for all your data.",
+   "segment": "S01"
+  },
+  {
+   "t": 21.12,
+   "fin": 25.08,
+   "texte_en": "So you can publish tables here, you can publish metrics and SQL snippets.",
+   "i": 3,
+   "texte_en_corrige": "So you can publish tables here, you can publish metrics and SQL snippets.",
+   "segment": "S01"
+  },
+  {
+   "t": 25.08,
+   "fin": 27.0,
+   "texte_en": "So let's go ahead and publish a table.",
+   "i": 4,
+   "segment": "S01"
+  },
+  {
+   "t": 27.34,
+   "fin": 28.56,
+   "texte_en": "So I'm going to hit publish table.",
+   "i": 5,
+   "segment": "S01"
+  },
+  {
+   "t": 28.56,
+   "fin": 33.56,
+   "texte_en": "I'll go to the sample database and we'll click products and let's pretend this is cleaned up.",
+   "i": 6,
+   "texte_en_corrige": "I'll go to the Sample Database and we'll click Products, and let's pretend this is cleaned up.",
+   "segment": "S01"
+  },
+  {
+   "t": 33.66,
+   "fin": 34.3,
+   "texte_en": "This is the table.",
+   "i": 7,
+   "segment": "S01"
+  },
+  {
+   "t": 34.32,
+   "fin": 35.88,
+   "texte_en": "I want to surface to my users.",
+   "i": 8,
+   "segment": "S01"
+  },
+  {
+   "t": 36.28,
+   "fin": 37.66,
+   "texte_en": "I'm going to go ahead and hit publish.",
+   "i": 9,
+   "segment": "S01"
+  },
+  {
+   "t": 38.14,
+   "fin": 40.86,
+   "texte_en": "Next, if I click on it, I get a nice overview.",
+   "i": 10,
+   "segment": "S01"
+  },
+  {
+   "t": 41.64,
+   "fin": 43.36,
+   "texte_en": "I can edit the fields here.",
+   "i": 11,
+   "segment": "S01"
+  },
+  {
+   "t": 43.7,
+   "fin": 44.88,
+   "texte_en": "I can create segments.",
+   "i": 12,
+   "segment": "S01"
+  },
+  {
+   "t": 45.42,
+   "fin": 48.52,
+   "texte_en": "I can create measures and I can also see the dependencies.",
+   "i": 13,
+   "segment": "S01"
+  },
+  {
+   "t": 49.02,
+   "fin": 51.26,
+   "texte_en": "So this table is used by 13 questions.",
+   "i": 14,
+   "segment": "S01"
+  },
+  {
+   "t": 51.26,
+   "fin": 52.66,
+   "texte_en": "I can navigate to those.",
+   "i": 15,
+   "segment": "S01"
+  },
+  {
+   "t": 53.14,
+   "fin": 57.8,
+   "texte_en": "But since this is published now, let's go over to our main app and you can see in the sidebar.",
+   "i": 16,
+   "segment": "S01"
+  },
+  {
+   "t": 58.06,
+   "fin": 63.06,
+   "texte_en": "Now we have this library and we have this data collection with that products table that we published.",
+   "i": 17,
+   "segment": "S01"
+  },
+  {
+   "t": 63.62,
+   "fin": 71.44,
+   "texte_en": "If you come up here to new and I ask a question, we're also going to surface that trusted data first, but you can still get to all your other data.",
+   "i": 18,
+   "segment": "S01"
+  },
+  {
+   "t": 72.04,
+   "fin": 74.28,
+   "texte_en": "Next, let's head back to Data Studio.",
+   "i": 19,
+   "segment": "S01"
+  },
+  {
+   "t": 75.18,
+   "fin": 78.28,
+   "texte_en": "And if I go to library, go back to that products table.",
+   "i": 20,
+   "segment": "S01"
+  },
+  {
+   "t": 78.56,
+   "fin": 84.48,
+   "texte_en": "If this was a table that I wanted to unpublish, we can easily do that by clicking ellipses and hitting unpublish.",
+   "i": 21,
+   "segment": "S01"
+  },
+  {
+   "t": 85.06,
+   "fin": 86.6,
+   "texte_en": "I'm going to hit unpublish this table.",
+   "i": 22,
+   "segment": "S01"
+  },
+  {
+   "t": 87.06,
+   "fin": 88.84,
+   "texte_en": "So there's lots of cool things in library.",
+   "i": 23,
+   "segment": "S01"
+  },
+  {
+   "t": 89.42,
+   "fin": 92.4,
+   "texte_en": "You can also set up get sync so you can version control your library.",
+   "i": 24,
+   "texte_en_corrige": "You can also set up Git sync so you can version control your Library.",
+   "segment": "S01"
+  },
+  {
+   "t": 92.62,
+   "fin": 93.92,
+   "texte_en": "So make sure you check out the docs.",
+   "i": 25,
+   "texte_en_corrige": "So make sure you check out the docs.",
+   "segment": "S01"
+  },
+  {
+   "t": 94.46,
+   "fin": 94.62,
+   "texte_en": "Cheers.",
+   "i": 26,
+   "segment": "S01"
+  },
+  {
+   "t": 103.78,
+   "fin": 105.18,
+   "texte_en": "Thank you.",
+   "i": 27,
+   "segment": "S02"
+  }
+ ],
+ "zooms": [
+  [
+   12.65,
+   13.8,
+   14.45,
+   15.4,
+   1.59
+  ],
+  [
+   15.4,
+   16.1,
+   16.3,
+   17.5,
+   1.59
+  ],
+  [
+   20.25,
+   20.9,
+   24.9,
+   25.6,
+   1.59
+  ],
+  [
+   26.8,
+   27.5,
+   32.05,
+   32.85,
+   1.59
+  ],
+  [
+   35.0,
+   36.05,
+   36.6,
+   37.4,
+   1.59
+  ],
+  [
+   38.2,
+   38.8,
+   50.6,
+   51.3,
+   1.59
+  ],
+  [
+   54.4,
+   55.3,
+   56.15,
+   56.9,
+   1.59
+  ],
+  [
+   57.6,
+   58.5,
+   61.2,
+   62.2,
+   1.59
+  ],
+  [
+   64.1,
+   65.1,
+   68.2,
+   68.9,
+   1.59
+  ],
+  [
+   72.45,
+   73.3,
+   73.5,
+   74.1,
+   1.59
+  ],
+  [
+   75.95,
+   76.7,
+   87.4,
+   88.2,
+   1.59
+  ],
+  [
+   89.95,
+   90.6,
+   91.9,
+   92.9,
+   1.59
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   1.0,
+   0.067
+  ],
+  [
+   0.002,
+   0.156
+  ],
+  [
+   0.5,
+   0.498
+  ],
+  [
+   0.502,
+   0.498
+  ],
+  [
+   0.999,
+   0.929
+  ],
+  [
+   0.5,
+   0.498
+  ],
+  [
+   1.0,
+   0.067
+  ],
+  [
+   0.0,
+   0.182
+  ],
+  [
+   1.124,
+   0.067
+  ],
+  [
+   1.124,
+   0.067
+  ],
+  [
+   0.5,
+   0.498
+  ],
+  [
+   -0.001,
+   0.649
+  ]
+ ],
+ "fondus": [
+  [
+   11.45,
+   11.8
+  ],
+  [
+   95.1,
+   95.5
+  ]
+ ],
+ "fenetre_ref": [
+  120,
+  153,
+  1677,
+  775
+ ],
+ "changements_ecran": [
+  11.6,
+  31.0,
+  31.6,
+  41.4,
+  43.8,
+  55.8,
+  60.2,
+  77.0,
+  84.0,
+  85.8,
+  91.0,
+  95.2
+ ],
+ "actions": [
+  {
+   "t": 12.0,
+   "type": "attente",
+   "cible": "fenêtre Home au repos, curseur au centre-bas (≈ (730,790) à 12,0), immobile",
+   "ecran": "Home",
+   "phrase": 1
+  },
+  {
+   "t": 13.2,
+   "type": "survol",
+   "cible": "icône applications (grille 2×2, rond, en haut à droite de la barre du Main app)",
+   "ecran": "Home (zoom Z1)",
+   "phrase": 1,
+   "t_clic": 13.4,
+   "note": "le curseur part de 12,7, arrive sur l'icône vers 13,2 ; menu ouvert à 13,5"
+  },
+  {
+   "t": 14.3,
+   "type": "survol",
+   "cible": "menu applications : Main app (coché) / Data studio / Admin ; curseur sur « Data studio »",
+   "ecran": "Menu applications",
+   "phrase": 1,
+   "t_clic": 14.6,
+   "note": "la page Data structure apparaît à 14,75"
+  },
+  {
+   "t": 15.0,
+   "type": "attente",
+   "cible": "page Data structure chargée (Sample Database + 8 tables), curseur à droite du tableau",
+   "ecran": "Data structure",
+   "phrase": 1
+  },
+  {
+   "t": 15.9,
+   "type": "survol",
+   "cible": "Library (barre latérale Data studio, 1er item) ; survol brièvement « Data structure » avant",
+   "ecran": "Data structure",
+   "phrase": 1,
+   "t_clic": 16.1,
+   "note": "page Library à 16,25"
+  },
+  {
+   "t": 16.5,
+   "type": "attente",
+   "cible": "page Library vide, curseur immobile en bas-centre (≈ (900,1010) en repos)",
+   "ecran": "Library",
+   "phrase": 1
+  },
+  {
+   "t": 21.6,
+   "type": "survol",
+   "cible": "curseur entre dans le cadre vers « New metric » puis monte à « Publish a table »",
+   "ecran": "Library (Z3)",
+   "phrase": 3
+  },
+  {
+   "t": 22.0,
+   "type": "survol",
+   "cible": "lien « Publish a table » (ligne Data)",
+   "ecran": "Library (Z3)",
+   "phrase": 3,
+   "note": "survol 22,0-22,6, sans clic"
+  },
+  {
+   "t": 23.0,
+   "type": "survol",
+   "cible": "lien « New metric » (ligne Metrics)",
+   "ecran": "Library (Z3)",
+   "phrase": 3,
+   "note": "survol 23,0-24,2"
+  },
+  {
+   "t": 24.5,
+   "type": "survol",
+   "cible": "lien « New snippet » (ligne SQL snippets)",
+   "ecran": "Library (Z3)",
+   "phrase": 3,
+   "note": "survol 24,5-25,1 ; dézoom 25,0-25,6"
+  },
+  {
+   "t": 26.7,
+   "type": "survol",
+   "cible": "lien « Publish a table »",
+   "ecran": "Library (repos)",
+   "phrase": 4,
+   "t_clic": 26.9,
+   "note": "clic -> modale à 27,0"
+  },
+  {
+   "t": 27.3,
+   "type": "survol",
+   "cible": "colonne 2 : « Sample Database » (colonne 1 « Databases » déjà sélectionnée/bleue)",
+   "ecran": "Modale Select a table to publish",
+   "phrase": 6,
+   "t_clic": 27.9,
+   "note": "clic Sample Database ; 3e colonne (8 tables) apparaît à 28,25"
+  },
+  {
+   "t": 29.5,
+   "type": "survol",
+   "cible": "tables : le curseur descend de Accounts à People/Products ; surbrillance de la ligne survolée",
+   "ecran": "Modale",
+   "phrase": 6,
+   "note": "People survolée 29,5-29,8"
+  },
+  {
+   "t": 30.0,
+   "type": "clic",
+   "cible": "table « Products » (ligne 7/8 de la colonne 3)",
+   "ecran": "Modale",
+   "phrase": 6,
+   "t_clic": 30.15,
+   "note": "Products bleu, bouton Publish devient actif (bleu) à 30,25"
+  },
+  {
+   "t": 31.0,
+   "type": "survol",
+   "cible": "curseur descend vers les boutons du bas ; passe près de Cancel à 31,6-32,5",
+   "ecran": "Modale (Z4)",
+   "phrase": 7,
+   "note": "hésite sur Cancel (≈ (1090,985) en repos)"
+  },
+  {
+   "t": 35.5,
+   "type": "survol",
+   "cible": "bouton Publish (bleu, bas-droit de la modale)",
+   "ecran": "Modale (Z5)",
+   "phrase": 9,
+   "t_clic": 36.0,
+   "note": "clic Publish ; modale fermée 36,25"
+  },
+  {
+   "t": 37.0,
+   "type": "attente",
+   "cible": "toast « Published » en bas à gauche ; Products apparaît sous Data",
+   "ecran": "Library",
+   "phrase": 9
+  },
+  {
+   "t": 37.8,
+   "type": "survol",
+   "cible": "ligne « Products » sous Data",
+   "ecran": "Library",
+   "phrase": 10,
+   "t_clic": 38.3,
+   "note": "clic Products -> page Products (spinner « Loading… » 38,5 ; contenu 38,75)"
+  },
+  {
+   "t": 38.75,
+   "type": "survol",
+   "cible": "cellules de l'aperçu (colonne ID/Ean ligne 1-2 ; puis Title ligne 8-9)",
+   "ecran": "Products > Overview",
+   "phrase": 10,
+   "note": "curseur sur « Rustic Paper Wallet » / « Small Marble Shoes » 38,75-41,0"
+  },
+  {
+   "t": 41.0,
+   "type": "survol",
+   "cible": "onglet « Fields »",
+   "ecran": "Products > Overview",
+   "phrase": 11,
+   "t_clic": 41.4,
+   "note": "onglet Fields actif à 41,5"
+  },
+  {
+   "t": 41.75,
+   "type": "survol",
+   "cible": "liste des champs (ID, Ean…), curseur sur la carte « Ean »",
+   "ecran": "Products > Fields",
+   "phrase": 11,
+   "note": "puis sur « Category » 42,0-42,3"
+  },
+  {
+   "t": 42.3,
+   "type": "defilement",
+   "cible": "liste des champs défile vers le bas (Rating, Created At visibles) 42,3-42,5 ; défile vers le haut à 43,0",
+   "ecran": "Products > Fields",
+   "phrase": 11,
+   "note": "molette ; barre de défilement à droite de la liste"
+  },
+  {
+   "t": 43.4,
+   "type": "survol",
+   "cible": "onglet « Segments »",
+   "ecran": "Products > Fields",
+   "phrase": 12,
+   "t_clic": 43.65,
+   "note": "« No segments yet » à 43,75"
+  },
+  {
+   "t": 44.5,
+   "type": "attente",
+   "cible": "état vide Segments, curseur au centre",
+   "ecran": "Products > Segments",
+   "phrase": 12
+  },
+  {
+   "t": 45.0,
+   "type": "survol",
+   "cible": "onglet « Measures »",
+   "ecran": "Products > Segments",
+   "phrase": 13,
+   "t_clic": 45.15,
+   "note": "« No measures yet » à 45,25"
+  },
+  {
+   "t": 45.5,
+   "type": "attente",
+   "cible": "état vide Measures ; curseur descend au centre puis remonte (46,0-46,6)",
+   "ecran": "Products > Measures",
+   "phrase": 13
+  },
+  {
+   "t": 46.7,
+   "type": "survol",
+   "cible": "onglet « Dependencies »",
+   "ecran": "Products > Measures",
+   "phrase": 13,
+   "t_clic": 46.9,
+   "note": "graphe vide puis nœud Products à 47,25"
+  },
+  {
+   "t": 47.5,
+   "type": "attente",
+   "cible": "graphe : nœud « Table / Products / Used by / 13 questions » ; curseur en bas à droite du nœud (≈ (1290,520) zoomé)",
+   "ecran": "Products > Dependencies",
+   "phrase": 14,
+   "note": "curseur immobile 47,5-49,9"
+  },
+  {
+   "t": 50.0,
+   "type": "survol",
+   "cible": "pastille bleue « 13 questions » dans le nœud",
+   "ecran": "Products > Dependencies",
+   "phrase": 14,
+   "t_clic": 50.35,
+   "note": "panneau « Questions that use Products » s'ouvre à 50,5"
+  },
+  {
+   "t": 51.5,
+   "type": "survol",
+   "cible": "icône « lien externe » de la 1re question, puis lignes suivantes ; barre d'état « …/question/24-orders-by-product-category » en bas à gauche",
+   "ecran": "Panneau Questions that use Products",
+   "phrase": 15,
+   "note": "survol 51,5-53,0 ; pas de clic"
+  },
+  {
+   "t": 54.3,
+   "type": "survol",
+   "cible": "icône applications (en haut à droite)",
+   "ecran": "Dependencies (Z7)",
+   "phrase": 16,
+   "t_clic": 54.65,
+   "note": "menu ouvert 54,75"
+  },
+  {
+   "t": 55.25,
+   "type": "survol",
+   "cible": "menu applications : « Main app »",
+   "ecran": "Menu applications",
+   "phrase": 16,
+   "t_clic": 55.6,
+   "note": "Home à 55,75 (« Howdy, Matthew »)"
+  },
+  {
+   "t": 57.3,
+   "type": "survol",
+   "cible": "barre latérale Home : section LIBRARY > « Data »",
+   "ecran": "Home (Z8)",
+   "phrase": 17,
+   "t_clic": 59.35,
+   "note": "survol 57,3-59,3 ; clic Data 59,35 ; page « Data » à 59,5"
+  },
+  {
+   "t": 60.5,
+   "type": "survol",
+   "cible": "ligne « Products ⓘ » du tableau",
+   "ecran": "Collection Data",
+   "phrase": 17,
+   "note": "curseur sur la ligne 60,3-63,3 ; barre d'état URL « …/question#… »"
+  },
+  {
+   "t": 64.0,
+   "type": "survol",
+   "cible": "bouton « + New » (bleu, haut droite)",
+   "ecran": "Collection Data (Z9)",
+   "phrase": 18,
+   "t_clic": 64.35,
+   "note": "menu New ouvert 64,5"
+  },
+  {
+   "t": 65.0,
+   "type": "survol",
+   "cible": "menu New : « Question » (2e entrée)",
+   "ecran": "Menu New",
+   "phrase": 18,
+   "t_clic": 65.35,
+   "note": "entrées : AI exploration / Question / SQL query / Dashboard / Document ; page « Pick your starting data » 66,75"
+  },
+  {
+   "t": 67.0,
+   "type": "survol",
+   "cible": "liste courte : « Products » puis « Browse all »",
+   "ecran": "Pick your starting data",
+   "phrase": 18,
+   "note": "curseur entre les deux lignes 67,0-69,0"
+  },
+  {
+   "t": 69.5,
+   "type": "survol",
+   "cible": "« Browse all »",
+   "ecran": "Pick your starting data",
+   "phrase": 18,
+   "t_clic": 69.85,
+   "note": "modale « Pick your starting data » 70,0 : Library > Data > Products"
+  },
+  {
+   "t": 70.25,
+   "type": "attente",
+   "cible": "modale ouverte, curseur dans la colonne 2 (vide) puis monte vers la croix (×) 71,0-71,5",
+   "ecran": "Modale Pick your starting data",
+   "phrase": 18
+  },
+  {
+   "t": 71.5,
+   "type": "clic",
+   "cible": "fermer la modale (croix × en haut à droite, ou clic à l'extérieur)",
+   "ecran": "Modale Pick your starting data",
+   "phrase": 18,
+   "t_clic": 71.6,
+   "note": "modale fermée à 71,65"
+  },
+  {
+   "t": 72.3,
+   "type": "survol",
+   "cible": "icône applications (haut droite)",
+   "ecran": "Pick your starting data (Z10)",
+   "phrase": 19,
+   "t_clic": 72.6,
+   "note": "menu 72,75"
+  },
+  {
+   "t": 73.25,
+   "type": "survol",
+   "cible": "menu applications : « Data studio »",
+   "ecran": "Menu applications",
+   "phrase": 19,
+   "t_clic": 73.6,
+   "note": "Data structure à 73,75"
+  },
+  {
+   "t": 74.0,
+   "type": "attente",
+   "cible": "Data structure : point vert « Published » sur la ligne Products ; curseur à droite du tableau",
+   "ecran": "Data structure",
+   "phrase": 20
+  },
+  {
+   "t": 75.6,
+   "type": "survol",
+   "cible": "« Library » (barre latérale)",
+   "ecran": "Data structure",
+   "phrase": 20,
+   "t_clic": 75.85,
+   "note": "Library à 76,0 : Products sous Data"
+  },
+  {
+   "t": 76.5,
+   "type": "survol",
+   "cible": "ligne « Products » (sous Data)",
+   "ecran": "Library",
+   "phrase": 20,
+   "t_clic": 76.85,
+   "note": "page Products à 77,0"
+  },
+  {
+   "t": 77.0,
+   "type": "attente",
+   "cible": "aperçu du tableau, curseur immobile sur « Rustic Paper Wallet » (≈ (130,350) zoomé) 77,0-81,1",
+   "ecran": "Products > Overview",
+   "phrase": 21
+  },
+  {
+   "t": 81.5,
+   "type": "survol",
+   "cible": "le curseur monte vers les onglets puis vers « … » à droite du titre « Products »",
+   "ecran": "Products > Overview",
+   "phrase": 21,
+   "t_clic": 82.15,
+   "note": "menu « … » : View / Unpublish à 82,25"
+  },
+  {
+   "t": 83.25,
+   "type": "survol",
+   "cible": "menu : « Unpublish » (2e entrée)",
+   "ecran": "Menu …",
+   "phrase": 21,
+   "t_clic": 83.65,
+   "note": "modale à 84,0"
+  },
+  {
+   "t": 84.5,
+   "type": "survol",
+   "cible": "bouton rouge « Unpublish this table »",
+   "ecran": "Modale Unpublish Products?",
+   "phrase": 22,
+   "t_clic": 85.15,
+   "note": "bouton grisé (envoi) à 85,25 ; squelettes 85,5"
+  },
+  {
+   "t": 86.0,
+   "type": "attente",
+   "cible": "Library sans Products ; curseur en bas au centre ; toast « Unpublished » à ≈86,3",
+   "ecran": "Library",
+   "phrase": 23
+  },
+  {
+   "t": 89.8,
+   "type": "survol",
+   "cible": "« Set up git sync » (barre latérale, bas)",
+   "ecran": "Library (Z12)",
+   "phrase": 24,
+   "note": "survol 90,0-90,6 ; pas de clic"
+  },
+  {
+   "t": 91.0,
+   "type": "survol",
+   "cible": "ligne « Metrics » de la Library (surbrillance de ligne)",
+   "ecran": "Library",
+   "phrase": 24,
+   "note": "curseur 91,0-94,0 près de « New metric »"
+  },
+  {
+   "t": 93.5,
+   "type": "attente",
+   "cible": "face cam : le présentateur lève la main (au revoir) 93,5-94,8",
+   "ecran": "Library",
+   "phrase": 26
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "duree_video": 105.17,
+ "fps": 30,
+ "taille_video": [
+  1920,
+  1080
+ ],
+ "note_instants": "Instants relevés à 4 i/s (±0,15 s) dans travail/new-in-metabase-59-library/analyse/m/q*.png (tuile k = début + 0,25*k ; les ÉTIQUETTES incrustées de ces planches sont fausses : se fier à l'ordre des tuiles). ATTENTION : dans planches.sh, les étiquettes de planche_decalee_*.png sont en AVANCE de 1 s (la vignette « 11s » est en réalité à 12 s) ; planche_NN.jpg (jaune) est juste. t = arrivée du curseur, t_clic = appui. Transcription Whisper : « meta base » = Metabase, « get sync » = Git sync, « Thank you » à 103,78 = hallucination (silence numérique -91 dB de 95,0 à la fin).",
+ "corrections_transcription": {
+  "In meta base version 59": "In Metabase version 59",
+  "get sync": "Git sync",
+  "Let me show you to navigate": "Let me show you how to navigate",
+  "Thank you. (103,78-105,18)": "HALLUCINATION Whisper : voix absente (silence numérique après 94,7 s) -> supprimer"
+ },
+ "a_adapter": [
+  {
+   "phrase": 0,
+   "t": [
+    0.0,
+    10.44
+   ],
+   "raison": "mention de version / sortie (« In Metabase version 59 we released Library and Data Studio ») : ne pas dire « version 59 » ni « nous avons publié » ; garder le fond : Library (et Data Studio) = source de vérité des analyses, disponible dans les offres Pro et Enterprise. Noms Library / Data Studio à reprendre de l'écran FR (glossaire.py --ecran)."
+  },
+  {
+   "phrase": 25,
+   "t": [
+    92.62,
+    93.92
+   ],
+   "raison": "« So make sure you check out the docs » : renvoi vers la documentation (ce n'est pas un lien en description) -> reformuler en une courte invitation à consulter la documentation, ou supprimer si le débit est trop court (1,3 s) ; décision du traducteur."
+  },
+  {
+   "phrase": 26,
+   "t": [
+    94.46,
+    94.62
+   ],
+   "raison": "« Cheers. » : formule de fin de 0,16 s sur le geste d'au revoir ; remplacer par un très court « À bientôt » ou ne rien dire."
+  },
+  {
+   "phrase": 27,
+   "t": [
+    103.78,
+    105.18
+   ],
+   "raison": "« Thank you. » = HALLUCINATION Whisper (silence numérique -91 dB de 94,7 s à la fin) : SUPPRIMER, ne pas traduire, ne pas doubler."
+  },
+  {
+   "carte_fin": true,
+   "t": [
+    95.0,
+    105.17
+   ],
+   "raison": "carte de fin YouTube : « Subscribe » manuscrit + flèche = appel à s'abonner -> à SUPPRIMER (ou ne pas écrire) ; « Thanks for watching! » -> « Merci d'avoir regardé ! » à conserver ; disque et rectangle vides = emplacements de l'écran de fin YouTube, à laisser vides. Voir projets/from-xlookup-to-database-joins/carte_fin.json et projets/new-in-metabase-59-transforms/anim pour une carte de fin déjà recréée (mêmes polices Lato/Caveat)."
+  },
+  {
+   "note": "Aucune phrase « pouce », « lien/tutoriel en description » ni appel explicite à s'abonner dans la voix. Seuls les points ci-dessus sont à adapter."
+  }
+ ],
+ "fenetre_ref_doc": "[x,y,w,h] px de l'original, fenêtre AU REPOS, mesurée sur 74,8 s et 17,5 s (bords x 119-1797, y 153-928 ; ±3 px ; l'ombre n'est pas comprise). Fenêtre flottante, coins arrondis ~12 px, ombre douce marquée vers le bas (~40 px), centre (960,540). Fond de la vidéo : bleu #4D9BE0.",
+ "fenetre_coins_rayon": 12,
+ "fond": {
+  "couleur_hex": "#4D9BE0",
+  "rgb": [
+   77,
+   155,
+   224
+  ],
+  "doc": "fond bleu uni autour de la fenêtre pendant TOUTE la démo (11,7-94,9) ; fenêtre au repos centrée (960,540), 1674×775 ; thème Metabase SOMBRE (fond contenu #020B12, barre latérale #031420, texte blanc, accent bleu #509EE3). Aucune bordure : la fenêtre se découpe par son ombre."
+ },
+ "bulle_face_cam": {
+  "doc": "vignette face cam circulaire (fond blanc de la pièce), ancrée au coin bas-droit de l'écran, chevauche le coin bas-droit de la fenêtre. Diamètre ≈290 px au repos (x 1576-1866, y 735-1025, centre (1721,880)) ; ≈205 px pendant les paliers de zoom (x 1662-1866, y 820-1025, centre (1764,922)) : elle RÉTRÉCIT pendant l'entrée de zoom (~0,6 s) et regrandit à la sortie, toujours collée au coin (1866,1025). Présente de 11,5 (déjà à 290 px pendant le fondu depuis la face cam plein cadre) jusqu'à 95,07. A 93,5-94,8 le présentateur lève la main (signe de la paix / au revoir) dans la bulle.",
+  "captures": [
+   "motion/bulle_repos_crop.png",
+   "motion/bulle_zoom_crop.png",
+   "motion/017.5_fenetre_repos_bulle_grande.png",
+   "motion/021.5_zoom_bulle_petite.png"
+  ]
+ },
+ "curseur": {
+  "doc": "curseur système agrandi (flèche blanche à contour noir, ≈40×62 px au repos, ×1,6 avec le zoom) ; traînée (flou de mouvement : fantôme gris) lors des déplacements rapides ; pas d'anneau de clic ni d'animation de clic visible. Déplacements lents et rectilignes (0,3-1,0 s)."
+ },
+ "coupes": {
+  "doc": "transitions mesurées à 30 i/s",
+  "transitions": [
+   {
+    "t": [
+     11.45,
+     11.8
+    ],
+    "type": "fondu enchaîné avec flou",
+    "doc": "face cam plein cadre (nette jusqu'à 11,4) -> floute (11,5) -> mélange avec la fenêtre (11,6) -> fenêtre légèrement floue (11,7) nette à 11,8 ; la bulle apparaît dans le mélange. Pas de zoom."
+   },
+   {
+    "t": [
+     95.07,
+     95.5
+    ],
+    "type": "fondu au noir puis balayage",
+    "doc": "fenêtre + bulle jusqu'à 95,07 ; noir progressif 95,1-95,25 ; puis le fond clair (#EBF4FB) se révèle du haut vers le bas, comme un rideau, de 95,27 (haut) à 96,0 (bas) sur fond noir (les images 95,2-95,5 montrent un bandeau noir en bas = glitch d'encodage ou balayage)"
+   },
+   {
+    "t": 14.45,
+    "type": "coupe franche sous flou de zoom",
+    "doc": "page Home -> page Data structure pendant la sortie de zoom Z1 (images floues 14,5-15,3)"
+   }
+  ],
+  "fondus": [
+   [
+    11.45,
+    11.8
+   ],
+   [
+    95.1,
+    95.5
+   ]
+  ]
+ },
+ "zooms_doc": "detecter_zooms.py : 0 zoom (fond bleu + fenêtre flottante, pas le modèle « fenêtre sur fond clair »). Zooms mesurés par ORB (image de repos de la même page vs image zoomée, bulle masquée) à 4 i/s puis recoupés avec les bords de fenêtre. Facteur CONSTANT ×1,59 (1,53 à 1,60 selon la référence). Point fixe x'=f(x-P)+P, P en px de l'original (repos). Courbes : entrée ≈0,6-1,0 s (ease-out), sortie ≈0,7-1,0 s, flou de mouvement visible. Dans les paliers le point visible peut se déplacer (panoramique) : phases ci-dessous (centre visible = point de la fenêtre au repos au centre du cadre). La bulle face cam rétrécit pendant les paliers (290 -> 205 px). tableau détail : zooms_detail. Détail brut : travail/new-in-metabase-59-library/analyse/zoom_timeline.txt / zoom_timeline_b.txt.",
+ "centres": [
+  [
+   1797,
+   206
+  ],
+  [
+   126,
+   275
+  ],
+  [
+   960,
+   540
+  ],
+  [
+   964,
+   540
+  ],
+  [
+   1795,
+   874
+  ],
+  [
+   960,
+   540
+  ],
+  [
+   1797,
+   206
+  ],
+  [
+   123,
+   295
+  ],
+  [
+   2004,
+   206
+  ],
+  [
+   2004,
+   206
+  ],
+  [
+   960,
+   540
+  ],
+  [
+   122,
+   657
+  ]
+ ],
+ "zooms_detail": [
+  {
+   "id": "Z1",
+   "zoom": [
+    12.65,
+    13.8,
+    14.45,
+    15.4,
+    1.59
+   ],
+   "point_fixe_px": [
+    1797,
+    206
+   ],
+   "centre_fenetre": [
+    1.0,
+    0.07
+   ],
+   "doc": "coin haut-droit de la fenêtre (bouton applications + menu) ; entrée 12,65-13,8 (s 1,04 à 12,8 ; 1,39 à 13,05 ; 1,57 à 13,55) ; reste zoomé pendant l'ouverture du menu et le clic Data studio (14,6) ; la sortie 14,45-15,4 est mêlée au changement de page (Home -> Data structure)",
+   "centre_visible_px": [
+    1272,
+    416
+   ]
+  },
+  {
+   "id": "Z2",
+   "zoom": [
+    15.4,
+    16.1,
+    16.3,
+    17.5,
+    1.59
+   ],
+   "point_fixe_px": [
+    126,
+    275
+   ],
+   "centre_fenetre": [
+    0.002,
+    0.156
+   ],
+   "doc": "barre latérale gauche de Data studio (item Library) ; entrée 15,4-16,05 ; clic Library 16,1 ; sortie 16,3-17.5 autour de (365,553) (panoramique léger vers le bas-gauche)",
+   "centre_visible_px": [
+    662,
+    446
+   ],
+   "phases": [
+    [
+     16.3,
+     17.5,
+     0.31,
+     0.5,
+     "sortie, point fixe (365,553)"
+    ]
+   ]
+  },
+  {
+   "id": "Z3",
+   "zoom": [
+    20.25,
+    20.9,
+    24.9,
+    25.6,
+    1.59
+   ],
+   "point_fixe_px": [
+    960,
+    540
+   ],
+   "centre_fenetre": [
+    0.5,
+    0.5
+   ],
+   "doc": "centre de la fenêtre, page Library vide : les 3 sections Data / Metrics / SQL snippets ; entrée 20,3-20,9 ; sortie 25,0-25,6"
+  },
+  {
+   "id": "Z4",
+   "zoom": [
+    26.8,
+    27.5,
+    32.05,
+    32.85,
+    1.59
+   ],
+   "point_fixe_px": [
+    964,
+    540
+   ],
+   "centre_fenetre": [
+    0.5,
+    0.5
+   ],
+   "doc": "modale « Select a table to publish » ; phases (centre visible) : 27,3-28,4 (967,541) ; PANORAMIQUE brusque à 28,4-28,5 vers (1051,541) quand la 3e colonne s'affiche ; 31,0-32,05 glisse vers le bas-droit (1270,663) = boutons Cancel/Publish ; sortie 32,1-32,85 autour de (1792,870) = coin bas-droit de la fenêtre",
+   "phases": [
+    [
+     27.5,
+     28.4,
+     0.5,
+     0.5,
+     1.59
+    ],
+    [
+     28.5,
+     31.0,
+     0.55,
+     0.5,
+     1.59
+    ],
+    [
+     31.0,
+     32.05,
+     0.69,
+     0.68,
+     1.59
+    ]
+   ]
+  },
+  {
+   "id": "Z5",
+   "zoom": [
+    35.0,
+    36.05,
+    36.6,
+    37.4,
+    1.59
+   ],
+   "point_fixe_px": [
+    1795,
+    874
+   ],
+   "centre_fenetre": [
+    1.0,
+    0.93
+   ],
+   "doc": "bas-droit de la fenêtre : bouton Publish de la modale ; entrée 35,0-36,05 ; clic Publish 36,0 ; sortie 36,6-37,4 (floue, la modale a disparu, le toast « Published » arrive)"
+  },
+  {
+   "id": "Z6",
+   "zoom": [
+    38.2,
+    38.8,
+    50.6,
+    51.3,
+    1.59
+   ],
+   "point_fixe_px": [
+    960,
+    540
+   ],
+   "centre_fenetre": [
+    0.5,
+    0.5
+   ],
+   "doc": "centre de la fenêtre ; LONG palier 38,2-50,6 sur toute la page Products (Overview, Fields, Segments, Measures, Dependencies) : seul le contenu principal est visible, la barre latérale de Data studio est rognée à gauche ; sortie 50,7-51,3 (le panneau « Questions that use Products » vient de s'ouvrir)"
+  },
+  {
+   "id": "Z7",
+   "zoom": [
+    54.4,
+    55.3,
+    56.15,
+    56.9,
+    1.59
+   ],
+   "point_fixe_px": [
+    1797,
+    206
+   ],
+   "centre_fenetre": [
+    1.0,
+    0.07
+   ],
+   "doc": "haut-droit (bouton applications puis menu, clic Main app) ; sortie 56,15-56,9 sur la page Home (Howdy, Matthew)"
+  },
+  {
+   "id": "Z8",
+   "zoom": [
+    57.6,
+    58.5,
+    61.2,
+    62.2,
+    1.59
+   ],
+   "point_fixe_px": [
+    123,
+    295
+   ],
+   "centre_fenetre": [
+    0.0,
+    0.18
+   ],
+   "doc": "barre latérale du Main app : section LIBRARY > Data (clic 59,35) puis page « Data » ; panoramique doux 60,0-60,9 de (648,449) vers (760,444) ; sortie 61,2-62,2 autour de (426,282)",
+   "phases": [
+    [
+     58.5,
+     60.0,
+     0.31,
+     0.38,
+     1.59
+    ],
+    [
+     60.0,
+     60.9,
+     0.39,
+     0.37,
+     1.59
+    ],
+    [
+     60.9,
+     61.2,
+     0.42,
+     0.37,
+     1.59
+    ]
+   ]
+  },
+  {
+   "id": "Z9",
+   "zoom": [
+    64.1,
+    65.1,
+    68.2,
+    68.9,
+    1.59
+   ],
+   "point_fixe_px": [
+    2004,
+    206
+   ],
+   "centre_fenetre": [
+    1.1,
+    0.07
+   ],
+   "doc": "haut-droit (bouton + New, menu New, clic Question) ; à 66,3-67,5 panoramique vers la gauche (centre visible de (1321,424) à (671,424), point fixe (124,206)) pendant le chargement de « Pick your starting data » ; sortie 68,2-68,9",
+   "phases": [
+    [
+     65.1,
+     66.3,
+     1.0,
+     0.0,
+     1.59
+    ],
+    [
+     66.3,
+     67.5,
+     0.46,
+     0.35,
+     1.59
+    ],
+    [
+     67.5,
+     68.2,
+     0.33,
+     0.35,
+     1.59
+    ]
+   ]
+  },
+  {
+   "id": "Z10",
+   "zoom": [
+    72.45,
+    73.3,
+    73.5,
+    74.1,
+    1.59
+   ],
+   "point_fixe_px": [
+    2004,
+    206
+   ],
+   "centre_fenetre": [
+    1.1,
+    0.07
+   ],
+   "doc": "haut-droit : bouton applications, menu, clic Data studio ; sortie rapide 73,5-74,1 pendant le changement de page"
+  },
+  {
+   "id": "Z11",
+   "zoom": [
+    75.95,
+    76.7,
+    87.4,
+    88.2,
+    1.59
+   ],
+   "point_fixe_px": [
+    960,
+    540
+   ],
+   "centre_fenetre": [
+    0.5,
+    0.5
+   ],
+   "doc": "centre de la fenêtre, LONG palier : liste Library avec Products (76,0), page Products Overview (77-83,5), menu « View / Unpublish », modale « Unpublish Products? » (84,0-85,2), chargement et Library vide (85,5-87,3) ; sortie 87,4-88,2 ; pas de panoramique (le toast « Unpublished » apparaît pendant le palier, hors cadre)"
+  },
+  {
+   "id": "Z12",
+   "zoom": [
+    89.95,
+    90.6,
+    91.9,
+    92.9,
+    1.59
+   ],
+   "point_fixe_px": [
+    122,
+    657
+   ],
+   "centre_fenetre": [
+    0.0,
+    0.65
+   ],
+   "doc": "barre latérale bas-gauche (Set up git sync, Jobs, Runs, Exit) puis panoramique 90,7-91,6 vers le centre-gauche (point fixe (658,291) ; centre visible (847,448) = ligne Metrics de la Library) ; sortie 91,9-92,9",
+   "phases": [
+    [
+     90.6,
+     90.7,
+     0.0,
+     0.65,
+     1.59
+    ],
+    [
+     90.7,
+     91.6,
+     0.4,
+     0.3,
+     1.59
+    ],
+    [
+     91.6,
+     91.9,
+     0.42,
+     0.28,
+     1.59
+    ]
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "id": "S00",
+   "t0": 0.0,
+   "t1": 11.45,
+   "type": "face_cam_plein_cadre",
+   "phrases": [
+    0,
+    1
+   ],
+   "doc": "présentateur plein cadre (pièce claire, balustrade, fenêtres), cadrage fixe, aucun texte incrusté (pas de titre, pas de sous-titre, pas de logo) ; dit la phrase 0 (0-10,44) puis le début de la phrase 1 (10,72-...)",
+   "captures": [
+    "motion/000.0_facecam_plein_cadre.png",
+    "motion/011.4_facecam_avant_transition.png"
+   ]
+  },
+  {
+   "id": "S01a",
+   "t0": 11.45,
+   "t1": 14.6,
+   "type": "demo",
+   "ecran": "Main app : Home",
+   "phrases": [
+    1
+   ],
+   "zoom": "Z1",
+   "doc": "fondu flou face cam -> fenêtre au repos (Home, « Good to see you, Matthew ») ; 12,65 zoom Z1 vers le haut-droit ; clic icône applications (13,4) -> menu ; clic Data studio (14,6)"
+  },
+  {
+   "id": "S01b",
+   "t0": 14.6,
+   "t1": 16.3,
+   "type": "demo",
+   "ecran": "Data studio : Data structure",
+   "phrases": [
+    1
+   ],
+   "zoom": "Z1>Z2",
+   "doc": "Data structure s'affiche (Sample Database + 8 tables) ; clic Library (16,1)"
+  },
+  {
+   "id": "S01c",
+   "t0": 16.3,
+   "t1": 26.9,
+   "type": "demo",
+   "ecran": "Data studio : Library (vide)",
+   "phrases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "zoom": "Z2>Z3",
+   "doc": "Library : Data / Metrics / SQL snippets ; survol des 3 liens d'action (Publish a table 22,0 ; New metric 23,0-24,2 ; New snippet 24,5) ; retour sur Publish a table et clic (26,9)"
+  },
+  {
+   "id": "S01d",
+   "t0": 26.9,
+   "t1": 36.0,
+   "type": "demo",
+   "ecran": "modale « Select a table to publish »",
+   "phrases": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "zoom": "Z4>Z5",
+   "doc": "sélecteur : Databases > Sample Database > tables ; clic Sample Database 27,9 ; clic Products 30,15 ; clic Publish 36,0"
+  },
+  {
+   "id": "S01e",
+   "t0": 36.0,
+   "t1": 38.3,
+   "type": "demo",
+   "ecran": "Library avec Products publié",
+   "phrases": [
+    9,
+    10
+   ],
+   "doc": "Products apparaît sous Data ; toast « Published » 37,0-38,4 ; clic sur Products (38,3)"
+  },
+  {
+   "id": "S01f",
+   "t0": 38.3,
+   "t1": 50.35,
+   "type": "demo",
+   "ecran": "Page de la table Products (Library > Data > Products)",
+   "phrases": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "zoom": "Z6",
+   "doc": "onglets Overview 38,75 / Fields 41,5 / Segments 44,0 / Measures 45,3 / Dependencies 47,0 ; chaque onglet : voir bibliotheque_contenu"
+  },
+  {
+   "id": "S01g",
+   "t0": 50.35,
+   "t1": 54.4,
+   "type": "demo",
+   "ecran": "Dependencies : panneau « Questions that use Products »",
+   "phrases": [
+    14,
+    15
+   ],
+   "zoom": "Z6>sortie",
+   "doc": "clic « 13 questions » (50,35) ; liste des questions ; survol ; barre d'état d'URL en bas à gauche"
+  },
+  {
+   "id": "S01h",
+   "t0": 54.4,
+   "t1": 56.0,
+   "type": "demo",
+   "ecran": "menu applications (Data studio) -> Main app",
+   "phrases": [
+    16
+   ],
+   "zoom": "Z7",
+   "doc": "clic icône applications (54,65), clic Main app (55,6)"
+  },
+  {
+   "id": "S01i",
+   "t0": 56.0,
+   "t1": 59.35,
+   "type": "demo",
+   "ecran": "Main app : Home (Howdy, Matthew), barre latérale avec LIBRARY > Data",
+   "phrases": [
+    16,
+    17
+   ],
+   "zoom": "Z7>Z8",
+   "doc": "nouvelle section LIBRARY (Data) dans la barre latérale ; clic Data (59,35)"
+  },
+  {
+   "id": "S01j",
+   "t0": 59.35,
+   "t1": 64.1,
+   "type": "demo",
+   "ecran": "collection Library > Data",
+   "phrases": [
+    17
+   ],
+   "zoom": "Z8",
+   "doc": "tableau Type / Name / Last edited by / Last edited at, une ligne : Products ⓘ ; survol de la ligne (URL en barre d'état)"
+  },
+  {
+   "id": "S01k",
+   "t0": 64.1,
+   "t1": 66.5,
+   "type": "demo",
+   "ecran": "menu + New",
+   "phrases": [
+    18
+   ],
+   "zoom": "Z9",
+   "doc": "clic + New (64,35) ; menu : AI exploration / Question / SQL query / Dashboard / Document ; clic Question (65,35)"
+  },
+  {
+   "id": "S01l",
+   "t0": 66.5,
+   "t1": 71.6,
+   "type": "demo",
+   "ecran": "Pick your starting data",
+   "phrases": [
+    18
+   ],
+   "zoom": "Z9",
+   "doc": "liste courte : Products (table de la Library) puis Browse all ; clic Browse all (69,85) -> modale Library / Recent items / Databases / Our analytics / All personal collections ; fermée à 71,6"
+  },
+  {
+   "id": "S01m",
+   "t0": 71.6,
+   "t1": 73.7,
+   "type": "demo",
+   "ecran": "menu applications -> Data studio",
+   "phrases": [
+    19
+   ],
+   "zoom": "Z10",
+   "doc": "clic icône applications (72,6) puis Data studio (73,6)"
+  },
+  {
+   "id": "S01n",
+   "t0": 73.7,
+   "t1": 76.9,
+   "type": "demo",
+   "ecran": "Data studio : Data structure puis Library",
+   "phrases": [
+    19,
+    20
+   ],
+   "zoom": "Z10>Z11",
+   "doc": "Data structure : point vert « Published » sur la ligne Products ; clic Library (75,85) ; Library avec Products sous Data ; clic Products (76,85)"
+  },
+  {
+   "id": "S01o",
+   "t0": 76.9,
+   "t1": 83.7,
+   "type": "demo",
+   "ecran": "Products : Overview, menu « … » (View / Unpublish)",
+   "phrases": [
+    20,
+    21
+   ],
+   "zoom": "Z11",
+   "doc": "clic « … » à droite du titre (82,15) ; menu View / Unpublish ; clic Unpublish (83,65)"
+  },
+  {
+   "id": "S01p",
+   "t0": 83.7,
+   "t1": 85.2,
+   "type": "demo",
+   "ecran": "modale « Unpublish Products? »",
+   "phrases": [
+    21,
+    22
+   ],
+   "zoom": "Z11",
+   "doc": "texte « This will remove this table from the Library. » ; Cancel / Unpublish this table (rouge) ; clic 85,15"
+  },
+  {
+   "id": "S01q",
+   "t0": 85.2,
+   "t1": 95.07,
+   "type": "demo",
+   "ecran": "Library sans Products + toast « Unpublished »",
+   "phrases": [
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "zoom": "Z11>Z12",
+   "doc": "chargement (squelettes de lignes 85,5) ; Library revenue vide ; toast « ✓ Unpublished × » ≈86,3-90,8 ; curseur vers Set up git sync (90,0-90,6) puis Metrics (91-93) ; face cam fait un signe de la main 93,5-94,8"
+  },
+  {
+   "id": "S02",
+   "t0": 95.07,
+   "t1": 105.17,
+   "type": "ecran_fin",
+   "phrases": [
+    27
+   ],
+   "doc": "carte de fin YouTube silencieuse (10 s, jusqu'à la fin) ; voir motion_design M6"
+  }
+ ],
+ "habillage": [
+  {
+   "id": "M0",
+   "nom": "fond bleu + fenêtre flottante",
+   "t0": 11.45,
+   "t1": 95.07,
+   "doc": "fond uni #4D9BE0 plein cadre ; fenêtre Metabase au repos [123,154,1674,775], coins ~12 px, ombre portée douce (flou ~40 px, décalage vers le bas, noir ~35 %) ; centre de zoom = centre fenêtre (960,540) ; pendant un zoom la fenêtre déborde du cadre (bleu visible seulement en haut/bas aux courbes d'entrée)",
+   "captures": [
+    "motion/011.9_fenetre_repos_fond_bleu.png",
+    "motion/017.5_fenetre_repos_bulle_grande.png"
+   ]
+  },
+  {
+   "id": "M1",
+   "nom": "transition face cam -> démo",
+   "t0": 11.45,
+   "t1": 11.8,
+   "doc": "fondu enchaîné avec flou gaussien croissant puis décroissant (voir coupes.transitions[0]) ; aucune animation de la fenêtre",
+   "captures": [
+    "motion/011.4_facecam_avant_transition.png",
+    "motion/011.5_transition_flou_debut.png",
+    "motion/011.6_transition_melange.png",
+    "motion/011.7_transition_fenetre_apparait.png"
+   ]
+  },
+  {
+   "id": "M2",
+   "nom": "zoom caméra (×1,59)",
+   "t0": 12.65,
+   "t1": 92.9,
+   "doc": "12 paliers (zooms_detail) : transformation d'échelle + translation de toute la fenêtre ET de son contenu (le curseur grossit avec) ; ease-out ≈0,6-1,0 s ; flou de mouvement ; la bulle face cam n'est PAS zoomée mais rétrécit (290 -> 205) ; le fond bleu reste visible pendant les entrées",
+   "captures": [
+    "motion/012.9_zoom_entree_haut_droite.png",
+    "motion/013.1_zoom_entree_haut_droite.png",
+    "motion/013.3_zoom_entree_haut_droite.png",
+    "motion/013.6_zoom_entree_haut_droite.png",
+    "motion/016.6_zoom_sortie_floue.png",
+    "motion/036.6_zoom_sortie_flou_mouvement.png",
+    "motion/014.7_changement_page_flou.png"
+   ]
+  },
+  {
+   "id": "M3",
+   "nom": "bulle face cam",
+   "t0": 11.5,
+   "t1": 95.07,
+   "doc": "voir bulle_face_cam : disque 290/205 px, coin bas-droit (1866,1025)",
+   "captures": [
+    "motion/bulle_repos_crop.png",
+    "motion/bulle_zoom_crop.png"
+   ]
+  },
+  {
+   "id": "M4",
+   "nom": "toasts Metabase (pas du motion design : composant de l'interface)",
+   "t0": 37.0,
+   "t1": 90.8,
+   "doc": "petit encart gris-bleu clair arrondi, coin bas-gauche de la fenêtre : « ✓ Published  × » (37,0-38,4) et « ✓ Unpublished  × » (≈86,3-90,8) ; à recréer dans l'illustration HTML (texte FR à lire à l'écran)",
+   "captures": [
+    "motion/037.2_toast_Published.png",
+    "motion/087.8_toast_Unpublished.png",
+    "motion/088.0_toast_Unpublished_repos.png"
+   ]
+  },
+  {
+   "id": "M5",
+   "nom": "transition démo -> carte de fin",
+   "t0": 95.07,
+   "t1": 96.0,
+   "doc": "voir coupes.transitions[1] : noir puis révélation verticale du fond clair",
+   "captures": [
+    "motion/093.8_facecam_main_victoire.png",
+    "motion/094.4_geste_au_revoir.png",
+    "motion/094.8_flou_sortie.png",
+    "motion/094.9_noir_glitch.png"
+   ]
+  },
+  {
+   "id": "M6",
+   "nom": "carte de fin « Thanks for watching! »",
+   "t0": 95.07,
+   "t1": 105.17,
+   "doc": "fond uni #EBF4FB ; décor de paysage en traits fins bleu très pâle (#CFE2F4 à #F4F8FC) en bas : montagnes enneigées à gauche, phare central (x≈822), pont suspendu (x 1110-1450), arbres, bateau à voile, courbes de terrain, bas de page ~y 760-1030 ; titre « Thanks for watching! » Lato Bold ~62 px, bleu marine #002F54, centré en x≈1305, y≈272 ; disque blanc #FFFFFF (diamètre ≈300, centre (430,540)) à gauche = emplacement de l'abonnement ; rectangle blanc arrondi (rayon ≈20, x 993-1628, y 354-708) à droite = vidéo suggérée ; « Subscribe » en cursive (Caveat / Caveat Brush), bleu #4A90D9 (#649CD4 antialiasé), ≈62 px, sous le disque (x 338-545, y 745-800) avec une flèche courbe pointant vers le disque (x 538-580, y 695-765). ANIMATION : 95,27-96,0 le fond clair se révèle du haut ; disque et rectangle fondent 95,8-96,2 ; « Subscribe » s'écrit trait par trait 95,8-96,7 (flèche en dernier, 96,4-96,7) ; titre fondu 96,33-96,6 ; décor fondu 96,2-96,6 ; image figée de 96,8 à 105,17 (silence).",
+   "adapter": "supprimer « Subscribe » + flèche (appel à s'abonner) ; titre -> « Merci d'avoir regardé ! » (Lato Bold) ; garder disque et rectangle vides",
+   "captures": [
+    "motion/095.4_carte_fin.png",
+    "motion/095.8_carte_fin.png",
+    "motion/096.0_carte_fin.png",
+    "motion/096.2_carte_fin.png",
+    "motion/096.4_carte_fin.png",
+    "motion/096.6_carte_fin.png",
+    "motion/096.8_carte_fin.png",
+    "motion/097.2_carte_fin.png",
+    "motion/104.0_carte_fin.png",
+    "motion/105.1_carte_fin.png"
+   ]
+  }
+ ],
+ "ecran_fin": {
+  "t0": 95.07,
+  "t1": 105.17,
+  "description": "voir habillage M6 / segments S02"
+ },
+ "face_cam_plein_cadre": {
+  "doc": "0-11,45 : présentateur seul en plan fixe (pièce claire), casque-micro, sans retouche, sans titre ni sous-titre ; voix off des phrases 0 et début de 1. Pas de retour plein cadre après 11,45 (la face cam n'est ensuite qu'en bulle)."
+ },
+ "ecrans": [
+  {
+   "id": "E01",
+   "t": [
+    12.0,
+    14.6
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/012.2_home_repos_nette.png",
+   "nom": "Main app : Home (avant publication)",
+   "note": "+ 014.0_menu_apps_zoom.png (menu applications)"
+  },
+  {
+   "id": "E02",
+   "t": [
+    14.6,
+    16.2
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/015.5_data_structure_avant_publication.png",
+   "nom": "Data studio : Data structure (avant publication, sans point vert)"
+  },
+  {
+   "id": "E03",
+   "t": [
+    16.3,
+    26.9
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/017.5_library_vide_repos.png",
+   "nom": "Library vide (repos) + 022.0_library_vide_zoom.png (zoom)"
+  },
+  {
+   "id": "E04",
+   "t": [
+    27.0,
+    28.2
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/027.5_dialogue_publier_bases.png",
+   "nom": "modale Select a table to publish : 2 colonnes"
+  },
+  {
+   "id": "E05",
+   "t": [
+    28.3,
+    30.1
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/028.7_dialogue_sample_db.png",
+   "nom": "modale : Sample Database sélectionné, 8 tables en 3e colonne"
+  },
+  {
+   "id": "E06",
+   "t": [
+    30.2,
+    36.0
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/030.6_dialogue_products_selectionne.png",
+   "nom": "modale : Products sélectionné, Publish actif"
+  },
+  {
+   "id": "E07",
+   "t": [
+    36.3,
+    38.3
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/037.2_library_products_publie_toast.png",
+   "nom": "Library : Products sous Data + toast Published"
+  },
+  {
+   "id": "E08",
+   "t": [
+    38.75,
+    41.4
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/039.5_products_apercu.png",
+   "nom": "Products > Overview"
+  },
+  {
+   "id": "E09",
+   "t": [
+    41.5,
+    43.6
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/041.8_products_champs.png",
+   "nom": "Products > Fields (haut) + 042.6_products_champs_defile.png (défilé)"
+  },
+  {
+   "id": "E10",
+   "t": [
+    43.75,
+    45.2
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/044.3_products_segments_vide.png",
+   "nom": "Products > Segments (vide)"
+  },
+  {
+   "id": "E11",
+   "t": [
+    45.25,
+    46.9
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/045.6_products_mesures_vide.png",
+   "nom": "Products > Measures (vide)"
+  },
+  {
+   "id": "E12",
+   "t": [
+    46.9,
+    50.4
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/047.4_products_dependances.png",
+   "nom": "Products > Dependencies (graphe, nœud Products)"
+  },
+  {
+   "id": "E13",
+   "t": [
+    50.5,
+    54.4
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/050.6_dependances_questions.png",
+   "nom": "Dependencies + panneau Questions that use Products ; 052.0_dependances_url_survol.png (survol avec URL)"
+  },
+  {
+   "id": "E14",
+   "t": [
+    54.7,
+    55.7
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/054.7_menu_apps_depuis_datastudio.png",
+   "nom": "menu applications ouvert depuis Data studio"
+  },
+  {
+   "id": "E15",
+   "t": [
+    56.0,
+    59.35
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/057.6_home_howdy_repos_nette.png",
+   "nom": "Main app : Home après publication (Howdy, Matthew), LIBRARY > Data dans la barre latérale ; 058.8_home_sidebar_library_data.png (barre latérale agrandie)"
+  },
+  {
+   "id": "E16",
+   "t": [
+    59.5,
+    64.1
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/059.5_collection_data_products.png",
+   "nom": "collection Library > Data (page chargée) ; 061.0_collection_data_repos.png"
+  },
+  {
+   "id": "E17",
+   "t": [
+    64.4,
+    65.4
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/064.7_menu_new.png",
+   "nom": "menu + New"
+  },
+  {
+   "id": "E18",
+   "t": [
+    66.75,
+    69.85
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/067.3_pick_starting_data.png",
+   "nom": "Pick your starting data : Products / Browse all"
+  },
+  {
+   "id": "E19",
+   "t": [
+    70.0,
+    71.6
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/070.3_pick_data_browse_all.png",
+   "nom": "modale Pick your starting data : Library > Data > Products"
+  },
+  {
+   "id": "E20",
+   "t": [
+    73.75,
+    75.9
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/074.8_data_structure_point_vert.png",
+   "nom": "Data structure avec point vert Products"
+  },
+  {
+   "id": "E21",
+   "t": [
+    76.0,
+    76.9
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/075.8_library_products_repos.png",
+   "nom": "Library avec Products (repos)"
+  },
+  {
+   "id": "E22",
+   "t": [
+    77.0,
+    82.2
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/077.4_products_apercu2.png",
+   "nom": "Products > Overview (2e passage)"
+  },
+  {
+   "id": "E23",
+   "t": [
+    82.25,
+    83.65
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/082.7_products_menu_view_unpublish.png",
+   "nom": "menu « … » : View / Unpublish"
+  },
+  {
+   "id": "E24",
+   "t": [
+    84.0,
+    85.2
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/084.4_dialogue_unpublish.png",
+   "nom": "modale Unpublish Products?"
+  },
+  {
+   "id": "E25",
+   "t": [
+    85.5,
+    86.0
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/085.6_library_chargement.png",
+   "nom": "Library en chargement (squelettes)"
+  },
+  {
+   "id": "E26",
+   "t": [
+    86.0,
+    95.07
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/086.6_library_vide_zoom.png",
+   "nom": "Library sans Products (zoom) ; 088.4_library_toast_unpublished.png (toast) ; 093.0_library_repos_fin.png (repos)"
+  },
+  {
+   "id": "E27",
+   "t": [
+    95.8,
+    105.17
+   ],
+   "fichier": "travail/new-in-metabase-59-library/analyse/ecrans/100.0_carte_fin_stable.png",
+   "nom": "carte de fin"
+  }
+ ],
+ "bibliotheque_contenu": {
+  "_doc": "Contenu EXACT des écrans à recréer en illustration HTML (thème sombre). Textes anglais d'origine ; libellés FR à prendre sur l'écran Metabase FR réel (glossaire --ecran). Fichiers dans travail/new-in-metabase-59-library/analyse/ecrans/ (voir ecrans[]).",
+  "theme": "sombre : fond contenu #020B12, barre latérale #031420, bordures #0F2233, texte blanc / gris-bleu #8FA3B5 pour les descriptions, accent #509EE3 (liens, onglet actif, boutons Publish), rouge #E0525B (Unpublish this table), vert #84BB4C (point Published). Police Lato.",
+  "data_studio": {
+   "decor": "fenêtre 1677×775. Barre latérale gauche (x 120-405, #031420) : en haut logo points Metabase (⁙, bleu) + bouton réduire la barre ; items : « Library » (icône livre), « Data structure » (dossier), « Glossary » (grille), « Dependency graph » (graphe), « Dependency diagnostics » (loupe), « Transforms » (étincelle) ; en bas : « Set up git sync » (engrenage), « Jobs » (horloge), « Runs » (lecture), « Exit » (porte). Item actif = pastille bleu foncé arrondie + texte bleu clair. En haut à droite du contenu : bouton rond avec grille 2×2 (applications).",
+   "fil_dariane": "petit texte gris en haut du contenu : « Library » / « Data structure » / « Library > Data > Products » (page table)"
+  },
+  "tableau_products_apercu_lignes_ID_Ean_Title_Category_Vendor_Price_Rating_CreatedAt": [
+   "1 | 1018947080336 | Rustic Paper Wallet | Gizmo | Swaniawski, Casper and Hilll | 29.46 | 4.6 | July 19, 2023, 7:44 PM",
+   "2 | 7663515285824 | Small Marble Shoes | Doohickey | Balistreri-Ankunding | 70.08 | 0 | April 11, 2025, 8:49 AM",
+   "3 | 4966277046676 | Synergistic Granite Chair | Doohickey | Murray, Watsica and Wunsch | 35.39 | 4 | September 8, 2024, 10:03 PM",
+   "4 | 4134502155718 | Enormous Aluminum Shirt | Doohickey | Regan Bradtke and Sons | 73.99 | 3 | March 6, 2024, 2:53 AM",
+   "5 | 5499736705597 | Enormous Marble Wallet | Gadget | Price, Schultz and Daniel | 82.75 | 4 | October 3, 2022, 1:47 AM",
+   "6 | 2293343551454 | Small Marble Hat | Doohickey | Nolan-Wolff | 64.96 | 3.8 | March 29, 2023, 5:43 AM",
+   "7 | 0157967025871 | Aerodynamic Linen Coat | Doohickey | Little-Pagac | 98.82 | 4.3 | June 3, 2023, 3:07 AM",
+   "8 | 1078766578568 | Enormous Steel Watch | Doohickey | Senger-Stamm | 65.89 | 4.1 | April 30, 2024, 3:03 PM",
+   "9 | 7217466997444 | Practical Bronze Computer | Widget | Keely Stehr Group | 58.31 | 4.2 | February 7, 2025, 8:26 AM",
+   "10 | 1807963902339 | Mediocre Wooden Table | Gizmo | Larson, Pfeffer and Klocko | 31.79 | 4.3 | January 9, 2023, 9:51 AM",
+   "11 | 3642408008706 | Ergonomic Silk Coat | Gadget | Upton, Kovacek and Halvor… | 88.3 | 0 | May 28, 2024, 8:02 AM",
+   "12 | 9482467478850 | Sleek Paper Toucan | Gizmo | Mueller-Dare | 77.34 | 4.4 | November 12, 2023, 2:51 PM",
+   "13 | 0399569209871 | Synergistic Steel Chair | Gizmo | Mr. Tanya Stracke and Sons | 75.09 | 0 | May 24, 2022, 11:09 PM",
+   "14 | 8833419218504 | Awesome Concrete Shoes | Widget | McClure-Lockman | 25.1 | 4 | December 31, 2023, 2:41 PM",
+   "15 | 5881647583898 | Aerodynamic Paper Com… | Widget | Friesen-Anderson | 25.1 | 4 | September 8, 2022, 2:42 PM"
+  ],
+  "champs_products": [
+   [
+    "ID",
+    "icône étiquette",
+    "The numerical product number. Only used internally. All external communication should use the title or EAN."
+   ],
+   [
+    "Ean",
+    "T",
+    "The international article number. A 13 digit number uniquely identifying the product."
+   ],
+   [
+    "Title",
+    "T",
+    "The name of the product as it should be displayed to customers."
+   ],
+   [
+    "Category",
+    "T",
+    "The type of product, valid values include: Doohickey, Gadget, Gizmo and Widget"
+   ],
+   [
+    "Vendor",
+    "T",
+    "The source of the product."
+   ],
+   [
+    "Price",
+    "#",
+    "The list price of the product. Note that this is not always the price the product sold for due to discounts, promotions, etc."
+   ],
+   [
+    "Rating",
+    "#",
+    "The average rating users have given the product. This ranges from 1 - 5"
+   ],
+   [
+    "Created At",
+    "calendrier",
+    "(description non vue)"
+   ]
+  ],
+  "ecrans_detail": [
+   {
+    "id": "E01 Home (Main app) avant publication",
+    "t": [
+     [
+      12.0,
+      14.6
+     ]
+    ],
+    "contenu": "barre du haut : ≡ + logo Metabase (gauche) ; à droite : champ « Search… », bouton bleu « + New », icône écran, icône grille. Barre latérale : Home (actif) ; GETTING STARTED ∨ : Add your data, How to use Metabase, Examples ; COLLECTIONS ∨ (+) : Our analytics, Your personal collection, Usage analytics (›) ; DATA ∨ (+) : Databases, Models, Metrics ; Trash. Pas de section LIBRARY. Titre : icône écran bleue + « Good to see you, Matthew » ; « Try out these sample x-rays to see what Metabase can do. » ; 2 lignes de pastilles (éclair jaune) : A glance at Accounts / A look at People / A summary of Orders / A summary of Analytic Events ; Some insights about Products / Some insights about Feedback / A look at Invoices / A glance at Reviews / [livre] Metabase tips ; en bas illustration pleine largeur (montagnes, phare, pont, traits bleus) ; « Customize » (crayon) en haut à droite du contenu."
+   },
+   {
+    "id": "menu applications",
+    "t": [
+     [
+      13.5,
+      14.7
+     ],
+     [
+      54.75,
+      55.7
+     ],
+     [
+      72.75,
+      73.7
+     ]
+    ],
+    "contenu": "popover sous l'icône grille : avatar « MH » bleu + « Matthew » / « matthew@metabase.com » ; Main app (✓ si actif) ; Data studio (✓ si actif) ; Admin ; séparateur ; Help › ; Sign out."
+   },
+   {
+    "id": "E02 Data structure",
+    "t": [
+     [
+      14.6,
+      16.3
+     ],
+     [
+      73.75,
+      75.9
+     ]
+    ],
+    "contenu": "titre petit « Data structure » ; champ « Search tables » (loupe, ⓘ, bouton filtre) ; en-tête de tableau : Name / Owner / Rows / Published (pastilles bleu foncé) ; ligne « Sample Database » (∨, case, icône base) ; 8 lignes avec case + icône table : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews ; Owner = « Matthew Hefferon » partout ; Rows = vide ; Published = rien avant publication, cercle vert avec ✓ sur la ligne Products après."
+   },
+   {
+    "id": "E03 Library vide",
+    "t": [
+     [
+      16.3,
+      26.9
+     ],
+     [
+      85.9,
+      95.07
+     ]
+    ],
+    "contenu": "titre petit « Library » ; champ « Search… » + bouton « + New » (contour) ; tableau en-tête « Name » ... « Updated At » ; 3 sections dépliables (∨) : « Data » (icône table) / « Cleaned, pre-transformed data sources ready for exploring  Publish a table » (lien bleu) ; « Metrics » (icône métrique) / « Standardized calculations with known dimensions  New metric » ; « SQL snippets » (icône {…}) / « Reusable bits of code that save your time  New snippet » (« … » à droite de la ligne SQL snippets au survol)."
+   },
+   {
+    "id": "E04-E06 modale « Select a table to publish »",
+    "t": [
+     [
+      27.0,
+      36.0
+     ]
+    ],
+    "contenu": "modale #031420 : titre « Select a table to publish » ; × ; champ « Search… » ; sélecteur 3 colonnes : col.1 « Databases » (icône base, ›, surligné gris) ; col.2 « Sample Database » (icône base, ›, bleu #509EE3 une fois cliqué) ; col.3 (apparaît à 28,25) : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews (survol = gris-bleu ; « Products » sélectionné = bleu plein) ; pied : « Cancel » (contour) et « Publish » (gris désactivé jusqu'à 30,2, puis bleu)."
+   },
+   {
+    "id": "E07 Library publiée",
+    "t": [
+     [
+      36.3,
+      38.3
+     ]
+    ],
+    "contenu": "comme E03 mais sous « Data » une ligne « Products » (icône table) remplace la phrase d'invite ; Metrics et SQL snippets inchangés ; toast bas gauche « ✓ Published  × » (pastille gris clair arrondie, ≈130×30 px)."
+   },
+   {
+    "id": "E08 Products > Overview",
+    "t": [
+     [
+      38.75,
+      41.4
+     ],
+     [
+      77.0,
+      82.2
+     ]
+    ],
+    "contenu": "titre « Products » (icône table bleue) + « … » ; onglets en pilules : Overview (actif) / Fields / Segments / Measures / Dependencies ; tableau aperçu 8 colonnes (en-têtes en pastilles bleu foncé) ID, Ean, Title, Category, Vendor, Price, Rating, Created At ; ID dans une pastille ronde bleue ; 15 lignes visibles (voir tableau_products_apercu_lignes...) puis défilement ; à droite du tableau (coupé) « Includes a catalog of all the products ever sold by the famed Sample Company. »"
+   },
+   {
+    "id": "E09 Products > Fields",
+    "t": [
+     [
+      41.5,
+      43.6
+     ]
+    ],
+    "contenu": "onglet Fields actif ; liste de cartes arrondies (voir champs_products) ; en-tête « Fields » + boutons « ⇅ Sorting » et « ⌗ Sync options » ; barre de défilement ; colonne droite vide : illustration + « Edit the table and fields » / « Select a field to edit its name, description, formatting, and more. » ; survol d'une carte = liseré bleu."
+   },
+   {
+    "id": "E10 Segments",
+    "t": [
+     [
+      43.75,
+      45.2
+     ]
+    ],
+    "contenu": "titre « Segments » ; état vide centré : icône ⌗ ; « No segments yet » (gras) ; « Create a segment to filter rows in this table. »"
+   },
+   {
+    "id": "E11 Measures",
+    "t": [
+     [
+      45.25,
+      46.9
+     ]
+    ],
+    "contenu": "titre « Measures » ; état vide centré : icône Σ ; « No measures yet » ; « Create a measure to define aggregations for this table. »"
+   },
+   {
+    "id": "E12 Dependencies",
+    "t": [
+     [
+      46.9,
+      50.4
+     ]
+    ],
+    "contenu": "canevas pointillé bordé ; boutons +, −, ajuster en bas à gauche ; au centre un nœud : [icône table] « Table » / « Products » (gras) / « Used by » / pastille « 13 questions » (grise ; bleue #509EE3 au survol)."
+   },
+   {
+    "id": "E13 panneau Questions that use Products",
+    "t": [
+     [
+      50.5,
+      54.4
+     ]
+    ],
+    "contenu": "panneau droit (~320 px) : « Questions that use Products » + × ; champ « Search » + boutons tri/filtre ; lignes : icône de type + nom + « Examples » (gris) + à droite « 1 view » et ↗ : Orders by product category (courbe) ; Total orders by product category (camembert) ; Revenue by product category (barres) ; Revenue and orders over time (combiné) ; Best selling products (barres horizontales) ; … 13 au total (défilement). Survol de ↗ : barre d'état en bas à gauche « https://matthew.hosted.staging.metabase.com/question/24-orders-by-product-category »."
+   },
+   {
+    "id": "E15 Home après publication",
+    "t": [
+     [
+      56.0,
+      59.35
+     ]
+    ],
+    "contenu": "Home comme E01, titre « Howdy, Matthew », barre latérale avec nouvelle section LIBRARY ∨ et un item « Data » (icône dossier-bibliothèque) entre GETTING STARTED et COLLECTIONS. Pastilles : A look at Accounts / A glance at People / A summary of Orders / Some insights about Analytic Events / A look at Products ; Some insights about Feedback / A glance at Invoices / A summary of Reviews / Metabase tips."
+   },
+   {
+    "id": "E16 collection Library > Data",
+    "t": [
+     [
+      59.35,
+      64.1
+     ]
+    ],
+    "contenu": "titre « Data » (icône Library) ; tableau « Type » / « Name ↑ » / « Last edited by » / « Last edited at » ; une ligne : [icône table] « Products ⓘ » ; « Data » actif (bleu) dans la barre latérale."
+   },
+   {
+    "id": "E17 menu + New",
+    "t": [
+     [
+      64.4,
+      65.4
+     ]
+    ],
+    "contenu": "popover : [bulle] AI exploration ; [étincelle] Question ; [>_] SQL query ; [tableau] Dashboard ; [document] Document."
+   },
+   {
+    "id": "E18 Pick your starting data",
+    "t": [
+     [
+      66.75,
+      69.85
+     ]
+    ],
+    "contenu": "page « Pick your starting data » (barre du haut atténuée) ; « Data » (bleu) ; champ « Search for tables and more… » ; liste : [table] « Products » (surlignée) ; [loupe] « Browse all »."
+   },
+   {
+    "id": "E19 modale Pick your starting data",
+    "t": [
+     [
+      70.0,
+      71.6
+     ]
+    ],
+    "contenu": "modale : « Pick your starting data » + × ; champ « Search… » (focus bleu) ; col.1 : Library (surligné) ›, Recent items ›, Databases ›, Our analytics ›, All personal collections › ; col.2 : « Data » (bleu) › ; col.3 : « Products »."
+   },
+   {
+    "id": "E23 menu « … »",
+    "t": [
+     [
+      82.25,
+      83.65
+     ]
+    ],
+    "contenu": "popover sous « … » : [lien] View ; [prise] Unpublish."
+   },
+   {
+    "id": "E24 modale Unpublish",
+    "t": [
+     [
+      84.0,
+      85.2
+     ]
+    ],
+    "contenu": "modale étroite : « Unpublish Products? » (gras) + × ; « This will remove this table from the Library. » ; « Cancel » (lien bleu) et « Unpublish this table » (rouge) ; fond assombri."
+   },
+   {
+    "id": "E25-E26 Library après dépublication",
+    "t": [
+     [
+      85.5,
+      95.07
+     ]
+    ],
+    "contenu": "chargement : 9 barres grises (squelettes, 2 colonnes) ; puis Library comme E03 (Products a disparu, « Publish a table » est revenu) ; toast « ✓ Unpublished  × » ≈86,3-90,8."
+   }
+  ],
+  "enchainement": [
+   "Home (Main app) -> clic icône grille (13,4) -> menu -> clic « Data studio » (14,6) -> Data structure (14,75)",
+   "Data structure -> clic « Library » (16,1) -> Library vide (16,25)",
+   "Library -> clic « Publish a table » (26,9) -> modale (27,0)",
+   "modale -> clic « Sample Database » (27,9) -> 8 tables (28,25) -> clic « Products » (30,15) -> Publish actif -> clic « Publish » (36,0) -> toast Published (37,0), Products sous Data",
+   "Library -> clic « Products » (38,3) -> Products > Overview (38,75) -> Fields (41,4) / Segments (43,65) / Measures (45,15) / Dependencies (46,9) -> clic « 13 questions » (50,35) -> panneau",
+   "Dependencies -> clic icône grille (54,65) -> clic « Main app » (55,6) -> Home (55,75), LIBRARY > Data dans la barre latérale",
+   "Home -> clic « Data » (59,35) -> collection Library > Data (59,5)",
+   "-> clic « + New » (64,35) -> clic « Question » (65,35) -> Pick your starting data (66,75) -> clic « Browse all » (69,85) -> modale -> fermée (71,6)",
+   "-> clic icône grille (72,6) -> clic « Data studio » (73,6) -> Data structure (73,75, point vert) -> clic « Library » (75,85) -> clic « Products » (76,85) -> Overview (77,0)",
+   "-> clic « … » (82,15) -> menu -> clic « Unpublish » (83,65) -> modale -> clic « Unpublish this table » (85,15) -> Library sans Products + toast Unpublished (≈86,3) ; survol Set up git sync / Metrics jusqu'à 94"
+  ],
+  "note_theme": "L'original est en thème SOMBRE ; la Library (Data studio > Library) est une fonction Pro/Enterprise : l'image Docker open source (mirror.gcr.io/metabase/metabase) n'a pas cette page -> scènes Library à recréer en illustration HTML (et le Main app avec LIBRARY > Data, absent de l'édition open source). Vérifier avec --debug --explore ce que l'instance réelle affiche."
+ },
+ "objets_existants": {
+  "base": "Sample Database (8 tables : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews) ; propriétaire affiché « Matthew Hefferon » ; utilisateur Matthew (matthew@metabase.com, initiales MH).",
+  "table_publiee": "Products (publiée dans Library > Data à 36,0 ; dépubliée à 85,15) ; 8 colonnes, données du Sample Database standard.",
+  "collections": "Our analytics, Your personal collection, Usage analytics, Examples (GETTING STARTED) ; section Library (Data).",
+  "questions": "13 questions utilisent Products, collection « Examples » : visibles Orders by product category, Total orders by product category, Revenue by product category, Revenue and orders over time, Best selling products ; 8 autres jamais montrées (panneau coupé).",
+  "metriques_segments_mesures": "aucune : Metrics et SQL snippets de la Library vides ; Products sans segment ni mesure."
+ },
+ "difficultes": [
+  "detecter_zooms.py : 0 zoom (fond bleu uni + fenêtre flottante) -> zooms mesurés par ORB ; facteur constant ×1,59",
+  "Library = Pro/Enterprise, absente de l'image Metabase open source : illustration HTML nécessaire",
+  "planche_decalee_*.png : étiquettes en avance de 1 s ; étiquettes des planches m/q*.png de cette analyse fausses (tuile k = début + 0,25 k)",
+  "Whisper hallucine « Thank you. » (103,78) sur silence numérique ; « get sync » = Git sync",
+  "la bulle face cam change de taille (290 -> 205) pendant les zooms (contrairement à 054/055)",
+  "transition vers la carte de fin : bandeaux noirs 95,2-95,5 (glitch ou balayage)",
+  "8 des 13 questions, la description de Created At et la fin de la description de la table ne sont jamais visibles"
+ ]
+}
