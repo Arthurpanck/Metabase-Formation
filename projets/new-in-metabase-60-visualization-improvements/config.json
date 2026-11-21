@@ -1,144 +1,182 @@
 {
-  "titre": "See what Metabase can do in 2 mins",
-  "source": "videos_en/See_what_Metabase_can_do_in_2_mins.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1600,
-    "h": 900
-  },
-  "dpr": 1.5,
-  "chrome_ui_px": 87,
-  "start": "/",
-  "montage": {
-    "duree": 119.9,
-    "fenetre_largeur": 1494,
-    "fenetre_haut": 120,
-    "fondu_fin": [
-      117.0,
-      117.8
-    ],
-    "zooms": [
+ "titre": "New in Metabase 60: Visualization improvements",
+ "source": "videos_en/077_Hors_glossaire_New_in_Metabase_60_Visualization_improvements.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "fenêtre de l'original [155,123,1610,831] (blanc, sans barre Chrome) ; échelle 1,0599 mesurée sur le volet de réglages (424 px pour 400 px CSS) -> viewport 1520×786 CSS, dpr 2400/1520",
+ "viewport": {
+  "w": 1520,
+  "h": 786
+ },
+ "dpr": 1.5789,
+ "chrome_ui_px": 87,
+ "start": "/question#eyJkYXRhc2V0X3F1ZXJ5IjogeyJkYXRhYmFzZSI6IDEsICJ0eXBlIjogInF1ZXJ5IiwgInF1ZXJ5IjogeyJzb3VyY2UtdGFibGUiOiA4LCAiam9pbnMiOiBbeyJmaWVsZHMiOiAiYWxsIiwgInNvdXJjZS10YWJsZSI6IDMsICJjb25kaXRpb24iOiBbIj0iLCBbImZpZWxkIiwgNjgsIG51bGxdLCBbImZpZWxkIiwgOCwgeyJqb2luLWFsaWFzIjogIlByb2R1Y3RzIn1dXSwgImFsaWFzIjogIlByb2R1Y3RzIn1dfX0sICJkaXNwbGF5IjogInRhYmxlIiwgImRpc3BsYXlJc0xvY2tlZCI6IHRydWUsICJ2aXN1YWxpemF0aW9uX3NldHRpbmdzIjoge319",
+ "utilisateur": {
+  "prenom": "Admin",
+  "nom": "Démo"
+ },
+ "montage": {
+  "duree": 60.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1611,
+  "fenetre_haut": 123,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "fondu_fin": [
+   61,
+   62
+  ],
+  "_zooms": "instants, facteur ×1,481 et points fixes de l'original (storyboard.zooms_detail, SIFT), px du cadre -> CSS ((x-155)/1,0599, (y-123)/1,0599) ; point fixe d'un plateau = t/(1-s) ; panoramiques de l'original",
+  "zooms": [
+   [
+    11.83,
+    12.9,
+    16.45,
+    17.4,
+    51.9,
+    761.4,
+    1.481,
+    {
+     "pan": [
       [
-        10.7,
-        10.9,
-        13.0,
-        13.3,
-        "auto",
-        null,
-        2.0
+       12.57,
+       13.8,
+       55.8,
+       252.7
       ],
       [
-        20.9,
-        21.4,
-        22.8,
-        23.4,
-        "auto",
-        null,
-        1.998
+       15.63,
+       16.0,
+       55.8,
+       531.3
       ],
       [
-        60.4,
-        60.7,
-        62.5,
-        62.9,
-        "auto",
-        null,
-        2.002
+       16.2,
+       16.4,
+       61.7,
+       235.1
       ],
       [
-        75.3,
-        75.6,
-        77.4,
-        77.8,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        84.7,
-        85.1,
-        86.4,
-        86.9,
-        "auto",
-        null,
-        2.0
-      ],
-      [
-        100.8,
-        101.2,
-        102.3,
-        102.8,
-        "auto",
-        null,
-        2.001
+       16.4,
+       16.6,
+       51.9,
+       766.1
       ]
-    ],
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py",
-    "zooms_manuels_v1": [
+     ]
+    }
+   ],
+   [
+    32.35,
+    33.4,
+    37.25,
+    38.3,
+    120.8,
+    333.1,
+    1.481
+   ],
+   [
+    45.15,
+    46.3,
+    52.3,
+    53.4,
+    55.7,
+    96.2,
+    1.481,
+    {
+     "pan": [
       [
-        9.7,
-        10.2,
-        12.0,
-        12.6,
-        1000,
-        220,
-        2.1
+       48.53,
+       48.97,
+       130.3,
+       250.8
       ],
       [
-        20.4,
-        20.9,
-        21.9,
-        22.5,
-        1300,
-        110,
-        2.0
-      ],
-      [
-        59.7,
-        60.2,
-        61.4,
-        62.0,
-        1330,
-        250,
-        1.9
-      ],
-      [
-        74.0,
-        74.5,
-        76.6,
-        77.1,
-        420,
-        380,
-        1.8
-      ],
-      [
-        83.3,
-        83.8,
-        85.9,
-        86.4,
-        1250,
-        190,
-        2.0
-      ],
-      [
-        100.1,
-        100.6,
-        101.8,
-        102.3,
-        1420,
-        130,
-        2.0
+       52.3,
+       52.5,
+       134.0,
+       251.9
       ]
-    ]
-  },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+     ]
+    }
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 5.0,
+    "fondu": 0.2,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.6,
+    "fin": 5.0,
+    "fondu": 0.2,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_p1.png",
+    "debut": 1.6,
+    "fin": 5.0,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_p2.png",
+    "debut": 2.4,
+    "fin": 5.0,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_p3.png",
+    "debut": 3.2,
+    "fin": 5.0,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 55.1,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 55.8,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 55.8,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 56.0,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   }
+  ],
+  "_cartes": "cartes.py : face cam plein cadre (0-4,83) remplacée par une carte titre FR (fondu enchaîné vers la démo 4,8-5,0 comme l'original), les trois nouveautés apparaissent l'une après l'autre ; voile clair qui descend 54,6-55,1 puis carte de fin de l'original refaite en français (paysage, disque au logo, vignette = capture réelle de l'écran FR), « Merci de votre attention ! », sans « Subscribe ». « debut » = fin du fondu d'entrée."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
 }

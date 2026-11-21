@@ -1,0 +1,55 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 60: Visualization improvements » (60 s, voix 0,6-56,6 s), rejoué dans Metabase 0.65.6.3 en français. t = début de la phrase EN (instant de la vidéo d'origine). Écrit en voyant les planches de travail/<slug>/contexte/ et les captures travail/<slug>/ecran. Les « » marquent des libellés visibles à l'écran FR (retirés du texte lu) ; texte_oral est lu à la place de texte quand il existe. Consignes utilisateur : aucune version ni « nouveauté » (phrase 0 → « De petites améliorations, peut-être, mais écoutez bien ! », qui reprend le titre de la carte « Améliorations des visualisations » ; phrase finale → « Essayez-les dès maintenant dans Metabase ! ») ; aucun appel à s'abonner ni à commenter. Corrections : « big white table » = tableau très large ; « dohike » = Doohickey ; « gesma » = Gizmo. « Split series into panels » s'appelle « Empiler les séries » en 0.65 (même réglage) : la phrase 4 dit « On peut les séparer », la phrase 5 cite l'interrupteur « Empiler les séries ». La roue (réglages de la visualisation) n'a pas de libellé à l'écran : « réglages » sans guillemets. Les boutons de « Type d’affichage » sont des icônes sans texte : « en barres », « en aires » sans guillemets. Phrase 9 coupée en deux répliques pour tomber sur la voix d'origine : « en barres » ≈ 50 s (clic Barres 49,1, « bar chart » dit 49,96) ; « et Gizmo… » à 51,2 (popover Gizmo 51,1, clic Aires 51,97, « area chart » dit 53,04-53,64). Prononciation : Doohickey lu « Dou-hiki », axe Y / axe X lus « i-grec » / « ixe ».",
+ "repliques": [
+  {
+   "t": 0.6,
+   "texte": "De petites améliorations, peut-être, mais écoutez bien !"
+  },
+  {
+   "t": 4.9,
+   "texte": "En tableau, on peut figer lignes et colonnes."
+  },
+  {
+   "t": 8.36,
+   "texte": "Sur un tableau très large comme celui-ci : réglages, « Affichage », « Figer les colonnes » et « Figer les lignes »."
+  },
+  {
+   "t": 16.6,
+   "texte": "Voyez : on compare les lignes entre elles, et on navigue bien plus facilement."
+  },
+  {
+   "t": 22.66,
+   "texte": "Autre chose : plusieurs séries sur un même graphique, comme ici, s'entassent dans une seule vue. On peut les séparer."
+  },
+  {
+   "t": 31.68,
+   "texte": "Réglages, « Affichage », puis « Empiler les séries »."
+  },
+  {
+   "t": 35.94,
+   "texte": "Chaque série a son propre espace et son axe Y, avec un axe X commun.",
+   "texte_oral": "Chaque série a son propre espace et son axe i-grec, avec un axe ixe commun."
+  },
+  {
+   "t": 41.92,
+   "texte": "Idéal si les échelles diffèrent."
+  },
+  {
+   "t": 44.58,
+   "texte": "Chaque série peut changer d'affichage."
+  },
+  {
+   "t": 47.66,
+   "texte": "Par exemple, je passe Doohickey en barres,",
+   "texte_oral": "Par exemple, je passe Dou-hiki en barres,"
+  },
+  {
+   "t": 51.2,
+   "texte": "et Gizmo en graphique en aires."
+  },
+  {
+   "t": 53.64,
+   "texte": "Essayez-les dès maintenant dans Metabase !"
+  }
+ ]
+}
