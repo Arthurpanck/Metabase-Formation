@@ -2330,7 +2330,7 @@ Pas de bulle face cam (voulu). Onglets « Inspect » et « Dependencies », et s
 
 ## 57. « How Metabase works with your database » (062, 7 min 19) avec `/traduire-video`
 
-Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Comment Metabase travaille avec votre base de données - FR (doublage Clémence).mp4`, 439,37 s (= original), 1080p, 30 i/s, -16 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition libre).
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Comment Metabase travaille avec votre base de données - FR (doublage Clémence).mp4`, 439,37 s (= original), 1080p, 30 i/s, -16,2 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr, édition libre).
 
 **Choix de la vidéo.** Cinq sessions « vidéo suivante » lancées en 1 min ; coordination par `send_message` et commits de réservation poussés (PIÈGES v49). 057, 058, 060, 063, 064 et 066 sont des fonctions Pro ou d'IA (jeton de l'édition libre) ; la 062 est la première vidéo libre faisable sans Pro. Réservation poussée à 21:25:28 (`EN_COURS.md`), confirmée aux autres sessions.
 
@@ -2356,8 +2356,8 @@ Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humain
 | Voix : test sur la réplique 1, 52 autres, assemblage (décalage max 0,11 s), transcription, -16,1 LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 30 | 2:02 |
 | Rendu 1 (4 segments, 830 s) + piste FR | principal | 14 min | **2:16 (première version livrable)** |
 | Contrôle qualité : 21 coupes, tracés, clics, zooms, voix, LUFS mesurés dans les deux vidéos | **QA** (Opus 5.5, `high`) | 12 min (716 s) | 2:28 |
-| Corrections QA (bornes des zooms sur la grille des images, dézoom de 86 s, 4 répliques découpées dans leurs silences, départ des tracés, vignette traduite), prise 2, rendu final | principal | ≈ 30 min | ≈ 3:00 |
-| README, RETEX, PIÈGES v51, fusion de `main`, commit, push | principal | ~8 min | **≈ 3 h 05** |
+| Corrections QA (bornes des zooms sur la grille des images, dézoom de 86 s, 4 répliques découpées dans leurs silences, départ des tracés, vignette traduite) ; en parallèle de la prise 2 (8 min, retard max 2,6 s) et du rendu final (822 s) : README, RETEX, PIÈGES v51 | principal | 30 min | 2:58 |
+| Contrôle du rendu final (images aux coupes, vignette, durée, LUFS), livraison, fusion de `main`, commit, push | principal | ~8 min | **≈ 3 h 05** |
 
 Modèle et effort réellement utilisés :
 - principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
@@ -2383,4 +2383,4 @@ ElevenLabs : 53 répliques en une prise, aucune régénération, ≈ 4 910 carac
 4. Une réplique longue qui finit avant l'action (texte FR plus court) : découpée dans ses silences.
 
 ### Reste imparfait
-Pas de présentatrice (voulu) ; au début, le schéma n'occupe que la droite du cadre (la base de l'application apparaît à gauche à 217 s, comme dans l'original). Incrustations rendues en coupes vers la fenêtre complète zoomée (le schéma disparaît 4 à 6 s). Données décalées : requête SQL sur « 2027-01-01 », Doohickey 713 au lieu de 1 251, calendrier en 2026. Petits sélecteurs de données de la 0.65 au lieu des fenêtres « Pick your starting data / Pick data to join » (un clic de plus). Vignette : tableau de bord d'exemple « E-commerce Insights » (libellés traduits à l'affichage, nombres au format anglais) au lieu de « Quarterly KPIs ». Flou de mouvement pendant les zooms (composer.py). Curseur absent pendant le passage de 84-92 s (présent dans l'original vers 88 s). Rendu à 30 i/s.
+Pas de présentatrice (voulu) ; au début, le schéma n'occupe que la droite du cadre (la base de l'application apparaît à gauche à 217 s, comme dans l'original). Incrustations rendues en coupes vers la fenêtre complète zoomée (le schéma disparaît 4 à 6 s). Données décalées : requête SQL sur « 2027-01-01 », Doohickey 713 au lieu de 1 251, calendrier en 2026. Petits sélecteurs de données de la 0.65 au lieu des fenêtres « Pick your starting data / Pick data to join » (un clic de plus). Vignette : tableau de bord d'exemple « E-commerce Insights » (libellés traduits à l'affichage, sauf le titre, les onglets et la phrase d'introduction ; nombres au format anglais) au lieu de « Quarterly KPIs ». Flou de mouvement pendant les zooms (composer.py). Curseur absent pendant le passage de 84-92 s (présent dans l'original vers 88 s). Rendu à 30 i/s.
