@@ -1,0 +1,198 @@
+{
+ "_doc": "Doublage FR de « Metabase demo: See Metabase in action in 5 mins » (281 s ; voix EN de 0,46 à 279,7 s), rejoué dans Metabase 0.65.6.2 en français (assistant d'installation de Clémence Martin, Acme Demo ; collection « Boutique Acme », questions « Valeur des commandes dans le temps », « Commandes par État », « Catégories vendues au Texas », tableau de bord « Nos stats »). t = instant (s) dans la vidéo d'origine : début de phrase, ou instant de l'action quand la phrase EN couvre plusieurs actions (écran « Ajoutez vos données » 19,9 ; sélecteur de collection 66,0 ; résumé 116,1 ; choix de la collection 140,6 ; « Ventiler par… » 154,3 ; « this time » 175,02 ; filtre 206,14 ; Created At 212,1 ; « Abonnements » 242,6 ; menu de partage 250,4), pour ne jamais annoncer une action avant qu'elle ait lieu. Fusions : 1-2 (salut + programme), 7-8, 11-12, 39-40 ; découpes : 5 (2 répliques), 13 (2), 19 (2), 22 (2), 23 (2), 26 (2), 30 (3), 37 (3, avec la fin de 36). Écarts suivis : pas d'étape « langue » ni de « Not now » en 0.65 (notification « Enregistré ») ; 393 = nombre du Texas (Whisper : « 3,393 ») ; après « Ventiler par… », passage par « Barres » ; export PDF dans le menu de partage. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu ; texte_oral est lu à la place de texte quand il existe (SQL, CSV, PDF épelés ; nombres en lettres ; Gizmo lu « Guizmo », pluriels anglais sans s ; « insights » remplacé à l'oral par « découvertes »). Noms de tables, colonnes et valeurs (Orders, People, Total, State, Created At, Gizmo, Widget, Texas) laissés en anglais : ce sont des données. Consignes utilisateur : pas d'auto-présentation (« this is Jess from Metabase » supprimé), pas de « starter instance » (« un Metabase tout neuf »), aucune mention de version, d'abonnement à une chaîne, de pouce ni de tutoriel ; l'essai gratuit de 14 jours est remplacé par une invitation neutre à connecter sa base et explorer ses données. Vouvoiement ; voix féminine (« prête »). Écrit en voyant les 41 planches de travail/<slug>/contexte/.",
+ "repliques": [
+  {
+   "t": 0.46,
+   "texte": "Bonjour ! Voyons comme on passe vite de l'installation au premier graphique, puis aux tableaux de bord partagés."
+  },
+  {
+   "t": 8.76,
+   "texte": "Allons-y !"
+  },
+  {
+   "t": 10.68,
+   "texte": "Je configure ici un Metabase tout neuf, et je vais faire vite."
+  },
+  {
+   "t": 16.38,
+   "texte": "Ici, vos infos et l'usage prévu de Metabase."
+  },
+  {
+   "t": 19.9,
+   "texte": "Et c'est là que ça devient intéressant !"
+  },
+  {
+   "t": 23.8,
+   "texte": "Vous pouvez amener vos propres données : vous connecter à plus de 20 sources, bases de données ou entrepôts de données, et même importer des fichiers CSV.",
+   "texte_oral": "Vous pouvez amener vos propres données : vous connecter à plus de vingt sources, bases de données ou entrepôts de données, et même importer des fichiers C S V."
+  },
+  {
+   "t": 37.3,
+   "texte": "Entrons dans le vif ! Aujourd'hui : la santé de notre boutique en ligne."
+  },
+  {
+   "t": 44.1,
+   "texte": "On va suivre les commandes : combien, et d'où elles viennent."
+  },
+  {
+   "t": 50.2,
+   "texte": "Voyons l'évolution : « Somme au fil du temps »."
+  },
+  {
+   "t": 54.24,
+   "texte": "Et voilà ! Un graphique montre déjà que la valeur des commandes grimpe."
+  },
+  {
+   "t": 61.6,
+   "texte": "Enregistrons ce graphique en lui donnant un nom."
+  },
+  {
+   "t": 66.0,
+   "texte": "Pour tout garder au même endroit, je vais créer une nouvelle collection : « Boutique Acme »."
+  },
+  {
+   "t": 73.7,
+   "texte": "Enregistré ! On attendra pour l'ajouter à un tableau de bord."
+  },
+  {
+   "t": 78.44,
+   "texte": "Passons à des questions plus précises."
+  },
+  {
+   "t": 82.52,
+   "texte": "Pour cela, il y a la « Requête SQL » : l'éditeur offre l'autocomplétion, la mise en forme et la référence des données, pour revoir vos colonnes et métadonnées.",
+   "texte_oral": "Pour cela, il y a la Requête S Q L : l'éditeur offre l'autocomplétion, la mise en forme et la référence des données, pour revoir vos colonnes et métadonnées."
+  },
+  {
+   "t": 94.94,
+   "texte": "Aujourd'hui, ce sera « Question » : le constructeur de requêtes, sans SQL.",
+   "texte_oral": "Aujourd'hui, ce sera Question : le constructeur de requêtes, sans S Q L."
+  },
+  {
+   "t": 101.66,
+   "texte": "Je veux voir d'où viennent la plupart de nos commandes."
+  },
+  {
+   "t": 106.4,
+   "texte": "Pour cela, j'ai joint Orders et People. Puis je ne garde que les commandes élevées, dont le Total dépasse 100.",
+   "texte_oral": "Pour cela, j'ai joint Orders et People. Puis je ne garde que les commandes élevées, dont le Total dépasse cent."
+  },
+  {
+   "t": 116.1,
+   "texte": "Pour voir d'où elles viennent, je compte le « Nombre de lignes » par State."
+  },
+  {
+   "t": 123.96,
+   "texte": "Et voilà, une carte !"
+  },
+  {
+   "t": 127.04,
+   "texte": "On voit tout de suite que le Texas commande le plus."
+  },
+  {
+   "t": 131.68,
+   "texte": "Le Texas en compte 393. Enregistrons aussi cette question,",
+   "texte_oral": "Le Texas en compte trois cent quatre-vingt-treize. Enregistrons aussi cette question,"
+  },
+  {
+   "t": 140.6,
+   "texte": "dans la même collection, « Boutique Acme »."
+  },
+  {
+   "t": 144.46,
+   "texte": "Pas de tableau de bord pour l'instant : je préfère creuser cette carte, pour voir ce que les clients du Texas achètent vraiment."
+  },
+  {
+   "t": 154.3,
+   "texte": "Je choisis « Ventiler par… »",
+   "texte_oral": "Je choisis Ventiler par."
+  },
+  {
+   "t": 158.16,
+   "texte": "Voyons par catégorie, en « Barres »."
+  },
+  {
+   "t": 161.38,
+   "texte": "Super ! Les Gizmos sont très populaires au Texas, et les Widgets aussi.",
+   "texte_oral": "Super ! Les Guizmo sont très populaires au Texas, et les Widget aussi."
+  },
+  {
+   "t": 168.62,
+   "texte": "Je l'enregistre aussi, avec « Enregistrer en tant que nouvelle question »."
+  },
+  {
+   "t": 175.02,
+   "texte": "Cette fois, je veux tout réunir dans un tableau de bord, pour voir mes stats côte à côte."
+  },
+  {
+   "t": 182.1,
+   "texte": "Toujours dans « Boutique Acme », je crée un « Nouveau tableau de bord » : « Nos stats »."
+  },
+  {
+   "t": 189.48,
+   "texte": "Voici notre tableau de bord."
+  },
+  {
+   "t": 191.84,
+   "texte": "Ajoutons aussi les deux autres graphiques."
+  },
+  {
+   "t": 196.18,
+   "texte": "Super. Je préfère déplacer les catégories dans un onglet séparé, pour alléger la vue."
+  },
+  {
+   "t": 206.14,
+   "texte": "Reste à ajouter un filtre de date : « Sélecteur de date », « Date relative »,"
+  },
+  {
+   "t": 212.1,
+   "texte": "sur Created At, pour les deux cartes."
+  },
+  {
+   "t": 215.16,
+   "texte": "Parfait, je clique sur « Sauvegarder »."
+  },
+  {
+   "t": 218.86,
+   "texte": "Concentrons-nous sur les commandes de cette année."
+  },
+  {
+   "t": 223.22,
+   "texte": "La tendance du Texas se confirme : il reste parmi les plus forts cette année."
+  },
+  {
+   "t": 230.0,
+   "texte": "Et les commandes continuent de grimper : c'est solide."
+  },
+  {
+   "t": 235.2,
+   "texte": "Je suis prête à le partager avec l'équipe."
+  },
+  {
+   "t": 238.72,
+   "texte": "Les options ne manquent pas : « Exporter l’onglet en PDF »,",
+   "texte_oral": "Les options ne manquent pas : Exporter l'onglet en P D F,"
+  },
+  {
+   "t": 242.6,
+   "texte": "ou des « Abonnements » : configurer un envoi régulier par e-mail ou sur Slack, pour tenir l'équipe informée.",
+   "texte_oral": "ou des Abonnements : configurer un envoi régulier par e-mail ou sur Slack, pour tenir l'équipe informée."
+  },
+  {
+   "t": 250.4,
+   "texte": "Pour le reste de l'organisation : « Copier le lien », ou « Intégrer » dans une appli ou un site web."
+  },
+  {
+   "t": 260.24,
+   "texte": "Et voilà : un aperçu rapide de ce que permet Metabase, pour apprendre de vos données tout de suite."
+  },
+  {
+   "t": 268.2,
+   "texte": "Le mieux, c'est de vous lancer : connectez votre base de données, explorez vos données, et les premières découvertes arrivent très vite."
+  },
+  {
+   "t": 278.18,
+   "texte": "Merci de votre attention, à bientôt !"
+  }
+ ]
+}

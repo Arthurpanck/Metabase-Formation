@@ -1,0 +1,2645 @@
+{
+ "source": "videos_en/071_Hors_glossaire_Metabase_demo_See_Metabase_in_action_in_5_mins.mp4",
+ "duree": 281.0,
+ "phrases": [
+  {
+   "t": 0.46,
+   "fin": 2.02,
+   "texte_en": "Hey there, this is Jess from Metabase.",
+   "actions": [
+    0
+   ],
+   "segment": "intro (installation)",
+   "type": "intro (commentaire)"
+  },
+  {
+   "t": 2.38,
+   "fin": 7.82,
+   "texte_en": "Today I'm going to show you how quick it is to go from setup to creating your first chart all the way through the sharing dashboards.",
+   "actions": [],
+   "segment": "intro",
+   "type": "intro (commentaire)"
+  },
+  {
+   "t": 8.76,
+   "fin": 10.36,
+   "texte_en": "So let's get into it.",
+   "actions": [],
+   "segment": "intro",
+   "type": "intro (commentaire)"
+  },
+  {
+   "t": 10.68,
+   "fin": 16.32,
+   "texte_en": "You can see here I'm setting up a fresh new starter instance and I'll just take you through this very quickly.",
+   "actions": [
+    1,
+    2
+   ],
+   "segment": "installation"
+  },
+  {
+   "t": 16.38,
+   "fin": 23.64,
+   "texte_en": "Here is where you would add your details and tell us a little bit about why you're using Metabase and here's where it gets exciting.",
+   "actions": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "segment": "installation"
+  },
+  {
+   "t": 23.8,
+   "fin": 35.3,
+   "texte_en": "You can start bringing in your own data so you can connect to more than 20 different data sources, databases, data warehouses and you can also upload CSV data as well.",
+   "actions": [
+    8,
+    9,
+    10
+   ],
+   "segment": "installation"
+  },
+  {
+   "t": 37.3,
+   "fin": 39.2,
+   "texte_en": "Cool, but let's get into it.",
+   "actions": [
+    11
+   ],
+   "segment": "installation / accueil"
+  },
+  {
+   "t": 39.58,
+   "fin": 43.1,
+   "texte_en": "So today we're going to be looking at the health of our e-commerce store.",
+   "actions": [
+    12
+   ],
+   "segment": "accueil Metabase"
+  },
+  {
+   "t": 44.1,
+   "fin": 49.26,
+   "texte_en": "So we're going to be looking at order trends, how much people are ordering, where they're ordering from.",
+   "actions": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "segment": "Browse data -> Orders"
+  },
+  {
+   "t": 50.2,
+   "fin": 52.9,
+   "texte_en": "So let's take a look at how our order value is going over time.",
+   "actions": [
+    17,
+    18,
+    19
+   ],
+   "segment": "table -> courbe"
+  },
+  {
+   "t": 54.24,
+   "fin": 56.18,
+   "texte_en": "Alright, there we go, that's pretty cool.",
+   "actions": [
+    20
+   ],
+   "segment": "courbe"
+  },
+  {
+   "t": 56.42,
+   "fin": 60.54,
+   "texte_en": "We've already got a chart to see that we are trending upwards in terms of order value.",
+   "actions": [],
+   "segment": "courbe",
+   "type": "commentaire (courbe visible, curseur au repos)"
+  },
+  {
+   "t": 61.6,
+   "fin": 70.52,
+   "texte_en": "So let's save that chart and we'll create a new collection, just keep everything nice and organized in one place.",
+   "actions": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "segment": "enregistrer la question"
+  },
+  {
+   "t": 73.7,
+   "fin": 77.38,
+   "texte_en": "Alright, we'll hold off on a dashboard for now.",
+   "actions": [
+    29,
+    30
+   ],
+   "segment": "enregistrer la question"
+  },
+  {
+   "t": 78.44,
+   "fin": 81.9,
+   "texte_en": "I think it's time to start getting a little bit more specific on the questions that we ask.",
+   "actions": [
+    31,
+    32
+   ],
+   "segment": "courbe / menu New"
+  },
+  {
+   "t": 82.52,
+   "fin": 93.78,
+   "texte_en": "So of course to do that you can write SQL and the SQL editor has some cool features like autocomplete, formatting, data reference as well so that you can get a quick refresher on your column headers and metadata.",
+   "actions": [
+    33
+   ],
+   "segment": "menu New (voix seule: SQL)",
+   "type": "commentaire (aucune action visible : menu New ouvert, plan fixe zoomé)"
+  },
+  {
+   "t": 94.94,
+   "fin": 100.62,
+   "texte_en": "But for today I'm just going to be using the query builder which means I don't need to write SQL at all.",
+   "actions": [
+    34,
+    35
+   ],
+   "segment": "nouvelle question"
+  },
+  {
+   "t": 101.66,
+   "fin": 105.78,
+   "texte_en": "And I'm going to be looking at where most of our orders are coming in from.",
+   "actions": [
+    36,
+    37,
+    38
+   ],
+   "segment": "sélecteur de données"
+  },
+  {
+   "t": 106.4,
+   "fin": 119.28,
+   "texte_en": "So to do that I'll join the orders and people table and let's just look at higher value orders for now and find out where they're coming from.",
+   "actions": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "segment": "éditeur de requête"
+  },
+  {
+   "t": 123.96,
+   "fin": 126.58,
+   "texte_en": "Okay, awesome, we have a map.",
+   "actions": [
+    53
+   ],
+   "segment": "carte"
+  },
+  {
+   "t": 127.04,
+   "fin": 131.26,
+   "texte_en": "We can see straight away that Texas is the place where we are getting most of our orders.",
+   "actions": [
+    54
+   ],
+   "segment": "carte"
+  },
+  {
+   "t": 131.68,
+   "fin": 143.12,
+   "texte_en": "We've got 3,393 plus so let's save that one as well and we'll stash that in the same collection.",
+   "actions": [
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ],
+   "segment": "enregistrer carte",
+   "texte_en_corrige": "We've got 393 plus, so let's save that one as well and we'll stash that in the same collection.",
+   "note": "Whisper a écrit « 3,393 plus » ; la légende de la carte affiche « 393 + » (infobulle Texas : Count 393)"
+  },
+  {
+   "t": 144.46,
+   "fin": 155.42,
+   "texte_en": "Alright, I'm gonna hold off one more time because I'm actually pretty keen to drill down into this map here and find out what people in Texas are actually ordering.",
+   "actions": [
+    63,
+    64,
+    65,
+    66,
+    67
+   ],
+   "segment": "drill-down"
+  },
+  {
+   "t": 158.16,
+   "fin": 160.0,
+   "texte_en": "So let's look at category.",
+   "actions": [
+    68,
+    69,
+    70
+   ],
+   "segment": "drill-down"
+  },
+  {
+   "t": 161.38,
+   "fin": 167.46,
+   "texte_en": "Awesome, straight away we can see that Gizmos are a very popular item in Texas and Widgets too.",
+   "actions": [
+    71,
+    72,
+    73
+   ],
+   "segment": "histogramme"
+  },
+  {
+   "t": 168.62,
+   "fin": 181.16,
+   "texte_en": "So let's also save that one and this time I am ready to put this together into a dashboard and see all my stats side by side.",
+   "actions": [
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80
+   ],
+   "segment": "enregistrer + dashboard"
+  },
+  {
+   "t": 182.1,
+   "fin": 185.18,
+   "texte_en": "Make sure we're putting it in the same collection again.",
+   "actions": [
+    81,
+    82,
+    83,
+    84
+   ],
+   "segment": "création du dashboard"
+  },
+  {
+   "t": 189.48,
+   "fin": 190.92,
+   "texte_en": "Alright, our dashboard.",
+   "actions": [
+    85
+   ],
+   "segment": "dashboard"
+  },
+  {
+   "t": 191.84,
+   "fin": 193.94,
+   "texte_en": "Let's add back those other charts as well.",
+   "actions": [
+    86,
+    87,
+    88
+   ],
+   "segment": "dashboard"
+  },
+  {
+   "t": 196.18,
+   "fin": 209.5,
+   "texte_en": "Cool, I think I actually want to move my categories into a separate tab and just focus this down a little bit and let's add filter so that we can select a date range to check it.",
+   "actions": [
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99
+   ],
+   "segment": "dashboard (onglet, filtre)"
+  },
+  {
+   "t": 215.16,
+   "fin": 217.44,
+   "texte_en": "Alright, cool, let's save that.",
+   "actions": [
+    100
+   ],
+   "segment": "enregistrer dashboard"
+  },
+  {
+   "t": 218.86,
+   "fin": 221.68,
+   "texte_en": "Okay, let's focus on orders just from this year.",
+   "actions": [
+    101,
+    102
+   ],
+   "segment": "filtre This Year"
+  },
+  {
+   "t": 223.22,
+   "fin": 228.7,
+   "texte_en": "Okay, so we can see that our Texas trend is holding, it's still going strong this year.",
+   "actions": [
+    103,
+    104
+   ],
+   "segment": "lecture"
+  },
+  {
+   "t": 230.0,
+   "fin": 234.2,
+   "texte_en": "Orders are still trending up, that's cool, maybe not quite as strong as before but still solid.",
+   "actions": [
+    105
+   ],
+   "segment": "lecture"
+  },
+  {
+   "t": 235.2,
+   "fin": 237.96,
+   "texte_en": "So I think this is something that I'm ready to start sharing with my teammates.",
+   "actions": [],
+   "segment": "conclusion avant partage",
+   "type": "commentaire / outro"
+  },
+  {
+   "t": 238.72,
+   "fin": 240.34,
+   "texte_en": "So plenty of options for that.",
+   "actions": [
+    106
+   ],
+   "segment": "partage"
+  },
+  {
+   "t": 240.62,
+   "fin": 258.5,
+   "texte_en": "I can export to PDF or I can set up a subscription to keep my teammates notified on a more regular cadence via email or via Slack and if there's anyone else in my organization that I wanted to keep up to date with this I could send it as a link or even embed it in my app or website.",
+   "actions": [
+    107,
+    108,
+    109,
+    110,
+    111
+   ],
+   "segment": "partage"
+  },
+  {
+   "t": 260.24,
+   "fin": 267.02,
+   "texte_en": "So there you go, once again that is just a very quick overview of some of the cool things you can do with Metabase and start learning from your data immediately.",
+   "actions": [
+    112
+   ],
+   "segment": "outro",
+   "type": "commentaire / outro"
+  },
+  {
+   "t": 268.2,
+   "fin": 269.88,
+   "texte_en": "Best thing to do is just get stuck in.",
+   "actions": [],
+   "segment": "outro",
+   "type": "commentaire / outro",
+   "a_supprimer_peut_etre": "« get stuck in » = conclusion générique, à conserver adaptée"
+  },
+  {
+   "t": 270.2,
+   "fin": 277.3,
+   "texte_en": "You can start with a 14 day free trial, connect to your database and start playing around with your own data and finding insights almost straight away.",
+   "actions": [],
+   "segment": "outro",
+   "type": "commentaire / outro",
+   "a_supprimer": "14 day free trial / connect to your database : à supprimer ou remplacer en FR"
+  },
+  {
+   "t": 278.18,
+   "fin": 279.72,
+   "texte_en": "Thanks for watching and see you out there.",
+   "actions": [],
+   "segment": "outro",
+   "type": "commentaire / outro"
+  }
+ ],
+ "zooms": [
+  [
+   49.0,
+   49.4,
+   51.2,
+   51.7,
+   2.0
+  ],
+  [
+   81.4,
+   81.7,
+   95.8,
+   96.1,
+   2.0
+  ],
+  [
+   99.2,
+   99.6,
+   102.3,
+   102.8,
+   2.0
+  ],
+  [
+   153.15,
+   153.4,
+   158.8,
+   159.3,
+   1.7
+  ],
+  [
+   160.8,
+   161.1,
+   167.5,
+   167.9,
+   1.332
+  ],
+  [
+   201.85,
+   202.3,
+   203.55,
+   204.0,
+   2.0
+  ],
+  [
+   206.1,
+   206.3,
+   209.7,
+   210.05,
+   1.597
+  ],
+  [
+   250.5,
+   250.6,
+   258.5,
+   258.85,
+   2.0
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.357,
+   0.021
+  ],
+  [
+   1.0,
+   -0.001
+  ],
+  [
+   0.0,
+   0.258
+  ],
+  [
+   0.447,
+   0.809
+  ],
+  [
+   0.915,
+   1.0
+  ],
+  [
+   0.0,
+   0.025
+  ],
+  [
+   0.999,
+   -0.001
+  ],
+  [
+   0.671,
+   -0.001
+  ]
+ ],
+ "fondus": [],
+ "fenetre_ref": [
+  116,
+  117,
+  1478,
+  846
+ ],
+ "changements_ecran": [
+  60.2,
+  74.0,
+  76.2,
+  124.2,
+  136.0,
+  142.4,
+  143.6,
+  146.6,
+  153.6,
+  154.6,
+  162.2,
+  168.6,
+  174.6,
+  176.0,
+  179.4,
+  180.8,
+  182.4,
+  183.4,
+  188.4,
+  204.0,
+  209.4,
+  216.4,
+  250.8
+ ],
+ "actions": [
+  {
+   "t_arrivee": 0.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Assistant d'installation, étape 1 « What's your preferred language? » : liste de langues (English sélectionné, surligné bleu), bouton « Next ». Curseur absent jusqu'à 10,3.",
+   "position_cadre_px": [
+    617,
+    745
+   ],
+   "phrase": 0,
+   "note": "écran fixe 0 -> 13 s, bulle face cam qui parle",
+   "t": 0.0
+  },
+  {
+   "t_arrivee": 10.3,
+   "t_clic": null,
+   "type": "déplacement",
+   "cible": "Curseur entre en bas à gauche de la fenêtre (≈ 10,3-12,7), descend vers « Next » ; traversée lente, pas de clic",
+   "position_cadre_px": [
+    250,
+    770
+   ],
+   "phrase": 3,
+   "t": 10.3
+  },
+  {
+   "t_arrivee": 13.25,
+   "t_clic": 14.1,
+   "type": "clic",
+   "cible": "Bouton « Next » (langue English déjà choisie), sous la liste de langues",
+   "position_cadre_px": [
+    617,
+    745
+   ],
+   "avant": "étape 1 ouverte, 2e étape « What should we call you? » repliée",
+   "apres": "étape 1 repliée en « Your language is set to English » (coche verte) ; étape 2 ouverte avec formulaire PRÉ-REMPLI : First name Johnny, Last name Appleseed, Email jess+demo@metabase.com, Company Acme Demo, 2 mots de passe (points)",
+   "phrase": 3,
+   "note": "changement d'écran à 14,4 ; pastille de pression visible à 14,0",
+   "t": 13.25
+  },
+  {
+   "t_arrivee": 14.3,
+   "t_clic": 16.2,
+   "type": "survol",
+   "cible": "Curseur flotte à gauche du formulaire (≈ 14,7-17,2) ; le contenu défile (la page remonte, 15,1-16,2) pour montrer tout le formulaire jusqu'à « Next » ; AUCUNE saisie (champs déjà remplis)",
+   "position_cadre_px": [
+    1000,
+    900
+   ],
+   "phrase": 4,
+   "note": "défilement de page automatique ≈ 15,1-16,2, pas un geste du curseur",
+   "t": 14.3
+  },
+  {
+   "t_arrivee": 17.25,
+   "t_clic": 18.0,
+   "type": "clic",
+   "cible": "Bouton « Next » bleu sous « Confirm your password » (étape 2)",
+   "position_cadre_px": [
+    617,
+    1090
+   ],
+   "avant": "formulaire rempli (étape 2)",
+   "apres": "étape 3 « What will you use Metabase for? » : 4 radios, « Self-service analytics for my own company » déjà coché ; étapes 4 « Add your data » et 5 « Usage data preferences » repliées",
+   "phrase": 4,
+   "note": "changement d'écran 18,2",
+   "t": 17.25
+  },
+  {
+   "t_arrivee": 18.5,
+   "t_clic": 19.75,
+   "type": "clic",
+   "cible": "Bouton « Next » (étape 3, radio « Self-service analytics for my own company » déjà sélectionné, rien à cocher)",
+   "position_cadre_px": [
+    617,
+    640
+   ],
+   "avant": "étape 3 ouverte",
+   "apres": "étape 3 repliée « I'll do self-service analytics for my own company » ; étape 4 « Add your data » ouverte (champ « Search for a database… », 6 tuiles MySQL, PostgreSQL, SQL Server, Amazon Redshift, BigQuery, Snowflake, bouton « Show more options », lien « I'll add my data later »)",
+   "phrase": 4,
+   "note": "changement d'écran 19,9 ; fin de phrase 4 'here's where it gets exciting' à 22,5",
+   "t": 18.5
+  },
+  {
+   "t_arrivee": 20.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Tuile « MySQL » survolée (curseur main, tuile surlignée bleu pâle) 19,9-20,5 puis le curseur s'éloigne",
+   "position_cadre_px": [
+    370,
+    630
+   ],
+   "phrase": 4,
+   "t": 20.0
+  },
+  {
+   "t_arrivee": 21.8,
+   "t_clic": null,
+   "type": "défilement",
+   "cible": "La page remonte (étape « Add your data » remonte vers le haut de la fenêtre) ; mouvement automatique 21,8-22,2",
+   "position_cadre_px": [
+    800,
+    500
+   ],
+   "phrase": 4,
+   "t": 21.8
+  },
+  {
+   "t_arrivee": 23.0,
+   "t_clic": 31.0,
+   "type": "attente",
+   "cible": "Curseur immobile à gauche (≈ (390,1015) à 30 s) pendant que la voix décrit 20 sources ; pas de survol des tuiles",
+   "position_cadre_px": [
+    390,
+    1015
+   ],
+   "phrase": 5,
+   "note": "aucune action ; 24-31 s curseur flèche inerte",
+   "t": 23.0
+  },
+  {
+   "t_arrivee": 32.25,
+   "t_clic": 32.55,
+   "type": "clic",
+   "cible": "Lien « I'll add my data later » (sous le bouton « Show more options »)",
+   "position_cadre_px": [
+    560,
+    785
+   ],
+   "avant": "étape 4 « Add your data » ouverte",
+   "apres": "étape 4 repliée « I'll add my data later » ; étape 5 « Usage data preferences » ouverte (case à cocher/toggle « Allow Metabase to anonymously collect usage events » activé, 3 puces, bouton « Finish »)",
+   "phrase": 5,
+   "note": "changement d'écran 32,8",
+   "t": 32.25
+  },
+  {
+   "t_arrivee": 34.0,
+   "t_clic": 35.1,
+   "type": "clic",
+   "cible": "Bouton « Finish » (étape 5, toggle laissé activé) ; curseur hésite près du bouton de 32,8 à 33,2, s'éloigne à gauche 33,25-33,5 puis revient 33,75",
+   "position_cadre_px": [
+    570,
+    1020
+   ],
+   "avant": "étape 5 ouverte",
+   "apres": "écran « You're all set up! » (champ e-mail jess+demo@metabase.com + « Subscribe », bouton « Take me to Metabase »)",
+   "phrase": 5,
+   "note": "changement d'écran 35,3 ; toasts de coins à droite masqués par la face cam",
+   "t": 34.0
+  },
+  {
+   "t_arrivee": 35.5,
+   "t_clic": 37.1,
+   "type": "clic",
+   "cible": "Bouton « Take me to Metabase » (curseur main sur sa partie droite 35,5-37,0)",
+   "position_cadre_px": [
+    640,
+    880
+   ],
+   "avant": "« You're all set up! »",
+   "apres": "flash blanc 37,25 puis page d'accueil « How's it going, Johnny ? » qui charge (37,3-38,3)",
+   "phrase": 6,
+   "note": "Whisper a coupé la phrase 6 « Cool, but let's get into it. » à 37,3",
+   "t": 35.5
+  },
+  {
+   "t_arrivee": 38.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Accueil Metabase : sidebar (Home surligné, Browse data, bouton bleu « Add your own data », COLLECTIONS : Our analytics, Your personal collection), 3x3 cartes « A look at Accounts… Metabase tips », phare illustré en bas ; curseur main au centre-bas 38,3-41,0",
+   "position_cadre_px": [
+    1100,
+    900
+   ],
+   "phrase": 7,
+   "t": 38.5
+  },
+  {
+   "t_arrivee": 41.0,
+   "t_clic": 41.6,
+   "type": "clic",
+   "cible": "Entrée « Browse data » de la sidebar (curseur main arrive sur « Add your own data » à 40,75 puis remonte à « Browse data » à 41,25)",
+   "position_cadre_px": [
+    160,
+    175
+   ],
+   "avant": "Accueil",
+   "apres": "page « Browse data » avec la tuile « Sample Database » (chargement « Loading… » 42,9-43,2)",
+   "phrase": 8,
+   "note": "changement d'écran 41,7",
+   "t": 41.0
+  },
+  {
+   "t_arrivee": 42.25,
+   "t_clic": 42.95,
+   "type": "clic",
+   "cible": "Tuile « Sample Database » (page Browse data)",
+   "position_cadre_px": [
+    360,
+    310
+   ],
+   "avant": "Browse data : 1 tuile",
+   "apres": "liste des tables de Sample Database (« Loading… » puis 8 tuiles : Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews) ; barre d'état du navigateur « …/databases/1-sample-database » visible bas-gauche 42,7-43,5",
+   "phrase": 8,
+   "note": "barre d'état = survol de lien Chrome, NE PAS recréer",
+   "t": 42.25
+  },
+  {
+   "t_arrivee": 43.5,
+   "t_clic": 44.1,
+   "type": "clic",
+   "cible": "Tuile « Orders » (3e rangée de la grille ; curseur arrive 43,5, tuile surlignée 43,75)",
+   "position_cadre_px": [
+    1070,
+    970
+   ],
+   "avant": "liste des tables",
+   "apres": "chargement (« Doing science… » 44,6-45,3) puis tableau « Sample Database / Orders » (colonnes ID, User ID, Product ID, Subtotal, Tax, Total, Discount ($), Created At, Quantity) ; curseur main devient un pointeur de lecture sur les cellules 45,5-47,0",
+   "phrase": 8,
+   "note": "changement d'écran 44,2 ; tableau complet à 45,5",
+   "t": 43.5
+  },
+  {
+   "t_arrivee": 46.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur flottant sur la colonne Created At / Discount ($) (cellule « December 6, 2025, 10:22 PM » surlignée à 46,5)",
+   "position_cadre_px": [
+    920,
+    360
+   ],
+   "phrase": 8,
+   "t": 46.5
+  },
+  {
+   "t_arrivee": 48.5,
+   "t_clic": 49.0,
+   "type": "clic",
+   "cible": "En-tête de colonne « Total » du tableau Orders",
+   "position_cadre_px": [
+    676,
+    249
+   ],
+   "avant": "tableau Orders",
+   "apres": "menu de colonne (flèches tri, œil, engrenage ; « Filter by this column », « Distribution », « Sum over time » ; « Summarize » : Distinct values, Sum, Avg) ; ZOOM ×2 qui démarre à 49,05",
+   "phrase": 9,
+   "note": "zoom A : point fixe (644,135)",
+   "t": 48.5
+  },
+  {
+   "t_arrivee": 49.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur descend de l'en-tête vers « Distribution » (surlignée bleu pâle à 49,75) puis « Sum over time » (50,25)",
+   "position_cadre_px": [
+    1010,
+    1040
+   ],
+   "phrase": 9,
+   "t": 49.5
+  },
+  {
+   "t_arrivee": 50.25,
+   "t_clic": 51.1,
+   "type": "clic",
+   "cible": "Option « Sum over time » du menu de colonne (3e option, au milieu du menu)",
+   "position_cadre_px": [
+    1020,
+    1070
+   ],
+   "avant": "menu de colonne ouvert (zoomé)",
+   "apres": "chargement « Doing science… » (51,25-51,6) puis courbe « Sum of Total by Created At: Month » (vert) ; dézoom 51,2-51,7",
+   "phrase": 9,
+   "note": "changement d'écran 51,25",
+   "t": 50.25
+  },
+  {
+   "t_arrivee": 52.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur main sur la courbe (≈ (1590,970) vers 52,0-53,0, (395,160)×2,67 à 54), puis flotte au milieu du graphique 53-60 ; chaque survol est sans infobulle",
+   "position_cadre_px": [
+    1060,
+    430
+   ],
+   "phrase": 10,
+   "note": "la courbe est montrée 52-60 ; pas d'infobulle",
+   "t": 52.5
+  },
+  {
+   "t_arrivee": 59.5,
+   "t_clic": 60.1,
+   "type": "clic",
+   "cible": "Bouton « Save » en haut à droite de la page question (texte bleu, à droite de l'icône d'actualisation)",
+   "position_cadre_px": [
+    1549,
+    199
+   ],
+   "avant": "courbe sans titre enregistré",
+   "apres": "modale « Save new question » (fond assombri) : Name prérempli « Orders, Sum of Total, Grouped by Created At: Month », Description, « Which collection should this go in? » = Our analytics, Cancel, Save",
+   "phrase": 12,
+   "note": "changement d'écran 60,3 (fondu d'ouverture 60,25)",
+   "t": 59.5
+  },
+  {
+   "t_arrivee": 60.75,
+   "t_clic": 61.0,
+   "type": "clic",
+   "cible": "Champ « Name » de la modale (curseur I-beam au centre du champ)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "phrase": 12,
+   "note": "texte sélectionné en bleu à 61,75-62,5 (triple clic ou Cmd A)",
+   "t": 60.75
+  },
+  {
+   "t_arrivee": 62.5,
+   "t_clic": 62.6,
+   "type": "saisie",
+   "cible": "Saisie dans « Name » : « Order value over time » (remplace le nom proposé) ; « O » visible à 62,75, texte complet à 65,5",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "avant": "Name = ancien libellé sélectionné",
+   "apres": "Name = « Order value over time »",
+   "phrase": 12,
+   "note": "cadence humaine ≈ 7 car/s",
+   "texte": "Order value over time",
+   "t_debut": 62.6,
+   "t_fin": 65.5,
+   "t": 62.5
+  },
+  {
+   "t_arrivee": 65.8,
+   "t_clic": 66.1,
+   "type": "clic",
+   "cible": "Menu déroulant « Which collection should this go in? » (valeur « Our analytics »)",
+   "position_cadre_px": [
+    855,
+    669
+   ],
+   "avant": "dropdown fermé",
+   "apres": "liste : champ de recherche, « OUR ANALYTICS » > Our analytics (surligné), My personal collection, « + New collection »",
+   "phrase": 12,
+   "note": "menu ouvert dès 66,25",
+   "t": 65.8
+  },
+  {
+   "t_arrivee": 66.75,
+   "t_clic": 67.25,
+   "type": "clic",
+   "cible": "Entrée « + New collection » au bas de la liste",
+   "position_cadre_px": [
+    790,
+    900
+   ],
+   "avant": "liste ouverte",
+   "apres": "modale « New collection » (Name « My new fantastic collection » en placeholder, Description (optional), Collection it's saved in = Our analytics, Cancel, Create grisé)",
+   "phrase": 12,
+   "note": "changement d'écran 67,5",
+   "t": 66.75
+  },
+  {
+   "t_arrivee": 68.3,
+   "t_clic": 68.5,
+   "type": "clic",
+   "cible": "Champ « Name » de « New collection » (placeholder « My new fantastic collection »)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "phrase": 12,
+   "t": 68.3
+  },
+  {
+   "t_arrivee": 68.8,
+   "t_clic": 69.0,
+   "type": "saisie",
+   "cible": "Saisie « Acme store » dans le nom de la collection (« A » à 69,25 ; complet vers 70,5)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "avant": "vide",
+   "apres": "« Acme store » ; bouton Create actif (bleu) dès 69,25",
+   "phrase": 12,
+   "texte": "Acme store",
+   "t_debut": 69.0,
+   "t_fin": 70.5,
+   "t": 68.8
+  },
+  {
+   "t_arrivee": 70.75,
+   "t_clic": 71.9,
+   "type": "clic",
+   "cible": "Bouton « Create » bleu, en bas à droite de la modale (curseur arrive 70,75, laisse la pression 71,25-71,75)",
+   "position_cadre_px": [
+    1110,
+    730
+   ],
+   "avant": "« New collection » rempli",
+   "apres": "retour à « Save new question » avec collection = Acme store",
+   "phrase": 12,
+   "note": "changement d'écran 72,0-72,25",
+   "t": 70.75
+  },
+  {
+   "t_arrivee": 72.5,
+   "t_clic": 73.9,
+   "type": "clic",
+   "cible": "Bouton « Save » de « Save new question » (nom Order value over time, collection Acme store) ; curseur appuyé 72,5-73,75",
+   "position_cadre_px": [
+    1110,
+    730
+   ],
+   "avant": "modale Save",
+   "apres": "modale « Saved! Add this to a dashboard? » (boutons « Yes please! » bleu et « Not now »)",
+   "phrase": 13,
+   "note": "changement d'écran 74,1 ; la page question devient « Order value over time » avec fil d'Ariane « Acme store »",
+   "t": 72.5
+  },
+  {
+   "t_arrivee": 75.0,
+   "t_clic": 76.1,
+   "type": "clic",
+   "cible": "Bouton « Not now » (à droite de « Yes please! », curseur y arrive 75,0 et attend)",
+   "position_cadre_px": [
+    1000,
+    215
+   ],
+   "avant": "modale « Saved! Add this to a dashboard? »",
+   "apres": "modale fermée, page question « Order value over time » en collection Acme store",
+   "phrase": 13,
+   "note": "changement d'écran 76,3",
+   "t": 75.0
+  },
+  {
+   "t_arrivee": 78.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur main sur la courbe, glisse doucement vers le haut-droit (≈ 78,0 -> 80,5)",
+   "position_cadre_px": [
+    1450,
+    200
+   ],
+   "phrase": 14,
+   "t": 78.0
+  },
+  {
+   "t_arrivee": 81.0,
+   "t_clic": 81.6,
+   "type": "clic",
+   "cible": "Bouton « + New » en haut à droite (barre de navigation)",
+   "position_cadre_px": [
+    1492,
+    141
+   ],
+   "avant": "page question",
+   "apres": "menu « New » : Question, SQL query, Dashboard, Collection, Model ; ZOOM ×2 démarre à 81,4",
+   "phrase": 14,
+   "note": "zoom B : point fixe (1594,116) ; le menu reste ouvert 81,75 -> 95,3",
+   "t": 81.0
+  },
+  {
+   "t_arrivee": 82.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Le curseur reste sur « New » 82-83,2 puis quitte le cadre (non visible 83,25 -> 93,75), le menu reste ouvert sans interaction",
+   "position_cadre_px": [
+    1493,
+    141
+   ],
+   "phrase": 15,
+   "note": "la voix parle du SQL (phrase 15) alors qu'aucun clic : le plan ne bouge pas (82,5-94)",
+   "t": 82.0
+  },
+  {
+   "t_arrivee": 94.0,
+   "t_clic": 95.3,
+   "type": "clic",
+   "cible": "Entrée « Question » du menu New (1ère ; curseur arrive 94,25, surlignée 94,5-95,25)",
+   "position_cadre_px": [
+    1700,
+    200
+   ],
+   "avant": "menu New ouvert (zoomé)",
+   "apres": "éditeur de requête « Pick your starting data » (chargement 95,5) ; dézoom 95,8-96,1",
+   "phrase": 16,
+   "note": "changement d'écran 95,6",
+   "t": 94.0
+  },
+  {
+   "t_arrivee": 96.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur flotte au centre-haut (≈ 96-98,5) pendant que le sélecteur « Pick your starting data » est ouvert (Sample Database, Saved Questions)",
+   "position_cadre_px": [
+    1500,
+    200
+   ],
+   "phrase": 16,
+   "t": 96.0
+  },
+  {
+   "t_arrivee": 98.5,
+   "t_clic": 99.9,
+   "type": "clic",
+   "cible": "Entrée « Sample Database » du popover du sélecteur de données",
+   "position_cadre_px": [
+    200,
+    545
+   ],
+   "avant": "popover : « Sample Database », « Saved Questions »",
+   "apres": "liste des 8 tables (Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews) ; ZOOM ×2 démarré à 99,25 (juste avant le clic)",
+   "phrase": 17,
+   "note": "zoom C : point fixe (116,335) ; la liste visible à 100,0 est dans un ordre différent de l'alphabet (cartes Accounts, Analytic Events, Feedback, People, Reviews, Orders, Accounts…) : mouvement de rendu",
+   "t": 98.5
+  },
+  {
+   "t_arrivee": 100.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur descend dans la liste : Accounts (100,0-100,5), Analytic Events (100,75), Invoices (101,0-101,25)",
+   "position_cadre_px": [
+    210,
+    590
+   ],
+   "phrase": 17,
+   "t": 100.0
+  },
+  {
+   "t_arrivee": 101.5,
+   "t_clic": 102.3,
+   "type": "clic",
+   "cible": "Table « Orders » dans la liste (surlignée bleu à 101,5-102,25)",
+   "position_cadre_px": [
+    210,
+    640
+   ],
+   "avant": "liste de tables",
+   "apres": "étape « Data : Orders » (puces Data / Filter / Summarize, bouton « Visualize ») ; dézoom 102,3-102,8",
+   "phrase": 17,
+   "note": "changement d'écran 102,4-102,9",
+   "t": 101.5
+  },
+  {
+   "t_arrivee": 103.25,
+   "t_clic": 103.85,
+   "type": "clic",
+   "cible": "Icône « Join data » (petite icône sous la ligne Data, à gauche ; infobulle « Join data » à 103,5)",
+   "position_cadre_px": [
+    105,
+    780
+   ],
+   "avant": "étape Data = Orders",
+   "apres": "nouvelle étape « Join data » : Orders ⊃ [Pick data…] ; popover Sample Database (8 tables) s'ouvre à 104,0",
+   "phrase": 18,
+   "note": "infobulle « Join data » à 103,5",
+   "t": 103.25
+  },
+  {
+   "t_arrivee": 104.5,
+   "t_clic": 105.6,
+   "type": "clic",
+   "cible": "Table « People » dans la liste du popover de jointure (survol Orders 104,75, People 105,25)",
+   "position_cadre_px": [
+    170,
+    865
+   ],
+   "avant": "popover de jointure",
+   "apres": "jointure « Orders + People » avec condition auto « User ID = ID » ; fil d'Ariane « Sample Database / Orders + People »",
+   "phrase": 18,
+   "note": "changement d'écran 105,6",
+   "t": 104.5
+  },
+  {
+   "t_arrivee": 107.2,
+   "t_clic": 108.0,
+   "type": "clic",
+   "cible": "Bouton/placeholder « Add filters to narrow your answer » de l'étape Filter",
+   "position_cadre_px": [
+    200,
+    730
+   ],
+   "avant": "étape Filter vide",
+   "apres": "popover liste de colonnes « Order » (ID, User ID, Product ID, Subtotal, Tax, Total, Discount, Created At, Quantity) + groupe « Person »",
+   "phrase": 18,
+   "note": "liste ouverte 108,25",
+   "t": 107.2
+  },
+  {
+   "t_arrivee": 108.75,
+   "t_clic": 109.3,
+   "type": "clic",
+   "cible": "Colonne « Total » dans la liste de colonnes du filtre (surlignée violet 108,75-109,25)",
+   "position_cadre_px": [
+    180,
+    310
+   ],
+   "avant": "liste de colonnes",
+   "apres": "panneau de filtre « Total » + opérateur « Equal to » + champ « Enter a number »",
+   "phrase": 18,
+   "note": "changement d'écran 109,5",
+   "t": 108.75
+  },
+  {
+   "t_arrivee": 110.8,
+   "t_clic": 111.1,
+   "type": "clic",
+   "cible": "Sélecteur d'opérateur « Equal to » (chevron à droite)",
+   "position_cadre_px": [
+    300,
+    650
+   ],
+   "avant": "panneau Total / Equal to",
+   "apres": "menu : Equal to, Not equal to, Greater than, Less than, Between, Greater than or equal to, Less than or equal to, Is empty, Not empty",
+   "phrase": 18,
+   "note": "menu 111,25",
+   "t": 110.8
+  },
+  {
+   "t_arrivee": 112.0,
+   "t_clic": 112.8,
+   "type": "clic",
+   "cible": "Option « Greater than » (3e du menu)",
+   "position_cadre_px": [
+    1380,
+    1010
+   ],
+   "avant": "menu des opérateurs",
+   "apres": "opérateur = « Greater than » ; champ « Enter a number » actif",
+   "phrase": 18,
+   "note": "fermeture du menu 112,75-113",
+   "t": 112.0
+  },
+  {
+   "t_arrivee": 113.5,
+   "t_clic": 113.95,
+   "type": "clic",
+   "cible": "Champ numérique du filtre",
+   "position_cadre_px": [
+    330,
+    740
+   ],
+   "avant": "champ vide",
+   "apres": "curseur I-beam dans le champ",
+   "phrase": 18,
+   "t": 113.5
+  },
+  {
+   "t_arrivee": 114.0,
+   "t_clic": 114.25,
+   "type": "saisie",
+   "cible": "Saisie du nombre « 100 » (« 1 » à 114,0 ; « 100 » à 114,25)",
+   "position_cadre_px": [
+    330,
+    740
+   ],
+   "avant": "vide",
+   "apres": "100",
+   "phrase": 18,
+   "texte": "100",
+   "t_debut": 114.0,
+   "t_fin": 114.25,
+   "t": 114.0
+  },
+  {
+   "t_arrivee": 114.8,
+   "t_clic": 115.3,
+   "type": "clic",
+   "cible": "Bouton « Add filter » du panneau (sous le champ)",
+   "position_cadre_px": [
+    500,
+    760
+   ],
+   "avant": "champ = 100",
+   "apres": "puce violette « Total is greater than 100 » dans l'étape Filter",
+   "phrase": 18,
+   "note": "chip à 115,5",
+   "t": 114.8
+  },
+  {
+   "t_arrivee": 115.5,
+   "t_clic": 116.1,
+   "type": "clic",
+   "cible": "Placeholder « Pick the metric you want to see » de l'étape Summarize",
+   "position_cadre_px": [
+    350,
+    1090
+   ],
+   "avant": "étape Summarize vide",
+   "apres": "popover « Basic Metrics » : Count of rows, Sum of …, Average of …, Number of distinct values of …, Cumulative sum of …, Cumulative count of rows, Standard deviation of …, Minimum of …, Maximum of … ; « Custom Expression »",
+   "phrase": 18,
+   "t": 115.5
+  },
+  {
+   "t_arrivee": 116.6,
+   "t_clic": 118.6,
+   "type": "clic",
+   "cible": "« Count of rows » (1ère entrée) : le curseur parcourt la liste vers le bas (116,5 -> 118,0 : surligne « Number of distinct values of … » en vert) puis remonte sur « Count of rows »",
+   "position_cadre_px": [
+    200,
+    520
+   ],
+   "avant": "popover de métriques",
+   "apres": "puce verte « Count » dans Summarize ; titre de page devient « Count »",
+   "phrase": 18,
+   "note": "chip Count à 118,75 ; dans le film, hésitation 117-118,5 : conserver la lenteur",
+   "t": 116.6
+  },
+  {
+   "t_arrivee": 119.4,
+   "t_clic": 119.55,
+   "type": "clic",
+   "cible": "Placeholder « Pick a column to group by » (étape Summarize, à droite de « by »)",
+   "position_cadre_px": [
+    1280,
+    1090
+   ],
+   "avant": "« Count » ; pas de regroupement",
+   "apres": "liste de colonnes groupées « Order » (ID…Quantity) + groupes « Person » et « Product »",
+   "phrase": 18,
+   "note": "liste ouverte 119,75",
+   "t": 119.4
+  },
+  {
+   "t_arrivee": 120.75,
+   "t_clic": 121.05,
+   "type": "clic",
+   "cible": "Groupe « Person » (en-tête repliable, bas de la liste)",
+   "position_cadre_px": [
+    1250,
+    830
+   ],
+   "avant": "liste Order déroulée",
+   "apres": "colonnes de Person (… Source, State, …) listées avec champ de recherche",
+   "phrase": 18,
+   "note": "changement d'écran 121,25",
+   "t": 120.75
+  },
+  {
+   "t_arrivee": 122.0,
+   "t_clic": 122.4,
+   "type": "clic",
+   "cible": "Colonne « State » (surlignée vert 122,25)",
+   "position_cadre_px": [
+    1260,
+    920
+   ],
+   "avant": "liste de colonnes Person",
+   "apres": "puce « People - User → State » dans Summarize ; boutons de bas de page Filter/Summarize/Join data/Sort/Row limit/Custom column apparaissent",
+   "phrase": 18,
+   "note": "chip à 122,5",
+   "t": 122.0
+  },
+  {
+   "t_arrivee": 123.0,
+   "t_clic": 123.65,
+   "type": "clic",
+   "cible": "Bouton « Visualize » bleu en bas à gauche de l'éditeur",
+   "position_cadre_px": [
+    140,
+    1140
+   ],
+   "avant": "éditeur de requête complet",
+   "apres": "chargement « Doing science… » 123,75-124,2 puis carte des États-Unis en choroplèthe",
+   "phrase": 19,
+   "note": "changement d'écran 124,2 ; légende 1-49, 65-120, 124-175, 193-275, 393+",
+   "t": 123.0
+  },
+  {
+   "t_arrivee": 125.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Carte des États-Unis (Texas en bleu foncé) avec filtre violet « Total is greater than 100 » ; curseur main en bas-gauche près de « Visualization » ; la voix commente 125-131",
+   "position_cadre_px": [
+    150,
+    1150
+   ],
+   "phrase": 20,
+   "t": 125.0
+  },
+  {
+   "t_arrivee": 131.8,
+   "t_clic": 133.9,
+   "type": "survol",
+   "cible": "Curseur main sur la légende, en bas (« 393+ », cercle foncé) ; il glisse de (140,1150) vers la légende (150,760 environ) 131,8-134,0",
+   "position_cadre_px": [
+    120,
+    760
+   ],
+   "phrase": 21,
+   "note": "la voix lit '393 plus' (Whisper : '3,393 plus')",
+   "t": 131.8
+  },
+  {
+   "t_arrivee": 134.25,
+   "t_clic": 134.8,
+   "type": "survol",
+   "cible": "Curseur main sur l'État du Texas : infobulle noire « People - User → State: Texas / Count: 393 » (134,25-134,75)",
+   "position_cadre_px": [
+    630,
+    730
+   ],
+   "phrase": 21,
+   "t": 134.25
+  },
+  {
+   "t_arrivee": 135.0,
+   "t_clic": 135.9,
+   "type": "clic",
+   "cible": "Bouton « Save » en haut à droite de la page question (le curseur monte 135,0 -> 135,75 vers (1549,199))",
+   "position_cadre_px": [
+    1549,
+    199
+   ],
+   "avant": "carte non enregistrée",
+   "apres": "modale « Save new question » : Name prérempli « Count, Grouped by People - User → State, Filtered by Total is greater than 100 »",
+   "phrase": 21,
+   "note": "changement d'écran 136,0",
+   "t": 135.0
+  },
+  {
+   "t_arrivee": 136.6,
+   "t_clic": 136.9,
+   "type": "clic",
+   "cible": "Champ « Name » (I-beam 136,75-137,25)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "phrase": 21,
+   "t": 136.6
+  },
+  {
+   "t_arrivee": 137.6,
+   "t_clic": 139.5,
+   "type": "saisie",
+   "cible": "Saisie « Orders by state » (remplace le nom proposé ; « Orders by s » à 139,0 ; complet 139,5)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "avant": "nom proposé sélectionné",
+   "apres": "Orders by state",
+   "phrase": 21,
+   "texte": "Orders by state",
+   "t_debut": 137.6,
+   "t_fin": 139.5,
+   "t": 137.6
+  },
+  {
+   "t_arrivee": 140.3,
+   "t_clic": 140.6,
+   "type": "clic",
+   "cible": "Menu déroulant « Which collection should this go in? » (Our analytics par défaut)",
+   "position_cadre_px": [
+    855,
+    669
+   ],
+   "phrase": 21,
+   "note": "menu ouvert 140,75-141",
+   "t": 140.3
+  },
+  {
+   "t_arrivee": 141.5,
+   "t_clic": 142.1,
+   "type": "clic",
+   "cible": "Entrée « Acme store » de la liste (3e entrée ; surlignée bleu 142,0)",
+   "position_cadre_px": [
+    790,
+    900
+   ],
+   "avant": "liste : Our analytics, My personal collection, Acme store, + New collection",
+   "apres": "collection = Acme store",
+   "phrase": 21,
+   "t": 141.5
+  },
+  {
+   "t_arrivee": 142.75,
+   "t_clic": 143.4,
+   "type": "clic",
+   "cible": "Bouton « Save » de la modale (curseur 142,75-143,25)",
+   "position_cadre_px": [
+    1110,
+    730
+   ],
+   "avant": "modale Save remplie",
+   "apres": "modale « Saved! Add this to a dashboard? »",
+   "phrase": 21,
+   "note": "changement d'écran 143,6",
+   "t": 142.75
+  },
+  {
+   "t_arrivee": 144.5,
+   "t_clic": 146.4,
+   "type": "clic",
+   "cible": "Bouton « Not now » (curseur y reste 144,5-146,25 ; pastille de pression 146,25)",
+   "position_cadre_px": [
+    1000,
+    215
+   ],
+   "avant": "modale « Saved! Add this to a dashboard? »",
+   "apres": "retour à la carte « Orders by state » enregistrée (fil d'Ariane Acme store)",
+   "phrase": 22,
+   "note": "changement d'écran 146,6",
+   "t": 144.5
+  },
+  {
+   "t_arrivee": 147.0,
+   "t_clic": 152.9,
+   "type": "survol",
+   "cible": "Curseur main sur l'État du Texas, infobulle noire stable 150,5-153 ; le curseur entre par la gauche à 147",
+   "position_cadre_px": [
+    630,
+    730
+   ],
+   "phrase": 22,
+   "note": "la voix parle de 'drill down' 148,2-152,5",
+   "t": 147.0
+  },
+  {
+   "t_arrivee": 152.5,
+   "t_clic": 153.0,
+   "type": "clic",
+   "cible": "Clic sur l'État du Texas (drill-through) -> popover « See these Orders / Zoom in / Break out by… / Automatic insights… » ; ZOOM ×1,7 démarre à 153,2",
+   "position_cadre_px": [
+    630,
+    730
+   ],
+   "avant": "carte avec infobulle",
+   "apres": "popover d'actions (title « See these Orders » ; items Zoom in, Break out by…, Automatic insights…) puis zoom",
+   "phrase": 22,
+   "note": "zoom D : point fixe (776,801)",
+   "t": 152.5
+  },
+  {
+   "t_arrivee": 153.6,
+   "t_clic": 154.3,
+   "type": "clic",
+   "cible": "Entrée « Break out by… » du popover (surlignée bleu à 154,25 ; curseur arrive 153,5 sur l'icône)",
+   "position_cadre_px": [
+    560,
+    940
+   ],
+   "avant": "popover d'actions",
+   "apres": "sous-menu « Category / Time »",
+   "phrase": 22,
+   "note": "sous-menu 154,5",
+   "t": 153.6
+  },
+  {
+   "t_arrivee": 154.75,
+   "t_clic": 155.55,
+   "type": "clic",
+   "cible": "Entrée « Category » du sous-menu (hover 155,25 ; clic 155,5, surbrillance)",
+   "position_cadre_px": [
+    640,
+    1010
+   ],
+   "avant": "sous-menu Category/Time",
+   "apres": "liste de colonnes de type catégorie : groupe « Person » (Name, Source) et groupe « Product » replié",
+   "phrase": 22,
+   "note": "liste 155,75",
+   "t": 154.75
+  },
+  {
+   "t_arrivee": 155.75,
+   "t_clic": 157.1,
+   "type": "survol",
+   "cible": "Curseur main sur « Person » (155,75-156,5), sur « Name » (156,5) puis descend vers « Product » (157,0)",
+   "position_cadre_px": [
+    540,
+    1110
+   ],
+   "phrase": 23,
+   "t": 155.75
+  },
+  {
+   "t_arrivee": 157.0,
+   "t_clic": 157.1,
+   "type": "clic",
+   "cible": "En-tête « Product » (le groupe se déplie : Title, Category, Vendor)",
+   "position_cadre_px": [
+    540,
+    1120
+   ],
+   "avant": "groupe Product replié",
+   "apres": "Product déplié : Title, Category, Vendor",
+   "phrase": 23,
+   "note": "déplié à 157,25",
+   "t": 157.0
+  },
+  {
+   "t_arrivee": 157.5,
+   "t_clic": 158.6,
+   "type": "clic",
+   "cible": "Entrée « Category » du groupe Product (surlignée bleu 157,25-158,5 ; curseur légèrement mobile)",
+   "position_cadre_px": [
+    600,
+    1150
+   ],
+   "avant": "liste Product dépliée",
+   "apres": "chargement « Doing science… » (158,75-159,1) puis histogramme « Count by Product → Category » ; dézoom 158,8-159,3",
+   "phrase": 23,
+   "note": "changement d'écran 158,8",
+   "t": 157.5
+  },
+  {
+   "t_arrivee": 159.3,
+   "t_clic": 160.8,
+   "type": "survol",
+   "cible": "Curseur main près de la bascule « Visualization » en bas (≈ (1660,1150)) puis monte ; ZOOM ×1,33 démarre à 160,8",
+   "position_cadre_px": [
+    870,
+    1150
+   ],
+   "phrase": 24,
+   "note": "zoom E : point fixe (1469,963)",
+   "t": 159.3
+  },
+  {
+   "t_arrivee": 161.5,
+   "t_clic": 162.5,
+   "type": "survol",
+   "cible": "Curseur main près de l'axe X sous les barres ; l'infobulle « Product → Category: Gizmo / Count: … » à 162,25 (barres Doohickey, Gadget et Widget s'estompent, la barre Gizmo reste foncée)",
+   "position_cadre_px": [
+    700,
+    640
+   ],
+   "phrase": 24,
+   "note": "barres : Doohickey ≈ 68, Gadget ≈ 87, Gizmo ≈ 105, Widget ≈ 103 (axe Y 0-110)",
+   "t": 161.5
+  },
+  {
+   "t_arrivee": 163.0,
+   "t_clic": 167.5,
+   "type": "attente",
+   "cible": "Curseur flèche immobile à droite des barres (≈ (1700,1020) dans le cadre) ; la voix parle de Gizmos et de Widgets",
+   "position_cadre_px": [
+    1180,
+    740
+   ],
+   "phrase": 24,
+   "t": 163.0
+  },
+  {
+   "t_arrivee": 167.9,
+   "t_clic": 168.4,
+   "type": "clic",
+   "cible": "Bouton « Save » en haut à droite (le curseur remonte 167,75 -> 168,25)",
+   "position_cadre_px": [
+    1549,
+    199
+   ],
+   "avant": "histogramme sans titre",
+   "apres": "modale « Save new question » : Name prérempli « Category, Filtered by Total is greater than 100 and People - User → State is TX »",
+   "phrase": 25,
+   "note": "dézoom 167,5-167,9 puis changement d'écran 168,5",
+   "t": 167.9
+  },
+  {
+   "t_arrivee": 169.2,
+   "t_clic": 170.0,
+   "type": "clic",
+   "cible": "Champ « Name » (I-beam 169,5-170,25 ; texte sélectionné bleu 170,0)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "phrase": 25,
+   "t": 169.2
+  },
+  {
+   "t_arrivee": 170.5,
+   "t_clic": 173.8,
+   "type": "saisie",
+   "cible": "Saisie « TX sales category » (« T » à 170,5 ; « TX » à 170,75 ; complet 173,75)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "avant": "nom proposé sélectionné",
+   "apres": "TX sales category",
+   "phrase": 25,
+   "texte": "TX sales category",
+   "t_debut": 170.5,
+   "t_fin": 173.8,
+   "t": 170.5
+  },
+  {
+   "t_arrivee": 174.1,
+   "t_clic": 174.35,
+   "type": "clic",
+   "cible": "Menu déroulant « Which collection should this go in? »",
+   "position_cadre_px": [
+    855,
+    669
+   ],
+   "avant": "Our analytics",
+   "apres": "liste ouverte 174,75",
+   "phrase": 25,
+   "t": 174.1
+  },
+  {
+   "t_arrivee": 175.25,
+   "t_clic": 175.85,
+   "type": "clic",
+   "cible": "Entrée « Acme store » (3e entrée, surlignée 175,75)",
+   "position_cadre_px": [
+    790,
+    900
+   ],
+   "avant": "liste ouverte",
+   "apres": "collection = Acme store",
+   "phrase": 25,
+   "t": 175.25
+  },
+  {
+   "t_arrivee": 176.25,
+   "t_clic": 179.1,
+   "type": "clic",
+   "cible": "Bouton « Save » : le curseur se pose sur le bouton à 176,25 et ne clique qu'à ≈ 179,1 (attente de 2,8 s)",
+   "position_cadre_px": [
+    1110,
+    730
+   ],
+   "avant": "modale Save remplie",
+   "apres": "modale « Saved! Add this to a dashboard? »",
+   "phrase": 25,
+   "note": "changement d'écran 179,4 ; la voix 'let's also save that one' 168,6-171",
+   "t": 176.25
+  },
+  {
+   "t_arrivee": 179.75,
+   "t_clic": 180.3,
+   "type": "clic",
+   "cible": "Bouton « Yes please! » (bleu, à gauche de « Not now »)",
+   "position_cadre_px": [
+    900,
+    215
+   ],
+   "avant": "« Saved! Add this to a dashboard? »",
+   "apres": "modale « Add this question to a dashboard » (chargement 180,5)",
+   "phrase": 25,
+   "note": "changement d'écran 180,8",
+   "t": 179.75
+  },
+  {
+   "t_arrivee": 181.0,
+   "t_clic": 182.1,
+   "type": "clic",
+   "cible": "Collection « Acme store » dans la liste « OUR ANALYTICS » (liste : My personal collection, Acme store, lien « + Create a new dashboard ») ; surlignée bleu 181,5-182,0",
+   "position_cadre_px": [
+    440,
+    470
+   ],
+   "avant": "liste de collections",
+   "apres": "dossier Acme store ouvert (chargement 182,25) : vide + lien « + Create a new dashboard »",
+   "phrase": 26,
+   "t": 181.0
+  },
+  {
+   "t_arrivee": 182.5,
+   "t_clic": 183.3,
+   "type": "clic",
+   "cible": "Lien « + Create a new dashboard » (en bas de la liste)",
+   "position_cadre_px": [
+    440,
+    520
+   ],
+   "avant": "dossier Acme store vide",
+   "apres": "modale « New dashboard » (Name placeholder « What is the name of your dashboard? », Description (optional), collection = Acme store, Cancel, Create grisé)",
+   "phrase": 26,
+   "note": "changement d'écran 183,4",
+   "t": 182.5
+  },
+  {
+   "t_arrivee": 184.3,
+   "t_clic": 184.7,
+   "type": "clic",
+   "cible": "Champ « Name » de « New dashboard »",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "phrase": 26,
+   "t": 184.3
+  },
+  {
+   "t_arrivee": 185.0,
+   "t_clic": 185.8,
+   "type": "saisie",
+   "cible": "Saisie « Our stats » (« Ou » à 185,0 ; complet vers 185,8)",
+   "position_cadre_px": [
+    855,
+    432
+   ],
+   "avant": "vide",
+   "apres": "Our stats ; Create actif",
+   "phrase": 26,
+   "texte": "Our stats",
+   "t_debut": 185.0,
+   "t_fin": 185.8,
+   "t": 185.0
+  },
+  {
+   "t_arrivee": 186.0,
+   "t_clic": 188.3,
+   "type": "clic",
+   "cible": "Bouton « Create » bleu (le curseur reste dessus ≈ 186-188)",
+   "position_cadre_px": [
+    1110,
+    730
+   ],
+   "avant": "modale New dashboard remplie",
+   "apres": "tableau de bord « Our stats » en mode édition, onglet « Tab 1 », la carte « TX sales category » (histogramme) ajoutée ; bandeau « You're editing this dashboard. » + Cancel / Save",
+   "phrase": 27,
+   "note": "changement d'écran 188,4-189,0 ; la barre d'édition bleue apparaît 189,75",
+   "t": 186.0
+  },
+  {
+   "t_arrivee": 191.4,
+   "t_clic": 192.35,
+   "type": "clic",
+   "cible": "Icône « + » (Add a chart) de la barre d'outils du tableau de bord (infobulle 192,25)",
+   "position_cadre_px": [
+    1300,
+    210
+   ],
+   "avant": "dashboard avec 1 carte",
+   "apres": "volet latéral « Add a chart » : champ de recherche + liste (Orders by state, Order value over time, TX sales category) sous « OUR ANALYTICS > ACME STORE »",
+   "phrase": 28,
+   "note": "volet ouvert 192,5",
+   "t": 191.4
+  },
+  {
+   "t_arrivee": 192.9,
+   "t_clic": 193.4,
+   "type": "clic",
+   "cible": "Entrée « Orders by state » du volet (surlignée 193,25)",
+   "position_cadre_px": [
+    1490,
+    380
+   ],
+   "avant": "volet ouvert",
+   "apres": "carte « Orders by state » (carte USA) ajoutée à droite de TX sales category (194,25)",
+   "phrase": 28,
+   "t": 192.9
+  },
+  {
+   "t_arrivee": 194.0,
+   "t_clic": 194.5,
+   "type": "clic",
+   "cible": "Entrée « Order value over time » du volet (2e ligne, surlignée 194,5)",
+   "position_cadre_px": [
+    1490,
+    410
+   ],
+   "avant": "1 carte ajoutée",
+   "apres": "carte « Order value over time » ajoutée sous les deux autres (chargement 194,75, courbe 195,0)",
+   "phrase": 28,
+   "t": 194.0
+  },
+  {
+   "t_arrivee": 198.0,
+   "t_clic": 199.1,
+   "type": "clic",
+   "cible": "Bouton « + » (créer un onglet) à droite de « Tab 1 » (curseur arrive 198,75)",
+   "position_cadre_px": [
+    240,
+    255
+   ],
+   "avant": "un seul onglet Tab 1",
+   "apres": "nouvel onglet « Tab 2 » vide (« This tab is empty »)",
+   "phrase": 29,
+   "note": "changement d'écran 199,25 ; Tab 2 vide 199,25-200,5",
+   "t": 198.0
+  },
+  {
+   "t_arrivee": 200.0,
+   "t_clic": 200.6,
+   "type": "clic",
+   "cible": "Onglet « Tab 1 » (retour)",
+   "position_cadre_px": [
+    140,
+    255
+   ],
+   "avant": "Tab 2 vide",
+   "apres": "Tab 1 avec 3 cartes (barres, carte USA, courbe)",
+   "phrase": 29,
+   "t": 200.0
+  },
+  {
+   "t_arrivee": 201.0,
+   "t_clic": 202.1,
+   "type": "survol",
+   "cible": "Curseur sur la carte « TX sales category » : la barre d'outils de carte (icônes) apparaît ; ZOOM ×2 démarre à 201,85, puis clic sur l'icône « Move to tab » (1re icône de la barre de la carte)",
+   "position_cadre_px": [
+    840,
+    310
+   ],
+   "avant": "carte au repos",
+   "apres": "popover « Move to tab » avec entrée « Tab 2 » (202,25)",
+   "phrase": 29,
+   "note": "zoom F : point fixe (116,138) ; clic de l'icône ≈ 202,1",
+   "t": 201.0
+  },
+  {
+   "t_arrivee": 202.6,
+   "t_clic": 203.1,
+   "type": "clic",
+   "cible": "Entrée « Tab 2 » du popover « Move to tab » (curseur arrive 202,75)",
+   "position_cadre_px": [
+    820,
+    330
+   ],
+   "avant": "popover Move to tab",
+   "apres": "carte déplacée en Tab 2 (la courbe « Order value over time » remonte en haut-gauche de Tab 1) ; toast bas-gauche « Card moved. TX sales category — Undo » 203,75-206 ; dézoom 203,55-204,0",
+   "phrase": 29,
+   "note": "changement d'écran 203,25",
+   "t": 202.6
+  },
+  {
+   "t_arrivee": 204.0,
+   "t_clic": 205.7,
+   "type": "survol",
+   "cible": "Curseur main errant en haut à droite de la barre (204,5-205,5 : (720,810) -> (1650,775)) ",
+   "position_cadre_px": [
+    1560,
+    210
+   ],
+   "phrase": 29,
+   "t": 204.0
+  },
+  {
+   "t_arrivee": 205.5,
+   "t_clic": 206.3,
+   "type": "clic",
+   "cible": "Icône « filter » (« Add a filter ») de la barre d'outils du tableau de bord (infobulle « Add a filter » 206,0)",
+   "position_cadre_px": [
+    1560,
+    210
+   ],
+   "avant": "mode édition",
+   "apres": "popover « What do you want to filter? » : Time, Location, ID, Number, Text or Category (avec sous-titres) ; ZOOM ×1,6 démarre 206,15",
+   "phrase": 29,
+   "note": "zoom G : point fixe (1593,116)",
+   "t": 205.5
+  },
+  {
+   "t_arrivee": 206.75,
+   "t_clic": 207.3,
+   "type": "clic",
+   "cible": "Entrée « Time » (Date range, relative date, time of day, etc.)",
+   "position_cadre_px": [
+    1570,
+    300
+   ],
+   "avant": "popover des types",
+   "apres": "menu « What kind of filter? » : Month and Year, Quarter and Year, Single Date, Date Range, Relative Date, All Options",
+   "phrase": 29,
+   "note": "menu 207,5",
+   "t": 206.75
+  },
+  {
+   "t_arrivee": 208.0,
+   "t_clic": 209.3,
+   "type": "clic",
+   "cible": "Entrée « Relative Date » (Like « the last 7 days » or « this month »)",
+   "position_cadre_px": [
+    1570,
+    720
+   ],
+   "avant": "menu des filtres de date",
+   "apres": "filtre « Relative Date » ajouté : chip bleue en haut ; volet « Settings » à droite (Label « Relative Date », Default value « No default », Always require a value) ; chaque carte montre « Column to filter on [Select…] » ; dézoom 209,7-210,05",
+   "phrase": 29,
+   "note": "changement d'écran 209,5",
+   "t": 208.0
+  },
+  {
+   "t_arrivee": 210.9,
+   "t_clic": 211.4,
+   "type": "clic",
+   "cible": "Sélecteur « Select… » (« Column to filter on ») de la carte « Orders by state » (cible à droite)",
+   "position_cadre_px": [
+    1000,
+    480
+   ],
+   "avant": "2 cartes sans colonne liée",
+   "apres": "liste de colonnes de la carte (Created At, …)",
+   "phrase": 29,
+   "note": "liste ouverte 211,5",
+   "t": 210.9
+  },
+  {
+   "t_arrivee": 211.75,
+   "t_clic": 212.1,
+   "type": "clic",
+   "cible": "Colonne « Order Created At » dans la liste",
+   "position_cadre_px": [
+    1000,
+    540
+   ],
+   "avant": "liste de colonnes",
+   "apres": "les DEUX cartes sont connectées (chips « Order Created At ») + toast « This filter has been auto-connected with questions with the same field. Undo auto-connection » (212,5-214,5)",
+   "phrase": 29,
+   "note": "auto-connexion",
+   "t": 211.75
+  },
+  {
+   "t_arrivee": 213.0,
+   "t_clic": 213.6,
+   "type": "clic",
+   "cible": "Bouton « Done » du volet de réglage du filtre (en bas à droite ; position non relevée)",
+   "position_cadre_px": [
+    1500,
+    1030
+   ],
+   "avant": "volet Settings ouvert",
+   "apres": "volet fermé, cartes en mode édition avec filtre « Relative Date » en haut à gauche (213,75)",
+   "phrase": 29,
+   "note": "non relevé image par image : le curseur n'est pas visible entre 213,0 et 214,75",
+   "t": 213.0
+  },
+  {
+   "t_arrivee": 215.0,
+   "t_clic": 216.15,
+   "type": "clic",
+   "cible": "Bouton « Save » bleu de la barre d'édition (haut droit)",
+   "position_cadre_px": [
+    1630,
+    60
+   ],
+   "avant": "mode édition",
+   "apres": "tableau de bord en mode lecture « Our stats » (chargement 216,25-217,25) : onglets Tab 1 / Tab 2, filtre « Relative Date », cartes",
+   "phrase": 30,
+   "note": "changement d'écran 216,3",
+   "t": 215.0
+  },
+  {
+   "t_arrivee": 218.75,
+   "t_clic": 219.6,
+   "type": "clic",
+   "cible": "Widget de filtre « Relative Date » (en haut à gauche sous les onglets)",
+   "position_cadre_px": [
+    280,
+    290
+   ],
+   "avant": "filtre sans valeur",
+   "apres": "popover : Today / Yesterday ; Past 7 days / Past 30 days ; Last : Week Month Year ; This : Week Month Year",
+   "phrase": 31,
+   "note": "popover 219,75",
+   "t": 218.75
+  },
+  {
+   "t_arrivee": 220.0,
+   "t_clic": 220.9,
+   "type": "clic",
+   "cible": "« Year » de la ligne « This » (dernière ligne du popover) ; curseur 220,0-220,75 survole Last/This",
+   "position_cadre_px": [
+    255,
+    355
+   ],
+   "avant": "popover",
+   "apres": "filtre = « This Year » ; cartes rechargent (221,0-221,5) : courbe plus courte (2025 seulement), légende carte 2-26, 30-52, 57-71, 77-104, 159+",
+   "phrase": 31,
+   "note": "changement d'écran 221,0",
+   "t": 220.0
+  },
+  {
+   "t_arrivee": 222.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur main sur la courbe (222,0-223,25) puis glisse vers la carte USA",
+   "position_cadre_px": [
+    540,
+    330
+   ],
+   "phrase": 32,
+   "t": 222.0
+  },
+  {
+   "t_arrivee": 223.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur sur le Texas de la carte (infobulle sombre 224,0-224,25, curseur reste ≈ 224-227)",
+   "position_cadre_px": [
+    1140,
+    310
+   ],
+   "phrase": 32,
+   "note": "Texas en bleu foncé",
+   "t": 223.5
+  },
+  {
+   "t_arrivee": 229.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Curseur sur la courbe « Order value over time » (infobulle 230,0-230,5 sur le dernier point), puis remonte vers la barre d'outils (230,75 -> 237,5)",
+   "position_cadre_px": [
+    500,
+    300
+   ],
+   "phrase": 33,
+   "t": 229.0
+  },
+  {
+   "t_arrivee": 237.5,
+   "t_clic": 238.3,
+   "type": "clic",
+   "cible": "Icône « … » (More options, dernière de la barre d'outils du dashboard) ; infobulle 238,0-238,25",
+   "position_cadre_px": [
+    1800,
+    210
+   ],
+   "avant": "dashboard",
+   "apres": "menu : Enter fullscreen, Duplicate, Export tab as PDF, Move, Archive (238,5)",
+   "phrase": 35,
+   "t": 237.5
+  },
+  {
+   "t_arrivee": 239.0,
+   "t_clic": 240.0,
+   "type": "clic",
+   "cible": "Entrée « Export tab as PDF » (3e du menu)",
+   "position_cadre_px": [
+    1800,
+    310
+   ],
+   "avant": "menu ouvert",
+   "apres": "menu fermé ; animation de téléchargement (cercle noir + flèche descendante à 240,5-240,75 qui glisse, pastille noire bas-gauche (≈ (60,1000)) 240,75-243,0 ; c'est le navigateur, pas Metabase)",
+   "phrase": 36,
+   "note": "aucun écran PDF ; le menu se ferme à 240,0",
+   "t": 239.0
+  },
+  {
+   "t_arrivee": 241.0,
+   "t_clic": 242.6,
+   "type": "clic",
+   "cible": "Icône « Subscriptions » de la barre d'outils (3e icône de gauche à droite, infobulle 242,0)",
+   "position_cadre_px": [
+    1040,
+    210
+   ],
+   "avant": "dashboard sans volet",
+   "apres": "volet latéral droit « Create a dashboard subscription » : carte « Email it » (You can send this dashboard regularly to users or email addresses) et « Send it to Slack » (First, you'll have to configure Slack) grisée ; bouton Cancel en bas (243,0)",
+   "phrase": 36,
+   "note": "volet ouvert 243,0 ; reste ouvert jusqu'à la fin",
+   "t": 241.0
+  },
+  {
+   "t_arrivee": 243.5,
+   "t_clic": 249.5,
+   "type": "attente",
+   "cible": "Curseur à droite de la barre d'outils (≈ (1700,210)) pendant que la voix explique e-mail et Slack",
+   "position_cadre_px": [
+    1650,
+    210
+   ],
+   "phrase": 36,
+   "t": 243.5
+  },
+  {
+   "t_arrivee": 249.75,
+   "t_clic": 250.4,
+   "type": "clic",
+   "cible": "Icône « Sharing » (icône carré-flèche, 3e de la barre ; infobulle « Sharing » 250,0)",
+   "position_cadre_px": [
+    1060,
+    210
+   ],
+   "avant": "volet subscription ouvert",
+   "apres": "menu « Create a public link / Embedding is off — Enable it in settings » ; ZOOM ×2 démarre à 250,5",
+   "phrase": 36,
+   "note": "zoom H : point fixe (1107,116), maintenu 250,6-258,5",
+   "t": 249.75
+  },
+  {
+   "t_arrivee": 251.0,
+   "t_clic": 258.5,
+   "type": "attente",
+   "cible": "Curseur main immobile sur l'icône Sharing, menu ouvert ; la voix parle de lien public et embedding",
+   "position_cadre_px": [
+    1060,
+    210
+   ],
+   "phrase": 36,
+   "t": 251.0
+  },
+  {
+   "t_arrivee": 258.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Dézoom (258,5-258,85) ; le menu Sharing disparaît ; dernier écran : dashboard avec volet subscription ouvert, face cam ; curseur discret en bas à 280,5",
+   "position_cadre_px": [
+    1000,
+    500
+   ],
+   "phrase": 37,
+   "note": "dernier plan fixe 259 -> 281 (fin sans carte ni logo)",
+   "t": 258.5
+  }
+ ],
+ "_doc": "actions[] = {t, t_arrivee, t_clic, type: clic|survol|saisie|attente|déplacement|défilement, cible, position_cadre_px, avant, apres, phrase, note} ; t_arrivee = instant où le curseur ARRIVE sur la cible, t_clic = instant du clic (image qui précède le changement d'écran), relevés à 4 i/s. Pas de validation humaine : la vidéo d'origine fait foi.",
+ "taille_video": [
+  1710,
+  1080
+ ],
+ "zooms_detail": [
+  {
+   "i": 0,
+   "entree": [
+    49.0,
+    49.4
+   ],
+   "sortie": [
+    51.2,
+    51.7
+   ],
+   "facteur": 2.0,
+   "point_fixe_px_video": [
+    644,
+    135
+   ],
+   "centre_fenetre": [
+    0.357,
+    0.021
+   ],
+   "pan": [],
+   "note": "menu de colonne « Total » (Sum over time) ; hold 49,4-51,2"
+  },
+  {
+   "i": 1,
+   "entree": [
+    81.4,
+    81.7
+   ],
+   "sortie": [
+    95.8,
+    96.1
+   ],
+   "facteur": 2.0,
+   "point_fixe_px_video": [
+    1594,
+    116
+   ],
+   "centre_fenetre": [
+    1.0,
+    -0.001
+   ],
+   "pan": [],
+   "note": "menu « New » ouvert, long maintien 81,7-95,8 (14 s) ; point fixe = coin haut-droit de la fenêtre"
+  },
+  {
+   "i": 2,
+   "entree": [
+    99.2,
+    99.6
+   ],
+   "sortie": [
+    102.3,
+    102.8
+   ],
+   "facteur": 2.0,
+   "point_fixe_px_video": [
+    116,
+    335
+   ],
+   "centre_fenetre": [
+    0.0,
+    0.258
+   ],
+   "pan": [],
+   "note": "sélecteur « Pick your starting data » (Sample Database > tables) ; point fixe sur le bord gauche de la fenêtre"
+  },
+  {
+   "i": 3,
+   "entree": [
+    153.15,
+    153.4
+   ],
+   "sortie": [
+    158.8,
+    159.3
+   ],
+   "facteur": 1.7,
+   "point_fixe_px_video": [
+    776,
+    801
+   ],
+   "centre_fenetre": [
+    0.447,
+    0.809
+   ],
+   "pan": [],
+   "note": "menu d'actions du Texas (Break out by -> Category -> Product -> Category) ; même point fixe pendant tout le maintien (pas de panoramique, vérifié SIFT à 154,75 / 156,5 / 158,0)"
+  },
+  {
+   "i": 4,
+   "entree": [
+    160.8,
+    161.1
+   ],
+   "sortie": [
+    167.5,
+    167.9
+   ],
+   "facteur": 1.332,
+   "point_fixe_px_video": [
+    1469,
+    963
+   ],
+   "centre_fenetre": [
+    0.915,
+    1.0
+   ],
+   "pan": [],
+   "note": "histogramme (Count by Product -> Category) ; facteur faible ×1,33 ; le bas de la fenêtre déborde (barre « Visualization » coupée)"
+  },
+  {
+   "i": 5,
+   "entree": [
+    201.85,
+    202.3
+   ],
+   "sortie": [
+    203.55,
+    204.0
+   ],
+   "facteur": 2.0,
+   "point_fixe_px_video": [
+    116,
+    138
+   ],
+   "centre_fenetre": [
+    0.0,
+    0.025
+   ],
+   "pan": [],
+   "note": "carte de dashboard « TX sales category » : barre d'icônes de carte + popover « Move to tab » ; point fixe = bord gauche"
+  },
+  {
+   "i": 6,
+   "entree": [
+    206.1,
+    206.3
+   ],
+   "sortie": [
+    209.7,
+    210.05
+   ],
+   "facteur": 1.597,
+   "point_fixe_px_video": [
+    1593,
+    116
+   ],
+   "centre_fenetre": [
+    0.999,
+    -0.001
+   ],
+   "pan": [],
+   "note": "filtre de dashboard « Add a filter » / Time / Relative Date ; point fixe coin haut-droit"
+  },
+  {
+   "i": 7,
+   "entree": [
+    250.5,
+    250.6
+   ],
+   "sortie": [
+    258.5,
+    258.85
+   ],
+   "facteur": 2.0,
+   "point_fixe_px_video": [
+    1107,
+    116
+   ],
+   "centre_fenetre": [
+    0.671,
+    -0.001
+   ],
+   "pan": [],
+   "note": "menu Sharing ouvert (Create a public link / Embedding is off) ; maintien 8 s"
+  }
+ ],
+ "zooms_note": "8 zooms réels (detecter_zooms.py n'en avait trouvé que 6 et prenait 2 zooms (99,5-102,7 et 202,2-203,9) pour des fondus : faux). Facteurs et points FIXES mesurés par SIFT (cv2, RANSAC, face cam masquée) entre une image au repos et une image zoomée stable : ×2,0 (5 fois, 2,000-2,002), ×1,70, ×1,332, ×1,597. Les points fixes tombent sur des BORDS de la fenêtre (x=116 gauche, y=116 haut, x=1593 droit) : la caméra grandit à partir d'un coin/bord de fenêtre. Entrées/sorties rapides (≈ 0,2-0,5 s, ease-out) ; bords de fenêtre relevés à 10 i/s. Pas de panoramique. Pendant un zoom la face cam passe de 339 à ≈ 240 px (×0,71) en restant ancrée au coin bas-droit de la fenêtre (1655,1025).",
+ "fenetre_ref_note": "Fenêtre Metabase SANS barre de navigateur, constante sur les 281 s : x 116..1593, y 117..963 (1478 x 846, rapport 1,747), coins arrondis ≈ 16 px, ombre diffuse ≈ 40 px vers le bas. Mesuré en pixels ≥ 247 (blancs) sur une ligne et une colonne hors zoom (images à 5, 40 s). Le haut de la fenêtre est directement la barre Metabase (hamburger, logo, recherche, « + New », engrenage) ; l'assistant d'installation a un logo Metabase centré. Aucun changement de fenêtre entre segments. Le détecteur donnait [89,110,1532,841] : faux (ombre incluse).",
+ "fenetre_ref_clips": {
+  "tout_le_film": [
+   116,
+   117,
+   1478,
+   846,
+   0.0,
+   281.0
+  ]
+ },
+ "fond": {
+  "nature": "dégradé bleu pâle très doux (≈ (224,233,246) dans les coins, plus clair vers la fenêtre), ombre portée de la fenêtre ≈ 40 px",
+  "couleur": "#E0E9F6"
+ },
+ "echelle": {
+  "px_cadre_par_px_css": 1.0,
+  "incertitude": "±0,03",
+  "mesures": [
+   "interligne du tableau Orders : 36 px de cadre au repos (images à 46,5 s : lignes à y=285, 321, 357… = 36 px)",
+   "barre de navigation : 117 -> 165 = 48 px (bouton « + New » 71 x 36 px)",
+   "modale « Save new question » : 638 px de large (536..1174) ; champ Name 573 x 44 px",
+   "bouton « New » 71 px"
+  ],
+  "viewport_css_propose": {
+   "w": 1478,
+   "h": 846,
+   "dpr": 1.5,
+   "note": "= la fenêtre ; capture 2217 x 1269 (dpr 1,5) ou Xvfb 2400 x 1488 comme le projet de référence ; montage.fenetre_largeur=1478, fenetre_x=116, fenetre_haut=117, fond #E0E9F6 ; face cam non reproduite (rectangle 1316-1655 x 685-1025 caché)"
+  }
+ },
+ "segments": [
+  {
+   "t": [
+    0.0,
+    35.3
+   ],
+   "type": "assistant d'installation (plein cadre fenêtre)",
+   "note": "étape 1 langue 0-14,1 ; étape 2 formulaire pré-rempli 14,3-18 ; étape 3 usage 18,3-19,9 ; étape 4 « Add your data » 19,9-32,8 (aucune connexion) ; étape 5 usage 32,8-35,2 ; « You're all set up! » 35,3-37,2"
+  },
+  {
+   "t": [
+    37.2,
+    38.3
+   ],
+   "type": "transition (flash blanc 37,25, chargement)",
+   "note": "page blanche puis accueil qui charge ; pas de fondu au noir"
+  },
+  {
+   "t": [
+    38.3,
+    60.1
+   ],
+   "type": "accueil -> Browse data -> Orders -> courbe",
+   "note": "zoom A 49,0-51,7"
+  },
+  {
+   "t": [
+    60.1,
+    76.3
+   ],
+   "type": "modales d'enregistrement (Save, New collection, Saved! Add to a dashboard?)",
+   "note": "fond assombri (voile gris ≈ 50 %)"
+  },
+  {
+   "t": [
+    76.3,
+    96.0
+   ],
+   "type": "menu New zoomé (zoom B 81,4-96,1)",
+   "note": "voix sur le SQL, 14 s d'écran quasi fixe"
+  },
+  {
+   "t": [
+    96.0,
+    124.2
+   ],
+   "type": "éditeur de requête (Data, Join, Filter, Summarize)",
+   "note": "zoom C 99,2-102,8"
+  },
+  {
+   "t": [
+    124.2,
+    146.6
+   ],
+   "type": "carte USA + enregistrement",
+   "note": ""
+  },
+  {
+   "t": [
+    146.6,
+    168.4
+   ],
+   "type": "drill-down Texas -> histogramme",
+   "note": "zoom D 153,15-159,3 ; zoom E 160,8-167,9"
+  },
+  {
+   "t": [
+    168.4,
+    188.4
+   ],
+   "type": "enregistrement + création du dashboard",
+   "note": ""
+  },
+  {
+   "t": [
+    188.4,
+    216.3
+   ],
+   "type": "dashboard en mode édition (cartes, onglets, filtre)",
+   "note": "zoom F 201,85-204 ; zoom G 206,1-210,05"
+  },
+  {
+   "t": [
+    216.3,
+    250.4
+   ],
+   "type": "dashboard en lecture : filtre This Year, partage",
+   "note": ""
+  },
+  {
+   "t": [
+    250.4,
+    258.9
+   ],
+   "type": "menu Sharing zoomé (zoom H)",
+   "note": ""
+  },
+  {
+   "t": [
+    258.9,
+    281.0
+   ],
+   "type": "plan fixe final",
+   "note": "dashboard + volet subscription ouvert ; voix 260,2-279,7 ; pas de carte de fin, pas de logo, pas de fondu"
+  }
+ ],
+ "face_cam": {
+  "forme": "carré à très grands coins arrondis (superellipse ≈ rayon 70 px), bords nets, pas de contour ni d'ombre visibles",
+  "cadre_repos": [
+   1316,
+   685,
+   1655,
+   1025
+  ],
+  "taille_repos_px": [
+   339,
+   340
+  ],
+  "centre_repos": [
+   1486,
+   855
+  ],
+  "taille_zoom_px": 240,
+  "ancrage": "coin bas-droit (1655,1025) conservé pendant les zooms ; la taille passe de 339 à ≈ 240 (×0,71) à l'entrée de chaque zoom, retour à 339 à la sortie",
+  "cache": "coin bas-droit de la fenêtre : fin des modales courtes (boutons Cancel/Save visibles juste à gauche), bas du volet latéral (« Cancel » du volet subscription partiellement visible à ≈ (1580,1010)), cartes de l'accueil et bas des tableaux",
+  "visible": "0 -> 281 s sans interruption ; la présentatrice (Jess, cheveux roux, casque) parle, jamais plein cadre",
+  "a_ne_pas_reproduire": true
+ },
+ "objets": {
+  "utilisateur": {
+   "prenom": "Johnny",
+   "nom": "Appleseed",
+   "email": "jess+demo@metabase.com",
+   "entreprise": "Acme Demo",
+   "mot_de_passe": "15 points masqués (champ Create a password et Confirm your password)",
+   "message_accueil": "« How's it going, Johnny ? »",
+   "assistant": "« Hi, Johnny. Nice to meet you! », « I'll do self-service analytics for my own company », « I'll add my data later », « Thanks for helping us improve »",
+   "newsletter": "jess+demo@metabase.com dans l'écran « You're all set up! »"
+  },
+  "assistant_installation": {
+   "langue": "English (sélectionnée dans la liste, 11 langues visibles : Chinese (Hong Kong SAR China), Chinese (Taiwan), Czech, Dutch, English, Finnish, French, German, …)",
+   "etape_3": "4 radios : Self-service analytics for my own company (coché), Embedding analytics into my application, A bit of both, Not sure yet",
+   "etape_4": "Add your data : tuiles MySQL, PostgreSQL, SQL Server, Amazon Redshift, BigQuery, Snowflake ; « Show more options », « I'll add my data later », « Need help connecting to your data? »",
+   "etape_5": "Usage data preferences : toggle « Allow Metabase to anonymously collect usage events » activé ; 3 puces ; « Finish »; liens « our getting started guide » en pied"
+  },
+  "collections": [
+   "Our analytics (racine)",
+   "Your personal collection",
+   "Acme store (créée à 67-72 s, sous Our analytics)"
+  ],
+  "questions": [
+   {
+    "nom": "Order value over time",
+    "source": "Sample Database / Orders",
+    "resume": "Sum of Total by Created At: Month",
+    "viz": "courbe verte avec points",
+    "axe_y": "Sum of Total 0-50 000 (pas de 5 000)",
+    "axe_x": "Created At (January 2023, January 2024, January 2025)",
+    "allure": "croissance régulière puis plateau 45 000-52 000 en 2025, dernier mois partiel ≈ 30 000",
+    "collection": "Acme store",
+    "nom_propose_remplace": "Orders, Sum of Total, Grouped by Created At: Month"
+   },
+   {
+    "nom": "Orders by state",
+    "source": "Orders + People (jointure User ID = ID)",
+    "filtre": "Total is greater than 100",
+    "resume": "Count by People - User → State",
+    "viz": "carte choroplèthe des États-Unis",
+    "legende": "1 - 49, 65 - 120, 124 - 175, 193 - 275, 393 +",
+    "point_cle": "Texas = 393 (infobulle « People - User → State: Texas / Count: 393 »)",
+    "collection": "Acme store",
+    "nom_propose_remplace": "Count, Grouped by People - User → State, Filtered by Total is greater than 100"
+   },
+   {
+    "nom": "TX sales category",
+    "source": "Orders + People",
+    "filtres": "Total is greater than 100 ; People - User → State is TX",
+    "resume": "Count by Product → Category",
+    "viz": "histogramme (4 barres) : Doohickey, Gadget, Gizmo, Widget ; axe Y Count 0-110, valeurs approchées ≈ 68, 87, 105, 103 ; Gizmo la plus haute puis Widget",
+    "collection": "Acme store",
+    "nom_propose_remplace": "Category, Filtered by Total is greater than 100 and People - User → State is TX"
+   }
+  ],
+  "dashboard": {
+   "nom": "Our stats",
+   "collection": "Acme store",
+   "onglets": [
+    "Tab 1",
+    "Tab 2"
+   ],
+   "tab_1": "Order value over time (courbe, grande), Orders by state (carte)",
+   "tab_2": "TX sales category (déplacée par « Move to tab »)",
+   "filtre": {
+    "type": "Time > Relative Date",
+    "label": "Relative Date",
+    "connecte_a": "Order Created At sur les 2 cartes de Tab 1 (auto-connecté ; toast « This filter has been auto-connected with questions with the same field. »)",
+    "valeur_demo": "This Year",
+    "legende_carte_apres_filtre": "2 - 26, 30 - 52, 57 - 71, 77 - 104, 159 +",
+    "courbe_apres_filtre": "2025 : de ≈ 35 000 à ≈ 45 000, axe X January 2025, April 2025, July 2025, October 2025"
+   }
+  },
+  "navigation": {
+   "browse_data": "tuile Sample Database ; tables Accounts, Analytic Events, Feedback, Invoices, Orders, People, Products, Reviews",
+   "table_orders": "ID, User ID, Product ID, Subtotal, Tax, Total, Discount ($), Created At, Quantity ; dates février 2025 .. avril 2026 (relatives à la date de la prise)"
+  },
+  "sidebar_accueil": "Home, Browse data, « + Add your own data » (bouton bleu), COLLECTIONS : Our analytics, Your personal collection"
+ },
+ "motion_design": {
+  "incrustations": [
+   {
+    "type": "animation de téléchargement du navigateur (post-prod ou OS)",
+    "de": 240.5,
+    "a": 243.0,
+    "note": "cercle noir ≈ 20 px avec flèche blanche descendante qui glisse de (1330,40)? vers bas-gauche à 240,5-240,75, puis petite pastille noire arrondie avec icône blanche à (≈ 60,1000) jusqu'à 243 s ; correspond à « Export tab as PDF » : à recréer en petit overlay ou à omettre"
+   },
+   {
+    "type": "barre d'état du navigateur (lien survolé)",
+    "de": 42.7,
+    "a": 43.5,
+    "note": "rectangle gris foncé bas-gauche « acme-xxx-96.hosted.staging.m…o/databases/1-sample-database » : NE PAS recréer"
+   }
+  ],
+  "titres": "aucun titre, aucun sous-titre, aucune carte de section, aucune carte de fin, aucun logo hors interface Metabase",
+  "schemas": "aucun schéma ni flèche ni ellipse",
+  "pastilles_de_touches": "aucune (le copier-coller de l'assistant n'est pas montré ; pas de ⌘V)",
+  "bulle_face_cam": "voir face_cam ; fond = vidéo de la présentatrice, aucune animation de bordure",
+  "curseur": "curseur macOS (flèche noire contour blanc pour les déplacements, main pointeur sur les éléments cliquables, I-beam sur les champs de texte), avec flou de mouvement et traînée (« Screen Studio ») ; effet de pression visible comme un petit rond/cercle sur le curseur main (ex. 73,0-73,75 sur Save) ; taille ≈ 30 px",
+  "zoom_camera": "8 zooms « Screen Studio » rapides (voir zooms_detail)",
+  "voile_modales": "gris translucide ≈ 50 % sur la fenêtre pendant les modales (c'est le voile Metabase : normal)",
+  "fond": "dégradé bleu pâle (voir fond) + ombre portée de la fenêtre"
+ },
+ "_remarques": [
+  "VERSION : l'original date d'un Metabase ≈ 0.52-0.53 (écran de chargement « Doing science… », fenêtre « Saved! Add this to a dashboard? » avec Yes please! / Not now, volet « Create a dashboard subscription » avec « Send it to Slack », menu Sharing « Create a public link / Embedding is off », « Export tab as PDF » dans le menu « … », titre « Sum of Total by Created At: Month »). En 0.65 attendre : assistant d'installation modifié (pas de pré-remplissage garanti), modale Save new question légèrement différente (sélecteur d'emplacement « Où souhaitez-vous enregistrer ceci ? », « Éléments récents »), plus de fenêtre « Saved! Add this to a dashboard? » (remplacée par un toast / modale « Ajouter au tableau de bord ») ; « Browse data » = « Parcourir les données » ; sélecteur de données « Choisissez vos données de départ » ; création de dashboard depuis la modale de sauvegarde différente ; popover du Texas (drill) et sous-menus « Break out by… » = « Répartir par… » ; filtre « What do you want to filter? » identique ; « Relative Date » = « Date relative » ; auto-connexion du filtre avec toast ; barre d'outils du dashboard différente (info, partage unifié « Partager » avec abonnement + lien public + intégration + export PDF dans un même menu) ; l'icône « Subscriptions » et « Sharing » peuvent être fusionnées en 0.65 ; « Export tab as PDF » peut être dans le menu « … » ou dans « Partager ».",
+  "L'assistant d'installation est PRÉ-REMPLI (Johnny Appleseed, jess+demo@metabase.com, Acme Demo, mots de passe) : aucune saisie à filmer, seulement Next, Next, Next, « I'll add my data later », Finish, « Take me to Metabase ». En 0.65 l'étape « Add your data » se nomme autrement et le lien « I'll add my data later » = « Je rajouterai mes données plus tard » ; il y a une étape supplémentaire de langue/utilisation possible.",
+  "Voix à signaler : phrase 21 « 3,393 plus » = « 393 plus » (légende) ; phrase 36 « export to PDF… embed » : si 0.65 n'a plus « Export tab as PDF » dans le menu « … », montrer l'export au bon endroit ; phrase 39 « 14 day free trial » (à SUPPRIMER) ; phrase 0 « Jess from Metabase » (présentatrice, nom à conserver ou neutraliser) ; phrase 15 (SQL editor : autocomplete, formatting, data reference) ne correspond à aucune action (plan fixe zoomé sur le menu New 81,7-95,8) : ne rien montrer d'autre que le menu ouvert.",
+  "Aucune phrase ne parle d'abonnement/description/pouce/tutoriel : phrase 36 évoque « subscription » (export PDF, abonnement e-mail/Slack, lien public, embed) mais c'est une vraie démonstration d'interface (volet subscription visible) : à garder. Phrase 39 (14 jours d'essai) = promo à supprimer.",
+  "Données : la base d'exemple de 0.65 donne des dates différentes (Created At) ; la courbe 2023-2025 et le Texas ≈ 393 devront être revus à l'écran FR (légende de carte Total > 100 par État peut varier). Le filtre « This Year » donnait des légendes 2-26 … 159+ : en 2026 attendre « Cette année » avec des plages différentes.",
+  "Face cam masque le coin bas-droit (1316-1655 x 685-1025) : rien d'essentiel caché sauf le bas du volet « Create a dashboard subscription » (Cancel) et les boutons des modales courtes.",
+  "Le défilement de page à 15,1-16,2 (formulaire) et 21,8-22,2 (étape Add your data) est automatique (accordéon de l'assistant), pas un geste du curseur.",
+  "Phrases 7-8 sont dites pendant que le curseur navigue (Browse data -> Orders) ; la voix de 15 (SQL) tombe pendant 14 s d'inaction.",
+  "Instants de clic relevés sur images à 4 i/s (±0,25 s) et recoupés par détection de changements d'écran à 10 i/s ; t_clic = dernière image avant le changement d'écran.",
+  "Positions position_cadre_px approximatives (cadre 1710x1080) ; plusieurs positions en zoom sont données dans le cadre zoomé (note) : viser des éléments (locators), pas ces coordonnées."
+ ],
+ "transcription_notes": "Whisper small.en : 107 répliques ; erreurs : « 3,393 plus » (= 393 plus)."
+}

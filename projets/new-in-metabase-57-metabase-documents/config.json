@@ -1,0 +1,102 @@
+{
+ "titre": "New in Metabase 57: Metabase documents",
+ "source": "videos_en/075_Hors_glossaire_New_in_Metabase_57_Metabase_documents.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "fenêtre de l'original [154,124,1612,831] sans chrome de navigateur, interface à l'échelle 1:1 (barre du haut 46 px, champ de recherche 256 px) -> viewport 1612×831 CSS, dpr 2400/1612",
+ "viewport": {
+  "w": 1612,
+  "h": 831
+ },
+ "dpr": 1.48883,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Laurent"
+ },
+ "montage": {
+  "duree": 102.6,
+  "fond": "#519CE2",
+  "fenetre_largeur": 1612,
+  "fenetre_haut": 124,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, cx CSS, cy CSS, facteur] ; instants et facteur ×1,684 de l'original (SIFT, storyboard.zooms_detail). Zoom 1 : point fixe (615,640) CSS (bas de la fenêtre au bas du cadre, sans bande de fond), qui cadre le menu « / » de la 0.65 (ouvert vers le bas, ligne « / » vers y = 300) comme l'original cadre le sien ; zoom 2 : point fixe de l'original (1723,239) px -> (1569,115) CSS sur le panneau des commentaires, sans sortie (recouvert par la carte de fin)",
+  "zooms": [
+   [
+    41.2,
+    42.2,
+    49.55,
+    50.6,
+    615,
+    640,
+    1.684
+   ],
+   [
+    81.8,
+    82.9,
+    104,
+    105,
+    1569,
+    115,
+    1.684
+   ]
+  ],
+  "zoom_courbe": "sortie",
+  "zoom_auto_marge": 0,
+  "cartes": [
+   {
+    "image": "cartes/voile.png",
+    "debut": 42.7,
+    "fin": 45.35,
+    "fondu": 0.3,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 93.35,
+    "fin": 94.4,
+    "fondu": 0,
+    "fondu_entree": 0.75,
+    "revelation": "haut_bas",
+    "bord": 90
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 93.6,
+    "fin": 102.6,
+    "fondu": 0,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 94.0,
+    "fin": 102.6,
+    "fondu": 0,
+    "fondu_entree": 0.7
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 94.1,
+    "fin": 102.6,
+    "fondu": 0,
+    "fondu_entree": 0.7
+   }
+  ],
+  "_cartes": "cartes.py : voile noir 50 % de l'original (42,2-45,65) avec découpe arrondie sur « Graphique » (boîte relevée par scenes.js, cartes_ref.json) ; carte de fin de l'original en français (voile clair qui descend 92,6-93,35, paysage, emplacements, titre), sans « Subscribe », vignette = document FR filmé. composer.py : « debut » = FIN du fondu d'entrée",
+  "fondu_fin": [
+   103.5,
+   104
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
