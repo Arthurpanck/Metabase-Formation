@@ -29,7 +29,7 @@
    61,
    62
   ],
-  "_zooms": "instants, facteur ×1,481 et points fixes de l'original (storyboard.zooms_detail, SIFT), px du cadre -> CSS ((x-155)/1,0599, (y-123)/1,0599) ; point fixe d'un plateau = t/(1-s) ; panoramiques de l'original",
+  "_zooms": "instants, facteur ×1,481 et points fixes de l'original (storyboard.zooms_detail, SIFT), px du cadre -> CSS ((x-155)/1,0599, (y-123)/1,0599) ; point fixe d'un plateau = t/(1-s) ; panoramiques de l'original ; Z1 : plateau remonté (y 252,7 → 135) et passage sur « Terminé » descendu (531 → 600) après QA (2ᵉ ligne d'onglets et volet plus haut en 0.65)",
   "zooms": [
    [
     11.83,
@@ -43,21 +43,21 @@
      "pan": [
       [
        12.57,
-       13.8,
+       13.25,
        55.8,
-       252.7
+       135.0
       ],
       [
        15.63,
        16.0,
        55.8,
-       531.3
+       600.0
       ],
       [
        16.2,
        16.4,
        61.7,
-       235.1
+       135.0
       ],
       [
        16.4,

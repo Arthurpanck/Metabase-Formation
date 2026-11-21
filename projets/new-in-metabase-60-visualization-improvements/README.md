@@ -11,6 +11,7 @@ thème clair, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §62.
 | `cartes.py`, `cartes_fr.json`, `cartes/` | carte titre FR à la place de la face cam (3 nouveautés qui apparaissent l'une après l'autre) ; carte de fin de l'original refaite en français (voile clair qui descend, paysage, disque au logo, vignette = capture réelle de l'écran FR, « Merci de votre attention ! », sans « Subscribe ») |
 | `config.json` | viewport 1520×786 CSS à dpr 1,5789 (échelle 1,0599 mesurée sur le volet de réglages : 424 px pour 400 px CSS), zooms de l'original (points fixes et panoramiques convertis en px CSS), cartes |
 | `script_fr.json` (12 répliques), `sous_titres_fr.json` (19) | texte FR écrit en voyant l'écran (0 bloquant) ; sans version, abonnement ni appel à commenter |
+| `recaler_voix.py` | après QA : la réplique 3 (« réglages, Affichage, Figer les colonnes et Figer les lignes ») est découpée à ses silences dans `voix_fr.wav` et chaque morceau posé à l'instant du clic (0 crédit) : `python3 recaler_voix.py voix_fr_brut.wav voix_fr.wav` |
 | `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée ; `.t0` = t0 de la capture **+ 0,2 s** (latence de peinture et de capture, mesurée) |
 
 Refaire une prise (Xvfb `:99 -screen 0 2400x1488x24`) :
@@ -33,4 +34,4 @@ python3 outils/montage/rendu_parallele.py --projet projets/new-in-metabase-60-vi
 (même réglage `graph.split_panels`) ; champs « Nombre de colonnes / lignes à figer » vides par défaut en 0.65 : 4 et 2 saisis
 (étape en plus) ; pas de « Started from Product » ; « Expected Invoice » affiché 1 au lieu de true (base d'exemple SQLite) ;
 trimestres 2025-2028 (base d'exemple décalée) ; popovers des séries fermés par Échap ; bouton « Le » au lieu de « On »
-dans « Afficher les points sur les lignes » (traduction 0.65).
+dans « Afficher les points sur les lignes » (traduction 0.65), corrigé à l'affichage en « Activé ».

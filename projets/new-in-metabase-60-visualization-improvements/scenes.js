@@ -24,6 +24,11 @@ module.exports = (M) => {
       const f = () => {
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         document.querySelectorAll('.mb-mantine-Tooltip-tooltip').forEach(e => { e.style.display = 'none'; });
+        // traduction 0.65.6.3 : « On » rendu « Le » dans « Afficher les points sur les lignes » (popover de série)
+        document.querySelectorAll('[role="dialog"] button').forEach(b => {
+          const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+          for (let n = w.nextNode(); n; n = w.nextNode()) if (n.nodeValue === 'Le') n.nodeValue = 'Activé';
+        });
       };
       f(); if (!window.__net) { window.__net = new MutationObserver(f); window.__net.observe(document.body, { childList: true, subtree: true }); }
     });

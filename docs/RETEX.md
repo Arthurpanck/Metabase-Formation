@@ -2631,3 +2631,61 @@ ElevenLabs : 53 répliques en une prise, aucune régénération, ≈ 4 910 carac
 
 ### Reste imparfait
 Pas de présentatrice (voulu) ; au début, le schéma n'occupe que la droite du cadre (la base de l'application apparaît à gauche à 217 s, comme dans l'original). Incrustations rendues en coupes vers la fenêtre complète zoomée (le schéma disparaît 4 à 6 s). Données décalées : requête SQL sur « 2027-01-01 », Doohickey 713 au lieu de 1 251, calendrier en 2026. Petits sélecteurs de données de la 0.65 au lieu des fenêtres « Pick your starting data / Pick data to join » (un clic de plus). Vignette : tableau de bord d'exemple « E-commerce Insights » (libellés traduits à l'affichage, sauf le titre, les onglets et la phrase d'introduction ; nombres au format anglais) au lieu de « Quarterly KPIs ». Flou de mouvement pendant les zooms (composer.py). Curseur absent pendant le passage de 84-92 s (présent dans l'original vers 88 s). Rendu à 30 i/s.
+
+## 62. « New in Metabase 60: Visualization improvements » (077, 1 min) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout avec des sous-agents. Livrée : `videos_fr/Améliorations des visualisations - FR (doublage Clémence).mp4`, 60,0 s (= original), 1080p, 30 i/s, -16,2 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair).
+
+**Choix de la vidéo.** Quatre sessions « Vidéo suivante Clémence » ont été lancées à 08:30 avec la même consigne (`list_sessions`). D'après §56-§61 et PIÈGES v50/v54, la 077 était la seule vidéo restante faisable en édition libre (057, 058, 060, 063, 064, 066 : Pro ou IA). Réservation poussée sur `main` à 08:32 (`projets/<slug>/RESERVATION`, retirée à la livraison), puis message aux trois sœurs. Deux ont confirmé qu'elles laissaient la 077 et demandaient à l'utilisateur quoi faire ensuite. Une sœur a ensuite réservé la 057.
+
+**Consignes particulières respectées.**
+- La voix ne parle ni de version (« the smallest features we shipped in version 60 » → « De petites améliorations, peut-être, mais écoutez bien ! » ; « try them now with Metabase version 60 » → « Essayez-les dès maintenant dans Metabase ! »), ni d'abonnement, ni de pouce, ni de description.
+- Motion design de l'original refait en français : la **carte de fin** (voile clair qui descend, paysage au trait, disque et vignette ; logo de points et capture réelle de l'écran FR dans les emplacements vides de l'original), sans « Subscribe » ni sa flèche manuscrite.
+- La face cam plein cadre du début (0-4,83) devient une **carte titre animée** « Améliorations des visualisations » dans le style des cartes de la série (fond bleu de la démo, logo de points, paysage) : les trois nouveautés montrées apparaissent l'une après l'autre ; fondu enchaîné vers la démo à 4,8-5,0 comme l'original. Pas de bulle face cam.
+
+**Adaptations à la 0.65.6.3.**
+- « Split series into panels » n'existe plus sous ce nom : c'est le même réglage `graph.split_panels`, intitulé « Stack series » / **« Empiler les séries »** (trouvé dans le bundle JS de l'image, rendu vérifié : un panneau et un axe Y par série, axe X commun). La voix cite le libellé de l'écran.
+- « Figer les colonnes / lignes » : champs vides par défaut (l'original affiche 4 et 2) et rien n'est figé tant qu'ils le sont : 4 puis 2 sont saisis pendant le passage du curseur de l'original sur ces champs.
+- Popover de série (« … » du volet « Données ») : identique (« Type d’affichage » ligne / aires / barres) ; « On » y est traduit « Le » par Metabase, corrigé à l'affichage en « Activé ».
+- Les deux questions de l'original sont ad hoc : ouvertes par URL (`/question#…`), aucun objet à créer ; seul le format de date est passé au français.
+
+**Temps par phase (horloge murale, session démarrée à 08:31).**
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, état de `main`, `list_sessions`, réservation de 077 poussée, messages aux 3 sœurs, vidéo par Git LFS | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Analyse : planches, transcription, zooms par SIFT (`detecter_zooms` : 0), 35 actions (clics à 60 i/s), fenêtre mesurée sur le blanc, motion design, écrans de départ | **Analyse** (Sonnet 5.5, `medium`) | 16 min 30 (989 s) | 0:19 |
+| En parallèle : `installer.sh`, image Metabase (quota du miroir dépassé : nouvel essai), 0.65.6.3 FR, glossaire, sondes Playwright (réglages du tableau, « Empiler les séries » = `graph.split_panels`), `preparer_donnees.py`, instantané, `cartes.py` (carte titre + fin) | principal | ≈ 16 min | — |
+| Config (viewport 1520×786 mesuré sur le volet de réglages, 3 zooms convertis), `scenes.js`, 3 tests à vide (`--debug --explore`, saisie 4/2 ajoutée), `contexte_ecran.py` | principal | 7 min | 0:26 |
+| Traduction voyante : 12 répliques, 19 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 45 (103 s) | 0:28 |
+| En parallèle : prise 1, rendu d'essai avec la voix anglaise | principal | 4 min | — |
+| Voix : test sur la réplique 1, 11 autres, assemblage (décalage max 0,06 s), transcription, -16,2 LUFS | **Voix** (Haiku 5.5, `low`) | 1 min (61 s) | 0:29 |
+| Prises 2 à 4 et rendus d'essai 2 à 5 : défilement vertical absent de la prise (hauteur de ligne mal mesurée, `scrollTo` instantané), ancres « peintes », interrupteurs et onglets attendus dans leur état réel, `--t0` + 0,2 s mesuré | principal | 18 min | **0:47 (première version livrable)** |
+| Contrôle qualité : paires d'images à 5 i/s autour de 16 clics, bords des zooms, transcription, LUFS | **QA** (Opus 5.5, `high`) | 6 min (362 s) | 0:53 |
+| Corrections QA : réplique 3 découpée à ses silences et recalée sur les clics (`recaler_voix.py`, 0 crédit), cadrage du zoom 1, « Le » → « Activé », prise 5, rendu final (122 s), contrôle par paires d'images | principal | 6 min | 0:59 |
+| Livraison : README du projet et de `videos_fr`, RETEX, PIÈGES v56, fusion de `main`, commit, push | principal | ≈ 4 min | **≈ 1 h 03** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent de scénario par scène (vidéo d'une minute, scénario écrit par le principal).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Analyse 272 k ; Traducteur 109 k ; Voix 87 k ; QA 166 k.
+ElevenLabs : 12 répliques en une prise, aucune régénération, 707 caractères envoyés (≈ 707 crédits).
+
+### Ce qui a marché
+- **Vérifier dans le code avant de déclarer une fonction disparue** : « Split series into panels » absent du glossaire et de l'écran, mais `graph.split_panels` présent dans le bundle, sous un autre titre.
+- **Corriger au montage plutôt que refilmer** : latence de capture par `--t0` (+0,2 s), voix recalée en découpant le clip payé. Une seule prise de plus, pour une correction d'affichage.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v56 »)
+1. Défilement vertical absent de la prise réelle seulement : hauteur de ligne mesurée à 1 px (arrondis des positions à dpr 1,58), et conteneur qui défile en douceur en mode fenêtré.
+2. Interrupteurs du tableau basculés ~0,9 s après le clic (nouveau rendu de 2 000 lignes) : ancre sur l'état `checked` peint.
+3. Panneaux d'onglets inactifs présents dans le DOM : attendre l'onglet `selected`.
+4. `rendu_parallele.py --t0` attend un **fichier**, pas un nombre.
+
+### Reste imparfait
+Pas de face cam (voulue). Défilement vertical du tableau gelé ≈ 0,5 s plus tard et plus long que l'original (17,4-19,2), flou du dézoom de 16,5 s un peu plus long (rendu des 2 000 lignes). « Doohickey » prononcé à peu près « dou-ki ». Curseur plus petit que celui de l'original. « Expected Invoice » vaut 1 au lieu de true (base d'exemple SQLite). Rendu à 30 i/s.
