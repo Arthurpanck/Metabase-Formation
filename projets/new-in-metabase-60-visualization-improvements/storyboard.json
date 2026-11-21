@@ -1,0 +1,1243 @@
+{
+ "source": "videos_en/077_Hors_glossaire_New_in_Metabase_60_Visualization_improvements.mp4",
+ "duree": 60.0,
+ "phrases": [
+  {
+   "t": 0.6,
+   "fin": 4.56,
+   "texte_en": "Probably, these are the smallest features we shipped in version 60, but hear me out.",
+   "texte_en_corrige": "Probably, these are the smallest features we shipped in version 60, but hear me out.",
+   "plan": "face cam plein cadre",
+   "actions": []
+  },
+  {
+   "t": 4.9,
+   "fin": 7.94,
+   "texte_en": "Now in a table view, you can freeze rows and columns.",
+   "texte_en_corrige": "Now in a table view, you can freeze rows and columns.",
+   "actions": [
+    "A01"
+   ],
+   "plan": "tableau Invoices+Products au repos"
+  },
+  {
+   "t": 8.36,
+   "fin": 15.9,
+   "texte_en": "So if you have a big white table like this one, you can go to a setting, display and then freeze columns and freeze rows.",
+   "texte_en_corrige": "So if you have a big wide table like this one, you can go to a setting, display and then freeze columns and freeze rows.",
+   "actions": [
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11"
+   ],
+   "sync": "« go to a setting » 11,52-12,2 = clic sur l'engrenage à 11,83 ; « display » 13,12 = clic onglet Display à 13,08 ; « freeze columns » 13,90-14,6 = clic toggle à 14,2 ; « freeze rows » 15,10-15,6 = clic toggle à 15,5"
+  },
+  {
+   "t": 16.6,
+   "fin": 22.06,
+   "texte_en": "And now you can see, you can compare records against each other and it's way easier to navigate.",
+   "texte_en_corrige": "And now you can see, you can compare records against each other and it's way easier to navigate.",
+   "actions": [
+    "A12",
+    "A13"
+   ]
+  },
+  {
+   "t": 22.66,
+   "fin": 31.06,
+   "texte_en": "Also another one, if you have a multiple series in a single chart, as you can see here, everything gets crammed into this one view, you can split these into panels.",
+   "texte_en_corrige": "Also another one, if you have multiple series in a single chart, as you can see here, everything gets crammed into this one view, you can split these into panels.",
+   "actions": [
+    "A14",
+    "A15"
+   ]
+  },
+  {
+   "t": 31.68,
+   "fin": 35.4,
+   "texte_en": "So go to setting, display and now split series into panels.",
+   "texte_en_corrige": "So go to settings, Display and now Split series into panels.",
+   "actions": [
+    "A16",
+    "A17",
+    "A18",
+    "A19",
+    "A20",
+    "A21"
+   ],
+   "sync": "« go to setting » 31,68-32,3 = clic engrenage 31,93 ; « display » 32,68 = clic Display 33,1 ; « split series into panels » 33,76-35,4 = clic toggle 35,05 (graphique éclaté à 35,08)"
+  },
+  {
+   "t": 35.94,
+   "fin": 41.54,
+   "texte_en": "Now each one gets its own space, its own Y axis, while all sharing the same X axis.",
+   "texte_en_corrige": "Now each one gets its own space, its own Y axis, while all sharing the same X axis.",
+   "actions": [
+    "A22",
+    "A23"
+   ]
+  },
+  {
+   "t": 41.92,
+   "fin": 44.08,
+   "texte_en": "And that's really great when you have a different scale.",
+   "texte_en_corrige": "And that's really great when you have a different scale.",
+   "actions": [
+    "A24"
+   ]
+  },
+  {
+   "t": 44.58,
+   "fin": 47.54,
+   "texte_en": "Also have the option to change the visualization of each one.",
+   "texte_en_corrige": "Also have the option to change the visualization of each one.",
+   "actions": [
+    "A25",
+    "A26"
+   ]
+  },
+  {
+   "t": 47.66,
+   "fin": 53.64,
+   "texte_en": "Like for example, dohike will make it as a bar chart and gesma will make it as an area chart.",
+   "texte_en_corrige": "Like for example, Doohickey will make it a bar chart and Gizmo will make it an area chart.",
+   "actions": [
+    "A27",
+    "A28",
+    "A29",
+    "A30",
+    "A31",
+    "A32",
+    "A33",
+    "A34"
+   ],
+   "sync": "« Doohickey » 48,42 ≈ ouverture popover 47,7 puis clic Bar 49,1 (« bar chart » dit à 49,96-50,68, soit ≈ 0,9 s APRÈS le clic) ; « Gizmo » 51,46 ≈ ouverture popover 51,1 puis clic Area 51,97 (« area chart » dit à 53,04-53,64)"
+  },
+  {
+   "t": 53.64,
+   "fin": 56.58,
+   "texte_en": "You can try them now with meta base version 60.",
+   "texte_en_corrige": "You can try them now with Metabase version 60.",
+   "actions": [
+    "A35"
+   ],
+   "note": "dite pendant le balayage et le début de la carte de fin (démo jusqu'à 54,6)"
+  }
+ ],
+ "zooms": [
+  [
+   11.83,
+   12.9,
+   16.45,
+   17.4,
+   1.481
+  ],
+  [
+   32.35,
+   33.4,
+   37.25,
+   38.3,
+   1.481
+  ],
+  [
+   45.15,
+   46.3,
+   52.3,
+   53.4,
+   1.481
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.037,
+   0.323
+  ],
+  [
+   0.08,
+   0.425
+  ],
+  [
+   0.037,
+   0.123
+  ]
+ ],
+ "fondus": [
+  [
+   4.8,
+   5.0
+  ],
+  [
+   54.6,
+   55.1
+  ]
+ ],
+ "fenetre_ref": [
+  155,
+  123,
+  1610,
+  831
+ ],
+ "changements_ecran": [
+  4.83,
+  23.25,
+  31.93,
+  35.083,
+  54.6
+ ],
+ "actions": [
+  {
+   "id": "A01",
+   "t": 0.0,
+   "type": "attente",
+   "cible": "curseur flèche fixe à ≈ (920,615) sur la colonne « Date Received » (ligne 8-9), il ne bouge presque pas de 5,0 à ≈9,3 (la cellule 8 « October 29, 2020 » est surlignée en survol)",
+   "ecran": "tableau « Invoices + Products » (ad hoc), repos",
+   "pos_repos_px": [
+    920,
+    615
+   ],
+   "pos_fenetre_uv": [
+    0.475,
+    0.592
+   ],
+   "note": "curseur présent dès la 1re image de démo (5,0) ; la cellule survolée est surlignée en bleu clair",
+   "phrase": 1
+  },
+  {
+   "id": "A02",
+   "t": 9.2,
+   "type": "defilement",
+   "cible": "défilement vertical rapide vers le bas du tableau (molette/trackpad) : 1re ligne visible passe de ID 1 à ID 28 ; changements d'image 9,17 → 9,57",
+   "ecran": "tableau « Invoices + Products » (ad hoc)",
+   "note": "curseur toujours ≈ (920,615) ; durée ≈ 0,35 s puis stabilisation",
+   "phrase": 2
+  },
+  {
+   "id": "A03",
+   "t": 10.0,
+   "type": "defilement",
+   "cible": "défilement horizontal vers la droite : les colonnes ID/Account ID/Payment/Expected Invoice/Plan sortent à gauche, la 1re colonne visible devient « Date Received » (tronquée « ovember 30, 2020 ») ; barre de défilement horizontale visible en bas 10,5-11,6 ; changements 10,03 → 10,8, fin ≈ 11,75",
+   "ecran": "tableau « Invoices + Products » (ad hoc)",
+   "note": "curseur ≈ (700-920, 620-780), il dérive en bas à gauche ; barre de défilement horizontale visible en bas",
+   "phrase": 2
+  },
+  {
+   "id": "A04",
+   "t": 11.5,
+   "type": "clic",
+   "cible": "curseur flèche (flou de mouvement) file vers le bas-gauche jusqu'au bouton « Visualization » + engrenage ⚙ (en bas à gauche de la fenêtre) ; arrivée ≈ 11,78, clic ≈ 11,83 (début du zoom Z1 et du panneau de réglages)",
+   "ecran": "table, panneau fermé",
+   "t_clic": 11.83,
+   "pos_repos_px": [
+    312,
+    929
+   ],
+   "pos_fenetre_uv": [
+    0.098,
+    0.97
+   ],
+   "note": "le curseur devient main (index levé) sur l'engrenage",
+   "phrase": 2
+  },
+  {
+   "id": "A05",
+   "t": 12.0,
+   "type": "attente",
+   "cible": "le panneau de réglages s'ouvre à gauche (onglets « Columns | Display | Conditional Formatting », liste « Add or remove columns » : ID, Account ID, Payment, Expected Invoice, Plan, Date Received, Products → ID, → Ean, → Title, → Category… avec poignées, icônes de type et œil) et se décale ; bouton bleu « Done » en bas ; le curseur monte à travers la liste",
+   "ecran": "panneau Columns",
+   "note": "le zoom passe de 1,0 à 1,48 pendant ce temps",
+   "phrase": 2
+  },
+  {
+   "id": "A06",
+   "t": 12.95,
+   "type": "clic",
+   "cible": "onglet « Display » (2e onglet du panneau, au repos : (296,273)) ; arrivée de la main 12,95, bascule du contenu à ≈ 13,08",
+   "ecran": "panneau des réglages du tableau",
+   "t_clic": 13.08,
+   "pos_repos_px": [
+    296,
+    273
+   ],
+   "pos_fenetre_uv": [
+    0.088,
+    0.181
+   ],
+   "note": "le contenu devient « Show row index / Freeze columns / Freeze rows » (3 interrupteurs désactivés)",
+   "phrase": 2
+  },
+  {
+   "id": "A07",
+   "t": 13.5,
+   "type": "survol",
+   "cible": "le curseur (flèche puis main) descend vers les interrupteurs ; arrive à 14,05 à gauche de « Freeze columns »",
+   "ecran": "Display",
+   "phrase": 2
+  },
+  {
+   "id": "A08",
+   "t": 14.05,
+   "type": "clic",
+   "cible": "interrupteur « Freeze columns » (au repos (524,386)) ; clic ≈ 14,2 : il devient bleu, un champ « Number of columns to freeze » = 4 apparaît ; le tableau se redessine à 14,47 (colonnes ID, Account ID, Payment, Expected Invoice figées ; ombre verticale à droite de la 4e colonne)",
+   "ecran": "Display",
+   "t_clic": 14.2,
+   "pos_repos_px": [
+    524,
+    386
+   ],
+   "pos_fenetre_uv": [
+    0.229,
+    0.316
+   ],
+   "note": "valeur 4 par défaut, aucune saisie",
+   "phrase": 2
+  },
+  {
+   "id": "A09",
+   "t": 14.5,
+   "type": "survol",
+   "cible": "le curseur (flèche) passe près du champ « Number of columns to freeze » (poignées haut/bas à droite) sans cliquer, 14,5-15,0 ; puis redevient main",
+   "ecran": null,
+   "phrase": 2
+  },
+  {
+   "id": "A10",
+   "t": 15.25,
+   "type": "clic",
+   "cible": "interrupteur « Freeze rows » (qui est descendu sous le champ ; au repos ≈ (524,523)) ; clic ≈ 15,5 : bleu, champ « Number of rows to freeze » = 2 apparaît",
+   "ecran": "Display",
+   "t_clic": 15.5,
+   "pos_repos_px": [
+    524,
+    523
+   ],
+   "pos_fenetre_uv": [
+    0.229,
+    0.481
+   ],
+   "note": "valeur 2 par défaut ; le tableau gèle ses 2 premières lignes (ID 1 et 2) avec un trait de séparation",
+   "phrase": 2
+  },
+  {
+   "id": "A11",
+   "t": 16.0,
+   "type": "clic",
+   "cible": "bouton « Done » (bleu, bas du panneau, au repos (366,918)) : le curseur flèche arrive à 16,0 (rentre en main à 16,05), clic ≈ 16,2 ; le panneau se ferme, le tableau est re-rendu (flou 16,25-16,6) et la caméra dézoome 16,45-17,4",
+   "ecran": "Display",
+   "t_clic": 16.2,
+   "pos_repos_px": [
+    366,
+    918
+   ],
+   "pos_fenetre_uv": [
+    0.131,
+    0.957
+   ],
+   "note": "panoramique caméra vers le bas pendant 15,63-16,0 pour suivre le curseur",
+   "phrase": 2
+  },
+  {
+   "id": "A12",
+   "t": 16.6,
+   "type": "survol",
+   "cible": "la main (curseur de survol) se pose sur le tableau à ≈ (940,700) (colonne « Products → Category / Vendor » zone, ligne ≈ ID 74-78) à 17,0 et y reste jusqu'à 22,8",
+   "ecran": "tableau « Invoices + Products » (ad hoc) avec 4 colonnes et 2 lignes figées",
+   "pos_repos_px": [
+    940,
+    700
+   ],
+   "pos_fenetre_uv": [
+    0.488,
+    0.694
+   ],
+   "phrase": 3
+  },
+  {
+   "id": "A13",
+   "t": 17.2,
+   "type": "defilement",
+   "cible": "succession de défilements du tableau sous le curseur fixe : horizontal vers la droite (17,2-17,9 : Products → Category, Vendor, Price, Rating, Created At), puis vertical (18,0-20,4 : lignes 66→79→…) et horizontal retour/avance (19,3 ; 20,03-20,45 ; 20,87-21,13 ; 22,x) ; À TOUT MOMENT les 4 premières colonnes (ID, Account ID, Payment, Expected Invoice) et les 2 premières lignes (ID 1 et 2) restent en place (démonstration du gel) ; la ligne ID 66-79 apparaît sous la ligne ID 2. Changements d'image notables : 17,1-17,9 ; 19,3 ; 20,03-20,43 ; 20,87-21,13",
+   "ecran": "tableau gelé",
+   "note": "fin de scène ≈ 22,8 ; le curseur monte et sort par le haut à 22,9-23,2 (flou de mouvement), il est à ≈ (620,92) sur la 1re image du graphique",
+   "phrase": 3
+  },
+  {
+   "id": "A14",
+   "t": 22.9,
+   "type": "survol",
+   "cible": "le curseur quitte la fenêtre par le haut (de (940,700) à ≈ (620,92) en 22,85 → 23,3) et y reste IMMOBILE jusqu'à ≈ 31,2 (flèche noire au-dessus de la fenêtre, hors fenêtre)",
+   "ecran": "tableau gelé → graphique",
+   "pos_repos_px": [
+    620,
+    92
+   ],
+   "pos_fenetre_uv": [
+    0.289,
+    -0.037
+   ],
+   "note": "hors de la fenêtre (y<123)",
+   "phrase": 4
+  },
+  {
+   "id": "A15",
+   "t": 23.25,
+   "type": "coupe",
+   "cible": "COUPE franche vers le graphique en lignes « Sum of Price by Category and Created At: Quarter » (4 séries se chevauchent)",
+   "ecran": "graphique en lignes, non sauvegardé",
+   "note": "plan de départ du graphique : voir ecrans_depart",
+   "phrase": 4
+  },
+  {
+   "id": "A16",
+   "t": 31.1,
+   "type": "survol",
+   "cible": "le curseur quitte (620,92) (flou 31,25) et descend vers le bas-gauche ; la main arrive sur l'engrenage ⚙ « Visualization » à ≈ 31,55 (au repos (312,929))",
+   "ecran": "graphique en lignes",
+   "pos_repos_px": [
+    312,
+    929
+   ],
+   "pos_fenetre_uv": [
+    0.098,
+    0.97
+   ],
+   "phrase": 5
+  },
+  {
+   "id": "A17",
+   "t": 31.55,
+   "type": "clic",
+   "cible": "bouton « Visualization » ⚙ ; le panneau de réglages s'ouvre à 31,93 (onglets « Data | Display | Axes », X-axis « Created At: Quarter », « Category » avec Doohickey/Gadget/Gizmo/Widget, Y-axis « Sum of Price », bouton « Done »)",
+   "ecran": "graphique",
+   "t_clic": 31.93,
+   "pos_repos_px": [
+    312,
+    929
+   ],
+   "pos_fenetre_uv": [
+    0.098,
+    0.97
+   ],
+   "note": "zoom Z2 démarre à 32,35",
+   "phrase": 5
+  },
+  {
+   "id": "A18",
+   "t": 32.4,
+   "type": "survol",
+   "cible": "la main monte survoler la ligne « Created At: Quarter » du panneau (≈ (440,290) dans la vue zoomée 32,5) puis l'onglet « Display »",
+   "ecran": null,
+   "phrase": 5
+  },
+  {
+   "id": "A19",
+   "t": 32.9,
+   "type": "clic",
+   "cible": "onglet « Display » (au repos (270,274)) ; arrivée 32,9, bascule du contenu à 33,1",
+   "ecran": "panneau Data",
+   "t_clic": 33.1,
+   "pos_repos_px": [
+    270,
+    274
+   ],
+   "pos_fenetre_uv": [
+    0.071,
+    0.182
+   ],
+   "note": "contenu : Split series into panels / Goal line / Show values on data points / Auto formatting [Auto | Compact | Full]",
+   "phrase": 5
+  },
+  {
+   "id": "A20",
+   "t": 33.25,
+   "type": "survol",
+   "cible": "le curseur (flèche) passe sur le libellé « Split series into panels » (33,25-34,6) ; le texte du libellé apparaît surligné en bleu (sélection de texte) de ≈ 33,8 à 34,4 : sélection incidentale par glisser du curseur sur le libellé (non nécessaire)",
+   "ecran": "Display",
+   "note": "surlignage du libellé = sélection de texte (peut être omis)",
+   "phrase": 5
+  },
+  {
+   "id": "A21",
+   "t": 34.75,
+   "type": "clic",
+   "cible": "interrupteur « Split series into panels » (au repos (525,341)) : main arrivée 34,75 ; clic ≈ 35,05 ; le graphique se scinde instantanément en 4 panneaux (35,083)",
+   "ecran": "Display",
+   "t_clic": 35.05,
+   "pos_repos_px": [
+    525,
+    341
+   ],
+   "pos_fenetre_uv": [
+    0.23,
+    0.262
+   ],
+   "note": "la main reste posée sur l'interrupteur jusqu'à ≈ 37,3",
+   "phrase": 5
+  },
+  {
+   "id": "A22",
+   "t": 37.3,
+   "type": "survol",
+   "cible": "la main reste sur l'interrupteur (36,0-37,3) puis le curseur redevient flèche à 38,0 ; la caméra dézoome 37,27-38,3",
+   "ecran": "graphique éclaté, panneau Display",
+   "pos_repos_px": [
+    525,
+    341
+   ],
+   "pos_fenetre_uv": [
+    0.23,
+    0.262
+   ],
+   "note": "voix « Now each one gets its own space »",
+   "phrase": 6
+  },
+  {
+   "id": "A23",
+   "t": 38.5,
+   "type": "survol",
+   "cible": "la flèche parcourt le graphique éclaté : 38,5 ≈ (540,360) ; 39,0 ≈ (680,348) ; 39,5 ≈ (668,396) ; 40,0 ≈ (660,472) ; 40,5 ≈ (700,784) (coin bas-gauche des axes Y/X) ; puis IMMOBILE ≈ (700,796) de 40,5 à 44,9 (elle désigne les axes Y des 4 panneaux puis l'axe X commun) ; relevés à 2 i/s",
+   "ecran": "graphique éclaté, panneau Display",
+   "pos_repos_px": [
+    700,
+    796
+   ],
+   "pos_fenetre_uv": [
+    0.339,
+    0.81
+   ],
+   "note": "relevé 2 i/s : mouvement lent descendant le long des axes Y",
+   "phrase": 6
+  },
+  {
+   "id": "A24",
+   "t": 44.9,
+   "type": "survol",
+   "cible": "fin d'immobilité : le curseur monte vers l'onglet « Data » (au repos (195,274)) ; flou de mouvement 45,0-45,5 ; main arrivée ≈ 45,5",
+   "ecran": "graphique éclaté",
+   "pos_repos_px": [
+    195,
+    274
+   ],
+   "pos_fenetre_uv": [
+    0.025,
+    0.182
+   ],
+   "phrase": 7
+  },
+  {
+   "id": "A25",
+   "t": 45.5,
+   "type": "clic",
+   "cible": "onglet « Data » (au repos (195,274)) ; la zone de contenu bascule à ≈ 45,73 (46,0 : X-axis, Category, séries, Y-axis visibles)",
+   "ecran": "panneau Display",
+   "t_clic": 45.73,
+   "pos_repos_px": [
+    195,
+    274
+   ],
+   "pos_fenetre_uv": [
+    0.025,
+    0.182
+   ],
+   "note": "zoom Z3 entrée 45,15-46,4",
+   "phrase": 8
+  },
+  {
+   "id": "A26",
+   "t": 46.2,
+   "type": "survol",
+   "cible": "la main descend (46,0 flèche en (100,1745 vue zoomée) ≈ au repos (240,480)) puis se pose sur la rangée « Doohickey » à droite, bouton « … » (au repos (488,485)) ; arrivée ≈ 47,4",
+   "ecran": "panneau Data",
+   "pos_repos_px": [
+    488,
+    485
+   ],
+   "pos_fenetre_uv": [
+    0.207,
+    0.436
+   ],
+   "phrase": 8
+  },
+  {
+   "id": "A27",
+   "t": 47.4,
+   "type": "clic",
+   "cible": "bouton « … » de la série « Doohickey » (au repos (488,485)) ; le popover de réglages de série apparaît en fondu 47,7-47,9 (pastille de couleur verte, champ nom « Doohickey », « Display type » [ligne | aire | barres], « Line shape » [droite | courbe | escalier], « Line style » [trait plein | tirets | pointillés], « Line size » S|M|L (M), « Show dots on lines » Auto|On|Off (Auto), « Replace missing values with » = « Linear interpolated »)",
+   "ecran": "panneau Data, graphique éclaté",
+   "t_clic": 47.7,
+   "pos_repos_px": [
+    488,
+    485
+   ],
+   "pos_fenetre_uv": [
+    0.207,
+    0.436
+   ],
+   "note": "popover ancré à la rangée, à droite du panneau, haut ≈ y 277 au repos, x ≈ 514-873",
+   "phrase": 9
+  },
+  {
+   "id": "A28",
+   "t": 48.1,
+   "type": "survol",
+   "cible": "la flèche survole « Line shape » (≈ 48,5) sans cliquer ; la caméra panoramique 48,53-48,97 (tx,ty → (-141,-187))",
+   "ecran": "popover Doohickey",
+   "pos_repos_px": [
+    597,
+    428
+   ],
+   "pos_fenetre_uv": [
+    0.275,
+    0.367
+   ],
+   "phrase": 9
+  },
+  {
+   "id": "A29",
+   "t": 48.9,
+   "type": "clic",
+   "cible": "3e bouton de « Display type » = Bar (barres) (au repos (790,428)) ; arrivée 48,9-49,0, clic ≈ 49,1 : le popover se raccourcit (il ne garde que « Display type ») ; les barres vertes de Doohickey apparaissent à 49,2-49,4 ; une infobulle (« Q3 2022 : Doohickey 227.03, Gadget 206.65, Gizmo 248.64, Widget 90.23 ») s'affiche 49,3-49,55 sous le curseur resté en place",
+   "ecran": "popover Doohickey",
+   "t_clic": 49.1,
+   "pos_repos_px": [
+    790,
+    428
+   ],
+   "pos_fenetre_uv": [
+    0.394,
+    0.367
+   ],
+   "note": "la main est au même endroit mais maintenant sur le graphique/une barre → tooltip ; Doohickey : barres #88BF4D",
+   "phrase": 9
+  },
+  {
+   "id": "A30",
+   "t": 49.6,
+   "type": "survol",
+   "cible": "la main redescend vers le panneau et traverse la liste (Gadget à 50,0 puis Gizmo à 50,5) ; le popover Doohickey se ferme ≈ 50,55 (pas de clic visible isolé)",
+   "ecran": "panneau Data",
+   "note": "ne pas modifier Gadget et Widget : ils restent des lignes",
+   "phrase": 9
+  },
+  {
+   "id": "A31",
+   "t": 50.9,
+   "type": "clic",
+   "cible": "bouton « … » de la série « Gizmo » (au repos (488,587)) ; arrivée 50,95, clic ≈ 51,1 ; le popover Gizmo apparaît 51,1-51,3 (pastille violette, nom « Gizmo », même contenu)",
+   "ecran": "panneau Data",
+   "t_clic": 51.1,
+   "pos_repos_px": [
+    488,
+    587
+   ],
+   "pos_fenetre_uv": [
+    0.207,
+    0.558
+   ],
+   "phrase": 9
+  },
+  {
+   "id": "A32",
+   "t": 51.4,
+   "type": "survol",
+   "cible": "la flèche passe sur « Line shape » 51,4-51,5 puis la main remonte sur « Display type »",
+   "ecran": "popover Gizmo",
+   "phrase": 9
+  },
+  {
+   "id": "A33",
+   "t": 51.8,
+   "type": "clic",
+   "cible": "2e bouton de « Display type » = Area (aire) (au repos (694,428)) ; clic ≈ 51,97 ; le graphique Gizmo devient une aire violette claire (#A989C5 à ~30 % d'opacité sous la ligne)",
+   "ecran": "popover Gizmo",
+   "t_clic": 51.97,
+   "pos_repos_px": [
+    694,
+    428
+   ],
+   "pos_fenetre_uv": [
+    0.335,
+    0.367
+   ],
+   "phrase": 9
+  },
+  {
+   "id": "A34",
+   "t": 52.2,
+   "type": "survol",
+   "cible": "la flèche va vers le bouton « Done » (au repos (366,918)) : arrivée ≈ 53,0 (flèche, ≈ (410,860) à 53,6) ; elle ne clique pas ; le popover Gizmo se ferme en même temps que la caméra dézoome (52,3-53,4)",
+   "ecran": "popover Gizmo",
+   "pos_repos_px": [
+    366,
+    918
+   ],
+   "pos_fenetre_uv": [
+    0.131,
+    0.957
+   ],
+   "note": "curseur reste là jusqu'à 54,6 (balayage de fin)",
+   "phrase": 9
+  },
+  {
+   "id": "A35",
+   "t": 54.0,
+   "type": "attente",
+   "cible": "dernier plan : graphique éclaté en 4 panneaux (Doohickey barres, Gadget ligne, Gizmo ligne+aire, Widget ligne), panneau « Data » ouvert ; la flèche est posée ≈ (410,860) près de « Done » ; balayage vers la carte de fin 54,6-55,1",
+   "ecran": "état final",
+   "phrase": 10
+  }
+ ],
+ "_doc": "Analyse de 077_Hors_glossaire_New_in_Metabase_60_Visualization_improvements.mp4. ATTENTION : les planches de planches.sh sont décalées de ≈ +1 s (ffmpeg fps=1/2 prend la dernière image de chaque créneau : l'étiquette « 4.000 » montre en réalité t≈5,0). Tous les instants ci-dessous sont mesurés par extraction image par image (ffmpeg -ss exact) et différences d'images à 60 i/s. t = arrivée du curseur sur la cible ; t_clic = instant du changement visible dû au clic (différence d'images 60 i/s) ; instants de clic sans changement visible isolé : relevé à 4 i/s (±0,12 s). Coordonnées px = cadre vidéo 1920×1078 AU REPOS (zoom 1) ; u,v = fraction de la fenêtre (x-155)/1610, (y-123)/831. Voix : 0,6 → 56,58 ; la vidéo dure 60,0 s.",
+ "fps": 60,
+ "taille_video": [
+  1920,
+  1078
+ ],
+ "note_instants": "Analyse de 077_Hors_glossaire_New_in_Metabase_60_Visualization_improvements.mp4. ATTENTION : les planches de planches.sh sont décalées de ≈ +1 s (ffmpeg fps=1/2 prend la dernière image de chaque créneau : l'étiquette « 4.000 » montre en réalité t≈5,0). Tous les instants ci-dessous sont mesurés par extraction image par image (ffmpeg -ss exact) et différences d'images à 60 i/s. t = arrivée du curseur sur la cible ; t_clic = instant du changement visible dû au clic (différence d'images 60 i/s) ; instants de clic sans changement visible isolé : relevé à 4 i/s (±0,12 s). Coordonnées px = cadre vidéo 1920×1078 AU REPOS (zoom 1) ; u,v = fraction de la fenêtre (x-155)/1610, (y-123)/831. Voix : 0,6 → 56,58 ; la vidéo dure 60,0 s.",
+ "fenetre_ref_doc": "[x,y,w,h] px : fenêtre mesurée sur le BLANC (seuil min(RVB)>235) sur des plans non zoomés (t=5,0 ; 24,5 ; 38,5 ; 53,6) : bord gauche x=155, droit x=1764/1765 (largeur 1610), haut y=123/124, bas y=953/954 (hauteur ≈ 831). Ombre portée douce bleu foncé de ≈ 40 px autour (surtout bas/côtés ; la mesure sans seuil blanc donne 96 → 1823 : à NE PAS utiliser). Coins arrondis ≈ 20 px. AUCUNE barre Chrome / barre d'adresse : la fenêtre ne montre que le contenu Metabase (barre de navigation Metabase en haut : ≡, logo à points, « Started from Product », recherche, « + New », 2 icônes). Hauteur de barre navigateur visible = 0. Thème Metabase CLAIR (fond blanc). Contenu 1610×831 (rapport 1,94). Échelle d'interface probable ≈ 1,1 px vvidéo / px CSS (panneau gauche des réglages de visualisation = 425 px vidéo) → viewport ≈ 1450 × 750 CSS à confirmer en --debug (getBoundingClientRect du panneau gauche). Image ≈ floue/upscalée (source basse définition).",
+ "fond": {
+  "couleur_hex": "#4F9CE2",
+  "rgb": [
+   79,
+   156,
+   226
+  ],
+  "doc": "fond bleu uni (mesuré 226,156,79 BGR aux coins, de 5,0 à 54,6) derrière la fenêtre ; de 0 à 4,8 plein cadre face cam ; à partir de 54,8 fond clair #EBF4FB (carte de fin)"
+ },
+ "bulle_face_cam": {
+  "rect": [
+   1524,
+   683,
+   342,
+   343
+  ],
+  "centre": [
+   1695,
+   855
+  ],
+  "doc": "bulle face cam 'squircle' (carré arrondi, rayon ≈ 70 px) en bas à droite, chevauche le coin bas-droit de la fenêtre, FIXE pendant les zooms caméra, présente de 4,95 à ≈54,65 (recouverte par le voile clair), pas d'ombre marquée. De 0 à 4,83 la face cam occupe le PLEIN CADRE (1920×1078, aucune fenêtre, aucune bulle).",
+  "transition_entree": "4,80 → 5,00 : fondu enchaîné d'environ 0,2 s entre la face cam plein cadre et le plan de démo ; la face cam se réduit vers la bulle pendant le fondu (à 4,85 la fenêtre est à ≈ 105 % puis revient à 100 %)."
+ },
+ "face_cam_plein_cadre": {
+  "t0": 0.0,
+  "t1": 4.83,
+  "doc": "l'homme face caméra dans une pièce claire (rideaux bleutés), tient la mascotte Metabase en peluche bleue (micro) à gauche ; aucune incrustation texte. Voix 0,6 → 4,56 phrase 0.",
+  "images": [
+   "motion/motion_00.png"
+  ]
+ },
+ "theme_metabase": "clair",
+ "barre_navigateur": {
+  "doc": "aucune (voir fenetre_ref_doc)",
+  "hauteur_px": 0
+ },
+ "centres": [
+  [
+   214,
+   391
+  ],
+  [
+   283,
+   476
+  ],
+  [
+   214,
+   225
+  ]
+ ],
+ "zooms_detail": [
+  {
+   "id": "Z1",
+   "zoom": [
+    11.83,
+    12.9,
+    16.45,
+    17.4,
+    1.481
+   ],
+   "doc": "Zoom caméra de type 'suivi' (pas un point fixe unique) : transformation image = s*x+(tx,ty) mesurée par SIFT/appariement (HEAD masqué bulle) par rapport au repos. Entrée à partir de 11,83 (au clic sur le bouton engrenage « Visualization » ; coupe d'ease-out ≈ 0,6 s) vers le point fixe ≈ (210,930) (bas gauche = engrenage), s=1,07 à 11,9 ; 1,21 à 12,0 ; 1,30 à 12,1 ; 1,37 à 12,2 ; 1,44 à 12,4 ; 1,47 à 12,6-12,8 ; plateau 1,481. Puis PANORAMIQUE vers le haut 12,57 → 13,8 : (tx,ty) passe de ≈(-103,-430) à (-103,-188) (le cadre remonte pour montrer les onglets Columns/Display + le tableau). Plateau (tx,ty)=(-103,-188) de 13,8 à 15,6 (vue : x 70→1367, y 127→855 du repos). 15,63-16,0 : panoramique vers le bas pour suivre le curseur jusqu'au bouton Done (ty ≈ -330) ; 16,2-16,4 retour (tx,ty)=(-106,-179). Sortie : s=1,478 à 16,4 ; 1,43 à 16,5 ; 1,31 à 16,6 ; 1,19 à 16,7 ; 1,11 à 16,8 ; 1,07 à 16,9 ; 1,043 à 17,0 ; 1,016 à 17,2 ; 1,0 à ≈17,4 ; point fixe de sortie ≈ (210,935) (angle bas-gauche) avec dérive verticale (ty passe de -179 à +128 à 16,9 : le cadre redescend). ease-out exponentiel τ≈0,2-0,25 s."
+  },
+  {
+   "id": "Z2",
+   "zoom": [
+    32.35,
+    33.4,
+    37.25,
+    38.3,
+    1.481
+   ],
+   "point_fixe_px": [
+    283,
+    476
+   ],
+   "doc": "entrée dès 32,35 (≈0,4 s après l'ouverture du panneau à 31,93) : s=1,017 à 32,4 ; 1,15 à 32,5 ; 1,27 à 32,6 ; 1,35 à 32,7 ; 1,40 à 32,8 ; 1,43 à 32,9 ; 1,452 à 33,0 ; 1,47 à 33,2 ; 1,481 à 33,9. (tx,ty)=(-136,-229) → point fixe (283,476) = en haut à gauche du panneau de réglages (fraction fenêtre (0,080 ; 0,425)). Plateau 33,9-37,2. Sortie 37,27 : s=1,37 à 37,4 ; 1,24 à 37,5 ; 1,145 à 37,6 ; 1,09 à 37,7 ; 1,05 à 37,8 ; 1,03 à 37,9 ; 1,0 à ≈38,3 ; même point fixe."
+  },
+  {
+   "id": "Z3",
+   "zoom": [
+    45.15,
+    46.3,
+    52.3,
+    53.4,
+    1.481
+   ],
+   "point_fixe_px": [
+    214,
+    225
+   ],
+   "doc": "entrée 45,17 : s=1,03 à 45,2 ; 1,17 à 45,3 ; 1,29 à 45,4 ; 1,36 à 45,5 ; 1,41 à 45,6 ; 1,45 à 45,8 ; 1,48 à 46,4. (tx,ty)=(-103,-108) → point fixe (214,225) = haut gauche (onglets Data/Display/Axes visibles). Panoramique 48,53 → 48,97 (à l'ouverture du popover de la série Doohickey) : (tx,ty) de (-103,-108) à (-141,-187). Plateau (−141,−187) jusqu'à 52,3. Sortie 52,3 : s=1,445 à 52,4 ; 1,33 à 52,5 ; 1,21 à 52,6 ; 1,13 à 52,7 ; 1,08 à 52,8 ; 1,045 à 52,9 ; 1,015 à 53,1 ; 1,0 à 53,4 ; point fixe de sortie ≈ (297,390)."
+  }
+ ],
+ "coupes": {
+  "doc": "1 coupe franche (23,25 : tableau Invoices+Products → graphique « Sum of Price by Category and Created At: Quarter », pas de fondu, la bulle continue) ; 1 fondu enchaîné 4,80-5,00 (face cam → démo) ; 1 balayage vertical (voile clair #EBF4FB qui descend) 54,6 → 55,1 vers la carte de fin.",
+  "franches": [
+   {
+    "t": 23.25,
+    "doc": "dernière image tableau 23,23, première image graphique 23,25 (diff. 4,7/255 hors bulle). Le curseur sort du cadre par le haut à ≈ 22,9-23,2 : il est déjà hors fenêtre (≈ (620,92)) sur la 1re image du graphique."
+   }
+  ],
+  "fondus": [
+   {
+    "t0": 4.8,
+    "t1": 5.0,
+    "type": "enchaîné face cam→démo"
+   }
+  ]
+ },
+ "habillage": [
+  {
+   "id": "face_cam_plein_cadre",
+   "type": "face_cam",
+   "t0": 0.0,
+   "t1": 4.83,
+   "doc": "voir face_cam_plein_cadre",
+   "image": "motion/motion_00.png"
+  },
+  {
+   "id": "bulle",
+   "type": "disque_face_cam",
+   "t0": 4.95,
+   "t1": 54.65,
+   "rect_px": [
+    1524,
+    683,
+    342,
+    343
+   ],
+   "doc": "voir bulle_face_cam ; non zoomée",
+   "image": "motion/motion_01.png"
+  },
+  {
+   "id": "ombre_fenetre",
+   "type": "ombre",
+   "doc": "ombre portée bleu foncé diffuse autour de la fenêtre (≈ 40 px)"
+  },
+  {
+   "id": "touches_ou_pastilles",
+   "type": "aucun",
+   "doc": "AUCUNE pastille de clic, aucun halo de curseur, aucun sous-titre, aucun titre animé, aucune flèche/encadré en surimpression. Le curseur est le curseur natif macOS (flèche noire à liseré blanc, main à index levé sur les éléments cliquables) avec un flou de mouvement (traînée) lors des déplacements rapides."
+  },
+  {
+   "id": "balayage_fin",
+   "type": "voile",
+   "t0": 54.6,
+   "t1": 55.1,
+   "doc": "un voile clair #EBF4FB (235,244,251) descend du haut du cadre en repoussant fenêtre + bulle vers le bas : bord à y≈50 à 54,6 ; ≈620 à 54,7 ; ≈840 à 54,8 ; ≈930 à 54,9 ; ≈960 à 55,0 ; cadre entièrement clair à 55,1 (ease-out ≈ 0,5 s ; un reste de fenêtre/bulle dépasse sous le bord du voile jusqu'à ≈55,0). Mesure à 10 i/s (planche motion_06-08), ±0,05 s.",
+   "images": [
+    "motion/motion_06.png",
+    "motion/motion_07.png",
+    "motion/motion_08.png"
+   ]
+  },
+  {
+   "id": "ecran_fin",
+   "type": "carte_de_fin",
+   "t0": 55.1,
+   "t1": 60.0,
+   "doc": "voir ecran_fin"
+  }
+ ],
+ "ecran_fin": {
+  "t0": 54.6,
+  "t1": 60.0,
+  "couleur_fond_hex": "#EBF4FB",
+  "description": "IDENTIQUE à la carte de fin de 074/059 (cartes.py du projet 55 réutilisable) MAIS disque et rectangle sont des emplacements BLANCS VIDES (pas de logo, pas de vignette). Fond uni #EBF4FB (235,244,251). Éléments mesurés sur t=59,5 : disque blanc #FFFFFF bbox x 282-579, y 391-688 (centre (430,540), rayon ≈150, très léger liseré) ; rectangle blanc arrondi bbox x 994-1625, y 354-705 (rayon ≈ 8 px, très légère ombre) ; titre « Thanks for watching! » gras bleu marine (pixel le plus sombre RVB (7,51,85) ≈ #073355 ; v55 mesuré #05305F) sans-serif type Lato Bold, bbox x 1012-1594, y 248-305, centre (1303,276), hauteur de capitale ≈ 57 px (≈ corps 60 px) ; « Subscribe » écriture manuscrite bleue (≈ RVB (77,154,226) #4D9AE2 sur les pleins ; v55 #408DD5) type Caveat/Kalam, centre ≈ (441,774), bbox ≈ x 338-545, y 745-798, accompagné d'une petite flèche courbe vers le haut-droit (≈ (560,712)) ; en bas (y 760-1040) paysage au trait très pâle (phare à x≈820, ponts à x 1110-1450, montagnes à gauche, maisons, bateau à voile à x≈1340) ; 1 px sombre au bord gauche et droit de l'image (artefact d'encodage). Animation : disque/rectangle/paysage en fondu 55,2 → 55,8 ; « Subscribe » 'tapé' lettre par lettre 55,1 → 55,9 (S à 55,1 ; « Sub » 55,3 ; « Subs » 55,5 ; « Subscri » 55,7 ; complet 55,9) puis flèche courbe 55,7-56,0 ; titre « Thanks for watching! » fondu 55,4 → 56,0 ; état final fixe de 56,1 à 60,0. La voix dit encore « You can try them now with Metabase version 60. » de 53,64 à 56,58 : elle chevauche le début de la carte de fin (démo jusqu'à 54,6).",
+  "elements": {
+   "disque": {
+    "centre": [
+     430,
+     540
+    ],
+    "rayon": 150,
+    "couleur": "#FFFFFF",
+    "contenu": "vide"
+   },
+   "rectangle": {
+    "rect": [
+     994,
+     354,
+     631,
+     351
+    ],
+    "couleur": "#FFFFFF",
+    "contenu": "vide"
+   },
+   "titre": {
+    "texte_en": "Thanks for watching!",
+    "centre": [
+     1303,
+     276
+    ],
+    "couleur": "#073355",
+    "poids": "bold"
+   },
+   "subscribe": {
+    "texte_en": "Subscribe",
+    "centre": [
+     441,
+     774
+    ],
+    "couleur": "#4D9AE2",
+    "style": "manuscrit"
+   },
+   "paysage": {
+    "zone": [
+     0,
+     760,
+     1920,
+     1040
+    ]
+   }
+  },
+  "images": [
+   "motion/motion_03.png",
+   "motion/motion_09.png",
+   "motion/motion_10.png",
+   "motion/motion_11.png",
+   "motion/motion_12.png",
+   "motion/motion_13.png"
+  ]
+ },
+ "motion_designs": [
+  {
+   "id": "M0",
+   "nom": "face cam plein cadre",
+   "t": [
+    0.0,
+    4.83
+   ],
+   "image": "motion/motion_00.png"
+  },
+  {
+   "id": "M1",
+   "nom": "fondu enchaîné face cam → démo",
+   "t": [
+    4.8,
+    5.0
+   ],
+   "image": "motion/motion_04.png",
+   "images": [
+    "motion/motion_04.png",
+    "motion/motion_05.png",
+    "motion/motion_01.png"
+   ]
+  },
+  {
+   "id": "M2",
+   "nom": "bulle face cam + ombre fenêtre",
+   "t": [
+    4.95,
+    54.65
+   ],
+   "image": "motion/motion_01.png"
+  },
+  {
+   "id": "M3",
+   "nom": "balayage vers la carte de fin",
+   "t": [
+    54.6,
+    55.1
+   ],
+   "images": [
+    "motion/motion_02.png",
+    "motion/motion_06.png",
+    "motion/motion_07.png",
+    "motion/motion_08.png"
+   ]
+  },
+  {
+   "id": "M4",
+   "nom": "carte de fin Thanks for watching! / Subscribe",
+   "t": [
+    55.1,
+    60.0
+   ],
+   "image": "motion/motion_03.png"
+  }
+ ],
+ "motion_images_dossier": "travail/new-in-metabase-60-visualization-improvements/analyse/motion/",
+ "segments": [
+  {
+   "t0": 0.0,
+   "t1": 4.83,
+   "type": "face_cam",
+   "phrases": [
+    0
+   ]
+  },
+  {
+   "t0": 4.83,
+   "t1": 11.83,
+   "type": "demo",
+   "phrases": [
+    1,
+    2
+   ],
+   "ecran": "tableau Invoices+Products, scroll vertical+horizontal, curseur vers l'engrenage"
+  },
+  {
+   "t0": 11.83,
+   "t1": 17.4,
+   "type": "demo_zoomee",
+   "zoom": "Z1",
+   "phrases": [
+    2
+   ],
+   "ecran": "panneau Visualization (Columns→Display), Freeze columns (4) puis Freeze rows (2), Done"
+  },
+  {
+   "t0": 17.4,
+   "t1": 23.25,
+   "type": "demo",
+   "phrases": [
+    3
+   ],
+   "ecran": "tableau avec colonnes/lignes figées, défilement"
+  },
+  {
+   "t0": 23.25,
+   "t1": 31.93,
+   "type": "demo",
+   "phrases": [
+    4
+   ],
+   "ecran": "graphique en lignes à 4 séries (non éclaté) ; curseur immobile hors fenêtre"
+  },
+  {
+   "t0": 31.93,
+   "t1": 38.3,
+   "type": "demo_zoomee",
+   "zoom": "Z2",
+   "phrases": [
+    5,
+    6
+   ],
+   "ecran": "panneau Visualization > Display > Split series into panels → graphique éclaté"
+  },
+  {
+   "t0": 38.3,
+   "t1": 45.15,
+   "type": "demo",
+   "phrases": [
+    6,
+    7
+   ],
+   "ecran": "graphique éclaté, curseur le long des axes"
+  },
+  {
+   "t0": 45.15,
+   "t1": 53.4,
+   "type": "demo_zoomee",
+   "zoom": "Z3",
+   "phrases": [
+    8,
+    9
+   ],
+   "ecran": "onglet Data, réglages de série Doohickey (barres) puis Gizmo (aire)"
+  },
+  {
+   "t0": 53.4,
+   "t1": 54.6,
+   "type": "demo",
+   "phrases": [
+    9,
+    10
+   ],
+   "ecran": "graphique final, curseur près de Done"
+  },
+  {
+   "t0": 54.6,
+   "t1": 55.1,
+   "type": "transition",
+   "ecran": "balayage clair vers la carte de fin"
+  },
+  {
+   "t0": 55.1,
+   "t1": 60.0,
+   "type": "carte_de_fin",
+   "phrases": [
+    10
+   ]
+  }
+ ],
+ "ecrans_depart": {
+  "plan_tableau (5,0 - 23,25)": {
+   "page": "question ad hoc (non sauvegardée) créée depuis l'éditeur : « Sample Database / Invoices + Products » (table Invoices jointe à Products ; le titre est affiché « Invoices » en gras puis « + Products » en gris, avec des icônes ⓘ) ; au-dessus à droite du logo : « Started from Product » (« Product » en lien bleu) ; boutons « Filter », « Summarize », « Editor », ⟳ (rafraîchir), ↗ (partager), « Save » (lien bleu) ; pied : bouton « Visualization » + engrenage ⚙, bascule tableau/graphique (🗒 | 📈 actif), « Showing … rows » partiellement caché par la bulle",
+   "affichage": "Table (aucun réglage). Réglages tels que vus dans les premières images : pas de colonne d'index, pas de gel.",
+   "colonnes_dans_l_ordre": [
+    "ID",
+    "Account ID",
+    "Payment",
+    "Expected Invoice",
+    "Plan",
+    "Date Received",
+    "Products → ID",
+    "Products → Ean",
+    "Products → Title",
+    "Products → Category",
+    "Products → Vendor",
+    "Products → Price",
+    "Products → Rating",
+    "Products → Created At"
+   ],
+   "valeurs_visibles": "ID 1..43 ; Account ID = emails (bernhard.bailey@yahoo.example, rau.arnaldo@hotmail.example, shanie.spinka@gmail.example…, affichés comme « chips » bleu clair = clés étrangères/e-mails) ; Payment 295 (875 pour Premium ; 483.5, 413.9 ailleurs) ; Expected Invoice true ; Plan Basic / Prem… ; Date Received « September 30, 2020, 12:00 AM »… « December 30, 2020, 12:00 AM » ; Products → ID = 1..43 (même valeur que ID) ; Products → Title « Rustic Paper Wallet », « Small Marble Shoes », « Synergistic Granite Chair », « Enormous Aluminum Shirt »… ; Category Gizmo / Doohickey / Gadget / Widget ; Vendor « Swaniawski, Casper and Hilll », « Balistreri-Ankunding »… ; Price 29.46, 70.08… ; Rating 4.6, 0, 4.4… ; Created At « July 19, 2023, 7:44 PM »… (Sample Database dates DÉCALÉES : à recalculer sur la base de l'installation actuelle)",
+   "jointure": "Products → ID égale à ID (Invoices.ID = Products.ID, ligne 1 → produit 1) : jointure à gauche probable Invoices.ID = Products.ID ; à confirmer en cliquant sur Editor dans Metabase (2 colonnes de jointure inconnues)",
+   "taille_page": "≈ 16 lignes visibles sans défilement"
+  },
+  "plan_graphique (23,25 - 54,6)": {
+   "page": "question ad hoc non sauvegardée « Sum of Price by Category and Created At: Quarter » (titre auto-généré en gris), sous-titre « Sample Database / Products » ; mêmes boutons Filter/Summarize/Editor/⟳/↗/Save ; pied : « Visualization » + ⚙, bascule tableau/graphique (graphique actif), ligne « View [All time ▾] by [Quarter ▾] » centrée",
+   "requete": "table Products, agrégation Somme de Price, regroupement 1 = Created At : Quarter (axe X), regroupement 2 = Category (séries) ; pas de filtre",
+   "visualisation": "graphique en LIGNES avec points (cercle creux), 4 séries : Doohickey (vert #88BF4D), Gadget (jaune #F9D45C), Gizmo (violet #A989C5), Widget (orange #F2A86F) = palette Metabase par défaut ; légende en haut à gauche dans cet ordre ; axe Y « Sum of Price » 0 → 700 (graduations 100) ; axe X « Created At: Quarter » Q2 2022, Q3 2022, … Q4 2024 (+ Q1 2025, Q2 2025 cachés derrière la bulle ; 13 trimestres en tout) ; pas de ligne d'objectif ; pas de valeurs sur les points ; formatage automatique « Auto » ; NON éclaté au départ ; Widget a un pic ≈ 640 à Q3 2022",
+   "valeurs_approx": {
+    "Doohickey": [
+     228,
+     196,
+     210,
+     222,
+     314,
+     162,
+     159,
+     150,
+     190,
+     75,
+     85,
+     "?",
+     132
+    ],
+    "Gadget": [
+     207,
+     243,
+     232,
+     377,
+     283,
+     100,
+     300,
+     210,
+     347,
+     37,
+     250,
+     310,
+     125
+    ],
+    "Gizmo": [
+     246,
+     88,
+     198,
+     114,
+     158,
+     377,
+     434,
+     377,
+     173,
+     350,
+     98,
+     123,
+     "?"
+    ],
+    "Widget": [
+     90,
+     640,
+     258,
+     146,
+     337,
+     288,
+     245,
+     264,
+     230,
+     98,
+     322,
+     195,
+     "?"
+    ],
+    "note": "lus à l'œil sur le graphique ; les valeurs de la base d'exemple seront différentes (dates décalées) : peu important, il faut seulement que les 4 séries se chevauchent"
+   },
+   "reglages_apres": "Display : Split series into panels ON (35,05) ; Goal line OFF ; Show values on data points OFF ; Auto formatting = Auto. Séries : Doohickey → type d'affichage « Bar » ; Gizmo → type « Area » ; Gadget et Widget inchangés (ligne)"
+  }
+ },
+ "objets_a_creer": [
+  "question « Invoices + Products » (table Invoices ⨝ Products via ID = ID) ad hoc ou sauvegardée sous un nom traduit",
+  "question « Somme de Price par Category et Created At: Quarter » (Products, somme de Price, Created At par trimestre, Category) ; l'original n'est PAS sauvegardé (bouton Save visible)"
+ ],
+ "hors_metabase_visible": "Aucune barre navigateur. Le curseur est macOS natif (à reproduire par le moteur de curseur du pipeline).",
+ "pro_ia": {
+  "doc": "Aucune fonction Pro/Enterprise ni IA (Metabot) visible. Fonctions montrées (nouveautés 60 : geler lignes/colonnes d'un tableau, « Split series into panels », type d'affichage par série dans le popover de série) : a priori Open Source, à confirmer dans l'image Docker actuelle (si « Freeze rows »/« Split series into panels » n'existent pas dans la version installée, prévenir : c'est la raison d'être de la vidéo). Les 2 icônes à droite de « + New » (moniteur et grille) sont le rendu standard de l'en-tête de la version filmée ; à vérifier."
+ },
+ "difficultes": [
+  "les planches de planches.sh sont décalées de ≈ +1 s (étiquette 4.000 = t réel 5,0) : toute mesure doit se faire avec ffmpeg -ss exact (ajouter au RETEX/PIEGES)",
+  "detecter_zooms.py : 0 zoom détecté ; fenetre_ref automatique [0,0,1920,948] FAUX ; mesures refaites à la main (SIFT par rapport au repos, tableau zooms_detail)",
+  "zoom Z1 = zoom + panoramique suivant le curseur (pas un point fixe) ; Z3 a aussi un panoramique à 48,53-48,97",
+  "la voix « bar chart » (49,96-50,68) et « area chart » (53,04-53,64) arrive après les clics (49,1 et 51,97) : le texte FR doit rester calé sur la voix d'origine, pas sur les clics",
+  "la face cam occupe tout le cadre de 0 à 4,83 (pas de fenêtre) : à garder telle quelle (rejoue la vidéo d'origine) ou à remplacer ; la bulle réapparaît de 4,95 à 54,65",
+  "le surlignage bleu du libellé « Split series into panels » (33,8-34,4) est une sélection de texte accidentelle",
+  "dates du Sample Database décalées : les trimestres visibles (Q2 2022 → Q2 2025) dépendent de la date d'installation de Metabase ; le graphique FR aura d'autres trimestres",
+  "le popover de série n'a pas d'équivalent connu pour Metabase 0.5x : vérifier en --debug que le bouton « … » de la rangée série ouvre bien le popover avec « Display type » (Ligne/Aire/Barres)"
+ ],
+ "libelles_en_a_traduire": [
+  "Freeze columns",
+  "Freeze rows",
+  "Number of columns to freeze",
+  "Number of rows to freeze",
+  "Show row index",
+  "Columns",
+  "Display",
+  "Conditional Formatting",
+  "Add or remove columns",
+  "Done",
+  "Visualization",
+  "Split series into panels",
+  "Goal line",
+  "Show values on data points",
+  "Auto formatting",
+  "Auto / Compact / Full",
+  "Data / Display / Axes",
+  "X-axis",
+  "Y-axis",
+  "Display type",
+  "Line shape",
+  "Line style",
+  "Line size",
+  "Show dots on lines",
+  "Replace missing values with",
+  "Linear interpolated",
+  "Sum of Price by Category and Created At: Quarter",
+  "Sample Database",
+  "View / All time / by / Quarter",
+  "Started from",
+  "Thanks for watching!",
+  "Subscribe"
+ ],
+ "corrections_transcription": {
+  "meta base version 60": "Metabase version 60",
+  "big white table": "big wide table",
+  "dohike": "Doohickey",
+  "gesma": "Gizmo",
+  "a multiple series": "multiple series",
+  "go to a setting": "go to settings"
+ }
+}
