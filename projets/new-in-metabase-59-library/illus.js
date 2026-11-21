@@ -90,8 +90,16 @@
     /** retire toutes les illustrations et réaffiche ce qui a été masqué */
     effacer(saufToast = false) {
       $$('.ill').forEach(e => { if (!(saufToast && e.classList.contains('ill-toast'))) e.remove(); });
-      for (const el of masques) { if (el.isConnected) el.style.display = el.dataset.illDisplay || ''; }
+      for (const el of masques) { if (el.isConnected) { el.style.display = el.dataset.illDisplay || ''; el.style.visibility = ''; } }
       masques.clear();
+    },
+    /** navigation vers une page réelle sans laisser voir la page Pro masquée : on cache nos nœuds (les masques restent) ;
+     *  effacer() est appelé une fois la nouvelle page affichée (QA v1 : image de « Passer à Pro » à 38,57) */
+    quitter(url) {
+      $$('.ill').forEach(e => { if (!e.classList.contains('ill-toast')) e.style.display = 'none'; });
+      // React réutilise le conteneur masqué pour la page suivante : display rétabli, mais invisible jusqu'à effacer()
+      for (const el of masques) if (el.isConnected) { el.style.display = el.dataset.illDisplay || ''; el.style.visibility = 'hidden'; }
+      ILL.aller(url);
     },
     badge(texteBadge = 'Illustration · Metabase Pro') {
       const b = h(`<span class="ill ill-badge"></span>`); b.appendChild(ico('gem', 13)); b.append(texteBadge); return b;

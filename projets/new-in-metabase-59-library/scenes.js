@@ -161,6 +161,7 @@ module.exports = (M) => {
       await dbg('menu_apps');
       await clickAt(14.6, itemMenu('Studio de données'), { dur: 0.5 });
       await P().getByPlaceholder('Rechercher des tables').first().waitFor({ timeout: 15000 }).catch(() => log('Données connectées non détectées'));
+      await P().getByText('Reviews', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('arbre non affiché'));
       await peint(); anchor(14.75);
       await dbg('donnees_connectees');
       await clickAt(16.1, lienStudio('Couche sémantique'), { dur: 0.6 });
@@ -195,8 +196,10 @@ module.exports = (M) => {
     // ------------------------------------------------------------------------------------------- page de Products
     products: async () => {
       await clickAt(38.3, sel('[data-ill=ligne-products]'), { dur: 0.5, ox: 0.12 });
-      await ev((u) => { window.ILL.toastOff(); window.ILL.effacer(true); window.ILL.aller(u); }, URL_TABLE);
-      await P().getByText('Détails de la table').first().waitFor({ timeout: 15000 });
+      await ev((u) => { window.ILL.toastOff(); window.ILL.quitter(u); }, URL_TABLE);
+      await P().getByText('Détails de la table').first().waitFor({ state: 'attached', timeout: 15000 });
+      await P().getByText('Reviews', { exact: true }).first().waitFor({ state: 'attached', timeout: 15000 }).catch(() => log('arbre non affiché'));
+      await ev(() => window.ILL.effacer(true));
       await P().locator('[data-ill=onglet-dep]').waitFor({ timeout: 10000 }).catch(() => log('onglet Dépendances absent'));
       await peint(); anchor(38.75);
       await dbg('products_details');
@@ -271,14 +274,17 @@ module.exports = (M) => {
       await clickAt(72.6, boutonApps(), { dur: 0.5 });
       await clickAt(73.6, itemMenu('Studio de données'), { dur: 0.45 });
       await P().getByPlaceholder('Rechercher des tables').first().waitFor({ timeout: 15000 }).catch(() => log('Données connectées non détectées'));
+      await P().getByText('Reviews', { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('arbre non affiché'));
       await peint(); anchor(73.75);
       await dbg('donnees_connectees_2');
       await hoverAt(74.6, null, { xy: css(1500, 450), dur: 0.5 });
       await clickAt(75.85, lienStudio('Couche sémantique'), { dur: 0.6 });
       await P().locator('.ill-biblio').waitFor({ timeout: 15000 }); await peint(); anchor(76.0);
       await clickAt(76.85, sel('[data-ill=ligne-products]'), { dur: 0.5, ox: 0.12 });
-      await ev((u) => { window.ILL.effacer(); window.ILL.aller(u); }, URL_TABLE);
-      await P().getByText('Détails de la table').first().waitFor({ timeout: 15000 });
+      await ev((u) => window.ILL.quitter(u), URL_TABLE);
+      await P().getByText('Détails de la table').first().waitFor({ state: 'attached', timeout: 15000 });
+      await P().getByText('Reviews', { exact: true }).first().waitFor({ state: 'attached', timeout: 15000 }).catch(() => log('arbre non affiché'));
+      await ev(() => window.ILL.effacer(true));
       await peint(); anchor(77.0);
       await dbg('products_2');
       await hoverAt(77.6, P().getByText('Le catalogue de tous les produits').first(), { dur: 0.5, ox: 0.15 });
@@ -297,8 +303,8 @@ module.exports = (M) => {
       await at(86.3); await ill('toast', 'Dépublié'); anchor(86.3);
       await dbg('depubliee');
       await hoverAt(87.0, null, { xy: css(960, 905), dur: 0.6 });
+      await at(89.5); await ill('toastOff');
       await hoverAt(90.2, lienStudio('Synchronisation à distance'), { dur: 0.6, ox: 0.4 });
-      await at(90.8); await ill('toastOff');
       await hoverAt(91.4, sel('[data-ill="ligne-Métriques"]'), { dur: 0.8, ox: 0.25 });
       await hoverAt(92.6, sel('[data-ill=metrique]'), { dur: 0.6 });
       await at(95.1); anchor(95.1);

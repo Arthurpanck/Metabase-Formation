@@ -44,7 +44,7 @@
     24.9,
     25.6,
     875,
-    100,
+    270,
     1.59
    ],
    [
@@ -54,7 +54,17 @@
     32.85,
     875,
     300,
-    1.59
+    1.59,
+    {
+     "pan": [
+      [
+       31.0,
+       31.9,
+       875,
+       420
+      ]
+     ]
+    }
    ],
    [
     35.0,
@@ -62,7 +72,7 @@
     36.6,
     37.4,
     1450,
-    700,
+    538,
     1.59
    ],
    [
@@ -70,8 +80,8 @@
     38.8,
     50.6,
     51.3,
-    1747,
-    60,
+    1530,
+    270,
     1.59
    ],
    [
@@ -126,21 +136,21 @@
     87.4,
     88.2,
     875,
-    200,
+    270,
     1.59,
     {
      "pan": [
       [
        77.0,
-       77.6,
-       1747,
-       200
+       77.4,
+       1530,
+       270
       ],
       [
-       83.65,
-       84.1,
+       83.9,
+       84.25,
        875,
-       250
+       270
       ]
      ]
     }
@@ -170,7 +180,7 @@
    106,
    107
   ],
-  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, point fixe x CSS, y CSS, facteur(, panoramiques)] : 12 paliers ×1,59 de l'original (storyboard.zooms_detail, ORB), points fixes convertis (x−120, y−153)/0,96 et recalés sur la mise en page FR (Bibliothèque en haut, panneau de la table à droite, fenêtres)",
+  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, point fixe x CSS, y CSS, facteur(, panoramiques)] : 12 paliers ×1,59 de l'original (storyboard.zooms_detail, ORB), points fixes convertis (x−120, y−153)/0,96 et recalés sur la mise en page FR (Bibliothèque en haut, panneau de la table à droite, fenêtres) ; QA v1 : sans bandes bleues, le point fixe doit rester dans x ∈ [211, 1529], y ∈ [270, 538] CSS (fenêtre 1677 px à (120, 153), ×1,59) -> paliers 3, 5, 6, 11 recalés, panoramiques des paliers 4 (Annuler / Publier) et 11 (fiche à droite puis fenêtre « Dépublier »)",
   "cartes": [
    {
     "image": "cartes/intro_a.png",

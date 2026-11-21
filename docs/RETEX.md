@@ -2689,3 +2689,62 @@ ElevenLabs : 12 répliques en une prise, aucune régénération, 707 caractères
 
 ### Reste imparfait
 Pas de face cam (voulue). Défilement vertical du tableau gelé ≈ 0,5 s plus tard et plus long que l'original (17,4-19,2), flou du dézoom de 16,5 s un peu plus long (rendu des 2 000 lignes). « Doohickey » prononcé à peu près « dou-ki ». Curseur plus petit que celui de l'original. « Expected Invoice » vaut 1 au lieu de true (base d'exemple SQLite). Rendu à 30 i/s.
+
+## 63. « New in Metabase 59: Library » (057, 1 min 45) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout avec des sous-agents. Livrée : `videos_fr/La Bibliothèque - FR (doublage Clémence).mp4`, 105,17 s (= original), 1080p, 30 i/s, -16,3 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, **édition libre**, thème sombre comme l'original).
+
+**Choix de la vidéo.** Quatre sessions « vidéo suivante » lancées à 08:30 (`list_sessions`). La 077, seule vidéo restante faisable en édition libre, était réservée par une sœur à 08:32. Toutes les autres (057, 058, 060, 063, 064, 066) sont Pro ou IA. Réservation de la 057 poussée sur `main` à 08:34, question à l'utilisateur (illustrer, jeton Pro ou arrêter) : **« Illustrer la 057 »**. Message aux sœurs pour qu'aucune ne la prenne.
+
+**Consignes particulières respectées.** Ni version (« In Metabase version 59 we released… » → « La Bibliothèque du Studio de données est la source de vérité de vos analyses »), ni abonnement, ni pouce, ni lien en description ; « disponible avec les offres Pro et Enterprise » conservé ; « check out the docs » → « Consultez la doc ! » ; le « Thank you » halluciné par Whisper sur le silence final n'est pas doublé. **Motion design répliqué** : fond bleu uni et fenêtre flottante (composer.py), 12 zooms ×1,59 aux instants de l'original, carte de fin (fond de l'original, titre réécrit « Merci d'avoir regardé ! », « Subscribe » et flèche effacés par inpainting, noir puis révélation haut → bas comme l'original) ; la face cam du début devient une carte de titre dans le même style (paysage au phare), construite en trois temps sur la voix (titre, « source de vérité », badge « Metabase Pro et Enterprise »).
+
+**Illustrer une fonction Pro avec de vrais composants (nouveau).** Au lieu d'une page HTML dessinée à la main (054), les écrans de la Bibliothèque sont **recomposés dans la page filmée** :
+- `scenes.js > modeles()` ouvre un navigateur sans tête à part (cookies de la session filmée) et capture le HTML de composants réels : arborescence de « Extraits SQL » (même composant que la Bibliothèque Pro : Nom / Mis à jour le, lignes de section, ligne vide avec lien), fenêtre à colonnes du sélecteur de données (= « Sélectionnez une table à publier »), boutons, icônes (par classe `Icon-…`), feuilles de style chargées à la demande et styles Mantine en ligne ;
+- `illus.js` (`window.ILL`) clone ces composants, y met les **libellés officiels** de la traduction 0.65.6.3 (« Publier une table », « Sources de données nettoyées et pré-transformées… », « Dépublier cette table », « Cela supprimera ce tableau de la Bibliothèque. »…) et un badge « Illustration · Metabase Pro » ;
+- règle : ne jamais retirer un nœud géré par React, le masquer et ajouter les clones à côté ; un `MutationObserver` (`ILL.auto`) réapplique l'illustration dès que la page réelle apparaît, avant la peinture ;
+- `tester_illus.js` : banc d'essai sans tempo (7 cas, 10 s chacun) au lieu d'une passe complète de 2 min 30.
+
+**Ce qui est réel** : accueil, menu des applications, Studio de données, « Données connectées », fiche de la table (Détails, Champs avec défilement, Segments, Mesures), appli principale, page de collection « Données », « + Nouveau » > Question, sélecteur de données, menu « Plus d'actions ». **Illustré** : page « Couche sémantique », fenêtre de publication, notifications « Publié » / « Dépublié », onglet « Dépendances » (13 questions, liste des 5 questions de l'original avec leurs noms FR de 001), section « Bibliothèque » de la barre latérale, Products en tête de la liste courte, « Parcourir tout » (Bibliothèque > Données > Products), « Dépublier » et sa fenêtre.
+
+### Temps par phase (horloge murale, session démarrée à 08:30:42 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes, état de `main` et des sessions, réservation de 057 poussée, message aux sœurs, question à l'utilisateur (Pro), vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 4 min | 0:04 |
+| Analyse : planches, transcription, 12 zooms ×1,59 par ORB (`detecter_zooms` : 0), 53 actions à 4 i/s, habillage, contenu exhaustif des 27 écrans de la Bibliothèque | **Analyse** (Sonnet 5.5, `medium`) | 20 min 12 (1 212 s) | 0:24 |
+| En parallèle : Metabase 0.65.6.3 FR, glossaire, `preparer_donnees.py`, instantané, exploration de l'édition libre (Studio, pages Pro, composants réutilisables : arborescence de « Extraits SQL », sélecteur, panneau de la table) | principal | ≈ 20 min | — |
+| Scénario + `illus.js` : modèles capturés, 4 passes `--debug` (conflits de classes `__m__`, CSS chargée à la demande, **CSP** de Metabase), banc d'essai, 7 écrans illustrés, TERMINÉ | principal | 28 min | 0:52 |
+| Traduction voyante : 30 répliques, 31 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 19 (259 s) | 0:57 |
+| En parallèle : `cartes.py` (carte de titre, carte de fin), zooms et cartes dans `config.json`, prise 1 (attente de 15 s sur un `placeholder` : corrigée) | principal | ≈ 6 min | — |
+| Voix : test sur la réplique 1, 29 autres, assemblage (décalage max 0,06 s), -16,3 LUFS, transcription | **Voix** (Haiku 5.5, `low`) | 1 min 45 (105 s) | 0:59 |
+| Prise 2, deux rendus d'essai (cartes, fin), rendu complet (243 s) | principal | 8 min | **1:07 (première version livrable)** |
+| Contrôle qualité : 27 clics mesurés à 8-30 i/s, 12 paliers, transcription, artefacts | **QA** (Opus 5.5, `high`) | 11 min 12 (672 s) | 1:18 |
+| Corrections QA (latence +0,25 s par `--t0`, flash de la page Pro, attente de l'arbre complet, toast avant le survol, 4 paliers recalés sans bandes bleues, 2 panoramiques), prise 3 (échec : conteneur réutilisé masqué), prise 4, rendu final (226 s), contrôle par bandes d'images | principal | 11 min | 1:29 |
+| Livraison : READMEs, RETEX, PIÈGES v57, fusion de `main`, commit, push | principal | ≈ 6 min | **≈ 1 h 35** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent de scénario par scène : le scénario et les illustrations sont liés (mêmes modèles capturés), écrits par le principal.
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Analyse 393 k ; Traducteur 160 k ; Voix 83 k ; QA 226 k.
+ElevenLabs : 30 répliques en une prise, aucune régénération, ≈ 1 107 caractères lus ; compteur 81 681 → 82 176 (**+495**) sur 131 000.
+
+### Ce qui a marché
+- **Illustrer avec les composants réels de la même instance** : rendu indiscernable de Metabase (polices, couleurs du thème sombre, icônes), libellés officiels, et aucune maquette à dessiner. Un composant libre qui ressemble à l'écran Pro (« Extraits SQL » ↔ Bibliothèque, sélecteur de données ↔ fenêtre de publication) est le meilleur point de départ.
+- **Banc d'essai des illustrations** (`tester_illus.js` + modèles en cache) : 10 s par essai au lieu d'une passe complète.
+- **Zone sans bandes bleues calculée** plutôt que tâtonnée : pour un zoom f sur une fenêtre (x0, y0, l, h) dans un cadre W×H, le point fixe doit rester dans [f·x0/(f−1), (f·(x0+l)−W)/(f−1)] × [f·y0/(f−1), (f·(y0+h)−H)/(f−1)] (px de l'image), soit ici x ∈ [211, 1529], y ∈ [270, 538] CSS.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v57 »)
+1. **CSP de Metabase** : `style-src 'nonce-…'` et `style-src-attr 'self'` : les `<style>` ajoutés et les attributs `style` d'un HTML inséré sont ignorés.
+2. Classes `__m__-rNN` de Mantine numérotées par page : collisions entre les modèles capturés et la page filmée.
+3. Feuilles de style des pages chargées à la demande : absentes de la page filmée.
+4. React réutilise le conteneur masqué pour la page suivante : la page d'arrivée reste invisible (prise 3 perdue).
+5. Attente sur `getByText` d'un `placeholder` : jamais trouvée, 15 s de retard (prise 1).
+
+### Reste imparfait
+Fonction Pro montrée en illustration (badge) ; la fiche de la table est celle de « Données connectées » (pas de page Products dédiée ni d'aperçu des lignes comme en version 59) ; pas de bulle face cam ; « Data actions », « Monitor », « Embedding hub » en anglais (Metabase 0.65.6.3) ; courte page vide à 38,6 s (le « Loading… » de l'original) ; carte de fin révélée ≈ 0,25 s plus tard que l'original ; légères bandes bleues aux entrées de zoom vers les coins (comme l'original).

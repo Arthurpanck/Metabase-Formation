@@ -1,7 +1,7 @@
 # New in Metabase 59: Library (057) → « La Bibliothèque »
 
 Livrée : `videos_fr/La Bibliothèque - FR (doublage Clémence).mp4` (105,17 s = original, 1920×1080, 30 i/s, voix Clémence,
-sans sous-titres). Metabase **0.65.6.3** FR, **édition libre**, **thème sombre**. Détail : `docs/RETEX.md` §62.
+sans sous-titres). Metabase **0.65.6.3** FR, **édition libre**, **thème sombre**. Détail : `docs/RETEX.md` §63.
 
 La Bibliothèque est une fonction **Pro / Enterprise** (jeton de l'édition libre : `library: false`, la page
 « Couche sémantique » n'affiche que « Passer à Pro »). Choix de l'utilisateur : **illustrer**. Tout ce qui existe dans

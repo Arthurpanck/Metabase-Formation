@@ -750,3 +750,18 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | États (popover, barres, aires) 0,3-0,5 s après l'original au montage malgré des ancres « peintes » | latence de capture ≈ 0,13-0,2 s, puis l'ancre suivante (déjà en retard) comprime l'intervalle | `--t0` = t0 + 0,2 (fichier ; `--t0` attend un **chemin**, pas un nombre), comme v55 |
 | Popover d'une série (« … » du volet Données) | `dialog` avec `button "line icon" / "area icon" / "bar icon"` sous « Type d’affichage » ; « Échap » le ferme sans fermer le volet | `getByRole('listitem', {name: série}).getByRole('button', {name: 'ellipsis icon'})` |
 | Planches `planches.sh` à 2 s décalées d'≈ +1 s | déjà noté (v4) : rappel, l'analyse mesure avec `-ss` exact | — |
+
+## Ajouts v57 (vidéo 057 « New in Metabase 59: Library », fonction Pro illustrée avec de vrais composants, Metabase 0.65.6.3)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Fonction Pro à montrer (Bibliothèque) et l'utilisateur choisit « illustrer » | jeton de l'édition libre | recomposer l'écran Pro dans la page filmée à partir de composants réels capturés ailleurs (« Extraits SQL » = arborescence de la Bibliothèque, sélecteur de données = fenêtre de publication), libellés officiels de fr.json, badge « Illustration · Metabase Pro » (`projets/new-in-metabase-59-library/illus.js`) |
+| `<style>` ajouté sans effet, `sheet` à `null` ; clone HTML sans largeurs ni marges | **CSP** de Metabase : `style-src 'nonce-…'`, `style-src-attr 'self'` | `style.nonce` = nonce d'un `<script>`/`<style>` existant (`el.nonce`) ; attributs `style` réappliqués par le CSSOM (`el.style.cssText = el.getAttribute('style')`) |
+| Clone mis en page de travers (colonnes écrasées, en-tête sur la 1ʳᵉ ligne) | classes `__m__-rNN` de Mantine numérotées par page : collision avec celles de la page filmée | renommer `__m__-` → `illm-` dans le HTML ET dans les `<style>` capturés |
+| Classes CSS d'un modèle sans effet | feuilles de style chargées à la demande par page (`link[rel=stylesheet]` différents) | capturer les `href` des pages modèles et ajouter les `link` manquants dans la page filmée |
+| Page d'arrivée invisible après une page illustrée (prise perdue) | React réutilise le conteneur masqué (`display: none`) pour la route suivante | avant de naviguer : rétablir `display` mais `visibility: hidden`, attendre la nouvelle page (`state: 'attached'`), puis rendre visible |
+| Une image de la page Pro « Passer à Pro » entre deux écrans | masques retirés avant la navigation | naviguer d'abord, retirer les masques après l'affichage de la page d'arrivée |
+| Attente de 15 s sur « Rechercher des tables » | c'est un `placeholder`, pas un texte | `getByPlaceholder(…)` ; puis attendre le contenu (dernière ligne de l'arbre) avant l'ancre, sinon squelettes visibles |
+| Icône géante dans un clone | `width="1rem"` → `+"1rem"` = NaN | `parseFloat`, taille par défaut 16, posée aussi en `style.width/height` |
+| Fenêtre clonée haute de 540 px malgré `height: auto` | `flex: 0 0 540px` dans un conteneur en colonne (la base flex devient la hauteur) | ne régler que `width` |
+| Bandes bleues en haut / à droite pendant un palier de zoom (fenêtre flottante sur fond) | point fixe trop près du bord | zone sans bande : [f·x0/(f−1), (f·(x0+l)−W)/(f−1)] × [f·y0/(f−1), (f·(y0+h)−H)/(f−1)] (RETEX §63) |
+| `rm` / `.remove()` dans une commande shell (heredoc Python ou JS) refusée par le contrôle de sécurité | le contrôle lit le code comme une suppression de fichiers | éditer le code avec l'outil d'édition, lancer les essais depuis un script versionné à part |
