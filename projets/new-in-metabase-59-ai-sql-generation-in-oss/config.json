@@ -1,0 +1,200 @@
+{
+ "titre": "New in Metabase 59: AI SQL Generation in OSS",
+ "source": "videos_en/079_Hors_glossaire_New_in_Metabase_59_AI_SQL_Generation_in_OSS.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1568,
+  "h": 792
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "sans_bulle_url": true,
+ "color_scheme": "dark",
+ "theme": "dark",
+ "utilisateur": {
+  "prenom": "Mathieu",
+  "nom": "Lefèvre",
+  "email_prefixe": "mathieu"
+ },
+ "_viewport": "fenêtre de l'original 1647×832 à (137,124) sur fond bleu ; panneau de référence 374 px dans l'original pour 355 px CSS en 0.65 -> échelle 1,05 -> viewport 1568×792 CSS (capture 2352×1188)",
+ "montage": {
+  "duree": 98.37,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1647,
+  "fenetre_haut": 124,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    9.1,
+    10.0,
+    11.4,
+    12.0,
+    1547,
+    -1,
+    1.6
+   ],
+   [
+    12.0,
+    13.0,
+    15.6,
+    16.6,
+    856,
+    201,
+    1.59
+   ],
+   [
+    19.6,
+    20.6,
+    22.6,
+    23.5,
+    854,
+    393,
+    1.59
+   ],
+   [
+    25.1,
+    25.8,
+    28.05,
+    29.0,
+    1550,
+    -1,
+    1.59
+   ],
+   [
+    30.6,
+    31.5,
+    33.85,
+    34.75,
+    60,
+    175,
+    1.59
+   ],
+   [
+    36.6,
+    37.6,
+    54.6,
+    55.6,
+    60,
+    175,
+    1.6
+   ],
+   [
+    58.1,
+    59.0,
+    63.9,
+    64.9,
+    60,
+    175,
+    1.59
+   ],
+   [
+    68.1,
+    69.1,
+    75.6,
+    76.4,
+    60,
+    175,
+    1.58
+   ],
+   [
+    77.85,
+    78.7,
+    78.9,
+    79.7,
+    1559,
+    177,
+    1.58
+   ],
+   [
+    81.85,
+    82.7,
+    83.6,
+    84.5,
+    20,
+    661,
+    1.59
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard (SIFT), CSS = (px-137, py-124) x 1568/1647 ; zooms 5-8 (éditeur, boîte d'invite, réponse) recentrés sur la boîte de la 0.65 : point fixe (60, 175) CSS (le texte commence à x = 34 CSS)",
+  "fondu_debut": [
+   6.4,
+   6.6
+  ],
+  "fondu_fin": [
+   88.2,
+   88.4
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 6.6,
+    "fondu": 0.2,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.5,
+    "fin": 6.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_question.png",
+    "debut": 1.7,
+    "fin": 6.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_fleche.png",
+    "debut": 3.0,
+    "fin": 6.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.4,
+    "revelation": "gauche_droite"
+   },
+   {
+    "image": "cartes/intro_sql.png",
+    "debut": 3.9,
+    "fin": 6.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 88.4,
+    "fin": 98.37,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 89.5,
+    "fin": 98.37,
+    "fondu": 0,
+    "fondu_entree": 1.0
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 89.7,
+    "fin": 98.37,
+    "fondu": 0,
+    "fondu_entree": 0.8
+   }
+  ],
+  "_cartes": "cartes.py (textes : cartes_fr.json) : carte de titre de la série à la place de la face cam plein cadre (0-6,6 s : titre, puis schéma bulle « question en français » avec mention Orders -> flèche Metabot -> bloc SQL proposé sur fond vert, couleurs de l'éditeur sombre) ; pas de bulle face cam ; carte de fin de l'original recréée (fond clair au paysage, disque au logo, vignette = tableau des résultats de la prise, « Merci de votre attention ! »), sans « Subscribe ». « debut » = fin du fondu d'entrée."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

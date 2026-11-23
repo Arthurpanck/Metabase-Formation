@@ -1,0 +1,2304 @@
+{
+ "source": "videos_en/079_Hors_glossaire_New_in_Metabase_59_AI_SQL_Generation_in_OSS.mp4",
+ "duree": 98.37,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 3.68,
+   "texte_en": "In meta base version 59 we released sequel generation",
+   "texte_en_corrige": "In Metabase version 59, we released SQL generation",
+   "mots": [
+    [
+     0.0,
+     0.66,
+     "In"
+    ],
+    [
+     0.66,
+     0.84,
+     "meta"
+    ],
+    [
+     0.84,
+     1.08,
+     "base"
+    ],
+    [
+     1.08,
+     1.42,
+     "version"
+    ],
+    [
+     1.42,
+     1.96,
+     "59"
+    ],
+    [
+     1.96,
+     2.4,
+     "we"
+    ],
+    [
+     2.4,
+     2.78,
+     "released"
+    ],
+    [
+     2.78,
+     3.16,
+     "sequel"
+    ],
+    [
+     3.16,
+     3.68,
+     "generation"
+    ]
+   ]
+  },
+  {
+   "t": 3.68,
+   "fin": 5.32,
+   "texte_en": "on self-hosted instances.",
+   "texte_en_corrige": "on self-hosted instances.",
+   "mots": [
+    [
+     3.68,
+     4.14,
+     "on"
+    ],
+    [
+     4.14,
+     4.46,
+     "self"
+    ],
+    [
+     4.46,
+     4.9,
+     "-hosted"
+    ],
+    [
+     4.9,
+     5.32,
+     "instances."
+    ]
+   ]
+  },
+  {
+   "t": 5.64,
+   "fin": 8.38,
+   "texte_en": "Let me show you here I'm running the open source version",
+   "texte_en_corrige": "Let me show you. Here, I'm running the open source version",
+   "mots": [
+    [
+     5.64,
+     5.9,
+     "Let"
+    ],
+    [
+     5.9,
+     6.02,
+     "me"
+    ],
+    [
+     6.02,
+     6.18,
+     "show"
+    ],
+    [
+     6.18,
+     6.36,
+     "you"
+    ],
+    [
+     6.36,
+     6.92,
+     "here"
+    ],
+    [
+     6.92,
+     7.2,
+     "I'm"
+    ],
+    [
+     7.2,
+     7.36,
+     "running"
+    ],
+    [
+     7.36,
+     7.52,
+     "the"
+    ],
+    [
+     7.52,
+     7.74,
+     "open"
+    ],
+    [
+     7.74,
+     7.94,
+     "source"
+    ],
+    [
+     7.94,
+     8.38,
+     "version"
+    ]
+   ]
+  },
+  {
+   "t": 8.38,
+   "fin": 12.12,
+   "texte_en": "of meta base So I'm gonna navigate to our admin and",
+   "texte_en_corrige": "of Metabase. So I'm going to navigate to our admin, and",
+   "mots": [
+    [
+     8.38,
+     8.58,
+     "of"
+    ],
+    [
+     8.58,
+     8.78,
+     "meta"
+    ],
+    [
+     8.78,
+     9.08,
+     "base"
+    ],
+    [
+     9.08,
+     9.24,
+     "So"
+    ],
+    [
+     9.24,
+     9.34,
+     "I'm"
+    ],
+    [
+     9.34,
+     9.44,
+     "gonna"
+    ],
+    [
+     9.44,
+     9.96,
+     "navigate"
+    ],
+    [
+     9.96,
+     10.5,
+     "to"
+    ],
+    [
+     10.5,
+     10.82,
+     "our"
+    ],
+    [
+     10.82,
+     11.42,
+     "admin"
+    ],
+    [
+     11.42,
+     12.12,
+     "and"
+    ]
+   ]
+  },
+  {
+   "t": 12.12,
+   "fin": 15.38,
+   "texte_en": "I'll go to AI and now you can connect to a model So",
+   "texte_en_corrige": "I'll go to AI, and now you can connect to a model. So",
+   "mots": [
+    [
+     12.12,
+     12.3,
+     "I'll"
+    ],
+    [
+     12.3,
+     12.42,
+     "go"
+    ],
+    [
+     12.42,
+     12.64,
+     "to"
+    ],
+    [
+     12.64,
+     13.06,
+     "AI"
+    ],
+    [
+     13.06,
+     13.48,
+     "and"
+    ],
+    [
+     13.48,
+     13.68,
+     "now"
+    ],
+    [
+     13.68,
+     13.82,
+     "you"
+    ],
+    [
+     13.82,
+     14.0,
+     "can"
+    ],
+    [
+     14.0,
+     14.26,
+     "connect"
+    ],
+    [
+     14.26,
+     14.46,
+     "to"
+    ],
+    [
+     14.46,
+     14.56,
+     "a"
+    ],
+    [
+     14.56,
+     14.88,
+     "model"
+    ],
+    [
+     14.88,
+     15.38,
+     "So"
+    ]
+   ]
+  },
+  {
+   "t": 15.38,
+   "fin": 18.3,
+   "texte_en": "I'm gonna go ahead and paste in my anthropic key.",
+   "texte_en_corrige": "I'm going to go ahead and paste in my Anthropic key.",
+   "mots": [
+    [
+     15.38,
+     15.66,
+     "I'm"
+    ],
+    [
+     15.66,
+     15.76,
+     "gonna"
+    ],
+    [
+     15.76,
+     16.02,
+     "go"
+    ],
+    [
+     16.02,
+     16.28,
+     "ahead"
+    ],
+    [
+     16.28,
+     16.52,
+     "and"
+    ],
+    [
+     16.52,
+     16.78,
+     "paste"
+    ],
+    [
+     16.78,
+     17.08,
+     "in"
+    ],
+    [
+     17.08,
+     17.32,
+     "my"
+    ],
+    [
+     17.32,
+     17.98,
+     "anthropic"
+    ],
+    [
+     17.98,
+     18.3,
+     "key."
+    ]
+   ]
+  },
+  {
+   "t": 18.36,
+   "fin": 21.84,
+   "texte_en": "I'm gonna select the model I'll go ahead and keep",
+   "texte_en_corrige": "I'm going to select the model. I'll go ahead and keep",
+   "mots": [
+    [
+     18.36,
+     18.88,
+     "I'm"
+    ],
+    [
+     18.88,
+     18.96,
+     "gonna"
+    ],
+    [
+     18.96,
+     19.38,
+     "select"
+    ],
+    [
+     19.38,
+     19.56,
+     "the"
+    ],
+    [
+     19.56,
+     20.08,
+     "model"
+    ],
+    [
+     20.639999999999997,
+     21.16,
+     "I'll"
+    ],
+    [
+     21.16,
+     21.28,
+     "go"
+    ],
+    [
+     21.28,
+     21.48,
+     "ahead"
+    ],
+    [
+     21.48,
+     21.66,
+     "and"
+    ],
+    [
+     21.66,
+     21.84,
+     "keep"
+    ]
+   ]
+  },
+  {
+   "t": 21.84,
+   "fin": 26.02,
+   "texte_en": "it on this opus 4.6 And then if we navigate back to",
+   "texte_en_corrige": "it on this Opus 4.6. And then if we navigate back to",
+   "mots": [
+    [
+     21.84,
+     21.96,
+     "it"
+    ],
+    [
+     21.96,
+     22.08,
+     "on"
+    ],
+    [
+     22.08,
+     22.26,
+     "this"
+    ],
+    [
+     22.26,
+     22.76,
+     "opus"
+    ],
+    [
+     22.76,
+     23.02,
+     "4"
+    ],
+    [
+     23.02,
+     23.78,
+     ".6"
+    ],
+    [
+     23.78,
+     24.54,
+     "And"
+    ],
+    [
+     24.54,
+     24.7,
+     "then"
+    ],
+    [
+     24.7,
+     24.84,
+     "if"
+    ],
+    [
+     24.84,
+     25.0,
+     "we"
+    ],
+    [
+     25.0,
+     25.48,
+     "navigate"
+    ],
+    [
+     25.48,
+     25.82,
+     "back"
+    ],
+    [
+     25.82,
+     26.02,
+     "to"
+    ]
+   ]
+  },
+  {
+   "t": 26.02,
+   "fin": 28.72,
+   "texte_en": "the main app and we do a sequel query,",
+   "texte_en_corrige": "the main app and we do a SQL query,",
+   "mots": [
+    [
+     26.02,
+     26.16,
+     "the"
+    ],
+    [
+     26.16,
+     26.36,
+     "main"
+    ],
+    [
+     26.36,
+     26.7,
+     "app"
+    ],
+    [
+     26.7,
+     27.06,
+     "and"
+    ],
+    [
+     27.06,
+     27.24,
+     "we"
+    ],
+    [
+     27.24,
+     27.56,
+     "do"
+    ],
+    [
+     27.56,
+     27.86,
+     "a"
+    ],
+    [
+     27.86,
+     28.26,
+     "sequel"
+    ],
+    [
+     28.26,
+     28.72,
+     "query,"
+    ]
+   ]
+  },
+  {
+   "t": 28.72,
+   "fin": 30.96,
+   "texte_en": "you'll see something new So if you look here,",
+   "texte_en_corrige": "you'll see something new. So if you look here,",
+   "mots": [
+    [
+     28.72,
+     29.14,
+     "you'll"
+    ],
+    [
+     29.14,
+     29.28,
+     "see"
+    ],
+    [
+     29.28,
+     29.58,
+     "something"
+    ],
+    [
+     29.58,
+     29.86,
+     "new"
+    ],
+    [
+     29.86,
+     30.36,
+     "So"
+    ],
+    [
+     30.36,
+     30.52,
+     "if"
+    ],
+    [
+     30.52,
+     30.64,
+     "you"
+    ],
+    [
+     30.64,
+     30.78,
+     "look"
+    ],
+    [
+     30.78,
+     30.96,
+     "here,"
+    ]
+   ]
+  },
+  {
+   "t": 31.1,
+   "fin": 34.24,
+   "texte_en": "it says press command shift I top sequel generated",
+   "texte_en_corrige": "it says press Command Shift I to have SQL generated for you.",
+   "mots": [
+    [
+     31.1,
+     31.14,
+     "it"
+    ],
+    [
+     31.14,
+     31.34,
+     "says"
+    ],
+    [
+     31.34,
+     31.84,
+     "press"
+    ],
+    [
+     31.84,
+     32.3,
+     "command"
+    ],
+    [
+     32.3,
+     32.64,
+     "shift"
+    ],
+    [
+     32.64,
+     33.06,
+     "I"
+    ],
+    [
+     33.06,
+     33.36,
+     "top"
+    ],
+    [
+     33.36,
+     33.62,
+     "sequel"
+    ],
+    [
+     33.62,
+     34.24,
+     "generated"
+    ]
+   ]
+  },
+  {
+   "t": 34.24,
+   "fin": 37.64,
+   "texte_en": "for you So we'll press command shift I and it says",
+   "texte_en_corrige": "So we'll press Command Shift I, and it says",
+   "mots": [
+    [
+     34.24,
+     34.54,
+     "for"
+    ],
+    [
+     34.54,
+     34.74,
+     "you"
+    ],
+    [
+     34.74,
+     34.98,
+     "So"
+    ],
+    [
+     34.98,
+     35.2,
+     "we'll"
+    ],
+    [
+     35.2,
+     35.4,
+     "press"
+    ],
+    [
+     35.4,
+     35.76,
+     "command"
+    ],
+    [
+     35.76,
+     36.1,
+     "shift"
+    ],
+    [
+     36.1,
+     36.62,
+     "I"
+    ],
+    [
+     36.62,
+     37.38,
+     "and"
+    ],
+    [
+     37.38,
+     37.48,
+     "it"
+    ],
+    [
+     37.48,
+     37.64,
+     "says"
+    ]
+   ]
+  },
+  {
+   "t": 37.64,
+   "fin": 39.96,
+   "texte_en": "first tell med about which tables to use I'm gonna",
+   "texte_en_corrige": "first, tell Metabot which tables to use. I'm going to",
+   "mots": [
+    [
+     37.64,
+     37.94,
+     "first"
+    ],
+    [
+     37.94,
+     38.26,
+     "tell"
+    ],
+    [
+     38.26,
+     38.46,
+     "med"
+    ],
+    [
+     38.46,
+     38.62,
+     "about"
+    ],
+    [
+     38.62,
+     38.84,
+     "which"
+    ],
+    [
+     38.84,
+     39.14,
+     "tables"
+    ],
+    [
+     39.14,
+     39.38,
+     "to"
+    ],
+    [
+     39.38,
+     39.58,
+     "use"
+    ],
+    [
+     39.58,
+     39.9,
+     "I'm"
+    ],
+    [
+     39.9,
+     39.96,
+     "gonna"
+    ]
+   ]
+  },
+  {
+   "t": 39.96,
+   "fin": 42.34,
+   "texte_en": "use order so I'll start typing it in you can see it",
+   "texte_en_corrige": "use Orders, so I'll start typing it in. You can see it",
+   "mots": [
+    [
+     39.96,
+     40.18,
+     "use"
+    ],
+    [
+     40.18,
+     40.52,
+     "order"
+    ],
+    [
+     40.52,
+     40.78,
+     "so"
+    ],
+    [
+     40.78,
+     40.88,
+     "I'll"
+    ],
+    [
+     40.88,
+     41.12,
+     "start"
+    ],
+    [
+     41.12,
+     41.42,
+     "typing"
+    ],
+    [
+     41.42,
+     41.58,
+     "it"
+    ],
+    [
+     41.58,
+     41.84,
+     "in"
+    ],
+    [
+     41.84,
+     42.02,
+     "you"
+    ],
+    [
+     42.02,
+     42.12,
+     "can"
+    ],
+    [
+     42.12,
+     42.24,
+     "see"
+    ],
+    [
+     42.24,
+     42.34,
+     "it"
+    ]
+   ]
+  },
+  {
+   "t": 42.34,
+   "fin": 44.92,
+   "texte_en": "pops up for me Down here.",
+   "texte_en_corrige": "pops up for me down here.",
+   "mots": [
+    [
+     42.34,
+     42.52,
+     "pops"
+    ],
+    [
+     42.52,
+     42.72,
+     "up"
+    ],
+    [
+     42.72,
+     42.96,
+     "for"
+    ],
+    [
+     42.96,
+     43.22,
+     "me"
+    ],
+    [
+     44.16,
+     44.66,
+     "Down"
+    ],
+    [
+     44.66,
+     44.92,
+     "here."
+    ]
+   ]
+  },
+  {
+   "t": 44.92,
+   "fin": 47.22,
+   "texte_en": "You can ask your question in natural language.",
+   "texte_en_corrige": "You can ask your question in natural language.",
+   "mots": [
+    [
+     44.92,
+     45.14,
+     "You"
+    ],
+    [
+     45.14,
+     45.26,
+     "can"
+    ],
+    [
+     45.26,
+     45.46,
+     "ask"
+    ],
+    [
+     45.46,
+     45.68,
+     "your"
+    ],
+    [
+     45.68,
+     46.22,
+     "question"
+    ],
+    [
+     46.22,
+     46.42,
+     "in"
+    ],
+    [
+     46.42,
+     46.76,
+     "natural"
+    ],
+    [
+     46.76,
+     47.22,
+     "language."
+    ]
+   ]
+  },
+  {
+   "t": 47.22,
+   "fin": 50.82,
+   "texte_en": "You can also do app mentions So if I needed to reference",
+   "texte_en_corrige": "You can also do @ mentions. So if I needed to reference",
+   "mots": [
+    [
+     47.22,
+     47.72,
+     "You"
+    ],
+    [
+     47.72,
+     47.8,
+     "can"
+    ],
+    [
+     47.8,
+     48.0,
+     "also"
+    ],
+    [
+     48.0,
+     48.28,
+     "do"
+    ],
+    [
+     48.28,
+     48.54,
+     "app"
+    ],
+    [
+     48.54,
+     48.98,
+     "mentions"
+    ],
+    [
+     48.98,
+     49.42,
+     "So"
+    ],
+    [
+     49.42,
+     49.56,
+     "if"
+    ],
+    [
+     49.56,
+     49.78,
+     "I"
+    ],
+    [
+     49.78,
+     50.28,
+     "needed"
+    ],
+    [
+     50.28,
+     50.5,
+     "to"
+    ],
+    [
+     50.5,
+     50.82,
+     "reference"
+    ]
+   ]
+  },
+  {
+   "t": 50.82,
+   "fin": 51.46,
+   "texte_en": "another table,",
+   "texte_en_corrige": "another table,",
+   "mots": [
+    [
+     50.82,
+     51.08,
+     "another"
+    ],
+    [
+     51.08,
+     51.46,
+     "table,"
+    ]
+   ]
+  },
+  {
+   "t": 51.46,
+   "fin": 54.84,
+   "texte_en": "I could say and I could select that but for this one",
+   "texte_en_corrige": "I could say @ and I could select that. But for this one,",
+   "mots": [
+    [
+     51.46,
+     51.68,
+     "I"
+    ],
+    [
+     51.68,
+     51.8,
+     "could"
+    ],
+    [
+     51.8,
+     51.98,
+     "say"
+    ],
+    [
+     51.98,
+     52.44,
+     "and"
+    ],
+    [
+     52.44,
+     52.74,
+     "I"
+    ],
+    [
+     52.74,
+     52.9,
+     "could"
+    ],
+    [
+     52.9,
+     53.34,
+     "select"
+    ],
+    [
+     53.34,
+     53.74,
+     "that"
+    ],
+    [
+     53.74,
+     54.26,
+     "but"
+    ],
+    [
+     54.26,
+     54.46,
+     "for"
+    ],
+    [
+     54.46,
+     54.62,
+     "this"
+    ],
+    [
+     54.62,
+     54.84,
+     "one"
+    ]
+   ]
+  },
+  {
+   "t": 54.84,
+   "fin": 59.6,
+   "texte_en": "let's just paste in some natural language and What",
+   "texte_en_corrige": "let's just paste in some natural language. And what",
+   "mots": [
+    [
+     54.84,
+     55.26,
+     "let's"
+    ],
+    [
+     55.26,
+     55.46,
+     "just"
+    ],
+    [
+     55.46,
+     56.0,
+     "paste"
+    ],
+    [
+     56.0,
+     56.36,
+     "in"
+    ],
+    [
+     56.36,
+     56.86,
+     "some"
+    ],
+    [
+     56.86,
+     57.48,
+     "natural"
+    ],
+    [
+     57.48,
+     58.12,
+     "language"
+    ],
+    [
+     58.12,
+     58.379999999999995,
+     "and"
+    ],
+    [
+     59.080000000000005,
+     59.6,
+     "What"
+    ]
+   ]
+  },
+  {
+   "t": 59.6,
+   "fin": 62.58,
+   "texte_en": "I'm saying here is I need a count of orders by month",
+   "texte_en_corrige": "I'm saying here is I need a count of orders by month",
+   "mots": [
+    [
+     59.6,
+     60.12,
+     "I'm"
+    ],
+    [
+     60.12,
+     60.34,
+     "saying"
+    ],
+    [
+     60.34,
+     60.6,
+     "here"
+    ],
+    [
+     60.6,
+     60.82,
+     "is"
+    ],
+    [
+     60.82,
+     61.0,
+     "I"
+    ],
+    [
+     61.0,
+     61.18,
+     "need"
+    ],
+    [
+     61.18,
+     61.26,
+     "a"
+    ],
+    [
+     61.26,
+     61.5,
+     "count"
+    ],
+    [
+     61.5,
+     61.76,
+     "of"
+    ],
+    [
+     61.76,
+     62.02,
+     "orders"
+    ],
+    [
+     62.02,
+     62.32,
+     "by"
+    ],
+    [
+     62.32,
+     62.58,
+     "month"
+    ]
+   ]
+  },
+  {
+   "t": 62.58,
+   "fin": 66.5,
+   "texte_en": "for 2025 I'm gonna send that over to Metabot and we'll",
+   "texte_en_corrige": "for 2025. I'm going to send that over to Metabot, and we'll",
+   "mots": [
+    [
+     62.58,
+     62.86,
+     "for"
+    ],
+    [
+     62.86,
+     63.48,
+     "2025"
+    ],
+    [
+     63.48,
+     64.5,
+     "I'm"
+    ],
+    [
+     64.5,
+     64.58,
+     "gonna"
+    ],
+    [
+     64.58,
+     64.88,
+     "send"
+    ],
+    [
+     64.88,
+     65.1,
+     "that"
+    ],
+    [
+     65.1,
+     65.38,
+     "over"
+    ],
+    [
+     65.38,
+     65.6,
+     "to"
+    ],
+    [
+     65.6,
+     66.06,
+     "Metabot"
+    ],
+    [
+     66.06,
+     66.32,
+     "and"
+    ],
+    [
+     66.32,
+     66.5,
+     "we'll"
+    ]
+   ]
+  },
+  {
+   "t": 66.5,
+   "fin": 71.12,
+   "texte_en": "see what it returns So it returned some sequel for",
+   "texte_en_corrige": "see what it returns. So it returned some SQL for",
+   "mots": [
+    [
+     66.5,
+     66.74,
+     "see"
+    ],
+    [
+     66.74,
+     67.12,
+     "what"
+    ],
+    [
+     67.12,
+     67.24,
+     "it"
+    ],
+    [
+     67.24,
+     67.62,
+     "returns"
+    ],
+    [
+     69.06,
+     69.58,
+     "So"
+    ],
+    [
+     69.58,
+     69.88,
+     "it"
+    ],
+    [
+     69.88,
+     70.22,
+     "returned"
+    ],
+    [
+     70.22,
+     70.46,
+     "some"
+    ],
+    [
+     70.46,
+     70.8,
+     "sequel"
+    ],
+    [
+     70.8,
+     71.12,
+     "for"
+    ]
+   ]
+  },
+  {
+   "t": 71.12,
+   "fin": 74.86,
+   "texte_en": "me So now I can review it to make sure that this looks",
+   "texte_en_corrige": "me. So now I can review it to make sure that this looks",
+   "mots": [
+    [
+     71.12,
+     71.38,
+     "me"
+    ],
+    [
+     71.38,
+     71.76,
+     "So"
+    ],
+    [
+     71.76,
+     71.9,
+     "now"
+    ],
+    [
+     71.9,
+     72.06,
+     "I"
+    ],
+    [
+     72.06,
+     72.22,
+     "can"
+    ],
+    [
+     72.22,
+     72.56,
+     "review"
+    ],
+    [
+     72.56,
+     72.82,
+     "it"
+    ],
+    [
+     72.82,
+     73.22,
+     "to"
+    ],
+    [
+     73.22,
+     73.38,
+     "make"
+    ],
+    [
+     73.38,
+     73.6,
+     "sure"
+    ],
+    [
+     73.6,
+     73.84,
+     "that"
+    ],
+    [
+     73.84,
+     74.22,
+     "this"
+    ],
+    [
+     74.22,
+     74.86,
+     "looks"
+    ]
+   ]
+  },
+  {
+   "t": 74.86,
+   "fin": 75.54,
+   "texte_en": "accurate.",
+   "texte_en_corrige": "accurate.",
+   "mots": [
+    [
+     74.86,
+     75.54,
+     "accurate."
+    ]
+   ]
+  },
+  {
+   "t": 75.72,
+   "fin": 78.92,
+   "texte_en": "I'm happy with it So I'll go ahead and accept proposed",
+   "texte_en_corrige": "I'm happy with it. So I'll go ahead and accept proposed",
+   "mots": [
+    [
+     75.72,
+     76.24,
+     "I'm"
+    ],
+    [
+     76.24,
+     76.44,
+     "happy"
+    ],
+    [
+     76.44,
+     76.68,
+     "with"
+    ],
+    [
+     76.68,
+     76.94,
+     "it"
+    ],
+    [
+     76.94,
+     77.18,
+     "So"
+    ],
+    [
+     77.18,
+     77.42,
+     "I'll"
+    ],
+    [
+     77.42,
+     77.58,
+     "go"
+    ],
+    [
+     77.58,
+     77.84,
+     "ahead"
+    ],
+    [
+     77.84,
+     78.06,
+     "and"
+    ],
+    [
+     78.06,
+     78.48,
+     "accept"
+    ],
+    [
+     78.48,
+     78.92,
+     "proposed"
+    ]
+   ]
+  },
+  {
+   "t": 78.92,
+   "fin": 83.18,
+   "texte_en": "change and then I can go ahead and give it a run So",
+   "texte_en_corrige": "changes, and then I can go ahead and give it a run. So",
+   "mots": [
+    [
+     78.92,
+     79.54,
+     "change"
+    ],
+    [
+     79.54,
+     80.34,
+     "and"
+    ],
+    [
+     80.34,
+     80.6,
+     "then"
+    ],
+    [
+     80.6,
+     80.9,
+     "I"
+    ],
+    [
+     80.9,
+     81.06,
+     "can"
+    ],
+    [
+     81.06,
+     81.24,
+     "go"
+    ],
+    [
+     81.24,
+     81.48,
+     "ahead"
+    ],
+    [
+     81.48,
+     81.74,
+     "and"
+    ],
+    [
+     81.74,
+     81.94,
+     "give"
+    ],
+    [
+     81.94,
+     82.04,
+     "it"
+    ],
+    [
+     82.04,
+     82.14,
+     "a"
+    ],
+    [
+     82.14,
+     82.36,
+     "run"
+    ],
+    [
+     82.36,
+     83.18,
+     "So"
+    ]
+   ]
+  },
+  {
+   "t": 83.18,
+   "fin": 84.28,
+   "texte_en": "this is super cool.",
+   "texte_en_corrige": "this is super cool.",
+   "mots": [
+    [
+     83.18,
+     83.56,
+     "this"
+    ],
+    [
+     83.56,
+     83.72,
+     "is"
+    ],
+    [
+     83.72,
+     83.98,
+     "super"
+    ],
+    [
+     83.98,
+     84.28,
+     "cool."
+    ]
+   ]
+  },
+  {
+   "t": 84.34,
+   "fin": 87.06,
+   "texte_en": "Give it a try and make sure you check out the docs.",
+   "texte_en_corrige": "Give it a try and make sure you check out the docs.",
+   "mots": [
+    [
+     84.34,
+     84.86,
+     "Give"
+    ],
+    [
+     84.86,
+     84.96,
+     "it"
+    ],
+    [
+     84.96,
+     85.1,
+     "a"
+    ],
+    [
+     85.1,
+     85.46,
+     "try"
+    ],
+    [
+     85.46,
+     85.84,
+     "and"
+    ],
+    [
+     85.84,
+     86.02,
+     "make"
+    ],
+    [
+     86.02,
+     86.18,
+     "sure"
+    ],
+    [
+     86.18,
+     86.36,
+     "you"
+    ],
+    [
+     86.36,
+     86.52,
+     "check"
+    ],
+    [
+     86.52,
+     86.66,
+     "out"
+    ],
+    [
+     86.66,
+     86.82,
+     "the"
+    ],
+    [
+     86.82,
+     87.06,
+     "docs."
+    ]
+   ]
+  },
+  {
+   "t": 87.24,
+   "fin": 91.04,
+   "texte_en": "Cheers You",
+   "texte_en_corrige": "Cheers.",
+   "mots": [
+    [
+     87.24,
+     87.74,
+     "Cheers"
+    ],
+    [
+     90.33999999999999,
+     91.03999999999999,
+     "You"
+    ]
+   ],
+   "note": "Whisper a ajouté « You » (hallucination) : la voix s'arrête à « Cheers » (~88,0)."
+  }
+ ],
+ "phrases_note": "Whisper small.en : « sequel » = SQL, « meta base » = Metabase, « tell med » = Metabot, « order » = Orders, « app mentions » = @ mentions, « top sequel » = to have SQL. Le découpage en 30 répliques suit transcribe (coupures au milieu des phrases) : 0-5,3 intro ; 5,6-18,3 admin/clé ; 18,4-26 modèle ; 26-34,2 ouvrir l'éditeur SQL ; 34,2-51,5 Cmd+Maj+I, table Orders ; 51,5-62,6 @ mentions et invite ; 62,6-75,5 envoi et réponse ; 75,7-84,3 accepter, exécuter ; 84,3-91 conclusion. Aucun appel à s'abonner ou à liker dans la voix ; la carte de fin (88,4-98,4) affiche « Subscribe » (à ne pas reproduire ou à remplacer). Une mention de version : « Metabase version 59 » (phrase 0) et « Opus 4.6 » (phrase 7).",
+ "zooms": [
+  [
+   9.1,
+   10.0,
+   11.4,
+   12.0,
+   1.6
+  ],
+  [
+   12.0,
+   13.0,
+   15.6,
+   16.6,
+   1.59
+  ],
+  [
+   19.6,
+   20.6,
+   22.6,
+   23.5,
+   1.59
+  ],
+  [
+   25.1,
+   25.8,
+   28.05,
+   29.0,
+   1.59
+  ],
+  [
+   30.6,
+   31.5,
+   33.85,
+   34.75,
+   1.59
+  ],
+  [
+   36.6,
+   37.6,
+   54.6,
+   55.6,
+   1.6
+  ],
+  [
+   58.1,
+   59.0,
+   63.9,
+   64.9,
+   1.59
+  ],
+  [
+   68.1,
+   69.1,
+   75.6,
+   76.4,
+   1.58
+  ],
+  [
+   77.85,
+   78.7,
+   78.9,
+   79.7,
+   1.58
+  ],
+  [
+   81.85,
+   82.7,
+   83.6,
+   84.5,
+   1.59
+  ]
+ ],
+ "zooms_detail": [
+  {
+   "entree": [
+    9.1,
+    10.0
+   ],
+   "sortie": [
+    11.4,
+    12.0
+   ],
+   "facteur": 1.6,
+   "point_fixe_px": [
+    1762,
+    123
+   ],
+   "contenu": "Accueil sombre : zoom sur le coin haut-droit (Customize, bouton New, icône des applications) puis menu avatar (Main app / Data studio / Admin) ; page Admin > Settings > General chargée à ~10,9 (point fixe glisse vers (1778,95), facteur 1,51 à 11,0-11,25).",
+   "mesure": "SIFT 4 i/s : 9,25 x1,26 ; 9,5 x1,47 ; 9,75 x1,56 ; 10,0 x1,58 ; 10,75 x1,60 ; 11,0-11,25 x1,51 ; 11,5 x1,40 ; 11,75 x1,10 ; 12,0 x1,00."
+  },
+  {
+   "entree": [
+    12.0,
+    13.0
+   ],
+   "sortie": [
+    15.6,
+    16.6
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    1036,
+    335
+   ],
+   "pan": [
+    [
+     12.5,
+     12.5,
+     239,
+     123
+    ],
+    [
+     13.0,
+     13.0,
+     228,
+     127
+    ],
+    [
+     13.25,
+     13.25,
+     623,
+     285
+    ],
+    [
+     13.5,
+     13.5,
+     887,
+     319
+    ],
+    [
+     13.75,
+     13.75,
+     993,
+     331
+    ],
+    [
+     14.0,
+     14.0,
+     1021,
+     333
+    ],
+    [
+     14.5,
+     14.5,
+     1036,
+     335
+    ]
+   ],
+   "contenu": "Barre d'admin (clic sur l'onglet AI à ~12,35) puis page « Connect to a model », clic dans le champ de clé API ; la caméra glisse du haut-gauche (P=(228,127)) vers P=(1036,335) entre 13,0 et 14,5 ; sortie lente 15,6-16,6.",
+   "mesure": "SIFT : 12,25 x1,14 ; 12,5 x1,44 ; 12,75 x1,55 ; 13,0 x1,58 ; 13,5-15,5 x1,59 ; 15,75 x1,31 ; 16,0 x1,11 ; 16,25 x1,03 ; 16,5 x1,01 ; 16,75 x1,00."
+  },
+  {
+   "entree": [
+    19.6,
+    20.6
+   ],
+   "sortie": [
+    22.6,
+    23.5
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    1034,
+    537
+   ],
+   "contenu": "Liste déroulante « Model » ouverte (9 modèles), Claude Opus 4.6 gardé ; toast « API key saved successfully! » visible avant (18,0-19,5) et réapparaît à 22,75-23,5.",
+   "mesure": "SIFT : 19,75 x1,08 ; 20,0 x1,39 ; 20,25 x1,53 ; 20,5 x1,57 ; 20,75-22,5 x1,59 ; 22,75 x1,30 ; 23,0 x1,11 ; 23,25 x1,03 ; 23,5 x1,01."
+  },
+  {
+   "entree": [
+    25.1,
+    25.8
+   ],
+   "sortie": [
+    28.05,
+    29.0
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    1765,
+    123
+   ],
+   "contenu": "Clic sur l'icône des applications, menu, « Main app » (~25,8), accueil, bouton New, menu (Question / SQL query / Dashboard / Document), « SQL query » (~27,8), chargement de l'éditeur (28,0 « Loading… »).",
+   "mesure": "SIFT : 25,25 x1,31 ; 25,5 x1,50 ; 25,75 x1,56 ; 26,0-28,0 x1,58-1,59 ; 28,25 x1,34 ; 28,5 x1,12 ; 28,75 x1,04 ; 29,0 x1,00."
+  },
+  {
+   "entree": [
+    30.6,
+    31.5
+   ],
+   "sortie": [
+    33.85,
+    34.75
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    312,
+    288
+   ],
+   "contenu": "Éditeur SQL vide, texte d'aide « Write your SQL here, or press ⌘ + Shift + i to have SQL generated for you. » (la voix le lit à 31,1-34,2).",
+   "mesure": "SIFT : 30,75 x1,37 ; 31,0 x1,51 ; 31,25 x1,57 ; 31,5-33,75 x1,59 ; 34,0 x1,33 ; 34,25 x1,10 ; 34,5 x1,03 ; 35,0 x1,00."
+  },
+  {
+   "entree": [
+    36.6,
+    37.6
+   ],
+   "sortie": [
+    54.6,
+    55.6
+   ],
+   "facteur": 1.6,
+   "point_fixe_px": [
+    314,
+    289
+   ],
+   "contenu": "Long palier (17 s) sur la boîte d'invite Metabot (Cmd+Maj+I à ~35,85 déclenche l'ouverture à 35,9-36,0, zoom ensuite) : saisie de « ord » (40,15-40,5), suggestions, clic sur Orders (~42,9), puis « @ » (51,4) et liste de tables ; l'éditeur est vu de la ligne 1 jusqu'à la liste @ ; sortie 54,6-55,6.",
+   "mesure": "SIFT : 36,75 x1,18 ; 37,0 x1,44 ; 37,25 x1,55 ; 37,5 x1,58 ; 37,75-54,5 x1,59-1,60 ; 54,75 x1,39 ; 55,0 x1,14 ; 55,25 x1,04 ; 55,5 x1,01."
+  },
+  {
+   "entree": [
+    58.1,
+    59.0
+   ],
+   "sortie": [
+    63.9,
+    64.9
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    302,
+    273
+   ],
+   "contenu": "Collage de l'invite (~58,3), clic sur la flèche d'envoi « Send to Metabot » (~63,4), spinner dans le bouton.",
+   "mesure": "SIFT : 58,25 x1,21 ; 58,5 x1,45 ; 58,75 x1,55 ; 59,0 x1,58 ; 59,25-63,75 x1,59-1,60 ; 64,0 x1,51 ; 64,25 x1,18 ; 64,5 x1,06 ; 64,75 x1,02."
+  },
+  {
+   "entree": [
+    68.1,
+    69.1
+   ],
+   "sortie": [
+    75.6,
+    76.4
+   ],
+   "facteur": 1.58,
+   "point_fixe_px": [
+    316,
+    271
+   ],
+   "contenu": "Réponse : SQL proposé en vert (diff), 8 lignes ; lecture à l'écran 69-75,5 (curseur immobile ; il bouge vers la droite à 75,8).",
+   "mesure": "SIFT : 68,25 x1,15 ; 68,5 x1,42 ; 68,75 x1,53 ; 69,0 x1,57 ; 69,25-75,5 x1,58 ; 75,75 x1,21 ; 76,0 x1,07 ; 76,25 x1,02."
+  },
+  {
+   "entree": [
+    77.85,
+    78.7
+   ],
+   "sortie": [
+    78.9,
+    79.7
+   ],
+   "facteur": 1.58,
+   "point_fixe_px": [
+    1775,
+    310
+   ],
+   "contenu": "Court zoom sur les boutons ✓ ✗ ▶ à droite de l'éditeur : survol (tooltip « Accept proposed changes »), clic sur ✓ à ~79,1 (le diff disparaît à 79,25) ; palier de 0,2 s seulement.",
+   "mesure": "SIFT : 78,0 x1,25 ; 78,25 x1,48 ; 78,5 x1,55 ; 78,75 x1,58 ; 79,0 x1,35 ; 79,25 x1,11 ; 79,5 x1,03 ; 79,75 x1,01."
+  },
+  {
+   "entree": [
+    81.85,
+    82.7
+   ],
+   "sortie": [
+    83.6,
+    84.5
+   ],
+   "facteur": 1.59,
+   "point_fixe_px": [
+    158,
+    818
+   ],
+   "contenu": "Résultats de la requête (tableau ORDER_MONTH / ORDER_COUNT) en bas à gauche du panneau.",
+   "mesure": "SIFT : 82,0 x1,28 ; 82,25 x1,50 ; 82,5 x1,56 ; 82,75-83,5 x1,59-1,60 ; 83,75 x1,34 ; 84,0 x1,12 ; 84,25 x1,04 ; 84,5 x1,01."
+  }
+ ],
+ "zooms_note": "detecter_zooms.py : 0 zoom (fenêtre sur fond bleu, bulle face cam) -> mesuré par SIFT à 4 i/s. 10 zooms, facteur constant ~1,59 (1,58-1,60), enchaînés avec une entrée de ~0,8 s et une sortie de ~0,9 s ; palier très long à 36,6-55,6 et 58,1-64,9, 68,1-76,4. Entre deux zooms la fenêtre est vue en entier (repos). Pour le recalage composer.py : points fixes en px 1920x1080, coins du fond bleu : fenêtre au repos x 137-1784, y 124-956 (bandes bleues si P trop près du bord : voir PIEGES « zone sans bande »).",
+ "fondus": [
+  [
+   6.4,
+   6.6
+  ]
+ ],
+ "fondus_note": "6,4-6,6 : fondu enchaîné flou face cam -> fenêtre. 88,2-88,4 : flou puis coupe sèche vers la carte de fin. Les changements de page (10,9 General, 12,35 AI, 25,8 accueil, 28,0 éditeur) se font sous zoom sans coupe.",
+ "changements_ecran": [
+  6.5,
+  10.9,
+  12.4,
+  25.9,
+  28.0,
+  88.4
+ ],
+ "actions": [
+  {
+   "t_arrivee": 0.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Aucune (face cam plein cadre)",
+   "ecran": "Face cam plein cadre 1920x1080 (présentateur, casque, mur blanc)",
+   "notes": "Voix seule 0-6,4. Ne pas rejouer dans Metabase.",
+   "phrase": 0
+  },
+  {
+   "t_arrivee": 6.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur au repos vers (1480,800) puis (1380,560), à droite du paysage",
+   "ecran": "Accueil Metabase thème SOMBRE (« How's it going, Matthew? ») dans une fenêtre sur fond bleu, bulle face cam en bas à droite",
+   "notes": "Fondu enchaîné face cam -> fenêtre à 6,4-6,6. Curseur immobile ~6,6-8,6 puis monte vers la droite.",
+   "phrase": 2
+  },
+  {
+   "t_arrivee": 9.25,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "Lien « Customize » (haut droit de l'accueil) ~(1714,207)",
+   "ecran": "Accueil, zoom x1,6 en entrée",
+   "notes": "Info-bulle « Pick a dashboard to serve as the homepage » à 9,25 : survol de passage, pas de clic.",
+   "phrase": 3
+  },
+  {
+   "t_arrivee": 9.5,
+   "t_clic": 9.75,
+   "type": "clic",
+   "cible": "Icône « applications » (grille 2x2, à droite du bouton « + New ») ~(1750,150)",
+   "ecran": "Accueil -> menu utilisateur",
+   "notes": "Menu ouvert à 9,75 : Matthew (matthew@metabase.com), Main app, Data studio, Admin, Help ›, Sign out. Zoom x1,6, point fixe (1762,123).",
+   "phrase": 3
+  },
+  {
+   "t_arrivee": 10.5,
+   "t_clic": 10.9,
+   "type": "clic",
+   "cible": "Entrée « Admin » du menu (3e item, sous « Data studio ») ~(1519,361) ; position du menu au repos x 1454-1766, items à y 282 / 320 / 357",
+   "ecran": "Menu utilisateur -> Admin > Settings > General",
+   "notes": "Survol de « Admin » dès 10,25 (le curseur passe par Main app puis descend) ; page « General » (App config : Site name « Success », Site url http:// localhost:3000, Custom homepage Disabled, section « Email and tracking ») affichée à 11,0.",
+   "phrase": 3
+  },
+  {
+   "t_arrivee": 12.0,
+   "t_clic": 12.35,
+   "type": "clic",
+   "cible": "Onglet « AI » de la barre d'admin (entre « Embedding » et « Table Metadata ») ~(668,155)",
+   "ecran": "Admin General -> Admin > AI > SQL Generation",
+   "notes": "Barre d'admin violette : Metabase Admin | Settings | Databases | Embedding | AI | Table Metadata | People | Permissions | Performance | Tools | cadenas. Page AI à 12,5 : colonne gauche « SQL Generation » (surligné), carte « Connect to a model — Use your Anthropic API key and specify which language model to use for AI features. », champ « Anthropic API Key » (placeholder « Enter your API key », 2 petites icônes à droite dont l'œil), liste « Model » vide.",
+   "phrase": 4
+  },
+  {
+   "t_arrivee": 13.5,
+   "t_clic": 13.9,
+   "type": "clic",
+   "cible": "Champ « Anthropic API Key » ~(1057,389) ; icône œil à ~(1506,389)",
+   "ecran": "Page AI",
+   "notes": "Curseur main/I-beam dans le champ de 13,0 à 16,6 ; caret visible à 15,75.",
+   "phrase": 5
+  },
+  {
+   "t_arrivee": 16.6,
+   "t_clic": 16.6,
+   "type": "saisie",
+   "cible": "Coller la clé Anthropic (Cmd+V) dans « Anthropic API Key »",
+   "ecran": "Page AI",
+   "notes": "La clé du présentateur apparaît en clair et d'un coup à 16,6 (non recopiée ici ; à ne jamais reproduire : la version FR montre le fournisseur déjà connecté, sans clé à l'écran). Icône « copier » à droite du champ tant que la clé est en clair (16,75-17,75).",
+   "phrase": 5
+  },
+  {
+   "t_arrivee": 17.5,
+   "t_clic": 17.8,
+   "type": "clic",
+   "cible": "Zone vide de la carte (perte de focus) ~(1100,600) ; la clé est enregistrée automatiquement",
+   "ecran": "Page AI",
+   "notes": "À 18,0 : champ masqué par des points (••••, œil à droite), toast en bas à gauche « ✓ API key saved successfully! » avec croix (18,0-19,5), liste Model « Loading models… » (grisée) de 18,0 à 19,3 ; à 19,5 le modèle « Claude Opus 4.6 » est déjà sélectionné par défaut.",
+   "phrase": 6
+  },
+  {
+   "t_arrivee": 19.5,
+   "t_clic": 19.8,
+   "type": "clic",
+   "cible": "Liste déroulante « Model » ~(1086,470) (flèche v à droite)",
+   "ecran": "Page AI",
+   "notes": "Liste ouverte à 20,0. Entrées dans l'ordre : Claude Sonnet 4.6, Claude Opus 4.6 (surlignée en bleu = sélection), Claude Opus 4.5, Claude Haiku 4.5, Claude Sonnet 4.5, Claude Opus 4.1, Claude Sonnet 4, Claude Opus 4 (8 entrées). Au repos, items espacés de ~36 px, Opus 4.6 vers (785,569) (point fixe (1034,537), x1,59).",
+   "phrase": 7
+  },
+  {
+   "t_arrivee": 21.0,
+   "t_clic": 22.4,
+   "type": "clic",
+   "cible": "« Claude Opus 4.6 » dans la liste (ou clic en dehors qui referme la liste) ~(785,569)",
+   "ecran": "Page AI",
+   "notes": "Curseur : 20,5 sur le champ, 20,75 sur Opus 4.5, 21,25 sur Opus 4.6 puis immobile en bas jusqu'à 22,5 ; liste fermée à 22,75, champ « Claude Opus 4.6 » ; le toast « API key saved successfully! » réapparaît à 22,75-23,5 (la sélection du modèle enregistre aussi).",
+   "phrase": 7
+  },
+  {
+   "t_arrivee": 24.25,
+   "t_clic": 24.9,
+   "type": "clic",
+   "cible": "Icône « applications » en haut à droite de la barre d'admin ~(1745,153)",
+   "ecran": "Admin AI -> menu utilisateur",
+   "notes": "Menu à 25,0 (Matthew / Main app / Data studio / Admin coché) ; Admin est maintenant l'entrée active (pastille bleue).",
+   "phrase": 7
+  },
+  {
+   "t_arrivee": 25.5,
+   "t_clic": 25.8,
+   "type": "clic",
+   "cible": "« Main app » (1er item du menu) ~(1512,282)",
+   "ecran": "Menu -> accueil Metabase (sombre)",
+   "notes": "Retour à l'accueil à 26,0 (zoom x1,6 haut-droit déjà en place).",
+   "phrase": 8
+  },
+  {
+   "t_arrivee": 26.6,
+   "t_clic": 26.85,
+   "type": "clic",
+   "cible": "Bouton bleu « + New » ~(1682,147)",
+   "ecran": "Accueil -> menu New",
+   "notes": "Menu à 27,0 : Question, SQL query, Dashboard, Document (4 entrées, icônes à gauche), ancré sous le bouton ; au repos items à y ≈ 210 / 251 / 288 / 328.",
+   "phrase": 8
+  },
+  {
+   "t_arrivee": 27.5,
+   "t_clic": 27.8,
+   "type": "clic",
+   "cible": "« SQL query » (2e item) ~(1623,253)",
+   "ecran": "Menu New -> éditeur SQL « New question »",
+   "notes": "À 28,0 : « Loading… » à droite puis éditeur vide à 28,5 : titre « New question » (+ icône ouvrir, « Save »), sélecteur « Sample Database », icônes (livre, {=}, {x}, {θ}, réduire) en haut à droite de l'éditeur, bouton ▶ bleu à droite, panneau de droite « Sample Database » (8 tables : ACCOUNTS, ANALYTIC_EVENTS, FEEDBACK, INVOICES, ORDERS, PEOPLE, PRODUCTS, REVIEWS ; « 1 model in 1 collection » > Examples), zone des résultats « To run your code, click on the Run button or type (⌘ + return) / Here's where your results will appear ».",
+   "phrase": 8
+  },
+  {
+   "t_arrivee": 28.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur immobile vers (1380,420) puis (1250,560) dans l'éditeur",
+   "ecran": "Éditeur SQL vide",
+   "notes": "Texte fantôme de la ligne 1 : « Write your SQL here, or press ⌘ + Shift + i to have SQL generated for you. » ; le présentateur le lit (31,1-34,2) ; pas de clic dans l'éditeur ; curseur ~(1500,395) à 34,5-35,5.",
+   "phrase": 10
+  },
+  {
+   "t_arrivee": 35.85,
+   "t_clic": 35.85,
+   "type": "saisie",
+   "cible": "Raccourci Cmd+Maj+I (⌘ + Shift + I) dans l'éditeur SQL",
+   "ecran": "Éditeur SQL -> boîte d'invite Metabot",
+   "notes": "La boîte apparaît à 35,9-36,0 en haut de l'éditeur (x 164-1094, y 311-441 au repos), au-dessus de la ligne 1 : ligne 1 (avec icône tableau à gauche) « First, tell Metabot which tables to use » ; ligne 2 « Then, ask for what you'd like to see. Type @ to mention an item. » ; en bas à droite « Cancel » (bleu) et flèche d'envoi (grisée). Le texte fantôme de l'éditeur reste dessous. Le curseur souris reste immobile vers (1500,590).",
+   "phrase": 11
+  },
+  {
+   "t_arrivee": 40.15,
+   "t_clic": 40.15,
+   "type": "saisie",
+   "cible": "Taper « ord » dans la ligne 1 de la boîte (caret après l'icône tableau)",
+   "ecran": "Boîte d'invite",
+   "notes": "« o » 40,15 ; « or » 40,3 ; « ord » 40,5 ; menu « Loading tables… » à 40,25-40,6 puis 2 suggestions à 40,75 : « Orders PUBLIC » (surlignée) et « Feedback PUBLIC » (schéma en gris, police mono). La liste s'ouvre sous le champ, alignée à gauche.",
+   "phrase": 13
+  },
+  {
+   "t_arrivee": 42.5,
+   "t_clic": 42.9,
+   "type": "clic",
+   "cible": "Suggestion « Orders PUBLIC » ~(275,372) (le curseur descend de ~(1560,355) à 41,75 jusqu'à la ligne)",
+   "ecran": "Boîte d'invite",
+   "notes": "À 43,0 : puce « Orders » (fond sombre, bordure) à gauche de la ligne 1, texte fantôme « First, tell Metabot which tables to use » conservé après la puce, flèche d'envoi toujours grise. Curseur ensuite en bas ~(300,420) jusqu'à 50,5 ; le caret passe à la ligne 2 à 50,9.",
+   "phrase": 14
+  },
+  {
+   "t_arrivee": 51.4,
+   "t_clic": 51.4,
+   "type": "saisie",
+   "cible": "Taper « @ » dans la ligne 2 de la boîte",
+   "ecran": "Boîte d'invite",
+   "notes": "Menu « Table » à 51,5 : en-tête « Table », puis Orders (surligné), Products, Accounts, Feedback, Invoices (icône tableau, 5 lignes), sous la ligne 2 ; la flèche d'envoi devient BLEUE (active). Navigation au clavier : 52,25 Accounts surligné, 52,5-58,0 Feedback surligné. Le curseur souris réapparaît à 52,75 (1560,600) puis va sur la liste (56,5-58,0) sans cliquer.",
+   "phrase": 18
+  },
+  {
+   "t_arrivee": 58.3,
+   "t_clic": 58.3,
+   "type": "saisie",
+   "cible": "Coller l'invite (Cmd+V) dans la ligne 2",
+   "ecran": "Boîte d'invite",
+   "notes": "Texte exact collé d'un coup (58,4) : « I need a count of orders by month for 2025? » (point d'interrogation à la fin, vérifié sur les images 58,5-63,5) ; le « @ » et son menu disparaissent. Curseur souris vers (340,530) à 58,5.",
+   "phrase": 20
+  },
+  {
+   "t_arrivee": 62.6,
+   "t_clic": 63.4,
+   "type": "clic",
+   "cible": "Flèche d'envoi (bleue) de la boîte, à droite de « Cancel » ~(1062,412)",
+   "ecran": "Boîte d'invite -> attente de la réponse",
+   "notes": "Le curseur arrive à 63,0 ; info-bulle « Send to Metabot » à 63,25 ; clic ~63,4 ; la flèche est remplacée par un indicateur de chargement (cercle qui tourne) de 63,6 à 68,1 ; « Cancel » reste affiché. Curseur immobile ~(1010,480) jusqu'à 68.",
+   "phrase": 21
+  },
+  {
+   "t_arrivee": 68.1,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Réponse de Metabot : SQL proposé en diff",
+   "ecran": "Éditeur SQL avec modification proposée",
+   "notes": "À 68,1 la boîte d'invite disparaît ; le code apparaît sur fond vert (lignes ajoutées) avec une fine barre rouge sur la ligne 1 (ligne vide remplacée), police mono, mots-clés soulignés (SELECT, COUNT, FROM, WHERE, AND, GROUP BY, ORDER BY) ; à droite de l'éditeur 3 boutons carrés empilés : ✓ vert (« Accept proposed changes »), ✗ rouge (rejeter), ▶ bleu (exécuter). Lecture 69-75,5 : curseur immobile ~(1250,700) puis qui se déplace à 75,75 vers la droite.",
+   "phrase": 22
+  },
+  {
+   "t_arrivee": 76.0,
+   "t_clic": 79.1,
+   "type": "clic",
+   "cible": "Bouton vert ✓ « Accept proposed changes » ~(1380,423) (rouge ✗ juste dessous ~(1380,481), ▶ bleu ~(1380,541))",
+   "ecran": "Diff -> SQL accepté",
+   "notes": "Curseur arrive 76,75, survol avec info-bulle « Accept proposed changes » (gris, à gauche du bouton) jusqu'à 78,9 ; un zoom x1,58 bref (77,85-79,7) ; clic ~79,1 ; à 79,25 le fond vert et les boutons ✓/✗ disparaissent, reste le seul ▶ bleu (1370,542) ; le code reste identique (texte noir sur fond sombre, sans soulignement vert).",
+   "phrase": 25
+  },
+  {
+   "t_arrivee": 80.25,
+   "t_clic": 81.4,
+   "type": "clic",
+   "cible": "Bouton ▶ bleu « Run query (⌘ + enter) » ~(1370,542)",
+   "ecran": "Éditeur -> exécution -> résultats",
+   "notes": "Curseur arrive 80,25 (bouton 80,5-81,4 avec info-bulle « Run query (⌘ + enter) ») ; clic ~81,4 ; « Doing science… » (spinner) à 81,5 ; résultats à 81,75.",
+   "phrase": 26
+  },
+  {
+   "t_arrivee": 81.75,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Tableau de résultats (en bas, y 582-916 au repos)",
+   "ecran": "Résultats SQL",
+   "notes": "Colonnes ORDER_MONTH | ORDER_COUNT (en-têtes bleus) ; lignes visibles : January 1, 2025, 12:00 AM = 584 ; February 1, 2025 = 533 ; March = 573 ; April = 533 ; May = 561 ; June = 521 ; July = 556 ; August (coupé) = 566 ; pied : « Visualization » (bouton) + bascule tableau/graphique, « Showing 12 rows », « 9ms », icône de rafraîchissement à la place de ▶. C'est un TABLEAU (pas de graphique). Zoom x1,59 bas-gauche 81,85-84,5. Curseur sur le ▶ jusqu'à 81,75 puis disparaît (hors champ).",
+   "phrase": 27
+  },
+  {
+   "t_arrivee": 86.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Aucune interaction ; le présentateur salue de la main dans la bulle (87,25-88,2)",
+   "ecran": "Résultats, fenêtre au repos",
+   "notes": "Fenêtre immobile 84,5-88,2.",
+   "phrase": 29
+  }
+ ],
+ "actions_note": "t_arrivee = instant où le curseur arrive sur la cible ; t_clic = instant du clic estimé (effet visible − 0,1 s).",
+ "hors_metabase": {
+  "face_cam_plein_cadre": [
+   {
+    "debut": 0.0,
+    "fin": 6.4,
+    "description": "Présentateur (Matthew) plein cadre 1920x1080, casque, mur blanc, pas d'interface ; fondu enchaîné (flou) vers la fenêtre à 6,4-6,6. Pas de face cam plein cadre en fin de vidéo."
+   }
+  ],
+  "bulle_face_cam": {
+   "debut": 6.6,
+   "fin": 88.2,
+   "description": "Disque de face cam en bas à droite, ancré au coin bas-droit (bord droit x≈1868, bas y≈1022). Diamètre 285 px quand la fenêtre est au repos, environ 195-210 px pendant les zooms x1,6 (la bulle se réduit avec le zoom : ~285 -> ~200). Présentateur qui lit/regarde l'écran, salue de la main à 87,25-88,2. Cache le coin bas-droit de la fenêtre."
+  },
+  "carte_titre": "AUCUNE",
+  "carte_fin": {
+   "debut": 88.2,
+   "fin": 98.37,
+   "description": "Écran de fin YouTube clair (voir motion). Contient « Subscribe » (consigne : ne pas reproduire l'appel)."
+  }
+ },
+ "motion": [
+  {
+   "debut": 88.2,
+   "fin": 88.45,
+   "nom": "flou_vers_carte_de_fin",
+   "description": "La fenêtre sombre se floute (88,2-88,35, zoom léger) puis coupe sèche vers l'écran de fin clair à ~88,4 (les images 88,4-88,7 ont des bandes noires parasites en bas = artefact d'encodage, ignorer).",
+   "images": [
+    "travail/new-in-metabase-59-ai-sql-generation-in-oss/analyse/motion/fin_88.0.png",
+    "travail/new-in-metabase-59-ai-sql-generation-in-oss/analyse/motion/fin_88.25.png",
+    "travail/new-in-metabase-59-ai-sql-generation-in-oss/analyse/motion/fin_88.5.png"
+   ]
+  },
+  {
+   "debut": 88.5,
+   "fin": 98.37,
+   "nom": "carte_de_fin",
+   "description": "Fond clair #ebf4fb avec le paysage au trait (phare, ponts, montagnes) en filigrane bleu très pâle en bas (y 780-1000). Apparition progressive 88,5-89,7 : disque blanc (diamètre ~298, x 280-578, y 395-689, centre (429,542)) avec le texte manuscrit bleu « Subscribe » dessous (~(441,775)) + flèche recourbée vers le disque (~(558,730)), rectangle blanc arrondi (x 997-1622, y 355-708, 625x353) et titre « Thanks for watching! » en gras bleu marine (police Lato ~44 px, centré au-dessus du rectangle vers (1305,270)). Statique de 89,7 à 98,4. Les deux emplacements sont vides (vidéos/logo suggérés YouTube). Voix finie à ~88,0 : 10 s muettes.",
+   "images": [
+    "travail/new-in-metabase-59-ai-sql-generation-in-oss/analyse/motion/fin_89.0.png",
+    "travail/new-in-metabase-59-ai-sql-generation-in-oss/analyse/motion/fin_89.5.png",
+    "travail/new-in-metabase-59-ai-sql-generation-in-oss/analyse/motion/fin_95.png"
+   ]
+  }
+ ],
+ "motion_note": "Aucun schéma ni titre animé pendant la démo. Seul habillage : bulle face cam, flou de fin et carte de fin YouTube (« Subscribe » : consigne = ne pas reproduire l'appel ; remplacer par un motion FR sans abonnement, voir PIEGES 501). Pas d'incrustation de texte pendant la démo.",
+ "etat_initial": {
+  "t0": 6.5,
+  "page": "Accueil Metabase (« How's it going, Matthew? ») en thème SOMBRE, édition open source (menu avec « Data studio » et « Admin », aucun badge Pro/Enterprise, Metabase 59). Fenêtre ~1647x832 px sur fond bleu. Utilisateur « Matthew » (matthew@metabase.com). L'interface est SOMBRE PARTOUT : accueil, admin (barre d'admin violette #3b2f93 sur fond bleu nuit), éditeur SQL, résultats, menus. Barre du haut : hamburger, logo Metabase, champ « Search… », bouton bleu « + New », icône applications. Colonne gauche de l'accueil : Home ; GETTING STARTED : Add your data, How to use Metabase, Examples ; COLLECTIONS : Our analytics, Your personal collection ; DATA : Databases, Models, Metrics ; Trash. Suggestions : « Here are some explorations of Supabase » avec deux cartes (« A look at Stripe Charges Raw », « Metabase tips »).",
+  "bases": [
+   "Sample Database (sélectionnée dans l'éditeur SQL, 8 tables, schéma PUBLIC : ACCOUNTS, ANALYTIC_EVENTS, FEEDBACK, INVOICES, ORDERS, PEOPLE, PRODUCTS, REVIEWS ; modèle « 1 model in 1 collection » dans « Examples »)",
+   "une base nommée « Supabase » apparaît sur l'accueil (cartes de suggestion) : non utilisée dans la démo"
+  ],
+  "objets_a_preparer": [
+   "Instance neuve avec un utilisateur admin (le menu affiche le nom/email : à neutraliser ou garder tel quel selon le compte)",
+   "Sample Database analysée, avec ORDERS.CREATED_AT et au moins 12 mois de commandes en 2025 (résultat de la démo : 12 lignes)",
+   "Réglages Admin > AI : Metabot/SQL Generation n'existe que si la fonction IA est présente dans la version filmée : vérifier avec la version actuelle ; il faut une clé Anthropic factice (aucune vraie clé) et un moyen d'obtenir la réponse SQL (appel réseau à l'API Anthropic non disponible ? sinon intercepter la requête avec page.route et renvoyer la réponse du SQL ci-dessous)",
+   "Aucune question, aucun tableau de bord à créer : tout est fait dans « New > SQL query »"
+  ],
+  "noms": {
+   "nom_site": "Success",
+   "site_url": "http://localhost:3000",
+   "utilisateur": "Matthew / matthew@metabase.com"
+  },
+  "theme": "Thème sombre (dark) activé : à reproduire (réglage d'apparence utilisateur ou ?theme=night ; à vérifier dans la version actuelle de Metabase)"
+ },
+ "fond": "#4f9ce2 (RGB 79,156,226 ; uniforme aux coins de 6,6 à 88,2 s)",
+ "fenetre_ref": [
+  137,
+  124,
+  1647,
+  832
+ ],
+ "fenetre_note": "Fenêtre aux coins arrondis x 137-1784, y 124-956 (1647x832, rapport 1,98), ombre portée ; le contenu continue sous le bord bas (coupé), bulle par-dessus le coin bas-droit. Pas de défilement de la fenêtre.",
+ "mesure": {
+  "methode": "planches 2 s ; images 4 i/s (toute la vidéo, 0-88 s) ; SIFT + estimateAffinePartial2D (bulle masquée) contre des images au repos des mêmes pages pour le facteur et le point fixe de chaque zoom ; fenêtre mesurée sur les pixels sombres (somme RGB<200) d'une ligne et d'une colonne à 7,0 / 56,0 / 86,0 s : x 137-1784 (repos), y 124-956. Coordonnées en px de l'image 1920x1080 AU REPOS (non zoomée) ; clics lus sur des images zoomées puis ramenés au repos par rest = (frame − (1−z)·P)/z, ±20 px.",
+  "echelle_ui": "Viewport suggéré : largeur de la fenêtre au repos (~1647 px) à vérifier : l'échelle réelle de l'interface (panneau de droite ≈ 374 px) laisse penser à un facteur 1:1 (viewport ≈1647x832 avec dpr=2400/1647 pour retomber sur les 2400 px de capture) ; à confirmer en comparant l'interligne de l'éditeur (16,5 px/ligne au repos)",
+  "doutes": [
+   "Instants de clic ±0,15 s (déduits de l'effet visible)",
+   "Texte de la clé API illisible (clé réelle en clair 16,6-17,75) : ne rien reproduire",
+   "Le détail de la liste @ (5 premières tables seulement visibles : Orders, Products, Accounts, Feedback, Invoices ; le défilement n'est pas montré)",
+   "Position de la boîte d'invite : lue sur images zoomées x1,6, ±20 px",
+   "Instants du clic sur le modèle (22,4) : la liste semble se refermer sans clic visible sur une entrée (curseur sur Opus 4.6 puis immobile)"
+  ]
+ },
+ "specifique_sql_ia": {
+  "version": "Metabase 59 (édition open source), mention orale « Metabase version 59 » (0-5,3) ; modèle « Claude Opus 4.6 » (21,8-23).",
+  "admin_ai": "Admin > AI > « SQL Generation » : carte « Connect to a model » / « Use your Anthropic API key and specify which language model to use for AI features. » ; champs « Anthropic API Key » (placeholder « Enter your API key », masqué par des points après enregistrement, icône œil) et « Model » (liste déroulante, « Loading models… » puis « Claude Opus 4.6 » par défaut). Liste des modèles : Claude Sonnet 4.6, Claude Opus 4.6, Claude Opus 4.5, Claude Haiku 4.5, Claude Sonnet 4.5, Claude Opus 4.1, Claude Sonnet 4, Claude Opus 4. Enregistrement automatique (toast « API key saved successfully! »). Aucun bouton « Save ».",
+  "raccourci": "⌘ + Shift + I (Cmd+Maj+I, macOS) dans l'éditeur SQL ; placeholder de l'éditeur : « Write your SQL here, or press ⌘ + Shift + i to have SQL generated for you. »",
+  "boite_invite": "Ligne 1 : « First, tell Metabot which tables to use » (taper « ord » -> suggestions « Orders PUBLIC », « Feedback PUBLIC » -> puce « Orders ») ; ligne 2 : « Then, ask for what you'd like to see. Type @ to mention an item. » ; boutons « Cancel » et flèche d'envoi (info-bulle « Send to Metabot »).",
+  "invite_exacte": "I need a count of orders by month for 2025?",
+  "sql_genere": "SELECT\n  DATE_TRUNC('MONTH', CREATED_AT) AS ORDER_MONTH,\n  COUNT(*) AS ORDER_COUNT\nFROM PUBLIC.ORDERS\nWHERE CREATED_AT >= TIMESTAMP '2025-01-01 00:00:00'\n  AND CREATED_AT < TIMESTAMP '2026-01-01 00:00:00'\nGROUP BY DATE_TRUNC('MONTH', CREATED_AT)\nORDER BY ORDER_MONTH",
+  "reponse": "Diff vert (toutes les lignes ajoutées) ; boutons carrés à droite : ✓ vert « Accept proposed changes », ✗ rouge, ▶ bleu ; pas de texte d'explication.",
+  "resultat": "Tableau ORDER_MONTH / ORDER_COUNT, 12 lignes (« Showing 12 rows », 9ms) : Jan 584, Feb 533, Mar 573, Apr 533, May 561, Jun 521, Jul 556, Aug 566 (visibles).",
+  "appels_abonnement": "Aucun dans la voix. La carte de fin affiche « Subscribe » (88,5-98,4) : ne pas reproduire.",
+  "termes_a_verifier_ecran_fr": [
+   "Metabot",
+   "SQL Generation",
+   "Connect to a model",
+   "Anthropic API Key",
+   "Model",
+   "Accept proposed changes",
+   "Run query",
+   "Send to Metabot",
+   "Cancel",
+   "Main app",
+   "Data studio",
+   "Admin",
+   "New > SQL query",
+   "Sample Database"
+  ]
+ }
+}

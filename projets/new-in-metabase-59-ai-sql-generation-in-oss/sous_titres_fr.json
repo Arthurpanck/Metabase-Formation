@@ -1,0 +1,95 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne.",
+ "sous_titres": [
+  [
+   0.0,
+   5.52,
+   "La génération de SQL par IA\\Nfonctionne aussi en auto-hébergé."
+  ],
+  [
+   5.64,
+   9.3,
+   "Je vous montre : voici l'édition\\Nopen source de Metabase."
+  ],
+  [
+   9.4,
+   12.0,
+   "Je vais dans « Admin »."
+  ],
+  [
+   12.12,
+   18.24,
+   "Onglet « IA » : j'y ai déjà connecté\\N« Anthropic » avec ma propre clé API."
+  ],
+  [
+   18.36,
+   25.9,
+   "Dans « Modèle par défaut »,\\Nje choisis « Claude Haiku 5.5 »."
+  ],
+  [
+   26.02,
+   30.98,
+   "Retour à l'« Appli principale »,\\Npuis « Nouveau », « Requête SQL »."
+  ],
+  [
+   31.1,
+   37.52,
+   "Regardez : Ctrl + Shift + i\\Nfait générer du SQL. Essayons !"
+  ],
+  [
+   37.64,
+   44.8,
+   "Je tape @ pour mentionner une table,\\Npuis « ord »… et je choisis « Orders »."
+  ],
+  [
+   44.92,
+   47.1,
+   "Ensuite, on pose sa question\\Nen langage naturel."
+  ],
+  [
+   47.22,
+   51.34,
+   "Et pour citer une autre table…"
+  ],
+  [
+   51.46,
+   54.72,
+   "il suffit de retaper @\\Net de choisir."
+  ],
+  [
+   54.84,
+   62.46,
+   "Ici, je colle simplement ma demande :\\Nle nombre de commandes par mois pour 2026."
+  ],
+  [
+   62.58,
+   66.38,
+   "J'envoie la demande\\Navec « Envoyer à Metabot »."
+  ],
+  [
+   66.5,
+   70.9,
+   "Voyons ce qu'il répond.\\NVoici du SQL, proposé en vert :"
+  ],
+  [
+   71.0,
+   75.6,
+   "je le relis pour vérifier\\Nqu'il est juste."
+  ],
+  [
+   75.72,
+   83.06,
+   "Ça me va :\\N« Accepter les modifications proposées »,\\Npuis j'exécute la requête."
+  ],
+  [
+   83.18,
+   84.22,
+   "Génial !"
+  ],
+  [
+   84.34,
+   92.0,
+   "Une ligne par mois. À vous d'essayer,\\Net jetez un œil à la documentation !"
+  ]
+ ]
+}

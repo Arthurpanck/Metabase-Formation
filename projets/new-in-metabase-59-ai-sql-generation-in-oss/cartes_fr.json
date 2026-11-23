@@ -1,0 +1,16 @@
+{
+ "titre": "Générer du SQL avec l'IA",
+ "sous_titre": "Avec votre propre modèle, sur une instance auto-hébergée",
+ "mention": "Orders",
+ "question": "J'ai besoin du nombre de commandes par mois pour 2026",
+ "fleche": "Metabot",
+ "sql": [
+  [["k", "SELECT"]],
+  [["t", "  STRFTIME("], ["s", "'%Y-%m'"], ["t", ", CREATED_AT)"]],
+  [["t", "  "], ["k", "COUNT"], ["t", "(*)"]],
+  [["k", "FROM"], ["t", " ORDERS"]],
+  [["k", "GROUP BY"], ["t", " 1"]],
+  [["k", "ORDER BY"], ["t", " 1"]]
+ ],
+ "fin_titre": "Merci de votre attention !"
+}

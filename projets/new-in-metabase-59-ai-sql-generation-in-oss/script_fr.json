@@ -1,0 +1,75 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 59: AI SQL Generation in OSS » (98,37 s ; voix EN jusqu'à ~88,0 s, carte de fin « Merci de votre attention ! » à 88,2), rejoué dans Metabase 0.65.6.3 en français (thème sombre), voix féminine (Clémence). t = instant (s) dans la vidéo d'origine où commence la phrase EN correspondante (storyboard.json > phrases). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 30 planches de travail/<slug>/contexte/. Regroupements : 01+02, 03+04, 05+06, 07+08, 09+10, 11+12, 13+14+15, 16+17+18, 20+21, 23+24+25, 26+27, 29+30. Écarts avec l'original reflétés : fournisseur « Anthropic » déjà connecté (pas de collage de clé à l'écran) ; modèle « Claude Haiku 5.5 » (et non Opus 4.6) ; plus d'étape « dites à Metabot quelles tables utiliser » : mention @ de la table « Orders » ; invite pour 2026 (et non 2025) ; résultat : 12 lignes, une par mois. Choix : aucune mention de version ni de nouveauté (consigne utilisateur), « something new » rendu par « Regardez l'éditeur » ; aucun appel à s'abonner/liker ; SQL exact non cité (varie d'une prise à l'autre).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "La génération de SQL par IA fonctionne aussi en auto-hébergé."
+  },
+  {
+   "t": 5.64,
+   "texte": "Je vous montre : voici l'édition open source de Metabase. Je vais dans « Admin »."
+  },
+  {
+   "t": 12.12,
+   "texte": "Onglet « IA » : j'y ai déjà connecté « Anthropic » avec ma propre clé API.",
+   "texte_oral": "Onglet IA : j'y ai déjà connecté Anthropic avec ma propre clé A P I."
+  },
+  {
+   "t": 18.36,
+   "texte": "Dans « Modèle par défaut », je choisis « Claude Haiku 5.5 ».",
+   "texte_oral": "Dans Modèle par défaut, je choisis Claude Haïkou cinq point cinq."
+  },
+  {
+   "t": 26.02,
+   "texte": "Retour à l'« Appli principale », puis « Nouveau », « Requête SQL ».",
+   "texte_oral": "Retour à l'Appli principale, puis Nouveau, Requête S Q L."
+  },
+  {
+   "t": 31.1,
+   "texte": "Regardez : Ctrl + Shift + i fait générer du SQL. Essayons !",
+   "texte_oral": "Regardez : Contrôle, Shift, I fait générer du S Q L. Essayons !"
+  },
+  {
+   "t": 37.64,
+   "texte": "Je tape @ pour mentionner une table, puis « ord »… et je choisis « Orders ».",
+   "texte_oral": "Je tape arobase pour mentionner une table, puis o r d… et je choisis Orders."
+  },
+  {
+   "t": 44.92,
+   "texte": "Ensuite, on pose sa question en langage naturel. Et pour citer une autre table…"
+  },
+  {
+   "t": 51.46,
+   "texte": "il suffit de retaper @ et de choisir.",
+   "texte_oral": "il suffit de retaper arobase et de choisir."
+  },
+  {
+   "t": 54.84,
+   "texte": "Ici, je colle simplement ma demande : le nombre de commandes par mois pour 2026.",
+   "texte_oral": "Ici, je colle simplement ma demande : le nombre de commandes par mois pour deux mille vingt-six."
+  },
+  {
+   "t": 62.58,
+   "texte": "J'envoie la demande avec « Envoyer à Metabot ».",
+   "texte_oral": "J'envoie la demande avec Envoyer à Metabot."
+  },
+  {
+   "t": 66.5,
+   "texte": "Voyons ce qu'il répond. Voici du SQL, proposé en vert : je le relis pour vérifier qu'il est juste.",
+   "texte_oral": "Voyons ce qu'il répond. Voici du S Q L, proposé en vert : je le relis pour vérifier qu'il est juste."
+  },
+  {
+   "t": 75.72,
+   "texte": "Ça me va : « Accepter les modifications proposées », puis j'exécute la requête.",
+   "texte_oral": "Ça me va : Accepter les modifications proposées, puis j'exécute la requête."
+  },
+  {
+   "t": 83.18,
+   "texte": "Génial !"
+  },
+  {
+   "t": 84.34,
+   "texte": "Une ligne par mois. À vous d'essayer, et jetez un œil à la documentation !"
+  }
+ ]
+}
