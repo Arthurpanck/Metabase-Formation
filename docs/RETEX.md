@@ -3264,3 +3264,68 @@ ElevenLabs : 14 répliques en une prise, aucune régénération ; compteur 88 66
 
 ### Reste imparfait
 Titres automatiques pendant l'édition (« Somme de Total », « Moyenne de Rating », « Nombre » pendant la Progression) ; pourcentages de la Tendance au format anglais (« +7.4% MdM », « -17.78% ») et bornes des plages saisies au point décimal (« 2.5 ») ; noms de tables et colonnes en anglais ; mise en forme conditionnelle montrée sans ses réglages ; pas de zoom sur la partie Progression ; curseur visible dans la vignette de fin ; 0,2 s seulement entre certaines répliques (8-9, 9-10).
+
+## 73. Création originale « Groupes et autorisations dans Metabase » (`groups-and-permissions`, 75 s), sans vidéo d'origine
+
+Livrée : `videos_fr/Groupes et autorisations dans Metabase - FR (doublage Clémence).mp4`, 75,0 s, 1920×1080, 30 i/s, ≈ -16,4 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair). Session parallèle à trois autres créations (`create-an-alert`, `kpi-cards`, …).
+
+**Contenu.** Scénario écrit d'après `doc_fr/permissions/introduction.html`, `data.html`, `collections.html`, `doc_fr/people-and-groups/managing.html` et les guides Learn sur les autorisations :
+- schéma animé (5-19 s) : les droits vont aux **groupes** (Camille, Samir → Ventes ; Léa → Finance) ; deux familles, **Données** (quelles bases ; constructeur de requêtes ou SQL) et **Collections** (voir, gérer ou aucun accès) ; socle « Tous les utilisateurs » ; carte « Les droits se cumulent » avec les icônes réelles de la grille (Aucun accès + Voir → Voir) ;
+- Admin > Personnes > Groupes : « Créer un groupe » « Ventes » ; « Inviter quelqu’un » : Camille Durand, groupe Ventes, « Créer » → invitation envoyée par e-mail (SMTP factice de `configurer_metabase.py`) ;
+- Autorisations > Données > Sample Database : « Tous les utilisateurs » → « Non » (la doc FR : dans la version open source, régler « Créer des requêtes » de ce groupe sur « Non ») ; « Ventes » → « Constructeur de requêtes uniquement » ; « Enregistrer les modifications » → « Oui » (la fenêtre de confirmation résume les deux changements) ;
+- Collections : « Nos analyses », « Tous les utilisateurs » → « Aucun accès » avec « Aussi modifier les sous-collections » ; « Rapports de direction » : Ventes → « Voir » ; « Équipe Ventes » : Ventes → « Gérer » ;
+- résultat dans la session de Camille (badge de montage) : seulement ses deux collections, pas « Finance » ; « + Nouveau » sans « Requête SQL » ;
+- carte de fin : sécurité au niveau des lignes et des colonnes, usurpation d’identité = offres Pro et Enterprise (citées, jamais filmées).
+Rien de payant à l'écran : dans l'édition libre la grille « Données » n'a qu'une colonne (« Créer des requêtes ») ; l'encart « Obtenir des permissions avancées », l'icône de boutique et l'onglet « IA » sont masqués. Pas de recoupement avec 022 (CSV), qui n'ouvre que l'import. Consignes : ni chaîne, ni pouce, ni description, ni version.
+
+**Méthode (complément de §64-66).**
+- 2 sondes Playwright (5 pages d'administration et leurs listes déroulantes) avant d'écrire `scenes.js` : `TERMINÉ` au 3ᵉ passage `--debug` (liste « Groupes » restée ouverte, interrupteur à cliquer en force).
+- `preparer_donnees.py --reset` défait réellement une prise d'autorisations : groupe supprimé, compte de Camille renommé puis désactivé, graphes de données et de collections remis à l'état d'une instance neuve (voir PIÈGES v67).
+- Réplique accélérée et dernier mot rogné : la durée du montage (72) était trop courte pour la dernière réplique → `montage.duree` corrigé et voix **réassemblée** (0 crédit) ; « Ventes » entendu « Vente » par Whisper = homophone, pas un défaut.
+- **Ordre des mots = ordre des clics** : la QA a mesuré 1,5 à 2,4 s d'écart sur deux répliques dont la syntaxe suivait l'anglais (« Ventes : Voir sur Rapports de direction ») alors que l'interface impose collection → groupe → niveau, et l'interrupteur avant le niveau. Réécrites dans l'ordre de l'écran, régénérées seules (185 caractères), puis clics recalés sur les nouveaux mots.
+- Aucun outil commun modifié.
+
+### Temps par phase (horloge murale, 23/11/2026, départ ≈ 18:29:30 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Réservation poussée ; lecture (CLAUDE, PROCÉDURE, MODÈLES, ENVIRONNEMENT, PIÈGES, RETEX §64-66, projet `share-a-public-link`) ; en parallèle `installer.sh`, Metabase 0.65.6.3 (miroir), configuration FR | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Doc FR (autorisations, personnes), 2 sondes Playwright, `preparer_donnees.py`, `config.json`, `scenes.js`, 3 passages `--debug` (TERMINÉ au 3ᵉ), `storyboard.json`, TERMINÉ `--explore`, `contexte_ecran.py` | principal | 8 min | 0:11 |
+| Rédaction voyante : 12 répliques, 13 sous-titres, textes des cartes, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 5 min 10 (308 s) | 0:16 |
+| En parallèle : instantané de Metabase, prise 1, `cartes.py` (titre, schéma en 18 calques, badge, fin) | principal | ≈ 5 min | — |
+| Relecture (réplique 4 reformulée), glossaire repassé, carte du cumul corrigée (débordement) | principal | 1 min | 0:17 |
+| Voix : test sur la réplique 1, 11 autres, assemblage, transcription `medium`, -16,4 LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 35 (153 s) | 0:20 |
+| « Enterprise » réécouté (présent : accéléré par l'assembleur) → durée corrigée, réassemblage ; recalage des clics et des cartes sur les mots, 5 zooms ; `--debug`, prise 2, rendu v1 (244 s) | principal | 9 min | **0:29 (première version livrable)** |
+| Contrôle qualité : 1 bloquant (flash + fenêtre translucide après « Créer »), 4 à corriger, 10 mineurs | **QA** (Opus 5.5, `high`) | 7 min 50 (468 s) | 0:37 |
+| En parallèle : fiche du projet, commits intermédiaires | principal | — | — |
+| Corrections QA : répliques 9-10 réécrites et régénérées, réassemblage, clics recalés, attente de fin de chargement, infobulles, IA/boutique masquées, cartes (Samir, apostrophes, filets, étiquette), adresse du compte de prise ; prise 3, contrôle (interrupteur 1 s en retard), ancre ajoutée, prise 4, rendu final (229 s) | principal | 12 min | 0:49 |
+| Livraison : README, RETEX, PIÈGES v67, fusion de `main`, commit, push | principal | ≈ 2 min | **≈ 0 h 51** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Rédacteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ; la régénération des répliques 9-10 (2 appels) a été lancée par le principal ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent Analyse (pas d'original) ni de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Rédacteur 152 k ; Voix 91 k ; QA 234 k.
+ElevenLabs : 12 répliques en une prise (859 caractères) + 2 réécritures volontaires (185 caractères) = **1 044 caractères** ; compteur (partagé avec les sessions sœurs) 87 930 → 89 163 / 131 000.
+
+### Ce qui a marché
+- **Sonder avant d'écrire** : deux scripts ont donné toutes les pages, listes et libellés ; le parcours complet (groupe, invitation, deux grilles, session de Camille) a tourné au 3ᵉ essai.
+- **Démontrer par le résultat** : la session réelle de Camille montre l'effet des deux familles de droits (collections visibles, « Requête SQL » absente) au lieu de l'affirmer.
+- **Réassembler avant de régénérer** : le mot « Enterprise » manquant venait de l'accélération de l'assembleur, pas du clip.
+- **QA mesurée** : le flash de 2 images et les écarts d'ordre des mots n'étaient pas visibles sur une planche à 1 image / 3 s.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v67 »)
+1. « All Users » / « Administrators » non traduits dans la grille « Données ».
+2. Encart payant, icône de boutique, onglet « IA » dans l'administration.
+3. Liste « Groupes » restée ouverte sur « Créer » ; infobulle native « Prénom ».
+4. Interrupteur « Aussi modifier les sous-collections » : clic forcé, à régler avant le niveau.
+5. Flash + fenêtre translucide après « Créer » (rechargement de la liste derrière la fenêtre).
+6. Réinitialiser une prise d'autorisations (comptes non supprimables, graphes à remettre).
+7. Ordre des mots imposé par l'ordre des clics de l'interface.
+
+### Reste imparfait
+« Metabase » transcrit « Métabaïs » par Whisper (prononciation à l'anglaise de la voix, comme dans les autres vidéos) ; libellés « Tous les utilisateurs » / « Administrateurs » corrigés à l'affichage dans la grille « Données » ; session de Camille ouverte par remplacement des cookies dans la même fenêtre (badge de montage), sans l'écran de connexion ; noms des tables de Sample Database en anglais ; zoom 3 coupant le début des libellés de la barre latérale ; « Chargement… » bref (1-3 images) après le clic sur « Personnes ».

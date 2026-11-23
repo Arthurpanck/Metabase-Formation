@@ -86,8 +86,8 @@ def nettoyer():
         if g['name'] == 'Ventes':
             api('DELETE', f"/permissions/group/{g['id']}"); n += 1
     for u in utilisateurs():
-        if u['email'] == CAMILLE or (u['email'].startswith(PREFIXE_PRISE) and u['email'].endswith('@example.com')):
-            if u['email'] == CAMILLE:    # libère l'adresse pour la prise suivante
+        if u['email'] == CAMILLE or (u['email'].startswith(PREFIXE_PRISE) and u['email'].endswith('@example.com') and not u['email'].startswith('ancienne.')):
+            if u['is_active'] or u['email'] == CAMILLE or u['email'] == f'{PREFIXE_PRISE}@example.com':   # libère l'adresse
                 api('PUT', f"/user/{u['id']}", {"email": f"ancienne.{u['id']}.{int(time.time())}@archive.example.com"})
             if u['is_active']:
                 api('DELETE', f"/user/{u['id']}")

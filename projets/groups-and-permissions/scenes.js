@@ -47,6 +47,9 @@ module.exports = (M) => {
     groupes: async () => {
       const p = P();
       await nettoyage(p);
+      // adresse lisible pour le compte de la prise (nouvel_utilisateur.py ajoute un horodatage) ; l'ancienne est libérée par --reset
+      const moi = await (await p.request.get(base + '/api/user/current')).json();
+      await p.request.put(base + `/api/user/${moi.id}`, { data: { email: `${M.cfg.utilisateur.email_prefixe}@example.com` } });
       await p.goto(base + '/admin/people/groups');
       await p.getByRole('button', { name: 'Créer un groupe' }).waitFor();
       await p.getByText('Finance', { exact: true }).first().waitFor();
@@ -169,7 +172,8 @@ module.exports = (M) => {
       await sw.waitFor(); await ancrePeinte(47.6);
       await shot('dd_coll_tous');
       await clickAt(48.0, sw, { dur: 0.4, dx: 1 });   // entrée masquée sous le dessin de l'interrupteur : clic forcé
-      await sleep(150); await shot('sous_collections');
+      await p.getByRole('switch', { checked: true }).waitFor(); await ancrePeinte(48.3);   // interrupteur basculé à l'image
+      await shot('sous_collections');
       await hoverAt(50.2, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.7, ox: 0.3 });
       await clickAt(51.0, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.3 });
       await confirmerSiBesoin(p, 'apres_aucun');

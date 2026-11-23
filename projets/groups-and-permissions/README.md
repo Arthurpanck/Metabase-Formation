@@ -3,7 +3,7 @@
 Aucune vidéo officielle Metabase ne traite ce sujet : scénario écrit à partir de la documentation (`doc_fr/permissions/introduction.html`,
 `data.html`, `collections.html`, `doc_fr/people-and-groups/managing.html`, guides Learn *Permissions strategy*, *Data permissions*,
 *Collection permissions*) et filmé dans Metabase 0.65.6.3 (fr, édition libre). Livrée : `videos_fr/Groupes et autorisations dans Metabase - FR (doublage Clémence).mp4`
-(1080p, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` (section « Groupes et autorisations »).
+(1080p, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §73.
 
 | Fichier | Rôle |
 |---|---|
