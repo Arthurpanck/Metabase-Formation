@@ -59,8 +59,14 @@ def ombre(im, boite, rayon, flou=18, alpha=70, dy=8):
     return Image.alpha_composite(im, noir)
 
 
+def bords(im):
+    """fonds de 077 : colonnes 0-1 et 1918-1919 quasi noires (fin) ou plus claires (titre) -> recopiées des voisines (RETEX §64)"""
+    a = np.asarray(im).copy(); a[:, :2] = a[:, 2:3]; a[:, -2:] = a[:, -3:-2]
+    return Image.fromarray(a)
+
+
 # ---------------------------------------------------------------- 1. carte de titre
-fond = Image.open(os.path.join(OUT, 'base_intro_fond.png')).convert('RGBA')
+fond = bords(Image.open(os.path.join(OUT, 'base_intro_fond.png')).convert('RGBA'))
 sauver(fond, 'intro_fond.png')
 ti = calque(); d = ImageDraw.Draw(ti)
 logo(d, 960, 190)
@@ -92,7 +98,7 @@ if len(sys.argv) > 1:
                           '-vcodec', 'png', '-'], capture_output=True, check=True).stdout
     Image.open(io.BytesIO(raw)).convert('RGB').save(cap_path)
 cap = Image.open(cap_path).convert('RGB')
-fondf = np.asarray(Image.open(os.path.join(OUT, 'base_fin_fond.png')).convert('RGB')).copy()
+fondf = np.asarray(bords(Image.open(os.path.join(OUT, 'base_fin_fond.png')).convert('RGB'))).copy()
 Image.fromarray(fondf).save(os.path.join(OUT, 'fin_fond.png'))
 Image.open(os.path.join(OUT, 'base_fin_uni.png')).convert('RGB').save(os.path.join(OUT, 'fin_uni.png'))
 el = Image.fromarray(fondf.copy()); d = ImageDraw.Draw(el)

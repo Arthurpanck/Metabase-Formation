@@ -32,17 +32,19 @@
    "texte_oral": "Je filtre, je regroupe, je trie, et je limite à dix lignes."
   },
   {
-   "t": 29.0,
+   "t": 29.15,
    "texte": "J'exécute avec ce bouton, ou Ctrl + Entrée.",
-   "texte_oral": "J'exécute avec ce bouton, ou Contrôle Entrée."
+   "texte_oral": "J'exécute avec ce bouton, ou Contrôle Entrée.",
+   "_note": "QA : posée à 29,15 (pause trop courte après la réplique 7)"
   },
   {
    "t": 33.0,
    "texte": "Dix lignes, une par quantité."
   },
   {
-   "t": 35.6,
-   "texte": "Graphique : « Visualisation », puis « Barres »."
+   "t": 35.3,
+   "texte": "Graphique : « Visualisation », puis « Barres ».",
+   "_note": "QA : avancée à 35,3 (« Barres » dit 0,6 s après le clic)"
   },
   {
    "t": 38.6,
@@ -55,11 +57,18 @@
   },
   {
    "t": 44.6,
-   "texte": "J'enregistre : je l'appelle « Commandes par quantité », je la range dans « Ventes », puis « Sauvegarder »."
+   "texte": "J'enregistre : je l'appelle « Commandes par quantité », je la range dans « Ventes »,",
+   "_note": "1re partie du clip généré pour 44,6, coupé dans son silence après « Ventes, » (decouper_voix.py, aucun crédit)"
   },
   {
-   "t": 52.0,
-   "texte": "La voici dans « Ventes ». Pour la rendre interactive, voyez notre vidéo Paramètres et filtres SQL. Merci !"
+   "t": 50.9,
+   "texte": "puis « Sauvegarder ».",
+   "_note": "2e partie du même clip (QA : « puis Sauvegarder » dit 1,6 s avant le clic)"
+  },
+  {
+   "t": 52.3,
+   "texte": "La voici dans « Ventes ». Pour la rendre interactive, voyez notre vidéo Paramètres et filtres SQL. Merci !",
+   "_note": "QA : décalée de 52,0 à 52,3 après le découpage de la réplique précédente"
   }
  ]
 }

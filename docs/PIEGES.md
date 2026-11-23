@@ -776,3 +776,15 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `.echarts-for-react` introuvable sur un tableau de bord public | classe absente en vue publique | attendre un chiffre clé (`getByRole('heading', {name: '67,863'})`) puis 3 s |
 | Filets noirs de 2 px sur les bords de la carte de fin | `fin_fond.png` / `fin_uni.png` de 077 : colonnes 0-1 et 1918-1919 quasi noires | repeindre ces colonnes avec la couleur du fond (`cartes.py` de `share-a-public-link`) |
 | Adresse « metabot…@example.com » dans le menu du compte filmé | `nouvel_utilisateur.py` | `config.utilisateur.email_prefixe` (ex. `admin.demo`) |
+
+## Ajouts v59 (création originale « L'éditeur SQL de Metabase », Metabase 0.65.6.3)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Prise « TERMINÉ » mais seul `raw.mkv.t0` existe, pas de `raw.mkv` | zone de capture hors de l'écran : viewport 810 × dpr 1,6667 + barre 87 × 1,6667 = 1 495 px > Xvfb 1 488 ; ffmpeg s'arrête, la scène continue | `Xvfb :99 -screen 0 2400x1600x24` ; `moteur.js` échoue maintenant tout de suite (générique) |
+| Autocomplétion SQL : Entrée insère « ORDER » au lieu de la table | la liste de « ord » commence par ORDER (mot-clé), puis ORDERS (Table), ORDINALITY | `getByRole('option', {name: /^ORDERS\s*Table/})`, flèche bas jusqu'à `aria-selected="true"`, puis Entrée |
+| « Barres » : graphique gris « Cliquez sur ⚙ en bas à gauche… » | colonne numérique sans type sémantique (QUANTITY) : pas de dimension automatique ; une clé étrangère (PRODUCT_ID) est prise, mais en axe linéaire | roue des options de « Barres » (la plus haute `.Icon-gear` visible du volet), « Axe X » = `textbox "Sélectionnez un champ"` → `option "QUANTITY"`, puis la croix de QUANTITY dans l'axe Y (`button /QUANTITY ellipsis icon close icon/` → `close icon`) |
+| Bouton « Auto-format » sans effet, infobulle en anglais | 0.65.6.3, requête SQLite | ne pas le montrer |
+| Panneau de référence : « orders » introuvable | tables affichées en majuscules (ORDERS) dans la base d'exemple SQLite | `getByText('ORDERS', {exact: true})` dans le `complementary` « 8 tables » |
+| Bouton « Enregistrer » introuvable sur une nouvelle question SQL | il s'appelle « Sauvegarder » ; la fenêtre « Enregistrer une nouvelle question » | `getByRole('button', {name: 'Sauvegarder', exact: true})` |
+| Bandes de fond bleu pendant un zoom à point fixe | la zone sans bandes rétrécit quand le facteur baisse (×1,6 : x CSS ≥ 240, y ≥ 143 ; ×1,8 : x ≥ 180, y ≥ 107 pour une fenêtre 1600×900 à (160, 95)) | recalculer la zone (RETEX §63) pour CHAQUE facteur |
+| Bulles d'URL de Chrome juste après la carte de titre | curseur garé sur une carte de l'accueil (lien), trajet sur les radiographies | garer le curseur sur une zone vide sans lien (sous « Personnaliser ») |

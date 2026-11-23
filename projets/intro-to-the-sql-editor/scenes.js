@@ -103,7 +103,7 @@ module.exports = (M) => {
       await page.evaluate(MASQUES);
       await page.getByRole('button', { name: 'Nouveau' }).first().waitFor({ timeout: 30000 });
       await page.getByText(/^Salutations/).first().waitFor({ timeout: 20000 }).catch(() => {});
-      await moveTo(980, 560, 0.05);
+      await moveTo(1100, 250, 0.05);   // QA : zone vide sans lien (sinon bulles d'URL de Chrome au survol des cartes)
       await sleep(2500);
       M.recaler(0); anchor(0); await shot('accueil');
     },
@@ -173,7 +173,7 @@ module.exports = (M) => {
       await peint(); anchor(30.85); await shot('resultat');
       // curseur écarté du bouton (infobulle, PIÈGES v36), puis il parcourt le tableau
       const cell = (txt) => page.getByRole('gridcell').filter({ hasText: new RegExp(`^${txt}$`) }).first();
-      await hoverAt(31.6, null, { xy: { x: 420, y: 560 }, dur: 0.6 });
+      await hoverAt(31.1, null, { xy: { x: 420, y: 560 }, dur: 0.35 });   // QA : infobulle d'exécution coupée par le zoom 3
       await hoverAt(33.2, cell('4 570'), { dur: 1.1 });
     },
 
@@ -217,14 +217,17 @@ module.exports = (M) => {
         return r ? { x: r.x + r.width / 2, y: r.y + r.height * 0.3 } : null;
       });
       log('barre', JSON.stringify(barre));
-      if (barre) await hoverAt(43.3, null, { xy: barre, dur: 1.0 });
+      if (barre) {
+        await hoverAt(43.0, null, { xy: barre, dur: 0.8 });   // QA : rester sur la barre « 2 » pendant « deux articles »
+        await hoverAt(44.15, null, { xy: { x: barre.x, y: 440 }, dur: 0.3 });   // remonter au-dessus du graphique (pas d'infobulle de la barre 3)
+      }
       await shot('survol_barre');
     },
 
     async enregistrer() {
       const page = P();
       const sauver = page.getByRole('button', { name: 'Sauvegarder', exact: true }).filter({ visible: true }).first();
-      await hoverAt(44.6, sauver, { dur: 1.2 });
+      await hoverAt(44.6, sauver, { dur: 0.45 });
       await clickAt(44.8, sauver, { dur: 0.1 });
       const nom = dlg().getByRole('textbox').first();
       await nom.waitFor({ timeout: 8000 }); await peint(); anchor(45.1); await shot('fenetre');
@@ -249,7 +252,9 @@ module.exports = (M) => {
       await page.getByText(/^Enregistrer une nouvelle question$/).waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
       await page.getByText(NOM).first().waitFor({ timeout: 10000 }).catch(() => {});
       await peint(); anchor(51.7); await shot('enregistree');
-      await hoverAt(52.8, null, { xy: { x: 900, y: 640 }, dur: 0.9 });
+      const fil = page.locator('header, [data-testid="qb-header"], main').getByText('Ventes', { exact: true }).filter({ visible: true }).first();
+      if (await vis(fil)) await hoverAt(52.8, fil, { dur: 0.9 });   // QA : « La voici dans Ventes » -> fil d'Ariane
+      else await hoverAt(52.8, null, { xy: { x: 900, y: 640 }, dur: 0.9 });
     },
 
     async fin() {
