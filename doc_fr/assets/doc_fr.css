@@ -4,3 +4,5 @@
 .docfr-bandeau a{color:#3b5bdb;text-decoration:underline}
 html[data-theme="dark"] .docfr-bandeau{background:#3a3220;color:#f5e6b8;border-color:#6b5a2a}
 html[data-theme="dark"] .docfr-bandeau a{color:#9db4ff}
+/* libellé injecté par CSS dans la barre de droite des tutoriels Learn */
+html body .right-sidebar.right-sidebar nav:has(a):before{content:"Sur cette page"}

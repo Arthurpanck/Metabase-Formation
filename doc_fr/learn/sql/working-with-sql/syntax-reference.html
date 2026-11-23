@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr"> <head><meta charset="utf-8"/> <meta content="width=device-width, initial-scale=1" name="viewport"/> <meta content="no-referrer-when-downgrade" name="referrer"/>   <link href="../../../assets/images/favicon.svg" rel="icon"/> <link href="../../../assets/cdn.metabase.com/images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/> <title>SQL syntax reference | Metabase Learn</title> <meta content="Comment fonctionne déjà ce mot-clé SQL ?" name="description"/> <link href="https://www.metabase.com/learn/sql/working-with-sql/syntax-reference" rel="canonical"/>  <meta content="SQL syntax reference | Metabase Learn" name="title" property="og:title"/> <meta content="Metabase | Open source Business Intelligence and Embedded Analytics" property="og:site_name"/> <meta content="article" property="og:type"/> <meta content="https://www.metabase.com/learn/sql/working-with-sql/syntax-reference" property="og:url"/> <meta content="Comment fonctionne déjà ce mot-clé SQL ?" property="og:description"/> <meta content="https://cdn.metabase.com/images/learn/default-learn-og.webp" property="og:image"/> <meta content="summary_large_image" name="twitter:card"/> <meta content="@metabase" name="twitter:site"/> <meta content="The Metabase Team" name="twitter:creator"/> <meta content="SQL syntax reference | Metabase Learn" name="twitter:title"/> <meta content="Comment fonctionne déjà ce mot-clé SQL ?" name="twitter:description"/> <meta content="https://cdn.metabase.com/images/learn/default-learn-og.webp" name="twitter:image"/>      <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900&amp;display=swap" rel="stylesheet"/> <link href="https://fonts.googleapis.com/css2?family=Fira+Code&amp;display=swap" rel="stylesheet"/> <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/> <link href="../../../assets/gdpr-cookie-notice/dist/style.css" rel="stylesheet"/> <link href="../../../assets/css/gdpr.css" rel="stylesheet"/> <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet"/> <link href="https://cdnjs.cloudflare.com/ajax/libs/flexboxgrid/6.3.1/flexboxgrid.min.css" rel="stylesheet" type="text/css"/>       <style>pre code.hljs{padding:1em;display:block;overflow-x:auto}code.hljs{padding:3px 5px}.hljs{color:#5e6687;background:#f5f7ff}.hljs::selection,.hljs ::selection{color:#5e6687;background-color:#979db4}.hljs-comment{color:#898ea4}.hljs-tag{color:#6b7394}.hljs-subst,.hljs-punctuation,.hljs-operator{color:#5e6687}.hljs-operator{opacity:.7}.hljs-bullet,.hljs-variable,.hljs-template-variable,.hljs-selector-tag,.hljs-name,.hljs-deletion{color:#c94922}.hljs-symbol,.hljs-number,.hljs-link,.hljs-attr,.hljs-variable.constant_,.hljs-literal{color:#c76b29}.hljs-title,.hljs-class .hljs-title,.hljs-title.class_{color:#c08b30}.hljs-strong{color:#c08b30;font-weight:700}.hljs-code,.hljs-addition,.hljs-title.class_.inherited__,.hljs-string{color:#ac9739}.hljs-built_in,.hljs-doctag,.hljs-quote,.hljs-keyword.hljs-atrule,.hljs-regexp{color:#22a2c9}.hljs-function .hljs-title,.hljs-attribute,.ruby .hljs-property,.hljs-title.function_,.hljs-section{color:#3d8fd1}.hljs-type,.hljs-template-tag,.diff .hljs-meta,.hljs-keyword{color:#6679cc}.hljs-emphasis{color:#6679cc;font-style:italic}.hljs-meta,.hljs-meta .hljs-keyword,.hljs-meta .hljs-string{color:#9c637a}.hljs-meta .hljs-keyword,.hljs-meta-keyword{font-weight:700}
+<html lang="fr"> <head><meta charset="utf-8"/> <meta content="width=device-width, initial-scale=1" name="viewport"/> <meta content="no-referrer-when-downgrade" name="referrer"/>   <link href="../../../assets/images/favicon.svg" rel="icon"/> <link href="../../../assets/cdn.metabase.com/images/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/> <title>Référence de la syntaxe SQL | Metabase Learn</title> <meta content="Comment fonctionne déjà ce mot-clé SQL ?" name="description"/> <link href="https://www.metabase.com/learn/sql/working-with-sql/syntax-reference" rel="canonical"/>  <meta content="Référence de la syntaxe SQL | Metabase Learn" name="title" property="og:title"/> <meta content="Metabase | Open source Business Intelligence and Embedded Analytics" property="og:site_name"/> <meta content="article" property="og:type"/> <meta content="https://www.metabase.com/learn/sql/working-with-sql/syntax-reference" property="og:url"/> <meta content="Comment fonctionne déjà ce mot-clé SQL ?" property="og:description"/> <meta content="https://cdn.metabase.com/images/learn/default-learn-og.webp" property="og:image"/> <meta content="summary_large_image" name="twitter:card"/> <meta content="@metabase" name="twitter:site"/> <meta content="The Metabase Team" name="twitter:creator"/> <meta content="Référence de la syntaxe SQL | Metabase Learn" name="twitter:title"/> <meta content="Comment fonctionne déjà ce mot-clé SQL ?" name="twitter:description"/> <meta content="https://cdn.metabase.com/images/learn/default-learn-og.webp" name="twitter:image"/>      <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900&amp;display=swap" rel="stylesheet"/> <link href="https://fonts.googleapis.com/css2?family=Fira+Code&amp;display=swap" rel="stylesheet"/> <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&amp;family=Roboto+Mono&amp;display=swap" rel="stylesheet"/> <link href="../../../assets/gdpr-cookie-notice/dist/style.css" rel="stylesheet"/> <link href="../../../assets/css/gdpr.css" rel="stylesheet"/> <link href="https://vjs.zencdn.net/7.20.3/video-js.css" rel="stylesheet"/> <link href="https://cdnjs.cloudflare.com/ajax/libs/flexboxgrid/6.3.1/flexboxgrid.min.css" rel="stylesheet" type="text/css"/>       <style>pre code.hljs{padding:1em;display:block;overflow-x:auto}code.hljs{padding:3px 5px}.hljs{color:#5e6687;background:#f5f7ff}.hljs::selection,.hljs ::selection{color:#5e6687;background-color:#979db4}.hljs-comment{color:#898ea4}.hljs-tag{color:#6b7394}.hljs-subst,.hljs-punctuation,.hljs-operator{color:#5e6687}.hljs-operator{opacity:.7}.hljs-bullet,.hljs-variable,.hljs-template-variable,.hljs-selector-tag,.hljs-name,.hljs-deletion{color:#c94922}.hljs-symbol,.hljs-number,.hljs-link,.hljs-attr,.hljs-variable.constant_,.hljs-literal{color:#c76b29}.hljs-title,.hljs-class .hljs-title,.hljs-title.class_{color:#c08b30}.hljs-strong{color:#c08b30;font-weight:700}.hljs-code,.hljs-addition,.hljs-title.class_.inherited__,.hljs-string{color:#ac9739}.hljs-built_in,.hljs-doctag,.hljs-quote,.hljs-keyword.hljs-atrule,.hljs-regexp{color:#22a2c9}.hljs-function .hljs-title,.hljs-attribute,.ruby .hljs-property,.hljs-title.function_,.hljs-section{color:#3d8fd1}.hljs-type,.hljs-template-tag,.diff .hljs-meta,.hljs-keyword{color:#6679cc}.hljs-emphasis{color:#6679cc;font-style:italic}.hljs-meta,.hljs-meta .hljs-keyword,.hljs-meta .hljs-string{color:#9c637a}.hljs-meta .hljs-keyword,.hljs-meta-keyword{font-weight:700}
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}img.image-lightbox-zoomable{cursor:zoom-in}.image-lightbox{border-style:var(--tw-border-style);background-color:#0000;border-width:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0}.image-lightbox::backdrop{background:var(--color-brand-faint)}.image-lightbox[open]{justify-content:center;align-items:flex-start;display:flex}.image-lightbox__stage{width:100%;height:100%;padding-inline:calc(var(--spacing,.25rem) * 4);padding-block:calc(var(--spacing,.25rem) * 6);cursor:zoom-out;display:flex}.image-lightbox__stage img{border-radius:var(--radius-lg,.5rem);--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a);width:auto;height:auto;max-height:100%;box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);cursor:default;flex-shrink:0;max-width:min(1440px,100%);margin:auto;display:block}.image-lightbox--fit-width .image-lightbox__stage{overscroll-behavior:contain;display:block;overflow-y:auto}.image-lightbox--fit-width .image-lightbox__stage img{width:100%;max-height:none;margin-inline:auto}@media (prefers-reduced-motion:no-preference){.image-lightbox[open]{animation:.2s ease-out image-lightbox-in}.image-lightbox[open]::backdrop{animation:.2s ease-out image-lightbox-fade}}@keyframes image-lightbox-in{0%{opacity:0;transform:scale(.95)}}@keyframes image-lightbox-fade{0%{opacity:0}}.image-lightbox__close{top:calc(var(--spacing,.25rem) * 4);right:calc(var(--spacing,.25rem) * 8);z-index:10;border-style:var(--tw-border-style);cursor:pointer;background-color:#0000;border-width:0;padding:0;transition:filter .15s;position:fixed}.image-lightbox__close:hover{filter:brightness(.6)}html.image-lightbox-open,html.image-lightbox-open body{overflow:hidden}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
 .right-sidebar.right-sidebar{max-width:250px;height:98vh;margin-left:-20px;position:sticky;top:63px;overflow-y:scroll}.right-sidebar.right-sidebar.extra-margin-top{margin-top:462px}.right-sidebar.right-sidebar nav{padding-top:3em;overflow-y:auto}.right-sidebar.right-sidebar nav:has(a):before{color:var(--text-color-primary);content:"On this page";padding:0 0 1.5rem 20px;font-size:14px;font-weight:700;display:block}.right-sidebar.right-sidebar nav a{color:var(--text-color-tertiary);margin-bottom:1rem;padding-left:20px;font-size:14px;font-weight:400;line-height:1.33;text-decoration:none;transition:initial;display:block}.right-sidebar.right-sidebar nav a:hover,.right-sidebar.right-sidebar nav a.selected{color:var(--text-color-secondary)}@media (width<64rem){.right-sidebar.right-sidebar{display:none}}
@@ -121,7 +121,7 @@
 </svg> </label> <div class="hidden peer-checked/pricing:block" data-astro-cid-uwrtenxy="" id="pricing-dropdown-mobile"> <div class="button-style-link-container" data-astro-cid-uwrtenxy=""> <a data-astro-cid-uwrtenxy="" data-illustrated="" data-use-case-switcher="" href="https://www.metabase.com/pricing?use_case=bi"> <div class="flex" data-astro-cid-uwrtenxy=""> <div data-astro-cid-uwrtenxy=""> <svg aria-hidden="true" class="product-illustration" data-astro-cid-6eroi7jw="" fill="none" height="56" viewbox="0 0 64 56" width="64"> <rect class="ill-frame" data-astro-cid-6eroi7jw="" height="47" rx="7.5" width="63" x="0.5" y="0.5"></rect> <rect class="ill-accent ill-bar" data-astro-cid-6eroi7jw="" height="20" rx="1" style="--to: 1" width="4.25" x="9.25" y="20"></rect><rect class="ill-accent ill-bar" data-astro-cid-6eroi7jw="" height="28" rx="1" style="--to: 0.57" width="4.25" x="17.5" y="12"></rect><rect class="ill-accent ill-bar" data-astro-cid-6eroi7jw="" height="32" rx="1" style="--to: 0.75" width="4.25" x="25.75" y="8"></rect><rect class="ill-accent ill-bar" data-astro-cid-6eroi7jw="" height="24" rx="1" style="--to: 1.33" width="4.25" x="34" y="16"></rect><rect class="ill-accent ill-bar" data-astro-cid-6eroi7jw="" height="16" rx="1" style="--to: 1.75" width="4.25" x="42.25" y="24"></rect><rect class="ill-accent ill-bar" data-astro-cid-6eroi7jw="" height="20" rx="1" style="--to: 1.2" width="4.25" x="50.5" y="20"></rect> <g class="ill-coin" data-astro-cid-6eroi7jw=""> <rect class="ill-accent" data-astro-cid-6eroi7jw="" height="22" rx="11" stroke="white" stroke-width="2" width="22" x="7" y="33"></rect> <path d="M21 41.33A1.33 1.33 0 0 0 19.67 40H17a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2.67A1.33 1.33 0 0 1 15 46.67M18 38v2m0 8v2" data-astro-cid-6eroi7jw="" stroke="white" stroke-width="1.5"></path> </g> </svg> </div> <div data-astro-cid-uwrtenxy=""> <h6 data-astro-cid-uwrtenxy="">Tarifs Business intelligence</h6> <p data-astro-cid-uwrtenxy="">Des analyses en libre-service pour votre équipe</p> </div> </div> </a> <a data-astro-cid-uwrtenxy="" data-illustrated="" data-use-case-switcher="" href="https://www.metabase.com/pricing?use_case=ea"> <div class="flex" data-astro-cid-uwrtenxy=""> <div data-astro-cid-uwrtenxy=""> <svg aria-hidden="true" class="product-illustration" data-astro-cid-6eroi7jw="" fill="none" height="56" viewbox="0 0 64 56" width="64"> <rect class="ill-frame" data-astro-cid-6eroi7jw="" height="47" rx="7.5" width="63" x="0.5" y="0.5"></rect> <path class="ill-soft" d="M7.01377 11.0626C7.01419 10.2859 7.42073 9.65603 7.9218 9.65576L24.0259 9.64712C24.527 9.64685 24.9329 10.2763 24.9324 11.0529L24.9317 12.4827C24.9313 13.2594 24.5247 13.8893 24.0236 13.8895L7.91953 13.8982C7.41845 13.8984 7.01259 13.269 7.01301 12.4924L7.01377 11.0626Z" data-astro-cid-6eroi7jw=""></path> <path class="ill-soft" d="M7.00939 18.8221C7.00981 18.0454 7.41635 17.4156 7.91742 17.4153L16.0829 17.4109C16.584 17.4106 16.9898 18.04 16.9894 18.8167L16.9887 20.223C16.9882 20.9997 16.5817 21.6295 16.0806 21.6298L7.91516 21.6342C7.41409 21.6345 7.00822 21.0051 7.00864 20.2284L7.00939 18.8221Z" data-astro-cid-6eroi7jw=""></path> <path class="ill-soft" d="M7.00547 26.5546C7.00589 25.7779 7.41243 25.1481 7.9135 25.1478L21.5226 25.1405C22.0237 25.1403 22.4296 25.7697 22.4291 26.5463L22.4284 27.9526C22.428 28.7293 22.0214 29.3592 21.5204 29.3594L7.91124 29.3667C7.41017 29.367 7.0043 28.7376 7.00472 27.9609L7.00547 26.5546Z" data-astro-cid-6eroi7jw=""></path> <path class="ill-soft" d="M7.00151 34.2916C7.00192 33.5149 7.40846 32.8851 7.90953 32.8848L15.1677 32.8809C15.6688 32.8806 16.0747 33.51 16.0742 34.2867L16.0735 35.693C16.0731 36.4697 15.6665 37.0995 15.1655 37.0998L7.90727 37.1037C7.4062 37.104 7.00034 36.4746 7.00075 35.6979L7.00151 34.2916Z" data-astro-cid-6eroi7jw=""></path> <path class="ill-soft" d="M57.6035 24.1784C57.6053 20.8371 56.5162 17.5898 54.5051 14.9401C52.494 12.2904 49.6734 10.3864 46.4807 9.52334C43.2879 8.66027 39.9015 8.88642 36.8466 10.1667C33.7917 11.447 31.239 13.7098 29.5846 16.6043C27.9301 19.4988 27.2662 22.8631 27.696 26.1756C28.1257 29.488 29.625 32.5634 31.9613 34.9247C34.2976 37.2861 37.3404 38.8014 40.6178 39.2358C43.8951 39.6702 47.2238 38.9992 50.0877 37.3271L45.5867 29.4427C44.4411 30.1115 43.1096 30.3799 41.7987 30.2062C40.4878 30.0324 39.2707 29.4263 38.3361 28.4817C37.4016 27.5372 36.8019 26.307 36.63 24.9821C36.4581 23.6571 36.7236 22.3114 37.3854 21.1536C38.0472 19.9958 39.0683 19.0906 40.2902 18.5785C41.5122 18.0664 42.8668 17.976 44.1439 18.3212C45.421 18.6664 46.5492 19.428 47.3536 20.4879C48.1581 21.5478 48.5937 22.8467 48.593 24.1832L57.6035 24.1784Z" data-astro-cid-6eroi7jw=""></path> <path class="ill-accent ill-slice" d="M51.994 36.0067C54.7574 33.759 56.6458 30.5965 57.3252 27.079L48.4817 25.3434C48.2099 26.7504 47.4545 28.0154 46.3492 28.9145L51.994 36.0067Z" data-astro-cid-6eroi7jw=""></path> <g class="ill-coin" data-astro-cid-6eroi7jw=""> <rect class="ill-accent" data-astro-cid-6eroi7jw="" height="22" rx="11" stroke="white" stroke-width="2" width="22" x="7" y="33"></rect> <path d="M21 41.33A1.33 1.33 0 0 0 19.67 40H17a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2.67A1.33 1.33 0 0 1 15 46.67M18 38v2m0 8v2" data-astro-cid-6eroi7jw="" stroke="white" stroke-width="1.5"></path> </g> </svg> </div> <div data-astro-cid-uwrtenxy=""> <h6 data-astro-cid-uwrtenxy="">Tarifs Analyses intégrées</h6> <p data-astro-cid-uwrtenxy="">Des analyses rapides et flexibles pour vos clients</p> </div> </div> </a> </div> </div> <div class="sticky top-[100vh] flex flex-col items-center gap-3 border-t border-(--base-color-neutral-95) bg-[#f9fafb] p-6" data-astro-cid-uwrtenxy=""> <a class="flex w-full justify-center rounded-xl border border-[#dcdfe4] bg-white py-2.5 text-[16px] leading-6 font-bold text-primary transition-colors duration-150 hover:bg-[#f3f4f6] hover:text-primary" data-astro-cid-uwrtenxy="" href="https://www.metabase.com/cloud/login" id="mobile-login-button"> Se connecter </a> <a class="nav-mobile-github flex items-center gap-1.5 text-[14px] leading-5 font-bold text-secondary transition-colors duration-150 hover:text-primary" data-astro-cid-uwrtenxy="" href="https://github.com/metabase/metabase" rel="noopener" target="_blank"> <svg data-astro-cid-uwrtenxy="true" fill="none" height="20" viewbox="0 0 32 32" width="20">
 <path d="m16 6.333 2.333 7.334h7.334l-6 4.666 2 7.334L16 21l-5.667 4.667 2-7.334-6-4.666h7.334z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
 </svg> 50,5 k sur GitHub </a> </div> </div> </div> </header> </div>  <div class="page-scope tw-scope"> <div class="no-overflow"> <div class="learn blog-post MB-Page"> <nav aria-label="Navigation de la section" class="learn-nav scrollable drawer-xl" data-astro-cid-fez3bibl="" data-nav-tree="" id="main-navigation-content"> <div data-astro-cid-fez3bibl=""> <h5 data-astro-cid-fez3bibl="">Tutoriels Metabase</h5> <ul> <li> <button aria-expanded="false" type="button">Présentation de Metabase <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/overview/tour-of-metabase.html"> Visite guidée de Metabase </a> </li><li> <a href="../../metabase-basics/overview/next-steps.html"> Fonctionnalités avancées de Metabase pour les analystes de données </a> </li><li> <a href="../../metabase-basics/overview/beyond-bi.html"> Au-delà de la BI : d’autres problèmes que Metabase peut résoudre </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Requêtes et tableaux de bord <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/querying-and-dashboards/models.html"> Créer des modèles </a> </li><li> <button aria-expanded="false" type="button">Poser des questions <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/querying-and-dashboards/questions/custom-expressions.html"> Expressions personnalisées </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"> Les jointures dans Metabase </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"> Combiner des données de bases différentes </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"> Agrégation à plusieurs niveaux </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/questions/searching-tables.html"> Rechercher dans les tables </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/questions/formatting.html"> Nettoyer et mettre en forme du texte </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Visualiser les données <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/querying-and-dashboards/visualization/chart-guide.html"> Quel graphique choisir ? </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/sql-in-metabase/sql-tricks-ordering-charts.html"> Ordonner les barres d’un graphique </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Créer des tableaux de bord <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/querying-and-dashboards/dashboards/bi-dashboard-best-practices.html"> Bonnes pratiques pour les tableaux de bord de BI </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"> Lier des filtres </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"> Destinations de clic personnalisées </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"> Filtrage croisé </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"> Créer un outil de consultation de fiches avec Metabase </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">SQL dans Metabase <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"> Créer des filtres avec des variables SQL </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"> Filtres de champ pour les questions SQL </a> </li><li> <a href="../../../questions/native-editor/snippets.html"> Utiliser les extraits SQL </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/sql-in-metabase/organizing-sql.html"> Extraits, questions enregistrées ou vues </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"> Ajouter des filtres aux tableaux de bord avec des questions SQL </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Analyse de séries temporelles <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/querying-and-dashboards/time-series/start.html"> Présentation de l’analyse de séries temporelles </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"> Comparaisons d’une période à l’autre pour les séries temporelles </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/time-series/compare-times.html"> Bonnes pratiques pour visualiser des séries temporelles </a> </li> </ul> </li><li> <a href="../../metabase-basics/querying-and-dashboards/actions-crud.html"> Créer une application CRUD simple avec des actions </a> </li><li> <a href="../../metabase-basics/querying-and-dashboards/mongodb.html"> Utiliser Metabase avec MongoDB </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Administration <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <button aria-expanded="false" type="button">Administration et exploitation <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/administration/administration-and-operation/guide.html"> Présentation de l’administration </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/metabase-and-your-db.html"> Comment Metabase fonctionne avec votre base de données </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/metabase-in-production.html"> Exécuter Metabase en production </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/managing-people.html"> Gérer les personnes dans Metabase </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/guide-to-sharing-data.html"> Guide du partage de données </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/same-page.html"> Garder vos analyses organisées </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/multi-env.html"> Tutoriel : plusieurs environnements </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/serialization.html"> Utiliser la sérialisation </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/git-based-workflow.html"> Flux de travail basé sur Git </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/making-dashboards-faster.html"> Accélérer les tableaux de bord </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/metabase-at-scale.html"> Metabase à grande échelle </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/data-engineering.html"> Metabase pour les ingénieurs de données </a> </li><li> <a href="../../metabase-basics/administration/administration-and-operation/metabase-api.html"> Utiliser l’API Metabase </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Autorisations <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../metabase-basics/administration/permissions/strategy.html"> Stratégies d’autorisations </a> </li><li> <a href="../../metabase-basics/administration/permissions/data-permissions.html"> Permissions de données </a> </li><li> <a href="../../metabase-basics/administration/permissions/collection-permissions.html"> Permissions de collection </a> </li><li> <a href="../../metabase-basics/administration/permissions/row-permissions.html"> Autorisations au niveau des lignes </a> </li><li> <a href="../../metabase-basics/administration/permissions/column-permissions.html"> Autorisations au niveau des colonnes </a> </li><li> <a href="../../metabase-basics/administration/permissions/row-and-column-security-use-cases.html"> Cas d’usage de la sécurité au niveau des lignes et des colonnes </a> </li><li> <a href="../../metabase-basics/administration/permissions/keep-tabs-on-your-data.html"> Comment garder un œil sur vos données </a> </li><li> <a href="../../metabase-basics/administration/permissions/ldap-auth-access-control.html"> Utiliser LDAP pour l’authentification et le contrôle d’accès </a> </li> </ul> </li> </ul> </li> </ul> <h5 data-astro-cid-fez3bibl="">Développez vos compétences en données</h5> <ul> <li class="expanded"> <button aria-expanded="true" type="button">Apprendre SQL <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <button aria-expanded="false" type="button">Débuter avec SQL <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../getting-started/introduction.html"> Introduction </a> </li><li> <a href="../getting-started/querying-tables.html"> Interroger des tables en SQL </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Filtrer en SQL <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../filtering/by-text.html"> Filtrer par texte en SQL </a> </li><li> <a href="../filtering/by-date.html"> Filtrer par date en SQL </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Combiner des tables en SQL <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="sql-joins.html"> Combiner des tables avec des jointures </a> </li><li> <a href="sql-join-types.html"> Types de jointures SQL </a> </li><li> <a href="../combining-tables/sql-union.html"> Combiner des tables avec UNION en SQL </a> </li> </ul> </li><li class="expanded"> <button aria-expanded="true" type="button">Travailler avec SQL <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="sql-best-practices.html"> Bonnes pratiques pour écrire des requêtes SQL </a> </li><li> <a href="sql-cte.html"> Expressions de table communes (CTE) en SQL </a> </li><li> <a href="dates-in-sql.html"> Manipuler des dates en SQL </a> </li><li> <a href="ltv-with-metabase.html"> Calculer la valeur vie client (LTV) en SQL </a> </li><li> <a aria-current="page" class="selected" href="syntax-reference.html"> Référence de la syntaxe SQL </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Déboguer du SQL <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../debugging-sql/sql-syntax.html"> Déboguer les erreurs de syntaxe SQL </a> </li><li> <a href="../debugging-sql/sql-logic.html"> Déboguer la logique d’une requête SQL </a> </li><li> <a href="../debugging-sql/sql-logic-duplicated-data.html"> Déboguer les données dupliquées dans les résultats SQL </a> </li><li> <a href="../debugging-sql/sql-logic-missing-data.html"> Déboguer les données manquantes dans les résultats SQL </a> </li> </ul> </li> </ul> </li><li> <button aria-expanded="false" type="button">Notions de base sur les bases de données <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../grow-your-data-skills/data-fundamentals/database-basics.html"> Brève présentation des bases de données </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/data-types-overview.html"> Types de données et métadonnées </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/table-relationships.html"> Relations entre tables d’une base de données </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/dimensions-and-measures.html"> Mesures et dimensions </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/fact-table.html"> Tables de faits et tables de dimensions </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/normalization.html"> Normalisation des données </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/what-is-a-database-view.html"> Qu’est-ce qu’une vue de base de données ? </a> </li><li> <a href="../../grow-your-data-skills/data-landscape/sql-performance-tuning.html"> Optimiser les performances des requêtes </a> </li><li> <a href="../../grow-your-data-skills/data-fundamentals/data-cube.html"> Cubes de données </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Paysage des données <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../grow-your-data-skills/data-landscape/data-landscape.html"> Guide du paysage des données </a> </li><li> <a href="../../grow-your-data-skills/data-landscape/types-of-databases.html"> Types de bases de données </a> </li><li> <a href="../../grow-your-data-skills/data-landscape/data-mart-data-warehouse-data-lake.html"> Entrepôt, lac ou magasin de données </a> </li><li> <a href="../../grow-your-data-skills/data-landscape/which-data-warehouse.html"> Quel entrepôt de données choisir ? </a> </li><li> <a href="../../grow-your-data-skills/data-landscape/etl-landscape.html"> ETL, ELT et ETL inversé </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Stratégies d’analyse <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../grow-your-data-skills/analytics/editing-dashboards.html"> Pourquoi modifier régulièrement vos tableaux de bord </a> </li><li> <a href="../../grow-your-data-skills/analytics/information-budget.html"> Gérer votre budget d’information </a> </li><li> <a href="../../grow-your-data-skills/analytics/avoiding-data-jargon.html"> N’utilisez pas les « données » comme excuse à la paresse intellectuelle </a> </li><li> <a href="../../grow-your-data-skills/analytics/data-model-mistakes.html"> Erreurs courantes de modèle de données dans les startups </a> </li><li> <a href="../../grow-your-data-skills/analytics/analytics-mistakes.html"> Dix erreurs d’analyse courantes dans les startups </a> </li><li> <a href="../../grow-your-data-skills/analytics/embedding-mistakes.html"> Les cinq étapes du deuil de l’intégration </a> </li><li> <a href="../../grow-your-data-skills/analytics/push-and-pull.html"> Le push et le pull de l’analyse </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Visualisation de données <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../grow-your-data-skills/data-visualization/cumulative-charts.html"> Graphiques cumulatifs pour suivre des valeurs dans le temps </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Méthodes d’analyse métier <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../grow-your-data-skills/business-analysis-methods/how-to-do-funnel-analysis.html"> Réaliser une analyse d’entonnoir </a> </li><li> <a href="../../grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"> Découvrir les tendances de vos données </a> </li><li> <a href="../../grow-your-data-skills/business-analysis-methods/how-correlation-works.html"> Comment fonctionne la corrélation </a> </li> </ul> </li><li> <button aria-expanded="false" type="button">Des tableurs aux bases de données <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../grow-your-data-skills/spreadsheets-to-databases/sheets-vs-tables.html"> Les tables dans un tableur et dans une base de données </a> </li><li> <a href="../../grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"> De RECHERCHEV/RECHERCHEX aux jointures </a> </li> </ul> </li> </ul> <h5 data-astro-cid-fez3bibl="">Aide-mémoire</h5> <ul> <li> <a href="../../cheat-sheets/claude-skill-learn-metabase.html"> Skill Claude pour apprendre Metabase </a> </li><li> <a href="../../cheat-sheets/which-chart-to-use.html"> Quel graphique choisir ? </a> </li><li> <a href="../../cheat-sheets/how-to-choose-the-right-map-visualization.html"> Quelle carte choisir ? </a> </li><li> <a href="../../cheat-sheets/sql-cheat-sheet.html"> Aide-mémoire SQL </a> </li><li> <button aria-expanded="false" type="button">Migrer depuis d’autres outils de BI <svg class="chevron" fill="none" height="32" viewbox="0 0 32 32" width="32" xmlns="http://www.w3.org/2000/svg"> <path d="M3 8.96338L16 21.9634L29 8.96338" opacity="0.9" stroke="#509ee3" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path> </svg> </button> <ul> <li> <a href="../../cheat-sheets/transition-guides/powerbi-to-metabase.html"> De Power BI à Metabase </a> </li><li> <a href="../../cheat-sheets/transition-guides/tableau-to-metabase.html"> De Tableau à Metabase </a> </li><li> <a href="../../cheat-sheets/transition-guides/looker-to-metabase.html"> De Looker à Metabase </a> </li> </ul> </li> </ul> </div> </nav>  <article class="learn__post learn__article"> <div class="top-bar drawer-xl" data-astro-cid-szhttss4="" id="top-bar"> <div data-astro-cid-szhttss4=""> <button aria-controls="main-navigation-content" aria-expanded="false" aria-label="Afficher ou masquer la navigation" class="nav-tree-toggle drawer-xl" data-astro-cid-dkq3sjoy="" data-nav-tree-toggle="" type="button"> <svg aria-hidden="true" data-astro-cid-dkq3sjoy="" fill="none" height="9" viewbox="0 0 18 9" width="18"> <path d="M1 1.5h16M1 7.5h10" data-astro-cid-dkq3sjoy="" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path> </svg> </button>  <nav aria-label="Fil d’Ariane" class="breadcrumbs top-bar" data-astro-cid-rgkg2z73=""> <ol data-astro-cid-rgkg2z73=""> <li class="breadcrumbs-item" data-astro-cid-rgkg2z73=""> <a data-astro-cid-rgkg2z73="" href="../../index.html">Accueil</a> </li><li class="breadcrumbs-item" data-astro-cid-rgkg2z73=""> <a data-astro-cid-rgkg2z73="" href="../../sql.html">Apprendre SQL</a> </li><li class="breadcrumbs-item" data-astro-cid-rgkg2z73=""> <a data-astro-cid-rgkg2z73="" href="../working-with-sql.html">Travailler avec SQL</a> </li> </ol> </nav> </div> <div data-astro-cid-szhttss4=""> <button class="toc-toggle" data-astro-cid-3vzv76h6="" popovertarget="page-table-of-contents" type="button">Sur cette page <svg aria-hidden="true" data-astro-cid-3vzv76h6="" fill="currentColor" height="16" viewbox="0 0 24 24" width="16"> <path d="M12,15.5c-0.3,0-0.5-0.1-0.7-0.3l-6-6c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l5.3,5.3l5.3-5.3c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4l-6,6C12.5,15.4,12.3,15.5,12,15.5z" data-astro-cid-3vzv76h6=""></path> </svg> </button> <nav aria-label="Sur cette page" data-astro-cid-3vzv76h6="" id="page-table-of-contents" popover=""> <button class="return-to-top" data-astro-cid-3vzv76h6="" data-return-to-top="" popovertarget="page-table-of-contents" popovertargetaction="hide" type="button">Retour en haut</button> <a data-astro-cid-3vzv76h6="" data-link-for="sql-all" href="#sql-all">SQL ALL</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-and" href="#sql-and">SQL AND</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-any" href="#sql-any">SQL ANY</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-array" href="#sql-array">SQL ARRAY</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-avg" href="#sql-avg">SQL AVG</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-as" href="#sql-as">SQL AS</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-between" href="#sql-between">SQL BETWEEN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-case" href="#sql-case">SQL CASE</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-cast" href="#sql-cast">SQL CAST</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-count" href="#sql-count">SQL COUNT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-current_date" href="#sql-current_date">SQL CURRENT_DATE</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-date" href="#sql-date">SQL DATE</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-current_time" href="#sql-current_time">SQL CURRENT_TIME</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-distinct" href="#sql-distinct">SQL DISTINCT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-except" href="#sql-except">SQL EXCEPT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-exists" href="#sql-exists">SQL EXISTS</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-extract" href="#sql-extract">SQL EXTRACT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-from" href="#sql-from">SQL FROM</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-group-by" href="#sql-group-by">SQL GROUP BY</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-having" href="#sql-having">SQL HAVING</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-in" href="#sql-in">SQL IN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-interval" href="#sql-interval">SQL INTERVAL</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-inner-join" href="#sql-inner-join">SQL INNER JOIN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-intersect" href="#sql-intersect">SQL INTERSECT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-is-null" href="#sql-is-null">SQL IS NULL</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-join" href="#sql-join">SQL JOIN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-left-join" href="#sql-left-join">SQL LEFT JOIN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-like" href="#sql-like">SQL LIKE</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-limit" href="#sql-limit">SQL LIMIT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-max" href="#sql-max">SQL MAX</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-min" href="#sql-min">SQL MIN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-mod" href="#sql-mod">SQL MOD</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-not" href="#sql-not">SQL NOT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-null" href="#sql-null">SQL NULL</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-on" href="#sql-on">SQL ON</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-or" href="#sql-or">SQL OR</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-order-by" href="#sql-order-by">SQL ORDER BY</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-right-join" href="#sql-right-join">SQL RIGHT JOIN</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-select" href="#sql-select">SQL SELECT</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-some" href="#sql-some">SQL SOME</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-sum" href="#sql-sum">SQL SUM</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-union" href="#sql-union">SQL UNION</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-union-all" href="#sql-union-all">SQL UNION ALL</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-where" href="#sql-where">SQL WHERE</a><a data-astro-cid-3vzv76h6="" data-link-for="sql-with" href="#sql-with">SQL WITH</a> </nav>    </div> </div> <nav aria-label="Fil d’Ariane" class="breadcrumbs inline" data-astro-cid-rgkg2z73=""> <ol data-astro-cid-rgkg2z73=""> <li class="breadcrumbs-item" data-astro-cid-rgkg2z73=""> <a data-astro-cid-rgkg2z73="" href="../../index.html">Accueil</a> </li><li class="breadcrumbs-item" data-astro-cid-rgkg2z73=""> <a data-astro-cid-rgkg2z73="" href="../../sql.html">Apprendre SQL</a> </li><li class="breadcrumbs-item" data-astro-cid-rgkg2z73=""> <a data-astro-cid-rgkg2z73="" href="../working-with-sql.html">Travailler avec SQL</a> </li> </ol> </nav> <div class="learn__post__content"> <header> <h1>Référence de la syntaxe SQL</h1> <p class="learn__summary">Comment fonctionne déjà ce mot-clé SQL ?</p> </header> <h2 id="sql-all">SQL ALL</h2>
-<p>Checks if all values in a subquery meet a condition.</p>
+<p>Vérifie si toutes les valeurs d’une sous-requête remplissent une condition.</p>
 <pre><code class="language-sql">WITH widget_prices AS (
   SELECT price
   FROM products
@@ -137,7 +137,7 @@ WHERE
   price &gt; ALL (SELECT price FROM widget_prices);
 </code></pre>
 <h2 id="sql-and">SQL AND</h2>
-<p>Filters rows where multiple conditions are true.</p>
+<p>Filtre les lignes pour lesquelles plusieurs conditions sont vraies.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -147,7 +147,7 @@ WHERE
   AND price &gt; 50;
 </code></pre>
 <h2 id="sql-any">SQL ANY</h2>
-<p>Checks if any value in a subquery meets a condition. <code>ANY</code> and <code>SOME</code> are the same thing.</p>
+<p>Vérifie si au moins une valeur d’une sous-requête remplit une condition. <code>ANY</code> et <code>SOME</code> sont équivalents.</p>
 <pre><code class="language-sql">SELECT
   title,
   price
@@ -161,20 +161,20 @@ WHERE
   );
 </code></pre>
 <h2 id="sql-array">SQL ARRAY</h2>
-<p>Lets you work with arrays of values. (Syntax varies by database, but here’s a Postgres-style example.)</p>
+<p>Permet de manipuler des tableaux de valeurs. (La syntaxe varie selon la base de données, mais voici un exemple de style Postgres.)</p>
 <pre><code class="language-sql">SELECT ARRAY[price, 100, 200] AS price_array
 FROM products
 LIMIT 1;
 </code></pre>
 <h2 id="sql-avg">SQL AVG</h2>
-<p>Calculates the average value of a numeric column.</p>
+<p>Calcule la valeur moyenne d’une colonne numérique.</p>
 <pre><code class="language-sql">SELECT
   AVG(price)
 FROM
   products;
 </code></pre>
 <h2 id="sql-as">SQL AS</h2>
-<p>Creates an alias for a column in the results.</p>
+<p>Crée un alias pour une colonne dans les résultats.</p>
 <pre><code class="language-sql">SELECT
   title AS "Product Name",
   category AS "Product Category"
@@ -182,7 +182,7 @@ FROM
   products;
 </code></pre>
 <h2 id="sql-between">SQL BETWEEN</h2>
-<p>Checks if a value is within a range (inclusive).</p>
+<p>Vérifie si une valeur est comprise dans une plage (bornes incluses).</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -190,9 +190,9 @@ FROM
 WHERE
   price BETWEEN 10 AND 20;
 </code></pre>
-<p>See also <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>Voir aussi <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-case">SQL CASE</h2>
-<p>Returns values based on conditions, like an if-else.</p>
+<p>Renvoie des valeurs selon des conditions, comme un if-else.</p>
 <pre><code class="language-sql">SELECT
   title,
   CASE
@@ -203,49 +203,49 @@ FROM
   products;
 </code></pre>
 <h2 id="sql-cast">SQL CAST</h2>
-<p>Converts a value from one data type to another.</p>
+<p>Convertit une valeur d’un type de données à un autre.</p>
 <pre><code class="language-sql">CAST(24.99 AS VARCHAR) AS price_text,
 CAST('2024-01-01' AS DATE) AS order_date
 </code></pre>
-<p>See also <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>Voir aussi <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-count">SQL COUNT</h2>
-<p>Counts the number of rows.</p>
+<p>Compte le nombre de lignes.</p>
 <pre><code class="language-sql">SELECT
   COUNT(*)
 FROM
   orders;
 </code></pre>
 <h2 id="sql-current_date">SQL CURRENT_DATE</h2>
-<p>Returns the current date from the system.</p>
+<p>Renvoie la date actuelle du système.</p>
 <pre><code class="language-sql">SELECT
   CURRENT_DATE AS today,
   CURRENT_DATE - INTERVAL '1' DAY AS yesterday,
   CURRENT_DATE + INTERVAL '1' DAY AS tomorrow;
 </code></pre>
-<p>See <a href="#sql-interval"><code>INTERVAL</code></a> and <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>Voir <a href="#sql-interval"><code>INTERVAL</code></a> et <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-date">SQL DATE</h2>
-<p>Creates a date value from a string or extracts the date part from a timestamp.</p>
+<p>Crée une valeur de date à partir d’une chaîne ou extrait la partie date d’un horodatage.</p>
 <pre><code class="language-sql">-- Create a date from a string
 SELECT DATE '2024-05-04' AS specific_date;
 </code></pre>
-<p>Most databases will infer ‘2025-05-04` as a date, but you might as well be explicit.</p>
-<p>See also <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>La plupart des bases de données interprètent '2025-05-04' comme une date, mais autant être explicite.</p>
+<p>Voir aussi <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-current_time">SQL CURRENT_TIME</h2>
-<p>Returns the current time from the system.</p>
+<p>Renvoie l’heure actuelle du système.</p>
 <pre><code class="language-sql">SELECT
   CURRENT_TIME AS right_now,
   CURRENT_TIME + INTERVAL '30' MINUTE AS thirty_mins_later;
 </code></pre>
-<p>See <a href="#sql-interval"><code>INTERVAL</code></a> and <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>Voir <a href="#sql-interval"><code>INTERVAL</code></a> et <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-distinct">SQL DISTINCT</h2>
-<p>Returns only unique values.</p>
+<p>Ne renvoie que les valeurs uniques.</p>
 <pre><code class="language-sql">SELECT
   DISTINCT category
 FROM
   products;
 </code></pre>
 <h2 id="sql-except">SQL EXCEPT</h2>
-<p>Returns rows from the first query that aren’t in the second query.</p>
+<p>Renvoie les lignes de la première requête qui ne figurent pas dans la seconde.</p>
 <pre><code class="language-sql">SELECT
   id
 FROM
@@ -257,7 +257,7 @@ FROM
   orders;
 </code></pre>
 <h2 id="sql-exists">SQL EXISTS</h2>
-<p>Checks if a subquery returns any rows.</p>
+<p>Vérifie si une sous-requête renvoie au moins une ligne.</p>
 <pre><code class="language-sql">SELECT
   name
 FROM
@@ -270,7 +270,7 @@ WHERE
   );
 </code></pre>
 <h2 id="sql-extract">SQL EXTRACT</h2>
-<p>Extracts a specific part (year, month, day, etc.) from a date or timestamp.</p>
+<p>Extrait une partie précise (année, mois, jour, etc.) d’une date ou d’un horodatage.</p>
 <pre><code class="language-sql">SELECT
   created_at as "timestamp",
   EXTRACT(YEAR FROM created_at) AS "year",
@@ -281,7 +281,7 @@ WHERE
 FROM
   orders;
 </code></pre>
-<p>Which would yield:</p>
+<p>Ce qui donnerait :</p>
 <pre><code class="language-markdown">| timestamp                  | year  | month | day | hour | day of week |
 | -------------------------- | ----- | ----- | --- | ---- | ----------- |
 | February 11, 2025, 9:40 PM | 2,025 | 2     | 11  | 21   | 3           |
@@ -291,16 +291,16 @@ FROM
 | October 10, 2024, 3:34 AM  | 2,024 | 10    | 10  | 3    | 5           |
 | November 6, 2025, 4:38 PM  | 2,025 | 11    | 6   | 16   | 5           |
 </code></pre>
-<p>See also <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>Voir aussi <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-from">SQL FROM</h2>
-<p>Specifies which table to query.</p>
+<p>Indique la table à interroger.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
   products;
 </code></pre>
 <h2 id="sql-group-by">SQL GROUP BY</h2>
-<p>Groups rows that have the same values in specified columns.</p>
+<p>Regroupe les lignes qui ont les mêmes valeurs dans les colonnes indiquées.</p>
 <pre><code class="language-sql">SELECT
   category,
   COUNT(*)
@@ -310,7 +310,7 @@ GROUP BY
   category;
 </code></pre>
 <h2 id="sql-having">SQL HAVING</h2>
-<p>Filters groups after aggregation (used with GROUP BY).</p>
+<p>Filtre les groupes après agrégation (utilisé avec GROUP BY).</p>
 <pre><code class="language-sql">SELECT
   category,
   COUNT(*)
@@ -322,8 +322,8 @@ HAVING
   COUNT(*) &gt; 2;
 </code></pre>
 <h2 id="sql-in">SQL IN</h2>
-<p>Checks if a value matches any value in a list or subquery.</p>
-<p>Using a list of values:</p>
+<p>Vérifie si une valeur correspond à l’une des valeurs d’une liste ou d’une sous-requête.</p>
+<p>Avec une liste de valeurs :</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -331,7 +331,7 @@ FROM
 WHERE
   category IN ('Gizmo', 'Widget');
 </code></pre>
-<p>Using a subquery:</p>
+<p>Avec une sous-requête :</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -344,8 +344,8 @@ WHERE
   );
 </code></pre>
 <h2 id="sql-interval">SQL INTERVAL</h2>
-<p>Specifies a time period for date/time calculations. Common units include years, months, weeks, days, hours, minutes, and seconds.</p>
-<p>You can use <code>INTERVAL</code> to add days:</p>
+<p>Indique une durée pour les calculs sur les dates et heures. Les unités courantes sont les années, mois, semaines, jours, heures, minutes et secondes.</p>
+<p>Vous pouvez utiliser <code>INTERVAL</code> pour ajouter des jours :</p>
 <pre><code class="language-sql">SELECT
   created_at,
   -- Add 7 days to a date
@@ -353,7 +353,7 @@ WHERE
 FROM
   orders;
 </code></pre>
-<p>Subtract months:</p>
+<p>Soustraire des mois :</p>
 <pre><code class="language-sql">SELECT
   created_at,
   -- Subtract 2 months from a date
@@ -361,7 +361,7 @@ FROM
 FROM
   orders;
 </code></pre>
-<p>SQL datetime units include:</p>
+<p>Les unités de date et d’heure SQL comprennent :</p>
 <ul>
 <li><code>YEAR</code></li>
 <li><code>MONTH</code></li>
@@ -369,9 +369,9 @@ FROM
 <li><code>HOUR</code></li>
 <li><code>MINUTE</code>- <code>SECOND</code></li>
 </ul>
-<p>See also <a href="../filtering/by-date.html">SQL filtering by date</a>.</p>
+<p>Voir aussi <a href="../filtering/by-date.html">Filtrer par date en SQL</a>.</p>
 <h2 id="sql-inner-join">SQL INNER JOIN</h2>
-<p>Returns rows when there is a match in both tables.</p>
+<p>Renvoie les lignes pour lesquelles il existe une correspondance dans les deux tables.</p>
 <pre><code class="language-sql">SELECT
   orders.id,
   products.title
@@ -379,9 +379,9 @@ FROM
   orders
 INNER JOIN products ON orders.product_id = products.id;
 </code></pre>
-<p>See also <a href="sql-joins.html">Combining tables with SQL joins</a>.</p>
+<p>Voir aussi <a href="sql-joins.html">Combiner des tables avec des jointures SQL</a>.</p>
 <h2 id="sql-intersect">SQL INTERSECT</h2>
-<p>Returns rows that show up in both queries.</p>
+<p>Renvoie les lignes qui apparaissent dans les deux requêtes.</p>
 <pre><code class="language-sql">SELECT
   id
 FROM
@@ -393,7 +393,7 @@ FROM
   orders;
 </code></pre>
 <h2 id="sql-is-null">SQL IS NULL</h2>
-<p>Checks for missing (null) values.</p>
+<p>Recherche les valeurs manquantes (null).</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -402,7 +402,7 @@ WHERE
   vendor IS NULL;
 </code></pre>
 <h2 id="sql-join">SQL JOIN</h2>
-<p>Combines rows from two or more tables, based on a related column.</p>
+<p>Combine les lignes de deux tables ou plus, à partir d’une colonne commune.</p>
 <pre><code class="language-sql">SELECT
   orders.id,
   products.title
@@ -410,9 +410,9 @@ FROM
   orders
 JOIN products ON orders.product_id = products.id;
 </code></pre>
-<p>See also <a href="sql-joins.html">Combining tables with SQL joins</a>.</p>
+<p>Voir aussi <a href="sql-joins.html">Combiner des tables avec des jointures SQL</a>.</p>
 <h2 id="sql-left-join">SQL LEFT JOIN</h2>
-<p>Returns all rows from the left table, and matched rows from the right table.</p>
+<p>Renvoie toutes les lignes de la table de gauche et les lignes correspondantes de la table de droite.</p>
 <pre><code class="language-sql">SELECT
   people.name,
   orders.id
@@ -420,9 +420,9 @@ FROM
   people
 LEFT JOIN orders ON people.id = orders.user_id;
 </code></pre>
-<p>See also <a href="sql-joins.html">Combining tables with SQL joins</a>.</p>
+<p>Voir aussi <a href="sql-joins.html">Combiner des tables avec des jointures SQL</a>.</p>
 <h2 id="sql-like">SQL LIKE</h2>
-<p>Filters rows by pattern matching.</p>
+<p>Filtre les lignes par correspondance de motif.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -430,9 +430,9 @@ FROM
 WHERE
   title LIKE '%Wool%';
 </code></pre>
-<p>See also <a href="../filtering/by-text.html">SQL filtering by text</a>.</p>
+<p>Voir aussi <a href="../filtering/by-text.html">Filtrer par texte en SQL</a>.</p>
 <h2 id="sql-limit">SQL LIMIT</h2>
-<p>Restricts the number of <em>rows</em> returned.</p>
+<p>Restreint le nombre de <em>lignes</em> renvoyées.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -441,21 +441,21 @@ LIMIT
   3;
 </code></pre>
 <h2 id="sql-max">SQL MAX</h2>
-<p>Returns the maximum value in a column.</p>
+<p>Renvoie la valeur maximale d’une colonne.</p>
 <pre><code class="language-sql">SELECT
   MAX(price)
 FROM
   products;
 </code></pre>
 <h2 id="sql-min">SQL MIN</h2>
-<p>Returns the minimum value in a column.</p>
+<p>Renvoie la valeur minimale d’une colonne.</p>
 <pre><code class="language-sql">SELECT
   MIN(price)
 FROM
   products;
 </code></pre>
 <h2 id="sql-mod">SQL MOD</h2>
-<p>Math function that returns the remainder of a division. Can be used to sample rows with randomly distributed IDs.</p>
+<p>Fonction mathématique qui renvoie le reste d’une division. Peut servir à échantillonner des lignes dont les ID sont distribués aléatoirement.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -464,7 +464,7 @@ WHERE
   MOD(id, 10) = 3;
 </code></pre>
 <h2 id="sql-not">SQL NOT</h2>
-<p>Negates a condition.</p>
+<p>Inverse une condition.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -473,7 +473,7 @@ WHERE
   NOT category = 'Gizmo';
 </code></pre>
 <h2 id="sql-null">SQL NULL</h2>
-<p>Represents missing or unknown data.</p>
+<p>Représente des données manquantes ou inconnues.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -482,7 +482,7 @@ WHERE
   vendor IS NULL;
 </code></pre>
 <h2 id="sql-on">SQL ON</h2>
-<p>Specifies the join condition between tables.</p>
+<p>Indique la condition de jointure entre les tables.</p>
 <pre><code class="language-sql">SELECT
   orders.id,
   products.title
@@ -491,7 +491,7 @@ FROM
 JOIN products ON orders.product_id = products.id;
 </code></pre>
 <h2 id="sql-or">SQL OR</h2>
-<p>Filters rows where at least one condition is true.</p>
+<p>Filtre les lignes pour lesquelles au moins une condition est vraie.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -501,7 +501,7 @@ WHERE
   OR price &gt; 100;
 </code></pre>
 <h2 id="sql-order-by">SQL ORDER BY</h2>
-<p>Sorts the result set by one or more columns.</p>
+<p>Trie l’ensemble de résultats sur une ou plusieurs colonnes.</p>
 <pre><code class="language-sql">SELECT
   title,
   price
@@ -511,7 +511,7 @@ ORDER BY
   price DESC;
 </code></pre>
 <h2 id="sql-right-join">SQL RIGHT JOIN</h2>
-<p>Returns all rows from the right table, and matched rows from the left table.</p>
+<p>Renvoie toutes les lignes de la table de droite et les lignes correspondantes de la table de gauche.</p>
 <pre><code class="language-sql">SELECT
   orders.id,
   people.name
@@ -520,7 +520,7 @@ FROM
 RIGHT JOIN people ON orders.user_id = people.id;
 </code></pre>
 <h2 id="sql-select">SQL SELECT</h2>
-<p>Specifies which columns to return from a table.</p>
+<p>Indique les colonnes à renvoyer d’une table.</p>
 <pre><code class="language-sql">-- Get all columns
 SELECT
   *
@@ -535,7 +535,7 @@ FROM
   products;
 </code></pre>
 <h2 id="sql-some">SQL SOME</h2>
-<p>Same as <code>ANY</code> - checks if any value in a subquery meets a condition.</p>
+<p>Identique à <code>ANY</code> : vérifie si au moins une valeur d’une sous-requête remplit une condition.</p>
 <pre><code class="language-sql">SELECT
   title,
   price
@@ -549,14 +549,14 @@ WHERE
   );
 </code></pre>
 <h2 id="sql-sum">SQL SUM</h2>
-<p>Adds up values in a column.</p>
+<p>Additionne les valeurs d’une colonne.</p>
 <pre><code class="language-sql">SELECT
   SUM(price)
 FROM
   products;
 </code></pre>
 <h2 id="sql-union">SQL UNION</h2>
-<p>Combines the results of two queries (removes duplicates).</p>
+<p>Combine les résultats de deux requêtes (supprime les doublons).</p>
 <pre><code class="language-sql">SELECT
   title
 FROM
@@ -568,7 +568,7 @@ FROM
   people;
 </code></pre>
 <h2 id="sql-union-all">SQL UNION ALL</h2>
-<p>Combines the results of two queries and keeps all the rows, even duplicates. So if the same value shows up in both queries, you’ll see it twice.</p>
+<p>Combine les résultats de deux requêtes et conserve toutes les lignes, même les doublons. Si la même valeur apparaît dans les deux requêtes, vous la verrez donc deux fois.</p>
 <pre><code class="language-sql">SELECT
   title
 FROM
@@ -580,7 +580,7 @@ FROM
   people;
 </code></pre>
 <h2 id="sql-where">SQL WHERE</h2>
-<p>Filters rows based on specified conditions.</p>
+<p>Filtre les lignes selon des conditions données.</p>
 <pre><code class="language-sql">SELECT
   *
 FROM
@@ -589,7 +589,7 @@ WHERE
   MOD(id, 10) = 3;
 </code></pre>
 <h2 id="sql-with">SQL WITH</h2>
-<p>Defines a Common Table Expression (CTE) you can use in your query. It’s like a temporary result set.</p>
+<p>Définit une expression de table commune (CTE) utilisable dans votre requête. C’est une sorte d’ensemble de résultats temporaire.</p>
 <pre><code class="language-sql">WITH expensive_products AS (
   SELECT *
   FROM products
