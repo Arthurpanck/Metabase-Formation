@@ -49,6 +49,24 @@ def cmd_liens(a):
                 ok = urllib.parse.unquote(u.fragment) in ids(cible); raison = "ancre absente"
             if not ok:
                 casses += 1; liste.append({"page": os.path.relpath(p, a.sortie), "balise": tag, "attr": at, "valeur": v, "raison": raison})
+    # liens générés par script dans les pages TypeDoc (référence API du SDK) : navigation compressée dans navigation.js
+    import base64, zlib, glob
+    for navjs in glob.glob(os.path.join(a.sortie, "assets", "**", "navigation.js"), recursive=True):
+        try:
+            b64 = re.search(r'"([^"]+)"', open(navjs).read()).group(1).split(",")[-1]
+            raw = base64.b64decode(b64)
+            try: nav = json.loads(zlib.decompress(raw))
+            except zlib.error: nav = json.loads(zlib.decompress(raw, -15))
+        except Exception: continue
+        rel = os.path.relpath(os.path.dirname(os.path.dirname(navjs)), os.path.join(a.sortie, "assets", "docs", "latest"))
+        base = os.path.join(a.sortie, rel)
+        pile = list(nav)
+        while pile:
+            n = pile.pop(); pile += n.get("children") or []
+            if n.get("path"):
+                total += 1
+                if not os.path.isfile(os.path.join(base, n["path"].split("#")[0])):
+                    casses += 1; liste.append({"page": rel + " (navigation TypeDoc)", "valeur": n["path"], "raison": "fichier absent"})
     rap = {"liens_locaux_verifies": total, "casses": casses, "liens_externes_absolus": externes, "detail": liste}
     ecrire(a, "liens", rap)
     print(f"liens locaux vérifiés : {total} — cassés : {casses} — externes (absolus) : {externes}")

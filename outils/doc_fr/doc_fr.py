@@ -78,6 +78,8 @@ def nettoyer(soup, pid):
         txt = sc.string or ""
         if sc.get("src") is None and "mb-theme" in txt and "localStorage" in txt and sc.find_parent("head"):
             continue  # thème clair/sombre : local, sans réseau
+        if re.fullmatch(r"assets/(main|navigation|icons|search|custom)\.js", sc.get("src") or ""):
+            continue  # pages TypeDoc (référence API du SDK) : navigation et icônes générées localement
         sc.decompose()
     for t in soup.find_all(["noscript", "iframe", "form"]):
         src = t.get("src", "") if t.name == "iframe" else ""
@@ -373,6 +375,9 @@ class Construction:
         return self.rel(src_out, "assets/" + loc)
 
     def lien(self, pid, src_out, href):
+        if href and href.startswith("javascript:navigateBack"):
+            # bouton « Back to documentation » des pages TypeDoc : URL de repli réécrite en local
+            return re.sub(r"fallbackUrl: '([^']+)'", lambda m: "fallbackUrl: '" + self.lien(pid, src_out, m.group(1)) + "'", href)
         if not href or href.startswith(("mailto:", "tel:", "javascript:", "data:")): return href
         page_url = BASE + "/" + pid
         if href.startswith("#"):
@@ -434,7 +439,7 @@ class Construction:
         if soup.html: soup.html["lang"] = "fr"
         for t in soup.find_all(["a", "area"], href=True): t["href"] = self.lien(pid, src_out, t["href"])
         page_url = BASE + "/" + pid
-        for t in soup.find_all(["img", "source", "video", "link", "image", "use"]):
+        for t in soup.find_all(["img", "source", "video", "link", "image", "use", "script"]):
             for at in ("src", "href", "poster", "xlink:href"):
                 v = t.get(at)
                 if not v or v.startswith(("data:", "#")): continue
