@@ -19,7 +19,7 @@
   "email_prefixe": "alex.morel"
  },
  "montage": {
-  "duree": 75.5,
+  "duree": 75.0,
   "fond": "#4F9CE2",
   "fenetre_largeur": 1600,
   "fenetre_haut": 100,
@@ -36,8 +36,8 @@
     1.4
    ],
    [
-    25.5,
-    26.0,
+    26.1,
+    26.6,
     33.4,
     33.9,
     800,
@@ -54,12 +54,12 @@
     1.4
    ],
    [
-    47.3,
-    47.8,
-    59.0,
-    59.5,
+    47.0,
+    47.4,
+    59.95,
+    60.35,
     420,
-    400,
+    430,
     1.4
    ],
    [
@@ -213,7 +213,7 @@
    {
     "image": "cartes/fin_uni.png",
     "debut": 69.0,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.5,
     "revelation": "haut_bas",
@@ -222,49 +222,49 @@
    {
     "image": "cartes/fin_fond.png",
     "debut": 69.4,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_elements.png",
     "debut": 69.5,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_titre.png",
     "debut": 69.6,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_voir.png",
     "debut": 70.0,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/fin_l1.png",
     "debut": 70.3,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/fin_l2.png",
     "debut": 70.9,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/fin_note.png",
     "debut": 72.0,
-    "fin": 75.5,
+    "fin": 75.0,
     "fondu": 0,
     "fondu_entree": 0.3
    }

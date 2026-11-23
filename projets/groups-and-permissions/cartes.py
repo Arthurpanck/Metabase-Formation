@@ -125,6 +125,15 @@ def fleche(d, x0, y0, x1, y1, c=BLANC, w=5):
 
 
 os.makedirs(OUT, exist_ok=True)
+# carte de fin (fonds de 077) : colonnes 0-2 et 1917-1919 plus sombres que le fond (QA) -> couleur du fond (idempotent)
+for _n in ('fin_fond.png', 'fin_uni.png'):
+    _im = Image.open(os.path.join(OUT, _n)); _m = _im.mode; _im = _im.convert('RGBA')
+    _d = ImageDraw.Draw(_im)
+    for _x in (0, 1, 2, W - 3, W - 2, W - 1):
+        for _y in range(H):
+            _r, _g, _b, _a = _im.getpixel((_x, _y))
+            if _a and (_r, _g, _b) != (235, 244, 251) and abs(_r - 220) < 20: _im.putpixel((_x, _y), (235, 244, 251, _a))
+    _im.convert(_m).save(os.path.join(OUT, _n))
 
 # ------------------------------------------------------------------ 1. carte de titre
 ti = calque(); d = ImageDraw.Draw(ti)
@@ -267,7 +276,7 @@ sauver(el, 'fin_elements')
 t = calque(); d = ImageDraw.Draw(t)
 centre(d, 1300, 226, TX['fin_titre'], F('Lato-Black.ttf', 56), MARINE)
 sauver(t, 'fin_titre')
-fv, fcl = F('Lato-Bold.ttf', 28), F('Lato-Bold.ttf', 28)
+fv, fcl = F('Lato-Bold.ttf', 28), F('Lato-Bold.ttf', 25)   # étiquette longue : marge droite (QA)
 y = vy0 + 338 + 30
 c = calque(); d = ImageDraw.Draw(c)
 d.text((vx0, y + 12), TX['fin_voir_aussi'], font=fv, fill=GRIS)

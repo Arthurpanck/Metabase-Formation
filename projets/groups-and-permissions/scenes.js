@@ -64,13 +64,16 @@ module.exports = (M) => {
       await p.getByRole('link', { name: 'Ventes' }).or(p.getByText('Ventes', { exact: true })).first().waitFor();
       await ancrePeinte(23.2);
       await shot('groupe_cree');
+      await hoverAt(23.9, null, { xy: { x: 1150, y: 720 }, dur: 0.5 });   // marge vide : pas de ligne surlignée
     },
 
     personnes: async () => {
       const p = P();
       await clickAt(24.8, p.locator('a').filter({ hasText: /^Personnes$/ }).first(), { dur: 0.9 });
       await p.getByRole('button', { name: /Inviter quelqu/ }).waitFor();
-      await p.getByText('Léa Martin').waitFor(); await ancrePeinte(25.1);
+      await p.getByText('Léa Martin').waitFor();
+      await p.getByText(/^Chargement/).first().waitFor({ state: 'hidden' }).catch(() => {});
+      await ancrePeinte(25.1);
       await shot('personnes');
       await clickAt(25.7, p.getByRole('button', { name: /Inviter quelqu/ }), { dur: 0.9 });
       const prenom = p.getByRole('textbox', { name: 'Prénom' });
@@ -80,24 +83,29 @@ module.exports = (M) => {
       await p.keyboard.press('Tab');
       await tape(27.3, 'Durand', 45);
       await p.keyboard.press('Tab');
-      await tape(27.7, D.camille_email, 28);
+      await tape(27.7, D.camille_email, 18);
       await shot('invite_rempli');
-      await clickAt(29.0, p.getByRole('combobox', { name: 'Groupes' }), { dur: 0.5, ox: 0.6 });
+      await clickAt(28.7, p.getByRole('combobox', { name: 'Groupes' }), { dur: 0.4, ox: 0.6 });
       const opt = p.getByRole('option', { name: 'Ventes' });
-      await opt.waitFor(); await ancrePeinte(29.2);
+      await opt.waitFor(); await ancrePeinte(28.9);
       await shot('liste_groupes');
-      await clickAt(29.6, opt, { dur: 0.35 });
+      await clickAt(29.2, opt, { dur: 0.3 });
       await sleep(150);
       await shot('ventes_choisi');
       // la liste à choix multiples reste ouverte et couvre « Créer » : clic sur le titre de la fenêtre pour la fermer
-      await clickAt(30.0, p.getByRole('dialog').getByText('Créer un utilisateur', { exact: true }), { dur: 0.3, ox: 0.9 });
+      await clickAt(29.7, p.getByRole('dialog').getByText('Créer un utilisateur', { exact: true }), { dur: 0.3, ox: 0.9 });
       await p.getByRole('listbox').waitFor({ state: 'hidden' }).catch(() => {});
-      await clickAt(30.4, p.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.35 });
+      await clickAt(30.15, p.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.35 });
       await p.getByRole('button', { name: 'Terminé' }).waitFor({ timeout: 15000 });
-      await ancrePeinte(30.7);
+      // la liste se recharge derrière la fenêtre (« Chargement… », voile absent 2 images) et la fenêtre arrive en fondu :
+      // on attend l'état final avant l'ancre, l'intervalle est comprimé au montage
+      await p.getByText(/^Chargement/).first().waitFor({ state: 'hidden' }).catch(() => {});
+      await sleep(450);
+      await ancrePeinte(30.45);
       await shot('invite_ok');
       await clickAt(33.0, p.getByRole('button', { name: 'Terminé' }), { dur: 0.7 });
       await p.getByText('Camille Durand').first().waitFor(); await ancrePeinte(33.3);
+      await hoverAt(33.9, null, { xy: { x: 1150, y: 850 }, dur: 0.5 });   // marge vide sous la liste
       await shot('liste_avec_camille');
       // mot de passe de Camille posé par l'API (l'invitation partie par e-mail contient un lien de création)
       const u = (await (await p.request.get(base + '/api/user')).json()).data.find(x => x.email === D.camille_email);
@@ -115,7 +123,7 @@ module.exports = (M) => {
         await place(1100, 560);
       });
       await shot('donnees');
-      await hoverAt(35.6, ligne(/^(All Users|Tous les utilisateurs) permissions/).getByRole('cell').first(), { dur: 0.8, ox: 0.4 });
+      await hoverAt(35.6, ligne(/^(All Users|Tous les utilisateurs) permissions/).getByText('Constructeur de requêtes et natif'), { dur: 0.8, ox: 0.15 });
       await clickAt(36.8, ligne(/^(All Users|Tous les utilisateurs) permissions/).getByText('Constructeur de requêtes et natif'), { dur: 0.8 });
       const non = p.getByRole('option', { name: /Non$/ });
       await non.waitFor(); await ancrePeinte(37.0);
@@ -156,41 +164,42 @@ module.exports = (M) => {
       await ligne(/^Ventes/).waitFor();
       await ancrePeinte(47.0);
       await shot('collections');
-      await clickAt(48.1, ligne(/^Tous les utilisateurs/).getByText('Gérer', { exact: true }), { dur: 0.8 });
+      await clickAt(47.4, ligne(/^Tous les utilisateurs/).getByText('Gérer', { exact: true }), { dur: 0.8 });
       const sw = p.getByRole('switch');
-      await sw.waitFor(); await ancrePeinte(48.3);
+      await sw.waitFor(); await ancrePeinte(47.6);
       await shot('dd_coll_tous');
-      await clickAt(48.9, sw, { dur: 0.5, dx: 1 });   // entrée masquée sous le dessin de l'interrupteur : clic forcé
+      await clickAt(48.0, sw, { dur: 0.4, dx: 1 });   // entrée masquée sous le dessin de l'interrupteur : clic forcé
       await sleep(150); await shot('sous_collections');
-      await clickAt(49.6, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.5 });
+      await hoverAt(50.2, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.7, ox: 0.3 });
+      await clickAt(51.0, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.3 });
       await confirmerSiBesoin(p, 'apres_aucun');
       await ligne(/^Tous les utilisateurs/).getByText('Aucun accès').waitFor();
-      await ancrePeinte(49.9);
+      await ancrePeinte(51.3);
       await shot('tous_aucun');
       const side = (nom) => p.getByRole('complementary').getByText(nom, { exact: true }).first();
-      await clickAt(53.2, side('Rapports de direction'), { dur: 0.9 });
-      await p.getByText('Autorisations pour Rapports de direction').waitFor(); await ancrePeinte(53.5);
-      await clickAt(54.2, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
+      await clickAt(54.2, side('Rapports de direction'), { dur: 0.9 });
+      await p.getByText('Autorisations pour Rapports de direction').waitFor(); await ancrePeinte(54.5);
+      await clickAt(55.9, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
       const voir = p.getByRole('option', { name: /Voir$/ });
-      await voir.waitFor(); await ancrePeinte(54.4);
-      await clickAt(55.1, voir, { dur: 0.45 });
-      await ligne(/^Ventes/).getByText('Voir', { exact: true }).waitFor(); await ancrePeinte(55.4);
+      await voir.waitFor(); await ancrePeinte(56.1);
+      await clickAt(56.9, voir, { dur: 0.45 });
+      await ligne(/^Ventes/).getByText('Voir', { exact: true }).waitFor(); await ancrePeinte(57.2);
       await shot('rapports_voir');
-      await clickAt(56.5, side('Équipe Ventes'), { dur: 0.8 });
-      await p.getByText('Autorisations pour Équipe Ventes').waitFor(); await ancrePeinte(56.8);
-      await clickAt(57.2, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.6 });
+      await clickAt(58.3, side('Équipe Ventes'), { dur: 0.8 });
+      await p.getByText('Autorisations pour Équipe Ventes').waitFor(); await ancrePeinte(58.5);
+      await clickAt(59.05, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.5 });
       const gerer = p.getByRole('option', { name: /Gérer$/ });
-      await gerer.waitFor(); await ancrePeinte(57.4);
-      await clickAt(57.9, gerer, { dur: 0.45 });
-      await ligne(/^Ventes/).getByText('Gérer', { exact: true }).waitFor(); await ancrePeinte(58.2);
+      await gerer.waitFor(); await ancrePeinte(59.25);
+      await clickAt(59.65, gerer, { dur: 0.35 });
+      await ligne(/^Ventes/).getByText('Gérer', { exact: true }).waitFor(); await ancrePeinte(59.95);
       await shot('equipe_gerer');
-      await clickAt(59.8, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.8 });
+      await clickAt(60.6, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.6 });
       const oui = p.getByRole('button', { name: 'Oui', exact: true });
-      await oui.waitFor(); await ancrePeinte(60.1);
+      await oui.waitFor(); await ancrePeinte(60.85);
       await shot('confirmer_coll');
-      await clickAt(60.8, oui, { dur: 0.5 });
+      await clickAt(61.4, oui, { dur: 0.4 });
       await p.getByRole('button', { name: 'Enregistrer les modifications' }).waitFor({ state: 'hidden', timeout: 15000 });
-      await ancrePeinte(61.1);
+      await ancrePeinte(61.7);
       await shot('coll_ok');
     },
 
@@ -246,6 +255,9 @@ module.exports = (M) => {
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         // infobulle native (attribut title) des champs de la fenêtre « Créer un utilisateur » sous le curseur (« Prénom »)
         document.querySelectorAll('input[title], textarea[title]').forEach(e => e.removeAttribute('title'));
+        // administration : onglet « IA » (fonction d'IA) et icône de boutique (offres payantes) masqués, sans décaler les onglets
+        document.querySelectorAll('a[href="/admin/metabot"], a[href*="metabase.com/upgrade"][aria-label="store icon"], a[href*="metabase.com/upgrade"]:has(.Icon-store)').forEach(a => {
+          const li = a.closest('li') || a; li.style.visibility = 'hidden'; });
         // fonction IA hors sujet : entrée « Exploration IA » du menu « + Nouveau » masquée
         document.querySelectorAll('[role="menuitem"]').forEach(e => { if (e.textContent.trim() === 'Exploration IA') e.style.display = 'none'; });
       };

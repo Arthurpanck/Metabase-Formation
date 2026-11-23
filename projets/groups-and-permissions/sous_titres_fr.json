@@ -1,5 +1,5 @@
 {
- "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (création : instants du storyboard / script_fr.json) ; \\n = retour à la ligne (≤ 42 car./ligne, 2 lignes max, sauf la réplique 46.4 : 47 et 48 car., ses quatre libellés devant rester dans le même sous-titre pour le contrôle terminologique) ; mêmes textes que script_fr.json (« » conservés pour le contrôle). Non incrustés à l'image (livrés en .srt).",
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (création : instants du storyboard / script_fr.json) ; \\n = retour à la ligne (≤ 42 car./ligne, 2 lignes max, sauf la réplique 46.4 : 45 et 49 car., ses quatre libellés devant rester dans le même sous-titre pour le contrôle terminologique) ; mêmes textes que script_fr.json (« » conservés pour le contrôle). Non incrustés à l'image (livrés en .srt).",
  "sous_titres": [
   [
    0.4,
@@ -49,17 +49,17 @@
   [
    46.4,
    52.6,
-   "Sur « Nos analyses », « Tous les utilisateurs »\npasse à « Aucun accès », sous-collections aussi."
+   "Sur « Nos analyses », sous-collections aussi,\n« Tous les utilisateurs » passe à « Aucun accès »."
   ],
   [
    52.9,
    57.6,
-   "Ensuite, « Ventes » : « Voir »\nsur « Rapports de direction »,"
+   "Ensuite, sur « Rapports de direction »,\n« Ventes » obtient « Voir »."
   ],
   [
    57.6,
    61.6,
-   "« Gérer » sur « Équipe Ventes ».\nEnregistrez."
+   "Sur « Équipe Ventes », « Gérer ».\nEnregistrez."
   ],
   [
    62.4,
