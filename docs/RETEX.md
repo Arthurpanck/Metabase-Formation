@@ -3488,3 +3488,9 @@ l'identique (même contenu → git ne stocke pas de doublon), 6 renommées. QA :
 (0 mot visé entendu, 26/26 nouvelles répliques reconnues), −16 LUFS conservés, images vérifiées aux coupes, cartes et fins.
 Durée : ~3 h (dont ~1 h 30 d'encodage, `libx264 -preset medium -crf 17` comme `composer.py`).
 Modèles : chef d'orchestre Opus 5.5 (effort élevé) ; aucun sous-agent (tâches courtes et liées entre elles).
+
+**Complément (écrans de fin)** : 9 vidéos (028, 032, 037, 045, 048, 049, 054, 055, 057) finissaient sur le gabarit YouTube
+(rond et cadres vides du bouton « S'abonner » et des vidéos suggérées, remplis seulement par YouTube). Remplacé par une
+incrustation plein cadre de la carte de fin propre de la 008 (logo + « Merci d'avoir regardé ! »), fondu d'entrée 0,3 s,
+posée à l'instant de transition détecté automatiquement (dernier moment où l'image cesse de converger vers l'image finale).
+Vidéos retouchées au total : 31 sur 67 (028, 032, 054 et 055 l'étaient déjà).

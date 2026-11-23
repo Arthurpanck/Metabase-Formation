@@ -25,11 +25,12 @@ Retouche légère des vidéos déjà rendues, avec `outils/montage/retoucher.py`
 - **remplacer** : nouvelle réplique de Clémence (ElevenLabs `eleven_v4`, même voix), calée au même instant et au même
   volume ; si elle est nettement plus courte et que l'image est fixe, l'excédent est retiré ;
 - **masquer / incruster** : texte « Abonnez-vous » effacé des écrans de fin, cartes de titre et de section
-  régénérées avec le même code et les mêmes polices, sans version.
+  régénérées avec le même code et les mêmes polices, sans version ; les 9 écrans de fin au gabarit YouTube (rond et
+  cadres vides) remplacés par une carte « Merci d'avoir regardé ! » avec le logo.
 
 ## Vidéos retouchées
 
-67 vidéos : **26 retouchées**, 41 copiées à l'identique depuis `videos_fr/`. Le détail (passage, opération, nouvelle
+67 vidéos : **31 retouchées**, 36 copiées à l'identique depuis `videos_fr/`. Le détail (passage, opération, nouvelle
 réplique, durée avant → après) est dans [RETOUCHES.md](RETOUCHES.md) ; la liste des retouches demandées dans
 [retouches.json](retouches.json).
 
@@ -56,6 +57,4 @@ Six vidéos sont **renommées** (titre sans version) :
 
 - Là où l'image bougeait, la voix est retirée mais l'image reste : court silence de 0,7 à 3 s (001, 007, 027, 033, 036,
   054, 077, 082).
-- Neuf écrans de fin gardent le gabarit YouTube (rond et cadres vides), sans texte d'appel : 028, 032, 037, 045, 048,
-  049, 054, 055, 057.
 - Les mentions « Pro / Enterprise » sont volontairement conservées.

@@ -52,3 +52,20 @@ Une ligne par passage retouché. « Son retiré » : l'image bougeait, elle est 
 | 077 | Figer les lignes et séparer les séries | « De petites améliorations, peut-être, mais écoutez bien ! » | remplacé par « Deux réglages tout simples, mais très utiles ! » (pause resserrée) | 60.0 → 58.77 |
 |  |  | « Essayez-les dès maintenant dans Metabase ! » | remplacé par « À vous d'essayer ! » |  |
 | 082 | L'interactivité des tableaux de bord | « Nous avons hâte de voir ce que vous en ferez ! » | son retiré | 214.93 → 214.93 |
+
+## Écrans de fin YouTube remplacés
+
+Le gabarit YouTube (emplacements vides du bouton « S'abonner » et des vidéos suggérées) est remplacé par la carte de fin
+de « Créer de meilleurs graphiques en barres » : logo et « Merci d'avoir regardé ! » sur fond clair.
+
+| N° | Vidéo | Passage d'origine | Retouche | Durée |
+| --- | --- | --- | --- | --- |
+| 028 | Modifier et combiner les graphiques d'un tableau de bord | écran de fin YouTube (rond et cadres vides, dès 120.78 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 032 | Filtres sur les cartes et les titres | écran de fin YouTube (rond et cadres vides, dès 54.78 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 037 | Les événements sur un tableau de bord | écran de fin YouTube (rond et cadres vides, dès 45.92 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 045 | Plusieurs valeurs dans les variables SQL | écran de fin YouTube (rond et cadres vides, dès 64.25 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 048 | Jointures avec des expressions personnalisées | écran de fin YouTube (rond et cadres vides, dès 67.45 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 049 | Référencer des agrégations déjà définies | écran de fin YouTube (rond et cadres vides, dès 87.05 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 054 | Le Studio de données | écran de fin YouTube (rond et cadres vides, dès 309.28 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 055 | Les transformations | écran de fin YouTube (rond et cadres vides, dès 139.65 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 057 | La Bibliothèque | écran de fin YouTube (rond et cadres vides, dès 95.22 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
