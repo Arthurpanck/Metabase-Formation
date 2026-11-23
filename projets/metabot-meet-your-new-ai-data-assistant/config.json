@@ -1,0 +1,262 @@
+{
+ "titre": "Metabot - Meet your new AI data assistant",
+ "source": "videos_en/081_Hors_glossaire_Metabot_Meet_your_new_AI_data_assistant.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1504,
+  "h": 842
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "sans_bulle_url": true,
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "admin.demo"
+ },
+ "montage": {
+  "duree": 197.79,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1508,
+  "fenetre_haut": 118,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    15.25,
+    15.75,
+    17.0,
+    17.5,
+    1180,
+    60,
+    2.0
+   ],
+   [
+    18.5,
+    19.0,
+    21.25,
+    21.75,
+    1330,
+    60,
+    2.0
+   ],
+   [
+    23.0,
+    23.5,
+    24.5,
+    25.0,
+    1264,
+    770,
+    2.0
+   ],
+   [
+    28.5,
+    29.0,
+    35.0,
+    35.5,
+    1264,
+    220,
+    1.9
+   ],
+   [
+    46.25,
+    46.75,
+    50.5,
+    51.0,
+    1264,
+    220,
+    1.9
+   ],
+   [
+    56.75,
+    57.25,
+    62.25,
+    62.75,
+    1264,
+    800,
+    2.0
+   ],
+   [
+    76.75,
+    77.25,
+    82.25,
+    82.75,
+    1330,
+    60,
+    2.0
+   ],
+   [
+    85.0,
+    85.5,
+    87.5,
+    88.0,
+    1300,
+    120,
+    2.0
+   ],
+   [
+    93.5,
+    94.0,
+    98.0,
+    98.5,
+    620,
+    380,
+    1.5
+   ],
+   [
+    103.25,
+    103.75,
+    118.0,
+    118.5,
+    220,
+    240,
+    2.2
+   ],
+   [
+    122.75,
+    123.25,
+    129.0,
+    129.5,
+    330,
+    280,
+    1.9
+   ],
+   [
+    130.5,
+    131.0,
+    137.25,
+    137.75,
+    560,
+    420,
+    1.5
+   ],
+   [
+    141.75,
+    142.25,
+    147.25,
+    147.75,
+    1264,
+    220,
+    1.9
+   ],
+   [
+    161.75,
+    162.25,
+    167.75,
+    168.25,
+    1264,
+    330,
+    1.9
+   ],
+   [
+    175.75,
+    176.25,
+    180.75,
+    181.25,
+    1264,
+    770,
+    2.0
+   ]
+  ],
+  "fondu_debut": [
+   14.25,
+   14.75
+  ],
+  "fondu_fin": [
+   181.75,
+   182.25
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 14.25,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_metabot.png",
+    "debut": 0.6,
+    "fin": 14.25,
+    "fondu": 0.5,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 1.4,
+    "fin": 14.25,
+    "fondu": 0.5,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_point_0.png",
+    "debut": 8.6,
+    "fin": 14.25,
+    "fondu": 0.5,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_point_1.png",
+    "debut": 9.8,
+    "fin": 14.25,
+    "fondu": 0.5,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_point_2.png",
+    "debut": 10.9,
+    "fin": 14.25,
+    "fondu": 0.5,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/conclusion.png",
+    "debut": 182.35,
+    "fin": 187.7,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 187.7,
+    "fin": 197.79,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 188.75,
+    "fin": 197.79,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 188.75,
+    "fin": 197.79,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_manuscrit.png",
+    "debut": 189.4,
+    "fin": 197.79,
+    "fondu": 0,
+    "fondu_entree": 0.9,
+    "revelation": "gauche_droite"
+   }
+  ],
+  "_zooms": "zooms relevés à la main sur l'original (fond bleu : detecter_zooms.py n'en trouve aucun), transitions de 0,5 s ; centres CSS adaptés à l'écran FR (panneau Metabot à droite, champ en bas)",
+  "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre FR (visage de Metabot, titre, 3 pastilles qui arrivent avec la voix) à la place de la face cam plein cadre (0-14,75 s) ; conclusion (182-187,7 s) à la place de la face cam de fin ; carte de fin de l'original recréée (fond #EAF3FA, titre, disque au logo de points, vignette = capture FR de la démo), « Subscribe » remplacé par « À bientôt ! » manuscrit écrit de gauche à droite. « debut » = fin du fondu d'entrée."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

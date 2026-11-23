@@ -1,0 +1,148 @@
+{
+ "_doc": "Doublage FR de « Metabot - Meet your new AI data assistant » (081, 197,8 s), rejoué dans Metabase 0.65.6.3 en français avec un vrai Metabot, voix féminine (Clémence), doublage seul. t = instant (s) dans la vidéo d'origine où commence la phrase EN correspondante (storyboard.json > phrases). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 43 planches de travail/metabot/contexte/ et les .aria.yml de travail/metabot/ecran/. Regroupements : 02+03 (7,98), 13+14 (74,08 : survol du bouton Metabot, infobulle 79,8), 16 seule sur « Nouveau » 85,4 / « Requête SQL » 87,0, 20+21 (103,42), 22+23 (110,28), 25+26 (125,46), 29+30+31 (136,10), 33+34 (146,52), 35+36 (150,34). Écarts assumés par rapport à l'original : carte titre au lieu de la face cam (0-14,25, pas de présentateur visible) ; « LAM-powered » = fonctions d'IA ; modèle Commandes / Sample Database au lieu de Fintech Dataset ; ouverture par le bouton « Discuter avec Metabot (Ctrl+E) » (libellé exact du bouton et de son infobulle) et non par la palette ; Q1 = catégories de produits des commandes de plus de 100 $ (idée du collègue sur Slack conservée, question lue pendant l'attente 28-35 s) ; bandeau « Metabot n’est pas parfait. Vérifiez les résultats. » en BAS du panneau ; « Explain this chart » absent de cette version : la voix présente seulement le bouton Metabot accessible depuis toute page (Ctrl+E), aucun résumé IA promis ; correction SQL proposée par Metabot DANS l'éditeur (différences rouge/vert, ✓ cliqué à 130,7) au lieu d'une explication dans le chat et d'une correction à la main ; Q3 = « Remplace « Basic » par une variable SQL nommée plan. » (pas d'accès à la documentation dans cette version : jamais évoquée) : Metabot propose PLAN = {{plan}} (non accepté à l'écran, d'où « Il propose ») ; Q4 collée, non envoyée. Aucune mention de version, d'annonce, d'abonnement ou de lien. texte_oral : « 100 $ » -> cent dollars, « SELECT * » -> SELECT étoile, « Ctrl+E » -> contrôle E (ou omis), « {{plan}} » -> plan, « 10 » -> dix, PLAN -> plan (évite l'épellation).",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour à tous ! Voici Metabot, le visage sympathique des fonctions d'IA de Metabase."
+  },
+  {
+   "t": 7.98,
+   "texte": "Posez vos questions en langage naturel, générez du SQL, et bien plus. Petite démo !"
+  },
+  {
+   "t": 14.96,
+   "texte": "À côté de la recherche, je clique sur « Discuter avec Metabot (Ctrl+E) » : son panneau s'ouvre à droite.",
+   "texte_oral": "À côté de la recherche, je clique sur Discuter avec Metabot : son panneau s'ouvre à droite."
+  },
+  {
+   "t": 22.44,
+   "texte": "Je colle une question qu'un collègue m'a posée sur Slack :"
+  },
+  {
+   "t": 28.06,
+   "texte": "quelles sont les catégories de produits les plus fréquentes dans les commandes de plus de 100 $ ?",
+   "texte_oral": "quelles sont les catégories de produits les plus fréquentes dans les commandes de plus de cent dollars ?"
+  },
+  {
+   "t": 35.72,
+   "texte": "Metabot génère la requête, et voici un joli graphique en barres, Widget en tête."
+  },
+  {
+   "t": 42.46,
+   "texte": "Autre question ? Je colle la suite : peux-tu afficher ces données en camembert ?"
+  },
+  {
+   "t": 51.06,
+   "texte": "Metabot réfléchit un instant, puis affiche le camembert."
+  },
+  {
+   "t": 55.92,
+   "texte": "En bas : « Metabot n’est pas parfait. Vérifiez les résultats. »"
+  },
+  {
+   "t": 60.8,
+   "texte": "Pour vérifier, cliquez sur « Éditeur » : voici les étapes créées par Metabot, et « Afficher le SQL » montre sa requête."
+  },
+  {
+   "t": 69.9,
+   "texte": "Tout est bon : je reviens à la « Visualisation »."
+  },
+  {
+   "t": 74.08,
+   "texte": "Et Metabot reste à portée de clic, depuis n'importe quelle page : « Discuter avec Metabot (Ctrl+E) ».",
+   "texte_oral": "Et Metabot reste à portée de clic, depuis n'importe quelle page : Discuter avec Metabot, ou contrôle E."
+  },
+  {
+   "t": 82.48,
+   "texte": "Passons au SQL."
+  },
+  {
+   "t": 84.1,
+   "texte": "Je clique sur « Nouveau », puis « Requête SQL »."
+  },
+  {
+   "t": 89.1,
+   "texte": "Metabot sait écrire du SQL, mais aussi vous aider à le déboguer."
+  },
+  {
+   "t": 93.98,
+   "texte": "Je colle une requête, et je l'exécute."
+  },
+  {
+   "t": 97.78,
+   "texte": "Erreur ! Je clique donc sur « Laissez Metabot le corriger »."
+  },
+  {
+   "t": 103.42,
+   "texte": "Pourtant, la requête est très simple : un SELECT * sur la table ACCOUNTS.",
+   "texte_oral": "Pourtant, la requête est très simple : un SELECT étoile sur la table ACCOUNTS."
+  },
+  {
+   "t": 110.28,
+   "texte": "Je veux les comptes au plan Basic, la colonne PLAN existe bien… Alors pourquoi cette erreur ?",
+   "texte_oral": "Je veux les comptes au plan Basic, la colonne plan existe bien… Alors pourquoi cette erreur ?"
+  },
+  {
+   "t": 120.44,
+   "texte": "Voyons ce que propose Metabot… directement dans l'éditeur !"
+  },
+  {
+   "t": 125.46,
+   "texte": "En vert, sa correction : Basic entre apostrophes."
+  },
+  {
+   "t": 129.7,
+   "texte": "Normal, c'est du texte ! J'accepte la correction."
+  },
+  {
+   "t": 133.54,
+   "texte": "J'exécute : 10 comptes Basic.",
+   "texte_oral": "J'exécute : dix comptes Basic."
+  },
+  {
+   "t": 136.1,
+   "texte": "Une autre demande ? Pas de souci. Je colle ma question suivante :"
+  },
+  {
+   "t": 142.48,
+   "texte": "remplace Basic par une variable SQL nommée plan."
+  },
+  {
+   "t": 146.52,
+   "texte": "Je l'ai déjà fait, mais j'oublie la syntaxe."
+  },
+  {
+   "t": 150.34,
+   "texte": "C'est là que Metabot brille : il ne se contente pas de répondre, il intervient directement dans la requête."
+  },
+  {
+   "t": 158.94,
+   "texte": "Voyons ce qu'il propose…"
+  },
+  {
+   "t": 163.7,
+   "texte": "Il propose la variable {{plan}} à la place de Basic, et explique comment saisir sa valeur.",
+   "texte_oral": "Il propose la variable plan à la place de Basic, et explique comment saisir sa valeur."
+  },
+  {
+   "t": 171.04,
+   "texte": "Dernière astuce : pour savoir ce que Metabot sait faire, demandez-lui simplement : dis-moi ce que tu peux faire."
+  },
+  {
+   "t": 180.28,
+   "texte": "Il vous répondra volontiers."
+  },
+  {
+   "t": 182.56,
+   "texte": "À vous d'essayer Metabot !"
+  },
+  {
+   "t": 186.36,
+   "texte": "Merci de votre attention !"
+  },
+  {
+   "t": 196.36,
+   "texte": "À bientôt !"
+  }
+ ]
+}

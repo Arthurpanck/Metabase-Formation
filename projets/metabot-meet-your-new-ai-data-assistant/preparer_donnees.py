@@ -36,6 +36,18 @@ if '--reset' in sys.argv:
     print('reset ok,', n, 'compte(s) supprimé(s) ; Metabot configuré :', reglage('llm-metabot-configured?'))
     sys.exit()
 
+# page de départ : un modèle (l'original part du modèle « Fintech Dataset ») -> modèle « Commandes » sur ORDERS de Sample Database
+ids_path = os.path.join(HERE, 'ids.json')
+ids = json.load(open(ids_path)) if os.path.exists(ids_path) else {}
+if not ids.get('modele'):
+    m = api('POST', '/card', {"name": "Commandes", "type": "model", "display": "table", "visualization_settings": {},
+        "description": "Toutes les commandes de la boutique d'exemple.",
+        "dataset_query": {"database": 1, "type": "query", "query": {"source-table": 2}}, "collection_id": None})
+    ids['modele'] = m['id']; json.dump(ids, open(ids_path, 'w'))
+    try: api('POST', '/search/force-reindex')
+    except Exception as e: print('réindexation :', e)
+print('modèle Commandes :', ids['modele'])
+
 cle = os.environ.get('ANTHROPIC_KEY')
 if cle:
     api('PUT', '/setting/llm-anthropic-api-key', {"value": cle})

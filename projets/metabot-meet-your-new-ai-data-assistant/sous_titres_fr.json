@@ -1,0 +1,255 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même contenu que script_fr.json, découpé en ≤ 2 lignes de ≤ 42 caractères (non incrustés : doublage seul). Seul écart : le bandeau « Metabot n’est pas parfait. Vérifiez les résultats. » (55,92) est cité sans « » car il doit être coupé sur deux lignes.",
+ "sous_titres": [
+  [
+   0.0,
+   4.83,
+   "Bonjour à tous ! Voici Metabot,\\Nle visage sympathique"
+  ],
+  [
+   4.83,
+   7.6,
+   "des fonctions d'IA de Metabase."
+  ],
+  [
+   7.98,
+   13.77,
+   "Posez vos questions en langage naturel,\\Ngénérez du SQL, et bien plus."
+  ],
+  [
+   13.77,
+   14.84,
+   "Petite démo !"
+  ],
+  [
+   14.96,
+   20.27,
+   "À côté de la recherche, je clique sur\\N« Discuter avec Metabot (Ctrl+E) » :"
+  ],
+  [
+   20.27,
+   22.32,
+   "son panneau s'ouvre à droite."
+  ],
+  [
+   22.44,
+   27.88,
+   "Je colle une question qu'un collègue\\Nm'a posée sur Slack :"
+  ],
+  [
+   28.06,
+   32.68,
+   "quelles sont les catégories de produits\\Nles plus fréquentes"
+  ],
+  [
+   32.68,
+   35.6,
+   "dans les commandes\\Nde plus de 100 $ ?"
+  ],
+  [
+   35.72,
+   41.1,
+   "Metabot génère la requête,\\Net voici un joli graphique en barres,"
+  ],
+  [
+   41.1,
+   42.34,
+   "Widget en tête."
+  ],
+  [
+   42.46,
+   45.75,
+   "Autre question ?\\NJe colle la suite :"
+  ],
+  [
+   45.75,
+   49.66,
+   "peux-tu afficher ces données\\Nen camembert ?"
+  ],
+  [
+   51.06,
+   55.8,
+   "Metabot réfléchit un instant,\\Npuis affiche le camembert."
+  ],
+  [
+   55.92,
+   60.68,
+   "En bas : Metabot n’est pas parfait.\\NVérifiez les résultats."
+  ],
+  [
+   60.8,
+   63.84,
+   "Pour vérifier, cliquez sur « Éditeur » :"
+  ],
+  [
+   63.84,
+   66.58,
+   "voici les étapes créées par Metabot,"
+  ],
+  [
+   66.58,
+   69.78,
+   "et « Afficher le SQL »\\Nmontre sa requête."
+  ],
+  [
+   69.9,
+   73.96,
+   "Tout est bon :\\Nje reviens à la « Visualisation »."
+  ],
+  [
+   74.08,
+   79.49,
+   "Et Metabot reste à portée de clic,\\Ndepuis n'importe quelle page :"
+  ],
+  [
+   79.49,
+   82.36,
+   "« Discuter avec Metabot (Ctrl+E) »."
+  ],
+  [
+   82.48,
+   83.98,
+   "Passons au SQL."
+  ],
+  [
+   84.1,
+   88.26,
+   "Je clique sur « Nouveau »,\\Npuis « Requête SQL »."
+  ],
+  [
+   89.1,
+   93.86,
+   "Metabot sait écrire du SQL,\\Nmais aussi vous aider à le déboguer."
+  ],
+  [
+   93.98,
+   97.66,
+   "Je colle une requête,\\Net je l'exécute."
+  ],
+  [
+   97.78,
+   103.14,
+   "Erreur ! Je clique donc sur\\N« Laissez Metabot le corriger »."
+  ],
+  [
+   103.42,
+   106.98,
+   "Pourtant, la requête est très simple :"
+  ],
+  [
+   106.98,
+   110.16,
+   "un SELECT * sur la table ACCOUNTS."
+  ],
+  [
+   110.28,
+   113.36,
+   "Je veux les comptes au plan Basic,"
+  ],
+  [
+   113.36,
+   115.9,
+   "la colonne PLAN existe bien…"
+  ],
+  [
+   115.9,
+   118.52,
+   "Alors pourquoi cette erreur ?"
+  ],
+  [
+   120.44,
+   125.34,
+   "Voyons ce que propose Metabot…\\Ndirectement dans l'éditeur !"
+  ],
+  [
+   125.46,
+   129.58,
+   "En vert, sa correction :\\NBasic entre apostrophes."
+  ],
+  [
+   129.7,
+   133.42,
+   "Normal, c'est du texte !\\NJ'accepte la correction."
+  ],
+  [
+   133.54,
+   135.98,
+   "J'exécute : 10 comptes Basic."
+  ],
+  [
+   136.1,
+   139.19,
+   "Une autre demande ? Pas de souci."
+  ],
+  [
+   139.19,
+   142.1,
+   "Je colle ma question suivante :"
+  ],
+  [
+   142.48,
+   146.4,
+   "remplace Basic par une variable SQL\\Nnommée plan."
+  ],
+  [
+   146.52,
+   150.22,
+   "Je l'ai déjà fait,\\Nmais j'oublie la syntaxe."
+  ],
+  [
+   150.34,
+   152.64,
+   "C'est là que Metabot brille :"
+  ],
+  [
+   152.64,
+   158.82,
+   "il ne se contente pas de répondre,\\Nil intervient directement dans la requête."
+  ],
+  [
+   158.94,
+   161.66,
+   "Voyons ce qu'il propose…"
+  ],
+  [
+   163.7,
+   167.95,
+   "Il propose la variable {{plan}}\\Nà la place de Basic,"
+  ],
+  [
+   167.95,
+   170.92,
+   "et explique comment saisir sa valeur."
+  ],
+  [
+   171.04,
+   175.64,
+   "Dernière astuce : pour savoir\\Nce que Metabot sait faire,"
+  ],
+  [
+   175.64,
+   180.16,
+   "demandez-lui simplement :\\Ndis-moi ce que tu peux faire."
+  ],
+  [
+   180.28,
+   182.44,
+   "Il vous répondra volontiers."
+  ],
+  [
+   182.56,
+   185.44,
+   "À vous d'essayer Metabot !"
+  ],
+  [
+   186.36,
+   189.24,
+   "Merci de votre attention !"
+  ],
+  [
+   196.36,
+   197.7,
+   "À bientôt !"
+  ]
+ ]
+}
