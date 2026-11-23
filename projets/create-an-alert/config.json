@@ -19,7 +19,7 @@
   "email_prefixe": "camille.durand"
  },
  "montage": {
-  "duree": 70.0,
+  "duree": 69.5,
   "fond": "#4F9CE2",
   "fenetre_largeur": 1600,
   "fenetre_haut": 100,
@@ -27,39 +27,39 @@
   "zoom_point_fixe": true,
   "zooms": [
    [
-    16.6,
-    17.2,
-    35.4,
-    36.0,
+    15.0,
+    15.6,
+    34.9,
+    35.3,
     800,
     400,
     1.4
    ],
    [
     46.8,
-    47.4,
-    49.6,
-    50.15,
+    47.3,
+    49.5,
+    50.1,
     560,
     600,
     1.4
    ],
    [
-    53.5,
     54.1,
-    56.0,
-    56.37,
+    54.7,
+    55.9,
+    56.35,
     800,
     420,
     1.4
    ],
    [
-    57.2,
-    57.8,
-    60.6,
-    61.2,
+    56.9,
+    57.5,
+    60.4,
+    61.0,
     960,
-    480,
+    420,
     1.4
    ]
   ],
@@ -73,28 +73,28 @@
    },
    {
     "image": "cartes/intro_titre.png",
-    "debut": 0.5,
+    "debut": 0.3,
     "fin": 5.6,
     "fondu": 0.6,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/intro_s1.png",
-    "debut": 1.6,
+    "debut": 1.0,
     "fin": 5.6,
     "fondu": 0.6,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/intro_s2.png",
-    "debut": 2.9,
+    "debut": 3.5,
     "fin": 5.6,
     "fondu": 0.6,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/intro_s3.png",
-    "debut": 4.0,
+    "debut": 4.2,
     "fin": 5.6,
     "fondu": 0.6,
     "fondu_entree": 0.4
@@ -102,7 +102,7 @@
    {
     "image": "cartes/fin_uni.png",
     "debut": 61.0,
-    "fin": 70,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.5,
     "revelation": "haut_bas",
@@ -111,49 +111,49 @@
    {
     "image": "cartes/fin_fond.png",
     "debut": 61.4,
-    "fin": 70,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_elements.png",
     "debut": 61.5,
-    "fin": 70,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_titre.png",
     "debut": 61.6,
-    "fin": 70,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_c1.png",
-    "debut": 63.0,
-    "fin": 70,
+    "debut": 62.3,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/fin_c2.png",
-    "debut": 66.5,
-    "fin": 70,
+    "debut": 65.4,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/fin_voir.png",
-    "debut": 64.6,
-    "fin": 70,
+    "debut": 64.0,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/fin_l1.png",
-    "debut": 64.9,
-    "fin": 70,
+    "debut": 64.4,
+    "fin": 69.5,
     "fondu": 0,
     "fondu_entree": 0.3
    }
@@ -167,7 +167,7 @@
    72
   ],
   "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande (fenêtre 1600×900 en (160,100)) : x ∈ [400,1200], y ∈ [250,700]. Z1 fenêtre « Nouvelle alerte » (déclencheur → destinataires), relâché avant le défilement vers les boutons ; Z2 e-mail et pièce jointe ; Z3 « Modifier les alertes » ; Z4 page Notifications",
-  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Calé sur les mots de la voix."
+  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Calé sur les mots de la voix (Whisper medium) : « chiffre » 0,84, « alerte » 3,5, « e-mail » 4,1 ; « tableau de bord » 62,3, « abonnements » 64,4, « L'alerte » 65,3"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

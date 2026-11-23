@@ -96,69 +96,70 @@ module.exports = (M) => {
       await sleep(600);
       recaler(0); anchor(0); await shot('question');
       // fenêtre en fondu 5,6-6,2 (montage) ; la ligne d'objectif puis le dernier point (103)
-      await hoverAt(9.6, p.getByText('Objectif', { exact: true }).first(), { dur: 1.4 });
-      await hoverAt(11.4, null, { xy: { x: 1500, y: 300 }, dur: 0.8 });
+      await hoverAt(8.8, p.getByText('Objectif', { exact: true }).first(), { dur: 1.4 });
+      await hoverAt(11.3, null, { xy: { x: 1500, y: 300 }, dur: 0.8 });
       await shot('objectif');
-      await clickAt(14.2, plus(), { dur: 1.2 });
+      await clickAt(13.5, plus(), { dur: 1.0 });
       const item = p.getByRole('menuitem', { name: /Créer une alerte/ });
-      await item.waitFor(); await peint(); anchor(14.4); await shot('menu');
-      await clickAt(15.9, item, { dur: 0.7 });
+      await item.waitFor(); await peint(); anchor(13.7); await shot('menu');
+      await clickAt(14.5, item, { dur: 0.6 });
       await fenetre().waitFor(); await fenetre().getByText('Où voulez-vous envoyer les résultats').waitFor();
-      await peint(); anchor(16.2); await shot('fenetre');
+      await peint(); anchor(14.8); await shot('fenetre');
     },
 
     async alerte() {
       const p = P(), f = fenetre();
       // déclencheur
       const decl = f.getByRole('textbox').first();
-      await clickAt(18.6, decl, { dur: 1.0, ox: 0.6 });
+      await clickAt(17.9, decl, { dur: 1.0, ox: 0.6 });
       const opt = p.getByRole('option', { name: /dépassent/ });
-      await opt.waitFor(); await peint(); anchor(18.8); await shot('declencheurs');
-      await hoverAt(19.9, p.getByRole('option', { name: /a des résultats/ }), { dur: 0.4, ox: 0.4 });
-      await hoverAt(21.0, p.getByRole('option', { name: /passent sous/ }), { dur: 0.5, ox: 0.4 });
-      await clickAt(22.2, opt, { dur: 0.5, ox: 0.4 });
+      await opt.waitFor(); await peint(); anchor(18.1); await shot('declencheurs');
+      await hoverAt(19.2, p.getByRole('option', { name: /a des résultats/ }), { dur: 0.4, ox: 0.4 });
+      await hoverAt(21.3, opt, { dur: 0.4, ox: 0.4 });
+      await hoverAt(21.95, p.getByRole('option', { name: /passent sous/ }), { dur: 0.35, ox: 0.4 });
+      await clickAt(24.3, opt, { dur: 0.5, ox: 0.4 });
       await f.getByRole('textbox').first().and(p.locator('[value*="dépassent"]')).waitFor({ timeout: 5000 }).catch(() => {});
-      await peint(); anchor(22.3); await shot('depasse');
+      await peint(); anchor(24.4); await shot('depasse');
       // fréquence : liste ouverte, on garde « tous les jours », puis l'heure 8:00
       const freq = f.getByRole('textbox', { name: 'Fréquence' });
-      await clickAt(25.8, freq, { dur: 0.9, ox: 0.6 });
+      await clickAt(26.2, freq, { dur: 0.9, ox: 0.6 });
       const jours = p.getByRole('option', { name: 'tous les jours', exact: true });
-      await jours.waitFor(); await peint(); anchor(26.0); await shot('frequences');
-      await hoverAt(26.7, p.getByRole('option', { name: 'toutes les heures', exact: true }), { dur: 0.35, ox: 0.4 });
-      await clickAt(27.5, jours, { dur: 0.4, ox: 0.4 });
-      await peint(); anchor(27.6);
+      await jours.waitFor(); await peint(); anchor(26.4); await shot('frequences');
+      await hoverAt(26.95, p.getByRole('option', { name: 'toutes les heures', exact: true }), { dur: 0.35, ox: 0.4 });
+      await clickAt(27.6, jours, { dur: 0.35, ox: 0.4 });
+      await peint(); anchor(27.7);
       const heure = f.getByRole('textbox', { name: 'Heure' });
-      await clickAt(28.6, heure, { dur: 0.6, ox: 0.5 });
+      await clickAt(28.5, heure, { dur: 0.6, ox: 0.5 });
       const h8 = p.getByRole('option', { name: '8:00', exact: true });
-      await h8.waitFor(); await h8.scrollIntoViewIfNeeded(); await peint(); anchor(28.8); await shot('heures');
-      await clickAt(29.9, h8, { dur: 0.6, ox: 0.4 });
+      await h8.waitFor(); await h8.scrollIntoViewIfNeeded(); await peint(); anchor(28.7); await shot('heures');
+      await clickAt(29.3, h8, { dur: 0.5, ox: 0.4 });
       await f.getByText(/Les alertes seront envoyées/).waitFor({ timeout: 5000 }).catch(() => {});
-      await peint(); anchor(30.0); await shot('heure_8');
+      await peint(); anchor(29.4); await shot('heure_8');
       // destinataires : vous (déjà là) + Léa Martin
       const champ = f.getByRole('combobox');
       await clickAt(32.0, champ, { dur: 0.9 });
-      await at(32.3); anchor(32.3);
+      await at(33.2); anchor(33.2);
       for (const ch of 'Léa') { await p.keyboard.type(ch); if (!M.DEBUG) await sleep(140); }
       const lea = p.getByRole('option', { name: /Léa Martin/ }).first();
-      await lea.waitFor(); await peint(); anchor(33.0); await shot('suggestion');
-      await clickAt(34.2, lea, { dur: 0.5, ox: 0.3 });
+      await lea.waitFor(); await peint(); anchor(33.7); await shot('suggestion');
+      await clickAt(34.7, lea, { dur: 0.5, ox: 0.3 });
       await f.getByText('Léa Martin').first().waitFor();
       // le texte de recherche « Léa » reste dans le champ (et ajouterait l'option en surbrillance à la perte du focus, PIÈGES v61)
       await champ.fill('');
       await champ.evaluate(e => e.blur());   // ferme la liste (champ vide : rien n'est ajouté)
       await p.getByRole('option', { name: /Metabot Demo|Camille Durand/ }).first().waitFor({ state: 'hidden', timeout: 3000 }).catch(() => log('liste encore ouverte'));
-      await peint(); anchor(34.3); await shot('destinataires');
+      await peint(); anchor(34.8); await shot('destinataires');
       // curseur à l'écart (zone vide à droite des destinataires), puis bas de la fenêtre
-      await hoverAt(35.4, null, { xy: { x: 1010, y: 560 }, dur: 0.8 });
-      await defilerFenetre(36.0, 36.8, true); await shot('bas');
+      await hoverAt(35.2, null, { xy: { x: 1010, y: 560 }, dur: 0.35 });
+      await defilerFenetre(35.3, 35.95, true); await shot('bas');
       const envoyer = p.getByRole('button', { name: 'Envoyer maintenant' });
-      await clickAt(38.2, envoyer, { dur: 1.0 });
-      await peint(); anchor(38.3); await shot('envoi');
+      await clickAt(36.4, envoyer, { dur: 0.45 });
+      await peint(); anchor(36.5); await shot('envoi');
       const termine = p.getByRole('button', { name: 'Terminé' });
-      await clickAt(40.4, termine, { dur: 0.8 });
+      await clickAt(39.0, termine, { dur: 0.9 });
       await p.getByText(/Votre Alerte est configurée/).waitFor({ timeout: 10000 });
-      await peint(); anchor(40.6); await shot('configuree');
-      await hoverAt(41.6, null, { xy: { x: 1150, y: 560 }, dur: 0.7 });
+      await peint(); anchor(39.2); await shot('configuree');
+      await hoverAt(40.4, null, { xy: { x: 1150, y: 560 }, dur: 0.7 });
     },
 
     async messagerie() {
@@ -169,7 +170,7 @@ module.exports = (M) => {
         if (!fs.existsSync(f)) return r.fulfill({ status: 404, body: '' });
         r.fulfill({ status: 200, contentType: TYPES[path.extname(f).slice(1)] || 'application/octet-stream', body: fs.readFileSync(f) });
       });
-      await coupe(42.2, async () => {
+      await coupe(42.1, async () => {
         await p.goto(base + '/messagerie-fr/index.html');
         await p.waitForFunction(() => window.messageriePrete === true, null, { timeout: 20000 });
         await moveTo(900, 560, 0.05);
@@ -177,14 +178,14 @@ module.exports = (M) => {
       });
       await shot('boite');
       const ligne = p.locator('#ligneMessage');
-      await clickAt(44.0, ligne, { dur: 1.0, ox: 0.35, oy: 0.35 });
-      await p.locator('#vueMessage').waitFor(); await peint(); anchor(44.1); await shot('message');
+      await clickAt(43.0, ligne, { dur: 0.7, ox: 0.35, oy: 0.35 });
+      await p.locator('#vueMessage').waitFor(); await peint(); anchor(43.1); await shot('message');
       await moveTo(1250, 600, M.DEBUG ? 0.05 : 0.5);
       const bas = await p.evaluate(() => { const v = document.getElementById('vueMessage'); return v.scrollHeight - v.clientHeight; });
-      await at(46.4); anchor(46.4);
-      await p.evaluate(([y, ms]) => window.defiler('vueMessage', y, ms), [bas, M.DEBUG ? 10 : 1600]);
-      anchor(48.0); await shot('piece_jointe');
-      await hoverAt(48.9, p.locator('#pieceCsv'), { dur: 0.7, ox: 0.4 });
+      await at(45.0); anchor(45.0);
+      await p.evaluate(([y, ms]) => window.defiler('vueMessage', y, ms), [bas, M.DEBUG ? 10 : 1700]);
+      anchor(46.7); await shot('piece_jointe');
+      await hoverAt(47.6, p.locator('#pieceCsv'), { dur: 0.7, ox: 0.4 });
     },
 
     async gestion() {
@@ -195,13 +196,13 @@ module.exports = (M) => {
         await peint();
       });
       await shot('retour');
-      await clickAt(51.6, plus(), { dur: 1.0 });
+      await clickAt(52.8, plus(), { dur: 1.0 });
       const item = p.getByRole('menuitem', { name: /Modifier les alertes/ });
-      await item.waitFor(); await peint(); anchor(51.8); await shot('menu2');
-      await clickAt(53.0, item, { dur: 0.7 });
+      await item.waitFor(); await peint(); anchor(53.0); await shot('menu2');
+      await clickAt(53.8, item, { dur: 0.6 });
       const dlg = p.getByRole('dialog', { name: 'Modifier les alertes' });
-      await dlg.getByText(/Alerter quand/).waitFor(); await peint(); anchor(53.2); await shot('modifier');
-      await hoverAt(54.6, dlg.getByText(/Alerter quand/), { dur: 0.8, ox: 0.4 });
+      await dlg.getByText(/Alerter quand/).waitFor(); await peint(); anchor(54.0); await shot('modifier');
+      await hoverAt(54.9, dlg.getByText(/Alerter quand/), { dur: 0.7, ox: 0.4 });
       // coupe vers le compte : Paramètres du compte > Notifications
       await coupe(56.4, async () => {
         await p.goto(base + '/account/notifications');
@@ -211,11 +212,13 @@ module.exports = (M) => {
         await sleep(M.DEBUG ? 300 : 1200);
       });
       await shot('notifications');
-      await hoverAt(58.0, p.getByText('Commandes par semaine').first(), { dur: 0.9 });
       const croix = p.getByRole('img', { name: 'close icon' }).last();
-      await hoverAt(59.4, croix, { dur: 0.7 }).catch(() => log('croix introuvable'));
+      await hoverAt(57.4, croix, { dur: 0.8 }).catch(() => log('croix introuvable'));
       await shot('croix');
-      await hoverAt(60.4, null, { xy: { x: 1100, y: 640 }, dur: 0.6 });
+      await hoverAt(58.4, p.getByText('Commandes par semaine').first(), { dur: 0.7 });
+      await hoverAt(59.5, p.getByRole('tab', { name: 'Notifications' }).or(p.getByText('Notifications', { exact: true })).first(), { dur: 0.8 });
+      await shot('onglet');
+      await hoverAt(60.4, null, { xy: { x: 1100, y: 640 }, dur: 0.5 });
       await at(61.0); anchor(61.0);
     },
   };
