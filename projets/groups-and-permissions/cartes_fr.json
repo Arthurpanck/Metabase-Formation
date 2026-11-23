@@ -1,0 +1,41 @@
+{
+ "titre": "Groupes et autorisations dans Metabase",
+ "sous_titre": "Inviter, regrouper, décider qui voit quoi",
+ "schema_titre": "Des droits par groupe",
+ "personnes": [
+  "Camille",
+  "Léa",
+  "Hugo"
+ ],
+ "groupes": [
+  "Ventes",
+  "Finance"
+ ],
+ "donnees_titre": "Données",
+ "donnees_lignes": [
+  "Quelles bases de données",
+  "Constructeur de requêtes ou SQL"
+ ],
+ "collections_titre": "Collections",
+ "collections_lignes": [
+  "Questions et tableaux de bord",
+  "Voir, gérer ou aucun accès"
+ ],
+ "socle": "Tous les utilisateurs",
+ "socle_note": "Tout le monde en fait partie",
+ "cumul_titre": "Les droits se cumulent",
+ "cumul_lignes": [
+  "Tous les utilisateurs : Aucun accès",
+  "Ventes : Voir",
+  "Camille : Voir"
+ ],
+ "cumul_regle": "Le plus permissif l'emporte",
+ "badge": "Session de Camille · groupe Ventes",
+ "fin_titre": "Merci de votre attention !",
+ "fin_voir_aussi": "Pour aller plus loin",
+ "fin_liens": [
+  "Sécurité au niveau des lignes et des colonnes",
+  "Usurpation d'identité"
+ ],
+ "fin_note": "Offres Pro et Enterprise"
+}
