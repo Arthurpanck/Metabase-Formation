@@ -1,0 +1,144 @@
+{
+ "_doc": "Doublage FR (voix Clémence, sans sous-titres à l'image) de « Metabase 0.37: dashboard interactivity » (214,9 s), rejoué dans Metabase 0.65.6.3 en français. t = instant de l'original où la réplique commence (pris sur les mots anglais correspondants, transcription_en.json) ; chaque réplique finit avant la suivante avec ≥ 0,3 s de marge à ≈ 14 caractères/s. Écrit en voyant les planches travail/<slug>/contexte/ et les captures travail/<slug>/ecran. Les « » marquent des libellés visibles à l'écran FR (retirés du texte lu) ; texte_oral est lu à la place de texte quand il existe. Consignes utilisateur : aucune version ni « nouveauté » (phrase 1 → « Metabase vous donne des outils… » ; « We've also added another feature » → « Autre possibilité des filtres de tableau de bord » ; « this new option » → « une option » ; phrase finale sans « 0.37 ») ; aucun appel à s'abonner. Cartes SQL (34-47 s) : pas d'« avant/maintenant » ; « les options au clic fonctionnent aussi pour les cartes SQL, qui n'ont pas d'exploration détaillée par défaut, et on peut leur en donner une » — cohérent avec l'écran : en édition, la carte « Ventes par catégorie de produit (SQL) » porte « Filtrer ce tableau de bord » au lieu du « Ouvrir le menu d'exploration détaillée » des autres cartes. Objets renommés : « Ventes par État » (carte des États), « Ventes par produit » (tableau, lignes « Détails : <produit> »), « Indicateurs par produit » (tableau de bord cible), « Avis » (colonne ID, « Infos sur le n° 487 »). Le lien du tableau transmet le NOM du produit (pas son ID, contrairement à l'original) au filtre « Produit » : la réplique 153,84 dit « Le nom du produit ». Valeurs : Catégorie = Widget, État = CA (Californie). Le site externe est une page neutre (« Nombres en clair ») : non nommé (« un site consacré aux nombres entiers », « le site externe »). Phrases longues découpées sur les actions : options du panneau 19,88 / 23,6 (survol « Aller vers une destination personnalisée » 24,25) / 28,8 ; filtres liés 68,82 / 74,56 (survol État 75,3) / 78,98 (survol Ville 79,5) / 85,12 (croix État 88,2) / 91,64 (« a » tapé 93,3) / 97,44 (liste des États 97,3, clic carte 101,1) / 101,64 (« a » tapé 102,7) ; tableau 110,26 / 118,06 / 122,7 ; détail 134,08 / 142,8 (clic 146,4) / 148,26 (arrivée 150) / 153,84 / 161,54 / 165,38 ; fin 172,9 / 176,72. « Open the Metabase actions menu » : le libellé à l'écran est « Ouvrir le menu d'exploration détaillée Metabase », paraphrasé sans guillemets (« ouvrir le menu d'exploration détaillée ») pour tenir le créneau. Prononciation : CA lu « C.A. », ID lu « I.D. », URL lue « U.R.L. ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Metabase vous donne des outils pour rendre vos tableaux de bord encore plus interactifs."
+  },
+  {
+   "t": 7.82,
+   "texte": "En modifiant le tableau de bord, chaque graphique a une option :"
+  },
+  {
+   "t": 13.4,
+   "texte": "« Comportement au clic » : vous choisissez ce qui se passe quand on clique dessus."
+  },
+  {
+   "t": 19.88,
+   "texte": "Il peut ouvrir le menu d'exploration détaillée,"
+  },
+  {
+   "t": 23.6,
+   "texte": "« Aller vers une destination personnalisée » : tableau de bord, URL…",
+   "texte_oral": "Aller vers une destination personnalisée : tableau de bord, U.R.L.…"
+  },
+  {
+   "t": 28.8,
+   "texte": "ou « Mettre à jour un filtre de tableau de bord », en filtrage croisé."
+  },
+  {
+   "t": 34.08,
+   "texte": "Et ces options au clic fonctionnent aussi pour les cartes SQL."
+  },
+  {
+   "t": 39.0,
+   "texte": "Elles n'ont pas d'exploration détaillée par défaut, mais vous pouvez leur en donner une."
+  },
+  {
+   "t": 47.72,
+   "texte": "Ce diagramme en barres SQL filtre le tableau de bord."
+  },
+  {
+   "t": 52.1,
+   "texte": "Quand je clique sur une barre, la valeur du filtre « Catégorie » devient Widget."
+  },
+  {
+   "t": 58.6,
+   "texte": "Cette carte, configurée de même, met à jour le filtre « État »."
+  },
+  {
+   "t": 64.44,
+   "texte": "Je clique sur la Californie : le filtre passe à CA.",
+   "texte_oral": "Je clique sur la Californie : le filtre passe à C.A."
+  },
+  {
+   "t": 68.82,
+   "texte": "Autre possibilité des filtres de tableau de bord : les filtres liés."
+  },
+  {
+   "t": 74.56,
+   "texte": "J'ai ici un filtre « État » et un filtre « Ville »."
+  },
+  {
+   "t": 78.98,
+   "texte": "L'idéal serait que « Ville » ne propose que les villes de Californie."
+  },
+  {
+   "t": 85.12,
+   "texte": "C'est exactement ce que j'ai configuré. Voyez : sans État choisi,"
+  },
+  {
+   "t": 91.64,
+   "texte": "si je cherche une ville, toutes celles des États-Unis s'affichent."
+  },
+  {
+   "t": 97.44,
+   "texte": "Mais si je choisis la Californie, ici ou sur la carte,"
+  },
+  {
+   "t": 101.64,
+   "texte": "et que je tape la même lettre, seules les villes de Californie apparaissent."
+  },
+  {
+   "t": 110.26,
+   "texte": "Un tableau peut aussi aller vers une autre destination, ou avoir un comportement au clic personnalisé."
+  },
+  {
+   "t": 118.06,
+   "texte": "Ici, ce tableau « Ventes par produit » liste nos produits."
+  },
+  {
+   "t": 122.7,
+   "texte": "Je l'ai réglé pour qu'un clic sur un produit ouvre un tout autre tableau de bord, avec le détail de ce produit."
+  },
+  {
+   "t": 134.08,
+   "texte": "Pratique, par exemple, pour passer d'une liste d'utilisateurs à la vue détaillée de chacun."
+  },
+  {
+   "t": 142.8,
+   "texte": "Voyons les détails de l'Intelligent Iron Shirt."
+  },
+  {
+   "t": 148.26,
+   "texte": "Me voici sur le tableau de bord « Indicateurs par produit »."
+  },
+  {
+   "t": 153.84,
+   "texte": "Le nom du produit a été transmis automatiquement au filtre « Produit » de ce tableau de bord,"
+  },
+  {
+   "t": 161.54,
+   "texte": "ainsi que la valeur du filtre « État »,"
+  },
+  {
+   "t": 165.38,
+   "texte": "car j'ai demandé au lien du tableau de transmettre aussi cette valeur."
+  },
+  {
+   "t": 172.9,
+   "texte": "Combinés, ces réglages sont très puissants."
+  },
+  {
+   "t": 176.72,
+   "texte": "Enfin, en bas, un graphique ou une colonne de tableau peut mener vers une destination externe."
+  },
+  {
+   "t": 186.26,
+   "texte": "Ici, la colonne « ID » des « Avis » renvoie vers un site consacré aux nombres entiers.",
+   "texte_oral": "Ici, la colonne I.D. des avis renvoie vers un site consacré aux nombres entiers."
+  },
+  {
+   "t": 195.24,
+   "texte": "Le nombre 487 m'intrigue : allons voir."
+  },
+  {
+   "t": 199.64,
+   "texte": "On arrive sur le site externe… Tiens, 487 est premier !"
+  },
+  {
+   "t": 205.24,
+   "texte": "Voilà un aperçu de l'interactivité des tableaux de bord. Nous avons hâte de voir ce que vous en ferez !"
+  }
+ ]
+}

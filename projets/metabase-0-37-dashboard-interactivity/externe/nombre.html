@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>487 · Nombres en clair</title>
+<!-- « Site externe » de la vidéo 082 : page neutre servie localement (scenes.js, page.route), à la place du site
+     d'information sur les entiers de l'original (inaccessible depuis le conteneur, et marque tierce). Le numéro vient
+     de l'URL (https://nombres.exemple.org/<n>). -->
+<style>
+  :root { --encre: #1d2340; --accent: #e8505b; --fond: #f4f6fb; --bande: #233a6e; --bande2: #2d4b8c; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: Lato, "Helvetica Neue", Arial, sans-serif; background: var(--fond); color: var(--encre); }
+  header { background: var(--bande); color: #fff; height: 64px; display: flex; align-items: center; padding: 0 15%; gap: 14px; }
+  .logo { display: flex; gap: 4px; }
+  .logo i { display: block; width: 9px; height: 9px; border-radius: 50%; background: #8fd9e8; }
+  .logo i:nth-child(2) { background: #f9d45c; } .logo i:nth-child(3) { background: var(--accent); }
+  header b { font-size: 22px; letter-spacing: .5px; }
+  header nav { margin-left: auto; display: flex; gap: 28px; font-weight: 700; font-size: 15px; opacity: .9; }
+  .barre { background: var(--bande2); height: 40px; padding: 0 15%; display: flex; align-items: center; }
+  .barre input { width: 170px; height: 28px; border: 0; padding: 0 10px; font-size: 14px; font-family: inherit; }
+  main { max-width: 900px; margin: 0 auto; background: #fff; min-height: calc(100vh - 104px); padding: 26px 34px; }
+  h1 { font-size: 54px; font-weight: 400; line-height: 1.1; }
+  .intro { font-size: 20px; font-weight: 700; margin-top: 6px; padding-bottom: 16px; border-bottom: 1px solid #dde1ea; }
+  .disque { position: relative; width: 380px; height: 380px; margin: 26px auto 14px; border-radius: 50%;
+            background: var(--accent); display: grid; place-items: center; transform: scale(.6); opacity: 0;
+            animation: entree .7s cubic-bezier(.2,.9,.3,1.25) .25s forwards; }
+  .disque::after { content: ""; position: absolute; inset: 24px; border-radius: 50%; background: #6f7584; }
+  .disque span { position: relative; z-index: 1; color: #fff; font-size: 74px; letter-spacing: 2px; font-weight: 300; }
+  @keyframes entree { to { transform: scale(1); opacity: 1; } }
+  .legende { text-align: center; font-size: 13px; font-style: italic; color: #555b6e; line-height: 1.5; }
+  .texte { margin-top: 12px; padding-top: 10px; border-top: 1px solid #dde1ea; font-size: 15px; }
+  .facteurs { margin-top: 18px; background: var(--bande); color: #fff; border-radius: 8px 8px 0 0; padding: 14px;
+              text-align: center; font-weight: 700; font-size: 18px; }
+  #__fakecur { display: none !important; }   /* curseur factice injecté aussi dans l'iframe : seul celui de la page compte */
+</style>
+</head>
+<body>
+<header><div class="logo"><i></i><i></i><i></i></div><b>Nombres en clair</b>
+  <nav><span>42</span><span>Au hasard</span><span>Contact</span></nav></header>
+<div class="barre"><input placeholder="Un nombre…"></div>
+<main>
+  <h1 id="n">487</h1>
+  <p class="intro"><span class="n">487</span> est un nombre premier. Comme tous les nombres premiers supérieurs à deux,
+    il est impair et n'a pas d'autre diviseur que un et lui-même.</p>
+  <div class="disque"><span>PREMIER</span></div>
+  <p class="legende">À quoi ressemble le nombre <span class="n">487</span> ?<br>
+    Nombre premier, il n'est composé d'aucun autre nombre et n'a pas de structure interne.</p>
+  <p class="texte"><span class="n">487</span> est un nombre premier. Comme tous les nombres premiers (sauf deux), c'est
+    un nombre impair.</p>
+  <div class="facteurs">Décomposition en facteurs premiers de <span class="n">487</span> :</div>
+</main>
+<script>
+  const n = (location.pathname.match(/\d+/) || ['487'])[0];
+  document.querySelectorAll('#n, .n').forEach(e => e.textContent = n);
+  document.title = n + ' · Nombres en clair';
+</script>
+</body>
+</html>

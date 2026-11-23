@@ -1,0 +1,39 @@
+{
+  "titre": "Metabase 0.37 dashboard interactivity",
+  "source": "videos_en/082_Hors_glossaire_Metabase_0_37_dashboard_interactivity.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1600,
+    "h": 900
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/dashboard/3",
+  "montage": {
+    "duree": 214.925,
+    "fenetre_largeur": 1920,
+    "fenetre_haut": 0,
+    "sortie": [
+      1920,
+      1080
+    ],
+    "fondu_fin": [
+      215.5,
+      216.0
+    ],
+    "zooms": [],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css|\"auto\", centre_y_css|null, facteur] — \"auto\" = position du curseur (anchors) ; valeurs issues de outils/analyse/detecter_zooms.py"
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  },
+  "proxy_navigateur": true,
+  "sans_bulle_url": true
+}

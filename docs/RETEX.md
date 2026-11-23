@@ -3039,3 +3039,62 @@ ElevenLabs : 14 générations (une prise par réplique, aucune régénération),
 
 ### Reste imparfait
 Pas de bulle face cam (voulu). Nombres au format anglais (2,495), réglage de Metabase. « Active Subscription » et « Created At » restent en anglais (noms de colonnes). Confirmation « connecté automatiquement » ≈ 0,2 s après l'original ; infobulle de l'entonnoir pendant l'approche (12,8 s) ; curseur flèche au lieu du curseur en I dans le champ « Libellé », texte remplacé +0,19 s ; dézoom 2 plus court que l'original ; une infobulle d'anneau s'efface encore 0,5 s après « Ajouter un filtre » (Faux).
+
+## 69. « Metabase 0.37 dashboard interactivity » (082, 3 min 35) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout avec des sous-agents. Livrée : `videos_fr/L'interactivité des tableaux de bord - FR (doublage Clémence).mp4`, 214,925 s (= original), 1080p, 30 i/s, -16,2 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair).
+
+**Choix de la vidéo.** Trois sessions « Prochaine vidéo Clémence » lancées à 14:13 (`list_sessions`). Une sœur a proposé une répartition par ordre de création (PIÈGES v49) : 033 à la plus ancienne, 039 pour elle, 082 (ou 080) pour celle-ci, la plus récente. Réservation de la 082 poussée sur `main` à 14:17, confirmation envoyée. 079 et 081 exigent une IA.
+
+**Consignes particulières respectées.** Aucune version (« Version 0.37 of Metabase gives you… » → « Metabase vous donne des outils… » ; « up until this version SQL questions didn't have drill-through » → « Elles n'ont pas d'exploration détaillée par défaut, mais vous pouvez leur en donner une » ; « features we've added in 0.37 » → « un aperçu de l'interactivité des tableaux de bord »), ni abonnement, pouce ou description. **Motion design** : l'original n'en a aucun (plein cadre, sans face cam, carte, zoom ni incrustation : vérifié par l'Analyse sur paires d'images) ; le seul élément « hors Metabase », la page du site externe, est recréé en français dans une page neutre (« Nombres en clair », disque « PREMIER » animé).
+
+**Adaptations à la 0.65.6.3.**
+- Deux tableaux de bord reconstruits par API avec **les chiffres de l'original** (18 760 ; Widget 5 061 ; Californie 155 ; Intelligent Iron Shirt en CA : 3 / +200 % / 6 / 634.93 / 28 ; avis triés du plus récent : #487 en tête ; « a » → Abbeville, Aberdeen puis Arbuckle, Arvin, Atwater) : la base d'exemple n'a pas bougé sur ces agrégats.
+- Comportements au clic réglés d'avance (filtrage croisé barres → Catégorie, carte → État ; colonne Titre → tableau de bord 2 avec Produit + État ; colonne ID → URL `{{ID}}`, texte « Infos sur le n° {{ID}} ») ; filtre Ville **lié** à État (`filteringParameters`).
+- Le panneau 0.65 « Comportement au clic » reprend les trois options de 0.37 dans le même ordre ; « Ignorer vos modifications ? » (absent de l'original) masqué et validé.
+- Site externe injoignable (proxy) et marque tierce : page locale en iframe plein écran, ouverte en interceptant `HTMLAnchorElement.click` ; le retour du navigateur devient le retrait de l'iframe (même position de défilement que l'original).
+- Noms de colonnes de la base d'exemple traduits (`display_name`) après la QA : « Rechercher par Ville », « État colonne », « Produit → Titre », « Auteur / Note / Avis ».
+
+### Temps par phase (horloge murale, session démarrée à 14:13:43 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| État de `main` et des sessions, message de la sœur, réservation de 082 poussée, vidéo par Git LFS, lecture des consignes (PROCÉDURE, MODÈLES, ENVIRONNEMENT, PIÈGES, RETEX §62-63, projet 035 voisin) | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 5 min | 0:05 |
+| Analyse : planches, transcription, zooms (0, vérifiés sur paires), 62 actions à 4 i/s, contenu des deux tableaux de bord, site externe | **Analyse** (Sonnet 5.5, `medium`) | 10 min 06 (606 s) | 0:16 |
+| En parallèle : `installer.sh`, Metabase 0.65.6.3 FR, `preparer_donnees.py` (14 questions, 2 tableaux de bord), sondes Playwright (liens `site-url`, retour, filtrage croisé, panneau d'édition), page externe | principal | ≈ 11 min | — |
+| `scenes.js` minuté (13 scènes), 4 passes `--debug --explore` (étiquettes d'axe, confirmation d'annulation, nouvel onglet, défilement capté par le tableau), 2 TERMINÉ, `contexte_ecran.py` | principal | 9 min | 0:26 |
+| Traduction voyante : 34 répliques, 44 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 5 min 08 (308 s) | 0:31 |
+| En parallèle : prise 1 (échec à 41 s : graphique pas encore redessiné), prise 2 complète | principal | ≈ 5 min | — |
+| Voix : test sur la réplique 1, 33 autres, assemblage (décalage max 0,10 s), transcription, -16,2 LUFS | **Voix** (Haiku 5.5, `low`) | 4 min 31 (271 s) | 0:36 |
+| En parallèle : rendu d'essai avec la voix anglaise (496 s), contrôle par paires d'images : mode édition et panneau 0,5-0,75 s en retard → `ancrePeinte` ; prise 3 ; rendu final 1 (417 s) | principal | 22 min | **0:53 (première version livrable)** |
+| Contrôle qualité : fondu au blanc final (bloquant), page blanche 1,2 s trop tôt au retour, défilements lisses au lieu de crans, panneau et fenêtre Ville +0,4-0,5 s, libellés de colonnes anglais | **QA** (Opus 5.5, `high`) | 6 min 13 (373 s) | 0:59 |
+| Corrections (fondu retiré, ancre 176,3, crans de molette relevés par la QA, ancres sur contenu visible, `display_name` FR, « État colonne »), `--debug`, prise 4, rendu final 2 (406 s), contrôle par bandes d'images | principal | 20 min | 1:19 |
+| Livraison : READMEs, RETEX, PIÈGES v63, fusion de `main`, commit, push | principal | ≈ 5 min | **≈ 1 h 24** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent de scénario par scène : vidéo de 3 min 35 sans changement d'écran lourd, scénario écrit par le principal pendant l'analyse.
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Analyse 283 k ; Traducteur 170 k ; Voix 97 k ; QA 188 k.
+ElevenLabs : 34 répliques en une prise, aucune régénération ; ≈ 2 311 caractères lus ; compteur 84 587 → 85 602 (**+1 015**) sur 131 000 (compteur partagé avec les sessions sœurs : valeur indicative).
+
+### Ce qui a marché
+- **Rebâtir les objets de l'original sur la base d'exemple** et vérifier les agrégats par requête avant d'écrire : tous les chiffres visibles retombent juste, la voix peut garder les exemples de l'original (Widget, Californie, « a », 487).
+- **Sondes Playwright avant le scénario** : les quatre pièges de la 0.65 (lien absolu sur `site-url`, filtres mémorisés par utilisateur, nouvel onglet, confirmation d'annulation) trouvés en 10 min, hors prise.
+- **Écrire le scénario pendant l'analyse** à partir de l'aperçu et de la transcription, puis caler les instants mesurés : premier TERMINÉ 10 min après le storyboard.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v63 »)
+1. `site-url` factice : les destinations « tableau de bord » mènent à une page d'erreur.
+2. Dernières valeurs de filtre restaurées par utilisateur au retour sur le tableau de bord.
+3. URL externe ouverte par `HTMLAnchorElement.click` (nouvel onglet) : iframe locale.
+4. Fenêtre « Ignorer vos modifications ? » après effacement du choix du panneau.
+5. Molette captée par le tableau sous le curseur ; défilement lisse ≠ crans de molette de l'original.
+6. Ancres posées avant la peinture (retards de 0,5 s sous charge) ; fondu de fin hérité de la configuration de référence.
+
+### Reste imparfait
+Le lien transmet le nom du produit (l'original : l'ID) ; colonne « Produit » des avis affichée par nom (remappage) ; sortie du mode édition ≈ 0,4 s plus tôt avec des squelettes gris brefs (l'original ne recharge pas) ; barre de navigation blanche 0.65 et onglet « Onglet 1 » en édition ; pas de bulle d'état Chrome ; montants au format anglais ; « Indicateurs » parfois transcrit au singulier par Whisper (inaudible) ; rendu à 30 i/s (original 59,94).

@@ -1,0 +1,1373 @@
+{
+ "source": "videos_en/082_Hors_glossaire_Metabase_0_37_dashboard_interactivity.mp4",
+ "duree": 214.93,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 6.38,
+   "texte_en": "Version 0.37 of Metabase gives you new tools to make your dashboards even more interactive."
+  },
+  {
+   "t": 7.82,
+   "fin": 18.64,
+   "texte_en": "Now when you edit your dashboards you'll see that each chart has this new option called click behavior where you'll get to pick what happens when you click on that chart."
+  },
+  {
+   "t": 19.88,
+   "fin": 33.14,
+   "texte_en": "You can tell your charts to either open up the Metabase actions menu, go to a custom destination like another dashboard or some other URL, or you can have the chart update a dashboard filter or cross filter the dashboard."
+  },
+  {
+   "t": 34.08,
+   "fin": 47.24,
+   "texte_en": "What's really great is that these click options also work for SQL cards so up until this version of Metabase SQL questions or charts didn't have any built-in drill through behavior but now you can give them some drill through behavior."
+  },
+  {
+   "t": 47.72,
+   "fin": 57.6,
+   "texte_en": "In this case I've made this SQL bar chart here cross filter my dashboard so when I click on one of the bars in it it's going to update the filter value on my dashboard."
+  },
+  {
+   "t": 58.6,
+   "fin": 68.3,
+   "texte_en": "I've set up this map chart to do the same thing so it's going to update my state filter here so when I click on California it's updated to say California."
+  },
+  {
+   "t": 68.82,
+   "fin": 108.02,
+   "texte_en": "We've also added another feature to dashboard filters called linked filters so in this case I've got this state filter and a city filter and it would be really great if my city filter would only show the cities that are in California so that's exactly how I've set this up so if I show you before I select a state I can search here for cities and it'll show me all the cities in the United States but if I go back here and pick California manually or select it on my map then when I type in that same letter it's only going to show me the cities that are actually in California."
+  },
+  {
+   "t": 110.26,
+   "fin": 133.78,
+   "texte_en": "I can also tell my tables to go to a different destination or to have customized click behavior so in this case I've got this table here that lists a bunch of my different products that we sell and I have set it up so that when I click on one of these products it's actually going to go to a different dashboard entirely and give me some detailed information about that particular product."
+  },
+  {
+   "t": 134.08,
+   "fin": 171.8,
+   "texte_en": "You can imagine using this for lots of things like maybe you want to have you know a list of your users and go to a detailed view of a user dashboard or something like that so in this case we can check out the details for this intelligent iron shirt and it's going to take me over to my product details or product metrics dashboard here and it's automatically passed over the ID of that particular product to the filter widget that's on this dashboard and it also passed along the value of the state filter because I told the link on that table to pass over that value as well."
+  },
+  {
+   "t": 172.9,
+   "fin": 185.44,
+   "texte_en": "So these are pretty powerful when used in conjunction and then lastly down here I've got an example of how you can tell a chart or a column in a table to go to an external destination entirely."
+  },
+  {
+   "t": 186.26,
+   "fin": 198.98,
+   "texte_en": "So in this case I've wired things up so that this ID column is going to go to this other website that gives you information about integers so I'm kind of curious about the number 487 so why don't we learn about it."
+  },
+  {
+   "t": 199.64,
+   "fin": 203.68,
+   "texte_en": "So it goes to this external website oh neat it turns out that 487 is prime."
+  },
+  {
+   "t": 205.24,
+   "fin": 213.44,
+   "texte_en": "So that's just a few of the things that you can do with the dashboard interactivity features that we've added in 0.37 and we can't wait to see what you do with them."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1868,
+  1080
+ ],
+ "changements_ecran": [
+  8.0,
+  13.2,
+  34.0,
+  36.0,
+  53.0,
+  64.8,
+  88.2,
+  101.2,
+  110.8,
+  111.6,
+  112.6,
+  114.0,
+  115.6,
+  148.0,
+  178.8,
+  179.6,
+  180.6,
+  193.6,
+  198.6,
+  199.4,
+  204.6,
+  207.0,
+  207.8,
+  208.8,
+  209.6
+ ],
+ "actions": [
+  {
+   "id": "A01",
+   "t": 0.0,
+   "t_arrivee": 0.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche immobile entre la rangée du haut et celle du bas (sous la carte « Sales for each product category (SQL) »)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 1,
+   "pos_px": [
+    1067,
+    682
+   ],
+   "t_fin": 5.0,
+   "note": "immobile 0 → ≈5,0 s ; Orders Overview non filtré (Total transactions 18,760)"
+  },
+  {
+   "id": "A02",
+   "t": 7.0,
+   "t_arrivee": 7.0,
+   "t_clic": 7.8,
+   "type": "survol",
+   "cible": "icône crayon « Edit dashboard » en haut à droite de l'en-tête (infobulle « Edit dashboard » visible 7,25-7,75)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 2,
+   "pos_px": [
+    1670,
+    125
+   ],
+   "note": "départ du curseur ≈ 5,25 ; clic ≈ 7,8 (±0,15) ; écran d'édition à 8,0 (barre « You're editing this dashboard. » + Cancel / Save)"
+  },
+  {
+   "id": "A03",
+   "t": 8.0,
+   "t_arrivee": 8.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche qui dérive vers la gauche/haut pendant que la parole présente l'option ; rien n'est cliqué",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 2,
+   "note": "8,0 → 10,75 : curseur à ≈ (1180-1000, 470) puis remonte ; aucune action"
+  },
+  {
+   "id": "A04",
+   "t": 11.0,
+   "t_arrivee": 11.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "survol de la carte « Sales per state » (haut droit) : trois icônes apparaissent en haut à droite de la carte (palette, Click behavior, ×)",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 2,
+   "pos_px": [
+    1700,
+    300
+   ],
+   "note": "curseur « + » (croix) sur la carte à 11,0 ; icônes visibles dès 11,25"
+  },
+  {
+   "id": "A05",
+   "t": 11.75,
+   "t_arrivee": 11.75,
+   "t_clic": 13.0,
+   "type": "survol",
+   "cible": "icône « Click behavior » (deuxième icône, curseur main) ; infobulle noire « Click behavior » dès 11,75",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 2,
+   "pos_px": [
+    1755,
+    327
+   ],
+   "note": "arrivée 11,75 ; marque un temps ≈ 1,2 s ; clic ≈ 13,0 (±0,15) ; panneau à droite à 13,25"
+  },
+  {
+   "id": "A06",
+   "t": 13.25,
+   "t_arrivee": 13.25,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "panneau « Click behavior for Sales per state » ouvert à droite (x ≥ 1443) : « Update a dashboard filter » déjà choisi (bouton bleu plein, croix à droite), « Pick one or more filters to update » avec la liaison « User → State column / State filter » ; « Other available filters » : Category, User Source, City, User Source",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 2,
+   "note": "les trois cartes affichent « On click · Open the action menu » / « Filter this dashboard » ; curseur flèche vers (1650,420), quasi immobile 13,5 → 19,25"
+  },
+  {
+   "id": "A07",
+   "t": 19.5,
+   "t_arrivee": 19.5,
+   "t_clic": 19.85,
+   "type": "survol",
+   "cible": "croix × du bouton bleu « Update a dashboard filter » (réinitialise le choix)",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "pos_px": [
+    1812,
+    333
+   ],
+   "note": "curseur main à 19,5 ; la liste des 3 options apparaît à 20,0"
+  },
+  {
+   "id": "A08",
+   "t": 20.0,
+   "t_arrivee": 20.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "option « Open the Metabase actions menu » (cadre bleu, curseur main)",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "pos_px": [
+    1660,
+    337
+   ],
+   "t_fin": 20.4,
+   "note": "voix 19,9-23,9 ; survol seul, pas de clic"
+  },
+  {
+   "id": "A09",
+   "t": 20.5,
+   "t_arrivee": 20.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "option « Go to a custom destination » (puce lien, chevron >)",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "pos_px": [
+    1657,
+    405
+   ],
+   "t_fin": 20.9,
+   "note": "survol seul"
+  },
+  {
+   "id": "A10",
+   "t": 21.0,
+   "t_arrivee": 21.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur sorti du panneau à gauche (≈ 1440,420 → 1500,330) ; « Update a dashboard filter » reste coché (bleu plein) pendant toute la scène",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "note": "21,0 → 24,0 : curseur autour de (1430-1500, 330-430)"
+  },
+  {
+   "id": "A11",
+   "t": 24.25,
+   "t_arrivee": 24.25,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "option « Go to a custom destination » (cadre bleu) pendant « go to a custom destination like another dashboard »",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "pos_px": [
+    1600,
+    405
+   ],
+   "t_fin": 24.9,
+   "note": "arrivée 24,25 ; quitte 24,9"
+  },
+  {
+   "id": "A12",
+   "t": 25.0,
+   "t_arrivee": 25.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur immobile à gauche du panneau (≈ 1440,420-470) ; voix « or some other URL » puis « update a dashboard filter » : aucun survol sur l'option (28,8-31,5)",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "note": "curseur passe à (1500,560) vers 28,3 puis ≈ (1495,545) 30,0-32,0"
+  },
+  {
+   "id": "A13",
+   "t": 33.0,
+   "t_arrivee": 33.0,
+   "t_clic": 33.9,
+   "type": "survol",
+   "cible": "bouton « Cancel » en bas du panneau (curseur main), puis clic",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 3,
+   "pos_px": [
+    1521,
+    1049
+   ],
+   "note": "arrivée 33,0 ; marque un temps ; clic ≈ 33,9 : le panneau se ferme à 34,0 (grille d'édition restée)"
+  },
+  {
+   "id": "A14",
+   "t": 34.4,
+   "t_arrivee": 34.4,
+   "t_clic": 35.2,
+   "type": "survol",
+   "cible": "bouton « Cancel » de la barre d'édition (haut droit, à gauche de « Save »)",
+   "ecran": "Orders Overview (mode édition)",
+   "phrase": 4,
+   "pos_px": [
+    1693,
+    98
+   ],
+   "note": "arrivée ≈ 34,5 ; clic ≈ 35,2 (±0,25) ; plus d'édition à 36,0 (état lecture)"
+  },
+  {
+   "id": "A15",
+   "t": 36.0,
+   "t_arrivee": 36.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche qui descend vers la carte barres ; Orders Overview en lecture, 18,760",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 4,
+   "note": "36,0 → 37,5 curseur de (1000,500) à (1520,380)"
+  },
+  {
+   "id": "A16",
+   "t": 37.4,
+   "t_arrivee": 37.4,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "carte barres « Sales for each product category (SQL) » : infobulle « CATEGORY: Doohickey / Number of orders: 3,976 » à 37,5 (survol d'une barre en passant)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 4,
+   "pos_px": [
+    1400,
+    290
+   ],
+   "note": "le curseur passe au-dessus de la 4e barre à 37,5"
+  },
+  {
+   "id": "A17",
+   "t": 45.75,
+   "t_arrivee": 45.75,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "titre de la carte « Sales for each product category (SQL) » (devient lien bleu souligné, curseur main) ; reste ≈ 45,75-47,75",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 4,
+   "pos_px": [
+    880,
+    295
+   ],
+   "t_fin": 47.75,
+   "note": "la voix dit « SQL questions … didn't have any built-in drill through behavior »"
+  },
+  {
+   "id": "A18",
+   "t": 48.25,
+   "t_arrivee": 48.25,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "barre « Widget » : infobulle « CATEGORY: Widget / Number of orders: 5,061 » (48,5 puis 50,0-50,5)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 5,
+   "pos_px": [
+    853,
+    450
+   ],
+   "t_fin": 50.4,
+   "note": "les barres non survolées s'estompent"
+  },
+  {
+   "id": "A19",
+   "t": 50.75,
+   "t_arrivee": 50.75,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "passage sur la barre « Doohickey » (infobulle « Doohickey 3,976 ») puis retour vers le bas des barres à 51,25 (curseur à hauteur de l'axe)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 5,
+   "pos_px": [
+    1047,
+    450
+   ],
+   "note": "détour 50,5-51,75"
+  },
+  {
+   "id": "A20",
+   "t": 52.0,
+   "t_arrivee": 52.0,
+   "t_clic": 52.85,
+   "type": "clic",
+   "cible": "barre « Widget » : curseur main sur la barre, infobulle Widget",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 5,
+   "pos_px": [
+    853,
+    450
+   ],
+   "note": "arrivée 51,9-52,0 ; marque un temps ≈ 0,9 s ; clic ≈ 52,85 (±0,15) ; à 53,0 le filtre « Category » devient « Widget », cartes en chargement (roue) ; 5,061 à 53,75"
+  },
+  {
+   "id": "A21",
+   "t": 53.9,
+   "t_arrivee": 53.9,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur vers le bas gauche (≈ 1000,330 → 1260,400) ; résultat : Category = Widget, Total transactions 5,061 ; barres inchangées (la carte SQL n'est pas liée à Category), carte des États et tableau « Sales per product » filtrés",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 5,
+   "note": "filtre Category en bleu (bord bleu, valeur « Widget », croix)"
+  },
+  {
+   "id": "A22",
+   "t": 56.4,
+   "t_arrivee": 56.4,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "barre « Widget » de nouveau (infobulle Widget / 5,061) 56,75-57,5 ; illustre « when I click on one of the bars »",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 5,
+   "pos_px": [
+    853,
+    450
+   ],
+   "t_fin": 57.5,
+   "note": "pas de clic"
+  },
+  {
+   "id": "A23",
+   "t": 58.0,
+   "t_arrivee": 58.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "curseur flèche qui part vers la carte « Sales per state » (passe à (1500,350) à 59,0 et monte)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 6,
+   "note": "58,0 → 60,5"
+  },
+  {
+   "id": "A24",
+   "t": 61.25,
+   "t_arrivee": 61.25,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "État « California » de la carte « Sales per state » : infobulle « California / 155 »",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 6,
+   "pos_px": [
+    1425,
+    470
+   ],
+   "t_fin": 62.9,
+   "note": "arrivée 61,25 ; infobulle 61,25-62,9"
+  },
+  {
+   "id": "A25",
+   "t": 63.0,
+   "t_arrivee": 63.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "curseur qui sort de la carte (≈ 1100-1330, 295) puis revient ; infobulle absente 63,25-64,0",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 6,
+   "note": "hésitation : retour sur California à 64,25"
+  },
+  {
+   "id": "A26",
+   "t": 64.25,
+   "t_arrivee": 64.25,
+   "t_clic": 64.6,
+   "type": "clic",
+   "cible": "État « California » sur la carte « Sales per state » (infobulle California 155)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 6,
+   "pos_px": [
+    1425,
+    470
+   ],
+   "note": "clic ≈ 64,6 (±0,15) ; à 64,75 le filtre « State » = « CA » et les cartes se rechargent (155 au total) ; carte « Sales by coordinates » zoomée sur la Californie à 65,5"
+  },
+  {
+   "id": "A27",
+   "t": 65.5,
+   "t_arrivee": 65.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "barre « Doohickey » (infobulle « CATEGORY: Doohickey / Number of orders: 132 ») pendant le rechargement",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 6,
+   "pos_px": [
+    1047,
+    450
+   ],
+   "note": "le curseur passe en 65,25-65,75"
+  },
+  {
+   "id": "A28",
+   "t": 66.0,
+   "t_arrivee": 66.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "filtre « State » (valeur CA) : curseur sur le champ, pointe la valeur",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 6,
+   "pos_px": [
+    804,
+    223
+   ],
+   "t_fin": 67.9,
+   "note": "puis le curseur dérive 68-75 s sous les filtres"
+  },
+  {
+   "id": "A29",
+   "t": 68.0,
+   "t_arrivee": 68.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur qui dérive (≈ (1560,827/…) → près du filtre State), la parole présente les « linked filters »",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "note": "pas d'action 68-75 s"
+  },
+  {
+   "id": "A30",
+   "t": 75.3,
+   "t_arrivee": 75.3,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "filtre « State » (valeur CA, bordure bleue)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    804,
+    223
+   ],
+   "t_fin": 77.0,
+   "note": "voix « this state filter » 74,6-76,6"
+  },
+  {
+   "id": "A31",
+   "t": 79.5,
+   "t_arrivee": 79.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "filtre « City » (icône épingle) : curseur main",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1022,
+    223
+   ],
+   "t_fin": 82.5,
+   "note": "voix « and a city filter » 76,6-79,5 ; le curseur arrive sur City vers 79,5-80,0"
+  },
+  {
+   "id": "A32",
+   "t": 83.0,
+   "t_arrivee": 83.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur qui redescend vers le filtre State (≈ 840,260), puis revient sur City 85,5-86,5 (survol)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1050,
+    223
+   ],
+   "note": "83,0-87,0 : va-et-vient entre State et City"
+  },
+  {
+   "id": "A33",
+   "t": 87.5,
+   "t_arrivee": 87.5,
+   "t_clic": 88.15,
+   "type": "survol",
+   "cible": "croix × du filtre « State » (valeur CA)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    885,
+    223
+   ],
+   "note": "arrivée 87,5 ; clic ≈ 88,15 ; à 88,25 State est vidé et les cartes se rechargent (5,061 : Category = Widget reste) ; ici « before I select a state »"
+  },
+  {
+   "id": "A34",
+   "t": 89.0,
+   "t_arrivee": 89.0,
+   "t_clic": 90.5,
+   "type": "survol",
+   "cible": "filtre « City »",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1022,
+    223
+   ],
+   "note": "arrivée ≈ 89,0 ; clic ≈ 90,5 (±0,15) ; fenêtre « Search by City » + bouton « Add filter » (désactivé) à 90,75"
+  },
+  {
+   "id": "A35",
+   "t": 91.2,
+   "t_arrivee": 91.2,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche qui descend dans la fenêtre du filtre City (≈ 1100,160)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "note": "91,2 → 93,0"
+  },
+  {
+   "id": "A36",
+   "t": 93.3,
+   "t_arrivee": 93.3,
+   "t_clic": null,
+   "type": "saisie",
+   "cible": "lettre « a » tapée dans le champ « Search by City » (roue de chargement 93,5-94,0 puis liste à 94,25)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1100,
+    150
+   ],
+   "note": "liste affichée : Abbeville (surligné), Aberdeen, Abilene, Abiquiu, Ackworth, Adams, Adamstown, Addison, Adena ; bouton « Add filter » actif ; liste défilante"
+  },
+  {
+   "id": "A37",
+   "t": 94.5,
+   "t_arrivee": 94.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "survol de la liste (curseur main sur Abbeville → Aberdeen ≈ 95,25-95,75)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1090,
+    200
+   ],
+   "t_fin": 96.0,
+   "note": "aucune sélection"
+  },
+  {
+   "id": "A38",
+   "t": 96.3,
+   "t_arrivee": 96.3,
+   "t_clic": 96.4,
+   "type": "clic",
+   "cible": "clic hors fenêtre / fermeture de la fenêtre du filtre City (disparaît à 96,5), curseur à (1330,285)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1330,
+    285
+   ],
+   "note": "pas de valeur choisie ; le champ City reste vide"
+  },
+  {
+   "id": "A39",
+   "t": 97.0,
+   "t_arrivee": 97.0,
+   "t_clic": 97.25,
+   "type": "survol",
+   "cible": "filtre « State » (vide)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    804,
+    223
+   ],
+   "note": "clic ≈ 97,25 ; liste AK, AL, AR, AZ, CA, CO, CT, DE, FL… (champ « Search the list », bouton Add filter grisé) à 97,5"
+  },
+  {
+   "id": "A40",
+   "t": 98.0,
+   "t_arrivee": 98.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "ligne « CA » de la liste des États (surlignée, curseur flèche puis main)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    775,
+    510
+   ],
+   "t_fin": 99.3,
+   "note": "survol 98,0-99,3 ; pas de sélection (voix « pick California manually »)"
+  },
+  {
+   "id": "A41",
+   "t": 99.5,
+   "t_arrivee": 99.5,
+   "t_clic": 100.2,
+   "type": "clic",
+   "cible": "clic hors de la liste (carte « Sales per state », ≈ 1160,150 sur le fond) : la fenêtre State se ferme à 100,25",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1160,
+    150
+   ],
+   "note": "« or select it on my map »"
+  },
+  {
+   "id": "A42",
+   "t": 100.6,
+   "t_arrivee": 100.6,
+   "t_clic": 101.1,
+   "type": "survol",
+   "cible": "État « California » de la carte (infobulle California 155)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1425,
+    470
+   ],
+   "note": "clic ≈ 101,1 ; State = CA à 101,25 (cartes en chargement, 155) ; Category = Widget conservé"
+  },
+  {
+   "id": "A43",
+   "t": 101.5,
+   "t_arrivee": 101.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "passage sur la barre « Doohickey » (infobulle 132) puis le curseur monte vers les filtres",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1047,
+    450
+   ],
+   "note": "101,5-102,0"
+  },
+  {
+   "id": "A44",
+   "t": 102.25,
+   "t_arrivee": 102.25,
+   "t_clic": 102.5,
+   "type": "survol",
+   "cible": "filtre « City »",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1022,
+    223
+   ],
+   "note": "clic ≈ 102,5 ; fenêtre du filtre City à 102,75 (État = CA : liste limitée)"
+  },
+  {
+   "id": "A45",
+   "t": 102.7,
+   "t_arrivee": 102.7,
+   "t_clic": null,
+   "type": "saisie",
+   "cible": "lettre « a » tapée dans « Search by City » (pastille « a × » à 102,75-103,5, liste en chargement 104,25-104,5)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1100,
+    150
+   ],
+   "note": "résultat à 104,75 : Arbuckle (surligné), Arvin, Atwater — seulement des villes de Californie ; « Add filter » actif"
+  },
+  {
+   "id": "A46",
+   "t": 105.25,
+   "t_arrivee": 105.25,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "ligne « Arvin » de la liste (survol)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1090,
+    215
+   ],
+   "t_fin": 106.2,
+   "note": "aucun clic"
+  },
+  {
+   "id": "A47",
+   "t": 106.3,
+   "t_arrivee": 106.3,
+   "t_clic": 108.1,
+   "type": "clic",
+   "cible": "clic en dehors de la fenêtre (curseur parti vers ≈ (1130,330)) : la fenêtre se ferme à 108,25",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 7,
+   "pos_px": [
+    1130,
+    330
+   ],
+   "note": "la fermeture arrive ≈ 108,2 ; aucune ville ajoutée"
+  },
+  {
+   "id": "A48",
+   "t": 110.7,
+   "t_arrivee": 110.7,
+   "t_clic": null,
+   "type": "defilement",
+   "cible": "molette vers le bas : la page défile de ≈ 258 px (en-tête et filtres sortent du cadre) ; mouvement 110,75 → 114,5 avec amorti",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 8,
+   "note": "curseur flèche à ≈ (1070,640) pendant le défilement ; position conservée jusqu'à 145 s : titre « Average quantity per month » à y≈480, rangée 1 en haut du cadre (y 16-375), « Sales per source » / « Top Customers » dépassent à peine en bas"
+  },
+  {
+   "id": "A49",
+   "t": 117.5,
+   "t_arrivee": 117.5,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "survol du tableau « Sales per product » : les lignes passent en bleu sous le curseur (Details for Heavy-Duty Copper Watch… ), va-et-vient 118 → 143",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 8,
+   "pos_px": [
+    850,
+    590
+   ],
+   "t_fin": 144.0,
+   "note": "aucun clic ; trajet vertical dans la colonne « Product → Title » ; sert de décor à la phrase 8 et au début de 9"
+  },
+  {
+   "id": "A50",
+   "t": 144.6,
+   "t_arrivee": 144.6,
+   "t_clic": 146.4,
+   "type": "survol",
+   "cible": "ligne « Details for Intelligent Iron Shirt » du tableau « Sales per product » (texte bleu souligné, curseur main)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 9,
+   "pos_px": [
+    850,
+    708
+   ],
+   "note": "arrivée 144,6 ; marque un temps ≈ 1,8 s ; clic ≈ 146,4 (bulle « Waiting for localhost… » en bas à gauche dès 146,5) ; page blanche + navbar « Loading… » à 148,0"
+  },
+  {
+   "id": "A51",
+   "t": 150.0,
+   "t_arrivee": 150.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Individual Product Metrics chargé (≈ 150,0) : filtres Product « Intelligent Iron Shirt » et State « CA » remplis, curseur main près de « Intelligent Iron Shirt » (≈ 220,230) à 150,5 ; reste sur les filtres 150 → 172",
+   "ecran": "Individual Product Metrics",
+   "phrase": 9,
+   "pos_px": [
+    150,
+    225
+   ],
+   "note": "curseur main sur le filtre Product (≈ 150,5-151) puis State, il se déplace sans cliquer ; ≈ 156-160 : va vers (30,830) puis (110,200) ; 166-172 : revient près des filtres ; voix « automatically passed over the ID… and the value of the state filter » 156-169"
+  },
+  {
+   "id": "A52",
+   "t": 170.8,
+   "t_arrivee": 170.8,
+   "t_clic": 174.6,
+   "type": "survol",
+   "cible": "lien « < Back to the Orders Overview » (texte bleu, souligné ; bulle d'état « localhost:3000/dashboard/1 » en bas à gauche dès 172,0)",
+   "ecran": "Individual Product Metrics",
+   "phrase": 10,
+   "pos_px": [
+    192,
+    303
+   ],
+   "note": "arrivée 170,9-171,5 ; marque un temps ≈ 3 s ; clic ≈ 174,6 (« Waiting for localhost… » 174,75) ; écran vide + « Loading… » à 176,0"
+  },
+  {
+   "id": "A53",
+   "t": 178.0,
+   "t_arrivee": 178.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Orders Overview rechargé sans filtres (18,760) : cartes en chargement 177-178,5",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 10,
+   "note": "le curseur se pose en bas à gauche de la carte barres (≈ 1100,350)"
+  },
+  {
+   "id": "A54",
+   "t": 178.5,
+   "t_arrivee": 178.5,
+   "t_clic": null,
+   "type": "defilement",
+   "cible": "défilement rapide vers le bas jusqu'aux cartes « Sales per source », « Top Customers » puis « Reviews » : position finale ≈ 181,0 (tableau Reviews visible en bas du cadre) ; ralentit 180-181",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 10,
+   "note": "le curseur est sur le graphique « Sales per source » : infobulle « User → Source : Google » à 180,0 puis « User → Source : Number of orders » à 181,0"
+  },
+  {
+   "id": "A55",
+   "t": 181.0,
+   "t_arrivee": 181.0,
+   "t_clic": null,
+   "type": "survol",
+   "cible": "zone en aire « Sales per source » (rouge, Number of orders) : infobulle",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 10,
+   "pos_px": [
+    470,
+    500
+   ],
+   "t_fin": 182.5,
+   "note": "aucun clic"
+  },
+  {
+   "id": "A56",
+   "t": 182.5,
+   "t_arrivee": 182.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur qui descend lentement vers la colonne ID du tableau Reviews ; défilement stoppé ; pause 183-195",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 10,
+   "note": "curseur ≈ (20,500-1000 y) 184-188 puis en haut à gauche du tableau ≈ (30,640) à 188,0"
+  },
+  {
+   "id": "A57",
+   "t": 196.0,
+   "t_arrivee": 196.0,
+   "t_clic": 198.3,
+   "type": "survol",
+   "cible": "première cellule « Info about #487 » de la colonne ID du tableau « Reviews » (pastille bleue, curseur main)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 11,
+   "pos_px": [
+    124,
+    365
+   ],
+   "note": "arrivée 196,0 (curseur en main dès 195,0 près de (30,590)) ; marque un temps ≈ 2,3 s ; bulle d'état « Waiting for numbermatics.com… » 197,6-199,5 ; blanc à 198,5 ; numbermatics.com visible 199,25"
+  },
+  {
+   "id": "A58",
+   "t": 199.25,
+   "t_arrivee": 199.25,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "site externe Numbermatics (titre « 487 », cercle rouge/noir « PRIME ») ; curseur flèche immobile à gauche (≈ 135,380)",
+   "ecran": null,
+   "phrase": 12,
+   "pos_px": [
+    135,
+    380
+   ],
+   "note": "site visible 199,25 → 204,4 ; fondu d'apparition du cercle PRIME (199,25-199,75 : cercle rose pâle puis rouge) ; aucune action"
+  },
+  {
+   "id": "A59",
+   "t": 204.4,
+   "t_arrivee": 204.4,
+   "t_clic": null,
+   "type": "retour",
+   "cible": "retour arrière du navigateur (raccourci clavier ou bouton précédent) : le tableau de bord réapparaît à 204,5 dans la même position de défilement (Reviews), sans rechargement visible",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 13,
+   "note": "aucun clic visible ; bulle « Reviews » info en bas à gauche à 205,0"
+  },
+  {
+   "id": "A60",
+   "t": 205.5,
+   "t_arrivee": 205.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "curseur flèche dans le tableau Reviews, 205,5 → 207,0",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 13,
+   "pos_px": [
+    1100,
+    560
+   ],
+   "note": "un cercle (clic ?) discret à (1180,590) à 206,25"
+  },
+  {
+   "id": "A61",
+   "t": 206.9,
+   "t_arrivee": 206.9,
+   "t_clic": null,
+   "type": "defilement",
+   "cible": "défilement vers le haut, vitesse croissante : retour en haut de page à 209,6",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 13,
+   "note": "cartes Top Customers / Sales per source (207,25), table Sales per product (208,5), cartes du haut (209,5)"
+  },
+  {
+   "id": "A62",
+   "t": 209.6,
+   "t_arrivee": 209.6,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Orders Overview en haut de page, non filtré (18,760) ; curseur en haut près du bouton « Ask a question » (1417,0) jusqu'à la fin (214,9)",
+   "ecran": "Orders Overview (lecture)",
+   "phrase": 13,
+   "pos_px": [
+    1417,
+    5
+   ],
+   "note": "dernière image identique à la première : même cadrage"
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "format": "1868x1080, 59,94 i/s, vp9 ; audio aac mono ; 214,93 s ; plein cadre : navigateur sans barre d'adresse ni onglets, sans fenêtre flottante, sans fond, sans face cam",
+ "fps": 59.94,
+ "taille_video": [
+  1868,
+  1080
+ ],
+ "fenetre_ref_doc": "MESURÉE à l'œil (pas par detecter_zooms, qui donnait [0,0,1868,950] faux) : plein cadre, aucun fond ni coins arrondis ni ombre. Barre Metabase bleue (#4A90E2 env.) de y=0 à 72 px ; ligne de séparation de l'en-tête y≈181 ; mode édition : bandeau « You're editing this dashboard. » y 72-125, titre à y=166 ; filtres y 201-245 (puces de 200×44 px, pas de 218 px, la 1re à x=48) ; grille : cartes de x=46 à 1823 (marges ≈ 46 px), 18 colonnes ≈ 98,8 px ; rangée 1 y 274-633 (h 360), rangée 2 y 715-1295 (h ≈ 580). Panneau latéral d'édition : x ≥ 1443 (≈ 425 px), titre y=250, options y 336/405/474, Cancel (1521,1049), Done (1796,1049). Échelle : barre bleue 72 px ; à confirmer en --debug contre la barre de Metabase 0.65 pour fixer viewport/dpr (hypothèse : viewport ≈ 1556×900 à dpr 1,2 ou 1868×1080 à dpr 1).",
+ "zooms_verification": "AUCUN zoom caméra. Vérifié sur paires d'images : barre bleue haute de 72 px, puces de filtre 200×44 px et largeur de grille (46-1823) identiques à 0-1 s, 20 s, 60 s, 126 s, 160 s, 214 s ; le défilement de la page (110,7-114,5 ; 178,5-181 ; 206,9-209,6) est un défilement natif, pas un zoom. detecter_zooms.py : 0 zoom (cohérent). Pas de panoramique.",
+ "coupes": [],
+ "transitions": [
+  {
+   "t": 148.0,
+   "type": "chargement_page",
+   "note": "navigation vers Individual Product Metrics : image blanche + barre bleue + roue « Loading… » 147,9-149,9 ; coupe franche, pas de fondu"
+  },
+  {
+   "t": 176.0,
+   "type": "chargement_page",
+   "note": "retour sur Orders Overview : « Loading… » 175,6-177,0 puis cartes en chargement jusqu'à 178,5"
+  },
+  {
+   "t": 198.5,
+   "type": "chargement_page_externe",
+   "note": "écran blanc 198,5-199,0 puis numbermatics.com (violet foncé #2A1AA8 env. en en-tête)"
+  },
+  {
+   "t": 204.4,
+   "type": "retour_navigateur",
+   "note": "retour direct au tableau de bord, même défilement"
+  }
+ ],
+ "habillage": [
+  {
+   "id": "face_cam",
+   "type": "aucune",
+   "doc": "pas de face cam, pas de bulle"
+  },
+  {
+   "id": "cartes_titre_fin",
+   "type": "aucune",
+   "doc": "la vidéo démarre directement sur le tableau de bord à 0,0 s (voix dès ≈ 0,0 selon Whisper ; à vérifier : premier mot « Version » vers 0,0-0,3) ; elle finit sur le tableau de bord en haut de page jusqu'à 214,9 s, sans carte de fin ni fondu"
+  },
+  {
+   "id": "motion_design",
+   "type": "aucun",
+   "doc": "AUCUN texte animé, flèche, encadré, schéma, sous-titre ou incrustation ajoutés au montage. Tout ce qui est coloré est l'interface Metabase (bouton bleu sélectionné, survols, infobulles) ou le site externe numbermatics.com"
+  },
+  {
+   "id": "curseur",
+   "type": "curseur_natif",
+   "doc": "curseur macOS : flèche noire à liseré blanc, main à index levé sur les éléments cliquables (liens, barres, États, lignes du tableau), croix « + » sur une carte en mode édition. Pas de halo ni de pastille de clic ajoutés. Quelques cercles fins autour du curseur à 12,75 / 52,5 / 90,5 / 97,25 / 102,5 / 197 sont des effets de pression ou du flou de mouvement (à confirmer sur une image à 10 i/s)"
+  },
+  {
+   "id": "barre_etat_navigateur",
+   "type": "bulle_chrome",
+   "doc": "bulle d'état grise de Chrome en bas à gauche pendant les navigations : « Waiting for localhost… » (146,5-148 ; 174,75-176 ; 52,4) , « localhost:3000/dashboard/1 » en survol du lien « Back to the Orders Overview » (172,0-174,6), « Waiting for numbermatics.com… » (197,6-199,5) ; à reproduire ou ignorer (voir RAPPORT)"
+  }
+ ],
+ "dashboards": {
+  "Orders Overview": {
+   "collection": "Our analytics (fil d'Ariane sous le titre, icône pile)",
+   "url_vue": "localhost:3000/dashboard/1",
+   "icones_entete": "crayon, horloge (info), plein écran, « … »",
+   "filtres_ordre": [
+    {
+     "nom": "Order Date",
+     "type": "date (icône calendrier, chevron)",
+     "cartes_liees": "toutes sauf SQL probablement"
+    },
+    {
+     "nom": "Category",
+     "type": "texte (icône étiquette) — Product.Category",
+     "valeur_demo": "Widget (cliquée sur la barre à 52,85)"
+    },
+    {
+     "nom": "User Source",
+     "type": "texte (icône étiquette) — People.Source",
+     "valeur_demo": null
+    },
+    {
+     "nom": "State",
+     "type": "emplacement (icône épingle) — People.State",
+     "valeur_demo": "CA (cliqué sur la carte à 64,6 ; vidé à 88,15 ; recliqué sur la carte à 101,1)",
+     "liens": "filtre lié à City (liste des villes limitée à l'État choisi)"
+    },
+    {
+     "nom": "City",
+     "type": "emplacement (icône épingle) — People.City, « Search by City », recherche « commence par »",
+     "valeur_demo": null
+    },
+    {
+     "nom": "User Source (2e)",
+     "type": "texte (icône étiquette)",
+     "valeur_demo": null,
+     "note": "deux filtres de même libellé « User Source » ; le 2e est peut-être le filtre de la carte SQL"
+    }
+   ],
+   "grille_18_colonnes": "colonne ≈ 98,8 px ; cartes de x=46 à 1823",
+   "cartes": [
+    {
+     "titre": "Total transactions",
+     "type": "nombre (scalar) : 18,760 sans filtre ; 5,061 avec Category=Widget ; 155 avec Widget + CA",
+     "grille": "7 col × ~6 rangées, rangée 1, gauche (x 46-733, y 274-633)",
+     "clic_edition": "Open the action menu (« On click · Open the action menu »)"
+    },
+    {
+     "titre": "Sales for each product category (SQL)",
+     "type": "barres verticales cyan clair (#98DCEC env.) ; axe y 0-5 000 par 500 ; axe x « CATEGORY » : Widget, Gadget, Gizmo, Doohickey (ordre décroissant) ; infobulle « CATEGORY : X / Number of orders : n »",
+     "valeurs": "sans filtre Widget 5,061 ; Gadget ≈ 4 939 ; Gizmo ≈ 4 784 ; Doohickey 3,976 ; avec State=CA : axe 0-160 ; ordre Gizmo, Gadget, Widget, Doohickey ; Doohickey 132",
+     "grille": "4 col, rangée 1 milieu (x 740-1130)",
+     "requete": "question SQL native (titre « (SQL) ») liée au filtre State (variable de champ), pas à Category",
+     "clic_edition": "Filter this dashboard (cross-filter) → filtre Category ← colonne CATEGORY ; titre tronqué « Sales for each p… » en édition"
+    },
+    {
+     "titre": "Sales per state",
+     "type": "carte des États-Unis (carte régionale) bleus ; légende 5 classes : 21 - 206, 244 - 423, 449 - 635, 706 - 872, 1,342 + ; filtré Widget : 2 - 41, 55 - 90, 100 - 136, 152 - 229, 380 + ; Texas = classe la plus foncée ; infobulle « California / 155 »",
+     "grille": "7 col, rangée 1 droite (x 1137-1823)",
+     "clic_edition": "« On click · Filter this dashboard » (bleu plein) ; panneau : Update a dashboard filter → « User → State column » → filtre « State »"
+    },
+    {
+     "titre": "Average quantity per month",
+     "type": "courbe jaune (#F2C94C env.) avec marqueurs ronds ; axe x « Created At » : January, 2017 … January, 2020 ; axe y « Average quantity » 0-7",
+     "grille": "7 col, rangée 2 gauche (x 46-733, y 715-1295 ≈ 580 px haut)",
+     "clic_edition": "Open the action menu"
+    },
+    {
+     "titre": "Sales per product",
+     "type": "tableau : colonnes « Product → Title » (texte « Details for <titre> », lien) et « Count » ; pagination « Rows 1-14 of 199 » (49 avec State=CA + Widget) ; tri décroissant sur Count",
+     "lignes_sans_filtre": [
+      "Details for Incredible Aluminum Knife 174",
+      "Details for Aerodynamic Copper Knife 120",
+      "Details for Heavy-Duty Silk Chair 119",
+      "Details for Enormous Wool Car 118",
+      "Details for Mediocre Wool Toucan 117",
+      "Details for Small Cotton Chair 117",
+      "Details for Mediocre Leather Computer 114",
+      "Details for Mediocre Wooden Table 114",
+      "Details for Rustic Linen Keyboard 111",
+      "Details for Lightweight Wool Plate 110",
+      "Details for Awesome Wool Bench 109",
+      "Details for Intelligent Iron Shirt 109",
+      "Details for Practical Bronze Computer 109",
+      "Details for Sleek Leather Toucan 109"
+     ],
+     "lignes_avec_CA_et_Widget": [
+      "Gorgeous Marble Computer 7",
+      "Lightweight Wool Computer 7",
+      "Practical Wool Hat 7",
+      "Ergonomic Leather Pants 6",
+      "Heavy-Duty Copper Watch 6",
+      "Intelligent Iron Shirt 6",
+      "Practical Copper Car 6",
+      "Awesome Bronze Plate 5",
+      "Gorgeous Linen Bottle 5",
+      "Practical Aluminum Coat 5",
+      "Practical Bronze Computer 5",
+      "Sleek Leather Toucan 5",
+      "Sleek Steel Table 5",
+      "Awesome Steel Toucan 4"
+     ],
+     "grille": "4 col, rangée 2 milieu (x 740-1130)",
+     "clic_edition": "« 1 column has custom behavior » : la colonne Product → Title → Go to a custom destination → tableau de bord « Individual Product Metrics », paramètres Product ← ID du produit, State ← filtre State du tableau de bord ; au survol le texte devient bleu souligné (main)"
+    },
+    {
+     "titre": "Sales by coordinates",
+     "type": "carte à grille (Grid map) sur fond de carte routière (OpenStreetMap) : carrés verts (peu) à rouges (beaucoup) ; sans filtre elle est centrée sur l'Alaska/Canada au début (1 s) puis sur l'ensemble des États-Unis (carrés verts) en fin de vidéo ; avec State=CA zoom sur la Californie, carrés rouges autour de Sacramento/Oakland/San Jose/Fresno",
+     "grille": "7 col, rangée 2 droite (x 1137-1823)",
+     "clic_edition": "Open the action menu"
+    },
+    {
+     "titre": "Sales per source",
+     "type": "aires empilées (Created At, axe x Nov 2019 → Apr 2020 par mois, axe y « Count » 0-140+) ; légende « Number of orders · Facebook · Google · Organic · Twitter » (rouge, cyan, vert, jaune, orange) ; infobulle « User → Source : Number of orders »",
+     "grille": "11 col, rangée 3 gauche (x 46-1130 ; vue en F_181 / F_190)"
+    },
+    {
+     "titre": "Top Customers",
+     "type": "tableau 3 colonnes : User ID (pastille bleue), User → Name, Sum of Subtotal",
+     "lignes": [
+      "2372 Keith Bradtke 3,613.54",
+      "918 Margret Johnston 3,397.34",
+      "1593 Marquis Roob 3,299.46",
+      "1317 Everett Effertz 3,225.11",
+      "1352 Gaston McCullough 3,157.88",
+      "2052 Henriette Gibson 3,086.78",
+      "65 Arne O'Hara 2,987.14",
+      "2138 Priscilla Moore 2,954.3",
+      "613 Kaden Lakin 2,804.61",
+      "1066 Norwood Gutmann 2,791.5"
+     ],
+     "grille": "7 col, rangée 3 droite (x 1137-1823)"
+    },
+    {
+     "titre": "Reviews",
+     "type": "tableau pleine largeur (18 col) : ID (pastille bleue, texte « Info about #<ID> »), Product ID (pastille), Reviewer, Rating, Body (lorem ipsum latin, tronqué) ; pagination « Rows 1-14 of 1112 » ; barre de défilement horizontale",
+     "lignes": [
+      [
+       "487",
+       80,
+       "emely",
+       5
+      ],
+      [
+       "745",
+       132,
+       "darien-upton",
+       3
+      ],
+      [
+       "389",
+       66,
+       "isaias-mccullough",
+       4
+      ],
+      [
+       "836",
+       149,
+       "daron.thiel",
+       4
+      ],
+      [
+       "521",
+       87,
+       "arnulfo-wunsch",
+       5
+      ],
+      [
+       "211",
+       40,
+       "giovanna.schiller",
+       5
+      ],
+      [
+       "639",
+       112,
+       "gilbert-cummerata",
+       4
+      ],
+      [
+       "356",
+       63,
+       "veda",
+       4
+      ],
+      [
+       "414",
+       69,
+       "janet-hagenes",
+       5
+      ],
+      [
+       "482",
+       80,
+       "ward-cole",
+       4
+      ],
+      [
+       "841",
+       149,
+       "alysa",
+       5
+      ],
+      [
+       "370",
+       64,
+       "delaney-turcotte",
+       4
+      ],
+      [
+       "58",
+       12,
+       "loren",
+       5
+      ],
+      [
+       "831",
+       148,
+       "isaiah.schimmel",
+       4
+      ]
+     ],
+     "clic": "colonne ID → destination personnalisée URL externe https://numbermatics.com/n/487/ (URL exacte NON visible, déduite du site et de la bulle « Waiting for numbermatics.com… » ; « Info about #{{ID}} » = texte du lien)"
+    },
+    {
+     "titre": "(carte inconnue sous Reviews)",
+     "type": "une carte est visible en bas à gauche sous Reviews à 190 s (≈ 4 col, x 46-436), jamais montrée en entier ; à ne pas reconstruire (ou laisser vide)"
+    }
+   ],
+   "mode_edition_cartes": "à 20 s : chaque carte du haut/bas devient un pavé blanc avec libellé « On click <comportement> » ; Sales per state en bleu plein (sélectionnée) ; titres des cartes en haut à gauche ; filtres avec poignée ⋮⋮ et roue crantée ; boutons + , Aa, filtre en haut à droite"
+  },
+  "Individual Product Metrics": {
+   "collection": "Our analytics",
+   "url": "localhost:3000/dashboard/2 (probable)",
+   "filtres": [
+    {
+     "nom": "Product",
+     "valeur": "Intelligent Iron Shirt (ID du produit affiché par son nom ; passée par le clic du tableau)"
+    },
+    {
+     "nom": "State",
+     "valeur": "CA (passée depuis Orders Overview)"
+    }
+   ],
+   "cartes": [
+    {
+     "type": "carte de texte (Markdown), pleine largeur, 1 ligne : « < Back to the Orders Overview » (lien bleu → dashboard/1)",
+     "position": "juste sous les filtres (y ≈ 303), sans cadre"
+    },
+    {
+     "type": "carte de texte pleine largeur (18 col, ≈ 210 px haut) : « Details for Intelligent Iron Shirt » (titre gras ≈ 38 px centré)"
+    },
+    {
+     "titre": "YoY Orders",
+     "type": "nombre 3 ; sous-texte vert « ↑ 200% • was 1 last year »",
+     "grille": "4 col"
+    },
+    {
+     "titre": "# Orders",
+     "type": "nombre 6",
+     "grille": "5 col"
+    },
+    {
+     "titre": "Revenue",
+     "type": "nombre 634.93",
+     "grille": "5 col"
+    },
+    {
+     "titre": "Total Quantity",
+     "type": "nombre 28",
+     "grille": "4 col"
+    },
+    {
+     "titre": "Orders per Week",
+     "type": "courbe bleue plate à 1 (axe y 1, 0.9, 0.8, 0.7…) avec marqueurs aux semaines (≈ 6 points), pleine largeur ; reste hors cadre (jamais montré en entier)"
+    }
+   ]
+  }
+ },
+ "site_externe": {
+  "nom": "Numbermatics — The Number Explorer",
+  "domaine": "numbermatics.com (visible dans la bulle d'état : « Waiting for numbermatics.com… » ; pas de barre d'adresse)",
+  "url_probable": "https://numbermatics.com/n/487/",
+  "acces": "clic sur « Info about #487 » (1re ligne, colonne ID du tableau « Reviews ») à 198,3 ; la même fenêtre/onglet change de page, retour arrière à 204,4",
+  "affiche": "en-tête violet foncé avec logo « NUMBERMATICS The Number Explorer » (boules rouges/bleues), liens « 42 · Random · Contact », champ « Enter a number » + loupe, boutons − et + ; titre « 487 », phrase « 487 is a prime number. Like all primes greater than two, it is odd and has no factors apart from itself and one. », grand cercle noir à bord rouge « PRIME », légende italique « What does the number 487 look like? As a prime, it is not composed of any other numbers and has no internal structure. », « 487 is a prime number. Like all primes (except two), it is an odd number. », bandeau violet « Prime factorization of 487: » ; le site est en anglais : à reproduire à l'identique (non traduisible)"
+ },
+ "valeurs_filtres_resume": [
+  {
+   "t": 53.0,
+   "Category": "Widget"
+  },
+  {
+   "t": 64.75,
+   "Category": "Widget",
+   "State": "CA"
+  },
+  {
+   "t": 88.25,
+   "Category": "Widget",
+   "State": null
+  },
+  {
+   "t": 101.25,
+   "Category": "Widget",
+   "State": "CA"
+  },
+  {
+   "t": 148.0,
+   "navigation": "Individual Product Metrics (Product=Intelligent Iron Shirt, State=CA)"
+  },
+  {
+   "t": 178.0,
+   "Category": null,
+   "State": null,
+   "note": "retour sans filtre : le lien du dashboard 2 ne repasse aucun filtre"
+  }
+ ],
+ "etat_initial": "Orders Overview en lecture, défilement en haut, aucun filtre rempli, curseur flèche posé en (1067,682) ; Total transactions 18,760",
+ "preparer_donnees": [
+  "Base d'exemple : Orders (18 760), Products (200), People, Reviews (1 112)",
+  "Questions : Total transactions ; Sales for each product category (SQL) [SQL natif avec variable State]; Sales per state ; Average quantity per month ; Sales per product ; Sales by coordinates ; Sales per source ; Top Customers ; Reviews",
+  "Tableaux de bord : Orders Overview (collection Our analytics) et Individual Product Metrics, avec les 6 filtres et 2 filtres décrits ; click behaviors à régler (3 : cross-filter barres, cross-filter carte États, colonne tableau → dashboard, colonne ID → URL numbermatics) ; filtre City lié à State"
+ ]
+}

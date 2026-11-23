@@ -1,0 +1,225 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne (≤ 2 lignes de 42 caractères). Même texte que script_fr.json (libellés de l'écran FR entre « »), découpé en plusieurs sous-titres pour les répliques longues ; fin = fin de la phrase anglaise + 0,5 s, bornée par la réplique suivante. Les deux libellés trop longs pour une ligne de 42 caractères (« Aller vers une destination personnalisée », « Mettre à jour un filtre de tableau de bord ») sont écrits sans guillemets dans les sous-titres (une coupure de ligne entre « » ferait échouer glossaire.py verifier).",
+ "sous_titres": [
+  [
+   0.0,
+   3.32,
+   "Metabase vous donne des outils pour rendre"
+  ],
+  [
+   3.32,
+   6.88,
+   "vos tableaux de bord\\Nencore plus interactifs."
+  ],
+  [
+   7.82,
+   13.25,
+   "En modifiant le tableau de bord,\\Nchaque graphique a une option :"
+  ],
+  [
+   13.4,
+   19.14,
+   "« Comportement au clic » : vous choisissez\\Nce qui se passe quand on clique dessus."
+  ],
+  [
+   19.88,
+   23.45,
+   "Il peut ouvrir le menu\\Nd'exploration détaillée,"
+  ],
+  [
+   23.6,
+   28.46,
+   "Aller vers une destination\\Npersonnalisée : tableau de bord, URL…"
+  ],
+  [
+   28.8,
+   33.64,
+   "ou Mettre à jour un filtre de\\Ntableau de bord, en filtrage croisé."
+  ],
+  [
+   34.08,
+   38.85,
+   "Et ces options au clic fonctionnent\\Naussi pour les cartes SQL."
+  ],
+  [
+   39.0,
+   44.02,
+   "Elles n'ont pas d'exploration\\Ndétaillée par défaut,"
+  ],
+  [
+   44.02,
+   47.57,
+   "mais vous pouvez leur en donner une."
+  ],
+  [
+   47.72,
+   51.95,
+   "Ce diagramme en barres SQL\\Nfiltre le tableau de bord."
+  ],
+  [
+   52.1,
+   58.1,
+   "Quand je clique sur une barre, la valeur\\Ndu filtre « Catégorie » devient Widget."
+  ],
+  [
+   58.6,
+   64.29,
+   "Cette carte, configurée de même,\\Nmet à jour le filtre « État »."
+  ],
+  [
+   64.44,
+   68.67,
+   "Je clique sur la Californie :\\Nle filtre passe à CA."
+  ],
+  [
+   68.82,
+   74.41,
+   "Autre possibilité des filtres de\\Ntableau de bord : les filtres liés."
+  ],
+  [
+   74.56,
+   78.83,
+   "J'ai ici un filtre « État »\\Net un filtre « Ville »."
+  ],
+  [
+   78.98,
+   84.97,
+   "L'idéal serait que « Ville » ne\\Npropose que les villes de Californie."
+  ],
+  [
+   85.12,
+   91.49,
+   "C'est exactement ce que j'ai configuré.\\NVoyez : sans État choisi,"
+  ],
+  [
+   91.64,
+   97.29,
+   "si je cherche une ville, toutes\\Ncelles des États-Unis s'affichent."
+  ],
+  [
+   97.44,
+   101.49,
+   "Mais si je choisis la Californie,\\Nici ou sur la carte,"
+  ],
+  [
+   101.64,
+   108.52,
+   "et que je tape la même lettre, seules\\Nles villes de Californie apparaissent."
+  ],
+  [
+   110.26,
+   114.43,
+   "Un tableau peut aussi aller\\Nvers une autre destination,"
+  ],
+  [
+   114.43,
+   117.91,
+   "ou avoir un comportement\\Nau clic personnalisé."
+  ],
+  [
+   118.06,
+   122.55,
+   "Ici, ce tableau « Ventes par produit »\\Nliste nos produits."
+  ],
+  [
+   122.7,
+   127.23,
+   "Je l'ai réglé pour qu'un\\Nclic sur un produit"
+  ],
+  [
+   127.23,
+   130.94,
+   "ouvre un tout autre tableau de bord,"
+  ],
+  [
+   130.94,
+   133.93,
+   "avec le détail de ce produit."
+  ],
+  [
+   134.08,
+   137.32,
+   "Pratique, par exemple, pour passer"
+  ],
+  [
+   137.32,
+   142.65,
+   "d'une liste d'utilisateurs à\\Nla vue détaillée de chacun."
+  ],
+  [
+   142.8,
+   148.11,
+   "Voyons les détails de\\Nl'Intelligent Iron Shirt."
+  ],
+  [
+   148.26,
+   153.69,
+   "Me voici sur le tableau de bord\\N« Indicateurs par produit »."
+  ],
+  [
+   153.84,
+   157.78,
+   "Le nom du produit a été\\Ntransmis automatiquement"
+  ],
+  [
+   157.78,
+   161.39,
+   "au filtre « Produit »\\Nde ce tableau de bord,"
+  ],
+  [
+   161.54,
+   165.23,
+   "ainsi que la valeur du filtre « État »,"
+  ],
+  [
+   165.38,
+   172.3,
+   "car j'ai demandé au lien du tableau\\Nde transmettre aussi cette valeur."
+  ],
+  [
+   172.9,
+   176.57,
+   "Combinés, ces réglages\\Nsont très puissants."
+  ],
+  [
+   176.72,
+   181.97,
+   "Enfin, en bas, un graphique\\Nou une colonne de tableau"
+  ],
+  [
+   181.97,
+   185.94,
+   "peut mener vers une destination externe."
+  ],
+  [
+   186.26,
+   189.9,
+   "Ici, la colonne « ID » des « Avis »"
+  ],
+  [
+   189.9,
+   195.09,
+   "renvoie vers un site\\Nconsacré aux nombres entiers."
+  ],
+  [
+   195.24,
+   199.48,
+   "Le nombre 487 m'intrigue : allons voir."
+  ],
+  [
+   199.64,
+   204.18,
+   "On arrive sur le site externe…\\NTiens, 487 est premier !"
+  ],
+  [
+   205.24,
+   210.02,
+   "Voilà un aperçu de l'interactivité\\Ndes tableaux de bord."
+  ],
+  [
+   210.02,
+   213.94,
+   "Nous avons hâte de voir\\Nce que vous en ferez !"
+  ]
+ ]
+}
