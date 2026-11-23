@@ -32,6 +32,7 @@ def api(m, p, b=None):
 
 def modele():
     api('PUT', '/setting/llm-metabot-provider', {"value": MODELE})
+    api('PUT', '/setting/llm-mini-model', {"value": MODELE})   # tâches de fond (sinon claude-sonnet-4-6 par défaut)
     props = api('GET', '/session/properties')
     if not props.get('llm-metabot-configured?'):
         raise SystemExit('Aucun fournisseur d\'IA connecté : poser la clé Anthropic (variable de shell) avant la prise.')
