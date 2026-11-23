@@ -1,0 +1,265 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne. Même contenu que script_fr.json, découpé en ≤ 2 lignes de ≤ 42 caractères ; durées estimées à ≈ 12,5 car/s à partir de l'instant t de chaque réplique.",
+ "sous_titres": [
+  [
+   0.88,
+   4.28,
+   "Un bond pareil sur votre tableau de bord…"
+  ],
+  [
+   4.28,
+   5.94,
+   "Que s'est-il passé ?"
+  ],
+  [
+   6.06,
+   9.25,
+   "On creuse : quelle catégorie ? Quel État ?"
+  ],
+  [
+   9.25,
+   11.84,
+   "Une question de prix ? Que faire ?"
+  ],
+  [
+   11.96,
+   16.3,
+   "Et on passe d'un graphique\\Nà l'autre pour comprendre."
+  ],
+  [
+   16.42,
+   19.36,
+   "Bien sûr, on peut interroger une IA…"
+  ],
+  [
+   19.36,
+   21.98,
+   "mais on obtient un mur de texte,"
+  ],
+  [
+   21.98,
+   24.92,
+   "pas vraiment présentable en réunion."
+  ],
+  [
+   25.04,
+   29.1,
+   "Place au mode Recherche :\\Nplutôt que de tout fouiller,"
+  ],
+  [
+   29.1,
+   33.54,
+   "l'IA explore vos données selon\\Nles dimensions qui comptent."
+  ],
+  [
+   33.66,
+   34.46,
+   "Voyons ça."
+  ],
+  [
+   34.58,
+   38.01,
+   "Je clique sur « Nouveau »,\\N« Exploration IA »,"
+  ],
+  [
+   38.01,
+   41.3,
+   "puis « Recherche »,\\Net je colle ma question."
+  ],
+  [
+   41.74,
+   44.4,
+   "Pourquoi ce bond en janvier 2027 ?"
+  ],
+  [
+   44.52,
+   46.44,
+   "Puis « Créer le plan »."
+  ],
+  [
+   46.74,
+   51.46,
+   "L'IA parcourt les métriques que\\Nnous avons déjà définies,"
+  ],
+  [
+   51.46,
+   55.8,
+   "garde les plus utiles et prépare\\Nun « Plan de recherche »."
+  ],
+  [
+   55.92,
+   58.0,
+   "On la voit réfléchir."
+  ],
+  [
+   58.32,
+   63.44,
+   "Une fois fini, je peux relire le plan\\Navant de lancer la recherche."
+  ],
+  [
+   63.56,
+   68.84,
+   "Elle a aussi repéré nos\\N« Événements commerciaux » de la période."
+  ],
+  [
+   69.96,
+   74.15,
+   "Puis les métriques qui comptent :\\N« Chiffre d'affaires »,"
+  ],
+  [
+   74.15,
+   77.38,
+   "« Nombre de commandes »\\Net « Panier moyen »."
+  ],
+  [
+   77.5,
+   80.71,
+   "Pour chaque métrique, j'ouvre sa carte,"
+  ],
+  [
+   80.71,
+   82.93,
+   "ici « Chiffre d'affaires »,"
+  ],
+  [
+   82.93,
+   86.22,
+   "et je choisis les dimensions à explorer."
+  ],
+  [
+   87.14,
+   91.55,
+   "J'en coche une de plus,\\Nidem pour les autres si besoin,"
+  ],
+  [
+   91.55,
+   94.04,
+   "puis « Démarrer la recherche »."
+  ],
+  [
+   94.16,
+   95.74,
+   "Voici les résultats."
+  ],
+  [
+   95.86,
+   101.64,
+   "Chacune de nos trois métriques devient\\Nune série de graphiques à explorer."
+  ],
+  [
+   101.76,
+   104.5,
+   "À gauche, un groupe par métrique :"
+  ],
+  [
+   104.5,
+   107.76,
+   "chiffre d'affaires, commandes,\\Npanier moyen."
+  ],
+  [
+   107.88,
+   109.96,
+   "Un graphique par dimension."
+  ],
+  [
+   110.08,
+   115.18,
+   "Je peux parcourir chaque graphique\\Npour repérer ce qui a bougé."
+  ],
+  [
+   115.3,
+   117.51,
+   "Par date : en janvier 2027,"
+  ],
+  [
+   117.51,
+   120.54,
+   "le chiffre d'affaires bondit de 56 %."
+  ],
+  [
+   120.66,
+   124.34,
+   "Je superpose les\\N« Événements commerciaux » :"
+  ],
+  [
+   124.34,
+   128.42,
+   "le 1er janvier,\\Nune nouvelle grille tarifaire."
+  ],
+  [
+   129.12,
+   132.21,
+   "Les commandes, elles, montent sans à-coup."
+  ],
+  [
+   132.21,
+   134.2,
+   "Voyons le « Panier moyen »."
+  ],
+  [
+   134.32,
+   136.9,
+   "Et là, une vraie marche\\Nen janvier 2027 :"
+  ],
+  [
+   136.9,
+   140.94,
+   "de 56 $ à 81 $,\\Nsoit 42 % de plus."
+  ],
+  [
+   141.06,
+   147.26,
+   "Le plus intéressant : je peux réunir ces\\Ngraphiques dans un résumé à partager."
+  ],
+  [
+   147.38,
+   151.0,
+   "Le chiffre d'affaires par date :\\Nune étoile,"
+  ],
+  [
+   151.0,
+   153.21,
+   "puis « Ajouter au résumé »."
+  ],
+  [
+   153.21,
+   156.42,
+   "Même chose pour le nombre de commandes."
+  ],
+  [
+   158.1,
+   162.06,
+   "Et enfin le panier moyen\\Npar date, ajouté lui aussi."
+  ],
+  [
+   162.06,
+   166.1,
+   "J'ouvre le « Résumé » :\\Nmes trois graphiques sont là."
+  ],
+  [
+   166.22,
+   168.13,
+   "J'ajoute ma conclusion :"
+  ],
+  [
+   168.13,
+   173.0,
+   "le bond de janvier 2027 tient\\Nà la nouvelle grille tarifaire."
+  ],
+  [
+   173.0,
+   177.3,
+   "Panier moyen : plus de 40 % ;\\Ncommandes : à peine 9 %."
+  ],
+  [
+   177.42,
+   182.08,
+   "Je sauvegarde : le résumé est\\Nprêt à partager avec l'équipe."
+  ],
+  [
+   182.2,
+   185.88,
+   "À vous de lancer votre propre recherche !"
+  ]
+ ]
+}

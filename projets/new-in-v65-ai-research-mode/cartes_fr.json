@@ -1,0 +1,14 @@
+{
+ "_doc": "Textes des cartes animées (cartes.py). Brouillon du chef d'orchestre ; le traducteur voyant peut les ajuster (même longueur).",
+ "pastille_question": "Que s'est-il passé ?",
+ "branches": ["Quelle catégorie ?", "Quel État ?", "Une question de prix ?", "Que faire ?"],
+ "chat_titre": "Chat IA",
+ "chat_question": "Que s'est-il passé avec le chiffre d'affaires ?",
+ "chat_reponse": "Le chiffre d'affaires a nettement augmenté en janvier par rapport à la période précédente. Plusieurs facteurs peuvent expliquer cette hausse. D'abord, le montant moyen des commandes semble plus élevé que d'habitude, ce qui pourrait venir d'un changement de prix ou d'un autre mélange de produits. Ensuite, le nombre de commandes a aussi un peu progressé, peut-être grâce aux campagnes de fin d'année. Enfin, certaines catégories ou certains États ont pu contribuer davantage, mais les données ne permettent pas de le dire clairement. Il faudrait comparer chaque catégorie, chaque source et chaque État pour savoir ce qui a vraiment changé, et vérifier si des remises ou des soldes ont joué un rôle dans cette progression.",
+ "chat_etiquette": "Pas vraiment présentable en réunion",
+ "titre_mode": "Mode Recherche",
+ "cartes_mode": ["Par catégorie", "Par État", "Par source", "Par date"],
+ "etapes": ["Poser une question", "Vérifier le plan", "Explorer les résultats", "Partager un résumé"],
+ "fin_titre": "Merci d'avoir regardé !",
+ "fin_manuscrit": "À bientôt !"
+}

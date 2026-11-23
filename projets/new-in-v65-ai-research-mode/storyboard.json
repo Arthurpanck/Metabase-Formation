@@ -1,0 +1,1521 @@
+{
+ "source": "videos_en/066_Avance_New_in_v65_AI_Research_mode.mp4",
+ "duree": 187.13,
+ "phrases": [
+  {
+   "t": 0.88,
+   "fin": 5.7,
+   "texte_en": "How many times have you seen a spike like this in your dashboard and thought, okay, what happened?"
+  },
+  {
+   "t": 6.06,
+   "fin": 11.7,
+   "texte_en": "So you start digging to know which store, which country, was a delivery issue and what you can do about it."
+  },
+  {
+   "t": 11.96,
+   "fin": 16.12,
+   "texte_en": "And you end up going from one chart to another, trying to figure out what actually happened."
+  },
+  {
+   "t": 16.42,
+   "fin": 24.58,
+   "texte_en": "I mean, sure, you can ask your AI agent what happened, but then you end up with a wall of text and a chat, not exactly something you would want to bring to your next meeting."
+  },
+  {
+   "t": 25.04,
+   "fin": 26.6,
+   "texte_en": "That's where research mode comes in."
+  },
+  {
+   "t": 26.6,
+   "fin": 33.24,
+   "texte_en": "Instead of digging through all those charts yourself, Marabot does the heavy lifting by exploring your data across dimensions that matter."
+  },
+  {
+   "t": 33.66,
+   "fin": 34.38,
+   "texte_en": "Let me show you."
+  },
+  {
+   "t": 34.58,
+   "fin": 40.88,
+   "texte_en": "I will click new, AI exploration, head over to research, and I'm going to ask a simple question."
+  },
+  {
+   "t": 41.74,
+   "fin": 44.14,
+   "texte_en": "Why did lost sales spike last week?"
+  },
+  {
+   "t": 44.52,
+   "fin": 45.72,
+   "texte_en": "I'm going to create a plan."
+  },
+  {
+   "t": 46.74,
+   "fin": 55.92,
+   "texte_en": "And Marabot looks at the metrics we have already defined in our library, finds the one that might help answer the question and put together a research plan."
+  },
+  {
+   "t": 55.92,
+   "fin": 57.68,
+   "texte_en": "You can see now it's doing the thinking."
+  },
+  {
+   "t": 58.32,
+   "fin": 62.98,
+   "texte_en": "And after it finished, I can go ahead and review the plan before we do the research."
+  },
+  {
+   "t": 63.56,
+   "fin": 69.54,
+   "texte_en": "Now it's telling me that there are some hub events, we're already having them during this time."
+  },
+  {
+   "t": 69.96,
+   "fin": 77.14,
+   "texte_en": "And it's telling me those are the metrics that matters for me to go and search for them."
+  },
+  {
+   "t": 77.5,
+   "fin": 86.66,
+   "texte_en": "I can press, for example, on lost sales on each one, and then I can select which dimensions I would love to see these events."
+  },
+  {
+   "t": 87.14,
+   "fin": 93.72,
+   "texte_en": "So, for example, I can go press on store name, and the same thing, I can do it for the others, and I will press on start research."
+  },
+  {
+   "t": 94.16,
+   "fin": 95.78,
+   "texte_en": "So here's what Marabot come back with."
+  },
+  {
+   "t": 95.86,
+   "fin": 101.26,
+   "texte_en": "It took our three lost sales metrics and turned them into charts that we can dig into."
+  },
+  {
+   "t": 101.76,
+   "fin": 107.1,
+   "texte_en": "So the first one is lost sales to hub shortage, lost sales to late delivery and lost sales."
+  },
+  {
+   "t": 107.88,
+   "fin": 110.08,
+   "texte_en": "And each one contain a dimension."
+  },
+  {
+   "t": 110.08,
+   "fin": 115.16,
+   "texte_en": "For example, here I can see the city name, which one has lost sales for the hub shortage."
+  },
+  {
+   "t": 115.3,
+   "fin": 120.24,
+   "texte_en": "I can see Tokyo and the country is, of course, it's the Japan one."
+  },
+  {
+   "t": 120.66,
+   "fin": 128.6,
+   "texte_en": "I can see which type of pumpkin was having a shortage, which was, it was the carving and the same thing with the local date."
+  },
+  {
+   "t": 129.12,
+   "fin": 130.36,
+   "texte_en": "This was on Sunday."
+  },
+  {
+   "t": 130.86,
+   "fin": 134.06,
+   "texte_en": "But then in the other metric, I can see lost sales to late delivery."
+  },
+  {
+   "t": 134.32,
+   "fin": 140.7,
+   "texte_en": "If I go on ahead, see here, I have the city name, the Toronto that we have late delivery, and that's why there was a spike there."
+  },
+  {
+   "t": 141.06,
+   "fin": 146.94,
+   "texte_en": "Now, the cool part here is I can add those charts into a small summary that I can share to the team."
+  },
+  {
+   "t": 147.38,
+   "fin": 157.58,
+   "texte_en": "So for example, the city name, I'm going to add a star for it or add it to a summary, the country name, the variety type is, I'm going to add it to the summary as well."
+  },
+  {
+   "t": 158.1,
+   "fin": 166.22,
+   "texte_en": "And the same thing, lost sales to late delivery, I'm going to add the city name for the summary, and then I'm going here, I have the summary here."
+  },
+  {
+   "t": 166.22,
+   "fin": 177.04,
+   "texte_en": "These are the charts of the summary here, and I can just say, lost sales jump last week, it really come down to two things, pumpkin shortage in Japan and late deliveries in Toronto."
+  },
+  {
+   "t": 177.42,
+   "fin": 181.5,
+   "texte_en": "And then I can save it and then I can share it with my team during the meeting."
+  },
+  {
+   "t": 182.2,
+   "fin": 184.86,
+   "texte_en": "And this is available in meta base version 65."
+  }
+ ],
+ "zooms": [
+  [
+   41.0,
+   41.75,
+   44.0,
+   44.75,
+   1.55
+  ],
+  [
+   64.75,
+   65.5,
+   68.45,
+   69.25,
+   1.6
+  ],
+  [
+   113.5,
+   114.25,
+   115.55,
+   116.4,
+   1.7
+  ],
+  [
+   136.65,
+   137.4,
+   140.4,
+   141.1,
+   1.7
+  ],
+  [
+   170.1,
+   171.0,
+   177.4,
+   178.25,
+   1.6
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.5,
+   0.307
+  ],
+  [
+   0.0,
+   0.464
+  ],
+  [
+   0.298,
+   0.635
+  ],
+  [
+   0.297,
+   0.635
+  ],
+  [
+   0.916,
+   0.147
+  ]
+ ],
+ "fondus": [
+  [
+   15.8,
+   16.3
+  ],
+  [
+   24.4,
+   25.1
+  ],
+  [
+   33.5,
+   34.4
+  ],
+  [
+   181.25,
+   182.3
+  ]
+ ],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  1078
+ ],
+ "changements_ecran": [
+  16.0,
+  16.6,
+  18.8,
+  20.4,
+  21.0,
+  21.6,
+  23.0,
+  23.6,
+  24.4,
+  36.2,
+  41.2,
+  44.6,
+  64.8,
+  65.4,
+  68.4,
+  69.2,
+  94.0,
+  112.0,
+  113.4,
+  114.2,
+  115.6,
+  116.2,
+  120.6,
+  127.0,
+  134.4,
+  136.8,
+  140.4,
+  147.8,
+  153.2,
+  154.4,
+  158.4,
+  165.2,
+  167.0,
+  168.2,
+  170.4,
+  177.4,
+  181.4
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "type": "attente",
+   "cible": "Dashboard Pumpkin season ops statique, bulle face cam en bas à droite",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 0,
+   "note": "0-2.25 : rien ne bouge ; le présentateur parle dans la bulle"
+  },
+  {
+   "t": 2.25,
+   "type": "carte",
+   "cible": "Anneau bleu (#509EE3, rayon ~60 px, centre ~(1008,711)) dessiné autour du pic de la courbe « Lost sales » ; le reste du dashboard s'éclaircit (voile blanc ~60 %)",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 0,
+   "note": "anneau complet à ~3.0 ; reste jusqu'à 6.0",
+   "fin": 6.0
+  },
+  {
+   "t": 4.5,
+   "type": "carte",
+   "cible": "Pastille blanche « What happened? » (icône courbe rose + texte noir gras) apparaît à gauche du pic (~(789,711))",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 0,
+   "fin": 6.0
+  },
+  {
+   "t": 6.0,
+   "type": "carte",
+   "cible": "Fond flouté + voilé blanc ; la pastille « What happened? » remonte en haut (~(939,300)) ; fond = dashboard flouté très clair",
+   "ecran": "fond dashboard flouté",
+   "phrase": 1
+  },
+  {
+   "t": 8.0,
+   "type": "carte",
+   "cible": "Branches (traits gris fins) depuis la pastille vers 4 sous-pastilles sur une ligne y~498 : « Which store? » (x~441, icône tableau), « Which country? » (x~771, globe), « Delivery issue? » (x~1104, camion), « What can we do? » (x~1437, ampoule). Apparition successive : Which store ~8.0, Which country ~8.5, Delivery issue ~9.25, What can we do? ~10.5",
+   "ecran": "fond dashboard flouté",
+   "phrase": 1
+  },
+  {
+   "t": 11.9,
+   "type": "carte",
+   "cible": "Les 4 pastilles se transforment en 4 cartes blanches (≈300×200 px) avec mini-graphiques : Which store? (barres bleues décroissantes), Which country? (barres horizontales bleues), Delivery issue? (aire rose avec pic), What can we do? (liste de 3 cases à cocher). La 4e carte reçoit un contour bleu (focus) vers 14.5",
+   "ecran": "fond dashboard flouté",
+   "phrase": 2,
+   "fin": 16.0
+  },
+  {
+   "t": 16.0,
+   "type": "fondu",
+   "cible": "Transition vers face cam PLEIN CADRE (flash bleu #5FA8E0 de ~0.25 s, la bulle s'agrandit en plein écran)",
+   "ecran": "face cam plein cadre",
+   "phrase": 3,
+   "note": "16.0 bulle -> plein cadre ; 16.25 bord bleu ; 16.5 plein cadre net"
+  },
+  {
+   "t": 16.75,
+   "type": "carte",
+   "cible": "Carte « AI chat » (fenêtre blanche arrondie, ombre) fondu entrant à gauche : x~96-675, y~168-864 (de 17.25) ; titre « AI chat » + icône étoile bleue, menu « ••• » en haut à droite",
+   "ecran": "face cam plein cadre",
+   "phrase": 3
+  },
+  {
+   "t": 17.75,
+   "type": "carte",
+   "cible": "Bulle utilisateur bleue (#629ED3, texte blanc) alignée à droite dans la carte : « What happened to lost sales? »",
+   "ecran": "face cam plein cadre",
+   "phrase": 3
+  },
+  {
+   "t": 18.0,
+   "type": "attente",
+   "cible": "Points de chargement (« … ») sous la bulle bleue",
+   "ecran": "face cam plein cadre",
+   "phrase": 3,
+   "fin": 19.0
+  },
+  {
+   "t": 19.0,
+   "type": "attente",
+   "cible": "Réponse IA qui s'écrit mot à mot (voir _doc_analyse : texte long illustratif) ; à 22.25 pastille blanche « Not exactly meeting-ready » (icône agenda rouge) apparaît en bas de la carte ; le texte défile vers le haut (22.5-24.5) puis la carte se fond (24.25)",
+   "ecran": "face cam plein cadre",
+   "phrase": 3,
+   "fin": 24.4
+  },
+  {
+   "t": 24.4,
+   "type": "fondu",
+   "cible": "Retour de la face cam plein cadre vers l'écran : flash bleu 24.5, dashboard Pumpkin season ops (fond flouté) à 24.75, bulle face cam réapparaît en grandissant",
+   "ecran": "dashboard flouté",
+   "phrase": 4,
+   "note": "24.5-25.0"
+  },
+  {
+   "t": 25.25,
+   "type": "carte",
+   "cible": "Titre « Research mode » : icône télescope bleue + texte gras #2E3A48 ~42 px, centré, y~333 ; apparaît par « Research » puis « mode » (25.25-25.75)",
+   "ecran": "fond dashboard flouté",
+   "phrase": 4
+  },
+  {
+   "t": 26.5,
+   "type": "carte",
+   "cible": "Quatre cartes mini-graphiques « By city », « By country », « By delivery », « By variety » tombent / se superposent en rotation légère (26.5-29.5) puis s'alignent en ligne (y~ 650-780) ; sous-titres : By city = barres bleues, By country = barres horizontales, By delivery = aire rose, By variety = donut orange/jaune/violet",
+   "ecran": "fond dashboard flouté",
+   "phrase": 5,
+   "fin": 30.0
+  },
+  {
+   "t": 30.0,
+   "type": "carte",
+   "cible": "Ligne fixe des 4 cartes (x centres ~ 420, 750, 1086, 1416 ; chacune avec trait bleu en bas) ; pastilles de validation bleues ✓ (cercle #509EE3 avec coche blanche) en haut à droite de chaque carte à ~31.5-32.0",
+   "ecran": "fond dashboard flouté",
+   "phrase": 5,
+   "fin": 33.5
+  },
+  {
+   "t": 33.6,
+   "type": "fondu",
+   "cible": "Fondu enchaîné carte « Research mode » -> dashboard Pumpkin season ops en pleine fenêtre Chrome (fenêtre navigateur plein cadre, voir _doc_analyse)",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 6,
+   "note": "fondu 33.6-34.4"
+  },
+  {
+   "t": 34.55,
+   "type": "survol",
+   "cible": "Bouton bleu « + New » (en haut à droite, ~(1749,141))",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 7,
+   "note": "curseur arrive ~34.55, clic ~34.9 (bouton foncé à 34.75-35.0)"
+  },
+  {
+   "t": 34.75,
+   "type": "carte",
+   "cible": "Pastille d'étape (haut centre) apparaît en fondu : 4 tirets (1 bleu) + « Ask a question »",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 6,
+   "note": "visible de 34.75 à 41.0 ; absente pendant les zooms"
+  },
+  {
+   "t": 34.9,
+   "type": "clic",
+   "cible": "Bouton « + New »",
+   "ecran": "dashboard « Pumpkin season ops » (onglet Overview)",
+   "phrase": 7
+  },
+  {
+   "t": 35.0,
+   "type": "survol",
+   "cible": "Menu déroulant « New » : AI exploration, Question, SQL query, Dashboard, Document (en haut à droite ~(1659,210) pour AI exploration)",
+   "ecran": "menu New ouvert",
+   "phrase": 7,
+   "note": "menu ouvert à 35.0 ; curseur arrive sur « AI exploration » ~35.5"
+  },
+  {
+   "t": 36.1,
+   "type": "clic",
+   "cible": "« AI exploration » (1er item du menu New)",
+   "ecran": "menu New ouvert",
+   "phrase": 7,
+   "note": "page /question/ask visible à 36.25"
+  },
+  {
+   "t": 36.25,
+   "type": "attente",
+   "cible": "Page /question/ask : titre « What are you looking to learn? », bouton « Research » (en haut à droite de la zone, ~(1335,306)), champ « Ask about your data. Type @ to mention items. », 4 suggestions, illustration bateau en bas",
+   "ecran": "/question/ask",
+   "phrase": 7
+  },
+  {
+   "t": 36.9,
+   "type": "survol",
+   "cible": "Bouton « Research » à droite du titre « What are you looking to learn? »",
+   "ecran": "/question/ask",
+   "phrase": 7,
+   "note": "curseur arrive ~36.9 (main) ; reste jusqu'à 38.0"
+  },
+  {
+   "t": 38.0,
+   "type": "clic",
+   "cible": "Bouton « Research »",
+   "ecran": "/question/ask",
+   "phrase": 7,
+   "note": "page /question/research affichée à 38.25"
+  },
+  {
+   "t": 38.25,
+   "type": "attente",
+   "cible": "Page /question/research : lien « ← Explore », titre « What do you want to research? », champ « Ex. What recent events might be impacting our signups? », sélecteur « Personal collection », liens « Manual setup », bouton « Create plan » (grisé), liste « Past research projects »",
+   "ecran": "/question/research",
+   "phrase": 7
+  },
+  {
+   "t": 39.5,
+   "type": "survol",
+   "cible": "Champ de saisie (zone textarea ~ x 534-1386, y 360-570)",
+   "ecran": "/question/research",
+   "phrase": 7,
+   "note": "curseur flèche à ~39.0, passe en I-beam à ~40.25"
+  },
+  {
+   "t": 40.4,
+   "type": "clic",
+   "cible": "Champ de saisie « What do you want to research? »",
+   "ecran": "/question/research",
+   "phrase": 7
+  },
+  {
+   "t": 40.9,
+   "type": "saisie",
+   "cible": "Texte collé d'un coup (apparaît entre 40.75 et 41.0, pas de frappe visible) : « Why did lost sales spike last week? » ; le bouton « Create plan » devient bleu",
+   "ecran": "/question/research",
+   "phrase": 8,
+   "note": "début 40.9, fin 41.0 (collage) ; zoom 1 (x1.55) de 41.0 à 44.75"
+  },
+  {
+   "t": 44.25,
+   "type": "survol",
+   "cible": "Bouton bleu « Create plan » (~(1308,528))",
+   "ecran": "/question/research (zoom 1.55)",
+   "phrase": 9,
+   "note": "curseur arrive ~44.25"
+  },
+  {
+   "t": 44.45,
+   "type": "clic",
+   "cible": "« Create plan »",
+   "ecran": "/question/research",
+   "phrase": 9,
+   "note": "bouton foncé à 44.5 ; navigation /question/research/plan à 44.9-45.0"
+  },
+  {
+   "t": 45.0,
+   "type": "attente",
+   "cible": "Page /question/research/plan « New research - October 30, 2026 » : à gauche le chat (bulle grise « Why did lost sales spike last week? », puis « … Thinking > »), à droite « Research plan », liens « + Events » et « + Metrics » grisés, illustration télescope + main, texte « What do you want to research? » / « Research mode helps automate running and inspecting combinations of metrics, dimensions, and timelines so you can use your brain for analysis, not busy work. », case « Use AI to analyze and order results » (activée) ; pastille d'étape devient « Review the plan » (2 tirets bleus) à ~45.5",
+   "ecran": "/question/research/plan (attente)",
+   "phrase": 9,
+   "fin": 57.9
+  },
+  {
+   "t": 49.5,
+   "type": "attente",
+   "cible": "Libellé « Thinking > » devient « Reading resources > » (49.5 -> 57.9)",
+   "ecran": "/question/research/plan (attente)",
+   "phrase": 10,
+   "note": "attente totale à l'écran 13 s (la vraie durée « Worked for 41 seconds » est coupée/accélérée par le montage)"
+  },
+  {
+   "t": 55.92,
+   "type": "attente",
+   "cible": "Chat gauche « Reading resources > » toujours en cours (points de chargement) ; plan encore vide",
+   "ecran": "/question/research/plan (attente)",
+   "phrase": 11
+  },
+  {
+   "t": 58.0,
+   "type": "attente",
+   "cible": "Le plan apparaît d'un coup : titre « Why did lost sales spike last week? », chip « Hub events » (+), 4 cartes métriques (Lost sales / Lost sales to hub shortages / Lost sales to late deliveries / On-time delivery rate) avec chips de dimensions ; chat à gauche : « Worked for 41 seconds > » + message IA, « Worked for 6 seconds > », « Thought briefly > », « Here's what the timeline and metrics already suggest, and what to look for in each group: »",
+   "ecran": "/question/research/plan (plan prêt)",
+   "phrase": 12,
+   "note": "plan visible à 58.0 (coupe)"
+  },
+  {
+   "t": 63.0,
+   "type": "attente",
+   "cible": "Défilement (molette) du chat à gauche : vers « What likely happened last week » puis le tableau Date/Event/Scale",
+   "ecran": "/question/research/plan",
+   "phrase": 13,
+   "note": "scroll 63.25-64.5 ; curseur I-beam ~(400,535) puis flèche sur le tableau ~64.5",
+   "fin": 64.75
+  },
+  {
+   "t": 64.75,
+   "type": "survol",
+   "cible": "Tableau des événements « Hub events » dans le chat (zoom 2 x1.60, centre bord gauche (0,500))",
+   "ecran": "/question/research/plan (zoom 1.6)",
+   "phrase": 13,
+   "note": "zoom 64.75-65.5 entrée, tenu 65.5-68.5, sortie 68.5-69.25",
+   "fin": 69.25
+  },
+  {
+   "t": 69.5,
+   "type": "attente",
+   "cible": "Défilement du chat vers « What each group helps you test » (liste de 4 puces) ; scroll 69.5-72.0 puis petit scroll vers 76.0",
+   "ecran": "/question/research/plan",
+   "phrase": 14,
+   "fin": 77.0
+  },
+  {
+   "t": 78.5,
+   "type": "survol",
+   "cible": "En-tête de la carte métrique « Lost sales » (haut du plan, ~(1590,306))",
+   "ecran": "/question/research/plan",
+   "phrase": 15,
+   "note": "curseur arrive ~78.5 (flèche), main à 78.75"
+  },
+  {
+   "t": 79.5,
+   "type": "clic",
+   "cible": "Carte « Lost sales » (clic sur l'en-tête pour la déplier)",
+   "ecran": "/question/research/plan",
+   "phrase": 15,
+   "note": "déployée à 79.75 : « Modify which dimensions to see this metric by » + liste de chips de dimensions (voir objets_donnees)"
+  },
+  {
+   "t": 87.75,
+   "type": "survol",
+   "cible": "Chip de dimension « Store Name » (3e ligne : Season Day, Days Ago, Store Name, Country Code)",
+   "ecran": "plan, carte Lost sales dépliée",
+   "phrase": 16,
+   "note": "curseur arrive ~87.75"
+  },
+  {
+   "t": 88.5,
+   "type": "clic",
+   "cible": "Chip « Store Name » (devient coché ✓ en bleu et monte dans la liste à 88.75)",
+   "ecran": "plan, carte Lost sales dépliée",
+   "phrase": 16
+  },
+  {
+   "t": 89.9,
+   "type": "clic",
+   "cible": "Chip « Region Name » (coché ✓ visible à 90.0 ; instant ±0.25)",
+   "ecran": "plan, carte Lost sales dépliée",
+   "phrase": 16,
+   "note": "la liste scrolle légèrement (89.0-90.5)"
+  },
+  {
+   "t": 91.0,
+   "type": "attente",
+   "cible": "Défilement de la colonne de droite vers le bas : cartes « Lost sales to hub shortages », « Lost sales to late deliveries », « On-time delivery rate » (chips City Key / City Name / Local Date / +3, etc.) ; le bouton « Start research » est HORS CHAMP / masqué par la bulle face cam",
+   "ecran": "plan, bas de page",
+   "phrase": 16,
+   "fin": 93.6
+  },
+  {
+   "t": 93.7,
+   "type": "clic",
+   "cible": "« Start research » (bouton non visible dans la vidéo : coupe à 93.9, pas de plan visible)",
+   "ecran": "plan",
+   "phrase": 16,
+   "note": "coupe nette 93.75 -> 94.0 ; la pastille d'étape passe à « Explore the results » (3 tirets) ; durée du traitement non montrée"
+  },
+  {
+   "t": 94.0,
+   "type": "attente",
+   "cible": "Page de résultats /question/research/2/page/55 : titre « Why did lost sales spike last week? », colonne gauche (onglets All / ★ / commentaires, filtre, arbre : Summary, Initial investigation 18h > Lost sales to hub shortages (City Name, Country Name, Variety Name, Local Date (Day of week)), Lost sales to late deliveries, Lost sales, « ↳ Lost sales to late deliveries → Local … 18h »), graphique « Lost sales to hub shortages by City Name » (barres bleues, Tokyo en tête)",
+   "ecran": "résultats - page 55",
+   "phrase": 17
+  },
+  {
+   "t": 94.0,
+   "type": "attente",
+   "cible": "Curseur fixe en haut du graphique ~(1330,468) pendant que le présentateur explique (94.0-101.5)",
+   "ecran": "résultats - page 55",
+   "phrase": 18,
+   "fin": 101.5
+  },
+  {
+   "t": 101.75,
+   "type": "survol",
+   "cible": "Barre Tokyo du graphique City Name (infobulle « Tokyo / Lost sales to hub shortages $3,385.14 », autres barres atténuées)",
+   "ecran": "résultats - page 55",
+   "phrase": 19,
+   "note": "mise en évidence ~101.75 ; curseur aller-retour sidebar (111.0-111.75) puis sur la barre Tokyo (main) 112.0-113.5"
+  },
+  {
+   "t": 107.9,
+   "type": "survol",
+   "cible": "Arbre à gauche (curseur ~(150,500) puis sur « Lost sales to hub shortages » ~1:42) : la voix décrit que chaque groupe contient une dimension ; barre Tokyo mise en évidence avec infobulle (101.75-112)",
+   "ecran": "résultats - page 55",
+   "phrase": 20
+  },
+  {
+   "t": 112.0,
+   "type": "survol",
+   "cible": "Barre Tokyo (puis Kashiwa $2,481.93 à 112.25, retour sur Tokyo 112.5)",
+   "ecran": "résultats - page 55",
+   "phrase": 21,
+   "note": "zoom 3 x1.70 centre (572,684) : entrée 113.5-114.25, tenu, sortie 115.55-116.4"
+  },
+  {
+   "t": 115.9,
+   "type": "clic",
+   "cible": "Élément « Country Name » de l'arbre (sous Lost sales to hub shortages)",
+   "ecran": "résultats - page 55 -> 58",
+   "phrase": 22,
+   "note": "carte du monde visible à 116.0 ; chip Tokyo (top city) apparaît ~116.2"
+  },
+  {
+   "t": 118.5,
+   "type": "survol",
+   "cible": "Japon sur la carte (~(1780,570)) : le chip « Japan top country » apparaît à 119.5",
+   "ecran": "résultats - page 58 (carte)",
+   "phrase": 22
+  },
+  {
+   "t": 120.6,
+   "type": "clic",
+   "cible": "Élément « Variety Name » de l'arbre",
+   "ecran": "résultats - page 58 -> 59",
+   "phrase": 23,
+   "note": "page 59 chargée à 120.75 : barres horizontales Carving / Cooking / Mini"
+  },
+  {
+   "t": 124.5,
+   "type": "survol",
+   "cible": "Barre « Carving » : le chip « Carving top variety » apparaît ~125.9",
+   "ecran": "résultats - page 59",
+   "phrase": 23
+  },
+  {
+   "t": 126.8,
+   "type": "clic",
+   "cible": "Élément « Local Date (Day of week) » de l'arbre",
+   "ecran": "résultats - page 59 -> 57",
+   "phrase": 23,
+   "note": "page 57 à 127.0 : barres Sunday énorme, Monday, Tuesday…"
+  },
+  {
+   "t": 129.5,
+   "type": "survol",
+   "cible": "Barre « Sunday » ; chip « Sunday peak day » apparaît ~130.0",
+   "ecran": "résultats - page 57",
+   "phrase": 24
+  },
+  {
+   "t": 130.75,
+   "type": "survol",
+   "cible": "En-tête du groupe « Lost sales to late deliveries » (déjà déplié ; menu « … » à droite)",
+   "ecran": "résultats - page 57",
+   "phrase": 25,
+   "fin": 132.0
+  },
+  {
+   "t": 132.0,
+   "type": "survol",
+   "cible": "Élément « City Name » sous « Lost sales to late deliveries »",
+   "ecran": "résultats - page 57",
+   "phrase": 25,
+   "note": "curseur arrive ~132.0 (main)"
+  },
+  {
+   "t": 134.3,
+   "type": "clic",
+   "cible": "« City Name » sous « Lost sales to late deliveries »",
+   "ecran": "résultats - page 57 -> 60",
+   "phrase": 26,
+   "note": "page 60 à 134.5 : barres violettes Toronto en tête"
+  },
+  {
+   "t": 136.4,
+   "type": "survol",
+   "cible": "Barre Toronto (infobulle « Toronto / Lost sales to late deliveries $2,790.72 ») ; le chip « Toronto late deliveries » apparaît à 136.5",
+   "ecran": "résultats - page 60",
+   "phrase": 26,
+   "note": "zoom 4 x1.70 centre ~(570,684) : entrée 136.65-137.4, tenu jusqu'à 140.4, sortie 140.4-141.1"
+  },
+  {
+   "t": 141.0,
+   "type": "fondu",
+   "cible": "Pastille d'étape : « Explore the results » -> « Share a summary » (4 tirets bleus) vers 141.0-141.5",
+   "ecran": "résultats - page 60",
+   "phrase": 27
+  },
+  {
+   "t": 147.6,
+   "type": "clic",
+   "cible": "« City Name » sous « Lost sales to hub shortages »",
+   "ecran": "résultats - page 60 -> 55",
+   "phrase": 28,
+   "note": "page 55 à 147.75"
+  },
+  {
+   "t": 148.75,
+   "type": "survol",
+   "cible": "Étoile ☆ de la barre d'outils sous le graphique (tooltip « Remove star », étoile jaune)",
+   "ecran": "résultats - page 55",
+   "phrase": 28
+  },
+  {
+   "t": 150.6,
+   "type": "clic",
+   "cible": "Étoile (barre d'outils)",
+   "ecran": "résultats - page 55",
+   "phrase": 28,
+   "note": "étoile jaune avant et après (état à reproduire : jaune à 151.0)"
+  },
+  {
+   "t": 151.25,
+   "type": "survol",
+   "cible": "3e icône « Add to Summary » (tooltip « Add to Summary »)",
+   "ecran": "résultats - page 55",
+   "phrase": 28
+  },
+  {
+   "t": 152.1,
+   "type": "clic",
+   "cible": "Icône « Add to Summary »",
+   "ecran": "résultats - page 55",
+   "phrase": 28,
+   "note": "toast bas-gauche « Added to Summary [View] × » à 152.25"
+  },
+  {
+   "t": 153.1,
+   "type": "clic",
+   "cible": "Élément « Country Name » (arbre)",
+   "ecran": "résultats - page 55 -> 58",
+   "phrase": 28,
+   "note": "carte du monde à 153.25"
+  },
+  {
+   "t": 154.1,
+   "type": "clic",
+   "cible": "Élément « Variety Name » (arbre)",
+   "ecran": "résultats - page 58 -> 59",
+   "phrase": 28,
+   "note": "page 59 à 154.25"
+  },
+  {
+   "t": 155.25,
+   "type": "survol",
+   "cible": "Icône « Add to Summary » (tooltip)",
+   "ecran": "résultats - page 59",
+   "phrase": 28
+  },
+  {
+   "t": 156.3,
+   "type": "clic",
+   "cible": "Icône « Add to Summary »",
+   "ecran": "résultats - page 59",
+   "phrase": 28,
+   "note": "toast « Added to Summary » reste à l'écran"
+  },
+  {
+   "t": 158.3,
+   "type": "clic",
+   "cible": "« City Name » sous « Lost sales to late deliveries »",
+   "ecran": "résultats - page 59 -> 60",
+   "phrase": 29,
+   "note": "page 60 à 158.5"
+  },
+  {
+   "t": 163.0,
+   "type": "survol",
+   "cible": "Icône « Add to Summary » (tooltip)",
+   "ecran": "résultats - page 60",
+   "phrase": 29
+  },
+  {
+   "t": 163.4,
+   "type": "clic",
+   "cible": "Icône « Add to Summary »",
+   "ecran": "résultats - page 60",
+   "phrase": 29,
+   "note": "toast 163.5"
+  },
+  {
+   "t": 164.5,
+   "type": "survol",
+   "cible": "Entrée « Summary » en haut de l'arbre",
+   "ecran": "résultats - page 60",
+   "phrase": 29
+  },
+  {
+   "t": 164.9,
+   "type": "clic",
+   "cible": "« Summary »",
+   "ecran": "résultats -> /question/research/2/summary",
+   "phrase": 29,
+   "note": "squelette de chargement 165.25-165.75, contenu à 166.0"
+  },
+  {
+   "t": 166.0,
+   "type": "attente",
+   "cible": "Page Summary : titre « Summary », bouton historique, 3 graphiques empilés (« Lost sales to hub shortages by City Name », « … by Variety Name », 3e en chargement) ; défilement molette bas puis haut 166.5-169.0",
+   "ecran": "/question/research/2/summary",
+   "phrase": 30,
+   "fin": 169.0
+  },
+  {
+   "t": 169.25,
+   "type": "clic",
+   "cible": "Zone de texte sous le titre « Summary » (curseur I-beam ~(1610,485))",
+   "ecran": "summary",
+   "phrase": 30
+  },
+  {
+   "t": 169.9,
+   "type": "saisie",
+   "cible": "Texte collé d'un coup (< 0.1 s) : « Lost sales jumped last week, and it really comes down to two things: pumpkin shortages in Japan and late deliveries in Toronto. » ; bouton bleu « Save » apparaît en même temps",
+   "ecran": "summary",
+   "phrase": 30,
+   "note": "zoom 5 x1.60 centre (1759,159) : entrée 170.1-171.0, tenu 171.0-177.4, sortie 177.4-178.25 ; la pastille d'étape disparaît pendant le zoom"
+  },
+  {
+   "t": 174.0,
+   "type": "attente",
+   "cible": "Les chips « Japan » et « Toronto » (Findings) se cochent (✓) et les groupes de mots « pumpkin shortages in Japan » et « late deliveries in Toronto » sont soulignés en bleu (~174.0)",
+   "ecran": "summary",
+   "phrase": 30
+  },
+  {
+   "t": 177.2,
+   "type": "survol",
+   "cible": "Bouton bleu « Save » (haut du bloc Summary)",
+   "ecran": "summary (zoom 1.6)",
+   "phrase": 31
+  },
+  {
+   "t": 177.35,
+   "type": "clic",
+   "cible": "« Save »",
+   "ecran": "summary",
+   "phrase": 31,
+   "note": "toast « ✓ Document saved ×  » (bas-gauche) à 177.9"
+  },
+  {
+   "t": 181.25,
+   "type": "fondu",
+   "cible": "Fondu vers carte de fin : voile bleu clair balaie l'écran (181.25-182.0)",
+   "ecran": "carte de fin",
+   "phrase": 31
+  },
+  {
+   "t": 182.25,
+   "type": "carte",
+   "cible": "Carte de fin « Thanks for watching! » + « Subscribe » (voir _doc_analyse) jusqu'à 187.13",
+   "ecran": "carte de fin",
+   "phrase": 32
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "centres": [
+  [
+   960,
+   331
+  ],
+  [
+   0,
+   500
+  ],
+  [
+   572,
+   684
+  ],
+  [
+   570,
+   684
+  ],
+  [
+   1759,
+   159
+  ]
+ ],
+ "zooms_note": "detecter_zooms.py renvoie 0 zoom (fond blanc, pas de fenêtre flottante : la vidéo est une capture plein cadre de Chrome). Zooms mesurés à 4 images/s par ORB + estimateAffinePartial2D (outil local travail/new-in-v65-ai-research-mode/zfit.py) : facteur et point fixe en px 1920×1078. La bulle face cam reste fixe (non zoomée) pendant les zooms ; la pastille d'étape disparaît en fondu pendant chaque zoom.",
+ "zooms_releves": [
+  {
+   "entree": [
+    41.0,
+    41.75
+   ],
+   "sortie": [
+    44.0,
+    44.75
+   ],
+   "facteur": 1.55,
+   "centre": [
+    960,
+    331
+   ],
+   "sur": "champ de saisie « What do you want to research? » + bouton Create plan"
+  },
+  {
+   "entree": [
+    64.75,
+    65.5
+   ],
+   "sortie": [
+    68.45,
+    69.25
+   ],
+   "facteur": 1.6,
+   "centre": [
+    0,
+    500
+   ],
+   "sur": "bord gauche : tableau Date/Event/Scale dans le chat"
+  },
+  {
+   "entree": [
+    113.5,
+    114.25
+   ],
+   "sortie": [
+    115.55,
+    116.4
+   ],
+   "facteur": 1.7,
+   "centre": [
+    572,
+    684
+   ],
+   "sur": "infobulle Tokyo en bas à gauche du graphique"
+  },
+  {
+   "entree": [
+    136.65,
+    137.4
+   ],
+   "sortie": [
+    140.4,
+    141.1
+   ],
+   "facteur": 1.7,
+   "centre": [
+    570,
+    684
+   ],
+   "sur": "infobulle Toronto en bas à gauche du graphique (facteur estimé à l'œil : ORB non concluant)"
+  },
+  {
+   "entree": [
+    170.1,
+    171.0
+   ],
+   "sortie": [
+    177.4,
+    178.25
+   ],
+   "facteur": 1.6,
+   "centre": [
+    1759,
+    159
+   ],
+   "sur": "haut-droite : bloc Summary + bouton Save"
+  }
+ ],
+ "scenes": [
+  {
+   "debut": 0.0,
+   "fin": 16.0,
+   "nom": "intro_motion_probleme",
+   "decor": "Dashboard « Pumpkin season ops » plein cadre Chrome + bulle face cam ; anneau sur le pic, pastille « What happened? », 4 branches, 4 cartes mini-graphiques (motion design sur fond dashboard flouté blanchi)"
+  },
+  {
+   "debut": 16.0,
+   "fin": 24.5,
+   "nom": "facecam_ai_chat",
+   "decor": "Face cam PLEIN CADRE (flou arrière-plan présentateur) + carte « AI chat » mock à gauche (bulle bleue « What happened to lost sales? », long texte, « Not exactly meeting-ready »)"
+  },
+  {
+   "debut": 24.5,
+   "fin": 33.6,
+   "nom": "carte_research_mode",
+   "decor": "Titre « Research mode » (icône télescope) + 4 cartes By city / By country / By delivery / By variety ; fond dashboard flouté blanchi ; bulle face cam"
+  },
+  {
+   "debut": 33.6,
+   "fin": 38.25,
+   "nom": "new_ai_exploration_research",
+   "decor": "Chrome plein cadre, dashboard, menu New > AI exploration, page /question/ask, clic Research ; pastille « Ask a question »"
+  },
+  {
+   "debut": 38.25,
+   "fin": 44.9,
+   "nom": "saisie_question",
+   "decor": "Page /question/research : question collée + Create plan ; zoom 1.55"
+  },
+  {
+   "debut": 44.9,
+   "fin": 58.0,
+   "nom": "attente_plan",
+   "decor": "/question/research/plan : Thinking / Reading resources (13 s à l'écran) ; pastille « Review the plan »"
+  },
+  {
+   "debut": 58.0,
+   "fin": 78.5,
+   "nom": "lecture_plan_timeline",
+   "decor": "Plan prêt : chat (What likely happened last week + tableau Hub events + What each group helps you test) + 4 métriques ; zoom 2 sur le tableau"
+  },
+  {
+   "debut": 78.5,
+   "fin": 93.9,
+   "nom": "choix_dimensions",
+   "decor": "Carte Lost sales dépliée, choix de dimensions (Store Name, Region Name), scroll jusqu'au bas ; Start research masqué par la bulle ; coupe à 93.9"
+  },
+  {
+   "debut": 93.9,
+   "fin": 141.0,
+   "nom": "resultats_graphiques",
+   "decor": "Résultats /question/research/2/page/N : City Name (Tokyo), Country Name (carte), Variety Name (Carving), Local Date (Day of week) (Sunday), late deliveries City Name (Toronto) ; chips Findings ; pastille « Explore the results » ; zooms 3 et 4"
+  },
+  {
+   "debut": 141.0,
+   "fin": 169.0,
+   "nom": "ajout_au_resume",
+   "decor": "Étoile, Add to Summary x3, toasts « Added to Summary », ouverture de Summary ; pastille « Share a summary »"
+  },
+  {
+   "debut": 169.0,
+   "fin": 181.25,
+   "nom": "resume_texte_sauvegarde",
+   "decor": "Texte du résumé collé, Findings reliés, Save, toast « Document saved » ; zoom 5"
+  },
+  {
+   "debut": 181.25,
+   "fin": 187.13,
+   "nom": "carte_fin",
+   "decor": "Carte de fin Metabot « Thanks for watching! » + Subscribe sur fond bleu clair (#E2EBF9)"
+  }
+ ],
+ "elements_fixes": {
+  "fond_video": "Pas de fond coloré : capture PLEIN CADRE (1920×1078) d'une fenêtre Google Chrome. Barre d'onglets bleu clair #D4E1FC (y 0-30), barre d'URL blanche, extensions Chrome à droite, profil « Work ». Contenu Metabase blanc #FFFFFF / fond de page #F9F9F9 (#F6F7FA pour résultats). Aucun contour/ombre de fenêtre.",
+  "fenetre_metabase": "x 0-1920, y 0-1078 (Chrome entier). Zone de contenu Metabase = y 108-1078. Onglet « Metabase » ; URL de type bob.metabaseapp.com/…",
+  "bulle_facecam": {
+   "rect": [
+    1595,
+    752,
+    1882,
+    1040
+   ],
+   "taille": [
+    287,
+    288
+   ],
+   "rayon_coins_px": 38,
+   "ombre": "douce, décalée vers le bas",
+   "presente": "0-16.0 puis 24.75-181.25 ; plein cadre 16.25-24.5 ; absente pendant la carte de fin",
+   "z": "au-dessus de tout, non zoomée"
+  },
+  "pastille_etape": {
+   "rect": [
+    805,
+    6,
+    1115,
+    46
+   ],
+   "style": "pilule blanche, ombre légère, 4 tirets (~20 px, bleu #4C9DE2 rempli / gris #DDE0E5 vide) puis libellé gras 14 px",
+   "etapes": [
+    {
+     "t": 34.75,
+     "libelle": "Ask a question",
+     "tirets_bleus": 1
+    },
+    {
+     "t": 45.5,
+     "libelle": "Review the plan",
+     "tirets_bleus": 2
+    },
+    {
+     "t": 94.0,
+     "libelle": "Explore the results",
+     "tirets_bleus": 3
+    },
+    {
+     "t": 141.25,
+     "libelle": "Share a summary",
+     "tirets_bleus": 4
+    }
+   ],
+   "visibilite": "fondu d'entrée 34.75-35.0 ; masquée pendant les zooms (41.0-44.5, 64.75-69.0, 113.5-116.0, 136.75-140.75, 170.25-178.0) ; fondu de sortie ~181.25"
+  },
+  "couleurs": {
+   "bleu_metabase": "#509EE3",
+   "bleu_bouton": "#4C9DE2",
+   "barre_onglets_chrome": "#D4E1FC",
+   "rose_aire": "#F9A8B2",
+   "rose_ligne": "#CA6B81",
+   "violet_barres_late_deliveries": "#7172AD",
+   "donut": [
+    "#EF8C34 Carving",
+    "#A57EC0 Mini",
+    "#F4D44C Cooking"
+   ],
+   "carte_fin_fond": "#E2EBF9",
+   "carte_fin_blocs": "#FDFDFD"
+  }
+ },
+ "carte_fin": {
+  "t": [
+   181.25,
+   187.13
+  ],
+  "fond": "#E2EBF9 uni",
+  "elements": [
+   "rectangle blanc #FDFDFD arrondi (rayon ~14 px) x 236-878, y 444-798 (emplacement vidéo suggérée YouTube) avec léger liseré bleu",
+   "mascotte Metabot (petit écran bleu #6DB1F2 aux contours foncés, yeux points, sourire, 2 petits cercles en bas à droite) qui dépasse du haut du rectangle, x 375-600, y 287-445",
+   "bulle blanche « Thanks for watching! » (bleu marine #0B3B6B, gras ~34 px, 2 lignes) x 652-878, y 277-402 avec pointe à gauche",
+   "cercle blanc #FDFDFD diamètre ~300 px : x 1270-1568, y 390-688 (emplacement bouton d'abonnement)",
+   "texte manuscrit « Subscribe » (bleu #4C9DE2, police cursive type Caveat/Kalam ~50 px) x 1328-1535, y 745-800 + flèche courbe vers le cercle x 1545-1580, y 690-760"
+  ],
+  "animation": "181.25 voile bleu clair balaie l'écran ; 181.5 fond bleu ; 182.0 rectangle et cercle apparaissent (fondu) ; 182.25 mascotte monte de derrière le rectangle ; 182.75 bulle « Thanks for watching! » ; 182.75-183.5 « Subscribe » s'écrit lettre à lettre puis la flèche (183.25) ; fixe jusqu'à 187.13",
+  "reutilisation": "Même carte de fin que projets/metabot-meet-your-new-ai-data-assistant (cartes/fin_fond.png, fin_elements.png, fin_titre.png, fin_manuscrit.png) : réutiliser avec « Merci de votre attention ! » + « Abonnez-vous »."
+ },
+ "_doc_analyse": "Instants relevés à 4 images/s (ffmpeg fps=4) sur la vidéo d'origine ; planche 2 s sert à la lecture d'ensemble (ses étiquettes ont jusqu'à ~1 s de retard par endroits : toujours préférer les relevés 4 i/s). actions[].t = instant où le curseur ARRIVE sur la cible (type survol) ou où le clic a lieu (type clic, ±0.25 s : le clic est déduit de l'état « bouton foncé » ou du changement de page à 4 i/s) ; type carte/attente/fondu = élément de montage ou de page. actions[].phrase = indice de phrases[] pendant laquelle l'action a lieu. Zooms : zooms[] = [début_entrée, fin_entrée, début_sortie, fin_sortie, facteur] ; centres[] = point fixe du zoom en px de la vidéo 1920×1078 ; la bulle face cam et la pastille d'étape ne sont pas zoomées. Les écrans sont ceux de Metabase v65 (fonctions AI exploration > Research, pages /question/research/…). Aucune clé d'API ni donnée sensible visible. Le texte du chat « AI chat » (16-24.5) est une maquette illustrative (texte exact lu plus bas dans consignes_ia.maquette).",
+ "consignes_ia": [
+  {
+   "t_debut": 40.9,
+   "t_fin": 41.0,
+   "envoi_t": 44.45,
+   "ou": "Metabase > New > AI exploration > Research (champ « What do you want to research? »)",
+   "texte": "Why did lost sales spike last week?",
+   "mode": "collé d'un coup (aucune frappe visible), envoi par le bouton « Create plan »"
+  },
+  {
+   "t_debut": 169.9,
+   "t_fin": 170.0,
+   "envoi_t": 177.35,
+   "ou": "Page Summary (document éditable) de la recherche",
+   "texte": "Lost sales jumped last week, and it really comes down to two things: pumpkin shortages in Japan and late deliveries in Toronto.",
+   "mode": "collé d'un coup ; enregistré par « Save » (toast « Document saved »)"
+  },
+  {
+   "t_debut": 17.75,
+   "envoi_t": 17.75,
+   "ou": "Maquette « AI chat » de la face cam (illustration, pas une vraie manip)",
+   "texte": "What happened to lost sales?",
+   "maquette": "Réponse (défile, tronquée) : « Lost sales rose sharply last week compared with the previous period. Several factors may have contributed to this change. First, inventory levels at a number of locations appear to have been lower than usual, which may have led to stockouts during peak demand. Second, there may have been delays in deliveries to certain regions, although the data does not clearly indicate which regions were most affected or for how long. Third, seasonal demand around Halloween could have amplified the impact of these issues, particularly for popular varieties. It is also worth considering whether pricing changes, promotions, weather, or regional events played a role. To better understand the root cause, you may want to break down lost sales by store, country, product variety, and delivery status, and compare the results against historical trends for the same period. Additionally, reviewing supplier performance, hub capacity, and order fulfillment times could provide further insight. You might also look at whether certain customer segments or channels were disproportionately affected. In summary, the spike is likely the result of a combination of supply constraints and demand factors, but further analysis would be needed to determine the exact cause and the most effective next steps for your team. …» (texte lisible seulement partiellement, flou ; pastille finale « Not exactly meeting-ready »)"
+  }
+ ],
+ "rapport_recherche": {
+  "plan_genere_par_IA_t58": {
+   "titre_projet": "Why did lost sales spike last week? (initialement « New research - October 30, 2026 »)",
+   "chat_gauche": [
+    "bulle utilisateur grise : Why did lost sales spike last week?",
+    "« Worked for 41 seconds > » (replié)",
+    "The timeline tells a clear story already — the week of Oct 17–19 saw massive hub shortages at Chiba (Japan) and Lancaster (US), plus a storm-driven delivery delay. Let me set this up so you can dig into each hypothesis.",
+    "« Worked for 6 seconds > » (replié) ; « Thought briefly > » (replié)",
+    "Here's what the timeline and metrics already suggest, and what to look for in each group:",
+    "### What likely happened last week : « The **Hub events** timeline (now overlaid on your charts) pinpoints three overlapping shocks in the week of Oct 17–19: » + tableau Date | Event | Scale (lignes dans objets_donnees) + « Japan and the US both got hit simultaneously, right before the Halloween peak when demand is highest. »",
+    "### What each group helps you test (puces avec liens métriques bleus) : « Lost sales by Country & Variety — confirms that Japan and the US account for the spike, and whether Carving/Cooking varieties dominate. » / « Lost sales to hub shortages by Country & Variety — isolates how much of the spike is directly from the Chiba and Lancaster shortages vs. other causes. » / « Lost sales to late deliveries by Country & Variety — checks whether the Lancaster storm also drove a late-delivery wave on top of the shortage. » / « On-time delivery rate by Country, Hub & Delay Cause — shows whether on-time rates collapsed at those specific hubs, and … » (coupé)",
+    "champ de saisie bas gauche : placeholder « Ex. What recent events might be impacting our signups? » ; mention « AI can make mistakes. Double check your plan and modify it as needed. »"
+   ],
+   "colonne_droite": "Titre « Research plan », bouton « + Metrics » (haut droit), chip timeline « Hub events » + bouton « + », puis 4 cartes métriques (icône ⊿ + nom + chips de dimensions) ; en bas : interrupteur « Use AI to analyze and order results » (activé)",
+   "cartes_metriques": [
+    {
+     "nom": "Lost sales",
+     "dimensions_chips": [
+      "City Key",
+      "City Name",
+      "Local Date",
+      "+3"
+     ]
+    },
+    {
+     "nom": "Lost sales to hub shortages",
+     "dimensions_chips": [
+      "City Key",
+      "City Name",
+      "Local Date",
+      "+3"
+     ]
+    },
+    {
+     "nom": "Lost sales to late deliveries",
+     "dimensions_chips": [
+      "City Key",
+      "City Name",
+      "Local Date",
+      "+3"
+     ]
+    },
+    {
+     "nom": "On-time delivery rate",
+     "dimensions_chips": [
+      "City Key",
+      "City Name",
+      "Cooking Units",
+      "+14"
+     ]
+    }
+   ]
+  },
+  "resultats_t94": {
+   "navigation": "Colonne gauche : onglets « All » / ★ (étoilés) / bulle commentaires + icône filtre ; « Summary » ; « Initial investigation 18h » > groupes de métriques > pages dimensions ; entrée racine « ↳ Lost sales to late deliveries → Local … 18h » (sous-investigation). URL /question/research/2/page/N : 55 = hub shortages / City Name, 58 = hub shortages / Country Name, 59 = hub shortages / Variety Name, 57 = hub shortages / Local Date (Day of week), 60 = late deliveries / City Name, /summary",
+   "arbre": [
+    "Summary",
+    "Initial investigation (18h)",
+    "  Lost sales to hub shortages : City Name, Country Name, Variety Name, Local Date (Day of week)",
+    "  Lost sales to late deliveries : City Name, Local Date, Country Name, Local Date (Day of week)",
+    "  Lost sales",
+    "↳ Lost sales to late deliveries → Local … (18h)"
+   ],
+   "pages_graphiques": [
+    {
+     "page": 55,
+     "titre": "Lost sales to hub shortages by City Name",
+     "type": "barres verticales bleues (#509EE3) triées décroissant, étiquettes de villes inclinées",
+     "valeurs_lisibles": "axe Y $0.00 / $875.00 / $1.8k / $2.6k / $3.5k ; Tokyo $3,385.14, Kashiwa $2,481.93, Yokohama ~2.2k, Kawasaki ~1.5k, Saitama $1,518.00, puis Philadelphia, Washington, Baltimore, New York, London, Kingston, Toronto ($99.72), Hamilton, Ottawa, Pittsburgh, Berlin, Birmingham, Bristol, Dresden, Ha(mburg)…",
+     "etoile": "jaune (déjà étoilée)"
+    },
+    {
+     "page": 58,
+     "titre": "Lost sales to hub shortages by Country Name",
+     "type": "carte du monde (régions choroplèthes bleues), légende $0.00 / $223.75 / $581.70 / $2.2k / $11.1k+ ; Japon et USA/Canada colorés (Japon le plus foncé)"
+    },
+    {
+     "page": 59,
+     "titre": "Lost sales to hub shortages by Variety Name",
+     "type": "barres horizontales bleues : Carving (~$11.9k, tooltip $11,955.16), Cooking ($2,217.96), Mini (~0) ; axe X $0 à $12,000.00"
+    },
+    {
+     "page": 57,
+     "titre": "Lost sales to hub shortages by Local Date (Day of week)",
+     "type": "barres verticales bleues : Sunday ~$8.5k, Monday ~$2.7k, Tuesday ~$1.0k, Wednesday ~0, Thursday ~$0.2k, Friday ~0.1k ; axe Y $0.00 à $10.0k par $2.5k"
+    },
+    {
+     "page": 60,
+     "titre": "Lost sales to late deliveries by City Name",
+     "type": "barres violettes (#7172AD) : Toronto $2,790.72, London, Philadelphia ($1,984.80), New York, Manchester, Washington, Baltimore, Birmingham, Pittsburgh, Bristol, Kingston, Tokyo, Leeds, Ottawa, Hamilton, Kawasaki, Kashiwa, Berlin, Hamburg… ; axe Y $0.00 / $750.00 / $1.5k / $2.3k / $3.0k"
+    }
+   ],
+   "barre_outils_sous_graphique": "‹  ★  commentaire  « Add to Summary »  …  › ; infobulles « Star » / « Remove star » / « Add comment » / « Add to Summary » / « More actions »",
+   "findings": "Panneau « FINDINGS » (petit libellé en haut à droite du graphique) listant des pastilles qui s'ajoutent quand on survole un point : Tokyo (top city) @~116.2, Japan (top country) @119.5, Carving (top variety) @~125.9, Sunday (peak day) @~130.0, Toronto (late deliveries) @136.5 ; sur Summary, après saisie du texte, Japan et Toronto sont cochées (✓) et les mots du texte correspondants soulignés",
+   "toasts": [
+    "« Added to Summary [View] × » bas-gauche (noir #2B2F36, texte blanc) @152.25, ~156.4, 163.5",
+    "« ✓ Document saved × » @177.9"
+   ]
+  },
+  "summary_t166": "Titre « Summary », icône historique ; paragraphe collé ; cartes empilées : « Lost sales to hub shortages by City Name » (barres), « Lost sales to hub shortages by Variety Name » (barres horizontales), puis « Lost sales to late deliveries by City Name » ; menu « … » sur chaque carte ; bouton bleu « Save » (visible quand édité)",
+  "attente_recherche": "Dans la vidéo : 44.9 -> 58.0 = 13 s à l'écran pour le plan (« Worked for 41 seconds » : montage accéléré/coupé) ; 93.75 -> 94.0 = coupe nette entre le plan et les résultats (Start research non montré)"
+ },
+ "objets_donnees": {
+  "collection": "« Pumpkin operations » (fil d'Ariane du dashboard) ; sous-collections/personnelle : « Abed Habib's Personal Collection / archive » (visible dans les résultats) ; « Personal collection » proposé comme destination de la recherche",
+  "dashboard": {
+   "nom": "Pumpkin season ops",
+   "id_url": 133,
+   "url": "/dashboard/133-pumpkin-season-ops?country=&date=&tab=100-overview&time_grouping=week&variety=",
+   "onglets": [
+    "Overview (id 100)",
+    "Countries & stores",
+    "Supply chain",
+    "Halloween outlook"
+   ],
+   "filtres": [
+    "Country (texte)",
+    "Variety (texte)",
+    "Date",
+    "Time grouping: Week (x)"
+   ],
+   "cartes_overview": [
+    {
+     "titre": "Revenue",
+     "type": "scalaire avec tendance",
+     "valeur": "$385,197 (flèche ▼ rose)",
+     "sous_texte": "Oct 25–31, 2026, -1.84% vs. las… +1"
+    },
+    {
+     "titre": "Season plan banked",
+     "type": "scalaire avec image de citrouille orange",
+     "valeur": "80%",
+     "sous_texte": "of the season's revenue plan, banked"
+    },
+    {
+     "titre": "Fill rate",
+     "type": "jauge (rouge/jaune/vert, aiguille vers la droite)",
+     "valeur": "97.8 %"
+    },
+    {
+     "titre": "Lost sales",
+     "type": "scalaire rouge #E05F6F",
+     "valeur": "$58,008"
+    },
+    {
+     "titre": "Lost sales",
+     "type": "aire (courbe + remplissage rose #F9A8B2, ligne #CA6B81) hebdo",
+     "axe_x": "30 août 2026 à 25 oct 2026 (ticks : August 30, September 13, September 27, October 11, October 25, 2026)",
+     "axe_y": "$0, $13k, $25k",
+     "forme": "montée progressive de ~1k à ~5k puis 8k (11 oct) puis pic ~25k (semaine du 18 oct) et retombée ~9k (25 oct)",
+     "annotation_evenements": "AUCUN marqueur d'événement visible sur le graphique"
+    },
+    {
+     "titre": "Pumpkins sold by variety",
+     "type": "donut",
+     "total": "433,575",
+     "parts": "Carving 49% (orange #EF8C34), Mini (violet #A57EC0), Cooking (jaune #F4D44C)"
+    },
+    {
+     "titre": "Revenue and plan per day",
+     "type": "(coupé en bas, non visible)"
+    },
+    {
+     "titre": "Weekly revenue",
+     "type": "(coupé en bas, non visible)"
+    }
+   ]
+  },
+  "timeline_evenements": {
+   "nom": "Hub events",
+   "description": "chronologie (timeline) utilisée dans le plan et « overlaid on your charts »",
+   "evenements": [
+    {
+     "date": "Oct 17 (2026)",
+     "event": "Chiba hub ran short",
+     "echelle": "305 Carving pumpkins, 7 s… (coupé ; probablement « 7 stores »)",
+     "pays": "Japan"
+    },
+    {
+     "date": "Oct 18",
+     "event": "Chiba hub ran short again",
+     "echelle": "1,349 Carving + Cooking p… (coupé : pumpkins)",
+     "pays": "Japan"
+    },
+    {
+     "date": "Oct 18",
+     "event": "Storm at Lancaster hub",
+     "echelle": "12 runs slowed — US",
+     "pays": "US"
+    },
+    {
+     "date": "Oct 19",
+     "event": "Lancaster hub ran short",
+     "echelle": "465 Cooking pumpkins, 15… (coupé)",
+     "pays": "US"
+    }
+   ],
+   "icone_et_couleur": "chip bleu clair #E6F0FB texte bleu « Hub events »"
+  },
+  "metriques": [
+   {
+    "nom": "Lost sales",
+    "role": "somme des ventes perdues (probable lost_revenue_usd) ; 3 « lost sales » = métriques de la bibliothèque (library)"
+   },
+   {
+    "nom": "Lost sales to hub shortages",
+    "role": "ventes perdues dues aux ruptures de hub (probable lost_shortage_usd) ; ensemble ~ $11.9k Carving"
+   },
+   {
+    "nom": "Lost sales to late deliveries",
+    "role": "ventes perdues dues aux retards de livraison (probable lost_late_usd)"
+   },
+   {
+    "nom": "On-time delivery rate",
+    "role": "taux de livraison à l'heure ; dimensions City Key, City Name, Cooking Units, +14 (autre table, avec Hub, Delay Cause)"
+   },
+   {
+    "nom": "(dashboard) Revenue, Season plan banked, Fill rate",
+    "role": "cartes du dashboard, pas citées par la voix"
+   }
+  ],
+  "dimensions_table_fait": {
+   "note": "une seule table de faits quotidienne par magasin/variété semble alimenter les 3 métriques « Lost sales… »",
+   "colonnes_visibles_dans_Lost_sales_dimensions": [
+    "City Key",
+    "City Name",
+    "Local Date",
+    "Store ID",
+    "Season Day",
+    "Days Ago",
+    "Store Name",
+    "Country Code",
+    "Country Name",
+    "Ly Gross Margin Usd",
+    "Gross Margin Usd",
+    "Plan Gross Margin Usd",
+    "Delivery Cost Usd",
+    "Online Revenue Usd",
+    "Cogs Usd",
+    "Ly Revenue Usd",
+    "Ly Revenue Full Usd",
+    "Revenue Usd",
+    "List Revenue Usd",
+    "Plan Revenue Usd",
+    "Plan Revenue Full Usd",
+    "Units Sold",
+    "Units Requested",
+    "Ly Units",
+    "Plan Units",
+    "Units Lost",
+    "Shrink Transit Usd",
+    "Shrink Usd",
+    "Lost Revenue Usd",
+    "Lost Demand Usd",
+    "Stockout Minutes",
+    "Lost Late Usd",
+    "Lost Shortage Usd",
+    "Is Weekend",
+    "Store Format",
+    "Variety Name",
+    "Open Minutes",
+    "Region Code",
+    "Region Name",
+    "Shrink Shelf Usd"
+   ],
+   "cochees_par_defaut": [
+    "City Key",
+    "City Name",
+    "Local Date",
+    "Store ID",
+    "Country Name",
+    "Variety Name"
+   ],
+   "cochees_par_le_presentateur": [
+    "Store Name (88.5)",
+    "Region Name (89.9, à confirmer)"
+   ]
+  },
+  "projets_de_recherche_passes": [
+   {
+    "nom": "Why are some stores missing their sales targets?",
+    "activite": "Last activity · 10 minutes ago"
+   },
+   {
+    "nom": "Are we running a business or a pumpkin circus?",
+    "activite": "Last activity · an hour ago"
+   },
+   {
+    "nom": "Are our delivery trucks taking vacations?",
+    "activite": "Last activity · an hour ago"
+   },
+   {
+    "nom": "Did our pumpkins ghost us?",
+    "activite": "Last activity · an hour ago"
+   }
+  ],
+  "suggestions_page_ask": [
+   "What is the median clean lap time breakdown by tyre compound for Race and Sprint sessions?",
+   "Compare laps completed across teams broken down by tyre compound.",
+   "Compare red flags across countries",
+   "How many penalties issued by session type (Race, Qualifying, Sprint, Practice)?"
+  ],
+  "questions_sauvegardees": "aucune question classique ; la recherche s'enregistre en projet « Why did lost sales spike last week? » (id 2) dans la collection personnelle (archive)",
+  "ecrans_admin": "AUCUN écran d'administration / réglages IA montré",
+  "donnees_a_recreer": "Dans Metabase FR : table de faits quotidienne (ville, magasin, pays, région, variété Carving/Cooking/Mini, date locale, lost_revenue_usd, lost_shortage_usd, lost_late_usd…) avec Tokyo (Japon) en tête des ruptures de hub (3385.14), Kashiwa 2481.93, Saitama 1518.00, Carving 11955.16 / Cooking 2217.96 / Mini ~0 sur ruptures, Sunday ~8.5k ; retards de livraison : Toronto 2790.72 en tête, Philadelphia 1984.80 ; chronologie « Hub events » avec 4 événements ci-dessus (adapter aux libellés FR)"
+ }
+}

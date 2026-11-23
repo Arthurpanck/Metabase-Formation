@@ -1,0 +1,131 @@
+{
+ "_doc": "Doublage FR de « New in v65: AI Research mode » (066, 187,13 s), rejoué dans Metabase 0.65.6.3 en français avec la vraie Recherche (IA), voix féminine, même tempo. t = instant (s) dans la vidéo d'origine où commence la phrase EN correspondante (storyboard.json > phrases). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 33 planches de travail/new-in-v65-ai-research-mode/contexte/ et les captures de travail/new-in-v65-ai-research-mode/ecran/. Regroupements : 05+06 (25,04 : titre « Mode Recherche » des cartes, 4 cartes Par catégorie/État/source/date), 25+26 (129,12 : commandes sans saut, puis survol de « Panier moyen » 130,75). 0-34,4 s : la voix suit le motion design FR (cartes_fr.json : bond de la courbe, « Que s'est-il passé ? », 4 branches, Chat IA « mur de texte », mode Recherche), cité sans « » (absent des captures Metabase). Histoire transposée : bond du chiffre d'affaires en janvier 2027 (Sample Database) au lieu de « lost sales last week » ; métriques « Chiffre d'affaires », « Nombre de commandes », « Panier moyen » ; chronologie « Événements commerciaux » (événement « Nouvelle grille tarifaire » au 1er janvier 2027, dit sans « » : l'écran le colle à sa date). 94-115 s volontairement générique (ordre des graphiques et premier graphique affiché variables d'une prise à l'autre) ; à 88,5 la dimension cochée n'est pas nommée (choix de l'IA variable). Aucun texte de l'IA cité. Chiffres d'écran : +55,96 % -> 56 %, panier 56 $ -> 81,01 $ (+42,23 %) -> 42 %. « Marabot » = Metabot, dit « l'IA ». Aucune mention de version, d'abonnement, de pouce ni de lien ; dernière phrase (version 65) remplacée par une invitation. texte_oral : « 1er » -> premier ; « $ » -> dollars.",
+ "repliques": [
+  {
+   "t": 0.88,
+   "texte": "Un bond pareil sur votre tableau de bord… Que s'est-il passé ?"
+  },
+  {
+   "t": 6.06,
+   "texte": "On creuse : quelle catégorie ? Quel État ? Une question de prix ? Que faire ?"
+  },
+  {
+   "t": 11.96,
+   "texte": "Et on passe d'un graphique à l'autre pour comprendre."
+  },
+  {
+   "t": 16.42,
+   "texte": "Bien sûr, on peut interroger une IA… mais on obtient un mur de texte, pas vraiment présentable en réunion."
+  },
+  {
+   "t": 25.04,
+   "texte": "Place au mode Recherche : plutôt que de tout fouiller, l'IA explore vos données selon les dimensions qui comptent."
+  },
+  {
+   "t": 33.66,
+   "texte": "Voyons ça."
+  },
+  {
+   "t": 34.58,
+   "texte": "Je clique sur « Nouveau », « Exploration IA », puis « Recherche », et je colle ma question."
+  },
+  {
+   "t": 41.74,
+   "texte": "Pourquoi ce bond en janvier 2027 ?"
+  },
+  {
+   "t": 44.52,
+   "texte": "Puis « Créer le plan »."
+  },
+  {
+   "t": 46.74,
+   "texte": "L'IA parcourt les métriques que nous avons déjà définies, garde les plus utiles et prépare un « Plan de recherche »."
+  },
+  {
+   "t": 55.92,
+   "texte": "On la voit réfléchir."
+  },
+  {
+   "t": 58.32,
+   "texte": "Une fois fini, je peux relire le plan avant de lancer la recherche."
+  },
+  {
+   "t": 63.56,
+   "texte": "Elle a aussi repéré nos « Événements commerciaux » de la période."
+  },
+  {
+   "t": 69.96,
+   "texte": "Puis les métriques qui comptent : « Chiffre d'affaires », « Nombre de commandes » et « Panier moyen »."
+  },
+  {
+   "t": 77.5,
+   "texte": "Pour chaque métrique, j'ouvre sa carte, ici « Chiffre d'affaires », et je choisis les dimensions à explorer."
+  },
+  {
+   "t": 87.14,
+   "texte": "J'en coche une de plus, idem pour les autres si besoin, puis « Démarrer la recherche »."
+  },
+  {
+   "t": 94.16,
+   "texte": "Voici les résultats."
+  },
+  {
+   "t": 95.86,
+   "texte": "Chacune de nos trois métriques devient une série de graphiques à explorer."
+  },
+  {
+   "t": 101.76,
+   "texte": "À gauche, un groupe par métrique : chiffre d'affaires, commandes, panier moyen."
+  },
+  {
+   "t": 107.88,
+   "texte": "Un graphique par dimension."
+  },
+  {
+   "t": 110.08,
+   "texte": "Je peux parcourir chaque graphique pour repérer ce qui a bougé."
+  },
+  {
+   "t": 115.3,
+   "texte": "Par date : en janvier 2027, le chiffre d'affaires bondit de 56 %."
+  },
+  {
+   "t": 120.66,
+   "texte": "Je superpose les « Événements commerciaux » : le 1er janvier, une nouvelle grille tarifaire.",
+   "texte_oral": "Je superpose les Événements commerciaux : le premier janvier, une nouvelle grille tarifaire."
+  },
+  {
+   "t": 129.12,
+   "texte": "Les commandes, elles, montent sans à-coup. Voyons le « Panier moyen »."
+  },
+  {
+   "t": 134.32,
+   "texte": "Et là, une vraie marche en janvier 2027 : de 56 $ à 81 $, soit 42 % de plus.",
+   "texte_oral": "Et là, une vraie marche en janvier 2027 : de 56 à 81 dollars, soit 42 % de plus."
+  },
+  {
+   "t": 141.06,
+   "texte": "Le plus intéressant : je peux réunir ces graphiques dans un résumé à partager."
+  },
+  {
+   "t": 147.38,
+   "texte": "Le chiffre d'affaires par date : une étoile, puis « Ajouter au résumé ». Même chose pour le nombre de commandes."
+  },
+  {
+   "t": 158.1,
+   "texte": "Et enfin le panier moyen par date, ajouté lui aussi. J'ouvre le « Résumé » : mes trois graphiques sont là."
+  },
+  {
+   "t": 166.22,
+   "texte": "J'ajoute ma conclusion : le bond de janvier 2027 tient à la nouvelle grille tarifaire. Panier moyen : plus de 40 % ; commandes : à peine 9 %."
+  },
+  {
+   "t": 177.42,
+   "texte": "Je sauvegarde : le résumé est prêt à partager avec l'équipe."
+  },
+  {
+   "t": 182.2,
+   "texte": "À vous de lancer votre propre recherche !"
+  }
+ ]
+}
