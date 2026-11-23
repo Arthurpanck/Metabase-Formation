@@ -1,0 +1,51 @@
+{
+ "titre": "Groupes et autorisations dans Metabase",
+ "source": null,
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json donne les instants cibles (référence de tempo)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Morel",
+  "email_prefixe": "alex.morel"
+ },
+ "montage": {
+  "duree": 72,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [],
+  "cartes": [],
+  "fondu_debut": [
+   18.6,
+   19.0
+  ],
+  "fondu_fin": [
+   80,
+   81
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "demo": {
+  "camille_email": "camille.durand@example.com",
+  "camille_password": "Ventes-Demo-2026!"
+ }
+}
