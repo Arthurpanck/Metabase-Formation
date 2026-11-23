@@ -270,6 +270,27 @@ def controler(en, fr):
     if fr.count("<") != fr.count(">"): pb.append("chevrons déséquilibrés")
     return pb
 
+def cmd_controler(a):
+    """Contrôle d'un ou plusieurs fichiers de réponse T/traduit/<page>.json (pour les traducteurs)."""
+    src = os.path.join(a.travail, "a_traduire"); dst = os.path.join(a.travail, "traduit")
+    cibles = a.pages.split(",") if a.pages else []
+    total_pb = 0
+    for rel in cibles:
+        rel = rel.strip()
+        segs = {str(x["id"]): x["en"] for x in json.load(open(os.path.join(src, rel + ".json"), encoding="utf-8"))["segments"]}
+        f = os.path.join(dst, rel + ".json")
+        if not os.path.exists(f): print(f"{rel} : MANQUANT {f}"); total_pb += 1; continue
+        try: rep = json.load(open(f, encoding="utf-8"))
+        except Exception as e: print(f"{rel} : JSON invalide : {e}"); total_pb += 1; continue
+        manq = [i for i in segs if i not in rep]
+        pbs = [(i, controler(segs[i], rep[i])) for i in segs if i in rep]
+        pbs = [(i, p) for i, p in pbs if p]
+        for i, p in pbs: print(f"{rel} #{i} : {'; '.join(p)}")
+        if manq: print(f"{rel} : {len(manq)} id manquants : {manq[:20]}")
+        total_pb += len(pbs) + len(manq)
+        if not pbs and not manq: print(f"{rel} : OK ({len(segs)} segments)")
+    sys.exit(1 if total_pb else 0)
+
 def cmd_fusionner(a):
     src = os.path.join(a.travail, "a_traduire"); dst = os.path.join(a.travail, "traduit")
     os.makedirs(a.trad, exist_ok=True)
@@ -498,7 +519,7 @@ def cmd_construire(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["extraire", "fusionner", "construire"])
+    ap.add_argument("cmd", choices=["extraire", "fusionner", "construire", "controler"])
     ap.add_argument("--cache", default=os.path.expanduser("~/cache_doc"))
     ap.add_argument("--travail", default=os.path.expanduser("~/travail_doc"))
     ap.add_argument("--trad", default="doc_fr/_trad")
@@ -506,4 +527,4 @@ if __name__ == "__main__":
     ap.add_argument("--pages", help="préfixes d'identifiants de page, séparés par des virgules")
     ap.add_argument("--seuil-commun", type=int, default=8)
     a = ap.parse_args()
-    {"extraire": cmd_extraire, "fusionner": cmd_fusionner, "construire": cmd_construire}[a.cmd](a)
+    {"extraire": cmd_extraire, "fusionner": cmd_fusionner, "construire": cmd_construire, "controler": cmd_controler}[a.cmd](a)
