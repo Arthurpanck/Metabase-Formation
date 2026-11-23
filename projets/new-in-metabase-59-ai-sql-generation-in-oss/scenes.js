@@ -66,6 +66,11 @@ module.exports = (M) => {
       const page = P();
       await catalogue(page);
       await corrigerTraduction(page);
+      await page.addInitScript(() => {
+        const f = (n) => { if (n.nodeType === 3 && /mathieu\d+@example\.com/.test(n.data)) n.data = n.data.replace(/mathieu\d+@example\.com/g, 'mathieu@example.com'); };
+        new MutationObserver(ms => ms.forEach(m => { f(m.target); m.addedNodes.forEach(a => { f(a); if (a.querySelectorAll) { const w = document.createTreeWalker(a, 4); while (w.nextNode()) f(w.currentNode); } }); }))
+          .observe(document, { subtree: true, childList: true, characterData: true });
+      });
       await page.reload();
       await page.getByText(/Mathieu/).first().waitFor({ timeout: 20000 }).catch(() => {});
       await moveTo(css(1480, 800).x, css(1480, 800).y, 0.05);
@@ -83,7 +88,11 @@ module.exports = (M) => {
       await hoverAt(10.5, admin, { dur: 0.6 });
       await clickAt(10.9, admin, { dur: 0.1 });
       const onglet = visible(page.getByRole('link', { name: 'IA', exact: true }).or(page.getByText('IA', { exact: true })));
-      await onglet.waitFor(); await peint(); anchor(11.1); await shot('admin');
+      await onglet.waitFor();
+      // ancre au RENDU de la page « Général » (QA : en-tête seul 11,1-11,3 s si l'ancre suit l'apparition de la barre)
+      await visible(page.getByText(/^Général$/)).waitFor({ timeout: 20000 }).catch(() => {});
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
+      await peint(); anchor(11.1); await shot('admin');
 
       // 12,0 → 12,35 : onglet « IA » → « Fonctionnalités IA »
       await hoverAt(12.0, onglet, { dur: 0.7 });
@@ -104,6 +113,7 @@ module.exports = (M) => {
       await haiku.waitFor(); await peint(); anchor(20.0); await shot('modeles');
       await hoverAt(21.25, haiku, { dur: 0.7 });
       await clickAt(22.4, haiku, { dur: 0.1 });
+      await page.evaluate(() => document.activeElement && document.activeElement.blur());   // pas de texte surligné dans le champ (QA)
       await sleep(300); anchor(22.6); await shot('modele_choisi');
 
       // 24,25 → 24,9 : applications ; 25,8 : application principale
@@ -125,7 +135,9 @@ module.exports = (M) => {
       await hoverAt(27.5, sql, { dur: 0.4 });
       await clickAt(27.8, sql, { dur: 0.1 });
       const editeur = page.locator('.cm-content').first();
-      await editeur.waitFor(); await page.getByText(/Écrivez votre SQL ici/).first().waitFor(); await peint();
+      await editeur.waitFor(); await page.getByText(/Écrivez votre SQL ici/).first().waitFor();
+      await visible(page.getByText(/^8 tables$/)).waitFor({ timeout: 20000 }).catch(() => {});   // panneau de référence rempli (QA : éditeur à moitié affiché)
+      await peint();
       anchor(28.5); await shot('editeur');
 
       // 28,5 → 35,8 : curseur au repos dans l'éditeur, puis Ctrl + Maj + I
@@ -137,8 +149,9 @@ module.exports = (M) => {
       await boite.waitFor(); await peint(); anchor(35.95); await shot('boite');
 
       // 40,15 → 40,5 : « @ord » ; 42,9 : table « Orders »
-      const texte = '@ord';
-      for (let i = 0; i < texte.length; i++) { await at(40.05 + i * 0.15); await page.keyboard.type(texte[i]); }
+      // « @ » juste avant, puis « o » 40,15, « or » 40,3, « ord » 40,5 (frappe de l'original, QA)
+      const frappe = [[39.95, '@'], [40.15, 'o'], [40.3, 'r'], [40.5, 'd']];
+      for (const [t, c] of frappe) { await at(t); await page.keyboard.type(c); }
       const orders = visible(page.getByRole('option', { name: /^Orders/ }).or(page.getByText('Orders', { exact: true })));
       await orders.waitFor(); await peint(); anchor(40.75); await shot('mention_orders');
       await hoverAt(42.5, orders, { dur: 0.75 });
@@ -163,8 +176,7 @@ module.exports = (M) => {
       // ✓ vert à droite de l'éditeur (diff proposé) : pas de nom accessible stable en 0.65.6.3 -> par l'icône
       const accepter = visible(page.getByTestId('accept-proposed-changes-button'));
       await accepter.waitFor({ timeout: 180000 }); await peint();
-      M.log('boutons du diff', JSON.stringify(await page.locator('button:visible').evaluateAll(bs => bs.map(b =>
-        [b.getAttribute('aria-label'), b.getAttribute('data-testid'), b.querySelector('.Icon') && b.querySelector('.Icon').getAttribute('class')].join('|')))));
+      
       anchor(68.1); await shot('reponse');
 
       // 76,0 → 79,1 : ✓ « Accepter » (survol, infobulle) ; 81,4 : ▶ exécuter
@@ -178,6 +190,7 @@ module.exports = (M) => {
       await page.getByText(/Affichage de \d+ lignes|lignes?$/).first().waitFor({ timeout: 30000 }).catch(() => {});
       await page.locator('[data-testid="cell-data"]').first().waitFor({ timeout: 30000 });
       await peint(); anchor(81.75); await shot('resultats');
+      await hoverAt(82.3, null, { xy: css(1000, 420), dur: 0.5 });   // le curseur quitte ▶ (infobulle), comme l'original
 
       await at(88.2); anchor(88.2); await shot('fin');
     },

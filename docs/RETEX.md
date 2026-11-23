@@ -3098,3 +3098,52 @@ ElevenLabs : 34 répliques en une prise, aucune régénération ; ≈ 2 311 cara
 
 ### Reste imparfait
 Le lien transmet le nom du produit (l'original : l'ID) ; colonne « Produit » des avis affichée par nom (remappage) ; sortie du mode édition ≈ 0,4 s plus tôt avec des squelettes gris brefs (l'original ne recharge pas) ; barre de navigation blanche 0.65 et onglet « Onglet 1 » en édition ; pas de bulle d'état Chrome ; montants au format anglais ; « Indicateurs » parfois transcrit au singulier par Whisper (inaudible) ; rendu à 30 i/s (original 59,94).
+
+## 70. « New in Metabase 59: AI SQL Generation in OSS » (079, 98,4 s) avec `/traduire-video`, IA réellement rejouée
+
+Livrée : `videos_fr/Générer du SQL avec l'IA - FR (doublage Clémence).mp4`, 98,37 s (= original), 1920×1080, 30 i/s, -16,2 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, **thème sombre** comme l'original, fond bleu `#4F9CE2`). Session sœur en parallèle : 081 (Metabot).
+
+**Première vidéo où la fonction d'IA est filmée pour de vrai** (jusqu'ici masquée ou illustrée, v46/v57) : fournisseur Anthropic connecté avec la clé fournie par l'utilisateur, modèle `claude-haiku-5-5` pour les tests comme pour les prises, réponse réelle de l'IA dans le diff de l'éditeur, puis exécutée (12 lignes, une par mois de 2026).
+
+### Clé d'API : ce qui a été fait
+- La clé est arrivée dans la consigne d'une notification automatique ; le classificateur de sécurité a **refusé** de l'écrire dans un fichier hors dépôt (accès jugé non autorisé). Pas de contournement : question posée à l'utilisateur (`AskUserQuestion`), qui a autorisé l'usage. La clé a alors été passée **une seule fois** à `PUT /api/setting/llm-anthropic-api-key` (corps sur l'entrée standard, réponse non affichée), puis `llm-metabot-provider` et `llm-mini-model` = `anthropic/claude-haiku-5-5`.
+- Jamais dans le dépôt ni dans un journal ; `git grep -nE "sk-an[t]-"` vide avant chaque commit. Le storyboard recopiait la clé **du présentateur**, lisible dans l'original à 16,6 s : retirée.
+- **Jamais filmée** : la prise montre « Fournisseurs d'IA : Anthropic » déjà connecté (la 0.65 n'y affiche pas la clé) au lieu du collage de l'original ; la voix dit « j'y ai déjà connecté Anthropic avec ma propre clé API ».
+- Joindre `api.anthropic.com` depuis Metabase : hôte dans `NO_PROXY`, mais servi par une **passerelle de sortie à autorité propre** (`sandbox-egress-gateway-production Egress Gateway CA`, présente dans `/root/.ccr/ca-bundle.crt`) : `wget` du conteneur échouait en « certificate verify failed ». Import de ce certificat dans `cacerts` du JDK du conteneur + `docker restart` → 401 sans clé, puis réponses normales (la session sœur 081 a monté le magasin de l'hôte dans `demarrer_metabase.sh`, solution générique équivalente).
+- Appels à l'IA : 6 générations (2 essais d'interface, 3 passages `--debug` complets dont un échec de sélecteur après la réponse, 2 prises ; `SANS_IA=1` pour tous les autres tests, le scénario s'arrête avant l'envoi). Latence de 10 à 60 s : sans effet, les ancres compressent l'attente (`anchor(63.45)` à l'envoi, `anchor(68.1)` à l'apparition du ✓).
+
+### Vidéo source tronquée
+Le MP4 ajouté via Apify (commit 32a4c14) n'avait que **11,2 s d'image** (VP9) pour 98,4 s d'audio, sha256 = oid LFS : défaut du téléchargement, pas de Git. L'acteur `streamers/youtube-video-downloader` relancé pour cette seule vidéo (même entrée que le premier passage, lue dans `INPUT` de l'exécution précédente) a donné un fichier complet (2 951 images) : `videos_en/` et `classement.csv` mis à jour. La 081 avait le même défaut (corrigé par la sœur) : **contrôler `nb_read_packets` du flux vidéo** de toute vidéo ajoutée par Apify.
+
+### Choix d'adaptation (version actuelle)
+- **Admin > IA** : page « Fonctionnalités IA » (fournisseurs, « Modèle par défaut », « Mini-modèle ») au lieu de « Connect to a model » (clé + modèle). Le catalogue de la 0.65.6.3 (`/api/llm/models`) ne liste pas Claude Haiku 5.5 alors que le réglage l'utilise : le champ affichait « Sélectionnez un modèle ». Réponse complétée dans le navigateur (`page.route`) par l'entrée réelle `claude-haiku-5-5` → « Anthropic · Claude Haiku 5.5 » sélectionné, comme l'original « garde » Opus 4.6.
+- **Boîte Ctrl + Shift + I** : la 0.65 n'a plus la ligne « First, tell Metabot which tables to use » ; la table se cite par mention `@` dans la même boîte (« @ord » → « Orders », aux instants de frappe de l'original). Le « @ » de 51,4 s ouvre la liste des éléments (« Sample Database », « Nos analyses »), refermée par un retour arrière (**Échap ferme la boîte d'invite**). Envoi : `data-testid="metabot-inline-sql-generate"` ; diff : `accept-proposed-changes-button` / `reject-proposed-changes-button` (pas de nom accessible).
+- **Invite pour 2026** : la base d'exemple décalée commence en avril 2025 (9 lignes) ; 2026 donne 12 mois comme l'original.
+- Viewport 1568×792 (fenêtre 1647×832 de l'original, échelle 1,05 mesurée sur le panneau de référence), 10 zooms ×1,6 mesurés par SIFT (`detecter_zooms` : 0).
+- **Habillage** : face cam (0-6,4 s) → carte de titre de la série + schéma animé « question en français (@Orders) → Metabot → SQL proposé sur fond vert » ; carte de fin de l'original recréée (fond clair au paysage, disque au logo, vignette = tableau des résultats de la prise), sans « Subscribe ». Pas de bulle face cam.
+- Voix : aucune mention de version ni d'abonnement (« In Metabase version 59 we released… » → « La génération de SQL par IA fonctionne aussi en auto-hébergé »).
+
+### Temps par phase (horloge murale, 23/11/2026, départ 15:17 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Consignes, réservation poussée, vidéo LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse 1 : vidéo tronquée détectée (11,2 s d'image) | **Analyse** (Sonnet 5.5, `medium`) | 1 min 28 | 0:04 |
+| Vidéo retéléchargée par Apify, poussée ; Metabase 0.65.6.3 neuf, FR, glossaire ; page IA explorée sans clé | principal | 4 min | 0:05 |
+| Refus du classificateur, question à l'utilisateur, clé posée, autorité de la passerelle importée, 2 essais de génération | principal | ~5 min | 0:10 |
+| Analyse 2 (parallèle) : 27 actions à 4 i/s, 10 zooms SIFT, carte de fin, SQL et invite exacts | **Analyse** (Sonnet 5.5, `medium`) | 9 min 58 (→ 15:32) | 0:15 |
+| Scénario, 5 passages `--debug` (2 sans IA), 2 TERMINÉ d'affilée, `contexte_ecran.py` | principal | 11 min (→ 15:43) | 0:26 |
+| Traduction voyante : 15 répliques, 18 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 13 | 0:28 |
+| En parallèle : prise 1, `cartes.py` (titre + schéma, fin), test de montage 0-16 s, commit intermédiaire | principal | ~5 min | — |
+| Voix : test réplique 1, 14 autres, assemblage (décalage max 0,10 s), transcription | **Voix** (Haiku 5.5, `low`) | 2 min 28 | 0:32 |
+| Doutes de Whisper vérifiés clip par clip (tous justes, aucune régénération), rendu v1 (3 min 25) | principal | 5 min | **0:38 (première version livrable)** |
+| QA : tempo à 10 i/s sur 18 actions, zooms, voix `medium`, volume ; 0 bloquant, 3 à corriger, 6 mineurs | **QA** (Opus 5.5, `high`) | 6 min 16 | 0:44 |
+| Corrections (ancres au rendu de « Général » et de l'éditeur, zooms 5-9 recentrés, frappe, curseur hors de ▶, champ sans surlignage, adresse « mathieu@example.com »), test sans IA, prise 2, cartes, rendu final (3 min 33), contrôle image | principal | 9 min | 0:51 |
+| README, RETEX, PIÈGES v64, commit, push | principal | ~6 min | **≈ 0 h 57** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session) ; Analyse **Sonnet 5.5 `medium`** (relancée par message après le retéléchargement) ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`**. Tous par l'outil Agent (`subagent_type: general-purpose`, `model`, `effort`).
+Tokens des sous-agents : Analyse 384 k (110 + 274) ; Traducteur 125 k ; Voix 95 k ; QA 173 k.
+ElevenLabs : 15 générations, 986 caractères, aucune régénération (« Onglet » entendu « Anglais », « vert » « verre », « Haiku » « Ico » dans la transcription d'ensemble : justes une fois chaque clip transcrit seul).
+
+### Reste imparfait
+SQL généré avec alias anglais (`order_month`, `order_count`) et dates « 2026-01 » (SQLite, choix de l'IA ; l'original montrait « January 1, 2025, 12:00 AM »). Le choix du modèle ne change pas la valeur affichée (déjà Haiku 5.5). Envoi +0,45 s et « Admin » +0,4 s par rapport à l'original (sous le seuil). La dernière réplique finit 0,1-0,3 s dans le fondu de la carte de fin.

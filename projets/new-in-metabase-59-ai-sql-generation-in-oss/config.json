@@ -70,7 +70,7 @@
     31.5,
     33.85,
     34.75,
-    60,
+    155,
     175,
     1.59
    ],
@@ -79,7 +79,7 @@
     37.6,
     54.6,
     55.6,
-    60,
+    155,
     175,
     1.6
    ],
@@ -88,7 +88,7 @@
     59.0,
     63.9,
     64.9,
-    60,
+    155,
     175,
     1.59
    ],
@@ -97,7 +97,7 @@
     69.1,
     75.6,
     76.4,
-    60,
+    155,
     175,
     1.58
    ],
@@ -106,7 +106,7 @@
     78.7,
     78.9,
     79.7,
-    1559,
+    1509,
     177,
     1.58
    ],
@@ -120,7 +120,7 @@
     1.59
    ]
   ],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard (SIFT), CSS = (px-137, py-124) x 1568/1647 ; zooms 5-8 (éditeur, boîte d'invite, réponse) recentrés sur la boîte de la 0.65 : point fixe (60, 175) CSS (le texte commence à x = 34 CSS)",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard (SIFT), CSS = (px-137, py-124) x 1568/1647 ; zooms 5-8 (éditeur, boîte d'invite, réponse) recentrés sur la boîte de la 0.65 : point fixe (155, 175) CSS (après QA : bande bleue de 98 px à x = 60) ; zoom 9 (✓ ✗ ▶) à x = 1509 (bande à droite à 1559)",
   "fondu_debut": [
    6.4,
    6.6

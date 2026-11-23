@@ -1,6 +1,6 @@
 # New in Metabase 59: AI SQL Generation in OSS (079) → « Générer du SQL avec l'IA »
 
-Livrée : `videos_fr/Générer du SQL avec l'IA - FR (doublage Clémence).mp4` (98,4 s = original, Metabase 0.65.6.3 FR, édition libre, thème sombre, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §69.
+Livrée : `videos_fr/Générer du SQL avec l'IA - FR (doublage Clémence).mp4` (98,4 s = original, Metabase 0.65.6.3 FR, édition libre, thème sombre, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §70.
 
 **La génération SQL est rejouée réellement** : fournisseur Anthropic connecté avec la clé de l'utilisateur, modèle `claude-haiku-5-5`, réponse réelle de l'IA filmée (le SQL varie d'une prise à l'autre).
 
@@ -17,7 +17,7 @@ Livrée : `videos_fr/Générer du SQL avec l'IA - FR (doublage Clémence).mp4` (
 ## Clé d'API : jamais dans le dépôt
 La clé Anthropic est passée **une fois** à l'API de paramètres du Metabase local (`PUT /api/setting/llm-anthropic-api-key`, corps lu sur l'entrée standard, réponse non affichée), **avant** la prise. La page où on la saisit n'est jamais filmée : la prise montre « Fournisseurs d'IA : Anthropic » déjà connecté (la clé n'y apparaît pas). Avant chaque commit, `git grep -nE "sk-an[t]-"` doit ne rien renvoyer.
 
-Metabase (Java) doit faire confiance à la passerelle de sortie du conteneur pour joindre `api.anthropic.com` (hors proxy) : importer l'autorité « sandbox-egress-gateway-production Egress Gateway CA » de `/root/.ccr/ca-bundle.crt` dans le magasin `cacerts` du conteneur, puis `docker restart metabase` (RETEX §69).
+Metabase (Java) doit faire confiance à la passerelle de sortie du conteneur pour joindre `api.anthropic.com` (hors proxy) : importer l'autorité « sandbox-egress-gateway-production Egress Gateway CA » de `/root/.ccr/ca-bundle.crt` dans le magasin `cacerts` du conteneur, puis `docker restart metabase` (RETEX §70).
 
 ## Refaire une prise
 ```bash
