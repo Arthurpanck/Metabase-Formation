@@ -1,0 +1,282 @@
+{
+  "titre": "New in Metabase 55: Boolean filters on dashboards",
+  "source": "videos_en/033_Intermediaire_New_in_Metabase_55_Boolean_filters_on_dashboards.mp4",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1380,
+    "h": 792
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/dashboard/2",
+  "sans_bulle_url": true,
+  "montage": {
+    "duree": 52.48,
+    "fond": "#4F9CE2",
+    "fenetre_largeur": 1475,
+    "fenetre_haut": 116,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
+    "zooms": [
+      [
+        13.6,
+        14.7,
+        16.1,
+        17.15,
+        915,
+        98,
+        1.95
+      ],
+      [
+        24.6,
+        25.5,
+        26.6,
+        27.3,
+        104,
+        0,
+        1.95
+      ]
+    ],
+    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard (SIFT), CSS = (px-222, py-116) x 1380/1475",
+    "fondu_debut": [
+      10.0,
+      10.5
+    ],
+    "fondu_fin": [
+      53.1,
+      53.6
+    ],
+    "cartes": [
+      {
+        "image": "cartes/intro_fond.png",
+        "debut": 0,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/intro_titre.png",
+        "debut": 0.6,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0.5
+      },
+      {
+        "image": "cartes/intro_avant.png",
+        "debut": 1.6,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0.4
+      },
+      {
+        "image": "cartes/intro_barre.png",
+        "debut": 3.4,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0.3
+      },
+      {
+        "image": "cartes/intro_fleche.png",
+        "debut": 5.2,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0.4,
+        "revelation": "gauche_droite"
+      },
+      {
+        "image": "cartes/intro_apres.png",
+        "debut": 5.9,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0.4
+      },
+      {
+        "image": "cartes/intro_legende.png",
+        "debut": 7.4,
+        "fin": 10.0,
+        "fondu": 0.5,
+        "fondu_entree": 0.4
+      },
+      {
+        "image": "cartes/volet_00.png",
+        "debut": 46.6,
+        "fin": 46.668,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_01.png",
+        "debut": 46.668,
+        "fin": 46.736,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_02.png",
+        "debut": 46.736,
+        "fin": 46.804,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_03.png",
+        "debut": 46.804,
+        "fin": 46.871,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_04.png",
+        "debut": 46.871,
+        "fin": 46.939,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_05.png",
+        "debut": 46.939,
+        "fin": 47.007,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_06.png",
+        "debut": 47.007,
+        "fin": 47.075,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_07.png",
+        "debut": 47.075,
+        "fin": 47.143,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_08.png",
+        "debut": 47.143,
+        "fin": 47.211,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_09.png",
+        "debut": 47.211,
+        "fin": 47.279,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_10.png",
+        "debut": 47.279,
+        "fin": 47.346,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_11.png",
+        "debut": 47.346,
+        "fin": 47.414,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_12.png",
+        "debut": 47.414,
+        "fin": 47.482,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/volet_13.png",
+        "debut": 47.482,
+        "fin": 47.55,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_fond.png",
+        "debut": 47.55,
+        "fin": 52.48,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_00.png",
+        "debut": 47.6,
+        "fin": 47.688,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_01.png",
+        "debut": 47.688,
+        "fin": 47.775,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_02.png",
+        "debut": 47.775,
+        "fin": 47.863,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_03.png",
+        "debut": 47.863,
+        "fin": 47.95,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_04.png",
+        "debut": 47.95,
+        "fin": 48.038,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_05.png",
+        "debut": 48.038,
+        "fin": 48.125,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_06.png",
+        "debut": 48.125,
+        "fin": 48.212,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_elem_07.png",
+        "debut": 48.212,
+        "fin": 52.48,
+        "fondu": 0,
+        "fondu_entree": 0
+      },
+      {
+        "image": "cartes/fin_texte.png",
+        "debut": 48.9,
+        "fin": 52.48,
+        "fondu": 0,
+        "fondu_entree": 1.0,
+        "revelation": "gauche_droite"
+      }
+    ],
+    "_cartes": "cartes.py (textes : cartes_fr.json) : carte titre animée FR à la place de la face cam plein cadre (0-10,5 s, schéma filtre texte « true » barré -> filtre Booléen Vrai/Faux) ; pas de face cam ensuite (43,3-46,6 : le tableau de bord filtré reste) ; volet bleu de l'original recréé (46,6-47,55, 14 images) ; carte de fin de l'original recréée (vignettes = tableau de bord FR filtré Faux / Vrai, disque au logo de points), « Subscribe » remplacé par « Merci de votre attention ! » écrit de gauche à droite. « debut » = fin du fondu d'entrée."
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}

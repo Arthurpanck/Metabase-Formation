@@ -1,0 +1,85 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne.",
+ "sous_titres": [
+  [
+   0.0,
+   4.5,
+   "Un filtre texte pour vos booléens ?\\NIl fallait réagir !"
+  ],
+  [
+   4.64,
+   9.2,
+   "Enfin, un filtre « Booléen » dédié\\Npour vos tableaux de bord !"
+  ],
+  [
+   9.3,
+   11.75,
+   "Voyons ça\\Nsur ce tableau de bord."
+  ],
+  [
+   11.88,
+   13.6,
+   "Ajoutons un filtre."
+  ],
+  [
+   13.7,
+   16.15,
+   "Nouvelle option : « Booléen »."
+  ],
+  [
+   16.28,
+   20.0,
+   "Je l'ajoute, et je le relie\\Nà « Active Subscription »."
+  ],
+  [
+   20.1,
+   22.55,
+   "« Connexion automatique » relie tout."
+  ],
+  [
+   22.66,
+   24.4,
+   "Libellé : « Abonnement actif »."
+  ],
+  [
+   24.4,
+   25.95,
+   "Et voici le filtre."
+  ],
+  [
+   26.06,
+   27.6,
+   "« Vrai » ou « Faux »."
+  ],
+  [
+   27.6,
+   31.7,
+   "Avec « Faux », je vois\\Nles comptes sans abonnement actif."
+  ],
+  [
+   31.84,
+   35.25,
+   "Avec « Vrai », seulement\\Nles abonnements actifs."
+  ],
+  [
+   35.38,
+   39.4,
+   "Ça marche avec l'éditeur graphique\\Ncomme en SQL natif."
+  ],
+  [
+   39.52,
+   43.4,
+   "La colonne filtrée doit simplement\\Nêtre booléenne."
+  ],
+  [
+   43.54,
+   46.5,
+   "Colonnes personnalisées ?\\NPrises en charge !"
+  ],
+  [
+   46.62,
+   49.0,
+   "À vous d'essayer !"
+  ]
+ ]
+}

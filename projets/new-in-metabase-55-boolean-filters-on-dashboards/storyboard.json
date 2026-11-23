@@ -1,0 +1,721 @@
+{
+ "source": "videos_en/033_Intermediaire_New_in_Metabase_55_Boolean_filters_on_dashboards.mp4",
+ "duree": 52.48,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 4.44,
+   "texte_en": "Hey, we saw that you're using text filters for Booleans, and yeah, we have to step in.",
+   "mots": [
+    [
+     0.0,
+     0.46,
+     "Hey,"
+    ],
+    [
+     0.68,
+     2.96,
+     "we saw that you're using text filters for Booleans,"
+    ],
+    [
+     3.18,
+     3.54,
+     "and yeah,"
+    ],
+    [
+     3.64,
+     4.44,
+     "we have to step in."
+    ]
+   ]
+  },
+  {
+   "t": 4.64,
+   "fin": 8.96,
+   "texte_en": "In MetaBase 55, you can finally add a dedicated Boolean filter to your dashboard.",
+   "mots": [
+    [
+     4.64,
+     5.48,
+     "In MetaBase 55,"
+    ],
+    [
+     5.82,
+     8.5,
+     "you can finally add a dedicated Boolean filter to"
+    ],
+    [
+     8.5,
+     8.96,
+     "your dashboard."
+    ]
+   ]
+  },
+  {
+   "t": 9.3,
+   "fin": 10.14,
+   "texte_en": "Let me show how it works.",
+   "mots": [
+    [
+     9.3,
+     10.14,
+     "Let me show how it works."
+    ]
+   ]
+  },
+  {
+   "t": 10.58,
+   "fin": 11.42,
+   "texte_en": "Here we have a dashboard.",
+   "mots": [
+    [
+     10.58,
+     11.42,
+     "Here we have a dashboard."
+    ]
+   ]
+  },
+  {
+   "t": 11.88,
+   "fin": 13.22,
+   "texte_en": "Let's add a new filter.",
+   "mots": [
+    [
+     11.88,
+     13.22,
+     "Let's add a new filter."
+    ]
+   ]
+  },
+  {
+   "t": 13.7,
+   "fin": 15.9,
+   "texte_en": "You will see that you have a new option for Boolean.",
+   "mots": [
+    [
+     13.7,
+     15.9,
+     "You will see that you have a new option for Boolean."
+    ]
+   ]
+  },
+  {
+   "t": 16.28,
+   "fin": 16.88,
+   "texte_en": "Let's add it up.",
+   "mots": [
+    [
+     16.28,
+     16.88,
+     "Let's add it up."
+    ]
+   ]
+  },
+  {
+   "t": 17.18,
+   "fin": 19.68,
+   "texte_en": "And let's hook it up with the active subscription field.",
+   "mots": [
+    [
+     17.18,
+     19.02,
+     "And let's hook it up with the active subscription"
+    ],
+    [
+     19.02,
+     19.68,
+     "field."
+    ]
+   ]
+  },
+  {
+   "t": 20.1,
+   "fin": 22.34,
+   "texte_en": "Auto-connect, I will connect it all with the cards.",
+   "mots": [
+    [
+     20.1,
+     20.72,
+     "Auto-connect,"
+    ],
+    [
+     20.9,
+     22.34,
+     "I will connect it all with the cards."
+    ]
+   ]
+  },
+  {
+   "t": 22.66,
+   "fin": 23.66,
+   "texte_en": "Let's call it active subscription.",
+   "mots": [
+    [
+     22.66,
+     23.66,
+     "Let's call it active subscription."
+    ]
+   ]
+  },
+  {
+   "t": 24.4,
+   "fin": 25.94,
+   "texte_en": "And now we have this new filter.",
+   "mots": [
+    [
+     24.4,
+     25.94,
+     "And now we have this new filter."
+    ]
+   ]
+  },
+  {
+   "t": 26.06,
+   "fin": 26.72,
+   "texte_en": "It's true false.",
+   "mots": [
+    [
+     26.06,
+     26.72,
+     "It's true false."
+    ]
+   ]
+  },
+  {
+   "t": 26.9,
+   "fin": 31.48,
+   "texte_en": "If I put it on false, it will show me all the non-active users data.",
+   "mots": [
+    [
+     26.9,
+     27.86,
+     "If I put it on false,"
+    ],
+    [
+     27.86,
+     31.48,
+     "it will show me all the non-active users data."
+    ]
+   ]
+  },
+  {
+   "t": 31.84,
+   "fin": 35.16,
+   "texte_en": "And if I put it on true, it will show me all the active subscription data.",
+   "mots": [
+    [
+     31.84,
+     32.76,
+     "And if I put it on true,"
+    ],
+    [
+     32.84,
+     35.16,
+     "it will show me all the active subscription data."
+    ]
+   ]
+  },
+  {
+   "t": 35.38,
+   "fin": 39.34,
+   "texte_en": "And this works with the query editor questions and the native SQL questions.",
+   "mots": [
+    [
+     35.38,
+     38.12,
+     "And this works with the query editor questions and"
+    ],
+    [
+     38.12,
+     39.34,
+     "the native SQL questions."
+    ]
+   ]
+  },
+  {
+   "t": 39.52,
+   "fin": 43.1,
+   "texte_en": "Just make sure the column you are filtering is a true false field.",
+   "mots": [
+    [
+     39.52,
+     42.32,
+     "Just make sure the column you are filtering is a true"
+    ],
+    [
+     42.32,
+     43.1,
+     "false field."
+    ]
+   ]
+  },
+  {
+   "t": 43.54,
+   "fin": 44.52,
+   "texte_en": "And yeah, custom columns.",
+   "mots": [
+    [
+     43.54,
+     43.8,
+     "And yeah,"
+    ],
+    [
+     43.88,
+     44.52,
+     "custom columns."
+    ]
+   ]
+  },
+  {
+   "t": 45.1,
+   "fin": 46.24,
+   "texte_en": "Don't worry, they're fully supported.",
+   "mots": [
+    [
+     45.1,
+     45.4,
+     "Don't worry,"
+    ],
+    [
+     45.44,
+     46.24,
+     "they're fully supported."
+    ]
+   ]
+  },
+  {
+   "t": 46.62,
+   "fin": 48.5,
+   "texte_en": "Try it out with MetaBase 55.",
+   "mots": [
+    [
+     46.62,
+     48.5,
+     "Try it out with MetaBase 55."
+    ]
+   ]
+  }
+ ],
+ "zooms": [
+  [
+   13.6,
+   14.7,
+   16.1,
+   17.15,
+   1.95
+  ],
+  [
+   24.6,
+   25.5,
+   26.6,
+   27.3,
+   1.95
+  ]
+ ],
+ "centres_fenetre": [
+  [
+   0.664,
+   0.124
+  ],
+  [
+   0.075,
+   0.0
+  ]
+ ],
+ "fondus": [
+  [
+   10.38,
+   10.52
+  ],
+  [
+   43.28,
+   43.4
+  ]
+ ],
+ "fenetre_ref": [
+  222,
+  116,
+  1475,
+  847
+ ],
+ "changements_ecran": [
+  10.45,
+  16.02,
+  23.95,
+  43.34,
+  46.6,
+  47.6
+ ],
+ "actions": [
+  {
+   "t_arrivee": 0.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Aucune (face cam plein cadre)",
+   "ecran": "Face cam",
+   "notes": "voix seule",
+   "phrase": 0
+  },
+  {
+   "t_arrivee": 10.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur flèche au repos ~(1555,410), à droite de la carte Source",
+   "ecran": "Secret dashboard en lecture, fenêtre sur fond bleu, sans zoom",
+   "notes": "Fondu 10,38-10,52. Immobile jusqu'à ~11,5.",
+   "phrase": 2
+  },
+  {
+   "t_arrivee": 12.0,
+   "t_clic": 12.4,
+   "type": "clic",
+   "cible": "Icône crayon (Edit) ~(1197,218) à droite du titre « Secret dashboard »",
+   "ecran": "Lecture -> mode édition",
+   "notes": "Curseur main dès 12,0 (info-bulle à 12,25) ; barre bleue « You're editing this dashboard. » [Cancel][Save] à 12,5.",
+   "phrase": 2
+  },
+  {
+   "t_arrivee": 13.0,
+   "t_clic": 13.1,
+   "type": "clic",
+   "cible": "Icône entonnoir « Add a filter » ~(1202,213) de la barre d'outils (+, T, lien, grille, entonnoir)",
+   "ecran": "Mode édition",
+   "notes": "Menu « Add a filter or parameter » ouvert à 13,25 : Date picker, Time grouping, Location, Text or Category, Number, Boolean, ID. Zoom 1 : 13,6-14,7.",
+   "phrase": 3
+  },
+  {
+   "t_arrivee": 14.0,
+   "t_clic": 15.9,
+   "type": "survol",
+   "cible": "Entrée « Boolean » (sous-titre « True, false... », surbrillance bleu pâle) ~(1325,510) non zoomé",
+   "ecran": "Menu de filtre, zoom x1,95",
+   "notes": "Main arrive à 14,0 et attend ; clic ~15,9 ; coupe à 16,02 vers le panneau Filter settings.",
+   "phrase": 4
+  },
+  {
+   "t_arrivee": 16.0,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Panneau Filter settings : Label « Boolean », Filter or parameter type « Boolean », Default value « No default », toggle « Always require a value » off, « Remove » ; pastille « Boolean » sous « Tab 1 »",
+   "ecran": "Mode édition, cartes en « Column to filter on [Select…] »",
+   "notes": "Dézoom 16,1-17,15.",
+   "phrase": 5
+  },
+  {
+   "t_arrivee": 17.0,
+   "t_clic": 17.4,
+   "type": "clic",
+   "cible": "Bouton « Select… » de la carte « Active subscriptions » ~(537,585)",
+   "ecran": "Mode édition",
+   "notes": "Menu à 17,5 : ACCOUNTS : Trial Converted, Active Subscription, Legacy Plan ; SUMMARIES : Active Subscription.",
+   "phrase": 5
+  },
+  {
+   "t_arrivee": 17.95,
+   "t_clic": 19.1,
+   "type": "clic",
+   "cible": "Entrée « Active Subscription » de la section ACCOUNTS (surbrillance bleue) ~(574,673)",
+   "ecran": "Menu de colonnes",
+   "notes": "Main arrive ~17,95, attend, clic ~19,1. A 19,25 : pastille « Accounts.Active Subscription ✕ » + toast sombre bas gauche « Auto-connect this filter to all questions containing ‹Accounts.Active Subsc…› [Auto-connect] ✕ » ; lien « Disconnect from cards ».",
+   "phrase": 5
+  },
+  {
+   "t_arrivee": 19.75,
+   "t_clic": 19.95,
+   "type": "clic",
+   "cible": "Bouton « Auto-connect » du toast ~(773,911)",
+   "ecran": "Mode édition",
+   "notes": "Cartes connectées 19,5-20,75 ; toast à 20,25 : « The filter was auto-connected to all questions containing ‹Accounts.Active Subscription›. [Undo] ✕ ».",
+   "phrase": 6
+  },
+  {
+   "t_arrivee": 21.0,
+   "t_clic": 21.1,
+   "type": "clic",
+   "cible": "Champ « Label » ~(1499,398) contenant « Boolean »",
+   "ecran": "Mode édition",
+   "notes": "I-beam ; texte sélectionné.",
+   "phrase": 6
+  },
+  {
+   "t_arrivee": 21.5,
+   "t_clic": 22.2,
+   "type": "saisie",
+   "cible": "Champ Label : taper « Active subscription »",
+   "ecran": "Mode édition",
+   "notes": "Saisie ~21,6-22,2 ; curseur flèche à 22,25.",
+   "phrase": 7
+  },
+  {
+   "t_arrivee": 23.5,
+   "t_clic": 23.8,
+   "type": "clic",
+   "cible": "Bouton « Save » ~(1627,148) de la barre d'édition",
+   "ecran": "Mode édition -> lecture",
+   "notes": "Widget « Active subscription » visible dès 23,0 en édition. Lecture à 24,0 ; spinner du curseur ~24,25.",
+   "phrase": 8
+  },
+  {
+   "t_arrivee": 24.8,
+   "t_clic": 25.2,
+   "type": "clic",
+   "cible": "Widget de filtre « Active subscription ⌄ » ~(545,295) non zoomé",
+   "ecran": "Lecture, zoom 2 (24,6-27,3)",
+   "notes": "Main. Pop-over ~25,4 : radios True (coché par défaut) / False, bouton « Add filter » ~(682,427).",
+   "phrase": 8
+  },
+  {
+   "t_arrivee": 26.4,
+   "t_clic": 26.7,
+   "type": "clic",
+   "cible": "Radio « False » ~(473,366)",
+   "ecran": "Pop-over",
+   "notes": "Flèche arrive 26,4 ; False coché à 27,0.",
+   "phrase": 9
+  },
+  {
+   "t_arrivee": 27.5,
+   "t_clic": 27.6,
+   "type": "clic",
+   "cible": "Bouton « Add filter » ~(682,427)",
+   "ecran": "Pop-over",
+   "notes": "Widget « Active subscription / false ✕ » ; rechargement 27,75 ; donut 2,031. Dézoom 26,6-27,3.",
+   "phrase": 9
+  },
+  {
+   "t_arrivee": 28.5,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur flèche au repos ~(497,470) à gauche du donut",
+   "ecran": "Lecture, filtre false",
+   "notes": "Immobile 28,5-31,2.",
+   "phrase": 10
+  },
+  {
+   "t_arrivee": 31.5,
+   "t_clic": 31.7,
+   "type": "clic",
+   "cible": "Croix ✕ du widget « Active subscription / false » ~(603,295), info-bulle « Clear » à 31,6",
+   "ecran": "Lecture",
+   "notes": "Rechargement 31,75-32,0 : 2,495 (false 81 %, true 19 %), widget vide « Active subscription ⌄ ».",
+   "phrase": 11
+  },
+  {
+   "t_arrivee": 31.8,
+   "t_clic": 32.1,
+   "type": "clic",
+   "cible": "Widget « Active subscription ⌄ »",
+   "ecran": "Lecture",
+   "notes": "Pop-over à 32,2 avec True coché.",
+   "phrase": 11
+  },
+  {
+   "t_arrivee": 33.0,
+   "t_clic": 33.3,
+   "type": "clic",
+   "cible": "Bouton « Add filter » ~(682,427) avec True",
+   "ecran": "Pop-over",
+   "notes": "Flèche survole True/False 32,4-32,8 ; clic ~33,3 ; spinner 33,4 ; donut 464 à 33,6. Pas de zoom.",
+   "phrase": 11
+  },
+  {
+   "t_arrivee": 33.7,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Curseur flèche ~(497,470)",
+   "ecran": "Lecture, filtre true",
+   "notes": "Immobile jusqu'à 43,3.",
+   "phrase": 12
+  },
+  {
+   "t_arrivee": 43.4,
+   "t_clic": null,
+   "type": "attente",
+   "cible": "Face cam plein cadre",
+   "ecran": "Face cam puis carte de fin",
+   "notes": "Phrases 17-19.",
+   "phrase": 15
+  }
+ ],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi.",
+ "phrases_note": "Whisper écrit « MetaBase » : lire « Metabase ». « Let me show how it works. Here we have a dashboard. Let's add a new filter. » = trois phrases courtes. Aucune phrase d'appel à s'abonner ; la carte de fin (47,6-52,5) est muette mais la voix finit à 48,5 (« Try it out with Metabase 55 »), donc elle déborde sur le volet/la carte de fin.",
+ "fond": "#58a2df (uniforme, mesuré aux coins pendant 10,5-43,3 s) ; fond de la carte de fin #479be7 (#4899e6 après 51 s)",
+ "fenetre_note": "Fenêtre aux coins arrondis x 222-1697, y 116-963 (largeur 1475, hauteur visible 847, ombre portée douce sous la fenêtre) ; le contenu Metabase continue sous le bord bas (cartes coupées en bas). Rapport l/h=1,74. Aucun défilement.",
+ "zooms_detail": [
+  {
+   "entree": [
+    13.6,
+    14.7
+   ],
+   "sortie": [
+    16.1,
+    17.15
+   ],
+   "facteur": 1.95,
+   "point_fixe_px": [
+    1200,
+    221
+   ],
+   "contenu": "Mode édition, menu « Add a filter or parameter » ouvert sous l'icône entonnoir (~(1202,213)) ; zoom sur le menu, curseur main sur « Boolean » ; la page passe (coupe instantanée à 16,02) au panneau « Filter settings » SANS bouger la caméra, puis dézoom 16,1-17,15. Flou de mouvement pendant l'entrée (13,75-14,0) et la sortie (16,25-16,75).",
+   "mesure": "SIFT 4 i/s : 13,75 x1,18 ; 14,0 x1,66 ; 14,25 x1,86 ; 14,5 x1,92 ; >=14,75 x1,949 constant jusqu'à 16,0 ; sortie 16,25 x1,85 ; 16,5 x1,33 ; 16,75 x1,11 ; 17,0 x1,03. A l'arrêt : x' = 1,949*x - 1139, y' = 1,949*y - 209."
+  },
+  {
+   "entree": [
+    24.6,
+    25.5
+   ],
+   "sortie": [
+    26.6,
+    27.3
+   ],
+   "facteur": 1.95,
+   "point_fixe_px": [
+    333,
+    116
+   ],
+   "contenu": "Vue lecture : zoom sur le widget de filtre « Active subscription » (haut-gauche du tableau de bord) et son pop-over (True/False, Add filter) ; le 1er graphique est à moitié visible.",
+   "mesure": "SIFT : 24,75 x1,10 ; 25,0 x1,62 ; 25,25 x1,84 ; 25,5 x1,915 ; stable x1,92-1,94 de 25,5 à 26,5 ; sortie 26,75 x1,42 ; 27,0 x1,13 ; 27,25 x1,03. A l'arrêt x' = 1,92*x - 306, y' = 1,92*y - 107."
+  }
+ ],
+ "zooms_note": "detecter_zooms.py n'a rien trouvé (face cam + fond) : zooms mesurés par SIFT image à image (0,25 s). Seulement 2 zooms, facteur ~1,95. Pas de zoom 17,2-24,5 ni 27,3-43,3 (fenêtre vue en entier, texte minuscule).",
+ "fondus_note": "Fondus enchaînés très courts (~0,14 s) : face cam plein cadre -> fenêtre sur fond bleu avec bulle (10,38-10,52) ; fenêtre -> face cam (43,28-43,40). 16,02 : coupe instantanée dans l'interface (menu -> panneau Filter settings). 23,95 : sortie du mode édition après Save. 46,6-47,6 : volet bleu (motion) vers la carte de fin.",
+ "hors_metabase": {
+  "face_cam_plein_cadre": [
+   {
+    "debut": 0.0,
+    "fin": 10.38,
+    "description": "Présentateur plein cadre 1920x1080, aucune interface ; curseur absent."
+   },
+   {
+    "debut": 43.4,
+    "fin": 46.6,
+    "description": "Même face cam plein cadre, léger zoom numérique lent croissant (plus serré à 46,5 qu'à 43,5)."
+   }
+  ],
+  "bulle_face_cam": {
+   "debut": 10.5,
+   "fin": 43.3,
+   "description": "Carré arrondi x 1522-1866, y 682-1026 (344x344 px), au premier plan en bas à droite de la fenêtre ; ne bouge jamais, même pendant les zooms. Cache le coin bas-droit de la fenêtre."
+  },
+  "carte_titre": "AUCUNE",
+  "carte_fin": {
+   "debut": 46.6,
+   "fin": 52.48,
+   "description": "Voir motion."
+  }
+ },
+ "motion": [
+  {
+   "debut": 46.6,
+   "fin": 47.6,
+   "nom": "volet_bleu_vers_carte_de_fin",
+   "description": "Sur la face cam, un rectangle plein bleu #479be7 naît en haut (x~1010, y=0, ~20 px à 46,75) et grossit vers le bas et les côtés en ease-out : 46,9 : x786-1296,y0-190 ; 47,0 : x408-1512,y0-300 ; 47,3 : couvre presque tout ; plein cadre à 47,6. Coins carrés.",
+   "images": [
+    "travail/new-in-metabase-55-boolean-filters-on-dashboards/analyse/motion/motion_t46.9.png",
+    "travail/new-in-metabase-55-boolean-filters-on-dashboards/analyse/motion/motion_t47.2.png"
+   ]
+  },
+  {
+   "debut": 47.6,
+   "fin": 52.48,
+   "nom": "carte_de_fin_abonnement",
+   "description": "Fond bleu #479be7 (dérive vers #4899e6 à 51 s). 2 rectangles arrondis (rayon ~18 px) translucides #7fb7ef x 97-738 / 1182-1822, y 108-467 (emplacements de vidéos suggérées) ; disque translucide même couleur centre (960,810) rayon ~153 (emplacement logo de chaîne) ; texte « Subscribe » blanc, police manuscrite brush type Caveat Brush (x 868-1073, y 552-605) avec flèche courbe dessinée blanche (x 1082-1117, y 597-665) pointant vers le disque. Entrée 47,6-48,3 : rectangles et disque apparaissent en fondu en grossissant (~50 % -> 100 %), « Subscribe » s'écrit de gauche à droite (« Subs » à 48,0) ; puis statique. Pas de voix après 48,5.",
+   "images": [
+    "travail/new-in-metabase-55-boolean-filters-on-dashboards/analyse/motion/motion_t47.9.png",
+    "travail/new-in-metabase-55-boolean-filters-on-dashboards/analyse/motion/motion_t48.1.png",
+    "travail/new-in-metabase-55-boolean-filters-on-dashboards/analyse/motion/motion_t50.0.png"
+   ]
+  }
+ ],
+ "motion_note": "Aucun schéma vrai/faux, titre animé ni texte incrusté pendant la démo : le seul motion design est le volet bleu + la carte de fin. Captures des fondus : motion_t10.45.png, motion_t43.35.png.",
+ "etat_initial": {
+  "t0": 10.5,
+  "page": "Tableau de bord « Secret dashboard » (collection « Our analytics ») en lecture, Metabase en anglais, thème clair. Barre du haut : hamburger, logo Metabase, « Our analytics », champ « Ask Metabot or search », bouton bleu « + New », engrenage. Icônes sous le titre : crayon, partage, horloge, abonnement, signet, i, « … ». Aucun filtre ; « Tab 1 » visible seulement en édition.",
+  "cartes": [
+   {
+    "nom": "Active subscriptions",
+    "type": "anneau",
+    "position": "haut gauche (x449-957,y267-621)",
+    "donnees": "Accounts : count par Active Subscription (booléen) ; légende false rose #e8808a / true turquoise #a1e0d5 ; centre « 2,495 TOTAL » ; false 81 %, true 19 % ; filtre false : 2,031 (100 %) ; true : 464 (100 %)",
+    "question": "question GUI : Accounts, Count, Group by Active Subscription ; colonnes booléennes ACCOUNTS : Trial Converted, Active Subscription, Legacy Plan ; SUMMARIES : Active Subscription"
+   },
+   {
+    "nom": "Source",
+    "type": "barres horizontales bleues #5aa2e0",
+    "position": "haut droite",
+    "donnees": "Sans filtre : Invite 436, Google 420, Facebook 390 (axe 0-400) ; false : Invite 367, Google 339, Facebook 317 ; true : Google 81, Facebook 73, Invite 69 (axe 0-90)",
+    "question": "Accounts, Count, Group by Source"
+   },
+   {
+    "nom": "Accounts, Count, Grouped by Created At: Month",
+    "type": "courbe bleue",
+    "position": "bas gauche",
+    "donnees": "Y Count 0-60 (max ~55), X « Created At: Month », repère « January 2030 » ; avec true : axe 0-15",
+    "question": "Accounts, Count, Group by Created At: Month"
+   },
+   {
+    "nom": "Source - Modified",
+    "type": "carte du monde en dégradé bleu",
+    "position": "bas droite",
+    "donnees": "légende 1-14, 18-28, 37-50, 64-88, 149+ ; avec true : 1-3, 4-6, 8-10, 13-18, 25+ ; États-Unis le plus foncé",
+    "question": "probable : Accounts, Count par Country, dupliquée et modifiée"
+   }
+  ],
+  "disposition": "2x2 ; cartes ~508 px de large, ligne 1 y267-621, ligne 2 y628-935 (coupée par le bas de la fenêtre) ; contenu x449-1472 dans la fenêtre 222-1697.",
+  "filtre_a_creer": {
+   "type": "Boolean",
+   "label_initial": "Boolean",
+   "label_final": "Active subscription",
+   "valeur_par_defaut": "No default",
+   "always_require_value": false,
+   "colonne": "Accounts.Active Subscription (auto-connecté aux 4 cartes)",
+   "valeurs": "pop-over radios True / False (True par défaut) + bouton « Add filter »"
+  },
+  "version_metabase": "55 (annoncée par la voix ; aucun numéro à l'écran). Nouveauté : type de filtre Boolean.",
+  "textes_ui_vus": [
+   "Add a filter or parameter",
+   "Date picker / Date range, specific date…",
+   "Time grouping / Day, week, month, year…",
+   "Location / Country, State, Postal Code…",
+   "Text or Category / Contains, is, starts with…",
+   "Number / Between, greater than…",
+   "Boolean / True, false…",
+   "ID / Primary key, User ID…",
+   "Filter settings",
+   "Label",
+   "Filter or parameter type",
+   "Default value / No default",
+   "Always require a value",
+   "When enabled, people can change the value or reset it, but can't clear it entirely.",
+   "Column to filter on",
+   "Select…",
+   "Disconnect from cards",
+   "Remove",
+   "You're editing this dashboard.",
+   "Cancel",
+   "Save",
+   "Auto-connect",
+   "Undo",
+   "Clear",
+   "Add filter",
+   "True",
+   "False",
+   "TOTAL",
+   "Ask Metabot or search",
+   "New",
+   "Our analytics",
+   "Secret dashboard",
+   "Tab 1"
+  ]
+ },
+ "mesure": {
+  "methode": "planches 2 s ; tuiles 4 i/s (toute la vidéo), 10 i/s pour 31-34 s, 30 i/s pour le fondu 10,2-10,7 ; zooms par SIFT + estimateAffinePartial2D avec masque de la bulle ; coordonnées px de l'image 1920x1080 non zoomée, +-25 px.",
+  "doutes": [
+   "Instants de clic à +-0,12 s (déduits de l'effet visible moins ~0,1-0,2 s).",
+   "Positions de curseur converties depuis des vignettes : +-25 px.",
+   "Les changements_ecran auto du brouillon (mains du présentateur) ont été remplacés.",
+   "Origine exacte des cartes Source / Source - Modified non visible."
+  ]
+ },
+ "actions_note": "t_arrivee = instant où le curseur arrive sur la cible ; t_clic = instant du clic estimé."
+}

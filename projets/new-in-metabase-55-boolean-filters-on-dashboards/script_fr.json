@@ -1,0 +1,61 @@
+{
+ "_doc": "Doublage FR de « New in Metabase 55: Boolean filters on dashboards » (52,48 s ; voix EN jusqu'à 48,5 s, carte de fin muette), rejoué dans Metabase 0.65.6.3 en français, voix féminine (Clémence). t = instant (s) dans la vidéo d'origine où commence la phrase EN correspondante (storyboard.json > phrases). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 19 planches de travail/<slug>/contexte/. Regroupements : 03+04 (9,30, « ce tableau de bord » tombe sur l'apparition du tableau de bord à 10,4), 07+08 (16,28 : « Sélectionner... » 17,4 puis « Active Subscription » 19,1), 10+11 (22,66 : « Sauvegarder » 23,8, widget visible 24,0), 12+13 (26,06 : « Faux » 26,7, « Ajouter un filtre » 27,6, anneau 2,031), 17+18 (43,54). Choix : aucune mention de version (consigne utilisateur) ; « Auto-connect » = « Connexion automatique » ; « active subscription field » = colonne « Active Subscription » (nom resté en anglais à l'écran) ; libellé tapé « Abonnement actif » ; « query editor questions » = « l'éditeur graphique » (constructeur de requêtes), « native SQL » = « SQL natif » ; « true false field » = colonne booléenne ; « non-active users » = comptes sans abonnement actif (données Accounts) ; aucun appel à s'abonner / liker / regarder une autre vidéo.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Un filtre texte pour vos booléens ? Il fallait réagir !"
+  },
+  {
+   "t": 4.64,
+   "texte": "Enfin, un filtre « Booléen » dédié pour vos tableaux de bord !"
+  },
+  {
+   "t": 9.3,
+   "texte": "Voyons ça sur ce tableau de bord."
+  },
+  {
+   "t": 11.88,
+   "texte": "Ajoutons un filtre."
+  },
+  {
+   "t": 13.7,
+   "texte": "Nouvelle option : « Booléen »."
+  },
+  {
+   "t": 16.28,
+   "texte": "Je l'ajoute, et je le relie à « Active Subscription »."
+  },
+  {
+   "t": 20.1,
+   "texte": "« Connexion automatique » relie tout."
+  },
+  {
+   "t": 22.66,
+   "texte": "Libellé : « Abonnement actif ». Et voici le filtre."
+  },
+  {
+   "t": 26.06,
+   "texte": "« Vrai » ou « Faux ». Avec « Faux », je vois les comptes sans abonnement actif."
+  },
+  {
+   "t": 31.84,
+   "texte": "Avec « Vrai », seulement les abonnements actifs."
+  },
+  {
+   "t": 35.38,
+   "texte": "Ça marche avec l'éditeur graphique comme en SQL natif."
+  },
+  {
+   "t": 39.52,
+   "texte": "La colonne filtrée doit simplement être booléenne."
+  },
+  {
+   "t": 43.54,
+   "texte": "Colonnes personnalisées ? Prises en charge !"
+  },
+  {
+   "t": 46.62,
+   "texte": "À vous d'essayer !"
+  }
+ ]
+}
