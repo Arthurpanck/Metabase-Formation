@@ -1,0 +1,45 @@
+{
+ "_doc": "Création originale rédigée en voyant l'écran FR réel (Metabase filmé, captures --debug --explore) ; t = début de réplique (storyboard, décalé de -0,2 s pour 1, 8 et 9) ; les « » marquent des libellés visibles à l'écran à ce moment et sont retirés du texte lu ; le bouton de partage est nommé par sa fonction (infobulle fautive « Part » jamais citée) ; « Copier le lien » du menu n'est pas cité (on copie via l'icône de l'encart « Lien public ») ; aucun texte_oral nécessaire (pas de sigle ; Metabase, Gizmo, e-mail lus correctement).",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Montrer un tableau de bord à un client sans compte ? Le lien public !"
+  },
+  {
+   "t": 6.4,
+   "texte": "D'abord, un administrateur ouvre « Admin », puis « Partage public », et passe l'interrupteur sur « Activé »."
+  },
+  {
+   "t": 14.6,
+   "texte": "Sur le tableau de bord, bouton de partage, puis « Créer un lien public »."
+  },
+  {
+   "t": 21.4,
+   "texte": "Metabase génère un lien unique : copiez-le et envoyez-le à votre client."
+  },
+  {
+   "t": 27.8,
+   "texte": "Votre client l'ouvre sans compte, ici en navigation privée : tout est là."
+  },
+  {
+   "t": 34.2,
+   "texte": "Les filtres marchent : « Gizmo » seul, puis « Mettre à jour le filtre »."
+  },
+  {
+   "t": 39.8,
+   "texte": "Mais pas d'exploration : un clic n'affiche que l'infobulle."
+  },
+  {
+   "t": 45.2,
+   "texte": "Attention : qui a le lien voit tout, filtres ou pas. Réservez-le aux données non sensibles."
+  },
+  {
+   "t": 52.8,
+   "texte": "Tout est listé ici : tableaux de bord, questions. Révoquez un lien à tout moment."
+  },
+  {
+   "t": 59.7,
+   "texte": "Pour d'autres besoins : les abonnements par e-mail, et l'intégration."
+  }
+ ]
+}
