@@ -139,10 +139,10 @@
 <p><img alt="A SQL question with a basic input variable of type Date. The Variable type dropdown menu shows the four variable types you can include in your queries: Text, Number, and Date, as well as a special variable type called a Field Filter." src="../../../../assets/cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/variable-types.png"/></p>
 <p>For questions composed using Metabase’s <a href="../../../../questions/native-editor/writing-sql.html">native SQL query editor</a>, there are four types of variables you can select:</p>
 <ul>
-<li>Text</li>
+<li>Texte</li>
 <li>Nombre</li>
 <li>Date</li>
-<li>Field filter</li>
+<li>Filtre de champ</li>
 </ul>
 <p>One of these types, <strong>field filters</strong>, is unlike the others. In fact, it’s better to think of the variable types falling into two main categories: basic input variables and field filters.</p>
 <ul>
@@ -216,7 +216,7 @@ WHERE subtotal BETWEEN {{subtotal_min}} AND {{subtotal_max}}
 <p><img alt="Question with multiple widgets: one for Subtotal Min, and one for Subtotal Max. Both values are toggled as required, with a default filter widget value set to 0." src="../../../../assets/cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/multiple-widgets.png"/></p>
 <h3 id="basic-input-variable-text">Basic input variable: Text</h3>
 <p>Let’s try an example using a simple text input variable. In this case, we want to create a question with a filter widget that allows people to search for product titles that contain the text they enter into the widget.</p>
-<p>Here’s the code:</p>
+<p>Voici le code :</p>
 <pre><code class="language-sql">SELECT *
 FROM products
 [[WHERE UPPER(title) LIKE UPPER(CONCAT('%', {{search_term}},'%'))]]

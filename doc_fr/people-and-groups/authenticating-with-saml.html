@@ -120,7 +120,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <ul>
 <li>Provision a Metabase account when someone logs in to Metabase.</li>
 <li>Automatically pass user attributes from your SSO to Metabase to power <a href="../permissions/row-and-column-security.html">row and column security</a>.</li>
-<li>Let people access Metabase without re-authenticating.</li>
+<li>Permettre aux personnes d’accéder à Metabase sans se réauthentifier.</li>
 </ul>
 <h2 id="confirm-the-password-for-your-metabase-admin-account">Confirm the password for your Metabase admin account</h2>
 <p>Before setting up SAML, make sure you know the password for your Metabase admin account. If you encounter any issues during the setup process, you can login via the “Admin backup login” option on the sign-in screen.</p>
@@ -150,7 +150,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>Using the information found on the Metabase SAML form, fill out your IdP’s SAML form.</li>
 <li>For more information, see the next section on <a href="#identity-provider-idp-configuration">Identity provider (IdP) configuration</a>.</li>
 </ul>
-<h2 id="user-provisioning">User provisioning</h2>
+<h2 id="user-provisioning">Provisioning des utilisateurs</h2>
 <p>User provisioning is enabled by default. When someone logs in via SAML SSO, Metabase creates an account for them if they don’t have one, and reactivates their account if it is deactivated. The switch saves on its own, so you don’t need to click <strong>Save and enable</strong> after you change it.</p>
 <p>If you disable user provisioning, users without accounts or with deactivated accounts will not be able to log in.</p>
 <p>If you manage user provisioning with <a href="user-provisioning.html">SCIM</a>, you can’t turn on SAML user provisioning.</p>
@@ -168,7 +168,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <thead>
 <tr>
 <th>Provider</th>
-<th>Name</th>
+<th>Nom</th>
 </tr>
 </thead>
 <tbody>
@@ -203,7 +203,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <thead>
 <tr>
 <th>Provider</th>
-<th>Name</th>
+<th>Nom</th>
 </tr>
 </thead>
 <tbody>
@@ -230,7 +230,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <thead>
 <tr>
 <th>Provider</th>
-<th>Name</th>
+<th>Nom</th>
 </tr>
 </thead>
 <tbody>
@@ -257,7 +257,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <thead>
 <tr>
 <th>Provider</th>
-<th>Name</th>
+<th>Nom</th>
 </tr>
 </thead>
 <tbody>
@@ -301,47 +301,47 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li><a href="../configuring-metabase/environment-variables.html#mb_session_cookie_samesite"><code>MB_SESSION_COOKIE_SAMESITE</code></a> to <code>none</code>.</li>
 </ul>
 <p>For the <code>MB_SESSION_COOKIE_SAMESITE</code> setting to work with <code>none</code>, Metabase must be served over HTTPS. Browsers like Chrome will block cookies in cross-site requests if SSL is not enabled. Without HTTPS, logout requests from your IdP (such as Okta) won’t include the session cookie, which means Metabase won’t be able to end the session properly.</p>
-<h2 id="group-mapping">Group mapping</h2>
+<h2 id="group-mapping">Mapping de groupes</h2>
 <p>Group mapping lets you assign people to Metabase groups based on an attribute of your users in your IdP. This setting may not correlate to group functionality provided by your IdP; you may need to create a separate user attribute to set people’s Metabase groups, like <code>metabaseGroups</code>.</p>
 <p>First, you will need to create a SAML user attribute that you will use to indicate which Metabase groups the person should be a part of. This created user attribute can be an XML string or a list of XML strings. Different IdPs have different ways of handling this, but you will likely need to edit your user profiles or find a way to map a user’s groups to a list of Metabase group names.</p>
 <h2 id="configuring-group-mappings-in-metabase">Configuring group mappings in Metabase</h2>
 <p>After you set up the group attribute in your IdP, configure group mappings:</p>
 <ol>
-<li>In the <strong>Group mapping</strong> section, turn on the toggle.</li>
-<li>Next to <strong>Manual group mappings</strong>, click <strong>New</strong>.</li>
+<li>Dans la section <strong>Mapping de groupes</strong>, activez l’interrupteur.</li>
+<li>À côté de <strong>Mappages de groupes manuels</strong>, cliquez sur <strong>Nouveau</strong>.</li>
 <li>Enter one of the values from your <code>metabaseGroups</code> attribute.</li>
 <li>Select the Metabase groups that people with this value should be added to.</li>
-<li>Click <strong>Add mapping</strong>.</li>
-<li>Repeat steps 2 to 5 for each group you want to map.</li>
+<li>Cliquez sur <strong>Ajouter un mappage</strong>.</li>
+<li>Répétez les étapes 2 à 5 pour chaque groupe à mapper.</li>
 <li>In <strong>Group attribute name</strong>, enter the name of the SAML attribute that contains the group names. For example, if you named the attribute <code>MetabaseGroupName</code> in Okta, enter <code>MetabaseGroupName</code>.</li>
-<li>Click <strong>Save and enable</strong>.</li>
+<li>Cliquez sur <strong>Enregistrer et activer</strong>.</li>
 </ol>
 <p><strong>Group attribute name</strong> is required. Until you set it, Metabase assigns no groups.</p>
 <p>Metabase saves each mapping as soon as you add, edit, or remove it. To edit a mapping, hover over it and click the pencil icon.</p>
 <p>On self-hosted Metabases, you can also set the group attribute name, the group mapping toggle, and the mappings themselves with the environment variables <a href="../configuring-metabase/environment-variables.html#mb_saml_attribute_group"><code>MB_SAML_ATTRIBUTE_GROUP</code></a>, <a href="../configuring-metabase/environment-variables.html#mb_saml_group_sync"><code>MB_SAML_GROUP_SYNC</code></a>, and <a href="../configuring-metabase/environment-variables.html#mb_saml_group_mappings"><code>MB_SAML_GROUP_MAPPINGS</code></a>.</p>
-<p><img alt="Group mapping" height="544" src="../assets/docs/latest/people-and-groups/images/saml-okta-groups.png" width="1252"/></p>
-<h3 id="remove-a-group-mapping">Remove a group mapping</h3>
+<p><img alt="Mapping de groupes" height="544" src="../assets/docs/latest/people-and-groups/images/saml-okta-groups.png" width="1252"/></p>
+<h3 id="remove-a-group-mapping">Supprimer un mappage de groupe</h3>
 <p>To remove a mapping, hover over it and click the trash icon. Metabase asks what should happen to the Metabase group:</p>
 <ul>
-<li><strong>Nothing, just remove the mapping</strong></li>
-<li><strong>Also remove all members from this group</strong>. Members keep their Metabase accounts.</li>
-<li><strong>Also delete the group</strong></li>
+<li><strong>Rien, supprimer seulement le mappage</strong></li>
+<li><strong>Supprimer aussi tous les membres de ce groupe</strong>. Les membres conservent leurs comptes Metabase.</li>
+<li><strong>Supprimer aussi le groupe</strong></li>
 </ul>
-<p>Then click <strong>Remove mapping</strong>. Removing members or deleting a group takes effect immediately and can’t be undone.</p>
-<p>If the mapping points to a built-in group such as Administrators, Metabase doesn’t offer these options. It removes the mapping without changing the group or its members.</p>
-<p><strong>Also delete the group</strong> isn’t available when another mapping uses the same Metabase group.</p>
-<h2 id="creating-metabase-accounts-with-sso">Creating Metabase accounts with SSO</h2>
+<p>Cliquez ensuite sur <strong>Supprimer le mappage</strong>. Le retrait des membres ou la suppression d’un groupe prennent effet immédiatement et sont irréversibles.</p>
+<p>Si le mappage pointe vers un groupe intégré comme Administrateurs, Metabase ne propose pas ces options. Il supprime le mappage sans modifier le groupe ni ses membres.</p>
+<p><strong>Supprimer aussi le groupe</strong> n’est pas disponible lorsqu’un autre mappage utilise le même groupe Metabase.</p>
+<h2 id="creating-metabase-accounts-with-sso">Créer des comptes Metabase avec le SSO</h2>
 <blockquote>
-<p>Paid plans <a href="https://www.metabase.com/how-billing-works#what-counts-as-a-user-account">charge for each additional account</a>.</p>
+<p>Les offres payantes <a href="https://www.metabase.com/how-billing-works#what-counts-as-a-user-account">facturent chaque compte supplémentaire</a>.</p>
 </blockquote>
 <p>A new SSO login will automatically create a new Metabase account.</p>
 <p>Metabase accounts created with an external identity provider login don’t have passwords. People who sign up for Metabase using an IdP must continue to use the IdP to log into Metabase, <a href="managing.html#signing-in-via-sso-disables-your-password-login">even if they previously had a password login</a>.</p>
-<h2 id="disabling-password-logins">Disabling password logins</h2>
+<h2 id="disabling-password-logins">Désactiver les connexions par mot de passe</h2>
 <blockquote>
 <p><strong>Avoid locking yourself out of your Metabase!</strong> Turning off password logins applies to all Metabase accounts, <em>including your Metabase admin account</em>. Before turning off password logins, make sure you can log in to your admin account using SSO.</p>
 </blockquote>
-<p>To require people to log in with SSO, go to <strong>Admin</strong> &gt; <strong>Settings</strong> &gt; <strong>Authentication</strong> &gt; <strong>Overview</strong> and disable the <strong>Enable password authentication</strong> toggle.</p>
-<p><img alt="Password disable" decoding="async" height="472" loading="lazy" src="../assets/docs/latest/people-and-groups/images/password-disable.png" width="1484"/></p>
+<p>Pour obliger les personnes à se connecter avec le SSO, allez dans <strong>Admin</strong> &gt; <strong>Paramètres</strong> &gt; <strong>Authentification</strong> &gt; <strong>Aperçu</strong> et désactivez l’interrupteur <strong>Activer l’authentification par mot de passe</strong>.</p>
+<p><img alt="Désactivation du mot de passe" decoding="async" height="472" loading="lazy" src="../assets/docs/latest/people-and-groups/images/password-disable.png" width="1484"/></p>
 <h2 id="new-account-notification-emails">New account notification emails</h2>
 <p>When people log in to Metabase for the first time via SSO, Metabase will automatically create an account for them, which will trigger an email notification to Metabase administrators. If you don’t want these notifications to be sent, go to <strong>Admin</strong> &gt; <strong>Settings</strong> &gt; <strong>Authentication</strong> &gt; <strong>User provisioning</strong>, and toggle off <strong>“Notify admins of new users provisioned from SSO”</strong></p>
 <p>On self-hosted Metabases, you can also turn these notifications on or off with the <a href="../configuring-metabase/environment-variables.html#mb_send_new_sso_user_admin_email"><code>MB_SEND_NEW_SSO_USER_ADMIN_EMAIL</code></a> environment variable or, on Pro and Enterprise plans, in the <a href="../configuring-metabase/config-file.html">config file</a>.</p>

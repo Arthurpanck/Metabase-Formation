@@ -124,9 +124,9 @@
 <h2 id="tables">Tableaux</h2>
 <p>Fundamentally, <em>databases</em> are made up of one or more <em>tables</em>. Tables contain one or more <em>columns</em> and one or more <em>row</em>. A row is made up of <em>cells</em>, and each cell has a <em>value</em> that corresponds to the column it falls under.</p>
 <p>Here’s an example of a table:</p>
-<table><thead><tr><th>Name</th><th>Age</th></tr></thead><tbody><tr><td data-label="Name">John</td><td data-label="Age">25</td></tr><tr><td data-label="Name">Jenny</td><td data-label="Age">31</td></tr></tbody></table>
+<table><thead><tr><th>Nom</th><th>Age</th></tr></thead><tbody><tr><td data-label="Name">John</td><td data-label="Age">25</td></tr><tr><td data-label="Name">Jenny</td><td data-label="Age">31</td></tr></tbody></table>
 <p>Here, the columns are <code>Name</code> and <code>Age</code>. The first row contains two cells, one with <code>John</code> and one with <code>25</code>, corresponding to the Name and Age columns, respectively.</p>
-<h2 id="columns">Columns</h2>
+<h2 id="columns">Colonnes</h2>
 <p>All the cells in a column contain the same type of information. For example, in the sample table above, the <code>Name</code> column contains names in each cell, while the <code>Age</code> column lists ages.</p>
 <p>Each field has a <a href="data-types-overview.html">type</a> that describes what kind of data is stored in the field.</p>
 <h3 id="columns-vs-fields">Columns vs fields</h3>
@@ -144,7 +144,7 @@
 <p>A <em>primary key</em> (also known as an entity key) is a field in a table that uniquely identifies each row. For example, imagine a car reservation app where you can book a car in advance. The ID of the reservation could be the reservation number, and no two reservations would share the same reservation number, allowing each reservation to be uniquely identified by its reservation number.</p>
 <p><strong>Example</strong></p>
 <p><em>Reservations Table</em></p>
-<table><thead><tr><th>Reservation ID</th><th>Name</th><th>Age</th></tr></thead><tbody><tr><td data-label="Reservation ID">11</td><td data-label="Name">John</td><td data-label="Age">25</td></tr><tr><td data-label="Reservation ID">12</td><td data-label="Name">Jenny</td><td data-label="Age">31</td></tr></tbody></table>
+<table><thead><tr><th>Reservation ID</th><th>Nom</th><th>Age</th></tr></thead><tbody><tr><td data-label="Reservation ID">11</td><td data-label="Name">John</td><td data-label="Age">25</td></tr><tr><td data-label="Reservation ID">12</td><td data-label="Name">Jenny</td><td data-label="Age">31</td></tr></tbody></table>
 <p>In the above table, the <code>Reservation ID</code> field is the ID (primary key).</p>
 <h2 id="relationships-between-tables">Relationships between tables</h2>
 <p>Tables can contain references to other tables, which establishes a <a href="table-relationships.html">relationship</a> between them.</p>
@@ -154,7 +154,7 @@
 <p><strong>Reservations</strong></p>
 <table><thead><tr><th>Customer</th><th>Date</th><th>Car</th></tr></thead><tbody><tr><td data-label="Customer">11</td><td data-label="Date">12/20/2015</td><td data-label="Car">Toyota Camry</td></tr><tr><td data-label="Customer">12</td><td data-label="Date">1/2/2016</td><td data-label="Car">Range Rover</td></tr></tbody></table>
 <p><strong>Customers</strong></p>
-<table><thead><tr><th>ID</th><th>Name</th><th>Age</th></tr></thead><tbody><tr><td data-label="ID">11</td><td data-label="Name">John</td><td data-label="Age">25</td></tr><tr><td data-label="ID">12</td><td data-label="Name">Jenny</td><td data-label="Age">31</td></tr></tbody></table>
+<table><thead><tr><th>ID</th><th>Nom</th><th>Age</th></tr></thead><tbody><tr><td data-label="ID">11</td><td data-label="Name">John</td><td data-label="Age">25</td></tr><tr><td data-label="ID">12</td><td data-label="Name">Jenny</td><td data-label="Age">31</td></tr></tbody></table>
 <p>While the built-in relationship between primary and foreign keys make things easier for database users, most databases will allow you to make a join between two tables even if there is no key relationship. Check out our guides on the different <a href="../../sql/working-with-sql/sql-join-types.html">types of SQL joins</a> and <a href="../../metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html">how to use joins in Metabase</a>.</p>
 <p>Now if we wanted to analyze our hypothetical app’s database with Metabase, we could ask a question, like: <em>What’s the average age of all customers who made reservations in December of 2015?</em></p>
 <p>To do this, we’d open up the Reservation table, add a filter to only look at reservations between December 1 and December 31, 2015, and select <code>Average of…</code>. To select the average of Age specifically, we’d put our foreign key to use and select Age from the <em>Customers</em> table that our Reservations table references.</p>

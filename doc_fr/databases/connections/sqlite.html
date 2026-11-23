@@ -115,7 +115,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>SQLite isn’t available for <a href="https://www.metabase.com/cloud">Metabase Cloud</a>.</p>
 </blockquote>
 <p>Pour ajouter une connexion à une base de données, cliquez sur l’icône <strong>grille</strong> en haut à droite, puis allez dans <strong>Admin</strong> &gt; <strong>Bases de données</strong> &gt; <strong>Ajouter une base de données</strong>.</p>
-<p>Fill out the fields for that database, and click <strong>Save changes</strong> at the bottom.</p>
+<p>Remplissez les champs propres à cette base de données, puis cliquez sur <strong>Enregistrer les modifications</strong> en bas de la page.</p>
 <h2 id="settings">Settings</h2>
 <p>Vous pouvez modifier ces paramètres à tout moment. N’oubliez pas d’enregistrer vos modifications.</p>
 <h3 id="connection-string">Chaîne de connexion</h3>
@@ -129,19 +129,19 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Par défaut, Metabase exécute une requête dès que vous choisissez une option de regroupement dans le menu <strong>Résumer</strong> ou une condition de filtre dans le <a href="../../questions/visualizations/drill-through.html">menu d’exploration</a>. Si votre base de données est lente, vous pouvez désactiver cette réexécution pour éviter de charger des données à chaque clic.</p>
 <h3 id="choose-when-metabase-syncs-and-scans">Choose when Metabase syncs and scans</h3>
 <p>Turn this option <strong>ON</strong> to manage the queries that Metabase uses to stay up to date with your database. For more information, see <a href="../sync-scan.html">Syncing and scanning databases</a>.</p>
-<h4 id="database-syncing">Database syncing</h4>
-<p>If you’ve selected <strong>Choose when syncs and scans happen</strong> &gt; <strong>ON</strong>, you’ll be able to set:</p>
+<h4 id="database-syncing">Sync de la base de données</h4>
+<p>Si vous avez activé <strong>Choisir quand les syncs et les scans ont lieu</strong> (<strong>ON</strong>), vous pourrez définir :</p>
 <ul>
-<li>The frequency of the <a href="../sync-scan.html#how-database-syncs-work">sync</a>: hourly (default) or daily.</li>
-<li>The time to run the sync, in the timezone of the server where your Metabase app is running.</li>
+<li>la fréquence de la <a href="../sync-scan.html#how-database-syncs-work">synchronisation</a> : toutes les heures (par défaut) ou tous les jours ;</li>
+<li>l’heure d’exécution de la synchronisation, dans le fuseau horaire du serveur sur lequel s’exécute votre application Metabase.</li>
 </ul>
-<h3 id="scanning-for-filter-values">Scanning for filter values</h3>
-<p>Metabase can scan the values present in each field in this database to enable checkbox filters in dashboards and questions. This can be a resource-intensive process, particularly if you have a large database.</p>
-<p>If you’ve selected <strong>Choose when syncs and scans happen</strong> &gt; <strong>ON</strong>, you’ll see the following options under <strong>Scanning for filter values</strong>:</p>
+<h3 id="scanning-for-filter-values">Scan des valeurs de filtre</h3>
+<p>Metabase peut analyser les valeurs présentes dans chaque champ de cette base de données pour proposer des filtres à cases à cocher dans les tableaux de bord et les questions. Ce processus peut être gourmand en ressources, en particulier si votre base de données est volumineuse.</p>
+<p>Si vous avez activé <strong>Choisir quand les syncs et les scans ont lieu</strong> (<strong>ON</strong>), vous verrez les options suivantes sous <strong>Scan des valeurs de filtre</strong> :</p>
 <ul>
-<li><strong>Regularly, on a schedule</strong> allows you to run <a href="../sync-scan.html#how-database-scans-work">scan queries</a> at a frequency that matches the rate of change to your database. The time is set in the timezone of the server where your Metabase app is running. This is the best option for a small database, or tables with distinct values that get updated often.</li>
-<li><strong>Only when adding a new filter widget</strong> is a great option if you want scan queries to run on demand. Turning this option <strong>ON</strong> means that Metabase will only scan and cache the values of the field(s) that are used when a new filter is added to a dashboard or SQL question.</li>
-<li><strong>Never, I’ll do this manually if I need to</strong> is an option for databases that are either prohibitively large, or which rarely have new values added. Use the <a href="../sync-scan.html#manually-scanning-column-values">Re-scan field values</a> button to run a manual scan and bring your filter values up to date.</li>
+<li><strong>Régulièrement, selon un planning</strong> vous permet d’exécuter les <a href="../sync-scan.html#how-database-scans-work">requêtes d’analyse</a> à une fréquence adaptée au rythme de modification de votre base de données. L’heure est définie dans le fuseau horaire du serveur sur lequel s’exécute votre application Metabase. C’est la meilleure option pour une petite base de données, ou pour des tables dont les valeurs distinctes sont souvent mises à jour.</li>
+<li><strong>Uniquement lors de l’ajout d’un nouveau widget de filtre</strong> est une excellente option si vous voulez que les requêtes d’analyse s’exécutent à la demande. Avec cette option activée (<strong>ON</strong>), Metabase n’analyse et ne met en cache que les valeurs du ou des champs utilisés lorsqu’un nouveau filtre est ajouté à un tableau de bord ou à une question SQL.</li>
+<li><strong>Jamais, je le ferai manuellement si besoin</strong> est une option destinée aux bases de données trop volumineuses, ou auxquelles de nouvelles valeurs sont rarement ajoutées. Utilisez le bouton <a href="../sync-scan.html#manually-scanning-column-values">Réanalyser les valeurs des champs</a> pour lancer une analyse manuelle et mettre à jour les valeurs de vos filtres.</li>
 </ul>
 <h3 id="periodically-refingerprint-tables">Relancer l’empreinte des tables périodiquement</h3>
 <blockquote>

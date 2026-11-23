@@ -129,12 +129,12 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>Set the Metabase <code>Report Timezone</code> to match the timezone you want to see your reports in, again, this should match the rest of the timezone settings you’ve made.</li>
 <li>If you want to change your Metabase Cloud timezone, please <a href="https://www.metabase.com/help-premium">contact support</a>.</li>
 </ul>
-<h2 id="data-types">Data types</h2>
+<h2 id="data-types">Types de données</h2>
 <p>You can make your database columns time zone aware by storing them as specific data types, such as:</p>
 <table>
 <thead>
 <tr>
-<th>Data type</th>
+<th>Type de données</th>
 <th>Description</th>
 <th>Exemple</th>
 </tr>
@@ -142,17 +142,17 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <tbody>
 <tr>
 <td data-label="Data type"><code>timestamp with time zone</code></td>
-<td data-label="Description">Knows about location.</td>
+<td data-label="Description">Connaît le lieu.</td>
 <td data-label="Example"><code>2022-12-28T12:00:00 AT TIME ZONE 'America/Toronto'</code></td>
 </tr>
 <tr>
 <td data-label="Data type"><code>timestamp with offset</code></td>
-<td data-label="Description">Knows about the time difference from UTC.</td>
+<td data-label="Description">Connaît le décalage horaire par rapport à UTC.</td>
 <td data-label="Example"><code>2022-12-28T12:00:00-04:00</code></td>
 </tr>
 <tr>
 <td data-label="Data type"><code>timestamp without time zone</code></td>
-<td data-label="Description">No time zone info.</td>
+<td data-label="Description">Aucune information de fuseau horaire.</td>
 <td data-label="Example"><code>2022-12-28T12:00:00</code></td>
 </tr>
 </tbody>

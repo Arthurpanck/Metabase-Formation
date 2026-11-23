@@ -162,8 +162,8 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <table>
 <thead>
 <tr>
-<th>Name</th>
-<th>Value</th>
+<th>Nom</th>
+<th>Valeur</th>
 </tr>
 </thead>
 <tbody>
@@ -255,7 +255,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 </tbody>
 </table>
 <p>*Make sure to include any header and footer comments, like <code>---BEGIN CERTIFICATE---</code> and <code>---END CERTIFICATE---</code>.</p>
-<h2 id="configure-group-mappings">Configure group mappings</h2>
+<h2 id="configure-group-mappings">Configurer les mappages de groupes</h2>
 <p>You can configure Metabase to automatically assign people to Metabase groups when they log in. You’ll need to create a SAML attribute statement that will pass the groups information to Metabase, and then configure Metabase to read this attribute and map its contents to Metabase groups.</p>
 <p>You can use either:</p>
 <ul>
@@ -286,13 +286,13 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>In <strong>Metabase SAML settings</strong>:</p>
 <ol>
 <li>Turn on the <strong>Group mapping</strong> toggle.</li>
-<li>Next to <strong>Manual group mappings</strong>, click <strong>New</strong>.</li>
+<li>À côté de <strong>Mappages de groupes manuels</strong>, cliquez sur <strong>Nouveau</strong>.</li>
 <li>Enter the name of a group you added to Okta users.</li>
-<li>Select the Metabase groups to map the group name to.</li>
-<li>Click <strong>Add mapping</strong>.</li>
+<li>Sélectionnez les groupes Metabase sur lesquels mapper ce nom de groupe.</li>
+<li>Cliquez sur <strong>Ajouter un mappage</strong>.</li>
 <li>Repeat steps 2 to 5 for each group.</li>
 <li>In <strong>Group attribute name</strong>, enter <code>MetabaseGroupName</code> (the name of the SAML attribute statement).</li>
-<li>Click <strong>Save and enable</strong>.</li>
+<li>Cliquez sur <strong>Enregistrer et activer</strong>.</li>
 </ol>
 <p><img alt="Metabase group mapping" decoding="async" height="544" loading="lazy" src="../assets/docs/latest/people-and-groups/images/saml-okta-groups.png" width="1252"/></p>
 </li>
@@ -317,13 +317,13 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>In <strong>Metabase SAML settings</strong>:</p>
 <ol>
 <li>Turn on the <strong>Group mapping</strong> toggle.</li>
-<li>Next to <strong>Manual group mappings</strong>, click <strong>New</strong>.</li>
+<li>À côté de <strong>Mappages de groupes manuels</strong>, cliquez sur <strong>Nouveau</strong>.</li>
 <li>Enter the name of an Okta group.</li>
-<li>Select the Metabase groups to map the group name to.</li>
-<li>Click <strong>Add mapping</strong>.</li>
+<li>Sélectionnez les groupes Metabase sur lesquels mapper ce nom de groupe.</li>
+<li>Cliquez sur <strong>Ajouter un mappage</strong>.</li>
 <li>Repeat steps 2 to 5 for each group.</li>
 <li>In <strong>Group attribute name</strong>, enter <code>MetabaseGroupName</code> (the name of the SAML attribute statement).</li>
-<li>Click <strong>Save and enable</strong>.</li>
+<li>Cliquez sur <strong>Enregistrer et activer</strong>.</li>
 </ol>
 <p><img alt="Metabase group mapping" decoding="async" height="544" loading="lazy" src="../assets/docs/latest/people-and-groups/images/saml-okta-groups.png" width="1252"/></p>
 </li>

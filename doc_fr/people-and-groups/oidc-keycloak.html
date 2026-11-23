@@ -115,7 +115,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <path d="M12 13V15" stroke="#509EE3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
 <path d="M12 10C12.5523 10 13 9.55228 13 9C13 8.44772 12.5523 8 12 8C11.4477 8 11 8.44772 11 9C11 9.55228 11.4477 10 12 10Z" fill="#509EE3"></path>
 <path d="M12 19.25C16.0041 19.25 19.25 16.0041 19.25 12C19.25 7.99594 16.0041 4.75 12 4.75C7.99594 4.75 4.75 7.99594 4.75 12C4.75 16.0041 7.99594 19.25 12 19.25Z" stroke="#509EE3" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path>
-</svg><p>OIDC authentication is only available on <a href="https://www.metabase.com/product/pro">Pro</a> and <a class="enterprise-link" href="https://www.metabase.com/product/enterprise">Enterprise</a> plans (both self-hosted and on Metabase Cloud).</p></div>
+</svg><p>L’authentification par OIDC n’est disponible qu’avec les offres <a href="https://www.metabase.com/product/pro">Pro</a> et <a class="enterprise-link" href="https://www.metabase.com/product/enterprise">Enterprise</a> (auto-hébergées et sur Metabase Cloud).</p></div>
 <p>Keycloak is an open-source identity provider that supports <a href="authenticating-with-oidc.html">OpenID Connect (OIDC) authentication</a> out of the box.</p>
 <ol>
 <li><a href="#set-up-oidc-in-keycloak">Set up OIDC in Keycloak</a> (the identity provider).</li>
@@ -165,38 +165,38 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <ol>
 <li>Set <strong>Valid redirect URIs</strong> to <code>{metabase-url}/auth/sso/{key}/callback</code>, where <code>{key}</code> is the key you’ll use when configuring OIDC in Metabase (like <code>keycloak</code>).</li>
 <li>Set <strong>Web origins</strong> to your Metabase URL (like <code>https://metabase.your-company.com</code>).</li>
-<li>Click <strong>Save</strong>.</li>
+<li>Cliquez sur <strong>Sauvegarder</strong>.</li>
 </ol>
 </li>
 <li>
 <p>Go to the client’s <strong>Credentials</strong> tab and copy the client secret.</p>
 </li>
 </ol>
-<h2 id="set-up-oidc-in-metabase">Set up OIDC in Metabase</h2>
+<h2 id="set-up-oidc-in-metabase">Configurer OIDC dans Metabase</h2>
 <p>If you’re self-hosting Metabase, make sure you’ve set <a href="../configuring-metabase/environment-variables.html#mb_encryption_secret_key"><code>MB_ENCRYPTION_SECRET_KEY</code></a> before enabling OIDC. See <a href="authenticating-with-oidc.html#self-hosted-metabases-must-set-an-encryption-key">OIDC-based authentication</a> for details.</p>
 <p>Go to <strong>Admin settings</strong> &gt; <strong>Authentication</strong> &gt; <strong>OIDC</strong> and enter:</p>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Value</th>
+<th>Champ</th>
+<th>Valeur</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="Field"><strong>Key</strong></td>
+<td data-label="Field"><strong>Clé</strong></td>
 <td data-label="Value">e.g., <code>keycloak</code></td>
 </tr>
 <tr>
-<td data-label="Field"><strong>Login prompt</strong></td>
+<td data-label="Field"><strong>Prompt de connexion</strong></td>
 <td data-label="Value">e.g., <code>Sign in with Keycloak</code></td>
 </tr>
 <tr>
-<td data-label="Field"><strong>Issuer URI</strong></td>
+<td data-label="Field"><strong>URI de l’émetteur</strong></td>
 <td data-label="Value"><code>{keycloak-url}/realms/{realm-name}</code></td>
 </tr>
 <tr>
-<td data-label="Field"><strong>Client ID</strong></td>
+<td data-label="Field"><strong>ID client</strong></td>
 <td data-label="Value">The Client ID from step 4</td>
 </tr>
 <tr>
@@ -235,9 +235,9 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li><strong>Add to ID token</strong>: On.</li>
 </ul>
 </li>
-<li>Click <strong>Save</strong>.</li>
+<li>Cliquez sur <strong>Sauvegarder</strong>.</li>
 </ol>
-<h3 id="configure-group-mapping-in-metabase">Configure group mapping in Metabase</h3>
+<h3 id="configure-group-mapping-in-metabase">Configurer le mapping de groupes dans Metabase</h3>
 <p>Once Keycloak includes the groups claim in the token, set up the mapping in Metabase. See <a href="authenticating-with-oidc.html#configure-group-mapping-in-metabase">Configure group mapping in Metabase</a> for the steps.</p>
 <h2 id="verify-the-setup">Verify the setup</h2>
 <ol>

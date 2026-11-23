@@ -174,7 +174,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 </li>
 </ol>
 <p>Si le filtre n’est connecté à aucune carte de l’onglet actif, Metabase ne l’affiche pas.</p>
-<h2 id="filter-types">Filter types</h2>
+<h2 id="filter-types">Types de filtres</h2>
 <h3 id="date-picker-filters">Filtres de type Sélecteur de date</h3>
 <p>Lorsque vous choisissez un filtre Sélecteur de date, Metabase vous invite à choisir un opérateur :</p>
 <ul>
@@ -214,19 +214,19 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Vous pouvez choisir la manière dont les utilisateurs filtrent cette colonne :</p>
 <ul>
 <li>Liste déroulante</li>
-<li>Search box</li>
-<li>Input box</li>
+<li>Zone de recherche</li>
+<li>Champ de saisie</li>
 </ul>
 <p>Consultez <a href="#set-filter-input-type">Définir le type de saisie du filtre</a>. Pour contrôler les valeurs qui apparaissent dans la liste déroulante ou la zone de recherche, consultez <a href="#change-a-filters-selectable-values">Modifier les valeurs sélectionnables d’un filtre</a>.</p>
 <p>Vous pouvez permettre aux utilisateurs de choisir une seule valeur ou plusieurs valeurs.</p>
 <h3 id="number-filter">Filtre de nombre</h3>
 <p>Vous avez le choix entre :</p>
 <ul>
-<li>Equal to</li>
-<li>Not equal to</li>
-<li>Between</li>
-<li>Greater than or equal to</li>
-<li>Less than or equal to</li>
+<li>Égal à</li>
+<li>Différent de</li>
+<li>Entre</li>
+<li>Supérieur ou égal à</li>
+<li>Inférieur ou égal à</li>
 </ul>
 <h3 id="text-or-category-filter">Filtre de texte ou de catégorie</h3>
 <p>Un type de filtre polyvalent qui vous permet de créer une liste déroulante ou un champ de saisie pour filtrer sur n’importe quel champ de texte ou de catégorie de vos cartes. Les options sont les suivantes :</p>
@@ -241,12 +241,12 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Vous pouvez aussi choisir la manière dont les utilisateurs filtrent cette colonne :</p>
 <ul>
 <li>Liste déroulante</li>
-<li>Search box</li>
-<li>Input box</li>
+<li>Zone de recherche</li>
+<li>Champ de saisie</li>
 </ul>
 <h3 id="boolean-filter">Filtre booléen</h3>
 <p>Un filtre booléen permet de filtrer les données selon des valeurs vrai/faux.</p>
-<h2 id="time-grouping-parameter">Time grouping parameter</h2>
+<h2 id="time-grouping-parameter">Paramètre de regroupement temporel</h2>
 <p><img alt="Regroupement temporel" decoding="async" height="822" loading="lazy" src="../assets/docs/latest/dashboards/images/time-grouping.png" width="2240"/></p>
 <p>Vous pouvez ajouter un widget de regroupement temporel à un tableau de bord pour modifier la façon dont les graphiques sont regroupés dans le temps. Ce widget ne filtre pas les données : il modifie la façon dont Metabase agrège les données. Par exemple, vous pouvez afficher par défaut les graphiques de séries temporelles regroupés par mois, tout en laissant aux utilisateurs la possibilité de voir les mêmes résultats selon d’autres regroupements : par semaine, par trimestre, etc.</p>
 <p>Ce widget ne filtre pas les données des graphiques : il modifie seulement la granularité temporelle des cartes dont un champ date/heure est connecté au widget.</p>
@@ -341,9 +341,9 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>
 <p>Dans le panneau des réglages du filtre, définissez <strong>Comment les gens doivent-ils filtrer sur cette colonne ?</strong> :</p>
 <ul>
-<li><a href="#dropdown-list">Dropdown list</a></li>
-<li><a href="#search-box">Search box</a></li>
-<li><a href="#plain-input-box">Input box</a></li>
+<li><a href="#dropdown-list">Liste déroulante</a></li>
+<li><a href="#search-box">Zone de recherche</a></li>
+<li><a href="#plain-input-box">Champ de saisie</a></li>
 </ul>
 </li>
 </ol>
@@ -354,7 +354,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>d’une table ou d’un modèle créé avec le constructeur de requêtes : un administrateur doit <a href="../data-modeling/metadata/metadata-editing.html#changing-a-search-box-filter-to-a-dropdown-filter">activer le widget de liste déroulante</a> pour cette colonne depuis les <strong>paramètres d’administration</strong> de Metabase ;</li>
 <li>d’un modèle créé avec une requête SQL : accédez aux <a href="../data-modeling/models/models.html#add-metadata-to-columns-in-a-model">réglages des métadonnées de votre modèle</a>, trouvez votre colonne et définissez la <strong>Colonne de la base de données associée</strong>.</li>
 </ul>
-<h4 id="search-box">Search box</h4>
+<h4 id="search-box">Zone de recherche</h4>
 <p>Une zone de recherche qui suggère une liste de valeurs de filtre correspondantes au fil de la saisie. La liste de suggestions affiche des cases à cocher pour les <a href="#make-a-multi-select-filter">filtres à sélection multiple</a>.</p>
 <p>La zone de recherche est un bon choix pour la plupart des colonnes contenant des libellés, des catégories, des statuts, etc. C’est le widget de filtre par défaut pour les colonnes comptant moins de 100 valeurs distinctes.</p>
 <h4 id="plain-input-box">Champ de saisie simple</h4>

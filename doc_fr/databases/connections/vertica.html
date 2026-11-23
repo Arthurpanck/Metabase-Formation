@@ -124,14 +124,14 @@ consult Vertica’s documentation to find the correct version of the JDBC driver
 <h2 id="adding-the-vertica-jdbc-driver-jar-to-the-metabase-plugins-directory">Adding the Vertica JDBC Driver JAR to the Metabase Plugins Directory</h2>
 <p>Metabase will automatically make the Vertica driver available if it finds the Vertica JDBC driver JAR in the Metabase plugins directory when it starts up.
 All you need to do is create the directory, move the JAR you just downloaded into it, and restart Metabase.</p>
-<h3 id="when-running-from-a-jar">When running from a JAR</h3>
-<p>By default, the plugins directory is called <code>plugins</code>, and lives in the same directory as the Metabase JAR. To use a different directory, set the <a href="../../configuring-metabase/environment-variables.html#mb_plugins_dir"><code>MB_PLUGINS_DIR</code></a> environment variable.</p>
+<h3 id="when-running-from-a-jar">Exécution depuis un JAR</h3>
+<p>Par défaut, le répertoire des plugins s’appelle <code>plugins</code> et se trouve dans le même répertoire que le JAR de Metabase. Pour utiliser un autre répertoire, définissez la variable d’environnement <a href="../../configuring-metabase/environment-variables.html#mb_plugins_dir"><code>MB_PLUGINS_DIR</code></a>.</p>
 <p>For example, if you’re running Metabase from a directory called <code>/app/</code>, you should move the Vertica JDBC driver JAR to <code>/app/plugins/</code>:</p>
 <pre class="astro-code metabase" data-language="txt" style="background-color:var(--background-color-page-primary);color:var(--text-color-primary); overflow-x: auto;"><code tabindex="0"><span class="line"><span># example directory structure for running Metabase with Vertica support</span></span>
 <span class="line"><span>/app/metabase.jar</span></span>
 <span class="line"><span>/app/plugins/vertica-jdbc-8.0.0-0.jar</span></span></code></pre>
-<h3 id="when-running-from-docker">When running from Docker</h3>
-<p>The process for adding plugins when running via Docker is similar, but you’ll need to mount the <code>plugins</code> directory. Refer to instructions <a href="https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker#adding-external-dependencies-or-plugins">here</a> for more details.</p>
+<h3 id="when-running-from-docker">Exécution avec Docker</h3>
+<p>La procédure d’ajout de plugins lorsque Metabase s’exécute avec Docker est similaire, mais vous devrez monter le répertoire <code>plugins</code>. Pour plus de détails, consultez les instructions <a href="https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker#adding-external-dependencies-or-plugins">ici</a>.</p>
 <h2 id="writable-connection">Connexion en écriture</h2>
 <p>Configurez une connexion supplémentaire utilisée pour les opérations d’écriture. Consultez <a href="../writable-connection.html">Connexions en écriture</a>.</p>
 <h2 id="danger-zone">Zone dangereuse</h2>

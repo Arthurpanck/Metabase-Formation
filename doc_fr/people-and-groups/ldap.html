@@ -136,7 +136,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 </ul>
 <p>Then save your changes. Metabase will automatically pull the <a href="#required-ldap-attributes">required attributes</a> from your LDAP directory.</p>
 <p>On self-hosted Metabases, you can also set these server settings with the environment variables <a href="../configuring-metabase/environment-variables.html#mb_ldap_host"><code>MB_LDAP_HOST</code></a>, <a href="../configuring-metabase/environment-variables.html#mb_ldap_port"><code>MB_LDAP_PORT</code></a>, <a href="../configuring-metabase/environment-variables.html#mb_ldap_security"><code>MB_LDAP_SECURITY</code></a>, <a href="../configuring-metabase/environment-variables.html#mb_ldap_bind_dn"><code>MB_LDAP_BIND_DN</code></a>, and <a href="../configuring-metabase/environment-variables.html#mb_ldap_password"><code>MB_LDAP_PASSWORD</code></a>.</p>
-<h2 id="user-provisioning">User provisioning</h2>
+<h2 id="user-provisioning">Provisioning des utilisateurs</h2>
 <p>User provisioning is enabled by default. When someone logs in via LDAP, Metabase creates an account for them if they don’t have one, and reactivates their account if it is deactivated. The switch saves on its own, so you don’t need to click <strong>Save changes</strong> after you change it.</p>
 <p>If you disable user provisioning, users without accounts or with deactivated accounts will not be able to log in.</p>
 <p>On self-hosted Pro and Enterprise plans, you can also turn user provisioning on or off with the <a href="../configuring-metabase/environment-variables.html#mb_ldap_user_provisioning_enabled"><code>MB_LDAP_USER_PROVISIONING_ENABLED</code></a> environment variable or in the <a href="../configuring-metabase/config-file.html">config file</a>.</p>
@@ -152,16 +152,16 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>When a person logs into Metabase, this command confirms that the login they supplied matches either a UID <em>or</em> email field in your LDAP server, <em>and</em> that the matching entry has an objectClass of <code>inetOrgPerson</code>.</p>
 <p>This default command will work for most LDAP servers, since <code>inetOrgPerson</code> is a widely-adopted objectClass. But if your company for example uses a different objectClass to categorize employees, this field is where you can set a different command for how Metabase finds and authenticates an LDAP entry upon a person logging in.</p>
 <p>On self-hosted Metabases, you can also set the user filter with the <a href="../configuring-metabase/environment-variables.html#mb_ldap_user_filter"><code>MB_LDAP_USER_FILTER</code></a> environment variable or, on Pro and Enterprise plans, in the <a href="../configuring-metabase/config-file.html">config file</a>.</p>
-<h2 id="group-mapping">Group mapping</h2>
+<h2 id="group-mapping">Mapping de groupes</h2>
 <p>Instead of manually assigning people to <a href="managing.html#groups">groups</a>, use <a href="../learn/metabase-basics/administration/permissions/ldap-auth-access-control.html#group-management">group mappings</a> to assign them based on their LDAP groups.</p>
 <p>To map an LDAP group to a Metabase group:</p>
 <ol>
-<li>In the <strong>Group mapping</strong> section, turn on the toggle.</li>
-<li>Next to <strong>Manual group mappings</strong>, click <strong>New</strong>.</li>
+<li>Dans la section <strong>Mapping de groupes</strong>, activez l’interrupteur.</li>
+<li>À côté de <strong>Mappages de groupes manuels</strong>, cliquez sur <strong>Nouveau</strong>.</li>
 <li>Enter the distinguished name for the LDAP group, such as <code>cn=Accounting,ou=Groups,dc=example,dc=org</code>.</li>
 <li>From <strong>Pick Metabase group</strong>, select the Metabase groups that people in this LDAP group should be added to.</li>
-<li>Click <strong>Add mapping</strong>.</li>
-<li>Repeat steps 2 to 5 for each group you want to map.</li>
+<li>Cliquez sur <strong>Ajouter un mappage</strong>.</li>
+<li>Répétez les étapes 2 à 5 pour chaque groupe à mapper.</li>
 </ol>
 <p>Metabase saves each mapping as soon as you add, edit, or remove it. To edit a mapping, hover over it and click the pencil icon.</p>
 <p>Some LDAP directories list each person’s groups on their own entry. If yours does, leave <strong>Group search base</strong> empty. Otherwise, enter the DN where your group entries live.</p>
@@ -173,16 +173,16 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>Updates to a person’s group membership based on LDAP mappings are not instantaneous; the changes will take effect only <em>after</em> people log back in.</li>
 <li>People are only ever added to or removed from mapped groups. The sync has no effect on Metabase groups that don’t have an LDAP mapping.</li>
 </ul>
-<h3 id="remove-a-group-mapping">Remove a group mapping</h3>
+<h3 id="remove-a-group-mapping">Supprimer un mappage de groupe</h3>
 <p>To remove a mapping, hover over it and click the trash icon. Metabase asks what should happen to the Metabase group:</p>
 <ul>
-<li><strong>Nothing, just remove the mapping</strong></li>
-<li><strong>Also remove all members from this group</strong>. Members keep their Metabase accounts.</li>
-<li><strong>Also delete the group</strong></li>
+<li><strong>Rien, supprimer seulement le mappage</strong></li>
+<li><strong>Supprimer aussi tous les membres de ce groupe</strong>. Les membres conservent leurs comptes Metabase.</li>
+<li><strong>Supprimer aussi le groupe</strong></li>
 </ul>
-<p>Then click <strong>Remove mapping</strong>. Removing members or deleting a group takes effect immediately and can’t be undone.</p>
-<p>If the mapping points to a built-in group such as Administrators, Metabase doesn’t offer these options. It removes the mapping without changing the group or its members.</p>
-<p><strong>Also delete the group</strong> isn’t available when another mapping uses the same Metabase group.</p>
+<p>Cliquez ensuite sur <strong>Supprimer le mappage</strong>. Le retrait des membres ou la suppression d’un groupe prennent effet immédiatement et sont irréversibles.</p>
+<p>Si le mappage pointe vers un groupe intégré comme Administrateurs, Metabase ne propose pas ces options. Il supprime le mappage sans modifier le groupe ni ses membres.</p>
+<p><strong>Supprimer aussi le groupe</strong> n’est pas disponible lorsqu’un autre mappage utilise le même groupe Metabase.</p>
 <h3 id="group-membership-filter">Group membership filter</h3>
 <div class="plans-blockquote"><svg fill="none" height="24" viewbox="0 0 26 26" width="24">
 <path d="M12 13V15" stroke="#509EE3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>

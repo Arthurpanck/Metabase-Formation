@@ -140,7 +140,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>Click <strong>Next</strong>.</li>
 <li><strong>Valid Redirect URIs</strong>: The URL where you are hosting your Metabase instance followed by a slash (<code>/</code>) and an asterisk (<code>*</code>). For example, if you are hosting Metabase locally at <code>http://localhost:3000</code>, the URL would be <code>http://localhost:3000/*</code>. If you’ve set a custom <a href="../configuring-metabase/environment-variables.html#mb_site_url"><code>MB_SITE_URL</code></a>, use that base URL instead — it may be <code>127.0.0.1</code> rather than <code>localhost</code>.</li>
 <li><strong>Home URL</strong>: In your Metabase, go to <strong>Admin</strong> &gt; <strong>Settings</strong> &gt; <strong>Authentication</strong> &gt; <strong>SAML</strong>. You’ll find your Home URL in the field <strong>URL the IdP should redirect back to</strong>.</li>
-<li>Click <strong>Save</strong>.</li>
+<li>Cliquez sur <strong>Sauvegarder</strong>.</li>
 </ul>
 </li>
 <li>
@@ -179,7 +179,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li><strong>SAML application name</strong>: <code>metabase</code></li>
 </ul>
 </li>
-<li>Click <strong>Save and enable</strong>.</li>
+<li>Cliquez sur <strong>Enregistrer et activer</strong>.</li>
 </ol>
 <h2 id="mapping-attributes-from-users-in-keycloak-to-metabase">Mapping attributes from users in Keycloak to Metabase</h2>
 <p>Keycloak can import four user attributes by default: name, surname, email and role.</p>
@@ -214,20 +214,20 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Go to <strong>Admin</strong> &gt; <strong>Settings</strong> &gt; <strong>Authentication</strong> &gt; <strong>SAML</strong>.</p>
 </li>
 <li>
-<p>In the <strong>Group mapping</strong> section, turn on the toggle.</p>
+<p>Dans la section <strong>Mapping de groupes</strong>, activez l’interrupteur.</p>
 </li>
 <li>
-<p>Next to <strong>Manual group mappings</strong>, click <strong>New</strong>.</p>
+<p>À côté de <strong>Mappages de groupes manuels</strong>, cliquez sur <strong>Nouveau</strong>.</p>
 </li>
 <li>
 <p>Enter the name of a Keycloak group.</p>
 <p>Keycloak groups show up in Metabase with the slash character (“/”) prepended to the group name. A group named <code>sales</code> in Keycloak shows up as <code>/sales</code>.</p>
 </li>
 <li>
-<p>Select the Metabase groups to map the group name to.</p>
+<p>Sélectionnez les groupes Metabase sur lesquels mapper ce nom de groupe.</p>
 </li>
 <li>
-<p>Click <strong>Add mapping</strong>.</p>
+<p>Cliquez sur <strong>Ajouter un mappage</strong>.</p>
 </li>
 <li>
 <p>Repeat steps 3 to 6 for each group.</p>
@@ -236,7 +236,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>In <strong>Group attribute name</strong>, enter <code>member_of</code> (the name for the attribute with the group list in your Keycloak configuration).</p>
 </li>
 <li>
-<p>Click <strong>Save and enable</strong>.</p>
+<p>Cliquez sur <strong>Enregistrer et activer</strong>.</p>
 </li>
 </ol>
 <h2 id="troubleshooting-saml-issues">Troubleshooting SAML issues</h2>

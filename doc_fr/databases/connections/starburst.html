@@ -116,30 +116,30 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 </blockquote>
 <p>Pour ajouter une connexion à une base de données, cliquez sur l’icône <strong>grille</strong> en haut à droite, puis allez dans <strong>Admin</strong> &gt; <strong>Bases de données</strong> &gt; <strong>Ajouter une base de données</strong>.</p>
 <p>Vous pouvez modifier ces paramètres à tout moment. N’oubliez pas d’enregistrer vos modifications.</p>
-<h2 id="connection-and-sync">Connection and Sync</h2>
-<p>After connecting to a database, you’ll see the “Connection and sync” section that displays the current connection status and options to manage your database connection.</p>
-<p>Here you can <a href="../sync-scan.html">sync the database schema and rescan field values</a>, and edit connection details.</p>
+<h2 id="connection-and-sync">Connexion et synchronisation</h2>
+<p>Une fois la base de données connectée, vous verrez la section « Connexion et synchronisation », qui affiche l’état actuel de la connexion et des options pour gérer la connexion à votre base de données.</p>
+<p>Vous pouvez y <a href="../sync-scan.html">synchroniser le schéma de la base de données et réanalyser les valeurs des champs</a>, et modifier les détails de connexion.</p>
 <h2 id="edit-connection-details">Modifier les détails de connexion</h2>
-<p>To access or modify your database connection settings, click the <strong>Edit connection details</strong> button.</p>
+<p>Pour consulter ou modifier les paramètres de connexion à votre base de données, cliquez sur le bouton <strong>Modifier les détails de connexion</strong>.</p>
 <h3 id="connection-string">Chaîne de connexion</h3>
 <p>Collez ici une chaîne de connexion pour préremplir les champs ci-dessous.</p>
 <h3 id="display-name">Nom d’affichage</h3>
 <p>Le nom d’affichage de la base de données dans l’interface de Metabase.</p>
 <h3 id="host">Hôte</h3>
-<p>Your database’s IP address (e.g., <code>98.137.149.56</code>) or its domain name (e.g., <code>name.database.com</code>).</p>
+<p>L’adresse IP de votre base de données (par exemple, <code>98.137.149.56</code>) ou son nom de domaine (par exemple, <code>name.database.com</code>).</p>
 <h3 id="port">Port</h3>
 <p>The database port (e.g., <code>8080</code>).</p>
-<h3 id="catalog">Catalog</h3>
+<h3 id="catalog">Catalogue (Catalog)</h3>
 <p>Starburst catalogs contain schemas and reference data sources via a connector.</p>
-<h3 id="schema-optional">Schema (optional)</h3>
+<h3 id="schema-optional">Schéma (facultatif)</h3>
 <p>Only add tables that come from a specific schema.</p>
 <h3 id="username">Nom d’utilisateur</h3>
 <p>Le nom d’utilisateur que Metabase utilise pour se connecter à votre base de données. Créez pour Metabase un utilisateur de base de données dédié, avec un accès en lecture seule aux schémas et aux tables que vous souhaitez analyser. Pour les opérations d’écriture comme les importations, les actions ou les transformations, utilisez une <a href="../writable-connection.html">connexion en écriture</a> distincte. Pour la marche à suivre, consultez <a href="../users-roles-privileges.html">Utilisateurs, rôles et privilèges de base de données</a>. Vous pouvez configurer plusieurs connexions à la même base de données avec des comptes utilisateur différents, chacun disposant de privilèges différents.</p>
 <h3 id="password">Mot de passe</h3>
 <p>Le mot de passe du nom d’utilisateur que vous utilisez pour vous connecter à la base de données.</p>
 <h3 id="use-a-secure-connection-ssl">Utiliser une connexion sécurisée (SSL)</h3>
-<p>See <a href="../ssl-certificates.html">SSL certificates</a>.</p>
-<h3 id="role-optional">Role (optional)</h3>
+<p>Consultez <a href="../ssl-certificates.html">Certificats SSL</a>.</p>
+<h3 id="role-optional">Rôle (facultatif)</h3>
 <p>Specify a role to override the database user’s default role.</p>
 <h3 id="optimize-prepared-statements">Optimize prepared statements</h3>
 <p>Requires Starburst Galaxy, Starburst Enterprise (version 420-e or higher), or Trino (version 418 or higher).</p>
@@ -160,7 +160,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <h2 id="writable-connection">Connexion en écriture</h2>
 <p>Configurez une connexion supplémentaire utilisée pour les opérations d’écriture. Consultez <a href="../writable-connection.html">Connexions en écriture</a>.</p>
 <h2 id="database-routing">Routage de base de données</h2>
-<p>With database routing, an admin can build a question once using one database (data catalog), and the question will run its query against a different data catalog with the same schema depending on who is viewing the question.</p>
+<p>Avec le routage de base de données, un administrateur peut créer une question une seule fois à partir d’une base de données (catalogue de données) ; la question exécutera ensuite sa requête sur un autre catalogue de données de même schéma selon la personne qui la consulte.</p>
 <p>Consultez <a href="../../permissions/database-routing.html">Routage de base de données</a>.</p>
 <h2 id="danger-zone">Zone dangereuse</h2>
 <p>Consultez <a href="../danger-zone.html">Zone dangereuse</a>.</p>

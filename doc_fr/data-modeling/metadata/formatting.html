@@ -118,7 +118,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Vous pouvez remplacer les valeurs globales par défaut pour un champ donné dans la section <code>Table Metadata</code> (Métadonnées des tables) du panneau d’administration. Sélectionnez la base de données et la table du champ concerné, puis faites défiler jusqu’à <strong>Mise en forme</strong>.</p>
 <h2 id="formatting-options-depend-on-the-data-type-and-the-semantic-type">Les options de mise en forme dépendent du type de données et du type sémantique</h2>
 <p>Les options proposées ici dépendent du type de données du champ et de son <a href="semantic-types.html">type sémantique</a>.</p>
-<h2 id="text-formatting-options">Text formatting options</h2>
+<h2 id="text-formatting-options">Options de mise en forme du texte</h2>
 <p><em>Admin &gt; Métadonnées des tables &gt; Base de données &gt; Table &gt; Champ &gt; Mise en forme</em></p>
 <p>Les options dépendent du <a href="semantic-types.html">type sémantique</a> que vous choisissez pour le champ.</p>
 <h3 id="align">Aligner</h3>
@@ -140,12 +140,12 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Les options dépendent du <a href="semantic-types.html">type sémantique</a> que vous choisissez pour le champ.</p>
 <h3 id="align-1">Aligner</h3>
 <p>Afficher les valeurs au centre, à gauche ou à droite dans les cellules du tableau.</p>
-<h3 id="display-as-1">Display as</h3>
+<h3 id="display-as-1">Afficher comme</h3>
 <ul>
 <li><strong>Texte</strong> (affichage « tel quel »).</li>
 <li><strong>Lien</strong> (affiche la date ou l’heure sous forme de lien cliquable).</li>
 </ul>
-<h3 id="date-style">Date style</h3>
+<h3 id="date-style">Style de date</h3>
 <p>Choisissez comment les dates sont affichées. Les options comprennent des formats comme :</p>
 <ul>
 <li>January 31, 2018</li>
@@ -153,9 +153,9 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li>2018/1/31</li>
 <li>Et d’autres formats de date régionaux</li>
 </ul>
-<h3 id="abbreviate-days-and-months">Abbreviate days and months</h3>
+<h3 id="abbreviate-days-and-months">Abréger les jours et les mois</h3>
 <p>Cochez cette option pour utiliser des formes abrégées des jours et des mois (par exemple « janv. » au lieu de « janvier », « lun. » au lieu de « lundi »).</p>
-<h3 id="show-the-time">Show the time</h3>
+<h3 id="show-the-time">Afficher l’heure</h3>
 <p>Permet de choisir si ce champ temporel s’affiche par défaut sans l’heure ; avec les heures et les minutes ; avec les heures, les minutes et les secondes ; ou en plus avec les millisecondes.</p>
 <ul>
 <li><strong>Désactivé</strong> : affiche uniquement la date, sans l’heure</li>
@@ -163,7 +163,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li><strong>HH:MM:SS</strong> : affiche les heures, les minutes et les secondes</li>
 <li><strong>HH:MM:SS.MS</strong> : affiche les heures, les minutes, les secondes et les millisecondes</li>
 </ul>
-<h3 id="time-style">Time style</h3>
+<h3 id="time-style">Style de l’heure</h3>
 <p>Choisissez entre le format horaire sur 12 heures et sur 24 heures :</p>
 <ul>
 <li><strong>Horloge sur 12 heures</strong> (par exemple 5:24 PM)</li>
@@ -174,9 +174,9 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <p>Les options dépendent du <a href="semantic-types.html">type sémantique</a> que vous choisissez pour le champ.</p>
 <h3 id="align-2">Aligner</h3>
 <p>Afficher les valeurs au centre, à gauche ou à droite dans les cellules du tableau.</p>
-<h3 id="show-a-mini-bar-chart">Show a mini bar chart</h3>
+<h3 id="show-a-mini-bar-chart">Afficher un mini diagramme en barres</h3>
 <p>S’applique uniquement aux visualisations de type tableau. Affiche une barre pour chaque valeur afin de montrer sa grandeur relative par rapport aux autres valeurs de la colonne.</p>
-<h3 id="display-as-2">Display as</h3>
+<h3 id="display-as-2">Afficher comme</h3>
 <ul>
 <li><strong>Automatique</strong> : Metabase détecte automatiquement le meilleur format d’affichage</li>
 <li><strong>Texte</strong> : affiche le nombre en texte brut</li>
@@ -190,31 +190,31 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li><strong>Scientifique</strong> : affiche au format scientifique (par exemple 1.23e+4)</li>
 <li><strong>Devise</strong> : affiche avec une mise en forme monétaire</li>
 </ul>
-<h3 id="currency-label-style">Currency label style</h3>
+<h3 id="currency-label-style">Style de libellé de devise</h3>
 <p>Pour les champs dont le style est « Devise », choisissez comment afficher le libellé de la devise. Par exemple, pour le dollar canadien :</p>
 <ul>
-<li><strong>Symbol</strong>: <code>CA$</code></li>
-<li><strong>Local symbol</strong>: <code>$</code></li>
-<li><strong>Code</strong>: <code>CAD</code></li>
-<li><strong>Name</strong>: <code>Canadian dollars</code></li>
+<li><strong>Symbole</strong> : <code>CA$</code></li>
+<li><strong>Symbole local</strong> : <code>$</code></li>
+<li><strong>Code</strong> : <code>CAD</code></li>
+<li><strong>Nom</strong> : <code>Canadian dollars</code></li>
 </ul>
-<h3 id="where-to-display-the-unit-of-currency">Where to display the unit of currency</h3>
+<h3 id="where-to-display-the-unit-of-currency">Où afficher l’unité de devise</h3>
 <p>Pour les champs monétaires, choisissez où afficher le symbole de la devise :</p>
 <ul>
 <li><strong>Dans l’en-tête de colonne</strong> : affiche le symbole de la devise dans l’en-tête du tableau</li>
 <li><strong>Dans chaque cellule du tableau</strong> : affiche le symbole de la devise à côté de chaque valeur</li>
 </ul>
-<h3 id="separator-style">Separator style</h3>
+<h3 id="separator-style">Style de séparateur</h3>
 <p>Propose différentes façons d’utiliser les virgules et les points pour séparer les chiffres du nombre (par exemple 100,000.00, 100.000,00, 100 000.00).</p>
-<h3 id="number-of-decimal-places">Number of decimal places</h3>
-<p>Forces the number to be displayed with exactly this many decimal places.</p>
-<h3 id="multiply-by-a-number">Multiply by a number</h3>
+<h3 id="number-of-decimal-places">Nombre de décimales</h3>
+<p>Force l’affichage du nombre avec exactement ce nombre de décimales.</p>
+<h3 id="multiply-by-a-number">Multiplier par un nombre</h3>
 <p>Multiplie ce nombre par la valeur que vous saisissez ici. Utile pour convertir des unités ou mettre des valeurs à l’échelle.</p>
 <h3 id="add-a-prefix">Ajouter un préfixe</h3>
 <p>Permet de placer un symbole, un mot, etc. avant ce nombre (par exemple « $ » pour une devise).</p>
 <h3 id="add-a-suffix">Ajouter un suffixe</h3>
 <p>Permet de placer un symbole, un mot, etc. après ce nombre (par exemple « dollars », « % », « unités »).</p>
-<h3 id="currency">Currency</h3>
+<h3 id="currency">Devise</h3>
 <p>Les paramètres de mise en forme des champs monétaires comprennent toutes les options de la section de mise en forme globale, ainsi que toutes les options des champs numériques.</p>
 <p>Consultez <a href="../../questions/visualizations/table.html#currency-formatting-options">Options de mise en forme des devises</a>.</p>
 <h2 id="question-level-formatting">Mise en forme au niveau de la question</h2>
@@ -232,7 +232,7 @@ const defaults = {"mb-theme":"light","colorMode":"light","tsd-theme":"light"};
 <li><a href="../../questions/visualizations/pivot-table.html">Tableau croisé dynamique</a></li>
 <li><a href="../../questions/visualizations/progress-bar.html">Barre de progression</a></li>
 <li><a href="../../questions/visualizations/scatterplot-or-bubble-chart.html">Nuage de points ou graphique à bulles</a></li>
-<li><a href="../../questions/visualizations/table.html">Tables</a></li>
+<li><a href="../../questions/visualizations/table.html">Tableaux</a></li>
 <li><a href="../../questions/visualizations/trend.html">Tendance</a></li>
 <li><a href="../../questions/visualizations/waterfall-chart.html">Graphique en cascade</a></li>
 </ul>
