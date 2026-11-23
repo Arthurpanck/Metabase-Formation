@@ -1,0 +1,85 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale ; \\N = retour à la ligne (≤ 2 lignes de 42 caractères). Mêmes mots que script_fr.json (libellés de l'écran FR entre « »), répliques longues découpées aux pauses naturelles.",
+ "sous_titres": [
+  [
+   0.5,
+   5.2,
+   "Quand l'éditeur graphique ne suffit plus,\\Nplace au SQL !"
+  ],
+  [
+   5.4,
+   8.6,
+   "Cliquez sur « Nouveau »,\\Npuis « Requête SQL »."
+  ],
+  [
+   8.8,
+   12.6,
+   "« Sample Database » est choisie,\\Navec ses 8 tables."
+  ],
+  [
+   12.8,
+   17.0,
+   "Un clic sur « ORDERS »\\Naffiche ses colonnes, dont « QUANTITY »."
+  ],
+  [
+   17.2,
+   21.5,
+   "Je tape SELECT : combien de commandes\\Npar nombre d'articles ?"
+  ],
+  [
+   21.7,
+   23.8,
+   "L'autocomplétion suggère ORDERS."
+  ],
+  [
+   24.0,
+   28.8,
+   "Je filtre, je regroupe, je trie,\\Net je limite à 10 lignes."
+  ],
+  [
+   29.0,
+   32.8,
+   "J'exécute avec ce bouton,\\Nou Ctrl + Entrée."
+  ],
+  [
+   33.0,
+   35.4,
+   "Dix lignes, une par quantité."
+  ],
+  [
+   35.6,
+   38.4,
+   "Graphique : « Visualisation »,\\Npuis « Barres »."
+  ],
+  [
+   38.6,
+   42.2,
+   "« Axe X » : « QUANTITY »,\\Net je l'enlève de l'axe Y."
+  ],
+  [
+   42.4,
+   44.4,
+   "Le pic est à deux articles."
+  ],
+  [
+   44.6,
+   48.8,
+   "J'enregistre : je l'appelle\\N« Commandes par quantité »,"
+  ],
+  [
+   48.8,
+   51.9,
+   "je la range dans « Ventes »,\\Npuis « Sauvegarder »."
+  ],
+  [
+   52.0,
+   53.7,
+   "La voici dans « Ventes »."
+  ],
+  [
+   53.7,
+   59.6,
+   "Pour la rendre interactive, voyez notre\\Nvidéo Paramètres et filtres SQL. Merci !"
+  ]
+ ]
+}

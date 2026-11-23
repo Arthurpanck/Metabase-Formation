@@ -7,7 +7,8 @@ Sous-commandes :
       -> traduction officielle (exacte, sinon les plus proches)
   termes    transcription.json [--glossaire ...]
       -> termes d'interface reconnus dans la voix anglaise, avec leur traduction officielle (à donner au rédacteur du script)
-  verifier  script_fr.json|sous_titres_fr.json transcription.json [--ecran dossier_captures] [--glossaire ...] [--sortie rapport.md]
+  verifier  script_fr.json|sous_titres_fr.json transcription.json|storyboard.json [--ecran dossier_captures] [--glossaire ...] [--sortie rapport.md]
+      (storyboard.json d'une création sans vidéo d'origine : seuls les libellés cités « … » sont contrôlés contre l'écran)
       -> pour chaque réplique : les termes d'interface prononcés en anglais sont-ils rendus par le terme officiel ?
          avec --ecran (captures `moteur.js --debug --explore`, fichiers *.aria.yml) : le terme est-il VRAIMENT affiché
          à l'écran dans la version filmée ? sinon, propose le libellé visible le plus proche (l'écran fait foi).
@@ -125,6 +126,10 @@ def recouvrement(officiel, texte_fr):
 def charger_transcription(p, par_mot=False):
     """segments (début, fin, texte) ; par_mot=True -> un « segment » par mot quand Whisper fournit l'horodatage par mot"""
     t = json.load(open(p, encoding='utf-8'))
+    if isinstance(t, dict) and 'phrases' in t:
+        # storyboard.json à la place d'une transcription (création originale, sans vidéo d'origine) : pas de voix anglaise,
+        # donc aucun terme EN à contrôler ; seul le contrôle des libellés cités « … » contre l'écran s'applique (--ecran)
+        return [(x['t'], x.get('fin') or x['t'] + 3, x.get('texte_en') or '') for x in t['phrases']]
     segs = t['segments'] if isinstance(t, dict) else t
     if par_mot and all(s.get('words') for s in segs):
         return [(w[0], w[1], w[2]) for s in segs for w in s['words']]
