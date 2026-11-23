@@ -76,6 +76,14 @@ def collegue():
     return api('POST', '/user', COLLEGUE)['id']
 
 
+def sans_anciens_comptes():
+    """désactive les comptes de prise précédents (camille.durand…) : un seul « Camille Durand » dans la liste des
+    destinataires (QA) ; nouvel_utilisateur.py crée le compte de la prise suivante"""
+    for u in api('GET', '/user')['data']:
+        if u['email'].startswith('camille.durand'):
+            api('DELETE', f"/user/{u['id']}")
+
+
 def sans_alertes():
     """supprime toutes les alertes (notifications de carte) des prises précédentes"""
     n = 0
@@ -92,7 +100,8 @@ def sans_alertes():
 
 def reglages():
     api('PUT', '/setting/custom-formatting', FORMAT_FR)
-    api('PUT', '/setting/site-url', {"value": base})
+    # adresse neutre dans le pied de l'e-mail (« Envoyé depuis … », QA) ; aucun lien absolu n'est cliqué dans la démo
+    api('PUT', '/setting/site-url', {"value": "https://metabase.exemple.fr"})
     api('PUT', '/setting/site-name', {"value": "Metabase"})
     # administrateur d'installation « Metabot Demo » -> nom neutre (« Modifié … par … » sous le titre de la question)
     for u in api('GET', '/user')['data']:
@@ -105,5 +114,6 @@ if __name__ == '__main__':
     reglages()
     ids = {'question': question(), 'collegue': collegue()}
     sans_alertes()
+    sans_anciens_comptes()
     json.dump(ids, open(ids_path, 'w'), indent=1)
     print('ok', ids)

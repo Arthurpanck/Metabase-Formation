@@ -3329,3 +3329,68 @@ ElevenLabs : 12 répliques en une prise (859 caractères) + 2 réécritures volo
 
 ### Reste imparfait
 « Metabase » transcrit « Métabaïs » par Whisper (prononciation à l'anglaise de la voix, comme dans les autres vidéos) ; libellés « Tous les utilisateurs » / « Administrateurs » corrigés à l'affichage dans la grille « Données » ; session de Camille ouverte par remplacement des cookies dans la même fenêtre (badge de montage), sans l'écran de connexion ; noms des tables de Sample Database en anglais ; zoom 3 coupant le début des libellés de la barre latérale ; « Chargement… » bref (1-3 images) après le clic sur « Personnes ».
+
+## 74. Création originale « Créer une alerte sur une question » (`create-an-alert`, 69,5 s), sans vidéo d'origine
+
+Livrée : `videos_fr/Créer une alerte sur une question - FR (doublage Clémence).mp4`, 69,5 s, 1920×1080, 30 i/s, -16,4 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair sur le fond bleu de la série). Session parallèle à deux autres créations (§72 `kpi-cards`, §73 `groups-and-permissions`, livrées sur `main` pendant ce travail).
+
+**Contenu.** Scénario écrit d'après `doc_fr/questions/alerts.html`, `configuring-metabase/email.html` et `monitor/alerts-management.html` :
+- carte de titre animée : schéma « Question avec objectif » (courbe qui franchit la ligne en pointillés) → « Alerte » (cloche) → « E-mail » ;
+- question enregistrée « Commandes par semaine » (Orders, 12 semaines précédentes, courbe, ligne « Objectif » à 100 ; la dernière semaine, 103, la dépasse : infobulle du point) ;
+- « … » → « Créer une alerte » → fenêtre « Nouvelle alerte » : les trois déclencheurs survolés (« Quand cette question a des résultats », « … dépassent l’objectif », « … passent sous l’objectif »), choix « dépassent » ; « Vérifier » « tous les jours » à 8:00 ; destinataires : l'utilisatrice et une collègue (Léa Martin) ; « Envoyer maintenant » (test) ; « Terminé » (« Votre Alerte est configurée. ») ;
+- l'e-mail **réellement envoyé par Metabase** (sujet « Alerte : Commandes par semaine a atteint son objectif », graphique, « objectif atteint », CSV joint) dans la messagerie de démonstration neutre de 039 ;
+- gestion : « … » → « Modifier les alertes » (crayon, corbeille), puis compte > onglet « Notifications » (« Se désabonner ») ;
+- carte de fin : « Abonnement : un tableau de bord, à date fixe » / « Alerte : selon le résultat d'une question », « Voir aussi : Abonnements aux tableaux de bord » (renvoi à 039, voix comprise).
+
+Consignes respectées : ni chaîne, ni pouce, ni description, ni version ; rien de Pro filmé (la gestion des alertes de Monitor n'est pas montrée) ; pas de recoupement avec les autres vidéos (aucune ne traitait des alertes).
+
+**Méthode (complément des §64-66, réutilisation de 039).**
+- **Sondes Playwright avant tout scénario** (`travail/<slug>/sondes/s1.js`, un script qui rejoue une liste d'étapes et enregistre capture + arbre d'accessibilité) : menu « … » (« Créer une alerte » puis « Modifier les alertes »), fenêtre et ses trois listes, envoi, page Notifications ; 6 sondes, 4 min. Le premier passage `--debug` est allé jusqu'à `TERMINÉ`.
+- **Messagerie de 039 réutilisée** sans toucher à son projet : `smtp_capture.py` copié, `messagerie/` adapté (sujet « Alerte : … », pièce jointe CSV au lieu du PDF, nom de fichier sans horodatage, logo local, lignes du gabarit non traduites par Metabase → français). L'e-mail affiché est celui du dernier passage `--debug`, envoyé avec le même nom d'utilisatrice que les prises (« Envoyé par Camille Durand »).
+- **Après la voix, recalage sur l'horodatage par mot** (Whisper `medium`) : « trois points » 13,2 → clic 12,95 ; « résultats » 19,1 → survol 19,2 ; « au-dessus » 21,3 → survol 21,3 ; « Ici, au-dessus » 24,3 → clic 24,3 ; « 8 heures » 29,1 → clic 29,3 ; « Léa Martin » 34,7 → clic 34,7 ; « Envoyez maintenant » 36,1 → clic 36,4 ; « Terminé » 38,8 → clic 39,0 ; cartes calées sur « chiffre », « alerte », « e-mail », « tableau de bord », « abonnements », « L'alerte ». Une prise de plus, 0 crédit.
+- **Outil d'écriture d'une coupe** : `recaler(t)` à la fin de chaque mise en place de coupe. Sans lui, les gestes qui suivent une navigation longue sont écrasés (voir PIÈGES v68) ; à reprendre dans les prochains `scenes.js` (rien de générique à changer dans `moteur.js`, `recaler` existe déjà).
+
+### Temps par phase (horloge murale, 23/11/2026, départ ≈ 18:29 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, MODÈLES, ENVIRONNEMENT, PIÈGES, RETEX §64-67, projets 039 et `share-a-public-link`), réservation poussée ; en parallèle `installer.sh`, Metabase 0.65.6.3 neuf, configuration FR, glossaire | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Doc FR des alertes, SMTP de capture, 6 sondes (fenêtre, listes, envoi, e-mails, « Modifier les alertes », Notifications), `preparer_donnees.py`, messagerie adaptée, `scenes.js` | principal | 7 min | 0:10 |
+| 1ᵉʳ `--debug` (TERMINÉ, croix introuvable), champ des destinataires vidé, `storyboard.json`, 2 TERMINÉ `--explore`, `contexte_ecran.py` | principal | 4 min | 0:14 |
+| Rédaction voyante : 11 répliques, 15 sous-titres, textes des cartes, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 2 min 08 (128 s) | 0:16 |
+| En parallèle : prise 1, `cartes.py` (titre + schéma, fin + comparaison) | principal | ≈ 2 min | — |
+| Voix : test sur la réplique 1, 10 autres, assemblage (décalage max 0,06 s), transcription `medium`, -16,4 LUFS | **Voix** (Haiku 5.5, `low`) | 3 min 05 (185 s) | 0:19 |
+| En parallèle : rendu d'essai muet (204 s), commit intermédiaire poussé | principal | — | — |
+| Recalage des actions et des cartes sur les mots, `--debug`, prise 2, rendu v1 (174 s) | principal | 7 min | **0:26 (première version livrable)** |
+| Contrôle qualité : 0 bloquant, 7 à corriger (point 103 non survolé, menu et croix en retard sur la voix, curseur sur « votre compte », zooms 1 et 4, « Sample Database / Orders »), 16 mineurs | **QA** (Opus 5.5, `high`) | 8 min 47 (527 s) | 0:35 |
+| En parallèle : fiche du projet, commit intermédiaire poussé | principal | — | — |
+| Corrections : survol du point, clics avancés, zooms, ligne d'en-tête, barre latérale fermée, comptes de prises précédentes supprimés, `site-url` neutre, phrase « objectif atteint » désignée, `fondu_fin` ; 3 `--debug`, prises 3 à 5 (dont `recaler` dans les coupes), rendus v2 à v4 | principal | 20 min | 0:55 |
+| Livraison : README, PIÈGES v68, RETEX §74, fusion de `main`, commit, push | principal | ≈ 6 min | **≈ 1 h 01** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Rédacteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent Analyse (pas d'original : sondes et storyboard faits par le principal) ni de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Rédacteur 127 k ; Voix 97 k ; QA 230 k.
+ElevenLabs : 11 répliques en une prise, aucune régénération : **817 caractères** envoyés (l'API REST ne renvoie pas le compteur). Les écarts de transcription (« configurez » / « configurer », « envoi » / « envoie », « Terminé » / « terminez ») sont des homophones : rien régénéré.
+Incident : le sous-agent Voix a créé puis supprimé deux tâches planifiées de suivi (jamais déclenchées) ; à proscrire dans sa consigne la prochaine fois.
+
+### Ce qui a marché
+- **Reprendre la messagerie de 039** : le vrai e-mail d'alerte (graphique et CSV produits par Metabase) en 10 min, sans marque tierce.
+- **Une question qui franchit vraiment son objectif** (103 > 100 sur la base d'exemple décalée au jour de la prise) : l'histoire, l'infobulle du point et le sujet « a atteint son objectif » de l'e-mail concordent.
+- **Sondes, puis storyboard** : scénario juste du premier passage ; tout le temps de mise au point est allé à la synchronisation, pas aux sélecteurs.
+- **La QA mesurée image par image** a trouvé ce qu'une planche ne montre pas : point non survolé, infobulle jamais visible après une coupe.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v68 »)
+1. « alerté\u000f? » dans la fenêtre ; icône ⚠ si `report-timezone` est réglé.
+2. Texte de recherche resté dans le champ des destinataires.
+3. Ligne « Sample Database / Orders » effacée par fondu d'opacité (attente `hidden` inopérante).
+4. Gestes écrasés après une coupe faute de `recaler(t)`.
+5. Gabarit de l'e-mail d'alerte en anglais ; pied « localhost » corrigé par un `site-url` neutre.
+
+### Reste imparfait
+Mois de l'axe du graphique de l'e-mail en anglais (image du serveur), étiquette « Objectif » qui chevauche le dernier point dans ce graphique ; « 8:00 AM GMT » dans l'aide de la fenêtre ; adresse horodatée du compte de prise (`camille.durand…@example.com`) dans « Modifier les alertes » et la page du compte ; bref « Chargement… » dans le menu « … » à l'ouverture ; rayures légères dans le fond de la carte de fin (fond repris de 077) avant l'apparition de la vignette ; le déclencheur choisi s'affiche ≈ 0,5 s après « Ici, au-dessus ».

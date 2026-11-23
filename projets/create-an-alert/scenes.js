@@ -29,6 +29,9 @@ module.exports = (M) => {
   async function coupe(t, fn) {
     await at(t - 0.03); anchor(t - 0.03);
     await fn();
+    // la mise en place (navigation, attente) a consommé l'horloge : sans recalage, les gestes suivants s'enchaînent sans
+    // attendre leur instant (prise 4 : survol de la croix et infobulle « Se désabonner » écrasés en 0,08 s réelle)
+    recaler(t);
     anchor(t);
   }
 
@@ -68,7 +71,15 @@ module.exports = (M) => {
     await p.getByRole('heading', { name: 'Commandes par semaine' }).or(p.getByText('Commandes par semaine').first()).first().waitFor({ timeout: 30000 });
     await p.getByText('Objectif', { exact: true }).first().waitFor({ timeout: 30000 });
     await nettoyer();
-    await sleep(M.DEBUG ? 800 : 2500);
+    // la ligne « Sample Database / Orders · Modifié il y a … » s'efface seule quelques secondes après l'ouverture (QA C7)
+    // (fondu d'opacité : Playwright le voit toujours « visible », d'où une pause fixe, hors tempo)
+    await sleep(M.DEBUG ? 300 : 6500);
+  }
+  /** centre (px CSS) du dernier point de la courbe : le symbole ECharts le plus à droite dans la zone du graphique */
+  async function dernierPoint() {
+    // l'étiquette « 103 » est un texte SVG d'ECharts : on vise juste sous elle ; repli = position mesurée (1514, 244)
+    const t = await P().locator('svg text').filter({ hasText: /^\s*103\s*$/ }).first().boundingBox({ timeout: 3000 }).catch(() => null);
+    return t ? { x: t.x + t.width / 2, y: t.y + t.height + 4 } : { x: 1514, y: 244 };
   }
   const plus = () => P().getByRole('button', { name: 'Déplacer, mettre à la corbeille, et plus…' });
   const fenetre = () => P().getByRole('dialog', { name: 'Nouvelle alerte' });
@@ -97,11 +108,12 @@ module.exports = (M) => {
       recaler(0); anchor(0); await shot('question');
       // fenêtre en fondu 5,6-6,2 (montage) ; la ligne d'objectif puis le dernier point (103)
       await hoverAt(8.8, p.getByText('Objectif', { exact: true }).first(), { dur: 1.4 });
-      await hoverAt(11.3, null, { xy: { x: 1500, y: 300 }, dur: 0.8 });
+      // dernier point (103) : survol réel du point, infobulle sur « 103 » (QA C1)
+      await hoverAt(11.1, null, { xy: await dernierPoint(), dur: 0.8 });
       await shot('objectif');
-      await clickAt(13.5, plus(), { dur: 1.0 });
+      await clickAt(12.95, plus(), { dur: 0.9 });
       const item = p.getByRole('menuitem', { name: /Créer une alerte/ });
-      await item.waitFor(); await peint(); anchor(13.7); await shot('menu');
+      await item.waitFor(); await peint(); anchor(13.15); await shot('menu');
       await clickAt(14.5, item, { dur: 0.6 });
       await fenetre().waitFor(); await fenetre().getByText('Où voulez-vous envoyer les résultats').waitFor();
       await peint(); anchor(14.8); await shot('fenetre');
@@ -151,9 +163,9 @@ module.exports = (M) => {
       await peint(); anchor(34.8); await shot('destinataires');
       // curseur à l'écart (zone vide à droite des destinataires), puis bas de la fenêtre
       await hoverAt(35.2, null, { xy: { x: 1010, y: 560 }, dur: 0.35 });
-      await defilerFenetre(35.3, 35.95, true); await shot('bas');
+      await defilerFenetre(35.6, 36.05, true); await shot('bas');
       const envoyer = p.getByRole('button', { name: 'Envoyer maintenant' });
-      await clickAt(36.4, envoyer, { dur: 0.45 });
+      await clickAt(36.4, envoyer, { dur: 0.3 });
       await peint(); anchor(36.5); await shot('envoi');
       const termine = p.getByRole('button', { name: 'Terminé' });
       await clickAt(39.0, termine, { dur: 0.9 });
@@ -182,10 +194,13 @@ module.exports = (M) => {
       await p.locator('#vueMessage').waitFor(); await peint(); anchor(43.1); await shot('message');
       await moveTo(1250, 600, M.DEBUG ? 0.05 : 0.5);
       const bas = await p.evaluate(() => { const v = document.getElementById('vueMessage'); return v.scrollHeight - v.clientHeight; });
-      await at(45.0); anchor(45.0);
-      await p.evaluate(([y, ms]) => window.defiler('vueMessage', y, ms), [bas, M.DEBUG ? 10 : 1700]);
-      anchor(46.7); await shot('piece_jointe');
-      await hoverAt(47.6, p.locator('#pieceCsv'), { dur: 0.7, ox: 0.4 });
+      await at(44.2); anchor(44.2);
+      await p.evaluate(([y, ms]) => window.defiler('vueMessage', y, ms), [bas, M.DEBUG ? 10 : 900]);
+      anchor(45.1); await shot('piece_jointe');
+      // « l'objectif atteint » (45,1) : la phrase de l'e-mail ; « pièces jointes » (47,5) : l'icône CSV (QA M)
+      await hoverAt(45.5, p.frameLocator('#cadre').getByText(/atteint son objectif/), { dur: 0.6, ox: 0.25 });
+      await shot('phrase_objectif');
+      await hoverAt(47.6, p.locator('#pieceCsv .csv-ic'), { dur: 0.8 });
     },
 
     async gestion() {
@@ -208,17 +223,25 @@ module.exports = (M) => {
         await p.goto(base + '/account/notifications');
         await p.getByText('Commandes par semaine').first().waitFor({ timeout: 20000 });
         await nettoyer();
-        await moveTo(960, 640, 0.05);
-        await sleep(M.DEBUG ? 300 : 1200);
+        // barre latérale fermée : la page est centrée et le zoom ne la coupe plus (QA C6)
+        const nav = p.getByText('Corbeille', { exact: true }).first();   // dernier lien de la barre latérale
+        if (await nav.isVisible().catch(() => false)) {
+          await p.getByRole('button', { name: 'Afficher/masquer la barre latérale' }).click();
+          await nav.waitFor({ state: 'hidden', timeout: 5000 }).catch(() => log('barre latérale encore visible'));
+        }
+        await moveTo(800, 700, 0.05);
+        // page du compte : la prise ralentit juste après la coupe (curseur arrivé ≈ 0,8 s en retard sur la croix, prise 3)
+        await p.waitForLoadState('networkidle').catch(() => {});
+        await sleep(M.DEBUG ? 300 : 3500);
       });
       await shot('notifications');
       const croix = p.getByRole('img', { name: 'close icon' }).last();
-      await hoverAt(57.4, croix, { dur: 0.8 }).catch(() => log('croix introuvable'));
+      await hoverAt(56.75, croix, { dur: 0.3 }).catch(() => log('croix introuvable'));
       await shot('croix');
-      await hoverAt(58.4, p.getByText('Commandes par semaine').first(), { dur: 0.7 });
+      await hoverAt(58.3, p.getByText('Camille Durand', { exact: true }).first(), { dur: 0.8 });
       await hoverAt(59.5, p.getByRole('tab', { name: 'Notifications' }).or(p.getByText('Notifications', { exact: true })).first(), { dur: 0.8 });
       await shot('onglet');
-      await hoverAt(60.4, null, { xy: { x: 1100, y: 640 }, dur: 0.5 });
+      await hoverAt(60.2, null, { xy: { x: 800, y: 700 }, dur: 0.5 });
       await at(61.0); anchor(61.0);
     },
   };
