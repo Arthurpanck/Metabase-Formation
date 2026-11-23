@@ -7,6 +7,8 @@ Ce dépôt sert à **refaire en français des vidéos de démonstration Metabase
 3. la voix est **doublée en français** par ElevenLabs, chaque réplique calée sur le minutage d'origine ; des sous-titres FR sont disponibles en option.
 
 > Premier projet livré : *See what Metabase can do in 2 mins* → [`videos_fr/`](videos_fr/)
+>
+> Documentation Metabase traduite en français (traduction non officielle, consultable hors ligne) → [`doc_fr/`](doc_fr/index.html) — voir [`doc_fr/README.md`](doc_fr/README.md)
 
 ## Structure
 
