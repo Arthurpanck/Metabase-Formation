@@ -12,11 +12,18 @@ Pour chaque vidéo déposée, l'agent crée `projets/<slug>/` et suit `docs/PROC
 
 Les nouvelles vidéos sont stockées avec Git LFS. Après clonage : `git lfs install` puis `git lfs pull`. Les fichiers sont conservés sans réencodage. Le fichier classement.csv contient les noms originaux et les empreintes SHA-256.
 
+## Ajout du 23 novembre 2026
+
+Six vidéos de la chaîne YouTube officielle Metabase, téléchargées avec Apify (acteur `streamers/youtube-video-downloader`) en 1080p, conservées sans réencodage. Elles sont en **VP9 + AAC** (et non H.264 comme les autres) : extraire les images avec ffmpeg. La source YouTube de chacune est dans classement.csv (colonne Fichier_original).
+
+- 033 : New in Metabase 55: Boolean filters on dashboards (ré-ajoutée)
+- 039 : What's in Metabase 63: Dashboard subscriptions get PDF attachments (jusqu'ici absente)
+- 079 à 082 : nouvelles vidéos hors glossaire (génération SQL par l'IA en open source, Metabase 0.42, Metabot, interactivité des tableaux de bord 0.37)
+
 ### Vidéos absentes du dossier source
 
 - 009 : How to create better line charts in Metabase (readability tips)
 - 020 : Searching in tables | Metabase tutorial
-- 039 : What's in Metabase 63: Dashboard subscriptions get PDF attachments
 
 ### Catalogue
 
@@ -58,6 +65,7 @@ Les nouvelles vidéos sont stockées avec Git LFS. Après clonage : `git lfs ins
 | 036 | Intermédiaire | [New in Metabase 53: Save questions in dashboards](036_Intermediaire_New_in_Metabase_53_Save_questions_in_dashboards.mp4) |
 | 037 | Intermédiaire | [New in v65: Events on dashboards](037_Intermediaire_New_in_v65_Events_on_dashboards.mp4) |
 | 038 | Intermédiaire | [New in Metabase 62: See and manage all of your Alerts in one place](038_Intermediaire_New_in_Metabase_62_See_and_manage_all_of_your_Alerts_in_one_place.mp4) |
+| 039 | Intermédiaire | [What's in Metabase 63: Dashboard subscriptions get PDF attachments](039_Intermediaire_Whats_in_Metabase_63_Dashboard_subscriptions_get_PDF_attachments.mp4) |
 | 040 | Intermédiaire | [From Power BI to Metabase](040_Intermediaire_From_Power_BI_to_Metabase.mp4) |
 | 041 | Intermédiaire | [From Tableau to Metabase](041_Intermediaire_From_Tableau_to_Metabase.mp4) |
 | 042 | Avancé | [SQL parameters and filters — Metabase tutorial](042_Avance_SQL_parameters_and_filters_Metabase_tutorial.mp4) |
@@ -97,3 +105,7 @@ Les nouvelles vidéos sont stockées avec Git LFS. Après clonage : `git lfs ins
 | 076 | Hors glossaire | [New in Metabase 57: Remote sync](076_Hors_glossaire_New_in_Metabase_57_Remote_sync.mp4) |
 | 077 | Hors glossaire | [New in Metabase 60: Visualization improvements](077_Hors_glossaire_New_in_Metabase_60_Visualization_improvements.mp4) |
 | 078 | Hors glossaire | [Visualize MongoDB data with Metabase — Metabase tutorial](078_Hors_glossaire_Visualize_MongoDB_data_with_Metabase_Metabase_tutorial.mp4) |
+| 079 | Hors glossaire | [New in Metabase 59: AI SQL Generation in OSS](079_Hors_glossaire_New_in_Metabase_59_AI_SQL_Generation_in_OSS.mp4) |
+| 080 | Hors glossaire | [Metabase 0.42: models, collections, metadata for columns, overhauled custom expressions](080_Hors_glossaire_Metabase_0_42_models_collections_metadata_for_columns_overhauled_custom_expressions.mp4) |
+| 081 | Hors glossaire | [Metabot - Meet your new AI data assistant](081_Hors_glossaire_Metabot_Meet_your_new_AI_data_assistant.mp4) |
+| 082 | Hors glossaire | [Metabase 0.37: dashboard interactivity](082_Hors_glossaire_Metabase_0_37_dashboard_interactivity.mp4) |
