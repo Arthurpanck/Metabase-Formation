@@ -2806,7 +2806,61 @@ ElevenLabs : 10 répliques en une prise, aucune régénération ; compteur 83 30
 ### Reste imparfait
 Pas de vraie fenêtre de navigation privée (badge de montage) ; infobulle corrigée à l'affichage ; graphique filtré rechargé ≈ 2 s après le clic sur « Mettre à jour le filtre » (squelette visible) ; nombres et devise au format anglais (67,863, $103.37) ; catégories en anglais ; liens affichés sur l'URL de site factice (`metabase-est-genial.metabaseapp.com`) ; zoom 1 coupant les libellés du menu de gauche (acceptable selon la QA).
 
-## 65. Création originale « Les métriques dans Metabase » (`what-is-a-metric`, 74 s), sans vidéo d'origine
+## 65. Création originale « L'éditeur SQL de Metabase » (`intro-to-the-sql-editor`, 60 s), sans vidéo d'origine
+
+Deuxième création sans original, en parallèle de `share-a-public-link` (§64) et `what-is-a-metric`. Livrée : `videos_fr/L'éditeur SQL de Metabase - FR (doublage Clémence).mp4`, 60,0 s, 1920×1080, 30 i/s, -16,7 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair).
+
+**Contenu.** Prérequis des vidéos SQL avancées (042, 043, 047), écrit d'après `doc_fr/questions/native-editor/writing-sql.html` et Learn *Introduction*, *Interroger des tables*, *Bonnes pratiques SQL* : carte de titre (« quand l'éditeur graphique ne suffit plus, place au SQL » + 3 points) ; « Nouveau » → « Requête SQL » ; base « Sample Database » déjà choisie et référence des données (8 tables → ORDERS → 9 colonnes) ; requête tapée lettre par lettre avec l'**autocomplétion** (« ord » → ORDERS Table, choisi au clavier) : `SELECT quantity, COUNT(*) AS commandes FROM ORDERS WHERE quantity > 0 GROUP BY quantity ORDER BY quantity LIMIT 10` ; exécution par le bouton (infobulle « Exécuter la requête (Ctrl + entrée) », la voix cite le raccourci) ; 10 lignes ; « Visualisation » → « Barres » → « Options Barres » (« Axe X » = QUANTITY, QUANTITY retiré de l'axe Y) → « Terminé » ; « Sauvegarder » → nom « Commandes par quantité » → collection « Ventes » ; renvoi vers « Paramètres et filtres SQL » (voix + pastille « À suivre » de la carte de fin). Rien sur les variables, filtres de champ ou l'IA (masquée : « Exploration IA », Metabot, aide « Ctrl + Shift + i » de l'éditeur vide).
+
+**Choix de la requête.** Testée d'abord par `/api/dataset` sur la base d'exemple **SQLite** (SQL standard : pas de copie PostgreSQL, contrairement à 042/043/046). Un top 10 par `product_id` donnait un axe X linéaire (identifiants 5…181) et deux séries ; « commandes par quantité » donne 10 barres lisibles, mais QUANTITY est un nombre sans type sémantique : Metabase n'affiche pas le graphique tout seul (« Cliquez sur ⚙… »). Plutôt que de modifier le modèle de données en coulisse (le spectateur ne retrouverait pas l'écran chez lui), la démo montre le réglage « Axe X », étape réelle et pédagogique.
+
+**Méthode pour une création** (même démarche que §64, trouvée indépendamment) : exploration sans tempo (2 brouillons `--debug --explore`, puis 2 sondes ciblées : volet « Options Barres », liste de l'axe X), `storyboard.json` avec `"creation": true` et une `intention` par phrase (référence de tempo), `scenes.js` minuté sur ses instants, rédacteur voyant (au lieu du traducteur), voix, QA. Pas de sous-agent Analyse. Outils rendus génériques : `contexte_ecran.py` affiche l'« Intention (création) » au lieu du texte EN ; `glossaire.py` accepte `storyboard.json` à la place de la transcription (ma version et celle de la session sœur faisaient la même chose : conflit de fusion résolu en gardant celle de `main`) ; `moteur.js` échoue tout de suite si ffmpeg ne démarre pas.
+
+### Temps par phase (horloge murale, 23/11/2026, départ 12:57:25 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, RETEX §58-63, projets 072/077/046), `installer.sh` en arrière-plan, Metabase 0.65.6.3 (image neuve), configuration FR, glossaire | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Sources (doc_fr), requêtes testées par l'API, `preparer_donnees.py`, 2 explorations sans tempo + 2 sondes (axe X), `scenes.js` minuté, `storyboard.json`, outils génériques | principal | 12 min | 0:15 |
+| 2 TERMINÉ de suite (`--debug --explore`), `contexte_ecran.py` | principal | 2 min 30 | 0:17 |
+| Rédaction voyante : 14 répliques (phrases 14-15 fusionnées), 16 sous-titres, textes des cartes, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 4 min 20 (260 s) | 0:22 |
+| En parallèle : prise 1 **perdue** (zone de capture hors de l'écran Xvfb, voir PIÈGES v59), prise 1 bis, `cartes.py`, zooms, rendu d'essai muet (134 s) | principal | ≈ 7 min | — |
+| Relecture (2 répliques reformulées : « L'autocomplétion suggère ORDERS », axe Y), glossaire repassé à 0 bloquant | principal | 1 min | 0:23 |
+| Voix : test sur la réplique 1, 13 autres, assemblage (décalage max 0,21 s), transcription, -16,7 LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 05 (65 s) | 0:25 |
+| Contrôle des doutes de prononciation en Whisper `medium` (« autocompression » = erreur de `small`), rendu v1 avec la voix (145 s) | principal | 4 min | **0:29 (première version livrable)** |
+| Contrôle qualité : 25 actions mesurées à 10 i/s, synchronisation mot/action, zooms (bandes), artefacts, LUFS ; 0 bloquant, 6 à corriger, 8 mineurs | **QA** (Opus 5.5, `high`) | 10 min 30 (629 s) | 0:40 |
+| Corrections QA : réplique 13 coupée dans son silence (`decouper_voix.py`, 0 crédit), 3 répliques recalées, curseur garé hors des liens (bulles d'URL), survol de la barre « 2 » tenu, zoom 4 à ×1,8 (bandes bleues) et sorti après le retrait de l'axe Y, respiration entre zooms 1 et 2, `--t0` + 0,3 s (latence mesurée par la QA), pastille de fin avancée ; prise 2, rendus v2 et final | principal | 9 min | 0:49 |
+| Fusion de `main` (conflit `glossaire.py`), filets de 2 px des fonds de 077 (signalés par §64) corrigés, rendu final (139 s) | principal | 5 min | 0:54 |
+| Livraison : README du projet et de `videos_fr`, RETEX, PIÈGES v59, commit, push | principal | ≈ 6 min | **≈ 1 h 00** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Rédacteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent Analyse (pas d'original) ni de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Rédacteur 154 k ; Voix 93 k ; QA 229 k.
+ElevenLabs : 14 générations en une prise (test sur la réplique 1 réutilisé), 747 caractères envoyés, aucune régénération.
+
+### Ce qui a marché
+- **Tester la requête par l'API avant d'écrire le scénario** : la SQLite de la 0.65 suffit pour du SQL standard ; le choix de la requête (barres lisibles) s'est fait sur les données réelles.
+- **Montrer l'écran tel qu'un débutant le verra** : l'axe X à régler fait partie de la démo au lieu d'être masqué par un réglage du modèle de données.
+- **QA mesurée sur une création** : sans original, la QA compare l'effet visible aux instants du storyboard et aux mots de la voix ; elle a trouvé un retard uniforme de 0,3-0,5 s (latence de capture), corrigé d'un coup par `--t0`.
+- **Couper un clip payé** plutôt que régénérer : « puis Sauvegarder » posé sur le clic (0 crédit).
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v59 »)
+1. Écran Xvfb trop petit pour viewport × dpr + barre du navigateur : ffmpeg s'arrêtait, la scène se jouait quand même (prise perdue sans erreur visible).
+2. Autocomplétion de « ord » : ORDER (mot-clé) d'abord, ORDERS (Table) ensuite.
+3. Barres sur une colonne numérique sans type sémantique : pas d'axe X automatique.
+4. « Auto-format » sans effet sur une requête SQLite, infobulle non traduite.
+5. Bandes bleues au zoom ×1,6 avec le même point fixe que le zoom ×1,8 : la zone sans bandes dépend du facteur.
+
+### Reste imparfait
+Noms de tables et de colonnes en majuscules (base d'exemple SQLite) ; aide de l'éditeur vide « (Ctrl + enter) » en anglais (traduction officielle) ; résultat tronqué à 7-8 lignes visibles dans le zoom (le pied « Affichage de 10 lignes » est visible) ; brefs états « Chargement… » à l'ouverture de l'éditeur et de ORDERS ; notification « Enregistré » visible sur la vignette de fin ; nombres de l'axe au format français mais libellés QUANTITY/commandes tels que la requête les nomme.
+
+## 66. Création originale « Les métriques dans Metabase » (`what-is-a-metric`, 74 s), sans vidéo d'origine
 
 Livrée : `videos_fr/Les métriques dans Metabase - FR (doublage Clémence).mp4`, 74,0 s, 1920×1080, 30 i/s, -16,3 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair sur le fond bleu de la série). Session parallèle à `share-a-public-link` (§64) et à une troisième création.
 
@@ -2823,7 +2877,7 @@ Consignes respectées : ni chaîne, ni pouce, ni description, ni version ; rien 
 - **Sondes avant le storyboard** : 6 scripts Playwright d'une minute chacun (`travail/<slug>/sondes/`) pour trouver le vrai chemin (Parcourir > Métriques > +, palette Ctrl+K, menu « Nouveau »), l'éditeur de métrique, la fenêtre d'enregistrement et la page de la métrique, puis storyboard et scénario minutés écrits d'un coup : TERMINÉ au 2ᵉ passage.
 - `storyboard.json` : 14 phrases `t`/`fin`/`texte_en` (intention en anglais, pivot pour le glossaire)/`texte` (brouillon FR)/`image` + 4 plans. **`glossaire.py` accepte un storyboard à la place d'une transcription** (évolution générique de cette session, poussée tôt sur `main` et reprise par §64).
 - **Recalage sur la voix** : la QA a mesuré, par l'horodatage par mot de Whisper `medium`, des clics 0,7 à 1,7 s après le mot qui les annonce (la voix finale est plus courte que le brouillon) ; tous les clics ont été posés sur leur mot (« Somme » 29,8 → clic 29,8 ; « Orders » 49,08 → 49,5 ; « catégorie » 56,26 → 56,35…), sans toucher à la voix ni dépenser de crédit.
-- Données : métrique d'exemple « Revenue » mise à la corbeille (elle ferait doublon), « Number of Orders » → « Nombre de commandes » pour que la liste ne soit pas vide ; nombres au format français ; `--reset` réindexe la recherche (PIÈGES v59).
+- Données : métrique d'exemple « Revenue » mise à la corbeille (elle ferait doublon), « Number of Orders » → « Nombre de commandes » pour que la liste ne soit pas vide ; nombres au format français ; `--reset` réindexe la recherche (PIÈGES v60).
 - **Outil générique** : `"sans_bulle_url": true` (`outils/enregistrement/sans_bulle_url.js`, chargé par `moteur.js`) supprime la bulle d'URL de Chrome sur tous les liens, sans changer les sélecteurs (§64 l'avait traité projet par projet en retirant des `href`).
 - Cartes (`cartes.py`) : fonds de 077 réutilisés (bords parasites corrigés, cf. §64), calques animés par `montage.cartes` (fondus, révélation haut → bas des flèches), vignette de la carte de fin = capture réelle du graphique FR.
 
@@ -2842,7 +2896,7 @@ Consignes respectées : ni chaîne, ni pouce, ni description, ni version ; rien 
 | En parallèle : prise 3 (infobulles masquées), README du projet, commit intermédiaire poussé (crochet d'arrêt) | principal | — | — |
 | Corrections : `sans_bulle_url` générique, clics recalés sur les mots, zooms recalculés (zone sans bande), trajets du curseur, Inès « Somme de Total − Tax » (exacte), carte de fin avancée ; `--debug`, prise 4, rendu v2 (247 s), contrôle à 2 i/s, prise 5 (curseur sous l'axe), rendu final (271 s) | principal | 15 min | 0:51 |
 | Fusion de `main` (§64 livré entre-temps), bords des fonds de 077 corrigés, rendu final refait (153 s) | principal | 4 min | 0:55 |
-| Livraison : README, RETEX, PIÈGES v59, commit, push | principal | ≈ 5 min | **≈ 1 h 00** |
+| Livraison : README, RETEX, PIÈGES v60, commit, push | principal | ≈ 5 min | **≈ 1 h 00** |
 
 Modèle et effort réellement utilisés :
 - principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
@@ -2861,7 +2915,7 @@ ElevenLabs : 14 répliques en une prise (compteur 82 936 → 83 301, **+365**) p
 - **Faire évoluer un outil générique tôt et le pousser** : `glossaire.py` (storyboard) a servi aux deux créations parallèles.
 - **Réécouter avant de régénérer** : 2 des 3 doutes de Whisper `small` étaient faux.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v59 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v60 »)
 1. Index de recherche périmé après `DELETE /api/card/:id` : la page « Métriques » montrait la métrique de la prise précédente.
 2. Bulles d'URL de Chrome sur tous les liens : option générique `sans_bulle_url`.
 3. Clics en retard sur la voix quand le brouillon du storyboard est plus long que le texte final : recaler après la voix (comme §64).

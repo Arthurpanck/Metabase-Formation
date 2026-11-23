@@ -4,7 +4,8 @@
 Entrées :
   - captures horodatées du test à vide : `moteur.js projets/<slug> --debug --explore --dbg travail/<slug>/ecran`
     (travail/<slug>/ecran/captures.json + PNG + .aria.yml, une capture après chaque clic/survol)
-  - phrases d'origine : storyboard.json (phrases[{t,fin,texte_en}]) ou transcription Whisper
+  - phrases d'origine : storyboard.json (phrases[{t,fin,texte_en}]) ou transcription Whisper ; pour une création sans
+    vidéo d'origine, storyboard.json avec "creation": true et phrases[{t,fin,intention}]
   - glossaire officiel de la version filmée (i18n/actuel/fr.json)
 Sorties (dossier --sortie) :
   - contexte.md   : par phrase -> créneau et longueur max, texte EN, termes d'interface officiels, libellés visibles à l'écran,
@@ -36,7 +37,8 @@ def libelles(aria_path):
 def phrases_depuis(p):
     d = json.load(open(p, encoding='utf-8'))
     if isinstance(d, dict) and d.get('phrases'):
-        return [(x['t'], x.get('fin'), x.get('texte_en') or x.get('texte')) for x in d['phrases']]
+        # création originale (pas de vidéo d'origine) : « intention » = ce que la réplique doit dire
+        return [(x['t'], x.get('fin'), x.get('texte_en') or x.get('texte') or x.get('intention')) for x in d['phrases']]
     return [(s, e, t.strip()) for s, e, t in charger_transcription(p)]
 
 
@@ -65,6 +67,8 @@ def main():
     caps = json.load(open(os.path.join(a.captures, 'captures.json'), encoding='utf-8'))
     G = Glossaire(a.glossaire)
     ph = phrases_depuis(a.phrases)
+    _d = json.load(open(a.phrases, encoding='utf-8'))
+    creation = isinstance(_d, dict) and bool(_d.get('creation'))   # storyboard d'une création : intention, pas de texte EN
     md = [f'# Contexte écran pour la traduction (Metabase {G.version})', '',
           'Pour chaque phrase : regarder la planche (écran FR réel à ce moment), utiliser **les libellés tels qu\'affichés**,',
           f'rester sous la longueur max (≈ {CPS_MAX} caractères/s), adapter plutôt que traduire mot à mot.', '']
@@ -86,7 +90,7 @@ def main():
         cibles = []
         for c in sel:
             if c.get('cible') and c['cible'] not in cibles: cibles.append(f"{c['cible']}")
-        termes = G.termes_dans(en or '')
+        termes = [] if creation else G.termes_dans(en or '')
         # garder 1re, milieu, dernière capture du passage
         idx = sorted(set([0, len(sel) // 2, len(sel) - 1])) if sel else []
         choisies = [sel[i] for i in idx][:a.max_images]
@@ -94,7 +98,7 @@ def main():
         ok = planche([c['fichier'] for c in choisies], a.captures, os.path.join(a.sortie, nom_pl),
                      [f"t={c['t']} {c['scene']}/{c['nom']}" for c in choisies])
         md += [f'## {k + 1:02d} — t = {t:.2f} s (créneau {creneau:.1f} s → ≤ {int(creneau * CPS_MAX)} caractères)',
-               f'**EN :** {en}', '',
+               (f'**Intention (création, pas de voix d\'origine) :** {en}' if creation else f'**EN :** {en}'), '',
                '**Termes d\'interface (glossaire officiel) :** ' + (', '.join(f'{e} → **{f}**' for e, f in termes) or '—'), '',
                '**Éléments cliqués / survolés (libellés exacts) :** ' + (' → '.join(f'« {x} »' for x in cibles) or '—'), '',
                '**Nouveaux libellés à l\'écran :** ' + ('; '.join(nouveaux[:30]) or '—'), '',

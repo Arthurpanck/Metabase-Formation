@@ -1,0 +1,74 @@
+{
+ "_doc": "Voix off FR (voix Clémence) de « L'éditeur SQL de Metabase » : création originale, pas de vidéo d'origine. t = début de la phrase de storyboard.json (référence de tempo, inchangée). Écrit en voyant les planches de travail/intro-to-the-sql-editor/contexte/ et les captures ecran/ (Metabase 0.65.6.3 FR). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py, retirés du texte lu) ; texte_oral est lu à la place de texte quand il existe. Phrases 14 et 15 fusionnées en une réplique (t = 52,0) : le créneau de 3,8 s de la phrase 15 ne tient pas renvoi + conclusion. Le chiffre 4 570 n'est pas lu (trop long pour le créneau de 2,6 s) : il est montré au survol ; phrase 12 dit « le pic » (2 articles = mode, ≈ 25 % des commandes, pas « la plupart »). Prononciation : Ctrl + Entrée lu « Contrôle Entrée » ; Axe X / axe Y lus « axe ixe » / « axe i-grec » (comme new-in-metabase-60) ; SELECT, ORDERS, QUANTITY, Sample Database laissés tels quels. Aucune mention de version, de nouveauté, d'IA ni d'abonnement. Relecture du chef d'orchestre : 21,7 « L'autocomplétion suggère ORDERS » (nomme la fonction montrée) ; 38,6 reformulé (« Terminé » non dit, le clic suit).",
+ "repliques": [
+  {
+   "t": 0.5,
+   "texte": "Quand l'éditeur graphique ne suffit plus, place au SQL !"
+  },
+  {
+   "t": 5.4,
+   "texte": "Cliquez sur « Nouveau », puis « Requête SQL »."
+  },
+  {
+   "t": 8.8,
+   "texte": "« Sample Database » est choisie, avec ses 8 tables.",
+   "texte_oral": "Sample Database est choisie, avec ses huit tables."
+  },
+  {
+   "t": 12.8,
+   "texte": "Un clic sur « ORDERS » affiche ses colonnes, dont « QUANTITY »."
+  },
+  {
+   "t": 17.2,
+   "texte": "Je tape SELECT : combien de commandes par nombre d'articles ?"
+  },
+  {
+   "t": 21.7,
+   "texte": "L'autocomplétion suggère ORDERS."
+  },
+  {
+   "t": 24.0,
+   "texte": "Je filtre, je regroupe, je trie, et je limite à 10 lignes.",
+   "texte_oral": "Je filtre, je regroupe, je trie, et je limite à dix lignes."
+  },
+  {
+   "t": 29.15,
+   "texte": "J'exécute avec ce bouton, ou Ctrl + Entrée.",
+   "texte_oral": "J'exécute avec ce bouton, ou Contrôle Entrée.",
+   "_note": "QA : posée à 29,15 (pause trop courte après la réplique 7)"
+  },
+  {
+   "t": 33.0,
+   "texte": "Dix lignes, une par quantité."
+  },
+  {
+   "t": 35.3,
+   "texte": "Graphique : « Visualisation », puis « Barres ».",
+   "_note": "QA : avancée à 35,3 (« Barres » dit 0,6 s après le clic)"
+  },
+  {
+   "t": 38.6,
+   "texte": "« Axe X » : « QUANTITY », et je l'enlève de l'axe Y.",
+   "texte_oral": "Axe ixe : QUANTITY, et je l'enlève de l'axe i-grec."
+  },
+  {
+   "t": 42.4,
+   "texte": "Le pic est à deux articles."
+  },
+  {
+   "t": 44.6,
+   "texte": "J'enregistre : je l'appelle « Commandes par quantité », je la range dans « Ventes »,",
+   "_note": "1re partie du clip généré pour 44,6, coupé dans son silence après « Ventes, » (decouper_voix.py, aucun crédit)"
+  },
+  {
+   "t": 50.9,
+   "texte": "puis « Sauvegarder ».",
+   "_note": "2e partie du même clip (QA : « puis Sauvegarder » dit 1,6 s avant le clic)"
+  },
+  {
+   "t": 52.3,
+   "texte": "La voici dans « Ventes ». Pour la rendre interactive, voyez notre vidéo Paramètres et filtres SQL. Merci !",
+   "_note": "QA : décalée de 52,0 à 52,3 après le découpage de la réplique précédente"
+  }
+ ]
+}

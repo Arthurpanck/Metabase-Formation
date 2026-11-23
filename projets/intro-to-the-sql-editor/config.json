@@ -1,0 +1,163 @@
+{
+ "titre": "L'éditeur SQL de Metabase",
+ "source": null,
+ "_source": "création originale : pas de vidéo d'origine ; le tempo de référence est storyboard.json (instants cibles), comme une vidéo d'origine pour moteur.js et composer.py",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "dpr": 1.6667,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Clémence",
+  "nom": "Martin"
+ },
+ "montage": {
+  "duree": 60.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 95,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    10.3,
+    11.0,
+    16.3,
+    16.9,
+    1200,
+    143,
+    1.6
+   ],
+   [
+    17.5,
+    18.1,
+    28.6,
+    29.2,
+    180,
+    107,
+    1.8
+   ],
+   [
+    31.0,
+    31.6,
+    34.9,
+    35.5,
+    240,
+    682,
+    1.6
+   ],
+   [
+    38.1,
+    38.8,
+    41.35,
+    41.85,
+    180,
+    107,
+    1.8
+   ],
+   [
+    45.15,
+    45.75,
+    47.6,
+    48.15,
+    720,
+    400,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 5.0,
+    "fondu": 0.3,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.6,
+    "fin": 5.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_p1.png",
+    "debut": 1.7,
+    "fin": 5.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_p2.png",
+    "debut": 2.5,
+    "fin": 5.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_p3.png",
+    "debut": 3.3,
+    "fin": 5.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 56.3,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 56.9,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 56.9,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 57.1,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_suite.png",
+    "debut": 56.9,
+    "fin": 60.0,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   }
+  ],
+  "_zooms": "[entrée début, entrée fin, sortie début, sortie fin, x CSS, y CSS (point fixe), facteur] ; points fixes dans la zone sans bandes bleues (RETEX §63 : fenêtre 1600×900 à (160, 95) dans le cadre, CSS = (px−160)/1,1111, (py−95)/1,1111) : référence des données (coin haut droit), saisie (haut gauche), résultat (bas gauche), options de l'axe X (haut gauche), fenêtre d'enregistrement (centre) ; après QA : zoom 4 au facteur 1,8 (bandes bleues à 1,6 avec ce point fixe) et sorti avant « Terminé », zooms 1/2 séparés par une vraie respiration (16,9 → 17,5)",
+  "_cartes": "cartes.py : carte de titre FR (fond bleu, paysage au trait, logo, titre, 3 points qui apparaissent l'un après l'autre) puis fondu enchaîné vers l'accueil 4,7-5,0 ; à la fin, voile clair qui descend 55,8-56,3 puis carte de fin de la série (disque au logo, vignette = capture réelle du graphique enregistré, « Merci de votre attention ! », renvoi vers Paramètres et filtres SQL), sans « Subscribe ». « debut » = fin du fondu d'entrée.",
+  "fondu_fin": [
+   61,
+   62
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

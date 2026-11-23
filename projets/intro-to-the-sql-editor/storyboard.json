@@ -1,0 +1,166 @@
+{
+ "source": null,
+ "creation": true,
+ "_doc": "Création originale (pas de vidéo d'origine) : ce storyboard est la RÉFÉRENCE DE TEMPO, au même titre qu'une vidéo d'origine. t/fin = créneau de chaque réplique ; « intention » = ce que la réplique doit dire (le texte FR est écrit par le rédacteur voyant dans script_fr.json, en voyant l'écran) ; actions = instants cibles utilisés par scenes.js (clickAt/hoverAt) et recalés par composer.py.",
+ "duree": 60.0,
+ "titre": "L'éditeur SQL de Metabase",
+ "requete": "SELECT quantity, COUNT(*) AS commandes\nFROM ORDERS\nWHERE quantity > 0\nGROUP BY quantity\nORDER BY quantity\nLIMIT 10",
+ "phrases": [
+  {
+   "t": 0.5,
+   "fin": 4.8,
+   "intention": "Carte de titre. Pourquoi le SQL : quand l'éditeur de requêtes graphique ne suffit plus, on écrit sa propre requête en SQL, directement dans Metabase.",
+   "plan": "carte de titre (cartes.py), fenêtre en fondu 4,8-5,3 sur l'accueil",
+   "actions": []
+  },
+  {
+   "t": 5.4,
+   "fin": 8.4,
+   "intention": "Ouvrir l'éditeur SQL : bouton Nouveau, puis Requête SQL.",
+   "plan": "accueil -> menu Nouveau -> éditeur",
+   "actions": [
+    "A01 survol Nouveau 6,3",
+    "A02 clic Nouveau 6,6",
+    "A03 survol Requête SQL 7,6",
+    "A04 clic Requête SQL 7,9 (éditeur 8,3)"
+   ]
+  },
+  {
+   "t": 8.8,
+   "fin": 12.6,
+   "intention": "La base Sample Database est déjà choisie (seule base de l'instance) ; à droite, la référence des données liste ses 8 tables.",
+   "plan": "éditeur vide, panneau de référence ouvert",
+   "actions": [
+    "A05 survol « Sample Database » (barre de l'éditeur) 9,8",
+    "A06 survol « 8 tables » 11,4"
+   ]
+  },
+  {
+   "t": 12.8,
+   "fin": 16.8,
+   "intention": "Un clic sur la table ORDERS affiche ses colonnes ; on va utiliser QUANTITY (le nombre d'articles d'une commande).",
+   "plan": "panneau de référence : ORDERS, 9 colonnes",
+   "actions": [
+    "A07 clic ORDERS 12,9",
+    "A08 survol « 9 colonnes » 14,6",
+    "A09 survol QUANTITY 15,9"
+   ]
+  },
+  {
+   "t": 17.2,
+   "fin": 21.5,
+   "intention": "Écrire la requête : combien de commandes pour chaque nombre d'articles ? SELECT quantity, COUNT(*) AS commandes.",
+   "plan": "éditeur (zoom)",
+   "actions": [
+    "A10 clic dans l'éditeur 17,4",
+    "A11 frappe « SELECT quantity, COUNT(*) AS commandes » 18,0-20,6",
+    "A12 frappe « FROM ord » 20,9-21,5"
+   ]
+  },
+  {
+   "t": 21.7,
+   "fin": 24.0,
+   "intention": "L'autocomplétion propose les mots-clés, les tables et les colonnes : on choisit la table ORDERS.",
+   "plan": "liste d'autocomplétion ouverte",
+   "actions": [
+    "A13 liste affichée 21,7 (ORDER mot-clé, ORDERS Table…)",
+    "A14 flèche jusqu'à ORDERS 22,9-23,3",
+    "A15 Entrée 23,6 : « FROM ORDERS »"
+   ]
+  },
+  {
+   "t": 24.0,
+   "fin": 28.6,
+   "intention": "On termine : WHERE (sans les commandes vides), GROUP BY quantity, ORDER BY quantity, LIMIT 10.",
+   "plan": "éditeur (zoom)",
+   "actions": [
+    "A16 « WHERE quantity > 0 » 24,0-25,2",
+    "A17 « GROUP BY quantity » 25,5-26,4",
+    "A18 « ORDER BY quantity » 26,7-27,6",
+    "A19 « LIMIT 10 » 27,9-28,4"
+   ]
+  },
+  {
+   "t": 29.0,
+   "fin": 33.0,
+   "intention": "Exécuter : bouton bleu (infobulle « Exécuter la requête (Ctrl + entrée) ») ou raccourci Ctrl + Entrée.",
+   "plan": "bouton d'exécution, infobulle",
+   "actions": [
+    "A20 survol du bouton 29,6 (infobulle)",
+    "A21 clic 30,6 -> résultat 30,85 (Affichage de 10 lignes)"
+   ]
+  },
+  {
+   "t": 33.0,
+   "fin": 35.5,
+   "intention": "Le résultat : 10 lignes, une par quantité ; 4 570 commandes contiennent 2 articles.",
+   "plan": "tableau de résultat",
+   "actions": [
+    "A22 survol de la cellule 4 570 33,2"
+   ]
+  },
+  {
+   "t": 35.6,
+   "fin": 38.5,
+   "intention": "Passer en graphique : Visualisation, puis Barres.",
+   "plan": "sélecteur de visualisations",
+   "actions": [
+    "A23 clic Visualisation 35,9",
+    "A24 clic Barres 36,9"
+   ]
+  },
+  {
+   "t": 38.6,
+   "fin": 42.2,
+   "intention": "QUANTITY est un nombre : Metabase demande quel axe X choisir. Dans les options, Axe X = QUANTITY, on retire QUANTITY de l'axe Y, puis Terminé.",
+   "plan": "volet « Options Barres » (zoom)",
+   "actions": [
+    "A25 roue des options de Barres 37,9",
+    "A26 clic Axe X 39,0",
+    "A27 clic QUANTITY 39,8",
+    "A28 retirer QUANTITY de l'axe Y 40,9",
+    "A29 Terminé 41,9 (graphique 42,2)"
+   ]
+  },
+  {
+   "t": 42.4,
+   "fin": 44.4,
+   "intention": "Le graphique : la plupart des commandes comptent deux articles.",
+   "plan": "graphique en barres",
+   "actions": [
+    "A30 survol de la barre « 2 » 43,3 (infobulle)"
+   ]
+  },
+  {
+   "t": 44.6,
+   "fin": 51.8,
+   "intention": "Enregistrer la question : Sauvegarder, un nom (« Commandes par quantité »), la collection « Ventes », Sauvegarder.",
+   "plan": "fenêtre « Enregistrer une nouvelle question », sélecteur de collection",
+   "actions": [
+    "A31 clic Sauvegarder 44,8",
+    "A32 clic Nom 45,7, frappe 45,9-47,3",
+    "A33 clic « Où souhaitez-vous enregistrer ceci ? » 48,2",
+    "A34 clic Ventes 49,4",
+    "A35 Sélectionner cette collection 50,3",
+    "A36 Sauvegarder 51,4 (question enregistrée 51,7, notification « Enregistré »)"
+   ]
+  },
+  {
+   "t": 52.0,
+   "fin": 55.6,
+   "intention": "La question SQL est enregistrée dans la collection Ventes ; elle s'utilise comme les autres (tableaux de bord…).",
+   "plan": "question enregistrée « Commandes par quantité », fil d'Ariane Ventes",
+   "actions": [
+    "A37 curseur écarté 52,8",
+    "A38 survol du titre 54,6"
+   ]
+  },
+  {
+   "t": 55.8,
+   "fin": 59.6,
+   "intention": "Pour aller plus loin : les variables SQL, pour rendre la requête interactive (renvoi vers la vidéo « Paramètres et filtres SQL »). Carte de fin.",
+   "plan": "carte de fin (cartes.py) à partir de 56,0",
+   "actions": []
+  }
+ ]
+}

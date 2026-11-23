@@ -7,7 +7,8 @@ Sous-commandes :
       -> traduction officielle (exacte, sinon les plus proches)
   termes    transcription.json [--glossaire ...]
       -> termes d'interface reconnus dans la voix anglaise, avec leur traduction officielle (à donner au rédacteur du script)
-  verifier  script_fr.json|sous_titres_fr.json transcription.json [--ecran dossier_captures] [--glossaire ...] [--sortie rapport.md]
+  verifier  script_fr.json|sous_titres_fr.json transcription.json|storyboard.json [--ecran dossier_captures] [--glossaire ...] [--sortie rapport.md]
+      (storyboard.json d'une création sans vidéo d'origine : seuls les libellés cités « … » sont contrôlés contre l'écran)
       -> pour chaque réplique : les termes d'interface prononcés en anglais sont-ils rendus par le terme officiel ?
          avec --ecran (captures `moteur.js --debug --explore`, fichiers *.aria.yml) : le terme est-il VRAIMENT affiché
          à l'écran dans la version filmée ? sinon, propose le libellé visible le plus proche (l'écran fait foi).

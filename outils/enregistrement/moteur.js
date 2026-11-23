@@ -219,6 +219,10 @@ async function main() {
     await sleep(2000);
     for (let i = 0; i < 300 && tPremiere === null && !ffFini; i++) await sleep(50);   // jusqu'à 15 s de plus
     await sleep(500);
+    // ffmpeg arrêté avant la 1ʳᵉ image (zone de capture hors de l'écran Xvfb, DISPLAY absent…) : échouer tout de suite,
+    // sinon la scène est jouée pour rien et seul raw.mkv.t0 est écrit (prise 1 de intro-to-the-sql-editor : viewport
+    // 810 × dpr 1,6667 + barre 145 px = 1495 px > écran 1488 -> Xvfb plus haut)
+    if (ffFini) throw new Error(`ffmpeg n'a pas démarré : zone ${W}x${H} à y=${yoff} (écran Xvfb assez grand ? ex. Xvfb ${process.env.DISPLAY} -screen 0 ${W}x${yoff + H}x24)`);
     const t0cap = tPremiere !== null ? (Date.now() - tPremiere) / 1000 : (Date.now() - tff) / 1000;
     if (tPremiere === null) log('ATTENTION : 1ʳᵉ image de ffmpeg non détectée, .t0 estimé depuis le lancement');
     else log(`capture : 1ʳᵉ image ${((tPremiere - tff) / 1000).toFixed(2)} s après le lancement de ffmpeg`);

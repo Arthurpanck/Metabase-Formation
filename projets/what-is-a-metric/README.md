@@ -1,7 +1,7 @@
 # Les métriques dans Metabase (création originale, pas de vidéo anglaise)
 
 Livrée : `videos_fr/Les métriques dans Metabase - FR (doublage Clémence).mp4` (74,0 s, 1920×1080, Metabase 0.65.6.3 FR,
-édition libre, thème clair sur fond bleu de la série, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §65.
+édition libre, thème clair sur fond bleu de la série, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §66.
 
 Aucune vidéo officielle Metabase ne traite le sujet : le scénario est écrit d'après la doc (`doc_fr/data-modeling/semantic-layer/metrics.html`),
 et **`storyboard.json` tient lieu de vidéo d'origine** (instants cibles des phrases et des actions).
