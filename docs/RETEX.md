@@ -2805,3 +2805,68 @@ ElevenLabs : 10 répliques en une prise, aucune régénération ; compteur 83 30
 
 ### Reste imparfait
 Pas de vraie fenêtre de navigation privée (badge de montage) ; infobulle corrigée à l'affichage ; graphique filtré rechargé ≈ 2 s après le clic sur « Mettre à jour le filtre » (squelette visible) ; nombres et devise au format anglais (67,863, $103.37) ; catégories en anglais ; liens affichés sur l'URL de site factice (`metabase-est-genial.metabaseapp.com`) ; zoom 1 coupant les libellés du menu de gauche (acceptable selon la QA).
+
+## 65. Création originale « Les métriques dans Metabase » (`what-is-a-metric`, 74 s), sans vidéo d'origine
+
+Livrée : `videos_fr/Les métriques dans Metabase - FR (doublage Clémence).mp4`, 74,0 s, 1920×1080, 30 i/s, -16,3 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair sur le fond bleu de la série). Session parallèle à `share-a-public-link` (§64) et à une troisième création.
+
+**Contenu.** Scénario écrit d'après `doc_fr/data-modeling/semantic-layer/metrics.html` (*Metrics*), *Concepts* et *Summarizing and grouping* :
+- le problème, en schéma animé : trois collègues calculent « le chiffre d'affaires » de trois façons, avec les montants réels de la base d'exemple (Somme de Total 1 510 622 ; Somme de Subtotal 1 448 188 ; Somme de (Total − Tax) 1 438 233), puis la métrique « Chiffre d'affaires = Somme de Total » au centre et le même montant pour tous ;
+- la création : barre latérale « Métriques » > « + » (le menu « + Nouveau » de la 0.65.6.3 ne propose pas « Métrique » ; la palette Ctrl+K a bien « Nouvelle métrique »), Sample Database > Orders, « Formule » (« Nombre » → « Somme de… » → Total), filtre facultatif survolé, « Sauvegarder », nom, collection « Nos analyses » ;
+- sa page (À propos / Aperçu / Définition / Dimensions / Historique, montant 1 510 621,68) et « Explorer » : la courbe par mois montre la dimension de temps par défaut (Created At) ;
+- l'usage : « + Nouveau » > Question > Orders > « Choisissez une fonction ou une métrique » > « Métriques » > « Chiffre d'affaires », regroupée par Product → Category, « Visualiser » ;
+- où la retrouver : liste « Métriques » et collection « Nos analyses » ; tableaux de bord seulement cités (vidéo « Créer un tableau de bord ») ; badge « vérifiée » / Bibliothèque (Pro, Enterprise) évoqués par la voix sur la carte de fin, sans capture.
+
+Consignes respectées : ni chaîne, ni pouce, ni description, ni version ; rien de Pro ou Enterprise filmé (QA).
+
+**Méthode pour une création (complément de §64).**
+- **Sondes avant le storyboard** : 6 scripts Playwright d'une minute chacun (`travail/<slug>/sondes/`) pour trouver le vrai chemin (Parcourir > Métriques > +, palette Ctrl+K, menu « Nouveau »), l'éditeur de métrique, la fenêtre d'enregistrement et la page de la métrique, puis storyboard et scénario minutés écrits d'un coup : TERMINÉ au 2ᵉ passage.
+- `storyboard.json` : 14 phrases `t`/`fin`/`texte_en` (intention en anglais, pivot pour le glossaire)/`texte` (brouillon FR)/`image` + 4 plans. **`glossaire.py` accepte un storyboard à la place d'une transcription** (évolution générique de cette session, poussée tôt sur `main` et reprise par §64).
+- **Recalage sur la voix** : la QA a mesuré, par l'horodatage par mot de Whisper `medium`, des clics 0,7 à 1,7 s après le mot qui les annonce (la voix finale est plus courte que le brouillon) ; tous les clics ont été posés sur leur mot (« Somme » 29,8 → clic 29,8 ; « Orders » 49,08 → 49,5 ; « catégorie » 56,26 → 56,35…), sans toucher à la voix ni dépenser de crédit.
+- Données : métrique d'exemple « Revenue » mise à la corbeille (elle ferait doublon), « Number of Orders » → « Nombre de commandes » pour que la liste ne soit pas vide ; nombres au format français ; `--reset` réindexe la recherche (PIÈGES v59).
+- **Outil générique** : `"sans_bulle_url": true` (`outils/enregistrement/sans_bulle_url.js`, chargé par `moteur.js`) supprime la bulle d'URL de Chrome sur tous les liens, sans changer les sélecteurs (§64 l'avait traité projet par projet en retirant des `href`).
+- Cartes (`cartes.py`) : fonds de 077 réutilisés (bords parasites corrigés, cf. §64), calques animés par `montage.cartes` (fondus, révélation haut → bas des flèches), vignette de la carte de fin = capture réelle du graphique FR.
+
+### Temps par phase (horloge murale, 23/11/2026, départ ≈ 12:56 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, MODÈLES, PIÈGES, RETEX §62-63, projet 077), planches des trois vidéos modèles ; en parallèle `installer.sh`, Metabase 0.65.6.3 neuf, configuration FR, glossaire | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 3 min | 0:03 |
+| Doc FR des métriques, 6 sondes Playwright (chemin réel, éditeur, page, Explorer), montants de la base d'exemple | principal | 3 min | 0:06 |
+| `preparer_donnees.py`, `config.json`, `scenes.js` minuté, 2 passages `--debug` (sélecteur « Explorer » = lien), index de recherche périmé → réindexation, instantané, `storyboard.json`, `glossaire.py` générique, 2 TERMINÉ `--explore`, `contexte_ecran.py` | principal | 8 min | 0:14 |
+| Rédaction voyante : 14 répliques, 19 sous-titres, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 2 min 45 (163 s) | 0:17 |
+| En parallèle : prise 1, `cartes.py` (titre, schéma en 13 calques, fin) | principal | ≈ 3 min | — |
+| Voix : test sur les répliques 1 et 4 (« métrique », « Métriques »), 12 autres, assemblage (décalage max 0,06 s), transcription, -16,3 LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 30 (90 s) | 0:19 |
+| Doutes de Whisper `small` réécoutés en `medium` (« Créez-en », « Sauvegardez-la » corrects ; « Métric » en réplique 13 → `texte_oral`, 1 régénération), ≠ dessiné, nom de la métrique qui chevauchait sa formule, curseur au repos hors d'une radiographie, rendu d'essai des cartes, prise 2, rendu v1 (248 s) | principal | 11 min | **0:30 (première version livrable)** |
+| Contrôle qualité : bulles d'URL ≈ 9 s (bloquant), 12 clics en retard sur la voix, curseur sur la mauvaise métrique, infobulles, zoom 3 trop bas, zoom 1 trop à gauche, formule d'Inès inexacte en expression Metabase | **QA** (Opus 5.5, `high`) | 5 min 35 (335 s) | 0:36 |
+| En parallèle : prise 3 (infobulles masquées), README du projet, commit intermédiaire poussé (crochet d'arrêt) | principal | — | — |
+| Corrections : `sans_bulle_url` générique, clics recalés sur les mots, zooms recalculés (zone sans bande), trajets du curseur, Inès « Somme de Total − Tax » (exacte), carte de fin avancée ; `--debug`, prise 4, rendu v2 (247 s), contrôle à 2 i/s, prise 5 (curseur sous l'axe), rendu final (271 s) | principal | 15 min | 0:51 |
+| Fusion de `main` (§64 livré entre-temps), bords des fonds de 077 corrigés, rendu final refait (153 s) | principal | 4 min | 0:55 |
+| Livraison : README, RETEX, PIÈGES v59, commit, push | principal | ≈ 5 min | **≈ 1 h 00** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Rédacteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent Analyse (pas d'original : les sondes et le storyboard sont faits par le principal) ni de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Rédacteur 134 k ; Voix 91 k ; QA 184 k.
+ElevenLabs : 14 répliques en une prise (compteur 82 936 → 83 301, **+365**) puis 1 régénération volontaire de la réplique 13 (97 caractères) : **≈ 462 crédits** ; le compteur, partagé avec les sessions sœurs, affichait 84 004 / 131 000 à la fin.
+
+### Ce qui a marché
+- **Sonder l'interface par petits scripts** avant d'écrire : le chemin réel (pas de « Métrique » dans « + Nouveau ») et tous les libellés connus en 6 min, scénario juste du premier coup.
+- **Schéma animé avec de vrais chiffres** tirés de la base filmée : la démo retombe sur le même montant (1 510 621,68), et la QA a vérifié chaque montant par requête.
+- **Faire évoluer un outil générique tôt et le pousser** : `glossaire.py` (storyboard) a servi aux deux créations parallèles.
+- **Réécouter avant de régénérer** : 2 des 3 doutes de Whisper `small` étaient faux.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v59 »)
+1. Index de recherche périmé après `DELETE /api/card/:id` : la page « Métriques » montrait la métrique de la prise précédente.
+2. Bulles d'URL de Chrome sur tous les liens : option générique `sans_bulle_url`.
+3. Clics en retard sur la voix quand le brouillon du storyboard est plus long que le texte final : recaler après la voix (comme §64).
+4. Section « Métriques » qui se déplie sous le curseur ; infobulles de barres au départ du curseur.
+5. « Métriques » seul lu « Métric » ; « ≠ » et « Σ » absents de Lato.
+
+### Reste imparfait
+« Category » lu « catégorie » ; « Exploration IA » visible (non cliqué) dans le menu « + Nouveau » ; bouton « Heure » (traduction 0.65.6.3 de « Time ») visible sous la courbe d'« Explorer » ; « Chargement… » ≈ 0,3 s après l'enregistrement de la métrique ; haut du premier menu de « Résumer » légèrement coupé pendant le zoom 3 (52 s) ; silence de 2,3 s pendant l'enregistrement de la métrique ; onglet « Dimensions » non montré (la dimension de temps est montrée par « Explorer »).

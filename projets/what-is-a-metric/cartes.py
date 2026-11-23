@@ -15,7 +15,7 @@
   fin_elements.png, fin_titre.png  disque au logo, vignette = capture réelle de l'écran FR, « Merci de votre attention ! »
 
 Montants : base d'exemple 0.65.6.3, table Orders (Somme de Total 1 510 621,68 ; Somme de Subtotal 1 448 188,17 ;
-Subtotal − Discount 1 438 233,34), arrondis à l'euro près comme sur un tableau de bord.
+Somme de (Total − Tax) 1 438 233,34, Tax jamais vide), arrondis à l'euro près comme sur un tableau de bord.
 Usage : python3 cartes.py [raw.mkv]  (avec la prise : capture réelle pour la vignette ; sinon fin_capture.png)
 """
 import io, json, os, subprocess, sys
@@ -90,6 +90,13 @@ def coche(d, cx, cy, r=20, fond=VERT):
 
 
 os.makedirs(OUT, exist_ok=True)
+# fonds repris de 077 : colonnes 0-1 et 1918-1919 parasites (quasi noires dans fin_fond, claires dans intro_fond ;
+# QA de share-a-public-link) -> recopiées depuis les colonnes voisines (idempotent)
+import numpy as np
+for n in ('intro_fond.png', 'fin_fond.png'):
+    a = np.asarray(Image.open(os.path.join(OUT, n)).convert('RGB')).copy()
+    a[:, 0:2] = a[:, 2:3]; a[:, -2:] = a[:, -3:-2]
+    Image.fromarray(a).save(os.path.join(OUT, n))
 
 # ------------------------------------------------------------------ 1. carte de titre
 ti = calque(); d = ImageDraw.Draw(ti)

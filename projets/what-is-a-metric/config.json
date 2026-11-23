@@ -31,30 +31,30 @@
   ],
   "zooms": [
    [
-    28.4,
-    29.0,
-    33.3,
-    33.9,
-    480,
+    27.7,
+    28.3,
+    32.2,
+    32.8,
+    575,
     390,
     1.4
    ],
    [
+    36.3,
     36.9,
-    37.5,
-    41.3,
-    41.9,
+    40.5,
+    41.1,
     760,
     400,
     1.4
    ],
    [
-    51.3,
-    51.9,
-    58.3,
-    58.9,
+    50.8,
+    51.4,
+    56.8,
+    57.4,
     420,
-    420,
+    292,
     1.4
    ]
   ],
@@ -170,27 +170,27 @@
    },
    {
     "image": "cartes/fin_fond.png",
-    "debut": 68.6,
+    "debut": 68.4,
     "fin": 74.0,
     "fondu": 0,
-    "fondu_entree": 0.6
+    "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_elements.png",
-    "debut": 68.8,
+    "debut": 68.6,
     "fin": 74.0,
     "fondu": 0,
-    "fondu_entree": 0.6
+    "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_titre.png",
-    "debut": 69.0,
+    "debut": 68.8,
     "fin": 74.0,
     "fondu": 0,
-    "fondu_entree": 0.6
+    "fondu_entree": 0.5
    }
   ],
-  "_zooms": "pas d'original : 3 zooms ×1,4 choisis pour la lisibilité (formule, fenêtre d'enregistrement, « Résumer »), points fixes en px CSS dans la fenêtre (aucune bande bleue : bords de la fenêtre hors cadre à ×1,4)",
+  "_zooms": "pas d'original : 3 zooms ×1,4 (formule, fenêtre d'enregistrement, « Résumer » + regroupement), points fixes en px CSS dans la fenêtre ; aucune bande bleue : un point fixe P (px du cadre) garde le bord haut de la fenêtre hors champ si P_y ≥ f·123/(f−1) ≈ 430 px, d'où y ≥ 292 CSS pour le zoom 3 (QA : popovers coupés en haut avec y = 420)",
   "_cartes": "cartes.py : carte de titre (0-5,4), schéma animé (5,3-19,0 : trois collègues, trois formules, trois montants ≠, puis la métrique au centre, flèches, même montant pour tous), fondu vers Metabase 18,6-19,0 ; voile clair qui descend 67,5-68,0 puis carte de fin FR (paysage, disque au logo, vignette = capture réelle du graphique FR, « Merci de votre attention ! »). « debut » = fin du fondu d'entrée."
  },
  "voix": {
@@ -199,5 +199,6 @@
   "voice_id": "i21CEl4V2LyRfaESBSjO",
   "nom": "Clémence – Warm E-learning Instructor",
   "tempo_max": 1.12
- }
+ },
+ "sans_bulle_url": true
 }

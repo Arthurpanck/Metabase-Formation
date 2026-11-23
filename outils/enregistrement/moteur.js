@@ -181,6 +181,8 @@ async function main() {
   });
   await ctx.addInitScript({ path: path.join(__dirname, 'notranslate.js') });
   await ctx.addInitScript({ path: path.join(__dirname, 'cursor.js') });
+  // cfg.sans_bulle_url : pas de bulle d'URL de Chrome au survol des liens (href retiré pendant le survol, voir le script)
+  if (cfg.sans_bulle_url) await ctx.addInitScript({ path: path.join(__dirname, 'sans_bulle_url.js') });
   // cfg.sans_connexion : instance VIERGE (assistant d'installation filmé, vidéo 061) : aucun compte à connecter
   if (!cfg.sans_connexion) {
     const fresh = path.join(projet, 'fresh_user.txt');

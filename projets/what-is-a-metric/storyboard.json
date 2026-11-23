@@ -1,7 +1,7 @@
 {
  "titre": "Les métriques dans Metabase",
  "creation": true,
- "_note": "création originale sans vidéo d'origine : ce storyboard est la référence de tempo (instants cibles). texte_en = intention en anglais (pivot pour glossaire.py et contexte_ecran.py), texte = brouillon FR.",
+ "_note": "création originale sans vidéo d'origine : ce storyboard est la référence de tempo (instants cibles). texte_en = intention en anglais (pivot pour glossaire.py et contexte_ecran.py), texte = brouillon FR. Après la voix, les actions ont été recalées sur l'horodatage par mot de la voix (Whisper medium) : champ image = instants réels des actions.",
  "duree": 74.0,
  "phrases": [
   {
@@ -30,70 +30,70 @@
    "fin": 23.7,
    "texte_en": "To create one, open Metrics in the sidebar, then click plus.",
    "texte": "Pour en créer une, ouvrez « Métriques », puis cliquez sur le plus.",
-   "image": "clic barre latérale Métriques 20.2 ; + 22.6"
+   "image": "clic barre latérale Métriques 20.5 ; + 22.7"
   },
   {
    "t": 23.9,
    "fin": 27.7,
    "texte_en": "Pick your starting data: the Orders table.",
    "texte": "Choisissez les données de départ : la table « Orders ».",
-   "image": "Sample Database 25.0 ; Orders 26.2"
+   "image": "Sample Database 24.8 ; Orders 26.0"
   },
   {
    "t": 27.9,
    "fin": 32.7,
    "texte_en": "In Formula, define the calculation: Sum of, then Total.",
    "texte": "Dans « Formule », définissez le calcul : « Somme de… », puis « Total ».",
-   "image": "Nombre 28.9 ; Somme de 30.5 ; Total 32.0"
+   "image": "Nombre 28.3 ; Somme de 29.8 ; Total 31.1"
   },
   {
    "t": 32.9,
    "fin": 35.7,
    "texte_en": "A filter is possible, but optional.",
    "texte": "Un filtre est possible, mais facultatif.",
-   "image": "survol Filtre 33.8"
+   "image": "survol Filtre 33.2"
   },
   {
    "t": 35.9,
    "fin": 41.5,
    "texte_en": "Save, name it Revenue, and put it in a collection.",
    "texte": "Sauvegardez, nommez-la « Chiffre d'affaires », et rangez-la dans une collection.",
-   "image": "Sauvegarder 36.6 ; nom 37.9-38.8 ; Nos analyses 40.0 ; Sauvegarder 41.2"
+   "image": "Sauvegarder 36.0 ; nom 37.0-37.9 ; Nos analyses 39.0 ; Sauvegarder 40.4"
   },
   {
    "t": 41.8,
    "fin": 46.9,
    "texte_en": "It now has its own page. Explore shows it month by month.",
    "texte": "Elle a désormais sa propre page. « Explorer » la montre mois par mois.",
-   "image": "page de la métrique 41.6 ; Explorer 44.4 ; par mois 46.2"
+   "image": "page de la métrique 40.8 ; titre 42.3 ; Explorer 43.7 ; par mois 45.2"
   },
   {
    "t": 47.2,
    "fin": 50.9,
    "texte_en": "To use it, start a question on Orders.",
    "texte": "Pour l'utiliser, partez d'une question sur « Orders ».",
-   "image": "Nouveau 47.8 ; Question 48.6 ; Sample Database 49.5 ; Orders 50.4"
+   "image": "Nouveau 47.5 ; Question 48.3 ; Sample Database 48.95 ; Orders 49.5"
   },
   {
    "t": 51.1,
    "fin": 55.1,
    "texte_en": "In Summarize, it's waiting for you under Metrics.",
    "texte": "Dans « Résumer », elle vous attend sous « Métriques ».",
-   "image": "fonction ou métrique 51.8 ; Métriques 53.2 ; Chiffre d'affaires 54.5"
+   "image": "fonction ou métrique 51.4 ; Métriques 52.4 ; Chiffre d'affaires 53.45"
   },
   {
    "t": 55.3,
    "fin": 60.4,
    "texte_en": "Break it out by category: everyone gets the same number.",
    "texte": "Découpez-la par catégorie : tout le monde obtient le même chiffre.",
-   "image": "regrouper 55.9 ; Product 56.8 ; Category 57.7 ; Visualiser 58.9"
+   "image": "regrouper 55.4 ; Product 55.95 ; Category 56.35 ; Visualiser 57.4"
   },
   {
    "t": 60.6,
    "fin": 67.2,
    "texte_en": "You'll find it in Metrics and in its collection, ready for your dashboards.",
    "texte": "Vous la retrouvez dans « Métriques » et dans sa collection, prête pour vos tableaux de bord.",
-   "image": "barre latérale 61.0 ; Métriques 62.2 ; Nos analyses 64.6"
+   "image": "barre latérale 60.5 ; Métriques 61.7 ; Nos analyses 63.3 ; ligne de la métrique 64.6"
   },
   {
    "t": 67.6,

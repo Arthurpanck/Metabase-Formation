@@ -776,3 +776,15 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | `.echarts-for-react` introuvable sur un tableau de bord public | classe absente en vue publique | attendre un chiffre clé (`getByRole('heading', {name: '67,863'})`) puis 3 s |
 | Filets noirs de 2 px sur les bords de la carte de fin | `fin_fond.png` / `fin_uni.png` de 077 : colonnes 0-1 et 1918-1919 quasi noires | repeindre ces colonnes avec la couleur du fond (`cartes.py` de `share-a-public-link`) |
 | Adresse « metabot…@example.com » dans le menu du compte filmé | `nouvel_utilisateur.py` | `config.utilisateur.email_prefixe` (ex. `admin.demo`) |
+
+## Ajouts v59 (création originale « Les métriques dans Metabase », sans vidéo d'origine, Metabase 0.65.6.3)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| La page « Métriques » montre encore la métrique de la prise précédente (doublon, description « Une métrique ») | un `DELETE /api/card/:id` ne retire pas l'entrée de l'index de recherche, que la page « Métriques » lit | après les suppressions du `--reset` : `POST /api/search/re-init`, puis attendre que `GET /api/search?models=metric` ne la liste plus (`preparer_donnees.py` de `what-is-a-metric`) |
+| `GET /api/search?archived=true…` → 500 | 0.65.6.3 | `GET /api/card?f=archived` |
+| Bulle d'URL de Chrome (« localhost:3000/metric/19 ») au survol de tout lien : barre latérale, « Explorer », « Question » du menu « + Nouveau », lignes des listes ; ≈ 9 s au total | Chromium n'a pas d'option pour la masquer | **générique** : `"sans_bulle_url": true` dans `config.json` → `outils/enregistrement/sans_bulle_url.js` retire le `href` pendant le survol (gardé dans `data-href-masque`, `role="link"` ajouté : `getByRole('link')` reste valide), le remet au clic (phase de capture) puis le retire à nouveau ; aucun sélecteur à changer |
+| Survol d'une barre en quittant « Visualiser » : infobulle et barres atténuées | trajet du curseur au-dessus du graphique | laisser le curseur sous l'axe jusqu'au geste suivant |
+| La section « Métriques » du sélecteur d'agrégation s'ouvre sous le curseur, qui surligne « Nombre de commandes » | la liste se déplie sous le point cliqué | `hoverAt` immédiat (0,15 s) sur l'élément visé avant le clic |
+| « Métriques » lu à peu près « Métric » dans « Retrouvez-la dans Métriques… » (Whisper `medium`) ; « métrique » au milieu d'une phrase est correct | nom seul, cité comme un libellé | `texte_oral` « la liste des métriques » (une régénération) |
+| Le signe « ≠ » et « Σ » s'affichent en carré dans les cartes | absents de Lato | dessiner « ≠ » au trait ; éviter « Σ » |
+| Zoom à point fixe sur une fenêtre flottante : bande de fond en haut | point trop haut | pour un facteur f et une fenêtre posée à y₀ px du cadre, garder P_y ≥ f·y₀/(f−1) (≈ 430 px pour f = 1,4, y₀ = 123) |
