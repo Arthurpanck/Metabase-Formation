@@ -1,0 +1,128 @@
+{
+ "titre": "Les métriques dans Metabase",
+ "creation": true,
+ "_note": "création originale sans vidéo d'origine : ce storyboard est la référence de tempo (instants cibles). texte_en = intention en anglais (pivot pour glossaire.py et contexte_ecran.py), texte = brouillon FR.",
+ "duree": 74.0,
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 5.0,
+   "texte_en": "What is a metric in Metabase, and how do you create one?",
+   "texte": "Qu'est-ce qu'une métrique dans Metabase, et comment en créer une ?",
+   "image": "carte titre"
+  },
+  {
+   "t": 5.4,
+   "fin": 11.8,
+   "texte_en": "Three colleagues calculate revenue... and get three different results.",
+   "texte": "Trois collègues calculent le chiffre d'affaires… et obtiennent trois résultats différents.",
+   "image": "schéma : trois personnes, trois formules, trois montants"
+  },
+  {
+   "t": 12.0,
+   "fin": 18.4,
+   "texte_en": "A metric fixes this: an official calculation, defined once, that everyone reuses.",
+   "texte": "Une métrique règle ça : un calcul officiel, défini une fois, que tout le monde réutilise.",
+   "image": "schéma : la métrique au centre, un seul montant pour les trois"
+  },
+  {
+   "t": 19.0,
+   "fin": 23.7,
+   "texte_en": "To create one, open Metrics in the sidebar, then click plus.",
+   "texte": "Pour en créer une, ouvrez « Métriques », puis cliquez sur le plus.",
+   "image": "clic barre latérale Métriques 20.2 ; + 22.6"
+  },
+  {
+   "t": 23.9,
+   "fin": 27.7,
+   "texte_en": "Pick your starting data: the Orders table.",
+   "texte": "Choisissez les données de départ : la table « Orders ».",
+   "image": "Sample Database 25.0 ; Orders 26.2"
+  },
+  {
+   "t": 27.9,
+   "fin": 32.7,
+   "texte_en": "In Formula, define the calculation: Sum of, then Total.",
+   "texte": "Dans « Formule », définissez le calcul : « Somme de… », puis « Total ».",
+   "image": "Nombre 28.9 ; Somme de 30.5 ; Total 32.0"
+  },
+  {
+   "t": 32.9,
+   "fin": 35.7,
+   "texte_en": "A filter is possible, but optional.",
+   "texte": "Un filtre est possible, mais facultatif.",
+   "image": "survol Filtre 33.8"
+  },
+  {
+   "t": 35.9,
+   "fin": 41.5,
+   "texte_en": "Save, name it Revenue, and put it in a collection.",
+   "texte": "Sauvegardez, nommez-la « Chiffre d'affaires », et rangez-la dans une collection.",
+   "image": "Sauvegarder 36.6 ; nom 37.9-38.8 ; Nos analyses 40.0 ; Sauvegarder 41.2"
+  },
+  {
+   "t": 41.8,
+   "fin": 46.9,
+   "texte_en": "It now has its own page. Explore shows it month by month.",
+   "texte": "Elle a désormais sa propre page. « Explorer » la montre mois par mois.",
+   "image": "page de la métrique 41.6 ; Explorer 44.4 ; par mois 46.2"
+  },
+  {
+   "t": 47.2,
+   "fin": 50.9,
+   "texte_en": "To use it, start a question on Orders.",
+   "texte": "Pour l'utiliser, partez d'une question sur « Orders ».",
+   "image": "Nouveau 47.8 ; Question 48.6 ; Sample Database 49.5 ; Orders 50.4"
+  },
+  {
+   "t": 51.1,
+   "fin": 55.1,
+   "texte_en": "In Summarize, it's waiting for you under Metrics.",
+   "texte": "Dans « Résumer », elle vous attend sous « Métriques ».",
+   "image": "fonction ou métrique 51.8 ; Métriques 53.2 ; Chiffre d'affaires 54.5"
+  },
+  {
+   "t": 55.3,
+   "fin": 60.4,
+   "texte_en": "Break it out by category: everyone gets the same number.",
+   "texte": "Découpez-la par catégorie : tout le monde obtient le même chiffre.",
+   "image": "regrouper 55.9 ; Product 56.8 ; Category 57.7 ; Visualiser 58.9"
+  },
+  {
+   "t": 60.6,
+   "fin": 67.2,
+   "texte_en": "You'll find it in Metrics and in its collection, ready for your dashboards.",
+   "texte": "Vous la retrouvez dans « Métriques » et dans sa collection, prête pour vos tableaux de bord.",
+   "image": "barre latérale 61.0 ; Métriques 62.2 ; Nos analyses 64.6"
+  },
+  {
+   "t": 67.6,
+   "fin": 72.8,
+   "texte_en": "Pro and Enterprise plans also let you mark it as verified.",
+   "texte": "Les offres Pro et Enterprise permettent aussi de la marquer comme vérifiée.",
+   "image": "carte de fin"
+  }
+ ],
+ "plans": [
+  {
+   "debut": 0,
+   "fin": 5.2,
+   "quoi": "carte titre animée (fond bleu, logo de points, paysage)"
+  },
+  {
+   "debut": 5.2,
+   "fin": 18.9,
+   "quoi": "schéma animé : trois collègues, trois calculs, trois montants ; puis la métrique « Chiffre d'affaires = Somme de Total » et un seul montant"
+  },
+  {
+   "debut": 18.9,
+   "fin": 67.6,
+   "quoi": "démonstration réelle dans Metabase 0.65.6.3 (scenes.js)"
+  },
+  {
+   "debut": 67.6,
+   "fin": 74.0,
+   "quoi": "carte de fin « Merci de votre attention ! »"
+  }
+ ]
+}
