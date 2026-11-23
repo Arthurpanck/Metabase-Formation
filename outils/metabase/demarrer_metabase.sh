@@ -19,7 +19,17 @@ else
   if [ "${1:-}" != "--neuf" ] && docker image inspect "$SNAP" >/dev/null 2>&1; then IMAGE="$SNAP"; echo "démarrage depuis l'instantané";
   else docker image inspect "$IMAGE" >/dev/null 2>&1 || docker pull "$IMAGE" || docker pull metabase/metabase:latest; fi
   docker rm -f metabase >/dev/null 2>&1 || true
-  docker run -d --name metabase --network host -e MB_JETTY_PORT=3000 "$IMAGE"
+  # Environnement à proxy TLS (conteneur cloud) : la JVM de Metabase doit faire confiance à la même autorité que l'hôte,
+  # sinon les appels sortants (fournisseur d'IA de Metabot, etc.) échouent (« unable to find valid certification path »).
+  # On reprend le truststore désigné par JAVA_TOOL_OPTIONS de l'hôte, monté en lecture seule.
+  TS_OPTS=()
+  TS=$(printf '%s' "${JAVA_TOOL_OPTIONS:-}" | grep -o 'javax.net.ssl.trustStore=[^ ]*' | cut -d= -f2 || true)
+  if [ -n "$TS" ] && [ -f "$TS" ]; then
+    TST=$(printf '%s' "${JAVA_TOOL_OPTIONS:-}" | grep -o 'javax.net.ssl.trustStoreType=[^ ]*' | cut -d= -f2 || true)
+    TS_OPTS=(-v "$TS:/opt/truststore:ro" -e "JAVA_OPTS=${MB_JAVA_OPTS:-} -Djavax.net.ssl.trustStore=/opt/truststore -Djavax.net.ssl.trustStorePassword=changeit${TST:+ -Djavax.net.ssl.trustStoreType=$TST}")
+    echo "truststore de l'hôte monté ($TS)"
+  fi
+  docker run -d --name metabase --network host -e MB_JETTY_PORT=3000 "${TS_OPTS[@]}" "$IMAGE"
 fi
 echo "Attente de Metabase…"
 for i in $(seq 1 120); do curl -s localhost:3000/api/health | grep -q ok && break; sleep 3; done
