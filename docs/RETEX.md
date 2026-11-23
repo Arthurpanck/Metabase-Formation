@@ -2748,3 +2748,60 @@ ElevenLabs : 30 répliques en une prise, aucune régénération, ≈ 1 107 carac
 
 ### Reste imparfait
 Fonction Pro montrée en illustration (badge) ; la fiche de la table est celle de « Données connectées » (pas de page Products dédiée ni d'aperçu des lignes comme en version 59) ; pas de bulle face cam ; « Data actions », « Monitor », « Embedding hub » en anglais (Metabase 0.65.6.3) ; courte page vide à 38,6 s (le « Loading… » de l'original) ; carte de fin révélée ≈ 0,25 s plus tard que l'original ; légères bandes bleues aux entrées de zoom vers les coins (comme l'original).
+
+## 64. Création originale « Partager un tableau de bord par lien public » (`share-a-public-link`, 66,5 s), sans vidéo d'origine
+
+Première vidéo **sans original** de cette session (une session sœur fait `what-is-a-metric` en même temps). Livrée : `videos_fr/Partager un tableau de bord par lien public - FR (doublage Clémence).mp4`, 66,5 s, 1920×1080, 30 i/s, -16,9 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair).
+
+**Contenu.** Scénario écrit d'après `doc_fr/embedding/public-links.html` et le guide *Guide du partage de données* (Learn) : le besoin (carte de titre + schéma tableau de bord → lien public → client sans compte) ; Admin > Paramètres > « Partage public » > « Activer le partage public » ; bouton de partage du tableau de bord > « Créer un lien public » > copie ; le lien ouvert **sans session** (badge « Navigation privée ») : filtre « Catégorie de produit » ramené à Gizmo, clic sur une barre qui n'ouvre que l'infobulle ; carte « Points de vigilance » (qui a le lien voit tout, filtres modifiables, données non sensibles) ; liste des liens publics de l'administration et « Révoquer le lien » > « Oui » ; renvoi vers abonnements par e-mail et intégration sur la carte de fin (« Voir aussi »), sans les montrer. Consignes respectées : ni chaîne, ni pouce, ni description, ni version, ni « nouveauté » ; aucune fonction Pro cliquée ; aucune intégration montrée (« Intégrer » seulement visible dans le menu). Recoupement avec les autres vidéos : « Metabase en 2 min » dit seulement « Créez un lien public », 012 ouvre « Intégrer » sans aller plus loin.
+
+**Méthode pour une création (ce qui change).**
+- `storyboard.json` écrit à la main = **référence de tempo** : plans, 10 phrases avec créneau, `texte_en` (intention écrite avec les libellés anglais officiels : pivot du glossaire, comme une voix d'origine), `intention_fr`, actions minutées. `glossaire.py verifier … storyboard.json --ecran` et `contexte_ecran.py --phrases storyboard.json` fonctionnent tels quels (évolution de `glossaire.py` faite par la session sœur `what-is-a-metric` en même temps ; ma version équivalente, clé `intention_en`, a été abandonnée au profit de la sienne à la fusion).
+- Pas de sous-agent Analyse (rien à analyser) : le principal a exploré l'interface (`--debug --explore`, 5 brouillons sans tempo) puis écrit storyboard et scénario.
+- Le sous-agent « traducteur voyant » devient **rédacteur voyant** : il écrit le texte FR depuis les intentions, les planches de l'écran FR et la doc, plus les textes des cartes (`cartes_fr.json`).
+- **Après la voix, c'est elle qui donne le tempo** : `voix_fr.wav` transcrite par Whisper `medium` avec horodatage par mot, puis chaque clic recalé sur le mot qui le décrit (« Créer un lien public » dit à 17,9 → clic à 18,3 ; « Gizmo » 35,6 → 35,8 ; « révoquez » 56,4 → 56,4), coupes avancées avant les répliques, lignes des cartes posées sur leurs mots. Une seule prise de plus, aucun crédit.
+- « Navigation privée » sans seconde fenêtre : `context.cookies()` sauvegardés, `clearCookies()`, `goto` du lien public dans la même fenêtre (la barre du navigateur n'est jamais filmée), `addCookies()` pour revenir à l'administration ; un badge de montage le signale au-dessus de la fenêtre.
+- Cartes dans le style de la série en reprenant les fonds déjà extraits de 077 (`intro_fond.png`, `fin_fond.png`) : pas d'original à découper.
+
+### Temps par phase (horloge murale, 23/11/2026, départ 12:57:32 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, RETEX, projets 072/077), `installer.sh`, Metabase 0.65.6.3 neuf (miroir), configuration FR, glossaire | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min 20 | 0:02 |
+| Sources (doc_fr), `preparer_donnees.py` (exemple traduit de 037, partage désactivé, lien sur une question), 5 explorations sans tempo, `storyboard.json`, `scenes.js` minuté, 2 TERMINÉ (dont `--explore`), `contexte_ecran.py` | principal | 9 min | 0:11 |
+| Rédaction voyante : 10 répliques, 13 sous-titres, textes des cartes, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 5 min (299 s) | 0:16 |
+| En parallèle : prise 1, `cartes.py` (titre + schéma, badge, points de vigilance, fin), rendu d'essai muet (175 s) | principal | ≈ 6 min | — |
+| Relecture (réplique 1 : verbe ajouté), glossaire repassé à 0 bloquant | principal | 1 min | 0:19 |
+| Voix : test sur la réplique 1, 9 autres, assemblage (décalage max 0,06 s), transcription, -16,8 LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 15 (75 s) | 0:21 |
+| En parallèle puis après : écarts de transcription réécoutés en Whisper `medium` (« Gizmo », « mettre à jour » corrects : aucune régénération), infobulle « Part » → « Partager », Metabot masqué, recalage des actions sur les mots, prise 2, rendu v1, bulle d'URL (`href` retirés), prise 3, rendu v2 | principal | 13 min | **0:34 (première version livrable)** |
+| Contrôle qualité : synchronisation mot/action, zooms, artefacts, textes, LUFS ; 0 bloquant, 3 à corriger, 5 mineurs | **QA** (Opus 5.5, `high`) | 4 min 40 (281 s) | 0:39 |
+| En parallèle : fiche du projet, fusion de l'outil de la session sœur, commit intermédiaire poussé (crochet d'arrêt) | principal | — | — |
+| Corrections QA (2 bulles d'URL, filets noirs de 2 px des fonds de 077, dézoom inutile avant la coupe, curseur hors de la vignette, centre du zoom 1, adresse neutre du compte), prise 4, rendu final (203 s), contrôle | principal | 6 min | 0:45 |
+| Livraison : README, RETEX, PIÈGES v58, fusion de `main`, commit, push | principal | ≈ 5 min | **≈ 0 h 50** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Rédacteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent Analyse (pas d'original) ni de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Rédacteur 139 k ; Voix 88 k ; QA 203 k.
+ElevenLabs : 10 répliques en une prise, aucune régénération ; compteur 83 301 → 83 631 (**+330**) sur 131 000.
+
+### Ce qui a marché
+- **Explorer avant d'écrire le storyboard** : 5 brouillons `--debug --explore` (menu Admin, page « Partage public », menu de partage, vue publique, révocation) ont donné tous les libellés et sélecteurs ; le scénario minuté est passé au 2ᵉ essai.
+- **Caler l'image sur la voix** pour une création : écrire d'abord des instants plausibles, générer la voix, puis recaler les clics sur l'horodatage par mot. Synchronisation ≤ 0,5 s partout (QA).
+- **Réécouter avant de régénérer** : Whisper `small` entendait « Guise-moi » et « mettra jour » ; `medium` retrouve « Gizmo » et « mettre à jour » : 0 crédit dépensé pour rien.
+- **Écrire tôt sur `main`** et regarder ce que poussent les sœurs : la même évolution d'outil (storyboard au lieu de transcription) faite des deux côtés, fusion sans conflit en adoptant la clé `texte_en` de la sœur.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v58 »)
+1. Infobulle du bouton de partage « Part » visible au survol (déjà connue pour la voix) : corrigée à l'affichage.
+2. Bulles d'URL sur le menu du compte (« Appli principale » = lien `/`), le menu de gauche de l'administration, les cartes de radiographie de l'accueil (`/auto/`) et les liens de la liste des liens publics.
+3. Fonds de la carte de fin de 077 : colonnes 0-1 et 1918-1919 quasi noires.
+4. `.echarts-for-react` absent de la page publique : attendre un chiffre clé (`heading "67,863"`).
+5. Adresse « metabot…@example.com » du compte neuf visible dans le menu du compte : `config.utilisateur.email_prefixe` (générique, `nouvel_utilisateur.py`).
+
+### Reste imparfait
+Pas de vraie fenêtre de navigation privée (badge de montage) ; infobulle corrigée à l'affichage ; graphique filtré rechargé ≈ 2 s après le clic sur « Mettre à jour le filtre » (squelette visible) ; nombres et devise au format anglais (67,863, $103.37) ; catégories en anglais ; liens affichés sur l'URL de site factice (`metabase-est-genial.metabaseapp.com`) ; zoom 1 coupant les libellés du menu de gauche (acceptable selon la QA).

@@ -32,7 +32,7 @@ module.exports = (M) => {
       await sleep(1500);
       recaler(0); anchor(0);
       // fenêtre en fondu 5,6-6,2 (montage) ; le curseur s'anime ensuite
-      await hoverAt(6.6, null, { xy: { x: 1180, y: 300 }, dur: 0.6 });
+      await hoverAt(6.6, null, { xy: { x: 1180, y: 220 }, dur: 0.6 });
       await clickAt(7.4, p.getByRole('button', { name: 'Paramètres', exact: true }), { dur: 0.8 });
       await clickAt(8.5, p.getByRole('menuitem', { name: /Admin$/ }), { dur: 0.6 });
       await suivre(p, '/admin/settings', () => p.locator('a').filter({ hasText: 'Partage public' }).first());
@@ -112,9 +112,9 @@ module.exports = (M) => {
       await clickAt(41.8, null, { xy: { x: barre.x + 6, y: barre.y + 4 }, dur: 0.4 });
       await sleep(600);
       await shot('clic_barre');
-      await hoverAt(43.6, null, { xy: { x: 1400, y: 440 }, dur: 0.9 });
+      await hoverAt(43.6, null, { xy: { x: 1545, y: 860 }, dur: 0.9 })   // coin vide : vignette de fin sans curseur au milieu;
       // 45,4-51,7 : carte « précautions » posée au montage
-      await hoverAt(50.8, null, { xy: { x: 1380, y: 470 }, dur: 0.8 });
+      await hoverAt(50.8, null, { xy: { x: 1530, y: 845 }, dur: 0.8 });
     },
 
     revoke: async () => {
@@ -149,7 +149,7 @@ module.exports = (M) => {
         document.querySelectorAll('.mb-mantine-Tooltip-tooltip').forEach(e => { if (e.textContent.trim() === 'Part') e.textContent = 'Partager'; });
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         // bulle d'URL de Chrome au survol (PIÈGES v19, v54) : href -> data-href sur les liens survolés ou cliqués à l'écran
-        document.querySelectorAll('a[href*="/admin"], a[href*="/public/"]').forEach(a => { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); });
+        document.querySelectorAll('a[href*="/admin"], a[href*="/public/"], a[href*="/auto/"], a[href="/"]').forEach(a => { a.dataset.href = a.getAttribute('href'); a.removeAttribute('href'); });
       };
       const go = () => new MutationObserver(f).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
       if (document.documentElement) go(); else document.addEventListener('DOMContentLoaded', go);

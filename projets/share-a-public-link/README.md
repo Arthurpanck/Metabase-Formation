@@ -3,7 +3,7 @@
 Aucune vidéo officielle Metabase ne traite ce sujet : scénario écrit à partir de la documentation (`doc_fr/embedding/public-links.html`,
 `doc_fr/learn/metabase-basics/administration/administration-and-operation/guide-to-sharing-data.html`) et filmé dans Metabase
 0.65.6.3 (fr, édition libre). Livrée : `videos_fr/Partager un tableau de bord par lien public - FR (doublage Clémence).mp4`
-(66,5 s, 1080p, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` (section « share-a-public-link »).
+(66,5 s, 1080p, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §64.
 
 | Fichier | Rôle |
 |---|---|

@@ -203,8 +203,12 @@ if len(sys.argv) > 1:
                           '-vcodec', 'png', '-'], capture_output=True, check=True).stdout
     Image.open(io.BytesIO(raw)).convert('RGB').save(cap_path)
 ff = Image.open(os.path.join(SERIE, 'fin_fond.png')).convert('RGBA')
+fu = Image.open(os.path.join(SERIE, 'fin_uni.png')).convert('RGB')
+for im_ in (ff, fu):   # QA : colonnes 0-1 et 1918-1919 quasi noires dans les fonds de 077 -> couleur du fond
+    ImageDraw.Draw(im_).rectangle((0, 0, 1, H - 1), fill=(235, 244, 251))
+    ImageDraw.Draw(im_).rectangle((W - 2, 0, W - 1, H - 1), fill=(235, 244, 251))
 ff.save(os.path.join(OUT, 'fin_fond.png'))
-Image.open(os.path.join(SERIE, 'fin_uni.png')).convert('RGB').save(os.path.join(OUT, 'fin_uni.png'))
+fu.save(os.path.join(OUT, 'fin_uni.png'))
 el = calque()
 # disque au logo (comme la carte de fin de la série)
 DX, DY, DR = 560, 470, 165

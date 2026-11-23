@@ -15,7 +15,8 @@
  "start": "/",
  "utilisateur": {
   "prenom": "Admin",
-  "nom": "Démo"
+  "nom": "Démo",
+  "email_prefixe": "admin.demo"
  },
  "montage": {
   "duree": 66.5,
@@ -28,9 +29,9 @@
    [
     11.3,
     11.9,
-    13.85,
-    14.35,
-    700,
+    14.38,
+    14.4,
+    820,
     260,
     1.4
    ],
@@ -194,7 +195,7 @@
    69
   ],
   "_fondu_fin": "pas de fondu de la fenêtre : la carte de fin (opaque) la recouvre à partir de 61,6",
-  "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande de fond pour f=1,4 (fenêtre 1600×900 en (160,100) d'un cadre 1920×1080) : x CSS ∈ [400, 1200], y CSS ∈ [250, 700]. Z1 interrupteur, Z2 menu de partage + lien + copie, Z3 filtre public, Z4 révocation",
+  "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande de fond pour f=1,4 (fenêtre 1600×900 en (160,100) d'un cadre 1920×1080) : x CSS ∈ [400, 1200], y CSS ∈ [250, 700]. Z1 interrupteur, Z2 menu de partage + lien + copie, Z3 filtre public, Z4 révocation ; Z1 sorti à la coupe (QA : le dézoom révélait « Modifications enregistrées »), centre (820,260)",
   "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Schéma de l'intro calé sur la voix : « tableau de bord » 1,1, « client sans compte » 1,9-2,4 (carte 3 avant la 2), « lien public » 3,4 ; lignes des points de vigilance sur « qui a le lien voit tout » 46,1, « filtres ou pas » 47,9, « Réservez-le » 49,1 ; étiquettes de fin sur « abonnements par e-mail » 61,5 et « l'intégration » 63,1"
  },
  "voix": {
