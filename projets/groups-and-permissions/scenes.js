@@ -1,0 +1,254 @@
+/**
+ * « Groupes et autorisations dans Metabase » : création originale (pas de vidéo d'origine).
+ * Les instants t sont ceux du storyboard (storyboard.json), qui sert de référence de tempo ; composer.py recale l'image.
+ * Coupes franches entre les plans : anchor(t - 0.03) avant la navigation, anchor(t) une fois la page peinte.
+ *
+ *  (0-19 : cartes de titre et schéma animé, posées au montage ; la fenêtre attend sur la page « Groupes »)
+ *  groupes     Admin > Personnes > Groupes : « Créer un groupe » -> « Ventes » -> « Ajouter »
+ *  personnes   Personnes : « Inviter quelqu'un » -> Camille Durand -> groupe « Ventes » -> « Créer » -> « Terminé »
+ *  donnees     coupe : Autorisations > Données > Sample Database : Tous les utilisateurs -> « Non »,
+ *              Ventes -> « Constructeur de requêtes uniquement », « Enregistrer les modifications » -> « Oui »
+ *  collections onglet « Collections » : Nos analyses, Tous les utilisateurs -> « Aucun accès » + « Aussi modifier les
+ *              sous-collections » ; Rapports de direction : Ventes -> « Voir » ; Équipe Ventes : Ventes -> « Gérer » ; enregistrer
+ *  camille     coupe : session de Camille (cookies remplacés ; badge de montage) : barre latérale (2 collections, pas Finance),
+ *              « + Nouveau » sans « Requête SQL »
+ */
+let camilleId = null;
+
+module.exports = (M) => {
+  const { clickAt, hoverAt, anchor, recaler, shot, sleep, at, moveTo, log } = M;
+  const P = () => M.page;
+  const base = M.cfg.base;
+  const D = M.cfg.demo;
+
+  /** coupe franche à l'instant t : navigation (ou autre mise en place) hors tempo, puis ancre une fois la page prête */
+  async function coupe(t, fn) {
+    await at(t - 0.03); anchor(t - 0.03);
+    await fn();
+    await peint();
+    anchor(t);
+  }
+  /** deux images peintes (ancre posée sur ce que la capture montre vraiment, PIÈGES v63) */
+  async function peint() {
+    await P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await sleep(80);
+  }
+  async function ancrePeinte(t) { await peint(); anchor(t); }
+  /** frappe lettre par lettre à partir de t (le champ a déjà le focus) */
+  async function tape(t, texte, ms = 45) {
+    await at(t); anchor(t);
+    for (const ch of texte) { await P().keyboard.type(ch); if (!M.DEBUG) await sleep(ms); }
+  }
+  /** déplace le vrai pointeur sans animer le curseur (mise en place pendant une coupe) */
+  async function place(x, y) { await moveTo(x, y, 0.05); }
+  const ligne = (re) => P().getByRole('row', { name: re });
+
+  return {
+    groupes: async () => {
+      const p = P();
+      await nettoyage(p);
+      await p.goto(base + '/admin/people/groups');
+      await p.getByRole('button', { name: 'Créer un groupe' }).waitFor();
+      await p.getByText('Finance', { exact: true }).first().waitFor();
+      await sleep(1200);
+      await place(1150, 640);
+      recaler(0); anchor(0);
+      // 0-19 : cartes (montage) ; la fenêtre apparaît en fondu vers 18,6
+      await hoverAt(19.6, null, { xy: { x: 1300, y: 290 }, dur: 0.8 });
+      await clickAt(20.6, p.getByRole('button', { name: 'Créer un groupe' }), { dur: 0.8 });
+      const champ = p.getByRole('textbox', { name: /Marketing/ });
+      await champ.waitFor(); await ancrePeinte(20.9);
+      await shot('creer_groupe');
+      await tape(21.3, 'Ventes', 70);
+      await clickAt(23.0, p.getByRole('button', { name: 'Ajouter', exact: true }), { dur: 0.7 });
+      await p.getByRole('link', { name: 'Ventes' }).or(p.getByText('Ventes', { exact: true })).first().waitFor();
+      await ancrePeinte(23.3);
+      await shot('groupe_cree');
+    },
+
+    personnes: async () => {
+      const p = P();
+      await clickAt(24.6, p.locator('a').filter({ hasText: /^Personnes$/ }).first(), { dur: 0.9 });
+      await p.getByRole('button', { name: /Inviter quelqu/ }).waitFor();
+      await p.getByText('Léa Martin').waitFor(); await ancrePeinte(24.9);
+      await shot('personnes');
+      await clickAt(26.0, p.getByRole('button', { name: /Inviter quelqu/ }), { dur: 0.9 });
+      const prenom = p.getByRole('textbox', { name: 'Prénom' });
+      await prenom.waitFor(); await ancrePeinte(26.3);
+      await clickAt(26.8, prenom, { dur: 0.4 });
+      await tape(27.0, 'Camille', 45);
+      await p.keyboard.press('Tab');
+      await tape(27.6, 'Durand', 45);
+      await p.keyboard.press('Tab');
+      await tape(28.1, D.camille_email, 28);
+      await shot('invite_rempli');
+      await clickAt(29.6, p.getByRole('combobox', { name: 'Groupes' }), { dur: 0.6, ox: 0.6 });
+      const opt = p.getByRole('option', { name: 'Ventes' });
+      await opt.waitFor(); await ancrePeinte(29.8);
+      await shot('liste_groupes');
+      await clickAt(30.4, opt, { dur: 0.45 });
+      await sleep(150);
+      await shot('ventes_choisi');
+      // la liste à choix multiples reste ouverte et couvre « Créer » : clic sur le titre de la fenêtre pour la fermer
+      await clickAt(30.9, p.getByRole('dialog').getByText('Créer un utilisateur', { exact: true }), { dur: 0.35, ox: 0.9 });
+      await p.getByRole('listbox').waitFor({ state: 'hidden' }).catch(() => {});
+      await clickAt(31.5, p.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.7 });
+      await p.getByRole('button', { name: 'Terminé' }).waitFor({ timeout: 15000 });
+      await ancrePeinte(31.7);
+      await shot('invite_ok');
+      await clickAt(33.0, p.getByRole('button', { name: 'Terminé' }), { dur: 0.7 });
+      await p.getByText('Camille Durand').first().waitFor(); await ancrePeinte(33.3);
+      await shot('liste_avec_camille');
+      // mot de passe de Camille posé par l'API (l'invitation partie par e-mail contient un lien de création)
+      const u = (await (await p.request.get(base + '/api/user')).json()).data.find(x => x.email === D.camille_email);
+      camilleId = u.id;
+      const r = await p.request.put(base + `/api/user/${u.id}/password`, { data: { password: D.camille_password } });
+      log('mot de passe de Camille', r.status());
+    },
+
+    donnees: async () => {
+      const p = P();
+      await coupe(34.4, async () => {
+        await p.goto(base + '/admin/permissions/data/database/1');
+        await ligne(/^Ventes permissions/).waitFor();
+        await sleep(1200);
+        await place(1100, 560);
+      });
+      await shot('donnees');
+      await hoverAt(35.6, ligne(/^(All Users|Tous les utilisateurs) permissions/).getByRole('cell').first(), { dur: 0.8, ox: 0.4 });
+      await clickAt(36.8, ligne(/^(All Users|Tous les utilisateurs) permissions/).getByText('Constructeur de requêtes et natif'), { dur: 0.8 });
+      const non = p.getByRole('option', { name: /Non$/ });
+      await non.waitFor(); await ancrePeinte(37.0);
+      await shot('dd_tous');
+      await clickAt(37.9, non, { dur: 0.5 });
+      await confirmerSiBesoin(p, 'apres_non');
+      await ligne(/^(All Users|Tous les utilisateurs) permissions/).getByText('Non', { exact: true }).waitFor();
+      await ancrePeinte(38.2);
+      await shot('tous_non');
+      await clickAt(40.6, ligne(/^Ventes permissions/).getByText('Constructeur de requêtes et natif'), { dur: 0.9 });
+      const qb = p.getByRole('option', { name: /Constructeur de requêtes uniquement$/ });
+      await qb.waitFor(); await ancrePeinte(40.8);
+      await shot('dd_ventes');
+      await clickAt(41.8, qb, { dur: 0.5 });
+      await confirmerSiBesoin(p, 'apres_qb');
+      await ligne(/^Ventes permissions/).getByText('Constructeur de requêtes uniquement').waitFor();
+      await ancrePeinte(42.1);
+      await shot('ventes_qb');
+      await clickAt(44.0, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.9 });
+      const oui = p.getByRole('button', { name: 'Oui', exact: true });
+      await oui.waitFor(); await ancrePeinte(44.3);
+      await shot('confirmer_donnees');
+      await clickAt(45.3, oui, { dur: 0.6 });
+      await p.getByRole('button', { name: 'Enregistrer les modifications' }).waitFor({ state: 'hidden', timeout: 15000 });
+      await ancrePeinte(45.6);
+      await shot('donnees_ok');
+    },
+
+    collections: async () => {
+      const p = P();
+      await clickAt(46.8, p.getByRole('tab', { name: 'Collections' }).or(p.getByRole('link', { name: 'Collections', exact: true })).first(), { dur: 0.9 });
+      await p.getByText('Autorisations pour Nos analyses').or(p.getByText('Nos analyses', { exact: true })).first().waitFor();
+      await sleep(300);
+      if (!(await p.getByText('Autorisations pour Nos analyses').isVisible().catch(() => false))) {
+        await p.getByText('Nos analyses', { exact: true }).first().click();
+        await p.getByText('Autorisations pour Nos analyses').waitFor();
+      }
+      await ligne(/^Ventes/).waitFor();
+      await ancrePeinte(47.1);
+      await shot('collections');
+      await clickAt(48.6, ligne(/^Tous les utilisateurs/).getByText('Gérer', { exact: true }), { dur: 0.9 });
+      const sw = p.getByRole('switch');
+      await sw.waitFor(); await ancrePeinte(48.8);
+      await shot('dd_coll_tous');
+      await clickAt(49.8, sw, { dur: 0.6, dx: 1 });   // entrée masquée sous le dessin de l'interrupteur : clic forcé
+      await sleep(150); await shot('sous_collections');
+      await clickAt(50.7, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.6 });
+      await confirmerSiBesoin(p, 'apres_aucun');
+      await ligne(/^Tous les utilisateurs/).getByText('Aucun accès').waitFor();
+      await ancrePeinte(51.0);
+      await shot('tous_aucun');
+      const side = (nom) => p.getByRole('complementary').getByText(nom, { exact: true }).first();
+      await clickAt(53.2, side('Rapports de direction'), { dur: 0.9 });
+      await p.getByText('Autorisations pour Rapports de direction').waitFor(); await ancrePeinte(53.5);
+      await clickAt(54.4, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
+      const voir = p.getByRole('option', { name: /Voir$/ });
+      await voir.waitFor(); await ancrePeinte(54.6);
+      await clickAt(55.3, voir, { dur: 0.45 });
+      await ligne(/^Ventes/).getByText('Voir', { exact: true }).waitFor(); await ancrePeinte(55.6);
+      await shot('rapports_voir');
+      await clickAt(56.8, side('Équipe Ventes'), { dur: 0.8 });
+      await p.getByText('Autorisations pour Équipe Ventes').waitFor(); await ancrePeinte(57.1);
+      await clickAt(57.9, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
+      const gerer = p.getByRole('option', { name: /Gérer$/ });
+      await gerer.waitFor(); await ancrePeinte(58.1);
+      await clickAt(58.8, gerer, { dur: 0.45 });
+      await ligne(/^Ventes/).getByText('Gérer', { exact: true }).waitFor(); await ancrePeinte(59.1);
+      await shot('equipe_gerer');
+      await clickAt(60.0, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.8 });
+      const oui = p.getByRole('button', { name: 'Oui', exact: true });
+      await oui.waitFor(); await ancrePeinte(60.3);
+      await shot('confirmer_coll');
+      await clickAt(61.0, oui, { dur: 0.5 });
+      await p.getByRole('button', { name: 'Enregistrer les modifications' }).waitFor({ state: 'hidden', timeout: 15000 });
+      await ancrePeinte(61.3);
+      await shot('coll_ok');
+    },
+
+    camille: async () => {
+      const p = P();
+      await coupe(62.4, async () => {
+        await p.context().clearCookies();               // la session de l'administrateur s'efface : comme une fenêtre privée
+        const r = await p.context().request.post(base + '/api/session', { data: { username: D.camille_email, password: D.camille_password } });
+        if (!r.ok()) throw new Error('connexion de Camille impossible : ' + r.status());
+        await p.goto(base + '/');
+        await p.getByRole('button', { name: /Nouveau/ }).first().waitFor();
+        await p.getByText('Rapports de direction').first().waitFor();
+        await sleep(2500);
+        await place(980, 520);
+      });
+      await shot('camille_accueil');
+      await hoverAt(63.8, p.getByRole('navigation').getByText('Rapports de direction').first().or(p.getByText('Rapports de direction').first()), { dur: 0.9, ox: 0.5 });
+      await hoverAt(65.0, p.getByText('Équipe Ventes').first(), { dur: 0.6, ox: 0.5 });
+      await clickAt(66.6, p.getByRole('button', { name: /Nouveau/ }).first(), { dur: 1.0 });
+      await p.getByRole('menuitem').first().or(p.getByRole('option').first()).waitFor().catch(() => {});
+      await ancrePeinte(66.9);
+      await shot('menu_nouveau');
+      await hoverAt(68.3, null, { xy: { x: 1300, y: 560 }, dur: 0.9 });
+      await at(76.0); anchor(76.0);
+    },
+  };
+
+  /** fenêtre de confirmation éventuelle après un changement d'autorisation (avertissement « Tous les utilisateurs »…) */
+  async function confirmerSiBesoin(p, nom) {
+    await sleep(400);
+    const dlg = p.getByRole('dialog');
+    if (await dlg.isVisible().catch(() => false)) {
+      log('fenêtre après', nom, (await dlg.innerText()).slice(0, 200).replace(/\n/g, ' | '));
+      await shot('dialogue_' + nom);
+    }
+  }
+
+  /** pour toutes les pages : libellés des groupes spéciaux non traduits dans la grille « Données » de la 0.65.6.3
+   *  (« All Users », « Administrators » -> libellés officiels déjà affichés ailleurs) ; encart publicitaire
+   *  « Obtenir des permissions avancées » (offres payantes) et bouton Metabot masqués. */
+  async function nettoyage(p) {
+    await p.context().addInitScript(() => {
+      const TR = { 'All Users': 'Tous les utilisateurs', 'Administrators': 'Administrateurs' };
+      const f = () => {
+        const w = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+        for (let n; (n = w.nextNode());) { const v = n.nodeValue.trim(); if (TR[v]) n.nodeValue = n.nodeValue.replace(v, TR[v]); }
+        document.querySelectorAll('h3').forEach(h => {
+          if (h.textContent.trim() === 'Obtenir des permissions avancées') {
+            let e = h; for (let i = 0; i < 6 && e && !e.querySelector('a[href*="upgrade"]'); i++) e = e.parentElement;
+            if (e && e.querySelector('a[href*="upgrade"]')) e.style.display = 'none';
+          }
+        });
+        document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
+        // fonction IA hors sujet : entrée « Exploration IA » du menu « + Nouveau » masquée
+        document.querySelectorAll('[role="menuitem"]').forEach(e => { if (e.textContent.trim() === 'Exploration IA') e.style.display = 'none'; });
+      };
+      const go = () => new MutationObserver(f).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+      if (document.documentElement) go(); else document.addEventListener('DOMContentLoaded', go);
+    });
+  }
+};
