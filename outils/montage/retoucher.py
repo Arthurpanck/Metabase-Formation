@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Retouche légère d'une vidéo FR DÉJÀ RENDUE, sans refaire la prise : couper un passage, remplacer une réplique par
+une nouvelle prise de voix, masquer une zone (delogo) ou incruster une image (carte corrigée). L'original n'est jamais
+modifié : on écrit une copie.
+
+Usage : python3 retoucher.py spec.json            (spec : voir plus bas)
+        python3 retoucher.py spec.json --essai     (localise les passages et affiche le plan, sans encoder)
+
+spec.json = {
+  "entree": "videos_fr/X.mp4", "sortie": "videos_fr_entreprise/X.mp4",
+  "script": "projets/<slug>/script_fr.json",          # facultatif : instant approximatif de chaque passage
+  "ops": [
+    {"type": "couper",    "texte": "phrase exacte dite dans la vidéo"},          # retire image + son
+    {"type": "remplacer", "texte": "phrase dite", "clip": "nouvelle.mp3"},       # son remplacé, image inchangée
+    {"type": "couper_jusqu_a_la_fin", "texte": "début du passage", "clip": "conclusion.mp3"}
+         # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
+  ],
+  "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
+  "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_sortie": 0.3}]  # PNG 1920×1080 RGBA
+}
+Localisation : Whisper (faster-whisper, mots horodatés) sur une fenêtre autour de l'instant du script, puis
+recherche floue de la phrase. Coupe : du 1er mot du passage au 1er mot qui suit (la pause qui précédait reste).
+Remplacement : la nouvelle prise est calée sur le 1er mot, au même volume ; si elle est plus courte de plus de
+0,8 s et que l'image ne bouge pas, l'excédent est retiré (sinon un court silence reste).
+"""
+import json, os, re, subprocess, sys, tempfile, unicodedata, difflib
+import numpy as np
+
+SR = 48000
+
+
+def sh(*a, **k):
+    return subprocess.run(a, check=True, capture_output=True, **k)
+
+
+def duree(p):
+    return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p).stdout)
+
+
+def audio(p, sr):
+    raw = sh('ffmpeg', '-v', 'error', '-i', p, '-vn', '-ac', '1', '-ar', str(sr), '-f', 's16le', '-').stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', s.lower().replace('’', "'"))
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.findall(r"[a-z0-9]+", s)
+
+
+_MODELE = None
+
+
+def mots(a16, t0, t1):
+    global _MODELE
+    if _MODELE is None:
+        from faster_whisper import WhisperModel
+        _MODELE = WhisperModel(os.environ.get('WHISPER_MODELE', 'small'), device='cpu', compute_type='int8')
+    seg = a16[int(t0 * 16000):int(t1 * 16000)]
+    s, _ = _MODELE.transcribe(seg, language='fr', word_timestamps=True)
+    out = []
+    for x in s:
+        for w in x.words:
+            for tok in norm(w.word) or ['']:
+                if tok:
+                    out.append((t0 + w.start, t0 + w.end, tok))
+    return out
+
+
+def localiser(op, a16, dur, t_approx):
+    cible = norm(op['texte'])
+    t0, t1 = max(0, t_approx - 6), min(dur, t_approx + 10 + 0.45 * len(cible))
+    w = mots(a16, t0, t1)
+    toks = [x[2] for x in w]
+    # comparaison au niveau des lettres : « d avantage » = « davantage », « preferes » ≈ « preferees »
+    cs = ' '.join(cible)
+    sc = lambda a, b: difflib.SequenceMatcher(None, ' '.join(toks[a:b]), cs).ratio()
+    best = (0, None)
+    n = len(cible)
+    for L in range(max(1, n - 3), n + 4):
+        for i in range(0, max(0, len(toks) - L) + 1):
+            r = sc(i, i + L)
+            if r > best[0] or (r == best[0] and best[1] and L > best[1][1] - best[1][0]):
+                best = (r, (i, i + L))
+    if not best[1] or best[0] < 0.6:
+        raise SystemExit(f"passage introuvable ({best[0]:.2f}) : {op['texte']!r} autour de {t_approx:.1f} s ; entendu : {' '.join(toks)}")
+    i, j = best[1]
+    debut, fin = w[i][0], w[j - 1][1]
+    suivant = w[j][0] if j < len(w) else None
+    precedent = w[i - 1][1] if i > 0 else None
+    return dict(score=round(best[0], 2), debut=debut, fin=fin, suivant=suivant, precedent=precedent,
+                entendu=' '.join(toks[i:j]))
+
+
+def caler(a48, t, sens, max_s=0.15):
+    """déplace t vers le creux d'énergie le plus proche (fenêtres de 10 ms) dans le sens donné"""
+    h = int(0.01 * SR)
+    pts = [t + sens * k * 0.01 for k in range(int(max_s / 0.01) + 1)]
+    e = [float(np.sqrt(np.mean(a48[max(0, int(p * SR) - h):int(p * SR) + h] ** 2) + 1e-12)) for p in pts]
+    return pts[int(np.argmin(e))]
+
+
+def rms_db(a):
+    """niveau de la parole seule : moyenne des fenêtres de 20 ms les plus fortes (la moitié), silences ignorés"""
+    h = int(0.02 * SR)
+    e = np.array([np.mean(a[i:i + h] ** 2) for i in range(0, max(1, len(a) - h), h)]) + 1e-12
+    e = np.sort(e)[len(e) // 2:]
+    return 10 * np.log10(np.mean(e))
+
+
+def _gris(entree, t):
+    raw = sh('ffmpeg', '-v', 'error', '-ss', f'{max(0, t):.3f}', '-i', entree, '-frames:v', '1', '-vf', 'scale=480:270',
+             '-f', 'rawvideo', '-pix_fmt', 'gray', '-').stdout
+    return np.frombuffer(raw, np.uint8).astype(int) if len(raw) == 480 * 270 else None
+
+
+def sans_saut(entree, a, b, seuil=1.5):
+    """vrai si l'image en a et l'image en b sont presque identiques : une coupe a-b ne se verra pas"""
+    x, y = _gris(entree, a), _gris(entree, b)
+    return x is not None and y is not None and float(np.mean(np.abs(x - y))) < seuil
+
+
+def main():
+    spec = json.load(open(sys.argv[1]))
+    essai = '--essai' in sys.argv
+    E, S = spec['entree'], spec['sortie']
+    dur = duree(E)
+    a16, a48 = audio(E, 16000), audio(E, SR)
+    reps = json.load(open(spec['script']))['repliques'] if spec.get('script') else []
+    coupes, sons, gel = [], [], None      # coupes : [(a, b)] ; sons : [(t, clip, gain_db)] ; gel : (t, durée, clip, gain)
+    muets = []
+    for op in spec['ops']:
+        t_app = op.get('t')
+        if t_app is None:
+            cn = ' '.join(norm(op['texte']))
+            t_app = next((r['t'] for r in reps if cn in ' '.join(norm(r['texte']))), None)
+            if t_app is None:
+                raise SystemExit(f"instant inconnu pour {op['texte']!r} (ajouter \"t\")")
+        L = localiser(op, a16, dur, t_app)
+        a = max(0.0, caler(a48, L['debut'] - 0.02, -1))
+        if op['type'] == 'couper':
+            b = caler(a48, L['suivant'] - 0.02, -1) if L['suivant'] else min(dur, L['fin'] + 0.35)
+            if b >= dur - 0.05 or sans_saut(E, a, b) or op.get('forcer'):
+                coupes.append((a, b)); plan = f"couper {a:.2f}-{b:.2f}"
+            else:   # l'image bouge : on retire seulement la voix (un court silence reste)
+                fin_mot = caler(a48, L['fin'] + 0.02, +1)
+                muets.append((a, fin_mot)); plan = f"son coupé {a:.2f}-{fin_mot:.2f} (image en mouvement, gardée)"
+        elif op['type'] == 'remplacer':
+            clip = audio(op['clip'], SR)
+            lc = len(clip) / SR
+            fin_orig = caler(a48, L['fin'] + 0.02, +1)
+            dispo = (L['suivant'] - 0.12 if L['suivant'] else dur) - a
+            g = rms_db(a48[int(a * SR):max(int(fin_orig * SR), int(a * SR) + SR // 2)]) - rms_db(clip)
+            if lc > dispo + 0.05:
+                raise SystemExit(f"nouvelle prise trop longue ({lc:.2f} s > {dispo:.2f} s) : {op['texte']!r}")
+            muets.append((a, fin_orig))
+            sons.append((a, op['clip'], g))
+            plan = f"remplacer {a:.2f}-{fin_orig:.2f} ({fin_orig - a:.2f} s) par {lc:.2f} s, gain {g:+.1f} dB"
+            reste = (fin_orig - a) - lc
+            if reste > 0.8:
+                c0, c1 = a + lc + 0.3, fin_orig
+                if sans_saut(E, c0, c1):
+                    coupes.append((c0, c1)); plan += f" ; resserré {c0:.2f}-{c1:.2f}"
+                else:
+                    plan += f" ; {reste:.2f} s de silence (image en mouvement)"
+        elif op['type'] == 'couper_jusqu_a_la_fin':
+            clip = audio(op['clip'], SR)
+            g = rms_db(a48[int(max(0, a - 4) * SR):int(a * SR)]) - rms_db(clip)
+            gel = (a, len(clip) / SR + 1.2, op['clip'], g)
+            coupes.append((a, dur))
+            plan = f"fin coupée à {a:.2f} ; conclusion {len(clip) / SR:.2f} s sur image figée"
+        print(f"  [{L['score']}] « {L['entendu']} » -> {plan}")
+    if essai:
+        return
+    # segments conservés
+    coupes.sort()
+    garde, t = [], 0.0
+    for a, b in coupes:
+        if a > t + 0.01:
+            garde.append((t, a))
+        t = max(t, b)
+    if t < dur - 0.01:
+        garde.append((t, dur))
+    # graphe ffmpeg
+    entrees = ['-i', E]
+    fv = '[0:v]'
+    chain = []
+    k = 1
+    for m in spec.get('masques', []):
+        chain.append(f"{fv}delogo=x={m['x']}:y={m['y']}:w={m['w']}:h={m['h']}:enable='between(t,{m['debut']},{m.get('fin', 1e6)})'[v{k}]")
+        fv = f'[v{k}]'; k += 1
+    for inc in spec.get('incrustations', []):
+        d_inc = inc['fin'] - inc['debut']
+        entrees += ['-loop', '1', '-framerate', '30', '-t', f"{d_inc + 0.05:.3f}", '-i', inc['image']]
+        idx = sum(1 for x in entrees if x == '-i') - 1
+        fo = inc.get('fondu_sortie', 0)
+        img = f"[{idx}:v]format=rgba"
+        if fo > 0:
+            img += f",fade=out:st={d_inc - fo:.3f}:d={fo}:alpha=1"
+        img += f",setpts=PTS+{inc['debut']}/TB[i{k}]"
+        chain.append(img)
+        chain.append(f"{fv}[i{k}]overlay=0:0:eof_action=pass:enable='between(t,{inc['debut']},{inc['fin']})'[v{k}]")
+        fv = f'[v{k}]'; k += 1
+    fa = '[0:a]aformat=sample_rates=48000:channel_layouts=mono'
+    for a, b in muets:
+        fa += f",volume=enable='between(t,{a:.3f},{b:.3f})':volume=0"
+    fa += '[a0]'
+    chain.append(fa)
+    mix = ['[a0]']
+    for t0, clip, g in sons:
+        entrees += ['-i', clip]
+        idx = sum(1 for x in entrees if x == '-i') - 1
+        chain.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={g:.2f}dB,adelay={int(t0 * 1000)}[s{idx}]")
+        mix.append(f'[s{idx}]')
+    if len(mix) > 1:
+        chain.append(''.join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first[am]")
+        am = '[am]'
+    else:
+        am = '[a0]'
+    nv = len(garde) + (1 if gel else 0)
+    chain.append(f"{fv}split={len(garde)}" + ''.join(f'[vs{i}]' for i in range(len(garde))))
+    chain.append(f"{am}asplit={len(garde)}" + ''.join(f'[as{i}]' for i in range(len(garde))))
+    parts = []
+    for i, (a, b) in enumerate(garde):
+        f = 0.012
+        chain.append(f"[vs{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[gv{i}]")
+        chain.append(f"[as{i}]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={f},"
+                     f"afade=t=out:st={max(0, b - a - f):.3f}:d={f}[ga{i}]")
+        parts.append(f'[gv{i}][ga{i}]')
+    if gel:
+        tg, dg, clip, g = gel
+        entrees += ['-ss', f'{max(0, tg - 0.05):.3f}', '-i', E]
+        iv = sum(1 for x in entrees if x == '-i') - 1
+        entrees += ['-i', clip]
+        ic = iv + 1
+        chain.append(f"[{iv}:v]trim=end_frame=1,loop=loop=-1:size=1,trim=duration={dg:.3f},setpts=PTS-STARTPTS,"
+                     f"fps=30,format=yuv420p,fade=out:st={dg - 0.6:.3f}:d=0.6[gelv]")
+        chain.append(f"[{ic}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={g:.2f}dB,adelay=300,"
+                     f"apad,atrim=duration={dg:.3f}[gela]")
+        parts.append('[gelv][gela]')
+    chain.append(''.join(parts) + f"concat=n={nv}:v=1:a=1[vo][ao]")
+    os.makedirs(os.path.dirname(os.path.abspath(S)), exist_ok=True)
+    cmd = ['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', ';'.join(chain), '-map', '[vo]', '-map', '[ao]',
+           '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30',
+           '-c:a', 'aac', '-b:a', '192k', '-ac', '1', '-movflags', '+faststart', S]
+    subprocess.run(cmd, check=True)
+    print(f"  -> {S} ({duree(S):.2f} s, original {dur:.2f} s)")
+
+
+if __name__ == '__main__':
+    main()
