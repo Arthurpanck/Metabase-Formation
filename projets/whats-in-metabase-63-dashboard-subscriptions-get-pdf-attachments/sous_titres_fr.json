@@ -1,0 +1,21 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne (≤ 2 lignes de 42 caractères). Même texte et même découpage que script_fr.json (libellés de l'écran FR entre « »), redécoupé en plusieurs sous-titres pour les répliques longues.",
+ "sous_titres": [
+  [0.0, 4.4, "Bonjour ! Aujourd'hui, je vous montre\\Ncomment joindre un PDF"],
+  [4.4, 8.4, "à vos abonnements par e-mail\\Naux tableaux de bord."],
+  [8.66, 12.4, "Le saviez-vous ? On peut s'abonner\\Nà un tableau de bord"],
+  [12.4, 16.9, "pour le recevoir régulièrement\\Npar e-mail ou sur Slack."],
+  [17.4, 19.6, "« Envoyez par e-mail » :"],
+  [19.6, 22.8, "j'ajoute mon adresse\\Net celles de mes collègues,"],
+  [22.9, 26.3, "puis la fréquence,\\Nici « toutes les heures »."],
+  [26.66, 30.5, "En bas, l'option\\N« Joindre un PDF du Tableau de bord » :"],
+  [30.5, 31.9, "je l'active,"],
+  [32.0, 35.9, "puis « Envoyer l’e-mail maintenant »\\Npour tester."],
+  [37.08, 39.5, "Dans la messagerie de démonstration,"],
+  [39.5, 43.2, "voici l'e-mail de Metabase,\\Nbien mis en forme."],
+  [43.5, 46.6, "Et tout en bas,\\Nvoici le PDF joint."],
+  [47.36, 52.6, "À noter : si vous intégrez Metabase\\Navec une authentification de type SSO,"],
+  [52.6, 58.2, "vos utilisateurs finaux pourront\\Ns'abonner et recevoir ces PDF."],
+  [58.56, 61.0, "À vous d'essayer !"]
+ ]
+}

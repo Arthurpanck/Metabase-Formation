@@ -1,0 +1,96 @@
+{
+ "titre": "Les abonnements aux tableaux de bord avec PDF joint",
+ "source": "videos_en/039_Intermediaire_Whats_in_Metabase_63_Dashboard_subscriptions_get_PDF_attachments.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "original : Chrome plein écran 1662×1080 (page 1662×908 sous la barre macOS + onglets + adresse) ; ici la page seule, plein cadre 16:9 (pas de barre de navigateur)",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/1",
+ "sans_bulle_url": true,
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "camille.martin"
+ },
+ "montage": {
+  "duree": 64.48,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    9.85,
+    10.55,
+    14.1,
+    14.85,
+    1600,
+    20,
+    1.5
+   ],
+   [
+    17.12,
+    17.85,
+    36.25,
+    37.0,
+    1600,
+    870,
+    1.5
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 54.9,
+    "fin": 64.48,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fin_cadres.png",
+    "debut": 55.5,
+    "fin": 64.48,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "cartes/fin_mascotte.png",
+    "debut": 55.8,
+    "fin": 64.48,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 56.2,
+    "fin": 64.48,
+    "fondu": 0,
+    "fondu_entree": 0.2
+   }
+  ],
+  "_zooms": "mesurés par SIFT sur l'original (sous-agent Analyse) : ×1,5, point fixe en haut à droite (menu / panneau) puis en bas à droite (formulaire) ; le zoom 2 tient jusqu'à la coupe vers la messagerie (36,2) puis se relâche sur la messagerie 36,25-37,0, comme l'original",
+  "_cartes": "cartes.py : carte de fin de l'original refaite en français (fond, rectangle = capture FR réelle, disque = logo, mascotte, bulle « Merci de votre attention ! »), sans « Subscribe » ni flèche ; « debut » = fin du fondu d'entrée",
+  "fondu_fin": [
+   55.0,
+   55.3
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

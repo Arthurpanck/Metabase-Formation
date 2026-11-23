@@ -1,0 +1,46 @@
+{
+ "_doc": "Doublage FR de « What's in Metabase 63: Dashboard subscriptions get PDF attachments » (64,5 s, voix EN 0-59,7 s), rejoué dans Metabase 0.65.6.3 en français. t = instant de la vidéo d'origine. Écrit en voyant les planches de travail/<slug>/contexte/ et les captures travail/<slug>/ecran1. Les « » marquent des libellés visibles à l'écran FR, cités exactement (apostrophe typographique ’ comme à l'écran) ; texte_oral est lu à la place de texte quand il existe. Consignes utilisatrice : aucun numéro de version ni « nouveauté » (phrase 0 sans « version 63 » ; « to test out the new feature » → « pour tester ») ; « demo email environment » / Gmail → « la messagerie de démonstration » ; fin « I'm excited for y'all, check it out! » → « À vous d'essayer ! », sans appel à s'abonner. Découpage calé sur les actions : phrase 2 (17,4) en deux répliques, « puis la fréquence » à 22,9 (menu ouvert 23,2-24,5) ; phrase 3 (26,66) en deux, « je l'active » finit vers 31,3 (interrupteur 31,15), « Envoyer l’e-mail maintenant » dit vers 32,6-34,3 (clic 33,65) ; phrase 4 en deux, « voici l'e-mail » vers 39,5 (ouverture 39,6), « le PDF joint » vers 45,1-46,0 (PDF ouvert 45,35). En 0.65 le bouton « Abonnements » ouvre directement le panneau (pas de menu « … ») : on ne le cite pas, la voix décrit l'abonnement pendant que le panneau s'ouvre. Le destinataire filmé est « DemoBase » mais la voix reste générale (mon adresse et celles de mes collègues) comme l'original. Phrase 5 : « embedding with SSO-style authentication » → « si vous intégrez Metabase avec une authentification de type SSO » ; SSO lu « S S O ».",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Bonjour ! Aujourd'hui, je vous montre comment joindre un PDF à vos abonnements par e-mail aux tableaux de bord."
+  },
+  {
+   "t": 8.66,
+   "texte": "Le saviez-vous ? On peut s'abonner à un tableau de bord pour le recevoir régulièrement par e-mail ou sur Slack."
+  },
+  {
+   "t": 17.4,
+   "texte": "« Envoyez par e-mail » : j'ajoute mon adresse et celles de mes collègues,"
+  },
+  {
+   "t": 22.9,
+   "texte": "puis la fréquence, ici « toutes les heures »."
+  },
+  {
+   "t": 26.66,
+   "texte": "En bas, l'option « Joindre un PDF du Tableau de bord » : je l'active,"
+  },
+  {
+   "t": 32.0,
+   "texte": "puis « Envoyer l’e-mail maintenant » pour tester."
+  },
+  {
+   "t": 37.08,
+   "texte": "Dans la messagerie de démonstration, voici l'e-mail de Metabase, bien mis en forme."
+  },
+  {
+   "t": 43.5,
+   "texte": "Et tout en bas, voici le PDF joint."
+  },
+  {
+   "t": 47.36,
+   "texte": "À noter : si vous intégrez Metabase avec une authentification de type SSO, vos utilisateurs finaux pourront s'abonner et recevoir ces PDF.",
+   "texte_oral": "À noter : si vous intégrez Metabase avec une authentification de type S S O, vos utilisateurs finaux pourront s'abonner et recevoir ces PDF."
+  },
+  {
+   "t": 58.56,
+   "texte": "À vous d'essayer !"
+  }
+ ]
+}
