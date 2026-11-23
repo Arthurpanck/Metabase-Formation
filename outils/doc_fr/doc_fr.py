@@ -141,7 +141,9 @@ def iter_runs(root):
     """Génère les suites (listes de nœuds frères) à traduire, dans l'ordre du document."""
     def visit(el):
         if not isinstance(el, Tag): return
-        if el.name in SKIP or el.get("translate") == "no" or "notranslate" in (el.get("class") or []): return
+        cls = el.get("class") or []
+        if el.name in SKIP or el.get("translate") == "no" or "notranslate" in cls: return
+        if "tsd-signature" in cls: return  # signatures TypeDoc : code dont l'indentation compte
         if el.name in LITERAL and is_inline(el) and el.parent is not None and el.parent.name in ("pre",): return
         run = []
         kids = list(el.children)
