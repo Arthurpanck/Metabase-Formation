@@ -42,11 +42,20 @@
    [
     17.12,
     17.85,
+    36.18,
+    36.2,
+    1600,
+    560,
+    1.5
+   ],
+   [
+    36.2,
+    36.21,
     36.25,
     37.0,
-    1600,
-    870,
-    1.5
+    520,
+    110,
+    1.47
    ]
   ],
   "cartes": [
@@ -79,7 +88,7 @@
     "fondu_entree": 0.2
    }
   ],
-  "_zooms": "mesurés par SIFT sur l'original (sous-agent Analyse) : ×1,5, point fixe en haut à droite (menu / panneau) puis en bas à droite (formulaire) ; le zoom 2 tient jusqu'à la coupe vers la messagerie (36,2) puis se relâche sur la messagerie 36,25-37,0, comme l'original",
+  "_zooms": "mesurés par SIFT sur l'original (sous-agent Analyse) : ×1,5 ; zoom 1 point fixe en haut à droite (bouton, panneau) ; zoom 2 point fixe à droite à mi-hauteur (en-tête du panneau → interrupteurs visibles, QA) jusqu'à la coupe 36,2 ; zoom 3 : la messagerie apparaît zoomée sur la boîte de réception et se relâche 36,25-37,0, comme l'original (QA : un point fixe en bas à droite montrait une zone vide)",
   "_cartes": "cartes.py : carte de fin de l'original refaite en français (fond, rectangle = capture FR réelle, disque = logo, mascotte, bulle « Merci de votre attention ! »), sans « Subscribe » ni flèche ; « debut » = fin du fondu d'entrée",
   "fondu_fin": [
    55.0,

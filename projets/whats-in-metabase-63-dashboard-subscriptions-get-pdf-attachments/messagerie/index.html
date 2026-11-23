@@ -161,7 +161,9 @@
   const html = await (await fetch('donnees/message.html')).text();
   const cadre = $('cadre');
   cadre.srcdoc = html.replace('<head>', '<head><base href="' + location.href.replace(/[^/]*$/, '') + 'donnees/">'
-    + '<style>@font-face{font-family:Lato;src:url(../polices/Lato-Regular.ttf)}body{margin:0!important}</style>');
+    + '<style>@font-face{font-family:Lato;src:url(../polices/Lato-Regular.ttf)}body{margin:0!important}'
+    // le curseur factice du moteur (cursor.js, script d'init) se crée aussi dans le cadre : un seul curseur, celui de la page
+    + '#__fakecur{display:none!important}</style>');
   await new Promise(r => cadre.onload = r);
   await Promise.all([...cadre.contentDocument.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
   const ajuster = () => { cadre.style.height = cadre.contentDocument.documentElement.scrollHeight + 'px'; };

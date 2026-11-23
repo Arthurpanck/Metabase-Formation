@@ -130,10 +130,23 @@ DESCRIPTIONS = {  # descriptions des questions : elles apparaissent dans l'e-mai
     14: "Nombre moyen de sièges par abonnement, hausses et baisses",
     38: "Montant des commandes par catégorie (médiane, écart interquartile, valeurs extrêmes)",
     39: "Nombre total de commandes du trimestre en cours.",
+    25: "Vue plus complète de tous les abonnements récents",
 }
 
 
+# colonnes de la table Accounts (carte « Abonnement le plus récent », visibles dans l'e-mail et le PDF)
+COLONNES = {37: "Prénom", 36: "Nom", 43: "Formule", 41: "Source", 31: "Créé le", 40: "Fin de l'essai",
+            39: "Résilié le", 38: "Essai converti", 42: "Abonnement actif"}
+# formats français (e-mail et PDF rendus par le serveur : nombres « 67 863 », dates « 31 octobre 2026, 22:41 »)
+FORMAT_FR = {"value": {"type/Number": {"number_separators": ", "},
+                       "type/Temporal": {"date_style": "D MMMM, YYYY", "date_abbreviate": False, "time_style": "HH:mm"}}}
+
+
 def traduire_descriptions():
+    api('PUT', '/setting/custom-formatting', FORMAT_FR)
+    for fid, nom in COLONNES.items():
+        try: api('PUT', f'/field/{fid}', {"display_name": nom})
+        except SystemExit as e: print('colonne ignorée', fid, e)
     for cid, t in DESCRIPTIONS.items():
         try: api('PUT', f'/card/{cid}', {"description": t})
         except SystemExit as e: print('description ignorée', cid, e)

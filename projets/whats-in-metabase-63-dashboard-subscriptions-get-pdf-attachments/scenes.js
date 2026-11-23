@@ -84,15 +84,16 @@ module.exports = (M) => {
       await hoverAt(17.95, champ, { dur: 0.5, ox: 0.4 });
       await clickAt(19.0, champ, { dur: 0.1, ox: 0.4 });
       await at(19.7); anchor(19.7);
-      for (const ch of 'Demo') { await page.keyboard.type(ch); if (!M.DEBUG) await sleep(150); }
+      // « DemoB » et non « Demo » : « Demo » correspond aussi à « Metabot Demo », ajouté au clic qui ferme la liste (prise 2)
+      for (const ch of 'DemoB') { await page.keyboard.type(ch); if (!M.DEBUG) await sleep(120); }
       const opt = page.getByRole('option', { name: /DemoBase/ }).or(page.locator('[role="listbox"] >> text=DemoBase')).first();
       await opt.waitFor(); await peint(); anchor(20.3); await shot('suggestion');
       await hoverAt(20.75, opt, { dur: 0.4 });
       await clickAt(21.0, opt, { dur: 0.1 });
-      await page.locator('[data-testid="token-field"], [class*="TokenField"]').getByText('DemoBase').first().waitFor({ timeout: 5000 }).catch(() => {});
       // clic dans une zone vide du panneau : ferme la liste
-      const titre = page.getByText('Envoyer ce tableau de bord par e-mail').first();
-      await clickAt(21.8, titre, { dur: 0.3, ox: 0.97, dy: -22 });
+      // (zone vide à droite du libellé « Subject », dans le cadre du zoom 2 : QA, curseur hors champ 21,9-23)
+      const subject = page.getByText('Subject', { exact: true }).first();
+      await clickAt(21.8, subject, { dur: 0.3, dx: 200 });
       await peint(); anchor(21.9); await shot('destinataire');
 
       // fréquence : « toutes les heures » (liste ouverte, survol des autres choix, on garde « toutes les heures »)

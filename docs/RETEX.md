@@ -2924,3 +2924,61 @@ ElevenLabs : 14 répliques en une prise (compteur 82 936 → 83 301, **+365**) p
 
 ### Reste imparfait
 « Category » lu « catégorie » ; « Exploration IA » visible (non cliqué) dans le menu « + Nouveau » ; bouton « Heure » (traduction 0.65.6.3 de « Time ») visible sous la courbe d'« Explorer » ; « Chargement… » ≈ 0,3 s après l'enregistrement de la métrique ; haut du premier menu de « Résumer » légèrement coupé pendant le zoom 3 (52 s) ; silence de 2,3 s pendant l'enregistrement de la métrique ; onglet « Dimensions » non montré (la dimension de temps est montrée par « Explorer »).
+
+## 67. « What's in Metabase 63: Dashboard subscriptions get PDF attachments » (039, 64,5 s) avec `/traduire-video`
+
+Livrée : `videos_fr/Abonnements aux tableaux de bord avec PDF joint - FR (doublage Clémence).mp4`, 64,47 s (original 64,48 s), 1920×1080, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre).
+
+**Choix de la vidéo.** Trois sessions « Prochaine vidéo Clémence » lancées à 14:13 (`list_sessions`). Après l'ajout du 23/11, restaient 033, 039, 079-082 (057, 058, 060, 063, 064, 066 : Pro ou IA, §56-61 ; 079 et 081 : IA / Metabot). Règle de PIÈGES v49 (par ordre de création) proposée aux sœurs par `send_message`, réservation de la 039 poussée sur `main` à 14:15 ; les sœurs ont confirmé 033 et 082. Le jeton de l'édition libre a `dashboard_subscription_filters: false`, mais l'interrupteur « Joindre un PDF du Tableau de bord » existe : la vidéo est faisable en édition libre.
+
+**Contenu.** Tableau de bord d'exemple traduit « Aperçu e-commerce » → « Abonnements » → « Envoyez par e-mail » → destinataire « DemoBase » → « toutes les heures » → bas du panneau → « Joindre un PDF du Tableau de bord » → « Envoyer l'e-mail maintenant » → coupe vers la messagerie → e-mail → défilement → pièce jointe → PDF → carte de fin.
+
+**Méthode.**
+- **Le vrai e-mail, pas une imitation de Gmail.** `smtp_capture.py` (aiosmtpd qui enregistre les `.eml`) remplace le SMTP factice ; `messagerie/construire.py` extrait le corps HTML (images `cid:` → fichiers, logo distant → logo local), les pièces jointes et les 6 pages du PDF ; `messagerie/index.html` est une messagerie web **neutre** (« Messagerie », sans marque), servie par `page.route` sur l'origine de Metabase, pilotée par de vrais clics et un défilement minuté (`window.defiler`). L'e-mail affiché vient du passage `--debug` (même nom d'utilisateur que les prises), car le PDF met ≈ 30 s à être rendu par le serveur.
+- **Sondes Playwright** avant le scénario (bouton « Abonnements » direct en 0.65, « Envoyez par e-mail », champ « To », interrupteur PDF) : scénario `TERMINÉ` au premier passage `--debug`.
+- **Original en navigateur plein écran** (barres macOS et Chrome, face cam) : page seule plein cadre (viewport 1600×900, `fenetre_largeur` 1920, `fenetre_haut` 0) ; zooms ×1,5 de l'original (SIFT, sous-agent Analyse) en points fixes CSS.
+- **Carte de fin refaite** (`cartes.py`) : même composition que l'original (rectangle, mascotte, bulle, disque), bulle « Merci de votre attention ! », rectangle = capture réelle de l'écran FR, disque = logo de points ; sans « Subscribe » ni flèche ; apparitions échelonnées comme l'original (fond 54,55-54,9, cadres 55,3-55,5, mascotte 55,6-55,8, bulle 56,0-56,2).
+- Consignes respectées : ni version (« Metabase 63 » et « new feature » retirés), ni chaîne, ni pouce, ni description ; Gmail non nommé (« la messagerie de démonstration »).
+
+### Temps par phase (horloge murale, 23/11/2026, départ 14:13:42 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Choix de la vidéo : sessions sœurs, vidéos restantes, réservation poussée, `send_message` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Lecture des consignes (CLAUDE, PROCÉDURE, MODÈLES, ENVIRONNEMENT, PIÈGES), vidéo par Git LFS, `installer.sh` | principal | 1 min | 0:03 |
+| Analyse : planches, transcription, zooms par SIFT (`detecter_zooms` : 0 zoom, fenêtre fausse), 23 actions à 4 i/s, messagerie, carte de fin | **Analyse** (Sonnet 5.5, `medium`) | 7 min 39 (458 s) | 0:10 |
+| En parallèle : Metabase 0.65.6.3 FR, glossaire, jeton (Pro ?), sondes du panneau d'abonnement, `smtp_capture.py`, `preparer_donnees.py`, premier vrai e-mail, messagerie + `construire.py`, mesures de la carte de fin | principal | ≈ 8 min | — |
+| `config.json`, `scenes.js` minuté, `--debug --explore` (TERMINÉ au 1ᵉʳ passage), e-mail du compte de prise, `contexte_ecran.py` | principal | 3 min | 0:13 |
+| Traduction voyante : 10 répliques, 16 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 1 min 33 (93 s) | 0:15 |
+| En parallèle : prise 1, `cartes.py` (carte de fin) | principal | ≈ 2 min | — |
+| Voix : test sur la réplique 1, 9 autres, assemblage (décalage max 0,10 s), transcription, -16,4 LUFS | **Voix** (Haiku 5.5, `low`) | 1 min 11 (71 s) | 0:17 |
+| Rendu d'essai 33-58 s, rendu v1 (117 s), commits intermédiaires poussés (crochet d'arrêt) | principal | 4 min | **0:21 (première version livrable)** |
+| Contrôle qualité : 2 curseurs dans la messagerie, image presque blanche après la coupe, anglais évitable dans l'e-mail (descriptions, colonnes, formats), mineurs | **QA** (Opus 5.5, `high`) | 4 min 40 (280 s) | 0:26 |
+| Corrections : formats FR, colonnes et description, curseur du cadre masqué, zooms 2 et 3, clic de fermeture de liste ; e-mail refait, prise 2 (2ᵉ destinataire « Metabot Demo » ajouté) → « DemoB », prise 3, contrôle sur `raw.mkv`, rendu final (113 s), planche `comparer.py` | principal | 10 min | 0:36 |
+| Livraison : README du projet, `videos_fr/README.md`, RETEX §67, PIÈGES v61, commit, push | principal | ≈ 6 min | **≈ 0 h 42** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Analyse 232 k ; Traducteur 112 k ; Voix 94 k ; QA 196 k.
+ElevenLabs : 10 répliques, une prise chacune, aucune régénération : ≈ 726 crédits (caractères lus ; l'API REST ne renvoie pas le compteur).
+
+### Ce qui a marché
+- **Montrer le vrai résultat** : e-mail et PDF réellement produits par Metabase, en français, dans une messagerie neutre ; la QA a jugé la messagerie lisible et soignée.
+- **Sonder avant d'écrire** : jeton, panneau et interrupteur vérifiés en 5 min ; scénario juste au premier passage.
+- **Coordination des sessions sœurs** : proposition par ordre de création + réservations poussées en 2 min, sans conflit.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v61 »)
+1. Curseur factice dupliqué dans un `<iframe srcdoc>` (script d'init).
+2. E-mail et PDF rendus côté serveur avec descriptions, colonnes, nombres et dates en anglais : à traduire par l'API et `custom-formatting`.
+3. Champ de destinataires : le texte de recherche restant ajoute l'option en surbrillance au clic suivant (seulement pendant la prise).
+4. Zoom relâché après une coupe sur une zone vide de la nouvelle page.
+
+### Reste imparfait
+Gabarit de l'e-mail en partie anglais (« Made with Metabase », « Sent by », « vs. previous quarter », « Goal », « Sent from… Manage your subscriptions ») ; trimestres « Q4 2026 » ; dates « 31 octobre, 2026 » (virgule du format Metabase) ; « To » / « Subject » non traduits par Metabase 0.65.6.3 ; frappe « DemoB » au lieu de « demo » ; la vignette de fin contient le curseur de la prise ; pas de double-clic sur le libellé (surlignage accidentel de l'original non reproduit).
