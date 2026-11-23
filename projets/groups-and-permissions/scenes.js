@@ -55,46 +55,46 @@ module.exports = (M) => {
       recaler(0); anchor(0);
       // 0-19 : cartes (montage) ; la fenêtre apparaît en fondu vers 18,6
       await hoverAt(19.6, null, { xy: { x: 1300, y: 290 }, dur: 0.8 });
-      await clickAt(20.6, p.getByRole('button', { name: 'Créer un groupe' }), { dur: 0.8 });
+      await clickAt(20.4, p.getByRole('button', { name: 'Créer un groupe' }), { dur: 0.8 });
       const champ = p.getByRole('textbox', { name: /Marketing/ });
-      await champ.waitFor(); await ancrePeinte(20.9);
+      await champ.waitFor(); await ancrePeinte(20.7);
       await shot('creer_groupe');
-      await tape(21.3, 'Ventes', 70);
-      await clickAt(23.0, p.getByRole('button', { name: 'Ajouter', exact: true }), { dur: 0.7 });
+      await tape(21.2, 'Ventes', 70);
+      await clickAt(22.9, p.getByRole('button', { name: 'Ajouter', exact: true }), { dur: 0.7 });
       await p.getByRole('link', { name: 'Ventes' }).or(p.getByText('Ventes', { exact: true })).first().waitFor();
-      await ancrePeinte(23.3);
+      await ancrePeinte(23.2);
       await shot('groupe_cree');
     },
 
     personnes: async () => {
       const p = P();
-      await clickAt(24.6, p.locator('a').filter({ hasText: /^Personnes$/ }).first(), { dur: 0.9 });
+      await clickAt(24.8, p.locator('a').filter({ hasText: /^Personnes$/ }).first(), { dur: 0.9 });
       await p.getByRole('button', { name: /Inviter quelqu/ }).waitFor();
-      await p.getByText('Léa Martin').waitFor(); await ancrePeinte(24.9);
+      await p.getByText('Léa Martin').waitFor(); await ancrePeinte(25.1);
       await shot('personnes');
-      await clickAt(26.0, p.getByRole('button', { name: /Inviter quelqu/ }), { dur: 0.9 });
+      await clickAt(25.7, p.getByRole('button', { name: /Inviter quelqu/ }), { dur: 0.9 });
       const prenom = p.getByRole('textbox', { name: 'Prénom' });
-      await prenom.waitFor(); await ancrePeinte(26.3);
-      await clickAt(26.8, prenom, { dur: 0.4 });
-      await tape(27.0, 'Camille', 45);
+      await prenom.waitFor(); await ancrePeinte(26.0);
+      await clickAt(26.6, prenom, { dur: 0.4 });
+      await tape(26.8, 'Camille', 45);
       await p.keyboard.press('Tab');
-      await tape(27.6, 'Durand', 45);
+      await tape(27.3, 'Durand', 45);
       await p.keyboard.press('Tab');
-      await tape(28.1, D.camille_email, 28);
+      await tape(27.7, D.camille_email, 28);
       await shot('invite_rempli');
-      await clickAt(29.6, p.getByRole('combobox', { name: 'Groupes' }), { dur: 0.6, ox: 0.6 });
+      await clickAt(29.0, p.getByRole('combobox', { name: 'Groupes' }), { dur: 0.5, ox: 0.6 });
       const opt = p.getByRole('option', { name: 'Ventes' });
-      await opt.waitFor(); await ancrePeinte(29.8);
+      await opt.waitFor(); await ancrePeinte(29.2);
       await shot('liste_groupes');
-      await clickAt(30.4, opt, { dur: 0.45 });
+      await clickAt(29.6, opt, { dur: 0.35 });
       await sleep(150);
       await shot('ventes_choisi');
       // la liste à choix multiples reste ouverte et couvre « Créer » : clic sur le titre de la fenêtre pour la fermer
-      await clickAt(30.9, p.getByRole('dialog').getByText('Créer un utilisateur', { exact: true }), { dur: 0.35, ox: 0.9 });
+      await clickAt(30.0, p.getByRole('dialog').getByText('Créer un utilisateur', { exact: true }), { dur: 0.3, ox: 0.9 });
       await p.getByRole('listbox').waitFor({ state: 'hidden' }).catch(() => {});
-      await clickAt(31.5, p.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.7 });
+      await clickAt(30.4, p.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.35 });
       await p.getByRole('button', { name: 'Terminé' }).waitFor({ timeout: 15000 });
-      await ancrePeinte(31.7);
+      await ancrePeinte(30.7);
       await shot('invite_ok');
       await clickAt(33.0, p.getByRole('button', { name: 'Terminé' }), { dur: 0.7 });
       await p.getByText('Camille Durand').first().waitFor(); await ancrePeinte(33.3);
@@ -120,33 +120,33 @@ module.exports = (M) => {
       const non = p.getByRole('option', { name: /Non$/ });
       await non.waitFor(); await ancrePeinte(37.0);
       await shot('dd_tous');
-      await clickAt(37.9, non, { dur: 0.5 });
+      await clickAt(38.4, non, { dur: 0.5 });
       await confirmerSiBesoin(p, 'apres_non');
       await ligne(/^(All Users|Tous les utilisateurs) permissions/).getByText('Non', { exact: true }).waitFor();
-      await ancrePeinte(38.2);
+      await ancrePeinte(38.7);
       await shot('tous_non');
-      await clickAt(40.6, ligne(/^Ventes permissions/).getByText('Constructeur de requêtes et natif'), { dur: 0.9 });
+      await clickAt(40.3, ligne(/^Ventes permissions/).getByText('Constructeur de requêtes et natif'), { dur: 0.9 });
       const qb = p.getByRole('option', { name: /Constructeur de requêtes uniquement$/ });
-      await qb.waitFor(); await ancrePeinte(40.8);
+      await qb.waitFor(); await ancrePeinte(40.5);
       await shot('dd_ventes');
       await clickAt(41.8, qb, { dur: 0.5 });
       await confirmerSiBesoin(p, 'apres_qb');
       await ligne(/^Ventes permissions/).getByText('Constructeur de requêtes uniquement').waitFor();
       await ancrePeinte(42.1);
       await shot('ventes_qb');
-      await clickAt(44.0, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.9 });
+      await clickAt(44.7, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.9 });
       const oui = p.getByRole('button', { name: 'Oui', exact: true });
-      await oui.waitFor(); await ancrePeinte(44.3);
+      await oui.waitFor(); await ancrePeinte(45.0);
       await shot('confirmer_donnees');
-      await clickAt(45.3, oui, { dur: 0.6 });
+      await clickAt(45.6, oui, { dur: 0.5 });
       await p.getByRole('button', { name: 'Enregistrer les modifications' }).waitFor({ state: 'hidden', timeout: 15000 });
-      await ancrePeinte(45.6);
+      await ancrePeinte(45.9);
       await shot('donnees_ok');
     },
 
     collections: async () => {
       const p = P();
-      await clickAt(46.8, p.getByRole('tab', { name: 'Collections' }).or(p.getByRole('link', { name: 'Collections', exact: true })).first(), { dur: 0.9 });
+      await clickAt(46.7, p.getByRole('tab', { name: 'Collections' }).or(p.getByRole('link', { name: 'Collections', exact: true })).first(), { dur: 0.9 });
       await p.getByText('Autorisations pour Nos analyses').or(p.getByText('Nos analyses', { exact: true })).first().waitFor();
       await sleep(300);
       if (!(await p.getByText('Autorisations pour Nos analyses').isVisible().catch(() => false))) {
@@ -154,43 +154,43 @@ module.exports = (M) => {
         await p.getByText('Autorisations pour Nos analyses').waitFor();
       }
       await ligne(/^Ventes/).waitFor();
-      await ancrePeinte(47.1);
+      await ancrePeinte(47.0);
       await shot('collections');
-      await clickAt(48.6, ligne(/^Tous les utilisateurs/).getByText('Gérer', { exact: true }), { dur: 0.9 });
+      await clickAt(48.1, ligne(/^Tous les utilisateurs/).getByText('Gérer', { exact: true }), { dur: 0.8 });
       const sw = p.getByRole('switch');
-      await sw.waitFor(); await ancrePeinte(48.8);
+      await sw.waitFor(); await ancrePeinte(48.3);
       await shot('dd_coll_tous');
-      await clickAt(49.8, sw, { dur: 0.6, dx: 1 });   // entrée masquée sous le dessin de l'interrupteur : clic forcé
+      await clickAt(48.9, sw, { dur: 0.5, dx: 1 });   // entrée masquée sous le dessin de l'interrupteur : clic forcé
       await sleep(150); await shot('sous_collections');
-      await clickAt(50.7, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.6 });
+      await clickAt(49.6, p.getByRole('option', { name: /Aucun accès$/ }), { dur: 0.5 });
       await confirmerSiBesoin(p, 'apres_aucun');
       await ligne(/^Tous les utilisateurs/).getByText('Aucun accès').waitFor();
-      await ancrePeinte(51.0);
+      await ancrePeinte(49.9);
       await shot('tous_aucun');
       const side = (nom) => p.getByRole('complementary').getByText(nom, { exact: true }).first();
       await clickAt(53.2, side('Rapports de direction'), { dur: 0.9 });
       await p.getByText('Autorisations pour Rapports de direction').waitFor(); await ancrePeinte(53.5);
-      await clickAt(54.4, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
+      await clickAt(54.2, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
       const voir = p.getByRole('option', { name: /Voir$/ });
-      await voir.waitFor(); await ancrePeinte(54.6);
-      await clickAt(55.3, voir, { dur: 0.45 });
-      await ligne(/^Ventes/).getByText('Voir', { exact: true }).waitFor(); await ancrePeinte(55.6);
+      await voir.waitFor(); await ancrePeinte(54.4);
+      await clickAt(55.1, voir, { dur: 0.45 });
+      await ligne(/^Ventes/).getByText('Voir', { exact: true }).waitFor(); await ancrePeinte(55.4);
       await shot('rapports_voir');
-      await clickAt(56.8, side('Équipe Ventes'), { dur: 0.8 });
-      await p.getByText('Autorisations pour Équipe Ventes').waitFor(); await ancrePeinte(57.1);
-      await clickAt(57.9, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.7 });
+      await clickAt(56.5, side('Équipe Ventes'), { dur: 0.8 });
+      await p.getByText('Autorisations pour Équipe Ventes').waitFor(); await ancrePeinte(56.8);
+      await clickAt(57.2, ligne(/^Ventes/).getByText('Aucun accès'), { dur: 0.6 });
       const gerer = p.getByRole('option', { name: /Gérer$/ });
-      await gerer.waitFor(); await ancrePeinte(58.1);
-      await clickAt(58.8, gerer, { dur: 0.45 });
-      await ligne(/^Ventes/).getByText('Gérer', { exact: true }).waitFor(); await ancrePeinte(59.1);
+      await gerer.waitFor(); await ancrePeinte(57.4);
+      await clickAt(57.9, gerer, { dur: 0.45 });
+      await ligne(/^Ventes/).getByText('Gérer', { exact: true }).waitFor(); await ancrePeinte(58.2);
       await shot('equipe_gerer');
-      await clickAt(60.0, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.8 });
+      await clickAt(59.8, p.getByRole('button', { name: 'Enregistrer les modifications' }), { dur: 0.8 });
       const oui = p.getByRole('button', { name: 'Oui', exact: true });
-      await oui.waitFor(); await ancrePeinte(60.3);
+      await oui.waitFor(); await ancrePeinte(60.1);
       await shot('confirmer_coll');
-      await clickAt(61.0, oui, { dur: 0.5 });
+      await clickAt(60.8, oui, { dur: 0.5 });
       await p.getByRole('button', { name: 'Enregistrer les modifications' }).waitFor({ state: 'hidden', timeout: 15000 });
-      await ancrePeinte(61.3);
+      await ancrePeinte(61.1);
       await shot('coll_ok');
     },
 
@@ -207,11 +207,11 @@ module.exports = (M) => {
         await place(980, 520);
       });
       await shot('camille_accueil');
-      await hoverAt(63.8, p.getByRole('navigation').getByText('Rapports de direction').first().or(p.getByText('Rapports de direction').first()), { dur: 0.9, ox: 0.5 });
-      await hoverAt(65.0, p.getByText('Équipe Ventes').first(), { dur: 0.6, ox: 0.5 });
-      await clickAt(66.6, p.getByRole('button', { name: /Nouveau/ }).first(), { dur: 1.0 });
-      await p.getByRole('menuitem').first().or(p.getByRole('option').first()).waitFor().catch(() => {});
-      await ancrePeinte(66.9);
+      await hoverAt(63.3, p.getByRole('navigation').getByText('Rapports de direction').first().or(p.getByText('Rapports de direction').first()), { dur: 0.9, ox: 0.5 });
+      await hoverAt(64.2, p.getByText('Équipe Ventes').first(), { dur: 0.6, ox: 0.5 });
+      await clickAt(65.9, p.getByRole('button', { name: /Nouveau/ }).first(), { dur: 0.9 });
+      await p.getByRole('menuitem', { name: /Question/ }).waitFor();   // le menu lui-même (pas un autre menuitem déjà affiché)
+      await ancrePeinte(66.2);
       await shot('menu_nouveau');
       await hoverAt(68.3, null, { xy: { x: 1300, y: 560 }, dur: 0.9 });
       await at(76.0); anchor(76.0);

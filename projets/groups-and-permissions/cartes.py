@@ -37,7 +37,7 @@ VERT, JAUNE, ROUGE = (132, 187, 76), (241, 185, 46), (237, 98, 98)      # icône
 COUL = [(169, 137, 197), (241, 177, 76), (80, 189, 186)]                 # pastilles des personnes
 F = lambda n, s: ImageFont.truetype(os.path.join(POL, n), s)
 TX = json.load(open(os.path.join(HERE, 'cartes_fr.json')))
-T_CAPTURE = 67.6   # menu « + Nouveau » de Camille ouvert (sans « Requête SQL »)
+T_CAPTURE = 67.9   # menu « + Nouveau » de Camille ouvert (sans « Requête SQL »)
 
 
 def calque():
