@@ -1,0 +1,80 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (création : instants du storyboard / script_fr.json) ; \\n = retour à la ligne (≤ 42 car./ligne, 2 lignes max, sauf la réplique 46.4 : 47 et 48 car., ses quatre libellés devant rester dans le même sous-titre pour le contrôle terminologique) ; mêmes textes que script_fr.json (« » conservés pour le contrôle). Non incrustés à l'image (livrés en .srt).",
+ "sous_titres": [
+  [
+   0.4,
+   4.6,
+   "Ouvrez Metabase à votre équipe,\nen décidant qui voit quoi."
+  ],
+  [
+   5.0,
+   8.6,
+   "Les droits vont aux groupes,\npas aux personnes."
+  ],
+  [
+   8.9,
+   13.9,
+   "Deux familles de droits :\nles données, puis les collections."
+  ],
+  [
+   14.1,
+   18.6,
+   "Tous les utilisateurs : le socle.\nLe plus permissif l'emporte."
+  ],
+  [
+   19.0,
+   24.6,
+   "Dans « Groupes » : « Créer un groupe »,\nnommé « Ventes », puis « Ajouter »."
+  ],
+  [
+   24.9,
+   29.6,
+   "Puis « Inviter quelqu’un » : Camille,\nson e-mail, le groupe « Ventes »."
+  ],
+  [
+   29.6,
+   33.4,
+   "« Créer » : elle reçoit une invitation."
+  ],
+  [
+   34.4,
+   39.6,
+   "D'abord, « Créer des requêtes » :\n« Tous les utilisateurs » passe à « Non »."
+  ],
+  [
+   40.0,
+   46.0,
+   "« Ventes » : « Constructeur de requêtes\nuniquement », sans SQL. Puis enregistrez."
+  ],
+  [
+   46.4,
+   52.6,
+   "Sur « Nos analyses », « Tous les utilisateurs »\npasse à « Aucun accès », sous-collections aussi."
+  ],
+  [
+   52.9,
+   57.6,
+   "Ensuite, « Ventes » : « Voir »\nsur « Rapports de direction »,"
+  ],
+  [
+   57.6,
+   61.6,
+   "« Gérer » sur « Équipe Ventes ».\nEnregistrez."
+  ],
+  [
+   62.4,
+   65.8,
+   "Camille voit ses deux collections,\npas Finance."
+  ],
+  [
+   65.8,
+   69.2,
+   "Et sous « Nouveau », pas de requête SQL."
+  ],
+  [
+   69.4,
+   74.6,
+   "Et la sécurité des lignes\net des colonnes ? En Pro et Enterprise."
+  ]
+ ]
+}

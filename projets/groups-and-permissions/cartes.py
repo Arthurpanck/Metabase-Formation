@@ -197,15 +197,16 @@ d.text((PX - PW / 2 + 110 + d.textlength(TX['socle'], font=F('Lato-Black.ttf', 3
 sauver(c, 'sch_socle')
 # carte « cumul » : remplace les deux familles (même emplacement)
 CY0, CY1 = FY[0] - FH / 2, FY[1] + FH / 2
+FW = 660                                   # carte du cumul plus large que les familles (« Tous les utilisateurs : Aucun accès »)
 c = carte(calque(), (FX - FW / 2, CY0, FX + FW / 2, CY1))
 d = ImageDraw.Draw(c)
 d.text((FX - FW / 2 + 44, CY0 + 34), TX['cumul_titre'], font=F('Lato-Black.ttf', 44), fill=MARINE)
 sauver(c, 'sch_cumul')
-fc, fcb = F('Lato-Bold.ttf', 32), F('Lato-Black.ttf', 34)
+fc, fcb = F('Lato-Bold.ttf', 31), F('Lato-Black.ttf', 33)
 for i, l in enumerate(TX['cumul_lignes']):
     c = calque(); d = ImageDraw.Draw(c)
     qui, _, niveau = l.partition(' : ')
-    y = CY0 + 140 + i * 78 + (22 if i == 2 else 0)
+    y = CY0 + 124 + i * 70 + (24 if i == 2 else 0)
     if i == 2:   # résultat
         d.line((FX - FW / 2 + 44, y - 26, FX + FW / 2 - 44, y - 26), fill=(205, 220, 235), width=3)
     x = FX - FW / 2 + 44
