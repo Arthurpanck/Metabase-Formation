@@ -1,0 +1,310 @@
+{
+ "source": "travail/metabot/dl/v.mp4",
+ "duree": 197.79,
+ "phrases": [
+  {
+   "t": 0.0,
+   "fin": 7.56,
+   "texte_en": "Hey everybody, we're super excited to announce Metabot, the friendly face of our new LAM-powered features in Metabase."
+  },
+  {
+   "t": 7.98,
+   "fin": 12.88,
+   "texte_en": "With Metabot, you can ask questions in natural language, generate SQL, and more."
+  },
+  {
+   "t": 13.18,
+   "fin": 14.24,
+   "texte_en": "Let me show you a quick demo."
+  },
+  {
+   "t": 14.96,
+   "fin": 21.8,
+   "texte_en": "Let's come up here to ask Metabot or search, and under Metabot, we'll click on this ask me to do something or ask me a question."
+  },
+  {
+   "t": 22.44,
+   "fin": 28.06,
+   "texte_en": "I'm going to go ahead and paste in a question, and let's pretend we got this question over Slack."
+  },
+  {
+   "t": 28.06,
+   "fin": 34.98,
+   "texte_en": "In Slack, someone said, can you show me the payment methods most frequently used in transactions with a fraud score above 75?"
+  },
+  {
+   "t": 35.72,
+   "fin": 41.82,
+   "texte_en": "Well, I can paste this into Metabot, Metabot will generate a query, and return this nice bar chart for me."
+  },
+  {
+   "t": 42.46,
+   "fin": 50.48,
+   "texte_en": "But maybe I have another question, so I'm going to go ahead and paste this in, and I want to say, can you show me the data as a pie chart?"
+  },
+  {
+   "t": 51.06,
+   "fin": 55.32,
+   "texte_en": "Metabot will think about this, and then return this to me as a pie chart."
+  },
+  {
+   "t": 55.92,
+   "fin": 60.22,
+   "texte_en": "It says up here that Metabot isn't perfect, and we should always double check results."
+  },
+  {
+   "t": 60.8,
+   "fin": 69.32,
+   "texte_en": "So if you want to double check results, you can always go to your editor, and you can see what Metabot did behind the scenes in the Query Builder and the SQL."
+  },
+  {
+   "t": 69.9,
+   "fin": 72.88,
+   "texte_en": "But I'm happy with this, so I'm going to go back to the visualization."
+  },
+  {
+   "t": 74.08,
+   "fin": 79.58,
+   "texte_en": "The last thing that I wanted to point out is we have this little explain this chart Metabot icon."
+  },
+  {
+   "t": 80.0,
+   "fin": 82.06,
+   "texte_en": "You can always click that for an AI summary."
+  },
+  {
+   "t": 82.48,
+   "fin": 83.58,
+   "texte_en": "But let's talk about SQL."
+  },
+  {
+   "t": 84.1,
+   "fin": 88.0,
+   "texte_en": "I'm going to come over here, and I'm going to say new SQL query."
+  },
+  {
+   "t": 89.1,
+   "fin": 93.64,
+   "texte_en": "And not only can Metabot generate SQL for us, but it can help debug it for us."
+  },
+  {
+   "t": 93.98,
+   "fin": 96.7,
+   "texte_en": "So I'm going to paste in a query, and I'm going to hit play."
+  },
+  {
+   "t": 97.78,
+   "fin": 102.84,
+   "texte_en": "You can see here that it's failing, so I'm going to say have Metabot fix it."
+  },
+  {
+   "t": 103.42,
+   "fin": 106.88,
+   "texte_en": "And if I look at this query, I can see it's really simple."
+  },
+  {
+   "t": 107.14,
+   "fin": 109.94,
+   "texte_en": "It's just a select star from table."
+  },
+  {
+   "t": 110.28,
+   "fin": 114.14,
+   "texte_en": "I know that table exists where account type equals checking."
+  },
+  {
+   "t": 114.8,
+   "fin": 119.66,
+   "texte_en": "I know I'm looking for checking, so I'm not sure why this column is an error."
+  },
+  {
+   "t": 120.44,
+   "fin": 122.84,
+   "texte_en": "So we'll see what Metabot has to say."
+  },
+  {
+   "t": 125.46,
+   "fin": 127.82,
+   "texte_en": "Okay, so it tells me what the error is."
+  },
+  {
+   "t": 128.6,
+   "fin": 129.3,
+   "texte_en": "That's right."
+  },
+  {
+   "t": 129.7,
+   "fin": 132.92,
+   "texte_en": "Checking is a string value, so I need to add some ticks."
+  },
+  {
+   "t": 133.54,
+   "fin": 134.58,
+   "texte_en": "Now I can hit play."
+  },
+  {
+   "t": 136.1,
+   "fin": 137.7,
+   "texte_en": "What if we want to ask another question?"
+  },
+  {
+   "t": 137.98,
+   "fin": 139.06,
+   "texte_en": "Well, we can do that."
+  },
+  {
+   "t": 139.06,
+   "fin": 141.86,
+   "texte_en": "So I'm going to go ahead and paste in my next question."
+  },
+  {
+   "t": 142.48,
+   "fin": 145.98,
+   "texte_en": "And that would be, how do I create SQL variables in Metabase?"
+  },
+  {
+   "t": 146.52,
+   "fin": 147.88,
+   "texte_en": "I know I've done it before."
+  },
+  {
+   "t": 148.36,
+   "fin": 150.0,
+   "texte_en": "I don't remember how to do it."
+  },
+  {
+   "t": 150.34,
+   "fin": 152.24,
+   "texte_en": "And this is where Metabot is really cool."
+  },
+  {
+   "t": 152.76,
+   "fin": 158.66,
+   "texte_en": "Metabot has the power of docs built in, so it can look at those docs and provide answers."
+  },
+  {
+   "t": 158.94,
+   "fin": 160.94,
+   "texte_en": "So we'll see what Metabot says."
+  },
+  {
+   "t": 163.7,
+   "fin": 169.64,
+   "texte_en": "So Metabot just gave us a nice explanation of how to use SQL variables."
+  },
+  {
+   "t": 171.04,
+   "fin": 180.1,
+   "texte_en": "And the last thing that I wanted to mention is if you ever want to know what Metabot can do, you can always just ask, tell me what you can do."
+  },
+  {
+   "t": 180.28,
+   "fin": 181.64,
+   "texte_en": "And it will be happy to answer."
+  },
+  {
+   "t": 182.56,
+   "fin": 185.94,
+   "texte_en": "We are super excited for you to try this out and get your hands on Metabot."
+  },
+  {
+   "t": 186.36,
+   "fin": 187.0,
+   "texte_en": "Thanks for watching."
+  },
+  {
+   "t": 196.36,
+   "fin": 197.76,
+   "texte_en": "We'll see you next time."
+  }
+ ],
+ "zooms": [],
+ "centres_fenetre": [],
+ "fondus": [],
+ "fenetre_ref": [
+  0,
+  0,
+  1920,
+  948
+ ],
+ "changements_ecran": [
+  0.4,
+  1.0,
+  1.6,
+  2.2,
+  3.0,
+  4.0,
+  4.8,
+  5.4,
+  7.2,
+  8.0,
+  8.8,
+  9.6,
+  10.6,
+  11.4,
+  12.4,
+  13.2,
+  14.0,
+  15.2,
+  15.8,
+  16.6,
+  17.4,
+  18.6,
+  21.0,
+  21.6,
+  22.8,
+  23.6,
+  24.4,
+  25.0,
+  28.4,
+  29.0,
+  34.8,
+  35.4,
+  36.2,
+  46.4,
+  50.2,
+  51.0,
+  52.0,
+  56.8,
+  57.4,
+  62.0,
+  62.6,
+  71.8,
+  76.8,
+  82.2,
+  85.0,
+  87.4,
+  93.6,
+  97.8,
+  98.4,
+  103.2,
+  117.6,
+  118.2,
+  122.8,
+  128.6,
+  129.4,
+  130.6,
+  133.0,
+  134.0,
+  136.8,
+  137.6,
+  141.8,
+  147.0,
+  161.6,
+  167.6,
+  168.4,
+  175.8,
+  176.6,
+  180.4,
+  181.2,
+  182.2,
+  182.8,
+  183.6,
+  184.8,
+  186.2,
+  187.0,
+  187.8
+ ],
+ "actions": [],
+ "_doc": "actions[] = {t, type: clic|survol|saisie|glisser|attente, cible: description de l'élément, ecran: écran courant, phrase: indice de la phrase dite} à compléter par l'agent en lisant les planches (outils/analyse/planches.sh) ; t = instant où le curseur ARRIVE sur la cible dans l'original ; pas de validation humaine : la vidéo d'origine fait foi."
+}
