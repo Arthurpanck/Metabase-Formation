@@ -47,15 +47,6 @@
     1.6
    ],
    [
-    113.5,
-    114.25,
-    115.55,
-    116.4,
-    "auto",
-    null,
-    1.7
-   ],
-   [
     136.65,
     137.4,
     140.4,
@@ -69,8 +60,8 @@
     171.0,
     177.4,
     178.25,
-    "auto",
-    null,
+    990,
+    235,
     1.6
    ]
   ],
@@ -1005,13 +996,6 @@
    {
     "image": "cartes/etape_2.png",
     "debut": 94.25,
-    "fin": 113.25,
-    "fondu": 0.25,
-    "fondu_entree": 0.25
-   },
-   {
-    "image": "cartes/etape_2.png",
-    "debut": 116.65,
     "fin": 136.4,
     "fondu": 0.25,
     "fondu_entree": 0.25
@@ -1118,7 +1102,7 @@
   ],
   "_format": "original = Chrome plein cadre (barre d'onglets et d'adresse non reproduites) ; page FR 1600×900 CSS en plein cadre 1920×1080",
   "_cartes": "cartes.py (textes : cartes_fr.json) : motion design 0-34,4 s de l'original refait en FR et transposé au saut du chiffre d'affaires de janvier 2027 (anneau + « Que s'est-il passé ? » sur la vidéo en direct ; fond = tableau.png flouté et voilé ; branches -> 4 cartes à mini-graphiques avec focus ; maquette « Chat IA » centrée à la place de la face cam plein cadre, flashs bleus 16,1-16,5 et 24,45-24,9 ; « Mode Recherche » : 4 cartes qui tombent, s'alignent, barres de progression et ✓ ; fondu vers la vidéo 33,6-34,3) ; pastille d'étape en haut au centre (etape_0..3, une entrée par étape, 34,75-169,9 : à découper autour des zooms) ; carte de fin de l'original (181,25-187,13 : voile qui s'étend, fond #E2EBF9, capture FR des résultats, Metabot qui sort, bulle « fin_titre », disque au logo, « fin_manuscrit » écrit de gauche à droite, sans « Subscribe »). Animations = suites de PNG courts (fondu 0). « debut » = fin du fondu d'entrée. Pas de face cam.",
-  "_zooms": "zooms de l'original (storyboard, mesurés par ORB) ; centre « auto » = curseur (champ de la consigne, chip de la chronologie, graphique, point de janvier 2027, texte du résumé)"
+  "_zooms": "zooms de l'original (storyboard, mesurés par ORB) ; centre « auto » = curseur (champ de la consigne, chip de la chronologie, graphique, point de janvier 2027, texte du résumé) ; zoom 5 centré sur la ligne de texte du résumé (990, 235) px CSS ; zoom 3 de l'original (113,5-116,4, barre « Tokyo ») retiré : le premier graphique de la Recherche varie d'une prise à l'autre (QA)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

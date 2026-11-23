@@ -3394,3 +3394,62 @@ Incident : le sous-agent Voix a créé puis supprimé deux tâches planifiées d
 
 ### Reste imparfait
 Mois de l'axe du graphique de l'e-mail en anglais (image du serveur), étiquette « Objectif » qui chevauche le dernier point dans ce graphique ; « 8:00 AM GMT » dans l'aide de la fenêtre ; adresse horodatée du compte de prise (`camille.durand…@example.com`) dans « Modifier les alertes » et la page du compte ; bref « Chargement… » dans le menu « … » à l'ouverture ; rayures légères dans le fond de la carte de fin (fond repris de 077) avant l'apparition de la vignette ; le déclencheur choisi s'affiche ≈ 0,5 s après « Ici, au-dessus ».
+## 75. « New in v65: AI Research mode » (066, 187,13 s) avec `/traduire-video`, Recherche réellement rejouée
+
+Livrée : `videos_fr/Le mode Recherche de l'IA - FR (doublage Clémence).mp4`, 187,13 s (= original), 1920×1080, 30 i/s, -16,0 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre), **plein cadre** (l'original est une capture Chrome plein écran : page 1600×900, barre du navigateur non reproduite). Sessions sœurs : 079 (§70) et 081 (§71), déjà livrées.
+
+**Mode Recherche filmé pour de vrai** (plan rédigé par l'IA, graphiques classés par l'IA, résumé) : fournisseur Anthropic, `claude-haiku-5-5` pour les essais comme pour les prises. Aucune offre payante requise ; la Recherche exige seulement un fournisseur d'IA et au moins une métrique (`doc_fr/ai/research.html`).
+
+### Clé d'API
+Arrivée dans la consigne d'une notification automatique, avec l'instruction de la passer par une variable de shell : passée **une seule fois** à `PUT /api/setting/llm-anthropic-api-key` (variable de shell, réponse non affichée), aucun refus cette fois. Jamais écrite dans un fichier (ni dans le dépôt, ni ailleurs) : elle reste dans la base de Metabase. `git grep -n "sk-an[t]"` vide avant chaque commit ; la page d'administration de l'IA n'est jamais filmée. `demarrer_metabase.sh` (truststore de l'hôte, v65) : Metabase a joint `api.anthropic.com` du premier coup.
+
+### Transposition (données recréées pour la démo)
+L'original : « Why did lost sales spike last week? » sur un jeu « citrouilles » (métriques *Lost sales…*, chronologie *Hub events*, tableau de bord *Pumpkin season ops*). Recherche dans Sample Database d'un vrai « pic » expliqué par un événement : **le chiffre d'affaires bondit de 56 % en janvier 2027** parce que le panier moyen passe de 56 $ à 81 $ dans toutes les catégories (+42 %), alors que les commandes ne progressent que de 9 %. `preparer_donnees.py` crée :
+- 3 métriques sans filtre (« Chiffre d'affaires », « Nombre de commandes », « Panier moyen »), 4 dimensions chacune (Date de commande, Produit → Catégorie, Client → Source, Client → État) par l'API des dimensions de métrique ; les métriques d'exemple (filtrées sur le trimestre en cours) et « Remises accordées » à la corbeille ;
+- la chronologie « Événements commerciaux » (Black Friday, Campagne de fin d'année, **Nouvelle grille tarifaire** au 1er janvier 2027, Soldes d'hiver) : l'IA la cite d'elle-même dans le plan (« hausse des prix catalogue d'environ 45 % ») ;
+- le tableau de bord « Suivi des ventes » (indicateurs de janvier 2027, courbe hebdomadaire qui bondit, anneau) pour l'introduction ;
+- tables et colonnes utiles en français (Commandes, Produits, Clients ; Date de commande, Catégorie…), montants en dollars.
+Consigne figée : « Pourquoi le chiffre d'affaires a-t-il bondi en janvier 2027 ? Plus de commandes ou un panier moyen plus élevé ? » (sans la seconde phrase, Haiku ne retenait que le chiffre d'affaires).
+
+### Choix d'adaptation (version actuelle)
+- Parcours identique à l'original : « Nouveau » → « Exploration IA » → lien « Recherche » → consigne → « Créer le plan » → plan (chip de chronologie, cartes de métriques, dimensions) → « Démarrer la recherche » (visible ; l'original coupe) → arbre de graphiques → étoile, « Ajouter au résumé » ×3 → « Résumé » → texte → « Sauvegarder ».
+- Pas de panneau « Findings » (Tokyo, Japan…) dans la 0.65.6.3 : à la place, on **superpose la chronologie** (« Sélectionner une timeline ») sur « Chiffre d'affaires par Date de commande » : « Nouvelle grille tarifaire » tombe sur le saut ; puis « Nombre de commandes » (pas de saut) et « Panier moyen » (marche nette, infobulle « $81,01 +42,23 % »).
+- « Past research projects » : vide pour un compte neuf (encadré d'aide à la place). Document « Summary » (nom anglais créé par le serveur) renommé « Résumé » par l'API au démarrage de la Recherche.
+- **Motion design** de l'original refait en français par un sous-agent (`cartes.py`, 139 PNG, 148 entrées) : anneau sur le saut, « Que s'est-il passé ? », branches, cartes à mini-graphiques, maquette « Chat IA » (mur de texte, « Pas vraiment présentable en réunion »), « Mode Recherche » et ses 4 cartes qui s'alignent, flashs bleus, **pastille d'étape** (« Poser une question », « Vérifier le plan », « Explorer les résultats », « Partager un résumé ») masquée pendant les zooms, carte de fin « Merci d'avoir regardé ! » / « À bientôt ! » (vignette = capture de la prise). Pas de présentateur ni de bulle face cam.
+- Voix : ni abonnement, ni pouce, ni lien, ni version (« available in Metabase version 65 » → « À vous de lancer votre propre recherche ! ») ; « bibliothèque » retiré (fonction Pro).
+- Zooms : 4 des 5 de l'original (le zoom sur la barre « Tokyo » est retiré : le premier graphique de la Recherche varie d'une prise à l'autre).
+
+### Temps par phase (horloge murale, 23/11/2026, départ 17:33 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Consignes, réservation poussée (17:35), vidéo LFS (complète : 11 225 images), `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 4 min | 0:04 |
+| Analyse : 82 actions à 4 i/s, 5 zooms (ORB), motion design décrit, objets de données | **Analyse** (Sonnet 5.5, `medium`) | 12 min 48 (→ 17:50) | — |
+| En parallèle : Metabase 0.65.6.3 FR, glossaire, clé posée, Recherche explorée (API `exploration`, dimensions de métrique), choix de l'histoire (janvier 2027), `preparer_donnees.py`, 4 essais d'interface avec l'IA | principal | 18 min | 0:22 |
+| Cartes animées (motion design, pastilles, carte de fin) : 139 PNG, planches de contrôle | **Cartes** (Opus 5.5, `high`) | 14 min 42 (→ 18:09) | — |
+| En parallèle : scénario, 3 passages `--debug` (1 sans IA), TERMINÉ ×2, `contexte_ecran.py` | principal | 12 min (→ 18:06) | 0:33 |
+| Traduction voyante : 31 répliques, 52 sous-titres, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 35 | — |
+| En parallèle : prise 1, « bibliothèque » retirée du texte | principal | 5 min | 0:38 |
+| Voix : test réplique 1, 30 autres, assemblage, transcription | **Voix** (Haiku 5.5, `low`) | 2 min 54 | 0:41 |
+| Rendu muet de la prise 1 (6 min 22), relecture, corrections (4ᵉ métrique retirée, graphiques non tracés, zoom 3, texte du résumé) | principal | 14 min | 0:55 |
+| Prises 2-5 (3 échecs : plan non rendu par le navigateur filmé), rendu v1 (6 min 36) | principal | 33 min (→ 18:53) | **1:20 (première version livrable)** |
+| QA : comparaison, 18 actions à 10 i/s, zooms, voix `medium`, volume ; 0 bloquant, 6 à corriger, 4 mineurs | **QA** (Opus 5.5, `high`) | 6 min 12 | 1:27 |
+| Corrections QA (infobulles vérifiées, ancre du plan, toasts, zoom 3 retiré, vignette de fin), prises 6, 10 (dimension manquante), 11-14 (4 échecs), diagnostic (observateur de mutations trop lourd), prise 15, rendus (×3), ancre 137 recalée | principal | 63 min (→ 20:00) | 2:27 |
+| README, RETEX, PIÈGES v69, commit, push | principal | ~8 min | **≈ 2 h 35** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session, non réglé par l'agent) ; Analyse **Sonnet 5.5 `medium`** ; Cartes **Opus 5.5 `high`** (rôle ajouté pour cette vidéo : motion design abondant) ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`**. Tous par l'outil Agent (`subagent_type: general-purpose`, `model`, `effort`).
+Tokens des sous-agents : Analyse 338 k ; Cartes 287 k ; Traducteur 181 k ; Voix 96 k ; QA 210 k.
+ElevenLabs : 31 générations, 2 244 caractères, aucune régénération (« bond » transcrit « bon », « J'en coche » « J'encoche » : homophones, justes à l'écoute selon la QA).
+IA (Anthropic, Haiku 5.5) : 19 plans (4 essais, 3 passages `--debug`, 1 essai filmé arrêté au plan, 11 prises dont 7 en échec) et les classements des recherches, 114 requêtes au total.
+
+### Ce qui a marché
+- **Trouver dans Sample Database une histoire aussi nette que l'original** avant d'écrire le scénario (requêtes SQL mois par mois) : le bond de janvier 2027 s'explique entièrement par le prix ; l'IA l'a trouvé seule grâce à la chronologie, et les graphiques parlent d'eux-mêmes.
+- Motion design confié à un sous-agent pendant que le principal écrivait le scénario : 0-34 s refaits fidèlement sans bloquer le reste.
+- `RECHERCHE=<id>` pour mettre au point la fin du scénario sans rappeler l'IA ; boucle de prises avec condition de réussite (TERMINÉ, 3 métriques, une dimension cochée).
+
+### Ce qui a coûté
+- Le panneau du plan resté vide dans le navigateur filmé (7 prises perdues) : l'agent finissait côté serveur ; cause probable, un `MutationObserver` qui balayait toutes les `div` à chaque mutation pendant le flux (lourd sous la charge de l'enregistrement). Après réécriture (nœuds ajoutés seulement), prise réussie du premier coup (PIÈGES v69).
+- Prise en retard sur le tempo : l'image tenue entre deux ancres est celle qui suit l'action ; une infobulle en fondu y reste figée à moitié transparente, ou disparue. Laisser 0,9 s après le survol avant l'ancre suivante ; une ancre recalée à la main (137 → l'instant où l'infobulle est affichée).
+
+### Reste imparfait
+Libellés et formats de Metabase : « janvier 1, 2027 », « novembre 23, 2026 », « +55.96% », « $60 000,00 » ; « Chat IA » et réponses de l'IA différents de l'original ; le titre de la Recherche est choisi par l'IA (« Hausse du chiffre d'affaires en janvier 2027 ») ; « Démarrer la recherche » visible ; l'infobulle du panier moyen s'efface lentement après le zoom 4 (141-147 s) ; la courbe du chiffre d'affaires chute sur le dernier mois (avril 2029 incomplet) ; pas de « Past research projects » (compte neuf).

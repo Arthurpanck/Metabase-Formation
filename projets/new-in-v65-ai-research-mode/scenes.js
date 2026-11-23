@@ -37,13 +37,14 @@ module.exports = (M) => {
     const fix = (r) => { if (!r) return; const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n;
       while ((n = w.nextNode())) { const k = n.data.trim(); if (T[k] && !n.parentElement?.closest('[contenteditable=true]')) n.data = n.data.replace(k, T[k]); } };
     fix(document.body);
-    // « Modifié il y a … par vous » sous le titre du tableau de bord (absent de l'original)
-    const rev = () => document.querySelectorAll('div,span,button').forEach(e => {
-      if (e.children.length < 3 && /^Modifié il y a/.test((e.textContent || '').trim())) e.style.visibility = 'hidden'; });
-    rev();
+    // « Modifié il y a … par vous » sous le titre du tableau de bord (absent de l'original) : nœuds texte des seuls nœuds
+    // ajoutés (un balayage de toutes les div à chaque mutation bloquait le rendu du flux de l'agent pendant les prises)
+    const rev = (r) => { if (!r) return; const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n;
+      while ((n = w.nextNode())) if (/^Modifié il y a/.test(n.data.trim()) && n.parentElement) n.parentElement.style.visibility = 'hidden'; };
+    rev(document.body);
     new MutationObserver(ms => { for (const m of ms) {
-      if (m.type === 'characterData') { fix(m.target.parentNode); continue; }
-      for (const a of m.addedNodes) fix(a.nodeType === 3 ? a.parentNode : a); } rev(); })
+      if (m.type === 'characterData') { if (T[m.target.data.trim()]) fix(m.target.parentNode); continue; }
+      for (const a of m.addedNodes) { const r = a.nodeType === 3 ? a.parentNode : a; fix(r); rev(r); } } })
       .observe(document.body, { subtree: true, childList: true, characterData: true });
   });
 
@@ -105,6 +106,40 @@ module.exports = (M) => {
     }, rang);
   }
 
+  /** graphique en courbe tracé (points présents), puis une image de marge pour la capture */
+  async function attendreCourbe(titre) {
+    const t = Date.now(); let avant = null;
+    while (Date.now() - t < 20000) {
+      const okTitre = !titre || await P().locator('main').getByText(titre, { exact: true }).filter({ visible: true }).count() > 0;
+      const p = okTitre ? await pointJanvier(0) : null;
+      if (p && avant && Math.abs(p.x - avant.x) < 1 && Math.abs(p.y - avant.y) < 1) break;   // tracé stable (QA : axe Y qui change)
+      avant = p; await sleep(200);
+    }
+    await peint(); await sleep(350);
+  }
+  /** survole le point de janvier 2027 à l'instant t et vérifie l'infobulle (sinon le point suivant) */
+  async function survolJanvier(t, dur) {
+    let p = await pointJanvier(0);
+    if (!p) return;
+    await hoverAt(t, null, { xy: p, dur });
+    await sleep(250);
+    const ok = await P().getByText('janvier 2027', { exact: true }).filter({ visible: true }).count();
+    if (!ok) { const q = await pointJanvier(1); if (q) await moveTo(q.x, q.y, 0.2); log('infobulle : point suivant'); }
+    // prise en retard sur le tempo : l'image tenue jusqu'à l'ancre suivante est celle qui suit le survol -> laisser
+    // l'infobulle finir son fondu (sinon elle reste figée à moitié transparente)
+    await sleep(900); anchor(t + 0.6);
+  }
+  /** un seul toast « Ajouté au résumé » à la fois (QA : toasts empilés) */
+  const masquerToasts = () => P().evaluate(() => document.querySelectorAll('[aria-label="undo-list"] [role=status]')
+    .forEach(e => { e.style.display = 'none'; }));
+  /** zone de tracé du graphique affiché (sous son titre « … par … ») */
+  async function zoneGraphique(fx = 0.5, fy = 0.5) {
+    const h = P().locator('main').getByText(/ par /).filter({ visible: true }).last();
+    const b = await h.boundingBox();
+    const W = 1600 - b.x - 40, Hh = 560;
+    return { x: b.x + W * fx, y: b.y + 60 + Hh * fy };
+  }
+
   return {
     async depart() {
       const page = P();
@@ -124,7 +159,7 @@ module.exports = (M) => {
       const ia = page.getByRole('menuitem', { name: /Exploration IA/ });
       await hoverAt(35.5, ia, { dur: 0.4 });
       await clickAt(36.1, ia, { dur: 0.3 });
-      await page.getByText('Qu’aimeriez-vous apprendre').first().waitFor({ timeout: 15000 }).catch(() => {});
+      await page.getByRole('link', { name: /Recherche/ }).first().waitFor({ timeout: 15000 });   // titre d'accueil aléatoire
       await traduire(); await peint(); anchor(36.25); await shot('exploration');
       const rech = page.getByRole('link', { name: /Recherche/ }).first();
       await hoverAt(36.9, rech, { dur: 0.5 });
@@ -139,26 +174,40 @@ module.exports = (M) => {
       const champ = page.getByRole('textbox').first();
       await hoverAt(39.5, champ, { dur: 0.8, oy: 0.4 });
       await clickAt(40.4, champ, { dur: 0.3, oy: 0.4 });
-      await at(40.9); anchor(40.9); await page.keyboard.insertText(CONSIGNE); await peint(); anchor(41.0);
+      await at(40.9); anchor(40.9); await page.keyboard.insertText(CONSIGNE); await peint(); await sleep(400); anchor(41.0);
       await shot('consigne');
       const creer = page.getByRole('button', { name: 'Créer le plan' });
       await hoverAt(44.25, creer, { dur: 0.9 });
       if (process.env.SANS_IA) { log('SANS_IA : arrêt avant « Créer le plan »'); await at(45); return; }
+      page.on('requestfailed', r => log('requête échouée : ' + r.method() + ' ' + r.url().slice(0, 90) + ' ' + (r.failure() || {}).errorText));
+      page.on('response', r => { if (/\/api\/(metabot|exploration|agent)/.test(r.url())) log('réponse ' + r.status() + ' ' + r.url().slice(0, 90)); });
       await clickAt(44.45, creer, { dur: 0.15 });
       await page.waitForURL(/research\/plan/, { timeout: 20000 });
       await page.getByText('Plan de recherche').first().waitFor({ timeout: 20000 });
       await traduire(); await peint(); anchor(45.0); await shot('plan_attente');
       await moveTo(900, 560, 1.2);   // le curseur quitte le bouton pendant la réflexion
       // plan prêt : au moins une carte de métrique (bouton « Développer ») et le texte de l'IA terminé, stables 1,5 s
-      const t = Date.now(); let n0 = -1, stable = 0;
-      while (Date.now() - t < 150000) {
+      // (fin de la réponse de l'IA : boutons de retour sous le message, ou « S'en est brièvement occupé / A travaillé… »)
+      // Le panneau du plan reste parfois vide alors que le plan existe côté serveur (prise 2) : rechargement de la page
+      // après 8 s de réponse terminée sans carte de métrique (hors des ancres : l'attente est absorbée au montage)
+      const t = Date.now(); let n0 = -1, stable = 0, tFini = null, recharge = 0, ancre58 = false;
+      const finie = async () => (await page.getByText(/brièvement|A travaillé|A réfléchi/).count()) > 0 ||
+        (await page.getByRole('button', { name: /thumbs_up|copy icon/ }).count()) > 0;
+      while (Date.now() - t < 180000) {
         const n = await page.getByRole('button', { name: 'Développer' }).count();
-        const fini = await page.getByText(/S.en est brièvement occupé|A travaillé|A réfléchi/).count();
-        if (n > 0 && fini > 0 && n === n0) { if (++stable >= 6) break; } else stable = 0;
+        const fini = await finie();
+        if (fini && tFini === null) tFini = Date.now();
+        if (n > 0 && !ancre58) { await peint(); anchor(58.0); ancre58 = true; }   // QA : ancre à l'apparition du plan
+        if (n > 0 && fini && n === n0) { if (++stable >= 6) break; } else stable = 0;
+        if (n === 0 && tFini && Date.now() - tFini > 8000 && recharge < 2) {
+          log('plan vide après la réponse : rechargement'); recharge++; tFini = null;
+          await page.reload(); await page.getByText('Plan de recherche').first().waitFor({ timeout: 20000 }); await traduire();
+        }
         n0 = n; await sleep(250);
       }
       if (n0 <= 0) throw new Error('plan de recherche vide');
-      await traduire(); await peint(); anchor(58.0); await shot('plan');
+      if (process.env.ARRET_PLAN) { await shot('plan_arret'); throw new Error('ARRET_PLAN'); }
+      await traduire(); await peint(); await shot('plan');
       log('métriques du plan : ' + n0);
     },
 
@@ -211,7 +260,12 @@ module.exports = (M) => {
     async resultats() {
       const page = P();
       if (process.env.SANS_IA && !rechercheId) return;
-      if (process.env.RECHERCHE) { await page.goto(M.cfg.base + '/question/research/' + rechercheId); await traduire(); }
+      if (process.env.RECHERCHE) {   // mise au point : la Recherche réutilisée s'ouvre sur le Résumé, arbre replié
+        await page.goto(M.cfg.base + '/question/research/' + rechercheId); await traduire();
+        await arbre().getByText('Analyse initiale').click(); await sleep(500);
+        await arbre().getByText("Chiffre d'affaires", { exact: true }).click(); await sleep(500);
+        await arbre().getByRole('treeitem').filter({ visible: true }).nth(1).click(); await sleep(1500);
+      }
       // résultats prêts : tous les éléments de l'arbre « Prêt » et l'ordre stable 3 s (classement par l'IA)
       await page.getByRole('treeitem').nth(2).waitFor({ timeout: 120000 });
       const t = Date.now(); let avant = '', stable = 0;
@@ -227,38 +281,35 @@ module.exports = (M) => {
       anchor(94.0); await shot('resultats');
       await moveTo(1130, 260, 0.6);
       // 101,75 : sur le graphique ; 107,9 : l'arbre ; 112 : retour sur le graphique (zoom 3)
-      await hoverAt(101.75, graph, { dur: 0.8 });
+      await hoverAt(101.75, null, { xy: await zoneGraphique(0.5, 0.45), dur: 0.8 });
       await hoverAt(107.9, groupe('Chiffre d\'affaires'), { dur: 0.9 });
-      await hoverAt(112.0, graph, { dur: 0.9, ox: 0.45, oy: 0.55 });
+      await hoverAt(112.0, null, { xy: await zoneGraphique(0.42, 0.5), dur: 0.9 });
       // 115,9 : « Date de commande » du chiffre d'affaires -> le saut de janvier 2027
       const caDate = await element('Chiffre d\'affaires');
       await clickAt(115.9, caDate, { dur: 0.5 });
-      await sleep(1200); await peint(); anchor(116.0); await shot('ca_date');
-      let p = await pointJanvier(0);
-      if (p) await hoverAt(118.5, null, { xy: p, dur: 0.8 }); await shot('ca_janvier');
+      await attendreCourbe("Chiffre d'affaires par Date de commande"); anchor(116.0); await shot('ca_date');
+      await survolJanvier(117.6, 0.6); await shot('ca_janvier');
       // 120,6 : superposer la chronologie « Événements commerciaux » ; 124,5 : survol des événements de janvier
       const tl = page.getByRole('button', { name: 'Sélectionner une timeline' });
       await clickAt(120.6, tl, { dur: 0.6 });
       const ev = page.getByText('Événements commerciaux', { exact: true }).last();
       await clickAt(121.6, ev, { dur: 0.4 });
       await sleep(800); await peint(); await shot('chronologie');
-      await moveTo(1150, 300, 0.5);
       const marque = page.getByRole('button').filter({ hasText: /^\d$/ }).first();
-      if (await marque.isVisible().catch(() => false)) { await hoverAt(124.5, marque, { dur: 0.8 }); await shot('evenements'); }
+      if (await marque.isVisible().catch(() => false)) { await hoverAt(123.3, marque, { dur: 0.7 }); await sleep(900); anchor(123.9); await shot('evenements'); }
+      await at(126.1);
       // 126,8 : nombre de commandes par date (presque plat) ; 129,5 : janvier 2027
       const cmd = await element('Nombre de commandes');
       await clickAt(126.8, cmd, { dur: 0.6 });
-      await sleep(1200); await peint(); anchor(127.0); await shot('commandes_date');
-      p = await pointJanvier(0);
-      if (p) await hoverAt(129.5, null, { xy: p, dur: 0.8 });
+      await attendreCourbe('Nombre de commandes par Date de commande'); anchor(127.0); await shot('commandes_date');
+      await survolJanvier(129.5, 0.8);
       // 130,75-134,3 : panier moyen par date -> la marche de janvier 2027 ; 136,4 : infobulle (zoom 4)
       await hoverAt(130.75, groupe('Panier moyen'), { dur: 0.7 });
       const pan = await element('Panier moyen');
       await hoverAt(132.0, pan, { dur: 0.6 });
       await clickAt(134.3, pan, { dur: 0.3 });
-      await sleep(1200); await peint(); anchor(134.5); await shot('panier_date');
-      p = await pointJanvier(0);
-      if (p) await hoverAt(136.4, null, { xy: p, dur: 0.9 }); await shot('panier_janvier');
+      await attendreCourbe('Panier moyen par Date de commande'); anchor(134.5); await shot('panier_date');
+      await survolJanvier(136.4, 0.9); await shot('panier_janvier');
     },
 
     async resume() {
@@ -268,7 +319,7 @@ module.exports = (M) => {
       const etoile = page.getByRole('button', { name: 'Étoile' });
       // 147,6 : chiffre d'affaires par date ; 150,6 étoile ; 152,1 ajout au résumé
       await clickAt(147.6, await element('Chiffre d\'affaires'), { dur: 0.7 });
-      await sleep(900); await peint(); anchor(147.75);
+      await attendreCourbe("Chiffre d'affaires par Date de commande"); anchor(147.75);
       await hoverAt(148.75, etoile, { dur: 0.8 });
       await clickAt(150.6, etoile, { dur: 0.2 });
       await hoverAt(151.25, ajout(), { dur: 0.4 });
@@ -276,14 +327,14 @@ module.exports = (M) => {
       await sleep(500); await traduire(); await shot('ajout_1');
       // 153,1 : nombre de commandes par date ; 156,3 : ajout
       await clickAt(153.1, await element('Nombre de commandes'), { dur: 0.6 });
-      await sleep(900); await peint(); anchor(153.25);
+      await attendreCourbe('Nombre de commandes par Date de commande'); anchor(153.25);
       await hoverAt(155.25, ajout(), { dur: 0.8 });
-      await clickAt(156.3, ajout(), { dur: 0.2 });
+      await masquerToasts(); await clickAt(156.3, ajout(), { dur: 0.2 });
       // 158,3 : panier moyen par date ; 163,4 : ajout
       await clickAt(158.3, await element('Panier moyen'), { dur: 0.7 });
-      await sleep(900); await peint(); anchor(158.5);
+      await attendreCourbe('Panier moyen par Date de commande'); anchor(158.5);
       await hoverAt(163.0, ajout(), { dur: 0.8 });
-      await clickAt(163.4, ajout(), { dur: 0.2 });
+      await masquerToasts(); await clickAt(163.4, ajout(), { dur: 0.2 });
       await sleep(400); await shot('ajout_3');
       // 164,9 : « Résumé » ; 166 : les 3 graphiques ; 166,5-169 : défilement
       const res = arbre().getByRole('treeitem').first();
@@ -297,7 +348,8 @@ module.exports = (M) => {
       const titre = page.getByText('Résumé', { exact: true }).last();
       const bt = await titre.boundingBox();
       await clickAt(169.25, null, { xy: { x: bt.x + 20, y: bt.y + bt.height + 34 }, dur: 0.6 });
-      await at(169.9); anchor(169.9); await page.keyboard.insertText(RESUME); await peint(); anchor(170.0);
+      await at(169.9); anchor(169.9); await page.keyboard.insertText(RESUME); await peint();
+      await moveTo(1300, 420, 0.4); await sleep(500); anchor(170.0);   // curseur hors du texte avant le zoom 5
       await shot('texte');
       const save = page.getByRole('button', { name: 'Sauvegarder' }).first();
       await hoverAt(177.2, save, { dur: 0.8 });
