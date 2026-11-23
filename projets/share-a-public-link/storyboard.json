@@ -1,0 +1,268 @@
+{
+ "_doc": "Création originale (aucune vidéo d'origine) : ce storyboard est la RÉFÉRENCE DE TEMPO. t / fin = créneau de chaque réplique (s) ; actions = instants cibles de scenes.js (clickAt/hoverAt arrivent sur la cible à t). texte_en = ce que montre la phrase, avec les libellés ANGLAIS officiels de l'interface (sert au contrôle glossaire.py, comme une voix d'origine) ; intention_fr = ce que la voix doit faire passer (le texte final est écrit en voyant l'écran FR). Sources : docs/embedding/public-links, learn/.../guide-to-sharing-data, docs/dashboards/introduction (doc_fr/). Après génération de la voix, les actions ont été recalées sur les mots prononcés (Whisper medium, horodatage par mot) : c'est la voix qui donne le tempo d'une création.",
+ "source": null,
+ "duree": 66.5,
+ "plans": [
+  {
+   "debut": 0,
+   "fin": 6.2,
+   "plan": "carte de titre animée : titre puis schéma tableau de bord -> lien public -> client sans compte ; fenêtre en fondu 5,6-6,2"
+  },
+  {
+   "debut": 6.2,
+   "fin": 14.4,
+   "plan": "accueil -> Admin > Paramètres > Partage public, interrupteur"
+  },
+  {
+   "debut": 14.4,
+   "fin": 27.4,
+   "plan": "coupe : tableau de bord « Aperçu e-commerce », partage, « Créer un lien public », « Copier »"
+  },
+  {
+   "debut": 27.4,
+   "fin": 52.0,
+   "plan": "coupe : lien public sans session (badge « navigation privée »), filtre Gizmo, clic sans exploration ; carte « points de vigilance » 45,4-51,7"
+  },
+  {
+   "debut": 52.0,
+   "fin": 66.5,
+   "plan": "coupe : Admin > Partage public, révocation ; carte de fin 60,1-66,5"
+  }
+ ],
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 5.5,
+   "texte_en": "Need to show a dashboard to a client or a partner who has no Metabase account? Use a public link.",
+   "intention_fr": "Le besoin : montrer un tableau de bord à un client ou un partenaire, sans lui créer de compte. La solution : un lien public.",
+   "actions": [],
+   "texte_fr": "Montrer un tableau de bord à un client sans compte ? Le lien public !"
+  },
+  {
+   "t": 6.4,
+   "fin": 14.2,
+   "texte_en": "First, an admin turns on public sharing: Admin, Public sharing, Enable Public Sharing.",
+   "intention_fr": "D'abord, un administrateur active le partage public (menu Admin, Partage public, interrupteur).",
+   "actions": [
+    [
+     7.4,
+     "clic",
+     "menu Paramètres"
+    ],
+    [
+     8.5,
+     "clic",
+     "Admin (« Admin » dit à 8,6)"
+    ],
+    [
+     10.0,
+     "clic",
+     "Partage public (dit à 10,0)"
+    ],
+    [
+     12.3,
+     "clic",
+     "interrupteur -> Activé (« Activé » dit à 12,9)"
+    ]
+   ],
+   "texte_fr": "D'abord, un administrateur ouvre « Admin », puis « Partage public », et passe l'interrupteur sur « Activé »."
+  },
+  {
+   "t": 14.6,
+   "fin": 21.0,
+   "texte_en": "On the dashboard, click the sharing button, then Create a public link.",
+   "intention_fr": "Sur le tableau de bord : bouton de partage, puis « Créer un lien public ».",
+   "actions": [
+    [
+     16.5,
+     "clic",
+     "bouton de partage (dit à 16,2)"
+    ],
+    [
+     18.3,
+     "clic",
+     "Créer un lien public (dit à 17,9)"
+    ]
+   ],
+   "texte_fr": "Sur le tableau de bord, bouton de partage, puis « Créer un lien public »."
+  },
+  {
+   "t": 21.4,
+   "fin": 27.3,
+   "texte_en": "Metabase generates a unique Public link. Copy it and send it to your client.",
+   "intention_fr": "Metabase génère un lien unique : on le copie et on l'envoie.",
+   "actions": [
+    [
+     21.8,
+     "survol",
+     "champ du lien"
+    ],
+    [
+     23.0,
+     "survol",
+     "fin du lien"
+    ],
+    [
+     24.0,
+     "clic",
+     "Copier (« Copiez-le » à 23,9)"
+    ]
+   ],
+   "texte_fr": "Metabase génère un lien unique : copiez-le et envoyez-le à votre client."
+  },
+  {
+   "t": 27.8,
+   "fin": 33.9,
+   "texte_en": "Your client opens it without logging in, here in a private browsing window: the whole dashboard is there.",
+   "intention_fr": "Le destinataire l'ouvre sans compte (ici en navigation privée) et voit le tableau de bord.",
+   "actions": [
+    [
+     27.4,
+     "coupe",
+     "vue publique, badge navigation privée"
+    ],
+    [
+     30.0,
+     "survol",
+     "titre"
+    ],
+    [
+     32.0,
+     "survol",
+     "chiffres"
+    ]
+   ],
+   "texte_fr": "Votre client l'ouvre sans compte, ici en navigation privée : tout est là."
+  },
+  {
+   "t": 34.2,
+   "fin": 39.4,
+   "texte_en": "Filters still work: for example, Product Category, Gizmo only, Update filter.",
+   "intention_fr": "Les filtres restent utilisables (exemple : Gizmo seulement).",
+   "actions": [
+    [
+     34.6,
+     "clic",
+     "filtre Catégorie de produit"
+    ],
+    [
+     35.3,
+     "clic",
+     "Tout sélectionner"
+    ],
+    [
+     35.8,
+     "clic",
+     "Gizmo (dit à 35,6)"
+    ],
+    [
+     37.6,
+     "clic",
+     "Mettre à jour le filtre (dit à 37,1)"
+    ]
+   ],
+   "texte_fr": "Les filtres marchent : « Gizmo » seul, puis « Mettre à jour le filtre »."
+  },
+  {
+   "t": 39.8,
+   "fin": 45.0,
+   "texte_en": "But no drill-through: clicking a chart only shows its tooltip, the underlying data stays closed.",
+   "intention_fr": "Mais pas d'exploration au clic : le lien n'ouvre pas les données sous-jacentes.",
+   "actions": [
+    [
+     40.6,
+     "survol",
+     "barre Q3 2026"
+    ],
+    [
+     41.8,
+     "clic",
+     "barre : infobulle seulement (« clic » à 41,7)"
+    ]
+   ],
+   "texte_fr": "Mais pas d'exploration : un clic n'affiche que l'infobulle."
+  },
+  {
+   "t": 45.2,
+   "fin": 52.4,
+   "texte_en": "Be careful: anyone who has the link can see this data, and filters don't hide anything.",
+   "intention_fr": "Précautions : toute personne qui a le lien voit les données ; les filtres ne protègent rien (le visiteur les change). Données non sensibles uniquement.",
+   "actions": [
+    [
+     45.4,
+     "carte",
+     "précautions"
+    ],
+    [
+     46.3,
+     "carte",
+     "ligne 1"
+    ],
+    [
+     47.9,
+     "carte",
+     "ligne 2"
+    ],
+    [
+     49.2,
+     "carte",
+     "ligne 3"
+    ]
+   ],
+   "texte_fr": "Attention : qui a le lien voit tout, filtres ou pas. Réservez-le aux données non sensibles."
+  },
+  {
+   "t": 52.8,
+   "fin": 59.3,
+   "texte_en": "Admin settings list every public link, Shared dashboards and Shared questions; you can disable one at any time with Revoke link.",
+   "intention_fr": "L'administration liste tous les liens publics ; on peut en désactiver un à tout moment.",
+   "actions": [
+    [
+     52.0,
+     "coupe",
+     "Admin > Partage public"
+    ],
+    [
+     54.4,
+     "survol",
+     "lien du tableau de bord"
+    ],
+    [
+     56.4,
+     "clic",
+     "Révoquer le lien (« révoquez » à 56,4)"
+    ],
+    [
+     57.4,
+     "clic",
+     "Oui"
+    ]
+   ],
+   "texte_fr": "Tout est listé ici : tableaux de bord, questions. Révoquez un lien à tout moment."
+  },
+  {
+   "t": 59.7,
+   "fin": 65.6,
+   "texte_en": "For other needs, there are also dashboard subscriptions by email, and embedding.",
+   "intention_fr": "Renvoi, sans les montrer : abonnements par e-mail et intégration.",
+   "actions": [
+    [
+     60.1,
+     "carte",
+     "carte de fin"
+    ],
+    [
+     61.6,
+     "carte",
+     "Abonnements par e-mail"
+    ],
+    [
+     63.2,
+     "carte",
+     "Intégration"
+    ]
+   ],
+   "texte_fr": "Pour d'autres besoins : les abonnements par e-mail, et l'intégration."
+  }
+ ]
+}

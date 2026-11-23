@@ -1,0 +1,203 @@
+{
+ "titre": "Les métriques dans Metabase",
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json (instants cibles) sert de référence de tempo",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "même géométrie que la série (077) : fenêtre 1611 px de large à y=123 sur fond bleu #4F9CE2",
+ "viewport": {
+  "w": 1520,
+  "h": 786
+ },
+ "dpr": 1.5789,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin"
+ },
+ "montage": {
+  "duree": 74.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1611,
+  "fenetre_haut": 123,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "fondu_fin": [
+   75,
+   76
+  ],
+  "zooms": [
+   [
+    28.4,
+    29.0,
+    33.3,
+    33.9,
+    480,
+    390,
+    1.4
+   ],
+   [
+    36.9,
+    37.5,
+    41.3,
+    41.9,
+    760,
+    400,
+    1.4
+   ],
+   [
+    51.3,
+    51.9,
+    58.3,
+    58.9,
+    420,
+    420,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 18.6,
+    "fondu": 0.4,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.5,
+    "fin": 5.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_entete.png",
+    "debut": 5.7,
+    "fin": 12.3,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_cartes.png",
+    "debut": 6.0,
+    "fin": 18.6,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_f1.png",
+    "debut": 6.6,
+    "fin": 15.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_f2.png",
+    "debut": 7.2,
+    "fin": 15.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_f3.png",
+    "debut": 7.8,
+    "fin": 15.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_n1.png",
+    "debut": 9.0,
+    "fin": 15.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_n2.png",
+    "debut": 9.4,
+    "fin": 15.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_n3.png",
+    "debut": 9.8,
+    "fin": 15.6,
+    "fondu": 0.2,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_diff.png",
+    "debut": 10.4,
+    "fin": 12.4,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_metrique.png",
+    "debut": 13.0,
+    "fin": 18.6,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_fleches.png",
+    "debut": 14.3,
+    "fin": 18.6,
+    "fondu": 0.4,
+    "fondu_entree": 0.6,
+    "revelation": "haut_bas",
+    "bord": 60
+   },
+   {
+    "image": "cartes/sch_uni.png",
+    "debut": 15.6,
+    "fin": 18.6,
+    "fondu": 0.4,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 68.0,
+    "fin": 74.0,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 68.6,
+    "fin": 74.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 68.8,
+    "fin": 74.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 69.0,
+    "fin": 74.0,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   }
+  ],
+  "_zooms": "pas d'original : 3 zooms ×1,4 choisis pour la lisibilité (formule, fenêtre d'enregistrement, « Résumer »), points fixes en px CSS dans la fenêtre (aucune bande bleue : bords de la fenêtre hors cadre à ×1,4)",
+  "_cartes": "cartes.py : carte de titre (0-5,4), schéma animé (5,3-19,0 : trois collègues, trois formules, trois montants ≠, puis la métrique au centre, flèches, même montant pour tous), fondu vers Metabase 18,6-19,0 ; voile clair qui descend 67,5-68,0 puis carte de fin FR (paysage, disque au logo, vignette = capture réelle du graphique FR, « Merci de votre attention ! »). « debut » = fin du fondu d'entrée."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

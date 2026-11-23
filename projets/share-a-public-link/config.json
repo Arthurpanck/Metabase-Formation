@@ -1,0 +1,208 @@
+{
+ "titre": "Partager un tableau de bord par lien public",
+ "source": null,
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json donne les instants cibles (référence de tempo)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Admin",
+  "nom": "Démo",
+  "email_prefixe": "admin.demo"
+ },
+ "montage": {
+  "duree": 66.5,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    11.3,
+    11.9,
+    14.38,
+    14.4,
+    820,
+    260,
+    1.4
+   ],
+   [
+    15.5,
+    16.2,
+    26.5,
+    27.2,
+    1150,
+    250,
+    1.4
+   ],
+   [
+    34.0,
+    34.6,
+    38.5,
+    39.1,
+    800,
+    300,
+    1.4
+   ],
+   [
+    55.6,
+    56.2,
+    58.3,
+    58.9,
+    1150,
+    540,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.5,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_s1.png",
+    "debut": 1.5,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s2.png",
+    "debut": 3.4,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s3.png",
+    "debut": 2.5,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/prive.png",
+    "debut": 27.7,
+    "fin": 51.8,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/prec_fond.png",
+    "debut": 45.4,
+    "fin": 51.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/prec_l1.png",
+    "debut": 46.3,
+    "fin": 51.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/prec_l2.png",
+    "debut": 47.9,
+    "fin": 51.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/prec_l3.png",
+    "debut": 49.2,
+    "fin": 51.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 60.6,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 61.0,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 61.1,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 61.2,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_voir.png",
+    "debut": 61.4,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_l1.png",
+    "debut": 61.7,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_l2.png",
+    "debut": 63.3,
+    "fin": 66.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ],
+  "fondu_debut": [
+   5.6,
+   6.2
+  ],
+  "fondu_fin": [
+   68,
+   69
+  ],
+  "_fondu_fin": "pas de fondu de la fenêtre : la carte de fin (opaque) la recouvre à partir de 61,6",
+  "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande de fond pour f=1,4 (fenêtre 1600×900 en (160,100) d'un cadre 1920×1080) : x CSS ∈ [400, 1200], y CSS ∈ [250, 700]. Z1 interrupteur, Z2 menu de partage + lien + copie, Z3 filtre public, Z4 révocation ; Z1 sorti à la coupe (QA : le dézoom révélait « Modifications enregistrées »), centre (820,260)",
+  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Schéma de l'intro calé sur la voix : « tableau de bord » 1,1, « client sans compte » 1,9-2,4 (carte 3 avant la 2), « lien public » 3,4 ; lignes des points de vigilance sur « qui a le lien voit tout » 46,1, « filtres ou pas » 47,9, « Réservez-le » 49,1 ; étiquettes de fin sur « abonnements par e-mail » 61,5 et « l'intégration » 63,1"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}

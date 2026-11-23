@@ -1,0 +1,100 @@
+{
+ "_doc": "[debut, fin, texte] en secondes (timeline finale = storyboard), \\N = saut de ligne, ≤ 42 caractères par ligne ; non rendus à l'image.",
+ "sous_titres": [
+  [
+   0.4,
+   5.0,
+   "Qu'est-ce qu'une métrique dans Metabase ?\\NComment la créer ?"
+  ],
+  [
+   5.4,
+   9.44,
+   "Trois collègues calculent\\Nle chiffre d'affaires…"
+  ],
+  [
+   9.44,
+   11.8,
+   "Trois résultats différents !"
+  ],
+  [
+   12.0,
+   16.86,
+   "Une métrique règle ça :\\Nun calcul officiel, défini une fois,"
+  ],
+  [
+   16.86,
+   18.4,
+   "réutilisé par tous."
+  ],
+  [
+   19.0,
+   23.7,
+   "Créez-en une : ouvrez « Métriques »,\\Npuis cliquez sur le plus."
+  ],
+  [
+   23.9,
+   27.7,
+   "Choisissez vos données :\\Nla table « Orders »."
+  ],
+  [
+   27.9,
+   32.7,
+   "Dans la formule, choisissez « Somme de… »\\Nla colonne « Total »."
+  ],
+  [
+   32.9,
+   35.7,
+   "Le filtre, lui, reste facultatif."
+  ],
+  [
+   35.9,
+   39.9,
+   "Sauvegardez-la sous le nom\\N« Chiffre d'affaires »,"
+  ],
+  [
+   39.9,
+   41.5,
+   "dans une collection."
+  ],
+  [
+   41.8,
+   44.97,
+   "Elle a sa propre page.\\NAvec « Explorer »,"
+  ],
+  [
+   44.97,
+   46.9,
+   "on la suit mois par mois."
+  ],
+  [
+   47.2,
+   50.9,
+   "Utilisez-la dans une question\\Nsur « Orders »."
+  ],
+  [
+   51.1,
+   55.1,
+   "Dans « Résumer », sous « Métriques » :\\Nla voilà !"
+  ],
+  [
+   55.3,
+   60.4,
+   "Ventilez-la par « Category » :\\Nle même calcul, pour tout le monde."
+  ],
+  [
+   60.6,
+   64.74,
+   "Retrouvez-la dans « Métriques »\\Nou dans sa collection,"
+  ],
+  [
+   64.74,
+   67.2,
+   "prête pour vos tableaux de bord."
+  ],
+  [
+   67.6,
+   72.8,
+   "En Pro et Enterprise, vous pouvez aussi\\Nla marquer comme vérifiée."
+  ]
+ ]
+}

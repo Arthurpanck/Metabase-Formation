@@ -765,3 +765,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Fenêtre clonée haute de 540 px malgré `height: auto` | `flex: 0 0 540px` dans un conteneur en colonne (la base flex devient la hauteur) | ne régler que `width` |
 | Bandes bleues en haut / à droite pendant un palier de zoom (fenêtre flottante sur fond) | point fixe trop près du bord | zone sans bande : [f·x0/(f−1), (f·(x0+l)−W)/(f−1)] × [f·y0/(f−1), (f·(y0+h)−H)/(f−1)] (RETEX §63) |
 | `rm` / `.remove()` dans une commande shell (heredoc Python ou JS) refusée par le contrôle de sécurité | le contrôle lit le code comme une suppression de fichiers | éditer le code avec l'outil d'édition, lancer les essais depuis un script versionné à part |
+
+## Ajouts v58 (création originale « Partager un tableau de bord par lien public », sans vidéo d'origine, Metabase 0.65.6.3)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Pas de vidéo d'origine : ni transcription, ni instants, ni planches | création | `storyboard.json` écrit à la main (phrases `t`/`fin`/`texte_en` d'intention avec libellés anglais officiels, actions) ; `glossaire.py` et `contexte_ecran.py` l'acceptent ; après la voix, recaler les clics sur l'horodatage par mot (Whisper `medium`) |
+| Infobulle « Part » au survol du bouton de partage | traduction 0.65.6.3 de « Share » | `addInitScript` + `MutationObserver` : texte de `.mb-mantine-Tooltip-tooltip` « Part » → « Partager » (et ne jamais citer « Part ») |
+| Montrer un lien public « sans être connecté » | une 2ᵉ fenêtre headed s'ouvre ailleurs et n'est pas capturée | même fenêtre : `cookies()` sauvegardés, `clearCookies()`, `goto` du lien ; `addCookies()` pour revenir ; badge de montage « Navigation privée » |
+| Bulle d'URL au survol de « Appli principale » (menu du compte), du menu de gauche de l'administration, des radiographies de l'accueil, des liens de la liste des liens publics | liens `href` | `href` → `data-href` pour `a[href*="/admin"], a[href*="/public/"], a[href*="/auto/"], a[href="/"]` ; le routeur navigue quand même (repli `goto` prévu, jamais utilisé) ; viser par `locator('a').filter({hasText})` |
+| `.echarts-for-react` introuvable sur un tableau de bord public | classe absente en vue publique | attendre un chiffre clé (`getByRole('heading', {name: '67,863'})`) puis 3 s |
+| Filets noirs de 2 px sur les bords de la carte de fin | `fin_fond.png` / `fin_uni.png` de 077 : colonnes 0-1 et 1918-1919 quasi noires | repeindre ces colonnes avec la couleur du fond (`cartes.py` de `share-a-public-link`) |
+| Adresse « metabot…@example.com » dans le menu du compte filmé | `nouvel_utilisateur.py` | `config.utilisateur.email_prefixe` (ex. `admin.demo`) |

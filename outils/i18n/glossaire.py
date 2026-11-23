@@ -126,10 +126,12 @@ def recouvrement(officiel, texte_fr):
 def charger_transcription(p, par_mot=False):
     """segments (début, fin, texte) ; par_mot=True -> un « segment » par mot quand Whisper fournit l'horodatage par mot"""
     t = json.load(open(p, encoding='utf-8'))
-    if isinstance(t, dict) and 'phrases' in t:
-        # storyboard.json à la place d'une transcription (création originale, sans vidéo d'origine) : pas de voix anglaise,
-        # donc aucun terme EN à contrôler ; seul le contrôle des libellés cités « … » contre l'écran s'applique (--ecran)
-        return [(x['t'], x.get('fin') or x['t'] + 3, x.get('texte_en') or '') for x in t['phrases']]
+    if isinstance(t, dict) and 'phrases' in t and 'segments' not in t:
+        # création originale sans vidéo d'origine : storyboard.json (phrases[{t, fin, texte_en}]) tient lieu de transcription,
+        # texte_en = intention de chaque réplique en anglais (pivot vers les termes du glossaire)
+        ph = t['phrases']
+        return [(x['t'], x.get('fin') or (ph[i + 1]['t'] if i + 1 < len(ph) else x['t'] + 5), x.get('texte_en') or '')
+                for i, x in enumerate(ph)]
     segs = t['segments'] if isinstance(t, dict) else t
     if par_mot and all(s.get('words') for s in segs):
         return [(w[0], w[1], w[2]) for s in segs for w in s['words']]

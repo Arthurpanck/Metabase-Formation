@@ -14,8 +14,9 @@ def req(m, p, b=None):
                                headers={'X-Metabase-Session': sid, 'Content-Type': 'application/json'})
     with urllib.request.urlopen(r) as x:
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
-email = f"metabot{int(time.time())}@example.com"
-nom = cfg.get('utilisateur', {})   # optionnel : {"prenom": "Alex", "nom": "Y."} -> nom affiché (collection personnelle…)
+nom = cfg.get('utilisateur', {})   # optionnel : {"prenom": "Alex", "nom": "Y.", "email_prefixe": "admin.demo"}
+# adresse affichée dans le menu du compte : préfixe neutre possible (QA share-a-public-link : « metabot… » prêtait à confusion)
+email = f"{nom.get('email_prefixe', 'metabot')}{int(time.time())}@example.com"
 u = req('POST', '/user', {"first_name": nom.get('prenom', 'Metabot'), "last_name": nom.get('nom', 'Demo'), "email": email, "password": cfg['password']})
 req('PUT', f"/user/{u['id']}", {"is_superuser": True})
 req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})

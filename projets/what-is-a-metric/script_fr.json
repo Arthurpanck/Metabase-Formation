@@ -1,0 +1,62 @@
+{
+ "_doc": "Création originale (pas de vidéo anglaise) : t = instants FIXES du storyboard.json (fin = storyboard). Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.6.3, contexte.md + aria.yml) et ne sont pas lus. Mots à surveiller à l'écoute : « Métriques » (déjà lu « metrics » à l'anglaise, PIEGES v31 ; jamais seul en fin de réplique ici), Orders, Total, Category (noms anglais de la base d'exemple, à prononcer à l'anglaise), « Somme de… » (lu « choisissez Somme de la colonne Total », sans pause), Pro et Enterprise (ne pas entendre « Entreprise »), Metabase. Pas de sous-titres à l'image. Réplique 60.6 : texte_oral « la liste des métriques » (prise 1 transcrite « Métric » par Whisper medium : nom seul lu à l'anglaise), une régénération.",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Qu'est-ce qu'une métrique dans Metabase ? Comment la créer ?"
+  },
+  {
+   "t": 5.4,
+   "texte": "Trois collègues calculent le chiffre d'affaires… Trois résultats différents !"
+  },
+  {
+   "t": 12.0,
+   "texte": "Une métrique règle ça : un calcul officiel, défini une fois, réutilisé par tous."
+  },
+  {
+   "t": 19.0,
+   "texte": "Créez-en une : ouvrez « Métriques », puis cliquez sur le plus."
+  },
+  {
+   "t": 23.9,
+   "texte": "Choisissez vos données : la table « Orders »."
+  },
+  {
+   "t": 27.9,
+   "texte": "Dans la formule, choisissez « Somme de… » la colonne « Total »."
+  },
+  {
+   "t": 32.9,
+   "texte": "Le filtre, lui, reste facultatif."
+  },
+  {
+   "t": 35.9,
+   "texte": "Sauvegardez-la sous le nom « Chiffre d'affaires », dans une collection."
+  },
+  {
+   "t": 41.8,
+   "texte": "Elle a sa propre page. Avec « Explorer », on la suit mois par mois."
+  },
+  {
+   "t": 47.2,
+   "texte": "Utilisez-la dans une question sur « Orders »."
+  },
+  {
+   "t": 51.1,
+   "texte": "Dans « Résumer », sous « Métriques » : la voilà !"
+  },
+  {
+   "t": 55.3,
+   "texte": "Ventilez-la par « Category » : le même calcul, pour tout le monde."
+  },
+  {
+   "t": 60.6,
+   "texte": "Retrouvez-la dans « Métriques » ou dans sa collection, prête pour vos tableaux de bord.",
+   "texte_oral": "Retrouvez-la dans la liste des métriques, ou dans sa collection, prête pour vos tableaux de bord."
+  },
+  {
+   "t": 67.6,
+   "texte": "En Pro et Enterprise, vous pouvez aussi la marquer comme vérifiée."
+  }
+ ]
+}
