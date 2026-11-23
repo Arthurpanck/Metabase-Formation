@@ -54,8 +54,8 @@ Six vidéos sont **renommées** (titre sans version) :
 
 ## Écarts connus
 
-- Là où l'image bougeait, la voix est retirée mais l'image reste : court silence de 0,7 à 3 s (001, 007, 033, 036, 054,
-  077, 082).
+- Là où l'image bougeait, la voix est retirée mais l'image reste : court silence de 0,7 à 3 s (001, 007, 027, 033, 036,
+  054, 077, 082).
 - Neuf écrans de fin gardent le gabarit YouTube (rond et cadres vides), sans texte d'appel : 028, 032, 037, 045, 048,
   049, 054, 055, 057.
 - Les mentions « Pro / Enterprise » sont volontairement conservées.
