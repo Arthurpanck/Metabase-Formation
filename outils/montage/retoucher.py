@@ -12,11 +12,11 @@ spec.json = {
   "ops": [
     {"type": "couper",    "texte": "phrase exacte dite dans la vidéo"},          # retire image + son
     {"type": "remplacer", "texte": "phrase dite", "clip": "nouvelle.mp3"},       # son remplacé, image inchangée
-    {"type": "couper_jusqu_a_la_fin", "texte": "début du passage", "clip": "conclusion.mp3"}
+    {"type": "couper_jusqu_a_la_fin", "texte": "début du passage", "clip": "conclusion.mp3", "couper_des": 226.0}
          # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
   ],
   "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
-  "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_sortie": 0.3}]  # PNG 1920×1080 RGBA
+  "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}]  # PNG 1920×1080 RGBA
 }
 Localisation : Whisper (faster-whisper, mots horodatés) sur une fenêtre autour de l'instant du script, puis
 recherche floue de la phrase. Coupe : du 1er mot du passage au 1er mot qui suit (la pause qui précédait reste).
@@ -164,6 +164,8 @@ def main():
                 else:
                     plan += f" ; {reste:.2f} s de silence (image en mouvement)"
         elif op['type'] == 'couper_jusqu_a_la_fin':
+            if op.get('couper_des'):          # coupe avancée (ex. une carte de section apparaît avant la phrase)
+                a = min(a, float(op['couper_des']))
             clip = audio(op['clip'], SR)
             g = rms_db(a48[int(max(0, a - 4) * SR):int(a * SR)]) - rms_db(clip)
             gel = (a, len(clip) / SR + 1.2, op['clip'], g)
@@ -195,6 +197,9 @@ def main():
         idx = sum(1 for x in entrees if x == '-i') - 1
         fo = inc.get('fondu_sortie', 0)
         img = f"[{idx}:v]format=rgba"
+        fi = inc.get('fondu_entree', 0)
+        if fi > 0:
+            img += f",fade=in:st=0:d={fi}:alpha=1"
         if fo > 0:
             img += f",fade=out:st={d_inc - fo:.3f}:d={fo}:alpha=1"
         img += f",setpts=PTS+{inc['debut']}/TB[i{k}]"
