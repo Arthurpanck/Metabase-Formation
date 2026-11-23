@@ -10,7 +10,7 @@
                                  (Nombre 1 510 622 €, Tendance ▲ 20,6k +7,4 %, Jauge 3,47 sur plages rouge/orange/vert,
                                  Progression 354 / objectif 400) et, sous la fenêtre, son nom + son usage
   fin_uni.png, fin_fond.png      voile clair et paysage de la carte de fin (repris de 077)
-  fin_elements.png, fin_titre.png  disque au logo, vignette = capture réelle du tableau de bord FR, titre, « Voir aussi »
+  fin_elements.png, fin_titre.png  disque au logo, vignette = capture réelle du tableau de bord FR, titre, « À suivre »
 
 Couleurs des cartes = couleurs de Metabase 0.65 (jauge #E3595E / #E8B921 / #689735, barre #88BF4D, hausse #84BB4C).
 Usage : python3 cartes.py [raw.mkv]  (avec la prise : capture réelle pour la vignette ; sinon fin_capture.png)
@@ -193,7 +193,7 @@ el.paste(v, (x0, y0), msk)
 d.rounded_rectangle((x0, y0, x1, y1), R, outline=(205, 220, 235), width=2)
 # « Voir aussi » : pastille bleue sous la vignette
 fv, fv2 = F('Lato-Bold.ttf', 28), F('Lato-Black.ttf', 30)
-t1, t2 = 'Voir aussi : ', TX['voir_aussi']
+t1, t2 = 'À suivre : ', TX['voir_aussi']      # même mot que la voix (QA)
 lw = d.textlength(t1, font=fv) + d.textlength(t2, font=fv2)
 cx = (x0 + x1) / 2
 d.rounded_rectangle((cx - lw / 2 - 26, 740, cx + lw / 2 + 26, 800), 30, fill=BLEU)

@@ -66,7 +66,7 @@ module.exports = (M) => {
   async function ouvrir(t, id, attendu) {
     const page = P();
     await at(t - 0.1);
-    anchor(t - 0.05);      // la page précédente reste à l'image jusqu'ici : le chargement (page blanche) est comprimé à 0,05 s
+    anchor(t - 0.02);      // la page précédente reste à l'image jusqu'ici : le chargement (page blanche) est comprimé à 0,02 s
     await page.goto(M.cfg.base + '/question/' + id);
     await nettoyer();
     await attendu().waitFor({ timeout: 30000 });
@@ -151,6 +151,8 @@ module.exports = (M) => {
       await clickAt(43.1, page.getByTestId('Jauge-button'), { dur: 0.6 });
       await page.locator('main svg').first().waitFor();
       await peint(); anchor(43.4); await shot('jauge');
+      // l'aiguille monte de 0 à 3,47 en ≈ 1,4 s : animation laissée en temps réel (sinon figée par le recalage, QA)
+      await sleep(M.DEBUG ? 0 : 1400); anchor(44.85);
       await clickAt(45.7, gear(), { dur: 0.8 });
       const lignes = page.getByRole('row').filter({ has: page.getByRole('textbox', { name: 'Max' }) });
       await lignes.nth(2).waitFor();
@@ -162,10 +164,10 @@ module.exports = (M) => {
       await champ(48.2, mn(1), '2.5', { dur: 0.35 });
       await champ(49.3, mx(1), '4', { dur: 0.35 });
       await champ(49.95, mn(2), '4', { dur: 0.35 });
-      await champ(50.85, mx(2), '5', { dur: 0.35 });
+      await champ(51.2, mx(2), '5', { dur: 0.35 });
       await page.locator('main').getByText(/^5$/).first().waitFor({ timeout: 10000 }).catch(() => {});
-      await peint(); anchor(51.3); await shot('plages_ok');
-      await sauver(51.9, 52.45);
+      await peint(); anchor(51.65); await shot('plages_ok');
+      await sauver(52.3, 52.6);
     },
 
     async progression() {
@@ -191,6 +193,7 @@ module.exports = (M) => {
       const page = P();
       // fil d'Ariane → tableau de bord
       await clickAt(60.1, page.getByRole('link', { name: 'Pilotage des ventes' }).or(page.getByText('Pilotage des ventes', { exact: true })).first(), { dur: 0.8 });
+      anchor(60.38);          // squelettes de chargement du tableau de bord comprimés (QA)
       await page.getByRole('heading', { name: 'Pilotage des ventes' }).or(page.getByText('Pilotage des ventes', { exact: true })).first().waitFor();
       await page.getByText('Objectif 400').first().waitFor({ timeout: 20000 });
       await page.getByText('Ventes par catégorie').first().waitFor({ timeout: 20000 });

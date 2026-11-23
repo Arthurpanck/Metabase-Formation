@@ -66,6 +66,9 @@ def preparer():
     api('PUT', '/setting/site-url', {"value": base})          # PIÈGES v63 : liens absolus sur l'instance réelle
     ex = [c for c in api('GET', '/collection') if c.get('name') in ('Examples', 'Exemples')]
     if ex: api('PUT', f"/collection/{ex[0]['id']}", {"name": "Exemples"})
+    # le compte administrateur qui crée les contenus s'affiche (« Modifié … par … ») : même nom que le compte filmé (QA)
+    moi = api('GET', '/user/current')
+    api('PUT', f"/user/{moi['id']}", {'first_name': 'Camille', 'last_name': 'Martin'})
     supp = nettoyer()
 
     d = api('POST', '/dashboard', {'name': TDB, 'collection_id': None,

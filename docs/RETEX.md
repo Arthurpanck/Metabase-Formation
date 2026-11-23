@@ -3201,3 +3201,66 @@ ElevenLabs : 34 générations, ≈ 2 131 caractères, aucune régénération («
 
 ### Reste imparfait
 4,6 s sans voix (115,8-120,4) pendant l'attente de la correction ; le texte des réponses de Metabot diffère de l'original et d'une prise à l'autre (IA) ; libellés de données en anglais (colonnes, « Product → Category ») et dates au format US de Metabase ; « Affichage des 2,000 lignes premiers » (traduction officielle) ; erreur « [SQLITE_ERROR] … » en anglais ; carte de fin sans le paysage dessiné de l'original ; « Chargement… » ≈ 0,5 s vers 34,5 s ; zoom 104-118 s qui coupe les icônes de droite de l'éditeur.
+
+## 72. Création originale « Les cartes d'indicateurs : nombre, tendance, jauge et progression » (`kpi-cards`, 74,6 s), sans vidéo d'origine
+
+Livrée : `videos_fr/Les cartes d'indicateurs - nombre, tendance, jauge et progression - FR (doublage Clémence).mp4`, 74,6 s, 1920×1080, 30 i/s, -16,3 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair sur le fond bleu de la série). Session parallèle à deux autres créations (`create-an-alert`, `groups-and-permissions`).
+
+**Contenu.** Scénario écrit d'après `doc_fr/questions/visualizations/{numbers,trend,gauge,progress-bar,table}.html` et Learn *BI dashboard best practices* : carte de titre ; schéma animé « Un chiffre, une carte » (maquette du tableau de bord « Pilotage des ventes », les quatre cartes apparaissent sur la voix avec les **valeurs réellement filmées** et les couleurs de Metabase, nom + usage sous chacune) ; puis quatre questions **enregistrées dans le tableau de bord**, encore brutes, transformées une à une et sauvegardées (« Enregistrer les modifications ») :
+- **Nombre** : « Chiffre d'affaires » (Somme de Total), roue → « Nombre de décimales » 0 → « Ajouter un suffixe » € (1 510 622 €) ;
+- **Tendance** : « Chiffre d'affaires par mois » (12 mois précédents, courbe) → Visualisation → Tendance (oct. 2026, +7,4 % sur le mois précédent) → « Ajouter une comparaison » → « Valeur personnalisée… » 25 000 « Objectif » (−17,78 % en rouge) → « Affichage » → « Nombre compact » (20,6k) ;
+- **Jauge** : « Note moyenne des produits » (3,47) → plages retapées 0-2,5 / 2,5-4 / 4-5 ;
+- **Progression** : « Commandes du mois dernier » (354) → « Objectif » 400 ;
+- fil d'Ariane → le tableau de bord, les quatre cartes alignées en haut, puis panoramique vers « Ventes par catégorie » (mise en forme conditionnelle « plage de couleurs », préparée) ; carte de fin « À suivre : Créer un tableau de bord ».
+
+Consignes respectées : ni chaîne, ni pouce, ni description, ni version ; rien de Pro ou Enterprise (QA). Recoupements évités : 050 (carte Tendance toute faite), 072 (mise en forme conditionnelle d'un tableau croisé), 012 (création du tableau de bord) seulement renvoyés. **Allègement** prévu par la consigne : la mise en forme conditionnelle est montrée (tableau coloré, zoom) mais ses réglages ne sont pas ouverts ; « Mise en forme conditionnelle » n'étant jamais affiché, la voix dit « un tableau coloré selon ses valeurs ».
+
+**Méthode (complément de §64-66).**
+- **Sondes avant le storyboard** : 6 passages `--debug --explore` d'une minute dans un projet jetable (`travail/kpi-cards/sondes/p1`, même `config.json`, `scenes.js` de sonde) ont donné tous les chemins réels avant d'écrire une ligne du scénario : « Nombre compact » absent des réglages du Nombre mais présent dans l'onglet « Affichage » de la Tendance ; sélecteur réduit à « Nombre / Jauge / Progression » pour une valeur unique ; plages de jauge par défaut calculées sur la valeur (0 / 1,74 / 3,47 / 6,94) ; objectif de progression à 0 (« Objectif dépassé ») ; fenêtre « Enregistrer la question ». Scénario minuté **TERMINÉ au premier passage**.
+- **Questions du tableau de bord préparées brutes** (`dashboard_id` dans `POST /api/card`, puis `PUT /api/dashboard/:id` avec les `dashcards`) : la vidéo les transforme réellement et le tableau de bord final montre le résultat des sauvegardes, sans rien préparer de « fini ». Coupes franches entre les questions (`goto`), page blanche de chargement comprimée par une ancre posée juste avant le `goto`.
+- **Recalage sur la voix** dès la première voix (Whisper `medium`, horodatage par mot) : tous les clics posés sur leur mot avant la prise 2 ; la QA a mesuré ≤ 0,5 s partout sauf deux points de la jauge.
+- `--t0` + 0,2 s (latence de capture, comme v55/v56/v62), d'emblée.
+
+### Temps par phase (horloge murale, 23/11/2026, départ 18:30 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Lecture des consignes (CLAUDE, PROCÉDURE, PIÈGES, RETEX §64-66), réservation poussée ; en parallèle `installer.sh`, Metabase 0.65.6.3 neuf (miroir), configuration FR, glossaire | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 4 min | 0:04 |
+| Doc FR des 4 visualisations, chiffres de la base d'exemple par `/api/dataset`, `preparer_donnees.py`, 6 sondes `--debug --explore` | principal | 6 min | 0:10 |
+| `scenes.js` minuté, `storyboard.json`, 2 TERMINÉ (`--debug --explore`), `contexte_ecran.py` | principal | 5 min | 0:15 |
+| Rédaction voyante : 14 répliques, sous-titres, textes des cartes, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 3 min 30 (182 s) | 0:18 |
+| En parallèle : instantané, prise 1, `cartes.py` (titre, schéma en 6 calques, fin), relecture (2 répliques retouchées, 0 bloquant) | principal | ≈ 4 min | — |
+| Voix : test sur la réplique 1, 13 autres, assemblage (décalage max 0,14 s), transcription `medium`, -16,3 LUFS | **Voix** (Haiku 5.5, `low`) | 2 min 50 (169 s) | 0:21 |
+| En parallèle puis après : rendu muet (133 s), corrections (page blanche aux coupes, curseur sur le nombre), recalage des clics sur les mots, prise 2, rendu v1 avec voix (113 s) | principal | 5 min | **0:26 (première version livrable)** |
+| Contrôle qualité : 23 actions mesurées, zooms, artefacts, cartes, texte, son ; 0 bloquant, 4 à corriger, 10 mineurs | **QA** (Opus 5.5, `high`) | 8 min 20 (498 s) | 0:35 |
+| En parallèle : README du projet, commit intermédiaire poussé | principal | — | — |
+| Corrections QA (aiguille de jauge figée, « Max 5 » dans le dézoom, bande bleue du zoom 4 → zoom unique avec panoramique, nom « Metabot Demo » du créateur, « À suivre », coupes), prise 3, rendu final (118 s), contrôle | principal | 5 min | 0:40 |
+| Livraison : README, RETEX, PIÈGES v66, fusion de `main`, commit, push | principal | ≈ 5 min | **≈ 0 h 45** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Rédacteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`** ;
+- pas de sous-agent Analyse (pas d'original : sondes et storyboard faits par le principal) ni de scénario par scène (vidéo d'une minute).
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`.
+Tokens des sous-agents : Rédacteur 153 k ; Voix 88 k ; QA 270 k.
+ElevenLabs : 14 répliques en une prise, aucune régénération ; compteur 88 668 → 89 081 (**+413**) sur 131 000.
+
+### Ce qui a marché
+- **Projet de sonde jetable** (`travail/<slug>/sondes/p1` avec le `config.json` du projet) : on explore avec le vrai moteur et les vrais sélecteurs, sans toucher au projet ; les scénarios de sonde se recopient presque tels quels dans `scenes.js`.
+- **Transformer des questions brutes déjà rangées dans le tableau de bord** : démonstration réelle de bout en bout, tableau de bord final cohérent sans préparation « truquée ».
+- **Schéma animé avec les valeurs filmées** : la carte de titre annonce exactement ce que la démo obtient (1 510 622 €, 20,6k, 3,47 sur 2,5/4/5, 354/400).
+- **Zoom unique avec panoramique** (`{"pan": …}`) au lieu de deux zooms successifs : plus de va-et-vient ni de bande de fond.
+- **Ne pas régénérer sur un doute de Whisper** : « comparé là » / « Comparez-la » et le pluriel de « Cartes » sont des homophones.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v66 »)
+1. Animation de l'aiguille de la jauge figée par le recalage (prise en retard : l'ancre suivante comprime l'animation).
+2. Page blanche « Chargement… » à chaque coupe par `goto`.
+3. Grand nombre d'une carte « Nombre » survolé : il passe en bleu (lien d'exploration).
+4. Créateur « Metabot Demo » affiché sous les titres (« Modifié … par … »).
+5. Bande de fond au zoom ×1,35 avec le point fixe valable à ×1,4.
+
+### Reste imparfait
+Titres automatiques pendant l'édition (« Somme de Total », « Moyenne de Rating », « Nombre » pendant la Progression) ; pourcentages de la Tendance au format anglais (« +7.4% MdM », « -17.78% ») et bornes des plages saisies au point décimal (« 2.5 ») ; noms de tables et colonnes en anglais ; mise en forme conditionnelle montrée sans ses réglages ; pas de zoom sur la partie Progression ; curseur visible dans la vignette de fin ; 0,2 s seulement entre certaines répliques (8-9, 9-10).

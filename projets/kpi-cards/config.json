@@ -43,8 +43,8 @@
    [
     29.9,
     30.5,
-    39.4,
-    40.0,
+    39.9,
+    40.5,
     365,
     290,
     1.4
@@ -52,8 +52,8 @@
    [
     45.5,
     46.1,
-    51.2,
-    51.8,
+    51.9,
+    52.4,
     365,
     290,
     1.4
@@ -61,20 +61,21 @@
    [
     61.2,
     61.8,
-    64.6,
-    65.2,
-    760,
-    290,
-    1.35
-   ],
-   [
-    65.6,
-    66.2,
     68.6,
     69.2,
-    420,
-    493,
-    1.4
+    760,
+    335,
+    1.35,
+    {
+     "pan": [
+      [
+       65.0,
+       66.0,
+       420,
+       450
+      ]
+     ]
+    }
    ]
   ],
   "cartes": [
@@ -145,26 +146,27 @@
    },
    {
     "image": "cartes/fin_fond.png",
-    "debut": 69.6,
+    "debut": 69.4,
     "fin": 75,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_elements.png",
-    "debut": 69.8,
+    "debut": 69.5,
     "fin": 75,
     "fondu": 0,
     "fondu_entree": 0.5
    },
    {
     "image": "cartes/fin_titre.png",
-    "debut": 70.0,
+    "debut": 69.6,
     "fin": 75,
     "fondu": 0,
     "fondu_entree": 0.5
    }
-  ]
+  ],
+  "_zooms": "5 zooms d'abord, ramenés à 4 (QA) : réglages du Nombre ; comparaisons + Affichage de la Tendance ; plages de la Jauge ; tableau de bord ×1,35 (ligne des quatre cartes, puis panoramique vers le tableau coloré, sans va-et-vient). Points fixes en px CSS dans la fenêtre, dans la zone sans bande bleue (×1,4 : x 365-1155, y 290-493 ; ×1,35 : x ≥ 416, y 335-451)."
  },
  "voix": {
   "fournisseur": "ElevenLabs",

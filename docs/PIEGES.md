@@ -863,3 +863,18 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | « Ask about your data. Type @ to mention items. », « Data source used » en anglais | chaînes non traduites de la 0.65.6.3 | CSS `::before` pour le texte indicatif (version courte d'une ligne de la traduction officielle voisine) ; nœud texte exact remplacé (`childList` **et** `characterData`) |
 | Sample Database sous SQLite : l'erreur est « no such column: Basic » (casse d'origine) | base d'exemple 0.65 | sélecteur `/no such column/`, pas `/BASIC/` |
 | Une transcription Whisper de la voix ajoute « Merci d'avoir regardé cette vidéo » sur la carte de fin muette | hallucination sur le silence | `volumedetect` sur le passage (−91 dB) avant de régénérer quoi que ce soit |
+
+## Ajouts v66 (création originale « Les cartes d'indicateurs », Metabase 0.65.6.3)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| « Nombre compact » introuvable dans les réglages d'une carte « Nombre » | 0.65.6.3 : réglages du Nombre = « Mise en forme » (Style, séparateur, décimales, multiplier, préfixe, suffixe) + « Couleurs conditionnelles » | interrupteur `switch "Nombre compact"` de l'onglet « Affichage » de la **Tendance** ; un Nombre se compacte seul sur un tableau de bord quand la carte est trop étroite |
+| Champs de réglages du Nombre introuvables par `getByText('Normal')` / placeholder | ce sont des `textbox` nommées | `getByRole('textbox', {name: 'Style' | 'Nombre de décimales' | 'Ajouter un suffixe'})` ; la valeur s'applique au `Tab` |
+| « Terminé » de la comparaison « Valeur personnalisée » ferme tout le volet | deux boutons « Terminé » (volet et popover) | `getByRole('button', {name: 'Terminé'}).last()` ; champs `textbox "Valeur"` / `"Libellé"` (exact) |
+| Plages de jauge à 0 / 1,74 / 3,47 / 6,94 | plages par défaut calculées sur la valeur | retaper les 5 bornes : `getByRole('row').filter({has: textbox "Max"})`, puis `textbox "Min"` / `"Max"` de chaque ligne ; point décimal (« 2.5 ») ; plage du milieu **jaune** (#E8B921) |
+| Progression « Objectif dépassé » dès le choix | objectif par défaut 0 | saisir l'objectif (`textbox "Objectif"`) juste après la roue |
+| Aiguille de la jauge figée sur 0 pendant 1,5 s, puis qui saute | prise en retard : l'ancre suivante comprime l'animation (≈ 1,4 s) en quelques images | `await sleep(1400); anchor(t + 1.45)` après l'ancre du choix « Jauge » : l'animation passe en temps réel |
+| Image « Chargement… » / page blanche à chaque coupe par `page.goto` | le chargement est filmé entre la dernière ancre et la suivante | `anchor(t - 0.02)` **juste avant** le `goto`, `anchor(t)` après le rendu : chargement comprimé à 0,02 s ; même chose après un clic qui ouvre un tableau de bord (squelettes) |
+| Grand nombre d'une carte « Nombre » en bleu sous le curseur | survolé, il devient un lien d'exploration | survol 70 px sous le nombre (`dy: 70`) ; après « Sauvegarder », écarter le curseur vers une zone vide |
+| « Modifié … par Metabot Demo » sous les titres | contenus créés par l'administrateur de `configurer_metabase.py` | `PUT /api/user/:id` du compte de la session (`/user/current`) au nom du compte filmé (`preparer_donnees.py` de `kpi-cards`) |
+| Modifier une question enregistrée : « Démarré depuis … » et titre automatique (« Somme de Total », « Nombre ») | comportement 0.65 tant que la question n'est pas sauvegardée | laisser ; « Sauvegarder » → « Enregistrer les modifications » (coché par défaut) → `dialog "Enregistrer la question"` → « Sauvegarder » |
+| Bande de fond au zoom ×1,35 avec y = 290 (sans bande à ×1,4) | zone sans bande dépendante du facteur (v59) | ×1,35 : y CSS entre 335 et 451, x ≥ 416 ; deux zooms rapprochés → un seul zoom avec `{"pan": [[t0, t1, x, y]]}` |
