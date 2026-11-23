@@ -7,8 +7,13 @@
  * (même forme de réponse : 4 barres, puis un camembert) :
  *   Q1 « Montre-moi les catégories de produits les plus fréquentes dans les commandes de plus de 100 $. »
  *   Q2 « Peux-tu afficher ces données en camembert ? »
- *   SQL fautif sur ACCOUNTS (PLAN = Basic, sans guillemets) -> « Laissez Metabot le corriger » -> guillemets ajoutés à la main
- *   Q3 « Comment créer des variables SQL dans Metabase ? »   Q4 « Dis-moi ce que tu peux faire » (collée, jamais envoyée)
+ *   SQL fautif sur ACCOUNTS (PLAN = Basic, sans guillemets) -> « Laissez Metabot le corriger » -> en 0.65 la correction
+ *     arrive DANS L'ÉDITEUR (différences rouge/vert, ✓ / ✗) et non dans le chat -> acceptée (✓) au lieu des guillemets tapés
+ *   Q3 « Remplace « Basic » par une variable SQL nommée plan. » (l'original demande comment créer des variables SQL et vante
+ *     la documentation intégrée : Metabot de l'édition libre n'a pas d'outil de documentation et refuse ces questions)
+ *   Q4 « Dis-moi ce que tu peux faire » (collée, jamais envoyée)
+ * Autres écarts de version : pas d'entrée Metabot dans la palette (bouton « Discuter avec Metabot (Ctrl+E) ») ; pas d'icône
+ * « Explain this chart » (survol du bouton Metabot à la place).
  * Les questions sont COLLÉES d'un coup (insertText), comme dans l'original.
  * 0-14,25 s et 181,75 s → fin : face cam / carte de fin de l'original remplacées par des cartes (montage.cartes).
  */
@@ -135,7 +140,7 @@ module.exports = (M) => {
       anchor(55.5); await shot('q2_camembert');
       // 55,9 : bandeau « Metabot n'est pas parfait. Vérifiez les résultats. »
       const bandeau = page.getByText(/n.est pas parfait/).filter({ visible: true }).first();
-      await hoverAt(57.0, bandeau, { dur: 0.9 });
+      await hoverAt(57.0, bandeau, { dur: 0.9, oy: 1.0, dy: 14 });   // juste sous le texte (QA : la flèche cachait « parfait. »)
       await shot('bandeau');
     },
 
@@ -157,6 +162,7 @@ module.exports = (M) => {
       await hoverAt(71.25, vis, { dur: 0.8 });
       await clickAt(71.5, vis, { dur: 0.1 });
       await sleep(800); await peint(); anchor(71.75); await shot('retour_visu');
+      await hoverAt(73.0, null, { xy: { x: 560, y: 470 }, dur: 0.8 });   // curseur au repos dans le graphique (QA : « Éditeur » restait survolé)
       if (M.DEBUG) await M.dump();
     },
 
@@ -166,7 +172,7 @@ module.exports = (M) => {
       if (M.DEBUG) await M.dump();
       const ic = page.getByRole('button', { name: /Expliquer|Explain|Analyser|insight/i }).filter({ visible: true }).first();
       const cible = (await M.vis(ic)) ? ic : page.getByRole('button', { name: /Discuter avec Metabot/ }).first();
-      await hoverAt(79.8, cible, { dur: 1.2 });
+      await hoverAt(77.0, cible, { dur: 0.8 });   // infobulle dès le début de « Metabot reste à portée de clic » (QA)
       await shot('expliquer');
     },
 
@@ -179,6 +185,7 @@ module.exports = (M) => {
       await sql.waitFor(); await peint(); anchor(85.75); await shot('menu_nouveau');
       await hoverAt(86.75, sql, { dur: 0.5 });
       await clickAt(87.0, sql, { dur: 0.1 });
+      await moveTo(520, 330, M.DEBUG ? 0.05 : 0.6);   // hors du chat : le survol d'une bulle y fait apparaître « copier » (QA)
       const cm = page.locator('.cm-content').first();
       await cm.waitFor({ timeout: 15000 }); await peint(); anchor(87.75); await shot('editeur_sql');
       if (M.DEBUG) await M.dump();

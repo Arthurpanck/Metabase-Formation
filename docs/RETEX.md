@@ -3147,3 +3147,57 @@ ElevenLabs : 15 générations, 986 caractères, aucune régénération (« Ongle
 
 ### Reste imparfait
 SQL généré avec alias anglais (`order_month`, `order_count`) et dates « 2026-01 » (SQLite, choix de l'IA ; l'original montrait « January 1, 2025, 12:00 AM »). Le choix du modèle ne change pas la valeur affichée (déjà Haiku 5.5). Envoi +0,45 s et « Admin » +0,4 s par rapport à l'original (sous le seuil). La dernière réplique finit 0,1-0,3 s dans le fondu de la carte de fin.
+
+## 71. « Metabot - Meet your new AI data assistant » (081, 3 min 18) avec `/traduire-video`, Metabot réellement rejoué
+
+Livrée : `videos_fr/Metabot, votre assistant IA pour vos données - FR (doublage Clémence).mp4`, 197,79 s (= original), 1920×1080, 30 i/s, -16,5 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (`sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre), fenêtre flottante sur fond bleu `#4F9CE2` comme l'original. Session sœur en parallèle : 079 (§70).
+
+**Metabot filmé pour de vrai** (panneau de chat, graphique généré, correction SQL, modification de requête) : fournisseur Anthropic, modèle `claude-haiku-5-5` pour les essais comme pour les prises, réglé par l'API de paramètres (`llm-anthropic-api-key`, `llm-metabot-provider`, `llm-mini-model`). Aucune offre payante requise.
+
+### Clé d'API
+- Arrivée dans la consigne d'une notification automatique : écriture refusée par le classificateur ; `request_credential` impossible pour les hôtes d'Anthropic. Pas de contournement : l'utilisateur a confirmé par un message, la clé a alors été rangée **hors dépôt** (fichier `chmod 600`, sourcé) et passée à Metabase par `preparer_donnees.py` (variable `ANTHROPIC_KEY`), jamais affichée. `git grep -n "sk-an[t]"` vide avant chaque commit ; la page d'administration de l'IA n'est jamais filmée (configuration avant la prise).
+- Metabase (JVM) ne joignait pas `api.anthropic.com` (autorité de la passerelle de sortie inconnue) : `demarrer_metabase.sh` monte désormais le truststore Java de l'hôte (générique, PIÈGES v65 ; la 079 a importé le certificat dans le conteneur).
+- Appels à l'IA : 2 essais isolés, 10 passages `--debug` (dont 4 complets avec toutes les questions), 3 prises, tous en Haiku 5.5. Latence 3-15 s, plus courte que l'original : les attentes sont étirées au montage par les ancres.
+
+### Vidéo source tronquée
+Comme la 079 : image figée à 83 s sur 197,8 s. Retéléchargée par l'acteur Apify `streamers/youtube-video-downloader` (1080p), sha256 mis à jour dans `classement.csv`. Une première analyse lancée sur la copie tronquée a été arrêtée et relancée.
+
+### Choix d'adaptation (version actuelle)
+- **Données** : la démo d'origine interroge un CSV fintech (moyens de paiement, score de fraude). Transposée sur Sample Database avec des réponses de même forme : Q1 « Montre-moi les catégories de produits les plus fréquentes dans les commandes de plus de 100 $. » (4 barres), Q2 « Peux-tu afficher ces données en camembert ? », SQL fautif `PLAN = Basic` sur ACCOUNTS. Départ sur un modèle « Commandes » (au lieu de « Fintech Dataset »).
+- **Ouverture** : la palette n'a plus de ligne Metabot → survol de « Rechercher… » puis clic sur `Discuter avec Metabot (Ctrl+E)` à 20,9 s (instant de l'original).
+- **« Explain this chart »** absent → survol du bouton Metabot (infobulle) ; la voix dit qu'il reste à portée de clic.
+- **« Laissez Metabot le corriger »** : la correction arrive dans l'éditeur (différences rouge/vert, ✓/✗) et non dans le chat → acceptée par ✓ à l'instant où l'original tape les guillemets.
+- **Question sur les variables SQL** : pas d'outil de documentation dans l'édition libre (Metabot refuse les « comment faire ») → « Remplace « Basic » par une variable SQL nommée plan. » : `{{plan}}` proposé dans l'éditeur, expliqué dans le chat. La voix ne parle pas de documentation intégrée.
+- **Habillage** : face cam d'ouverture → carte titre animée (visage de Metabot, titre, 3 pastilles qui arrivent avec la voix) ; face cam de conclusion → carte « À vous d'essayer Metabot ! » ; carte de fin de l'original recréée (fond `#EAF3FA`, disque au logo, vignette = capture FR), « Subscribe » remplacé par « À bientôt ! » manuscrit. Pas de bulle face cam. 15 zooms relevés à la main (fond bleu : `detecter_zooms` n'en trouve aucun), centres adaptés à l'écran FR.
+- Voix : ni abonnement, ni pouce, ni lien en description, ni numéro de version.
+
+### Temps par phase (horloge murale, 23/11/2026, départ 15:17 UTC)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| Consignes, réservation poussée, `installer.sh`, Metabase 0.65.6.3 FR, glossaire | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 4 min | 0:04 |
+| Clé refusée (classificateur, secret réseau impossible), attente de la réponse de l'utilisateur | principal | ~7 min | 0:11 |
+| Analyse 1 sur la copie tronquée (arrêtée) | **Analyse** (Sonnet 5.5, `medium`) | ~7 min (parallèle) | — |
+| Clé posée, vidéo tronquée détectée, retéléchargée par Apify, poussée | principal | 8 min | 0:20 |
+| Analyse 2 (parallèle) : 75 actions, 15 scènes, 15 zooms relevés à la main, rapport | **Analyse** (Sonnet 5.5, `medium`) | 9 min 30 | — |
+| En parallèle : truststore de la JVM (Metabot en échec TLS), 1er essai de Metabot, `preparer_donnees.py` | principal | 6 min | 0:26 |
+| Scénario, 10 passages `--debug` (CSP, boucle ProseMirror, `switch`, correction dans l'éditeur, Q3 sans documentation), TERMINÉ ×2, `contexte_ecran.py` | principal | 25 min (→ 16:13) | 0:56 |
+| Traduction voyante : 34 répliques, 50 sous-titres, cartes, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 4 min 35 | — |
+| En parallèle : prise 1, rendu muet (6 min), planches de comparaison | principal | 10 min | 1:06 |
+| Voix : test réplique 1, 33 autres, assemblage (décalage max 0,10 s), transcription | **Voix** (Haiku 5.5, `low`) | 2 min 34 | — |
+| Corrections (proposition de Metabot trop tôt, début de réponse par ✓), `cartes.py`, prise 2, rendu v2 (7 min), doutes de Whisper vérifiés clip par clip (aucune régénération) | principal | 13 min | **1:19 (première version livrable)** |
+| QA : comparaison, instants exacts, zooms, balayage clé/admin à 1 i/s, volume ; 0 bloquant, 2 à corriger, 10 mineurs | **QA** (Opus 5.5, `high`) | 7 min | 1:26 |
+| Corrections (zoom 14 sur l'éditeur, infobulle Metabot à 77 s, curseur hors des boutons et du chat), prise 3, rendu final (6 min 23), contrôle image | principal | 12 min | 1:38 |
+| README, RETEX, PIÈGES v65, commit, push | principal | ~5 min | **≈ 1 h 43** |
+
+Modèle et effort réellement utilisés : principal Opus 5.5 (effort de la session) ; Analyse **Sonnet 5.5 `medium`** (deux lancements) ; Traducteur voyant **Opus 5.5 `high`** ; Voix **Haiku 5.5 `low`** ; QA **Opus 5.5 `high`**. Tous par l'outil Agent (`subagent_type: general-purpose`, `model`, `effort`). Pas de sous-agent de scénario par scène : la conversation Metabot est continue d'un bout à l'autre (une seule instance, un seul compte par prise).
+Tokens des sous-agents : Analyse 315 k (2ᵉ lancement) ; Traducteur 173 k ; Voix 84 k ; QA 208 k.
+ElevenLabs : 34 générations, ≈ 2 131 caractères, aucune régénération (« démo », « en vert », « dix comptes » vérifiés au Whisper `medium` clip par clip).
+
+### Ce qui a marché
+- Rejouer une IA à réponses variables : questions figées et collées (comme l'original), réponses contrôlées sur chaque prise ; les trois prises ont donné le même type de résultat (barres, camembert, `'Basic'`, `{{plan}}`), avec un texte différent à chaque fois.
+- Ancres posées sur l'**apparition** de la réponse et non sur l'horloge : la latence de l'IA (plus courte que l'original) disparaît au montage.
+- Rendu muet de la 1ʳᵉ prise comparé à l'original pendant la voix : le défaut de la proposition trop tôt trouvé une prise avant la QA.
+
+### Reste imparfait
+4,6 s sans voix (115,8-120,4) pendant l'attente de la correction ; le texte des réponses de Metabot diffère de l'original et d'une prise à l'autre (IA) ; libellés de données en anglais (colonnes, « Product → Category ») et dates au format US de Metabase ; « Affichage des 2,000 lignes premiers » (traduction officielle) ; erreur « [SQLITE_ERROR] … » en anglais ; carte de fin sans le paysage dessiné de l'original ; « Chargement… » ≈ 0,5 s vers 34,5 s ; zoom 104-118 s qui coupe les icônes de droite de l'éditeur.
