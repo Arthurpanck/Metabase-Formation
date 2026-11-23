@@ -244,6 +244,8 @@ module.exports = (M) => {
           }
         });
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
+        // infobulle native (attribut title) des champs de la fenêtre « Créer un utilisateur » sous le curseur (« Prénom »)
+        document.querySelectorAll('input[title], textarea[title]').forEach(e => e.removeAttribute('title'));
         // fonction IA hors sujet : entrée « Exploration IA » du menu « + Nouveau » masquée
         document.querySelectorAll('[role="menuitem"]').forEach(e => { if (e.textContent.trim() === 'Exploration IA') e.style.display = 'none'; });
       };
