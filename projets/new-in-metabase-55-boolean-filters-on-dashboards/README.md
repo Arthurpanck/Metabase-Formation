@@ -1,6 +1,6 @@
 # New in Metabase 55: Boolean filters on dashboards (033) → « Filtres booléens sur les tableaux de bord »
 
-Livrée : `videos_fr/Filtres booléens sur les tableaux de bord - FR (doublage Clémence).mp4` (52,5 s = original, Metabase 0.65.6.3 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §67.
+Livrée : `videos_fr/Filtres booléens sur les tableaux de bord - FR (doublage Clémence).mp4` (52,5 s = original, Metabase 0.65.6.3 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §68.
 
 | Fichier | Rôle |
 |---|---|

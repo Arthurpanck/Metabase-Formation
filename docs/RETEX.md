@@ -2982,3 +2982,60 @@ ElevenLabs : 10 répliques, une prise chacune, aucune régénération : ≈ 726 
 
 ### Reste imparfait
 Gabarit de l'e-mail en partie anglais (« Made with Metabase », « Sent by », « vs. previous quarter », « Goal », « Sent from… Manage your subscriptions ») ; trimestres « Q4 2026 » ; dates « 31 octobre, 2026 » (virgule du format Metabase) ; « To » / « Subject » non traduits par Metabase 0.65.6.3 ; frappe « DemoB » au lieu de « demo » ; la vignette de fin contient le curseur de la prise ; pas de double-clic sur le libellé (surlignage accidentel de l'original non reproduit).
+
+## 68. « New in Metabase 55: Boolean filters on dashboards » (033, 52,5 s) avec `/traduire-video`
+
+Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Filtres booléens sur les tableaux de bord - FR (doublage Clémence).mp4`, 52,47 s (= original), 1920×1080, 30 i/s, -16,0 LUFS. Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy, même voix que `metabase-en-2-min`), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.3** (fr, édition libre, thème clair sur le fond bleu `#4F9CE2` de la série).
+
+**Choix de la vidéo.** Trois sessions lancées à quelques secondes d'écart après l'ajout de 6 vidéos (033, 039, 079-082). Une sœur a proposé la répartition par ordre de création (PIÈGES v49) : cette session, la plus ancienne, prend la 033 ; réservation poussée sur `main` à 14:15:56, retirée à la livraison. La 039 est partie chez la sœur (§67), la 082 chez la troisième.
+
+**Consignes particulières respectées.** La voix ne parle ni de version (« In Metabase 55, you can finally… » → « Enfin, un filtre « Booléen » dédié… » ; « Try it out with Metabase 55 » → « À vous d'essayer ! »), ni d'abonnement, de pouce ou de description. **Motion design de l'original répliqué** : l'original n'a ni schéma ni titre animé pendant la démo, mais un **volet bleu** (rectangle né en haut au centre qui s'ouvre jusqu'au plein cadre) et une **carte de fin** (deux vignettes translucides, disque, « Subscribe » manuscrit qui s'écrit). Les deux sont recréés à l'identique de forme, de couleur (`#479BE7`, `#7FB7EF`) et de minutage (calques PNG courts, `cartes.py`), les vignettes montrant le tableau de bord FR filtré Faux / Vrai, le disque le logo de points, et « Subscribe » remplacé par « Merci de votre attention ! » écrit de gauche à droite (police Caveat). La face cam d'ouverture est remplacée par une carte titre animée qui illustre la première réplique : un filtre « Texte ou catégorie » où l'on tape « true » (barré), une flèche, puis le filtre « Booléen » avec « Vrai / Faux » et « Ajouter un filtre » dessinés comme dans Metabase 0.65.
+
+**L'original.** Face cam plein cadre (0-10,4 s), fenêtre Chrome claire sur fond bleu avec bulle face cam, 2 zooms ×1,95. « Secret dashboard » (4 cartes sur Accounts) → crayon → entonnoir → « Boolean » → « Select… » → « Active Subscription » → « Auto-connect » → libellé « Active subscription » → « Save » → widget : False (2,031) → croix → True (464) → face cam (43,3-46,6 s) → volet → carte de fin.
+
+### Choix d'adaptation
+- **Tout existe en 0.65.6.3 FR** : type « Booléen » (« Vrai, faux… ») dans le menu des filtres, panneau « Libellé / Type de filtre ou de paramètre / Valeur par défaut », notification « Connecter automatiquement ce filtre… ? » avec le bouton « Connexion automatique » (étape déjà présente dans l'original), widget à radios « Vrai » (coché par défaut) / « Faux » et bouton « Ajouter un filtre ». Deux passages d'exploration sans tempo (10 min avant la fin de l'analyse) ont suffi ; scénario minuté juste au premier passage.
+- **Données identiques** : la table Accounts de la base d'exemple donne exactement les chiffres de l'original (2 495 ; 2 031 / 464 ; Invite 436, Google 420, Facebook 390 ; avec Vrai : Google 81, Facebook 73, Invite 69). La carte « Source » filtre Invite/Google/Facebook (Twitter et vide exclus, comme l'original). Noms traduits : « Tableau de bord secret », « Abonnements actifs », « Comptes par mois », « Comptes par pays ».
+- 43,3-46,6 s : la face cam n'est pas reproduite, le tableau de bord filtré reste (voix « Colonnes personnalisées ? Prises en charge ! »).
+
+### Temps par phase (horloge murale, 23/11/2026, départ 14:15 UTC = première commande)
+
+| Phase | Qui (modèle, effort) | Durée | Cumul |
+|---|---|---|---|
+| État de `main`, coordination avec 2 sessions sœurs, réservation poussée, consignes (PROCÉDURE, MODÈLES, ENVIRONNEMENT, PIÈGES), vidéo par Git LFS, `installer.sh` | principal (Opus 5.5, effort de la session, non réglé par l'agent) | 2 min | 0:02 |
+| Analyse : planches, transcription, zooms par SIFT (`detecter_zooms` : 0), 22 actions à 4 i/s (10 et 30 i/s par endroits), motion design (7 images), état initial | **Analyse** (Sonnet 5.5, `medium`) | 6 min 27 (14:16:53 → 14:23:20) | 0:08 |
+| En parallèle : Metabase 0.65.6.3 neuf, configuration FR, glossaire, `preparer_donnees.py` (chiffres vérifiés par API), 2 passages d'exploration `--debug --explore`, légende 0/1 corrigée, instantané | principal | ~7 min | — |
+| Scénario minuté, 2 TERMINÉ `--debug --explore`, `contexte_ecran.py` | principal | 3 min (→ 14:26:05) | 0:11 |
+| Traduction voyante : 14 répliques, 16 sous-titres, textes des cartes, 0 bloquant | **Traducteur voyant** (Opus 5.5, `high`) | 2 min 00 | 0:14 |
+| En parallèle : prise 1 (retard max 3,5 s), `cartes.py` (intro, volet, fin), aperçu des calques | principal | ~4 min | — |
+| Voix : test sur la réplique 1, 13 autres, assemblage (décalage max 0,10 s), transcription `medium` | **Voix** (Haiku 5.5, `low`) | 1 min 54 | 0:17 |
+| Doutes de Whisper vérifiés (« bouléen », « Libellez » : homophones, aucune régénération), montage des cartes, rendu d'essai (2 min 43), infobulle de l'anneau → prise 2, rendu v1 (2 min 17) | principal | 5 min | **0:23 (première version livrable)** |
+| Contrôle qualité : bandes à 10 i/s original/FR sur chaque action, voix `medium`, habillage ; 0 bloquant, 3 à corriger, 8 mineurs | **QA** (Opus 5.5, `high`) | 11 min 00 | 0:34 |
+| En parallèle : README du projet, commit intermédiaire poussé (crochet d'arrêt), voix +1 dB (-16,0 LUFS) | principal | — | — |
+| Corrections : infobulles Metabot, de l'anneau et du crayon, volet recalé (46,75-47,5), « dédié à », vignettes sans main ; `--debug --explore`, prise 3, ancre fautive retirée, rendu final avec `--t0` +0,12 (2 min 22), contrôle image par image | principal | 6 min | 0:40 |
+| README, RETEX, PIÈGES v62, fusion de `main` (§67 livré entre-temps), commit, push | principal | ~5 min | **≈ 0 h 45** |
+
+Modèle et effort réellement utilisés :
+- principal : Opus 5.5 (effort de la session, non réglé par l'agent) ;
+- Analyse : **Sonnet 5.5 `medium`** ;
+- Traducteur voyant : **Opus 5.5 `high`** ;
+- Voix : **Haiku 5.5 `low`** ;
+- QA : **Opus 5.5 `high`**.
+
+Tous lancés avec les paramètres `model` et `effort` de l'outil Agent, `subagent_type: general-purpose`. Pas de sous-agent de scénario : vidéo de 52 s, un seul parcours.
+Tokens des sous-agents : Analyse 193 k ; Traducteur 125 k ; Voix 94 k ; QA 232 k.
+ElevenLabs : 14 générations (une prise par réplique, aucune régénération), 604 caractères envoyés.
+
+### Ce qui a marché
+- **Explorer pendant l'analyse** : le parcours FR complet était connu (et la légende 0/1 corrigée) avant la fin du sous-agent Analyse ; le scénario minuté n'a demandé que 3 min.
+- **Recréer l'habillage par calques PNG courts** dans `montage.cartes` (volet en 14 images, éléments qui grandissent en 8) : aucune évolution de `composer.py` nécessaire.
+- **Vignettes de fin = captures du test à vide** : la carte de fin illustre le résultat de la démo au lieu de cadres vides.
+- **Corriger les retards d'affichage au rendu** (`--t0` + 0,12) plutôt que par une prise.
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v62 »)
+1. Booléens SQLite rendus 0/1 dans la légende de l'anneau : `pie.rows`.
+2. Infobulle Metabot en sortie d'édition, infobulle de l'anneau après « Ajouter un filtre » : écarter le curseur tout de suite.
+3. Ancre ajoutée plus tôt que la précédente : retirée d'une copie d'`anchors.json`, rendu avec `--anchors`.
+
+### Reste imparfait
+Pas de bulle face cam (voulu). Nombres au format anglais (2,495), réglage de Metabase. « Active Subscription » et « Created At » restent en anglais (noms de colonnes). Confirmation « connecté automatiquement » ≈ 0,2 s après l'original ; infobulle de l'entonnoir pendant l'approche (12,8 s) ; curseur flèche au lieu du curseur en I dans le champ « Libellé », texte remplacé +0,19 s ; dézoom 2 plus court que l'original ; une infobulle d'anneau s'efface encore 0,5 s après « Ajouter un filtre » (Faux).

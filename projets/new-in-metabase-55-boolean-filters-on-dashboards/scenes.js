@@ -41,7 +41,7 @@ module.exports = (M) => {
 
       // 13,0 → 13,1 : entonnoir « Ajouter un filtre ou un paramètre » ; menu des types
       const entonnoir = page.getByLabel('Ajouter un filtre ou un paramètre').filter({ visible: true }).first();
-      await hoverAt(13.0, entonnoir, { dur: 0.45 });
+      await hoverAt(13.0, entonnoir, { dur: 0.55 });   // part dès le clic : pas d'infobulle « Ajouter un titre ou du texte » (QA)
       await clickAt(13.1, entonnoir, { dur: 0.1 });
       const bool = visible(page.getByText(/^Booléen$/));
       await bool.waitFor(); await peint(); anchor(13.25); await shot('menu_types');
@@ -85,6 +85,8 @@ module.exports = (M) => {
       const sauver = page.getByRole('button', { name: 'Sauvegarder' }).first();
       await hoverAt(23.5, sauver, { dur: 0.7 });
       await clickAt(23.8, sauver, { dur: 0.1 });
+      // le bouton Metabot apparaît sous le curseur (infobulle « Discuter avec Metabot ») : s'en écarter tout de suite (QA)
+      await hoverAt(23.95, null, { xy: { x: 1300, y: 210 }, dur: 0.15 });
       await page.getByText(/Vous êtes en train d.éditer ce tableau de bord/).waitFor({ state: 'hidden' });
       const widget = page.getByRole('button', { name: /Abonnement actif/ }).filter({ visible: true }).first()
         .or(page.getByText('Abonnement actif', { exact: true }).filter({ visible: true }).first()).first();
@@ -100,8 +102,8 @@ module.exports = (M) => {
       const ajouter = visible(page.getByRole('button', { name: /Ajouter un filtre|Mettre à jour le filtre/ }));
       await hoverAt(27.5, ajouter, { dur: 0.5 });
       await clickAt(27.6, ajouter, { dur: 0.1 });
-      await charge('2,031'); anchor(27.9); await shot('faux');
-      await hoverAt(28.5, null, { xy: REPOS, dur: 0.7 });
+      await hoverAt(27.9, null, { xy: REPOS, dur: 0.3 });   // quitter l'anneau avant qu'il se redessine (infobulle, QA)
+      await charge('2,031'); anchor(27.95); await shot('faux');
 
       // 31,5 → 31,7 : croix « Effacer » ; 31,8 → 32,1 : widget ; 33,0 → 33,3 : « Ajouter un filtre » avec « Vrai » (coché par défaut)
       const effacer = page.getByRole('button', { name: 'Effacer' }).filter({ visible: true }).first()
@@ -117,8 +119,8 @@ module.exports = (M) => {
       const ajouter2 = visible(page.getByRole('button', { name: /Ajouter un filtre|Mettre à jour le filtre/ }));
       await hoverAt(33.0, ajouter2, { dur: 0.2 });
       await clickAt(33.3, ajouter2, { dur: 0.1 });
-      await charge('464'); anchor(33.6); await shot('vrai');
-      await hoverAt(33.7, null, { xy: REPOS, dur: 0.4 });
+      await hoverAt(33.6, null, { xy: REPOS, dur: 0.3 });   // idem
+      await charge('464'); anchor(33.65); await shot('vrai');
 
       await at(46.6); anchor(46.6); await shot('fin');
     },
