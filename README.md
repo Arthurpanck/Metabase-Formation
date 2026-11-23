@@ -15,6 +15,7 @@ Ce dépôt sert à **refaire en français des vidéos de démonstration Metabase
 ```
 videos_en/            ← déposez ici les vidéos anglaises à traduire
 videos_fr/            ← vidéos françaises livrées
+videos_fr_entreprise/ ← mêmes vidéos, sans versions, appels YouTube ni offre Cloud (formation en entreprise)
 outils/               ← outils génériques, réutilisables pour toute vidéo
   analyse/            planches d'images horodatées, transcription Whisper, comparaison original/traduit
   metabase/           démarrage Docker, configuration (langue, SMTP factice, partage), utilisateur neuf par prise

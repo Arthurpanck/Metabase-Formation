@@ -1,0 +1,389 @@
+{
+ "_doc": "Retouches pour la version « entreprise » des vidéos FR (videos_fr_entreprise/). Les fonctions Pro / Enterprise sont gardées à la demande de l'utilisateur ; on retire versions, nouveautés, appels YouTube, voix de l'éditeur et offre Cloud. Types : couper (retire image + son du passage), remplacer (nouvelle réplique Clémence à la place du passage, image inchangée).",
+ "videos": [
+  {
+   "n": "001",
+   "slug": "metabase-concepts",
+   "fichier": "Concepts de Metabase - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Davantage de ressources dans la description de la vidéo."
+    }
+   ]
+  },
+  {
+   "n": "004",
+   "slug": "how-to-filter-data",
+   "fichier": "Filtrer des données - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Une question ? Dites-le en commentaire."
+    }
+   ]
+  },
+  {
+   "n": "007",
+   "slug": "creating-bar-charts",
+   "fichier": "Créer des graphiques en barres - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Merci d'avoir regardé, et à bientôt dans la prochaine vidéo.",
+     "par": "Merci d'avoir regardé !"
+    }
+   ]
+  },
+  {
+   "n": "012",
+   "slug": "how-to-create-a-dashboard",
+   "fichier": "Créer un tableau de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Un article sur Markdown est en lien dans la description :",
+     "par": "Le tout, mis en forme en Markdown :"
+    },
+    {
+     "type": "couper",
+     "texte": ": une vidéo y sera consacrée."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Essayez ! Un like si la vidéo vous a plu, et à bientôt dans la prochaine vidéo !",
+     "par": "À vous de jouer !"
+    }
+   ]
+  },
+  {
+   "n": "014",
+   "slug": "how-to-download-data-from-metabase-dashboards",
+   "fichier": "Télécharger les données d'un tableau de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Super nouveauté de Metabase 51 :",
+     "par": "Et c'est très pratique :"
+    }
+   ]
+  },
+  {
+   "n": "015",
+   "slug": "how-to-create-custom-columns",
+   "fichier": "Créer des colonnes personnalisées - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Cette vidéo vous a aidé ? Un pouce levé, et abonnez-vous !"
+    }
+   ]
+  },
+  {
+   "n": "017",
+   "slug": "new-in-metabase-54-custom-expression-ui-and-new-functions",
+   "fichier": "Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions - FR (doublage Clémence).mp4",
+   "nouveau_nom": "L'éditeur d'expressions et ses fonctions - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Metabase 54 améliore l'éditeur d'expressions personnalisées.",
+     "par": "Voici l'éditeur d'expressions personnalisées."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Le « Navigateur de fonctions » propose de nouvelles fonctions à explorer.",
+     "par": "Le « Navigateur de fonctions » propose plein de fonctions à explorer."
+    }
+   ]
+  },
+  {
+   "n": "018",
+   "slug": "conditional-expressions-with-if",
+   "fichier": "Expressions conditionnelles avec if - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "désormais"
+    }
+   ],
+   "intro": {
+    "surtitre": "Expressions personnalisées"
+   }
+  },
+  {
+   "n": "022",
+   "slug": "how-to-work-with-csvs-in-metabase",
+   "fichier": "Travailler avec des CSV dans Metabase - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper_jusqu_a_la_fin",
+     "texte": "Avant de finir, un petit bonus.",
+     "conclusion": "Et voilà ! Merci d'avoir regardé."
+    }
+   ]
+  },
+  {
+   "n": "024",
+   "slug": "pivot-tables",
+   "fichier": "Tableaux croisés dynamiques - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Envie d'autres vidéos ? Un pouce bleu, et abonnez-vous !"
+    }
+   ]
+  },
+  {
+   "n": "025",
+   "slug": "visualizing-data-with-maps",
+   "fichier": "Visualiser des données sur une carte - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "D'autres vidéos ? Un pouce vers le haut, et abonnez-vous à la chaîne !"
+    }
+   ]
+  },
+  {
+   "n": "027",
+   "slug": "new-in-metabase-51-add-more-context-in-your-tooltips",
+   "fichier": "Plus de contexte dans les infobulles - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Bonjour à tous ! Aujourd'hui, je vous présente une fonction que j'aime beaucoup, sortie avec la version 51 de Metabase.",
+     "par": "Bonjour à tous ! Aujourd'hui, je vous présente une fonction que j'aime beaucoup."
+    },
+    {
+     "type": "remplacer",
+     "texte": "C'était déjà possible en partie avec les infobulles ; la nouveauté, c'est que vous choisissez maintenant ce qu'elles affichent.",
+     "par": "Les infobulles le permettaient déjà en partie ; ici, c'est vous qui choisissez ce qu'elles affichent."
+    },
+    {
+     "type": "couper",
+     "texte": "Et n'hésitez pas à nous faire part de vos retours !"
+    }
+   ]
+  },
+  {
+   "n": "028",
+   "slug": "new-in-metabase-55-new-ways-to-visualize",
+   "fichier": "Nouveautés de Metabase 55 - de nouvelles façons de visualiser - FR (doublage Clémence).mp4",
+   "nouveau_nom": "Modifier et combiner les graphiques d'un tableau de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Avec Metabase 55, éditez et combinez les graphiques d'un tableau de bord.",
+     "par": "Éditez et combinez les graphiques d'un tableau de bord."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Il y a plein de nouveautés ; voici mes trois préférées.",
+     "par": "Voici trois possibilités que j'aime beaucoup."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Autre nouveauté : combiner des séries.",
+     "par": "Autre possibilité : combiner des séries."
+    }
+   ],
+   "intro": {
+    "surtitre": "Tableaux de bord",
+    "titre": [
+     "D'autres façons",
+     "de visualiser"
+    ]
+   },
+   "cartes_section": {
+    "section_45": "Possibilité 2",
+    "section_85": "Possibilité 3",
+    "outro_117": "En résumé"
+   }
+  },
+  {
+   "n": "032",
+   "slug": "new-in-metabase-56-filters-on-dashboard-cards-and-in-headings",
+   "fichier": "Nouveautés de Metabase 56 - filtres sur les cartes et les titres - FR (doublage Clémence).mp4",
+   "nouveau_nom": "Filtres sur les cartes et les titres - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Depuis Metabase 56, aussi sur les cartes et les titres.",
+     "par": "Mais aussi sur les cartes et les titres."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Voilà pour les filtres sur cartes et titres de Metabase 56.",
+     "par": "Voilà pour les filtres sur les cartes et les titres."
+    }
+   ],
+   "intro": {
+    "surtitre": "Tableaux de bord"
+   }
+  },
+  {
+   "n": "033",
+   "slug": "new-in-metabase-55-boolean-filters-on-dashboards",
+   "fichier": "Filtres booléens sur les tableaux de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Nouvelle option : « Booléen ».",
+     "par": "Je choisis « Booléen »."
+    }
+   ]
+  },
+  {
+   "n": "034",
+   "slug": "new-in-metabase-51-add-time-grouping-to-your-dashboards",
+   "fichier": "Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord - FR (doublage Clémence).mp4",
+   "nouveau_nom": "Regroupement temporel dans les tableaux de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Une pépite, arrivée avec Metabase 51 !",
+     "par": "Une fonction bien pratique !"
+    },
+    {
+     "type": "couper",
+     "texte": "Désormais,"
+    }
+   ]
+  },
+  {
+   "n": "036",
+   "slug": "new-in-metabase-53-save-questions-in-dashboards",
+   "fichier": "Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4",
+   "nouveau_nom": "Enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "cette nouveauté vous aidera à mieux ranger votre Metabase.",
+     "par": "cette fonction vous aidera à mieux ranger votre Metabase."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Depuis Metabase 53, on peut sauvegarder une question dans un tableau de bord.",
+     "par": "On peut sauvegarder une question directement dans un tableau de bord."
+    },
+    {
+     "type": "remplacer",
+     "texte": "Avec Metabase 53, c'est dans ce tableau de bord qu'on peut la sauvegarder.",
+     "par": "Autant la sauvegarder directement dans ce tableau de bord."
+    },
+    {
+     "type": "couper",
+     "texte": "Désormais,"
+    }
+   ]
+  },
+  {
+   "n": "040",
+   "slug": "from-power-bi-to-metabase",
+   "fichier": "De Power BI à Metabase - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Importez aussi un CSV, et avec Metabase Cloud, même une feuille Google Sheets.",
+     "par": "Importez aussi un fichier CSV."
+    }
+   ]
+  },
+  {
+   "n": "054",
+   "slug": "new-in-metabase-59-data-studio",
+   "fichier": "Le Studio de données - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Chez Metabase, nous sommes ravis de vous présenter le « Studio de données ».",
+     "par": "Voici le « Studio de données »."
+    },
+    {
+     "type": "couper",
+     "texte": "On nous le dit souvent :"
+    },
+    {
+     "type": "couper",
+     "texte": "Notre réponse :"
+    }
+   ]
+  },
+  {
+   "n": "055",
+   "slug": "new-in-metabase-59-transforms",
+   "fichier": "Les transformations - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Et maintenant, tout cela se fait aussi dans Metabase.",
+     "par": "Tout cela peut aussi se faire dans Metabase."
+    }
+   ]
+  },
+  {
+   "n": "059",
+   "slug": "new-in-metabase-64-transform-indexes-lookback-windows-and-more",
+   "fichier": "Index et fenêtre de lookback des transformations - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "Voici quelques améliorations de la transformation des données.",
+     "par": "Voici trois réglages utiles pour transformer vos données."
+    }
+   ]
+  },
+  {
+   "n": "062",
+   "slug": "how-metabase-works-with-your-database",
+   "fichier": "Comment Metabase travaille avec votre base de données - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Avec une offre Metabase Cloud, pas besoin de vous en soucier : on s'en occupe pour vous. Mais"
+    }
+   ]
+  },
+  {
+   "n": "072",
+   "slug": "new-in-metabase-51-multiple-time-breakouts",
+   "fichier": "Plusieurs regroupements par date - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Désormais,"
+    }
+   ]
+  },
+  {
+   "n": "077",
+   "slug": "new-in-metabase-60-visualization-improvements",
+   "fichier": "Améliorations des visualisations - FR (doublage Clémence).mp4",
+   "nouveau_nom": "Figer les lignes et séparer les séries - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "remplacer",
+     "texte": "De petites améliorations, peut-être, mais écoutez bien !",
+     "par": "Deux réglages tout simples, mais très utiles !"
+    },
+    {
+     "type": "remplacer",
+     "texte": "Essayez-les dès maintenant dans Metabase !",
+     "par": "À vous d'essayer !"
+    }
+   ]
+  },
+  {
+   "n": "082",
+   "slug": "metabase-0-37-dashboard-interactivity",
+   "fichier": "L'interactivité des tableaux de bord - FR (doublage Clémence).mp4",
+   "ops": [
+    {
+     "type": "couper",
+     "texte": "Nous avons hâte de voir ce que vous en ferez !"
+    }
+   ]
+  }
+ ]
+}

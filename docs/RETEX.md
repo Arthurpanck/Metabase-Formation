@@ -3453,3 +3453,38 @@ IA (Anthropic, Haiku 5.5) : 19 plans (4 essais, 3 passages `--debug`, 1 essai fi
 
 ### Reste imparfait
 Libellés et formats de Metabase : « janvier 1, 2027 », « novembre 23, 2026 », « +55.96% », « $60 000,00 » ; « Chat IA » et réponses de l'IA différents de l'original ; le titre de la Recherche est choisi par l'IA (« Hausse du chiffre d'affaires en janvier 2027 ») ; « Démarrer la recherche » visible ; l'infobulle du panier moyen s'efface lentement après le zoom 4 (141-147 s) ; la courbe du chiffre d'affaires chute sur le dernier mois (avril 2029 incomplet) ; pas de « Past research projects » (compte neuf).
+
+## 76. Version « formation en entreprise » de toutes les vidéos FR (`videos_fr_entreprise/`), retouche sans refaire les prises
+
+**Demande** : donner les vidéos à des personnes en entreprise qui veulent seulement apprendre : retirer versions, nouveautés,
+appels YouTube, voix de l'éditeur et offre Cloud, **garder** les fonctions Pro / Enterprise, sans toucher à `videos_fr/`.
+Revue préalable : document « Revue des vidéos FR : versions, offres payantes et points à revoir » (33 vidéos relevées).
+
+**Outil générique ajouté** : `outils/montage/retoucher.py` (spec JSON : `couper`, `remplacer`, `couper_jusqu_a_la_fin`,
+`masques`, `incrustations`). Il retouche la vidéo **déjà rendue** : pas besoin de `raw.mkv` ni de Metabase.
+- Localisation : Whisper `small` (fr, mots horodatés) sur une fenêtre autour de l'instant `t` du script (le doublage est calé
+  sur les instants du script, donc ±2 s suffisent ; transcrire les vidéos entières prenait ~3 min de calcul par vidéo).
+- **Comparer au niveau des lettres, pas des mots** : Whisper entend « d avantage » (2 mots) pour « Davantage » et
+  « préférés » pour « préférées » ; une comparaison mot à mot laissait le dernier mot audible après la nouvelle prise.
+- **Ne couper l'image que si les images de part et d'autre se ressemblent** (écart moyen < 1,5 niveau de gris) ; sinon on
+  retire seulement la voix (court silence). Une coupe forcée sur la 001 faisait disparaître d'un coup un tableau de bord en
+  plein fondu de fin : revenu à « son retiré ».
+- Nouvelle prise : même voix (Clémence, `eleven_v4`, API REST), calée sur le 1er mot du passage, au niveau de la **parole**
+  qu'elle remplace (moyenne des fenêtres de 20 ms les plus fortes ; les prises brutes sont ~6 dB plus faibles que le mixage).
+  Phrase plus courte de > 0,8 s et image fixe : l'excédent est retiré ; une prise plus longue que la place disponible est
+  refusée (033 : on a retiré « Nouvelle option : » au lieu de le remplacer).
+- **Cartes de titre** : ne pas peindre un aplat de la couleur `fond` du config : le fond réel (après encodage) est un peu
+  différent et porte l'**ombre douce du panneau** de capture. Patch = couleur du bord gauche de chaque ligne + profil
+  d'ombre relevé sur une ligne vide juste au-dessus (y = 448) ; texte rogné au rectangle. Vérifier la largeur du nouveau
+  surtitre (« Expressions personnalisées » passait sous le panneau : remplacé par « Éditeur de requêtes »).
+- **Écrans de fin « Abonnez-vous »** (011, 017, 022) : `delogo` laisse une traînée (son bord touche le cercle) et un
+  rectangle visible ; mieux : patch interpolé ligne par ligne entre les bords gauche et droit (fond en dégradé vertical),
+  avec le fondu d'entrée de l'écran de fin (017 : 0,74 s).
+- 022 : la carte de section « 6 Connecter Google Sheets » apparaît **avant** la phrase « Avant de finir, un petit bonus » :
+  option `couper_des` pour avancer la coupe ; la conclusion est dite sur l'écran figé des autorisations, puis fondu.
+
+**Bilan** : 26 vidéos retouchées (48 retouches, 26 nouvelles répliques, ≈ 1 200 caractères ElevenLabs), 41 copiées à
+l'identique (même contenu → git ne stocke pas de doublon), 6 renommées. QA : transcription de chaque passage dans la sortie
+(0 mot visé entendu, 26/26 nouvelles répliques reconnues), −16 LUFS conservés, images vérifiées aux coupes, cartes et fins.
+Durée : ~3 h (dont ~1 h 30 d'encodage, `libx264 -preset medium -crf 17` comme `composer.py`).
+Modèles : chef d'orchestre Opus 5.5 (effort élevé) ; aucun sous-agent (tâches courtes et liées entre elles).
