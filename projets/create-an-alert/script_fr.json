@@ -1,0 +1,50 @@
+{
+ "_doc": "Création originale rédigée en voyant l'écran FR réel (Metabase filmé, captures --debug --explore, planches contexte) ; t = début de réplique (storyboard ; réplique 1 avancée de 0,2 s) ; créneaux = t/fin du storyboard ; les « » marquent des libellés visibles à l'écran à ce moment et sont retirés du texte lu ; le bouton « … » est nommé « menu des trois points » (son nom accessible « Déplacer, mettre à la corbeille, et plus… » n'est jamais cité) ; texte_oral pour « 8:00 » (lu « 8 heures ») ; pas de sigle (la pièce jointe CSV est dite « en pièce jointe »).",
+ "repliques": [
+  {
+   "t": 0.2,
+   "texte": "Suivre un chiffre sans ouvrir Metabase ? Configurez une alerte par e-mail."
+  },
+  {
+   "t": 6.4,
+   "texte": "Voici une question enregistrée, avec un « Objectif » à 100. Cette semaine : 103 !"
+  },
+  {
+   "t": 12.6,
+   "texte": "Menu des trois points, puis « Créer une alerte »."
+  },
+  {
+   "t": 17.2,
+   "texte": "Quand prévenir ? S'il y a des résultats, ou si l'on passe au-dessus ou sous l'objectif : ici, au-dessus."
+  },
+  {
+   "t": 25.0,
+   "texte": "Ensuite, la fréquence de vérification : « tous les jours », à « 8:00 ».",
+   "texte_oral": "Ensuite, la fréquence de vérification : tous les jours, à 8 heures."
+  },
+  {
+   "t": 31.0,
+   "texte": "Envoi par e-mail : à vous, et à une collègue, Léa Martin."
+  },
+  {
+   "t": 36.0,
+   "texte": "« Envoyer maintenant » pour tester tout de suite, « Terminé » pour enregistrer."
+  },
+  {
+   "t": 42.2,
+   "texte": "Voici l'e-mail reçu : le graphique, l'objectif atteint, et les résultats en pièce jointe."
+  },
+  {
+   "t": 50.4,
+   "texte": "Pour la modifier ou la supprimer : même menu, « Modifier les alertes »."
+  },
+  {
+   "t": 56.6,
+   "texte": "Pour vous désabonner : votre compte, onglet « Notifications »."
+  },
+  {
+   "t": 61.4,
+   "texte": "Pour recevoir un tableau de bord à date fixe, voyez les abonnements ; l'alerte, elle, dépend du résultat."
+  }
+ ]
+}

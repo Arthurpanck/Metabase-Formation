@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Boîte de réception – Messagerie</title>
+<!-- Messagerie web de démonstration (neutre, sans marque), reprise de la vidéo 039 : affiche le VRAI e-mail d'alerte envoyé
+     par Metabase et sa pièce jointe CSV (donnees/, construit par construire.py). Servie sur l'origine de Metabase par
+     scenes.js (page.route /messagerie-fr/). -->
+<style>
+  @font-face { font-family: Lato; src: url(polices/Lato-Regular.ttf); font-weight: 400; }
+  @font-face { font-family: Lato; src: url(polices/Lato-Bold.ttf); font-weight: 700; }
+  @font-face { font-family: Lato; src: url(polices/Lato-Black.ttf); font-weight: 900; }
+  :root { --fond: #f4f6f9; --bord: #e3e7ee; --texte: #1f2a37; --gris: #66717f; --accent: #2f6fde; --accent-pale: #dce8fb; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font-family: Lato, sans-serif; color: var(--texte); background: var(--fond); overflow: hidden; }
+  svg { display: block; }
+  .haut { height: 64px; display: flex; align-items: center; gap: 18px; padding: 0 20px; }
+  .ico { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #4b5563; }
+  .marque { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; width: 200px; color: #24324a; }
+  .marque .pastille { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #3b82f6, #2563eb); display: grid; place-items: center; }
+  .recherche { flex: 0 1 720px; height: 46px; border-radius: 23px; background: #e7ecf3; display: flex; align-items: center; gap: 12px; padding: 0 18px; color: #5b6573; font-size: 16px; }
+  .espace { flex: 1; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; background: #7c5cc4; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+  .corps { display: flex; height: calc(100% - 64px); }
+  .cote { width: 236px; padding: 8px 12px 0 8px; flex: none; }
+  .nouveau { display: inline-flex; align-items: center; gap: 12px; height: 54px; padding: 0 24px 0 18px; border-radius: 16px; background: var(--accent-pale); color: #17325f; font-weight: 700; font-size: 15px; margin: 0 0 14px 4px; }
+  .dossier { display: flex; align-items: center; gap: 16px; height: 34px; padding: 0 14px 0 22px; border-radius: 0 17px 17px 0; font-size: 14.5px; color: #374151; }
+  .dossier.actif { background: #d6e4fb; font-weight: 700; color: #0f2b5b; }
+  .dossier .n { margin-left: auto; font-size: 13px; font-weight: 700; }
+  .principal { flex: 1; background: #fff; border-radius: 16px; margin: 0 16px 16px 0; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .barre { height: 50px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--bord); color: #4b5563; font-size: 13px; }
+  .barre .ico { width: 36px; height: 36px; }
+  .onglets { display: flex; border-bottom: 1px solid var(--bord); flex: none; }
+  .onglet { width: 230px; height: 52px; display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 14px; color: #4b5563; }
+  .onglet.actif { color: var(--accent); font-weight: 700; box-shadow: inset 0 -3px 0 var(--accent); }
+  .ligne { display: grid; grid-template-columns: 30px 30px 170px 1fr 70px; align-items: start; padding: 12px 18px 12px 14px; border-bottom: 1px solid var(--bord); cursor: pointer; font-size: 14.5px; background: #fff; }
+  .ligne:hover { box-shadow: inset 1px 0 0 #dadce0, inset -1px 0 0 #dadce0, 0 1px 2px rgba(60,64,67,.3); position: relative; z-index: 1; }
+  .ligne .case { width: 16px; height: 16px; border: 2px solid #9aa3ae; border-radius: 3px; margin-top: 2px; }
+  .ligne .de, .ligne .sujet b { font-weight: 700; }
+  .ligne .extrait { color: var(--gris); }
+  .ligne .heure { text-align: right; font-weight: 700; font-size: 13px; padding-top: 2px; }
+  .puces { display: flex; gap: 8px; margin-top: 9px; }
+  .puce { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 14px 0 10px; border: 1px solid #d5dae1; border-radius: 16px; font-size: 13.5px; color: #374151; max-width: 230px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: #fff; }
+  .csv-ic { width: 18px; height: 20px; border-radius: 3px; background: #1e8e3e; color: #fff; font-size: 7.5px; font-weight: 900; display: grid; place-items: center; flex: none; letter-spacing: .2px; }
+  .fichier { display: inline-flex; align-items: center; gap: 12px; height: 58px; padding: 0 22px 0 16px; border: 1px solid #d5dae1; border-radius: 10px; font-size: 14px; background: #fff; cursor: pointer; }
+  .fichier .csv-ic { width: 28px; height: 32px; font-size: 10px; border-radius: 4px; }
+  .fichier small { display: block; color: var(--gris); font-size: 12.5px; margin-top: 2px; }
+  .fichier:hover { box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  .pdf-ic { width: 18px; height: 20px; border-radius: 3px; background: #d93c3c; color: #fff; font-size: 7.5px; font-weight: 900; display: grid; place-items: center; flex: none; letter-spacing: .2px; }
+  .pied { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 12px; color: #8a94a1; }
+  /* vue du message */
+  #vueMessage { display: none; flex: 1; overflow-y: auto; scrollbar-width: none; }
+  #vueMessage::-webkit-scrollbar { display: none; }
+  .entete { padding: 22px 28px 8px 76px; }
+  .entete h1 { font-size: 23px; font-weight: 400; margin: 0; display: flex; align-items: center; gap: 12px; }
+  .etiquette { font-size: 12px; background: #e8ebef; color: #4b5563; border-radius: 4px; padding: 2px 7px; }
+  .exp { display: flex; align-items: flex-start; gap: 14px; padding: 16px 28px 6px 20px; }
+  .exp .av { width: 42px; height: 42px; border-radius: 50%; background: #509ee3; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px; flex: none; }
+  .exp .nom { font-weight: 700; font-size: 14.5px; }
+  .exp .nom span { font-weight: 400; color: var(--gris); font-size: 13px; }
+  .exp .a { font-size: 13px; color: var(--gris); margin-top: 3px; }
+  .exp .h { margin-left: auto; font-size: 13px; color: var(--gris); }
+  #cadre { display: block; width: 100%; border: 0; margin: 0 0 0 0; }
+  .pj { margin: 6px 28px 24px 76px; padding-top: 18px; border-top: 1px solid var(--bord); }
+  .pj .titre { font-size: 14px; font-weight: 700; color: #374151; margin-bottom: 14px; }
+  .vignette { width: 190px; height: 128px; border: 1px solid #d5dae1; border-radius: 8px; overflow: hidden; position: relative; cursor: pointer; background: #f1f3f4; }
+  .vignette img { width: 100%; display: block; }
+  .vignette .bas { position: absolute; left: 0; right: 0; bottom: 0; height: 38px; background: #fff; border-top: 1px solid #e5e7eb; display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 12.5px; white-space: nowrap; overflow: hidden; }
+  .vignette:hover { box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+  .reponses { display: flex; gap: 10px; margin: 0 28px 40px 76px; }
+  .reponses span { border: 1px solid #c5cbd3; border-radius: 18px; padding: 9px 20px; font-size: 14px; color: #374151; }
+  /* visionneuse PDF */
+  #visionneuse { position: fixed; inset: 0; background: rgba(28, 30, 34, .94); display: none; z-index: 10; }
+  #visionneuse .vh { height: 58px; display: flex; align-items: center; gap: 14px; padding: 0 18px; color: #e8eaed; font-size: 15px; }
+  #visionneuse .vh .ico { color: #e8eaed; }
+  #pages { position: absolute; top: 58px; bottom: 0; left: 0; right: 0; overflow-y: auto; scrollbar-width: none; }
+  #pages::-webkit-scrollbar { display: none; }
+  #pages img { display: block; width: 52%; max-width: 900px; margin: 6px auto 18px; box-shadow: 0 2px 10px rgba(0,0,0,.5); background: #fff; }
+  .compteur { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #202124; color: #e8eaed; border-radius: 8px; height: 40px; display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 14px; z-index: 11; display: none; }
+  .compteur b { background: #3c4043; padding: 3px 9px; border-radius: 4px; font-weight: 400; }
+</style>
+</head>
+<body>
+<div class="haut">
+  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="marque"><div class="pastille"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>Messagerie</div>
+  <div class="recherche"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Rechercher dans les messages</div>
+  <div class="espace"></div>
+  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <div class="avatar">D</div>
+</div>
+<div class="corps">
+  <div class="cote">
+    <div class="nouveau"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 20h4L19 9l-4-4L4 16v4z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Nouveau message</div>
+    <div class="dossier actif"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 13l3-8h12l3 8v6H3v-6zm0 0h5l1 2h6l1-2h5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Boîte de réception<span class="n" id="nbNonLus">1</span></div>
+    <div class="dossier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Favoris</div>
+    <div class="dossier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>En attente</div>
+    <div class="dossier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 20l18-8L3 4l3 8-3 8zm3-8h8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Messages envoyés</div>
+    <div class="dossier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v14H6z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Brouillons</div>
+    <div class="dossier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Plus</div>
+  </div>
+  <div class="principal">
+    <div id="vueListe" style="display:flex;flex-direction:column;flex:1">
+      <div class="barre"><div class="ico"><div class="case" style="width:16px;height:16px;border:2px solid #9aa3ae;border-radius:3px"></div></div>
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg></div>
+        <div class="espace"></div><span>1-1 sur 1</span></div>
+      <div class="onglets">
+        <div class="onglet actif"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 13l3-8h12l3 8v6H3v-6zm0 0h5l1 2h6l1-2h5" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Principale</div>
+        <div class="onglet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12V4h8l10 10-8 8L3 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/></svg>Promotions</div>
+        <div class="onglet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.8.8 3 2.6 3.5 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Réseaux sociaux</div>
+      </div>
+      <div class="ligne" id="ligneMessage">
+        <div class="case"></div>
+        <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z" stroke="#9aa3ae" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="de" id="lDe"></div>
+        <div><div class="sujet"><b id="lSujet"></b><span class="extrait" id="lExtrait"></span></div><div class="puces" id="lPuces"></div></div>
+        <div class="heure" id="lHeure"></div>
+      </div>
+      <div class="pied">Dernière activité du compte : il y a 2 minutes</div>
+    </div>
+    <div id="vueMessage">
+      <div class="barre" style="position:sticky;top:0;background:#fff;z-index:2">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M19 12H5m6-6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16v13H4zM3 4h18v3H3zM10 11h4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 7h14M10 4h4M7 7l1 13h8l1-13" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="espace"></div><span>1 sur 1</span></div>
+      <div class="entete"><h1><span id="mSujet"></span><span class="etiquette">Boîte de réception</span></h1></div>
+      <div class="exp"><div class="av">M</div>
+        <div><div class="nom" id="mDe"></div><div class="a">à moi</div></div>
+        <div class="h" id="mHeure"></div></div>
+      <iframe id="cadre" scrolling="no"></iframe>
+      <div class="pj"><div class="titre">Une pièce jointe</div>
+        <div class="fichier" id="pieceCsv"><span class="csv-ic">CSV</span><div><b id="cNom"></b><small id="cInfo"></small></div></div></div>
+      <div class="reponses"><span>Répondre</span><span>Transférer</span></div>
+    </div>
+  </div>
+</div>
+<div id="visionneuse">
+  <div class="vh">
+    <div class="ico" id="fermer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+    <span class="pdf-ic">PDF</span><span id="pNom"></span>
+    <div class="espace"></div>
+    <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+    <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="19" r="1.8" fill="currentColor"/></svg></div>
+  </div>
+  <div id="pages"></div>
+</div>
+<div class="compteur" id="compteur">Page <b id="pNum">1</b> / <span id="pTot"></span><span style="color:#9aa0a6">|</span><span>−</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>+</span></div>
+<script>
+(async () => {
+  const meta = await (await fetch('donnees/meta.json')).json();
+  const csv = meta.pieces.find(p => p.type === 'csv');
+  const $ = id => document.getElementById(id);
+  $('lDe').textContent = meta.de; $('lSujet').textContent = meta.sujet;
+  $('lExtrait').textContent = ' – ' + meta.extrait; $('lHeure').textContent = meta.heure;
+  $('lPuces').innerHTML = `<span class="puce"><span class="csv-ic">CSV</span>${csv.nom}</span>`;
+  $('mSujet').textContent = meta.sujet; $('mHeure').textContent = meta.heure + ' (il y a 0 minute)';
+  $('mDe').innerHTML = `${meta.de} <span>&lt;${meta.de_adresse}&gt;</span>`;
+  $('cNom').textContent = csv.nom; $('cInfo').textContent = csv.lignes + ' lignes · ' + (csv.taille / 1024).toFixed(1).replace('.', ',') + ' Ko';
+  const html = await (await fetch('donnees/message.html')).text();
+  const cadre = $('cadre');
+  cadre.srcdoc = html.replace('<head>', '<head><base href="' + location.href.replace(/[^/]*$/, '') + 'donnees/">'
+    + '<style>@font-face{font-family:Lato;src:url(../polices/Lato-Regular.ttf)}body{margin:0!important}'
+    // le curseur factice du moteur (cursor.js, script d'init) se crée aussi dans le cadre : un seul curseur, celui de la page
+    + '#__fakecur{display:none!important}</style>');
+  await new Promise(r => cadre.onload = r);
+  await Promise.all([...cadre.contentDocument.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  const ajuster = () => { cadre.style.height = cadre.contentDocument.documentElement.scrollHeight + 'px'; };
+  $('ligneMessage').onclick = () => { $('vueListe').style.display = 'none'; $('vueMessage').style.display = 'block'; $('nbNonLus').textContent = ''; ajuster(); };
+  $('fermer').onclick = () => { $('visionneuse').style.display = 'none'; $('compteur').style.display = 'none'; };
+  $('pages').addEventListener('scroll', () => {
+    const imgs = [...$('pages').querySelectorAll('img')], y = $('pages').scrollTop + 200;
+    let n = 1; imgs.forEach((im, i) => { if (im.offsetTop <= y) n = i + 1; }); $('pNum').textContent = n;
+  });
+  /** défilement doux (scénario) : élément, position cible en px, durée en ms */
+  window.defiler = (id, y, ms) => new Promise(res => {
+    const el = $(id), y0 = el.scrollTop, t0 = performance.now(), e = p => p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const f = now => { const p = Math.min(1, (now - t0) / ms); el.scrollTop = y0 + (y - y0) * e(p); p < 1 ? requestAnimationFrame(f) : res(); };
+    requestAnimationFrame(f);
+  });
+  window.messageriePrete = true;
+})();
+</script>
+</body>
+</html>

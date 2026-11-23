@@ -1,0 +1,346 @@
+{
+ "_doc": "Création originale (aucune vidéo d'origine) : ce storyboard est la RÉFÉRENCE DE TEMPO. t / fin = créneau de chaque réplique (s) ; actions = instants cibles de scenes.js (clickAt/hoverAt arrivent sur la cible à t). texte_en = ce que montre la phrase, avec les libellés ANGLAIS officiels de l'interface (pivot de glossaire.py) ; intention_fr = ce que la voix doit faire passer (le texte final est écrit en voyant l'écran FR). Sources : docs/permissions/introduction, data, collections ; docs/people-and-groups/managing ; learn/.../permissions/strategy, data-permissions, collection-permissions (doc_fr/).",
+ "creation": true,
+ "source": null,
+ "duree": 75,
+ "plans": [
+  {
+   "debut": 0,
+   "fin": 4.8,
+   "plan": "carte de titre animée"
+  },
+  {
+   "debut": 4.8,
+   "fin": 19.0,
+   "plan": "schéma animé : personnes -> groupes -> deux familles de droits ; socle Tous les utilisateurs ; cumul"
+  },
+  {
+   "debut": 19.0,
+   "fin": 34.4,
+   "plan": "Admin > Personnes : groupe Ventes, invitation de Camille"
+  },
+  {
+   "debut": 34.4,
+   "fin": 46.6,
+   "plan": "coupe : Autorisations > Données"
+  },
+  {
+   "debut": 46.6,
+   "fin": 62.4,
+   "plan": "onglet Collections"
+  },
+  {
+   "debut": 62.4,
+   "fin": 69.4,
+   "plan": "coupe : session de Camille (badge)"
+  },
+  {
+   "debut": 69.4,
+   "fin": 75,
+   "plan": "carte de fin"
+  }
+ ],
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 4.6,
+   "texte_en": "Open Metabase to your team safely: invite people, organize them in groups, and decide who sees what.",
+   "intention_fr": "Titre/accroche : ouvrir Metabase à son équipe en toute sécurité (inviter, ranger en groupes, régler qui voit quoi).",
+   "actions": [
+    [
+     0.4,
+     "carte",
+     "titre animé"
+    ]
+   ]
+  },
+  {
+   "t": 5.0,
+   "fin": 8.6,
+   "texte_en": "The principle: permissions are given to groups, not to individual people.",
+   "intention_fr": "Le principe : les droits se donnent à des groupes, jamais à une personne.",
+   "actions": [
+    [
+     5.0,
+     "carte",
+     "schéma : personnes -> groupe -> droits"
+    ]
+   ]
+  },
+  {
+   "t": 8.9,
+   "fin": 14.0,
+   "texte_en": "There are two kinds of permissions: data (which databases, query builder or SQL) and collections (view or curate questions and dashboards).",
+   "intention_fr": "Deux familles de droits : les données (quelles bases ; éditeur graphique ou SQL) et les collections (voir ou modifier questions et tableaux de bord).",
+   "actions": [
+    [
+     9.6,
+     "carte",
+     "bloc Données"
+    ],
+    [
+     11.8,
+     "carte",
+     "bloc Collections"
+    ]
+   ]
+  },
+  {
+   "t": 14.3,
+   "fin": 18.6,
+   "texte_en": "Everyone is in the All Users group, and permissions add up: the most permissive one wins.",
+   "intention_fr": "Tout le monde est dans « Tous les utilisateurs » ; les droits se cumulent, le plus permissif l'emporte.",
+   "actions": [
+    [
+     14.5,
+     "carte",
+     "socle Tous les utilisateurs"
+    ],
+    [
+     16.6,
+     "carte",
+     "cumul : le plus permissif"
+    ]
+   ]
+  },
+  {
+   "t": 19.0,
+   "fin": 24.6,
+   "texte_en": "In Admin, People, Groups: Create a group called Sales, then Add.",
+   "intention_fr": "Dans Admin > Personnes > Groupes : créer le groupe « Ventes ».",
+   "actions": [
+    [
+     19.0,
+     "coupe",
+     "page Groupes"
+    ],
+    [
+     20.6,
+     "clic",
+     "Créer un groupe"
+    ],
+    [
+     21.3,
+     "saisie",
+     "Ventes"
+    ],
+    [
+     23.0,
+     "clic",
+     "Ajouter"
+    ]
+   ]
+  },
+  {
+   "t": 24.9,
+   "fin": 33.4,
+   "texte_en": "Then People, Invite someone: Camille, with her email, in the Sales group. Create: she gets an email invitation.",
+   "intention_fr": "Puis « Personnes » > « Inviter quelqu'un » : Camille, son e-mail, groupe « Ventes » ; « Créer » : elle reçoit une invitation par e-mail.",
+   "actions": [
+    [
+     24.6,
+     "clic",
+     "Personnes"
+    ],
+    [
+     26.0,
+     "clic",
+     "Inviter quelqu'un"
+    ],
+    [
+     27.0,
+     "saisie",
+     "Camille Durand, e-mail"
+    ],
+    [
+     29.6,
+     "clic",
+     "Groupes"
+    ],
+    [
+     30.4,
+     "clic",
+     "Ventes"
+    ],
+    [
+     31.5,
+     "clic",
+     "Créer"
+    ],
+    [
+     33.0,
+     "clic",
+     "Terminé"
+    ]
+   ]
+  },
+  {
+   "t": 34.4,
+   "fin": 39.6,
+   "texte_en": "Permissions, Data, Sample Database. First, remove broad access from All Users: Create queries, No.",
+   "intention_fr": "Autorisations > Données > Sample Database : d'abord retirer l'accès large à « Tous les utilisateurs » (« Créer des requêtes » = « Non »).",
+   "actions": [
+    [
+     34.4,
+     "coupe",
+     "grille Données"
+    ],
+    [
+     36.8,
+     "clic",
+     "Tous les utilisateurs"
+    ],
+    [
+     37.9,
+     "clic",
+     "Non"
+    ]
+   ]
+  },
+  {
+   "t": 40.0,
+   "fin": 46.2,
+   "texte_en": "Sales gets Query builder only: no SQL. Save changes, Yes.",
+   "intention_fr": "« Ventes » : « Constructeur de requêtes uniquement » (pas de SQL). Enregistrer, confirmer.",
+   "actions": [
+    [
+     40.6,
+     "clic",
+     "Ventes"
+    ],
+    [
+     41.8,
+     "clic",
+     "Constructeur de requêtes uniquement"
+    ],
+    [
+     44.0,
+     "clic",
+     "Enregistrer les modifications"
+    ],
+    [
+     45.3,
+     "clic",
+     "Oui"
+    ]
+   ]
+  },
+  {
+   "t": 46.6,
+   "fin": 52.6,
+   "texte_en": "Collections, same logic: No access for All Users on Our analytics, and also change sub-collections.",
+   "intention_fr": "Onglet Collections, même logique : « Aucun accès » pour « Tous les utilisateurs » sur « Nos analyses », sous-collections comprises.",
+   "actions": [
+    [
+     46.8,
+     "clic",
+     "Collections"
+    ],
+    [
+     48.6,
+     "clic",
+     "Tous les utilisateurs"
+    ],
+    [
+     49.8,
+     "clic",
+     "Aussi modifier les sous-collections"
+    ],
+    [
+     50.7,
+     "clic",
+     "Aucun accès"
+    ]
+   ]
+  },
+  {
+   "t": 52.9,
+   "fin": 61.6,
+   "texte_en": "Then for Sales: View on the leadership reports collection, Curate on the sales team collection. Save.",
+   "intention_fr": "Pour « Ventes » : « Voir » sur « Rapports de direction », « Gérer » sur « Équipe Ventes ». Enregistrer.",
+   "actions": [
+    [
+     53.2,
+     "clic",
+     "Rapports de direction"
+    ],
+    [
+     54.4,
+     "clic",
+     "Ventes"
+    ],
+    [
+     55.3,
+     "clic",
+     "Voir"
+    ],
+    [
+     56.8,
+     "clic",
+     "Équipe Ventes"
+    ],
+    [
+     57.9,
+     "clic",
+     "Ventes"
+    ],
+    [
+     58.8,
+     "clic",
+     "Gérer"
+    ],
+    [
+     60.0,
+     "clic",
+     "Enregistrer les modifications"
+    ],
+    [
+     61.0,
+     "clic",
+     "Oui"
+    ]
+   ]
+  },
+  {
+   "t": 62.4,
+   "fin": 69.2,
+   "texte_en": "Now signed in as Camille: she sees her two collections, not Finance. And in New, there's no SQL query.",
+   "intention_fr": "Connectée en tant que Camille : ses deux collections, pas « Finance » ; dans « Nouveau », pas de « Requête SQL ».",
+   "actions": [
+    [
+     62.4,
+     "coupe",
+     "accueil de Camille, badge"
+    ],
+    [
+     63.8,
+     "survol",
+     "Rapports de direction"
+    ],
+    [
+     65.0,
+     "survol",
+     "Équipe Ventes"
+    ],
+    [
+     66.6,
+     "clic",
+     "Nouveau"
+    ]
+   ]
+  },
+  {
+   "t": 69.6,
+   "fin": 74.6,
+   "texte_en": "Row and column security and impersonation go further, with the Pro and Enterprise plans.",
+   "intention_fr": "Renvoi, sans capture : sécurité au niveau des lignes et des colonnes, emprunt d'identité = offres Pro et Enterprise. Carte de fin.",
+   "actions": [
+    [
+     69.4,
+     "carte",
+     "carte de fin"
+    ]
+   ]
+  }
+ ]
+}

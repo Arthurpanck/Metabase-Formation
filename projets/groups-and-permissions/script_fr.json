@@ -1,0 +1,53 @@
+{
+ "_doc": "Création originale (pas de vidéo anglaise) rédigée en voyant l'écran FR réel (Metabase 0.65.6.3, planches contexte + aria.yml) ; t = instants du storyboard.json. Les « » marquent des libellés visibles à l'écran à ce moment et sont retirés du texte lu. Non cités entre « » car absents de l'écran au moment de la phrase : Tous les utilisateurs (réplique 4, schéma animé), Finance et Requête SQL (réplique 11 : justement absents de la session de Camille). Apostrophe typographique de « Inviter quelqu’un » conservée (libellé exact). t avancés de 0,2 s pour les répliques 4, 9 et 12. Réplique 12 : « sécurité des lignes et des colonnes » abrège le terme officiel (doc FR : sécurité au niveau des lignes et des colonnes) ; l'usurpation d’identité ne tient pas dans le créneau (5,2 s) : elle figure seulement sur la carte de fin (cartes_fr.json, fin_liens). Mots à surveiller à l'écoute : Enterprise (pas « Entreprise »), SQL (épelé), Metabase, e-mail.",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Ouvrez Metabase à votre équipe, en décidant qui voit quoi."
+  },
+  {
+   "t": 5.0,
+   "texte": "Les droits vont aux groupes, pas aux personnes."
+  },
+  {
+   "t": 8.9,
+   "texte": "Deux familles de droits : les données, puis les collections."
+  },
+  {
+   "t": 14.1,
+   "texte": "Tous les utilisateurs sert de socle, et le plus permissif l'emporte."
+  },
+  {
+   "t": 19.0,
+   "texte": "Dans « Groupes » : « Créer un groupe », nommé « Ventes », puis « Ajouter »."
+  },
+  {
+   "t": 24.9,
+   "texte": "Puis « Inviter quelqu’un » : Camille, son e-mail, le groupe « Ventes ». « Créer » : elle reçoit une invitation."
+  },
+  {
+   "t": 34.4,
+   "texte": "D'abord, « Créer des requêtes » : « Tous les utilisateurs » passe à « Non »."
+  },
+  {
+   "t": 40.0,
+   "texte": "« Ventes » : « Constructeur de requêtes uniquement », sans SQL. Puis enregistrez."
+  },
+  {
+   "t": 46.4,
+   "texte": "Sur « Nos analyses », « Tous les utilisateurs » passe à « Aucun accès », sous-collections aussi."
+  },
+  {
+   "t": 52.9,
+   "texte": "Ensuite, « Ventes » : « Voir » sur « Rapports de direction », « Gérer » sur « Équipe Ventes ». Enregistrez."
+  },
+  {
+   "t": 62.4,
+   "texte": "Camille voit ses deux collections, pas Finance. Et sous « Nouveau », pas de requête SQL."
+  },
+  {
+   "t": 69.4,
+   "texte": "Et la sécurité des lignes et des colonnes ? En Pro et Enterprise."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "titre": "Créer une alerte sur une question",
+ "source": null,
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json donne les instants cibles (référence de tempo)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand"
+ },
+ "montage": {
+  "duree": 69.5,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    15.0,
+    15.6,
+    34.9,
+    35.3,
+    800,
+    400,
+    1.4
+   ],
+   [
+    46.8,
+    47.3,
+    49.5,
+    50.1,
+    560,
+    600,
+    1.4
+   ],
+   [
+    54.1,
+    54.7,
+    55.9,
+    56.35,
+    800,
+    420,
+    1.4
+   ],
+   [
+    56.9,
+    57.5,
+    60.4,
+    61.0,
+    960,
+    420,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.3,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_s1.png",
+    "debut": 1.0,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s2.png",
+    "debut": 3.5,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s3.png",
+    "debut": 4.2,
+    "fin": 5.6,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 61.0,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 61.4,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 61.5,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 61.6,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_c1.png",
+    "debut": 62.3,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_c2.png",
+    "debut": 65.4,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_voir.png",
+    "debut": 64.0,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_l1.png",
+    "debut": 64.4,
+    "fin": 69.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ],
+  "fondu_debut": [
+   5.6,
+   6.2
+  ],
+  "fondu_fin": [
+   71,
+   72
+  ],
+  "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande (fenêtre 1600×900 en (160,100)) : x ∈ [400,1200], y ∈ [250,700]. Z1 fenêtre « Nouvelle alerte » (déclencheur → destinataires), relâché avant le défilement vers les boutons ; Z2 e-mail et pièce jointe ; Z3 « Modifier les alertes » ; Z4 page Notifications",
+  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Calé sur les mots de la voix (Whisper medium) : « chiffre » 0,84, « alerte » 3,5, « e-mail » 4,1 ; « tableau de bord » 62,3, « abonnements » 64,4, « L'alerte » 65,3"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}

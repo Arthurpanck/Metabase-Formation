@@ -1,0 +1,256 @@
+{
+ "_doc": "Création originale (aucune vidéo d'origine) : ce storyboard est la RÉFÉRENCE DE TEMPO. t / fin = créneau de chaque réplique (s) ; actions = instants cibles de scenes.js. texte_en = intention avec les libellés ANGLAIS officiels (pivot du contrôle glossaire.py) ; intention_fr = ce que la voix doit faire passer (texte final écrit en voyant l'écran FR). Sources : docs/questions/alerts, docs/configuring-metabase/email, docs/monitor/alerts-management (doc_fr/). Après la voix, les actions sont recalées sur les mots prononcés.",
+ "source": null,
+ "creation": true,
+ "duree": 70.0,
+ "plans": [
+  {
+   "debut": 0,
+   "fin": 6.2,
+   "plan": "carte de titre animée + schéma question (ligne d'objectif) -> cloche -> e-mail ; fenêtre en fondu 5,6-6,2"
+  },
+  {
+   "debut": 6.2,
+   "fin": 42.2,
+   "plan": "question « Commandes par semaine » -> « … » -> « Créer une alerte » -> déclencheur, fréquence, destinataires, test, Terminé"
+  },
+  {
+   "debut": 42.2,
+   "fin": 50.2,
+   "plan": "coupe : messagerie de démonstration, vrai e-mail d'alerte, pièce jointe CSV"
+  },
+  {
+   "debut": 50.2,
+   "fin": 61.0,
+   "plan": "coupe : question -> « Modifier les alertes » ; coupe : compte > Notifications"
+  },
+  {
+   "debut": 61.0,
+   "fin": 70.0,
+   "plan": "carte de fin : abonnement (tableau de bord, régulier) vs alerte (question, déclenchée par le résultat)"
+  }
+ ],
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 5.6,
+   "texte_en": "Want to keep an eye on a number without opening Metabase? Set up an alert: Metabase emails you when it matters.",
+   "intention_fr": "Le besoin : surveiller un chiffre (commandes, stock bas…) sans y penser ni ouvrir Metabase. La solution : une alerte, envoyée par e-mail quand le résultat le justifie.",
+   "actions": []
+  },
+  {
+   "t": 6.4,
+   "fin": 12.2,
+   "texte_en": "Here is a saved question: orders per week, as a line chart with a goal line at 100. This week, we went over it.",
+   "intention_fr": "Une alerte se règle sur une question enregistrée. Ici « Commandes par semaine », une courbe avec une ligne d'objectif à 100 ; la dernière semaine (103) la dépasse.",
+   "actions": [
+    {
+     "t": 9.6,
+     "action": "survol",
+     "cible": "libellé « Objectif » de la ligne d'objectif"
+    },
+    {
+     "t": 11.4,
+     "action": "survol",
+     "cible": "dernier point (103)"
+    }
+   ]
+  },
+  {
+   "t": 12.6,
+   "fin": 17.0,
+   "texte_en": "Open the question menu and choose Create an alert.",
+   "intention_fr": "Ouvrir le menu « … » de la question, puis « Créer une alerte » : la fenêtre « Nouvelle alerte » s'ouvre.",
+   "actions": [
+    {
+     "t": 14.2,
+     "action": "clic",
+     "cible": "« … » (Déplacer, mettre à la corbeille, et plus…)"
+    },
+    {
+     "t": 15.9,
+     "action": "clic",
+     "cible": "menu « Créer une alerte »"
+    }
+   ]
+  },
+  {
+   "t": 17.2,
+   "fin": 24.8,
+   "texte_en": "First, what should trigger it: when this question has results, or, with a goal line, when results go above or below the goal. We pick above the goal.",
+   "intention_fr": "Le déclencheur : « Quand cette question a des résultats » (toute question), ou, grâce à la ligne d'objectif, quand les résultats dépassent ou passent sous l'objectif. On choisit « Quand les résultats dépassent l'objectif ».",
+   "actions": [
+    {
+     "t": 18.6,
+     "action": "clic",
+     "cible": "liste du déclencheur"
+    },
+    {
+     "t": 19.9,
+     "action": "survol",
+     "cible": "« Quand cette question a des résultats »"
+    },
+    {
+     "t": 21.0,
+     "action": "survol",
+     "cible": "« Quand les résultats passent sous l'objectif »"
+    },
+    {
+     "t": 22.2,
+     "action": "clic",
+     "cible": "« Quand les résultats dépassent l'objectif »"
+    }
+   ]
+  },
+  {
+   "t": 25.0,
+   "fin": 30.8,
+   "texte_en": "Then, how often Metabase checks: every day, at 8 AM.",
+   "intention_fr": "La fréquence de vérification (« Vérifier ») : de « à la minute » à « tous les mois » ; ici « tous les jours », « à » 8:00.",
+   "actions": [
+    {
+     "t": 25.8,
+     "action": "clic",
+     "cible": "Fréquence"
+    },
+    {
+     "t": 26.7,
+     "action": "survol",
+     "cible": "« toutes les heures »"
+    },
+    {
+     "t": 27.5,
+     "action": "clic",
+     "cible": "« tous les jours »"
+    },
+    {
+     "t": 28.6,
+     "action": "clic",
+     "cible": "Heure"
+    },
+    {
+     "t": 29.9,
+     "action": "clic",
+     "cible": "« 8:00 »"
+    }
+   ]
+  },
+  {
+   "t": 31.0,
+   "fin": 35.8,
+   "texte_en": "Where to send it: by email, to you, and you can add a colleague.",
+   "intention_fr": "Les destinataires (« Où voulez-vous envoyer les résultats ? », E-mail) : vous êtes déjà là ; on ajoute une collègue, Léa Martin.",
+   "actions": [
+    {
+     "t": 32.0,
+     "action": "clic",
+     "cible": "champ des destinataires"
+    },
+    {
+     "t": 32.3,
+     "action": "saisie",
+     "cible": "« Léa »"
+    },
+    {
+     "t": 34.2,
+     "action": "clic",
+     "cible": "« Léa Martin »"
+    }
+   ]
+  },
+  {
+   "t": 36.0,
+   "fin": 41.8,
+   "texte_en": "Send now sends a test right away; Done saves the alert.",
+   "intention_fr": "Bas de la fenêtre : « Envoyer maintenant » envoie l'alerte tout de suite pour tester ; « Terminé » l'enregistre (« Votre Alerte est configurée. »).",
+   "actions": [
+    {
+     "t": 36.0,
+     "action": "défilement",
+     "cible": "bas de la fenêtre"
+    },
+    {
+     "t": 38.2,
+     "action": "clic",
+     "cible": "« Envoyer maintenant »"
+    },
+    {
+     "t": 40.4,
+     "action": "clic",
+     "cible": "« Terminé »"
+    }
+   ]
+  },
+  {
+   "t": 42.2,
+   "fin": 49.8,
+   "texte_en": "Here is the email: the chart, the goal reached, and the results attached as a CSV file.",
+   "intention_fr": "Coupe vers la messagerie de démonstration : l'e-mail reçu « Alerte : Commandes par semaine a atteint son objectif », avec le graphique, la phrase « objectif atteint » et les résultats joints en CSV.",
+   "actions": [
+    {
+     "t": 44.0,
+     "action": "clic",
+     "cible": "e-mail dans la boîte de réception"
+    },
+    {
+     "t": 46.4,
+     "action": "défilement",
+     "cible": "jusqu'à la pièce jointe"
+    },
+    {
+     "t": 48.9,
+     "action": "survol",
+     "cible": "pièce jointe CSV"
+    }
+   ]
+  },
+  {
+   "t": 50.4,
+   "fin": 56.0,
+   "texte_en": "To change or delete it later, open the same menu: Edit alerts.",
+   "intention_fr": "Pour modifier ou supprimer l'alerte ensuite : même menu « … », « Modifier les alertes ».",
+   "actions": [
+    {
+     "t": 51.6,
+     "action": "clic",
+     "cible": "« … »"
+    },
+    {
+     "t": 53.0,
+     "action": "clic",
+     "cible": "« Modifier les alertes »"
+    },
+    {
+     "t": 54.6,
+     "action": "survol",
+     "cible": "l'alerte"
+    }
+   ]
+  },
+  {
+   "t": 56.6,
+   "fin": 61.0,
+   "texte_en": "Everyone also finds their alerts in their account settings, under Notifications, where they can unsubscribe.",
+   "intention_fr": "Chacun retrouve aussi ses alertes dans les paramètres de son compte, onglet « Notifications », et peut s'en désabonner (croix).",
+   "actions": [
+    {
+     "t": 58.0,
+     "action": "survol",
+     "cible": "l'alerte"
+    },
+    {
+     "t": 59.4,
+     "action": "survol",
+     "cible": "croix de désabonnement"
+    }
+   ]
+  },
+  {
+   "t": 61.4,
+   "fin": 69.2,
+   "texte_en": "Not to be confused with dashboard subscriptions, which send a dashboard on a schedule: an alert is triggered by a question's result.",
+   "intention_fr": "Renvoi vers la vidéo « Abonnements aux tableaux de bord » : l'abonnement envoie régulièrement un tableau de bord ; l'alerte part quand le résultat d'une question le demande. Carte de fin (sans appel à s'abonner).",
+   "actions": []
+  }
+ ]
+}

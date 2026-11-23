@@ -1,0 +1,295 @@
+{
+ "titre": "Groupes et autorisations dans Metabase",
+ "source": null,
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json donne les instants cibles (référence de tempo)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Morel",
+  "email_prefixe": "alex.morel"
+ },
+ "montage": {
+  "duree": 75.5,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    20.0,
+    20.5,
+    23.6,
+    24.1,
+    1000,
+    330,
+    1.4
+   ],
+   [
+    25.5,
+    26.0,
+    33.4,
+    33.9,
+    800,
+    480,
+    1.4
+   ],
+   [
+    35.0,
+    35.5,
+    43.9,
+    44.4,
+    560,
+    420,
+    1.4
+   ],
+   [
+    47.3,
+    47.8,
+    59.0,
+    59.5,
+    420,
+    400,
+    1.4
+   ],
+   [
+    65.2,
+    65.7,
+    69.3,
+    69.7,
+    1200,
+    250,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 19.0,
+    "fondu": 0.4,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.5,
+    "fin": 4.6,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_titre.png",
+    "debut": 5.0,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_p1.png",
+    "debut": 5.3,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_p2.png",
+    "debut": 5.5,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_p3.png",
+    "debut": 5.7,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_g1.png",
+    "debut": 6.1,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_g2.png",
+    "debut": 6.3,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_f1.png",
+    "debut": 6.6,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.5,
+    "revelation": "gauche_droite",
+    "bord": 60
+   },
+   {
+    "image": "cartes/sch_f2.png",
+    "debut": 9.6,
+    "fin": 16.3,
+    "fondu": 0.3,
+    "fondu_entree": 0.5,
+    "revelation": "gauche_droite",
+    "bord": 60
+   },
+   {
+    "image": "cartes/sch_donnees.png",
+    "debut": 10.6,
+    "fin": 16.3,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_coll.png",
+    "debut": 12.0,
+    "fin": 16.3,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_socle.png",
+    "debut": 14.3,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_cumul.png",
+    "debut": 16.6,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_c1.png",
+    "debut": 16.8,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "cartes/sch_c2.png",
+    "debut": 17.0,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "cartes/sch_c3.png",
+    "debut": 17.3,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.2
+   },
+   {
+    "image": "cartes/sch_regle.png",
+    "debut": 17.7,
+    "fin": 18.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/badge.png",
+    "debut": 62.6,
+    "fin": 68.9,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 69.0,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 69.4,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 69.5,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 69.6,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_voir.png",
+    "debut": 70.0,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_l1.png",
+    "debut": 70.3,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_l2.png",
+    "debut": 70.9,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_note.png",
+    "debut": 72.0,
+    "fin": 75.5,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ],
+  "fondu_debut": [
+   18.6,
+   19.0
+  ],
+  "fondu_fin": [
+   80,
+   81
+  ],
+  "_zooms": "×1,4 à point fixe (px CSS de la fenêtre 1600×900 posée en (160,100)) : Z1 « Créer un groupe », Z2 fenêtre « Créer un utilisateur », Z3 grille Données (sortie avant « Enregistrer les modifications », en haut à droite), Z4 barre des collections + grille (sortie avant l'enregistrement), Z5 menu « Nouveau » de Camille ; zone sans bande pour f=1,4 : x ∈ [400,1200], y ∈ [250,700]",
+  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Calé sur les mots de voix_fr.wav (Whisper medium) : « droits » 5,3, « groupe » 6,0, « familles » 9,2, « données » 10,7, « collections » 12,0, « Tous les utilisateurs » 14,2, « plus permissif » 16,7, « l'emporte » 17,6 ; badge de session 62,6-68,9 ; carte de fin 69,0 (voile qui descend), étiquettes sur « sécurité des lignes » 70,0 et « Pro et Enterprise » 71,9"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "demo": {
+  "camille_email": "camille.durand@example.com",
+  "camille_password": "Ventes-Demo-2026!"
+ }
+}
