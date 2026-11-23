@@ -1,0 +1,6 @@
+/* Ajouts de la traduction française non officielle */
+.docfr-bandeau{position:relative;z-index:100000;margin:0;padding:4px 12px;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:#fff8e1;color:#5d4500;border-bottom:1px solid #f0d78c;text-align:center}
+.docfr-bandeau a{color:#3b5bdb;text-decoration:underline}
+html[data-theme="dark"] .docfr-bandeau{background:#3a3220;color:#f5e6b8;border-color:#6b5a2a}
+html[data-theme="dark"] .docfr-bandeau a{color:#9db4ff}
