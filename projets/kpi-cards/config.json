@@ -1,0 +1,177 @@
+{
+ "titre": "Les cartes d'indicateurs : nombre, tendance, jauge et progression",
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json (instants cibles) sert de référence de tempo",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "même géométrie que la série (077) : fenêtre 1611 px de large à y=123 sur fond bleu #4F9CE2",
+ "viewport": {
+  "w": 1520,
+  "h": 786
+ },
+ "dpr": 1.5789,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "admin.demo"
+ },
+ "montage": {
+  "duree": 75.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1611,
+  "fenetre_haut": 123,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "fondu_fin": [
+   74.4,
+   75.0
+  ],
+  "zooms": [
+   [
+    16.0,
+    16.6,
+    20.3,
+    20.9,
+    365,
+    470,
+    1.4
+   ],
+   [
+    29.9,
+    30.5,
+    39.4,
+    40.0,
+    365,
+    290,
+    1.4
+   ],
+   [
+    45.5,
+    46.1,
+    51.2,
+    51.8,
+    365,
+    290,
+    1.4
+   ],
+   [
+    61.2,
+    61.8,
+    64.6,
+    65.2,
+    760,
+    290,
+    1.35
+   ],
+   [
+    65.6,
+    66.2,
+    68.6,
+    69.2,
+    420,
+    493,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.4,
+    "fin": 4.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_titre.png",
+    "debut": 5.2,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_cadre.png",
+    "debut": 5.4,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/sch_c1.png",
+    "debut": 6.7,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_c2.png",
+    "debut": 7.3,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_c3.png",
+    "debut": 7.9,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/sch_c4.png",
+    "debut": 8.5,
+    "fin": 11.0,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 69.2,
+    "fin": 75,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 69.6,
+    "fin": 75,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 69.8,
+    "fin": 75,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 70.0,
+    "fin": 75,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   }
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}

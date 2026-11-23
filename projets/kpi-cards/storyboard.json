@@ -1,0 +1,128 @@
+{
+ "titre": "Les cartes d'indicateurs : nombre, tendance, jauge et progression",
+ "creation": true,
+ "_note": "création originale sans vidéo d'origine : ce storyboard est la référence de tempo (instants cibles). texte_en = intention en anglais (pivot pour glossaire.py et contexte_ecran.py), texte = brouillon FR, image = actions minutées de scenes.js.",
+ "duree": 75.0,
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 4.8,
+   "texte_en": "Key indicator cards: Number, Trend, Gauge and Progress.",
+   "texte": "Les cartes d'indicateurs : nombre, tendance, jauge et progression.",
+   "image": "carte titre"
+  },
+  {
+   "t": 5.2,
+   "fin": 11.4,
+   "texte_en": "At the top of a monitoring dashboard, each key figure gets its card. Let's see which one to choose.",
+   "texte": "En haut d'un tableau de bord de pilotage, chaque chiffre clé a sa carte. Voyons laquelle choisir.",
+   "image": "schéma : tableau de bord, quatre cartes qui apparaissent (Nombre, Tendance, Jauge, Progression)"
+  },
+  {
+   "t": 11.8,
+   "fin": 15.4,
+   "texte_en": "For a single key figure, the Number card: one result, displayed big.",
+   "texte": "Pour un chiffre clé, la carte « Nombre » : un seul résultat, en grand.",
+   "image": "question Chiffre d'affaires 1 510 621,68 ; survol 13.4"
+  },
+  {
+   "t": 15.5,
+   "fin": 22.0,
+   "texte_en": "In its settings, set the number of decimal places to zero, add a suffix, the euro sign, then save.",
+   "texte": "Dans ses réglages, zéro décimale, un suffixe « € », puis sauvegardez.",
+   "image": "roue 15.6 ; Nombre de décimales 16.9 ; Ajouter un suffixe 18.3 ; Sauvegarder 20.2 ; Sauvegarder (fenêtre) 21.0"
+  },
+  {
+   "t": 22.4,
+   "fin": 27.0,
+   "texte_en": "To follow a change, group the same figure by month and choose Trend.",
+   "texte": "Pour suivre une évolution, regroupez le chiffre par mois et choisissez « Tendance ».",
+   "image": "coupe 22.4 vers la courbe ; Visualisation 24.3 ; Tendance 25.8"
+  },
+  {
+   "t": 27.2,
+   "fin": 30.4,
+   "texte_en": "It shows the last month and its change versus the previous month, in green when it goes up.",
+   "texte": "Elle affiche le dernier mois et sa variation : en vert, une hausse.",
+   "image": "survol +7.4% MdM 28.4"
+  },
+  {
+   "t": 30.5,
+   "fin": 36.8,
+   "texte_en": "Add a comparison with a custom value: the 25,000 goal. The gap shows in red.",
+   "texte": "Ajoutez une comparaison, une valeur personnalisée : l'objectif de 25 000. L'écart s'affiche en rouge.",
+   "image": "roue 30.6 ; Ajouter une comparaison 31.6 ; Valeur personnalisée… 32.5 ; Valeur 25000 33.4 ; Libellé Objectif 34.3 ; Terminé 35.6"
+  },
+  {
+   "t": 37.0,
+   "fin": 41.2,
+   "texte_en": "In Display, Compact number rounds it to 20.6k. Save.",
+   "texte": "Dans « Affichage », « Nombre compact » l'arrondit : 20,6k. Sauvegardez.",
+   "image": "Affichage 37.2 ; Nombre compact 38.3 ; Sauvegarder 40.0 / 40.7"
+  },
+  {
+   "t": 41.5,
+   "fin": 45.6,
+   "texte_en": "To place a score, the Gauge: here, the average product rating.",
+   "texte": "Pour situer un score, la « Jauge » : ici, la note moyenne des produits.",
+   "image": "coupe 41.6 vers 3,47 ; Visualisation 43.4 ; Jauge 44.5"
+  },
+  {
+   "t": 45.7,
+   "fin": 51.6,
+   "texte_en": "Define the ranges: red below 2.5, orange up to 4, green up to 5.",
+   "texte": "Définissez les plages : rouge sous 2,5, orange jusqu'à 4, vert jusqu'à 5.",
+   "image": "roue 45.8 ; Max 2.5 46.9 ; Min 2.5 47.9 ; Max 4 48.8 ; Min 4 49.6 ; Max 5 50.4 ; Sauvegarder 51.8 / 52.5"
+  },
+  {
+   "t": 53.4,
+   "fin": 59.0,
+   "texte_en": "For a figure against a target, Progress: 354 orders last month, for a goal of 400.",
+   "texte": "Pour un chiffre face à un objectif, la « Progression » : 354 commandes le mois dernier, pour un objectif de 400.",
+   "image": "coupe 53.4 vers 354 ; Visualisation 54.8 ; Progression 55.8 ; roue 56.6 ; Objectif 400 57.5 ; Sauvegarder 59.3 / 60.0"
+  },
+  {
+   "t": 60.2,
+   "fin": 65.8,
+   "texte_en": "Back on the dashboard, the four cards line up at the top: the essentials at a glance.",
+   "texte": "Sur le tableau de bord, les quatre cartes s'alignent en haut : l'essentiel d'un coup d'œil.",
+   "image": "fil d'Ariane Pilotage des ventes 61.3 ; tableau de bord 61.6 ; survol de la ligne 64.0"
+  },
+  {
+   "t": 65.9,
+   "fin": 69.2,
+   "texte_en": "Below, conditional formatting colors a table's cells according to their value.",
+   "texte": "Dessous, la mise en forme conditionnelle colore les cellules d'un tableau selon leur valeur.",
+   "image": "survol colonne Somme de Total 66.2"
+  },
+  {
+   "t": 69.8,
+   "fin": 73.6,
+   "texte_en": "To build the dashboard itself, see our video Create a dashboard.",
+   "texte": "Pour construire le tableau de bord lui-même, voyez notre vidéo « Créer un tableau de bord ».",
+   "image": "carte de fin"
+  }
+ ],
+ "plans": [
+  {
+   "debut": 0,
+   "fin": 5.0,
+   "quoi": "carte titre animée (fond bleu, logo de points, paysage)"
+  },
+  {
+   "debut": 5.0,
+   "fin": 11.6,
+   "quoi": "schéma animé : maquette de tableau de bord, quatre cartes d'indicateurs qui apparaissent une à une avec leur nom"
+  },
+  {
+   "debut": 11.6,
+   "fin": 69.4,
+   "quoi": "démonstration réelle dans Metabase 0.65.6.3 (scenes.js) : 4 questions transformées, coupes entre elles, puis tableau de bord"
+  },
+  {
+   "debut": 69.4,
+   "fin": 75.0,
+   "quoi": "carte de fin « Merci de votre attention ! » + renvoi « Créer un tableau de bord »"
+  }
+ ]
+}

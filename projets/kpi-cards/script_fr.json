@@ -1,0 +1,67 @@
+{
+ "_doc": "Création originale (pas de vidéo anglaise) « Les cartes d'indicateurs : nombre, tendance, jauge et progression » (75 s, voix Clémence, vouvoiement, sans sous-titres à l'image). t = instants FIXES du storyboard.json (une réplique par phrase, 14). Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.6.3, contexte.md + aria.yml) et ne sont pas lus ; texte_oral, quand il existe, est le texte à synthétiser (nombres en toutes lettres, « € » lu « euro », « 20,6k » lu « vingt virgule six k »). Adaptations à l'écran : la tendance part d'une question déjà regroupée par mois (« Chiffre d'affaires par mois », coupe à 22,4 s), d'où « le même chiffre par mois » sans geste de regroupement ; plage du milieu de la jauge jaune (#E8B921), pas orange ; « mise en forme conditionnelle » du tableau non citée (libellé absent des captures) : « un tableau coloré selon ses valeurs » ; “Créer un tableau de bord” = titre de notre vidéo, affiché sur la carte de fin (voir_aussi de cartes_fr.json) : entre guillemets anglais, car ce n'est pas un libellé de Metabase (glossaire.py contrôle les « » contre l'écran). Mots à surveiller à l'écoute : « 20,6k » (vingt virgule six k), « 2,5 », « 354 », « Progression » (nom seul en début de groupe), « Jauge », « Plages ». Aucune mention d'abonnement, de description, de pouce, de version ni de nouveauté, aucune fonction Pro. Écrit en voyant les 14 planches de travail/kpi-cards/contexte/ et les captures travail/kpi-cards/ecran/.",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Cartes d'indicateurs : nombre, tendance, jauge et progression."
+  },
+  {
+   "t": 5.2,
+   "texte": "En tête d'un tableau de bord, chaque chiffre clé a sa carte. Laquelle choisir ?"
+  },
+  {
+   "t": 11.8,
+   "texte": "Un chiffre clé ? La carte « Nombre », en grand."
+  },
+  {
+   "t": 15.5,
+   "texte": "Dans les réglages : « Nombre de décimales » à zéro, « Ajouter un suffixe » : €. Puis sauvegardez.",
+   "texte_oral": "Dans les réglages : Nombre de décimales à zéro, Ajouter un suffixe : euro. Puis sauvegardez."
+  },
+  {
+   "t": 22.4,
+   "texte": "Pour une évolution : le même chiffre par mois, en « Tendance »."
+  },
+  {
+   "t": 27.2,
+   "texte": "Le dernier mois, et sa hausse en vert."
+  },
+  {
+   "t": 30.5,
+   "texte": "Comparez-la à un objectif : « Valeur personnalisée », 25 000. L'écart, en rouge.",
+   "texte_oral": "Comparez-la à un objectif : Valeur personnalisée, vingt-cinq mille. L'écart, en rouge."
+  },
+  {
+   "t": 37.0,
+   "texte": "Dans « Affichage », « Nombre compact » : 20,6k. Sauvegardez.",
+   "texte_oral": "Dans Affichage, Nombre compact : vingt virgule six k. Sauvegardez."
+  },
+  {
+   "t": 41.5,
+   "texte": "Pour situer un score, la « Jauge » : ici, la note moyenne."
+  },
+  {
+   "t": 45.7,
+   "texte": "Définissez les « Plages » : rouge sous 2,5, jaune jusqu'à 4, vert jusqu'à 5.",
+   "texte_oral": "Définissez les Plages : rouge sous deux virgule cinq, jaune jusqu'à quatre, vert jusqu'à cinq."
+  },
+  {
+   "t": 53.4,
+   "texte": "Face à un objectif, la « Progression » : 354 commandes, pour 400 visées.",
+   "texte_oral": "Face à un objectif, la Progression : trois cent cinquante-quatre commandes, pour quatre cents visées."
+  },
+  {
+   "t": 60.2,
+   "texte": "Sur le tableau de bord, les quatre cartes : l'essentiel d'un coup d'œil."
+  },
+  {
+   "t": 65.9,
+   "texte": "Dessous, un tableau coloré selon ses valeurs."
+  },
+  {
+   "t": 69.8,
+   "texte": "À suivre : notre vidéo “Créer un tableau de bord”.",
+   "texte_oral": "À suivre : notre vidéo Créer un tableau de bord."
+  }
+ ]
+}
