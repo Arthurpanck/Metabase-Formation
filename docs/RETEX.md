@@ -3494,3 +3494,36 @@ Modèles : chef d'orchestre Opus 5.5 (effort élevé) ; aucun sous-agent (tâche
 incrustation plein cadre de la carte de fin propre de la 008 (logo + « Merci d'avoir regardé ! »), fondu d'entrée 0,3 s,
 posée à l'instant de transition détecté automatiquement (dernier moment où l'image cesse de converger vers l'image finale).
 Vidéos retouchées au total : 31 sur 67 (028, 032, 054 et 055 l'étaient déjà).
+
+## 77. Trois playlists YouTube pour `videos_fr_entreprise/` (Débutant, Intermédiaire, Avancé)
+
+Les 67 vidéos sont rangées dans `1-debutant/` (25 vidéos, 68 min 38 s), `2-intermediaire/` (26 vidéos, 78 min 37 s) et
+`3-avance/` (16 vidéos, 52 min 23 s), nommées `NN - Titre.mp4`, avec `git mv` (67 renommages R100, aucun réencodage,
+`videos_fr/` intact). Titres, descriptions prêtes à coller et raisons du placement : `PLAYLISTS.md` et `playlists.json`.
+
+- **Source du contenu** : le texte dit (`script_fr.json`), corrigé par `RETOUCHES.md` (exemple : la fin Google Sheets de la
+  vidéo CSV n'existe plus), plus une planche de 6 images par vidéo. Le résumé du xlsx ne couvre que 55 vidéos : les
+  12 autres (créations originales, 033, 039, 066, 079, 081, 082) ont été lues directement.
+- **Le niveau anglais n'est qu'un indice.** Les modèles, l'Offset, les Sankey, les boîtes à moustaches et les jointures sur
+  expression passent d'Avancé à Intermédiaire : c'est le travail de l'analyste, dans l'éditeur graphique. Les tableaux
+  croisés et les filtres courts de tableau de bord (booléen, regroupement temporel, cartes et titres) passent en Débutant,
+  pour garder tous les filtres de tableau de bord ensemble.
+- **Les renvois internes des vidéos guident l'ordre.** « À suivre : Créer un tableau de bord » (cartes d'indicateurs), « voyez
+  notre vidéo Paramètres et filtres SQL » (éditeur SQL), « Pour d'autres besoins : les abonnements » (lien public) : ce sont
+  des prérequis gratuits. Les titres reprennent les mêmes mots-clés (« Paramètres SQL… »).
+- **Relecture à l'aveugle utile** : le sous-agent, qui ne voyait que les données, a repéré deux erreurs d'ordre que j'avais
+  laissées passer. D'abord Metabot, dont la moitié SQL (« remplace Basic par une variable SQL ») suppose les variables :
+  la vidéo passe d'Intermédiaire à Avancé, juste avant la génération de SQL par l'IA. Ensuite l'ordre colonnes
+  personnalisées puis expressions, qu'il fallait inverser. Il a aussi proposé 14 titres plus nets ; j'en ai repris 13 et
+  adapté le 14ᵉ (« sans axe » était inexact).
+- **Notions jamais montrées** (créer un événement, créer un extrait SQL, régler une ligne d'objectif, autorisations
+  d'import CSV) : signalées par une note dans la description plutôt que par un déplacement. Ce sont des sujets pour de
+  futures créations originales.
+- **Contrôles par script** : 67 fichiers et 67 entrées JSON identiques, aucun à la racine, titres de 70 caractères au plus et
+  sans doublon, aucune version (titres, fichiers, descriptions), chaque prérequis cité existe et se trouve avant, chaque
+  renvoi « « Titre » (Playlist, n° NN) » pointe vers la bonne vidéo, tous les liens Markdown du dossier résolus.
+- `RETOUCHES.md` renvoie vers les fichiers actuels, `README.md` décrit les playlists, `retouches.json` gagne
+  `fichier_actuel`.
+
+Durée : ≈ 30 min de bout en bout, dont ≈ 6 min pour la relecture. Modèles : chef d'orchestre Opus 5.5 ; sous-agent de
+relecture critique Opus 5.5, effort `high`, qui ne voyait que le texte dit, les niveaux d'origine et la proposition.

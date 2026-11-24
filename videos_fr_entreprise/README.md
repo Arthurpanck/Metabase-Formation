@@ -6,6 +6,21 @@ chaîne YouTube ou à un lancement de version. **Les originaux de `videos_fr/` n
 Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein (Bibliothèque, Studio de données,
 transformations en Python, mentions « avec Metabase Pro »).
 
+## Playlists
+
+Les 67 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+`NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
+sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
+
+| Dossier | Playlist | Vidéos | Durée |
+| --- | --- | --- | --- |
+| [1-debutant/](1-debutant/) | Débutant | 25 | 68:38 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 26 | 78:37 |
+| [3-avance/](3-avance/) | Avancé | 16 | 52:23 |
+
+Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
+renvoie chaque vidéo retouchée vers son fichier actuel.
+
 ## Ce qui a été retiré
 
 - **Versions et nouveautés** : « Nouveautés de Metabase 54 », « Depuis Metabase 56 », « Une pépite, arrivée avec Metabase 51 »,
@@ -34,16 +49,16 @@ Retouche légère des vidéos déjà rendues, avec `outils/montage/retoucher.py`
 réplique, durée avant → après) est dans [RETOUCHES.md](RETOUCHES.md) ; la liste des retouches demandées dans
 [retouches.json](retouches.json).
 
-Six vidéos sont **renommées** (titre sans version) :
+Six vidéos ont été **renommées** lors de la retouche (titre sans version), puis toutes ont pris leur titre de playlist :
 
-| Avant (`videos_fr/`) | Après |
-| --- | --- |
-| Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions |
-| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord |
-| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord |
-| Améliorations des visualisations | Figer les lignes et séparer les séries |
+| Avant (`videos_fr/`) | Après (retouche) | Fichier actuel |
+| --- | --- | --- |
+| Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion](2-intermediaire/04%20-%20Éditeur%20d'expressions%20Metabase%20-%20formatage,%20fonctions,%20autocomplétion.mp4) |
+| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [21 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/21%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [20 - Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/20%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [19 - Regroupement temporel - un tableau de bord Metabase par mois ou année](1-debutant/19%20-%20Regroupement%20temporel%20-%20un%20tableau%20de%20bord%20Metabase%20par%20mois%20ou%20année.mp4) |
+| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [16 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/16%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Améliorations des visualisations | Figer les lignes et séparer les séries | [17 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/17%20-%20Figer%20lignes%20et%20colonnes,%20séparer%20les%20séries%20dans%20Metabase.mp4) |
 
 ## Contrôles faits
 

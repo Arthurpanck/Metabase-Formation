@@ -1,5 +1,5 @@
 {
- "_doc": "Retouches pour la version « entreprise » des vidéos FR (videos_fr_entreprise/). Les fonctions Pro / Enterprise sont gardées à la demande de l'utilisateur ; on retire versions, nouveautés, appels YouTube, voix de l'éditeur et offre Cloud. Types : couper (retire image + son du passage), remplacer (nouvelle réplique Clémence à la place du passage, image inchangée).",
+ "_doc": "Retouches pour la version « entreprise » des vidéos FR (videos_fr_entreprise/). Les fonctions Pro / Enterprise sont gardées à la demande de l'utilisateur ; on retire versions, nouveautés, appels YouTube, voix de l'éditeur et offre Cloud. Types : couper (retire image + son du passage), remplacer (nouvelle réplique Clémence à la place du passage, image inchangée). « fichier » = nom dans videos_fr/ ; « nouveau_nom » = nom donné à la retouche ; « fichier_actuel » = chemin dans videos_fr_entreprise/ après le rangement en playlists (PLAYLISTS.md).",
  "videos": [
   {
    "n": "001",
@@ -10,7 +10,8 @@
      "type": "couper",
      "texte": "Davantage de ressources dans la description de la vidéo."
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/03 - Concepts clés de Metabase - questions, tableaux de bord et collections.mp4"
   },
   {
    "n": "004",
@@ -21,7 +22,8 @@
      "type": "couper",
      "texte": "Une question ? Dites-le en commentaire."
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/06 - Filtrer des données dans Metabase - texte, nombres, dates, booléens.mp4"
   },
   {
    "n": "007",
@@ -33,7 +35,8 @@
      "texte": "Merci d'avoir regardé, et à bientôt dans la prochaine vidéo.",
      "par": "Merci d'avoir regardé !"
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/09 - Graphique en barres dans Metabase - créer, trier, régler, empiler.mp4"
   },
   {
    "n": "012",
@@ -54,7 +57,8 @@
      "texte": "Essayez ! Un like si la vidéo vous a plu, et à bientôt dans la prochaine vidéo !",
      "par": "À vous de jouer !"
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/15 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4"
   },
   {
    "n": "014",
@@ -66,7 +70,8 @@
      "texte": "Super nouveauté de Metabase 51 :",
      "par": "Et c'est très pratique :"
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/21 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4"
   },
   {
    "n": "015",
@@ -77,7 +82,8 @@
      "type": "couper",
      "texte": "Cette vidéo vous a aidé ? Un pouce levé, et abonnez-vous !"
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/03 - Colonnes personnalisées Metabase - texte, dates, calculs, conditions.mp4"
   },
   {
    "n": "017",
@@ -95,7 +101,8 @@
      "texte": "Le « Navigateur de fonctions » propose de nouvelles fonctions à explorer.",
      "par": "Le « Navigateur de fonctions » propose plein de fonctions à explorer."
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4"
   },
   {
    "n": "018",
@@ -109,7 +116,8 @@
    ],
    "intro": {
     "surtitre": "Expressions personnalisées"
-   }
+   },
+   "fichier_actuel": "2-intermediaire/05 - Fonction if dans Metabase - des conditions comme dans Excel.mp4"
   },
   {
    "n": "022",
@@ -121,7 +129,8 @@
      "texte": "Avant de finir, un petit bonus.",
      "conclusion": "Et voilà ! Merci d'avoir regardé."
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/11 - Importer un fichier CSV dans Metabase - préparer, charger, compléter.mp4"
   },
   {
    "n": "024",
@@ -132,7 +141,8 @@
      "type": "couper",
      "texte": "Envie d'autres vidéos ? Un pouce bleu, et abonnez-vous !"
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/13 - Tableau croisé dynamique dans Metabase - lignes, colonnes, totaux.mp4"
   },
   {
    "n": "025",
@@ -143,7 +153,8 @@
      "type": "couper",
      "texte": "D'autres vidéos ? Un pouce vers le haut, et abonnez-vous à la chaîne !"
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/13 - Cartes géographiques Metabase - épingles, régions, carte de chaleur.mp4"
   },
   {
    "n": "027",
@@ -164,7 +175,8 @@
      "type": "couper",
      "texte": "Et n'hésitez pas à nous faire part de vos retours !"
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/16 - Infobulles personnalisées dans Metabase - ajouter du contexte.mp4"
   },
   {
    "n": "028",
@@ -199,7 +211,8 @@
     "section_45": "Possibilité 2",
     "section_85": "Possibilité 3",
     "outro_117": "En résumé"
-   }
+   },
+   "fichier_actuel": "2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4"
   },
   {
    "n": "032",
@@ -220,7 +233,8 @@
    ],
    "intro": {
     "surtitre": "Tableaux de bord"
-   }
+   },
+   "fichier_actuel": "1-debutant/20 - Filtres sur les cartes et les titres d'un tableau de bord Metabase.mp4"
   },
   {
    "n": "033",
@@ -232,7 +246,8 @@
      "texte": "Nouvelle option : « Booléen ».",
      "par": "Je choisis « Booléen »."
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/18 - Filtre booléen sur un tableau de bord Metabase - vrai ou faux.mp4"
   },
   {
    "n": "034",
@@ -249,7 +264,8 @@
      "type": "couper",
      "texte": "Désormais,"
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/19 - Regroupement temporel - un tableau de bord Metabase par mois ou année.mp4"
   },
   {
    "n": "036",
@@ -276,7 +292,8 @@
      "type": "couper",
      "texte": "Désormais,"
     }
-   ]
+   ],
+   "fichier_actuel": "1-debutant/16 - Enregistrer une question dans un tableau de bord Metabase.mp4"
   },
   {
    "n": "040",
@@ -288,7 +305,8 @@
      "texte": "Importez aussi un CSV, et avec Metabase Cloud, même une feuille Google Sheets.",
      "par": "Importez aussi un fichier CSV."
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/01 - De Power BI à Metabase - retrouver vos habitudes étape par étape.mp4"
   },
   {
    "n": "054",
@@ -308,7 +326,8 @@
      "type": "couper",
      "texte": "Notre réponse :"
     }
-   ]
+   ],
+   "fichier_actuel": "3-avance/13 - Studio de données Metabase - transformations, définitions, dépendances.mp4"
   },
   {
    "n": "055",
@@ -320,7 +339,8 @@
      "texte": "Et maintenant, tout cela se fait aussi dans Metabase.",
      "par": "Tout cela peut aussi se faire dans Metabase."
     }
-   ]
+   ],
+   "fichier_actuel": "3-avance/14 - Transformations Metabase - un pipeline de données en SQL ou Python.mp4"
   },
   {
    "n": "059",
@@ -332,7 +352,8 @@
      "texte": "Voici quelques améliorations de la transformation des données.",
      "par": "Voici trois réglages utiles pour transformer vos données."
     }
-   ]
+   ],
+   "fichier_actuel": "3-avance/15 - Transformations Metabase - index, données en retard, réexécution.mp4"
   },
   {
    "n": "062",
@@ -343,7 +364,8 @@
      "type": "couper",
      "texte": "Avec une offre Metabase Cloud, pas besoin de vous en soucier : on s'en occupe pour vous. Mais"
     }
-   ]
+   ],
+   "fichier_actuel": "3-avance/01 - Comment Metabase interroge votre base - SQL, synchronisation, cache.mp4"
   },
   {
    "n": "072",
@@ -354,7 +376,8 @@
      "type": "couper",
      "texte": "Désormais,"
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/12 - Plusieurs regroupements par date dans Metabase - année, mois, heure.mp4"
   },
   {
    "n": "077",
@@ -372,7 +395,8 @@
      "texte": "Essayez-les dès maintenant dans Metabase !",
      "par": "À vous d'essayer !"
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/17 - Figer lignes et colonnes, séparer les séries dans Metabase.mp4"
   },
   {
    "n": "082",
@@ -383,7 +407,8 @@
      "type": "couper",
      "texte": "Nous avons hâte de voir ce que vous en ferez !"
     }
-   ]
+   ],
+   "fichier_actuel": "2-intermediaire/23 - Tableaux de bord interactifs Metabase - filtres liés et liens au clic.mp4"
   }
  ]
 }
