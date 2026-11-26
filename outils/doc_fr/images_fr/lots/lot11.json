@@ -1,0 +1,612 @@
+[
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/viz-filtered-summary.png",
+  "w": 2148,
+  "h": 1061,
+  "frames": 1,
+  "alt": "Visualisation des totaux hebdomadaires filtrés par catégorie.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/viz-weekly-totals-by-category.png",
+  "w": 2129,
+  "h": 1371,
+  "frames": 1,
+  "alt": "Visualisation des totaux hebdomadaires par catégorie.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/contains-cust-exp.png",
+  "w": 1760,
+  "h": 1224,
+  "frames": 1,
+  "alt": "La barre latérale Expression personnalisée est ouverte et une expression commençant par contains() est visible.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/create-custom-expression.webp",
+  "w": 2368,
+  "h": 1186,
+  "frames": 1,
+  "alt": "Création d’une expression personnalisée qui recherche dans la colonne Title de la table Products les mots",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/create-search-filter.png",
+  "w": 3590,
+  "h": 1990,
+  "frames": 1,
+  "alt": "Création d’un widget de recherche en ajoutant un filtre à une question.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/data-model-info.png",
+  "w": 1562,
+  "h": 640,
+  "frames": 1,
+  "alt": "Dans le modèle de données du champ Product_ID de la table Reviews, l’administrateur a enregistré le paramètre « Filtrage sur ce champ » sur Zone de recherche et les valeurs d’affichage sur Title.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/foreign-key-searching.png",
+  "w": 2238,
+  "h": 1838,
+  "frames": 1,
+  "alt": "Création d’un widget de recherche pour la table Reviews en utilisant le titre du produit plutôt que son ID.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/search-widget.png",
+  "w": 1460,
+  "h": 738,
+  "frames": 1,
+  "alt": "Gros plan sur le filtre de recherche de la question.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/sql-q.png",
+  "w": 2698,
+  "h": 1200,
+  "frames": 1,
+  "alt": "L’éditeur SQL avec la requête d’exemple saisie dans la zone de texte SQL.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/updating-search-widget.png",
+  "w": 2366,
+  "h": 1012,
+  "frames": 1,
+  "alt": "Utilisation du widget de recherche pour modifier ce que nous",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/searching-your-tables-and-questions/variables-sidebar.webp",
+  "w": 2698,
+  "h": 1194,
+  "frames": 1,
+  "alt": "Les options de type de variable, la création d’un nouvel espace réservé pour le libellé du widget, et le défilement parmi les",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/searching-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/data-model-field-settings.png",
+  "w": 1098,
+  "h": 1126,
+  "frames": 1,
+  "alt": "Dans l’onglet Modèle de données du panneau d’administration, les administrateurs peuvent modifier les paramètres des champs. Pour les champs de type Category, ils peuvent choisir entre trois options de widget : Zone de recherche, Une liste de toutes les valeurs (menu déroulant) ou Champ de saisie simple.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/date-filter.gif",
+  "w": 1076,
+  "h": 768,
+  "frames": 67,
+  "alt": "Le type de widget Filtre de date.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/example-field-filter-powering-filter-widget.gif",
+  "w": 1102,
+  "h": 726,
+  "frames": 68,
+  "alt": "Un filtre de champ est un type de variable particulier qui peut relier une variable de votre code SQL à un champ (une colonne) d’une table, ce qui lui permet de créer un",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/field-filter-dropdown.png",
+  "w": 1174,
+  "h": 825,
+  "frames": 1,
+  "alt": "Un widget de filtre créé par un filtre de champ qui",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/field-filter-selection.png",
+  "w": 2258,
+  "h": 1178,
+  "frames": 1,
+  "alt": "Pour créer un filtre de champ, ajoutez une variable à votre code SQL en l’encadrant de doubles accolades (style Mustache), puis sélectionnez Filtre de champ comme type de variable dans la barre latérale des variables.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/filter-widget-type.png",
+  "w": 1075,
+  "h": 786,
+  "frames": 1,
+  "alt": "Définir l’option Champ à associer sur un champ contenant des dates donne accès à toute une série de types de widgets de filtre : Mois et année, Trimestre et année, Date unique, Plage de dates, Date relative et Filtre de date.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/month-and-year.png",
+  "w": 1073,
+  "h": 406,
+  "frames": 1,
+  "alt": "Le type de widget Mois et année.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/product-category-field-filter.gif",
+  "w": 1076,
+  "h": 768,
+  "frames": 69,
+  "alt": "Configurer une variable",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/relative-date.png",
+  "w": 1077,
+  "h": 400,
+  "frames": 1,
+  "alt": "Le type de widget Date relative.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/field-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/add-a-dashboard-filter-text-or-category.png",
+  "w": 2308,
+  "h": 998,
+  "frames": 1,
+  "alt": "Ajout d’un widget de filtre de texte ou de catégorie à un tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/column-to-filter-on.png",
+  "w": 2260,
+  "h": 1152,
+  "frames": 1,
+  "alt": "Ajout d’un filtre de date (Temps → Toutes les options) à un tableau de bord, et liaison du widget de filtre à la variable de filtre de champ Created at de notre question SQL.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/dashboard-dropdown-filter.png",
+  "w": 2308,
+  "h": 1454,
+  "frames": 1,
+  "alt": "Configuration d’un filtre de tableau de bord à liste déroulante relié à une variable de filtre de champ dans une question SQL.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/dashboard-with-filter-widget.webp",
+  "w": 2246,
+  "h": 1004,
+  "frames": 1,
+  "alt": "Un tableau de bord avec une question SQL reliée à un filtre.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/data-browser.png",
+  "w": 2013,
+  "h": 1245,
+  "frames": 1,
+  "alt": "Consultation des informations sur les champs de la table Orders de la base de données d’exemple.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/dropdown-example.png",
+  "w": 2290,
+  "h": 942,
+  "frames": 1,
+  "alt": "Un tableau de bord avec un filtre à liste déroulante relié à une carte de question SQL.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/dropdown-field-filter.png",
+  "w": 2310,
+  "h": 1752,
+  "frames": 1,
+  "alt": "Création d’une question SQL comprenant un filtre de champ associé au champ products.category. La variable de filtre de champ est ensuite reliée à un widget de filtre qui",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/field-filter-created-at.png",
+  "w": 2260,
+  "h": 1398,
+  "frames": 1,
+  "alt": "Définition du type de variable de notre variable SQL created_at sur Filtre de champ, puis réglage de l’option Champ à associer sur le champ (colonne) created_at de la table orders.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/learn-about-this-table.png",
+  "w": 2329,
+  "h": 601,
+  "frames": 1,
+  "alt": "Consultez les informations sur vos données en cliquant sur Parcourir les données dans la barre de navigation supérieure, en sélectionnant votre base de données (ici, la base de données d’exemple), en cliquant sur l’icône d’information à côté d’une table, puis sur l’icône en forme de livre pour en savoir plus sur cette table.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/orders-last-six-months.png",
+  "w": 2254,
+  "h": 836,
+  "frames": 1,
+  "alt": "Utilisation d’un filtre de tableau de bord pour afficher les commandes des six derniers mois.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/question-without-variable.png",
+  "w": 2466,
+  "h": 1314,
+  "frames": 1,
+  "alt": "Une question écrite en SQL affichant les commandes par mois, visualisée sous forme de graphique en courbes.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/organizing-sql/snippet-example.webp",
+  "w": 2014,
+  "h": 714,
+  "frames": 1,
+  "alt": "Exemple d’extrait utilisant la base de données d’exemple fournie avec Metabase.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/organizing-sql.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/organizing-sql/snippet-folder.webp",
+  "w": 2432,
+  "h": 890,
+  "frames": 1,
+  "alt": "Création d’un dossier d’extraits dans Metabase Enterprise Edition.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/organizing-sql.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-case/case-expression.png",
+  "w": 2464,
+  "h": 1386,
+  "frames": 1,
+  "alt": "Utilisation d’une expression CASE pour imposer l’ordre des barres d’un graphique.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-tricks-ordering-charts.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/basic-date-picker.png",
+  "w": 2392,
+  "h": 1400,
+  "frames": 1,
+  "alt": "Des widgets de date de base, avec de simples sélecteurs de date reliés aux variables start_date et end_date de la clause WHERE facultative.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/basic-text-filter.png",
+  "w": 1076,
+  "h": 477,
+  "frames": 1,
+  "alt": "Exemple de question écrite en SQL qui utilise une variable de texte de base pour alimenter un widget de filtre. Le widget permet de saisir du texte pour filtrer les produits dont le titre contient ce texte.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/multiple-widgets.png",
+  "w": 1194,
+  "h": 1144,
+  "frames": 1,
+  "alt": "Question avec plusieurs widgets : un pour Subtotal Min et un pour Subtotal Max. Les deux valeurs sont marquées comme obligatoires, avec une valeur par défaut du widget de filtre fixée à 0.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/notebook-editor.png",
+  "w": 924,
+  "h": 712,
+  "frames": 1,
+  "alt": "L’interface du constructeur de requêtes pour composer des questions. Vous pouvez joindre, filtrer, résumer, trier, utiliser des expressions personnalisées, et bien plus.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/subtotal-greater-than-100.gif",
+  "w": 1198,
+  "h": 674,
+  "frames": 80,
+  "alt": "Réduction de l’éditeur SQL et saisie de 100 dans le widget de filtre Subtotal pour filtrer les commandes dont le sous-total est supérieur à 100.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/subtotal-var.png",
+  "w": 1193,
+  "h": 599,
+  "frames": 1,
+  "alt": "Une question utilisant une variable de base de type Nombre, subtotal_var, qui ajoute un widget de filtre permettant de filtrer les commandes supérieures à la valeur saisie.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/text-filter-widget.png",
+  "w": 1198,
+  "h": 705,
+  "frames": 1,
+  "alt": "Un widget de filtre de texte de base, qui filtre les titres contenant le mot",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/variable-types.png",
+  "w": 1173,
+  "h": 567,
+  "frames": 1,
+  "alt": "Une question SQL avec une variable de saisie de base de type Date. Le menu déroulant Type de variable affiche les quatre types de variables que vous pouvez inclure dans vos requêtes : Texte, Nombre et Date, ainsi qu’un type de variable particulier appelé Filtre de champ.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/sql-in-metabase/sql-variables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/bar-chart.png",
+  "w": 2752,
+  "h": 1412,
+  "frames": 1,
+  "alt": "Les mêmes séries, mais sous forme de graphique en barres.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/custom-column-year.webp",
+  "w": 2098,
+  "h": 1432,
+  "frames": 1,
+  "alt": "Le constructeur de requêtes contient une colonne personnalisée appelée year, écarte les années vides, compte les commandes et regroupe par année et par Created at selon le mois de l’année.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/filter-for-left-column.webp",
+  "w": 2920,
+  "h": 1882,
+  "frames": 1,
+  "alt": "Association du filtre Date 1 à chaque carte de la colonne de gauche (mais pas de la colonne de droite).",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/orders-per-month.png",
+  "w": 2084,
+  "h": 1144,
+  "frames": 1,
+  "alt": "Vue éditeur de notre question, qui résume le nombre de commandes regroupées par mois",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/set-y-axis.png",
+  "w": 2470,
+  "h": 1712,
+  "frames": 1,
+  "alt": "Réglage de la valeur Max de l’axe des ordonnées sur 600.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/side-by-side-dashboard.webp",
+  "w": 2848,
+  "h": 1910,
+  "frames": 1,
+  "alt": "Un tableau de bord à deux colonnes, Date 1 à gauche et Date 2 à droite, chacune avec des cartes reliées à son widget de filtre. Un troisième widget est relié aux cartes des deux colonnes pour filtrer par catégorie de produits.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/compare-times/time-series-overlay.webp",
+  "w": 2760,
+  "h": 1416,
+  "frames": 1,
+  "alt": "Deux séries temporelles sur le même graphique.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/compare-times.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/measuring-change.webp",
+  "w": 1304,
+  "h": 438,
+  "frames": 1,
+  "alt": "Tableau affichant le mois, le chiffre d’affaires de l’année en cours, celui d’il y a 1 an, l’écart entre les deux et l’écart en %",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/multiple-periods-trend.png",
+  "w": 752,
+  "h": 378,
+  "frames": 1,
+  "alt": "Un graphique de tendance avec deux comparaisons",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/period-comparison-dashboard.png",
+  "w": 2142,
+  "h": 940,
+  "frames": 1,
+  "alt": "Un tableau de bord avec un graphique de tendance mensuel, un graphique d’une année sur l’autre et un graphique d’évolution en pourcentage",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/previous-month.png",
+  "w": 860,
+  "h": 440,
+  "frames": 1,
+  "alt": "Vue en tableau avec la colonne Total et la même colonne décalée de -1",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/trend-chart.png",
+  "w": 500,
+  "h": 209,
+  "frames": 1,
+  "alt": "Graphique de tendance",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/yoy-one-year.webp",
+  "w": 2230,
+  "h": 1274,
+  "frames": 1,
+  "alt": "Un graphique en barres regroupé par mois, avec des barres pour l’année en cours et l’année dernière",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/time-series-comparisons/yoy-two-years.webp",
+  "w": 2230,
+  "h": 1274,
+  "frames": 1,
+  "alt": "Graphique en barres d’une année sur l’autre avec des comparaisons sur les 2 dernières années",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/time-series/time-series-comparisons.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/bubble-chart.png",
+  "w": 2438,
+  "h": 1504,
+  "frames": 1,
+  "alt": "Un graphique à bulles montrant la relation entre le prix du produit et le nombre de commandes, la taille de chaque bulle représentant la note du produit.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/choropleth.png",
+  "w": 2254,
+  "h": 1288,
+  "frames": 1,
+  "alt": "Une carte choroplèthe colore des régions délimitées selon les valeurs de chaque région.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/combo-chart.png",
+  "w": 2438,
+  "h": 1510,
+  "frames": 1,
+  "alt": "Un graphique combiné montrant la note moyenne des produits sous forme de courbe, superposée à un graphique en barres du nombre de commandes, les deux métriques étant regroupées par trimestre.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/donut-chart.png",
+  "w": 2506,
+  "h": 1356,
+  "frames": 1,
+  "alt": "Un graphique en anneau montrant la répartition des produits entre deux catégories : Doohickey et Widget.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/funnel.png",
+  "w": 1868,
+  "h": 1092,
+  "frames": 1,
+  "alt": "Un graphique en entonnoir montre le nombre d’opportunités, et combien d’entre elles sont perdues à chaque étape du processus de vente.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ }
+]

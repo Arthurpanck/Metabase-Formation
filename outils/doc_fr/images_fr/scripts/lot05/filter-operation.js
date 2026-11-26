@@ -1,0 +1,20 @@
+const { mb, adhocNotebook, reqFinale } = require('./cc.js');
+const LOC = 'docs/latest/getting-started/images/filter-operation.png';
+(async () => {
+  const { page, fermer } = await mb.ouvrir({ largeur: 1300, hauteur: 1000 });
+  await page.goto(adhocNotebook(reqFinale()));
+  await mb.attendre(page);
+  const step = page.getByTestId('step-filter-0-0');
+  await step.getByTestId('notebook-cell-item').first().click();
+  await mb.attendre(page, 800);
+  await page.screenshot({ path: '/tmp/claude-0/-home-user/d4963da3-2d01-5706-8420-6b0e39418593/scratchpad/fo1.png' });
+  await page.getByText('Est', { exact: true }).last().click();
+  await mb.attendre(page, 800);
+  const sb = await step.boundingBox();
+  const lb = await page.locator('[role=menu], [role=listbox]').last().boundingBox().catch(() => null);
+  console.log(lb);
+  const bas = lb ? lb.y + lb.height + 20 : sb.y + 450;
+  await mb.capturer(page, { x: sb.x - 18, y: sb.y - 40, width: 470, height: bas - (sb.y - 40) }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

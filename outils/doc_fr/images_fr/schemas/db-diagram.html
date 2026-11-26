@@ -1,0 +1,18 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>db-diagram</title></head><body>
+<script>
+const F = '#EEF6FC', G = '#5A6072', B = '#509EE3';
+const pill = (cx, cy, w, txt, col) => `<rect x="${cx - w / 2}" y="${cy - 23.5}" width="${w}" height="47" rx="23.5" fill="#fff" filter="url(#om)"/>
+  <text x="${cx}" y="${cy + 5.6}" font-family="LatoL" font-weight="700" font-size="16" letter-spacing="1.6" fill="${col}" text-anchor="middle">${txt}</text>`;
+const fleche = (x0, x1, y) => `<path d="M${x0} ${y}H${x1}M${x1 - 9} ${y - 9}L${x1} ${y}L${x1 - 9} ${y + 9}" stroke="${G}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rot = (x, y, a, txt, col, poids, ancre) => `<text transform="translate(${x} ${y}) rotate(${a})" font-family="LatoL" font-weight="${poids}" font-size="24" fill="${col}" text-anchor="${ancre || 'middle'}">${txt}</text>`;
+window.CFG = { img: 'cdn.metabase.com/learn/images/metabase-and-your-db/db-diagram.webp', W: 800, H: 800,
+  masques: [[48,76,206,68,F],[420,660,222,68,F],[224,203,220,62,F],[392,352,30,80,F],[647,350,27,90,F],[713,355,27,78,F]],
+  svg: `<defs><filter id="om" x="-20%" y="-50%" width="140%" height="220%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.6" flood-color="#28456A" flood-opacity=".16"/></filter></defs>
+    <g transform="translate(180 476) rotate(44)"><rect x="-8" y="-24" width="160" height="62" fill="${F}"/></g>
+    ${pill(151, 107.5, 240, 'BASE D’APPLICATION', G)}
+    ${pill(531, 692, 282, 'VOTRE BASE DE DONNÉES', B)}
+    ${fleche(229, 264, 231.5)}${fleche(407, 437, 231.5)}
+    <text font-family="LatoL" font-weight="700" font-size="20" fill="${G}" text-anchor="middle"><tspan x="336" y="229">Constructeur</tspan><tspan x="336" y="251">de requêtes</tspan></text>
+    ${rot(414, 393, -90, 'Requête', G, 700)}${rot(655, 395, 90, 'Résultats', G, 700)}${rot(721, 393.5, 90, 'Modèle', B, 400)}
+    ${rot(180, 476, 44, 'Métadonnées', G, 700, 'start')}${rot(158, 498, 44, 'Cache', G, 700, 'start')}` };
+</script><script src="remplacer.js"></script></body></html>

@@ -1,0 +1,30 @@
+{"loc":"docs/latest/questions/images/week-iso.png","statut":"schema","note":"schéma calendrier : traduire jours/mois (Wed→mer., December→décembre), OLD/NEW YEAR, WEEK 52/1, START OF THE WEEK","t":"2026-11-26T12:25:43.618Z"}
+{"loc":"docs/latest/questions/images/week-us.png","statut":"schema","note":"schéma calendrier : traduire jours/mois (Wed→mer., December→décembre), OLD/NEW YEAR, WEEK 52/1, START OF THE WEEK","t":"2026-11-26T12:25:43.909Z"}
+{"loc":"docs/latest/questions/images/week-instance.png","statut":"schema","note":"schéma calendrier : traduire jours/mois (Wed→mer., December→décembre), OLD/NEW YEAR, WEEK 52/1, START OF THE WEEK","t":"2026-11-26T12:25:44.393Z"}
+{"loc":"docs/latest/questions/images/summarize-by-week-of-year.png","statut":"remplacee","note":"table Semaine de l’année (étiquettes 1er, 2…)","t":"2026-11-26T12:26:09.720Z"}
+{"loc":"docs/latest/questions/images/filter-step.png","statut":"remplacee","note":"popover Created At (note: libellé Metabase « Aujourd''hui » tel quel)","t":"2026-11-26T12:28:20.878Z"}
+{"loc":"docs/latest/questions/images/filter-expression.png","statut":"remplacee","note":"éditeur d'expression v65 (plus grand)","t":"2026-11-26T12:29:29.850Z"}
+{"loc":"docs/latest/questions/images/join-a-b-c.png","statut":"remplacee","note":"notebook v65 avec boutons d'action sous la dernière jointure","t":"2026-11-26T12:31:27.415Z"}
+{"loc":"docs/latest/questions/images/join-step.png","statut":"remplacee","note":"menu de type de jointure (H2 : seulement gauche/interne)","t":"2026-11-26T12:32:17.533Z"}
+{"loc":"docs/latest/questions/images/join-operator.png","statut":"remplacee","note":"menu des opérateurs Price >= Subtotal","t":"2026-11-26T12:32:40.517Z"}
+{"loc":"docs/latest/questions/images/joining-on-multiple-columns.png","statut":"remplacee","note":"jointure sur deux conditions (et)","t":"2026-11-26T12:33:15.634Z"}
+{"loc":"docs/latest/questions/images/join-pick-data.png","statut":"remplacee","note":"fenêtre « Choisir les données à joindre » (via Parcourir tout)","t":"2026-11-26T12:35:29.695Z"}
+{"loc":"docs/latest/questions/images/join-with-custom-expression.png","statut":"remplacee","note":"jointure 1 = 1 saisie via Expression personnalisée + aperçus","t":"2026-11-26T12:38:33.459Z"}
+{"loc":"docs/latest/questions/images/multiple-summarize-steps.png","statut":"remplacee","note":"deux étapes Résumer","t":"2026-11-26T12:39:09.144Z"}
+{"loc":"docs/latest/questions/images/summarize-step.png","statut":"remplacee","note":"éditeur d'expression d'agrégation v65 (nom en bas)","t":"2026-11-26T12:39:23.075Z"}
+{"loc":"docs/latest/questions/images/summarize-timeseries.png","statut":"remplacee","note":"graphique + barre Résumer par","t":"2026-11-26T12:41:21.915Z"}
+{"loc":"docs/latest/questions/images/summarize-timeseries-breakout.png","statut":"remplacee","note":"deux regroupements","t":"2026-11-26T12:41:23.929Z"}
+{"loc":"docs/latest/questions/images/histogram-bins.png","statut":"remplacee","note":"histogramme + barre Résumer (Product → Price regroupé en classes, en tête de liste en v65)","t":"2026-11-26T12:42:01.935Z"}
+{"loc":"docs/latest/questions/images/box-plot.png","statut":"remplacee","note":"infobulle Gizmo traduite","t":"2026-11-26T12:43:15.662Z"}
+{"loc":"docs/latest/questions/images/box-plot-settings.png","statut":"remplacee","note":"onglet Affichage","t":"2026-11-26T12:44:46.992Z"}
+{"loc":"docs/latest/questions/images/box-plot-second-breakout.png","statut":"remplacee","note":"Price + Rating, axe droit","t":"2026-11-26T12:44:47.612Z"}
+{"loc":"docs/latest/questions/images/custom-viz-calendar-heatmap.png","statut":"pro","note":"visualisations personnalisées : Pro/Enterprise uniquement","t":"2026-11-26T12:45:04.449Z"}
+{"loc":"docs/latest/questions/images/gondola-line-chart.png","statut":"sans_texte","note":"courbe avec émojis, aucun libellé","t":"2026-11-26T12:45:05.808Z"}
+{"loc":"docs/latest/questions/images/detail.png","statut":"remplacee","note":"détail Invoices, format de date FR","t":"2026-11-26T12:46:11.941Z"}
+{"loc":"docs/latest/questions/images/drill-through-column-header-menu.png","statut":"remplacee","note":"menu d'en-tête Subtotal","t":"2026-11-26T12:46:39.475Z"}
+{"loc":"docs/latest/questions/images/read-a-funnel.png","statut":"remplacee","note":"infobulle Proposal + annotation FR injectée (libellé « Step: » non traduit dans Metabase)","t":"2026-11-26T12:51:15.996Z"}
+{"loc":"docs/latest/questions/images/funnel-settings.png","statut":"remplacee","note":"onglet Données + popover de format de la mesure","t":"2026-11-26T12:53:30.014Z"}
+{"loc":"docs/latest/questions/images/funnel.png","statut":"remplacee","note":"entonnoir Opportunities","t":"2026-11-26T12:53:49.733Z"}
+{"loc":"docs/latest/questions/images/funnel-as-sql.png","statut":"sans_texte","note":"seulement SQL et données (essai refait puis original restauré : rien à traduire)","t":"2026-11-26T12:54:47.046Z"}
+{"loc":"docs/latest/questions/images/build-a-funnel-query.png","statut":"remplacee","note":"modèle SQL Leads + aperçus des étapes","t":"2026-11-26T12:55:32.465Z"}
+{"loc":"docs/latest/questions/images/gauge.png","statut":"remplacee","note":"carte de tableau de bord NPS produit, libellés FR","t":"2026-11-26T12:56:43.412Z"}

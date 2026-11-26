@@ -1,0 +1,615 @@
+[
+ {
+  "loc": "docs/latest/databases/images/snowflake-copy-account-url.png",
+  "w": 1814,
+  "h": 742,
+  "frames": 1,
+  "alt": "Copie de l’URL du compte Snowflake",
+  "pages": [
+   "databases/connections/snowflake.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/databases/images/upload-to-collection.png",
+  "w": 1952,
+  "h": 330,
+  "frames": 1,
+  "alt": "Importer des données CSV dans une collection de Metabase",
+  "pages": [
+   "databases/uploads.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/databases/images/writeable-connection.png",
+  "w": 2144,
+  "h": 1308,
+  "frames": 1,
+  "alt": "Connexion en écriture dans les paramètres de la base de données",
+  "pages": [
+   "databases/writable-connection.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/databases/images/upload-icon.png",
+  "w": 1832,
+  "h": 596,
+  "frames": 1,
+  "alt": "Importer des données CSV",
+  "pages": [
+   "exploration-and-organization/uploads.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/monitor/images/broken-dependencies.png",
+  "w": 2352,
+  "h": 1474,
+  "frames": 1,
+  "alt": "Dépendances cassées",
+  "pages": [
+   "monitor/dependency-diagnostics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/monitor/images/unreferenced-entities.png",
+  "w": 2866,
+  "h": 1462,
+  "frames": 1,
+  "alt": "Entités non référencées",
+  "pages": [
+   "monitor/dependency-diagnostics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/usage-and-performance-tools/images/metabase-analytics.png",
+  "w": 2454,
+  "h": 1284,
+  "frames": 1,
+  "alt": "Collection Analyses d’utilisation",
+  "pages": [
+   "usage-and-performance-tools/usage-analytics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-app-flow.png",
+  "w": 1960,
+  "h": 1044,
+  "frames": 1,
+  "alt": "Schéma du flux de travail de développement à production pour une appli de données. Un agent de codage IA lance une prévisualisation locale de l’appli, qui lit et écrit des données par l’intermédiaire d’un Metabase de développement. L’agent pousse aussi l’appli vers un dépôt Git. Si le Metabase de développement comporte des modifications de tables ou de métriques, il pousse aussi ces modifications vers le dépôt. D’abord, le Metabase de développement, en mode Lecture-écriture, récupère la branche de l’appli, et vous vérifiez l’appli. Ensuite, vous fusionnez la branche, et un Metabase de production, en mode Lecture seule, récupère l’appli. Vous définissez les autorisations sur le Metabase de production, et les gens ouvrent l’appli.",
+  "pages": [
+   "data-apps/build.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-app-permissions.png",
+  "w": 2252,
+  "h": 1150,
+  "frames": 1,
+  "alt": "L’onglet Autorisations de l’appli Store Explorer, avec deux groupes qui peuvent ouvrir l’appli et un bouton Ajouter des groupes",
+  "pages": [
+   "data-apps/build.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-app-retro.png",
+  "w": 1788,
+  "h": 1720,
+  "frames": 1,
+  "alt": "Une appli de données au style d’une application de bureau rétro en noir et blanc, avec un menu Fichier et un tableau de produits",
+  "pages": [
+   "data-apps/build.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/example-data-app.png",
+  "w": 3526,
+  "h": 2284,
+  "frames": 1,
+  "alt": "Un exemple d’appli de données : une vue d’ensemble des ventes d’une boutique",
+  "pages": [
+   "data-apps/build.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-app-flow-one-metabase.png",
+  "w": 1960,
+  "h": 776,
+  "frames": 1,
+  "alt": "Schéma du flux de travail avec un seul Metabase pour une appli de données. Un agent de codage IA lance une prévisualisation locale de l’appli, qui lit et écrit des données par l’intermédiaire de votre Metabase de production. L’agent pousse aussi l’appli vers un dépôt Git. Votre Metabase de production, en mode Lecture seule, récupère l’appli depuis le dépôt. Vous définissez les autorisations sur votre Metabase de production, et les gens ouvrent l’appli.",
+  "pages": [
+   "data-apps/getting-started.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/store-explorer-sample-data-app.png",
+  "w": 2598,
+  "h": 2046,
+  "frames": 1,
+  "alt": "Store Explorer, un exemple d’appli de données avec les totaux du chiffre d’affaires, des commandes et des clients, et des graphiques du chiffre d’affaires par mois et par catégorie de produits",
+  "pages": [
+   "data-apps/getting-started.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-apps-list.png",
+  "w": 2280,
+  "h": 680,
+  "frames": 1,
+  "alt": "Liste des applis de données",
+  "pages": [
+   "data-apps/manage.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-apps-overview-tab.png",
+  "w": 2280,
+  "h": 1800,
+  "frames": 1,
+  "alt": "Onglet Aperçu d’une appli de données",
+  "pages": [
+   "data-apps/manage.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-apps/images/data-apps-permissions-tab.png",
+  "w": 2280,
+  "h": 760,
+  "frames": 1,
+  "alt": "Onglet Autorisations d’une appli de données",
+  "pages": [
+   "data-apps/manage.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/images/metabase-product-screenshot.png",
+  "w": 1668,
+  "h": 1197,
+  "frames": 1,
+  "alt": "Tableau de bord Metabase",
+  "pages": [
+   "index.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/ai-chat-dedicated-chart.png",
+  "w": 2422,
+  "h": 1294,
+  "frames": 1,
+  "alt": "Chat IA avec graphique dédié",
+  "pages": [
+   "embedding/ai-chat.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/ai-chat-inline-chart.png",
+  "w": 2428,
+  "h": 1608,
+  "frames": 1,
+  "alt": "Chat IA avec graphiques dans le fil",
+  "pages": [
+   "embedding/ai-chat.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/ai-chat.png",
+  "w": 2294,
+  "h": 1930,
+  "frames": 1,
+  "alt": "Chat IA intégré",
+  "pages": [
+   "embedding/ai-chat.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embed-wizard-appearance.png",
+  "w": 1940,
+  "h": 1766,
+  "frames": 1,
+  "alt": "Apparence dans l’assistant d’intégration",
+  "pages": [
+   "embedding/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/theme-editor.png",
+  "w": 2578,
+  "h": 1424,
+  "frames": 1,
+  "alt": "Éditeur de thème",
+  "pages": [
+   "embedding/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/themes.png",
+  "w": 2378,
+  "h": 1516,
+  "frames": 1,
+  "alt": "Thèmes d’intégration",
+  "pages": [
+   "embedding/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedded-collection-browser.png",
+  "w": 2234,
+  "h": 1064,
+  "frames": 1,
+  "alt": "Navigateur de collections intégré avec le composant web metabase-browser",
+  "pages": [
+   "embedding/browser.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/in-app-embedding-wizard.png",
+  "w": 3302,
+  "h": 1922,
+  "frames": 1,
+  "alt": "Assistant d’intégration de l’application",
+  "pages": [
+   "embedding/chart.html",
+   "embedding/dashboard.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/interactive-question.png",
+  "w": 2434,
+  "h": 1196,
+  "frames": 1,
+  "alt": "Question interactive",
+  "pages": [
+   "embedding/chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/static-question.png",
+  "w": 2428,
+  "h": 642,
+  "frames": 1,
+  "alt": "Question statique",
+  "pages": [
+   "embedding/chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/editabledashboard.png",
+  "w": 2766,
+  "h": 1898,
+  "frames": 1,
+  "alt": "Tableau de bord intégré modifiable en mode édition",
+  "pages": [
+   "embedding/dashboard.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedded-dashboard.png",
+  "w": 2766,
+  "h": 1450,
+  "frames": 1,
+  "alt": "Tableau de bord intégré de Shoppy, notre démo du SDK",
+  "pages": [
+   "embedding/dashboard.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedded-example-dashboard.png",
+  "w": 2192,
+  "h": 1562,
+  "frames": 1,
+  "alt": "Tableau de bord intégré interactif, avec onglets et filtres",
+  "pages": [
+   "embedding/dashboard.html",
+   "embedding/sdk/quickstart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/all-users.png",
+  "w": 2558,
+  "h": 554,
+  "frames": 1,
+  "alt": "Réinitialisation des autorisations du groupe Tous les utilisateurs sur",
+  "pages": [
+   "embedding/full-app-embedding-quick-start-guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/secured-invoices-table.png",
+  "w": 2628,
+  "h": 1166,
+  "frames": 1,
+  "alt": "Ajout de la sécurité au niveau des lignes et des colonnes à une table.",
+  "pages": [
+   "embedding/full-app-embedding-quick-start-guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/sync-groups.png",
+  "w": 1230,
+  "h": 398,
+  "frames": 1,
+  "alt": "Mapping des attributs utilisateur vers les groupes.",
+  "pages": [
+   "embedding/full-app-embedding-quick-start-guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/action-buttons.png",
+  "w": 1242,
+  "h": 126,
+  "frames": 1,
+  "alt": "Boutons d’action",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/additional-info.png",
+  "w": 1406,
+  "h": 290,
+  "frames": 1,
+  "alt": "Informations supplémentaires",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/data-picker.png",
+  "w": 2384,
+  "h": 822,
+  "frames": 1,
+  "alt": "Sélecteur de données simple",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/full-data-picker.png",
+  "w": 2392,
+  "h": 814,
+  "frames": 1,
+  "alt": "Sélecteur de données complet",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/no-top-no-side.png",
+  "w": 2586,
+  "h": 1282,
+  "frames": 1,
+  "alt": "Navigation supérieure et navigation latérale désactivées",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/side-nav.png",
+  "w": 2530,
+  "h": 776,
+  "frames": 1,
+  "alt": "Navigation latérale",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/sidebar-without-models.png",
+  "w": 2540,
+  "h": 624,
+  "frames": 1,
+  "alt": "Barre latérale sans modèles",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/top-nav.png",
+  "w": 2528,
+  "h": 102,
+  "frames": 1,
+  "alt": "Barre de navigation supérieure",
+  "pages": [
+   "embedding/full-app-ui-components.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/guest-embed-settings.png",
+  "w": 3012,
+  "h": 2154,
+  "frames": 1,
+  "alt": "Réglages de l’intégration en mode invité",
+  "pages": [
+   "embedding/guest-embedding.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/powered-by-metabase.png",
+  "w": 1155,
+  "h": 92,
+  "frames": 1,
+  "alt": "Powered by Metabase",
+  "pages": [
+   "embedding/guest-embedding.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/sharing-embed.png",
+  "w": 1670,
+  "h": 424,
+  "frames": 1,
+  "alt": "Bouton Partager pour intégrer un tableau de bord",
+  "pages": [
+   "embedding/guest-embedding.html",
+   "embedding/modular-embedding.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedding-hub-getting-started.png",
+  "w": 2618,
+  "h": 2228,
+  "frames": 1,
+  "alt": "Hub d’intégration",
+  "pages": [
+   "embedding/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embed-flow-options.png",
+  "w": 2744,
+  "h": 1674,
+  "frames": 1,
+  "alt": "Options du processus d’intégration pour le chat IA",
+  "pages": [
+   "embedding/modular-embedding.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/modular-embedding-wizard.png",
+  "w": 2806,
+  "h": 2078,
+  "frames": 1,
+  "alt": "Assistant de l’intégration modulaire",
+  "pages": [
+   "embedding/modular-embedding.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/create-a-public-link.png",
+  "w": 1890,
+  "h": 400,
+  "frames": 1,
+  "alt": "Créer un lien public pour une question",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/dashboard-sharing.png",
+  "w": 1672,
+  "h": 508,
+  "frames": 1,
+  "alt": "Partager un tableau de bord",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/enable-public-sharing.png",
+  "w": 1388,
+  "h": 248,
+  "frames": 1,
+  "alt": "Activer le partage public",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/public-embed.png",
+  "w": 2332,
+  "h": 1158,
+  "frames": 1,
+  "alt": "Intégration publique",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/public-export.png",
+  "w": 1630,
+  "h": 486,
+  "frames": 1,
+  "alt": "Export public",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/public-link-custom-destination.png",
+  "w": 2318,
+  "h": 1226,
+  "frames": 1,
+  "alt": "Lien public avec destination personnalisée",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/see-shared-content.png",
+  "w": 1722,
+  "h": 886,
+  "frames": 1,
+  "alt": "Voir le contenu partagé",
+  "pages": [
+   "embedding/public-links.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedded-query-builder.png",
+  "w": 1812,
+  "h": 954,
+  "frames": 1,
+  "alt": "Constructeur de requêtes",
+  "pages": [
+   "embedding/query-builder.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedded-sql-editor.png",
+  "w": 2362,
+  "h": 1400,
+  "frames": 1,
+  "alt": "Éditeur SQL intégré",
+  "pages": [
+   "embedding/query-builder.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/embedding-sdk-playground.png",
+  "w": 3014,
+  "h": 2320,
+  "frames": 1,
+  "alt": "Bac à sable du SDK d’intégration modulaire",
+  "pages": [
+   "embedding/sdk/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/pug-and-play.png",
+  "w": 2826,
+  "h": 1836,
+  "frames": 1,
+  "alt": "Application d’exemple « Pug and play » (à l’effigie d’un carlin) créée avec le SDK d’intégration modulaire",
+  "pages": [
+   "embedding/sdk/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/custom-error.png",
+  "w": 1520,
+  "h": 1025,
+  "frames": 1,
+  "alt": "Un composant d’erreur personnalisé affichant sa propre image et son propre message à la place d’un graphique",
+  "pages": [
+   "embedding/sdk/loading-and-errors.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/interactive-question-sample-app.png",
+  "w": 2442,
+  "h": 1188,
+  "frames": 1,
+  "alt": "Composants Metabase intégrés",
+  "pages": [
+   "embedding/sdk/quickstart-with-sample-app.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/full-app-embedding-sso.png",
+  "w": 3488,
+  "h": 2126,
+  "frames": 1,
+  "alt": "Intégration de l’appli complète avec SSO.",
+  "pages": [
+   "embedding/securing-embeds.html"
+  ]
+ }
+]

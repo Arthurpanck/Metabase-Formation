@@ -1,0 +1,146 @@
+[
+ {
+  "loc": "docs/latest/getting-started/images/ai-input.png",
+  "w": 1596,
+  "h": 478,
+  "frames": 1,
+  "alt": "Saisie IA",
+  "pages": [
+   "getting-started/concepts.html"
+  ],
+  "note_vague1": "la page Metabot exige un modèle d'IA connecté (« Pour utiliser Metabot, veuillez vous connecter à un modèle ») : pas de champ de saisie",
+  "lot_vague1": "lot05"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/metabot.webp",
+  "w": 2320,
+  "h": 1018,
+  "frames": 1,
+  "alt": "Metabot génère du SQL à partir du langage naturel.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ],
+  "note_vague1": "Exploration IA (Metabot) exige un modèle d'IA connecté : l'écran FR n'affiche que « veuillez vous connecter à un modèle », sans suggestions",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "docs/latest/ai/images/ai-exploration.png",
+  "w": 1848,
+  "h": 1044,
+  "frames": 1,
+  "alt": "Exploration IA",
+  "pages": [
+   "ai/metabot.html"
+  ],
+  "note_vague1": "page Exploration IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/generate-sql-from-natural-language-prompt.png",
+  "w": 2973,
+  "h": 1870,
+  "frames": 1,
+  "alt": "Metabot génère du SQL à partir d’un prompt en langage naturel mis en évidence",
+  "pages": [
+   "ai/metabot.html"
+  ],
+  "note_vague1": "génération SQL par Metabot : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/have-metabot-fix-it.png",
+  "w": 2018,
+  "h": 1476,
+  "frames": 1,
+  "alt": "Metabot peut tenter de corriger les erreurs des requêtes SQL",
+  "pages": [
+   "ai/metabot.html"
+  ],
+  "note_vague1": "« Demander à Metabot de corriger » : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/inline-sql.png",
+  "w": 1922,
+  "h": 576,
+  "frames": 1,
+  "alt": "Utilisation de l’édition SQL en ligne",
+  "pages": [
+   "ai/metabot.html"
+  ],
+  "note_vague1": "édition SQL en ligne par Metabot : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot-conversation-sidebar.png",
+  "w": 2978,
+  "h": 1750,
+  "frames": 1,
+  "alt": "Barre latérale de chat Metabot",
+  "pages": [
+   "ai/metabot.html"
+  ],
+  "note_vague1": "barre de chat Metabot : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot-response.png",
+  "w": 3124,
+  "h": 1734,
+  "frames": 1,
+  "alt": "Metabot analyse un graphique",
+  "pages": [
+   "ai/metabot.html"
+  ],
+  "note_vague1": "réponse de Metabot : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/research-manual-setup.png",
+  "w": 2446,
+  "h": 1632,
+  "frames": 1,
+  "alt": "Un plan de recherche construit manuellement, avec deux métriques et une chronologie",
+  "pages": [
+   "ai/research.html"
+  ],
+  "note_vague1": "Recherche IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/research-plan.png",
+  "w": 2426,
+  "h": 1630,
+  "frames": 1,
+  "alt": "Un plan de recherche créé à partir d’un prompt, avec trois métriques, leurs dimensions et une chronologie",
+  "pages": [
+   "ai/research.html"
+  ],
+  "note_vague1": "Recherche IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/research-results.png",
+  "w": 2528,
+  "h": 1624,
+  "frames": 1,
+  "alt": "Une Recherche affichant les graphiques générés dans la barre latérale et un graphique en barres sélectionné",
+  "pages": [
+   "ai/research.html"
+  ],
+  "note_vague1": "Recherche IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ },
+ {
+  "loc": "docs/latest/ai/images/ai-settings.png",
+  "w": 2754,
+  "h": 1340,
+  "frames": 1,
+  "alt": "Paramètres de Metabot",
+  "pages": [
+   "ai/settings.html"
+  ],
+  "note_vague1": "Paramètres IA v65 : section Paramètres de Metabot grisée tant qu’aucun fournisseur n’est connecté ; aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée",
+  "lot_vague1": "lot13"
+ }
+]

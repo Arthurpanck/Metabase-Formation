@@ -1,0 +1,622 @@
+[
+ {
+  "loc": "docs/latest/questions/images/number-query.png",
+  "w": 1892,
+  "h": 616,
+  "frames": 1,
+  "alt": "Requête pour un nombre",
+  "pages": [
+   "questions/visualizations/numbers.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/number-type.png",
+  "w": 654,
+  "h": 190,
+  "frames": 1,
+  "alt": "Type Nombre",
+  "pages": [
+   "questions/visualizations/numbers.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/number.png",
+  "w": 1501,
+  "h": 723,
+  "frames": 1,
+  "alt": "Nombre",
+  "pages": [
+   "questions/visualizations/numbers.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pie-other-slice.png",
+  "w": 2438,
+  "h": 1346,
+  "frames": 1,
+  "alt": "Secteur Autre",
+  "pages": [
+   "questions/visualizations/pie-or-donut-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pie-sunburst-demo.png",
+  "w": 3482,
+  "h": 1134,
+  "frames": 1,
+  "alt": "Camemberts et graphiques en anneaux hiérarchiques",
+  "pages": [
+   "questions/visualizations/pie-or-donut-chart.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/plain-pie.png",
+  "w": 2358,
+  "h": 1538,
+  "frames": 1,
+  "alt": "Camembert simple",
+  "pages": [
+   "questions/visualizations/pie-or-donut-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sunburst-metric-options.png",
+  "w": 2364,
+  "h": 1650,
+  "frames": 1,
+  "alt": "Mise en forme d’un graphique en anneaux hiérarchiques",
+  "pages": [
+   "questions/visualizations/pie-or-donut-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sunburst-settings-showcase.png",
+  "w": 2438,
+  "h": 1346,
+  "frames": 1,
+  "alt": "Aperçu des paramètres",
+  "pages": [
+   "questions/visualizations/pie-or-donut-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sunburst-two-levels.png",
+  "w": 2060,
+  "h": 1350,
+  "frames": 1,
+  "alt": "Graphique en anneaux hiérarchiques à deux niveaux",
+  "pages": [
+   "questions/visualizations/pie-or-donut-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/heatmap-query.png",
+  "w": 2584,
+  "h": 580,
+  "frames": 1,
+  "alt": "Requête pour la carte de chaleur",
+  "pages": [
+   "questions/visualizations/pivot-table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivot-conditional-formatting.png",
+  "w": 2554,
+  "h": 1088,
+  "frames": 1,
+  "alt": "Mise en forme conditionnelle",
+  "pages": [
+   "questions/visualizations/pivot-table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivot-table-as-heatmap.png",
+  "w": 2756,
+  "h": 1552,
+  "frames": 1,
+  "alt": "Tableau croisé dynamique utilisé comme carte de chaleur",
+  "pages": [
+   "questions/visualizations/pivot-table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivot-table-notebook.png",
+  "w": 2564,
+  "h": 596,
+  "frames": 1,
+  "alt": "Éditeur d’un tableau croisé dynamique",
+  "pages": [
+   "questions/visualizations/pivot-table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivot-table-options.png",
+  "w": 2352,
+  "h": 1314,
+  "frames": 1,
+  "alt": "Options du tableau croisé dynamique",
+  "pages": [
+   "questions/visualizations/pivot-table.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivoted-table.png",
+  "w": 1606,
+  "h": 734,
+  "frames": 1,
+  "alt": "Tableau pivoté",
+  "pages": [
+   "questions/visualizations/pivot-table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/unpivoted-table.png",
+  "w": 1388,
+  "h": 506,
+  "frames": 1,
+  "alt": "Tableau non pivoté",
+  "pages": [
+   "questions/visualizations/pivot-table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/progress-bar-dynamic.png",
+  "w": 2484,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Objectif dynamique dans le constructeur de requêtes",
+  "pages": [
+   "questions/visualizations/progress-bar.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/progress-bar-elements.png",
+  "w": 1868,
+  "h": 742,
+  "frames": 1,
+  "alt": "Barre de progression d’un KPI",
+  "pages": [
+   "questions/visualizations/progress-bar.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/progress-conditional-count.png",
+  "w": 2484,
+  "h": 1340,
+  "frames": 1,
+  "alt": "Comptages conditionnels comme métrique et objectif",
+  "pages": [
+   "questions/visualizations/progress-bar.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/progress-set-custom-goal.png",
+  "w": 2244,
+  "h": 920,
+  "frames": 1,
+  "alt": "Définir un objectif personnalisé pour la barre de progression",
+  "pages": [
+   "questions/visualizations/progress-bar.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/progress-with-format.png",
+  "w": 2096,
+  "h": 1116,
+  "frames": 1,
+  "alt": "Barre de progression avec mise en forme appliquée",
+  "pages": [
+   "questions/visualizations/progress-bar.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sankey-data-options.png",
+  "w": 2936,
+  "h": 1178,
+  "frames": 1,
+  "alt": "Options de données d’un diagramme de Sankey",
+  "pages": [
+   "questions/visualizations/sankey.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sankey-gray-edges.png",
+  "w": 3238,
+  "h": 918,
+  "frames": 1,
+  "alt": "Diagramme de Sankey avec liens gris",
+  "pages": [
+   "questions/visualizations/sankey.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sankey-left-aligned.png",
+  "w": 2404,
+  "h": 964,
+  "frames": 1,
+  "alt": "Diagramme de Sankey aligné à gauche",
+  "pages": [
+   "questions/visualizations/sankey.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sankey-right-aligned.png",
+  "w": 2400,
+  "h": 960,
+  "frames": 1,
+  "alt": "Diagramme de Sankey aligné à droite",
+  "pages": [
+   "questions/visualizations/sankey.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sankey-summarize-count-source-target.png",
+  "w": 1814,
+  "h": 256,
+  "frames": 1,
+  "alt": "Sankey : résumer par nombre et regrouper par source et cible",
+  "pages": [
+   "questions/visualizations/sankey.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/bubble-chart-colored-series-example.png",
+  "w": 2382,
+  "h": 1448,
+  "frames": 1,
+  "alt": "Exemple de graphique à bulles avec des séries colorées",
+  "pages": [
+   "questions/visualizations/scatterplot-or-bubble-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/bubble-chart-example.png",
+  "w": 2382,
+  "h": 1448,
+  "frames": 1,
+  "alt": "Exemple de graphique à bulles",
+  "pages": [
+   "questions/visualizations/scatterplot-or-bubble-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/scatter.png",
+  "w": 2306,
+  "h": 1266,
+  "frames": 1,
+  "alt": "Nuage de points",
+  "pages": [
+   "questions/visualizations/scatterplot-or-bubble-chart.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/scatterplot-example.png",
+  "w": 2382,
+  "h": 1456,
+  "frames": 1,
+  "alt": "Exemple de nuage de points",
+  "pages": [
+   "questions/visualizations/scatterplot-or-bubble-chart.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/add-column.png",
+  "w": 1626,
+  "h": 434,
+  "frames": 1,
+  "alt": "Ajouter une colonne",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/cell-action-string.png",
+  "w": 2034,
+  "h": 636,
+  "frames": 1,
+  "alt": "Cliquer sur une cellule de tableau propose différentes options selon le type de données de la colonne",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/column-actions.png",
+  "w": 2132,
+  "h": 612,
+  "frames": 1,
+  "alt": "Actions sur les colonnes",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/column-header-formatting.png",
+  "w": 2106,
+  "h": 586,
+  "frames": 1,
+  "alt": "Mise en forme des colonnes",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/column-selection.png",
+  "w": 1980,
+  "h": 1234,
+  "frames": 1,
+  "alt": "Ajouter ou supprimer des colonnes",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/conditional-formatting.png",
+  "w": 2960,
+  "h": 1440,
+  "frames": 1,
+  "alt": "Mise en forme conditionnelle",
+  "pages": [
+   "questions/visualizations/table.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/detail-view.png",
+  "w": 2506,
+  "h": 1072,
+  "frames": 1,
+  "alt": "Vue détaillée",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/freeze-columns.png",
+  "w": 2970,
+  "h": 1582,
+  "frames": 1,
+  "alt": "Figer des colonnes",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/paginate-table-on-dashboard-card.png",
+  "w": 3132,
+  "h": 2206,
+  "frames": 1,
+  "alt": "Paginer les résultats d’un tableau dans une carte de tableau de bord",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivot.png",
+  "w": 1108,
+  "h": 590,
+  "frames": 1,
+  "alt": "Tableau croisé dynamique",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/show-row-index.png",
+  "w": 2640,
+  "h": 522,
+  "frames": 1,
+  "alt": "Ajouter des numéros de ligne à un tableau",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/table.png",
+  "w": 2260,
+  "h": 862,
+  "frames": 1,
+  "alt": "Un tableau dans Metabase",
+  "pages": [
+   "questions/visualizations/table.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/count-and-average.png",
+  "w": 2558,
+  "h": 1596,
+  "frames": 1,
+  "alt": "Nombre et moyenne",
+  "pages": [
+   "questions/visualizations/tooltips.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/metrics-in-tooltip.png",
+  "w": 2556,
+  "h": 832,
+  "frames": 1,
+  "alt": "Ajoutez des métriques d’infobulle supplémentaires depuis l’onglet Affichage. Disponible uniquement lorsque votre graphique comporte plusieurs métriques",
+  "pages": [
+   "questions/visualizations/tooltips.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/multiple-metrics.png",
+  "w": 2514,
+  "h": 960,
+  "frames": 1,
+  "alt": "Question avec plusieurs résumés",
+  "pages": [
+   "questions/visualizations/tooltips.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/tooltip.png",
+  "w": 1708,
+  "h": 536,
+  "frames": 1,
+  "alt": "Infobulle",
+  "pages": [
+   "questions/visualizations/tooltips.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/treemap-one-dimension.png",
+  "w": 2976,
+  "h": 1434,
+  "frames": 1,
+  "alt": "Carte arborescente regroupée selon une dimension",
+  "pages": [
+   "questions/visualizations/treemap.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/treemap.png",
+  "w": 2978,
+  "h": 1376,
+  "frames": 1,
+  "alt": "Carte arborescente",
+  "pages": [
+   "questions/visualizations/treemap.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/add-comparison.png",
+  "w": 2390,
+  "h": 1032,
+  "frames": 1,
+  "alt": "Ajouter une comparaison à un graphique Tendance",
+  "pages": [
+   "questions/visualizations/trend.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/trend-settings.png",
+  "w": 1853,
+  "h": 1396,
+  "frames": 1,
+  "alt": "Paramètres de la tendance",
+  "pages": [
+   "questions/visualizations/trend.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/VisualizeChoices.png",
+  "w": 2954,
+  "h": 1386,
+  "frames": 1,
+  "alt": "Options de visualisation",
+  "pages": [
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/chart-formatting-options.png",
+  "w": 2422,
+  "h": 1056,
+  "frames": 1,
+  "alt": "Options de mise en forme d’un graphique",
+  "pages": [
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/map.png",
+  "w": 1090,
+  "h": 572,
+  "frames": 1,
+  "alt": "Carte par région",
+  "pages": [
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/progress.png",
+  "w": 1362,
+  "h": 356,
+  "frames": 1,
+  "alt": "Barre de progression",
+  "pages": [
+   "questions/visualizations/visualizing-results.html",
+   "questions/visualizations/progress-bar.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/switch-to-editor.png",
+  "w": 1184,
+  "h": 384,
+  "frames": 1,
+  "alt": "Passer à l’éditeur",
+  "pages": [
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/visualize-native.png",
+  "w": 2124,
+  "h": 1236,
+  "frames": 1,
+  "alt": "Visualiser une requête native",
+  "pages": [
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/viz-options.png",
+  "w": 2790,
+  "h": 1336,
+  "frames": 1,
+  "alt": "Options d’un graphique",
+  "pages": [
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/waterfall-chart.png",
+  "w": 1308,
+  "h": 697,
+  "frames": 1,
+  "alt": "Graphique en cascade",
+  "pages": [
+   "questions/visualizations/waterfall-chart.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/button-form.png",
+  "w": 2348,
+  "h": 1190,
+  "frames": 1,
+  "alt": "Formulaire du bouton",
+  "pages": [
+   "dashboards/actions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/buttons.png",
+  "w": 1580,
+  "h": 380,
+  "frames": 1,
+  "alt": "Types de boutons",
+  "pages": [
+   "dashboards/actions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/dashboard-filter-action.png",
+  "w": 1738,
+  "h": 1006,
+  "frames": 1,
+  "alt": "Tableau de bord avec un filtre, un bouton d’action et une carte de vue détaillée",
+  "pages": [
+   "dashboards/actions.html"
+  ]
+ }
+]

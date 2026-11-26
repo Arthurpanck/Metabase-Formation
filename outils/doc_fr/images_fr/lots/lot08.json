@@ -1,0 +1,612 @@
+[
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/example-question-with-map.png",
+  "w": 2432,
+  "h": 1502,
+  "frames": 1,
+  "alt": "Exemple de question utilisant une carte à épingles pour visualiser la latitude et la longitude. Les données géospatiales peuvent vite s’accumuler et ralentir les requêtes, il",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/metabase-analytics.webp",
+  "w": 2268,
+  "h": 1362,
+  "frames": 1,
+  "alt": "Analyses d’utilisation",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/metabase-setup-diagram.webp",
+  "w": 5438,
+  "h": 3001,
+  "frames": 1,
+  "alt": "Une seule instance Metabase connectée à plusieurs bases de données, ainsi qu’à sa base de données d’application, qui stocke les questions, les tableaux de bord et les autres données propres à Metabase. Vous pouvez facilement ajouter des instances Metabase à mesure que vous grandissez.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/sync-settings.png",
+  "w": 2238,
+  "h": 1410,
+  "frames": 1,
+  "alt": "Vous pouvez modifier le moment où Metabase se synchronise avec vos bases de données, ce qui peut améliorer les performances lorsque vous",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-in-production/metabase-and-app-db.png",
+  "w": 2370,
+  "h": 778,
+  "frames": 1,
+  "alt": "Le JAR de Metabase exécuté dans un conteneur, qui enregistre ses données d’application dans une base de données Postgres.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-in-production.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-in-production/metabase-with-load-balancer.png",
+  "w": 1839,
+  "h": 875,
+  "frames": 1,
+  "alt": "Une installation de Metabase avec un répartiteur de charge.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-in-production.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/same-page/orders-table-details.png",
+  "w": 2058,
+  "h": 1222,
+  "frames": 1,
+  "alt": "Vous pouvez ajouter un contexte utile pour les tables dans la section de référence des données.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/same-page.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/same-page/segments.png",
+  "w": 2984,
+  "h": 1522,
+  "frames": 1,
+  "alt": "Les gens peuvent sélectionner des segments comme filtres prédéfinis lorsqu’ils composent des questions simples (et personnalisées). Dans cet exemple, ils peuvent choisir parmi les segments New Products, Top rated et High margin créés par les administrateurs.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/same-page.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/same-page/snippet-example.png",
+  "w": 2132,
+  "h": 1354,
+  "frames": 1,
+  "alt": "Capturez et partagez du code SQL important à l’aide des extraits SQL.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/same-page.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/serialization/default-collection.png",
+  "w": 2780,
+  "h": 642,
+  "frames": 1,
+  "alt": "Création d’une nouvelle collection, intitulée Default Collection.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/serialization.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/serialization/fresh-metabase.png",
+  "w": 2804,
+  "h": 1676,
+  "frames": 1,
+  "alt": "Une nouvelle instance de Metabase.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/serialization.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/serialization/products-table-collection.png",
+  "w": 2794,
+  "h": 1014,
+  "frames": 1,
+  "alt": "Une collection intitulée A look at your Products table.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/serialization.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/serialization/x-ray-of-product-table.png",
+  "w": 1956,
+  "h": 1384,
+  "frames": 1,
+  "alt": "Une radiographie de la table Products de la Sample Database (base exemple) fournie avec Metabase.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/serialization.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-collection-permissions/collection-permissions-modal.png",
+  "w": 914,
+  "h": 798,
+  "frames": 1,
+  "alt": "Attribution de différentes autorisations sur la collection Canoes.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/collection-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-collection-permissions/full-dash-card-access.png",
+  "w": 2096,
+  "h": 908,
+  "frames": 1,
+  "alt": "Affichage d’un tableau de bord dont les questions sont enregistrées dans une collection accessible.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/collection-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-collection-permissions/full-data-access.png",
+  "w": 2560,
+  "h": 1746,
+  "frames": 1,
+  "alt": "Affichage d’une question enregistrée dans une collection accessible, avec des permissions illimitées sur la question",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/collection-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-collection-permissions/no-access-our-analytics.png",
+  "w": 1828,
+  "h": 1014,
+  "frames": 1,
+  "alt": "Retrait de l’accès de Tous les utilisateurs à la collection Nos analyses et à ses sous-collections.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/collection-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-collection-permissions/no-data-access.png",
+  "w": 2566,
+  "h": 1408,
+  "frames": 1,
+  "alt": "Affichage d’une question enregistrée dans une collection accessible, sans permission en libre-service sur la question",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/collection-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-collection-permissions/partial-dash-card-access.png",
+  "w": 2155,
+  "h": 887,
+  "frames": 1,
+  "alt": "Affichage d’un tableau de bord avec une carte verrouillée, due à une question enregistrée dans une collection inaccessible.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/collection-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/column-permissions/configure-row-column-security.webp",
+  "w": 2350,
+  "h": 1506,
+  "frames": 1,
+  "alt": "Configurer la sécurité au niveau des colonnes",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/column-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/column-permissions/products-table.webp",
+  "w": 1994,
+  "h": 1094,
+  "frames": 1,
+  "alt": "La table Products, ouverte depuis la page d’accueil de Metabase, n’affiche que les produits commandés par Mme Brown.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/column-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/column-permissions/set-up-column-security.webp",
+  "w": 2806,
+  "h": 994,
+  "frames": 1,
+  "alt": "Configurer l’accès à la table Products pour le groupe Customer.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/column-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/column-permissions/sql-question.webp",
+  "w": 2716,
+  "h": 1428,
+  "frames": 1,
+  "alt": "Requête SQL pour créer une nouvelle table.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/column-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-data-permissions/automatic-data-settings.png",
+  "w": 3024,
+  "h": 730,
+  "frames": 1,
+  "alt": "La page des permissions de données de la base de données d’exemple, avant toute modification.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/data-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-data-permissions/canoes-granular-access.png",
+  "w": 3024,
+  "h": 756,
+  "frames": 1,
+  "alt": "Le groupe Canoes dispose désormais d’un accès granulaire à la base de données d’exemple.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/data-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-data-permissions/data-perm-with-groups.png",
+  "w": 3024,
+  "h": 866,
+  "frames": 1,
+  "alt": "La page des permissions de données avec nos nouveaux groupes Canoes et Sailboats.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/data-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-data-permissions/grant-table-access.webp",
+  "w": 3024,
+  "h": 1128,
+  "frames": 1,
+  "alt": "Autorisation donnée au groupe Canoes d’accéder à la table Orders.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/data-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-data-permissions/revoke-db-access.png",
+  "w": 3024,
+  "h": 866,
+  "frames": 1,
+  "alt": "Sélection de l’autorisation de requête Non pour le groupe Tous les utilisateurs sur la base de données d’exemple.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/data-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-data-permissions/two-table-access.png",
+  "w": 3024,
+  "h": 1160,
+  "frames": 1,
+  "alt": "La page des permissions de données après que le groupe Sailboats a reçu l’accès aux tables People et Products.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/data-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/keep-tabs-on-your-data/email-and-password-sign-ups.png",
+  "w": 1538,
+  "h": 1040,
+  "frames": 1,
+  "alt": "Une personne est-elle administrateur ?",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/keep-tabs-on-your-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/keep-tabs-on-your-data/query-source-downloads.png",
+  "w": 1754,
+  "h": 136,
+  "frames": 1,
+  "alt": "Filtrer par source de requête : téléchargements",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/keep-tabs-on-your-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/keep-tabs-on-your-data/usage-analytics-models.webp",
+  "w": 2000,
+  "h": 1442,
+  "frames": 1,
+  "alt": "Quelques modèles d’analyses d’utilisation dans la collection Analyses d’utilisation",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/keep-tabs-on-your-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/keep-tabs-on-your-data/view-log-day-of-week.png",
+  "w": 1684,
+  "h": 942,
+  "frames": 1,
+  "alt": "Consultations par jour de la semaine",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/keep-tabs-on-your-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/add-someone-with-attribute.webp",
+  "w": 2242,
+  "h": 1348,
+  "frames": 1,
+  "alt": "Ajout de Mme Brown au groupe Customers et attribution d’un attribut : user_id: 20.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/all-users-warning.webp",
+  "w": 1676,
+  "h": 626,
+  "frames": 1,
+  "alt": "Restriction de l’accès aux lignes de la table Orders pour le groupe Customer.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/change-access-for-db.webp",
+  "w": 1676,
+  "h": 626,
+  "frames": 1,
+  "alt": "texte alternatif",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/configure-rls.webp",
+  "w": 2274,
+  "h": 1136,
+  "frames": 1,
+  "alt": "Configurer la sécurité au niveau des lignes.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/customer-group.webp",
+  "w": 3500,
+  "h": 1152,
+  "frames": 1,
+  "alt": "La page Groupes après la création de notre groupe Customers.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/orders-user-20.webp",
+  "w": 2000,
+  "h": 1102,
+  "frames": 1,
+  "alt": "Mme Brown ne voit que les commandes associées à son identifiant : 20.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/row-permissions/restrict-row-access.webp",
+  "w": 3474,
+  "h": 1230,
+  "frames": 1,
+  "alt": "Restriction de l’accès aux lignes de la table Orders pour le groupe Customer.",
+  "pages": [
+   "learn/metabase-basics/administration/permissions/row-permissions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/alerts.png",
+  "w": 2080,
+  "h": 1354,
+  "frames": 1,
+  "alt": "Configurer une alerte",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/click-behavior.webp",
+  "w": 3022,
+  "h": 870,
+  "frames": 1,
+  "alt": "Options de comportement au clic",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/dashboard-subscription.webp",
+  "w": 3024,
+  "h": 1108,
+  "frames": 1,
+  "alt": "Abonnement au tableau de bord",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/event.webp",
+  "w": 3018,
+  "h": 1140,
+  "frames": 1,
+  "alt": "Événement sur un graphique Metabase",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/indexed-records.webp",
+  "w": 1254,
+  "h": 570,
+  "frames": 1,
+  "alt": "Les enregistrements indexés apparaissent dans la recherche",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/sql-template.webp",
+  "w": 3300,
+  "h": 2211,
+  "frames": 1,
+  "alt": "Modèle SQL",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/upload-to-collection.webp",
+  "w": 1242,
+  "h": 342,
+  "frames": 1,
+  "alt": "Importer un CSV dans une collection Metabase",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/next-steps/x-ray.webp",
+  "w": 2096,
+  "h": 686,
+  "frames": 1,
+  "alt": "Radiographie de cette table",
+  "pages": [
+   "learn/metabase-basics/overview/next-steps.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/admin-settings-tab.png",
+  "w": 1882,
+  "h": 1422,
+  "frames": 1,
+  "alt": "L’onglet Paramètres du panneau d’administration.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/alert.webp",
+  "w": 3226,
+  "h": 2094,
+  "frames": 1,
+  "alt": "Configurer une alerte par e-mail, sur Slack ou vers un webhook",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/collections-our-analytics.png",
+  "w": 2918,
+  "h": 1034,
+  "frames": 1,
+  "alt": "Les collections regroupent questions et tableaux de bord. Vous pouvez définir des autorisations sur les collections via les groupes.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/connect-filter-to-cards.webp",
+  "w": 3138,
+  "h": 1268,
+  "frames": 1,
+  "alt": "Reliez un filtre à plusieurs cartes d’un tableau de bord en indiquant le champ à filtrer.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/dashboard-action.gif",
+  "w": 1104,
+  "h": 648,
+  "frames": 67,
+  "alt": "Exemple de tableau de bord avec un bouton d’action qui met à jour un enregistrement dans une base de données.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/data-permissions.webp",
+  "w": 2538,
+  "h": 676,
+  "frames": 1,
+  "alt": "Ajoutez des autorisations aux bases de données et aux collections à l’aide des groupes.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/data-reference-sidebar.webp",
+  "w": 2986,
+  "h": 1232,
+  "frames": 1,
+  "alt": "Un onglet de référence des données bien pratique affiche des informations sur vos tables dans la barre latérale.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/data-reference.png",
+  "w": 3018,
+  "h": 1252,
+  "frames": 1,
+  "alt": "Parcourez les données pour explorer les bases de données, les tables et les champs.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/data-stack.png",
+  "w": 3842,
+  "h": 1370,
+  "frames": 1,
+  "alt": "Metabase se connecte à de nombreuses bases de données différentes",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/dependency-graph.webp",
+  "w": 3248,
+  "h": 2264,
+  "frames": 1,
+  "alt": "Le graphe de dépendances montre ce qui dépend de quoi.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/document-with-comment.webp",
+  "w": 3400,
+  "h": 2058,
+  "frames": 1,
+  "alt": "Un document qui associe des graphiques à un texte narratif.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/drill-through.gif",
+  "w": 1068,
+  "h": 614,
+  "frames": 57,
+  "alt": "Utilisation du menu d’actions pour zoomer sur un graphique, puis afficher les lignes qui composent une valeur agrégée.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/embed-example.webp",
+  "w": 3158,
+  "h": 1806,
+  "frames": 1,
+  "alt": "Exemple d’intégration",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ }
+]

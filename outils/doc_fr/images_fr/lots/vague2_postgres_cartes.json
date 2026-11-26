@@ -1,0 +1,328 @@
+[
+ {
+  "loc": "docs/latest/questions/images/map-tiles.png",
+  "w": 4190,
+  "h": 1656,
+  "frames": 1,
+  "alt": "La même carte à épingles avec les tuiles par défaut et avec des tuiles satellite",
+  "pages": [
+   "configuring-metabase/custom-maps.html",
+   "questions/visualizations/map.html"
+  ],
+  "note_vague1": "carte à épingles : le navigateur n'a pas accès aux tuiles en ligne (OSM/satellite), capture vide",
+  "lot_vague1": "lot01"
+ },
+ {
+  "loc": "docs/latest/dashboards/images/id-value.png",
+  "w": 1580,
+  "h": 800,
+  "frames": 1,
+  "alt": "Relier un bouton d’action à un filtre de tableau de bord",
+  "pages": [
+   "dashboards/actions.html"
+  ],
+  "note_vague1": "actions de modèle : la base d’exemple H2 ne prend pas en charge les actions (et modèles Accounts/Survey absents)",
+  "lot_vague1": "lot04"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/drill-lens.png",
+  "w": 3364,
+  "h": 1046,
+  "frames": 1,
+  "alt": "Onglet de vue de détail affichant les lignes sans correspondance",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/join-problem.png",
+  "w": 1928,
+  "h": 850,
+  "frames": 1,
+  "alt": "L’inspecteur de jointures de l’inspecteur de transformations détecte les lignes sans correspondance",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-inspector-analysis-warning.png",
+  "w": 3194,
+  "h": 1012,
+  "frames": 1,
+  "alt": "Certaines analyses peuvent être longues à charger",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-inspector.png",
+  "w": 3366,
+  "h": 2366,
+  "frames": 1,
+  "alt": "Inspecteur de transformations",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/disable-all-jobs.png",
+  "w": 2236,
+  "h": 530,
+  "frames": 1,
+  "alt": "Désactiver toutes les tâches",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/jobs-schedule.png",
+  "w": 2222,
+  "h": 1282,
+  "frames": 1,
+  "alt": "Planification des tâches",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/jobs.png",
+  "w": 1974,
+  "h": 1858,
+  "frames": 1,
+  "alt": "Les tâches de transformation",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/runs.png",
+  "w": 2400,
+  "h": 1706,
+  "frames": 1,
+  "alt": "Exécutions de transformations",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/tags.png",
+  "w": 1890,
+  "h": 1040,
+  "frames": 1,
+  "alt": "Tags de transformation",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/create-index.png",
+  "w": 1788,
+  "h": 1620,
+  "frames": 1,
+  "alt": "Créer un index",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/index-tab.png",
+  "w": 2178,
+  "h": 742,
+  "frames": 1,
+  "alt": "Onglet Index d’une transformation",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/lookback-window.png",
+  "w": 2122,
+  "h": 978,
+  "frames": 1,
+  "alt": "Fenêtre de lookback",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/new_transform.png",
+  "w": 1672,
+  "h": 720,
+  "frames": 1,
+  "alt": "Nouvelle transformation",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/sql-transform.png",
+  "w": 2818,
+  "h": 1478,
+  "frames": 1,
+  "alt": "Transformation de requête",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html",
+   "data-modeling/transforms/query.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-dependencies.png",
+  "w": 2442,
+  "h": 1666,
+  "frames": 1,
+  "alt": "Dépendances des transformations",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-edit-settings.png",
+  "w": 2446,
+  "h": 1552,
+  "frames": 1,
+  "alt": "Modifier les paramètres de la transformation",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ],
+  "note_vague1": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro",
+  "lot_vague1": "lot07"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/example-question-with-map.png",
+  "w": 2432,
+  "h": 1502,
+  "frames": 1,
+  "alt": "Exemple de question utilisant une carte à épingles pour visualiser la latitude et la longitude. Les données géospatiales peuvent vite s’accumuler et ralentir les requêtes, il",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ],
+  "note_vague1": "carte à épingles : tuiles de carte en ligne bloquées dans le navigateur, le fond de carte serait vide",
+  "lot_vague1": "lot08"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/transform.webp",
+  "w": 3154,
+  "h": 1362,
+  "frames": 1,
+  "alt": "Utilisez SQL ou Python pour transformer des données brutes en tables prêtes pour l’analyse.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ],
+  "note_vague1": "transformations : exigent une base compatible en écriture (Postgres…) ; la base d'exemple H2 ne l'est pas",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/add-action-button.png",
+  "w": 1050,
+  "h": 250,
+  "frames": 1,
+  "alt": "Ajout d’une action en mode édition du tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ],
+  "note_vague1": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/basic-actions.png",
+  "w": 2306,
+  "h": 1366,
+  "frames": 1,
+  "alt": "Actions de base configurées sur le modèle Accounts.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ],
+  "note_vague1": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/connect-filter-to-model-card.png",
+  "w": 2314,
+  "h": 1126,
+  "frames": 1,
+  "alt": "Liaison d’un filtre ID au champ ID de la carte du modèle.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ],
+  "note_vague1": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/get-id-from-filter.png",
+  "w": 1586,
+  "h": 1290,
+  "frames": 1,
+  "alt": "Configuration du champ ID pour qu’il récupère sa valeur depuis le filtre ID du tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ],
+  "note_vague1": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/select-an-action.png",
+  "w": 1586,
+  "h": 1298,
+  "frames": 1,
+  "alt": "Liaison d’un filtre ID au champ ID de la carte du modèle.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ],
+  "note_vague1": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)",
+  "lot_vague1": "lot09"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/grid-map.png",
+  "w": 2440,
+  "h": 1462,
+  "frames": 1,
+  "alt": "Une carte en grille avec des coordonnées regroupées par tranches de 1 degré.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ],
+  "note_vague1": "carte en grille : fonds de carte (tuiles en ligne) bloqués",
+  "lot_vague1": "lot12"
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/pin-map.png",
+  "w": 2440,
+  "h": 1532,
+  "frames": 1,
+  "alt": "Une carte à épingles place des coordonnées sur une carte.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ],
+  "note_vague1": "carte à épingles : fonds de carte (tuiles en ligne) bloqués",
+  "lot_vague1": "lot12"
+ }
+]

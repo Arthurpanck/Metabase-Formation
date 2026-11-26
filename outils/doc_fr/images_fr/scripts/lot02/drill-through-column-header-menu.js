@@ -1,0 +1,20 @@
+const { mb, carte, union, pad } = require('./_c.js');
+const LOC = 'docs/latest/questions/images/drill-through-column-header-menu.png';
+(async () => {
+  const card = await carte('Commandes', 'table', { 'source-table': 2 });
+  const { page, fermer } = await mb.ouvrir({ largeur: 1440, hauteur: 900 });
+  await page.goto(mb.url(`/question/${card.id}`));
+  await mb.attendre(page, 1500);
+  const h = page.getByTestId('header-cell').filter({ hasText: /^Subtotal$/ }).first();
+  await h.click();
+  await page.waitForTimeout(900);
+  await page.mouse.move(1430, 880); await page.waitForTimeout(300);
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  const hb = await h.boundingBox();
+  const p = await page.getByTestId('click-actions-view').or(page.getByRole('dialog')).last().boundingBox();
+  console.log(hb, p);
+  const u = union(hb, p);
+  await mb.capturer(page, { x: u.x - 12, y: hb.y - 6, width: Math.max(u.width + 24, 316), height: p.y + p.height + 16 - (hb.y - 6) }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

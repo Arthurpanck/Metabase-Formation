@@ -1,0 +1,612 @@
+[
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/gauge.png",
+  "w": 2440,
+  "h": 1246,
+  "frames": 1,
+  "alt": "Vous pouvez personnaliser les plages et les couleurs d’une jauge.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/grid-map.png",
+  "w": 2440,
+  "h": 1462,
+  "frames": 1,
+  "alt": "Une carte en grille avec des coordonnées regroupées par tranches de 1 degré.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/histogram.png",
+  "w": 2344,
+  "h": 1082,
+  "frames": 1,
+  "alt": "Un histogramme qui montre le nombre de commandes sur une plage de prix. Survoler une barre affiche une infobulle avec la barre",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/line-chart-time-series.png",
+  "w": 2446,
+  "h": 1302,
+  "frames": 1,
+  "alt": "Une série temporelle du nombre de commandes par mois, avec une courbe de tendance.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/numbers-on-dashboard.png",
+  "w": 2406,
+  "h": 1190,
+  "frames": 1,
+  "alt": "Les nombres sont plus parlants lorsqu’ils sont mis en contexte avec d’autres nombres et graphiques.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/pin-map.png",
+  "w": 2440,
+  "h": 1532,
+  "frames": 1,
+  "alt": "Une carte à épingles place des coordonnées sur une carte.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/progress.png",
+  "w": 1660,
+  "h": 914,
+  "frames": 1,
+  "alt": "Utilisez une barre de progression pour montrer une valeur par rapport à un objectif.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/scatterplot.png",
+  "w": 2436,
+  "h": 1514,
+  "frames": 1,
+  "alt": "Un nuage de points montrant la relation entre un produit",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/stacked-100-percent.png",
+  "w": 2526,
+  "h": 1470,
+  "frames": 1,
+  "alt": "Graphique en barres empilées à 100 % montrant les commandes regroupées par catégorie et par année.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/stacked-bar-chart.png",
+  "w": 2428,
+  "h": 1392,
+  "frames": 1,
+  "alt": "Graphique en barres empilées montrant les commandes regroupées par catégorie et par année.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/table-in-dashboard-with-filters.png",
+  "w": 2420,
+  "h": 886,
+  "frames": 1,
+  "alt": "Un tableau dans un tableau de bord avec deux filtres.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/trend.png",
+  "w": 1860,
+  "h": 796,
+  "frames": 1,
+  "alt": "La visualisation Tendance affiche la valeur la plus récente d’une métrique, ainsi que son évolution en pourcentage par rapport à la valeur précédente.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-charts/waterfall.png",
+  "w": 2518,
+  "h": 1486,
+  "frames": 1,
+  "alt": "Un graphique en cascade montrant les gains et les pertes de chaque catégorie (des fruits) qui composent le bénéfice total.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/visualization/chart-guide.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-union/intersect.webp",
+  "w": 3440,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Intersection",
+  "pages": [
+   "learn/sql/combining-tables/sql-union.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-union/join.webp",
+  "w": 3440,
+  "h": 784,
+  "frames": 1,
+  "alt": "Jointure",
+  "pages": [
+   "learn/sql/combining-tables/sql-union.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-union/union.webp",
+  "w": 3440,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Union",
+  "pages": [
+   "learn/sql/combining-tables/sql-union.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-introduction/query-builder-view-sql.webp",
+  "w": 1225,
+  "h": 702,
+  "frames": 1,
+  "alt": "Le constructeur de requêtes affiche le SQL",
+  "pages": [
+   "learn/sql/getting-started/introduction.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-introduction/sql-editor.webp",
+  "w": 2552,
+  "h": 1454,
+  "frames": 1,
+  "alt": "Éditeur SQL",
+  "pages": [
+   "learn/sql/getting-started/introduction.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dates-in-sql/accounts-created.png",
+  "w": 2398,
+  "h": 1362,
+  "frames": 1,
+  "alt": "Un graphique en courbe montrant le nombre de comptes créés par semaine.",
+  "pages": [
+   "learn/sql/working-with-sql/dates-in-sql.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dates-in-sql/data-reference.png",
+  "w": 2268,
+  "h": 1454,
+  "frames": 1,
+  "alt": "Utilisez la barre latérale Référence des données pour consulter des informations sur les tables.",
+  "pages": [
+   "learn/sql/working-with-sql/dates-in-sql.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/ltv-with-metabase/ltv-line-chart.webp",
+  "w": 2118,
+  "h": 982,
+  "frames": 1,
+  "alt": "Visualisation de notre LTV dans le temps.",
+  "pages": [
+   "learn/sql/working-with-sql/ltv-with-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/ltv-with-metabase/ltv-table.webp",
+  "w": 1460,
+  "h": 1151,
+  "frames": 1,
+  "alt": "Table de LTV client.",
+  "pages": [
+   "learn/sql/working-with-sql/ltv-with-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/best-practices-for-writing-sql-queries/sample-data.png",
+  "w": 1073,
+  "h": 668,
+  "frames": 1,
+  "alt": "Utilisez la barre latérale Référence des données pour voir des exemples de données.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/best-practices-for-writing-sql-queries/snippet-example.png",
+  "w": 1112,
+  "h": 721,
+  "frames": 1,
+  "alt": "Enregistrement d’une sous-requête dans un extrait SQL et utilisation de celui-ci dans une clause FROM.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/best-practices-for-writing-sql-queries/view-columns.png",
+  "w": 1072,
+  "h": 668,
+  "frames": 1,
+  "alt": "Utilisez la barre latérale Référence des données pour consulter une table",
+  "pages": [
+   "learn/sql/working-with-sql/sql-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-cte/click-through.gif",
+  "w": 1044,
+  "h": 724,
+  "frames": 76,
+  "alt": "Consultez les questions référencées dans la barre latérale Variables.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-cte.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-cte/run-selection.gif",
+  "w": 924,
+  "h": 658,
+  "frames": 48,
+  "alt": "Sélection d’une partie d’une requête dans une CTE et exécution de cette sélection pour en voir les résultats.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-cte.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-cte/snippet.png",
+  "w": 2086,
+  "h": 1342,
+  "frames": 1,
+  "alt": "Insertion d’un extrait SQL, Customer orders, qui exclut les commandes et les comptes de test.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-cte.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-join-types/join-types.png",
+  "w": 5430,
+  "h": 3200,
+  "frames": 1,
+  "alt": "Quatre types de jointures : gauche, droite, interne et externe.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-join-types.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-joins/data-reference.png",
+  "w": 1976,
+  "h": 1210,
+  "frames": 1,
+  "alt": "La barre latérale Référence des données de l’éditeur SQL affiche des informations sur les tables et les champs de votre base de données.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-joins/table-connections.png",
+  "w": 2280,
+  "h": 1000,
+  "frames": 1,
+  "alt": "La table Products a des relations avec les tables Orders et Reviews.",
+  "pages": [
+   "learn/sql/working-with-sql/sql-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/cancellations-by-industry.png",
+  "w": 360,
+  "h": 224,
+  "frames": 1,
+  "alt": "Résiliations par secteur.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/dash.png",
+  "w": 2878,
+  "h": 1556,
+  "frames": 1,
+  "alt": "Tableau de bord des Affaires Très Importantes.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/list-of-accounts.webp",
+  "w": 1055,
+  "h": 762,
+  "frames": 1,
+  "alt": "Une liste de comptes.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/list-of-enriched-accounts.webp",
+  "w": 1383,
+  "h": 762,
+  "frames": 1,
+  "alt": "Une table de clients enrichie.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/pulse.png",
+  "w": 498,
+  "h": 587,
+  "frames": 1,
+  "alt": "Exemple d’e-mail nocturne.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/results-by-timezone.png",
+  "w": 403,
+  "h": 152,
+  "frames": 1,
+  "alt": "Réaction à l’accompagnement : statut par fuseau horaire.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/results.png",
+  "w": 360,
+  "h": 152,
+  "frames": 1,
+  "alt": "Résultats d’une expérience : statut par type d’accompagnement.",
+  "pages": [
+   "learn/grow-your-data-skills/analytics/push-and-pull.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/correlation-r-values.webp",
+  "w": 1874,
+  "h": 1150,
+  "frames": 1,
+  "alt": "Illustration de différentes valeurs du coefficient de corrélation r",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-correlation-works.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/correlation-simpson-paradox.webp",
+  "w": 1216,
+  "h": 508,
+  "frames": 1,
+  "alt": "Illustration du paradoxe de Simpson : trois groupes de points présentant chacun une corrélation positive, alors que la corrélation globale est négative",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-correlation-works.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/least-squares.webp",
+  "w": 927,
+  "h": 456,
+  "frames": 1,
+  "alt": "Illustration du calcul de la corrélation par la méthode des moindres carrés",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-correlation-works.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/funnel-diagram.png",
+  "w": 1222,
+  "h": 1374,
+  "frames": 1,
+  "alt": "Illustration d’un entonnoir",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-do-funnel-analysis.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/funnel-example.webp",
+  "w": 1718,
+  "h": 754,
+  "frames": 1,
+  "alt": "Diagramme en entonnoir",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-do-funnel-analysis.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/funnel-steps.webp",
+  "w": 2048,
+  "h": 1536,
+  "frames": 1,
+  "alt": "Étapes de l’entonnoir",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-do-funnel-analysis.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/sample-funnel-chart.webp",
+  "w": 1614,
+  "h": 884,
+  "frames": 1,
+  "alt": "Exemple de graphique en entonnoir",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-do-funnel-analysis.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-combined.webp",
+  "w": 1042,
+  "h": 540,
+  "frames": 1,
+  "alt": "Ventes totales et unités vendues combinées",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-four-examples.webp",
+  "w": 2084,
+  "h": 1080,
+  "frames": 1,
+  "alt": "Quatre exemples de tendances dans des données bruitées : à la hausse, à la baisse, stable, et deux tendances combinées",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-incomplete-data.webp",
+  "w": 1374,
+  "h": 580,
+  "frames": 1,
+  "alt": "Données de ventes hebdomadaires, avec une dernière semaine incomplète",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-level-of-detail.webp",
+  "w": 1404,
+  "h": 1160,
+  "frames": 1,
+  "alt": "Les mêmes données affichées par jour (en haut) et par semaine (en bas)",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-rolling-average.webp",
+  "w": 1042,
+  "h": 540,
+  "frames": 1,
+  "alt": "Moyenne mobile sur 10 jours en violet, données de ventes d’origine en gris",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-trendline.webp",
+  "w": 1042,
+  "h": 540,
+  "frames": 1,
+  "alt": "Courbe avec une ligne de tendance ajoutée",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-unit-prices.webp",
+  "w": 954,
+  "h": 540,
+  "frames": 1,
+  "alt": "Prix unitaires sur plusieurs semaines",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/business-analysis-methods/trends-zoom.webp",
+  "w": 1404,
+  "h": 580,
+  "frames": 1,
+  "alt": "Vue rapprochée d’un mois de données de ventes",
+  "pages": [
+   "learn/grow-your-data-skills/business-analysis-methods/how-to-read-trends.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-cube/filter-dice-gizmo.png",
+  "w": 1666,
+  "h": 510,
+  "frames": 1,
+  "alt": "Découper nos données en dés dans Metabase à l’aide de filtres.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/data-cube.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-cube/filter-doohickey.png",
+  "w": 1469,
+  "h": 464,
+  "frames": 1,
+  "alt": "Filtrer, ou découper en tranches, nos données dans Metabase.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/data-cube.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-cube/orders-by-year-and-product-category.png",
+  "w": 1451,
+  "h": 667,
+  "frames": 1,
+  "alt": "Commandes regroupées par année et par catégorie de produit.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/data-cube.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-cube/pivot.png",
+  "w": 1564,
+  "h": 362,
+  "frames": 1,
+  "alt": "Un tableau croisé dynamique dans Metabase, où nos quatre catégories de produits forment désormais les lignes, et chaque année une colonne.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/data-cube.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-types-overview/data-reference-page.png",
+  "w": 2928,
+  "h": 1236,
+  "frames": 1,
+  "alt": "Consulter les types de données dans Metabase.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/data-types-overview.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dimensions-and-measures/average-price-by-category.png",
+  "w": 2156,
+  "h": 1082,
+  "frames": 1,
+  "alt": "Résumer le prix moyen des produits selon leur catégorie.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/dimensions-and-measures.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dimensions-and-measures/filter-by-category-and-price.png",
+  "w": 2150,
+  "h": 1047,
+  "frames": 1,
+  "alt": "Filtrer les produits par catégorie et par prix.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/dimensions-and-measures.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dimensions-and-measures/grouped-by-price.png",
+  "w": 2981,
+  "h": 1114,
+  "frames": 1,
+  "alt": "Lorsqu’on regroupe par une mesure comme le prix, Metabase répartit automatiquement les résultats en intervalles.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/dimensions-and-measures.html"
+  ]
+ }
+]

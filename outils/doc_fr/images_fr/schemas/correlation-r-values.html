@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>correlation-r-values</title></head><body>
+<script>
+const M = [], T = [], rot = [];
+const R = (x, y, a, t, s, ancre) => `<text transform="translate(${x} ${y}) rotate(${a})" font-family="LatoL" font-size="${s}" fill="#000" text-anchor="${ancre}">${t}</text>`;
+let svg = '';
+// grandes étiquettes de ligne
+[[202, 'Corrélation positive', 53, 351], [552, 'Aucune corrélation', 442, 662], [943, 'Corrélation négative', 786, 1100]].forEach(([y, t, y0, y1]) => {
+  M.push([30, y0 - 4, 42, y1 - y0 + 8, '#fff']); svg += R(60.5, y, -90, t, 36, 'middle'); });
+// « Sales » et « Sunshine »
+const graphes = [[113.5, 84, 612, 360.5], [721.5, 84, 1220, 360.5], [1329.5, 84, 1828, 360.5], [113.5, 434, 618, 710.5],
+  [113.5, 825, 612, 1098.5], [721.5, 825, 1220, 1098.5], [1329.5, 825, 1828, 1098.5]];
+graphes.forEach(([sx, sy, ex, ey]) => {
+  M.push([sx - 19, sy - 3, 22, 56, '#fff']); svg += R(sx, sy, -90, 'Ventes', 23, 'end');
+  M.push([ex - 96, ey - 19, 100, 25, '#fff']); T.push([ex, ey, 'Ensoleillement', 23, '#000', 400, 'end']);
+});
+window.CFG = { img: 'cdn.metabase.com/learn/images/business-analysis-methods/correlation-r-values.webp', W: 1874, H: 1150, masques: M, textes: T, svg };
+</script><script src="remplacer.js"></script></body></html>

@@ -1,0 +1,612 @@
+[
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/example-dashboard.webp",
+  "w": 2164,
+  "h": 1942,
+  "frames": 1,
+  "alt": "Exemple de tableau de bord avec deux filtres : date et État.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/example-event.png",
+  "w": 1974,
+  "h": 1186,
+  "frames": 1,
+  "alt": "Un événement affiché sur une série temporelle.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/home-page.png",
+  "w": 2974,
+  "h": 1558,
+  "frames": 1,
+  "alt": "La page d’accueil de Metabase.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/library.webp",
+  "w": 3168,
+  "h": 2234,
+  "frames": 1,
+  "alt": "La Bibliothèque affiche les tables et les métriques publiées.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/metabot.webp",
+  "w": 2320,
+  "h": 1018,
+  "frames": 1,
+  "alt": "Metabot génère du SQL à partir du langage naturel.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/notebook-editor.png",
+  "w": 2136,
+  "h": 1178,
+  "frames": 1,
+  "alt": "Le constructeur de requêtes.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/orders-table-x-ray.png",
+  "w": 2548,
+  "h": 1346,
+  "frames": 1,
+  "alt": "Extrait d’une radiographie de la base de données d’exemple",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/transform.webp",
+  "w": 3154,
+  "h": 1362,
+  "frames": 1,
+  "alt": "Utilisez SQL ou Python pour transformer des données brutes en tables prêtes pour l’analyse.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/tour-of-metabase/visualization-options.webp",
+  "w": 3282,
+  "h": 1904,
+  "frames": 1,
+  "alt": "Différentes façons de visualiser vos résultats.",
+  "pages": [
+   "learn/metabase-basics/overview/tour-of-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/account-app-in-action.gif",
+  "w": 1040,
+  "h": 826,
+  "frames": 107,
+  "alt": "Mise à jour d’un enregistrement dans notre application de comptes simple.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/add-action-button.png",
+  "w": 1050,
+  "h": 250,
+  "frames": 1,
+  "alt": "Ajout d’une action en mode édition du tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/basic-actions.png",
+  "w": 2306,
+  "h": 1366,
+  "frames": 1,
+  "alt": "Actions de base configurées sur le modèle Accounts.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/connect-filter-to-model-card.png",
+  "w": 2314,
+  "h": 1126,
+  "frames": 1,
+  "alt": "Liaison d’un filtre ID au champ ID de la carte du modèle.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/get-id-from-filter.png",
+  "w": 1586,
+  "h": 1290,
+  "frames": 1,
+  "alt": "Configuration du champ ID pour qu’il récupère sa valeur depuis le filtre ID du tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/action-dashboard/select-an-action.png",
+  "w": 1586,
+  "h": 1298,
+  "frames": 1,
+  "alt": "Liaison d’un filtre ID au champ ID de la carte du modèle.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/actions-crud.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dashboard-best-practices/example-kpi-dashboard.png",
+  "w": 3112,
+  "h": 1442,
+  "frames": 1,
+  "alt": "Un exemple de tableau de bord de KPI utilisant la base de données d’exemple.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/bi-dashboard-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dashboard-best-practices/filter-connected-to-all-cards.png",
+  "w": 2888,
+  "h": 1188,
+  "frames": 1,
+  "alt": "Dans la mesure du possible, faites en sorte que les filtres du tableau de bord s’appliquent à toutes ses cartes.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/bi-dashboard-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dashboard-best-practices/finished-dashboard.gif",
+  "w": 1352,
+  "h": 906,
+  "frames": 86,
+  "alt": "Dans la mesure du possible, préférez la visualisation Tendance à la visualisation Nombre pour afficher la variation en pourcentage.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/bi-dashboard-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dashboard-best-practices/goal-line.png",
+  "w": 2418,
+  "h": 1210,
+  "frames": 1,
+  "alt": "Une simple ligne d’objectif peut apporter un contexte important à un graphique.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/bi-dashboard-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/dashboard-best-practices/trend.png",
+  "w": 2586,
+  "h": 1228,
+  "frames": 1,
+  "alt": "Dans la mesure du possible, préférez la visualisation Tendance à la visualisation Nombre.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/bi-dashboard-best-practices.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/add-conditional-formatting.png",
+  "w": 2270,
+  "h": 1308,
+  "frames": 1,
+  "alt": "Nous avons ajouté une règle pour mettre en évidence les gros clients (>1 000 $). Désormais, nous",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/add-id-filter.png",
+  "w": 3518,
+  "h": 864,
+  "frames": 1,
+  "alt": "Ajout d’un filtre ID à un tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/click-behavior-for-address.png",
+  "w": 2646,
+  "h": 1172,
+  "frames": 1,
+  "alt": "Configuration du comportement au clic de la colonne d’adresse pour envoyer les gens vers une URL externe.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/column-formatting.png",
+  "w": 2768,
+  "h": 590,
+  "frames": 1,
+  "alt": "Modification de la mise en forme d’une colonne.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/connecting-filter-to-card.png",
+  "w": 2430,
+  "h": 670,
+  "frames": 1,
+  "alt": "Ajout d’un filtre ID à un tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/customer-list.webp",
+  "w": 2594,
+  "h": 522,
+  "frames": 1,
+  "alt": "Notre liste de clients de base.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/detail-view.gif",
+  "w": 1224,
+  "h": 626,
+  "frames": 32,
+  "alt": "Cliquer sur un ID affiche une vue détaillée du client.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/full-notebook.png",
+  "w": 1874,
+  "h": 1342,
+  "frames": 1,
+  "alt": "Notre notebook terminé.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/join-tables.png",
+  "w": 1940,
+  "h": 852,
+  "frames": 1,
+  "alt": "Jointure de la table People à la table Orders sur People.ID = Orders.User_ID.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/link-to-orders.gif",
+  "w": 1224,
+  "h": 626,
+  "frames": 37,
+  "alt": "Metabase affiche les données associées à une clé d’entité, ici les commandes associées à un utilisateur",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/list-with-bar-charts.webp",
+  "w": 2782,
+  "h": 812,
+  "frames": 1,
+  "alt": "Notre tableau avec les deux colonnes agrégées, Total money spent et Discount total, chacune avec un mini diagramme en barres.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/lookup-customer.gif",
+  "w": 1334,
+  "h": 688,
+  "frames": 167,
+  "alt": "Notre outil de consultation des clients en action.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/metabase-to-map.gif",
+  "w": 1340,
+  "h": 868,
+  "frames": 35,
+  "alt": "Destination personnalisée : cliquer sur une adresse l’ouvre dans Google Maps.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/mini-bar-chart.png",
+  "w": 2432,
+  "h": 1434,
+  "frames": 1,
+  "alt": "Ajout d’un mini diagramme en barres à une colonne pour afficher les cellules",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/people-and-orders.webp",
+  "w": 3210,
+  "h": 1176,
+  "frames": 1,
+  "alt": "Tables People et Orders jointes.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/people-table.webp",
+  "w": 3340,
+  "h": 674,
+  "frames": 1,
+  "alt": "La table People de la base de données d’exemple.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/show-editor.png",
+  "w": 1920,
+  "h": 250,
+  "frames": 1,
+  "alt": "Cliquer sur l’icône de l’éditeur ouvre le constructeur de requêtes.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/customer-lookup-tool/sum-of-order-total.png",
+  "w": 2318,
+  "h": 1324,
+  "frames": 1,
+  "alt": "Aperçu de la somme des totaux de commande, regroupée par ID",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/build-a-record-lookup-tool.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/add-state-filter.png",
+  "w": 1293,
+  "h": 394,
+  "frames": 1,
+  "alt": "Ajouter un filtre Emplacement (Location).",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/available-filters.png",
+  "w": 2374,
+  "h": 1168,
+  "frames": 1,
+  "alt": "Metabase affiche la liste des filtres pouvant être mis à jour au clic.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/click-behavior-summary.png",
+  "w": 2392,
+  "h": 1242,
+  "frames": 1,
+  "alt": "Metabase résume le comportement au clic configuré : la carte Orders by State mettra à jour un filtre de tableau de bord en transmettant la valeur de la colonne User→State au tableau de bord",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/cross-filtering-example.gif",
+  "w": 1408,
+  "h": 1090,
+  "frames": 85,
+  "alt": "Cliquer sur le Wisconsin met à jour le filtre d’État et filtre le tableau de bord sur les commandes passées par des utilisateurs du Wisconsin. Cliquer sur Gadget ou Widget met à jour le filtre Category et filtre le tableau de bord sur les commandes de produits de ces catégories.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/finished-dashboard.gif",
+  "w": 1352,
+  "h": 906,
+  "frames": 86,
+  "alt": "Résumé du comportement au clic d’Orders by product category : mettre à jour le tableau de bord",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/orders-by-state-click-behavior.png",
+  "w": 2410,
+  "h": 1138,
+  "frames": 1,
+  "alt": "Survolez la carte Orders by State et sélectionnez l’icône de comportement au clic.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/select-column.png",
+  "w": 2372,
+  "h": 1198,
+  "frames": 1,
+  "alt": "Nous",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/starter-dashboard.png",
+  "w": 1514,
+  "h": 1185,
+  "frames": 1,
+  "alt": "Notre tableau de bord de départ, avec des cartes sur les commandes (Orders) de la base de données d’exemple fournie avec Metabase.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/update-a-dashboard-filter.png",
+  "w": 2384,
+  "h": 1168,
+  "frames": 1,
+  "alt": "Pour le comportement au clic d’Orders by State, sélectionnez Mettre à jour un filtre de tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/update-category-filter.png",
+  "w": 2708,
+  "h": 1418,
+  "frames": 1,
+  "alt": "Résumé du comportement au clic d’Orders by Product Category : mettre à jour le tableau de bord",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/update-state-filter.gif",
+  "w": 1216,
+  "h": 752,
+  "frames": 80,
+  "alt": "Un premier clic sur un État filtre les autres cartes sur cet État. Un second clic sur le même État réinitialise le filtre.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-filtering-using-a-chart-to-update-a-dashboard-filter/wiring-state-filter.png",
+  "w": 1277,
+  "h": 764,
+  "frames": 1,
+  "alt": "Reliez chaque carte au filtre State, <em>à l’exception</em> de la carte Orders by State, car nous voulons utiliser la carte des États pour mettre à jour le filtre State.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/cross-filtering.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/category-is-doohickey.png",
+  "w": 3024,
+  "h": 1532,
+  "frames": 1,
+  "alt": "La question de catégorie mise à jour, écrite en SQL.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/click-behavior-for-each-column.png",
+  "w": 2960,
+  "h": 1532,
+  "frames": 1,
+  "alt": "Pour les cartes contenant des tableaux, vous pouvez personnaliser le comportement au clic de chaque colonne. Pour les questions composées avec le constructeur de requêtes, le comportement au clic par défaut consiste à ouvrir le menu d’actions.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/click-behavior-icon.png",
+  "w": 1062,
+  "h": 680,
+  "frames": 1,
+  "alt": "Survolez la carte à personnaliser et cliquez sur l’icône de comportement au clic.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/click-behavior-product-id.png",
+  "w": 1184,
+  "h": 634,
+  "frames": 1,
+  "alt": "Comportement au clic de la colonne Product ID. Par défaut : ouvrir le menu d’actions.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/clickpath.gif",
+  "w": 3024,
+  "h": 1176,
+  "frames": 96,
+  "alt": "Un parcours de clic depuis le tableau de bord Orders Overview vers le tableau de bord Product Detail, puis vers la page de recherche de la documentation Metabase pour la catégorie cliquée : Widget.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/enter-a-url.png",
+  "w": 1770,
+  "h": 926,
+  "frames": 1,
+  "alt": "Fenêtre modale de saisie d’une URL personnalisée. Vous pouvez placer les paramètres entre doubles accolades.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/filter-product-detail.png",
+  "w": 3006,
+  "h": 1534,
+  "frames": 1,
+  "alt": "Ajout d’un filtre à notre tableau de bord Product Detail.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/helpful-navigation-link.png",
+  "w": 2914,
+  "h": 968,
+  "frames": 1,
+  "alt": "Utilisation d’une carte de texte pour ajouter un lien de navigation utile.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/link-to-product-detail.png",
+  "w": 1258,
+  "h": 1110,
+  "frames": 1,
+  "alt": "La colonne Product ID est réglée sur Aller vers une destination personnalisée, que nous",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/native-query-editor.png",
+  "w": 3024,
+  "h": 1530,
+  "frames": 1,
+  "alt": "Modification et exécution de notre requête SQL.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/orders-overview.png",
+  "w": 2988,
+  "h": 916,
+  "frames": 1,
+  "alt": "Le tableau de bord Orders Overview.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+const mb = require('../../mb.js');
+const LOC = 'docs/latest/exploration-and-organization/images/comparison-operator-filters.png';
+(async () => {
+  const q = { dataset_query: { database: 1, type: 'query', query: { 'source-table': 2 } }, display: 'table', visualization_settings: {} };
+  const { page, fermer } = await mb.ouvrir({ largeur: 1500, hauteur: 800 });
+  await page.goto(mb.url('/question#' + Buffer.from(JSON.stringify(q)).toString('base64')));
+  await mb.attendre(page, 2000);
+  const hdrs = await page.getByTestId('header-cell').allInnerTexts(); console.log(hdrs);
+  const h = await page.getByTestId('header-cell').filter({ hasText: 'Discount' }).boundingBox();
+  const pt = await page.evaluate(h => { for (const c of document.querySelectorAll('[data-testid=cell-data]')) { const r = c.getBoundingClientRect();
+    if (r.y > h.y + h.height && r.x + r.width / 2 > h.x && r.x + r.width / 2 < h.x + h.width && c.innerText.trim()) return { x: r.x + r.width / 2, y: r.y + r.height / 2, t: c.innerText }; } }, h);
+  console.log(pt);
+  const cell = { click: () => page.mouse.click(pt.x, pt.y) };
+  await cell.click(); await page.waitForTimeout(700);
+  const pop = page.locator('[data-position]').last();
+  console.log(await pop.innerText());
+  const grid = await page.getByTestId('table-root').boundingBox().catch(() => null) || await page.getByTestId('visualization-root').boundingBox();
+  await mb.capturer(page, { x: grid.x, y: grid.y, width: Math.min(grid.width, 1036), height: 352 }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

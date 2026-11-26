@@ -478,6 +478,9 @@ class Construction:
         import shutil
         # CSS : réécrire les url() absolues en relatives
         todo = list(self.assets); faits = set()
+        # images refaites en français (outils/doc_fr/images_fr/) : ne pas les écraser par l'original anglais du cache
+        fr = os.path.join(self.a.sortie, "_images_fr.json")
+        images_fr = set(json.load(open(fr, encoding="utf-8"))["remplacees"]) if os.path.exists(fr) else set()
         while todo:
             loc = todo.pop()
             if loc in faits: continue
@@ -500,6 +503,8 @@ class Construction:
                     return f"url({m.group(1)}{os.path.relpath('assets/' + l2, os.path.dirname('assets/' + loc))}{m.group(1)})"
                 css = re.sub(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)", rep, css)
                 open(dst, "w", encoding="utf-8").write(css)
+            elif loc in images_fr and os.path.exists(dst):
+                continue
             else:
                 if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src): shutil.copyfile(src, dst)
         here = os.path.dirname(os.path.abspath(__file__))

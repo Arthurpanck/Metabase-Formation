@@ -1,0 +1,613 @@
+[
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/library-in-data-studio.png",
+  "w": 2400,
+  "h": 1560,
+  "frames": 1,
+  "alt": "La Bibliothèque dans le Studio de données",
+  "pages": [
+   "data-modeling/semantic-layer/library.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/library-in-sidebar.png",
+  "w": 2300,
+  "h": 1314,
+  "frames": 1,
+  "alt": "La Bibliothèque dans la barre latérale de navigation principale",
+  "pages": [
+   "data-modeling/semantic-layer/library.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/library-org-read-only.png",
+  "w": 2400,
+  "h": 1280,
+  "frames": 1,
+  "alt": "La couche sémantique dans un Metabase de production en mode Lecture seule, sans bouton Nouveau ni menu des branches",
+  "pages": [
+   "data-modeling/semantic-layer/library.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/library-org.png",
+  "w": 2400,
+  "h": 1280,
+  "frames": 1,
+  "alt": "La couche sémantique dans un Metabase de développement en mode Lecture-écriture, avec des sous-collections dans Données et Métriques",
+  "pages": [
+   "data-modeling/semantic-layer/library.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/library-permissions.png",
+  "w": 2400,
+  "h": 1060,
+  "frames": 1,
+  "alt": "Autorisations de collection de la Bibliothèque",
+  "pages": [
+   "data-modeling/semantic-layer/library.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/starting-data.png",
+  "w": 2328,
+  "h": 1322,
+  "frames": 1,
+  "alt": "Données de départ",
+  "pages": [
+   "data-modeling/semantic-layer/library.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/explore-measure.png",
+  "w": 2474,
+  "h": 1608,
+  "frames": 1,
+  "alt": "Explorer une mesure",
+  "pages": [
+   "data-modeling/semantic-layer/measures.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/find-measures.png",
+  "w": 2350,
+  "h": 628,
+  "frames": 1,
+  "alt": "Trouver des mesures",
+  "pages": [
+   "data-modeling/semantic-layer/measures.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/measure-definition.png",
+  "w": 2366,
+  "h": 1254,
+  "frames": 1,
+  "alt": "Définition d’une mesure",
+  "pages": [
+   "data-modeling/semantic-layer/measures.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/measure.png",
+  "w": 1834,
+  "h": 768,
+  "frames": 1,
+  "alt": "Une mesure dans le constructeur de requêtes",
+  "pages": [
+   "data-modeling/semantic-layer/measures.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/common-metrics.png",
+  "w": 1864,
+  "h": 1248,
+  "frames": 1,
+  "alt": "Métriques courantes",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/formula.png",
+  "w": 2168,
+  "h": 1394,
+  "frames": 1,
+  "alt": "Formule",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/metric-definition.png",
+  "w": 2356,
+  "h": 1564,
+  "frames": 1,
+  "alt": "Définition d’une métrique",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/metric-dimensions.png",
+  "w": 2456,
+  "h": 1040,
+  "frames": 1,
+  "alt": "Onglet Dimensions",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/metric-explorer.png",
+  "w": 2962,
+  "h": 1704,
+  "frames": 1,
+  "alt": "Explorateur de métriques",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/metric.png",
+  "w": 2418,
+  "h": 1370,
+  "frames": 1,
+  "alt": "Page d’accueil d’une métrique",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/use-metric-in-qb.png",
+  "w": 2658,
+  "h": 1376,
+  "frames": 1,
+  "alt": "Métrique construite à partir d’autres métriques",
+  "pages": [
+   "data-modeling/semantic-layer/metrics.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/library-unpublish.png",
+  "w": 1706,
+  "h": 684,
+  "frames": 1,
+  "alt": "Dépublier une table de la Bibliothèque",
+  "pages": [
+   "data-modeling/semantic-layer/published-tables.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/segment-definition.png",
+  "w": 1982,
+  "h": 752,
+  "frames": 1,
+  "alt": "Définition d’un segment",
+  "pages": [
+   "data-modeling/semantic-layer/segments.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/semantic-layer/images/segment.png",
+  "w": 1214,
+  "h": 568,
+  "frames": 1,
+  "alt": "Segment dans le constructeur de requêtes",
+  "pages": [
+   "data-modeling/semantic-layer/segments.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/dependency-graph.png",
+  "w": 2751,
+  "h": 1948,
+  "frames": 1,
+  "alt": "Graphe de dépendances",
+  "pages": [
+   "data-modeling/tools/graph.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/check-repalce-changes.png",
+  "w": 2600,
+  "h": 1374,
+  "frames": 1,
+  "alt": "Prévisualiser les modifications",
+  "pages": [
+   "data-modeling/tools/replace-data-sources.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/compatibility-requirements.png",
+  "w": 2844,
+  "h": 1408,
+  "frames": 1,
+  "alt": "Conditions de compatibilité",
+  "pages": [
+   "data-modeling/tools/replace-data-sources.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/find-and-replace.png",
+  "w": 2236,
+  "h": 1398,
+  "frames": 1,
+  "alt": "Rechercher et remplacer",
+  "pages": [
+   "data-modeling/tools/replace-data-sources.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/schema-viewer.png",
+  "w": 2490,
+  "h": 1716,
+  "frames": 1,
+  "alt": "Explorateur de schéma",
+  "pages": [
+   "data-modeling/tools/schema-viewer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/drill-lens.png",
+  "w": 3364,
+  "h": 1046,
+  "frames": 1,
+  "alt": "Onglet de vue de détail affichant les lignes sans correspondance",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/join-problem.png",
+  "w": 1928,
+  "h": 850,
+  "frames": 1,
+  "alt": "L’inspecteur de jointures de l’inspecteur de transformations détecte les lignes sans correspondance",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-inspector-analysis-warning.png",
+  "w": 3194,
+  "h": 1012,
+  "frames": 1,
+  "alt": "Certaines analyses peuvent être longues à charger",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-inspector.png",
+  "w": 3366,
+  "h": 2366,
+  "frames": 1,
+  "alt": "Inspecteur de transformations",
+  "pages": [
+   "data-modeling/transforms/inspector.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/disable-all-jobs.png",
+  "w": 2236,
+  "h": 530,
+  "frames": 1,
+  "alt": "Désactiver toutes les tâches",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/jobs-schedule.png",
+  "w": 2222,
+  "h": 1282,
+  "frames": 1,
+  "alt": "Planification des tâches",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/jobs.png",
+  "w": 1974,
+  "h": 1858,
+  "frames": 1,
+  "alt": "Les tâches de transformation",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/runs.png",
+  "w": 2400,
+  "h": 1706,
+  "frames": 1,
+  "alt": "Exécutions de transformations",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/tags.png",
+  "w": 1890,
+  "h": 1040,
+  "frames": 1,
+  "alt": "Tags de transformation",
+  "pages": [
+   "data-modeling/transforms/jobs-and-runs.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/create-index.png",
+  "w": 1788,
+  "h": 1620,
+  "frames": 1,
+  "alt": "Créer un index",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/index-tab.png",
+  "w": 2178,
+  "h": 742,
+  "frames": 1,
+  "alt": "Onglet Index d’une transformation",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/lookback-window.png",
+  "w": 2122,
+  "h": 978,
+  "frames": 1,
+  "alt": "Fenêtre de lookback",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/new_transform.png",
+  "w": 1672,
+  "h": 720,
+  "frames": 1,
+  "alt": "Nouvelle transformation",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/sql-transform.png",
+  "w": 2818,
+  "h": 1478,
+  "frames": 1,
+  "alt": "Transformation de requête",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html",
+   "data-modeling/transforms/query.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-dependencies.png",
+  "w": 2442,
+  "h": 1666,
+  "frames": 1,
+  "alt": "Dépendances des transformations",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/transform-edit-settings.png",
+  "w": 2446,
+  "h": 1552,
+  "frames": 1,
+  "alt": "Modifier les paramètres de la transformation",
+  "pages": [
+   "data-modeling/transforms/transforms-overview.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/git-workflow/flowchart-sync-off.png",
+  "w": 2740,
+  "h": 1758,
+  "frames": 1,
+  "alt": "Un ou plusieurs Metabase de préproduction (avec la synchronisation désactivée) servent à développer du contenu, que vous pouvez exporter, committer dans un dépôt, puis importer dans votre Metabase de production. Pour tenir à jour tous les Metabase de préproduction, vous",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/git-based-workflow.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/git-workflow/flowchart-sync-on.png",
+  "w": 2740,
+  "h": 1758,
+  "frames": 1,
+  "alt": "Un Metabase de préproduction (avec la synchronisation activée) sert à développer du contenu, que vous pouvez exporter, committer dans un dépôt, puis importer dans votre Metabase de production.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/git-based-workflow.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-sharing/dashboard-subscription.png",
+  "w": 2786,
+  "h": 1411,
+  "frames": 1,
+  "alt": "Options de configuration d’un abonnement au tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/guide-to-sharing-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-sharing/data-sharing-grid.webp",
+  "w": 3520,
+  "h": 1996,
+  "frames": 1,
+  "alt": "Grille des options de partage de données.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/guide-to-sharing-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/guide-to-sharing/sharing-and-embedding.png",
+  "w": 2906,
+  "h": 1706,
+  "frames": 1,
+  "alt": "Pour obtenir le lien public d’un tableau de bord, cliquez sur l’icône de partage et sélectionnez Partage et intégration.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/guide-to-sharing-data.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/faster-dashboards/caching.png",
+  "w": 1946,
+  "h": 1354,
+  "frames": 1,
+  "alt": "Activez la mise en cache pour stocker les résultats des requêtes longues à exécuter.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/making-dashboards-faster.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/faster-dashboards/example-dashboard.png",
+  "w": 3028,
+  "h": 1614,
+  "frames": 1,
+  "alt": "Un exemple de tableau de bord avec trois widgets de filtre, qui utilise la Sample Database (base exemple) fournie avec Metabase.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/making-dashboards-faster.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-self-service-analytics/do-not-include.png",
+  "w": 2510,
+  "h": 1002,
+  "frames": 1,
+  "alt": "Sélectionner Ne pas inclure masque les champs dans les interfaces graphiques (le champ restant toutefois accessible dans les requêtes SQL/natives).",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/managing-people.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-and-your-db/bar-chart-and-filter.webp",
+  "w": 3534,
+  "h": 1736,
+  "frames": 1,
+  "alt": "Graphique en barres avec des catégories, et widget de filtre de type calendrier",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-and-your-db.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-and-your-db/db-diagram.webp",
+  "w": 800,
+  "h": 800,
+  "frames": 1,
+  "alt": "Metabase et votre base de données",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-and-your-db.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-and-your-db/filter-dropdown.webp",
+  "w": 636,
+  "h": 732,
+  "frames": 1,
+  "alt": "Liste déroulante de filtre",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-and-your-db.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-and-your-db/query-builder.webp",
+  "w": 2574,
+  "h": 1550,
+  "frames": 1,
+  "alt": "Constructeur de requêtes",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-and-your-db.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-api/admin-checklist.png",
+  "w": 882,
+  "h": 962,
+  "frames": 1,
+  "alt": "Liste de contrôle de l’administrateur pour configurer Metabase et tirer le meilleur parti de votre application.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-api.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-api/api-generated-question.png",
+  "w": 1104,
+  "h": 656,
+  "frames": 1,
+  "alt": "Une question Metabase générée par l’API : une liste de la table Orders de la Sample Database (base exemple)",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-api.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-api/firefox-network-json.png",
+  "w": 1197,
+  "h": 782,
+  "frames": 1,
+  "alt": "Avec Firefox",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-api.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-api/live-docs.png",
+  "w": 3024,
+  "h": 1720,
+  "frames": 1,
+  "alt": "Exemple de réponse de l’API dans la documentation interactive",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-api.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-api/non-public-question.png",
+  "w": 2672,
+  "h": 886,
+  "frames": 1,
+  "alt": "Le carnet (notebook) d’une question non publique qui calcule le nombre de personnes dans la base de données.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-api.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/metabase-api/public-question.png",
+  "w": 2670,
+  "h": 1328,
+  "frames": 1,
+  "alt": "Le carnet (notebook) d’une question publique qui calcule la valeur moyenne des commandes de plus de 100 $ par catégorie de produits.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-api.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/caching-ui.png",
+  "w": 1946,
+  "h": 1354,
+  "frames": 1,
+  "alt": "Activez la mise en cache pour stocker les résultats des questions",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/scaling-metabase/example-dashboard.png",
+  "w": 2162,
+  "h": 1120,
+  "frames": 1,
+  "alt": "Exemple de tableau de bord avec des widgets de filtre, utilisant les données de la Sample Database (base exemple) fournie avec Metabase.",
+  "pages": [
+   "learn/metabase-basics/administration/administration-and-operation/metabase-at-scale.html"
+  ]
+ }
+]

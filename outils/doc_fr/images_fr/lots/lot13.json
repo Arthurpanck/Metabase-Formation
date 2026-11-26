@@ -1,0 +1,614 @@
+[
+ {
+  "loc": "cdn.metabase.com/learn/images/dimensions-and-measures/products-table.png",
+  "w": 2068,
+  "h": 722,
+  "frames": 1,
+  "alt": "La base de données d’exemple",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/dimensions-and-measures.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/table-relationships/one-to-many.webp",
+  "w": 2874,
+  "h": 1476,
+  "frames": 1,
+  "alt": "Une relation un-à-plusieurs entre les tables de la Base de données d’exemple",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/table-relationships.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/table-relationships/one-to-one.webp",
+  "w": 2874,
+  "h": 1476,
+  "frames": 1,
+  "alt": "Une relation un-à-un entre une table Employee et une table Computers. PK désigne une clé primaire et FK une clé étrangère.",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/table-relationships.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/table-relationships/sample-database-erd.webp",
+  "w": 3960,
+  "h": 2670,
+  "frames": 1,
+  "alt": "Un ERD montrant la Base de données d’exemple de Metabase",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/table-relationships.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/view/database-view.webp",
+  "w": 2292,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Une vue de base de données, c’est, euh… une vue sur une base de données",
+  "pages": [
+   "learn/grow-your-data-skills/data-fundamentals/what-is-a-database-view.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-landscape/data-stack-layers.jpg",
+  "w": 2400,
+  "h": 1260,
+  "frames": 1,
+  "alt": "Les couches de base d’une pile de données moderne.",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/data-landscape.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-landscape/guide-to-the-data-landscape-light.jpg",
+  "w": 2400,
+  "h": 1260,
+  "frames": 1,
+  "alt": "Des formes et des motifs variés qui évoquent les données et leur analyse.",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/data-landscape.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/etl-landscape/elt.webp",
+  "w": 2064,
+  "h": 800,
+  "frames": 1,
+  "alt": "ELT",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/etl-landscape.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/etl-landscape/etl.webp",
+  "w": 2064,
+  "h": 800,
+  "frames": 1,
+  "alt": "ETL",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/etl-landscape.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/etl-landscape/reverse-etl.webp",
+  "w": 2064,
+  "h": 800,
+  "frames": 1,
+  "alt": "ELT",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/etl-landscape.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-performance-tuning/explain.webp",
+  "w": 2292,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Schéma d’un plan EXPLAIN",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/sql-performance-tuning.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-performance-tuning/index.webp",
+  "w": 2292,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Un index",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/sql-performance-tuning.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/sql-performance-tuning/view.webp",
+  "w": 2292,
+  "h": 1050,
+  "frames": 1,
+  "alt": "Une vue",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/sql-performance-tuning.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-landscape/row-vs-column-databases.webp",
+  "w": 3840,
+  "h": 2160,
+  "frames": 1,
+  "alt": "Bases de données orientées lignes ou orientées colonnes",
+  "pages": [
+   "learn/grow-your-data-skills/data-landscape/which-data-warehouse.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-visualization/cumulative-charts-multi.webp",
+  "w": 1042,
+  "h": 724,
+  "frames": 1,
+  "alt": "Comparaison du même trimestre sur plusieurs années de données",
+  "pages": [
+   "learn/grow-your-data-skills/data-visualization/cumulative-charts.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-visualization/cumulative-charts-single.webp",
+  "w": 1042,
+  "h": 724,
+  "frames": 1,
+  "alt": "Un graphique de valeurs cumulées simple ne montrant qu’une seule série",
+  "pages": [
+   "learn/grow-your-data-skills/data-visualization/cumulative-charts.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-visualization/cumulative-distance-annotated.webp",
+  "w": 1656,
+  "h": 816,
+  "frames": 1,
+  "alt": "Comment lire un graphique de valeurs cumulées",
+  "pages": [
+   "learn/grow-your-data-skills/data-visualization/cumulative-charts.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/data-visualization/cumulative-sum-comparison.webp",
+  "w": 2100,
+  "h": 724,
+  "frames": 1,
+  "alt": "Comparaison entre un graphique de valeurs cumulées des ventes sur un trimestre et les mêmes données dans un graphique en courbe",
+  "pages": [
+   "learn/grow-your-data-skills/data-visualization/cumulative-charts.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/dimensions-measures-db.webp",
+  "w": 1900,
+  "h": 1280,
+  "frames": 1,
+  "alt": "Dans les tables de base de données, les dimensions sont contenues dans des colonnes, ce qui permet d’ajouter davantage de mesures",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/sheets-vs-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/dimensions-measures-spreadsheet.webp",
+  "w": 1714,
+  "h": 642,
+  "frames": 1,
+  "alt": "Décomposer la structure d’une table de feuille de calcul en dimensions et en mesures",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/sheets-vs-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/hierarchical-spreadsheets.webp",
+  "w": 1974,
+  "h": 1132,
+  "frames": 1,
+  "alt": "Une feuille de calcul avec une hiérarchie",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/sheets-vs-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/pivot-spreadsheet-to-db.webp",
+  "w": 3610,
+  "h": 2460,
+  "frames": 1,
+  "alt": "Les mêmes données présentées sous forme de feuille de calcul et de table de base de données, avec des couleurs indiquant les entrées correspondantes",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/sheets-vs-tables.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/join-result-metabase.webp",
+  "w": 1260,
+  "h": 820,
+  "frames": 1,
+  "alt": "Le résultat d’une jointure dans une base de données",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/orders-query-builder.webp",
+  "w": 1518,
+  "h": 240,
+  "frames": 1,
+  "alt": "Jointure des tables Orders et Product avec le constructeur de requêtes",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/table-totals.webp",
+  "w": 1228,
+  "h": 1012,
+  "frames": 1,
+  "alt": "La feuille obtenue, avec les totaux des commandes",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/xlookup-tables-highlighted.webp",
+  "w": 1920,
+  "h": 1080,
+  "frames": 1,
+  "alt": "Les feuilles Product et Order, avec les colonnes ProductID mises en évidence",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/xlookup-tables-match.webp",
+  "w": 1920,
+  "h": 1080,
+  "frames": 1,
+  "alt": "RECHERCHEX entre les tables Orders et Products",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/xlookup-tables-transfer.webp",
+  "w": 1920,
+  "h": 1080,
+  "frames": 1,
+  "alt": "Insertion de la valeur trouvée dans notre table Order Totals",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/spreadsheets-to-databases/xlookup-tables.webp",
+  "w": 1920,
+  "h": 1080,
+  "frames": 1,
+  "alt": "Les feuilles Product et Order",
+  "pages": [
+   "learn/grow-your-data-skills/spreadsheets-to-databases/xlookup-vs-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cheat-sheets/which-map-to-use.webp",
+  "w": 3456,
+  "h": 3362,
+  "frames": 1,
+  "alt": "Aide-mémoire : quelle carte utiliser ?",
+  "pages": [
+   "learn/cheat-sheets/how-to-choose-the-right-map-visualization.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cheat-sheets/sql-cheat-sheet.webp",
+  "w": 5916,
+  "h": 3430,
+  "frames": 1,
+  "alt": "Aide-mémoire SQL",
+  "pages": [
+   "learn/cheat-sheets/sql-cheat-sheet.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cheat-sheets/looker-to-metabase-cheat-sheet.webp",
+  "w": 6114,
+  "h": 5034,
+  "frames": 1,
+  "alt": "Aide-mémoire : de Looker à Metabase",
+  "pages": [
+   "learn/cheat-sheets/transition-guides/looker-to-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cheat-sheets/powerbi-to-metabase-cheat-sheet.webp",
+  "w": 8152,
+  "h": 6604,
+  "frames": 1,
+  "alt": "Aide-mémoire : de Power BI à Metabase",
+  "pages": [
+   "learn/cheat-sheets/transition-guides/powerbi-to-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cheat-sheets/tableau-to-metabase-cheat-sheet.webp",
+  "w": 4076,
+  "h": 3304,
+  "frames": 1,
+  "alt": "Aide-mémoire : de Tableau à Metabase",
+  "pages": [
+   "learn/cheat-sheets/transition-guides/tableau-to-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cheat-sheets/which-chart-to-use.webp",
+  "w": 2212,
+  "h": 2327,
+  "frames": 1,
+  "alt": "Aide-mémoire : quel graphique choisir ?",
+  "pages": [
+   "learn/cheat-sheets/which-chart-to-use.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/agent-api-demo.png",
+  "w": 1572,
+  "h": 1550,
+  "frames": 1,
+  "alt": "Chat Metabase Agent répondant à une question sur la note d’un produit",
+  "pages": [
+   "ai/agent-api.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot-illustrations.png",
+  "w": 922,
+  "h": 650,
+  "frames": 1,
+  "alt": "Illustrations Metabot",
+  "pages": [
+   "ai/customization.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/inline-bar-chart.png",
+  "w": 1722,
+  "h": 1636,
+  "frames": 1,
+  "alt": "Un graphique intégré",
+  "pages": [
+   "ai/mcp.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/mcp-chart.png",
+  "w": 1564,
+  "h": 1516,
+  "frames": 1,
+  "alt": "Montre-moi les données",
+  "pages": [
+   "ai/mcp.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/metric-in-mcp.png",
+  "w": 1664,
+  "h": 1110,
+  "frames": 1,
+  "alt": "Une métrique consultée via un client MCP connecté à Metabase",
+  "pages": [
+   "ai/mcp.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot-slack.png",
+  "w": 1843,
+  "h": 1084,
+  "frames": 1,
+  "alt": "Metabot dans Slack",
+  "pages": [
+   "ai/metabot-slack.html",
+   "configuring-metabase/slack.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/ai-exploration.png",
+  "w": 1848,
+  "h": 1044,
+  "frames": 1,
+  "alt": "Exploration IA",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/generate-sql-from-natural-language-prompt.png",
+  "w": 2973,
+  "h": 1870,
+  "frames": 1,
+  "alt": "Metabot génère du SQL à partir d’un prompt en langage naturel mis en évidence",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/have-metabot-fix-it.png",
+  "w": 2018,
+  "h": 1476,
+  "frames": 1,
+  "alt": "Metabot peut tenter de corriger les erreurs des requêtes SQL",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/inline-sql.png",
+  "w": 1922,
+  "h": 576,
+  "frames": 1,
+  "alt": "Utilisation de l’édition SQL en ligne",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot-conversation-sidebar.png",
+  "w": 2978,
+  "h": 1750,
+  "frames": 1,
+  "alt": "Barre latérale de chat Metabot",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot-response.png",
+  "w": 3124,
+  "h": 1734,
+  "frames": 1,
+  "alt": "Metabot analyse un graphique",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/metabot.png",
+  "w": 2560,
+  "h": 1440,
+  "frames": 1,
+  "alt": "Découvrez Metabot",
+  "pages": [
+   "ai/metabot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/research-manual-setup.png",
+  "w": 2446,
+  "h": 1632,
+  "frames": 1,
+  "alt": "Un plan de recherche construit manuellement, avec deux métriques et une chronologie",
+  "pages": [
+   "ai/research.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/research-plan.png",
+  "w": 2426,
+  "h": 1630,
+  "frames": 1,
+  "alt": "Un plan de recherche créé à partir d’un prompt, avec trois métriques, leurs dimensions et une chronologie",
+  "pages": [
+   "ai/research.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/research-results.png",
+  "w": 2528,
+  "h": 1624,
+  "frames": 1,
+  "alt": "Une Recherche affichant les graphiques générés dans la barre latérale et un graphique en barres sélectionné",
+  "pages": [
+   "ai/research.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/ai-settings.png",
+  "w": 2754,
+  "h": 1340,
+  "frames": 1,
+  "alt": "Paramètres de Metabot",
+  "pages": [
+   "ai/settings.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/pythia-oracle-of-delphi-response.png",
+  "w": 2610,
+  "h": 1414,
+  "frames": 1,
+  "alt": "Prompts système",
+  "pages": [
+   "ai/system-prompts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/ai-usage-limits.png",
+  "w": 2510,
+  "h": 1420,
+  "frames": 1,
+  "alt": "Limites d’utilisation de l’IA",
+  "pages": [
+   "ai/usage-controls.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/ai/images/mcp-tools-access.png",
+  "w": 2300,
+  "h": 1524,
+  "frames": 1,
+  "alt": "Accès aux outils MCP",
+  "pages": [
+   "ai/usage-controls.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/documents/images/document-layout.png",
+  "w": 2018,
+  "h": 1562,
+  "frames": 1,
+  "alt": "Mise en page d’un document",
+  "pages": [
+   "documents/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/documents/images/document-with-comment.png",
+  "w": 3400,
+  "h": 2058,
+  "frames": 1,
+  "alt": "Document avec un commentaire",
+  "pages": [
+   "documents/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/documents/images/supporting-text.png",
+  "w": 2086,
+  "h": 1158,
+  "frames": 1,
+  "alt": "Texte d’accompagnement à côté d’un graphique",
+  "pages": [
+   "documents/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/jwt-groups.png",
+  "w": 1230,
+  "h": 398,
+  "frames": 1,
+  "alt": "Mappages de groupes JWT",
+  "pages": [
+   "people-and-groups/authenticating-with-jwt.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/oidc-group-mapping.png",
+  "w": 1250,
+  "h": 544,
+  "frames": 1,
+  "alt": "Mapping de groupes OIDC",
+  "pages": [
+   "people-and-groups/authenticating-with-oidc.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/password-disable.png",
+  "w": 1484,
+  "h": 472,
+  "frames": 1,
+  "alt": "Désactivation du mot de passe",
+  "pages": [
+   "people-and-groups/authenticating-with-saml.html",
+   "people-and-groups/authenticating-with-jwt.html"
+  ]
+ }
+]

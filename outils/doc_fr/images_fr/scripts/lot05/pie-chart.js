@@ -1,0 +1,20 @@
+const { mb, adhoc, q295 } = require('./commun.js');
+const LOC = 'docs/latest/getting-started/images/pie-chart.png';
+(async () => {
+  const { page, fermer } = await mb.ouvrir({ largeur: 1509, hauteur: 870 });
+  await page.goto(adhoc(q295, 'bar'));
+  await mb.attendre(page);
+  await page.getByRole('button', { name: 'Visualisation' }).first().click();
+  await mb.attendre(page, 800);
+  await page.getByTestId('Camembert-button').click();
+  await mb.attendre(page, 800);
+  if (!(await page.getByTestId('chart-type-sidebar').isVisible().catch(() => false))) await page.getByRole('button', { name: 'Visualisation' }).first().click();
+  await page.getByTestId('more-charts-toggle').click();
+  await mb.attendre(page, 1200);
+  const nav = await page.getByTestId('app-bar').boundingBox().catch(() => null);
+  const y0 = nav ? nav.y + nav.height : 0;
+  console.log('y0', y0);
+  await mb.capturer(page, { x: 0, y: y0, width: 1509, height: 870 - y0 }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

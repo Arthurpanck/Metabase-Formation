@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>funnel-steps</title>
+<style>.bx{font:400 35px/52px LatoL;color:#5A6072;display:flex;align-items:center;height:100%;box-sizing:border-box} .bx b{font-weight:700} .c{text-align:center;justify-content:center}</style></head><body>
+<script>
+const G = '#5A6072', F = '#E4ECFB';
+const fo = (x, y, w, h, html, cls) => `<foreignObject x="${x}" y="${y}" width="${w}" height="${h}"><div xmlns="http://www.w3.org/1999/xhtml" class="bx ${cls || ''}"><div>${html}</div></div></foreignObject>`;
+window.CFG = { img: 'cdn.metabase.com/learn/images/business-analysis-methods/funnel-steps.webp', W: 2048, H: 1536,
+  masques: [[300,50,1450,115,F],[1470,268,215,60,F],[355,418,465,58,'#1C6BB0'],[362,788,448,52,'#509EE3'],[362,1146,468,52,'#8FC1ED'],
+            [1170,372,812,140,'#fff'],[1170,660,812,310,'#fff'],[1170,1110,812,140,'#fff']],
+  textes: [[1024,133.5,'Choisir les étapes de votre entonnoir',97,G,900,'middle'],[1576.5,311,'Exemples',47,G,700,'middle'],
+    [586,461.5,'1. Fixer le point de départ',46,'#fff',700,'middle'],[586,831.5,'2. Choisir les étapes clés',46,'#fff',700,'middle'],[586,1189.5,'3. Définir la conversion',46,'#fff',700,'middle']],
+  svg: fo(1170, 372, 812, 140, 'Première visite du site, vue de la page<br>de destination, installation de l’appli', 'c')
+     + fo(1187, 660, 790, 310, '<b>Inscription&nbsp;:</b> compte créé, e-mail vérifié, profil complété<br><b>Achat&nbsp;:</b> produit consulté, ajouté au panier, paiement commencé<br><b>Prospect commercial&nbsp;:</b> formulaire de contact rempli, démo suivie, proposition reçue')
+     + fo(1170, 1110, 812, 140, 'Abonnement souscrit, Achat finalisé,<br>Contrat signé', 'c') };
+</script><script src="remplacer.js"></script></body></html>

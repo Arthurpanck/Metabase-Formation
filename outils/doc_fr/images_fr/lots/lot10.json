@@ -1,0 +1,612 @@
+[
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/overview-to-detail.gif",
+  "w": 3000,
+  "h": 1107,
+  "frames": 60,
+  "alt": "Cliquer sur la colonne Product ID du tableau de bord Orders Overview vous envoie vers Product Detail et renseigne la valeur du Product ID (ici 14, l’ID d’Awesome Concrete Shoes) dans le filtre ID de ce tableau de bord.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/pass-product-id.png",
+  "w": 1180,
+  "h": 850,
+  "frames": 1,
+  "alt": "Résumé du comportement au clic que nous",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-destinations-choose-what-happens-when-people-click-on-charts-in-your-dashboard/product-details.png",
+  "w": 2998,
+  "h": 794,
+  "frames": 1,
+  "alt": "Le tableau de bord Product Detail, affichant le détail de l’incontournable Lightweight Wool Computer.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/custom-destinations.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/linking-filters-in-dashboards/austins.png",
+  "w": 1976,
+  "h": 1154,
+  "frames": 1,
+  "alt": "Filtres liés : le filtre State limite ses choix en fonction de la valeur du filtre City.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/linking-filters-in-dashboards/example-dashboard.png",
+  "w": 1984,
+  "h": 1306,
+  "frames": 1,
+  "alt": "Exemple de tableau de bord avant l’ajout d’un filtre ou l’enregistrement.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/linking-filters-in-dashboards/linked-filter-city.png",
+  "w": 1980,
+  "h": 670,
+  "frames": 1,
+  "alt": "Limiter les choix du filtre City en fonction des valeurs sélectionnées dans le filtre State.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/linking-filters-in-dashboards/no-results.png",
+  "w": 1972,
+  "h": 1130,
+  "frames": 1,
+  "alt": "Les combinaisons de filtres absurdes ne renvoient aucun résultat : Austin n’est pas une ville du Vermont.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/linking-filters-in-dashboards/state-filter-setup.png",
+  "w": 1988,
+  "h": 1130,
+  "frames": 1,
+  "alt": "Liaison d’un filtre au champ People.state et attribution d’un libellé au filtre",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/linking-filters-in-dashboards/vermont-cities.png",
+  "w": 1976,
+  "h": 1140,
+  "frames": 1,
+  "alt": "Filtres liés : le filtre City sait limiter ses choix en fonction du filtre State auquel il est lié",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/dashboards/linking-filters.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/models/edit-metadata.png",
+  "w": 2264,
+  "h": 1212,
+  "frames": 1,
+  "alt": "Renommer les colonnes, ajouter des descriptions et définir les métadonnées de chaque colonne.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/models.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/models/hover-description.png",
+  "w": 1626,
+  "h": 544,
+  "frames": 1,
+  "alt": "Survoler une colonne fait apparaître une infobulle avec la description de la colonne.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/models.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/models/index-model-records.webp",
+  "w": 2006,
+  "h": 1350,
+  "frames": 1,
+  "alt": "Indexation d’une colonne de nom d’entité dans un modèle, pour que ses valeurs puissent être recherchées dans Metabase",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/models.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/models/model-icon.png",
+  "w": 1432,
+  "h": 380,
+  "frames": 1,
+  "alt": "Transformer une question en modèle.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/models.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/models/notebook-question.png",
+  "w": 1818,
+  "h": 1092,
+  "frames": 1,
+  "alt": "La requête dans le constructeur de requêtes.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/models.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/models/search-for-indexed-model-records.png",
+  "w": 2006,
+  "h": 736,
+  "frames": 1,
+  "alt": "Recherche d’un enregistrement précis dans Metabase",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/models.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/better-dashboard.png",
+  "w": 2350,
+  "h": 1396,
+  "frames": 1,
+  "alt": "Un meilleur tableau de bord",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/browse-databases.png",
+  "w": 2414,
+  "h": 980,
+  "frames": 1,
+  "alt": "Base de données de films",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/chart-settings.png",
+  "w": 2026,
+  "h": 1104,
+  "frames": 1,
+  "alt": "Paramètres du graphique",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/column-header.png",
+  "w": 768,
+  "h": 838,
+  "frames": 1,
+  "alt": "Filtrer depuis l’en-tête",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/connection-string.webp",
+  "w": 1608,
+  "h": 1584,
+  "frames": 1,
+  "alt": "Chaîne de connexion MongoDB",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/create-cluster.webp",
+  "w": 2062,
+  "h": 1342,
+  "frames": 1,
+  "alt": "Chaîne de connexion MongoDB",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/first-chart.webp",
+  "w": 2026,
+  "h": 1092,
+  "frames": 1,
+  "alt": "Série temporelle des notes par année",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/ip-allowlist.webp",
+  "w": 1686,
+  "h": 830,
+  "frames": 1,
+  "alt": "Liste d’adresses IP autorisées",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/metabase-connection-interface.png",
+  "w": 1364,
+  "h": 832,
+  "frames": 1,
+  "alt": "Connexion Metabase",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/native-query.png",
+  "w": 3002,
+  "h": 1470,
+  "frames": 1,
+  "alt": "Graphique de la requête native",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/qb-native-query.png",
+  "w": 3024,
+  "h": 1638,
+  "frames": 1,
+  "alt": "Requête native dans le constructeur de requêtes",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/qb-question.png",
+  "w": 1860,
+  "h": 1118,
+  "frames": 1,
+  "alt": "Question du constructeur de requêtes",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/mongodb/view-table.webp",
+  "w": 2824,
+  "h": 1442,
+  "frames": 1,
+  "alt": "Afficher les tables",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/mongodb.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-db-joins/combine-series.webp",
+  "w": 2350,
+  "h": 1752,
+  "frames": 1,
+  "alt": "Combiner deux séries dans un tableau de bord",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-db-joins/combining-data.webp",
+  "w": 2400,
+  "h": 1000,
+  "frames": 1,
+  "alt": "Combiner des données de bases différentes",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-db-joins/data-warehouse.webp",
+  "w": 1200,
+  "h": 1562,
+  "frames": 1,
+  "alt": "Schéma d’un entrepôt de données",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-db-joins/fdw.webp",
+  "w": 1200,
+  "h": 1200,
+  "frames": 1,
+  "alt": "Schéma des foreign data wrappers de Postgres",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-db-joins/federated-query-engine.webp",
+  "w": 1200,
+  "h": 1562,
+  "frames": 1,
+  "alt": "Schéma d’un moteur de requêtes fédérées",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/cross-db-joins/mysql-view.webp",
+  "w": 1200,
+  "h": 1200,
+  "frames": 1,
+  "alt": "Schéma d’une vue MySQL utilisée pour « refléter » une table",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/cross-db-joins.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/change-column-order.gif",
+  "w": 2048,
+  "h": 1038,
+  "frames": 87,
+  "alt": "Glisser une colonne pour changer sa position dans la visualisation en tableau.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/drill-through-wool.gif",
+  "w": 2048,
+  "h": 1038,
+  "frames": 155,
+  "alt": "Exploration des tissus pour afficher les commandes individuelles.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/field-formula.png",
+  "w": 2122,
+  "h": 1460,
+  "frames": 1,
+  "alt": "Saisie d’une formule pour créer une colonne personnalisée.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/filter-expression.png",
+  "w": 2102,
+  "h": 1108,
+  "frames": 1,
+  "alt": "Des produits soit énormes, soit aérodynamiques.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/finished-discount-percentage.png",
+  "w": 2180,
+  "h": 1364,
+  "frames": 1,
+  "alt": "Notre colonne Discount % terminée.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/paper_percentage.png",
+  "w": 2212,
+  "h": 1302,
+  "frames": 1,
+  "alt": "La part des produits en papier, mise en forme en pourcentage.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/paper_products.png",
+  "w": 2138,
+  "h": 1378,
+  "frames": 1,
+  "alt": "Calcul de la part des produits en papier.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/sample_database_orders.png",
+  "w": 2052,
+  "h": 898,
+  "frames": 1,
+  "alt": "La table Orders de la base de données d’exemple fournie avec Metabase.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/custom-expressions-in-the-notebook-editor/wool-cotton-notebook.webp",
+  "w": 2094,
+  "h": 1460,
+  "frames": 1,
+  "alt": "Notre éditeur pour la laine et le coton.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/custom-expressions.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/add-column-join-table.png",
+  "w": 1177,
+  "h": 891,
+  "frames": 1,
+  "alt": "La table Orders avec la barre latérale des paramètres ouverte sur la section Options de la table. Vous pouvez ajouter, retirer et modifier des colonnes, y compris des colonnes supplémentaires issues de tables que Metabase peut joindre automatiquement à la table Orders.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/column-options.png",
+  "w": 2410,
+  "h": 1520,
+  "frames": 1,
+  "alt": "Cliquez sur le bouton Paramètres pour ajouter ou retirer des colonnes de votre question.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/display-values.png",
+  "w": 841,
+  "h": 978,
+  "frames": 1,
+  "alt": "Les paramètres du champ PRODUCT_ID de la table Orders. Les administrateurs peuvent utiliser le réglage des valeurs d’affichage pour afficher un titre lisible plutôt qu’un ID.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/fields-in-reviews.png",
+  "w": 1198,
+  "h": 389,
+  "frames": 1,
+  "alt": "La seule clé étrangère de la table Reviews est PRODUCT_ID.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/fields-in-this-table.png",
+  "w": 1198,
+  "h": 457,
+  "frames": 1,
+  "alt": "Sélectionnez l’onglet Champs de cette table pour afficher le nom, le type de champ et le type de données. La table Orders contient une clé d’entité (ID) et deux clés étrangères, USER_ID et PRODUCT_ID.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/join-icon.png",
+  "w": 2086,
+  "h": 1294,
+  "frames": 1,
+  "alt": "Pour ajouter des tables à votre question, cliquez sur l’icône de jointure (le diagramme de Venn).",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/learn-about-this-table.png",
+  "w": 2329,
+  "h": 601,
+  "frames": 1,
+  "alt": "Allez dans Parcourir les données depuis la barre de navigation supérieure, sélectionnez la base de données d’exemple, puis cliquez sur l’icône en forme de livre pour en savoir plus sur cette table.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/lightweight-wool-computer.png",
+  "w": 1019,
+  "h": 540,
+  "frames": 1,
+  "alt": "Cliquer sur une valeur d’une colonne d’ID et sélectionner Afficher les détails vous montre, entre autres, à quelles tables l’enregistrement est relié.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/multiple-join-conditions.png",
+  "w": 2108,
+  "h": 734,
+  "frames": 1,
+  "alt": "Jointure de la table Orders à la table Products en reliant la clé étrangère (PRODUCT_ID) de la table Orders à la clé d’entité (ID) de la table Products <em>et</em> par date de création.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/orders-and-products.png",
+  "w": 2088,
+  "h": 1200,
+  "frames": 1,
+  "alt": "Jointure de la table Orders à la table Products, en reliant la clé étrangère (PRODUCT_ID) de la table Orders à la clé d’entité (ID) de la table Products.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/orders-and-reviews.png",
+  "w": 2090,
+  "h": 1306,
+  "frames": 1,
+  "alt": "En l’absence de relation de clé étrangère, Metabase ne",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/orders-products-reviews.png",
+  "w": 2078,
+  "h": 1334,
+  "frames": 1,
+  "alt": "Jointure de la table Orders à la table Reviews en passant par la table Products.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/joins-in-metabase/select-columns-notebook-editor.png",
+  "w": 2088,
+  "h": 1134,
+  "frames": 1,
+  "alt": "Sélection des colonnes dans le constructeur de requêtes.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/joins-in-metabase.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/create-second-summary.png",
+  "w": 1530,
+  "h": 903,
+  "frames": 1,
+  "alt": "Ajout d’une deuxième étape de résumé pour condenser encore davantage les données.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/filter-out-widgets.png",
+  "w": 1524,
+  "h": 781,
+  "frames": 1,
+  "alt": "Définition d’un filtre pour retirer une catégorie des données résumées.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/final-analysis.png",
+  "w": 1528,
+  "h": 1285,
+  "frames": 1,
+  "alt": "L’analyse finale présente chaque étape dans l’ordre, du début à la fin.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/final-table.png",
+  "w": 1012,
+  "h": 485,
+  "frames": 1,
+  "alt": "Le résumé final affiche quelques chiffres clés.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ },
+ {
+  "loc": "cdn.metabase.com/learn/images/multi-aggregation/join-and-summarize.png",
+  "w": 2135,
+  "h": 1346,
+  "frames": 1,
+  "alt": "Jointure des commandes et des produits pour réunir les informations, puis regroupement et résumé pour calculer les totaux hebdomadaires par catégorie.",
+  "pages": [
+   "learn/metabase-basics/querying-and-dashboards/questions/multi-aggregation.html"
+  ]
+ }
+]

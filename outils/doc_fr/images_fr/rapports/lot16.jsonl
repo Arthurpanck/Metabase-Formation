@@ -1,0 +1,58 @@
+{"loc":"docs/latest/embedding/images/signed-embedding-jwt.png","statut":"schema","note":"schéma de flux JWT : traduire VISITOR ARRIVES / SIGNED REQUEST / RESPONSE / SUCCESS! et les textes","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/create-shared-collection.png","statut":"pro","note":"tenants (collections externes) : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/edit-tenant-strategy.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/edit-tenant.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/new-tenant.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/slug-attribute.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/tenant-collections.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/tenant-groups.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/tenants.png","statut":"pro","note":"tenants : Pro/Enterprise","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/embedding/images/locked-parameters.png","statut":"schema","note":"illustration : traduire CUSTOMER A/B/C, DASHBOARD, VIEW FOR CUSTOMER X","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/installation-and-operation/images/Metabase-AWS-SI.png","statut":"schema","note":"schéma AWS : seuls Subnet 1/2/3 seraient à traduire (Sous-réseau)","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSConnectionData.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.727Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSDBIdentifier.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSEditInboundRule.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSEditInboundRuleSG.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSInboundRule.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSInitialDatabase.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSInstanceSize.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSMultiAZ.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSPostgresSettings.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSSecurityGroupRules.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSVPCSecurityGroup.png","statut":"tiers","note":"console AWS RDS","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/create-development-instance.png","statut":"pro","note":"instances de développement : Pro/Enterprise (Metabase Store)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/watermark-banner.png","statut":"pro","note":"instance de développement (filigrane) : Pro/Enterprise","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/prometheus.png","statut":"tiers","note":"interface Prometheus","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZDatabase.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZMarketPlaceVnet.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZMarketplaceWebApp.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZNetworks.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZPostgreSQLMain.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZPrivateLink.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZResource_group_Add.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZVNETPublicSubnet.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZVNETintegration.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/AZVnet.png","statut":"tiers","note":"portail Azure","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/EBDatabaseEndpoint.png","statut":"tiers","note":"console AWS (Elastic Beanstalk / RDS)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/EBTerminateEnvironment.png","statut":"tiers","note":"console AWS (Elastic Beanstalk / RDS)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSSnapshotsMenu.png","statut":"tiers","note":"console AWS (Elastic Beanstalk / RDS)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/RDSTakeSnapshot.png","statut":"tiers","note":"console AWS (Elastic Beanstalk / RDS)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/security-center.png","statut":"pro","note":"centre de sécurité : Pro/Enterprise","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/installation-and-operation/images/security-notify.png","statut":"pro","note":"centre de sécurité : Pro/Enterprise","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/chrome-har-settings.png","statut":"tiers","note":"outils de développement Chrome","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/sample-error-sql.png","statut":"sans_texte","note":"seulement un message d’erreur renvoyé par BigQuery (texte de la base, pas de l’interface)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/AddRemoteHost.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/ClickAddJMXHost.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/EnterJMXPort.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/HeapDump.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/LocalProcessVisualVM.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/OpenRemoteInstance.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/SetRemoteHostName.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/troubleshooting-guide/images/ThreadDump.png","statut":"tiers","note":"VisualVM","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/cloud/images/connect-google-sheets.png","statut":"pro","note":"Google Sheets : Metabase Cloud uniquement","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/cloud/images/disconnect-from-google-sheets.png","statut":"pro","note":"Google Sheets : Metabase Cloud uniquement","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/cloud/images/migration-complete.png","statut":"tiers","note":"Metabase Store (site externe)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/cloud/images/provisioning.png","statut":"tiers","note":"Metabase Store (site externe)","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/cloud/images/add-data.png","statut":"pro","note":"menu « Connect Google Sheets » : Metabase Cloud uniquement","t":"2026-11-26T12:25:57.728Z"}
+{"loc":"docs/latest/cloud/images/read-only-banner.png","statut":"remplacee","note":"Admin > Paramètres > Cloud, état dump + read-only-mode simulés par interception réseau (page.route), interface v65 réelle","t":"2026-11-26T12:29:14.886Z"}
+{"loc":"docs/latest/cloud/images/snapshot-uploaded.png","statut":"remplacee","note":"Admin > Paramètres > Cloud, état done simulé par interception de GET /api/cloud-migration","t":"2026-11-26T12:29:14.887Z"}

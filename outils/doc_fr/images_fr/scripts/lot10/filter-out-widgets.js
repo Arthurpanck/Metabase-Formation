@@ -1,0 +1,23 @@
+const { mb, ouvrirSur, union } = require('./u.js');
+const LOC = 'cdn.metabase.com/learn/images/multi-aggregation/filter-out-widgets.png';
+const SP = '/tmp/claude-0/-home-user/d4963da3-2d01-5706-8420-6b0e39418593/scratchpad/';
+(async () => {
+  const { page, fermer } = await ouvrirSur(`/question/79/notebook`, { largeur: 1100, hauteur: 1300 });
+  await page.getByRole('button', { name: 'Filtre', exact: true }).filter({ hasText: 'Filtre' }).last().click();
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: SP + 'f1.png' });
+  const pop = () => page.locator('[data-position]').last();
+  await page.locator('[role=dialog], [data-position]').getByText(/Category/).last().click(); await page.waitForTimeout(800);
+  const dlg = page.getByRole('dialog').last();
+  await dlg.getByText('Est', { exact: true }).click(); await page.waitForTimeout(500);
+  console.log(await page.evaluate(() => [...document.querySelectorAll('[role=listbox],[role=menu]')].map(e => e.innerText).join('\n--\n')));
+  await page.getByText(/^N.+est pas$/).last().click(); await page.waitForTimeout(500);
+  await dlg.getByText('Widget', { exact: true }).click(); await page.waitForTimeout(500);
+  await page.mouse.move(1000, 50); await page.waitForTimeout(300);
+  await page.screenshot({ path: SP + 'f2.png' });
+  const d = await dlg.boundingBox();
+  console.log(d);
+  await mb.capturer(page, { x: 30, y: d.y - 150, width: 762, height: d.height + 165 }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

@@ -1,0 +1,6 @@
+/* gabarit « original + textes remplacés » : l'image d'origine en fond, on masque ses textes et on écrit le français */
+@import url(polices/lato.css);
+body{margin:0;overflow:hidden;position:relative;font-family:LatoL,sans-serif}
+body>img.fond{position:absolute;left:0;top:0;display:block}
+.m{position:absolute}
+.t{position:absolute;white-space:nowrap;line-height:1}

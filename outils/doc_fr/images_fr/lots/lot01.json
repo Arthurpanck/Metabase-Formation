@@ -1,0 +1,614 @@
+[
+ {
+  "loc": "docs/latest/questions/images/map-tiles.png",
+  "w": 4190,
+  "h": 1656,
+  "frames": 1,
+  "alt": "La même carte à épingles avec les tuiles par défaut et avec des tuiles satellite",
+  "pages": [
+   "configuring-metabase/custom-maps.html",
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/get-alerts-about-this.png",
+  "w": 1928,
+  "h": 818,
+  "frames": 1,
+  "alt": "Recevoir des alertes",
+  "pages": [
+   "questions/alerts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/download-card-results.png",
+  "w": 2196,
+  "h": 804,
+  "frames": 1,
+  "alt": "Exporter les résultats d’une carte de tableau de bord",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/export-dashboard-as-pdf.png",
+  "w": 1630,
+  "h": 406,
+  "frames": 1,
+  "alt": "Exporter un tableau de bord en PDF",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/exporting-the-results-of-a-question.png",
+  "w": 1768,
+  "h": 902,
+  "frames": 1,
+  "alt": "Exporter les résultats d’une question",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivot-table-in-metabase.png",
+  "w": 3100,
+  "h": 1956,
+  "frames": 1,
+  "alt": "Tableau croisé dynamique dans Metabase",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pivoted-results.png",
+  "w": 1924,
+  "h": 1630,
+  "frames": 1,
+  "alt": "Résultats croisés",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/question-with-metabase-logo.png",
+  "w": 2868,
+  "h": 1288,
+  "frames": 1,
+  "alt": "Question avec le logo Metabase",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/raw-table.png",
+  "w": 1679,
+  "h": 649,
+  "frames": 1,
+  "alt": "Table brute",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/unpivoted-results.png",
+  "w": 1266,
+  "h": 1316,
+  "frames": 1,
+  "alt": "Résultats non croisés",
+  "pages": [
+   "questions/exporting-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/check-dependencies.png",
+  "w": 1592,
+  "h": 960,
+  "frames": 1,
+  "alt": "Vérifier les dépendances",
+  "pages": [
+   "questions/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/editor.png",
+  "w": 1982,
+  "h": 1138,
+  "frames": 1,
+  "alt": "Éditeur du constructeur de requêtes",
+  "pages": [
+   "questions/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/info-sidesheet.png",
+  "w": 2560,
+  "h": 1372,
+  "frames": 1,
+  "alt": "Panneau latéral d’informations",
+  "pages": [
+   "questions/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/native-editor.png",
+  "w": 1250,
+  "h": 807,
+  "frames": 1,
+  "alt": "Éditeur natif",
+  "pages": [
+   "questions/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/question.png",
+  "w": 1241,
+  "h": 741,
+  "frames": 1,
+  "alt": "Question Metabase",
+  "pages": [
+   "questions/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/break-out-metric.png",
+  "w": 1056,
+  "h": 488,
+  "frames": 1,
+  "alt": "Ventiler par",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/breakout-chart-explorer.png",
+  "w": 2924,
+  "h": 1610,
+  "frames": 1,
+  "alt": "Ventiler",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/compare-metrics.png",
+  "w": 1666,
+  "h": 432,
+  "frames": 1,
+  "alt": "Comparer des métriques",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/filtered-metric.png",
+  "w": 1244,
+  "h": 380,
+  "frames": 1,
+  "alt": "Métrique filtrée",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/math-with-metrics.png",
+  "w": 1500,
+  "h": 376,
+  "frames": 1,
+  "alt": "Calculs avec des métriques",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/metrics-explorer-time-bucket-comparison.png",
+  "w": 646,
+  "h": 1100,
+  "frames": 1,
+  "alt": "Comparaison des compartiments temporels dans l’explorateur de métriques",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/metrics-explorer-time-bucket.png",
+  "w": 646,
+  "h": 836,
+  "frames": 1,
+  "alt": "Compartiment temporel de l’explorateur de métriques",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/metrics-explorer.png",
+  "w": 2932,
+  "h": 1618,
+  "frames": 1,
+  "alt": "Explorateur de métriques",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/two-metrics.png",
+  "w": 2928,
+  "h": 1622,
+  "frames": 1,
+  "alt": "Comparer des métriques",
+  "pages": [
+   "questions/metrics-explorer.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/multiple-values.png",
+  "w": 2998,
+  "h": 1618,
+  "frames": 1,
+  "alt": "Variable de base avec plusieurs valeurs",
+  "pages": [
+   "questions/native-editor/basic-sql-parameters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/search-dropdown.png",
+  "w": 1598,
+  "h": 298,
+  "frames": 1,
+  "alt": "Liste déroulante de recherche avec saisie semi-automatique pour faire référence à des questions et à des modèles dans les requêtes SQL",
+  "pages": [
+   "questions/native-editor/referencing-saved-questions-in-queries.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/edit-snippet.png",
+  "w": 1322,
+  "h": 1024,
+  "frames": 1,
+  "alt": "Modifier un extrait",
+  "pages": [
+   "questions/native-editor/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/query-preview.png",
+  "w": 2502,
+  "h": 972,
+  "frames": 1,
+  "alt": "Aperçu de la requête",
+  "pages": [
+   "questions/native-editor/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/save-snippet.png",
+  "w": 862,
+  "h": 366,
+  "frames": 1,
+  "alt": "Sauvegarder un extrait",
+  "pages": [
+   "questions/native-editor/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/snippet-button.png",
+  "w": 924,
+  "h": 224,
+  "frames": 1,
+  "alt": "Ouvrir la barre latérale des extraits",
+  "pages": [
+   "questions/native-editor/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/snippet-with-param.png",
+  "w": 2352,
+  "h": 792,
+  "frames": 1,
+  "alt": "Extrait avec un paramètre",
+  "pages": [
+   "questions/native-editor/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sql-snippets.png",
+  "w": 2014,
+  "h": 714,
+  "frames": 1,
+  "alt": "Extrait SQL",
+  "pages": [
+   "questions/native-editor/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/filter-and-parameter.png",
+  "w": 3004,
+  "h": 1778,
+  "frames": 1,
+  "alt": "Variables",
+  "pages": [
+   "questions/native-editor/sql-parameters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/state-field-filter.png",
+  "w": 2488,
+  "h": 1172,
+  "frames": 1,
+  "alt": "Filtre de champ",
+  "pages": [
+   "questions/native-editor/sql-parameters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/table-variable.png",
+  "w": 2024,
+  "h": 1690,
+  "frames": 1,
+  "alt": "Variables de table",
+  "pages": [
+   "questions/native-editor/table-variables.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/SQL-filter-widget.png",
+  "w": 1600,
+  "h": 914,
+  "frames": 1,
+  "alt": "Filtre SQL",
+  "pages": [
+   "questions/native-editor/writing-sql.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/SQLInterface.png",
+  "w": 1840,
+  "h": 994,
+  "frames": 1,
+  "alt": "Éditeur SQL",
+  "pages": [
+   "questions/native-editor/writing-sql.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/explore-results.png",
+  "w": 832,
+  "h": 228,
+  "frames": 1,
+  "alt": "Bouton Explorer les résultats",
+  "pages": [
+   "questions/native-editor/writing-sql.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/custom-column.png",
+  "w": 1880,
+  "h": 1260,
+  "frames": 1,
+  "alt": "Colonne personnalisée",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/data-picker.png",
+  "w": 1360,
+  "h": 740,
+  "frames": 1,
+  "alt": "sélecteur de données",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/drill-through-menu.png",
+  "w": 2060,
+  "h": 1428,
+  "frames": 1,
+  "alt": "Menu d’exploration",
+  "pages": [
+   "questions/query-builder/editor.html",
+   "questions/visualizations/drill-through.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/filter.png",
+  "w": 2288,
+  "h": 264,
+  "frames": 1,
+  "alt": "Filtre",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/join.png",
+  "w": 2288,
+  "h": 238,
+  "frames": 1,
+  "alt": "Jointure",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/library-data-picker.png",
+  "w": 1138,
+  "h": 592,
+  "frames": 1,
+  "alt": "sélecteur de données de la bibliothèque",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/notebook-editor.png",
+  "w": 2058,
+  "h": 1146,
+  "frames": 1,
+  "alt": "Constructeur de requêtes de Metabase",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/preview-table.png",
+  "w": 2366,
+  "h": 1544,
+  "frames": 1,
+  "alt": "Prévisualisation des résultats",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sort-step.png",
+  "w": 1354,
+  "h": 274,
+  "frames": 1,
+  "alt": "Tri",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/summarize.png",
+  "w": 2288,
+  "h": 238,
+  "frames": 1,
+  "alt": "Récapitulatif",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/view-the-sql.png",
+  "w": 2670,
+  "h": 1476,
+  "frames": 1,
+  "alt": "Afficher le SQL",
+  "pages": [
+   "questions/query-builder/editor.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/auto-format.png",
+  "w": 2152,
+  "h": 984,
+  "frames": 1,
+  "alt": "Mettre en forme l’expression automatiquement",
+  "pages": [
+   "questions/query-builder/expressions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/custom-expression-editor.png",
+  "w": 1812,
+  "h": 1058,
+  "frames": 1,
+  "alt": "Éditeur d’expressions personnalisées",
+  "pages": [
+   "questions/query-builder/expressions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/function-browser.png",
+  "w": 2314,
+  "h": 1000,
+  "frames": 1,
+  "alt": "Explorateur de fonctions",
+  "pages": [
+   "questions/query-builder/expressions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/cumulative-date-category.png",
+  "w": 1792,
+  "h": 1330,
+  "frames": 1,
+  "alt": "Nombre cumulé par catégorie, source et date de création",
+  "pages": [
+   "questions/query-builder/expressions/cumulative.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/cumulative-multiple-datetimes.png",
+  "w": 1838,
+  "h": 1110,
+  "frames": 1,
+  "alt": "Nombre cumulé selon deux champs de date-heure",
+  "pages": [
+   "questions/query-builder/expressions/cumulative.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/cumulative-no-datetime-order.png",
+  "w": 1882,
+  "h": 1368,
+  "frames": 1,
+  "alt": "Nombre cumulé selon deux dimensions catégorielles, avec un ordre de cumul modifié",
+  "pages": [
+   "questions/query-builder/expressions/cumulative.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/cumulative-no-datetime.png",
+  "w": 1898,
+  "h": 1116,
+  "frames": 1,
+  "alt": "Nombre cumulé selon deux dimensions catégorielles",
+  "pages": [
+   "questions/query-builder/expressions/cumulative.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/diff-and-percentage.png",
+  "w": 1804,
+  "h": 1412,
+  "frames": 1,
+  "alt": "Différence et variation en pourcentage",
+  "pages": [
+   "questions/query-builder/expressions/offset.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/rolling-average.png",
+  "w": 1778,
+  "h": 1460,
+  "frames": 1,
+  "alt": "Moyenne glissante",
+  "pages": [
+   "questions/query-builder/expressions/offset.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/sum-of-totals-for-previous-period.png",
+  "w": 1774,
+  "h": 1262,
+  "frames": 1,
+  "alt": "Comparaison d’une année sur l’autre",
+  "pages": [
+   "questions/query-builder/expressions/offset.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/year-over-year-sum-totals.png",
+  "w": 1604,
+  "h": 468,
+  "frames": 1,
+  "alt": "Somme des totaux de commandes d’une année sur l’autre",
+  "pages": [
+   "questions/query-builder/expressions/offset.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/group-by-week-of-year.png",
+  "w": 2736,
+  "h": 1164,
+  "frames": 1,
+  "alt": "Calcul des numéros de semaine avec Regrouper par Semaine de l’année",
+  "pages": [
+   "questions/query-builder/expressions/week.html"
+  ]
+ }
+]

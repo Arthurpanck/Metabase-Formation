@@ -1,0 +1,622 @@
+[
+ {
+  "loc": "docs/latest/questions/images/summarize-by-week-of-year.png",
+  "w": 626,
+  "h": 719,
+  "frames": 1,
+  "alt": "Résumer par semaine de l’année",
+  "pages": [
+   "questions/query-builder/expressions/week.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/week-instance.png",
+  "w": 2736,
+  "h": 1164,
+  "frames": 1,
+  "alt": "Calcul des numéros de semaine selon la méthode Instance",
+  "pages": [
+   "questions/query-builder/expressions/week.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/week-iso.png",
+  "w": 3828,
+  "h": 1164,
+  "frames": 1,
+  "alt": "Calcul des numéros de semaine selon la norme ISO",
+  "pages": [
+   "questions/query-builder/expressions/week.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/week-us.png",
+  "w": 2736,
+  "h": 1164,
+  "frames": 1,
+  "alt": "Calcul des numéros de semaine selon la méthode US",
+  "pages": [
+   "questions/query-builder/expressions/week.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/filter-expression.png",
+  "w": 1544,
+  "h": 782,
+  "frames": 1,
+  "alt": "Expression de filtre",
+  "pages": [
+   "questions/query-builder/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/filter-step.png",
+  "w": 1498,
+  "h": 1260,
+  "frames": 1,
+  "alt": "Filtrer",
+  "pages": [
+   "questions/query-builder/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/join-a-b-c.png",
+  "w": 1622,
+  "h": 880,
+  "frames": 1,
+  "alt": "Une jointure de A à B puis à C",
+  "pages": [
+   "questions/query-builder/join.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/join-operator.png",
+  "w": 2104,
+  "h": 754,
+  "frames": 1,
+  "alt": "Opérateurs de jointure",
+  "pages": [
+   "questions/query-builder/join.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/join-pick-data.png",
+  "w": 2112,
+  "h": 1056,
+  "frames": 1,
+  "alt": "Choix des données à joindre",
+  "pages": [
+   "questions/query-builder/join.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/join-step.png",
+  "w": 2112,
+  "h": 844,
+  "frames": 1,
+  "alt": "Jointure",
+  "pages": [
+   "questions/query-builder/join.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/join-with-custom-expression.png",
+  "w": 1756,
+  "h": 1480,
+  "frames": 1,
+  "alt": "Jointure avec une expression personnalisée",
+  "pages": [
+   "questions/query-builder/join.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/joining-on-multiple-columns.png",
+  "w": 2112,
+  "h": 620,
+  "frames": 1,
+  "alt": "Jointure de tables sur plusieurs colonnes",
+  "pages": [
+   "questions/query-builder/join.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/histogram-bins.png",
+  "w": 2728,
+  "h": 1428,
+  "frames": 1,
+  "alt": "Options de répartition en intervalles",
+  "pages": [
+   "questions/query-builder/summarizing-and-grouping.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/multiple-summarize-steps.png",
+  "w": 2112,
+  "h": 664,
+  "frames": 1,
+  "alt": "Plusieurs étapes de résumé",
+  "pages": [
+   "questions/query-builder/summarizing-and-grouping.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/summarize-step.png",
+  "w": 1516,
+  "h": 886,
+  "frames": 1,
+  "alt": "Résumé",
+  "pages": [
+   "questions/query-builder/summarizing-and-grouping.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/summarize-timeseries-breakout.png",
+  "w": 2534,
+  "h": 1440,
+  "frames": 1,
+  "alt": "Regroupements multiples",
+  "pages": [
+   "questions/query-builder/summarizing-and-grouping.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/summarize-timeseries.png",
+  "w": 2526,
+  "h": 1432,
+  "frames": 1,
+  "alt": "Regroupement par une colonne de date",
+  "pages": [
+   "questions/query-builder/summarizing-and-grouping.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/box-plot-second-breakout.png",
+  "w": 3592,
+  "h": 1608,
+  "frames": 1,
+  "alt": "Paramètres de la boîte à moustaches",
+  "pages": [
+   "questions/visualizations/box-plot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/box-plot-settings.png",
+  "w": 2580,
+  "h": 1606,
+  "frames": 1,
+  "alt": "Paramètres de la boîte à moustaches",
+  "pages": [
+   "questions/visualizations/box-plot.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/box-plot.png",
+  "w": 1876,
+  "h": 1384,
+  "frames": 1,
+  "alt": "Boîte à moustaches",
+  "pages": [
+   "questions/visualizations/box-plot.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/custom-viz-calendar-heatmap.png",
+  "w": 2706,
+  "h": 1016,
+  "frames": 1,
+  "alt": "Visualisation personnalisée en carte de chaleur calendaire",
+  "pages": [
+   "questions/visualizations/custom.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/gondola-line-chart.png",
+  "w": 2388,
+  "h": 1566,
+  "frames": 1,
+  "alt": "Graphique en courbes en forme de gondole",
+  "pages": [
+   "questions/visualizations/custom.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/detail.png",
+  "w": 1500,
+  "h": 586,
+  "frames": 1,
+  "alt": "Détail d’un enregistrement de la table des comptes",
+  "pages": [
+   "questions/visualizations/detail.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/drill-through-column-header-menu.png",
+  "w": 632,
+  "h": 632,
+  "frames": 1,
+  "alt": "Menu d’exploration détaillée d’un en-tête de colonne",
+  "pages": [
+   "questions/visualizations/drill-through.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/build-a-funnel-query.png",
+  "w": 1648,
+  "h": 1780,
+  "frames": 1,
+  "alt": "Une requête du constructeur de requêtes utilisée pour créer un graphique en entonnoir",
+  "pages": [
+   "questions/visualizations/funnel.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/funnel-as-sql.png",
+  "w": 844,
+  "h": 804,
+  "frames": 1,
+  "alt": "Données de l’entonnoir issues d’une union SQL",
+  "pages": [
+   "questions/visualizations/funnel.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/funnel-settings.png",
+  "w": 3586,
+  "h": 1762,
+  "frames": 1,
+  "alt": "Paramètres du graphique en entonnoir",
+  "pages": [
+   "questions/visualizations/funnel.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/funnel.png",
+  "w": 1868,
+  "h": 1092,
+  "frames": 1,
+  "alt": "Entonnoir",
+  "pages": [
+   "questions/visualizations/funnel.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/read-a-funnel.png",
+  "w": 2874,
+  "h": 1734,
+  "frames": 1,
+  "alt": "Graphique en entonnoir avec une infobulle",
+  "pages": [
+   "questions/visualizations/funnel.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/gauge-format.png",
+  "w": 2122,
+  "h": 1456,
+  "frames": 1,
+  "alt": "Options de format de la jauge",
+  "pages": [
+   "questions/visualizations/gauge.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/gauge-labeled.png",
+  "w": 1780,
+  "h": 996,
+  "frames": 1,
+  "alt": "Jauge",
+  "pages": [
+   "questions/visualizations/gauge.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/gauge.png",
+  "w": 1520,
+  "h": 898,
+  "frames": 1,
+  "alt": "Jauge",
+  "pages": [
+   "questions/visualizations/gauge.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/area.png",
+  "w": 2126,
+  "h": 1106,
+  "frames": 1,
+  "alt": "Quatre séries empilées dans un graphique en aires",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/bar.png",
+  "w": 1872,
+  "h": 1030,
+  "frames": 1,
+  "alt": "Graphique en barres",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/combo-chart-data-1.png",
+  "w": 2973,
+  "h": 1398,
+  "frames": 1,
+  "alt": "Deux métriques avec un regroupement",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/combo-chart-data-2.png",
+  "w": 2956,
+  "h": 1394,
+  "frames": 1,
+  "alt": "Une métrique avec deux regroupements",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/combo-chart.png",
+  "w": 2588,
+  "h": 932,
+  "frames": 1,
+  "alt": "Un graphique combiné avec une série en barres et une série en courbe",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/goal-line.png",
+  "w": 2582,
+  "h": 778,
+  "frames": 1,
+  "alt": "Ligne d’objectif sur un graphique",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/histogram.png",
+  "w": 2598,
+  "h": 1106,
+  "frames": 1,
+  "alt": "Histogramme",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/legend.png",
+  "w": 1400,
+  "h": 814,
+  "frames": 1,
+  "alt": "Légende",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/line-options.png",
+  "w": 2866,
+  "h": 1258,
+  "frames": 1,
+  "alt": "Options du graphique en courbes",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/row.png",
+  "w": 1756,
+  "h": 1030,
+  "frames": 1,
+  "alt": "Graphique en barres horizontales",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/series-display-type.png",
+  "w": 2340,
+  "h": 1376,
+  "frames": 1,
+  "alt": "Définir le type d’affichage d’une série",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/stacked-100.png",
+  "w": 2156,
+  "h": 808,
+  "frames": 1,
+  "alt": "Un graphique en barres empilées à 100 %",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/stacked-bar-chart.png",
+  "w": 2156,
+  "h": 824,
+  "frames": 1,
+  "alt": "Un graphique en barres empilées",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/stacked-series-mix.png",
+  "w": 2986,
+  "h": 1594,
+  "frames": 1,
+  "alt": "Panneaux avec des types d’affichage mélangés",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/stacked-series.png",
+  "w": 2986,
+  "h": 1594,
+  "frames": 1,
+  "alt": "Chaque série dans son propre panneau",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/trend-lines.png",
+  "w": 3060,
+  "h": 1478,
+  "frames": 1,
+  "alt": "Courbes de tendance",
+  "pages": [
+   "questions/visualizations/line-bar-and-area-charts.html",
+   "questions/visualizations/visualizing-results.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/bin-by-latlong.png",
+  "w": 2418,
+  "h": 808,
+  "frames": 1,
+  "alt": "Latitude et longitude regroupées en intervalles dans le constructeur de requêtes",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/grid-map.png",
+  "w": 3590,
+  "h": 1726,
+  "frames": 1,
+  "alt": "Carte en grille",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/latlong-binned-result.png",
+  "w": 714,
+  "h": 331,
+  "frames": 1,
+  "alt": "Exemple de données pour une carte en grille",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/map-alternative.png",
+  "w": 2102,
+  "h": 728,
+  "frames": 1,
+  "alt": "Graphique en barres comme alternative à une carte",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/map-types.png",
+  "w": 2100,
+  "h": 540,
+  "frames": 1,
+  "alt": "Types de cartes",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pin-data-shape.png",
+  "w": 1828,
+  "h": 1088,
+  "frames": 1,
+  "alt": "Structure des données d’une carte à épingles",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pin-map-with-tooltip.png",
+  "w": 2270,
+  "h": 1496,
+  "frames": 1,
+  "alt": "Carte à épingles avec une infobulle",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/pin-type.png",
+  "w": 2128,
+  "h": 582,
+  "frames": 1,
+  "alt": "Types d’épingles",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/region-map-query.png",
+  "w": 1892,
+  "h": 1444,
+  "frames": 1,
+  "alt": "Exemple de requête pour une carte par région",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/region-maps.png",
+  "w": 2844,
+  "h": 700,
+  "frames": 1,
+  "alt": "Trois types de cartes par région",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/select-region-map.png",
+  "w": 692,
+  "h": 714,
+  "frames": 1,
+  "alt": "Sélectionner une région personnalisée",
+  "pages": [
+   "questions/visualizations/map.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/number-colors.png",
+  "w": 1770,
+  "h": 802,
+  "frames": 1,
+  "alt": "Couleur du nombre",
+  "pages": [
+   "questions/visualizations/numbers.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/questions/images/number-format.png",
+  "w": 2020,
+  "h": 1574,
+  "frames": 1,
+  "alt": "Format du nombre",
+  "pages": [
+   "questions/visualizations/numbers.html"
+  ]
+ }
+]

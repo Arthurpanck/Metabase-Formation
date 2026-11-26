@@ -1,0 +1,612 @@
+[
+ {
+  "loc": "docs/latest/dashboards/images/id-value.png",
+  "w": 1580,
+  "h": 800,
+  "frames": 1,
+  "alt": "Relier un bouton d’action à un filtre de tableau de bord",
+  "pages": [
+   "dashboards/actions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/dashboard-card-variable.png",
+  "w": 880,
+  "h": 100,
+  "frames": 1,
+  "alt": "Variable de carte de tableau de bord",
+  "pages": [
+   "dashboards/dashboard-markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/section-heading-card.png",
+  "w": 2112,
+  "h": 936,
+  "frames": 1,
+  "alt": "Carte de titre de section",
+  "pages": [
+   "dashboards/dashboard-markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/text-card-alignment-centered.png",
+  "w": 1056,
+  "h": 370,
+  "frames": 1,
+  "alt": "Carte de texte centrée",
+  "pages": [
+   "dashboards/dashboard-markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/text-card-background.png",
+  "w": 706,
+  "h": 558,
+  "frames": 1,
+  "alt": "​La même carte de texte affichée deux fois : avec son arrière-plan activé (en haut) et supprimé (en bas)",
+  "pages": [
+   "dashboards/dashboard-markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/text-card-markdown-example.png",
+  "w": 2108,
+  "h": 556,
+  "frames": 1,
+  "alt": "Exemple de Markdown dans une carte de texte",
+  "pages": [
+   "dashboards/dashboard-markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/text-card-menu.png",
+  "w": 846,
+  "h": 442,
+  "frames": 1,
+  "alt": "Menu des cartes de texte",
+  "pages": [
+   "dashboards/dashboard-markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/add-filter.png",
+  "w": 2160,
+  "h": 816,
+  "frames": 1,
+  "alt": "Ajouter un filtre",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/apply-button.png",
+  "w": 2246,
+  "h": 1516,
+  "frames": 1,
+  "alt": "Cliquez sur Appliquer pour appliquer les filtres et actualiser le tableau de bord",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/filter-location.png",
+  "w": 2274,
+  "h": 978,
+  "frames": 1,
+  "alt": "Emplacement des filtres",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/filters.png",
+  "w": 2184,
+  "h": 746,
+  "frames": 1,
+  "alt": "Filtres de tableau de bord",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/selectable-values.png",
+  "w": 2380,
+  "h": 1512,
+  "frames": 1,
+  "alt": "Valeurs sélectionnables",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/time-grouping.png",
+  "w": 2240,
+  "h": 822,
+  "frames": 1,
+  "alt": "Regroupement temporel",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/use-filter.png",
+  "w": 1168,
+  "h": 150,
+  "frames": 1,
+  "alt": "Utilisation d’un filtre",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/wiring-cards.png",
+  "w": 2284,
+  "h": 1308,
+  "frames": 1,
+  "alt": "Relier un filtre de tableau de bord à une carte",
+  "pages": [
+   "dashboards/filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/click-behavior-icon.png",
+  "w": 2076,
+  "h": 876,
+  "frames": 1,
+  "alt": "Icône Comportement au clic",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/click-behavior-menu.png",
+  "w": 2364,
+  "h": 766,
+  "frames": 1,
+  "alt": "Menu Comportement au clic",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/cross-filter.png",
+  "w": 2144,
+  "h": 742,
+  "frames": 1,
+  "alt": "Filtrage croisé",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/custom-destination.png",
+  "w": 2360,
+  "h": 864,
+  "frames": 1,
+  "alt": "Destinations personnalisées",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/drill-through-menu.png",
+  "w": 2836,
+  "h": 1220,
+  "frames": 1,
+  "alt": "Menu d’exploration",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/enter-a-url.png",
+  "w": 1108,
+  "h": 767,
+  "frames": 1,
+  "alt": "Saisir une URL",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/pass-category-to-filter.png",
+  "w": 2381,
+  "h": 1077,
+  "frames": 1,
+  "alt": "Transmettre la catégorie au filtre",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/pass-value.png",
+  "w": 2178,
+  "h": 1030,
+  "frames": 1,
+  "alt": "Transmettre une valeur au tableau de bord",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/update-a-dashboard-filter.png",
+  "w": 2792,
+  "h": 1006,
+  "frames": 1,
+  "alt": "Mettre à jour un filtre de tableau de bord",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/wiring-up-filter.png",
+  "w": 2796,
+  "h": 1238,
+  "frames": 1,
+  "alt": "Relier le filtre",
+  "pages": [
+   "dashboards/interactive.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/add-section.png",
+  "w": 1582,
+  "h": 260,
+  "frames": 1,
+  "alt": "Ajouter une section",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/autorefresh.png",
+  "w": 1958,
+  "h": 734,
+  "frames": 1,
+  "alt": "Actualisation automatique",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/dashboard-tabs.png",
+  "w": 1464,
+  "h": 260,
+  "frames": 1,
+  "alt": "Onglets de tableau de bord",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/dashboard-with-iframe.png",
+  "w": 2234,
+  "h": 1222,
+  "frames": 1,
+  "alt": "Tableau de bord avec une iframe vidéo",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/dashboard-with-link-cards.png",
+  "w": 2054,
+  "h": 796,
+  "frames": 1,
+  "alt": "Tableaux de bord avec des cartes de lien",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/duplicate-card.png",
+  "w": 2808,
+  "h": 1186,
+  "frames": 1,
+  "alt": "Modification d’un tableau de bord",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/interactive-dashboard.png",
+  "w": 2256,
+  "h": 1920,
+  "frames": 1,
+  "alt": "Tableau de bord interactif",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/kpi-grid.png",
+  "w": 2152,
+  "h": 1150,
+  "frames": 1,
+  "alt": "Grille de KPI",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/kpis-with-large-chart-below.png",
+  "w": 2154,
+  "h": 1316,
+  "frames": 1,
+  "alt": "KPI avec grand graphique en dessous",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/large-chart-with-kpis-to-the-right.png",
+  "w": 2160,
+  "h": 1054,
+  "frames": 1,
+  "alt": "Grand graphique avec KPI à droite",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/markdown.png",
+  "w": 2202,
+  "h": 1082,
+  "frames": 1,
+  "alt": "Markdown",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/result.png",
+  "w": 2200,
+  "h": 1100,
+  "frames": 1,
+  "alt": "Résultat",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/settings-sidebar.png",
+  "w": 2524,
+  "h": 1424,
+  "frames": 1,
+  "alt": "Panneau latéral des paramètres",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/share-icon.png",
+  "w": 1998,
+  "h": 464,
+  "frames": 1,
+  "alt": "Icône Partager",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/text-card-button.png",
+  "w": 2140,
+  "h": 974,
+  "frames": 1,
+  "alt": "Bouton de carte de texte",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/toggle-width.png",
+  "w": 1872,
+  "h": 350,
+  "frames": 1,
+  "alt": "Modifier la largeur du tableau de bord",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/visualization-settings.png",
+  "w": 2204,
+  "h": 1308,
+  "frames": 1,
+  "alt": "Options de visualisation",
+  "pages": [
+   "dashboards/introduction.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/field-values-linked-filters.png",
+  "w": 2228,
+  "h": 996,
+  "frames": 1,
+  "alt": "Filtres liés",
+  "pages": [
+   "dashboards/linked-filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/foreign-key-linked-filters.png",
+  "w": 2228,
+  "h": 996,
+  "frames": 1,
+  "alt": "Définition d’une clé étrangère dans les métadonnées des tables",
+  "pages": [
+   "dashboards/linked-filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/linked-filter.png",
+  "w": 2138,
+  "h": 748,
+  "frames": 1,
+  "alt": "Filtres liés",
+  "pages": [
+   "dashboards/linked-filters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/markdown-cat.gif",
+  "w": 464,
+  "h": 480,
+  "frames": 41,
+  "alt": "GIF de chat",
+  "pages": [
+   "dashboards/markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/markdown-headings.png",
+  "w": 977,
+  "h": 134,
+  "frames": 1,
+  "alt": "Trois titres affichés dans une carte de texte Metabase",
+  "pages": [
+   "dashboards/markdown.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/add-data.png",
+  "w": 2522,
+  "h": 1424,
+  "frames": 1,
+  "alt": "Panneau latéral Gérer les données",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/add_values.png",
+  "w": 3288,
+  "h": 1926,
+  "frames": 1,
+  "alt": "Ajouter des valeurs à un graphique à plusieurs séries",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/edit-visualization.png",
+  "w": 2248,
+  "h": 1598,
+  "frames": 1,
+  "alt": "Modifier la visualisation",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/editor-orders-by-product-category.png",
+  "w": 1970,
+  "h": 1792,
+  "frames": 1,
+  "alt": "Commandes par catégorie de produit",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/multi-series_query_builder.png",
+  "w": 2872,
+  "h": 1312,
+  "frames": 1,
+  "alt": "Plusieurs séries dans le constructeur de requêtes",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/set-to-bar-chart.png",
+  "w": 2582,
+  "h": 1418,
+  "frames": 1,
+  "alt": "Régler l’entonnoir sur graphique en barres",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/visualize-another-way.png",
+  "w": 1634,
+  "h": 738,
+  "frames": 1,
+  "alt": "Visualiser autrement",
+  "pages": [
+   "dashboards/multiple-series.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/dashboard.png",
+  "w": 2418,
+  "h": 1594,
+  "frames": 1,
+  "alt": "Tableau de bord d’exemple",
+  "pages": [
+   "dashboards/start.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/email-options.png",
+  "w": 2922,
+  "h": 1916,
+  "frames": 1,
+  "alt": "Options d’e-mail des abonnements aux tableaux de bord",
+  "pages": [
+   "dashboards/subscriptions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/select-subscriptions.png",
+  "w": 2282,
+  "h": 790,
+  "frames": 1,
+  "alt": "Sélectionner Abonnements dans le menu",
+  "pages": [
+   "dashboards/subscriptions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/dashboards/images/set-filter-values.png",
+  "w": 2356,
+  "h": 1626,
+  "frames": 1,
+  "alt": "Définition d’une valeur de filtre",
+  "pages": [
+   "dashboards/subscriptions.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/getting-started/images/data-source.png",
+  "w": 1476,
+  "h": 1266,
+  "frames": 1,
+  "alt": "Aperçu de Invoices",
+  "pages": [
+   "getting-started/ask-a-question.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/getting-started/images/filter.png",
+  "w": 1476,
+  "h": 1132,
+  "frames": 1,
+  "alt": "Filtre",
+  "pages": [
+   "getting-started/ask-a-question.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/getting-started/images/first-chart.png",
+  "w": 3018,
+  "h": 1628,
+  "frames": 1,
+  "alt": "Premier graphique",
+  "pages": [
+   "getting-started/ask-a-question.html"
+  ]
+ }
+]

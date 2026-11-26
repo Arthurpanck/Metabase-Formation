@@ -1,0 +1,27 @@
+const { mb, adhoc } = require('./commun.js');
+const LOC = 'docs/latest/getting-started/images/add-multiple-filters.png';
+const S = '/tmp/claude-0/-home-user/d4963da3-2d01-5706-8420-6b0e39418593/scratchpad/';
+(async () => {
+  const { page, fermer } = await mb.ouvrir({ largeur: 1150, hauteur: 900 });
+  await page.goto(adhoc({ 'source-table': 2, filter: ['and', ['>', ['field', 5, null], 50], ['time-interval', ['field', 13, null], -12, 'month']] }, 'table'));
+  await mb.attendre(page, 1500);
+  await page.getByTestId('question-filter-header').click();
+  await mb.attendre(page, 800);
+  await page.screenshot({ path: S + 'amf1.png' });
+  await page.getByRole('dialog').last().getByText('Product', { exact: true }).click().catch(e => console.log('p', e.message.slice(0, 60)));
+  await page.waitForTimeout(500);
+  await page.getByRole('dialog').last().getByText('Category', { exact: true }).click().catch(e => console.log('c', e.message.slice(0, 60)));
+  await mb.attendre(page, 1000);
+  await page.getByRole('dialog').last().getByText('Doohickey', { exact: true }).click();
+  await page.getByRole('dialog').last().getByText('Gadget', { exact: true }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: S + 'amf2.png' });
+  const plus = page.getByRole('dialog').last().getByRole('button', { name: /Ajouter un autre filtre|add/i }).last();
+  await plus.hover().catch(e => console.log('h', e.message.slice(0, 60)));
+  await page.waitForTimeout(700);
+  const nav = await page.getByTestId('app-bar').boundingBox();
+  const dl = await page.getByRole('dialog').last().boundingBox();
+  await mb.capturer(page, { x: 0, y: nav.y + nav.height, width: 1150, height: dl.y + dl.height + 12 - nav.y - nav.height }, LOC, { largeurMax: 1551 });
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

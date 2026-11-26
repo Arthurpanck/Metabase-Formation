@@ -1,0 +1,20 @@
+const { mb, LOT, tableauOnglets } = require('./commun.js');
+const LOC = 'docs/latest/dashboards/images/add-filter.png';
+(async () => {
+  const { d } = await tableauOnglets();
+  const { page, fermer } = await mb.ouvrir({ largeur: 1440, hauteur: 900 });
+  await page.goto(mb.url(`/dashboard/${d.id}`));
+  await mb.attendre(page, 1200);
+  await page.getByLabel('Modifier le tableau de bord').click();
+  await page.waitForTimeout(800);
+  await page.evaluate(() => document.querySelectorAll('button').forEach(x => { if (/^(Annuler|Sauvegarder|Enregistrer)$/.test(x.innerText.trim())) x.style.visibility = 'hidden'; }));
+  await page.getByLabel('Ajouter un filtre ou un paramètre').click();
+  await page.waitForTimeout(800);
+  const m = await page.getByLabel('Ajouter un filtre ou un paramètre').boundingBox();
+  const h = await page.getByTestId('dashboard-header').boundingBox();
+  const c = await page.getByTestId('dashcard').first().boundingBox();
+  const W = c.width + 20;
+  await mb.capturer(page, { x: c.x - 10, y: h.y + 6, width: W, height: W * 816 / 2160 }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

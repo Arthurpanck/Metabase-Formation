@@ -1,0 +1,21 @@
+const { mb, LOT, carte, tableau, tableauInteractif, mapCat } = require('./commun.js');
+const LOC = 'docs/latest/dashboards/images/pass-category-to-filter.png';
+(async () => {
+  const { d: cible } = await tableauInteractif();
+  const c = await carte('Commandes par catégorie de produit', { 'source-table': 2, aggregation: [['count']], breakout: [['field', 18, { 'source-field': 14 }]] }, 'bar');
+  const clic = { type: 'link', linkType: 'dashboard', targetId: cible.id, parameterMapping: mapCat };
+  const d = await tableau('Vue d’ensemble des ventes', [{ card_id: c.id, row: 0, col: 0, x: 24, y: 9, vs: { click_behavior: clic } }], [], { width: 'full' });
+  const W = 1190, H = 538;
+  const { page, fermer } = await mb.ouvrir({ largeur: W, hauteur: 900 });
+  await page.goto(mb.url(`/dashboard/${d.id}`));
+  await mb.attendre(page, 1000);
+  await page.getByLabel('Modifier le tableau de bord').click();
+  await page.waitForTimeout(800);
+  await page.getByTestId('dashcard').first().hover();
+  await page.getByLabel('Comportement au clic').first().click();
+  await mb.attendre(page, 1200);
+  const b = await page.getByTestId('dashcard').first().boundingBox();
+  await mb.capturer(page, { x: 0, y: b.y - 8, width: W, height: H }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

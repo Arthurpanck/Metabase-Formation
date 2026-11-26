@@ -1,0 +1,616 @@
+[
+ {
+  "loc": "docs/latest/people-and-groups/images/saml-okta-groups.png",
+  "w": 1252,
+  "h": 544,
+  "frames": 1,
+  "alt": "Mapping de groupes",
+  "pages": [
+   "people-and-groups/authenticating-with-saml.html",
+   "people-and-groups/saml-okta.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/ldap-attributes.png",
+  "w": 1318,
+  "h": 560,
+  "frames": 1,
+  "alt": "Attributes",
+  "pages": [
+   "people-and-groups/ldap.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/ldap-group-mapping.png",
+  "w": 1252,
+  "h": 772,
+  "frames": 1,
+  "alt": "Mapping de groupes",
+  "pages": [
+   "people-and-groups/ldap.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/AdminBar.png",
+  "w": 2498,
+  "h": 704,
+  "frames": 1,
+  "alt": "Menu Admin",
+  "pages": [
+   "people-and-groups/managing.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/RemoveUser.png",
+  "w": 1754,
+  "h": 686,
+  "frames": 1,
+  "alt": "Retirer un utilisateur",
+  "pages": [
+   "people-and-groups/managing.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/groups.png",
+  "w": 1418,
+  "h": 419,
+  "frames": 1,
+  "alt": "Groupes",
+  "pages": [
+   "people-and-groups/managing.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/auth0callbackurl.png",
+  "w": 3264,
+  "h": 1936,
+  "frames": 1,
+  "alt": "Page des réglages SAML d’Auth0",
+  "pages": [
+   "people-and-groups/saml-auth0.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/auth0createapp.png",
+  "w": 3264,
+  "h": 1936,
+  "frames": 1,
+  "alt": "Page Applications d’Auth0",
+  "pages": [
+   "people-and-groups/saml-auth0.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/auth0regularapp.png",
+  "w": 3264,
+  "h": 1936,
+  "frames": 1,
+  "alt": "Sélection de l’application dans Auth0",
+  "pages": [
+   "people-and-groups/saml-auth0.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/auth0saml2addon.png",
+  "w": 3264,
+  "h": 1936,
+  "frames": 1,
+  "alt": "Extensions de l’application Auth0",
+  "pages": [
+   "people-and-groups/saml-auth0.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/auth0samlmappings.png",
+  "w": 3264,
+  "h": 1936,
+  "frames": 1,
+  "alt": "Mappages SAML d’Auth0",
+  "pages": [
+   "people-and-groups/saml-auth0.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/auth0samlusage.png",
+  "w": 3264,
+  "h": 1936,
+  "frames": 1,
+  "alt": "Utilisation de SAML dans Auth0",
+  "pages": [
+   "people-and-groups/saml-auth0.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/saml-azure-ad-create.png",
+  "w": 586,
+  "h": 264,
+  "frames": 1,
+  "alt": "Application Metabase dans Azure",
+  "pages": [
+   "people-and-groups/saml-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/saml-azure-ad-enterprise-app.png",
+  "w": 2426,
+  "h": 843,
+  "frames": 1,
+  "alt": "Application d’entreprise Azure",
+  "pages": [
+   "people-and-groups/saml-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/saml-azure-app-saml.png",
+  "w": 1001,
+  "h": 420,
+  "frames": 1,
+  "alt": "SAML de l’application dans Azure",
+  "pages": [
+   "people-and-groups/saml-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/saml-azure-step-1.png",
+  "w": 762,
+  "h": 248,
+  "frames": 1,
+  "alt": "Étape 1 dans Azure",
+  "pages": [
+   "people-and-groups/saml-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/okta-adding-groups.png",
+  "w": 1396,
+  "h": 532,
+  "frames": 1,
+  "alt": "Attribut des groupes Metabase",
+  "pages": [
+   "people-and-groups/saml-okta.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/okta-group-attribute.png",
+  "w": 1286,
+  "h": 934,
+  "frames": 1,
+  "alt": "Nouvelle déclaration d’attribut pour les groupes",
+  "pages": [
+   "people-and-groups/saml-okta.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/okta-new-attribute-custom.png",
+  "w": 1414,
+  "h": 746,
+  "frames": 1,
+  "alt": "Nouvelle déclaration d’attribut faisant référence à l’attribut",
+  "pages": [
+   "people-and-groups/saml-okta.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/okta-new-attribute.png",
+  "w": 1328,
+  "h": 830,
+  "frames": 1,
+  "alt": "Nouvel attribut de profil utilisateur",
+  "pages": [
+   "people-and-groups/saml-okta.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/people-and-groups/images/user-provisioning.png",
+  "w": 2300,
+  "h": 1086,
+  "frames": 1,
+  "alt": "Configurer le provisioning des utilisateurs avec SCIM dans Metabase",
+  "pages": [
+   "people-and-groups/user-provisioning.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/admin-panel-collections.png",
+  "w": 1864,
+  "h": 1086,
+  "frames": 1,
+  "alt": "Permissions de collection",
+  "pages": [
+   "permissions/collections.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/collection-detail.png",
+  "w": 2308,
+  "h": 1058,
+  "frames": 1,
+  "alt": "Détail d’une collection",
+  "pages": [
+   "permissions/collections.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/collection-permissions.png",
+  "w": 1240,
+  "h": 1176,
+  "frames": 1,
+  "alt": "Autorisations",
+  "pages": [
+   "permissions/collections.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/dashboard-no-permissions.png",
+  "w": 2524,
+  "h": 1012,
+  "frames": 1,
+  "alt": "Tableau de bord contenant des questions de plusieurs collections, alors que la personne n’appartient à aucun groupe ayant accès à l’une de ces collections",
+  "pages": [
+   "permissions/collections.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/pinned-items.png",
+  "w": 2073,
+  "h": 1215,
+  "frames": 1,
+  "alt": "Épingles",
+  "pages": [
+   "permissions/collections.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/connection-impersonation.png",
+  "w": 2880,
+  "h": 1280,
+  "frames": 1,
+  "alt": "Usurpation d’identité",
+  "pages": [
+   "permissions/data-isolation-methods.html",
+   "permissions/impersonation.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/database-routing-diagram.png",
+  "w": 2880,
+  "h": 1280,
+  "frames": 1,
+  "alt": "Routage de base de données",
+  "pages": [
+   "permissions/data-isolation-methods.html",
+   "permissions/database-routing.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/row-and-column-level-security.png",
+  "w": 2880,
+  "h": 1280,
+  "frames": 1,
+  "alt": "Sécurité au niveau des lignes et des colonnes",
+  "pages": [
+   "permissions/data-isolation-methods.html",
+   "permissions/row-and-column-security.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/database-routing.png",
+  "w": 1842,
+  "h": 872,
+  "frames": 1,
+  "alt": "Routage de base de données",
+  "pages": [
+   "permissions/database-routing.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/select-impersonated.png",
+  "w": 1884,
+  "h": 838,
+  "frames": 1,
+  "alt": "Sélectionner les permissions par usurpation d’identité",
+  "pages": [
+   "permissions/impersonation.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/user-attribute-impersonation.png",
+  "w": 1260,
+  "h": 1174,
+  "frames": 1,
+  "alt": "Définir un attribut utilisateur pour l’usurpation d’identité",
+  "pages": [
+   "permissions/impersonation.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/advanced-example-1-people-table.png",
+  "w": 2498,
+  "h": 886,
+  "frames": 1,
+  "alt": "Table People d’origine",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/advanced-example-2-results.png",
+  "w": 2558,
+  "h": 1492,
+  "frames": 1,
+  "alt": "Résultats",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/apply-row-and-column-security.png",
+  "w": 2724,
+  "h": 1220,
+  "frames": 1,
+  "alt": "Définir la sécurité au niveau des lignes et des colonnes",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/edit-user-details.png",
+  "w": 1666,
+  "h": 1244,
+  "frames": 1,
+  "alt": "Détails de l’utilisateur",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/filtering-question.png",
+  "w": 1838,
+  "h": 1056,
+  "frames": 1,
+  "alt": "Question de filtrage",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/question-modal.png",
+  "w": 1436,
+  "h": 1498,
+  "frames": 1,
+  "alt": "Utiliser une question pour créer une vue personnalisée",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/select-user-attribute.png",
+  "w": 1356,
+  "h": 1162,
+  "frames": 1,
+  "alt": "Sélectionner un attribut utilisateur",
+  "pages": [
+   "permissions/row-and-column-security-examples.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/change-permissions.png",
+  "w": 1240,
+  "h": 756,
+  "frames": 1,
+  "alt": "Modifier les autorisations",
+  "pages": [
+   "permissions/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/create-new-folder-modal.png",
+  "w": 1240,
+  "h": 896,
+  "frames": 1,
+  "alt": "Fenêtre de création d’un nouveau dossier",
+  "pages": [
+   "permissions/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/enterprise-add-snippet.png",
+  "w": 1189,
+  "h": 694,
+  "frames": 1,
+  "alt": "Fenêtre d’ajout d’un extrait (édition Enterprise)",
+  "pages": [
+   "permissions/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/permissions/images/snippet-folder.png",
+  "w": 1262,
+  "h": 360,
+  "frames": 1,
+  "alt": "Créer un nouveau dossier d’extraits",
+  "pages": [
+   "permissions/snippets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/chart-colors.png",
+  "w": 1620,
+  "h": 1586,
+  "frames": 1,
+  "alt": "Couleurs des graphiques",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/lighthouse-illustration.png",
+  "w": 1477,
+  "h": 622,
+  "frames": 1,
+  "alt": "Illustration du phare",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/login-page.png",
+  "w": 2110,
+  "h": 1568,
+  "frames": 1,
+  "alt": "Page de connexion",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/metabot-greeting.png",
+  "w": 1204,
+  "h": 220,
+  "frames": 1,
+  "alt": "Message d’accueil de Metabot",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/preview.png",
+  "w": 1532,
+  "h": 1272,
+  "frames": 1,
+  "alt": "Aperçu du graphique",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/qb-colors.png",
+  "w": 2284,
+  "h": 1168,
+  "frames": 1,
+  "alt": "Constructeur de requêtes avec des couleurs personnalisées",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/sailboat.png",
+  "w": 1442,
+  "h": 240,
+  "frames": 1,
+  "alt": "Voilier",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/user-interface-colors.png",
+  "w": 1556,
+  "h": 630,
+  "frames": 1,
+  "alt": "Couleurs de l’interface utilisateur",
+  "pages": [
+   "configuring-metabase/appearance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/data-caching-settings.png",
+  "w": 2234,
+  "h": 1112,
+  "frames": 1,
+  "alt": "Paramètres de mise en cache de la base de données dans les paramètres d’administration, sous l’onglet Performances",
+  "pages": [
+   "configuring-metabase/caching.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/custom-geojson.png",
+  "w": 3062,
+  "h": 1090,
+  "frames": 1,
+  "alt": "Importer un GeoJSON personnalisé",
+  "pages": [
+   "configuring-metabase/custom-maps.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/EmailCredentials.png",
+  "w": 1240,
+  "h": 1306,
+  "frames": 1,
+  "alt": "Identifiants e-mail",
+  "pages": [
+   "configuring-metabase/email.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/email-settings.png",
+  "w": 1550,
+  "h": 1762,
+  "frames": 1,
+  "alt": "paramètres d’e-mail",
+  "pages": [
+   "configuring-metabase/email.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/suggested-recipients.png",
+  "w": 710,
+  "h": 588,
+  "frames": 1,
+  "alt": "Destinataires suggérés",
+  "pages": [
+   "configuring-metabase/email.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/font-settings.png",
+  "w": 2232,
+  "h": 1564,
+  "frames": 1,
+  "alt": "Paramètres des polices",
+  "pages": [
+   "configuring-metabase/fonts.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/payload-chart.png",
+  "w": 2210,
+  "h": 1518,
+  "frames": 1,
+  "alt": "Le graphique encodé en PNG",
+  "pages": [
+   "configuring-metabase/webhooks.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/configuring-metabase/images/table-view.png",
+  "w": 1526,
+  "h": 984,
+  "frames": 1,
+  "alt": "Résultats en vue tableau",
+  "pages": [
+   "configuring-metabase/webhooks.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/databases/images/atlas-connect.png",
+  "w": 1494,
+  "h": 810,
+  "frames": 1,
+  "alt": "Capture d’écran de votre cluster",
+  "pages": [
+   "databases/connections/mongodb.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/databases/images/connection-string.png",
+  "w": 1452,
+  "h": 1490,
+  "frames": 1,
+  "alt": "Capture d’écran de Connect",
+  "pages": [
+   "databases/connections/mongodb.html"
+  ]
+ }
+]

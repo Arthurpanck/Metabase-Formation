@@ -1,0 +1,583 @@
+[
+ {
+  "loc": "docs/latest/embedding/images/signed-embedding-jwt.png",
+  "w": 1742,
+  "h": 1916,
+  "frames": 1,
+  "alt": "Intégration en mode invité avec autorisation JWT.",
+  "pages": [
+   "embedding/securing-embeds.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/create-shared-collection.png",
+  "w": 860,
+  "h": 584,
+  "frames": 1,
+  "alt": "Créer une collection partagée",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/edit-tenant-strategy.png",
+  "w": 2724,
+  "h": 1088,
+  "frames": 1,
+  "alt": "Modifier la stratégie de tenant",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/edit-tenant.png",
+  "w": 1268,
+  "h": 1220,
+  "frames": 1,
+  "alt": "Modifier le tenant",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/new-tenant.png",
+  "w": 1318,
+  "h": 1222,
+  "frames": 1,
+  "alt": "Nouvel utilisateur de tenant",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/slug-attribute.png",
+  "w": 1334,
+  "h": 1508,
+  "frames": 1,
+  "alt": "Attribut de slug",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/tenant-collections.png",
+  "w": 2636,
+  "h": 750,
+  "frames": 1,
+  "alt": "Collections du tenant",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/tenant-groups.png",
+  "w": 2452,
+  "h": 1202,
+  "frames": 1,
+  "alt": "Types de groupes de tenant",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/tenants.png",
+  "w": 2924,
+  "h": 1208,
+  "frames": 1,
+  "alt": "Tenants",
+  "pages": [
+   "embedding/tenants.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/embedding/images/locked-parameters.png",
+  "w": 2880,
+  "h": 1280,
+  "frames": 1,
+  "alt": "Paramètres verrouillés",
+  "pages": [
+   "permissions/data-isolation-methods.html",
+   "embedding/parameters.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/Metabase-AWS-SI.png",
+  "w": 832,
+  "h": 515,
+  "frames": 1,
+  "alt": "schéma d’architecture de haut niveau",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSConnectionData.png",
+  "w": 1475,
+  "h": 488,
+  "frames": 1,
+  "alt": "Informations de connexion RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSDBIdentifier.png",
+  "w": 1490,
+  "h": 216,
+  "frames": 1,
+  "alt": "Identifiant de la base RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSEditInboundRule.png",
+  "w": 1565,
+  "h": 293,
+  "frames": 1,
+  "alt": "Modification d’une règle entrante RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSEditInboundRuleSG.png",
+  "w": 1765,
+  "h": 603,
+  "frames": 1,
+  "alt": "Modification d’une règle entrante RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSInboundRule.png",
+  "w": 1610,
+  "h": 876,
+  "frames": 1,
+  "alt": "Règles du groupe de sécurité RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSInitialDatabase.png",
+  "w": 759,
+  "h": 754,
+  "frames": 1,
+  "alt": "Base de données initiale RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSInstanceSize.png",
+  "w": 760,
+  "h": 378,
+  "frames": 1,
+  "alt": "Taille de l’instance RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSMultiAZ.png",
+  "w": 761,
+  "h": 212,
+  "frames": 1,
+  "alt": "RDS Multi-AZ",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSPostgresSettings.png",
+  "w": 760,
+  "h": 616,
+  "frames": 1,
+  "alt": "Section Templates de RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSSecurityGroupRules.png",
+  "w": 978,
+  "h": 238,
+  "frames": 1,
+  "alt": "Règles du groupe de sécurité RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSVPCSecurityGroup.png",
+  "w": 757,
+  "h": 776,
+  "frames": 1,
+  "alt": "Groupes de sécurité VPC de RDS",
+  "pages": [
+   "installation-and-operation/creating-RDS-database-on-AWS.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/create-development-instance.png",
+  "w": 736,
+  "h": 896,
+  "frames": 1,
+  "alt": "Créer une instance de développement",
+  "pages": [
+   "installation-and-operation/development-instance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/watermark-banner.png",
+  "w": 2122,
+  "h": 1486,
+  "frames": 1,
+  "alt": "Bandeau de filigrane",
+  "pages": [
+   "installation-and-operation/development-instance.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/prometheus.png",
+  "w": 3208,
+  "h": 1894,
+  "frames": 1,
+  "alt": "Page Prometheus affichant le graphique jvm_thread_state",
+  "pages": [
+   "installation-and-operation/observability-with-prometheus.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZDatabase.png",
+  "w": 589,
+  "h": 903,
+  "frames": 1,
+  "alt": "Azure PostgreSQL",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZMarketPlaceVnet.png",
+  "w": 1846,
+  "h": 897,
+  "frames": 1,
+  "alt": "VNET dans la Marketplace",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZMarketplaceWebApp.png",
+  "w": 630,
+  "h": 897,
+  "frames": 1,
+  "alt": "Application web Azure",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZNetworks.png",
+  "w": 809,
+  "h": 586,
+  "frames": 1,
+  "alt": "Configuration réseau Azure",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZPostgreSQLMain.png",
+  "w": 1831,
+  "h": 899,
+  "frames": 1,
+  "alt": "Azure Database for PostgreSQL",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZPrivateLink.png",
+  "w": 786,
+  "h": 557,
+  "frames": 1,
+  "alt": "Configuration Azure PrivateLink",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZResource_group_Add.png",
+  "w": 824,
+  "h": 461,
+  "frames": 1,
+  "alt": "Créer un groupe de ressources",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZVNETPublicSubnet.png",
+  "w": 1846,
+  "h": 639,
+  "frames": 1,
+  "alt": "Sous-réseau public du VNET Azure",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZVNETintegration.png",
+  "w": 441,
+  "h": 131,
+  "frames": 1,
+  "alt": "Intégration VNET Azure",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/AZVnet.png",
+  "w": 208,
+  "h": 329,
+  "frames": 1,
+  "alt": "Produit VNET",
+  "pages": [
+   "installation-and-operation/running-metabase-on-azure.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/EBDatabaseEndpoint.png",
+  "w": 868,
+  "h": 148,
+  "frames": 1,
+  "alt": "Point de terminaison RDS",
+  "pages": [
+   "installation-and-operation/running-metabase-on-elastic-beanstalk.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/EBTerminateEnvironment.png",
+  "w": 1482,
+  "h": 380,
+  "frames": 1,
+  "alt": "Arrêter l’environnement",
+  "pages": [
+   "installation-and-operation/running-metabase-on-elastic-beanstalk.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSSnapshotsMenu.png",
+  "w": 1853,
+  "h": 621,
+  "frames": 1,
+  "alt": "Instantanés RDS",
+  "pages": [
+   "installation-and-operation/running-metabase-on-elastic-beanstalk.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/RDSTakeSnapshot.png",
+  "w": 1504,
+  "h": 325,
+  "frames": 1,
+  "alt": "Instantané RDS",
+  "pages": [
+   "installation-and-operation/running-metabase-on-elastic-beanstalk.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/security-center.png",
+  "w": 3504,
+  "h": 1842,
+  "frames": 1,
+  "alt": "Centre de sécurité",
+  "pages": [
+   "installation-and-operation/security-center.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/installation-and-operation/images/security-notify.png",
+  "w": 1308,
+  "h": 1056,
+  "frames": 1,
+  "alt": "Notification de sécurité",
+  "pages": [
+   "installation-and-operation/security-center.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/chrome-har-settings.png",
+  "w": 706,
+  "h": 604,
+  "frames": 1,
+  "alt": "Paramètres réseau des outils de développement, avec l’option « Autoriser la génération de fichiers HAR avec des données sensibles » mise en évidence",
+  "pages": [
+   "troubleshooting-guide/create-har-file.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/sample-error-sql.png",
+  "w": 649,
+  "h": 357,
+  "frames": 1,
+  "alt": "Exemple de message d’erreur SQL",
+  "pages": [
+   "troubleshooting-guide/error-message.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/AddRemoteHost.png",
+  "w": 1276,
+  "h": 378,
+  "frames": 1,
+  "alt": "ajout d’un hôte distant",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/ClickAddJMXHost.png",
+  "w": 1280,
+  "h": 1403,
+  "frames": 1,
+  "alt": "ajout d’un hôte JMX",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/EnterJMXPort.png",
+  "w": 441,
+  "h": 308,
+  "frames": 1,
+  "alt": "port JMX",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/HeapDump.png",
+  "w": 1274,
+  "h": 815,
+  "frames": 1,
+  "alt": "vidage du tas",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/LocalProcessVisualVM.png",
+  "w": 1099,
+  "h": 859,
+  "frames": 1,
+  "alt": "processus local",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/OpenRemoteInstance.png",
+  "w": 1277,
+  "h": 576,
+  "frames": 1,
+  "alt": "instance JMX",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/SetRemoteHostName.png",
+  "w": 376,
+  "h": 142,
+  "frames": 1,
+  "alt": "définition du nom d’hôte",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/troubleshooting-guide/images/ThreadDump.png",
+  "w": 1278,
+  "h": 579,
+  "frames": 1,
+  "alt": "vidage des threads",
+  "pages": [
+   "troubleshooting-guide/profiling-metabase.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/connect-google-sheets.png",
+  "w": 1564,
+  "h": 1016,
+  "frames": 1,
+  "alt": "Synchroniser Google Sheets",
+  "pages": [
+   "cloud/google-sheets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/disconnect-from-google-sheets.png",
+  "w": 2154,
+  "h": 166,
+  "frames": 1,
+  "alt": "Déconnecter Google Sheets",
+  "pages": [
+   "cloud/google-sheets.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/migration-complete.png",
+  "w": 2357,
+  "h": 933,
+  "frames": 1,
+  "alt": "Migration terminée",
+  "pages": [
+   "cloud/migrate/guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/provisioning.png",
+  "w": 2301,
+  "h": 1028,
+  "frames": 1,
+  "alt": "Provisionnement de votre Metabase migré",
+  "pages": [
+   "cloud/migrate/guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/read-only-banner.png",
+  "w": 1950,
+  "h": 1504,
+  "frames": 1,
+  "alt": "Bannière de lecture seule",
+  "pages": [
+   "cloud/migrate/guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/snapshot-uploaded.png",
+  "w": 1954,
+  "h": 1378,
+  "frames": 1,
+  "alt": "Instantané envoyé",
+  "pages": [
+   "cloud/migrate/guide.html"
+  ]
+ },
+ {
+  "loc": "docs/latest/cloud/images/add-data.png",
+  "w": 1554,
+  "h": 478,
+  "frames": 1,
+  "alt": "Ajouter des données",
+  "pages": [
+   "cloud/storage.html"
+  ]
+ }
+]
