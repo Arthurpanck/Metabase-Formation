@@ -3499,9 +3499,9 @@ Vidéos retouchées au total : 31 sur 67 (028, 032, 054 et 055 l'étaient déjà
 Demande : remplacer les images anglaises de la documentation traduite par des captures françaises **réellement
 rejouées** dans Metabase, en autonomie, avec autant de sous-agents que nécessaire. Outil : `outils/doc_fr/images_fr/`.
 
-**Résultat** : 974 images candidates (993 référencées, moins logos, icônes et SVG décoratifs). **689 refaites**, dont
-39 schémas redessinés en HTML/SVG. Gardées : 125 payantes, 76 tierces, 23 GIF, 20 sans texte, 20 schémas
-(sans texte ou infographies), 21 impossibles. Détail par image : `doc_fr/_images_fr.json`.
+**Résultat** : 974 images candidates (993 référencées, moins logos, icônes et SVG décoratifs). **696 refaites**, dont
+39 schémas et 7 grandes infographies redessinés en HTML/SVG. Gardées : 125 payantes, 76 tierces, 23 GIF, 20 sans texte,
+13 schémas sans texte à traduire, 21 impossibles. Détail par image : `doc_fr/_images_fr.json`.
 
 **Orchestration** (chef d'orchestre Opus 5.5, sous-agents Opus 5.5, effort par défaut) :
 - 3 instances Metabase 65.7.2 en français (ports 3000-3002, `-Xmx2g`), une session admin par port.
@@ -3542,3 +3542,7 @@ redémarré. Reprise à 17:15 (conteneurs relancés, contenu et sessions conserv
 - Les écrans d'IA (réponses scriptées), de migration Cloud et deux étapes de l'assistant (réponses du serveur
   simulées dans le navigateur) ne sont pas des sessions réelles de bout en bout.
 - Taille : les captures, à l'échelle 2, pèsent plus lourd que les originaux, même après `oxipng` sans perte.
+- Complément (18:00-18:10) : les 7 grandes infographies (jusqu'à 8152×6604) ont été traduites par 3 agents, avec le
+  dessin d'origine en fond, les textes masqués puis réécrits en Lato, et une réduction automatique du corps en cas de
+  débordement (`schemas/infographie_a.js`, `infographie_b.js`, `blocs.js`). Piège : deux agents ont écrit en même temps
+  un `schemas/infographie.js`. Il faut des noms de fichiers suffixés par agent dès la consigne.

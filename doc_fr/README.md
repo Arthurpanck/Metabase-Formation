@@ -102,12 +102,12 @@ au même format. Rien n’est retouché à la main : seuls les schémas sont red
 
 | Statut | Images | Ce que c’est |
 |---|---|---|
-| refaites en français | **689** | dont 39 schémas redessinés en HTML/SVG avec les mêmes formes et couleurs |
+| refaites en français | **696** | dont 39 schémas et les 7 grandes infographies (aide-mémoire SQL, choix du graphique et de la carte, guides Looker / Tableau / Power BI → Metabase, tableur → base de données) redessinés en HTML/SVG avec les mêmes formes et couleurs |
 | fonctions payantes (Pro/Enterprise, Cloud) | 125 | absentes de l’édition open source : original gardé |
 | écrans tiers | 76 | consoles AWS/Azure/GCP, Slack, Okta, terminal, tableur… |
 | GIF animés | 23 | gardés |
 | sans texte d’interface | 20 | données seules, noms de tables et de colonnes de la base d’exemple |
-| schémas gardés | 20 | sans texte, ou grandes infographies (aide-mémoire) |
+| schémas gardés | 13 | sans texte à traduire, ou termes techniques (plan EXPLAIN) |
 | impossibles | 21 | écran disparu ou changé en v65, écran Metabase presque pas traduit, ressource en ligne (GeoJSON, YouTube, tuiles satellite) |
 
 Le statut de chaque image, avec une note, est dans [`_images_fr.json`](_images_fr.json). La méthode, les scripts
@@ -133,9 +133,9 @@ Points à connaître :
   vers le site anglais.
 - La recherche de la documentation, « Ask AI », « Copy page as Markdown », « Was this helpful? », les formulaires d’inscription et le suivi
   (VWO, Sentry, cookies) ont été retirés volontairement.
-- Images : 689 captures sur 974 ont été refaites en français (voir « Images en français » ci-dessus). Les autres
+- Images : 696 images sur 974 ont été refaites en français (voir « Images en français » ci-dessus). Les autres
   gardent l’original anglais : fonctions payantes, écrans d’autres produits, GIF animés, images sans texte
-  d’interface, grandes infographies, et 21 écrans qu’on n’a pas pu reproduire fidèlement en v65.
+  d’interface, schémas sans texte, et 21 écrans qu’on n’a pas pu reproduire fidèlement en v65.
 - Certains libellés d’interface récents n’existent pas encore dans le glossaire officiel ; ils ont été traduits au plus
   près. Les tutoriels Learn les plus anciens appellent « Modèle de données » l’onglet d’administration aujourd’hui
   nommé « Métadonnées des tables » (fidèle au texte d’origine).

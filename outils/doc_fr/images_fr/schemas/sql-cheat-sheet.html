@@ -1,0 +1,69 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>sql-cheat-sheet</title></head><body>
+<script>
+// Aide-mémoire SQL (5916 × 3430) : dessin d'origine, libellés repérés et réécrits (infographie_a.js). Le SQL reste en anglais.
+// Textes : ceux de la page traduite doc_fr/learn/cheat-sheets/sql-cheat-sheet.html.
+const L = [], z = (x, y0, y1, w, t, o = {}) => L.push([x - 4, y0 - 4, x + w + 4, y1 + 4, t, o]);
+const K = (t, c = '#5d60a2') => `<tspan font-weight="700" fill="${c}">${t}</tspan>`, O = t => K(t, '#faa33d');
+z(2596, 64, 148, 700, 'Aide-mémoire SQL', { a: 'middle', p: 900, max: 1500 });
+// bandeaux : icône d'origine recopiée devant le texte, l'ensemble recentré
+const bandeau = (zone, ic, t, cx) => L.push([...zone, t, { p: 700, t: 50, c: '#ffffff', icone: ic ? [...ic, 19] : undefined, cx, a: ic ? 'start' : 'middle', x: ic ? undefined : cx, max: 1300, pad: 2 }]);
+bandeau([536, 246, 892, 308], [540, 250, 48, 56], 'Données d’exemple', 745);
+bandeau([543, 1518, 880, 1574], [547, 1521, 50, 50], 'Récupérer des données', 745);
+bandeau([556, 2665, 935, 2718], null, 'Opérateurs en SQL', 745);
+bandeau([2001, 254, 2366, 307], [2005, 258, 58, 46], 'Filtrer des données', 2220.5);
+bandeau([3460, 251, 3870, 307], [3464, 254, 44, 48], 'Agréger des données', 3696);
+bandeau([4918, 245, 5374, 301], [4922, 248, 52, 48], 'Organiser les résultats', 5170.5);
+// phrases d'introduction (mots-clés SQL en couleur)
+const I = { max: 1390 };
+z(70, 360, 404, 912, 'Nous utiliserons ces données dans tous les exemples ci-dessous.', { max: 1350 });
+z(55, 1646, 1682, 1075, 'Utilisez ' + K('SELECT') + ' et ' + K('FROM') + ' pour choisir des données dans une table.', I);
+z(1523, 370, 414, 836, 'Utilisez ' + K('WHERE') + ' pour filtrer les lignes selon des conditions.', I);
+z(2995, 376, 418, 1254, 'Utilisez ' + O('COUNT') + ', ' + O('SUM') + ', ' + O('AVG') + ' et ' + O('GROUP BY') + ' pour résumer des données.', I);
+z(4467, 370, 412, 1130, 'Triez les résultats avec ' + K('ORDER BY') + ' et limitez-les avec ' + K('LIMIT') + '.', I);
+// « customers table: » → « Table customers : » (le nom en police à chasse fixe est recopié de l'original)
+L.push([66, 428, 490, 486, 'Table', { x: 70, colle: [68, 428, 276, 58, 14, ':', 14], seuil: 30, t: 50, c: '#22242b', fond: '#fafafa', b: 472, pad: 2 }]);
+L.push([66, 902, 450, 960, 'Table', { x: 70, colle: [68, 902, 192, 58, 14, ':', 14], seuil: 30, t: 50, c: '#22242b', fond: '#fafafa', b: 948, pad: 2 }]);
+// titres des encadrés
+const box = (x0, x1, cx) => (y0, y1, t) => L.push([x0, y0 - 5, x1, y1 + 5, t, { a: 'middle', x: cx, max: x1 - x0 - 40 }]);
+const b1 = box(60, 1430, 745), b2 = box(1530, 2910, 2220.5), b3 = box(3010, 4385, 3696), b4 = box(4485, 5860, 5170.5);
+b1(1772, 1808, 'Récupérer toutes les colonnes d’une table');
+b1(2070, 2113, 'Récupérer des colonnes précises');
+b1(2368, 2411, 'Récupérer les valeurs uniques d’une colonne');
+b2(504, 540, 'Filtrer les lignes au-dessus d’un certain montant');
+b2(850, 894, 'Filtrer les lignes qui remplissent plusieurs conditions');
+b2(1222, 1266, 'Filtrer les lignes qui remplissent l’une ou l’autre condition');
+b2(1588, 1631, 'Filtrer les lignes selon une liste de valeurs');
+b2(1958, 2001, 'Exclure les lignes ayant des valeurs précises');
+b2(2328, 2372, 'Filtrer les lignes comprises dans un intervalle');
+b2(2698, 2741, 'Filtrer les lignes selon des motifs de texte');
+b2(3068, 3111, 'Filtrer les lignes par date');
+b3(504, 540, 'Compter toutes les lignes');
+b3(802, 838, 'Compter les valeurs distinctes');
+b3(1100, 1136, 'Calculer une somme');
+b3(1398, 1442, 'Calculer une valeur moyenne');
+b3(1696, 1739, 'Regrouper les lignes selon une colonne');
+b3(2062, 2105, 'Regrouper les lignes et calculer des sommes');
+b3(2432, 2476, 'Filtrer les résultats regroupés');
+b3(2870, 2914, 'Utilisez <tspan font-weight="700">CASE</tspan> pour créer des règles si/alors dans votre requête :');
+b4(504, 548, 'Trier les lignes par ordre croissant');
+b4(874, 918, 'Trier les lignes par ordre décroissant');
+b4(1244, 1280, 'Limiter le nombre de lignes renvoyées');
+b4(1614, 1657, 'Trier et ne renvoyer que les premiers résultats');
+b4(2056, 2099, 'Trier les lignes selon plusieurs colonnes');
+b4(2498, 2541, 'Sauter des lignes avec OFFSET');
+// opérateurs
+z(64, 2794, 2837, 252, 'Comparaison', { p: 700, max: 800 });
+z(66, 3140, 3184, 141, 'Logique', { p: 700, max: 800 });
+const OP = { max: 1300 };
+L.push([231, 2850, 405, 2902, 'égal à', OP]);
+L.push([266, 2914, 466, 2966, 'différent de', OP]);
+L.push([310, 2978, 800, 3030, 'supérieur à / inférieur à', OP]);
+L.push([370, 3042, 1212, 3094, 'supérieur ou égal / inférieur ou égal', OP]);
+L.push([308, 3205, 508, 3256, 'les deux vraies', OP]);
+L.push([279, 3270, 510, 3320, 'l’une ou l’autre vraie', OP]);
+L.push([310, 3334, 590, 3384, 'exclut des lignes', OP]);
+// encart
+L.push([4550, 3052, 5180, 3112, 'Écrivez du SQL dans Metabase', { a: 'middle', x: 4862, max: 740, fond: 'moy', pad: 2 }]);
+L.push([4550, 3118, 5180, 3176, 'et visualisez les résultats.', { a: 'middle', x: 4862, max: 740, fond: 'moy', pad: 2 }]);
+window.CFG = { img: 'cdn.metabase.com/learn/images/cheat-sheets/sql-cheat-sheet.webp', W: 5916, H: 3430, L };
+</script><script src="infographie_a.js"></script></body></html>

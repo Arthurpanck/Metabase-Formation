@@ -59,7 +59,7 @@
       if (o.r) { const cx = (X0 + X1) / 2, cy = y0 + (ay0 + ay1) / 2; tr = ` transform="rotate(${o.r} ${cx} ${cy})"`; X = cx; Y = cy + taille * 0.36; }
       const lignes = String(txt).split('\n');
       lignes.forEach((l, j) => {
-        textes += `<text data-i="${i}" data-max="${o.max || (o.r ? h : w)}" x="${X}" y="${Y + j * taille * (o.nl || 1.25)}"${tr} font-family="${o.f || 'LatoL'}" font-size="${taille.toFixed(2)}" fill="${coul}" font-weight="${o.p || 400}" text-anchor="${o.r ? 'middle' : a}" letter-spacing="${o.e || 0}">${l}</text>`;
+        textes += `<text data-i="${i}" data-max="${o.max || (o.r ? h : w)}"${o.icone ? ` data-icone="${o.icone.join(',')}" data-cx="${o.cx ?? (o.icone[0] + X1) / 2}"` : ''}${o.colle ? ` data-colle="${o.colle.slice(0, 5).join(',')}" data-suite="${o.colle[5] || ''}"` : ''} x="${X}" y="${Y + j * taille * (o.nl || 1.25)}"${tr} font-family="${o.f || 'LatoL'}" font-size="${taille.toFixed(2)}" fill="${coul}" font-weight="${o.p || 400}" text-anchor="${o.r ? 'middle' : a}" letter-spacing="${o.e || 0}">${l}</text>`;
       });
       mesures.push({ i, txt, x: X0, y: y0 + ay0, w: ax1 - ax0 + 1, h: ay1 - ay0 + 1, base: y0 + base, taille: +taille.toFixed(1), coul, fond });
     });
@@ -67,6 +67,19 @@
     svg.querySelectorAll('text').forEach(t => {
       const r = t.getBoundingClientRect(), max = +t.dataset.max, lw = Math.max(t.getComputedTextLength(), t.getAttribute('transform') ? r.height : r.width);
       if (lw > max) { t.setAttribute('font-size', (+t.getAttribute('font-size') * max / lw).toFixed(2)); t.dataset.reduit = (max / lw).toFixed(2); }
+    });
+    // o.icone = [sx, sy, w, h, écart] : morceau de l'original (icône) recopié devant le texte, l'ensemble centré sur o.cx ;
+    // o.colle = [sx, sy, w, h, écart, 'suite', écart2] : morceau recopié juste après le texte, puis la suite du texte.
+    const copie = (sx, sy, w, h, x, y) => { const e = document.createElementNS(ns, 'svg'); [['x', x], ['y', y], ['width', w], ['height', h], ['viewBox', `${sx} ${sy} ${w} ${h}`]].forEach(([k, v]) => e.setAttribute(k, v));
+      const im2 = document.createElementNS(ns, 'image'); im2.setAttribute('href', im.src); im2.setAttribute('width', C.W); im2.setAttribute('height', C.H); e.appendChild(im2); svg.appendChild(e); };
+    svg.querySelectorAll('text[data-icone]').forEach(t => {
+      const [sx, sy, w, h, g] = t.dataset.icone.split(',').map(Number), lw = t.getComputedTextLength(), x0 = +t.dataset.cx - (w + g + lw) / 2;
+      copie(sx, sy, w, h, x0, sy); t.setAttribute('text-anchor', 'start'); t.setAttribute('x', x0 + w + g);
+    });
+    svg.querySelectorAll('text[data-colle]').forEach(t => {
+      const [sx, sy, w, h, g] = t.dataset.colle.split(',').map(Number), xe = t.getBBox().x + t.getBBox().width;
+      copie(sx, sy, w, h, xe + g, sy);
+      if (t.dataset.suite) { const u = t.cloneNode(); u.removeAttribute('data-colle'); u.textContent = t.dataset.suite; u.setAttribute('x', xe + g + w + g); u.setAttribute('text-anchor', 'start'); svg.appendChild(u); }
     });
     window.__reduits = [...svg.querySelectorAll('text[data-reduit]')].map(t => [t.dataset.i, t.textContent, t.dataset.reduit]);
     window.__pret = true;
