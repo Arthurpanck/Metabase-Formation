@@ -1,0 +1,21 @@
+const { mb, LOT, visualiseur } = require('./commun.js');
+const LOC = 'docs/latest/dashboards/images/visualization-settings.png';
+(async () => {
+  const { page, fermer } = await visualiseur({ largeur: 1102, hauteur: 800, tabs: [{ id: -1, name: 'Onglet 1' }, { id: -2, name: 'Onglet 2' }] });
+  const dlg = page.getByRole('dialog').first();
+  await dlg.getByRole('button', { name: 'Paramètres' }).click();
+  await page.waitForTimeout(600);
+  const t = dlg.getByText('Ligne d’objectif').locator('xpath=ancestor::*[.//input][1]').locator('input').first();
+  await t.click({ force: true }); await page.waitForTimeout(300); await t.click({ force: true }); await page.waitForTimeout(300);
+  await dlg.getByText('Sauvegarder', { exact: true }).click();
+  await mb.attendre(page, 1500);
+  const dc = page.getByTestId('dashcard').first();
+  await dc.hover();
+  await page.waitForTimeout(500);
+  console.log(await page.evaluate(() => [...document.querySelectorAll('[data-testid=dashcard] [aria-label]')].map(b => b.getAttribute('aria-label')).join(' | ')));
+  await page.getByLabel(/Modifier la visualisation/).first().hover();
+  await page.waitForTimeout(700);
+  await mb.capturer(page, { x: 0, y: 0, width: 1102, height: 654 }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

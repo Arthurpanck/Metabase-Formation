@@ -1,0 +1,182 @@
+[
+ {
+  "loc": "docs/latest/data-modeling/images/add-product-data-action.png",
+  "w": 2232,
+  "h": 1220,
+  "frames": 1,
+  "alt": "Une action de table qui insère une ligne dans la table Products",
+  "pages": [
+   "data-modeling/data-actions.html"
+  ],
+  "note_vague1": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/data-action-fields.png",
+  "w": 2022,
+  "h": 2216,
+  "frames": 1,
+  "alt": "L’onglet Champs de l’action Add review, avec le détail du champ Rating",
+  "pages": [
+   "data-modeling/data-actions.html"
+  ],
+  "note_vague1": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/data-action-folder-permissions.png",
+  "w": 2122,
+  "h": 1722,
+  "frames": 1,
+  "alt": "Les autorisations du dossier Reviews, où seul le groupe Analystes de données peut voir les actions du dossier",
+  "pages": [
+   "data-modeling/data-actions.html"
+  ],
+  "note_vague1": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/data-action-form.png",
+  "w": 2172,
+  "h": 2146,
+  "frames": 1,
+  "alt": "Le formulaire de l’action Add product",
+  "pages": [
+   "data-modeling/data-actions.html"
+  ],
+  "note_vague1": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/add-option.png",
+  "w": 1522,
+  "h": 628,
+  "frames": 1,
+  "alt": "Ajouter une option",
+  "pages": [
+   "data-modeling/editable-tables.html"
+  ],
+  "note_vague1": "tables modifiables : base en écriture requise (Sample Database SQLite non modifiable) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/create-new-record.png",
+  "w": 3154,
+  "h": 1622,
+  "frames": 1,
+  "alt": "Créer un nouvel enregistrement",
+  "pages": [
+   "data-modeling/editable-tables.html"
+  ],
+  "note_vague1": "tables modifiables : base en écriture requise (Sample Database SQLite non modifiable) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/images/edit-table.png",
+  "w": 2406,
+  "h": 846,
+  "frames": 1,
+  "alt": "Modifier la table",
+  "pages": [
+   "data-modeling/editable-tables.html"
+  ],
+  "note_vague1": "tables modifiables : base en écriture requise (Sample Database SQLite non modifiable) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/basic-actions.png",
+  "w": 2638,
+  "h": 1364,
+  "frames": 1,
+  "alt": "Actions de base",
+  "pages": [
+   "data-modeling/models/actions/basic.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/update-record.png",
+  "w": 2178,
+  "h": 1012,
+  "frames": 1,
+  "alt": "Mettre à jour un enregistrement depuis la vue détaillée d’un objet",
+  "pages": [
+   "data-modeling/models/actions/basic.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/appearance.png",
+  "w": 1684,
+  "h": 1050,
+  "frames": 1,
+  "alt": "L’onglet Apparence donne un aperçu de l’élément de formulaire",
+  "pages": [
+   "data-modeling/models/actions/custom.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/custom-action.png",
+  "w": 2394,
+  "h": 838,
+  "frames": 1,
+  "alt": "Action personnalisée",
+  "pages": [
+   "data-modeling/models/actions/custom.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/dropdown.png",
+  "w": 2546,
+  "h": 1682,
+  "frames": 1,
+  "alt": "Liste déroulante",
+  "pages": [
+   "data-modeling/models/actions/custom.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/form.png",
+  "w": 1780,
+  "h": 880,
+  "frames": 1,
+  "alt": "Exemple de formulaire d’action",
+  "pages": [
+   "data-modeling/models/actions/custom.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/public-form.png",
+  "w": 1646,
+  "h": 1424,
+  "frames": 1,
+  "alt": "Formulaire d’action public",
+  "pages": [
+   "data-modeling/models/actions/custom.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ },
+ {
+  "loc": "docs/latest/data-modeling/models/actions/images/example-action.png",
+  "w": 2320,
+  "h": 842,
+  "frames": 1,
+  "alt": "Exemple d’action",
+  "pages": [
+   "data-modeling/models/actions/introduction.html"
+  ],
+  "note_vague1": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague",
+  "lot_vague1": "lot06"
+ }
+]

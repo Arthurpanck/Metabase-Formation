@@ -1,0 +1,9 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>data-stack-layers</title></head><body>
+<script>
+// fond bruité : on recouvre chaque libellé par la bande de fond située juste en dessous (même texture)
+const SRC = 'file:///home/user/originaux_en/cdn.metabase.com/learn/images/data-landscape/data-stack-layers.jpg';
+const patch = (x, w) => `<svg x="${x}" y="1004" width="${w}" height="52" viewBox="${x} 1062 ${w} 52"><image href="${SRC}" width="2400" height="1260"/></svg>`;
+window.CFG = { img: 'cdn.metabase.com/learn/images/data-landscape/data-stack-layers.jpg', W: 2400, H: 1260, masques: [],
+  svg: patch(688, 212) + patch(1124, 156) + patch(1935, 170),
+  textes: [[793, 1041.5, 'Traitement', 40, '#F4F6FA', 700, 'middle'], [1201.5, 1041.5, 'Stockage', 40, '#F4F6FA', 700, 'middle'], [2019, 1041.5, 'Analyse', 40, '#F4F6FA', 700, 'middle']] };
+</script><script src="remplacer.js"></script></body></html>

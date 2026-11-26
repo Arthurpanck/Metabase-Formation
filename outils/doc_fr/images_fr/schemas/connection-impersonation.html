@@ -1,0 +1,15 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>connection-impersonation</title></head><body>
+<script src="mono.js"></script><script>
+const m = monoCFG('docs/latest/permissions/images/connection-impersonation.png', 2880, 1280), L = m.L;
+L(893, 318, 'INGÉNIEUR DATA', 'T', '#509EE3', 262); L(892.5, 347, 'RÔLE : DB_ADMIN', 'S', '#C6C9D2', 200);
+L(893, 710, 'ÉQUIPE RH', 'T', '#509EE3', 200); L(892.5, 739, 'RÔLE : HR_READ_WRITE', 'S', '#C6C9D2', 270);
+L(892.5, 1101, 'CHARGÉ DE RP', 'T', '#BDBEC0', 262); L(892, 1131, 'RÔLE : MARKETING_VIEWER', 'S', '#CED0D5', 312);
+// bloc « DATABASE » : cartouche pâle élargi
+m.M.push([1186, 662, 180, 136, '#fff'], [1100, 722, 350, 54, '#fff']);
+L(1644.5, 742.5, 'Usurpe les rôles de la base', 'D', '#C6C9D2', 312); L(1644, 771, 'une fois connecté', 'D', '#C6C9D2', 170);
+const svg = '<rect x="1112" y="662" width="325" height="134" fill="#FAFBFE"/>'
+  + '<text x="1275.7" y="710" font-family="RobotoMonoL" font-size="28" font-weight="700" fill="#8D93A5" text-anchor="middle" letter-spacing="1.4">BASE DE DONNÉES</text>'
+  + '<text x="1274.5" y="742.5" font-family="RobotoMonoL" font-size="19" fill="#C6C9D2" text-anchor="middle">Rôles et autorisations y sont</text>'
+  + '<text x="1274.5" y="771" font-family="RobotoMonoL" font-size="19" fill="#C6C9D2" text-anchor="middle">stockés et appliqués</text>';
+window.CFG = m.cfg(svg);
+</script><script src="remplacer.js"></script></body></html>

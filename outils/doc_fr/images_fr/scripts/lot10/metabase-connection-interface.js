@@ -1,0 +1,21 @@
+const { mb, ouvrirSur } = require('./u.js');
+const LOC = 'cdn.metabase.com/learn/images/mongodb/metabase-connection-interface.png';
+const SP = '/tmp/claude-0/-home-user/d4963da3-2d01-5706-8420-6b0e39418593/scratchpad/';
+(async () => {
+  const { page, fermer } = await ouvrirSur(`/admin/databases/create`, { largeur: 1200, hauteur: 1000, ms: 2500 });
+  await page.locator('input[value="PostgreSQL"]').or(page.getByLabel('Type de base de données')).first().click(); await page.waitForTimeout(800);
+  await page.keyboard.type('Mongo'); await page.waitForTimeout(800);
+  await page.getByText('MongoDB', { exact: true }).last().click(); await page.waitForTimeout(1500);
+  await page.getByText('Utiliser une chaîne de connexion').click(); await page.waitForTimeout(800);
+  await page.getByLabel('Nom d’affichage').fill('Mon MongoDB');
+  const champs = await page.evaluate(() => [...document.querySelectorAll('main input, main textarea')].map(e => e.name + '|' + e.placeholder + '|' + e.type));
+  console.log(champs.join('\n'));
+  const cs = page.locator('main textarea, main input[name*="conn-uri"], main input[name*="uri"]').first();
+  await cs.fill('mongodb+srv://metabot:metapass@my-test-cluster.a5ej7.mongodb.net/sample_mflix'); await page.waitForTimeout(500);
+  await page.mouse.move(1150, 900);
+  const t = await page.getByText('Type de base de données').boundingBox();
+  const c = await cs.boundingBox();
+  await mb.capturer(page, { x: t.x - 25, y: t.y - 20, width: c.width + 50, height: c.y + c.height + 30 - (t.y - 20) }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

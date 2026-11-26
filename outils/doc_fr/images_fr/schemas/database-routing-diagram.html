@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>database-routing-diagram</title></head><body>
+<script src="mono.js"></script><script>
+const m = monoCFG('docs/latest/permissions/images/database-routing-diagram.png', 2880, 1280), L = m.L;
+L(894, 710, 'CLIENT A', 'T', '#509EE3', 206); L(894.5, 1102, 'CLIENT B', 'T', '#8D93A5', 206);
+L(1986, 318, 'BASE DE DONNÉES', 'T2', '#8D93A5', 166); L(1986.5, 345, 'PRINCIPALE', 'S', '#C6C9D2', 110);
+L(1986, 710, 'BASE DE DONNÉES', 'T2', '#509EE3', 166); L(1986.5, 737, 'CLIENT A', 'S', '#C6C9D2', 150);
+L(1986, 1090, 'BASE DE DONNÉES', 'T2', '#8D93A5', 166); L(1986.5, 1117, 'CLIENT B', 'S', '#C6C9D2', 150);
+// « QUERY » sur son cartouche
+m.M.push([1146, 614, 146, 54, '#fff']);
+window.CFG = m.cfg('<rect x="1126" y="616" width="186" height="49" fill="#FAFBFE"/><text x="1220.2" y="651" font-family="RobotoMonoL" font-size="28" font-weight="700" fill="#9A9DAA" text-anchor="middle" letter-spacing="2.4">REQUÊTE</text>');
+</script><script src="remplacer.js"></script></body></html>

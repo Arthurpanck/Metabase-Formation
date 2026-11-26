@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>locked-parameters</title></head><body>
+<script src="mono.js"></script><script>
+const m = monoCFG('docs/latest/embedding/images/locked-parameters.png', 2880, 1280), L = m.L;
+L(893, 317.5, 'CLIENT A', 'T', '#509EE3', 206); L(893, 709.5, 'CLIENT B', 'T', '#8D93A5', 206); L(893, 1101.5, 'CLIENT C', 'T', '#8D93A5', 206);
+[[317.5, '#509EE3', 'A'], [709.5, '#8D93A5', 'B'], [1101.5, '#8D93A5', 'C']].forEach(([y, c, k]) => {
+  L(1985, y, 'TABLEAU DE BORD', 'T2', c, 186); L(1984, y + 28, 'VUE POUR LE CLIENT ' + k, 'S', '#C6C9D2', 280); });
+window.CFG = m.cfg();
+</script><script src="remplacer.js"></script></body></html>

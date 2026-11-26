@@ -1,0 +1,26 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>full-app-embedding-sso</title>
+<style>.bx{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font:400 23.5px/27.5px LatoL;color:#646464}
+.bx h{display:block;font:700 22.5px/30px LatoL;letter-spacing:2px;color:#000;margin-bottom:8px}.bx p{margin:0}.bx p+p{margin-top:28px}</style></head><body>
+<script>
+const box = (x0, y0, x1, y1, html) => `<foreignObject x="${x0 + 18}" y="${y0 + 8}" width="${x1 - x0 - 36}" height="${y1 - y0 - 16}"><div xmlns="http://www.w3.org/1999/xhtml" class="bx">${html}</div></foreignObject>`;
+const B = {
+  v: [274, 366, 767, 563], l: [274, 668, 767, 865], c: [973, 668, 1467, 865], q: [977, 1172, 1470, 1369], r: [973, 1664, 1467, 1861],
+  s: [274, 1664, 767, 1861], rs: [2013, 1172, 2506, 1371], sso: [2716, 1172, 3209, 1531], rm: [2013, 1566, 2506, 1763] };
+const T = {
+  v: '<h>ARRIVÉE DU VISITEUR</h><p>Votre frontend reçoit une demande<br/>d’affichage de tout le contenu, y compris<br/>un composant Metabase (comme<br/>un composant React).</p>',
+  l: '<h>CHARGEMENT DE L’INTÉGRATION</h><p>Votre composant frontend charge<br/>le frontend de Metabase à l’aide<br/>de votre URL d’intégration.</p>',
+  c: '<h>VÉRIFICATION DE LA SESSION</h><p>Pour afficher les données à l’URL<br/>d’intégration, votre backend Metabase<br/>vérifie qu’il existe une session valide<br/>(un visiteur connecté).</p>',
+  q: '<h>REQUÊTE</h><p>Votre frontend Metabase envoie<br/>la demande de données au backend<br/>Metabase, avec les informations<br/>de session.</p>',
+  r: '<h>RÉPONSE</h><p>Votre backend Metabase renvoie<br/>les données en fonction des attributs<br/>utilisateur encodés dans<br/>les informations de session.</p>',
+  s: '<h>SUCCÈS !</h><p>Votre composant frontend affiche<br/>la page Metabase intégrée avec<br/>les bonnes données pour<br/>le visiteur connecté.</p>',
+  rs: '<h>REDIRECTION VERS LE SSO</h><p>Votre frontend Metabase redirige<br/>le visiteur vers votre page<br/>de connexion SSO.</p>',
+  sso: '<h>SSO</h><p>Votre flux SSO authentifie le visiteur<br/>et génère une session en fonction<br/>de son identité.</p><p>Les informations de session doivent<br/>encoder des attributs utilisateur comme<br/>l’appartenance aux groupes et les<br/>permissions de sécurité au niveau<br/>des lignes et des colonnes.</p>',
+  rm: '<h>REDIRECTION VERS METABASE</h><p>Votre flux SSO redirige le visiteur<br/>vers votre frontend Metabase<br/>avec les informations de session.</p>' };
+let svg = ''; for (const k in B) svg += box(...B[k], T[k]);
+window.CFG = { img: 'docs/latest/embedding/images/full-app-embedding-sso.png', W: 3488, H: 2126,
+  masques: Object.values(B).map(([a, b, c, d]) => [a + 26, b + 20, c - a - 52, d - b - 36, '#fff'])
+    .concat([[300, 205, 440, 32, '#F7FBFE'], [2700, 205, 520, 32, '#F7FBFE'], [1650, 1018, 186, 34, '#fff']]),
+  textes: [[520.5, 230.5, 'APPLICATION D’INTÉGRATION', 22, '#C3C7CA', 700, 'middle', 2.4], [2962.5, 230.5, 'AUTHENTIFICATION ET AUTORISATION', 22, '#C3C7CA', 700, 'middle', 2.4],
+    [1741.5, 1045.5, 'Session valide ?', 27, '#509EE3', 700, 'middle']],
+  svg };
+</script><script src="remplacer.js"></script></body></html>

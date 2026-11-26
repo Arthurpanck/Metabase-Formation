@@ -1,0 +1,14 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>signed-embedding-jwt</title>
+<style>.bx{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font:400 24px/28px LatoL;color:#666}
+.bx h{display:block;font:700 22.5px/30px LatoL;letter-spacing:2px;color:#000;margin-bottom:9px}.bx p{margin:0}.bx p+p{margin-top:28px}</style></head><body>
+<script>
+const box = (x0, y0, x1, y1, html) => `<foreignObject x="${x0 + 20}" y="${y0 + 10}" width="${x1 - x0 - 40}" height="${y1 - y0 - 20}"><div xmlns="http://www.w3.org/1999/xhtml" class="bx">${html}</div></foreignObject>`;
+const B = [[272, 364, 767, 563], [270, 752, 765, 1031], [972, 1034, 1467, 1233], [270, 1434, 765, 1633]];
+window.CFG = { img: 'docs/latest/embedding/images/signed-embedding-jwt.png', W: 1742, H: 1916,
+  masques: B.map(([a, b, c, d]) => [a + 28, b + 28, c - a - 56, d - b - 56, '#fff']).concat([[300, 205, 440, 32, '#F7FBFE']]),
+  textes: [[520.5, 229.5, 'APPLICATION D’INTÉGRATION', 22, '#C6C9CB', 700, 'middle', 2.4]],
+  svg: box(...B[0], '<h>ARRIVÉE DU VISITEUR</h><p>Votre frontend reçoit une demande<br/>d’affichage d’une URL d’intégration<br/>Metabase.</p>')
+     + box(...B[1], '<h>REQUÊTE SIGNÉE</h><p>Votre backend génère une URL<br/>d’intégration Metabase avec un JWT signé.</p><p>Le JWT signé doit encoder les<br/>paramètres de requête que vous<br/>utilisez pour filtrer vos données.</p>')
+     + box(...B[2], '<h>RÉPONSE</h><p>Votre backend Metabase renvoie les<br/>données en fonction des paramètres<br/>de requête encodés dans le JWT signé.</p>')
+     + box(...B[3], '<h>SUCCÈS !</h><p>Votre frontend affiche l’URL<br/>d’intégration Metabase avec les<br/>bonnes données.</p>') };
+</script><script src="remplacer.js"></script></body></html>

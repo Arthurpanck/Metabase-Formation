@@ -7,7 +7,8 @@ const LOC = 'docs/latest/data-modeling/semantic-layer/images/metric-definition.p
   const run = page.locator('button:has([aria-label="play icon"])').last();
   try { await run.click({ timeout: 4000 }); } catch { await page.keyboard.press('Control+Enter'); }
   await mb.attendre(page, 3000);
-  const h = await page.locator('[class*="Resizable"], [data-testid*="resize"], .react-resizable-handle').evaluateAll(es => es.map(e => { const r = e.getBoundingClientRect(); return [e.className, r.x, r.y, r.width, r.height]; }));
+  const h = await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => /resize/.test(getComputedStyle(e).cursor)).map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }));
+  if (h.length) { const [x, y, w, hh] = h[h.length - 1]; await page.mouse.move(x + w / 2, y + hh / 2); await page.mouse.down(); await page.mouse.move(x + w / 2, y - 170, { steps: 10 }); await page.mouse.up(); await mb.attendre(page, 1500); }
   console.log(JSON.stringify(h).slice(0, 600));
   await page.mouse.move(1510, 950);
   const t = await page.getByText('Chiffre d’affaires', { exact: true }).last().boundingBox();

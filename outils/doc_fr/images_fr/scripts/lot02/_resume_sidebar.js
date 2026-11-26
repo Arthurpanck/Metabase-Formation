@@ -4,11 +4,13 @@ const P = 'docs/latest/questions/images/';
 const CAS = {
   'summarize-timeseries': { name: 'Commandes par mois', display: 'line', q: { 'source-table': 2, aggregation: [['count']], breakout: [['field', 13, { 'temporal-unit': 'month' }]] } },
   'summarize-timeseries-breakout': { name: 'Commandes par mois et par catégorie', display: 'line', q: { 'source-table': 2, aggregation: [['count']], breakout: [['field', 13, { 'temporal-unit': 'month' }], ['field', 18, { 'source-field': 14 }]] } },
+  'combo-chart-data-1': { name: 'Avis et note moyenne par trimestre', display: 'table', q: { 'source-table': 4, aggregation: [['count'], ['avg', ['field', 19, null]]], breakout: [['field', 55, { 'temporal-unit': 'quarter' }]] } },
+  'combo-chart-data-2': { name: 'Note moyenne par mois et par catégorie', display: 'table', q: { 'source-table': 4, aggregation: [['avg', ['field', 19, null]]], breakout: [['field', 55, { 'temporal-unit': 'month' }], ['field', 18, { 'source-field': 65 }]] }, vs: { 'table.pivot': false } },
   'histogram-bins': { name: 'Commandes par prix du produit', display: 'bar', q: { 'source-table': 2, aggregation: [['count']], breakout: [['field', 44, { 'source-field': 14, binning: { strategy: 'default' } }]] } },
 };
 (async () => {
   const k = process.argv[2], c = CAS[k], LOC = P + k + '.png';
-  const card = await carte(c.name, c.display, c.q);
+  const card = await carte(c.name, c.display, c.q, c.vs || {});
   const L = 1300; const { page, fermer } = await mb.ouvrir({ largeur: L, hauteur: 860 });
   await page.goto(mb.url(`/question/${card.id}`));
   await mb.attendre(page, 1500);

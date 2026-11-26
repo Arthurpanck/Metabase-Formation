@@ -25,7 +25,7 @@ const M = {
   if (mode === 'sansvar') { await page.getByRole('button', { name: 'Visualisation' }).first().click(); await page.waitForTimeout(1000); }
   await page.mouse.move(2, m.h - 5); await page.waitForTimeout(300);
   if (x) { await page.screenshot({ path: '/tmp/images_fr/explore.png' }); return fermer(); }
-  const y = mode === 'sansvar' ? 52 : (await page.getByText('Sample Database', { exact: true }).first().boundingBox()).y - 18;
+  const y = mode === 'sansvar' ? 120 : (await page.getByText('Sample Database', { exact: true }).first().boundingBox()).y - 18;
   await mb.capturer(page, { x: 0, y, width: m.l, height: m.h - y }, D + m.loc);
   console.log(mb.comparer(D + m.loc)); await fermer();
 })().catch(e => { console.error(e); process.exit(1); });

@@ -81,3 +81,5 @@ async function barreVariables(page) {
   await page.locator('[data-testid="native-query-editor-action-buttons"] .Icon-variable').first().click(); await page.waitForTimeout(1000);
 }
 module.exports.barreVariables = barreVariables;
+function tagExtrait(nom, id) { return { [`snippet: ${nom}`]: { id: require('crypto').randomUUID(), name: `snippet: ${nom}`, 'display-name': `Snippet: ${nom}`, type: 'snippet', 'snippet-name': nom, 'snippet-id': id } }; }
+module.exports.tagExtrait = tagExtrait;

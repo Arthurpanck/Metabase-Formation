@@ -63,3 +63,11 @@ const COUNTIF_Q = { 'source-table': 3, aggregation: [
   ['aggregation-options', ['count-where', ['=', ['get-year', ['field', 63, null]], 2028]], { name: 'Nombre cette année', 'display-name': 'Nombre cette année' }],
   ['aggregation-options', ['count-where', ['=', ['get-year', ['field', 63, null]], 2027]], { name: 'Nombre l’an dernier', 'display-name': 'Nombre l’an dernier' }]] };
 module.exports.COUNTIF_Q = COUNTIF_Q;
+// ouvre une carte enregistrée en tableau et renvoie {page, fermer, haut} (haut = boîte de l'en-tête du tableau)
+async function tableau(id, { largeur = 1100, hauteur = 600 } = {}) {
+  const o = await mb.ouvrir({ largeur, hauteur });
+  await o.page.goto(mb.url(`/question/${id}`)); await mb.attendre(o.page, 1500);
+  o.haut = await o.page.getByTestId('table-header').boundingBox();
+  return o;
+}
+module.exports.tableau = tableau;
