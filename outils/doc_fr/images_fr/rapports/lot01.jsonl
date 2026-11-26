@@ -1,38 +1,39 @@
-{"loc":"docs/latest/questions/images/map-tiles.png","statut":"impossible","note":"carte à épingles : le navigateur n'a pas accès aux tuiles en ligne (OSM/satellite), capture vide","t":"2026-11-26T12:26:32.166Z"}
-{"loc":"docs/latest/questions/images/pivoted-results.png","statut":"tiers","note":"tableur (export croisé ouvert dans un tableur)","t":"2026-11-26T12:26:32.911Z"}
-{"loc":"docs/latest/questions/images/unpivoted-results.png","statut":"tiers","note":"tableur (export non croisé ouvert dans un tableur)","t":"2026-11-26T12:26:33.496Z"}
-{"loc":"docs/latest/questions/images/check-dependencies.png","statut":"pro","note":"vérification des modifications cassantes : Pro/Enterprise (fonction dependencies absente)","t":"2026-11-26T12:26:33.951Z"}
-{"loc":"docs/latest/questions/images/group-by-week-of-year.png","statut":"schema","note":"schéma calendrier : traduire Wed/Thu…, December/January, OLD YEAR/NEW YEAR, WEEK 52/WEEK 1, START OF THE WEEK","t":"2026-11-26T12:26:35.008Z"}
-{"loc":"docs/latest/questions/images/library-data-picker.png","statut":"pro","note":"bibliothèque (Library) de Data Studio : fonction payante absente en open source","t":"2026-11-26T12:26:35.543Z"}
-{"loc":"docs/latest/questions/images/editor.png","statut":"remplacee","note":"éditeur du constructeur de requêtes (filtre note > 4, nombre par mois)","t":"2026-11-26T12:27:37.865Z"}
-{"loc":"docs/latest/questions/images/filter.png","statut":"remplacee","note":"étape filter du notebook","t":"2026-11-26T12:29:41.408Z"}
-{"loc":"docs/latest/questions/images/join.png","statut":"remplacee","note":"étape join du notebook","t":"2026-11-26T12:29:41.895Z"}
-{"loc":"docs/latest/questions/images/summarize.png","statut":"remplacee","note":"étape summarize du notebook","t":"2026-11-26T12:29:42.250Z"}
-{"loc":"docs/latest/questions/images/notebook-editor.png","statut":"remplacee","note":"","t":"2026-11-26T12:30:56.978Z"}
-{"loc":"docs/latest/questions/images/sort-step.png","statut":"remplacee","note":"","t":"2026-11-26T12:30:57.366Z"}
-{"loc":"docs/latest/questions/images/raw-table.png","statut":"remplacee","note":"","t":"2026-11-26T12:30:57.756Z"}
-{"loc":"docs/latest/questions/images/preview-table.png","statut":"remplacee","note":"","t":"2026-11-26T12:30:58.114Z"}
-{"loc":"docs/latest/questions/images/data-picker.png","statut":"remplacee","note":"","t":"2026-11-26T12:32:46.776Z"}
-{"loc":"docs/latest/questions/images/view-the-sql.png","statut":"remplacee","note":"panneau SQL ouvert depuis l'éditeur (bouton >_)","t":"2026-11-26T12:32:47.832Z"}
-{"loc":"docs/latest/questions/images/custom-column.png","statut":"remplacee","note":"","t":"2026-11-26T12:33:19.858Z"}
-{"loc":"docs/latest/questions/images/auto-format.png","statut":"remplacee","note":"l'infobulle « Auto-format » n'est pas traduite dans Metabase FR v65 (écran réel)","t":"2026-11-26T12:35:15.387Z"}
-{"loc":"docs/latest/questions/images/custom-expression-editor.png","statut":"remplacee","note":"","t":"2026-11-26T12:36:11.763Z"}
-{"loc":"docs/latest/questions/images/function-browser.png","statut":"remplacee","note":"liste actuelle du navigateur (commence par Conversions)","t":"2026-11-26T12:36:56.896Z"}
-{"loc":"docs/latest/questions/images/sum-of-totals-for-previous-period.png","statut":"remplacee","note":"éditeur d'expression actuel (code + nom), noms FR des agrégations","t":"2026-11-26T12:38:10.211Z"}
-{"loc":"docs/latest/questions/images/rolling-average.png","statut":"remplacee","note":"éditeur d'expression actuel (code + nom), noms FR des agrégations","t":"2026-11-26T12:38:10.754Z"}
-{"loc":"docs/latest/questions/images/diff-and-percentage.png","statut":"remplacee","note":"noms FR (Période précédente, Différence…) ; aperçu de l'étape colonne personnalisée","t":"2026-11-26T12:39:03.235Z"}
-{"loc":"docs/latest/questions/images/year-over-year-sum-totals.png","statut":"remplacee","note":"","t":"2026-11-26T12:39:23.273Z"}
-{"loc":"docs/latest/questions/images/cumulative-multiple-datetimes.png","statut":"impossible","note":"la base d'exemple n'a pas de colonne « Viewed At » (deux dates-heures sur une même table) ; l'écran ne correspondrait pas au texte","t":"2026-11-26T12:40:33.534Z"}
-{"loc":"docs/latest/questions/images/cumulative-no-datetime.png","statut":"remplacee","note":"cadres/flèches reproduits ; agrégation nommée « Nombre cumulé » (libellé par défaut FR corrompu « Nombre cumule9 ») ; filtre caché sur 3 sources","t":"2026-11-26T12:43:45.484Z"}
-{"loc":"docs/latest/questions/images/cumulative-date-category.png","statut":"remplacee","note":"cadres/flèches reproduits (injection DOM) ; filtre caché (2 sources, T3 2026)","t":"2026-11-26T12:45:26.608Z"}
-{"loc":"docs/latest/questions/images/cumulative-no-datetime-order.png","statut":"remplacee","note":"cadres reproduits ; filtre caché sur 3 sources (pas de « Direct » dans les données)","t":"2026-11-26T12:45:27.204Z"}
-{"loc":"docs/latest/questions/images/get-alerts-about-this.png","statut":"remplacee","note":"menu … actuel (sans Vérifier : Pro)","t":"2026-11-26T12:47:34.573Z"}
-{"loc":"docs/latest/questions/images/exporting-the-results-of-a-question.png","statut":"remplacee","note":"fenêtre Télécharger les données actuelle (case « Conserver les données formatées »)","t":"2026-11-26T12:48:15.918Z"}
-{"loc":"docs/latest/questions/images/export-dashboard-as-pdf.png","statut":"remplacee","note":"menu Partager actuel (Copier le lien / Intégrer / Exporter l'onglet en PDF), échelle 1,5","t":"2026-11-26T12:50:29.092Z"}
-{"loc":"docs/latest/questions/images/download-card-results.png","statut":"remplacee","note":"panneau Télécharger les données actuel ; filtres renommés État/Ville","t":"2026-11-26T12:51:27.585Z"}
-{"loc":"docs/latest/questions/images/pivot-table-in-metabase.png","statut":"remplacee","note":"barre latérale des types de graphique actuelle","t":"2026-11-26T12:52:16.028Z"}
-{"loc":"docs/latest/questions/images/info-sidesheet.png","statut":"remplacee","note":"panneau Infos actuel (onglets Aperçu/Historique/Relations/Insights) ; question dans Nos analyses puis archivée","t":"2026-11-26T12:53:26.989Z"}
-{"loc":"docs/latest/questions/images/native-editor.png","statut":"remplacee","note":"SQL réel de la base de l'instance (fonctions SQLite DATE)","t":"2026-11-26T12:55:37.002Z"}
-{"loc":"docs/latest/questions/images/question.png","statut":"remplacee","note":"","t":"2026-11-26T12:55:37.640Z"}
-{"loc":"docs/latest/questions/images/SQLInterface.png","statut":"remplacee","note":"","t":"2026-11-26T12:56:38.059Z"}
-{"loc":"docs/latest/questions/images/SQL-filter-widget.png","statut":"remplacee","note":"étiquette du filtre en français (Catégorie)","t":"2026-11-26T12:57:03.183Z"}
+{"loc": "docs/latest/questions/images/map-tiles.png", "statut": "impossible", "note": "comparaison tuiles par défaut / satellite : seules les tuiles OpenStreetMap sont servies, pas de serveur de tuiles satellite ; une moitié seule fausserait l'image", "t": "2026-11-26T12:26:32.166Z"}
+{"loc": "docs/latest/questions/images/pivoted-results.png", "statut": "tiers", "note": "tableur (export croisé ouvert dans un tableur)", "t": "2026-11-26T12:26:32.911Z"}
+{"loc": "docs/latest/questions/images/unpivoted-results.png", "statut": "tiers", "note": "tableur (export non croisé ouvert dans un tableur)", "t": "2026-11-26T12:26:33.496Z"}
+{"loc": "docs/latest/questions/images/check-dependencies.png", "statut": "pro", "note": "vérification des modifications cassantes : Pro/Enterprise (fonction dependencies absente)", "t": "2026-11-26T12:26:33.951Z"}
+{"loc": "docs/latest/questions/images/group-by-week-of-year.png", "statut": "schema", "note": "schéma calendrier : traduire Wed/Thu…, December/January, OLD YEAR/NEW YEAR, WEEK 52/WEEK 1, START OF THE WEEK", "t": "2026-11-26T12:26:35.008Z"}
+{"loc": "docs/latest/questions/images/library-data-picker.png", "statut": "pro", "note": "bibliothèque (Library) de Data Studio : fonction payante absente en open source", "t": "2026-11-26T12:26:35.543Z"}
+{"loc": "docs/latest/questions/images/editor.png", "statut": "remplacee", "note": "éditeur du constructeur de requêtes (filtre note > 4, nombre par mois)", "t": "2026-11-26T12:27:37.865Z"}
+{"loc": "docs/latest/questions/images/filter.png", "statut": "remplacee", "note": "étape filter du notebook", "t": "2026-11-26T12:29:41.408Z"}
+{"loc": "docs/latest/questions/images/join.png", "statut": "remplacee", "note": "étape join du notebook", "t": "2026-11-26T12:29:41.895Z"}
+{"loc": "docs/latest/questions/images/summarize.png", "statut": "remplacee", "note": "étape summarize du notebook", "t": "2026-11-26T12:29:42.250Z"}
+{"loc": "docs/latest/questions/images/notebook-editor.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:30:56.978Z"}
+{"loc": "docs/latest/questions/images/sort-step.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:30:57.366Z"}
+{"loc": "docs/latest/questions/images/raw-table.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:30:57.756Z"}
+{"loc": "docs/latest/questions/images/preview-table.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:30:58.114Z"}
+{"loc": "docs/latest/questions/images/data-picker.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:32:46.776Z"}
+{"loc": "docs/latest/questions/images/view-the-sql.png", "statut": "remplacee", "note": "panneau SQL ouvert depuis l'éditeur (bouton >_)", "t": "2026-11-26T12:32:47.832Z"}
+{"loc": "docs/latest/questions/images/custom-column.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:33:19.858Z"}
+{"loc": "docs/latest/questions/images/auto-format.png", "statut": "remplacee", "note": "l'infobulle « Auto-format » n'est pas traduite dans Metabase FR v65 (écran réel)", "t": "2026-11-26T12:35:15.387Z"}
+{"loc": "docs/latest/questions/images/custom-expression-editor.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:36:11.763Z"}
+{"loc": "docs/latest/questions/images/function-browser.png", "statut": "remplacee", "note": "liste actuelle du navigateur (commence par Conversions)", "t": "2026-11-26T12:36:56.896Z"}
+{"loc": "docs/latest/questions/images/sum-of-totals-for-previous-period.png", "statut": "remplacee", "note": "éditeur d'expression actuel (code + nom), noms FR des agrégations", "t": "2026-11-26T12:38:10.211Z"}
+{"loc": "docs/latest/questions/images/rolling-average.png", "statut": "remplacee", "note": "éditeur d'expression actuel (code + nom), noms FR des agrégations", "t": "2026-11-26T12:38:10.754Z"}
+{"loc": "docs/latest/questions/images/diff-and-percentage.png", "statut": "remplacee", "note": "noms FR (Période précédente, Différence…) ; aperçu de l'étape colonne personnalisée", "t": "2026-11-26T12:39:03.235Z"}
+{"loc": "docs/latest/questions/images/year-over-year-sum-totals.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:39:23.273Z"}
+{"loc": "docs/latest/questions/images/cumulative-multiple-datetimes.png", "statut": "impossible", "note": "la base d'exemple n'a pas de colonne « Viewed At » (deux dates-heures sur une même table) ; l'écran ne correspondrait pas au texte", "t": "2026-11-26T12:40:33.534Z"}
+{"loc": "docs/latest/questions/images/cumulative-no-datetime.png", "statut": "remplacee", "note": "cadres/flèches reproduits ; agrégation nommée « Nombre cumulé » (libellé par défaut FR corrompu « Nombre cumule9 ») ; filtre caché sur 3 sources", "t": "2026-11-26T12:43:45.484Z"}
+{"loc": "docs/latest/questions/images/cumulative-date-category.png", "statut": "remplacee", "note": "cadres/flèches reproduits (injection DOM) ; filtre caché (2 sources, T3 2026)", "t": "2026-11-26T12:45:26.608Z"}
+{"loc": "docs/latest/questions/images/cumulative-no-datetime-order.png", "statut": "remplacee", "note": "cadres reproduits ; filtre caché sur 3 sources (pas de « Direct » dans les données)", "t": "2026-11-26T12:45:27.204Z"}
+{"loc": "docs/latest/questions/images/get-alerts-about-this.png", "statut": "remplacee", "note": "menu … actuel (sans Vérifier : Pro)", "t": "2026-11-26T12:47:34.573Z"}
+{"loc": "docs/latest/questions/images/exporting-the-results-of-a-question.png", "statut": "remplacee", "note": "fenêtre Télécharger les données actuelle (case « Conserver les données formatées »)", "t": "2026-11-26T12:48:15.918Z"}
+{"loc": "docs/latest/questions/images/export-dashboard-as-pdf.png", "statut": "remplacee", "note": "menu Partager actuel (Copier le lien / Intégrer / Exporter l'onglet en PDF), échelle 1,5", "t": "2026-11-26T12:50:29.092Z"}
+{"loc": "docs/latest/questions/images/download-card-results.png", "statut": "remplacee", "note": "panneau Télécharger les données actuel ; filtres renommés État/Ville", "t": "2026-11-26T12:51:27.585Z"}
+{"loc": "docs/latest/questions/images/pivot-table-in-metabase.png", "statut": "remplacee", "note": "barre latérale des types de graphique actuelle", "t": "2026-11-26T12:52:16.028Z"}
+{"loc": "docs/latest/questions/images/info-sidesheet.png", "statut": "remplacee", "note": "panneau Infos actuel (onglets Aperçu/Historique/Relations/Insights) ; question dans Nos analyses puis archivée", "t": "2026-11-26T12:53:26.989Z"}
+{"loc": "docs/latest/questions/images/native-editor.png", "statut": "remplacee", "note": "SQL réel de la base de l'instance (fonctions SQLite DATE)", "t": "2026-11-26T12:55:37.002Z"}
+{"loc": "docs/latest/questions/images/question.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:55:37.640Z"}
+{"loc": "docs/latest/questions/images/SQLInterface.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:56:38.059Z"}
+{"loc": "docs/latest/questions/images/SQL-filter-widget.png", "statut": "remplacee", "note": "étiquette du filtre en français (Catégorie)", "t": "2026-11-26T12:57:03.183Z"}
+{"loc": "docs/latest/questions/images/explore-results.png", "statut": "remplacee", "note": "", "t": "2026-11-26T12:57:59.243Z"}

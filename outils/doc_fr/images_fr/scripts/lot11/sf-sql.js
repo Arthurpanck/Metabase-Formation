@@ -16,6 +16,12 @@ const M = {
   await page.goto(mb.url('/question#' + enc({ dataset_query: { database: 1, type: 'native', native: { query: m.sql, 'template-tags': m.tags } }, display: m.display, visualization_settings: {} })));
   await mb.attendre(page, 1500);
   await page.locator('.cm-content').first().click(); await page.keyboard.press('Control+Enter'); await mb.attendre(page, 2000);
+  if (mode !== 'sansvar' && !(await page.getByText('Type de variable').first().isVisible())) {
+    await page.locator('[aria-label="variable icon"], [aria-label="variables icon"]').first().click({ timeout: 5000 }).catch(async () => {
+      console.log(await page.evaluate(() => [...document.querySelectorAll('[aria-label*=icon]')].map(e => e.getAttribute('aria-label')).join(' | ')));
+    });
+    await page.waitForTimeout(800);
+  }
   if (mode === 'sansvar') { await page.getByRole('button', { name: 'Visualisation' }).first().click(); await page.waitForTimeout(1000); }
   await page.mouse.move(2, m.h - 5); await page.waitForTimeout(300);
   if (x) { await page.screenshot({ path: '/tmp/images_fr/explore.png' }); return fermer(); }

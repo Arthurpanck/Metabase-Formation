@@ -4,18 +4,18 @@
 const F = '#F9FAFB', G = '#5A6072', M = [], T = [];
 // titres
 M.push([300, 200, 1560, 470, F], [2060, 200, 1700, 470, F]);
-T.push([941.5, 379.5, 'Bases de données', 170, G, 900, 'middle'], [941.5, 644.5, 'orientées lignes', 170, G, 900, 'middle']);
-T.push([2859, 379.5, 'Bases de données', 170, G, 900, 'middle'], [2859, 644.5, 'orientées colonnes', 170, G, 900, 'middle']);
+T.push([941.5, 379.5, 'Bases de données', 162, G, 900, 'middle'], [941.5, 644.5, 'orientées lignes', 162, G, 900, 'middle']);
+T.push([2859, 379.5, 'Bases de données', 162, G, 900, 'middle'], [2859, 644.5, 'orientées colonnes', 162, G, 900, 'middle']);
 // dates du tableau
 [[1382, 1078.5, '1 janv.'], [1382, 1180.5, '2 janv.'], [1382, 1282.5, '3 janv.'], [3356, 1078.5, '1 janv.'], [3356, 1180.5, '2 janv.'], [3356, 1282.5, '3 janv.']].forEach(([x, y, t]) => {
   M.push([x - 4, y - 38, 128, 48, '#fff']); T.push([x, y, t, 49, '#000', 400, 'start']); });
 // dates des carrés
 [[618.5, '#F9CB39', '1 janv.'], [1186.5, '#80B946', '2 janv.'], [1754.5, '#509EE3', '3 janv.'], [3394.5, '#D9D9D9', '1 janv.'], [3536.5, '#D9D9D9', '2 janv.'], [3678.5, '#D9D9D9', '3 janv.']].forEach(([x, c, t]) => {
-  M.push([x - 58, 1498, 116, 44, c]); T.push([x, 1532, t, 36, '#000', 400, 'middle']); });
+  M.push([x - 60, 1496, 120, 46, c]); T.push([x, 1533, t, 38, '#000', 400, 'middle']); });
 // paragraphes
 M.push([150, 1700, 1700, 360, F], [2120, 1700, 1700, 360, F]);
 const fo = (x, w, html) => `<foreignObject x="${x - w / 2}" y="1711" width="${w}" height="440"><div xmlns="http://www.w3.org/1999/xhtml" class="p">${html}</div></foreignObject>`;
 window.CFG = { img: 'cdn.metabase.com/learn/images/data-landscape/row-vs-column-databases.webp', W: 3840, H: 2160, masques: M, textes: T,
   svg: fo(974.5, 1640, 'Les données sont stockées ligne par ligne&nbsp;: c’est rapide pour les transactions (ajout, mise à jour ou suppression d’enregistrements).')
-     + fo(2965, 1640, 'Les données sont stockées colonne par colonne&nbsp;: c’est efficace pour les calculs et agrégations (totaux, moyennes).') };
+     + fo(2965, 1600, 'Les données sont stockées colonne par colonne&nbsp;: c’est efficace pour les calculs et les agrégations (totaux, moyennes).') };
 </script><script src="remplacer.js"></script></body></html>

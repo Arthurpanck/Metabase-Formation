@@ -77,3 +77,7 @@ async function sql(query, tags = {}, opts = {}, display = 'table', parameters) {
 }
 function tag(name, o = {}) { return { id: require('crypto').randomUUID(), name, 'display-name': name, type: 'text', ...o }; }
 module.exports.sql = sql; module.exports.tag = tag;
+async function barreVariables(page) {
+  await page.locator('[data-testid="native-query-editor-action-buttons"] .Icon-variable').first().click(); await page.waitForTimeout(1000);
+}
+module.exports.barreVariables = barreVariables;

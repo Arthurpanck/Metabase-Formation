@@ -7,8 +7,8 @@ const EDIT = 'markdown' === 'markdown';
   const c = await carte('Commandes par mois', { 'source-table': 2, aggregation: [['count']], breakout: [['field', 13, { 'temporal-unit': 'month' }]] }, 'line');
   const d = await tableau('Tableau de bord élégant', [
     { row: 0, col: 0, x: 24, y: 1, vs: titre('Je suis un titre', { 'dashcard.background': false }) },
-    { card_id: c.id, row: 1, col: 0, x: 15, y: 9 },
-    { row: 1, col: 15, x: 9, y: 9, vs: texte(md) }], [], { width: 'full' });
+    { card_id: c.id, row: 1, col: 0, x: 15, y: 10 },
+    { row: 1, col: 15, x: 9, y: 10, vs: texte(md) }], [], { width: 'full' });
   const { page, fermer } = await mb.ouvrir({ largeur: 1130, hauteur: 900 });
   await page.goto(mb.url(`/dashboard/${d.id}`));
   await mb.attendre(page, 1500);

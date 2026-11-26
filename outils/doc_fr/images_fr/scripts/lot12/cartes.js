@@ -13,7 +13,7 @@ const LOC = 'cdn.metabase.com/learn/images/guide-to-charts/' + (grille ? 'grid-m
   await reglages(page, c.id); await mb.attendre(page, 3000);
   const sb = await page.getByTestId('sidebar-left').boundingBox();
   const v = await page.getByTestId('visualization-root').boundingBox();
-  await mb.capturer(page, { x: sb.x, y: sb.y, width: v.x + v.width - sb.x, height: v.y + v.height - sb.y - 4 }, LOC);
+  await mb.capturer(page, { x: sb.x, y: sb.y, width: v.x + v.width - sb.x, height: v.y + v.height - sb.y - 40 }, LOC);
   console.log(mb.comparer(LOC));
   await fermer();
 })().catch(e => { console.error(e); process.exit(1); });
