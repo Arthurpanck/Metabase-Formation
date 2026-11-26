@@ -1,0 +1,54 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>which-map-to-use</title></head><body>
+<script>
+// Aide-mémoire « Quel type de carte choisir ? » (3456 × 3362) : dessin d'origine, libellés repérés et réécrits (infographie_a.js).
+// z(x, y0, y1, w, texte, opts) : zone = boîte de l'encre anglaise mesurée (lignes.py), avec une marge de 4 px.
+const L = [], z = (x, y0, y1, w, t, o = {}) => L.push([x - 4, y0 - 4, x + w + 4, y1 + 4, t, o]);
+const B = t => `<tspan font-weight="700">${t}</tspan>`;
+z(1230, 82, 169, 994, 'Quel type de carte choisir ?', { a: 'middle', p: 900, max: 1500 });
+['Type', 'Vue d’ensemble', 'Vue rapprochée', 'Forme des données'].forEach((t, i) => L.push([48 + 850 * i + 15, 300, 48 + 850 * i + 795, 381, t, { a: 'middle', p: 700 }]));
+const TI = { p: 700, max: 740 }, TX = { max: 805 };
+L.push([125, 450, 880, 530, 'Carte à épingles', TI]);
+L.push([125, 1054, 880, 1131, 'Carte en grille', TI]);
+L.push([125, 1670, 880, 1748, 'Carte par région', TI]);
+z(70, 592, 628, 619, 'Place les coordonnées sous forme de points individuels.', TX);
+z(69, 664, 700, 635, 'Utilisez une carte à épingles quand l’emplacement', TX);
+z(68, 728, 764, 745, 'exact compte. Si vous avez trop d’épingles, zoomez', TX);
+z(67, 792, 829, 560, 'sur une zone ou envisagez une carte en grille.', TX);
+z(68, 1196, 1233, 746, 'Agrège les données dans une grille de coordonnées.', TX);
+z(71, 1268, 1305, 693, 'Utilisez une carte en grille pour montrer la répartition', TX);
+z(71, 1332, 1369, 714, 'd’ensemble. Fait ressortir la densité sans l’encombrement', TX);
+z(68, 1396, 1432, 370, 'des points individuels.', TX);
+z(68, 1811, 1849, 649, 'Agrège les données par régions connues (pays,', TX);
+z(69, 1875, 1913, 603, 'États ou quartiers, par exemple).', TX);
+z(71, 1948, 1985, 724, 'Utilisez une carte par région pour faire ressortir', TX);
+z(69, 2012, 2049, 440, 'les différences entre régions.', TX);
+// forme des données
+const CA = { a: 'middle', max: 760, x: 3007 };
+z(2659, 873, 905, 696, B('Une ligne par épingle,') + ' avec des colonnes pour la', CA);
+z(2938, 927, 960, 140, 'latitude et la longitude', CA);
+z(2658, 1405, 1438, 699, B('Données agrégées en cellules de grille.') + ' Chaque ligne', CA);
+z(2639, 1459, 1492, 735, 'est une cellule (classes de latitude/longitude et métrique).', CA);
+z(2635, 2013, 2046, 742, B('Données agrégées par région.') + ' Chaque ligne est une', CA);
+z(2805, 2067, 2100, 399, 'région, avec une métrique agrégée.', CA);
+const EN = { p: 700, a: 'middle', pad: 2 };
+z(2678, 1086, 1107, 189, 'Latitude (classes)', Object.assign({ max: 205 }, EN));
+z(2962, 1086, 1112, 209, 'Longitude (classes)', Object.assign({ max: 220 }, EN));
+z(3265, 1087, 1107, 81, 'Métrique', Object.assign({ max: 110 }, EN));
+z(2880, 1696, 1721, 81, 'Région', Object.assign({ max: 110 }, EN));
+z(3208, 1696, 1716, 80, 'Métrique', Object.assign({ max: 110 }, EN));
+z(2862, 1771, 1794, 170, 'États-Unis', { max: 250 });
+z(2861, 1928, 1954, 117, 'Allemagne', { max: 250 });
+// bas de page
+L.push([50, 2312, 1522, 2393, 'Avez-vous vraiment besoin d’une carte ?', { a: 'middle', p: 700, max: 1400 }]);
+const TB = { max: 1500 };
+z(65, 2465, 2510, 1376, 'Si la relation géographique n’est pas importante (par exemple, s’il vous importe', TB);
+z(61, 2541, 2586, 1453, 'peu qu’un État soit voisin d’un autre), un graphique à barres peut raconter', TB);
+z(61, 2618, 2662, 567, 'l’histoire plus clairement, sans distraction.', TB);
+L.push([120, 2838, 1480, 2914, 'Cartes personnalisées dans Metabase', { a: 'middle', p: 700, max: 1360 }]);
+z(70, 2978, 3022, 1461, 'Metabase prend en charge les cartes personnalisées : visualisez vos données', TB);
+z(67, 3054, 3098, 1379, 'avec vos propres formes géographiques, en important un fichier GeoJSON.', TB);
+z(66, 3166, 3210, 455, 'Essayez-le sur ' + B('metabase.com'), { max: 900 });
+z(1834, 3256, 3285, 401, 'Carte personnalisée par quartier', { a: 'middle', max: 700 });
+z(2833, 3255, 3286, 346, 'Carte personnalisée par arrondissement', { a: 'middle', max: 700 });
+window.CFG = { img: 'cdn.metabase.com/learn/images/cheat-sheets/which-map-to-use.webp', W: 3456, H: 3362, L };
+</script><script src="infographie_a.js"></script></body></html>

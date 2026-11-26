@@ -1,0 +1,84 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>powerbi-to-metabase-cheat-sheet</title>
+<style>b{font-weight:700} u{text-decoration-thickness:1.5px;text-underline-offset:3px}</style></head><body>
+<script>
+// Rendu : node rendre.js powerbi-to-metabase-cheat-sheet.html cdn.metabase.com/learn/images/cheat-sheets/powerbi-to-metabase-cheat-sheet.webp 4
+// Coordonnées en px CSS = original 8152×6604 ÷ 4. Texte courant : Lato 20 px #5A6072 ; en-têtes : Lato 700 24 px blanc.
+// Restent en anglais : Power BI et ses termes (Reports, Power Query, DAX, Report View, Fields pane…), Created_At.
+const G = '#5A6072', V = '#8D93A5', Bl = '#fff';
+const M = [], B = [];
+const titre = (cx, y, html, demi) => { M.push([cx - demi, y - 22, demi * 2, 30, 'auto']); B.push({ x: cx - demi, y, w: demi * 2, html, t: 24, lh: 30, p: 700, c: Bl, a: 'center', nowrap: 1 }); };
+const sous = (cx, y, html) => { M.push([cx - 140, y - 18, 280, 24, 'auto']); B.push({ x: cx - 140, y, w: 280, html, a: 'center', c: G, nowrap: 1 }); };
+const liste = (x, y0, lh, w, items) => { let y = y0; items.forEach(([n, html, max]) => { B.push({ x, y, w, html, num: n, lh, max, c: G }); y += lh * max; }); };
+
+// ---- colonne de gauche ----
+M.push([50, 128, 540, 96, 'auto']);
+B.push({ x: 50, y: 168, w: 540, html: 'Comment utiliser Metabase<br>quand on connaît Power BI ?', t: 36.5, lh: 40, max: 2, p: 700, c: Bl, a: 'center' });
+titre(320, 297, 'Comment ça s’appelle dans Metabase ?', 270);
+[[461, 'Constructeur de requêtes'], [507, 'Expression personnalisée'], [553, 'Tableau de bord'], [599, 'Intégration'], [645, 'Alerte']]
+  .forEach(([y, h]) => { M.push([328, y - 18, 272, 25, 'auto']); B.push({ x: 333, y, w: 265, html: h, p: 700, c: G, nowrap: 1 }); });
+titre(320, 717, 'En quoi le flux de travail diffère-t-il ?', 270);
+M.push([40, 800, 562, 152, '#fff'], [40, 1016, 562, 150, '#fff']);
+B.push({ x: 45, y: 823, w: 552, lh: 30, max: 5, c: G, html: 'Dans Power BI, vous travaillez avec trois vues : <b>Report View</b> pour créer des visualisations par glisser-déposer, <b>Table View</b> pour voir les données brutes sous forme de table, et <b>Model View</b> pour définir les relations entre tables. Vous transformez vos données dans Power Query avant de les visualiser.' });
+B.push({ x: 45, y: 1039, w: 552, lh: 30, max: 5, c: G, html: 'Il n’y a pas plusieurs vues comme dans Power BI. Vous exécutez une requête avec le constructeur de requêtes ou l’éditeur SQL. Son résultat est enregistré sous forme de « question ». Vous pouvez ensuite organiser ces questions en les enregistrant dans des collections ou directement dans des tableaux de bord.' });
+titre(320, 1233, 'Comment parcourir les données ?', 270);
+M.push([44, 1318, 558, 95, '#fff'], [44, 1481, 558, 137, '#fff']);
+liste(53, 1340, 32, 545, [['1.', 'Ouvrez la <b>Table view</b>.', 1], ['2.', 'Dépliez les tables dans la Field list.', 1], ['3.', 'Cliquez sur une table pour voir ses données.', 1]]);
+liste(53, 1503, 35, 545, [['1.', 'Allez dans <b>Bases de données</b> depuis la barre latérale.', 1], ['2.', 'Sélectionnez votre base de données pour voir ses tables.', 1],
+  ['3.', 'Cliquez sur le nom d’une table pour voir les données, ou sur l’icône de livre pour voir et modifier les métadonnées.', 2]]);
+
+// ---- colonne du milieu ----
+titre(1019, 144, 'Fonctionnalités de Metabase', 300);
+sous(1019, 200, 'Requêtes');
+M.push([703, 220, 662, 364, 'auto'], [703, 653, 662, 207, 'auto'], [703, 928, 662, 190, 'auto']);
+const fct = (y, nom, desc, maxd, x2) => {
+  const deux = nom.includes('<br>');
+  B.push({ x: 707, y, w: 142, html: nom, lh: 22, max: deux ? 2 : 1, p: 700, c: G, nowrap: deux ? 0 : 1 });
+  B.push({ x: x2 || 853, y: y - 1, w: 507, html: desc, lh: 27, max: maxd, c: G });
+};
+fct(242, 'Constructeur<br>de requêtes', 'Au lieu du <b>Power Query Editor</b> de Power BI, créez vos requêtes visuellement avec le constructeur de requêtes.', 2);
+fct(308, 'Questions', 'Une question est une requête enregistrée et ses résultats, affichés sous forme de tableau et de graphique.', 2);
+fct(374, 'Modèle', 'Une requête enregistrée et réutilisable, qui sert de point de départ à des analyses plus détaillées.', 2);
+fct(440, 'Métriques', 'Des calculs prédéfinis pour des mesures cohérentes et réutilisables.', 2);
+fct(506, 'Tableau<br>de bord', 'Un ensemble de questions organisées en onglets sur une seule page.', 2);
+fct(574, 'Requête<br>native', 'Éditeur de code natif, pour quand vous voulez utiliser SQL.', 1);
+sous(1019, 631, 'Organisation et partage');
+fct(675, 'Collections', 'Comme des dossiers avec autorisations, où ranger vos tableaux de bord, questions, modèles et métriques.', 2);
+fct(743, 'Intégration', 'Intégrez des tableaux de bord dans des sites externes.', 1);
+fct(783, 'Partage public', 'Créez un lien public partageable vers vos tableaux de bord.', 1);
+fct(825, 'Autorisations', 'Contrôlez qui peut voir, modifier et utiliser des données et des collections précises.', 2);
+fct(952, 'Mise en cache', 'Accélère l’affichage en stockant temporairement les résultats, pour charger plus vite les requêtes répétées.', 2, 856);
+fct(1018, 'Analyses<br>d’utilisation', 'Suivez l’activité dans Metabase pour comprendre comment les gens interagissent avec les données.', 2, 856);
+fct(1084, 'Radiographies', 'Génère automatiquement des analyses pour vous aider à repérer motifs et tendances dans vos données.', 2, 856);
+titre(1019, 1173, 'Métriques et regroupements', 300);
+M.push([680, 1262, 682, 135, '#fff'], [680, 1470, 682, 100, '#fff']);
+B.push({ x: 686, y: 1283, w: 668, lh: 35, max: 4, c: G, html: 'Dans Power BI, vous glissez des colonnes sur le canevas pour créer des calculs et regrouper des données. Les colonnes marquées d’un sigma (∑) sont des métriques, que vous déposez dans la zone <b>Values</b> pour faire des calculs. Les autres champs servent de dimensions pour regrouper les données.' });
+B.push({ x: 686, y: 1491, w: 668, lh: 35, max: 3, c: G, html: 'Au lieu de glisser-déposer, vous utilisez le <b>constructeur de requêtes</b>. Vous résumez une colonne (par exemple <i>nombre de lignes</i>) et regroupez par une autre colonne (par exemple <i>Created_At par mois</i>).' });
+
+// ---- colonne de droite ----
+titre(1718, 145, 'Comment créer des visualisations ?', 270);
+M.push([1444, 234, 557, 136, '#fff'], [1444, 442, 557, 276, '#fff']);
+liste(1452, 255, 35, 545, [['1.', 'Ouvrez la Report view.', 1], ['2.', 'Glissez-déposez des champs du Fields pane sur le canevas.', 1],
+  ['3.', 'Choisissez la visualisation dans le Visualizations pane.', 1], ['4.', 'Personnalisez l’apparence dans le Format pane.', 1]]);
+liste(1452, 463, 35, 545, [['1.', 'Créez une question : cliquez sur <b>+ Nouveau</b>, puis <b>Question</b>.', 1],
+  ['2.', 'Sélectionnez une table de votre base de données, ou partez d’une question ou d’un modèle existant.', 2],
+  ['3.', 'Avec le constructeur de requêtes, ajoutez des <b>filtres</b>, <b>résumez</b> vos données et <b>regroupez-les</b> par colonne.', 2],
+  ['4.', 'Metabase suggère une visualisation selon votre requête. Vous pouvez l’ajuster avec le bouton « Visualisation ».', 2],
+  ['5.', 'Enregistrez-la dans un tableau de bord ou une collection.', 1]]);
+titre(1718, 785, 'Visualisations de données dans Metabase', 270);
+const viz = [[898, [1473, 'Tableau'], [1594, 'Courbe'], [1715.5, 'Barres'], [1834, 'Aire'], [1955.5, 'Nombre']],
+  [1030, [1474, 'Barres<br>horizontales'], [1594, 'Tableau<br>croisé'], [1714, 'Entonnoir'], [1834.5, 'Tendance'], [1955, 'Jauge']],
+  [1161, [1473.5, 'Carte'], [1594.5, 'Progression'], [1714.5, 'Détail'], [1835, 'Combiné'], [1955, 'Cascade']],
+  [1286, [1473.5, 'Nuage<br>de points'], [1602, 'Camembert'], [1720.5, 'Sankey']]];
+viz.forEach(([y, ...L]) => L.forEach(([cx, h]) => {
+  const y2 = h.includes('<br>') ? y : (y === 1286 ? 1293 : y);
+  M.push([cx - (y === 1286 ? 66 : 58), (y === 1286 ? 1275 : y - 18), (y === 1286 ? 132 : 116), 24, 'auto']);
+  B.push({ x: cx - 62, y: y2, w: 124, html: h, t: h.includes('<br>') ? 19.5 : 22, lh: 21, max: h.includes('<br>') ? 2 : 1, c: V, a: 'center', nowrap: h.includes('<br>') ? 0 : 1 });
+}));
+// CTA
+M.push([1450, 1346, 540, 30, 'auto'], [1450, 1389, 540, 28, 'auto'], [1450, 1425, 540, 28, 'auto'], [1567, 1477, 425, 27, 'auto']);
+B.push({ x: 1450, y: 1368, w: 540, html: 'Prêt à vous lancer avec Metabase ?', t: 24, lh: 30, p: 700, c: Bl, a: 'center', nowrap: 1 });
+B.push({ x: 1450, y: 1411, w: 540, html: 'Pour démarrer vite, consultez notre <u><b>guide de démarrage</b></u>.', c: Bl, a: 'center', nowrap: 1 });
+B.push({ x: 1450, y: 1447, w: 540, html: 'Pour en savoir plus, consultez notre <u><b>documentation</b></u>.', c: Bl, a: 'center', nowrap: 1 });
+B.push({ x: 1573, y: 1497, w: 420, html: 'Bienvenue dans la communauté Metabase !', p: 700, c: Bl, nowrap: 1 });
+window.CFG = { img: 'cdn.metabase.com/learn/images/cheat-sheets/powerbi-to-metabase-cheat-sheet.webp', W: 2038, H: 1651, taille: 20, masques: M, blocs: B };
+</script><script src="blocs.js"></script></body></html>
