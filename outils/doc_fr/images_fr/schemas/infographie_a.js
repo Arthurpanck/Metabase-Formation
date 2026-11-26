@@ -36,7 +36,11 @@
         const k = (y * w + x) * 4, dd = Math.abs(d[k] - bg[0]) + Math.abs(d[k + 1] - bg[1]) + Math.abs(d[k + 2] - bg[2]);
         if (dd > seuil) { rows[y]++; if (x < ax0) ax0 = x; if (x > ax1) ax1 = x; if (y < ay0) ay0 = y; if (y > ay1) ay1 = y; enc.push([dd, d[k], d[k + 1], d[k + 2]]); }
       }
-      if (ax1 < 0) { mesures.push({ i, txt, erreur: 'pas d’encre' }); return; }
+      if (ax1 < 0) {   // ligne ajoutée (aucun texte anglais à cet endroit) : corps, couleur et ligne de base imposés
+        if (!o.t || o.b == null) { mesures.push({ i, txt, erreur: 'pas d’encre' }); return; }
+        textes += `<text data-i="${i}" data-max="${o.max || w}" x="${o.x ?? x0}" y="${o.b}" font-family="${o.f || 'LatoL'}" font-size="${o.t}" fill="${o.c || '#000'}" font-weight="${o.p || 400}" text-anchor="${o.a || 'start'}">${txt}</text>`;
+        return;
+      }
       const mx = Math.max(...rows); let base = ay1; while (base > ay0 && rows[base] <= 0.25 * mx) base--;
       enc.sort((a, b) => b[0] - a[0]); const top = enc.slice(0, Math.max(1, Math.round(enc.length * 0.3)));
       const col = [1, 2, 3].map(j => top.reduce((s, e) => s + e[j], 0) / top.length);
