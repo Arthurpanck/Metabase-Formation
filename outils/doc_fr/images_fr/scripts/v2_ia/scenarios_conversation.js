@@ -24,6 +24,34 @@ WHERE "CATEGORY" = 'Gadget'
 ORDER BY "TITLE"`;
 
 module.exports = [
+  // research-results.png
+  {
+    si: /tendances du chiffre d’affaires de juin 2022 à juin 2023/i,
+    etapes: [
+      [outil('set_research_name', { name: 'Tendances du chiffre d’affaires — juin 2022 à juin 2023' }),
+       outil('add_research_groups', { groups: [{ metric_id: 9 }, { metric_id: 19 }] })],
+      [texte('J’ai créé **Tendances du chiffre d’affaires — juin 2022 à juin 2023** avec **Revenue** et **Number of Orders**, découpées par date, État, source, fournisseur et catégorie.')],
+    ],
+  },
+  // research-plan.png / research-results.png : Recherche IA, plan créé à partir d'un prompt
+  {
+    si: /aide-moi à comprendre le chiffre d’affaires/,
+    etapes: [
+      [outil('set_research_name', { name: 'Chiffre d’affaires, commandes et notes des produits' }),
+       outil('add_research_groups', { groups: [{ metric_id: 9 }, { metric_id: 19 }, { metric_id: 48 }] }),
+       outil('select_research_timelines', { timeline_ids: [1] })],
+      [texte(
+`J’ai créé **Chiffre d’affaires, commandes et notes des produits** avec :
+
+- **Revenue**
+- **Number of Orders**
+- **Note moyenne des produits**
+
+Chaque métrique utilise des dimensions choisies automatiquement (date, catégorie et fournisseur du produit, source et État du client, total de la commande). Vous verrez ainsi si les variations du chiffre d’affaires viennent du volume de commandes, de la gamme de produits, de la géographie ou des notes.
+
+J’ai aussi ajouté la chronologie **Marketing** pour rapprocher les évolutions d’événements comme un lancement de campagne ou une refonte du site.`)],
+    ],
+  },
   // inline-sql.png : édition SQL en ligne (Ctrl+Maj+I)
   {
     si: /Liste ces produits au lieu de les compter/,

@@ -8,13 +8,13 @@ const LOC = { pin: 'cdn.metabase.com/learn/images/guide-to-charts/pin-map.png', 
     : { 'source-table': 1 };
   const vs = mode === 'grid' ? { 'map.type': 'grid' } : { 'map.type': 'pin', 'map.pin_type': 'tiles', 'map.latitude_column': 'LATITUDE', 'map.longitude_column': 'LONGITUDE' };
   const h = Buffer.from(JSON.stringify({ dataset_query: { database: 1, type: 'query', query: q }, display: 'map', visualization_settings: vs })).toString('base64');
-  const L = mode === 'exemple' ? 1216 : 1300, H = mode === 'exemple' ? 751 : 760;
+  const L = mode === 'exemple' ? 1216 : 1300, H = mode === 'exemple' ? 800 : 760;
   const { page, fermer } = await mb.ouvrir({ largeur: L, hauteur: H });
   await page.goto(mb.url('/question#' + h)); await mb.attendre(page, 3000);
   await page.getByTestId('viz-settings-button').click(); await mb.attendre(page, 3000);
   await page.waitForTimeout(3000);
   await page.screenshot({ path: '/tmp/images_fr/v2p_map_' + mode + '.png' });
-  if (mode === 'exemple') await mb.capturer(page, null, LOC);
+  if (mode === 'exemple') await mb.capturer(page, { x: 0, y: 49, width: L, height: 751 }, LOC);
   else {
     const top = await page.locator('main').boundingBox().catch(() => null);
     const sb = await page.getByText('Type de carte').first().boundingBox();

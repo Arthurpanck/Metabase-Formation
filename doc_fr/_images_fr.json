@@ -1,5 +1,10 @@
 {
  "remplacees": [
+  "cdn.metabase.com/learn/images/action-dashboard/add-action-button.png",
+  "cdn.metabase.com/learn/images/action-dashboard/basic-actions.png",
+  "cdn.metabase.com/learn/images/action-dashboard/connect-filter-to-model-card.png",
+  "cdn.metabase.com/learn/images/action-dashboard/get-id-from-filter.png",
+  "cdn.metabase.com/learn/images/action-dashboard/select-an-action.png",
   "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/add-a-dashboard-filter-text-or-category.png",
   "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/column-to-filter-on.png",
   "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/dashboard-dropdown-filter.png",
@@ -188,6 +193,7 @@
   "cdn.metabase.com/learn/images/models/search-for-indexed-model-records.png",
   "cdn.metabase.com/learn/images/mongodb/better-dashboard.png",
   "cdn.metabase.com/learn/images/mongodb/browse-databases.png",
+  "cdn.metabase.com/learn/images/mongodb/column-header.png",
   "cdn.metabase.com/learn/images/mongodb/metabase-connection-interface.png",
   "cdn.metabase.com/learn/images/mongodb/view-table.webp",
   "cdn.metabase.com/learn/images/multi-aggregation/create-second-summary.png",
@@ -203,6 +209,7 @@
   "cdn.metabase.com/learn/images/next-steps/event.webp",
   "cdn.metabase.com/learn/images/next-steps/indexed-records.webp",
   "cdn.metabase.com/learn/images/next-steps/sql-template.webp",
+  "cdn.metabase.com/learn/images/next-steps/upload-to-collection.webp",
   "cdn.metabase.com/learn/images/next-steps/x-ray.webp",
   "cdn.metabase.com/learn/images/organizing-sql/snippet-example.webp",
   "cdn.metabase.com/learn/images/row-permissions/all-users-warning.webp",
@@ -270,8 +277,11 @@
   "docs/latest/ai/images/ai-exploration.png",
   "docs/latest/ai/images/generate-sql-from-natural-language-prompt.png",
   "docs/latest/ai/images/have-metabot-fix-it.png",
+  "docs/latest/ai/images/inline-sql.png",
   "docs/latest/ai/images/metabot-conversation-sidebar.png",
   "docs/latest/ai/images/metabot-response.png",
+  "docs/latest/ai/images/research-manual-setup.png",
+  "docs/latest/ai/images/research-plan.png",
   "docs/latest/cloud/images/read-only-banner.png",
   "docs/latest/cloud/images/snapshot-uploaded.png",
   "docs/latest/configuring-metabase/images/EmailCredentials.png",
@@ -305,6 +315,7 @@
   "docs/latest/dashboards/images/filter-location.png",
   "docs/latest/dashboards/images/filters.png",
   "docs/latest/dashboards/images/foreign-key-linked-filters.png",
+  "docs/latest/dashboards/images/id-value.png",
   "docs/latest/dashboards/images/interactive-dashboard.png",
   "docs/latest/dashboards/images/kpi-grid.png",
   "docs/latest/dashboards/images/kpis-with-large-chart-below.png",
@@ -363,6 +374,13 @@
   "docs/latest/data-modeling/images/unfold-json-setting.png",
   "docs/latest/data-modeling/images/unfolded-fields.png",
   "docs/latest/data-modeling/images/unfolded-values.png",
+  "docs/latest/data-modeling/models/actions/images/appearance.png",
+  "docs/latest/data-modeling/models/actions/images/basic-actions.png",
+  "docs/latest/data-modeling/models/actions/images/custom-action.png",
+  "docs/latest/data-modeling/models/actions/images/dropdown.png",
+  "docs/latest/data-modeling/models/actions/images/example-action.png",
+  "docs/latest/data-modeling/models/actions/images/form.png",
+  "docs/latest/data-modeling/models/actions/images/public-form.png",
   "docs/latest/data-modeling/semantic-layer/images/common-metrics.png",
   "docs/latest/data-modeling/semantic-layer/images/explore-measure.png",
   "docs/latest/data-modeling/semantic-layer/images/find-measures.png",
@@ -406,6 +424,7 @@
   "docs/latest/embedding/images/static-question.png",
   "docs/latest/embedding/images/top-nav.png",
   "docs/latest/exploration-and-organization/images/DataReference.png",
+  "docs/latest/exploration-and-organization/images/append-data.png",
   "docs/latest/exploration-and-organization/images/automatic-insights.png",
   "docs/latest/exploration-and-organization/images/browse-data-x-ray.png",
   "docs/latest/exploration-and-organization/images/browse-data.png",
@@ -670,24 +689,24 @@
    "note": "GIF animé"
   },
   "cdn.metabase.com/learn/images/action-dashboard/add-action-button.png": {
-   "statut": "impossible",
-   "note": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)"
+   "statut": "remplacee",
+   "note": "barre d’édition du tableau de bord « Application de comptes », infobulle Ajouter un bouton d’action"
   },
   "cdn.metabase.com/learn/images/action-dashboard/basic-actions.png": {
-   "statut": "impossible",
-   "note": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)"
+   "statut": "remplacee",
+   "note": "page Actions pour Modèle Comptes (modèle sur accounts de la base Postgres) avec les 3 actions de base"
   },
   "cdn.metabase.com/learn/images/action-dashboard/connect-filter-to-model-card.png": {
-   "statut": "impossible",
-   "note": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)"
+   "statut": "remplacee",
+   "note": "édition du tableau de bord : filtre ID sélectionné, liste Colonne à filtrer ouverte sur la carte Modèle Comptes"
   },
   "cdn.metabase.com/learn/images/action-dashboard/get-id-from-filter.png": {
-   "statut": "impossible",
-   "note": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)"
+   "statut": "remplacee",
+   "note": "Bibliothèque d’actions, Mettre à jour : id relié au filtre ID du tableau de bord, liste ouverte"
   },
   "cdn.metabase.com/learn/images/action-dashboard/select-an-action.png": {
-   "statut": "impossible",
-   "note": "actions : la base d'exemple H2 ne prend pas en charge les actions (pas d'onglet Actions ni de bouton d'action en v65)"
+   "statut": "remplacee",
+   "note": "Bibliothèque d’actions, action Créer du Modèle Comptes sélectionnée (les modèles d’autres agents apparaissent dans la liste)"
   },
   "cdn.metabase.com/learn/images/adding-filters-to-dashboards-with-sql-questions/add-a-dashboard-filter-text-or-category.png": {
    "statut": "remplacee",
@@ -1323,7 +1342,7 @@
   },
   "cdn.metabase.com/learn/images/guide-to-charts/grid-map.png": {
    "statut": "remplacee",
-   "note": "carte en grille clients par coordonnées (1°), réglages ; « Grid map » non traduit par Metabase FR"
+   "note": "carte en grille Nombre par Latitude: 1° / Longitude: 1° ; « Grid map » et « Grid » restent non traduits dans Metabase v65 FR"
   },
   "cdn.metabase.com/learn/images/guide-to-charts/histogram.png": {
    "statut": "remplacee",
@@ -1339,7 +1358,7 @@
   },
   "cdn.metabase.com/learn/images/guide-to-charts/pin-map.png": {
    "statut": "remplacee",
-   "note": "carte à épingles des clients, réglages"
+   "note": "carte à épingles People (Tuiles) avec la barre des paramètres, fond OSM servi par mb.js"
   },
   "cdn.metabase.com/learn/images/guide-to-charts/progress.png": {
    "statut": "remplacee",
@@ -1614,8 +1633,8 @@
    "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
   },
   "cdn.metabase.com/learn/images/mongodb/column-header.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques (classifications rares ajoutées par complement_classifications.mongosh.js) ; v65 : clic en-tête > Filtrer par cette colonne, M coché"
   },
   "cdn.metabase.com/learn/images/mongodb/connection-string.webp": {
    "statut": "tiers",
@@ -1706,8 +1725,8 @@
    "note": "SQL (SQLite) avec filtre de champ product_category, barre Variables et paramètres ; sans les événements de chronologie"
   },
   "cdn.metabase.com/learn/images/next-steps/upload-to-collection.webp": {
-   "statut": "impossible",
-   "note": "v65 : le menu Add Data devient la fenêtre Ajouter des données, et l'import CSV est désactivé ici (Activer les uploads) : écran trop différent"
+   "statut": "remplacee",
+   "note": "v65 : fenêtre Ajouter des données, onglet CSV (choix de la collection), équivalent du menu Add Data > Upload CSV ; plus grand que l’original"
   },
   "cdn.metabase.com/learn/images/next-steps/x-ray.webp": {
    "statut": "remplacee",
@@ -1771,7 +1790,7 @@
   },
   "cdn.metabase.com/learn/images/scaling-metabase/example-question-with-map.png": {
    "statut": "remplacee",
-   "note": "carte à épingles People + réglages de la carte (tuiles servies par mb.js)"
+   "note": "question People en carte à épingles, paramètres ouverts (sans la barre de navigation du haut, comme l’original)"
   },
   "cdn.metabase.com/learn/images/scaling-metabase/metabase-analytics.webp": {
    "statut": "pro",
@@ -2138,8 +2157,8 @@
    "note": "client MCP (Claude) affichant un graphique"
   },
   "docs/latest/ai/images/inline-sql.png": {
-   "statut": "impossible",
-   "note": "édition SQL en ligne par Metabot : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "statut": "remplacee",
+   "note": "édition SQL en ligne (Ctrl+Maj+I), prompt FR, proposition scriptée (replace_sql_query) affichée en diff, survol de « Accepter les modifications proposées »"
   },
   "docs/latest/ai/images/mcp-chart.png": {
    "statut": "tiers",
@@ -2178,12 +2197,12 @@
    "note": "prompts système de l’IA réservés à Pro/Enterprise (et réponse d’un LLM)"
   },
   "docs/latest/ai/images/research-manual-setup.png": {
-   "statut": "impossible",
-   "note": "Recherche IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "statut": "remplacee",
+   "note": "Recherche > Configuration manuelle : métriques Revenue + Number of Orders, chronologie « Marketing » créée (3 événements) ; dimensions par défaut v65 différentes de l’original"
   },
   "docs/latest/ai/images/research-plan.png": {
-   "statut": "impossible",
-   "note": "Recherche IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "statut": "remplacee",
+   "note": "Recherche : prompt FR, plan scripté (set_research_name, add_research_groups, select_research_timelines) ; 3ᵉ métrique « Note moyenne des produits » créée (collection Recherche IA (captures)), chronologie Marketing"
   },
   "docs/latest/ai/images/research-results.png": {
    "statut": "impossible",
@@ -2394,8 +2413,8 @@
    "note": "v65 : Métadonnées des tables, liste Type sémantique ouverte sur Clé étrangère"
   },
   "docs/latest/dashboards/images/id-value.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : la base d’exemple H2 ne prend pas en charge les actions (et modèles Accounts/Survey absents)"
+   "statut": "remplacee",
+   "note": "Bibliothèque d’actions, modèles repliés, Mettre à jour : id relié au filtre ID ; Modèle Enquête à la place de Survey model (+ 2 modèles d’autres agents)"
   },
   "docs/latest/dashboards/images/interactive-dashboard.png": {
    "statut": "remplacee",
@@ -2754,36 +2773,36 @@
    "note": "table_avec_json dépliée (3003, base 2)"
   },
   "docs/latest/data-modeling/models/actions/images/appearance.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "Paramètres d’action : liste déroulante Plan ouverte, survol Premium"
   },
   "docs/latest/data-modeling/models/actions/images/basic-actions.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "page Actions pour Modèle Comptes avec les 3 actions de base (v65 : plus d’onglets Utilisé par/Schéma ni panneau latéral)"
   },
   "docs/latest/data-modeling/models/actions/images/custom-action.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "page Actions pour Modèle Factures, action SQL « Mettre à jour le forfait » (formulaire public)"
   },
   "docs/latest/data-modeling/models/actions/images/dashboard-action.gif": {
    "statut": "gif",
    "note": "GIF animé (81 images)"
   },
   "docs/latest/data-modeling/models/actions/images/dropdown.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "éditeur de l’action « Mettre à jour le forfait », options de la liste Plan (Basic/Premium/Business) ouvertes"
   },
   "docs/latest/data-modeling/models/actions/images/example-action.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "page Actions pour Modèle Factures, action SQL publique « Mettre à jour le forfait »"
   },
   "docs/latest/data-modeling/models/actions/images/form.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "formulaire public de l’action « Mettre à jour le forfait » (Id, Plan, Payment) ; le bouton porte le nom de l’action en v65"
   },
   "docs/latest/data-modeling/models/actions/images/public-form.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "formulaire public de l’action de base Créer du Modèle Factures (v65 : libellés d’affichage, interrupteur booléen ; le champ date garde le gabarit mm/dd/yyyy du navigateur)"
   },
   "docs/latest/data-modeling/models/actions/images/update-record.png": {
    "statut": "impossible",
@@ -3138,8 +3157,8 @@
    "note": "éditeur SQL + référence PRODUCTS"
   },
   "docs/latest/exploration-and-organization/images/append-data.png": {
-   "statut": "impossible",
-   "note": "téléversements impossibles : seule base = Sample Database (SQLite), pas de modèle importé"
+   "statut": "remplacee",
+   "note": "CSV ventes_magasins.csv importé dans la collection Importations CSV (3003, base 2), modèle Ventes Magasins, infobulle Uploader des données vers ce modèle"
   },
   "docs/latest/exploration-and-organization/images/automatic-insights.png": {
    "statut": "remplacee",
@@ -4127,7 +4146,7 @@
   },
   "docs/latest/questions/images/map-tiles.png": {
    "statut": "impossible",
-   "note": "comparaison tuiles par défaut / satellite : seules les tuiles OpenStreetMap sont servies, pas de serveur de tuiles satellite ; une moitié seule fausserait l'image"
+   "note": "la moitié « tuiles satellite » exige un serveur de tuiles satellite (map-tile-server-url) que le navigateur ne peut pas joindre : seules les tuiles OpenStreetMap sont servies par mb.js"
   },
   "docs/latest/questions/images/map-types.png": {
    "statut": "remplacee",

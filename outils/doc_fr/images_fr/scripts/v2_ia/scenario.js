@@ -55,6 +55,12 @@ module.exports.repondre = corps => {
     const props = Object.keys(corps.tools[0].input_schema.properties || {});
     const { question } = etat(corps);
     if (props.includes('questions')) return { blocs: [outil('structured_output', { questions: suggestions(question) })] };
+    if (props.includes('score')) {
+      const titre = ((question.match(/## Chart: (.*)/) || [])[1] || 'ce graphique').trim();
+      let score = /^Revenue/.test(titre) ? 0.75 : 0.5;
+      if (/jour de la semaine/i.test(titre)) score = 0.95;
+      return { blocs: [outil('structured_output', { chart_description: `${titre}.`, reasoning: 'Score scripté pour la capture.', score })] };
+    }
     if (props.includes('title')) return { blocs: [outil('structured_output', { title: TITRES.find(([r]) => r.test(question))[1] })] };
     return { blocs: [outil('structured_output', {})] };
   }

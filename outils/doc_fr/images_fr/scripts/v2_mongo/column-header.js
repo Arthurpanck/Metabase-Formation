@@ -1,7 +1,7 @@
 const mb = require('../../mb.js');
 const LOC = 'cdn.metabase.com/learn/images/mongodb/column-header.png';
 (async () => {
-  const { page, fermer } = await mb.ouvrir({ largeur: 1412, hauteur: 775 });
+  const { page, fermer } = await mb.ouvrir({ largeur: 1412, hauteur: 900 });
   const q = { dataset_query: { database: 3, type: 'query', query: { 'source-table': 27 } }, display: 'table', visualization_settings: {} };
   await page.goto(mb.url('/question#' + Buffer.from(JSON.stringify(q)).toString('base64'))); await mb.attendre(page, 5000);
   const nav = page.getByTestId('main-navbar-root');
@@ -17,15 +17,20 @@ const LOC = 'cdn.metabase.com/learn/images/mongodb/column-header.png';
   console.log('scroll', dx); await page.waitForTimeout(1500);
   await page.getByText('Rated', { exact: true }).first().click(); await page.waitForTimeout(1200);
   await page.getByText('Filtrer par cette colonne').click(); await mb.attendre(page, 1500);
-  const pop = page.locator('[data-position]').last();
-  for (const v of ['M', 'PG']) await pop.getByRole('checkbox', { name: v, exact: true }).check().catch(e => console.log('case', v, e.message));
-  await page.waitForTimeout(500);
-  // faire défiler la liste pour que « M » soit en haut, comme l'original
-  await pop.evaluate(p => { const cb = [...p.querySelectorAll('label')].find(l => l.textContent.trim() === 'M'); if (!cb) return;
-    let s = cb.parentElement; while (s && s.scrollHeight <= s.clientHeight + 2) s = s.parentElement; if (s) s.scrollTop += cb.getBoundingClientRect().top - s.getBoundingClientRect().top - 8; });
+  const pop = page.locator('[data-position]').filter({ hasText: 'Ajouter un filtre' }).last();
+  const defiler = d => pop.evaluate((p, d) => { const cb = p.querySelector('input[type=checkbox]');
+    let s = cb.parentElement; while (s && !(s.scrollHeight > s.clientHeight + 2 && getComputedStyle(s).overflowY !== 'visible')) s = s.parentElement; if (s) s.scrollTop += d; return s ? s.scrollTop : -1; }, d);
+  const cocher = async v => { for (let i = 0; i < 30; i++) { const l = pop.getByText(v, { exact: true });
+    if (await l.count()) { await l.first().click(); await page.waitForTimeout(300); return; } console.log('scrollTop', await defiler(60)); await page.waitForTimeout(250); } console.log('pas trouvé', v); };
+  await cocher('M'); await cocher('PG');
+  // remettre « M » en haut de la liste
+  await defiler(-2000); await page.waitForTimeout(300);
+  for (let i = 0; i < 40; i++) { const l = pop.getByText('M', { exact: true }); const lb = await l.count() ? await l.first().boundingBox() : null;
+    const top = await pop.evaluate(p => { const cb = p.querySelector('input[type=checkbox]'); let s = cb.parentElement; while (s && !(s.scrollHeight > s.clientHeight + 2 && getComputedStyle(s).overflowY !== 'visible')) s = s.parentElement; return s.getBoundingClientRect().top; });
+    if (lb) { await defiler(lb.y - top - 6); break; } await defiler(40); await page.waitForTimeout(200); }
   await page.waitForTimeout(600);
   if (process.argv[2] === 'voir') { await page.screenshot({ path: mb.TMP + '/ch2.png' }); console.log(await pop.innerText()); await fermer(); return; }
   const pb = await pop.boundingBox(); const hb = await page.getByTestId('qb-header').boundingBox();
-  await mb.capturer(page, { x: Math.max(0, pb.x - 46), y: hb.y + 4, width: pb.width + 46 + 40, height: pb.y + pb.height + 12 - hb.y - 4 }, LOC);
+  await mb.capturer(page, { x: 0, y: hb.y + 4, width: pb.x + pb.width + 30, height: pb.y + pb.height + 12 - hb.y - 4 }, LOC);
   console.log(mb.comparer(LOC)); await fermer();
 })().catch(e => { console.error(e); process.exit(1); });
