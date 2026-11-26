@@ -30,6 +30,7 @@
   "cdn.metabase.com/learn/images/compare-times/custom-column-year.webp",
   "cdn.metabase.com/learn/images/compare-times/filter-for-left-column.webp",
   "cdn.metabase.com/learn/images/compare-times/orders-per-month.png",
+  "cdn.metabase.com/learn/images/compare-times/set-y-axis.png",
   "cdn.metabase.com/learn/images/compare-times/side-by-side-dashboard.webp",
   "cdn.metabase.com/learn/images/compare-times/time-series-overlay.webp",
   "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/basic-date-picker.png",
@@ -39,6 +40,7 @@
   "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/subtotal-var.png",
   "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/text-filter-widget.png",
   "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/variable-types.png",
+  "cdn.metabase.com/learn/images/cross-db-joins/combine-series.webp",
   "cdn.metabase.com/learn/images/cross-db-joins/data-warehouse.webp",
   "cdn.metabase.com/learn/images/cross-db-joins/fdw.webp",
   "cdn.metabase.com/learn/images/cross-db-joins/federated-query-engine.webp",
@@ -117,6 +119,11 @@
   "cdn.metabase.com/learn/images/field-filters-create-smart-filter-widgets-for-sql-questions/relative-date.png",
   "cdn.metabase.com/learn/images/git-workflow/flowchart-sync-off.png",
   "cdn.metabase.com/learn/images/git-workflow/flowchart-sync-on.png",
+  "cdn.metabase.com/learn/images/guide-to-charts/bubble-chart.png",
+  "cdn.metabase.com/learn/images/guide-to-charts/choropleth.png",
+  "cdn.metabase.com/learn/images/guide-to-charts/combo-chart.png",
+  "cdn.metabase.com/learn/images/guide-to-charts/donut-chart.png",
+  "cdn.metabase.com/learn/images/guide-to-charts/funnel.png",
   "cdn.metabase.com/learn/images/guide-to-charts/gauge.png",
   "cdn.metabase.com/learn/images/guide-to-charts/grid-map.png",
   "cdn.metabase.com/learn/images/guide-to-charts/histogram.png",
@@ -133,6 +140,7 @@
   "cdn.metabase.com/learn/images/guide-to-collection-permissions/full-dash-card-access.png",
   "cdn.metabase.com/learn/images/guide-to-collection-permissions/full-data-access.png",
   "cdn.metabase.com/learn/images/guide-to-collection-permissions/no-access-our-analytics.png",
+  "cdn.metabase.com/learn/images/guide-to-collection-permissions/no-data-access.png",
   "cdn.metabase.com/learn/images/guide-to-collection-permissions/partial-dash-card-access.png",
   "cdn.metabase.com/learn/images/guide-to-data-permissions/automatic-data-settings.png",
   "cdn.metabase.com/learn/images/guide-to-data-permissions/canoes-granular-access.png",
@@ -141,6 +149,7 @@
   "cdn.metabase.com/learn/images/guide-to-data-permissions/revoke-db-access.png",
   "cdn.metabase.com/learn/images/guide-to-data-permissions/two-table-access.png",
   "cdn.metabase.com/learn/images/guide-to-sharing/dashboard-subscription.png",
+  "cdn.metabase.com/learn/images/guide-to-sharing/data-sharing-grid.webp",
   "cdn.metabase.com/learn/images/guide-to-sharing/sharing-and-embedding.png",
   "cdn.metabase.com/learn/images/joins-in-metabase/add-column-join-table.png",
   "cdn.metabase.com/learn/images/joins-in-metabase/column-options.png",
@@ -172,11 +181,15 @@
   "cdn.metabase.com/learn/images/metabase-in-production/metabase-and-app-db.png",
   "cdn.metabase.com/learn/images/metabase-in-production/metabase-with-load-balancer.png",
   "cdn.metabase.com/learn/images/models/edit-metadata.png",
+  "cdn.metabase.com/learn/images/models/hover-description.png",
   "cdn.metabase.com/learn/images/models/index-model-records.webp",
   "cdn.metabase.com/learn/images/models/model-icon.png",
   "cdn.metabase.com/learn/images/models/notebook-question.png",
   "cdn.metabase.com/learn/images/models/search-for-indexed-model-records.png",
+  "cdn.metabase.com/learn/images/mongodb/better-dashboard.png",
+  "cdn.metabase.com/learn/images/mongodb/browse-databases.png",
   "cdn.metabase.com/learn/images/mongodb/metabase-connection-interface.png",
+  "cdn.metabase.com/learn/images/mongodb/view-table.webp",
   "cdn.metabase.com/learn/images/multi-aggregation/create-second-summary.png",
   "cdn.metabase.com/learn/images/multi-aggregation/filter-out-widgets.png",
   "cdn.metabase.com/learn/images/multi-aggregation/final-analysis.png",
@@ -230,20 +243,33 @@
   "cdn.metabase.com/learn/images/table-relationships/one-to-one.webp",
   "cdn.metabase.com/learn/images/table-relationships/sample-database-erd.webp",
   "cdn.metabase.com/learn/images/the-push-and-pull-of-analytics/dash.png",
+  "cdn.metabase.com/learn/images/time-series-comparisons/measuring-change.webp",
+  "cdn.metabase.com/learn/images/time-series-comparisons/multiple-periods-trend.png",
+  "cdn.metabase.com/learn/images/time-series-comparisons/period-comparison-dashboard.png",
+  "cdn.metabase.com/learn/images/time-series-comparisons/previous-month.png",
+  "cdn.metabase.com/learn/images/time-series-comparisons/trend-chart.png",
+  "cdn.metabase.com/learn/images/time-series-comparisons/yoy-one-year.webp",
+  "cdn.metabase.com/learn/images/time-series-comparisons/yoy-two-years.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/admin-settings-tab.png",
   "cdn.metabase.com/learn/images/tour-of-metabase/alert.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/collections-our-analytics.png",
   "cdn.metabase.com/learn/images/tour-of-metabase/connect-filter-to-cards.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/data-permissions.webp",
+  "cdn.metabase.com/learn/images/tour-of-metabase/data-reference-sidebar.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/data-reference.png",
+  "cdn.metabase.com/learn/images/tour-of-metabase/data-stack.png",
+  "cdn.metabase.com/learn/images/tour-of-metabase/document-with-comment.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/example-dashboard.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/example-event.png",
   "cdn.metabase.com/learn/images/tour-of-metabase/home-page.png",
   "cdn.metabase.com/learn/images/tour-of-metabase/metabot.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/notebook-editor.png",
   "cdn.metabase.com/learn/images/tour-of-metabase/orders-table-x-ray.png",
+  "cdn.metabase.com/learn/images/tour-of-metabase/transform.webp",
   "cdn.metabase.com/learn/images/tour-of-metabase/visualization-options.webp",
   "docs/latest/ai/images/ai-exploration.png",
+  "docs/latest/ai/images/generate-sql-from-natural-language-prompt.png",
+  "docs/latest/ai/images/have-metabot-fix-it.png",
   "docs/latest/ai/images/metabot-conversation-sidebar.png",
   "docs/latest/ai/images/metabot-response.png",
   "docs/latest/cloud/images/read-only-banner.png",
@@ -268,10 +294,12 @@
   "docs/latest/dashboards/images/dashboard-card-variable.png",
   "docs/latest/dashboards/images/dashboard-tabs.png",
   "docs/latest/dashboards/images/dashboard-with-link-cards.png",
+  "docs/latest/dashboards/images/dashboard.png",
   "docs/latest/dashboards/images/drill-through-menu.png",
   "docs/latest/dashboards/images/duplicate-card.png",
   "docs/latest/dashboards/images/edit-visualization.png",
   "docs/latest/dashboards/images/editor-orders-by-product-category.png",
+  "docs/latest/dashboards/images/email-options.png",
   "docs/latest/dashboards/images/enter-a-url.png",
   "docs/latest/dashboards/images/field-values-linked-filters.png",
   "docs/latest/dashboards/images/filter-location.png",
@@ -289,6 +317,8 @@
   "docs/latest/dashboards/images/pass-value.png",
   "docs/latest/dashboards/images/result.png",
   "docs/latest/dashboards/images/section-heading-card.png",
+  "docs/latest/dashboards/images/select-subscriptions.png",
+  "docs/latest/dashboards/images/set-to-bar-chart.png",
   "docs/latest/dashboards/images/settings-sidebar.png",
   "docs/latest/dashboards/images/share-icon.png",
   "docs/latest/dashboards/images/text-card-alignment-centered.png",
@@ -307,19 +337,32 @@
   "docs/latest/data-apps/images/data-app-flow-one-metabase.png",
   "docs/latest/data-apps/images/data-app-flow.png",
   "docs/latest/data-modeling/images/AddSegment.png",
+  "docs/latest/data-modeling/images/CreateSegment.png",
+  "docs/latest/data-modeling/images/EditMessage.png",
+  "docs/latest/data-modeling/images/FinishedSegment.png",
+  "docs/latest/data-modeling/images/Segment.png",
   "docs/latest/data-modeling/images/SegmentActions.png",
   "docs/latest/data-modeling/images/create-index.png",
   "docs/latest/data-modeling/images/customize-list.png",
   "docs/latest/data-modeling/images/data-structure.png",
+  "docs/latest/data-modeling/images/disable-all-jobs.png",
   "docs/latest/data-modeling/images/field-filtering-preview.png",
+  "docs/latest/data-modeling/images/index-tab.png",
+  "docs/latest/data-modeling/images/jobs-schedule.png",
+  "docs/latest/data-modeling/images/jobs.png",
   "docs/latest/data-modeling/images/lookback-window.png",
   "docs/latest/data-modeling/images/model-list-edit.png",
   "docs/latest/data-modeling/images/new_transform.png",
+  "docs/latest/data-modeling/images/runs.png",
   "docs/latest/data-modeling/images/sql-transform.png",
   "docs/latest/data-modeling/images/table-metadata-settings.png",
   "docs/latest/data-modeling/images/table-with-json-column.png",
+  "docs/latest/data-modeling/images/tags.png",
   "docs/latest/data-modeling/images/transform-edit-settings.png",
   "docs/latest/data-modeling/images/turn-into-a-model.png",
+  "docs/latest/data-modeling/images/unfold-json-setting.png",
+  "docs/latest/data-modeling/images/unfolded-fields.png",
+  "docs/latest/data-modeling/images/unfolded-values.png",
   "docs/latest/data-modeling/semantic-layer/images/common-metrics.png",
   "docs/latest/data-modeling/semantic-layer/images/explore-measure.png",
   "docs/latest/data-modeling/semantic-layer/images/find-measures.png",
@@ -384,6 +427,11 @@
   "docs/latest/exploration-and-organization/images/timeline-sidebar.png",
   "docs/latest/exploration-and-organization/images/trash.png",
   "docs/latest/exploration-and-organization/images/x-ray-example.png",
+  "docs/latest/getting-started/images/AccountSetup.png",
+  "docs/latest/getting-started/images/AddDatabaseInfo.png",
+  "docs/latest/getting-started/images/NewsletterSignup.png",
+  "docs/latest/getting-started/images/UsageData.png",
+  "docs/latest/getting-started/images/WelcomeScreen.png",
   "docs/latest/getting-started/images/account-status.png",
   "docs/latest/getting-started/images/add-multiple-filters.png",
   "docs/latest/getting-started/images/advanced-search.png",
@@ -406,13 +454,17 @@
   "docs/latest/getting-started/images/count-distinct.png",
   "docs/latest/getting-started/images/custom-columns-summarize.png",
   "docs/latest/getting-started/images/dashboard.png",
+  "docs/latest/getting-started/images/data-source.png",
   "docs/latest/getting-started/images/date-widget.png",
   "docs/latest/getting-started/images/days-since-creation.png",
+  "docs/latest/getting-started/images/document-with-comment.png",
   "docs/latest/getting-started/images/filter-operation.png",
   "docs/latest/getting-started/images/filter-summary-modal.png",
   "docs/latest/getting-started/images/filter-summary-qb.png",
+  "docs/latest/getting-started/images/filter.png",
   "docs/latest/getting-started/images/filters-drill-down.png",
   "docs/latest/getting-started/images/final-chart.png",
+  "docs/latest/getting-started/images/first-chart.png",
   "docs/latest/getting-started/images/histogram.png",
   "docs/latest/getting-started/images/hour-of-day.png",
   "docs/latest/getting-started/images/limit-display.png",
@@ -431,7 +483,9 @@
   "docs/latest/getting-started/images/time-series-by-plan.png",
   "docs/latest/getting-started/images/url-path.png",
   "docs/latest/getting-started/images/weeks-since-creation.png",
+  "docs/latest/getting-started/images/what-will-you-use-metabase-for.png",
   "docs/latest/images/metabase-product-screenshot.png",
+  "docs/latest/installation-and-operation/images/Metabase-AWS-SI.png",
   "docs/latest/people-and-groups/images/AdminBar.png",
   "docs/latest/people-and-groups/images/RemoveUser.png",
   "docs/latest/people-and-groups/images/groups.png",
@@ -448,16 +502,21 @@
   "docs/latest/permissions/images/row-and-column-level-security.png",
   "docs/latest/questions/images/SQL-filter-widget.png",
   "docs/latest/questions/images/SQLInterface.png",
+  "docs/latest/questions/images/VisualizeChoices.png",
   "docs/latest/questions/images/add-column.png",
+  "docs/latest/questions/images/add-comparison.png",
   "docs/latest/questions/images/area.png",
   "docs/latest/questions/images/auto-format.png",
   "docs/latest/questions/images/bar.png",
+  "docs/latest/questions/images/bin-by-latlong.png",
   "docs/latest/questions/images/box-plot-second-breakout.png",
   "docs/latest/questions/images/box-plot-settings.png",
   "docs/latest/questions/images/box-plot.png",
   "docs/latest/questions/images/break-out-metric.png",
+  "docs/latest/questions/images/breakout-chart-explorer.png",
   "docs/latest/questions/images/build-a-funnel-query.png",
   "docs/latest/questions/images/cell-action-string.png",
+  "docs/latest/questions/images/chart-formatting-options.png",
   "docs/latest/questions/images/column-actions.png",
   "docs/latest/questions/images/column-header-formatting.png",
   "docs/latest/questions/images/column-selection.png",
@@ -478,6 +537,7 @@
   "docs/latest/questions/images/diff-and-percentage.png",
   "docs/latest/questions/images/download-card-results.png",
   "docs/latest/questions/images/drill-through-column-header-menu.png",
+  "docs/latest/questions/images/drill-through-menu.png",
   "docs/latest/questions/images/edit-snippet.png",
   "docs/latest/questions/images/editor.png",
   "docs/latest/questions/images/explore-results.png",
@@ -487,6 +547,7 @@
   "docs/latest/questions/images/filter-expression.png",
   "docs/latest/questions/images/filter-step.png",
   "docs/latest/questions/images/filter.png",
+  "docs/latest/questions/images/filtered-metric.png",
   "docs/latest/questions/images/freeze-columns.png",
   "docs/latest/questions/images/function-browser.png",
   "docs/latest/questions/images/funnel-settings.png",
@@ -496,6 +557,7 @@
   "docs/latest/questions/images/gauge.png",
   "docs/latest/questions/images/get-alerts-about-this.png",
   "docs/latest/questions/images/goal-line.png",
+  "docs/latest/questions/images/grid-map.png",
   "docs/latest/questions/images/group-by-week-of-year.png",
   "docs/latest/questions/images/heatmap-query.png",
   "docs/latest/questions/images/histogram-bins.png",
@@ -508,8 +570,14 @@
   "docs/latest/questions/images/join-with-custom-expression.png",
   "docs/latest/questions/images/join.png",
   "docs/latest/questions/images/joining-on-multiple-columns.png",
+  "docs/latest/questions/images/latlong-binned-result.png",
   "docs/latest/questions/images/legend.png",
   "docs/latest/questions/images/line-options.png",
+  "docs/latest/questions/images/map-alternative.png",
+  "docs/latest/questions/images/map-types.png",
+  "docs/latest/questions/images/map.png",
+  "docs/latest/questions/images/math-with-metrics.png",
+  "docs/latest/questions/images/metrics-explorer.png",
   "docs/latest/questions/images/metrics-in-tooltip.png",
   "docs/latest/questions/images/multiple-metrics.png",
   "docs/latest/questions/images/multiple-summarize-steps.png",
@@ -523,6 +591,9 @@
   "docs/latest/questions/images/paginate-table-on-dashboard-card.png",
   "docs/latest/questions/images/pie-other-slice.png",
   "docs/latest/questions/images/pie-sunburst-demo.png",
+  "docs/latest/questions/images/pin-data-shape.png",
+  "docs/latest/questions/images/pin-map-with-tooltip.png",
+  "docs/latest/questions/images/pin-type.png",
   "docs/latest/questions/images/pivot-conditional-formatting.png",
   "docs/latest/questions/images/pivot-table-as-heatmap.png",
   "docs/latest/questions/images/pivot-table-in-metabase.png",
@@ -537,10 +608,13 @@
   "docs/latest/questions/images/progress-conditional-count.png",
   "docs/latest/questions/images/progress-set-custom-goal.png",
   "docs/latest/questions/images/progress-with-format.png",
+  "docs/latest/questions/images/progress.png",
   "docs/latest/questions/images/query-preview.png",
+  "docs/latest/questions/images/question-with-metabase-logo.png",
   "docs/latest/questions/images/question.png",
   "docs/latest/questions/images/raw-table.png",
   "docs/latest/questions/images/read-a-funnel.png",
+  "docs/latest/questions/images/region-map-query.png",
   "docs/latest/questions/images/rolling-average.png",
   "docs/latest/questions/images/row.png",
   "docs/latest/questions/images/sankey-data-options.png",
@@ -561,6 +635,7 @@
   "docs/latest/questions/images/stacked-bar-chart.png",
   "docs/latest/questions/images/stacked-series-mix.png",
   "docs/latest/questions/images/stacked-series.png",
+  "docs/latest/questions/images/state-field-filter.png",
   "docs/latest/questions/images/sum-of-totals-for-previous-period.png",
   "docs/latest/questions/images/summarize-by-week-of-year.png",
   "docs/latest/questions/images/summarize-step.png",
@@ -570,12 +645,20 @@
   "docs/latest/questions/images/sunburst-metric-options.png",
   "docs/latest/questions/images/sunburst-settings-showcase.png",
   "docs/latest/questions/images/sunburst-two-levels.png",
+  "docs/latest/questions/images/switch-to-editor.png",
   "docs/latest/questions/images/table-variable.png",
   "docs/latest/questions/images/table.png",
   "docs/latest/questions/images/tooltip.png",
+  "docs/latest/questions/images/treemap-one-dimension.png",
+  "docs/latest/questions/images/treemap.png",
   "docs/latest/questions/images/trend-lines.png",
+  "docs/latest/questions/images/trend-settings.png",
+  "docs/latest/questions/images/two-metrics.png",
   "docs/latest/questions/images/unpivoted-table.png",
   "docs/latest/questions/images/view-the-sql.png",
+  "docs/latest/questions/images/visualize-native.png",
+  "docs/latest/questions/images/viz-options.png",
+  "docs/latest/questions/images/waterfall-chart.png",
   "docs/latest/questions/images/week-instance.png",
   "docs/latest/questions/images/week-iso.png",
   "docs/latest/questions/images/week-us.png",
@@ -724,27 +807,27 @@
   },
   "cdn.metabase.com/learn/images/cheat-sheets/looker-to-metabase-cheat-sheet.webp": {
    "statut": "schema",
-   "note": "aide-mémoire Looker → Metabase : infographie à traduire"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/powerbi-to-metabase-cheat-sheet.webp": {
    "statut": "schema",
-   "note": "aide-mémoire Power BI → Metabase : infographie à traduire"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/sql-cheat-sheet.webp": {
    "statut": "schema",
-   "note": "aide-mémoire SQL : infographie à traduire"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/tableau-to-metabase-cheat-sheet.webp": {
    "statut": "schema",
-   "note": "aide-mémoire Tableau → Metabase : infographie à traduire"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/which-chart-to-use.webp": {
    "statut": "schema",
-   "note": "aide-mémoire « Which chart to use? » : infographie à traduire"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/which-map-to-use.webp": {
    "statut": "schema",
-   "note": "aide-mémoire graphique : tout le texte à traduire (infographie)"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/column-permissions/configure-row-column-security.webp": {
    "statut": "pro",
@@ -777,6 +860,10 @@
   "cdn.metabase.com/learn/images/compare-times/orders-per-month.png": {
    "statut": "remplacee",
    "note": "éditeur de la question enregistrée Commandes par mois"
+  },
+  "cdn.metabase.com/learn/images/compare-times/set-y-axis.png": {
+   "statut": "remplacee",
+   "note": "v65 : plus de palette sur la carte de tableau de bord ; réglages de la question, onglet Axes, Min 0 / Max 600"
   },
   "cdn.metabase.com/learn/images/compare-times/side-by-side-dashboard.webp": {
    "statut": "remplacee",
@@ -817,6 +904,10 @@
   "cdn.metabase.com/learn/images/create-filter-widgets-for-charts-using-sql-variables/variable-types.png": {
    "statut": "remplacee",
    "note": "échelle 1 ; menu Type de variable ouvert (Date)"
+  },
+  "cdn.metabase.com/learn/images/cross-db-joins/combine-series.webp": {
+   "statut": "remplacee",
+   "note": "v65 : visualiseur (Visualiser autrement > Ajouter plus de données), deux séries en graphique combiné"
   },
   "cdn.metabase.com/learn/images/cross-db-joins/combining-data.webp": {
    "statut": "schema",
@@ -1206,6 +1297,26 @@
    "statut": "remplacee",
    "note": "schéma redessiné en français (dessin d origine conservé ; en-tête, légende, titres et pilules redessinés ; PR, CI, GIT PULL inchangés)"
   },
+  "cdn.metabase.com/learn/images/guide-to-charts/bubble-chart.png": {
+   "statut": "remplacee",
+   "note": "nuage de points à bulles + réglages Données"
+  },
+  "cdn.metabase.com/learn/images/guide-to-charts/choropleth.png": {
+   "statut": "remplacee",
+   "note": "carte par région (États-Unis) + réglages ; fond de carte local"
+  },
+  "cdn.metabase.com/learn/images/guide-to-charts/combo-chart.png": {
+   "statut": "remplacee",
+   "note": "graphique combiné courbe + barres par trimestre + réglages"
+  },
+  "cdn.metabase.com/learn/images/guide-to-charts/donut-chart.png": {
+   "statut": "remplacee",
+   "note": "anneau Doohickey/Widget + réglages Données"
+  },
+  "cdn.metabase.com/learn/images/guide-to-charts/funnel.png": {
+   "statut": "remplacee",
+   "note": "entonnoir SQL avec étapes et métrique en français"
+  },
   "cdn.metabase.com/learn/images/guide-to-charts/gauge.png": {
    "statut": "remplacee",
    "note": "jauge note moyenne des produits, plages Mauvais/Bof/Correct/Bien/Excellent"
@@ -1275,8 +1386,8 @@
    "note": "menu de Tous les utilisateurs ouvert, Aucun accès survolé, sous-collections activé (non enregistré) ; bandeau Pro et collections des autres masqués"
   },
   "cdn.metabase.com/learn/images/guide-to-collection-permissions/no-data-access.png": {
-   "statut": "impossible",
-   "note": "il faudrait retirer les droits de requête de Tous les utilisateurs sur la Sample Database (instance partagée par 16 agents)"
+   "statut": "remplacee",
+   "note": "3004 : Tous les utilisateurs sans droit de requête sur Sample Database, utilisatrice Claire Martin, question Commandes par mois dans Marketing Californie (badge Lecture seule, pas de Filtre/Résumer en v65)"
   },
   "cdn.metabase.com/learn/images/guide-to-collection-permissions/partial-dash-card-access.png": {
    "statut": "remplacee",
@@ -1311,8 +1422,8 @@
    "note": "Tableau de bord + barre latérale Envoyer ce tableau de bord par e-mail (tous les jours) ; « To » et « Subject » restent non traduits dans Metabase FR v65"
   },
   "cdn.metabase.com/learn/images/guide-to-sharing/data-sharing-grid.webp": {
-   "statut": "schema",
-   "note": "Grille : Inside/Outside your organization, Light/Heavy data, Link, Email or message, Dashboard subscription, Embedded iframe, Public links, Exported files, Secure embeds, Restricted collections/databases, Full-app embedding, Data room"
+   "statut": "remplacee",
+   "note": "schéma redessiné en français (grille d origine conservée, libellés remplacés d après les titres de la page)"
   },
   "cdn.metabase.com/learn/images/guide-to-sharing/sharing-and-embedding.png": {
    "statut": "remplacee",
@@ -1470,6 +1581,10 @@
    "statut": "remplacee",
    "note": "éditeur de modèle onglet Colonnes, colonne State"
   },
+  "cdn.metabase.com/learn/images/models/hover-description.png": {
+   "statut": "remplacee",
+   "note": "modèle SQL Modèle clients - SQL, survol de Chiffre d’affaires (description + type Prix) ; rangé dans Formation lot 10 (POST /collection en 500)"
+  },
   "cdn.metabase.com/learn/images/models/index-model-records.webp": {
    "statut": "remplacee",
    "note": "colonne Name, interrupteur Faire remonter les enregistrements… activé"
@@ -1487,12 +1602,12 @@
    "note": "v65 : palette de recherche, enregistrements indexés du Modèle Personnes (recherche « hudson »)"
   },
   "cdn.metabase.com/learn/images/mongodb/better-dashboard.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques (base MongoDB sample_mflix générée) ; tableau de bord des films refait"
   },
   "cdn.metabase.com/learn/images/mongodb/browse-databases.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; Parcourir > Bases de données > My MongoDB (barre latérale v65 : sections Bien démarrer / Données)"
   },
   "cdn.metabase.com/learn/images/mongodb/chart-settings.png": {
    "statut": "impossible",
@@ -1535,8 +1650,8 @@
    "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
   },
   "cdn.metabase.com/learn/images/mongodb/view-table.webp": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; table Movies défilée jusqu’à Rated (v65 éclate les sous-champs : Imdb: Rating, Imdb: Votes…)"
   },
   "cdn.metabase.com/learn/images/multi-aggregation/create-second-summary.png": {
    "statut": "remplacee",
@@ -1748,7 +1863,7 @@
   },
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/pivot-spreadsheet-to-db.webp": {
    "statut": "schema",
-   "note": "infographie : traduire Reshaping data, Wide/Long format, What changed? et puces"
+   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
   },
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/table-totals.webp": {
    "statut": "tiers",
@@ -1812,15 +1927,15 @@
   },
   "cdn.metabase.com/learn/images/sql-performance-tuning/explain.webp": {
    "statut": "schema",
-   "note": "schéma de plan EXPLAIN : nœuds SQL (GROUP AGGREGATE, SORT…) à laisser"
+   "note": "nœuds de plan PostgreSQL (GROUP AGGREGATE, SORT, SEQ SCAN…) : termes techniques gardés en anglais"
   },
   "cdn.metabase.com/learn/images/sql-performance-tuning/index.webp": {
    "statut": "schema",
-   "note": "schéma d’index : traduire les libellés éventuels"
+   "note": "aucun texte dans le schéma : rien à traduire"
   },
   "cdn.metabase.com/learn/images/sql-performance-tuning/view.webp": {
    "statut": "schema",
-   "note": "schéma de vue : traduire les libellés éventuels"
+   "note": "aucun texte dans le schéma : rien à traduire"
   },
   "cdn.metabase.com/learn/images/sql-union/intersect.webp": {
    "statut": "schema",
@@ -1874,6 +1989,34 @@
    "statut": "sans_texte",
    "note": "tableau de données"
   },
+  "cdn.metabase.com/learn/images/time-series-comparisons/measuring-change.webp": {
+   "statut": "remplacee",
+   "note": "tableau avec colonnes Offset et écarts (année 2027 = 2024 de l'original)"
+  },
+  "cdn.metabase.com/learn/images/time-series-comparisons/multiple-periods-trend.png": {
+   "statut": "remplacee",
+   "note": "tendance avec 2 comparaisons (mois précédent, 12 mois avant)"
+  },
+  "cdn.metabase.com/learn/images/time-series-comparisons/period-comparison-dashboard.png": {
+   "statut": "remplacee",
+   "note": "tableau de bord tendance + tableau d'écarts + barres annuelles (sans mise en forme conditionnelle)"
+  },
+  "cdn.metabase.com/learn/images/time-series-comparisons/previous-month.png": {
+   "statut": "remplacee",
+   "note": "tableau Offset -1 ; flèches pointillées de l'original réinjectées (style via cssText : la CSP bloque setAttribute('style'))"
+  },
+  "cdn.metabase.com/learn/images/time-series-comparisons/trend-chart.png": {
+   "statut": "remplacee",
+   "note": "graphique de tendance v65 (MdM), dernière valeur avr. 2029"
+  },
+  "cdn.metabase.com/learn/images/time-series-comparisons/yoy-one-year.webp": {
+   "statut": "remplacee",
+   "note": "barres Il y a 1 an / Année en cours (2027)"
+  },
+  "cdn.metabase.com/learn/images/time-series-comparisons/yoy-two-years.webp": {
+   "statut": "remplacee",
+   "note": "barres Il y a 2 ans / Il y a 1 an / Année en cours (2027)"
+  },
   "cdn.metabase.com/learn/images/tour-of-metabase/admin-settings-tab.png": {
    "statut": "remplacee",
    "note": "Admin > Paramètres > Général (v65 : plus de page Setup)"
@@ -1898,17 +2041,33 @@
    "statut": "remplacee",
    "note": "vue groupe All Users (OSS : seule colonne Créer des requêtes, une seule base)"
   },
+  "cdn.metabase.com/learn/images/tour-of-metabase/data-reference-sidebar.webp": {
+   "statut": "remplacee",
+   "note": "éditeur SQL + barre Référence des données sur ORDERS"
+  },
   "cdn.metabase.com/learn/images/tour-of-metabase/data-reference.png": {
    "statut": "remplacee",
    "note": "référence des données, tables de la Sample Database (8 tables en v65)"
   },
   "cdn.metabase.com/learn/images/tour-of-metabase/data-stack.png": {
-   "statut": "schema",
-   "note": "schéma : traduire Data Sources, ETL/ELT, Databases, like for example, We also support partner and community drivers"
+   "statut": "remplacee",
+   "note": "schéma redessiné en français (dessin et logos d origine conservés, libellés remplacés ; capture miniature du tableau de bord illisible laissée telle quelle)"
+  },
+  "cdn.metabase.com/learn/images/tour-of-metabase/dependency-graph.webp": {
+   "statut": "pro",
+   "note": "graphe de dépendances (Data Studio) : fonction « dependencies » absente de l'édition OSS"
+  },
+  "cdn.metabase.com/learn/images/tour-of-metabase/document-with-comment.webp": {
+   "statut": "remplacee",
+   "note": "document FR Joli document (Lot 08) + commentaire ; v65 : commentaire posé sur le paragraphe qui présente le graphique"
   },
   "cdn.metabase.com/learn/images/tour-of-metabase/drill-through.gif": {
    "statut": "gif",
    "note": "GIF animé (57 images)"
+  },
+  "cdn.metabase.com/learn/images/tour-of-metabase/embed-example.webp": {
+   "statut": "tiers",
+   "note": "application tierce fictive (ProficiencyLabs) intégrant Metabase ; l'intégration SDK est en plus Pro"
   },
   "cdn.metabase.com/learn/images/tour-of-metabase/example-dashboard.webp": {
    "statut": "remplacee",
@@ -1939,8 +2098,8 @@
    "note": "radiographie Orders actuelle ; les titres générés par la radiographie restent en anglais dans Metabase FR"
   },
   "cdn.metabase.com/learn/images/tour-of-metabase/transform.webp": {
-   "statut": "impossible",
-   "note": "transformations : exigent une base compatible en écriture (Postgres…) ; la base d'exemple H2 ne l'est pas"
+   "statut": "remplacee",
+   "note": "onglet Exécuter de la transformation « Commandes hebdomadaires », liste des tags ouverte (le menu « Data actions » du Studio reste non traduit dans Metabase v65 FR)"
   },
   "cdn.metabase.com/learn/images/tour-of-metabase/visualization-options.webp": {
    "statut": "remplacee",
@@ -1967,12 +2126,12 @@
    "note": "Contrôles d’utilisation IA (limites) absents de l’édition open source (ai_controls)"
   },
   "docs/latest/ai/images/generate-sql-from-natural-language-prompt.png": {
-   "statut": "impossible",
-   "note": "génération SQL par Metabot : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "statut": "remplacee",
+   "note": "éditeur SQL + barre de chat : Metabot (faux fournisseur) propose la requête via replace_sql_query, acceptée, exécutée, Visualisation > Barres ; extraction des sources bloquée (bloc « Data sources used / Give feedback » non traduit, absent de l’original) ; relance tapée dans le champ (texte indicatif non traduit)"
   },
   "docs/latest/ai/images/have-metabot-fix-it.png": {
-   "statut": "impossible",
-   "note": "« Demander à Metabot de corriger » : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "statut": "remplacee",
+   "note": "requête SQL en erreur (commentaires traduits) + « Laissez Metabot le corriger » ; message d’erreur SQLite de la base d’exemple v65 au lieu de H2"
   },
   "docs/latest/ai/images/inline-bar-chart.png": {
    "statut": "tiers",
@@ -2146,6 +2305,14 @@
    "statut": "remplacee",
    "note": "v65 : Actualisation auto dans le menu … (sous-menu), onglets + diagramme de Sankey"
   },
+  "docs/latest/dashboards/images/button-form.png": {
+   "statut": "impossible",
+   "note": "actions : nécessite une base en écriture avec actions activées (Sample Database SQLite) — 2e vague"
+  },
+  "docs/latest/dashboards/images/buttons.png": {
+   "statut": "impossible",
+   "note": "actions : nécessite une base en écriture avec actions activées (Sample Database SQLite) — 2e vague"
+  },
   "docs/latest/dashboards/images/click-behavior-icon.png": {
    "statut": "remplacee",
    "note": "mode édition, survol de l’icône Comportement au clic"
@@ -2166,6 +2333,10 @@
    "statut": "remplacee",
    "note": "carte de titre avec variable {{Date}} reliée à un filtre « 30 jours précédents »"
   },
+  "docs/latest/dashboards/images/dashboard-filter-action.png": {
+   "statut": "impossible",
+   "note": "actions : nécessite une base en écriture avec actions activées (Sample Database SQLite) — 2e vague"
+  },
   "docs/latest/dashboards/images/dashboard-tabs.png": {
    "statut": "remplacee",
    "note": "en-tête avec onglets Principal/Activation/Rétention"
@@ -2177,6 +2348,10 @@
   "docs/latest/dashboards/images/dashboard-with-link-cards.png": {
    "statut": "remplacee",
    "note": "cartes de lien (tableau de bord, question, table, URL)"
+  },
+  "docs/latest/dashboards/images/dashboard.png": {
+   "statut": "remplacee",
+   "note": "tableau de bord d’exemple reconstruit avec la base d’exemple (KPI, aire, anneau, barres, lignes)"
   },
   "docs/latest/dashboards/images/drill-through-menu.png": {
    "statut": "remplacee",
@@ -2193,6 +2368,10 @@
   "docs/latest/dashboards/images/editor-orders-by-product-category.png": {
    "statut": "remplacee",
    "note": "éditeur de requêtes avec aperçu ouvert"
+  },
+  "docs/latest/dashboards/images/email-options.png": {
+   "statut": "remplacee",
+   "note": "panneau Envoyer ce tableau de bord par e-mail (To/Subject restent en anglais dans Metabase FR v65)"
   },
   "docs/latest/dashboards/images/enter-a-url.png": {
    "statut": "remplacee",
@@ -2270,9 +2449,21 @@
    "statut": "remplacee",
    "note": "titre + texte + graphique en anneaux hiérarchique + boîte à moustaches"
   },
+  "docs/latest/dashboards/images/select-subscriptions.png": {
+   "statut": "remplacee",
+   "note": "v65 : Abonnements est un bouton de l’en-tête (plus dans le menu …) : infobulle Abonnements"
+  },
   "docs/latest/dashboards/images/selectable-values.png": {
    "statut": "impossible",
    "note": "v65 : pour un filtre ID alimenté par une question, seules les colonnes texte (Ean, Title…) sont proposées, pas ID + libellés Title ; original restauré"
+  },
+  "docs/latest/dashboards/images/set-filter-values.png": {
+   "statut": "pro",
+   "note": "définir des valeurs de filtre par abonnement = fonction payante : l’édition OSS v65 n’affiche que la note « Valeurs de filtre » sans widgets ; original restauré"
+  },
+  "docs/latest/dashboards/images/set-to-bar-chart.png": {
+   "statut": "remplacee",
+   "note": "visualiseur entonnoir → Diagramme en barres (METRIC/DIMENSION et « Type dentonnoir » sont tels quels dans Metabase FR)"
   },
   "docs/latest/dashboards/images/settings-sidebar.png": {
    "statut": "remplacee",
@@ -2374,6 +2565,22 @@
    "statut": "remplacee",
    "note": "admin > Métadonnées des tables > Segments, filtré sur Products (vide) ; onglets Data/Segments disparus en v65"
   },
+  "docs/latest/data-modeling/images/CreateSegment.png": {
+   "statut": "remplacee",
+   "note": "formulaire de création de segment rempli (non enregistré)"
+  },
+  "docs/latest/data-modeling/images/EditMessage.png": {
+   "statut": "remplacee",
+   "note": "encadré Raison des modifications (édition du segment Grosses commandes)"
+  },
+  "docs/latest/data-modeling/images/FinishedSegment.png": {
+   "statut": "remplacee",
+   "note": "liste des segments filtrée sur Orders : Grosses commandes"
+  },
+  "docs/latest/data-modeling/images/Segment.png": {
+   "statut": "remplacee",
+   "note": "bouton Filtre d’une question Orders, segment Grosses commandes en tête de liste"
+  },
   "docs/latest/data-modeling/images/SegmentActions.png": {
    "statut": "remplacee",
    "note": "menu … du segment Grosses commandes"
@@ -2439,12 +2646,12 @@
    "note": "Graphe de dépendances : fonction Pro (dependencies), « Passer à Pro » en open source"
   },
   "docs/latest/data-modeling/images/disable-all-jobs.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "remplacee",
+   "note": "liste des tâches (onglet Exécutions — Metabase FR traduit Jobs et Runs par « Exécutions »), menu … ouvert, survol Désactiver tout"
   },
   "docs/latest/data-modeling/images/drill-lens.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "pro",
+   "note": "Inspecteur de transformations : réservé aux offres Pro/Enterprise (module Transformations avancées) ; l’onglet Inspecter n’existe pas en open source v65"
   },
   "docs/latest/data-modeling/images/edit-table.png": {
    "statut": "impossible",
@@ -2459,20 +2666,20 @@
    "note": "Rechercher et remplacer depuis le graphe de dépendances : fonction Pro"
   },
   "docs/latest/data-modeling/images/index-tab.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "remplacee",
+   "note": "onglet Index de « Produits avec avis », index ID produit géré, infobulle survolée"
   },
   "docs/latest/data-modeling/images/jobs-schedule.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "remplacee",
+   "note": "tâche désactivée « ETL analyse produit », cron personnalisé 45 5 ? * 2-6, tags produit + semaine_5h ; la description du cron reste en partie en anglais dans Metabase v65 FR (« at 05:45 AM, Monday through Friday »), pas de boutons Annuler/Sauvegarder sur une tâche existante"
   },
   "docs/latest/data-modeling/images/jobs.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "remplacee",
+   "note": "page de la tâche « Lundi 9 h » (hebdomadaire lundi 9:00, tag Lundi 9 h, 3 transformations) ; v65 ajoute les onglets Aperçu / Historique et les colonnes Statut / Notes"
   },
   "docs/latest/data-modeling/images/join-problem.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "pro",
+   "note": "Inspecteur de transformations : réservé aux offres Pro/Enterprise (module Transformations avancées) ; l’onglet Inspecter n’existe pas en open source v65"
   },
   "docs/latest/data-modeling/images/lookback-window.png": {
    "statut": "remplacee",
@@ -2491,8 +2698,8 @@
    "note": "liste des transformations (dossiers Données d’abonnement / Statistiques du site web), menu Nouveau ouvert, survol Requête SQL ; « Script Python » absent en open source (Pro)"
   },
   "docs/latest/data-modeling/images/runs.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "remplacee",
+   "note": "onglet des exécutions filtré sur 5 transformations (sans le filtre de date : « 30 jours précédents » exclut aujourd’hui) ; v65 : colonnes Type/Durée, pas de Tags ; la transformation en échec est exclue car le statut « Failed » n’est pas traduit"
   },
   "docs/latest/data-modeling/images/schema-viewer.png": {
    "statut": "pro",
@@ -2511,40 +2718,40 @@
    "note": "table Postgres table_avec_json (jsonb) sur 3003, dépliage désactivé"
   },
   "docs/latest/data-modeling/images/tags.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "remplacee",
+   "note": "onglet Exécuter de « comptes actifs », tags Lundi 9 h + mensuel, liste des tags ouverte"
   },
   "docs/latest/data-modeling/images/transform-dependencies.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "pro",
+   "note": "onglet Dépendances des transformations absent en open source v65 (Graphe de dépendances marqué Pro dans le Studio de données)"
   },
   "docs/latest/data-modeling/images/transform-edit-settings.png": {
    "statut": "remplacee",
    "note": "onglet Paramètres de « Produits avec avis » ; en open source v65 seuls 4 onglets (pas Inspecter / Dépendances, Pro)"
   },
   "docs/latest/data-modeling/images/transform-inspector-analysis-warning.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "pro",
+   "note": "Inspecteur de transformations : réservé aux offres Pro/Enterprise (module Transformations avancées) ; l’onglet Inspecter n’existe pas en open source v65"
   },
   "docs/latest/data-modeling/images/transform-inspector.png": {
-   "statut": "impossible",
-   "note": "Transformations : aucune base compatible sur l'instance (base d'exemple SQLite/H2, « Aucune connexion à une base de données compatible »), impossible de créer/exécuter une transformation ; inspecteur/index/dépendances en plus Pro"
+   "statut": "pro",
+   "note": "Inspecteur de transformations : réservé aux offres Pro/Enterprise (module Transformations avancées) ; l’onglet Inspecter n’existe pas en open source v65"
   },
   "docs/latest/data-modeling/images/turn-into-a-model.png": {
    "statut": "remplacee",
    "note": "menu … d’une question enregistrée, Transformer en modèle survolé"
   },
   "docs/latest/data-modeling/images/unfold-json-setting.png": {
-   "statut": "impossible",
-   "note": "dépliage JSON : nécessite une base PostgreSQL/MySQL avec colonne JSON, absente (seule Sample Database SQLite)"
+   "statut": "remplacee",
+   "note": "Métadonnées des tables, table resultats_enquete_suivi_brut (jsonb payload) créée dans Postgres, menu Déplier le JSON ouvert"
   },
   "docs/latest/data-modeling/images/unfolded-fields.png": {
-   "statut": "impossible",
-   "note": "dépliage JSON : nécessite une base PostgreSQL/MySQL avec colonne JSON, absente (seule Sample Database SQLite)"
+   "statut": "remplacee",
+   "note": "Référence des données /reference/databases/2/tables/24/fields"
   },
   "docs/latest/data-modeling/images/unfolded-values.png": {
-   "statut": "impossible",
-   "note": "dépliage JSON : nécessite une base PostgreSQL/MySQL avec colonne JSON, absente (seule Sample Database SQLite)"
+   "statut": "remplacee",
+   "note": "table_avec_json dépliée (3003, base 2)"
   },
   "docs/latest/data-modeling/models/actions/images/appearance.png": {
    "statut": "impossible",
@@ -2605,6 +2812,10 @@
   "docs/latest/data-modeling/semantic-layer/images/glossary.png": {
    "statut": "impossible",
    "note": "Metabot (IA) : fournisseur d’IA non configuré — 2e vague"
+  },
+  "docs/latest/data-modeling/semantic-layer/images/library-data-picker.png": {
+   "statut": "pro",
+   "note": "Bibliothèque (couche sémantique) = Metabase Pro, absente du sélecteur de données en open source"
   },
   "docs/latest/data-modeling/semantic-layer/images/library-in-data-studio.png": {
    "statut": "pro",
@@ -3035,24 +3246,24 @@
    "note": "radiographie de Products ; les titres générés par le serveur (Here's a quick look…, Summary, cartes) restent en anglais dans Metabase FR v65"
   },
   "docs/latest/getting-started/images/AccountSetup.png": {
-   "statut": "impossible",
-   "note": "assistant d'installation (/setup) inaccessible : instance partagée déjà configurée ; il faudrait une instance Metabase neuve en français"
+   "statut": "remplacee",
+   "note": "v65 : plus d’étape langue (sélecteur en haut à droite, nom de langue « French » affiché tel quel par Metabase) ; formulaire vide comme l’original, placeholders de Metabase"
   },
   "docs/latest/getting-started/images/AddDatabaseInfo.png": {
-   "statut": "impossible",
-   "note": "assistant d'installation (/setup) inaccessible : instance partagée déjà configurée ; il faudrait une instance Metabase neuve en français"
+   "statut": "remplacee",
+   "note": "MySQL choisi ; rejoué (setup_rejeu.js) avec /api/session/properties simulé car étape passée au 1er passage ; « Connection string (optional) » non traduit par Metabase v65 lui-même"
   },
   "docs/latest/getting-started/images/NewsletterSignup.png": {
-   "statut": "impossible",
-   "note": "assistant d'installation (/setup) inaccessible : instance partagée déjà configurée ; il faudrait une instance Metabase neuve en français"
+   "statut": "remplacee",
+   "note": "v65 : écran « Tout est prêt ! » avec bascule newsletter + carte IA ; rejoué avec setup_rejeu.js (properties simulé)"
   },
   "docs/latest/getting-started/images/UsageData.png": {
-   "statut": "impossible",
-   "note": "assistant d'installation (/setup) inaccessible : instance partagée déjà configurée ; il faudrait une instance Metabase neuve en français"
+   "statut": "remplacee",
+   "note": "bouton Terminer en v65 (Next dans l’original)"
   },
   "docs/latest/getting-started/images/WelcomeScreen.png": {
-   "statut": "impossible",
-   "note": "assistant d'installation (/setup) inaccessible : instance partagée déjà configurée ; il faudrait une instance Metabase neuve en français"
+   "statut": "remplacee",
+   "note": "instance vierge 3004, /setup, navigateur fr-FR"
   },
   "docs/latest/getting-started/images/account-status.png": {
    "statut": "remplacee",
@@ -3142,6 +3353,10 @@
    "statut": "remplacee",
    "note": "tableau de bord d'exemple E-commerce Insights (contenu d'exemple livré en anglais par Metabase), mise en page v65"
   },
+  "docs/latest/getting-started/images/data-source.png": {
+   "statut": "remplacee",
+   "note": "éditeur Invoices + Aperçu (Account ID affiché remappé en e-mail par l’instance)"
+  },
   "docs/latest/getting-started/images/date-widget.png": {
    "statut": "remplacee",
    "note": "courbe 6 mois + widget « Voir … par Mois »"
@@ -3149,6 +3364,10 @@
   "docs/latest/getting-started/images/days-since-creation.png": {
    "statut": "remplacee",
    "note": "notebook Analytic Events + colonnes personnalisées, éditeur d'expression v65, cadre reproduit"
+  },
+  "docs/latest/getting-started/images/document-with-comment.png": {
+   "statut": "remplacee",
+   "note": "document créé par l'API + commentaire d'un utilisateur dédié (méthode du lot 13), barre latérale des commentaires ouverte ; pas de bloc Metabot (IA non configurée)"
   },
   "docs/latest/getting-started/images/filter-operation.png": {
    "statut": "remplacee",
@@ -3162,6 +3381,10 @@
    "statut": "remplacee",
    "note": "notebook à deux étapes (filtre après résumé)"
   },
+  "docs/latest/getting-started/images/filter.png": {
+   "statut": "remplacee",
+   "note": "étape Filtre « Payment est supérieur à 295 » + Aperçu"
+  },
   "docs/latest/getting-started/images/filters-drill-down.png": {
    "statut": "remplacee",
    "note": "ad hoc Orders filtrée TX"
@@ -3169,6 +3392,10 @@
   "docs/latest/getting-started/images/final-chart.png": {
    "statut": "remplacee",
    "note": "aire empilée + paramètres Données ; pastille « Account status is New » : « is » non traduit par Metabase lui-même"
+  },
+  "docs/latest/getting-started/images/first-chart.png": {
+   "statut": "remplacee",
+   "note": "question non enregistrée Moyenne de Payment par Plan, filtre > 295"
   },
   "docs/latest/getting-started/images/histogram.png": {
    "statut": "remplacee",
@@ -3247,8 +3474,8 @@
    "note": "notebook Analytic Events + colonnes personnalisées, éditeur d'expression v65, cadre reproduit"
   },
   "docs/latest/getting-started/images/what-will-you-use-metabase-for.png": {
-   "statut": "impossible",
-   "note": "assistant d'installation (/setup) inaccessible : instance partagée déjà configurée ; il faudrait une instance Metabase neuve en français"
+   "statut": "remplacee",
+   "note": "étape 2 en v65 (3 dans l’original)"
   },
   "docs/latest/images/metabase-product-screenshot.png": {
    "statut": "remplacee",
@@ -3303,8 +3530,8 @@
    "note": "console AWS (Elastic Beanstalk / RDS)"
   },
   "docs/latest/installation-and-operation/images/Metabase-AWS-SI.png": {
-   "statut": "schema",
-   "note": "schéma AWS : seuls Subnet 1/2/3 seraient à traduire (Sous-réseau)"
+   "statut": "remplacee",
+   "note": "schéma redessiné en français (Subnet → Sous-réseau ; libellés AWS/VPC/régions inchangés)"
   },
   "docs/latest/installation-and-operation/images/RDSConnectionData.png": {
    "statut": "tiers",
@@ -3578,9 +3805,17 @@
    "statut": "remplacee",
    "note": ""
   },
+  "docs/latest/questions/images/VisualizeChoices.png": {
+   "statut": "remplacee",
+   "note": "aires empilées par mois/catégorie, sélecteur de type ouvert"
+  },
   "docs/latest/questions/images/add-column.png": {
    "statut": "remplacee",
    "note": "Products 4 colonnes, menu Ajouter une colonne"
+  },
+  "docs/latest/questions/images/add-comparison.png": {
+   "statut": "remplacee",
+   "note": "Tendance, 2 comparaisons, menu de la 2e ouvert"
   },
   "docs/latest/questions/images/area.png": {
    "statut": "remplacee",
@@ -3593,6 +3828,10 @@
   "docs/latest/questions/images/bar.png": {
    "statut": "remplacee",
    "note": "graphique refait (libellés d'axes FR)"
+  },
+  "docs/latest/questions/images/bin-by-latlong.png": {
+   "statut": "remplacee",
+   "note": "popover de regroupement en classes de Longitude (liste v65 plus longue)"
   },
   "docs/latest/questions/images/box-plot-second-breakout.png": {
    "statut": "remplacee",
@@ -3610,6 +3849,10 @@
    "statut": "remplacee",
    "note": ""
   },
+  "docs/latest/questions/images/breakout-chart-explorer.png": {
+   "statut": "remplacee",
+   "note": "regroupement de série par catégorie (dimension ajoutée à la métrique dans l'onglet Dimensions)"
+  },
   "docs/latest/questions/images/bubble-chart-colored-series-example.png": {
    "statut": "sans_texte",
    "note": "seuls libellés : colonnes Count of orders / Average of total, gardées en anglais par la page traduite ; données"
@@ -3625,6 +3868,10 @@
   "docs/latest/questions/images/cell-action-string.png": {
    "statut": "remplacee",
    "note": "Products, clic sur un Title (menu v65 : Afficher les détails, Copier la valeur, filtres)"
+  },
+  "docs/latest/questions/images/chart-formatting-options.png": {
+   "statut": "remplacee",
+   "note": "combiné Reviews (avis, prix moyen, note moyenne), popover Style de la série Nombre"
   },
   "docs/latest/questions/images/check-dependencies.png": {
    "statut": "pro",
@@ -3718,6 +3965,10 @@
    "statut": "remplacee",
    "note": "menu d'en-tête Subtotal"
   },
+  "docs/latest/questions/images/drill-through-menu.png": {
+   "statut": "remplacee",
+   "note": "menu d'exploration actuel (Voir ces enregistrements, Copier la valeur…)"
+  },
   "docs/latest/questions/images/edit-snippet.png": {
    "statut": "remplacee",
    "note": "fenêtre de modification d'extrait (cadre un peu plus large)"
@@ -3753,6 +4004,10 @@
   "docs/latest/questions/images/filter.png": {
    "statut": "remplacee",
    "note": "étape filter du notebook"
+  },
+  "docs/latest/questions/images/filtered-metric.png": {
+   "statut": "remplacee",
+   "note": "pas d'onglets de dimensions sous les métriques en v65"
   },
   "docs/latest/questions/images/freeze-columns.png": {
    "statut": "remplacee",
@@ -3797,6 +4052,10 @@
   "docs/latest/questions/images/gondola-line-chart.png": {
    "statut": "sans_texte",
    "note": "courbe avec émojis, aucun libellé"
+  },
+  "docs/latest/questions/images/grid-map.png": {
+   "statut": "remplacee",
+   "note": "carte en grille centrée sur l'Europe (tuiles OSM)"
   },
   "docs/latest/questions/images/group-by-week-of-year.png": {
    "statut": "remplacee",
@@ -3846,6 +4105,10 @@
    "statut": "remplacee",
    "note": "jointure sur deux conditions (et)"
   },
+  "docs/latest/questions/images/latlong-binned-result.png": {
+   "statut": "remplacee",
+   "note": "table Longitude/Latitude 0.1° + Métrique"
+  },
   "docs/latest/questions/images/legend.png": {
    "statut": "remplacee",
    "note": "Widget masqué + menu d'exploration de la légende"
@@ -3858,9 +4121,37 @@
    "statut": "remplacee",
    "note": "popover de série Doohickey"
   },
+  "docs/latest/questions/images/map-alternative.png": {
+   "statut": "remplacee",
+   "note": "carte par région + barres horizontales"
+  },
   "docs/latest/questions/images/map-tiles.png": {
    "statut": "impossible",
    "note": "comparaison tuiles par défaut / satellite : seules les tuiles OpenStreetMap sont servies, pas de serveur de tuiles satellite ; une moitié seule fausserait l'image"
+  },
+  "docs/latest/questions/images/map-types.png": {
+   "statut": "remplacee",
+   "note": "tableau de bord 3 types de cartes"
+  },
+  "docs/latest/questions/images/map.png": {
+   "statut": "remplacee",
+   "note": "carte par région People par State, survol Colorado (infobulle « State / Nombre »)"
+  },
+  "docs/latest/questions/images/math-with-metrics.png": {
+   "statut": "remplacee",
+   "note": ""
+  },
+  "docs/latest/questions/images/metrics-explorer-time-bucket-comparison.png": {
+   "statut": "impossible",
+   "note": "v65 OSS : la barre Ventiler n'a plus de groupe « Heure » avec bouton de réglage ni choix de la colonne de date par métrique (même avec deux dates-heures liées) ; original restauré"
+  },
+  "docs/latest/questions/images/metrics-explorer-time-bucket.png": {
+   "statut": "impossible",
+   "note": "v65 OSS : la barre Ventiler n'a plus de groupe « Heure » avec bouton de réglage ni choix de la colonne de date par métrique (même avec deux dates-heures liées) ; original restauré"
+  },
+  "docs/latest/questions/images/metrics-explorer.png": {
+   "statut": "remplacee",
+   "note": "expression Nombre d’avis / Nombre de commandes * 100 + Panier moyen, barre Ventiler"
   },
   "docs/latest/questions/images/metrics-in-tooltip.png": {
    "statut": "remplacee",
@@ -3917,6 +4208,18 @@
   "docs/latest/questions/images/pie-sunburst-demo.png": {
    "statut": "remplacee",
    "note": "tableau de bord 2 cartes (SQL : catégorie, région fictive, source) ; graphiques un peu plus petits dans la carte"
+  },
+  "docs/latest/questions/images/pin-data-shape.png": {
+   "statut": "remplacee",
+   "note": "aperçu de l'étape Données (Accounts)"
+  },
+  "docs/latest/questions/images/pin-map-with-tooltip.png": {
+   "statut": "remplacee",
+   "note": "carte à épingles + infobulle (Europe)"
+  },
+  "docs/latest/questions/images/pin-type.png": {
+   "statut": "remplacee",
+   "note": "marqueurs / tuiles"
   },
   "docs/latest/questions/images/pivot-conditional-formatting.png": {
    "statut": "remplacee",
@@ -3978,9 +4281,17 @@
    "statut": "remplacee",
    "note": "onglet Mise en forme défilé, préfixe ARR / suffixe millions"
   },
+  "docs/latest/questions/images/progress.png": {
+   "statut": "remplacee",
+   "note": "Orders somme Total, objectif 2 M, préfixe Chiffre d’affaires total"
+  },
   "docs/latest/questions/images/query-preview.png": {
    "statut": "remplacee",
    "note": ""
+  },
+  "docs/latest/questions/images/question-with-metabase-logo.png": {
+   "statut": "remplacee",
+   "note": "vrai export .png téléchargé (« Créé avec Metabase »), affiché via setContent puis capturé"
   },
   "docs/latest/questions/images/question.png": {
    "statut": "remplacee",
@@ -3993,6 +4304,14 @@
   "docs/latest/questions/images/read-a-funnel.png": {
    "statut": "remplacee",
    "note": "infobulle Proposal + annotation FR injectée (libellé « Step: » non traduit dans Metabase)"
+  },
+  "docs/latest/questions/images/region-map-query.png": {
+   "statut": "remplacee",
+   "note": "moyenne de Seats par Country + aperçu"
+  },
+  "docs/latest/questions/images/region-maps.png": {
+   "statut": "impossible",
+   "note": "3e carte = région personnalisée Brésil : exige un GeoJSON personnalisé (Admin > Cartes), indisponible hors ligne"
   },
   "docs/latest/questions/images/rolling-average.png": {
    "statut": "remplacee",
@@ -4038,6 +4357,10 @@
    "statut": "remplacee",
    "note": "modèle/question nommés « Kiosque … » pour éviter la pollution par les autres agents"
   },
+  "docs/latest/questions/images/select-region-map.png": {
+   "statut": "impossible",
+   "note": "liste « Brazil states » = carte GeoJSON personnalisée non disponible hors ligne"
+  },
   "docs/latest/questions/images/series-display-type.png": {
    "statut": "remplacee",
    "note": "réglages des séries FR"
@@ -4078,6 +4401,10 @@
    "statut": "remplacee",
    "note": "réglages des séries FR"
   },
+  "docs/latest/questions/images/state-field-filter.png": {
+   "statut": "remplacee",
+   "note": "mode édition actuel (bandeau bleu, onglet, panneau Paramètres du filtre)"
+  },
   "docs/latest/questions/images/sum-of-totals-for-previous-period.png": {
    "statut": "remplacee",
    "note": "éditeur d'expression actuel (code + nom), noms FR des agrégations"
@@ -4114,6 +4441,10 @@
    "statut": "remplacee",
    "note": "SQL animaux Type/Subtype, suffixe animaux"
   },
+  "docs/latest/questions/images/switch-to-editor.png": {
+   "statut": "remplacee",
+   "note": "en-tête de question, survol de Éditeur"
+  },
   "docs/latest/questions/images/table-variable.png": {
    "statut": "remplacee",
    "note": ""
@@ -4126,9 +4457,25 @@
    "statut": "remplacee",
    "note": "courbe commandes par mois, infobulle mai 2027 +18,45 %"
   },
+  "docs/latest/questions/images/treemap-one-dimension.png": {
+   "statut": "remplacee",
+   "note": "Products par catégorie (seul texte d'interface : Total, identique en FR)"
+  },
+  "docs/latest/questions/images/treemap.png": {
+   "statut": "remplacee",
+   "note": "Orders T1 2027 par catégorie et fournisseur (tuiles plus petites que l'original)"
+  },
   "docs/latest/questions/images/trend-lines.png": {
    "statut": "remplacee",
    "note": "graphique + réglages FR"
+  },
+  "docs/latest/questions/images/trend-settings.png": {
+   "statut": "remplacee",
+   "note": "v65 : options de format dans le popover « … » de Nombre (onglet Affichage)"
+  },
+  "docs/latest/questions/images/two-metrics.png": {
+   "statut": "remplacee",
+   "note": "ventilation par État"
   },
   "docs/latest/questions/images/unpivoted-results.png": {
    "statut": "tiers",
@@ -4141,6 +4488,18 @@
   "docs/latest/questions/images/view-the-sql.png": {
    "statut": "remplacee",
    "note": "panneau SQL ouvert depuis l'éditeur (bouton >_)"
+  },
+  "docs/latest/questions/images/visualize-native.png": {
+   "statut": "remplacee",
+   "note": "SQL ouvert, barre latérale des types, Autres graphiques dépliés"
+  },
+  "docs/latest/questions/images/viz-options.png": {
+   "statut": "remplacee",
+   "note": "barres horizontales, onglet Données (v65 : plus de titre « Options »)"
+  },
+  "docs/latest/questions/images/waterfall-chart.png": {
+   "statut": "remplacee",
+   "note": "SQL ventes janvier-juin en français, total affiché"
   },
   "docs/latest/questions/images/week-instance.png": {
    "statut": "remplacee",

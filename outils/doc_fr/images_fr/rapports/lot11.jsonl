@@ -46,3 +46,16 @@
 {"loc":"cdn.metabase.com/learn/images/compare-times/custom-column-year.webp","statut":"remplacee","note":"colonne personnalisée Année (case 2026/2027), filtre non vide, Nombre par Année et Mois de l'année","t":"2026-11-26T13:10:38.585Z"}
 {"loc":"cdn.metabase.com/learn/images/compare-times/bar-chart.png","statut":"remplacee","note":"barres 2026/2027 par mois de l'année, réglages Données","t":"2026-11-26T13:14:28.935Z"}
 {"loc":"cdn.metabase.com/learn/images/compare-times/time-series-overlay.webp","statut":"remplacee","note":"courbes 2026/2027 superposées","t":"2026-11-26T13:14:29.183Z"}
+{"loc":"cdn.metabase.com/learn/images/compare-times/set-y-axis.png","statut":"remplacee","note":"v65 : plus de palette sur la carte de tableau de bord ; réglages de la question, onglet Axes, Min 0 / Max 600","t":"2026-11-26T17:20:43.532Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/trend-chart.png","statut":"remplacee","note":"graphique de tendance v65 (MdM), dernière valeur avr. 2029","t":"2026-11-26T17:22:47.353Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/multiple-periods-trend.png","statut":"remplacee","note":"tendance avec 2 comparaisons (mois précédent, 12 mois avant)","t":"2026-11-26T17:22:47.516Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/measuring-change.webp","statut":"remplacee","note":"tableau avec colonnes Offset et écarts (année 2027 = 2024 de l'original)","t":"2026-11-26T17:23:52.458Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/previous-month.png","statut":"remplacee","note":"tableau Offset -1 ; flèches pointillées de l'original réinjectées (style via cssText : la CSP bloque setAttribute('style'))","t":"2026-11-26T17:26:34.789Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/yoy-two-years.webp","statut":"remplacee","note":"barres Il y a 2 ans / Il y a 1 an / Année en cours (2027)","t":"2026-11-26T17:26:35.044Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/yoy-one-year.webp","statut":"remplacee","note":"barres Il y a 1 an / Année en cours (2027)","t":"2026-11-26T17:26:43.938Z"}
+{"loc":"cdn.metabase.com/learn/images/time-series-comparisons/period-comparison-dashboard.png","statut":"remplacee","note":"tableau de bord tendance + tableau d'écarts + barres annuelles (sans mise en forme conditionnelle)","t":"2026-11-26T17:27:17.765Z"}
+{"loc":"cdn.metabase.com/learn/images/guide-to-charts/bubble-chart.png","statut":"remplacee","note":"nuage de points à bulles + réglages Données","t":"2026-11-26T17:28:28.475Z"}
+{"loc":"cdn.metabase.com/learn/images/guide-to-charts/combo-chart.png","statut":"remplacee","note":"graphique combiné courbe + barres par trimestre + réglages","t":"2026-11-26T17:28:28.621Z"}
+{"loc":"cdn.metabase.com/learn/images/guide-to-charts/donut-chart.png","statut":"remplacee","note":"anneau Doohickey/Widget + réglages Données","t":"2026-11-26T17:28:28.761Z"}
+{"loc":"cdn.metabase.com/learn/images/guide-to-charts/choropleth.png","statut":"remplacee","note":"carte par région (États-Unis) + réglages ; fond de carte local","t":"2026-11-26T17:28:28.903Z"}
+{"loc":"cdn.metabase.com/learn/images/guide-to-charts/funnel.png","statut":"remplacee","note":"entonnoir SQL avec étapes et métrique en français","t":"2026-11-26T17:28:29.068Z"}

@@ -41,6 +41,7 @@ const qYear = { 'source-table': 2, expressions: { 'Année': yearExpr }, filter: 
     await page.goto(mb.url(`/question/${c.id}`)); await mb.attendre(page, 2000);
     await page.getByTestId('viz-settings-button').first().click(); await page.waitForTimeout(1000);
     await page.getByText('Axes', { exact: true }).first().click(); await page.waitForTimeout(800);
+    await page.getByText('Max', { exact: true }).first().evaluate(e => e.parentElement.scrollIntoView({ block: 'center' })); await page.waitForTimeout(400);
     await page.mouse.move(2, L[1] - 3);
     await shot('set-y-axis.png', { x: 0, y: 118, width: L[0], height: L[1] - 118 });
   }

@@ -1,0 +1,32 @@
+const { mb, LOT, carte, tableau } = require('./commun.js');
+const LOC = 'docs/latest/dashboards/images/set-filter-values.png';
+(async () => {
+  const src = ['field', 30, { 'source-field': 11 }], cr = ['field', 13, null], st = ['field', 1, { 'source-field': 11 }];
+  const a = await carte('Ventes par source', { 'source-table': 2, aggregation: [['count']], breakout: [['field', 13, { 'temporal-unit': 'month' }], src] }, 'area', { 'stackable.stack_type': 'stacked' });
+  const b = await carte('Quantité moyenne par mois', { 'source-table': 2, aggregation: [['avg', ['field', 2, null]]], breakout: [['field', 13, { 'temporal-unit': 'month' }]] }, 'line');
+  const m = id => [{ parameter_id: 's04c', card_id: id, target: ['dimension', cr, { 'stage-number': 0 }] }, { parameter_id: 's04s', card_id: id, target: ['dimension', st, { 'stage-number': 0 }] }];
+  const d = await tableau('Ventes', [{ card_id: a.id, row: 0, col: 0, x: 24, y: 8, mappings: m(a.id) }, { card_id: b.id, row: 8, col: 0, x: 24, y: 8, mappings: m(b.id) }],
+    [{ id: 's04c', name: 'Created At', slug: 'created_at', type: 'date/all-options', sectionId: 'date' }, { id: 's04s', name: 'State', slug: 'state', type: 'string/=', sectionId: 'location' }]);
+  const { page, fermer } = await mb.ouvrir({ largeur: 1178, hauteur: 870 });
+  await page.goto(mb.url(`/dashboard/${d.id}`));
+  await mb.attendre(page, 1500);
+  await page.getByTestId('dashboard-subscriptions-button').click();
+  await mb.attendre(page, 800);
+  await page.getByText('Envoyez par e-mail', { exact: true }).first().click();
+  await mb.attendre(page, 1000);
+  const to = page.getByPlaceholder(/Saisissez des noms/);
+  await to.click(); await to.pressSequentially('Dominique', { delay: 50 });
+  await page.waitForTimeout(1200);
+  await page.getByText('Dominique Bernard').last().click();
+  await page.waitForTimeout(500);
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(400);
+  const side = page.getByText('Valeurs de filtre').last();
+  await side.scrollIntoViewIfNeeded();
+  if (process.argv[2]) console.log(await page.evaluate(() => [...document.querySelectorAll('*')].filter(e => e.childElementCount === 0 && /^(State|Created At)$/.test(e.textContent.trim())).map(e => { let p = e; const t = []; for (let i = 0; i < 6 && p; i++) { t.push(p.tagName + '.' + (p.getAttribute('data-testid') || '')); p = p.parentElement; } return Math.round(e.getBoundingClientRect().x) + ' ' + t.join('<'); }).join('\n')));
+  await page.screenshot({ path: '/tmp/images_fr/lot04_sfv.png' }); await fermer(); return;
+  const h = await page.getByTestId('dashboard-header').boundingBox();
+  await mb.capturer(page, { x: 0, y: h.y + h.height - 2, width: 1178, height: 813 }, LOC);
+  console.log(mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

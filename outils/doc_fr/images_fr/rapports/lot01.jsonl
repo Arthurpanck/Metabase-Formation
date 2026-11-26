@@ -49,3 +49,13 @@
 {"loc":"docs/latest/questions/images/search-dropdown.png","statut":"remplacee","note":"modèle/question nommés « Kiosque … » pour éviter la pollution par les autres agents","t":"2026-11-26T13:07:36.626Z"}
 {"loc":"docs/latest/questions/images/compare-metrics.png","statut":"remplacee","note":"métrique « Recettes » (Revenue)","t":"2026-11-26T13:11:52.834Z"}
 {"loc":"docs/latest/questions/images/break-out-metric.png","statut":"remplacee","note":"","t":"2026-11-26T13:13:57.308Z"}
+{"loc":"docs/latest/questions/images/breakout-chart-explorer.png","statut":"remplacee","note":"regroupement de série par catégorie (dimension ajoutée à la métrique dans l'onglet Dimensions)","t":"2026-11-26T17:21:57.433Z"}
+{"loc":"docs/latest/questions/images/two-metrics.png","statut":"remplacee","note":"ventilation par État","t":"2026-11-26T17:22:52.215Z"}
+{"loc":"docs/latest/questions/images/filtered-metric.png","statut":"remplacee","note":"pas d'onglets de dimensions sous les métriques en v65","t":"2026-11-26T17:24:49.735Z"}
+{"loc":"docs/latest/questions/images/math-with-metrics.png","statut":"remplacee","note":"","t":"2026-11-26T17:25:16.296Z"}
+{"loc":"docs/latest/questions/images/metrics-explorer.png","statut":"remplacee","note":"expression Nombre d’avis / Nombre de commandes * 100 + Panier moyen, barre Ventiler","t":"2026-11-26T17:25:55.146Z"}
+{"loc":"docs/latest/questions/images/metrics-explorer-time-bucket.png","statut":"impossible","note":"v65 OSS : la barre Ventiler n'a plus de groupe « Heure » avec bouton de réglage ni choix de la colonne de date par métrique (même avec deux dates-heures liées) ; original restauré","t":"2026-11-26T17:27:57.171Z"}
+{"loc":"docs/latest/questions/images/metrics-explorer-time-bucket-comparison.png","statut":"impossible","note":"v65 OSS : la barre Ventiler n'a plus de groupe « Heure » avec bouton de réglage ni choix de la colonne de date par métrique (même avec deux dates-heures liées) ; original restauré","t":"2026-11-26T17:27:57.416Z"}
+{"loc":"docs/latest/questions/images/drill-through-menu.png","statut":"remplacee","note":"menu d'exploration actuel (Voir ces enregistrements, Copier la valeur…)","t":"2026-11-26T17:28:52.984Z"}
+{"loc":"docs/latest/questions/images/state-field-filter.png","statut":"remplacee","note":"mode édition actuel (bandeau bleu, onglet, panneau Paramètres du filtre)","t":"2026-11-26T17:29:14.866Z"}
+{"loc":"docs/latest/questions/images/question-with-metabase-logo.png","statut":"remplacee","note":"vrai export .png téléchargé (« Créé avec Metabase »), affiché via setContent puis capturé","t":"2026-11-26T17:29:29.490Z"}

@@ -12,7 +12,31 @@ JOIN PRODUCTS p ON o.PRODUCT_ID = p.ID
 GROUP BY p.CATEGORY
 ORDER BY order_count DESC`;
 
+const SQL_PAPIER = `SELECT
+    "ID",
+    "TITLE",
+    "VENDOR",
+    "PRICE",
+    "RATING"
+FROM PRODUCTS
+WHERE "CATEGORY" = 'Gadget'
+  AND LOWER("TITLE") LIKE '%paper%'
+ORDER BY "TITLE"`;
+
 module.exports = [
+  // inline-sql.png : édition SQL en ligne (Ctrl+Maj+I)
+  {
+    si: /Liste ces produits au lieu de les compter/,
+    etapes: [
+      corps => {
+        const m = contexte(corps).match(/Query ID: ([0-9a-zA-Z-]+)/);
+        const noms = (corps.tools || []).map(t => t.name);
+        if (m && noms.includes('replace_sql_query')) return [outil('replace_sql_query', { query_id: m[1], checklist: 'Colonnes listées, mêmes filtres, tri par titre.', new_query: SQL_PAPIER, title: 'Produits Gadget en papier' })];
+        return [texte('```sql\n' + SQL_PAPIER + '\n```')];
+      },
+      [texte('J’ai remplacé le comptage par la liste des produits, triés par titre.')],
+    ],
+  },
   // metabot-response.png : « Analyse ce graphique » sur Nombre par Product → Category
   {
     si: /^\s*(<context>[\s\S]*<\/context>\s*)?Analyse ce graphique/,

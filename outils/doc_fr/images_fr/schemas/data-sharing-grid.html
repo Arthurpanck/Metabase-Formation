@@ -1,0 +1,13 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="polices/lato.css"><title>data-sharing-grid</title></head><body>
+<script>
+const N = '#4C5773', B = '#509EE3', M = [], T = [];
+const t = (x, y, s, c, ancre, w) => { M.push([ancre === 'end' ? x - w : x - 6, y - 52, w + 6, 72, '#fff']); T.push([x, y, s, 62, c, 700, ancre || 'start']); };
+t(947, 216, 'À l’intérieur de votre organisation', B, 'start', 700); t(2263, 216, 'À l’extérieur de votre organisation', B, 'start', 760);
+['Lien', 'E-mail ou message', 'Abonnement au tableau de bord', 'Iframe intégrée'].forEach((s, i) => t(947, 505.5 + 144 * i, s, N, 'start', [130, 500, 690, 510][i]));
+['Liens publics', 'Fichiers exportés', 'Intégrations sécurisées'].forEach((s, i) => t(2265, 505.5 + 144 * i, s, N, 'start', 480));
+['Collections restreintes', 'Bases de données restreintes'].forEach((s, i) => t(947, 1401 + 144 * i, s, N, 'start', 620));
+['Intégration de l’appli complète', 'Data room'].forEach((s, i) => t(2265, 1401 + 144 * i, s, N, 'start', 570));
+M.push([180, 655, 330, 75, '#fff'], [180, 1405, 330, 75, '#fff']);
+T.push([502, 676, 'Données\nlégères', 62, B, 700, 'end'], [502, 1428, 'Données\nlourdes', 62, B, 700, 'end']);
+window.CFG = { img: 'cdn.metabase.com/learn/images/guide-to-sharing/data-sharing-grid.webp', W: 3520, H: 1996, masques: M, textes: T, interligne: 1.15 };
+</script><script src="remplacer.js"></script></body></html>

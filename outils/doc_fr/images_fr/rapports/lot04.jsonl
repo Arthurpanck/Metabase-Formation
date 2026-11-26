@@ -51,3 +51,11 @@
 {"loc":"docs/latest/dashboards/images/multi-series_query_builder.png","statut":"remplacee","note":"graphique en courbes par catégorie (axes Nombre / Created At: Mois)","t":"2026-11-26T13:14:57.045Z"}
 {"loc":"docs/latest/dashboards/images/visualize-another-way.png","statut":"remplacee","note":"mode édition, infobulle Visualiser autrement","t":"2026-11-26T13:14:57.045Z"}
 {"loc":"docs/latest/dashboards/images/editor-orders-by-product-category.png","statut":"remplacee","note":"éditeur de requêtes avec aperçu ouvert","t":"2026-11-26T13:15:42.452Z"}
+{"loc":"docs/latest/dashboards/images/set-to-bar-chart.png","statut":"remplacee","note":"visualiseur entonnoir → Diagramme en barres (METRIC/DIMENSION et « Type dentonnoir » sont tels quels dans Metabase FR)","t":"2026-11-26T17:20:31.249Z"}
+{"loc":"docs/latest/dashboards/images/select-subscriptions.png","statut":"remplacee","note":"v65 : Abonnements est un bouton de l’en-tête (plus dans le menu …) : infobulle Abonnements","t":"2026-11-26T17:21:28.413Z"}
+{"loc":"docs/latest/dashboards/images/email-options.png","statut":"remplacee","note":"panneau Envoyer ce tableau de bord par e-mail (To/Subject restent en anglais dans Metabase FR v65)","t":"2026-11-26T17:22:38.012Z"}
+{"loc":"docs/latest/dashboards/images/set-filter-values.png","statut":"pro","note":"définir des valeurs de filtre par abonnement = fonction payante : l’édition OSS v65 n’affiche que la note « Valeurs de filtre » sans widgets ; original restauré","t":"2026-11-26T17:24:18.670Z"}
+{"loc":"docs/latest/dashboards/images/dashboard.png","statut":"remplacee","note":"tableau de bord d’exemple reconstruit avec la base d’exemple (KPI, aire, anneau, barres, lignes)","t":"2026-11-26T17:25:17.702Z"}
+{"loc":"docs/latest/getting-started/images/data-source.png","statut":"remplacee","note":"éditeur Invoices + Aperçu (Account ID affiché remappé en e-mail par l’instance)","t":"2026-11-26T17:26:09.150Z"}
+{"loc":"docs/latest/getting-started/images/filter.png","statut":"remplacee","note":"étape Filtre « Payment est supérieur à 295 » + Aperçu","t":"2026-11-26T17:26:09.150Z"}
+{"loc":"docs/latest/getting-started/images/first-chart.png","statut":"remplacee","note":"question non enregistrée Moyenne de Payment par Plan, filtre > 295","t":"2026-11-26T17:26:23.172Z"}

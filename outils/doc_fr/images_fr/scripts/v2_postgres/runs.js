@@ -1,0 +1,22 @@
+const mb = require('../../mb.js');
+const LOC = 'docs/latest/data-modeling/images/runs.png';
+(async () => {
+  const { page, fermer } = await mb.ouvrir({ largeur: 1440, hauteur: 950 });
+  await page.goto(mb.url('/data-studio/transforms/runs')); await mb.attendre(page, 2000);
+  await page.mouse.click(273, 36); await page.waitForTimeout(800);
+  await page.getByText('Transformation', { exact: true }).first().click(); await page.waitForTimeout(800);
+  await page.screenshot({ path: '/tmp/images_fr/v2p_r1.png' });
+  const pop = page.locator('[data-position]').last();
+  console.log(await pop.innerText());
+  for (const n of ['comptes actifs', 'Factures entrantes', 'Pages vues', 'Sessions', 'Activité des comptes – enrichie']) await pop.getByText(n, { exact: true }).click();
+  await page.waitForTimeout(400);
+  await pop.getByRole('button', { name: /Add filter|Ajouter|Appliquer/ }).click(); await mb.attendre(page, 1500);
+  await page.keyboard.press('Escape'); await mb.attendre(page, 1000);
+  await page.mouse.move(5, 500); await page.waitForTimeout(500);
+  await page.screenshot({ path: '/tmp/images_fr/v2p_r2.png' });
+  const f = await page.getByText('Transformation des données').first().boundingBox();
+  const clip = { x: f.x - 26, y: 0, width: 1440 - (f.x - 26), height: 950 - 92 };
+  await mb.capturer(page, clip, LOC);
+  console.log(clip, mb.comparer(LOC));
+  await fermer();
+})().catch(e => { console.error(e); process.exit(1); });

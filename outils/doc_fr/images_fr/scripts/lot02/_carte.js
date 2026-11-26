@@ -12,7 +12,7 @@ const C = {
 };
 const CAS = {
   'grid-map': { seul: C.grille('Comptes par position', eu), L: 1440, H: 860 },
-  'pin-map-with-tooltip': { seul: C.epingles('Comptes', { 'map.center_latitude': 46, 'map.center_longitude': 10, 'map.zoom': 5 }), survol: true, L: 1200, H: 860 },
+  'pin-map-with-tooltip': { seul: C.epingles('Comptes', { 'map.pin_type': 'markers', 'map.center_latitude': 46, 'map.center_longitude': 10, 'map.zoom': 5 }), survol: true, L: 1200, H: 860 },
   'pin-type': { tdb: [C.epingles('Carte à marqueurs', { 'map.pin_type': 'markers', 'map.center_latitude': 43, 'map.center_longitude': -78, 'map.zoom': 6 }), C.epingles('Carte en tuiles', { 'map.pin_type': 'tiles', 'map.center_latitude': 40, 'map.center_longitude': -95, 'map.zoom': 4 })], w: 12, h: 6, L: 1200 },
   'map-types': { tdb: [C.epingles('Carte à épingles', { 'map.center_latitude': 48, 'map.center_longitude': 20, 'map.zoom': 3 }), C.grille('Carte en grille', { 'map.center_latitude': 48, 'map.center_longitude': 10, 'map.zoom': 3 }), C.monde('Carte du monde')], w: 8, h: 6, L: 1200 },
   'map-alternative': { tdb: [C.etats('Ventes par État'), C.etats('Ventes par État', 'row')], w: 12, h: 7, L: 1150 },
