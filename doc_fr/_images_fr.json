@@ -193,8 +193,13 @@
   "cdn.metabase.com/learn/images/models/search-for-indexed-model-records.png",
   "cdn.metabase.com/learn/images/mongodb/better-dashboard.png",
   "cdn.metabase.com/learn/images/mongodb/browse-databases.png",
+  "cdn.metabase.com/learn/images/mongodb/chart-settings.png",
   "cdn.metabase.com/learn/images/mongodb/column-header.png",
+  "cdn.metabase.com/learn/images/mongodb/first-chart.webp",
   "cdn.metabase.com/learn/images/mongodb/metabase-connection-interface.png",
+  "cdn.metabase.com/learn/images/mongodb/native-query.png",
+  "cdn.metabase.com/learn/images/mongodb/qb-native-query.png",
+  "cdn.metabase.com/learn/images/mongodb/qb-question.png",
   "cdn.metabase.com/learn/images/mongodb/view-table.webp",
   "cdn.metabase.com/learn/images/multi-aggregation/create-second-summary.png",
   "cdn.metabase.com/learn/images/multi-aggregation/filter-out-widgets.png",
@@ -282,6 +287,7 @@
   "docs/latest/ai/images/metabot-response.png",
   "docs/latest/ai/images/research-manual-setup.png",
   "docs/latest/ai/images/research-plan.png",
+  "docs/latest/ai/images/research-results.png",
   "docs/latest/cloud/images/read-only-banner.png",
   "docs/latest/cloud/images/snapshot-uploaded.png",
   "docs/latest/configuring-metabase/images/EmailCredentials.png",
@@ -381,6 +387,7 @@
   "docs/latest/data-modeling/models/actions/images/example-action.png",
   "docs/latest/data-modeling/models/actions/images/form.png",
   "docs/latest/data-modeling/models/actions/images/public-form.png",
+  "docs/latest/data-modeling/models/actions/images/update-record.png",
   "docs/latest/data-modeling/semantic-layer/images/common-metrics.png",
   "docs/latest/data-modeling/semantic-layer/images/explore-measure.png",
   "docs/latest/data-modeling/semantic-layer/images/find-measures.png",
@@ -1629,8 +1636,8 @@
    "note": "données synthétiques ; Parcourir > Bases de données > My MongoDB (barre latérale v65 : sections Bien démarrer / Données)"
   },
   "cdn.metabase.com/learn/images/mongodb/chart-settings.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; réglages > Axes, axe Y min 6 max 8, courbe de tendance"
   },
   "cdn.metabase.com/learn/images/mongodb/column-header.png": {
    "statut": "remplacee",
@@ -1645,8 +1652,8 @@
    "note": "écran MongoDB Atlas"
   },
   "cdn.metabase.com/learn/images/mongodb/first-chart.webp": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; courbe note IMDB moyenne par année"
   },
   "cdn.metabase.com/learn/images/mongodb/ip-allowlist.webp": {
    "statut": "tiers",
@@ -1657,16 +1664,16 @@
    "note": "formulaire Ajouter une base de données MongoDB, méthode chaîne de connexion ; libellé du pilote « Paste your connection string » non traduit dans le Metabase FR v65 ; chaîne masquée (champ mot de passe en v65)"
   },
   "cdn.metabase.com/learn/images/mongodb/native-query.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; requête native $unwind/$group/$project + graphique en barres"
   },
   "cdn.metabase.com/learn/images/mongodb/qb-native-query.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; éditeur + panneau Requête native pour cette question (v65 : le $match vient en premier)"
   },
   "cdn.metabase.com/learn/images/mongodb/qb-question.png": {
-   "statut": "impossible",
-   "note": "données MongoDB (base de films) absentes de l’instance : seule la Sample Database est connectée"
+   "statut": "remplacee",
+   "note": "données synthétiques ; éditeur (notebook) note IMDB moyenne par année, filtre 50 années précédentes"
   },
   "cdn.metabase.com/learn/images/mongodb/view-table.webp": {
    "statut": "remplacee",
@@ -2138,7 +2145,7 @@
   },
   "docs/latest/ai/images/ai-settings.png": {
    "statut": "impossible",
-   "note": "Paramètres IA v65 : section Paramètres de Metabot grisée tant qu’aucun fournisseur n’est connecté ; aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "note": "Admin > IA > Paramètres de Metabot : avec le faux fournisseur la carte s’affiche, mais Metabase v65.7.2 FR y laisse de l’anglais (« Allow Metabot to read query results », « Let Metabot run queries and read their results », en-tête « Model or metric ») et fr.json contient des accents corrompus (« Metabot est activ\\x02e ») : pas d’écran entièrement français fidèle"
   },
   "docs/latest/ai/images/ai-usage-limits.png": {
    "statut": "pro",
@@ -2205,8 +2212,8 @@
    "note": "Recherche : prompt FR, plan scripté (set_research_name, add_research_groups, select_research_timelines) ; 3ᵉ métrique « Note moyenne des produits » créée (collection Recherche IA (captures)), chronologie Marketing"
   },
   "docs/latest/ai/images/research-results.png": {
-   "statut": "impossible",
-   "note": "Recherche IA : aucun fournisseur d’IA connectable : l’ajout est validé par un appel au fournisseur (pas de DNS sortant) et un faux serveur local est refusé sans MB_LLM_ALLOWED_NETWORKS au démarrage de l’instance partagée"
+   "statut": "remplacee",
+   "note": "Recherche lancée (prompt FR, plan scripté, notation IA des graphiques scriptée : Revenue par Created At (Jour de la semaine) en tête) ; document de synthèse créé par le serveur sous le nom anglais « Summary » renommé « Résumé » par l’API"
   },
   "docs/latest/cloud/images/add-data.png": {
    "statut": "pro",
@@ -2605,12 +2612,12 @@
    "note": "menu … du segment Grosses commandes"
   },
   "docs/latest/data-modeling/images/add-option.png": {
-   "statut": "impossible",
-   "note": "tables modifiables : base en écriture requise (Sample Database SQLite non modifiable) — 2e vague"
+   "statut": "pro",
+   "note": "tables modifiables : réservées aux offres Pro/Enterprise (page editable-tables), absentes de l’édition open source même avec la base Postgres en écriture"
   },
   "docs/latest/data-modeling/images/add-product-data-action.png": {
    "statut": "impossible",
-   "note": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague"
+   "note": "actions de données (Studio de données) : l’interface v65 est en grande partie non traduite en français (« Pick a table for the action », « The table this action writes to », « Change table », « Insert », « Adds a new row… »), une capture resterait majoritairement en anglais"
   },
   "docs/latest/data-modeling/images/check-dependencies.png": {
    "statut": "pro",
@@ -2629,8 +2636,8 @@
    "note": "fenêtre Créer un index (ID produit, B-Tree, unicité, colonne ID) sur l’onglet Index de « Produits avec avis »"
   },
   "docs/latest/data-modeling/images/create-new-record.png": {
-   "statut": "impossible",
-   "note": "tables modifiables : base en écriture requise (Sample Database SQLite non modifiable) — 2e vague"
+   "statut": "pro",
+   "note": "tables modifiables : réservées aux offres Pro/Enterprise (page editable-tables), absentes de l’édition open source même avec la base Postgres en écriture"
   },
   "docs/latest/data-modeling/images/customize-list.png": {
    "statut": "remplacee",
@@ -2638,15 +2645,15 @@
   },
   "docs/latest/data-modeling/images/data-action-fields.png": {
    "statut": "impossible",
-   "note": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague"
+   "note": "actions de données (Studio de données) : l’interface v65 est en grande partie non traduite en français (« Pick a table for the action », « The table this action writes to », « Change table », « Insert », « Adds a new row… »), une capture resterait majoritairement en anglais"
   },
   "docs/latest/data-modeling/images/data-action-folder-permissions.png": {
    "statut": "impossible",
-   "note": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague"
+   "note": "actions de données (Studio de données) : l’interface v65 est en grande partie non traduite en français (« Pick a table for the action », « The table this action writes to », « Change table », « Insert », « Adds a new row… »), une capture resterait majoritairement en anglais ; le groupe Analystes de données de l’original est en plus réservé à Pro/Enterprise"
   },
   "docs/latest/data-modeling/images/data-action-form.png": {
    "statut": "impossible",
-   "note": "actions de données : nécessitent une base en écriture (Sample Database SQLite en lecture, actions désactivées) — 2e vague"
+   "note": "actions de données (Studio de données) : l’interface v65 est en grande partie non traduite en français (« Pick a table for the action », « The table this action writes to », « Change table », « Insert », « Adds a new row… »), une capture resterait majoritairement en anglais"
   },
   "docs/latest/data-modeling/images/data-structure-publish.png": {
    "statut": "pro",
@@ -2673,8 +2680,8 @@
    "note": "Inspecteur de transformations : réservé aux offres Pro/Enterprise (module Transformations avancées) ; l’onglet Inspecter n’existe pas en open source v65"
   },
   "docs/latest/data-modeling/images/edit-table.png": {
-   "statut": "impossible",
-   "note": "tables modifiables : base en écriture requise (Sample Database SQLite non modifiable) — 2e vague"
+   "statut": "pro",
+   "note": "tables modifiables : réservées aux offres Pro/Enterprise (page editable-tables), absentes de l’édition open source même avec la base Postgres en écriture"
   },
   "docs/latest/data-modeling/images/field-filtering-preview.png": {
    "statut": "remplacee",
@@ -2805,8 +2812,8 @@
    "note": "formulaire public de l’action de base Créer du Modèle Factures (v65 : libellés d’affichage, interrupteur booléen ; le champ date garde le gabarit mm/dd/yyyy du navigateur)"
   },
   "docs/latest/data-modeling/models/actions/images/update-record.png": {
-   "statut": "impossible",
-   "note": "actions de modèle : base en écriture avec actions activées requise (Sample Database SQLite) — 2e vague"
+   "statut": "remplacee",
+   "note": "détail de l’enregistrement 2 du Modèle Factures (panneau latéral en v65), menu … ouvert : Mettre à jour / Supprimer"
   },
   "docs/latest/data-modeling/semantic-layer/images/common-metrics.png": {
    "statut": "remplacee",

@@ -95,6 +95,37 @@ clé d’entité, clé étrangère, filtre de champ, radiographie (X-ray), inté
 Restent en anglais le code, le SQL, les noms de fonctions d’expression, les variables `MB_…`, les noms d’API et de
 paramètres, les valeurs littérales, les noms de produits, ainsi que les tables et colonnes de la base d’exemple.
 
+## Images en français
+Les captures d’écran ont été **refaites dans un vrai Metabase 65 en français** (Docker, base d’exemple), avec le
+même écran, le même état et le même cadrage que l’original. Elles remplacent les originaux anglais au même chemin et
+au même format. Rien n’est retouché à la main : seuls les schémas sont redessinés.
+
+| Statut | Images | Ce que c’est |
+|---|---|---|
+| refaites en français | **689** | dont 39 schémas redessinés en HTML/SVG avec les mêmes formes et couleurs |
+| fonctions payantes (Pro/Enterprise, Cloud) | 125 | absentes de l’édition open source : original gardé |
+| écrans tiers | 76 | consoles AWS/Azure/GCP, Slack, Okta, terminal, tableur… |
+| GIF animés | 23 | gardés |
+| sans texte d’interface | 20 | données seules, noms de tables et de colonnes de la base d’exemple |
+| schémas gardés | 20 | sans texte, ou grandes infographies (aide-mémoire) |
+| impossibles | 21 | écran disparu ou changé en v65, écran Metabase presque pas traduit, ressource en ligne (GeoJSON, YouTube, tuiles satellite) |
+
+Le statut de chaque image, avec une note, est dans [`_images_fr.json`](_images_fr.json). La méthode, les scripts
+(un par image) et les leçons sont dans [`outils/doc_fr/images_fr/`](../outils/doc_fr/images_fr/README.md).
+
+Points à connaître :
+- **Ce que l’écran affiche fait foi.** Quand Metabase 65 en français laisse un libellé en anglais ou mal encodé, la
+  capture le montre tel quel. Exemples : « To », « Subject », « is not », « Auto-format », « Grid map », « Part »
+  (infobulle de Partager), « N''est pas », « Aujourd''hui », « De9finir une limite personnalise9e », « Nombre cumule9 ».
+- **Données** : les noms de tables et de colonnes de la base d’exemple restent en anglais, comme dans Metabase. Les
+  dates vont de 2025 à 2029 et les chiffres diffèrent un peu de ceux de l’original. Quelques graphiques Learn utilisent
+  des données de démonstration générées en SQL. Les écrans MongoDB s’appuient sur une base de films synthétique.
+- **Réponses simulées** : les écrans d’IA (Metabot, Exploration IA, Recherche IA) sont la vraie interface, mais les
+  réponses du modèle viennent d’un faux fournisseur local scripté en français. Les écrans de migration vers Metabase
+  Cloud et deux écrans de l’assistant d’installation simulent une réponse du serveur dans le navigateur.
+- **Écrans changés en v65** : quand l’écran d’origine n’existe plus tel quel, la capture montre l’équivalent actuel
+  (panneau de détail au lieu d’une fenêtre, popover de filtre…).
+
 ## Limites connues
 - Hors ligne, quelques éléments dépendent encore du réseau et se dégradent sans gêner la lecture : les polices Google
   des pages Learn (une police de secours prend le relais), les vidéos YouTube intégrées, et le sélecteur de version qui
@@ -102,7 +133,9 @@ paramètres, les valeurs littérales, les noms de produits, ainsi que les tables
   vers le site anglais.
 - La recherche de la documentation, « Ask AI », « Copy page as Markdown », « Was this helpful? », les formulaires d’inscription et le suivi
   (VWO, Sentry, cookies) ont été retirés volontairement.
-- Les images restent celles de l’original : les captures d’écran montrent l’interface anglaise.
+- Images : 689 captures sur 974 ont été refaites en français (voir « Images en français » ci-dessus). Les autres
+  gardent l’original anglais : fonctions payantes, écrans d’autres produits, GIF animés, images sans texte
+  d’interface, grandes infographies, et 21 écrans qu’on n’a pas pu reproduire fidèlement en v65.
 - Certains libellés d’interface récents n’existent pas encore dans le glossaire officiel ; ils ont été traduits au plus
   près. Les tutoriels Learn les plus anciens appellent « Modèle de données » l’onglet d’administration aujourd’hui
   nommé « Métadonnées des tables » (fidèle au texte d’origine).

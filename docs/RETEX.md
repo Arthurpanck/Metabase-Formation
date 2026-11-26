@@ -3494,3 +3494,51 @@ Modèles : chef d'orchestre Opus 5.5 (effort élevé) ; aucun sous-agent (tâche
 incrustation plein cadre de la carte de fin propre de la 008 (logo + « Merci d'avoir regardé ! »), fondu d'entrée 0,3 s,
 posée à l'instant de transition détecté automatiquement (dernier moment où l'image cesse de converger vers l'image finale).
 Vidéos retouchées au total : 31 sur 67 (028, 032, 054 et 055 l'étaient déjà).
+
+## 77. Captures d'écran de `doc_fr/` refaites en français (26/11/2026)
+Demande : remplacer les images anglaises de la documentation traduite par des captures françaises **réellement
+rejouées** dans Metabase, en autonomie, avec autant de sous-agents que nécessaire. Outil : `outils/doc_fr/images_fr/`.
+
+**Résultat** : 974 images candidates (993 référencées, moins logos, icônes et SVG décoratifs). **689 refaites**, dont
+39 schémas redessinés en HTML/SVG. Gardées : 125 payantes, 76 tierces, 23 GIF, 20 sans texte, 20 schémas
+(sans texte ou infographies), 21 impossibles. Détail par image : `doc_fr/_images_fr.json`.
+
+**Orchestration** (chef d'orchestre Opus 5.5, sous-agents Opus 5.5, effort par défaut) :
+- 3 instances Metabase 65.7.2 en français (ports 3000-3002, `-Xmx2g`), une session admin par port.
+- 16 lots d'environ 61 images, regroupés par section. Un sous-agent par lot, consigne commune `CONSIGNE.md`.
+- Bibliothèque `mb.js` écrite et testée sur une image **avant** le lancement.
+- Journal JSONL par lot et `bilan.py` pour suivre l'avancement sans lire les transcriptions.
+- **2ᵉ vague** pour les `impossible` dont la cause pouvait être levée : Postgres (transformations, actions, JSON,
+  téléversements), tuiles OSM, faux fournisseur d'IA, base MongoDB synthétique, instance vierge (assistant
+  d'installation). Elle a fait passer les `impossible` de 70 à 21.
+- Un agent « schémas » a redessiné les schémas simples.
+
+**Temps** : départ 12:13 UTC ; Metabase prêt à 12:17 ; 16 agents lancés à 12:24 ; 580 images refaites à 13:19.
+L'API a ensuite refusé toutes les requêtes (limite de dépense du compte, réinitialisée à 17:10) et la machine a
+redémarré. Reprise à 17:15 (conteneurs relancés, contenu et sessions conservés), fin à 17:46.
+
+**Ce qui a marché**
+- Le statut d'abord, la capture ensuite : les images à garder (pro, tiers, gif, schéma) se trient en quelques
+  secondes, et le temps va aux écrans reproductibles.
+- La planche original | nouvelle regardée à chaque image. Contrôles par échantillon du chef d'orchestre : aucune
+  image fausse vue.
+- Les messages de diffusion aux agents en cours : « les cartes marchent maintenant », nouvelle heure limite.
+- La reprise par `SendMessage` après l'interruption : chaque agent a repris où il s'était arrêté, grâce à son journal.
+
+**Ce qui a coûté**
+- La machine (4 cœurs) a tourné avec une charge d'environ 30 : 16 Chromium et 3 à 5 JVM. Prévoir des délais
+  d'attente généreux.
+- La limite de dépense est tombée sur tous les agents à la fois : environ 16 × 300 000 jetons par agent.
+- Après le redémarrage, les bases applicatives H2 renvoient « primary key violation » à la création. Il faut relancer
+  la même requête jusqu'au succès (jusqu'à 25 fois).
+- L'instance partagée se pollue : collections des autres agents dans la barre latérale, autocomplétion, Bibliothèque
+  d'actions. Chaque agent les masque dans la page.
+
+**Reste imparfait**
+- Metabase 65 FR a des chaînes non traduites ou mal encodées, visibles dans les captures : « To », « Subject »,
+  « is not », « Part », « Auto-format », « N''est pas », « De9finir », « Nombre cumule9 », U+000F dans « À propos de
+  quoi… » (cette dernière corrigée dans le DOM). Les écrans des actions de données du Studio et du hub d'intégration
+  sont presque pas traduits : gardés en anglais.
+- Les écrans d'IA (réponses scriptées), de migration Cloud et deux étapes de l'assistant (réponses du serveur
+  simulées dans le navigateur) ne sont pas des sessions réelles de bout en bout.
+- Taille : les captures, à l'échelle 2, pèsent plus lourd que les originaux, même après `oxipng` sans perte.

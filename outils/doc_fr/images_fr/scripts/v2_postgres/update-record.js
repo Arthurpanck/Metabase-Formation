@@ -9,7 +9,7 @@ const LOC = 'docs/latest/data-modeling/models/actions/images/update-record.png';
   await page.getByLabel('Actions').last().click(); await page.waitForTimeout(800);
   await page.getByRole('menuitem').first().hover(); await page.waitForTimeout(400);
   const d = await page.getByRole('dialog').first().boundingBox();
-  const clip = { x: d.x - 110, y: Math.max(0, d.y - 70), width: d.width + 220, height: 0 }; clip.height = Math.min(600, d.y + d.height + 70) - clip.y;
+  const clip = { x: d.x - 160, y: 0, width: 1300 - (d.x - 160), height: 470 };
   await mb.capturer(page, clip, LOC);
   console.log(clip, mb.comparer(LOC));
   await fermer();
