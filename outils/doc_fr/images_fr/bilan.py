@@ -21,7 +21,10 @@ for f in sorted(glob.glob(os.path.join(ICI, 'rapports/*.jsonl'))):
         if not ligne: continue
         try: r = json.loads(ligne)
         except json.JSONDecodeError: continue
-        statut[r['loc']] = {'statut': r['statut'], 'note': r.get('note', ''), 'lot': os.path.basename(f)[:-6]}
+        # la ligne la plus récente l'emporte (horodatage t), quel que soit le fichier
+        prec = statut.get(r['loc'])
+        if prec and prec['t'] > r.get('t', ''): continue
+        statut[r['loc']] = {'statut': r['statut'], 'note': r.get('note', ''), 'lot': os.path.basename(f)[:-6], 't': r.get('t', '')}
 
 anomalies = []
 for loc, r in statut.items():

@@ -30,6 +30,12 @@
   "cdn.metabase.com/learn/images/business-analysis-methods/trends-trendline.webp",
   "cdn.metabase.com/learn/images/business-analysis-methods/trends-unit-prices.webp",
   "cdn.metabase.com/learn/images/business-analysis-methods/trends-zoom.webp",
+  "cdn.metabase.com/learn/images/cheat-sheets/looker-to-metabase-cheat-sheet.webp",
+  "cdn.metabase.com/learn/images/cheat-sheets/powerbi-to-metabase-cheat-sheet.webp",
+  "cdn.metabase.com/learn/images/cheat-sheets/sql-cheat-sheet.webp",
+  "cdn.metabase.com/learn/images/cheat-sheets/tableau-to-metabase-cheat-sheet.webp",
+  "cdn.metabase.com/learn/images/cheat-sheets/which-chart-to-use.webp",
+  "cdn.metabase.com/learn/images/cheat-sheets/which-map-to-use.webp",
   "cdn.metabase.com/learn/images/column-permissions/sql-question.webp",
   "cdn.metabase.com/learn/images/compare-times/bar-chart.png",
   "cdn.metabase.com/learn/images/compare-times/custom-column-year.webp",
@@ -243,6 +249,7 @@
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/dimensions-measures-db.webp",
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/dimensions-measures-spreadsheet.webp",
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/orders-query-builder.webp",
+  "cdn.metabase.com/learn/images/spreadsheets-to-databases/pivot-spreadsheet-to-db.webp",
   "cdn.metabase.com/learn/images/sql-case/case-expression.png",
   "cdn.metabase.com/learn/images/sql-cte/multi-level-aggregation.png",
   "cdn.metabase.com/learn/images/sql-cte/snippet.png",
@@ -832,28 +839,28 @@
    "note": "graphique(s) sur série de ventes synthétique (question SQL Données de ventes), tableau de bord Lire les tendances"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/looker-to-metabase-cheat-sheet.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite (dessin d origine en fond, textes masqués et réécrits en Lato ; Explore, Look, LookML, Dashboard gardés en anglais)"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/powerbi-to-metabase-cheat-sheet.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite (dessin d origine en fond, textes masqués et réécrits en blocs HTML Lato, rendu échelle 4 ; termes Power BI gardés en anglais)"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/sql-cheat-sheet.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/tableau-to-metabase-cheat-sheet.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite (dessin d origine en fond, textes masqués et réécrits en Lato ; termes Tableau gardés en anglais)"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/which-chart-to-use.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite"
   },
   "cdn.metabase.com/learn/images/cheat-sheets/which-map-to-use.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite"
   },
   "cdn.metabase.com/learn/images/column-permissions/configure-row-column-security.webp": {
    "statut": "pro",
@@ -1888,8 +1895,8 @@
    "note": "étape Joindre des données Orders + Products (base d’exemple : Product ID = ID)"
   },
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/pivot-spreadsheet-to-db.webp": {
-   "statut": "schema",
-   "note": "grande infographie / aide-mémoire : hors périmètre du redessin, gardée en anglais"
+   "statut": "remplacee",
+   "note": "infographie traduite (dessin d origine, textes masqués et réécrits ; colonnes Année/Catégorie/Ventes comme dimensions-measures-db, produits et montants gardés)"
   },
   "cdn.metabase.com/learn/images/spreadsheets-to-databases/table-totals.webp": {
    "statut": "tiers",
