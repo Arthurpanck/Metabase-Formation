@@ -19,7 +19,7 @@
   "email_prefixe": "admin.demo"
  },
  "montage": {
-  "duree": 75.0,
+  "duree": 104.9,
   "fond": "#4F9CE2",
   "fenetre_largeur": 1611,
   "fenetre_haut": 123,
@@ -27,50 +27,59 @@
   "ecart_ancres_min": 0.02,
   "zoom_courbe": "sortie",
   "fondu_fin": [
-   74.4,
-   75.0
+   300.0,
+   301.0
   ],
   "zooms": [
    [
-    16.0,
-    16.6,
-    20.3,
-    20.9,
+    16.3,
+    16.9,
+    21.2,
+    21.8,
     365,
     470,
     1.4
    ],
    [
-    29.9,
-    30.5,
-    39.9,
-    40.5,
+    35.7,
+    36.3,
+    50.0,
+    50.6,
     365,
     290,
     1.4
    ],
    [
-    45.5,
-    46.1,
-    51.9,
-    52.4,
-    365,
-    290,
-    1.4
-   ],
-   [
-    61.2,
     61.8,
-    68.6,
-    69.2,
+    62.4,
+    70.9,
+    71.5,
+    365,
+    290,
+    1.4
+   ],
+   [
+    80.5,
+    81.1,
+    83.0,
+    83.6,
+    365,
+    290,
+    1.4
+   ],
+   [
+    92.2,
+    92.8,
+    100.4,
+    101.0,
     760,
     335,
     1.35,
     {
      "pan": [
       [
-       65.0,
-       66.0,
+       96.2,
+       97.2,
        420,
        450
       ]
@@ -134,39 +143,10 @@
     "fin": 11.0,
     "fondu": 0.4,
     "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/fin_uni.png",
-    "debut": 69.2,
-    "fin": 75,
-    "fondu": 0,
-    "fondu_entree": 0.5,
-    "revelation": "haut_bas",
-    "bord": 12
-   },
-   {
-    "image": "cartes/fin_fond.png",
-    "debut": 69.4,
-    "fin": 75,
-    "fondu": 0,
-    "fondu_entree": 0.5
-   },
-   {
-    "image": "cartes/fin_elements.png",
-    "debut": 69.5,
-    "fin": 75,
-    "fondu": 0,
-    "fondu_entree": 0.5
-   },
-   {
-    "image": "cartes/fin_titre.png",
-    "debut": 69.6,
-    "fin": 75,
-    "fondu": 0,
-    "fondu_entree": 0.5
    }
   ],
-  "_zooms": "5 zooms d'abord, ramenés à 4 (QA) : réglages du Nombre ; comparaisons + Affichage de la Tendance ; plages de la Jauge ; tableau de bord ×1,35 (ligne des quatre cartes, puis panoramique vers le tableau coloré, sans va-et-vient). Points fixes en px CSS dans la fenêtre, dans la zone sans bande bleue (×1,4 : x 365-1155, y 290-493 ; ×1,35 : x ≥ 416, y 335-451)."
+  "_zooms": "5 zooms d'abord, ramenés à 4 (QA) : réglages du Nombre ; comparaisons + Affichage de la Tendance ; plages de la Jauge ; tableau de bord ×1,35 (ligne des quatre cartes, puis panoramique vers le tableau coloré, sans va-et-vient). Points fixes en px CSS dans la fenêtre, dans la zone sans bande bleue (×1,4 : x 365-1155, y 290-493 ; ×1,35 : x ≥ 416, y 335-451). v2 (gestes calmes, 104,6 s) : mêmes zooms recalés + zoom sur l'objectif de la Progression ; dézoom final avant « À suivre ».",
+  "_fondu_fin": "v2 : pas de fondu ni de carte de fin (l'intégration de la playlist ajoute la carte « Merci d'avoir regardé ! ») ; fondu_fin repoussé après la fin"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

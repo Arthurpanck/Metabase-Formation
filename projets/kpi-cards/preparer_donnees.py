@@ -61,6 +61,12 @@ def q(nom, requete, display='table', vs=None, tdb=None, desc=None):
         'dataset_query': {'database': 1, 'type': 'query', 'query': requete}})
 
 
+# Fenêtre FIXE (v2, 01/12/2026) : « 12 mois précédents » / « mois dernier » glissaient avec la date du jour (base
+# d'exemple à dates fixes) et changeaient les valeurs filmées (20,6k, 354) que disent la voix et le schéma animé. On fige
+# la fenêtre de la prise d'origine (23/11/2026) : nov. 2025 → oct. 2026, et oct. 2026 pour la Progression.
+DEBUT_12M, DEBUT_MOIS, FIN_MOIS = '2025-11-01', '2026-10-01', '2026-10-31'
+
+
 def preparer():
     api('PUT', '/setting/custom-formatting', {"value": {"type/Number": {"number_separators": ", "}}})
     api('PUT', '/setting/site-url', {"value": base})          # PIÈGES v63 : liens absolus sur l'instance réelle
@@ -77,12 +83,12 @@ def preparer():
     c1 = q("Chiffre d'affaires", {'source-table': ORD, 'aggregation': [['sum', total]]}, 'scalar', tdb=did)
     c2 = q("Chiffre d'affaires par mois", {'source-table': ORD, 'aggregation': [['sum', total]],
                                             'breakout': [['field', cree, {'temporal-unit': 'month'}]],
-                                            'filter': ['time-interval', ['field', cree, None], -12, 'month']},
+                                            'filter': ['between', ['field', cree, None], DEBUT_12M, FIN_MOIS]},
            'line', tdb=did)
     c3 = q("Note moyenne des produits", {'source-table': PROD, 'aggregation': [['avg', ['field', F['PRODUCTS', 'RATING'], None]]]},
            'scalar', tdb=did)
     c4 = q("Commandes du mois dernier", {'source-table': ORD, 'aggregation': [['count']],
-                                                  'filter': ['time-interval', ['field', cree, None], -1, 'month']},
+                                                  'filter': ['between', ['field', cree, None], DEBUT_MOIS, FIN_MOIS]},
            'scalar', tdb=did)
     c5 = q("Ventes par catégorie", {'source-table': ORD, 'aggregation': [['sum', total], ['count']], 'breakout': [categorie]},
            'table', vs={'table.column_formatting': [
