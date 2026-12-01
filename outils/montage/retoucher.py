@@ -18,6 +18,7 @@ spec.json = {
          # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
   ],
   "intervalles": [[0.0, 2.5], [301.2, "fin"]],   # coupes explicites (s, vidéo d'entrée) : image + son ; "fin" = jusqu'au bout
+  "prolonger_fin": 0.9,      # tient la dernière image 0,9 s en silence (coupe juste après le dernier mot)
   "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
   "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}]  # PNG 1920×1080 RGBA
 }
@@ -260,6 +261,11 @@ def main():
                      f"apad,atrim=duration={dg:.3f}[gela]")
         parts.append('[gelv][gela]')
     chain.append(''.join(parts) + f"concat=n={nv}:v=1:a=1[vo][ao]")
+    if spec.get('prolonger_fin'):   # dernière image tenue X s, en silence (coupe juste avant une carte de fin en fondu)
+        x = float(spec['prolonger_fin'])
+        chain[-1] = chain[-1].replace('[vo][ao]', '[vc][ac]')
+        chain.append(f"[vc]tpad=stop_mode=clone:stop_duration={x:.3f}[vo]")
+        chain.append(f"[ac]apad=pad_dur={x:.3f}[ao]")
     os.makedirs(os.path.dirname(os.path.abspath(S)), exist_ok=True)
     cmd = ['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', ';'.join(chain), '-map', '[vo]', '-map', '[ao]',
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30',
