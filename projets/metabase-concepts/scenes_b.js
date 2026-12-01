@@ -264,7 +264,7 @@ module.exports = (M) => {
       };
       const ajoute = async (t, nom) => {
         const n = await page.getByTestId('dashcard').count();
-        await at(t - 0.55); await defiler(item(nom));
+        await at(t - 0.3); await defiler(item(nom));   // ralenti : défilement après le clic précédent
         await clickAt(t, item(nom), { dur: 0.25 });
         await page.waitForFunction((n) => document.querySelectorAll('[data-testid=dashcard]').length > n, n, { timeout: 15000 });
       };
