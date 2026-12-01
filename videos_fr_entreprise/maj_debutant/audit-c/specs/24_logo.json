@@ -1,0 +1,59 @@
+{
+ "entree": "travail/audit-c/out/24_lent.mp4",
+ "sortie": "travail/audit-c/out/24_final.mp4",
+ "controle": "travail/audit-c/ctrl24",
+ "logos": [
+  {
+   "debut": 0,
+   "fin": 6.3,
+   "ref": 3.0,
+   "x0": 908,
+   "y0": 105,
+   "pas": 26,
+   "r": 9,
+   "ancien": [
+    "..o..",
+    "ooxoo",
+    "oxooo",
+    "ooxoo",
+    "oxoxo",
+    "..o.."
+   ],
+   "damier": true,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  {
+   "debut": 68.18,
+   "fin": 75.28,
+   "ref": 72.88,
+   "x0": 468,
+   "y0": 435,
+   "pas": 26,
+   "r": 9,
+   "ancien": [
+    "..o..",
+    "ooxoo",
+    "oxooo",
+    "ooxoo",
+    "oxoxo",
+    "..o.."
+   ],
+   "damier": true,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  }
+ ]
+}
