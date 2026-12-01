@@ -12,9 +12,12 @@ spec.json = {
   "ops": [
     {"type": "couper",    "texte": "phrase exacte dite dans la vidéo"},          # retire image + son
     {"type": "remplacer", "texte": "phrase dite", "clip": "nouvelle.mp3"},       # son remplacé, image inchangée
+         # "avance": 0.4 -> la prise commence 0,4 s plus tôt, dans la pause qui précède (garde ≥ 0,25 s après le mot d'avant)
+    {"type": "ajouter", "t": 0.3, "clip": "accroche.mp3"},   # réplique posée sur une image sans voix (pas de localisation)
     {"type": "couper_jusqu_a_la_fin", "texte": "début du passage", "clip": "conclusion.mp3", "couper_des": 226.0}
          # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
   ],
+  "intervalles": [[0.0, 2.5], [301.2, "fin"]],   # coupes explicites (s, vidéo d'entrée) : image + son ; "fin" = jusqu'au bout
   "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
   "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}]  # PNG 1920×1080 RGBA
 }
@@ -129,7 +132,18 @@ def main():
     reps = json.load(open(spec['script']))['repliques'] if spec.get('script') else []
     coupes, sons, gel = [], [], None      # coupes : [(a, b)] ; sons : [(t, clip, gain_db)] ; gel : (t, durée, clip, gain)
     muets = []
-    for op in spec['ops']:
+    for a, b in spec.get('intervalles', []):   # coupes à des instants connus (blanc de début, fin trop longue…)
+        b = dur if b == 'fin' else min(dur, float(b))
+        coupes.append((max(0.0, float(a)), b)); print(f"  [instant] couper {float(a):.2f}-{b:.2f}")
+    for op in [o for o in spec.get('ops', []) if o['type'] == 'ajouter']:
+        # réplique ajoutée sur une image sans voix (accroche) : posée à l'instant t, au niveau de la parole des 10 s suivantes
+        clip = audio(op['clip'], SR); t0 = float(op['t']); lc = len(clip) / SR
+        g = rms_db(a48[int(t0 * SR):int(min(dur, t0 + 10) * SR)]) - rms_db(clip)
+        voix = rms_db(a48[int(t0 * SR):int((t0 + lc) * SR)]) - rms_db(a48[int(t0 * SR):int(min(dur, t0 + 10) * SR)])
+        sons.append((t0, op['clip'], g))
+        print(f"  [ajout] {op['clip']} à {t0:.2f} s ({lc:.2f} s, gain {g:+.1f} dB)"
+              + (" ATTENTION : de la voix existe déjà à cet endroit" if voix > -15 else ''))
+    for op in [o for o in spec.get('ops', []) if o['type'] != 'ajouter']:
         t_app = op.get('t')
         if t_app is None:
             cn = ' '.join(norm(op['texte']))
@@ -149,6 +163,8 @@ def main():
             clip = audio(op['clip'], SR)
             lc = len(clip) / SR
             fin_orig = caler(a48, L['fin'] + 0.02, +1)
+            if op.get('avance'):     # prise un peu plus longue : elle commence plus tôt, dans la pause qui précède
+                a = max(a - float(op['avance']), (L['precedent'] or 0) + 0.25)
             dispo = (L['suivant'] - 0.12 if L['suivant'] else dur) - a
             g = rms_db(a48[int(a * SR):max(int(fin_orig * SR), int(a * SR) + SR // 2)]) - rms_db(clip)
             if lc > dispo + 0.05:
