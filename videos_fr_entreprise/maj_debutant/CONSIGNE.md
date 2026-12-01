@@ -130,3 +130,42 @@ Suppressions : 02 (fusionnée dans 01), 10 (doublon de 09), 18 (filtre booléen)
 la 05 devient 03, la 04 « Trouver ses données » part en fin de playlist (avant les raccourcis clavier). Carte de fin
 « Merci d'avoir regardé ! » avec le vrai logo Metabase ajoutée à toutes les vidéos ; fins resserrées. Mise à jour de
 `PLAYLISTS.md`, `playlists.json`, `README.md`, `RETOUCHES.md`, `docs/RETEX.md`. QA finale.
+
+## Vague 2 (lancée après les premières livraisons)
+
+Mêmes règles communes (1 à 9). Branches `claude/debutant-<tache>`, rapport `videos_fr_entreprise/maj_debutant/<tache>.md`.
+Chaque vidéo n'est confiée qu'à une seule session : ne modifier aucune autre vidéo.
+
+**Logo Metabase.** Le vrai logo est le motif `["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]` **sans damier**
+(x = plein : bleu sur fond clair, blanc sur fond bleu ; o = pâle). L'ancien motif inventé (`"ooxoo", "oxooo"…` en
+damier) est faux ; il reste dans des vidéos déjà rendues (cartes de titre, cartes de section, logo en fondu de fin, carte
+récapitulative). Corrigé dans `composer.py` (`LOGO_METABASE`) et dans les `cartes.py` / `carte_intro.py` des projets
+(commit 9a39e0d). Logo officiel complet (points + mot « Metabase ») : `outils/montage/carte_fin/logo_metabase.svg`.
+Correction d'une vidéo déjà rendue sans nouvelle prise : incrustation (`retoucher.py`, `incrustations`) d'un patch
+redessiné au même endroit, même taille, même fond (ombre et dégradé compris, voir RETEX §76), avec les mêmes fondus.
+
+**Audit de lisibilité** (règle 7) : relever pour chaque vidéo les passages où le curseur traverse l'écran en moins de
+≈ 0,5 s, où deux clics s'enchaînent à moins de ≈ 0,8 s sans que la voix les décrive, ou où un menu s'ouvre et se ferme
+trop vite pour être lu (relevé à 10 images/s minimum, position du curseur par différence d'images). Corriger **seulement**
+les passages réellement trop rapides : nouvelle prise du passage (projet `scenes.js`, recalage `composer.py`), ou image
+figée / ralenti propre + courte réplique Clémence qui décrit le geste. Ne pas toucher à ce qui est déjà lisible. Lister
+dans le rapport chaque passage relevé, la décision et la mesure avant / après.
+
+- **V2-1 `trouver`** — vidéo 04 « Trouver ses données » (`how-to-explore-data-in-metabase`) : nouvelle prise complète,
+  version communautaire, **aucun élément Pro / Enterprise ni à l'image ni dans la voix** (pas de collection « Analyses
+  d'utilisation », pas de modèles vérifiés, pas de collection officielle), gestes lisibles. Repartir de la version livrée
+  par S8 (voix déjà sans Pro, voir `maj_debutant/retouches.md`). Cette vidéo passera en fin de playlist Débutant (avant
+  les raccourcis clavier) : supposer que le spectateur sait déjà poser une question et créer un tableau de bord ; on peut
+  resserrer (viser 5 min au plus). Garder la palette de commandes (Ctrl+K) en bonne place.
+- **V2-2 `audit-a`** — audit de lisibilité + logos : vidéos 05, 06, 07, 08.
+- **V2-3 `audit-b`** — audit de lisibilité + logos : vidéos 09, 12, 13, 15.
+- **V2-4 `audit-c`** — audit de lisibilité + logos : vidéos 17, 20, 23, 24, 25 (la 24 finit sur une carte « Merci de
+  votre attention ! » à l'ancien logo : la garder si la voix y est dite, mais avec le bon logo ; ou la couper après la
+  dernière phrase utile si l'intégration ajoute la carte « Merci d'avoir regardé ! » juste après).
+- **V2-5 `qa-a`** — QA indépendante des vidéos déjà refaites 11 (anneau), 19 (regroupement temporel), 21 (export) :
+  regarder chaque vidéo en entier (planches à 2 images/s + transcription), vérifier règle 7, logo, voix (naturelle, sans
+  mention de version / nouveauté / YouTube, terminologie à l'écran), raccords, début et fin. Corriger soi-même ce qui est
+  net et local ; signaler le reste. Le projet et les rapports des sessions S3, S4, S7 sont dans le dépôt.
+
+Vague 3 (à la livraison de 01, 03, 16) : QA indépendante de la vidéo d'ouverture, QA de 03 / 14 / 16, puis QA globale
+de la playlist assemblée.
