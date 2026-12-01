@@ -52,8 +52,8 @@ collection « Ventes » avec 4 copies), `anchors_reference.json`, `raw_reference
 - Squelettes gris ≈ 0,6 s après chaque changement d'unité (comme l'original), et au dernier changement (60,1-60,7 s).
 - « Puis « Année », ou « Semaine » » : le clic sur « Semaine » arrive ≈ 0,4 s après le mot (il faut rouvrir le menu entre les deux).
 - Metabase **0.65.8** (les autres vidéos de la playlist sont en 0.65.6.x) : pas d’écart constaté sur ces écrans par rapport à la version précédente de la vidéo.
-- Le glossaire `i18n/metabase-v0.65.8/` extrait ici n'est pas committé (fichier partagé, hors de la tâche) ; le lien
-  `i18n/actuel` est laissé tel quel.
+- Glossaire `i18n/metabase-v0.65.8/fr.json` extrait ici et committé (comme les autres versions) ; le lien partagé
+  `i18n/actuel` n'est pas modifié (il pointe toujours vers la version précédente).
 - Durée nettement plus longue (61,4 s au lieu de 35,9 s) : à reporter dans `PLAYLISTS.md` / `playlists.json` à l'intégration.
 
 ## Pour RETEX
