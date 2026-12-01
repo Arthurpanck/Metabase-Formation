@@ -27,6 +27,7 @@ Fichier livré : videos_fr_entreprise/1-debutant/14 - Cartes d'indicateurs Metab
   (0,02) et `composer.py` ignorait l'ancre suivante, si bien que l'ancienne page restait 1 s de trop à la coupe vers la
   Tendance. Correction reportée aussi dans `anchors_reference.json` (4 ancres, même effet). `recaler(t)` après chaque coupe
   (PIÈGES v68).
+- **Logo de la carte de titre** : branche de base fusionnée (commit 9a39e0d, vrai motif de points Metabase), `cartes.py` relancé, `cartes/intro_titre.png` régénéré et vérifié à l'image ; vidéo rendue à nouveau (mêmes durée et LUFS).
 - `storyboard.json` : instants recalés sur la v2 (`t_v1` / `fin_v1` conservés) ; `README.md` du projet complété (section v2).
 
 ## Contrôles
