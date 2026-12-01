@@ -97,13 +97,13 @@ el.paste(vg, (x0, y0), msk)
 
 
 def logo(d, cx, cy, pas=26, r=9, plein=(80, 158, 227), pale=(190, 215, 240)):
-    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
     x0_, y0_ = cx - 2 * pas, cy - 2.5 * pas
     for i, l in enumerate(motif):
         for j, ch in enumerate(l):
             if ch != '.':
                 x, y = x0_ + j * pas, y0_ + i * pas
-                p = ch == 'x' or (ch == 'o' and (i + j) % 2 == 0)
+                p = ch == 'x'
                 d.ellipse((x - r, y - r, x + r, y + r), fill=plein if p else pale)
 
 
