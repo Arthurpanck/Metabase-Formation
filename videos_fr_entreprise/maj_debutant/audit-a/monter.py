@@ -114,56 +114,53 @@ def trouver_curseur(f, prev=None):
     return b
 
 
-def ralentir(frames, k):
-    """frames : liste d'images BGR (30 i/s) d'un trajet ; renvoie round(len*k) images, curseur redessiné"""
+def ralentir(frames, k, seuil=0.72):
+    """frames : liste d'images BGR (30 i/s) d'un trajet ; renvoie round(len*k) images, curseur redessiné.
+    Seules les images où le curseur est bien détecté (score >= seuil) servent de fond et de modèle ; les positions
+    sont interpolées dans le temps entre ces images. Sans assez d'images fiables : simple répétition d'images."""
     n = len(frames)
     det, prev = [], None
     for f in frames:
         d = trouver_curseur(f, prev)
         det.append(d); prev = (d[1], d[2]) if d[0] > 0.7 else None
-    # images sans curseur : la zone du curseur est prise dans l'image la plus proche où le curseur est loin
-    nets = []
-    for i, f in enumerate(frames):
-        sc, x, y, nom, s, m = det[i]
-        g = f.copy()
-        if sc > 0.6:
-            h, w = m.shape
-            xa, ya, xb, yb = max(0, x - 3), max(0, y - 3), min(W, x + w + 3), min(H, y + h + 3)
-            for j in sorted(range(n), key=lambda j: abs(j - i)):
-                if j == i: continue
-                sj, xj, yj, _, _, mj = det[j]
-                hj, wj = mj.shape
-                if xj + wj + 3 < xa or xj - 3 > xb or yj + hj + 3 < ya or yj - 3 > yb:
-                    g[ya:yb, xa:xb] = frames[j][ya:yb, xa:xb]
-                    break
-        nets.append(g)
     N = int(round(n * k))
+    bons = [i for i in range(n) if det[i][0] >= seuil]
+    if len(bons) < max(3, n // 2):
+        print(f'   ralenti : curseur peu détecté ({len(bons)}/{n} images), répétition d\'images')
+        return [frames[min(n - 1, int(u / k))].copy() for u in range(N)], det
+    PT = {'fleche': (8, 4), 'main': (32, 8)}   # pointe dans le gabarit ×4 (cursor.js)
+    def boite(d):
+        h, w = d[5].shape; return d[1] - 3, d[2] - 3, d[1] + w + 3, d[2] + h + 3
+    # image sans curseur : la zone du curseur est prise dans l'image fiable la plus proche où le curseur est ailleurs
+    nets = {}
+    for i in bons:
+        g = frames[i].copy(); xa, ya, xb, yb = boite(det[i]); xa, ya = max(0, xa), max(0, ya)
+        for j in sorted(bons, key=lambda j: abs(j - i)):
+            if j == i: continue
+            xc, yc, xd, yd = boite(det[j])
+            if xd < xa or xc > xb or yd < ya or yc > yb:
+                g[ya:yb, xa:xb] = frames[j][ya:yb, xa:xb]; break
+        nets[i] = g
+    tb = np.array(bons, float)
+    xs = np.array([det[i][1] + PT[det[i][3]][0] * det[i][4] for i in bons]); ys = np.array([det[i][2] + PT[det[i][3]][1] * det[i][4] for i in bons])
     out = []
-    # interpolation sur la POINTE du curseur (origine différente pour la flèche et la main, cursor.js)
-    PT = {'fleche': (8, 4), 'main': (32, 8)}   # pointe dans le gabarit ×4
-    xs = np.array([d[1] + PT[d[3]][0] * d[4] for d in det], float); ys = np.array([d[2] + PT[d[3]][1] * d[4] for d in det], float)
     for u in range(N):
-        s_ = u / k                       # position fractionnaire dans la séquence d'origine
-        i = min(n - 1, int(round(s_)))   # image de fond et sprite : la plus proche
-        i0 = min(n - 1, int(np.floor(s_))); i1 = min(n - 1, i0 + 1); fr = s_ - i0
-        x = xs[i0] + (xs[i1] - xs[i0]) * fr; y = ys[i0] + (ys[i1] - ys[i0]) * fr
+        s_ = u / k
+        i = min(bons, key=lambda j: abs(j - s_))          # fond et sprite : image fiable la plus proche
+        x = float(np.interp(s_, tb, xs)); y = float(np.interp(s_, tb, ys))
         sc, xi, yi, nom, s, m = det[i]
         img = nets[i].copy()
-        if sc > 0.6:
-            h, w = m.shape
-            spr = frames[i][yi:yi + h, xi:xi + w].astype(np.float32)
-            # décalage sous-pixel : on déplace le sprite et son masque
-            x -= PT[nom][0] * s; y -= PT[nom][1] * s
-            xr, yr = int(np.floor(x)), int(np.floor(y)); dx, dy = x - xr, y - yr
-            M = np.float32([[1, 0, dx], [0, 1, dy]])
-            spr2 = cv2.warpAffine(spr, M, (w + 1, h + 1), borderMode=cv2.BORDER_REPLICATE)
-            m2 = cv2.warpAffine(m, M, (w + 1, h + 1))[..., None]
-            ya, xa = yr, xr
-            yb, xb = min(H, ya + h + 1), min(W, xa + w + 1)
-            if ya >= 0 and xa >= 0:
-                zone = img[ya:yb, xa:xb].astype(np.float32)
-                hh, ww = zone.shape[:2]
-                img[ya:yb, xa:xb] = np.clip(zone * (1 - m2[:hh, :ww]) + spr2[:hh, :ww] * m2[:hh, :ww], 0, 255).astype(np.uint8)
+        h, w = m.shape
+        spr = frames[i][yi:yi + h, xi:xi + w].astype(np.float32)
+        x -= PT[nom][0] * s; y -= PT[nom][1] * s
+        xr, yr = int(np.floor(x)), int(np.floor(y)); dx, dy = x - xr, y - yr
+        Mt = np.float32([[1, 0, dx], [0, 1, dy]])
+        spr2 = cv2.warpAffine(spr, Mt, (w + 1, h + 1), borderMode=cv2.BORDER_REPLICATE)
+        m2 = cv2.warpAffine(m, Mt, (w + 1, h + 1))[..., None]
+        if yr >= 0 and xr >= 0:
+            yb, xb = min(H, yr + h + 1), min(W, xr + w + 1)
+            zone = img[yr:yb, xr:xb].astype(np.float32); hh, ww = zone.shape[:2]
+            img[yr:yb, xr:xb] = np.clip(zone * (1 - m2[:hh, :ww]) + spr2[:hh, :ww] * m2[:hh, :ww], 0, 255).astype(np.uint8)
         out.append(img)
     return out, det
 
