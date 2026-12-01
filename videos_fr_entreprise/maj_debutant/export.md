@@ -23,14 +23,21 @@ Fichier livré : videos_fr_entreprise/1-debutant/21 - Exporter les données d'un
     ni les onglets, qui se surlignent au survol ;
   - « Télécharger » est aussi cliqué pour le tableau croisé, sur « le tableau arrive tel quel » (41,25 s). La fenêtre se ferme
     et le toast « Terminé ! » apparaît avant la conclusion ; le curseur quitte ensuite la cellule surlignée.
-- **Voix : inchangée, aucune génération ElevenLabs.**
-  - Elle reprend mot pour mot la version précédente, retouche comprise : « Et c'est très pratique : », sans aucune mention de
+- **Voix : reprise de la version précédente, sauf une réplique.**
+  - Elle reprend la version précédente, retouche comprise : « Et c'est très pratique : », sans aucune mention de
     version.
   - La piste vient de la vidéo livrée. Elle est replacée sur les instants de l'original : +0,76 s après 28,2 s, la retouche
     ayant resserré la pause.
   - Le volume est ajusté de +0,5 dB pour atteindre −16 LUFS.
   - `script_fr.json` est mis à jour pour refléter la voix réelle (réplique 26.18).
-- Aucune nouvelle réplique.
+- **Nouvelle réplique** (demande du chef d'orchestre, retrait de l'adjectif « nouvelle ») : « et la case « Garder les données
+  pivotées » : le tableau arrive tel quel. Tout le monde est ravi ! » (au lieu de « et la nouvelle case… »).
+  - Le mot ne pouvait pas être coupé proprement : « la nouvelle case » est enchaîné, sans aucun silence entre les mots.
+  - Une seule génération : Clémence, `eleven_v4`, API REST, 93 caractères. Glossaire à 0 bloquant avant la génération.
+  - Prise calée à 37,64 s, au départ de l'ancienne. Gain +5,9 dB pour rejoindre le niveau de parole de la piste, crêtes
+    limitées à −3 dBFS.
+  - Elle finit à 43,5 s, avant « À bientôt ! » (45,2 s). « Le tableau arrive tel quel » tombe à 40,46 s, avant le clic
+    « Télécharger » (41,25 s).
 
 ## Contrôles
 - **Images** vérifiées (debug `--explore` + vidéo finale) :
@@ -44,7 +51,8 @@ Fichier livré : videos_fr_entreprise/1-debutant/21 - Exporter les données d'un
 - **Rien de parasite** : aucune barre de navigateur ni bulle de téléchargement Chrome (le téléchargement est neutralisé,
   2 exports comptés).
 - **Transcription Whisper** (`small`, fr) de la vidéo livrée : les 10 répliques sont reconnues dans l'ordre, et
-  « nouveauté », « Metabase 51 » et « version » ne sont jamais entendus.
+  « nouvelle », « nouveauté », « Metabase 51 » et « version » ne sont jamais entendus (« Et la case, garder les données
+  pivotées » reconnu à 37,70 s).
 - **Format** : 1920×1080, 30 i/s, H.264 yuv420p (`libx264 -preset medium -crf 17`), AAC 48 kHz, **−16,0 LUFS** intégré.
   La voix commence à 0,46 s et la vidéo s'arrête 1,1 s après le dernier mot.
 - **Glossaire** : `glossaire.py verifier script_fr.json … --ecran travail/dl/ecran2` donne **0 bloquant**, avec le glossaire
@@ -52,8 +60,8 @@ Fichier livré : videos_fr_entreprise/1-debutant/21 - Exporter les données d'un
   committé, et le lien `i18n/actuel` n'est pas modifié.
 
 ## Écarts connus
-- **Réplique gardée telle quelle** : « et la nouvelle case « Garder les données pivotées » ». L'adjectif « nouvelle »
-  subsiste ; on aurait pu le retirer en régénérant cette seule réplique.
+- **Survol légèrement tardif** : le curseur se pose sur « Garder les données pivotées » 0,3 s après le mot (38,9 s pour
+  38,58 s), la nouvelle prise étant un peu plus rapide ; la prise n'a pas été refaite.
 - **Clic « Télécharger » ajouté** pour le tableau croisé, que l'original ne fait pas (voir plus haut).
 - **Disposition différente de l'exemple d'origine** : les deux cartes sont côte à côte et les cartes de chiffres sont sous
   elles (format paysage).
@@ -64,7 +72,7 @@ Fichier livré : videos_fr_entreprise/1-debutant/21 - Exporter les données d'un
 
 ## Pour RETEX
 - Pour refaire un short vertical en paysage : garder la voix de la vidéo livrée (piste extraite et replacée sur les instants
-  de l'original) suffit quand le texte ne change pas. Cela ne coûte aucun crédit ElevenLabs.
+  de l'original) suffit quand le texte ne change pas. Seules les répliques modifiées coûtent des crédits ElevenLabs.
 - Le tableau de bord d'exemple passe en `"width": "full"`, avec des cartes côte à côte, pour que deux cartes filmées tiennent
   dans 1600×900 sans défilement.
 - `composer.py` applique un fondu de fin par défaut à `duree − 2,9 s`. Pour une vidéo sans carte de fin, il faut repousser
