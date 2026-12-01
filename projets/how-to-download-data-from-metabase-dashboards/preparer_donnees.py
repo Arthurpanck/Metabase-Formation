@@ -34,9 +34,13 @@ O_ID, O_CREATED, O_QTY, O_PRODUCT, O_USER = 9, 13, 2, 14, 11
 P_ID, P_TITLE, P_CATEGORY, P_STATE = 8, 17, 18, 1
 EX = 1   # tableau de bord d'exemple
 PIVOT = 10   # « Orders according to source per quarter » (tableau croisé)
-# rangées fixes de l'onglet 1 (idempotent) : tableau croisé en 14, puis « Analyse approfondie » et ses cartes décalées de 8
-RANGEES = {PIVOT: 14, 20: 24, 13: 24, 24: 31}
-RANGEES_TEXTE = {'Analyse approfondie': 22, 'Widget et Gizmo': 23}
+# disposition fixe de l'onglet 1 (idempotent), version paysage 1600×900 CSS (refaite en 2026 pour la playlist entreprise) :
+# sous les deux titres, le graphique mixte et le tableau croisé CÔTE À CÔTE (rangée 2), pour que les deux cartes filmées
+# tiennent à l'écran sans défilement ; les 3 cartes de chiffres passent dessous, puis « Analyse approfondie ».
+# card_id -> (rangée, colonne, largeur, hauteur)
+DISPO = {12: (2, 0, 13, 8), PIVOT: (2, 13, 11, 8), 15: (10, 0, 8, 4), 17: (10, 8, 9, 4), 39: (10, 17, 7, 4),
+         20: (16, 0, 12, 7), 13: (16, 12, 12, 7), 24: (23, 0, 24, 7)}
+RANGEES_TEXTE = {'Analyse approfondie': 14, 'Widget et Gizmo': 15}
 
 NOMS = {  # questions d'exemple visibles (mêmes traductions que les vidéos 001 / 002)
     15: "Chiffre d'affaires par trimestre", 34: "Remises accordées par trimestre", 30: "Clients uniques par mois",
@@ -102,14 +106,18 @@ def exemple_initial(ids):
             maps.append({"parameter_id": P_LOC, "card_id": c['card_id'], "target": ids['loc_cartes'][str(c['card_id'])]})
         dc = ({k: c[k] for k in ('id', 'card_id', 'row', 'col', 'size_x', 'size_y', 'dashboard_tab_id', 'series')}
               | {"visualization_settings": vs, "parameter_mappings": maps})
-        # 014 : comme l'original, le tableau croisé « Commandes par source et par trimestre » juste sous le graphique
-        # « Chiffre d'affaires et commandes dans le temps » (rangée 14), tout le dessous de l'onglet décalé de 8 rangées
+        # 014 : comme l'original, le tableau croisé « Commandes par source et par trimestre » visible en même temps que le
+        # graphique « Chiffre d'affaires et commandes dans le temps » (ici à côté de lui : format paysage)
         if c['dashboard_tab_id'] == t1:
             txt = (vs.get('text') or '')
-            r = RANGEES.get(c.get('card_id')) if c.get('card_id') else next((v for k, v in RANGEES_TEXTE.items() if txt.startswith(k)), None)
-            if r is not None: dc['row'] = r
+            if c.get('card_id') in DISPO:
+                dc['row'], dc['col'], dc['size_x'], dc['size_y'] = DISPO[c['card_id']]
+            else:
+                r = next((v for k, v in RANGEES_TEXTE.items() if txt.startswith(k)), None)
+                if r is not None: dc['row'] = r
         dcs.append(dc)
     api('PUT', f'/dashboard/{EX}', {"name": "Aperçu e-commerce", "description": "Vue d'ensemble des données d'exemple et de ventes fictives",
+                                    "width": "full",   # paysage : pleine largeur (sinon 1 048 px CSS centrés)
                                     "parameters": PARAMS, "dashcards": dcs,
                                     "tabs": [{"id": t1, "name": "Vue d'ensemble"}, {"id": t2, "name": "Performance du portefeuille"},
                                              {"id": t3, "name": "Démographie"}]})
