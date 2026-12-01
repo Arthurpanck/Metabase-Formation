@@ -1,185 +1,220 @@
 {
- "_doc": "[debut, fin, texte] en secondes (timeline finale = voix assemblée), \\N = saut de ligne, ≤ 42 caractères par ligne ; non rendus à l'image. Texte = script_fr.json (texte, pas texte_oral).",
+ "_doc": "[debut, fin, texte] en secondes (timeline finale = voix assemblée), \\N = saut de ligne, ≤ 42 caractères par ligne ; non rendus à l'image. Texte = script_fr.json (texte, pas texte_oral). Généré par sous_titres.py.",
  "sous_titres": [
   [
    0.4,
-   4.13,
-   "Bienvenue dans Metabase ! En\\Ntrois minutes : une question,"
+   4.9,
+   "Bienvenue dans Metabase ! En trois\\Nminutes : une question, un graphique, un"
   ],
   [
-   4.13,
-   7.48,
-   "un graphique, un tableau\\Nde bord… et on le partage."
+   4.9,
+   6.94,
+   "tableau de bord… et on le partage."
   ],
   [
-   7.98,
-   13.69,
+   7.64,
+   12.5,
    "Notre fil rouge : une boutique en ligne.\\NSes commandes sont dans la base d'exemple."
   ],
   [
-   14.19,
-   17.66,
+   13.22,
+   15.62,
    "Ouvrons la table des commandes : Orders."
   ],
   [
-   18.16,
-   21.56,
-   "Une ligne par commande. Un\\Nclic sur la colonne Total,"
+   16.32,
+   19.88,
+   "Une ligne par commande. Un clic sur la\\Ncolonne Total, puis"
   ],
   [
-   21.56,
-   23.62,
-   "puis « Somme au fil du temps »…"
+   19.88,
+   21.48,
+   "« Somme au fil du temps »…"
   ],
   [
-   24.62,
-   28.8,
+   22.22,
+   26.14,
    "… et voilà déjà un graphique : la valeur\\Ndes commandes ne cesse de grimper !"
   ],
   [
-   29.3,
-   35.49,
+   26.84,
+   32.5,
    "Un autre graphique ? Un clic suffit : des\\Nbarres, une aire… ou de nouveau la courbe."
   ],
   [
-   39.48,
-   42.15,
+   35.35,
+   37.51,
    "Enregistrons-la, avec un nom parlant…"
   ],
   [
-   43.41,
-   45.48,
-   "… dans la collection « Boutique Acme »,"
+   39.01,
+   42.83,
+   "… dans la collection « Boutique Acme », et\\Ndans un nouveau tableau de bord :"
   ],
   [
-   45.48,
-   48.24,
-   "et dans un nouveau tableau\\Nde bord : « Nos stats »."
+   42.83,
+   43.53,
+   "« Nos stats »."
   ],
   [
-   55.03,
-   59.62,
+   44.95,
+   48.43,
+   "Je le crée, je le sélectionne… et\\Nj'enregistre."
+  ],
+  [
+   50.25,
+   54.41,
    "Voici notre tableau de bord, avec son\\Npremier graphique. Je le sauvegarde."
   ],
   [
-   60.32,
-   65.14,
-   "Deuxième question : d'où viennent\\Nnos grosses commandes ? « Nouveau » :"
+   55.11,
+   59.88,
+   "Deuxième question : d'où viennent nos\\Ngrosses commandes ? « Nouveau » :"
   ],
   [
-   65.14,
-   70.51,
+   59.88,
+   65.11,
    "« Requête SQL », si vous aimez coder… ou\\N« Question », sans une ligne de code."
   ],
   [
-   71.01,
-   75.56,
-   "Je pars des commandes, Orders, et\\Nje joins les clients : People."
+   65.81,
+   69.29,
+   "Je pars des commandes, Orders, et je joins\\Nles clients :"
   ],
   [
-   79.01,
-   83.78,
-   "Un filtre : je ne garde que les\\Ncommandes dont le Total dépasse 100…"
+   72.8,
+   73.6,
+   "People."
   ],
   [
-   88.1,
-   91.99,
-   "… puis je compte le\\N« Nombre de lignes », par État : State."
+   73.92,
+   78.28,
+   "Un filtre : je ne garde que les commandes\\Ndont le Total dépasse 100…"
   ],
   [
-   96.67,
-   100.46,
-   "« Visualiser »… et Metabase\\Nchoisit tout seul une carte !"
+   78.98,
+   82.06,
+   "« Supérieur à » 100… et j'ajoute le\\Nfiltre."
   ],
   [
-   100.96,
-   105.71,
-   "Le Texas arrive en tête,\\Navec 393 grosses commandes."
+   82.87,
+   85.51,
+   "… puis je compte le « Nombre de lignes »,\\Npar État :"
   ],
   [
-   106.21,
-   109.37,
-   "J'enregistre cette carte, elle\\Naussi, dans « Nos stats »."
+   90.03,
+   90.83,
+   "State."
   ],
   [
-   112.48,
-   116.92,
-   "Nos deux graphiques sont côte à\\Ncôte. Je les agrandis à mon goût…"
+   91.29,
+   94.93,
+   "« Visualiser »… et Metabase choisit tout\\Nseul une carte !"
   ],
   [
-   119.91,
-   126.87,
-   "… j'ajoute un filtre de date,\\Nrelié aux deux graphiques…"
+   95.63,
+   99.85,
+   "Le Texas arrive en tête, avec 393 grosses\\Ncommandes."
   ],
   [
-   131.52,
-   132.93,
+   100.55,
+   103.49,
+   "J'enregistre cette carte, elle aussi, dans\\N« Nos stats »."
+  ],
+  [
+   106.49,
+   109.97,
+   "Nos deux graphiques sont côte à côte. Je\\Nles agrandis à mon goût…"
+  ],
+  [
+   113.81,
+   115.11,
+   "… j'ajoute un filtre de date,"
+  ],
+  [
+   116.56,
+   118.46,
+   "… sur la colonne Created At…"
+  ],
+  [
+   120.48,
+   122.04,
+   "relié aux deux graphiques…"
+  ],
+  [
+   124.44,
+   125.24,
    "… et je sauvegarde."
   ],
   [
-   133.43,
-   138.3,
-   "Et tout est interactif ! Sélectionnez\\Nune période sur la courbe…"
+   125.93,
+   129.61,
+   "Et tout est interactif ! Sélectionnez une\\Npériode sur la courbe…"
   ],
   [
-   139.26,
-   143.09,
-   "… et Metabase zoome dessus.\\NPuis retour au tableau de bord."
+   131.84,
+   135.4,
+   "… et Metabase zoome dessus. Puis retour au\\Ntableau de bord."
   ],
   [
-   143.59,
-   147.94,
-   "Un clic sur le Texas :\\N« Ventiler par… », catégorie de produit."
+   136.1,
+   138.8,
+   "Un clic sur le Texas : « Ventiler par… »,"
   ],
   [
-   151.81,
-   155.7,
-   "Au Texas, les Gizmos se vendent\\Nle mieux. Un clic sur la barre :"
+   139.5,
+   140.64,
+   "catégorie de produit."
   ],
   [
-   155.7,
-   157.52,
+   144.21,
+   147.93,
+   "Au Texas, les Gizmos se vendent le mieux.\\NUn clic sur la barre :"
+  ],
+  [
+   147.93,
+   149.61,
    "« Voir ces enregistrements »…"
   ],
   [
-   159.7,
-   161.41,
-   "… et voici les commandes,"
+   151.21,
+   155.93,
+   "… et voici les commandes, une à une. De la\\Ncarte jusqu'au détail, sans écrire une"
   ],
   [
-   161.41,
-   165.94,
-   "une à une. De la carte jusqu'au\\Ndétail, sans écrire une requête !"
+   155.93,
+   156.45,
+   "requête !"
   ],
   [
-   167.44,
-   170.63,
-   "Le filtre de date, maintenant\\N: « 12 derniers mois »…"
+   158.15,
+   162.21,
+   "Le filtre de date, maintenant :\\N« 12 derniers mois »… et tout le tableau"
   ],
   [
-   170.63,
-   173.15,
-   "et tout le tableau de bord se met à jour."
+   162.21,
+   163.45,
+   "de bord se met à jour."
   ],
   [
-   173.65,
-   178.22,
+   164.15,
+   168.53,
    "Reste à partager : « Exporter en PDF »,\\N« Créer un lien public »…"
   ],
   [
-   179.42,
-   183.64,
+   169.23,
+   173.13,
    "… ou un abonnement : le tableau de bord\\Narrive par e-mail, tous les jours."
   ],
   [
-   186.64,
-   190.41,
-   "Voilà : des données brutes\\Nau tableau de bord partagé,"
+   176.08,
+   180.76,
+   "Voilà : des données brutes au tableau de\\Nbord partagé, en quelques clics. À vous de"
   ],
   [
-   190.41,
-   193.0,
-   "en quelques clics. À vous de jouer !"
+   180.76,
+   181.16,
+   "jouer !"
   ]
  ]
 }

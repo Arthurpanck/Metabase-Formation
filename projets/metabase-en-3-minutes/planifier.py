@@ -10,6 +10,7 @@ Source des mots :
   --voix  mots_voix.json         mots de la voix assemblée (Whisper sur voix_fr.wav) : passe finale (instants réels)
   python3 planifier.py --clips travail/<slug>/mots_clips.json --durees travail/<slug>/clips_lead.json [--ecrire]
   python3 planifier.py --voix travail/<slug>/mots_voix.json [--ecrire]   (garde les t du script, recalcule temps.json)
+  --ecarts ecarts.json [--marge 0.15] : durées réelles {geste: [précédent, durée]} relevées sur une prise (anchors.json)
 """
 import json, os, sys, unicodedata, re
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,76 +36,83 @@ G = [
     ('barres', 6, 'barres', 0, 0.0, [('visu', 1.3)]),
     ('aire', 6, 'aire', 0, 0.0, [('barres', 1.15)]),
     ('courbe', 6, 'courbe', 0, 0.0, [('aire', 1.15)]),
-    ('termine_visu', None, None, 0, 0, [('courbe', 1.2), ('_fin6', 0.3)]),
-    ('sauver1', 7, 'enregistrons', 0, 0.3, [('termine_visu', 1.1)]),
+    # QA v5 : plus de clic « Terminé » (termine_visu) : « Sauvegarder » suit directement la courbe
+    ('sauver1', 7, 'enregistrons', 0, 0.3, [('courbe', 1.4), ('_fin6', 0.3)]),
     ('nom1', None, None, 0, 0, [('sauver1', 1.0)]),
     ('taper1', None, None, 0, 0, [('nom1', 0.4)]),           # début de saisie (20 lettres en 1,2 s)
     ('ou1', 8, 'dans', 0, 0.2, [('taper1', 1.6)]),
     ('acme', 8, 'boutique', 0, 0.2, [('ou1', 1.4)]),
     ('nv_tdb', 8, 'nouveau', 0, 0.0, [('acme', 1.2)]),
     ('taper_tdb', 8, 'nos', 0, -0.3, [('nv_tdb', 0.8)]),  # « Nos stats » tapé en 0,7 s
-    ('creer', None, None, 0, 0, [('taper_tdb', 1.5)]),
-    ('selection1', None, None, 0, 0, [('creer', 1.1)]),
-    ('ok1', None, None, 0, 0, [('selection1', 1.1)]),
-    ('survol_tdb', 9, 'graphique', 0, 0.0, [('ok1', 2.2)]),
-    ('sauver_tdb1', 9, 'sauvegarde', 0, 0.2, [('survol_tdb', 1.4)]),
-    ('nouveau', 10, 'nouveau', 0, 0.15, [('sauver_tdb1', 2.8)]),
-    ('sql', 10, 'sql', 0, 0.0, [('nouveau', 1.1)]),
-    ('question', 10, 'question', 1, 0.1, [('sql', 1.1)]),
-    ('sdb2', 11, 'commandes', 0, 0.0, [('question', 1.3)]),
-    ('orders2', 11, 'orders', 0, 0.0, [('sdb2', 1.1)]),
-    ('joindre', 11, 'joins', 0, 0.0, [('orders2', 1.4)]),
-    ('people', 11, 'people', 0, 0.0, [('joindre', 1.5)]),
-    ('filtre', 12, 'filtre', 0, 0.0, [('people', 1.3)]),
-    ('f_total', 12, 'commandes', 0, 0.0, [('filtre', 1.2)]),
-    ('f_op', 12, 'depasse', 0, 0.0, [('f_total', 1.1)]),
-    ('f_sup', None, None, 0, 0, [('f_op', 1.0)]),
+    ('creer', 9, 'cree', 0, 0.0, [('taper_tdb', 1.5)]),             # réplique 9 (QA) : « Je le crée,
+    ('selection1', 9, 'selectionne', 0, 0.0, [('creer', 1.1)]),     #   je le sélectionne…
+    ('ok1', 9, 'enregistre', 0, 0.0, [('selection1', 1.1)]),        #   et j'enregistre. »
+    ('survol_tdb', 10, 'graphique', 0, 0.0, [('ok1', 2.2)]),
+    ('sauver_tdb1', 10, 'sauvegarde', 0, 0.2, [('survol_tdb', 1.4)]),
+    ('nouveau', 11, 'nouveau', 0, 0.15, [('sauver_tdb1', 2.8)]),
+    ('sql', 11, 'sql', 0, 0.0, [('nouveau', 1.1)]),
+    ('question', 11, 'question', 1, 0.1, [('sql', 1.1)]),
+    ('sdb2', 12, 'commandes', 0, 0.0, [('question', 1.3)]),
+    ('orders2', 12, 'orders', 0, 0.0, [('sdb2', 1.1)]),
+    ('joindre', 12, 'joins', 0, 0.0, [('orders2', 1.4)]),
+    ('sdb3', None, None, 0, 0, [('joindre', 1.3)]),                  # QA : « Sample Database » du sélecteur de jointure
+    ('people', 13, 'people', 0, 0.0, [('sdb3', 1.2)]),
+    ('filtre', 14, 'filtre', 0, 0.0, [('people', 1.3)]),
+    ('f_total', 14, 'commandes', 0, 0.0, [('filtre', 1.2)]),
+    ('f_op', 14, 'depasse', 0, 0.0, [('f_total', 1.1)]),
+    ('f_sup', 15, 'superieur', 0, 0.0, [('f_op', 1.0)]),            # réplique 15 (QA) : « Supérieur à » 100…
     ('f_champ', None, None, 0, 0, [('f_sup', 1.0)]),
-    ('f_ajout', None, None, 0, 0, [('f_champ', 1.6)]),
-    ('fonction', 13, 'compte', 0, 0.0, [('f_ajout', 1.3)]),
-    ('nb_lignes', 13, 'nombre', 0, 0.0, [('fonction', 1.1)]),
-    ('grouper', 13, 'par', 0, 0.0, [('nb_lignes', 1.2)]),
+    ('f_ajout', 15, 'ajoute', 0, 0.0, [('f_champ', 1.6)]),          #   … et j'ajoute le filtre.
+    ('fonction', 16, 'compte', 0, 0.0, [('f_ajout', 1.3)]),
+    ('nb_lignes', 16, 'nombre', 0, 0.0, [('fonction', 1.1)]),
+    ('grouper', 16, 'par', 0, 0.0, [('nb_lignes', 1.2)]),
     ('g_people', None, None, 0, 0, [('grouper', 1.1)]),
-    ('g_state', 13, 'state', 0, 0.0, [('g_people', 1.0)]),
-    ('visualiser', 14, 'visualis', 0, 0.0, [('g_state', 1.2)]),
-    ('texas', 15, 'texas', 0, 0.3, [('visualiser', 3.2)]),
-    ('sauver2', 16, 'enregistre', 0, 0.2, [('texas', 1.5)]),
+    ('g_state', 17, 'state', 0, 0.0, [('g_people', 1.0)]),
+    ('visualiser', 18, 'visualis', 0, 0.0, [('g_state', 1.2)]),
+    ('texas', 19, 'texas', 0, 0.3, [('visualiser', 3.2)]),
+    ('sauver2', 20, 'enregistre', 0, 0.2, [('texas', 1.5)]),
     ('nom2', None, None, 0, 0, [('sauver2', 1.0)]),
     ('taper2', None, None, 0, 0, [('nom2', 0.4)]),          # « Commandes par État » en 1,2 s
     ('ok2', None, None, 0, 0, [('taper2', 2.0)]),
-    ('redim', 17, 'agrandis', 0, -0.3, [('ok2', 2.4)]),      # deux glissements : redim … redim + 4,5 s
-    ('f_bouton', 18, 'ajoute', 0, 0.0, [('redim', 5.4)]),
-    ('f_date', 18, 'date', 0, 0.0, [('f_bouton', 1.05)]),
-    ('f_sel', 18, 'relie', 0, 0.0, [('f_date', 1.15)]),
-    ('f_col', None, None, 0, 0, [('f_sel', 1.05)]),
-    ('f_auto', None, None, 0, 0, [('f_col', 1.4)]),
+    ('redim', 21, 'agrandis', 0, -0.3, [('ok2', 2.4)]),      # deux glissements : redim … redim + 4,5 s
+    ('f_bouton', 22, 'ajoute', 0, 0.0, [('redim', 5.4)]),
+    ('f_date', 22, 'date', 0, 0.0, [('f_bouton', 1.05)]),
+    ('f_sel', 23, 'colonne', 0, 0.0, [('f_date', 1.15)]),          # réplique 23 (QA) : « … sur la colonne
+    ('f_col', 23, 'created', 0, 0.0, [('f_sel', 1.05)]),            #   Created At… »
+    ('f_auto', 24, 'relie', 0, 0.0, [('f_col', 1.4)]),             # « relié aux deux graphiques » = Connexion automatique
     ('f_fini', None, None, 0, 0, [('f_auto', 1.1)]),
-    ('sauver_tdb2', 19, 'sauvegarde', 0, 0.1, [('f_fini', 1.2)]),
-    ('brosse', 20, 'selectionnez', 0, 0.2, [('sauver_tdb2', 2.3)]),
-    ('retour1', 21, 'retour', 0, 0.1, [('brosse', 6.2)]),
-    ('tx_clic', 22, 'texas', 0, 0.0, [('retour1', 2.2)]),
-    ('ventiler', 22, 'ventil', 0, 0.0, [('tx_clic', 1.2)]),
-    ('categorie', 22, 'categorie', 0, 0.0, [('ventiler', 1.1)]),
-    ('product', None, None, 0, 0, [('categorie', 1.1)]),
+    ('sauver_tdb2', 25, 'sauvegarde', 0, 0.1, [('f_fini', 1.2)]),
+    ('brosse', 26, 'selectionnez', 0, 0.2, [('sauver_tdb2', 2.3)]),
+    ('retour1', 27, 'retour', 0, 0.1, [('brosse', 6.2)]),
+    ('tx_clic', 28, 'texas', 0, 0.0, [('retour1', 2.2)]),
+    ('ventiler', 28, 'vent', 0, 0.0, [('tx_clic', 1.2)]),
+    ('categorie', 29, 'categorie', 0, 0.0, [('ventiler', 1.1)]),
+    ('product', 29, 'produit', 0, 0.0, [('categorie', 1.1)]),
     ('category', None, None, 0, 0, [('product', 1.1)]),
-    ('survol_gizmo', 23, 'gizmos', 0, 0.0, [('category', 2.2)]),
-    ('gizmo', 23, 'barre', 0, 0.0, [('survol_gizmo', 1.6)]),
-    ('voir', 23, 'voir', 0, 0.2, [('gizmo', 1.1)]),
-    ('survol_table', 24, 'commandes', 0, 0.0, [('voir', 2.2)]),
-    ('retour2', None, None, 0, 0, [('survol_table', 3.4), ('_fin24', 0.3)]),
-    ('date_widget', 25, 'filtre', 0, 0.0, [('retour2', 2.4)]),
-    ('date_12', 25, 'derniers', 0, 0.0, [('date_widget', 1.3)]),
-    ('part', 26, 'partager', 0, 0.0, [('date_12', 4.0)]),
-    ('pdf', 26, 'exporter', 0, 0.2, [('part', 1.1)]),
-    ('lien', 26, 'creer', 0, 0.2, [('pdf', 1.1)]),
-    ('abo', 27, 'abonnement', 0, 0.0, [('lien', 2.0)]),
-    ('email', 27, 'mail', 0, 0.0, [('abo', 1.4)]),
+    ('survol_gizmo', 30, 'gizmos', 0, 0.0, [('category', 2.2)]),
+    ('gizmo', 30, 'barre', 0, 0.0, [('survol_gizmo', 1.6)]),
+    ('voir', 30, 'voir', 0, 0.2, [('gizmo', 1.1)]),
+    ('survol_table', 31, 'commandes', 0, 0.0, [('voir', 2.2)]),
+    ('retour2', None, None, 0, 0, [('survol_table', 3.4), ('_fin31', 0.3)]),
+    ('date_widget', 32, 'filtre', 0, 0.0, [('retour2', 2.4)]),
+    ('date_12', 32, 'derniers', 0, 0.0, [('date_widget', 1.3)]),
+    ('part', 33, 'partager', 0, 0.0, [('date_12', 4.0)]),
+    ('pdf', 33, 'exporter', 0, 0.2, [('part', 1.1)]),
+    ('lien', 33, 'creer', 0, 0.2, [('pdf', 1.1)]),
+    ('abo', 34, 'abonnement', 0, 0.0, [('lien', 2.0)]),
+    ('email', 34, 'mail', 0, 0.0, [('abo', 1.4)]),
     ('envoye', None, None, 0, 0, [('email', 1.2)]),
     ('jours', None, None, 0, 0, [('envoye', 1.1)]),
-    ('fin', None, None, 0, 0, [('_fin28', 1.0)]),
+    ('fin', None, None, 0, 0, [('_fin35', 1.0)]),
 ]
 # une réplique commence quand son écran est prêt : (réplique, [(clé, délai)])
-PRET = {2: [('_fin1', 0.45)], 3: [('sdb', 0.6)], 4: [('orders', 1.0)], 5: [('somme', 0.8)], 6: [], 7: [('termine_visu', 0.4)], 8: [('taper1', 1.0)], 9: [('ok1', 1.2)], 10: [('sauver_tdb1', 0.9)], 11: [('question', 1.2)], 12: [('people', 0.8)], 13: [('f_ajout', 0.7)], 14: [('g_state', 0.5)], 15: [('visualiser', 1.6)], 16: [], 17: [('ok2', 1.0)], 18: [('redim', 5.1)], 19: [('f_fini', 0.6)], 20: [('sauver_tdb2', 0.9)], 21: [('brosse', 2.9)], 22: [('retour1', 1.5)], 23: [('category', 1.2)], 24: [('voir', 1.3)], 25: [('retour2', 1.4)], 26: [('date_12', 1.6)], 27: [('lien', 0.9)], 28: [('jours', 0.9)]}
+PRET = {2: [('_fin1', 0.45)], 3: [('sdb', 0.6)], 4: [('orders', 1.0)], 5: [('somme', 0.8)], 6: [], 7: [('courbe', 0.9)],
+        8: [('taper1', 1.0)], 9: [('taper_tdb', 0.6)], 10: [('ok1', 1.2)], 11: [('sauver_tdb1', 0.9)], 12: [('question', 1.2)],
+        13: [('sdb3', 0.4)], 14: [('people', 0.8)], 15: [('f_op', 0.5)], 16: [('f_ajout', 0.7)], 17: [('g_people', 0.3)],
+        18: [('g_state', 0.5)], 19: [('visualiser', 1.6)], 20: [], 21: [('ok2', 1.0)], 22: [('redim', 5.1)], 23: [('f_date', 0.6)],
+        24: [('f_col', 0.6)], 25: [('f_fini', 0.6)], 26: [('sauver_tdb2', 0.9)], 27: [('brosse', 2.9)], 28: [('retour1', 1.5)],
+        29: [('ventiler', 0.5)], 30: [('category', 1.2)], 31: [('voir', 1.3)], 32: [('retour2', 1.4)], 33: [('date_12', 1.6)],
+        34: [('lien', 0.9)], 35: [('jours', 0.9)]}
 ECART = 0.7            # silence minimal entre deux répliques
 ECART_MAX = {}          # (réservé)
 
@@ -119,7 +127,7 @@ def appliquer_ecarts(fichier, marge=0.15):
 
 
 def main():
-    if arg('--ecarts'): appliquer_ecarts(arg('--ecarts'))
+    if arg('--ecarts'): appliquer_ecarts(arg('--ecarts'), float(arg('--marge', 0.15)))
     replan = '--replanifier' in sys.argv
     script_p = os.path.join(HERE, 'script_fr.json')
     script = json.load(open(script_p))
