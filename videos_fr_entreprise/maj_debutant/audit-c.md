@@ -100,3 +100,34 @@ date fixe, voyez les abonnements ; l'alerte, elle, dépend du résultat. ») y s
 ## Écarts connus
 - La carte récapitulative s'intitule « Merci de votre attention ! » : elle fera doublon avec la carte « Merci d'avoir
   regardé ! » de l'intégration (déjà signalé par S8). La couper ferait perdre les deux phrases de conclusion.
+
+---
+
+# 23 — Abonnement… PDF
+Fichier livré : `videos_fr_entreprise/1-debutant/23 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4`
+(49,50 → **54,57 s**, 1920×1080). La coupe S8 (SSO retiré, « À vous d'essayer ! » sur le PDF figé) est gardée telle quelle.
+
+## Passages relevés (instants de la vidéo d'avant → après)
+| Passage | Mesure avant | Décision | Après |
+|---|---|---|---|
+| 0,2 s, tout début | le curseur **saute** de 470 px en une image | trajet recomposé 0,8 s | glissement continu |
+| 12,8-13,4 vers « Envoyer par e-mail » | 568 px en 0,6 s, pointe 2 720 px/s | ralenti ×1,7 | 1,1 s |
+| 21,0-21,9 destinataire choisi, puis clic dans « Subject » | arrêt 0,1 s, 2 clics à 0,8 s | images figées 0,3 s, ralenti ×1,35 | écart 1,3 s |
+| 23,2-24,6 menu de fréquence (ouvert puis « toutes les heures ») | menu ouvert 1,2 s ; passages sur les options en 0,2-0,3 s (pointe 1 550 px/s) ; arrêt 0,1 s avant le choix | images figées 0,3 s à l'ouverture et avant le choix, ralentis ×1,67 et ×1,35 | menu visible 2 s |
+| 33,5-33,7 « Envoyer l'e-mail maintenant » | trajet en 0,15 s, arrêt 0,1 s | ralenti ×1,35, image figée 0,3 s | arrêt 0,4 s |
+| 38,3-38,8 vers l'e-mail reçu | 955 px en 0,5 s, pointe 4 280 px/s | ralenti ×2,67 | 1,5 s |
+| 45,1-45,4 vers la vignette du PDF | **saut** de 460 px en une image, puis 300 px en 0,2 s | trajet recomposé 1 s + image figée 0,3 s avant le clic | glissement continu |
+| Laissés tels quels | « Abonnements » (hover 1,6 s avant le clic), option « Joindre un PDF » (0,7 s puis 2 s d'arrêt), interrupteur : déjà calmes | — | — |
+
+Aucune nouvelle réplique : chaque geste est déjà dit (« j'ajoute mon adresse… », « puis la fréquence, ici toutes les
+heures », « Envoyer l'e-mail maintenant »…). Logo : aucun faux logo dans la version actuelle (la carte de sortie à l'ancien
+logo a été retirée par S8 ; le logo de l'interface et « Créé avec Metabase » du PDF sont les vrais).
+
+## Contrôles
+- Planches à 10 i/s des deux trajets recomposés et du menu de fréquence ; nouveau relevé du curseur : **aucun trajet
+  signalé** (ni traversée, ni pointe > 1 600 px/s hors zoom).
+- Transcription complète : les 9 phrases entières, « À vous d'essayer ! » à la fin, aucun « SSO ». Volume −16,4 LUFS
+  (inchangé). Fin : image figée du PDF puis fondu, comme après S8.
+
+## Écarts connus
+- Aucun.
