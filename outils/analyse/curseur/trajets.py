@@ -5,7 +5,7 @@ Usage : python3 trajets.py releve.json [scenes*.js]            -> liste des traj
                                                                   et actions du scénario espacées de moins de 0,8 s
         python3 trajets.py releve.json --spec entree.mp4 sortie.mp4 [--exclure a-b,c-d]
                                                                -> spec de outils/montage/ralentir.py sur stdout
-        python3 trajets.py releve_SORTIE.json --affiner spec.json [--exclure a-b,c-d] [--max 2.5]
+        python3 trajets.py releve_SORTIE.json --affiner spec.json [--exclure a-b,c-d] [--max 2.5] [--min-px 150]
                                                                -> même spec, renforcée là où la SORTIE a encore des trajets
                                                                   rapides (instants ramenés à l'entrée ; on ré-encode depuis
                                                                   l'entrée, jamais depuis la sortie)
@@ -60,6 +60,7 @@ def main():
         from ralentir import Carte
         spec = json.load(open(sys.argv[sys.argv.index('--affiner') + 1]))
         kmax = float(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 2.5
+        minpx = float(sys.argv[sys.argv.index('--min-px') + 1]) if '--min-px' in sys.argv else 150
         C = Carte(spec.get('ralentis', []), spec.get('arrets', []))
         pas = 0.05
         n = int(max(p[0] for p in pos) / pas) + 400
@@ -73,7 +74,7 @@ def main():
                 fac[i] = k
         arrets = [(x['t'], x['duree']) for x in spec.get('arrets', [])]
         for m in T:
-            if not rapide(m) or m['zoom'] or any(a <= m['t0'] <= b for a, b in excl): continue
+            if not rapide(m) or m['dist'] < minpx or m['zoom'] or any(a <= m['t0'] <= b for a, b in excl): continue
             a, b = inv(m['t0']) - 0.05, inv(m['t1']) + 0.05
             i0, i1 = int(a / pas), int(b / pas) + 1
             k0 = max([fac.get(i, 1.0) for i in range(i0, i1)])
