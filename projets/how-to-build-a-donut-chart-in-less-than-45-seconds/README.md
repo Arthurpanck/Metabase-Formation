@@ -1,32 +1,44 @@
-# « How to build a donut chart in less than 45 seconds » (010) — short vertical
+# « How to build a donut chart in less than 45 seconds » (010) — version horizontale
 
-Livré : `videos_fr/Un graphique en anneau en moins de 45 secondes - FR (doublage Clémence).mp4` (1080×1920, 40,05 s, voix Clémence, sans sous-titres).
-Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/`.
+Livré : `videos_fr_entreprise/1-debutant/11 - Graphique en anneau dans Metabase en moins de 45 secondes.mp4`
+(1920×1080, 30 i/s, **39,8 s**, voix Clémence `eleven_v4`, −16,3 LUFS, sans sous-titres, sans carte de fin).
+Metabase **0.65.8** (fr), glossaire `i18n/metabase-v0.65.8/` (extrait par `outils/i18n/extraire_i18n.sh fr`).
+La version verticale d'origine (short 1080×1920, `videos_fr/`) est archivée dans [`vertical/`](vertical/).
 
-## Particularités de ce format
-- L'original est un **short vertical** : fenêtre de navigateur **en portrait** (966×1602 px dans le cadre, rapport 0,60) posée sur un
-  fond bleu `#4F9CE2`, cinq zooms ×1,66, face cam plein cadre (0-3,65 s) puis bulle ronde, sous-titres mot à mot incrustés.
-- Rejoué avec un viewport **1000×1658 CSS** (même rapport), DPR 1,5, Xvfb **2400×2700** (la fenêtre Chromium fait 1000×1745 CSS).
-- Montage : `montage.sortie = [1080, 1920]`, `montage.fond = "#4F9CE2"`, `fin_logo.fond`, fenêtre à 966 px de large, 159 px du haut
-  (options génériques ajoutées à `composer.py`).
-- Face cam remplacée par une carte titre (`carte_intro.py` : titre FR + anneau réel de la prise) ; pas de bulle face cam ; pas de sous-titres incrustés.
+## Ce qui change par rapport au short
+- **Géométrie de la série** (077, kpi-cards) : viewport 1520×786 CSS, dpr 1,5789, fenêtre 1611 px à y = 123 sur fond bleu
+  `#4F9CE2`, thème clair. Xvfb `2400x1600`.
+- **Tempo = nouvelle voix**, pas l'original : le short enchaîne ~20 clics en 30 s. `planifier.py` pose chaque réplique et
+  chaque clic sur un mot de la voix, avec un écart minimal entre deux clics (1,3 s ; 1,4-1,8 s après un chargement), un
+  trajet de curseur de 0,7-0,9 s et un arrêt de 0,4 s avant chaque clic (`geste()` de `scenes.js`). Sorties :
+  `timeline.json` (lu par `scenes.js`) et les `t` de `script_fr.json`.
+- **Répliques** : celles du short, découpées une action par proposition ; « À bientôt ! » retiré (carte de fin ajoutée à
+  l'intégration de la playlist).
+- **Zooms ×1,6 à point fixe** (aucune bande de fond) : menu « Nouveau » → panoramique vers le sélecteur de données et
+  « Résumer » → vers le bas pour « Visualiser » ; types de graphique ; réglages du camembert (« … » de la mesure, style,
+  devise, décimales, onglet « Affichage »). Dézoom avant le survol final (infobulle tenue jusqu'à la fin).
+- **Carte titre** horizontale (`carte_intro.py`) : titre à gauche, anneau réel de la prise à droite. Pas de fondu de fin
+  (`fondu_fin` repoussé après la fin) : la vidéo s'arrête 1 s après le dernier mot.
 
 ## Données
-`preparer_donnees.py` crée un **modèle SQL « Commandes »** (colonnes du jeu « Superstore » traduites, 8 lignes littérales) dont les
-totaux par région sont ceux de l'original (Ouest 725 457,82 ; Est 678 781,24 ; Centre 501 239,89 ; Sud 391 721,91 ; total 2 297 200,86).
-Il règle aussi le format des nombres de l'instance (« 2 297 200,86 »). `--reset` supprime les questions créées par une prise.
+`preparer_donnees.py` (inchangé) : modèle SQL « Commandes » dont les totaux par région sont ceux de l'original
+(total 2 297 200,86) ; format français des nombres. `--reset` supprime les questions créées par une prise.
 
 ## Écarts de version / volontaires
-- Sélecteur de données 0.65 en mini-menu : « Nos analyses » → « Commandes » (étape en plus, faite en 0,5 s).
-- Devise : **euro** (étape « Unité de devise » → « Euro » en plus, 26,3-26,95 s) ; Metabase affiche « €725 458 ».
-- Accueil « Salut, Alex » (barre latérale fermée avant la prise, comme l'original).
-- Couleurs des parts automatiques (Ouest bleu, Est turquoise, Centre rouge, Sud violet ≠ original).
+- Sélecteur de données en mini-menu : « Nos analyses » → « Commandes ».
+- Devise : **euro** (« Unité de devise » → « Euro » tapé puis choisi) ; Metabase affiche « €2 297 201 ».
+- Couleurs automatiques des parts (≠ original).
 
 ## Rejouer
 ```bash
-Xvfb :99 -screen 0 2400x2700x24 -nolisten tcp &
+Xvfb :99 -screen 0 2400x1600x24 -nolisten tcp &
 python3 projets/how-to-build-a-donut-chart-in-less-than-45-seconds/preparer_donnees.py --reset
 (cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/how-to-build-a-donut-chart-in-less-than-45-seconds)
-DISPLAY=:99 node outils/enregistrement/moteur.js projets/how-to-build-a-donut-chart-in-less-than-45-seconds --record travail/<slug>/raw.mkv
+DISPLAY=:99 node outils/enregistrement/moteur.js projets/how-to-build-a-donut-chart-in-less-than-45-seconds --record travail/anneau/raw.mkv
+python3 -c "print(float(open('travail/anneau/raw.mkv.t0').read())+0.2)" > travail/anneau/raw.t0plus
+python3 outils/doublage/assembler_voix.py projets/how-to-build-a-donut-chart-in-less-than-45-seconds/script_fr.json travail/anneau/clips travail/anneau/voix_fr.wav --duree 40.8
+python3 outils/montage/rendu_parallele.py --projet projets/how-to-build-a-donut-chart-in-less-than-45-seconds --raw travail/anneau/raw.mkv --t0 travail/anneau/raw.t0plus --audio travail/anneau/voix_fr.wav --sortie travail/anneau/v.mp4
 ```
-`anchors_reference.json` / `raw_reference.t0` : anchors et t0 de la prise livrée (prise 3).
+Nouvelle voix : `generer_voix_api.py` (une réplique d'abord avec `--seul 1`), mots horodatés (Whisper `medium`,
+`word_timestamps`) dans `travail/anneau/mots.json`, puis `python3 planifier.py travail/anneau/mots.json`.
+`anchors_reference.json` / `raw_reference.t0` (t0 + 0,2 s) : prise livrée (prise 1).
