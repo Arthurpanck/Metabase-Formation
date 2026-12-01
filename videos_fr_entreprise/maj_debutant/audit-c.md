@@ -131,3 +131,34 @@ logo a été retirée par S8 ; le logo de l'interface et « Créé avec Metabase
 
 ## Écarts connus
 - Aucun.
+
+---
+
+# 25 — Raccourcis clavier
+Fichier livré : `videos_fr_entreprise/1-debutant/25 - Raccourcis clavier Metabase - aller plus vite partout.mp4`
+(34,90 → **38,13 s**, 1920×1080). Les 10 s retirées par S8 (fin) ne sont pas réintroduites ; l'ajout de 3,2 s vient
+seulement des passages ralentis ci-dessous.
+
+## Passages relevés (instants de la vidéo d'avant → après)
+| Passage | Mesure avant | Décision | Après |
+|---|---|---|---|
+| 1, 2, 3, 2 (onglets, 7,2-8,7 s), [ et [ (barre latérale), C puis D, C puis M | gestes **au clavier**, chacun dit par la voix (« Tapez juste un, deux, trois, deux », « Hop ! ») ; la vidéo montre justement la vitesse des raccourcis | gardés | — |
+| 14,3-15,1 fermeture de « Nouveau tableau de bord » (croix) | la fenêtre reste 1,5 s, le curseur va sur la croix pendant le dézoom (0,2 s) et clique aussitôt | ralenti ×1,6 de tout le passage (dézoom compris, pas d'image figée pendant un zoom) | fenêtre visible 2 s, trajet 0,35 s |
+| 25,5-27,0 « Tableaux de bord », « Collections » (pendant le zoom) | sauts d'une catégorie à la suivante (30-75 px) en 0,07-0,2 s, clic 0,07 s après l'arrivée | ralenti ×1,4 du zoom et des deux sauts | catégories à 1,2-1,3 s d'écart |
+| 27,6 « Questions », 28,9 « Admin » | sauts de 33-37 px en 0,07 s, arrêt 0,07 s | ralentis ×3 des sauts, images figées 0,3 s | arrêt 0,37 s, écarts 1,7 s |
+| 30,3 → 30,9 retour « Questions » → « Collections » (non dits) | deux clics à **0,6 s** | ralenti ×3 du saut | écart 0,88 s |
+| 31,5-31,8 retour « Général » | 98 px en 0,3 s en deux sauts | ralenti ×2,5, image figée 0,3 s | ≈ 0,75 s |
+
+Aucune nouvelle réplique : la voix nomme déjà les catégories (« puis Tableaux de bord, Collections, Questions et Admin ») ;
+chaque nom reste dit au moment où la catégorie s'affiche (la voix est découpée aux pauses de l'énumération). Pas d'image
+figée pendant « Amusez-vous bien, et trouvez votre préféré ! » pour ne pas couper la phrase. Logo : aucun faux logo dans
+la version actuelle (la carte de sortie a été retirée par S8 ; le logo de l'interface est le vrai).
+
+## Contrôles
+- Relevé à 30 i/s de 26 à 36 s : plus aucun saut ni clic à moins de 0,8 s ; planche à 2 i/s de toute la vidéo.
+- Transcription : toutes les phrases présentes ; l'énumération isolée et retranscrite seule (« collection, question et
+  ad[min] ») : chaque mot une seule fois. Volume −16,7 LUFS (−16,6 avant). Fin 0,8 s après « À bientôt ! », comme avant.
+
+## Écarts connus
+- Pendant la fenêtre « Nouveau tableau de bord », le suivi automatique perd le curseur (voile sombre + zoom) : vérifié à
+  l'œil sur une planche à 30 i/s.
