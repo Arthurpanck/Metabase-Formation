@@ -3,8 +3,12 @@
 
 Usage : python3 trajets.py releve.json [scenes*.js]            -> liste des trajets (≥ 40 px), RAPIDE si < 0,6 s et > 150 px,
                                                                   et actions du scénario espacées de moins de 0,8 s
-        python3 trajets.py releve.json --spec entree.mp4 sortie.mp4 [--exclure a-b,c-d] [--voix transcription.json]
+        python3 trajets.py releve.json --spec entree.mp4 sortie.mp4 [--exclure a-b,c-d]
                                                                -> spec de outils/montage/ralentir.py sur stdout
+        python3 trajets.py releve_SORTIE.json --affiner spec.json [--exclure a-b,c-d] [--max 2.5]
+                                                               -> même spec, renforcée là où la SORTIE a encore des trajets
+                                                                  rapides (instants ramenés à l'entrée ; on ré-encode depuis
+                                                                  l'entrée, jamais depuis la sortie)
 Trajet = suite d'images (10 i/s) où la pointe bouge de 5 à 900 px, trous ≤ 0,2 s tolérés.
 Spec automatique : chaque trajet rapide est ralenti pour durer ≈ 0,7 s (facteur 1,4 à 2,2 : au-delà, 30 i/s dupliquées
 deviennent saccadées) ; arrêt sur image de 0,3 s à l'arrivée des trajets de plus de 300 px (pause avant le clic).
@@ -47,11 +51,52 @@ def main():
     T = trajets(pos)
     vus = sum(1 for p in pos if p[3] >= SCORE)
     print(f"# curseur trouvé sur {vus}/{len(pos)} images ({100 * vus / max(1, len(pos)):.0f} %)", file=sys.stderr)
+    excl = []
+    if '--exclure' in sys.argv:
+        excl = [tuple(map(float, x.split('-'))) for x in sys.argv[sys.argv.index('--exclure') + 1].split(',')]
+    if '--affiner' in sys.argv:
+        import os
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'montage'))
+        from ralentir import Carte
+        spec = json.load(open(sys.argv[sys.argv.index('--affiner') + 1]))
+        kmax = float(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 2.5
+        C = Carte(spec.get('ralentis', []), spec.get('arrets', []))
+        pas = 0.05
+        n = int(max(p[0] for p in pos) / pas) + 400
+        grille = [i * pas for i in range(n)]
+        sortie = [C(t) for t in grille]
+        import bisect
+        inv = lambda o: grille[min(len(grille) - 1, bisect.bisect_left(sortie, o))]
+        fac = {}
+        for a, b, k in C.r:
+            for i in range(int(round(a / pas)), int(round(b / pas))):
+                fac[i] = k
+        arrets = [(x['t'], x['duree']) for x in spec.get('arrets', [])]
+        for m in T:
+            if not rapide(m) or m['zoom'] or any(a <= m['t0'] <= b for a, b in excl): continue
+            a, b = inv(m['t0']) - 0.05, inv(m['t1']) + 0.05
+            i0, i1 = int(a / pas), int(b / pas) + 1
+            k0 = max([fac.get(i, 1.0) for i in range(i0, i1)])
+            k = min(kmax, max(k0 * 1.25, k0 * 0.7 / max(m['dur'], 0.1)))
+            if k <= k0 + 0.01: continue
+            for i in range(i0, i1):
+                fac[i] = max(fac.get(i, 1.0), round(k, 2))
+            if m['dist'] > 300 and not any(abs(t - b) < 0.6 for t, _ in arrets):
+                arrets.append((round(b, 2), 0.3))
+            print(f"# sortie {m['t0']:.1f} ({m['dur']:.1f} s, {m['dist']:.0f} px) = entrée {a:.2f}-{b:.2f} : ×{k0:.2f} -> ×{k:.2f}", file=sys.stderr)
+        segs = []
+        for i in sorted(fac):
+            if fac[i] <= 1.0: continue
+            if segs and abs(segs[-1][1] - i * pas) < 1e-6 and segs[-1][2] == fac[i]:
+                segs[-1][1] = round((i + 1) * pas, 2)
+            else:
+                segs.append([round(i * pas, 2), round((i + 1) * pas, 2), fac[i]])
+        spec['ralentis'] = [{'debut': a, 'fin': b, 'facteur': k} for a, b, k in segs]
+        spec['arrets'] = [{'t': t, 'duree': d} for t, d in sorted(arrets)]
+        json.dump(spec, sys.stdout, indent=1, ensure_ascii=False); print()
+        return
     if '--spec' in sys.argv:
         i = sys.argv.index('--spec'); entree, sortie = sys.argv[i + 1], sys.argv[i + 2]
-        excl = []
-        if '--exclure' in sys.argv:
-            excl = [tuple(map(float, x.split('-'))) for x in sys.argv[sys.argv.index('--exclure') + 1].split(',')]
         segs, arrets = [], []
         for m in T:
             if not rapide(m): continue

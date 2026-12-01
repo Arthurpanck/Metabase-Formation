@@ -4,6 +4,16 @@
  "ralentis": [
   {
    "debut": 25.6,
+   "fin": 25.65,
+   "facteur": 2.2
+  },
+  {
+   "debut": 25.65,
+   "fin": 26.0,
+   "facteur": 2.5
+  },
+  {
+   "debut": 26.0,
    "fin": 26.7,
    "facteur": 2.2
   },
@@ -14,18 +24,38 @@
   },
   {
    "debut": 31.4,
-   "fin": 31.8,
+   "fin": 31.55,
    "facteur": 2.2
+  },
+  {
+   "debut": 31.55,
+   "fin": 31.85,
+   "facteur": 2.5
   },
   {
    "debut": 34.4,
-   "fin": 34.7,
+   "fin": 34.45,
    "facteur": 2.2
   },
   {
+   "debut": 34.45,
+   "fin": 34.7,
+   "facteur": 2.5
+  },
+  {
    "debut": 48.2,
-   "fin": 48.7,
+   "fin": 48.35,
    "facteur": 2.2
+  },
+  {
+   "debut": 48.35,
+   "fin": 48.75,
+   "facteur": 2.5
+  },
+  {
+   "debut": 53.6,
+   "fin": 54.05,
+   "facteur": 2.33
   },
   {
    "debut": 56.6,
@@ -34,8 +64,13 @@
   },
   {
    "debut": 60.6,
-   "fin": 61.0,
+   "fin": 60.7,
    "facteur": 2.2
+  },
+  {
+   "debut": 60.7,
+   "fin": 61.0,
+   "facteur": 2.5
   },
   {
    "debut": 61.6,
@@ -44,8 +79,18 @@
   },
   {
    "debut": 63.6,
-   "fin": 63.9,
+   "fin": 63.65,
    "facteur": 2.2
+  },
+  {
+   "debut": 63.65,
+   "fin": 63.9,
+   "facteur": 2.5
+  },
+  {
+   "debut": 78.7,
+   "fin": 79.45,
+   "facteur": 1.25
   },
   {
    "debut": 80.9,
@@ -53,17 +98,57 @@
    "facteur": 1.4
   },
   {
+   "debut": 87.65,
+   "fin": 88.2,
+   "facteur": 1.75
+  },
+  {
+   "debut": 92.35,
+   "fin": 92.8,
+   "facteur": 2.33
+  },
+  {
    "debut": 99.4,
+   "fin": 99.5,
+   "facteur": 1.75
+  },
+  {
+   "debut": 99.5,
+   "fin": 99.95,
+   "facteur": 2.45
+  },
+  {
+   "debut": 99.95,
    "fin": 100.0,
    "facteur": 1.75
   },
   {
    "debut": 102.8,
+   "fin": 102.85,
+   "facteur": 1.4
+  },
+  {
+   "debut": 102.85,
+   "fin": 103.45,
+   "facteur": 1.75
+  },
+  {
+   "debut": 103.45,
    "fin": 103.5,
    "facteur": 1.4
   },
   {
    "debut": 104.3,
+   "fin": 104.35,
+   "facteur": 1.4
+  },
+  {
+   "debut": 104.35,
+   "fin": 104.95,
+   "facteur": 1.75
+  },
+  {
+   "debut": 104.95,
    "fin": 105.0,
    "facteur": 1.4
   },
@@ -83,9 +168,19 @@
    "facteur": 1.75
   },
   {
+   "debut": 116.15,
+   "fin": 116.5,
+   "facteur": 2.5
+  },
+  {
    "debut": 131.9,
-   "fin": 132.5,
+   "fin": 132.25,
    "facteur": 1.75
+  },
+  {
+   "debut": 132.25,
+   "fin": 132.5,
+   "facteur": 2.5
   },
   {
    "debut": 134.0,
@@ -94,13 +189,28 @@
   },
   {
    "debut": 134.8,
+   "fin": 134.9,
+   "facteur": 1.4
+  },
+  {
+   "debut": 134.9,
+   "fin": 135.55,
+   "facteur": 1.75
+  },
+  {
+   "debut": 135.55,
    "fin": 136.2,
    "facteur": 1.4
   },
   {
    "debut": 136.3,
-   "fin": 136.9,
+   "fin": 136.8,
    "facteur": 1.75
+  },
+  {
+   "debut": 136.8,
+   "fin": 137.05,
+   "facteur": 2.5
   },
   {
    "debut": 137.9,
@@ -109,6 +219,16 @@
   },
   {
    "debut": 139.8,
+   "fin": 139.9,
+   "facteur": 1.4
+  },
+  {
+   "debut": 139.9,
+   "fin": 140.35,
+   "facteur": 2.45
+  },
+  {
+   "debut": 140.35,
    "fin": 140.6,
    "facteur": 1.4
   },
@@ -124,8 +244,13 @@
   },
   {
    "debut": 147.1,
-   "fin": 147.7,
+   "fin": 147.3,
    "facteur": 1.75
+  },
+  {
+   "debut": 147.3,
+   "fin": 147.7,
+   "facteur": 2.5
   },
   {
    "debut": 149.4,
@@ -139,7 +264,17 @@
   },
   {
    "debut": 151.3,
+   "fin": 151.65,
+   "facteur": 1.75
+  },
+  {
+   "debut": 151.65,
    "fin": 151.9,
+   "facteur": 2.5
+  },
+  {
+   "debut": 155.3,
+   "fin": 155.9,
    "facteur": 1.75
   },
   {
@@ -149,6 +284,16 @@
   },
   {
    "debut": 177.2,
+   "fin": 177.25,
+   "facteur": 1.4
+  },
+  {
+   "debut": 177.25,
+   "fin": 177.75,
+   "facteur": 1.96
+  },
+  {
+   "debut": 177.75,
    "fin": 178.0,
    "facteur": 1.4
   },
@@ -159,23 +304,48 @@
   },
   {
    "debut": 185.4,
-   "fin": 186.1,
+   "fin": 185.75,
    "facteur": 1.4
   },
   {
-   "debut": 186.6,
+   "debut": 185.75,
+   "fin": 186.1,
+   "facteur": 2.5
+  },
+  {
+   "debut": 186.5,
+   "fin": 186.85,
+   "facteur": 2.5
+  },
+  {
+   "debut": 186.85,
    "fin": 186.9,
    "facteur": 2.2
   },
   {
-   "debut": 188.0,
+   "debut": 187.9,
+   "fin": 188.3,
+   "facteur": 2.5
+  },
+  {
+   "debut": 188.3,
    "fin": 188.4,
    "facteur": 2.2
   },
   {
    "debut": 191.9,
+   "fin": 192.3,
+   "facteur": 2.5
+  },
+  {
+   "debut": 192.3,
    "fin": 192.4,
    "facteur": 2.2
+  },
+  {
+   "debut": 202.55,
+   "fin": 203.0,
+   "facteur": 2.33
   },
   {
    "debut": 206.0,
@@ -189,6 +359,16 @@
   },
   {
    "debut": 216.2,
+   "fin": 216.25,
+   "facteur": 2.2
+  },
+  {
+   "debut": 216.25,
+   "fin": 216.65,
+   "facteur": 2.5
+  },
+  {
+   "debut": 216.65,
    "fin": 216.7,
    "facteur": 2.2
   },
@@ -198,12 +378,27 @@
    "facteur": 2.2
   },
   {
-   "debut": 217.9,
+   "debut": 217.85,
+   "fin": 218.35,
+   "facteur": 1.96
+  },
+  {
+   "debut": 218.35,
    "fin": 218.6,
    "facteur": 1.4
   },
   {
    "debut": 220.3,
+   "fin": 220.35,
+   "facteur": 1.4
+  },
+  {
+   "debut": 220.35,
+   "fin": 220.8,
+   "facteur": 2.45
+  },
+  {
+   "debut": 220.8,
    "fin": 221.1,
    "facteur": 1.4
   },
@@ -228,27 +423,67 @@
    "facteur": 1.4
   },
   {
-   "debut": 232.9,
+   "debut": 232.75,
+   "fin": 233.1,
+   "facteur": 2.5
+  },
+  {
+   "debut": 233.1,
    "fin": 233.3,
    "facteur": 2.2
   },
   {
    "debut": 233.7,
+   "fin": 234.15,
+   "facteur": 1.75
+  },
+  {
+   "debut": 234.15,
+   "fin": 234.5,
+   "facteur": 2.5
+  },
+  {
+   "debut": 234.5,
    "fin": 235.0,
    "facteur": 1.75
   },
   {
-   "debut": 240.2,
+   "debut": 240.15,
+   "fin": 240.4,
+   "facteur": 2.5
+  },
+  {
+   "debut": 240.4,
    "fin": 240.6,
    "facteur": 2.2
   },
   {
+   "debut": 246.5,
+   "fin": 247.15,
+   "facteur": 1.4
+  },
+  {
    "debut": 248.0,
+   "fin": 248.05,
+   "facteur": 1.4
+  },
+  {
+   "debut": 248.05,
+   "fin": 248.5,
+   "facteur": 2.45
+  },
+  {
+   "debut": 248.5,
    "fin": 248.8,
    "facteur": 1.4
   },
   {
-   "debut": 251.5,
+   "debut": 251.15,
+   "fin": 251.8,
+   "facteur": 1.96
+  },
+  {
+   "debut": 251.8,
    "fin": 252.2,
    "facteur": 1.4
   },
@@ -263,12 +498,22 @@
    "facteur": 1.75
   },
   {
-   "debut": 278.4,
+   "debut": 278.15,
+   "fin": 278.55,
+   "facteur": 2.5
+  },
+  {
+   "debut": 278.55,
    "fin": 278.8,
    "facteur": 2.2
   },
   {
    "debut": 287.5,
+   "fin": 287.85,
+   "facteur": 2.5
+  },
+  {
+   "debut": 287.85,
    "fin": 288.2,
    "facteur": 1.4
   },
@@ -372,6 +617,10 @@
    "duree": 0.3
   },
   {
+   "t": 186.8,
+   "duree": 0.3
+  },
+  {
    "t": 188.35,
    "duree": 0.3
   },
@@ -409,6 +658,10 @@
   },
   {
    "t": 240.55,
+   "duree": 0.3
+  },
+  {
+   "t": 247.1,
    "duree": 0.3
   },
   {
