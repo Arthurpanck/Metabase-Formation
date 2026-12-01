@@ -154,7 +154,7 @@ def main():
                 if k in ev: continue
                 if rep is not None and rep != i: continue
                 if any(m not in ev for m, _ in mins): continue
-                base = (s - (0 if glob_ else 0.06) + mot(i, w, occ) + off) if rep else -1e9
+                base = ((0 if glob_ else s - 0.06) + mot(i, w, occ) + off) if rep else -1e9
                 ev[k] = round(max([base] + [ev[m] + d for m, d in mins]), 2)
                 changed = True
     manq = [k for k, *_ in G if k not in ev]
@@ -168,7 +168,7 @@ def main():
     # retards des gestes sur leur mot (contrôle de lisibilité / synchronisation)
     for k, rep, w, occ, off, mins in G:
         if rep:
-            base = starts2[rep] - (0 if glob_ else 0.06) + mot(rep, w, occ) + off
+            base = (0 if glob_ else starts2[rep] - 0.06) + mot(rep, w, occ) + off
             v = ev[k]
             if v - base > 0.6: print(f'  {k:14s} {v - base:+.2f} s après « {w} » (réplique {rep})')
     for i in range(1, len(reps) + 1):
