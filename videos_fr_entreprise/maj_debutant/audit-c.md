@@ -64,3 +64,39 @@ pâles se voyaient) → vrai motif, points pleins **blancs** sur le fond bleu, p
   avant le clic.
 - Les ralentis répètent des images (pas d'interpolation, qui déformerait le texte de l'interface) : mouvement à 10-15
   images par seconde sur ces trajets, sans saccade visible sur les planches.
+
+---
+
+# 24 — Alerte
+Fichier livré : `videos_fr_entreprise/1-debutant/24 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4`
+(68,40 → **75,27 s**, 1920×1080)
+
+## Passages relevés (instants de la vidéo d'avant → après)
+| Passage | Mesure avant | Décision | Après |
+|---|---|---|---|
+| 17,2-18,0 menu « Quand voulez-vous être alerté ? » | 979 px en 0,8 s, pointe 2 440 px/s | ralenti ×1,5 | 1,3 s |
+| 24,3 / 27,6 / 28,5 / 29,3 options des menus (déclencheur, « tous les jours », heure, « 8:00 ») | arrêt 0,1 s avant chaque clic ; écarts 0,9 et 0,8 s ; descente vers « 8:00 » 470 px en 0,4 s (pointe 3 270 px/s) | images figées 0,3 s avant les clics, ralenti ×2,6 de la descente | écarts 1,2 et 1,55 s ; descente ≈ 1 s |
+| 36,3-36,5 vers « Envoyer maintenant » | le curseur **saute** de 330 px en une image (puis 150 px) | trajet recomposé 0,6 s + image figée 0,3 s | glissement continu |
+| 38,7 / 42,6 vers « Terminé », puis sur l'e-mail | 252 px en 0,2 s ; 257 px en 0,3 s | ralentis ×2,3 et ×1,7 | ≥ 0,5 s |
+| 47,4 vers la pièce jointe CSV | **saut** de 730 px en une image | trajet recomposé 1,2 s | glissement continu |
+| 50,3 retour sur la question | **saut** de 700 px en 0,1 s juste après la coupe | trajet recomposé 0,9 s | glissement continu |
+| 52,1-52,8 vers le menu « … », 54,7-55,1 dans « Modifier les alertes » | 797 px en 0,7 s ; 772 px en 0,4 s (pointe 3 885 px/s) | ralentis ×1,3 et ×2,4, image figée 0,3 s avant « … » | 0,9 s et 1 s |
+| Laissés tels quels | ouverture du menu « … » (12,9 s) et « Créer une alerte » : trajets de 0,6 à 0,9 s ; 42,1 s : coupe vers la messagerie (le curseur change de place avec l'écran) ; 56 s : zoom | — | — |
+
+Aucune nouvelle réplique : la voix décrit déjà chaque geste.
+
+Logo : carte de titre (0-6,2 s, fondu d'entrée et de sortie) et carte récapitulative « Merci de votre attention ! »
+(disque blanc, 67,7 s → fin) : faux motif → vrai motif, mêmes couleurs (blanc / bleu pâle sur fond bleu ; bleu / bleu pâle
+sur le disque). La carte récapitulative est **gardée** : les deux dernières phrases (« Pour recevoir un tableau de bord à
+date fixe, voyez les abonnements ; l'alerte, elle, dépend du résultat. ») y sont dites.
+
+## Contrôles
+- Planches à 10 i/s des trois trajets recomposés et des menus, planche de toute la vidéo à 1 i/s, logos à 3 s et 74 s.
+- Nouveau relevé du curseur : il ne reste que la coupe (46,0 s) et le zoom (63,2 s) ; trajets les plus vifs : 807 px en
+  0,7 s (glissement recomposé) et 853 px en 0,7 s.
+- Transcription Whisper complète : les 21 phrases présentes, entières, dans l'ordre. Volume −16,4 LUFS (inchangé). Fin
+  ≈ 1 s après « …dépend du résultat. », comme avant.
+
+## Écarts connus
+- La carte récapitulative s'intitule « Merci de votre attention ! » : elle fera doublon avec la carte « Merci d'avoir
+  regardé ! » de l'intégration (déjà signalé par S8). La couper ferait perdre les deux phrases de conclusion.
