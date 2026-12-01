@@ -26,7 +26,7 @@ module.exports = (M) => {
     ou1: 43.6, acme: 45.0, nv_tdb: 46.6, taper_tdb: [47.3, 48.0], creer: 48.6, selection1: 49.3, ok1: 50.1,
     survol_tdb: 52.5, sauver_tdb1: 55.2,
     nouveau: 61.0, sql: 62.6, question: 65.0,
-    sdb2: 67.4, orders2: 68.6, joindre: 70.0, people: 71.4,
+    sdb2: 67.4, orders2: 68.6, joindre: 70.0, sdb3: 71.2, people: 72.4,
     filtre: 72.8, f_total: 73.8, f_op: 74.8, f_sup: 75.6, f_champ: 76.4, f_ajout: 77.8,
     fonction: 79.0, nb_lignes: 80.0, grouper: 81.2, g_people: 82.2, g_state: 83.2,
     visualiser: 84.8, texas: 90.0,
@@ -147,7 +147,7 @@ module.exports = (M) => {
       await sleep(300); await ancre(T.aire + 0.5); await shot('aire');
       await clic(T.courbe, type('Courbe'), { dur: 0.7, dy: -36 });
       await sleep(300); await ancre(T.courbe + 0.5); await shot('courbe_de_nouveau');
-      await clic(T.termine_visu, bouton('Terminé', { exact: true }), { dur: 0.8 });
+      // QA : pas de clic sur « Terminé » (panneau des types laissé ouvert) : un geste muet de moins avant « Sauvegarder »
     },
 
     async enregistrer_courbe() {
@@ -206,10 +206,18 @@ module.exports = (M) => {
       await shot('carnet');
       await clic(T.joindre, joindre, { dur: 0.8 });
       await sleep(400);
+      // QA : « Sample Database » du sélecteur de jointure = un geste à part (T.sdb3), plus deux clics en 0,3 s
       let people = page.getByText('People', { exact: true }).filter({ visible: true }).last();
-      if (!(await vis(people))) { await clic(T.joindre + 0.7, page.getByText('Sample Database', { exact: true }).filter({ visible: true }).last(), { dur: 0.4 }); await sleep(300); }
+      if (!(await vis(people))) {
+        const sd = page.getByText('Sample Database', { exact: true }).filter({ visible: true }).last();
+        await sd.waitFor(); await ancre(T.joindre + 0.4); await shot('selecteur_jointure');
+        await clic(T.sdb3, sd, { dur: 0.7 });
+      } else {
+        await ancre(T.joindre + 0.4);
+        await survol(T.sdb3, people, { dur: 0.7 });
+      }
       people = page.getByText('People', { exact: true }).filter({ visible: true }).last();
-      await ancre(T.joindre + 0.4); await shot('jointure');
+      await people.waitFor(); await sleep(150); await ancre(T.sdb3 + 0.4); await shot('jointure');
       await clic(T.people, people, { dur: 0.7 });
       await page.getByText(/Ajoutez des filtres pour affiner votre réponse/).first().waitFor();
       await ancre(T.people + 0.5); await shot('joint');
