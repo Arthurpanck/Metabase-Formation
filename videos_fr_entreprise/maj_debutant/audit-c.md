@@ -28,7 +28,8 @@ Récapitulatif (durées en s) :
 3. **Règles appliquées** (règle 7 de la consigne) : trajet de ≥ 200 px en moins de max(0,6 s ; distance / 900 px/s),
    ou vitesse de pointe > 1 600 px/s → **ralenti** ; arrêt < 0,4 s avant un clic, ou deux clics à moins de 0,8 s →
    **image figée** juste avant le clic (sauf après un trajet calme et isolé). Un trajet fait en une seule image (le
-   curseur **saute**) → **trajet recomposé** (le vrai curseur, découpé sur l'image, glisse sur l'image nettoyée). Les
+   curseur **saute**) ou par bonds de plus de 2 500 px/s (un ralenti y resterait saccadé) → **trajet recomposé** (le
+   vrai curseur, découpé sur l'image, glisse sur l'image nettoyée, avec accélération et freinage). Les
    transitions de zoom sont exclues (le curseur s'y déplace avec l'image, pas de lui-même).
    Propositions automatiques (`outils/analyse/proposer_ralentis.py`), puis vérifiées une à une sur des planches à 5-10 i/s.
 4. **Voix** : jamais ralentie ni coupée. `outils/montage/ralentir.py` la découpe aux silences ; chaque morceau
