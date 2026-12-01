@@ -13,12 +13,12 @@ DPR, CX, CY, DEMI = 1.5789, 961, 423, 320          # centre de l'anneau et demi-
 titre = (sys.argv[2] if len(sys.argv) > 2 else "Un graphique en anneau|en moins de 45 secondes").split('|')
 im = Image.new('RGB', (W, H), BLEU)
 dr = ImageDraw.Draw(im)
-motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
 pas, r, x0, y0 = 26, 9, 150, 300
 for i, l in enumerate(motif):
     for j, ch in enumerate(l):
         if ch != '.':
-            c = (255, 255, 255) if ch == 'x' or (i + j) % 2 == 0 else (170, 205, 240)
+            c = (255, 255, 255) if ch == 'x' else (170, 205, 240)
             dr.ellipse((x0 + j * pas - r, y0 + i * pas - r, x0 + j * pas + r, y0 + i * pas + r), fill=c)
 f = ImageFont.truetype(os.path.join(POL, 'Lato-Black.ttf'), 76)
 y = 500

@@ -63,13 +63,13 @@ msk = Image.new('L', (ww, hh), 0); ImageDraw.Draw(msk).rounded_rectangle((0, 0, 
 c.paste(v, (x0 + 5, y0 + 5), msk)
 cx, cy, r = 1296 + DX, 542, 157
 d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 255, 255, 255), outline=BORD + (255,), width=3)
-motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
 pas, rr = 30, 10
 for i, l in enumerate(motif):
     for j, ch in enumerate(l):
         if ch != '.':
             x, y = cx - 2 * pas + j * pas, cy - 2.5 * pas + i * pas
-            plein = ch == 'x' or (i + j) % 2 == 0
+            plein = ch == 'x'
             d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(80, 158, 227, 255) if plein else (190, 215, 240, 255))
 c.save(os.path.join(OUT, 'fin_cadres.png'))
 
