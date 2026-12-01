@@ -6,101 +6,69 @@
  "password": "Demo-Pass-2026!",
  "locale": "fr-FR",
  "viewport": {
-  "w": 1000,
-  "h": 1642
+  "w": 1600,
+  "h": 900
  },
  "dpr": 1.5,
  "chrome_ui_px": 87,
  "start": "/dashboard/1",
  "montage": {
-  "duree": 49.06,
-  "sortie": [
-   1080,
-   1920
-  ],
+  "duree": 47.0,
   "fps": 30,
-  "fenetre_largeur": 982,
-  "fenetre_haut": 154,
-  "fond": "#4F9CE2",
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 120,
   "zooms": [
    [
-    14.65,
-    16.0,
-    25.9,
-    27.3,
-    1000,
-    311,
-    2.3,
-    {
-     "pan": [
-      [
-       17.95,
-       19.0,
-       1000,
-       430
-      ],
-      [
-       23.35,
-       24.4,
-       1000,
-       553
-      ]
-     ]
-    }
+    14.2,
+    14.9,
+    26.0,
+    26.8,
+    665,
+    510,
+    2.1
    ],
    [
-    30.65,
-    32.0,
-    42.25,
-    43.6,
+    29.3,
+    30.1,
+    41.7,
+    42.5,
+    1370,
+    535,
+    2.1
+   ]
+  ],
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, centre_x_css, centre_y_css, facteur] ; centre ramené au milieu de l'écran, fenêtre bloquée aux bords (version paysage : un zoom par fenêtre « Télécharger les données », menu de la carte compris)",
+  "intro": {
+   "fin": 6.6,
+   "fondu": 0.6,
+   "surtitre": "Tableaux de bord",
+   "titre": [
+    "Exporter les",
+    "données vers",
+    "Excel ou CSV"
+   ],
+   "zone": [
+    33,
+    362,
+    828,
+    505
+   ],
+   "position": [
     1000,
-    1158,
-    2.3,
-    {
-     "pan": [
-      [
-       38.03,
-       39.0,
-       1000,
-       1375
-      ]
-     ]
-    }
-   ]
-  ],
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, point_fixe_x_css, point_fixe_y_css, facteur, {pan}] ; point fixe = bord droit de la fenêtre (Analyse, SIFT 10 i/s)",
-  "fondu_fin": [
-   46.1,
-   46.6
-  ],
-  "fin_logo": {
-   "debut": 46.1,
-   "fondu": 0.5,
-   "fond": "#EEF4FA",
-   "pas": 62.5,
-   "rayon": 22,
-   "logo_retard": 0.5,
-   "logo_fondu": 0.8,
-   "motif": [
-    "..o..",
-    "xooox",
-    "xxoxx",
-    "xoxox",
-    "xooox",
-    "..o.."
-   ]
-  },
-  "cartes": [
-   {
-    "image": "intro_fr.png",
-    "debut": 0,
-    "fin": 10.15,
-    "fondu": 0.35
+    250
+   ],
+   "echelle": 1.12,
+   "style": {
+    "taille_titre": 112,
+    "taille_surtitre": 56
    }
+  },
+  "_intro": "carte de titre FR (0-6,6 s, pendant l'accroche), à la place de la face cam de l'original ; zone = graphique mixte filmé en direct",
+  "fondu_fin": [
+   60.0,
+   61.0
   ],
-  "zoom_courbe": "sortie",
-  "zoom_point_fixe": true,
-  "_zooms_note": "instants de l'original (Analyse, SIFT 10 i/s) ; facteur 2,3 au lieu de 2,777 : la fenêtre « Télécharger les données » de 0.65 fait 360 px CSS (≈ 240 dans l'original) ; points fixes recalculés pour que l'ellipse puis le bouton « Télécharger » tombent à la même hauteur d'écran que dans l'original (0,50 / 0,62 puis 0,34 / 0,55)"
+  "_fondu_fin": "pas de fondu ni de carte de fin : la vidéo s'arrête ≈ 1 s après « À bientôt ! » (l'intégration de la playlist ajoute la carte « Merci d'avoir regardé ! ») ; valeur au-delà de la durée = défaut de composer.py (fondu à duree − 2,9 s) neutralisé"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
