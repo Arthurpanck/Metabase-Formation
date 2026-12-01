@@ -1,0 +1,84 @@
+{
+ "titre": "Metabase en 3 minutes : des données au tableau de bord partagé",
+ "_creation": "vidéo d'ouverture de la playlist Débutant : fusion de « Metabase en 2 minutes » (metabase-en-2-min) et de « Démo Metabase en 5 minutes » (metabase-demo-see-metabase-in-action-in-5-mins) ; pas de vidéo d'origine unique : les instants cibles viennent de la voix française (storyboard.json)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "même géométrie que la série (077, kpi-cards) : fenêtre 1611 px de large à y=123 sur fond bleu #4F9CE2",
+ "viewport": {
+  "w": 1520,
+  "h": 786
+ },
+ "dpr": 1.5789,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Clémence",
+  "nom": "Martin",
+  "email_prefixe": "clemence.martin"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 165.9,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1611,
+  "fenetre_haut": 123,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 7.68,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0,
+    "fin": 7.68,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/etape_1.png",
+    "debut": 3.2,
+    "fin": 7.68,
+    "fondu": 0.5,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "cartes/etape_2.png",
+    "debut": 4.15,
+    "fin": 7.68,
+    "fondu": 0.5,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "cartes/etape_3.png",
+    "debut": 5.0,
+    "fin": 7.68,
+    "fondu": 0.5,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "cartes/etape_4.png",
+    "debut": 6.4,
+    "fin": 7.68,
+    "fondu": 0.5,
+    "fondu_entree": 0.25
+   }
+  ],
+  "_cartes": "carte de titre animée (cartes.py) : titre d'emblée (pas de blanc au début), les 4 étapes apparaissent sur les mots de la réplique 1, fondu vers l'accueil de Metabase à la fin de la réplique ; pas de carte de fin (ajoutée par l'intégration)"
+ }
+}
