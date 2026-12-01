@@ -15,7 +15,7 @@ fin, fins resserrées de S8 gardées : la vidéo s'arrête au même endroit apr�
 ElevenLabs** : la voix est celle des vidéos livrées, découpée en fragments et reposée (aucun mot retiré, retouché ou
 regénéré).
 
-## Méthode (commune aux quatre vidéos)
+## Ce qui a été fait : méthode commune aux quatre vidéos
 
 1. **Relevé du curseur à 10 images/s** sur la vidéo livrée : nouvel outil générique `outils/analyse/curseur/suivre_curseur.py`.
    Le curseur de `cursor.js` (flèche noire bordée de blanc, main blanche) est retrouvé par corrélation masquée sur des
@@ -220,7 +220,7 @@ ralenti utilisés dans la zone.
   perdu ni ajouté. Seules différences : les variantes habituelles de Whisper d'une passe à l'autre (« empilé / empiler »,
   « Carnassava / carnaçadas », « taux taux / toto » pour « totaux »). L'ordre des phrases est le même.
 - **Fin** : le dernier mot est suivi du même silence qu'avant (09 : « Merci d'avoir regardé. » puis ≈ 1 s ; 13 : ≈ 1 s
-  après « …à résoudre. » ; 15 : ≈ 1,2 s après « À vous de jouer ! » ; 12 : coupe de S8 avant l'écran de fin, inchangée).
+  après « …à résoudre. » ; 15 : ≈ 1,3 s après « À vous de jouer ! » ; 12 : coupe de S8 avant l'écran de fin, inchangée).
   Début inchangé : aucun ralenti avant 7,4 s, cartes de titre identiques.
 - **Volume** (EBU R128, intégré) : 09 −16,2 → −16,2 LUFS ; 12 −16,0 → −16,0 ; 13 −16,2 → −16,3 ; 15 −16,5 → −16,5.
 - **Images** : planches à 2,5 à 10 i/s de chaque passage ralenti, dans la version finale (menus « Fonctions de base »,
@@ -241,7 +241,7 @@ ralenti utilisés dans la zone.
 - **Relevé partiel** : le curseur n'est retrouvé que sur 40 % des images de la 09 (fenêtre réduite, curseur ≈ 17 px) et
   sur ≈ 55 % pour 13 et 15. Les trajets non vus ont été recherchés sur les planches et dans le scénario, mais un trajet
   bref, fait pendant un fondu ou un zoom, a pu échapper au relevé.
-- **Durées allongées** : +9 à +30 % selon la vidéo. Les silences entre les phrases s'allongent d'autant : jusqu'à
+- **Durées allongées** : +10 % (09), +17 % (12, 15), +26 % (13). Les silences entre les phrases s'allongent d'autant : jusqu'à
   ≈ 4 s dans le passage « Résumer » de la 13, où l'image montre chaque choix l'un après l'autre.
 - **13** : le choix de la métrique « Somme de Subtotal » se fait toujours hors champ (coupe de l'original, déjà présente
   avant) ; la voix le dit (« La somme du sous-total »).
