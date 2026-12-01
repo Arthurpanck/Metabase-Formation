@@ -27,11 +27,16 @@ def sh(*a):
 
 
 def sonde(p):
-    out = sh('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate',
-             '-show_entries', 'format=duration', '-of', 'default=nw=1', p).stdout.decode()
+    """largeur, hauteur, i/s, durée utile = la plus courte des pistes image et son (une piste son plus longue que
+    l'image ferait tomber le fondu vers la carte après la dernière image : pas de carte du tout)"""
+    out = sh('ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate,duration',
+             '-of', 'default=nw=1', p).stdout.decode()
     d = dict(l.split('=', 1) for l in out.split() if '=' in l)
     num, den = d['r_frame_rate'].split('/')
-    return int(d['width']), int(d['height']), float(num) / float(den), float(d['duration'])
+    a = sh('ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0',
+           p).stdout.decode().strip()
+    durees = [float(x) for x in (d.get('duration'), a) if x and x != 'N/A']
+    return int(d['width']), int(d['height']), float(num) / float(den), min(durees)
 
 
 def canaux(p):
