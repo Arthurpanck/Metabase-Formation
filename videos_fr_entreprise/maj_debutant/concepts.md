@@ -65,6 +65,7 @@ elle empiète sur le geste suivant). Zooms, titres de section et durée sont rec
   avec les 4 nouvelles répliques.
 
 ## Écarts connus
+- Logo Metabase (correction 9a39e0d) : sans objet, la vidéo n'a ni carte de titre, ni carte de fin, ni logo ; aucun nouveau rendu nécessaire. Branche d'intégration fusionnée.
 - La vidéo est plus longue de 43,6 s. Les passages étirés sans réplique nouvelle (filtres, éditeur, Résumer, Plan, ajout
   des 3 cartes) se déroulent avec 1 à 6 s sans voix, gestes calmes à l'écran.
 - La version de Metabase passe de 0.65.5 à 0.65.8 (image `mirror.gcr.io` du jour). Je n'ai vu aucune différence à
