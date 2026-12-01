@@ -1,5 +1,103 @@
-{"entree": "travail/audit-b/12_avant.mp4", "sortie": "travail/audit-b/12_apres.mp4",
- "ralentis": [{"debut": 18.3, "fin": 24.9, "facteur": 1.6}, {"debut": 24.9, "fin": 25.8, "facteur": 2.2}, {"debut": 25.8, "fin": 26.1, "facteur": 1.6}, {"debut": 55.4, "fin": 56.4, "facteur": 1.6}],
- "arrets": [{"t": 20.05, "duree": 0.4}, {"t": 21.15, "duree": 0.3}, {"t": 24.75, "duree": 0.4}, {"t": 25.8, "duree": 0.4},
-            {"t": 56.25, "duree": 0.3}],
- "deplacer": [{"t": 22.6, "jusqu_a": 23.9, "vers": 25.45}]}
+{
+ "entree": "travail/audit-b/12_avant.mp4",
+ "sortie": "travail/audit-b/12_apres.mp4",
+ "ralentis": [
+  {
+   "debut": 13.2,
+   "fin": 13.5,
+   "facteur": 2.2
+  },
+  {
+   "debut": 17.8,
+   "fin": 18.3,
+   "facteur": 1.4
+  },
+  {
+   "debut": 18.3,
+   "fin": 24.9,
+   "facteur": 1.6
+  },
+  {
+   "debut": 24.9,
+   "fin": 25.8,
+   "facteur": 2.2
+  },
+  {
+   "debut": 25.8,
+   "fin": 26.1,
+   "facteur": 1.6
+  },
+  {
+   "debut": 55.4,
+   "fin": 56.4,
+   "facteur": 1.6
+  },
+  {
+   "debut": 67.4,
+   "fin": 68.1,
+   "facteur": 1.4
+  },
+  {
+   "debut": 71.9,
+   "fin": 73.0,
+   "facteur": 2.2
+  },
+  {
+   "debut": 75.6,
+   "fin": 76.4,
+   "facteur": 1.4
+  },
+  {
+   "debut": 76.7,
+   "fin": 77.1,
+   "facteur": 2.2
+  },
+  {
+   "debut": 81.7,
+   "fin": 82.2,
+   "facteur": 2.2
+  },
+  {
+   "debut": 84.0,
+   "fin": 84.5,
+   "facteur": 2.2
+  }
+ ],
+ "arrets": [
+  {
+   "t": 20.05,
+   "duree": 0.4
+  },
+  {
+   "t": 21.15,
+   "duree": 0.3
+  },
+  {
+   "t": 24.75,
+   "duree": 0.4
+  },
+  {
+   "t": 25.8,
+   "duree": 0.4
+  },
+  {
+   "t": 56.25,
+   "duree": 0.3
+  },
+  {
+   "t": 68.05,
+   "duree": 0.3
+  },
+  {
+   "t": 76.35,
+   "duree": 0.3
+  }
+ ],
+ "deplacer": [
+  {
+   "t": 22.6,
+   "jusqu_a": 23.9,
+   "vers": 25.45
+  }
+ ]
+}
