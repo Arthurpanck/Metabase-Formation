@@ -1,44 +1,43 @@
 #!/usr/bin/env python3
-"""Carte titre FR (0 → 3,65 s de l'original, qui montre la face cam plein cadre) : fond bleu des shorts Metabase,
-logo de points, titre français et l'anneau réel de Metabase 0.65 FR (image de la prise) dans un panneau arrondi.
-  python3 carte_intro.py <image_de_raw.mkv à 40 s> "Titre ligne 1|ligne 2|…"   -> intro_fr.png (montage.cartes)
+"""Carte titre FR de la version horizontale (1920×1080, 0 → 3,75 s) : fond bleu de la série, logo de points, titre à gauche,
+anneau réel de la prise (Metabase 0.65.8 FR, libellés affichés) dans un panneau arrondi à droite.
+  python3 carte_intro.py <image de raw.mkv après « Afficher les libellés »> ["ligne 1|ligne 2"]  -> intro_fr.png
+(La carte de la version verticale est vertical/carte_intro.py.)
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 POL = os.path.join(HERE, '../../outils/montage/polices')
-W, H, BLEU = 1080, 1920, (79, 156, 226)
+W, H, BLEU = 1920, 1080, (79, 156, 226)
+DPR, CX, CY, DEMI = 1.5789, 961, 423, 320          # centre de l'anneau et demi-côté du cadrage, px CSS (log « anneau centre »)
+titre = (sys.argv[2] if len(sys.argv) > 2 else "Un graphique en anneau|en moins de 45 secondes").split('|')
 im = Image.new('RGB', (W, H), BLEU)
 dr = ImageDraw.Draw(im)
-# logo de points (même motif que composer.py), blanc et bleu pâle
 motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
-pas, r, x0, y0 = 26, 9, W // 2 - 2 * 26, 150
+pas, r, x0, y0 = 26, 9, 150, 300
 for i, l in enumerate(motif):
     for j, ch in enumerate(l):
         if ch != '.':
             c = (255, 255, 255) if ch == 'x' or (i + j) % 2 == 0 else (170, 205, 240)
             dr.ellipse((x0 + j * pas - r, y0 + i * pas - r, x0 + j * pas + r, y0 + i * pas + r), fill=c)
-# titre
-f = ImageFont.truetype(os.path.join(POL, 'Lato-Black.ttf'), 96)
-y = 380
-for ligne in sys.argv[2].split('|'):
-    w = dr.textlength(ligne, font=f)
-    dr.text(((W - w) / 2, y), ligne, font=f, fill=(255, 255, 255))
-    y += 116
-# panneau : l'anneau de la prise (px de raw.mkv, DPR 1,5)
+f = ImageFont.truetype(os.path.join(POL, 'Lato-Black.ttf'), 76)
+y = 500
+for ligne in titre:
+    dr.text((136, y), ligne, font=f, fill=(255, 255, 255)); y += 94
 src = Image.open(sys.argv[1]).convert('RGB')
-# anneau centré en (700, 859) CSS, rayon extérieur ≈ 270 CSS -> carré de 600 CSS autour (DPR 1,5)
-cx, cy, d = 700 * 1.5, 859 * 1.5, 300 * 1.5
-crop = src.crop((int(cx - d), int(cy - d), int(cx + d), int(cy + d)))
-k = 700 / crop.width
-crop = crop.resize((int(crop.width * k), int(crop.height * k)), Image.LANCZOS)
-PX, PY = (W - crop.width) // 2, max(y + 60, 1000)
+crop = src.crop(tuple(int(v * DPR) for v in (CX - DEMI, CY - DEMI, CX + DEMI, CY + DEMI)))
+crop = crop.resize((620, 620), Image.LANCZOS)
+# hors de l'anneau (rayon extérieur ≈ 273 CSS) : blanc, pour effacer les filets de la page
+rond = Image.new('L', crop.size, 0); k = 620 / (2 * DEMI)
+ImageDraw.Draw(rond).ellipse((310 - 292 * k, 310 - 292 * k, 310 + 292 * k, 310 + 292 * k), fill=255)
+crop = Image.composite(crop, Image.new('RGB', crop.size, (255, 255, 255)), rond.filter(ImageFilter.GaussianBlur(2)))
+PX, PY = 1180, (H - 620) // 2
 ombre = Image.new('L', (W, H), 0)
-ImageDraw.Draw(ombre).rounded_rectangle((PX - 30, PY - 30 + 16, PX + crop.width + 30, PY + crop.height + 30 + 16), radius=44, fill=90)
+ImageDraw.Draw(ombre).rounded_rectangle((PX - 30, PY - 30 + 16, PX + 650, PY + 650 + 16), radius=44, fill=90)
 im = Image.composite(Image.new('RGB', (W, H), (40, 90, 150)), im, ombre.filter(ImageFilter.GaussianBlur(26)))
-masque = Image.new('L', (crop.width + 60, crop.height + 60), 0)
-ImageDraw.Draw(masque).rounded_rectangle((0, 0, crop.width + 59, crop.height + 59), radius=44, fill=255)
-panneau = Image.new('RGB', masque.size, (255, 255, 255)); panneau.paste(crop, (30, 30))
+masque = Image.new('L', (680, 680), 0)
+ImageDraw.Draw(masque).rounded_rectangle((0, 0, 679, 679), radius=44, fill=255)
+panneau = Image.new('RGB', (680, 680), (255, 255, 255)); panneau.paste(crop, (30, 30))
 im.paste(panneau, (PX - 30, PY - 30), masque)
 im.save(os.path.join(HERE, 'intro_fr.png'))
 print('intro_fr.png', im.size)
