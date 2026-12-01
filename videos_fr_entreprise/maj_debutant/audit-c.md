@@ -7,6 +7,17 @@ dans `travail/audit-c/src/`, copies des vidéos avant cette session, non committ
 Format de sortie : 1920×1080, 30 i/s, H.264 yuv420p (`libx264 -preset medium -crf 17`), AAC 48 kHz mono.
 Voix : Clémence (`i21CEl4V2LyRfaESBSjO`), `eleven_v4`, API REST, une génération par réplique, aucune relancée.
 
+
+Récapitulatif (durées en s) :
+
+| N° | Fichier | Avant → après | Logo | Gestes retouchés | Nouvelles répliques |
+|---|---|---|---|---|---|
+| 17 | `17 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4` | 299,30 → 342,22 | fin (fondu) corrigé | 44 gels, 44 ralentis, 21 trajets recomposés | 0 |
+| 20 | `20 - Filtres sur les cartes et les titres d'un tableau de bord Metabase.mp4` | 55,60 → 61,41 | carte de titre corrigée | 5 gels, 8 ralentis, 1 trajet | 2 |
+| 23 | `23 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4` | 49,50 → 54,57 | aucun faux logo | 6 gels, 6 ralentis, 2 trajets | 0 |
+| 24 | `24 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4` | 68,40 → 75,27 | titre et carte récapitulative corrigés | 7 gels, 6 ralentis, 3 trajets | 0 |
+| 25 | `25 - Raccourcis clavier Metabase - aller plus vite partout.mp4` | 34,90 → 38,13 | aucun faux logo | 3 gels, 6 ralentis | 0 |
+
 ## Méthode de l'audit (commune aux cinq vidéos)
 
 1. **Mesure** : `outils/analyse/vitesse_curseur.py` suit le faux curseur (flèche ou main de `cursor.js`) image par image
@@ -162,3 +173,64 @@ la version actuelle (la carte de sortie a été retirée par S8 ; le logo de l'i
 ## Écarts connus
 - Pendant la fenêtre « Nouveau tableau de bord », le suivi automatique perd le curseur (voile sombre + zoom) : vérifié à
   l'œil sur une planche à 30 i/s.
+
+---
+
+# 17 — Filtres de tableau de bord
+Fichier livré : `videos_fr_entreprise/1-debutant/17 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4`
+(299,30 → **342,22 s**, 1920×1080)
+
+La vidéo la plus dense : **46 trajets** trop rapides relevés (traversées de 600 à 1 200 px en 0,2-0,4 s, vitesses de
+pointe jusqu'à 8 500 px/s : le moteur avait pris du retard et le curseur avance par bonds de 200-300 px), et des
+rafales de clics à 0,3-0,5 s d'écart. Corrigé partout, sans toucher à la voix : **44 images figées** (+16,3 s),
+**44 ralentis** (+13,5 s), **21 trajets recomposés** (+12,2 s), plus 0,9 s tenues sur le logo de fin.
+
+## Passages relevés (instants de la vidéo d'avant → après)
+| Passage | Mesure avant | Décision | Après |
+|---|---|---|---|
+| 15-21 s « Période » (plage de dates) | 1 034 px en 0,3 s (pointe 5 260 px/s), 648 px en 0,2 s ; clics à 0,55 s | trajets recomposés 0,8 et 1,1 s, ralentis, images figées | clics à 1,6 et 3,5 s (deux restent à 0,55 s : pendant un zoom, non figé) |
+| 29-34 s « Catégorie » | 1 012 px en 0,2 s (pointe 6 100 px/s) ; 4 clics en 1,2 s (0,5 / 0,4 / 0,3 s) | ralenti ×3, images figées | écarts 1,15 / 1,2 s ; le dernier (0,3 s) tombe pendant le dézoom |
+| 49-56 s « Emplacement » | 479 px en 0,4 s, 732 px en 0,9 s (pointe 2 400 px/s) | ralentis ×1,3 à ×1,5, image figée | ≤ 1 600 px/s |
+| 78-104 s nouveau filtre et connexion des cartes | 666 px en 0,6 s ; 350 px en 0,2 s (×2) | trajets recomposés, images figées | ≥ 0,8 s par trajet |
+| 118-130 s connexions | 831 px en 0,2 s (pointe 7 960 px/s), 523 px en 0,4 s | trajet recomposé 1,2 s, ralentis, images figées | — |
+| 146-158 s déconnexion de l'anneau | 8 trajets de 530 à 1 190 px en 0,3-0,7 s (pointe 6 900 px/s) | 5 trajets recomposés, ralentis ×1,7 à ×3 | 0,8 à 1,3 s par trajet |
+| 160-171 s filtre « Créé le » (« je le nomme, je choisis la colonne et je connecte, je sauvegarde ») | 1 000 px en 0,2 s (pointe 8 500 px/s), 795 px / 0,5 s, 907 px / 0,4 s ; clics à 0,4-0,7 s | 4 trajets recomposés, ralentis, images figées | clics à 0,78-1,86 s |
+| 181-193 s « Trimestre et année » | 760 px en 0,9 s (pointe 5 380), 481 px en 0,2 s | trajets recomposés, ralentis, images figées (sauf pendant le zoom 183-184 s) | — |
+| 207-220 s filtre « Titre » (« J'ajoute vite un filtre… ») : type, libellé, colonnes, connexion automatique, notification, table, « Sauvegarder » | **10 clics en 5,3 s**, écarts 0,3-0,65 s ; 991 px en 0,3 s (pointe 6 600 px/s) | images figées avant chaque clic, 3 trajets recomposés, ralentis | écarts 0,75 à 2,3 s |
+| 222-242 s « Contient » | trajets de 450 à 670 px en 0,6-0,9 s (pointe 2 650 px/s) | ralentis ×1,4 à ×1,7, images figées | — |
+| 259-283 s « Catégorie » obligatoire, valeur par défaut | 1 006 px en 0,7 s, 795 px en 0,6 s, 515 px en 0,3 s (pointe 3 780 px/s) | 3 trajets recomposés, ralentis, images figées | — |
+| Laissés tels quels | déplacements pendant les zooms (l'image glisse), 169,1-169,3 s (le curseur part pendant que l'écran change : un menu se ferme et la page se recharge, rien à recomposer proprement) | — | — |
+
+Aucune nouvelle réplique : la voix décrit chaque étape ; les gestes non dits (connexion automatique, fermeture de la
+notification, vers 217 s) sont maintenant séparés de 0,75 à 0,8 s, avec un temps d’arrêt sur chaque cible. Logo : écran de fin (logo en fondu sur le dernier
+mot) : faux motif → vrai motif, mêmes couleurs ; la dernière image (logo) est tenue 0,9 s pour finir ≈ 1 s après
+« Et bien plus encore. » (S8 notait une fin sèche).
+
+## Contrôles
+- Planche des 21 trajets recomposés (avant / pendant / après) : curseur visible tout le long, aucun reste du curseur à
+  l'arrivée ni au départ, état « avant survol » remis autour de la cible.
+- Transcription Whisper complète comparée mot à mot à celle d'avant : 633 → 633 mots, ratio 0,995 ; les seuls écarts
+  sont des variantes de reconnaissance (« anglais » / « onglets », « période » / « period », « entonnoir » / « antenoir »), aucune phrase perdue ni
+  doublée. Volume −16,2 LUFS (inchangé).
+- Garde-fous de l'outil : aucun trajet recomposé qui contient un clic ou chevauche un zoom (7 trajets ainsi refusés
+  sont seulement ralentis), aucun gel pendant un zoom.
+
+## Écarts connus
+- Trois écarts de clics restent < 0,8 s parce qu'ils tombent pendant un zoom (16,5 s, 32,5 s ; un gel y ferait
+  hoqueter l'image) : la voix les décrit (« Période », « Catégorie »).
+- Pendant trois trajets recomposés vers « Sauvegarder » (≈ 167, 189, 312 s), les cartes qui se rechargent apparaissent
+  au début du glissement plutôt qu'à la fin.
+- La vidéo s’allonge de 43 s (14 %) : c'est le prix de la lisibilité sur cette vidéo, la plus rapide de la série.
+
+---
+
+## Pour RETEX
+- Audit de lisibilité **mesuré** sur la vidéo rendue : `outils/analyse/vitesse_curseur.py` (suivi du faux curseur, trajets,
+  vitesse de pointe) puis `outils/analyse/proposer_ralentis.py` (règle 7 → spec de gels, ralentis et trajets recomposés).
+- Correction sans nouvelle prise : `outils/montage/ralentir.py` (image figée avant un clic, ralenti, trajet recomposé ;
+  la voix n'est jamais étirée : découpée aux silences, chaque morceau garde son premier mot calé sur l'image).
+- Ralenti par images répétées : bon jusqu'à ≈ 1 500 px/s. Au-delà (le moteur a pris du retard : 200 px par image), le
+  geste reste saccadé : le **recomposer** (sprite réel du curseur, fond nettoyé, état « avant survol » remis autour de la
+  cible). Jamais de gel pendant un zoom, jamais de trajet recomposé qui englobe un clic ou un zoom.
+- ffmpeg `-ss` avant `-i` peut tomber une image à côté : `-ss t-1 -i … -ss 1` pour découper au bon instant.
+- `outils/montage/remplacer_logo.py` : image + k·(L′ − L), k mesuré à chaque image → les fondus du logo sont suivis exactement.

@@ -92,7 +92,8 @@ class Carte:
 def image_yuv(video, t):
     t = max(0.0, round(t * FPS) / FPS - 0.002)        # l'image n° round(t·30) exactement
     # recherche exacte (-ss après -i) : la recherche rapide tombe parfois une image à côté, ce qui fausse le découpage
-    raw = sh('ffmpeg', '-v', 'error', '-i', video, '-ss', f'{t:.3f}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-')
+    t0 = max(0.0, t - 1.0)      # recherche rapide jusqu'à 1 s avant, puis exacte
+    raw = sh('ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-i', video, '-ss', f'{t - t0:.3f}', '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-')
     y = np.frombuffer(raw[:W * H], np.uint8).reshape(H, W)
     u = np.frombuffer(raw[W * H:W * H * 5 // 4], np.uint8).reshape(H // 2, W // 2)
     v = np.frombuffer(raw[W * H * 5 // 4:], np.uint8).reshape(H // 2, W // 2)
