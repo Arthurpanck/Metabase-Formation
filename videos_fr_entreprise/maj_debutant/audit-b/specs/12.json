@@ -1,0 +1,195 @@
+{
+ "entree": "travail/audit-b/12_avant.mp4",
+ "sortie": "travail/audit-b/12_apres.mp4",
+ "ralentis": [
+  {
+   "debut": 13.2,
+   "fin": 13.4,
+   "facteur": 2.2
+  },
+  {
+   "debut": 13.4,
+   "fin": 13.75,
+   "facteur": 2.5
+  },
+  {
+   "debut": 17.8,
+   "fin": 18.3,
+   "facteur": 1.4
+  },
+  {
+   "debut": 18.3,
+   "fin": 22.0,
+   "facteur": 1.6
+  },
+  {
+   "debut": 22.0,
+   "fin": 22.3,
+   "facteur": 2.5
+  },
+  {
+   "debut": 22.3,
+   "fin": 24.9,
+   "facteur": 1.6
+  },
+  {
+   "debut": 24.9,
+   "fin": 25.3,
+   "facteur": 2.2
+  },
+  {
+   "debut": 25.3,
+   "fin": 25.55,
+   "facteur": 2.5
+  },
+  {
+   "debut": 25.55,
+   "fin": 25.8,
+   "facteur": 2.2
+  },
+  {
+   "debut": 25.8,
+   "fin": 26.1,
+   "facteur": 1.6
+  },
+  {
+   "debut": 31.5,
+   "fin": 31.95,
+   "facteur": 2.33
+  },
+  {
+   "debut": 55.4,
+   "fin": 56.4,
+   "facteur": 1.6
+  },
+  {
+   "debut": 67.4,
+   "fin": 67.65,
+   "facteur": 1.4
+  },
+  {
+   "debut": 67.65,
+   "fin": 67.7,
+   "facteur": 1.96
+  },
+  {
+   "debut": 67.7,
+   "fin": 68.05,
+   "facteur": 3.43
+  },
+  {
+   "debut": 68.05,
+   "fin": 68.2,
+   "facteur": 1.96
+  },
+  {
+   "debut": 71.9,
+   "fin": 73.0,
+   "facteur": 2.2
+  },
+  {
+   "debut": 75.6,
+   "fin": 75.85,
+   "facteur": 1.4
+  },
+  {
+   "debut": 75.85,
+   "fin": 76.35,
+   "facteur": 1.96
+  },
+  {
+   "debut": 76.35,
+   "fin": 76.4,
+   "facteur": 1.4
+  },
+  {
+   "debut": 76.7,
+   "fin": 76.75,
+   "facteur": 2.2
+  },
+  {
+   "debut": 76.75,
+   "fin": 77.15,
+   "facteur": 2.5
+  },
+  {
+   "debut": 81.7,
+   "fin": 82.2,
+   "facteur": 2.2
+  },
+  {
+   "debut": 84.0,
+   "fin": 84.4,
+   "facteur": 2.2
+  },
+  {
+   "debut": 84.4,
+   "fin": 84.9,
+   "facteur": 3.5
+  },
+  {
+   "debut": 88.7,
+   "fin": 89.3,
+   "facteur": 1.4
+  },
+  {
+   "debut": 90.2,
+   "fin": 90.75,
+   "facteur": 1.75
+  },
+  {
+   "debut": 92.9,
+   "fin": 93.3,
+   "facteur": 2.33
+  }
+ ],
+ "arrets": [
+  {
+   "t": 13.7,
+   "duree": 0.3
+  },
+  {
+   "t": 20.05,
+   "duree": 0.4
+  },
+  {
+   "t": 21.15,
+   "duree": 0.3
+  },
+  {
+   "t": 24.75,
+   "duree": 0.4
+  },
+  {
+   "t": 25.8,
+   "duree": 0.4
+  },
+  {
+   "t": 31.9,
+   "duree": 0.3
+  },
+  {
+   "t": 56.25,
+   "duree": 0.3
+  },
+  {
+   "t": 68.05,
+   "duree": 0.3
+  },
+  {
+   "t": 76.35,
+   "duree": 0.3
+  },
+  {
+   "t": 84.85,
+   "duree": 0.3
+  }
+ ],
+ "deplacer": [
+  {
+   "t": 22.6,
+   "jusqu_a": 23.9,
+   "vers": 25.45
+  }
+ ]
+}
