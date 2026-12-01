@@ -58,8 +58,8 @@ neuf + `preparer_donnees.py --reset` avant chaque prise, Xvfb 2400×1488. Voix C
   26. « Reste à partager : « Exporter en PDF », « Créer un lien public »… »
   27. « … ou un abonnement : le tableau de bord arrive par e-mail, tous les jours. »
   28. « Voilà : des données brutes au tableau de bord partagé, en quelques clics. À vous de jouer ! »
-- ElevenLabs : 28 générations (25 + 3 après ajout du filtre de date ; aucune relancée pour « réessayer »), ≈ 2 000 caractères ;
-  compteur du compte partagé 90 957 / 131 000 avant.
+- ElevenLabs : 28 générations (25 + 3 après ajout du filtre de date ; aucune relancée pour « réessayer »), ≈ 2 100 caractères envoyés ;
+  compteur du compte partagé 90 957 → 92 304 / 131 000.
 
 ## Contrôles
 - Terminologie : `glossaire.py verifier` (glossaire 0.65.8 extrait de l'image filmée + 777 libellés capturés à l'écran
@@ -68,9 +68,9 @@ neuf + `preparer_donnees.py --reset` avant chaque prise, Xvfb 2400×1488. Voix C
 - Images vérifiées : planches toutes les 2 s du rendu sans zoom (v1), images d'entrée et de sortie de chacun des 12 zooms
   (v2 puis v3, bandes de fond corrigées), début (carte de titre dès 0 s), passage carte → accueil (7,6 s), fin (tableau de
   bord entier, « 12 mois précédents »), relevé à 4 i/s du changement de visualisation.
-- Transcription Whisper `medium` de la voix assemblée : toutes les répliques reconnues dans l'ordre (« Metabase » parfois
-  écrit « mets ta base », homophone ; « Ventilé par », « Nostats » : homophones, non régénérés). Transcription de la vidéo
-  finale : voir ci-dessous.
+- Transcription Whisper `medium` de la **vidéo finale** : les 28 répliques reconnues, dans l'ordre et à leur place
+  (0,4 → 192,8 s) ; seules différences, des homophones (« base d'exemples », « Nos stats » / « nos stats », « Venti les
+  parts » pour « Ventiler par… », « Voir ses enregistrements ») : rien régénéré. Aucun mot des anciennes 01/02.
 - Volume : −16,1 LUFS intégré (loudnorm sur la piste finale), 1920×1080, 30 i/s, yuv420p, AAC 48 kHz, 193,9 s.
 
 ## Écarts connus
