@@ -1,0 +1,6 @@
+{"_doc": "QA V2-5 : saut de curseur des 7 premières images, images vides de chargement (572, 1289, 1655-1656) remplacées par l'image suivante, trajet vers « Sauvegarder » ralenti x1,4 + arrêt de 0,27 s sur le bouton, silence équivalent avant « Sauvegardez ». Entrée = vidéo livrée par S7 (commit e09b987).",
+ "entree": "videos_fr_entreprise/1-debutant/19 - Regroupement temporel - un tableau de bord Metabase par mois ou année.mp4",
+ "sortie": "travail/qa-a/19.mp4", "fps": 30,
+ "video": [{"remplace": [0, 7], "par": 7}, {"remplace": [572, 573], "par": 573}, {"remplace": [1289, 1290], "par": 1290},
+           {"ralenti": [1633, 1648], "facteur": 1.4}, {"fige": 1648, "images": 8}, {"remplace": [1655, 1657], "par": 1657}],
+ "silences": [[54.33, 0.4666667]]}

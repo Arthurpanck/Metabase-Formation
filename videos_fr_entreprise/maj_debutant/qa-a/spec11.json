@@ -1,0 +1,5 @@
+{"_doc": "QA V2-5 : ralenti x2 des deux trajets de curseur trop rapides (vers « Nos analyses », vers « Choisissez une colonne… ») + silence équivalent dans la pause de voix qui précède. Entrée = vidéo livrée par S3 (commit e09b987).",
+ "entree": "videos_fr_entreprise/1-debutant/11 - Graphique en anneau dans Metabase en moins de 45 secondes.mp4",
+ "sortie": "travail/qa-a/11.mp4", "fps": 30,
+ "video": [{"ralenti": [199, 214], "facteur": 2.0}, {"ralenti": [410, 424], "facteur": 2.0}],
+ "silences": [[6.55, 0.5], [13.5, 0.4666667]]}

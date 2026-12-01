@@ -28,3 +28,10 @@ l'ancien `script_fr.json` est dans l'historique git.
 Refaire : `preparer_donnees.py` (crée aussi la collection « Ventes » et ses 4 copies ; `start` = `/dashboard/<dash_b>`),
 `--reset`, compte neuf, `Xvfb :99 -screen 0 2400x1700x24`, `moteur.js --record`, clips (`generer_voix_api.py`, puis découpe
 des clips 7 et 9 à leurs silences, voir les `_note` de `script_fr.json`), `assembler_voix.py … --duree 62`, `rendu_parallele.py`.
+
+## Retouche QA (vague 2, `qa-a`)
+La vidéo livrée (61,4 s) a été retouchée sans nouvelle prise : `videos_fr_entreprise/maj_debutant/qa-a/ralentir.py`
+avec `qa-a/spec19.json` : saut du curseur dans les 7 premières images supprimé, 4 images vides de chargement (19,07 s,
+42,97 s, 55,17-55,2 s) remplacées par l'image suivante, trajet vers « Sauvegarder » ralenti (0,5 s → 0,7 s) avec un arrêt
+de 0,4 s sur le bouton ; silence de 0,47 s inséré avant « Sauvegardez ». Durée 61,87 s ; instants décalés de +0,47 s après
+54,33 s. Détail : `videos_fr_entreprise/maj_debutant/qa-a.md`.
