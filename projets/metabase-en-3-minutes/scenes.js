@@ -441,7 +441,15 @@ module.exports = (M) => {
       await clic(T.jours, jours, { dur: 0.6 });
       await sleep(300); await ancre(T.jours + 0.4);
       await shot('tous_les_jours');
-      await survol(T.jours + 2.0, null, { xy: { x: 700, y: 420 }, dur: 1.8 });
+      // panneau d'abonnement refermé (même bouton) : la conclusion se dit sur le tableau de bord entier
+      await clic(T.jours + 2.0, abo, { dur: 1.0 });
+      await page.getByText('Envoyer ce tableau de bord par e-mail').waitFor({ state: 'hidden', timeout: 5000 }).catch(async () => {
+        log('panneau toujours ouvert : Annuler');
+        await clic(T.jours + 2.8, page.getByRole('button', { name: 'Annuler', exact: true }).filter({ visible: true }).last(), { dur: 0.6 });
+      });
+      await sleep(400); await ancre(T.jours + 2.6);
+      await shot('tableau_de_bord_final');
+      await survol(T.jours + 4.6, null, { xy: { x: 760, y: 470 }, dur: 1.8 });
       await at(T.fin); anchor(T.fin);
       await shot('fin');
     },
