@@ -1,0 +1,37 @@
+{
+ "entree": "videos_fr_entreprise/1-debutant/03 - Concepts clés de Metabase - questions, tableaux de bord et collections.mp4",
+ "sortie": "travail/qa-b/out/03.mp4",
+ "ops": [
+  {
+   "type": "remplacer",
+   "t": 242.6,
+   "texte": "Autre concept utile : les métriques.",
+   "clip": "videos_fr_entreprise/maj_debutant/qa-b/clips/03_metrique.mp3"
+  },
+  {
+   "type": "remplacer",
+   "t": 269.2,
+   "texte": "Dans Metabase, tableaux de bord, questions, modèles et métriques se rangent dans des collections.",
+   "clip": "videos_fr_entreprise/maj_debutant/qa-b/clips/03_collections.mp3"
+  },
+  {
+   "type": "figer",
+   "t": 302.1,
+   "duree": 0.7
+  },
+  {
+   "type": "ajouter",
+   "t": 319.4,
+   "clip": "videos_fr_entreprise/maj_debutant/qa-b/clips/03_renomme.mp3",
+   "gain": 6.3
+  },
+  {
+   "type": "remplacer",
+   "t": 329.6,
+   "texte": "Voilà : questions, tableaux de bord, modèles, métriques et collections sont les piliers de Metabase.",
+   "clip": "videos_fr_entreprise/maj_debutant/qa-b/clips/03_piliers.mp3",
+   "avance": 0.2
+  }
+ ],
+ "_doc": "Retouche QA V3-1 (qa-b) appliquée à la vidéo livrée par la session précédente ; sortie copiée ensuite à la place de l'entrée."
+}

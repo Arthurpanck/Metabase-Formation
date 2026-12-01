@@ -14,6 +14,9 @@ spec.json = {
     {"type": "remplacer", "texte": "phrase dite", "clip": "nouvelle.mp3"},       # son remplacé, image inchangée
          # "avance": 0.4 -> la prise commence 0,4 s plus tôt, dans la pause qui précède (garde ≥ 0,25 s après le mot d'avant)
     {"type": "ajouter", "t": 0.3, "clip": "accroche.mp3"},   # réplique posée sur une image sans voix (pas de localisation)
+         # "gain": 6.2 -> gain imposé en dB (sinon : niveau de la parole des 10 s suivantes, faux si elles sont surtout muettes)
+    {"type": "figer", "t": 302.1, "duree": 0.7},   # image tenue 0,7 s à l'instant t + 0,7 s de silence inséré (geste trop
+         # rapide : laisser voir l'écran avant un clic) ; t dans une pause de la voix, le reste de la vidéo est décalé d'autant
     {"type": "couper_jusqu_a_la_fin", "texte": "début du passage", "clip": "conclusion.mp3", "couper_des": 226.0}
          # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
   ],
@@ -140,11 +143,16 @@ def main():
         # réplique ajoutée sur une image sans voix (accroche) : posée à l'instant t, au niveau de la parole des 10 s suivantes
         clip = audio(op['clip'], SR); t0 = float(op['t']); lc = len(clip) / SR
         g = rms_db(a48[int(t0 * SR):int(min(dur, t0 + 10) * SR)]) - rms_db(clip)
+        if op.get('gain') is not None:   # gain imposé (dB) : les 10 s suivantes sont presque muettes, référence faussée
+            g = float(op['gain'])
         voix = rms_db(a48[int(t0 * SR):int((t0 + lc) * SR)]) - rms_db(a48[int(t0 * SR):int(min(dur, t0 + 10) * SR)])
         sons.append((t0, op['clip'], g))
         print(f"  [ajout] {op['clip']} à {t0:.2f} s ({lc:.2f} s, gain {g:+.1f} dB)"
               + (" ATTENTION : de la voix existe déjà à cet endroit" if voix > -15 else ''))
-    for op in [o for o in spec.get('ops', []) if o['type'] != 'ajouter']:
+    figer = sorted((float(o['t']), float(o['duree'])) for o in spec.get('ops', []) if o['type'] == 'figer')
+    for t0, d0 in figer:
+        print(f"  [figer] image tenue {d0:.2f} s à {t0:.2f} s (+ silence)")
+    for op in [o for o in spec.get('ops', []) if o['type'] not in ('ajouter', 'figer')]:
         t_app = op.get('t')
         if t_app is None:
             cn = ' '.join(norm(op['texte']))
@@ -163,7 +171,8 @@ def main():
         elif op['type'] == 'remplacer':
             clip = audio(op['clip'], SR)
             lc = len(clip) / SR
-            fin_orig = caler(a48, L['fin'] + 0.02, +1)
+            # 0,3 s : la fin d'une sifflante (« métriques ») décroît au-delà de 0,15 s ; le creux suivant est le vrai silence
+            fin_orig = caler(a48, L['fin'] + 0.02, +1, 0.3)
             if op.get('avance'):     # prise un peu plus longue : elle commence plus tôt, dans la pause qui précède
                 a = max(a - float(op['avance']), (L['precedent'] or 0) + 0.25)
             dispo = (L['suivant'] - 0.12 if L['suivant'] else dur) - a
@@ -200,6 +209,13 @@ def main():
         t = max(t, b)
     if t < dur - 0.01:
         garde.append((t, dur))
+    tenue = {}      # fin de segment -> durée de l'image tenue
+    for t0, d0 in figer:
+        for i, (a, b) in enumerate(garde):
+            if a + 0.05 < t0 < b - 0.05:
+                garde[i:i + 1] = [(a, t0), (t0, b)]; tenue[t0] = d0; break
+        else:
+            raise SystemExit(f"figer : {t0:.2f} s n'est pas dans une partie gardée de la vidéo")
     # graphe ffmpeg
     entrees = ['-i', E]
     fv = '[0:v]'
@@ -245,9 +261,11 @@ def main():
     parts = []
     for i, (a, b) in enumerate(garde):
         f = 0.012
-        chain.append(f"[vs{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[gv{i}]")
+        x = tenue.get(b, 0)
+        chain.append(f"[vs{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS"
+                     + (f",tpad=stop_mode=clone:stop_duration={x:.3f}" if x else '') + f"[gv{i}]")
         chain.append(f"[as{i}]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={f},"
-                     f"afade=t=out:st={max(0, b - a - f):.3f}:d={f}[ga{i}]")
+                     f"afade=t=out:st={max(0, b - a - f):.3f}:d={f}" + (f",apad=pad_dur={x:.3f}" if x else '') + f"[ga{i}]")
         parts.append(f'[gv{i}][ga{i}]')
     if gel:
         tg, dg, clip, g = gel
