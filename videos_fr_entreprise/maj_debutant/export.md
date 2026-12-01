@@ -10,7 +10,8 @@ Fichier livré : videos_fr_entreprise/1-debutant/21 - Exporter les données d'un
   **côte à côte** sous les titres (`DISPO`) : les deux cartes filmées tiennent à l'écran sans défilement, comme dans l'original.
 - **Montage** (`config.json`) :
   - carte de titre `montage.intro` de 0 à 6,6 s (surtitre « Tableaux de bord », titre « Exporter les données vers Excel ou
-    CSV »), avec le graphique en direct, dans le style des autres vidéos de la playlist ;
+    CSV »), avec le graphique en direct, dans le style des autres vidéos de la playlist. Rendu final fait **après la fusion
+    du commit 9a39e0d** (vrai logo Metabase dans `composer.py`) : le logo de la carte est le bon motif, vérifié à l'image ;
   - deux zooms ×2,1, un par fenêtre « Télécharger les données », menu de la carte compris (14,2 → 26,8 s et 29,3 → 42,5 s) ;
   - ni fondu ni carte de fin : l'image s'arrête 1,1 s après « À bientôt ! ». Le fondu que `composer.py` ajoute par défaut est
     neutralisé.
