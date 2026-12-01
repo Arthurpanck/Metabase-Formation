@@ -67,13 +67,13 @@ msk = Image.new('L', (W, H), 0); ImageDraw.Draw(msk).rounded_rectangle((0, 0, W 
 img.paste(v, (x0, y0), msk)
 
 # 5. disque (centre 429, 540) : logo de points Metabase, même motif et mêmes couleurs que la carte de titre (composer.py)
-motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
 pas, r = 26, 9
 cx0, cy0 = 429 - 2 * pas, 540 - 2.5 * pas
 for i, ligne in enumerate(motif):
     for j, ch in enumerate(ligne):
         if ch != '.':
             cx, cy = cx0 + j * pas, cy0 + i * pas
-            plein = ch == 'x' or (ch == 'o' and (i + j) % 2 == 0)
+            plein = ch == 'x'
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(80, 158, 227) if plein else (190, 215, 240))
 img.save(os.path.join(HERE, 'fin_fr.png')); print('fin_fr.png')
