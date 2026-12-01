@@ -1,0 +1,158 @@
+{
+ "titre": "Metabase en 3 minutes",
+ "creation": true,
+ "_note": "création sans vidéo d'origine unique : instants de la voix FR",
+ "duree": 151,
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 8.3,
+   "texte": "Bienvenue dans Metabase ! En trois minutes : une question, un graphique, un tableau de bord… et on le partage.",
+   "image": "carte de titre, puis les quatre étapes"
+  },
+  {
+   "t": 8.6,
+   "fin": 15.2,
+   "texte": "Notre fil rouge : une boutique en ligne. Ses commandes sont dans la base d'exemple.",
+   "image": "accueil → Bases de données → Sample Database"
+  },
+  {
+   "t": 15.5,
+   "fin": 19.0,
+   "texte": "Ouvrons la table des commandes : Orders.",
+   "image": "clic sur Orders"
+  },
+  {
+   "t": 19.3,
+   "fin": 25.5,
+   "texte": "Une ligne par commande. Un clic sur la colonne Total, puis « Somme au fil du temps »…",
+   "image": "en-tête Total, menu de la colonne"
+  },
+  {
+   "t": 25.8,
+   "fin": 31.5,
+   "texte": "… et voilà déjà un graphique : la valeur des commandes ne cesse de grimper !",
+   "image": "courbe de la somme de Total par mois"
+  },
+  {
+   "t": 31.8,
+   "fin": 38.9,
+   "texte": "Un autre graphique ? Un clic suffit : des barres, une aire… ou de nouveau la courbe.",
+   "image": "Visualisation → Barres, Aire, Courbe"
+  },
+  {
+   "t": 39.2,
+   "fin": 42.5,
+   "texte": "Enregistrons-la, avec un nom parlant…",
+   "image": "Sauvegarder, nom « Valeur des commandes »"
+  },
+  {
+   "t": 42.8,
+   "fin": 50.5,
+   "texte": "… dans la collection « Boutique Acme », et dans un nouveau tableau de bord : « Nos stats ».",
+   "image": "sélecteur : Boutique Acme, Nouveau tableau de bord, Nos stats"
+  },
+  {
+   "t": 50.8,
+   "fin": 56.2,
+   "texte": "Voici notre tableau de bord, avec son premier graphique. Je le sauvegarde.",
+   "image": "tableau de bord en édition, Sauvegarder"
+  },
+  {
+   "t": 56.5,
+   "fin": 66.1,
+   "texte": "Deuxième question : d'où viennent nos grosses commandes ? « Nouveau » : « Requête SQL », si vous aimez coder… ou « Question », sans une ligne de code.",
+   "image": "Nouveau → (Requête SQL survolée) → Question"
+  },
+  {
+   "t": 66.4,
+   "fin": 71.7,
+   "texte": "Je pars des commandes, Orders, et je joins les clients : People.",
+   "image": "Sample Database → Orders ; Joindre des données → People"
+  },
+  {
+   "t": 72.0,
+   "fin": 78.1,
+   "texte": "Un filtre : je ne garde que les commandes dont le Total dépasse 100…",
+   "image": "Filtre : Total, Supérieur à, 100"
+  },
+  {
+   "t": 78.4,
+   "fin": 83.7,
+   "texte": "… puis je compte le « Nombre de lignes », par État : State.",
+   "image": "Résumer : Nombre de lignes par People → State"
+  },
+  {
+   "t": 84.0,
+   "fin": 88.0,
+   "texte": "« Visualiser »… et Metabase choisit tout seul une carte !",
+   "image": "Visualiser → carte des États-Unis"
+  },
+  {
+   "t": 88.3,
+   "fin": 92.2,
+   "texte": "Le Texas arrive en tête, avec 393 grosses commandes.",
+   "image": "infobulle du Texas : 393"
+  },
+  {
+   "t": 92.5,
+   "fin": 97.2,
+   "texte": "J'enregistre cette carte, elle aussi, dans « Nos stats ».",
+   "image": "Sauvegarder, nom « Commandes par État », destination Nos stats"
+  },
+  {
+   "t": 97.5,
+   "fin": 103.7,
+   "texte": "Nos deux graphiques sont côte à côte. Je les agrandis à mon goût… et je sauvegarde.",
+   "image": "deux cartes agrandies, Sauvegarder"
+  },
+  {
+   "t": 104.0,
+   "fin": 108.0,
+   "texte": "Et tout est interactif ! Sélectionnez une période sur la courbe…",
+   "image": "sélection à la souris sur la courbe"
+  },
+  {
+   "t": 108.3,
+   "fin": 111.7,
+   "texte": "… et Metabase zoome dessus. Puis retour au tableau de bord.",
+   "image": "courbe zoomée, retour à Nos stats"
+  },
+  {
+   "t": 112.0,
+   "fin": 118.2,
+   "texte": "Un clic sur le Texas : « Ventiler par… », catégorie de produit.",
+   "image": "Texas → Ventiler par… → Catégorie → Product → Category"
+  },
+  {
+   "t": 118.5,
+   "fin": 124.3,
+   "texte": "Au Texas, les Gizmos se vendent le mieux. Un clic sur la barre : « Voir ces enregistrements »…",
+   "image": "barres par catégorie, clic sur Gizmo, Voir ces enregistrements"
+  },
+  {
+   "t": 124.6,
+   "fin": 130.7,
+   "texte": "… et voici les commandes, une à une. De la carte jusqu'au détail, sans écrire une requête !",
+   "image": "table des commandes filtrée, retour à Nos stats"
+  },
+  {
+   "t": 131.0,
+   "fin": 136.9,
+   "texte": "Reste à partager : « Exporter en PDF », « Créer un lien public »…",
+   "image": "menu de partage, lien public"
+  },
+  {
+   "t": 137.2,
+   "fin": 143.2,
+   "texte": "… ou un abonnement : le tableau de bord arrive par e-mail, tous les jours.",
+   "image": "Abonnements → Envoyez par e-mail → tous les jours"
+  },
+  {
+   "t": 143.5,
+   "fin": 150.5,
+   "texte": "Voilà : des données brutes au tableau de bord partagé, en quelques clics. À vous de jouer !",
+   "image": "tableau de bord, conclusion"
+  }
+ ]
+}
