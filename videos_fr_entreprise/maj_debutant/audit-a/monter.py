@@ -1,0 +1,290 @@
+#!/usr/bin/env python3
+"""Retouche de lisibilité d'une vidéo DÉJÀ RENDUE (playlist Débutant, tâche V2-2 audit-a), sans refaire la prise.
+
+Opérations (instants = vidéo d'ENTRÉE, en secondes) :
+  "gels"     : [{"t": 66.5, "duree": 0.6}]   image tenue (curseur immobile) ; le son reçoit le même silence
+  "ralentis" : [{"debut": 60.4, "fin": 61.1, "facteur": 2.0}]
+               trajet du curseur rejoué plus lentement : l'image SANS curseur avance au ralenti (images répétées,
+               la page est fixe pendant un trajet), et le curseur est redessiné à chaque image de sortie sur le
+               trajet d'origine (positions relevées image par image, 30 i/s), donc un mouvement fluide.
+  "audio_a"  : facultatif dans chaque gel / ralenti : instant (entrée) où le silence est inséré dans le son ; par défaut
+               le milieu de la plus longue pause de voix dans [debut − 1,5 ; fin + 1,5] (la voix ne se coupe jamais
+               au milieu d'un mot).
+  "repliques": [{"t": 67.0, "clip": "clips/x.mp3", "gain_db": 0}]   nouvelle prise posée à l'instant t (entrée) :
+               placée à la sortie à t + temps inséré avant t ; volume calé sur la parole voisine.
+  "logos"    : [{"x":104,"y":92,"pas":20,"r":7,"debut":0,"fin":8.5,"ref":4.0,"alpha":[[7.0,1],[8.4,0]]}]
+               faux logo à points remplacé par le vrai (logo_points.py) ; alpha = opacité du logo (interpolée).
+  "intervalles": [[a, b]]  coupes image + son (comme retoucher.py), appliquées EN DERNIER sur la sortie (instants sortie)
+Usage : monter.py spec.json [--essai]
+"""
+import json, os, subprocess, sys, bisect
+import numpy as np, cv2
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ICI)
+import logo_points as LP
+
+W, H, FPS, SR = 1920, 1080, 30, 48000
+
+
+def sh(*a):
+    return subprocess.run(a, check=True, capture_output=True).stdout
+
+
+def duree(p):
+    return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p))
+
+
+def lire_audio(p):
+    raw = sh('ffmpeg', '-v', 'error', '-i', p, '-vn', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-')
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
+def energie(a):
+    n = len(a) // 960
+    return 20 * np.log10(np.sqrt((a[:n * 960].reshape(n, 960) ** 2).mean(1)) + 1e-9)   # fenêtres de 20 ms
+
+
+def pause(e, t0, t1, seuil):
+    """milieu de la plus longue suite de fenêtres sous le seuil dans [t0, t1] -> (instant, longueur)"""
+    i0, i1 = max(0, int(t0 / 0.02)), min(len(e), int(t1 / 0.02))
+    best, run, deb = (None, 0), 0, None
+    for i in range(i0, i1):
+        if e[i] < seuil:
+            if run == 0: deb = i
+            run += 1
+            if run > best[1]: best = ((deb + i + 1) / 2 * 0.02, run)
+        else:
+            run = 0
+    return best[0], best[1] * 0.02
+
+
+# ---------------------------------------------------------------- curseur
+GAB = {}
+
+
+def gabarits():
+    if GAB: return GAB
+    for nom in ('fleche', 'main'):
+        im = cv2.imread(os.path.join(ICI, 'gabarits', nom + '.png'), -1)
+        GAB[nom] = im
+    return GAB
+
+
+_TPL = {}
+
+
+def _tpl(R):
+    """gabarits (nom, s, gris, masque, alpha) à l'échelle R de l'image (1 = pleine résolution)"""
+    if R in _TPL: return _TPL[R]
+    L = []
+    for nom, im in gabarits().items():
+        for z in (0.9, 1.0, 1.1, 1.2, 1.3, 1.45, 1.6, 1.8, 2.0, 2.2):
+            s = 0.934 * z / 4
+            t = cv2.resize(im, None, fx=s * R, fy=s * R, interpolation=cv2.INTER_AREA)
+            L.append((nom, s, cv2.cvtColor(t[..., :3], cv2.COLOR_BGR2GRAY).astype(np.float32),
+                      (t[..., 3] > 100).astype(np.float32), t[..., 3].astype(np.float32) / 255))
+    _TPL[R] = L
+    return L
+
+
+def _chercher(g, zone, R):
+    x0, y0, x1, y1 = zone
+    sub = g[y0:y1, x0:x1]; best = None
+    for nom, s, tg, m, al in _tpl(R):
+        if sub.shape[0] <= tg.shape[0] or sub.shape[1] <= tg.shape[1]: continue
+        r = cv2.matchTemplate(sub, tg, cv2.TM_CCOEFF_NORMED, mask=m)
+        r[~np.isfinite(r)] = -1
+        _, mx, _, loc = cv2.minMaxLoc(r)
+        if best is None or mx > best[0]: best = (mx, loc[0] + x0, loc[1] + y0, nom, s, al)
+    return best
+
+
+def trouver_curseur(f, prev=None):
+    """f : image BGR 1920x1080 -> (score, x, y, nom, s, alpha) ; x, y = coin haut gauche du gabarit (pleine résolution).
+    Recherche locale autour de prev ; sinon recherche grossière à mi-résolution puis affinage local."""
+    g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    if prev:
+        b = _chercher(g, (max(0, prev[0] - 200), max(0, prev[1] - 160), min(W, prev[0] + 240), min(H, prev[1] + 200)), 1)
+        if b and b[0] > 0.8: return b
+    h = cv2.resize(g, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+    c = _chercher(h, (0, 0, W // 2, H // 2), 0.5)
+    x, y = c[1] * 2, c[2] * 2
+    b = _chercher(g, (max(0, x - 40), max(0, y - 40), min(W, x + 120), min(H, y + 120)), 1)
+    return b
+
+
+def ralentir(frames, k):
+    """frames : liste d'images BGR (30 i/s) d'un trajet ; renvoie round(len*k) images, curseur redessiné"""
+    n = len(frames)
+    det, prev = [], None
+    for f in frames:
+        d = trouver_curseur(f, prev)
+        det.append(d); prev = (d[1], d[2]) if d[0] > 0.7 else None
+    # images sans curseur : la zone du curseur est prise dans l'image la plus proche où le curseur est loin
+    nets = []
+    for i, f in enumerate(frames):
+        sc, x, y, nom, s, m = det[i]
+        g = f.copy()
+        if sc > 0.6:
+            h, w = m.shape
+            xa, ya, xb, yb = max(0, x - 3), max(0, y - 3), min(W, x + w + 3), min(H, y + h + 3)
+            for j in sorted(range(n), key=lambda j: abs(j - i)):
+                if j == i: continue
+                sj, xj, yj, _, _, mj = det[j]
+                hj, wj = mj.shape
+                if xj + wj + 3 < xa or xj - 3 > xb or yj + hj + 3 < ya or yj - 3 > yb:
+                    g[ya:yb, xa:xb] = frames[j][ya:yb, xa:xb]
+                    break
+        nets.append(g)
+    N = int(round(n * k))
+    out = []
+    # interpolation sur la POINTE du curseur (origine différente pour la flèche et la main, cursor.js)
+    PT = {'fleche': (8, 4), 'main': (32, 8)}   # pointe dans le gabarit ×4
+    xs = np.array([d[1] + PT[d[3]][0] * d[4] for d in det], float); ys = np.array([d[2] + PT[d[3]][1] * d[4] for d in det], float)
+    for u in range(N):
+        s_ = u / k                       # position fractionnaire dans la séquence d'origine
+        i = min(n - 1, int(round(s_)))   # image de fond et sprite : la plus proche
+        i0 = min(n - 1, int(np.floor(s_))); i1 = min(n - 1, i0 + 1); fr = s_ - i0
+        x = xs[i0] + (xs[i1] - xs[i0]) * fr; y = ys[i0] + (ys[i1] - ys[i0]) * fr
+        sc, xi, yi, nom, s, m = det[i]
+        img = nets[i].copy()
+        if sc > 0.6:
+            h, w = m.shape
+            spr = frames[i][yi:yi + h, xi:xi + w].astype(np.float32)
+            # décalage sous-pixel : on déplace le sprite et son masque
+            x -= PT[nom][0] * s; y -= PT[nom][1] * s
+            xr, yr = int(np.floor(x)), int(np.floor(y)); dx, dy = x - xr, y - yr
+            M = np.float32([[1, 0, dx], [0, 1, dy]])
+            spr2 = cv2.warpAffine(spr, M, (w + 1, h + 1), borderMode=cv2.BORDER_REPLICATE)
+            m2 = cv2.warpAffine(m, M, (w + 1, h + 1))[..., None]
+            ya, xa = yr, xr
+            yb, xb = min(H, ya + h + 1), min(W, xa + w + 1)
+            if ya >= 0 and xa >= 0:
+                zone = img[ya:yb, xa:xb].astype(np.float32)
+                hh, ww = zone.shape[:2]
+                img[ya:yb, xa:xb] = np.clip(zone * (1 - m2[:hh, :ww]) + spr2[:hh, :ww] * m2[:hh, :ww], 0, 255).astype(np.uint8)
+        out.append(img)
+    return out, det
+
+
+# ---------------------------------------------------------------- principal
+def main():
+    spec = json.load(open(sys.argv[1])); base = os.path.dirname(os.path.abspath(sys.argv[1]))
+    P = lambda p: p if os.path.isabs(p) else os.path.join(base, p)
+    essai = '--essai' in sys.argv
+    src, dst = P(spec['entree']), P(spec['sortie'])
+    D = duree(src); nf = int(round(D * FPS))
+    a = lire_audio(src); e = energie(a)
+    parole = np.percentile(e, 95)
+    seuil = parole - 30
+
+    ops = []   # (t_entree_video, type, dict)
+    for g in spec.get('gels', []):
+        ops.append(('gel', g['t'], g['t'], g['duree'], g))
+    for r in spec.get('ralentis', []):
+        ops.append(('ralenti', r['debut'], r['fin'], (r['fin'] - r['debut']) * (r['facteur'] - 1), r))
+    ops.sort(key=lambda o: o[1])
+    # instants d'insertion du silence dans le son
+    ins_audio = []
+    for typ, t0, t1, dt, o in ops:
+        ta = o.get('audio_a')
+        if ta is None:
+            ta, L = pause(e, t0 - 1.5, t1 + 1.5, seuil)
+            if ta is None or L < 0.12:
+                print(f'!! {typ} {t0}: aucune pause de voix autour, silence inséré à {t0}'); ta = t0
+        ins_audio.append((ta, dt))
+        print(f'{typ:8s} {t0:7.2f}-{t1:7.2f}  +{dt:.2f} s  silence au son à {ta:.2f}')
+    ins_audio.sort()
+
+    def sortie(t, ins):   # instant d'entrée -> instant de sortie
+        return t + sum(dt for ta, dt in ins if ta <= t)
+
+    # ---- son : silences insérés, puis nouvelles répliques
+    morceaux, prec = [], 0
+    for ta, dt in ins_audio:
+        i = int(round(ta * SR)); morceaux += [a[prec:i], np.zeros(int(round(dt * SR)), np.float32)]; prec = i
+    morceaux.append(a[prec:])
+    son = np.concatenate(morceaux)
+    for rp in spec.get('repliques', []):
+        c = lire_audio(P(rp['clip']))
+        ts = sortie(rp['t'], ins_audio) + rp.get('decalage', 0)
+        # volume : parole voisine (moyenne des 20 % de fenêtres les plus fortes, ±8 s) vs prise
+        w0, w1 = int(max(0, rp['t'] - 8) / 0.02), int((rp['t'] + 8) / 0.02)
+        ev = np.sort(e[w0:w1])[::-1]; ev = ev[:max(1, len(ev) // 5)]
+        ec = np.sort(energie(c))[::-1]; ec = ec[:max(1, len(ec) // 5)]
+        g_db = float(np.mean(ev) - np.mean(ec)) + rp.get('gain_db', 0)
+        i = int(round(ts * SR)); fin = i + len(c)
+        if fin > len(son): son = np.concatenate([son, np.zeros(fin - len(son), np.float32)])
+        voisin = son[i:fin]
+        if np.sqrt((voisin ** 2).mean()) > 10 ** ((seuil + 10) / 20):
+            print(f'!! réplique {rp["clip"]} à {ts:.2f} (sortie) recouvre de la voix')
+        son[i:fin] += c * 10 ** (g_db / 20)
+        print(f'réplique {os.path.basename(rp["clip"])} : entrée {rp["t"]:.2f} -> sortie {ts:.2f}-{ts + len(c) / SR:.2f}, gain {g_db:+.1f} dB')
+    if essai: return
+
+    # ---- image
+    logos = []
+    for lg in spec.get('logos', []):
+        ref = sh('ffmpeg', '-v', 'error', '-ss', str(lg['ref']), '-i', src, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-')
+        z = LP.Zone(lg, np.frombuffer(ref, np.uint8).reshape(H, W, 3).copy())
+        logos.append((lg, z))
+
+    def corriger_logo(img, t):
+        for lg, z in logos:
+            if lg['debut'] <= t <= lg['fin']:
+                al = lg.get('alpha')
+                a_ = float(np.interp(t, [p[0] for p in al], [p[1] for p in al])) if al else None
+                z.corriger(img, a_)
+        return img
+
+    tmpv = dst + '.video.mp4'
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', tmpv], stdin=subprocess.PIPE)
+    taille = W * H * 3
+    gels = {int(round(o[1] * FPS)): o for o in ops if o[0] == 'gel'}
+    rals = sorted([(int(round(o[1] * FPS)), int(round(o[2] * FPS)), o) for o in ops if o[0] == 'ralenti'])
+    n = 0; emis = 0; tampon = None; rapport = []
+    while True:
+        b = dec.stdout.read(taille)
+        if len(b) < taille: break
+        f = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy()
+        t = n / FPS
+        r = next((x for x in rals if x[0] <= n <= x[1]), None)
+        if r:
+            tampon = (tampon or []) + [f]
+            if n == r[1]:
+                k = r[2][4]['facteur']
+                imgs, det = ralentir(tampon, k)
+                for j, im in enumerate(imgs):
+                    enc.stdin.write(corriger_logo(im, t).tobytes()); emis += 1
+                rapport.append((r[2][1], len(tampon), len(imgs), [(d[1], d[2], round(d[0], 2)) for d in det]))
+                tampon = None
+            n += 1; continue
+        f = corriger_logo(f, t)
+        enc.stdin.write(f.tobytes()); emis += 1
+        if n in gels:
+            for _ in range(int(round(gels[n][3] * FPS))):
+                enc.stdin.write(f.tobytes()); emis += 1
+        n += 1
+    enc.stdin.close(); enc.wait(); dec.wait()
+    for t0, a_, b_, det in rapport:
+        print(f'ralenti {t0}: {a_} -> {b_} images ; curseur détecté (score min {min(d[2] for d in det)})')
+    # son à la durée exacte de l'image
+    dv = emis / FPS
+    son = son[:int(round(dv * SR))]
+    if len(son) < int(round(dv * SR)): son = np.concatenate([son, np.zeros(int(round(dv * SR)) - len(son), np.float32)])
+    tmpa = dst + '.son.wav'
+    import wave
+    with wave.open(tmpa, 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((np.clip(son, -1, 1) * 32767).astype(np.int16).tobytes())
+    sh('ffmpeg', '-v', 'error', '-y', '-i', tmpv, '-i', tmpa, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR),
+       '-movflags', '+faststart', '-shortest', dst)
+    os.remove(tmpv); os.remove(tmpa)
+    print(f'écrit {dst} : {duree(dst):.2f} s ({emis} images)')
+
+
+if __name__ == '__main__':
+    main()
