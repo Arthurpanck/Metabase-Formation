@@ -55,7 +55,9 @@ REDIRIGE = {
 }
 # descriptions entières fournies par les rapports (vidéos refaites) : fichier .txt dans descriptions/<slug>.txt
 DESCR = os.path.join(ICI, 'descriptions')
-OPTIONS_CARTE = {}   # préfixe -> liste d'options pour ajouter_carte_fin.py (ex. ['--coupe', '44.5'])
+OPTIONS_CARTE = {    # préfixe -> options pour ajouter_carte_fin.py
+    '21': ['--coupe', '44.3'],   # « À bientôt ! » isolé après 1,5 s de silence : coupé, la carte de fin suit « Tout le monde est ravi. »
+}
 
 
 def sh(*a, **k):
@@ -152,6 +154,10 @@ def main():
         avant = [titre_de[t2slug[p]][0] for p in v.get('prerequis', []) if p in t2slug and t2slug[p] in titre_de
                  and titre_de[t2slug[p]][1] < rang]
         v['prerequis'] = list(dict.fromkeys(avant))
+        if slug == 'how-to-explore-data-in-metabase':
+            v['pro_enterprise'] = False
+        if slug == 'metabase-en-3-minutes':
+            v.update(ancien_nom='(nouvelle vidéo : fusion de « Metabase en 2 min » et « Démo de Metabase en 5 minutes »)', documentation=['https://www.metabase.com/docs/latest/getting-started/start'], prerequis=[])
         nouveaux.append(v)
     for i, v in enumerate(nouveaux):
         desc = re.sub(r'« ([^»]+) » \(Débutant, n° (\d+)\)', renvoi, v['description'])
