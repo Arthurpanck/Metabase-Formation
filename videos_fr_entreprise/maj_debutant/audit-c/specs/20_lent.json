@@ -1,0 +1,94 @@
+{
+ "entree": "travail/audit-c/src/20.mp4",
+ "sortie": "travail/audit-c/out/20_lent.mp4",
+ "gels": [
+  {
+   "t": 12.63,
+   "duree": 0.3
+  },
+  {
+   "t": 30.23,
+   "duree": 0.3
+  },
+  {
+   "t": 31.53,
+   "duree": 0.3
+  },
+  {
+   "t": 32.13,
+   "duree": 0.75
+  },
+  {
+   "t": 32.83,
+   "duree": 0.25
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 11.77,
+   "fin": 12.23,
+   "facteur": 1.71
+  },
+  {
+   "debut": 12.85,
+   "fin": 13.1,
+   "facteur": 3.0
+  },
+  {
+   "debut": 26.97,
+   "fin": 27.43,
+   "facteur": 1.8
+  },
+  {
+   "debut": 27.47,
+   "fin": 28.03,
+   "facteur": 1.8
+  },
+  {
+   "debut": 31.77,
+   "fin": 32.13,
+   "facteur": 2.02
+  },
+  {
+   "debut": 33.17,
+   "fin": 33.53,
+   "facteur": 3.0
+  },
+  {
+   "debut": 34.07,
+   "fin": 34.45,
+   "facteur": 2.0
+  },
+  {
+   "debut": 34.98,
+   "fin": 35.2,
+   "facteur": 2.5
+  }
+ ],
+ "repliques": [
+  {
+   "t": 31.55,
+   "decalage": 0.1,
+   "clip": "videos_fr_entreprise/maj_debutant/audit-c/clips/20_connecte.mp3"
+  },
+  {
+   "t": 33.35,
+   "clip": "videos_fr_entreprise/maj_debutant/audit-c/clips/20_termine.mp3"
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 34.467,
+   "t1": 34.8,
+   "duree": 0.8,
+   "a": [
+    1590,
+    710
+   ],
+   "b": [
+    1618,
+    96
+   ]
+  }
+ ]
+}
