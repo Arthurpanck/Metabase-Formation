@@ -6,114 +6,114 @@
    "texte": "Bienvenue dans Metabase ! En trois minutes : une question, un graphique, un tableau de bord… et on le partage."
   },
   {
-   "t": 7.75,
+   "t": 7.98,
    "texte": "Notre fil rouge : une boutique en ligne. Ses commandes sont dans la base d'exemple."
   },
   {
-   "t": 13.43,
+   "t": 14.19,
    "texte": "Ouvrons la table des commandes : Orders."
   },
   {
-   "t": 16.9,
+   "t": 18.16,
    "texte": "Une ligne par commande. Un clic sur la colonne Total, puis « Somme au fil du temps »…"
   },
   {
-   "t": 22.88,
+   "t": 24.62,
    "texte": "… et voilà déjà un graphique : la valeur des commandes ne cesse de grimper !"
   },
   {
-   "t": 27.79,
+   "t": 29.3,
    "texte": "Un autre graphique ? Un clic suffit : des barres, une aire… ou de nouveau la courbe."
   },
   {
-   "t": 34.71,
+   "t": 39.48,
    "texte": "Enregistrons-la, avec un nom parlant…"
   },
   {
-   "t": 37.81,
+   "t": 43.41,
    "texte": "… dans la collection « Boutique Acme », et dans un nouveau tableau de bord : « Nos stats »."
   },
   {
-   "t": 46.71,
+   "t": 55.03,
    "texte": "Voici notre tableau de bord, avec son premier graphique. Je le sauvegarde."
   },
   {
-   "t": 51.71,
+   "t": 60.32,
    "texte": "Deuxième question : d'où viennent nos grosses commandes ? « Nouveau » : « Requête SQL », si vous aimez coder… ou « Question », sans une ligne de code."
   },
   {
-   "t": 62.55,
+   "t": 71.01,
    "texte": "Je pars des commandes, Orders, et je joins les clients : People."
   },
   {
-   "t": 68.05,
+   "t": 79.01,
    "texte": "Un filtre : je ne garde que les commandes dont le Total dépasse 100…",
    "texte_oral": "Un filtre : je ne garde que les commandes dont le Total dépasse cent…"
   },
   {
-   "t": 75.75,
+   "t": 88.1,
    "texte": "… puis je compte le « Nombre de lignes », par État : State."
   },
   {
-   "t": 81.29,
+   "t": 96.67,
    "texte": "« Visualiser »… et Metabase choisit tout seul une carte !"
   },
   {
-   "t": 85.83,
+   "t": 100.96,
    "texte": "Le Texas arrive en tête, avec 393 grosses commandes.",
    "texte_oral": "Le Texas arrive en tête, avec trois cent quatre-vingt-treize grosses commandes."
   },
   {
-   "t": 90.8,
+   "t": 106.21,
    "texte": "J'enregistre cette carte, elle aussi, dans « Nos stats »."
   },
   {
-   "t": 95.52,
+   "t": 112.48,
    "texte": "Nos deux graphiques sont côte à côte. Je les agrandis à mon goût…"
   },
   {
-   "t": 102.8,
+   "t": 119.91,
    "texte": "… j'ajoute un filtre de date, relié aux deux graphiques…"
   },
   {
-   "t": 109.45,
+   "t": 131.52,
    "texte": "… et je sauvegarde."
   },
   {
-   "t": 111.11,
+   "t": 133.43,
    "texte": "Et tout est interactif ! Sélectionnez une période sur la courbe…"
   },
   {
-   "t": 116.05,
+   "t": 139.26,
    "texte": "… et Metabase zoome dessus. Puis retour au tableau de bord."
   },
   {
-   "t": 120.85,
+   "t": 143.59,
    "texte": "Un clic sur le Texas : « Ventiler par… », catégorie de produit."
   },
   {
-   "t": 127.39,
+   "t": 151.81,
    "texte": "Au Texas, les Gizmos se vendent le mieux. Un clic sur la barre : « Voir ces enregistrements »…"
   },
   {
-   "t": 133.6,
+   "t": 159.7,
    "texte": "… et voici les commandes, une à une. De la carte jusqu'au détail, sans écrire une requête !"
   },
   {
-   "t": 140.83,
+   "t": 167.44,
    "texte": "Le filtre de date, maintenant : « 12 derniers mois »… et tout le tableau de bord se met à jour.",
    "texte_oral": "Le filtre de date, maintenant : « douze derniers mois »… et tout le tableau de bord se met à jour."
   },
   {
-   "t": 147.07,
+   "t": 173.65,
    "texte": "Reste à partager : « Exporter en PDF », « Créer un lien public »…"
   },
   {
-   "t": 152.48,
+   "t": 179.42,
    "texte": "… ou un abonnement : le tableau de bord arrive par e-mail, tous les jours."
   },
   {
-   "t": 158.66,
+   "t": 186.64,
    "texte": "Voilà : des données brutes au tableau de bord partagé, en quelques clics. À vous de jouer !"
   }
  ]

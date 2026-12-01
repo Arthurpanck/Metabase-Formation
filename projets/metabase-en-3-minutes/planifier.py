@@ -109,7 +109,18 @@ ECART = 0.7            # silence minimal entre deux répliques
 ECART_MAX = {}          # (réservé)
 
 
+def appliquer_ecarts(fichier, marge=0.15):
+    """durées réelles mesurées entre deux gestes sur une prise (anchors.json) : les minimums trop courts sont allongés"""
+    E = json.load(open(fichier))
+    for j, (k, rep, w, occ, off, mins) in enumerate(G):
+        if k in E:
+            pred, reel = E[k]
+            G[j] = (k, rep, w, occ, off, [(m, max(d, round(reel + marge, 2)) if m == pred else d) for m, d in mins])
+
+
 def main():
+    if arg('--ecarts'): appliquer_ecarts(arg('--ecarts'))
+    replan = '--replanifier' in sys.argv
     script_p = os.path.join(HERE, 'script_fr.json')
     script = json.load(open(script_p))
     reps = script['repliques']
@@ -135,14 +146,33 @@ def main():
         return hits[occ][0]
     # parcours réplique par réplique ; les gestes sans mot sont résolus dès que leurs minimums le sont
     for i in range(1, len(reps) + 1):
-        if glob_:
+        if glob_ and not replan:
             s = reps[i - 1]['t']
+        elif glob_:
+            s0 = reps[i - 1]['t']
+            s = 0.4 if i == 1 else max([prev_end + ECART] + [ev[k] + d for k, d in PRET.get(i, []) if k in ev])
+            dec = s - s0
+            mots[i] = [(a + dec, b + dec, w) for a, b, w in mots[i]]
         else:
             s = 0.4 if i == 1 else max([prev_end + ECART] + [ev[k] + d for k, d in PRET.get(i, []) if k in ev])
             if any(k not in ev for k, _ in PRET.get(i, [])): raise SystemExit(f'réplique {i} : contrainte non résolue {PRET[i]}')
+        if glob_ and replan and i > 1:
+            # recentrage : si tous les gestes accrochés à cette réplique arrivent après leur mot (la voix les devance),
+            # la réplique est retardée d'autant (moins 0,15 s) : la voix colle mieux aux gestes, le silence passe avant
+            for _ in range(5):
+                lags = []
+                for k, rep, w, occ, off, mins in G:
+                    if rep == i:
+                        base = mot(i, w, occ) + off
+                        req = max([-1e9] + [ev[m] + d for m, d in mins if m in ev])
+                        lags.append(req - base if all(m in ev for m, _ in mins) else 0)
+                dec = min(lags) - 0.15 if lags else 0
+                if dec < 0.05: break
+                s += dec
+                mots[i] = [(a + dec, b + dec, w) for a, b, w in mots[i]]
         starts2[i] = round(s, 2)
         if glob_:
-            fin = fins[i]
+            fin = mots[i][-1][1]
         else:
             fin = s - 0.06 + du[f'{i:02d}'][1]
         fins2[i] = fin; ev[f'_fin{i}'] = fin
@@ -176,11 +206,11 @@ def main():
         print(f'{i:2d} t={starts2[i]:7.2f} fin={fins2[i]:7.2f}  silence avant {trou:5.2f}  {reps[i - 1]["texte"][:60]}')
     print('fin de la vidéo :', T['fin'])
     if '--ecrire' in sys.argv:
-        if not glob_:
+        if not glob_ or replan:
             for i, r in enumerate(reps, 1): r['t'] = starts2[i]
             json.dump(script, open(script_p, 'w'), ensure_ascii=False, indent=1)
         json.dump(T, open(os.path.join(HERE, 'temps.json'), 'w'), indent=1)
-        print('écrit : temps.json' + ('' if glob_ else ' + script_fr.json (t)'))
+        print('écrit : temps.json' + ('' if glob_ and not replan else ' + script_fr.json (t)'))
 
 
 if __name__ == '__main__':
