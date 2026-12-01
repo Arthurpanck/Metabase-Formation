@@ -42,3 +42,11 @@ python3 outils/montage/rendu_parallele.py --projet projets/how-to-build-a-donut-
 Nouvelle voix : `generer_voix_api.py` (une réplique d'abord avec `--seul 1`), mots horodatés (Whisper `medium`,
 `word_timestamps`) dans `travail/anneau/mots.json`, puis `python3 planifier.py travail/anneau/mots.json`.
 `anchors_reference.json` / `raw_reference.t0` (t0 + 0,2 s) : prise livrée (prise 1).
+
+## Retouche QA (vague 2, `qa-a`)
+La vidéo livrée (39,8 s) a été retouchée sans nouvelle prise : `videos_fr_entreprise/maj_debutant/qa-a/ralentir.py`
+avec `qa-a/spec11.json`. Deux trajets du curseur, visibles en 0,35-0,4 s pour ≈ 1 200-1 400 px (fin du panoramique vers
+le sélecteur de données, puis vers « Choisissez une colonne… »), sont ralentis ×2 ; un silence de même durée est inséré
+dans la pause de voix qui précède. Durée 40,77 s ; après 6,55 s, les instants de `timeline.json` sont décalés de +0,5 s,
+après 13,5 s de +0,97 s. À la prochaine prise : allonger ces deux trajets dans `planifier.py` (le panoramique de caméra
+« mange » le début du trajet). Détail : `videos_fr_entreprise/maj_debutant/qa-a.md`.
