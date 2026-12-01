@@ -50,8 +50,8 @@ Fichier livré : videos_fr_entreprise/1-debutant/11 - Graphique en anneau dans M
   dits ~2 s plus tard que dans l'original ; les deux termes sont bien dans le script).
 
 ## Écarts connus
-- Metabase 0.65.8 au lieu de 0.65.6.x (image du jour) ; glossaire `i18n/metabase-v0.65.8/` généré localement mais **non
-  committé** (et `i18n/actuel` laissé tel quel) pour ne pas toucher aux fichiers partagés : à ajouter à l'intégration si utile.
+- Metabase 0.65.8 au lieu de 0.65.6.x (image du jour) ; glossaire `i18n/metabase-v0.65.8/` committé (nouveau dossier,
+  sans conflit possible), lien `i18n/actuel` laissé tel quel (fichier partagé) : à faire pointer à l'intégration si utile.
 - Montant au format « €2 297 201 » (symbole avant, choix de Metabase pour l'euro) ; colonnes du modèle traduites,
   « Sample Database » visible dans le sélecteur.
 - Le texte écrit dit « regroupée par », la voix est entendue « regroupez par » (homophones) : sens correct dans les deux cas.
