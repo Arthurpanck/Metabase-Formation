@@ -1,0 +1,50 @@
+{
+ "entree": "travail/audit-c/src/25.mp4",
+ "sortie": "travail/audit-c/out/25_final.mp4",
+ "ralentis": [
+  {
+   "debut": 14.3,
+   "fin": 15.1,
+   "facteur": 1.6
+  },
+  {
+   "debut": 25.5,
+   "fin": 27.0,
+   "facteur": 1.4
+  },
+  {
+   "debut": 27.53,
+   "fin": 27.66,
+   "facteur": 3
+  },
+  {
+   "debut": 28.76,
+   "fin": 28.9,
+   "facteur": 3
+  },
+  {
+   "debut": 30.76,
+   "fin": 30.9,
+   "facteur": 3
+  },
+  {
+   "debut": 31.53,
+   "fin": 31.83,
+   "facteur": 2.5
+  }
+ ],
+ "gels": [
+  {
+   "t": 27.68,
+   "duree": 0.3
+  },
+  {
+   "t": 28.92,
+   "duree": 0.3
+  },
+  {
+   "t": 31.85,
+   "duree": 0.3
+  }
+ ]
+}

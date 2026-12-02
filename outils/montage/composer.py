@@ -293,11 +293,15 @@ def dessiner_titres(out, tau, sur_fenetre=False):
 POL = A.polices
 
 
+LOGO_METABASE = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
+
+
 def logo_points(dr, x, y, pas=20, r=7, motif=None):
     """logo de points (bleu plein / pâle) ; (x, y) = centre du point en haut à gauche de la grille.
-    motif = liste de lignes ("x" plein, "o" pâle, "." vide) ; défaut : motif historique (o en damier plein / pâle)"""
-    strict = motif is not None
-    motif = motif or ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    motif = liste de lignes ("x" plein, "o" pâle, "." vide) ; défaut : le vrai logo Metabase (LOGO_METABASE, relevé
+    sur le SVG officiel de metabase.com, voir outils/montage/carte_fin/logo_metabase.svg)"""
+    strict = True
+    motif = motif or LOGO_METABASE
     for i, ligne in enumerate(motif):
         for j, ch in enumerate(ligne):
             if ch != '.':
@@ -324,7 +328,7 @@ if FIN:
     nl, nc = (len(mot_), max(len(l) for l in mot_)) if mot_ else (6, 5)
     logo_points(ImageDraw.Draw(im), W // 2 - int((nc - 1) / 2 * pas_), H // 2 - int((nl - 1) / 2 * pas_), pas_, ray_, mot_)
     FIN_IMG = np.asarray(im, np.float32)[..., ::-1].copy()
-    FIN_GRILLE = (nl, nc, mot_ or ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."], bool(mot_))
+    FIN_GRILLE = (nl, nc, mot_ or LOGO_METABASE, True)
 
 
 # fin_logo.animation = "assemblage" (vidéos « Metabase tutorial », 051) : le logo s'assemble au lieu d'apparaître en fondu,

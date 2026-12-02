@@ -1,22 +1,41 @@
-# New in Metabase 53: Save questions in dashboards (036) → « Nouveautés de Metabase 53 : enregistrer des questions dans les tableaux de bord »
+# Enregistrer une question dans un tableau de bord (refonte 2026-12, playlist Débutant n° 16)
 
-Livrée : `videos_fr/Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord - FR (doublage Clémence).mp4` (79,5 s, Metabase 0.65.6.1 FR, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §39.
+Livrée : `videos_fr_entreprise/1-debutant/16 - Enregistrer une question dans un tableau de bord Metabase.mp4`
+(≈ 89,5 s, 1920×1080, Metabase **0.65.8** FR, voix Clémence `eleven_v4`, sans sous-titres). Rapport :
+`videos_fr_entreprise/maj_debutant/enregistrer.md`.
+
+La première version (2025, `docs/RETEX.md` §39) suivait le fil de l'original anglais « New in Metabase 53: Save questions
+in dashboards » (036). Retour de l'utilisateur : on ne comprenait pas où la vidéo allait ni à quoi servait la fonction.
+**Script réécrit** et **prise refaite, calée sur la nouvelle voix** :
+
+1. **Problème** (0-11 s) : collection « Exemples » qui déborde de questions (défilement).
+2. **Solution** (11,6 s) : enregistrer la question directement dans son tableau de bord.
+3. **Démonstration** (16,6-46 s) : question « nombre de commandes par mois » → « Sauvegarder » → nom « Commandes par
+   mois » tapé → « Où souhaitez-vous enregistrer ceci ? » → « Ventes » → « Suivi des ventes » → « Sélectionner ce tableau
+   de bord » → « Sauvegarder » → le tableau de bord s'ouvre en édition, carte placée → « Sauvegarder ».
+4. **Preuve** (46-52 s) : la collection « Ventes » n'a toujours que deux éléments.
+5. **Rangement automatique** (52-82 s) : « Exemples » → menu à trois points → « Déplacer les questions dans leurs tableaux
+   de bord » → « Prévisualiser les modifications » (22 questions → « Aperçu e-commerce ») → « Déplacer ces questions ».
+6. **Conclusion** d'une phrase (82,8 s).
 
 | Fichier | Rôle |
 |---|---|
-| `storyboard.json`, `transcription_en.json` | analyse de l'original : 14 phrases / 38 sous-segments, 69 actions relevées à 4 i/s, 8 coupes franches (montage de clips), 5 zooms ×1,732 en point fixe mesurés par SIFT |
-| `textes.json` | noms FR des collections (Ingénierie, Marketing, Produit, Ventes…), tableaux de bord et questions de l'original |
-| `preparer_donnees.py` | arborescence de collections, « Tableau de bord des ventes du T3 » (vide), « Un aperçu des chatons », « Indicateurs de l'entreprise », « Tableau de bord du chiffre d'affaires » (avec la question des commandes par mois), 8 questions « chatons », question « Orders, Nombre, Regroupé par Created At: Mois » dans 2024-T3 ; contenu d'exemple traduit (« Exemples », « Aperçu e-commerce », 39 questions, mêmes noms que les vidéos 001/002/014) ; `--reset` remet aussi les questions d'exemple dans leur collection (annule « Déplacer les questions dans leurs tableaux de bord ») |
-| `scenes.js` | 9 plans séparés par des coupes calées sur la grille 30 i/s (`grille()`), horloge du tempo recalée après chaque mise en place (`M.recaler`) ; traduction 0.65 « Déplacer ces ${ 0 } questions… » corrigée dans la page avec le nombre réel |
-| `config.json` | viewport 1698×954 à dpr 1,4 (barre du haut 46 px dans l'image ↔ 52 px CSS : échelle de l'original), fenêtre 1502 px à y = 118 sur fond clair, 5 zooms en point fixe, fondu 74,5-75 s vers la carte de fin |
-| `carte_fin.py`, `fin_fr.png` | carte de fin de l'original, « Subscribe » et sa flèche **effacés** (consigne : pas d'invitation à s'abonner) |
-| `script_fr.json` (15 répliques), `sous_titres_fr.json` (20) | texte FR écrit en voyant l'écran (0 bloquant au vérificateur) |
-| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise utilisée |
+| `script_fr.json` (16 répliques), `sous_titres_fr.json` | texte dit ; `t` = instant de la nouvelle vidéo |
+| `storyboard.json` | phrases (intention anglaise avec libellés officiels, pour `glossaire.py`) aux instants de la voix |
+| `scenes.js` | table `T` : chaque geste posé sur son mot (Whisper `medium` des clips) ; `clic()` = trajet 0,7 s + arrêt 0,4 s avant le clic ; une seule coupe (vers la question non enregistrée) ; titre « Déplacer ces ${ 0 } questions… » corrigé dans la page |
+| `preparer_donnees.py` | contenu d'exemple traduit (« Exemples », 39 questions, « Aperçu e-commerce ») ; collections « Marketing », « Produit », « Ventes » ; « Suivi des ventes » avec la carte « Chiffre d'affaires » ; administrateur renommé Camille Martin ; `--reset` remet les questions d'exemple dans « Exemples » et supprime les questions de la prise précédente |
+| `config.json` | géométrie de `kpi-cards` (viewport 1520×786 à dpr 1,5789, fenêtre 1611 px à y = 123), fond clair, `sans_bulle_url` |
+| `transcription_en.json` | transcription de l'original anglais (référence historique, plus utilisée pour le minutage) |
+| `anchors_reference.json`, `raw_reference.t0` | ancres et t0 de la prise livrée |
 
-Refaire une prise :
+Refaire la vidéo :
 ```bash
+python3 projets/new-in-metabase-53-save-questions-in-dashboards/preparer_donnees.py      # une fois (instance neuve) -> ids.json
 python3 projets/new-in-metabase-53-save-questions-in-dashboards/preparer_donnees.py --reset
 (cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/new-in-metabase-53-save-questions-in-dashboards)
-DISPLAY=:99 node outils/enregistrement/moteur.js projets/new-in-metabase-53-save-questions-in-dashboards --record travail/new-in-metabase-53-save-questions-in-dashboards/raw.mkv
+DISPLAY=:99 node outils/enregistrement/moteur.js projets/new-in-metabase-53-save-questions-in-dashboards --record travail/enregistrer/raw.mkv
+python3 -c "print(float(open('travail/enregistrer/raw.mkv.t0').read())+0.2)" > travail/enregistrer/raw.t0plus
+ELEVENLABS_API_KEY=x python3 outils/doublage/generer_voix_api.py projets/new-in-metabase-53-save-questions-in-dashboards/script_fr.json travail/enregistrer/clips
+python3 outils/doublage/assembler_voix.py projets/new-in-metabase-53-save-questions-in-dashboards/script_fr.json travail/enregistrer/clips travail/enregistrer/voix_fr.wav --duree 90
+python3 outils/montage/rendu_parallele.py --projet projets/new-in-metabase-53-save-questions-in-dashboards --raw travail/enregistrer/raw.mkv --t0 travail/enregistrer/raw.t0plus --audio travail/enregistrer/voix_fr.wav --sortie travail/enregistrer/v.mp4
 ```
-Compte neuf obligatoire : les éléments récents du sélecteur d'emplacement et l'emplacement proposé à l'enregistrement dépendent de l'historique de l'utilisateur. Si `ids.json` change (nouvelle instance), rien à reporter : `scenes.js` lit `ids.json`.

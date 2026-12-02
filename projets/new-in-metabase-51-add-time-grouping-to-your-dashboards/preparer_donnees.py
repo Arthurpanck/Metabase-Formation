@@ -28,7 +28,9 @@ def api(m, p, b=None):
 
 ORDERS, CREATED_AT, TOTAL, SUBTOTAL, DISCOUNT, QUANTITY, PRODUCT_ID, USER_ID, CATEGORY, SOURCE = 2, 13, 5, 10, 3, 2, 14, 11, 18, 30
 ids_path = os.path.join(HERE, 'ids.json')
-PARAM_A = {"id": "a7c3e9f1", "name": "Intervalle de temps", "slug": "intervalle_de_temps", "type": "temporal-unit",
+# filtre de A nommé comme celui que la partie B crée (« Regroupement temporel ») : un seul nom dans toute la vidéo
+# (refonte 2026-12 du début ; l'original l'appelait « Time interval »)
+PARAM_A = {"id": "a7c3e9f1", "name": "Regroupement temporel", "slug": "regroupement_temporel", "type": "temporal-unit",
            "sectionId": "temporal-unit", "default": "month"}
 
 def cible(): return ["dimension", ["field", CREATED_AT, {"base-type": "type/DateTime", "temporal-unit": "month"}], {"stage-number": 0}]
@@ -99,7 +101,16 @@ for k, param in (('dash_a', PARAM_A), ('dash_b', None)):
     api('PUT', f"/dashboard/{d['id']}", {"width": "fixed", "parameters": [param] if param else [],
         "dashcards": disposition(list(zip(c, GRILLE)), param['id'] if param else None)})
     dash[k] = d['id']
-json.dump({**dash, "cartes": c, "grille": GRILLE}, open(ids_path, 'w'))
+# « Avant » (refonte du début) : collection « Ventes » où la même question est dupliquée pour chaque période
+ventes = api('POST', '/collection', {"name": "Ventes", "parent_id": COLL})['id']
+copies = []
+for nom, unite in (("semaine", "week"), ("mois", "month"), ("trimestre", "quarter"), ("année", "year")):
+    copies.append(api('POST', '/card', {"name": f"Chiffre d'affaires par {nom}", "display": "line", "collection_id": ventes,
+        "visualization_settings": {"graph.dimensions": ["CREATED_AT"], "graph.metrics": ["sum"]},
+        "dataset_query": {"database": 1, "type": "query", "query": {"source-table": ORDERS,
+            "aggregation": [["sum", ["field", TOTAL, None]]], "breakout": [["field", CREATED_AT, {"temporal-unit": unite}]],
+            "filter": PERIODE}}})['id'])
+json.dump({**dash, "cartes": c, "grille": GRILLE, "ventes": ventes, "copies": copies}, open(ids_path, 'w'))
 try: api('POST', '/search/force-reindex')
 except Exception as e: print('reindex :', e)
 print('ok', open(ids_path).read())

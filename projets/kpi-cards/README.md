@@ -43,3 +43,28 @@ python3 outils/montage/rendu_parallele.py --projet projets/kpi-cards --raw trava
 - Coupes franches entre les quatre questions (pas de retour au tableau de bord entre deux cartes) ; création du tableau de
   bord renvoyée à « Créer un tableau de bord » (012). Dates de la base d'exemple décalées (oct. 2026 = « mois dernier »).
 - « +7.4% MdM », « -17.78% » : séparateur décimal anglais dans les pourcentages de la Tendance (0.65.6.3).
+
+## Version 2 (01/12/2026, mise à jour de la playlist Débutant, session S5 « kpi »)
+
+Livrée : `videos_fr_entreprise/1-debutant/14 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4`
+(104,9 s au lieu de 74,6 s, sans carte de fin ; `videos_fr/` garde la v1). Rapport : `videos_fr_entreprise/maj_debutant/kpi.md`.
+- **Gestes calmes** (`clic()` de `scenes.js`) : trajet ≥ 0,7 s, arrêt de 0,45 s sur la cible avant chaque clic, saisie à
+  100-150 ms par caractère, ≥ 1,2 s entre deux clics ; 44 trajets, tous ≥ 0,7 s (mesuré sur `anchors_reference.json`).
+- **Voix de la v1 réutilisée** sans regénérer : `remonter_voix.py` découpe la piste voix de la vidéo v1 en 33 fragments
+  (`source_v1` dans `script_fr.json`) et les pose sur les gestes ; une seule réplique nouvelle (« Libellé : Objectif, puis
+  Terminé », 33 caractères ElevenLabs). « Sauvegardez » et « Dans les réglages » sont réutilisés pour la Jauge et la Progression.
+- **Fenêtre de dates figée** (`preparer_donnees.py`) : « 12 mois précédents » et « mois dernier » glissaient avec la date du
+  jour et changeaient 20,6k et 354 ; la Tendance filtre maintenant nov. 2025 → oct. 2026, la Progression oct. 2026.
+- Coupes : `anchor(t - 0.04)` avant le `goto` (avec `t - 0.02`, l'écart égalait `ecart_ancres_min` et l'ancre `t` était
+  ignorée : ancienne page 1 s de trop) ; `recaler(t)` après chaque coupe (PIÈGES v68).
+
+Refaire la v2 (Xvfb `:99 -screen 0 2400x1488x24`, Metabase `mirror.gcr.io/metabase/metabase:v0.65.6.3`) :
+```bash
+python3 projets/kpi-cards/preparer_donnees.py --reset
+(cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/kpi-cards)
+DISPLAY=:99 node outils/enregistrement/moteur.js projets/kpi-cards --record travail/kpi-cards/raw.mkv
+python3 -c "print(float(open('travail/kpi-cards/raw.mkv.t0').read())+0.2)" > travail/kpi-cards/raw.t0plus
+python3 projets/kpi-cards/remonter_voix.py "videos_fr/Les cartes d'indicateurs - nombre, tendance, jauge et progression - FR (doublage Clémence).mp4" travail/kpi-cards/clips_v2 travail/kpi-cards/voix_fr.wav
+python3 outils/montage/rendu_parallele.py --projet projets/kpi-cards --raw travail/kpi-cards/raw.mkv --t0 travail/kpi-cards/raw.t0plus --audio travail/kpi-cards/voix_fr.wav --sortie "videos_fr_entreprise/1-debutant/14 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4"
+```
+(`clips_v2/13.mp3` = la réplique nouvelle : `generer_voix_api.py … --seul 13`.) `sous_titres_fr.json` reste celui de la v1 (non rendu).

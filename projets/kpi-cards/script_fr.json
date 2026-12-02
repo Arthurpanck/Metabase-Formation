@@ -1,67 +1,291 @@
 {
- "_doc": "Création originale (pas de vidéo anglaise) « Les cartes d'indicateurs : nombre, tendance, jauge et progression » (75 s, voix Clémence, vouvoiement, sans sous-titres à l'image). t = instants FIXES du storyboard.json (une réplique par phrase, 14). Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.6.3, contexte.md + aria.yml) et ne sont pas lus ; texte_oral, quand il existe, est le texte à synthétiser (nombres en toutes lettres, « € » lu « euro », « 20,6k » lu « vingt virgule six k »). Adaptations à l'écran : la tendance part d'une question déjà regroupée par mois (« Chiffre d'affaires par mois », coupe à 22,4 s), d'où « le même chiffre par mois » sans geste de regroupement ; plage du milieu de la jauge jaune (#E8B921), pas orange ; « mise en forme conditionnelle » du tableau non citée (libellé absent des captures) : « un tableau coloré selon ses valeurs » ; “Créer un tableau de bord” = titre de notre vidéo, affiché sur la carte de fin (voir_aussi de cartes_fr.json) : entre guillemets anglais, car ce n'est pas un libellé de Metabase (glossaire.py contrôle les « » contre l'écran). Mots à surveiller à l'écoute : « 20,6k » (vingt virgule six k), « 2,5 », « 354 », « Progression » (nom seul en début de groupe), « Jauge », « Plages ». Aucune mention d'abonnement, de description, de pouce, de version ni de nouveauté, aucune fonction Pro. Écrit en voyant les 14 planches de travail/kpi-cards/contexte/ et les captures travail/kpi-cards/ecran/.",
+ "_doc": "v2 (mise à jour Débutant S5, 01/12/2026) : démo aux gestes calmes (104,9 s). La voix est celle de la v1 (14 répliques Clémence, eleven_v4), découpée aux pauses naturelles en fragments (`source_v1` = [début, fin] en s dans la piste voix de la v1, videos_fr/Les cartes d'indicateurs… .mp4) et reposée sur chaque geste par remonter_voix.py ; une seule réplique nouvelle (`nouvelle`: true, clip travail/kpi-cards/clips_v2/13.mp3). « Sauvegardez » et « Dans les réglages » sont réutilisés pour la Jauge et la Progression. Script v1 complet : git (commit précédent). Création originale (pas de vidéo anglaise) « Les cartes d'indicateurs : nombre, tendance, jauge et progression » (75 s, voix Clémence, vouvoiement, sans sous-titres à l'image). t = instants FIXES du storyboard.json (une réplique par phrase, 14). Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.6.3, contexte.md + aria.yml) et ne sont pas lus ; texte_oral, quand il existe, est le texte à synthétiser (nombres en toutes lettres, « € » lu « euro », « 20,6k » lu « vingt virgule six k »). Adaptations à l'écran : la tendance part d'une question déjà regroupée par mois (« Chiffre d'affaires par mois », coupe à 22,4 s), d'où « le même chiffre par mois » sans geste de regroupement ; plage du milieu de la jauge jaune (#E8B921), pas orange ; « mise en forme conditionnelle » du tableau non citée (libellé absent des captures) : « un tableau coloré selon ses valeurs » ; “Créer un tableau de bord” = titre de notre vidéo, affiché sur la carte de fin (voir_aussi de cartes_fr.json) : entre guillemets anglais, car ce n'est pas un libellé de Metabase (glossaire.py contrôle les « » contre l'écran). Mots à surveiller à l'écoute : « 20,6k » (vingt virgule six k), « 2,5 », « 354 », « Progression » (nom seul en début de groupe), « Jauge », « Plages ». Aucune mention d'abonnement, de description, de pouce, de version ni de nouveauté, aucune fonction Pro. Écrit en voyant les 14 planches de travail/kpi-cards/contexte/ et les captures travail/kpi-cards/ecran/.",
  "repliques": [
   {
-   "t": 0.4,
-   "texte": "Cartes d'indicateurs : nombre, tendance, jauge et progression."
+   "t": 0.0,
+   "texte": "Cartes d'indicateurs : nombre, tendance, jauge et progression. En tête d'un tableau de bord, chaque chiffre clé a sa carte. Laquelle choisir ?",
+   "source_v1": [
+    0.0,
+    9.49
+   ]
   },
   {
-   "t": 5.2,
-   "texte": "En tête d'un tableau de bord, chaque chiffre clé a sa carte. Laquelle choisir ?"
+   "t": 11.3,
+   "texte": "Un chiffre clé ? La carte « Nombre », en grand.",
+   "source_v1": [
+    11.3,
+    14.43
+   ]
   },
   {
-   "t": 11.8,
-   "texte": "Un chiffre clé ? La carte « Nombre », en grand."
+   "t": 15.1,
+   "texte": "Dans les réglages :",
+   "source_v1": [
+    15.0,
+    16.06
+   ]
   },
   {
-   "t": 15.5,
-   "texte": "Dans les réglages : « Nombre de décimales » à zéro, « Ajouter un suffixe » : €. Puis sauvegardez.",
-   "texte_oral": "Dans les réglages : Nombre de décimales à zéro, Ajouter un suffixe : euro. Puis sauvegardez."
+   "t": 17.0,
+   "texte": "« Nombre de décimales » à zéro,",
+   "texte_oral": "Nombre de décimales à zéro,",
+   "source_v1": [
+    16.36,
+    18.19
+   ]
   },
   {
-   "t": 22.4,
-   "texte": "Pour une évolution : le même chiffre par mois, en « Tendance »."
+   "t": 19.3,
+   "texte": "« Ajouter un suffixe » : €.",
+   "texte_oral": "Ajouter un suffixe : euro.",
+   "source_v1": [
+    18.45,
+    20.43
+   ]
   },
   {
-   "t": 27.2,
-   "texte": "Le dernier mois, et sa hausse en vert."
+   "t": 21.9,
+   "texte": "Puis sauvegardez.",
+   "source_v1": [
+    20.82,
+    21.92
+   ]
   },
   {
-   "t": 30.5,
-   "texte": "Comparez-la à un objectif : « Valeur personnalisée », 25 000. L'écart, en rouge.",
-   "texte_oral": "Comparez-la à un objectif : Valeur personnalisée, vingt-cinq mille. L'écart, en rouge."
+   "t": 26.1,
+   "texte": "Pour une évolution : le même chiffre par mois,",
+   "source_v1": [
+    22.01,
+    24.85
+   ]
   },
   {
-   "t": 37.0,
-   "texte": "Dans « Affichage », « Nombre compact » : 20,6k. Sauvegardez.",
-   "texte_oral": "Dans Affichage, Nombre compact : vingt virgule six k. Sauvegardez."
+   "t": 29.9,
+   "texte": "en « Tendance ».",
+   "texte_oral": "en Tendance.",
+   "source_v1": [
+    25.07,
+    25.9
+   ]
   },
   {
-   "t": 41.5,
-   "texte": "Pour situer un score, la « Jauge » : ici, la note moyenne."
+   "t": 31.3,
+   "texte": "Le dernier mois, et sa hausse en vert.",
+   "source_v1": [
+    26.71,
+    29.5
+   ]
   },
   {
-   "t": 45.7,
-   "texte": "Définissez les « Plages » : rouge sous 2,5, jaune jusqu'à 4, vert jusqu'à 5.",
-   "texte_oral": "Définissez les Plages : rouge sous deux virgule cinq, jaune jusqu'à quatre, vert jusqu'à cinq."
+   "t": 34.4,
+   "texte": "Comparez-la à un objectif :",
+   "source_v1": [
+    30.06,
+    31.8
+   ]
   },
   {
-   "t": 53.4,
-   "texte": "Face à un objectif, la « Progression » : 354 commandes, pour 400 visées.",
-   "texte_oral": "Face à un objectif, la Progression : trois cent cinquante-quatre commandes, pour quatre cents visées."
+   "t": 37.7,
+   "texte": "« Valeur personnalisée »,",
+   "texte_oral": "Valeur personnalisée,",
+   "source_v1": [
+    32.08,
+    33.42
+   ]
   },
   {
-   "t": 60.2,
-   "texte": "Sur le tableau de bord, les quatre cartes : l'essentiel d'un coup d'œil."
+   "t": 40.2,
+   "texte": "25 000.",
+   "texte_oral": "vingt-cinq mille.",
+   "source_v1": [
+    33.52,
+    34.44
+   ]
   },
   {
-   "t": 65.9,
-   "texte": "Dessous, un tableau coloré selon ses valeurs."
+   "t": 41.7,
+   "texte": "« Libellé » : « Objectif », puis « Terminé ».",
+   "texte_oral": "Libellé : Objectif, puis Terminé.",
+   "nouvelle": true
   },
   {
-   "t": 69.8,
+   "t": 45.1,
+   "texte": "L'écart, en rouge.",
+   "source_v1": [
+    34.66,
+    36.26
+   ]
+  },
+  {
+   "t": 46.8,
+   "texte": "Dans « Affichage »,",
+   "texte_oral": "Dans Affichage,",
+   "source_v1": [
+    36.48,
+    37.54
+   ]
+  },
+  {
+   "t": 48.2,
+   "texte": "« Nombre compact » :",
+   "texte_oral": "Nombre compact :",
+   "source_v1": [
+    37.72,
+    38.75
+   ]
+  },
+  {
+   "t": 49.7,
+   "texte": "20,6k.",
+   "texte_oral": "vingt virgule six k.",
+   "source_v1": [
+    38.94,
+    40.17
+   ]
+  },
+  {
+   "t": 51.5,
+   "texte": "Sauvegardez.",
+   "source_v1": [
+    40.43,
+    41.13
+   ]
+  },
+  {
+   "t": 55.0,
+   "texte": "Pour situer un score,",
+   "source_v1": [
+    41.18,
+    42.53
+   ]
+  },
+  {
+   "t": 57.4,
+   "texte": "la « Jauge » :",
+   "texte_oral": "la Jauge :",
+   "source_v1": [
+    42.6,
+    43.37
+   ]
+  },
+  {
+   "t": 58.6,
+   "texte": "ici, la note moyenne.",
+   "source_v1": [
+    43.65,
+    45.23
+   ]
+  },
+  {
+   "t": 60.5,
+   "texte": "Définissez les « Plages » :",
+   "texte_oral": "Définissez les Plages :",
+   "source_v1": [
+    45.28,
+    46.69
+   ]
+  },
+  {
+   "t": 62.4,
+   "texte": "rouge sous 2,5,",
+   "texte_oral": "rouge sous deux virgule cinq,",
+   "source_v1": [
+    46.97,
+    48.91
+   ]
+  },
+  {
+   "t": 65.8,
+   "texte": "jaune jusqu'à 4,",
+   "texte_oral": "jaune jusqu'à quatre,",
+   "source_v1": [
+    49.02,
+    50.49
+   ]
+  },
+  {
+   "t": 69.2,
+   "texte": "vert jusqu'à 5.",
+   "texte_oral": "vert jusqu'à cinq.",
+   "source_v1": [
+    50.7,
+    52.24
+   ]
+  },
+  {
+   "t": 71.6,
+   "texte": "Sauvegardez.",
+   "source_v1": [
+    40.43,
+    41.13
+   ]
+  },
+  {
+   "t": 75.4,
+   "texte": "Face à un objectif,",
+   "source_v1": [
+    52.9,
+    54.29
+   ]
+  },
+  {
+   "t": 77.8,
+   "texte": "la « Progression ».",
+   "texte_oral": "la Progression.",
+   "source_v1": [
+    54.41,
+    55.37
+   ]
+  },
+  {
+   "t": 79.3,
+   "texte": "Dans les réglages :",
+   "source_v1": [
+    15.0,
+    16.06
+   ]
+  },
+  {
+   "t": 83.2,
+   "texte": "354 commandes, pour 400 visées.",
+   "texte_oral": "trois cent cinquante-quatre commandes, pour quatre cents visées.",
+   "source_v1": [
+    55.78,
+    58.86
+   ]
+  },
+  {
+   "t": 86.5,
+   "texte": "Puis sauvegardez.",
+   "source_v1": [
+    20.82,
+    21.92
+   ]
+  },
+  {
+   "t": 90.8,
+   "texte": "Sur le tableau de bord, les quatre cartes : l'essentiel d'un coup d'œil.",
+   "source_v1": [
+    59.72,
+    64.17
+   ]
+  },
+  {
+   "t": 96.3,
+   "texte": "Dessous, un tableau coloré selon ses valeurs.",
+   "source_v1": [
+    65.4,
+    68.38
+   ]
+  },
+  {
+   "t": 100.2,
    "texte": "À suivre : notre vidéo “Créer un tableau de bord”.",
-   "texte_oral": "À suivre : notre vidéo Créer un tableau de bord."
+   "texte_oral": "À suivre : notre vidéo Créer un tableau de bord.",
+   "source_v1": [
+    69.35,
+    73.02
+   ]
   }
  ]
 }

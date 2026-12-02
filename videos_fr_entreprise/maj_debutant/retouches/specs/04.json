@@ -1,0 +1,30 @@
+{
+ "entree": "src/04.mp4",
+ "sortie": "out/04.mp4",
+ "intervalles": [
+  [
+   121.9,
+   134.0
+  ]
+ ],
+ "ops": [
+  {
+   "type": "couper",
+   "t": 132.1,
+   "texte": "On peut alors filtrer pour n'afficher que ceux-là."
+  },
+  {
+   "type": "remplacer",
+   "t": 373.7,
+   "texte": "Avec Metabase Pro et Enterprise, ce menu permet aussi de rendre une collection officielle.",
+   "clip": "clips/04_menu.wav"
+  },
+  {
+   "type": "couper_jusqu_a_la_fin",
+   "t": 381.9,
+   "texte": "Avec Metabase Pro et Enterprise, vous accédez aussi aux analyses d'utilisation",
+   "clip": "clips/04_conclusion_extraite.wav",
+   "couper_des": 379.6
+  }
+ ]
+}

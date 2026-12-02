@@ -46,13 +46,13 @@ def ombre(im, boite, rayon, flou=16, alpha=45, dy=8):
 
 def logo(d, cx, cy, pas=24, r=8):
     """logo de points Metabase (même motif que composer.py / 052), en bleu sur fond clair"""
-    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
     x0, y0 = cx - 2 * pas, cy - 2.5 * pas
     for i, l in enumerate(motif):
         for j, ch in enumerate(l):
             if ch != '.':
                 x, y = x0 + j * pas, y0 + i * pas
-                plein = ch == 'x' or (ch == 'o' and (i + j) % 2 == 0)
+                plein = ch == 'x'
                 d.ellipse((x - r, y - r, x + r, y + r), fill=BLEU if plein else (178, 210, 240))
 
 

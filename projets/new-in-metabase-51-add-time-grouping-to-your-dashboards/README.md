@@ -14,3 +14,24 @@ Livrée : `videos_fr/Nouveautés de Metabase 51 - regroupement temporel dans les
 Données : la base d'exemple 0.65 est **exactement** celle de l'original décalée de +3 ans. Les questions portent sur oct. 2025 → sept. 2027 (oct. 2022 → sept. 2024 dans l'original), et les chiffres clés sur avr. → sept. 2027, comme l'original (256 520,85 en vue Année). Valeurs identiques : 43 988,54 (sept.), 132 631,24 (T3), 1 531,78 (tableau croisé, Affiliate, oct.).
 
 Refaire : `preparer_donnees.py` (une fois ; si les ids changent, refaire `start` de `config.json`) puis `--reset`, compte neuf, `Xvfb :99 -screen 0 2400x1700x24`, `moteur.js --record`, voix (`generer_voix_api.py`, puis découpe du clip 3 à 3,76 s et renumérotation, voir RETEX §31), `assembler_voix.py`, `composer.py`.
+
+## Version refaite pour la playlist Débutant (2026-12, `videos_fr_entreprise/1-debutant/19 - …`)
+
+Le début de l'original ne disait pas de quoi il parlait. Nouvelle prise complète dans **Metabase 0.65.8**, 61,4 s, calée sur
+une **nouvelle voix** (14 répliques Clémence ; instants de `script_fr.json`, actions dans le tableau `T` de `scenes.js`) :
+**avant** (tableau de bord B sans filtre, tout par mois ; collection « Ventes » avec la même question copiée pour chaque
+période), **après** (tableau de bord A, filtre renommé « Regroupement temporel » : menu, Trimestre, Année, Semaine), puis la
+démonstration d'origine (ajout du filtre sur B), gestes ralentis (≥ 0,6 s par trajet, pause 0,4 s avant chaque clic).
+Rapport : `videos_fr_entreprise/maj_debutant/regroupement.md`. La version `videos_fr/` (37,5 s, 0.65.6.1) n'est pas modifiée ;
+l'ancien `script_fr.json` est dans l'historique git.
+
+Refaire : `preparer_donnees.py` (crée aussi la collection « Ventes » et ses 4 copies ; `start` = `/dashboard/<dash_b>`),
+`--reset`, compte neuf, `Xvfb :99 -screen 0 2400x1700x24`, `moteur.js --record`, clips (`generer_voix_api.py`, puis découpe
+des clips 7 et 9 à leurs silences, voir les `_note` de `script_fr.json`), `assembler_voix.py … --duree 62`, `rendu_parallele.py`.
+
+## Retouche QA (vague 2, `qa-a`)
+La vidéo livrée (61,4 s) a été retouchée sans nouvelle prise : `videos_fr_entreprise/maj_debutant/qa-a/ralentir.py`
+avec `qa-a/spec19.json` : saut du curseur dans les 7 premières images supprimé, 4 images vides de chargement (19,07 s,
+42,97 s, 55,17-55,2 s) remplacées par l'image suivante, trajet vers « Sauvegarder » ralenti (0,5 s → 0,7 s) avec un arrêt
+de 0,4 s sur le bouton ; silence de 0,47 s inséré avant « Sauvegardez ». Durée 61,87 s ; instants décalés de +0,47 s après
+54,33 s. Détail : `videos_fr_entreprise/maj_debutant/qa-a.md`.

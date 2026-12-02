@@ -1,0 +1,291 @@
+{
+ "entree": "travail/audit-b/09_avant.mp4",
+ "sortie": "travail/audit-b/09_apres.mp4",
+ "ralentis": [
+  {
+   "debut": 7.4,
+   "fin": 7.75,
+   "facteur": 2.5
+  },
+  {
+   "debut": 7.75,
+   "fin": 7.8,
+   "facteur": 2.2
+  },
+  {
+   "debut": 10.0,
+   "fin": 10.35,
+   "facteur": 2.5
+  },
+  {
+   "debut": 32.1,
+   "fin": 32.55,
+   "facteur": 2.33
+  },
+  {
+   "debut": 32.9,
+   "fin": 35.2,
+   "facteur": 1.5
+  },
+  {
+   "debut": 53.9,
+   "fin": 55.3,
+   "facteur": 1.4
+  },
+  {
+   "debut": 56.7,
+   "fin": 57.2,
+   "facteur": 2.2
+  },
+  {
+   "debut": 57.2,
+   "fin": 59.2,
+   "facteur": 1.6
+  },
+  {
+   "debut": 60.15,
+   "fin": 60.9,
+   "facteur": 1.25
+  },
+  {
+   "debut": 79.6,
+   "fin": 80.7,
+   "facteur": 1.5
+  },
+  {
+   "debut": 83.6,
+   "fin": 83.75,
+   "facteur": 1.4
+  },
+  {
+   "debut": 83.75,
+   "fin": 84.3,
+   "facteur": 1.75
+  },
+  {
+   "debut": 101.3,
+   "fin": 101.45,
+   "facteur": 1.5
+  },
+  {
+   "debut": 101.45,
+   "fin": 101.95,
+   "facteur": 2.1
+  },
+  {
+   "debut": 101.95,
+   "fin": 103.1,
+   "facteur": 1.5
+  },
+  {
+   "debut": 103.1,
+   "fin": 103.6,
+   "facteur": 2.0
+  },
+  {
+   "debut": 103.6,
+   "fin": 104.5,
+   "facteur": 1.5
+  },
+  {
+   "debut": 120.9,
+   "fin": 123.0,
+   "facteur": 1.6
+  },
+  {
+   "debut": 144.2,
+   "fin": 147.6,
+   "facteur": 1.5
+  },
+  {
+   "debut": 153.9,
+   "fin": 154.65,
+   "facteur": 1.88
+  },
+  {
+   "debut": 154.65,
+   "fin": 155.0,
+   "facteur": 1.5
+  },
+  {
+   "debut": 156.9,
+   "fin": 157.15,
+   "facteur": 1.6
+  },
+  {
+   "debut": 157.15,
+   "fin": 157.7,
+   "facteur": 2.0
+  },
+  {
+   "debut": 157.7,
+   "fin": 159.4,
+   "facteur": 1.6
+  },
+  {
+   "debut": 162.4,
+   "fin": 164.4,
+   "facteur": 1.8
+  },
+  {
+   "debut": 172.75,
+   "fin": 173.5,
+   "facteur": 1.88
+  },
+  {
+   "debut": 173.5,
+   "fin": 174.4,
+   "facteur": 1.5
+  },
+  {
+   "debut": 175.6,
+   "fin": 177.4,
+   "facteur": 1.4
+  },
+  {
+   "debut": 182.4,
+   "fin": 182.9,
+   "facteur": 1.5
+  },
+  {
+   "debut": 182.9,
+   "fin": 183.05,
+   "facteur": 2.2
+  },
+  {
+   "debut": 183.05,
+   "fin": 183.4,
+   "facteur": 2.5
+  },
+  {
+   "debut": 183.4,
+   "fin": 184.3,
+   "facteur": 1.5
+  },
+  {
+   "debut": 212.6,
+   "fin": 213.4,
+   "facteur": 1.6
+  },
+  {
+   "debut": 214.9,
+   "fin": 215.1,
+   "facteur": 1.6
+  },
+  {
+   "debut": 215.1,
+   "fin": 215.15,
+   "facteur": 2.2
+  },
+  {
+   "debut": 215.15,
+   "fin": 215.25,
+   "facteur": 2.5
+  },
+  {
+   "debut": 215.25,
+   "fin": 215.6,
+   "facteur": 3.5
+  },
+  {
+   "debut": 215.6,
+   "fin": 217.1,
+   "facteur": 1.6
+  },
+  {
+   "debut": 235.2,
+   "fin": 235.35,
+   "facteur": 1.6
+  },
+  {
+   "debut": 235.35,
+   "fin": 235.85,
+   "facteur": 2.0
+  },
+  {
+   "debut": 235.85,
+   "fin": 236.2,
+   "facteur": 1.6
+  },
+  {
+   "debut": 256.4,
+   "fin": 256.5,
+   "facteur": 1.5
+  },
+  {
+   "debut": 256.5,
+   "fin": 256.95,
+   "facteur": 2.1
+  }
+ ],
+ "arrets": [
+  {
+   "t": 32.5,
+   "duree": 0.3
+  },
+  {
+   "t": 57.7,
+   "duree": 0.3
+  },
+  {
+   "t": 60.85,
+   "duree": 0.3
+  },
+  {
+   "t": 80.6,
+   "duree": 0.3
+  },
+  {
+   "t": 101.9,
+   "duree": 0.3
+  },
+  {
+   "t": 104.35,
+   "duree": 0.3
+  },
+  {
+   "t": 122.85,
+   "duree": 0.4
+  },
+  {
+   "t": 154.85,
+   "duree": 0.3
+  },
+  {
+   "t": 162.7,
+   "duree": 0.3
+  },
+  {
+   "t": 164.15,
+   "duree": 0.5
+  },
+  {
+   "t": 172.25,
+   "duree": 0.3
+  },
+  {
+   "t": 173.45,
+   "duree": 0.3
+  },
+  {
+   "t": 174.3,
+   "duree": 0.3
+  },
+  {
+   "t": 183.35,
+   "duree": 0.3
+  },
+  {
+   "t": 184.15,
+   "duree": 0.3
+  },
+  {
+   "t": 215.95,
+   "duree": 0.3
+  },
+  {
+   "t": 236.05,
+   "duree": 0.3
+  }
+ ]
+}
