@@ -1,0 +1,8 @@
+{
+ "entree": "travail/a3/if/final.mp4", "sortie": "travail/a3/if/final_lent.mp4",
+ "ralentis": [{"debut": 114.2, "fin": 114.65, "facteur": 2.0},
+              {"debut": 116.2, "fin": 116.47, "facteur": 3.0}],
+ "gels": [{"t": 114.65, "duree": 0.3}, {"t": 116.47, "duree": 0.35}, {"t": 117.1, "duree": 0.4}],
+ "trajets": [{"t0": 117.0, "t1": 117.1, "duree": 0.75, "a": [1212, 753], "b": [970, 604], "fond": "t0"}],
+ "voix": {"seuil_db": -45, "pause_min": 0.12}
+}

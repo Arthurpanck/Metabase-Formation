@@ -19,3 +19,9 @@ python3 outils/doublage/assembler_voix.py projets/fonction-if-et-case/script_fr.
 python3 outils/montage/rendu_parallele.py --projet projets/fonction-if-et-case --raw travail/l2/if/raw2.mkv --audio travail/l2/if/voix_fr.wav --sortie travail/l2/if/rendu3.mp4
 ffmpeg -i travail/l2/if/rendu3.mp4 -t 112.65 -c:v libx264 -crf 17 -c:a aac -b:a 192k video.mp4   # fin = dernière parole + 0,5 s
 ```
+
+## Audit A3b (livré)
+Prise : `preparer_donnees.py --reset`, `nouvel_utilisateur.py`, `moteur.js --record` (Xvfb :99). Voix : son de la vidéo
+L2 (0-103 s) + 6 nouvelles répliques + réplique « En résumé » déplacée (`videos_fr_entreprise/_refontes/fonction-if-et-case/audit/voix.py`).
+Rendu `rendu_parallele.py`, coupe à 144,6 s, vidéo L2 reprise de 0 à 102,5 s (image 3075), puis
+`figer_ralentir.py audit/spec_lisibilite.json`. Détails : `videos_fr_entreprise/_refontes/fonction-if-et-case/audit.md`.
