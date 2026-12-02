@@ -1961,5 +1961,50 @@
   "controle_apres": "données. Il y a bien d 'autres fonctions à découvrir, dites -nous ce que vous en pensez.",
   "fin_mesuree_whisper": 1.73,
   "fichier": "3-avance/14 - Transformations Metabase - un pipeline de données en SQL ou Python.mp4"
+ },
+ "3-avance/15 - Transformations Metabase - index, données en retard, réexécution.mp4": {
+  "duree": 150.3,
+  "parole": 149.48,
+  "fin_origine": 150.0,
+  "fin_fixe": 150.2,
+  "derniere_action": 150.2,
+  "detail_derniere_image": 0.09,
+  "silences": [
+   [
+    133.44,
+    136.42
+   ],
+   [
+    137.72,
+    139.62
+   ],
+   [
+    140.52,
+    148.9
+   ]
+  ],
+  "derniers_mots": "de les désactiver. Voilà ce qu 'il faut savoir. À bientôt ! Merci !",
+  "mode": "remplacer",
+  "coupe_origine": 149.867,
+  "image_fixe": 149.867,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 149.867,
+  "fin": 151.167,
+  "fin_apres_parole": 1.69,
+  "retire": 0.43,
+  "vignette": 75.15,
+  "titre_miniature": "Transformations :\nindex et réexécution",
+  "playlist_miniature": "Avancé",
+  "effacer": null,
+  "duree_avant": 150.3,
+  "duree_apres": 153.7,
+  "lufs_avant": -16.5,
+  "lufs_apres": -16.5,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "Merci.",
+  "controle_apres": "Merci.",
+  "fin_mesuree_whisper": 1.98,
+  "fichier": "3-avance/15 - Transformations Metabase - index, données en retard, réexécution.mp4"
  }
 }
