@@ -110,7 +110,9 @@ Voir `fiche.json > ecarts_connus`.
 | Voix : 74 répliques, recalage de la chronologie, mots horodatés, prise 1, rendu v1, revue | principal | 35 min |
 | Prise 2, rendu v2 | principal | 25 min |
 | Contrôle qualité | **QA** (Opus 5.5, `high`, 11 min, 295 k jetons) | 11 min |
-| Corrections, 5 répliques régénérées, prise 3, rendu final, contrôle, livraison | principal | ≈ 50 min |
+| Corrections, 5 répliques régénérées, prise 3, rendu v3, contrôle des passages corrigés (URL encore visible) | principal | ≈ 50 min |
+| URL et bulle corrigées, prise 4, rendu final, contrôle image par image, livraison | principal | ≈ 35 min |
+| **Total** | | **≈ 3 h 20** (07:25 → 10:45 UTC), dont ≈ 1 h de rendus |
 
 Rôles non utilisés : pas de sous-agent Analyse (pas d'original) ; pas de « scénario par partie » en sous-agents : un seul
 Metabase partagé et un état qui se transmet d'une partie à l'autre (la question des ventes est modifiée en parties 2, 3
