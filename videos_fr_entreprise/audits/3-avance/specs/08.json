@@ -1,0 +1,146 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/08 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4  (version habillée d'avant l'audit, commit 7609601)",
+ "sortie": "travail/a5/08/v3.mp4",
+ "ralentis": [
+  {
+   "debut": 14.4,
+   "fin": 14.8,
+   "facteur": 1.6
+  },
+  {
+   "debut": 19.67,
+   "fin": 19.93,
+   "facteur": 2.3
+  },
+  {
+   "debut": 21.17,
+   "fin": 21.5,
+   "facteur": 1.7
+  },
+  {
+   "debut": 24.55,
+   "fin": 24.83,
+   "facteur": 1.5
+  },
+  {
+   "debut": 33.27,
+   "fin": 33.53,
+   "facteur": 2.3
+  },
+  {
+   "debut": 34.07,
+   "fin": 34.33,
+   "facteur": 2.3
+  },
+  {
+   "debut": 27.78,
+   "fin": 27.87,
+   "facteur": 4
+  }
+ ],
+ "gels": [
+  {
+   "t": 20.0,
+   "duree": 0.6
+  },
+  {
+   "t": 20.65,
+   "duree": 0.6
+  },
+  {
+   "t": 21.55,
+   "duree": 0.6
+  },
+  {
+   "t": 22.07,
+   "duree": 0.5
+  },
+  {
+   "t": 22.25,
+   "duree": 0.4
+  },
+  {
+   "t": 24.45,
+   "duree": 0.6
+  },
+  {
+   "t": 25.0,
+   "duree": 0.4
+  },
+  {
+   "t": 27.6,
+   "duree": 0.6
+  },
+  {
+   "t": 33.53,
+   "duree": 0.3
+  },
+  {
+   "t": 34.33,
+   "duree": 0.3
+  },
+  {
+   "t": 34.7,
+   "duree": 0.6
+  },
+  {
+   "t": 27.9,
+   "duree": 0.7
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 21.75,
+   "t1": 22.05,
+   "duree": 0.8,
+   "a": [
+    1560,
+    350
+   ],
+   "b": [
+    1570,
+    1011
+   ]
+  },
+  {
+   "t0": 23.984,
+   "t1": 24.183,
+   "duree": 0.8,
+   "a": [
+    1593,
+    868
+   ],
+   "b": [
+    1682,
+    409
+   ]
+  },
+  {
+   "t0": 30.75,
+   "t1": 31.584,
+   "duree": 1.25,
+   "a": [
+    1478,
+    521
+   ],
+   "b": [
+    352,
+    277
+   ]
+  },
+  {
+   "t0": 35.183,
+   "t1": 35.683,
+   "duree": 0.87,
+   "a": [
+    652,
+    423
+   ],
+   "b": [
+    1374,
+    563
+   ],
+   "fond": "t0"
+  }
+ ]
+}
