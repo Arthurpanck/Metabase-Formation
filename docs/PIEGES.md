@@ -920,3 +920,14 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Toasts « Ajouté au résumé » empilés | un toast par ajout | masquer les `[aria-label="undo-list"] [role=status]` avant chaque nouvel ajout |
 | Texte collé absent de l'image figée pendant le zoom qui suit | ancre posée 0,2 s après le collage : la capture x11grab a ~0,2 s de retard | `sleep(600)` entre le collage et l'ancre suivante |
 | Debug sans IA de la fin du scénario | chaque passage complet coûte un plan et une recherche | `RECHERCHE=<id>` : rejouer les scènes de résultats sur une Recherche existante (déplier « Analyse initiale » d'abord) |
+
+## Ajouts v70 (refonte de la playlist Avancé, fin commune, Metabase 0.65.8)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Ancienne carte de fin visible une fraction de seconde dans le fondu vers le logo commun | la carte commence juste après la dernière parole | `ajouter_fin.py --coupe <début de la carte>` (scène détectée par `select='gt(scene,0.08)'`) |
+| Carte de fin sous la dernière phrase (dont une carte « Abonnez-vous » oubliée) | la carte démarre avant la fin de la voix | `ajouter_fin.py --image <début de la carte> --coupe <fin de voix + 0,5>` : la phrase finit sur le fond uni du clip de fin |
+| Pas de silence de fin détecté (`fin_parole` = durée) | bruit ou musique au-dessus de −40 dB | `silencedetect` à −30 dB pour trouver la fin de voix, puis `--coupe` |
+| Sessions parallèles qui se marchent dessus | fichiers partagés (RETEX, PLAYLISTS) modifiés par plusieurs branches | livrer dans `_livraisons/` + `RETEX_session.md` du projet ; seul le chef d'orchestre touche aux fichiers communs |
+
+Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges » de RETEX §79-82.

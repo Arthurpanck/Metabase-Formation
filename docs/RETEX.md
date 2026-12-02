@@ -3527,3 +3527,342 @@ Les 67 vidéos sont rangées dans `1-debutant/` (25 vidéos, 68 min 38 s), `2-in
 
 Durée : ≈ 30 min de bout en bout, dont ≈ 6 min pour la relecture. Modèles : chef d'orchestre Opus 5.5 ; sous-agent de
 relecture critique Opus 5.5, effort `high`, qui ne voyait que le texte dit, les niveaux d'origine et la proposition.
+
+
+## 78. Refonte de la playlist Avancé et fin commune (session chef d'orchestre, 2 décembre 2026)
+
+**Demande** (retour de l'utilisateur sur `videos_fr_entreprise/`) : resserrer l'Avancé 01 et y ajouter modèles vs
+transformations ; créer une vidéo SQL (ordre des clauses, CTE, découpage) ; Metabot en version Débutant (tournage
+dédié) et Avancé (fusion 09 + 10 sans la partie admin ni mention d'édition) ; fusionner 14 + 15 en mode clair (14 coupée
+à 2:15) ; supprimer 11, 12, 13, 16 ; mettre l'animation de fin de « Paramètres SQL » (7:10-7:13) à la fin de toutes les vidéos.
+
+**Orchestration** : 4 sessions cloud parallèles (Opus 5.5, effort `high`), une branche chacune
+(`claude/refonte-avance-01`, `claude/creation-avance-sql`, `claude/refonte-metabot`, `claude/refonte-transformations`),
+livraison dans `videos_fr_entreprise/_livraisons/` + fiche, **interdiction de toucher aux fichiers partagés**
+(RETEX, PIÈGES, PLAYLISTS, README, autres `.mp4`) : les 4 branches ont fusionné sans conflit. Le chef intègre ensuite
+(renumérotation, `playlists.json`, `PLAYLISTS.md`, RETEX). Toutes livrées en 2 h 30 environ (16:51 → 19:20 UTC).
+Consigne envoyée en cours de route à la session 01 (93 s de blancs coupés, trop pour « un poil trop de blanc ») :
+version finale à 74 s retirées, rythme posé.
+
+**Fin commune** : `outils/montage/fin/fin_logo_metabase.mp4` (3,2 s, extrait de « Paramètres SQL » 430,6 → 433,8 s :
+fond uni `#ECF5FA` 1,2 s puis logo en points) et `outils/montage/ajouter_fin.py` (fin de parole par `silencedetect`
+−40 dB, coupe +0,9 s, fondu 0,4 s ; `--coupe` ; `--image` pour arrêter l'image avant le son). Appliquée aux 58 vidéos
+hors refontes (jusqu'à 11 s de silence retirées par vidéo), les refontes l'ont appliquée elles-mêmes. Contrôle par
+planche de jonction (7 images autour de la coupe, une ligne par vidéo) : 6 vidéos recoupées à la main parce qu'une
+ancienne carte de fin apparaissait pendant le fondu (Débutant 12, 18, 20 ; Intermédiaire 04, 21) ou sous la dernière
+phrase (Intermédiaire 07 : carte « Abonnez-vous » oubliée à la retouche §76, retirée avec `--image`).
+
+**Résultat** : Débutant 26 vidéos (70:55), Intermédiaire 26 (77:35), Avancé 11 (43:17), 63 vidéos au total.
+
+## 79. Refonte de l'Avancé 01 « Comment Metabase interroge votre base » (modèles et transformations)
+
+Notes de la session (copiées de `projets/how-metabase-works-with-your-database/RETEX_session.md`).
+
+Session parallèle (4 sessions lancées par le chef d'orchestre). Branche `claude/refonte-avance-01`.
+Livré : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:45, avant 7:12) et sa fiche `.md`.
+Metabase **0.65.8** (`mirror.gcr.io/metabase/metabase:latest`, fr, mode clair) ; voix Clémence `eleven_v4` par l'API REST.
+
+### Demande
+Moins de blancs (coupes subtiles), intonations étranges corrigées, nouvelle partie « modèles vs transformations » sur le
+schéma de la vidéo, fin sans silence avec l'animation commune.
+
+### Méthode : retoucher la vidéo rendue au lieu de refaire la prise du début
+La prise d'origine (`raw.mkv`) et les clips n'étant pas versionnés, tout le début est retravaillé **sur la vidéo déjà rendue** ;
+seule la nouvelle fin est une prise neuve. Fichiers dans `refonte/` :
+
+| Fichier | Rôle |
+| --- | --- |
+| `script_refonte.json` | 7 répliques remplacées (instants dans la vidéo de départ, ancre début/fin, motif) et 12 nouvelles |
+| `minuter.py` | place les répliques de la nouvelle partie à la suite (pauses 0,4-1 s, 6,3 s laissées à l'exécution réelle) et relève chaque mot (Whisper medium) → `minutage.json` |
+| `scenes.js`, `config.json` | prise de la nouvelle partie : chaque geste du schéma ou de Metabase est calé sur un **mot** de la voix (`T('N4', 'requete')`) |
+| `construire_montage.py` | zooms : schéma plein cadre ; Studio en fenêtre sur le fond de la série, un seul zoom ×1,7 avec panoramiques (SQL → exécution → cible → table) ; pas de fondu de fin (fin commune ajoutée ensuite) |
+| `monter.py` | `voix` : piste de la nouvelle partie ; `final` : coupes des blancs, nouvelles répliques posées, raccord avec la nouvelle partie |
+
+`preparer_donnees.py --entrepot [--reset]` : PostgreSQL frère (`entrepot`, port 5433) avec Orders et Products copiées de la base
+d'exemple, base « Entrepôt de données », transformations activées, transformation « Ventes mensuelles » recréée « jamais
+exécutée » avant chaque prise, table `ventes_mensuelles` supprimée, propriétaire « Admin Démo ».
+
+`anim/anim.html` : nouveaux éléments (cadre arrondi, petite table, horloge), commandes `masquer:` / `afficher:` /
+`estomper:`, `page:2` (fondu croisé vers le tableau comparatif), `flux:<flèche>:inverse:rose|jaune`, centrage des textes par
+`translate` (la surbrillance `scale` ne les décale plus). Les scènes d'origine (`scenes_anim.js`) ne sont pas touchées.
+
+### Temps (horloge murale, 2/12/2026, départ 16:51 UTC)
+
+| Phase | Qui (modèle, effort) | Durée |
+| --- | --- | --- |
+| Lecture des consignes, projet, RETOUCHES, `installer.sh`, Metabase 0.65.8 neuf | principal (Opus 5.5, effort de la session) | 10 min |
+| Analyse de la vidéo de départ : Whisper medium mot à mot, différences d'images, 62 blancs, intonation par réplique (Praat : F0, pente finale, débit, pauses internes) | principal | 15 min |
+| Sondage du Studio de données (transformation créée, exécutée, cible, table), entrepôt PostgreSQL | principal | 10 min |
+| Texte (19 répliques), schéma (aperçus statiques), `scenes.js`, 2 TERMINÉ `--debug --explore`, glossaire 0 bloquant | principal | 30 min |
+| Voix : test sur N3, puis 18 répliques, une génération chacune | principal | 3 min |
+| 3 prises de la nouvelle partie (corrections : bulle d'URL, base de l'appli réaffichée par `page:1`, fondu de fin par défaut de `composer.py`) + rendus | principal | 30 min |
+| Montage (`monter.py`, 3 versions : seuil global → blocs → accélération des tracés), fin commune | principal | 25 min |
+| QA : 69 coupes et 8 zones accélérées mesurées, voix, nouvelle partie | sous-agent QA (Opus 5.5, `high`), 13 min | 13 min |
+| Corrections QA : prise au ralenti ×6 (2 prises de 8 min), raccords du Studio resserrés, chargement de la table masqué, R4 ancrée au début, crêtes des voix limitées à −4,5 dBFS, tableau « calculée à l'avance », table reliée à la base, nouveau montage | principal | ≈ 50 min |
+
+Pas de sous-agent Analyse, Traducteur ni Voix : pas de vidéo anglaise à traduire (la source est la vidéo FR déjà livrée),
+19 répliques seulement ; le principal a gardé la main sur les crédits ElevenLabs (une seule génération par réplique).
+ElevenLabs : 19 répliques, ≈ 2 000 caractères, aucune régénération (compteur partagé avec les sessions parallèles : 108 044 → 114 267).
+
+### Ce qui a marché
+- **Mesurer l'intonation au lieu de l'écouter** (Praat via `praat-parselmouth`) : F0 médiane par réplique, pente des 0,4 s
+  finales, débit (car./s), pauses internes, mots à faible probabilité Whisper. Les 5 répliques signalées étaient aussi
+  bancales à l'écrit (phrase cassée, « Mais » orphelin, question tarabiscotée, phrase de 230 caractères).
+- **Couper les blancs sur la vidéo rendue** : ne retirer que des images *identiques* à leurs voisines, au milieu des plus
+  longues séries, et vérifier le raccord (image avant / image après) ; le son de ces passages est un silence numérique.
+- **Minuter la nouvelle partie sur les mots** de la voix générée (Whisper) : tous les tracés tombent sur leur mot dès la 1ʳᵉ prise.
+- **Studio de données en édition libre 0.65.8** : transformations SQL, exécution réelle (≈ 5 s), cible cliquable, onglet
+  « Paramètres » avec « Transformation incrémentale » ; masquer les entrées « diamant » suffit à ne montrer que ce qui marche.
+
+### Problèmes nouveaux (pour PIÈGES)
+1. **Écart moyen global trompeur** pour juger qu'une image est fixe : un texte en cours d'écriture ou un point lumineux
+   qui se déplace ne change que 0,03-0,1 niveau en moyenne sur l'image. La 1ʳᵉ version coupait au milieu du tracé de
+   « Requête ». Juger par **blocs** (10×10 sur une image 320×180, max des moyennes < 1 niveau).
+2. Captures x11grab sous charge : le contenu ne change qu'une image sur 3-4 (doublons) ; une série « fixe » de 2-3 images au
+   milieu d'une animation n'est pas une pause → séries d'au moins 3 images et raccord vérifié.
+3. `composer.py` applique par défaut un **fondu de fin** (`fondu_fin` = durée − 2,9 s) : à neutraliser quand la fin commune
+   est ajoutée ensuite (`[durée + 5, durée + 6]`).
+4. CSP de Metabase : `page.addStyleTag` refusé (style en ligne) → masquer par `element.style` dans `page.evaluate`, reposé
+   toutes les 150 ms.
+5. Deux `ajouter_fin.py` lancés sur le même fichier de sortie (un appel passé en arrière-plan à l'expiration de l'outil) :
+   MP4 corrompu. Supprimer la sortie et relancer une seule fois.
+6. **Schéma peint à ≈ 5 i/s** dans la prise (QA) : x11grab capture bien 30 i/s, mais Chromium (rendu logiciel, lueurs SVG
+   `feGaussianBlur` sur 2400×1334) ne repeint qu'une image sur six ; les tracés avançaient par saccades. Correctif :
+   **prise au ralenti ×6** des passages du schéma (`refonte/scenes.js`, `vitesse()`) : transitions CSS ralenties par CDP
+   (`Animation.setPlaybackRate`), minuteurs JS par `window.LENT`, attentes du scénario ×6 ; les ancres gardent les instants de
+   la vidéo et `composer.py` recale (une nouvelle peinture à chaque image du rendu). Le passage Metabase reste en temps réel.
+7. Sous `Animation.setPlaybackRate`, l'horodatage des `requestAnimationFrame` est **lui aussi ralenti** (pas
+   `performance.now()`) : une animation en rAF qui mélange les deux horloges, ou qu'on ralentit en plus, part à ×36. Prendre
+   l'instant de départ dans le 1er rappel rAF et ne rien multiplier.
+8. Whisper (medium) saute parfois une réplique courte après une question (« Réponse : synchronisation et analyse ») sur un
+   long fichier : vérifier par l'énergie et une transcription locale avant de conclure qu'elle manque.
+
+### Dosage des coupes
+1ʳᵉ version : 95 s retirées sur 432 (pause 0,5 s, tracés accélérés ×2 dès 1,2 s de silence) ; la session chef l'a jugée
+trop serrée pour des « cuts subtils ». Version livrée : pause 0,6 s, **0,5 s d'image fixe protégée après chaque mouvement**
+(temps de lecture), accélération ×1,5 seulement au-delà de 3 s de silence : 74 s retirées, 6:45. Règle à retenir : couper
+les silences sur image *déjà lue*, jamais le temps de lecture d'un élément qui vient d'apparaître.
+
+### Outils
+Aucune modification de `outils/`. Évolution générique possible : sortir de `refonte/monter.py` un outil
+`outils/montage/resserrer.py` (coupes de blancs sur image fixe + remplacement de répliques) pour les autres vidéos trop lentes.
+
+### Reste imparfait
+Voir les « Écarts connus » de la fiche de livraison.
+
+## 80. Création « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé 03)
+
+Notes de la session (copiées de `projets/sql-ordre-cte-decoupage/RETEX_session.md`).
+
+Session parallèle (une des 4) de la mise à jour de la playlist Avancé de `videos_fr_entreprise/`. Livrée :
+`videos_fr_entreprise/_livraisons/avance-sql-ordre-cte-decoupage.mp4` (6:30) + fiche `.md`. Metabase **0.65.8** (miroir
+`mirror.gcr.io`, latest du jour), FR, mode clair. Branche `claude/creation-avance-sql`.
+
+### Contenu
+42 répliques, ≈ 6 min 26 de voix + fin commune. Alternance de motion design (une page `anim/anim.html` filmée dans la même
+prise, plein cadre au montage par un zoom ×1,2) et de prises réelles :
+1. titre animé (3 pastilles : ordre des clauses, CTE, découper) ;
+2. éditeur graphique (question préparée : Orders, Product → Rating ≥ 4, Somme de Total par Product → Category, tri) →
+   « Afficher le SQL » : chaque bloc pointé sur sa clause dans le panneau ; « Convertir cette question en SQL » survolé ;
+3. animation : ordre d'écriture (rôle, obligatoire / facultative), puis les mêmes blocs qui **se réordonnent** en ordre
+   d'exécution avec les **compteurs réels** de la requête (18 760 → 10 525 commandes → 4 → 3 catégories), puis l'alias né
+   dans SELECT (flèche barrée vers WHERE, validée vers ORDER BY) et WHERE (lignes) / HAVING (groupes) ;
+4. éditeur SQL pas à pas, exécution à chaque étape : `SELECT * … LIMIT 10` → JOIN → WHERE → GROUP BY → alias dans WHERE
+   (**vraie erreur** `column "chiffre_affaires" does not exist`) → HAVING → ORDER BY ;
+5. animation : question métier, sous-requêtes imbriquées (cadres de l'intérieur vers l'extérieur, calcul ×2), gabarit
+   `WITH nom AS (…)`, requête en 3 CTE (étapes, lectures, réutilisation, temporaires), méthode en 4 temps ;
+6. éditeur SQL : découpage réel (commentaire `--`, étape depenses testée par `SELECT * FROM depenses` = 1 746, étape moyenne
+   testée = 865,19, requête finale = 752 clients), astuce de débogage, bouton de mise en forme ;
+7. bonus : question enregistrée « Dépenses par client » réutilisée par `WITH depenses AS ({{#id}})` (865,19) ;
+8. résumé animé, fin commune `ajouter_fin.py`.
+
+### Ce qui est nouveau (méthode)
+- **La voix fait le tempo, gestes calés sur des mots.** Pas d'original : le texte est écrit (rédacteur voyant) après le
+  test à vide, les clips générés, puis `outils_projet/temps.py` enchaîne les répliques (écart 0,4 s, 0,8 s au changement de
+  scène, respirations choisies, durée mini quand les actions sont plus longues que la parole) et horodate chaque **mot**
+  (Whisper medium sur chaque clip rogné comme le fait `assembler_voix.py`). `scenes.js` n'a aucun instant en dur : `W(id,
+  'motif', k, décalage)` donne l'instant du mot ; avant la voix, estimation par position dans le texte. Après la voix, un
+  `--debug` liste les `MOT INTROUVABLE` (Whisper écrit « 4 » au lieu de « quatre », « des penses », « Request », « tirées ») ;
+  corriger les motifs, pas la voix. Les zooms (`outils_projet/montage.py`) et les sous-titres sont calculés de la même façon.
+  Gain : ajouter 3 répliques après coup (durée trop courte : 5:54) n'a demandé que la renumérotation et un recalcul.
+- **Copie PostgreSQL de la base d'exemple** (`preparer_donnees.py`, repris du projet 043) **indispensable pour une vidéo
+  sur le SQL** : SQLite (base d'exemple 0.65) accepte un alias du SELECT dans WHERE (pas d'erreur à montrer) et le bouton
+  « Auto-format » n'y fait rien ; sur PostgreSQL, l'erreur standard s'affiche et la mise en forme fonctionne.
+- **Animation de réordonnancement** : chaque clause est un bloc positionné en absolu ; l'ordre d'exécution ne change que
+  `top` (transition CSS 0,9 s). Même scène pour l'écriture, l'exécution et les conséquences : le spectateur suit les blocs.
+- **Prononciation testée sur une réplique dédiée** (213 caractères) : SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY,
+  LIMIT, WITH, CTE, « Common Table Expression » sont lus correctement **tels quels** par Clémence (Whisper fr et en les
+  reconnaissent) ; l'orthographe phonétique (« ouère »…) est inutile en `eleven_v4`. `texte_oral` gardé pour les nombres
+  longs, « SELECT étoile », « Contrôle Entrée », « chiffre-affaires ».
+- **Whisper `large-v3` est disponible** dans le conteneur : à utiliser pour lever un doute (« Request SQL » de medium = « Requêtes SQL »).
+
+### Pièges rencontrés (à reporter dans PIÈGES par le chef d'orchestre)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Ligne insérée au mauvais endroit, « orders.total » devenu « orders.subtotal » | la liste d'autocomplétion de CodeMirror, ouverte ~200 ms après la frappe, couvre la ligne visée : le clic « fin de ligne » choisit une suggestion | `fermerListe()` (attente 250 ms + Échap tant qu'une `listbox` est visible) avant chaque clic, Entrée et exécution |
+| Chaque exécution attend 30 s en `--debug` | `locator.textContent()` attend l'élément (« Nombre de lignes » absent avant la 1ʳᵉ exécution ou pendant le chargement) | lecture par `page.evaluate` sur `[aria-label="Nombre de lignes"]` |
+| `glossaire.py verifier` : `KeyError: 't'` | répliques ajoutées sans champ `t` | toujours écrire `t` ; **et** ne pas enchaîner la génération après une commande `… | tail` (le code de retour du tube masque l'échec : 3 clips générés avant le contrôle, 0 bloquant ensuite) |
+| `faster_whisper` : `open() got an unexpected keyword argument 'metadata_errors'` | version d'`av` installée | passer un tableau numpy 16 kHz (comme `transcrire.py`), jamais un chemin |
+| Flash d'une image (fenêtre non zoomée / image fantôme) à chaque coupe animation ↔ Metabase (QA) | bascule du zoom une image avant la coupe | ancres de coupe sur la grille 30 i/s (`grille(t)`, comme 042) et bascule du zoom entre les deux images (`k/30 − 0,015`) |
+| Compteurs « 1 746 lignes » / « 752 lignes » hors cadre (QA) | zoom ×1,6 sur le code ; compteur aligné à droite (x ≈ 1 350 CSS) une fois le panneau de référence fermé | panoramique `{"pan": …}` vers le coin bas droit (point fixe (1200, 682), limites sans bande à ×1,6) au mot, puis retour au code ; vérifié par `composer.py --debut/--fin` avant le rendu complet |
+| Survol du fil d'Ariane au lieu du bloc « Orders » | `getByText('Orders').first()` = fil d'Ariane | `.last()` |
+| Panneau de référence des données visible 5 images | il s'ouvre puis se ferme entre deux ancres éloignées | ancre juste après le clic « Requête SQL » et juste après la fermeture (0,04 s) |
+| ORDER BY sans effet visible | PostgreSQL rend déjà Gadget, Widget, Gizmo dans cet ordre | laissé (écart connu) ; choisir un tri qui change l'ordre si la démonstration du tri compte |
+| `i18n/actuel` modifié par `extraire_i18n.sh` | lien partagé vers le glossaire de la version filmée | commité (0.65.8) : à arbitrer à la fusion avec les sessions sœurs |
+
+### Temps par phase (horloge murale, 02/12/2026, départ ≈ 16:47 UTC)
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Lecture des consignes, installation, Metabase 0.65.8, configuration FR | principal (Opus 5.5, effort de la session) | ≈ 15 min |
+| Requêtes testées (SQLite puis PostgreSQL), copie PostgreSQL, 2 sondes de l'interface | principal | ≈ 15 min |
+| Storyboard, `anim.html` (3 aperçus), `scenes.js`, 2 `--debug` (TERMINÉ au 2ᵉ), `--explore`, contexte | principal | ≈ 40 min |
+| Rédaction voyante : 39 répliques, sous-titres, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`) | 4 min |
+| Test de prononciation, voix (39 + 3 clips), `temps.py`, prise 1, rendu v1 (≈ 11 min) | principal | ≈ 45 min |
+| Contrôle qualité : 0 bloquant, 6 à corriger, 9 mineurs | **QA** (Opus 5.5, `high`) | 14 min |
+| Corrections (coupes, panoramiques, frappes, survols), prise 2, rendu v2, livraison | principal | ≈ 40 min |
+
+Sous-agents lancés avec les paramètres `model` et `effort` de l'outil Agent (`general-purpose`). Pas de sous-agent Analyse
+(pas d'original) ni Voix : la génération (`generer_voix_api.py`, clé injectée par le proxy) a été lancée par le principal,
+une réplique de test puis le reste ; aucune régénération. Tokens : rédacteur 165 k, QA 313 k.
+ElevenLabs : test de prononciation 213 car. + 39 répliques + 3 ajoutées ≈ **5 300 caractères**.
+
+### Reste imparfait
+Bandes de fond 0,25-0,3 s pendant les entrées/sorties de zoom ×1,6 ; infobulles « Masquer le SQL » et « Auto-format »
+(chaîne officielle non traduite) ; listes d'autocomplétion brèves pendant la frappe ; ORDER BY sans changement d'ordre visible ;
+blancs de voix de 2,5 à 4 s pendant certaines frappes ; pastilles des cadres qui chevauchent légèrement le code dans les
+animations « sous-requêtes » et « CTE » ; noms de tables et colonnes en anglais et en minuscules (copie PostgreSQL).
+
+### Outils communs
+Aucun outil de `outils/` modifié. `i18n/metabase-v0.65.8/` ajouté par `extraire_i18n.sh` (glossaire de la version filmée).
+
+## 81. Refonte Metabot : Débutant 25 (assistant) et Avancé 10 (Metabot et SQL)
+
+Notes de la session (copiées de `projets/metabot-debutant/RETEX_session.md`).
+
+Deux créations originales, tournées en mode clair avec Metabot réellement connecté (Anthropic, `claude-haiku-5-5`),
+Metabase **0.65.8** (image `mirror.gcr.io/metabase/metabase:latest` du jour) :
+- `projets/metabot-debutant/` → `videos_fr_entreprise/_livraisons/debutant-metabot-assistant.mp4` ;
+- `projets/metabot-sql-avance/` → `videos_fr_entreprise/_livraisons/avance-metabot-sql.mp4`.
+Les projets d'origine (`metabot-meet-your-new-ai-data-assistant`, `new-in-metabase-59-ai-sql-generation-in-oss`) ne sont pas modifiés.
+`projets/metabot-sql-avance/RETEX_session.md` renvoie ici.
+
+### Ce que Metabot sait réellement faire en 0.65.8 (exploré avant d'écrire, avec l'IA)
+- **Questions « comment faire » sur Metabase** : refusées (« je n'ai pas de documentation Metabase sous la main »), comme en
+  0.65.6.3 (PIÈGES v65). La scène « découvrir Metabase » est donc construite sur ce qu'il fait vraiment : il présente les
+  données (« quelles données puis-je explorer ici, et par où commencer ? ») et, à « comment je fais pour voir… ? », il
+  **le fait** ; on ouvre ensuite l'« Éditeur » pour apprendre comment. La voix ne promet pas de documentation intégrée.
+- **Éditeur graphique** : Metabot repart de la question ouverte (contexte de la page) et produit une nouvelle question
+  ad hoc (visualisation) ; l'« Éditeur » montre alors ses étapes (jointure implicite, filtre, regroupement, colonne
+  personnalisée). Il n'édite pas le carnet « en place », il le remplace : la vidéo le montre honnêtement (« dans l'éditeur,
+  je retrouve… »).
+- **Colonne personnalisée** : formule `case(datetimeAdd([Client → Date d'inscription], 1, "year") < [Date de commande], "Fidèle", "Nouveau")`
+  ou variante `datetimeDiff(… "day") > 365` selon la prise : lisible en zoom en cliquant sur la colonne dans l'éditeur.
+- **Barres empilées** : Metabot répond qu'il ne peut pas régler l'empilement (« activez l'option dans les paramètres ») →
+  remplacé par « une courbe par type de client », qu'il fait bien.
+- **SQL** : génération inline (Ctrl + Shift + I, mention `@`), modification inline (curseur dans la requête), explication
+  dans le chat, transformation en variable (proposée dans l'éditeur avec ✓ / ✗), « Laissez Metabot le corriger » : tout
+  fonctionne, réponses en 3-15 s.
+- Données : la collection « Exemples » (questions et métriques anglaises) est mise à la corbeille, sinon Metabot réutilise la
+  métrique « Revenue » (filtrée sur le trimestre en cours, courbe étrange).
+
+### Pièges rencontrés (et solution)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Clé Anthropic absente de l'environnement (seuls ElevenLabs et Apify en secrets réseau) | la clé avait été donnée à une session précédente | à la demande de l'utilisateur, retrouvée dans la consigne de la session 066 (`list_events` / `get_event`, recherche de l'événement par un sous-agent qui ne lisait pas le contenu), passée une fois à `PUT /api/setting/llm-anthropic-api-key` par une variable de shell ; jamais écrite dans un fichier ; `git grep -nE "sk-an[t]-"` vide à chaque commit |
+| Filtre « l'année dernière » → tous les clients « Nouveau » à la question suivante | 2025 = début des données d'exemple décalées | filtre « plus de 100 $ » à la place |
+| Le bouton de la barre de l'éditeur SQL « En savoir plus sur vos données » introuvable par rôle | c'est un `<a>` sans `href` (pas de rôle `link`), et l'en-tête du panneau porte le même `aria-label` | `a[aria-label="…"]` dont `boundingBox().x < 1200` |
+| « @Comm » tapé trop tôt part dans l'éditeur SQL (« COMMIT » proposé) | la boîte d'invite prend le focus après son apparition | attendre la boîte + 0,5 s avant de taper ; l'option de mention est un `menuitem` « table icon Commandes Sample Database » |
+| Texte de la modification inline tapé dans le code | après Ctrl + Shift + I en fin de requête, le focus reste dans CodeMirror | cliquer le `.ProseMirror` de la boîte avant de taper |
+| Variable SQL inutilisable selon la prise (`'{{annee}}-01-01 00:00:00'` entre guillemets → « plus de paramètres que nous ne pouvons en gérer ») | choix de l'IA | consigne plus précise (« comparée à l'année de CREATED_AT ») + `resultatsOK()` qui fait échouer la prise si l'exécution affiche une erreur |
+| Liste d'autocomplétion de CodeMirror visible pendant l'erreur | ouverte par le collage de la requête fautive | Échap juste après `insertText` |
+| « Give feedback » non traduit sous les réponses du chat | chaîne non traduite 0.65.8 | ajouté à la table de nœuds texte (« Donner un avis », traduction officielle voisine) |
+| `nouvel_utilisateur.py` : HTTP 500 juste après `--instantane` | Metabase encore en train de redémarrer | relancer quelques secondes plus tard (aucune violation de clé constatée) |
+| QA v1 : 15 blancs > 2 s (questions tapées puis 3-7 s d'attente) | créneaux de la voix écrits avant la voix | **recalage global** : voix générée, puis trous entre répliques ramenés à 1 s ; même fonction affine par morceaux appliquée au script, aux instants de `scenes.js` (décimaux ≥ 25), aux zooms et au `TEMPS` des cartes ; voix réassemblée sans nouvelle génération ; 200 s → 163 s |
+| QA v2 : curseur figé à mi-chemin d'une pastille pendant 4 s | l'ancre d'arrivée d'un survol est posée à la fin du mouvement, mais la capture x11grab a 0,1-0,3 s de retard ; l'image tenue jusqu'à l'action suivante (lointaine) est celle d'avant l'arrivée | `hoverAt` local : `sleep(300)` puis `anchor(t + 0.03)` (à généraliser dans `moteur.js`, non fait ici pour ne pas changer le tempo des autres projets) |
+| QA v2 : réponses de l'IA « instantanées » (0,15 s) | ancre d'envoi trop proche de l'ancre de réponse après le recalage | ≈ 1 s entre l'envoi et la réponse : les « ••• » se voient |
+| « Sample Database » | `PUT /api/database/1 {name}` → 400 (base d'exemple non modifiable) | écart connu |
+| QA SQL : la voix dit « dans une nouvelle requête » alors qu'on remplace le texte | texte écrit avant le scénario final | réplique 20 réécrite (« Je remplace la requête ») et régénérée **une fois** ; type de variable réglé sur « Nombre » comme le dit la réponse de Metabot |
+| QA v1 : curseur sur le fil d'Ariane au lieu des blocs de l'éditeur | `getByText('Commandes')` trouve d'abord le titre | boutons des étapes par nom accessible : `table icon Commandes`, `Nombre close icon`, `… close icon` |
+
+### Outils
+Aucun outil de `outils/` modifié. Le recalage du tempo est un petit script ad hoc (dans la session) ; à généraliser
+éventuellement en `outils/montage/recaler_tempo.py` (entrée : script, clips, trou cible ; sortie : script, scènes, zooms, cartes).
+
+### Modèles, effort, coûts
+| Rôle | Modèle | Effort |
+|---|---|---|
+| Chef d'orchestre (exploration, scénarios, prises, montage) | Opus 5.5 | session |
+| Recherche de l'événement contenant la clé (pagination seule) | Haiku 5.5 | low |
+| Cartes (motion design des deux vidéos) | Opus 5.5 | high |
+| Voix ×2 | Haiku 5.5 | low |
+| QA ×3 (Débutant v1, Débutant v2, SQL v2) | Opus 5.5 | high |
+
+ElevenLabs : 48 générations (23 + 24 + 1 réplique réécrite), ≈ 4 950 caractères, aucune relance pour « réessayer ».
+Anthropic (Metabot, Haiku 5.5) : ≈ 12 essais d'exploration, 5 passages `--debug` Débutant et 5 SQL avec IA, 6 prises (3 + 3) ; livrées : prise 3 de chaque vidéo.
+
+## 82. Fusion des transformations en une vidéo, mode clair (Avancé 11)
+
+Notes de la session (copiées de `projets/transformations-avance/RETEX_session.md`).
+
+Session parallèle (une des 4 lancées par le chef d'orchestre), branche `claude/refonte-transformations`, 2/12/2026.
+Livrée : `videos_fr_entreprise/_livraisons/avance-transformations.mp4` + fiche `.md`. Metabase **v0.65.8** (édition libre,
+`mirror.gcr.io/metabase/metabase:latest`), thème clair, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy).
+
+### Ce qui a été fait
+- Une seule démonstration continue au lieu de deux traductions juxtaposées : définition (carte animée), création SQL,
+  exécution, table produite utilisée dans une question, dépendance et exécution « en amont » (réexécution de la 15),
+  tag + « Job quotidien », index (15), incrémental avec fenêtre de lookback et clé de fusion (15), résumé.
+- Retiré sans le dire : Python, graphe de dépendances, pages « Passer à Pro », Metabot, les outils marqués d'une gemme
+  dans la barre du Studio (masqués), « Data actions », « Monitor », « Embedding hub » ; la fin de la 14 (outils du Studio,
+  écran de fin) n'est pas reprise ; l'interrupteur « Transformations » des réglages du Studio (fin de la 15) non plus.
+- Données : `orders` + `products` de la base d'exemple recopiées dans un Postgres frère (cohérent avec le reste de la
+  série, qui utilise la base d'exemple), au lieu des tables SaaS (14) et des pizzas (15).
+
+### Nouveautés v0.65.8 et pièges rencontrés
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Incrémental en SQL grisé (« … nécessitent une variable de table ») | inchangé depuis 0.65.6 | montré **réellement** : `{{orders}}` dans le SQL, panneau Variables (`img "variable icon"`) → Type « Table » → la liste des tables s'ouvre seule → Orders ; plus de pose par l'API pendant une coupe (055) |
+| `{{orders}} AS o` → « syntax error at or near AS » | l'option « Utiliser le nom de variable comme alias » est cochée par défaut | écrire `{{orders}}` sans alias et préfixer les colonnes par `orders.` |
+| Table produite « commandes_nettoy%C3%commandes_nettoyeesA9es » | « Nom de la table » est pré-rempli depuis le nom, **encodé URL** (« commandes_nettoy%C3%A9es ») ; un clic + frappe s'insère au milieu | `Control+A` avant de taper ; valeur encodée masquée (`color: transparent` tant qu'elle contient « % ») jusqu'à la saisie |
+| Dépendance non détectée (« Tout exécuter » ne liste que la transformation aval) | conséquence du nom de table faux ci-dessus | avec le bon nom, Metabase relie seul `commandes_nettoyees` à sa transformation, sans resynchronisation |
+| Étiquettes, puis jobs intégrés supprimés par `--reset` | un `PUT` sur une étiquette ou un job intégré efface `built_in_type` | les gérer **par nom** et par identifiant mémorisé (`ids.json`), recréés s'ils manquent |
+| Page du job : planification « personnalisé » (cron brut) au lieu de « tous les jours à 12:00 » | `ui_display_type: "cron/raw"` après un `PUT`/`POST` | envoyer `ui_display_type: "cron/builder"` avec la planification |
+| « Ne sera pas réexécuté car il n'a pas de planification » sur la transformation amont dans la page du job | l'amont n'a pas le tag | tag posé par l'API pendant une coupe, **et dit par la voix** (« « Commandes nettoyées » le porte aussi ») |
+| Tables d'une prise précédente proposées à l'accueil et dans le sélecteur de table | `DROP` seulement des noms attendus ; une table produite reste active tant qu'elle existe dans Postgres | `--reset` : `DROP` de **toutes** les tables sauf les sources, puis attendre que `sync_schema` les retire |
+| « Ventes par jour » : « Dernière exécution réussie il y a 6 minutes » au début | historique d'exécution conservé | `--reset` supprime et recrée la transformation existante |
+| Option « quotidien » de la liste des tags : `boundingBox` en échec | l'option se redessine au survol (icônes modifier/supprimer) | clic par coordonnées mesurées avant le survol |
+| Notifications « Paramètres de transformation incrémentale mis à jour » empilées sur « Clé de fusion » | une par réglage | `[aria-label="undo-list"]` masquée pendant la scène incrémentale |
+| Page « Guide » du Studio à l'arrivée : phrase restée en anglais, « vos agents » (QA) | page d'accueil du Studio | contenu masqué tant que l'URL est `/data-studio/guide` (marqué par un `data-` puis rétabli ailleurs : React réutilise le conteneur) ; attendre ce contenu en `state: 'attached'` (sinon 30 s d'attente sur un élément invisible) |
+| Notification « Planification de l'exécution mise à jour » sur le tableau de l'ordre d'exécution (QA) | notifications en bas à gauche | toutes les notifications (`[aria-label="undo-list"]`) masquées ; tableau amené en haut (`scrollIntoView start`) |
+| Liste « Sélectionnez une base de données » ouverte seule dans l'éditeur SQL (une prise sur trois) | pas de base présélectionnée pour certains comptes neufs | choisir « Entrepôt de données » pendant le chargement comprimé |
+| « exécutaire maintenant » (Whisper `medium` et `small`) | prononciation de « On lance Exécuter maintenant » | réplique réécrite « On clique sur « Exécuter maintenant »… », une seule régénération |
+| 15 s de retard sur un survol après le clic sur « Exécuter » | texte visé (« n'a jamais été exécutée ») introuvable : `box()` attend 15 s puis le `.catch` masque l'erreur | viser un élément sûr (le bouton, décalé) ; ne pas mettre de `.catch` sur un survol à texte incertain |
+| Clic « Créer un index » invisible, menu « en amont » coupé (QA) | dézoom / déplacement du zoom pendant le clic | trajet plus long, déplacement et dézoom placés après le clic ; plus de survol de « en aval » |
+| Infobulles « Exécuter » (onglet), « Exécuter la requête », barre du graphique (QA) | curseur laissé sur l'élément | s'écarter juste après le clic (position mesurée **avant** le clic) |
+| Page blanche avec indicateur de chargement à l'arrivée dans le Studio (QA visuelle) | chargement filmé entre l'arrivée du curseur et l'ancre suivante | ancre juste après le clic, puis juste après l'affichage complet (+0,06 s) pour chaque navigation |
+| Infobulle d'une barre après « Terminé » | le volet se ferme, le graphique s'élargit sous le curseur | s'écarter vers une zone vide dans les 0,3 s |
+
+### Méthode
+- **Sondes** dans un projet jetable (`travail/transformations-avance/sondes/p1`, même `config.json`) : 8 passages
+  `--debug --explore` ont donné tous les chemins de la v0.65.8 avant d'écrire le scénario.
+- **Blancs** : les clips étaient nettement plus courts que les créneaux du storyboard (jusqu'à 2,5 s de silence). Toute la
+  chronologie a été **resserrée sur la voix** sans nouvelle génération : instants des répliques = fin de la précédente
+  + 0,45 s, puis scénario, sous-titres, cartes et zooms recalés par une correspondance linéaire par morceaux ; ensuite chaque
+  clic clé posé sur son mot (Whisper `medium`) par une seconde correspondance monotone (points de contrôle). Scripts
+  ponctuels (non versionnés), à généraliser éventuellement dans `outils/` (« recaler un projet sur ses clips »).
+- Durée passée de 215 s (storyboard) à 181 s, plus la fin commune (`ajouter_fin.py --marge 0.4`).
+- Prises : 7 au total (1 avant la voix, 1 recalée sur la voix, 1 après la QA visuelle, 4 après la QA : deux prises perdues pour des attentes de 15 et 30 s).
+
+### Fichiers partagés touchés
+- `i18n/actuel` → `i18n/metabase-v0.65.8` et `i18n/metabase-v0.65.8/fr.json` (glossaire officiel de la version filmée,
+  `extraire_i18n.sh fr`). Aucun outil de `outils/` modifié.
+
+### Modèles et effort
+- Chef d'orchestre : Opus 5.5 (effort de la session).
+- Rédacteur voyant : Opus 5.5, `high` (31 répliques, 52 sous-titres, 0 bloquant, ≈ 4 min).
+- Voix : faite directement par le chef d'orchestre avec `generer_voix_api.py` (API REST, pas de JSON volumineux à tenir
+  hors contexte) : test sur la réplique 1, puis 30 autres, aucune régénération.
+- QA : Opus 5.5, `high`.
+
+### ElevenLabs
+31 répliques en une prise chacune (≈ 2 300 caractères), plus **une** régénération de la réplique 25 réécrite après la QA (prononciation), ≈ 80 caractères.

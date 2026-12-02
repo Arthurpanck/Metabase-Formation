@@ -3,20 +3,20 @@
 Copie de `videos_fr/`, retouchée pour un public qui veut **apprendre Metabase**, sans les éléments propres à une
 chaîne YouTube ou à un lancement de version. **Les originaux de `videos_fr/` ne sont pas modifiés.**
 
-Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein (Bibliothèque, Studio de données,
-transformations en Python, mentions « avec Metabase Pro »).
+Playlist Avancé (décembre 2026) : seules les fonctions disponibles dans notre Metabase sont montrées, sans mention
+d'édition (Community, Pro, Enterprise, Cloud).
 
 ## Playlists
 
-Les 67 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 63 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 68:38 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 26 | 78:37 |
-| [3-avance/](3-avance/) | Avancé | 16 | 52:23 |
+| [1-debutant/](1-debutant/) | Débutant | 26 | 70:55 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 26 | 77:35 |
+| [3-avance/](3-avance/) | Avancé | 11 | 43:17 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.
@@ -42,6 +42,23 @@ Retouche légère des vidéos déjà rendues, avec `outils/montage/retoucher.py`
 - **masquer / incruster** : texte « Abonnez-vous » effacé des écrans de fin, cartes de titre et de section
   régénérées avec le même code et les mêmes polices, sans version ; les 9 écrans de fin au gabarit YouTube (rond et
   cadres vides) remplacés par une carte « Merci d'avoir regardé ! » avec le logo.
+
+## Refonte de décembre 2026
+
+À la demande de l'utilisateur, 4 sessions parallèles (une par chantier), intégrées ensuite ici (RETEX §78-82) :
+
+| Vidéo | Ce qui a changé |
+| --- | --- |
+| Avancé 01 « Comment Metabase interroge votre base » | blancs resserrés (74 s retirées, 7:12 → 6:45), répliques à l'intonation étrange refaites, **nouvelle partie modèles vs transformations** sur le schéma, avec démonstration filmée |
+| Avancé 03 « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » | **création** (6:30) : ordre d'écriture et d'exécution, requête pas à pas, CTE face aux sous-requêtes, méthode de découpage |
+| Débutant 25 « Metabot dans Metabase : l'assistant IA qui prend le relais » | **création** (2:45), tournage avec Metabot réel : découvrir Metabase, regroupement et filtre dans l'éditeur graphique, colonne personnalisée, graphique |
+| Avancé 10 « Metabot et SQL dans Metabase » | fusion des anciennes 09 (partie SQL) et 10, **sans la partie admin** ni mention d'édition, refilmée en mode clair (3:01) |
+| Avancé 11 « Transformations Metabase » | fusion des anciennes 14 (jusqu'à 2:15) et 15, **refilmée en mode clair** (3:02), sans Python ni fonctions payantes |
+| Retirées | Connecter une base de données, Groupes et autorisations, Studio de données, Bibliothèque |
+| Toutes | animation de fin commune (logo en points) à la place des longs silences de fin |
+
+Écarts connus de ces vidéos : fiche `LIVRAISON.md` de chaque projet (`projets/how-metabase-works-with-your-database/refonte/`,
+`projets/sql-ordre-cte-decoupage/`, `projets/metabot-debutant/`, `projets/metabot-sql-avance/`, `projets/transformations-avance/`).
 
 ## Fin commune (animation du logo)
 
