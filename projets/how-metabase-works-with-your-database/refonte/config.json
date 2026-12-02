@@ -1,0 +1,83 @@
+{
+  "titre": "Refonte 2026-12 : modèles vs transformations (fin de la vidéo Avancé 01)",
+  "base": "http://localhost:3000",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1518,
+    "h": 844
+  },
+  "dpr": 1.581,
+  "chrome_ui_px": 87,
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  },
+  "start": "/",
+  "color_scheme": "light",
+  "montage": {
+    "duree": 96.03,
+    "fenetre_largeur": 1518,
+    "fenetre_haut": 118,
+    "zoom_point_fixe": true,
+    "ecart_ancres_min": 0.02,
+    "cartes": [],
+    "fond": "#ECF5FA",
+    "zooms": [
+      [
+        -0.02,
+        -0.02,
+        36.0767,
+        36.0767,
+        759,
+        422,
+        1.2796
+      ],
+      [
+        39.35,
+        40.05,
+        56.5433,
+        56.5433,
+        900,
+        252,
+        1.7,
+        {
+          "pan": [
+            [
+              43.67,
+              44.27,
+              1080,
+              260
+            ],
+            [
+              51.27,
+              51.87,
+              820,
+              450
+            ],
+            [
+              54.83,
+              55.43,
+              300,
+              200
+            ]
+          ]
+        }
+      ],
+      [
+        56.5433,
+        56.5433,
+        97.03,
+        97.03,
+        759,
+        422,
+        1.2796
+      ]
+    ]
+  },
+  "sans_bulle_url": true
+}

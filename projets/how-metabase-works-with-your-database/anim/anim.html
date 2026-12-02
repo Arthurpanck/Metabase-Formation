@@ -37,6 +37,9 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
 #halo { position: absolute; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .4s ease, left .5s ease, top .5s ease, width .5s ease, height .5s ease;
   background: radial-gradient(closest-side, rgba(255, 225, 150, .20), rgba(255, 225, 150, .07) 60%, rgba(255, 225, 150, 0)); }
 .point { fill: #FFF6D8; filter: url(#lueur-forte); }
+.point.rose { fill: #FFC2DA; } .point.jaune { fill: #FFEBB0; }
+.txt.jaune { text-shadow: 0 0 6px rgba(255, 224, 138, .7), 0 0 18px rgba(255, 210, 110, .3); }
+.cache { opacity: 0 !important; } .estompe { opacity: .16 !important; }
 #vignette { position: absolute; left: 24px; top: 556px; width: 440px; border-radius: 10px; opacity: 0; transform: translateY(18px) scale(.96);
   transition: opacity .12s linear, transform .12s linear; box-shadow: 0 0 0 2px rgba(255,255,255,.65), 0 10px 40px rgba(0,0,0,.7), 0 0 30px rgba(160,220,255,.25); }
 #vignette.on { opacity: 1; transform: none; }
@@ -70,7 +73,13 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
   // ---------- textes (validés par le traducteur ; défauts = brouillon) ----------
   const T = Object.assign({
     metabase: 'METABASE', editeur: 'Éditeur', et: '&', sql: 'SQL', appli: "Base de l'appli", votre: 'Votre\nbase',
-    requete: 'Requête', resultats: 'Résultats', meta: 'Métadonnées', cache: 'Cache', modeles: 'Modèles'
+    requete: 'Requête', resultats: 'Résultats', meta: 'Métadonnées', cache: 'Cache', modeles: 'Modèles',
+    qenreg: 'question enregistrée', modele: 'Modèle', vue: '(une vue)', meta_modele: 'noms · descriptions · types',
+    recalc: 'recalculé à chaque requête', transfo: 'Transformation', planif: 'à la demande', planif2: 'ou planifiée', incr: 'incrémentale',
+    table: 'nouvelle table', ensemble: 'Ensemble :',
+    g_ou: 'dans Metabase', d_ou: 'dans votre base', g_nature: 'une vue', d_nature: 'une vraie table',
+    g_calcul: 'recalculé à chaque requête', d_calcul: 'calculée une fois, planifiée', g_atout1: 'simple et souple',
+    d_atout1: 'rapide sur de gros volumes', g_atout2: 'toujours à jour', d_atout2: 'réutilisable hors Metabase'
   }, window.TEXTES || {});
   const DX = -50, DY = 0;          // décalage global : le schéma est recentré (pas de présentatrice à gauche)
 
@@ -134,7 +143,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
     const [px, py] = P(x, y);
     d.style.left = px + 'px'; d.style.top = py + 'px'; d.style.fontSize = taille + 'px';
     if (opts.align === 'droite') { d.style.left = 'auto'; d.style.right = (1600 - px) + 'px'; d.style.textAlign = 'right'; }
-    if (opts.align === 'centre') { d.style.transform = 'translateX(-50%)'; d.style.textAlign = 'center'; }
+    if (opts.align === 'centre') { d.style.translate = '-50% 0'; d.style.textAlign = 'center'; }   // translate (et non transform) : compatible avec la surbrillance (scale)
     if (opts.html) d.innerHTML = opts.html; else d.textContent = T[cle];
     if (opts.espace) d.style.letterSpacing = opts.espace + 'px';
     textes.appendChild(d); E[id] = { type: 'texte', el: d };
@@ -163,6 +172,72 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
   texte('t_cache', 'blanc', 'cache', 560, 556, 72, { align: 'droite' });
   fleche('f_modeles', 'rose', [[1232, 232], [1300, 380], [1286, 520], [1210, 612]], { taille: 24 });
   texte('t_modeles', 'rose', 'modeles', 1238, 150, 56);
+
+  // ---------- refonte 2026-12 : modèles (rose, côté Metabase) vs transformations (jaune, qui écrivent dans la base) ----------
+  // Rien de tout cela n'est dessiné tant que la prise de la refonte (refonte/scenes.js) ne le demande : les scènes
+  // d'origine (scenes_anim.js) ne changent pas.
+  /** rectangle aux coins arrondis, tracé à la main */
+  function cadre(id, couleur, x0, y0, x1, y1, r = 20) {
+    groupe(id, couleur); const j = () => alea() * 2.2;
+    const [a, b] = P(x0, y0), [c, d] = P(x1, y1);
+    ajout(id, `M${a + r},${b + j()} L${c - r},${b + j()} Q${c},${b} ${c + j()},${b + r} L${c + j()},${d - r} Q${c},${d} ${c - r},${d + j()}`
+      + ` L${a + r},${d + j()} Q${a},${d} ${a + j()},${d - r} L${a + j()},${b + r} Q${a},${b} ${a + r + 2},${b + 1}`);
+  }
+  /** petite table : cadre + en-tête + lignes + colonne */
+  function tableau(id, couleur, x0, y0, x1, y1) {
+    cadre(id, couleur, x0, y0, x1, y1, 10);
+    const h = (y1 - y0) / 3, xm = x0 + (x1 - x0) * 0.42;
+    ajout(id, chemin([[x0 + 4, y0 + h], [x1 - 4, y0 + h]], 1.2));
+    ajout(id, chemin([[x0 + 4, y0 + 2 * h], [x1 - 4, y0 + 2 * h]], 1.2));
+    ajout(id, chemin([[xm, y0 + 4], [xm, y1 - 4]], 1.2));
+  }
+  /** horloge (planification) */
+  function horloge(id, couleur, cx, cy, r) {
+    groupe(id, couleur); const pts = [];
+    for (let k = 0; k <= 16; k++) { const a = -Math.PI / 2 + k * Math.PI / 8; pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
+    ajout(id, chemin(pts, 1));
+    ajout(id, chemin([[cx, cy], [cx, cy - r * 0.62]], 0.5));
+    ajout(id, chemin([[cx, cy], [cx + r * 0.5, cy + r * 0.12]], 0.5));
+  }
+  const trait = (id, couleur, pts) => fleche(id, couleur, pts, { pointe: false, trem: 1.4 });
+  // page 1 : le schéma. Modèle à gauche (la base de l'application, les métadonnées et le cache sont masqués pendant ce passage)
+  texte('t_qenreg', 'rose', 'qenreg', 401, 128, 36, { align: 'centre' });
+  cadre('r_modele', 'rose', 256, 186, 548, 334, 24);
+  texte('t_modele', 'rose', 'modele', 402, 202, 66, { align: 'centre' });
+  texte('t_vue', 'rose', 'vue', 402, 270, 40, { align: 'centre' });
+  fleche('f_ed_modele', 'rose', [[690, 240], [630, 262], [566, 262]], { taille: 18 });
+  texte('t_meta_modele', 'rose', 'meta_modele', 402, 352, 34, { align: 'centre' });
+  fleche('f_modele_base', 'rose', [[430, 410], [500, 580], [700, 700], [905, 728]], { taille: 22 });
+  texte('t_recalc', 'rose', 'recalc', 470, 742, 40);
+  // transformation à droite : elle écrit une table dans votre base
+  texte('t_transfo', 'jaune', 'transfo', 1200, 140, 58);
+  horloge('h_horloge', 'jaune', 1238, 262, 24);
+  texte('t_planif', 'jaune', 'planif', 1278, 236, 38);
+  texte('t_planif2', 'jaune', 'planif2', 1278, 286, 38);
+  texte('t_incr', 'jaune', 'incr', 1278, 336, 38);
+  fleche('f_transfo', 'jaune', [[1356, 396], [1374, 466], [1336, 548], [1288, 588]], { taille: 22 });
+  tableau('g_table', 'jaune', 1166, 596, 1326, 684);
+  texte('t_table', 'jaune', 'table', 1342, 612, 36);
+  // page 2 : le tableau comparatif, puis « les deux ensemble »
+  const P2 = ['p2_modele', 'p2_transfo', 'p2_vline', 'p2_hline'];
+  texte('p2_modele', 'rose', 'modele', 501, 96, 68, { align: 'centre' });
+  texte('p2_transfo', 'jaune', 'transfo', 1199, 96, 68, { align: 'centre' });
+  trait('p2_vline', 'blanc', [[850, 96], [848, 400], [851, 588]]);
+  trait('p2_hline', 'blanc', [[190, 196], [850, 193], [1512, 197]]);
+  const LIGNES = [['ou', 236], ['nature', 306], ['calcul', 376], ['atout1', 446], ['atout2', 516]];
+  LIGNES.forEach(([cle, y]) => {
+    texte('p2_g_' + cle, 'blanc', 'g_' + cle, 501, y, 42, { align: 'centre' }); P2.push('p2_g_' + cle);
+    texte('p2_d_' + cle, 'blanc', 'd_' + cle, 1199, y, 42, { align: 'centre' }); P2.push('p2_d_' + cle);
+  });
+  texte('p2_ensemble', 'blanc', 'ensemble', 236, 652, 46);
+  texte('p2_c_transfo', 'jaune', 'transfo', 470, 652, 46);
+  fleche('p2_f1', 'jaune', [[782, 684], [840, 680], [896, 684]], { taille: 18 });
+  tableau('p2_table', 'jaune', 916, 650, 1036, 718);
+  fleche('p2_f2', 'rose', [[1052, 684], [1110, 680], [1166, 684]], { taille: 18 });
+  cadre('p2_r_modele', 'rose', 1186, 640, 1400, 728, 18);
+  texte('p2_c_modele', 'rose', 'modele', 1293, 652, 46, { align: 'centre' });
+  P2.push('p2_ensemble', 'p2_c_transfo', 'p2_f1', 'p2_table', 'p2_f2', 'p2_r_modele', 'p2_c_modele');
+  P2.forEach(id => E[id].page = 2);
 
   // ---------- pilotage ----------
   const DUREES = { texte: 0.9, trace: 1.0 };
@@ -205,23 +280,41 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
     clearTimeout(minuteurs.__halo); minuteurs.__halo = setTimeout(() => { halo.style.opacity = 0; }, duree * 1000);
   }
   /** point lumineux qui parcourt une flèche (la requête part, les résultats reviennent…) */
-  function flux(id, duree = 1.4, n = 1) {
+  function flux(id, duree = 1.4, n = 1, inverse = false, couleur = '') {
     const axe = E[id].axe, L = axe.getTotalLength();
     for (let k = 0; k < n; k++) {
-      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 7); c.setAttribute('class', 'point'); points.appendChild(c);
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 7); c.setAttribute('class', 'point ' + couleur); points.appendChild(c);
       const t0 = performance.now() + k * 350;
       const pas = (now) => { const u = (now - t0) / (duree * 1000);
         if (u < 0) { c.style.opacity = 0; return requestAnimationFrame(pas); }
         if (u >= 1) return c.remove();
-        const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; const p = axe.getPointAtLength(e * L);
+        const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; const p = axe.getPointAtLength((inverse ? 1 - e : e) * L);
         c.setAttribute('cx', p.x); c.setAttribute('cy', p.y); c.style.opacity = Math.min(1, u * 6, (1 - u) * 6);
         requestAnimationFrame(pas); };
       requestAnimationFrame(pas);
     }
   }
+  /** fondu de sortie / d'entrée d'éléments déjà dessinés (classe cache ou estompe) */
+  function visibilite(ids, classe, on) {
+    for (const id of ids) { const e = E[id]; e.el.style.transition = 'opacity .7s ease, filter .35s ease, transform .35s ease';
+      e.el.classList.remove('cache', 'estompe'); if (on) e.el.classList.add(classe); }
+  }
+  /** page 2 (tableau comparatif) ou retour à la page 1 (schéma) : fondu croisé */
+  function page(n) {
+    for (const [id, e] of Object.entries(E)) {
+      const p = e.page || 1; e.el.style.transition = 'opacity .7s ease, filter .35s ease, transform .35s ease';
+      if (p === n) e.el.classList.remove('cache'); else e.el.classList.add('cache');
+    }
+  }
   window.etape = (id, dur) => {
-    if (id.startsWith('montrer:')) return montrer(id.slice(8).split(','));
-    if (id.startsWith('flux:')) return flux(id.slice(5));
+    if (id.startsWith('montrer:')) return montrer(id.slice(8).split(','), dur ?? 1.6);
+    // flux:<flèche>[:inverse][:rose|jaune][:n]
+    if (id.startsWith('flux:')) { const [f, ...o] = id.slice(5).split(':');
+      return flux(f, dur ?? 1.4, +(o.find(x => /^\d+$/.test(x)) || 1), o.includes('inverse'), o.find(x => x === 'rose' || x === 'jaune') || ''); }
+    if (id.startsWith('masquer:')) return visibilite(id.slice(8).split(','), 'cache', true);
+    if (id.startsWith('estomper:')) return visibilite(id.slice(9).split(','), 'estompe', true);
+    if (id.startsWith('afficher:')) return visibilite(id.slice(9).split(','), 'cache', false);
+    if (id.startsWith('page:')) return page(+id.slice(5));
     if (id.startsWith('effacer:')) return effacer(id.slice(8));
     if (id === 'vignette_on') return document.getElementById('vignette').classList.add('on');
     if (id === 'vignette_off') return document.getElementById('vignette').classList.remove('on');
