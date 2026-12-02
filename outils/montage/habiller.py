@@ -341,7 +341,7 @@ def plan(an, coupe=None, parole=None, mode=None):
         tv = round((fo - MARGE_CARTE) * FPS) / FPS
     elif mode == 'contenu':
         mv = [m for m in an.get('mouvements', []) if m < c]
-        tv = min(c, round(((mv[-1] + 0.2) if mv else c) * FPS) / FPS)
+        tv = min(c, round(((mv[-1] if mv else an['derniere_action']) + 0.2) * FPS) / FPS)   # sans mouvement : fixe depuis le début de l'analyse
     else:
         tv = c
     tv = min(tv, D - 1 / FPS)
