@@ -20,6 +20,9 @@ spec.json = {
        # ne change qu'à l'arrivée (image t1) : à préférer quand l'écran change pendant le saut (menu qui s'ouvre, texte
        # saisi, survol) : le fond t1 montrerait l'effet avant le geste et laisserait des fantômes
   "ancres_fin": [33.0]     # (facultatif) le morceau de voix qui contient cet instant d'entrée est calé sur sa FIN
+  "deplacer_voix": [{"debut": 40.1, "fin": 41.9, "vers": 47.0}]
+       # (facultatif) la voix de [debut, fin] (instants d'entrée, une réplique entière) est posée à M(vers) : pour la
+       # remettre sur son geste quand l'image a été allongée ou coupée (trajet dont t1 - t0 > duree) ; l'image ne change pas
 }
 Les instants (gels, ralentis, repliques) sont ceux de la vidéo d'entrée. Une réplique ajoutée est mise au niveau de la
 parole voisine ; l'outil signale tout chevauchement avec la voix d'origine. Image : on répète des images (pas
@@ -201,7 +204,10 @@ def main():
     plan = []
     for (s0, s1) in mx:
         o = C.M(s0)
-        if any(s0 <= t <= s1 for t in spec.get('ancres_fin', [])):
+        dv = next((d for d in spec.get('deplacer_voix', []) if float(d['debut']) <= s0 < float(d['fin'])), None)
+        if dv:
+            o = C.M(float(dv['vers'])) + (s0 - float(dv['debut']))
+        elif any(s0 <= t <= s1 for t in spec.get('ancres_fin', [])):
             o = C.M(s1) - (s1 - s0)
         o = max(o, fin_prec + 0.02)
         seg = a[int(s0 * SR):int(s1 * SR)]

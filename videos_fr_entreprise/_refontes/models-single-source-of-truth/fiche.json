@@ -23,7 +23,7 @@
   "Jointures dans Metabase : de RECHERCHEX à la base de données",
   "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
  ],
- "duree_s": 639.57,
+ "duree_s": 632.77,
  "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
  "pro_enterprise": false,
  "remplace": [
@@ -42,7 +42,8 @@
   "La persistance des modèles est citée sans démonstration (administration exclue) ; la documentation de la version filmée annonce qu'elle sera remplacée à terme par les transformations, ce que la vidéo n'affirme pas (elle présente les transformations comme la voie conseillée pour les gros volumes).",
   "Fond du motion design repris de la série (R2 / kpi-cards) : légères rayures fantômes héritées, non retouchées pour rester identique aux autres refontes.",
   "Prononciations à la française de quelques noms de la base d'exemple (« Payment », « Rating ») ; « Modèles » corrigé (réplique 45 régénérée).",
-  "Règle 7 (lisibilité des gestes) appliquée après rendu par figer_ralentir.py, en 5 passes : 101 images figées avant les clics, 114 ralentis et 48 trajets du curseur recomposés (+117 s au total) ; la voix est décalée dans les blancs, jamais ralentie. Plus aucun clic enchaîné à moins de 0,8 s. Trajets vifs restants, expliqués dans audit.md : mouvements de caméra des zooms, petits repositionnements pendant la saisie dans les zooms, et les deux glisser de la poignée du notebook (le bouton suit le curseur, la recomposition laisserait des fantômes).",
-  "Durée 10 min 40 s, au-delà des 8-10 min visées : c'est l'effet de la règle 7. Le contenu n'a pas changé depuis la version de 8 min 43 s."
+  "Règle 7 (lisibilité des gestes) appliquée après rendu par figer_ralentir.py, en 6 passes : 103 images figées, 114 ralentis et 51 trajets du curseur recomposés (+110 s au total) ; la voix est décalée dans les blancs, jamais ralentie. Plus aucun clic enchaîné à moins de 0,8 s. Trajets vifs restants, expliqués dans audit.md : mouvements de caméra des zooms, petits repositionnements pendant la saisie dans les zooms, et les deux glisser de la poignée du notebook (le bouton suit le curseur, la recomposition laisserait des fantômes).",
+  "Durée 10 min 33 s, au-delà des 8-10 min visées : c'est l'effet de la règle 7. Le contenu n'a pas changé depuis la version de 8 min 43 s.",
+  "Métadonnées : les filtres et Metabot sont cités et montrés en motion design, pas dans l'interface. Metabot demande une configuration IA par un administrateur, et l'administration est exclue."
  ]
 }

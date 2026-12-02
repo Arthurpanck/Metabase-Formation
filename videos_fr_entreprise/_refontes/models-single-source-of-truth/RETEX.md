@@ -118,7 +118,7 @@ sauts de 0,1 s créés par le recalage sur la voix (attentes comprimées) et des
 que partiellement tenue sur la v9.
 
 **Mise en conformité (passes 2 à 5, v9 → v13, demandée par le chef d'orchestre)** : 4 nouvelles passes de
-`figer_ralentir.py`, la vidéo étant mesurée à nouveau après chacune. Bilan : 101 gels, 114 ralentis, 48 trajets
+`figer_ralentir.py`, la vidéo étant mesurée à nouveau après chacune. Bilan (passes 1 à 5) : 101 gels, 114 ralentis, 48 trajets
 recomposés, 522,6 → 639,6 s. Sur la zone de démonstration (140-560 s), 44 trajets restaient sous 0,5 s (≥ 200 px) ; il en
 reste 14, tous expliqués dans `audit.md`. Il n'y a plus aucun clic enchaîné à moins de 0,8 s. Ce que j'ai appris :
 - **Un ralenti ne corrige pas un saut d'une seule image** : il répète les images et le curseur saute quand même, au
@@ -136,6 +136,11 @@ reste 14, tous expliqués dans `audit.md`. Il n'y a plus aucun clic enchaîné �
   ≈ 0,4 s avant chaque clic, aucun `locator.click()` / `hover()` qui téléporte le curseur, glisser lent) en laissant la
   voix donner le tempo. Les sauts de 0,1 s venaient de la prise elle-même (curseur téléporté entre deux images de
   `raw.mkv`), pas seulement du recalage. Les corriger après coup a coûté 4 rendus de 10 min et ajouté 2 min à la vidéo.
+- **Piège des passes successives** : chaque gel ou trajet ajouté DANS une réplique éloigne la fin de la réplique de son
+  geste. Le léger décalage de la v6 (voix en avance d'environ 2 s sur « les colonnes portent leurs noms clairs ») est
+  devenu 6 à 8 s dans la v13, et l'errance du curseur sur écran figé, ralentie elle aussi, a fait 5 à 6 s de passage
+  muet. La QA indépendante l'a relevé ; c'est corrigé en passe 6 (trajets directs + `deplacer_voix`). Après plusieurs
+  passes, revoir la synchronisation réplique par réplique, pas seulement la vitesse du curseur.
 
 Logo officiel (`outils/montage/carte_fin/logo_metabase.svg`) : non utilisé, le motion design n'affiche aucun logo (pas de
 miniature ni de carte de fin, ajoutées par la passe finale).
@@ -144,7 +149,9 @@ miniature ni de carte de fin, ajoutées par la passe finale).
 - `outils/i18n/glossaire.py` (générique) : un libellé visible suivi d'un badge chiffré « NN% » est aussi reconnu sans le badge.
 - `outils/montage/figer_ralentir.py` (générique) : option `"fond": "t0"` des trajets recomposés (le curseur glisse sur
   l'image d'avant le saut, l'écran ne change qu'à l'arrivée) ; avertissement quand le curseur ne quitte pas `a` entre les
-  images `t0` et `t1` (instant à recaler).
+  images `t0` et `t1` (instant à recaler) ; `deplacer_voix` : pose une réplique entière (ses morceaux de voix) à M(vers)
+  sans toucher à l'image, pour la remettre sur son geste après un allongement ou une coupe (trajet dont t1 − t0 > duree,
+  qui remplace une errance du curseur sur écran figé par un trajet direct).
 - Propres au projet, généralisables : `anim/rendre.js` (motion design image par image → `plans_originaux`), `montage.py`
   (zooms à point fixe calculés depuis les cadres réels), `voix_temps.py` (repris de R2).
 
@@ -153,6 +160,7 @@ miniature ni de carte de fin, ajoutées par la passe finale).
 |---|---|---|
 | Chef d'orchestre (sondes, données, scénario, motion design, recalage, montage) | Opus 5.5, effort de la session | scénario non délégué : les sondes de l'interface étaient faites |
 | Rédacteur voyant (74 répliques, 4 `texte_oral`, notes sur les textes du motion design) | Opus 5.5, `high` | 235 k jetons, 7 min ; 0 bloquant |
+| QA finale (règle 7, v13) | Opus 5.5, `high` | 289 k jetons, 19 min : livrable avec réserves, 0 bloquant, 2 à corriger (désynchronisation 503-518 s, pause muette 361-367 s), corrigés en v14 |
 | QA | Opus 5.5, `high` | 340 k jetons, 14 min sur la v1 : 2 bloquants (faux bloquants du glossaire, « Models »), 9 à corriger (gestes clés trop furtifs, 2 questions en retard sur la voix, zooms coupés, plan vide, données incohérentes dans le motion design), 13 mineurs ; corrigés (prises 3 et 4) ; contre-vérification v4 : 0 bloquant, 3 à corriger (zoom du menu « … » sorti de la page, description au survol trop brève, recherche tardive) → prise 5 (v6 livrée) |
 
 ElevenLabs : 1 réplique test (103 caractères), 73 répliques en une prise, puis 1 régénération justifiée (réplique 45,

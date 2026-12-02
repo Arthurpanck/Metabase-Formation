@@ -1,0 +1,81 @@
+{
+ "entree": "travail/r6/v13.mp4",
+ "sortie": "travail/r6/v14.mp4",
+ "gels": [
+  {
+   "t": 518.6,
+   "duree": 0.7
+  },
+  {
+   "t": 521.0,
+   "duree": 2.1
+  }
+ ],
+ "ralentis": [],
+ "trajets": [
+  {
+   "t0": 361.2,
+   "t1": 365.9,
+   "duree": 1.1,
+   "a": [
+    159,
+    747
+   ],
+   "b": [
+    1614,
+    109
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 503.0,
+   "t1": 508.23,
+   "duree": 1.1,
+   "a": [
+    287,
+    332
+   ],
+   "b": [
+    1532,
+    49
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 511.633,
+   "t1": 514.5,
+   "duree": 1.0,
+   "a": [
+    1621,
+    170
+   ],
+   "b": [
+    452,
+    378
+   ],
+   "fond": "t0"
+  }
+ ],
+ "deplacer_voix": [
+  {
+   "debut": 503.51,
+   "fin": 505.4,
+   "vers": 510.3
+  },
+  {
+   "debut": 509.73,
+   "fin": 511.9,
+   "vers": 518.85
+  },
+  {
+   "debut": 518.16,
+   "fin": 520.4,
+   "vers": 521.0
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ },
+ "_doc": "QA indépendante : errance du curseur sur écran figé (361-366, 503-508, 511-514,5) remplacée par un trajet direct ; réplique 58 recalée sur ses gestes (nouvelle question, colonnes, infobulle) ; menu « Fonctions de base » tenu 0,7 s ; infobulle tenue le temps de la réplique"
+}
