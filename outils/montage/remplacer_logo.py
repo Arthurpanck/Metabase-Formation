@@ -26,10 +26,12 @@ import json, os, subprocess, sys
 import numpy as np
 
 W, H = 1920, 1080
+# conversions YUV <-> RGB exactes : sans accurate_rnd, chaque aller-retour assombrit l'image d'environ 2 niveaux (sur 255)
+SWS = ['-sws_flags', 'accurate_rnd+full_chroma_int+bitexact']
 
 
 def lire_image(video, t):
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', video, '-frames:v', '1', '-f', 'rawvideo',
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{t:.3f}', '-i', video, *SWS, '-frames:v', '1', '-f', 'rawvideo',
                           '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(H, W, 3).astype(np.float32)
 
@@ -130,9 +132,9 @@ def main():
     if essai:
         return
     fps = 30
-    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', E, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+    dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', E, *SWS, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(fps),
-                            '-i', '-', '-i', E, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium',
+                            '-i', '-', '-i', E, *SWS, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium',
                             '-crf', '17', '-pix_fmt', 'yuv420p', '-r', str(fps), '-c:a', 'copy', '-movflags', '+faststart', S],
                            stdin=subprocess.PIPE)
     n, journal = 0, []
