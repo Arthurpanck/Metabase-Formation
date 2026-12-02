@@ -55,10 +55,10 @@ Z = [
     plein(coupes['ordre'], coupes['pas']),
     zoom(T(16, -0.3), F(23, -0.6), EDIT),
     plein(coupes['cte'], coupes['decoupage']),
-    # découpage : panoramique vers le pied de page pour les compteurs « 1 746 » et « 752 » (QA), retour au code entre-temps
-    zoom(T(31, 0.0), F(38, -0.3), EDIT) + [{"pan": [[W(33, '1', 0, -0.9), W(33, '1', 0, -0.3), 240, 682],
+    # découpage : panoramique vers le pied de page (compteur aligné à droite : point fixe x = 1200, limite sans bande à ×1,6) pour les compteurs « 1 746 » et « 752 » (QA), retour au code entre-temps
+    zoom(T(31, 0.0), F(38, -0.3), EDIT) + [{"pan": [[W(33, '1', 0, -0.9), W(33, '1', 0, -0.3), 1200, 682],
                                                 [T(34, -0.4), T(34, 0.2), 240, 330],
-                                                [T(36, -0.5), T(36, 0.1), 240, 682],
+                                                [T(36, -0.5), T(36, 0.1), 1200, 682],
                                                 [T(37, -0.3), T(37, 0.3), 240, 330]]}],
     zoom(T(40, 0.0), F(40, -0.2), EDIT),
     plein(coupes['recap'], fin + 1),
