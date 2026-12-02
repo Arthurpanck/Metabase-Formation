@@ -1,0 +1,197 @@
+{
+ "sortie": "videos_fr_entreprise/_refontes/importer-un-fichier-csv/video.mp4",
+ "fin_apres_voix": 0.3,
+ "segments": [
+  {
+   "id": "plan",
+   "image": "projets/importer-un-csv-debutant/plan.png",
+   "duree": 11.4
+  },
+  {
+   "id": "verifier",
+   "source": "travail/l2/src/csv.mp4",
+   "debut": 5.7,
+   "fin": 37.6,
+   "son": true,
+   "fondu": 0.4,
+   "geler_apres": 0.6,
+   "son_gel": true
+  },
+  {
+   "id": "excel",
+   "image": "projets/importer-un-csv-debutant/excel.png",
+   "duree": 5.4,
+   "fondu": 0.3
+  },
+  {
+   "id": "tableur",
+   "source": "travail/l2/csv/tableur.mkv",
+   "debut": 1.5,
+   "fin": 7.45,
+   "fondu": 0.4
+  },
+  {
+   "id": "tableur2",
+   "source": "travail/l2/csv/tableur.mkv",
+   "debut": 7.57,
+   "fin": 38.3,
+   "geler_avant": 0.12,
+   "zooms": [
+    [
+     2.45,
+     2.85,
+     4.95,
+     5.35,
+     1300,
+     800,
+     1.5
+    ],
+    [
+     10.1,
+     10.5,
+     15.9,
+     16.3,
+     960,
+     540,
+     1.5
+    ],
+    [
+     16.9,
+     17.4,
+     19.7,
+     20.1,
+     967,
+     60,
+     2.0
+    ],
+    [
+     21.6,
+     22.1,
+     23.6,
+     24.0,
+     272,
+     1000,
+     2.0
+    ]
+   ]
+  },
+  {
+   "id": "importer",
+   "source": "travail/l2/src/csv.mp4",
+   "debut": 37.85,
+   "fin": 43.3,
+   "son": true,
+   "fondu": 0.4,
+   "muet": [
+    [
+     0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "importer2",
+   "source": "travail/l2/src/csv.mp4",
+   "debut": 99.0,
+   "fin": 190.2,
+   "son": true,
+   "muet": [
+    [
+     0,
+     4.35
+    ]
+   ],
+   "geler_apres": 1.8,
+   "son_gel": true,
+   "masques": [
+    {
+     "debut": 0,
+     "fin": 1.6,
+     "rect": [
+      238,
+      893,
+      180,
+      50
+     ],
+     "ref_y": 890
+    }
+   ],
+   "bulle_url": {
+    "rect": [
+     228,
+     939,
+     520,
+     24
+    ],
+    "ref_y": 936
+   }
+  },
+  {
+   "id": "recap",
+   "image": "projets/importer-un-csv-debutant/recap.png",
+   "duree": 13.2,
+   "fondu": 0.5
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/l2/csv/clips/01.mp3",
+   "segment": "plan",
+   "t": 0.4
+  },
+  {
+   "clip": "travail/l2/csv/clips/02.mp3",
+   "segment": "excel",
+   "t": 0.65
+  },
+  {
+   "clip": "travail/l2/csv/clips/03.mp3",
+   "segment": "tableur",
+   "t": 0.3
+  },
+  {
+   "clip": "travail/l2/csv/clips/04.mp3",
+   "segment": "tableur2",
+   "t": 0.8
+  },
+  {
+   "clip": "travail/l2/csv/clips/05.mp3",
+   "segment": "tableur2",
+   "t": 5.05
+  },
+  {
+   "clip": "travail/l2/csv/clips/06.mp3",
+   "segment": "tableur2",
+   "t": 10.2
+  },
+  {
+   "clip": "travail/l2/csv/clips/07.mp3",
+   "segment": "tableur2",
+   "t": 16.85
+  },
+  {
+   "clip": "travail/l2/csv/clips/08.mp3",
+   "segment": "tableur2",
+   "t": 24.35
+  },
+  {
+   "clip": "travail/l2/csv/phrase_import.wav",
+   "segment": "importer2",
+   "t": 0.35
+  },
+  {
+   "clip": "travail/l2/csv/clips/09.mp3",
+   "segment": "recap",
+   "t": 0.85
+  }
+ ],
+ "superpositions": [
+  {
+   "image": "projets/importer-un-csv-debutant/c3_repris.png",
+   "segment": "importer2",
+   "debut": 14.45,
+   "fin": 17.0,
+   "fondu": 0.3
+  }
+ ]
+}

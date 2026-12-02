@@ -1,0 +1,52 @@
+{
+ "_doc": "Répliques NOUVELLES de la refonte « Importer un fichier CSV » (débutant). Les autres répliques sont reprises de la vidéo entreprise 2-intermediaire/11 (voir montage.json). Voix Clémence, eleven_v4. Les « » marquent des libellés visibles à l'écran (Metabase ou LibreOffice Calc 24.2 FR) ; la synthèse les ignore.",
+ "repliques": [
+  {
+   "id": "plan",
+   "texte": "Vous avez un fichier Excel ou CSV à analyser dans Metabase ? Au programme : vérifier le fichier, l'importer, voir ce que Metabase crée, puis ajouter des lignes.",
+   "t": 0.0
+  },
+  {
+   "id": "excel",
+   "texte": "Et si c'est un classeur Excel, enregistrez-le d'abord au format CSV.",
+   "t": 10.0
+  },
+  {
+   "id": "lo1",
+   "texte": "Dans votre tableur, ici LibreOffice Calc : menu « Fichier », puis « Enregistrer sous ».",
+   "t": 20.0
+  },
+  {
+   "id": "lo2",
+   "texte": "Dans la liste des types de fichier, choisissez « Texte CSV (.csv) ».",
+   "texte_oral": "Dans la liste des types de fichier, choisissez Texte CSV.",
+   "t": 30.0
+  },
+  {
+   "id": "lo3",
+   "texte": "« Enregistrer », puis confirmez : « Utiliser le format Texte CSV ».",
+   "t": 40.0
+  },
+  {
+   "id": "lo4",
+   "texte": "Gardez « Unicode (UTF-8) » et la virgule comme « Séparateur de champ », puis « OK ».",
+   "texte_oral": "Gardez Unicode UTF-8, et la virgule comme séparateur de champ, puis OK.",
+   "t": 50.0
+  },
+  {
+   "id": "lo5",
+   "texte": "Le fichier CSV est prêt, juste à côté du classeur. Attention : un CSV ne contient qu'une seule feuille.",
+   "t": 60.0
+  },
+  {
+   "id": "lo6",
+   "texte": "Dans Excel, c'est le même chemin : « Enregistrer sous », puis un type CSV.",
+   "t": 70.0
+  },
+  {
+   "id": "recap",
+   "texte": "En résumé : un fichier propre, enregistré en CSV, importé dans une collection. Metabase en fait un modèle, que vous pouvez compléter, ou mettre à jour avec un nouveau fichier.",
+   "t": 80.0
+  }
+ ]
+}

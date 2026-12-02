@@ -1,0 +1,44 @@
+{
+ "titre": "Importer un fichier Excel ou CSV dans Metabase, pas à pas",
+ "titre_miniature": "Importer un fichier\nExcel ou CSV",
+ "playlist": "Débutant",
+ "rang_propose": 5,
+ "rang_justification": "Nouveau n° 05 de la playlist Débutant (les vidéos suivantes décalées d'un rang) : juste après « Trouver ses données dans Metabase » (n° 04), on sait alors ouvrir une collection, ce que l'import demande ; juste avant « Poser une question », pour que l'apprenant puisse ensuite interroger ses propres données. Le modèle créé par l'import est présenté en une phrase, sans prérequis.",
+ "description": "Analysez un fichier Excel ou CSV dans Metabase : vérifier le fichier, l'enregistrer en CSV, l'importer dans une collection, puis le compléter.\n\nDans cette vidéo :\n• Vérifier le fichier : en-tête, taille, types cohérents, formats de date\n• Classeur Excel : « Enregistrer sous », type CSV (ici avec LibreOffice Calc)\n• Importer le CSV dans une collection avec le bouton d'import\n• Ce que Metabase crée : une table, un modèle et la colonne _mb_row_id\n• Régler les métadonnées du modèle\n• Ajouter des lignes ou remplacer les données avec un nouveau fichier\n\nLe bouton d'import n'apparaît que si un administrateur a activé les imports de fichiers.\n\nÀ voir avant : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 04)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/uploads\n\n#Metabase #CSV #Excel #ImportDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#CSV",
+  "#Excel",
+  "#ImportDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/exploration-and-organization/uploads"
+ ],
+ "prerequis": [
+  "Trouver ses données dans Metabase : recherche, palette et collections"
+ ],
+ "duree_s": 195.23,
+ "version_metabase": "0.65.6.1 (passages repris de la vidéo d'origine, interface Metabase inchangée) ; LibreOffice Calc 24.2 (fr) pour « Enregistrer sous »",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/11 - Importer un fichier CSV dans Metabase - préparer, charger, compléter.mp4"
+ ],
+ "pro_enterprise": false,
+ "plan": [
+  "Au programme (carte)",
+  "1 Vérifier avant d'importer : en-tête, taille, types, dates",
+  "Classeur Excel → CSV : LibreOffice Calc, « Enregistrer sous », « Texte CSV (.csv) », options d'export (prise réelle)",
+  "2 Importer votre CSV : collection « Zone de dépôt », bouton d'import, fichier",
+  "3 Ce que Metabase crée : table, modèle, _mb_row_id, métadonnées",
+  "4 Ajouter ou remplacer des lignes : 2e fichier, « Ajouter au modèle », 445 lignes",
+  "En résumé (carte)"
+ ],
+ "ecarts_connus": [
+  "Partie administration retirée en entier (activation des imports, choix de la base de stockage, Metabase Storage, bases compatibles PostgreSQL / MySQL / Redshift / ClickHouse, base d'exemple, autorisations du groupe) : le passage « autres types de données » a été compris comme cette liste de bases. La puce « Types de données cohérents » de la check-list (ne pas mélanger texte et nombres dans une colonne) est gardée : c'est une règle de préparation du fichier.",
+  "Traces de la partie admin effacées au montage : toast « Uploads activés » et bulles d'URL de Chrome (masques), page « Bases de données » (PostgreSQL, Sample Database, « Ajouter une base de données ») recouverte par la carte « 3 Ce que Metabase crée » ; reste le fil « Bases de données > PostgreSQL » au-dessus de la table importée (c'est la base connectée).",
+  "Restent visibles, venant de la prise d'origine (compte administrateur) : « Collections personnelles des autres utilisateurs » et « Ajoutez vos données » dans la barre latérale ; le mot « upload » dans deux libellés officiels de Metabase (info-bulle du bouton d'import, « Sélectionner la destination de l'upload »).",
+  "« Enregistrer sous » filmé dans LibreOffice Calc 24.2 en français (vraie prise, écran virtuel), pas dans Excel : la voix dit qu'Excel suit le même chemin (« Enregistrer sous », puis un type CSV) sans montrer Excel.",
+  "Passages Metabase repris de la vidéo d'origine (Metabase 0.65.6.1), non refilmés ; petit saut du curseur à 1:30 (raccord entre les deux clics sur le bouton d'import, même écran).",
+  "La boîte « Enregistrer » de LibreOffice s'ouvre en plein écran puis est ramenée à sa taille (2 images retirées au montage).",
+  "Le bouton d'import n'apparaît que si un administrateur a activé les imports : dit dans la description, pas dans la vidéo."
+ ]
+}
