@@ -1,0 +1,671 @@
+{
+ "_doc": "Création originale (refonte R6) : pas de vidéo d'origine. id STABLE par phrase ; t/fin = créneau brouillon (la voix donne le tempo : temps.json) ; texte_en = intention (pivot glossaire) ; texte = brouillon FR ; image = type de plan (anim:<scène> motion design, diapo:<carte>, demo:<scène Metabase>).",
+ "phrases": [
+  {
+   "partie": "intro",
+   "image": "anim:ouverture",
+   "texte_en": "Models are one of the most important features to understand in Metabase. Let's start with a simple use case.",
+   "texte": "Les modèles sont l'une des fonctionnalités les plus importantes à comprendre dans Metabase. Pour voir pourquoi, partons d'un cas simple.",
+   "id": 1,
+   "t": 0.3,
+   "fin": 10.8
+  },
+  {
+   "partie": "intro",
+   "image": "anim:ouverture",
+   "texte_en": "I want to know whether our customers are satisfied, depending on their profile: their plan, how much they pay.",
+   "texte": "Je veux savoir si nos clients sont satisfaits, et si leur satisfaction dépend de leur profil : leur offre, ce qu'ils paient.",
+   "id": 2,
+   "t": 11.3,
+   "fin": 20.8
+  },
+  {
+   "partie": "intro",
+   "image": "anim:sources",
+   "texte_en": "Survey answers come from the survey tool, accounts from the CRM, invoices from the billing software.",
+   "texte": "Les réponses à l'enquête viennent de l'outil d'enquête. Les comptes clients, du CRM. Et les factures, du logiciel de facturation.",
+   "id": 3,
+   "t": 21.3,
+   "fin": 31.2
+  },
+  {
+   "partie": "intro",
+   "image": "anim:sources",
+   "texte_en": "Three raw tables with technical columns, and none of them answers the question on its own.",
+   "texte": "Trois tables brutes, avec des colonnes techniques, et aucune ne répond seule à la question.",
+   "id": 4,
+   "t": 31.7,
+   "fin": 38.7
+  },
+  {
+   "partie": "intro",
+   "image": "anim:croiser",
+   "texte_en": "We must join them: link each answer to its account and its invoices, using the account ID.",
+   "texte": "Il faut les croiser : relier chaque réponse à son compte et à ses factures, grâce à l'identifiant du compte.",
+   "id": 5,
+   "t": 39.2,
+   "fin": 47.5
+  },
+  {
+   "partie": "intro",
+   "image": "anim:preparer",
+   "texte_en": "Then prepare them: compute metrics such as each account's average payment.",
+   "texte": "Puis les préparer : calculer des métriques, comme le paiement moyen de chaque compte.",
+   "id": 6,
+   "t": 48.0,
+   "fin": 54.5
+  },
+  {
+   "partie": "intro",
+   "image": "anim:preparer",
+   "texte_en": "And add our own business logic: a high-value account pays more than 1,000 dollars per invoice on average; a satisfied customer gives a rating of 4 or 5.",
+   "texte": "Et ajouter notre logique métier : un compte à forte valeur paie plus de 1 000 dollars par facture en moyenne, et un client satisfait donne une note de 4 ou 5.",
+   "id": 7,
+   "t": 55.0,
+   "fin": 67.2
+  },
+  {
+   "partie": "intro",
+   "image": "anim:sans_modele",
+   "texte_en": "Without a model, every question redoes all this work.",
+   "texte": "Sans modèle, chaque question refait tout ce travail.",
+   "id": 8,
+   "t": 67.7,
+   "fin": 71.7
+  },
+  {
+   "partie": "intro",
+   "image": "anim:sans_modele",
+   "texte_en": "Rating by plan, rating of high-value accounts, share of satisfied customers: each time the same joins, the same average payment, the same business rules. Only the last step changes.",
+   "texte": "La note par offre, la note des comptes à forte valeur, la part de clients satisfaits : à chaque fois, les mêmes jointures, le même paiement moyen, les mêmes règles métier. Seule la dernière étape change.",
+   "id": 9,
+   "t": 72.2,
+   "fin": 87.8
+  },
+  {
+   "partie": "intro",
+   "image": "anim:sans_modele",
+   "texte_en": "It is long, tedious and risky: when the rule changes, every question must be fixed, and one forgotten question is enough for two numbers to disagree.",
+   "texte": "C'est long, fastidieux, et risqué : le jour où la règle change, il faut corriger chaque question. Une seule oubliée, et deux chiffres ne concordent plus.",
+   "id": 10,
+   "t": 88.3,
+   "fin": 100.1
+  },
+  {
+   "partie": "intro",
+   "image": "anim:avec_modele",
+   "texte_en": "With a model, this work is done only once.",
+   "texte": "Avec un modèle, ce travail, on ne le fait qu'une fois.",
+   "id": 11,
+   "t": 100.6,
+   "fin": 104.8
+  },
+  {
+   "partie": "intro",
+   "image": "anim:avec_modele",
+   "texte_en": "The model saves the transformation already done: joins, calculations, business logic. The result looks like a clean table with clear columns.",
+   "texte": "Le modèle enregistre la transformation déjà faite : les jointures, les calculs, la logique métier. Son résultat ressemble à une table propre, aux colonnes claires.",
+   "id": 12,
+   "t": 105.3,
+   "fin": 117.8
+  },
+  {
+   "partie": "intro",
+   "image": "anim:avec_modele",
+   "texte_en": "Then each question starts from the model, not from the raw tables. It only has to summarize and filter.",
+   "texte": "Ensuite, chaque question part du modèle, et non plus des tables brutes. Il ne lui reste qu'à résumer et filtrer.",
+   "id": 13,
+   "t": 118.3,
+   "fin": 126.9
+  },
+  {
+   "partie": "intro",
+   "image": "anim:avec_modele",
+   "texte_en": "The model becomes a single source of truth: if the rule changes, you fix it once in the model and every question follows.",
+   "texte": "Le modèle devient une source unique de vérité : si la règle change, on la corrige une fois, dans le modèle, et toutes les questions suivent.",
+   "id": 14,
+   "t": 127.4,
+   "fin": 138.2
+  },
+  {
+   "partie": "intro",
+   "image": "anim:avec_modele",
+   "texte_en": "Remember: you build a model like a question, and you use it like a table.",
+   "texte": "Retenez cette idée : on construit un modèle comme une question, et on l'utilise comme une table.",
+   "id": 15,
+   "t": 138.7,
+   "fin": 146.1
+  },
+  {
+   "partie": "plan",
+   "image": "diapo:plan",
+   "texte_en": "Agenda: create a model and ask questions from it; turn an existing question into a model; metadata; when it is recalculated; alternatives.",
+   "texte": "Au programme : créer un modèle et poser des questions à partir de lui, transformer une question existante en modèle, soigner ses métadonnées, comprendre quand il est recalculé, et pour finir, ses alternatives.",
+   "id": 16,
+   "t": 147.6,
+   "fin": 163.7
+  },
+  {
+   "partie": "p1",
+   "image": "diapo:section1",
+   "texte_en": "Part one: create a model.",
+   "texte": "Première partie : créer un modèle.",
+   "id": 17,
+   "t": 165.2,
+   "fin": 167.8
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "Models have their own page in the sidebar. I click plus to create one.",
+   "texte": "Les modèles ont leur page, dans la barre latérale. Je clique sur le plus pour en créer un.",
+   "id": 18,
+   "t": 168.3,
+   "fin": 175.2
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "As for a question, I choose the notebook editor, or a native SQL query.",
+   "texte": "Comme pour une question, je choisis l'éditeur de notebook, ou une requête SQL.",
+   "id": 19,
+   "t": 176.0,
+   "fin": 182.0
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "I start from the invoices: the Invoices table.",
+   "texte": "Je pars des factures : la table Invoices.",
+   "id": 20,
+   "t": 182.8,
+   "fin": 186.0
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "I summarize: average of Payment by Account ID. I get each account's average payment.",
+   "texte": "Je résume : la moyenne de Payment, par Account ID. J'obtiens le paiement moyen de chaque compte.",
+   "id": 21,
+   "t": 186.8,
+   "fin": 194.2
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "I join the survey answers, the Feedback table, on the account ID.",
+   "texte": "Je joins les réponses à l'enquête, la table Feedback, sur l'identifiant du compte.",
+   "id": 22,
+   "t": 195.0,
+   "fin": 201.3
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "As an inner join: I keep only the accounts that answered.",
+   "texte": "En jointure interne : je ne garde que les comptes qui ont répondu.",
+   "id": 23,
+   "t": 202.1,
+   "fin": 207.2
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "Then I join the accounts, the Accounts table, to get their plan, country and creation date.",
+   "texte": "Puis je joins les comptes, la table Accounts, pour connaître leur offre, leur pays, leur date de création.",
+   "id": 24,
+   "t": 208.0,
+   "fin": 216.2
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "The business logic remains, as custom columns.",
+   "texte": "Reste la logique métier, en colonnes personnalisées.",
+   "id": 25,
+   "t": 217.0,
+   "fin": 221.0
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "High-value account: if the average payment is above 1,000, High value, otherwise Standard.",
+   "texte": "« Compte à forte valeur » : si le paiement moyen dépasse 1 000, « Forte valeur », sinon « Standard ».",
+   "id": 26,
+   "t": 221.8,
+   "fin": 229.6
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "And Satisfied customer: yes if the rating is 4 or 5.",
+   "texte": "Et « Client satisfait » : « Oui » si la note est de 4 ou 5, sinon « Non ».",
+   "id": 27,
+   "t": 230.4,
+   "fin": 236.1
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "I run the query: a preview shows data from the three tables and my two columns.",
+   "texte": "Je lance la requête : l'aperçu montre les données des trois tables, et mes deux colonnes.",
+   "id": 28,
+   "t": 236.9,
+   "fin": 243.7
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "I save the model: Survey results, with a short description.",
+   "texte": "J'enregistre le modèle : « Résultats de l'enquête », avec une courte description.",
+   "id": 29,
+   "t": 244.5,
+   "fin": 250.7
+  },
+  {
+   "partie": "p1",
+   "image": "demo:creer",
+   "texte_en": "My preparation is done, once and for all.",
+   "texte": "Ma préparation est faite, une fois pour toutes.",
+   "id": 30,
+   "t": 251.5,
+   "fin": 255.1
+  },
+  {
+   "partie": "p2",
+   "image": "diapo:section2",
+   "texte_en": "Part two: ask questions from the model.",
+   "texte": "Deuxième partie : poser des questions à partir du modèle.",
+   "id": 31,
+   "t": 256.9,
+   "fin": 261.3
+  },
+  {
+   "partie": "p2",
+   "image": "demo:questions",
+   "texte_en": "I create a new question. In Our analytics, my model is there, ready to use.",
+   "texte": "Je crée une nouvelle question. Dans « Nos analyses », mon modèle est là, prêt à servir.",
+   "id": 32,
+   "t": 261.8,
+   "fin": 268.5
+  },
+  {
+   "partie": "p2",
+   "image": "demo:questions",
+   "texte_en": "Look at the notebook: no join, no calculation. Just my model.",
+   "texte": "Regardez le notebook : aucune jointure, aucun calcul. Juste mon modèle.",
+   "id": 33,
+   "t": 269.3,
+   "fin": 274.8
+  },
+  {
+   "partie": "p2",
+   "image": "demo:questions",
+   "texte_en": "I summarize: average of Rating by Plan. I visualize: the average rating of each plan.",
+   "texte": "Je résume : la moyenne de « Rating », par « Plan », l'offre du compte. Je visualise : la note moyenne de chaque offre.",
+   "id": 34,
+   "t": 275.6,
+   "fin": 284.7
+  },
+  {
+   "partie": "p2",
+   "image": "demo:questions",
+   "texte_en": "Second question, still from the model: I group by High-value account instead. My 1,000 dollar rule is already there; I reuse it.",
+   "texte": "Deuxième question, toujours sur le modèle : je regroupe plutôt par « Compte à forte valeur ». Ma règle des 1 000 dollars est déjà là : je la réutilise.",
+   "id": 35,
+   "t": 285.5,
+   "fin": 297.1
+  },
+  {
+   "partie": "p2",
+   "image": "demo:questions",
+   "texte_en": "And a third one: the number of rows by Satisfied customer, to count satisfied customers.",
+   "texte": "Et une troisième : le « Nombre de lignes » par « Client satisfait », pour compter les clients satisfaits.",
+   "id": 36,
+   "t": 297.9,
+   "fin": 306.0
+  },
+  {
+   "partie": "p2",
+   "image": "demo:questions",
+   "texte_en": "Three questions, a single preparation: that is the whole point of a model.",
+   "texte": "Trois questions, une seule préparation : c'est tout l'intérêt du modèle.",
+   "id": 37,
+   "t": 306.8,
+   "fin": 312.3
+  },
+  {
+   "partie": "p3",
+   "image": "diapo:section3",
+   "texte_en": "Part three: turn a question into a model.",
+   "texte": "Troisième partie : transformer une question en modèle.",
+   "id": 38,
+   "t": 314.1,
+   "fin": 318.3
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "Often the model already exists: it is the question you spent a lot of time on.",
+   "texte": "Souvent, le modèle existe déjà : c'est cette question sur laquelle vous avez passé du temps.",
+   "id": 39,
+   "t": 318.8,
+   "fin": 325.9
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "Here, Detailed sales: each order with its product and customer, discount and customer age computed.",
+   "texte": "Ici, « Ventes détaillées » : chaque commande avec son produit et son client, la remise et l'âge du client calculés.",
+   "id": 40,
+   "t": 326.7,
+   "fin": 335.5
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "Two joins, two custom columns: real preparation work that would serve many other analyses.",
+   "texte": "Deux jointures, deux colonnes personnalisées : un vrai travail de préparation, qui servirait à bien d'autres analyses.",
+   "id": 41,
+   "t": 336.3,
+   "fin": 345.4
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "Instead of duplicating it, I turn it into a model: the menu, Turn into a model.",
+   "texte": "Plutôt que de la dupliquer, je la transforme en modèle : menu « … », « Transformer en modèle ».",
+   "id": 42,
+   "t": 346.2,
+   "fin": 353.5
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "Metabase reminds what a model brings: editable metadata, a better place in search, and a source highlighted when people create questions.",
+   "texte": "Metabase rappelle ce qu'apporte un modèle : des métadonnées à personnaliser, une meilleure place dans la recherche, et une source mise en avant à la création des questions.",
+   "id": 43,
+   "t": 354.3,
+   "fin": 367.5
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "I confirm. It is now a model: same query, same results, but a source ready to be reused.",
+   "texte": "Je confirme. C'est maintenant un modèle : même requête, mêmes résultats, mais une source prête à être réutilisée.",
+   "id": 44,
+   "t": 368.3,
+   "fin": 377.0
+  },
+  {
+   "partie": "p3",
+   "image": "demo:transformer",
+   "texte_en": "Only condition: the question must be saved in a collection. It now appears on the Models page.",
+   "texte": "Seule condition : la question doit être enregistrée dans une collection. Elle apparaît maintenant dans la page Modèles.",
+   "id": 45,
+   "t": 377.8,
+   "fin": 387.0
+  },
+  {
+   "partie": "p4",
+   "image": "diapo:section4",
+   "texte_en": "Part four: metadata.",
+   "texte": "Quatrième partie : les métadonnées.",
+   "id": 46,
+   "t": 388.8,
+   "fin": 391.5
+  },
+  {
+   "partie": "p4",
+   "image": "anim:metadonnees",
+   "texte_en": "Metadata is what Metabase knows about each column: its name, description, type, and link to another table.",
+   "texte": "Les métadonnées, c'est ce que Metabase sait de chaque colonne : son nom, sa description, son type, et son lien vers une autre table.",
+   "id": 47,
+   "t": 392.0,
+   "fin": 402.2
+  },
+  {
+   "partie": "p4",
+   "image": "anim:metadonnees",
+   "texte_en": "For table columns Metabase already knows them. But a calculated column, or a model written in SQL, has none: you provide them.",
+   "texte": "Pour les colonnes d'une table, Metabase les connaît déjà. Mais une colonne calculée, ou un modèle écrit en SQL, n'en a pas : c'est à vous de les donner.",
+   "id": 48,
+   "t": 402.7,
+   "fin": 414.4
+  },
+  {
+   "partie": "p4",
+   "image": "anim:metadonnees",
+   "texte_en": "They are used everywhere: clear names, the right format, the right filter, click exploration, search, and even Metabot, the AI assistant.",
+   "texte": "Elles servent partout : des noms clairs, le bon format, le bon filtre, l'exploration au clic, la recherche, et même Metabot, l'assistant IA.",
+   "id": 49,
+   "t": 414.9,
+   "fin": 425.7
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "Back to the survey model. Menu, Edit metadata.",
+   "texte": "Retour au modèle de l'enquête. Menu « … », « Modifier les métadonnées ».",
+   "id": 50,
+   "t": 426.2,
+   "fin": 431.7
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "The editor opens on Account ID: a foreign key, which points to the accounts table.",
+   "texte": "L'éditeur s'ouvre sur « Account ID » : une « Clé étrangère », qui pointe vers la table des comptes.",
+   "id": 55,
+   "t": 432.5,
+   "fin": 440.1
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "Nobody will understand Average of Payment. I rename it Average payment.",
+   "texte": "Ce nom, « Moyenne de Payment », personne ne le comprendra. Je le renomme « Paiement moyen ».",
+   "id": 51,
+   "t": 440.9,
+   "fin": 448.0
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "I add a description: what this number means.",
+   "texte": "J'ajoute une description : ce que mesure ce chiffre.",
+   "id": 52,
+   "t": 448.8,
+   "fin": 452.8
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "And its column type: it is an amount, I choose Currency.",
+   "texte": "Et son type de colonne : c'est un montant, je choisis « Devise ».",
+   "id": 53,
+   "t": 453.6,
+   "fin": 458.6
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "Feedback Account Rating simply becomes Rating, with its description: from 1 to 5.",
+   "texte": "« Feedback - Account → Rating » devient simplement « Note », avec sa description : de 1 à 5.",
+   "id": 54,
+   "t": 459.4,
+   "fin": 466.5
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "I save. The table now speaks business language: average payment, in dollars.",
+   "texte": "J'enregistre. Le tableau parle maintenant le langage métier : « Paiement moyen », en dollars.",
+   "id": 56,
+   "t": 467.3,
+   "fin": 474.5
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "Thanks to the link to the accounts table, clicking an ID opens the account details: that is click exploration.",
+   "texte": "Grâce au lien vers la table des comptes, un clic sur un identifiant ouvre la fiche du compte : c'est l'exploration au clic.",
+   "id": 57,
+   "t": 475.3,
+   "fin": 484.8
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "In a new question, columns have their clear names, and their description shows on hover.",
+   "texte": "Dans une nouvelle question, les colonnes ont leurs noms clairs, et leur description s'affiche au survol.",
+   "id": 58,
+   "t": 485.6,
+   "fin": 493.6
+  },
+  {
+   "partie": "p4",
+   "image": "demo:metadonnees",
+   "texte_en": "In search, the model comes up with its description. And Metabot reads these same names and descriptions to pick the right column.",
+   "texte": "Dans la recherche, le modèle apparaît avec sa description. Et ce sont ces mêmes noms et descriptions que Metabot lit pour choisir la bonne colonne.",
+   "id": 59,
+   "t": 494.4,
+   "fin": 505.7
+  },
+  {
+   "partie": "p5",
+   "image": "diapo:section5",
+   "texte_en": "Part five: a model that is always up to date.",
+   "texte": "Cinquième partie : un modèle toujours à jour.",
+   "id": 60,
+   "t": 507.5,
+   "fin": 511.0
+  },
+  {
+   "partie": "p5",
+   "image": "anim:recalcul",
+   "texte_en": "A model does not store a copy of the data: it keeps the recipe.",
+   "texte": "Un modèle ne stocke pas de copie des données : il garde la recette.",
+   "id": 61,
+   "t": 511.5,
+   "fin": 516.7
+  },
+  {
+   "partie": "p5",
+   "image": "anim:recalcul",
+   "texte_en": "For each question, Metabase reruns the model's query on the database, then applies the question's steps. Each question starts from fresh data.",
+   "texte": "À chaque question, Metabase relance la requête du modèle sur la base, puis applique les étapes de la question. Chaque question part donc des données à jour.",
+   "id": 62,
+   "t": 517.2,
+   "fin": 529.2
+  },
+  {
+   "partie": "p5",
+   "image": "demo:sql",
+   "texte_en": "The proof: in a question's notebook, Show the SQL shows the query sent. The whole model query is inside, with its 1,000 rule.",
+   "texte": "La preuve : dans le notebook d'une question, le bouton « Afficher le SQL » montre la requête envoyée. On y retrouve toute la requête du modèle, avec sa règle des 1 000.",
+   "id": 63,
+   "t": 529.7,
+   "fin": 542.6
+  },
+  {
+   "partie": "p5",
+   "image": "anim:persistance",
+   "texte_en": "If a model is heavy and widely used, an administrator can turn on model persistence: Metabase stores its result in the database and refreshes it on a schedule.",
+   "texte": "Si un modèle est lourd et très utilisé, un administrateur peut activer la persistance : Metabase stocke alors son résultat dans la base, et l'actualise selon un planning.",
+   "id": 64,
+   "t": 543.4,
+   "fin": 556.5
+  },
+  {
+   "partie": "p6",
+   "image": "diapo:section6",
+   "texte_en": "To go further: alternatives to models.",
+   "texte": "Pour aller plus loin : les alternatives au modèle.",
+   "id": 65,
+   "t": 558.0,
+   "fin": 561.8
+  },
+  {
+   "partie": "p6",
+   "image": "anim:alternatives",
+   "texte_en": "The model is not the only tool for a source of truth.",
+   "texte": "Le modèle n'est pas le seul outil pour bâtir une source de vérité.",
+   "id": 66,
+   "t": 562.3,
+   "fin": 567.4
+  },
+  {
+   "partie": "p6",
+   "image": "anim:alternatives",
+   "texte_en": "Transforms, in the Data Studio, write their result into a real table in your database, rebuilt on a schedule. Recommended for large volumes, managed by admins or the data team.",
+   "texte": "Les transformations, dans le Studio de données, écrivent leur résultat dans une vraie table de votre base, recalculée selon un planning. C'est la voie conseillée pour les gros volumes, gérée par les administrateurs ou l'équipe data.",
+   "id": 67,
+   "t": 567.9,
+   "fin": 585.7
+  },
+  {
+   "partie": "p6",
+   "image": "anim:alternatives",
+   "texte_en": "And for an official calculation, like revenue or a satisfaction rate, there are metrics: a formula defined once, used by everyone.",
+   "texte": "Et pour un calcul officiel, comme un chiffre d'affaires ou un taux de satisfaction, il y a les métriques : une formule définie une fois, utilisée par tous.",
+   "id": 68,
+   "t": 586.2,
+   "fin": 598.1
+  },
+  {
+   "partie": "p6",
+   "image": "anim:alternatives",
+   "texte_en": "The model remains the simplest way to prepare a clean source without leaving Metabase.",
+   "texte": "Le modèle, lui, reste la façon la plus simple de préparer une source propre, sans quitter Metabase.",
+   "id": 69,
+   "t": 598.6,
+   "fin": 606.2
+  },
+  {
+   "partie": "recap",
+   "image": "diapo:recap",
+   "texte_en": "In summary:",
+   "texte": "En résumé :",
+   "id": 70,
+   "t": 607.7,
+   "fin": 609.7
+  },
+  {
+   "partie": "recap",
+   "image": "diapo:recap",
+   "texte_en": "A model is data preparation done once: joins, calculations, business logic.",
+   "texte": "Un modèle, c'est une préparation de données faite une seule fois : jointures, calculs, logique métier.",
+   "id": 71,
+   "t": 610.2,
+   "fin": 618.0
+  },
+  {
+   "partie": "recap",
+   "image": "diapo:recap",
+   "texte_en": "You build it like a question, or turn an existing question into one, and you use it like a table.",
+   "texte": "On le construit comme une question, ou on transforme une question existante, et on l'utilise comme une table.",
+   "id": 72,
+   "t": 618.5,
+   "fin": 626.9
+  },
+  {
+   "partie": "recap",
+   "image": "diapo:recap",
+   "texte_en": "Its metadata makes it clear for everyone, including Metabot.",
+   "texte": "Ses métadonnées le rendent clair pour tous, Metabot compris.",
+   "id": 73,
+   "t": 627.4,
+   "fin": 632.0
+  },
+  {
+   "partie": "recap",
+   "image": "diapo:recap",
+   "texte_en": "It is recalculated for each question: your numbers stay up to date.",
+   "texte": "Et il est recalculé à chaque question : vos chiffres restent à jour.",
+   "id": 74,
+   "t": 632.5,
+   "fin": 637.7
+  }
+ ]
+}

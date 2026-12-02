@@ -1,0 +1,49 @@
+{
+ "titre": "Modèles Metabase : une source unique de vérité pour vos questions",
+ "titre_miniature": "Les modèles\nsource unique de vérité",
+ "playlist": "Intermédiaire",
+ "rang_propose": 9,
+ "rang_justification": "Reprend la place de l'actuelle n° 09 (même sujet, refait entièrement) : après les jointures (n° 07-08), dont le modèle réutilise le geste, et avant les métriques (n° 10), présentées dans la vidéo comme l'outil complémentaire pour un calcul officiel.",
+ "description": "Les modèles comptent parmi les fonctionnalités les plus importantes de Metabase. Partant d'un cas simple (la satisfaction client selon le profil des comptes), cette vidéo montre pourquoi préparer ses données une seule fois, dans un modèle, plutôt que de refaire jointures et calculs dans chaque question.\n\nDans cette vidéo :\n• Le problème : trois tables brutes de trois outils, à croiser et à préparer, et des questions qui refont toutes le même travail\n• Le modèle, source unique de vérité : construit comme une question, utilisé comme une table\n• Créer un modèle dans le notebook : résumé, jointures, logique métier en colonnes personnalisées\n• Poser plusieurs questions à partir du modèle\n• Transformer en modèle une question déjà construite\n• Les métadonnées : noms, descriptions, type de colonne, lien vers une table ; leur effet sur l'affichage, l'exploration au clic, la recherche et Metabot\n• Un modèle toujours à jour : recalculé à chaque question (persistance citée)\n• Pour aller plus loin : transformations et métriques\n\nÀ voir avant : « Jointures dans Metabase : de RECHERCHEX à la base de données » (Intermédiaire, n° 07) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/models\n\n#Metabase #Modèles #AnalyseDeDonnées #SourceDeVérité",
+ "hashtags": [
+  "#Metabase",
+  "#Modèles",
+  "#AnalyseDeDonnées",
+  "#SourceDeVérité"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/data-modeling/models",
+  "https://www.metabase.com/docs/latest/data-modeling/model-persistence",
+  "https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview",
+  "https://www.metabase.com/docs/latest/data-modeling/semantic-layer/metrics",
+  "https://www.metabase.com/docs/latest/ai/configure-metabot-context",
+  "https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/models"
+ ],
+ "prerequis": [
+  "Jointures dans Metabase : de RECHERCHEX à la base de données",
+  "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
+ ],
+ "duree_s": 632.77,
+ "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
+ "pro_enterprise": false,
+ "remplace": [
+  "2-intermediaire/09 - Modèles Metabase - une source de données propre et réutilisable.mp4"
+ ],
+ "slug": "models-single-source-of-truth",
+ "alternatives_choix": "La demande « les modèles qui sont une alternative aux modèles » est interprétée comme les TRANSFORMATIONS : la documentation de la version filmée (doc_fr/data-modeling/models/models.html) dit en tête « Envisagez les transformations comme alternative » et, dans « Convertir un modèle en transformation », que « les transformations sont les successeurs des modèles » (une table réellement écrite dans la base, actualisée selon un planning) ; model-persistence.html recommande aussi les transformations plutôt que la persistance. Les MÉTRIQUES sont citées en complément (un calcul officiel défini une fois), comme la n° 10 de la playlist. Rien de l'administration ni du Studio de données n'est filmé : un schéma animé compare modèle, transformation et métrique.",
+ "ecarts_connus": [
+  "Données de la base d'exemple en anglais (tables Feedback, Accounts, Invoices ; colonnes Payment, Rating, Plan…), citées telles qu'à l'écran ; « Payment » est lu à la française par la voix.",
+  "La colonne « Client satisfait » remplace l'« ancienneté » de l'ancienne vidéo : dans la base d'exemple, toutes les réponses arrivent environ deux mois après la création du compte (ancienneté constante, inutilisable).",
+  "Les notes moyennes de la base d'exemple sont très proches d'un groupe à l'autre (3,36 à 3,44) : la démonstration porte sur la méthode, pas sur un résultat marquant.",
+  "« Afficher les détails » sur un Account ID ouvre la table Accounts filtrée sur ce compte (une ligne), appelée « fiche du compte » par la voix ; la pastille de filtre « ID is 11 » (non traduite en 0.65.8) est affichée « ID est 11 ».",
+  "Page « Modèles » vide : la vidéo YouTube intégrée et sa miniature sont masquées à l'affichage (aucun appel YouTube).",
+  "Le menu « + Nouveau » affiche « Exploration IA » (non cliqué) ; l'aide de la fonction case() s'ouvre sous l'expression pendant la saisie (comportement réel de l'éditeur).",
+  "Sans sous-titres (non demandés).",
+  "La persistance des modèles est citée sans démonstration (administration exclue) ; la documentation de la version filmée annonce qu'elle sera remplacée à terme par les transformations, ce que la vidéo n'affirme pas (elle présente les transformations comme la voie conseillée pour les gros volumes).",
+  "Fond du motion design repris de la série (R2 / kpi-cards) : légères rayures fantômes héritées, non retouchées pour rester identique aux autres refontes.",
+  "Prononciations à la française de quelques noms de la base d'exemple (« Payment », « Rating ») ; « Modèles » corrigé (réplique 45 régénérée).",
+  "Règle 7 (lisibilité des gestes) appliquée après rendu par figer_ralentir.py, en 6 passes : 103 images figées, 114 ralentis et 51 trajets du curseur recomposés (+110 s au total) ; la voix est décalée dans les blancs, jamais ralentie. Plus aucun clic enchaîné à moins de 0,8 s. Trajets vifs restants, expliqués dans audit.md : mouvements de caméra des zooms, petits repositionnements pendant la saisie dans les zooms, et les deux glisser de la poignée du notebook (le bouton suit le curseur, la recomposition laisserait des fantômes).",
+  "Durée 10 min 33 s, au-delà des 8-10 min visées : c'est l'effet de la règle 7. Le contenu n'a pas changé depuis la version de 8 min 43 s.",
+  "Métadonnées : les filtres et Metabot sont cités et montrés en motion design, pas dans l'interface. Metabot demande une configuration IA par un administrateur, et l'administration est exclue."
+ ]
+}

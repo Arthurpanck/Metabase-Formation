@@ -15,8 +15,14 @@ spec.json = {
   "trajets": [{"t0": 36.3, "t1": 36.4, "duree": 0.7, "a": [1640, 360], "b": [585, 800]}],
        # le curseur SAUTE de a (image t0, dernière où il y est) à b (image t1, première où il y est, à 1/30 s près) :
        # l'intervalle [t0, t1] est remplacé par `duree` s où le vrai curseur (découpé sur l'image t0)
-       # glisse de a à b sur l'image nettoyée (fond de t1 sous a, fond de t0 sous b), avec accélération et freinage
+       # glisse de a à b sur l'image nettoyée (fond de t1 sous a, fond de t0 sous b), avec accélération et freinage ;
+       # "fond": "t0" : le curseur glisse sur l'image t0 (seul le curseur de a en est effacé, par l'image t1) et l'écran
+       # ne change qu'à l'arrivée (image t1) : à préférer quand l'écran change pendant le saut (menu qui s'ouvre, texte
+       # saisi, survol) : le fond t1 montrerait l'effet avant le geste et laisserait des fantômes
   "ancres_fin": [33.0]     # (facultatif) le morceau de voix qui contient cet instant d'entrée est calé sur sa FIN
+  "deplacer_voix": [{"debut": 40.1, "fin": 41.9, "vers": 47.0}]
+       # (facultatif) la voix de [debut, fin] (instants d'entrée, une réplique entière) est posée à M(vers) : pour la
+       # remettre sur son geste quand l'image a été allongée ou coupée (trajet dont t1 - t0 > duree) ; l'image ne change pas
 }
 Les instants (gels, ralentis, repliques) sont ceux de la vidéo d'entrée. Une réplique ajoutée est mise au niveau de la
 parole voisine ; l'outil signale tout chevauchement avec la voix d'origine. Image : on répète des images (pas
@@ -132,9 +138,19 @@ class Trajet:
             m = cv2.dilate(m, np.ones((3, 3), np.uint8)); m = cv2.GaussianBlur(m, (3, 3), 0)
         except ImportError:
             pass
+        if T.get('fond') == 't0':                          # fond = image t0, curseur de a remplacé par l'image t1
+            fond = [p.copy() for p in F0]
+            m2 = m[::2, ::2]
+            for k, q in ((0, 1), (1, 2), (2, 2)):
+                mm = m if q == 1 else m2
+                X0, Y0 = x0 // q, y0 // q
+                h, w = mm.shape
+                fond[k][Y0:Y0 + h, X0:X0 + w] = F0[k][Y0:Y0 + h, X0:X0 + w] * (1 - mm) + F1[k][Y0:Y0 + h, X0:X0 + w] * mm
         self.sprite = [F0[0][y0:y1, x0:x1], F0[1][y0 // 2:y1 // 2, x0 // 2:x1 // 2], F0[2][y0 // 2:y1 // 2, x0 // 2:x1 // 2]]
         self.m = m; self.m2 = m[::2, ::2][:self.sprite[1].shape[0], :self.sprite[1].shape[1]]
         self.off = (x0 - ax, y0 - ay)
+        if float(m.sum()) < 1:
+            print(f"  ATTENTION trajet {T['t0']}-{T['t1']} : le curseur n'a pas quitté a entre les deux images (instant à recaler à l'image près)")
         self.a, self.b, self.fond = (ax, ay), (bx, by), fond
         # avant le départ et après l'arrivée : immobile 0,15 s (le temps de voir où il part et où il arrive)
     def image(self, u):
@@ -188,7 +204,10 @@ def main():
     plan = []
     for (s0, s1) in mx:
         o = C.M(s0)
-        if any(s0 <= t <= s1 for t in spec.get('ancres_fin', [])):
+        dv = next((d for d in spec.get('deplacer_voix', []) if float(d['debut']) <= s0 < float(d['fin'])), None)
+        if dv:
+            o = C.M(float(dv['vers'])) + (s0 - float(dv['debut']))
+        elif any(s0 <= t <= s1 for t in spec.get('ancres_fin', [])):
             o = C.M(s1) - (s1 - s0)
         o = max(o, fin_prec + 0.02)
         seg = a[int(s0 * SR):int(s1 * SR)]
