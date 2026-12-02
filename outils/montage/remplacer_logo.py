@@ -12,7 +12,10 @@ spec.json = {
      "x0": 104, "y0": 92, "pas": 20, "r": 7,      # centre du point en haut à gauche de la grille, pas, rayon (px de sortie)
      "ancien": ["..o..", "ooxoo", ...], "damier": true,   # motif rendu (damier : « o » plein quand (i+j) pair)
      "nouveau": ["..o..", "xooox", ...],
-     "plein": [255, 255, 255]           # facultatif : couleur des points pleins (défaut : celle relevée sur l'image)
+     "plein": [255, 255, 255],          # facultatif : couleur des points pleins (défaut : celle relevée sur l'image)
+     "cible": {"x0": 793.3, "y0": 254.0, "pas": 8.1, "r": 2.8}   # facultatif : le nouveau motif est dessiné sur une
+         # AUTRE grille (autre nombre de lignes / colonnes, pas fractionnaire admis) : l'ancien logo est effacé (fond médian
+         # du bord de la zone, à réserver aux fonds unis) et le nouveau, anticrénelé, prend les couleurs plein / pâle relevées
   }],
   "images": [{"de": 984, "a": 985, "par": 983}]   # facultatif : images n° de..a (incluses) remplacées par l'image n° par
                                                  # (par < de) : retire un « flash » d'une ou deux images ; "logos" peut être vide
@@ -47,6 +50,8 @@ def classes(motif, damier):
 
 def preparer(L, ref):
     """renvoie (zone, delta, points) : delta = L' − L sur la zone ; points = [(cy, cx, contraste_ref)] pour mesurer k"""
+    if L.get('cible'):
+        return preparer_cible(L, ref)
     x0, y0, p, r = L['x0'], L['y0'], L['pas'], L['r']
     ca, cn = classes(L['ancien'], L.get('damier', True)), classes(L['nouveau'], False)
     R = r + 6
@@ -98,6 +103,44 @@ def preparer(L, ref):
     return dict(zone=(zx0, zy0, zx1, zy1), delta=delta, pts=pts, R=R, coeur=coeur, anneau=anneau, change=change,
                 couleurs={k: [round(float(x)) for x in v] for k, v in coul.items()},
                 couleurs_nouvelles={k: [round(float(x)) for x in v] for k, v in coul_n.items()})
+
+
+def preparer_cible(L, ref):
+    """ancien motif (grille x0, y0, pas, r, pas fractionnaire admis) effacé, nouveau motif dessiné sur la grille « cible »"""
+    x0, y0, p, r = L['x0'], L['y0'], L['pas'], L['r']
+    C = L['cible']; ca, cn = classes(L['ancien'], L.get('damier', False)), classes(L['nouveau'], False)
+    R = int(r) + 6
+    yy, xx = np.mgrid[-R:R + 1, -R:R + 1]; dist = np.hypot(yy, xx)
+    anneau = (dist >= r + 2.5) & (dist <= r + 5.5); coeur = dist <= max(1.0, r - 1.5)
+    cen = lambda i, j: (int(round(y0 + i * p)), int(round(x0 + j * p)))
+    xs = [x0, x0 + p * (max(len(l) for l in L['ancien']) - 1), C['x0'], C['x0'] + C['pas'] * (max(len(l) for l in L['nouveau']) - 1)]
+    ys = [y0, y0 + p * (len(L['ancien']) - 1), C['y0'], C['y0'] + C['pas'] * (len(L['nouveau']) - 1)]
+    m = R + 4
+    zx0, zy0, zx1, zy1 = int(min(xs)) - m, int(min(ys)) - m, int(max(xs)) + m + 1, int(max(ys)) + m + 1
+    Z = ref[zy0:zy1, zx0:zx1].copy()
+    bord = np.concatenate([Z[0], Z[-1], Z[:, 0], Z[:, -1]])
+    fond = np.median(bord, 0)
+    coul = {}
+    for k_ in ('plein', 'pale'):
+        v = [ref[cy - R:cy + R + 1, cx - R:cx + R + 1][coeur].mean(0) for (i, j), c in ca.items() if c == k_ for cy, cx in [cen(i, j)]]
+        coul[k_] = np.mean(v, 0)
+    if L.get('plein') is not None:
+        coul['plein'] = np.array(L['plein'], np.float32)
+    A = Z.copy(); pts = []
+    gy, gx = np.mgrid[zy0:zy1, zx0:zx1]
+    for (i, j), c in ca.items():
+        cy, cx = cen(i, j)
+        q = ref[cy - R:cy + R + 1, cx - R:cx + R + 1]
+        e = q[coeur].mean(0) - q[anneau].mean(0)
+        if np.abs(e).max() > 20:
+            pts.append((cy, cx, e))
+        A[np.hypot(gy - (y0 + i * p), gx - (x0 + j * p)) <= r + 2.2] = fond
+    for (i, j), c in cn.items():
+        d = np.hypot(gy - (C['y0'] + i * C['pas']), gx - (C['x0'] + j * C['pas']))
+        a = np.clip(C['r'] + 0.5 - d, 0, 1)[..., None]
+        A = A * (1 - a) + coul[c] * a
+    return dict(zone=(zx0, zy0, zx1, zy1), delta=A - Z, pts=pts, R=R, coeur=coeur, anneau=anneau, change=list(cn.items()),
+                couleurs={k: [round(float(x)) for x in v] for k, v in coul.items()}, couleurs_nouvelles={'fond': [round(float(x)) for x in fond]})
 
 
 def opacite(img, P):

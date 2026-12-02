@@ -76,11 +76,28 @@ html,body{{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:Lato}
 .merci{{position:absolute;left:930px;width:760px;top:232px;text-align:center;color:#002F54;font-weight:700;font-size:60px;letter-spacing:-.5px;white-space:nowrap}}
 """
 LOGO = """<svg width="38" height="50" viewBox="0 0 66 85" fill="#509EE3"><g>
-<circle cx="8" cy="8" r="5"/><circle cx="25" cy="8" r="5"/><circle cx="41" cy="8" r="5"/><circle cx="58" cy="8" r="5"/>
-<circle cx="8" cy="25" r="5"/><circle cx="25" cy="25" r="5"/><circle cx="41" cy="25" r="5" opacity=".35"/><circle cx="58" cy="25" r="5"/>
-<circle cx="8" cy="42" r="5"/><circle cx="25" cy="42" r="5" opacity=".35"/><circle cx="41" cy="42" r="5"/><circle cx="58" cy="42" r="5"/>
-<circle cx="8" cy="59" r="5"/><circle cx="25" cy="59" r="5" opacity=".35"/><circle cx="41" cy="59" r="5" opacity=".35"/><circle cx="58" cy="59" r="5"/>
-<circle cx="8" cy="76" r="5"/><circle cx="25" cy="76" r="5" opacity=".35"/><circle cx="41" cy="76" r="5" opacity=".35"/><circle cx="58" cy="76" r="5"/></g></svg>"""
+<circle cx="33" cy="8" r="5" opacity=".35"/>
+<circle cx="8" cy="22.2" r="5"/>
+<circle cx="20.5" cy="22.2" r="5" opacity=".35"/>
+<circle cx="33" cy="22.2" r="5" opacity=".35"/>
+<circle cx="45.5" cy="22.2" r="5" opacity=".35"/>
+<circle cx="58" cy="22.2" r="5"/>
+<circle cx="8" cy="36.4" r="5"/>
+<circle cx="20.5" cy="36.4" r="5"/>
+<circle cx="33" cy="36.4" r="5" opacity=".35"/>
+<circle cx="45.5" cy="36.4" r="5"/>
+<circle cx="58" cy="36.4" r="5"/>
+<circle cx="8" cy="50.6" r="5"/>
+<circle cx="20.5" cy="50.6" r="5" opacity=".35"/>
+<circle cx="33" cy="50.6" r="5"/>
+<circle cx="45.5" cy="50.6" r="5" opacity=".35"/>
+<circle cx="58" cy="50.6" r="5"/>
+<circle cx="8" cy="64.8" r="5"/>
+<circle cx="20.5" cy="64.8" r="5" opacity=".35"/>
+<circle cx="33" cy="64.8" r="5" opacity=".35"/>
+<circle cx="45.5" cy="64.8" r="5" opacity=".35"/>
+<circle cx="58" cy="64.8" r="5"/>
+<circle cx="33" cy="79" r="5" opacity=".35"/></g></svg>"""  # vrai motif Metabase (5 × 6)
 GEM = """<svg width="30" height="30" viewBox="0 0 16 16" fill="#509EE3"><path d="M4 1.5h8l3.5 4L8 15 .5 5.5zM2.6 5.5h3.1L7.2 12zM8 12.9 6.1 5.5h3.8zM10.3 5.5h3.1L8.8 12zM5 2.5 3 4.6h2.4zm6 0-.4 2.1H13zm-1.5-.1h-3L6 4.6h4z"/></svg>"""
 
 
