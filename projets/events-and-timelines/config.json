@@ -1,0 +1,64 @@
+{
+ "titre": "Les événements et chronologies",
+ "source": null,
+ "_creation": "création originale (refonte R3) : pas de vidéo d'origine ; storyboard.json donne les instants cibles, puis la voix FR recale les actions",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand"
+ },
+ "donnees": {
+  "chronologie_nom": "Événements commerciaux",
+  "chronologie_description": "Lancements, promotions, incidents et changements de prix",
+  "chronologie_initiale": [
+   [
+    "Lancement de la gamme Pro",
+    "2026-10-05",
+    "Trois nouveaux produits haut de gamme.",
+    "star"
+   ],
+   [
+    "Webinaire clients",
+    "2027-03-16",
+    "Présentation de la nouvelle gamme aux clients professionnels.",
+    "event"
+   ],
+   [
+    "Panne du site de paiement",
+    "2027-06-14",
+    "",
+    "star"
+   ]
+  ],
+  "creer_chronologie": true
+ },
+ "montage": {
+  "duree": 200,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [],
+  "cartes": []
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}

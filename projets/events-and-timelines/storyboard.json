@@ -1,0 +1,388 @@
+{
+ "_doc": "Création originale (refonte R3) : ce storyboard est la RÉFÉRENCE DE TEMPO provisoire. t / fin = créneau de chaque réplique ; texte = brouillon FR ; texte_en = intention avec libellés anglais (pivot de glossaire.py). Après la voix, les t sont recalculés depuis les durées réelles des clips (caler.py) et les actions de scenes.js suivent les mots (mots/NN.json). Sources : doc_fr/exploration-and-organization/events-and-timelines.html.",
+ "source": null,
+ "creation": true,
+ "duree": 304.9,
+ "plans": [
+  {
+   "segment": "A",
+   "debut": 0.3,
+   "fin": 30.21,
+   "plan": "fenêtre : tableau de bord « Suivi des ventes », le problème (bond de janvier 2027)"
+  },
+  {
+   "segment": "B",
+   "debut": 30.71,
+   "fin": 46.74,
+   "plan": "carte : plan de la vidéo"
+  },
+  {
+   "segment": "C",
+   "debut": 47.24,
+   "fin": 96.8,
+   "plan": "carte : schéma événement / chronologie / collection / droits"
+  },
+  {
+   "segment": "D",
+   "debut": 97.3,
+   "fin": 100.74,
+   "plan": "carte de section 1 : créer depuis un graphique"
+  },
+  {
+   "segment": "E",
+   "debut": 101.24,
+   "fin": 168.34,
+   "plan": "fenêtre : question « Chiffre d'affaires par mois », panneau des événements, création, enregistrement"
+  },
+  {
+   "segment": "F",
+   "debut": 168.84,
+   "fin": 173.09,
+   "plan": "carte de section 2 : depuis une collection"
+  },
+  {
+   "segment": "G",
+   "debut": 173.59,
+   "fin": 215.6,
+   "plan": "fenêtre : collection « Ventes », chronologie, créer, modifier, archiver"
+  },
+  {
+   "segment": "H",
+   "debut": 216.1,
+   "fin": 219.61,
+   "plan": "carte de section 3 : sur un tableau de bord"
+  },
+  {
+   "segment": "I",
+   "debut": 220.11,
+   "fin": 261.3,
+   "plan": "fenêtre : tableau de bord, menu « … » > Événements, carte"
+  },
+  {
+   "segment": "J",
+   "debut": 261.8,
+   "fin": 281.69,
+   "plan": "carte : idées d'utilisation"
+  },
+  {
+   "segment": "K",
+   "debut": 282.19,
+   "fin": 304.38,
+   "plan": "carte : récapitulatif"
+  }
+ ],
+ "phrases": [
+  {
+   "t": 0.3,
+   "fin": 5.37,
+   "segment": "A",
+   "texte_en": "Here is the sales dashboard of our online store.",
+   "texte": "Voici le tableau de bord des ventes de notre boutique en ligne.",
+   "intention_fr": "Voici le tableau de bord des ventes de notre boutique en ligne."
+  },
+  {
+   "t": 5.87,
+   "fin": 12.79,
+   "segment": "A",
+   "texte_en": "In January 2027, revenue jumps by more than 50 %. And the average order value too.",
+   "texte": "En janvier 2027, le chiffre d'affaires bondit de plus de 50 %. Et le panier moyen aussi.",
+   "intention_fr": "En janvier 2027, le chiffre d'affaires bondit de plus de 50 %. Et le panier moyen aussi."
+  },
+  {
+   "t": 13.29,
+   "fin": 21.91,
+   "segment": "A",
+   "texte_en": "What happened that month? Today the team knows. In six months, nobody will remember.",
+   "texte": "Que s'est-il passé ce mois-là ? Aujourd'hui, l'équipe le sait. Dans six mois, plus personne ne s'en souviendra.",
+   "intention_fr": "Que s'est-il passé ce mois-là ? Aujourd'hui, l'équipe le sait. Dans six mois, plus personne ne s'en souviendra."
+  },
+  {
+   "t": 22.41,
+   "fin": 30.21,
+   "segment": "A",
+   "texte_en": "That's what events are for: keep track of what happened, right on your charts.",
+   "texte": "Les événements servent à ça : garder la trace de ce qui s'est passé, directement sur vos graphiques.",
+   "intention_fr": "Les événements servent à ça : garder la trace de ce qui s'est passé, directement sur vos graphiques."
+  },
+  {
+   "t": 30.71,
+   "fin": 46.74,
+   "segment": "B",
+   "texte_en": "Agenda: events and timelines, create events from a chart or a collection, edit, archive, show them on a dashboard, use cases.",
+   "texte": "Au programme : ce qu'est un événement et une chronologie, comment en créer depuis un graphique ou une collection, les modifier, les archiver, les afficher sur un tableau de bord, et quelques idées d'utilisation.",
+   "intention_fr": "Au programme : ce qu'est un événement et une chronologie, comment en créer depuis un graphique ou une collection, les modifier, les archiver, les afficher sur un tableau de bord, et quelques idées d'utilisation."
+  },
+  {
+   "t": 47.24,
+   "fin": 52.61,
+   "segment": "C",
+   "texte_en": "An event is a date, a title, a description and an icon.",
+   "texte": "Un événement, c'est une date, un nom, une description et une icône.",
+   "intention_fr": "Un événement, c'est une date, un nom, une description et une icône."
+  },
+  {
+   "t": 53.11,
+   "fin": 62.54,
+   "segment": "C",
+   "texte_en": "Metabase shows it on time series charts: an icon along the x-axis, and a vertical line on hover.",
+   "texte": "Metabase l'affiche sur les graphiques temporels : une icône sous l'axe, à la bonne date, et une ligne verticale au survol.",
+   "intention_fr": "Metabase l'affiche sur les graphiques temporels : une icône sous l'axe, à la bonne date, et une ligne verticale au survol."
+  },
+  {
+   "t": 63.04,
+   "fin": 75.96,
+   "segment": "C",
+   "texte_en": "Events are grouped in timelines. One for sales, one for technical incidents, for example.",
+   "texte": "Les événements sont regroupés dans des chronologies, que l'interface appelle aussi « timelines ». Une pour le commercial, une pour les incidents techniques, par exemple.",
+   "intention_fr": "Les événements sont regroupés dans des chronologies, que l'interface appelle aussi « timelines ». Une pour le commercial, une pour les incidents techniques, par exemple."
+  },
+  {
+   "t": 76.46,
+   "fin": 86.49,
+   "segment": "C",
+   "texte_en": "A timeline lives in a collection, like a question. Here, Événements commerciaux in the Ventes collection.",
+   "texte": "Une chronologie est rangée dans une collection, comme une question. Ici, « Événements commerciaux » dans la collection « Ventes ».",
+   "intention_fr": "Une chronologie est rangée dans une collection, comme une question. Ici, « Événements commerciaux » dans la collection « Ventes »."
+  },
+  {
+   "t": 86.99,
+   "fin": 96.8,
+   "segment": "C",
+   "texte_en": "Who sees its events? Anyone with View access to the collection. To add or edit events you need Curate access.",
+   "texte": "Qui voit ses événements ? Toute personne qui a accès à la collection. Pour en ajouter ou en modifier, il faut pouvoir la gérer.",
+   "intention_fr": "Qui voit ses événements ? Toute personne qui a accès à la collection. Pour en ajouter ou en modifier, il faut pouvoir la gérer."
+  },
+  {
+   "t": 97.3,
+   "fin": 100.74,
+   "segment": "D",
+   "texte_en": "Let's create an event from a chart.",
+   "texte": "Créons un événement, depuis un graphique.",
+   "intention_fr": "Créons un événement, depuis un graphique."
+  },
+  {
+   "t": 101.24,
+   "fin": 107.86,
+   "segment": "E",
+   "texte_en": "On the dashboard, I click the chart title to open the question.",
+   "texte": "Sur le tableau de bord, je clique sur le titre du graphique pour ouvrir la question.",
+   "intention_fr": "Sur le tableau de bord, je clique sur le titre du graphique pour ouvrir la question."
+  },
+  {
+   "t": 108.36,
+   "fin": 113.8,
+   "segment": "E",
+   "texte_en": "Bottom right, the calendar icon opens the events sidebar.",
+   "texte": "En bas à droite, l'icône calendrier ouvre le panneau des événements.",
+   "intention_fr": "En bas à droite, l'icône calendrier ouvre le panneau des événements."
+  },
+  {
+   "t": 114.3,
+   "fin": 123.96,
+   "segment": "E",
+   "texte_en": "The timeline already has three events, but it's unchecked, and nothing explains January.",
+   "texte": "La chronologie « Événements commerciaux » contient déjà trois événements, mais elle est décochée, et rien n'explique janvier.",
+   "intention_fr": "La chronologie « Événements commerciaux » contient déjà trois événements, mais elle est décochée, et rien n'explique janvier."
+  },
+  {
+   "t": 124.46,
+   "fin": 127.6,
+   "segment": "E",
+   "texte_en": "I click Create event.",
+   "texte": "Je clique sur « Créer un événement ».",
+   "intention_fr": "Je clique sur « Créer un événement »."
+  },
+  {
+   "t": 128.1,
+   "fin": 131.39,
+   "segment": "E",
+   "texte_en": "The event name: Nouvelle grille tarifaire.",
+   "texte": "Le nom : « Nouvelle grille tarifaire ».",
+   "intention_fr": "Le nom : « Nouvelle grille tarifaire »."
+  },
+  {
+   "t": 131.89,
+   "fin": 134.51,
+   "segment": "E",
+   "texte_en": "The date: January 1, 2027.",
+   "texte": "La date : le 1er janvier 2027.",
+   "intention_fr": "La date : le 1er janvier 2027."
+  },
+  {
+   "t": 135.01,
+   "fin": 140.37,
+   "segment": "E",
+   "texte_en": "A description for context: prices up about 45 %.",
+   "texte": "Une description, pour le contexte : hausse des prix d'environ 45 %.",
+   "intention_fr": "Une description, pour le contexte : hausse des prix d'environ 45 %."
+  },
+  {
+   "t": 140.87,
+   "fin": 143.2,
+   "segment": "E",
+   "texte_en": "An icon, then Create.",
+   "texte": "Une icône, puis « Créer ».",
+   "intention_fr": "Une icône, puis « Créer »."
+  },
+  {
+   "t": 143.7,
+   "fin": 152.84,
+   "segment": "E",
+   "texte_en": "The event appears along the x-axis, right on the January jump, with the three others: Metabase checked the timeline.",
+   "texte": "L'événement apparaît sous l'axe, pile sur le saut de janvier, avec les trois autres : Metabase a coché la chronologie.",
+   "intention_fr": "L'événement apparaît sous l'axe, pile sur le saut de janvier, avec les trois autres : Metabase a coché la chronologie."
+  },
+  {
+   "t": 153.34,
+   "fin": 156.85,
+   "segment": "E",
+   "texte_en": "On hover, its name and date are shown.",
+   "texte": "Au survol, son nom et sa date s'affichent.",
+   "intention_fr": "Au survol, son nom et sa date s'affichent."
+  },
+  {
+   "t": 157.35,
+   "fin": 168.34,
+   "segment": "E",
+   "texte_en": "To keep it with the question everywhere, including the dashboard, I save it: Save, Replace original question.",
+   "texte": "Pour qu'il suive la question partout, y compris sur le tableau de bord, je l'enregistre : « Sauvegarder », « Remplacer la question d'origine ».",
+   "intention_fr": "Pour qu'il suive la question partout, y compris sur le tableau de bord, je l'enregistre : « Sauvegarder », « Remplacer la question d'origine »."
+  },
+  {
+   "t": 168.84,
+   "fin": 173.09,
+   "segment": "F",
+   "texte_en": "You can also manage events from the collection.",
+   "texte": "Les événements se gèrent aussi depuis la collection.",
+   "intention_fr": "Les événements se gèrent aussi depuis la collection."
+  },
+  {
+   "t": 173.59,
+   "fin": 181.92,
+   "segment": "G",
+   "texte_en": "In Ventes, the calendar icon at the top right opens the timeline, newest first.",
+   "texte": "Dans « Ventes », l'icône calendrier, en haut à droite, ouvre la chronologie, du plus récent au plus ancien.",
+   "intention_fr": "Dans « Ventes », l'icône calendrier, en haut à droite, ouvre la chronologie, du plus récent au plus ancien."
+  },
+  {
+   "t": 182.42,
+   "fin": 188.89,
+   "segment": "G",
+   "texte_en": "I add Promotion de printemps, May 10, 2027: it explains the May peak.",
+   "texte": "J'ajoute « Promotion de printemps », le 10 mai 2027 : elle explique le pic de mai.",
+   "intention_fr": "J'ajoute « Promotion de printemps », le 10 mai 2027 : elle explique le pic de mai."
+  },
+  {
+   "t": 189.39,
+   "fin": 195.35,
+   "segment": "G",
+   "texte_en": "To edit an event: its … menu, then Edit event.",
+   "texte": "Pour modifier un événement : son menu « … », puis « Modifier l'événement ».",
+   "intention_fr": "Pour modifier un événement : son menu « … », puis « Modifier l'événement »."
+  },
+  {
+   "t": 195.85,
+   "fin": 201.73,
+   "segment": "G",
+   "texte_en": "I add a description, the Warning icon, and Update.",
+   "texte": "J'ajoute une description, l'icône « Avertissement », et « Mettre à jour ».",
+   "intention_fr": "J'ajoute une description, l'icône « Avertissement », et « Mettre à jour »."
+  },
+  {
+   "t": 202.23,
+   "fin": 207.44,
+   "segment": "G",
+   "texte_en": "This webinar was cancelled: … menu, Archive event.",
+   "texte": "Ce webinaire a été annulé : menu « … », « Archiver l'événement ».",
+   "intention_fr": "Ce webinaire a été annulé : menu « … », « Archiver l'événement »."
+  },
+  {
+   "t": 207.94,
+   "fin": 215.6,
+   "segment": "G",
+   "texte_en": "It disappears from charts without being deleted: View archived events brings it back.",
+   "texte": "Il disparaît des graphiques sans être supprimé : « Afficher les événements archivés » le retrouve.",
+   "intention_fr": "Il disparaît des graphiques sans être supprimé : « Afficher les événements archivés » le retrouve."
+  },
+  {
+   "t": 216.1,
+   "fin": 219.61,
+   "segment": "H",
+   "texte_en": "Let's see the result on the dashboard.",
+   "texte": "Voyons le résultat sur le tableau de bord.",
+   "intention_fr": "Voyons le résultat sur le tableau de bord."
+  },
+  {
+   "t": 220.11,
+   "fin": 229.7,
+   "segment": "I",
+   "texte_en": "The revenue chart shows its events: the January jump, the May peak and the June dip all have an explanation.",
+   "texte": "Le chiffre d'affaires affiche ses événements : le saut de janvier, le pic de mai, le creux de juin ont tous une explication.",
+   "intention_fr": "Le chiffre d'affaires affiche ses événements : le saut de janvier, le pic de mai, le creux de juin ont tous une explication."
+  },
+  {
+   "t": 230.2,
+   "fin": 238.3,
+   "segment": "I",
+   "texte_en": "The two other charts were saved without events. Dashboard … menu, then Events.",
+   "texte": "Les deux autres graphiques ont été enregistrés sans. Menu « … » du tableau de bord, puis « Événements ».",
+   "intention_fr": "Les deux autres graphiques ont été enregistrés sans. Menu « … » du tableau de bord, puis « Événements »."
+  },
+  {
+   "t": 238.8,
+   "fin": 246.91,
+   "segment": "I",
+   "texte_en": "The dash means some charts show them and others don't. I check it: the average order chart shows the January step too.",
+   "texte": "Le tiret signale un affichage partiel. Je coche : le panier moyen montre lui aussi la marche de janvier.",
+   "intention_fr": "Le tiret signale un affichage partiel. Je coche : le panier moyen montre lui aussi la marche de janvier."
+  },
+  {
+   "t": 247.41,
+   "fin": 251.96,
+   "segment": "I",
+   "texte_en": "For a single chart, use the … menu of its card.",
+   "texte": "Pour un seul graphique, c'est le menu « … » de sa carte.",
+   "intention_fr": "Pour un seul graphique, c'est le menu « … » de sa carte."
+  },
+  {
+   "t": 252.46,
+   "fin": 261.3,
+   "segment": "I",
+   "texte_en": "These choices only last for your visit. To change what everyone sees, save the question.",
+   "texte": "Ces choix ne durent que le temps de votre visite. Pour changer ce que tout le monde voit, enregistrez la question.",
+   "intention_fr": "Ces choix ne durent que le temps de votre visite. Pour changer ce que tout le monde voit, enregistrez la question."
+  },
+  {
+   "t": 261.8,
+   "fin": 269.98,
+   "segment": "J",
+   "texte_en": "Event ideas: a product launch, a promotion, an incident, a price change.",
+   "texte": "Quelques idées d'événements : un lancement de produit, une promotion, un incident, un changement de prix.",
+   "intention_fr": "Quelques idées d'événements : un lancement de produit, une promotion, un incident, un changement de prix."
+  },
+  {
+   "t": 270.48,
+   "fin": 281.69,
+   "segment": "J",
+   "texte_en": "One timeline per topic, in the team's collection, with short descriptions: in a year, people will still know why the line moved.",
+   "texte": "Une chronologie par sujet, dans la collection de l'équipe, avec des descriptions courtes : dans un an, on saura encore pourquoi la courbe a bougé.",
+   "intention_fr": "Une chronologie par sujet, dans la collection de l'équipe, avec des descriptions courtes : dans un an, on saura encore pourquoi la courbe a bougé."
+  },
+  {
+   "t": 282.19,
+   "fin": 292.15,
+   "segment": "K",
+   "texte_en": "Recap: an event is a date and a name on your time series charts, stored in a timeline, in a collection.",
+   "texte": "En résumé : un événement, c'est une date et un nom sur vos graphiques temporels, rangé dans une chronologie, dans une collection.",
+   "intention_fr": "En résumé : un événement, c'est une date et un nom sur vos graphiques temporels, rangé dans une chronologie, dans une collection."
+  },
+  {
+   "t": 292.65,
+   "fin": 304.38,
+   "segment": "K",
+   "texte_en": "Create it from a chart or a collection, edit it, archive it. On a dashboard, the … menu shows or hides events.",
+   "texte": "On le crée depuis un graphique ou une collection, on le modifie, on l'archive. Et sur un tableau de bord, le menu « … » affiche ou masque les événements.",
+   "intention_fr": "On le crée depuis un graphique ou une collection, on le modifie, on l'archive. Et sur un tableau de bord, le menu « … » affiche ou masque les événements."
+  }
+ ]
+}
