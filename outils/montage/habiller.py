@@ -319,6 +319,10 @@ def plan(an, coupe=None, parole=None, mode=None):
         c = p + APRES_PAROLE
         if mode == 'remplacer':
             c = min(c, fo - MARGE_CARTE)
+            # un mouvement qui démarre après la dernière parole annonce la sortie d'origine (dézoom, volet) : couper avant
+            apres = [m for m in an.get('mouvements', []) if p + 0.05 < m < c]
+            if apres:
+                c = max(apres[0] - 0.1, p + 0.1)
         else:
             if an['derniere_action'] > c and an['derniere_action'] < fo:   # action qui finit juste après la parole
                 c = min(an['derniere_action'] + 0.2, p + 0.8)
