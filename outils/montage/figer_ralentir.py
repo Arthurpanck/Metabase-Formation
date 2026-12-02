@@ -18,7 +18,12 @@ spec.json = {
        # glisse de a à b sur l'image nettoyée (fond de t1 sous a, fond de t0 sous b), avec accélération et freinage ;
        # "fond": "t0" : le curseur glisse sur l'image t0 (seul le curseur de a en est effacé, par l'image t1) et l'écran
        # ne change qu'à l'arrivée (image t1) : à préférer quand l'écran change pendant le saut (menu qui s'ouvre, texte
-       # saisi, survol) : le fond t1 montrerait l'effet avant le geste et laisserait des fantômes
+       # saisi, survol) : le fond t1 montrerait l'effet avant le geste et laisserait des fantômes ;
+       # "sprite": "curseur" : le curseur qui glisse ne garde que la forme du curseur (gabarit flèche / main de
+       # outils/analyse/vitesse_curseur.py recalé sur l'image t0), et le curseur de a est gommé sur toute sa forme (par
+       # l'image t1, ou par inpaint si le fond a changé autour) : sans cela, ce qui change aussi entre t0 et t1 près de a
+       # (fond bleu d'un élément survolé, icônes d'une carte, voile qui s'assombrit) glisse avec le curseur ; à préférer dès
+       # que l'écran autour du curseur bouge entre t0 et t1 (sans effet sur les specs existantes, qui ne le demandent pas)
   "ancres_fin": [33.0]     # (facultatif) le morceau de voix qui contient cet instant d'entrée est calé sur sa FIN
   "deplacer_voix": [{"debut": 40.1, "fin": 41.9, "vers": 47.0}]
        # (facultatif) la voix de [debut, fin] (instants d'entrée, une réplique entière) est posée à M(vers) : pour la
@@ -133,6 +138,37 @@ class Trajet:
         x0, y0, x1, y1 = boite(ax, ay)
         d = np.abs(F0[0][y0:y1, x0:x1] - F1[0][y0:y1, x0:x1])
         m = (d > 12).astype(np.float32)
+        if T.get('sprite') == 'curseur':
+            # forme exacte du curseur : gabarit (flèche ou main) de outils/analyse/vitesse_curseur.py recalé sur l'image t0
+            import cv2
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'analyse'))
+            import vitesse_curseur as vc
+            G = vc.gabarits([round(s, 2) for s in np.arange(0.6, 3.45, 0.05)])
+            g8 = np.clip(F0[0], 0, 255).astype(np.uint8)
+            v_, (px, py, s_, nom) = vc.chercher(g8, G, [(max(0, ax - 50), max(0, ay - 50), min(W, ax + 90), min(H, ay + 100))])
+            gab = next(g for g in G if g[0] == s_ and g[1] == nom)
+            tw, th = gab[2].shape[1], gab[2].shape[0]
+            gx, gy = int(round(px - gab[4][0])), int(round(py - gab[4][1]))      # coin du gabarit
+            msq = gab[3] > 0
+            if nom == 'main':           # contour + intérieur, sans les coins fermés par le bord du gabarit
+                dk = np.pad((gab[2] < 110).astype(np.uint8), 1)
+                ff = dk.copy(); cv2.floodFill(ff, np.zeros((ff.shape[0] + 2, ff.shape[1] + 2), np.uint8), (0, 0), 2)
+                msq = (ff != 2)[1:-1, 1:-1]
+            forme = np.zeros_like(m, dtype=np.uint8)
+            X0g, Y0g = gx - x0, gy - y0
+            sy0, sx0 = max(0, -Y0g), max(0, -X0g)
+            sy1, sx1 = min(th, forme.shape[0] - Y0g), min(tw, forme.shape[1] - X0g)
+            if sy1 > sy0 and sx1 > sx0:
+                forme[Y0g + sy0:Y0g + sy1, X0g + sx0:X0g + sx1] = msq[sy0:sy1, sx0:sx1]
+            forme = cv2.dilate(forme, np.ones((3, 3), np.uint8))
+            print(f"  trajet {T['t0']} : curseur « {nom} » échelle {s_} (corrélation {v_:.2f}) en {px:.0f},{py:.0f}")
+            m = m * forme
+            # gommage du curseur de a (fond t0) : toute la forme, un peu élargie ; si le fond autour du curseur a changé
+            # entre t0 et t1 (fondu d'un voile, survol), l'image t1 laisserait un rectangle : on bouche alors par inpaint
+            efface = cv2.dilate(forme, np.ones((7, 7), np.uint8))
+            anneau = (cv2.dilate(efface, np.ones((9, 9), np.uint8)) > 0) & (efface == 0)
+            T['_efface'] = efface
+            T['_inpaint'] = bool(np.abs(F0[0][y0:y1, x0:x1] - F1[0][y0:y1, x0:x1])[anneau].mean() > 2.5)
         try:
             import cv2
             m = cv2.dilate(m, np.ones((3, 3), np.uint8)); m = cv2.GaussianBlur(m, (3, 3), 0)
@@ -141,7 +177,23 @@ class Trajet:
         if T.get('fond') == 't0':                          # fond = image t0, curseur de a remplacé par l'image t1
             fond = [p.copy() for p in F0]
             m2 = m[::2, ::2]
-            for k, q in ((0, 1), (1, 2), (2, 2)):
+            if '_efface' in T:
+                import cv2
+                ef = T['_efface']
+                for k, q in ((0, 1), (1, 2), (2, 2)):
+                    X0, Y0 = x0 // q, y0 // q
+                    e = ef if q == 1 else cv2.dilate(ef, np.ones((3, 3), np.uint8))[::2, ::2]
+                    h, w = e.shape
+                    zone = fond[k][Y0:Y0 + h, X0:X0 + w]
+                    e = e[:zone.shape[0], :zone.shape[1]]
+                    if T['_inpaint']:
+                        rep = cv2.inpaint(np.clip(zone, 0, 255).astype(np.uint8), e.astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(np.float32)
+                    else:
+                        rep = F1[k][Y0:Y0 + zone.shape[0], X0:X0 + zone.shape[1]]
+                    eb = cv2.GaussianBlur(e.astype(np.float32), (3, 3), 0)
+                    zone[:] = zone * (1 - eb) + rep * eb
+                print(f"  trajet {T['t0']} : curseur de a gommé ({'inpaint' if T['_inpaint'] else 'image t1'})")
+            for k, q in ((0, 1), (1, 2), (2, 2)) if '_efface' not in T else ():
                 mm = m if q == 1 else m2
                 X0, Y0 = x0 // q, y0 // q
                 h, w = mm.shape

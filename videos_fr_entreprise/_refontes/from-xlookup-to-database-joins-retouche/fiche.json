@@ -23,7 +23,7 @@
  "duree_avant_s": 226.0,
  "duree_s": 204.8,
  "duree": "3:25",
- "duree_avant_apres": "3:46 → 3:21 (F2, 226.0 → 201.03 s) → 3:25 (audit A3, 204.8 s)",
+ "duree_avant_apres": "3:46 → 3:21 (F2, 226.0 → 201.03 s) → 3:25 (audit A3/A3b, 204.8 s)",
  "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
  "demande": "0:34 « bot par commande ? » incompréhensible : réécrire / reprononcer ; renommer « Comprendre ce qu'est une jointure » ; couper dès 3:21",
  "coupe": "Fin retirée après « Le but était de montrer le principe d'une jointure : rien de très différent de ce que vous faites déjà dans Excel ou Google Sheets. » (fin de parole 200,52 s) : « Pour aller plus loin, le site de Metabase propose d'autres ressources pour passer des tableurs aux bases de données. » (renvoi vers un site), « Merci d'avoir regardé, belle journée ! », écran de fin YouTube « Abonnez-vous » et noir (201,0-226,0 s).",
@@ -50,7 +50,7 @@
  "pro_enterprise": false,
  "ecarts_connus": [
   "Le titre suit le style des playlists (« titre : sous-titre ») ; « Comprendre ce qu'est une jointure » seul reste possible (titre_miniature).",
-  "Audit A3 : passage dans l'éditeur (2:01-2:22) rendu plus lisible sans nouvelle prise : 4 trajets du curseur recomposés (vers « ID produit », « Colonne personnalisée », « Terminé », « Visualiser »), 1 ralenti ×2 (autocomplétion), 3 images figées (liste Commandes / Produits, arrêt avant « ID produit », arrêt sur « Visualiser » pendant « On clique sur Visualiser ») : +3,77 s.",
+  "Audit A3 (vérifié par A3b) : passage dans l'éditeur (2:01-2:22) rendu plus lisible sans nouvelle prise : 4 trajets du curseur recomposés (vers « ID produit », « Colonne personnalisée », « Terminé », « Visualiser »), 1 ralenti ×2 (autocomplétion), 3 images figées (liste Commandes / Produits, arrêt avant « ID produit », arrêt sur « Visualiser » pendant « On clique sur Visualiser ») : +3,77 s.",
   "Prérequis à recalculer à l'intégration : « Colonnes personnalisées Metabase : texte, dates, calculs, conditions » (n° 03) est fusionnée avec la 02 par la refonte R1 (nouveau titre)."
  ],
  "spec_retoucher": {
