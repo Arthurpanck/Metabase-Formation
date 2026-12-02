@@ -132,6 +132,24 @@ module.exports = (M) => {
     await loc.evaluate((e, d) => e.scrollIntoView({ behavior: d ? 'instant' : 'smooth', inline: 'center', block: 'nearest' }), M.DEBUG);
     await sleep(M.DEBUG ? 200 : 700); anchor(t + 0.7);
   }
+  /** glisser rapide (poignée du notebook) : arrivée 0,3 s, glissé 0,4 s */
+  async function glisser(t, de, a) {
+    await at(t); anchor(t);
+    await moveTo(de.x, de.y, M.DEBUG ? 0.05 : 0.3);
+    await P().mouse.down(); await sleep(80);
+    await moveTo(a.x, a.y, M.DEBUG ? 0.1 : 0.4);
+    await sleep(60); await P().mouse.up();
+    anchor(t + 0.9);
+  }
+  /** cadre réel (px CSS) d'un élément pendant la prise -> zones.json (montage.py y centre les zooms) */
+  const ZONES = {};
+  async function zone(nom, loc) {
+    const b = await loc.boundingBox().catch(() => null);
+    if (!b) { log('zone ' + nom + ' introuvable'); return; }
+    ZONES[nom] = { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) };
+    if (!M.DEBUG) fs.writeFileSync(path.join(__dirname, 'zones.json'), JSON.stringify(ZONES, null, 1));
+  }
+  const cadreEditeur = () => editeurExpr().locator('xpath=ancestor::*[@data-element-id="mantine-popover" or @role="dialog"][1]');
   const bouton = (nom) => P().getByRole('button', { name: nom }).filter({ visible: true });
 
   return {
@@ -172,7 +190,7 @@ module.exports = (M) => {
       // 21 : Résumer : Moyenne de Payment par Account ID
       await clickAt(W(21, /resume/, 0.3), page.getByText('Choisissez une fonction ou une métrique').first(), { dur: 0.6 });
       await clickAt(W(21, /moyenne/, 1.4), popover().getByText(/^Moyenne de/).first(), { dur: 0.5 });
-      await clickAt(W(21, /payment/, 2.2), popover().getByText('Payment', { exact: true }).first(), { dur: 0.5 });
+      await clickAt(W(21, /payment|paiement/, 2.2), popover().getByText('Payment', { exact: true }).first(), { dur: 0.5 });
       await shot('moyenne');
       await clickAt(W(21, /account/, 3.2), page.getByText('Choisissez une colonne pour regrouper par').first(), { dur: 0.6 });
       await clickAt(W(21, /account/, 3.2) + 0.7, popover().getByText('Account ID', { exact: true }).first(), { dur: 0.5 });
@@ -180,22 +198,22 @@ module.exports = (M) => {
       // fin de 21 : la zone du notebook est agrandie (poignée tirée vers le bas) pour garder les jointures à l'écran
       await M.dragAt(W(21, /account/, 3.2) + 1.6, { x: 800, y: 549 }, { x: 800, y: 846 }, 0.6);
       // 22 : Joindre des données (après le résumé : « Résultats précédents ») -> Sample Database -> Feedback
-      await clickAt(W(22, /joins/, 0.3), bouton('Joindre des données').last(), { dur: 0.6 });
-      await clickAt(W(22, /joins/, 0.3) + 0.8, popover().getByText('Sample Database', { exact: true }).first(), { dur: 0.45 });
+      await clickAt(W(22, /join/, 0.3), bouton('Joindre des données').last(), { dur: 0.6 });
+      await clickAt(W(22, /join/, 0.3) + 0.8, popover().getByText('Sample Database', { exact: true }).first(), { dur: 0.45 });
       await clickAt(W(22, /feedback/, 2.6), popover().getByText('Feedback', { exact: true }).first(), { dur: 0.5 });
       await shot('feedback');
       // « sur l'identifiant du compte » : Account ID (résultats précédents) = Account ID (Feedback)
       await clickAt(W(22, /identifiant/, 4.2), popover().getByText('Account ID', { exact: true }).first(), { dur: 0.5 });
       await clickAt(W(22, /compte/, 4.9, 0.5), popover().getByText('Account ID', { exact: true }).first(), { dur: 0.5 });
-      await shot('condition');
+      await shot('condition'); await zone('jointure', page.getByRole('button', { name: /Colonne de droite/ }).last());
       // 23 : jointure interne
       await clickAt(W(23, /interne/, 0.6), page.getByLabel('Changer le type de jointure').last(), { dur: 0.6 });
-      await shot('types');
+      await shot('types'); await zone('typejointure', popover());
       await clickAt(W(23, /interne/, 0.6) + 0.6, popover().getByText('Jointure interne', { exact: true }).first(), { dur: 0.4 });
       await hoverAt(W(23, /repondu/, 3.0), null, { xy: { x: 760, y: 780 }, dur: 0.8 });
       // 24 : Joindre des données -> Accounts, sur Account ID = ID
-      await clickAt(W(24, /joins/, 0.6), bouton('Joindre des données').last(), { dur: 0.6 });
-      await clickAt(W(24, /joins/, 0.6) + 0.7, popover().getByText('Sample Database', { exact: true }).first(), { dur: 0.4 });
+      await clickAt(W(24, /join/, 0.6), bouton('Joindre des données').last(), { dur: 0.6 });
+      await clickAt(W(24, /join/, 0.6) + 0.7, popover().getByText('Sample Database', { exact: true }).first(), { dur: 0.4 });
       await clickAt(W(24, /accounts/, 2.0), popover().getByText('Accounts', { exact: true }).first(), { dur: 0.5 });
       // la condition Account ID = ID est remplie toute seule (clé étrangère d'Invoices vers Accounts) : survolée
       await hoverAt(W(24, /accounts/, 2.0) + 1.3, page.getByRole('button', { name: /Colonne de droite/ }).last(), { dur: 0.6 });
@@ -206,30 +224,32 @@ module.exports = (M) => {
       await editeurExpr().waitFor({ timeout: 10000 }); await editeurExpr().click();
       await ancrePeinte(W(25, /personnalis/, 2.0) + 0.3); await shot('editeur_vide');
       // 26 : case([Moyenne de Payment] > 1000, "Forte valeur", "Standard")
-      const t26 = T(26, 0.2);
-      await frappe(t26, t26 + 3.4, 'case([Moyenne de Payment] > 1000, ', { mots: true });
-      await frappe(t26 + 3.6, t26 + 5.4, '"Forte valeur", "Standard")', { mots: true });
-      await clickAt(t26 + 6.0, nomChamp(), { dur: 0.5 });
-      await frappe(t26 + 6.1, t26 + 7.2, N.forte_valeur);
-      await shot('expr_forte');
-      await clickAt(t26 + 7.8, termine(), { dur: 0.45 });
+      const t26 = T(26, 0.2), k26 = Math.min(1, (T(27, 0.4) - 0.5 - t26) / 8.25);   // gestes ramenés dans le créneau de la voix
+      const u26 = (d) => +(t26 + d * k26).toFixed(3);
+      await frappe(t26, u26(3.4), 'case([Moyenne de Payment] > 1000, ', { mots: true });
+      await frappe(u26(3.6), u26(5.4), '"Forte valeur", "Standard")', { mots: true });
+      await clickAt(u26(6.0), nomChamp(), { dur: 0.5 });
+      await frappe(u26(6.1), u26(7.2), N.forte_valeur);
+      await shot('expr_forte'); await zone('expr1', cadreEditeur());
+      await clickAt(u26(7.8), termine(), { dur: 0.45 });
       // 27 : case([Feedback - Account → Rating] >= 4, "Oui", "Non")
       const plusCol = page.getByRole('button', { name: new RegExp(N.forte_valeur) }).locator('xpath=following::*[contains(@class,"Icon-add")][1]');
       await clickAt(T(27, 0.4), plusCol, { dur: 0.5 });
       await editeurExpr().waitFor({ timeout: 10000 }); await editeurExpr().click();
-      const t27 = T(27, 1.0);
-      await frappe(t27, t27 + 3.6, 'case([Feedback - Account → Rating] >= 4, "Oui", "Non")', { mots: true });
-      await clickAt(t27 + 4.1, nomChamp(), { dur: 0.5 });
-      await frappe(t27 + 4.2, t27 + 5.0, N.satisfait);
-      await shot('expr_satisfait');
-      await clickAt(t27 + 6.0, termine(), { dur: 0.45 });
+      const t27 = T(27, 1.0), k27 = Math.min(1, (T(28) - 0.6 - t27) / 6.45);
+      const u27 = (d) => +(t27 + d * k27).toFixed(3);
+      await frappe(t27, u27(3.6), 'case([Feedback - Account → Rating] >= 4, "Oui", "Non")', { mots: true });
+      await clickAt(u27(4.1), nomChamp(), { dur: 0.5 });
+      await frappe(u27(4.2), u27(5.0), N.satisfait);
+      await shot('expr_satisfait'); await zone('expr2', cadreEditeur());
+      await clickAt(u27(6.0), termine(), { dur: 0.45 });
       await shot('colonnes');
       // 28 : la zone d'aperçu reprend sa place, puis « Obtenir une réponse »
-      await M.dragAt(T(28, 0.0), { x: 800, y: 847 }, { x: 800, y: 470 }, 0.6);
-      await clickAt(W(28, /lance/, 1.0) + 0.9, page.getByRole('button', { name: 'Obtenir une réponse' }).last(), { dur: 0.5 });
+      await glisser(T(28) - 0.5, { x: 800, y: 847 }, { x: 800, y: 470 });
+      await clickAt(W(28, /lance/, 1.0) + 0.2, page.getByRole('button', { name: 'Obtenir une réponse' }).last(), { dur: 0.5 });
       await page.getByTestId('cell-data').filter({ hasText: /Forte valeur|Standard/ }).first().waitFor({ timeout: 30000 });
-      await ancrePeinte(W(28, /lance/, 1.0) + 1.3); await shot('apercu');
-      await hoverAt(W(28, /trois/, 3.0), page.getByTestId('header-cell').filter({ hasText: 'Moyenne de Payment' }).first(), { dur: 0.7 });
+      await ancrePeinte(W(28, /lance/, 1.0) + 0.6); await shot('apercu');
+      await hoverAt(Math.max(W(28, /trois/, 3.0), W(28, /lance/, 1.0) + 1.5), page.getByTestId('header-cell').filter({ hasText: 'Moyenne de Payment' }).first(), { dur: 0.7 });
       await hoverAt(W(28, /colonnes/, 5.0), page.getByTestId('header-cell').filter({ hasText: N.forte_valeur }).first(), { dur: 0.6 });
       await hoverAt(W(28, /colonnes/, 5.0) + 0.8, page.getByTestId('header-cell').filter({ hasText: N.satisfait }).first(), { dur: 0.5 });
       // 29 : Sauvegarder -> nom, description, collection « Nos analyses »
@@ -237,9 +257,9 @@ module.exports = (M) => {
       const fen = () => page.getByRole('dialog').filter({ visible: true }).last();
       const nom = fen().getByLabel('Nom').or(fen().locator('input[name=name]')).first();
       await nom.waitFor({ timeout: 10000 }); await ancrePeinte(W(29, /enregistre/, 0.4) + 0.3); await shot('fenetre');
-      await clickAt(W(29, /resultats/, 1.6) - 0.3, nom, { dur: 0.4 });
+      await clickAt(W(29, /resultat/, 1.6) - 0.3, nom, { dur: 0.4 });
       await P().keyboard.press('Control+a');
-      await frappe(W(29, /resultats/, 1.6), W(29, /resultats/, 1.6) + 1.0, N.modele);
+      await frappe(W(29, /resultat/, 1.6), W(29, /resultat/, 1.6) + 1.0, N.modele);
       const desc = fen().getByLabel('Description').or(fen().locator('textarea')).first();
       await clickAt(W(29, /description/, 3.4) - 0.2, desc, { dur: 0.4 });
       await frappe(W(29, /description/, 3.4), W(29, /description/, 3.4) + 1.6, N.modele_description);
@@ -249,7 +269,7 @@ module.exports = (M) => {
       await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 });
       await ancrePeinte(W(29, /description/, 3.4) + 2.7);
       // 30 : la page du modèle
-      await hoverAt(T(30, 0.6), null, { xy: { x: 900, y: 600 }, dur: 1.0 });
+      await hoverAt(Math.max(T(30, 0.6), W(29, /description/, 3.4) + 3.3), null, { xy: { x: 900, y: 600 }, dur: 1.0 });
       await shot('modele');
       ETAT.modele = new URL(page.url()).pathname;
     },
@@ -283,34 +303,36 @@ module.exports = (M) => {
       await clickAt(W(34, /visualise/, 4.2), bouton('Visualiser').first(), { dur: 0.6 });
       await page.locator('[data-testid=query-visualization-root] svg, .echarts-for-react').first().waitFor({ timeout: 30000 });
       await ancrePeinte(W(34, /visualise/, 4.2) + 0.5); await shot('q1');
-      await hoverAt(W(34, /chaque/, 5.6), null, { xy: { x: 800, y: 500 }, dur: 0.8 });
+      await hoverAt(W(34, /chaque/, 5.6), null, { xy: { x: 1000, y: 868 }, dur: 0.8 });
       // 35 : même question, regroupée par « Compte à forte valeur »
       await clickAt(W(35, /deuxieme/, 0.3), bouton('Éditeur').first(), { dur: 0.6 });
       const regroupement = () => page.getByRole('button', { name: /Plan/ }).filter({ hasText: /Plan/ }).last();
       await regroupement().waitFor({ timeout: 15000 });
-      await clickAt(W(35, /valeur/, 3.2), regroupement(), { dur: 0.6 });
-      await clickAt(W(35, /valeur/, 3.2) + 0.7, popover().getByText(N.forte_valeur, { exact: true }).first(), { dur: 0.5 });
+      await clickAt(W(35, /regroupe/, 3.2) - 0.1, regroupement(), { dur: 0.6 });
+      await clickAt(Math.max(W(35, /forte/, 4.0), W(35, /regroupe/, 3.2) + 0.6), popover().getByText(N.forte_valeur, { exact: true }).first(), { dur: 0.5 });
       await shot('q2_notebook');
       await clickAt(W(35, /regle/, 5.0), bouton('Visualiser').first(), { dur: 0.6 });
       await page.getByText(N.forte, { exact: true }).first().waitFor({ timeout: 30000 }).catch(() => {});
       await ancrePeinte(W(35, /regle/, 5.0) + 0.5); await shot('q2');
-      await hoverAt(W(35, /reutilise/, 7.5), null, { xy: { x: 800, y: 480 }, dur: 0.8 });
+      await hoverAt(W(35, /reutilise/, 7.5), null, { xy: { x: 1000, y: 868 }, dur: 0.8 });
       // 36 : nombre de réponses par « Client satisfait »
       await clickAt(W(36, /troisieme/, 0.3), bouton('Éditeur').first(), { dur: 0.6 });
       const metrique = () => page.getByRole('button', { name: /Moyenne de/ }).last();
       await metrique().waitFor({ timeout: 15000 });
-      await clickAt(W(36, /nombre/, 1.6), metrique(), { dur: 0.6 });
-      await clickAt(W(36, /nombre/, 1.6) + 0.6, popover().getByRole('button', { name: 'Retour' }).first(), { dur: 0.4 });
-      await clickAt(W(36, /nombre/, 1.6) + 1.2, popover().getByText('Nombre de lignes', { exact: true }).first(), { dur: 0.45 });
+      const t36 = Math.max(W(36, /nombre/, 1.6) - 0.3, W(36, /troisieme/, 0.3) + 1.0);
+      await clickAt(t36, metrique(), { dur: 0.5 });
+      await clickAt(t36 + 0.45, popover().getByRole('button', { name: 'Retour' }).first(), { dur: 0.3 });
+      await clickAt(Math.max(W(36, /lignes/, 2.2), t36 + 0.9), popover().getByText('Nombre de lignes', { exact: true }).first(), { dur: 0.45 });
       const regroupement2 = () => page.getByRole('button', { name: new RegExp(N.forte_valeur) }).last();
-      await clickAt(W(36, /satisfaits/, 3.0), regroupement2(), { dur: 0.6 });
-      await clickAt(W(36, /satisfaits/, 3.0) + 0.7, popover().getByText(N.satisfait, { exact: true }).first(), { dur: 0.5 });
+      const c36 = Math.max(W(36, /client/, 3.0), t36 + 1.5);
+      await clickAt(c36, regroupement2(), { dur: 0.5 });
+      await clickAt(Math.max(W(36, /satisfait/, 3.6), c36 + 0.55), popover().getByText(N.satisfait, { exact: true }).first(), { dur: 0.45 });
       await shot('q3_notebook');
-      await clickAt(W(36, /satisfaits/, 3.0) + 1.6, bouton('Visualiser').first(), { dur: 0.6 });
+      await clickAt(Math.max(W(36, /compter/, 4.6), c36 + 1.3), bouton('Visualiser').first(), { dur: 0.5 });
       await page.locator('[data-testid=query-visualization-root] svg, .echarts-for-react').first().waitFor({ timeout: 30000 });
-      await ancrePeinte(W(36, /satisfaits/, 3.0) + 2.1); await shot('q3');
+      await ancrePeinte(Math.max(W(36, /compter/, 4.6), c36 + 1.3) + 0.5); await shot('q3');
       // 37 : curseur au repos
-      await hoverAt(T(37, 0.5), null, { xy: { x: 1300, y: 640 }, dur: 1.0 });
+      await hoverAt(T(37, 0.5), null, { xy: { x: 1300, y: 868 }, dur: 1.0 });
     },
 
     // ---------------- partie 3 : transformer une question en modèle (39-45) ----------------
@@ -320,9 +342,11 @@ module.exports = (M) => {
       await aller('/question/' + ids.ventes, async () => { await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 }); });
       await moveTo(1200, 500, 0.05); await ancrePeinte(T(38, 1)); await shot('ventes');
       // 39-40 : la question « Ventes détaillées »
-      await hoverAt(W(40, /ventes/, 0.8), page.getByText(N.ventes, { exact: true }).first(), { dur: 0.8 });
-      await hoverAt(W(40, /produit/, 3.0), page.getByTestId('header-cell').filter({ hasText: /Products → Title|Product ID/ }).first(), { dur: 0.7 });
-      await hoverAt(W(40, /client/, 4.2), page.getByTestId('header-cell').filter({ hasText: /User ID/ }).first(), { dur: 0.6 });
+      await hoverAt(W(40, /vente/, 0.8), page.getByText(N.ventes, { exact: true }).first(), { dur: 0.8 });
+      await hoverAt(W(40, /produit/, 3.0), page.getByTestId('cell-data').filter({ hasText: /Shoes|Bench|Shirt/ }).nth(1), { dur: 0.6 });
+      await hoverAt(W(40, /client/, 4.2), page.getByTestId('cell-data').filter({ hasText: /Hudson Borer/ }).nth(2), { dur: 0.5 });
+      await hoverAt(W(40, /remise/, 5.6), page.getByTestId('header-cell').filter({ hasText: N.avec_remise }).first(), { dur: 0.6 });
+      await hoverAt(W(40, /age/, 6.8), page.getByTestId('header-cell').filter({ hasText: N.age }).first(), { dur: 0.5 });
       // 41 : le notebook : deux jointures, deux colonnes personnalisées
       await clickAt(W(41, /jointures/, 0.4), bouton('Éditeur').first(), { dur: 0.6 });
       await page.getByText('Joindre des données').first().waitFor({ timeout: 15000 });
@@ -332,11 +356,14 @@ module.exports = (M) => {
       await clickAt(W(41, /analyses/, 5.0), bouton('Visualisation').first(), { dur: 0.7 });
       await page.getByTestId('cell-data').first().waitFor({ timeout: 30000 }); await ancrePeinte(W(41, /analyses/, 5.0) + 0.4);
       // 42 : menu « … » > Transformer en modèle
-      await clickAt(W(42, /menu/, 3.0), page.getByLabel('Déplacer, mettre à la corbeille, et plus…').first(), { dur: 0.7 });
-      await clickAt(W(42, /transformer/, 4.6, 1.0), page.getByRole('menuitem', { name: 'Transformer en modèle' }), { dur: 0.5 });
+      const t42 = W(42, /modele/, 2.4) - 0.1;
+      await clickAt(t42, page.getByLabel('Déplacer, mettre à la corbeille, et plus…').first(), { dur: 0.7 });
+      await zone('menu', page.getByRole('menu').filter({ visible: true }).last());
+      await hoverAt(Math.max(W(42, /menu/, 3.0) + 0.4, t42 + 0.5), page.getByRole('menuitem', { name: 'Transformer en modèle' }), { dur: 0.4 });
+      await clickAt(Math.max(W(42, /transformer/, 4.6, 1.0) + 0.5, t42 + 1.8), page.getByRole('menuitem', { name: 'Transformer en modèle' }), { dur: 0.15 });
       const fen = () => page.getByRole('dialog').filter({ visible: true }).last();
       await fen().getByRole('button', { name: 'Transformer ceci en modèle' }).waitFor({ timeout: 10000 });
-      await ancrePeinte(W(42, /transformer/, 4.6, 1.0) + 0.3); await shot('fenetre_transformer');
+      await ancrePeinte(Math.max(W(42, /transformer/, 4.6, 1.0) + 0.5, t42 + 1.8) + 0.3); await shot('fenetre_transformer'); await zone('dialogue', fen());
       // 43 : les trois avantages
       const puces = fen().locator('li');
       await hoverAt(W(43, /metadonnees/, 2.6), puces.nth(0), { dur: 0.6, ox: 0.3 });
@@ -348,11 +375,12 @@ module.exports = (M) => {
       await ancrePeinte(W(44, /confirme/, 0.3) + 0.4); await shot('converti');
       await hoverAt(W(44, /modele/, 2.0), page.getByText(N.ventes, { exact: true }).first(), { dur: 0.7 });
       // 45 : la page Modèles (barre latérale)
-      await clickAt(W(45, /modeles/, 3.6) - 1.4, page.getByRole('button', { name: 'Afficher/masquer la barre latérale' }), { dur: 0.6 });
-      await clickAt(W(45, /modeles/, 3.6), page.getByRole('link', { name: /Modèles/ }).first(), { dur: 0.6 });
+      const t45 = W(45, /voici/, 2.6) - 0.2;
+      await clickAt(t45, page.getByRole('button', { name: 'Afficher/masquer la barre latérale' }), { dur: 0.6 });
+      await clickAt(t45 + 0.9, page.getByRole('link', { name: /Modèles/ }).first(), { dur: 0.5 });
       await page.getByText(N.ventes, { exact: true }).filter({ visible: true }).first().waitFor({ timeout: 15000 });
-      await ancrePeinte(W(45, /modeles/, 3.6) + 0.4); await shot('page_modeles_2');
-      await hoverAt(W(45, /modeles/, 3.6) + 1.2, page.getByText(N.ventes, { exact: true }).filter({ visible: true }).last(), { dur: 0.7 });
+      await ancrePeinte(t45 + 1.3); await shot('page_modeles_2');
+      await hoverAt(t45 + 1.9, page.getByText(N.ventes, { exact: true }).filter({ visible: true }).last(), { dur: 0.7 });
     },
 
     // ---------------- partie 4 : les métadonnées (50-59) ----------------
@@ -418,15 +446,18 @@ module.exports = (M) => {
       await clickAt(W(58, /nouvelle/, 0.4) + 1.4, page.getByText('Nos analyses', { exact: true }).filter({ visible: true }).last(), { dur: 0.4 });
       await clickAt(W(58, /nouvelle/, 0.4) + 2.1, page.getByText(N.modele, { exact: true }).filter({ visible: true }).last(), { dur: 0.45 });
       await page.getByText('Choisissez une fonction ou une métrique').first().waitFor({ timeout: 20000 });
-      await clickAt(W(58, /colonnes/, 2.4), page.getByText('Choisissez une fonction ou une métrique').first(), { dur: 0.5 });
-      await clickAt(W(58, /colonnes/, 2.4) + 0.7, popover().getByText(/^Moyenne de/).first(), { dur: 0.45 });
+      const t58 = Math.max(W(58, /colonnes/, 2.4), W(58, /nouvelle/, 0.4) + 2.8);
+      await clickAt(t58, page.getByText('Choisissez une fonction ou une métrique').first(), { dur: 0.5 });
+      await clickAt(t58 + 0.7, popover().getByText(/^Moyenne de/).first(), { dur: 0.45 });
       await shot('liste_colonnes');
       const ligne = popover().getByRole('option', { name: new RegExp('^' + N.paiement) }).or(popover().getByText(N.paiement, { exact: true })).first();
-      await hoverAt(W(58, /noms/, 3.4), ligne, { dur: 0.5 });
-      await hoverAt(W(58, /description/, 4.6), ligne.getByLabel('Plus d’infos').or(ligne.getByLabel("Plus d'infos")).first(), { dur: 0.4 });
-      await sleep(M.DEBUG ? 900 : 300); await shot('description_survol');
-      // 59 : la recherche
-      await page.keyboard.press('Escape');
+      await hoverAt(t58 + 1.2, ligne, { dur: 0.4 }); await zone('liste', popover());
+      // l'infobulle de description a un délai d'apparition : survol de l'icône tôt, attente de la description
+      await hoverAt(t58 + 1.6, ligne.getByLabel('Plus d’infos').or(ligne.getByLabel("Plus d'infos")).first(), { dur: 0.4 });
+      await page.getByText(N.desc_paiement).filter({ visible: true }).first().waitFor({ timeout: 4000 }).catch(() => log('description au survol absente'));
+      await ancrePeinte(t58 + 2.6); await shot('description_survol'); await zone('colonnes', page.getByText(N.desc_paiement).filter({ visible: true }).first().locator('xpath=ancestor::*[@data-element-id="mantine-popover" or @role="dialog" or @role="tooltip"][1]'));
+      // 59 : la recherche (la description reste affichée jusqu'au début de la réplique)
+      await at(T(59, 0.2)); await page.keyboard.press('Escape');
       await clickAt(W(59, /recherche/, 0.5), page.getByRole('button', { name: 'Search' }).or(page.getByText('Rechercher...')).first(), { dur: 0.7 });
       await frappe(W(59, /recherche/, 0.5) + 0.4, W(59, /recherche/, 0.5) + 1.3, 'enquête');
       await sleep(M.DEBUG ? 2000 : 0);
@@ -452,7 +483,7 @@ module.exports = (M) => {
       await hoverAt(W(63, /notebook/, 1.6), page.getByRole('button', { name: new RegExp(N.modele) }).first(), { dur: 0.7 });
       await clickAt(W(63, /sql/, 3.4), page.getByLabel('Afficher le SQL').first(), { dur: 0.7 });
       await page.getByText('SQL pour cette question').waitFor({ timeout: 20000 });
-      await ancrePeinte(W(63, /sql/, 3.4) + 0.5); await shot('sql');
+      await ancrePeinte(W(63, /sql/, 3.4) + 0.5); await shot('sql'); await zone('sql', page.getByText('SQL pour cette question').locator('xpath=..'));
       await hoverAt(W(63, /modele/, 7.0), page.locator('.cm-line').filter({ hasText: 'Forte' }).first(), { dur: 0.8 });
       await hoverAt(W(63, /000|mille/, 8.6), page.locator('.cm-line').filter({ hasText: '1000' }).first(), { dur: 0.5 });
       await shot('sql_regle');

@@ -1,0 +1,115 @@
+# RETEX — refonte R6 « Les modèles Metabase » (`models-single-source-of-truth`)
+
+Création originale (pas de vidéo d'origine) qui remplace la n° 09 de la playlist Intermédiaire (« Modèles Metabase : une
+source de données propre et réutilisable », traduction de « How to use models in Metabase »). Livrée : `video.mp4`,
+522,6 s (8 min 43), 1920×1080, 30 i/s, −16,2 LUFS, voix Clémence (`eleven_v4`, API REST), Metabase **v0.65.8** (édition
+libre, fr), plein cadre 1600×900 CSS. Projet : `projets/models-single-source-of-truth/` (README).
+
+## Retour utilisateur traité (point par point)
+1. Théorie du début incompréhensible (« sources de données dérivées ») → on part d'un **cas simple** : « nos clients
+   sont-ils satisfaits, selon leur offre et ce qu'ils paient ? » ; la première phrase dit que les modèles comptent parmi
+   les fonctionnalités **les plus importantes** de Metabase.
+2. Ouverture en **motion design** (≈ 2 min 15) : trois outils (enquête, CRM, facturation) → trois tables brutes (vraies
+   lignes de Feedback, Accounts, Invoices) ; croiser (liens sur l'identifiant du compte) ; préparer (métrique « paiement
+   moyen », logique métier « forte valeur > 1 000 $ » et « satisfait = note ≥ 4 ») ; **sans modèle** : trois questions qui
+   refont chacune les mêmes étapes (badges ×3), la règle passe à 1 500 $, une question oubliée → chiffres incohérents ;
+   **avec un modèle** : les étapes tombent dans un seul modèle, table propre, trois questions branchées dessus, la règle
+   corrigée une fois se propage (impulsions sur les liens), « source unique de vérité » ; « on le construit comme une
+   question, on l'utilise comme une table ».
+3. Partie « comment on fait » refilmée dans l'ergonomie de l'ancienne vidéo, mais **construite en direct** (Modèles → + →
+   notebook → Invoices résumé → jointure Feedback interne → jointure Accounts (condition proposée seule) → deux colonnes
+   personnalisées → aperçu → enregistrer), puis trois questions sur le modèle.
+4. **« Transformer en modèle »** montré sur une question longue à construire (« Ventes détaillées » : 2 jointures, 2
+   colonnes) : menu « … », fenêtre qui liste les avantages, « C'est maintenant un modèle », page « Modèles ».
+5. **Métadonnées** expliquées (motion design : ce que c'est, colonne de table vs colonne calculée / modèle SQL, six usages)
+   puis montrées : nom, description, type « Devise » (→ « Paiement moyen ($) »), « Clé étrangère » d'Account ID (→ clic =
+   le compte dans Accounts), description au survol dans la liste des colonnes, recherche (le modèle et sa description),
+   Metabot (cité, d'après doc_fr/ai/configure-metabot-context.html : il lit les descriptions des modèles et colonnes).
+6. **Recalculé à chaque question** : motion design (la recette, pas une copie) + preuve réelle : « Afficher le SQL » d'une
+   question sur le modèle contient toute la requête du modèle (CASE … > 1000). Persistance seulement citée.
+7. **Aucune administration** filmée.
+8. **Alternatives** : transformations (doc de la version filmée : « Envisagez les transformations comme alternative »,
+   « les transformations sont les successeurs des modèles ») et métriques ; justification dans `fiche.json`.
+9. Plan annoncé, six cartes de section (fil d'étapes 1-6), récapitulatif en quatre lignes.
+
+## Vérifié dans la v0.65.8 (sondes Playwright avant le scénario)
+- Page « Modèles » (barre latérale) → « + » (« Créer un nouveau modèle ») → « Utiliser l'éditeur de notebook » / « Utiliser
+  une requête native ». Page vide : vidéo YouTube intégrée (anglais) → masquée à l'affichage ; ensuite bandeau avec
+  miniature de vidéo → masquée.
+- Notebook d'un modèle : une jointure APRÈS un résumé se fait sur « Résultats précédents » (Metabase affiche « Invoices »
+  à gauche une fois la condition posée) ; Accounts : condition Account ID = ID **remplie toute seule** (clé étrangère).
+  Types de jointure : « Jointure externe gauche », « Jointure interne ».
+- Question enregistrée : menu « … » → « Transformer en modèle » → fenêtre « Modèles » (3 avantages) → « Transformer ceci en
+  modèle » → message « C'est maintenant un modèle. ». Le faire depuis la **visualisation** : depuis le notebook, Metabase
+  bascule ensuite sur une nouvelle question qui part du modèle.
+- Menu « … » d'un modèle : « Modifier la définition de la requête », « Modifier les métadonnées NN% » (badge de
+  complétude), « Revenir à la question enregistrée »… Éditeur : onglets Requête / Colonnes / Paramètres ; panneau « Nom
+  d'affichage », « Description », « Type de colonne » (« Aucun type sémantique », « Clé étrangère » + colonne cible),
+  « Cette colonne doit apparaître dans… », « Afficher comme ».
+- Type « Catégorie » sur une **colonne personnalisée** : aucun effet sur le widget de filtre (« Contient » / « Saisir du
+  texte » dans les deux cas : pas de valeurs connues) → pas montré. Type « Pays » : pas de carte choisie automatiquement par
+  « Visualiser » depuis le modèle → pas montré.
+- Clic sur une valeur d'Account ID (clé étrangère) : « Voir les Résultats de l'enquête de ce Account », « Afficher les
+  détails » (→ table Accounts filtrée, pastille « ID is 11 » non traduite → affichée « ID est 11 »).
+- Question sur un modèle : le notebook ne montre que « Données : <modèle> » ; « Afficher le SQL » (interrupteur, panneau
+  « SQL pour cette question ») contient la requête du modèle en sous-requête.
+
+## Méthode (nouveau par rapport à R2)
+- **Motion design image par image** : `anim/anim.html` (1920×1080, Lato, bleu Metabase, fond de la série) où chaque image
+  est `rendre(t)`, fonction PURE du temps ; les instants viennent de `temps.json` (début des répliques) et `mots.json`
+  (mots Whisper) : `W(id, /mot/)` cale chaque apparition sur le mot qui la décrit, exactement comme `scenes.js` cale les
+  clics. `anim/rendre.js --segments` regroupe les répliques `anim:`/`diapo:` consécutives en segments, découpe les longs
+  en morceaux de ≤ 40 s rendus en parallèle (3 pages Chromium, captures JPEG → ffmpeg image2pipe), recolle, et écrit
+  `segments.json` ; `montage.py` les pose en `montage.plans_originaux` (source = mp4 du motion design, `decalage` = −début,
+  fondus 0,4 s) : **aucune évolution de `composer.py` nécessaire**. Coût : ≈ 300 s de motion design rendus en ≈ 6-7 min.
+- **Voix d'abord** (`voix_temps.py` de R2, adapté) : 74 répliques générées une fois, la voix fixe le tempo (8 min 43).
+- **Zooms centrés sur la vraie prise** : `scenes.js` relève pendant l'enregistrement le cadre réel des éléments zoomés
+  (`zones.json`) ; `montage.py` garde le facteur voulu et choisit le **point fixe** qui fait tenir le cadre à l'écran
+  (un élément près du bord gauche : point fixe près du bord, pas facteur réduit). Le debug ne suffit pas : l'éditeur
+  d'expression n'était pas à la même hauteur en prise réelle (défilement du notebook).
+- Contrôle des **mots-clés** de synchronisation avant la voix (le rédacteur voyant a vérifié par script que chaque regex
+  de `scenes.js` et `anim.html` trouve son mot) puis après (mots Whisper) : 6 motifs élargis (« joins » → `/join/`,
+  « Payment » transcrit « paiement », « Models »…).
+
+## Pièges rencontrés
+1. Notebook d'un modèle : zone d'édition limitée (≈ 500 px au-dessus de l'aperçu) → la poignée est tirée vers le bas en
+   direct pendant la construction puis remontée avant « Obtenir une réponse » ; l'éditeur d'expression d'une étape en bas
+   s'ouvre sous le bord → `padding-bottom` posé sur le conteneur défilant (affichage seulement) puis défilement doux pour
+   amener l'étape plus haut.
+2. Le bouton « Colonne personnalisée » existe à chaque étape : `.last()` peut viser l'icône de l'étape 1 (colonne
+   calculée AVANT le résumé, « Colonne inconnue ») → viser le « + » qui suit la pastille de la première colonne.
+3. Clic sur une pastille d'agrégation : la liste s'ouvre sur les colonnes de « Moyenne de … » → « Retour » puis
+   « Nombre de lignes ».
+4. Données d'exemple : toutes les réponses Feedback arrivent ≈ 52 jours après la création du compte (ancienneté constante)
+   → logique métier « Client satisfait » à la place ; le remappage Account ID → e-mail de la base 0.65 est retiré.
+5. `M.dragAt` dure ≈ 1,05 s + durée : trop long pour tenir entre deux répliques → glisser rapide propre au projet.
+6. `glossaire.py` bloquait « Modifier les métadonnées » (l'arbre d'accessibilité dit « Modifier les métadonnées 26% »).
+7. **Contrôle terminologique après la voix** : `voix_temps.py plan` réécrit les `t` de `script_fr.json` aux temps de la voix ;
+   comparé au `storyboard.json` (temps du brouillon), chaque réplique tombait sur l'anglais d'une autre phrase (10 faux
+   bloquants, QA) → `voix_temps.py` écrit aussi `storyboard_voix.json` (temps de la voix) pour la vérification finale.
+8. **« Modèles » lu « Models »** (mot isolé entre guillemets en fin de phrase) : `texte_oral` « la page des modèles »,
+   une seule réplique régénérée.
+9. Le « … » d'une question : ouvrir le menu sur le mot qui l'annonce et survoler « Transformer en modèle » ≥ 1,2 s avant
+   le clic, avec un zoom : à 0,7 s le geste clé passait inaperçu (QA). Même chose pour la page « Modèles » en fin de partie 3.
+10. Survol d'un en-tête de colonne de la base d'exemple : infobulle de description EN ANGLAIS (« The id of the user… »)
+   → survoler des cellules, ou les en-têtes des colonnes personnalisées (sans description).
+11. Administrateur de préparation nommé « Metabot Demo » (`configurer_metabase.py`) : « Modifié … par Metabot Demo »
+   prête à confusion dans une vidéo qui parle de Metabot → renommé « Équipe Data » par `preparer_donnees.py`.
+12. Zooms consécutifs qui se chevauchent (un zoom de fin de réplique et celui de la suivante) : `montage.py` fait sortir
+   le premier avant l'entrée du second.
+
+## Outils
+- `outils/i18n/glossaire.py` (générique) : un libellé visible suivi d'un badge chiffré « NN% » est aussi reconnu sans le badge.
+- Propres au projet, généralisables : `anim/rendre.js` (motion design image par image → `plans_originaux`), `montage.py`
+  (zooms à point fixe calculés depuis les cadres réels), `voix_temps.py` (repris de R2).
+
+## Rôles et coûts
+| Rôle | Modèle, effort | Remarque |
+|---|---|---|
+| Chef d'orchestre (sondes, données, scénario, motion design, recalage, montage) | Opus 5.5, effort de la session | scénario non délégué : les sondes de l'interface étaient faites |
+| Rédacteur voyant (74 répliques, 4 `texte_oral`, notes sur les textes du motion design) | Opus 5.5, `high` | 235 k jetons, 7 min ; 0 bloquant |
+| QA | Opus 5.5, `high` | 340 k jetons, 14 min sur la v1 : 2 bloquants (faux bloquants du glossaire, « Models »), 9 à corriger (gestes clés trop furtifs, 2 questions en retard sur la voix, zooms coupés, plan vide, données incohérentes dans le motion design), 13 mineurs ; corrigés puis prise 3 |
+
+ElevenLabs : 1 réplique test (103 caractères), 73 répliques en une prise, puis 1 régénération justifiée (réplique 45,
+« Modèles » prononcé « Models », 118 caractères) ; ≈ 7 750 caractères envoyés (compteur partagé avec les sessions sœurs :
+104 394 au départ).

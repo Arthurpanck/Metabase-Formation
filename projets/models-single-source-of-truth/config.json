@@ -5,23 +5,175 @@
  "user": "demo@example.com",
  "password": "Demo-Pass-2026!",
  "locale": "fr-FR",
- "viewport": {"w": 1600, "h": 900},
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
  "dpr": 1.5,
  "chrome_ui_px": 87,
  "start": "/",
- "utilisateur": {"prenom": "Camille", "nom": "Martin", "email_prefixe": "camille.martin"},
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "camille.martin"
+ },
  "sans_bulle_url": true,
- "voix": {"fournisseur": "ElevenLabs", "modele": "eleven_v4", "voice_id": "i21CEl4V2LyRfaESBSjO", "nom": "Clémence – Warm E-learning Instructor", "tempo_max": 1.12},
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
  "montage": {
-  "duree": 640,
+  "duree": 522.55,
   "fenetre_largeur": 1920,
   "fenetre_haut": 0,
-  "sortie": [1920, 1080],
+  "sortie": [
+   1920,
+   1080
+  ],
   "zoom_point_fixe": true,
   "ecart_ancres_min": 0.02,
   "zoom_courbe": "sortie",
-  "fondu_fin": [9999, 9999.1],
-  "zooms": [],
-  "cartes": []
+  "fondu_fin": [
+   9999,
+   9999.1
+  ],
+  "zooms": [
+   [
+    163.88,
+    164.48,
+    166.26,
+    166.76,
+    832,
+    651,
+    1.5
+   ],
+   [
+    166.76,
+    167.36,
+    170.81,
+    171.41,
+    21,
+    768,
+    1.5
+   ],
+   [
+    182.5,
+    183.1,
+    190.04,
+    190.64,
+    18,
+    711,
+    1.5
+   ],
+   [
+    191.14,
+    191.74,
+    195.76,
+    196.36,
+    573,
+    711,
+    1.5
+   ],
+   [
+    289.98,
+    290.58,
+    293.6,
+    294.1,
+    1717,
+    133,
+    1.6
+   ],
+   [
+    294.1,
+    294.7,
+    305.07,
+    305.67,
+    800,
+    454,
+    1.35
+   ],
+   [
+    366.11,
+    366.71,
+    387.38,
+    387.98,
+    1330,
+    300,
+    1.35
+   ],
+   [
+    407.05,
+    407.65,
+    409.85,
+    410.45,
+    48,
+    -81,
+    1.5
+   ],
+   [
+    442.06,
+    442.66,
+    448.45,
+    449.05,
+    1450,
+    380,
+    1.55
+   ]
+  ],
+  "cartes": [],
+  "plans_originaux": [
+   {
+    "debut": 0,
+    "fin": 135.61,
+    "source": "travail/r6/anim/seg_0.mp4",
+    "decalage": 0,
+    "fondu_entree": 0,
+    "fondu": 0.4
+   },
+   {
+    "debut": 211.38,
+    "fin": 215.54,
+    "source": "travail/r6/anim/seg_1.mp4",
+    "decalage": -211.38,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 260.15,
+    "fin": 264.15,
+    "source": "travail/r6/anim/seg_2.mp4",
+    "decalage": -260.15,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 320.95,
+    "fin": 353.29,
+    "source": "travail/r6/anim/seg_3.mp4",
+    "decalage": -320.95,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 419.76,
+    "fin": 437.28,
+    "source": "travail/r6/anim/seg_4.mp4",
+    "decalage": -419.76,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   },
+   {
+    "debut": 448.6,
+    "fin": 522.55,
+    "source": "travail/r6/anim/seg_5.mp4",
+    "decalage": -448.6,
+    "fondu_entree": 0.4,
+    "fondu": 0.4
+   }
+  ],
+  "_plans": "motion design (anim/anim.html rendu par anim/rendre.js --segments), montage.py"
  }
 }

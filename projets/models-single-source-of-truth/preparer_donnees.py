@@ -88,6 +88,10 @@ def tout_supprimer():
     for t, c in (('FEEDBACK', 'ACCOUNT_ID'), ('INVOICES', 'ACCOUNT_ID')):
         try: api('DELETE', f"/field/{F[t][c]}/dimension")
         except SystemExit as e: print('remappage', t, c, e)
+    # l'administrateur de préparation s'appelait « Metabot Demo » : « Modifié … par Metabot Demo » prêtait à confusion (QA)
+    moi = api('GET', '/user/current')
+    if moi.get('first_name') != 'Équipe':
+        api('PUT', f"/user/{moi['id']}", {'first_name': 'Équipe', 'last_name': 'Data'})
     try: api('PUT', '/setting/persisted-models-enabled', {'value': False})
     except SystemExit as e: print('persistance :', e)
 

@@ -33,7 +33,7 @@ function segments() {
   });
   if (cur) { cur.dernier = ph.length - 1; cur.suivant = null; out.push(cur); }
   return out.map((s, k) => {
-    const a = Math.max(0, debut(ph[s.premier]) - 0.6);
+    const a = Math.max(0, debut(ph[s.premier]) - 0.35);
     const b = s.suivant != null ? debut(ph[s.suivant]) - 0.45 : CFG.montage.duree;
     return { k, debut: +a.toFixed(3), fin: +b.toFixed(3), ids: [ph[s.premier].id, ph[s.dernier].id] };
   });

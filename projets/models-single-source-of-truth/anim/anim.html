@@ -115,7 +115,7 @@ const I = {
 // ---------------- bibliothèque de scènes ----------------
 const SCENES = [];
 function scene(cfg) { const el = $(`<div class="scene"></div>`); R.appendChild(el); cfg.el = el; cfg.build(el); SCENES.push(cfg); return cfg; }
-const tableHTML = (cols, rows, o = {}) => `<table class="t ${o.clair ? 'clair' : ''}"><tr>${cols.map((c, i) => `<th class="${(o.cls || [])[i] || ''}">${c}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${typeof v === 'number' ? 'n' : ''} ${(o.cls || [])[i] || ''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+const tableHTML = (cols, rows, o = {}) => `<table class="t ${o.clair ? 'clair' : ''}"><tr>${cols.map((c, i) => `<th class="${(o.cls || [])[i] || ''}" style="${rows.length && typeof rows[0][i] === 'number' ? 'text-align:right' : ''}">${c}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${typeof v === 'number' ? 'n' : ''} ${(o.cls || [])[i] || ''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
 const dateCourte = (s) => s.slice(0, 10);
 
 // ======== 1-2 : ouverture ========
@@ -132,8 +132,8 @@ scene({ ids: [1, 2], build(el) {
 }, rendre(t, el) {
   const g = (i) => el.querySelector('#' + i);
   const sortie = P(t, T(2) - 0.2, 0.6);
-  vis(g('o_cube'), P(t, T(1) - 0.3, 0.7) * (1 - sortie), 30, 0.2);
-  vis(g('o_titre'), P(t, T(1) + 0.1, 0.6) * (1 - sortie));
+  vis(g('o_cube'), (0.6 + 0.4 * P(t, 0, 0.7)) * (1 - sortie), 30, 0.2);
+  vis(g('o_titre'), (0.6 + 0.4 * P(t, 0, 0.6)) * (1 - sortie));
   vis(g('o_sous'), P(t, W(1, /importantes/, 1.8) - 0.3, 0.6) * (1 - sortie));
   vis(g('o_cas'), P(t, W(1, /simple/, 6.5) - 0.2, 0.5) * (1 - sortie));
   vis(g('o_q'), P(t, T(2) + 0.2, 0.6), 30, 0.15);
@@ -168,8 +168,8 @@ scene({ ids: [3, 4, 5, 6, 7], build(el) {
   el.querySelector('#s_corps0').innerHTML = tableHTML(['ID', 'ACCOUNT_ID', 'RATING', 'DATE_RECEIVED'], fb, { cls: ['', 'k', '', ''] });
   el.querySelector('#s_corps1').innerHTML = tableHTML(['ID', 'PLAN', 'COUNTRY', 'SEATS'], ac, { cls: ['k', '', '', ''] });
   el.querySelector('#s_corps2').innerHTML = tableHTML(['ID', 'ACCOUNT_ID', 'PAYMENT', 'DATE_RECEIVED'], iv, { cls: ['', 'k', '', ''] });
-  el.querySelector('#s_corpsb2').innerHTML = tableHTML(['ACCOUNT_ID', 'Moyenne de PAYMENT'], pm, { cls: ['k', 'neuf'] });
-  const j = D.joint[1].slice(0, 4).map(r => [r[0], r[4], r[5], fr(r[1]), r[2], r[3]]);
+  el.querySelector('#s_corpsb2').innerHTML = tableHTML(['ACCOUNT_ID', 'Moyenne de Payment'], pm, { cls: ['k', 'neuf'] });
+  const j = [0, 2, 3].map(i => D.joint[1][i]).map(r => [r[0], r[4], r[5], fr(r[1]), r[2], r[3]]);
   el.querySelector('#s_rescorps').innerHTML = tableHTML(['Account ID', 'Note', 'Offre', 'Paiement moyen', 'Compte à forte valeur', 'Client satisfait'], j, { clair: true, cls: ['', '', '', '', 'neuf', 'neuf'] });
 }, rendre(t, el) {
   const g = (i) => el.querySelector('#' + i);
@@ -216,15 +216,15 @@ scene({ ids: [3, 4, 5, 6, 7], build(el) {
 } });
 
 // ======== 8-10 : sans modèle ========
-const ETAPES = [['donnees', 'Feedback'], ['jointure', '⋈ Accounts'], ['jointure', '⋈ Invoices'], ['somme', 'Σ Paiement moyen'],
+const ETAPES = [['donnees', 'Invoices'], ['somme', 'Σ Paiement moyen'], ['jointure', '⋈ Feedback'], ['jointure', '⋈ Accounts'],
   ['calc', 'ƒ Forte valeur > 1 000 $'], ['calc', 'ƒ Satisfait : note ≥ 4']];
-const QUESTIONS = [['Note par offre', 'Σ Note moyenne par offre'], ['Note des comptes à forte valeur', 'Σ Note moyenne par valeur'], ['Part de clients satisfaits', 'Σ Nombre par satisfaction']];
+const QUESTIONS = [['Note par offre', 'Σ Note moyenne par offre'], ['Note des comptes à forte valeur', 'Σ Note selon la valeur'], ['Part de clients satisfaits', 'Σ Nombre par satisfaction']];
 const QX = [110, 715, 1320];
 scene({ ids: [8, 9, 10], build(el) {
   el.innerHTML = `<div class="abs" id="n_tag" style="left:90px; top:60px"><span class="pill gris">Sans modèle</span></div>
   <div class="abs h2" id="n_titre" style="left:90px; top:130px; font-size:50px">Chaque question refait tout le travail</div>
   ${QUESTIONS.map(([q, fin], i) => `<div class="abs carte" id="n_q${i}" style="left:${QX[i]}px; top:230px; width:490px; height:640px; padding:24px">
-     <div style="display:flex; gap:14px; align-items:center; font-weight:900; font-size:28px; color:#103A68; height:64px">${I.question(44)}<span>${q}</span></div>
+     <div style="display:flex; gap:14px; align-items:center; font-weight:900; font-size:25px; color:#103A68; height:64px">${I.question(44)}<span>${q}</span></div>
      ${ETAPES.map(([c, txt], k) => `<div class="chip ${c}" id="n_c${i}_${k}" style="position:relative; margin-top:14px"><span class="txt">${txt}</span><span class="badge" style="opacity:0">×3</span></div>`).join('')}
      <div class="chip somme" id="n_c${i}_6" style="margin-top:14px; background:#5A8F25">${fin}</div></div>`).join('')}
   <div class="abs" id="n_regle" style="left:0; right:0; top:900px; text-align:center"><span class="pill marine">Nouvelle règle : forte valeur au-delà de 1 500 $</span></div>
@@ -241,7 +241,7 @@ scene({ ids: [8, 9, 10], build(el) {
     for (let k = 0; k <= 6; k++) vis(g(`n_c${i}_${k}`), P(t, T(8) + 1.0 + i * 0.25 + k * 0.28, 0.35), 14);
   }
   // « les mêmes jointures, le même paiement moyen, les mêmes règles » : étapes communes en orange, ×3
-  const m = [[1, 2, W(9, /jointures/, 6.5)], [3, 3, W(9, /paiement/, 8.5)], [4, 5, W(9, /regles/, 10.5)]];
+  const m = [[2, 3, W(9, /jointures/, 6.5)], [1, 1, W(9, /paiement/, 8.5)], [4, 5, W(9, /regles/, 10.5)]];
   for (const [a, b, tm] of m) for (let k = a; k <= b; k++) for (let i = 0; i < 3; i++) {
     const p = P(t, tm - 0.15, 0.3); const c = g(`n_c${i}_${k}`);
     c.style.boxShadow = p > 0 ? `0 0 0 ${4 * p}px #F2A86F` : ''; c.querySelector('.badge').style.opacity = p;
@@ -308,10 +308,11 @@ scene({ ids: [11, 12, 13, 14, 15], build(el) {
   }
   // 14 : la règle se corrige une fois dans le modèle ; une impulsion descend vers chaque question
   const cor = W(14, /corrige/, 4.5), suit = W(14, /suivent/, 7.5);
-  const cr = g('a_cr'); cr.style.opacity = (t > cor - 0.5 && t < cor + 0.8) ? 1 - fin : 0; cr.style.left = '1480px'; cr.style.top = '150px';
+  const cr = g('a_cr'); cr.style.opacity = (t > cor - 0.5 && t < cor + 0.8) ? 1 - fin : 0; cr.style.left = '1190px'; cr.style.top = '215px';
   vis(g('a_unique'), P(t, W(14, /source/, 2.0) - 0.2, 0.4), 10, 0.2);
   const regle = t >= cor ? 'Forte valeur > 1 500 $' : 'Forte valeur > 1 000 $';
   g('a_table').querySelectorAll('th')[4].textContent = t >= cor ? 'Forte valeur (> 1 500 $)' : 'Compte à forte valeur';
+  { const c = g('a_table').querySelectorAll('tr')[3].children[4]; c.textContent = t >= cor + 0.3 ? 'Standard' : 'Forte valeur'; c.style.background = (t >= cor + 0.3 && t < cor + 1.6) ? '#FCE7C8' : ''; }
   for (let i = 0; i < 3; i++) {
     const f = g('a_f' + i), c = g('a_pt' + i); const q = cl((t - suit + 0.4 - i * 0.1) / 0.9);
     if (q > 0 && q < 1) { const L = f.getTotalLength(); const pt = f.getPointAtLength(L * ease(q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('opacity', 1); } else c.setAttribute('opacity', 0);
@@ -335,7 +336,7 @@ scene({ ids: [16], build(el) {
 
 // ======== cartes de section ========
 const SECTIONS = { 17: [1, 'Créer un modèle', 'On le construit comme une question.'], 31: [2, 'Poser des questions à partir du modèle', 'Le modèle se comporte comme une table.'],
-  38: [3, 'Transformer une question en modèle', 'Recycler le travail déjà fait.'], 46: [4, 'Les métadonnées', 'Ce que Metabase sait de chaque colonne.'],
+  38: [3, 'Transformer une question en modèle', 'Réutiliser le travail déjà fait.'], 46: [4, 'Les métadonnées', 'Ce que Metabase sait de chaque colonne.'],
   60: [5, 'Un modèle toujours à jour', 'Recalculé à chaque question.'], 65: [6, 'Pour aller plus loin', 'Les alternatives au modèle.'] };
 for (const [id, [n, titre, acc]] of Object.entries(SECTIONS)) scene({ ids: [+id], section: true, build(el) {
   el.innerHTML = `<div class="abs centre" id="x_fil" style="top:300px"><div class="fil">${[1, 2, 3, 4, 5, 6].map(k => `<span class="pt ${k === n ? 'on' : ''}">${k}</span>`).join('<span class="tr"></span>')}</div></div>
@@ -350,7 +351,7 @@ for (const [id, [n, titre, acc]] of Object.entries(SECTIONS)) scene({ ids: [+id]
 
 // ======== 47-49 : les métadonnées ========
 scene({ ids: [47, 48, 49], build(el) {
-  const lignes = [['Nom', 'Paiement moyen'], ['Description', 'Moyenne des factures payées par le compte'], ['Type de colonne', 'Devise'], ['Lien', 'Account ID → table Accounts']];
+  const lignes = [['Nom', 'Paiement moyen'], ['Description', 'Moyenne des factures payées par le compte'], ['Type de colonne', 'Devise'], ['Lien vers une table', 'aucun ici (Account ID, lui, pointe vers Accounts)']];
   el.innerHTML = `<div class="abs h2" id="m_titre" style="left:90px; top:70px">Les métadonnées d'une colonne</div>
   <div class="abs carte" id="m_col" style="left:330px; top:200px; width:1260px; padding:30px 40px">
     <div style="display:flex; align-items:center; gap:18px"><span class="chip calc" style="font-size:28px">Moyenne de Payment</span><span style="font-size:40px; color:#509EE3">→</span><span class="chip donnees" id="m_nouveau" style="font-size:28px">Paiement moyen</span></div>
@@ -358,12 +359,13 @@ scene({ ids: [47, 48, 49], build(el) {
   </div>
   <div class="abs carte" id="m_a" style="left:200px; top:250px; width:700px; height:520px; padding:36px">
     <div class="h3" style="display:flex; gap:16px; align-items:center">${I.table(56)} Colonne d'une table</div>
-    ${['Nom', 'Type', 'Valeurs', 'Lien'].map(x => `<div style="display:flex; align-items:center; gap:18px; margin-top:26px; font-size:30px">${I.ok(40)} ${x}</div>`).join('')}
-    <div class="sous" style="margin-top:28px; font-size:27px">Metabase les connaît déjà.</div></div>
+    ${['Nom', 'Description', 'Type', 'Lien'].map((x, k) => `<div style="display:flex; align-items:center; gap:18px; margin-top:26px; font-size:30px">${k === 1 ? '<span style="width:40px; height:40px; border-radius:20px; border:3px dashed #C9D3DF; display:inline-flex; align-items:center; justify-content:center; color:#8A97A8; font-weight:900">?</span>' : I.ok(40)} ${x}</div>`).join('')}
+    <div class="sous" style="margin-top:28px; font-size:27px">Metabase en connaît déjà l'essentiel.</div></div>
   <div class="abs carte" id="m_b" style="left:1020px; top:250px; width:700px; height:520px; padding:36px">
     <div class="h3" style="display:flex; gap:16px; align-items:center">${I.sigma(56, '#69788C')} Colonne calculée, modèle SQL</div>
-    ${['Nom', 'Type', 'Valeurs', 'Lien'].map(x => `<div style="display:flex; align-items:center; gap:18px; margin-top:26px; font-size:30px"><span style="width:40px; height:40px; border-radius:20px; border:3px dashed #C9D3DF; display:inline-flex; align-items:center; justify-content:center; color:#8A97A8; font-weight:900">?</span> ${x}</div>`).join('')}
+    ${['Nom', 'Description', 'Type métier', 'Lien'].map((x, k) => `<div style="display:flex; align-items:center; gap:18px; margin-top:26px; font-size:30px">${k === 0 ? I.ok(40) : '<span style="width:40px; height:40px; border-radius:20px; border:3px dashed #C9D3DF; display:inline-flex; align-items:center; justify-content:center; color:#8A97A8; font-weight:900">?</span>'} ${x}</div>`).join('')}
     <div id="m_vous" style="margin-top:28px"><span class="pill marine" style="font-size:26px">${I.crayon(32)} À vous de les donner</span></div></div>
+  <div class="abs h2" id="m_titre2" style="left:90px; top:110px">À quoi servent-elles ?</div>
   ${[['nom', 'Des noms clairs', /noms/], ['format', 'Le bon format', /format/], ['filtre', 'Le bon filtre', /filtre/], ['clic', "L'exploration au clic", /clic/], ['loupe', 'La recherche', /recherche/], ['ia', 'Metabot, l\'assistant IA', /metabot/]]
     .map(([ic, txt], i) => `<div class="abs carte" id="m_e${i}" style="left:${200 + (i % 3) * 520}px; top:${250 + Math.floor(i / 3) * 290}px; width:480px; height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px">${I[ic](86)}<span class="h3">${txt}</span></div>`).join('')}`;
 }, rendre(t, el) {
@@ -376,6 +378,7 @@ scene({ ids: [47, 48, 49], build(el) {
   vis(g('m_a'), P(t, W(48, /table/, 1.0) - 0.3, 0.5) * (1 - fB), 30);
   vis(g('m_b'), P(t, W(48, /calculee/, 3.5) - 0.3, 0.5) * (1 - fB), 30);
   vis(g('m_vous'), P(t, W(48, /vous/, 7.0) - 0.3, 0.4), 16, 0.1);
+  vis(g('m_titre2'), P(t, T(49) - 0.2, 0.4));
   [[/noms/, 1.6], [/format/, 2.8], [/filtre/, 4.0], [/clic/, 5.4], [/recherche/, 6.6], [/metabot/, 8.0]].forEach(([re, d], i) => vis(g('m_e' + i), P(t, W(49, re, d) - 0.25, 0.4), 24, 0.1));
 } });
 
@@ -385,7 +388,7 @@ scene({ ids: [61, 62], build(el) {
   <div class="abs carte" id="r_q" style="left:120px; top:390px; width:420px; padding:28px"><div class="h3" style="display:flex; gap:14px; align-items:center">${I.question(50)} Question</div>
     <div class="chip somme" style="margin-top:18px; background:#5A8F25">Σ Note moyenne par offre</div><div id="r_jour" style="margin-top:18px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:26px; color:#5A8F25">${I.horloge(40)} Données à jour</div></div>
   <div class="abs carte" id="r_m" style="left:700px; top:300px; width:520px; padding:28px; border:3px solid #509EE3"><div class="h3" style="display:flex; gap:14px; align-items:center">${I.cube('#509EE3', 50)} Le modèle</div>
-    ${ETAPES.slice(1).map(([c, txt]) => `<div class="chip ${c}" style="margin-top:12px; height:46px; font-size:21px">${txt}</div>`).join('')}
+    ${ETAPES.map(([c, txt]) => `<div class="chip ${c}" style="margin-top:10px; height:42px; font-size:20px">${txt}</div>`).join('')}
     <div style="margin-top:14px; font-weight:700; color:#69788C; font-size:24px">la recette</div></div>
   <div class="abs" id="r_copie" style="left:1010px; top:170px; display:flex; align-items:center; gap:14px; font-size:26px; font-weight:700; color:#E35050">${I.table(52, '#E35050')} <s>copie des données</s></div>
   <div class="abs" id="r_db" style="left:1440px; top:330px; text-align:center">${I.base(200)}<div class="h3" style="margin-top:6px">Votre base</div></div>
@@ -437,14 +440,14 @@ scene({ ids: [64], build(el) {
 
 // ======== 66-69 : alternatives ========
 scene({ ids: [66, 67, 68, 69], build(el) {
-  const cartes = [['cube', 'Le modèle', ['Une requête enregistrée', 'Recalculé à chaque question', 'Construit par tout analyste']],
-    ['ecrire', 'La transformation', ['Dans le Studio de données', 'Écrit une vraie table dans votre base', 'Recalculée selon un planning', 'Gros volumes ; administrateurs, équipe data']],
+  const cartes = [['cube', 'Le modèle', ['Une requête enregistrée', 'Recalculé à chaque question', 'À la portée de tout analyste']],
+    ['ecrire', 'La transformation', ['Dans le Studio de données', 'Écrit une vraie table dans votre base', 'Recalculée selon un planning', 'Pour les gros volumes, gérée par l\'équipe data']],
     ['sigma', 'La métrique', ["Un calcul officiel (chiffre d'affaires…)", 'Une formule définie une fois', 'Utilisée par tous']]];
   el.innerHTML = `<div class="abs h2" id="v_titre" style="left:90px; top:70px">Bâtir une source de vérité : trois outils</div>
   ${cartes.map(([ic, tit, puces], i) => `<div class="abs carte" id="v_c${i}" style="left:${110 + i * 580}px; top:220px; width:540px; height:520px; padding:36px">
      <div style="display:flex; align-items:center; gap:18px">${ic === 'cube' ? I.cube('#509EE3', 70) : ic === 'sigma' ? I.sigma(70, '#509EE3') : I.ecrire(70)}<span class="h3" style="font-size:40px">${tit}</span></div>
      ${puces.map((p, k) => `<div class="puce" id="v_p${i}_${k}">${p}</div>`).join('')}</div>`).join('')}
-  <div class="abs" id="v_simple" style="left:60px; top:780px; width:640px; text-align:center"><span class="pill vert">Le plus simple, sans quitter Metabase</span></div>`;
+  <div class="abs" id="v_simple" style="left:60px; top:780px; width:640px; text-align:center"><span class="pill vert">Le plus simple, sans rien écrire dans la base</span></div>`;
 }, rendre(t, el) {
   const g = (i) => el.querySelector('#' + i);
   vis(g('v_titre'), P(t, T(66) - 0.2));
@@ -469,7 +472,7 @@ scene({ ids: [70, 71, 72, 73, 74], build(el) {
 } });
 
 // ---------------- fenêtre de chaque scène ----------------
-const BLOC = SCENES.map(s => ({ s, a: T(s.ids[0]) - 0.45, b: finP(s.ids[s.ids.length - 1]) }));
+const BLOC = SCENES.map((s, i) => ({ s, a: i === 0 ? -1 : T(s.ids[0]) - 0.45, b: finP(s.ids[s.ids.length - 1]) }));   // 1re scène : visible dès l'image 0
 window.rendre = (t) => {
   for (const { s, a, b } of BLOC) {
     const ent = P(t, a, 0.45), sor = 1 - P(t, b - 0.1, 0.45);

@@ -69,6 +69,12 @@ if sys.argv[1] == 'plan':
         st2['_temps'] = 'voix'; st2['sous_titres'] = out
         ecrire('sous_titres_fr.json', st2)
     ecrire('temps.json', {str(p['id']): t for p, t in zip(ph, deb)})
+    # storyboard aux temps de la VOIX (t = début, fin = début + durée du clip) : pour glossaire.py verifier sur le script
+    # final (script_fr.json porte les temps de la voix ; storyboard.json garde le brouillon, référence de scenes.js)
+    sv = {k: v for k, v in SB.items() if k != 'phrases'}
+    sv['_doc'] = 'copie de storyboard.json aux temps de la voix (voix_temps.py plan) ; seulement pour glossaire.py verifier'
+    sv['phrases'] = [{**p, 't': t, 'fin': round(t + d, 2)} for p, t, d in zip(ph, deb, D)]
+    ecrire('storyboard_voix.json', sv)
     cfg = J('config.json'); cfg['montage']['duree'] = round(fin, 2); ecrire('config.json', cfg)
     for p, t, d in zip(ph, deb, D):
         print(f"{p['id']:2d} storyboard {p['t']:6.1f} -> {t:6.2f}  voix {d:4.1f} s  {'' if demo(p) else 'diapo'}")

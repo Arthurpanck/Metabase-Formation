@@ -34,27 +34,62 @@ def W(n, motif, d=0.0):
     return T(n, d)
 
 
-def zoom(a, c, cx, cy, f=1.5, entree=0.6):
+ZP = os.path.join(ICI, 'zones.json')
+ZONES = J(ZP) if os.path.exists(ZP) else {}
+
+
+def union(*noms):
+    zs = [ZONES[n] for n in noms if n in ZONES]
+    if not zs: return None
+    x0, y0 = min(z['x'] for z in zs), min(z['y'] for z in zs)
+    x1, y1 = max(z['x'] + z['w'] for z in zs), max(z['y'] + z['h'] for z in zs)
+    return {'x': x0, 'y': y0, 'w': x1 - x0, 'h': y1 - y0}
+
+
+def zoom(a, c, cx, cy, f=1.5, entree=0.6, zone=None, marge=40, haut=None):
+    """zoom à point fixe P (un point x va en P + (x - P)·f) ; zone = cadre relevé pendant la prise (zones.json),
+    haut = ne garder que le haut du cadre (px). On garde le facteur voulu et on choisit P, le plus près possible du centre
+    du cadre, pour que tout le cadre (plus la marge) reste à l'écran ; facteur réduit seulement si c'est impossible."""
+    z = (zone if isinstance(zone, dict) else ZONES.get(zone)) if zone else None
+    if z:
+        h = min(z['h'], haut) if haut else z['h']
+        x0, y0, x1, y1 = z['x'] - marge, z['y'] - marge, z['x'] + z['w'] + marge, z['y'] + h + marge
+        while True:
+            P = []
+            for u0, u1, L in ((x0, x1, 1600), (y0, y1, 900)):
+                lo, hi = (u1 * f - L) / (f - 1), u0 * f / (f - 1)
+                P.append(None if lo > hi else min(max((u0 + u1) / 2, lo), hi))
+            if None not in P or f <= 1.16: break
+            f = round(f - 0.05, 2)
+        cx, cy = [round(v if v is not None else 800) for v in P]
     return [round(a, 2), round(a + entree, 2), round(c, 2), round(c + entree, 2), cx, cy, f]
 
 
 ZOOMS = [
     # 22 : condition de jointure Feedback (Account ID = Account ID)
-    zoom(W(22, r'identifiant', 4.0) - 0.8, T(23, 0.2), 860, 600, 1.45),
-    # 26 : l'expression « Compte à forte valeur »
-    zoom(T(26, 0.0), T(27, 0.2), 380, 380, 1.6),
-    # 27 : l'expression « Client satisfait » (éditeur ouvert au-dessus)
-    zoom(T(27, 0.7), fin(27) - 0.6, 560, 560, 1.5),
-    # 43 : la fenêtre « Transformer ceci en modèle »
-    zoom(T(43, 0.0), fin(43) - 0.5, 800, 450, 1.35),
+    zoom(W(22, r'identifiant', 4.0) - 0.8, T(23, -0.2), 860, 600, 1.5, zone='jointure', marge=200),
+    # 23 : « Jointure interne » (menu des types de jointure)
+    zoom(T(23, 0.0), fin(23) - 0.6, 300, 640, 1.5, zone=union('typejointure'), marge=120),
+    # 26 : l'expression « Compte à forte valeur » (jusqu'au nom)
+    zoom(T(26, 0.0), T(27, -0.4), 380, 380, 1.5, zone='expr1'),
+    # 27 : l'expression « Client satisfait »
+    zoom(T(27, 0.7), fin(27) - 0.6, 560, 560, 1.5, zone='expr2'),
+    # 42 : menu « … » > Transformer en modèle, puis 43 : la fenêtre
+    zoom(W(42, r'modele', 2.4) + 0.2, T(43, -0.3), 1480, 140, 1.6, zone='menu', marge=60),
+    zoom(T(43, 0.0), fin(43) - 0.5, 800, 450, 1.35, zone='dialogue'),
     # 51-54 : panneau des métadonnées
-    zoom(T(51, 0.3), fin(54) - 0.7, 1400, 250, 1.5),
-    # 58 : description au survol dans la liste des colonnes
-    zoom(W(58, r'description', 4.0) - 0.6, fin(58) - 0.4, 260, 170, 1.6),
+    zoom(T(51, 0.3), fin(54) - 0.7, 1600, 150, 1.35),
+    # 58 : la liste des colonnes et la description au survol
+    zoom(fin(58) - 3.6, fin(58) + 0.2, 260, 170, 1.4, zone=union('liste', 'colonnes'), marge=30),
     # 63 : le SQL de la question
-    zoom(W(63, r'sql', 3.4) + 0.9, fin(63) - 0.5, 1390, 380, 1.55),
+    zoom(W(63, r'sql', 3.4) + 0.9, fin(63) - 0.5, 1450, 380, 1.55),
 ]
 
+# zooms consécutifs : le précédent sort entièrement avant que le suivant n'entre (pas de chevauchement)
+ZOOMS.sort(key=lambda z: z[0])
+for z, n in zip(ZOOMS, ZOOMS[1:]):
+    if n[0] < z[3]:
+        z[3] = round(n[0], 2); z[2] = round(max(z[1] + 0.3, n[0] - 0.5), 2)
 segs = J(os.path.join(RAC, 'travail/r6/anim/segments.json'))
 PLANS = []
 for s in segs:

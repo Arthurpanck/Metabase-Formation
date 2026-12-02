@@ -22,11 +22,12 @@ Aucune page d'administration n'est filmée.
 |---|---|
 | `storyboard.json` | 74 phrases à id STABLE (`image` : `anim:` / `diapo:` = motion design, `demo:` = Metabase filmé) ; t/fin = brouillon |
 | `script_fr.json` | répliques (rédacteur voyant, 0 bloquant au vérificateur) |
+| `storyboard_voix.json` | copie du storyboard aux temps de la voix (écrite par `voix_temps.py plan`) : pour `glossaire.py verifier script_fr.json storyboard_voix.json --ecran …` (0 bloquant) |
 | `temps.json`, `mots.json` | début réel de chaque réplique (`voix_temps.py plan`) et mots de la voix (Whisper medium) : pilotent la prise ET le motion design |
 | `preparer_donnees.py`, `noms.json` | `--reset` : rien de ce que la vidéo crée n'existe ; question « Ventes détaillées » ; contenu d'exemple anglais archivé ; nombres et dates au format français ; remappage Account ID → e-mail retiré ; `--etat 2` / `--etat 4` pour déboguer une partie isolée |
 | `scenes.js` | 7 scènes ; `T(id, d)` / `W(id, /mot/, d)` |
 | `anim/anim.html`, `anim/rendre.js`, `anim/donnees.json`, `anim/fond.png` | motion design : chaque image = `rendre(t)` (fonction pure du temps, calée sur temps.json/mots.json), capturée image par image par Playwright puis encodée (segments `travail/r6/anim/seg_<k>.mp4`) ; données réelles de la base d'exemple ; fond de la série (repris de R2/kpi-cards) |
-| `montage.py` | écrit `montage.plans_originaux` (segments de motion design) et `montage.zooms` dans `config.json` |
+| `montage.py`, `zones.json` | écrit `montage.plans_originaux` (segments de motion design) et `montage.zooms` dans `config.json` ; zooms centrés sur les cadres réels relevés pendant la prise (`zones.json`, écrit par `scenes.js`), zooms consécutifs enchaînés sans chevauchement |
 | `essai.sh` | `--reset` + compte neuf + `moteur.js --debug` d'une liste de scènes |
 
 Refaire la vidéo (Xvfb `:99 -screen 0 2400x1488x24`) :
