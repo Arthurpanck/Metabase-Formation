@@ -1,0 +1,48 @@
+{
+ "titre": "Combiner des graphiques dans un tableau de bord Metabase",
+ "titre_miniature": "Combiner\ndes graphiques",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 21,
+ "rang_propose": 21,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
+ "ancien_titre": "Combiner des graphiques dans un tableau de bord Metabase",
+ "description": "Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.\n\nDans cette vidéo :\n• Une requête, plusieurs affichages : courbe, aire, camembert\n• Combiner deux séries issues de deux questions sur un même graphique\n• Graphique combiné barres et courbe\n• Assembler plusieurs nombres en entonnoir\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#DataViz"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/multiple-series"
+ ],
+ "prerequis": [
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "duree_avant_s": 125.13,
+ "duree_s": 120.0,
+ "duree": "2:00",
+ "duree_avant_apres": "2:05 → 2:00 (125.13 → 120.0 s)",
+ "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
+ "demande": "couper dès 2:00",
+ "coupe": "Fin retirée après « Cette interface en offre bien plus : explorez-la. » (fin de parole 119,50 s) : « et donnez-nous votre avis » (voix de l'éditeur, comme le « faites-nous part de vos retours » retiré de la 027), fondu et carte « Merci d'avoir regardé ! » (120,8-125,13 s). La vidéo se termine sur la carte « En résumé ».",
+ "remplacements": [],
+ "titre_affiche_dans_la_video": "carte de titre « D'autres façons de visualiser » inchangée (titre non modifié).",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 0,
+ "voix": "aucune nouvelle voix",
+ "outil": "outils/montage/retoucher.py (option générique fin_parole ajoutée)",
+ "spec": "travail/f2/specs/21.json (recopiée ci-dessous)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
+  "sortie": "videos_fr_entreprise/_refontes/new-in-metabase-55-new-ways-to-visualize-retouche/video.mp4",
+  "ops": [],
+  "fin_parole": 119.5,
+  "marge_fin": 0.5
+ }
+}

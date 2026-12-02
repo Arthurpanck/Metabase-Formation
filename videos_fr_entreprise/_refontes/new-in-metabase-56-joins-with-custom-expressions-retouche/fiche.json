@@ -1,0 +1,49 @@
+{
+ "titre": "Jointure sur une expression personnalisée dans Metabase",
+ "titre_miniature": "Jointure sur une\nexpression personnalisée",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 8,
+ "rang_propose": 8,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/08 - Jointure sur une expression personnalisée dans Metabase.mp4",
+ "ancien_titre": "Jointure sur une expression personnalisée dans Metabase",
+ "description": "Joignez deux tables sur une condition calculée dans Metabase : par exemple un nom complet reconstitué avec concat.\n\nDans cette vidéo :\n• Joindre « Accounts » et « People »\n• Une condition de jointure en expression personnalisée\n• Relier « Name » à concat(prénom, nom)\n• Vérifier la jointure avec l'aperçu\n\nÀ voir avant : « Jointures dans Metabase : de RECHERCHEX à la base de données » (Intermédiaire, n° 07) ; « Expressions personnalisées Metabase : calculer, filtrer en OU, résumer » (Intermédiaire, n° 02)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#Jointure",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/join"
+ ],
+ "prerequis": [
+  "Jointures dans Metabase : de RECHERCHEX à la base de données",
+  "Expressions personnalisées Metabase : calculer, filtrer en OU, résumer"
+ ],
+ "duree_avant_s": 78.0,
+ "duree_s": 67.0,
+ "duree": "1:07",
+ "duree_avant_apres": "1:18 → 1:07 (78.0 → 67.0 s)",
+ "version_metabase": "0.65.6.2 (prise d'origine, non refilmée)",
+ "demande": "couper dès 1:08",
+ "coupe": "Fin retirée après « Aperçu : la jointure marche. Plutôt cool ! Amusez-vous bien ! » (fin de parole 66,47 s) : fondu et carte « Merci d'avoir regardé ! » (67,3-78,0 s).",
+ "remplacements": [],
+ "titre_affiche_dans_la_video": "carte de titre « Jointures avec des expressions personnalisées » inchangée (titre non modifié).",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 0,
+ "voix": "aucune nouvelle voix",
+ "outil": "outils/montage/retoucher.py (option générique fin_parole ajoutée)",
+ "spec": "travail/f2/specs/08.json (recopiée ci-dessous)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/08 - Jointure sur une expression personnalisée dans Metabase.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/08 - Jointure sur une expression personnalisée dans Metabase.mp4",
+  "sortie": "videos_fr_entreprise/_refontes/new-in-metabase-56-joins-with-custom-expressions-retouche/video.mp4",
+  "ops": [],
+  "fin_parole": 66.47,
+  "marge_fin": 0.5
+ }
+}

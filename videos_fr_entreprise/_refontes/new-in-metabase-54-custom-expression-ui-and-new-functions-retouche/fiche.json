@@ -1,0 +1,51 @@
+{
+ "titre": "Éditeur de colonne calculée Metabase : fonctions et autocomplétion",
+ "titre_miniature": "Éditeur de\ncolonne calculée",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 4,
+ "rang_propose": 4,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4",
+ "ancien_titre": "Éditeur d'expressions Metabase : formatage, fonctions, autocomplétion",
+ "description": "Écrivez vos formules plus vite dans l'éditeur de colonne calculée de Metabase (bouton « Colonne personnalisée ») : formatage, navigateur de fonctions et autocomplétion.\n\nDans cette vidéo :\n• Formater une longue expression sur plusieurs lignes\n• « Combiner des colonnes » en un clic\n• Explorer le « Navigateur de fonctions »\n• Fonctions de conversion (date, entier, texte) pour PostgreSQL\n• Compléter fonctions et colonnes avec la touche Tab\n\nÀ voir avant : « Colonnes personnalisées Metabase : texte, dates, calculs, conditions » (Intermédiaire, n° 03)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions\n\n#Metabase #Formules #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#Formules",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions"
+ ],
+ "prerequis": [
+  "Colonnes personnalisées Metabase : texte, dates, calculs, conditions"
+ ],
+ "duree_avant_s": 70.17,
+ "duree_s": 59.9,
+ "duree": "1:00",
+ "duree_avant_apres": "1:10 → 1:00 (70.17 → 59.9 s)",
+ "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
+ "demande": "renommer « Éditeur de colonne calculée » ; fin blanche trop longue dès 1:00",
+ "coupe": "Fin retirée après « Génial, non ? Essayez ! À bientôt ! » (fin de parole 59,40 s) : fondu et écran de fin YouTube (« Merci d'avoir regardé ! » + rond et cadre vides, 60,0-70,17 s).",
+ "remplacements": [],
+ "titre_affiche_dans_la_video": "aucun : la vidéo n'a pas de carte de titre (elle s'ouvre sur l'éditeur de requêtes) ; rien à modifier dans l'image.",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 0,
+ "voix": "aucune nouvelle voix",
+ "outil": "outils/montage/retoucher.py (option générique fin_parole ajoutée)",
+ "spec": "travail/f2/specs/04.json (recopiée ci-dessous)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [
+  "La voix dit toujours « Voici l'éditeur d'expressions personnalisées » (terme de l'interface Metabase) : seul le titre change, comme demandé.",
+  "« Tab » est entendu « table » par Whisper (prononciation d'origine, inchangée)."
+ ],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4",
+  "sortie": "videos_fr_entreprise/_refontes/new-in-metabase-54-custom-expression-ui-and-new-functions-retouche/video.mp4",
+  "ops": [],
+  "fin_parole": 59.4,
+  "marge_fin": 0.5
+ }
+}
