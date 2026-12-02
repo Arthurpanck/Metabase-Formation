@@ -1,0 +1,99 @@
+{
+ "_doc": "Création originale (Débutant) « Metabot, votre assistant pour prendre en main Metabase ». t = début de la réplique (s) dans la vidéo finale ; les actions de scenes.js sont calées sur ces instants. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Aucune mention d'édition ni de version. Metabot réel (Haiku 5.5) : le texte ne cite pas mot pour mot ses réponses, qui varient d'une prise à l'autre.",
+ "repliques": [
+  {
+   "t": 0.5,
+   "texte": "Vous débutez dans Metabase et vous ne savez pas comment faire une tâche ? Metabot, l'assistant IA intégré, peut prendre le relais."
+  },
+  {
+   "t": 11.0,
+   "texte": "Il répond à vos questions sur vos données, crée un graphique à partir d'une phrase, ajoute un filtre ou un regroupement, écrit des colonnes personnalisées et change la visualisation."
+  },
+  {
+   "t": 25.3,
+   "texte": "Et il travaille là où vous êtes : sur l'accueil, ou dans l'éditeur, sur votre question."
+  },
+  {
+   "t": 32.0,
+   "texte": "Pour l'ouvrir, cliquez sur cette icône, à côté de la recherche, ou tapez Ctrl + E.",
+   "texte_oral": "Pour l'ouvrir, cliquez sur cette icône, à côté de la recherche, ou tapez Contrôle E."
+  },
+  {
+   "t": 39.0,
+   "texte": "Première question de débutant : quelles données puis-je explorer ici ?"
+  },
+  {
+   "t": 45.5,
+   "texte": "Metabot fait le tour des tables : clients, commandes, produits, avis… et me suggère des pistes."
+  },
+  {
+   "t": 53.5,
+   "texte": "Je lui demande : comment je fais pour voir le nombre de commandes par mois ?"
+  },
+  {
+   "t": 60.5,
+   "texte": "Plutôt qu'un long discours, il le fait pour moi : voici le graphique."
+  },
+  {
+   "t": 66.5,
+   "texte": "Et pour apprendre, j'ouvre l'« Éditeur » : je vois les étapes qu'il a choisies. La table « Commandes », puis « Résumer » : le nombre, par mois."
+  },
+  {
+   "t": 79.5,
+   "texte": "Je veux maintenant savoir d'où viennent ces commandes, sans savoir quel regroupement ajouter. Je le demande, depuis l'éditeur."
+  },
+  {
+   "t": 91.0,
+   "texte": "Il propose une idée à laquelle je n'aurais pas pensé : la source des clients, prise dans une autre table."
+  },
+  {
+   "t": 99.5,
+   "texte": "Un filtre se demande de la même façon : seulement les commandes de plus de 100 $.",
+   "texte_oral": "Un filtre se demande de la même façon : seulement les commandes de plus de cent dollars."
+  },
+  {
+   "t": 106.5,
+   "texte": "Dans l'éditeur, je retrouve le filtre et le nouveau regroupement, prêts à être modifiés à la main."
+  },
+  {
+   "t": 115.5,
+   "texte": "Plus difficile : une colonne personnalisée, avec une condition sur des dates."
+  },
+  {
+   "t": 121.5,
+   "texte": "Je décris simplement la règle : « Fidèle » si le client était inscrit depuis plus d'un an au moment de la commande, sinon « Nouveau »."
+  },
+  {
+   "t": 133.5,
+   "texte": "Metabot écrit la formule à ma place, et compte les commandes de chaque type."
+  },
+  {
+   "t": 140.5,
+   "texte": "Dans l'éditeur, je clique sur la colonne pour lire sa formule : une condition, et un calcul entre deux dates."
+  },
+  {
+   "t": 149.5,
+   "texte": "Je n'aurais pas su l'écrire seul. Maintenant, je peux la relire, et la réutiliser."
+  },
+  {
+   "t": 157.0,
+   "texte": "Enfin, le graphique : je veux l'évolution par mois, avec une courbe par type de client."
+  },
+  {
+   "t": 167.0,
+   "texte": "Le graphique est prêt. Je peux encore l'ajuster moi-même, ou le lui demander."
+  },
+  {
+   "t": 174.0,
+   "texte": "Gardez un réflexe : Metabot n'est pas parfait. Vérifiez toujours ses résultats, par exemple dans l'éditeur."
+  },
+  {
+   "t": 183.5,
+   "texte": "En résumé : quand vous bloquez, ouvrez Metabot, décrivez ce que vous voulez avec vos mots, puis regardez dans l'éditeur comment il s'y est pris."
+  },
+  {
+   "t": 195.0,
+   "texte": "Et pour le SQL, rendez-vous dans la playlist Avancé."
+  }
+ ]
+}

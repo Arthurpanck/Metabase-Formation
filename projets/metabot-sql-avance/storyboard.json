@@ -1,0 +1,151 @@
+{
+ "_doc": "Création originale (aucune vidéo d'origine) : ce storyboard est la RÉFÉRENCE DE TEMPO. texte_en = intention avec les libellés anglais officiels (pivot du contrôle glossaire.py).",
+ "source": null,
+ "creation": true,
+ "phrases": [
+  {
+   "t": 0.5,
+   "fin": 10.0,
+   "texte_en": "In Metabase's SQL editor, Metabot writes, edits, fixes and explains your queries. Let's see it on an example.",
+   "intention_fr": "Dans l'éditeur SQL de Metabase, Metabot écrit, modifie, corrige et explique vos requêtes. Voyons tout cela sur un exemple."
+  },
+  {
+   "t": 10.0,
+   "fin": 20.5,
+   "texte_en": "Two ways to talk to it: the generation box, right in the code, with Ctrl + Shift + I; and the chat, with Ctrl + E.",
+   "intention_fr": "Deux façons de lui parler : la boîte de génération, directement dans le code, avec Ctrl + Shift + I ; et le chat, avec Ctrl + E."
+  },
+  {
+   "t": 20.5,
+   "fin": 27.5,
+   "texte_en": "In both cases nothing runs without you: you review, then you accept.",
+   "intention_fr": "Dans les deux cas, rien n'est exécuté sans vous : vous relisez, puis vous acceptez."
+  },
+  {
+   "t": 27.5,
+   "fin": 32.5,
+   "texte_en": "I create a query: New, then SQL query.",
+   "intention_fr": "Je crée une requête : « Nouveau », puis « Requête SQL »."
+  },
+  {
+   "t": 32.5,
+   "fin": 38.0,
+   "texte_en": "In the empty editor, Ctrl + Shift + I opens the generation box.",
+   "intention_fr": "Dans l'éditeur vide, Ctrl + Shift + I ouvre la boîte de génération."
+  },
+  {
+   "t": 38.0,
+   "fin": 45.5,
+   "texte_en": "I type @ to mention a table, Orders: Metabot will know exactly where to look.",
+   "intention_fr": "Je tape @ pour citer une table, « Commandes » : Metabot saura exactement où chercher."
+  },
+  {
+   "t": 45.5,
+   "fin": 54.3,
+   "texte_en": "Then I describe what I want: revenue and number of orders by product category, in 2026.",
+   "intention_fr": "Puis je décris ce que je veux : le chiffre d'affaires et le nombre de commandes par catégorie de produit, en 2026."
+  },
+  {
+   "t": 54.3,
+   "fin": 56.5,
+   "texte_en": "I send it.",
+   "intention_fr": "J'envoie."
+  },
+  {
+   "t": 56.5,
+   "fin": 63.5,
+   "texte_en": "Metabot suggests its query, in green. It found the join with products on its own.",
+   "intention_fr": "Metabot propose sa requête, en vert. Il a trouvé seul la jointure avec les produits."
+  },
+  {
+   "t": 63.5,
+   "fin": 67.8,
+   "texte_en": "I review, accept, and run.",
+   "intention_fr": "Je relis, j'accepte, et j'exécute."
+  },
+  {
+   "t": 67.8,
+   "fin": 73.0,
+   "texte_en": "Four categories with their revenue.",
+   "intention_fr": "Quatre catégories, avec leur chiffre d'affaires."
+  },
+  {
+   "t": 73.0,
+   "fin": 82.5,
+   "texte_en": "To edit, same shortcut: cursor in the query, I ask to add the average order value.",
+   "intention_fr": "Pour modifier, même raccourci : le curseur dans la requête, je demande d'ajouter le panier moyen."
+  },
+  {
+   "t": 82.5,
+   "fin": 89.5,
+   "texte_en": "This time we see the difference: in red what goes away, in green what comes in.",
+   "intention_fr": "Cette fois, on voit la différence : en rouge ce qui part, en vert ce qui arrive."
+  },
+  {
+   "t": 89.5,
+   "fin": 94.5,
+   "texte_en": "I accept and run: one more column.",
+   "intention_fr": "J'accepte et j'exécute : une colonne de plus."
+  },
+  {
+   "t": 94.5,
+   "fin": 102.5,
+   "texte_en": "A query written by someone else? Open the chat and ask it to explain.",
+   "intention_fr": "Une requête écrite par quelqu'un d'autre ? Ouvrez le chat, et demandez-lui de l'expliquer."
+  },
+  {
+   "t": 102.5,
+   "fin": 111.5,
+   "texte_en": "It details each step: the join, the year filter, the groupings and the average order calculation.",
+   "intention_fr": "Il détaille chaque étape : la jointure, le filtre sur l'année, les regroupements et le calcul du panier moyen."
+  },
+  {
+   "t": 111.5,
+   "fin": 119.5,
+   "texte_en": "It can also act on the code. I ask it to replace the year with a SQL variable.",
+   "intention_fr": "Il peut aussi agir sur le code. Je lui demande de remplacer l'année par une variable SQL."
+  },
+  {
+   "t": 119.5,
+   "fin": 127.0,
+   "texte_en": "It proposes the variable in the editor. I accept: a field appears above the query.",
+   "intention_fr": "Il propose la variable dans l'éditeur. J'accepte : un champ apparaît au-dessus de la requête."
+  },
+  {
+   "t": 127.0,
+   "fin": 133.5,
+   "texte_en": "I type 2027 and run: the same analysis for another year.",
+   "intention_fr": "J'y saisis 2027, j'exécute : la même analyse, pour une autre année."
+  },
+  {
+   "t": 133.5,
+   "fin": 145.5,
+   "texte_en": "Last case: an error. In another query I count orders by category, but the category is not in the orders table.",
+   "intention_fr": "Dernier cas : une erreur. Dans une nouvelle requête, je compte les commandes par catégorie… mais la catégorie n'est pas dans la table des commandes."
+  },
+  {
+   "t": 145.5,
+   "fin": 151.5,
+   "texte_en": "Metabase shows the error and offers: Have Metabot fix it.",
+   "intention_fr": "Metabase affiche l'erreur, et propose : « Laissez Metabot le corriger »."
+  },
+  {
+   "t": 151.5,
+   "fin": 159.5,
+   "texte_en": "Metabot adds the missing join. I review, accept, and it works.",
+   "intention_fr": "Metabot ajoute la jointure qui manquait. Je relis, j'accepte, et ça fonctionne."
+  },
+  {
+   "t": 159.5,
+   "fin": 173.5,
+   "texte_en": "In short: Ctrl + Shift + I to generate or edit SQL, the chat to explain or transform a query, and Have Metabot fix it when an error occurs.",
+   "intention_fr": "En résumé : Ctrl + Shift + I pour générer ou modifier du SQL, le chat pour expliquer ou transformer une requête, et « Laissez Metabot le corriger » quand une erreur survient."
+  },
+  {
+   "t": 173.5,
+   "fin": 178.5,
+   "texte_en": "And always the same habit: review before accepting.",
+   "intention_fr": "Et toujours le même réflexe : relisez avant d'accepter."
+  }
+ ]
+}

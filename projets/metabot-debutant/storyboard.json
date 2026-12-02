@@ -1,0 +1,145 @@
+{
+ "_doc": "Création originale (aucune vidéo d'origine) : ce storyboard est la RÉFÉRENCE DE TEMPO. texte_en = intention avec les libellés anglais officiels (pivot du contrôle glossaire.py).",
+ "source": null,
+ "creation": true,
+ "phrases": [
+  {
+   "t": 0.5,
+   "fin": 11.0,
+   "texte_en": "New to Metabase and stuck on a task? Metabot, the built-in AI assistant, can take over.",
+   "intention_fr": "Vous débutez dans Metabase et vous ne savez pas comment faire une tâche ? Metabot, l'assistant IA intégré, peut prendre le relais."
+  },
+  {
+   "t": 11.0,
+   "fin": 25.3,
+   "texte_en": "It answers questions about your data, creates a chart from a sentence, adds a filter or a grouping, writes custom columns and changes the visualization.",
+   "intention_fr": "Il répond à vos questions sur vos données, crée un graphique à partir d'une phrase, ajoute un filtre ou un regroupement, écrit des colonnes personnalisées et change la visualisation."
+  },
+  {
+   "t": 25.3,
+   "fin": 32.0,
+   "texte_en": "And it works where you are: on the home page, or in the editor, on your question.",
+   "intention_fr": "Et il travaille là où vous êtes : sur l'accueil, ou dans l'éditeur, sur votre question."
+  },
+  {
+   "t": 32.0,
+   "fin": 39.0,
+   "texte_en": "To open it, click this icon next to search, or press Ctrl + E.",
+   "intention_fr": "Pour l'ouvrir, cliquez sur cette icône, à côté de la recherche, ou tapez Ctrl + E."
+  },
+  {
+   "t": 39.0,
+   "fin": 45.5,
+   "texte_en": "First beginner question: what data can I explore here?",
+   "intention_fr": "Première question de débutant : quelles données puis-je explorer ici ?"
+  },
+  {
+   "t": 45.5,
+   "fin": 53.5,
+   "texte_en": "Metabot goes through the tables: people, orders, products, reviews, and suggests ideas.",
+   "intention_fr": "Metabot fait le tour des tables : clients, commandes, produits, avis… et me suggère des pistes."
+  },
+  {
+   "t": 53.5,
+   "fin": 60.5,
+   "texte_en": "I ask: how do I see the number of orders per month?",
+   "intention_fr": "Je lui demande : comment je fais pour voir le nombre de commandes par mois ?"
+  },
+  {
+   "t": 60.5,
+   "fin": 66.5,
+   "texte_en": "Instead of a long explanation, it does it for me: here is the chart.",
+   "intention_fr": "Plutôt qu'un long discours, il le fait pour moi : voici le graphique."
+  },
+  {
+   "t": 66.5,
+   "fin": 79.5,
+   "texte_en": "To learn, I open the Editor: I see the steps it chose. The Orders table, then Summarize: count, by month.",
+   "intention_fr": "Et pour apprendre, j'ouvre l'« Éditeur » : je vois les étapes qu'il a choisies. La table « Commandes », puis « Résumer » : le nombre, par mois."
+  },
+  {
+   "t": 79.5,
+   "fin": 91.0,
+   "texte_en": "Now I want to know where these orders come from, without knowing which grouping to add. I ask, from the editor.",
+   "intention_fr": "Je veux maintenant savoir d'où viennent ces commandes, sans savoir quel regroupement ajouter. Je le demande, depuis l'éditeur."
+  },
+  {
+   "t": 91.0,
+   "fin": 99.5,
+   "texte_en": "It suggests something I would not have thought of: the customer source, from another table.",
+   "intention_fr": "Il propose une idée à laquelle je n'aurais pas pensé : la source des clients, prise dans une autre table."
+  },
+  {
+   "t": 99.5,
+   "fin": 106.5,
+   "texte_en": "A filter is asked the same way: only orders over 100 dollars.",
+   "intention_fr": "Un filtre se demande de la même façon : seulement les commandes de plus de 100 $."
+  },
+  {
+   "t": 106.5,
+   "fin": 115.5,
+   "texte_en": "In the editor, I find the filter and the new grouping, ready to be edited by hand.",
+   "intention_fr": "Dans l'éditeur, je retrouve le filtre et le nouveau regroupement, prêts à être modifiés à la main."
+  },
+  {
+   "t": 115.5,
+   "fin": 121.5,
+   "texte_en": "Harder: a custom column with a condition on dates.",
+   "intention_fr": "Plus difficile : une colonne personnalisée, avec une condition sur des dates."
+  },
+  {
+   "t": 121.5,
+   "fin": 133.5,
+   "texte_en": "I simply describe the rule: Loyal if the customer signed up more than a year before the order, otherwise New.",
+   "intention_fr": "Je décris simplement la règle : « Fidèle » si le client était inscrit depuis plus d'un an au moment de la commande, sinon « Nouveau »."
+  },
+  {
+   "t": 133.5,
+   "fin": 140.5,
+   "texte_en": "Metabot writes the formula for me and counts orders of each type.",
+   "intention_fr": "Metabot écrit la formule à ma place, et compte les commandes de chaque type."
+  },
+  {
+   "t": 140.5,
+   "fin": 149.5,
+   "texte_en": "In the editor, I click the column to read its formula: a condition, and a calculation between two dates.",
+   "intention_fr": "Dans l'éditeur, je clique sur la colonne pour lire sa formule : une condition, et un calcul entre deux dates."
+  },
+  {
+   "t": 149.5,
+   "fin": 157.0,
+   "texte_en": "I could not have written it alone. Now I can read it and reuse it.",
+   "intention_fr": "Je n'aurais pas su l'écrire seul. Maintenant, je peux la relire, et la réutiliser."
+  },
+  {
+   "t": 157.0,
+   "fin": 167.0,
+   "texte_en": "Finally the chart: I want the trend by month, with one line per customer type.",
+   "intention_fr": "Enfin, le graphique : je veux l'évolution par mois, avec une courbe par type de client."
+  },
+  {
+   "t": 167.0,
+   "fin": 174.0,
+   "texte_en": "The chart is ready. I can still adjust it myself, or ask it to.",
+   "intention_fr": "Le graphique est prêt. Je peux encore l'ajuster moi-même, ou le lui demander."
+  },
+  {
+   "t": 174.0,
+   "fin": 183.5,
+   "texte_en": "Keep one habit: Metabot isn't perfect. Always check its results, for example in the editor.",
+   "intention_fr": "Gardez un réflexe : Metabot n'est pas parfait. Vérifiez toujours ses résultats, par exemple dans l'éditeur."
+  },
+  {
+   "t": 183.5,
+   "fin": 195.0,
+   "texte_en": "In short: when you are stuck, open Metabot, describe what you want in your own words, then look in the editor at how it did it.",
+   "intention_fr": "En résumé : quand vous bloquez, ouvrez Metabot, décrivez ce que vous voulez avec vos mots, puis regardez dans l'éditeur comment il s'y est pris."
+  },
+  {
+   "t": 195.0,
+   "fin": 200.0,
+   "texte_en": "And for SQL, see the Advanced playlist.",
+   "intention_fr": "Et pour le SQL, rendez-vous dans la playlist Avancé."
+  }
+ ]
+}

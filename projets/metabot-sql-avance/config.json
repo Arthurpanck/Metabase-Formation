@@ -1,0 +1,280 @@
+{
+ "titre": "Metabot et SQL",
+ "source": null,
+ "_creation": "création originale (Avancé) : fusion et refonte des vidéos 09 et 10 ; script_fr.json donne les instants cibles",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "color_scheme": "light",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "sans_bulle_url": true,
+ "utilisateur": {
+  "prenom": "Alex",
+  "nom": "Moreau",
+  "email_prefixe": "alex.moreau"
+ },
+ "montage": {
+  "duree": 178.5,
+  "fond": "#FFFFFF",
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    39.4,
+    39.9,
+    53.6,
+    54.1,
+    40,
+    220,
+    1.6
+   ],
+   [
+    56.6,
+    57.1,
+    63.0,
+    63.5,
+    20,
+    190,
+    1.7
+   ],
+   [
+    67.2,
+    67.7,
+    72.0,
+    72.5,
+    20,
+    620,
+    1.5
+   ],
+   [
+    76.3,
+    76.8,
+    88.6,
+    89.1,
+    20,
+    200,
+    1.7
+   ],
+   [
+    102.8,
+    103.3,
+    110.6,
+    111.1,
+    1590,
+    420,
+    1.6
+   ],
+   [
+    119.6,
+    120.1,
+    123.4,
+    123.9,
+    20,
+    190,
+    1.7
+   ],
+   [
+    142.8,
+    143.3,
+    148.0,
+    148.5,
+    560,
+    640,
+    1.5
+   ],
+   [
+    151.4,
+    151.9,
+    155.0,
+    155.5,
+    20,
+    190,
+    1.7
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/fond.png",
+    "debut": 0,
+    "fin": 26.2,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_metabot.png",
+    "debut": 0.6,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.8,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_sous_titre.png",
+    "debut": 1.3,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/verbe_1.png",
+    "debut": 3.7,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/verbe_2.png",
+    "debut": 4.6,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/verbe_3.png",
+    "debut": 5.5,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/verbe_4.png",
+    "debut": 6.1,
+    "fin": 9.1,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/facons_titre.png",
+    "debut": 9.9,
+    "fin": 19.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/facon_code.png",
+    "debut": 11.7,
+    "fin": 19.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/facon_chat.png",
+    "debut": 17.1,
+    "fin": 19.5,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/diff_titre.png",
+    "debut": 20.3,
+    "fin": 26.2,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/diff_base.png",
+    "debut": 21.1,
+    "fin": 26.2,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/diff_ajout.png",
+    "debut": 21.7,
+    "fin": 26.2,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/diff_relire.png",
+    "debut": 23.4,
+    "fin": 26.2,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/diff_accepter.png",
+    "debut": 25.0,
+    "fin": 26.2,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_fond.png",
+    "debut": 159.1,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.6
+   },
+   {
+    "image": "cartes/recap_logo.png",
+    "debut": 159.5,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/recap_titre.png",
+    "debut": 159.8,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/recap_1.png",
+    "debut": 160.5,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_2.png",
+    "debut": 165.4,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_3.png",
+    "debut": 168.8,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_cle.png",
+    "debut": 175.2,
+    "fin": 178.5,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   }
+  ],
+  "fondu_fin": [
+   178.4,
+   178.5
+  ],
+  "_zooms": "×1,5-1,7 à point fixe (px CSS) : boîte de génération, propositions de Metabot (différences), résultats, explication dans le chat, erreur"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
