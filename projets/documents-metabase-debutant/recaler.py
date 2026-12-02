@@ -77,8 +77,8 @@ I['e_slash2'] = max(q(18, '^', 0.4), I['e_titre1'] + 2.7)
 I['e_graphique'] = I['e_slash2'] + 0.6; I['e_nouveau'] = max(q(18, 'nouveau', -LAT), I['e_graphique'] + 0.6)
 I['e_question'] = max(q(18, 'nouvelle', -LAT), I['e_nouveau'] + 0.6)
 I['e_donnees'] = I['e_question'] + 0.8
-I['e_moyenne'] = max(q(19, '^', -0.2 - LAT), I['e_donnees'] + 1.75)
-I['e_par'] = max(q(19, 'paiement', -0.5 - LAT), I['e_moyenne'] + 1.5); I['e_utiliser'] = max(q(19, 'enregistrer', 0.2 - LAT), I['e_par'] + 1.2)
+I['e_moyenne'] = max(q(19, '^', -1.4), I['e_donnees'] + 1.5)
+I['e_par'] = max(q(19, 'paiement', -1.1), I['e_moyenne'] + 1.3); I['e_utiliser'] = max(q(19, 'enregistrer', 0.2 - LAT), I['e_par'] + 1.2)
 I['e_defil'] = [q(20, '^', 0.1), q(20, '^', 1.3)]; I['e_barre'] = q(20, 'document', 0.0)
 I['e_menu'] = q(21, 'menu', -LAT); I['e_m_visu'] = q(21, 'modifier', 0.0); I['e_m_requete'] = I['e_m_visu'] + 0.7
 I['e_m_telecharger'] = q(21, 'télécharger', 0.0)
@@ -118,7 +118,7 @@ zooms = [
     Z(I['c_slash'] - 0.6, I['c_slash'] - 0.05, I['c_inserer'] + 0.4, I['c_inserer'] + 0.95, 400, 330),          # menu « / » et recherche
     Z(I['e_slash1'] - 0.55, I['e_slash1'] - 0.05, I['e_titre1'] + 1.2, I['e_titre1'] + 1.7, 400, 470),          # menu « / » -> « Titre 1 »
     Z(I['e_slash2'] - 0.55, I['e_slash2'] - 0.05, I['e_question'] + 0.25, I['e_question'] + 0.75, 400, 500),    # « Nouveau graphique » -> « Nouvelle Question »
-    Z(I['e_menu'] - 0.45, I['e_menu'] + 0.05, I['e_texte'] + 0.15, I['e_texte'] + 0.65, 1200, 330),          # menu « … » du graphique
+    Z(I['e_menu'] - 0.45, I['e_menu'] + 0.05, I['e_texte'] + 0.9, I['e_texte'] + 1.4, 1200, 330),          # menu « … » du graphique
     Z(I['p_champ'] - 0.7, I['p_champ'] - 0.15, I['p_envoyer'] + 0.7, I['p_envoyer'] + 1.2, 1200, 250),          # commentaire
     Z(I['p_imprimer'] + 0.6, I['p_imprimer'] + 1.15, I['p_echap'] - 0.55, I['p_echap'] - 0.05, 800, 185, 1.55), # boîte d'impression
     Z(I['p_lien'] + 0.2, I['p_lien'] + 0.7, I['p_copier'] + 0.9, I['p_copier'] + 1.4, 1200, 330),               # « Partage public »

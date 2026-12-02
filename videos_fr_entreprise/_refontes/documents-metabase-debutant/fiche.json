@@ -25,7 +25,17 @@
  "remplace": [
   "videos_fr_entreprise/2-intermediaire/25 - Documents Metabase - raconter vos données avec texte et graphiques.mp4"
  ],
- "ecarts_connus": [],
+ "ecarts_connus": [
+  "Pendant la boîte d'impression du navigateur (≈ 168-176 s), pas de curseur : la boîte est dessinée par Chromium au-dessus de la page ; l'impression se fait sans en-têtes ni pieds de page (marges d'impression réduites, pour qu'aucune URL ne s'affiche).",
+  "Le champ du lien public est flouté (aucune URL lisible) ; adresse de site neutre (metabase.exemple.fr) ; la vue publique est montrée sans session, signalée par un badge « Vu par un lecteur sans compte ».",
+  "Titre automatique, long, du graphique créé dans le document (« Données de comportement d'achat, Moyenne de Montant d'achat, Regroupé par Moyen de paiement ») ; montants au format « €100,25 » de la 0.65.",
+  "Tables de la base d'exemple « Accounts » et « People » (anglais) visibles une fraction de seconde dans la liste des mentions.",
+  "Espace blanc ajouté sous le contenu du document (partie 3) pour que le menu « / », qui s'ouvre vers le bas, tienne dans la fenêtre.",
+  "« Exploration IA » et le bouton Metabot masqués (hors sujet ; l'IA est traitée dans la vidéo suivante).",
+  "La notification par e-mail d'une mention est dite, pas montrée (bug connu de Metabase : e-mail parfois non envoyé, issue #68329).",
+  "Brèves images de chargement (squelettes de graphiques, « Chargement de l'aperçu ») et quelques infobulles qui restent affichées une seconde.",
+  "Rapport d'exemple (partie 1) : données recréées de la vidéo 075 (1 000 achats synthétiques, euros) ; auteur des questions « Sophie Martin »."
+ ],
  "duree": "3:41",
  "slug": "documents-metabase-debutant",
  "pro_enterprise": false,
