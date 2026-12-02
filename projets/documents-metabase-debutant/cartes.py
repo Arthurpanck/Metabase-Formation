@@ -58,13 +58,13 @@ def carte_blanche(im, boite, r=24, bord=None):
 
 
 def logo(d, cx, cy, pas=20, r=7, plein=BLEU, pale=(190, 215, 240)):
-    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]   # vrai logo Metabase (LOGO_METABASE de composer.py)
     x0, y0 = cx - 2 * pas, cy - 2.5 * pas
     for i, l in enumerate(motif):
         for j, ch in enumerate(l):
             if ch != '.':
                 x, y = x0 + j * pas, y0 + i * pas
-                p = ch == 'x' or (ch == 'o' and (i + j) % 2 == 0)
+                p = ch == 'x'
                 d.ellipse((x - r, y - r, x + r, y + r), fill=plein if p else pale)
 
 

@@ -1,0 +1,293 @@
+{
+ "_doc": "Documents (R5) : instants = video.mp4 livrée par R5 (221,03 s). Lien public coupé (175,77-191,67), diapositive « Document ou tableau de bord ? » (43,5-57,63) déplacée avant « Et l'abonnement ? », gels, cartes corrigées, réplique finale remplacée. Voir audit.md.",
+ "entree": "../video.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/8f0b7789-ac8c-56ad-87d9-fbaaabf0e168/scratchpad/out/documents.mp4",
+ "video": [
+  {
+   "de": 0,
+   "a": 43.1
+  },
+  {
+   "fige": 43.067,
+   "duree": 0.3
+  },
+  {
+   "de": 57.633,
+   "a": 112.25
+  },
+  {
+   "fige": 112.233,
+   "duree": 0.6
+  },
+  {
+   "de": 112.25,
+   "a": 175.767
+  },
+  {
+   "fige": 175.733,
+   "duree": 0.6
+  },
+  {
+   "de": 43.5,
+   "a": 57.633
+  },
+  {
+   "fige": 57.6,
+   "duree": 0.4
+  },
+  {
+   "de": 191.667,
+   "a": 220.35
+  }
+ ],
+ "audio": [
+  {
+   "seg": 0,
+   "de": 0,
+   "a": 42.6
+  },
+  {
+   "seg": 2,
+   "de": 57.13,
+   "a": 114.4
+  },
+  {
+   "seg": 4,
+   "de": 114.4,
+   "a": 175.5
+  },
+  {
+   "seg": 6,
+   "de": 43.2,
+   "a": 57.45
+  },
+  {
+   "seg": 8,
+   "de": 191.0,
+   "a": 215.45
+  },
+  {
+   "clip": "clips/01.mp3",
+   "seg": 8,
+   "t": 215.85,
+   "gain_db": 6.8
+  }
+ ],
+ "patchs": [
+  {
+   "ancien": "cartes_avant/plan_fond.png",
+   "nouveau": "../../../../projets/documents-metabase-debutant/cartes/plan_fond.png",
+   "boite": [
+    913,
+    93,
+    1008,
+    188
+   ],
+   "alpha": [
+    [
+     0,
+     1
+    ],
+    [
+     15.42,
+     1
+    ],
+    [
+     15.4533,
+     0.9965
+    ],
+    [
+     15.4867,
+     0.9724
+    ],
+    [
+     15.52,
+     0.9067
+    ],
+    [
+     15.5533,
+     0.7789
+    ],
+    [
+     15.5867,
+     0.5681
+    ],
+    [
+     15.62,
+     0.3149
+    ],
+    [
+     15.6533,
+     0.1481
+    ],
+    [
+     15.6867,
+     0.054
+    ],
+    [
+     15.72,
+     0.0117
+    ],
+    [
+     15.7533,
+     0.0004
+    ],
+    [
+     15.7867,
+     0.0
+    ],
+    [
+     15.8,
+     0
+    ]
+   ],
+   "_": "logo de la carte d'ouverture : vrai motif"
+  },
+  {
+   "ancien": "cartes_avant/comp_doc.png",
+   "nouveau": "../../../../projets/documents-metabase-debutant/cartes/comp_doc.png",
+   "boite": [
+    605,
+    771,
+    669,
+    800
+   ],
+   "alpha": [
+    [
+     50.62,
+     0
+    ],
+    [
+     50.6533,
+     0.0023
+    ],
+    [
+     50.6867,
+     0.0185
+    ],
+    [
+     50.72,
+     0.0625
+    ],
+    [
+     50.7533,
+     0.1481
+    ],
+    [
+     50.7867,
+     0.2894
+    ],
+    [
+     50.82,
+     0.5
+    ],
+    [
+     50.8533,
+     0.7106
+    ],
+    [
+     50.8867,
+     0.8519
+    ],
+    [
+     50.92,
+     0.9375
+    ],
+    [
+     50.9533,
+     0.9815
+    ],
+    [
+     50.9867,
+     0.9977
+    ],
+    [
+     51.02,
+     1.0
+    ],
+    [
+     51.0533,
+     1.0
+    ],
+    [
+     57.619,
+     1
+    ],
+    [
+     57.62,
+     0
+    ]
+   ],
+   "_": "« Partage : collection, lien » -> « Partage : collection »"
+  },
+  {
+   "ancien": "cartes_avant/recap_l4.png",
+   "nouveau": "../../../../projets/documents-metabase-debutant/cartes/recap_l4.png",
+   "boite": [
+    1304,
+    748,
+    1492,
+    782
+   ],
+   "alpha": [
+    [
+     215.65,
+     0
+    ],
+    [
+     215.6833,
+     0.0035
+    ],
+    [
+     215.7167,
+     0.0276
+    ],
+    [
+     215.75,
+     0.0933
+    ],
+    [
+     215.7833,
+     0.2211
+    ],
+    [
+     215.8167,
+     0.4319
+    ],
+    [
+     215.85,
+     0.6851
+    ],
+    [
+     215.8833,
+     0.8519
+    ],
+    [
+     215.9167,
+     0.946
+    ],
+    [
+     215.95,
+     0.9883
+    ],
+    [
+     215.9833,
+     0.9996
+    ],
+    [
+     216.0167,
+     1.0
+    ],
+    [
+     221.099,
+     1
+    ],
+    [
+     221.1,
+     0
+    ]
+   ],
+   "_": "récapitulatif : sans « lien public »"
+  }
+ ]
+}

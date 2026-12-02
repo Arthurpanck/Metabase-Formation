@@ -2,9 +2,9 @@
  "titre": "Documents Metabase : créer, enrichir et partager un rapport",
  "titre_miniature": "Les documents Metabase\ncréer, enrichir, partager",
  "playlist": "Débutant",
- "rang_propose": 25,
- "justification_rang": "Juste après « Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint » (n° 24) et avant « Raccourcis clavier » (bonus transversal, qui glisse en fin de playlist après le Mode Recherche de l'IA placé juste après cette vidéo). La vidéo réutilise ce que le débutant a déjà vu : poser et enregistrer une question (n° 5), les collections (n° 3), le lien public (n° 22) ; et elle répond à « peut-on s'abonner à un document ? » en renvoyant à l'abonnement à un tableau de bord (n° 23) et à l'alerte (n° 24), qui doivent donc précéder. Si d'autres refontes insèrent des vidéos en Débutant (R4, CSV), garder la position relative : après Alerte, avant Mode Recherche de l'IA.",
- "description": "Créez un document Metabase pour raconter une analyse avec du texte et de vrais graphiques, puis partagez-le, imprimez-le ou envoyez son lien.\n\nDans cette vidéo :\n• À quoi sert un document, et en quoi il diffère d'un tableau de bord\n• Créer un document : « Nouveau », puis « Document », titre, texte, enregistrement dans une collection\n• Insérer un graphique avec « / » : une question enregistrée ou un nouveau graphique\n• Enrichir : titres, texte d'accompagnement, modifier ou télécharger les résultats d'un graphique\n• Partager et utiliser : collection, commentaires et mentions, impression ou PDF, lien public\n• Et l'abonnement ? L'alternative : abonnement à un tableau de bord ou alerte\n\nÀ voir avant : « Lien public Metabase : partager un tableau de bord sans compte » (Débutant, n° 22)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction\n\n#Metabase #Reporting #DataStorytelling",
+ "rang_propose": 20,
+ "justification_rang": "Juste après « Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint » (n° 19) et avant « Trouver ses données dans Metabase » (n° 20) et « Raccourcis clavier » (n° 21), qui passent aux rangs 21 et 22. La vidéo réutilise ce que le débutant a déjà vu : poser et enregistrer une question (n° 03), les collections (n° 02) ; elle répond à « peut-on s'abonner à un document ? » en renvoyant à l'abonnement à un tableau de bord (n° 18) et à l'alerte (n° 19), qui doivent donc précéder. Le Mode Recherche de l'IA se place juste après. Si d'autres vidéos sont insérées en Débutant (R4, CSV), garder la position relative : après Alerte, avant Mode Recherche de l'IA.",
+ "description": "Créez un document Metabase pour raconter une analyse avec du texte et de vrais graphiques, puis partagez-le avec vos collègues ou imprimez-le en PDF.\n\nDans cette vidéo :\n• À quoi sert un document : un rapport d'exemple\n• Créer un document : « Nouveau », puis « Document », titre, texte, enregistrement dans une collection\n• Insérer un graphique avec « / » : une question enregistrée ou un nouveau graphique\n• Enrichir : titres, texte d'accompagnement, modifier ou télécharger les résultats d'un graphique\n• Partager et utiliser : collection, commentaires et mentions, impression ou PDF\n• Document ou tableau de bord ? Et l'abonnement : abonnement à un tableau de bord ou alerte\n\nÀ voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction\n\n#Metabase #Reporting #DataStorytelling",
  "hashtags": [
   "#Metabase",
   "#Reporting",
@@ -17,8 +17,7 @@
  ],
  "prerequis": [
   "Concepts clés de Metabase : questions, tableaux de bord et collections",
-  "Poser une question dans Metabase avec l'éditeur graphique",
-  "Lien public Metabase : partager un tableau de bord sans compte"
+  "Poser une question dans Metabase avec l'éditeur graphique"
  ],
  "duree_s": 221.03,
  "version_metabase": "v0.65.8 (édition libre, interface en français)",
