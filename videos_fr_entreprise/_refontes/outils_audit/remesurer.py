@@ -15,6 +15,9 @@ for r in sp.get('ralentis', []):
     ops.append((a, b, int(round(nb * r['facteur'])) - nb, r))
 for g in sp.get('gels', []):
     n = int(round(g['t'] * FPS)); ops.append((n, n, int(round(g['duree'] * FPS)), None))
+for tj in sp.get('trajets', []):   # A2b : trajets recomposés de monter.py
+    a, b = int(round(tj['de'] * FPS)), int(round(tj['a'] * FPS))
+    ops.append((a, a, int(round((tj['duree'] + tj['tenue']) * FPS)) - (b - a), None))
 def sortie(n):   # image d'entrée n -> image de sortie (début)
     return n + sum(d for a, b, d, _ in ops if b < n)
 res = []

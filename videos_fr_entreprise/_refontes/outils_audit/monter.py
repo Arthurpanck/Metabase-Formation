@@ -14,6 +14,14 @@ Opérations (instants = vidéo d'ENTRÉE, en secondes) :
                placée à la sortie à t + temps inséré avant t ; volume calé sur la parole voisine.
   "logos"    : [{"x":104,"y":92,"pas":20,"r":7,"debut":0,"fin":8.5,"ref":4.0,"alpha":[[7.0,1],[8.4,0]]}]
                faux logo à points remplacé par le vrai (logo_points.py) ; alpha = opacité du logo (interpolée).
+  "trajets"  : [{"de": 136.3, "a": 136.633, "vers": [1250, 632], "duree": 0.8, "tenue": 0.4, "net": 136.6}]
+               (audit A2b) le curseur n'atteint pas sa cible avant le clic (l'écran change à l'image « a ») : les images
+               [de, a[ sont remplacées par l'image « de » sans curseur (zone du curseur prise dans l'image « net », où il
+               est ailleurs), sur laquelle le curseur glisse jusqu'à « vers » (pointe, px de sortie) en « duree » s, avec
+               accélération et freinage, puis y reste « tenue » s sous forme de main ; le son reçoit le temps ajouté
+               (audio_a facultatif, comme pour un gel). Sans « vers » : la cible est la pointe du curseur de l'image
+               « net » (curseur qui saute d'une image à l'autre : "de" = dernière image avant le saut, "a" = "net" =
+               première image après), avec "tenue": 0.
   "intervalles": [[a, b]]  coupes image + son (comme retoucher.py), appliquées EN DERNIER sur la sortie (instants sortie)
 Usage : monter.py spec.json [--essai]
 Copie de maj_debutant/audit-a/monter.py (audit A2), avec trois corrections : options swscale exactes (SWS) au décodage et
@@ -170,6 +178,47 @@ def ralentir(frames, k, seuil=0.72):
     return out, det
 
 
+def trajet_vers(f, net, tj):
+    """(A2b) images du trajet recomposé : fond = f sans curseur, curseur de f qui glisse vers tj['vers'], puis main tenue"""
+    PT = {'fleche': (8, 4), 'main': (32, 8)}
+    d = trouver_curseur(f)
+    sc, xi, yi, nom, s_, m = d
+    h, w = m.shape
+    fond = f.copy()
+    fond[max(0, yi - 3):yi + h + 3, max(0, xi - 3):xi + w + 3] = net[max(0, yi - 3):yi + h + 3, max(0, xi - 3):xi + w + 3]
+    spr = f[yi:yi + h, xi:xi + w].astype(np.float32)
+    x0, y0 = xi + PT[nom][0] * s_, yi + PT[nom][1] * s_
+    if 'vers' in tj:
+        x1, y1 = tj['vers']
+    else:   # « cible » : la pointe du curseur de l'image « net » (curseur qui SAUTE de « de » à « a » : net = a)
+        dn = trouver_curseur(net)
+        x1, y1 = dn[1] + PT[dn[3]][0] * dn[4], dn[2] + PT[dn[3]][1] * dn[4]
+    gm = gabarits()['main']
+    gm = cv2.resize(gm, None, fx=s_, fy=s_, interpolation=cv2.INTER_AREA)
+    sprm, mm = gm[..., :3].astype(np.float32), gm[..., 3].astype(np.float32) / 255
+
+    def poser(img, sp, msk, x, y):
+        hh, ww = msk.shape
+        xr, yr = int(np.floor(x)), int(np.floor(y)); dx, dy = x - xr, y - yr
+        Mt = np.float32([[1, 0, dx], [0, 1, dy]])
+        sp2 = cv2.warpAffine(sp, Mt, (ww + 1, hh + 1), borderMode=cv2.BORDER_REPLICATE)
+        m2 = cv2.warpAffine(msk, Mt, (ww + 1, hh + 1))[..., None]
+        yb, xb = min(H, yr + hh + 1), min(W, xr + ww + 1)
+        z = img[yr:yb, xr:xb].astype(np.float32); a, b = z.shape[:2]
+        img[yr:yb, xr:xb] = np.clip(z * (1 - m2[:a, :b]) + sp2[:a, :b] * m2[:a, :b], 0, 255).astype(np.uint8)
+        return img
+    out = []
+    nd, nt = int(round(tj['duree'] * FPS)), int(round(tj['tenue'] * FPS))
+    for u in range(nd):
+        q = (u + 1) / nd; q = q * q * (3 - 2 * q)
+        x, y = x0 + (x1 - x0) * q, y0 + (y1 - y0) * q
+        out.append(poser(fond.copy(), spr, m, x - PT[nom][0] * s_, y - PT[nom][1] * s_))
+    for _ in range(nt):
+        out.append(poser(fond.copy(), sprm, mm, x1 - PT['main'][0] * s_, y1 - PT['main'][1] * s_))
+    print(f'trajet {tj["de"]}: curseur ({x0:.0f},{y0:.0f}) score {sc:.2f} -> ({x1:.0f},{y1:.0f}), {len(out)} images')
+    return out
+
+
 # ---------------------------------------------------------------- principal
 def main():
     spec = json.load(open(sys.argv[1])); base = os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -187,6 +236,9 @@ def main():
     for r in spec.get('ralentis', []):
         nb = int(round(r['fin'] * FPS)) - int(round(r['debut'] * FPS)) + 1   # images du ralenti (bornes comprises)
         ops.append(('ralenti', r['debut'], r['fin'], (int(round(nb * r['facteur'])) - nb) / FPS, r))   # durée ajoutée exacte (A2)
+    for tj in spec.get('trajets', []):
+        nb = int(round(tj['a'] * FPS)) - int(round(tj['de'] * FPS))
+        ops.append(('trajet', tj['de'], tj['a'], (int(round((tj['duree'] + tj['tenue']) * FPS)) - nb) / FPS, tj))
     ops.sort(key=lambda o: o[1])
     # instants d'insertion du silence dans le son
     ins_audio = []
@@ -248,12 +300,26 @@ def main():
     taille = W * H * 3
     gels = {int(round(o[1] * FPS)): o for o in ops if o[0] == 'gel'}
     rals = sorted([(int(round(o[1] * FPS)), int(round(o[2] * FPS)), o) for o in ops if o[0] == 'ralenti'])
+    trajs = {}
+    for o in ops:
+        if o[0] != 'trajet': continue
+        tj = o[4]
+        rn = sh('ffmpeg', '-v', 'error', '-ss', str(tj['net']), '-i', src, '-sws_flags', SWS, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-')
+        trajs[int(round(tj['de'] * FPS))] = (int(round(tj['a'] * FPS)), tj, np.frombuffer(rn, np.uint8).reshape(H, W, 3).copy())
+    saute = -1
     n = 0; emis = 0; tampon = None; rapport = []
     while True:
         b = dec.stdout.read(taille)
         if len(b) < taille: break
         f = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy()
         t = n / FPS
+        if n < saute:
+            n += 1; continue
+        if n in trajs:
+            fin_, tj, net = trajs[n]
+            for im in trajet_vers(f, net, tj):
+                enc.stdin.write(corriger_logo(im, t).tobytes()); emis += 1
+            saute = fin_; n += 1; continue
         r = next((x for x in rals if x[0] <= n <= x[1]), None)
         if r:
             tampon = (tampon or []) + [f]

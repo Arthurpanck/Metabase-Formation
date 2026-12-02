@@ -1,0 +1,66 @@
+{
+ "_doc": "Documents, passe 3 (audit A2b) : trajets encore rapides relevés à 10 i/s (vitesse_curseur.py) sur la sortie de la passe 2, affinés à 30 i/s (affiner.py), et menus de l'éditeur de question tenus ; instants = sortie de la passe 2 (211,50 s).",
+ "entree": "travail/audit-a2b/documents2.mp4",
+ "sortie": "travail/audit-a2b/documents3.mp4",
+ "ralentis": [
+  {
+   "debut": 27.834,
+   "fin": 28.367,
+   "facteur": 1.53,
+   "_": "(10 i/s) 737 px en 0,6 s (1228 px/s), survol du rapport | 30 i/s : 735 px en 0.53 s (1378 px/s)"
+  },
+  {
+   "debut": 32.834,
+   "fin": 33.3,
+   "facteur": 1.29,
+   "_": "(10 i/s) 353 px en 0,4 s | 30 i/s : 475 px en 0.47 s (1019 px/s)"
+  },
+  {
+   "debut": 102.3,
+   "fin": 102.433,
+   "facteur": 2.62,
+   "_": "(10 i/s) 229 px en 0,1 s | 30 i/s : 235 px en 0.13 s (1762 px/s)"
+  },
+  {
+   "debut": 102.734,
+   "fin": 102.867,
+   "facteur": 2.62,
+   "_": "(10 i/s) 311 px en 0,3 s | 30 i/s : 109 px en 0.13 s (817 px/s)"
+  },
+  {
+   "debut": 140.867,
+   "fin": 141.133,
+   "facteur": 1.31,
+   "_": "(10 i/s) 479 px en 0,4 s (1199 px/s) | 30 i/s : 270 px en 0.27 s (1014 px/s)"
+  },
+  {
+   "debut": 148.3,
+   "fin": 148.7,
+   "facteur": 1.5,
+   "_": "(10 i/s) 444 px en 0,5 s | 30 i/s : 435 px en 0.40 s (1087 px/s)"
+  },
+  {
+   "debut": 157.367,
+   "fin": 157.8,
+   "facteur": 1.38,
+   "_": "(10 i/s) 471 px en 0,4 s (1179 px/s) | 30 i/s : 487 px en 0.43 s (1124 px/s)"
+  }
+ ],
+ "gels": [
+  {
+   "t": 103.1,
+   "duree": 0.4,
+   "_": "menu « Fonctions de base », « Moyenne de… » survolé (menu ouvert 0,6 s)"
+  },
+  {
+   "t": 104.033,
+   "duree": 0.4,
+   "_": "liste des colonnes de « Moyenne de… » (ouverte 0,3 s)"
+  },
+  {
+   "t": 105.8,
+   "duree": 0.5,
+   "_": "liste « regrouper par », « Moyen de paiement » survolé (ouverte 0,4 s)"
+  }
+ ]
+}
