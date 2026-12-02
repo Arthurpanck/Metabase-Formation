@@ -59,3 +59,13 @@ Documentation Metabase (en anglais) : https://www.metabase.com/learn/sql/working
 - Dans le bonus, le numéro de la question dans `{{#…}}` est celui de notre instance ; la voix dit « son numéro ».
 - La durée d'exécution sous les résultats (traduction défectueuse « 0▯9ms ») et les boutons d'IA sont masqués.
 - Nombres au format français (865,19 ; 217 429,43) ; montants sans devise (la base d'exemple n'en a pas).
+- ORDER BY chiffre_affaires DESC ne change pas l'ordre visible : PostgreSQL rendait déjà Gadget, Widget, Gizmo dans cet ordre.
+- Mineurs (QA) : brèves bandes de fond pendant les entrées/sorties de zoom, infobulles « Masquer le SQL » et « Auto-format »,
+  listes d'autocomplétion pendant la frappe, quelques blancs de voix de 2,5 à 4 s pendant une frappe ou un résultat.
+
+## Contrôle qualité
+
+Sous-agent QA (Opus, effort high) sur la v1 : 0 bloquant, 6 à corriger, tous corrigés en v2/v3 (flash d'une image aux
+coupes animation ↔ Metabase, compteurs « 1 746 » et « 752 lignes » hors cadre, survol du bloc « Orders », frappe de COUNT et
+des accolades en retard sur la voix). Contrôlé ensuite image par image sur la version livrée. Nombres dits = nombres affichés ;
+aucune mention d'édition, de version, d'IA ou de YouTube ; mode clair ; -16,4 LUFS ; fin par le logo Metabase en points.
