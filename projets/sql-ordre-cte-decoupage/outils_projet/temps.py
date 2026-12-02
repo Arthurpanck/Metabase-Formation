@@ -19,8 +19,9 @@ PROJET = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
 from phrases import PHRASES
 
-ECART, ECART_SCENE = 0.35, 0.8
-PAUSE_APRES = {1: 0.5, 13: 0.4, 22: 0.3, 27: 0.4, 28: 0.3, 35: 0.3, 37: 0.3}   # respirations voulues (animations, résultats)
+ECART, ECART_SCENE = 0.4, 0.8
+PAUSE_APRES = {1: 0.5, 9: 1.0, 12: 0.8, 13: 0.6, 14: 0.8, 16: 0.6, 19: 0.6, 21: 0.5, 22: 0.6, 23: 0.5, 27: 0.6, 29: 0.6, 30: 1.2,
+               33: 0.6, 34: 0.6, 36: 0.6, 38: 0.6, 40: 0.5, 41: 0.8}   # respirations voulues (animations lues, résultats regardés)
 DECALAGE = -0.06          # assembler_voix.py : début du clip rogné = t − 0,06
 
 

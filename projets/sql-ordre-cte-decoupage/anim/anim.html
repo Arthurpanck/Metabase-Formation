@@ -194,6 +194,7 @@ h1.titre { position: absolute; left: 0; right: 0; top: 34px; margin: 0; text-ali
   <div class="bloc carte entre cache" id="c_code" style="left:60px; top:140px; width:1010px;"></div>
   <div class="legende entre cache" id="c_l1" style="left:1090px; width:330px;"><span class="ic" style="background:#509EE3;color:#fff">1</span>depenses</div>
   <div class="legende entre cache" id="c_l2" style="left:1090px; width:330px;"><span class="ic" style="background:#7172AD;color:#fff">2</span>moyenne</div>
+  <div class="legende entre cache" id="c_temp" style="left:60px; top:722px; width:1010px; justify-content:center; font-size:24px;"><span class="ic" style="background:#E4F4E8;color:#3E9B58">✓</span>Temporaire : rien n'est créé ni modifié dans la base</div>
   <div class="legende entre cache" id="c_l3" style="left:1090px; width:330px;"><span class="ic" style="background:#2E353B;color:#fff">3</span>requête finale</div>
 </div>
 
@@ -402,6 +403,7 @@ const ETAPES = {
   c_lit: () => { C.r1.classList.remove('cache'); },
   c_e3: () => { C.e3.classList.remove('cache'); voir('c_l3'); C.r2.classList.remove('cache'); C.r3.classList.remove('cache'); },
   c_reuse: () => { [C.e1, C.e2, C.e3].forEach(e => e.style.opacity = .35); [C.d, C.r1, C.r2].forEach(e => { e.classList.remove('cache'); e.style.background = 'rgba(232,163,61,.38)'; }); C.r3.classList.add('cache'); C.v1.classList.add('cache'); },
+  c_temp: () => voir('c_temp'),
   // méthode
   methode: () => scene('methode'),
   m_titre: () => voir('m_titre'), m1: () => voir('m1'), m2: () => voir('m2'), m3: () => voir('m3'), m4: () => voir('m4'),

@@ -1,0 +1,405 @@
+{
+ "_doc": "[debut, fin, texte] en secondes sur la vidéo finale ; recalé sur la voix réelle par outils_projet/sous_titres.py ; mêmes mots que script_fr.json (libellés FR entre « »). Fourni, non incrusté.",
+ "sous_titres": [
+  [
+   0.6,
+   5.67,
+   "Une requête SQL ne s'exécute pas dans\\Nl'ordre où on l'écrit. Au programme :"
+  ],
+  [
+   5.67,
+   8.98,
+   "l'ordre des clauses, les CTE, ces étapes\\Nnommées,"
+  ],
+  [
+   8.98,
+   12.29,
+   "puis découper une requête pour la rendre\\Nlisible."
+  ],
+  [
+   13.59,
+   17.35,
+   "Partons d'une question de l'éditeur\\Ngraphique : les commandes,"
+  ],
+  [
+   17.35,
+   22.15,
+   "filtrées sur les produits notés 4 ou plus,\\Nrésumées par catégorie, puis triées."
+  ],
+  [
+   22.55,
+   27.86,
+   "Le bouton « Afficher le SQL » montre la\\Nrequête que Metabase envoie à la base."
+  ],
+  [
+   28.26,
+   33.11,
+   "Chaque bloc y retrouve sa clause : les\\Ndonnées dans FROM et JOIN,"
+  ],
+  [
+   33.11,
+   39.16,
+   "le filtre dans WHERE, le résumé dans\\NSELECT et GROUP BY, et le tri dans ORDER\\NBY."
+  ],
+  [
+   39.56,
+   44.73,
+   "Et « Convertir cette question en SQL »\\Nouvre cette requête dans l'éditeur SQL :"
+  ],
+  [
+   44.73,
+   47.74,
+   "pratique pour partir d'une question\\Nexistante."
+  ],
+  [
+   48.14,
+   52.94,
+   "Pour écrire ce SQL vous-même, retenez deux\\Nordres : celui de l'écriture,"
+  ],
+  [
+   52.94,
+   54.54,
+   "et celui de l'exécution."
+  ],
+  [
+   55.34,
+   61.58,
+   "À l'écriture, l'ordre est toujours le\\Nmême. SELECT : les colonnes à afficher.\\NFROM :"
+  ],
+  [
+   61.58,
+   66.4,
+   "la table de départ. JOIN : une autre\\Ntable, reliée à la première."
+  ],
+  [
+   66.8,
+   72.75,
+   "WHERE filtre les lignes. GROUP BY les\\Nregroupe. HAVING filtre les groupes."
+  ],
+  [
+   72.75,
+   76.85,
+   "ORDER BY trie. Et LIMIT garde les\\Npremières lignes."
+  ],
+  [
+   77.25,
+   81.95,
+   "Seuls SELECT et FROM sont obligatoires.\\NLes autres clauses sont facultatives,"
+  ],
+  [
+   81.95,
+   84.33,
+   "mais elles gardent toujours leur place."
+  ],
+  [
+   86.13,
+   92.63,
+   "À l'exécution, la base commence par FROM\\Net JOIN : elle rassemble les données. Ici,"
+  ],
+  [
+   92.63,
+   95.44,
+   "18 760 commandes, avec leur produit."
+  ],
+  [
+   95.84,
+   100.52,
+   "Puis WHERE garde les produits bien notés :\\N10 525 commandes."
+  ],
+  [
+   100.52,
+   106.91,
+   "GROUP BY en fait quatre groupes, un par\\Ncatégorie. Et HAVING n'en garde que trois."
+  ],
+  [
+   107.31,
+   113.87,
+   "Alors seulement, SELECT calcule les\\Ncolonnes. Puis ORDER BY trie, et LIMIT\\Ncoupe."
+  ],
+  [
+   115.07,
+   119.29,
+   "Conséquence : un alias créé dans SELECT,\\Ncomme chiffre_affaires,"
+  ],
+  [
+   119.29,
+   123.85,
+   "n'existe pas encore au moment du WHERE.\\NMais il existe pour ORDER BY,"
+  ],
+  [
+   123.85,
+   124.9,
+   "qui vient après."
+  ],
+  [
+   125.9,
+   129.15,
+   "Et pour filtrer sur une somme, WHERE\\Narrive trop tôt :"
+  ],
+  [
+   129.15,
+   132.69,
+   "les groupes n'existent pas encore. C'est\\Nle rôle de HAVING."
+  ],
+  [
+   134.29,
+   138.94,
+   "Vérifions-le dans Metabase : « Nouveau »,\\Npuis « Requête SQL »."
+  ],
+  [
+   139.34,
+   145.85,
+   "On commence toujours par regarder les\\Ndonnées : SELECT * FROM orders, LIMIT 10."
+  ],
+  [
+   145.85,
+   148.16,
+   "Ctrl + Entrée pour exécuter."
+  ],
+  [
+   149.16,
+   152.97,
+   "Ajoutons les produits avec un JOIN sur\\Nl'identifiant du produit,"
+  ],
+  [
+   152.97,
+   155.71,
+   "et gardons seulement la catégorie et le\\Ntotal."
+  ],
+  [
+   158.56,
+   162.66,
+   "Puis WHERE : seulement les produits notés\\N4 ou plus."
+  ],
+  [
+   163.96,
+   169.69,
+   "Résumons par catégorie : COUNT compte les\\Ncommandes, SUM additionne le total,"
+  ],
+  [
+   169.69,
+   174.37,
+   "et GROUP BY fait les groupes. Quatre\\Nlignes, une par catégorie."
+  ],
+  [
+   175.96,
+   180.84,
+   "Je ne veux que les catégories au-dessus de\\N200 000. J'essaie dans le WHERE,"
+  ],
+  [
+   180.84,
+   185.0,
+   "avec l'alias… Erreur : la colonne\\Nchiffre_affaires n'existe pas."
+  ],
+  [
+   186.36,
+   191.96,
+   "C'est l'ordre d'exécution : WHERE passe\\Navant SELECT. On utilise donc HAVING,"
+  ],
+  [
+   191.96,
+   195.01,
+   "avec la somme elle-même. Trois catégories."
+  ],
+  [
+   196.26,
+   202.15,
+   "Pour finir, ORDER BY chiffre_affaires,\\Ndécroissant. Ici, l'alias fonctionne :"
+  ],
+  [
+   202.15,
+   204.14,
+   "le tri vient après SELECT."
+  ],
+  [
+   205.26,
+   209.65,
+   "Vous l'avez vu : une clause à la fois, et\\Nune exécution à chaque étape."
+  ],
+  [
+   209.65,
+   212.36,
+   "C'est la façon la plus sûre d'écrire du\\NSQL."
+  ],
+  [
+   213.66,
+   218.25,
+   "Question plus difficile : quels clients\\Ndépensent plus que la moyenne ?"
+  ],
+  [
+   218.25,
+   223.68,
+   "Il faut la dépense de chaque client, puis\\Nla moyenne de ces dépenses, puis comparer."
+  ],
+  [
+   224.08,
+   228.74,
+   "Avec des sous-requêtes, tout s'imbrique :\\Non lit de l'intérieur vers l'extérieur,"
+  ],
+  [
+   228.74,
+   231.39,
+   "et le calcul des dépenses est écrit deux\\Nfois."
+  ],
+  [
+   231.79,
+   238.5,
+   "Une CTE, pour Common Table Expression,\\Ndonne un nom à une étape : WITH, le nom,\\NAS,"
+  ],
+  [
+   238.5,
+   241.09,
+   "et sa requête entre parenthèses."
+  ],
+  [
+   241.49,
+   244.44,
+   "Les étapes se suivent, séparées par des\\Nvirgules,"
+  ],
+  [
+   244.44,
+   247.64,
+   "et chacune peut lire les précédentes comme\\Nune table."
+  ],
+  [
+   247.64,
+   249.75,
+   "La requête finale vient en dernier."
+  ],
+  [
+   250.75,
+   255.16,
+   "Et l'étape depenses n'est écrite qu'une\\Nfois, même si deux étapes s'en servent :"
+  ],
+  [
+   255.16,
+   256.93,
+   "on la corrige à un seul endroit."
+  ],
+  [
+   257.33,
+   261.38,
+   "Autre avantage : une CTE n'existe que le\\Ntemps de la requête."
+  ],
+  [
+   261.38,
+   264.03,
+   "Rien n'est créé ni modifié dans la base."
+  ],
+  [
+   265.43,
+   270.12,
+   "Pour découper une requête : écrivez la\\Nquestion métier en une phrase,"
+  ],
+  [
+   270.12,
+   273.18,
+   "listez les étapes, écrivez une CTE par\\Nétape,"
+  ],
+  [
+   273.18,
+   276.79,
+   "et testez chaque étape avant de passer à\\Nla suivante."
+  ],
+  [
+   278.79,
+   284.14,
+   "Nouvelle requête. La question métier va en\\Ncommentaire, après deux tirets :"
+  ],
+  [
+   284.14,
+   285.35,
+   "la base l'ignore."
+  ],
+  [
+   286.19,
+   291.82,
+   "Étape 1, depenses : pour chaque client, le\\Nnombre de commandes et le total dépensé."
+  ],
+  [
+   295.59,
+   302.53,
+   "On la teste : SELECT * FROM depenses. 1\\N746 clients : l'étape est bonne."
+  ],
+  [
+   303.59,
+   310.01,
+   "Étape 2, moyenne : la dépense moyenne,\\Ncalculée sur l'étape 1. On teste :"
+  ],
+  [
+   310.01,
+   312.04,
+   "environ 865 par client."
+  ],
+  [
+   314.59,
+   318.64,
+   "Dernière étape : on garde les clients au-\\Ndessus de la moyenne,"
+  ],
+  [
+   318.64,
+   321.65,
+   "on ajoute leur nom grâce à people, et on\\Ntrie."
+  ],
+  [
+   325.99,
+   331.54,
+   "752 clients dépensent plus que la moyenne,\\Net chaque étape a été vérifiée en chemin."
+  ],
+  [
+   332.99,
+   336.01,
+   "Et si un résultat vous surprend plus tard,"
+  ],
+  [
+   336.01,
+   340.68,
+   "remplacez la requête finale par SELECT *\\NFROM l'étape à vérifier."
+  ],
+  [
+   341.08,
+   345.0,
+   "Enfin, le bouton de mise en forme\\Nréindente tout, clause par clause :"
+  ],
+  [
+   345.0,
+   348.01,
+   "pratique pour relire une requête qu'on\\Nvous transmet."
+  ],
+  [
+   349.48,
+   354.66,
+   "Dernière astuce : une étape qui sert\\Nsouvent peut devenir une question\\Nenregistrée,"
+  ],
+  [
+   354.66,
+   356.53,
+   "comme « Dépenses par client »."
+  ],
+  [
+   356.93,
+   360.57,
+   "Dans une autre requête, on l'appelle entre\\Ndoubles accolades,"
+  ],
+  [
+   360.57,
+   364.75,
+   "avec un dièse et son numéro : elle devient\\Nune étape comme les autres."
+  ],
+  [
+   368.23,
+   374.45,
+   "En résumé : on écrit SELECT en premier,\\Nmais la base l'exécute après FROM, WHERE,"
+  ],
+  [
+   374.45,
+   380.67,
+   "GROUP BY et HAVING. Et une requête\\Ncomplexe se découpe en CTE, testées une à\\Nune."
+  ],
+  [
+   381.87,
+   386.83,
+   "À vous de jouer : reprenez une de vos\\Nlongues requêtes, et découpez-la en\\Nétapes."
+  ]
+ ]
+}

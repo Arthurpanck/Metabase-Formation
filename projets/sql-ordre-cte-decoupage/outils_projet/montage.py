@@ -41,17 +41,17 @@ def zoom(a, b, centre, entree=0.5, sortie=0.5):
     return [a, a + entree, b, b + sortie, *centre]
 
 
-coupes = {'graphique': T(2, -0.6), 'ordre': T(6, -0.5), 'pas': T(14, -0.4), 'cte': T(23, -0.5), 'decoupage': T(29, -0.5),
-          'bonus': T(36, -0.5), 'bonus2': T(37, -0.4), 'recap': T(38, -0.5)}
-fin = F(39, 1.5) + 3
+coupes = {'graphique': T(2, -0.6), 'ordre': T(7, -0.5), 'pas': T(15, -0.4), 'cte': T(24, -0.5), 'decoupage': T(31, -0.5),
+          'bonus': T(39, -0.5), 'bonus2': T(40, -0.4), 'recap': T(41, -0.5)}
+fin = F(42, 1.5) + 3
 Z = [
     plein(0.03, coupes['graphique']),
     zoom(W(3, 'SQL', 0, 0.7), F(4, 0.2), (1152, 171, 1.5)),
     plein(coupes['ordre'], coupes['pas']),
-    zoom(T(15, -0.3), F(22, -0.6), EDIT),
+    zoom(T(16, -0.3), F(23, -0.6), EDIT),
     plein(coupes['cte'], coupes['decoupage']),
-    zoom(T(29, 0.0), T(34, -0.4), EDIT),
-    zoom(T(37, 0.0), F(37, -0.2), EDIT),
+    zoom(T(31, 0.0), T(36, -0.4), EDIT),
+    zoom(T(40, 0.0), F(40, -0.2), EDIT),
     plein(coupes['recap'], fin + 1),
 ]
 Z[0][0], Z[0][1] = 0, 0

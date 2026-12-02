@@ -292,214 +292,224 @@ module.exports = (M) => {
       await hoverAt(W(4, 'SELECT'), ligne(/^SELECT$/), { dur: 0.7, ox: 0.08 });
       await hoverAt(W(4, 'GROUP'), ligne(/^GROUP BY$/), { dur: 0.8, ox: 0.08 });
       await hoverAt(W(4, 'ORDER'), ligne(/^ORDER BY$/), { dur: 0.6, ox: 0.08 });
-      await hoverAt(W(5, 'ecri', 0), null, { xy: { x: 1320, y: 720 }, dur: 0.8 });
-      await at(F(5, 0.2)); await shot('sql_fin');
+      const convertir = page.getByRole('button', { name: 'Convertir cette question en SQL' }).filter({ visible: true }).first();
+      await hoverAt(W(5, 'Convertir', 0, 0.1), convertir, { dur: 0.8 });   // survol seulement : la démo reste sur la question
+      await hoverAt(W(6, 'ecri', 0), null, { xy: { x: 1320, y: 680 }, dur: 0.8 });
+      await at(F(6, 0.2)); await shot('sql_fin');
     },
 
     // ================================================================ 2. ordre d'écriture puis d'exécution (animation)
     async ordre() {
-      await coupe(T(6, -0.5), () => ouvrirAnim('ordre'));
-      await etape(T(6, -0.3), 'o_titre');
-      await etape(W(6, 'SELECT', 0, -0.15), 'o_select');
-      await etape(W(6, 'FROM', 0, -0.15), 'o_from');
-      await etape(W(6, 'JOIN', 0, -0.15), 'o_join');
-      await etape(W(7, 'WHERE', 0, -0.15), 'o_where');
-      await etape(W(7, 'GROUP', 0, -0.15), 'o_group');
-      await etape(W(7, 'HAVING', 0, -0.15), 'o_having');
-      await etape(W(7, 'ORDER', 0, -0.15), 'o_order');
-      await etape(W(7, 'LIMIT', 0, -0.15), 'o_limit');
-      await etape(W(8, 'obligatoire', 0, -0.2), 'o_oblig');
-      await etape(W(8, 'facultative', 0, -0.2), 'o_facult');
+      await coupe(T(7, -0.5), () => ouvrirAnim('ordre'));
+      await etape(T(7, -0.3), 'o_titre');
+      await etape(W(7, 'SELECT', 0, -0.15), 'o_select');
+      await etape(W(7, 'FROM', 0, -0.15), 'o_from');
+      await etape(W(7, 'JOIN', 0, -0.15), 'o_join');
+      await etape(W(8, 'WHERE', 0, -0.15), 'o_where');
+      await etape(W(8, 'GROUP', 0, -0.15), 'o_group');
+      await etape(W(8, 'HAVING', 0, -0.15), 'o_having');
+      await etape(W(8, 'ORDER', 0, -0.15), 'o_order');
+      await etape(W(8, 'LIMIT', 0, -0.15), 'o_limit');
+      await etape(W(9, 'obligatoire', 0, -0.2), 'o_oblig');
+      await etape(W(9, 'facultative', 0, -0.2), 'o_facult');
       await shot('ecriture');
-      await etape(T(9, -0.6), 'x_titre');
-      await etape(T(9, 0.2), 'x_tri');
-      await etape(W(9, '18'), 'x_from');
-      await etape(W(10, '10'), 'x_where');
-      await etape(W(10, 'quatre'), 'x_group');
-      await etape(W(10, 'trois'), 'x_having');
-      await etape(W(11, 'SELECT', 0, -0.1), 'x_select');
-      await etape(W(11, 'ORDER', 0, -0.1), 'x_order');
-      await etape(W(11, 'LIMIT', 0, -0.1), 'x_limit');
+      await etape(T(10, -0.6), 'x_titre');
+      await etape(T(10, 0.2), 'x_tri');
+      await etape(W(10, '18'), 'x_from');
+      await etape(W(11, '10'), 'x_where');
+      await etape(W(11, '^(4|quatre)'), 'x_group');
+      await etape(W(11, '^(3|trois)'), 'x_having');
+      await etape(W(12, 'SELECT', 0, -0.1), 'x_select');
+      await etape(W(12, 'ORDER', 0, -0.1), 'x_order');
+      await etape(W(12, 'LIMIT', 0, -0.1), 'x_limit');
       await shot('execution');
-      await etape(W(12, 'alias', 0, -0.2), 'r_alias');
-      await etape(W(12, 'WHERE', 0, -0.2), 'r_where');
-      await etape(W(12, 'ORDER', 0, -0.2), 'r_order');
+      await etape(W(13, 'alias', 0, -0.2), 'r_alias');
+      await etape(W(13, 'WHERE', 0, -0.2), 'r_where');
+      await etape(W(13, 'ORDER', 0, -0.2), 'r_order');
       await shot('alias');
-      await etape(T(13, -0.1), 'r_having');
-      await etape(W(13, 'HAVING', 0, -0.2), 'r_having2');
-      await at(F(13, 0.2)); await shot('having');
+      await etape(T(14, -0.1), 'r_having');
+      await etape(W(14, 'HAVING', 0, -0.2), 'r_having2');
+      await at(F(14, 0.2)); await shot('having');
     },
 
     // ================================================================ 3. requête pas à pas (éditeur SQL)
     async pas_a_pas() {
       const page = P();
-      await coupe(T(14, -0.4), async () => {
+      await coupe(T(15, -0.4), async () => {
         await page.goto(base + '/');
         await page.getByRole('button', { name: 'Nouveau' }).first().waitFor({ timeout: 30000 });
         await moveTo(1100, 300, 0.05);
         await sleep(1500);
       });
       const nouveau = page.getByRole('button', { name: 'Nouveau' }).first();
-      await clickAt(W(14, 'Nouveau', 0, 0.1), nouveau, { dur: 0.7 });
+      await clickAt(W(15, 'Nouveau', 0, 0.1), nouveau, { dur: 0.7 });
       const item = page.getByRole('menuitem', { name: /Requête SQL/ });
-      await item.waitFor({ timeout: 5000 }); await peint(); anchor(W(14, 'Nouveau', 0, 0.3));
-      await clickAt(W(14, 'Requete', 0, 0.2), item, { dur: 0.5 });
+      await item.waitFor({ timeout: 5000 }); await peint(); anchor(W(15, 'Nouveau', 0, 0.3));
+      await clickAt(W(15, 'Requ', 0, 0.2), item, { dur: 0.5 });
       await ed().waitFor({ timeout: 15000 });
       await fermerReference();
-      await peint(); anchor(W(14, 'Requete', 0, 0.6)); await shot('editeur');
+      await peint(); anchor(W(15, 'Requ', 0, 0.6)); await shot('editeur');
       const b = await ed().boundingBox();
-      await clickAt(T(15, 0.3), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.6 });
-      await hoverAt(T(15, 0.6), null, { xy: zoneVide(), dur: 0.3 });
+      await clickAt(T(16, 0.3), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.6 });
+      await hoverAt(T(16, 0.6), null, { xy: zoneVide(), dur: 0.3 });
       // 1. SELECT * FROM orders LIMIT 10
-      await taper(W(15, 'SELECT', 0, -0.1), W(15, 'LIMIT', 0, 0.6), PAS1);
+      await taper(W(16, 'SELECT', 0, -0.1), W(16, 'LIMIT', 0, 0.6), PAS1);
       await verifier(PAS1);
-      await executer(W(15, 'Entree', 0, 0.1));
+      await executer(W(16, 'Entree', 0, 0.1));
       await shot('pas1');
       // 2. JOIN products ; SELECT products.category, orders.total
-      await finLigne(W(16, 'JOIN', 0, -0.5), 2);
-      await taper(W(16, 'JOIN', 0, -0.05), W(16, 'produit', 1, 0.2), '\n' + L_JOIN);
-      await selectionLigne(W(16, 'gardons', 0, -0.3), 1);
-      await taper(W(16, 'gardons', 0, 0.1), W(16, 'total', 0, 0.3), L_SELECT2);
+      await finLigne(W(17, 'JOIN', 0, -0.5), 2);
+      await taper(W(17, 'JOIN', 0, -0.05), W(17, 'produit', 1, 0.2), '\n' + L_JOIN);
+      await selectionLigne(W(17, 'gardons', 0, -0.3), 1);
+      await taper(W(17, 'gardons', 0, 0.1), W(17, 'total', 0, 0.3), L_SELECT2);
       await verifier([L_SELECT2, 'FROM orders', L_JOIN, 'LIMIT 10'].join('\n'));
-      await executer(W(16, 'total', 0, 0.6));
+      await executer(W(17, 'total', 0, 0.6));
       await shot('pas2');
       // 3. WHERE
-      await finLigne(T(17, -0.2), 3);
-      await taper(W(17, 'WHERE', 0, 0), W(17, 'plus', 0, 0), '\n' + L_WHERE);
-      await executer(W(17, 'plus', 0, 0.3));
+      await finLigne(T(18, -0.2), 3);
+      await taper(W(18, 'WHERE', 0, 0), W(18, 'plus', 0, 0), '\n' + L_WHERE);
+      await executer(W(18, 'plus', 0, 0.3));
       await shot('pas3');
       // 4. regroupement : SELECT sur trois lignes, LIMIT 10 -> GROUP BY
-      await selectionLigne(W(18, 'categorie', 0, -0.3), 1);
-      await taper(W(18, 'COUNT', 0, -0.3), W(18, 'total', 0, 0.2), L_SELECT3);
-      await selectionLigne(W(18, 'GROUP', 0, -0.5), 7);
-      await taper(W(18, 'GROUP', 0, -0.05), W(18, 'groupes', 0, 0), L_GROUP);
+      await selectionLigne(W(19, 'categorie', 0, -0.3), 1);
+      await taper(W(19, 'COUNT', 0, -0.3), W(19, 'total', 0, 0.2), L_SELECT3);
+      await selectionLigne(W(19, 'GROUP', 0, -0.5), 7);
+      await taper(W(19, 'GROUP', 0, -0.05), W(19, 'groupes', 0, 0), L_GROUP);
       await verifier([L_SELECT3, 'FROM orders', L_JOIN, L_WHERE, L_GROUP].join('\n'));
-      await executer(W(18, 'Quatre', 0, -0.2));
+      await executer(W(19, 'Quatre', 0, -0.2));
       await shot('pas4');
       // 5. erreur : alias dans WHERE
-      await finLigne(W(19, 'WHERE', 0, -0.6), 6);
-      await taper(W(19, 'WHERE', 0, -0.1), W(19, 'alias', 0, 0.2), '\n' + L_AND);
-      await executer(W(19, 'Erreur', 0, -0.2), /./);
+      await finLigne(W(20, 'WHERE', 0, -0.6), 6);
+      await taper(W(20, 'WHERE', 0, -0.1), W(20, 'alias', 0, 0.2), '\n' + L_AND);
+      await executer(W(20, 'Erreur', 0, -0.2), /./);
       await page.getByText(/does not exist/).first().waitFor({ timeout: 8000 });
-      await hoverAt(W(19, 'colonne', 0), page.getByText(/does not exist/).first(), { dur: 0.7, ox: 0.3 });
+      await hoverAt(W(20, 'colonne', 0), page.getByText(/does not exist/).first(), { dur: 0.7, ox: 0.3 });
       await shot('erreur');
       // 6. HAVING
-      await selectionLigne(W(20, 'HAVING', 0, -1.2), 7);
-      await at(W(20, 'HAVING', 0, -0.7)); await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace'); anchor(W(20, 'HAVING', 0, -0.65));
-      await finLigne(W(20, 'HAVING', 0, -0.4), 7, 0.35);
-      await taper(W(20, 'HAVING', 0, 0), W(20, 'meme', 0, 0.3), '\n' + L_HAVING);
+      await selectionLigne(W(21, 'HAVING', 0, -1.2), 7);
+      await at(W(21, 'HAVING', 0, -0.7)); await page.keyboard.press('Backspace'); await page.keyboard.press('Backspace'); anchor(W(21, 'HAVING', 0, -0.65));
+      await finLigne(W(21, 'HAVING', 0, -0.4), 7, 0.35);
+      await taper(W(21, 'HAVING', 0, 0), W(21, 'meme', 0, 0.3), '\n' + L_HAVING);
       await verifier([L_SELECT3, 'FROM orders', L_JOIN, L_WHERE, L_GROUP, L_HAVING].join('\n'));
-      await executer(W(20, 'Trois', 0, -0.2));
-      await hoverAt(W(20, 'Trois', 0, 0.2), null, { xy: zoneVide(), dur: 0.4 });
+      await executer(W(21, 'Trois', 0, -0.2));
+      await hoverAt(W(21, 'Trois', 0, 0.2), null, { xy: zoneVide(), dur: 0.4 });
       await shot('pas6');
       // 7. ORDER BY
-      await finLigne(T(21, -0.1), 8);
-      await taper(W(21, 'ORDER', 0, -0.1), W(21, 'decroissant', 0, 0.2), '\n' + L_ORDER);
+      await finLigne(T(22, -0.1), 8);
+      await taper(W(22, 'ORDER', 0, -0.1), W(22, 'decroissant', 0, 0.2), '\n' + L_ORDER);
       await verifier(SQL_PAS_FINAL);
-      await executer(W(21, 'decroissant', 0, 0.5));
-      await hoverAt(W(21, 'alias', 0, 0), null, { xy: zoneVide(), dur: 0.4 });
+      await executer(W(22, 'decroissant', 0, 0.5));
+      await hoverAt(W(22, 'alias', 0, 0), null, { xy: zoneVide(), dur: 0.4 });
       await shot('pas7');
       // relecture : le curseur descend le long des clauses
       for (let i = 1; i <= 9; i++) {
         const p = await pointFinLigne(i);
-        await hoverAt(T(22, 0.3) + (F(22) - T(22) - 1.2) * (i - 1) / 8, null, { xy: { x: p.x + 10, y: p.y }, dur: 0.45 });
+        await hoverAt(T(23, 0.3) + (F(23) - T(23) - 1.2) * (i - 1) / 8, null, { xy: { x: p.x + 10, y: p.y }, dur: 0.45 });
       }
-      await at(F(22, 0.1)); await shot('pas_fin');
+      await at(F(23, 0.1)); await shot('pas_fin');
     },
 
     // ================================================================ 4. CTE (animation)
     async cte() {
-      await coupe(T(23, -0.5), () => ouvrirAnim('question'));
-      await etape(T(23, -0.3), 'q_q');
-      await etape(W(23, 'depense', 0, -0.2), 'q_e1');
-      await etape(W(23, 'moyenne', 1, -0.2), 'q_e2');
-      await etape(W(23, 'compar', 0, -0.2), 'q_e3');
+      await coupe(T(24, -0.5), () => ouvrirAnim('question'));
+      await etape(T(24, -0.3), 'q_q');
+      await etape(W(24, 'depense', 1, -0.2), 'q_e1');
+      await etape(W(24, 'moyenne', 1, -0.2), 'q_e2');
+      await etape(W(24, 'compar', 0, -0.2), 'q_e3');
       await shot('question');
-      await coupe(T(24, -0.4), async () => { await P().evaluate(() => window.etape('imbrique')); await sleep(200); });
-      await etape(T(24, -0.3), 'i_titre');
-      await etape(W(24, 'interieur', 0, -0.1), 'i_c1');
-      await etape(W(24, 'interieur', 0, 0.5), 'i_c2');
-      await etape(W(24, 'exterieur', 0, -0.1), 'i_c3');
-      await etape(W(24, 'deux', 0, -0.4), 'i_double');
+      await coupe(T(25, -0.4), async () => { await P().evaluate(() => window.etape('imbrique')); await sleep(200); });
+      await etape(T(25, -0.3), 'i_titre');
+      await etape(W(25, 'interieur', 0, -0.1), 'i_c1');
+      await etape(W(25, 'interieur', 0, 0.5), 'i_c2');
+      await etape(W(25, 'exterieur', 0, -0.1), 'i_c3');
+      await etape(W(25, 'deux', 0, -0.4), 'i_double');
       await shot('imbrique');
-      await coupe(T(25, -0.4), async () => { await P().evaluate(() => window.etape('gabarit')); await sleep(200); });
-      await etape(T(25, -0.3), 'g_titre');
-      await etape(W(25, 'Common', 0, -0.1), 'g_ex');
-      await etape(W(25, 'WITH', 0, -0.1), 'g1');
-      await etape(W(25, 'nom', 1, -0.1), 'g2');
-      await etape(W(25, 'AS', 0, -0.1), 'g3');
-      await etape(W(25, 'requete', 0, -0.1), 'g4');
+      await coupe(T(26, -0.4), async () => { await P().evaluate(() => window.etape('gabarit')); await sleep(200); });
+      await etape(T(26, -0.3), 'g_titre');
+      await etape(W(26, 'Common', 0, -0.1), 'g_ex');
+      await etape(W(26, 'WITH', 0, -0.1), 'g1');
+      await etape(W(26, 'nom', 1, -0.1), 'g2');
+      await etape(W(26, 'AS', 0, -0.1), 'g3');
+      await etape(W(26, 'requete', 0, -0.1), 'g4');
       await shot('gabarit');
-      await coupe(T(26, -0.4), async () => { await P().evaluate(() => window.etape('cte')); await sleep(200); });
-      await etape(T(26, -0.3), 'c_titre', 'c_e1');
-      await etape(W(26, 'virgules', 0, -0.2), 'c_e2');
-      await etape(W(26, 'precedentes', 0, -0.3), 'c_lit');
-      await etape(W(26, 'finale', 0, -0.3), 'c_e3');
+      await coupe(T(27, -0.4), async () => { await P().evaluate(() => window.etape('cte')); await sleep(200); });
+      await etape(T(27, -0.3), 'c_titre', 'c_e1');
+      await etape(W(27, 'virgules', 0, -0.2), 'c_e2');
+      await etape(W(27, 'precedentes', 0, -0.3), 'c_lit');
+      await etape(W(27, 'finale', 0, -0.3), 'c_e3');
       await shot('cte');
-      await etape(W(27, 'depenses', 0, -0.1), 'c_reuse');
-      await at(F(27, 0.2)); await shot('reuse');
+      await etape(W(28, 'penses', 0, -0.1), 'c_reuse');
+      await shot('reuse');
+      await etape(W(29, 'temps', 0, -0.2), 'c_temp');
+      await at(F(29, 0.2)); await shot('temporaire');
     },
 
     // ================================================================ 5. méthode (animation)
     async methode() {
-      await coupe(T(28, -0.5), async () => { await P().evaluate(() => window.etape('methode')); await sleep(200); });
-      await etape(T(28, -0.3), 'm_titre');
-      await etape(W(28, 'question', 0, -0.2), 'm1');
-      await etape(W(28, 'listez|etapes', 0, -0.2), 'm2');
-      await etape(W(28, 'CTE', 0, -0.2), 'm3');
-      await etape(W(28, 'testez', 0, -0.2), 'm4');
-      await at(F(28, 0.2)); await shot('methode');
+      await coupe(T(30, -0.5), async () => { await P().evaluate(() => window.etape('methode')); await sleep(200); });
+      await etape(T(30, -0.3), 'm_titre');
+      await etape(W(30, 'question', 0, -0.2), 'm1');
+      await etape(W(30, 'listez|etapes', 0, -0.2), 'm2');
+      await etape(W(30, 'CTE', 0, -0.2), 'm3');
+      await etape(W(30, 'testez', 0, -0.2), 'm4');
+      await at(F(30, 0.2)); await shot('methode');
     },
 
     // ================================================================ 6. découpage en CTE (éditeur SQL)
     async decoupage() {
       const page = P();
-      await coupe(T(29, -0.5), async () => {
+      await coupe(T(31, -0.5), async () => {
         await editeurVide();
         await moveTo(1000, 330, 0.05);
         await sleep(600);
       });
       await shot('editeur_vide');
       const b = await ed().boundingBox();
-      await clickAt(T(29, 0.4), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.6 });
-      await hoverAt(T(29, 0.7), null, { xy: zoneVide(), dur: 0.3 });
-      await taper(W(29, 'commentaire', 0, -0.3), W(29, 'tirets', 0, 0.3), D_COMMENT);
+      await clickAt(T(31, 0.4), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.6 });
+      await hoverAt(T(31, 0.7), null, { xy: zoneVide(), dur: 0.3 });
+      await taper(W(31, 'commentaire', 0, -0.3), W(31, 'tir', 0, 0.3), D_COMMENT);
       // étape 1
-      await taper(T(30, 0), F(30, -0.2), '\n' + D_CTE1);
-      await taper(W(31, 'SELECT', 0, -0.1), W(31, 'depenses', 0, 0.3), '\n' + D_TEST1);
+      await taper(T(32, 0), F(32, -0.2), '\n' + D_CTE1);
+      await taper(W(33, 'SELECT', 0, -0.1), W(33, 'depenses', 0, 0.3), '\n' + D_TEST1);
       await verifier([D_COMMENT, D_CTE1, D_TEST1].join('\n'));
-      await executer(W(31, '1', 0, -0.4));
+      await executer(W(33, '1', 0, -0.4));
       await shot('test1');
       // étape 2 : virgule + moyenne, puis la ligne de test lit moyenne
-      await finLigne(T(32, -0.1), 6);
-      await taper(W(32, 'moyenne', 0, -0.1), W(32, 'teste', 0, -0.3), D_CTE2);
-      await finLigne(W(32, 'teste', 0, -0.2), 11, 0.4);
-      await at(W(32, 'teste', 0, 0.1));
+      await finLigne(T(34, -0.1), 6);
+      await taper(W(34, 'moyenne', 0, -0.1), W(34, 'teste', 0, -0.3), D_CTE2);
+      await finLigne(W(34, 'teste', 0, -0.2), 11, 0.4);
+      await at(W(34, 'teste', 0, 0.1));
       for (let i = 0; i < 'depenses'.length; i++) { await page.keyboard.press('Backspace'); if (!M.DEBUG) await sleep(40); }
-      await taper(W(32, 'teste', 0, 0.45), W(32, 'teste', 0, 0.9), 'moyenne');
+      await taper(W(34, 'teste', 0, 0.45), W(34, 'teste', 0, 0.9), 'moyenne');
       await verifier([D_COMMENT, D_CTE1 + D_CTE2, 'SELECT * FROM moyenne'].join('\n'));
-      await executer(W(32, 'environ', 0, -0.2));
+      await executer(W(34, 'environ', 0, 0.05));
       await shot('test2');
       // requête finale : la ligne de test est remplacée
-      await selectionLigne(T(33, -0.2), 11);
-      await taper(T(33, 0.4), F(33, -0.2), D_FINALE);
+      await selectionLigne(T(35, -0.2), 11);
+      await taper(T(35, 0.4), F(35, -0.2), D_FINALE);
       await verifier(SQL_DECOUPAGE);
-      await executer(F(33, 0.1));
-      await hoverAt(T(34, 0.2), nbLignes(), { dur: 0.8 });
+      await executer(F(35, 0.1));
+      await hoverAt(T(36, 0.2), nbLignes(), { dur: 0.8 });
       await shot('final');
+      // astuce : tester une étape plus tard (le curseur parcourt depenses, moyenne, la requête finale)
+      for (const [n, mot, k] of [[2, 'resultat', 0], [7, 'surprend', 0], [11, 'finale', 0], [15, 'etape', 0]]) {
+        const p = await pointFinLigne(n);
+        await hoverAt(W(37, mot, k), null, { xy: { x: p.x + 8, y: p.y }, dur: 0.6 });
+      }
+      await shot('astuce');
       // mise en forme
       const fmt = page.getByRole('button', { name: 'Auto-format' }).filter({ visible: true }).first();
-      await hoverAt(W(35, 'bouton', 0, 0.1), fmt, { dur: 0.8 });
-      await clickAt(W(35, 'reindente', 0, -0.1), fmt, { dur: 0.15 });
-      await sleep(400); await peint(); anchor(W(35, 'reindente', 0, 0.2));
-      await hoverAt(W(35, 'reindente', 0, 0.5), null, { xy: zoneVide(), dur: 0.5 });
-      await at(F(35, 0.2)); await shot('formate');
+      await hoverAt(W(38, 'bouton', 0, 0.1), fmt, { dur: 0.8 });
+      await clickAt(W(38, 'reindente', 0, -0.1), fmt, { dur: 0.15 });
+      await sleep(400); await peint(); anchor(W(38, 'reindente', 0, 0.2));
+      await hoverAt(W(38, 'reindente', 0, 0.5), null, { xy: zoneVide(), dur: 0.5 });
+      await at(F(38, 0.2)); await shot('formate');
     },
 
     // ================================================================ 7. question enregistrée réutilisée avec {{#id}}
     async bonus() {
       const page = P();
-      await coupe(T(36, -0.5), async () => {
+      await coupe(T(39, -0.5), async () => {
         await page.goto(`${base}/question/${IDS.q_depenses}`);
         const ouvrir = page.getByText(/Ouvrir l.éditeur/i).first();
         await ouvrir.waitFor({ timeout: 20000 }).catch(() => {});
@@ -510,29 +520,29 @@ module.exports = (M) => {
         await moveTo(1000, 330, 0.05);
         await sleep(800);
       });
-      await hoverAt(W(36, 'enregistree', 0, 0.2), page.getByText('Dépenses par client').first(), { dur: 0.8 });
+      await hoverAt(W(39, 'enregistree', 0, 0.2), page.getByText('Dépenses par client').first(), { dur: 0.8 });
       await shot('question_enregistree');
-      await coupe(T(37, -0.4), async () => { await editeurVide(); await moveTo(1000, 330, 0.05); await sleep(300); });
+      await coupe(T(40, -0.4), async () => { await editeurVide(); await moveTo(1000, 330, 0.05); await sleep(300); });
       const b = await ed().boundingBox();
-      await clickAt(T(37, 0.2), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.5 });
-      await hoverAt(T(37, 0.5), null, { xy: zoneVide(), dur: 0.3 });
+      await clickAt(T(40, 0.2), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.5 });
+      await hoverAt(T(40, 0.5), null, { xy: zoneVide(), dur: 0.3 });
       const ref = `{{#${IDS.q_depenses}}}`;
-      await taper(W(37, 'accolades', 0, -0.6), W(37, 'numero', 0, 0.4), `WITH depenses AS (${ref})`);
-      await taper(W(37, 'numero', 0, 0.6), W(37, 'etape', 0, 0), '\nSELECT AVG(depense) AS depense_moyenne\nFROM depenses');
+      await taper(W(40, 'accolades', 0, -0.6), W(40, 'numero', 0, 0.4), `WITH depenses AS (${ref})`);
+      await taper(W(40, 'numero', 0, 0.6), W(40, 'etape', 0, 0), '\nSELECT AVG(depense) AS depense_moyenne\nFROM depenses');
       log('SQL bonus', await sql());
-      await executer(W(37, 'autres', 0, -0.2));
+      await executer(W(40, 'autres', 0, -0.2));
       await shot('bonus');
-      await at(F(37, 0.3));
+      await at(F(40, 0.3));
     },
 
     // ================================================================ 8. résumé (animation)
     async recap() {
-      await coupe(T(38, -0.5), () => ouvrirAnim('recap'));
-      await etape(T(38, -0.3), 'r_titre');
-      await etape(W(38, 'ecrit', 0, -0.2), 'r1');
-      await etape(W(38, 'execute', 0, -0.2), 'r2');
-      await etape(W(38, 'CTE', 0, -0.3), 'r3');
-      await at(F(39, 1.5)); anchor(F(39, 1.5)); await shot('recap');
+      await coupe(T(41, -0.5), () => ouvrirAnim('recap'));
+      await etape(T(41, -0.3), 'r_titre');
+      await etape(W(41, 'ecrit', 0, -0.2), 'r1');
+      await etape(W(41, 'execute', 0, -0.2), 'r2');
+      await etape(W(41, 'CTE', 0, -0.3), 'r3');
+      await at(F(42, 1.5)); anchor(F(42, 1.5)); await shot('recap');
     },
   };
 };
