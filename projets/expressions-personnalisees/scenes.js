@@ -47,11 +47,14 @@ module.exports = (M) => {
     } else await clickAt(tc, loc, { ...o, dur: o.dur ?? 0.5 });
   }
   /** frappe à intervalles réguliers de t0 à t1 (une lettre à la fois) */
-  async function taper(t0, t1, texte) {
+  /** o.mots : les mots sont insérés d'un bloc (pas de lettre à lettre) : l'autocomplétion ne propose alors que le mot
+   *  complet, et jamais au passage des fonctions de date (« Mo » → month, « Sub » → datetimeSubtract : QA v1) */
+  async function taper(t0, t1, texte, o = {}) {
     await at(t0); anchor(t0);
-    const n = texte.length, st = Date.now(), d = Math.max(0, (t1 - t0) * 1000);
+    const jetons = o.mots ? texte.match(/[A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ]/g) : [...texte];
+    const n = jetons.length, st = Date.now(), d = Math.max(0, (t1 - t0) * 1000);
     for (let i = 0; i < n; i++) {
-      await P().keyboard.insertText(texte[i]);
+      await P().keyboard.insertText(jetons[i]);
       if (!M.DEBUG) { const w = st + ((i + 1) / n) * d - Date.now(); if (w > 0) await sleep(w); }
     }
     if (t1 > t0 + 0.06) anchor(t1);
@@ -84,7 +87,7 @@ module.exports = (M) => {
     const lignes = [], dans = [];
     for (let i = 0, n = Math.min(await cells.count(), 500); i < n; i++) {
       const c = cells.nth(i), b = await c.boundingBox();
-      if (!b || b.y < h.y + 10 || b.y + b.height > 740) continue;
+      if (!b || b.y < h.y + 10 || b.y + b.height > 800) continue;
       const cx = b.x + b.width / 2, cy = b.y + b.height / 2;
       if (cx > id.x && cx < id.x + id.width) lignes.push(cy);
       if (cx > h.x && cx < h.x + h.width) dans.push({ y: cy, texte: (await c.innerText()).trim() });
@@ -130,7 +133,9 @@ module.exports = (M) => {
       M.recaler(0); anchor(0); await shot('depart');
 
       // c1 : l'éditeur sur Orders
-      await hoverAt(T('c1', 1.2), page.getByRole('button', { name: 'Orders' }).first(), { dur: 1.0 });
+      // à côté de la pastille Orders, pas dessus (infobulle « Ctrl+clic… », QA v1)
+      const pOrders = await M.box(page.getByRole('button', { name: 'Orders' }).first(), 1, 0.5);
+      await hoverAt(T('c1', 1.2), null, { xy: { x: pOrders.x + 70, y: pOrders.y }, dur: 1.0 });
       const perso = page.getByLabel('Colonne personnalisée').first();
       await hoverAt(T('c1', 4.5), perso, { dur: 1.0 });
       // c2 : ouverture de l'éditeur d'expressions
@@ -170,9 +175,12 @@ module.exports = (M) => {
       await clic(T('c8', 3.0), T('c8', 3.6), pastille, { dur: 0.6 });
       await editeurExpr().waitFor({ timeout: 10000 }); anchor(T('c8', 3.9)); await shot('edition_colonne'); await zone('c9');
       // c9 : coalesce([Discount], 0) / [Subtotal]
-      await at(T('c9', 0.3)); await editeurExpr().click(); await page.keyboard.press('Control+A'); anchor(T('c9', 0.3));
-      await hoverAt(T('c9', 0.6), null, { xy: { x: 560, y: 610 }, dur: 0.3 });
-      await taper(T('c9', 0.8), T('c9', 5.4), 'coalesce([Discount], 0) / [Subtotal]');
+      // « on entoure » : coalesce( devant [Discount], puis , 0) derrière (pas de retape de toute l'expression, QA v1)
+      await at(T('c9', 0.1)); await editeurExpr().click(); await page.keyboard.press('Control+Home'); anchor(T('c9', 0.1));
+      await hoverAt(T('c9', 0.3), null, { xy: { x: 560, y: 610 }, dur: 0.3 });
+      await taper(T('c9', 1.0), T('c9', 1.6), 'coalesce(', { mots: true });
+      await touche(T('c9', 2.0), 'ArrowRight', 10, 0.03);
+      await taper(T('c9', 2.6), T('c9', 3.0), ', 0)');
       await sleep(200); await shot('coalesce');
       // c10 : valider, visualiser
       await clic(T('c10', 0.1), T('c10', 0.4), termine(), { dur: 0.5 });
@@ -212,18 +220,21 @@ module.exports = (M) => {
       // e4 : « se( » → case( et son aide (pas de Tab : il insérerait le modèle d'arguments « condition, sortie, … »)
       await taper(T('e4', 0.9), T('e4', 1.1), 'se'); await taper(T('e4', 2.2), T('e4', 2.2), '('); await sleep(400); await shot('aide_case');
       // e5 : [Subtotal] > 100, "Grande"
-      await taper(T('e5', 1.6), T('e5', 4.6), '[Subtotal] > 100, "Grande"');
+      await taper(T('e5', 1.6), T('e5', 4.6), '[Subtotal] > 100, "Grande"', { mots: true });
       // e6 : , [Subtotal] > 50, Moyenne   (sans guillemets : erreur volontaire)
-      await taper(T('e6', 0.2), T('e6', 2.6), ', [Subtotal] > 50, Moyenne)');
+      await taper(T('e6', 0.2), T('e6', 2.6), ', [Subtotal] > 50, Moyenne)', { mots: true });
       await sleep(500); await shot('erreur_moyenne');
       // e7 : message d'erreur, Terminé grisé
       await hoverAt(T('e7', 1.4), page.getByText(/Colonne inconnue/).first(), { dur: 0.8 });
       await hoverAt(T('e7', 4.6), termine(), { dur: 0.8 });
       // e8 : correction, puis la valeur par défaut
       await hoverAt(T('e8', 0.3), null, { xy: { x: 560, y: 610 }, dur: 0.6 });
-      await touche(T('e8', 0.6), 'Backspace', 8, 0.06);
-      await taper(T('e8', 1.3), T('e8', 2.2), '"Moyenne"'); await sleep(300); await shot('correction');
-      await taper(T('e8', 3.8), T('e8', 5.0), ', "Petite")'); await shot('case_complet');
+      // la parenthèse finale reste en place : « l'erreur disparaît » est vrai dès la correction (QA v1)
+      await touche(T('e8', 0.4), 'ArrowLeft', 1);
+      await touche(T('e8', 0.6), 'Backspace', 7, 0.06);
+      await taper(T('e8', 1.3), T('e8', 2.2), '"Moyenne"', { mots: true }); await sleep(300); await shot('correction');
+      await taper(T('e8', 3.8), T('e8', 5.0), ', "Petite"', { mots: true }); await shot('case_complet');
+      await touche(T('e8', 5.3), 'End'); await sleep(300);    // curseur derrière « ) » : la bulle d'aide de case se ferme
       // e9 : l'ordre des conditions (survol de la ligne)
       const ligne = await page.locator('.cm-line').filter({ visible: true }).first().boundingBox();
       if (ligne) {
@@ -235,14 +246,11 @@ module.exports = (M) => {
       await clic(T('e10', 0.4), T('e10', 0.9), fmt, { dur: 0.6 });
       await sleep(500); anchor(T('e10', 1.2)); await shot('mis_en_forme'); await zone('e10');
       // e11 : navigateur de fonctions
+      // survol seulement : ouvert, le navigateur commence par « Conversions : date, datetime… » (aucune date à l'écran)
       const nav = page.getByLabel('Navigateur de fonctions').filter({ visible: true }).first();
-      await clic(T('e11', 0.6), T('e11', 1.0), nav, { dur: 0.6 });
-      await sleep(600); anchor(T('e11', 1.3)); await shot('navigateur');
-      const rech = page.getByPlaceholder(/Rechercher des fonctions/).first();
-      await clic(T('e11', 2.0), T('e11', 2.3), rech, { dur: 0.6 });
-      await taper(T('e11', 2.6), T('e11', 3.2), 'coal'); await sleep(300); await shot('navigateur_coalesce');
-      await clic(FIN('e11', -0.8), FIN('e11', -0.4), nav, { dur: 0.6 });
-      await sleep(300); await shot('navigateur_ferme');
+      await hoverAt(T('e11', 1.7), nav, { dur: 0.7 });
+      await sleep(700); anchor(T('e11', 2.3)); await shot('navigateur');
+      await hoverAt(FIN('e11', -0.2), null, { xy: { x: 560, y: 610 }, dur: 0.8 });
       // e12 : nom, Terminé
       await clic(T('e12', 0.6), T('e12', 1.0), nomChamp(), { dur: 0.6 });
       await taper(T('e12', 1.1), T('e12', 2.2), 'Taille de commande');
@@ -259,7 +267,7 @@ module.exports = (M) => {
       const btnFiltre = () => page.getByRole('button', { name: 'Filtre', exact: true }).filter({ visible: true }).first();
       const ajoutTxt = page.getByText('Ajoutez des filtres pour affiner votre réponse');
       const ajout = (await vis(ajoutTxt)) ? ajoutTxt : btnFiltre();
-      await hoverAt(T('f1', 3.0), ajout, { dur: 1.0 });
+      await hoverAt(T('f1', 4.2), ajout, { dur: 0.8 });
       // f2 : Total > 100
       await clickAt(T('f2', 0.6), ajout, { dur: 0.4 });
       const total = pop().getByText('Total', { exact: true });
@@ -305,9 +313,9 @@ module.exports = (M) => {
       await editeurExpr().click();
       await hoverAt(T('f6', 0.6), null, { xy: { x: 560, y: 600 }, dur: 0.6 });
       // f6 : ([Total] > 100) OR ([Quantity] > 4)
-      await taper(T('f6', 2.6), T('f6', 4.3), '([Total] > 100)');
+      await taper(T('f6', 2.6), T('f6', 4.3), '([Total] > 100)', { mots: true });
       await taper(T('f6', 4.4), T('f6', 4.8), ' OR ');
-      await taper(T('f6', 5.0), T('f6', 6.9), '([Quantity] > 4)');
+      await taper(T('f6', 5.0), T('f6', 6.9), '([Quantity] > 4)', { mots: true });
       await sleep(300); await shot('expression_ou');
       // f7 : Terminé, Visualiser
       await clic(T('f7', 0.1), T('f7', 0.4), termine(), { dur: 0.5 });
@@ -351,7 +359,7 @@ module.exports = (M) => {
       await editeurExpr().click();
       await hoverAt(T('a1', 4.6), null, { xy: { x: 560, y: 600 }, dur: 0.5 });
       // a2 : CountIf([Discount] > 0) « Commandes avec remise »
-      await taper(T('a2', 0.4), T('a2', 2.6), 'CountIf([Discount] > 0)'); await shot('countif');
+      await taper(T('a2', 0.4), T('a2', 2.6), 'CountIf([Discount] > 0)', { mots: true }); await shot('countif');
       await clic(T('a2', 4.6), T('a2', 4.9), nomChamp(), { dur: 0.5 });
       await taper(T('a2', 5.1), T('a2', 6.3), 'Commandes avec remise');
       await clic(T('a2', 6.6), T('a2', 6.9), termine(), { dur: 0.4 });
@@ -362,7 +370,7 @@ module.exports = (M) => {
         await clic(ta - 0.4, ta, step.getByLabel('add icon').first(), { dur: 0.5 });
         await clic(tb - 0.4, tb, exprPerso(), { dur: 0.4 });
         await editeurExpr().waitFor({ timeout: 10000 }); await editeurExpr().click(); await zone(nom);
-        await taper(t0, t1, expr);
+        await taper(t0, t1, expr, { mots: true });
         await clic(tn0 - 0.4, tn0, nomChamp(), { dur: 0.4 });
         await taper(tn0 + 0.1, tn1, nom);
         await clic(tok - 0.4, tok, termine(), { dur: 0.4 });
@@ -411,7 +419,7 @@ module.exports = (M) => {
       await page.mouse.wheel(0, 600); await sleep(250); anchor(T('a9', 0.4));
       await clic(T('a9', 0.8), T('a9', 1.1), exprPerso(), { dur: 0.4 });
       await editeurExpr().waitFor({ timeout: 10000 }); await editeurExpr().click(); anchor(T('a9', 1.3)); await zone('a9');
-      await taper(T('a9', 1.6), T('a9', 4.6), 'Share([Rating] > 4)'); await shot('share');
+      await taper(T('a9', 1.6), T('a9', 4.6), 'Share([Rating] > 4)', { mots: true }); await shot('share');
       await clic(T('a9', 5.0), T('a9', 5.3), nomChamp(), { dur: 0.4 });
       await taper(T('a9', 5.4), T('a9', 7.0), 'Part des produits bien notés');
       await clic(T('a9', 7.4), T('a9', 7.8), termine(), { dur: 0.4 });

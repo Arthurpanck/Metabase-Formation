@@ -232,288 +232,288 @@
    "Les colonnes vont entre crochets :\\Nsi « Subtotal » dépasse 100, « Grande »."
   ],
   [
-   168.29,
-   171.23,
+   165.79,
+   168.73,
    "Sinon, au-dessus de 50 :\\NMoyenne."
   ],
   [
-   176.14,
-   178.86,
+   169.34,
+   172.06,
    "Erreur : « Colonne inconnue : Moyenne »."
   ],
   [
-   178.86,
-   182.66,
+   172.06,
+   175.86,
    "Sans guillemets, Metabase\\Ncherche une colonne de ce nom."
   ],
   [
-   183.33,
-   188.5,
+   176.53,
+   181.7,
    "Le texte se met entre guillemets droits :\\Nl'erreur disparaît. Et sinon, « Petite »."
   ],
   [
-   189.24,
-   193.08,
+   182.44,
+   186.28,
    "L'ordre compte : la première\\Ncondition vraie l'emporte."
   ],
   [
-   193.08,
-   196.23,
+   186.28,
+   189.43,
    "Le seuil de 100 vient\\Ndonc avant celui de 50."
   ],
   [
-   196.9,
-   199.3,
+   190.1,
+   192.5,
    "Le bouton « Auto-format »\\Nrange l'expression"
   ],
   [
-   199.3,
-   201.25,
+   192.5,
+   194.45,
    "sur plusieurs lignes, plus lisibles."
   ],
   [
-   201.85,
-   204.75,
-   "Et l'icône f ouvre\\Nle « Navigateur de fonctions »,"
+   195.05,
+   197.95,
+   "En cas de doute, survolez l'icône f :\\Nc'est le « Navigateur de fonctions »,"
   ],
   [
-   204.75,
-   206.56,
-   "avec la description de chacune."
+   197.95,
+   199.76,
+   "qui les décrit toutes."
   ],
   [
-   207.19,
-   210.54,
+   201.2,
+   204.55,
    "Nommons la colonne « Taille de commande »,\\Npuis « Terminé »."
   ],
   [
-   211.58,
-   214.48,
+   205.59,
+   208.49,
    "Troisième partie : le filtre personnalisé."
   ],
   [
-   214.86,
-   217.02,
+   208.87,
+   211.03,
    "Nous voulons les grosses commandes :"
   ],
   [
-   217.02,
-   219.65,
+   211.03,
+   213.66,
    "plus de 100 de total,\\Nou plus de 4 articles."
   ],
   [
-   220.28,
-   224.31,
+   214.29,
+   218.32,
    "Avec le « Filtre » habituel,\\Najoutons « Total » supérieur à 100…"
   ],
   [
-   228.63,
-   230.93,
+   220.24,
+   222.54,
    "…puis « Quantity » supérieur à 4."
   ],
   [
-   234.98,
-   238.74,
+   224.59,
+   228.35,
    "Mais deux filtres se cumulent :\\NMetabase ne garde que les commandes"
   ],
   [
-   238.74,
-   241.49,
+   228.35,
+   231.1,
    "qui remplissent les deux conditions.\\NC'est un ET."
   ],
   [
-   242.1,
-   247.18,
+   231.71,
+   236.79,
    "Pour un OU, supprimons-les, puis\\N« Filtre », « Expression personnalisée »."
   ],
   [
-   247.86,
-   252.96,
+   237.47,
+   242.57,
    "Ce filtre doit répondre par vrai ou faux :\\N« Total » supérieur à 100, OR,"
   ],
   [
-   252.96,
-   256.66,
+   242.57,
+   246.27,
    "« Quantity » supérieur à 4,\\Nchacun entre parenthèses."
   ],
   [
-   257.3,
-   259.15,
+   246.91,
+   248.76,
    "« Terminé », « Visualiser »."
   ],
   [
-   260.05,
-   262.19,
+   249.66,
+   251.8,
    "Voici des commandes de moins de 100,"
   ],
   [
-   262.19,
-   265.11,
+   251.8,
+   254.72,
    "gardées grâce à leur quantité :\\Nc'est bien un OU."
   ],
   [
-   265.73,
-   269.23,
+   255.34,
+   258.84,
    "Et notre colonne « Taille de commande »\\Nest là, comme une colonne ordinaire."
   ],
   [
-   270.2,
-   273.42,
+   259.81,
+   263.03,
    "Quatrième partie :\\Nl'agrégation personnalisée."
   ],
   [
-   273.8,
-   278.95,
+   263.41,
+   268.56,
    "Résumons par taille : dans « Résumer »,\\Nchoisissez « Expression personnalisée »."
   ],
   [
-   279.56,
-   283.82,
+   269.17,
+   273.43,
    "CountIf compte les lignes\\Nqui remplissent une condition :"
   ],
   [
-   283.82,
-   288.77,
+   273.43,
+   278.38,
    "ici, les commandes avec remise.\\NSumIf fait de même pour une somme."
   ],
   [
-   289.47,
-   294.37,
+   279.08,
+   283.98,
    "Distinct compte des valeurs uniques :\\Nici, les clients, et non les commandes."
   ],
   [
-   296.82,
-   299.65,
+   284.58,
+   287.41,
    "Et on peut diviser\\Nune agrégation par une autre :"
   ],
   [
-   299.65,
-   302.31,
+   287.41,
+   290.07,
    "la somme des remises\\Nsur la somme des montants"
   ],
   [
-   302.31,
-   304.1,
+   290.07,
+   291.86,
    "donne le taux de remise global."
   ],
   [
-   306.17,
-   309.64,
+   293.13,
+   296.6,
    "Regroupons par « Taille de commande »,\\Nnotre colonne personnalisée."
   ],
   [
-   310.23,
-   314.27,
+   297.19,
+   301.23,
    "On visualise, et on affiche le taux\\Nen pourcentage, comme tout à l'heure."
   ],
   [
-   316.58,
-   321.0,
+   302.74,
+   307.16,
    "Le constat est net : les petites commandes\\Nont le taux de remise le plus élevé."
   ],
   [
-   321.61,
-   326.48,
+   307.77,
+   312.64,
    "Dernier exemple, sur la table Products :\\Nquelle part des produits est bien notée ?"
   ],
   [
-   327.46,
-   331.28,
+   313.92,
+   317.74,
    "Share donne la part des lignes\\Nqui remplissent la condition :"
   ],
   [
-   331.28,
-   332.79,
+   317.74,
+   319.25,
    "une note supérieure à 4."
   ],
   [
-   335.81,
-   340.09,
+   322.27,
+   326.55,
    "On visualise :\\N38 % des produits sont notés plus de 4."
   ],
   [
-   340.76,
-   344.71,
+   327.22,
+   331.17,
    "Par « Category », dans « Résumer »,\\Npuis en « Barres » :"
   ],
   [
-   344.71,
-   346.76,
+   331.17,
+   333.22,
    "Gizmo arrive en tête, à 45 %."
   ],
   [
-   348.56,
-   350.81,
+   334.71,
+   336.96,
    "Pour finir, quelques bonnes pratiques."
   ],
   [
-   351.42,
-   354.62,
+   337.57,
+   340.77,
    "Les colonnes entre crochets,\\Nle texte entre guillemets."
   ],
   [
-   355.24,
-   358.41,
+   341.39,
+   344.56,
    "Des parenthèses dès que\\Nvous mélangez ET et OU."
   ],
   [
-   359.06,
-   362.31,
+   345.21,
+   348.46,
    "Pensez aux valeurs vides :\\Ncoalesce les remplace."
   ],
   [
-   362.96,
-   368.15,
+   349.11,
+   354.3,
    "Sum, Count et les autres agrégations vont\\Ndans « Résumer », pas dans une colonne."
   ],
   [
-   368.8,
-   371.76,
+   354.95,
+   357.91,
    "Donnez des noms clairs,\\Net pour réutiliser un calcul,"
   ],
   [
-   371.76,
-   374.34,
+   357.91,
+   360.49,
    "enregistrez-le dans un modèle\\Nou une métrique."
   ],
   [
-   374.95,
-   378.87,
+   361.1,
+   365.02,
    "Et les dates ? Pas de formule : regroupez\\Npar mois ou par année,"
   ],
   [
-   378.87,
-   381.49,
+   365.02,
+   367.64,
    "et utilisez les filtres\\Nde dates relatives."
   ],
   [
-   382.55,
-   387.05,
+   368.7,
+   373.2,
    "En résumé : une colonne personnalisée\\Ncalcule ligne par ligne,"
   ],
   [
-   387.05,
-   389.52,
+   373.2,
+   375.67,
    "avec case ou coalesce par exemple."
   ],
   [
-   390.21,
-   394.72,
+   376.36,
+   380.87,
    "Un filtre personnalisé répond\\Npar vrai ou faux, et permet le OU."
   ],
   [
-   395.39,
-   399.01,
+   381.54,
+   385.16,
    "Une agrégation personnalisée\\Nrésume par groupe :"
   ],
   [
-   399.01,
-   403.01,
+   385.16,
+   389.16,
    "CountIf, Distinct, Share,\\Nou un ratio de deux sommes."
   ],
   [
-   403.71,
-   404.51,
+   389.86,
+   390.66,
    "À vous de jouer !"
   ]
  ]

@@ -58,7 +58,7 @@ def zoom(nom, a, b, fac=1.7, c=None):
 
 zooms = [zoom('c2', t('c2', 2.0), fin('c5', -0.6)),
          zoom('c9', t('c8', 4.1), t('c10', 0.2)),
-         zoom('e1', t('e1', 0.1), fin('e10', 0.3)),
+         zoom('e1', t('e1', 0.1), fin('e11', 0.2)),   # jusqu'à l'infobulle « Navigateur de fonctions » (e11)
          zoom('f6', t('f5', 5.6), t('f7', 0.0)),
          zoom('a2', t('a1', 5.4), t('a2', 7.6)),
          zoom('Clients', t('a3', 1.2), t('a3', 6.0)),

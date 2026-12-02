@@ -1,4 +1,4 @@
-# Les expressions personnalisées dans Metabase (refonte R1) — Metabase 0.65.8 en français
+# Les expressions personnalisées dans Metabase (refonte R1) — Metabase 0.65.8 en français (6 min 31, fenêtre 1360×860)
 
 Création sans vidéo d'origine, qui **fusionne et remplace** deux vidéos de la playlist Intermédiaire :
 `custom-expressions` (illustration reprise : taux de remise, filtre ET puis OU, Share par catégorie en barres) et
@@ -30,6 +30,6 @@ python3 projets/expressions-personnalisees/preparer_donnees.py --reset
 (cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/expressions-personnalisees)
 DISPLAY=:99 node outils/enregistrement/moteur.js projets/expressions-personnalisees --record travail/expressions-personnalisees/raw.mkv
 python3 projets/expressions-personnalisees/montage.py && python3 projets/expressions-personnalisees/cartes.py
-python3 outils/doublage/assembler_voix.py projets/expressions-personnalisees/script_fr.json travail/expressions-personnalisees/clips travail/expressions-personnalisees/voix_fr.wav --duree 406.6
+python3 outils/doublage/assembler_voix.py projets/expressions-personnalisees/script_fr.json travail/expressions-personnalisees/clips travail/expressions-personnalisees/voix_fr.wav --duree 392.8
 python3 outils/montage/rendu_parallele.py --projet projets/expressions-personnalisees --raw travail/expressions-personnalisees/raw.mkv --audio travail/expressions-personnalisees/voix_fr.wav --sortie videos_fr_entreprise/_refontes/expressions-personnalisees/video.mp4
 ```

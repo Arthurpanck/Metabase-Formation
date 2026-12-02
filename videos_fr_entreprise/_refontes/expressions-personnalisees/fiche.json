@@ -22,7 +22,7 @@
   "Filtrer des données dans Metabase : texte, nombres, dates, booléens",
   "Résumer des données dans Metabase : nombre, somme, cumul, par date"
  ],
- "duree_s": 405.0,
+ "duree_s": 391.17,
  "version_metabase": "v0.65.8",
  "remplace": [
   "2-intermediaire/02 - Expressions personnalisées Metabase - calculer, filtrer en OU, résumer.mp4",
@@ -31,6 +31,14 @@
  "pro_enterprise": false,
  "slug": "expressions-personnalisees",
  "projet": "projets/expressions-personnalisees/",
- "ecarts_connus": [],
- "duree": "6:45"
+ "ecarts_connus": [
+  "Noms de tables et de colonnes de la base d'exemple en anglais (Orders, Discount, Subtotal, Quantity…), comme dans toute la série.",
+  "Défauts de la traduction française de Metabase 0.65.8 filmés tels quels : titre automatique « métriques 3 par Taille de commande », apostrophes doublées dans l'aide de case (« s''évaluer », « d''autre »), « Affichage des 2 000 lignes premiers », dates du tableau au format « février 11, 2028, 9:40 PM ».",
+  "Le navigateur de fonctions est seulement survolé (infobulle) : ouvert, sa liste commence par les fonctions de conversion de dates, que l'utilisateur ne veut pas voir.",
+  "La liste d'autocomplétion de « ca » montre aussi les colonnes « Created At » (noms de colonnes, aucune fonction de date).",
+  "Zooms ×1,7 sur l'éditeur d'expressions : la fenêtre est bloquée au bord gauche, l'éditeur occupe la gauche de l'image (entièrement lisible).",
+  "La bulle d'aide de case descend sous le bas de la page : l'exemple de l'aide n'est visible qu'en partie.",
+  "Sous-titres prêts (projets/expressions-personnalisees/sous_titres_fr.json), non incrustés."
+ ],
+ "duree": "6:31"
 }

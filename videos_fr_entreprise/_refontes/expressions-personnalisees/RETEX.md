@@ -5,7 +5,7 @@
 
 ## Ce qui a été fait
 Fusion des n° 02 (`custom-expressions`, illustration) et 03 (`how-to-create-custom-columns`, introduction) en une création
-de 6 min 45 sans original : 3 diapositives d'introduction (formule comme dans un tableur ; usages ; trois endroits), 4 parties
+de 6 min 31 sans original : 3 diapositives d'introduction (formule comme dans un tableur ; usages ; trois endroits), 4 parties
 annoncées par une carte de section, bonnes pratiques, « À retenir ». Le zoom sur l'écriture de la 03 (regexExtract,
 datetimeDiff) est **transposé sur `case`** : autocomplétion, aide de la fonction, crochets, erreur réelle « Colonne inconnue :
 Moyenne » provoquée par l'oubli des guillemets, ordre des conditions, Auto-format, navigateur de fonctions. Retiré à la demande
@@ -52,6 +52,27 @@ modèle ou métrique, et « pour les dates, pas de formule » (regroupement par 
 9. Avec `zoom_point_fixe` le point garde sa place à l'écran : un éditeur près du bord gauche reste à gauche. Sans point fixe, la
    fenêtre est bloquée aux bords : même résultat, mais le cadre de l'éditeur ×1,7 reste entièrement lisible.
 
+10. **Navigateur de fonctions** : il s'ouvre sur « Conversions : date, datetime, text, today » et le focus reste dans
+   l'éditeur (impossible de taper la recherche avant que la liste soit filmée) ; la recherche n'est pas conservée d'une
+   ouverture à l'autre. Pour une vidéo sans dates : survoler l'icône « f » (infobulle) sans l'ouvrir.
+11. **Saisie lettre à lettre et autocomplétion** : « Mo… » propose month / monthName, « Sub… » datetimeSubtract. Option
+   `taper(…, { mots: true })` : chaque mot inséré d'un bloc, l'autocomplétion ne propose que le mot complet.
+12. Correction d'une valeur juste avant la parenthèse finale : ←, puis effacer, pour garder « ) » (sinon « Parenthèse fermante
+   attendue » remplace l'erreur corrigée) ; puis Fin pour fermer la bulle d'aide de la fonction, qui masque Auto-format.
+13. Fenêtre 1360×860 plutôt que ×800 : les bulles d'aide sous l'éditeur ont 60 px de plus (l'exemple de l'aide reste
+   partiellement coupé par le bas de la page).
+14. Durées minimales des phrases (`min` de plan.py) : les ramener à « dernière action + 0,3 s » une fois les gestes calés sur la
+   voix, sinon 4 à 5 s de silence sur image figée (QA v1, e6 et f3).
+
+## QA (Opus 5.5 `high`)
+v1 (405 s) : 1 bloquant (fonctions de date dans le navigateur de fonctions), 6 à corriger (silences de 4-5 s, fonctions de date
+au passage dans l'autocomplétion, bulles d'aide coupées, prononciation de « case » en r1 à vérifier), 12 mineurs (infobulle
+« Ctrl+clic » sur Orders, « on entoure » alors que l'expression était retapée, « l'erreur disparaît » pendant une autre erreur…).
+Une fausse alerte : clic « 3 s trop tôt » sur Filtre = simple survol. Corrigé dans `scenes.js` / `plan.py` / `config.json`,
+1 réplique régénérée (e11, réécrite pour le survol), nouvelle prise et nouveau rendu (v2, 391 s). Non corrigé : « case » en r1
+(Whisper entend « keyis », pas de défaut net : pas de régénération « pour voir ») et la ligne sur les dates (b7), qui exprime la
+consigne de l'utilisateur.
+
 ## Outils
 Aucun outil de `outils/` modifié. Outils propres au projet : `plan.py`, `montage.py`, `mots.py`, `cartes.py` (génériques dans
 leur principe, réutilisables pour une autre création).
@@ -67,7 +88,7 @@ leur principe, réutilisables pour une autre création).
 | QA | Opus 5.5 `high` |
 
 ## ElevenLabs
-70 répliques + 1 test (réutilisé) + 1 régénération (a2, trait d'union lu) : **5 466 caractères envoyés**. Compteur du compte
+70 répliques + 1 test (réutilisé) + 2 régénérations (a2, trait d'union lu ; e11, réécrite après QA) : **5 561 caractères envoyés**. Compteur du compte
 partagé : 92 373 au début de la session, 96 682 après la voix (d'autres sessions consommaient en même temps).
 
 ## Temps (horloge murale, 02/12/2026)
@@ -78,4 +99,4 @@ partagé : 92 373 au début de la session, 96 682 après la voix (d'autres sessi
 | Rédaction voyante (parallèle : prise d'essai) ; relecture, glossaire à 0 bloquant | ≈ 10 min |
 | Voix (test, 69 clips, 1 régénération), horodatage par mot, recalage du scénario | ≈ 10 min |
 | Prise, test de montage, rendu complet (700 s) | ≈ 25 min |
-| QA, corrections, livraison | voir ci-dessous |
+| QA (9 min), corrections, prise 2, rendu final, livraison | ≈ 45 min |

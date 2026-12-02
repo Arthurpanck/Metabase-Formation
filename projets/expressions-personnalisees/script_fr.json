@@ -159,225 +159,225 @@
   },
   {
    "id": "e6",
-   "t": 168.29,
+   "t": 165.79,
    "texte": "Sinon, au-dessus de 50 : Moyenne.",
    "texte_oral": "Sinon, au-dessus de cinquante : Moyenne."
   },
   {
    "id": "e7",
-   "t": 176.14,
+   "t": 169.34,
    "texte": "Erreur : « Colonne inconnue : Moyenne ». Sans guillemets, Metabase cherche une colonne de ce nom.",
    "texte_oral": "Erreur : colonne inconnue, Moyenne. Sans guillemets, Metabase cherche une colonne de ce nom."
   },
   {
    "id": "e8",
-   "t": 183.33,
+   "t": 176.53,
    "texte": "Le texte se met entre guillemets droits : l'erreur disparaît. Et sinon, « Petite ».",
    "texte_oral": "Le texte se met entre guillemets droits : l'erreur disparaît. Et sinon, Petite."
   },
   {
    "id": "e9",
-   "t": 189.24,
+   "t": 182.44,
    "texte": "L'ordre compte : la première condition vraie l'emporte. Le seuil de 100 vient donc avant celui de 50.",
    "texte_oral": "L'ordre compte : la première condition vraie l'emporte. Le seuil de cent vient donc avant celui de cinquante."
   },
   {
    "id": "e10",
-   "t": 196.9,
+   "t": 190.1,
    "texte": "Le bouton « Auto-format » range l'expression sur plusieurs lignes, plus lisibles.",
    "texte_oral": "Le bouton auto-format range l'expression sur plusieurs lignes, plus lisibles."
   },
   {
    "id": "e11",
-   "t": 201.85,
-   "texte": "Et l'icône f ouvre le « Navigateur de fonctions », avec la description de chacune.",
-   "texte_oral": "Et l'icône èf ouvre le navigateur de fonctions, avec la description de chacune."
+   "t": 195.05,
+   "texte": "En cas de doute, survolez l'icône f : c'est le « Navigateur de fonctions », qui les décrit toutes.",
+   "texte_oral": "En cas de doute, survolez l'icône èf : c'est le navigateur de fonctions, qui les décrit toutes."
   },
   {
    "id": "e12",
-   "t": 207.19,
+   "t": 201.2,
    "texte": "Nommons la colonne « Taille de commande », puis « Terminé »."
   },
   {
    "id": "s3",
-   "t": 211.58,
+   "t": 205.59,
    "texte": "Troisième partie : le filtre personnalisé."
   },
   {
    "id": "f1",
-   "t": 214.86,
+   "t": 208.87,
    "texte": "Nous voulons les grosses commandes : plus de 100 de total, ou plus de 4 articles.",
    "texte_oral": "Nous voulons les grosses commandes : plus de cent de total, ou plus de quatre articles."
   },
   {
    "id": "f2",
-   "t": 220.28,
+   "t": 214.29,
    "texte": "Avec le « Filtre » habituel, ajoutons « Total » supérieur à 100…",
    "texte_oral": "Avec le filtre habituel, ajoutons Total supérieur à cent,"
   },
   {
    "id": "f3",
-   "t": 228.63,
+   "t": 220.24,
    "texte": "…puis « Quantity » supérieur à 4.",
    "texte_oral": "puis couantiti supérieur à quatre."
   },
   {
    "id": "f4",
-   "t": 234.98,
+   "t": 224.59,
    "texte": "Mais deux filtres se cumulent : Metabase ne garde que les commandes qui remplissent les deux conditions. C'est un ET.",
    "texte_oral": "Mais deux filtres se cumulent : Metabase ne garde que les commandes qui remplissent les deux conditions. C'est un et."
   },
   {
    "id": "f5",
-   "t": 242.1,
+   "t": 231.71,
    "texte": "Pour un OU, supprimons-les, puis « Filtre », « Expression personnalisée ».",
    "texte_oral": "Pour un ou, supprimons-les, puis Filtre, Expression personnalisée."
   },
   {
    "id": "f6",
-   "t": 247.86,
+   "t": 237.47,
    "texte": "Ce filtre doit répondre par vrai ou faux : « Total » supérieur à 100, OR, « Quantity » supérieur à 4, chacun entre parenthèses.",
    "texte_oral": "Ce filtre doit répondre par vrai ou faux : Total supérieur à cent, or, couantiti supérieur à quatre, chacun entre parenthèses."
   },
   {
    "id": "f7",
-   "t": 257.3,
+   "t": 246.91,
    "texte": "« Terminé », « Visualiser »."
   },
   {
    "id": "f8",
-   "t": 260.05,
+   "t": 249.66,
    "texte": "Voici des commandes de moins de 100, gardées grâce à leur quantité : c'est bien un OU.",
    "texte_oral": "Voici des commandes de moins de cent, gardées grâce à leur quantité : c'est bien un ou."
   },
   {
    "id": "f9",
-   "t": 265.73,
+   "t": 255.34,
    "texte": "Et notre colonne « Taille de commande » est là, comme une colonne ordinaire."
   },
   {
    "id": "s4",
-   "t": 270.2,
+   "t": 259.81,
    "texte": "Quatrième partie : l'agrégation personnalisée."
   },
   {
    "id": "a1",
-   "t": 273.8,
+   "t": 263.41,
    "texte": "Résumons par taille : dans « Résumer », choisissez « Expression personnalisée »."
   },
   {
    "id": "a2",
-   "t": 279.56,
+   "t": 269.17,
    "texte": "CountIf compte les lignes qui remplissent une condition : ici, les commandes avec remise. SumIf fait de même pour une somme.",
    "texte_oral": "caount if compte les lignes qui remplissent une condition : ici, les commandes avec remise. seum if fait de même pour une somme."
   },
   {
    "id": "a3",
-   "t": 289.47,
+   "t": 279.08,
    "texte": "Distinct compte des valeurs uniques : ici, les clients, et non les commandes."
   },
   {
    "id": "a4",
-   "t": 296.82,
+   "t": 284.58,
    "texte": "Et on peut diviser une agrégation par une autre : la somme des remises sur la somme des montants donne le taux de remise global."
   },
   {
    "id": "a5",
-   "t": 306.17,
+   "t": 293.13,
    "texte": "Regroupons par « Taille de commande », notre colonne personnalisée."
   },
   {
    "id": "a6",
-   "t": 310.23,
+   "t": 297.19,
    "texte": "On visualise, et on affiche le taux en pourcentage, comme tout à l'heure."
   },
   {
    "id": "a7",
-   "t": 316.58,
+   "t": 302.74,
    "texte": "Le constat est net : les petites commandes ont le taux de remise le plus élevé."
   },
   {
    "id": "a8",
-   "t": 321.61,
+   "t": 307.77,
    "texte": "Dernier exemple, sur la table Products : quelle part des produits est bien notée ?"
   },
   {
    "id": "a9",
-   "t": 327.46,
+   "t": 313.92,
    "texte": "Share donne la part des lignes qui remplissent la condition : une note supérieure à 4.",
    "texte_oral": "chère donne la part des lignes qui remplissent la condition : une note supérieure à quatre."
   },
   {
    "id": "a10",
-   "t": 335.81,
+   "t": 322.27,
    "texte": "On visualise : 38 % des produits sont notés plus de 4.",
    "texte_oral": "On visualise : trente-huit pour cent des produits sont notés plus de quatre."
   },
   {
    "id": "a11",
-   "t": 340.76,
+   "t": 327.22,
    "texte": "Par « Category », dans « Résumer », puis en « Barres » : Gizmo arrive en tête, à 45 %.",
    "texte_oral": "Par catégorie, dans Résumer, puis en barres : Gizmo arrive en tête, à quarante-cinq pour cent."
   },
   {
    "id": "b1",
-   "t": 348.56,
+   "t": 334.71,
    "texte": "Pour finir, quelques bonnes pratiques."
   },
   {
    "id": "b2",
-   "t": 351.42,
+   "t": 337.57,
    "texte": "Les colonnes entre crochets, le texte entre guillemets."
   },
   {
    "id": "b3",
-   "t": 355.24,
+   "t": 341.39,
    "texte": "Des parenthèses dès que vous mélangez ET et OU.",
    "texte_oral": "Des parenthèses dès que vous mélangez le et et le ou."
   },
   {
    "id": "b4",
-   "t": 359.06,
+   "t": 345.21,
    "texte": "Pensez aux valeurs vides : coalesce les remplace.",
    "texte_oral": "Pensez aux valeurs vides : coalesse les remplace."
   },
   {
    "id": "b5",
-   "t": 362.96,
+   "t": 349.11,
    "texte": "Sum, Count et les autres agrégations vont dans « Résumer », pas dans une colonne.",
    "texte_oral": "seum, caount et les autres agrégations vont dans Résumer, pas dans une colonne."
   },
   {
    "id": "b6",
-   "t": 368.8,
+   "t": 354.95,
    "texte": "Donnez des noms clairs, et pour réutiliser un calcul, enregistrez-le dans un modèle ou une métrique."
   },
   {
    "id": "b7",
-   "t": 374.95,
+   "t": 361.1,
    "texte": "Et les dates ? Pas de formule : regroupez par mois ou par année, et utilisez les filtres de dates relatives."
   },
   {
    "id": "r1",
-   "t": 382.55,
+   "t": 368.7,
    "texte": "En résumé : une colonne personnalisée calcule ligne par ligne, avec case ou coalesce par exemple.",
    "texte_oral": "En résumé : une colonne personnalisée calcule ligne par ligne, avec kéïsse ou coalesse par exemple."
   },
   {
    "id": "r2",
-   "t": 390.21,
+   "t": 376.36,
    "texte": "Un filtre personnalisé répond par vrai ou faux, et permet le OU.",
    "texte_oral": "Un filtre personnalisé répond par vrai ou faux, et permet le ou."
   },
   {
    "id": "r3",
-   "t": 395.39,
+   "t": 381.54,
    "texte": "Une agrégation personnalisée résume par groupe : CountIf, Distinct, Share, ou un ratio de deux sommes.",
    "texte_oral": "Une agrégation personnalisée résume par groupe : caount if, distinct, chère, ou un ratio de deux sommes."
   },
   {
    "id": "r4",
-   "t": 403.71,
+   "t": 389.86,
    "texte": "À vous de jouer !"
   }
  ]

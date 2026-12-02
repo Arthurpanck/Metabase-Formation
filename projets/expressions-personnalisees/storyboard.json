@@ -2,7 +2,7 @@
  "titre": "Les expressions personnalisées dans Metabase",
  "creation": true,
  "_note": "création (refonte R1) sans vidéo d'origine : storyboard.json = référence de tempo, généré par plan.py. texte_en = intention en anglais (pivot de glossaire.py et contexte_ecran.py), texte = brouillon FR, image = ce qui se passe à l'écran ; scenes.js lit les instants par id.",
- "duree": 405.41,
+ "duree": 391.56,
  "phrases": [
   {
    "id": "i1",
@@ -298,21 +298,21 @@
    "id": "e5",
    "texte_en": "Columns go between brackets: if Subtotal is greater than 100, Large.",
    "texte": "Les colonnes vont entre crochets : si « Subtotal » dépasse 100, « Grande ».",
-   "min": 7.5,
+   "min": 5.0,
    "image": "saisie [Subtotal] > 100, \"Grande\"",
    "t": 160.44,
    "voix": 4.91,
-   "fin": 167.94
+   "fin": 165.44
   },
   {
    "id": "e6",
    "texte_en": "Otherwise, above 50, Medium, and otherwise, Small.",
    "texte": "Sinon, au-dessus de 50, Moyenne, et sinon, « Petite ».",
-   "min": 7.5,
+   "min": 3.2,
    "image": "saisie , [Subtotal] > 50, Moyenne, \"Petite\" (sans guillemets)",
-   "t": 168.29,
+   "t": 165.79,
    "voix": 3.08,
-   "fin": 175.79
+   "fin": 168.99
   },
   {
    "id": "e7",
@@ -320,9 +320,9 @@
    "texte": "Erreur : « Colonne inconnue : Moyenne ». Sans guillemets, Metabase cherche une colonne de ce nom.",
    "min": 0,
    "image": "message d'erreur, Terminé grisé",
-   "t": 176.14,
+   "t": 169.34,
    "voix": 6.84,
-   "fin": 182.98
+   "fin": 176.18
   },
   {
    "id": "e8",
@@ -330,9 +330,9 @@
    "texte": "Le texte se met entre guillemets droits : l'erreur disparaît.",
    "min": 0,
    "image": "correction : \"Moyenne\"",
-   "t": 183.33,
+   "t": 176.53,
    "voix": 5.56,
-   "fin": 188.89
+   "fin": 182.09
   },
   {
    "id": "e9",
@@ -340,9 +340,9 @@
    "texte": "L'ordre compte : la première condition vraie l'emporte. C'est pourquoi « plus de 100 » vient en premier.",
    "min": 0,
    "image": "survol des deux conditions",
-   "t": 189.24,
+   "t": 182.44,
    "voix": 7.31,
-   "fin": 196.55
+   "fin": 189.75
   },
   {
    "id": "e10",
@@ -350,19 +350,19 @@
    "texte": "Le bouton de mise en forme range l'expression sur plusieurs lignes, plus lisibles.",
    "min": 0,
    "image": "clic Auto-format",
-   "t": 196.9,
+   "t": 190.1,
    "voix": 4.6,
-   "fin": 201.5
+   "fin": 194.7
   },
   {
    "id": "e11",
-   "texte_en": "And the f opens the Function browser, with a description of each function.",
-   "texte": "Et le « f » ouvre le navigateur de fonctions, avec la description de chacune.",
+   "texte_en": "When in doubt, hover the f icon: it is the Function browser, which describes them all.",
+   "texte": "En cas de doute, survolez l'icône f : c'est le « Navigateur de fonctions », qui les décrit toutes.",
    "min": 0,
-   "image": "Navigateur de fonctions ouvert puis refermé",
-   "t": 201.85,
-   "voix": 4.99,
-   "fin": 206.84
+   "image": "survol de l'icône f, infobulle « Navigateur de fonctions » (non ouvert : sa liste commence par les fonctions de date)",
+   "t": 195.05,
+   "voix": 5.8,
+   "fin": 200.85
   },
   {
    "id": "e12",
@@ -370,9 +370,9 @@
    "texte": "Nommons la colonne « Taille de commande », puis « Terminé ».",
    "min": 0,
    "image": "nom, Terminé",
-   "t": 207.19,
+   "t": 201.2,
    "voix": 3.79,
-   "fin": 210.98
+   "fin": 204.99
   },
   {
    "id": "s3",
@@ -380,9 +380,9 @@
    "texte": "Troisième partie : le filtre personnalisé.",
    "min": 2.6,
    "image": "carte de section 3",
-   "t": 211.58,
+   "t": 205.59,
    "voix": 3.08,
-   "fin": 214.66
+   "fin": 208.67
   },
   {
    "id": "f1",
@@ -390,29 +390,29 @@
    "texte": "Nous voulons les grosses commandes : plus de 100 de total, ou plus de 4 articles.",
    "min": 0,
    "image": "éditeur, survol de Filtre",
-   "t": 214.86,
+   "t": 208.87,
    "voix": 5.07,
-   "fin": 219.93
+   "fin": 213.94
   },
   {
    "id": "f2",
    "texte_en": "With the filter menu, add Total greater than 100...",
    "texte": "Avec le filtre classique, ajoutons « Total » supérieur à 100…",
-   "min": 8.0,
+   "min": 5.6,
    "image": "Filtre → Total → Supérieur à → 100 → Ajouter un filtre",
-   "t": 220.28,
+   "t": 214.29,
    "voix": 4.21,
-   "fin": 228.28
+   "fin": 219.89
   },
   {
    "id": "f3",
    "texte_en": "...then Quantity greater than 4.",
    "texte": "…puis « Quantity » supérieur à 4.",
-   "min": 6.0,
+   "min": 4.0,
    "image": "+ → Quantity → Supérieur à → 4 → Ajouter un filtre",
-   "t": 228.63,
+   "t": 220.24,
    "voix": 2.43,
-   "fin": 234.63
+   "fin": 224.24
   },
   {
    "id": "f4",
@@ -420,9 +420,9 @@
    "texte": "Mais deux filtres se cumulent : Metabase ne garde que les commandes qui remplissent les deux conditions. C'est un ET.",
    "min": 0,
    "image": "survol des deux pastilles de filtre",
-   "t": 234.98,
+   "t": 224.59,
    "voix": 6.77,
-   "fin": 241.75
+   "fin": 231.36
   },
   {
    "id": "f5",
@@ -430,9 +430,9 @@
    "texte": "Pour un OU, supprimons-les, et choisissons « Expression personnalisée ».",
    "min": 0,
    "image": "croix ×2, Filtre → Expression personnalisée",
-   "t": 242.1,
+   "t": 231.71,
    "voix": 5.41,
-   "fin": 247.51
+   "fin": 237.12
   },
   {
    "id": "f6",
@@ -440,9 +440,9 @@
    "texte": "Une expression de filtre doit répondre par vrai ou faux : « Total » supérieur à 100, OR, « Quantity » supérieur à 4, chacun entre parenthèses.",
    "min": 9.0,
    "image": "saisie ([Total] > 100) OR ([Quantity] > 4) (zoom)",
-   "t": 247.86,
+   "t": 237.47,
    "voix": 9.09,
-   "fin": 256.95
+   "fin": 246.56
   },
   {
    "id": "f7",
@@ -450,9 +450,9 @@
    "texte": "« Terminé », « Visualiser ».",
    "min": 2.4,
    "image": "Terminé, Visualiser",
-   "t": 257.3,
+   "t": 246.91,
    "voix": 2.12,
-   "fin": 259.7
+   "fin": 249.31
   },
   {
    "id": "f8",
@@ -460,9 +460,9 @@
    "texte": "Voici des commandes de moins de 100, gardées grâce à leur quantité : c'est bien un OU.",
    "min": 0,
    "image": "survol Total < 100 / Quantity > 4",
-   "t": 260.05,
+   "t": 249.66,
    "voix": 5.33,
-   "fin": 265.38
+   "fin": 254.99
   },
   {
    "id": "f9",
@@ -470,9 +470,9 @@
    "texte": "Et notre colonne « Taille de commande » est là, comme une colonne ordinaire.",
    "min": 0,
    "image": "survol de la colonne Taille de commande",
-   "t": 265.73,
+   "t": 255.34,
    "voix": 3.87,
-   "fin": 269.6
+   "fin": 259.21
   },
   {
    "id": "s4",
@@ -480,9 +480,9 @@
    "texte": "Quatrième partie : l'agrégation personnalisée.",
    "min": 2.6,
    "image": "carte de section 4 (filtre retiré dessous)",
-   "t": 270.2,
+   "t": 259.81,
    "voix": 3.4,
-   "fin": 273.6
+   "fin": 263.21
   },
   {
    "id": "a1",
@@ -490,9 +490,9 @@
    "texte": "Résumons par taille de commande. Dans « Résumer », choisissez « Expression personnalisée ».",
    "min": 0,
    "image": "Résumer → Expression personnalisée",
-   "t": 273.8,
+   "t": 263.41,
    "voix": 5.41,
-   "fin": 279.21
+   "fin": 268.82
   },
   {
    "id": "a2",
@@ -500,29 +500,29 @@
    "texte": "CountIf compte les lignes qui remplissent une condition : ici, les commandes avec remise. SumIf fait de même pour une somme.",
    "min": 8.0,
    "image": "saisie CountIf([Discount] > 0), nom Commandes avec remise (zoom)",
-   "t": 279.56,
+   "t": 269.17,
    "voix": 9.56,
-   "fin": 289.12
+   "fin": 278.73
   },
   {
    "id": "a3",
    "texte_en": "Distinct counts unique values: here, customers, not orders.",
    "texte": "Distinct compte des valeurs uniques : ici, les clients, et non les commandes.",
-   "min": 7.0,
+   "min": 5.0,
    "image": "+ → Distinct([User ID]), nom Clients",
-   "t": 289.47,
+   "t": 279.08,
    "voix": 5.15,
-   "fin": 296.47
+   "fin": 284.23
   },
   {
    "id": "a4",
    "texte_en": "And you can divide one aggregation by another: total discounts over total subtotals gives the overall discount rate.",
    "texte": "Et on peut diviser une agrégation par une autre : la somme des remises sur la somme des montants donne le taux de remise global.",
-   "min": 9.0,
+   "min": 8.2,
    "image": "+ → Sum([Discount]) / Sum([Subtotal]), nom Taux de remise global",
-   "t": 296.82,
+   "t": 284.58,
    "voix": 7.55,
-   "fin": 305.82
+   "fin": 292.78
   },
   {
    "id": "a5",
@@ -530,19 +530,19 @@
    "texte": "Regroupons par « Taille de commande », notre colonne personnalisée.",
    "min": 0,
    "image": "Regrouper par → Taille de commande",
-   "t": 306.17,
+   "t": 293.13,
    "voix": 3.71,
-   "fin": 309.88
+   "fin": 296.84
   },
   {
    "id": "a6",
    "texte_en": "Visualize, and the rate as a percentage, as before.",
    "texte": "On visualise, et on affiche le taux en pourcentage, comme tout à l'heure.",
-   "min": 6.0,
+   "min": 5.2,
    "image": "Visualiser, style Pourcentage",
-   "t": 310.23,
+   "t": 297.19,
    "voix": 4.28,
-   "fin": 316.23
+   "fin": 302.39
   },
   {
    "id": "a7",
@@ -550,19 +550,19 @@
    "texte": "Le constat est net : les petites commandes ont le taux de remise le plus élevé.",
    "min": 0,
    "image": "survol des trois lignes",
-   "t": 316.58,
+   "t": 302.74,
    "voix": 4.68,
-   "fin": 321.26
+   "fin": 307.42
   },
   {
    "id": "a8",
    "texte_en": "One last example, on the Products table: what share of products is well rated?",
    "texte": "Dernier exemple, sur la table Products : quelle part des produits est bien notée ?",
-   "min": 5.5,
+   "min": 5.8,
    "image": "Nouveau → Question → Products",
-   "t": 321.61,
+   "t": 307.77,
    "voix": 5.15,
-   "fin": 327.11
+   "fin": 313.57
   },
   {
    "id": "a9",
@@ -570,9 +570,9 @@
    "texte": "Share donne la part des lignes qui remplissent la condition : une note supérieure à 4.",
    "min": 8.0,
    "image": "Résumer → Expression personnalisée → Share([Rating] > 4)",
-   "t": 327.46,
+   "t": 313.92,
    "voix": 5.56,
-   "fin": 335.46
+   "fin": 321.92
   },
   {
    "id": "a10",
@@ -580,19 +580,19 @@
    "texte": "On visualise : 38 % des produits ont une note supérieure à 4.",
    "min": 0,
    "image": "résultat 38 %",
-   "t": 335.81,
+   "t": 322.27,
    "voix": 4.6,
-   "fin": 340.41
+   "fin": 326.87
   },
   {
    "id": "a11",
    "texte_en": "By category, in the Summarize panel, then as bars: Gizmo comes first.",
    "texte": "Par catégorie, dans le panneau « Résumer », puis en barres : Gizmo arrive en tête.",
-   "min": 7.0,
+   "min": 6.4,
    "image": "Résumer → Category, Visualisation → Barres, survol de Gizmo",
-   "t": 340.76,
+   "t": 327.22,
    "voix": 6.69,
-   "fin": 347.76
+   "fin": 333.91
   },
   {
    "id": "b1",
@@ -600,9 +600,9 @@
    "texte": "Pour finir, quelques bonnes pratiques.",
    "min": 0,
    "image": "diapo « Bonnes pratiques » : titre",
-   "t": 348.56,
+   "t": 334.71,
    "voix": 2.51,
-   "fin": 351.07
+   "fin": 337.22
   },
   {
    "id": "b2",
@@ -610,9 +610,9 @@
    "texte": "Les colonnes entre crochets, le texte entre guillemets.",
    "min": 0,
    "image": "puce 1",
-   "t": 351.42,
+   "t": 337.57,
    "voix": 3.47,
-   "fin": 354.89
+   "fin": 341.04
   },
   {
    "id": "b3",
@@ -620,9 +620,9 @@
    "texte": "Des parenthèses dès que vous mélangez ET et OU.",
    "min": 0,
    "image": "puce 2",
-   "t": 355.24,
+   "t": 341.39,
    "voix": 3.47,
-   "fin": 358.71
+   "fin": 344.86
   },
   {
    "id": "b4",
@@ -630,9 +630,9 @@
    "texte": "Pensez aux valeurs vides : coalesce les remplace.",
    "min": 0,
    "image": "puce 3",
-   "t": 359.06,
+   "t": 345.21,
    "voix": 3.55,
-   "fin": 362.61
+   "fin": 348.76
   },
   {
    "id": "b5",
@@ -640,9 +640,9 @@
    "texte": "Sum, Count et les autres agrégations vont dans « Résumer », pas dans une colonne.",
    "min": 0,
    "image": "puce 4",
-   "t": 362.96,
+   "t": 349.11,
    "voix": 5.49,
-   "fin": 368.45
+   "fin": 354.6
   },
   {
    "id": "b6",
@@ -650,9 +650,9 @@
    "texte": "Donnez des noms clairs, et pour réutiliser un calcul, enregistrez-le dans un modèle ou une métrique.",
    "min": 0,
    "image": "puce 5",
-   "t": 368.8,
+   "t": 354.95,
    "voix": 5.8,
-   "fin": 374.6
+   "fin": 360.75
   },
   {
    "id": "b7",
@@ -660,9 +660,9 @@
    "texte": "Et pour les dates, inutile d'écrire une formule : regroupez par mois ou par année, et utilisez les filtres relatifs.",
    "min": 0,
    "image": "puce 6",
-   "t": 374.95,
+   "t": 361.1,
    "voix": 7.0,
-   "fin": 381.95
+   "fin": 368.1
   },
   {
    "id": "r1",
@@ -670,9 +670,9 @@
    "texte": "En résumé : une colonne personnalisée calcule ligne par ligne, avec case ou coalesce par exemple.",
    "min": 0,
    "image": "diapo « À retenir » ligne 1",
-   "t": 382.55,
+   "t": 368.7,
    "voix": 7.31,
-   "fin": 389.86
+   "fin": 376.01
   },
   {
    "id": "r2",
@@ -680,9 +680,9 @@
    "texte": "Un filtre personnalisé répond par vrai ou faux, et permet le OU.",
    "min": 0,
    "image": "ligne 2",
-   "t": 390.21,
+   "t": 376.36,
    "voix": 4.83,
-   "fin": 395.04
+   "fin": 381.19
   },
   {
    "id": "r3",
@@ -690,9 +690,9 @@
    "texte": "Une agrégation personnalisée résume par groupe : CountIf, Distinct, Share, ou un ratio de deux sommes.",
    "min": 0,
    "image": "ligne 3",
-   "t": 395.39,
+   "t": 381.54,
    "voix": 7.97,
-   "fin": 403.36
+   "fin": 389.51
   },
   {
    "id": "r4",
@@ -700,9 +700,9 @@
    "texte": "À vous de jouer !",
    "min": 0,
    "image": "fin de la diapo",
-   "t": 403.71,
+   "t": 389.86,
    "voix": 1.15,
-   "fin": 404.86
+   "fin": 391.01
   }
  ]
 }

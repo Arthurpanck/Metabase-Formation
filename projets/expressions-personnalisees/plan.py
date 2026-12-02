@@ -97,8 +97,9 @@ ph('e9', "Order matters: the first true condition wins. That is why above 100 co
    "L'ordre compte : la première condition vraie l'emporte. C'est pourquoi « plus de 100 » vient en premier.", 0, "survol des deux conditions")
 ph('e10', "The Auto-format button lays the expression out on several lines, easier to read.",
    "Le bouton de mise en forme range l'expression sur plusieurs lignes, plus lisibles.", 0, "clic Auto-format")
-ph('e11', "And the f opens the Function browser, with a description of each function.",
-   "Et le « f » ouvre le navigateur de fonctions, avec la description de chacune.", 0, "Navigateur de fonctions ouvert puis refermé")
+ph('e11', "When in doubt, hover the f icon: it is the Function browser, which describes them all.",
+   "En cas de doute, survolez l'icône f : c'est le « Navigateur de fonctions », qui les décrit toutes.", 0,
+   "survol de l'icône f, infobulle « Navigateur de fonctions » (non ouvert : sa liste commence par les fonctions de date)")
 ph('e12', "We name the column Order size, then Done.",
    "Nommons la colonne « Taille de commande », puis « Terminé ».", 0, "nom, Terminé")
 
@@ -169,6 +170,11 @@ ph('r2', "A custom filter answers true or false, and allows an OR.",
 ph('r3', "A custom aggregation summarizes by group: CountIf, Distinct, Share, or a ratio of two sums.",
    "Une agrégation personnalisée résume par groupe : CountIf, Distinct, Share, ou un ratio de deux sommes.", 0, "ligne 3")
 ph('r4', "Your turn now!", "À vous de jouer !", 0, "fin de la diapo")
+
+# durées minimales resserrées après la QA de la 1re version (silences de 4-5 s en e6 et f3) : action la plus tardive + 0,3 s
+MIN = {'e5': 5.0, 'e6': 3.2, 'f2': 5.6, 'f3': 4.0, 'a3': 5.0, 'a4': 8.2, 'a6': 5.2, 'a8': 5.8, 'a11': 6.4}
+for p_ in P:
+    p_['min'] = MIN.get(p_['id'], p_['min'])
 
 PAUSE = 0.35
 APRES = {'i2': 0.6, 'i6': 0.6, 'i11': 0.5, 's1': 0.2, 's2': 0.2, 's3': 0.2, 's4': 0.2, 'c12': 0.6, 'e12': 0.6,
