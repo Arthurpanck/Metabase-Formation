@@ -18,19 +18,31 @@
  ],
  "evenement": {
   "titre": "Un événement",
-  "date": "1 janvier 2027",
+  "date": "1er janvier 2027",
   "nom": "Nouvelle grille tarifaire",
   "description": "Hausse des prix catalogue d'environ 45 %",
-  "etiquettes": {"date": "date", "nom": "nom", "description": "description", "icone": "icône"},
+  "etiquettes": {
+   "date": "date",
+   "nom": "nom",
+   "description": "description",
+   "icone": "icône"
+  },
   "graphique": "Affiché sur les graphiques temporels",
   "graphique_detail": "une icône sous l'axe, une ligne verticale au survol"
  },
  "chronologie": {
   "collection": "Collection « Ventes »",
-  "contenu_collection": ["Questions", "Tableaux de bord"],
+  "contenu_collection": [
+   "Questions",
+   "Tableaux de bord"
+  ],
   "titre": "Chronologie « Événements commerciaux »",
   "alias": "« timeline » dans l'interface",
-  "evenements": ["Lancement de la gamme Pro", "Nouvelle grille tarifaire", "Panne du site de paiement"],
+  "evenements": [
+   "Lancement de la gamme Pro",
+   "Nouvelle grille tarifaire",
+   "Panne du site de paiement"
+  ],
   "autre_collection": "Collection « Technique »",
   "autre": "Chronologie « Incidents »",
   "droits_titre": "Qui voit quoi ?",
@@ -39,10 +51,22 @@
  },
  "idees_titre": "Quels événements noter ?",
  "idees": [
-  ["Lancement de produit", "Nouvelle gamme, nouvelle fonctionnalité"],
-  ["Promotion", "Soldes, campagne, code promo"],
-  ["Incident", "Panne du site, rupture de stock"],
-  ["Changement de prix", "Nouvelle grille, hausse des frais de port"]
+  [
+   "Lancement de produit",
+   "Nouvelle gamme, nouvelle fonctionnalité"
+  ],
+  [
+   "Promotion",
+   "Soldes, campagne, code promo"
+  ],
+  [
+   "Incident",
+   "Panne du site, rupture de stock"
+  ],
+  [
+   "Changement de prix",
+   "Nouvelle grille, hausse des frais de port"
+  ]
  ],
  "conseils": "Une chronologie par sujet · dans la collection de l'équipe · des descriptions courtes",
  "recap_titre": "En résumé",

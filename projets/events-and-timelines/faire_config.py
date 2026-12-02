@@ -44,7 +44,7 @@ carte('chr_autre', T(8, 'exemple', -0.1), fin_chr, 0.3)
 carte('chr_droits', R[9]['t'] + 0.1, fin_chr, 0.3)
 # sections 2, 3, 4 (la fenêtre change d'écran dessous)
 carte('section_2', fin_chr, R[11]['t'] - 0.1, 0.3)
-carte('section_3', FIN(22) + 0.15, R[23]['t'] - 0.1, 0.3)
+carte('section_3', max(FIN(22) + 0.15, T(22, 'Remplacer', 2.3)), R[23]['t'] - 0.1, 0.3)   # après l'enregistrement (QA C9)
 carte('section_4', FIN(29) + 0.15, R[30]['t'] - 0.1, 0.3)
 # J : section 5 puis idées
 fin_idees = FIN(37) + 0.15
@@ -62,14 +62,18 @@ for k, (n, mot) in enumerate([(38, 'événement'), (38, 'chronologie'), (39, 'cr
 Z = []
 def zoom(a, b, x, y, f, d=0.45):
     Z.append([round(a, 2), round(a + d, 2), round(b, 2), round(b + d, 2), x, y, f])
-zoom(T(2, 'janvier', -0.2), T(2, 'panier', -1.2), 610, 300, 1.4)                 # bond de janvier
+zoom(T(2, 'janvier', -0.2), T(2, 'panier', -1.2), 400, 300, 1.4)                 # bond de janvier
+zoom(T(13, 'calendrier', -1.3), T(13, 'calendrier', 0.7), 1560, 870, 1.6)       # icône calendrier de la question (QA C3)
 zoom(T(15, 'Créer', 0.5), T(19, 'Créer', 0.7), 800, 450, 1.3)                    # fenêtre « Nouvel événement »
 zoom(T(21, 'survol', -0.6), FIN(21) - 0.1, 540, 704, 1.6)                        # marqueur de janvier
+zoom(R[21]['t'] + 0.1, T(22, 'garder', -0.2), 60, 80, 1.5)                    # titre « Somme de Total par… » : question modifiée (QA C8)
 zoom(T(22, 'Sauvegarder', 0.45), T(22, 'Remplacer', 1.8), 800, 450, 1.3)         # « Enregistrer la question »
-zoom(T(24, 'calendrier', 0.4), FIN(29) - 0.2, 800, 450, 1.3)                     # fenêtre de la chronologie
-zoom(T(31, 'janvier', -0.4), FIN(31) - 0.2, 840, 447, 1.4)                       # marqueurs du chiffre d'affaires
+zoom(T(24, 'calendrier', -1.4), T(24, 'calendrier', 0.3), 1400, 100, 1.6)      # icône calendrier de la collection (QA C4)
+zoom(T(24, 'calendrier', 0.9), FIN(29) - 0.2, 800, 450, 1.3)                     # fenêtre de la chronologie
+zoom(T(31, 'janvier', -0.4), FIN(31) - 0.2, 600, 447, 1.4)                       # marqueurs du chiffre d'affaires
+zoom(T(32, 'Menu', -1.0), T(32, 'Événements', 0.6), 1500, 150, 1.6)             # menu « … » du tableau de bord (QA C5)
 zoom(T(33, 'tiret', -0.5), T(33, 'coche', 0.8), 1400, 260, 1.3)                  # panneau des événements
-zoom(T(34, 'menu', -0.3), FIN(34) + 0.1, 1000, 500, 1.4)                         # menu d'une carte
+zoom(T(34, 'menu', -0.3), FIN(34) + 0.6, 1100, 450, 1.4)                         # menu d'une carte
 cp = os.path.join(HERE, 'config.json'); c = json.load(open(cp))
 c['montage'].update({"duree": DUREE, "cartes": C, "zooms": Z,
                      "_cartes": "faire_config.py (calques de cartes.py, textes cartes_fr.json) : chaque calque sur le mot qui le nomme (mots/NN.json)",

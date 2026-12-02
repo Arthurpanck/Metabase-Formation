@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 clips = sys.argv[1]
 PAUSE, PAUSE_SEGMENT = 0.45, 0.9
 # pause supplémentaire APRÈS la réplique n (1-based) : temps des gestes que la voix ne couvre pas
-PAUSE_APRES = {5: 1.0, 35: 1.0, 1: 0.3, 3: 0.4, 4: 0.4, 12: 1.2, 13: 0.3, 15: 0.4, 16: 0.8, 17: 0.6, 18: 1.6, 19: 1.2, 20: 0.4, 22: 1.2,
+PAUSE_APRES = {5: 0.6, 35: 0.6, 1: 0.3, 3: 0.4, 4: 0.4, 12: 1.2, 13: 0.3, 15: 0.4, 16: 0.8, 17: 0.6, 18: 1.6, 19: 1.2, 20: 0.4, 22: 0.6,
                24: 0.4, 25: 1.4, 26: 0.5, 27: 1.4, 28: 1.0, 29: 0.6, 31: 0.3, 32: 0.6, 33: 0.8, 34: 0.4}
 DEBUT = 0.4
 sp = os.path.join(HERE, 'script_fr.json')
@@ -38,7 +38,8 @@ for i, r in enumerate(R, 1):
                     'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse',
                     '-ar', '44100', '-ac', '1', dst], check=True)
     D.append(duree(dst))
-    if modele:
+    fm = os.path.join(HERE, 'mots', f'{i:02d}.json')
+    if modele and not (os.path.exists(fm) and os.path.getmtime(fm) > os.path.getmtime(src)):   # clip inchangé : mots déjà faits
         w16 = os.path.join(tempfile.mkdtemp(), 'a.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', dst, '-ac', '1', '-ar', '16000', w16], check=True)
         w = wave.open(w16); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768

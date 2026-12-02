@@ -114,8 +114,8 @@ module.exports = (M) => {
       const ca = await points(dashcard(0));
       const pm = await points(dashcard(1));
       // bond de janvier 2027 : décembre (5) -> janvier (6)
-      await survolPoint(T(1, 'janvier'), ca[5], 0.9);
-      await survolPoint(T(1, 'bondit'), ca[6], 0.6);
+      // directement sur janvier, abordé par le bas (QA B1 : l'infobulle de décembre restait et masquait janvier)
+      await survolPoint(T(1, 'janvier'), ca[6], 1.0);
       await shot('infobulle_janvier');
       await survolPoint(T(1, 'panier'), pm[6], 0.8);
       await shot('panier_janvier');
@@ -131,7 +131,7 @@ module.exports = (M) => {
       await p.getByRole('button', { name: 'calendar icon' }).waitFor({ timeout: 30000 });
       await points(p.locator('main').first());
       await nettoyer();
-      anchor(T(11, 'titre', 0.2) + 1.2);
+      anchor(T(11, 'titre', 0.2) + 0.3);   // chargement de la question réduit à 0,3 s (QA C2)
       await shot('question');
       await clickAt(T(12, 'calendrier'), p.getByRole('button', { name: 'calendar icon' }), { dur: 1.0 });
       const pan = p.getByRole('complementary').filter({ hasText: 'Événements entre' });
@@ -156,9 +156,9 @@ module.exports = (M) => {
       await taper(T(17, 'hausse', -0.2), 'Hausse des prix catalogue d’environ 45 %', 40);
       const icone = dlg.getByLabel('Icône');
       await clickAt(T(18, 'icône'), icone, { dur: 0.6, ox: 0.3 });
-      await clickAt(T(18, 'icône', 0.5), p.getByRole('option', { name: /Infos/ }), { dur: 0.4 });
+      await clickAt(T(18, 'icône', 0.35), p.getByRole('option', { name: /Infos/ }), { dur: 0.35 });
       await shot('formulaire_rempli');
-      await clickAt(T(18, 'Créer', 0.4), dlg.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.6 });
+      await clickAt(T(18, 'Créer', -0.1), dlg.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.5 });
       const marq = p.getByRole('button', { name: 'Nouvelle grille tarifaire' });
       await marq.waitFor({ timeout: 15000 });
       await shot('cree');
@@ -217,12 +217,12 @@ module.exports = (M) => {
       const m = p.getByRole('dialog').filter({ hasText: 'Modifier l’événement' });
       await m.getByLabel('Description').waitFor();
       await shot('modifier');
-      await clickAt(T(26, 'description'), m.getByLabel('Description'), { dur: 0.6, ox: 0.3, oy: 0.3 });
-      await taper(T(26, 'description', 0.2), 'Paiements impossibles pendant 36 heures.', 22);
-      await clickAt(T(26, 'Avertissement', 0.2), m.getByLabel('Icône'), { dur: 0.4, ox: 0.3 });
-      await clickAt(T(26, 'Avertissement', 0.9), p.getByRole('option', { name: /Avertissement/ }), { dur: 0.4 });
+      await clickAt(T(26, 'ajoute', -0.1), m.getByLabel('Description'), { dur: 0.6, ox: 0.3, oy: 0.3 });
+      await taper(T(26, 'description', -0.1), 'Paiements impossibles pendant 36 heures.', 15);
+      await clickAt(T(26, 'Avertissement', -0.3), m.getByLabel('Icône'), { dur: 0.4, ox: 0.3 });
+      await clickAt(T(26, 'Avertissement', 0.35), p.getByRole('option', { name: /Avertissement/ }), { dur: 0.35 });
       await shot('modifier_rempli');
-      await clickAt(T(26, 'Mettre', 0.7), m.getByRole('button', { name: 'Mettre à jour' }), { dur: 0.6 });
+      await clickAt(T(26, 'Mettre', 0.1), m.getByRole('button', { name: 'Mettre à jour' }), { dur: 0.5 });
       await m.waitFor({ state: 'hidden' });
       await liste.getByRole('link', { name: 'Panne du site de paiement' }).waitFor();
       await shot('modifie');
@@ -264,11 +264,12 @@ module.exports = (M) => {
       await shot('tout_coche');
       await hoverAt(T(32, 'panier'), dashcard(1).getByRole('button', { name: 'Nouvelle grille tarifaire' }), { dur: 0.9 });
       // menu d'une carte
-      await hoverAt(T(33, 'seul', -0.3), dashcard(2), { dur: 0.8, ox: 0.5, oy: 0.4 });
+      await hoverAt(T(33, 'seul', -0.3), dashcard(2), { dur: 0.8, ox: 0.5, oy: 0.04 });   // titre de la carte : pas d'infobulle de barre (QA C10)
       await clickAt(T(33, 'menu'), dashcard(2).getByRole('button', { name: 'Plus d’options' }), { dur: 0.7 });
       await hoverAt(T(33, 'carte'), p.getByRole('menuitem', { name: 'Événements' }), { dur: 0.5 });
       await shot('menu_carte');
-      await p.keyboard.press('Escape');
+      await clickAt(T(33, 'carte', 0.8), p.getByRole('menuitem', { name: 'Événements' }), { dur: 0.15 });   // QA C11
+      await shot('panneau_carte');
       await repos(T(34, 'enregistrez'), 1200, 120);
       await at(FIN(34)); anchor(FIN(34));
     },
