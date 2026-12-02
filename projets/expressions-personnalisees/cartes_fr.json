@@ -1,0 +1,96 @@
+{
+ "_doc": "Textes des diapositives (rédacteur voyant), mêmes clés et structures que TX de cartes.py. Modifiés par rapport aux valeurs par défaut : lieux_suite (aligné sur la réplique i11 « Et aussi : … les erreurs fréquentes, et un récapitulatif ») et pratiques[5] (aligné sur b7 : pas de formule pour les dates, regroupement par période et filtres de dates relatives). Le reste relu : cohérent avec la voix, typographie française (espace avant : et ?, guillemets « »). Les expressions restent en syntaxe Metabase (noms de colonnes en anglais, OR, guillemets droits).",
+ "formule_titre": "Une formule, comme dans un tableur",
+ "formule_expr": "[Discount] / [Subtotal]",
+ "formule_col": "Taux de remise",
+ "formule_note": "Recalculée à chaque exécution : la base de données n'est pas modifiée.",
+ "usages_titre": "Que faire avec les expressions ?",
+ "usages": [
+  "Calculer : un ratio, un pourcentage, un montant",
+  "Classer avec une logique si-alors",
+  "Travailler le texte : assembler, nettoyer, chercher",
+  "Filtrer et résumer sur mesure"
+ ],
+ "lieux_titre": "Trois endroits pour écrire une expression",
+ "lieux": [
+  {
+   "nom": "Colonne personnalisée",
+   "role": "une valeur par ligne",
+   "expr": "[Discount] / [Subtotal]"
+  },
+  {
+   "nom": "Filtre personnalisé",
+   "role": "vrai ou faux",
+   "expr": "[Total] > 100 OR [Quantity] > 4"
+  },
+  {
+   "nom": "Agrégation personnalisée",
+   "role": "un résultat par groupe",
+   "expr": "CountIf([Discount] > 0)"
+  }
+ ],
+ "lieux_suite": "Et aussi : bien écrire une expression, erreurs fréquentes, récapitulatif",
+ "sections": [
+  {
+   "titre": "La colonne personnalisée",
+   "sous_titre": "une valeur pour chaque ligne"
+  },
+  {
+   "titre": "Bien écrire une expression",
+   "sous_titre": "crochets, guillemets, aide et erreurs"
+  },
+  {
+   "titre": "Le filtre personnalisé",
+   "sous_titre": "vrai ou faux, ET ou OU"
+  },
+  {
+   "titre": "L'agrégation personnalisée",
+   "sous_titre": "un résultat par groupe"
+  }
+ ],
+ "pratiques_titre": "Bonnes pratiques et erreurs fréquentes",
+ "pratiques": [
+  [
+   "Colonnes entre crochets, texte entre guillemets",
+   "[Subtotal] > 50, \"Moyenne\""
+  ],
+  [
+   "Des parenthèses dès que ET et OU se mélangent",
+   "([Total] > 100) OR ([Quantity] > 4)"
+  ],
+  [
+   "Valeurs vides : les remplacer",
+   "coalesce([Discount], 0)"
+  ],
+  [
+   "Sum, Count… : dans « Résumer », pas dans une colonne",
+   ""
+  ],
+  [
+   "Des noms clairs ; un calcul à réutiliser : modèle ou métrique",
+   ""
+  ],
+  [
+   "Les dates : sans formule, par période et filtres de dates relatives",
+   ""
+  ]
+ ],
+ "retenir_titre": "À retenir",
+ "retenir": [
+  {
+   "nom": "Colonne personnalisée",
+   "role": "ligne par ligne",
+   "expr": "case(…)  coalesce(…)  [A] / [B]"
+  },
+  {
+   "nom": "Filtre personnalisé",
+   "role": "vrai ou faux, permet le OU",
+   "expr": "(…) OR (…)"
+  },
+  {
+   "nom": "Agrégation personnalisée",
+   "role": "un résultat par groupe",
+   "expr": "CountIf  Distinct  Share  Sum(…) / Sum(…)"
+  }
+ ]
+}

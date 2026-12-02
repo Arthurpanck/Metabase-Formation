@@ -1,0 +1,44 @@
+{
+ "titre": "Expressions personnalisées Metabase : colonnes, filtres, agrégations",
+ "titre_miniature": "Expressions\npersonnalisées",
+ "playlist": "Intermédiaire",
+ "rang_propose": 1,
+ "justification_rang": "Remplace les n° 02 (Expressions personnalisées) et 03 (Colonnes personnalisées) ; l'actuel n° 01 (De Power BI à Metabase) part dans Avancé (REFONTE §2), donc la vidéo ouvre la playlist Intermédiaire : c'est la base des vidéos suivantes (éditeur d'expressions, fonction if, réutiliser ses agrégations, jointure sur expression, modèles et métriques).",
+ "description": "Les expressions personnalisées de Metabase, ce sont des formules, comme dans un tableur : on les écrit à trois endroits de l'éditeur graphique, pour calculer, filtrer et résumer sans SQL.\n\nDans cette vidéo :\n• Colonne personnalisée : un taux de remise par commande, les valeurs vides remplacées avec coalesce, l'affichage en pourcentage\n• Bien écrire une expression : crochets, guillemets, autocomplétion, aide des fonctions, message d'erreur, mise en forme, navigateur de fonctions\n• Classer les commandes en petites, moyennes et grandes avec case\n• Filtre personnalisé : deux filtres font un ET, une expression permet le OU\n• Agrégation personnalisée : CountIf, Distinct et le ratio de deux sommes par taille de commande\n• Share : la part des produits bien notés, par catégorie, en barres\n• Bonnes pratiques, erreurs fréquentes et récapitulatif\n\nÀ voir avant : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 06) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 07)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions\nListe des fonctions : https://www.metabase.com/docs/latest/questions/query-builder/expressions-list\n\n#Metabase #AnalyseDeDonnées #Formules",
+ "hashtags": [
+  "#Metabase",
+  "#AnalyseDeDonnées",
+  "#Formules"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions-list",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/case",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/coalesce",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/countif",
+  "https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/questions/custom-expressions"
+ ],
+ "prerequis": [
+  "Filtrer des données dans Metabase : texte, nombres, dates, booléens",
+  "Résumer des données dans Metabase : nombre, somme, cumul, par date"
+ ],
+ "duree_s": 391.17,
+ "version_metabase": "v0.65.8",
+ "remplace": [
+  "2-intermediaire/02 - Expressions personnalisées Metabase - calculer, filtrer en OU, résumer.mp4",
+  "2-intermediaire/03 - Colonnes personnalisées Metabase - texte, dates, calculs, conditions.mp4"
+ ],
+ "pro_enterprise": false,
+ "slug": "expressions-personnalisees",
+ "projet": "projets/expressions-personnalisees/",
+ "ecarts_connus": [
+  "Noms de tables et de colonnes de la base d'exemple en anglais (Orders, Discount, Subtotal, Quantity…), comme dans toute la série.",
+  "Défauts de la traduction française de Metabase 0.65.8 filmés tels quels : titre automatique « métriques 3 par Taille de commande », apostrophes doublées dans l'aide de case (« s''évaluer », « d''autre »), « Affichage des 2 000 lignes premiers », dates du tableau au format « février 11, 2028, 9:40 PM ».",
+  "Le navigateur de fonctions est seulement survolé (infobulle) : ouvert, sa liste commence par les fonctions de conversion de dates, que l'utilisateur ne veut pas voir.",
+  "La liste d'autocomplétion de « ca » montre aussi les colonnes « Created At » (noms de colonnes, aucune fonction de date).",
+  "Zooms ×1,7 sur l'éditeur d'expressions : la fenêtre est bloquée au bord gauche, l'éditeur occupe la gauche de l'image (entièrement lisible).",
+  "La bulle d'aide de case descend sous le bas de la page : l'exemple de l'aide n'est visible qu'en partie.",
+  "Sous-titres prêts (projets/expressions-personnalisees/sous_titres_fr.json), non incrustés."
+ ],
+ "duree": "6:31"
+}
