@@ -1,0 +1,186 @@
+{
+ "entree": "videos_fr_entreprise/2-intermediaire/14 - Mettre en valeur une seule barre dans un graphique Metabase.mp4",
+ "sortie": "travail/a4/14/v1_lent.mp4",
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ },
+ "trajets": [
+  {
+   "t0": 28.75,
+   "t1": 29.35,
+   "duree": 1.43,
+   "a": [
+    385,
+    803
+   ],
+   "b": [
+    1553,
+    111
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 38.784,
+   "t1": 39.083,
+   "duree": 1.04,
+   "a": [
+    301,
+    258
+   ],
+   "b": [
+    1127,
+    683
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 41.584,
+   "t1": 42.25,
+   "duree": 0.9,
+   "a": [
+    1034,
+    458
+   ],
+   "b": [
+    389,
+    871
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 91.35,
+   "t1": 92.15,
+   "duree": 1.08,
+   "a": [
+    962,
+    990
+   ],
+   "b": [
+    1469,
+    171
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 114.083,
+   "t1": 114.217,
+   "duree": 1.18,
+   "a": [
+    360,
+    975
+   ],
+   "b": [
+    1443,
+    949
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 131.517,
+   "t1": 131.617,
+   "duree": 0.8,
+   "a": [
+    529,
+    994
+   ],
+   "b": [
+    1059,
+    974
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 132.35,
+   "t1": 132.717,
+   "duree": 0.99,
+   "a": [
+    1219,
+    994
+   ],
+   "b": [
+    375,
+    774
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 31.77,
+   "fin": 32.23,
+   "facteur": 3.0
+  },
+  {
+   "debut": 32.77,
+   "fin": 33.33,
+   "facteur": 1.31
+  },
+  {
+   "debut": 36.87,
+   "fin": 37.13,
+   "facteur": 1.35
+  },
+  {
+   "debut": 49.67,
+   "fin": 50.03,
+   "facteur": 1.67
+  },
+  {
+   "debut": 94.47,
+   "fin": 94.93,
+   "facteur": 2.13
+  },
+  {
+   "debut": 115.67,
+   "fin": 116.23,
+   "facteur": 1.45
+  },
+  {
+   "debut": 135.67,
+   "fin": 136.33,
+   "facteur": 1.37
+  },
+  {
+   "debut": 163.67,
+   "fin": 164.03,
+   "facteur": 1.67
+  },
+  {
+   "debut": 190.57,
+   "fin": 190.83,
+   "facteur": 2.31
+  },
+  {
+   "debut": 194.27,
+   "fin": 194.73,
+   "facteur": 1.3
+  },
+  {
+   "debut": 195.87,
+   "fin": 196.33,
+   "facteur": 1.3
+  }
+ ],
+ "gels": [
+  {
+   "t": 32.23,
+   "duree": 0.2
+  },
+  {
+   "t": 116.23,
+   "duree": 0.2
+  },
+  {
+   "t": 192.43,
+   "duree": 0.2
+  }
+ ]
+}
