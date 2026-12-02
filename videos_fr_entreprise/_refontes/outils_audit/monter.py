@@ -16,7 +16,10 @@ Opérations (instants = vidéo d'ENTRÉE, en secondes) :
                faux logo à points remplacé par le vrai (logo_points.py) ; alpha = opacité du logo (interpolée).
   "intervalles": [[a, b]]  coupes image + son (comme retoucher.py), appliquées EN DERNIER sur la sortie (instants sortie)
 Usage : monter.py spec.json [--essai]
-Copie de maj_debutant/audit-a/monter.py (audit A2) : seule différence, options swscale exactes (SWS) au décodage et à l'encodage.
+Copie de maj_debutant/audit-a/monter.py (audit A2), avec trois corrections : options swscale exactes (SWS) au décodage et
+à l'encodage ; silence inséré = durée exacte ajoutée par chaque ralenti (images comptées bornes comprises : l'original
+décalait le son d'une image par ralenti) ; gel posé sur la dernière image d'un ralenti appliqué à l'image (il était ignoré
+à l'image mais gardé au son).
 """
 import json, os, subprocess, sys, bisect
 import numpy as np, cv2
@@ -180,9 +183,10 @@ def main():
 
     ops = []   # (t_entree_video, type, dict)
     for g in spec.get('gels', []):
-        ops.append(('gel', g['t'], g['t'], g['duree'], g))
+        ops.append(('gel', g['t'], g['t'], int(round(g['duree'] * FPS)) / FPS, g))
     for r in spec.get('ralentis', []):
-        ops.append(('ralenti', r['debut'], r['fin'], (r['fin'] - r['debut']) * (r['facteur'] - 1), r))
+        nb = int(round(r['fin'] * FPS)) - int(round(r['debut'] * FPS)) + 1   # images du ralenti (bornes comprises)
+        ops.append(('ralenti', r['debut'], r['fin'], (int(round(nb * r['facteur'])) - nb) / FPS, r))   # durée ajoutée exacte (A2)
     ops.sort(key=lambda o: o[1])
     # instants d'insertion du silence dans le son
     ins_audio = []
@@ -259,6 +263,9 @@ def main():
                 for j, im in enumerate(imgs):
                     enc.stdin.write(corriger_logo(im, t).tobytes()); emis += 1
                 rapport.append((r[2][1], len(tampon), len(imgs), [(d[1], d[2], round(d[0], 2)) for d in det]))
+                if n in gels:   # gel posé sur la dernière image d'un ralenti (A2 : il était ignoré à l'image)
+                    for _ in range(int(round(gels[n][3] * FPS))):
+                        enc.stdin.write(corriger_logo(imgs[-1], t).tobytes()); emis += 1
                 tampon = None
             n += 1; continue
         f = corriger_logo(f, t)
