@@ -272,8 +272,13 @@ def analyser(video, avec_whisper=True):
     v = v.reshape(-1, 54, 96).astype(float)
     tv = t0 + np.arange(len(v)) / 10
     diff = np.r_[0, np.abs(np.diff(v, axis=0)).mean((1, 2))]
-    dfin = np.abs(v - v[-1]).mean((1, 2))
-    derniere = v[-1]
+    # une vidéo qui finit par un fondu au noir : la référence est la dernière image non noire (souvent la carte de fin)
+    k = len(v) - 1
+    while k > 0 and (v[k].mean() < 15 or v[k].mean() < v[k - 1].mean() - 3):     # noir, ou image qui s'assombrit
+        k -= 1
+    derniere = v[k]
+    dfin = np.abs(v - derniere).mean((1, 2))
+    dfin[k + 1:] = 0
     # dernière image : carte / écran vide / noir ? (peu de détails) ou contenu ?
     detail = np.abs(np.diff(derniere, axis=0)).mean() + np.abs(np.diff(derniere, axis=1)).mean()
     # début de la fin d'origine : dernier instant où l'image est loin de la dernière image, puis on remonte le fondu
