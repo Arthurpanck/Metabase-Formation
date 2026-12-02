@@ -22,8 +22,10 @@ V1 = os.path.join(W, 'actuel.mp4')            # copie de videos_fr_entreprise/3-
 V2 = os.path.join(W, 'refonte.mp4')           # nouvelle partie rendue (composer.py, avec voix_refonte.wav)
 SR, FPS, SPF = 48000, 30, 1600
 PAUSE = 0.5          # silence laissé entre deux répliques
+ACCEL_DES = 1.2      # au-delà, un tracé du schéma sans voix est accéléré (×2 au plus)
 CIBLE_LUFS = -16.3   # niveau des répliques de la vidéo de départ (mesuré sur la voix)
-SEUIL_FIXE = 0.12    # écart moyen (niveaux de gris, image 160×90) en dessous duquel deux images sont « identiques »
+SEUIL_FIXE = 1.0     # deux images sont « identiques » si AUCUN bloc 10×10 de l'image 320×180 (gris) ne change de plus d'un niveau
+                     # en moyenne : un écart global masquait un texte en cours d'écriture ou un point lumineux qui se déplace
 
 
 def sh(*a, **k): return subprocess.run(a, check=True, capture_output=True, **k)
@@ -70,19 +72,19 @@ def voix():
 
 
 def petites(f):
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=160:90,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=320:180,format=gray', '-f', 'rawvideo', '-'], stdout=subprocess.PIPE)
     b = p.stdout.read(); p.wait()
-    return np.frombuffer(b, np.uint8).reshape(-1, 90, 160).astype(np.int16)
+    return np.frombuffer(b, np.uint8).reshape(-1, 180, 320)
 
 
 def final():
     S = json.load(open(os.path.join(H, 'script_refonte.json')))['repliques']
     rem = [r for r in S if 'remplace' in r]
     im = petites(V1); N = len(im)
-    diff = lambda i, j: float(np.abs(im[i] - im[j]).mean())
+    diff = lambda i, j: float(np.abs(im[i].astype(np.int16) - im[j]).reshape(18, 10, 32, 10).mean((1, 3)).max())
     d = np.array([0] + [diff(k - 1, k) for k in range(1, N)])
     # coupe vers le schéma après le passage Metabase des modèles : 1re image très différente après 381,5 s
-    COUPE = next(k for k in range(int(381.5 * FPS), N) if d[k] > 40)
+    COUPE = next(k for k in range(int(381.5 * FPS), N) if d[k] > 60 and float(np.abs(im[k].astype(np.int16) - im[k - 1]).mean()) > 40)
     a1 = lire_audio(V1)
     # 1. voix : anciennes répliques effacées, nouvelles posées (instants de la vidéo de départ)
     poses = []
@@ -99,7 +101,7 @@ def final():
     for t, c, _ in poses: parle[int(t * FPS):int((t + len(c) / SR) * FPS) + 1] = True
     parle[COUPE:] = True
     # 3. blancs : retirer des images fixes, au milieu des plus longues séries, jusqu'à PAUSE s de silence
-    garde = np.ones(N, bool); coupes = []
+    garde = np.ones(N, bool); coupes = []; accel = []
     k = 0
     while k < COUPE:
         if parle[k]: k += 1; continue
@@ -123,10 +125,19 @@ def final():
             nb = min(trop, b - a - 2)
             if nb <= 0: continue
             c0 = a + (b - a - nb) // 2; c1 = c0 + nb   # retire [c0, c1)
-            while nb > 0 and diff(c0 - 1, c1) > 2 * SEUIL_FIXE: nb -= 1; c1 -= 1   # contrôle du raccord
+            while nb > 0 and diff(c0 - 1, c1) > 1.5 * SEUIL_FIXE: nb -= 1; c1 -= 1   # contrôle du raccord
             if nb <= 0: continue
             garde[c0:c1] = False; trop -= nb
             coupes.append([round(c0 / FPS, 3), round(c1 / FPS, 3)])
+        # tracé du schéma (fond sombre) encore trop long sans voix : accéléré jusqu'à ×2 (une image sur deux), jamais dans
+        # Metabase (geste du curseur gardé à son tempo)
+        reste = [i for i in range(lo, hi) if garde[i]]
+        K = int(garde[g0:g1].sum())
+        if K > ACCEL_DES * FPS and reste and np.mean([im[i].mean() for i in reste[::5]]) < 90:
+            trop2 = K - max(int(ACCEL_DES * FPS), K // 2)
+            for i in reste[1::2][:trop2]:
+                garde[i] = False
+            accel.append([round(g0 / FPS, 3), round(g1 / FPS, 3), min(trop2, len(reste[1::2]))])
     garde[COUPE:] = False
     idx = np.where(garde)[0]
     pos = np.cumsum(garde) - 1                    # image source -> image de sortie
@@ -160,10 +171,11 @@ def final():
         dec.wait()
     enc.stdin.close(); enc.wait()
     plan = {'coupe_vers_nouvelle_partie': round(COUPE / FPS, 3), 'debut_nouvelle_partie': round(len(idx) / FPS, 3),
-            'coupes': coupes, 'retire_s': round((COUPE - len(idx)) / FPS, 2),
+            'coupes': coupes, 'acceleres': accel, 'retire_s': round((COUPE - len(idx)) / FPS, 2),
             'repliques': {cid: round((pos[int(t * FPS)] + (t * FPS - int(t * FPS))) / FPS, 2) for t, c, cid in poses},
             'duree': round(len(idx) / FPS + n2 / FPS, 2)}
     json.dump(plan, open(os.path.join(W, 'coupes.json'), 'w'), indent=1)
+    print(f"{len(accel)} tracés accélérés ;", end=' ')
     print(f"{len(coupes)} coupes, {plan['retire_s']} s retirées avant {COUPE / FPS:.2f} s ; nouvelle partie à {plan['debut_nouvelle_partie']} s ; durée {plan['duree']} s")
 
 

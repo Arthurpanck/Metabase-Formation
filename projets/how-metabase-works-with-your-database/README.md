@@ -38,3 +38,20 @@ python3 -c "print(float(open('travail/<slug>/raw.mkv.t0').read()) + 0.27)" > tra
 python3 outils/montage/rendu_parallele.py --projet projets/how-metabase-works-with-your-database --raw travail/<slug>/raw.mkv \
   --t0 travail/<slug>/raw.t0corr --audio travail/<slug>/voix_fr.wav --sortie videos_fr/….mp4
 ```
+
+## Refonte de décembre 2026 (version « formation en entreprise », Avancé 01)
+Livrée : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:26). Blancs resserrés, 7 répliques
+régénérées, fin « persistance des modèles » remplacée par une partie **modèles vs transformations** (schéma + Studio de
+données filmé), fin commune. Tout est dans `refonte/` ; méthode et pièges : `RETEX_session.md`.
+```bash
+python3 projets/how-metabase-works-with-your-database/preparer_donnees.py --entrepot --reset
+(cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/how-metabase-works-with-your-database/refonte)
+python3 projets/how-metabase-works-with-your-database/refonte/minuter.py travail/avance01/clips      # après la voix
+python3 projets/how-metabase-works-with-your-database/refonte/construire_montage.py
+DISPLAY=:99 node outils/enregistrement/moteur.js projets/how-metabase-works-with-your-database/refonte --record travail/avance01/raw_refonte.mkv
+python3 projets/how-metabase-works-with-your-database/refonte/monter.py voix
+python3 outils/montage/rendu_parallele.py --projet projets/how-metabase-works-with-your-database/refonte --raw travail/avance01/raw_refonte.mkv \
+  --t0 <t0 + 0,27> --audio travail/avance01/voix_refonte.wav --sortie travail/avance01/refonte.mp4
+python3 projets/how-metabase-works-with-your-database/refonte/monter.py final   # vidéo de départ = travail/avance01/actuel.mp4
+python3 outils/montage/ajouter_fin.py travail/avance01/monte.mp4 travail/avance01/final.mp4
+```

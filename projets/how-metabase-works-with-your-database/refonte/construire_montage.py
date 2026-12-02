@@ -22,6 +22,7 @@ on = mot('N8b', 'on')
 q = mot('N8c', 'question')
 sa = mot('N8c', 'sa')
 cfg['montage']['duree'] = duree
+cfg['montage']['fondu_fin'] = [duree + 5, duree + 6]   # pas de fondu de fin ici : la fin commune vient d'ajouter_fin.py
 cfg['montage']['zooms'] = [
     [-0.02, -0.02, c1, c1, 759, 422, f],                                        # schéma plein cadre
     # Studio : un seul zoom ×1,7 qui glisse de la requête SQL à l'exécution, à la cible, puis à la table lue par une question

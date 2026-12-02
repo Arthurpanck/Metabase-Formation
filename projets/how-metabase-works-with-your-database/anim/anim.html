@@ -295,15 +295,16 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
     }
   }
   /** fondu de sortie / d'entrée d'éléments déjà dessinés (classe cache ou estompe) */
+  const MASQUES = new Set();   // masqués à la demande : un changement de page ne les réaffiche pas
   function visibilite(ids, classe, on) {
-    for (const id of ids) { const e = E[id]; e.el.style.transition = 'opacity .7s ease, filter .35s ease, transform .35s ease';
+    for (const id of ids) { const e = E[id]; if (classe === 'cache') { if (on) MASQUES.add(id); else MASQUES.delete(id); } e.el.style.transition = 'opacity .7s ease, filter .35s ease, transform .35s ease';
       e.el.classList.remove('cache', 'estompe'); if (on) e.el.classList.add(classe); }
   }
   /** page 2 (tableau comparatif) ou retour à la page 1 (schéma) : fondu croisé */
   function page(n) {
     for (const [id, e] of Object.entries(E)) {
       const p = e.page || 1; e.el.style.transition = 'opacity .7s ease, filter .35s ease, transform .35s ease';
-      if (p === n) e.el.classList.remove('cache'); else e.el.classList.add('cache');
+      if (p === n && !MASQUES.has(id)) e.el.classList.remove('cache'); else e.el.classList.add('cache');
     }
   }
   window.etape = (id, dur) => {
