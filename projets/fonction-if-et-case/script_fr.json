@@ -1,0 +1,81 @@
+{
+ "_doc": "Refonte L2 « Fonction if et case » (création à partir de la vidéo 05 Intermédiaire), Metabase 0.65.8 fr. t = instant dans la vidéo FR. Les « » marquent des libellés visibles à l'écran (captures travail/l2/if/ecran). if et case restent en anglais (noms de fonctions) ; texte_oral « kéïce » pour que la synthèse dise case à l'anglaise (test sur 3 graphies : seule « kéïce » est transcrite « case » par Whisper small et medium). Aucune mention de version. SI = fonction SI d'Excel. Régénérées une fois (texte changé, QA d'écoute par Whisper medium) : 03 (« if » final avalé, entendu « F »), 10 (« kéïce » entendu « caisse »), 17 (« ou kéïce » entendu « KC »). Réplique 02 régénérée une fois sans « case » (QA : entendu « cases », deux syllabes).",
+ "repliques": [
+  {
+   "t": 0.3,
+   "texte": "Dans Metabase, la fonction if remplit une colonne selon une condition, comme la fonction SI d'Excel."
+  },
+  {
+   "t": 7.2,
+   "texte": "Au programme : une première condition, puis la fonction équivalente à if, et enfin plusieurs conditions à la suite."
+  },
+  {
+   "t": 15.4,
+   "texte": "Un : if, avec une condition."
+  },
+  {
+   "t": 18.6,
+   "texte": "Sur la table « Orders », quelles commandes ont une remise ? Ouvrons la colonne personnalisée."
+  },
+  {
+   "t": 23.9,
+   "texte": "La formule commence par if, puis la condition : remise supérieure à zéro."
+  },
+  {
+   "t": 30.0,
+   "texte": "Ensuite, la valeur si c'est vrai : « Remise disponible ». Et sinon : « Aucune remise »."
+  },
+  {
+   "t": 37.6,
+   "texte": "Dans l'aperçu, chaque commande reçoit son statut."
+  },
+  {
+   "t": 41.4,
+   "texte": "Deux : if ou case ?",
+   "texte_oral": "Deux : if ou kéïce ?"
+  },
+  {
+   "t": 44.4,
+   "texte": "Vous croiserez aussi la fonction case. Écrivons exactement la même formule, avec case.",
+   "texte_oral": "Vous croiserez aussi la fonction kéïce. Écrivons exactement la même formule, avec kéïce."
+  },
+  {
+   "t": 52.6,
+   "texte": "Même condition, mêmes valeurs. Je la nomme « Statut avec case », puis « Terminé ».",
+   "texte_oral": "Même condition, mêmes valeurs. Je la nomme : Statut avec kéïce, puis Terminé."
+  },
+  {
+   "t": 59.6,
+   "texte": "Résultat : deux colonnes identiques, ligne par ligne."
+  },
+  {
+   "t": 63.8,
+   "texte": "if est simplement un autre nom de case : même syntaxe, même résultat. Il est seulement plus court à écrire.",
+   "texte_oral": "if est simplement un autre nom de kéïce : même syntaxe, même résultat. Il est seulement plus court à écrire.",
+   "_clip": "clip d'origine coupé après « écrire » (QA : la fin « c'est le mot que vous connaissez déjà dans Excel » était inexacte, Excel dit SI)"
+  },
+  {
+   "t": 74.0,
+   "texte": "Trois : plusieurs conditions."
+  },
+  {
+   "t": 76.7,
+   "texte": "Deuxième exemple : classer les commandes selon leur total."
+  },
+  {
+   "t": 84.6,
+   "texte": "Si le total atteint 100 : « Grande ». Sinon, s'il atteint 50 : « Moyenne ». Sinon : « Petite ».",
+   "texte_oral": "Si le total atteint cent : Grande. Sinon, s'il atteint cinquante : Moyenne. Sinon : Petite."
+  },
+  {
+   "t": 95.6,
+   "texte": "Metabase lit les conditions dans l'ordre, et garde la première qui est vraie. Pas besoin d'imbriquer plusieurs SI.",
+   "_clip": "clip d'origine coupé après « SI » (QA : « comme dans Excel » ambigu)"
+  },
+  {
+   "t": 103.6,
+   "texte": "En résumé : avec if, une condition, sa valeur, d'autres conditions si besoin, et une valeur par défaut à la fin.",
+   "_clip": "2e génération coupée après « fin » (la phrase « Avec case, c'est exactement pareil » était entendue « Avec KSA ») : aucune 3e génération"
+  }
+ ]
+}
