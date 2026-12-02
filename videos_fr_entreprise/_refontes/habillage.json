@@ -35,5 +35,59 @@
   "controle_apres": "Metabase a bien plus à offrir. Explorez -nous, donnez d 'exemples. Bon tableau de bord!",
   "fin_mesuree_whisper": 2.08,
   "fichier": "1-debutant/01 - Metabase en 2 minutes - la visite express de l'outil.mp4"
+ },
+ "1-debutant/02 - Démo Metabase en 5 minutes - des données au tableau de bord partagé.mp4": {
+  "duree": 281.0,
+  "parole": 279.94,
+  "fin_origine": 258.4,
+  "fin_fixe": 258.8,
+  "derniere_action": 258.8,
+  "detail_derniere_image": 5.82,
+  "silences": [
+   [
+    256.26,
+    260.22
+   ],
+   [
+    265.58,
+    268.16
+   ],
+   [
+    275.42,
+    278.16
+   ]
+  ],
+  "derniers_mots": "et les premières découvertes arrivent très vite. Merci de votre attention, à bientôt !",
+  "mode": "contenu",
+  "coupe_origine": 280.433,
+  "image_fixe": 259.0,
+  "retraits": [
+   [
+    266.087,
+    267.653
+   ],
+   [
+    275.923,
+    277.657
+   ]
+  ],
+  "silence_retire": 3.3,
+  "coupe": 277.133,
+  "fin": 278.333,
+  "fin_apres_parole": 1.69,
+  "retire": 0.57,
+  "vignette": 196.7,
+  "titre_miniature": "Démo Metabase en 5 minutes",
+  "playlist_miniature": "Débutant",
+  "effacer": null,
+  "duree_avant": 281.0,
+  "duree_apres": 280.833,
+  "lufs_avant": -16.3,
+  "lufs_apres": -16.3,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "base de données, explorez vos données et les premières découvertes arrivent très vite. Merci de votre attention, à bientôt !",
+  "controle_apres": "de vous lancer. Connectez votre base de données, explorez vos données et les premières découvertes arrivent très vite. Merci de votre attention, à bientôt !",
+  "fin_mesuree_whisper": 1.49,
+  "fichier": "1-debutant/02 - Démo Metabase en 5 minutes - des données au tableau de bord partagé.mp4"
  }
 }
