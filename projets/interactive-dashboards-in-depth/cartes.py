@@ -95,13 +95,14 @@ def ajuste(d, txt, nom, taille, lmax, mini=24):
 
 
 def logo(d, cx, cy, pas=26, r=9, plein=BLEU, pale=PALE):
-    motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+    # vrai logo Metabase (x = plein, o = pâle), sans damier (audit A1 : l'ancien motif inventé était faux)
+    motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
     x0, y0 = cx - 2 * pas, cy - 2.5 * pas
     for i, l in enumerate(motif):
         for j, ch in enumerate(l):
             if ch != '.':
                 x, y = x0 + j * pas, y0 + i * pas
-                pl = ch == 'x' or (ch == 'o' and (i + j) % 2 == 0)
+                pl = ch == 'x'
                 d.ellipse((x - r, y - r, x + r, y + r), fill=plein if pl else pale)
 
 
