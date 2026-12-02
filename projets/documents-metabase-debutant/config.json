@@ -1,0 +1,33 @@
+{
+ "titre": "Les documents Metabase : créer, enrichir, partager",
+ "source": null,
+ "_creation": "refonte R5 (création originale) de « Documents Metabase » (075) pour la playlist Débutant ; pas de vidéo d'origine : storyboard.json donne les instants cibles (référence de tempo), recalés ensuite sur les mots de la voix",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {"w": 1600, "h": 900},
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "sans_bulle_url": true,
+ "utilisateur": {"prenom": "Camille", "nom": "Laurent", "email_prefixe": "camille.laurent"},
+ "montage": {
+  "duree": 230,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "fondu_fin": [400, 401],
+  "zooms": [],
+  "cartes": []
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
