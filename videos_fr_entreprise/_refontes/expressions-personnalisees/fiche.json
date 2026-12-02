@@ -1,0 +1,36 @@
+{
+ "titre": "Expressions personnalisées Metabase : colonnes, filtres, agrégations",
+ "titre_miniature": "Expressions\npersonnalisées",
+ "playlist": "Intermédiaire",
+ "rang_propose": 1,
+ "justification_rang": "Remplace les n° 02 (Expressions personnalisées) et 03 (Colonnes personnalisées) ; l'actuel n° 01 (De Power BI à Metabase) part dans Avancé (REFONTE §2), donc la vidéo ouvre la playlist Intermédiaire : c'est la base des vidéos suivantes (éditeur d'expressions, fonction if, réutiliser ses agrégations, jointure sur expression, modèles et métriques).",
+ "description": "Les expressions personnalisées de Metabase, ce sont des formules, comme dans un tableur : on les écrit à trois endroits de l'éditeur graphique, pour calculer, filtrer et résumer sans SQL.\n\nDans cette vidéo :\n• Colonne personnalisée : un taux de remise par commande, les valeurs vides remplacées avec coalesce, l'affichage en pourcentage\n• Bien écrire une expression : crochets, guillemets, autocomplétion, aide des fonctions, message d'erreur, mise en forme, navigateur de fonctions\n• Classer les commandes en petites, moyennes et grandes avec case\n• Filtre personnalisé : deux filtres font un ET, une expression permet le OU\n• Agrégation personnalisée : CountIf, Distinct et le ratio de deux sommes par taille de commande\n• Share : la part des produits bien notés, par catégorie, en barres\n• Bonnes pratiques, erreurs fréquentes et récapitulatif\n\nÀ voir avant : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 06) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 07)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions\nListe des fonctions : https://www.metabase.com/docs/latest/questions/query-builder/expressions-list\n\n#Metabase #AnalyseDeDonnées #Formules",
+ "hashtags": [
+  "#Metabase",
+  "#AnalyseDeDonnées",
+  "#Formules"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions-list",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/case",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/coalesce",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/countif",
+  "https://www.metabase.com/learn/metabase-basics/querying-and-dashboards/questions/custom-expressions"
+ ],
+ "prerequis": [
+  "Filtrer des données dans Metabase : texte, nombres, dates, booléens",
+  "Résumer des données dans Metabase : nombre, somme, cumul, par date"
+ ],
+ "duree_s": 405.0,
+ "version_metabase": "v0.65.8",
+ "remplace": [
+  "2-intermediaire/02 - Expressions personnalisées Metabase - calculer, filtrer en OU, résumer.mp4",
+  "2-intermediaire/03 - Colonnes personnalisées Metabase - texte, dates, calculs, conditions.mp4"
+ ],
+ "pro_enterprise": false,
+ "slug": "expressions-personnalisees",
+ "projet": "projets/expressions-personnalisees/",
+ "ecarts_connus": [],
+ "duree": "6:45"
+}
