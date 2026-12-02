@@ -90,7 +90,8 @@ ZOOMS = [
     # pourcentage
     (('pourcentage', 'menu', -0.2), ('pct_axe', 'multiplie', -0.3), 330, 300, 1.45),
     # menu des séries « Commandes » / « Chiffre d'affaires » (nom, type, axe, options de courbe, couleur)
-    (('renommer', 'menu', -0.1), ('ordre', 'gauche', -0.6), 330, 330, 1.4),
+    (('renommer', 'menu', -0.1), ('combine', 'droite', 0.3), 330, 330, 1.4),
+    (('courbe_opts', 'forme', -0.4), ('ordre', 'gauche', -0.6), 330, 330, 1.4),
     # ligne d'objectif : panneau + ligne sur le graphique
     (('objectif', 'Ligne', -0.5), ('alerte', 'alerte', 0.8), 520, 300, 1.3),
     # onglet Axes
@@ -104,11 +105,11 @@ ZOOMS = [
     # couleurs conditionnelles du nombre
     (('plage', 'Ajoutez', -0.3), ('plage', 'passe', -0.4), 330, 250, 1.4),
     # localisation : section Devise
-    (('loc2', 'Devise', -0.2), ('loc2', 'euros', 0.6), 760, 600, 1.4),
+    (('loc2', 'Devise', -0.2), ('loc2', 'euros', 0.8, 1), 760, 600, 1.4),
 ]
 zooms = []
-for (i1, m1, d1), (i2, m2, d2), cx, cy, f in ZOOMS:
-    a, c = W(i1, m1, d1), W(i2, m2, d2)
+for (i1, m1, d1, *o1), (i2, m2, d2, *o2), cx, cy, f in ZOOMS:
+    a, c = W(i1, m1, d1, *o1), W(i2, m2, d2, *o2)
     zooms.append([a, round(a + 0.6, 2), c, round(c + 0.6, 2), cx, cy, f])
 
 cfg_p = os.path.join(HERE, 'config.json'); cfg = json.load(open(cfg_p))
@@ -116,6 +117,7 @@ cfg['montage']['cartes'] = cartes
 cfg['montage']['zooms'] = zooms
 cfg['montage']['fondu_fin'] = [sb['duree'] + 5, sb['duree'] + 6]   # pas de fondu : la vidéo finit sur la carte récapitulative
 cfg['montage'].pop('fond', None)                                     # fond clair par défaut, comme les cartes
-cfg['montage']['zoom_point_fixe'] = False                            # centre amené au milieu, fenêtre bloquée aux bords
+cfg['montage']['zoom_point_fixe'] = False
+cfg['montage'].pop('zoom_courbe', None)                               # easing symétrique (QA : entrée « sortie » trop brusque)                            # centre amené au milieu, fenêtre bloquée aux bords
 json.dump(cfg, open(cfg_p, 'w'), ensure_ascii=False, indent=1)
 print(len(cartes), 'cartes,', len(zooms), 'zooms, durée', sb['duree'])

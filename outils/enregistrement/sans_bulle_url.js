@@ -29,5 +29,19 @@
     if (!a) return;
     remettre(a);
     setTimeout(() => { if (a.isConnected && a.matches(':hover')) masquer(a); }, 0);
+    surveiller();
   }, true);
+  // Après un clic qui navigue (routeur React), la page peut redessiner un NOUVEAU lien sous le curseur immobile : aucun
+  // mouseover n'arrive et la bulle s'affiche (QA R4 : « localhost:3000/admin/settings/localization »). Pendant 3 s après
+  // chaque clic, tout lien survolé est masqué à chaque image.
+  let jusqua = 0;
+  function surveiller() {
+    const relancer = performance.now() > jusqua; jusqua = performance.now() + 3000;
+    if (!relancer) return;
+    const tour = () => {
+      document.querySelectorAll('a[href]:hover').forEach(masquer);
+      if (performance.now() < jusqua) requestAnimationFrame(tour);
+    };
+    requestAnimationFrame(tour);
+  }
 })();

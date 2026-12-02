@@ -53,7 +53,7 @@ PHRASES = [
     ('autres', 0.3, 0, None, 'Ce menu propose aussi « Multiplier par un nombre », un préfixe et un suffixe.',
      "This menu also offers the thousands separator, Multiply by a number, a prefix and a suffix.", "survol des champs"),
     ('axe_euros', 0.3, 0, None, "Fermons-le : l'axe et les infobulles sont en euros.", "Close it: the axis and tooltips are in euros.", "fermeture, survol d'une barre"),
-    ('sauver1', 0.3, 2.4, None, "Sauvegardez, en remplaçant la question d'origine.", "Save, replacing the original question.", "Sauvegarder → Sauvegarder"),
+    ('sauver1', 0.3, 2.4, None, "Sauvegardez, en remplaçant la question d'origine : elle retrouve son titre.", "Save, replacing the original question.", "Sauvegarder → Sauvegarder"),
     ('taux', 0.6, 0, None, "Autre cas courant : un taux. Ici, la part des commandes avec remise : 0,12 veut dire 12 %.",
      "Another common case: a rate. Here, the share of orders with a discount: 0.12 means 12%.", "coupe : Taux de remise par mois (courbe), survol d'un point"),
     ('pourcentage', 0.3, 4.2, None, "Même chemin : la roue dentée, le menu de la série, puis le style « Pourcentage ».",
@@ -67,7 +67,7 @@ PHRASES = [
     ('s3', 0.6, 3.0, 'section3', "Troisième partie : les séries et leurs couleurs.", "Part three: series and their colors.", "carte de section 3"),
     ('ajout', 0.5, 0, None, "Ajoutons une série au graphique des ventes : le nombre de commandes.",
      "Let's add a series to the sales chart: the number of orders.", "coupe : Ventes mensuelles, clic sur Éditeur"),
-    ('metrique', 0.3, 4.5, None, "Une série, c'est une métrique : dans « Résumer », ajoutez « Nombre de lignes », puis « Visualiser ».",
+    ('metrique', 0.3, 4.5, None, "Une série de plus, c'est un calcul de plus : dans « Résumer », ajoutez « Nombre de lignes », puis « Visualiser ».",
      "A series is a metric: in Summarize, add Count of rows, then Visualize.", "+ → Nombre de lignes → Visualiser"),
     ('second_axe', 0.3, 0, None, "Deux séries aux échelles très différentes : Metabase ajoute un second axe, à droite.",
      "Two series with very different scales: Metabase adds a second axis on the right.", "survol de l'axe de droite"),
@@ -109,7 +109,7 @@ PHRASES = [
     ('sauver4', 0.3, 2.4, None, "Sauvegardez : les réglages restent attachés à la question.", "Save: the settings stay with the question.", "Sauvegarder → Sauvegarder"),
     # --- 5. tableaux ---
     ('s5', 0.6, 3.0, 'section5', "Cinquième partie : les tableaux et la mise en forme conditionnelle.", "Part five: tables and conditional formatting.", "carte de section 5"),
-    ('tab_onglets', 0.5, 0, None, "Un tableau a ses propres onglets : « Colonnes », « Affichage » et « Mise en forme conditionnelle ».",
+    ('tab_onglets', 0.5, 0, None, 'Le catalogue des produits est un tableau : ses onglets sont « Colonnes », « Affichage » et « Mise en forme conditionnelle ».',
      "A table has its own tabs: Columns, Display and Conditional formatting.", "coupe : Catalogue produits, roue, survol des onglets"),
     ('oeil', 0.3, 0, None, "Dans « Colonnes », l'œil masque une colonne : ici, le fournisseur.", "In Columns, the eye hides a column: here, the vendor.", "œil de Fournisseur"),
     ('mini', 0.3, 3.0, None, "Le menu « … » de « Prix » : activez « Afficher un mini diagramme en barres ».",
@@ -132,9 +132,9 @@ PHRASES = [
     ('s6', 0.6, 3.0, 'section6', "Dernière partie : le camembert et le nombre ont leurs propres réglages.", "Last part: pie and number charts have their own settings.", "carte de section 6"),
     ('camembert', 0.5, 0, None, "Un camembert n'a pas d'axes : deux onglets, « Données » et « Affichage ».",
      "A pie chart has no axes: two tabs, Data and Display.", "coupe : Ventes par catégorie (camembert), roue, survol des onglets"),
-    ('camembert2', 0.3, 0, None, "Dans « Données », une couleur par part ; dans « Affichage », les pourcentages, ici « Sur le graphique », et la taille minimale d'une part.",
+    ('camembert2', 0.3, 0, None, 'Dans « Données », une couleur par part ; dans « Affichage », les pourcentages, ici « Sur le graphique », et le seuil sous lequel les petites parts sont regroupées.',
      "In Data, one color per slice; in Display, percentages and the minimum slice size.", "survol des pastilles, onglet Affichage"),
-    ('renvoi', 0.3, 0, None, "Notre vidéo sur le camembert lisible détaille ces réglages.", "Our video on readable pie charts covers these settings.", "repos"),
+    ('renvoi', 0.3, 3.2, None, 'Sauvegardez. Notre vidéo “Camembert lisible dans Metabase” détaille ces réglages.', "Our video on readable pie charts covers these settings.", "repos"),
     ('nombre', 0.5, 0, None, "La carte « Nombre », elle, a un onglet « Couleurs conditionnelles ».",
      "The Number card has a Conditional colors tab.", "coupe : Chiffre d'affaires du mois dernier, roue, onglet"),
     ('plage', 0.3, 5.5, None, "Ajoutez une plage : de 20 000 à 30 000, en vert. Le chiffre du mois passe au vert.",
@@ -179,7 +179,7 @@ def main():
         out.append({'n': n, 'id': pid, 't': round(t, 2), 'fin': round(t + d, 2), 'carte': carte,
                     'texte_en': en, 'texte': texte, 'image': image})
         t += d
-    duree = round(t + 0.5, 2)
+    duree = round(t + 0.25, 2)   # fin 0,5 s après la dernière réplique (t inclut 0,25 s après le clip)
     sb = {'titre': "Paramétrer et personnaliser un graphique", 'creation': True,
           '_note': "création originale sans vidéo d'origine : storyboard généré par plan.py (t, fin = créneau de chaque "
                    "réplique, estimé puis réel après la voix). texte_en = intention en anglais (pivot pour glossaire.py et "

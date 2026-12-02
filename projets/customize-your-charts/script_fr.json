@@ -96,287 +96,287 @@
   {
    "t": 105.65,
    "id": "sauver1",
-   "texte": "Sauvegardez, en remplaçant la question d'origine."
+   "texte": "Sauvegardez, en remplaçant la question d'origine : elle retrouve son titre."
   },
   {
-   "t": 109.75,
+   "t": 111.45,
    "id": "taux",
    "texte": "Autre cas courant : un taux. Ici, la part des commandes avec remise : 0,12 veut dire 12 %.",
    "texte_oral": "Autre cas courant : un taux. Ici, la part des commandes avec remise : zéro virgule douze veut dire douze pour cent."
   },
   {
-   "t": 119.16,
+   "t": 120.86,
    "id": "pourcentage",
    "texte": "Même chemin : la roue dentée, le menu de la série, puis le style « Pourcentage »."
   },
   {
-   "t": 125.57,
+   "t": 127.27,
    "id": "pct_axe",
    "texte": "Metabase multiplie par cent et ajoute le signe : l'axe va de 0 à 15 %.",
    "texte_oral": "Metabase multiplie par cent et ajoute le signe : l'axe va de zéro à quinze pour cent."
   },
   {
-   "t": 132.51,
+   "t": 134.21,
    "id": "deja_pct",
    "texte": "Si vos valeurs sont déjà en pourcentage, ajoutez plutôt un suffixe."
   },
   {
-   "t": 137.33,
+   "t": 139.03,
    "id": "sauver2",
    "texte": "Sauvegardons."
   },
   {
-   "t": 141.03,
+   "t": 142.73,
    "id": "s3",
    "texte": "Troisième partie : les séries et leurs couleurs."
   },
   {
-   "t": 145.29,
+   "t": 146.99,
    "id": "ajout",
    "texte": "Ajoutons une série au graphique des ventes : le nombre de commandes."
   },
   {
-   "t": 150.06,
+   "t": 151.76,
    "id": "metrique",
-   "texte": "Une série, c'est une métrique : dans « Résumer », ajoutez « Nombre de lignes », puis « Visualiser »."
+   "texte": "Une série de plus, c'est un calcul de plus : dans « Résumer », ajoutez « Nombre de lignes », puis « Visualiser »."
   },
   {
-   "t": 157.5,
+   "t": 160.14,
    "id": "second_axe",
    "texte": "Deux séries d'échelles très différentes : Metabase ajoute un second axe, à droite."
   },
   {
-   "t": 163.69,
+   "t": 166.33,
    "id": "renommer",
    "texte": "Dans les réglages, ouvrez le menu de la nouvelle série et renommez-la « Commandes »."
   },
   {
-   "t": 169.38,
+   "t": 172.02,
    "id": "combine",
    "texte": "Affichons-la en courbe, sur l'axe de droite : c'est un graphique combiné."
   },
   {
-   "t": 174.76,
+   "t": 177.4,
    "id": "courbe_opts",
    "texte": "Pour une courbe, le menu ajoute la forme et le style de la ligne, sa taille et les points."
   },
   {
-   "t": 181.02,
+   "t": 183.66,
    "id": "renommer2",
    "texte": "La première série devient « Chiffre d'affaires »."
   },
   {
-   "t": 185.72,
+   "t": 188.36,
    "id": "couleur",
    "texte": "Pour sa couleur, un clic sur la pastille : un bleu plus foncé."
   },
   {
-   "t": 190.91,
+   "t": 193.55,
    "id": "ordre",
    "texte": "À gauche de chaque série, la poignée permet de changer leur ordre."
   },
   {
-   "t": 195.5,
+   "t": 198.14,
    "id": "legende",
    "texte": "La légende reprend les nouveaux noms. Sauvegardez."
   },
   {
-   "t": 199.69,
+   "t": 202.33,
    "id": "ventilation",
    "texte": "Avec un regroupement par catégorie, chaque catégorie est une série, avec sa couleur."
   },
   {
-   "t": 205.66,
+   "t": 208.3,
    "id": "cent",
    "texte": "Dans « Affichage », choisissez « Empiler - 100% ».",
    "texte_oral": "Dans Affichage, choisissez Empiler, cent pour cent."
   },
   {
-   "t": 210.36,
+   "t": 213.0,
    "id": "parts",
    "texte": "Chaque mois vaut 100 % : on compare la part de chaque catégorie, mois après mois.",
    "texte_oral": "Chaque mois vaut cent pour cent : on compare la part de chaque catégorie, mois après mois."
   },
   {
-   "t": 216.83,
+   "t": 219.47,
    "id": "sauver3",
    "texte": "Sauvegardons."
   },
   {
-   "t": 220.53,
+   "t": 223.17,
    "id": "s4",
    "texte": "Quatrième partie : les axes et les repères."
   },
   {
-   "t": 224.85,
+   "t": 227.49,
    "id": "objectif",
    "texte": "Retour aux ventes. Les repères sont dans « Affichage » : la « Ligne d’objectif »."
   },
   {
-   "t": 230.78,
+   "t": 233.42,
    "id": "objectif_val",
    "texte": "Valeur : 20 000 euros par mois. Libellé : « Objectif mensuel ».",
    "texte_oral": "Valeur : vingt mille euros par mois. Libellé : Objectif mensuel."
   },
   {
-   "t": 236.57,
+   "t": 239.22,
    "id": "alerte",
    "texte": "Bon à savoir : une ligne d'objectif peut aussi déclencher une alerte par e-mail."
   },
   {
-   "t": 242.44,
+   "t": 245.08,
    "id": "tendance",
    "texte": "Puis la « Courbe de tendance » : la direction générale, ici une hausse régulière."
   },
   {
-   "t": 248.82,
+   "t": 251.47,
    "id": "valeurs",
    "texte": "« Afficher les valeurs sur les points de données » écrit les montants ; « Certaines » évite l'encombrement."
   },
   {
-   "t": 255.19,
+   "t": 257.83,
    "id": "axe_x",
    "texte": "Dans « Axes », renommez l'axe horizontal : « Mois » suffit.",
    "texte_oral": "Dans l'onglet axes, renommez l'axe horizontal : Mois suffit."
   },
   {
-   "t": 260.53,
+   "t": 263.17,
    "id": "axe_y",
    "texte": "Pour l'axe vertical : un libellé à gauche, un autre à droite, la plage automatique et son échelle, ici linéaire."
   },
   {
-   "t": 269.18,
+   "t": 271.82,
    "id": "plage_fixe",
    "texte": "Sans la plage automatique, vous fixez vous-même le minimum et le maximum : pratique pour comparer deux graphiques."
   },
   {
-   "t": 276.63,
+   "t": 279.27,
    "id": "sauver4",
    "texte": "Sauvegardez : les réglages restent attachés à la question."
   },
   {
-   "t": 281.65,
+   "t": 284.29,
    "id": "s5",
    "texte": "Cinquième partie : les tableaux et la mise en forme conditionnelle."
   },
   {
-   "t": 286.96,
+   "t": 289.6,
    "id": "tab_onglets",
-   "texte": "Ses onglets : « Colonnes », « Affichage » et « Mise en forme conditionnelle »."
+   "texte": "Le catalogue des produits est un tableau : ses onglets sont « Colonnes », « Affichage » et « Mise en forme conditionnelle »."
   },
   {
-   "t": 292.45,
+   "t": 297.58,
    "id": "oeil",
    "texte": "Dans « Colonnes », un œil masque la colonne : ici, le fournisseur."
   },
   {
-   "t": 298.09,
+   "t": 303.22,
    "id": "mini",
    "texte": "Le menu de « Prix » : activez « Afficher un mini diagramme en barres »."
   },
   {
-   "t": 303.5,
+   "t": 308.63,
    "id": "titre_col",
    "texte": "Juste au-dessus, « Titre de colonne » renomme l'en-tête : « Prix de vente »."
   },
   {
-   "t": 308.99,
+   "t": 314.12,
    "id": "mini_res",
    "texte": "Chaque prix a sa petite barre : on compare d'un coup d'œil."
   },
   {
-   "t": 313.29,
+   "t": 318.42,
    "id": "regle",
    "texte": "Onglet « Mise en forme conditionnelle » : « Ajouter une règle », colonne « Note »."
   },
   {
-   "t": 319.21,
+   "t": 324.35,
    "id": "styles",
    "texte": "Deux styles : « Couleur unique », sous condition, ou « Plage de couleurs », du plus petit au plus grand."
   },
   {
-   "t": 326.73,
+   "t": 331.87,
    "id": "condition",
    "texte": "Si la note est inférieure à 3 : rouge, et « Mettre en surbrillance toute la ligne »."
   },
   {
-   "t": 332.8,
+   "t": 337.94,
    "id": "mal_notes",
    "texte": "Les produits mal notés sautent aux yeux."
   },
   {
-   "t": 336.1,
+   "t": 341.24,
    "id": "regle2",
    "texte": "Deuxième règle, sur la colonne « Prix » : une « Plage de couleurs », du rouge pour les petits prix au vert pour les grands."
   },
   {
-   "t": 344.08,
+   "t": 349.22,
    "id": "ordre_regles",
    "texte": "Les règles s'appliquent dans l'ordre de la liste : celle du haut l'emporte, et on les réordonne en les glissant. Sauvegardez."
   },
   {
-   "t": 352.82,
+   "t": 357.96,
    "id": "s6",
    "texte": "Dernière partie : le camembert et le nombre ont leurs propres réglages."
   },
   {
-   "t": 358.48,
+   "t": 363.61,
    "id": "camembert",
    "texte": "Un camembert est sans axes : deux onglets, « Données » et « Affichage »."
   },
   {
-   "t": 364.05,
+   "t": 369.18,
    "id": "camembert2",
-   "texte": "Dans « Données », une couleur par part ; dans « Affichage », les pourcentages, ici « Sur le graphique », et la taille minimale d'une part."
+   "texte": "Dans « Données », une couleur par part ; dans « Affichage », les pourcentages, ici « Sur le graphique », et le seuil sous lequel les petites parts sont regroupées."
   },
   {
-   "t": 373.72,
+   "t": 380.06,
    "id": "renvoi",
-   "texte": "Détails dans notre vidéo “Camembert lisible dans Metabase”."
+   "texte": "Sauvegardez. Notre vidéo “Camembert lisible dans Metabase” détaille ces réglages."
   },
   {
-   "t": 378.59,
+   "t": 386.65,
    "id": "nombre",
    "texte": "La carte « Nombre », elle, a un onglet « Couleurs conditionnelles »."
   },
   {
-   "t": 383.32,
+   "t": 391.39,
    "id": "plage",
    "texte": "Ajoutez une plage : de 20 000 à 30 000, en vert. Le montant passe au vert.",
    "texte_oral": "Ajoutez une plage : de vingt mille à trente mille, en vert. Le montant passe au vert."
   },
   {
-   "t": 390.18,
+   "t": 398.24,
    "id": "sauver6",
    "texte": "Sauvegardez."
   },
   {
-   "t": 393.58,
+   "t": 401.64,
    "id": "loc1",
    "texte": "Pour toute l'équipe, un administrateur règle les formats par défaut : « Admin », puis « Localisation »."
   },
   {
-   "t": 400.63,
+   "t": 408.7,
    "id": "loc2",
    "texte": "Dans « Devise », « Euro » : tout montant au style « Devise » s'affichera en euros."
   },
   {
-   "t": 406.92,
+   "t": 414.99,
    "id": "tdb",
    "texte": "Sur le tableau de bord, chaque carte garde ses réglages."
   },
   {
-   "t": 411.44,
+   "t": 419.51,
    "id": "recap1",
    "texte": "En résumé : la roue dentée ouvre les réglages, et ses onglets dépendent du graphique."
   },
   {
-   "t": 418.21,
+   "t": 426.27,
    "id": "recap2",
    "texte": "Le menu d'une série règle son nom, sa couleur, son type et ses nombres ; « Affichage » ajoute les repères."
   },
   {
-   "t": 426.18,
+   "t": 434.24,
    "id": "recap3",
    "texte": "Et pour toute l'équipe, les formats par défaut se règlent dans la localisation."
   }

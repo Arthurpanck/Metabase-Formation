@@ -116,7 +116,8 @@ def preparer():
     c4 = q("Ventes par catégorie", {'source-table': src, 'aggregation': [['sum', montant]], 'breakout': [['field', 'Catégorie', {'base-type': 'type/Text'}]]},
            'pie', tdb=did)
     c5 = q("Chiffre d'affaires du mois dernier", {'source-table': src, 'aggregation': [['sum', montant]],
-                                                 'filter': ['time-interval', date, -1, 'month']}, 'scalar', tdb=did)
+                                                 'filter': ['time-interval', date, -1, 'month']}, 'scalar', tdb=did,
+           vs={'column_settings': {'["name","sum"]': {'number_style': 'currency', 'currency': 'EUR', 'decimals': 0}}})
     c6 = q("Ventes mensuelles par catégorie", {'source-table': src, 'aggregation': [['sum', montant]],
                                                'breakout': [dmois, ['field', 'Catégorie', {'base-type': 'type/Text'}]], 'filter': ['time-interval', date, -6, 'month']},
            'bar', tdb=did)

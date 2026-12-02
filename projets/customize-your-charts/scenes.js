@@ -59,14 +59,26 @@ module.exports = (M) => {
       const f = () => {
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         document.querySelectorAll('.mb-mantine-Tooltip-tooltip').forEach(e => { e.style.display = 'none'; });
+        // URL du site (« http://localhost:3000 ») de la page Admin > Général : rendue invisible (aucune URL à l'écran)
+        document.querySelectorAll('input').forEach(i => { if (/^https?:\/\/localhost/.test(i.value)) i.style.color = 'transparent'; });
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) if (/[\u0000-\u0008]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\u0000/g, '\u202f').replace(/[\u0001-\u0008]/g, '');
+        // traduction 0.65.8 de « On » dans « Afficher les points sur les lignes » : « Auto / Le / Désactivé »
+        const w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = w2.nextNode(); n; n = w2.nextNode()) if (n.nodeValue === 'Le') {
+          let e = n.parentElement; for (let k = 0; k < 4 && e; k++, e = e.parentElement)
+            if (e.textContent.includes('Désactivé') && e.textContent.includes('Auto') && e.textContent.length < 40) { n.nodeValue = 'Activé'; break; }
+        }
       };
       f(); if (!window.__net) { window.__net = new MutationObserver(f); window.__net.observe(document.body, { childList: true, subtree: true, characterData: true }); }
     });
   }
   const peint = () => P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 80)))));
   const gear = () => P().getByRole('button', { name: 'gear icon' }).last();
+  async function roue(t, o = {}) {
+    await clickAt(t, gear(), o);
+    await moveTo(230, 175, M.DEBUG ? 0.05 : 0.35);
+  }
   const onglet = n => P().getByRole('tab', { name: n, exact: true });
   const serieBtn = n => P().getByRole('button', { name: new RegExp('#\\S+ ' + n + ' ellipsis icon') }).first();
   const serie = n => serieBtn(n).getByRole('button', { name: 'ellipsis icon' });
@@ -95,7 +107,7 @@ module.exports = (M) => {
   async function champ(t, loc, texte, o = {}) {
     await clickAt(t, loc, { dur: o.dur ?? 0.5 });
     await saisir(t + 0.25, texte, o.ms ?? 70);
-    if (o.tab !== false) await P().keyboard.press('Tab');
+    if (o.tab !== false) { await P().keyboard.press('Tab'); await P().evaluate(() => document.activeElement && document.activeElement.blur()); }
     await peint(); anchor(t + 0.3 + texte.length * (o.ms ?? 70) / 1000);
   }
   /** Sauvegarder → fenêtre « Enregistrer la question » (« Enregistrer les modifications » coché) → Sauvegarder */
@@ -112,9 +124,10 @@ module.exports = (M) => {
     await peint(); anchor(t2 + 0.3);
   }
   /** coupe : ouvre une page (hors tempo), attend son rendu, puis recale l'horloge sur t */
-  async function ouvrir(t, url, attendu) {
+  async function ouvrir(t, url, attendu, repos = null) {
     const page = P();
     await at(t - 0.1);
+    if (repos) await moveTo(repos.x, repos.y, 0.05);
     anchor(t - 0.02);
     await page.goto(M.cfg.base + url);
     await nettoyer();
@@ -123,7 +136,7 @@ module.exports = (M) => {
     await attendu().waitFor({ timeout: 30000 });
     await sleep(500); await peint(); anchor(t); M.recaler(t);
   }
-  const question = (t, id, attendu) => ouvrir(t, '/question/' + id, attendu || (() => chart()));
+  const question = (t, id, attendu, repos) => ouvrir(t, '/question/' + id, attendu || (() => chart()), repos);
   /** choisit une option dans une liste déroulante Mantine ouverte */
   const option = n => P().getByRole('option', { name: n, exact: true }).last();
   const fermer = async t => { await at(t); await P().keyboard.press('Escape'); await peint(); anchor(t); };
@@ -146,7 +159,7 @@ module.exports = (M) => {
       const page = P();
       await surGraphe(W('ventes', 'chiffre'), 0.55, 0.75, { dur: 1.0 });
       await surGraphe(W('ventes', 'barres'), 0.86, 0.7, { dur: 1.0 });
-      await clickAt(W('roue', 'roue'), gear(), { dur: 0.9 });
+      await roue(W('roue', 'roue'), { dur: 0.9 });
       await onglet('Données').waitFor(); await peint(); anchor(W('roue', 'roue', 0.25)); await shot('panneau');
       await hoverAt(W('onglets', 'Données'), onglet('Données'), { dur: 0.6 });
       await hoverAt(W('onglets', 'Affichage'), onglet('Affichage'), { dur: 0.5 });
@@ -190,7 +203,7 @@ module.exports = (M) => {
       await hoverAt(W('separateurs', 'décimales'), P().getByRole('option').nth(2), { dur: 0.6 });
       await clickAt(W('separateurs', 'décimales', 0.8), sep, { dur: 0.5 });     // referme la liste sans rien changer
       await peint(); anchor(W('separateurs', 'décimales', 1.0));
-      await surGraphe(W('conversion', 'affichage'), 0.06, 0.4, { dur: 1.0 });
+      await surGraphe(W('conversion', 'affichage'), 0.62, 0.45, { dur: 1.0 });
       const pr = page.getByRole('textbox', { name: 'Ajouter un préfixe' });
       await at(W('autres', 'Multiplier', -0.5)); await pr.scrollIntoViewIfNeeded(); await peint(); anchor(W('autres', 'Multiplier', -0.4));
       await hoverAt(W('autres', 'Multiplier'), page.getByText('Multiplier par un nombre', { exact: true }).last(), { dur: 0.5 });
@@ -205,9 +218,9 @@ module.exports = (M) => {
 
       // le taux de remise en pourcentage
       await question(T('taux'), ids.remise);
-      await surGraphe(W('taux', 'veut', -0.9), 0.19, 0.28, { dur: 1.0 });
+      await surGraphe(W('taux', 'veut', -0.9), 0.952, 0.205, { dur: 1.0 });   // point de novembre (0,12)
       await shot('taux');
-      await clickAt(W('pourcentage', 'roue'), gear(), { dur: 0.7 });
+      await roue(W('pourcentage', 'roue'), { dur: 0.7 });
       await onglet('Données').waitFor(); await peint(); anchor(W('pourcentage', 'roue', 0.2));
       await clickAt(W('pourcentage', 'menu'), serie('Taux de remise'), { dur: 0.6 });
       await onglet('Mise en forme').waitFor(); await peint(); anchor(W('pourcentage', 'menu', 0.2));
@@ -239,8 +252,8 @@ module.exports = (M) => {
       await clickAt(W('metrique', 'Visualiser'), page.getByRole('button', { name: 'Visualiser' }), { dur: 0.7 });
       await chart().waitFor(); await page.getByText('Nombre', { exact: true }).first().waitFor({ timeout: 20000 });
       await sleep(400); await peint(); anchor(W('metrique', 'Visualiser', 0.3)); await shot('deux_series');
-      await surGraphe(W('second_axe', 'second'), 0.985, 0.45, { dur: 1.0 });
-      await clickAt(W('renommer', 'réglages'), gear(), { dur: 0.8 });
+      await surGraphe(W('second_axe', 'second'), 1.012, 0.45, { dur: 1.0 });   // juste à droite de l'axe : pas d'infobulle
+      await roue(W('renommer', 'réglages'), { dur: 0.8 });
       await onglet('Données').waitFor(); await peint(); anchor(W('renommer', 'réglages', 0.2));
       await clickAt(W('renommer', 'menu'), serie('Nombre'), { dur: 0.6 });
       const nom = pop().getByRole('textbox').first();
@@ -277,10 +290,10 @@ module.exports = (M) => {
       await sauver(W('legende', 'Sauvegardez'), W('legende', 'Sauvegardez', 0.85));
 
       // ventilation par catégorie, empilée à 100 %
-      await question(T('ventilation'), ids.categories);
+      await question(T('ventilation'), ids.categories, null, { x: 700, y: 100 });
       await hoverAt(W('ventilation', 'catégorie'), await legende('Gadget'), { dur: 0.9 });
       await hoverAt(W('ventilation', 'couleur'), await legende('Widget'), { dur: 0.7 });
-      await clickAt(W('cent', 'Affichage', -0.9), gear(), { dur: 0.6 });
+      await roue(W('cent', 'Affichage', -0.9), { dur: 0.6 });
       await onglet('Affichage').waitFor(); await peint(); anchor(W('cent', 'Affichage', -0.7));
       await clickAt(W('cent', 'Affichage', 0.1), onglet('Affichage'), { dur: 0.5 });
       await page.getByText('Empiler - 100%', { exact: true }).waitFor(); await peint(); anchor(W('cent', 'Affichage', 0.3));
@@ -296,7 +309,7 @@ module.exports = (M) => {
     async axes() {
       const page = P();
       await question(T('s4') + 0.8, ids.ventes);
-      await clickAt(W('objectif', 'repères'), gear(), { dur: 0.8 });
+      await roue(W('objectif', 'repères'), { dur: 0.8 });
       await onglet('Affichage').waitFor(); await peint(); anchor(W('objectif', 'repères', 0.2));
       await clickAt(W('objectif', 'Affichage'), onglet('Affichage'), { dur: 0.5 });
       await page.getByText('Ligne d’objectif', { exact: true }).waitFor(); await peint(); anchor(W('objectif', 'Affichage', 0.2));
@@ -330,9 +343,14 @@ module.exports = (M) => {
       await hoverAt(W('axe_y', 'plage'), page.getByText(/Plage automatique de l.axe des ordonnées/).first(), { dur: 0.6 });
       await hoverAt(W('axe_y', 'échelle'), page.getByText('Échelle', { exact: true }).last(), { dur: 0.6 });
       await shot('axe_y');
-      // désactiver la plage automatique mettrait les deux axes sur 0-100 : on montre l'interrupteur sans le basculer
-      await hoverAt(W('plage_fixe', 'plage'), page.getByText(/Plage automatique de l.axe des ordonnées/).first(), { dur: 0.7 });
-      await hoverAt(W('plage_fixe', 'maximum'), page.getByRole('complementary').getByRole('switch').nth(3), { dur: 0.6 }).catch(() => {});
+      // sans plage automatique, Min / Max valent 0 / 100 sur les deux axes : on montre les champs puis on revient à l'automatique
+      const plageAuto = page.getByText(/Plage automatique de l.axe des ordonnées/).first();
+      await clickAt(W('plage_fixe', 'Sans'), plageAuto, { dur: 0.6 });
+      await peint(); anchor(W('plage_fixe', 'Sans', 0.2)); await shot('plage_fixe');
+      await hoverAt(W('plage_fixe', 'minimum'), page.getByRole('complementary').getByText('Min', { exact: true }).first(), { dur: 0.5, dx: 60, dy: 30 });
+      await hoverAt(W('plage_fixe', 'maximum'), page.getByRole('complementary').getByText('Max', { exact: true }).first(), { dur: 0.5, dx: 60, dy: 30 });
+      await clickAt(W('plage_fixe', 'comparer', 0.3), plageAuto, { dur: 0.6 });
+      await peint(); anchor(W('plage_fixe', 'comparer', 0.5));
       await sauver(W('sauver4', 'Sauvegardez'), W('sauver4', 'Sauvegardez', 0.9));
     },
 
@@ -340,7 +358,7 @@ module.exports = (M) => {
     async tableau() {
       const page = P();
       await question(T('s5') + 0.8, ids.catalogue, () => page.getByRole('columnheader', { name: /^Prix/ }));
-      await clickAt(W('tab_onglets', 'onglets'), gear(), { dur: 0.8 });
+      await roue(W('tab_onglets', 'onglets'), { dur: 0.8 });
       await onglet('Colonnes').waitFor(); await peint(); anchor(W('tab_onglets', 'onglets', 0.2));
       await hoverAt(W('tab_onglets', 'Colonnes'), onglet('Colonnes'), { dur: 0.5 });
       await hoverAt(W('tab_onglets', 'Affichage'), onglet('Affichage'), { dur: 0.5 });
@@ -408,8 +426,8 @@ module.exports = (M) => {
       await hoverAt(W('regle2', 'rouge'), page.getByRole('complementary').getByText(/couleur/i).last(), { dur: 0.7 });
       await clickAt(W('ordre_regles', 'règles'), page.getByRole('button', { name: /^Ajouter la règle$|^Mettre à jour la règle$/ }).first(), { dur: 0.6 });
       await page.getByText(/appliquées dans cet ordre/).waitFor(); await peint(); anchor(W('ordre_regles', 'règles', 0.2));
-      await hoverAt(W('ordre_regles', 'haut'), page.getByRole('complementary').getByText('Note', { exact: true }).first(), { dur: 0.7 });
-      await hoverAt(W('ordre_regles', 'glissant'), page.getByRole('complementary').getByText('Prix', { exact: true }).first(), { dur: 0.7 });
+      await hoverAt(W('ordre_regles', 'haut'), page.getByRole('complementary').getByText('Prix', { exact: true }).first(), { dur: 0.7 });
+      await hoverAt(W('ordre_regles', 'glissant'), page.getByRole('complementary').getByText('Note', { exact: true }).first(), { dur: 0.7 });
       await shot('ordre_regles');
       await sauver(W('ordre_regles', 'Sauvegardez'), W('ordre_regles', 'Sauvegardez', 0.85));
     },
@@ -418,7 +436,7 @@ module.exports = (M) => {
     async autres() {
       const page = P();
       await question(T('s6') + 0.8, ids.camembert);
-      await clickAt(W('camembert', 'axes'), gear(), { dur: 0.8 });
+      await roue(W('camembert', 'axes'), { dur: 0.8 });
       await onglet('Données').waitFor(); await peint(); anchor(W('camembert', 'axes', 0.2));
       await hoverAt(W('camembert', 'Données'), onglet('Données'), { dur: 0.5 });
       await hoverAt(W('camembert', 'Affichage'), onglet('Affichage'), { dur: 0.5 });
@@ -429,12 +447,12 @@ module.exports = (M) => {
       await hoverAt(W('camembert2', 'pourcentages'), page.getByText('Afficher les pourcentages', { exact: true }), { dur: 0.6 });
       await clickAt(W('camembert2', 'Sur'), page.getByText('Sur le graphique', { exact: true }), { dur: 0.6 });
       await peint(); anchor(W('camembert2', 'Sur', 0.2));
-      await hoverAt(W('camembert2', 'taille'), page.getByText('Pourcentage minimal de secteur', { exact: true }), { dur: 0.6 });
+      await hoverAt(W('camembert2', 'seuil'), page.getByText('Pourcentage minimal de secteur', { exact: true }), { dur: 0.6 });
       await shot('camembert');
-      await surGraphe(W('renvoi', 'vidéo'), 0.1, 0.92, { dur: 1.2 });   // hors de l'anneau : pas d'infobulle
+      await sauver(W('renvoi', 'Sauvegardez'), W('renvoi', 'Sauvegardez', 0.85));
 
-      await question(T('nombre'), ids.nombre, () => page.getByText('22 577,58').first());
-      await clickAt(W('nombre', 'Nombre'), gear(), { dur: 0.7 });
+      await question(T('nombre'), ids.nombre, () => page.getByText(/22\s?57[78]/).first());
+      await roue(W('nombre', 'Nombre'), { dur: 0.7 });
       await onglet('Couleurs conditionnelles').waitFor(); await peint(); anchor(W('nombre', 'Nombre', 0.2));
       await clickAt(W('nombre', 'Couleurs'), onglet('Couleurs conditionnelles'), { dur: 0.6 });
       await page.getByText('Ajouter une plage').waitFor(); await peint(); anchor(W('nombre', 'Couleurs', 0.2));
@@ -453,15 +471,16 @@ module.exports = (M) => {
       await sauver(W('sauver6', 'Sauvegardez'), W('sauver6', 'Sauvegardez', 0.85));
 
       // réglages par défaut de l'instance : Admin > Paramètres > Localisation > Devise
-      await clickAt(W('loc1', 'Admin', -1.0), page.getByRole('button', { name: 'Paramètres', exact: true }).first(), { dur: 0.8 });
+      await clickAt(W('loc1', 'Admin', -1.0, 1), page.getByRole('button', { name: 'Paramètres', exact: true }).first(), { dur: 0.8 });
       const admin = page.getByRole('menuitem', { name: /Admin/ }).or(page.getByRole('link', { name: /^Admin$/ })).first();
-      await admin.waitFor(); await peint(); anchor(W('loc1', 'Admin', -0.8));
-      await clickAt(W('loc1', 'Admin', 0.1), admin, { dur: 0.5 });
+      await admin.waitFor(); await peint(); anchor(W('loc1', 'Admin', -0.8, 1));
+      await clickAt(W('loc1', 'Admin', 0.1, 1), admin, { dur: 0.5 });
       const loc = page.getByRole('link', { name: 'Localisation' }).or(page.getByText('Localisation', { exact: true })).first();
-      await loc.waitFor({ timeout: 30000 }); await nettoyer(); await sleep(500); await peint(); anchor(W('loc1', 'Admin', 0.35));
+      await loc.waitFor({ timeout: 30000 }); await nettoyer(); await sleep(500); await peint(); anchor(W('loc1', 'Admin', 0.35, 1));
       await clickAt(W('loc1', 'Localisation'), loc, { dur: 0.8 });
       const unite = page.getByRole('textbox', { name: 'Unité de devise' }).or(page.locator('input[value="US Dollar"]')).first();
       await unite.waitFor({ timeout: 30000 }); await sleep(300); await peint(); anchor(W('loc1', 'Localisation', 0.3)); await shot('localisation');
+      await hoverAt(W('loc1', 'Localisation', 0.9), page.getByRole('heading', { name: 'Localisation' }).or(page.getByText('Localisation', { exact: true }).last()).first(), { dur: 0.6 });
       await at(W('loc2', 'Devise', -0.5)); await unite.scrollIntoViewIfNeeded(); await peint(); anchor(W('loc2', 'Devise', -0.4));
       await hoverAt(W('loc2', 'Devise'), page.getByText('Devise', { exact: true }).first(), { dur: 0.6 });
       await clickAt(W('loc2', 'Euro', -0.9), unite, { dur: 0.5 });
@@ -469,7 +488,7 @@ module.exports = (M) => {
       await option('Euro').waitFor(); await peint();
       await clickAt(W('loc2', 'Euro', 0.1), option('Euro'), { dur: 0.4 });
       await page.getByText('Symbole (€)').first().waitFor(); await peint(); anchor(W('loc2', 'Euro', 0.4)); await shot('euro_defaut');
-      await hoverAt(W('loc2', 'euros'), page.getByText('Symbole (€)').first(), { dur: 0.8 });
+      await hoverAt(W('loc2', 'euros', 0, 1), page.getByText('Symbole (€)').first(), { dur: 0.8 });
     },
 
     // 7. le tableau de bord, puis cartes récapitulatives (montage)
@@ -479,8 +498,8 @@ module.exports = (M) => {
       await ouvrir(T('tdb'), '/dashboard/' + ids.dashboard, () => page.getByText('Objectif mensuel').first());
       await sleep(800); await peint(); anchor(T('tdb') + 0.05); await shot('tdb');
       // le curseur longe l'en-tête du tableau de bord : survoler une carte ouvrirait son infobulle
-      await hoverAt(W('tdb', 'tableau'), null, { xy: { x: 560, y: 100 }, dur: 1.0 });
-      await hoverAt(W('tdb', 'réglages'), null, { xy: { x: 940, y: 100 }, dur: 1.6 });
+      await hoverAt(W('tdb', 'tableau'), null, { xy: { x: 560, y: 60 }, dur: 1.0 });
+      await hoverAt(W('tdb', 'réglages'), null, { xy: { x: 940, y: 60 }, dur: 1.6 });
       await at(F('recap3')); anchor(F('recap3'));
     },
   };

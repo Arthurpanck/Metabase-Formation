@@ -75,8 +75,44 @@ et 14 (Nombre, Tendance, Jauge, Progression) ne sont que rappelés ou renvoyés 
 10. Boucle d'attente sur « terminé » dans le journal de `rendu_parallele.py` : « segments terminés » arrive avant
     l'assemblage final ; attendre la fin du processus.
 
-## Reste imparfait (voir `fiche.json > ecarts_connus`)
-Voir la fiche.
+11. Bulle d'URL de Chrome malgré `sans_bulle_url` quand un clic navigue et que le routeur redessine un **nouveau** lien
+    sous le curseur immobile (aucun `mouseover`) : **outil générique modifié**, `outils/enregistrement/sans_bulle_url.js`
+    masque à chaque image, pendant 3 s après chaque clic, tout lien survolé (`a[href]:hover`). Sans effet sur les sélecteurs.
+12. `W('loc1', 'Admin')` accroché à « administrateur » (même racine) : préciser l'occurrence, sinon le geste part 2,6 s
+    trop tôt et laisse voir la page Admin > Général (et l'URL du site, masquée à l'affichage).
 
-## Temps et modèles
-À compléter en fin de session.
+## Contrôle qualité
+QA (Opus 5.5, `high`, 11 min) sur v2 : 2 bloquants (bulle d'URL, page Général avec l'URL du site), 6 à corriger
+(camembert jamais sauvegardé alors que la voix dit « chaque carte garde ses réglages », champs Min / Max annoncés mais
+non montrés, survols de l'ordre des règles inversés, « Ses onglets » sans antécédent, titre automatique jamais expliqué,
+4 s d'écran fixe pendant un renvoi), 22 mineurs. Tous les bloquants et à-corriger traités, ainsi que 14 mineurs (Tab qui
+laisse un champ sélectionné, curseur sur « Terminé » après la roue dentée, infobulles parasites, point du taux survolé,
+« Le » → « Activé », € sur la carte Nombre, fin à 0,5 s, easing des zooms, zoom du graphique combiné scindé…) : 5 répliques
+réécrites et régénérées seules (528 caractères), prise 3, rendu final, contrôle des passages corrigés image par image.
+
+## Reste imparfait
+Voir `fiche.json > ecarts_connus`.
+
+## Temps et modèles (horloge murale, 02/12/2026, départ ≈ 07:25 UTC)
+
+| Phase | Qui (modèle, effort) | Durée |
+|---|---|---|
+| Lecture des consignes, installation, Metabase 0.65.8 neuf, configuration FR, glossaire 0.65.8 | principal (Opus 5.5, effort de la session) | 15 min |
+| Recherche (doc_fr, metabase.com docs + Learn) | sous-agent web (modèle de la session) + principal | 5 min, en parallèle |
+| 8 sondes de l'interface, modèles aux colonnes renommées, `plan.py`, `scenes.js` (≈ 200 gestes), 2 TERMINÉ | principal | 45 min |
+| Rédaction voyante : 65 répliques, sous-titres, textes des cartes, 0 bloquant | **Rédacteur voyant** (Opus 5.5, `high`, 9 min 30, 214 k jetons) | en parallèle |
+| `cartes.py`, `montage.py`, `mots.py`, prise d'essai et rendu d'essai | principal | 25 min |
+| Allongement utile (10 répliques), sondes Localisation, 2 TERMINÉ `--explore`, glossaire 0 bloquant | principal | 20 min |
+| Voix : 74 répliques, recalage de la chronologie, mots horodatés, prise 1, rendu v1, revue | principal | 35 min |
+| Prise 2, rendu v2 | principal | 25 min |
+| Contrôle qualité | **QA** (Opus 5.5, `high`, 11 min, 295 k jetons) | 11 min |
+| Corrections, 5 répliques régénérées, prise 3, rendu final, contrôle, livraison | principal | ≈ 50 min |
+
+Rôles non utilisés : pas de sous-agent Analyse (pas d'original) ; pas de « scénario par partie » en sous-agents : un seul
+Metabase partagé et un état qui se transmet d'une partie à l'autre (la question des ventes est modifiée en parties 2, 3
+et 4) rendaient le travail en parallèle plus coûteux que le gain ; les sondes ont rendu l'écriture séquentielle rapide.
+Voix générée par le principal (une commande, `generer_voix_api.py`), sans sous-agent Haiku.
+
+ElevenLabs : 1 réplique test + 73 répliques en une prise (5 590 caractères) + 5 réécritures après QA (528 caractères) :
+≈ 6 100 caractères envoyés, aucune régénération « pour voir ». Compteur de l'offre (partagé avec les sessions sœurs) :
+98 695 → 103 625 / 131 000 (**+4 930** facturés pendant la session, sœurs comprises).
