@@ -1,0 +1,589 @@
+{
+ "description": "Titres courts des miniatures d'ouverture et réglages de fin pour outils/montage/habiller.py --lot. titre = playlists.json ; titre_miniature = 2 lignes au plus (\\n force la coupure) ; playlist_miniature = pastille affichée ; fin = remplacer | garder | contenu (voir l'en-tête de habiller.py) ; effacer = rectangle du titre de la carte récapitulative gardée ; vignette = instant (s) de l'image montrée dans la miniature ; habiller=false : hors périmètre de la passe F1 (refaite par une autre session : choisir fin et vignette à ce moment-là).",
+ "videos": [
+  {
+   "fichier": "1-debutant/01 - Metabase en 2 minutes - la visite express de l'outil.mp4",
+   "playlist": "Débutant",
+   "titre": "Metabase en 2 minutes : la visite express de l'outil",
+   "titre_miniature": "Metabase en 2 minutes",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/02 - Démo Metabase en 5 minutes - des données au tableau de bord partagé.mp4",
+   "playlist": "Débutant",
+   "titre": "Démo Metabase en 5 minutes : des données au tableau de bord partagé",
+   "titre_miniature": "Démo Metabase en 5 minutes",
+   "playlist_miniature": "Débutant",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "1-debutant/03 - Concepts clés de Metabase - questions, tableaux de bord et collections.mp4",
+   "playlist": "Débutant",
+   "titre": "Concepts clés de Metabase : questions, tableaux de bord et collections",
+   "titre_miniature": "Les concepts clés de Metabase",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/04 - Trouver ses données dans Metabase - recherche, palette et collections.mp4",
+   "playlist": "Débutant",
+   "titre": "Trouver ses données dans Metabase : recherche, palette et collections",
+   "titre_miniature": "Trouver ses données",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/05 - Poser une question dans Metabase avec l'éditeur graphique.mp4",
+   "playlist": "Débutant",
+   "titre": "Poser une question dans Metabase avec l'éditeur graphique",
+   "titre_miniature": "Poser une question",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/06 - Filtrer des données dans Metabase - texte, nombres, dates, booléens.mp4",
+   "playlist": "Débutant",
+   "titre": "Filtrer des données dans Metabase : texte, nombres, dates, booléens",
+   "titre_miniature": "Filtrer des données",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/07 - Résumer des données dans Metabase - nombre, somme, cumul, par date.mp4",
+   "playlist": "Débutant",
+   "titre": "Résumer des données dans Metabase : nombre, somme, cumul, par date",
+   "titre_miniature": "Résumer des données",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/08 - Choisir le bon graphique dans Metabase - 4 familles de visualisation.mp4",
+   "playlist": "Débutant",
+   "titre": "Choisir le bon graphique dans Metabase : 4 familles de visualisation",
+   "titre_miniature": "Choisir le bon graphique",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/09 - Graphique en barres dans Metabase - créer, trier, régler, empiler.mp4",
+   "playlist": "Débutant",
+   "titre": "Graphique en barres dans Metabase : créer, trier, régler, empiler",
+   "titre_miniature": "Le graphique en barres",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/10 - Graphique en barres épuré dans Metabase - devise, valeurs, tri.mp4",
+   "playlist": "Débutant",
+   "titre": "Graphique en barres épuré dans Metabase : devise, valeurs, tri",
+   "titre_miniature": "Un graphique en barres épuré",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/11 - Graphique en anneau dans Metabase en moins de 45 secondes.mp4",
+   "playlist": "Débutant",
+   "titre": "Graphique en anneau dans Metabase en moins de 45 secondes",
+   "titre_miniature": "Le graphique en anneau",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/12 - Camembert lisible dans Metabase - pourcentages, secteurs et couleurs.mp4",
+   "playlist": "Débutant",
+   "titre": "Camembert lisible dans Metabase : pourcentages, secteurs et couleurs",
+   "titre_miniature": "Un camembert lisible",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/13 - Tableau croisé dynamique dans Metabase - lignes, colonnes, totaux.mp4",
+   "playlist": "Débutant",
+   "titre": "Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux",
+   "titre_miniature": "Le tableau croisé dynamique",
+   "playlist_miniature": "Débutant",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "1-debutant/14 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4",
+   "playlist": "Débutant",
+   "titre": "Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression",
+   "titre_miniature": "Les cartes d'indicateurs",
+   "playlist_miniature": "Débutant",
+   "fin": "garder",
+   "effacer": [
+    966,
+    233,
+    1651,
+    311
+   ]
+  },
+  {
+   "fichier": "1-debutant/15 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4",
+   "playlist": "Débutant",
+   "titre": "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF",
+   "titre_miniature": "Créer un tableau de bord",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/16 - Enregistrer une question dans un tableau de bord Metabase.mp4",
+   "playlist": "Débutant",
+   "titre": "Enregistrer une question dans un tableau de bord Metabase",
+   "titre_miniature": "Enregistrer dans\nun tableau de bord",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/17 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4",
+   "playlist": "Débutant",
+   "titre": "Filtres de tableau de bord Metabase : créer, relier et configurer",
+   "titre_miniature": "Les filtres de tableau de bord",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/18 - Filtre booléen sur un tableau de bord Metabase - vrai ou faux.mp4",
+   "playlist": "Débutant",
+   "titre": "Filtre booléen sur un tableau de bord Metabase : vrai ou faux",
+   "titre_miniature": "Le filtre booléen\nvrai ou faux",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/19 - Regroupement temporel - un tableau de bord Metabase par mois ou année.mp4",
+   "playlist": "Débutant",
+   "titre": "Regroupement temporel : un tableau de bord Metabase par mois ou année",
+   "titre_miniature": "Regroupement\ntemporel",
+   "playlist_miniature": "Débutant",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "1-debutant/20 - Filtres sur les cartes et les titres d'un tableau de bord Metabase.mp4",
+   "playlist": "Débutant",
+   "titre": "Filtres sur les cartes et les titres d'un tableau de bord Metabase",
+   "titre_miniature": "Filtrer cartes\net titres",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/21 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4",
+   "playlist": "Débutant",
+   "titre": "Exporter les données d'un tableau de bord Metabase vers Excel ou CSV",
+   "titre_miniature": "Exporter vers Excel ou CSV",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/22 - Lien public Metabase - partager un tableau de bord sans compte.mp4",
+   "playlist": "Débutant",
+   "titre": "Lien public Metabase : partager un tableau de bord sans compte",
+   "titre_miniature": "Partager par lien public",
+   "playlist_miniature": "Débutant",
+   "fin": "garder",
+   "effacer": [
+    956,
+    229,
+    1641,
+    307
+   ]
+  },
+  {
+   "fichier": "1-debutant/23 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4",
+   "playlist": "Débutant",
+   "titre": "Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail",
+   "titre_miniature": "S'abonner à un tableau de bord",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/24 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4",
+   "playlist": "Débutant",
+   "titre": "Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint",
+   "titre_miniature": "Créer une alerte",
+   "playlist_miniature": "Débutant",
+   "fin": "garder",
+   "effacer": [
+    876,
+    193,
+    1561,
+    271
+   ]
+  },
+  {
+   "fichier": "1-debutant/25 - Raccourcis clavier Metabase - aller plus vite partout.mp4",
+   "playlist": "Débutant",
+   "titre": "Raccourcis clavier Metabase : aller plus vite partout",
+   "titre_miniature": "Les raccourcis clavier",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "2-intermediaire/01 - De Power BI à Metabase - retrouver vos habitudes étape par étape.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "De Power BI à Metabase : retrouver vos habitudes étape par étape",
+   "titre_miniature": "De Power BI à Metabase",
+   "playlist_miniature": "Avancé",
+   "note": "part en fin de playlist Avancé (REFONTE_2026-12)",
+   "fin": "remplacer",
+   "vignette": 180.0
+  },
+  {
+   "fichier": "2-intermediaire/02 - Expressions personnalisées Metabase - calculer, filtrer en OU, résumer.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Expressions personnalisées Metabase : calculer, filtrer en OU, résumer",
+   "titre_miniature": "Les expressions personnalisées",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/03 - Colonnes personnalisées Metabase - texte, dates, calculs, conditions.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Colonnes personnalisées Metabase : texte, dates, calculs, conditions",
+   "titre_miniature": "Les colonnes personnalisées",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Éditeur d'expressions Metabase : formatage, fonctions, autocomplétion",
+   "titre_miniature": "L'éditeur d'expressions",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/05 - Fonction if dans Metabase - des conditions comme dans Excel.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Fonction if dans Metabase : des conditions comme dans Excel",
+   "titre_miniature": "La fonction if",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/06 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Réutiliser ses agrégations dans Metabase : meilleur mois par année",
+   "titre_miniature": "Réutiliser ses agrégations",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/07 - Jointures dans Metabase - de RECHERCHEX à la base de données.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Jointures dans Metabase : de RECHERCHEX à la base de données",
+   "titre_miniature": "Comprendre les jointures",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/08 - Jointure sur une expression personnalisée dans Metabase.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Jointure sur une expression personnalisée dans Metabase",
+   "titre_miniature": "Joindre sur une expression",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/09 - Modèles Metabase - une source de données propre et réutilisable.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Modèles Metabase : une source de données propre et réutilisable",
+   "titre_miniature": "Les modèles",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "2-intermediaire/10 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Métriques Metabase : un calcul officiel, défini une fois pour tous",
+   "titre_miniature": "Les métriques",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/11 - Importer un fichier CSV dans Metabase - préparer, charger, compléter.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Importer un fichier CSV dans Metabase : préparer, charger, compléter",
+   "titre_miniature": "Importer un fichier CSV",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/12 - Plusieurs regroupements par date dans Metabase - année, mois, heure.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Plusieurs regroupements par date dans Metabase : année, mois, heure",
+   "titre_miniature": "Regroupements\nmultiples par date",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "2-intermediaire/13 - Cartes géographiques Metabase - épingles, régions, carte de chaleur.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Cartes géographiques Metabase : épingles, régions, carte de chaleur",
+   "titre_miniature": "Les cartes géographiques",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "2-intermediaire/14 - Mettre en valeur une seule barre dans un graphique Metabase.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Mettre en valeur une seule barre dans un graphique Metabase",
+   "titre_miniature": "Mettre en valeur une barre",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "2-intermediaire/15 - Graphique d'une année sur l'autre dans Metabase avec Offset.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Graphique d'une année sur l'autre dans Metabase avec Offset",
+   "titre_miniature": "D'une année sur l'autre",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "2-intermediaire/16 - Infobulles personnalisées dans Metabase - ajouter du contexte.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Infobulles personnalisées dans Metabase : ajouter du contexte",
+   "titre_miniature": "Les infobulles personnalisées",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "contenu"
+  },
+  {
+   "fichier": "2-intermediaire/17 - Figer lignes et colonnes, séparer les séries dans Metabase.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Figer lignes et colonnes, séparer les séries dans Metabase",
+   "titre_miniature": "Figer les lignes,\nséparer les séries",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "2-intermediaire/18 - Diagramme de Sankey dans Metabase - visualiser un parcours.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Diagramme de Sankey dans Metabase : visualiser un parcours",
+   "titre_miniature": "Le diagramme de Sankey",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "2-intermediaire/19 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Boîte à moustaches dans Metabase : voir la distribution des données",
+   "titre_miniature": "La boîte à moustaches",
+   "playlist_miniature": "Intermédiaire",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "2-intermediaire/20 - Graphiques trompeurs - 6 pièges à éviter dans vos analyses Metabase.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Graphiques trompeurs : 6 pièges à éviter dans vos analyses Metabase",
+   "titre_miniature": "Les graphiques trompeurs",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Combiner des graphiques dans un tableau de bord Metabase",
+   "titre_miniature": "Combiner des graphiques",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/22 - Comportement au clic dans Metabase - filtrer tout le tableau de bord.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Comportement au clic dans Metabase : filtrer tout le tableau de bord",
+   "titre_miniature": "Le comportement au clic",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/23 - Tableaux de bord interactifs Metabase - filtres liés et liens au clic.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Tableaux de bord interactifs Metabase : filtres liés et liens au clic",
+   "titre_miniature": "Tableaux de bord interactifs",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/24 - Événements sur un tableau de bord Metabase - expliquer les pics.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Événements sur un tableau de bord Metabase : expliquer les pics",
+   "titre_miniature": "Les événements",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/25 - Documents Metabase - raconter vos données avec texte et graphiques.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Documents Metabase : raconter vos données avec texte et graphiques",
+   "titre_miniature": "Les documents",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "2-intermediaire/26 - Mode Recherche de Metabase - l'IA explique une hausse soudaine.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Mode Recherche de Metabase : l'IA explique une hausse soudaine",
+   "titre_miniature": "Le mode Recherche de l'IA",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+  },
+  {
+   "fichier": "3-avance/01 - Comment Metabase interroge votre base - SQL, synchronisation, cache.mp4",
+   "playlist": "Avancé",
+   "titre": "Comment Metabase interroge votre base : SQL, synchronisation, cache",
+   "titre_miniature": "Comment Metabase\ninterroge votre base",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4",
+   "playlist": "Avancé",
+   "titre": "Éditeur SQL de Metabase : écrire et visualiser sa première requête",
+   "titre_miniature": "L'éditeur SQL",
+   "playlist_miniature": "Avancé",
+   "fin": "garder",
+   "effacer": [
+    966,
+    233,
+    1651,
+    311
+   ]
+  },
+  {
+   "fichier": "3-avance/03 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
+   "playlist": "Avancé",
+   "titre": "Paramètres SQL dans Metabase : variables, listes, filtres facultatifs",
+   "titre_miniature": "Les paramètres SQL",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/04 - Variable SQL à plusieurs valeurs dans Metabase avec IN.mp4",
+   "playlist": "Avancé",
+   "titre": "Variable SQL à plusieurs valeurs dans Metabase avec IN",
+   "titre_miniature": "Variable SQL\nà plusieurs valeurs",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/05 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
+   "playlist": "Avancé",
+   "titre": "Filtres de champ Metabase : des filtres intelligents pour le SQL",
+   "titre_miniature": "Les filtres de champ",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/06 - Regroupement temporel en SQL dans Metabase - année, trimestre, mois.mp4",
+   "playlist": "Avancé",
+   "titre": "Regroupement temporel en SQL dans Metabase : année, trimestre, mois",
+   "titre_miniature": "Regroupement temporel en SQL",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4",
+   "playlist": "Avancé",
+   "titre": "Relier un filtre de tableau de bord à une question SQL Metabase",
+   "titre_miniature": "Relier un filtre\nà une question SQL",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/08 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4",
+   "playlist": "Avancé",
+   "titre": "Extraits SQL Metabase avec paramètres : des filtres réutilisables",
+   "titre_miniature": "Extraits SQL avec paramètres",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/09 - Metabot, l'assistant IA de Metabase - questions, graphiques et SQL.mp4",
+   "playlist": "Avancé",
+   "titre": "Metabot, l'assistant IA de Metabase : questions, graphiques et SQL",
+   "titre_miniature": "Metabot, l'assistant IA",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/10 - Générer du SQL avec l'IA dans Metabase, même en auto-hébergé.mp4",
+   "playlist": "Avancé",
+   "titre": "Générer du SQL avec l'IA dans Metabase, même en auto-hébergé",
+   "titre_miniature": "Générer du SQL avec l'IA",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/11 - Connecter une base de données à Metabase - PostgreSQL pas à pas.mp4",
+   "playlist": "Avancé",
+   "titre": "Connecter une base de données à Metabase : PostgreSQL pas à pas",
+   "titre_miniature": "Connecter une base de données",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/12 - Groupes et autorisations Metabase - décider qui voit quoi.mp4",
+   "playlist": "Avancé",
+   "titre": "Groupes et autorisations Metabase : décider qui voit quoi",
+   "titre_miniature": "Groupes et autorisations",
+   "playlist_miniature": "Avancé",
+   "fin": "garder",
+   "effacer": [
+    956,
+    219,
+    1641,
+    297
+   ]
+  },
+  {
+   "fichier": "3-avance/13 - Studio de données Metabase - transformations, définitions, dépendances.mp4",
+   "playlist": "Avancé",
+   "titre": "Studio de données Metabase : transformations, définitions, dépendances",
+   "titre_miniature": "Le Studio de données",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/14 - Transformations Metabase - un pipeline de données en SQL ou Python.mp4",
+   "playlist": "Avancé",
+   "titre": "Transformations Metabase : un pipeline de données en SQL ou Python",
+   "titre_miniature": "Les transformations",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/15 - Transformations Metabase - index, données en retard, réexécution.mp4",
+   "playlist": "Avancé",
+   "titre": "Transformations Metabase : index, données en retard, réexécution",
+   "titre_miniature": "Transformations :\nindex et réexécution",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  },
+  {
+   "fichier": "3-avance/16 - Bibliothèque Metabase - publier les données officielles de l'équipe.mp4",
+   "playlist": "Avancé",
+   "titre": "Bibliothèque Metabase : publier les données officielles de l'équipe",
+   "titre_miniature": "La Bibliothèque",
+   "playlist_miniature": "Avancé",
+   "fin": "remplacer"
+  }
+ ]
+}
