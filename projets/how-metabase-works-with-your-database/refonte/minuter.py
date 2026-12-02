@@ -16,9 +16,9 @@ script.update({'L55': {'texte': "Voilà un aperçu rapide des façons dont Metab
                'L56': {'texte': "La documentation de Metabase détaille chacun de ces processus."},
                'L57': {'texte': "À bientôt !"}})
 # (id, pause avant) ; N8a suit une coupe vers le Studio, N9 le retour au schéma
-ORDRE = [('N3', 0.55), ('N4', 0.45), ('N5', 0.45), ('N6', 0.6), ('N7', 0.45), ('N8a', 1.0), ('N8b', 0.45), ('N8c', 0.45),
-         ('N9', 0.95), ('N10', 0.55), ('N11', 0.4), ('N12', 0.5), ('L55', 0.75), ('L56', 0.5), ('L57', 0.5)]
-EXEC = 6.3      # durée laissée à l'exécution réelle de la transformation (clic -> « Exécuté avec succès ») avant N8c
+ORDRE = [('N3', 0.3), ('N4', 0.45), ('N5', 0.45), ('N6', 0.6), ('N7', 0.45), ('N8a', 0.6), ('N8b', 0.45), ('N8c', 0.45),
+         ('N9', 0.6), ('N10', 0.55), ('N11', 0.4), ('N12', 0.5), ('L55', 0.75), ('L56', 0.5), ('L57', 0.5)]
+EXEC = 5.4      # durée laissée à l'exécution réelle de la transformation (clic -> « Exécuté avec succès ») avant N8c
 
 
 def audio(f):

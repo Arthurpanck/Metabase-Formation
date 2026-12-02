@@ -40,7 +40,7 @@ python3 outils/montage/rendu_parallele.py --projet projets/how-metabase-works-wi
 ```
 
 ## Refonte de décembre 2026 (version « formation en entreprise », Avancé 01)
-Livrée : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:26). Blancs resserrés, 7 répliques
+Livrée : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:23). Blancs resserrés, 7 répliques
 régénérées, fin « persistance des modèles » remplacée par une partie **modèles vs transformations** (schéma + Studio de
 données filmé), fin commune. Tout est dans `refonte/` ; méthode et pièges : `RETEX_session.md`.
 ```bash

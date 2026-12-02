@@ -1,6 +1,6 @@
 # Avancé 01 — Comment Metabase interroge votre base (refonte de décembre 2026)
 
-Vidéo : [`avance-01-comment-metabase-interroge.mp4`](avance-01-comment-metabase-interroge.mp4) — **6:26** (386,0 s ; avant : 7:12, 431,9 s), 1920×1080, 30 i/s, −16,3 LUFS, voix Clémence.
+Vidéo : [`avance-01-comment-metabase-interroge.mp4`](avance-01-comment-metabase-interroge.mp4) — **6:23** (383,3 s ; avant : 7:12, 431,9 s), 1920×1080, 30 i/s, −16,3 LUFS, voix Clémence.
 Remplace : `3-avance/01 - Comment Metabase interroge votre base - SQL, synchronisation, cache.mp4`.
 Projet : `projets/how-metabase-works-with-your-database/` (sous-dossier `refonte/` ; retour d'expérience dans `RETEX_session.md`).
 
@@ -49,19 +49,19 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/datab
 | 1:17 | L'éditeur graphique : briques, « Voir ces enregistrements », calendrier, graphique automatique, « Afficher le SQL » |
 | 2:12 | Comment Metabase connaît vos colonnes : synchronisation et analyse |
 | 2:57 | La base de l'application |
-| 3:32 | La mise en cache |
+| 3:31 | La mise en cache |
 | 4:30 | Modèles et transformations : le modèle dans Metabase (passage filmé « Orders + People ») |
-| 4:48 | Sur le schéma : le modèle vit dans Metabase, ne stocke rien, est recalculé à chaque requête (une vue) |
-| 5:08 | La transformation écrit une vraie table dans votre base ; à la demande, planifiée, incrémentale |
-| 5:24 | Démonstration : transformation « Ventes mensuelles » dans le Studio de données, « Exécuter maintenant », table `ventes_mensuelles` lue par une question |
-| 5:44 | Les questions lisent une table déjà calculée |
-| 5:50 | Lequel choisir ? Tableau comparatif dessiné |
-| 6:05 | Les deux ensemble : transformation → table → modèle |
-| 6:13 | Conclusion, puis animation de fin commune |
+| 4:47 | Sur le schéma : le modèle vit dans Metabase, ne stocke rien, est recalculé à chaque requête (une vue) |
+| 5:06 | La transformation écrit une vraie table dans votre base ; à la demande, planifiée, incrémentale |
+| 5:23 | Démonstration : transformation « Ventes mensuelles » dans le Studio de données, « Exécuter maintenant », table `ventes_mensuelles` lue par une question |
+| 5:41 | Les questions lisent une table déjà calculée |
+| 5:47 | Lequel choisir ? Tableau comparatif dessiné |
+| 6:02 | Les deux ensemble : transformation → table → modèle |
+| 6:10 | Conclusion, puis animation de fin commune |
 
 ## Ce qui a changé
 
-1. **Blancs resserrés** : 88 coupes sur image fixe (image identique de part et d'autre, contrôlée bloc par bloc), soit ≈ 94 s retirées avant la nouvelle partie ; pauses entre phrases ramenées à ≈ 0,5 s (médiane 0,54 s). Les tracés du schéma qui restaient longs sans voix sont accélérés au plus ×2 (8 passages) ; les gestes dans Metabase gardent leur tempo.
+1. **Blancs resserrés** : 86 coupes sur image fixe (image identique de part et d'autre, contrôlée bloc par bloc), soit ≈ 95 s retirées avant la nouvelle partie ; pauses entre phrases ramenées à ≈ 0,5 s (médiane 0,54 s). Les tracés du schéma qui restaient longs sans voix sont accélérés au plus ×2 (7 passages) ; les gestes dans Metabase gardent leur tempo.
 2. **Intonations** : 7 répliques régénérées (une génération chacune), voir le tableau ci-dessous.
 3. **Nouvelle partie « modèles vs transformations »** (≈ 1 min 40) sur le même schéma lumineux (même page d'animation, mêmes traits et couleurs : rose = modèle, jaune = transformation), avec un passage réellement filmé en mode clair dans le Studio de données (transformation exécutée pour de vrai sur un entrepôt PostgreSQL, table produite puis ouverte dans une question), un tableau comparatif dessiné et le schéma « transformation → table → modèle ».
 4. **La « persistance des modèles » est retirée** : elle brouillait justement la distinction demandée (un modèle persisté est écrit dans la base). Le modèle est présenté comme calculé à la demande, la transformation comme ce qui écrit une table.
@@ -81,8 +81,19 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/datab
 
 ## Écarts connus
 
-- Quelques pauses restent entre 0,8 et 1,6 s là où l'image bouge (tracé du schéma déjà accéléré, curseur dans Metabase) ; aucune coupe n'est faite pendant un mouvement.
+- Quelques pauses restent entre 0,8 et 2,5 s là où l'image bouge (tracé du schéma déjà accéléré, curseur dans Metabase) ; aucune coupe n'est faite pendant un mouvement.
 - Passage Studio de données : les entrées marquées d'un diamant (fonctions non disponibles chez nous) et « Data actions » (non traduit) sont masquées dans la barre latérale ; dates de la table au format « avril 1, 2025 » (format de Metabase en français) ; titre « Ventes Mensuelles » (nom d'affichage généré par Metabase).
-- L'exécution réelle de la transformation (≈ 5 s) est un peu resserrée au montage pour tomber sur la voix.
+- L'exécution réelle de la transformation (≈ 5 s) est un peu resserrée au montage pour tomber sur la voix ; le chargement de la table (« Chargement… ») est retiré.
+- Les tracés de la nouvelle partie ont été filmés au ralenti ×6 puis remis à vitesse normale (le navigateur ne peignait le schéma qu'à ≈ 5 i/s en temps réel).
+- « Ainsi, quand vous créez une question… » suit la phrase sur Postgres : le « Ainsi » renvoie à la synchronisation expliquée juste avant (pas régénéré pour ne pas dépenser une prise de plus).
 - Données de la démonstration : copie des tables Orders et Products de la base d'exemple dans un PostgreSQL local nommé « Entrepôt de données ».
 - « Postgres » est prononcé à la française (« Postgrès »).
+
+## Contrôle qualité
+
+Sous-agent QA (Opus, effort élevé) sur la 1ʳᵉ version : aucun bloquant ; 69 coupes et 8 zones accélérées mesurées sans
+saut visible, voix sans mot tronqué ni chevauchement, propos modèle / transformation jugé exact, aucune mention interdite.
+Corrigé ensuite : tracés de la nouvelle partie saccadés (prise refaite au ralenti), flash vide au raccord, pauses aux
+raccords du Studio, chargement de la table, pause R3 → R4, « calculée à l'avance », table reliée à la base, crêtes des
+nouvelles voix (−1,4 dBFS au maximum sur toute la vidéo). Vérifié après correction : raccord net, tracés à 30 i/s,
+transcription complète de la nouvelle partie, −16,4 LUFS.

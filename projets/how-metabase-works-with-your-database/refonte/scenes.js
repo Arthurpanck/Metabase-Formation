@@ -46,8 +46,20 @@ module.exports = (M) => {
   const deja = ['t_metabase', 'g_axe_y', 'g_axe_x', 'g_courbe', 'c_votre', 't_votre', 'f_requete', 't_requete', 'f_resultats',
     't_resultats', 't_sql', 't_editeur', 't_et', 'c_appli', 't_appli', 'f_meta', 't_meta', 'f_appli', 't_cache'];
   let masques = [];
+  // Prise du schéma AU RALENTI (×LENT) : Chromium ne peint les lueurs SVG qu'≈ 5 fois par seconde en rendu logiciel ; au
+  // ralenti, chaque image du rendu final est une nouvelle peinture. Transitions CSS ralenties par CDP
+  // (Animation.setPlaybackRate), durées JS par window.LENT ; les ancres gardent les instants de la vidéo, composer.py recale.
+  const LENT = M.DEBUG ? 1 : 6;
+  let ralenti = null, cdp = null;
+  async function vitesse(lent, t) {
+    if (!cdp) { cdp = await P().context().newCDPSession(P()); await cdp.send('Animation.enable'); }
+    await cdp.send('Animation.setPlaybackRate', { playbackRate: lent ? 1 / LENT : 1 });
+    await P().evaluate(l => { window.LENT = l; }, lent ? LENT : 1).catch(() => {});
+    if (lent) { M.recaler(t); ralenti = { tb: t }; } else { ralenti = null; M.recaler(t); }
+  }
+  const attendre = (t) => ralenti ? at(ralenti.tb + (t - ralenti.tb) * LENT) : at(t);
   async function etape(t, id, dur) {
-    await at(t);
+    await attendre(t);
     await P().evaluate(([i, d]) => window.etape(i, d), [id, dur ?? null]);
     if (!/^(montrer|flux|effacer|masquer|afficher|estomper|page)/.test(id)) deja.push(id);
     if (id.startsWith('masquer:')) masques.push(...id.slice(8).split(','));
@@ -92,6 +104,7 @@ module.exports = (M) => {
     // 0 → fin de N7 : le modèle (rose, côté Metabase), puis la transformation (jaune, qui écrit une table dans la base)
     async r_schema1() {
       await miseEnPlace();
+      await vitesse(true, 0);
       anchor(0); await shot('depart');
       await etape(0.15, 'masquer:' + APPLI);
       // N3 « Sur notre schéma, le modèle vit dans Metabase. On y soigne les métadonnées : noms, descriptions, types de colonnes. »
@@ -123,11 +136,13 @@ module.exports = (M) => {
       await etape(T('N7', 'planification', 0, -0.1), 't_planif2', 0.8);
       await etape(T('N7', 'incrementale', 0, -0.1), 't_incr', 1.0); await shot('incr');
       await etape(T('N7', 'nouvelles'), 'montrer:g_table,t_table');
+      const c1 = FIN('N7') + 0.25;
+      await attendre(c1 - 0.04); await vitesse(false, c1 - 0.04);   // retour au temps réel juste avant la coupe
     },
     // N8a-N8c : une vraie transformation dans le Studio de données (mode clair)
     async r_studio() {
       const p = P();
-      await coupe(FIN('N7') + 0.35, `/data-studio/transforms/${ids.transformation}`, async () => {
+      await coupe(FIN('N7') + 0.25, `/data-studio/transforms/${ids.transformation}`, async () => {
         await p.getByText('Ventes mensuelles').first().waitFor({ timeout: 30000 });
         await p.evaluate(masquerPro);
         await p.locator('.cm-content, [data-testid="native-query-editor"]').first().waitFor({ timeout: 15000 }).catch(() => {});
@@ -152,15 +167,20 @@ module.exports = (M) => {
       await hoverAt(T('N8c', 'table', 0, 0.1), lien, { dur: 0.8 });
       await shot('cible');
       await clickAt(T('N8c', 'question', 0, -0.1), lien, { dur: 0.3 });
+      // chargement de la question (« Chargement… ») invisible au montage : deux ancres de part et d'autre d'une image
+      const [ga, gb] = grille(T('N8c', 'question', 0, 0.2));
+      anchor(ga);
       await p.getByText('Ventes', { exact: false }).first().waitFor({ timeout: 20000 });
       await p.locator('[data-testid="cell-data"], [role="gridcell"]').first().waitFor({ timeout: 20000 }).catch(() => {});
-      anchor(T('N8c', 'comme', 0, 0.0));
+      await sleep(250);
+      anchor(gb); M.recaler(gb);
       await p.mouse.move(1300, 700);
       await shot('table_lue');
     },
     // N9-N12 puis conclusion : retour au schéma, tableau comparatif, « les deux ensemble », schéma complet
     async r_schema2() {
-      await coupe(FIN('N8c') + 0.4, '/anim-fr/anim.html', pret);
+      await coupe(FIN('N8c') + 0.3, '/anim-fr/anim.html', pret);
+      await vitesse(true, grille(FIN('N8c') + 0.3)[1]);
       // N9 « Vos questions lisent donc une table déjà calculée : c'est rapide, même sur de gros volumes. »
       await etape(T('N9', 'lisent', 0, -0.1), 'montrer:g_table,t_table');
       await etape(T('N9', 'table', 0, 0.0), 'flux:f_resultats:jaune');
@@ -196,7 +216,7 @@ module.exports = (M) => {
       await etape(T('L55', null, 0, -0.3), 'page:1');
       await etape(T('L55', 'metabase', 0, 0.0), 'montrer:t_metabase,' + graphe);
       await etape(T('L55', 'base', 0, 0.0), 'montrer:c_votre,t_votre'); await shot('fin');
-      await at(MIN.fin + 1.0); anchor(MIN.fin + 1.0);   // marge : la fin commune (ajouter_fin.py) coupe 0,9 s après « À bientôt ! »
+      await attendre(MIN.fin + 1.0); anchor(MIN.fin + 1.0);   // marge : la fin commune (ajouter_fin.py) coupe 0,9 s après « À bientôt ! »
     },
   };
 };

@@ -78,7 +78,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
     recalc: 'recalculé à chaque requête', transfo: 'Transformation', planif: 'à la demande', planif2: 'ou planifiée', incr: 'incrémentale',
     table: 'nouvelle table', ensemble: 'Ensemble :',
     g_ou: 'dans Metabase', d_ou: 'dans votre base', g_nature: 'une vue', d_nature: 'une vraie table',
-    g_calcul: 'recalculé à chaque requête', d_calcul: 'calculée une fois, planifiée', g_atout1: 'simple et souple',
+    g_calcul: 'recalculé à chaque requête', d_calcul: 'calculée à l\'avance', g_atout1: 'simple et souple',
     d_atout1: 'rapide sur de gros volumes', g_atout2: 'toujours à jour', d_atout2: 'réutilisable hors Metabase'
   }, window.TEXTES || {});
   const DX = -50, DY = 0;          // décalage global : le schéma est recentré (pas de présentatrice à gauche)
@@ -217,6 +217,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
   texte('t_incr', 'jaune', 'incr', 1278, 336, 38);
   fleche('f_transfo', 'jaune', [[1356, 396], [1374, 466], [1336, 548], [1288, 588]], { taille: 22 });
   tableau('g_table', 'jaune', 1166, 596, 1326, 684);
+  ajout('g_table', chemin([[1166, 640], [1142, 643], [1117, 640]], 1));   // la table est reliée à la base : elle y est écrite
   texte('t_table', 'jaune', 'table', 1342, 612, 36);
   // page 2 : le tableau comparatif, puis « les deux ensemble »
   const P2 = ['p2_modele', 'p2_transfo', 'p2_vline', 'p2_hline'];
@@ -266,26 +267,27 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
     else for (const p of e.parts) { p.el.style.transition = 'none'; p.el.style.strokeDashoffset = p.len; }
   }
   const minuteurs = {};
+  const LENT = () => window.LENT || 1;   // prise au ralenti (refonte) : durées JS multipliées, comme les transitions CSS (CDP)
   /** surbrillance d'un ou plusieurs éléments (gestes de la présentatrice qui pointent) + halo derrière */
   function montrer(ids, duree = 1.6) {
     ids = [].concat(ids); const halo = document.getElementById('halo');
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const id of ids) {
       const e = E[id]; e.el.classList.add('vif'); clearTimeout(minuteurs[id]);
-      minuteurs[id] = setTimeout(() => e.el.classList.remove('vif'), duree * 1000);
+      minuteurs[id] = setTimeout(() => e.el.classList.remove('vif'), duree * 1000 * LENT());
       const b = e.el.getBoundingClientRect(); x0 = Math.min(x0, b.left); y0 = Math.min(y0, b.top); x1 = Math.max(x1, b.right); y1 = Math.max(y1, b.bottom);
     }
     const m = 70, w = x1 - x0 + 2 * m, h = y1 - y0 + 2 * m;
     Object.assign(halo.style, { left: (x0 - m) + 'px', top: (y0 - m) + 'px', width: w + 'px', height: h + 'px', opacity: 1 });
-    clearTimeout(minuteurs.__halo); minuteurs.__halo = setTimeout(() => { halo.style.opacity = 0; }, duree * 1000);
+    clearTimeout(minuteurs.__halo); minuteurs.__halo = setTimeout(() => { halo.style.opacity = 0; }, duree * 1000 * LENT());
   }
   /** point lumineux qui parcourt une flèche (la requête part, les résultats reviennent…) */
   function flux(id, duree = 1.4, n = 1, inverse = false, couleur = '') {
     const axe = E[id].axe, L = axe.getTotalLength();
     for (let k = 0; k < n; k++) {
       const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 7); c.setAttribute('class', 'point ' + couleur); points.appendChild(c);
-      const t0 = performance.now() + k * 350;
-      const pas = (now) => { const u = (now - t0) / (duree * 1000);
+      let t0 = null;   // instant de départ pris dans l'horloge des rAF (ralentie par CDP pendant la prise au ralenti : pas de LENT ici)
+      const pas = (now) => { if (t0 === null) t0 = now + k * 350; const u = (now - t0) / (duree * 1000);
         if (u < 0) { c.style.opacity = 0; return requestAnimationFrame(pas); }
         if (u >= 1) return c.remove();
         const e = u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; const p = axe.getPointAtLength((inverse ? 1 - e : e) * L);
@@ -306,6 +308,7 @@ svg { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: visi
       const p = e.page || 1; e.el.style.transition = 'opacity .7s ease, filter .35s ease, transform .35s ease';
       if (p === n && !MASQUES.has(id)) e.el.classList.remove('cache'); else e.el.classList.add('cache');
     }
+    points.style.display = n === 1 ? '' : 'none';   // points lumineux d'un flux encore en route : pas sur le tableau
   }
   window.etape = (id, dur) => {
     if (id.startsWith('montrer:')) return montrer(id.slice(8).split(','), dur ?? 1.6);

@@ -49,10 +49,18 @@ def bornes(a, seuil=-45):
     return v[0] * 480, (v[-1] + 1) * 480
 
 
+def limiter(a, lim=10 ** (-4.5 / 20)):
+    """crêtes ramenées à −4,5 dBFS comme les anciennes répliques : gain par blocs de 2 ms (min sur ±20 ms), interpolé"""
+    B = 96; n = -(-len(a) // B); p = np.pad(np.abs(a).max(1), (0, n * B - len(a))).reshape(n, B).max(1)
+    g = np.minimum(1, lim / np.maximum(p, 1e-9))
+    g = np.array([g[max(0, i - 10):i + 11].min() for i in range(n)])
+    return a * np.interp(np.arange(len(a)), np.arange(n) * B + B / 2, g)[:, None]
+
+
 def clip(f):
     """prise de voix rognée au silence (+ 20 ms), au niveau des autres répliques, fondus de 5 ms"""
     a = lire_audio(f); d0, d1 = bornes(a); a = a[max(0, d0 - 960):d1 + 960].copy()
-    a *= 10 ** ((CIBLE_LUFS - lufs(a)) / 20)
+    a *= 10 ** ((CIBLE_LUFS - lufs(a)) / 20); a = limiter(a)
     r = np.linspace(0, 1, 240)[:, None]; a[:240] *= r; a[-240:] *= r[::-1]
     return a
 
@@ -63,7 +71,7 @@ def voix():
     for cid, c in MIN['clips'].items():
         f = os.path.join(H, c['fichier'])
         a = lire_audio(f); d0 = int(c['coupe_debut'] * SR); a = a[d0:d0 + int(c['duree'] * SR)].copy()
-        if not cid.startswith('L'): a *= 10 ** ((CIBLE_LUFS - lufs(a)) / 20)       # L55-L57 : déjà au niveau (vidéo de départ)
+        if not cid.startswith('L'): a = limiter(a * 10 ** ((CIBLE_LUFS - lufs(a)) / 20))   # L55-L57 : déjà au niveau
         r = np.linspace(0, 1, 240)[:, None]; a[:240] *= r; a[-240:] *= r[::-1]
         i = int(c['debut'] * SR); out[i:i + len(a)] += a
     sh('ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', os.path.join(W, 'voix_refonte.wav'),
@@ -148,9 +156,10 @@ def final():
         o = int((pos[f] + (t * FPS - f)) * SPF); out[o:o + len(c)] += c[:len(out) - o]
     # 5. nouvelle partie
     a2 = lire_audio(V2)
-    n2 = int(float(sh('ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames',
-                      '-of', 'csv=p=0', V2).stdout))
-    a2 = np.pad(a2, ((0, max(0, n2 * SPF - len(a2))), (0, 0)))[:n2 * SPF]
+    im2 = petites(V2); n2 = len(im2)
+    # premières images de la prise : tableau encore vide (page du schéma pas encore peinte) -> retirées, son compris
+    SAUT2 = next(k for k in range(n2) if im2[k].mean() > 22)
+    a2 = np.pad(a2, ((0, max(0, n2 * SPF - len(a2))), (0, 0)))[SAUT2 * SPF:n2 * SPF]; n2 -= SAUT2
     son = np.concatenate([out, a2])
     wav = os.path.join(W, 'monte.wav')
     sh('ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_s16le', wav, input=son.astype(np.float32).tobytes())
@@ -166,13 +175,13 @@ def final():
         while True:
             b = dec.stdout.read(T)
             if len(b) < T: break
-            if choix is None or (k < len(choix) and choix[k]): enc.stdin.write(b)
+            if (choix is None and k >= SAUT2) or (choix is not None and k < len(choix) and choix[k]): enc.stdin.write(b)
             k += 1
         dec.wait()
     enc.stdin.close(); enc.wait()
     plan = {'coupe_vers_nouvelle_partie': round(COUPE / FPS, 3), 'debut_nouvelle_partie': round(len(idx) / FPS, 3),
             'coupes': coupes, 'acceleres': accel, 'retire_s': round((COUPE - len(idx)) / FPS, 2),
-            'repliques': {cid: round((pos[int(t * FPS)] + (t * FPS - int(t * FPS))) / FPS, 2) for t, c, cid in poses},
+            'saut_debut_nouvelle_partie': SAUT2, 'repliques': {cid: round((pos[int(t * FPS)] + (t * FPS - int(t * FPS))) / FPS, 2) for t, c, cid in poses},
             'duree': round(len(idx) / FPS + n2 / FPS, 2)}
     json.dump(plan, open(os.path.join(W, 'coupes.json'), 'w'), indent=1)
     print(f"{len(accel)} tracés accélérés ;", end=' ')

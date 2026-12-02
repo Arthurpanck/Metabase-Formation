@@ -1,7 +1,7 @@
 # Retour d'expérience — refonte de l'Avancé 01 (décembre 2026)
 
 Session parallèle (4 sessions lancées par le chef d'orchestre). Branche `claude/refonte-avance-01`.
-Livré : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:26, avant 7:12) et sa fiche `.md`.
+Livré : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:23, avant 7:12) et sa fiche `.md`.
 Metabase **0.65.8** (`mirror.gcr.io/metabase/metabase:latest`, fr, mode clair) ; voix Clémence `eleven_v4` par l'API REST.
 
 ## Demande
@@ -39,7 +39,8 @@ exécutée » avant chaque prise, table `ventes_mensuelles` supprimée, proprié
 | Voix : test sur N3, puis 18 répliques, une génération chacune | principal | 3 min |
 | 3 prises de la nouvelle partie (corrections : bulle d'URL, base de l'appli réaffichée par `page:1`, fondu de fin par défaut de `composer.py`) + rendus | principal | 30 min |
 | Montage (`monter.py`, 3 versions : seuil global → blocs → accélération des tracés), fin commune | principal | 25 min |
-| QA | sous-agent QA (Opus 5.5, `high`) | en parallèle de la fiche |
+| QA : 69 coupes et 8 zones accélérées mesurées, voix, nouvelle partie | sous-agent QA (Opus 5.5, `high`), 13 min | 13 min |
+| Corrections QA : prise au ralenti ×6 (2 prises de 8 min), raccords du Studio resserrés, chargement de la table masqué, R4 ancrée au début, crêtes des voix limitées à −4,5 dBFS, tableau « calculée à l'avance », table reliée à la base, nouveau montage | principal | ≈ 50 min |
 
 Pas de sous-agent Analyse, Traducteur ni Voix : pas de vidéo anglaise à traduire (la source est la vidéo FR déjà livrée),
 19 répliques seulement ; le principal a gardé la main sur les crédits ElevenLabs (une seule génération par réplique).
@@ -67,7 +68,15 @@ ElevenLabs : 19 répliques, ≈ 2 000 caractères, aucune régénération (compt
    toutes les 150 ms.
 5. Deux `ajouter_fin.py` lancés sur le même fichier de sortie (un appel passé en arrière-plan à l'expiration de l'outil) :
    MP4 corrompu. Supprimer la sortie et relancer une seule fois.
-6. Whisper (medium) saute parfois une réplique courte après une question (« Réponse : synchronisation et analyse ») sur un
+6. **Schéma peint à ≈ 5 i/s** dans la prise (QA) : x11grab capture bien 30 i/s, mais Chromium (rendu logiciel, lueurs SVG
+   `feGaussianBlur` sur 2400×1334) ne repeint qu'une image sur six ; les tracés avançaient par saccades. Correctif :
+   **prise au ralenti ×6** des passages du schéma (`refonte/scenes.js`, `vitesse()`) : transitions CSS ralenties par CDP
+   (`Animation.setPlaybackRate`), minuteurs JS par `window.LENT`, attentes du scénario ×6 ; les ancres gardent les instants de
+   la vidéo et `composer.py` recale (une nouvelle peinture à chaque image du rendu). Le passage Metabase reste en temps réel.
+7. Sous `Animation.setPlaybackRate`, l'horodatage des `requestAnimationFrame` est **lui aussi ralenti** (pas
+   `performance.now()`) : une animation en rAF qui mélange les deux horloges, ou qu'on ralentit en plus, part à ×36. Prendre
+   l'instant de départ dans le 1er rappel rAF et ne rien multiplier.
+8. Whisper (medium) saute parfois une réplique courte après une question (« Réponse : synchronisation et analyse ») sur un
    long fichier : vérifier par l'énergie et une transcription locale avant de conclure qu'elle manque.
 
 ## Outils
