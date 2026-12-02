@@ -1,0 +1,39 @@
+{
+ "entree": "travail/a3/f2-04-06-08/l06.mp4",
+ "sortie": "videos_fr_entreprise/_refontes/new-in-metabase-56-reference-already-defined-aggregations-retouche/video.mp4",
+ "controle": "travail/a3/f2-04-06-08/ctrl_logo06",
+ "logos": [
+  {
+   "debut": 0.0,
+   "fin": 11.0,
+   "ref": 3.0,
+   "x0": 104,
+   "y0": 92,
+   "pas": 20,
+   "r": 7,
+   "ancien": [
+    "..o..",
+    "ooxoo",
+    "oxooo",
+    "ooxoo",
+    "oxoxo",
+    "..o.."
+   ],
+   "damier": true,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "plein": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "_doc": "Audit A3b, étape 2 : faux logo en damier de la carte de titre (0-10,6 s) remplacé par le vrai motif (outils/montage/remplacer_logo.py), points pleins blancs sur fond bleu comme audit-c/specs/20_logo.json."
+}
