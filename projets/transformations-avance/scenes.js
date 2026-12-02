@@ -59,6 +59,20 @@ module.exports = (M) => {
       document.querySelectorAll('[role=region][aria-label="Outils"], section[aria-label="Outils"]').forEach(e => { e.style.display = 'none'; });
       document.querySelectorAll('button,a').forEach(b => { if (/Metabot/.test(b.getAttribute('aria-label') || '')) b.style.visibility = 'hidden'; });
       document.querySelectorAll('[role=menuitem]').forEach(e => { if (/^(Monitor|Embedding hub|Exploration IA|Document)$/.test(e.textContent.trim())) e.style.display = 'none'; });
+      // notifications « … mis à jour » : elles couvrent ce que la voix montre
+      document.querySelectorAll('[aria-label="undo-list"]').forEach(e => { e.style.visibility = 'hidden'; });
+      // page « Guide » du Studio (texte anglais, couche sémantique) : contenu masqué, seule la barre latérale reste
+      if (/\/data-studio\/guide/.test(location.pathname)) {
+        const g = [...document.querySelectorAll('h1,h2,h3,div,span')].find(e => e.children.length === 0 && /^Construisez votre/.test(e.textContent.trim()));
+        let c = g; while (c && c.parentElement && !c.parentElement.querySelector('a[href*="/data-studio/transforms"], a[data-href-masque*="/data-studio/transforms"]')) c = c.parentElement;
+        if (c) { c.style.visibility = 'hidden'; c.dataset.masqueGuide = '1'; }
+      } else document.querySelectorAll('[data-masque-guide]').forEach(e => { e.style.visibility = ''; delete e.dataset.masqueGuide; });
+      // illustration du message d'accueil (personnage de l'assistant)
+      document.querySelectorAll('main *').forEach(e => {
+        if (e.children.length === 0 && /Camille\s*[?!.]?$/.test(e.textContent.trim())) {
+          const p = e.parentElement; p && p.querySelectorAll('svg, img').forEach(x => { if (!x.contains(e)) x.style.visibility = 'hidden'; });
+        }
+      });
       const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       for (let n; (n = w.nextNode());) if (/camille\.durand\d+@example\.com/.test(n.data)) n.data = n.data.replace(/camille\.durand\d+@example\.com/g, 'camille.durand@exemple.fr');
     };
@@ -115,7 +129,7 @@ module.exports = (M) => {
       await attendre(studio);
       // chargements comprimés : ancre juste après le clic, puis juste après l'affichage complet (PIÈGES v66)
       await clickAt(18.25, studio, { dur: 0.56 }); anchor(18.28);
-      await attendre(lienStudio()); await attendre(page.getByText(/Construisez votre/).first(), 30000).catch(() => {});
+      await attendre(lienStudio()); await page.getByText(/Construisez votre/).first().waitFor({ state: 'attached', timeout: 30000 }).catch(() => {});   // contenu masqué : présent, pas visible
       await masques(); await sleep(400); anchor(18.34);
       await clickAt(19.95, lienStudio(), { dur: 0.74 }); anchor(19.98);
       await attendre(ligneTransfo('Ventes par jour'));
@@ -170,6 +184,7 @@ module.exports = (M) => {
       await clickAt(41.7, page.getByRole('button', { name: 'Obtenir une réponse' }).filter({ visible: true }).first(), { dur: 0.58 });
       await attendre(page.getByText('Awesome Concrete Shoes').first(), 20000);
       await sleep(200); anchor(42.69);
+      await hoverAt(42.95, null, { xy: { x: 1150, y: 560 }, dur: 0.25 });
       await hoverAt(45.0, page.getByText('Widget', { exact: true }).filter({ visible: true }).first(), { dur: 0.89 });
       if (M.DEBUG) await shot('apercu');
       // 51,5 → 58 : enregistrer
@@ -205,9 +220,11 @@ module.exports = (M) => {
       const page = P();
       if (!M.idCommandes) M.idCommandes = (await api('GET', '/transform')).find(t => t.name === 'Commandes nettoyées').id;
       await hoverAt(53.67, page.locator('.cm-content').filter({ visible: true }).first(), { dur: 0.68, ox: 0.25, oy: 0.4 }).catch(() => {});
+      M.bExec = await box(onglet('Exécuter'));
       await clickAt(54.8, onglet('Exécuter'), { dur: 0.76 });
       await attendre(executer()); anchor(54.97);
-      await hoverAt(55.35, page.getByText(/n'a jamais été exécutée/).first(), { dur: 0.27 }).catch(() => {});
+      await hoverAt(55.0, null, { dur: 0.15, xy: { x: M.bExec.x, y: M.bExec.y + 70 } });
+      await hoverAt(55.35, executer(), { dur: 0.27, dx: -380 });
       await clickAt(56.0, executer(), { dur: 0.44, ox: 0.4 });
       await hoverAt(56.86, null, { xy: { x: 1150, y: 420 }, dur: 0.51 });
       await attendre(page.getByText(/Dernière exécution réussie/), 30000);
@@ -240,13 +257,13 @@ module.exports = (M) => {
       const cat = page.getByTestId('sidebar-right').getByText('Category', { exact: true }).first();
       await attendre(cat).catch(async () => attendre(page.getByText('Regrouper par')));
       const catLoc = (await cat.isVisible().catch(() => false)) ? cat : page.getByText('Category', { exact: true }).filter({ visible: true }).last();
-      await clickAt(75.2, catLoc, { dur: 0.61 });
+      await clickAt(75.2, catLoc, { dur: 0.61 }); anchor(75.23);
       await attendre(page.locator('.echarts-for-react, [data-testid="query-visualization-root"] svg').filter({ visible: true }), 30000).catch(() => {});
-      await sleep(600); anchor(75.53);
+      await sleep(600); anchor(75.29);
       if (M.DEBUG) await shot('resume');
       await clickAt(76.4, page.getByRole('button', { name: 'Terminé', exact: true }).filter({ visible: true }).first(), { dur: 0.37 });
       // le volet se ferme et le graphique s'élargit sous le curseur : on s'écarte tout de suite (pas d'infobulle)
-      await hoverAt(76.7, null, { xy: { x: 1250, y: 110 }, dur: 0.3 });
+      await hoverAt(76.7, null, { xy: { x: 560, y: 26 }, dur: 0.3 });
       await sleep(200); anchor(76.75);
       if (M.DEBUG) await shot('graphique');
     },
@@ -271,8 +288,10 @@ module.exports = (M) => {
       await hoverAt(86.1, null, { xy: { x: pm.x, y: pm.y + 10 }, dur: 0.5 });
       if (M.DEBUG) await shot('ventes_sql');
       // 102,5 → 110 : Exécuter → menu
+      M.bExec = await box(onglet('Exécuter'));
       await clickAt(90.2, onglet('Exécuter'), { dur: 0.72 });
       await attendre(executer()); anchor(90.39);
+      await hoverAt(90.45, null, { dur: 0.15, xy: { x: M.bExec.x, y: M.bExec.y + 70 } });
       const caret = page.getByRole('button', { name: /Plus d.options pour exécuter/ }).filter({ visible: true }).first();
       await hoverAt(91.2, executer(), { dur: 0.37 });
       await clickAt(91.8, caret, { dur: 0.25 });
@@ -280,7 +299,6 @@ module.exports = (M) => {
       await attendre(amont);
       if (M.DEBUG) await shot('menu_executer');
       await hoverAt(93.0, amont, { dur: 0.48, ox: 0.3 });
-      await hoverAt(93.75, page.getByRole('menuitem', { name: /en aval/ }).filter({ visible: true }).first(), { dur: 0.32, ox: 0.3 });
       await clickAt(94.4, amont, { dur: 0.25, ox: 0.3 });
       const tout = dlg().getByRole('button', { name: 'Tout exécuter', exact: true });
       await attendre(tout); anchor(94.56);
@@ -302,8 +320,8 @@ module.exports = (M) => {
       if (M.DEBUG) await shot('tags');
       await clickAt(102.6, null, { dur: 0.41, xy: await box(quot, 0.15, 0.5) });   // l'option se redessine au survol
       await sleep(300);
-      await hoverAt(103.3, null, { xy: { x: 1000, y: 560 }, dur: 0.43 });
       await page.keyboard.press('Escape').catch(() => {});
+      await hoverAt(103.3, null, { xy: { x: 1000, y: 560 }, dur: 0.43 });
       if (M.DEBUG) await shot('tag_pose');
       // 124,5 → 131 : onglet Exécutions → Job quotidien
       const fil = page.getByRole('main').getByRole('link', { name: 'Transformation des données', exact: true }).filter({ visible: true }).first();
@@ -327,7 +345,7 @@ module.exports = (M) => {
       await sleep(300);
       await hoverAt(113.5, null, { xy: { x: 1100, y: 620 }, dur: 0.39 });
       await at(114.4); anchor(114.4);
-      await defiler('Transformations', 'center');
+      await defiler('Transformations', 'start');
       await sleep(900); anchor(115.13);
       await hoverAt(116.2, page.getByRole('row', { name: /Commandes nettoyées/ }).filter({ visible: true }).first(), { dur: 0.67, ox: 0.2 }).catch(() => {});
       if (M.DEBUG) await shot('ordre');
@@ -359,16 +377,18 @@ module.exports = (M) => {
       const optDate = page.getByRole('option', { name: 'Created At', exact: true }).filter({ visible: true }).first();
       await attendre(optDate);
       await clickAt(130.2, optDate, { dur: 0.46 });
-      await clickAt(130.8, dlg().getByText('Colonnes', { exact: true }), { dur: 0.3 });
+      await clickAt(130.55, dlg().getByText('Colonnes', { exact: true }), { dur: 0.25 });
       if (M.DEBUG) await shot('index_rempli');
-      await clickAt(131.15, dlg().getByRole('button', { name: 'Créer un index', exact: true }), { dur: 0.25 });
+      await clickAt(131.15, dlg().getByRole('button', { name: 'Créer un index', exact: true }), { dur: 0.55 });
       const attente = page.getByText('En attente', { exact: true }).filter({ visible: true }).first();
       await attendre(attente); await sleep(200); anchor(131.33);
       await hoverAt(132.3, attente, { dur: 0.52 });
       if (M.DEBUG) await shot('en_attente');
       // 162 → 167 : exécuter, puis Réussi
+      M.bExec = await box(onglet('Exécuter'));
       await clickAt(135.6, onglet('Exécuter'), { dur: 0.71 });
       await attendre(executer()); anchor(135.73);
+      await hoverAt(135.8, null, { dur: 0.15, xy: { x: M.bExec.x, y: M.bExec.y + 70 } });
       await clickAt(136.3, executer(), { dur: 0.31, ox: 0.4 });
       await hoverAt(137.0, null, { xy: { x: 1150, y: 420 }, dur: 0.39 });
       await page.getByRole('button', { name: /Exécution en cours|En cours/ }).waitFor({ state: 'hidden', timeout: 30000 }).catch(() => {});
@@ -429,8 +449,10 @@ module.exports = (M) => {
       await page.keyboard.press('Escape').catch(() => {});
       if (M.DEBUG) await shot('incremental_regle');
       // 199,5 → 204 : exécuter
+      M.bExec = await box(onglet('Exécuter'));
       await clickAt(166.6, onglet('Exécuter'), { dur: 0.68 });
       await attendre(executer()); anchor(166.75);
+      await hoverAt(166.8, null, { dur: 0.15, xy: { x: M.bExec.x, y: M.bExec.y + 70 } });
       await clickAt(167.5, executer(), { dur: 0.35, ox: 0.4 });
       await hoverAt(168.1, null, { xy: { x: 1150, y: 420 }, dur: 0.41 });
       await attendre(page.getByText(/Dernière exécution réussie/), 30000).catch(() => {});

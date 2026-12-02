@@ -28,6 +28,13 @@ Livrée : `videos_fr_entreprise/_livraisons/avance-transformations.mp4` + fiche 
 | « Ventes par jour » : « Dernière exécution réussie il y a 6 minutes » au début | historique d'exécution conservé | `--reset` supprime et recrée la transformation existante |
 | Option « quotidien » de la liste des tags : `boundingBox` en échec | l'option se redessine au survol (icônes modifier/supprimer) | clic par coordonnées mesurées avant le survol |
 | Notifications « Paramètres de transformation incrémentale mis à jour » empilées sur « Clé de fusion » | une par réglage | `[aria-label="undo-list"]` masquée pendant la scène incrémentale |
+| Page « Guide » du Studio à l'arrivée : phrase restée en anglais, « vos agents » (QA) | page d'accueil du Studio | contenu masqué tant que l'URL est `/data-studio/guide` (marqué par un `data-` puis rétabli ailleurs : React réutilise le conteneur) ; attendre ce contenu en `state: 'attached'` (sinon 30 s d'attente sur un élément invisible) |
+| Notification « Planification de l'exécution mise à jour » sur le tableau de l'ordre d'exécution (QA) | notifications en bas à gauche | toutes les notifications (`[aria-label="undo-list"]`) masquées ; tableau amené en haut (`scrollIntoView start`) |
+| Liste « Sélectionnez une base de données » ouverte seule dans l'éditeur SQL (une prise sur trois) | pas de base présélectionnée pour certains comptes neufs | choisir « Entrepôt de données » pendant le chargement comprimé |
+| « exécutaire maintenant » (Whisper `medium` et `small`) | prononciation de « On lance Exécuter maintenant » | réplique réécrite « On clique sur « Exécuter maintenant »… », une seule régénération |
+| 15 s de retard sur un survol après le clic sur « Exécuter » | texte visé (« n'a jamais été exécutée ») introuvable : `box()` attend 15 s puis le `.catch` masque l'erreur | viser un élément sûr (le bouton, décalé) ; ne pas mettre de `.catch` sur un survol à texte incertain |
+| Clic « Créer un index » invisible, menu « en amont » coupé (QA) | dézoom / déplacement du zoom pendant le clic | trajet plus long, déplacement et dézoom placés après le clic ; plus de survol de « en aval » |
+| Infobulles « Exécuter » (onglet), « Exécuter la requête », barre du graphique (QA) | curseur laissé sur l'élément | s'écarter juste après le clic (position mesurée **avant** le clic) |
 | Page blanche avec indicateur de chargement à l'arrivée dans le Studio (QA visuelle) | chargement filmé entre l'arrivée du curseur et l'ancre suivante | ancre juste après le clic, puis juste après l'affichage complet (+0,06 s) pour chaque navigation |
 | Infobulle d'une barre après « Terminé » | le volet se ferme, le graphique s'élargit sous le curseur | s'écarter vers une zone vide dans les 0,3 s |
 
@@ -39,7 +46,8 @@ Livrée : `videos_fr_entreprise/_livraisons/avance-transformations.mp4` + fiche 
   + 0,45 s, puis scénario, sous-titres, cartes et zooms recalés par une correspondance linéaire par morceaux ; ensuite chaque
   clic clé posé sur son mot (Whisper `medium`) par une seconde correspondance monotone (points de contrôle). Scripts
   ponctuels (non versionnés), à généraliser éventuellement dans `outils/` (« recaler un projet sur ses clips »).
-- Durée passée de 215 s (storyboard) à 181 s, plus la fin commune.
+- Durée passée de 215 s (storyboard) à 181 s, plus la fin commune (`ajouter_fin.py --marge 0.4`).
+- Prises : 7 au total (1 avant la voix, 1 recalée sur la voix, 1 après la QA visuelle, 4 après la QA : deux prises perdues pour des attentes de 15 et 30 s).
 
 ## Fichiers partagés touchés
 - `i18n/actuel` → `i18n/metabase-v0.65.8` et `i18n/metabase-v0.65.8/fr.json` (glossaire officiel de la version filmée,
@@ -53,4 +61,4 @@ Livrée : `videos_fr_entreprise/_livraisons/avance-transformations.mp4` + fiche 
 - QA : Opus 5.5, `high`.
 
 ## ElevenLabs
-31 répliques en une prise chacune, aucune régénération (≈ 2 300 caractères).
+31 répliques en une prise chacune (≈ 2 300 caractères), plus **une** régénération de la réplique 25 réécrite après la QA (prononciation), ≈ 80 caractères.
