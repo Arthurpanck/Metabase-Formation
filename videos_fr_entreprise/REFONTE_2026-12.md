@@ -75,5 +75,5 @@ Note de cadrage partagée par toutes les sessions qui travaillent sur `videos_fr
 | R3 | Événements | `claude/refonte-r3-evenements` | lancée |
 | R4 | Personnaliser un graphique (création) | `claude/refonte-r4-personnaliser-graphique` | lancée |
 | R5 | Documents | `claude/refonte-r5-documents` | lancée |
-| lot 2 | if/case, CSV, Graphiques trompeurs, Mode Recherche | — | après accord de l'utilisateur |
+| L2 | CSV, if/case, Graphiques trompeurs, Mode Recherche (une seule session, dans cet ordre) | `claude/refonte-l2-remontages` | lancée |
 | finition | coupes, renommages, ordre, miniatures, cartes de fin, playlists | — | après accord de l'utilisateur |
