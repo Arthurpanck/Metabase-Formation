@@ -1,0 +1,23 @@
+{
+ "_note": "Textes des cartes (cartes.py). [Ctrl] = touche dessinée. Typographie : \\u00a0 avant « : », \\u202f avant ; ? ! et dans « ».",
+ "titre": ["Metabot, votre assistant", "pour prendre en main Metabase"],
+ "accroche": "Il prend le relais quand vous bloquez",
+ "points_titre": "Ce que Metabot sait faire",
+ "points": [
+  ["Répondre", "à vos questions"],
+  ["Créer un graphique", "en une phrase"],
+  ["Ajouter un filtre", "ou un regroupement"],
+  ["Écrire une colonne", "personnalisée"],
+  ["Changer", "la visualisation"]
+ ],
+ "ou_titre": "Là où vous êtes",
+ "ou_accueil": "Sur l’accueil",
+ "ou_editeur": "Dans l’éditeur, sur votre question",
+ "recap_titre": "En résumé",
+ "recap": [
+  "Ouvrez Metabot  [Ctrl] + [E]",
+  "Décrivez ce que vous voulez avec vos mots",
+  "Vérifiez dans l’éditeur comment il s’y est pris"
+ ],
+ "recap_sql": "Pour le SQL : playlist Avancé, « Metabot et SQL »"
+}
