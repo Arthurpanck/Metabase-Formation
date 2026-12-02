@@ -1,0 +1,51 @@
+{
+ "sortie": "videos_fr_entreprise/_refontes/graphiques-trompeurs-et-axes/video.mp4",
+ "segments": [
+  {
+   "id": "original",
+   "source": "travail/l2/src/trompeurs.mp4",
+   "debut": 0.0,
+   "fin": 484.6,
+   "son": true
+  },
+  {
+   "id": "interface",
+   "source": "travail/l2/tromp/passage.mp4",
+   "debut": 0.0,
+   "fin": 54.4,
+   "son": true,
+   "fondu": 0.5,
+   "zooms": [
+    [
+     16.6,
+     17.1,
+     21.0,
+     21.5,
+     300,
+     480,
+     1.6
+    ],
+    [
+     37.4,
+     37.9,
+     48.4,
+     48.9,
+     640,
+     410,
+     1.4
+    ]
+   ],
+   "geler_apres": 0.6,
+   "son_gel": true
+  },
+  {
+   "id": "conclusion",
+   "source": "travail/l2/src/trompeurs.mp4",
+   "debut": 487.2,
+   "fin": 497.1,
+   "son": true,
+   "fondu": 0.5
+  }
+ ],
+ "voix": []
+}
