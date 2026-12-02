@@ -1,7 +1,7 @@
 # Retour d'expérience — refonte de l'Avancé 01 (décembre 2026)
 
 Session parallèle (4 sessions lancées par le chef d'orchestre). Branche `claude/refonte-avance-01`.
-Livré : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:23, avant 7:12) et sa fiche `.md`.
+Livré : `videos_fr_entreprise/_livraisons/avance-01-comment-metabase-interroge.mp4` (6:45, avant 7:12) et sa fiche `.md`.
 Metabase **0.65.8** (`mirror.gcr.io/metabase/metabase:latest`, fr, mode clair) ; voix Clémence `eleven_v4` par l'API REST.
 
 ## Demande
@@ -78,6 +78,12 @@ ElevenLabs : 19 répliques, ≈ 2 000 caractères, aucune régénération (compt
    l'instant de départ dans le 1er rappel rAF et ne rien multiplier.
 8. Whisper (medium) saute parfois une réplique courte après une question (« Réponse : synchronisation et analyse ») sur un
    long fichier : vérifier par l'énergie et une transcription locale avant de conclure qu'elle manque.
+
+## Dosage des coupes
+1ʳᵉ version : 95 s retirées sur 432 (pause 0,5 s, tracés accélérés ×2 dès 1,2 s de silence) ; la session chef l'a jugée
+trop serrée pour des « cuts subtils ». Version livrée : pause 0,6 s, **0,5 s d'image fixe protégée après chaque mouvement**
+(temps de lecture), accélération ×1,5 seulement au-delà de 3 s de silence : 74 s retirées, 6:45. Règle à retenir : couper
+les silences sur image *déjà lue*, jamais le temps de lecture d'un élément qui vient d'apparaître.
 
 ## Outils
 Aucune modification de `outils/`. Évolution générique possible : sortir de `refonte/monter.py` un outil

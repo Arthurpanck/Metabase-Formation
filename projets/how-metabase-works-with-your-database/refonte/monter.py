@@ -21,8 +21,9 @@ W = os.path.join(R, 'travail/avance01')
 V1 = os.path.join(W, 'actuel.mp4')            # copie de videos_fr_entreprise/3-avance/01 - Comment Metabase interroge….mp4
 V2 = os.path.join(W, 'refonte.mp4')           # nouvelle partie rendue (composer.py, avec voix_refonte.wav)
 SR, FPS, SPF = 48000, 30, 1600
-PAUSE = 0.5          # silence laissé entre deux répliques
-ACCEL_DES = 1.2      # au-delà, un tracé du schéma sans voix est accéléré (×2 au plus)
+PAUSE = 0.6          # silence laissé entre deux répliques
+LECTURE = 0.5        # image fixe gardée après un élément qui vient d'apparaître (temps de lecture)
+ACCEL_DES = 3.0      # au-delà de 3 s sans voix, un tracé du schéma est légèrement accéléré (×1,5 au plus)
 CIBLE_LUFS = -16.3   # niveau des répliques de la vidéo de départ (mesuré sur la voix)
 SEUIL_FIXE = 1.0     # deux images sont « identiques » si AUCUN bloc 10×10 de l'image 320×180 (gris) ne change de plus d'un niveau
                      # en moyenne : un écart global masquait un texte en cours d'écriture ou un point lumineux qui se déplace
@@ -119,11 +120,15 @@ def final():
         trop = (g1 - g0) - int(PAUSE * FPS)
         if g0 == 0 or trop <= 0: continue
         lo, hi = g0 + 5, g1 - 4                   # marges : fin de souffle / attaque de la phrase suivante
+        # temps de lecture : après chaque mouvement (tracé, surbrillance, geste), LECTURE s d'image fixe restent intactes
+        prot = np.zeros(N, bool)
+        for i in range(g0, g1):
+            if d[i] >= SEUIL_FIXE: prot[i:i + int(LECTURE * FPS) + 1] = True
         series, i = [], lo
         while i < hi:                             # séries d'images identiques à leur voisine
-            if d[i] < SEUIL_FIXE and d[min(i + 1, N - 1)] < SEUIL_FIXE:
+            if d[i] < SEUIL_FIXE and d[min(i + 1, N - 1)] < SEUIL_FIXE and not prot[i]:
                 j = i
-                while j < hi and d[j] < SEUIL_FIXE and d[min(j + 1, N - 1)] < SEUIL_FIXE: j += 1
+                while j < hi and d[j] < SEUIL_FIXE and d[min(j + 1, N - 1)] < SEUIL_FIXE and not prot[j]: j += 1
                 if j - i >= 3: series.append((i, j))
                 i = j
             else: i += 1
@@ -137,15 +142,15 @@ def final():
             if nb <= 0: continue
             garde[c0:c1] = False; trop -= nb
             coupes.append([round(c0 / FPS, 3), round(c1 / FPS, 3)])
-        # tracé du schéma (fond sombre) encore trop long sans voix : accéléré jusqu'à ×2 (une image sur deux), jamais dans
+        # tracé du schéma (fond sombre) encore trop long sans voix : accéléré jusqu'à ×1,5 (une image sur trois), jamais dans
         # Metabase (geste du curseur gardé à son tempo)
         reste = [i for i in range(lo, hi) if garde[i]]
         K = int(garde[g0:g1].sum())
-        if K > ACCEL_DES * FPS and reste and np.mean([im[i].mean() for i in reste[::5]]) < 90:
-            trop2 = K - max(int(ACCEL_DES * FPS), K // 2)
-            for i in reste[1::2][:trop2]:
+        if ACCEL_DES and K > ACCEL_DES * FPS and reste and np.mean([im[i].mean() for i in reste[::5]]) < 90:
+            trop2 = K - max(int(ACCEL_DES * FPS), (2 * K) // 3)
+            for i in reste[2::3][:trop2]:
                 garde[i] = False
-            accel.append([round(g0 / FPS, 3), round(g1 / FPS, 3), min(trop2, len(reste[1::2]))])
+            accel.append([round(g0 / FPS, 3), round(g1 / FPS, 3), min(trop2, len(reste[2::3]))])
     garde[COUPE:] = False
     idx = np.where(garde)[0]
     pos = np.cumsum(garde) - 1                    # image source -> image de sortie
