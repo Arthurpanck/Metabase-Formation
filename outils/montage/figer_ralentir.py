@@ -152,6 +152,8 @@ class Trajet:
             for k in range(1, n):
                 yy, xx = np.nonzero(lab == k)
                 dd = float(np.min((xx - px) ** 2 + (yy - py) ** 2))
+                if xx.max() - xx.min() > 52 or yy.max() - yy.min() > 64:
+                    continue                               # trop grand pour un curseur (infobulle noire, bouton)
                 if dd < bd and len(xx) > 15:
                     best, bd = k, dd
             plein = np.zeros_like(noir)
