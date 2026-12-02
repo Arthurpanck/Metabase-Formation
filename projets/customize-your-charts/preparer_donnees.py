@@ -120,8 +120,8 @@ def preparer():
     c6 = q("Ventes mensuelles par catégorie", {'source-table': src, 'aggregation': [['sum', montant]],
                                                'breakout': [dmois, ['field', 'Catégorie', {'base-type': 'type/Text'}]], 'filter': ['time-interval', date, -6, 'month']},
            'bar', tdb=did)
-    pos = [(c5, 0, 0, 6, 4), (c4, 0, 6, 8, 4), (c2, 0, 14, 10, 4),
-           (c1, 4, 0, 12, 7), (c6, 4, 12, 12, 7), (c3, 11, 0, 24, 6)]
+    pos = [(c5, 0, 0, 6, 5), (c4, 0, 6, 9, 5), (c2, 0, 15, 9, 5),
+           (c1, 5, 0, 12, 7), (c6, 5, 12, 12, 7), (c3, 12, 0, 24, 6)]
     dcs = [{'id': -(i + 1), 'card_id': c['id'], 'row': r, 'col': co, 'size_x': w, 'size_y': h,
             'parameter_mappings': [], 'visualization_settings': {}} for i, (c, r, co, w, h) in enumerate(pos)]
     api('PUT', f'/dashboard/{did}', {'dashcards': dcs})

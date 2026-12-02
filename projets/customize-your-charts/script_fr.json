@@ -1,339 +1,384 @@
 {
- "_doc": "Création originale (pas de vidéo anglaise) « Paramétrer et personnaliser un graphique dans Metabase » (≈ 6 min 17, playlist Débutant, voix Clémence, vouvoiement). t = instants FIXES du storyboard.json (une réplique par phrase, 65, même ordre). Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.8, contexte.md + captures ecran/*.aria.yml) et ne sont pas lus ; texte_oral, quand il existe, est le texte à synthétiser (nombres en toutes lettres, « Axes » écrit « axes » pour éviter « Access »). Mots-ancres des gestes (mots_ancres.json) conservés dans l'ordre ; sous forme orale dans texte_oral : 0,12 → « zéro virgule douze » (taux), 15 → « quinze » (pct_axe), 100 → « cent » (parts), 20/30 → « vingt »/« trente » (plage). Adaptations à l'écran : menu de série = onglets « Style » / « Mise en forme » (pas de « … » cité) ; sauvegarde = fenêtre « Enregistrer la question », option « Enregistrer les modifications », bouton « Sauvegarder » (la voix dit seulement « en remplaçant la question d'origine ») ; axe_y décrit l'onglet « Axes » à deux séries (libellés de l'axe gauche et droit, « Plage automatique de l’axe des ordonnées », « Échelle » : Linéaire) ; regroupement par catégorie (pas « ventilation », absent de l'interface) ; « Pourcentage minimal de secteur » dit « la taille minimale d'une part » ; carte Nombre : 22 577,58 (mois dernier) qui passe au vert avec la plage 20 000 – 30 000 ; axe du taux de 0 à 15 %. “Camembert lisible dans Metabase” = autre vidéo de la formation, entre guillemets anglais (ce n'est pas un libellé de Metabase). Mots à surveiller à l'écoute : « 0,12 », « Empiler - 100% », « œil », « Doohickey » (non cité), « combiné ». Aucune mention de version, de nouveauté, d'URL, d'abonnement YouTube ni d'offre Cloud.",
+ "_doc": "Création originale (pas de vidéo anglaise) « Paramétrer et personnaliser un graphique dans Metabase » (≈ 6 min 17, playlist Débutant, voix Clémence, vouvoiement). t = instants FIXES du storyboard.json (une réplique par phrase, 65, même ordre). Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.8, contexte.md + captures ecran/*.aria.yml) et ne sont pas lus ; texte_oral, quand il existe, est le texte à synthétiser (nombres en toutes lettres, « Axes » écrit « axes » pour éviter « Access »). Mots-ancres des gestes (mots_ancres.json) conservés dans l'ordre ; sous forme orale dans texte_oral : 0,12 → « zéro virgule douze » (taux), 15 → « quinze » (pct_axe), 100 → « cent » (parts), 20/30 → « vingt »/« trente » (plage). Adaptations à l'écran : menu de série = onglets « Style » / « Mise en forme » (pas de « … » cité) ; sauvegarde = fenêtre « Enregistrer la question », option « Enregistrer les modifications », bouton « Sauvegarder » (la voix dit seulement « en remplaçant la question d'origine ») ; axe_y décrit l'onglet « Axes » à deux séries (libellés de l'axe gauche et droit, « Plage automatique de l’axe des ordonnées », « Échelle » : Linéaire) ; regroupement par catégorie (pas « ventilation », absent de l'interface) ; « Pourcentage minimal de secteur » dit « la taille minimale d'une part » ; carte Nombre : 22 577,58 (mois dernier) qui passe au vert avec la plage 20 000 – 30 000 ; axe du taux de 0 à 15 %. “Camembert lisible dans Metabase” = autre vidéo de la formation, entre guillemets anglais (ce n'est pas un libellé de Metabase). Mots à surveiller à l'écoute : « 0,12 », « Empiler - 100% », « œil », « Doohickey » (non cité), « combiné ». Écarts de longueur voulus : objectif (« Ligne d’objectif » sans « activez ») et tab_onglets (« Ses onglets : … ») raccourcis pour que chaque libellé du glossaire tienne dans le 1er sous-titre de sa réplique (contrôle glossaire.py) ; condition : 84 car. écrits, 80 lus, sur 5,85 s. Mots-ancres jamais collés à une apostrophe (l'axe, l'euro, l'échelle, l'œil, d'axes réécrits) : Whisper rend « l'axe » en un seul mot et W() ne le retrouverait pas. Aucune mention de version, de nouveauté, d'URL, d'abonnement YouTube ni d'offre Cloud.",
  "repliques": [
   {
-   "t": 0.5,
-   "id": "titre",
-   "texte": "Paramétrer et personnaliser un graphique dans Metabase."
-  },
-  {
-   "t": 5.5,
+   "t": 0.3,
    "id": "promesse",
    "texte": "Metabase choisit le graphique pour vous. Quelques réglages suffisent pour qu'il se lise d'un coup d'œil."
   },
   {
-   "t": 13.37,
+   "t": 6.78,
    "id": "plan",
-   "texte": "Au programme : où trouver les réglages, le format des nombres, les séries et leurs couleurs, les axes et les repères, la mise en forme conditionnelle des tableaux, le camembert et le nombre."
+   "texte": "Au programme : les réglages, puis la mise en forme des nombres, des séries et de leurs couleurs, des axes et des repères, des tableaux selon leurs valeurs, et enfin le camembert et le nombre."
   },
   {
-   "t": 27.52,
+   "t": 20.22,
    "id": "exemple",
    "texte": "Notre exemple : la revue mensuelle des ventes d'une entreprise, construite sur la base d'exemple de Metabase."
   },
   {
-   "t": 35.94,
+   "t": 28.22,
    "id": "s1",
    "texte": "Première partie : où sont les réglages ?"
   },
   {
-   "t": 39.5,
+   "t": 32.12,
    "id": "ventes",
    "texte": "Voici « Ventes mensuelles » : le chiffre d'affaires de chaque mois, en barres."
   },
   {
-   "t": 45.48,
+   "t": 37.64,
    "id": "roue",
    "texte": "Tous les réglages sont derrière la roue dentée, en bas à gauche."
   },
   {
-   "t": 50.49,
+   "t": 42.1,
    "id": "onglets",
    "texte": "Pour des barres, trois onglets : « Données », « Affichage » et « Axes ».",
    "texte_oral": "Pour des barres, trois onglets : Données, Affichage et axes."
   },
   {
-   "t": 56.06,
+   "t": 47.58,
+   "id": "visualisation",
+   "texte": "Le bouton « Visualisation », juste à côté, change de type de graphique : les onglets s'adaptent."
+  },
+  {
+   "t": 54.23,
    "id": "serie_menu",
    "texte": "Dans « Données », chaque série a un menu : son style, et le format de ses nombres."
   },
   {
-   "t": 63.09,
+   "t": 61.16,
    "id": "s2",
    "texte": "Deuxième partie : le format des nombres."
   },
   {
-   "t": 66.55,
+   "t": 64.96,
    "id": "devise",
    "texte": "Onglet « Mise en forme » : le « Style » est sur « Normal ». Choisissons « Devise »."
   },
   {
-   "t": 72.88,
+   "t": 71.09,
    "id": "euro",
-   "texte": "Puis l'« Unité de devise » : l'euro."
+   "texte": "Puis « Unité de devise » : « Euro »."
   },
   {
-   "t": 76.18,
+   "t": 74.79,
    "id": "libelle_devise",
    "texte": "Elle s'affiche par son symbole, son code ou son nom : gardons le symbole."
   },
   {
-   "t": 81.81,
+   "t": 80.23,
    "id": "decimales",
    "texte": "Et zéro décimale : « Nombre de décimales », 0.",
    "texte_oral": "Et zéro décimale : Nombre de décimales, zéro."
   },
   {
-   "t": 85.58,
+   "t": 84.98,
+   "id": "separateurs",
+   "texte": "Le « Style de séparateur » propose plusieurs écritures des milliers et des décimales."
+  },
+  {
+   "t": 90.57,
    "id": "conversion",
    "texte": "Attention : c'est un affichage. Metabase ne convertit pas les montants."
   },
   {
-   "t": 91.08,
+   "t": 95.9,
    "id": "autres",
-   "texte": "Ce menu propose aussi le séparateur des milliers, « Multiplier par un nombre », un préfixe et un suffixe."
+   "texte": "Ce menu propose aussi « Multiplier par un nombre », un préfixe et un suffixe."
   },
   {
-   "t": 98.92,
+   "t": 101.53,
    "id": "axe_euros",
-   "texte": "Fermons-le : l'axe et les infobulles sont en euros."
+   "texte": "Fermons-le : axe et infobulles sont en euros."
   },
   {
-   "t": 103.04,
+   "t": 105.65,
    "id": "sauver1",
    "texte": "Sauvegardez, en remplaçant la question d'origine."
   },
   {
-   "t": 107.32,
+   "t": 109.75,
    "id": "taux",
    "texte": "Autre cas courant : un taux. Ici, la part des commandes avec remise : 0,12 veut dire 12 %.",
    "texte_oral": "Autre cas courant : un taux. Ici, la part des commandes avec remise : zéro virgule douze veut dire douze pour cent."
   },
   {
-   "t": 114.12,
+   "t": 119.16,
    "id": "pourcentage",
    "texte": "Même chemin : la roue dentée, le menu de la série, puis le style « Pourcentage »."
   },
   {
-   "t": 120.31,
+   "t": 125.57,
    "id": "pct_axe",
    "texte": "Metabase multiplie par cent et ajoute le signe : l'axe va de 0 à 15 %.",
    "texte_oral": "Metabase multiplie par cent et ajoute le signe : l'axe va de zéro à quinze pour cent."
   },
   {
-   "t": 125.74,
+   "t": 132.51,
    "id": "deja_pct",
    "texte": "Si vos valeurs sont déjà en pourcentage, ajoutez plutôt un suffixe."
   },
   {
-   "t": 130.89,
+   "t": 137.33,
    "id": "sauver2",
    "texte": "Sauvegardons."
   },
   {
-   "t": 133.89,
+   "t": 141.03,
    "id": "s3",
    "texte": "Troisième partie : les séries et leurs couleurs."
   },
   {
-   "t": 138.0,
+   "t": 145.29,
    "id": "ajout",
    "texte": "Ajoutons une série au graphique des ventes : le nombre de commandes."
   },
   {
-   "t": 143.29,
+   "t": 150.06,
    "id": "metrique",
    "texte": "Une série, c'est une métrique : dans « Résumer », ajoutez « Nombre de lignes », puis « Visualiser »."
   },
   {
-   "t": 150.79,
+   "t": 157.5,
    "id": "second_axe",
-   "texte": "Deux séries aux échelles très différentes : Metabase ajoute un second axe, à droite."
+   "texte": "Deux séries d'échelles très différentes : Metabase ajoute un second axe, à droite."
   },
   {
-   "t": 157.18,
+   "t": 163.69,
    "id": "renommer",
    "texte": "Dans les réglages, ouvrez le menu de la nouvelle série et renommez-la « Commandes »."
   },
   {
-   "t": 163.57,
+   "t": 169.38,
    "id": "combine",
    "texte": "Affichons-la en courbe, sur l'axe de droite : c'est un graphique combiné."
   },
   {
-   "t": 169.21,
+   "t": 174.76,
    "id": "courbe_opts",
    "texte": "Pour une courbe, le menu ajoute la forme et le style de la ligne, sa taille et les points."
   },
   {
-   "t": 176.01,
+   "t": 181.02,
    "id": "renommer2",
    "texte": "La première série devient « Chiffre d'affaires »."
   },
   {
-   "t": 180.31,
+   "t": 185.72,
    "id": "couleur",
    "texte": "Pour sa couleur, un clic sur la pastille : un bleu plus foncé."
   },
   {
-   "t": 185.19,
+   "t": 190.91,
+   "id": "ordre",
+   "texte": "À gauche de chaque série, la poignée permet de changer leur ordre."
+  },
+  {
+   "t": 195.5,
    "id": "legende",
    "texte": "La légende reprend les nouveaux noms. Sauvegardez."
   },
   {
-   "t": 189.54,
+   "t": 199.69,
    "id": "ventilation",
    "texte": "Avec un regroupement par catégorie, chaque catégorie est une série, avec sa couleur."
   },
   {
-   "t": 196.28,
+   "t": 205.66,
    "id": "cent",
    "texte": "Dans « Affichage », choisissez « Empiler - 100% ».",
    "texte_oral": "Dans Affichage, choisissez Empiler, cent pour cent."
   },
   {
-   "t": 200.32,
+   "t": 210.36,
    "id": "parts",
    "texte": "Chaque mois vaut 100 % : on compare la part de chaque catégorie, mois après mois.",
    "texte_oral": "Chaque mois vaut cent pour cent : on compare la part de chaque catégorie, mois après mois."
   },
   {
-   "t": 206.51,
+   "t": 216.83,
    "id": "sauver3",
    "texte": "Sauvegardons."
   },
   {
-   "t": 209.51,
+   "t": 220.53,
    "id": "s4",
    "texte": "Quatrième partie : les axes et les repères."
   },
   {
-   "t": 213.28,
+   "t": 224.85,
    "id": "objectif",
-   "texte": "Retour aux ventes mensuelles. Les repères sont dans « Affichage » : activez la « Ligne d’objectif »."
+   "texte": "Retour aux ventes. Les repères sont dans « Affichage » : la « Ligne d’objectif »."
   },
   {
-   "t": 220.77,
+   "t": 230.78,
    "id": "objectif_val",
    "texte": "Valeur : 20 000 euros par mois. Libellé : « Objectif mensuel ».",
    "texte_oral": "Valeur : vingt mille euros par mois. Libellé : Objectif mensuel."
   },
   {
-   "t": 225.72,
+   "t": 236.57,
+   "id": "alerte",
+   "texte": "Bon à savoir : une ligne d'objectif peut aussi déclencher une alerte par e-mail."
+  },
+  {
+   "t": 242.44,
    "id": "tendance",
    "texte": "Puis la « Courbe de tendance » : la direction générale, ici une hausse régulière."
   },
   {
-   "t": 231.9,
+   "t": 248.82,
    "id": "valeurs",
    "texte": "« Afficher les valeurs sur les points de données » écrit les montants ; « Certaines » évite l'encombrement."
   },
   {
-   "t": 239.88,
+   "t": 255.19,
    "id": "axe_x",
    "texte": "Dans « Axes », renommez l'axe horizontal : « Mois » suffit.",
    "texte_oral": "Dans l'onglet axes, renommez l'axe horizontal : Mois suffit."
   },
   {
-   "t": 244.55,
+   "t": 260.53,
    "id": "axe_y",
-   "texte": "Pour l'axe vertical : un libellé à gauche, un autre à droite, la plage automatique et l'échelle, ici linéaire."
+   "texte": "Pour l'axe vertical : un libellé à gauche, un autre à droite, la plage automatique et son échelle, ici linéaire."
   },
   {
-   "t": 253.29,
+   "t": 269.18,
+   "id": "plage_fixe",
+   "texte": "Sans la plage automatique, vous fixez vous-même le minimum et le maximum : pratique pour comparer deux graphiques."
+  },
+  {
+   "t": 276.63,
    "id": "sauver4",
    "texte": "Sauvegardez : les réglages restent attachés à la question."
   },
   {
-   "t": 258.19,
+   "t": 281.65,
    "id": "s5",
    "texte": "Cinquième partie : les tableaux et la mise en forme conditionnelle."
   },
   {
-   "t": 263.61,
+   "t": 286.96,
    "id": "tab_onglets",
-   "texte": "Un tableau a ses propres onglets : « Colonnes », « Affichage » et « Mise en forme conditionnelle »."
+   "texte": "Ses onglets : « Colonnes », « Affichage » et « Mise en forme conditionnelle »."
   },
   {
-   "t": 271.04,
+   "t": 292.45,
    "id": "oeil",
-   "texte": "Dans « Colonnes », l'œil masque une colonne : ici, le fournisseur."
+   "texte": "Dans « Colonnes », un œil masque la colonne : ici, le fournisseur."
   },
   {
-   "t": 276.19,
+   "t": 298.09,
    "id": "mini",
    "texte": "Le menu de « Prix » : activez « Afficher un mini diagramme en barres »."
   },
   {
-   "t": 282.1,
+   "t": 303.5,
+   "id": "titre_col",
+   "texte": "Juste au-dessus, « Titre de colonne » renomme l'en-tête : « Prix de vente »."
+  },
+  {
+   "t": 308.99,
    "id": "mini_res",
    "texte": "Chaque prix a sa petite barre : on compare d'un coup d'œil."
   },
   {
-   "t": 286.77,
+   "t": 313.29,
    "id": "regle",
-   "texte": "Onglet « Mise en forme conditionnelle » : « Ajouter une règle », pour la colonne « Note »."
+   "texte": "Onglet « Mise en forme conditionnelle » : « Ajouter une règle », colonne « Note »."
   },
   {
-   "t": 293.58,
+   "t": 319.21,
    "id": "styles",
    "texte": "Deux styles : « Couleur unique », sous condition, ou « Plage de couleurs », du plus petit au plus grand."
   },
   {
-   "t": 301.62,
+   "t": 326.73,
    "id": "condition",
    "texte": "Si la note est inférieure à 3 : rouge, et « Mettre en surbrillance toute la ligne »."
   },
   {
-   "t": 307.47,
+   "t": 332.8,
    "id": "mal_notes",
-   "texte": "Les produits mal notés sautent aux yeux. Sauvegardez."
+   "texte": "Les produits mal notés sautent aux yeux."
   },
   {
-   "t": 312.02,
+   "t": 336.1,
+   "id": "regle2",
+   "texte": "Deuxième règle, sur la colonne « Prix » : une « Plage de couleurs », du rouge pour les petits prix au vert pour les grands."
+  },
+  {
+   "t": 344.08,
+   "id": "ordre_regles",
+   "texte": "Les règles s'appliquent dans l'ordre de la liste : celle du haut l'emporte, et on les réordonne en les glissant. Sauvegardez."
+  },
+  {
+   "t": 352.82,
    "id": "s6",
    "texte": "Dernière partie : le camembert et le nombre ont leurs propres réglages."
   },
   {
-   "t": 317.72,
+   "t": 358.48,
    "id": "camembert",
-   "texte": "Un camembert n'a pas d'axes : deux onglets, « Données » et « Affichage »."
+   "texte": "Un camembert est sans axes : deux onglets, « Données » et « Affichage »."
   },
   {
-   "t": 323.35,
+   "t": 364.05,
    "id": "camembert2",
-   "texte": "Dans « Données », une couleur par part ; dans « Affichage », les pourcentages et la taille minimale d'une part."
+   "texte": "Dans « Données », une couleur par part ; dans « Affichage », les pourcentages, ici « Sur le graphique », et la taille minimale d'une part."
   },
   {
-   "t": 331.61,
+   "t": 373.72,
    "id": "renvoi",
    "texte": "Détails dans notre vidéo “Camembert lisible dans Metabase”."
   },
   {
-   "t": 336.48,
+   "t": 378.59,
    "id": "nombre",
    "texte": "La carte « Nombre », elle, a un onglet « Couleurs conditionnelles »."
   },
   {
-   "t": 341.77,
+   "t": 383.32,
    "id": "plage",
    "texte": "Ajoutez une plage : de 20 000 à 30 000, en vert. Le montant passe au vert.",
    "texte_oral": "Ajoutez une plage : de vingt mille à trente mille, en vert. Le montant passe au vert."
   },
   {
-   "t": 348.02,
+   "t": 390.18,
    "id": "sauver6",
    "texte": "Sauvegardez."
   },
   {
-   "t": 351.02,
+   "t": 393.58,
+   "id": "loc1",
+   "texte": "Pour toute l'équipe, un administrateur règle les formats par défaut : « Admin », puis « Localisation »."
+  },
+  {
+   "t": 400.63,
+   "id": "loc2",
+   "texte": "Dans « Devise », « Euro » : tout montant au style « Devise » s'affichera en euros."
+  },
+  {
+   "t": 406.92,
    "id": "tdb",
    "texte": "Sur le tableau de bord, chaque carte garde ses réglages."
   },
   {
-   "t": 355.68,
+   "t": 411.44,
    "id": "recap1",
    "texte": "En résumé : la roue dentée ouvre les réglages, et ses onglets dépendent du graphique."
   },
   {
-   "t": 362.14,
+   "t": 418.21,
    "id": "recap2",
    "texte": "Le menu d'une série règle son nom, sa couleur, son type et ses nombres ; « Affichage » ajoute les repères."
   },
   {
-   "t": 370.47,
+   "t": 426.18,
    "id": "recap3",
-   "texte": "Et un administrateur peut fixer l'euro par défaut, dans les paramètres de localisation."
+   "texte": "Et pour toute l'équipe, les formats par défaut se règlent dans la localisation."
   }
  ]
 }
