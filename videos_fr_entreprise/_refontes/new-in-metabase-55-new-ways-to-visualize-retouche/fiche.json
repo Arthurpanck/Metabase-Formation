@@ -37,7 +37,9 @@
   "videos_fr_entreprise/2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4"
  ],
  "pro_enterprise": false,
- "ecarts_connus": [],
+ "ecarts_connus": [
+  "La phrase d'origine continuait (« explorez-la et donnez-nous votre avis ») : l'intonation remonte légèrement sur « -la » (≈ 0,1 s), Whisper entend pourtant une phrase finie (« Explorez-la. »)."
+ ],
  "spec_retoucher": {
   "entree": "videos_fr_entreprise/2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
   "sortie": "videos_fr_entreprise/_refontes/new-in-metabase-55-new-ways-to-visualize-retouche/video.mp4",

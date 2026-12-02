@@ -7,7 +7,7 @@
  "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
  "fichier_actuel": "2-intermediaire/08 - Jointure sur une expression personnalisée dans Metabase.mp4",
  "ancien_titre": "Jointure sur une expression personnalisée dans Metabase",
- "description": "Joignez deux tables sur une condition calculée dans Metabase : par exemple un nom complet reconstitué avec concat.\n\nDans cette vidéo :\n• Joindre « Accounts » et « People »\n• Une condition de jointure en expression personnalisée\n• Relier « Name » à concat(prénom, nom)\n• Vérifier la jointure avec l'aperçu\n\nÀ voir avant : « Jointures dans Metabase : de RECHERCHEX à la base de données » (Intermédiaire, n° 07) ; « Expressions personnalisées Metabase : calculer, filtrer en OU, résumer » (Intermédiaire, n° 02)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
+ "description": "Joignez deux tables sur une condition calculée dans Metabase : par exemple un nom complet reconstitué avec concat.\n\nDans cette vidéo :\n• Joindre « Accounts » et « People »\n• Une condition de jointure en expression personnalisée\n• Relier « Name » à concat(prénom, nom)\n• Vérifier la jointure avec l'aperçu\n\nÀ voir avant : « Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données » (Intermédiaire, n° 07) ; « Expressions personnalisées Metabase : calculer, filtrer en OU, résumer » (Intermédiaire, n° 02)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Jointure #AnalyseDeDonnées",
  "hashtags": [
   "#Metabase",
   "#Jointure",
@@ -17,7 +17,7 @@
   "https://www.metabase.com/docs/latest/questions/query-builder/join"
  ],
  "prerequis": [
-  "Jointures dans Metabase : de RECHERCHEX à la base de données",
+  "Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données",
   "Expressions personnalisées Metabase : calculer, filtrer en OU, résumer"
  ],
  "duree_avant_s": 78.0,

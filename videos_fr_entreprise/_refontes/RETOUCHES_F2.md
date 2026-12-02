@@ -47,7 +47,11 @@ il ne permet pas d'isoler la consommation de cette session.
 - Whisper `medium` des 5 dernières secondes : dernière réplique complète, rien de la phrase suivante.
 - Volume intégré : 04 −16,5 ; 06 −16,0 ; 07 −16,3 ; 08 −16,3 ; 10 −16,3 ; 21 −16,2 LUFS (originaux : mêmes valeurs à
   0,1 près).
-- Sous-agent QA (Opus, effort élevé) : voir plus bas.
+- Sous-agent QA (Opus, effort élevé), rapport sans problème bloquant : aucune image en dessous de 55 dB de PSNR face à
+  l'original dans la partie gardée ; son identique hors 34-36,5 s (07) ; écart entre la fin de parole et la fin du fichier
+  de 0,52 à 0,60 s ; nouvelle réplique de la 07 à −17,1 LUFS (voisines : −16,9 et −16,2). Corrigé après QA : le
+  prérequis de la fiche 08 citait encore l'ancien titre de la 07. Noté : sur la 21, l'intonation remonte légèrement sur
+  « explorez-la » (la phrase continuait à l'origine), mais Whisper entend une phrase finie.
 
 ## Ce qui a été appris
 
