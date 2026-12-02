@@ -1,15 +1,19 @@
 # A1 — Audit de « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (R1)
 
-Fichier livré : `videos_fr_entreprise/_refontes/expressions-personnalisees/video.mp4`, **391,17 → 421,80 s** (7:02),
+Fichier livré : `videos_fr_entreprise/_refontes/expressions-personnalisees/video.mp4`, **391,17 → 427,13 s** (7:07),
 1920×1080, 30 i/s, H.264 yuv420p (`libx264 -preset medium -crf 17`), AAC 48 kHz mono, −16,3 LUFS.
 Branche : `claude/audit-a1-r1-r2`, à partir de `claude/clever-brahmagupta-epk2hx` (0ba4be7), avec la fusion de
 `claude/refonte-r1-expressions`. Les instants « livrée » sont ceux de la vidéo de R1 (391,17 s), les instants « sortie »
 ceux de la vidéo corrigée.
 
-**Verdict : corrigé.** Je recommande une reprise partielle de la partie 3 (voir « Écarts restants », point 1).
-La lisibilité, le curseur trompeur, la réplique sur les dates et l'introduction sont corrigés ici. Un point de la demande
-n'est fait qu'à moitié : le « ET » de deux filtres est dit, mais il n'est pas montré comme dans l'ancienne 02. Il faut
-une nouvelle prise de ce passage.
+**Verdict : corrigé.** Les corrections portent sur :
+- la lisibilité ;
+- le curseur trompeur ;
+- la réplique sur les dates ;
+- l'introduction ;
+- le « ET » de deux filtres : il est maintenant **montré**. Une 2ᵉ livraison a refilmé ce passage de la partie 3 (voir
+  « Reprise de la partie 3 »). On clique sur « Visualiser », et le tableau filtré reste affiché ≈ 8 s, zoomé sur les deux
+  filtres, Total et Quantity.
 
 ## Méthode
 - **Vidéo regardée en entier** :
@@ -72,12 +76,49 @@ Nouvelle réplique : Clémence (`i21CEl4V2LyRfaESBSjO`), `eleven_v4`, API REST
 La réplique ne cite aucun libellé d'interface, donc pas de contrôle `--ecran` (les captures de R1 ne sont pas dans le
 dépôt).
 
+## Reprise de la partie 3 : montrer le « ET » (2ᵉ livraison)
+Demande du chef d'orchestre, à la suite de ce rapport : refilmer le passage pour qu'on voie réellement le « ET » de deux
+filtres.
+- **Prise partielle**. Metabase v0.65.8 (`mirror.gcr.io/metabase/metabase:latest`, la même version que la prise de R1).
+  Avant la prise : compte neuf et `preparer_donnees.py --reset`. On rejoue les scènes `colonne`, `ecrire` et `filtre` sur
+  une copie du projet (`travail/audit-a1/proj`, non commitée). Scène modifiée :
+  [`audit/prise_et_scenes.js`](audit/prise_et_scenes.js). Après f3 :
+  - clic sur « Visualiser », puis le tableau filtré ;
+  - pendant « …qui remplissent les deux conditions », survol de Total puis de Quantity sur la même ligne (158,42 ; 7) ;
+  - retour par « Éditeur » ;
+  - f5 refait avec des gestes posés sur les mots : croix à « supprimons-les », « Filtre » au mot « Filtre ».
+
+  La suite (f6…) n'est pas refilmée.
+- **Rendu du passage** : `composer.py --debut 223.5 --fin 241.5`, avec un zoom ×1,5 sur le tableau entre 226,4 et
+  234,0 s, centré pour garder les deux pastilles « Total est supérieur à 100 » et « Quantity est supérieur à 4 », Total
+  et Quantity ([`audit/prise_et_zooms.json`](audit/prise_et_zooms.json)). Un premier centrage coupait la 1ʳᵉ pastille ;
+  il a été corrigé.
+- **Raccords** ([`audit/raccorder_et.py`](audit/raccorder_et.py)) :
+  - **A**, 4:03,5 : fermeture du popup « Quantity ». Images identiques des deux côtés : aucun pixel n'y diffère de plus
+    de 40 niveaux de gris ;
+  - **B**, 4:19,8 : menu des colonnes défilé, curseur sur « User ». Même image, curseur décalé de 6 px. Raccord vérifié
+    à 10 i/s, sans saut visible.
+- **Voix** :
+  - f4 et le début de f5 sont repris de la voix d'origine de R1, coupés aux silences et posés sur les gestes ;
+  - le son est coupé à 243,25 s, dans le silence avant « Mais » ;
+  - une seule réplique ajoutée, **« On visualise. »**, dite au clic sur « Visualiser » : 1 génération, 13 caractères,
+    glossaire à 0 bloquant, reconnue par Whisper. Sans elle, il restait 7,2 s sans voix.
+- **Règle 7 sur le passage** : deux trajets ralentis, vers la cellule Total (×2) et vers « Éditeur » (×1,6)
+  ([`audit/spec_et.json`](audit/spec_et.json)). Mesure après : 809 px en 0,8 s (dans le zoom ×1,5) et 1 060 px en 1,0 s.
+  Clics espacés de 0,9 s au moins.
+- **Résultat** :
+  - tableau filtré visible de 4:05,5 à 4:14,5 (≈ 9 s), dont ≈ 7 s zoomé : chaque ligne a plus de 100 de total et plus de
+    4 articles ;
+  - Whisper : « On visualise. Mais deux filtres se cumulent. Metabase ne garde que les commandes qui remplissent les deux
+    conditions. C'est un ET. Pour un OU, supprimons-les. Puis Filtre. Expression personnalisée. » ;
+  - durée 421,80 → 427,13 s, −16,3 LUFS, aucun tic.
+
 ## Contrôles
 - **Demande de l'utilisateur, point par point :**
   - introduction de l'ancienne 03 (calculer, si-alors, texte, filtrer ou résumer ; « ce n'est pas une agrégation » ;
     maintenant aussi « dans un graphique, un filtre ou un résumé ») : **oui** ;
   - illustration de l'ancienne 02 (taux de remise Discount / Subtotal en pourcentage, filtre OU, Share par Category en
-    barres) : **oui**, sauf le ET, dit sans être montré ;
+    barres) : **oui**, y compris le ET, désormais montré (tableau filtré après « Visualiser ») ;
   - zoom sur la bonne façon d'écrire (partie 2, 134-201 s livrée, entièrement zoomée : autocomplétion, aide de `case`,
     crochets, erreur sans guillemets, ordre des conditions, Auto-format) : **oui**, c'est le meilleur passage ;
   - **aucun calcul de date**, et rien qui dise que les expressions servent aux dates : **oui**. La remarque b7 est
@@ -85,8 +126,8 @@ dépôt).
   - **aucune URL** dite ou montrée : **oui** ;
   - rien d'inutile : oui, après le retrait de b7.
 - **Voix** :
-  - aucun blanc de plus de 4,6 s (`silencedetect` −45 dB : 4,3 s et 4,6 s, à 3:52 et 3:59, pendant les filtres ralentis,
-    avec les gestes visibles) ;
+  - aucun blanc de plus de 5,3 s (`silencedetect` −45 dB : 4,3 s à 3:52 et 5,2 s à 3:59-4:04, pendant l'ajout du filtre
+    Quantity puis le clic sur « Visualiser », avec les gestes visibles) ;
   - calage voix / gestes vérifié par la QA (« Tab pour valider » 80,0 s, « Colonne inconnue » 169,4 s…) ;
   - aucun « tic » (`maj_debutant/qa-globale/clics.py` : 0) ;
   - aucune mention de version, de nouveauté, de YouTube, d'offre Cloud ou d'administration ;
@@ -100,35 +141,28 @@ dépôt).
   relevées par le détecteur sont des images de fondu.
 - **Début et fin** :
   - première image utile, voix à 0,32 s ;
-  - fin **0,6 s** après « À vous de jouer ! » (dernier son au-dessus de −45 dB à 421,20 s, fin à 421,80 s) ;
+  - fin **0,55 s** après « À vous de jouer ! » (dernier son au-dessus de −45 dB à 426,55 s, fin à 427,13 s) ;
   - aucun renvoi vers une autre vidéo.
 - **Format** :
   - 1920×1080, 30 i/s, yuv420p, AAC 48 kHz mono ;
-  - pistes image 421,800 s et son 421,781 s ;
+  - pistes image 427,133 s et son 427,114 s ;
   - **−16,3 LUFS** intégrés.
 - **Transcription** de la sortie (Whisper `medium`, 196 segments) : toutes les répliques sont dans l'ordre, la nouvelle
   réplique comprise, et b7 est absente.
 
 ## Écarts restants
-1. **Le ET n'est pas montré (à reprendre).** Partie 3, 224,6-231,7 s livrée. Après les deux filtres, on ne clique pas
-   sur « Visualiser » : le spectateur ne voit pas que des commandes manquent. L'ancienne 02 montrait le tableau
-   (« pas celui qu'on voulait… »). Une retouche ne peut pas créer ce plan. Il faut une **nouvelle prise du passage f3-f5** :
-   - « Visualiser », puis un zoom sur Total et Quantity ;
-   - réplique proposée : « On visualise : chaque ligne a plus de 100 de total **et** plus de 4 articles. Deux filtres,
-     c'est un ET. » ;
-   - puis « Éditeur » et la suppression des filtres.
-2. **Numérotation du plan.** La diapositive « Trois endroits » numérote 1 Colonne, 2 Filtre, 3 Agrégation, et les cartes
+1. **Numérotation du plan.** La diapositive « Trois endroits » numérote 1 Colonne, 2 Filtre, 3 Agrégation, et les cartes
    de section numérotent 1 Colonne, 2 Bien écrire, 3 Filtre, 4 Agrégation. C'est cohérent (endroits d'un côté, parties
    de l'autre), mais un spectateur peut s'y perdre. Il faudrait régénérer la diapositive dans `cartes.py` (par exemple
    des icônes à la place des numéros) et refaire le rendu.
-3. **Mineurs non corrigés** :
+2. **Mineurs non corrigés** :
    - tableaux et fenêtres de filtre en plein cadre, sans zoom (lisibles en 1080p) ;
    - « SumIf fait de même pour une somme » est dit sans être affiché (information utile, gardée) ;
    - le navigateur de fonctions est seulement survolé (son ouverture montre les fonctions de dates) ;
    - la puce « Des parenthèses dès que ET et OU se mélangent » a pour exemple une expression avec un seul OR ;
    - pendant le trajet recomposé de 4:32-4:35, quelques points pâles suivent le curseur.
-4. **Durée** +30,6 s, à reporter à l'intégration (`fiche.json` : `duree_s` 421,8).
+3. **Durée** +36,0 s, à reporter à l'intégration (`fiche.json` : `duree_s` 427,13).
 
 ## ElevenLabs
-1 génération (93 caractères). Le compteur du compte partagé indiquait 104 585 au moment de l'appel, sur 131 000.
+2 générations : 93 caractères (introduction) et 13 caractères (« On visualise. », 2ᵉ livraison). Le compteur du compte partagé indiquait 104 585 au moment de l'appel, sur 131 000.
 D'autres sessions consomment en même temps.
