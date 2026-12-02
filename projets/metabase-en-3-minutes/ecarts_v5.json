@@ -1,0 +1,306 @@
+{
+"bases": [
+"debut",
+2.0
+],
+"sdb": [
+"bases",
+1.8
+],
+"orders": [
+"sdb",
+2.7
+],
+"total": [
+"orders",
+3.3
+],
+"somme": [
+"total",
+2.0
+],
+"survol_courbe": [
+"somme",
+2.1
+],
+"visu": [
+"survol_courbe",
+3.6
+],
+"barres": [
+"visu",
+1.74
+],
+"aire": [
+"barres",
+1.88
+],
+"courbe": [
+"aire",
+1.9
+],
+"sauver1": [
+"courbe",
+1.8
+],
+"nom1": [
+"sauver1",
+1.71
+],
+"taper1": [
+"nom1",
+0.56
+],
+"ou1": [
+"taper1",
+2.0
+],
+"acme": [
+"ou1",
+2.0
+],
+"nv_tdb": [
+"acme",
+1.54
+],
+"taper_tdb": [
+"nv_tdb",
+0.71
+],
+"creer": [
+"taper_tdb",
+1.61
+],
+"selection1": [
+"creer",
+1.55
+],
+"ok1": [
+"selection1",
+1.54
+],
+"survol_tdb": [
+"ok1",
+2.5
+],
+"sauver_tdb1": [
+"survol_tdb",
+1.43
+],
+"nouveau": [
+"sauver_tdb1",
+3.1
+],
+"sql": [
+"nouveau",
+1.61
+],
+"question": [
+"sql",
+2.0
+],
+"sdb2": [
+"question",
+2.0
+],
+"orders2": [
+"sdb2",
+1.58
+],
+"joindre": [
+"orders2",
+1.76
+],
+"filtre": [
+"people",
+1.8
+],
+"f_total": [
+"filtre",
+1.47
+],
+"f_op": [
+"f_total",
+1.42
+],
+"f_sup": [
+"f_op",
+1.41
+],
+"f_champ": [
+"f_sup",
+1.32
+],
+"f_ajout": [
+"f_champ",
+1.78
+],
+"fonction": [
+"f_ajout",
+1.78
+],
+"nb_lignes": [
+"fonction",
+1.49
+],
+"grouper": [
+"nb_lignes",
+1.74
+],
+"g_people": [
+"grouper",
+1.5
+],
+"g_state": [
+"g_people",
+1.44
+],
+"visualiser": [
+"g_state",
+1.84
+],
+"texas": [
+"visualiser",
+3.5
+],
+"sauver2": [
+"texas",
+2.0
+],
+"nom2": [
+"sauver2",
+1.72
+],
+"taper2": [
+"nom2",
+0.54
+],
+"ok2": [
+"taper2",
+2.3
+],
+"redim": [
+"ok2",
+2.7
+],
+"f_bouton": [
+"redim",
+5.7
+],
+"f_date": [
+"f_bouton",
+1.55
+],
+"f_sel": [
+"f_date",
+1.78
+],
+"f_col": [
+"f_sel",
+1.45
+],
+"f_auto": [
+"f_col",
+1.88
+],
+"f_fini": [
+"f_auto",
+2.0
+],
+"sauver_tdb2": [
+"f_fini",
+1.96
+],
+"brosse": [
+"sauver_tdb2",
+2.6
+],
+"retour1": [
+"brosse",
+6.5
+],
+"tx_clic": [
+"retour1",
+2.5
+],
+"ventiler": [
+"tx_clic",
+1.7
+],
+"categorie": [
+"ventiler",
+1.45
+],
+"product": [
+"categorie",
+1.43
+],
+"category": [
+"product",
+1.42
+],
+"survol_gizmo": [
+"category",
+2.5
+],
+"gizmo": [
+"survol_gizmo",
+1.73
+],
+"voir": [
+"gizmo",
+1.75
+],
+"survol_table": [
+"voir",
+2.5
+],
+"retour2": [
+"survol_table",
+3.7
+],
+"date_widget": [
+"retour2",
+2.7
+],
+"date_12": [
+"date_widget",
+1.64
+],
+"part": [
+"date_12",
+4.3
+],
+"pdf": [
+"part",
+1.52
+],
+"lien": [
+"pdf",
+1.1
+],
+"abo": [
+"lien",
+2.3
+],
+"email": [
+"abo",
+1.88
+],
+"envoye": [
+"email",
+1.56
+],
+"jours": [
+"envoye",
+1.43
+],
+"sdb3": [
+"joindre",
+1.5
+],
+"people": [
+"sdb3",
+1.5
+]
+}

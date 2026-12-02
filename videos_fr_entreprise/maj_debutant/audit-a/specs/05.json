@@ -1,0 +1,71 @@
+{
+ "_doc": "Vidéo 05 « Poser une question » : instants = fichier livré par S8 (238,00 s). Ralentis = trajets du curseur trop rapides (voir audit-a.md).",
+ "entree": "../../../1-debutant/05 - Poser une question dans Metabase avec l'éditeur graphique.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/a3bb815d-ffbf-56b2-a5e7-9eb4e90b7fbc/scratchpad/out/05.mp4",
+ "ralentis": [
+  {
+   "debut": 60.5,
+   "fin": 61.3,
+   "facteur": 1.7,
+   "audio_a": 61.9,
+   "_": "vers « Sample Database » : 1138 px en 0,8 s"
+  },
+  {
+   "debut": 66.6,
+   "fin": 67.1,
+   "facteur": 1.6,
+   "audio_a": 67.8,
+   "_": "« Sample Database » 0,8 s après « Bases de données »"
+  },
+  {
+   "debut": 69.1,
+   "fin": 69.6,
+   "facteur": 1.6,
+   "audio_a": 68.5,
+   "_": "« Examples » 0,8 s après « Nos analyses »"
+  },
+  {
+   "debut": 76.6,
+   "fin": 77.1,
+   "facteur": 1.6,
+   "audio_a": 75.7,
+   "_": "« Sample Database » 0,8 s après « Bases de données »"
+  },
+  {
+   "debut": 110.35,
+   "fin": 111.25,
+   "facteur": 1.7,
+   "audio_a": 110.63,
+   "_": "vers la zone « Filtre » : 1258 px en 0,9 s"
+  },
+  {
+   "debut": 223.3,
+   "fin": 223.7,
+   "facteur": 2.0,
+   "audio_a": 222.76,
+   "_": "vers le champ de valeur : 457 px en 0,4 s"
+  },
+  {
+   "debut": 225.2,
+   "fin": 225.8,
+   "facteur": 1.9,
+   "audio_a": 225.4,
+   "_": "vers « Aperçu » : 829 px en 0,6 s, juste après le dézoom"
+  }
+ ],
+ "gels": [
+  {
+   "t": 225.15,
+   "duree": 1.7,
+   "audio_a": 225.4,
+   "_": "filtre « Somme de Price est supérieur à 200 » ajouté, dézoom fini"
+  }
+ ],
+ "repliques": [
+  {
+   "t": 224.57,
+   "clip": "../clips/05_apercu.mp3",
+   "_": "Ajoutez le filtre, puis ouvrez l'« Aperçu »."
+  }
+ ]
+}

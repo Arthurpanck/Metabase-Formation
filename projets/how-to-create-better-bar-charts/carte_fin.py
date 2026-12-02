@@ -9,14 +9,14 @@ W, H = 1920, 1080
 im = Image.new('RGB', (W, H), (225, 240, 252))
 dr = ImageDraw.Draw(im)
 # logo de points (même motif que composer.py : logo_points)
-motif = ["o.o.o", ".x.x.", "oxoxo", ".x.x.", "o.o.o"]
+motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
 pas, r = 34, 11
 x0, y0 = W // 2 - 2 * pas, 330
 for i, ligne in enumerate(motif):
     for j, ch in enumerate(ligne):
         if ch == '.': continue
         cx, cy = x0 + j * pas, y0 + i * pas
-        col = (80, 158, 227) if ch == 'x' or (i + j) % 2 == 0 else (190, 215, 240)
+        col = (80, 158, 227) if ch == 'x' else (190, 215, 240)
         dr.ellipse((cx - r, cy - r, cx + r, cy + r), fill=col)
 f = ImageFont.truetype(os.path.join(POL, 'Lato-Black.ttf'), 96)
 txt = "Merci d’avoir regardé !"

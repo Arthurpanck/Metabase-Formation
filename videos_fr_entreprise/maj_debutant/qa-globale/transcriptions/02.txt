@@ -1,0 +1,130 @@
+ 0   0.00   2.12 Metabase permet d'interroger vos données.
+ 1   2.72   3.90 Combien de clients avons-nous,
+ 2   4.42   6.02 quel est notre chiffre d'affaires ?
+ 3   8.04  11.08 Et de créer des visualisations et des rapports.
+ 4  12.34  13.20 Dans Metabase,
+ 5  13.44  15.44 vous utiliserez surtout les tableaux de bord.
+ 6  17.38  18.40 Comme des rapports,
+ 7  18.74  22.00 ils réunissent graphiques et parfois textes ou images.
+ 8  23.16  25.64 Créez-en un pour les indicateurs de l'entreprise.
+ 9  26.58  27.58 Pour les ventes,
+10  27.74  29.58 pour la performance d'une campagne marketing,
+11  30.32  30.94 à vous de voir.
+12  32.34  35.34 Un tableau de bord rassemble ainsi des graphiques
+13  35.34  36.56 liés en un rapport.
+14  38.96  42.50 Les tableaux de bord ont aussi des filtres qui pilotent
+15  42.50  43.44 les données affichées.
+16  45.48  46.52 Par exemple,
+17  46.96  47.90 dans Periode,
+18  48.06  49.44 je choisis 12 derniers mois,
+19  49.80  51.82 puis Côté catégorie de produits,
+20  52.42  53.52 Gadget et Gizmo.
+21  56.78  57.34 Désormais,
+22  57.56  60.12 chaque graphique du tableau de bord ne montre que
+23  60.12  62.40 les Gadget et Gizmo des 12 derniers mois.
+24  65.04  66.78 Pour créer un tableau de bord,
+25  67.14  68.22 on part d'un graphique.
+26  70.62  71.74 Dans Metabase,
+27  72.06  73.18 on les appelle des questions.
+28  73.70  75.40 Ce sont des questions sur vos données.
+29  77.40  79.04 On parle aussi de requêtes.
+30  79.78  81.84 Combien de produits vendus par catégorie,
+31  82.14  83.72 sur l'année ?
+32  83.72  86.60 Il y a deux façons de poser une question dans Metabase.
+33  89.40  92.70 Vous pouvez créer une question avec l'éditeur graphique,
+34  92.92  95.20 en assemblant la requête bloc par bloc.
+35  97.36  98.88 Choisir les données de départ,
+36  99.38 100.40 ajouter des filtres,
+37 100.72 102.28 résumer et plus encore.
+38 103.24 104.04 Par exemple,
+39 104.52 106.90 la table orders sur les 12 derniers mois,
+40 107.28 110.32 puis le nombre de lignes par mois et par catégorie
+41 110.32 110.80 de produits.
+42 118.10 119.88 La requête est prête ?
+43 119.88 121.36 Cliquer sur Visualiser,
+44 121.70 124.22 puis changer le type de graphique et ses réglages
+45 124.22 125.08 à votre goût.
+46 128.58 129.88 Graphique prêt ?
+47 129.88 131.50 Sauvegardez-le dans un tableau de bord.
+48 132.20 134.36 Je choisis où l'enregistrer ?
+49 134.36 135.60 Ma collection personnelle,
+50 135.94 137.90 puis le superbe tableau de bord.
+51 139.86 142.68 Vous pouvez aussi écrire une requête SQL,
+52 142.68 145.16 avec les mêmes options de visualisation.
+53 147.90 151.44 Mais nul besoin de savoir ce qu'est SQL pour utiliser
+54 151.44 152.06 Metabase.
+55 152.90 153.72 D'ailleurs,
+56 154.18 156.54 l'éditeur graphique vous offre bien plus de fonctions
+57 156.54 157.28 que SQL,
+58 157.68 159.14 comme l'exploration des données.
+59 161.24 163.32 Revenons à ma question de l'éditeur.
+60 164.46 165.84 Je clique sur une barre,
+61 166.16 168.00 puis voir ses enregistrements.
+62 168.48 170.80 Voici chaque commande pour creuser mes données.
+63 170.80 171.72 Bref,
+64 172.16 172.76 une question,
+65 173.24 174.06 une visualisation,
+66 174.58 175.28 et si vous voulez,
+67 175.46 177.04 sauvegardez-la dans un tableau de bord.
+68 178.90 179.42 Ici,
+69 179.80 181.28 le nombre de commande par mois.
+70 181.74 183.30 Je clique sur Visualiser,
+71 183.62 185.06 puis je choisis Bar.
+72 186.76 189.24 Et je l'enregistre dans le même tableau de bord.
+73 194.24 197.12 Ajouter d'autres graphiques pour étoffer votre tableau
+74 197.12 197.46 de bord.
+75 204.28 206.34 Autre concept clé de Metabase,
+76 206.86 207.60 les modèles.
+77 208.08 210.18 Des jeux de données dérivés et nettoyés.
+78 210.70 212.78 Un meilleur point de départ que les données brutes.
+79 216.40 217.34 Par exemple,
+80 217.94 219.50 un modèle réponse à l'enquête,
+81 219.76 221.30 qui réunit les infos d'un client.
+82 223.52 224.62 Son abonnement,
+83 224.96 226.94 son historique d'achat et ses réponses.
+84 227.16 229.16 Le tout réunit en un seul endroit.
+85 231.26 234.26 Pas besoin de modèle pour débuter avec Metabase,
+86 234.76 237.30 mais une fois vos besoins en rapport bien serné,
+87 237.74 239.14 ils deviennent très utiles.
+88 241.64 243.26 Autre concept utile,
+89 243.78 244.48 la métrique.
+90 245.44 246.74 Des calculs enregistrés,
+91 247.14 247.52 réutilisables,
+92 248.38 250.22 au-delà d'une somme ou d'une moyenne.
+93 251.30 254.36 Prenez le score de satisfaction client de votre entreprise.
+94 255.56 257.52 Créer cette métrique une fois.
+95 257.52 260.98 Et chacun l'utilisera dans l'éditeur pour ses propres
+96 260.98 261.56 graphiques,
+97 261.80 263.04 comme ce score par plan.
+98 268.20 269.44 Dans Metabase,
+99 269.84 270.82 chaque tableau de bord,
+100 271.18 271.46 question,
+101 271.94 273.00 modèle ou métrique,
+102 273.38 274.46 se range dans une collection.
+103 276.84 279.36 Voyez-les comme les dossiers de votre ordinateur.
+104 281.22 284.28 Celle-ci contient plusieurs tableaux de bord et une
+105 284.28 284.72 métrique.
+106 285.98 289.14 Et chaque tableau de bord contient plusieurs graphiques.
+107 290.98 293.12 Vous avez aussi votre collection personnelle,
+108 293.34 295.64 réservée à vous et à l'administrateur.
+109 297.18 298.20 Voici la mienne.
+110 298.78 299.04 Ici,
+111 299.40 300.40 on peut tout essayer.
+112 301.22 301.84 Par exemple,
+113 302.82 304.26 prenez la question d'un collègue.
+114 306.86 308.04 Changer l'affichage,
+115 308.42 311.52 ajouter un filtre et enregistrer là dans votre collection
+116 311.52 312.22 personnelle.
+117 313.10 316.04 Je choisis enregistrer en tant que nouvelle question
+118 316.04 317.80 dans ma collection personnelle.
+119 319.90 321.02 Je la renombe,
+120 321.12 322.30 puis je sauvegarde.
+121 324.38 327.90 L'original reste intacte et vos modifications ne sont
+122 327.90 329.12 visibles que par vous.
+123 329.88 330.12 Voilà,
+124 330.68 331.02 question,
+125 331.50 332.06 tableau de bord,
+126 332.60 332.86 modèle,
+127 333.42 334.62 métrique et collection,
+128 335.26 336.46 les piliers de Metabase.
+129 337.14 338.12 À vos tableaux de bord!

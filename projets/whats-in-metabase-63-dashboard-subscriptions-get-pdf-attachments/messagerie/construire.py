@@ -43,10 +43,10 @@ html = re.sub(r'@import url\("https://fonts.googleapis.com[^"]*"\);', '', html)
 # logo de l'e-mail (image distante static.metabase.com) -> logo de points dessiné localement
 from PIL import Image, ImageDraw
 lg = Image.new('RGBA', (90, 112), (0, 0, 0, 0)); dl = ImageDraw.Draw(lg)
-for i, l in enumerate(["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]):
+for i, l in enumerate(["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]):
     for j, ch in enumerate(l):
         if ch != '.':
-            x, y, p = 9 + j * 18, 11 + i * 18, ch == 'x' or (i + j) % 2 == 0
+            x, y, p = 9 + j * 18, 11 + i * 18, ch == 'x'
             dl.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(80, 158, 227, 255) if p else (190, 215, 240, 255))
 lg.save(os.path.join(OUT, 'images', 'logo.png'))
 html = html.replace('http://static.metabase.com/email_logo.png', 'images/logo.png')

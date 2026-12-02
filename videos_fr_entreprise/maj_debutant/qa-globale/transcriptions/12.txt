@@ -1,0 +1,149 @@
+ 0   0.00   0.74 Bonjour à tous,
+ 1   1.28   3.48 je vous montre comment créer des tableaux de bord.
+ 2   5.06   8.18 Un tableau de bord Metabase rassemble des questions
+ 3   8.18   9.02 déjà posées.
+ 4  10.18  13.42 Voici un exemple fourni dès l'installation de Metabase.
+ 5  14.16  15.74 C'est Analyse e-commerce.
+ 6  16.34  17.08 Je désis un œil.
+ 7  17.88  19.34 Il contient plusieurs cartes,
+ 8  19.58  20.30 graphiques,
+ 9  20.54  21.02 tableaux,
+10  21.32  23.06 mais aussi titres et textes.
+11  24.38  25.06 Et ici,
+12  25.32  25.74 en haut,
+13  26.44  27.22 plusieurs anglais.
+14  28.90  30.68 On peut ajouter des filtres,
+15  30.88  31.72 comme lieu,
+16  32.32  33.54 on y reviendra.
+17  35.10  37.10 Il y a aussi des cartes de liens,
+18  37.40  38.32 vers des tables,
+19  38.84  40.22 des modèles,
+20  41.84  44.02 des tableaux de bord ou des collections,
+21  44.42  47.38 pour organiser votre tableau de bord et naviguer entre
+22  47.38  48.10 données liées.
+23  49.92  51.96 Ce lien mène à une collection.
+24  53.04  53.56 Voilà.
+25  54.50  56.92 C'est d'ici qu'on va créer notre tableau de bord.
+26  58.38  59.36 Créons en 1.
+27  60.36  61.60 Cliquez sur Nouveau,
+28  61.88  63.02 puis Tableaux de bord.
+29  64.12  66.08 Nomons le tableau de bord d'exemple,
+30  66.42  67.16 puis rangeons-le.
+31  69.46  71.30 On pourrait créer une nouvelle collection,
+32  72.30  74.72 mais prenons celle des questions.
+33  76.06  78.04 Nous voici en mode Édition.
+34  78.68  81.68 Ajoutez des questions existantes ou créés en une nouvelle.
+35  83.44  84.84 Pour créer une question,
+36  85.16  86.58 voyez notre vidéo dédiée.
+37  87.50  87.86 Ici,
+38  88.54  89.64 ajoutez un graphique.
+39  90.20  90.70 Ajoutons,
+40  90.76  91.34 par exemple,
+41  92.10  93.14 nombre de comptes,
+42  93.34  95.62 chiffres d'affaires et commandes dans le temps.
+43  96.86 100.58 Sommes du total par catégorie et nombre cumulé de
+44 100.58 101.08 comptes.
+45 101.60 102.72 Ajustons les cartes.
+46 104.18 107.24 On peut les redimensionner ou les déplacer où l'on
+47 107.24 109.62 veut pour rendre ce tableau de bord plus beau.
+48 113.36 116.32 Celle-ci comme ça et celle-là.
+49 117.14 118.04 Ajoutons un titre.
+50 119.64 120.86 Cliquez sur l'icône T,
+51 121.14 122.10 puis Titres.
+52 122.48 124.32 Nomons-le Analyse des ventes.
+53 124.56 126.92 Ajoutons aussi une zone de texte.
+54 128.98 130.18 Choisissez Texte.
+55 130.56 131.96 Vous pouvez utiliser Markdown.
+56 133.88 134.90 Par exemple,
+57 135.12 135.56 un titre,
+58 135.98 137.54 avec Diaz Titre 1,
+59 137.78 140.78 puis ce tableau de bord porte sur les ventes.
+60 141.10 142.70 Ou tout autre contenu.
+61 143.14 143.48 Le tout,
+62 143.76 145.20 mis en forme en Markdown.
+63 146.98 148.34 Je taisis un œil.
+64 148.84 149.26 Puis,
+65 150.32 150.72 sauvegarder.
+66 151.98 153.74 Voilà le titre et le texte.
+67 155.42 157.06 Plaçons-les plutôt en haut.
+68 159.10 160.32 On repasse en Édition.
+69 161.12 164.38 Et on les monte tout en haut.
+70 165.50 167.76 Le mieux pour placer vos cartes,
+71 168.00 170.30 c'est d'utiliser les dispositions toutes prêtes des
+72 170.30 170.62 sections.
+73 171.56 171.82 Ici.
+74 174.72 176.30 Créons un nouvel onglet.
+75 177.38 179.20 Puis ouvrons les sections.
+76 181.02 182.46 Voici plusieurs dispositions.
+77 184.04 185.06 Prenons la première.
+78 185.86 188.74 On obtient aussitôt un titre et quatre cartes.
+79 190.86 193.44 C'est bien plus rapide que de partir de zéro.
+80 193.82 195.34 Une disposition toute prête,
+81 195.60 196.20 très pratique.
+82 197.70 198.78 Tapons le titre.
+83 199.46 200.80 Saisissez votre titre ici.
+84 201.42 201.80 Ensuite,
+85 202.32 203.12 ajoutons les questions.
+86 203.98 206.18 Cliquez sur Sélectionner une question.
+87 207.24 209.78 Et choisissez-en une dans votre collection.
+88 211.30 211.98 Puis,
+89 212.24 212.86 une autre ici.
+90 213.48 214.26 Commande par moi.
+91 215.06 216.38 Et Offre.
+92 217.12 218.80 On peut aussi ajouter un filtre.
+93 222.44 224.70 Nous en reparlerons dans une autre vidéo.
+94 225.34 227.16 On peut aussi régler la largeur.
+95 229.70 230.57 Pleine largeur.
+96 231.14 231.52 Ou non,
+97 231.90 233.60 selon votre écran ou vos préférences.
+98 235.94 238.26 Chaque carte a aussi ses propres options.
+99 239.92 242.18 On peut la déplacer vers un autre onglet.
+100 242.90 244.84 Celle-ci part dans Onglet 1.
+101 246.24 247.28 Pour un graphique,
+102 247.50 249.44 on peut même changer le texte ou la couleur.
+103 249.44 251.50 Visualisez autrement.
+104 252.04 253.56 Puis Paramètres.
+105 255.64 257.34 Mettons la courbe en rouge.
+106 258.10 259.78 Puis sauvegarder.
+107 261.38 262.78 Pour la carte de texte,
+108 263.06 265.30 retour à Onglet 1.
+109 266.20 267.92 Voici notre carte de texte.
+110 269.20 271.34 On peut retirer son arrière-plan.
+111 272.26 275.10 Et même régler l'alignement du texte,
+112 275.10 275.90 à votre guise.
+113 277.84 278.52 Voilà.
+114 279.32 280.12 Plus de fonds.
+115 281.22 283.68 On peut aussi remplacer la question d'une carte.
+116 284.80 285.48 Ici,
+117 285.78 287.08 par commande par moi.
+118 288.12 290.00 On peut également les dupliquer.
+119 291.62 293.24 Tout cela se fait en mode Édition.
+120 294.84 295.18 Sauvegardons.
+121 296.18 297.56 Et voici autre chose.
+122 298.86 303.46 Le bouton de partage propose Exporter l'onglet en
+123 303.46 303.80 PDF.
+124 303.80 305.56 Voyons ce que ça donne.
+125 307.12 308.18 Le voici,
+126 308.74 310.72 à partager avec clients ou collègues.
+127 311.20 313.30 On peut aussi dupliquer tout le tableau de bord,
+128 313.66 314.00 ici.
+129 314.90 317.10 Pratique pour retoucher une base existante.
+130 318.90 320.22 Et avec déplacer,
+131 320.58 322.38 vous l'envoyez dans une autre collection.
+132 323.80 325.12 Pour l'intégrer,
+133 325.66 326.94 le bouton de partage.
+134 327.54 328.70 Puis intégrer.
+135 329.74 330.50 Dernière chose.
+136 331.06 332.14 Même hors édition,
+137 332.52 333.66 on peut modifier la question.
+138 334.52 335.58 La voici,
+139 336.00 337.12 ouverte dans l'éditeur.
+140 337.88 338.46 En édition,
+141 338.86 340.48 on peut personnaliser les cartes.
+142 342.54 344.54 Les déplacer où l'on veut.
+143 345.28 345.54 Et,
+144 345.94 346.46 hors édition,
+145 347.02 349.64 modifier la question se fait directement depuis chaque
+146 349.64 350.10 carte.
+147 351.20 354.12 Voilà les bases des tableaux de bord dans Metabase.
+148 355.32 356.40 À vous de jouer.

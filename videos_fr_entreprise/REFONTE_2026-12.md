@@ -76,4 +76,6 @@ Note de cadrage partagée par toutes les sessions qui travaillent sur `videos_fr
 | R4 | Personnaliser un graphique (création) | `claude/refonte-r4-personnaliser-graphique` | lancée |
 | R5 | Documents | `claude/refonte-r5-documents` | lancée |
 | L2 | CSV, if/case, Graphiques trompeurs, Mode Recherche (une seule session, dans cet ordre) | `claude/refonte-l2-remontages` | lancée |
-| finition | coupes, renommages, ordre, miniatures, cartes de fin, playlists | — | après accord de l'utilisateur |
+| F1 | habillage : outil `habiller.py`, miniatures + carte de fin unique, ≤ 2 s de fin (Débutant, Avancé, Int 01, 09, 12-19) | `claude/finition-habillage` | lancée |
+| F2 | retouches légères Int 04, 06, 07, 08, 10, 21 (coupes, renommages, réplique « bot par commande ») | `claude/finition-retouches-int` | lancée |
+| intégration | fusion des branches, habillage des livraisons, suppression de la 22, nouvel ordre, renvois, playlists, README, RETEX | chef d'orchestre | à la fin |

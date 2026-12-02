@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Données propres à CETTE vidéo (036, « New in Metabase 53: Save questions in dashboards ») :
-l'arborescence de collections de l'original (Ingénierie, Marketing, Produit, Ventes… traduits, textes.json),
-ses tableaux de bord (« Tableau de bord des ventes du T3 » vide, « Un aperçu des chatons »…), les questions de la
-collection « Expérience chatons » et la question « Orders, Nombre de lignes, groupé par Created At: Mois » de 2024-T3.
+"""Données de la vidéo « Enregistrer une question dans un tableau de bord » (refonte 2026-12, script original FR) :
+- contenu d'exemple traduit (collection « Exemples », 39 questions, tableau de bord « Aperçu e-commerce ») : la collection
+  encombrée du début, rangée à la fin par « Déplacer les questions dans leurs tableaux de bord » ;
+- collections « Marketing », « Produit », « Ventes » ; dans « Ventes », le tableau de bord « Suivi des ventes » avec une
+  carte « Chiffre d'affaires » (question rangée dans « Ventes »), où la démo enregistre « Commandes par mois ».
   python3 preparer_donnees.py            # création (une fois) -> ids.json
-  python3 preparer_donnees.py --reset    # avant CHAQUE prise : vide les tableaux de bord de la démo, supprime les
-                                         # questions créées par la prise précédente, remet les questions d'exemple
-                                         # (« Examples ») dans leur collection (annule « Déplacer les questions… »)
-Nécessite ../../outils/metabase/session.txt (ou MB_SESSION_FILE). IDs de champs = base d'exemple Metabase 0.65.6.1.
+  python3 preparer_donnees.py --reset    # avant CHAQUE prise : supprime les questions créées par la prise précédente,
+                                         # remet « Suivi des ventes » à une carte et les questions d'exemple dans « Exemples »
+Nécessite ../../outils/metabase/session.txt (ou MB_SESSION_FILE). IDs de champs = base d'exemple Metabase 0.65.8.
 """
 import json, os, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,35 +19,15 @@ def api(m, p, b=None):
     with urllib.request.urlopen(r) as x:
         t = x.read().decode(); return json.loads(t) if t and t[0] in '{[' else t
 
-ORDERS, O_CREATED = 2, 13
-PEOPLE, P_CREATED, P_CITY, P_STATE, P_SOURCE, P_LAT, P_LON = 1, 50, 53, 1, 30, 52, 58
+ORDERS, O_TOTAL, O_CREATED = 2, 5, 13
 ids_path = os.path.join(HERE, 'ids.json')
-TXT = json.load(open(os.path.join(HERE, 'textes.json')))
-
-def q(src, agg=None, brk=None, flt=None):
+def q(src, agg=None, brk=None):
     d = {"source-table": src}
     if agg: d["aggregation"] = agg
     if brk: d["breakout"] = brk
-    if flt: d["filter"] = flt
     return {"database": 1, "type": "query", "query": d}
-
-def mois(f): return ["field", f, {"temporal-unit": "month"}]
-
-def questions_chatons():
-    n = TXT['questions_chatons']
-    return [
-        (n[0], "map", q(PEOPLE), {"map.type": "pin", "map.latitude_column": "LATITUDE", "map.longitude_column": "LONGITUDE"}),
-        (n[1], "line", q(PEOPLE, [["cum-count"]], [mois(P_CREATED)]), {}),
-        (n[2], "table", q(PEOPLE, None, None, ["time-interval", ["field", P_CREATED, None], -30, "day"]), {}),
-        (n[3], "line", q(PEOPLE, [["count"]], [mois(P_CREATED)]), {}),
-        (n[4], "table", q(PEOPLE, [["count"]], [["field", P_CITY, None]]), {}),
-        (n[5], "row", q(PEOPLE, [["count"]], [["field", P_SOURCE, None]]), {}),
-        (n[6], "map", q(PEOPLE, [["count"]], [["field", P_STATE, None]]), {"map.type": "region", "map.region": "us_states"}),
-        (n[7], "scalar", q(PEOPLE, [["count"]]), {}),
-    ]
-
-# question « Orders, Count, Grouped by Created At: Month » de l'original : nom automatique de la 0.65 FR
-Q_COMMANDES = {"display": "line", "dataset_query": q(ORDERS, [["count"]], [mois(O_CREATED)]), "visualization_settings": {}}
+Q_CA = {"name": "Chiffre d'affaires", "display": "scalar", "dataset_query": q(ORDERS, [["sum", ["field", O_TOTAL, None]]]),
+        "visualization_settings": {"scalar.decimals": 0, "scalar.suffix": " €"}}
 
 # --- contenu d'exemple traduit (mêmes traductions que les vidéos 001 / 002 / 014 : projets/metabase-concepts) ---
 EX = 1   # tableau de bord d'exemple « E-commerce Insights »
@@ -123,43 +103,39 @@ def traduire_series():
         if ag[0] == 'count': ag[1]['display-name'] = 'Nombre de commandes'
     api('PUT', '/card/12', {"visualization_settings": vs, "dataset_query": q})
 
+def renommer_admin():
+    """« Créé par … » / « Collection personnelle de … » : pas de « Metabot Demo » à l'écran (PIÈGES v66)"""
+    moi = api('GET', '/user/current')
+    api('PUT', f"/user/{moi['id']}", {'first_name': 'Camille', 'last_name': 'Martin'})
+
 def reset(ids):
-    # tableaux de bord de la démo : T3 et « Indicateurs de l'entreprise » vides ; « Tableau de bord du chiffre d'affaires »
-    # avec la question des commandes par mois (l'original la montre déjà sur ce tableau de bord, à 32,6 s)
-    for k in ('ventes_t3', 'revenus', 'entreprise'):
-        api('PUT', f"/dashboard/{ids['dash'][k]}", {"dashcards": [], "parameters": [], "archived": False})
-    gardees = set(ids['chatons']) | {ids['q_commandes']}
     exemples = set(ids['exemples'])
     for c in api('GET', '/card'):
         if c['id'] in exemples:
             if c.get('dashboard_id') is not None or c['collection_id'] != ids['examples']:
                 api('PUT', f"/card/{c['id']}", {"dashboard_id": None, "collection_id": ids['examples']})
-        elif c['id'] not in gardees:
+        elif c['id'] != ids['q_ca']:
             api('DELETE', f"/card/{c['id']}")
-    api('PUT', f"/card/{ids['q_commandes']}", dict(Q_COMMANDES, name=TXT['q_commandes'], collection_id=ids['coll']['t3'], dashboard_id=None))
-    api('PUT', f"/dashboard/{ids['dash']['revenus']}", {"dashcards": [{"id": -1, "card_id": ids['q_commandes'], "row": 0, "col": 0,
-        "size_x": 12, "size_y": 6, "series": [], "parameter_mappings": [], "visualization_settings": {}}]})
+    api('PUT', f"/card/{ids['q_ca']}", dict(Q_CA, collection_id=ids['coll']['ventes'], dashboard_id=None))
+    api('PUT', f"/dashboard/{ids['dash']}", {"archived": False, "parameters": [], "dashcards": [
+        {"id": -1, "card_id": ids['q_ca'], "row": 0, "col": 0, "size_x": 6, "size_y": 4, "series": [],
+         "parameter_mappings": [], "visualization_settings": {}}]})
     api('PUT', '/card/1', {"description": "Commandes d'exemple jointes aux produits"})   # modèle « Commandes + Personnes »
+    n = len(api('GET', f"/collection/{ids['examples']}/dashboard-question-candidates")['data'])
+    print('questions à déplacer dans Exemples :', n)
 
 if '--reset' in sys.argv:
-    ids = json.load(open(ids_path)); exemple_traduit(ids['examples']); traduire_series(); reset(ids); print('reset ok'); sys.exit()
+    ids = json.load(open(ids_path)); renommer_admin(); exemple_traduit(ids['examples']); traduire_series(); reset(ids)
+    print('reset ok'); sys.exit()
 
-ids = {"coll": {}, "dash": {}, "chatons": []}
-for k, (nom, parent) in TXT['collections'].items():      # ordre de textes.json : parents d'abord
-    ids['coll'][k] = api('POST', '/collection', {"name": nom, "parent_id": ids['coll'][parent] if parent else None})['id']
-for k, (nom, coll, desc) in TXT['dashboards'].items():
-    ids['dash'][k] = api('POST', '/dashboard', {"name": nom, "description": desc or None,
-                                                "collection_id": ids['coll'][coll] if coll else None})['id']
-for nom, disp, dq, vs in questions_chatons():
-    ids['chatons'].append(api('POST', '/card', {"name": nom, "display": disp, "dataset_query": dq, "visualization_settings": vs,
-                                                "collection_id": ids['coll']['chatons']})['id'])
-# le nom automatique de la question (titre de l'original « Orders, Count, Grouped by Created At: Month ») : celui que la
-# 0.65 FR proposerait ; lu dans la fenêtre d'enregistrement pendant l'exploration (--explore) puis reporté dans textes.json
-ids['q_commandes'] = api('POST', '/card', dict(Q_COMMANDES, name=TXT['q_commandes'],
-                                                collection_id=ids['coll']['t3']))['id']
+ids = {"coll": {}}
+for k, nom in (('marketing', 'Marketing'), ('produit', 'Produit'), ('ventes', 'Ventes')):
+    ids['coll'][k] = api('POST', '/collection', {"name": nom, "parent_id": None})['id']
+ids['dash'] = api('POST', '/dashboard', {"name": "Suivi des ventes", "collection_id": ids['coll']['ventes']})['id']
+ids['q_ca'] = api('POST', '/card', dict(Q_CA, collection_id=ids['coll']['ventes']))['id']
 examples = [c for c in api('GET', '/collection') if c.get('name') in ('Examples', 'Exemples')][0]['id']
 ids['examples'] = examples
 ids['exemples'] = [c['id'] for c in api('GET', '/card') if c['collection_id'] == examples]
 json.dump(ids, open(ids_path, 'w'), ensure_ascii=False, indent=1)
-reset(ids)
+renommer_admin(); exemple_traduit(examples); traduire_series(); reset(ids)
 print('ok', ids)

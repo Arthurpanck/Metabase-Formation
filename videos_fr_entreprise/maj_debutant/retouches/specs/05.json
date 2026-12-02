@@ -1,0 +1,25 @@
+{
+ "entree": "src/05.mp4",
+ "sortie": "out/05.mp4",
+ "intervalles": [
+  [
+   115.2,
+   116.9
+  ],
+  [
+   118.6,
+   120.6
+  ],
+  [
+   241.7,
+   "fin"
+  ]
+ ],
+ "ops": [
+  {
+   "type": "couper",
+   "t": 116.0,
+   "texte": "L'expression personnalisée, pour une autre vidéo."
+  }
+ ]
+}

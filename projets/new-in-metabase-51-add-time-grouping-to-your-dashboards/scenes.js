@@ -1,30 +1,49 @@
 /**
- * « New in Metabase 51: Add time grouping to your dashboards » (034) rejoué dans Metabase 0.65.6.1 en français.
- * Deux parties, comme l'original (coupe à 22,9 s) :
- *   A  tableau de bord « Aperçu e-commerce » (ids.dash_a) avec le filtre « Intervalle de temps » (Mois) : Trimestre, Année, Semaine ;
- *   B  le même tableau de bord sans filtre (ids.dash_b) : Modifier → filtre « Regroupement temporel » → Created At →
- *      Connexion automatique → Sauvegarder → Trimestre, Année.
- * Chaque temps = instant de l'action dans la vidéo d'origine (storyboard.json, relevé à 4 images/s).
+ * « Regroupement temporel » (034), version refaite pour la playlist Débutant (2026-12) : Metabase 0.65.8 en français.
+ * La vidéo d'origine commençait sans dire de quoi elle parlait ; le début est donc une CRÉATION calée sur la nouvelle voix
+ * (instants = début des mots de script_fr.json), la suite reprend la démonstration de l'original, gestes ralentis
+ * (≥ 0,6 s par trajet, pause ≈ 0,4 s avant chaque clic) :
+ *   avant   tableau de bord B (« Aperçu e-commerce » sans filtre) : tout est par mois ; collection « Ventes » : la même
+ *           question copiée pour chaque période ;
+ *   après   tableau de bord A (même tableau de bord avec le filtre « Regroupement temporel ») : menu des regroupements,
+ *           Trimestre, Année, Semaine, défilement ;
+ *   comment B : crayon → « Ajouter un filtre ou un paramètre » → « Regroupement temporel » → « Sélectionner… » →
+ *           « Created At: Mois » → « Connexion automatique » → « Sauvegarder » → Trimestre, Année.
+ * Tous les instants sont dans le tableau T (secondes de la vidéo finale).
  */
 const fs = require('fs'), path = require('path');
+const T = {
+  // avant (réplique 1 à 0,1 s, 2 à 6,8 s, 3 à 12,3 s)
+  survol_titre: 2.0, survol_barre: 9.6, coupe_ventes: 12.0,
+  copie1: 13.9, copie2: 14.9, copie3: 15.8, copie4: 16.7,
+  // après (4 à 19,5 s, 5 à 25,6 s : « jour » 27,3, « semaine » 28,1, « mois » 28,9, « trimestre » 29,5, « année » 30,5)
+  coupe_a: 19.1, survol_puce: 20.4, clic_puce: 24.9,
+  jour: 27.3, semaine: 28.1, mois: 28.9, trimestre_vu: 29.55, annee_vue: 30.45,
+  // 6 à 31,3 s (« trimestre » 31,9) ; 7a « Puis Année » 34,9 ; 7b « ou Semaine » 37,4 ; 7c 38,9
+  clic_trimestre: 31.9, puce2: 34.4, annee: 35.5, puce3: 36.9, semaine2: 38.0, defil: 39.6, defil_retour: 41.4,
+  // comment (8 à 43,3 s : « modifiez » 44,3, « ajoutez » 46,2, « regroupement » 47,4 ; 9a 49,3 ; 9b 51,8 ; 10 à 54,6 ; 11 à 57,0)
+  coupe_b: 43.0, crayon: 44.4, entonnoir: 46.3, rt: 47.7,
+  selectionner: 49.8, created: 51.0, auto: 52.2,
+  sauvegarder: 54.9, puce4: 56.9, trimestre4: 57.9, puce5: 59.1, annee5: 60.1, fin: 61.4,
+};
 module.exports = (M) => {
-  const { at, anchor, clickAt, hoverAt, moveTo, sleep, shot, log } = M;
+  const { at, anchor, clickAt: clickAt0, hoverAt, moveTo, sleep, shot, log } = M;
   const P = () => M.page;
   const ids = JSON.parse(fs.readFileSync(path.join(__dirname, 'ids.json')));
   const base = M.cfg.base || 'http://localhost:3000';
-  // px de l'original (fenêtre x 209, y 118, largeur 1502) -> px CSS du viewport (1600)
-  const K = 1600 / 1502, css = (x, y) => ({ x: (x - 209) * K, y: (y - 118) * K });
+  // lisibilité : le curseur s'arrête ≈ 0,4 s sur la cible avant de cliquer, trajets d'au moins 0,6 s
+  const clickAt = (t, loc, o = {}) => clickAt0(t, loc, { pause: 400, ...o, dur: Math.max(0.6, o.dur ?? 0.8) });
 
-  async function cartesPretes() {
+  async function cartesPretes(n = 8) {
     const p = P();
     await p.locator('[data-testid="dashcard"]').first().waitFor({ timeout: 30000 });
-    await p.waitForFunction(() => {
+    await p.waitForFunction((n) => {
       const c = [...document.querySelectorAll('[data-testid="dashcard"]')];
-      return c.length >= 8 && !document.querySelector('[data-testid="loading-indicator"]');
-    }, null, { timeout: 30000 }).catch(() => log('attente cartes : délai'));
+      return c.length >= n && !document.querySelector('[data-testid="loading-indicator"]');
+    }, n, { timeout: 30000 }).catch(() => log('attente cartes : délai'));
     await sleep(300);
   }
-  /** masque la ligne « Modifié il y a … par … » (absente de l'original) : CSSOM dans un MutationObserver (CSP, PIÈGES v17) */
+  /** masque la ligne « Modifié il y a … par … » : CSSOM dans un MutationObserver (CSP, PIÈGES v17 / v25) */
   async function masquerRevision() {
     await P().evaluate(() => {
       const f = () => document.querySelectorAll('div,span,button').forEach(e => {
@@ -32,120 +51,118 @@ module.exports = (M) => {
       f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true, characterData: true });
     });
   }
-  /** ligne « Modifié il y a … par … » sous le titre : affichée quelques secondes au chargement, puis opacité 0 (PIÈGES v15) */
-  async function attendreRevision() {
-    await P().waitForFunction(() => {
-      const el = [...document.querySelectorAll('div,span')].find(e => /^Modifié il y a/.test(e.textContent || '') && e.children.length === 0);
-      if (!el) return true;
-      let o = 1; for (let e = el; e; e = e.parentElement) o *= +getComputedStyle(e).opacity;
-      return o < 0.05 || !el.offsetParent;
-    }, null, { timeout: 9000, polling: 100 }).catch(() => log('ligne de révision encore visible'));
+  /** coupe franche vers une autre page : chargement comprimé entre deux ancres (PIÈGES v66) */
+  async function coupe(t, url, pret) {
+    await at(t - 0.052); anchor(t - 0.052);   // écart > 0,05 s : composer.py ignore deux ancres plus proches (ecart_ancres_min)
+    await P().goto(base + url);
+    await masquerRevision();
+    await pret();
+    await sleep(600);   // x11grab a ≈ 0,2 s de retard : sans cette pause, la 1re image après la coupe montre encore le chargement
+    M.recaler(t); anchor(t);
   }
-  /** défilement animé du tableau de bord (molette, comme l'original) */
   async function defiler(t, dy, dur) {
     await at(t); anchor(t);
     const n = Math.max(4, Math.round(dur * 20));
     for (let i = 0; i < n; i++) { await P().mouse.wheel(0, dy / n); await sleep(M.DEBUG ? 5 : dur * 1000 / n); }
     anchor(t + dur);
   }
-  const puce = (nom) => P().getByRole('button', { name: new RegExp(nom) }).first();
+  const puce = () => P().getByRole('button', { name: /Regroupement temporel/ }).first();
   const option = (nom) => P().getByRole('option', { name: nom, exact: true }).or(P().getByRole('menuitem', { name: nom, exact: true })).or(P().getByText(nom, { exact: true })).first();
+  const choisir = async (tp, to, nom) => {
+    await clickAt(tp, puce(), { dur: 0.7 });
+    await clickAt(to, option(nom), { dur: 0.6 });
+    await cartesPretes(); anchor(to + 0.6);
+  };
 
   return {
-    async a_debut() {
+    // ---------- AVANT : tableau de bord sans filtre ----------
+    async avant_debut() {
+      if (!P().url().includes('/dashboard/' + ids.dash_b)) await P().goto(base + '/dashboard/' + ids.dash_b);
       await masquerRevision(); await cartesPretes();
-      await P().mouse.move(css(1690, 250).x, css(1690, 250).y);
-      await shot('depart');
+      await moveTo(1450, 420, 0.05);
+      await shot('depart_b');
       M.recaler(0); anchor(0);
     },
-    async a_defilement() {
-      await hoverAt(4.7, null, { xy: css(1580, 390), dur: 0.5 });   // l'original descend le curseur pendant le défilement
-      await defiler(4.75, 600, 0.65);
-      await shot('bas');
-      await defiler(6.3, -600, 0.6);
+    async avant_mois() {
+      await hoverAt(T.survol_titre, P().getByText('Aperçu e-commerce', { exact: true }).first(), { dur: 1.0, ox: 0.9 });
+      // une barre du premier graphique : l'infobulle montre un mois
+      await hoverAt(T.survol_barre, P().locator('[data-testid="dashcard"]').first(), { dur: 1.0, ox: 0.82, oy: 0.62 });
+      await shot('infobulle_mois');
     },
-    async a_trimestre() {
-      await hoverAt(9.25, puce('Intervalle de temps'), { dur: 1.0 });
-      await clickAt(11.6, puce('Intervalle de temps'), { dur: 0.2 });
+    async avant_copies() {
+      await coupe(T.coupe_ventes, '/collection/' + ids.ventes, async () => {
+        await P().getByText("Chiffre d'affaires par année", { exact: true }).first().waitFor({ timeout: 20000 });
+        await sleep(400);
+      });
+      await shot('ventes');
+      for (const [k, nom] of [['copie1', 'année'], ['copie2', 'mois'], ['copie3', 'semaine'], ['copie4', 'trimestre']])   // ordre de la liste (alphabétique)
+        await hoverAt(T[k], P().getByText(`Chiffre d'affaires par ${nom}`, { exact: true }).first(), { dur: 0.7 });
+      await shot('copies');
+    },
+    // ---------- APRÈS : le même tableau de bord avec le filtre ----------
+    async apres_filtre() {
+      await coupe(T.coupe_a, '/dashboard/' + ids.dash_a, () => cartesPretes());
+      await shot('dash_a');
+      await hoverAt(T.survol_puce, puce(), { dur: 1.2 });
+      await clickAt(T.clic_puce, puce(), { dur: 0.7 });
       await shot('menu');
-      await hoverAt(16.0, option('Trimestre'), { dur: 0.6 });
-      await clickAt(16.4, option('Trimestre'), { dur: 0.15 });
-      await cartesPretes(); anchor(17.0); await shot('trimestre');
+      for (const [k, nom] of [['jour', 'Jour'], ['semaine', 'Semaine'], ['mois', 'Mois'], ['trimestre_vu', 'Trimestre'], ['annee_vue', 'Année']])
+        await hoverAt(T[k], option(nom), { dur: 0.6 });
     },
-    async a_annee_semaine() {
-      await clickAt(17.6, puce('Intervalle de temps'), { dur: 0.5 });
-      await clickAt(18.2, option('Année'), { dur: 0.5 });
-      await cartesPretes(); anchor(18.7); await shot('annee');
-      await clickAt(19.3, puce('Intervalle de temps'), { dur: 0.5 });
-      await clickAt(19.7, option('Semaine'), { dur: 0.35 });
-      await cartesPretes(); anchor(20.4); await shot('semaine');
+    async apres_trimestre() {
+      await clickAt(T.clic_trimestre, option('Trimestre'), { dur: 0.8 });
+      await cartesPretes(); anchor(T.clic_trimestre + 0.6); await shot('trimestre');
     },
-    async a_defilement2() {
-      await defiler(20.9, 520, 0.8);
-      await hoverAt(21.9, P().getByText('Commandes selon la source', { exact: true }), { dur: 0.6, ox: 1, dx: 40 });
-      await shot('bas2');
-      await defiler(22.0, -520, 0.6);
+    async apres_annee_semaine() {
+      await choisir(T.puce2, T.annee, 'Année'); await shot('annee');
+      await choisir(T.puce3, T.semaine2, 'Semaine'); await shot('semaine');
+      await moveTo(1450, 520, M.DEBUG ? 0.05 : 0.6);
+      await defiler(T.defil, 560, 0.9);
+      await shot('bas');
+      await defiler(T.defil_retour, -560, 0.8);
     },
-    async b_coupe() {
-      await at(22.86); anchor(22.86);
-      await P().goto(base + '/dashboard/' + ids.dash_b);
-      await masquerRevision();
-      await cartesPretes();
-      anchor(22.9);
-      await shot('coupe');
-    },
-    async b_edition() {
+    // ---------- COMMENT : ajouter le filtre au tableau de bord B ----------
+    async comment_edition() {
+      await coupe(T.coupe_b, '/dashboard/' + ids.dash_b, () => cartesPretes());
+      await shot('coupe_b');
       const crayon = P().getByLabel('Modifier le tableau de bord');
-      await hoverAt(23.0, crayon, { dur: 0.1 });
-      await clickAt(23.6, crayon, { dur: 0.1 });
-      await moveTo(M.cur?.x ?? 1150, 135, M.DEBUG ? 0.05 : 0.25);   // hors du bouton « T » apparu sous le curseur
+      await clickAt(T.crayon, crayon, { dur: 0.8 });
+      await moveTo(M.cur?.x ?? 1150, 135, M.DEBUG ? 0.05 : 0.3);   // hors du bouton « T » apparu sous le curseur
       await shot('edition');
-    },
-    async b_filtre() {
       const entonnoir = P().getByLabel('Ajouter un filtre ou un paramètre');
-      await hoverAt(24.25, entonnoir, { dur: 0.5 });
-      await clickAt(24.9, entonnoir, { dur: 0.1 });
+      await clickAt(T.entonnoir, entonnoir, { dur: 0.8 });
       await shot('menu_filtre');
       const rt = P().getByText('Regroupement temporel', { exact: true }).last();
-      await hoverAt(25.5, rt, { dur: 0.4 });
-      await clickAt(26.0, rt, { dur: 0.2 });
+      await clickAt(T.rt, rt, { dur: 0.7 });
       await shot('reglages');
     },
-    async b_connexion() {
+    async comment_connexion() {
       const sel = P().getByText(/^Sélectionner(…|\.\.\.)$/).first();
-      await hoverAt(26.75, sel, { dur: 0.5 });
-      await clickAt(27.0, sel, { dur: 0.1 });
-      await shot('colonnes'); await M.dump();
+      await clickAt(T.selectionner, sel, { dur: 0.8 });
+      await shot('colonnes');
       const ca = P().getByText(/^Created At: Mois$/).last();
-      await clickAt(27.6, ca, { dur: 0.4 });
-      await shot('toast'); await M.dump();
+      await clickAt(T.created, ca, { dur: 0.6 });
+      await shot('toast');
       const auto = P().getByRole('button', { name: /Connexion automatique/ }).or(P().getByText('Connexion automatique', { exact: true })).first();
-      await hoverAt(28.5, auto, { dur: 0.6 });
-      await clickAt(28.7, auto, { dur: 0.1 });
-      // la connexion arrive ≈ 0,6 s après le clic en prise (QA) : recalage sur le message de confirmation
+      await clickAt(T.auto, auto, { dur: 0.9 });
       await P().getByText(/a été connecté automatiquement/).waitFor({ timeout: 10000 }).catch(() => log('confirmation absente'));
-      anchor(28.77);
+      anchor(T.auto + 0.5);
       await shot('connecte');
     },
-    async b_sauvegarde() {
+    async comment_sauvegarde() {
       const sv = P().getByRole('button', { name: 'Sauvegarder', exact: true });
-      await hoverAt(30.5, sv, { dur: 0.9 });
-      await clickAt(30.8, sv, { dur: 0.1 });
-      await moveTo(1380, 150, M.DEBUG ? 0.05 : 0.35);   // hors du bouton Metabot qui apparaît sous le curseur
-      await P().getByText(/éditer ce tableau de bord/).waitFor({ state: 'hidden', timeout: 15000 });
-      anchor(30.9);
-      await cartesPretes(); anchor(30.96);
+      await clickAt(T.sauvegarder, sv, { dur: 1.0 });
+      await moveTo(1380, 150, M.DEBUG ? 0.05 : 0.4);   // hors du bouton Metabot qui apparaît sous le curseur
+      await P().getByText(/éditer ce tableau de bord/).waitFor({ state: 'hidden', timeout: 15000 }).catch(() => log('bandeau édition encore là'));
+      await cartesPretes(); anchor(T.sauvegarder + 0.5);
       await shot('sauve');
     },
-    async b_trimestre_annee() {
-      await clickAt(32.3, puce('Regroupement temporel'), { dur: 0.9 });
-      await clickAt(33.35, option('Trimestre'), { dur: 0.6 });
-      await cartesPretes(); anchor(34.2); await shot('trimestre');
-      await clickAt(35.2, puce('Regroupement temporel'), { dur: 0.7 });
-      await clickAt(36.3, option('Année'), { dur: 0.7 });
-      await cartesPretes(); anchor(37.0); await shot('annee');
-      await moveTo(255, 430, M.DEBUG ? 0.05 : 0.35);   // repos hors des cartes : flèche, comme l'original
-      await at(37.55); anchor(37.55);
+    async comment_essai() {
+      await choisir(T.puce4, T.trimestre4, 'Trimestre'); await shot('trimestre_b');
+      await choisir(T.puce5, T.annee5, 'Année'); await shot('annee_b');
+      await moveTo(255, 430, M.DEBUG ? 0.05 : 0.6);   // repos hors des cartes
+      await at(T.fin); anchor(T.fin);
     },
   };
 };
+module.exports.T = T;

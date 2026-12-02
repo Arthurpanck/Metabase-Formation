@@ -260,7 +260,7 @@ module.exports = (M) => {
       await page.getByTestId('dashcard').first().waitFor({ timeout: 20000 });
       await page.getByText('Doohickey', { exact: true }).first().waitFor({ timeout: 20000 });
       await sleep(1200); anchor(276.0); await shot('tableau_final');
-      await at(289.4); anchor(289.4); await shot('fin');
+      await at(291.0); anchor(291.0); await shot('fin');   // ralenti : la voix finit plus tard (etirement.py)
     },
   };
 };
