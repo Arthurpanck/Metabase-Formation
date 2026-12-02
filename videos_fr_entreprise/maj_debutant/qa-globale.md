@@ -24,7 +24,7 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 | N° | Vidéo [ancien n°] | Verdict | Corrigé ici | Reste à faire |
 |---|---|---|---|---|
 | 01 | Metabase en 3 minutes [01+02] | conforme | — | mineur : 2 pauses de 3,5-4,6 s au milieu d'une phrase (1:25, 1:50), déjà notées par qa-ouverture |
-| 02 | Concepts clés [03] | **corrigé** | voix 4 s en avance sur les clics de « Résumer » (1:51, 7,7 s sans voix) : demi-réplique recalée | mineur : 3:17 (6,9 s) et 4:23 (5,5 s) sans voix, gestes déjà annoncés |
+| 02 | Concepts clés [03] | **corrigé** | voix 4 s en avance sur les clics de « Résumer » (1:51, 7,7 s sans voix) : demi-réplique recalée ; 2ᵉ passe : 3:09-3:20 et 4:23 recalés aussi (blancs 7,0 → 5,7 s et 5,6 → 4,2 s) | — |
 | 03 | Poser une question [05] | **corrigé** | « Merci d'avoir regardé et à bientôt ! » dit puis affiché, logo à points de fondu avant la carte : fin coupée après « Simple, non ? » | — |
 | 04 | Filtrer des données [06] | **corrigé** | l'image partait vers le logo à points pendant « Et bon filtrage ! » : dernière image tenue jusqu'à la carte | — |
 | 05 | Résumer des données [07] | **corrigé** | « Merci d'avoir regardé et à bientôt » + logo à points avant la carte : fin coupée ; tic à 1:04,7 | — |
@@ -32,7 +32,7 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 | 07 | Graphique en barres [09] | **corrigé** | « Merci d'avoir regardé. » dit juste avant la carte « Merci d'avoir regardé ! » : retiré | — |
 | 08 | Graphique en anneau [11] | conforme | — | — |
 | 09 | Camembert lisible [12] | **corrigé** | « et regroupons par plat » dit 7 s avant le geste (8,8 s sans voix) : recalé sur le geste ; la carte de fin arrivait 0,1 s après « À bientôt ! » : marge de 1 s rétablie | mineur : 6 s sans voix restent pendant le choix de la colonne Commandes |
-| 10 | Tableau croisé dynamique [13] | **corrigé** | « puis par catégorie de produit » dit 5 s avant le clic (10,2 s sans voix) : recalé | moyen : 5 à 8 s sans voix à 0:27, 1:20, 1:59, 2:15 (vidéo ralentie de 26 % par audit-b, voix en avance) |
+| 10 | Tableau croisé dynamique [13] | **corrigé** | « puis par catégorie de produit » dit 5 s avant le clic (10,2 s sans voix) : recalé ; 2ᵉ passe : six autres fragments recalés (1:18-1:27, 1:52, 2:03-2:20), plus long blanc 7,9 → 5,3 s | — |
 | 11 | Cartes d'indicateurs [14] | **corrigé** | **faux logo à points** dans la maquette « Pilotage des ventes » (0:05-0:11) | — |
 | 12 | Créer un tableau de bord [15] | conforme | — | mineur : « voyez notre vidéo dédiée » (1:25) vise « Poser une question » (03, déjà vue) |
 | 13 | Enregistrer une question [16] | conforme | — | — |
@@ -98,11 +98,11 @@ qu'elle décrit ont été corrigés (02, 09, 10) ; ceux qui accompagnent un gest
 | Vidéo | Passage | Avant | Après | Décision |
 |---|---|---|---|---|
 | 02 | 1:51 « puis le nombre de lignes par mois et par catégorie de produits » | 7,7 s sans voix, phrase dite 4 s avant les clics | phrase à 1:51,3-1:55,0, sur les clics ; blancs de 4,1 et 3,6 s | recalée (+4,0 s) |
-| 02 | 3:17 ajout de 4 cartes ; 4:23 regroupement par Plan | 6,9 s ; 5,5 s | — | gardés (geste répétitif, annoncé) |
+| 02 | 3:09-3:20 enregistrement puis ajout de 4 cartes ; 4:23 regroupement par Plan | 7,0 s ; 5,6 s | 5,7 s ; 4,2 s | recalés (2ᵉ passe), voir détails |
 | 04 | 2:13 bouton Filtre | 3,6 s | — | pas gênant |
 | 09 | 0:24 « et regroupons par plat » | 8,8 s, phrase 7 s avant le clic sur Plat | phrase à 0:28,8, sur l'ouverture de la liste ; blancs de 6,1 et 2,7 s | recalée (+6,0 s) |
 | 10 | 0:36 « puis par catégorie de produit » | 10,2 s, phrase 5 s avant le clic sur Category | phrase à 0:39,3-0:41,2 (clic à 0:41,3) ; blancs de 6,0 et 5,2 s | recalée (+5,05 s) |
-| 10 | 0:27, 1:20, 1:59, 2:15 | 5,3 / 6,3 / 5,4 / 7,9 s | — | **reste (moyen)**, voir détails |
+| 10 | 1:20, 1:59, 2:15 | 6,3 / 5,4 / 7,9 s | 3,2 / 3,9 / 5,3 s (plus long blanc) | recalés (2ᵉ passe) ; 0:27 (5,2 s) gardé : la voix y est déjà sur les gestes |
 | 12 | 1:50, 3:39 | 4,1 / 4,0 s | — | pas gênants |
 | 14 | 4:04 ajout du filtre Titre | 10,9 s | — | **reste (mineur)**, voir détails |
 | 07, 11, 03, 05 | blancs de 3,3 à 4,2 s | — | — | pas gênants (navigation, menus) |
@@ -143,8 +143,15 @@ a/b/c et des QA a/b/ouverture, non refaites ici).
   (Nombre de lignes 1:51, Created At par mois 1:53-1:54, Category 1:58) suivent avec 7,7 s sans voix. Fragment
   107,30-111,05 s (silence de part et d'autre) déplacé à 111,30 s. Whisper : « …les 12 derniers mois. » 106,7 → « Puis le
   nombre de lignes par mois et par catégorie de produits. » 111,0-114,5 → « La requête est prête ? » 118,1. Image copiée.
-- Restent (mineur, gardés comme qa-b) : 3:17,6 (6,9 s, quatre cartes ajoutées une par seconde après « Ajoutez d'autres
-  graphiques… ») et 4:23 (5,5 s, regroupement par Plan annoncé).
+- 2ᵉ passe (demande du chef d'orchestre), relevé des gestes à 2 images/s :
+  - « Et je l'enregistre dans le même tableau de bord. » (187,03-189,53) dite pendant le premier dialogue : reposée à
+    188,80, sur le choix du tableau de bord (190-191) ;
+  - « Ajouter d'autres graphiques pour étoffer votre tableau de bord. » (194,27-197,70) dite avant l'ouverture de la liste
+    (196,5) et le premier ajout (199,5) : reposée à 196,80 ;
+  - « comme ce score par plan. » (261,85-263,18 ; coupe à −58 dB, souffle) dite au choix de Plan puis 4 s d'image
+    immobile avant le graphique (267) : reposée à 266,00, sur l'apparition du graphique.
+  Blancs : 3:11-3:17 5,7 s (dialogue de choix, curseur visible), 3:20-3:24 4,4 s (deux dernières cartes), 4:22-4:26
+  4,2 s. Whisper : les trois phrases entières à leur nouvelle place ; −16,3 LUFS ; aucun tic.
 
 ## 03 — Poser une question (245,43 → 241,97 s)
 - Fin : « Simple, non ? » (238,25) puis « Merci d'avoir regardé et à bientôt ! » (239,5-241,7) pendant que l'image partait
@@ -174,16 +181,31 @@ a/b/c et des QA a/b/ouverture, non refaites ici).
   22,80 à 28,80 et de 30,05 à 32,78 (« Puis, Visualiser »).
 - Fin : « À bientôt ! » finit à 123,30 et le fondu vers la carte commençait à 123,40 (0,1 s, mesuré au contrôle final
   « voix → fin » des 21 vidéos). Dernière image (123,35) tenue, coupe à 124,30, carte. Dernier son à 123,25.
+- 2ᵉ passe : les 6 s restantes (22,8-28,8) laissées. « prenons la somme de commande » (21,0-22,8) tombe sur le menu
+  « Somme de… » (21-22,5) et le choix de Commandes suit à 24,5 ; « somme » et « de commande » ne sont séparés par aucun
+  silence, une coupe dans le mot serait audible.
 
 ## 10 — Tableau croisé dynamique (149,38 → 149,40 s)
 - 0:34-0:46 : « regroupé par année, puis par catégorie de produit » (32,2-36,2), puis 10,2 s sans voix ; le clic sur
   Category n'a lieu qu'à 0:41,3, celui sur State à 0:47,8 (« et enfin par état » à 45,8, déjà bien placé). « puis par
   catégorie de produit » (34,25-36,20) déplacé à 39,30 (fin à 41,25, sur le clic).
-- **Reste (moyen)** : la vidéo a été ralentie de 26 % (audit-b) sans recaler la voix, qui garde 5 à 8 s d'avance à
-  0:27 (5,3 s : choix de Somme de Subtotal), 1:20 (6,3 s : les totaux), 1:59 (5,4 s : désactiver / réactiver les totaux)
-  et 2:15 (7,9 s : glisser les champs). Proposition : même méthode, fragment par fragment (0 crédit), après relevé des
-  gestes à 4 images/s ; je ne l'ai fait qu'au passage le plus long, les autres demandent de redécouper des phrases
-  liées (« Puis on les réactive » / « Par exemple, on peut préférer… »).
+- 2ᵉ passe (demande du chef d'orchestre) : gestes relevés à 2-4 images/s, six fragments déplacés d'un coup
+  (`qa-globale/deplacer_voix_multi.py`, coupes dans le silence numérique, image copiée) :
+
+  | Fragment (avant) | Geste | Nouvelle place |
+  |---|---|---|
+  | « et les catégories forment les colonnes. » 78,55-80,52 (fin de « Sur deux niveaux d'entête… », 0,4 s de silence entre les deux) | survol des en-têtes Doohickey → Widget, 81,5-83,5 | 81,30 |
+  | « Chaque ligne a son total dans la colonne de droite. » 86,72-89,42 | colonne « Totaux pour la ligne », 84-86,5 | 84,40 |
+  | « et on désactive afficher les totaux » 112,35-114,52 | menu ouvert 113,75, bascule coupée 116,25 | 114,30 (fin 116,47) |
+  | « Utile, mais une autre disposition peut en dire plus. » 124,68-128,13 | menu refermé 123 | 123,20 |
+  | « Par exemple, on peut préférer les états en colonne » 128,88-131,88 | State glissé en colonnes, 135-136,5 | 131,90 |
+  | « et les catégories et les années en ligne. » 132,23-134,72 | Category glissé en lignes, 138-139,5 | 137,80 |
+
+  Blancs après : 1:18 3,2 s, 1:27 2,6 s, 2:00 3,9 s, 2:07 5,3 s (curseur qui va chercher State dans le panneau ; plus
+  rien à dire avant le glisser), 2:15 3,0 s. Avant : 6,3 / 5,4 / 7,9 s. Whisper : les phrases entières dans l'ordre,
+  « Par exemple… en ligne » d'un trait à 2:11-2:20 ; −16,3 LUFS ; aucun tic.
+- 0:27 (5,2 s, ouverture de « regrouper par ») laissé : « La somme du sous-total » tombe sur le choix de la fonction (25)
+  et « regroupé par année » sur le choix de l'année (32-34) ; déplacer l'un ou l'autre les décalerait.
 
 ## 11 — Cartes d'indicateurs (107,47 s, inchangée)
 - 0:05,1-0:11,2 : maquette « Pilotage des ventes » (calque `sch_cadre.png`) avec un petit logo au motif inventé.
