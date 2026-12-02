@@ -438,5 +438,227 @@
   "controle_apres": "activer, afficher les libellées. Et voilà, un joli graphique en anneaux. À bientôt !",
   "fin_mesuree_whisper": 1.21,
   "fichier": "1-debutant/11 - Graphique en anneau dans Metabase en moins de 45 secondes.mp4"
+ },
+ "1-debutant/12 - Camembert lisible dans Metabase - pourcentages, secteurs et couleurs.mp4": {
+  "duree": 115.533,
+  "parole": 104.99,
+  "fin_origine": 105.13,
+  "fin_fixe": 105.63,
+  "derniere_action": 105.63,
+  "detail_derniere_image": 2.83,
+  "silences": [
+   [
+    93.13,
+    95.05
+   ],
+   [
+    101.25,
+    104.31
+   ]
+  ],
+  "derniers_mots": "et les frites carnet à sada représentent la majorité des commandes. À bientôt !",
+  "mode": "remplacer",
+  "coupe_origine": 104.967,
+  "image_fixe": 104.967,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 104.967,
+  "fin": 106.7,
+  "fin_apres_parole": 1.71,
+  "retire": 10.57,
+  "vignette": 57.77,
+  "titre_miniature": "Un camembert lisible",
+  "playlist_miniature": "Débutant",
+  "effacer": null,
+  "duree_avant": 115.533,
+  "duree_apres": 109.2,
+  "lufs_avant": -16.0,
+  "lufs_apres": -16.0,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "L 'Ava représente la majorité des commandes. À bientôt !",
+  "controle_apres": "L 'Ava représente la majorité des commandes. À bientôt !",
+  "fin_mesuree_whisper": 1.51,
+  "fichier": "1-debutant/12 - Camembert lisible dans Metabase - pourcentages, secteurs et couleurs.mp4"
+ },
+ "1-debutant/13 - Tableau croisé dynamique dans Metabase - lignes, colonnes, totaux.mp4": {
+  "duree": 125.393,
+  "parole": 124.75,
+  "fin_origine": 109.69,
+  "fin_fixe": 110.19,
+  "derniere_action": 110.19,
+  "detail_derniere_image": 11.24,
+  "silences": [
+   [
+    106.61,
+    112.31
+   ],
+   [
+    115.41,
+    117.29
+   ],
+   [
+    121.19,
+    123.49
+   ]
+  ],
+  "derniers_mots": "résoudre. Pour en savoir plus, lisez le tutoriel complet ou notre documentation. Merci !",
+  "mode": "contenu",
+  "coupe_origine": 125.267,
+  "image_fixe": 110.4,
+  "retraits": [
+   [
+    110.905,
+    111.805
+   ],
+   [
+    115.917,
+    116.783
+   ],
+   [
+    121.69,
+    122.99
+   ]
+  ],
+  "silence_retire": 3.07,
+  "coupe": 122.201,
+  "fin": 123.4,
+  "fin_apres_parole": 1.72,
+  "retire": 0.13,
+  "vignette": 68.97,
+  "titre_miniature": "Le tableau croisé dynamique",
+  "playlist_miniature": "Débutant",
+  "effacer": null,
+  "duree_avant": 125.393,
+  "duree_apres": 125.9,
+  "lufs_avant": -16.2,
+  "lufs_apres": -16.2,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "Pour en savoir plus, lisez le tutoriel complet ou notre documentation. Merci !",
+  "controle_apres": "du problème que vous cherchez à résoudre. Pour en savoir plus, lisez le tutoriel complet ou notre documentation. Merci !",
+  "fin_mesuree_whisper": 1.79,
+  "fichier": "1-debutant/13 - Tableau croisé dynamique dans Metabase - lignes, colonnes, totaux.mp4"
+ },
+ "1-debutant/14 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4": {
+  "duree": 74.6,
+  "parole": 72.92,
+  "fin_origine": 68.8,
+  "fin_fixe": 69.3,
+  "derniere_action": 69.4,
+  "detail_derniere_image": 6.1,
+  "silences": [],
+  "derniers_mots": "lance et valeurs. A suivre. Notre vidéo « Créer un tableau de bord ».",
+  "mode": "garder",
+  "coupe_origine": 73.433,
+  "image_fixe": 68.633,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 73.433,
+  "fin": 74.633,
+  "fin_apres_parole": 1.71,
+  "retire": 1.17,
+  "vignette": 29.84,
+  "titre_miniature": "Les cartes d'indicateurs",
+  "playlist_miniature": "Débutant",
+  "effacer": [
+   966,
+   233,
+   1651,
+   311
+  ],
+  "duree_avant": 74.6,
+  "duree_apres": 77.133,
+  "lufs_avant": -16.3,
+  "lufs_apres": -16.3,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "se lancer valeur. A suivre. Notre vidéo « Créer un tableau de bord ».",
+  "controle_apres": "se lancer valeur. À suivre. Notre vidéo « Créer un tableau de bord ».",
+  "fin_mesuree_whisper": 1.39,
+  "fichier": "1-debutant/14 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4"
+ },
+ "1-debutant/15 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4": {
+  "duree": 310.1,
+  "parole": 303.46,
+  "fin_origine": 304.0,
+  "fin_fixe": 304.5,
+  "derniere_action": 304.6,
+  "detail_derniere_image": 0.63,
+  "silences": [
+   [
+    297.0,
+    298.5
+   ],
+   [
+    301.04,
+    302.74
+   ]
+  ],
+  "derniers_mots": "Voilà les bases des tableaux de bord dans Metabase. À vous de jouer !",
+  "mode": "remplacer",
+  "coupe_origine": 303.867,
+  "image_fixe": 303.867,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 303.867,
+  "fin": 305.167,
+  "fin_apres_parole": 1.71,
+  "retire": 6.23,
+  "vignette": 155.05,
+  "titre_miniature": "Créer un tableau de bord",
+  "playlist_miniature": "Débutant",
+  "effacer": null,
+  "duree_avant": 310.1,
+  "duree_apres": 307.7,
+  "lufs_avant": -16.5,
+  "lufs_apres": -16.5,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "Voilà les bases des tableaux de bord dans Metabase. À vous de jouer!",
+  "controle_apres": "Voilà les bases des tableaux de bord dans Metabase. À vous de jouer!",
+  "fin_mesuree_whisper": 1.98,
+  "fichier": "1-debutant/15 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4"
+ },
+ "1-debutant/16 - Enregistrer une question dans un tableau de bord Metabase.mp4": {
+  "duree": 79.424,
+  "parole": 73.12,
+  "fin_origine": 74.42,
+  "fin_fixe": 74.72,
+  "derniere_action": 74.82,
+  "detail_derniere_image": 0.96,
+  "silences": [
+   [
+    54.9,
+    58.4
+   ],
+   [
+    61.54,
+    63.48
+   ],
+   [
+    67.86,
+    70.0
+   ]
+  ],
+  "derniers_mots": "déplaçant certaines questions. Celles présentent sur un seul tableau de bord y sont rangées.",
+  "mode": "remplacer",
+  "coupe_origine": 73.633,
+  "image_fixe": 73.633,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 73.633,
+  "fin": 74.833,
+  "fin_apres_parole": 1.71,
+  "retire": 5.79,
+  "vignette": 39.71,
+  "titre_miniature": "Enregistrer dans\nun tableau de bord",
+  "playlist_miniature": "Débutant",
+  "effacer": null,
+  "duree_avant": 79.424,
+  "duree_apres": 77.333,
+  "lufs_avant": -16.4,
+  "lufs_apres": -16.4,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "Certaines questions. Celles présentent sur un seul tableau de bord, ils sont rangés.",
+  "controle_apres": "Certaines questions. Celles présentent sur un seul tableau de bord, ils sont rangés.",
+  "fin_mesuree_whisper": 1.75,
+  "fichier": "1-debutant/16 - Enregistrer une question dans un tableau de bord Metabase.mp4"
  }
 }
