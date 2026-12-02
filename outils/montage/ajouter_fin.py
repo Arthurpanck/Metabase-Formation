@@ -7,6 +7,7 @@
 - La vidéo est coupée à `fin de parole + marge` (jamais après sa durée), puis fondu enchaîné vers
   `outils/montage/fin/fin_logo_metabase.mp4` (3,2 s : fond uni #ECF5FA, puis logo en points ; tiré de la vidéo
   « Paramètres SQL », 7:10,6 → 7:13,8).
+- `--image` arrête l'image avant le son (la dernière phrase se termine sur le fond uni du clip de fin).
 - `--coupe` impose l'instant de coupe (secondes) au lieu de la détection, par exemple quand l'image bouge encore
   après la voix. Le clip de fin est mis à l'échelle de la vidéo (fond uni autour si le format diffère).
 - Ne pas appliquer deux fois : `--verifier` dit si la vidéo se termine déjà par le clip de fin.
@@ -58,6 +59,7 @@ def main():
     p.add_argument("sortie", nargs="?")
     p.add_argument("--marge", type=float, default=0.9, help="secondes gardées après la dernière parole")
     p.add_argument("--coupe", type=float, help="instant de coupe imposé (s)")
+    p.add_argument("--image", type=float, help="arrêter l'image plus tôt que le son (ancienne carte de fin sous la dernière phrase) : la voix finit sur le fond du clip de fin")
     p.add_argument("--fondu", type=float, default=0.4)
     p.add_argument("--crf", type=int, default=20)
     p.add_argument("--verifier", action="store_true", help="affiche la fin de parole et l'état, sans rien écrire")
@@ -72,10 +74,11 @@ def main():
                           "deja_clip_de_fin": deja_termine(a.entree, duree)}, ensure_ascii=False))
         return
     fin_duree, _, _ = sonde(FIN)
-    offset = max(0.0, coupe - a.fondu)
-    total = offset + fin_duree
+    image = min(coupe, a.image) if a.image is not None else coupe
+    offset = max(0.0, image - a.fondu)
+    total = max(offset + fin_duree, coupe + 0.3)
     filtre = (
-        f"[0:v]trim=0:{coupe:.3f},setpts=PTS-STARTPTS,fps=30,format=yuv420p,setsar=1[a];"
+        f"[0:v]trim=0:{image:.3f},setpts=PTS-STARTPTS,fps=30,format=yuv420p,setsar=1[a];"
         f"[1:v]scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2:color={FOND},"
         f"fps=30,format=yuv420p,setsar=1[b];"
         f"[a][b]xfade=transition=fade:duration={a.fondu}:offset={offset:.3f}[v];"

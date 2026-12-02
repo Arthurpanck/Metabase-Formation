@@ -43,6 +43,14 @@ Retouche légère des vidéos déjà rendues, avec `outils/montage/retoucher.py`
   régénérées avec le même code et les mêmes polices, sans version ; les 9 écrans de fin au gabarit YouTube (rond et
   cadres vides) remplacés par une carte « Merci d'avoir regardé ! » avec le logo.
 
+## Fin commune (animation du logo)
+
+Toutes les vidéos se terminent par la même animation de 3,2 s, tirée de « Paramètres SQL » (7:10,6 → 7:13,8) :
+fond uni `#ECF5FA`, puis logo Metabase en points. Elle remplace les longs silences de fin (jusqu'à 11 s).
+Outil : `outils/montage/ajouter_fin.py` (coupe ~0,9 s après la dernière parole, fondu de 0,4 s ; `--coupe` /
+`--image` quand une ancienne carte de fin apparaissait sous ou après la dernière phrase : Débutant 12, 18, 20 ;
+Intermédiaire 04, 07 — carte « Abonnez-vous » oubliée —, 21). Jonctions contrôlées à l'image sur les 58 vidéos.
+
 ## Vidéos retouchées
 
 67 vidéos : **31 retouchées**, 36 copiées à l'identique depuis `videos_fr/`. Le détail (passage, opération, nouvelle
