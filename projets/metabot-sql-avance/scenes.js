@@ -44,8 +44,16 @@ module.exports = (M) => {
     await sleep(200); anchor(tAcc + 0.2);
     await hoverAt(tRun - 0.6, executer(), { dur: 0.6 });
     await clickAt(tRun, executer(), { dur: 0.1 });
-    await page.locator('[data-testid="cell-data"]').first().waitFor({ timeout: 30000 });
+    await resultatsOK();
     await sleep(300); await peint(); anchor(tRun + 0.4);
+  }
+  /** résultats visibles et aucune erreur (sinon la prise est à refaire : réponse de l'IA inutilisable) */
+  async function resultatsOK() {
+    const page = P();
+    await page.locator('[data-testid="cell-data"]').filter({ visible: true }).first().waitFor({ timeout: 30000 });
+    await sleep(400);
+    if (await page.getByText(/Une erreur s.est produite dans votre requête/).filter({ visible: true }).count())
+      throw new Error('erreur SQL après exécution : prise à refaire');
   }
   async function ouvrirBoite(t) {
     const page = P();
@@ -120,7 +128,9 @@ module.exports = (M) => {
       // panneau « référence des données » ouvert d'office : refermé par son bouton de la barre de l'éditeur (la croix du
       // panneau n'est pas un bouton), place pour le chat plus tard
       // (élément <a> sans href, donc sans rôle : par son aria-label ; l'en-tête du panneau porte le même nom)
-      const ref = visible(page.locator('a[aria-label="En savoir plus sur vos données"]'));
+      const refs = page.locator('a[aria-label="En savoir plus sur vos données"]');
+      let ref = refs.first();
+      for (let i = 0; i < await refs.count(); i++) { const b = await refs.nth(i).boundingBox(); if (b && b.x < 1200) { ref = refs.nth(i); break; } }
       await clickAt(31.7, ref, { dur: 0.6 });
       await page.getByText(/^8 tables$/).filter({ visible: true }).first().waitFor({ state: 'hidden', timeout: 5000 }).catch(() => {});
       await sleep(300); anchor(31.9);
@@ -156,7 +166,7 @@ module.exports = (M) => {
       // 63,5-73 : accepter, exécuter
       await accepterEtExecuter(64.6, 66.3);
       await shot('resultats1');
-      await hoverAt(68.6, visible(page.locator('[data-testid="cell-data"]')), { dur: 1.0 });
+      await hoverAt(68.6, null, { xy: { x: 760, y: 600 }, dur: 1.0 });   // à droite du tableau (v1 : survol de l'en-tête « Catégorie » = fiche)
       await hoverAt(71.0, null, { xy: { x: 620, y: 700 }, dur: 1.0 });
     },
 
@@ -207,7 +217,7 @@ module.exports = (M) => {
       const page = P();
       // 111,5-127 : « remplace l'année par une variable SQL » -> proposition dans l'éditeur -> ✓ -> champ
       await clickAt(112.8, chat(), { dur: 0.6 });
-      await taper(113.5, "Remplace l'année 2026 par une variable SQL nommée annee.");
+      await taper(113.5, "Remplace le filtre sur 2026 par une variable SQL nommée annee, comparée à l'année de CREATED_AT.");
       const n = await pouces();
       await at(117.6); anchor(117.6); await page.keyboard.press('Enter');
       await sleep(300); anchor(117.8);
@@ -228,7 +238,7 @@ module.exports = (M) => {
       await page.keyboard.press('Tab').catch(() => {});
       await hoverAt(129.9, executer(), { dur: 0.6 });
       await clickAt(130.4, executer(), { dur: 0.1 });
-      await page.locator('[data-testid="cell-data"]').first().waitFor({ timeout: 30000 });
+      await resultatsOK();
       await sleep(400); await peint(); anchor(130.8); await shot('resultats2027');
       await hoverAt(132.2, null, { xy: { x: 520, y: 700 }, dur: 0.8 });
     },

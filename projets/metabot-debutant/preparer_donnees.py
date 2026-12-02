@@ -58,6 +58,9 @@ TABLES = {
                            'CREATED_AT': "Date d'inscription", 'BIRTH_DATE': "Date de naissance", 'ZIP': "Code postal",
                            'ADDRESS': "Adresse", 'LATITUDE': "Latitude", 'LONGITUDE': "Longitude",
                            'PASSWORD': "Mot de passe", 'ID': "Identifiant"}),
+    # tables restantes en français (QA : « Un aperçu de Invoices » sur l'accueil, noms anglais dans les réponses)
+    'ACCOUNTS': ("Comptes", {}), 'ANALYTIC_EVENTS': ("Événements analytiques", {}), 'FEEDBACK': ("Retours", {}),
+    'INVOICES': ("Factures", {}),
     'REVIEWS': ("Avis", {'BODY': "Texte", 'RATING': "Note", 'REVIEWER': "Auteur", 'CREATED_AT': "Date de l'avis",
                          'PRODUCT_ID': "Produit", 'ID': "Identifiant"}),
 }

@@ -28,24 +28,24 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 # ---------------------------------------------------------------- instants (s) : à recaler sur la voix
 TEMPS = {
-    "titre": 0.3,            # visage + titre (le fond est là dès 0)
-    "accroche": 6.4,         # « Il prend le relais quand vous bloquez »
-    "points_titre": 10.4,    # plan 2
-    "point_1": 11.0,         # répondre à vos questions
-    "point_2": 13.1,         # graphique en une phrase
-    "point_3": 15.4,         # filtre ou regroupement
-    "point_4": 17.7,         # colonne personnalisée
-    "point_5": 19.6,         # changer la visualisation
-    "ou_titre": 25.0,        # plan 3 « là où vous êtes »
-    "ou_accueil": 27.1,      # « sur l'accueil »
-    "ou_editeur": 28.4,      # « ou dans l'éditeur, sur votre question »
-    "FIN_INTRO": 31.2,       # fin du fondu vers Metabase (fondu de FIN_INTRO - 0,6 à FIN_INTRO)
-    "DEBUT_RECAP": 182.6,    # début du fondu d'entrée du récapitulatif
-    "recap_1": 185.7,        # Ouvrez Metabot (Ctrl + E)
-    "recap_2": 186.9,        # Décrivez ce que vous voulez
-    "recap_3": 189.6,        # Vérifiez dans l'éditeur
-    "recap_sql": 194.9,      # renvoi playlist Avancé
-    "DUREE": 200.0,
+    "titre": 0.30,            # visage + titre (le fond est là dès 0)
+    "accroche": 6.40,         # « Il prend le relais quand vous bloquez »
+    "points_titre": 8.56,    # plan 2
+    "point_1": 8.74,         # répondre à vos questions
+    "point_2": 10.84,         # graphique en une phrase
+    "point_3": 13.14,         # filtre ou regroupement
+    "point_4": 15.44,         # colonne personnalisée
+    "point_5": 17.34,         # changer la visualisation
+    "ou_titre": 19.86,        # plan 3 « là où vous êtes »
+    "ou_accueil": 21.73,      # « sur l'accueil »
+    "ou_editeur": 23.03,      # « ou dans l'éditeur, sur votre question »
+    "FIN_INTRO": 25.83,       # fin du fondu vers Metabase (fondu de FIN_INTRO - 0,6 à FIN_INTRO)
+    "DEBUT_RECAP": 147.82,    # début du fondu d'entrée du récapitulatif
+    "recap_1": 150.62,        # Ouvrez Metabot (Ctrl + E)
+    "recap_2": 151.82,        # Décrivez ce que vous voulez
+    "recap_3": 154.52,        # Vérifiez dans l'éditeur
+    "recap_sql": 158.37,      # renvoi playlist Avancé
+    "DUREE": 163.36,
 }
 FONDU = 0.4        # fondu d'entrée des éléments
 SORTIE = 0.4       # fondu de sortie d'un plan de l'intro vers le suivant

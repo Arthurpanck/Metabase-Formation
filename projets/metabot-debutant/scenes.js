@@ -56,7 +56,8 @@ module.exports = (M) => {
   }
   async function ouvrirEditeur(t) {
     const page = P();
-    await hoverAt(t - 0.6, editeurBtn(), { dur: 0.6 });
+    await hoverAt(t - 1.0, null, { xy: { x: 1110, y: 62 }, dur: 0.5 });   // par l'en-tête (QA : infobulle du graphique au passage)
+    await hoverAt(t - 0.3, editeurBtn(), { dur: 0.6 });
     await clickAt(t, editeurBtn(), { dur: 0.1 });
     await visible(page.getByText('Résumer', { exact: true })).waitFor({ timeout: 20000 });
     await sleep(300); await peint(); anchor(t + 0.3);
@@ -117,113 +118,113 @@ module.exports = (M) => {
     async ouvrir() {
       const page = P();
       // 32-38,5 : « cliquez sur cette icône, à côté de la recherche, ou tapez Ctrl + E »
-      await hoverAt(33.4, visible(page.getByRole('button', { name: 'Search' })), { dur: 1.0 });
-      await hoverAt(35.2, metabotBtn(), { dur: 0.8 });
+      await hoverAt(28.23, metabotBtn(), { dur: 1.0 });                // « cette icône »
       await shot('infobulle');
-      await clickAt(36.9, metabotBtn(), { dur: 0.1 });
-      await champ().waitFor({ timeout: 15000 }); await peint(); anchor(37.2); await shot('panneau');
+      await hoverAt(29.63, visible(page.getByRole('button', { name: 'Search' })), { dur: 0.6, ox: 0.8 });   // « à côté de la recherche »
+      await hoverAt(31.03, metabotBtn(), { dur: 0.5 });
+      await clickAt(31.53, metabotBtn(), { dur: 0.1 });
+      await champ().waitFor({ timeout: 15000 }); await peint(); anchor(31.83); await shot('panneau');
     },
 
     async q1Donnees() {
       // 39-45,5 : « quelles données puis-je explorer ici ? »
-      await clickAt(39.6, champ(), { dur: 0.6 });
-      await taper(40.3, 'Je débute dans Metabase : quelles données puis-je explorer ici ?');
-      await envoyer(43.4, 45.4);
+      await clickAt(34.03, champ(), { dur: 0.6 });
+      await taper(34.73, 'Je débute dans Metabase : quelles données puis-je explorer ici, et par où commencer ?');
+      await envoyer(37.57, 38.36);
       await shot('q1');
       // 45,5-53 : la réponse (liste des tables) : le curseur la parcourt
-      await hoverAt(47.0, null, { xy: { x: 1300, y: 330 }, dur: 1.0 });
-      await hoverAt(50.5, null, { xy: { x: 1300, y: 470 }, dur: 1.5 });
+      await hoverAt(39.9, null, { xy: { x: 1137, y: 330 }, dur: 1.0 });   // bord gauche du panneau (QA : curseur sur le texte)
+      await hoverAt(43.4, null, { xy: { x: 1137, y: 470 }, dur: 1.5 });
     },
 
     async q2Graphique() {
       const page = P();
       // 53,5-60,5 : « comment je fais pour voir le nombre de commandes par mois ? » -> graphique
-      await clickAt(54.0, champ(), { dur: 0.6 });
-      await taper(54.7, 'Comment je fais pour voir le nombre de commandes par mois ?');
-      await envoyer(57.6, 60.4, true);
+      await clickAt(46.51, champ(), { dur: 0.6 });
+      await taper(47.21, 'Comment je fais pour voir le nombre de commandes par mois ?');
+      await envoyer(50.11, 51.11, true);
       await shot('q2');
-      await hoverAt(62.5, null, { xy: { x: 560, y: 420 }, dur: 1.0 });
+      await hoverAt(53.14, null, { xy: { x: 560, y: 420 }, dur: 1.0 });
     },
 
     async editeur1() {
       const page = P();
       // 66,5-79 : « j'ouvre l'Éditeur : la table Commandes, puis Résumer : le nombre, par mois »
-      await ouvrirEditeur(68.2);
+      await ouvrirEditeur(57.63);
       await shot('editeur1');
       if (M.DEBUG) await M.dump();
-      await hoverAt(72.6, visible(page.getByText('Commandes', { exact: true })), { dur: 0.9 });
-      await hoverAt(75.4, visible(page.getByText(/^Nombre/)), { dur: 0.9 });
-      await hoverAt(77.0, visible(page.getByText(/^Date de commande/)), { dur: 0.8 });
+      await hoverAt(61.03, visible(page.getByRole('button', { name: 'table icon Commandes' })), { dur: 0.9 });
+      await hoverAt(63.33, visible(page.getByRole('button', { name: 'Nombre close icon' })), { dur: 0.8, ox: 0.3 });
+      await hoverAt(64.33, visible(page.getByRole('button', { name: /^Date de commande: Mois close icon/ })), { dur: 0.6, ox: 0.3 });
     },
 
     async q3Regroupement() {
       // 79,5-91 : « d'où viennent ces commandes … je le demande, depuis l'éditeur »
-      await clickAt(83.0, champ(), { dur: 0.8 });
-      await taper(83.8, "Je veux savoir d'où viennent ces commandes. Ajoute un regroupement utile.");
-      await envoyer(89.6, 91.0, true);
+      await clickAt(69.18, champ(), { dur: 0.8 });
+      await taper(69.98, "Je veux savoir d'où viennent ces commandes. Ajoute un regroupement utile.");
+      await envoyer(73.52, 73.84, true);
       await shot('q3');
-      await hoverAt(93.5, visible(P().getByText('Organic', { exact: true }).or(P().getByText('Facebook', { exact: true }))), { dur: 1.0 });
-      await hoverAt(97.0, null, { xy: { x: 600, y: 470 }, dur: 1.0 });
+      await hoverAt(76.34, null, { xy: { x: 1148, y: 262 }, dur: 1.0 });   // à gauche de la réponse (QA : infobulle des barres)
+      await hoverAt(79.84, null, { xy: { x: 1148, y: 330 }, dur: 1.0 });
     },
 
     async q4Filtre() {
       // 99,5-106,5 : « un filtre se demande de la même façon : seulement les commandes de plus de 100 $ »
       // (pas « l'année dernière » : 2025 = début des données, tous les clients y sont « Nouveau » à la question suivante)
-      await clickAt(100.0, champ(), { dur: 0.6 });
-      await taper(100.7, 'Garde seulement les commandes de plus de 100 $.');
-      await envoyer(103.3, 105.6, true);
+      await clickAt(81.37, champ(), { dur: 0.6 });
+      await taper(82.07, 'Garde seulement les commandes de plus de 100 $.');
+      await envoyer(84.67, 86.47, true);
       await shot('q4');
       // 106,5-115 : « dans l'éditeur, je retrouve le filtre et le nouveau regroupement »
-      await ouvrirEditeur(107.6);
+      await ouvrirEditeur(88.04);
       await shot('editeur2');
       if (M.DEBUG) await M.dump();
       const page = P();
-      await hoverAt(110.0, visible(page.getByText(/^Total est/)), { dur: 0.9 });
-      await hoverAt(112.4, visible(page.getByText(/Source$/)), { dur: 0.9 });
+      await hoverAt(88.94, visible(page.getByRole('button', { name: /^Total est .* close icon/ })), { dur: 0.6, ox: 0.4 });
+      await hoverAt(90.34, visible(page.getByRole('button', { name: /Source close icon/ })), { dur: 0.8, ox: 0.4 });
     },
 
     async q5Colonne() {
       // 115,5-133,5 : colonne personnalisée « Type de client »
-      await clickAt(118.2, champ(), { dur: 0.8 });
-      await taper(119.2, 'Ajoute une colonne personnalisée « Type de client » : « Fidèle » si le client était inscrit depuis plus d\'un an à la date de la commande, sinon « Nouveau ». Puis compte les commandes par type de client.');
-      await envoyer(132.4, 134.2, true);
+      await clickAt(96.13, champ(), { dur: 0.8 });
+      await taper(97.13, 'Ajoute une colonne personnalisée «\u00a0Type de client\u00a0»\u00a0: «\u00a0Fidèle\u00a0» si le client était inscrit depuis plus d\'un an à la date de la commande, sinon «\u00a0Nouveau\u00a0». Puis compte les commandes par type de client.');
+      await envoyer(108.04, 109.01, true);
       await shot('q5');
-      await hoverAt(136.5, null, { xy: { x: 560, y: 450 }, dur: 1.0 });
+      await hoverAt(111.31, null, { xy: { x: 560, y: 450 }, dur: 1.0 });
     },
 
     async formule() {
       const page = P();
       // 140,5-157 : « Éditeur », clic sur la colonne : la formule
-      await ouvrirEditeur(141.4);
+      await ouvrirEditeur(114.73);
       if (M.DEBUG) await M.dump();
-      const col = visible(page.getByTestId('notebook-cell-item').filter({ hasText: 'Type de client' })
-        .or(page.getByText('Type de client', { exact: true })));
-      await hoverAt(143.6, col, { dur: 0.8 });
-      await clickAt(144.2, col, { dur: 0.1 });
+      const col = page.getByRole('button', { name: 'Type de client close icon' }).first();
+      await hoverAt(115.8, col, { dur: 0.5, ox: 0.35 });
+      await clickAt(116.1, col, { dur: 0.1, ox: 0.35 });
       await visible(page.locator('.cm-content')).waitFor({ timeout: 15000 });
-      await sleep(300); await peint(); anchor(144.5); await shot('formule');
+      await sleep(300); await peint(); anchor(116.4); await shot('formule');
       if (M.DEBUG) await M.dump();
-      await hoverAt(146.5, visible(page.locator('.cm-content')), { dur: 1.0, ox: 0.3 });
-      await hoverAt(150.0, visible(page.locator('.cm-content')), { dur: 1.2, ox: 0.6 });
-      await at(155.6); await page.keyboard.press('Escape');
-      await sleep(300); anchor(155.8);
+      await hoverAt(119.83, visible(page.locator('.cm-content')), { dur: 1.0, ox: 0.3 });
+      await hoverAt(122.41, visible(page.locator('.cm-content')), { dur: 1.2, ox: 0.6 });
+      await at(127.34); await page.keyboard.press('Escape');
+      await sleep(300); anchor(127.42);
       await moveTo(700, 640, M.DEBUG ? 0.05 : 0.6);
     },
 
     async q6Barres() {
       const page = P();
       // 157-174 : une courbe par type de client (« barres empilées » : Metabot ne règle pas l'empilement, il renvoie au réglage)
-      await clickAt(159.0, champ(), { dur: 0.8 });
-      await taper(159.8, 'Montre l\'évolution des commandes par mois, avec une courbe par type de client.');
-      await envoyer(165.0, 167.0, true);
+      await clickAt(129.9, champ(), { dur: 0.8 });
+      await taper(130.7, 'Montre l\'évolution des commandes par mois, avec une courbe par type de client.');
+      await envoyer(134.01, 134.46, true);
       await shot('q6');
-      await hoverAt(169.5, null, { xy: { x: 640, y: 420 }, dur: 1.0 });
+      await hoverAt(136.96, null, { xy: { x: 640, y: 420 }, dur: 1.0 });
       // 174-183 : « Metabot n'est pas parfait. Vérifiez toujours ses résultats, par exemple dans l'éditeur »
       const bandeau = visible(page.getByText(/n.est pas parfait/));
-      await hoverAt(176.4, bandeau, { dur: 1.0, oy: 1.0, dy: 14 });
+      await hoverAt(140.94, bandeau, { dur: 1.0, oy: 1.0, dy: 14, dx: -18 });
       await shot('bandeau');
-      await hoverAt(180.4, editeurBtn(), { dur: 1.0 });
-      await at(183.3); anchor(183.3); await shot('fin');
+      await hoverAt(146.14, editeurBtn(), { dur: 1.0 });
+      await at(148.29); anchor(148.29); await shot('fin');
     },
   };
 };
