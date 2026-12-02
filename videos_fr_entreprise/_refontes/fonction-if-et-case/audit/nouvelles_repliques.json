@@ -1,0 +1,35 @@
+{
+ "_doc": "audit A3 : nouvelles répliques seules (génération)",
+ "repliques": [
+  {
+   "t": 104.0,
+   "texte": "Pourquoi est-ce un raccourci ? Écrivons la même règle à l'ancienne : un if dans un autre if, comme des SI imbriqués.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 110.6,
+   "texte": "Le second if prend la place du sinon du premier.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 114.4,
+   "texte": "Je la nomme, puis « Terminé ».",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 117.6,
+   "texte": "Résultat : exactement les mêmes tailles que la colonne précédente, ligne par ligne.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 123.9,
+   "texte": "Voilà le raccourci : avec un seul if, les conditions se suivent. Une seule fonction, moins de parenthèses, et le même résultat.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 131.6,
+   "texte": "Et plus il y a de conditions, plus le gain est grand.",
+   "_audit_a3": "nouvelle"
+  }
+ ]
+}

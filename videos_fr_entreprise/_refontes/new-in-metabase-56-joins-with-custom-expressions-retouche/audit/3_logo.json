@@ -1,0 +1,39 @@
+{
+ "entree": "travail/a3/f2-04-06-08/l08.mp4",
+ "sortie": "travail/a3/f2-04-06-08/g08.mp4",
+ "controle": "travail/a3/f2-04-06-08/ctrl_logo08",
+ "logos": [
+  {
+   "debut": 0.0,
+   "fin": 7.5,
+   "ref": 3.0,
+   "x0": 104,
+   "y0": 92,
+   "pas": 20,
+   "r": 7,
+   "ancien": [
+    "..o..",
+    "ooxoo",
+    "oxooo",
+    "ooxoo",
+    "oxoxo",
+    "..o.."
+   ],
+   "damier": true,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "plein": [
+    255,
+    255,
+    255
+   ]
+  }
+ ],
+ "_doc": "Audit A3b, étape 3 : faux logo en damier de la carte de titre (0-6,8 s) remplacé par le vrai motif, points pleins blancs sur fond bleu. Puis volume +0,4 dB (−16,0 LUFS)."
+}

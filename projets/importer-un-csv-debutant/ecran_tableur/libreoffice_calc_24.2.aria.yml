@@ -1,0 +1,17 @@
+# Libellés de LibreOffice Calc 24.2 (interface française, GTK3) relevés sur les captures de la prise
+# (tableur/captures/*.png) ; format lu par outils/i18n/glossaire.py --ecran
+- menuitem "Fichier"
+- menuitem "Enregistrer sous..."
+- menuitem "Enregistrer sous"
+- dialog "Enregistrer"
+- option "Texte CSV (.csv)"
+- option "Excel 2007-365 (.xlsx)"
+- button "Enregistrer"
+- dialog "Confirmer le format de fichier"
+- button "Utiliser le format Texte CSV"
+- button "Utiliser le format ODF"
+- dialog "Export de fichiers texte"
+- text "Jeu de caractères"
+- option "Unicode (UTF-8)"
+- text "Séparateur de champ"
+- button "OK"

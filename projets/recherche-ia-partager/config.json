@@ -1,0 +1,44 @@
+{
+  "titre": "Mode Recherche : partager le résultat (refonte L2)",
+  "base": "http://localhost:3001",
+  "user": "demo@example.com",
+  "password": "Demo-Pass-2026!",
+  "locale": "fr-FR",
+  "viewport": {
+    "w": 1600,
+    "h": 900
+  },
+  "dpr": 1.5,
+  "chrome_ui_px": 87,
+  "start": "/",
+  "sans_bulle_url": true,
+  "utilisateur": {
+    "prenom": "Camille",
+    "nom": "Martin",
+    "email_prefixe": "admin.demo"
+  },
+  "montage": {
+    "duree": 43.0,
+    "fenetre_largeur": 1920,
+    "fenetre_haut": 0,
+    "sortie": [
+      1920,
+      1080
+    ],
+    "ecart_ancres_min": 0.02,
+    "zooms": [],
+    "cartes": [],
+    "_format": "original = Chrome plein cadre (barre d'onglets et d'adresse non reproduites) ; page FR 1600×900 CSS en plein cadre 1920×1080",
+    "fondu_fin": [
+      45,
+      45
+    ]
+  },
+  "voix": {
+    "fournisseur": "ElevenLabs",
+    "modele": "eleven_v4",
+    "voice_id": "i21CEl4V2LyRfaESBSjO",
+    "nom": "Clémence – Warm E-learning Instructor",
+    "tempo_max": 1.12
+  }
+}

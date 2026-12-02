@@ -1,0 +1,46 @@
+{
+ "titre": "Fonction if dans Metabase : conditions, case et le raccourci",
+ "titre_miniature": "Fonction if\net case",
+ "playlist": "Intermédiaire",
+ "rang_propose": 5,
+ "rang_justification": "Même place que la vidéo remplacée (n° 05, après « Éditeur d'expressions ») : elle suppose de savoir créer une colonne personnalisée ; la refonte en cours des n° 02-03 (R1) peut décaler ce numéro d'un rang.",
+ "description": "Écrivez des conditions avec if dans Metabase, comme le SI d'Excel : une condition, puis plusieurs à la suite, pourquoi if et case sont la même fonction, et en quoi un seul if remplace des SI imbriqués.\n\nDans cette vidéo :\n• Lire une colonne personnalisée if : condition, valeur si vrai, valeur sinon\n• Écrire la même formule avec case : même syntaxe, même résultat\n• if, simplement plus court à écrire que case\n• Plusieurs conditions dans un seul if : « Grande », « Moyenne », « Petite » selon le total\n• Le raccourci : la même règle avec des if imbriqués, puis avec un seul if\n• L'ordre des conditions et la valeur par défaut\n\nÀ voir avant : « Colonnes personnalisées Metabase : texte, dates, calculs, conditions » (Intermédiaire, n° 03)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions/case\n\n#Metabase #Excel #Formules",
+ "hashtags": [
+  "#Metabase",
+  "#Excel",
+  "#Formules"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions/case"
+ ],
+ "prerequis": [
+  "Colonnes personnalisées Metabase : texte, dates, calculs, conditions"
+ ],
+ "duree_s": 147.27,
+ "version_metabase": "0.65.8 (fr, édition libre) ; passage « raccourci » refilmé en 0.65.8 (audit A3b)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/05 - Fonction if dans Metabase - des conditions comme dans Excel.mp4"
+ ],
+ "pro_enterprise": false,
+ "plan": [
+  "Introduction sur l'éditeur (colonne « Statut de la remise »)",
+  "Au programme (carte)",
+  "1 Une condition avec if : lecture de if([Discount] > 0, \"Remise disponible\", \"Aucune remise\"), aperçu",
+  "2 if ou case ? : la même formule tapée avec case, colonnes identiques, carte « La même fonction » (if et case alignés)",
+  "3 Plusieurs conditions : if([Total] >= 100, \"Grande\", [Total] >= 50, \"Moyenne\", \"Petite\") tapé, aperçu",
+  "Le raccourci : la règle de la partie 3 réécrite avec des if imbriqués (if dans le sinon d'un autre if), aperçu identique colonne à colonne, carte « Le raccourci » (if imbriqués / un seul if)",
+  "En résumé (carte)"
+ ],
+ "ecarts_connus": [
+  "Vidéo entièrement refaite (prise réelle en Metabase 0.65.8) : l'ancienne carte de titre et « Fans de tableurs, message reçu » ont disparu ; elle commence sur l'éditeur de requêtes.",
+  "Nombres et dates de l'aperçu au format de Metabase (« 39.72 », « février 11, 2028, 9:40 PM ») ; table et colonnes de la base d'exemple en anglais (Orders, Discount, Total).",
+  "Bulles d'aide de l'autocomplétion (« Alias de if() », « Alias de case() ») visibles pendant la frappe : gardées, elles confirment le propos.",
+  "Répliques 12 et 16 raccourcies par coupe du clip (fin de phrase inexacte ou ambiguë sur Excel), réplique 17 coupée après « à la fin » (la fin « Avec case, c'est exactement pareil » était entendue « KSA ») : le lien avec case est rappelé par la carte « En résumé ».",
+  "Audit A3b : en quoi if est un raccourci, montré par un second exemple : la même règle « Grande / Moyenne / Petite » écrite avec des if imbriqués (comme des SI imbriqués d'Excel) donne exactement la même colonne que le if unique ; carte « Le raccourci » : une seule fonction, moins de parenthèses, et plus il y a de conditions, plus le gain est grand.",
+  "Audit A3b : 0-102,5 s repris image pour image de la vidéo L2 (même prise, même scénario) ; 102,5 s-fin = nouvelle prise ; réplique « En résumé » déplacée sur la carte de résumé.",
+  "« case » : les 5 occurrences entendues /keɪs/ (Whisper anglais « case » ou « Keis », Whisper français « CASE ») ; une écoute humaine reste conseillée.",
+  "Whisper écrit « SI un briquet » pour « SI imbriqués » (homophone).",
+  "Prérequis à recalculer à l'intégration : « Colonnes personnalisées Metabase… » (n° 03) est fusionnée avec la 02 par R1 (nouveau titre « Expressions personnalisées Metabase : colonnes, filtres, agrégations »)."
+ ],
+ "audit": "videos_fr_entreprise/_refontes/fonction-if-et-case/audit.md"
+}

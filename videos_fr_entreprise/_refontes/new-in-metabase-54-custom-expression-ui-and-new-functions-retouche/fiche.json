@@ -1,0 +1,55 @@
+{
+ "titre": "Éditeur de colonne calculée Metabase : fonctions et autocomplétion",
+ "titre_miniature": "Éditeur de\ncolonne calculée",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 4,
+ "rang_propose": 4,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4",
+ "ancien_titre": "Éditeur d'expressions Metabase : formatage, fonctions, autocomplétion",
+ "description": "Écrivez vos formules plus vite dans l'éditeur de colonne calculée de Metabase (bouton « Colonne personnalisée ») : formatage, navigateur de fonctions et autocomplétion.\n\nDans cette vidéo :\n• Formater une longue expression sur plusieurs lignes\n• « Combiner des colonnes » en un clic\n• Explorer le « Navigateur de fonctions »\n• Fonctions de conversion (date, entier, texte) pour PostgreSQL\n• Compléter fonctions et colonnes avec la touche Tab\n\nÀ voir avant : « Colonnes personnalisées Metabase : texte, dates, calculs, conditions » (Intermédiaire, n° 03)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions\n\n#Metabase #Formules #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#Formules",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions"
+ ],
+ "prerequis": [
+  "Colonnes personnalisées Metabase : texte, dates, calculs, conditions"
+ ],
+ "duree_avant_s": 70.17,
+ "duree_s": 57.37,
+ "duree": "0:57",
+ "duree_avant_apres": "1:10 → 0:57 (70.17 → 57.37 s) ; F2 : 59.90 s",
+ "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
+ "demande": "renommer « Éditeur de colonne calculée » ; fin blanche trop longue dès 1:00",
+ "coupe": "Fin retirée après « Et voilà nos abonnés convertis en texte. » (fin de parole 55,07 s dans le fichier d'origine) : « Génial, non ? Essayez ! À bientôt ! » (5,4 s sur l'image fixe dézoomée), fondu et écran de fin YouTube retirés (audit A3b).",
+ "remplacements": [],
+ "titre_affiche_dans_la_video": "aucun : la vidéo n'a pas de carte de titre (elle s'ouvre sur l'éditeur de requêtes) ; rien à modifier dans l'image.",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 0,
+ "voix": "aucune nouvelle voix",
+ "outil": "outils/montage/retoucher.py (fin_parole), outils/montage/figer_ralentir.py",
+ "spec": "videos_fr_entreprise/_refontes/new-in-metabase-54-custom-expression-ui-and-new-functions-retouche/audit/1_fin.json, videos_fr_entreprise/_refontes/new-in-metabase-54-custom-expression-ui-and-new-functions-retouche/audit/2_lisibilite.json",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [
+  "La voix dit « éditeur d'expressions personnalisées » (terme de l'interface Metabase) ; seul le titre YouTube parle d'« éditeur de colonne calculée », comme demandé.",
+  "« Tab » est entendu « table » par Whisper (prononciation d'origine, inchangée).",
+  "Voix d'origine « Et pour Postgres » : le nom de la base est abrégé à l'oral (l'écran n'affiche pas de nom de base)."
+ ],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion.mp4",
+  "sortie": "travail/a3/f2-04-06-08/r04.mp4",
+  "ops": [],
+  "fin_parole": 55.07,
+  "marge_fin": 0.5,
+  "_doc": "Audit A3b, étape 1 : fin coupée après « Et voilà nos abonnés convertis en texte. » (fin de parole 55,07 s), depuis le fichier 2-intermediaire d'origine (une seule génération)."
+ },
+ "lisibilite": "audit A3b (règle 7) : panneau « Combiner des colonnes » tenu 0,4 s, trajet vers « Terminé » ralenti ×2 puis arrêt 0,35 s avant le clic, défilement du navigateur de fonctions ralenti ×1,5 (+1,8 s au total).",
+ "audit": "videos_fr_entreprise/_refontes/new-in-metabase-54-custom-expression-ui-and-new-functions-retouche/audit.md"
+}

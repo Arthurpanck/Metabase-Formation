@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Crée un utilisateur admin NEUF pour chaque prise d'enregistrement.
+"""Crée un utilisateur NEUF (administrateur par défaut ; ordinaire avec "admin": false) pour chaque prise d'enregistrement.
 Pourquoi : Metabase adapte l'interface à l'historique (page d'accueil, « éléments récents »,
 emplacement proposé à l'enregistrement…). Un compte neuf = une interface identique à chaque prise.
 Usage : python3 nouvel_utilisateur.py <dossier_projet>   (écrit <projet>/fresh_user.txt)
@@ -18,7 +18,13 @@ nom = cfg.get('utilisateur', {})   # optionnel : {"prenom": "Alex", "nom": "Y.",
 # adresse affichée dans le menu du compte : préfixe neutre possible (QA share-a-public-link : « metabot… » prêtait à confusion)
 email = f"{nom.get('email_prefixe', 'metabot')}{int(time.time())}@example.com"
 u = req('POST', '/user', {"first_name": nom.get('prenom', 'Metabot'), "last_name": nom.get('nom', 'Demo'), "email": email, "password": cfg['password']})
-req('PUT', f"/user/{u['id']}", {"is_superuser": True})
+# optionnel : "admin": false (compte NON administrateur : barre latérale, menus et pages d'un utilisateur ordinaire) et
+# "groupes": ["Nom du groupe", …] (groupes existants, créés par preparer_donnees.py) dans config.json > utilisateur
+if nom.get('admin', True):
+    req('PUT', f"/user/{u['id']}", {"is_superuser": True})
+for g in nom.get('groupes', []):
+    gid = next(x['id'] for x in req('GET', '/permissions/group') if x['name'] == g)
+    req('POST', '/permissions/membership', {"group_id": gid, "user_id": u['id']})
 req('PUT', f"/user/{u['id']}", {"locale": cfg.get('locale', 'fr-FR')[:2]})
 # fenêtre « Vous pouvez tester des questions enregistrées… » montrée à un compte neuf : marquée vue (sinon elle couvre l'écran)
 # idem pour « Vous pouvez filtrer et résumer n'importe quel modèle… » (fenêtre « datasetnewb » de la page d'un modèle, vidéo 056)

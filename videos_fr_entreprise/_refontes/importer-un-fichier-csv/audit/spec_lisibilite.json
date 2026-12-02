@@ -1,0 +1,76 @@
+{
+ "entree": "travail/a3/csv/video_audit.mp4",
+ "sortie": "travail/a3/csv/video_lent.mp4",
+ "ralentis": [
+  {
+   "debut": 97.4,
+   "fin": 97.9,
+   "facteur": 2.0
+  },
+  {
+   "debut": 108.8,
+   "fin": 109.2,
+   "facteur": 2.0
+  },
+  {
+   "debut": 110.4,
+   "fin": 110.85,
+   "facteur": 2.0
+  },
+  {
+   "debut": 152.85,
+   "fin": 153.55,
+   "facteur": 2.0
+  },
+  {
+   "debut": 154.6,
+   "fin": 155.05,
+   "facteur": 2.0
+  },
+  {
+   "debut": 155.5,
+   "fin": 155.85,
+   "facteur": 2.5
+  },
+  {
+   "debut": 171.0,
+   "fin": 171.6,
+   "facteur": 2.0
+  }
+ ],
+ "gels": [
+  {
+   "t": 97.95,
+   "duree": 0.3
+  },
+  {
+   "t": 155.2,
+   "duree": 0.3
+  },
+  {
+   "t": 171.62,
+   "duree": 0.3
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 112.2,
+   "t1": 112.4,
+   "duree": 0.7,
+   "a": [
+    994,
+    403
+   ],
+   "b": [
+    420,
+    285
+   ],
+   "fond": "t0",
+   "sprite": "curseur"
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "sortie": "videos_fr_entreprise/_refontes/mode-recherche-ia-partager/video.mp4",
+ "fin_apres_voix": 0.5,
+ "segments": [
+  {
+   "id": "original",
+   "source": "travail/l2/src/recherche.mp4",
+   "debut": 0.0,
+   "fin": 181.2,
+   "son": true
+  },
+  {
+   "id": "partage",
+   "source": "travail/l2/rech/passage2.mp4",
+   "debut": 0.0,
+   "fin": 41.0,
+   "son": true,
+   "fondu": 0.4,
+   "geler_avant": 0.3,
+   "geler_apres": 1.0
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/l2/rech/a_vous.wav",
+   "segment": "partage",
+   "t": 39.1
+  }
+ ]
+}

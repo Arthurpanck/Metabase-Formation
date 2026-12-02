@@ -1,0 +1,43 @@
+{
+ "titre": "Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase",
+ "titre_miniature": "Graphiques\ntrompeurs",
+ "playlist": "Intermédiaire",
+ "rang_propose": 20,
+ "rang_justification": "Même place que la vidéo remplacée (n° 20) ; le passage ajouté s'appuie sur les réglages de séries vus dans les vidéos de graphiques qui précèdent.",
+ "description": "Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.\n\nDans cette vidéo :\n• Graphiques à double axe : fausse corrélation et croisements arbitraires\n• Barres sur un axe qui ne part pas de zéro\n• Barres empilées : pourquoi on lit mal les segments\n• Une même moyenne pour deux réalités différentes\n• Le paradoxe de Simpson : facteur de confusion ou médiateur\n• Les remèdes simples à appliquer\n• Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)\n• Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »\n\nÀ voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 08) ; « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts\n\n#Metabase #DataViz #ParadoxeDeSimpson #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#DataViz",
+  "#ParadoxeDeSimpson",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts"
+ ],
+ "prerequis": [
+  "Choisir le bon graphique dans Metabase : 4 familles de visualisation",
+  "Figer lignes et colonnes, séparer les séries dans Metabase"
+ ],
+ "duree_s": 552.23,
+ "version_metabase": "0.65.6.1 (vidéo d'origine) ; 0.65.8 fr (passage ajouté dans l'interface)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/20 - Graphiques trompeurs - 6 pièges à éviter dans vos analyses Metabase.mp4"
+ ],
+ "pro_enterprise": false,
+ "plan": [
+  "0:00-8:04 vidéo d'origine (6 pièges, récapitulatif des remèdes) ; écran vide de 6:15-6:21 remplacé par la carte « Comment les graphiques nous trompent » (5-6 en avant)",
+  "8:04-9:03 NOUVEAU, interface réelle : question « Commandes et chiffre d'affaires par mois », second axe automatique, réglages du graphique (roue dentée à côté de « Visualisation ») > « Axes » > « Séparer l'axe des ordonnées si nécessaire » désactivé puis réactivé, « Données » > « … » de la série « Nombre » : « Type d'affichage » barres, couleur (pastille), « Position de l'axe des ordonnées » (Auto / Gauche / Droite)",
+  "9:03-9:12 conclusion d'origine sur le récapitulatif (« Cherchez-les… »)"
+ ],
+ "ecarts_connus": [
+  "Fond bleu clair vide de fin (≈ 10 s) de la vidéo d'origine retiré : la vidéo s'arrête 0,5 s après la dernière réplique.",
+  "Passage ajouté filmé en Metabase 0.65.8 (le reste en 0.65.6.1) : même apparence ; nombres au format anglais sur les axes (« 50,000 »).",
+  "« Position de l'axe des ordonnées » (Auto / Gauche / Droite) est montrée au survol, sans changer la valeur (le graphique ne bouge pas à ce moment).",
+  "Légende et titre de la question au vocabulaire de Metabase (« Nombre », « Somme de Total », « … par Created At: Mois » dès le premier réglage) alors que la voix dit « nombre de commandes » et « chiffre d'affaires ».",
+  "Après la désactivation de l'interrupteur, le panneau se réorganise et le curseur se retrouve sur l'interrupteur voisin (« Plage automatique… ») pendant 2 s.",
+  "Audit A3b : passage ajouté rendu lisible (règle 7) par images figées avant chaque clic et ralentis (+3,7 s) ; écran vide de 6,6 s (6:15-6:21, reste de la vidéo d'origine) couvert par la carte récapitulative de la vidéo.",
+  "La roue dentée des réglages du graphique n'est pas nommée par la voix (« Dans les réglages du graphique ») ; le geste est visible (curseur ralenti, arrêt 0,5 s dessus)."
+ ],
+ "duree": "9:12",
+ "audit": "videos_fr_entreprise/_refontes/graphiques-trompeurs-et-axes/audit.md"
+}

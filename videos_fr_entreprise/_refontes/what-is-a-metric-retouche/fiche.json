@@ -1,0 +1,55 @@
+{
+ "titre": "Métriques Metabase : un calcul officiel, défini une fois pour tous",
+ "titre_miniature": "Les métriques\ndans Metabase",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 10,
+ "rang_propose": 10,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/10 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4",
+ "ancien_titre": "Métriques Metabase : un calcul officiel, défini une fois pour tous",
+ "description": "Trois collègues, trois chiffres d'affaires différents ? Créez une métrique Metabase : un calcul officiel, défini une fois, réutilisé par tous.\n\nDans cette vidéo :\n• Créer une métrique : données, formule, filtre facultatif\n• La page de la métrique et son exploration mois par mois\n• L'utiliser dans une question, sous « Métriques »\n• La ventiler par catégorie\n\nÀ voir avant : « Modèles Metabase : une source de données propre et réutilisable » (Intermédiaire, n° 09)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/semantic-layer/metrics\n\n#Metabase #Métriques #KPI",
+ "hashtags": [
+  "#Metabase",
+  "#Métriques",
+  "#KPI"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/data-modeling/semantic-layer/metrics"
+ ],
+ "prerequis": [
+  "Modèles Metabase : une source de données propre et réutilisable"
+ ],
+ "duree_avant_s": 74.0,
+ "duree_s": 80.07,
+ "duree": "1:20",
+ "duree_avant_apres": "1:14 → 1:06 (F2, 74.0 → 66.0 s) → 1:18 (audit A3, 77.63 s) → 1:20 (audit A3b, 80.07 s)",
+ "version_metabase": "0.65.6.3 (prise d'origine, non refilmée)",
+ "demande": "couper dès 1:07",
+ "coupe": "Fin retirée après « Retrouvez-la dans la liste des métriques, ou dans sa collection, prête pour vos tableaux de bord. » (fin de parole 65,47 s) : « En Pro et Enterprise, vous pouvez aussi la marquer comme vérifiée. » (dite sur la carte de fin) et le fondu et la carte de fin « Merci de votre attention ! » (67,2-74,0 s).",
+ "remplacements": [],
+ "titre_affiche_dans_la_video": "carte de titre « Les métriques dans Metabase » inchangée (titre non modifié).",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 0,
+ "voix": "aucune nouvelle voix",
+ "outil": "outils/montage/retoucher.py (option générique fin_parole ajoutée)",
+ "spec": "travail/f2/specs/10.json (recopiée ci-dessous)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/10 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [
+  "La phrase Pro / Enterprise (métrique vérifiée) disparaît avec la fin : la ligne correspondante est retirée de la description et pro_enterprise passe à false.",
+  "Audit A3 : faux logo à points (damier) de la carte de titre remplacé par le vrai motif, fondus compris.",
+  "Audit A3 + A3b : gestes trop rapides rendus lisibles sans nouvelle prise (trajets du curseur recomposés, ralentis ×1,7 à ×2,4, arrêts de 0,3-0,5 s avant les clics ; voix d'origine reposée par fragments, jamais ralentie) : +14,07 s par rapport à F2. A3b a refait 4 trajets A3 qui emportaient un survol bleu avec le curseur et recomposé 4 gestes de 0,2-0,5 s.",
+  "« Utilisez-la dans une question sur Orders » est dite juste avant les clics Sample Database / Orders / Résumé (elle les annonce), puis 3,6 s sans voix.",
+  "Prérequis à recalculer à l'intégration : « Modèles Metabase : une source de données propre et réutilisable » (n° 09) est refaite par R6 (nouveau titre)."
+ ],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/10 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4",
+  "sortie": "videos_fr_entreprise/_refontes/what-is-a-metric-retouche/video.mp4",
+  "ops": [],
+  "fin_parole": 65.47,
+  "marge_fin": 0.5
+ },
+ "audit": "videos_fr_entreprise/_refontes/what-is-a-metric-retouche/audit.md"
+}

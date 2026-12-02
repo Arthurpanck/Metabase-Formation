@@ -1,0 +1,66 @@
+{
+ "entree": "travail/a3/l2-trompeurs-recherche/trompeurs/entree_carte.mp4",
+ "sortie": "travail/a3/l2-trompeurs-recherche/trompeurs/sortie.mp4",
+ "ralentis": [
+  {
+   "debut": 499.1,
+   "fin": 499.7,
+   "facteur": 1.6
+  },
+  {
+   "debut": 504.45,
+   "fin": 504.85,
+   "facteur": 2.0
+  },
+  {
+   "debut": 514.85,
+   "fin": 515.15,
+   "facteur": 2.0
+  },
+  {
+   "debut": 525.45,
+   "fin": 525.8,
+   "facteur": 1.8
+  }
+ ],
+ "gels": [
+  {
+   "t": 499.833,
+   "duree": 0.5
+  },
+  {
+   "t": 505.0,
+   "duree": 0.4
+  },
+  {
+   "t": 515.2,
+   "duree": 0.4
+  },
+  {
+   "t": 525.9,
+   "duree": 0.3
+  },
+  {
+   "t": 527.5,
+   "duree": 0.4
+  },
+  {
+   "t": 528.4,
+   "duree": 0.4
+  }
+ ],
+ "_doc": "Audit A3b : 1) carte « Comment les graphiques nous trompent » (5-6 en avant, image de la vidéo à 320 s) incrustée sur l'écran vide de 374,6-381,35 s (ffmpeg overlay, fondus 0,4 s) -> entree_carte.mp4 ; 2) cette spec (figer_ralentir.py) ; 3) volume +3,0 dB (piste mono), image copiée.",
+ "carte": {
+  "image": "image de la vidéo livrée à 320,0 s",
+  "debut": 374.6,
+  "fin": 381.35,
+  "fondu_entree": [
+   374.7,
+   0.4
+  ],
+  "fondu_sortie": [
+   380.9,
+   0.4
+  ]
+ }
+}

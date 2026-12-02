@@ -1,0 +1,72 @@
+{
+ "titre": "Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données",
+ "titre_miniature": "Comprendre ce\nqu'est une jointure",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 7,
+ "rang_propose": 7,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/07 - Jointures dans Metabase - de RECHERCHEX à la base de données.mp4",
+ "ancien_titre": "Jointures dans Metabase : de RECHERCHEX à la base de données",
+ "description": "Vous savez faire un RECHERCHEX ? Vous savez déjà ce qu'est une jointure. Voyez-la dans l'éditeur Metabase, puis en SQL.\n\nDans cette vidéo :\n• Comment RECHERCHEX relie deux feuilles\n• La jointure : le même principe, sur toute la table\n• Joindre deux tables dans l'éditeur Metabase et calculer un total\n• La même jointure en SQL : LEFT JOIN\n\nÀ voir avant : « Colonnes personnalisées Metabase : texte, dates, calculs, conditions » (Intermédiaire, n° 03)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Excel #Jointure #SQL",
+ "hashtags": [
+  "#Metabase",
+  "#Excel",
+  "#Jointure",
+  "#SQL"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/join"
+ ],
+ "prerequis": [
+  "Colonnes personnalisées Metabase : texte, dates, calculs, conditions"
+ ],
+ "duree_avant_s": 226.0,
+ "duree_s": 204.8,
+ "duree": "3:25",
+ "duree_avant_apres": "3:46 → 3:21 (F2, 226.0 → 201.03 s) → 3:25 (audit A3/A3b, 204.8 s)",
+ "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
+ "demande": "0:34 « bot par commande ? » incompréhensible : réécrire / reprononcer ; renommer « Comprendre ce qu'est une jointure » ; couper dès 3:21",
+ "coupe": "Fin retirée après « Le but était de montrer le principe d'une jointure : rien de très différent de ce que vous faites déjà dans Excel ou Google Sheets. » (fin de parole 200,52 s) : « Pour aller plus loin, le site de Metabase propose d'autres ressources pour passer des tableurs aux bases de données. » (renvoi vers un site), « Merci d'avoir regardé, belle journée ! », écran de fin YouTube « Abonnez-vous » et noir (201,0-226,0 s).",
+ "remplacements": [
+  {
+   "instant_s": 34.24,
+   "avant": "But : le total par commande. (prononcé « But » à l'anglaise, entendu « bot par commande ? »)",
+   "apres": "On veut le total de chaque commande.",
+   "anglais_d_origine": "We want to compute the total for each order.",
+   "duree_s": "2,59 → 2,16 (même calage, pas de resserrage, image fixe)",
+   "gain_db": 4.8,
+   "whisper_small_medium": "On veut le total de chaque commande."
+  }
+ ],
+ "titre_affiche_dans_la_video": "aucun : la vidéo s'ouvre sur l'animation « RECHERCHEV / RECHERCHEX » sans carte de titre ; rien à modifier dans l'image.",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 36,
+ "voix": "Clémence – Warm E-learning Instructor (i21CEl4V2LyRfaESBSjO), eleven_v4, API REST, 1 génération",
+ "outil": "outils/montage/retoucher.py (option générique fin_parole ajoutée)",
+ "spec": "travail/f2/specs/07.json (recopiée ci-dessous)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/07 - Jointures dans Metabase - de RECHERCHEX à la base de données.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [
+  "Le titre suit le style des playlists (« titre : sous-titre ») ; « Comprendre ce qu'est une jointure » seul reste possible (titre_miniature).",
+  "Audit A3 (vérifié par A3b) : passage dans l'éditeur (2:01-2:22) rendu plus lisible sans nouvelle prise : 4 trajets du curseur recomposés (vers « ID produit », « Colonne personnalisée », « Terminé », « Visualiser »), 1 ralenti ×2 (autocomplétion), 3 images figées (liste Commandes / Produits, arrêt avant « ID produit », arrêt sur « Visualiser » pendant « On clique sur Visualiser ») : +3,77 s.",
+  "Prérequis à recalculer à l'intégration : « Colonnes personnalisées Metabase : texte, dates, calculs, conditions » (n° 03) est fusionnée avec la 02 par la refonte R1 (nouveau titre)."
+ ],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/07 - Jointures dans Metabase - de RECHERCHEX à la base de données.mp4",
+  "sortie": "videos_fr_entreprise/_refontes/from-xlookup-to-database-joins-retouche/video.mp4",
+  "ops": [
+   {
+    "type": "remplacer",
+    "texte": "But : le total par commande.",
+    "t": 34.6,
+    "clip": "videos_fr_entreprise/_refontes/from-xlookup-to-database-joins-retouche/replique_34s.mp3"
+   }
+  ],
+  "fin_parole": 200.52,
+  "marge_fin": 0.5,
+  "script": "projets/from-xlookup-to-database-joins/script_fr.json"
+ },
+ "audit": "videos_fr_entreprise/_refontes/from-xlookup-to-database-joins-retouche/audit.md"
+}

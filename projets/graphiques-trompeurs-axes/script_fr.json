@@ -1,0 +1,41 @@
+{
+ "_doc": "Refonte L2 « Graphiques trompeurs » : répliques du passage ajouté dans l'interface réelle (Metabase 0.65.8 fr), t = instant dans ce passage. Les « » marquent des libellés visibles à l'écran (captures travail/l2/tromp/ecran).",
+ "repliques": [
+  {
+   "t": 0.3,
+   "texte": "Voyons comment appliquer ces remèdes dans Metabase, sur ce graphique : commandes et chiffre d'affaires par mois."
+  },
+  {
+   "t": 7.6,
+   "texte": "Le chiffre d'affaires a son propre axe, à droite. Résultat : les deux courbes semblent évoluer ensemble."
+  },
+  {
+   "t": 14.8,
+   "texte": "Dans les réglages du graphique, onglet « Axes », désactivez « Séparer l’axe des ordonnées si nécessaire »."
+  },
+  {
+   "t": 21.9,
+   "texte": "Un seul axe pour les deux séries : le nombre de commandes s'écrase en bas. Leurs échelles n'ont rien à voir."
+  },
+  {
+   "t": 28.7,
+   "texte": "Pour remettre le second axe, réactivez l'option."
+  },
+  {
+   "t": 32.3,
+   "texte": "Chaque série a aussi ses réglages : onglet « Données », puis les trois points à côté de la série."
+  },
+  {
+   "t": 38.4,
+   "texte": "Dans « Type d’affichage », passez le nombre de commandes en barres."
+  },
+  {
+   "t": 42.7,
+   "texte": "Changez sa couleur, puis choisissez son axe : à gauche, à droite, ou automatique."
+  },
+  {
+   "t": 48.9,
+   "texte": "Barres et courbe ne se confondent plus : on voit tout de suite qu'il y a deux mesures, sur deux axes."
+  }
+ ]
+}

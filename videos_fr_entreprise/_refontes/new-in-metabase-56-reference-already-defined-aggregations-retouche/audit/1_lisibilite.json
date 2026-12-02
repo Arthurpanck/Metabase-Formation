@@ -1,0 +1,202 @@
+{
+ "entree": "videos_fr_entreprise/_refontes/new-in-metabase-56-reference-already-defined-aggregations-retouche/video.mp4 (version F2, 84,57 s)",
+ "sortie": "travail/a3/f2-04-06-08/l06.mp4",
+ "gels": [
+  {
+   "t": 23.73,
+   "duree": 0.3
+  },
+  {
+   "t": 25.73,
+   "duree": 0.3
+  },
+  {
+   "t": 30.83,
+   "duree": 0.3
+  },
+  {
+   "t": 40.93,
+   "duree": 0.3
+  },
+  {
+   "t": 48.23,
+   "duree": 0.3
+  },
+  {
+   "t": 51.13,
+   "duree": 0.3
+  },
+  {
+   "t": 71.73,
+   "duree": 0.3
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 11.17,
+   "fin": 11.93,
+   "facteur": 1.28
+  },
+  {
+   "debut": 12.233,
+   "fin": 12.4,
+   "facteur": 2.0
+  },
+  {
+   "debut": 14.27,
+   "fin": 14.63,
+   "facteur": 1.67
+  },
+  {
+   "debut": 15.37,
+   "fin": 15.83,
+   "facteur": 1.3
+  },
+  {
+   "debut": 22.35,
+   "fin": 23.18,
+   "facteur": 1.4
+  },
+  {
+   "debut": 23.57,
+   "fin": 23.73,
+   "facteur": 2.19
+  },
+  {
+   "debut": 26.68,
+   "fin": 27.32,
+   "facteur": 1.3
+  },
+  {
+   "debut": 28.67,
+   "fin": 28.93,
+   "facteur": 1.35
+  },
+  {
+   "debut": 35.47,
+   "fin": 35.83,
+   "facteur": 1.67
+  },
+  {
+   "debut": 37.07,
+   "fin": 37.83,
+   "facteur": 2.0
+  },
+  {
+   "debut": 38.07,
+   "fin": 38.43,
+   "facteur": 1.67
+  },
+  {
+   "debut": 49.97,
+   "fin": 50.33,
+   "facteur": 1.67
+  },
+  {
+   "debut": 51.17,
+   "fin": 51.43,
+   "facteur": 1.35
+  },
+  {
+   "debut": 71.77,
+   "fin": 72.53,
+   "facteur": 1.3
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 12.4,
+   "t1": 12.733,
+   "duree": 1.0,
+   "a": [
+    588,
+    255
+   ],
+   "b": [
+    1539,
+    283
+   ]
+  },
+  {
+   "t0": 13.55,
+   "t1": 14.117,
+   "duree": 1.05,
+   "a": [
+    1542,
+    284
+   ],
+   "b": [
+    613,
+    424
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 17.217,
+   "t1": 17.683,
+   "duree": 1.22,
+   "a": [
+    1608,
+    345
+   ],
+   "b": [
+    482,
+    381
+   ]
+  },
+  {
+   "t0": 29.617,
+   "t1": 30.25,
+   "duree": 1.33,
+   "a": [
+    385,
+    701
+   ],
+   "b": [
+    1614,
+    519
+   ]
+  },
+  {
+   "t0": 30.983,
+   "t1": 31.684,
+   "duree": 1.22,
+   "a": [
+    1604,
+    519
+   ],
+   "b": [
+    483,
+    555
+   ]
+  },
+  {
+   "t0": 49.55,
+   "t1": 49.917,
+   "duree": 0.86,
+   "a": [
+    1508,
+    578
+   ],
+   "b": [
+    778,
+    555
+   ]
+  },
+  {
+   "t0": 67.883,
+   "t1": 67.884,
+   "duree": 1.15,
+   "a": [
+    1583,
+    816
+   ],
+   "b": [
+    546,
+    943
+   ],
+   "fond": "t0"
+  }
+ ],
+ "_doc": "Audit A3b, étape 1 (règle 7) : gels, ralentis, trajets recomposés ; instants = fichier F2. Propositions de outils/analyse/proposer_ralentis.py --recomposer, revues : 2 trajets à travers un panoramique de zoom remplacés par des ralentis, 1 trajet redécoupé (fantôme de la pastille « Orders »), ralenti 37,07 ramené de ×3 à ×2."
+}

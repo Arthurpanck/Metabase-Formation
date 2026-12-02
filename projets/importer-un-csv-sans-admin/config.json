@@ -1,0 +1,211 @@
+{
+ "titre": "Importer un CSV, passages Metabase refilmés avec un compte NON administrateur (audit A3 de la refonte « importer-un-fichier-csv »)",
+ "source": "videos_en/022_Intermediaire_How_to_work_with_CSVs_in_Metabase_Metabase_tutorial.mp4",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 920
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/collection/6",
+ "montage": {
+  "duree": 196.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1468,
+  "fenetre_haut": 118,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "_conv": "CSS = (px-226, py-118) x 1600/1468",
+  "zooms": [
+   [
+    102.65,
+    103.85,
+    107.35,
+    108.4,
+    800,
+    460,
+    2.107
+   ],
+   [
+    122.25,
+    123.35,
+    132.6,
+    133.75,
+    38,
+    0,
+    2.107
+   ],
+   [
+    137.85,
+    138.95,
+    141.6,
+    142.7,
+    1542,
+    0,
+    2.107,
+    {
+     "pan": [
+      [
+       139.3,
+       139.5,
+       1180,
+       95
+      ],
+      [
+       140.9,
+       141.5,
+       803,
+       95
+      ]
+     ]
+    }
+   ],
+   [
+    156.65,
+    157.75,
+    160.05,
+    161.2,
+    1465,
+    920,
+    2.107
+   ],
+   [
+    165.9,
+    167.0,
+    182.35,
+    183.4,
+    800,
+    460,
+    2.107,
+    {
+     "pan": [
+      [
+       181.3,
+       181.9,
+       450,
+       300
+      ]
+     ]
+    }
+   ],
+   [
+    187.15,
+    188.25,
+    190.3,
+    191.4,
+    1465,
+    920,
+    2.107
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "fond_blanc.png",
+    "debut": 0,
+    "fin": 39.4,
+    "fondu": 0.5,
+    "fondu_entree": 0
+   },
+   {
+    "image": "titre.png",
+    "debut": 0,
+    "fin": 5.4,
+    "fondu": 0.25,
+    "fondu_entree": 0
+   },
+   {
+    "image": "c1_titre.png",
+    "debut": 5.9,
+    "fin": 10.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "c1_entete.png",
+    "debut": 11.3,
+    "fin": 16.3,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "c1_taille.png",
+    "debut": 17.0,
+    "fin": 23.4,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "c1_types.png",
+    "debut": 24.0,
+    "fin": 33.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "c1_tv.png",
+    "debut": 29.5,
+    "fin": 33.0,
+    "fondu": 0.3,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "c1_date.png",
+    "debut": 33.5,
+    "fin": 37.6,
+    "fondu": 0.3,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "c1_date2.png",
+    "debut": 36.0,
+    "fin": 37.6,
+    "fondu": 0.3,
+    "fondu_entree": 0.25
+   },
+   {
+    "image": "c2.png",
+    "debut": 37.9,
+    "fin": 39.4,
+    "fondu": 0.5,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "c3.png",
+    "debut": 110.9,
+    "fin": 113.7,
+    "fondu": 0.5,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "c4.png",
+    "debut": 151.2,
+    "fin": 153.2,
+    "fondu": 0.5,
+    "fondu_entree": 0.5
+   }
+  ],
+  "_zooms_note": "mesurés par SIFT sur l'original (storyboard.zooms_detail, facteur 2,107) ; points fixes recalés sur la mise en page 0.65 : point fixe = élément visé dans la prise FR + (point fixe − élément) de l'original, en CSS ; zooms 3 et 7 centrés sur la fenêtre (Ouvrir / destination)",
+  "_cartes_note": "cartes.py : habillage de l'original refait en FR (face cam 0-5,5 remplacée par une carte titre ; check-list 5,9-37,6 ; sections 2-6 ; carte de fin). fondu_entree s'applique AVANT debut, fondu APRÈS fin.",
+  "_audit_a3": "Seuls 37,85-43,3 s et 99,0-190,2 s servent (montage de projets/importer-un-csv-debutant) ; zooms et cartes de la partie administration retirés"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand",
+  "admin": false,
+  "groupes": [
+   "Importeurs CSV"
+  ]
+ }
+}

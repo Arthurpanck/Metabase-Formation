@@ -1,0 +1,54 @@
+{
+ "titre": "Réutiliser ses agrégations dans Metabase : meilleur mois par année",
+ "titre_miniature": "Réutiliser\nses agrégations",
+ "playlist": "Intermédiaire",
+ "rang_actuel": 6,
+ "rang_propose": 6,
+ "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
+ "fichier_actuel": "2-intermediaire/06 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4",
+ "ancien_titre": "Réutiliser ses agrégations dans Metabase : meilleur mois par année",
+ "description": "Réutilisez une agrégation déjà calculée dans Metabase : meilleur mois de chaque année et évaluation de chaque mois.\n\nDans cette vidéo :\n• Total des commandes par mois\n• Second niveau : le maximum de ce total, par année\n• Colonne personnalisée qui teste une agrégation (« Super mois » ou « Bof »)\n\nÀ voir avant : « Fonction if dans Metabase : des conditions comme dans Excel » (Intermédiaire, n° 05)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/summarizing-and-grouping\n\n#Metabase #AnalyseDeDonnées #Formules",
+ "hashtags": [
+  "#Metabase",
+  "#AnalyseDeDonnées",
+  "#Formules"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/query-builder/summarizing-and-grouping"
+ ],
+ "prerequis": [
+  "Fonction if dans Metabase : des conditions comme dans Excel"
+ ],
+ "duree_avant_s": 96.2,
+ "duree_s": 94.8,
+ "duree": "1:35",
+ "duree_avant_apres": "1:36 → 1:35 (96.2 → 94.8 s) ; F2 : 84.57 s ; audit A3b : +10,2 s de gestes ralentis",
+ "version_metabase": "0.65.6.2 (prise d'origine, non refilmée)",
+ "demande": "couper dès 1:28, carte de fin standard",
+ "coupe": "Fin retirée après « Voilà comment réutiliser vos agrégations dans d'autres agrégations ou dans des colonnes personnalisées. » (fin de parole 84,05 s) : 2 s d'image fixe, fondu et carte « Merci d'avoir regardé ! » (86,5-96,2 s). La coupe tombe 3,4 s avant 1:28 : à 1:28 la carte de fin est déjà affichée.",
+ "remplacements": [],
+ "titre_affiche_dans_la_video": "carte de titre « Éditeur de requête / Référencer des agrégations déjà définies » (aucune version, aucun « nouveau ») ; logo corrigé.",
+ "fin": "aucune carte de fin : la vidéo s'arrête 0,5 s après la dernière réplique (son coupé après la réplique) ; miniature et carte de fin uniformes à ajouter par la session F1 (habiller.py).",
+ "credits_elevenlabs": 0,
+ "voix": "aucune nouvelle voix",
+ "outil": "outils/montage/retoucher.py (F2, fin_parole), outils/montage/figer_ralentir.py, outils/montage/remplacer_logo.py",
+ "spec": "videos_fr_entreprise/_refontes/new-in-metabase-56-reference-already-defined-aggregations-retouche/audit/1_lisibilite.json, videos_fr_entreprise/_refontes/new-in-metabase-56-reference-already-defined-aggregations-retouche/audit/2_logo.json (après spec_retoucher de F2)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/06 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [
+  "« Résumer » est entendu « Résumé » par Whisper (prononciation d'origine, inchangée).",
+  "Trois mouvements de caméra (panoramiques du zoom automatique, 24,9-26,1, 30,4-31,3 et 43,1-44,4 s) restent plus vifs que la règle des 900 px/s : c'est la caméra qui bouge, le curseur y est presque immobile."
+ ],
+ "spec_retoucher": {
+  "entree": "videos_fr_entreprise/2-intermediaire/06 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4",
+  "sortie": "videos_fr_entreprise/_refontes/new-in-metabase-56-reference-already-defined-aggregations-retouche/video.mp4",
+  "ops": [],
+  "fin_parole": 84.05,
+  "marge_fin": 0.5
+ },
+ "lisibilite": "audit A3b (règle 7) : 7 trajets recomposés, 14 ralentis, 7 gels (+10,2 s) ; la voix suit ses gestes (décalée dans les blancs, jamais ralentie).",
+ "logo": "carte de titre : faux motif en damier remplacé par le vrai logo (points pleins blancs, pâles inchangés), fondu de sortie suivi (audit A3b).",
+ "audit": "videos_fr_entreprise/_refontes/new-in-metabase-56-reference-already-defined-aggregations-retouche/audit.md"
+}
