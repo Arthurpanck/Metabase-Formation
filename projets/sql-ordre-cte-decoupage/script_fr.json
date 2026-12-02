@@ -1,0 +1,230 @@
+{
+ "_doc": "Voix off FR (voix Clémence) de « Comprendre une requête SQL : ordre des clauses, CTE, découpage » : création originale, pas de vidéo d'origine. t = début de la phrase de storyboard.json (créneau estimé ; la vidéo est recalée sur la voix réelle). Écrit en voyant les planches de travail/sql-ordre-cte-decoupage/contexte/ (Metabase 0.65.8 FR). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py, retirés du texte lu) ; texte_oral est lu à la place de texte quand il existe. Mots-clés SQL et noms de colonnes/tables en clair, sans « ». Prononciation : nombres longs en lettres (18 760, 10 525, 200 000, 1 746, 865, 752) ; « SELECT * » lu « SELECT étoile » ; Ctrl + Entrée lu « Contrôle Entrée » ; chiffre_affaires lu « chiffre-affaires » ; le nom d'étape depenses (sans accent dans le code) lu « dépenses ». Bouton de mise en forme non cité par son infobulle. Aucune mention de version, d'offre, d'IA ni d'abonnement. Trois répliques ajoutées par le chef d'orchestre après la première voix (durée visée 6-7 min) : « Convertir cette question en SQL », CTE temporaire, astuce de débogage.",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 0.6,
+   "texte": "Une requête SQL ne s'exécute pas dans l'ordre où on l'écrit. Au programme : l'ordre des clauses, les CTE, ces étapes nommées, puis découper une requête pour la rendre lisible."
+  },
+  {
+   "id": 2,
+   "t": 13.59,
+   "texte": "Partons d'une question de l'éditeur graphique : les commandes, filtrées sur les produits notés 4 ou plus, résumées par catégorie, puis triées.",
+   "texte_oral": "Partons d'une question de l'éditeur graphique : les commandes, filtrées sur les produits notés quatre ou plus, résumées par catégorie, puis triées."
+  },
+  {
+   "id": 3,
+   "t": 22.548,
+   "texte": "Le bouton « Afficher le SQL » montre la requête que Metabase envoie à la base."
+  },
+  {
+   "id": 4,
+   "t": 28.262,
+   "texte": "Chaque bloc y retrouve sa clause : les données dans FROM et JOIN, le filtre dans WHERE, le résumé dans SELECT et GROUP BY, et le tri dans ORDER BY."
+  },
+  {
+   "texte": "Et « Convertir cette question en SQL » ouvre cette requête dans l'éditeur SQL : pratique pour partir d'une question existante.",
+   "id": 5,
+   "t": 39.562
+  },
+  {
+   "id": 6,
+   "t": 48.137,
+   "texte": "Pour écrire ce SQL vous-même, retenez deux ordres : celui de l'écriture, et celui de l'exécution."
+  },
+  {
+   "id": 7,
+   "t": 55.343,
+   "texte": "À l'écriture, l'ordre est toujours le même. SELECT : les colonnes à afficher. FROM : la table de départ. JOIN : une autre table, reliée à la première."
+  },
+  {
+   "id": 8,
+   "t": 66.803,
+   "texte": "WHERE filtre les lignes. GROUP BY les regroupe. HAVING filtre les groupes. ORDER BY trie. Et LIMIT garde les premières lignes."
+  },
+  {
+   "id": 9,
+   "t": 77.253,
+   "texte": "Seuls SELECT et FROM sont obligatoires. Les autres clauses sont facultatives, mais elles gardent toujours leur place."
+  },
+  {
+   "id": 10,
+   "t": 86.133,
+   "texte": "À l'exécution, la base commence par FROM et JOIN : elle rassemble les données. Ici, 18 760 commandes, avec leur produit.",
+   "texte_oral": "À l'exécution, la base commence par FROM et JOIN : elle rassemble les données. Ici, dix-huit mille sept cent soixante commandes, avec leur produit."
+  },
+  {
+   "id": 11,
+   "t": 95.841,
+   "texte": "Puis WHERE garde les produits bien notés : 10 525 commandes. GROUP BY en fait quatre groupes, un par catégorie. Et HAVING n'en garde que trois.",
+   "texte_oral": "Puis WHERE garde les produits bien notés : dix mille cinq cent vingt-cinq commandes. GROUP BY en fait quatre groupes, un par catégorie. Et HAVING n'en garde que trois."
+  },
+  {
+   "id": 12,
+   "t": 107.311,
+   "texte": "Alors seulement, SELECT calcule les colonnes. Puis ORDER BY trie, et LIMIT coupe."
+  },
+  {
+   "id": 13,
+   "t": 115.069,
+   "texte": "Conséquence : un alias créé dans SELECT, comme chiffre_affaires, n'existe pas encore au moment du WHERE. Mais il existe pour ORDER BY, qui vient après.",
+   "texte_oral": "Conséquence : un alias créé dans SELECT, comme chiffre-affaires, n'existe pas encore au moment du WHERE. Mais il existe pour ORDER BY, qui vient après."
+  },
+  {
+   "id": 14,
+   "t": 125.904,
+   "texte": "Et pour filtrer sur une somme, WHERE arrive trop tôt : les groupes n'existent pas encore. C'est le rôle de HAVING."
+  },
+  {
+   "id": 15,
+   "t": 134.288,
+   "texte": "Vérifions-le dans Metabase : « Nouveau », puis « Requête SQL »."
+  },
+  {
+   "id": 16,
+   "t": 139.34,
+   "texte": "On commence toujours par regarder les données : SELECT * FROM orders, LIMIT 10. Ctrl + Entrée pour exécuter.",
+   "texte_oral": "On commence toujours par regarder les données : SELECT étoile FROM orders, LIMIT dix. Contrôle Entrée pour exécuter."
+  },
+  {
+   "id": 17,
+   "t": 149.16,
+   "texte": "Ajoutons les produits avec un JOIN sur l'identifiant du produit, et gardons seulement la catégorie et le total."
+  },
+  {
+   "id": 18,
+   "t": 158.56,
+   "texte": "Puis WHERE : seulement les produits notés 4 ou plus.",
+   "texte_oral": "Puis WHERE : seulement les produits notés quatre ou plus."
+  },
+  {
+   "id": 19,
+   "t": 163.96,
+   "texte": "Résumons par catégorie : COUNT compte les commandes, SUM additionne le total, et GROUP BY fait les groupes. Quatre lignes, une par catégorie."
+  },
+  {
+   "id": 20,
+   "t": 175.96,
+   "texte": "Je ne veux que les catégories au-dessus de 200 000. J'essaie dans le WHERE, avec l'alias… Erreur : la colonne chiffre_affaires n'existe pas.",
+   "texte_oral": "Je ne veux que les catégories au-dessus de deux cent mille. J'essaie dans le WHERE, avec l'alias… Erreur : la colonne chiffre-affaires n'existe pas."
+  },
+  {
+   "id": 21,
+   "t": 186.36,
+   "texte": "C'est l'ordre d'exécution : WHERE passe avant SELECT. On utilise donc HAVING, avec la somme elle-même. Trois catégories."
+  },
+  {
+   "id": 22,
+   "t": 196.26,
+   "texte": "Pour finir, ORDER BY chiffre_affaires, décroissant. Ici, l'alias fonctionne : le tri vient après SELECT.",
+   "texte_oral": "Pour finir, ORDER BY chiffre-affaires, décroissant. Ici, l'alias fonctionne : le tri vient après SELECT."
+  },
+  {
+   "id": 23,
+   "t": 205.26,
+   "texte": "Vous l'avez vu : une clause à la fois, et une exécution à chaque étape. C'est la façon la plus sûre d'écrire du SQL."
+  },
+  {
+   "id": 24,
+   "t": 213.663,
+   "texte": "Question plus difficile : quels clients dépensent plus que la moyenne ? Il faut la dépense de chaque client, puis la moyenne de ces dépenses, puis comparer."
+  },
+  {
+   "id": 25,
+   "t": 224.083,
+   "texte": "Avec des sous-requêtes, tout s'imbrique : on lit de l'intérieur vers l'extérieur, et le calcul des dépenses est écrit deux fois."
+  },
+  {
+   "id": 26,
+   "t": 231.786,
+   "texte": "Une CTE, pour Common Table Expression, donne un nom à une étape : WITH, le nom, AS, et sa requête entre parenthèses."
+  },
+  {
+   "id": 27,
+   "t": 241.486,
+   "texte": "Les étapes se suivent, séparées par des virgules, et chacune peut lire les précédentes comme une table. La requête finale vient en dernier."
+  },
+  {
+   "id": 28,
+   "t": 250.746,
+   "texte": "Et l'étape depenses n'est écrite qu'une fois, même si deux étapes s'en servent : on la corrige à un seul endroit.",
+   "texte_oral": "Et l'étape dépenses n'est écrite qu'une fois, même si deux étapes s'en servent : on la corrige à un seul endroit."
+  },
+  {
+   "texte": "Autre avantage : une CTE n'existe que le temps de la requête. Rien n'est créé ni modifié dans la base.",
+   "id": 29,
+   "t": 257.327
+  },
+  {
+   "id": 30,
+   "t": 265.433,
+   "texte": "Pour découper une requête : écrivez la question métier en une phrase, listez les étapes, écrivez une CTE par étape, et testez chaque étape avant de passer à la suivante."
+  },
+  {
+   "id": 31,
+   "t": 278.788,
+   "texte": "Nouvelle requête. La question métier va en commentaire, après deux tirets : la base l'ignore."
+  },
+  {
+   "id": 32,
+   "t": 286.188,
+   "texte": "Étape 1, depenses : pour chaque client, le nombre de commandes et le total dépensé.",
+   "texte_oral": "Étape un, dépenses : pour chaque client, le nombre de commandes et le total dépensé."
+  },
+  {
+   "id": 33,
+   "t": 295.588,
+   "texte": "On la teste : SELECT * FROM depenses. 1 746 clients : l'étape est bonne.",
+   "texte_oral": "On la teste : SELECT étoile FROM dépenses. Mille sept cent quarante-six clients : l'étape est bonne."
+  },
+  {
+   "id": 34,
+   "t": 303.588,
+   "texte": "Étape 2, moyenne : la dépense moyenne, calculée sur l'étape 1. On teste : environ 865 par client.",
+   "texte_oral": "Étape deux, moyenne : la dépense moyenne, calculée sur l'étape un. On teste : environ huit cent soixante-cinq par client."
+  },
+  {
+   "id": 35,
+   "t": 314.588,
+   "texte": "Dernière étape : on garde les clients au-dessus de la moyenne, on ajoute leur nom grâce à people, et on trie.",
+   "texte_oral": "Dernière étape : on garde les clients au-dessus de la moyenne, on ajoute leur nom grâce à la table people, et on trie."
+  },
+  {
+   "id": 36,
+   "t": 325.988,
+   "texte": "752 clients dépensent plus que la moyenne, et chaque étape a été vérifiée en chemin.",
+   "texte_oral": "Sept cent cinquante-deux clients dépensent plus que la moyenne, et chaque étape a été vérifiée en chemin."
+  },
+  {
+   "texte": "Et si un résultat vous surprend plus tard, remplacez la requête finale par SELECT * FROM l'étape à vérifier.",
+   "texte_oral": "Et si un résultat vous surprend plus tard, remplacez la requête finale par SELECT étoile FROM l'étape à vérifier.",
+   "id": 37,
+   "t": 332.988
+  },
+  {
+   "id": 38,
+   "t": 341.082,
+   "texte": "Enfin, le bouton de mise en forme réindente tout, clause par clause : pratique pour relire une requête qu'on vous transmet."
+  },
+  {
+   "id": 39,
+   "t": 349.482,
+   "texte": "Dernière astuce : une étape qui sert souvent peut devenir une question enregistrée, comme « Dépenses par client »."
+  },
+  {
+   "id": 40,
+   "t": 356.929,
+   "texte": "Dans une autre requête, on l'appelle entre doubles accolades, avec un dièse et son numéro : elle devient une étape comme les autres."
+  },
+  {
+   "id": 41,
+   "t": 368.229,
+   "texte": "En résumé : on écrit SELECT en premier, mais la base l'exécute après FROM, WHERE, GROUP BY et HAVING. Et une requête complexe se découpe en CTE, testées une à une."
+  },
+  {
+   "id": 42,
+   "t": 381.866,
+   "texte": "À vous de jouer : reprenez une de vos longues requêtes, et découpez-la en étapes."
+  }
+ ]
+}

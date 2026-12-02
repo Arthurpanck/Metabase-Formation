@@ -1,0 +1,143 @@
+{
+ "titre": "Comprendre une requête SQL : ordre des clauses, CTE, découpage",
+ "source": null,
+ "_source": "création originale : pas de vidéo d'origine ; le tempo de référence est storyboard.json (instants cibles), comme une vidéo d'origine pour moteur.js et composer.py",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "dpr": 1.6667,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Clémence",
+  "nom": "Martin"
+ },
+ "montage": {
+  "duree": 389.33,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 95,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    0,
+    0,
+    12.985,
+    12.989,
+    720,
+    427.5,
+    1.2
+   ],
+   [
+    24.848,
+    25.348,
+    39.362,
+    39.862,
+    1152,
+    171,
+    1.5
+   ],
+   [
+    54.852,
+    54.856,
+    133.885,
+    133.889,
+    720,
+    427.5,
+    1.2
+   ],
+   [
+    139.04,
+    139.54,
+    211.763,
+    212.263,
+    240,
+    330,
+    1.6
+   ],
+   [
+    213.152,
+    213.156,
+    278.285,
+    278.289,
+    720,
+    427.5,
+    1.2
+   ],
+   [
+    278.788,
+    279.288,
+    347.782,
+    348.282,
+    240,
+    330,
+    1.6,
+    {
+     "pan": [
+      [
+       299.388,
+       299.988,
+       1200,
+       682
+      ],
+      [
+       303.188,
+       303.788,
+       240,
+       330
+      ],
+      [
+       325.488,
+       326.088,
+       1200,
+       682
+      ],
+      [
+       332.688,
+       333.288,
+       240,
+       330
+      ]
+     ]
+    }
+   ],
+   [
+    356.929,
+    357.429,
+    366.729,
+    367.229,
+    240,
+    330,
+    1.6
+   ],
+   [
+    367.718,
+    367.722,
+    392.352,
+    392.356,
+    720,
+    427.5,
+    1.2
+   ]
+  ],
+  "cartes": [],
+  "_zooms": "Zooms du montage calculés sur les instants de la voix (temps.json) -> config.json > montage.zooms.\n\nFenêtre 1600×900 posée à (160, 95) dans le cadre 1920×1080 (1 px CSS = 1,1111 px), zooms à POINT FIXE (x, y en px CSS) :\n- animations : plein cadre, ×1,2 autour de (720, 427,5) (le bord de la page touche exactement le bord du cadre) ;\n- éditeur SQL : ×1,6 autour de (240, 330) : CSS visible x 0-1080, y 70-678 (code, résultats, message d'erreur) ;\n- panneau « SQL pour cette question » : ×1,5 autour de (1152, 171) : CSS visible x 288-1440, y 0-648.\nPoints choisis dans la zone sans bandes de fond (PIÈGES v59) : f = 1,6 -> x ≥ 240, y ∈ [142, 682] ; f = 1,5 -> x ≤ 1152, y ≥ 171."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "theme": "light",
+ "color_scheme": "light"
+}
