@@ -1,0 +1,27 @@
+{
+ "entree": "travail/a3/f2-04-06-08/r04.mp4",
+ "sortie": "travail/a3/f2-04-06-08/l04.mp4",
+ "gels": [
+  {
+   "t": 22.4,
+   "duree": 0.4
+  },
+  {
+   "t": 24.2,
+   "duree": 0.35
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 23.85,
+   "fin": 24.17,
+   "facteur": 2.0
+  },
+  {
+   "debut": 29.6,
+   "fin": 31.0,
+   "facteur": 1.5
+  }
+ ],
+ "_doc": "Audit A3b, étape 2 (règle 7) : panneau « Combiner des colonnes » tenu, trajet vers « Terminé » ralenti + arrêt avant le clic, défilement du navigateur de fonctions ralenti. Instants = sortie de l'étape 1. Puis volume +0,6 dB (−16,0 LUFS)."
+}
