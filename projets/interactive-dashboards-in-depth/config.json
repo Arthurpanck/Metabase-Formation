@@ -18,334 +18,449 @@
   "email_prefixe": "claire.moreau"
  },
  "montage": {
-  "duree": 480.0,
+  "duree": 428.29,
   "fenetre_largeur": 1920,
   "fenetre_haut": 0,
   "sortie": [
    1920,
    1080
   ],
-  "zooms": [],
+  "zooms": [
+   [
+    48.75,
+    49.25,
+    63.4,
+    63.9,
+    "auto",
+    null,
+    1.5
+   ],
+   [
+    133.75,
+    134.25,
+    146.34,
+    146.84,
+    1400,
+    420,
+    1.6
+   ],
+   [
+    211.55,
+    212.05,
+    217.43,
+    217.93,
+    1400,
+    330,
+    1.7
+   ],
+   [
+    229.87,
+    230.37,
+    237.67,
+    238.17,
+    430,
+    260,
+    1.6
+   ],
+   [
+    280.5,
+    281.0,
+    286.52,
+    287.02,
+    1400,
+    420,
+    1.6
+   ],
+   [
+    291.12,
+    291.62,
+    309.57,
+    310.07,
+    1400,
+    560,
+    1.5
+   ],
+   [
+    392.71,
+    393.21,
+    396.71,
+    397.21,
+    1360,
+    150,
+    1.7
+   ],
+   [
+    404.59,
+    405.09,
+    407.69,
+    408.19,
+    800,
+    820,
+    1.6
+   ]
+  ],
   "cartes": [
    {
     "image": "cartes/fond.png",
     "debut": 0,
-    "fin": 41.45,
+    "fin": 40.7,
     "fondu": 0.4,
     "fondu_entree": 0
    },
    {
     "image": "cartes/titre.png",
     "debut": 0,
-    "fin": 6.0,
+    "fin": 5.51,
     "fondu": 0.35,
     "fondu_entree": 0
    },
    {
     "image": "cartes/plan_tete.png",
-    "debut": 6.2,
-    "fin": 26.45,
+    "debut": 5.71,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/plan_1.png",
-    "debut": 14.1,
-    "fin": 26.45,
+    "debut": 12.09,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_2.png",
-    "debut": 15.7,
-    "fin": 26.45,
+    "debut": 13.69,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_3.png",
-    "debut": 17.3,
-    "fin": 26.45,
+    "debut": 15.29,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_4.png",
-    "debut": 18.9,
-    "fin": 26.45,
+    "debut": 16.89,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_5.png",
-    "debut": 20.5,
-    "fin": 26.45,
+    "debut": 18.49,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_6.png",
-    "debut": 22.1,
-    "fin": 26.45,
+    "debut": 20.09,
+    "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/p1_tete.png",
-    "debut": 26.45,
-    "fin": 41.45,
+    "debut": 22.71,
+    "fin": 40.7,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p1_aquoi.png",
-    "debut": 29.0,
-    "fin": 41.45,
+    "debut": 25.26,
+    "fin": 40.7,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p1_quand.png",
-    "debut": 34.0,
-    "fin": 41.45,
+    "debut": 29.7,
+    "fin": 40.7,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p1_ou.png",
-    "debut": 36.6,
-    "fin": 41.45,
+    "debut": 32.3,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_bon.png",
+    "debut": 35.34,
+    "fin": 40.7,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/fond.png",
-    "debut": 96.4,
-    "fin": 111.45,
+    "debut": 97.93,
+    "fin": 116.27,
     "fondu": 0.4,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/p2_tete.png",
-    "debut": 96.4,
-    "fin": 111.45,
+    "debut": 97.93,
+    "fin": 116.27,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p2_aquoi.png",
-    "debut": 99.0,
-    "fin": 111.45,
+    "debut": 100.53,
+    "fin": 116.27,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p2_quand.png",
-    "debut": 104.0,
-    "fin": 111.45,
+    "debut": 104.7,
+    "fin": 116.27,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p2_ou.png",
-    "debut": 106.6,
-    "fin": 111.45,
+    "debut": 107.3,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_bon.png",
+    "debut": 111.58,
+    "fin": 116.27,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/fond.png",
-    "debut": 186.4,
-    "fin": 201.45,
+    "debut": 180.74,
+    "fin": 198.48,
     "fondu": 0.4,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/p3_tete.png",
-    "debut": 186.4,
-    "fin": 201.45,
+    "debut": 180.74,
+    "fin": 198.48,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p3_aquoi.png",
-    "debut": 189.0,
-    "fin": 201.45,
+    "debut": 183.34,
+    "fin": 198.48,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p3_quand.png",
-    "debut": 193.5,
-    "fin": 201.45,
+    "debut": 187.04,
+    "fin": 198.48,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p3_ou.png",
-    "debut": 196.1,
-    "fin": 201.45,
+    "debut": 189.64,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_bon.png",
+    "debut": 193.09,
+    "fin": 198.48,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/fond.png",
-    "debut": 248.4,
-    "fin": 263.45,
+    "debut": 249.76,
+    "fin": 267.9,
     "fondu": 0.4,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/p4_tete.png",
-    "debut": 248.4,
-    "fin": 263.45,
+    "debut": 249.76,
+    "fin": 267.9,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p4_aquoi.png",
-    "debut": 251.0,
-    "fin": 263.45,
+    "debut": 252.36,
+    "fin": 267.9,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p4_quand.png",
-    "debut": 256.0,
-    "fin": 263.45,
+    "debut": 256.67,
+    "fin": 267.9,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p4_ou.png",
-    "debut": 258.6,
-    "fin": 263.45,
+    "debut": 259.27,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_bon.png",
+    "debut": 262.15,
+    "fin": 267.9,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/fond.png",
-    "debut": 337.4,
-    "fin": 351.45,
+    "debut": 330.96,
+    "fin": 348.12,
     "fondu": 0.4,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/p5_tete.png",
-    "debut": 337.4,
-    "fin": 351.45,
+    "debut": 330.96,
+    "fin": 348.12,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p5_aquoi.png",
-    "debut": 340.0,
-    "fin": 351.45,
+    "debut": 333.56,
+    "fin": 348.12,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p5_quand.png",
-    "debut": 344.5,
-    "fin": 351.45,
+    "debut": 337.46,
+    "fin": 348.12,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p5_ou.png",
-    "debut": 347.1,
-    "fin": 351.45,
+    "debut": 340.06,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_bon.png",
+    "debut": 343.4,
+    "fin": 348.12,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/fond.png",
-    "debut": 376.4,
-    "fin": 391.45,
+    "debut": 370.07,
+    "fin": 387.24,
     "fondu": 0.4,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/p6_tete.png",
-    "debut": 376.4,
-    "fin": 391.45,
+    "debut": 370.07,
+    "fin": 387.24,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p6_aquoi.png",
-    "debut": 379.0,
-    "fin": 391.45,
+    "debut": 372.67,
+    "fin": 387.24,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p6_quand.png",
-    "debut": 383.5,
-    "fin": 391.45,
+    "debut": 376.88,
+    "fin": 387.24,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/p6_ou.png",
-    "debut": 386.1,
-    "fin": 391.45,
+    "debut": 379.48,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_bon.png",
+    "debut": 383.08,
+    "fin": 387.24,
     "fondu": 0.4,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/fond.png",
-    "debut": 417.4,
-    "fin": 480.0,
+    "debut": 410.82,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.4
    },
    {
     "image": "cartes/recap_tete.png",
-    "debut": 417.4,
-    "fin": 480.0,
+    "debut": 410.82,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.35
    },
    {
     "image": "cartes/recap_1.png",
-    "debut": 418.6,
-    "fin": 480.0,
+    "debut": 412.02,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_2.png",
-    "debut": 419.75,
-    "fin": 480.0,
+    "debut": 413.17,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_3.png",
-    "debut": 420.9,
-    "fin": 480.0,
+    "debut": 414.32,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_4.png",
-    "debut": 426.6,
-    "fin": 480.0,
+    "debut": 418.89,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_5.png",
-    "debut": 428.0,
-    "fin": 480.0,
+    "debut": 420.29,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_6.png",
-    "debut": 429.4,
-    "fin": 480.0,
+    "debut": 421.69,
+    "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    }

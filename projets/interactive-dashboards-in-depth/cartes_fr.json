@@ -1,0 +1,139 @@
+{
+ "titre": {
+  "titre": "Tableaux de bord interactifs",
+  "sous_titre": "Du chiffre global au détail, en quelques clics"
+ },
+ "plan": {
+  "titre": "Au programme",
+  "persona": "Claire, responsable commerciale",
+  "items": [
+   "Explorer un graphique",
+   "Filtrage croisé",
+   "Filtres liés",
+   "Destination personnalisée",
+   "Cartes de lien",
+   "Application des filtres"
+  ]
+ },
+ "parties": [
+  {
+   "numero": 1,
+   "titre": "Explorer un graphique",
+   "accroche": "Cliquez sur un point ou une barre pour voir ce qui se cache derrière.",
+   "a_quoi": [
+    "Voir les enregistrements derrière un chiffre",
+    "Ventiler ou zoomer, sans modifier le tableau de bord"
+   ],
+   "quand": [
+    "Pour une question ponctuelle, à la volée",
+    "Réservé à qui a le droit de créer des requêtes"
+   ],
+   "ou": "Aucun réglage : actif par défaut sur chaque graphique",
+   "bon": "Sur une question SQL, l'exploration est plus limitée."
+  },
+  {
+   "numero": 2,
+   "titre": "Filtrage croisé",
+   "accroche": "Un clic sur un graphique met à jour un filtre du tableau de bord.",
+   "a_quoi": [
+    "Faire d'un graphique un sélecteur",
+    "Mettre à jour toutes les cartes reliées au filtre"
+   ],
+   "quand": [
+    "Choisir une catégorie, une région… d'un clic",
+    "Le filtre doit déjà exister sur le tableau de bord"
+   ],
+   "ou": "Édition › Comportement au clic › Mettre à jour un filtre",
+   "bon": "Une carte peut mettre à jour plusieurs filtres à la fois."
+  },
+  {
+   "numero": 3,
+   "titre": "Filtres liés",
+   "accroche": "Un filtre limite les choix proposés par un autre filtre.",
+   "a_quoi": [
+    "Ne proposer que les villes de l'État choisi",
+    "Éviter les listes interminables et les choix vides"
+   ],
+   "quand": [
+    "Filtres hiérarchiques : État, ville… ou catégorie, produit",
+    "Les colonnes doivent être reliées dans les données"
+   ],
+   "ou": "Édition › clic sur le filtre › Filtres liés",
+   "bon": "Pas de colonne personnalisée ni de résumé."
+  },
+  {
+   "numero": 4,
+   "titre": "Destination personnalisée",
+   "accroche": "Un clic ouvre un tableau de bord, une question enregistrée ou une URL.",
+   "a_quoi": [
+    "Passer d'une liste à une fiche détaillée",
+    "Transmettre la valeur cliquée et les filtres en cours"
+   ],
+   "quand": [
+    "Pour guider vers une page de détail préparée",
+    "Sur un tableau : un réglage par colonne"
+   ],
+   "ou": "Édition › Comportement au clic › Destination personnalisée",
+   "bon": "Une URL externe s'ouvre dans un nouvel onglet."
+  },
+  {
+   "numero": 5,
+   "titre": "Cartes de lien",
+   "accroche": "Un lien posé sur le tableau de bord, vers un autre contenu Metabase.",
+   "a_quoi": [
+    "Guider la navigation entre tableaux de bord",
+    "Revenir à la vue d'ensemble en un clic"
+   ],
+   "quand": [
+    "Pour relier des rapports voisins",
+    "Ne transmet aucun filtre (sinon : destination)"
+   ],
+   "ou": "Édition › Ajouter un lien ou une iframe › Lien",
+   "bon": "Une carte de lien peut aussi pointer vers une adresse web."
+  },
+  {
+   "numero": 6,
+   "titre": "Application des filtres",
+   "accroche": "Par défaut, chaque changement de filtre relance toutes les cartes.",
+   "a_quoi": [
+    "Régler plusieurs filtres, puis tout lancer d'un coup",
+    "Éviter des requêtes inutiles à chaque choix"
+   ],
+   "quand": [
+    "Gros tableau de bord ou requêtes lentes",
+    "Plusieurs filtres à régler ensemble"
+   ],
+   "ou": "Menu … › Modifier les paramètres › Appliquer automatiquement",
+   "bon": "Ce réglage ne concerne que ce tableau de bord."
+  }
+ ],
+ "recap": {
+  "titre": "En résumé",
+  "lignes": [
+   [
+    "Comprendre un chiffre, ponctuellement",
+    "Explorer un graphique"
+   ],
+   [
+    "Piloter la page d'un clic",
+    "Filtrage croisé"
+   ],
+   [
+    "Proposer des choix cohérents",
+    "Filtres liés"
+   ],
+   [
+    "Ouvrir une fiche détaillée",
+    "Destination personnalisée"
+   ],
+   [
+    "Naviguer entre tableaux de bord",
+    "Cartes de lien"
+   ],
+   [
+    "Régler plusieurs filtres d'un coup",
+    "Bouton « Appliquer »"
+   ]
+  ]
+ }
+}

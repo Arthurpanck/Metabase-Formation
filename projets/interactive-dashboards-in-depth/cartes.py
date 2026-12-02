@@ -188,30 +188,41 @@ for pa in TX['parties']:
     sauver(im, f'p{k}_tete.png')
     for nom, cle, x in (('aquoi', 'a_quoi', 160), ('quand', 'quand', 1000)):
         im = calque()
-        panneau(im, (x, 470, x + 760, 770))
+        panneau(im, (x, 470, x + 760, 830))
         d = ImageDraw.Draw(im)
         titre = "À quoi ça sert" if nom == 'aquoi' else "Quand l'utiliser"
         d.rounded_rectangle((x, 470, x + 760, 548), 26, fill=BLEU if nom == 'aquoi' else MARINE)
         d.rectangle((x, 520, x + 760, 548), fill=BLEU if nom == 'aquoi' else MARINE)
         d.text((x + 44, 488), titre, font=F(NOIR, 38), fill=BLANC)
-        fb = F(REG, 36)
-        yy = 585
+        fb = F(REG, 34)
+        yy = 580
         for b in pa[cle][:2]:
-            lignes = coupe(d, b, fb, 620)
+            lignes = coupe(d, b, fb, 640)
             d.ellipse((x + 44, yy + 14, x + 60, yy + 30), fill=BLEU)
             for l in lignes[:2]:
-                d.text((x + 82, yy), l, font=fb, fill=TEXTE); yy += 46
-            yy += 22
+                d.text((x + 82, yy), l, font=fb, fill=TEXTE); yy += 43
+            yy += 18
         sauver(im, f'p{k}_{nom}.png')
     im = calque(); d = ImageDraw.Draw(im)
     fo = F(GRAS, 34)
     txt = pa['ou']
     lo = largeur(d, 'Où :  ' + txt, fo)
     xo = 960 - (lo + 70) / 2
-    d.rounded_rectangle((xo, 830, xo + lo + 70, 896), 33, fill=BLANC, outline=BLEU, width=3)
-    d.text((xo + 35, 842), 'Où :', font=F(NOIR, 34), fill=BLEU)
-    d.text((xo + 35 + largeur(d, 'Où :  ', F(NOIR, 34)), 842), txt, font=fo, fill=MARINE)
+    d.rounded_rectangle((xo, 855, xo + lo + 70, 917), 31, fill=BLANC, outline=BLEU, width=3)
+    d.text((xo + 35, 865), 'Où :', font=F(NOIR, 34), fill=BLEU)
+    d.text((xo + 35 + largeur(d, 'Où :  ', F(NOIR, 34)), 865), txt, font=fo, fill=MARINE)
     sauver(im, f'p{k}_ou.png')
+    if pa.get('bon'):
+        im = calque(); d = ImageDraw.Draw(im)
+        fb, ft = F(REG, 34), F(NOIR, 34)
+        lb = largeur(d, 'Bon à savoir :  ', ft) + largeur(d, pa['bon'], fb)
+        xb = 960 - (lb + 90) / 2
+        ombre(im, (xb, 937, xb + lb + 90, 1003), 18, 14, 35, 6); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((xb, 937, xb + lb + 90, 1003), 18, fill=(255, 248, 225))
+        d.rounded_rectangle((xb, 937, xb + 12, 1003), 6, fill=(241, 180, 52))
+        d.text((xb + 45, 951), 'Bon à savoir :', font=ft, fill=(170, 110, 0))
+        d.text((xb + 45 + largeur(d, 'Bon à savoir :  ', ft), 951), pa['bon'], font=fb, fill=TEXTE)
+        sauver(im, f'p{k}_bon.png')
 
 # ------------------------------------------------------------------ récapitulatif
 rc = TX['recap']
@@ -227,7 +238,7 @@ for i, (besoin, fonc) in enumerate(rc['lignes']):
     panneau(im, (230, y, 1690, y + 92), 22)
     d = ImageDraw.Draw(im)
     pastille_num(d, 290, y + 46, 28, i + 1)
-    d.text((340, y + 24), besoin, font=ajuste(d, besoin, REG, 38, 640), fill=TEXTE)
+    d.text((340, y + 24), besoin, font=ajuste(d, besoin, REG, 38, 590), fill=TEXTE)
     ya = y + 46   # flèche dessinée (« → » absent de Lato)
     d.line((960, ya, 1010, ya), fill=BLEU, width=5)
     d.polygon([(1022, ya), (1004, ya - 12), (1004, ya + 12)], fill=BLEU)
@@ -245,9 +256,9 @@ def pile(noms):
 ctrl = Image.new('RGB', (1920, 1620), 'white')
 ctrl.paste(pile(['titre.png']), (0, 0))
 ctrl.paste(pile(['plan_tete.png'] + [f'plan_{i}.png' for i in range(1, 7)]), (960, 0))
-ctrl.paste(pile(['p2_tete.png', 'p2_aquoi.png', 'p2_quand.png', 'p2_ou.png']), (0, 540))
-ctrl.paste(pile(['p4_tete.png', 'p4_aquoi.png', 'p4_quand.png', 'p4_ou.png']), (960, 540))
-ctrl.paste(pile(['p6_tete.png', 'p6_aquoi.png', 'p6_quand.png', 'p6_ou.png']), (0, 1080))
+ctrl.paste(pile(['p2_tete.png', 'p2_aquoi.png', 'p2_quand.png', 'p2_ou.png', 'p2_bon.png']), (0, 540))
+ctrl.paste(pile(['p4_tete.png', 'p4_aquoi.png', 'p4_quand.png', 'p4_ou.png', 'p4_bon.png']), (960, 540))
+ctrl.paste(pile(['p1_tete.png', 'p1_aquoi.png', 'p1_quand.png', 'p1_ou.png', 'p1_bon.png']), (0, 1080))
 ctrl.paste(pile(['recap_tete.png'] + [f'recap_{i}.png' for i in range(1, 7)]), (960, 1080))
 ctrl.save(os.path.join(OUT, 'controle.png'))
 print('cartes ok')
@@ -257,7 +268,8 @@ if '--montage' in sys.argv:
     SB = json.load(open(os.path.join(HERE, 'storyboard.json')))
     tp = os.path.join(HERE, 'temps.json')
     TEMPS = json.load(open(tp)) if os.path.exists(tp) else {}
-    deb = lambda n: TEMPS.get(str(n), SB['phrases'][n - 1]['t'])
+    PH = {p['id']: p for p in SB['phrases']}
+    deb = lambda n: TEMPS.get(str(n), PH[n]['t'])
     PL = {p['quoi']: p for p in SB['plans']}
     cfg = json.load(open(os.path.join(HERE, 'config.json')))
     C = []
@@ -273,13 +285,15 @@ if '--montage' in sys.argv:
     for i in range(6):
         c(f'plan_{i + 1}.png', deb(3) + 0.3 + i * 1.6, b, 0.3, 0.3)
     # parties : (k, phrase diapo 1, phrase diapo 2, phrase démo)
-    for k, n1, n2, nd in ((1, 4, 5, 6), (2, 14, 15, 16), (3, 27, 28, 29), (4, 36, 37, 38), (5, 49, 50, 51), (6, 55, 56, 57)):
+    for k, n1, n2, nb, nd in ((1, 4, 5, 68, 6), (2, 14, 15, 69, 16), (3, 27, 28, 70, 29), (4, 36, 37, 71, 38),
+                              (5, 49, 50, 72, 51), (6, 55, 56, 73, 57)):
         a, b = deb(n1) - 0.4, borne_fin(nd)
         if k > 1: c('fond.png', a, b, 0.4, 0.4)
         c(f'p{k}_tete.png', a if k > 1 else deb(n1) - 0.35, b, 0.35 if k > 1 else 0.35, 0.4)
         c(f'p{k}_aquoi.png', deb(n1) + 2.2, b, 0.35, 0.4)
         c(f'p{k}_quand.png', deb(n2) + 0.2, b, 0.35, 0.4)
         c(f'p{k}_ou.png', deb(n2) + 2.8, b, 0.35, 0.4)
+        c(f'p{k}_bon.png', deb(nb) - 0.1, b, 0.35, 0.4)
     # récap : phrases 61-63, jusqu'à la fin
     fin = cfg['montage']['duree']
     a = deb(61) - 0.4
@@ -289,5 +303,18 @@ if '--montage' in sys.argv:
         t = deb(61) + 0.8 + i * 1.15 if i < 3 else deb(62) + 0.3 + (i - 3) * 1.4
         c(f'recap_{i + 1}.png', t, fin, 0.3, 0)
     cfg['montage']['cartes'] = C
+    # zooms (centres en px CSS du viewport 1600×900 ; le centre est ramené au milieu de l'écran, fenêtre bloquée aux bords)
+    Z = []
+    def z(a, b, cx, cy, f, ent=0.5, sor=0.5):
+        Z.append([round(a, 2), round(a + ent, 2), round(b, 2), round(b + sor, 2), cx, cy, f])
+    z(deb(7) + 2.6, deb(10) - 0.6, "auto", None, 1.5)                 # menu d'exploration, Ventiler par…
+    z(deb(19) - 0.3, deb(21) + 0.4, 1400, 420, 1.6)                   # « Mettre à jour un filtre » : filtre + colonne
+    z(deb(31) + 0.6, deb(32) + 0.1, 1400, 330, 1.7)                   # onglet « Filtres liés »
+    z(deb(34) + 2.0, deb(66) + 3.0, 430, 260, 1.6)                    # villes du Texas, choix d'Amarillo
+    z(deb(40) + 0.6, deb(41) + 0.2, 1400, 420, 1.6)                   # Tableau de bord / Question enregistrée / URL
+    z(deb(42) - 0.3, deb(45) + 0.3, 1400, 560, 1.5)                   # onglet + valeurs transmises
+    z(deb(58) - 0.4, deb(58) + 3.6, 1360, 150, 1.7)                   # « Appliquer automatiquement les filtres »
+    z(deb(60) - 0.1, deb(60) + 3.0, 800, 820, 1.6)                    # barre « 1 filtre modifié » + Appliquer
+    cfg['montage']['zooms'] = Z
     json.dump(cfg, open(os.path.join(HERE, 'config.json'), 'w'), ensure_ascii=False, indent=1)
-    print(len(C), 'calques dans config.json')
+    print(len(C), 'calques,', len(Z), 'zooms dans config.json')

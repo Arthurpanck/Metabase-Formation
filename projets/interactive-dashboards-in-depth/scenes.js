@@ -21,12 +21,15 @@ module.exports = (M) => {
   const lire = (f) => { const p = path.join(__dirname, f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p)) : null; };
   const TEMPS = lire('temps.json');     // { "12": 81.9, ... } début réel des répliques (voix assemblée)
   const MOTS = lire('mots.json');       // [ [mot, debut, fin], ... ] (Whisper, voix finale)
-  const debut = (n) => (TEMPS && TEMPS[n] != null) ? TEMPS[n] : SB.phrases[n - 1].t;
-  const finP = (n) => (n < SB.phrases.length ? debut(n + 1) : SB.duree);
+  const PH = Object.fromEntries(SB.phrases.map(p => [p.id, p]));      // id STABLE -> phrase (ordre = SB.phrases)
+  const ORDRE = SB.phrases.map(p => p.id);
+  const suivante = (n) => ORDRE[ORDRE.indexOf(n) + 1];
+  const debut = (n) => (TEMPS && TEMPS[n] != null) ? TEMPS[n] : PH[n].t;
+  const finP = (n) => (suivante(n) != null ? debut(suivante(n)) : M.cfg.montage.duree);
   // décalage dans la phrase, mis à l'échelle de son créneau réel (la voix peut raccourcir ou allonger le créneau)
   const ratio = (n) => {
-    if (!TEMPS || n >= SB.phrases.length) return 1;
-    return Math.min(1.4, Math.max(0.6, (debut(n + 1) - debut(n)) / (SB.phrases[n].t - SB.phrases[n - 1].t)));
+    if (!TEMPS || suivante(n) == null) return 1;
+    return Math.min(1.4, Math.max(0.6, (finP(n) - debut(n)) / (PH[n].fin - PH[n].t + 0.3)));
   };
   const T = (n, d = 0) => +(debut(n) + d * ratio(n)).toFixed(3);
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -61,7 +64,7 @@ module.exports = (M) => {
   }
   async function cartesPretes(n = 7) {
     await P().waitForFunction((n) => document.querySelectorAll('[data-testid=dashcard]').length >= n
-      && document.querySelectorAll('[data-testid=dashcard] svg, [data-testid=dashcard] table, [data-testid=dashcard] [role=grid], [data-testid=scalar-value]').length >= 4
+      && document.querySelectorAll('[data-testid=dashcard] svg, [data-testid=dashcard] table, [data-testid=dashcard] [role=grid], [data-testid=scalar-value]').length >= Math.min(4, n)
       && !document.querySelector('[data-testid=loading-indicator], [data-testid=loading-spinner]'), n, { timeout: 30000, polling: 100 })
       .catch(() => log('cartes pas toutes prêtes'));
     await sleep(M.DEBUG ? 300 : 600);
@@ -166,10 +169,10 @@ module.exports = (M) => {
       await hoverAt(W(8, /enregistrements/, 0.4), menu, { dur: 0.5, ox: 0.3 });
       await hoverAt(W(8, /semaine/, 3.0), page.getByText('Voir ce mois par semaine'), { dur: 0.5, ox: 0.3 });
       await hoverAt(W(8, /ventiler/, 5.6), page.getByText('Ventiler par…'), { dur: 0.5, ox: 0.3 });
-      await clickAt(W(9, /ventilons/, 0.3), page.getByText('Ventiler par…'), { dur: 0.3, ox: 0.3 });
+      await clickAt(W(9, /ventiler/, 0.3), page.getByText('Ventiler par…'), { dur: 0.3, ox: 0.3 });
       // 1er niveau : type de colonne (« Catégorie » au-dessus de « Emplacement »), puis table « Produit », puis la colonne
       const empl = page.getByText('Emplacement', { exact: true }).last();
-      await empl.waitFor(); await ancrePeinte(W(9, /ventilons/, 0.3) + 0.1);
+      await empl.waitFor(); await ancrePeinte(W(9, /ventiler/, 0.3) + 0.1);
       const eb = await empl.boundingBox();
       await clickAt(W(9, /categorie/, 1.3), null, { xy: { x: eb.x + 30, y: eb.y + eb.height / 2 - 40 }, dur: 0.5 });
       const dlg = page.getByRole('dialog');
@@ -197,7 +200,22 @@ module.exports = (M) => {
       await clickAt(W(13, /retour/, 3.8), page.getByLabel('Retour à Pilotage commercial'), { dur: 0.8 });
       await page.getByLabel('Modifier le tableau de bord').waitFor();
       await cartesPretes(); await ancrePeinte(W(13, /retour/, 3.8) + 0.3);
-      await hoverAt(T(13, 5.3), null, { xy: { x: 1300, y: 110 }, dur: 0.6 });
+      // 3e option : le zoom « Voir ce mois par semaine »
+      p = await novembre();
+      await hoverAt(T(64, 0.3), null, { xy: p, dur: 0.8 });
+      await clickAt(T(64, 1.0), null, { xy: p, dur: 0.2 });
+      const sem = page.getByText('Voir ce mois par semaine');
+      await sem.waitFor(); await ancrePeinte(T(64, 1.15));
+      await clickAt(W(64, /semaine/, 3.0), sem, { dur: 0.6, ox: 0.3 });
+      await page.getByText(/par Date de commande: Semaine/).first().waitFor({ timeout: 20000 });
+      await page.locator('main svg path').first().waitFor();
+      await ancrePeinte(W(64, /semaine/, 3.0) + 0.4);
+      await shot('semaine');
+      await hoverAt(W(65, /baisse/, 0.6), null, { xy: { x: 1380, y: 560 }, dur: 1.0 });
+      await clickAt(W(65, /retour/, 4.4), page.getByLabel('Retour à Pilotage commercial'), { dur: 0.8 });
+      await page.getByLabel('Modifier le tableau de bord').waitFor();
+      await cartesPretes(); await ancrePeinte(W(65, /retour/, 4.4) + 0.3);
+      await hoverAt(T(65, 5.6), null, { xy: { x: 1300, y: 110 }, dur: 0.6 });
     },
 
     // ------------------------------------------------------------------ 2. filtrage croisé
@@ -216,7 +234,7 @@ module.exports = (M) => {
       await clickAt(W(20, /colonne/, 5.0), opt, { dur: 0.5 });
       await panneau().getByText('Autres filtres disponibles').waitFor(); await ancrePeinte(W(20, /colonne/, 5.0) + 0.1);
       await terminer(W(21, /termine/, 0.4));
-      await sauver(W(21, /sauvegarder/, 2.4));
+      await sauver(W(21, /sauvegard/, 2.4));
       await shot('sauve');
       let g = await barre('Gizmo');
       await hoverAt(T(22, 1.2), null, { xy: g, dur: 1.0 });
@@ -269,28 +287,47 @@ module.exports = (M) => {
       await clickAt(W(31, /active/, 3.6), inter, { dur: 0.6, dx: 0.01 });
       await ancrePeinte(W(31, /active/, 3.6) + 0.1);
       await terminer(W(32, /termine/, 0.4));
-      await sauver(W(32, /sauvegarder/, 2.4));
+      await sauver(W(32, /sauvegard/, 2.4));
       // carte : clic sur le Texas
-      await at(T(33, 0.6)); anchor(T(33, 0.6));
-      await defiler(380, 1.0);
-      anchor(T(33, 1.8));
+      await at(T(33, 0.1)); anchor(T(33, 0.1));
+      await defiler(380, 0.9);
+      anchor(T(33, 1.0));
       const tx = await texas();
-      await hoverAt(T(33, 2.8), null, { xy: tx, dur: 0.9 });
+      await hoverAt(W(33, /texas/, 4.2) - 0.5, null, { xy: tx, dur: 0.7 });
       await clickAt(W(33, /texas/, 4.2), null, { xy: tx, dur: 0.2 });
       await filtre('État').getByText('TX').waitFor();
       await ancrePeinte(W(33, /texas/, 4.2) + 0.15);
       await cartesPretes(); await ancrePeinte(W(33, /texas/, 4.2) + 0.8);
       await hoverAt(W(33, /etat/, 5.6, 0.8), filtre('État'), { dur: 0.8 });
-      await clickAt(T(34, 0.9), filtre('Ville'), { dur: 0.7 });
-      await champ.waitFor(); await ancrePeinte(T(34, 1.05));
-      await at(W(34, /a$|retape/, 1.8)); anchor(W(34, /a$|retape/, 1.8));
+      await clickAt(W(34, /retape/, 0.4), filtre('Ville'), { dur: 0.7 });
+      await champ.waitFor(); await ancrePeinte(W(34, /retape/, 0.4) + 0.15);
+      const tA = Math.max(W(34, /^a$/, 1.8), W(34, /retape/, 0.4) + 0.5);
+      await at(tA); anchor(tA);
       await page.keyboard.insertText('a');
       await page.getByRole('option', { name: 'Abilene' }).waitFor({ timeout: 15000 }).catch(() => log('pas Abilene'));
-      await ancrePeinte(W(34, /a$|retape/, 1.8) + 0.3);
+      await ancrePeinte(tA + 0.3);
       await shot('villes_texas');
-      await hoverAt(T(34, 4.5), page.getByRole('option', { name: 'Amarillo' }), { dur: 1.2, ox: 0.2 });
-      await at(T(35, 4.0)); await page.keyboard.press('Escape'); await ancrePeinte(T(35, 4.1));
-      await garer();
+      const ama = page.getByRole('option', { name: 'Abilene' });   // Amarillo : aucune commande sur 12 mois
+      await hoverAt(T(34, 4.5), ama, { dur: 1.2, ox: 0.2 });
+      // choix d'une ville : combinaison État + Ville, puis retrait de la ville
+      await clickAt(W(66, /abilene/, 1.2), ama, { dur: 0.3, ox: 0.2 });
+      await sleep(250);
+      await page.keyboard.press('Backspace');   // efface le « a » : la liste se referme, le bouton redevient visible
+      const ajout = page.getByRole('button', { name: /Ajouter un filtre|Mettre à jour le filtre/ });
+      await ajout.waitFor(); await ancrePeinte(W(66, /abilene/, 1.2) + 0.1);
+      await clickAt(W(66, /abilene/, 1.2) + 0.9, ajout, { dur: 0.5 });
+      await filtre('Ville').getByText('Abilene').waitFor();
+      await ancrePeinte(W(66, /abilene/, 1.2) + 1.0);
+      await cartesPretes(); await ancrePeinte(W(66, /abilene/, 1.2) + 1.6);
+      await shot('amarillo');
+      await hoverAt(T(66, 4.2), null, { xy: { x: 1150, y: 480 }, dur: 1.0 });
+      const croix = filtre('Ville').locator('[aria-label*="close"], [aria-label*="Effacer"], [aria-label*="Réinitialiser"], svg').last();
+      await clickAt(W(67, /retire/, 0.8), croix, { dur: 0.8 });
+      await filtre('Ville').getByText('Abilene').waitFor({ state: 'detached' }).catch(() => log('Abilene toujours là'));
+      await ancrePeinte(W(67, /retire/, 0.8) + 0.15);
+      await cartesPretes(); await ancrePeinte(W(67, /retire/, 0.8) + 0.8);
+      await hoverAt(T(67, 2.4), filtre('État'), { dur: 0.8 });
+      await at(T(35, 2.0)); await garer();
     },
 
     // ------------------------------------------------------------------ 4. destination personnalisée
@@ -299,7 +336,7 @@ module.exports = (M) => {
       await defiler(0, 0);
       await sleep(300);
       await edition(W(38, /edition/, 3.6));
-      await iconeClic(T(38, 4.6), W(38, /comportement/, 5.4), PRODUITS);
+      await iconeClic(W(38, /meilleur/, 3.0) + 0.2, W(38, /comportement/, 5.4), PRODUITS);
       await clickAt(W(39, /produit/, 4.6), panneau().getByText('Produit → Titre').first(), { dur: 0.7 });
       await panneau().getByText('Aller vers une destination personnalisée').waitFor(); await ancrePeinte(W(39, /produit/, 4.6) + 0.1);
       await clickAt(W(40, /aller/, 0.6), panneau().getByText('Aller vers une destination personnalisée'), { dur: 0.7 });
@@ -310,10 +347,10 @@ module.exports = (M) => {
       await clickAt(W(41, /tableau/, 0.8), panneau().getByText('Tableau de bord', { exact: true }).first(), { dur: 0.6 });
       const dlg = page.getByRole('dialog');
       await dlg.getByText('Équipe commerciale').waitFor(); await ancrePeinte(W(41, /tableau/, 0.8) + 0.1);
-      await clickAt(W(41, /fiche/, 2.6), dlg.getByText('Équipe commerciale'), { dur: 0.7 });
-      await dlg.getByText('Fiche produit').waitFor(); await ancrePeinte(W(41, /fiche/, 2.6) + 0.1);
-      await clickAt(W(41, /collection|equipe/, 4.4), dlg.getByText('Fiche produit'), { dur: 0.6 });
-      await panneau().getByText('Sélectionner un onglet de tableau de bord').waitFor(); await ancrePeinte(W(41, /collection|equipe/, 4.4) + 0.15);
+      await clickAt(W(41, /equipe/, 2.6), dlg.getByText('Équipe commerciale'), { dur: 0.6 });
+      await dlg.getByText('Fiche produit').waitFor(); await ancrePeinte(W(41, /equipe/, 2.6) + 0.1);
+      await clickAt(W(41, /fiche/, 4.4), dlg.getByText('Fiche produit'), { dur: 0.6 });
+      await panneau().getByText('Sélectionner un onglet de tableau de bord').waitFor(); await ancrePeinte(W(41, /fiche/, 4.4) + 0.15);
       await shot('fiche_choisie');
       await hoverAt(W(42, /onglet/, 2.2), panneau().getByRole('textbox', { name: 'Sélectionner un onglet de tableau de bord' }), { dur: 0.8, ox: 0.2 });
       await clickAt(W(43, /produit/, 4.0), panneau().getByRole('button', { name: 'Produit', exact: true }), { dur: 0.8 });
@@ -328,19 +365,19 @@ module.exports = (M) => {
       await ancrePeinte(W(44, /valeur/, 4.4) + 0.1);
       await shot('valeurs');
       await terminer(W(45, /termine/, 0.4));
-      await sauver(W(45, /sauvegarder/, 2.0));
+      await sauver(W(45, /sauvegard/, 2.0));
       await at(T(45, 2.8)); anchor(T(45, 2.8));
       await defiler(380, 1.0);
       anchor(T(45, 4.0));
       const lien = carte(PRODUITS).getByText('Aerodynamic Linen Coat');
-      await hoverAt(T(46, 2.6), lien, { dur: 1.0, ox: 0.3 });
-      await clickAt(W(46, /aerodynamic|clique/, 4.4), lien, { dur: 0.3, ox: 0.3 });
+      await hoverAt(W(46, /clique/, 2.6), lien, { dur: 0.8, ox: 0.3 });
+      await clickAt(W(46, /aerodynami/, 4.4), lien, { dur: 0.3, ox: 0.3 });
       await page.getByText('Fiche produit', { exact: true }).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(W(46, /aerodynamic|clique/, 4.4) + 0.2);
+      await ancrePeinte(W(46, /aerodynami/, 4.4) + 0.2);
       await nettoyer();
-      await cartesPretes(5); await ancrePeinte(W(46, /aerodynamic|clique/, 4.4) + 0.9);
+      await cartesPretes(5); await ancrePeinte(W(46, /aerodynami/, 4.4) + 0.9);
       await shot('fiche');
-      await hoverAt(W(47, /ventes/, 2.4), page.getByRole('tab', { name: 'Ventes' }), { dur: 0.9 });
+      await hoverAt(W(47, /vente/, 2.4), page.getByRole('tab', { name: 'Ventes' }), { dur: 0.9 });
       await hoverAt(W(47, /texas/, 5.4), filtre('État'), { dur: 0.9 });
       await clickAt(W(48, /avis/, 1.2), page.getByRole('tab', { name: 'Avis' }), { dur: 0.8 });
       await carte('Avis des clients').waitFor(); await cartesPretes(1);
@@ -359,12 +396,13 @@ module.exports = (M) => {
       await clickAt(W(51, /lien/, 4.0), page.getByLabel('Ajouter un lien ou une iframe'), { dur: 0.7 });
       await page.getByRole('menuitem', { name: 'Lien' }).or(page.getByText('Lien', { exact: true })).first().waitFor();
       await ancrePeinte(W(51, /lien/, 4.0) + 0.1);
-      await clickAt(W(51, /lien/, 5.4, 0.8), page.getByRole('menuitem', { name: 'Lien' }).or(page.getByText('Lien', { exact: true })).first(), { dur: 0.5 });
-      await sleep(600); await ancrePeinte(W(51, /lien/, 5.4, 0.8) + 0.2);
+      const tL = Math.max(W(51, /lien/, 5.4, 4.9), W(51, /lien/, 4.0) + 0.6);
+      await clickAt(tL, page.getByRole('menuitem', { name: 'Lien' }).or(page.getByText('Lien', { exact: true })).first(), { dur: 0.4 });
+      await sleep(600); await ancrePeinte(tL + 0.2);
       await shot('carte_lien_vide');
       const champ = page.locator('[data-testid=dashcard] input').last();
       await champ.waitFor();
-      await clickAt(W(52, /cherche/, 0.6), champ, { dur: 0.6 });
+      await clickAt(W(52, /tape/, 0.6), champ, { dur: 0.6 });
       await at(W(52, /pilotage/, 1.2)); anchor(W(52, /pilotage/, 1.2));
       for (const ch of 'Pilotage') { await page.keyboard.insertText(ch); if (!M.DEBUG) await sleep(70); }
       const res = page.getByText('Pilotage commercial').last();
@@ -392,9 +430,9 @@ module.exports = (M) => {
       await defiler(0, 0);
       await clickAt(W(57, /menu/, 1.0), page.getByLabel('Déplacer, mettre à la corbeille, et plus…'), { dur: 0.8 });
       await page.getByText('Modifier les paramètres').waitFor(); await ancrePeinte(W(57, /menu/, 1.0) + 0.1);
-      await clickAt(W(57, /modifier/, 3.6), page.getByText('Modifier les paramètres'), { dur: 0.6 });
+      await clickAt(W(57, /modifi/, 3.6), page.getByText('Modifier les paramètres'), { dur: 0.6 });
       const sw = page.getByRole('switch').first();
-      await page.getByText('Appliquer automatiquement les filtres').waitFor(); await ancrePeinte(W(57, /modifier/, 3.6) + 0.15);
+      await page.getByText('Appliquer automatiquement les filtres').waitFor(); await ancrePeinte(W(57, /modifi/, 3.6) + 0.15);
       await clickAt(W(58, /desactive/, 0.8), sw, { dur: 0.8, dx: 0.01 });
       await ancrePeinte(W(58, /desactive/, 0.8) + 0.1);
       await shot('auto_off');

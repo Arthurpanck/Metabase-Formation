@@ -29,28 +29,43 @@ def duree_utile(src):
 
 
 if sys.argv[1] == 'plan':
+    # les phrases ont un id STABLE (scenes.js T(id)/W(id)) ; l'ordre chronologique est celui du storyboard.
+    # Clips : <dossier>/id/<id>.mp3 (générés une fois) -> copiés dans <dossier>/NN.mp3 dans l'ordre (assembler_voix.py).
     clips = sys.argv[2]
     SB = J('storyboard.json'); ph = SB['phrases']
     sc = J('script_fr.json'); R = sc['repliques']
-    assert len(R) == len(ph)
-    D = [duree_utile(os.path.join(clips, f'{i + 1:02d}.mp3')) for i in range(len(ph))]
+    assert [r['id'] for r in R] == [p['id'] for p in ph], 'script_fr.json et storyboard.json : ids dans le même ordre'
+    import shutil
+    for k, p in enumerate(ph):
+        shutil.copy(os.path.join(clips, 'id', f"{p['id']}.mp3"), os.path.join(clips, f'{k + 1:02d}.mp3'))
+    D = [duree_utile(os.path.join(clips, f'{k + 1:02d}.mp3')) for k in range(len(ph))]
     demo = lambda p: not p['image'].startswith('diapo')
     deb = []
     for i, p in enumerate(ph):
         if i == 0: deb.append(p['t']); continue
         q = ph[i - 1]
-        ecart = 0.9 if p['partie'] != q['partie'] else 0.35
+        ecart = 1.2 if p['partie'] != q['partie'] else (0.7 if demo(q) else 0.5)
         k = 0.85 if demo(q) else 0.0
-        deb.append(round(max(deb[-1] + D[i - 1] + ecart, deb[-1] + k * (p['t'] - q['t'])), 2))
+        deb.append(round(max(deb[-1] + D[i - 1] + ecart, deb[-1] + k * (q['fin'] - q['t'] + 0.3)), 2))
     fin = deb[-1] + D[-1] + 0.5
-    ancien = [r['t'] for r in R]
     for r, t in zip(R, deb): r['t'] = t
     ecrire('script_fr.json', sc)
+    # sous-titres : source au temps du storyboard (_temps = storyboard) ; chaque bloc est rattaché à la phrase dont le
+    # créneau [t, fin] le contient, puis ramené proportionnellement sur [début voix, début voix + durée du clip]
     st = J('sous_titres_fr.json')
-    def decale(x):
-        j = max([k for k, a in enumerate(ancien) if a <= x + 0.05] or [0]); return round(x - ancien[j] + deb[j], 2)
-    st['sous_titres'] = [[decale(a), decale(b) if b < ancien[-1] + 30 else round(fin, 2), t] for a, b, t in st['sous_titres']]
-    ecrire('sous_titres_fr.json', st)
+    if st.get('_temps') == 'storyboard':
+        json.dump(st, open(os.path.join(HERE, 'sous_titres_storyboard.json'), 'w'), ensure_ascii=False, indent=1)
+    else:
+        st = J('sous_titres_storyboard.json')
+    out = []
+    for a, b, txt in st['sous_titres']:
+        i = max(k for k, p in enumerate(ph) if p['t'] <= a + 0.05)
+        p = ph[i]; s0, s1 = p['t'], max(p['fin'], b)
+        f = lambda x: round(deb[i] + (x - s0) / (s1 - s0) * D[i], 2)
+        out.append([f(a), f(b), txt])
+    st2 = {k: v for k, v in st.items() if k != 'sous_titres'}
+    st2['_temps'] = 'voix'; st2['sous_titres'] = out
+    ecrire('sous_titres_fr.json', st2)
     ecrire('temps.json', {str(p['id']): t for p, t in zip(ph, deb)})
     cfg = J('config.json'); cfg['montage']['duree'] = round(fin, 2); ecrire('config.json', cfg)
     for p, t, d in zip(ph, deb, D):
@@ -60,7 +75,11 @@ if sys.argv[1] == 'plan':
 elif sys.argv[1] == 'mots':
     from faster_whisper import WhisperModel
     m = WhisperModel('medium', device='cpu', compute_type='int8')
-    segs, _ = m.transcribe(sys.argv[2], language='fr', word_timestamps=True, beam_size=5)
+    import numpy as np   # tableau numpy plutôt que le chemin : incompatibilité PyAV récente (cf. transcrire.py)
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', sys.argv[2], '-ac', '1', '-ar', '16000', '-f', 's16le', '-'],
+                         capture_output=True, check=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    segs, _ = m.transcribe(audio, language='fr', word_timestamps=True, beam_size=5)
     mots = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
     ecrire('mots.json', mots)
     print(len(mots), 'mots ->', os.path.join(HERE, 'mots.json'))
