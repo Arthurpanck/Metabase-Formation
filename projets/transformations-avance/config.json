@@ -1,0 +1,263 @@
+{
+ "titre": "Les transformations dans Metabase",
+ "source": null,
+ "_creation": "création originale (fusion des projets 055 et 059, refilmée en mode clair) : pas de vidéo d'origine ; storyboard.json donne les instants cibles",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "theme": "light",
+ "color_scheme": "light",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand"
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 181.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 100,
+  "ecart_ancres_min": 0.02,
+  "zoom_point_fixe": true,
+  "zooms": [
+   [
+    26.85,
+    27.15,
+    40.5,
+    40.9,
+    560,
+    300,
+    1.4,
+    {
+     "pan": [
+      [
+       33.23,
+       34.34,
+       1200,
+       330
+      ]
+     ]
+    }
+   ],
+   [
+    47.09,
+    47.52,
+    51.76,
+    52.26,
+    800,
+    420,
+    1.4
+   ],
+   [
+    91.44,
+    91.8,
+    98.6,
+    99.06,
+    1200,
+    250,
+    1.4,
+    {
+     "pan": [
+      [
+       94.65,
+       95.15,
+       800,
+       450
+      ]
+     ]
+    }
+   ],
+   [
+    100.85,
+    101.3,
+    103.3,
+    103.79,
+    1200,
+    420,
+    1.4
+   ],
+   [
+    110.87,
+    111.76,
+    113.5,
+    114.48,
+    "auto",
+    null,
+    1.4
+   ],
+   [
+    123.35,
+    123.92,
+    131.35,
+    131.75,
+    800,
+    450,
+    1.4
+   ],
+   [
+    147.13,
+    147.94,
+    162.98,
+    163.68,
+    560,
+    700,
+    1.4,
+    {
+     "pan": [
+      [
+       154.03,
+       155.19,
+       1100,
+       700
+      ],
+      [
+       159.81,
+       160.09,
+       560,
+       700
+      ]
+     ]
+    }
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.3,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_s1.png",
+    "debut": 1.1,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s2.png",
+    "debut": 2.3,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s3.png",
+    "debut": 5.8,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s4.png",
+    "debut": 12.9,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_c1.png",
+    "debut": 9.0,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_c2.png",
+    "debut": 11.6,
+    "fin": 15.3,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 170.3,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 170.6,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 170.7,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 170.8,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_r1.png",
+    "debut": 171.7,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_r2.png",
+    "debut": 173.8,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_r3.png",
+    "debut": 175.4,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_r4.png",
+    "debut": 177.0,
+    "fin": 181,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ],
+  "fondu_fin": [
+   180.5,
+   181.0
+  ],
+  "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande (fenêtre 1600×900 en (160,100)) : x ∈ [400,1200], y ∈ [250,700]. Z1 SQL puis panneau Variables ; Z2 fenêtre d'enregistrement ; Z3 menu « en amont » puis confirmation ; Z4 tags ; Z5 heure du job ; Z6 « Créer un index » ; Z7 réglages incrémentaux (champ, lookback, clé de fusion)",
+  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. Calé sur les mots de la voix (Whisper medium) : « requête SQL » 2,1 ; « vraie table » 5,6 ; « recalcule » 8,8 ; « prépare » 11,4 ; « pour tous » 12,7 ; résumé : « une table préparée » 171,5, « exécutée » 173,6, « planifiée » 175,2, « accélérée » 176,8",
+  "zoom_auto_marge": 60
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
