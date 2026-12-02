@@ -1,0 +1,135 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/13 - Studio de données Metabase - transformations, définitions, dépendances.mp4",
+ "sortie": "travail/a6/v13_logo.mp4",
+ "controle": "travail/a6/ctrl13",
+ "logos": [
+  {
+   "debut": 1.95,
+   "fin": 8.3,
+   "ref": 5,
+   "x0": 156.15,
+   "y0": 337.2,
+   "pas": 24.1,
+   "r": 8.9,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "cible": {
+    "x0": 156.15,
+    "y0": 337.2,
+    "pas": 24.1,
+    "r": 8.9
+   }
+  },
+  {
+   "debut": 24.33,
+   "fin": 33.3,
+   "ref": 28,
+   "x0": 551.2,
+   "y0": 186.9,
+   "pas": 14.78,
+   "r": 5.7,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "cible": {
+    "x0": 551.2,
+    "y0": 186.9,
+    "pas": 14.78,
+    "r": 5.7
+   }
+  },
+  {
+   "debut": 87.0,
+   "fin": 104.6,
+   "ref": 96,
+   "x0": 140.3,
+   "y0": 448.5,
+   "pas": 11.2,
+   "r": 4.35,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "cible": {
+    "x0": 140.3,
+    "y0": 448.5,
+    "pas": 11.2,
+    "r": 4.35
+   }
+  },
+  {
+   "debut": 292.3,
+   "fin": 311.95,
+   "ref": 305,
+   "x0": 562.75,
+   "y0": 60.8,
+   "pas": 16.1,
+   "r": 6.05,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "cible": {
+    "x0": 562.75,
+    "y0": 60.8,
+    "pas": 16.1,
+    "r": 6.05
+   }
+  }
+ ]
+}
