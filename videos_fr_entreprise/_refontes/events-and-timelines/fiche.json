@@ -16,7 +16,7 @@
  "prerequis": [
   "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
  ],
- "duree_s": 251.83,
+ "duree_s": 265.03,
  "duree": "4:12",
  "version_metabase": "0.65.8 (édition libre, interface en français)",
  "slug": "events-and-timelines",
@@ -31,6 +31,7 @@
   "Listes d'événements mêlant les auteurs « Metabot Demo » (administrateur qui a préparé les données) et « Camille Durand » (compte de la prise).",
   "Brefs états « Chargement… » d'une image dans les fenêtres de chronologie ; le calendrier de la date saute pendant la frappe.",
   "Whisper entend « tirer » pour « tiret » (homophone, réplique non régénérée).",
-  "La fenêtre du tableau de bord rétrécit quand le panneau « Événements » s'ouvre (comportement réel)."
+  "La fenêtre du tableau de bord rétrécit quand le panneau « Événements » s'ouvre (comportement réel).",
+  "Audit A2b : vrai logo sur les 5 cartes de section ; 15 trajets ralentis, 2 menus tenus, 4 trajets de curseur recomposés (sauts d'une image à l'ouverture et sur le tableau de bord ; « Sauvegarder » de la fenêtre « Enregistrer la question », que le curseur n'atteignait pas avant le clic). Voir audit.md."
  ]
 }

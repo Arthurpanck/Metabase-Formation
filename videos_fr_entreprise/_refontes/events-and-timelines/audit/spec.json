@@ -1,7 +1,7 @@
 {
  "_doc": "Événements (R3) : instants = video.mp4 livrée par R3 (251,83 s). Voir audit.md.",
  "entree": "../video.mp4",
- "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/8f0b7789-ac8c-56ad-87d9-fbaaabf0e168/scratchpad/out/events.mp4",
+ "sortie": "travail/audit-a2b/events.mp4",
  "logos": [
   {
    "x": 924,
@@ -312,21 +312,20 @@
   {
    "debut": 112.3,
    "fin": 112.7,
-   "facteur": 1.52,
-   "_": "vers « Créer » : 447 px en 0,4 s | 30 i/s : 548 px en 0.40 s (1369 px/s)"
+   "facteur": 2.0,
+   "_": "vers « Créer » : 447 px en 0,4 s | 30 i/s : 548 px en 0.40 s (1369 px/s) | A2b : ×1.52 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.0"
+  },
+  {
+   "debut": 122.2,
+   "fin": 122.567,
+   "facteur": 2.0,
+   "_": "vers l'icône de l'événement, juste avant le zoom : 409 px en 0,33 s (1225 px/s) | relevé sur la 1re sortie A2b"
   },
   {
    "debut": 133.767,
    "fin": 134.4,
-   "facteur": 2.05,
-   "_": "vers « Sauvegarder » de l'en-tête : 1174 px en 0,7 s | 30 i/s : 1168 px en 0.63 s (1844 px/s)"
-  },
-  {
-   "debut": 136.267,
-   "fin": 136.4,
-   "facteur": 4.5,
-   "_": "radio → « Sauvegarder » de la fenêtre : ≈ 600 px en 4 images, arrivée à l'image du clic",
-   "fixe": true
+   "facteur": 2.8,
+   "_": "vers « Sauvegarder » de l'en-tête : 1174 px en 0,7 s | 30 i/s : 1168 px en 0.63 s (1844 px/s) | A2b : ×2.05 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.8"
   },
   {
    "debut": 142.9,
@@ -343,8 +342,8 @@
   {
    "debut": 151.4,
    "fin": 151.767,
-   "facteur": 1.63,
-   "_": "505 px en 0,5 s | 30 i/s : 487 px en 0.37 s (1326 px/s)"
+   "facteur": 2.2,
+   "_": "505 px en 0,5 s | 30 i/s : 487 px en 0.37 s (1326 px/s) | A2b : ×1.63 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.2"
   },
   {
    "debut": 152.934,
@@ -355,8 +354,8 @@
   {
    "debut": 153.6,
    "fin": 154.067,
-   "facteur": 1.56,
-   "_": "661 px en 0,5 s | 30 i/s : 658 px en 0.47 s (1408 px/s)"
+   "facteur": 2.2,
+   "_": "661 px en 0,5 s | 30 i/s : 658 px en 0.47 s (1408 px/s) | A2b : ×1.56 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.2"
   },
   {
    "debut": 194.334,
@@ -373,9 +372,53 @@
  ],
  "gels": [
   {
-   "t": 136.4,
-   "duree": 0.45,
-   "_": "curseur sur « Sauvegarder » tenu 0,5 s avant le clic"
+   "t": 112.0,
+   "duree": 0.5,
+   "_": "liste des icônes ouverte, « Infos » survolé : tenue 0,5 s (la liste n'était ouverte que 0,45 s)"
+  },
+  {
+   "t": 112.767,
+   "duree": 0.3,
+   "_": "curseur sur « Créer », arrêt avant le clic"
+  }
+ ],
+ "trajets": [
+  {
+   "de": 0.233,
+   "a": 0.267,
+   "net": 0.267,
+   "duree": 0.6,
+   "tenue": 0,
+   "audio_a": 0.0,
+   "_": "ouverture : le curseur saute de (1059,696) à (1413,702) en une image ; glissé en 0,6 s"
+  },
+  {
+   "de": 3.7,
+   "a": 3.733,
+   "net": 3.733,
+   "duree": 0.6,
+   "tenue": 0,
+   "_": "ouverture : retour en une image de (1413,702) à (1058,696) ; glissé en 0,6 s"
+  },
+  {
+   "de": 136.3,
+   "a": 136.633,
+   "vers": [
+    1250,
+    632
+   ],
+   "duree": 0.8,
+   "tenue": 0.4,
+   "net": 136.6,
+   "_": "fenêtre « Enregistrer la question » : dans la vidéo livrée, le curseur quitte l'option « Remplacer » 0,23 s avant la fermeture et n'atteint jamais « Sauvegarder » ; il y glisse en 0,8 s puis s'y arrête 0,4 s"
+  },
+  {
+   "de": 186.867,
+   "a": 186.9,
+   "net": 186.9,
+   "duree": 0.8,
+   "tenue": 0,
+   "_": "tableau de bord : le curseur SAUTE du menu en haut à droite (1663,222) au graphique (964,460) en une image ; glissé en 0,8 s"
   }
  ]
 }
