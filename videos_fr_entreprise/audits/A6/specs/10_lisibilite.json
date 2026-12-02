@@ -1,0 +1,27 @@
+{
+ "entree": "travail/a6/v10_logo.mp4",
+ "sortie": "travail/a6/v10_p1.mp4",
+ "gels": [],
+ "ralentis": [
+  {
+   "debut": 64.77,
+   "fin": 65.13,
+   "facteur": 1.67
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 44.617,
+   "t1": 44.917,
+   "duree": 0.9,
+   "a": [
+    1817,
+    714
+   ],
+   "b": [
+    1054,
+    626
+   ]
+  }
+ ]
+}
