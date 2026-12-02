@@ -1,0 +1,19 @@
+{
+ "_doc": "Vidéo 07 « Résumer des données » : instants = fichier livré par S8 (264,00 s). Logos déjà justes (carte de titre et logo de fin repris de l'original). Deux traversées trop rapides ralenties.",
+ "entree": "../../../1-debutant/07 - Résumer des données dans Metabase - nombre, somme, cumul, par date.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/a3bb815d-ffbf-56b2-a5e7-9eb4e90b7fbc/scratchpad/out/07.mp4",
+ "ralentis": [
+  {
+   "debut": 52.52,
+   "fin": 52.9,
+   "facteur": 2.1,
+   "_": "vers « Résumer » : 718 px en 0,6 s ; ralenti après le fondu de la carte « Combien de commandes… » (52,5 s)"
+  },
+  {
+   "debut": 155.05,
+   "fin": 155.75,
+   "facteur": 1.5,
+   "_": "vers « Résumer » : 701 px en 0,7 s"
+  }
+ ]
+}

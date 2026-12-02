@@ -1,0 +1,141 @@
+{
+ "_doc": "Vidéo 08 « Choisir le bon graphique » : instants = fichier livré par S8 (273,10 s, accroche comprise). Aucun logo à points. Trajets trop rapides ralentis ; fin : 4 onglets en 2 s, ralentis et tenus, calés sur « Comparaison, composition, analyse par étape et relation ».",
+ "entree": "../../../1-debutant/08 - Choisir le bon graphique dans Metabase - 4 familles de visualisation.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/a3bb815d-ffbf-56b2-a5e7-9eb4e90b7fbc/scratchpad/out/08.mp4",
+ "ralentis": [
+  {
+   "debut": 1.7,
+   "fin": 1.85,
+   "facteur": 5.0,
+   "_": "vers le titre « Quel graphique choisir ? » : 1397 px en 0,3 s (1re moitié ; silence après « anneaux… »)",
+   "audio_a": 3.15
+  },
+  {
+   "debut": 1.867,
+   "fin": 2.0,
+   "facteur": 5.0,
+   "_": "vers le titre « Quel graphique choisir ? » : 1397 px en 0,3 s (2e moitié ; silence après « beaucoup. »)",
+   "audio_a": 5.0
+  },
+  {
+   "debut": 11.06,
+   "fin": 12.0,
+   "facteur": 1.6,
+   "_": "survols barres puis anneau : 369 px en 0,5 s, puis 638 px en 0,6 s"
+  },
+  {
+   "debut": 17.46,
+   "fin": 18.16,
+   "facteur": 1.8,
+   "_": "vers « Télécharger en PDF » : 1042 px en 0,7 s"
+  },
+  {
+   "debut": 21.76,
+   "fin": 22.66,
+   "facteur": 1.8,
+   "_": "1379 px en 0,9 s"
+  },
+  {
+   "debut": 56.66,
+   "fin": 57.36,
+   "facteur": 1.5,
+   "_": "831 px en 0,7 s"
+  },
+  {
+   "debut": 59.81,
+   "fin": 60.41,
+   "facteur": 1.8,
+   "_": "861 px en 0,6 s"
+  },
+  {
+   "debut": 76.96,
+   "fin": 77.76,
+   "facteur": 1.4,
+   "_": "842 px en 0,8 s"
+  },
+  {
+   "debut": 98.96,
+   "fin": 99.66,
+   "facteur": 1.5,
+   "_": "807 px en 0,7 s"
+  },
+  {
+   "debut": 124.56,
+   "fin": 125.06,
+   "facteur": 1.5,
+   "_": "camembert : 387 px en 0,5 s"
+  },
+  {
+   "debut": 127.11,
+   "fin": 127.61,
+   "facteur": 1.5,
+   "_": "camembert : 338 px en 0,5 s"
+  },
+  {
+   "debut": 165.06,
+   "fin": 165.66,
+   "facteur": 1.5,
+   "_": "668 px en 0,6 s"
+  },
+  {
+   "debut": 222.16,
+   "fin": 222.76,
+   "facteur": 2.0,
+   "_": "vers l'onglet « Relation » : 1063 px en 0,6 s"
+  },
+  {
+   "debut": 262.91,
+   "fin": 263.41,
+   "facteur": 1.8,
+   "audio_a": 262.7,
+   "_": "onglet « Comparaison » : 739 px en 0,5 s"
+  },
+  {
+   "debut": 263.62,
+   "fin": 263.91,
+   "facteur": 1.6,
+   "audio_a": 267.8,
+   "_": "onglet « Composition », 0,5 s après le précédent"
+  },
+  {
+   "debut": 264.31,
+   "fin": 264.66,
+   "facteur": 1.6,
+   "audio_a": 267.8,
+   "_": "onglet « Analyse par étapes »"
+  },
+  {
+   "debut": 265.06,
+   "fin": 265.41,
+   "facteur": 1.6,
+   "audio_a": 267.8,
+   "_": "onglet « Relation »"
+  },
+  {
+   "debut": 269.56,
+   "fin": 270.36,
+   "facteur": 1.5,
+   "_": "vers « Télécharger en PDF » : 1083 px en 0,8 s"
+  }
+ ],
+ "gels": [
+  {
+   "t": 263.6,
+   "duree": 0.3,
+   "audio_a": 267.8,
+   "_": "onglet « Comparaison » affiché (263,53 s)"
+  },
+  {
+   "t": 264.07,
+   "duree": 0.3,
+   "audio_a": 267.8,
+   "_": "onglet « Composition » affiché (264,03 s)"
+  },
+  {
+   "t": 264.8,
+   "duree": 0.3,
+   "audio_a": 267.8,
+   "_": "onglet « Analyse par étapes » affiché (264,77 s)"
+  }
+ ]
+}

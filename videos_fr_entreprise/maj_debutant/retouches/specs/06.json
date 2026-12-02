@@ -1,0 +1,25 @@
+{
+ "entree": "src/06.mp4",
+ "sortie": "out/06.mp4",
+ "intervalles": [
+  [
+   315.9,
+   "fin"
+  ]
+ ],
+ "ops": [
+  {
+   "type": "remplacer",
+   "t": 81.6,
+   "texte": "On a est, n'est pas, contient et d'autres.",
+   "clip": "clips/06_r19.wav",
+   "avance": 0.5
+  },
+  {
+   "type": "remplacer",
+   "t": 85.4,
+   "texte": "Ici, on garde est, et on tape Clay.",
+   "clip": "clips/06_r20.wav"
+  }
+ ]
+}

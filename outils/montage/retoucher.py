@@ -12,9 +12,16 @@ spec.json = {
   "ops": [
     {"type": "couper",    "texte": "phrase exacte dite dans la vidéo"},          # retire image + son
     {"type": "remplacer", "texte": "phrase dite", "clip": "nouvelle.mp3"},       # son remplacé, image inchangée
+         # "avance": 0.4 -> la prise commence 0,4 s plus tôt, dans la pause qui précède (garde ≥ 0,25 s après le mot d'avant)
+    {"type": "ajouter", "t": 0.3, "clip": "accroche.mp3"},   # réplique posée sur une image sans voix (pas de localisation)
+         # "gain": 6.2 -> gain imposé en dB (sinon : niveau de la parole des 10 s suivantes, faux si elles sont surtout muettes)
+    {"type": "figer", "t": 302.1, "duree": 0.7},   # image tenue 0,7 s à l'instant t + 0,7 s de silence inséré (geste trop
+         # rapide : laisser voir l'écran avant un clic) ; t dans une pause de la voix, le reste de la vidéo est décalé d'autant
     {"type": "couper_jusqu_a_la_fin", "texte": "début du passage", "clip": "conclusion.mp3", "couper_des": 226.0}
          # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
   ],
+  "intervalles": [[0.0, 2.5], [301.2, "fin"]],   # coupes explicites (s, vidéo d'entrée) : image + son ; "fin" = jusqu'au bout
+  "prolonger_fin": 0.9,      # tient la dernière image 0,9 s en silence (coupe juste après le dernier mot)
   "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
   "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}],  # PNG 1920×1080 RGBA
   "fin_parole": 59.40, "marge_fin": 0.5    # facultatif : la vidéo s'arrête marge_fin s après cet instant (fin de la
@@ -132,7 +139,23 @@ def main():
     reps = json.load(open(spec['script']))['repliques'] if spec.get('script') else []
     coupes, sons, gel = [], [], None      # coupes : [(a, b)] ; sons : [(t, clip, gain_db)] ; gel : (t, durée, clip, gain)
     muets = []
-    for op in spec['ops']:
+    for a, b in spec.get('intervalles', []):   # coupes à des instants connus (blanc de début, fin trop longue…)
+        b = dur if b == 'fin' else min(dur, float(b))
+        coupes.append((max(0.0, float(a)), b)); print(f"  [instant] couper {float(a):.2f}-{b:.2f}")
+    for op in [o for o in spec.get('ops', []) if o['type'] == 'ajouter']:
+        # réplique ajoutée sur une image sans voix (accroche) : posée à l'instant t, au niveau de la parole des 10 s suivantes
+        clip = audio(op['clip'], SR); t0 = float(op['t']); lc = len(clip) / SR
+        g = rms_db(a48[int(t0 * SR):int(min(dur, t0 + 10) * SR)]) - rms_db(clip)
+        if op.get('gain') is not None:   # gain imposé (dB) : les 10 s suivantes sont presque muettes, référence faussée
+            g = float(op['gain'])
+        voix = rms_db(a48[int(t0 * SR):int((t0 + lc) * SR)]) - rms_db(a48[int(t0 * SR):int(min(dur, t0 + 10) * SR)])
+        sons.append((t0, op['clip'], g))
+        print(f"  [ajout] {op['clip']} à {t0:.2f} s ({lc:.2f} s, gain {g:+.1f} dB)"
+              + (" ATTENTION : de la voix existe déjà à cet endroit" if voix > -15 else ''))
+    figer = sorted((float(o['t']), float(o['duree'])) for o in spec.get('ops', []) if o['type'] == 'figer')
+    for t0, d0 in figer:
+        print(f"  [figer] image tenue {d0:.2f} s à {t0:.2f} s (+ silence)")
+    for op in [o for o in spec.get('ops', []) if o['type'] not in ('ajouter', 'figer')]:
         t_app = op.get('t')
         if t_app is None:
             cn = ' '.join(norm(op['texte']))
@@ -151,7 +174,10 @@ def main():
         elif op['type'] == 'remplacer':
             clip = audio(op['clip'], SR)
             lc = len(clip) / SR
-            fin_orig = caler(a48, L['fin'] + 0.02, +1)
+            # 0,3 s : la fin d'une sifflante (« métriques ») décroît au-delà de 0,15 s ; le creux suivant est le vrai silence
+            fin_orig = caler(a48, L['fin'] + 0.02, +1, 0.3)
+            if op.get('avance'):     # prise un peu plus longue : elle commence plus tôt, dans la pause qui précède
+                a = max(a - float(op['avance']), (L['precedent'] or 0) + 0.25)
             dispo = (L['suivant'] - 0.12 if L['suivant'] else dur) - a
             g = rms_db(a48[int(a * SR):max(int(fin_orig * SR), int(a * SR) + SR // 2)]) - rms_db(clip)
             if lc > dispo + 0.05:
@@ -192,6 +218,13 @@ def main():
         muets.append((fp, dur))
         garde = [(a, min(b, t_fin)) for a, b in garde if a < t_fin - 0.01]
         print(f"  fin : parole jusqu'à {fp:.2f} s, image jusqu'à {t_fin:.2f} s (tout le reste est retiré)")
+    tenue = {}      # fin de segment -> durée de l'image tenue
+    for t0, d0 in figer:
+        for i, (a, b) in enumerate(garde):
+            if a + 0.05 < t0 < b - 0.05:
+                garde[i:i + 1] = [(a, t0), (t0, b)]; tenue[t0] = d0; break
+        else:
+            raise SystemExit(f"figer : {t0:.2f} s n'est pas dans une partie gardée de la vidéo")
     # graphe ffmpeg
     entrees = ['-i', E]
     fv = '[0:v]'
@@ -237,9 +270,11 @@ def main():
     parts = []
     for i, (a, b) in enumerate(garde):
         f = 0.012
-        chain.append(f"[vs{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS[gv{i}]")
+        x = tenue.get(b, 0)
+        chain.append(f"[vs{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS"
+                     + (f",tpad=stop_mode=clone:stop_duration={x:.3f}" if x else '') + f"[gv{i}]")
         chain.append(f"[as{i}]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={f},"
-                     f"afade=t=out:st={max(0, b - a - f):.3f}:d={f}[ga{i}]")
+                     f"afade=t=out:st={max(0, b - a - f):.3f}:d={f}" + (f",apad=pad_dur={x:.3f}" if x else '') + f"[ga{i}]")
         parts.append(f'[gv{i}][ga{i}]')
     if gel:
         tg, dg, clip, g = gel
@@ -253,6 +288,11 @@ def main():
                      f"apad,atrim=duration={dg:.3f}[gela]")
         parts.append('[gelv][gela]')
     chain.append(''.join(parts) + f"concat=n={nv}:v=1:a=1[vo][ao]")
+    if spec.get('prolonger_fin'):   # dernière image tenue X s, en silence (coupe juste avant une carte de fin en fondu)
+        x = float(spec['prolonger_fin'])
+        chain[-1] = chain[-1].replace('[vo][ao]', '[vc][ac]')
+        chain.append(f"[vc]tpad=stop_mode=clone:stop_duration={x:.3f}[vo]")
+        chain.append(f"[ac]apad=pad_dur={x:.3f}[ao]")
     os.makedirs(os.path.dirname(os.path.abspath(S)), exist_ok=True)
     cmd = ['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', ';'.join(chain), '-map', '[vo]', '-map', '[ao]',
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30',

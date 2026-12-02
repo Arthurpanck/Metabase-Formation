@@ -1,54 +1,54 @@
 {
- "_doc": "Doublage FR de « How to build a donut chart in less than 45 seconds » (short vertical, 40 s), rejoué dans Metabase 0.65.6.1 en français. Vouvoiement (« Cliquez… »), comme les autres vidéos du dépôt. t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json ou instant d'un mot de transcription_en.json (7.42 « we », 12.48 « pick », 23.04 « under », 27.16 « and », 33.26 « and »), pour coller aux clics. Les « » marquent des libellés visibles à l'écran FR et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. « the orders model » = modèle « Commandes » (mini-menu « Nos analyses ») ; « sum of Sales » = « Somme de Ventes » ; « pie » = type « Camembert » (Metabase le dessine en anneau). La roue dentée n'a pas de libellé à l'écran (elle ouvre « Options Camembert ») : dite « roue dentée », sans guillemets. Écart volontaire : « Unité de devise » passée sur « Euro » (l'original garde le dollar), d'où « en euros ». « decimal places we'll put zero » = « zéro décimale » (le champ s'appelle « Nombre de décimales »). Titre de la carte d'ouverture : voir titre_carte. Écrit en voyant les 7 planches et les captures de travail/how-to-build-a-donut-chart-in-less-than-45-seconds/. Après QA : répliques 23.04 → 23.44, 27.16 → 27.5, 29.32 → 29.9, 33.26 → 33.6 (mêmes clips, réassemblés).",
+ "_doc": "Doublage FR, version HORIZONTALE (playlist Débutant, session S3 anneau, Metabase 0.65.8). t = instant dans la NOUVELLE vidéo (pas l'original) : répliques posées par planifier.py pour laisser à chaque geste un trajet ≥ 0,6 s et un arrêt ≈ 0,4 s avant le clic (règle 7). Reprend les répliques de la version verticale (vertical/script_fr.json), découpées une action par proposition ; « À bientôt ! » retiré (la carte de fin « Merci d'avoir regardé ! » est ajoutée à l'intégration). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte envoyé à la synthèse. Écart volontaire conservé : unité de devise passée en euro.",
  "titre_carte": "Un graphique en anneau\nen moins de 45 secondes",
  "repliques": [
   {
-   "t": 0.0,
+   "t": 0.3,
    "texte": "Un graphique en anneau en moins de 45 secondes."
   },
   {
-   "t": 4.26,
-   "texte": "Cliquez sur « Nouveau », « Question »,"
+   "t": 3.75,
+   "texte": "Cliquez sur « Nouveau », puis sur « Question »."
   },
   {
-   "t": 7.42,
-   "texte": "puis le modèle « Commandes »."
+   "t": 6.74,
+   "texte": "Dans « Nos analyses », prenez le modèle « Commandes »."
   },
   {
-   "t": 9.58,
-   "texte": "Dans « Résumer », « Somme de Ventes »,"
+   "t": 10.0,
+   "texte": "Dans « Résumer », choisissez la somme des « Ventes »,"
   },
   {
-   "t": 12.48,
+   "t": 14.3,
    "texte": "regroupée par « Région », puis cliquez sur « Visualiser »."
   },
   {
-   "t": 16.8,
-   "texte": "En bas, cliquez sur « Visualisation », puis « Camembert »."
+   "t": 18.29,
+   "texte": "En bas, cliquez sur « Visualisation », puis sur « Camembert »."
   },
   {
-   "t": 21.02,
-   "texte": "Ouvrez la roue dentée :"
+   "t": 22.42,
+   "texte": "Ouvrez les réglages avec la roue dentée."
   },
   {
-   "t": 23.44,
-   "texte": "pour « Somme de Ventes », le style « Devise », en euros,"
+   "t": 24.87,
+   "texte": "Pour « Somme de Ventes », choisissez le style « Devise »,"
   },
   {
-   "t": 27.5,
+   "t": 28.43,
+   "texte": "puis l'unité « Euro »,"
+  },
+  {
+   "t": 31.47,
    "texte": "et zéro décimale."
   },
   {
-   "t": 29.9,
+   "t": 33.14,
    "texte": "Dans « Affichage », activez « Afficher les libellés »."
   },
   {
-   "t": 33.6,
+   "t": 36.67,
    "texte": "Et voilà un joli graphique en anneau !"
-  },
-  {
-   "t": 36.44,
-   "texte": "À bientôt !"
   }
  ]
 }

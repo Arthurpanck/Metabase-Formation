@@ -1,0 +1,220 @@
+{
+ "_doc": "[debut, fin, texte] en secondes (timeline finale = voix assemblée), \\N = saut de ligne, ≤ 42 caractères par ligne ; non rendus à l'image. Texte = script_fr.json (texte, pas texte_oral). Généré par sous_titres.py.",
+ "sous_titres": [
+  [
+   0.4,
+   4.9,
+   "Bienvenue dans Metabase ! En trois\\Nminutes : une question, un graphique, un"
+  ],
+  [
+   4.9,
+   6.94,
+   "tableau de bord… et on le partage."
+  ],
+  [
+   7.64,
+   12.5,
+   "Notre fil rouge : une boutique en ligne.\\NSes commandes sont dans la base d'exemple."
+  ],
+  [
+   13.22,
+   15.62,
+   "Ouvrons la table des commandes : Orders."
+  ],
+  [
+   16.32,
+   19.88,
+   "Une ligne par commande. Un clic sur la\\Ncolonne Total, puis"
+  ],
+  [
+   19.88,
+   21.48,
+   "« Somme au fil du temps »…"
+  ],
+  [
+   22.22,
+   26.14,
+   "… et voilà déjà un graphique : la valeur\\Ndes commandes ne cesse de grimper !"
+  ],
+  [
+   26.84,
+   32.5,
+   "Un autre graphique ? Un clic suffit : des\\Nbarres, une aire… ou de nouveau la courbe."
+  ],
+  [
+   35.35,
+   37.51,
+   "Enregistrons-la, avec un nom parlant…"
+  ],
+  [
+   39.01,
+   42.83,
+   "… dans la collection « Boutique Acme », et\\Ndans un nouveau tableau de bord :"
+  ],
+  [
+   42.83,
+   43.53,
+   "« Nos stats »."
+  ],
+  [
+   44.95,
+   48.43,
+   "Je le crée, je le sélectionne… et\\Nj'enregistre."
+  ],
+  [
+   50.25,
+   54.41,
+   "Voici notre tableau de bord, avec son\\Npremier graphique. Je le sauvegarde."
+  ],
+  [
+   55.11,
+   59.88,
+   "Deuxième question : d'où viennent nos\\Ngrosses commandes ? « Nouveau » :"
+  ],
+  [
+   59.88,
+   65.11,
+   "« Requête SQL », si vous aimez coder… ou\\N« Question », sans une ligne de code."
+  ],
+  [
+   65.81,
+   69.29,
+   "Je pars des commandes, Orders, et je joins\\Nles clients :"
+  ],
+  [
+   72.8,
+   73.6,
+   "People."
+  ],
+  [
+   73.92,
+   78.28,
+   "Un filtre : je ne garde que les commandes\\Ndont le Total dépasse 100…"
+  ],
+  [
+   78.98,
+   82.06,
+   "« Supérieur à » 100… et j'ajoute le\\Nfiltre."
+  ],
+  [
+   82.87,
+   85.51,
+   "… puis je compte le « Nombre de lignes »,\\Npar État :"
+  ],
+  [
+   90.03,
+   90.83,
+   "State."
+  ],
+  [
+   91.29,
+   94.93,
+   "« Visualiser »… et Metabase choisit tout\\Nseul une carte !"
+  ],
+  [
+   95.63,
+   99.85,
+   "Le Texas arrive en tête, avec 393 grosses\\Ncommandes."
+  ],
+  [
+   100.55,
+   103.49,
+   "J'enregistre cette carte, elle aussi, dans\\N« Nos stats »."
+  ],
+  [
+   106.49,
+   109.97,
+   "Nos deux graphiques sont côte à côte. Je\\Nles agrandis à mon goût…"
+  ],
+  [
+   113.81,
+   115.11,
+   "… j'ajoute un filtre de date,"
+  ],
+  [
+   116.56,
+   118.46,
+   "… sur la colonne Created At…"
+  ],
+  [
+   120.48,
+   122.04,
+   "relié aux deux graphiques…"
+  ],
+  [
+   124.44,
+   125.24,
+   "… et je sauvegarde."
+  ],
+  [
+   125.93,
+   129.61,
+   "Et tout est interactif ! Sélectionnez une\\Npériode sur la courbe…"
+  ],
+  [
+   131.84,
+   135.4,
+   "… et Metabase zoome dessus. Puis retour au\\Ntableau de bord."
+  ],
+  [
+   136.1,
+   138.8,
+   "Un clic sur le Texas : « Ventiler par… »,"
+  ],
+  [
+   139.5,
+   140.64,
+   "catégorie de produit."
+  ],
+  [
+   144.21,
+   147.93,
+   "Au Texas, les Gizmos se vendent le mieux.\\NUn clic sur la barre :"
+  ],
+  [
+   147.93,
+   149.61,
+   "« Voir ces enregistrements »…"
+  ],
+  [
+   151.21,
+   155.93,
+   "… et voici les commandes, une à une. De la\\Ncarte jusqu'au détail, sans écrire une"
+  ],
+  [
+   155.93,
+   156.45,
+   "requête !"
+  ],
+  [
+   158.15,
+   162.21,
+   "Le filtre de date, maintenant :\\N« 12 derniers mois »… et tout le tableau"
+  ],
+  [
+   162.21,
+   163.45,
+   "de bord se met à jour."
+  ],
+  [
+   164.15,
+   168.53,
+   "Reste à partager : « Exporter en PDF »,\\N« Créer un lien public »…"
+  ],
+  [
+   169.23,
+   173.13,
+   "… ou un abonnement : le tableau de bord\\Narrive par e-mail, tous les jours."
+  ],
+  [
+   176.08,
+   180.76,
+   "Voilà : des données brutes au tableau de\\Nbord partagé, en quelques clics. À vous de"
+  ],
+  [
+   180.76,
+   181.16,
+   "jouer !"
+  ]
+ ]
+}

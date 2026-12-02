@@ -13,6 +13,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.abspath(os.path.join(HERE, '../..'))
 LATO = os.path.join(RACINE, 'travail/how-to-explore-data-in-metabase/polices/Lato')  # extrait de metabase.jar (OFL)
+POLICES = os.path.join(RACINE, 'outils/montage/polices')   # repli (même Lato, dans le dépôt)
+def lato(poids):
+    f = os.path.join(LATO, f'lato-v16-latin-{poids}.ttf')
+    return f if os.path.exists(f) else os.path.join(POLICES, {'700': 'Lato-Bold.ttf', '900': 'Lato-Black.ttf'}[poids])
 cap = sys.argv[1]
 txt = {"intro_surtitre": "Bien démarrer", "intro_titre": ["Explorer", "les données", "dans Metabase"]}
 if len(sys.argv) > 2 and os.path.exists(sys.argv[2]):
@@ -22,6 +26,7 @@ BG = (235, 244, 251)
 W, H = 1920, 1080
 # logo de l'original (image à 3 s)
 src = os.path.join(RACINE, 'travail/how-to-explore-data-in-metabase/intro/f3.png')
+os.makedirs(os.path.dirname(src), exist_ok=True)
 if not os.path.exists(src):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '3', '-i', os.path.join(RACINE, 'videos_en/002_Debutant_How_to_explore_data_in_Metabase_Getting_started_with_Metabase.mp4'),
                     '-frames:v', '1', src], check=True)
@@ -46,12 +51,12 @@ im = Image.composite(Image.new('RGB', (W, H), (150, 170, 195)), im, ombre)
 im.paste(panel, (PX, PY), masque)
 
 d = ImageDraw.Draw(im)
-f_sur = ImageFont.truetype(os.path.join(LATO, 'lato-v16-latin-700.ttf'), 72)
+f_sur = ImageFont.truetype(lato('700'), 72)
 d.text((97, 532), txt['intro_surtitre'], font=f_sur, fill=(80, 158, 227), anchor='ls')
 lignes = txt['intro_titre']
 taille = 150
 while taille > 60:
-    f_t = ImageFont.truetype(os.path.join(LATO, 'lato-v16-latin-900.ttf'), taille)
+    f_t = ImageFont.truetype(lato('900'), taille)
     if max(d.textlength(l, font=f_t) for l in lignes) <= 800: break
     taille -= 4
 pas = int(taille * 0.97)

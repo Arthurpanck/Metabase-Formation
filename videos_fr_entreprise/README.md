@@ -3,18 +3,39 @@
 Copie de `videos_fr/`, retouchée pour un public qui veut **apprendre Metabase**, sans les éléments propres à une
 chaîne YouTube ou à un lancement de version. **Les originaux de `videos_fr/` ne sont pas modifiés.**
 
-Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein (Bibliothèque, Studio de données,
-transformations en Python, mentions « avec Metabase Pro »).
+Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein dans les playlists Intermédiaire et Avancé
+(Bibliothèque, Studio de données, transformations en Python, mentions « avec Metabase Pro »). La playlist **Débutant**
+n'en contient plus aucune (voir ci-dessous).
+
+## Mise à jour de la playlist Débutant (décembre 2026)
+
+Après visionnage, la playlist Débutant passe de 25 à **21 vidéos** (détail par vidéo et rapports des sessions :
+[maj_debutant/](maj_debutant/), consigne : [maj_debutant/CONSIGNE.md](maj_debutant/CONSIGNE.md)) :
+
+- **Ouverture** : « Metabase en 2 minutes » et « Démo Metabase en 5 minutes » fusionnées en une seule vidéo,
+  « Metabase en 3 minutes : des données au tableau de bord partagé » (nouvelle prise, nouvelle voix).
+- **Supprimées** : « Graphique en barres épuré » (doublon de « Graphique en barres »), « Filtre booléen sur un tableau de
+  bord », « Lien public ».
+- **Refaites** : « Trouver ses données » (version communautaire, sans Pro / Enterprise, déplacée en fin de playlist),
+  « Graphique en anneau » et « Exporter les données » (en horizontal 1920×1080), « Concepts clés » et « Cartes
+  d'indicateurs » (gestes plus lents), « Enregistrer une question dans un tableau de bord » et « Regroupement temporel »
+  (nouveau script).
+- **Retouchées** : fins coupées après le dernier message, passages trop rapides ralentis (mesure du curseur sur toutes les
+  vidéos), « Est » prononcé comme le verbe, plus de mention des expressions personnalisées dans « Poser une question »,
+  SSO retiré de « Abonnement », accroche de « Choisir le bon graphique ».
+- **Logo** : le motif de points des cartes était inventé ; il est remplacé partout par le vrai logo Metabase.
+- **Carte de fin** « Merci d'avoir regardé ! » (logo Metabase) à la fin de chaque vidéo, 1 s après le dernier mot
+  (`outils/montage/carte_fin/`).
 
 ## Playlists
 
-Les 67 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 63 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 68:38 |
+| [1-debutant/](1-debutant/) | Débutant | 21 | 63:15 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 26 | 78:37 |
 | [3-avance/](3-avance/) | Avancé | 16 | 52:23 |
 
@@ -55,9 +76,9 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion](2-intermediaire/04%20-%20Éditeur%20d'expressions%20Metabase%20-%20formatage,%20fonctions,%20autocomplétion.mp4) |
 | Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [21 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/21%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [20 - Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/20%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [19 - Regroupement temporel - un tableau de bord Metabase par mois ou année](1-debutant/19%20-%20Regroupement%20temporel%20-%20un%20tableau%20de%20bord%20Metabase%20par%20mois%20ou%20année.mp4) |
-| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [16 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/16%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [16 - Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/16%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [15 - Regroupement temporel Metabase - un filtre pour changer de période](1-debutant/15%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) |
+| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [13 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/13%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
 | Améliorations des visualisations | Figer les lignes et séparer les séries | [17 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/17%20-%20Figer%20lignes%20et%20colonnes,%20séparer%20les%20séries%20dans%20Metabase.mp4) |
 
 ## Contrôles faits
@@ -72,4 +93,5 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 
 - Là où l'image bougeait, la voix est retirée mais l'image reste : court silence de 0,7 à 3 s (001, 007, 027, 033, 036,
   054, 077, 082).
-- Les mentions « Pro / Enterprise » sont volontairement conservées.
+- Les mentions « Pro / Enterprise » sont volontairement conservées dans les playlists Intermédiaire et Avancé ; la playlist
+  Débutant n'en contient plus aucune (mise à jour de décembre 2026).

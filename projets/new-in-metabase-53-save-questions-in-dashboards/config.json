@@ -1,91 +1,64 @@
 {
-  "titre": "New in Metabase 53: Save questions in dashboards",
-  "source": "videos_en/036_Intermediaire_New_in_Metabase_53_Save_questions_in_dashboards.mp4",
-  "base": "http://localhost:3000",
-  "user": "demo@example.com",
-  "password": "Demo-Pass-2026!",
-  "locale": "fr-FR",
-  "viewport": {
-    "w": 1698,
-    "h": 954
-  },
-  "dpr": 1.4,
-  "chrome_ui_px": 87,
-  "start": "/dashboard/2",
-  "montage": {
-    "duree": 79.53,
-    "fenetre_largeur": 1502,
-    "fenetre_haut": 118,
-    "zoom_point_fixe": true,
-    "ecart_ancres_min": 0.02,
-    "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css, cy_css, facteur] ; point fixe = point_fixe_px du storyboard, CSS = (px-209, py-118) x 1698/1502 ; Z3 décalé à droite (bouton « … » 0.65 plus près du bord) ; QA : Z3 sort à 29,5-30,0 (fenêtre « Ajouter cette question à un tableau de bord » 0.65 plus large que le champ zoomé), Z2 sort juste avant la coupe de 23,52",
-    "zooms": [
-      [
-        12.87,
-        13.3,
-        17.44,
-        17.87,
-        807,
-        512,
-        1.732
-      ],
-      [
-        19.74,
-        20.35,
-        23.51,
-        23.52,
-        140,
-        428,
-        1.732
-      ],
-      [
-        27.7,
-        28.3,
-        29.5,
-        30.0,
-        1650,
-        0,
-        1.732
-      ],
-      [
-        46.78,
-        47.4,
-        52.7,
-        53.2,
-        807,
-        512,
-        1.732
-      ],
-      [
-        64.62,
-        65.27,
-        67.3,
-        67.87,
-        1558,
-        0,
-        1.732
-      ]
-    ],
-    "fondu_fin": [
-      74.5,
-      75.0
-    ],
-    "cartes": [
-      {
-        "image": "fin_fr.png",
-        "debut": 75.0,
-        "fin": 79.53,
-        "fondu": 0,
-        "fondu_entree": 0.5
-      }
-    ],
-    "_cartes": "carte de fin de l'original, « Subscribe » et sa flèche effacés (carte_fin.py) ; bulle face cam (0-74 s) non reproduite"
-  },
-  "voix": {
-    "fournisseur": "ElevenLabs",
-    "modele": "eleven_v4",
-    "voice_id": "i21CEl4V2LyRfaESBSjO",
-    "nom": "Clémence – Warm E-learning Instructor",
-    "tempo_max": 1.12
-  }
+ "titre": "Enregistrer une question dans un tableau de bord",
+ "_creation": "refonte 2026-12 (playlist Débutant, S6) : script original FR, prise calée sur la voix ; storyboard.json = instants cibles (mots de la voix)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "même géométrie que kpi-cards (fenêtre 1611 px à y=123), fond clair comme l'ancienne version de cette vidéo",
+ "viewport": {
+  "w": 1520,
+  "h": 786
+ },
+ "dpr": 1.5789,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "sans_bulle_url": true,
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "admin.demo"
+ },
+ "montage": {
+  "duree": 89.5,
+  "fenetre_largeur": 1611,
+  "fenetre_haut": 123,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    22.3,
+    22.9,
+    39.1,
+    39.7,
+    760,
+    391,
+    1.3
+   ],
+   [
+    62.5,
+    63.1,
+    76.9,
+    77.5,
+    760,
+    391,
+    1.3
+   ]
+  ],
+  "_zooms": "×1,3 en point fixe sur les fenêtres (enregistrement 22,3-39,7 ; rangement 62,5-77,5) ; sans bande de fond pour ×1,3 : cx CSS 484-1032, cy CSS 387-396 (fenêtre 1611 px à y=123)",
+  "fondu_fin": [
+   90.0,
+   90.5
+  ],
+  "_fondu_fin": "hors de la vidéo (89,5 s) : pas de fondu de fin, la carte de fin est ajoutée à l'intégration (défaut de composer.py : duree − 2,9 s)",
+  "_ancres": "anchors.json de la prise livrée : ancres 39,0 et 41,3 retardées de 0,6 s à la main (image filmée en retard sur le DOM : grille vide 0,3 s à l'ouverture du tableau de bord)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
 }

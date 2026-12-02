@@ -77,14 +77,14 @@ v = v.crop((0, 0, W, H))   # calé à gauche : le panneau « Affichage » reste 
 msk = Image.new('L', (W, H), 0); ImageDraw.Draw(msk).rounded_rectangle((0, 0, W - 1, H - 1), R, fill=255)
 el.paste(v, (x0, y0), msk)
 # disque (centre 431, 539) : logo de points Metabase, même motif et mêmes couleurs que la carte de titre (composer.py)
-motif = ["..o..", "ooxoo", "oxooo", "ooxoo", "oxoxo", "..o.."]
+motif = ["..o..", "xooox", "xxoxx", "xoxox", "xooox", "..o.."]
 pas, r = 26, 9
 cx0, cy0 = 431 - 2 * pas, 539 - 2.5 * pas
 for i, ligne in enumerate(motif):
     for j, ch in enumerate(ligne):
         if ch != '.':
             cx, cy = cx0 + j * pas, cy0 + i * pas
-            plein = ch == 'x' or (ch == 'o' and (i + j) % 2 == 0)
+            plein = ch == 'x'
             d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(80, 158, 227) if plein else (190, 215, 240))
 a = Image.new('L', (1920, 1080), 0); da = ImageDraw.Draw(a)
 da.ellipse((268, 376, 594, 704), fill=255); da.rounded_rectangle((982, 344, 1640, 720), 22, fill=255)

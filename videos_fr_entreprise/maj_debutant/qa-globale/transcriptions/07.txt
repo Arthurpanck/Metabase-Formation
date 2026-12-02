@@ -1,0 +1,123 @@
+ 0   1.08   3.42 Bonjour à tous !
+ 1   3.42   6.08 Je vous montre comment créer un graphique en barre.
+ 2   7.94   9.18 Pour l'exemple,
+ 3   9.38  10.86 j'utilise la table products,
+ 4  11.60  12.80 de la base d'exemple.
+ 5  14.46  17.46 Créons un graphique du nombre de produits par catégorie.
+ 6  19.26  21.48 Cliquez d'abord sur résumer.
+ 7  22.34  22.98 Deux options.
+ 8  23.62  26.20 Résumer par et regrouper par.
+ 9  26.20  27.62 Par défaut,
+10  27.94  29.14 résumer par utilise,
+11  29.76  30.64 nombre de lignes.
+12  30.94  32.04 Ideal pour compter.
+13  32.82  33.42 On le garde.
+14  35.34  37.34 Et regroupons par catégorie.
+15  39.32  41.56 Metabase génère le graphique en barre.
+16  42.74  43.70 Survoler les bars.
+17  44.30  44.76 Pour widget,
+18  45.18  47.26 on a 54 produits dans cette catégorie.
+19  49.94  51.26 Et pour gizmo,
+20  51.60  51.98 51.
+21  51.98  52.78 Puis,
+22  53.04  55.14 trions les bars pour mieux les comparer.
+23  56.10  57.84 Cliquez sur l'icône tableau,
+24  58.24  58.76 en bas.
+25  59.26  60.92 Puis sur l'entête nombre.
+26  62.20  63.74 Et triez par ordre décroissant.
+27  65.94  67.38 Revenez à la visualisation.
+28  68.50  69.72 Les catégories sont triées,
+29  69.98  71.10 plus faciles à comparer.
+30  73.64  77.32 Il y a par exemple un peu plus de widget que de gizmo.
+31  78.08  79.98 Rendons le graphique plus lisible.
+32  81.28  82.68 Cliquez sur l'engrenage,
+33  82.92  83.34 en bas.
+34  84.30  84.92 Sous données,
+35  85.42  86.32 changeons la couleur.
+36  88.28  89.44 Mettons-les en vert,
+37  89.64  90.18 par exemple.
+38  91.98  92.28 Puis,
+39  92.42  93.70 l'onglet affichage.
+40  94.22  94.54 Ici,
+41  94.96  97.18 une ligne d'objectif peut marquer une cible.
+42  98.40 100.30 On peut aussi afficher les valeurs.
+43 101.38 103.88 Le nombre exact s'affiche sur le graphique.
+44 104.78 105.34 Enfin,
+45 105.72 106.36 pour les axes,
+46 106.78 108.16 allez dans l'onglet axe.
+47 108.16 110.74 Changeons le libellé de l'axe Y.
+48 113.70 115.18 Sous axe Y,
+49 115.94 118.68 remplaçons le nombre par nombre de produits.
+50 119.68 122.44 Ces réglages rendent le graphique plus lisible et
+51 122.44 122.92 plus clair.
+52 125.10 125.84 Génial!
+53 126.26 127.70 Passons au bar empilé.
+54 128.80 131.00 Prenons une autre table de la base d'exemple.
+55 131.66 132.82 Pour empiler des bars,
+56 133.46 135.14 il faut deux regroupements.
+57 138.92 140.92 Voici la table Orders.
+58 141.86 144.84 Analisons les produits vendus par catégorie sur les
+59 144.84 146.12 quatre derniers trimestres.
+60 149.56 150.64 D'abord,
+61 151.10 151.86 filtrons les données.
+62 152.72 153.96 Cliquez sur Filtres.
+63 154.78 155.92 Pour created at,
+64 156.44 158.06 la date de commande.
+65 158.40 160.04 Choisissez 12 derniers mois.
+66 163.60 164.56 Appliquons-le.
+67 165.22 167.42 Cliquez de nouveau sur Résumé.
+68 168.16 169.70 Dans Résumé par,
+69 170.68 171.62 gardons nombre.
+70 173.44 175.38 Regroupons par catégorie.
+71 177.36 179.36 Puis par created at,
+72 179.76 181.20 au trimestre.
+73 183.86 184.42 Terminé.
+74 184.74 186.82 Metabase propose une courbe par défaut.
+75 187.30 187.94 Passons en bar.
+76 189.80 191.68 Cliquez sur Visualisation.
+77 192.32 193.62 Puis sur Bar.
+78 195.84 196.88 Super!
+79 196.88 201.32 Le graphique va de fin 2025 à octobre 2026.
+80 201.92 203.52 Pour ne voir que 2026,
+81 204.00 204.82 changez le filtre.
+82 206.10 207.22 Cliquez ici.
+83 208.50 209.88 Onglet actuel,
+84 210.38 211.08 puis année.
+85 211.70 212.32 L'année en cours.
+86 213.06 215.12 De janvier à décembre 2026.
+87 215.74 217.98 Un clic suffit pour mettre à jour le filtre.
+88 218.50 221.84 Les quatre trimestres de 2026 sont maintenant visibles.
+89 222.58 224.48 Pour comparer les catégories dans le temps,
+90 224.48 225.78 empilons les bars.
+91 227.22 230.70 On verra le total et sa répartition par catégorie.
+92 232.28 232.96 Pour empiler,
+93 233.42 234.62 cliquez sur cet engrenage.
+94 234.90 235.98 Ou sur celui-ci,
+95 236.32 236.58 en bas.
+96 238.56 239.70 Onglet affichage.
+97 241.48 244.46 Une option Empilement apparaît.
+98 245.36 246.98 Empiler ou Empiler,
+99 247.46 248.26 100%.
+100 248.26 248.90 Ici,
+101 249.26 250.16 prenons Empiler.
+102 250.78 252.24 J'affiche aussi les valeurs.
+103 252.24 254.52 Le total exact de chaque bar.
+104 257.40 259.48 Pour mieux distinguer les catégories,
+105 259.84 261.24 passons à l'onglet Donner.
+106 262.58 264.08 On peut changer leur couleur,
+107 264.44 266.74 ou les réordonner par glisser déposé.
+108 268.62 270.36 Je glisse du Hickey en bas.
+109 270.74 272.28 Je pourrais aussi changer sa couleur.
+110 274.38 275.28 Libre à vous.
+111 276.20 278.34 Pour changer le regroupement de l'axe X,
+112 278.80 282.44 glissez simplement Product Category au-dessus de Created
+113 282.44 283.64 At trimestre.
+114 287.08 289.74 Le graphique est groupé par catégorie,
+115 290.16 291.06 non par trimestre.
+116 292.32 293.52 Et voilà !
+117 294.08 294.94 Avec Metabase,
+118 295.30 297.14 personnaliser vos graphiques est simple.
+119 298.14 298.90 Essayez.
+120 299.40 301.28 Créer et personnaliser vos graphiques,
+121 301.42 302.06 c'est facile.
+122 302.92 304.24 Merci d'avoir regardé.

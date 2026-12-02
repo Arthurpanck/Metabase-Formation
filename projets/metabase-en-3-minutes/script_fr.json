@@ -1,0 +1,160 @@
+{
+ "_doc": "Vidéo d'ouverture de la playlist Débutant (création, fusion de « Metabase en 2 minutes » et de « Démo Metabase en 5 minutes »). Voix Clémence, vouvoiement, une réplique par phrase. Les « » marquent les libellés cités tels qu'affichés (Metabase 0.65.8, captures --explore) et ne sont pas lus ; texte_oral = texte synthétisé quand il diffère (nombres en toutes lettres). t = instants de la voix assemblée ; les gestes de scenes.js sont calés sur les mots (temps.json). QA (v5) : 35 répliques ; 4 répliques d'origine scindées à leur pause (même prise de voix, découpée dans la vidéo livrée), 3 nouvelles (n° 9, 15, 23) pour couvrir des suites de clics muettes.",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Bienvenue dans Metabase ! En trois minutes : une question, un graphique, un tableau de bord… et on le partage."
+  },
+  {
+   "t": 7.64,
+   "texte": "Notre fil rouge : une boutique en ligne. Ses commandes sont dans la base d'exemple."
+  },
+  {
+   "t": 13.22,
+   "texte": "Ouvrons la table des commandes : Orders."
+  },
+  {
+   "t": 16.32,
+   "texte": "Une ligne par commande. Un clic sur la colonne Total, puis « Somme au fil du temps »…"
+  },
+  {
+   "t": 22.22,
+   "texte": "… et voilà déjà un graphique : la valeur des commandes ne cesse de grimper !"
+  },
+  {
+   "t": 26.84,
+   "texte": "Un autre graphique ? Un clic suffit : des barres, une aire… ou de nouveau la courbe."
+  },
+  {
+   "t": 35.35,
+   "texte": "Enregistrons-la, avec un nom parlant…"
+  },
+  {
+   "t": 39.01,
+   "texte": "… dans la collection « Boutique Acme », et dans un nouveau tableau de bord : « Nos stats »."
+  },
+  {
+   "t": 44.95,
+   "texte": "Je le crée, je le sélectionne… et j'enregistre.",
+   "_qa": "nouvelle (QA) : couvre Créer / Sélectionner ce tableau de bord / Sauvegarder, muets avant"
+  },
+  {
+   "t": 50.25,
+   "texte": "Voici notre tableau de bord, avec son premier graphique. Je le sauvegarde."
+  },
+  {
+   "t": 55.11,
+   "texte": "Deuxième question : d'où viennent nos grosses commandes ? « Nouveau » : « Requête SQL », si vous aimez coder… ou « Question », sans une ligne de code."
+  },
+  {
+   "t": 65.81,
+   "texte": "Je pars des commandes, Orders, et je joins les clients :",
+   "_qa": "réplique 11 d'origine, 1re partie (clip scindé à la pause)"
+  },
+  {
+   "t": 72.8,
+   "texte": "People.",
+   "_qa": "réplique 11 d'origine, fin, posée sur le clic People"
+  },
+  {
+   "t": 73.92,
+   "texte": "Un filtre : je ne garde que les commandes dont le Total dépasse 100…",
+   "texte_oral": "Un filtre : je ne garde que les commandes dont le Total dépasse cent…"
+  },
+  {
+   "t": 78.98,
+   "texte": "« Supérieur à » 100… et j'ajoute le filtre.",
+   "texte_oral": "Supérieur à cent… et j'ajoute le filtre.",
+   "_qa": "nouvelle (QA) : couvre Supérieur à / 100 / Ajouter un filtre, muets avant"
+  },
+  {
+   "t": 82.87,
+   "texte": "… puis je compte le « Nombre de lignes », par État :",
+   "_qa": "réplique 13 d'origine, 1re partie"
+  },
+  {
+   "t": 90.03,
+   "texte": "State.",
+   "_qa": "réplique 13 d'origine, fin, posée sur le clic State"
+  },
+  {
+   "t": 91.29,
+   "texte": "« Visualiser »… et Metabase choisit tout seul une carte !"
+  },
+  {
+   "t": 95.63,
+   "texte": "Le Texas arrive en tête, avec 393 grosses commandes.",
+   "texte_oral": "Le Texas arrive en tête, avec trois cent quatre-vingt-treize grosses commandes."
+  },
+  {
+   "t": 100.55,
+   "texte": "J'enregistre cette carte, elle aussi, dans « Nos stats »."
+  },
+  {
+   "t": 106.49,
+   "texte": "Nos deux graphiques sont côte à côte. Je les agrandis à mon goût…"
+  },
+  {
+   "t": 113.81,
+   "texte": "… j'ajoute un filtre de date,",
+   "_qa": "réplique 18 d'origine, 1re partie"
+  },
+  {
+   "t": 116.56,
+   "texte": "… sur la colonne Created At…",
+   "_qa": "nouvelle (QA) : couvre Sélectionner… / Created At, muets avant"
+  },
+  {
+   "t": 120.48,
+   "texte": "relié aux deux graphiques…",
+   "_qa": "réplique 18 d'origine, fin, posée sur « Connexion automatique »"
+  },
+  {
+   "t": 124.44,
+   "texte": "… et je sauvegarde."
+  },
+  {
+   "t": 125.93,
+   "texte": "Et tout est interactif ! Sélectionnez une période sur la courbe…"
+  },
+  {
+   "t": 131.84,
+   "texte": "… et Metabase zoome dessus. Puis retour au tableau de bord."
+  },
+  {
+   "t": 136.1,
+   "texte": "Un clic sur le Texas : « Ventiler par… »,",
+   "_qa": "réplique 22 d'origine, 1re partie"
+  },
+  {
+   "t": 139.5,
+   "texte": "catégorie de produit.",
+   "_qa": "réplique 22 d'origine, fin, posée sur Catégorie / Product / Category"
+  },
+  {
+   "t": 144.21,
+   "texte": "Au Texas, les Gizmos se vendent le mieux. Un clic sur la barre : « Voir ces enregistrements »…"
+  },
+  {
+   "t": 151.21,
+   "texte": "… et voici les commandes, une à une. De la carte jusqu'au détail, sans écrire une requête !"
+  },
+  {
+   "t": 158.15,
+   "texte": "Le filtre de date, maintenant : « 12 derniers mois »… et tout le tableau de bord se met à jour.",
+   "texte_oral": "Le filtre de date, maintenant : « douze derniers mois »… et tout le tableau de bord se met à jour."
+  },
+  {
+   "t": 164.15,
+   "texte": "Reste à partager : « Exporter en PDF », « Créer un lien public »…"
+  },
+  {
+   "t": 169.23,
+   "texte": "… ou un abonnement : le tableau de bord arrive par e-mail, tous les jours."
+  },
+  {
+   "t": 176.08,
+   "texte": "Voilà : des données brutes au tableau de bord partagé, en quelques clics. À vous de jouer !"
+  }
+ ]
+}
