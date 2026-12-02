@@ -39,7 +39,8 @@ module.exports = (M) => {
     if (mot && fs.existsSync(f)) {
       MOTS[i] = MOTS[i] || JSON.parse(fs.readFileSync(f, 'utf8'));
       const cle = norm(mot.split(/\s+/)[0]);
-      const w = MOTS[i].find(x => norm(x.mot).startsWith(cle) || (cle.length > 3 && norm(x.mot).includes(cle)));
+      const pre = cle.slice(0, 4);   // 4 lettres : Whisper écrit « tirer » pour « tiret », « événement » pour « Événements »
+      const w = MOTS[i].find(x => norm(x.mot).startsWith(pre));
       if (w) return +(r.t + w.debut + dt).toFixed(2);
       log('mot introuvable', i + 1, mot);
     }
@@ -155,9 +156,9 @@ module.exports = (M) => {
       await taper(T(17, 'hausse', -0.2), 'Hausse des prix catalogue d’environ 45 %', 40);
       const icone = dlg.getByLabel('Icône');
       await clickAt(T(18, 'icône'), icone, { dur: 0.6, ox: 0.3 });
-      await clickAt(T(18, 'icône', 0.8), p.getByRole('option', { name: /Infos/ }), { dur: 0.5 });
+      await clickAt(T(18, 'icône', 0.5), p.getByRole('option', { name: /Infos/ }), { dur: 0.4 });
       await shot('formulaire_rempli');
-      await clickAt(T(18, 'Créer'), dlg.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.6 });
+      await clickAt(T(18, 'Créer', 0.4), dlg.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.6 });
       const marq = p.getByRole('button', { name: 'Nouvelle grille tarifaire' });
       await marq.waitFor({ timeout: 15000 });
       await shot('cree');
@@ -198,10 +199,10 @@ module.exports = (M) => {
       await clickAt(T(24, 'ajoute'), dlg.getByRole('button', { name: 'Créer un événement' }), { dur: 0.8 });
       const f = p.getByRole('dialog').filter({ hasText: 'Nouvel événement' });
       await f.getByLabel('Nom de l’événement').waitFor();
-      await taper(T(24, 'Promotion'), 'Promotion de printemps', 45);
-      await clickAt(T(24, 'mai', -0.6), f.getByLabel('Date', { exact: true }), { dur: 0.5, ox: 0.3 });
+      await taper(T(24, 'Promotion'), 'Promotion de printemps', 40);
+      await clickAt(T(24, 'mai'), f.getByLabel('Date', { exact: true }), { dur: 0.4, ox: 0.3 });
       await p.keyboard.press('Control+a');
-      await taper(T(24, 'mai', -0.1), 'mai 10, 2027', 50);
+      await taper(T(24, 'mai', 0.4), 'mai 10, 2027', 45);
       await p.keyboard.press('Tab');
       await shot('promotion');
       await clickAt(T(24, 'explique'), f.getByRole('button', { name: 'Créer', exact: true }), { dur: 0.6 });
@@ -217,11 +218,11 @@ module.exports = (M) => {
       await m.getByLabel('Description').waitFor();
       await shot('modifier');
       await clickAt(T(26, 'description'), m.getByLabel('Description'), { dur: 0.6, ox: 0.3, oy: 0.3 });
-      await taper(T(26, 'description', 0.4), 'Paiements impossibles pendant 36 heures.', 40);
-      await clickAt(T(26, 'Avertissement', -0.5), m.getByLabel('Icône'), { dur: 0.6, ox: 0.3 });
-      await clickAt(T(26, 'Avertissement', 0.4), p.getByRole('option', { name: /Avertissement/ }), { dur: 0.5 });
+      await taper(T(26, 'description', 0.2), 'Paiements impossibles pendant 36 heures.', 22);
+      await clickAt(T(26, 'Avertissement', 0.2), m.getByLabel('Icône'), { dur: 0.4, ox: 0.3 });
+      await clickAt(T(26, 'Avertissement', 0.9), p.getByRole('option', { name: /Avertissement/ }), { dur: 0.4 });
       await shot('modifier_rempli');
-      await clickAt(T(26, 'Mettre'), m.getByRole('button', { name: 'Mettre à jour' }), { dur: 0.6 });
+      await clickAt(T(26, 'Mettre', 0.7), m.getByRole('button', { name: 'Mettre à jour' }), { dur: 0.6 });
       await m.waitFor({ state: 'hidden' });
       await liste.getByRole('link', { name: 'Panne du site de paiement' }).waitFor();
       await shot('modifie');

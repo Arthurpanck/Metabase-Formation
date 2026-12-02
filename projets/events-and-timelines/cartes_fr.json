@@ -1,0 +1,56 @@
+{
+ "_doc": "Textes des cartes (montage.cartes). Les répliques de la voix (script_fr.json) disent la même chose : garder les deux cohérents.",
+ "question_bulle": "Que s'est-il passé en janvier ?",
+ "plan_titre": "Au programme",
+ "plan": [
+  "Événement et chronologie : de quoi parle-t-on ?",
+  "Créer un événement depuis un graphique",
+  "Depuis une collection : créer, modifier, archiver",
+  "Sur un tableau de bord : afficher, masquer",
+  "Idées d'utilisation et récapitulatif"
+ ],
+ "sections": [
+  "Événement et chronologie",
+  "Créer un événement depuis un graphique",
+  "Depuis une collection : créer, modifier, archiver",
+  "Sur un tableau de bord : afficher, masquer",
+  "Idées d'utilisation"
+ ],
+ "evenement": {
+  "titre": "Un événement",
+  "date": "1 janvier 2027",
+  "nom": "Nouvelle grille tarifaire",
+  "description": "Hausse des prix catalogue d'environ 45 %",
+  "etiquettes": {"date": "date", "nom": "nom", "description": "description", "icone": "icône"},
+  "graphique": "Affiché sur les graphiques temporels",
+  "graphique_detail": "une icône sous l'axe, une ligne verticale au survol"
+ },
+ "chronologie": {
+  "collection": "Collection « Ventes »",
+  "contenu_collection": ["Questions", "Tableaux de bord"],
+  "titre": "Chronologie « Événements commerciaux »",
+  "alias": "« timeline » dans l'interface",
+  "evenements": ["Lancement de la gamme Pro", "Nouvelle grille tarifaire", "Panne du site de paiement"],
+  "autre_collection": "Collection « Technique »",
+  "autre": "Chronologie « Incidents »",
+  "droits_titre": "Qui voit quoi ?",
+  "droit_voir": "Accès « Voir » à la collection : voit les événements",
+  "droit_gerer": "Accès « Gérer » : ajoute, modifie, archive"
+ },
+ "idees_titre": "Quels événements noter ?",
+ "idees": [
+  ["Lancement de produit", "Nouvelle gamme, nouvelle fonctionnalité"],
+  ["Promotion", "Soldes, campagne, code promo"],
+  ["Incident", "Panne du site, rupture de stock"],
+  ["Changement de prix", "Nouvelle grille, hausse des frais de port"]
+ ],
+ "conseils": "Une chronologie par sujet · dans la collection de l'équipe · des descriptions courtes",
+ "recap_titre": "En résumé",
+ "recap": [
+  "Un événement : une date, un nom, une description, une icône",
+  "Rangé dans une chronologie, elle-même dans une collection",
+  "Créé depuis un graphique (icône calendrier) ou une collection",
+  "Modifié ou archivé depuis son menu « … »",
+  "Tableau de bord : menu « … » > Événements pour afficher ou masquer"
+ ]
+}

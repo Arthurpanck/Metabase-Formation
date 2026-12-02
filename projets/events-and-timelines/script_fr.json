@@ -1,0 +1,247 @@
+{
+ "_doc": "Rédaction voyante (écran FR réel Metabase 0.65.8, planches contexte, captures --explore). 39 répliques, même ordre et mêmes créneaux que storyboard.json ; « » = libellés visibles à l'écran, retirés du texte lu ; le bouton « … » est dit « menu trois points » (texte_oral) ; texte_oral aussi pour les pourcentages et « 1er » ; la voix dit « chronologie » et signale une fois (réplique 8) que l'interface dit aussi timeline ; vouvoiement / 1re personne.",
+ "repliques": [
+  {
+   "t": 0.4,
+   "fin": 3.43,
+   "segment": "A",
+   "texte": "Voici le tableau de bord des ventes d'une boutique en ligne."
+  },
+  {
+   "t": 4.18,
+   "fin": 10.35,
+   "segment": "A",
+   "texte": "En janvier 2027, le chiffre d'affaires bondit de plus de 50 %. Le panier moyen aussi.",
+   "texte_oral": "En janvier 2027, le chiffre d'affaires bondit de plus de 50 pour cent. Le panier moyen aussi."
+  },
+  {
+   "t": 10.8,
+   "fin": 16.57,
+   "segment": "A",
+   "texte": "Que s'est-il passé ce mois-là ? Aujourd'hui, l'équipe le sait. Dans six mois, qui s'en souviendra ?"
+  },
+  {
+   "t": 17.42,
+   "fin": 21.7,
+   "segment": "A",
+   "texte": "Les événements servent à ça : noter ce qui s'est passé, sur vos graphiques."
+  },
+  {
+   "t": 23.0,
+   "fin": 34.25,
+   "segment": "B",
+   "texte": "Au programme : ce qu'est un événement et une chronologie ; en créer depuis un graphique ; les gérer depuis une collection ; les afficher sur un tableau de bord ; des idées d'utilisation."
+  },
+  {
+   "t": 36.15,
+   "fin": 40.78,
+   "segment": "C",
+   "texte": "Un événement, c'est une date, un nom, une description et une icône."
+  },
+  {
+   "t": 41.23,
+   "fin": 48.59,
+   "segment": "C",
+   "texte": "Metabase l'affiche sur les graphiques temporels : une icône sous l'axe, à sa date, et une ligne verticale au survol."
+  },
+  {
+   "t": 49.04,
+   "fin": 57.26,
+   "segment": "C",
+   "texte": "Les événements sont rangés dans des chronologies, que l'interface appelle aussi timeline. Par exemple, une pour les ventes, une pour les incidents."
+  },
+  {
+   "t": 57.71,
+   "fin": 64.67,
+   "segment": "C",
+   "texte": "Une chronologie est rangée dans une collection, comme une question. Ici, « Événements commerciaux », dans « Ventes »."
+  },
+  {
+   "t": 65.12,
+   "fin": 71.9,
+   "segment": "C",
+   "texte": "Qui les voit ? Toute personne qui a accès à la collection. Pour en ajouter ou les modifier, il faut pouvoir la gérer."
+  },
+  {
+   "t": 72.8,
+   "fin": 75.02,
+   "segment": "D",
+   "texte": "Créons un événement depuis un graphique."
+  },
+  {
+   "t": 75.92,
+   "fin": 80.49,
+   "segment": "E",
+   "texte": "Sur le tableau de bord, je clique sur le titre du graphique : la question s'ouvre."
+  },
+  {
+   "t": 82.14,
+   "fin": 86.17,
+   "segment": "E",
+   "texte": "En bas à droite, l'icône calendrier ouvre le panneau des événements."
+  },
+  {
+   "t": 86.92,
+   "fin": 93.55,
+   "segment": "E",
+   "texte": "La chronologie « Événements commerciaux » a déjà trois événements. Mais elle est décochée, et rien n'explique janvier."
+  },
+  {
+   "t": 94.0,
+   "fin": 96.48,
+   "segment": "E",
+   "texte": "Je clique sur « Créer un événement »."
+  },
+  {
+   "t": 97.33,
+   "fin": 100.05,
+   "segment": "E",
+   "texte": "Le nom : « Nouvelle grille tarifaire »."
+  },
+  {
+   "t": 101.3,
+   "fin": 104.57,
+   "segment": "E",
+   "texte": "La date : le 1er janvier 2027.",
+   "texte_oral": "La date : le premier janvier 2027."
+  },
+  {
+   "t": 105.62,
+   "fin": 109.51,
+   "segment": "E",
+   "texte": "Une description : hausse des prix d'environ 45 %.",
+   "texte_oral": "Une description : hausse des prix d'environ 45 pour cent."
+  },
+  {
+   "t": 111.56,
+   "fin": 113.7,
+   "segment": "E",
+   "texte": "Une icône, puis « Créer »."
+  },
+  {
+   "t": 115.35,
+   "fin": 122.37,
+   "segment": "E",
+   "texte": "L'événement apparaît sous l'axe, pile sur le bond de janvier, avec les trois autres : Metabase a coché la chronologie."
+  },
+  {
+   "t": 123.22,
+   "fin": 126.0,
+   "segment": "E",
+   "texte": "Au survol, son nom et sa date s'affichent."
+  },
+  {
+   "t": 126.45,
+   "fin": 134.37,
+   "segment": "E",
+   "texte": "Pour le voir aussi sur le tableau de bord, j'enregistre la question avec ses événements : « Sauvegarder », « Remplacer la question d’origine »."
+  },
+  {
+   "t": 136.47,
+   "fin": 139.09,
+   "segment": "F",
+   "texte": "Deuxième méthode : depuis la collection."
+  },
+  {
+   "t": 139.99,
+   "fin": 146.63,
+   "segment": "G",
+   "texte": "Dans « Ventes », l'icône calendrier en haut à droite ouvre la chronologie, du plus récent au plus ancien."
+  },
+  {
+   "t": 147.48,
+   "fin": 152.78,
+   "segment": "G",
+   "texte": "J'ajoute « Promotion de printemps », le 10 mai 2027 : elle explique le pic de mai."
+  },
+  {
+   "t": 154.63,
+   "fin": 159.74,
+   "segment": "G",
+   "texte": "Pour corriger un événement : son menu « … », puis « Modifier l’événement ».",
+   "texte_oral": "Pour corriger un événement : son menu trois points, puis Modifier l'événement."
+  },
+  {
+   "t": 160.69,
+   "fin": 165.32,
+   "segment": "G",
+   "texte": "J'ajoute une description, l'icône « Avertissement », et « Mettre à jour »."
+  },
+  {
+   "t": 167.17,
+   "fin": 171.82,
+   "segment": "G",
+   "texte": "Webinaire annulé : menu « … », puis « Archiver l’événement ».",
+   "texte_oral": "Webinaire annulé : menu trois points, puis Archiver l'événement."
+  },
+  {
+   "t": 173.27,
+   "fin": 178.21,
+   "segment": "G",
+   "texte": "Il est masqué, pas supprimé : « Afficher les événements archivés » le retrouve."
+  },
+  {
+   "t": 179.71,
+   "fin": 181.9,
+   "segment": "H",
+   "texte": "Voyons le résultat sur le tableau de bord."
+  },
+  {
+   "t": 182.8,
+   "fin": 189.78,
+   "segment": "I",
+   "texte": "Le chiffre d'affaires affiche ses événements : le bond de janvier, le pic de mai, le creux de juin. Tout s'explique."
+  },
+  {
+   "t": 190.53,
+   "fin": 196.13,
+   "segment": "I",
+   "texte": "Les deux autres graphiques n'en montrent pas. Menu « … » du tableau de bord, puis « Événements ».",
+   "texte_oral": "Les deux autres graphiques n'en montrent pas. Menu trois points du tableau de bord, puis Événements."
+  },
+  {
+   "t": 197.18,
+   "fin": 204.21,
+   "segment": "I",
+   "texte": "Le tiret veut dire : sur certains graphiques seulement. Je coche : janvier apparaît sur le panier moyen."
+  },
+  {
+   "t": 205.46,
+   "fin": 209.14,
+   "segment": "I",
+   "texte": "Pour un seul graphique : le menu « … » de sa carte.",
+   "texte_oral": "Pour un seul graphique : le menu trois points de sa carte."
+  },
+  {
+   "t": 209.99,
+   "fin": 216.15,
+   "segment": "I",
+   "texte": "Ces choix s'effacent si vous rechargez la page. Pour changer ce que tout le monde voit, enregistrez la question."
+  },
+  {
+   "t": 218.05,
+   "fin": 224.16,
+   "segment": "J",
+   "texte": "Quels événements noter ? Un lancement de produit, une promotion, un incident, un changement de prix."
+  },
+  {
+   "t": 224.61,
+   "fin": 232.37,
+   "segment": "J",
+   "texte": "Une chronologie par sujet, dans la collection de l'équipe, des descriptions courtes : dans un an, on saura pourquoi la courbe a bougé."
+  },
+  {
+   "t": 233.27,
+   "fin": 240.58,
+   "segment": "K",
+   "texte": "En résumé : un événement marque une date sur vos graphiques. Il vit dans une chronologie, rangée dans une collection."
+  },
+  {
+   "t": 241.03,
+   "fin": 250.07,
+   "segment": "K",
+   "texte": "On le crée depuis un graphique ou une collection, le modifie ou l'archive par son menu. Sur un tableau de bord, le menu « … » le montre ou le masque.",
+   "texte_oral": "On le crée depuis un graphique ou une collection, le modifie ou l'archive par son menu. Sur un tableau de bord, le menu trois points le montre ou le masque."
+  }
+ ]
+}
