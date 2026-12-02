@@ -1,0 +1,197 @@
+{
+ "_doc": "Doublage FR de « Metabase concepts | Getting started with Metabase » (voix Clémence). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou instant d'un mot de transcription_en.json quand une phrase longue est découpée. Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.5.1) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Écrit en voyant les 40 planches de travail/metabase-concepts/contexte/.",
+ "repliques": [
+  {
+   "t": 0.0,
+   "texte": "Metabase permet d'interroger vos données : combien de clients avons-nous ? Quel est notre chiffre d'affaires ?"
+  },
+  {
+   "t": 8.56,
+   "texte": "Et de créer des visualisations et des rapports."
+  },
+  {
+   "t": 12.44,
+   "texte": "Dans Metabase, vous utiliserez surtout les tableaux de bord."
+  },
+  {
+   "t": 17.62,
+   "texte": "Comme des rapports, ils réunissent graphiques, et parfois texte ou images."
+  },
+  {
+   "t": 23.28,
+   "texte": "Créez-en un pour les indicateurs de l'entreprise,"
+  },
+  {
+   "t": 26.8,
+   "texte": "pour les ventes, pour la performance d'une campagne marketing… à vous de voir."
+  },
+  {
+   "t": 32.9,
+   "texte": "Un tableau de bord rassemble ainsi des graphiques liés en un rapport."
+  },
+  {
+   "t": 39.5,
+   "texte": "Les tableaux de bord ont aussi des filtres, qui pilotent les données affichées."
+  },
+  {
+   "t": 45.22,
+   "texte": "Par exemple, dans « Période », je choisis « 12 derniers mois », puis, côté catégories de produit, Gadget et Gizmo."
+  },
+  {
+   "t": 55.26,
+   "texte": "Désormais, chaque graphique du tableau de bord ne montre que les gadgets et gizmos des 12 derniers mois."
+  },
+  {
+   "t": 63.48,
+   "texte": "Pour créer un tableau de bord, on part d'un graphique."
+  },
+  {
+   "t": 68.04,
+   "texte": "Dans Metabase, on les appelle des questions : ce sont des questions sur vos données."
+  },
+  {
+   "t": 74.6,
+   "texte": "On parle aussi de requêtes."
+  },
+  {
+   "t": 76.78,
+   "texte": "Combien de produits vendus par catégorie, sur l'année ?"
+  },
+  {
+   "t": 81.04,
+   "texte": "Il y a deux façons de poser une question dans Metabase."
+  },
+  {
+   "t": 85.98,
+   "texte": "Vous pouvez créer une question avec l'éditeur graphique, en assemblant la requête bloc par bloc :"
+  },
+  {
+   "t": 93.62,
+   "texte": "choisir les données de départ, ajouter des filtres, résumer, et plus encore."
+  },
+  {
+   "t": 99.48,
+   "texte": "Par exemple : la table Orders sur les 12 derniers mois, puis le « Nombre de lignes » par mois et par catégorie de produit."
+  },
+  {
+   "t": 109.16,
+   "texte": "La requête est prête ? Cliquez sur « Visualiser », puis changez le type de graphique et ses réglages à votre goût."
+  },
+  {
+   "t": 118.32,
+   "texte": "Graphique prêt ? Sauvegardez-le dans un tableau de bord."
+  },
+  {
+   "t": 123.9,
+   "texte": "Vous pouvez aussi écrire une « Requête SQL », avec les mêmes options de visualisation."
+  },
+  {
+   "t": 130.38,
+   "texte": "Mais nul besoin de savoir ce qu'est SQL pour utiliser Metabase."
+  },
+  {
+   "t": 135.36,
+   "texte": "D'ailleurs, l'éditeur graphique vous offre bien plus de fonctions que SQL, comme l'exploration des données."
+  },
+  {
+   "t": 143.48,
+   "texte": "Revenons à ma question de l'éditeur."
+  },
+  {
+   "t": 146.76,
+   "texte": "Je clique sur une barre, puis « Voir ces enregistrements » : voici chaque commande, pour creuser mes données."
+  },
+  {
+   "t": 155.18,
+   "texte": "Bref : une question, une visualisation, et si vous voulez, sauvegardez-la dans un tableau de bord."
+  },
+  {
+   "t": 162.86,
+   "texte": "Ajoutez d'autres graphiques pour étoffer votre tableau de bord."
+  },
+  {
+   "t": 167.78,
+   "texte": "Autre concept clé de Metabase : les modèles."
+  },
+  {
+   "t": 171.22,
+   "texte": "Des jeux de données dérivés et nettoyés : un meilleur point de départ que les données brutes."
+  },
+  {
+   "t": 178.74,
+   "texte": "Par exemple, un modèle « Réponses à l'enquête », qui réunit les infos d'un client,"
+  },
+  {
+   "t": 185.64,
+   "texte": "son abonnement, son historique d'achats et ses réponses, le tout réuni en un seul endroit."
+  },
+  {
+   "t": 193.66,
+   "texte": "Pas besoin de modèles pour débuter avec Metabase ; mais une fois vos besoins en rapports bien cernés, ils deviennent très utiles."
+  },
+  {
+   "t": 204.22,
+   "texte": "Autre concept utile : les métriques."
+  },
+  {
+   "t": 207.14,
+   "texte": "Des calculs enregistrés, réutilisables, au-delà d'une somme ou d'une moyenne."
+  },
+  {
+   "t": 213.16,
+   "texte": "Prenez le « Score de satisfaction client » de votre entreprise :"
+  },
+  {
+   "t": 217.72,
+   "texte": "créez cette métrique une fois,"
+  },
+  {
+   "t": 219.96,
+   "texte": "et chacun l'utilisera dans l'éditeur pour ses propres graphiques, comme ce score par plan."
+  },
+  {
+   "t": 229.38,
+   "texte": "Dans Metabase, tableaux de bord, questions, modèles et métriques se rangent dans des collections."
+  },
+  {
+   "t": 237.34,
+   "texte": "Voyez-les comme les dossiers de votre ordinateur."
+  },
+  {
+   "t": 241.86,
+   "texte": "Celle-ci contient plusieurs tableaux de bord, et une métrique."
+  },
+  {
+   "t": 246.78,
+   "texte": "Et chaque tableau de bord contient plusieurs graphiques."
+  },
+  {
+   "t": 251.34,
+   "texte": "Vous avez aussi « Votre collection personnelle », réservée à vous et à l'administrateur."
+  },
+  {
+   "t": 257.74,
+   "texte": "Voici la mienne : ici, on peut tout essayer."
+  },
+  {
+   "t": 261.48,
+   "texte": "Par exemple, prenez la question d'un collègue,"
+  },
+  {
+   "t": 264.88,
+   "texte": "changez l'affichage, ajoutez un filtre, et enregistrez-la dans votre collection personnelle."
+  },
+  {
+   "t": 271.53,
+   "texte": "L'original reste intact, et vos modifications ne sont visibles que par vous."
+  },
+  {
+   "t": 278.66,
+   "texte": "Voilà : questions, tableaux de bord, modèles, métriques et collections sont les piliers de Metabase."
+  },
+  {
+   "t": 287.4,
+   "texte": "Davantage de ressources dans la description de la vidéo. À vos tableaux de bord !"
+  }
+ ]
+}

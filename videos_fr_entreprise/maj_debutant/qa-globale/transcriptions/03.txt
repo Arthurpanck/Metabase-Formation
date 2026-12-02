@@ -1,0 +1,110 @@
+ 0   0.00   0.76 Bonjour à tous,
+ 1   1.38   4.14 voyons ensemble comment interroger vos données avec
+ 2   4.14   4.84 l'éditeur.
+ 3   6.40   7.22 Dans Metabase,
+ 4   7.52   8.80 on dit poser une question.
+ 5   9.48  11.12 Vous avez sûrement une question métier.
+ 6  13.08  14.82 Et c'est comme assembler des blocs.
+ 7  16.08  17.12 Choisissez vos données,
+ 8  17.62  18.14 filtrez-les,
+ 9  18.66  19.58 puis agrégez-les.
+10  20.00  20.78 C'est résumé.
+11  21.84  22.88 Il y en a d'autres.
+12  23.40  23.62 TRI,
+13  24.04  25.12 colonne personnalisée,
+14  25.52  26.16 jointure,
+15  26.78  29.32 combinez-les dans l'ordre voulu plusieurs fois par
+16  29.32  29.66 question.
+17  30.00  31.60 C'est la force de l'éditeur.
+18  33.84  34.56 Par exemple,
+19  35.28  35.78 filtrez,
+20  36.22  36.72 résumé,
+21  37.08  38.24 joindre une autre table,
+22  38.68  39.92 résumé ce résultat,
+23  40.32  41.62 et finir par un filtre.
+24  42.34  45.16 Chaque étape part du résultat de la précédente.
+25  45.98  46.36 Ici,
+26  46.66  48.12 nous verrons les opérations de base,
+27  48.60  50.14 filtrez et résumé.
+28  51.36  52.94 Passons à Metabase.
+29  53.54  54.62 Nous sommes sur l'accueil.
+30  55.02  55.86 En haut à droite,
+31  56.24  57.32 cliquez sur Nouveau,
+32  57.52  58.40 puis Question.
+33  60.38  61.46 Choisissez vos données.
+34  63.00  64.08 Avec Parcourir Tous,
+35  64.52  65.84 partez des éléments récents,
+36  66.02  68.26 d'une table ou d'une question enregistrée.
+37  71.52  72.94 Selon vos autorisations,
+38  73.50  74.48 des choix peuvent manquer.
+39  75.80  76.70 Pour cet exemple,
+40  77.26  80.68 je prends la table Products de la base Simple Database.
+41  82.88  84.14 Voici l'éditeur.
+42  84.60  86.76 On y retrouve tous les blocs vus tout à l'heure.
+43  88.48  89.44 Donnez Choisis.
+44  89.92  92.38 Cliquez sur le triangle à droite pour un aperçu de
+45  92.38  92.80 la table.
+46  93.34  94.20 A chaque étape,
+47  94.46  96.48 ce bouton montre l'évolution de vos données.
+48  99.66 100.66 Notre question.
+49 101.42 104.02 Quelle est le total des ventes par catégorie de produits
+50 104.02 105.36 sur les trois derniers mois?
+51 108.08 108.94 D'abord,
+52 109.42 110.24 filtrons nos données.
+53 111.02 111.86 Fermez la perçu,
+54 112.72 114.24 cliquez dans la zone Filtre,
+55 114.62 116.40 puis choisissez la colonne à filtrer.
+56 119.60 121.22 Choisissons Created At,
+57 121.62 122.98 puis Trois derniers mois.
+58 124.38 125.86 Additionnons maintenant les prix,
+59 126.26 127.94 ventilés par catégorie de produits.
+60 129.84 131.38 Cliquez dans Résumer.
+61 132.02 134.96 Le menu fonction de base propose de quoi agriger vos
+62 134.96 135.22 données.
+63 137.48 139.54 Il nous faut le total des ventes.
+64 139.98 141.14 Choisissons Somme 2,
+65 141.36 142.22 puis Price.
+66 142.92 143.32 Ensuite,
+67 143.78 145.34 regroupons par la colonne Category.
+68 148.20 150.02 Cliquez sur Visualiser.
+69 150.48 153.48 Métabase calcule le résultat et choisissez le graphique
+70 153.48 154.42 le plus adapté,
+71 154.70 155.62 ici en barre.
+72 157.18 159.10 Passez ici en vue Tableau,
+73 159.32 162.72 puis cliquez sur l'entête Somme 2 Price pour trier
+74 162.72 163.84 par ordre décroissant.
+75 165.50 167.10 De retour au graphique,
+76 167.42 168.44 les bars sont triés.
+77 170.12 172.40 Réglez le graphique avec la roue dentée.
+78 172.40 174.34 Et pour changer de type,
+79 174.88 175.84 Visualisation.
+80 176.62 178.54 Prenons Bar Horizontale.
+81 179.24 181.30 Pour voir les produits d'une catégorie,
+82 181.64 182.72 cliquez sur sa barre,
+83 183.08 185.24 puis sur Voir ses enregistrements.
+84 188.34 189.56 Voici les produits.
+85 190.34 191.54 Notez le filtre ajouté.
+86 194.30 195.64 Revenons en arrière,
+87 195.98 199.10 puis ouvrons l'éditeur avec le bouton Éditeur.
+88 199.98 200.94 Les boutons Plus,
+89 201.22 201.90 juste à côté,
+90 202.32 204.46 ajoutent d'autres filtres ou résumés.
+91 205.56 207.02 Pour filtrer les données résumées,
+92 207.28 208.40 cliquez sur Filter,
+93 208.74 209.14 en bas.
+94 211.02 212.72 Un nouveau bloc filtre apparaît.
+95 214.24 215.44 Deux colonnes seulement.
+96 215.90 217.56 Category et Somme de Price.
+97 218.16 219.54 Elles viennent des données agrégées.
+98 221.64 222.64 Par exemple,
+99 223.16 224.58 filtrons Somme de Price,
+100 225.42 226.78 supérieur à 200.
+101 226.78 228.14 Ajoutez le filtre,
+102 228.58 229.68 puis ouvrez la perçue.
+103 230.30 230.90 Résultat,
+104 231.26 233.48 seuls deux catégories passent ce filtre.
+105 234.32 234.66 Voilà,
+106 235.24 236.98 vous savez poser une question dans Metabase.
+107 237.34 237.68 Simple,
+108 238.00 238.46 non ?
+109 239.28 243.16 Merci d'avoir regardé et à bientôt !

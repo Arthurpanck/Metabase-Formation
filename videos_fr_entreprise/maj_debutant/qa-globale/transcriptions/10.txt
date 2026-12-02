@@ -1,0 +1,36 @@
+ 0   0.00   2.46 Bonjour et bon retour sur Metabase.
+ 1   2.86   5.48 Voyons comment un tableau croisé dynamique rend les
+ 2   5.48   6.54 données plus lisibles.
+ 3   9.96  14.16 On veut le chiffre d'affaires annuel hors-tax,
+ 4  14.84  16.48 par état et par catégorie.
+ 5  19.52  22.46 On part de la table des commandes pour construire
+ 6  22.46  23.06 ce résumé.
+ 7  25.08  33.34 La somme du sous-total regroupé par année,
+ 8  33.68  47.98 puis par catégorie de produit et enfin par état.
+ 9  52.48  54.82 On lance la requête avec visualisé.
+10  55.36  55.90 Tout y est,
+11  56.22  58.14 mais ce tableau est difficile à lire.
+12  61.30  63.26 Cliquons sur Visualisation,
+13  63.92  67.20 puis sur Tableau croisé dynamique.
+14  70.98  73.08 Metabase crée aussitôt le tableau.
+15  73.64  76.00 Les états et les années forment les lignes.
+16  76.62  79.88 Sur deux niveaux d'entête et les catégories forment
+17  79.88  80.56 les colonnes.
+18  86.38  89.18 Chaque ligne a son total dans la colonne de droite.
+19  89.18  90.60 Toto des lignes.
+20  90.88  92.00 Et tout en bas,
+21  92.50  96.38 la ligne des toto généraux donne les toto des colonnes.
+22 100.18 103.14 Pour masquer ou afficher une partie du détail,
+23 103.52 105.60 on clique sur les signes moins et plus.
+24 107.14 107.96 Ou bien,
+25 108.74 109.78 dans le panneau de gauche,
+26 110.16 113.26 on ouvre les options du champ des états et on désactive
+27 113.26 114.36 afficher les toto.
+28 117.52 119.12 Puis on les réactive.
+29 124.54 125.22 Utile,
+30 125.68 127.88 mais une autre disposition peut en dire plus.
+31 128.86 129.48 Par exemple,
+32 129.84 133.10 on peut préférer les états en colonne et les catégories
+33 133.10 134.58 et les années en ligne.
+34 142.08 145.10 La meilleure dépend du problème que vous cherchez
+35 145.10 145.70 à résoudre.

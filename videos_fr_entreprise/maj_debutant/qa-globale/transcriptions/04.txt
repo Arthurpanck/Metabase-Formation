@@ -1,0 +1,138 @@
+ 0   0.00   1.98 Bonjour à tous !
+ 1   1.98   2.54 Aujourd'hui,
+ 2   2.74   4.90 on apprend à filtrer ces données comme un pro.
+ 3   6.82   9.74 Nouveau sur Metabase ou déjà initié ?
+ 4   9.74  10.96 Cette vidéo est pour vous.
+ 5  12.10  14.48 Vous verrez comment retrouver facilement l'information
+ 6  14.48  16.34 voulu dans d'immenses tables.
+ 7  19.08  22.58 Voici la table compte qu'on trouve dans Simple Database.
+ 8  23.76  26.54 On y trouve des colonnes comme le prénom,
+ 9  26.54  29.10 l'abonnement actif,
+10  29.52  30.76 le nombre de licences,
+11  31.18  31.76 la date,
+12  32.22  32.90 créer le,
+13  33.34  33.62 etc.
+14  34.54  37.34 Utilisons quelques filtres et voyons ce qu'on découvre.
+15  39.18  39.78 Imaginons,
+16  40.28  42.70 on veut tous les comptes à abonnement actif.
+17  43.34  44.36 C'est simple.
+18  44.90  48.26 La colonne m'a que des 1 pour vrai et des 0 pour faux.
+19  48.80  50.42 Cliquez sur n'importe quel 1.
+20  50.90  52.28 On veut les comptes actifs.
+21  52.28  54.54 Un petit menu s'ouvre,
+22  54.92  56.16 filtré par cette valeur,
+23  56.64  57.66 avec 2 signes,
+24  57.88  59.06 égal et différent.
+25  59.72  61.36 Cliquez sur le signe égal.
+26  62.10  63.32 Nos données sont filtrées.
+27  64.30  67.28 On obtient les 464 comptes actifs.
+28  68.30  70.08 Cherchons maintenant tous les clés.
+29  72.22  73.62 Retirons ce filtre.
+30  74.04  75.00 Cliquez sur prénom,
+31  75.48  77.20 puis filtrer par cette colonne.
+32  77.80  80.62 Un menu déroulant permet de choisir comment filtrer.
+33  81.32  82.00 On a,
+34  82.10  82.60 est,
+35  82.86  83.56 n'est pas,
+36  83.86  85.44 contient et d'autre.
+37  85.86  86.10 Ici,
+38  86.40  88.84 on garde est et on tape clé,
+39  89.34  91.12 puis ajoutez un filtre.
+40  91.50  91.76 Et voilà,
+41  92.14  93.62 3 comptes au prénom clé.
+42  93.96  94.44 Sympa.
+43  94.78  97.24 Et si on cherchait les comptes avec beaucoup de licences,
+44  97.60  99.04 disons plus de 50.
+45 100.62 101.58 Idem sur licence,
+46 102.26 103.86 filtré par cette colonne.
+47 104.36 105.96 Les nombres ont d'autres options.
+48 106.70 108.56 On choisit supérieur à,
+49 109.06 109.88 on tape 50,
+50 110.32 111.80 puis ajoutez un filtre.
+51 113.84 114.32 Et voilà,
+52 114.82 117.90 161 comptes en plus de 50 licences.
+53 118.98 119.70 Remarquez.
+54 120.40 123.66 Metabase adapte les options de filtrage au type de
+55 123.66 125.00 données de chaque colonne.
+56 126.16 126.88 Pratique,
+57 127.32 127.46 non?
+58 127.82 129.98 Pour voir toutes les possibilités de filtrage d'un
+59 129.98 130.24 coup,
+60 130.52 132.16 cliquez sur le bouton filtre,
+61 132.36 132.68 ici.
+62 135.96 138.10 Il affiche la liste des colonnes.
+63 138.22 140.56 Cliquez sur l'une d'elles pour voir les options qui
+64 140.56 141.34 lui sont propres.
+65 144.08 144.68 Une date,
+66 144.94 146.12 comme créer le,
+67 146.60 148.16 offre des raccourcis pratiques.
+68 148.64 149.26 Aujourd'hui,
+69 149.60 149.88 hier,
+70 150.40 151.24 mois précédents.
+71 151.82 152.82 Et pour aller plus loin,
+72 153.32 156.62 plage de date fixe ou relative et exclusion.
+73 157.84 159.58 Il y a aussi les colonnes bouléennes,
+74 160.04 160.68 vraies ou faux,
+75 161.08 163.98 comme abonnement actif ou ancienne formule.
+76 163.98 165.26 On choisit juste,
+77 165.40 166.28 vrai ou faux.
+78 168.48 169.72 Pour les catégories,
+79 170.10 171.70 comme formule ou source,
+80 172.30 174.04 on peut cocher autant d'options qu'on veut.
+81 175.50 176.48 Et bien sûr,
+82 176.84 179.02 on retrouve nos filtres habituels pour les nombres
+83 179.02 179.86 et le texte,
+84 179.92 180.68 comme tout à l'heure.
+85 183.94 184.88 Montons d'un cran.
+86 185.46 186.86 Combinons plusieurs filtres.
+87 187.88 190.16 Disons qu'on veut seulement les comptes créer ces
+88 190.16 191.28 24 derniers mois.
+89 193.98 194.90 Et parmi eux,
+90 195.26 196.22 ceux encore actifs,
+91 196.42 197.36 venus d'une invitation,
+92 198.06 199.36 et en formule basic.
+93 199.96 200.98 D'accord ?
+94 201.98 202.38 D'abord,
+95 202.52 202.98 créer le,
+96 203.42 205.28 puis plage de date relative.
+97 208.66 210.32 Les 24 mois précédents.
+98 211.00 211.38 Ensuite,
+99 211.82 213.54 pour ne garder que les comptes actifs.
+100 214.12 215.66 Abonnement actif sur vrai.
+101 217.08 217.76 Enfin,
+102 218.26 221.02 filtrons sur l'origine des comptes et sur leurs formules.
+103 222.08 223.20 Dans formule,
+104 223.46 224.42 on coche basic.
+105 225.08 225.72 Et dans source,
+106 226.18 226.42 invite.
+107 227.72 228.72 Tout l'intérêt.
+108 229.26 231.48 On empile ces filtres avec le bouton plus,
+109 231.80 234.58 sans que Metabase relance la requête à chaque changement.
+110 237.14 238.58 Un vrai gain de temps,
+111 238.82 240.64 surtout sur de gros volumes de données,
+112 240.98 243.14 où chaque requête peut être longue à charger.
+113 245.94 248.44 Une fois vos filtres réglés comme vous le voulez,
+114 250.18 252.36 cliquez sur Appliquer le filtre.
+115 252.74 255.24 Et Metabase vous trouve exactement ce qu'il faut.
+116 256.14 257.68 Et voici le résultat.
+117 258.32 260.56 9 comptes remplissent toutes ces conditions.
+118 261.80 262.62 Comme vous le voyez,
+119 263.02 266.26 on a des comptes créés en 2025 et en 2026.
+120 267.38 269.92 Notre filtre couvre les 24 derniers mois.
+121 270.36 274.48 Mais si on ne veut que 2025 ?
+122 274.48 275.72 Pas de soucis.
+123 275.72 277.66 Cliquez sur la pastille de date,
+124 277.90 279.00 onglet précédent,
+125 279.44 282.98 remplacer moins par année et 24 par 1.
+126 284.68 288.48 La nouvelle plage va du 1er janvier au 31 décembre
+127 288.48 288.82 2025.
+128 290.12 292.44 Cliquez sur Mettre à jour le filtre.
+129 292.94 295.60 Il ne reste que les 8 comptes créés en 2025.
+130 296.48 299.48 Et vous pouvez modifier chaque filtre à tout moment
+131 299.48 301.58 en cliquant dessus dans la barre de filtre.
+132 304.02 304.92 Et voilà,
+133 305.36 305.62 c'est tout.
+134 306.34 308.06 Vous filtrez maintenant comme un pro.
+135 309.28 311.70 Il existe plein d'autres astuces de filtrage.
+136 312.28 316.06 Experimentez et voyez ce que vos données vous révèlent.
+137 316.68 318.84 Et bon filtrage !

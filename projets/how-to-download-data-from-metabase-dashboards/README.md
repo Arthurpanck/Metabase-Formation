@@ -1,4 +1,25 @@
-# « How to download data from Metabase dashboards » (014) — short vertical
+# « How to download data from Metabase dashboards » (014)
+
+## Version actuelle du projet : PAYSAGE 1920×1080 (playlist « formation en entreprise », 2026)
+Livré : `videos_fr_entreprise/1-debutant/21 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4`
+(1920×1080, 47,0 s, voix Clémence, sans carte de fin : l'intégration de la playlist l'ajoute). Metabase **0.65.8** (fr).
+- Prise refaite en paysage : viewport **1600×900 CSS**, DPR 1,5, Xvfb **2400×1488** ; fenêtre 1494 px sur le fond clair habituel.
+- Tableau de bord **pleine largeur**, graphique mixte et tableau croisé **côte à côte** sous les titres (`preparer_donnees.py`,
+  `DISPO`) : les deux cartes filmées tiennent à l'écran sans défilement. Cartes de chiffres dessous.
+- Carte de titre `montage.intro` (0-6,6 s) : « Tableaux de bord / Exporter les données vers Excel ou CSV », graphique mixte en direct.
+- Deux zooms ×2,1, un par fenêtre « Télécharger les données » (menu compris). Pas de fondu de fin (`fondu_fin` repoussé après la fin).
+- Gestes ralentis (CONSIGNE maj_debutant, règle 7) : trajets ≥ 0,6 s, curseur posé ≥ 0,5 s avant chaque clic, un survol par
+  format au mot prononcé ; survol de barre de l'original retiré ; « Télécharger » cliqué aussi pour le tableau croisé.
+- Voix : **la même que la version verticale retouchée** (« Et c'est très pratique : »), reprise de la vidéo livrée et replacée
+  sur les instants de l'original (+0,76 s après 28,2 s, la retouche avait resserré la pause) : aucune génération ElevenLabs.
+- `carte_intro.py` / `intro_fr.png` : carte titre de l'ancienne version verticale (`videos_fr/`), plus utilisée par `config.json`
+  (version verticale : voir l'historique git de ce dossier).
+
+Rejouer : `Xvfb :99 -screen 0 2400x1488x24`, puis les commandes ci-dessous ; voix : piste de la vidéo livrée.
+
+---
+
+## Ancienne version : short vertical (videos_fr/)
 
 Livré : `videos_fr/Télécharger les données d'un tableau de bord - FR (doublage Clémence).mp4` (1080×1920, 49,06 s, voix Clémence, sans sous-titres).
 Metabase **0.65.6.1** (fr), glossaire `i18n/metabase-v0.65.6.1/`.
@@ -33,7 +54,7 @@ temps » (rangée 14, rangées fixes : `--reset` idempotent), comme dans l'origi
 
 ## Rejouer
 ```bash
-Xvfb :99 -screen 0 2400x2700x24 -nolisten tcp &
+Xvfb :99 -screen 0 2400x1488x24 -nolisten tcp &   # 2400x2700 pour l'ancienne version verticale
 python3 projets/how-to-download-data-from-metabase-dashboards/preparer_donnees.py --reset
 (cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/how-to-download-data-from-metabase-dashboards)
 DISPLAY=:99 node outils/enregistrement/moteur.js projets/how-to-download-data-from-metabase-dashboards --record travail/<slug>/raw.mkv

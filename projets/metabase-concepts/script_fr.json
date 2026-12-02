@@ -2,196 +2,265 @@
  "_doc": "Doublage FR de « Metabase concepts | Getting started with Metabase » (voix Clémence). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json, ou instant d'un mot de transcription_en.json quand une phrase longue est découpée. Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.5.1) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Écrit en voyant les 40 planches de travail/metabase-concepts/contexte/.",
  "repliques": [
   {
-   "t": 0.0,
-   "texte": "Metabase permet d'interroger vos données : combien de clients avons-nous ? Quel est notre chiffre d'affaires ?"
+   "t": 0.13,
+   "texte": "Metabase permet d'interroger vos données : combien de clients avons-nous ? Quel est notre chiffre d'affaires ?",
+   "origine": "reprise 1"
   },
   {
-   "t": 8.56,
-   "texte": "Et de créer des visualisations et des rapports."
+   "t": 8.57,
+   "texte": "Et de créer des visualisations et des rapports.",
+   "origine": "reprise 2"
   },
   {
-   "t": 12.44,
-   "texte": "Dans Metabase, vous utiliserez surtout les tableaux de bord."
+   "t": 12.4,
+   "texte": "Dans Metabase, vous utiliserez surtout les tableaux de bord.",
+   "origine": "reprise 3"
   },
   {
-   "t": 17.62,
-   "texte": "Comme des rapports, ils réunissent graphiques, et parfois texte ou images."
+   "t": 17.63,
+   "texte": "Comme des rapports, ils réunissent graphiques, et parfois texte ou images.",
+   "origine": "reprise 4"
   },
   {
-   "t": 23.28,
-   "texte": "Créez-en un pour les indicateurs de l'entreprise,"
+   "t": 23.24,
+   "texte": "Créez-en un pour les indicateurs de l'entreprise,",
+   "origine": "reprise 5"
   },
   {
    "t": 26.8,
-   "texte": "pour les ventes, pour la performance d'une campagne marketing… à vous de voir."
+   "texte": "pour les ventes, pour la performance d'une campagne marketing… à vous de voir.",
+   "origine": "reprise 6"
   },
   {
-   "t": 32.9,
-   "texte": "Un tableau de bord rassemble ainsi des graphiques liés en un rapport."
+   "t": 32.88,
+   "texte": "Un tableau de bord rassemble ainsi des graphiques liés en un rapport.",
+   "origine": "reprise 7"
   },
   {
-   "t": 39.5,
-   "texte": "Les tableaux de bord ont aussi des filtres, qui pilotent les données affichées."
+   "t": 39.47,
+   "texte": "Les tableaux de bord ont aussi des filtres, qui pilotent les données affichées.",
+   "origine": "reprise 8"
   },
   {
-   "t": 45.22,
-   "texte": "Par exemple, dans « Période », je choisis « 12 derniers mois », puis, côté catégories de produit, Gadget et Gizmo."
+   "t": 45.96,
+   "texte": "Par exemple, dans « Période », je choisis « 12 derniers mois », puis, côté catégories de produit, Gadget et Gizmo.",
+   "origine": "reprise 9"
   },
   {
-   "t": 55.26,
-   "texte": "Désormais, chaque graphique du tableau de bord ne montre que les gadgets et gizmos des 12 derniers mois."
+   "t": 56.79,
+   "texte": "Désormais, chaque graphique du tableau de bord ne montre que les gadgets et gizmos des 12 derniers mois.",
+   "origine": "reprise 10"
   },
   {
-   "t": 63.48,
-   "texte": "Pour créer un tableau de bord, on part d'un graphique."
+   "t": 65.5,
+   "texte": "Pour créer un tableau de bord, on part d'un graphique.",
+   "origine": "reprise 11"
   },
   {
-   "t": 68.04,
-   "texte": "Dans Metabase, on les appelle des questions : ce sont des questions sur vos données."
+   "t": 71.0,
+   "texte": "Dans Metabase, on les appelle des questions : ce sont des questions sur vos données.",
+   "origine": "reprise 12"
   },
   {
-   "t": 74.6,
-   "texte": "On parle aussi de requêtes."
+   "t": 77.58,
+   "texte": "On parle aussi de requêtes.",
+   "origine": "reprise 13"
   },
   {
-   "t": 76.78,
-   "texte": "Combien de produits vendus par catégorie, sur l'année ?"
+   "t": 79.8,
+   "texte": "Combien de produits vendus par catégorie, sur l'année ?",
+   "origine": "reprise 14"
   },
   {
-   "t": 81.04,
-   "texte": "Il y a deux façons de poser une question dans Metabase."
+   "t": 84.03,
+   "texte": "Il y a deux façons de poser une question dans Metabase.",
+   "origine": "reprise 15"
   },
   {
-   "t": 85.98,
-   "texte": "Vous pouvez créer une question avec l'éditeur graphique, en assemblant la requête bloc par bloc :"
+   "t": 89.88,
+   "texte": "Vous pouvez créer une question avec l'éditeur graphique, en assemblant la requête bloc par bloc :",
+   "origine": "reprise 16"
   },
   {
-   "t": 93.62,
-   "texte": "choisir les données de départ, ajouter des filtres, résumer, et plus encore."
+   "t": 97.58,
+   "texte": "choisir les données de départ, ajouter des filtres, résumer, et plus encore.",
+   "origine": "reprise 17"
   },
   {
-   "t": 99.48,
-   "texte": "Par exemple : la table Orders sur les 12 derniers mois, puis le « Nombre de lignes » par mois et par catégorie de produit."
+   "t": 103.44,
+   "texte": "Par exemple : la table Orders sur les 12 derniers mois, puis le « Nombre de lignes » par mois et par catégorie de produit.",
+   "origine": "reprise 18"
   },
   {
-   "t": 109.16,
-   "texte": "La requête est prête ? Cliquez sur « Visualiser », puis changez le type de graphique et ses réglages à votre goût."
+   "t": 118.6,
+   "texte": "La requête est prête ? Cliquez sur « Visualiser », puis changez le type de graphique et ses réglages à votre goût.",
+   "origine": "reprise 19"
   },
   {
-   "t": 118.32,
-   "texte": "Graphique prêt ? Sauvegardez-le dans un tableau de bord."
+   "t": 128.8,
+   "texte": "Graphique prêt ? Sauvegardez-le dans un tableau de bord.",
+   "origine": "reprise 20"
   },
   {
-   "t": 123.9,
-   "texte": "Vous pouvez aussi écrire une « Requête SQL », avec les mêmes options de visualisation."
+   "t": 132.34,
+   "texte": "Je choisis où l'enregistrer : ma collection personnelle, puis le « Superbe tableau de bord ».",
+   "origine": "nouvelle N1"
   },
   {
-   "t": 130.38,
-   "texte": "Mais nul besoin de savoir ce qu'est SQL pour utiliser Metabase."
+   "t": 140.36,
+   "texte": "Vous pouvez aussi écrire une « Requête SQL », avec les mêmes options de visualisation.",
+   "origine": "reprise 21"
   },
   {
-   "t": 135.36,
-   "texte": "D'ailleurs, l'éditeur graphique vous offre bien plus de fonctions que SQL, comme l'exploration des données."
+   "t": 148.34,
+   "texte": "Mais nul besoin de savoir ce qu'est SQL pour utiliser Metabase.",
+   "origine": "reprise 22"
   },
   {
-   "t": 143.48,
-   "texte": "Revenons à ma question de l'éditeur."
+   "t": 153.33,
+   "texte": "D'ailleurs, l'éditeur graphique vous offre bien plus de fonctions que SQL, comme l'exploration des données.",
+   "origine": "reprise 23"
   },
   {
-   "t": 146.76,
-   "texte": "Je clique sur une barre, puis « Voir ces enregistrements » : voici chaque commande, pour creuser mes données."
+   "t": 161.46,
+   "texte": "Revenons à ma question de l'éditeur.",
+   "origine": "reprise 24"
   },
   {
-   "t": 155.18,
-   "texte": "Bref : une question, une visualisation, et si vous voulez, sauvegardez-la dans un tableau de bord."
+   "t": 164.71,
+   "texte": "Je clique sur une barre, puis « Voir ces enregistrements » : voici chaque commande, pour creuser mes données.",
+   "origine": "reprise 25"
   },
   {
-   "t": 162.86,
-   "texte": "Ajoutez d'autres graphiques pour étoffer votre tableau de bord."
+   "t": 171.5,
+   "texte": "Bref : une question, une visualisation, et si vous voulez, sauvegardez-la dans un tableau de bord.",
+   "origine": "reprise 26"
   },
   {
-   "t": 167.78,
-   "texte": "Autre concept clé de Metabase : les modèles."
+   "t": 179.21,
+   "texte": "Ici, le nombre de commandes par mois. Je clique sur « Visualiser », puis je choisis « Barres ».",
+   "origine": "nouvelle N2"
   },
   {
-   "t": 171.22,
-   "texte": "Des jeux de données dérivés et nettoyés : un meilleur point de départ que les données brutes."
+   "t": 187.16,
+   "texte": "Et je l'enregistre dans le même tableau de bord.",
+   "origine": "nouvelle N3"
   },
   {
-   "t": 178.74,
-   "texte": "Par exemple, un modèle « Réponses à l'enquête », qui réunit les infos d'un client,"
+   "t": 194.4,
+   "texte": "Ajoutez d'autres graphiques pour étoffer votre tableau de bord.",
+   "origine": "reprise 27"
   },
   {
-   "t": 185.64,
-   "texte": "son abonnement, son historique d'achats et ses réponses, le tout réuni en un seul endroit."
+   "t": 204.6,
+   "texte": "Autre concept clé de Metabase : les modèles.",
+   "origine": "reprise 28"
   },
   {
-   "t": 193.66,
-   "texte": "Pas besoin de modèles pour débuter avec Metabase ; mais une fois vos besoins en rapports bien cernés, ils deviennent très utiles."
+   "t": 207.99,
+   "texte": "Des jeux de données dérivés et nettoyés : un meilleur point de départ que les données brutes.",
+   "origine": "reprise 29"
   },
   {
-   "t": 204.22,
-   "texte": "Autre concept utile : les métriques."
+   "t": 216.79,
+   "texte": "Par exemple, un modèle « Réponses à l'enquête », qui réunit les infos d'un client,",
+   "origine": "reprise 30"
   },
   {
-   "t": 207.14,
-   "texte": "Des calculs enregistrés, réutilisables, au-delà d'une somme ou d'une moyenne."
+   "t": 223.9,
+   "texte": "son abonnement, son historique d'achats et ses réponses, le tout réuni en un seul endroit.",
+   "origine": "reprise 31"
   },
   {
-   "t": 213.16,
-   "texte": "Prenez le « Score de satisfaction client » de votre entreprise :"
+   "t": 231.96,
+   "texte": "Pas besoin de modèles pour débuter avec Metabase ; mais une fois vos besoins en rapports bien cernés, ils deviennent très utiles.",
+   "origine": "reprise 32"
   },
   {
-   "t": 217.72,
-   "texte": "créez cette métrique une fois,"
+   "t": 242.53,
+   "texte": "Autre concept utile : les métriques.",
+   "origine": "reprise 33"
   },
   {
-   "t": 219.96,
-   "texte": "et chacun l'utilisera dans l'éditeur pour ses propres graphiques, comme ce score par plan."
+   "t": 245.41,
+   "texte": "Des calculs enregistrés, réutilisables, au-delà d'une somme ou d'une moyenne.",
+   "origine": "reprise 34"
   },
   {
-   "t": 229.38,
-   "texte": "Dans Metabase, tableaux de bord, questions, modèles et métriques se rangent dans des collections."
+   "t": 251.42,
+   "texte": "Prenez le « Score de satisfaction client » de votre entreprise :",
+   "origine": "reprise 35"
   },
   {
-   "t": 237.34,
-   "texte": "Voyez-les comme les dossiers de votre ordinateur."
+   "t": 256.01,
+   "texte": "créez cette métrique une fois,",
+   "origine": "reprise 36"
   },
   {
-   "t": 241.86,
-   "texte": "Celle-ci contient plusieurs tableaux de bord, et une métrique."
+   "t": 258.43,
+   "texte": "et chacun l'utilisera dans l'éditeur pour ses propres graphiques, comme ce score par plan.",
+   "origine": "reprise 37"
   },
   {
-   "t": 246.78,
-   "texte": "Et chaque tableau de bord contient plusieurs graphiques."
+   "t": 269.15,
+   "texte": "Dans Metabase, tableaux de bord, questions, modèles et métriques se rangent dans des collections.",
+   "origine": "reprise 38"
   },
   {
-   "t": 251.34,
-   "texte": "Vous avez aussi « Votre collection personnelle », réservée à vous et à l'administrateur."
+   "t": 277.1,
+   "texte": "Voyez-les comme les dossiers de votre ordinateur.",
+   "origine": "reprise 39"
   },
   {
-   "t": 257.74,
-   "texte": "Voici la mienne : ici, on peut tout essayer."
+   "t": 281.63,
+   "texte": "Celle-ci contient plusieurs tableaux de bord, et une métrique.",
+   "origine": "reprise 40"
   },
   {
-   "t": 261.48,
-   "texte": "Par exemple, prenez la question d'un collègue,"
+   "t": 286.54,
+   "texte": "Et chaque tableau de bord contient plusieurs graphiques.",
+   "origine": "reprise 41"
   },
   {
-   "t": 264.88,
-   "texte": "changez l'affichage, ajoutez un filtre, et enregistrez-la dans votre collection personnelle."
+   "t": 291.12,
+   "texte": "Vous avez aussi « Votre collection personnelle », réservée à vous et à l'administrateur.",
+   "origine": "reprise 42"
   },
   {
-   "t": 271.53,
-   "texte": "L'original reste intact, et vos modifications ne sont visibles que par vous."
+   "t": 297.52,
+   "texte": "Voici la mienne : ici, on peut tout essayer.",
+   "origine": "reprise 43"
   },
   {
-   "t": 278.66,
-   "texte": "Voilà : questions, tableaux de bord, modèles, métriques et collections sont les piliers de Metabase."
+   "t": 301.26,
+   "texte": "Par exemple, prenez la question d'un collègue,",
+   "origine": "reprise 44"
   },
   {
-   "t": 287.4,
-   "texte": "Davantage de ressources dans la description de la vidéo. À vos tableaux de bord !"
+   "t": 306.31,
+   "texte": "changez l'affichage, ajoutez un filtre, et enregistrez-la dans votre collection personnelle.",
+   "origine": "reprise 45"
+  },
+  {
+   "t": 312.67,
+   "texte": "Je choisis « Enregistrer en tant que nouvelle question », dans ma collection personnelle.",
+   "origine": "nouvelle N4"
+  },
+  {
+   "t": 324.1,
+   "texte": "L'original reste intact, et vos modifications ne sont visibles que par vous.",
+   "origine": "reprise 46"
+  },
+  {
+   "t": 329.43,
+   "texte": "Voilà : questions, tableaux de bord, modèles, métriques et collections sont les piliers de Metabase.",
+   "origine": "reprise 47"
+  },
+  {
+   "t": 336.62,
+   "texte": "À vos tableaux de bord !",
+   "origine": "reprise 48"
   }
- ]
+ ],
+ "_doc_etirement": "Instants de la vidéo livrée (version ralentie, etirement.py). Répliques « reprise n » : voix déjà livrée, recalée ; « nouvelle Nk » : générées pour le ralenti. Version précédente : etirement_script_origine.json."
 }

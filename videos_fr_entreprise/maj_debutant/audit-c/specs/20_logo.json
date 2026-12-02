@@ -1,0 +1,38 @@
+{
+ "entree": "travail/audit-c/out/20_lent.mp4",
+ "sortie": "travail/audit-c/out/20_final.mp4",
+ "controle": "travail/audit-c/ctrl20",
+ "logos": [
+  {
+   "debut": 0,
+   "fin": 8.3,
+   "ref": 3.0,
+   "x0": 104,
+   "y0": 92,
+   "pas": 20,
+   "r": 7,
+   "ancien": [
+    "..o..",
+    "ooxoo",
+    "oxooo",
+    "ooxoo",
+    "oxoxo",
+    "..o.."
+   ],
+   "damier": true,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "plein": [
+    255,
+    255,
+    255
+   ]
+  }
+ ]
+}

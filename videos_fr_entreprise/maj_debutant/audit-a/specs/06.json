@@ -1,0 +1,21 @@
+{"_doc": "Vidéo 06 « Filtrer des données » : instants = fichier livré par S8 (315,90 s, voix « è » comprise). Logo à points corrigé (carte de titre, fondu de fin) ; passages trop rapides ralentis (voir audit-a.md).",
+ "entree": "../../../1-debutant/06 - Filtrer des données dans Metabase - texte, nombres, dates, booléens.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/a3bb815d-ffbf-56b2-a5e7-9eb4e90b7fbc/scratchpad/out/06.mp4",
+ "logos": [
+  {"x": 104, "y": 92, "pas": 20, "r": 7, "debut": 0, "fin": 8.45, "ref": 4.0, "alpha": [[0, 1], [7.0, 1], [8.4, 0]], "_": "carte de titre (composer.py, intro), fondu de sortie 7,0 → 8,4 s"},
+  {"x": 900, "y": 465, "pas": 30, "r": 10, "debut": 314.6, "fin": 316.0, "ref": 315.85, "alpha": [[314.7, 0], [315.5, 1]], "_": "logo de fin (fin_logo), fondu d'entrée 0,8 s"}
+ ],
+ "ralentis": [
+  {"debut": 71.1,   "fin": 72.3,   "facteur": 1.35, "_": "vers la croix du filtre : 1320 px en 1,2 s"},
+  {"debut": 181.4,  "fin": 182.0,  "facteur": 1.4,  "_": "vers « E-mail » : 611 px en 0,6 s"},
+  {"debut": 204.0,  "fin": 204.4,  "facteur": 2.0,  "audio_a": 205.0, "_": "vers « Intervalle » : 380 px en 0,4 s"},
+  {"debut": 204.93, "fin": 205.3,  "facteur": 2.0,  "audio_a": 205.0, "_": "vers « Unité »"},
+  {"debut": 205.45, "fin": 205.75, "facteur": 2.0,  "audio_a": 205.0, "_": "vers « mois » dans la liste"}
+ ],
+ "gels": [
+  {"t": 203.85, "duree": 0.5, "audio_a": 205.0, "_": "panneau « Précédent » ouvert"},
+  {"t": 204.9,  "duree": 0.4, "audio_a": 205.0, "_": "« 24 » tapé"},
+  {"t": 205.42, "duree": 0.5, "audio_a": 205.0, "_": "liste des unités ouverte"},
+  {"t": 205.98, "duree": 0.3, "audio_a": 205.0, "_": "« 24 mois » choisi"}
+ ]
+}

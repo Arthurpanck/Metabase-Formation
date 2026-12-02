@@ -1,261 +1,3082 @@
 {
- "_doc": "Doublage FR de « How to explore data in Metabase | Getting started with Metabase » (voix Clémence). t = instant (s) dans la vidéo d'origine : début d'une phrase de storyboard.json (les phrases 27-29 sont fusionnées). Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.5.1) et servent au contrôle glossaire.py ; les retirer du texte envoyé à la synthèse vocale. Écrit en voyant les 66 planches de travail/how-to-explore-data-in-metabase/contexte/. Écarts reformulés : palette vide sans actions (elles n'apparaissent qu'en tapant) ; 1 seul résultat pour « sample database » ; pas de filtre des modèles vérifiés (Pro/Enterprise) ; épingles toujours en cartes (plus de « Don't show visualization ») ; « Bookmark » = « Ajouter aux favoris » ; « Make collection official » absent (Pro/Enterprise) ; « Metabase analytics » = « Analyses d'utilisation » ; pas de prénom pour la présentatrice.",
+ "_doc": "Doublage FR v2 (playlist Débutant, édition communautaire) de « How to explore data in Metabase » : nouvelle ligne de temps, t = instant (s) de la VIDÉO FINALE (pas de l'original). Répliques reprises de la voix livrée (Clémence, eleven_v4), découpées par v2/repliques.py ; v1 = numéro dans le script v1 (dans l'historique git). Aucune mention Pro / Enterprise. Les « » marquent des libellés visibles à l'écran FR (Metabase 0.65.8).",
+ "duree": 275.97,
  "repliques": [
   {
-   "t": 0.6,
-   "texte": "Bonjour à tous ! Dans cette vidéo, voyons comment naviguer dans Metabase pour trouver les données dont vous avez besoin."
+   "t": 0.3,
+   "fin": 6.85,
+   "texte": "Bonjour à tous ! Dans cette vidéo, voyons comment naviguer dans Metabase pour trouver les données dont vous avez besoin.",
+   "v1": 1,
+   "mots": [
+    [
+     0.0,
+     "Bonjour"
+    ],
+    [
+     0.34,
+     "à"
+    ],
+    [
+     0.58,
+     "tous"
+    ],
+    [
+     0.94,
+     "!"
+    ],
+    [
+     1.42,
+     "Dans"
+    ],
+    [
+     1.52,
+     "cette"
+    ],
+    [
+     1.7,
+     "vidéo,"
+    ],
+    [
+     2.56,
+     "voyons"
+    ],
+    [
+     2.82,
+     "comment"
+    ],
+    [
+     3.14,
+     "naviguer"
+    ],
+    [
+     3.54,
+     "dans"
+    ],
+    [
+     3.72,
+     "Metabase"
+    ],
+    [
+     4.36,
+     "pour"
+    ],
+    [
+     4.66,
+     "trouver"
+    ],
+    [
+     4.94,
+     "les"
+    ],
+    [
+     5.22,
+     "données"
+    ],
+    [
+     5.44,
+     "dont"
+    ],
+    [
+     5.6,
+     "vous"
+    ],
+    [
+     5.84,
+     "avez"
+    ],
+    [
+     6.12,
+     "besoin."
+    ]
+   ]
   },
   {
-   "t": 9.68,
-   "texte": "D'abord, un de mes outils préférés : la palette de commandes."
+   "t": 8.05,
+   "fin": 11.94,
+   "texte": "D'abord, un de mes outils préférés : la palette de commandes.",
+   "v1": 2,
+   "mots": [
+    [
+     0.03,
+     "D"
+    ],
+    [
+     0.23,
+     "'abord,"
+    ],
+    [
+     0.85,
+     "un"
+    ],
+    [
+     0.99,
+     "de"
+    ],
+    [
+     1.11,
+     "mes"
+    ],
+    [
+     1.23,
+     "outils"
+    ],
+    [
+     1.59,
+     "préférés,"
+    ],
+    [
+     2.53,
+     "la"
+    ],
+    [
+     2.83,
+     "palette"
+    ],
+    [
+     3.11,
+     "de"
+    ],
+    [
+     3.49,
+     "commandes."
+    ]
+   ]
   },
   {
-   "t": 14.42,
-   "texte": "Ouvrez-la avec Ctrl+K, ou Cmd+K sur Mac."
+   "t": 12.44,
+   "fin": 16.88,
+   "texte": "Ouvrez-la avec Ctrl+K, ou Cmd+K sur Mac.",
+   "v1": 3,
+   "mots": [
+    [
+     0.1,
+     "Ouvrez"
+    ],
+    [
+     0.36,
+     "-la"
+    ],
+    [
+     0.6,
+     "avec"
+    ],
+    [
+     1.02,
+     "Control"
+    ],
+    [
+     1.5,
+     "plus"
+    ],
+    [
+     1.9,
+     "K"
+    ],
+    [
+     2.06,
+     "ou"
+    ],
+    [
+     2.68,
+     "commande"
+    ],
+    [
+     3.24,
+     "plus"
+    ],
+    [
+     3.5,
+     "K"
+    ],
+    [
+     3.74,
+     "sur"
+    ],
+    [
+     4.0,
+     "Mac."
+    ]
+   ]
   },
   {
-   "t": 18.9,
-   "texte": "C'est très pratique : on y retrouve ses « Récents », les éléments déjà ouverts, et, en tapant, des actions : nouvelle question, nouvelle requête SQL, nouveau tableau de bord…"
+   "t": 17.68,
+   "fin": 27.89,
+   "texte": "C'est très pratique : on y retrouve ses « Récents », les éléments déjà ouverts, et, en tapant, des actions : « Nouveau modèle », « Nouveau tableau de bord », « Nouvelle question »…",
+   "v1": 4,
+   "mots": [
+    [
+     0.0,
+     "C"
+    ],
+    [
+     0.14,
+     "'est"
+    ],
+    [
+     0.34,
+     "très"
+    ],
+    [
+     0.54,
+     "pratique."
+    ],
+    [
+     1.4,
+     "On"
+    ],
+    [
+     1.5,
+     "y"
+    ],
+    [
+     1.74,
+     "retrouve"
+    ],
+    [
+     1.92,
+     "ces"
+    ],
+    [
+     2.18,
+     "récents,"
+    ],
+    [
+     2.9,
+     "les"
+    ],
+    [
+     3.1,
+     "éléments"
+    ],
+    [
+     3.4,
+     "déjà"
+    ],
+    [
+     3.76,
+     "ouverts"
+    ],
+    [
+     4.4,
+     "et,"
+    ],
+    [
+     5.02,
+     "en"
+    ],
+    [
+     5.2,
+     "tapant,"
+    ],
+    [
+     5.92,
+     "des"
+    ],
+    [
+     6.08,
+     "actions."
+    ],
+    [
+     7.1,
+     "Nouveaux"
+    ],
+    [
+     7.3,
+     "modèles,"
+    ],
+    [
+     8.18,
+     "nouveaux"
+    ],
+    [
+     8.32,
+     "tableaux"
+    ],
+    [
+     8.64,
+     "de"
+    ],
+    [
+     8.84,
+     "bord,"
+    ],
+    [
+     9.46,
+     "nouvelles"
+    ],
+    [
+     9.6,
+     "questions."
+    ]
+   ]
   },
   {
-   "t": 31.74,
-   "texte": "Cherchons la base d'exemple fournie avec Metabase, si votre admin ne l'a pas désactivée."
+   "t": 29.09,
+   "fin": 33.82,
+   "texte": "Cherchons la base d'exemple fournie avec Metabase, si votre admin ne l'a pas désactivée.",
+   "v1": 5,
+   "mots": [
+    [
+     0.13,
+     "Cherchons"
+    ],
+    [
+     0.47,
+     "la"
+    ],
+    [
+     0.59,
+     "base"
+    ],
+    [
+     0.79,
+     "d"
+    ],
+    [
+     0.97,
+     "'exemples"
+    ],
+    [
+     1.39,
+     "fournie"
+    ],
+    [
+     1.79,
+     "avec"
+    ],
+    [
+     2.07,
+     "Metabase,"
+    ],
+    [
+     2.93,
+     "si"
+    ],
+    [
+     3.11,
+     "votre"
+    ],
+    [
+     3.35,
+     "admin"
+    ],
+    [
+     3.59,
+     "ne"
+    ],
+    [
+     3.77,
+     "l"
+    ],
+    [
+     3.87,
+     "'a"
+    ],
+    [
+     3.89,
+     "pas"
+    ],
+    [
+     4.05,
+     "désactivée."
+    ]
+   ]
   },
   {
-   "t": 39.04,
-   "texte": "Dès la saisie, les résultats apparaissent."
+   "t": 34.62,
+   "fin": 37.03,
+   "texte": "Dès la saisie, les résultats apparaissent.",
+   "v1": 6,
+   "mots": [
+    [
+     0.12,
+     "Dès"
+    ],
+    [
+     0.3,
+     "la"
+    ],
+    [
+     0.48,
+     "saisie,"
+    ],
+    [
+     1.18,
+     "les"
+    ],
+    [
+     1.32,
+     "résultats"
+    ],
+    [
+     1.76,
+     "apparaissent."
+    ]
+   ]
   },
   {
-   "t": 42.36,
-   "texte": "Ici, un seul résultat : la « Sample Database ». Mais la recherche trouve aussi des tables et les questions qui les utilisent."
+   "t": 37.63,
+   "fin": 44.67,
+   "texte": "Ici, un seul résultat : la « Sample Database ». Mais la recherche trouve aussi des tables et les questions qui les utilisent.",
+   "v1": 7,
+   "mots": [
+    [
+     0.0,
+     "Ici,"
+    ],
+    [
+     0.73,
+     "un"
+    ],
+    [
+     0.95,
+     "seul"
+    ],
+    [
+     1.07,
+     "résultat,"
+    ],
+    [
+     1.93,
+     "la"
+    ],
+    [
+     2.19,
+     "sample"
+    ],
+    [
+     2.59,
+     "database."
+    ],
+    [
+     3.71,
+     "Mais"
+    ],
+    [
+     3.85,
+     "la"
+    ],
+    [
+     4.05,
+     "recherche"
+    ],
+    [
+     4.31,
+     "trouve"
+    ],
+    [
+     4.57,
+     "aussi"
+    ],
+    [
+     4.83,
+     "des"
+    ],
+    [
+     5.11,
+     "tables"
+    ],
+    [
+     5.33,
+     "et"
+    ],
+    [
+     5.57,
+     "les"
+    ],
+    [
+     5.77,
+     "questions"
+    ],
+    [
+     6.09,
+     "qui"
+    ],
+    [
+     6.29,
+     "les"
+    ],
+    [
+     6.57,
+     "utilisent."
+    ]
+   ]
   },
   {
-   "t": 52.22,
-   "texte": "La palette permet de voir et filtrer ces résultats."
+   "t": 45.47,
+   "fin": 48.65,
+   "texte": "La palette permet de voir et filtrer ces résultats.",
+   "v1": 8,
+   "mots": [
+    [
+     0.0,
+     "La"
+    ],
+    [
+     0.28,
+     "palette"
+    ],
+    [
+     0.58,
+     "permet"
+    ],
+    [
+     0.96,
+     "de"
+    ],
+    [
+     1.32,
+     "voir"
+    ],
+    [
+     1.56,
+     "et"
+    ],
+    [
+     1.9,
+     "filtrer"
+    ],
+    [
+     2.4,
+     "ces"
+    ],
+    [
+     2.56,
+     "résultats."
+    ]
+   ]
   },
   {
-   "t": 56.22,
-   "texte": "Une nouvelle page s'ouvre pour affiner la recherche. À droite, filtrez par « Type de contenu » : « Tableau de bord », « Question » ou « Modèle »."
+   "t": 49.65,
+   "fin": 58.44,
+   "texte": "Une nouvelle page s'ouvre pour affiner la recherche. À droite, filtrez par « Type de contenu » : « Tableau de bord », « Question » ou « Modèle ».",
+   "v1": 9,
+   "mots": [
+    [
+     0.0,
+     "Une"
+    ],
+    [
+     0.19,
+     "nouvelle"
+    ],
+    [
+     0.53,
+     "page"
+    ],
+    [
+     0.81,
+     "s"
+    ],
+    [
+     1.09,
+     "'ouvre"
+    ],
+    [
+     1.33,
+     "pour"
+    ],
+    [
+     1.63,
+     "affiner"
+    ],
+    [
+     2.01,
+     "la"
+    ],
+    [
+     2.25,
+     "recherche."
+    ],
+    [
+     3.19,
+     "À"
+    ],
+    [
+     3.37,
+     "droite,"
+    ],
+    [
+     4.21,
+     "filtrer"
+    ],
+    [
+     4.53,
+     "par"
+    ],
+    [
+     4.87,
+     "type"
+    ],
+    [
+     5.07,
+     "de"
+    ],
+    [
+     5.35,
+     "contenu,"
+    ],
+    [
+     6.27,
+     "tableau"
+    ],
+    [
+     6.45,
+     "de"
+    ],
+    [
+     6.63,
+     "bord,"
+    ],
+    [
+     7.19,
+     "question"
+    ],
+    [
+     7.75,
+     "ou"
+    ],
+    [
+     8.17,
+     "modèle."
+    ]
+   ]
   },
   {
-   "t": 69.44,
-   "texte": "Ou par « Créateur » : vous avez oublié le nom du tableau de bord d'un collègue ? Indiquez son nom. Ou encore par « Date de création » ou « Date de dernière modification »."
+   "t": 60.04,
+   "fin": 69.87,
+   "texte": "Ou par « Créateur » : vous avez oublié le nom du tableau de bord d'un collègue ? Indiquez son nom. Ou encore par « Date de création » ou « Date de dernière modification ».",
+   "v1": 10,
+   "mots": [
+    [
+     0.03,
+     "Ou,"
+    ],
+    [
+     0.33,
+     "par"
+    ],
+    [
+     0.55,
+     "créateur,"
+    ],
+    [
+     1.77,
+     "vous"
+    ],
+    [
+     1.83,
+     "avez"
+    ],
+    [
+     2.11,
+     "oublié"
+    ],
+    [
+     2.45,
+     "le"
+    ],
+    [
+     2.57,
+     "nom"
+    ],
+    [
+     2.71,
+     "du"
+    ],
+    [
+     2.91,
+     "tableau"
+    ],
+    [
+     3.17,
+     "de"
+    ],
+    [
+     3.27,
+     "bord"
+    ],
+    [
+     3.35,
+     "d"
+    ],
+    [
+     3.47,
+     "'un"
+    ],
+    [
+     3.65,
+     "collègue"
+    ],
+    [
+     4.01,
+     "?"
+    ],
+    [
+     4.45,
+     "Indiquez"
+    ],
+    [
+     4.75,
+     "son"
+    ],
+    [
+     4.91,
+     "nom."
+    ],
+    [
+     5.53,
+     "Ou"
+    ],
+    [
+     5.73,
+     "encore"
+    ],
+    [
+     6.17,
+     "par"
+    ],
+    [
+     6.73,
+     "date"
+    ],
+    [
+     6.95,
+     "de"
+    ],
+    [
+     7.21,
+     "création"
+    ],
+    [
+     7.87,
+     "ou"
+    ],
+    [
+     8.29,
+     "date"
+    ],
+    [
+     8.53,
+     "de"
+    ],
+    [
+     8.89,
+     "dernière"
+    ],
+    [
+     9.09,
+     "modification."
+    ]
+   ]
   },
   {
-   "t": 82.34,
-   "texte": "Ouvrons la base."
+   "t": 70.87,
+   "fin": 71.73,
+   "texte": "Ouvrons la base.",
+   "v1": 11,
+   "mots": [
+    [
+     0.04,
+     "Ouvrons"
+    ],
+    [
+     0.32,
+     "la"
+    ],
+    [
+     0.5,
+     "base."
+    ]
+   ]
   },
   {
-   "t": 83.76,
-   "texte": "Voici toutes les tables qu'elle contient."
+   "t": 72.93,
+   "fin": 74.93,
+   "texte": "Voici toutes les tables qu'elle contient.",
+   "v1": 12,
+   "mots": [
+    [
+     0.26,
+     "Voici"
+    ],
+    [
+     0.54,
+     "toutes"
+    ],
+    [
+     0.78,
+     "les"
+    ],
+    [
+     1.02,
+     "tables"
+    ],
+    [
+     1.22,
+     "qu"
+    ],
+    [
+     1.4,
+     "'elle"
+    ],
+    [
+     1.52,
+     "contient."
+    ]
+   ]
   },
   {
-   "t": 87.56,
-   "texte": "On y reviendra, mais notez que toutes ces tables se rangent sous « Bases de données »."
+   "t": 75.73,
+   "fin": 80.03,
+   "texte": "Dans la barre latérale, la section « Données » contient « Bases de données ».",
+   "v1": 14,
+   "mots": [
+    [
+     0.0,
+     "Dans"
+    ],
+    [
+     0.2,
+     "la"
+    ],
+    [
+     0.4,
+     "barre"
+    ],
+    [
+     0.6,
+     "latérale,"
+    ],
+    [
+     1.48,
+     "la"
+    ],
+    [
+     1.56,
+     "section"
+    ],
+    [
+     1.98,
+     "«Données»"
+    ],
+    [
+     2.92,
+     "contient"
+    ],
+    [
+     3.26,
+     "«Bases"
+    ],
+    [
+     3.74,
+     "de"
+    ],
+    [
+     4.0,
+     "données»."
+    ]
+   ]
   },
   {
-   "t": 95.0,
-   "texte": "Dans la barre latérale, la section « Données » contient « Bases de données »."
+   "t": 80.43,
+   "fin": 83.71,
+   "texte": "Un clic, et voici toutes les bases connectées à Metabase.",
+   "v1": 15,
+   "mots": [
+    [
+     0.0,
+     "Un"
+    ],
+    [
+     0.29,
+     "clic"
+    ],
+    [
+     0.57,
+     "et"
+    ],
+    [
+     0.99,
+     "voici"
+    ],
+    [
+     1.35,
+     "toutes"
+    ],
+    [
+     1.61,
+     "les"
+    ],
+    [
+     1.79,
+     "bases"
+    ],
+    [
+     1.97,
+     "connectées"
+    ],
+    [
+     2.45,
+     "à"
+    ],
+    [
+     2.59,
+     "Metabase."
+    ]
+   ]
   },
   {
-   "t": 101.44,
-   "texte": "Un clic, et voici toutes les bases connectées à Metabase."
+   "t": 84.51,
+   "fin": 88.95,
+   "texte": "Ici, seule la base d'exemple : je n'ai connecté aucune autre source.",
+   "v1": 16,
+   "mots": [
+    [
+     0.0,
+     "Ici,"
+    ],
+    [
+     0.9,
+     "seule"
+    ],
+    [
+     0.98,
+     "la"
+    ],
+    [
+     1.18,
+     "base"
+    ],
+    [
+     1.28,
+     "d"
+    ],
+    [
+     1.46,
+     "'exemples."
+    ],
+    [
+     2.34,
+     "Je"
+    ],
+    [
+     2.52,
+     "n"
+    ],
+    [
+     2.64,
+     "'ai"
+    ],
+    [
+     2.8,
+     "connecté"
+    ],
+    [
+     3.34,
+     "aucune"
+    ],
+    [
+     3.62,
+     "autre"
+    ],
+    [
+     3.98,
+     "source."
+    ]
+   ]
   },
   {
-   "t": 106.1,
-   "texte": "Ici, seule la base d'exemple : je n'ai connecté aucune autre source."
+   "t": 89.75,
+   "fin": 92.24,
+   "texte": "Toujours dans « Données », il y a les « Modèles ».",
+   "v1": 17,
+   "mots": [
+    [
+     0.0,
+     "Toujours"
+    ],
+    [
+     0.43,
+     "dans"
+    ],
+    [
+     0.67,
+     "«Données»,"
+    ],
+    [
+     1.29,
+     "il"
+    ],
+    [
+     1.55,
+     "y"
+    ],
+    [
+     1.65,
+     "a"
+    ],
+    [
+     1.69,
+     "les"
+    ],
+    [
+     1.89,
+     "modèles."
+    ]
+   ]
   },
   {
-   "t": 111.4,
-   "texte": "Toujours dans « Données », il y a les « Modèles »."
+   "t": 93.44,
+   "fin": 99.26,
+   "texte": "Les modèles sont très utiles : ce sont des données déjà préparées, à utiliser sans repartir de zéro.",
+   "v1": 18,
+   "mots": [
+    [
+     0.09,
+     "Les"
+    ],
+    [
+     0.21,
+     "modèles"
+    ],
+    [
+     0.51,
+     "sont"
+    ],
+    [
+     0.73,
+     "très"
+    ],
+    [
+     1.03,
+     "utiles."
+    ],
+    [
+     1.91,
+     "Ce"
+    ],
+    [
+     2.03,
+     "sont"
+    ],
+    [
+     2.23,
+     "des"
+    ],
+    [
+     2.43,
+     "données"
+    ],
+    [
+     2.61,
+     "déjà"
+    ],
+    [
+     3.09,
+     "préparées,"
+    ],
+    [
+     3.89,
+     "à"
+    ],
+    [
+     4.11,
+     "utiliser"
+    ],
+    [
+     4.53,
+     "sans"
+    ],
+    [
+     4.89,
+     "repartir"
+    ],
+    [
+     5.39,
+     "de"
+    ],
+    [
+     5.57,
+     "zéro."
+    ]
+   ]
   },
   {
-   "t": 115.24,
-   "texte": "Les modèles sont très utiles : ce sont des données déjà préparées, à utiliser sans repartir de zéro."
+   "t": 100.06,
+   "fin": 103.91,
+   "texte": "Ici, la colonne « Collection » indique où chaque modèle est rangé.",
+   "v1": 20,
+   "mots": [
+    [
+     0.08,
+     "Ici,"
+    ],
+    [
+     0.7,
+     "la"
+    ],
+    [
+     0.88,
+     "colonne"
+    ],
+    [
+     1.28,
+     "«Collection»"
+    ],
+    [
+     2.1,
+     "indique"
+    ],
+    [
+     2.46,
+     "où"
+    ],
+    [
+     2.64,
+     "chaque"
+    ],
+    [
+     2.96,
+     "modèle"
+    ],
+    [
+     3.26,
+     "est"
+    ],
+    [
+     3.48,
+     "rangé."
+    ]
+   ]
   },
   {
-   "t": 123.36,
-   "texte": "Avec Metabase Pro et Enterprise, on peut aussi marquer des modèles comme vérifiés, pour que vos équipes prennent les bons modèles."
+   "t": 105.11,
+   "fin": 109.54,
+   "texte": "Revenons à la table Orders, pour voir ses détails et gérer ses métadonnées.",
+   "v1": 21,
+   "mots": [
+    [
+     0.17,
+     "Revenons"
+    ],
+    [
+     0.49,
+     "à"
+    ],
+    [
+     0.63,
+     "la"
+    ],
+    [
+     0.81,
+     "table"
+    ],
+    [
+     0.99,
+     "«Orders»"
+    ],
+    [
+     1.81,
+     "pour"
+    ],
+    [
+     2.11,
+     "voir"
+    ],
+    [
+     2.33,
+     "ses"
+    ],
+    [
+     2.53,
+     "détails"
+    ],
+    [
+     3.01,
+     "et"
+    ],
+    [
+     3.31,
+     "gérer"
+    ],
+    [
+     3.61,
+     "ses"
+    ],
+    [
+     3.83,
+     "métadonnées."
+    ]
+   ]
   },
   {
-   "t": 132.6,
-   "texte": "On peut alors filtrer pour n'afficher que ceux-là. Ici, la colonne « Collection » indique où chaque modèle est rangé."
+   "t": 110.14,
+   "fin": 115.33,
+   "texte": "Passons par la palette : Ctrl+K, je tape order, et j'ouvre la table.",
+   "v1": 22,
+   "mots": [
+    [
+     0.0,
+     "Passons"
+    ],
+    [
+     0.31,
+     "par"
+    ],
+    [
+     0.49,
+     "la"
+    ],
+    [
+     0.67,
+     "palette."
+    ],
+    [
+     1.53,
+     "Ctrl"
+    ],
+    [
+     1.87,
+     "plus"
+    ],
+    [
+     2.23,
+     "K,"
+    ],
+    [
+     2.79,
+     "je"
+    ],
+    [
+     3.01,
+     "tape"
+    ],
+    [
+     3.25,
+     "«Order»"
+    ],
+    [
+     3.85,
+     "et"
+    ],
+    [
+     4.29,
+     "j"
+    ],
+    [
+     4.45,
+     "'ouvre"
+    ],
+    [
+     4.65,
+     "la"
+    ],
+    [
+     4.89,
+     "table."
+    ]
+   ]
   },
   {
-   "t": 142.62,
-   "texte": "Revenons à la table Orders, pour voir ses détails et gérer ses métadonnées."
+   "t": 116.53,
+   "fin": 121.39,
+   "texte": "Et voilà ! Super rapide, avec la palette ! Je vous la recommande !",
+   "v1": 23,
+   "mots": [
+    [
+     0.05,
+     "Et"
+    ],
+    [
+     0.25,
+     "voilà"
+    ],
+    [
+     0.53,
+     "!"
+    ],
+    [
+     1.27,
+     "Super"
+    ],
+    [
+     1.67,
+     "rapide"
+    ],
+    [
+     2.21,
+     "avec"
+    ],
+    [
+     2.59,
+     "la"
+    ],
+    [
+     2.85,
+     "palette"
+    ],
+    [
+     3.17,
+     "!"
+    ],
+    [
+     3.69,
+     "Je"
+    ],
+    [
+     3.99,
+     "vous"
+    ],
+    [
+     4.15,
+     "la"
+    ],
+    [
+     4.35,
+     "recommande."
+    ]
+   ]
   },
   {
-   "t": 149.06,
-   "texte": "Passons par la palette : Ctrl+K, je tape order, et j'ouvre la table."
+   "t": 122.19,
+   "fin": 125.76,
+   "texte": "Dans cette table Orders, on voit les colonnes et les lignes.",
+   "v1": 26,
+   "mots": [
+    [
+     0.03,
+     "Dans"
+    ],
+    [
+     0.23,
+     "cette"
+    ],
+    [
+     0.49,
+     "table"
+    ],
+    [
+     0.89,
+     "«Orders»,"
+    ],
+    [
+     1.57,
+     "on"
+    ],
+    [
+     2.01,
+     "voit"
+    ],
+    [
+     2.17,
+     "les"
+    ],
+    [
+     2.47,
+     "colonnes"
+    ],
+    [
+     2.83,
+     "et"
+    ],
+    [
+     3.07,
+     "les"
+    ],
+    [
+     3.23,
+     "lignes."
+    ]
+   ]
   },
   {
-   "t": 154.9,
-   "texte": "Et voilà !"
+   "t": 126.36,
+   "fin": 131.65,
+   "texte": "Mais comment en savoir plus sur cette table, le type de ses colonnes, ou lui ajouter une description ?",
+   "v1": 27,
+   "mots": [
+    [
+     0.0,
+     "Mais"
+    ],
+    [
+     0.32,
+     "comment"
+    ],
+    [
+     0.64,
+     "en"
+    ],
+    [
+     0.78,
+     "savoir"
+    ],
+    [
+     1.02,
+     "plus"
+    ],
+    [
+     1.3,
+     "sur"
+    ],
+    [
+     1.56,
+     "cette"
+    ],
+    [
+     1.8,
+     "table"
+    ],
+    [
+     2.14,
+     "le"
+    ],
+    [
+     2.64,
+     "type"
+    ],
+    [
+     2.84,
+     "de"
+    ],
+    [
+     3.06,
+     "ses"
+    ],
+    [
+     3.2,
+     "colonnes"
+    ],
+    [
+     3.64,
+     "ou"
+    ],
+    [
+     4.0,
+     "lui"
+    ],
+    [
+     4.24,
+     "ajouter"
+    ],
+    [
+     4.5,
+     "une"
+    ],
+    [
+     4.64,
+     "description"
+    ],
+    [
+     5.08,
+     "?"
+    ]
+   ]
   },
   {
-   "t": 156.1,
-   "texte": "Super rapide, avec la palette !"
+   "t": 132.45,
+   "fin": 135.26,
+   "texte": "Pour cela, allez dans la base qui contient la table.",
+   "v1": 28,
+   "mots": [
+    [
+     0.0,
+     "Pour"
+    ],
+    [
+     0.23,
+     "cela,"
+    ],
+    [
+     0.85,
+     "allez"
+    ],
+    [
+     1.07,
+     "dans"
+    ],
+    [
+     1.23,
+     "la"
+    ],
+    [
+     1.41,
+     "base"
+    ],
+    [
+     1.65,
+     "qui"
+    ],
+    [
+     1.93,
+     "contient"
+    ],
+    [
+     2.17,
+     "la"
+    ],
+    [
+     2.49,
+     "table."
+    ]
+   ]
   },
   {
-   "t": 158.72,
-   "texte": "Je vous la recommande !"
+   "t": 135.86,
+   "fin": 142.0,
+   "texte": "Ici, la « Sample Database ». Puis l'icône livre : « En savoir plus sur cette table ».",
+   "v1": 29,
+   "mots": [
+    [
+     0.0,
+     "Ici,"
+    ],
+    [
+     0.95,
+     "la"
+    ],
+    [
+     0.95,
+     "«Sample"
+    ],
+    [
+     1.41,
+     "Database»,"
+    ],
+    [
+     2.53,
+     "puis"
+    ],
+    [
+     2.87,
+     "l"
+    ],
+    [
+     3.15,
+     "'icône"
+    ],
+    [
+     3.59,
+     "«Livre»."
+    ],
+    [
+     4.47,
+     "En"
+    ],
+    [
+     4.63,
+     "savoir"
+    ],
+    [
+     4.97,
+     "plus"
+    ],
+    [
+     5.25,
+     "sur"
+    ],
+    [
+     5.53,
+     "cette"
+    ],
+    [
+     5.75,
+     "table."
+    ]
+   ]
   },
   {
-   "t": 160.96,
-   "texte": "Dans cette table Orders, on voit les colonnes et les lignes."
+   "t": 143.2,
+   "fin": 146.41,
+   "texte": "Une page s'ouvre, avec tous les détails de cette table.",
+   "v1": 31,
+   "mots": [
+    [
+     0.06,
+     "Une"
+    ],
+    [
+     0.22,
+     "page"
+    ],
+    [
+     0.54,
+     "s"
+    ],
+    [
+     0.84,
+     "'ouvre"
+    ],
+    [
+     1.2,
+     "avec"
+    ],
+    [
+     1.72,
+     "tous"
+    ],
+    [
+     1.98,
+     "les"
+    ],
+    [
+     2.18,
+     "détails"
+    ],
+    [
+     2.4,
+     "de"
+    ],
+    [
+     2.66,
+     "cette"
+    ],
+    [
+     2.88,
+     "table."
+    ]
+   ]
   },
   {
-   "t": 166.66,
-   "texte": "Mais comment en savoir plus sur cette table, le type de ses colonnes, ou lui ajouter une description ?"
+   "t": 147.01,
+   "fin": 158.37,
+   "texte": "Par exemple, « Pourquoi cette table est intéressante », ou « Points à connaître à propos de cette table » : des conseils d'utilisation, précieux quand de nouveaux membres arrivent et doivent bien l'utiliser.",
+   "v1": 32,
+   "mots": [
+    [
+     0.03,
+     "Par"
+    ],
+    [
+     0.19,
+     "exemple,"
+    ],
+    [
+     1.17,
+     "«Pourquoi"
+    ],
+    [
+     1.49,
+     "cette"
+    ],
+    [
+     1.75,
+     "table"
+    ],
+    [
+     1.95,
+     "est"
+    ],
+    [
+     2.23,
+     "intéressante"
+    ],
+    [
+     2.95,
+     "?»"
+    ],
+    [
+     3.21,
+     "ou"
+    ],
+    [
+     3.57,
+     "«Points"
+    ],
+    [
+     4.27,
+     "à"
+    ],
+    [
+     4.41,
+     "connaître"
+    ],
+    [
+     4.77,
+     "à"
+    ],
+    [
+     5.01,
+     "propos"
+    ],
+    [
+     5.13,
+     "de"
+    ],
+    [
+     5.35,
+     "cette"
+    ],
+    [
+     5.55,
+     "table»,"
+    ],
+    [
+     6.25,
+     "des"
+    ],
+    [
+     6.55,
+     "conseils"
+    ],
+    [
+     6.85,
+     "d"
+    ],
+    [
+     6.95,
+     "'utilisation"
+    ],
+    [
+     7.83,
+     "précieux"
+    ],
+    [
+     8.57,
+     "quand"
+    ],
+    [
+     8.77,
+     "de"
+    ],
+    [
+     9.03,
+     "nouveaux"
+    ],
+    [
+     9.19,
+     "membres"
+    ],
+    [
+     9.57,
+     "arrivent"
+    ],
+    [
+     10.03,
+     "et"
+    ],
+    [
+     10.21,
+     "doivent"
+    ],
+    [
+     10.45,
+     "bien"
+    ],
+    [
+     10.69,
+     "l"
+    ],
+    [
+     10.95,
+     "'utiliser."
+    ]
+   ]
   },
   {
-   "t": 174.26,
-   "texte": "Pour cela, allez dans la base qui contient la table."
+   "t": 159.17,
+   "fin": 163.36,
+   "texte": "Pour tout modifier, cliquez sur « Modifier », puis « Sauvegarder ».",
+   "v1": 33,
+   "mots": [
+    [
+     0.0,
+     "Pour"
+    ],
+    [
+     0.15,
+     "tout"
+    ],
+    [
+     0.45,
+     "modifier,"
+    ],
+    [
+     1.39,
+     "cliquez"
+    ],
+    [
+     1.71,
+     "sur"
+    ],
+    [
+     2.01,
+     "«Modifier»,"
+    ],
+    [
+     2.97,
+     "puis"
+    ],
+    [
+     3.29,
+     "«Sauvegarder»."
+    ]
+   ]
   },
   {
-   "t": 178.8,
-   "texte": "Ici, la « Sample Database »."
+   "t": 164.76,
+   "fin": 169.53,
+   "texte": "Vous pouvez aussi voir les métadonnées des champs en cliquant sur « Champs de cette table ».",
+   "v1": 35,
+   "mots": [
+    [
+     0.02,
+     "Vous"
+    ],
+    [
+     0.18,
+     "pouvez"
+    ],
+    [
+     0.46,
+     "aussi"
+    ],
+    [
+     0.8,
+     "voir"
+    ],
+    [
+     1.02,
+     "les"
+    ],
+    [
+     1.24,
+     "métadonnées"
+    ],
+    [
+     1.74,
+     "des"
+    ],
+    [
+     2.06,
+     "champs"
+    ],
+    [
+     2.28,
+     "en"
+    ],
+    [
+     2.6,
+     "cliquant"
+    ],
+    [
+     2.92,
+     "sur"
+    ],
+    [
+     3.38,
+     "«Champ»"
+    ],
+    [
+     3.92,
+     "de"
+    ],
+    [
+     4.24,
+     "cette"
+    ],
+    [
+     4.48,
+     "table."
+    ]
+   ]
   },
   {
-   "t": 181.34,
-   "texte": "Puis l'icône livre : « En savoir plus sur cette table »."
+   "t": 170.73,
+   "fin": 174.49,
+   "texte": "On y voit le nom du champ, son type, et le type de données.",
+   "v1": 36,
+   "mots": [
+    [
+     0.0,
+     "On"
+    ],
+    [
+     0.13,
+     "y"
+    ],
+    [
+     0.37,
+     "voit"
+    ],
+    [
+     0.45,
+     "le"
+    ],
+    [
+     0.63,
+     "nom"
+    ],
+    [
+     0.77,
+     "du"
+    ],
+    [
+     1.03,
+     "champ,"
+    ],
+    [
+     1.67,
+     "son"
+    ],
+    [
+     1.87,
+     "type"
+    ],
+    [
+     2.25,
+     "et"
+    ],
+    [
+     2.75,
+     "le"
+    ],
+    [
+     2.99,
+     "type"
+    ],
+    [
+     3.19,
+     "de"
+    ],
+    [
+     3.43,
+     "données."
+    ]
+   ]
   },
   {
-   "t": 186.02,
-   "texte": "Une page s'ouvre, avec tous les détails de cette table."
+   "t": 175.09,
+   "fin": 178.94,
+   "texte": "Pour changer un nom ou un type, cliquez simplement sur « Modifier ».",
+   "v1": 37,
+   "mots": [
+    [
+     0.15,
+     "Pour"
+    ],
+    [
+     0.17,
+     "changer"
+    ],
+    [
+     0.53,
+     "un"
+    ],
+    [
+     0.79,
+     "nom"
+    ],
+    [
+     0.99,
+     "ou"
+    ],
+    [
+     1.17,
+     "un"
+    ],
+    [
+     1.43,
+     "type,"
+    ],
+    [
+     2.03,
+     "cliquez"
+    ],
+    [
+     2.37,
+     "simplement"
+    ],
+    [
+     2.89,
+     "sur"
+    ],
+    [
+     3.21,
+     "«Modifier»."
+    ]
+   ]
   },
   {
-   "t": 190.7,
-   "texte": "Par exemple, « Pourquoi cette table est intéressante », ou « Points à connaître à propos de cette table » : des conseils d'utilisation, précieux quand de nouveaux membres arrivent et doivent bien l'utiliser."
+   "t": 179.94,
+   "fin": 187.26,
+   "texte": "Par exemple, changer le type d'un champ texte en date s'il contient des dates, ou le renommer pour mieux refléter son usage.",
+   "v1": 38,
+   "mots": [
+    [
+     0.0,
+     "Par"
+    ],
+    [
+     0.21,
+     "exemple,"
+    ],
+    [
+     1.13,
+     "«Changer"
+    ],
+    [
+     1.23,
+     "le"
+    ],
+    [
+     1.41,
+     "type"
+    ],
+    [
+     1.63,
+     "d"
+    ],
+    [
+     1.77,
+     "'un"
+    ],
+    [
+     1.93,
+     "champ"
+    ],
+    [
+     2.07,
+     "texte"
+    ],
+    [
+     2.53,
+     "en"
+    ],
+    [
+     2.81,
+     "date"
+    ],
+    [
+     3.09,
+     "s"
+    ],
+    [
+     3.37,
+     "'il"
+    ],
+    [
+     3.47,
+     "contient"
+    ],
+    [
+     3.79,
+     "des"
+    ],
+    [
+     4.03,
+     "dates»"
+    ],
+    [
+     4.67,
+     "ou"
+    ],
+    [
+     4.99,
+     "«Le"
+    ],
+    [
+     5.29,
+     "renommer"
+    ],
+    [
+     5.71,
+     "pour"
+    ],
+    [
+     5.97,
+     "mieux"
+    ],
+    [
+     6.19,
+     "refléter"
+    ],
+    [
+     6.59,
+     "son"
+    ],
+    [
+     6.79,
+     "usage»."
+    ]
+   ]
   },
   {
-   "t": 206.18,
-   "texte": "Pour tout modifier, cliquez sur « Modifier », puis « Sauvegarder »."
+   "t": 188.86,
+   "fin": 192.0,
+   "texte": "Autre fonction pratique : « Questions sur cette table ».",
+   "v1": 39,
+   "mots": [
+    [
+     0.0,
+     "Autre"
+    ],
+    [
+     0.34,
+     "fonction"
+    ],
+    [
+     0.72,
+     "pratique,"
+    ],
+    [
+     1.74,
+     "«Questions"
+    ],
+    [
+     2.18,
+     "sur"
+    ],
+    [
+     2.46,
+     "cette"
+    ],
+    [
+     2.64,
+     "table»."
+    ]
+   ]
   },
   {
-   "t": 211.7,
-   "texte": "Metabase propose aussi des « Questions potentiellement utiles », comme « Nombre de Orders », pratiques selon le type de données de la table."
+   "t": 193.2,
+   "fin": 196.94,
+   "texte": "On y voit toutes les questions, ou requêtes, faites sur cette table.",
+   "v1": 40,
+   "mots": [
+    [
+     0.0,
+     "On"
+    ],
+    [
+     0.12,
+     "y"
+    ],
+    [
+     0.34,
+     "voit"
+    ],
+    [
+     0.48,
+     "toutes"
+    ],
+    [
+     0.74,
+     "les"
+    ],
+    [
+     0.94,
+     "questions"
+    ],
+    [
+     1.46,
+     "ou"
+    ],
+    [
+     1.92,
+     "requêtes"
+    ],
+    [
+     2.52,
+     "faites"
+    ],
+    [
+     2.84,
+     "sur"
+    ],
+    [
+     3.12,
+     "cette"
+    ],
+    [
+     3.3,
+     "table."
+    ]
+   ]
   },
   {
-   "t": 222.4,
-   "texte": "Vous pouvez aussi voir les métadonnées des champs en cliquant sur « Champs de cette table »."
+   "t": 197.34,
+   "fin": 200.64,
+   "texte": "Il y en a beaucoup, et ça peut vite devenir le désordre.",
+   "v1": 41,
+   "mots": [
+    [
+     0.08,
+     "Il"
+    ],
+    [
+     0.16,
+     "y"
+    ],
+    [
+     0.26,
+     "en"
+    ],
+    [
+     0.38,
+     "a"
+    ],
+    [
+     0.48,
+     "beaucoup"
+    ],
+    [
+     0.96,
+     "et"
+    ],
+    [
+     1.44,
+     "ça"
+    ],
+    [
+     1.66,
+     "peut"
+    ],
+    [
+     1.92,
+     "vite"
+    ],
+    [
+     2.14,
+     "devenir"
+    ],
+    [
+     2.5,
+     "le"
+    ],
+    [
+     2.78,
+     "désordre."
+    ]
+   ]
   },
   {
-   "t": 229.2,
-   "texte": "On y voit le nom du champ, son type, et le type de données."
+   "t": 201.84,
+   "fin": 204.25,
+   "texte": "Pour les ranger, on utilise les collections.",
+   "v1": 42,
+   "mots": [
+    [
+     0.09,
+     "Pour"
+    ],
+    [
+     0.17,
+     "les"
+    ],
+    [
+     0.41,
+     "ranger,"
+    ],
+    [
+     0.99,
+     "on"
+    ],
+    [
+     1.23,
+     "utilise"
+    ],
+    [
+     1.57,
+     "les"
+    ],
+    [
+     1.85,
+     "collections."
+    ]
+   ]
   },
   {
-   "t": 233.76,
-   "texte": "Pour changer un nom ou un type, cliquez simplement sur « Modifier »."
+   "t": 204.85,
+   "fin": 216.16,
+   "texte": "Pour y accéder, ouvrez la barre latérale : voici les « Collections ». Pour en créer une, utilisez le bouton « Créer une nouvelle collection », ou la palette : c'est bien plus simple et rapide.",
+   "v1": 44,
+   "mots": [
+    [
+     0.0,
+     "Pour"
+    ],
+    [
+     0.18,
+     "y"
+    ],
+    [
+     0.4,
+     "accéder,"
+    ],
+    [
+     1.28,
+     "ouvrez"
+    ],
+    [
+     1.44,
+     "la"
+    ],
+    [
+     1.6,
+     "barre"
+    ],
+    [
+     1.76,
+     "latérale"
+    ],
+    [
+     2.54,
+     "«Voici"
+    ],
+    [
+     3.18,
+     "les"
+    ],
+    [
+     3.4,
+     "collections»."
+    ],
+    [
+     3.68,
+     "Pour"
+    ],
+    [
+     4.56,
+     "en"
+    ],
+    [
+     4.84,
+     "créer"
+    ],
+    [
+     5.0,
+     "une,"
+    ],
+    [
+     5.7,
+     "utilisez"
+    ],
+    [
+     6.2,
+     "le"
+    ],
+    [
+     6.32,
+     "bouton"
+    ],
+    [
+     6.82,
+     "«Créer"
+    ],
+    [
+     7.3,
+     "une"
+    ],
+    [
+     7.56,
+     "nouvelle"
+    ],
+    [
+     7.8,
+     "collection»"
+    ],
+    [
+     8.58,
+     "ou"
+    ],
+    [
+     8.78,
+     "la"
+    ],
+    [
+     8.98,
+     "palette."
+    ],
+    [
+     9.64,
+     "C"
+    ],
+    [
+     9.64,
+     "'est"
+    ],
+    [
+     9.84,
+     "bien"
+    ],
+    [
+     10.12,
+     "plus"
+    ],
+    [
+     10.34,
+     "simple"
+    ],
+    [
+     10.58,
+     "et"
+    ],
+    [
+     10.8,
+     "rapide."
+    ]
+   ]
   },
   {
-   "t": 239.44,
-   "texte": "Par exemple, changer le type d'un champ texte en date s'il contient des dates, ou le renommer pour mieux refléter son usage."
+   "t": 217.56,
+   "fin": 222.26,
+   "texte": "Tapez nouvelle collection, puis Entrée sur « Nouvelle collection » pour la créer.",
+   "v1": 45,
+   "mots": [
+    [
+     0.06,
+     "Tapez"
+    ],
+    [
+     0.48,
+     "«Nouvelle"
+    ],
+    [
+     1.02,
+     "collection»,"
+    ],
+    [
+     1.8,
+     "puis"
+    ],
+    [
+     2.12,
+     "entrez"
+    ],
+    [
+     2.74,
+     "sur"
+    ],
+    [
+     3.02,
+     "«Nouvelle"
+    ],
+    [
+     3.4,
+     "collection»"
+    ],
+    [
+     3.96,
+     "pour"
+    ],
+    [
+     4.14,
+     "la"
+    ],
+    [
+     4.46,
+     "créer."
+    ]
+   ]
   },
   {
-   "t": 250.06,
-   "texte": "Autre fonction pratique : « Questions sur cette table »."
+   "t": 223.66,
+   "fin": 226.24,
+   "texte": "Ouvrons la collection « Exemples » pour l'explorer.",
+   "v1": 46,
+   "mots": [
+    [
+     0.05,
+     "Ouvrons"
+    ],
+    [
+     0.31,
+     "la"
+    ],
+    [
+     0.53,
+     "collection"
+    ],
+    [
+     0.93,
+     "exemple"
+    ],
+    [
+     1.59,
+     "pour"
+    ],
+    [
+     1.87,
+     "l"
+    ],
+    [
+     2.05,
+     "'explorer."
+    ]
+   ]
   },
   {
-   "t": 255.02,
-   "texte": "On y voit toutes les questions, ou requêtes, faites sur cette table."
+   "t": 226.84,
+   "fin": 227.61,
+   "texte": "La voici.",
+   "v1": 47,
+   "mots": [
+    [
+     0.22,
+     "La"
+    ],
+    [
+     0.78,
+     "voici."
+    ]
+   ]
   },
   {
-   "t": 260.42,
-   "texte": "Il y en a beaucoup, et ça peut vite devenir le désordre."
+   "t": 228.21,
+   "fin": 235.77,
+   "texte": "On y voit un modèle et un tableau de bord épinglés, et plus bas, tous les autres éléments : questions, graphiques, modèles…",
+   "v1": 48,
+   "mots": [
+    [
+     0.0,
+     "On"
+    ],
+    [
+     0.19,
+     "y"
+    ],
+    [
+     0.35,
+     "voit"
+    ],
+    [
+     0.43,
+     "un"
+    ],
+    [
+     0.65,
+     "modèle"
+    ],
+    [
+     0.99,
+     "et"
+    ],
+    [
+     1.27,
+     "un"
+    ],
+    [
+     1.45,
+     "tableau"
+    ],
+    [
+     1.73,
+     "de"
+    ],
+    [
+     1.85,
+     "bord"
+    ],
+    [
+     2.01,
+     "épinglés,"
+    ],
+    [
+     2.77,
+     "et"
+    ],
+    [
+     3.17,
+     "plus"
+    ],
+    [
+     3.39,
+     "bas,"
+    ],
+    [
+     4.03,
+     "tous"
+    ],
+    [
+     4.07,
+     "les"
+    ],
+    [
+     4.29,
+     "autres"
+    ],
+    [
+     4.53,
+     "éléments."
+    ],
+    [
+     5.27,
+     "Question,"
+    ],
+    [
+     6.11,
+     "graphique,"
+    ],
+    [
+     6.97,
+     "modèle…"
+    ]
+   ]
   },
   {
-   "t": 266.44,
-   "texte": "Pour les ranger, on utilise les collections."
+   "t": 236.27,
+   "fin": 240.21,
+   "texte": "Pour l'organiser, épinglez vos éléments ou ajoutez-les aux favoris.",
+   "v1": 49,
+   "mots": [
+    [
+     0.0,
+     "Pour"
+    ],
+    [
+     0.15,
+     "l"
+    ],
+    [
+     0.31,
+     "'organiser,"
+    ],
+    [
+     1.27,
+     "épinglez"
+    ],
+    [
+     1.61,
+     "vos"
+    ],
+    [
+     1.85,
+     "éléments"
+    ],
+    [
+     2.25,
+     "ou"
+    ],
+    [
+     2.69,
+     "ajoutez"
+    ],
+    [
+     3.05,
+     "-les"
+    ],
+    [
+     3.17,
+     "au"
+    ],
+    [
+     3.37,
+     "favori."
+    ]
+   ]
   },
   {
-   "t": 270.8,
-   "texte": "Voyez-les comme des dossiers où ranger vos éléments."
+   "t": 241.21,
+   "fin": 243.88,
+   "texte": "Prenons la question « Produits les plus vendus ».",
+   "v1": 50,
+   "mots": [
+    [
+     0.09,
+     "Prenons"
+    ],
+    [
+     0.31,
+     "la"
+    ],
+    [
+     0.51,
+     "question"
+    ],
+    [
+     1.05,
+     "«Produits"
+    ],
+    [
+     1.73,
+     "les"
+    ],
+    [
+     1.99,
+     "plus"
+    ],
+    [
+     2.11,
+     "vendus»."
+    ]
+   ]
   },
   {
-   "t": 276.58,
-   "texte": "Pour y accéder, ouvrez la barre latérale : voici les « Collections ». Pour en créer une, utilisez le bouton « Créer une nouvelle collection », ou la palette : c'est bien plus simple et rapide."
+   "t": 244.28,
+   "fin": 246.15,
+   "texte": "Épinglez-la pour l'avoir sous la main.",
+   "v1": 51,
+   "mots": [
+    [
+     0.0,
+     "Épinglez"
+    ],
+    [
+     0.52,
+     "-la"
+    ],
+    [
+     0.74,
+     "pour"
+    ],
+    [
+     0.92,
+     "l"
+    ],
+    [
+     1.08,
+     "'avoir"
+    ],
+    [
+     1.22,
+     "sous"
+    ],
+    [
+     1.46,
+     "la"
+    ],
+    [
+     1.6,
+     "main."
+    ]
+   ]
   },
   {
-   "t": 291.86,
-   "texte": "Tapez nouvelle collection, puis Entrée sur « Nouvelle collection » pour la créer."
+   "t": 246.75,
+   "fin": 251.7,
+   "texte": "Cliquez sur les trois points, puis « Épingler ceci » : la voici en carte, en haut.",
+   "v1": 52,
+   "mots": [
+    [
+     0.06,
+     "Cliquez"
+    ],
+    [
+     0.38,
+     "sur"
+    ],
+    [
+     0.56,
+     "les"
+    ],
+    [
+     0.8,
+     "trois"
+    ],
+    [
+     1.0,
+     "points,"
+    ],
+    [
+     1.52,
+     "puis"
+    ],
+    [
+     1.82,
+     "épinglez"
+    ],
+    [
+     2.48,
+     "ceci."
+    ],
+    [
+     3.42,
+     "La"
+    ],
+    [
+     3.6,
+     "voici"
+    ],
+    [
+     3.88,
+     "en"
+    ],
+    [
+     4.12,
+     "carte,"
+    ],
+    [
+     4.62,
+     "en"
+    ],
+    [
+     4.8,
+     "haut."
+    ]
+   ]
   },
   {
-   "t": 298.32,
-   "texte": "Ouvrons la collection « Exemples » pour l'explorer."
+   "t": 252.5,
+   "fin": 255.38,
+   "texte": "Elle restera en haut à chaque ouverture de la collection.",
+   "v1": 53,
+   "mots": [
+    [
+     0.02,
+     "Elle"
+    ],
+    [
+     0.24,
+     "restera"
+    ],
+    [
+     0.68,
+     "en"
+    ],
+    [
+     0.98,
+     "haut"
+    ],
+    [
+     1.18,
+     "à"
+    ],
+    [
+     1.52,
+     "chaque"
+    ],
+    [
+     1.64,
+     "ouverture"
+    ],
+    [
+     2.16,
+     "de"
+    ],
+    [
+     2.34,
+     "la"
+    ],
+    [
+     2.5,
+     "collection."
+    ]
+   ]
   },
   {
-   "t": 302.56,
-   "texte": "La voici."
+   "t": 256.38,
+   "fin": 262.03,
+   "texte": "Pour accéder souvent à cette question, ouvrez aussi les trois points et choisissez « Ajouter aux favoris ».",
+   "v1": 55,
+   "mots": [
+    [
+     0.05,
+     "Pour"
+    ],
+    [
+     0.21,
+     "accéder"
+    ],
+    [
+     0.63,
+     "souvent"
+    ],
+    [
+     0.95,
+     "à"
+    ],
+    [
+     1.15,
+     "cette"
+    ],
+    [
+     1.27,
+     "question,"
+    ],
+    [
+     2.07,
+     "ouvrez"
+    ],
+    [
+     2.31,
+     "aussi"
+    ],
+    [
+     2.63,
+     "les"
+    ],
+    [
+     2.89,
+     "trois"
+    ],
+    [
+     3.07,
+     "points"
+    ],
+    [
+     3.37,
+     "et"
+    ],
+    [
+     3.69,
+     "choisissez"
+    ],
+    [
+     4.29,
+     "«Ajouter"
+    ],
+    [
+     4.93,
+     "au"
+    ],
+    [
+     5.15,
+     "favori»."
+    ]
+   ]
   },
   {
-   "t": 304.84,
-   "texte": "On y voit un modèle et un tableau de bord épinglés, et plus bas, tous les autres éléments : questions, graphiques, modèles…"
+   "t": 262.83,
+   "fin": 264.59,
+   "texte": "La voici dans la barre latérale.",
+   "v1": 56,
+   "mots": [
+    [
+     0.0,
+     "La"
+    ],
+    [
+     0.28,
+     "voici"
+    ],
+    [
+     0.6,
+     "dans"
+    ],
+    [
+     0.74,
+     "la"
+    ],
+    [
+     0.86,
+     "barre"
+    ],
+    [
+     1.06,
+     "latérale."
+    ]
+   ]
   },
   {
-   "t": 314.64,
-   "texte": "Pour l'organiser, épinglez vos éléments ou ajoutez-les aux favoris."
+   "t": 264.99,
+   "fin": 268.07,
+   "texte": "Partout dans Metabase, elle est là, sous « Favoris ».",
+   "v1": 57,
+   "mots": [
+    [
+     0.05,
+     "Partout"
+    ],
+    [
+     0.41,
+     "dans"
+    ],
+    [
+     0.57,
+     "Métabases,"
+    ],
+    [
+     1.35,
+     "elle"
+    ],
+    [
+     1.55,
+     "est"
+    ],
+    [
+     1.69,
+     "là,"
+    ],
+    [
+     2.17,
+     "sous"
+    ],
+    [
+     2.41,
+     "«Favoris»."
+    ]
+   ]
   },
   {
-   "t": 320.06,
-   "texte": "Prenons la question « Produits les plus vendus »."
+   "t": 269.27,
+   "fin": 272.74,
+   "texte": "Voilà comment trouver dans Metabase les données qui vous intéressent.",
+   "v1": 62,
+   "mots": [
+    [
+     0.14,
+     "Voilà"
+    ],
+    [
+     0.4,
+     "comment"
+    ],
+    [
+     0.64,
+     "trouver"
+    ],
+    [
+     0.98,
+     "dans"
+    ],
+    [
+     1.16,
+     "Métabases"
+    ],
+    [
+     1.82,
+     "les"
+    ],
+    [
+     2.2,
+     "données"
+    ],
+    [
+     2.42,
+     "qui"
+    ],
+    [
+     2.62,
+     "vous"
+    ],
+    [
+     2.82,
+     "intéressent."
+    ]
+   ]
   },
   {
-   "t": 324.04,
-   "texte": "Épinglez-la pour l'avoir sous la main."
-  },
-  {
-   "t": 327.28,
-   "texte": "Cliquez sur les trois points, puis « Épingler ceci » : la voici en carte, en haut."
-  },
-  {
-   "t": 333.68,
-   "texte": "Elle restera en haut à chaque ouverture de la collection."
-  },
-  {
-   "t": 338.38,
-   "texte": "Ici, un élément épinglé s'affiche en carte compacte, et son menu permet aussi de le « Désépingler »."
-  },
-  {
-   "t": 347.08,
-   "texte": "Pour accéder souvent à cette question, ouvrez aussi les trois points et choisissez « Ajouter aux favoris »."
-  },
-  {
-   "t": 354.9,
-   "texte": "La voici dans la barre latérale."
-  },
-  {
-   "t": 358.1,
-   "texte": "Partout dans Metabase, elle est là, sous « Favoris »."
-  },
-  {
-   "t": 362.72,
-   "texte": "Dans une collection, l'icône nuage permet d'uploader des données : des fichiers CSV, pour compléter une table existante ou en créer une nouvelle."
-  },
-  {
-   "t": 374.26,
-   "texte": "Avec Metabase Pro et Enterprise, ce menu permet aussi de rendre une collection officielle."
-  },
-  {
-   "t": 382.44,
-   "texte": "Avec Metabase Pro et Enterprise, vous accédez aussi aux « Analyses d'utilisation », qui détaillent comment votre équipe utilise Metabase."
-  },
-  {
-   "t": 393.68,
-   "texte": "Par exemple : le « Contenu le plus consulté », la « Vue d'ensemble d'un tableau de bord », le « Journal d'activité », les « Abonnements aux tableaux de bord », et bien d'autres indicateurs."
-  },
-  {
-   "t": 407.48,
-   "texte": "Voilà comment trouver dans Metabase les données qui vous intéressent."
-  },
-  {
-   "t": 413.0,
-   "texte": "À vous d'explorer, maintenant !"
-  },
-  {
-   "t": 415.7,
-   "texte": "Merci de votre attention, à bientôt !"
+   "t": 273.34,
+   "fin": 274.97,
+   "texte": "À vous d'explorer, maintenant !",
+   "v1": 63,
+   "mots": [
+    [
+     0.07,
+     "À"
+    ],
+    [
+     0.21,
+     "vous"
+    ],
+    [
+     0.35,
+     "d"
+    ],
+    [
+     0.39,
+     "'explorer"
+    ],
+    [
+     0.97,
+     "maintenant"
+    ],
+    [
+     1.51,
+     "!"
+    ]
+   ]
   }
  ]
 }

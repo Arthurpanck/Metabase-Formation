@@ -1,38 +1,66 @@
 {
- "_doc": "Doublage FR de « New in Metabase 51: Add time grouping to your dashboards » (37,5 s), rejoué dans Metabase 0.65.6.1 en français, voix féminine (Clémence), vouvoiement. t = instant (s) de la phrase dans la vidéo d'origine (storyboard.json). Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py) ; ils sont retirés du texte lu. Écrit en voyant les 7 planches de travail/<slug>/contexte/. Choix : « version 51 » rendu par « arrivée avec Metabase 51 » (titre de la vidéo : date d'apparition, vraie aussi pour la version filmée, sans prétendre que l'écran est la 51) ; « time parameter » de la phrase 3 rendu par « un filtre de temps » (le filtre visible s'appelle « Intervalle de temps ») ; à la phrase 5, le type de filtre est cité tel qu'affiché : « Regroupement temporel » ; unités dites en minuscules (mois, trimestre, année, semaine) ; « Cheers! » → « À bientôt ! ».",
+ "_doc": "Version refaite (2026-12) pour la playlist Débutant de videos_fr_entreprise : le début (avant / après) est une création, la suite reprend la démonstration de l'original (034). Metabase 0.65.8 en français, voix Clémence (eleven_v4), vouvoiement. t = instant de début de la réplique dans la vidéo finale ; les actions de scenes.js (tableau T) sont calées sur ces répliques. Les « » marquent des libellés visibles à l'écran (contrôle glossaire.py), retirés du texte lu. « colonnes personnalisées » = nom Metabase des colonnes calculées (bouton « Colonne personnalisée » de l'éditeur). Clips : 11 générations ElevenLabs, 2 découpées à leurs silences -> 14 répliques (travail/rg/clips2).",
  "repliques": [
   {
-   "t": 0.0,
-   "texte": "Une pépite, arrivée avec Metabase 51 !"
+   "t": 0.1,
+   "texte": "Changer la période de tout un tableau de bord, d'un seul clic : c'est le rôle du filtre « Regroupement temporel »."
   },
   {
-   "t": 3.38,
-   "texte": "Vos tableaux de bord découpent tout par mois ou par trimestre ?"
+   "t": 6.8,
+   "texte": "Sans lui, chaque carte reste figée sur son regroupement : ici, par mois."
   },
   {
-   "t": 8.68,
-   "texte": "Désormais, un filtre de temps fait basculer tout le tableau de bord :"
+   "t": 12.3,
+   "texte": "Pour voir le trimestre ou l'année, il faudrait dupliquer chaque question, ou ajouter des colonnes personnalisées."
   },
   {
-   "t": 15.7,
-   "texte": "par mois, par trimestre, par année ou par semaine.",
-   "_note": "2e moitié du clip de la réplique précédente, découpée à son silence (aucun crédit) : les unités tombent sur les clics"
+   "t": 19.5,
+   "texte": "Avec ce filtre, plus besoin de copies : il regroupe les dates de toutes les cartes à la fois."
   },
   {
-   "t": 19.24,
-   "texte": "Barres, courbes, tableaux croisés : tout !"
+   "t": 25.6,
+   "texte": "Les regroupements sont déjà prêts : jour, semaine, mois, trimestre, année…"
   },
   {
-   "t": 22.72,
-   "texte": "Modifiez le tableau de bord, ajoutez un filtre « Regroupement temporel », puis choisissez les cartes à connecter."
+   "t": 31.3,
+   "texte": "Je choisis « Trimestre » : toutes les cartes suivent."
   },
   {
-   "t": 31.76,
-   "texte": "Une seule question suffit, quelle que soit la période."
+   "t": 34.9,
+   "texte": "Puis « Année »,",
+   "_note": "réplique 7 générée en une fois (« Puis « Année », ou « Semaine » : barres, courbes, tableaux croisés, tout change d'un coup. »), découpée à ses silences (0,89-1,29 s et 2,06-2,61 s) sans nouveau crédit : chaque unité tombe sur son clic"
   },
   {
-   "t": 36.82,
-   "texte": "À bientôt !"
+   "t": 37.4,
+   "texte": "ou « Semaine » :",
+   "_note": "réplique 7 générée en une fois (« Puis « Année », ou « Semaine » : barres, courbes, tableaux croisés, tout change d'un coup. »), découpée à ses silences (0,89-1,29 s et 2,06-2,61 s) sans nouveau crédit : chaque unité tombe sur son clic"
+  },
+  {
+   "t": 38.9,
+   "texte": "barres, courbes, tableaux croisés, tout change d'un coup.",
+   "_note": "réplique 7 générée en une fois (« Puis « Année », ou « Semaine » : barres, courbes, tableaux croisés, tout change d'un coup. »), découpée à ses silences (0,89-1,29 s et 2,06-2,61 s) sans nouveau crédit : chaque unité tombe sur son clic"
+  },
+  {
+   "t": 43.3,
+   "texte": "Pour l'ajouter, modifiez le tableau de bord, puis ajoutez un filtre « Regroupement temporel »."
+  },
+  {
+   "t": 49.3,
+   "texte": "Choisissez la date d'une carte :",
+   "_note": "réplique 9 générée en une fois, découpée à son silence (1,70-2,24 s)"
+  },
+  {
+   "t": 51.8,
+   "texte": "« Connexion automatique » relie les autres.",
+   "_note": "réplique 9 générée en une fois, découpée à son silence (1,70-2,24 s)"
+  },
+  {
+   "t": 54.6,
+   "texte": "Sauvegardez : le filtre est prêt."
+  },
+  {
+   "t": 57.0,
+   "texte": "Une seule question par indicateur, quelle que soit la période."
   }
  ]
 }

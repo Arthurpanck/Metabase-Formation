@@ -1,105 +1,85 @@
 {
- "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne.",
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (refonte 2026-12) ; \\N = retour à la ligne. Prêt, non rendu (playlist sans sous-titres).",
  "sous_titres": [
   [
-   0.0,
-   6.6,
-   "Si, dans Metabase, vos questions ne servent\\Nqu'à alimenter un tableau de bord,"
+   0.3,
+   4.07,
+   "Dans Metabase,\\Nchaque question enregistrée va dans une collection."
   ],
   [
-   6.74,
-   10.4,
-   "cette nouveauté vous aidera\\Nà mieux ranger votre Metabase."
+   4.7,
+   10.48,
+   "Or beaucoup ne servent qu'à un seul tableau de bord,\\Net les collections finissent encombrées, comme celle-ci."
   ],
   [
-   11.26,
-   16.8,
-   "Depuis Metabase 53, on peut sauvegarder\\Nune question dans un tableau de bord."
+   11.6,
+   16.02,
+   "La solution : enregistrer la question\\Ndirectement dans son tableau de bord."
   ],
   [
    17.2,
-   18.4,
-   "Concrètement ?"
+   22.35,
+   "Voici une question :\\Nle nombre de commandes par mois. Je clique sur « Sauvegarder »."
   ],
   [
-   18.54,
-   20.75,
-   "Metabase a toujours eu ses collections :"
+   23.2,
+   25.22,
+   "Je la nomme « Commandes par mois »."
   ],
   [
-   20.88,
-   24.4,
-   "des dossiers pour ranger votre travail."
+   26.0,
+   31.54,
+   "Sous « Où souhaitez-vous enregistrer ceci ? »,\\Nje choisis un tableau de bord, pas une collection :"
   ],
   [
-   24.58,
-   27.05,
-   "On y sauvegardait une question,"
+   32.6,
+   37.1,
+   "« Ventes », « Suivi des ventes »,\\Npuis « Sélectionner ce tableau de bord »."
   ],
   [
-   27.16,
-   29.1,
-   "puis on l'affichait en carte,"
+   37.8,
+   39.19,
+   "Et « Sauvegarder »."
   ],
   [
-   29.22,
-   31.5,
-   "parfois sur plusieurs tableaux de bord."
+   40.4,
+   45.63,
+   "Le tableau de bord s'ouvre,\\Nla carte déjà en place. Je sauvegarde le tableau de bord."
   ],
   [
-   32.18,
-   34.5,
-   "Avec trop de questions, c'est le fouillis."
+   46.3,
+   51.27,
+   "Dans la collection « Ventes », rien de plus :\\Nla question est rangée dans son tableau de bord."
   ],
   [
-   34.64,
-   36.15,
-   "Regardez cette collection :"
+   52.0,
+   56.65,
+   "Et une collection déjà encombrée,\\Ncomme « Exemples » ? Metabase la range pour vous."
   ],
   [
-   36.3,
-   38.1,
-   "elle est bien chargée."
+   57.4,
+   62.13,
+   "Dans le menu à trois points,\\Nchoisissez « Déplacer les questions dans leurs tableaux de bord »."
   ],
   [
-   38.76,
-   43.3,
-   "Or souvent, une question ne sert\\Nqu'à un seul tableau de bord."
+   63.0,
+   69.98,
+   "Chaque question présente sur un seul tableau de bord y sera\\Ndéplacée. « Prévisualiser les modifications » les liste."
   ],
   [
-   43.82,
-   48.8,
-   "Avec Metabase 53, c'est dans ce tableau de bord\\Nqu'on peut la sauvegarder."
+   70.8,
+   76.97,
+   "Ici, vingt-deux questions vont dans « Aperçu e-commerce ». On confirme :\\N« Déplacer ces questions »."
   ],
   [
-   49.5,
-   53.15,
-   "Désormais, un tableau de bord n'est plus\\Nun simple panneau d'affichage,"
+   77.8,
+   82.06,
+   "La collection est allégée ;\\Nchaque question se retrouve dans son tableau de bord."
   ],
   [
-   53.24,
-   58.0,
-   "mais un vrai lieu de rangement,"
-  ],
-  [
-   58.44,
-   62.3,
-   "une alternative aux collections,\\Nqui restent bien en ordre."
-  ],
-  [
-   63.48,
-   66.5,
-   "On peut aussi ranger une collection\\Nautomatiquement,"
-  ],
-  [
-   66.58,
-   69.95,
-   "en déplaçant certaines questions :"
-  ],
-  [
-   70.06,
-   74.3,
-   "celles présentes sur un seul tableau de bord\\Ny sont rangées."
+   82.8,
+   88.42,
+   "Une question pour un seul tableau de bord ?\\NEnregistrez-la dedans : vos collections restent claires."
   ]
  ]
 }

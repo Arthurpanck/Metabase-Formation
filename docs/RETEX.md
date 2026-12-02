@@ -3527,3 +3527,54 @@ Les 67 vidéos sont rangées dans `1-debutant/` (25 vidéos, 68 min 38 s), `2-in
 
 Durée : ≈ 30 min de bout en bout, dont ≈ 6 min pour la relecture. Modèles : chef d'orchestre Opus 5.5 ; sous-agent de
 relecture critique Opus 5.5, effort `high`, qui ne voyait que le texte dit, les niveaux d'origine et la proposition.
+
+## 78. Mise à jour de la playlist Débutant d'après le visionnage de l'utilisateur (20 sessions Claude en parallèle)
+
+**Demande** : retours vidéo par vidéo sur `videos_fr_entreprise/1-debutant/` (doublons, souris trop rapide, mentions Pro
+hors sujet, « Est » prononcé comme le point cardinal, longs blancs de fin, deux shorts verticaux, scripts confus, faux
+logo) et carte « Merci d'avoir regardé ! » à la fin de chaque vidéo. Consigne commune et répartition :
+`videos_fr_entreprise/maj_debutant/CONSIGNE.md` ; un rapport par session dans le même dossier.
+
+**Organisation** : sessions cloud (`create_session`, Opus 5.5, effort `high`), une vidéo confiée à **une seule** session
+à la fois (pas de conflit sur les binaires), une branche `claude/debutant-<tâche>` chacune, fusionnée par le chef
+d'orchestre au fil des livraisons. Vague 1 (8) : ouverture, 03, 11, 21, 14, 16, 19, retouches légères. Vague 2 (5) :
+nouvelle prise de 04, trois audits de lisibilité mesurés, QA de 11/19/21. Vague 3 (2) : QA de 03/14/16 et de l'ouverture.
+Une prise Metabase sature 4 cœurs : chaque session a son conteneur, aucune n'a gêné les autres.
+
+**Résultat** : 25 → 21 vidéos. 01 + 02 fusionnées en « Metabase en 3 minutes » (nouvelle prise, 3 min 02) ; 10, 18, 22
+supprimées ; 04 refaite en version communautaire et déplacée avant les raccourcis ; 11 et 21 refaites en 1920×1080 ;
+03, 14 refaites plus lentes ; 16 et 19 réécrites ; audits de lisibilité sur toutes les autres (ralentis propres sur la
+vidéo rendue, sans nouvelle prise) ; carte de fin ajoutée partout (`outils/montage/carte_fin/`).
+
+**À retenir**
+- **Faux logo** : le motif de points de `composer.py` et des `cartes.py` (« ooxoo / oxooo » en damier) était inventé. Le
+  vrai, relevé sur le SVG officiel de metabase.com et sur une fin de vidéo anglaise : `..o.. / xooox / xxoxx / xoxox /
+  xooox / ..o..` sans damier (`LOGO_METABASE`). Logo complet : `outils/montage/carte_fin/logo_metabase.svg`.
+- **Prévenir toutes les sessions d'un correctif commun avant leur rendu final** : trois sessions avaient déjà rendu et ont
+  dû refaire leur carte de titre ; vérifier le logo à l'image à chaque livraison (2ᵉ ligne : plein-pâle-pâle-pâle-plein).
+- **La vitesse du curseur se mesure sur la vidéo rendue**, pas dans `scenes.js` : un zoom ou un panoramique simultané
+  masque une partie du trajet (11 : 1 400 px en 0,35 s alors que 0,7 s étaient prévues). Outils génériques ajoutés :
+  `outils/analyse/curseur/` (relevé + trajets), `outils/analyse/vitesse_curseur.py` et `proposer_ralentis.py`,
+  `outils/montage/ralentir.py` (ralenti + arrêts, voix reposée par fragments), `outils/montage/figer_ralentir.py`
+  (gels, trajets recomposés au-delà de ≈ 1 500 px/s), `outils/montage/remplacer_logo.py`, `retoucher.py` (`figer`,
+  `intervalles`, `avance`, `ajouter`, `prolonger_fin`). Ralenti par images répétées : ×2,5 au plus.
+- **Réutiliser la voix livrée** (découpée aux silences, chaque fragment reposé sur son geste) : nouvelles prises plus lentes
+  sans crédit ElevenLabs. Toute la mise à jour : ≈ 70 répliques nouvelles seulement.
+- **Prononciation** : « Est » (opérateur) → graphie « è » ; « métriques » au pluriel est lu « metrics » : singulier.
+  Contrôle au spectre (sifflante 4-8 kHz).
+- `composer.py` fond la fenêtre à `duree − 2,9 s` par défaut : sans carte de fin, repousser `montage.fondu_fin`.
+- Deux sessions ont créé un outil au même nom (`ralentir.py`) : conflit à la fusion, l'un renommé `figer_ralentir.py`.
+  Donner un préfixe de tâche aux nouveaux outils, ou les déclarer dans la consigne.
+- **QA globale (qa-globale.md)** : vérifier les fins *après* l'ajout de la carte. Trois défauts passés entre les mailles :
+  « Merci d'avoir regardé » encore **dit** juste avant la carte qui l'écrit (3 vidéos) ; le fondu de fin de `composer.py`
+  vers le petit logo à points, laissé avant la carte (1 à 5 s, 4 vidéos), parfois sous la dernière phrase ; un écran vide
+  sous la conclusion. Remède sans crédit : couper avant le « Merci », ou tenir la dernière image de contenu
+  (`tpad=stop_mode=clone`) jusqu'à la carte, phrase isolée avancée.
+- **Un correctif de code ne corrige pas les PNG déjà générés** : `kpi-cards/cartes.py` avait le vrai logo, mais
+  `cartes/sch_cadre.png` (petit logo de la maquette) gardait le faux. Détecteur de grilles de points sur toute la vidéo :
+  `videos_fr_entreprise/maj_debutant/qa-globale/logos.py` (relève le motif, compare au vrai). Incrustation pondérée par
+  l'opacité mesurée image par image pendant les fondus (`kpi_logo_fix.py`).
+- **Ralentir l'image met la voix en avance** : après les ralentis des audits, « …et regroupons par plat » tombait 5-7 s
+  avant le clic (blancs de 8-10 s). Déplacer la demi-phrase (silence numérique de part et d'autre) sur le geste, image
+  copiée, son seul réencodé (`deplacer_voix.py`).
+- `ajouter_carte_fin.py` acceptait mal un `.mkv` (pas de durée par piste) : repli sur la durée du conteneur.
