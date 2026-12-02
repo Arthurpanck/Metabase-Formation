@@ -23,7 +23,7 @@
   "Jointures dans Metabase : de RECHERCHEX à la base de données",
   "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
  ],
- "duree_s": 522.53,
+ "duree_s": 575.33,
  "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
  "pro_enterprise": false,
  "remplace": [
@@ -41,6 +41,7 @@
   "Sans sous-titres (non demandés).",
   "La persistance des modèles est citée sans démonstration (administration exclue) ; la documentation de la version filmée annonce qu'elle sera remplacée à terme par les transformations, ce que la vidéo n'affirme pas (elle présente les transformations comme la voie conseillée pour les gros volumes).",
   "Fond du motion design repris de la série (R2 / kpi-cards) : légères rayures fantômes héritées, non retouchées pour rester identique aux autres refontes.",
-  "Prononciations à la française de quelques noms de la base d'exemple (« Payment », « Rating ») ; « Modèles » corrigé (réplique 45 régénérée)."
+  "Prononciations à la française de quelques noms de la base d'exemple (« Payment », « Rating ») ; « Modèles » corrigé (réplique 45 régénérée).",
+  "Règle 7 (lisibilité des gestes) appliquée après rendu par figer_ralentir.py : brefs gels d'image avant les clics et trajets du curseur ralentis ou recomposés (+53 s au total) ; la voix est décalée, jamais ralentie. Quelques gestes d'un enchaînement rapide (saisie dans l'éditeur d'expression, menus en cascade) restent vifs : leur trajet recomposé laissait des fantômes et a été retiré."
  ]
 }

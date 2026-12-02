@@ -2,7 +2,7 @@
 
 Création originale (pas de vidéo d'origine) qui remplace la n° 09 de la playlist Intermédiaire (« Modèles Metabase : une
 source de données propre et réutilisable », traduction de « How to use models in Metabase »). Livrée : `video.mp4`,
-522,6 s (8 min 43), 1920×1080, 30 i/s, −16,2 LUFS, voix Clémence (`eleven_v4`, API REST), Metabase **v0.65.8** (édition
+575,3 s (9 min 35), 1920×1080, 30 i/s, −16,2 LUFS, voix Clémence (`eleven_v4`, API REST), Metabase **v0.65.8** (édition
 libre, fr), plein cadre 1600×900 CSS. Projet : `projets/models-single-source-of-truth/` (README).
 
 ## Retour utilisateur traité (point par point)
@@ -104,6 +104,22 @@ libre, fr), plein cadre 1600×900 CSS. Projet : `projets/models-single-source-of
    description est peinte), comme le prévoit PROCÉDURE §6 ; `anchors_reference.json` garde la version livrée.
 15. Zooms consécutifs qui se chevauchent (un zoom de fin de réplique et celui de la suivante) : `montage.py` fait sortir
    le premier avant l'entrée du second.
+
+## Règle 7 (lisibilité des gestes), demandée en cours de route par le chef d'orchestre
+Message reçu tard (après la livraison v6) : appliquée APRÈS le rendu, sans nouvelle prise ni nouvelle voix, avec les
+outils de la refonte Débutant (fusion de `claude/clever-brahmagupta-epk2hx`) : instants de clic relevés par
+`moteur.js --debug --explore` (`captures.json`, nom « clic ») écrits en `clickAt(t, x)` pour `proposer_ralentis.py` ;
+`vitesse_curseur.py` sur la v6 (61 trajets RAPIDE / TRAVERSÉE dans la démo) ; spec : 53 gels (≈ 16 s), 47 ralentis
+(≈ 24 s), 17 trajets recomposés (≈ 14 s) ; `figer_ralentir.py` → +53 s. **Piège** : un trajet recomposé pendant lequel
+l'écran change (autocomplétion qui s'ouvre, bascule notebook → tableau) laisse un fantôme de l'ancien écran → 3 trajets
+retirés après contrôle image par image (et attention : `ffmpeg` dans une boucle `while read` mange l'entrée standard,
+`-nostdin` obligatoire). Audit de la v9 (`vitesse_curseur.py`, 140-500 s) : 56 trajets encore marqués RAPIDE / TRAVERSÉE (61 sur la v6), surtout des
+sauts de 0,1 s créés par le recalage sur la voix (attentes comprimées) et des trajets dans les zooms ; la règle n'est donc
+que partiellement tenue. Mieux vaut, pour une prochaine création, écrire directement des gestes lents dans `scenes.js`
+(dur ≥ 0,6 s, pause ≈ 0,4 s avant chaque clic) en laissant la voix donner le tempo.
+
+Logo officiel (`outils/montage/carte_fin/logo_metabase.svg`) : non utilisé, le motion design n'affiche aucun logo (pas de
+miniature ni de carte de fin, ajoutées par la passe finale).
 
 ## Outils
 - `outils/i18n/glossaire.py` (générique) : un libellé visible suivi d'un badge chiffré « NN% » est aussi reconnu sans le badge.

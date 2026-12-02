@@ -39,5 +39,9 @@ python3 $P/voix_temps.py mots travail/r6/voix_fr.wav
 node $P/anim/rendre.js --segments --jobs 3 && python3 $P/montage.py
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
 DISPLAY=:99 node outils/enregistrement/moteur.js $P --record travail/r6/raw.mkv
-python3 outils/montage/rendu_parallele.py --projet $P --raw travail/r6/raw.mkv --audio travail/r6/voix_fr.wav --sortie <video.mp4>
+python3 outils/montage/rendu_parallele.py --projet $P --raw travail/r6/raw.mkv --audio travail/r6/voix_fr.wav --sortie travail/r6/v6.mp4
+# règle 7 (lisibilité) : gels avant les clics, ralentis et trajets recomposés, voix décalée sans être ralentie
+python3 outils/montage/figer_ralentir.py $P/lisibilite.json        # -> travail/r6/v9.mp4 = video.mp4 livrée
 ```
+`lisibilite.json` vient de `outils/analyse/vitesse_curseur.py` + `proposer_ralentis.py` (instants de clic relevés par
+`moteur.js --debug --explore`) ; trois trajets recomposés y ont été retirés (fantômes quand l'écran change pendant le trajet).
