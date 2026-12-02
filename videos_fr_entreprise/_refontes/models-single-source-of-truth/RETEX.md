@@ -95,7 +95,14 @@ libre, fr), plein cadre 1600×900 CSS. Projet : `projets/models-single-source-of
    → survoler des cellules, ou les en-têtes des colonnes personnalisées (sans description).
 11. Administrateur de préparation nommé « Metabot Demo » (`configurer_metabase.py`) : « Modifié … par Metabot Demo »
    prête à confusion dans une vidéo qui parle de Metabot → renommé « Équipe Data » par `preparer_donnees.py`.
-12. Zooms consécutifs qui se chevauchent (un zoom de fin de réplique et celui de la suivante) : `montage.py` fait sortir
+12. Point fixe d'un zoom hors de la page (x 1717 > 1600 pour un menu au bord droit) : bande de fond au bord → `montage.py`
+   borne le point fixe à la page.
+13. Infobulle de description (icône ⓘ d'une colonne) : délai d'apparition ≈ 0,5-1 s ; en debug une pause la masquait →
+   survoler l'icône tôt et attendre le texte de la description avant d'ancrer.
+14. Prise en retard (≈ 1,7 s) au moment d'un survol à infobulle : le recalage compresse l'attente et l'infobulle
+   n'apparaît qu'en fin de créneau → une ancre corrigée à la main dans `anchors.json` (409,04 → instant réel où la
+   description est peinte), comme le prévoit PROCÉDURE §6 ; `anchors_reference.json` garde la version livrée.
+15. Zooms consécutifs qui se chevauchent (un zoom de fin de réplique et celui de la suivante) : `montage.py` fait sortir
    le premier avant l'entrée du second.
 
 ## Outils
@@ -108,7 +115,7 @@ libre, fr), plein cadre 1600×900 CSS. Projet : `projets/models-single-source-of
 |---|---|---|
 | Chef d'orchestre (sondes, données, scénario, motion design, recalage, montage) | Opus 5.5, effort de la session | scénario non délégué : les sondes de l'interface étaient faites |
 | Rédacteur voyant (74 répliques, 4 `texte_oral`, notes sur les textes du motion design) | Opus 5.5, `high` | 235 k jetons, 7 min ; 0 bloquant |
-| QA | Opus 5.5, `high` | 340 k jetons, 14 min sur la v1 : 2 bloquants (faux bloquants du glossaire, « Models »), 9 à corriger (gestes clés trop furtifs, 2 questions en retard sur la voix, zooms coupés, plan vide, données incohérentes dans le motion design), 13 mineurs ; corrigés puis prise 3 |
+| QA | Opus 5.5, `high` | 340 k jetons, 14 min sur la v1 : 2 bloquants (faux bloquants du glossaire, « Models »), 9 à corriger (gestes clés trop furtifs, 2 questions en retard sur la voix, zooms coupés, plan vide, données incohérentes dans le motion design), 13 mineurs ; corrigés (prises 3 et 4) ; contre-vérification v4 : 0 bloquant, 3 à corriger (zoom du menu « … » sorti de la page, description au survol trop brève, recherche tardive) → prise 5 (v6 livrée) |
 
 ElevenLabs : 1 réplique test (103 caractères), 73 répliques en une prise, puis 1 régénération justifiée (réplique 45,
 « Modèles » prononcé « Models », 118 caractères) ; ≈ 7 750 caractères envoyés (compteur partagé avec les sessions sœurs :

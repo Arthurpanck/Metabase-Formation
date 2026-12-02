@@ -23,7 +23,7 @@
   "Jointures dans Metabase : de RECHERCHEX à la base de données",
   "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
  ],
- "duree_s": 522.55,
+ "duree_s": 522.53,
  "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
  "pro_enterprise": false,
  "remplace": [
@@ -37,8 +37,10 @@
   "Les notes moyennes de la base d'exemple sont très proches d'un groupe à l'autre (3,36 à 3,44) : la démonstration porte sur la méthode, pas sur un résultat marquant.",
   "« Afficher les détails » sur un Account ID ouvre la table Accounts filtrée sur ce compte (une ligne), appelée « fiche du compte » par la voix ; la pastille de filtre « ID is 11 » (non traduite en 0.65.8) est affichée « ID est 11 ».",
   "Page « Modèles » vide : la vidéo YouTube intégrée et sa miniature sont masquées à l'affichage (aucun appel YouTube).",
-  "La persistance des modèles est citée sans démonstration (administration exclue) ; la documentation annonce qu'elle sera remplacée à terme par les transformations, ce que la vidéo n'affirme pas.",
   "Le menu « + Nouveau » affiche « Exploration IA » (non cliqué) ; l'aide de la fonction case() s'ouvre sous l'expression pendant la saisie (comportement réel de l'éditeur).",
-  "Sans sous-titres (non demandés)."
+  "Sans sous-titres (non demandés).",
+  "La persistance des modèles est citée sans démonstration (administration exclue) ; la documentation de la version filmée annonce qu'elle sera remplacée à terme par les transformations, ce que la vidéo n'affirme pas (elle présente les transformations comme la voie conseillée pour les gros volumes).",
+  "Fond du motion design repris de la série (R2 / kpi-cards) : légères rayures fantômes héritées, non retouchées pour rester identique aux autres refontes.",
+  "Prononciations à la française de quelques noms de la base d'exemple (« Payment », « Rating ») ; « Modèles » corrigé (réplique 45 régénérée)."
  ]
 }

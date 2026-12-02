@@ -451,18 +451,18 @@ module.exports = (M) => {
       await clickAt(t58 + 0.7, popover().getByText(/^Moyenne de/).first(), { dur: 0.45 });
       await shot('liste_colonnes');
       const ligne = popover().getByRole('option', { name: new RegExp('^' + N.paiement) }).or(popover().getByText(N.paiement, { exact: true })).first();
-      await hoverAt(t58 + 1.2, ligne, { dur: 0.4 }); await zone('liste', popover());
+      await hoverAt(t58 + 0.8, ligne, { dur: 0.3 }); await zone('liste', popover());
       // l'infobulle de description a un délai d'apparition : survol de l'icône tôt, attente de la description
-      await hoverAt(t58 + 1.6, ligne.getByLabel('Plus d’infos').or(ligne.getByLabel("Plus d'infos")).first(), { dur: 0.4 });
+      await hoverAt(t58 + 1.05, ligne.getByLabel('Plus d’infos').or(ligne.getByLabel("Plus d'infos")).first(), { dur: 0.4 });
       await page.getByText(N.desc_paiement).filter({ visible: true }).first().waitFor({ timeout: 4000 }).catch(() => log('description au survol absente'));
       await ancrePeinte(t58 + 2.6); await shot('description_survol'); await zone('colonnes', page.getByText(N.desc_paiement).filter({ visible: true }).first().locator('xpath=ancestor::*[@data-element-id="mantine-popover" or @role="dialog" or @role="tooltip"][1]'));
       // 59 : la recherche (la description reste affichée jusqu'au début de la réplique)
-      await at(T(59, 0.2)); await page.keyboard.press('Escape');
-      await clickAt(W(59, /recherche/, 0.5), page.getByRole('button', { name: 'Search' }).or(page.getByText('Rechercher...')).first(), { dur: 0.7 });
-      await frappe(W(59, /recherche/, 0.5) + 0.4, W(59, /recherche/, 0.5) + 1.3, 'enquête');
+      await at(T(59, 0.0)); await page.keyboard.press('Escape'); anchor(T(59, 0.0));
+      await clickAt(Math.max(W(59, /recherche/, 0.5) - 0.3, T(59, 0.6)), page.getByRole('button', { name: 'Search' }).or(page.getByText('Rechercher...')).first(), { dur: 0.5 });
+      await frappe(Math.max(W(59, /recherche/, 0.5), T(59, 0.9)), Math.max(W(59, /recherche/, 0.5), T(59, 0.9)) + 0.25, 'enquête', { mots: true });
       await sleep(M.DEBUG ? 2000 : 0);
       await page.getByText(N.modele_description).or(page.getByText(N.modele, { exact: true })).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('résultat de recherche ?'));
-      await ancrePeinte(W(59, /recherche/, 0.5) + 1.8); await shot('recherche');
+      await ancrePeinte(Math.max(W(59, /recherche/, 0.5), T(59, 0.9)) + 0.7); await shot('recherche');
       await hoverAt(W(59, /metabot/, 6.0), page.getByText(N.modele_description).filter({ visible: true }).first(), { dur: 0.8 });
     },
 

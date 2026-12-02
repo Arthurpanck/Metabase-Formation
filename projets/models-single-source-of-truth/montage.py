@@ -61,7 +61,9 @@ def zoom(a, c, cx, cy, f=1.5, entree=0.6, zone=None, marge=40, haut=None):
                 P.append(None if lo > hi else min(max((u0 + u1) / 2, lo), hi))
             if None not in P or f <= 1.16: break
             f = round(f - 0.05, 2)
-        cx, cy = [round(v if v is not None else 800) for v in P]
+        # point fixe gardé DANS la page : au-delà, une bande de fond apparaît au bord (QA v4 : menu « … » à x 1717)
+        cx = round(min(max(P[0] if P[0] is not None else 800, 0), 1600))
+        cy = round(min(max(P[1] if P[1] is not None else 450, 0), 900))
     return [round(a, 2), round(a + entree, 2), round(c, 2), round(c + entree, 2), cx, cy, f]
 
 
@@ -75,12 +77,12 @@ ZOOMS = [
     # 27 : l'expression « Client satisfait »
     zoom(T(27, 0.7), fin(27) - 0.6, 560, 560, 1.5, zone='expr2'),
     # 42 : menu « … » > Transformer en modèle, puis 43 : la fenêtre
-    zoom(W(42, r'modele', 2.4) + 0.2, T(43, -0.3), 1480, 140, 1.6, zone='menu', marge=60),
+    zoom(W(42, r'modele', 2.4) + 0.2, W(42, r'transformer', 4.6) + 0.4, 1480, 140, 1.6, zone='menu', marge=60),
     zoom(T(43, 0.0), fin(43) - 0.5, 800, 450, 1.35, zone='dialogue'),
     # 51-54 : panneau des métadonnées
     zoom(T(51, 0.3), fin(54) - 0.7, 1600, 150, 1.35),
     # 58 : la liste des colonnes et la description au survol
-    zoom(fin(58) - 3.6, fin(58) + 0.2, 260, 170, 1.4, zone=union('liste', 'colonnes'), marge=30),
+    zoom(fin(58) - 3.6, fin(58) - 0.1, 260, 170, 1.4, zone=union('liste', 'colonnes'), marge=30),
     # 63 : le SQL de la question
     zoom(W(63, r'sql', 3.4) + 0.9, fin(63) - 0.5, 1450, 380, 1.55),
 ]
