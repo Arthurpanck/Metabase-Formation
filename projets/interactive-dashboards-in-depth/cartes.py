@@ -270,6 +270,16 @@ if '--montage' in sys.argv:
     TEMPS = json.load(open(tp)) if os.path.exists(tp) else {}
     PH = {p['id']: p for p in SB['phrases']}
     deb = lambda n: TEMPS.get(str(n), PH[n]['t'])
+    mp = os.path.join(HERE, 'mots.json')
+    MOTS = json.load(open(mp)) if os.path.exists(mp) else []
+    import unicodedata
+    nz = lambda w: ''.join(ch for ch in unicodedata.normalize('NFD', w.lower()) if unicodedata.category(ch) != 'Mn')
+    def mot(n, motif, defaut, apres=0.0):
+        """début du premier mot de la phrase n contenant motif (QA : chaque puce apparaît quand la voix la nomme)"""
+        a = deb(n) + apres
+        for w, s0, s1 in MOTS:
+            if a - 0.3 <= s0 <= a + 14 and motif in nz(w): return s0
+        return deb(n) + defaut
     PL = {p['quoi']: p for p in SB['plans']}
     cfg = json.load(open(os.path.join(HERE, 'config.json')))
     C = []
@@ -280,10 +290,10 @@ if '--montage' in sys.argv:
     # intro : phrases 1-3, démo à 6
     a, b = 0, deb(4) - 0.35
     c('fond.png', 0, borne_fin(6), 0, 0.4)
-    c('titre.png', 0, deb(2) - 0.3, 0, 0.35)
-    c('plan_tete.png', deb(2) - 0.1, b, 0.35, 0.3)
-    for i in range(6):
-        c(f'plan_{i + 1}.png', deb(3) + 0.3 + i * 1.6, b, 0.3, 0.3)
+    # pas de diapositive de titre (la passe finale ajoute une miniature au titre de la vidéo) : le plan dès la 1re image
+    c('plan_tete.png', 0, b, 0, 0.3)
+    for i, m in enumerate(['explor', 'filtrage', 'lies', 'destination', 'cartes', 'application']):
+        c(f'plan_{i + 1}.png', mot(3, m, 0.3 + i * 1.6) - 0.15, b, 0.3, 0.3)
     # parties : (k, phrase diapo 1, phrase diapo 2, phrase démo)
     for k, n1, n2, nb, nd in ((1, 4, 5, 68, 6), (2, 14, 15, 69, 16), (3, 27, 28, 70, 29), (4, 36, 37, 71, 38),
                               (5, 49, 50, 72, 51), (6, 55, 56, 73, 57)):
@@ -299,22 +309,23 @@ if '--montage' in sys.argv:
     a = deb(61) - 0.4
     c('fond.png', a, fin, 0.4, 0)
     c('recap_tete.png', a, fin, 0.35, 0)
-    for i in range(6):
-        t = deb(61) + 0.8 + i * 1.15 if i < 3 else deb(62) + 0.3 + (i - 3) * 1.4
-        c(f'recap_{i + 1}.png', t, fin, 0.3, 0)
+    for i, (n, m) in enumerate([(61, 'explor'), (61, 'filtrage'), (61, 'lies'), (62, 'destination'), (62, 'cartes'), (62, 'appliquer')]):
+        c(f'recap_{i + 1}.png', mot(n, m, 0.8 + (i % 3) * 1.3) - 0.15, fin, 0.3, 0)
     cfg['montage']['cartes'] = C
     # zooms (centres en px CSS du viewport 1600×900 ; le centre est ramené au milieu de l'écran, fenêtre bloquée aux bords)
     Z = []
     def z(a, b, cx, cy, f, ent=0.5, sor=0.5):
         Z.append([round(a, 2), round(a + ent, 2), round(b, 2), round(b + sor, 2), cx, cy, f])
     z(deb(7) + 2.6, deb(10) - 0.6, "auto", None, 1.5)                 # menu d'exploration, Ventiler par…
-    z(deb(19) - 0.3, deb(21) + 0.4, 1400, 420, 1.6)                   # « Mettre à jour un filtre » : filtre + colonne
-    z(deb(31) + 0.6, deb(32) + 0.1, 1400, 330, 1.7)                   # onglet « Filtres liés »
+    z(deb(19) - 0.3, deb(21) - 0.75, 1400, 420, 1.6)               # (fini avant « Terminé », hors du zoom : QA A2)                   # « Mettre à jour un filtre » : filtre + colonne
+    z(deb(31) + 0.6, deb(32) - 0.75, 1400, 330, 1.7)                   # onglet « Filtres liés »
+    tA = mot(29, 'tape', 2.0)
+    z(tA + 0.4, deb(30) - 0.9, 430, 260, 1.6)                         # villes de tous les États (QA A4)
     z(deb(34) + 2.0, deb(66) + 3.0, 430, 260, 1.6)                    # villes du Texas, choix d'Amarillo
     z(deb(40) + 0.6, deb(41) + 0.2, 1400, 420, 1.6)                   # Tableau de bord / Question enregistrée / URL
-    z(deb(42) - 0.3, deb(45) + 0.3, 1400, 560, 1.5)                   # onglet + valeurs transmises
+    z(deb(42) - 0.3, deb(45) - 0.75, 1400, 560, 1.5)                   # onglet + valeurs transmises
     z(deb(58) - 0.4, deb(58) + 3.6, 1360, 150, 1.7)                   # « Appliquer automatiquement les filtres »
     z(deb(60) - 0.1, deb(60) + 3.0, 800, 820, 1.6)                    # barre « 1 filtre modifié » + Appliquer
-    cfg['montage']['zooms'] = Z
+    cfg['montage']['zooms'] = sorted(Z, key=lambda z: z[0])
     json.dump(cfg, open(os.path.join(HERE, 'config.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(C), 'calques,', len(Z), 'zooms dans config.json')

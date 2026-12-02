@@ -58,6 +58,11 @@ module.exports = (M) => {
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         // « Modifié il y a … par Metabot Demo » sous le titre (compte de préparation) : masqué
         document.querySelectorAll('button').forEach(e => { if (/^Modifié il y a/.test(e.textContent || '')) e.style.visibility = 'hidden'; });
+        // infobulle « Ajouter un titre ou du texte » qui s'ouvre sous le curseur en entrant en édition (QA)
+        document.querySelectorAll('.mb-mantine-Tooltip-tooltip, [role=tooltip]').forEach(e => { if (/^Ajouter un titre/.test(e.textContent || '')) e.style.display = 'none'; });
+        // adresse d'exemple (« https://example.com ») du champ d'une carte de lien : aucune URL à l'écran (REFONTE §1.4)
+        if (!document.getElementById('__sansurl')) { const st = document.createElement('style'); st.id = '__sansurl';
+          st.textContent = '[data-testid=dashcard] input::placeholder{color:transparent!important}'; document.head.appendChild(st); }
       };
       f(); if (!window.__net) { window.__net = new MutationObserver(f); window.__net.observe(document.body, { childList: true, subtree: true }); }
     });
@@ -327,7 +332,10 @@ module.exports = (M) => {
       await ancrePeinte(W(67, /retire/, 0.8) + 0.15);
       await cartesPretes(); await ancrePeinte(W(67, /retire/, 0.8) + 0.8);
       await hoverAt(T(67, 2.4), filtre('État'), { dur: 0.8 });
-      await at(T(35, 2.0)); await garer();
+      // phrase 35 (« colonnes reliées dans les données ») : le curseur va de « Ville » à « État »
+      await hoverAt(T(35, 0.8), filtre('Ville'), { dur: 0.9 });
+      await hoverAt(T(35, 2.6), filtre('État'), { dur: 0.9 });
+      await at(T(35, 4.2)); await garer();
     },
 
     // ------------------------------------------------------------------ 4. destination personnalisée
@@ -366,6 +374,7 @@ module.exports = (M) => {
       await shot('valeurs');
       await terminer(W(45, /termine/, 0.4));
       await sauver(W(45, /sauvegard/, 2.0));
+      await hoverAt(T(45, 2.2), null, { xy: { x: 1588, y: 520 }, dur: 0.5 });   // marge droite : pas d'infobulle pendant le défilement
       await at(T(45, 2.8)); anchor(T(45, 2.8));
       await defiler(380, 1.0);
       anchor(T(45, 4.0));
@@ -379,9 +388,9 @@ module.exports = (M) => {
       await shot('fiche');
       await hoverAt(W(47, /vente/, 2.4), page.getByRole('tab', { name: 'Ventes' }), { dur: 0.9 });
       await hoverAt(W(47, /texas/, 5.4), filtre('État'), { dur: 0.9 });
-      await clickAt(W(48, /avis/, 1.2), page.getByRole('tab', { name: 'Avis' }), { dur: 0.8 });
+      await clickAt(W(48, /avis/, 3.0, 2.5), page.getByRole('tab', { name: 'Avis' }), { dur: 0.8 });
       await carte('Avis des clients').waitFor(); await cartesPretes(1);
-      await ancrePeinte(W(48, /avis/, 1.2) + 0.4);
+      await ancrePeinte(W(48, /avis/, 3.0, 2.5) + 0.4);
       await shot('avis');
       await at(T(48, 4.5)); await garer();
     },

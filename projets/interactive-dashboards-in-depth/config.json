@@ -38,17 +38,26 @@
    [
     133.75,
     134.25,
-    146.34,
-    146.84,
+    145.19,
+    145.69,
     1400,
     420,
     1.6
    ],
    [
+    201.02,
+    201.52,
+    204.31,
+    204.81,
+    430,
+    260,
+    1.6
+   ],
+   [
     211.55,
     212.05,
-    217.43,
-    217.93,
+    216.58,
+    217.08,
     1400,
     330,
     1.7
@@ -74,8 +83,8 @@
    [
     291.12,
     291.62,
-    309.57,
-    310.07,
+    308.52,
+    309.02,
     1400,
     560,
     1.5
@@ -108,57 +117,50 @@
     "fondu_entree": 0
    },
    {
-    "image": "cartes/titre.png",
+    "image": "cartes/plan_tete.png",
     "debut": 0,
-    "fin": 5.51,
-    "fondu": 0.35,
+    "fin": 22.71,
+    "fondu": 0.3,
     "fondu_entree": 0
    },
    {
-    "image": "cartes/plan_tete.png",
-    "debut": 5.71,
-    "fin": 22.71,
-    "fondu": 0.3,
-    "fondu_entree": 0.35
-   },
-   {
     "image": "cartes/plan_1.png",
-    "debut": 12.09,
+    "debut": 13.59,
     "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_2.png",
-    "debut": 13.69,
+    "debut": 14.67,
     "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_3.png",
-    "debut": 15.29,
+    "debut": 15.14,
     "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_4.png",
-    "debut": 16.89,
+    "debut": 17.39,
     "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_5.png",
-    "debut": 18.49,
+    "debut": 18.34,
     "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/plan_6.png",
-    "debut": 20.09,
+    "debut": 20.43,
     "fin": 22.71,
     "fondu": 0.3,
     "fondu_entree": 0.3
@@ -424,42 +426,42 @@
    },
    {
     "image": "cartes/recap_1.png",
-    "debut": 412.02,
+    "debut": 412.27,
     "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_2.png",
-    "debut": 413.17,
+    "debut": 413.57,
     "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_3.png",
-    "debut": 414.32,
+    "debut": 415.21,
     "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_4.png",
-    "debut": 418.89,
+    "debut": 418.71,
     "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_5.png",
-    "debut": 420.29,
+    "debut": 419.81,
     "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3
    },
    {
     "image": "cartes/recap_6.png",
-    "debut": 421.69,
+    "debut": 421.83,
     "fin": 428.29,
     "fondu": 0,
     "fondu_entree": 0.3

@@ -1,0 +1,33 @@
+{
+ "titre": "Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer",
+ "titre_miniature": "Tableaux de bord\ninteractifs",
+ "playlist": "Intermédiaire",
+ "rang_propose": 22,
+ "rang_justification": "Prend la place des n° 22 (Comportement au clic, supprimée) et n° 23 (Tableaux de bord interactifs, remplacée) : juste après « Combiner des graphiques dans un tableau de bord » (n° 21) et avant « Événements sur un tableau de bord » (n° 24, refonte R3). La playlist perd une vidéo : les rangs suivants remontent d'un cran.",
+ "description": "Rendez vos tableaux de bord Metabase vraiment interactifs : six fonctions, chacune expliquée (à quoi ça sert, quand l'utiliser) puis montrée pas à pas, du chiffre global jusqu'à la fiche d'un produit.\n\nDans cette vidéo :\n• Explorer un graphique au clic : « Voir ces enregistrements », « Ventiler par… », zoom par semaine\n• Filtrage croisé : un graphique qui met à jour un filtre de tout le tableau de bord\n• Filtres liés : la liste des villes suit l'État choisi\n• Destination personnalisée : ouvrir un autre tableau de bord sur le bon onglet, en transmettant la valeur cliquée et les filtres\n• Cartes de lien : un bouton de navigation entre tableaux de bord\n• Appliquer automatiquement les filtres ou attendre le bouton « Appliquer »\n• Récapitulatif : quel outil pour quel besoin\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive\n\n#Metabase #TableauDeBord #Interactivité #DataViz",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#Interactivité",
+  "#DataViz"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/interactive",
+  "https://www.metabase.com/docs/latest/dashboards/linked-filters",
+  "https://www.metabase.com/docs/latest/dashboards/filters",
+  "https://www.metabase.com/docs/latest/questions/visualizations/drill-through"
+ ],
+ "prerequis": [
+  "Filtres de tableau de bord Metabase : créer, relier et configurer",
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "duree_s": null,
+ "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
+ "pro_enterprise": false,
+ "remplace": [
+  "2-intermediaire/22 - Comportement au clic dans Metabase - filtrer tout le tableau de bord.mp4",
+  "2-intermediaire/23 - Tableaux de bord interactifs Metabase - filtres liés et liens au clic.mp4"
+ ],
+ "slug": "interactive-dashboards-in-depth",
+ "ecarts_connus": []
+}
