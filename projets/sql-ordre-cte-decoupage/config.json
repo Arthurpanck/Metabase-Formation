@@ -1,0 +1,41 @@
+{
+ "titre": "Comprendre une requête SQL : ordre des clauses, CTE, découpage",
+ "source": null,
+ "_source": "création originale : pas de vidéo d'origine ; le tempo de référence est storyboard.json (instants cibles), comme une vidéo d'origine pour moteur.js et composer.py",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "dpr": 1.6667,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Clémence",
+  "nom": "Martin"
+ },
+ "montage": {
+  "duree": 480.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 95,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [],
+  "cartes": []
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "theme": "light",
+ "color_scheme": "light"
+}
