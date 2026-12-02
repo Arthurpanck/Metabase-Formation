@@ -61,8 +61,7 @@ module.exports = (M) => {
         // infobulle « Ajouter un titre ou du texte » qui s'ouvre sous le curseur en entrant en édition (QA)
         document.querySelectorAll('.mb-mantine-Tooltip-tooltip, [role=tooltip]').forEach(e => { if (/^Ajouter un titre/.test(e.textContent || '')) e.style.display = 'none'; });
         // adresse d'exemple (« https://example.com ») du champ d'une carte de lien : aucune URL à l'écran (REFONTE §1.4)
-        if (!document.getElementById('__sansurl')) { const st = document.createElement('style'); st.id = '__sansurl';
-          st.textContent = '[data-testid=dashcard] input::placeholder{color:transparent!important}'; document.head.appendChild(st); }
+        document.querySelectorAll('input[placeholder^="http"]').forEach(e => { e.placeholder = ''; });
       };
       f(); if (!window.__net) { window.__net = new MutationObserver(f); window.__net.observe(document.body, { childList: true, subtree: true }); }
     });

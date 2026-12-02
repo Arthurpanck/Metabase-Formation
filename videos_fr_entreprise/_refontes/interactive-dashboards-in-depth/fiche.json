@@ -21,7 +21,7 @@
   "Filtres de tableau de bord Metabase : créer, relier et configurer",
   "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
  ],
- "duree_s": null,
+ "duree_s": 428.3,
  "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
  "pro_enterprise": false,
  "remplace": [
@@ -29,5 +29,14 @@
   "2-intermediaire/23 - Tableaux de bord interactifs Metabase - filtres liés et liens au clic.mp4"
  ],
  "slug": "interactive-dashboards-in-depth",
- "ecarts_connus": []
+ "ecarts_connus": [
+  "Durée 7 min 08 au lieu des ≈ 8 min visées : le tempo suit la voix (73 répliques, 6 fonctions complètes, « Bon à savoir » ajoutés) ; aucune pause artificielle.",
+  "Pas de diapositive de titre : la vidéo s'ouvre sur le plan (« Au programme »), la passe finale ajoute la miniature au titre.",
+  "Données de la base d'exemple en anglais : catégories (Widget, Gadget, Gizmo, Doohickey), noms de produits (« Aerodynamic Linen Coat », prononcé à la française), avis en faux latin, « Sample Database / Orders » et colonnes « Tax »/« Discount » traduites seulement par display_name.",
+  "Le filtre État affiche l'abréviation « TX » (valeur de la base) ; la voix dit « le Texas ».",
+  "La destination « URL » et la question enregistrée sont présentées (choix du panneau, « Bon à savoir ») mais pas démontrées.",
+  "Brefs éclairs de rechargement (0,2-0,3 s) après chaque « Sauvegarder » et changement de page ; flou de mouvement pendant l'entrée et la sortie des zooms.",
+  "Le titre de la fiche est « {{produit}} » en mode édition (comportement réel d'une carte de titre reliée à un filtre).",
+  "Sous-titres prêts mais non incrustés : projets/interactive-dashboards-in-depth/sous_titres_fr.json (ils écrivent « passe à TX » là où la voix dit « au Texas »)."
+ ]
 }
