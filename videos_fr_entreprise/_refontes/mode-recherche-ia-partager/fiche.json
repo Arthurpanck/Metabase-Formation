@@ -1,0 +1,37 @@
+{
+ "titre": "Mode Recherche de Metabase : l'IA explique une hausse, et on partage",
+ "titre_miniature": "Mode Recherche\nde l'IA",
+ "playlist": "Débutant",
+ "rang_propose": 27,
+ "rang_justification": "Juste après « Documents » (refonte R5, placée vers la fin de la playlist Débutant) : le résumé d'une Recherche est un document. 27 = rang de Documents (26, si la playlist Débutant compte 25 vidéos + l'import CSV) + 1 ; à recalculer à la passe finale.",
+ "description": "Un bond inexpliqué sur un tableau de bord ? Le mode Recherche de l'IA de Metabase explore vos métriques, vous aide à trouver la cause, puis vous partagez le résultat avec l'équipe.\n\nDans cette vidéo :\n• Poser la question et créer un plan de recherche\n• Relire le plan : métriques, dimensions, événements repérés\n• Parcourir les graphiques produits, métrique par métrique\n• Superposer les événements pour expliquer un pic\n• Réunir les graphiques clés dans un résumé\n• Partager : déplacer la Recherche dans une collection de l'équipe\n• Copier le lien d'un graphique, commenter pour en discuter\n\nLa Recherche nécessite un fournisseur d'IA configuré par un administrateur, et au moins une métrique.\n\nÀ voir avant : « Documents Metabase : raconter vos données avec texte et graphiques »\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research\n\n#Metabase #IA #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#IA",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/ai/research"
+ ],
+ "prerequis": [
+  "Documents Metabase : raconter vos données avec texte et graphiques"
+ ],
+ "duree_s": 222.93,
+ "version_metabase": "0.65.6.3 (vidéo d'origine, IA Anthropic réelle) ; 0.65.8 fr (passage ajouté : partage)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/26 - Mode Recherche de Metabase - l'IA explique une hausse soudaine.mp4"
+ ],
+ "pro_enterprise": false,
+ "plan": [
+  "0:00-3:01 vidéo d'origine inchangée (jusqu'au résumé sauvegardé ; carte de fin retirée)",
+  "3:01-3:43 NOUVEAU, interface réelle : la Recherche est dans la collection personnelle → « … » → « Déplacer » → « Nos analyses » ; dans « Nos analyses » ; graphique « Panier moyen par Date de commande » → « … » → « Copier le lien » (« Lien copié ») ; « Ajouter un commentaire » ; « À vous de lancer votre propre recherche ! » (voix d'origine)"
+ ],
+ "ecarts_connus": [
+  "Passage ajouté filmé en Metabase 0.65.8 (le reste en 0.65.6.3) sur la même Recherche (même titre, mêmes métriques, même résumé) : petits changements masqués par le fondu au raccord (« 2min » → « maintenant », bande des événements).",
+  "La Recherche du passage ajouté a été créée par l'API avec un plan manuel, sans appel d'IA (aucune clé disponible) : rien de l'IA n'est montré dans ce passage, seulement le partage.",
+  "Toast « Déplacé recherche » de Metabase réécrit « Recherche déplacée » à l'écran (ordre des mots de la traduction).",
+  "Après le déplacement, la page de la Recherche est rechargée hors champ (image figée) : sans cela, son fil d'Ariane affichait encore l'ancienne collection.",
+  "Liste « Nos analyses » : éléments créés par le compte administrateur « Metabot Demo » ; dates « décembre 2, 2026 » au format de Metabase.",
+  "Non montré, faute d'exister pour une Recherche dans cette version : ajout à un tableau de bord, impression ; « Épingler » et « Ajouter aux favoris » sont visibles dans le menu mais pas commentés."
+ ]
+}
