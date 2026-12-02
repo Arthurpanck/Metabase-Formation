@@ -1,18 +1,76 @@
 {
- "_doc": "Audit A3 : remplace les deux passages Metabase de la vidéo livrée (compte administrateur) par la prise non administrateur de projets/importer-un-csv-sans-admin (même voix, mêmes instants). Début (0-84,93 s : plan, vérifications, Enregistrer sous) et fin (carte En résumé) repris de la vidéo livrée en L2 (travail/a3/csv/livre_avant.mp4 = _refontes/importer-un-fichier-csv/video.mp4 avant l'audit). Le reste suit montage.json.",
+ "_doc": "Audit A3 : remplace les deux passages Metabase de la vidéo livrée (compte administrateur) par la prise non administrateur de projets/importer-un-csv-sans-admin (même voix, mêmes instants). Début (0-84,93 s : plan, vérifications, Enregistrer sous) et fin (carte En résumé) repris de la vidéo livrée en L2 (travail/a3/csv/livre_avant.mp4 = _refontes/importer-un-fichier-csv/video.mp4 avant l'audit). Le reste suit montage.json. Audit A3b : prise refaite (section « Bien démarrer » repliée), rendu avec composer.py corrigé (recherche par horodatage), puis outils/montage/figer_ralentir.py videos_fr_entreprise/_refontes/importer-un-fichier-csv/audit/spec_lisibilite.json et niveau (+3,6 dB, limiteur −1,5 dBFS).",
  "sortie": "travail/a3/csv/video_audit.mp4",
  "segments": [
-  {"id": "avant", "source": "travail/a3/csv/livre_avant.mp4", "debut": 0, "fin": 84.933, "son": true},
-  {"id": "importer", "source": "travail/a3/csv/rendu.mp4", "debut": 37.85, "fin": 43.3, "son": true, "fondu": 0.4, "muet": [[0, 0.4]]},
-  {"id": "importer2", "source": "travail/a3/csv/rendu.mp4", "debut": 99.0, "fin": 190.2, "son": true, "muet": [[0, 4.35]],
-   "geler_apres": 1.8, "son_gel": true,
-   "bulle_url": {"rect": [228, 939, 520, 24], "ref_y": 936}},
-  {"id": "recap", "source": "travail/a3/csv/livre_avant.mp4", "debut": 182.933, "fin": 195.233, "son": true, "geler_avant": 0.5, "fondu": 0.5}
+  {
+   "id": "avant",
+   "source": "travail/a3/csv/livre_avant.mp4",
+   "debut": 0,
+   "fin": 84.933,
+   "son": true
+  },
+  {
+   "id": "importer",
+   "source": "travail/a3/csv/rendu.mp4",
+   "debut": 37.85,
+   "fin": 43.3,
+   "son": true,
+   "fondu": 0.4,
+   "muet": [
+    [
+     0,
+     0.4
+    ]
+   ]
+  },
+  {
+   "id": "importer2",
+   "source": "travail/a3/csv/rendu.mp4",
+   "debut": 99.0,
+   "fin": 190.2,
+   "son": true,
+   "muet": [
+    [
+     0,
+     4.35
+    ]
+   ],
+   "geler_apres": 1.8,
+   "son_gel": true,
+   "bulle_url": {
+    "rect": [
+     228,
+     939,
+     520,
+     24
+    ],
+    "ref_y": 936
+   }
+  },
+  {
+   "id": "recap",
+   "source": "travail/a3/csv/livre_avant.mp4",
+   "debut": 182.933,
+   "fin": 195.233,
+   "son": true,
+   "geler_avant": 0.5,
+   "fondu": 0.5
+  }
  ],
  "voix": [
-  {"clip": "travail/a3/csv/phrase_import.wav", "segment": "importer2", "t": 0.017}
+  {
+   "clip": "travail/a3/csv/phrase_import.wav",
+   "segment": "importer2",
+   "t": 0.017
+  }
  ],
  "superpositions": [
-  {"image": "projets/importer-un-csv-debutant/c3_repris.png", "segment": "importer2", "debut": 14.45, "fin": 17.0, "fondu": 0.3}
+  {
+   "image": "projets/importer-un-csv-debutant/c3_repris.png",
+   "segment": "importer2",
+   "debut": 14.45,
+   "fin": 17.0,
+   "fondu": 0.3
+  }
  ]
 }

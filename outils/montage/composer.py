@@ -740,7 +740,20 @@ i_end = int(round((A.fin if A.fin is not None else DUR) * FPS))
 if i_start > 0:
     want0 = src_index(src_time(i_start / FPS))
     target = max(0, want0 - 5)
-    if target > 0:
+    if target > 0 and PTS is not None and len(PTS) > target:
+        # capture à horodatage variable (images perdues sous forte charge) : CAP_PROP_POS_FRAMES convertit le rang en
+        # temps à fps constant et tombe plusieurs secondes trop tôt (audit A3b : −7 s à 140 s). On cherche donc par
+        # l'horodatage réel de l'image visée, puis on relit l'horodatage de l'image obtenue pour connaître son rang.
+        cap.set(cv2.CAP_PROP_POS_MSEC, max(0.0, (PTS[target] - 0.02) * 1000.0))
+        if cap.grab():
+            t_cur = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
+            cur_idx = max(0, int(np.searchsorted(PTS, t_cur + 0.25 / src_fps, 'right')) - 1)
+            ok, f = cap.retrieve()
+            cur = f if ok else None
+        if cur_idx > want0:   # recherche tombée après l'image voulue : on repart du début (lent mais juste)
+            cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+            cur_idx, cur = -1, None
+    elif target > 0:
         cap.set(cv2.CAP_PROP_POS_FRAMES, target)
         cur_idx = int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1
 
