@@ -1,0 +1,33 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/04 - Variable SQL à plusieurs valeurs dans Metabase avec IN.mp4 (version habillée d'avant l'audit, commit 7609601)",
+ "sortie": "travail/a5/04/logo.mp4",
+ "controle": "travail/a5/04/controle_logo",
+ "logos": [
+  {
+   "debut": 2.2,
+   "fin": 12.6,
+   "ref": 5.0,
+   "x0": 104,
+   "y0": 92,
+   "pas": 20,
+   "r": 7,
+   "ancien": [
+    "..o..",
+    "xooox",
+    "oooxo",
+    "xooox",
+    "ooooo",
+    "..x.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  }
+ ]
+}
