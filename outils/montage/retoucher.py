@@ -16,7 +16,10 @@ spec.json = {
          # retire tout à partir du passage ; conclusion dite sur l'image figée précédente, puis fondu au noir doux
   ],
   "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
-  "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}]  # PNG 1920×1080 RGBA
+  "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}],  # PNG 1920×1080 RGBA
+  "fin_parole": 59.40, "marge_fin": 0.5    # facultatif : la vidéo s'arrête marge_fin s après cet instant (fin de la
+                                           # dernière réplique, temps de l'entrée) et le son est coupé dès cet instant :
+                                           # tout ce qui suit (phrase de trop, carte de fin) disparaît
 }
 Localisation : Whisper (faster-whisper, mots horodatés) sur une fenêtre autour de l'instant du script, puis
 recherche floue de la phrase. Coupe : du 1er mot du passage au 1er mot qui suit (la pause qui précédait reste).
@@ -183,6 +186,12 @@ def main():
         t = max(t, b)
     if t < dur - 0.01:
         garde.append((t, dur))
+    if spec.get('fin_parole') is not None:     # fin de la dernière réplique (instant de l'entrée) : son coupé après,
+        fp = float(spec['fin_parole'])         # image arrêtée « marge_fin » s plus tard (0,5 s : REFONTE_2026-12 §1.7)
+        t_fin = min(dur, fp + float(spec.get('marge_fin', 0.5)))
+        muets.append((fp, dur))
+        garde = [(a, min(b, t_fin)) for a, b in garde if a < t_fin - 0.01]
+        print(f"  fin : parole jusqu'à {fp:.2f} s, image jusqu'à {t_fin:.2f} s (tout le reste est retiré)")
     # graphe ffmpeg
     entrees = ['-i', E]
     fv = '[0:v]'
