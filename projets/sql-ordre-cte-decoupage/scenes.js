@@ -121,11 +121,14 @@ module.exports = (M) => {
     anchor(t);
   }
   /** coupe franche : ancre juste avant la navigation, puis mise en place sans tempo, ancre et horloge recalées (PIÈGES v66/v68) */
+  /** ancres d'une coupe calées sur la grille 30 i/s (PIÈGES v22/v31) : aucune image ne tombe entre l'ancienne et la nouvelle page */
+  const grille = (t) => { const k = Math.ceil(30 * t - 1e-6); return [(k - 1) / 30 + 0.004, k / 30 - 0.002]; };
   async function coupe(t, ouvrir) {
-    await at(t - 0.05); anchor(t - 0.03);
+    const [a, b] = grille(t);
+    await at(t - 0.05); anchor(a);
     await ouvrir();
     await peint();
-    anchor(t); M.recaler(t);
+    anchor(b); M.recaler(b);
   }
   async function ouvrirAnim(scene) {
     await P().goto(base + '/anim-fr/anim.html');
@@ -272,7 +275,7 @@ module.exports = (M) => {
       });
       await shot('notebook');
       const pill = (re) => page.getByRole('button', { name: re }).or(page.getByText(re)).filter({ visible: true }).first();
-      await hoverAt(W(2, 'commandes'), page.getByText('Orders', { exact: true }).filter({ visible: true }).first(), { dur: 0.7 });
+      await hoverAt(W(2, 'commandes'), page.getByText('Orders', { exact: true }).filter({ visible: true }).last(), { dur: 0.7 });
       await hoverAt(W(2, 'filtr'), page.getByText(/Rating est supérieur ou égal à 4/).first(), { dur: 0.6 });
       await hoverAt(W(2, 'resum'), page.getByText('Product → Category').first(), { dur: 0.6 });
       await hoverAt(W(2, 'tri'), page.getByText('Somme de Total').last(), { dur: 0.6 });
@@ -285,7 +288,7 @@ module.exports = (M) => {
       anchor(W(3, 'SQL', 0, 0.5)); await shot('sql');
       // le curseur pointe chaque clause au mot dit (lignes du panneau)
       const ligne = (re) => page.locator('.cm-line').filter({ visible: true }).filter({ hasText: re }).first();
-      await hoverAt(W(3, 'base', 0, 0.3), null, { xy: { x: 1300, y: 330 }, dur: 0.6 });
+      await hoverAt(W(3, 'base', 0, 0.1), null, { xy: { x: 1300, y: 330 }, dur: 0.6 });
       await hoverAt(W(4, 'FROM'), ligne(/^FROM$/), { dur: 0.6, ox: 0.08 });
       await hoverAt(W(4, 'JOIN'), ligne(/LEFT JOIN/), { dur: 0.5, ox: 0.08 });
       await hoverAt(W(4, 'WHERE'), ligne(/^WHERE$/), { dur: 0.6, ox: 0.08 });
@@ -346,9 +349,10 @@ module.exports = (M) => {
       const item = page.getByRole('menuitem', { name: /Requête SQL/ });
       await item.waitFor({ timeout: 5000 }); await peint(); anchor(W(15, 'Nouveau', 0, 0.3));
       await clickAt(W(15, 'Requ', 0, 0.2), item, { dur: 0.5 });
+      anchor(W(15, 'Requ', 0, 0.25));   // QA : le panneau de référence ne doit durer qu'une image
       await ed().waitFor({ timeout: 15000 });
       await fermerReference();
-      await peint(); anchor(W(15, 'Requ', 0, 0.6)); await shot('editeur');
+      await peint(); anchor(W(15, 'Requ', 0, 0.29)); await shot('editeur');
       const b = await ed().boundingBox();
       await clickAt(T(16, 0.3), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.6 });
       await hoverAt(T(16, 0.6), null, { xy: zoneVide(), dur: 0.3 });
@@ -371,8 +375,12 @@ module.exports = (M) => {
       await executer(W(18, 'plus', 0, 0.3));
       await shot('pas3');
       // 4. regroupement : SELECT sur trois lignes, LIMIT 10 -> GROUP BY
-      await selectionLigne(W(19, 'categorie', 0, -0.3), 1);
-      await taper(W(19, 'COUNT', 0, -0.3), W(19, 'total', 0, 0.2), L_SELECT3);
+      // QA : COUNT tapé au mot « Count » -> on n'efface que « , orders.total » puis on tape la suite
+      await finLigne(W(19, 'categorie', 0, -0.5), 1);
+      await at(W(19, 'categorie', 0, 0)); anchor(W(19, 'categorie', 0, 0));
+      for (let i = 0; i < ', orders.total'.length; i++) { await page.keyboard.press('Backspace'); if (!M.DEBUG) await sleep(30); }
+      anchor(W(19, 'categorie', 0, 0.45));
+      await taper(W(19, 'COUNT', 0, -0.25), W(19, 'total', 0, 0.2), L_SELECT3.slice('SELECT products.category'.length));
       await selectionLigne(W(19, 'GROUP', 0, -0.5), 7);
       await taper(W(19, 'GROUP', 0, -0.05), W(19, 'groupes', 0, 0), L_GROUP);
       await verifier([L_SELECT3, 'FROM orders', L_JOIN, L_WHERE, L_GROUP].join('\n'));
@@ -489,17 +497,17 @@ module.exports = (M) => {
       await taper(T(35, 0.4), F(35, -0.2), D_FINALE);
       await verifier(SQL_DECOUPAGE);
       await executer(F(35, 0.1));
-      await hoverAt(T(36, 0.2), nbLignes(), { dur: 0.8 });
+      await hoverAt(T(36, 0.2), nbLignes(), { dur: 0.8, dx: -90, dy: -30 });   // QA : le curseur ne cache pas le compteur
       await shot('final');
       // astuce : tester une étape plus tard (le curseur parcourt depenses, moyenne, la requête finale)
-      for (const [n, mot, k] of [[2, 'resultat', 0], [7, 'surprend', 0], [11, 'finale', 0], [15, 'etape', 0]]) {
+      for (const [n, mot, k] of [[11, 'finale', 0], [2, 'etape', 0], [7, 'verifier', 0]]) {   // requête finale, puis les étapes
         const p = await pointFinLigne(n);
         await hoverAt(W(37, mot, k), null, { xy: { x: p.x + 8, y: p.y }, dur: 0.6 });
       }
       await shot('astuce');
       // mise en forme
       const fmt = page.getByRole('button', { name: 'Auto-format' }).filter({ visible: true }).first();
-      await hoverAt(W(38, 'bouton', 0, 0.1), fmt, { dur: 0.8 });
+      await hoverAt(W(38, 'reindente', 0, -0.5), fmt, { dur: 0.8 });   // QA : infobulle « Auto-format » le moins longtemps possible
       await clickAt(W(38, 'reindente', 0, -0.1), fmt, { dur: 0.15 });
       await sleep(400); await peint(); anchor(W(38, 'reindente', 0, 0.2));
       await hoverAt(W(38, 'reindente', 0, 0.5), null, { xy: zoneVide(), dur: 0.5 });
@@ -527,7 +535,8 @@ module.exports = (M) => {
       await clickAt(T(40, 0.2), null, { xy: { x: b.x + 60, y: b.y + 12 }, dur: 0.5 });
       await hoverAt(T(40, 0.5), null, { xy: zoneVide(), dur: 0.3 });
       const ref = `{{#${IDS.q_depenses}}}`;
-      await taper(W(40, 'accolades', 0, -0.6), W(40, 'numero', 0, 0.4), `WITH depenses AS (${ref})`);
+      await taper(T(40, 0.8), W(40, 'accolades', 0, -0.15), 'WITH depenses AS (');   // QA : les accolades arrivent au mot
+      await taper(W(40, 'accolades', 0, -0.05), W(40, 'numero', 0, 0.4), `${ref})`);
       await taper(W(40, 'numero', 0, 0.6), W(40, 'etape', 0, 0), '\nSELECT AVG(depense) AS depense_moyenne\nFROM depenses');
       log('SQL bonus', await sql());
       await executer(W(40, 'autres', 0, -0.2));
