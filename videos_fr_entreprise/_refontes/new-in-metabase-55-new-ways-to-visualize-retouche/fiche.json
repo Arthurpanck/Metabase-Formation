@@ -20,9 +20,9 @@
   "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
  ],
  "duree_avant_s": 125.13,
- "duree_s": 130.2,
- "duree": "2:10",
- "duree_avant_apres": "2:05 → 2:00 (F2, 125.13 → 120.0 s) → 2:10 (audit A3, 130.2 s)",
+ "duree_s": 131.32,
+ "duree": "2:11",
+ "duree_avant_apres": "2:05 → 2:00 (F2, 125.13 → 120.0 s) → 2:10 (audit A3, 130.2 s) → 2:11 (audit A3b, 131.32 s)",
  "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
  "demande": "couper dès 2:00",
  "coupe": "Fin retirée après « Cette interface en offre bien plus : explorez-la. » (fin de parole 119,50 s) : « et donnez-nous votre avis » (voix de l'éditeur, comme le « faites-nous part de vos retours » retiré de la 027), fondu et carte « Merci d'avoir regardé ! » (120,8-125,13 s). La vidéo se termine sur la carte « En résumé ».",
@@ -40,8 +40,9 @@
  "ecarts_connus": [
   "La phrase d'origine continuait (« explorez-la et donnez-nous votre avis ») : l'intonation remonte légèrement sur « -la » (≈ 0,1 s), Whisper entend pourtant une phrase finie (« Explorez-la. »).",
   "Audit A3 : faux logo à points (damier) remplacé par le vrai motif sur la carte de titre, les cartes « Possibilité 2 » et « Possibilité 3 » et la carte « En résumé ».",
-  "Audit A3 : gestes trop rapides rendus lisibles sans nouvelle prise : 11 trajets recomposés, 10 ralentis (×1,34 à ×2,31), 4 images figées ; voix d'origine reposée par fragments : +10,2 s.",
-  "Pas de carte « Possibilité 1 » : la première partie suit directement la carte de titre (« D'abord : une requête, plusieurs affichages »)."
+  "Audit A3 + A3b : gestes trop rapides rendus lisibles sans nouvelle prise (trajets du curseur recomposés, ralentis ×1,3 à ×2,3, arrêts avant les clics ; voix d'origine reposée par fragments, jamais ralentie) : +11,32 s par rapport à F2. A3b a refait 3 trajets A3 qui traînaient un fantôme (icônes de barre d'outils, camembert pâli) et recomposé 3 gestes de 0,5 s.",
+  "Pas de carte « Possibilité 1 » : la première partie suit directement la carte de titre (« D'abord : une requête, plusieurs affichages »).",
+  "Trajet de 26,8 s : l'infobulle « Dupliquer » reste affichée pendant le glissé (0,7 s)."
  ],
  "spec_retoucher": {
   "entree": "videos_fr_entreprise/2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
