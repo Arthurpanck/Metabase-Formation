@@ -431,7 +431,7 @@ module.exports = (M) => {
       await peint(); anchor(W('camembert2', 'Sur', 0.2));
       await hoverAt(W('camembert2', 'taille'), page.getByText('Pourcentage minimal de secteur', { exact: true }), { dur: 0.6 });
       await shot('camembert');
-      await surGraphe(W('renvoi', 'vidéo'), 0.6, 0.5, { dur: 1.2 });
+      await surGraphe(W('renvoi', 'vidéo'), 0.1, 0.92, { dur: 1.2 });   // hors de l'anneau : pas d'infobulle
 
       await question(T('nombre'), ids.nombre, () => page.getByText('22 577,58').first());
       await clickAt(W('nombre', 'Nombre'), gear(), { dur: 0.7 });
@@ -475,6 +475,7 @@ module.exports = (M) => {
     // 7. le tableau de bord, puis cartes récapitulatives (montage)
     async fin() {
       const page = P();
+      await moveTo(560, 100, 0.05);     // pendant la coupe : le curseur ne doit pas arriver sur une carte (survol, « … »)
       await ouvrir(T('tdb'), '/dashboard/' + ids.dashboard, () => page.getByText('Objectif mensuel').first());
       await sleep(800); await peint(); anchor(T('tdb') + 0.05); await shot('tdb');
       // le curseur longe l'en-tête du tableau de bord : survoler une carte ouvrirait son infobulle
