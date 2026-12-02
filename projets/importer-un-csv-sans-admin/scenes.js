@@ -89,6 +89,15 @@ module.exports = (M) => {
     return chooser;
   }
 
+  /** audit A3b : section « Bien démarrer » de la barre latérale repliée (« Ajoutez vos données » fait penser à l'administration) ;
+   *  à refaire après chaque page.goto (l'état n'est pas gardé au rechargement) */
+  async function replier() {
+    const page = P(), lien = page.getByText('Ajoutez vos données', { exact: true }).first();
+    if (!(await M.vis(lien))) return;
+    await page.getByRole('button', { name: /Bien démarrer/ }).first().click();
+    await lien.waitFor({ state: 'hidden', timeout: 5000 }).catch(() => log('Bien démarrer non replié'));
+  }
+
   return {
     async activer() {
       const page = P();
@@ -97,6 +106,8 @@ module.exports = (M) => {
       // voulue ») puis la prise reprend à 99,0 s : le curseur reste immobile entre les deux (pas de saut au raccord).
       if (!page.url().includes('/collection/' + ids.collection)) await page.goto(M.cfg.base + '/collection/' + ids.collection);
       await page.getByRole('heading', { name: 'Cette collection est vide' }).waitFor({ timeout: 30000 });
+      // audit A3b : section « Bien démarrer » repliée (« Ajoutez vos données » ressemble à une entrée d'administration)
+      await replier();
       await sleep(1000);
       await M.moveTo(1450, 324, 0.05);         // original (1563,415) px
       M.recaler(0); anchor(0);
@@ -132,7 +143,7 @@ module.exports = (M) => {
       await at(111.5); anchor(111.5);
       await page.goto(M.cfg.base + '/browse/databases');
       await page.getByRole('main').getByText('PostgreSQL', { exact: true }).first().waitFor({ timeout: 20000 });
-      await sleep(500); anchor(111.55);
+      await replier(); await sleep(300); anchor(111.55);
       await M.moveTo(844, 438, 0.05);
       await shot('bases');
       await clickAt(115.2, page.getByRole('main').getByText('PostgreSQL', { exact: true }).first(), { dur: 0.9 });

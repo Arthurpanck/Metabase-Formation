@@ -1,5 +1,5 @@
 {
- "_doc": "Refonte L2 « Fonction if et case » (création à partir de la vidéo 05 Intermédiaire), Metabase 0.65.8 fr. t = instant dans la vidéo FR. Les « » marquent des libellés visibles à l'écran (captures travail/l2/if/ecran). if et case restent en anglais (noms de fonctions) ; texte_oral « kéïce » pour que la synthèse dise case à l'anglaise (test sur 3 graphies : seule « kéïce » est transcrite « case » par Whisper small et medium). Aucune mention de version. SI = fonction SI d'Excel. Régénérées une fois (texte changé, QA d'écoute par Whisper medium) : 03 (« if » final avalé, entendu « F »), 10 (« kéïce » entendu « caisse »), 17 (« ou kéïce » entendu « KC »). Réplique 02 régénérée une fois sans « case » (QA : entendu « cases », deux syllabes).",
+ "_doc": "Refonte L2 « Fonction if et case » (création à partir de la vidéo 05 Intermédiaire), Metabase 0.65.8 fr. t = instant dans la vidéo FR. Les « » marquent des libellés visibles à l'écran (captures travail/l2/if/ecran). if et case restent en anglais (noms de fonctions) ; texte_oral « kéïce » pour que la synthèse dise case à l'anglaise (test sur 3 graphies : seule « kéïce » est transcrite « case » par Whisper small et medium). Aucune mention de version. SI = fonction SI d'Excel. Régénérées une fois (texte changé, QA d'écoute par Whisper medium) : 03 (« if » final avalé, entendu « F »), 10 (« kéïce » entendu « caisse »), 17 (« ou kéïce » entendu « KC »). Réplique 02 régénérée une fois sans « case » (QA : entendu « cases », deux syllabes). Audit A3 : passage « le raccourci » ajouté (104-135,5 s : la règle de la partie 3 réécrite avec des if imbriqués, même résultat, carte « Le raccourci »), 6 nouvelles répliques ; répliques 01-16 reprises du son de la vidéo L2 (mêmes instants), réplique « En résumé » déplacée à 135,8 s.",
  "repliques": [
   {
    "t": 0.3,
@@ -73,9 +73,39 @@
    "_clip": "clip d'origine coupé après « SI » (QA : « comme dans Excel » ambigu)"
   },
   {
-   "t": 103.6,
+   "t": 103.2,
+   "texte": "Pourquoi est-ce un raccourci ? Écrivons la même règle à l'ancienne : un if dans un autre if, comme des SI imbriqués.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 110.9,
+   "texte": "Le second if prend la place du sinon du premier.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 114.4,
+   "texte": "Je la nomme, puis « Terminé ».",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 117.6,
+   "texte": "Résultat : exactement les mêmes tailles que la colonne précédente, ligne par ligne.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 123.8,
+   "texte": "Voilà le raccourci : avec un seul if, les conditions se suivent. Une seule fonction, moins de parenthèses, et le même résultat.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 132.3,
+   "texte": "Et plus il y a de conditions, plus le gain est grand.",
+   "_audit_a3": "nouvelle"
+  },
+  {
+   "t": 136.0,
    "texte": "En résumé : avec if, une condition, sa valeur, d'autres conditions si besoin, et une valeur par défaut à la fin.",
-   "_clip": "2e génération coupée après « fin » (la phrase « Avec case, c'est exactement pareil » était entendue « Avec KSA ») : aucune 3e génération"
+   "_clip": "clip de la vidéo L2 (103,6 s), coupé après « fin » ; déplacé sur la carte « En résumé » (audit A3)"
   }
  ]
 }
