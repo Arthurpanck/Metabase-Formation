@@ -60,7 +60,7 @@ module.exports = (M) => {
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         document.querySelectorAll('.mb-mantine-Tooltip-tooltip').forEach(e => { e.style.display = 'none'; });
         // URL du site (« http://localhost:3000 ») de la page Admin > Général : rendue invisible (aucune URL à l'écran)
-        document.querySelectorAll('input').forEach(i => { if (/^https?:\/\/localhost/.test(i.value)) i.style.color = 'transparent'; });
+        document.querySelectorAll('input').forEach(i => { if (/localhost/.test(i.value)) i.style.color = 'transparent'; });
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) if (/[\u0000-\u0008]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\u0000/g, '\u202f').replace(/[\u0001-\u0008]/g, '');
         // traduction 0.65.8 de « On » dans « Afficher les points sur les lignes » : « Auto / Le / Désactivé »
@@ -478,9 +478,11 @@ module.exports = (M) => {
       const loc = page.getByRole('link', { name: 'Localisation' }).or(page.getByText('Localisation', { exact: true })).first();
       await loc.waitFor({ timeout: 30000 }); await nettoyer(); await sleep(500); await peint(); anchor(W('loc1', 'Admin', 0.35, 1));
       await clickAt(W('loc1', 'Localisation'), loc, { dur: 0.8 });
+      // Chrome ne retire sa bulle d'URL qu'au mouvement suivant de la souris : petit déplacement juste après le clic
+      { const b = await loc.boundingBox().catch(() => null); if (b) { await sleep(60); await page.mouse.move(b.x + b.width / 2 + 2, b.y + b.height / 2 + 1); } }
       const unite = page.getByRole('textbox', { name: 'Unité de devise' }).or(page.locator('input[value="US Dollar"]')).first();
       await unite.waitFor({ timeout: 30000 }); await sleep(300); await peint(); anchor(W('loc1', 'Localisation', 0.3)); await shot('localisation');
-      await hoverAt(W('loc1', 'Localisation', 0.9), page.getByRole('heading', { name: 'Localisation' }).or(page.getByText('Localisation', { exact: true }).last()).first(), { dur: 0.6 });
+      await hoverAt(W('loc1', 'Localisation', 0.6), page.getByRole('heading', { name: 'Localisation' }).or(page.getByText('Localisation', { exact: true }).last()).first(), { dur: 0.6 });
       await at(W('loc2', 'Devise', -0.5)); await unite.scrollIntoViewIfNeeded(); await peint(); anchor(W('loc2', 'Devise', -0.4));
       await hoverAt(W('loc2', 'Devise'), page.getByText('Devise', { exact: true }).first(), { dur: 0.6 });
       await clickAt(W('loc2', 'Euro', -0.9), unite, { dur: 0.5 });

@@ -78,8 +78,12 @@ et 14 (Nombre, Tendance, Jauge, Progression) ne sont que rappelés ou renvoyés 
 11. Bulle d'URL de Chrome malgré `sans_bulle_url` quand un clic navigue et que le routeur redessine un **nouveau** lien
     sous le curseur immobile (aucun `mouseover`) : **outil générique modifié**, `outils/enregistrement/sans_bulle_url.js`
     masque à chaque image, pendant 3 s après chaque clic, tout lien survolé (`a[href]:hover`). Sans effet sur les sélecteurs.
+    Cela ne suffit pas : **Chrome ne retire sa bulle qu'au mouvement suivant de la souris**, même quand le `href` a disparu
+    (≈ 0,9 s de bulle après le clic sur « Localisation ») : dans le scénario, un déplacement de 2 px juste après le clic.
+    À généraliser dans `moteur.js` (`clickAt` sur un lien → micro-déplacement 60 ms après), non fait ici faute de temps
+    pour revalider les autres projets.
 12. `W('loc1', 'Admin')` accroché à « administrateur » (même racine) : préciser l'occurrence, sinon le geste part 2,6 s
-    trop tôt et laisse voir la page Admin > Général (et l'URL du site, masquée à l'affichage).
+    trop tôt et laisse voir la page Admin > Général (et l'URL du site, masquée à l'affichage : le champ contient « localhost:3000 » sans « http:// », le schéma est dans une liste à part).
 
 ## Contrôle qualité
 QA (Opus 5.5, `high`, 11 min) sur v2 : 2 bloquants (bulle d'URL, page Général avec l'URL du site), 6 à corriger
