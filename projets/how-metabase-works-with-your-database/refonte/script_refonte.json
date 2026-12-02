@@ -1,0 +1,143 @@
+{
+ "note": "Refonte 2026-12 de la vidéo Avancé 01. « remplace » = [début, fin] de la réplique remplacée dans la vidéo de départ (videos_fr_entreprise/3-avance/01 …, 431,91 s) ; « nouvelle » = partie modèles vs transformations (prise refonte/). Une génération par réplique (Clémence, eleven_v4).",
+ "repliques": [
+  {
+   "id": "R5",
+   "remplace": [
+    146.44,
+    151.38
+   ],
+   "ancre": "debut",
+   "motif": "débit très lent (10,5 car./s), « avec » étiré avant le libellé cité",
+   "avant": "Et vous pouvez voir ce SQL avec « Afficher le SQL ».",
+   "texte": "Ce SQL, vous le voyez avec « Afficher le SQL »."
+  },
+  {
+   "id": "R1",
+   "remplace": [
+    151.38,
+    158.04
+   ],
+   "ancre": "debut",
+   "motif": "phrase coupée en deux : « …toute la requête. » puis « Il peut déployer… » repart beaucoup plus bas (F0 187 Hz contre 221)",
+   "avant": "Et comme, contrairement au SQL, Metabase comprend toute la requête, il peut déployer toute sa magie.",
+   "texte": "Comme Metabase comprend toute la requête, il peut déployer toute sa magie."
+  },
+  {
+   "id": "R2",
+   "remplace": [
+    160.7,
+    168.32
+   ],
+   "ancre": "debut",
+   "motif": "question bancale (« sans doute : comment Metabase sait-il ») lue d'un trait, sans montée finale",
+   "avant": "Vous vous demandez sans doute : comment Metabase sait-il qu'une colonne est une date, ou quelles catégories elle contient, s'il ne stocke pas les données ?",
+   "texte": "Mais alors, comment Metabase sait-il qu'une colonne est une date, ou quelles catégories elle contient, sans stocker vos données ?"
+  },
+  {
+   "id": "R3",
+   "remplace": [
+    247.72,
+    254.36
+   ],
+   "ancre": "debut",
+   "motif": "commence par « Mais » (reste de la phrase coupée sur Metabase Cloud)",
+   "avant": "Mais si vous hébergez Metabase vous-même, prévoyez une base séparée pour l'application, de préférence Postgres.",
+   "texte": "En production, prévoyez une base séparée pour l'application, de préférence Postgres."
+  },
+  {
+   "id": "R4",
+   "remplace": [
+    258.82,
+    276.06
+   ],
+   "ancre": "debut",
+   "motif": "phrase très longue : montée en suspens, « quand vous créez une question dans l'éditeur » précipité (23 car./s), puis 5 s de silence au milieu de la phrase",
+   "avant": "Une fois que Metabase a synchronisé et analysé votre base, et rangé les métadonnées dans la base de l'application, quand vous créez une question dans l'éditeur, il sait qu'une colonne est de type date, grâce à la base de l'application.",
+   "texte": "Ainsi, quand vous créez une question dans l'éditeur, Metabase sait déjà qu'une colonne est une date, grâce à la base de l'application."
+  },
+  {
+   "id": "R7",
+   "remplace": [
+    360.18,
+    362.8
+   ],
+   "ancre": "debut",
+   "motif": "annonce de la nouvelle fin (la persistance des modèles est remplacée par modèles et transformations)",
+   "avant": "Dernier point : la persistance des modèles.",
+   "texte": "Dernier point, essentiel : les modèles et les transformations."
+  },
+  {
+   "id": "R6",
+   "remplace": [
+    365.54,
+    377.2
+   ],
+   "ancre": "debut",
+   "motif": "« déjà jointes et calculées » laissait croire que le modèle est précalculé ; définition alignée sur la nouvelle partie",
+   "avant": "Les modèles sont des jeux de données dérivés dans Metabase : des sources prêtes à l'emploi, déjà jointes et calculées, sur lesquelles vos collègues bâtissent leurs requêtes, plutôt que de partir des tables de la base.",
+   "texte": "Un modèle, c'est une question enregistrée, faite dans l'éditeur ou en SQL, qui sert de source propre et réutilisable : vos collègues bâtissent leurs questions dessus, comme sur une table."
+  },
+  {
+   "id": "N3",
+   "nouvelle": true,
+   "texte": "Sur notre schéma, le modèle vit dans Metabase. On y soigne les métadonnées : noms, descriptions, types de colonnes."
+  },
+  {
+   "id": "N4",
+   "nouvelle": true,
+   "texte": "Mais il ne stocke rien : chaque fois qu'une question l'utilise, sa requête repart vers votre base, et tout est recalculé."
+  },
+  {
+   "id": "N5",
+   "nouvelle": true,
+   "texte": "C'est une sorte de vue, côté Metabase : rien n'est écrit dans votre base."
+  },
+  {
+   "id": "N6",
+   "nouvelle": true,
+   "texte": "Une transformation, c'est l'inverse : une requête SQL que Metabase exécute pour écrire une vraie table dans votre base."
+  },
+  {
+   "id": "N7",
+   "nouvelle": true,
+   "texte": "Vous la lancez à la demande ou selon une planification, et elle peut être incrémentale : seules les nouvelles lignes sont traitées."
+  },
+  {
+   "id": "N8a",
+   "nouvelle": true,
+   "texte": "Voici une transformation, dans le Studio de données : sa requête SQL calcule les ventes par mois."
+  },
+  {
+   "id": "N8b",
+   "nouvelle": true,
+   "texte": "On clique sur « Exécuter maintenant » : Metabase lance la requête, et écrit le résultat dans la base."
+  },
+  {
+   "id": "N8c",
+   "nouvelle": true,
+   "texte": "Sa cible, c'est la table « ventes_mensuelles ». Une question la lit comme n'importe quelle table.",
+   "texte_oral": "Sa cible, c'est la table ventes mensuelles. Une question la lit comme n'importe quelle table."
+  },
+  {
+   "id": "N9",
+   "nouvelle": true,
+   "texte": "Vos questions lisent donc une table déjà calculée : c'est rapide, même sur de gros volumes."
+  },
+  {
+   "id": "N10",
+   "nouvelle": true,
+   "texte": "Alors, lequel choisir ? Le modèle, pour la simplicité et la souplesse : il est toujours à jour, et se modifie en quelques clics."
+  },
+  {
+   "id": "N11",
+   "nouvelle": true,
+   "texte": "La transformation, pour la rapidité sur de gros volumes, ou pour réutiliser la table en dehors de Metabase."
+  },
+  {
+   "id": "N12",
+   "nouvelle": true,
+   "texte": "Et les deux se combinent : une transformation prépare la table, puis un modèle la présente proprement à vos collègues."
+  }
+ ]
+}
