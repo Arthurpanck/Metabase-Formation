@@ -37,6 +37,7 @@ def q(i, mot='^', d=0.0, occ=1):
     raise SystemExit(f'réplique {i} : mot « {mot} » ({occ}) introuvable dans {[w[2] for w in ws]}')
 
 
+LAT = 0.4   # l'image suit le clic de ~0,5 s (QA v1) : les clics sont avancés d'autant sur leur mot
 I = {}
 # ----- cartes
 I['cartes'] = c = {}
@@ -61,37 +62,39 @@ d3 = q(6, 'analyse', 0.0); I['r_def3'] = [d3, d3 + 3.2]
 I['r_fin'] = c['comp'] - 0.6
 # ----- partie 2 : créer
 I['c_accueil'] = c['comp'] + 1.5
-I['c_nouveau'] = q(10, 'nouveau', 0.15); I['c_document'] = q(10, 'document', 0.2)
+I['c_nouveau'] = q(10, 'nouveau', 0.15 - LAT); I['c_document'] = q(10, 'document', 0.2 - LAT)
 I['c_titre'] = max(q(11, 'titre', 0.35), I['c_document'] + 1.4)
 I['c_texte'] = q(12, 'écrivez', 0.0)
-I['c_slash'] = q(13, 'barre', 0.0); I['c_graphique'] = q(13, 'graphique', 0.0, occ=2)
+I['c_slash'] = q(13, 'barre', 0.0); I['c_graphique'] = max(q(13, 'graphique', -LAT, occ=2), I['c_slash'] + 0.8)
 I['c_recherche'] = q(13, 'cherchez', 0.0); I['c_inserer'] = max(q(13, '$', 0.2), I['c_recherche'] + 1.2)
 I['c_barre'] = max(q(14, 'copié', 0.0), I['c_inserer'] + 1.7)
-I['c_sauver'] = q(15, 'sauvegarder', 0.2); I['c_collection'] = q(15, 'comportement', 0.1)
+I['c_sauver'] = q(15, 'sauvegarder', 0.2 - LAT); I['c_collection'] = q(15, 'comportement', 0.1 - LAT)
 I['c_selectionner'] = q(15, '$', 0.3); I['c_fin'] = c['sec3'] - 0.4
 # ----- partie 3 : enrichir
 I['e_debut'] = c['sec3'] + 0.4
-I['e_ligne'] = q(17, '^', 0.0); I['e_slash1'] = max(q(17, 'menu', 0.0), I['e_ligne'] + 0.8); I['e_titre1'] = q(17, 'titre', 0.0)
-I['e_slash2'] = max(q(18, '^', 0.4), I['e_titre1'] + 3.2)
-I['e_graphique'] = I['e_slash2'] + 0.8; I['e_nouveau'] = max(q(18, 'nouveau', 0.1), I['e_graphique'] + 0.75)
-I['e_question'] = max(q(18, 'nouvelle', 0.1), I['e_nouveau'] + 0.75)
-I['e_donnees'] = I['e_question'] + 0.9
-I['e_moyenne'] = max(q(19, '^', -0.2), I['e_donnees'] + 2.0)
-I['e_par'] = max(q(19, 'paiement', -0.5), I['e_moyenne'] + 1.7); I['e_utiliser'] = max(q(19, 'enregistrer', 0.2), I['e_par'] + 1.3)
+I['e_ligne'] = q(17, '^', 0.0); I['e_slash1'] = max(q(17, 'menu', 0.0), I['e_ligne'] + 0.8); I['e_titre1'] = q(17, 'titre', -LAT)
+I['e_slash2'] = max(q(18, '^', 0.4), I['e_titre1'] + 2.7)
+I['e_graphique'] = I['e_slash2'] + 0.6; I['e_nouveau'] = max(q(18, 'nouveau', -LAT), I['e_graphique'] + 0.6)
+I['e_question'] = max(q(18, 'nouvelle', -LAT), I['e_nouveau'] + 0.6)
+I['e_donnees'] = I['e_question'] + 0.8
+I['e_moyenne'] = max(q(19, '^', -0.2 - LAT), I['e_donnees'] + 1.75)
+I['e_par'] = max(q(19, 'paiement', -0.5 - LAT), I['e_moyenne'] + 1.5); I['e_utiliser'] = max(q(19, 'enregistrer', 0.2 - LAT), I['e_par'] + 1.2)
 I['e_defil'] = [q(20, '^', 0.1), q(20, '^', 1.3)]; I['e_barre'] = q(20, 'document', 0.0)
-I['e_menu'] = q(21, 'menu', 0.0); I['e_m_visu'] = q(21, 'modifier', 0.0); I['e_m_requete'] = I['e_m_visu'] + 0.7
+I['e_menu'] = q(21, 'menu', -LAT); I['e_m_visu'] = q(21, 'modifier', 0.0); I['e_m_requete'] = I['e_m_visu'] + 0.7
 I['e_m_telecharger'] = q(21, 'télécharger', 0.0)
-I['e_texte'] = q(22, 'ajout', 0.3); I['e_saisie'] = I['e_texte'] + 0.9
-I['e_sauver'] = q(23, 'sauvegarder', 0.2); I['e_fin'] = c['sec4'] - 0.4
+I['e_texte'] = q(22, 'ajout', 0.3 - LAT); I['e_saisie'] = I['e_texte'] + 0.9
+I['e_haut'] = [I['e_saisie'] + 2.9, I['e_saisie'] + 3.8]
+I['e_sauver'] = max(q(23, 'sauvegarder', 0.2 - LAT), I['e_haut'][1] + 0.9); I['e_fin'] = c['sec4'] - 0.4
 # ----- partie 4 : partager et utiliser
 I['p_debut'] = c['sec4'] + 0.4
-I['p_fil'] = q(25, 'collection', 0.0); I['p_ligne'] = q(25, 'collègues', 0.0); I['p_ouvrir'] = q(25, 'ouvrir', 0.2)
-I['p_defil'] = [q(26, '^', -0.2), q(26, '^', 1.1)]; I['p_comm'] = q(26, 'commentaire', 0.2)
-I['p_champ'] = q(27, '^', 0.0); I['p_mention'] = q(27, 'mentionner', 0.3); I['p_envoyer'] = q(27, 'envoyer', 0.1)
-I['p_fermer'] = q(27, '$', 0.3)
-I['p_plus1'] = max(q(28, 'trois', 0.3), I['p_fermer'] + 1.2); I['p_imprimer'] = q(28, 'imprimer', 0.2)
+I['p_fil'] = q(25, 'collection', -LAT); I['p_ligne'] = q(25, 'collègues', 0.0); I['p_ouvrir'] = q(25, 'ouvrir', 0.2 - LAT - 0.5)
+I['p_defil'] = [q(26, '^', -0.2), q(26, '^', 1.1)]; I['p_comm'] = q(26, 'commentaire', 0.2 - LAT)
+I['p_champ'] = q(27, '^', 0.0); I['p_mention'] = q(27, 'mentionner', 0.3); I['p_envoyer'] = q(27, 'envoyer', 0.1 - LAT)
+I['p_fermer'] = q(27, '$', 0.0)
+I['p_haut'] = [I['p_fermer'] + 0.4, I['p_fermer'] + 1.2]
+I['p_plus1'] = max(q(28, 'trois', 0.3 - LAT), I['p_haut'][1] + 0.8); I['p_imprimer'] = max(q(28, 'imprimer', 0.2 - LAT), I['p_plus1'] + 0.9)
 I['p_echap'] = q(29, '$', 0.4)
-I['p_plus2'] = max(q(30, '^', 0.3), I['p_echap'] + 1.2); I['p_lien'] = q(30, 'créer', 0.2); I['p_copier'] = q(30, 'copier', 0.2)
+I['p_plus2'] = max(q(30, '^', 0.3), I['p_echap'] + 1.2); I['p_lien'] = max(q(30, 'créer', 0.2 - LAT), I['p_plus2'] + 0.8); I['p_copier'] = q(30, 'copier', 0.2 - LAT)
 I['p_public'] = q(31, '^', 0.0)
 I['p_pdefil'] = [q(31, 'compte', 0.0), q(31, 'compte', 2.6)]
 I['p_fin'] = c['abo'] - 0.3; I['fin'] = c['fin']
@@ -111,12 +114,14 @@ print('instants.json écrit ;', len(prob), 'écart(s) serré(s)')
 # ----- zooms ×1,4 à point fixe (px CSS ; "auto" = position du curseur), dans config.json > montage.zooms
 Z = lambda a, b, c_, d_, cx, cy, f=1.4: [round(a, 2), round(b, 2), round(c_, 2), round(d_, 2), cx, cy, f]
 zooms = [
-    Z(I['c_nouveau'] - 1.0, I['c_nouveau'] - 0.45, I['c_document'] + 0.5, I['c_document'] + 1.0, 1380, 120),   # menu « Nouveau »
-    Z(I['c_slash'] - 0.6, I['c_slash'] - 0.05, I['c_inserer'] + 0.4, I['c_inserer'] + 0.95, 380, 330),          # menu « / » et recherche
-    Z(I['e_menu'] - 0.45, I['e_menu'] + 0.05, I['e_texte'] + 0.15, I['e_texte'] + 0.65, "auto", None),          # menu « … » du graphique
-    Z(I['p_champ'] - 0.7, I['p_champ'] - 0.15, I['p_envoyer'] + 0.7, I['p_envoyer'] + 1.2, 1480, 150),          # commentaire
-    Z(I['p_imprimer'] + 0.5, I['p_imprimer'] + 1.05, I['p_echap'] - 0.55, I['p_echap'] - 0.05, 1100, 120),      # boîte d'impression
-    Z(I['p_lien'] + 0.1, I['p_lien'] + 0.6, I['p_copier'] + 0.9, I['p_copier'] + 1.4, "auto", None),            # « Partage public »
+    Z(I['c_nouveau'] - 1.0, I['c_nouveau'] - 0.45, I['c_document'] + 0.5, I['c_document'] + 1.0, 1200, 250),   # menu « Nouveau »
+    Z(I['c_slash'] - 0.6, I['c_slash'] - 0.05, I['c_inserer'] + 0.4, I['c_inserer'] + 0.95, 400, 330),          # menu « / » et recherche
+    Z(I['e_slash1'] - 0.55, I['e_slash1'] - 0.05, I['e_titre1'] + 1.2, I['e_titre1'] + 1.7, 400, 470),          # menu « / » -> « Titre 1 »
+    Z(I['e_slash2'] - 0.55, I['e_slash2'] - 0.05, I['e_question'] + 0.25, I['e_question'] + 0.75, 400, 500),    # « Nouveau graphique » -> « Nouvelle Question »
+    Z(I['e_menu'] - 0.45, I['e_menu'] + 0.05, I['e_texte'] + 0.15, I['e_texte'] + 0.65, 1200, 330),          # menu « … » du graphique
+    Z(I['p_champ'] - 0.7, I['p_champ'] - 0.15, I['p_envoyer'] + 0.7, I['p_envoyer'] + 1.2, 1200, 250),          # commentaire
+    Z(I['p_imprimer'] + 0.6, I['p_imprimer'] + 1.15, I['p_echap'] - 0.55, I['p_echap'] - 0.05, 800, 185, 1.55), # boîte d'impression
+    Z(I['p_lien'] + 0.2, I['p_lien'] + 0.7, I['p_copier'] + 0.9, I['p_copier'] + 1.4, 1200, 330),               # « Partage public »
 ]
 cfg_p = os.path.join(HERE, 'config.json'); cfg = json.load(open(cfg_p, encoding='utf-8'))
 cfg['montage']['zooms'] = zooms

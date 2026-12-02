@@ -59,7 +59,8 @@ if '--reset' in sys.argv:
             except Exception as e: print('carte', c['id'], e)
     # comptes des prises précédentes désactivés (sinon « Camille Laurent » ×N dans la liste des mentions)
     for u in items(api('GET', '/user')):
-        if u['email'].startswith('metabot') and u['email'].endswith('@example.com'):
+        pre = cfg.get('utilisateur', {}).get('email_prefixe', 'metabot')
+        if (u['email'].startswith('metabot') or u['email'].startswith(pre)) and u['email'].endswith('@example.com'):
             try: api('DELETE', f"/user/{u['id']}")
             except Exception as e: print('utilisateur', u['id'], e)
     print('reset ok'); sys.exit()

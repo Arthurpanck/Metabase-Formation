@@ -87,7 +87,10 @@ module.exports = (M) => {
       document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.display = 'none'; });
       document.querySelectorAll('[role="menuitem"]').forEach(e => { if (/^\s*Exploration IA\s*$/.test(e.textContent)) e.style.display = 'none'; });
     };
-    const go = () => { new MutationObserver(f).observe(document.documentElement, { childList: true, subtree: true }); f(); };
+    // impression : marges haut/bas trop petites pour les en-têtes et pieds de page de Chromium (date, URL) -> aucune URL
+    try { const s = new CSSStyleSheet(); s.replaceSync('@page { margin: 3mm 14mm }'); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; } catch (e) {}
+    const flou = () => document.querySelectorAll('input').forEach(e => { if (/\/public\//.test(e.value || '')) e.style.filter = 'blur(5px)'; });
+    const go = () => { new MutationObserver(() => { f(); flou(); }).observe(document.documentElement, { childList: true, subtree: true, attributes: true }); f(); setInterval(flou, 50); };
     if (document.documentElement) go(); else document.addEventListener('DOMContentLoaded', go);
   };
 
@@ -114,7 +117,12 @@ module.exports = (M) => {
       await hoverAt(T.r_barre + 1.2, null, { xy: { x: 1330, y: 300 }, dur: 0.6 });
       await defiler(T.r_def2[0], T.r_def2[1], titre('Ce que nos clients achètent'), 90);
       if (M.DEBUG) await shot('rapport_categories');
+      // le curseur longe les barres de « Popularité des catégories » (pas de passage immobile)
+      const bpc = await carte('Popularité des catégories').boundingBox();
+      await hoverAt(T.r_def2[1] + 1.2, null, { xy: { x: bpc.x + bpc.width * 0.3, y: bpc.y + 70 }, dur: 1.0 });
+      await hoverAt(T.r_def3[0] - 0.4, null, { xy: { x: bpc.x + bpc.width * 0.75, y: bpc.y + 70 }, dur: 2.2 });
       await defiler(T.r_def3[0], T.r_def3[1], titre('Ce qui fait grimper'), 90);
+      await survolBarre(T.r_def3[1] + 0.9, carte('Montant moyen par catégorie : abonnés et non-abonnés'), 'Bijoux', 0.9);
       if (M.DEBUG) await shot('rapport_bas');
       await at(T.r_fin); anchor(T.r_fin);
     },
@@ -190,7 +198,12 @@ module.exports = (M) => {
         await page.mouse.move(800, 700);
         const n = await page.locator('.ProseMirror > *').count();
         log('blocs', n, await page.locator('.ProseMirror > *').evaluateAll(es => es.map(e => e.tagName + ':' + (e.className || '').slice(0, 30)).join(' | ')));
-        await moveTo(760, 760, 0.01);
+        // document court : espace blanc sous le contenu pour pouvoir remonter la ligne « / » (menu ouvert vers le bas)
+        await page.evaluate(() => { document.querySelector('.ProseMirror').style.paddingBottom = '480px'; });
+        const bl = await dernier.boundingBox(); const hd = await defileur();
+        await hd.evaluate((e, dy) => { e.scrollTop += dy; }, bl.y - 330);
+        log('ligne « / » en y =', (await dernier.boundingBox()).y);
+        await moveTo(760, 560, 0.01);
       });
       const bd = await dernier.boundingBox();
       await clickAt(T.e_ligne, null, { xy: { x: bd.x + 30, y: bd.y + bd.height / 2 }, dur: 0.6 });
@@ -200,7 +213,7 @@ module.exports = (M) => {
       if (M.DEBUG) await shot('menu_slash_titre');
       await clickAt(T.e_titre1, option('Titre 1'), { dur: 0.6, ox: 0.3 });
       await sleep(250);
-      await frappe(T.e_titre1 + 0.5, TITRE2, 60);
+      await frappe(T.e_titre1 + 0.45, TITRE2, 40);
       await page.waitForFunction((t) => [...document.querySelectorAll('.ProseMirror h1')].some(e => e.textContent.trim() === t), TITRE2);
       if (M.DEBUG) await shot('titre1');
       // nouvelle ligne après le titre (sélection de ProseMirror en retard : clic en fin de titre, 350 ms, Fin, Entrée)
@@ -267,6 +280,7 @@ module.exports = (M) => {
       if (M.DEBUG) await shot('texte_accompagnement');
       await frappe(T.e_saisie, 'La carte de crédit arrive en tête, PayPal juste derrière.', 45);
       if (M.DEBUG) await shot('texte_saisi');
+      await defiler(T.e_haut[0], T.e_haut[1], page.getByRole('textbox', { name: 'Titre du document' }), 120);
       const sauver = page.getByRole('button', { name: 'Sauvegarder' });
       await hoverAt(T.e_sauver - 0.6, sauver, { dur: 0.9 });
       await clickAt(T.e_sauver, sauver, { dur: 0.1 });
@@ -328,6 +342,7 @@ module.exports = (M) => {
       await hoverAt(T.p_fermer - 0.5, fermer, { dur: 0.7 });
       await clickAt(T.p_fermer, fermer, { dur: 0.1 });
       await pan.waitFor({ state: 'hidden', timeout: 8000 }).catch(() => log('panneau encore visible'));
+      await defiler(T.p_haut[0], T.p_haut[1], page.getByRole('textbox', { name: 'Titre du document' }), 120);
       // « … » du document -> « Imprimer le document » : vraie boîte d'impression du navigateur (page figée pendant ce temps)
       const plus = page.getByRole('main').getByRole('button', { name: /Plus d.options/ }).first();
       const bp = await box(plus);
