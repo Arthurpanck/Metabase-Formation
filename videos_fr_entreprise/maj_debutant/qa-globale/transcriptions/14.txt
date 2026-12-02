@@ -1,0 +1,120 @@
+ 0   0.00   0.86 Bonjour à tous.
+ 1   1.48   3.10 Voyons les filtres de tableau de bord.
+ 2   4.20   4.68 D'abord,
+ 3   4.96   6.62 un exemple pour les voir à l'œuvre.
+ 4   8.04   8.62 Les voici,
+ 5   8.98   9.26 en haut.
+ 6  10.04  11.30 Rien n'est encore filtré.
+ 7  12.08  13.24 Les filtres sont vides.
+ 8  14.36  15.66 Prenons le filtre de date.
+ 9  16.68  17.04 Period.
+10  18.40  20.26 À partir du 1er juin.
+11  21.78  22.84 Les cartes ont changé.
+12  24.80  27.78 Autre chiffre de commande et le graphique combiné
+13  27.78  28.92 suit ma plage de date.
+14  30.22  33.02 Je peux aussi filtrer par catégorie de produit.
+15  37.74  38.80 Nouveau chiffre.
+16  39.60  41.62 Ces bars n'ont plus que deux catégories.
+17  43.44  45.92 Même si la catégorie n'est pas une dimension de la
+18  45.92  46.88 plupart des graphiques,
+19  47.24  48.34 tous sont filtrés.
+20  48.76  50.48 Le filtre est relié aux données.
+21  53.08  55.54 Les filtres valent pour tous les onglets.
+22  56.04  56.50 Ici,
+23  57.30  57.92 emplacement,
+24  58.54  59.36 la Californie.
+25  60.44  62.50 Et dans l'onglet Démographie,
+26  63.10  65.86 la carte ne montre que les résultats de la Californie.
+27  67.40  68.12 Bien,
+28  68.62  70.84 créons un tableau de bord avec des filtres.
+29  72.20  74.10 Voici mon tableau de bord formidable,
+30  74.56  75.72 sur la base d'exemple.
+31  77.00  79.22 Ajoutons un filtre de catégorie de produit,
+32  79.22  81.42 comme celui du tableau de bord d'exemple.
+33  83.36  86.14 Cliquez sur Modifier le tableau de bord,
+34  86.56  87.50 sur l'enternoir,
+35  88.04  90.06 puis Text ou catégorie.
+36  91.02  93.88 Le type de filtre détermine les champs connectables
+37  93.88  95.30 et l'apparence du filtre.
+38  97.22  98.84 Un nom plus parlant.
+39  99.74 100.12 Puis,
+40 100.50 101.30 sur chaque carte,
+41 101.76 103.40 je choisis la colonne à filtrer.
+42 106.20 107.10 Première carte.
+43 107.60 108.92 Je prends Category.
+44 110.54 111.70 Connexion automatique.
+45 113.30 115.60 Metabase relit les cartes ayant ce champ.
+46 116.48 117.78 Je peux annuler si besoin,
+47 118.08 120.26 mais c'est bien pratique avec beaucoup de cartes.
+48 122.98 125.54 Metabase n'a pas trouvé la catégorie dans la dernière
+49 125.54 125.98 carte.
+50 126.42 127.58 Je la connecte moi-même.
+51 129.60 132.60 Vérifiez bien la connexion sur chaque carte.
+52 133.90 134.54 Terminé.
+53 135.06 138.12 Je sauvegarde et voyons ce filtre en action.
+54 140.46 142.22 Je choisis une catégorie.
+55 143.12 144.14 Les données changent.
+56 145.10 145.58 Parfois,
+57 145.90 147.64 une carte doit ignorer le filtre.
+58 148.72 151.38 Cette anneau à une seule catégorie ne dit rien.
+59 152.28 155.18 Mieux vaut lui garder toutes les catégories et filtrer
+60 155.18 156.42 le reste du tableau de bord.
+61 159.30 161.24 Je modifie le tableau de bord,
+62 162.22 165.52 clique sur Category et déconnecte la carte.
+63 167.58 170.92 La carte déconnectée ne change plus avec la catégorie.
+64 172.24 173.52 Mais le reste,
+65 174.34 175.08 si.
+66 176.42 177.86 Passons au filtre de date.
+67 178.58 180.64 J'ajoute un filtre sélecteur de date.
+68 181.32 183.02 Je le nomme Créer le,
+69 183.78 187.54 je choisis la colonne et je connecte.
+70 190.26 193.82 Je sauvegarde et j'essaye.
+71 195.48 198.54 Ce filtre propose des périodes comme cette dernier
+72 198.54 201.58 jour à la différence de la plage de date de l'exemple.
+73 203.66 205.44 Pour changer son apparence,
+74 205.64 207.46 modifiez le tableau de bord et,
+75 208.06 209.60 dans les paramètres du filtre,
+76 211.20 213.12 choisissez trimestre et année.
+77 216.00 217.86 Le filtre a changé d'allure.
+78 219.50 222.74 Pensez au type de filtre le plus utile à votre tableau
+79 222.74 223.04 de bord.
+80 224.42 226.18 Pour un rapport trimestriel,
+81 226.68 229.46 un filtre par trimestre est plus logique qu'un choix
+82 229.46 230.42 cette dernier jour.
+83 232.36 235.06 On peut aussi régler la logique du filtre.
+84 235.88 238.60 Disons que je cherche les commandes de chaussures.
+85 239.60 241.56 J'ajoute vite un filtre titre.
+86 242.20 243.72 Sur le titre des produits.
+87 254.38 256.86 Je pourrais cocher les chaussures une à une,
+88 257.14 257.82 mais c'est long.
+89 261.42 263.34 Je change plutôt la logique.
+90 264.40 265.94 Dans les paramètres du filtre,
+91 266.18 267.74 je choisis contient.
+92 269.64 271.14 Voici un champ de saisis.
+93 271.82 274.22 Je filtre les titres qui contiennent shoes.
+94 275.46 277.30 Regardez les résultats dans ce tableau.
+95 278.60 279.20 Enfin,
+96 279.48 282.52 je peux exiger que ce tableau de bord reste filtré.
+97 283.56 284.12 Par exemple,
+98 284.62 286.06 un tableau de bord sur un client,
+99 286.36 287.20 avec son nom,
+100 287.42 288.22 son activité,
+101 288.46 288.96 ses paiements,
+102 289.38 291.38 n'a de sens qu'avec un filtre client.
+103 293.04 294.88 Un filtre peut devenir obligatoire.
+104 295.84 297.76 Prenons le filtre catégorie.
+105 299.82 301.46 Dans les paramètres du filtre,
+106 301.92 302.58 une seule valeur,
+107 303.34 305.50 puis toujours exiger une valeur.
+108 307.24 308.92 Il faut donc une valeur par défaut,
+109 309.36 309.92 guise mot.
+110 312.44 313.52 Le filtre a changé.
+111 315.92 316.86 Une seule valeur,
+112 317.16 318.92 et aucun moyen de le retirer.
+113 320.04 322.76 Ce tableau de bord devient un rapport de synthèse
+114 322.76 324.08 par catégorie de produit.
+115 326.26 328.02 Les filtres vont bien plus loin.
+116 329.00 330.82 Les placer dans des cartes de texte,
+117 331.00 333.30 les lier pour qu'un filtre dépend d'un autre,
+118 333.72 336.64 ou mettre à jour un filtre d'un clic sur un graphique.
+119 340.00 341.30 Et bien plus encore.

@@ -69,3 +69,22 @@ de « Créer de meilleurs graphiques en barres » : logo et « Merci d'avoir reg
 | 054 | [Le Studio de données](3-avance/13%20-%20Studio%20de%20donn%C3%A9es%20Metabase%20-%20transformations,%20d%C3%A9finitions,%20d%C3%A9pendances.mp4) | écran de fin YouTube (rond et cadres vides, dès 309.28 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
 | 055 | [Les transformations](3-avance/14%20-%20Transformations%20Metabase%20-%20un%20pipeline%20de%20donn%C3%A9es%20en%20SQL%20ou%20Python.mp4) | écran de fin YouTube (rond et cadres vides, dès 139.65 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
 | 057 | [La Bibliothèque](3-avance/16%20-%20Bibliothèque%20Metabase%20-%20publier%20les%20données%20officielles%20de%20l'équipe.mp4) | écran de fin YouTube (rond et cadres vides, dès 95.22 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+
+## QA finale de la playlist Débutant (décembre 2026)
+
+Détail et méthode : [maj_debutant/qa-globale.md](maj_debutant/qa-globale.md). Aucune nouvelle réplique : la voix livrée
+est déplacée ou coupée. N° = rang dans la playlist Débutant.
+
+| N° | Vidéo | Passage | Retouche | Durée |
+| --- | --- | --- | --- | --- |
+| D02 | [Concepts clés](1-debutant/02%20-%20Concepts%20cl%C3%A9s%20de%20Metabase%20-%20questions,%20tableaux%20de%20bord%20et%20collections.mp4) | « puis le nombre de lignes par mois et par catégorie de produits » dit 4 s avant les clics (1:47) | déplacé à 1:51,3, sur les clics | 342.00 → 342.02 |
+| D03 | [Poser une question](1-debutant/03%20-%20Poser%20une%20question%20dans%20Metabase%20avec%20l'%C3%A9diteur%20graphique.mp4) | « Merci d'avoir regardé et à bientôt ! » + logo à points avant la carte | coupé après « Simple, non ? » | 245.43 → 241.97 |
+| D04 | [Filtrer des données](1-debutant/04%20-%20Filtrer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20texte,%20nombres,%20dates,%20bool%C3%A9ens.mp4) | fondu vers le logo à points pendant « Et bon filtrage ! » | dernière image tenue jusqu'à la carte | 322.00 → 322.07 |
+| D05 | [Résumer des données](1-debutant/05%20-%20R%C3%A9sumer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20nombre,%20somme,%20cumul,%20par%20date.mp4) | « Merci d'avoir regardé et à bientôt. » + logo à points avant la carte ; tic à 1:04,7 | coupé après « …à vous apprendre. » ; tic rendu muet | 267.50 → 263.97 |
+| D07 | [Graphique en barres](1-debutant/07%20-%20Graphique%20en%20barres%20dans%20Metabase%20-%20cr%C3%A9er,%20trier,%20r%C3%A9gler,%20empiler.mp4) | « Merci d'avoir regardé. » dit juste avant la carte | coupé | 307.97 → 305.70 |
+| D09 | [Camembert lisible](1-debutant/09%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | « et regroupons par plat » dit 7 s avant le geste (0:22,8) ; carte de fin 0,1 s après « À bientôt ! » | déplacé à 0:28,8 ; dernière image tenue, coupe 1 s après la voix | 126.37 → 127.00 |
+| D10 | [Tableau croisé dynamique](1-debutant/10%20-%20Tableau%20crois%C3%A9%20dynamique%20dans%20Metabase%20-%20lignes,%20colonnes,%20totaux.mp4) | « puis par catégorie de produit » dit 5 s avant le clic (0:34,3) | déplacé à 0:39,3 | 149.38 → 149.40 |
+| D11 | [Cartes d'indicateurs](1-debutant/11%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | faux logo à points dans la maquette « Pilotage des ventes » (0:05-0:11) | vrai logo incrusté (calque `sch_cadre.png` corrigé) | inchangée |
+| D14 | [Filtres de tableau de bord](1-debutant/14%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | écran vide (5:31) puis logo à points (5:36-5:42) sous la conclusion ; « Et bien plus encore. » isolé | tableau de bord tenu, phrase avancée à 5:37,3 | 344.90 → 342.10 |
+| D17 | [Exporter les données](1-debutant/17%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | tic à 0:27,8 | rendu muet | 47.00 → 47.02 |
+| D21 | [Raccourcis clavier](1-debutant/21%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | tic à 0:05,2 | rendu muet | 40.83 → 40.85 |

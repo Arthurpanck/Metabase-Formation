@@ -36,6 +36,9 @@ def sonde(p):
     a = sh('ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=duration', '-of', 'csv=p=0',
            p).stdout.decode().strip()
     durees = [float(x) for x in (d.get('duration'), a) if x and x != 'N/A']
+    if not durees:   # .mkv : pas de durée par piste, seulement celle du conteneur
+        durees = [float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+                           p).stdout.decode().strip())]
     return int(d['width']), int(d['height']), float(num) / float(den), min(durees)
 
 

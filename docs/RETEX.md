@@ -3565,3 +3565,16 @@ vidéo rendue, sans nouvelle prise) ; carte de fin ajoutée partout (`outils/mon
 - `composer.py` fond la fenêtre à `duree − 2,9 s` par défaut : sans carte de fin, repousser `montage.fondu_fin`.
 - Deux sessions ont créé un outil au même nom (`ralentir.py`) : conflit à la fusion, l'un renommé `figer_ralentir.py`.
   Donner un préfixe de tâche aux nouveaux outils, ou les déclarer dans la consigne.
+- **QA globale (qa-globale.md)** : vérifier les fins *après* l'ajout de la carte. Trois défauts passés entre les mailles :
+  « Merci d'avoir regardé » encore **dit** juste avant la carte qui l'écrit (3 vidéos) ; le fondu de fin de `composer.py`
+  vers le petit logo à points, laissé avant la carte (1 à 5 s, 4 vidéos), parfois sous la dernière phrase ; un écran vide
+  sous la conclusion. Remède sans crédit : couper avant le « Merci », ou tenir la dernière image de contenu
+  (`tpad=stop_mode=clone`) jusqu'à la carte, phrase isolée avancée.
+- **Un correctif de code ne corrige pas les PNG déjà générés** : `kpi-cards/cartes.py` avait le vrai logo, mais
+  `cartes/sch_cadre.png` (petit logo de la maquette) gardait le faux. Détecteur de grilles de points sur toute la vidéo :
+  `videos_fr_entreprise/maj_debutant/qa-globale/logos.py` (relève le motif, compare au vrai). Incrustation pondérée par
+  l'opacité mesurée image par image pendant les fondus (`kpi_logo_fix.py`).
+- **Ralentir l'image met la voix en avance** : après les ralentis des audits, « …et regroupons par plat » tombait 5-7 s
+  avant le clic (blancs de 8-10 s). Déplacer la demi-phrase (silence numérique de part et d'autre) sur le geste, image
+  copiée, son seul réencodé (`deplacer_voix.py`).
+- `ajouter_carte_fin.py` acceptait mal un `.mkv` (pas de durée par piste) : repli sur la durée du conteneur.

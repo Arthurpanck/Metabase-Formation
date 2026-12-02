@@ -12,33 +12,33 @@ documentation Metabase (anglaise : il n'en existe pas de version française), ha
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 21 | 63:27 |
+| [Débutant](#debutant) | 21 | 63:15 |
 | [Intermédiaire](#intermediaire) | 26 | 78:37 |
 | [Avancé](#avance) | 16 | 52:23 |
-| **Total** | 63 | 194:27 |
+| **Total** | 63 | 194:16 |
 
 ## Débutant
 
 **Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, trouver ses données, poser une question, filtrer, résumer, choisir et soigner ses graphiques, puis construire, filtrer, exporter et partager un tableau de bord, et recevoir abonnements et alertes.
 
-21 vidéos, 63:27.
+21 vidéos, 63:15.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
 | 01 | [Metabase en 3 minutes : des données au tableau de bord partagé](1-debutant/01%20-%20Metabase%20en%203%20minutes%20-%20des%20donn%C3%A9es%20au%20tableau%20de%20bord%20partag%C3%A9.mp4) | 3:04 | (nouvelle vidéo : fusion de « Metabase en 2 min » et « Démo de Metabase en 5 minutes ») | Point de départ : tout le parcours en 3 minutes, d'une table au tableau de bord partagé. |
 | 02 | [Concepts clés de Metabase : questions, tableaux de bord et collections](1-debutant/02%20-%20Concepts%20cl%C3%A9s%20de%20Metabase%20-%20questions,%20tableaux%20de%20bord%20et%20collections.mp4) | 5:42 | Concepts de Metabase | Pose le vocabulaire dont toutes les vidéos suivantes se servent. |
-| 03 | [Poser une question dans Metabase avec l'éditeur graphique](1-debutant/03%20-%20Poser%20une%20question%20dans%20Metabase%20avec%20l'%C3%A9diteur%20graphique.mp4) | 4:05 | Poser une question dans l'éditeur | Première question : les blocs de l'éditeur, filtrer et résumer en bref. |
+| 03 | [Poser une question dans Metabase avec l'éditeur graphique](1-debutant/03%20-%20Poser%20une%20question%20dans%20Metabase%20avec%20l'%C3%A9diteur%20graphique.mp4) | 4:02 | Poser une question dans l'éditeur | Première question : les blocs de l'éditeur, filtrer et résumer en bref. |
 | 04 | [Filtrer des données dans Metabase : texte, nombres, dates, booléens](1-debutant/04%20-%20Filtrer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20texte,%20nombres,%20dates,%20bool%C3%A9ens.mp4) | 5:22 | Filtrer des données | Approfondit le bloc Filtre vu juste avant. |
-| 05 | [Résumer des données dans Metabase : nombre, somme, cumul, par date](1-debutant/05%20-%20R%C3%A9sumer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20nombre,%20somme,%20cumul,%20par%20date.mp4) | 4:28 | Résumer des données | Approfondit le bloc Résumer ; premiers graphiques automatiques. |
+| 05 | [Résumer des données dans Metabase : nombre, somme, cumul, par date](1-debutant/05%20-%20R%C3%A9sumer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20nombre,%20somme,%20cumul,%20par%20date.mp4) | 4:24 | Résumer des données | Approfondit le bloc Résumer ; premiers graphiques automatiques. |
 | 06 | [Choisir le bon graphique dans Metabase : 4 familles de visualisation](1-debutant/06%20-%20Choisir%20le%20bon%20graphique%20dans%20Metabase%20-%204%20familles%20de%20visualisation.mp4) | 4:44 | Choisir le bon graphique | Théorie avant la pratique des graphiques : quand prendre barres, courbe, camembert… |
-| 07 | [Graphique en barres dans Metabase : créer, trier, régler, empiler](1-debutant/07%20-%20Graphique%20en%20barres%20dans%20Metabase%20-%20cr%C3%A9er,%20trier,%20r%C3%A9gler,%20empiler.mp4) | 5:08 | Créer des graphiques en barres | Premier graphique réglé pas à pas, après Résumer. |
+| 07 | [Graphique en barres dans Metabase : créer, trier, régler, empiler](1-debutant/07%20-%20Graphique%20en%20barres%20dans%20Metabase%20-%20cr%C3%A9er,%20trier,%20r%C3%A9gler,%20empiler.mp4) | 5:06 | Créer des graphiques en barres | Premier graphique réglé pas à pas, après Résumer. |
 | 08 | [Graphique en anneau dans Metabase en moins de 45 secondes](1-debutant/08%20-%20Graphique%20en%20anneau%20dans%20Metabase%20en%20moins%20de%2045%20secondes.mp4) | 0:43 | Un graphique en anneau en moins de 45 secondes | Camembert le plus simple, avant les astuces de lisibilité. |
-| 09 | [Camembert lisible dans Metabase : pourcentages, secteurs et couleurs](1-debutant/09%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | 2:06 | Créer de meilleurs camemberts | Astuces de lisibilité sur le camembert vu juste avant. |
+| 09 | [Camembert lisible dans Metabase : pourcentages, secteurs et couleurs](1-debutant/09%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | 2:07 | Créer de meilleurs camemberts | Astuces de lisibilité sur le camembert vu juste avant. |
 | 10 | [Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux](1-debutant/10%20-%20Tableau%20crois%C3%A9%20dynamique%20dans%20Metabase%20-%20lignes,%20colonnes,%20totaux.mp4) | 2:29 | Tableaux croisés dynamiques | Usage métier très courant (habitudes Excel) ; ne demande que Résumer. |
 | 11 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/11%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:47 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
 | 12 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/12%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:00 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
 | 13 | [Enregistrer une question dans un tableau de bord Metabase](1-debutant/13%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 1:32 | Enregistrer des questions dans les tableaux de bord | Où ranger ses questions, dès qu'on construit des tableaux de bord. |
-| 14 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/14%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 5:45 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent. |
+| 14 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/14%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 5:42 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent. |
 | 15 | [Regroupement temporel Metabase : un filtre pour changer de période](1-debutant/15%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) | 1:04 | Regroupement temporel dans les tableaux de bord | Après les filtres : changer la période de tout le tableau de bord, sans colonne calculée. |
 | 16 | [Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/16%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | 1:04 | Filtres sur les cartes et les titres | Filtres de tableau de bord regroupés : placer un filtre ailleurs qu'en haut. |
 | 17 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/17%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:47 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
