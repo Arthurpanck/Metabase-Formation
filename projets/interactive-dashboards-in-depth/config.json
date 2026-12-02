@@ -1,0 +1,362 @@
+{
+ "titre": "Tableaux de bord interactifs dans Metabase",
+ "_creation": "création originale (refonte R2, déc. 2026) : pas de vidéo d'origine ; storyboard.json (instants cibles) sert de référence de tempo",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/3",
+ "utilisateur": {
+  "prenom": "Claire",
+  "nom": "Moreau",
+  "email_prefixe": "claire.moreau"
+ },
+ "montage": {
+  "duree": 480.0,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "zooms": [],
+  "cartes": [
+   {
+    "image": "cartes/fond.png",
+    "debut": 0,
+    "fin": 41.45,
+    "fondu": 0.4,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/titre.png",
+    "debut": 0,
+    "fin": 6.0,
+    "fondu": 0.35,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/plan_tete.png",
+    "debut": 6.2,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/plan_1.png",
+    "debut": 14.1,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_2.png",
+    "debut": 15.7,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_3.png",
+    "debut": 17.3,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_4.png",
+    "debut": 18.9,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_5.png",
+    "debut": 20.5,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_6.png",
+    "debut": 22.1,
+    "fin": 26.45,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/p1_tete.png",
+    "debut": 26.45,
+    "fin": 41.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_aquoi.png",
+    "debut": 29.0,
+    "fin": 41.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_quand.png",
+    "debut": 34.0,
+    "fin": 41.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_ou.png",
+    "debut": 36.6,
+    "fin": 41.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 96.4,
+    "fin": 111.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p2_tete.png",
+    "debut": 96.4,
+    "fin": 111.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_aquoi.png",
+    "debut": 99.0,
+    "fin": 111.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_quand.png",
+    "debut": 104.0,
+    "fin": 111.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_ou.png",
+    "debut": 106.6,
+    "fin": 111.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 186.4,
+    "fin": 201.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p3_tete.png",
+    "debut": 186.4,
+    "fin": 201.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_aquoi.png",
+    "debut": 189.0,
+    "fin": 201.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_quand.png",
+    "debut": 193.5,
+    "fin": 201.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_ou.png",
+    "debut": 196.1,
+    "fin": 201.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 248.4,
+    "fin": 263.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p4_tete.png",
+    "debut": 248.4,
+    "fin": 263.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_aquoi.png",
+    "debut": 251.0,
+    "fin": 263.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_quand.png",
+    "debut": 256.0,
+    "fin": 263.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_ou.png",
+    "debut": 258.6,
+    "fin": 263.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 337.4,
+    "fin": 351.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p5_tete.png",
+    "debut": 337.4,
+    "fin": 351.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_aquoi.png",
+    "debut": 340.0,
+    "fin": 351.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_quand.png",
+    "debut": 344.5,
+    "fin": 351.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_ou.png",
+    "debut": 347.1,
+    "fin": 351.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 376.4,
+    "fin": 391.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p6_tete.png",
+    "debut": 376.4,
+    "fin": 391.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_aquoi.png",
+    "debut": 379.0,
+    "fin": 391.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_quand.png",
+    "debut": 383.5,
+    "fin": 391.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_ou.png",
+    "debut": 386.1,
+    "fin": 391.45,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 417.4,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_tete.png",
+    "debut": 417.4,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_1.png",
+    "debut": 418.6,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_2.png",
+    "debut": 419.75,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_3.png",
+    "debut": 420.9,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_4.png",
+    "debut": 426.6,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_5.png",
+    "debut": 428.0,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_6.png",
+    "debut": 429.4,
+    "fin": 480.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}

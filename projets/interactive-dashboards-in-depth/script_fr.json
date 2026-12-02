@@ -1,0 +1,263 @@
+{
+ "_doc": "Création originale (refonte R2). t = instants du storyboard (fixes, recalés ensuite sur les mots de la voix). texte = réplique de référence (vérificateur, sous-titres) ; texte_oral = ce que lit la synthèse quand il diffère (Guizmo, Texas, U R L…). Libellés d'interface entre « » tels qu'affichés par Metabase 0.65.8. Longueur ≤ 14 car./s du créneau.",
+ "repliques": [
+  {
+   "t": 0.3,
+   "texte": "Tableaux de bord interactifs : du chiffre global au détail, en quelques clics."
+  },
+  {
+   "t": 6.3,
+   "texte": "Suivons Claire, responsable commerciale, qui part de la vue d'ensemble pour comprendre ses ventes."
+  },
+  {
+   "t": 13.8,
+   "texte": "Six fonctions vont l'aider : explorer un graphique, le filtrage croisé, les filtres liés, les destinations personnalisées, les cartes de lien et l'application des filtres."
+  },
+  {
+   "t": 26.8,
+   "texte": "Première fonction, sans réglage : explorer un graphique. Points et barres sont cliquables."
+  },
+  {
+   "t": 33.8,
+   "texte": "Pour une question ponctuelle, sans modifier le tableau de bord. Il faut pouvoir créer des requêtes."
+  },
+  {
+   "t": 41.8,
+   "texte": "Voici « Pilotage commercial » : novembre est le meilleur mois de l'année."
+  },
+  {
+   "t": 47.8,
+   "texte": "Je clique sur le point de novembre : le menu d'exploration s'ouvre."
+  },
+  {
+   "t": 53.8,
+   "texte": "« Voir ces enregistrements » liste les commandes, « Voir ce mois par semaine » zoome, « Ventiler par… » découpe."
+  },
+  {
+   "t": 62.3,
+   "texte": "Je choisis « Ventiler par… », puis la catégorie du produit."
+  },
+  {
+   "t": 68.8,
+   "texte": "Une nouvelle question s'ouvre : le chiffre d'affaires de novembre par catégorie. Gadget en tête."
+  },
+  {
+   "t": 76.3,
+   "texte": "La flèche de retour ramène au tableau de bord, qui n'a pas changé."
+  },
+  {
+   "t": 81.8,
+   "texte": "Même geste, autre option : « Voir ces enregistrements » affiche les commandes de novembre."
+  },
+  {
+   "t": 89.8,
+   "texte": "Pratique pour vérifier un chiffre avant de le présenter. Retour au tableau de bord."
+  },
+  {
+   "t": 96.8,
+   "texte": "Deuxième fonction : le filtrage croisé. Un clic sur un graphique met à jour un filtre."
+  },
+  {
+   "t": 103.8,
+   "texte": "Utile quand un graphique sert aussi de sélecteur : catégorie, région… Le filtre doit déjà exister."
+  },
+  {
+   "t": 111.8,
+   "texte": "Ce réglage se fait en mode édition : je clique sur le crayon."
+  },
+  {
+   "t": 117.3,
+   "texte": "Sur le graphique par catégorie, je clique sur l'icône « Comportement au clic »."
+  },
+  {
+   "t": 124.3,
+   "texte": "Le panneau montre l'action de chaque carte. Par défaut : « Ouvrir le menu d'exploration détaillée »."
+  },
+  {
+   "t": 132.3,
+   "texte": "Je choisis « Mettre à jour un filtre de tableau de bord »."
+  },
+  {
+   "t": 138.8,
+   "texte": "Puis le filtre à piloter, « Catégorie », et la colonne qui lui donne sa valeur."
+  },
+  {
+   "t": 146.3,
+   "texte": "« Terminé », puis « Sauvegarder » : le réglage est en place."
+  },
+  {
+   "t": 151.8,
+   "texte": "Testons : je clique sur la barre Gizmo.",
+   "texte_oral": "Testons : je clique sur la barre Guizmo."
+  },
+  {
+   "t": 158.3,
+   "texte": "Le filtre affiche « Catégorie: Gizmo », et toutes les cartes se mettent à jour.",
+   "texte_oral": "Le filtre affiche Catégorie : Guizmo, et toutes les cartes se mettent à jour."
+  },
+  {
+   "t": 166.3,
+   "texte": "Le graphique, lui, reste complet : il n'est pas relié au filtre, il sert de sélecteur."
+  },
+  {
+   "t": 173.3,
+   "texte": "Un second clic sur Gizmo retire le filtre : tout revient comme avant.",
+   "texte_oral": "Un second clic sur Guizmo retire le filtre : tout revient comme avant."
+  },
+  {
+   "t": 179.3,
+   "texte": "La carte des États est réglée de la même façon, sur le filtre « État ». Elle va nous servir."
+  },
+  {
+   "t": 186.8,
+   "texte": "Troisième fonction : les filtres liés. Un filtre limite les choix d'un autre."
+  },
+  {
+   "t": 193.3,
+   "texte": "Par exemple, les villes de l'État choisi. Fini les listes interminables et les combinaisons vides."
+  },
+  {
+   "t": 201.8,
+   "texte": "Pour l'instant, dans « Ville », je tape A : Metabase propose des villes de tous les États."
+  },
+  {
+   "t": 209.3,
+   "texte": "Lions « Ville » à « État ». Mode édition, puis clic sur le filtre « Ville »."
+  },
+  {
+   "t": 215.3,
+   "texte": "Onglet « Filtres liés » : j'active « État ». Les villes proposées dépendront de l'État."
+  },
+  {
+   "t": 222.3,
+   "texte": "« Terminé », puis « Sauvegarder »."
+  },
+  {
+   "t": 227.3,
+   "texte": "Je descends jusqu'à la carte et clique sur le Texas : le filtre « État » passe à TX.",
+   "texte_oral": "Je descends jusqu'à la carte et clique sur le Texas : le filtre État passe au Texas."
+  },
+  {
+   "t": 234.3,
+   "texte": "Je retape A dans « Ville » : cette fois, seules les villes du Texas apparaissent."
+  },
+  {
+   "t": 242.3,
+   "texte": "Condition : des colonnes reliées dans les données, ici dans la table des clients."
+  },
+  {
+   "t": 248.8,
+   "texte": "Quatrième fonction : la destination personnalisée. Le clic ouvre le contenu de votre choix."
+  },
+  {
+   "t": 255.8,
+   "texte": "Parfait pour passer d'une liste à une fiche détaillée, avec la valeur cliquée et les filtres en cours."
+  },
+  {
+   "t": 263.8,
+   "texte": "Mode édition : sur « Meilleurs produits », l'icône « Comportement au clic »."
+  },
+  {
+   "t": 270.3,
+   "texte": "Sur un tableau, chaque colonne a son propre comportement. Je choisis celle du produit…"
+  },
+  {
+   "t": 277.3,
+   "texte": "…puis « Aller vers une destination personnalisée » : tableau de bord, question ou URL.",
+   "texte_oral": "…puis Aller vers une destination personnalisée : tableau de bord, question ou U R L."
+  },
+  {
+   "t": 284.3,
+   "texte": "Ce sera le tableau de bord « Fiche produit », dans « Équipe commerciale »."
+  },
+  {
+   "t": 290.3,
+   "texte": "On peut même viser un onglet précis : ici, « Ventes »."
+  },
+  {
+   "t": 296.3,
+   "texte": "Reste à transmettre des valeurs : le filtre « Produit » reçoit la colonne du produit cliqué…"
+  },
+  {
+   "t": 304.3,
+   "texte": "…et le filtre « État » reprend la valeur du filtre « État » de ce tableau de bord."
+  },
+  {
+   "t": 311.3,
+   "texte": "« Terminé », « Sauvegarder ». Les produits deviennent des liens."
+  },
+  {
+   "t": 316.8,
+   "texte": "Le Texas est toujours choisi. Je clique sur Aerodynamic Linen Coat."
+  },
+  {
+   "t": 323.3,
+   "texte": "La « Fiche produit » s'ouvre sur l'onglet « Ventes », filtrée sur ce produit et sur le Texas."
+  },
+  {
+   "t": 331.3,
+   "texte": "Les avis des clients sont dans l'onglet voisin, « Avis »."
+  },
+  {
+   "t": 337.8,
+   "texte": "Cinquième fonction : les cartes de lien, posées sur la page, vers un autre contenu."
+  },
+  {
+   "t": 344.3,
+   "texte": "Elles guident la navigation : vue d'ensemble, rapports voisins. Mais sans transmettre de filtre."
+  },
+  {
+   "t": 351.8,
+   "texte": "Sur la fiche, ajoutons un retour. Mode édition, icône de lien, puis « Lien »."
+  },
+  {
+   "t": 358.3,
+   "texte": "Je tape Pilotage et je choisis « Pilotage commercial »."
+  },
+  {
+   "t": 365.3,
+   "texte": "« Sauvegarder » : la carte de lien est en place."
+  },
+  {
+   "t": 370.3,
+   "texte": "Un clic, et Claire retrouve son tableau de bord « Pilotage commercial »."
+  },
+  {
+   "t": 376.8,
+   "texte": "Sixième fonction : l'application des filtres. Chaque choix relance les cartes."
+  },
+  {
+   "t": 383.3,
+   "texte": "Sur un gros tableau de bord, désactivez-la : vous réglez plusieurs filtres, puis « Appliquer » lance tout."
+  },
+  {
+   "t": 391.8,
+   "texte": "Dans le menu aux trois points, « Modifier les paramètres »."
+  },
+  {
+   "t": 398.3,
+   "texte": "Je désactive « Appliquer automatiquement les filtres »."
+  },
+  {
+   "t": 404.3,
+   "texte": "Dans « Catégorie », je coche Widget, puis « Ajouter un filtre » : les cartes ne bougent pas."
+  },
+  {
+   "t": 411.3,
+   "texte": "Une barre « Appliquer » apparaît en bas. Je clique : tout se met à jour d'un coup."
+  },
+  {
+   "t": 417.8,
+   "texte": "En résumé : explorer pour une question ponctuelle, filtrage croisé et filtres liés pour piloter la page…"
+  },
+  {
+   "t": 426.3,
+   "texte": "…destinations et cartes de lien pour naviguer, et « Appliquer » pour les gros tableaux de bord.",
+   "texte_oral": "…destinations et cartes de lien pour naviguer, et le bouton Appliquer pour les gros tableaux de bord."
+  },
+  {
+   "t": 434.3,
+   "texte": "À vous de jouer : rendez vos tableaux de bord interactifs !"
+  }
+ ]
+}
