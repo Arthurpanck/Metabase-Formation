@@ -36,15 +36,23 @@ Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy). Livrée san
 | « Exploration IA » et bouton Metabot visibles | IA de l'édition libre | script d'init (MutationObserver) qui les masque, avec repli `DOMContentLoaded` |
 | Lien public affiché sur l'adresse factice `metabase-est-genial.metabaseapp.com` | `site-url` de `configurer_metabase.py` | `site-url` = `https://metabase.exemple.fr` au `--reset` ; la vue publique est ouverte sur `localhost` + chemin du lien, sans cookies |
 | « Metabot Demo » comme auteur des questions dans la collection | nom du compte administrateur | renommé « Sophie Martin » au `--reset` |
+| Aperçu d'impression : pied de page « localhost:3000/document/… » et date | en-têtes et pieds de page de Chromium (cochés par défaut) | `@page { margin: 3mm 14mm }` : Chromium les masque faute de place ; `@page { margin: 0 }` les masque aussi mais colle le texte au bord (padding sur `body`/`main` ignoré à l'impression) |
+| Menu « / » coupé en bas d'un document court | le document ne défile pas assez | `padding-bottom: 480px` sur `.ProseMirror` pendant une coupe, puis défilement |
+| Assembleur : dernière réplique accélérée (tempo 1,08) après réassemblage | `montage.duree` (221) plus court que la durée utilisée au premier assemblage (224) | `assembler_voix.py … --duree 224` |
 | Mots non trouvés au recalage (« Montons » pour « Montant », « imprimez » pour « Imprimer ») | homophones de Whisper | correspondance tolérante (6 premières lettres) ou début de réplique |
 
+## Contrôle qualité
+- QA 1 (Opus `high`) sur v1 : 2 bloquants (URL de `localhost` dans le pied de page de l'aperçu d'impression ; URL du lien public lisible), 7 à corriger (« Sauvegarder » et « … » hors champ, fenêtre de question 1,5-2,6 s en retard, menu « / » coupé, bandes de fond dans les zooms, latence image/clic de 0,45-0,6 s).
+- Corrections : `@page { margin: 3mm 14mm }` (feuille construite, CSP) : marges haut/bas trop petites, Chromium n'imprime plus ses en-têtes et pieds de page ; champ du lien public flouté (`filter: blur`) dès sa première image ; défilements vers le haut avant les boutons de l'en-tête ; `padding-bottom` sur `.ProseMirror` pour remonter la ligne « / » ; `LAT = 0,4 s` dans `recaler.py` ; zooms dans la zone sans bande (×1,4 : x ∈ [400, 1200], y ∈ [250, 700] px CSS) ; comptes des prises précédentes supprimés au `--reset` (préfixe `email_prefixe`).
+- QA 2 sur v2 : livrable ; reste la fenêtre de question à +1,4 s → réplique 19 déplacée de +0,8 s **au réassemblage** (0 crédit ; `--duree` gardé à 224 pour ne pas accélérer la dernière réplique), gestes recalés : écarts ≤ 0,5 s (v3, livrée).
+
 ## Temps et modèles
-Départ ≈ 07:33 UTC (lecture des consignes), première version complète rendue à 08:21.
+Départ ≈ 07:33 UTC (lecture des consignes), première version complète rendue à 08:21, v2 corrigée à 09:00, v3 livrée vers 09:30. 4 prises réelles (1 d'essai).
 - Principal : Opus 5.5 (effort de la session) : lecture, sondes, scénario, cartes, recalage, prises, rendus.
 - Analyse / recherche documentaire : **Sonnet 5.5 `medium`** (≈ 2 min, 107 k tokens).
 - Rédacteur voyant : **Opus 5.5 `high`** (≈ 8 min, 203 k tokens).
 - Voix : **Haiku 5.5 `low`** (≈ 4 min 20, 92 k tokens).
-- QA : **Opus 5.5 `high`**.
+- QA : **Opus 5.5 `high`**, deux passages (v1 : ≈ 10 min, 283 k tokens ; v2 : ≈ 9 min, 222 k tokens).
 
 ElevenLabs : 33 répliques, une prise chacune, **2 602 caractères**, aucune régénération.
 
