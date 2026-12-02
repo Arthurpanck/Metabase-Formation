@@ -1,0 +1,85 @@
+{
+ "_doc": "Documents, passe 2 : ralentis des trajets trop rapides ; instants = sortie de la passe 1 (remonter.py, 205,93 s).",
+ "entree": "/tmp/claude-0/-home-user-Metabase-Formation/8f0b7789-ac8c-56ad-87d9-fbaaabf0e168/scratchpad/out/documents.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/8f0b7789-ac8c-56ad-87d9-fbaaabf0e168/scratchpad/out/documents2.mp4",
+ "ralentis": [
+  {
+   "debut": 52.07,
+   "fin": 52.47,
+   "facteur": 2.0,
+   "_": "(66,3) vers le titre du document : 997 px en 0,4 s"
+  },
+  {
+   "debut": 81.47,
+   "fin": 81.87,
+   "facteur": 1.6,
+   "_": "(95,7) choix de la collection : 552 px en 0,4 s"
+  },
+  {
+   "debut": 82.47,
+   "fin": 83.17,
+   "facteur": 1.6,
+   "_": "(96,7) vers « Sélectionner » : 1020 px en 0,7 s"
+  },
+  {
+   "debut": 101.88,
+   "fin": 102.08,
+   "facteur": 2.2,
+   "_": "(115,5) éditeur de question : 470 px en 0,2 s"
+  },
+  {
+   "debut": 102.18,
+   "fin": 102.68,
+   "facteur": 1.6,
+   "_": "(115,8) 626 px en 0,5 s"
+  },
+  {
+   "debut": 103.68,
+   "fin": 104.18,
+   "facteur": 1.4,
+   "_": "(117,3) 475 px en 0,5 s"
+  },
+  {
+   "debut": 105.38,
+   "fin": 105.68,
+   "facteur": 2.5,
+   "_": "(119,0) vers « Enregistrer et utiliser » : 994 px en 0,3 s"
+  },
+  {
+   "debut": 111.68,
+   "fin": 112.28,
+   "facteur": 1.5,
+   "_": "(125,3) vers le menu du graphique : 758 px en 0,6 s"
+  },
+  {
+   "debut": 137.38,
+   "fin": 137.68,
+   "facteur": 2.0,
+   "_": "(151,0) vers la section à commenter : 586 px en 0,3 s"
+  },
+  {
+   "debut": 138.18,
+   "fin": 138.58,
+   "facteur": 1.6,
+   "_": "(151,8) 445 px en 0,4 s"
+  },
+  {
+   "debut": 144.08,
+   "fin": 144.28,
+   "facteur": 2.5,
+   "_": "(157,7) mention : 448 px en 0,2 s"
+  },
+  {
+   "debut": 145.28,
+   "fin": 145.45,
+   "facteur": 2.2,
+   "_": "(158,9) vers « Envoyer » : 676 px en 0,3 s"
+  },
+  {
+   "debut": 152.08,
+   "fin": 152.28,
+   "facteur": 2.5,
+   "_": "(165,7) vers le menu « … » du document : 495 px en 0,2 s"
+  }
+ ]
+}
