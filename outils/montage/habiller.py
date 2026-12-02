@@ -3,7 +3,7 @@
 
 Ce que fait l'outil, pour une vidéo :
   1. ANALYSE DE LA FIN (25 dernières secondes) :
-     - dernière parole : enveloppe du son (fenêtres de 20 ms, seuil = niveau de parole − 32 dB), croisée avec Whisper
+     - dernière parole : enveloppe du son (fenêtres de 20 ms, seuil = niveau de parole − 38 dB), croisée avec Whisper
        (faster-whisper `small`, fr, mots horodatés) pour le texte des dernières répliques (contrôle) ;
      - fin existante : distance de chaque image (10 i/s, 96×54, gris) à la dernière image ; la « fin d'origine » commence
        là où l'image se met à converger vers cette dernière image (carte de fin, écran YouTube, fondu au noir, image
@@ -255,7 +255,7 @@ def analyser(video, avec_whisper=True):
     n = len(a) // win
     rms = 20 * np.log10(np.sqrt((a[:n * win].reshape(n, win) ** 2).mean(1)) + 1e-9)
     ref = np.percentile(rms, 95)
-    act = np.where(rms > ref - 32)[0]
+    act = np.where(rms > ref - 38)[0]
     t_parole = t0 + (act[-1] + 1) * 0.02 if len(act) else None
     # silences de plus de 1,5 s dans la fin (pour les resserrer là où l'image est fixe)
     silences, prec = [], None
@@ -264,8 +264,7 @@ def analyser(video, avec_whisper=True):
             silences.append((round(t0 + (prec + 1) * 0.02, 2), round(t0 + i * 0.02, 2)))
         prec = i
     mots = [(round(t0 + s, 2), round(t0 + e, 2), w) for s, e, w in whisper(a)] if avec_whisper else []
-    if mots and t_parole is not None and mots[-1][0] > t_parole:      # un mot commence après la fin du son détecté
-        t_parole = min(mots[-1][1], D)
+    # (les horodatages Whisper ne servent pas à placer la fin : un « ! » final est souvent daté après la fin du son)
     # image
     v = np.frombuffer(sh('ffmpeg', '-v', 'error', '-ss', f'{t0:.3f}', '-i', video, '-vf',
                          'fps=10,scale=96:54,format=gray', '-f', 'rawvideo', '-'), np.uint8)
