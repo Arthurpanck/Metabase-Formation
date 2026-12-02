@@ -115,14 +115,36 @@ l'écran change (autocomplétion qui s'ouvre, bascule notebook → tableau) lais
 retirés après contrôle image par image (et attention : `ffmpeg` dans une boucle `while read` mange l'entrée standard,
 `-nostdin` obligatoire). Audit de la v9 (`vitesse_curseur.py`, 140-500 s) : 56 trajets encore marqués RAPIDE / TRAVERSÉE (61 sur la v6), surtout des
 sauts de 0,1 s créés par le recalage sur la voix (attentes comprimées) et des trajets dans les zooms ; la règle n'est donc
-que partiellement tenue. Mieux vaut, pour une prochaine création, écrire directement des gestes lents dans `scenes.js`
-(dur ≥ 0,6 s, pause ≈ 0,4 s avant chaque clic) en laissant la voix donner le tempo.
+que partiellement tenue sur la v9.
+
+**Mise en conformité (passes 2 à 5, v9 → v13, demandée par le chef d'orchestre)** : 4 nouvelles passes de
+`figer_ralentir.py`, la vidéo étant mesurée à nouveau après chacune. Bilan : 101 gels, 114 ralentis, 48 trajets
+recomposés, 522,6 → 639,6 s. Sur la zone de démonstration (140-560 s), 44 trajets restaient sous 0,5 s (≥ 200 px) ; il en
+reste 14, tous expliqués dans `audit.md`. Il n'y a plus aucun clic enchaîné à moins de 0,8 s. Ce que j'ai appris :
+- **Un ralenti ne corrige pas un saut d'une seule image** : il répète les images et le curseur saute quand même, au
+  milieu d'images figées. Seule la recomposition du trajet corrige ce saut.
+- **Recomposer sur l'image d'AVANT** (`"fond": "t0"`, ajout générique à `figer_ralentir.py`) : le curseur glisse sur
+  l'écran tel qu'il était, et le menu, la surbrillance ou le texte saisi n'apparaît qu'à l'arrivée. Fini les fantômes de
+  la recomposition par défaut (fond de l'image d'après) quand l'écran change pendant le saut. Les 24 sauts de la passe 3
+  et des suivantes l'utilisent.
+- **Recaler les sauts à l'image près** : les instants relevés à 10 i/s tombent parfois 1 à 3 images avant le vrai saut.
+  Le curseur restait alors immobile, puis sautait à la fin. `figer_ralentir.py` le signale désormais (« ATTENTION trajet … :
+  le curseur n'a pas quitté a »). Je relève les sauts par `vitesse_curseur.py --fps 30` sur une fenêtre courte.
+- **À ne pas recomposer** : un glisser (la poignée du notebook entraîne le bouton « Obtenir une réponse ») ; on obtient des
+  morceaux du bouton qui flottent. Je l'ai gardé tel quel.
+- Mieux vaut, pour une prochaine création, écrire directement des gestes lents dans `scenes.js` (dur ≥ 0,6 s, pause
+  ≈ 0,4 s avant chaque clic, aucun `locator.click()` / `hover()` qui téléporte le curseur, glisser lent) en laissant la
+  voix donner le tempo. Les sauts de 0,1 s venaient de la prise elle-même (curseur téléporté entre deux images de
+  `raw.mkv`), pas seulement du recalage. Les corriger après coup a coûté 4 rendus de 10 min et ajouté 2 min à la vidéo.
 
 Logo officiel (`outils/montage/carte_fin/logo_metabase.svg`) : non utilisé, le motion design n'affiche aucun logo (pas de
 miniature ni de carte de fin, ajoutées par la passe finale).
 
 ## Outils
 - `outils/i18n/glossaire.py` (générique) : un libellé visible suivi d'un badge chiffré « NN% » est aussi reconnu sans le badge.
+- `outils/montage/figer_ralentir.py` (générique) : option `"fond": "t0"` des trajets recomposés (le curseur glisse sur
+  l'image d'avant le saut, l'écran ne change qu'à l'arrivée) ; avertissement quand le curseur ne quitte pas `a` entre les
+  images `t0` et `t1` (instant à recaler).
 - Propres au projet, généralisables : `anim/rendre.js` (motion design image par image → `plans_originaux`), `montage.py`
   (zooms à point fixe calculés depuis les cadres réels), `voix_temps.py` (repris de R2).
 

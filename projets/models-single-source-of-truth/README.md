@@ -41,7 +41,12 @@ python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_
 DISPLAY=:99 node outils/enregistrement/moteur.js $P --record travail/r6/raw.mkv
 python3 outils/montage/rendu_parallele.py --projet $P --raw travail/r6/raw.mkv --audio travail/r6/voix_fr.wav --sortie travail/r6/v6.mp4
 # règle 7 (lisibilité) : gels avant les clics, ralentis et trajets recomposés, voix décalée sans être ralentie
-python3 outils/montage/figer_ralentir.py $P/lisibilite.json        # -> travail/r6/v9.mp4 = video.mp4 livrée
+python3 outils/montage/figer_ralentir.py $P/lisibilite.json        # v6 -> v9
+for k in 2 3 4 5; do python3 outils/montage/figer_ralentir.py $P/lisibilite_p$k.json; done   # v9 -> v13 = video.mp4 livrée
 ```
 `lisibilite.json` vient de `outils/analyse/vitesse_curseur.py` + `proposer_ralentis.py` (instants de clic relevés par
 `moteur.js --debug --explore`) ; trois trajets recomposés y ont été retirés (fantômes quand l'écran change pendant le trajet).
+Passes 2 à 5 (`lisibilite_p2..p5.json`) : nouvelle mesure de chaque sortie (`vitesse_curseur.py --fps 10`, puis `--fps 30`
+pour recaler les sauts à l'image près), gels pour les clics à moins de 0,8 s, ralentis pour les trajets de plusieurs
+images, et trajets recomposés en `"fond": "t0"` pour les sauts d'une image. Détail et écarts restants :
+`videos_fr_entreprise/_refontes/models-single-source-of-truth/audit.md`.
