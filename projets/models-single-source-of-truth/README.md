@@ -1,0 +1,42 @@
+# Les modèles Metabase (création originale, refonte R6 de décembre 2026)
+
+Remplace, dans la playlist Intermédiaire de `videos_fr_entreprise/`, la vidéo n° 09 « Modèles Metabase : une source de
+données propre et réutilisable » (projet `how-to-use-models-in-metabase`, non modifié). Livrable :
+`videos_fr_entreprise/_refontes/models-single-source-of-truth/` (vidéo sans miniature ni carte de fin, `fiche.json`,
+`RETEX.md`). Metabase **0.65.8** (fr, édition libre), plein cadre 1600×900 CSS (dpr 1,5), voix Clémence (`eleven_v4`, API REST).
+
+Plan : ouverture en motion design (un cas simple : la satisfaction client selon le profil ; trois tables brutes de trois
+outils ; croiser, préparer ; trois questions qui refont le même travail ; un modèle, source unique de vérité, dont partent
+les trois questions), plan annoncé, puis six parties ouvertes chacune par une carte de section :
+1. créer le modèle « Résultats de l'enquête » dans le notebook (Invoices résumé par compte, jointures Feedback (interne)
+   et Accounts, colonnes « Compte à forte valeur » et « Client satisfait ») ;
+2. trois questions à partir du modèle ;
+3. « Transformer en modèle » une question déjà construite (« Ventes détaillées ») ;
+4. les métadonnées (motion design puis démonstration : nom, description, type « Devise », clé étrangère et fiche du
+   compte au clic, description au survol, recherche ; Metabot cité) ;
+5. un modèle toujours à jour : recalculé à chaque question (« Afficher le SQL » le prouve), persistance seulement citée ;
+6. pour aller plus loin : transformations (Studio de données) et métriques ; récapitulatif.
+Aucune page d'administration n'est filmée.
+
+| Fichier | Rôle |
+|---|---|
+| `storyboard.json` | 74 phrases à id STABLE (`image` : `anim:` / `diapo:` = motion design, `demo:` = Metabase filmé) ; t/fin = brouillon |
+| `script_fr.json` | répliques (rédacteur voyant, 0 bloquant au vérificateur) |
+| `temps.json`, `mots.json` | début réel de chaque réplique (`voix_temps.py plan`) et mots de la voix (Whisper medium) : pilotent la prise ET le motion design |
+| `preparer_donnees.py`, `noms.json` | `--reset` : rien de ce que la vidéo crée n'existe ; question « Ventes détaillées » ; contenu d'exemple anglais archivé ; nombres et dates au format français ; remappage Account ID → e-mail retiré ; `--etat 2` / `--etat 4` pour déboguer une partie isolée |
+| `scenes.js` | 7 scènes ; `T(id, d)` / `W(id, /mot/, d)` |
+| `anim/anim.html`, `anim/rendre.js`, `anim/donnees.json`, `anim/fond.png` | motion design : chaque image = `rendre(t)` (fonction pure du temps, calée sur temps.json/mots.json), capturée image par image par Playwright puis encodée (segments `travail/r6/anim/seg_<k>.mp4`) ; données réelles de la base d'exemple ; fond de la série (repris de R2/kpi-cards) |
+| `montage.py` | écrit `montage.plans_originaux` (segments de motion design) et `montage.zooms` dans `config.json` |
+| `essai.sh` | `--reset` + compte neuf + `moteur.js --debug` d'une liste de scènes |
+
+Refaire la vidéo (Xvfb `:99 -screen 0 2400x1488x24`) :
+```bash
+P=projets/models-single-source-of-truth
+python3 $P/voix_temps.py plan travail/r6/clips          # clips/id/<id>.mp3 déjà générés
+python3 outils/doublage/assembler_voix.py $P/script_fr.json travail/r6/clips travail/r6/voix_fr.wav --duree <duree>
+python3 $P/voix_temps.py mots travail/r6/voix_fr.wav
+node $P/anim/rendre.js --segments --jobs 3 && python3 $P/montage.py
+python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
+DISPLAY=:99 node outils/enregistrement/moteur.js $P --record travail/r6/raw.mkv
+python3 outils/montage/rendu_parallele.py --projet $P --raw travail/r6/raw.mkv --audio travail/r6/voix_fr.wav --sortie <video.mp4>
+```

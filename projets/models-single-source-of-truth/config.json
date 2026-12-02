@@ -1,0 +1,27 @@
+{
+ "titre": "Les modèles Metabase",
+ "_creation": "création originale (refonte R6, déc. 2026) : pas de vidéo d'origine ; storyboard.json (brouillon) puis temps.json (début réel des répliques, la voix donne le tempo)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {"w": 1600, "h": 900},
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {"prenom": "Camille", "nom": "Martin", "email_prefixe": "camille.martin"},
+ "sans_bulle_url": true,
+ "voix": {"fournisseur": "ElevenLabs", "modele": "eleven_v4", "voice_id": "i21CEl4V2LyRfaESBSjO", "nom": "Clémence – Warm E-learning Instructor", "tempo_max": 1.12},
+ "montage": {
+  "duree": 640,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [1920, 1080],
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "fondu_fin": [9999, 9999.1],
+  "zooms": [],
+  "cartes": []
+ }
+}

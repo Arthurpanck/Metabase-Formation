@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Motion design · Les modèles Metabase</title>
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../outils/montage/polices/Lato-Black.ttf); }
+:root { --bleu: #509EE3; --bleu-f: #2370C4; --marine: #103A68; --texte: #2E353B; --gris: #69788C; --pale: #CDE2F6;
+  --vert: #88BF4D; --vert-f: #5A8F25; --violet: #7172AD; --orange: #F2A86F; --rouge: #E35050; --fond: #EBF4FB; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fond); font-family: Lato, sans-serif; color: var(--texte); }
+#fond { position: absolute; inset: 0; background: url(fond.png) center/cover; }
+.scene { position: absolute; inset: 0; opacity: 0; }
+.abs { position: absolute; }
+.centre { left: 0; right: 0; text-align: center; }
+.h1 { font-weight: 900; color: var(--marine); font-size: 96px; letter-spacing: -1px; }
+.h2 { font-weight: 900; color: var(--marine); font-size: 58px; }
+.h3 { font-weight: 700; color: var(--marine); font-size: 36px; }
+.sous { font-size: 34px; color: var(--gris); }
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 12px 26px; border-radius: 40px; background: var(--bleu); color: #fff; font-weight: 700; font-size: 30px; }
+.pill.gris { background: #8A97A8; } .pill.rouge { background: var(--rouge); } .pill.vert { background: var(--vert-f); } .pill.marine { background: var(--marine); }
+.carte { background: #fff; border-radius: 18px; box-shadow: 0 10px 34px rgba(16, 58, 104, .13); }
+.tete { display: flex; align-items: center; gap: 14px; padding: 18px 24px; font-weight: 900; font-size: 30px; color: var(--marine); border-bottom: 2px solid #EEF3F8; }
+table.t { border-collapse: collapse; width: 100%; font-size: 22px; }
+table.t th { font-family: "DejaVu Sans Mono", monospace; font-size: 18px; font-weight: 700; color: #4C5773; text-align: left; padding: 10px 14px; background: #F6F8FB; border-bottom: 1px solid #E6ECF3; white-space: nowrap; }
+table.t.clair th { font-family: Lato; font-size: 21px; color: var(--bleu-f); background: #F1F7FD; }
+table.t td { padding: 9px 14px; border-bottom: 1px solid #F0F3F7; white-space: nowrap; color: #3A4250; }
+table.t td.n { text-align: right; font-variant-numeric: tabular-nums; }
+th.cle, td.cle { background: #DCEBFA !important; color: var(--bleu-f) !important; }
+th.neuf, td.neuf { background: #EAF5DD !important; color: var(--vert-f) !important; font-weight: 700; }
+.chip { display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 20px; border-radius: 10px; font-weight: 700; font-size: 24px; color: #fff; white-space: nowrap; }
+.chip.donnees { background: var(--bleu); } .chip.jointure { background: #6FB1EC; } .chip.somme { background: var(--vert); }
+.chip.calc { background: #8D98A9; } .chip.filtre { background: var(--violet); } .chip.modele { background: var(--bleu); }
+.chip.alerte { background: var(--rouge); }
+.badge { position: absolute; right: -14px; top: -14px; min-width: 44px; height: 44px; border-radius: 22px; background: var(--orange); color: #fff; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; padding: 0 10px; box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+.ico { width: 64px; height: 64px; }
+.bulle { background: #fff; border-radius: 28px; padding: 34px 54px; box-shadow: 0 10px 34px rgba(16, 58, 104, .13); font-weight: 900; font-size: 60px; color: var(--marine); }
+.fil { display: flex; align-items: center; justify-content: center; gap: 0; }
+.fil .pt { width: 44px; height: 44px; border-radius: 22px; border: 3px solid var(--pale); background: #fff; color: var(--gris); font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.fil .pt.on { background: var(--bleu); border-color: var(--bleu); color: #fff; font-size: 24px; width: 56px; height: 56px; border-radius: 28px; }
+.fil .tr { width: 70px; height: 3px; background: var(--pale); }
+.item { display: flex; align-items: center; gap: 26px; height: 88px; padding: 0 34px; width: 980px; font-size: 36px; font-weight: 700; color: var(--marine); }
+.item .num { width: 58px; height: 58px; border-radius: 29px; background: var(--bleu); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 30px; flex: none; }
+.puce { display: flex; gap: 16px; align-items: baseline; font-size: 29px; line-height: 1.35; color: var(--texte); margin-top: 14px; }
+.puce::before { content: ""; width: 12px; height: 12px; border-radius: 6px; background: var(--bleu); flex: none; transform: translateY(-3px); }
+svg.liens { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.mono { font-family: "DejaVu Sans Mono", monospace; }
+</style></head>
+<body>
+<div id="fond"></div>
+<div id="racine"></div>
+<script>
+// ============================================================================================================
+// Motion design des « Modèles Metabase » : chaque image est une fonction PURE du temps t (s, temps de la vidéo).
+// window.DATA = { temps: {id: début réplique}, mots: [[mot, début, fin]...], phrases: [{id, t, fin, image}...],
+//                 donnees: {...} (vraies valeurs de la base d'exemple) } ; window.rendre(t) dessine l'image t.
+// Les instants viennent de la voix : T(id, d) = début de la réplique + d ; W(id, /mot/, d) = instant du mot.
+// ============================================================================================================
+const DATA = window.DATA;
+const PH = Object.fromEntries(DATA.phrases.map(p => [p.id, p]));
+const ORDRE = DATA.phrases.map(p => p.id);
+const debut = (n) => (DATA.temps && DATA.temps[n] != null) ? DATA.temps[n] : PH[n].t;
+const suiv = (n) => ORDRE[ORDRE.indexOf(n) + 1];
+const finP = (n) => suiv(n) != null ? debut(suiv(n)) : DATA.duree;
+const T = (n, d = 0) => debut(n) + d;
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function W(n, re, d = 0.3, k = 0) {
+  if (DATA.mots) {
+    const a = debut(n) - 0.3, b = finP(n) + 0.3;
+    const m = DATA.mots.filter(([w, s]) => s >= a && s <= b && re.test(norm(w)));
+    if (m[k]) return m[k][1];
+  }
+  return T(n, d);
+}
+const cl = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+const P = (t, a, d = 0.5) => ease(cl((t - a) / d));
+const lerp = (a, b, p) => a + (b - a) * p;
+const $ = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+const R = document.getElementById('racine');
+function vis(el, p, dy = 26, sc = 0) {   // apparition : fondu + glissement (+ zoom léger)
+  el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)` + (sc ? ` scale(${1 - sc + sc * p})` : '');
+  el.style.visibility = p <= 0.001 ? 'hidden' : 'visible';
+}
+function pos(el, x, y, extra = '') { el.style.left = x + 'px'; el.style.top = y + 'px'; if (extra) el.style.transform = extra; }
+const D = DATA.donnees;
+const fr = (x, dec = 2) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/ /g, ' ');
+
+// ---------------- icônes (traits simples, couleur de la série) ----------------
+const I = {
+  cube: (c = '#509EE3', s = 64) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.8 20.5 7.4v9.2L12 21.2 3.5 16.6V7.4z"/><path d="M3.5 7.4 12 12l8.5-4.6M12 12v9.2"/></svg>`,
+  enquete: (s = 76) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="M8.5 10.5l1.3 1.3 2.2-2.6M8.5 15.5l1.3 1.3 2.2-2.6M14 11h2.5M14 16h2.5"/></svg>`,
+  crm: (s = 76) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.2 19.5c.6-3.4 3-5.4 5.8-5.4s5.2 2 5.8 5.4"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.8 14.3c2.6-.3 4.6 1.4 5 4.2"/></svg>`,
+  facture: (s = 76) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h12v18.4l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4-2 1.4z"/><path d="M9 7.5h6M9 11h6M9 14.5h3.5"/></svg>`,
+  etoile: (plein, s = 54) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="${plein ? '#F9CF48' : '#fff'}" stroke="${plein ? '#F2B825' : '#C9D3DF'}" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+  base: (s = 120, c = '#509EE3') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fff" stroke="${c}" stroke-width="1.4"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13" /><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8" fill="none"/></svg>`,
+  question: (s = 60) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 16v-4M11 16V9M15 16v-6M19 16v-2" stroke-linecap="round"/></svg>`,
+  table: (s = 60, c = '#509EE3') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M9.5 4v16"/></svg>`,
+  notebook: (s = 60) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="3" width="16" height="4" rx="1.2" fill="#DCEBFA"/><rect x="4" y="10" width="16" height="4" rx="1.2" fill="#EAF5DD" stroke="#88BF4D"/><rect x="4" y="17" width="10" height="4" rx="1.2"/></svg>`,
+  horloge: (s = 50, c = '#5A8F25') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`,
+  ok: (s = 46) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#5A8F25"/><path d="M7 12.3l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  non: (s = 46) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E35050"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  crayon: (s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#F2A86F" stroke="#C97A3B" stroke-width="1.2"><path d="M4 20l1-4.5L15.5 5l3.5 3.5L8.5 19z"/></svg>`,
+  loupe: (s = 56) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>`,
+  clic: (s = 56) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="#fff" stroke="#509EE3" stroke-width="1.5" stroke-linejoin="round"><path d="M9 3.5v10.2l-2.1-2.1c-.8-.8-2-.8-2.7 0-.7.7-.6 1.8.1 2.6L9.5 20h8l1.3-6.3c.2-1-.4-2-1.4-2.2l-5.4-1V3.5c0-.9-.7-1.6-1.5-1.6S9 2.6 9 3.5z"/></svg>`,
+  ia: (s = 56) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12.5" rx="3.5"/><path d="M9 17.5l-2.5 3.2V17.5" /><circle cx="9" cy="11.2" r="1.3" fill="#509EE3"/><circle cx="15" cy="11.2" r="1.3" fill="#509EE3"/></svg>`,
+  filtre: (s = 56) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#7172AD" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16l-6 7.5V19l-4 1.5v-8z"/></svg>`,
+  format: (s = 56) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><text x="12" y="15.3" text-anchor="middle" font-family="Lato" font-weight="900" font-size="8.5" fill="#509EE3" stroke="none">1,5 $</text></svg>`,
+  nom: (s = 56) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg>`,
+  sigma: (s = 60, c = '#5A8F25') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5H7l5.5 7L7 19h10"/></svg>`,
+  ecrire: (s = 60) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#509EE3" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="13" height="11" rx="2"/><path d="M3 8h13M8 4v11"/><path d="M14 20l7-7M18 13h3v3"/></svg>`,
+};
+
+// ---------------- bibliothèque de scènes ----------------
+const SCENES = [];
+function scene(cfg) { const el = $(`<div class="scene"></div>`); R.appendChild(el); cfg.el = el; cfg.build(el); SCENES.push(cfg); return cfg; }
+const tableHTML = (cols, rows, o = {}) => `<table class="t ${o.clair ? 'clair' : ''}"><tr>${cols.map((c, i) => `<th class="${(o.cls || [])[i] || ''}">${c}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${typeof v === 'number' ? 'n' : ''} ${(o.cls || [])[i] || ''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+const dateCourte = (s) => s.slice(0, 10);
+
+// ======== 1-2 : ouverture ========
+scene({ ids: [1, 2], build(el) {
+  el.innerHTML = `
+  <div class="abs centre" id="o_cube" style="top:250px">${I.cube('#509EE3', 150)}</div>
+  <div class="abs centre h1" id="o_titre" style="top:420px">Les modèles</div>
+  <div class="abs centre sous" id="o_sous" style="top:560px">L'une des fonctionnalités les plus importantes de Metabase</div>
+  <div class="abs centre" id="o_cas" style="top:660px"><span class="pill">Partons d'un cas simple</span></div>
+  <div class="abs centre" id="o_q" style="top:330px"><span class="bulle">Nos clients sont-ils satisfaits&nbsp;?</span></div>
+  <div class="abs centre" id="o_etoiles" style="top:520px">${[1, 1, 1, 1, 0].map(p => I.etoile(p, 70)).join('')}</div>
+  <div class="abs centre" id="o_crit" style="top:660px; display:flex; justify-content:center; gap:28px">
+     <span class="pill gris" id="o_c1">selon leur offre</span><span class="pill gris" id="o_c2">selon ce qu'ils paient</span></div>`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  const sortie = P(t, T(2) - 0.2, 0.6);
+  vis(g('o_cube'), P(t, T(1) - 0.3, 0.7) * (1 - sortie), 30, 0.2);
+  vis(g('o_titre'), P(t, T(1) + 0.1, 0.6) * (1 - sortie));
+  vis(g('o_sous'), P(t, W(1, /importantes/, 1.8) - 0.3, 0.6) * (1 - sortie));
+  vis(g('o_cas'), P(t, W(1, /simple/, 6.5) - 0.2, 0.5) * (1 - sortie));
+  vis(g('o_q'), P(t, T(2) + 0.2, 0.6), 30, 0.15);
+  const et = g('o_etoiles'); vis(et, P(t, W(2, /satisfaits/, 1.6), 0.5));
+  [...et.children].forEach((s, i) => { const p = easeOut(cl((t - W(2, /satisfaits/, 1.6) - i * 0.12) / 0.35)); s.style.transform = `scale(${0.4 + 0.6 * p})`; s.style.opacity = p; });
+  vis(g('o_crit'), 1); vis(g('o_c1'), P(t, W(2, /offre/, 4.5) - 0.2, 0.4), 18); vis(g('o_c2'), P(t, W(2, /paient/, 6.0) - 0.2, 0.4), 18);
+} });
+
+// ======== 3-7 : trois sources, croiser, préparer ========
+scene({ ids: [3, 4, 5, 6, 7], build(el) {
+  const fb = D.feedback[1].slice(0, 4).map(r => [r[0], r[1], r[2], dateCourte(r[3])]);
+  const ac = D.accounts[1].slice(0, 4).map(r => [r[0], r[1], r[2], r[3]]);
+  const iv = D.invoices[1].slice(0, 4).map(r => [r[0], r[1], fr(r[2]), dateCourte(r[3])]);
+  const pm = D.paiement[1].slice(0, 4).map(r => [r[0], fr(r[1])]);
+  el.innerHTML = `
+  <div class="abs" id="s_titre" style="left:90px; top:70px"><span class="h2">Trois sources, trois tables brutes</span></div>
+  ${[['enquete', "Outil d'enquête", 'FEEDBACK', 90], ['crm', 'CRM', 'ACCOUNTS', 700], ['facture', 'Facturation', 'INVOICES', 1310]].map(([ic, lab, tab, x], i) => `
+    <div class="abs" id="s_src${i}" style="left:${x}px; top:190px; width:520px; display:flex; align-items:center; gap:18px">${I[ic](70)}<span class="h3">${lab}</span></div>
+    <div class="abs carte" id="s_tab${i}" style="left:${x}px; top:300px; width:520px; overflow:hidden">
+      <div class="tete mono" style="font-size:26px">${I.table(34, '#69788C')} <span id="s_nom${i}">${tab}</span></div>
+      <div id="s_corps${i}"></div><div id="s_corpsb${i}" style="display:none"></div></div>`).join('')}
+  <div class="abs" id="s_brut" style="left:90px; top:640px"><span class="pill gris">Colonnes techniques, identifiants, aucune logique métier</span></div>
+  <div class="abs" id="s_seule" style="left:90px; top:725px; display:flex; align-items:center; gap:16px">${I.non(48)}<span class="h3" style="color:#E35050">Aucune ne répond seule à la question</span></div>
+  <svg class="liens" id="s_liens"><path id="s_l1" d="" fill="none" stroke="#2370C4" stroke-width="5" stroke-linecap="round"/><path id="s_l2" d="" fill="none" stroke="#2370C4" stroke-width="5" stroke-linecap="round"/></svg>
+  <div class="abs" id="s_croiser" style="left:90px; top:770px"><span class="pill">① Croiser : relier les tables par l'identifiant du compte</span></div>
+  <div class="abs" id="s_metrique" style="left:1310px; top:600px"><span class="pill vert">${I.sigma(34, '#fff')} Métrique : paiement moyen</span></div>
+  <div class="abs" id="s_preparer" style="left:90px; top:855px"><span class="pill vert">② Préparer : métriques et logique métier</span></div>
+  <div class="abs carte" id="s_res" style="left:160px; top:300px; width:1600px; overflow:hidden">
+    <div class="tete">${I.table(38)} Réponses à l'enquête, enrichies</div><div id="s_rescorps"></div></div>
+  <div class="abs" id="s_r1" style="left:1015px; top:690px"><span class="pill vert">Forte valeur : plus de 1 000 $ en moyenne</span></div>
+  <div class="abs" id="s_r2" style="left:1015px; top:775px"><span class="pill vert">Satisfait : note de 4 ou 5</span></div>`;
+  el.querySelector('#s_corps0').innerHTML = tableHTML(['ID', 'ACCOUNT_ID', 'RATING', 'DATE_RECEIVED'], fb, { cls: ['', 'k', '', ''] });
+  el.querySelector('#s_corps1').innerHTML = tableHTML(['ID', 'PLAN', 'COUNTRY', 'SEATS'], ac, { cls: ['k', '', '', ''] });
+  el.querySelector('#s_corps2').innerHTML = tableHTML(['ID', 'ACCOUNT_ID', 'PAYMENT', 'DATE_RECEIVED'], iv, { cls: ['', 'k', '', ''] });
+  el.querySelector('#s_corpsb2').innerHTML = tableHTML(['ACCOUNT_ID', 'Moyenne de PAYMENT'], pm, { cls: ['k', 'neuf'] });
+  const j = D.joint[1].slice(0, 4).map(r => [r[0], r[4], r[5], fr(r[1]), r[2], r[3]]);
+  el.querySelector('#s_rescorps').innerHTML = tableHTML(['Account ID', 'Note', 'Offre', 'Paiement moyen', 'Compte à forte valeur', 'Client satisfait'], j, { clair: true, cls: ['', '', '', '', 'neuf', 'neuf'] });
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  const fusion = P(t, T(7) - 0.1, 0.5);          // les trois tables laissent la place à la table jointe
+  const fusionIn = P(t, T(7) + 0.35, 0.6);
+  vis(g('s_titre'), P(t, T(3) - 0.2) * (1 - P(t, T(5) - 0.3, 0.4)));
+  const tSrc = [W(3, /enquete/, 2.0), W(3, /crm/, 4.4), W(3, /facturation/, 6.8)];
+  for (let i = 0; i < 3; i++) {
+    vis(g('s_src' + i), P(t, tSrc[i] - 0.4, 0.5) * (1 - fusion));
+    const tb = g('s_tab' + i); vis(tb, P(t, tSrc[i] - 0.1, 0.6) * (1 - fusion), 40);
+  }
+  // colonnes clés (identifiant du compte) surlignées pendant « croiser »
+  const k = P(t, W(5, /identifiant/, 4.5) - 0.2, 0.4);
+  el.querySelectorAll('.k').forEach(c => { c.style.background = `rgba(220,235,250,${k})`; c.style.color = k > 0.5 ? '#2370C4' : ''; });
+  vis(g('s_brut'), P(t, W(4, /techniques/, 2.6) - 0.3, 0.4) * (1 - P(t, T(5) - 0.3, 0.3)));
+  vis(g('s_seule'), P(t, W(4, /seule/, 4.8) - 0.3, 0.4) * (1 - P(t, T(5) - 0.3, 0.3)));
+  vis(g('s_croiser'), P(t, T(5) + 0.1, 0.4) * (1 - fusion));
+  // liens courbes entre les colonnes clés : Feedback.ACCOUNT_ID -> Accounts.ID -> Invoices.ACCOUNT_ID
+  const lp = cl((t - W(5, /relier/, 2.0)) / 1.0);
+  const l1 = g('s_l1'), l2 = g('s_l2');
+  if (!el.__cles) {   // bas des colonnes clés (mesuré une fois) : les liens passent SOUS les tables
+    el.__cles = [0, 1, 2].map(i => { const th = el.querySelector(`#s_corps${i} th.k`); const tb = el.querySelector('#s_tab' + i);
+      const st = tb.style.transform; tb.style.transform = 'none'; const r = th.getBoundingClientRect(), rt = tb.getBoundingClientRect(); tb.style.transform = st;
+      return [r.left + r.width / 2, rt.bottom + 6]; });
+  }
+  const [[x0, y0], [x1, y1], [x2, y2]] = el.__cles;
+  l1.setAttribute('d', `M ${x0} ${y0} C ${x0} ${y0 + 110}, ${x1} ${y1 + 110}, ${x1} ${y1}`);
+  l2.setAttribute('d', `M ${x0} ${y0} C ${x0} ${y0 + 170}, ${x2} ${y2 + 170}, ${x2} ${y2}`);
+  [l1, l2].forEach((l, i) => { const L = l.getTotalLength(); const q = easeOut(cl(lp * 1.4 - i * 0.4)); l.style.strokeDasharray = L; l.style.strokeDashoffset = L * (1 - q); l.style.opacity = 1 - fusion; });
+  // préparer : Invoices résumé (Σ paiement moyen par compte)
+  const res = P(t, W(6, /paiement/, 3.0) - 0.4, 0.5);
+  g('s_corps2').style.display = res > 0.5 ? 'none' : ''; g('s_corpsb2').style.display = res > 0.5 ? '' : 'none';
+  g('s_nom2').textContent = res > 0.5 ? 'Σ  INVOICES par compte' : 'INVOICES';
+  g('s_corps2').style.opacity = 1 - res * 2; g('s_corpsb2').style.opacity = res * 2 - 1;
+  vis(g('s_metrique'), P(t, W(6, /metriques/, 2.4) - 0.2, 0.4) * (1 - fusion), 18, 0.1);
+  vis(g('s_preparer'), P(t, T(6) + 0.1, 0.4) * (1 - fusion));
+  // logique métier : la table jointe et ses deux colonnes nouvelles
+  vis(g('s_res'), fusionIn, 50, 0.05);
+  const n1 = P(t, W(7, /forte/, 3.0) - 0.2, 0.4), n2 = P(t, W(7, /satisfait/, 7.0) - 0.2, 0.4);
+  el.querySelectorAll('#s_rescorps tr').forEach(tr => {
+    const c = tr.children; if (c.length < 6) return; c[4].style.opacity = n1; c[5].style.opacity = n2;
+  });
+  vis(g('s_r1'), n1, 18); vis(g('s_r2'), n2, 18);
+} });
+
+// ======== 8-10 : sans modèle ========
+const ETAPES = [['donnees', 'Feedback'], ['jointure', '⋈ Accounts'], ['jointure', '⋈ Invoices'], ['somme', 'Σ Paiement moyen'],
+  ['calc', 'ƒ Forte valeur > 1 000 $'], ['calc', 'ƒ Satisfait : note ≥ 4']];
+const QUESTIONS = [['Note par offre', 'Σ Note moyenne par offre'], ['Note des comptes à forte valeur', 'Σ Note moyenne par valeur'], ['Part de clients satisfaits', 'Σ Nombre par satisfaction']];
+const QX = [110, 715, 1320];
+scene({ ids: [8, 9, 10], build(el) {
+  el.innerHTML = `<div class="abs" id="n_tag" style="left:90px; top:60px"><span class="pill gris">Sans modèle</span></div>
+  <div class="abs h2" id="n_titre" style="left:90px; top:130px; font-size:50px">Chaque question refait tout le travail</div>
+  ${QUESTIONS.map(([q, fin], i) => `<div class="abs carte" id="n_q${i}" style="left:${QX[i]}px; top:230px; width:490px; height:640px; padding:24px">
+     <div style="display:flex; gap:14px; align-items:center; font-weight:900; font-size:28px; color:#103A68; height:64px">${I.question(44)}<span>${q}</span></div>
+     ${ETAPES.map(([c, txt], k) => `<div class="chip ${c}" id="n_c${i}_${k}" style="position:relative; margin-top:14px"><span class="txt">${txt}</span><span class="badge" style="opacity:0">×3</span></div>`).join('')}
+     <div class="chip somme" id="n_c${i}_6" style="margin-top:14px; background:#5A8F25">${fin}</div></div>`).join('')}
+  <div class="abs" id="n_regle" style="left:0; right:0; top:900px; text-align:center"><span class="pill marine">Nouvelle règle : forte valeur au-delà de 1 500 $</span></div>
+  <div class="abs" id="n_ecart" style="left:0; right:0; top:985px; text-align:center"><span class="pill rouge">Une question oubliée : deux chiffres ne concordent plus</span></div>
+  <div class="abs" id="n_ok1" style="left:${QX[0] + 500}px; top:606px">${I.ok(50)}</div>
+  <div class="abs" id="n_ok2" style="left:${QX[1] + 500}px; top:606px">${I.ok(50)}</div>
+  <div class="abs" id="n_ko3" style="left:${QX[2] + 500}px; top:606px">${I.non(50)}</div>
+  <div class="abs" id="n_cr" style="left:0; top:0">${I.crayon(46)}</div>`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  vis(g('n_tag'), P(t, T(8) - 0.2)); vis(g('n_titre'), P(t, T(8) + 0.1));
+  for (let i = 0; i < 3; i++) {
+    vis(g('n_q' + i), P(t, T(8) + 0.3 + i * 0.35, 0.5), 40);
+    for (let k = 0; k <= 6; k++) vis(g(`n_c${i}_${k}`), P(t, T(8) + 1.0 + i * 0.25 + k * 0.28, 0.35), 14);
+  }
+  // « les mêmes jointures, le même paiement moyen, les mêmes règles » : étapes communes en orange, ×3
+  const m = [[1, 2, W(9, /jointures/, 6.5)], [3, 3, W(9, /paiement/, 8.5)], [4, 5, W(9, /regles/, 10.5)]];
+  for (const [a, b, tm] of m) for (let k = a; k <= b; k++) for (let i = 0; i < 3; i++) {
+    const p = P(t, tm - 0.15, 0.3); const c = g(`n_c${i}_${k}`);
+    c.style.boxShadow = p > 0 ? `0 0 0 ${4 * p}px #F2A86F` : ''; c.querySelector('.badge').style.opacity = p;
+  }
+  vis(g('n_c0_0'), 1 * P(t, T(8) + 1.0, 0.35), 14);
+  // « seule la dernière étape change »
+  const dern = P(t, W(9, /derniere/, 12.5) - 0.2, 0.4);
+  for (let i = 0; i < 3; i++) g(`n_c${i}_6`).style.transform = `scale(${1 + 0.06 * Math.sin(Math.PI * dern)})`;
+  // 10 : la règle change, deux questions corrigées, une oubliée
+  vis(g('n_regle'), P(t, W(10, /regle/, 3.5) - 0.3, 0.4), 20);
+  const c1 = W(10, /corriger/, 5.5), c2 = c1 + 0.7, oub = W(10, /oubliee/, 7.5);
+  const cr = g('n_cr'); const kc = t < c1 - 0.5 ? -1 : t < c2 ? 0 : t < oub - 0.2 ? 1 : 2;
+  cr.style.opacity = (kc === 0 || kc === 1) ? 1 : 0;
+  if (kc >= 0 && kc <= 1) { const x = QX[kc] + 330, y = 600; cr.style.left = x + 'px'; cr.style.top = y + 'px'; }
+  g('n_c0_4').querySelector('.txt').textContent = t >= c1 ? 'ƒ Forte valeur > 1 500 $' : 'ƒ Forte valeur > 1 000 $';
+  g('n_c1_4').querySelector('.txt').textContent = t >= c2 ? 'ƒ Forte valeur > 1 500 $' : 'ƒ Forte valeur > 1 000 $';
+  vis(g('n_ok1'), P(t, c1 + 0.3, 0.3), 0, 0.4); vis(g('n_ok2'), P(t, c2 + 0.3, 0.3), 0, 0.4);
+  const ko = P(t, oub - 0.1, 0.35); vis(g('n_ko3'), ko, 0, 0.4);
+  g('n_c2_4').style.background = ko > 0.5 ? '#E35050' : '';
+  vis(g('n_ecart'), P(t, oub + 0.6, 0.4), 20);
+} });
+
+// ======== 11-15 : avec un modèle ========
+scene({ ids: [11, 12, 13, 14, 15], build(el) {
+  const j = [0, 2, 3].map(i => D.joint[1][i]).map(r => [r[0], fr(r[1]), r[4], r[5], r[2], r[3]]);
+  el.innerHTML = `<div class="abs" id="a_tag" style="left:90px; top:60px"><span class="pill">Avec un modèle</span></div>
+  <div class="abs carte" id="a_mod" style="left:260px; top:130px; width:1400px; height:270px; overflow:hidden; border:3px solid #509EE3">
+     <div class="tete" style="font-size:34px">${I.cube('#509EE3', 46)} Modèle · Résultats de l'enquête <span id="a_unique" class="pill vert" style="margin-left:auto; font-size:24px; padding:8px 20px">Source unique de vérité</span></div>
+     <div id="a_chips" style="display:flex; flex-wrap:wrap; gap:14px; padding:22px 26px">
+       ${ETAPES.map(([c, txt], k) => `<div class="chip ${c}" id="a_c${k}"><span class="txt">${txt}</span></div>`).join('')}</div>
+     <div id="a_table" style="position:absolute; left:0; right:0; top:84px">${tableHTML(['Account ID', 'Paiement moyen', 'Note', 'Offre', 'Compte à forte valeur', 'Client satisfait'], j, { clair: true })}</div>
+  </div>
+  <svg class="liens"><g id="a_fl">${[0, 1, 2].map(i => `<path id="a_f${i}" fill="none" stroke="#509EE3" stroke-width="5" stroke-dasharray="14 12"/><circle id="a_pt${i}" r="11" fill="#88BF4D" opacity="0"/>`).join('')}</g></svg>
+  ${QUESTIONS.map(([q, fin], i) => `<div class="abs carte" id="a_q${i}" style="left:${QX[i]}px; top:600px; width:490px; padding:22px">
+     <div style="display:flex; gap:14px; align-items:center; font-weight:900; font-size:27px; color:#103A68; height:56px">${I.question(40)}<span>${q}</span></div>
+     <div class="chip modele" style="margin-top:12px">${I.cube('#fff', 30)} Résultats de l'enquête</div>
+     <div class="chip somme" id="a_s${i}" style="margin-top:12px; background:#5A8F25">${fin}</div>
+     <div class="abs" id="a_ok${i}" style="right:18px; top:18px">${I.ok(46)}</div></div>`).join('')}
+  <div class="abs" id="a_cr" style="left:0; top:0">${I.crayon(46)}</div>
+  <div class="abs centre" id="a_fin1" style="top:330px"><div style="display:inline-flex; align-items:center; gap:30px" class="h2">${I.notebook(90)} On le construit comme une question</div></div>
+  <div class="abs centre" id="a_fin2" style="top:560px"><div style="display:inline-flex; align-items:center; gap:30px" class="h2">${I.table(90)} On l'utilise comme une table</div></div>`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  const fin = P(t, T(15) - 0.2, 0.5);
+  vis(g('a_tag'), P(t, T(11) - 0.1) * (1 - fin));
+  // le modèle apparaît, ses étapes « tombent » dedans une à une (le travail fait une seule fois)
+  vis(g('a_mod'), P(t, T(11) + 0.1, 0.6) * (1 - fin), 40);
+  for (let k = 0; k < 6; k++) { const p = P(t, T(11) + 0.6 + k * 0.22, 0.35); const c = g('a_c' + k); c.style.opacity = p; c.style.transform = `translateY(${(1 - p) * -40}px)`; }
+  // 12 : le résultat, une table propre aux colonnes claires
+  const tab = P(t, W(12, /resultat/, 5.5) - 0.2, 0.6);
+  g('a_chips').style.opacity = 1 - tab; g('a_table').style.opacity = tab; g('a_table').style.transform = `translateY(${(1 - tab) * 30}px)`;
+  const cl2 = P(t, W(12, /claires/, 8.5) - 0.2, 0.4);
+  g('a_table').querySelectorAll('th').forEach(h => { h.style.background = `rgba(205,226,246,${0.35 + 0.65 * cl2})`; });
+  // 13 : trois questions qui partent du modèle
+  const tq = W(13, /chaque/, 0.6);
+  for (let i = 0; i < 3; i++) {
+    vis(g('a_q' + i), P(t, tq + 0.2 + i * 0.3, 0.5) * (1 - fin), 40);
+    const f = g('a_f' + i); const x2 = QX[i] + 245, x1 = 960 + (i - 1) * 300;
+    f.setAttribute('d', `M ${x1} 402 C ${x1} 500, ${x2} 500, ${x2} 598`);
+    const L = f.getTotalLength(); const p = easeOut(cl((t - tq - 0.4 - i * 0.3) / 0.7));
+    f.style.strokeDasharray = p < 1 ? `${L * p} ${L}` : '14 12'; f.style.strokeDashoffset = p < 1 ? 0 : -((t * 40) % 26);
+    f.style.opacity = 1 - fin;
+    vis(g('a_s' + i), P(t, W(13, /resumer/, 4.0) - 0.1 + i * 0.12, 0.35) * (1 - fin), 14);
+  }
+  // 14 : la règle se corrige une fois dans le modèle ; une impulsion descend vers chaque question
+  const cor = W(14, /corrige/, 4.5), suit = W(14, /suivent/, 7.5);
+  const cr = g('a_cr'); cr.style.opacity = (t > cor - 0.5 && t < cor + 0.8) ? 1 - fin : 0; cr.style.left = '1480px'; cr.style.top = '150px';
+  vis(g('a_unique'), P(t, W(14, /source/, 2.0) - 0.2, 0.4), 10, 0.2);
+  const regle = t >= cor ? 'Forte valeur > 1 500 $' : 'Forte valeur > 1 000 $';
+  g('a_table').querySelectorAll('th')[4].textContent = t >= cor ? 'Forte valeur (> 1 500 $)' : 'Compte à forte valeur';
+  for (let i = 0; i < 3; i++) {
+    const f = g('a_f' + i), c = g('a_pt' + i); const q = cl((t - suit + 0.4 - i * 0.1) / 0.9);
+    if (q > 0 && q < 1) { const L = f.getTotalLength(); const pt = f.getPointAtLength(L * ease(q)); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute('opacity', 1); } else c.setAttribute('opacity', 0);
+    vis(g('a_ok' + i), P(t, suit + 0.45 + i * 0.1, 0.3) * (1 - fin), 0, 0.4);
+  }
+  // 15 : la formule à retenir
+  vis(g('a_fin1'), P(t, W(15, /construit/, 1.8) - 0.3, 0.5), 30);
+  vis(g('a_fin2'), P(t, W(15, /utilise/, 4.2) - 0.3, 0.5), 30);
+} });
+
+// ======== 16 : plan ========
+const PLAN = ['Créer un modèle', 'Poser des questions à partir du modèle', 'Transformer une question en modèle', 'Les métadonnées', 'Un modèle toujours à jour', 'Pour aller plus loin : les alternatives'];
+scene({ ids: [16], build(el) {
+  el.innerHTML = `<div class="abs h1" id="p_titre" style="left:200px; top:90px; font-size:76px">Au programme</div>
+  ${PLAN.map((txt, i) => `<div class="abs item carte" id="p_i${i}" style="left:200px; top:${230 + i * 112}px"><span class="num">${i + 1}</span>${txt}</div>`).join('')}`;
+}, rendre(t, el) {
+  vis(el.querySelector('#p_titre'), P(t, T(16) - 0.3));
+  const mots = [[/creer/, 1.2], [/poser/, 2.6], [/transformer/, 5.0], [/metadonnees/, 8.0], [/recalcule/, 10.5], [/alternatives/, 13.0]];
+  mots.forEach(([re, d], i) => vis(el.querySelector('#p_i' + i), P(t, W(16, re, d) - 0.25, 0.4), 0, 0) || (el.querySelector('#p_i' + i).style.transform = `translateX(${(1 - P(t, W(16, re, d) - 0.25, 0.4)) * -40}px)`));
+} });
+
+// ======== cartes de section ========
+const SECTIONS = { 17: [1, 'Créer un modèle', 'On le construit comme une question.'], 31: [2, 'Poser des questions à partir du modèle', 'Le modèle se comporte comme une table.'],
+  38: [3, 'Transformer une question en modèle', 'Recycler le travail déjà fait.'], 46: [4, 'Les métadonnées', 'Ce que Metabase sait de chaque colonne.'],
+  60: [5, 'Un modèle toujours à jour', 'Recalculé à chaque question.'], 65: [6, 'Pour aller plus loin', 'Les alternatives au modèle.'] };
+for (const [id, [n, titre, acc]] of Object.entries(SECTIONS)) scene({ ids: [+id], section: true, build(el) {
+  el.innerHTML = `<div class="abs centre" id="x_fil" style="top:300px"><div class="fil">${[1, 2, 3, 4, 5, 6].map(k => `<span class="pt ${k === n ? 'on' : ''}">${k}</span>`).join('<span class="tr"></span>')}</div></div>
+   <div class="abs centre" id="x_num" style="top:410px; font-weight:900; font-size:30px; color:#509EE3; letter-spacing:3px">${n === 6 ? 'POUR FINIR' : 'PARTIE ' + n}</div>
+   <div class="abs centre h1" id="x_titre" style="top:470px; font-size:84px">${titre}</div>
+   <div class="abs centre sous" id="x_acc" style="top:600px">${acc}</div>`;
+}, rendre(t, el) {
+  const a = T(+id) - 0.3;
+  vis(el.querySelector('#x_fil'), P(t, a, 0.4)); vis(el.querySelector('#x_num'), P(t, a + 0.15, 0.4));
+  vis(el.querySelector('#x_titre'), P(t, a + 0.25, 0.5)); vis(el.querySelector('#x_acc'), P(t, a + 0.5, 0.5));
+} });
+
+// ======== 47-49 : les métadonnées ========
+scene({ ids: [47, 48, 49], build(el) {
+  const lignes = [['Nom', 'Paiement moyen'], ['Description', 'Moyenne des factures payées par le compte'], ['Type de colonne', 'Devise'], ['Lien', 'Account ID → table Accounts']];
+  el.innerHTML = `<div class="abs h2" id="m_titre" style="left:90px; top:70px">Les métadonnées d'une colonne</div>
+  <div class="abs carte" id="m_col" style="left:330px; top:200px; width:1260px; padding:30px 40px">
+    <div style="display:flex; align-items:center; gap:18px"><span class="chip calc" style="font-size:28px">Moyenne de Payment</span><span style="font-size:40px; color:#509EE3">→</span><span class="chip donnees" id="m_nouveau" style="font-size:28px">Paiement moyen</span></div>
+    ${lignes.map(([k, v], i) => `<div id="m_l${i}" style="display:flex; align-items:center; gap:24px; margin-top:22px; font-size:30px"><span style="width:280px; font-weight:700; color:#69788C">${k}</span><span style="font-weight:700; color:#103A68">${v}</span></div>`).join('')}
+  </div>
+  <div class="abs carte" id="m_a" style="left:200px; top:250px; width:700px; height:520px; padding:36px">
+    <div class="h3" style="display:flex; gap:16px; align-items:center">${I.table(56)} Colonne d'une table</div>
+    ${['Nom', 'Type', 'Valeurs', 'Lien'].map(x => `<div style="display:flex; align-items:center; gap:18px; margin-top:26px; font-size:30px">${I.ok(40)} ${x}</div>`).join('')}
+    <div class="sous" style="margin-top:28px; font-size:27px">Metabase les connaît déjà.</div></div>
+  <div class="abs carte" id="m_b" style="left:1020px; top:250px; width:700px; height:520px; padding:36px">
+    <div class="h3" style="display:flex; gap:16px; align-items:center">${I.sigma(56, '#69788C')} Colonne calculée, modèle SQL</div>
+    ${['Nom', 'Type', 'Valeurs', 'Lien'].map(x => `<div style="display:flex; align-items:center; gap:18px; margin-top:26px; font-size:30px"><span style="width:40px; height:40px; border-radius:20px; border:3px dashed #C9D3DF; display:inline-flex; align-items:center; justify-content:center; color:#8A97A8; font-weight:900">?</span> ${x}</div>`).join('')}
+    <div id="m_vous" style="margin-top:28px"><span class="pill marine" style="font-size:26px">${I.crayon(32)} À vous de les donner</span></div></div>
+  ${[['nom', 'Des noms clairs', /noms/], ['format', 'Le bon format', /format/], ['filtre', 'Le bon filtre', /filtre/], ['clic', "L'exploration au clic", /clic/], ['loupe', 'La recherche', /recherche/], ['ia', 'Metabot, l\'assistant IA', /metabot/]]
+    .map(([ic, txt], i) => `<div class="abs carte" id="m_e${i}" style="left:${200 + (i % 3) * 520}px; top:${250 + Math.floor(i / 3) * 290}px; width:480px; height:250px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px">${I[ic](86)}<span class="h3">${txt}</span></div>`).join('')}`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  const fA = P(t, T(48) - 0.3, 0.4), fB = P(t, T(49) - 0.3, 0.4);
+  vis(g('m_titre'), P(t, T(47) - 0.2) * (1 - fA));
+  vis(g('m_col'), P(t, T(47) + 0.1, 0.5) * (1 - fA), 30);
+  vis(g('m_nouveau'), P(t, W(47, /nom/, 4.0) - 0.1, 0.4), 0, 0.2);
+  [[/nom/, 4.0], [/description/, 5.2], [/type/, 6.4], [/lien/, 7.6]].forEach(([re, d], i) => vis(g('m_l' + i), P(t, W(47, re, d) - 0.15, 0.4), 16));
+  vis(g('m_a'), P(t, W(48, /table/, 1.0) - 0.3, 0.5) * (1 - fB), 30);
+  vis(g('m_b'), P(t, W(48, /calculee/, 3.5) - 0.3, 0.5) * (1 - fB), 30);
+  vis(g('m_vous'), P(t, W(48, /vous/, 7.0) - 0.3, 0.4), 16, 0.1);
+  [[/noms/, 1.6], [/format/, 2.8], [/filtre/, 4.0], [/clic/, 5.4], [/recherche/, 6.6], [/metabot/, 8.0]].forEach(([re, d], i) => vis(g('m_e' + i), P(t, W(49, re, d) - 0.25, 0.4), 24, 0.1));
+} });
+
+// ======== 61-62 : recalculé à chaque question ========
+scene({ ids: [61, 62], build(el) {
+  el.innerHTML = `<div class="abs h2" id="r_titre" style="left:90px; top:70px">Un modèle garde la recette, pas les données</div>
+  <div class="abs carte" id="r_q" style="left:120px; top:390px; width:420px; padding:28px"><div class="h3" style="display:flex; gap:14px; align-items:center">${I.question(50)} Question</div>
+    <div class="chip somme" style="margin-top:18px; background:#5A8F25">Σ Note moyenne par offre</div><div id="r_jour" style="margin-top:18px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:26px; color:#5A8F25">${I.horloge(40)} Données à jour</div></div>
+  <div class="abs carte" id="r_m" style="left:700px; top:300px; width:520px; padding:28px; border:3px solid #509EE3"><div class="h3" style="display:flex; gap:14px; align-items:center">${I.cube('#509EE3', 50)} Le modèle</div>
+    ${ETAPES.slice(1).map(([c, txt]) => `<div class="chip ${c}" style="margin-top:12px; height:46px; font-size:21px">${txt}</div>`).join('')}
+    <div style="margin-top:14px; font-weight:700; color:#69788C; font-size:24px">la recette</div></div>
+  <div class="abs" id="r_copie" style="left:1010px; top:170px; display:flex; align-items:center; gap:14px; font-size:26px; font-weight:700; color:#E35050">${I.table(52, '#E35050')} <s>copie des données</s></div>
+  <div class="abs" id="r_db" style="left:1440px; top:330px; text-align:center">${I.base(200)}<div class="h3" style="margin-top:6px">Votre base</div></div>
+  <svg class="liens"><path id="r_a1" d="M 540 470 L 700 470" stroke="#509EE3" stroke-width="5" fill="none"/><path id="r_a2" d="M 1220 450 L 1440 450" stroke="#509EE3" stroke-width="5" fill="none"/>
+    <path id="r_b2" d="M 1440 530 L 1220 530" stroke="#88BF4D" stroke-width="5" fill="none"/><path id="r_b1" d="M 700 550 L 540 550" stroke="#88BF4D" stroke-width="5" fill="none"/>
+    ${[0, 1, 2, 3, 4].map(i => `<circle id="r_d${i}" r="9" fill="#88BF4D" opacity="0"/>`).join('')}</svg>
+  <div class="abs" id="r_l1" style="left:1250px; top:395px; font-weight:700; font-size:24px; color:#2370C4">requête du modèle</div>
+  <div class="abs" id="r_l2" style="left:1262px; top:548px; font-weight:700; font-size:24px; color:#5A8F25">données fraîches</div>`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  vis(g('r_titre'), P(t, T(61) - 0.2)); vis(g('r_m'), P(t, T(61) + 0.2, 0.5), 30);
+  vis(g('r_copie'), P(t, W(61, /copie/, 1.8) - 0.3, 0.4), 16);
+  vis(g('r_q'), P(t, T(62) + 0.1, 0.5), 30); vis(g('r_db'), P(t, W(62, /base/, 3.6) - 0.4, 0.5), 30);
+  const trait = (id, a, d = 0.6) => { const p = g(id); const L = p.getTotalLength(); const q = easeOut(cl((t - a) / d)); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - q); };
+  const rel = W(62, /relance/, 2.4), app = W(62, /applique/, 5.6), jour = W(62, /jour/, 9.5);
+  trait('r_a1', rel - 0.2); trait('r_a2', rel + 0.4); vis(g('r_l1'), P(t, rel + 0.6, 0.4), 10);
+  trait('r_b2', app - 0.4); trait('r_b1', app + 0.2); vis(g('r_l2'), P(t, app, 0.4), 10);
+  for (let i = 0; i < 5; i++) {   // points de données qui reviennent de la base vers la question
+    const c = g('r_d' + i); const q = ((t - app + 0.2 - i * 0.25) % 1.6 + 1.6) % 1.6 / 1.6;
+    const actif = t > app - 0.2 + i * 0.25 && t < jour + 1.5;
+    if (!actif) { c.setAttribute('opacity', 0); continue; }
+    const x = q < 0.5 ? lerp(1440, 1220, q * 2) : lerp(700, 540, (q - 0.5) * 2), y = q < 0.5 ? 530 : 550;
+    c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('opacity', q > 0.47 && q < 0.53 ? 0 : 1);
+  }
+  vis(g('r_jour'), P(t, jour - 0.3, 0.4), 10, 0.1);
+} });
+
+// ======== 64 : persistance ========
+scene({ ids: [64], build(el) {
+  el.innerHTML = `<div class="abs h2" id="s2_titre" style="left:90px; top:70px">Pour un modèle lourd : la persistance</div>
+  <div class="abs" id="s2_admin" style="left:90px; top:160px"><span class="pill marine">Option activée par un administrateur</span></div>
+  <div class="abs carte" id="s2_m" style="left:260px; top:390px; width:460px; padding:30px; border:3px solid #509EE3"><div class="h3" style="display:flex; gap:14px; align-items:center">${I.cube('#509EE3', 54)} Le modèle</div>
+    <div style="margin-top:14px; font-size:26px; color:#69788C">Résultats de l'enquête</div></div>
+  <div class="abs" id="s2_db" style="left:1180px; top:290px; text-align:center">${I.base(300)}</div>
+  <div class="abs carte" id="s2_t" style="left:1255px; top:445px; width:150px; padding:8px">${I.table(130)}</div>
+  <div class="abs" id="s2_lab" style="left:1120px; top:610px; width:420px; text-align:center" ><span class="h3">Résultat stocké dans la base</span></div>
+  <div class="abs" id="s2_pl" style="left:1120px; top:690px; width:420px; display:flex; justify-content:center; align-items:center; gap:12px; font-size:28px; font-weight:700; color:#5A8F25">${I.horloge(46)} actualisé selon un planning</div>
+  <svg class="liens"><path id="s2_f" d="M 720 470 C 900 470, 1000 520, 1250 520" stroke="#509EE3" stroke-width="6" fill="none"/></svg>`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  vis(g('s2_titre'), P(t, T(64) - 0.2)); vis(g('s2_m'), P(t, T(64) + 0.3, 0.5), 30);
+  vis(g('s2_admin'), P(t, W(64, /administrateur/, 3.0) - 0.3, 0.4), 14);
+  vis(g('s2_db'), P(t, W(64, /persistance/, 4.4) - 0.3, 0.5), 30);
+  const f = g('s2_f'); const L = f.getTotalLength(); const st = W(64, /stocke/, 6.0); f.style.strokeDasharray = L; f.style.strokeDashoffset = L * (1 - easeOut(cl((t - st + 0.3) / 0.7)));
+  vis(g('s2_t'), P(t, st + 0.3, 0.4), 30, 0.3); vis(g('s2_lab'), P(t, st + 0.5, 0.4), 12);
+  vis(g('s2_pl'), P(t, W(64, /planning/, 9.0) - 0.3, 0.4), 12);
+  const h = g('s2_pl').querySelector('svg path'); if (h) h.setAttribute('transform', `rotate(${(t * 90) % 360} 12 12)`);
+} });
+
+// ======== 66-69 : alternatives ========
+scene({ ids: [66, 67, 68, 69], build(el) {
+  const cartes = [['cube', 'Le modèle', ['Une requête enregistrée', 'Recalculé à chaque question', 'Construit par tout analyste']],
+    ['ecrire', 'La transformation', ['Dans le Studio de données', 'Écrit une vraie table dans votre base', 'Recalculée selon un planning', 'Gros volumes ; administrateurs, équipe data']],
+    ['sigma', 'La métrique', ["Un calcul officiel (chiffre d'affaires…)", 'Une formule définie une fois', 'Utilisée par tous']]];
+  el.innerHTML = `<div class="abs h2" id="v_titre" style="left:90px; top:70px">Bâtir une source de vérité : trois outils</div>
+  ${cartes.map(([ic, tit, puces], i) => `<div class="abs carte" id="v_c${i}" style="left:${110 + i * 580}px; top:220px; width:540px; height:520px; padding:36px">
+     <div style="display:flex; align-items:center; gap:18px">${ic === 'cube' ? I.cube('#509EE3', 70) : ic === 'sigma' ? I.sigma(70, '#509EE3') : I.ecrire(70)}<span class="h3" style="font-size:40px">${tit}</span></div>
+     ${puces.map((p, k) => `<div class="puce" id="v_p${i}_${k}">${p}</div>`).join('')}</div>`).join('')}
+  <div class="abs" id="v_simple" style="left:60px; top:780px; width:640px; text-align:center"><span class="pill vert">Le plus simple, sans quitter Metabase</span></div>`;
+}, rendre(t, el) {
+  const g = (i) => el.querySelector('#' + i);
+  vis(g('v_titre'), P(t, T(66) - 0.2));
+  vis(g('v_c0'), P(t, T(66) + 0.3, 0.5), 30); [0, 1, 2].forEach(k => vis(g('v_p0_' + k), P(t, T(66) + 0.8 + k * 0.3, 0.4), 12));
+  vis(g('v_c1'), P(t, W(67, /transformations/, 0.4) - 0.2, 0.5), 30);
+  [[/studio/, 1.8], [/table/, 3.0], [/planning/, 5.2], [/volumes/, 8.5]].forEach(([re, d], k) => vis(g('v_p1_' + k), P(t, W(67, re, d) - 0.2, 0.4), 12));
+  vis(g('v_c2'), P(t, W(68, /metriques/, 6.0) - 0.4, 0.5), 30);
+  [[/officiel/, 1.4], [/formule/, 7.0], [/tous/, 8.6]].forEach(([re, d], k) => vis(g('v_p2_' + k), P(t, W(68, re, d) - 0.2, 0.4), 12));
+  const s = P(t, T(69) + 0.1, 0.5); g('v_c0').style.boxShadow = `0 10px 34px rgba(16,58,104,.13), 0 0 0 ${6 * s}px #509EE3`;
+  vis(g('v_simple'), P(t, W(69, /simple/, 2.5) - 0.2, 0.4), 16);
+} });
+
+// ======== 70-74 : récapitulatif ========
+scene({ ids: [70, 71, 72, 73, 74], build(el) {
+  const L = [['cube', 'Une préparation faite une fois : jointures, calculs, logique métier'], ['notebook', "Construit comme une question (ou une question transformée), utilisé comme une table"],
+    ['nom', 'Des métadonnées claires pour tous, Metabot compris'], ['horloge', 'Recalculé à chaque question : des chiffres à jour']];
+  el.innerHTML = `<div class="abs h1" id="e_titre" style="left:200px; top:100px; font-size:76px">En résumé</div>
+  ${L.map(([ic, txt], i) => `<div class="abs carte" id="e_l${i}" style="left:200px; top:${250 + i * 150}px; width:1520px; height:120px; display:flex; align-items:center; gap:30px; padding:0 40px; font-size:36px; font-weight:700; color:#103A68">${ic === 'cube' ? I.cube('#509EE3', 64) : ic === 'horloge' ? I.horloge(64, '#509EE3') : I[ic](64)}<span>${txt}</span></div>`).join('')}`;
+}, rendre(t, el) {
+  vis(el.querySelector('#e_titre'), P(t, T(70) - 0.3));
+  [71, 72, 73, 74].forEach((id, i) => { const p = P(t, T(id) - 0.2, 0.45); const e = el.querySelector('#e_l' + i); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * -50}px)`; });
+} });
+
+// ---------------- fenêtre de chaque scène ----------------
+const BLOC = SCENES.map(s => ({ s, a: T(s.ids[0]) - 0.45, b: finP(s.ids[s.ids.length - 1]) }));
+window.rendre = (t) => {
+  for (const { s, a, b } of BLOC) {
+    const ent = P(t, a, 0.45), sor = 1 - P(t, b - 0.1, 0.45);
+    const k = Math.min(ent, sor);
+    s.el.style.opacity = k; s.el.style.display = k <= 0.001 ? 'none' : 'block';
+    if (k > 0.001) s.rendre(t, s.el);
+  }
+};
+window.PRET = true;
+</script>
+</body></html>
