@@ -13,7 +13,9 @@ spec.json = {
      "ancien": ["..o..", "ooxoo", ...], "damier": true,   # motif rendu (damier : « o » plein quand (i+j) pair)
      "nouveau": ["..o..", "xooox", ...],
      "plein": [255, 255, 255]           # facultatif : couleur des points pleins (défaut : celle relevée sur l'image)
-  }]
+  }],
+  "images": [{"de": 984, "a": 985, "par": 983}]   # facultatif : images n° de..a (incluses) remplacées par l'image n° par
+                                                 # (par < de) : retire un « flash » d'une ou deux images ; "logos" peut être vide
 }
 Principe : sur l'image de référence, on relève pour chaque point la couleur du fond (anneau autour du point) et la
 forme exacte du point (opacité α, anticrénelage compris) ; les couleurs « plein » et « pâle » sont celles des points
@@ -136,10 +138,16 @@ def main():
                             '-crf', '17', '-pix_fmt', 'yuv420p', '-r', str(fps), '-c:a', 'copy', '-movflags', '+faststart', S],
                            stdin=subprocess.PIPE)
     n, journal = 0, []
+    remp = {k: int(R['par']) for R in spec.get('images', []) for k in range(int(R['de']), int(R['a']) + 1)}
+    gardees = {}
     while True:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
             break
+        if n in set(remp.values()):
+            gardees[n] = buf
+        if n in remp:
+            buf = gardees[remp[n]]
         t = n / fps; n += 1
         for P in preps:
             if P['debut'] <= t <= P['fin']:
