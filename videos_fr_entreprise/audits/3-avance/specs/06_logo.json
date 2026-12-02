@@ -1,0 +1,33 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/06 - Regroupement temporel en SQL dans Metabase - année, trimestre, mois.mp4 (version habillée d'avant l'audit, commit 7609601)",
+ "sortie": "travail/a5/06/logo.mp4",
+ "controle": "travail/a5/06/controle_logo",
+ "logos": [
+  {
+   "debut": 2.2,
+   "fin": 9.8,
+   "ref": 5.0,
+   "x0": 104,
+   "y0": 92,
+   "pas": 20,
+   "r": 7,
+   "ancien": [
+    "..o..",
+    "xooox",
+    "oooxo",
+    "xooox",
+    "ooooo",
+    "..x.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  }
+ ]
+}
