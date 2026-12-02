@@ -1,39 +1,33 @@
-# New in Metabase 57: Metabase documents (075) → « Les documents de Metabase »
+# Refonte R5 : « Documents Metabase : créer, enrichir et partager un rapport » (playlist Débutant)
 
-Livrée : `videos_fr/Les documents de Metabase - FR (doublage Clémence).mp4` (102,6 s = original, Metabase 0.65.6.2 FR, édition
-libre, thème clair, voix Clémence, sans sous-titres). Détail : `docs/RETEX.md` §60.
+Création originale (pas de vidéo d'origine) qui remplace `videos_fr_entreprise/2-intermediaire/25 - Documents Metabase -
+raconter vos données avec texte et graphiques.mp4` (projet `new-in-metabase-57-metabase-documents`, dont ce dossier est une
+copie adaptée). Metabase **0.65.8** FR, édition libre. Livrable : `videos_fr_entreprise/_refontes/documents-metabase-debutant/`.
+
+Plan : carte « plan » → 1. À quoi sert un document ? (rapport d'exemple du T4, diapositive « Document ou tableau de bord ? »)
+→ 2. Créer un document (« Nouveau » → « Document », titre, texte, « / » → « Graphique » → question existante, « Sauvegarder »
+→ collection) → 3. Enrichir (« Titre 1 », « Nouveau graphique » → « Nouvelle Question », menu du graphique, texte
+d'accompagnement) → 4. Partager et utiliser (collection, commentaire + mention, « Imprimer le document » avec la vraie boîte
+d'impression du navigateur, « Créer un lien public », vue sans compte, diapositive « Et l'abonnement ? ») → récapitulatif.
 
 | Fichier | Rôle |
 |---|---|
-| `storyboard.json`, `transcription_en.json` | analyse de l'original : 22 phrases, 63 actions (clics relevés à 10 i/s), 2 zooms ×1,684 à point fixe (SIFT), fenêtre [154,124,1612,831] sur fond `#519CE2`, interface à l'échelle 1:1, voile de mise en valeur (42,2-45,65), carte de fin ; contenu complet du document et valeurs de chaque graphique |
-| `generer_achats.py` | 1 000 achats synthétiques (libellés FR, montants en euros) dont les agrégats sont ceux des graphiques de l'original : effectifs par tranche d'âge et par catégorie, moyennes par saison, par moyen de paiement (infobulles 69,16 / 100,25 / 95,37) et par catégorie × abonné, totaux par État ; ajustement multiplicatif puis correction au centime |
-| `preparer_donnees.py` | entrepôt PostgreSQL frère `achatspg` (port 5433) « Boutique en ligne », import CSV → modèle « Données de comportement d'achat » (collection « Comportement client »), 3 questions, utilisateur « Mathieu Durand » ; `--reset` : documents et cartes de document supprimés ; `--document` (après `nouvel_utilisateur.py`) : le document « Comportement d'achat des clients : rapport du T4 » (5 graphiques, `document_fr.json`) créé au nom du compte de la prise (auteur affiché « Camille Laurent ») |
-| `document_fr.json` | texte du document de l'original adapté en français (« 3,900 transactions » → « 1 000 », cohérent avec les graphiques) |
-| `scenes.js` | défilement, poignée de « Popularité des catégories », « Dépense moyenne par saison » glissée à sa droite, séparateur ; triple-clic, barre de mise en forme ; « Moyen de paiement » en H1 ; menu « / » → « Graphique » (éléments récents) ; à la place de « Ask Metabot » : « Graphique » → « Nouveau graphique » → « Nouvelle Question » → moyenne du montant d'achat par moyen de paiement → « Enregistrer et utiliser » ; infobulles ; menu « … » → « Remplacer » ; commentaire « @Mathieu Durand qu'en penses-tu ? », réaction 😊 |
-| `cartes.py`, `cartes_ref.json`, `cartes/` | voile noir 50 % de l'original avec découpe sur « Graphique » et « Lien » (boîte relevée par `scenes.js`) ; carte de fin de l'original en français (voile clair qui descend, paysage, emplacements, vignette du document FR), sans « Subscribe » |
-| `config.json` | viewport 1612×831 à dpr 1,48883 (échelle 1:1), zooms (point fixe du zoom 1 recalé sur le menu « / » de la 0.65), cartes |
-| `script_fr.json` (22 répliques), `sous_titres_fr.json` | texte FR écrit en voyant l'écran (0 bloquant) ; ni version, ni abonnement, ni Metabot |
+| `storyboard.json` | référence de tempo : 33 phrases (créneau, intention, pivot anglais), plans |
+| `script_fr.json`, `sous_titres_fr.json`, `cartes_fr.json` | texte écrit en voyant l'écran FR (glossaire : 0 bloquant) |
+| `instants.json` | instants des gestes (`scenes.js`) et des cartes (`cartes.py`), écrits par `recaler.py` |
+| `recaler.py` | recale `instants.json` et les zooms de `config.json` sur les mots de la voix (Whisper `medium`) |
+| `scenes.js` | scénario (rapport, creer, enrichir, partager) ; IA masquée ; impression fermée par `xdotool key Escape` |
+| `cartes.py` | cartes de montage (style de la série : fond clair au paysage, Lato, bleu Metabase) et `montage.cartes` |
+| `preparer_donnees.py`, `generer_achats.py`, `document_fr.json` | données de 075 (entrepôt `achatspg`, modèle importé, questions) ; `--reset` (documents supprimés, `site-url` neutre, auteur « Sophie Martin ») ; `--document` (rapport du T4 au nom du compte de la prise) |
 | `anchors_reference.json`, `raw_reference.t0` | ancres et décalage de capture de la prise livrée |
 
-Refaire une prise (Xvfb `:99 -screen 0 2400x1488x24`) :
+Refaire une prise (Xvfb `:99 -screen 0 2400x1488x24`, `xdotool` installé) :
 ```bash
-python3 projets/new-in-metabase-57-metabase-documents/preparer_donnees.py --reset
+python3 projets/documents-metabase-debutant/preparer_donnees.py          # une fois (entrepôt, import, questions)
+python3 projets/documents-metabase-debutant/preparer_donnees.py --reset
+(cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/documents-metabase-debutant)
+python3 projets/documents-metabase-debutant/preparer_donnees.py --document
+LANGUAGE=fr LANG=fr_FR.UTF-8 DISPLAY=:99 node outils/enregistrement/moteur.js projets/documents-metabase-debutant --record travail/documents-metabase-debutant/raw.mkv
+python3 outils/montage/rendu_parallele.py --projet projets/documents-metabase-debutant --raw travail/documents-metabase-debutant/raw.mkv --audio travail/documents-metabase-debutant/voix_fr.wav --sortie travail/documents-metabase-debutant/video.mp4
 ```
-```bash
-(cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/new-in-metabase-57-metabase-documents)
-```
-```bash
-python3 projets/new-in-metabase-57-metabase-documents/preparer_donnees.py --document
-```
-```bash
-DISPLAY=:99 node outils/enregistrement/moteur.js projets/new-in-metabase-57-metabase-documents --record travail/new-in-metabase-57-metabase-documents/raw.mkv
-```
-```bash
-python3 projets/new-in-metabase-57-metabase-documents/cartes.py travail/new-in-metabase-57-metabase-documents/raw.mkv
-```
-
-Écarts avec l'original : pas de bulle face cam ; « Ask Metabot » absent (édition libre, sans modèle d'IA) : le graphique
-« Moyen de paiement » est construit avec « Nouveau graphique » → « Nouvelle Question » au lieu d'être demandé à Metabot, son
-titre est le titre automatique de Metabase ; menu « / » ouvert vers le bas (vers le haut dans l'original), d'où un point fixe
-de zoom différent ; bouton « Sauvegarder » visible après les premières modifications ; c'est l'autrice du commentaire qui
-ajoute la réaction ; données recréées (mêmes agrégats, 1 000 achats, euros).
+`LANGUAGE=fr` : sans lui, la boîte d'impression de Chromium est en anglais (« Print », « Save as PDF »).

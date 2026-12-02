@@ -1,0 +1,141 @@
+{
+ "_doc": "Refonte R5 « Les documents Metabase » (débutant, création originale, Metabase 0.65.8 FR, édition libre). Rédigé en voyant l'écran FR réel (planches travail/documents-metabase-debutant/contexte/, captures --debug --explore dans ecran/). t = début de réplique (storyboard, décalé de ±0,3 s au plus) ; créneau = jusqu'au « fin » du storyboard ; ≤ 13 caractères lus par seconde. Les « » marquent des libellés visibles à l'écran à ce moment et sont retirés du texte lu ; texte_oral est lu à la place de texte : « / » lu « barre oblique », « @ » lu « arobase ». Le bouton « … » du document est dit « menu des trois points » (nom accessible « Plus d'options » non cité). Répliques 3, 9, 16, 24 = cartes de section ; 2 = plan ; 7-8 = diapositive « Document ou tableau de bord ? » ; 31 = badge « Vu par un lecteur sans compte » ; 32 = diapositive abonnement ; 33 = récapitulatif (pas de « » : la diapositive n'est pas l'interface). Répliques 19, 28 et 33 : première phrase écrite pour tenir dans UN sous-titre avec le libellé contrôlé (« Enregistrer et utiliser », « Imprimer le document », lien), sinon glossaire.py rattache le terme anglais au seul premier sous-titre. Aucune version, aucune nouveauté, aucune URL, aucune offre Cloud, ni Metabot, ni export PDF natif, ni intégration.",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Un document Metabase, c'est un rapport : du texte et de vrais graphiques, sur une page."
+  },
+  {
+   "t": 7.7,
+   "texte": "Au programme : à quoi il sert, comment le créer, l'enrichir, puis le partager et l'utiliser."
+  },
+  {
+   "t": 15.6,
+   "texte": "Première partie : à quoi sert un document ?"
+  },
+  {
+   "t": 19.5,
+   "texte": "Un exemple : le rapport trimestriel du marketing. Les titres découpent, le texte explique, les graphiques montrent."
+  },
+  {
+   "t": 28.7,
+   "texte": "Chaque graphique est une vraie question Metabase, calculée sur vos données, pas une image."
+  },
+  {
+   "t": 36.1,
+   "texte": "Un document raconte une analyse : bilan, étude, compte rendu, que l'équipe lit et commente."
+  },
+  {
+   "t": 43.4,
+   "texte": "Un tableau de bord sert à suivre des chiffres, avec des filtres et un abonnement par e-mail."
+  },
+  {
+   "t": 50.7,
+   "texte": "Un document, lui, explique les chiffres par du texte. On l'imprime ou on le partage."
+  },
+  {
+   "t": 57.6,
+   "texte": "Deuxième partie : créer un document."
+  },
+  {
+   "t": 61.4,
+   "texte": "Cliquez sur « Nouveau », puis sur « Document »."
+  },
+  {
+   "t": 65.9,
+   "texte": "Donnez-lui un titre : « Point ventes du trimestre »."
+  },
+  {
+   "t": 69.9,
+   "texte": "Puis écrivez votre texte, comme dans un traitement de texte."
+  },
+  {
+   "t": 76.0,
+   "texte": "Pour un graphique, tapez /, puis « Graphique », et cherchez une question.",
+   "texte_oral": "Pour un graphique, tapez une barre oblique, puis Graphique, et cherchez une question."
+  },
+  {
+   "t": 82.9,
+   "texte": "Le graphique est copié dans le document : la question d'origine reste inchangée."
+  },
+  {
+   "t": 89.4,
+   "texte": "Je clique sur « Sauvegarder ». Metabase demande où ranger le document : je choisis « Comportement client »."
+  },
+  {
+   "t": 99.2,
+   "texte": "Troisième partie : enrichir le document."
+  },
+  {
+   "t": 102.8,
+   "texte": "Le menu / sert aussi à la mise en forme : ici, un « Titre 1 ».",
+   "texte_oral": "Le menu barre oblique sert aussi à la mise en forme : ici, un Titre 1."
+  },
+  {
+   "t": 109.3,
+   "texte": "Un graphique sur place ? « Nouveau graphique », puis « Nouvelle Question »."
+  },
+  {
+   "t": 114.7,
+   "texte": "Montant moyen par « Moyen de paiement », puis « Enregistrer et utiliser »."
+  },
+  {
+   "t": 121.2,
+   "texte": "Ce graphique n'existe que dans ce document, pas dans vos collections."
+  },
+  {
+   "t": 126.6,
+   "texte": "Son menu sert à le modifier, ou à « Télécharger les résultats »."
+  },
+  {
+   "t": 131.4,
+   "texte": "Puis « Ajouter un texte d'accompagnement » pour commenter le graphique."
+  },
+  {
+   "t": 136.9,
+   "texte": "Et je clique sur « Sauvegarder »."
+  },
+  {
+   "t": 140.0,
+   "texte": "Quatrième partie : partager et utiliser."
+  },
+  {
+   "t": 143.6,
+   "texte": "Le voici dans sa collection : vos collègues qui y ont accès peuvent l'ouvrir."
+  },
+  {
+   "t": 150.7,
+   "texte": "Pour en discuter, ajoutez un commentaire sur une section."
+  },
+  {
+   "t": 155.7,
+   "texte": "Tapez @ pour mentionner un collègue, puis « Envoyer » : Mathieu Durand est prévenu par e-mail.",
+   "texte_oral": "Tapez arobase pour mentionner un collègue, puis Envoyer : Mathieu Durand est prévenu par e-mail."
+  },
+  {
+   "t": 164.2,
+   "texte": "Garder une copie ? Menu des trois points, puis « Imprimer le document »."
+  },
+  {
+   "t": 171.9,
+   "texte": "Imprimez sur papier, ou enregistrez-le en PDF."
+  },
+  {
+   "t": 175.9,
+   "texte": "Un administrateur peut aussi « Créer un lien public », puis « Copier le lien » pour l'envoyer."
+  },
+  {
+   "t": 183.0,
+   "texte": "Avec ce lien, n'importe qui lit le document, sans compte Metabase. Réservez-le aux données non sensibles."
+  },
+  {
+   "t": 191.3,
+   "texte": "Et l'abonnement ? On ne s'abonne pas à un document. Pour recevoir des chiffres par e-mail : abonnement à un tableau de bord, ou alerte sur une question."
+  },
+  {
+   "t": 203.3,
+   "texte": "Résumons : un document raconte une analyse et fait le lien entre texte et graphiques. Pour le créer : Nouveau, puis Document. Pour l'enrichir : le menu /. Pour le partager : collection, commentaires, impression, lien public.",
+   "texte_oral": "Résumons : un document raconte une analyse et fait le lien entre texte et graphiques. Pour le créer : Nouveau, puis Document. Pour l'enrichir : le menu barre oblique. Pour le partager : collection, commentaires, impression, lien public."
+  }
+ ]
+}

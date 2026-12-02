@@ -6,22 +6,251 @@
  "user": "demo@example.com",
  "password": "Demo-Pass-2026!",
  "locale": "fr-FR",
- "viewport": {"w": 1600, "h": 900},
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
  "dpr": 1.5,
  "chrome_ui_px": 87,
  "start": "/",
  "sans_bulle_url": true,
- "utilisateur": {"prenom": "Camille", "nom": "Laurent", "email_prefixe": "camille.laurent"},
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Laurent",
+  "email_prefixe": "camille.laurent"
+ },
  "montage": {
-  "duree": 230,
+  "duree": 221.02,
   "fond": "#4F9CE2",
   "fenetre_largeur": 1600,
   "fenetre_haut": 100,
   "ecart_ancres_min": 0.02,
   "zoom_point_fixe": true,
-  "fondu_fin": [400, 401],
-  "zooms": [],
-  "cartes": []
+  "fondu_fin": [
+   400,
+   401
+  ],
+  "zooms": [
+   [
+    61.25,
+    61.8,
+    64.44,
+    64.94,
+    1380,
+    120,
+    1.4
+   ],
+   [
+    76.96,
+    77.51,
+    83.64,
+    84.19,
+    380,
+    330,
+    1.4
+   ],
+   [
+    126.41,
+    126.91,
+    132.21,
+    132.71,
+    "auto",
+    null,
+    1.4
+   ],
+   [
+    155.06,
+    155.61,
+    159.48,
+    159.98,
+    1480,
+    150,
+    1.4
+   ],
+   [
+    168.04,
+    168.59,
+    175.13,
+    175.63,
+    1100,
+    120,
+    1.4
+   ],
+   [
+    177.74,
+    178.24,
+    180.3,
+    180.8,
+    "auto",
+    null,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/plan_fond.png",
+    "debut": 0,
+    "fin": 15.77,
+    "fondu": 0,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/plan_titre.png",
+    "debut": 0.25,
+    "fin": 15.77,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/plan_p1.png",
+    "debut": 8.92,
+    "fin": 15.77,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/plan_p2.png",
+    "debut": 10.44,
+    "fin": 15.77,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/plan_p3.png",
+    "debut": 11.22,
+    "fin": 15.77,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/plan_p4.png",
+    "debut": 12.78,
+    "fin": 15.77,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/sec1.png",
+    "debut": 15.77,
+    "fin": 19.29,
+    "fondu": 0.5,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/sec2.png",
+    "debut": 57.62,
+    "fin": 61.35,
+    "fondu": 0.5,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/sec3.png",
+    "debut": 99.47,
+    "fin": 102.57,
+    "fondu": 0.5,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/sec4.png",
+    "debut": 140.05,
+    "fin": 143.49,
+    "fondu": 0.5,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/comp_fond.png",
+    "debut": 43.5,
+    "fin": 57.62,
+    "fondu": 0,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/comp_doc.png",
+    "debut": 51.02,
+    "fin": 57.62,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/comp_tab.png",
+    "debut": 43.74,
+    "fin": 57.62,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/abo_fond.png",
+    "debut": 191.64,
+    "fin": 203.6,
+    "fondu": 0,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/abo_non.png",
+    "debut": 192.82,
+    "fin": 203.6,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/abo_a1.png",
+    "debut": 196.8,
+    "fin": 203.6,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/abo_a2.png",
+    "debut": 199.04,
+    "fin": 203.6,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/badge_public.png",
+    "debut": 183.12,
+    "fin": 191.19,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_fond.png",
+    "debut": 203.6,
+    "fin": 221.02,
+    "fondu": 0,
+    "fondu_entree": 0.45
+   },
+   {
+    "image": "cartes/recap_l1.png",
+    "debut": 204.8,
+    "fin": 221.02,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_l2.png",
+    "debut": 209.44,
+    "fin": 221.02,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_l3.png",
+    "debut": 212.78,
+    "fin": 221.02,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_l4.png",
+    "debut": 216.0,
+    "fin": 221.02,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   }
+  ],
+  "_cartes": "écrit par cartes.py (textes cartes_fr.json, instants instants.json > cartes) ; « debut » = fin du fondu d'entrée",
+  "_zooms": "écrits par recaler.py : ×1,4 à point fixe ; menu « Nouveau », menu « / », menu « … » du graphique (curseur), commentaire, boîte d'impression, « Partage public » (curseur)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",
