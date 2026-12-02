@@ -146,6 +146,8 @@ def texte_ecran(dossier):
             for s in re.findall(r'"([^"]{2,80})"', ligne): vus.add(s.strip())
             m = re.match(r'\s*-\s*(?:text|paragraph|heading[^:]*|cell|option|menuitem|button|link|tab)[^:]*:\s*(.+)$', ligne)
             if m and not m.group(1).startswith('-'): vus.add(m.group(1).strip().strip('"'))
+    # libellé suivi d'un badge chiffré (« Modifier les métadonnées 26% », complétude 0.65.8) : aussi visible sans le badge
+    vus |= {re.sub(r'\s+\d+\s?%$', '', v) for v in vus if re.search(r'\s\d+\s?%$', v)}
     return vus
 
 

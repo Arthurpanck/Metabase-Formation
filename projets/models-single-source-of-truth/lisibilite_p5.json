@@ -1,0 +1,32 @@
+{
+ "entree": "travail/r6/v12.mp4",
+ "sortie": "travail/r6/v13.mp4",
+ "gels": [],
+ "ralentis": [
+  {
+   "debut": 388.93,
+   "fin": 389.27,
+   "facteur": 1.8
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 355.167,
+   "t1": 355.467,
+   "duree": 0.8,
+   "a": [
+    1223,
+    245
+   ],
+   "b": [
+    443,
+    412
+   ],
+   "fond": "t0"
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ }
+}

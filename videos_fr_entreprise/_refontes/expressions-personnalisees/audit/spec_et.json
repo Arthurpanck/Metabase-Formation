@@ -1,0 +1,28 @@
+{
+ "entree": "sortie de audit/raccorder_et.py",
+ "sortie": "videos_fr_entreprise/_refontes/expressions-personnalisees/video.mp4",
+ "gels": [],
+ "ralentis": [
+  {
+   "debut": 249.57,
+   "fin": 250.03,
+   "facteur": 2.0
+  },
+  {
+   "debut": 255.07,
+   "fin": 255.73,
+   "facteur": 1.6
+  }
+ ],
+ "repliques": [
+  {
+   "t": 243.85,
+   "clip": "videos_fr_entreprise/_refontes/expressions-personnalisees/audit/clips/f3b_on_visualise.mp3",
+   "decalage": 0.0
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ }
+}

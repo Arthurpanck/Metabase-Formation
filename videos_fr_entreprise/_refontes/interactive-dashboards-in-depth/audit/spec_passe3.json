@@ -1,0 +1,25 @@
+{
+ "entree": "passe 2, images 10774-10785 remplacées par 10773 (ffmpeg freezeframes)",
+ "sortie": "videos_fr_entreprise/_refontes/interactive-dashboards-in-depth/video.mp4",
+ "gels": [],
+ "ralentis": [],
+ "trajets": [
+  {
+   "t0": 291.167,
+   "t1": 291.2,
+   "duree": 0.9,
+   "a": [
+    1804,
+    1036
+   ],
+   "b": [
+    276,
+    94
+   ]
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ }
+}
