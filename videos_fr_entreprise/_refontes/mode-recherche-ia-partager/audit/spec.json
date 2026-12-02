@@ -1,0 +1,212 @@
+{
+ "entree": "videos_fr_entreprise/_refontes/mode-recherche-ia-partager/video.mp4",
+ "sortie": "travail/a3/l2-trompeurs-recherche/recherche/sortie2.mp4",
+ "ralentis": [
+  {
+   "debut": 182.67,
+   "fin": 183.73,
+   "facteur": 2.0
+  },
+  {
+   "debut": 189.17,
+   "fin": 189.6,
+   "facteur": 1.6
+  },
+  {
+   "debut": 194.47,
+   "fin": 194.83,
+   "facteur": 2.6
+  },
+  {
+   "debut": 196.1,
+   "fin": 196.45,
+   "facteur": 2.0
+  },
+  {
+   "debut": 203.583,
+   "fin": 203.75,
+   "facteur": 0.02
+  },
+  {
+   "debut": 218.17,
+   "fin": 218.43,
+   "facteur": 1.35
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 187.683,
+   "t1": 188.35,
+   "duree": 1.42,
+   "a": [
+    454,
+    333
+   ],
+   "b": [
+    1798,
+    333
+   ],
+   "fond": "t0",
+   "sprite": "curseur"
+  },
+  {
+   "t0": 192.95,
+   "t1": 193.317,
+   "duree": 0.97,
+   "a": [
+    1667,
+    524
+   ],
+   "b": [
+    829,
+    401
+   ],
+   "fond": "t0",
+   "sprite": "curseur"
+  },
+  {
+   "t0": 195.35,
+   "t1": 195.58,
+   "duree": 1.71,
+   "a": [
+    1455,
+    937
+   ],
+   "b": [
+    61,
+    38
+   ],
+   "fond": "t0",
+   "sprite": "curseur"
+  },
+  {
+   "t0": 204.1,
+   "t1": 204.4,
+   "duree": 0.86,
+   "a": [
+    815,
+    649
+   ],
+   "b": [
+    195,
+    277
+   ],
+   "sprite": "curseur",
+   "fond": "t0"
+  },
+  {
+   "t0": 204.633,
+   "t1": 204.667,
+   "duree": 0.6,
+   "a": [
+    195,
+    277
+   ],
+   "b": [
+    230,
+    392
+   ],
+   "fond": "t0",
+   "sprite": "curseur"
+  },
+  {
+   "t0": 204.833,
+   "t1": 205.033,
+   "duree": 0.5,
+   "a": [
+    230,
+    392
+   ],
+   "b": [
+    230,
+    430
+   ],
+   "fond": "t0",
+   "sprite": "curseur"
+  },
+  {
+   "t0": 206.12,
+   "t1": 206.72,
+   "duree": 1.27,
+   "a": [
+    231,
+    430
+   ],
+   "b": [
+    1279,
+    971
+   ],
+   "sprite": "curseur"
+  }
+ ],
+ "gels": [
+  {
+   "t": 188.5,
+   "duree": 0.4
+  },
+  {
+   "t": 188.95,
+   "duree": 0.6
+  },
+  {
+   "t": 189.63,
+   "duree": 0.3
+  },
+  {
+   "t": 193.7,
+   "duree": 0.3
+  },
+  {
+   "t": 194.9,
+   "duree": 0.4
+  },
+  {
+   "t": 195.623,
+   "duree": 0.3
+  },
+  {
+   "t": 196.5,
+   "duree": 0.3
+  },
+  {
+   "t": 197.0,
+   "duree": 1.0
+  },
+  {
+   "t": 203.567,
+   "duree": 0.167
+  },
+  {
+   "t": 204.45,
+   "duree": 0.4
+  },
+  {
+   "t": 204.6,
+   "duree": 0.5
+  },
+  {
+   "t": 204.7,
+   "duree": 0.5
+  },
+  {
+   "t": 205.067,
+   "duree": 0.4
+  },
+  {
+   "t": 206.8,
+   "duree": 0.4
+  },
+  {
+   "t": 218.5,
+   "duree": 0.3
+  }
+ ],
+ "deplacer_voix": [
+  {
+   "debut": 195.3,
+   "fin": 196.9,
+   "vers": 196.5
+  }
+ ],
+ "_doc": "Audit A3b : spec outils/montage/figer_ralentir.py appliquée à la livraison L2 (222,93 s) ; puis volume +3,0 dB (piste mono), vidéo copiée."
+}
