@@ -584,5 +584,83 @@
   "controle_apres": "J 'exécute. Puis moins. Et j 'exécute. Voilà pour le regroupement temporel.",
   "fin_mesuree_whisper": 1.81,
   "fichier": "3-avance/06 - Regroupement temporel en SQL dans Metabase - année, trimestre, mois.mp4"
+ },
+ "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4": {
+  "duree": 362.333,
+  "parole": 360.25,
+  "fin_origine": 358.83,
+  "fin_fixe": 359.03,
+  "derniere_action": 359.13,
+  "detail_derniere_image": 0.73,
+  "silences": [
+   [
+    340.59,
+    343.91
+   ],
+   [
+    355.23,
+    359.69
+   ]
+  ],
+  "derniers_mots": "mais ce filtre sera limité. Une seule valeur à la fois. À bientôt !",
+  "mode": "remplacer",
+  "coupe_origine": 358.667,
+  "image_fixe": 358.667,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 358.667,
+  "fin": 361.933,
+  "fin_apres_parole": 1.68,
+  "retire": 3.67,
+  "vignette": 163.05,
+  "titre_miniature": "Relier un filtre\nà une question SQL",
+  "playlist_miniature": "Avancé",
+  "effacer": null,
+  "duree_avant": 362.333,
+  "duree_apres": 364.433,
+  "lufs_avant": -16.2,
+  "lufs_apres": -16.2,
+  "controle_ressemblance": 0.923,
+  "controle_avant": "Seules valeurs à la fois. À bientôt !",
+  "controle_apres": "Seule valeur à la fois. À bientôt !",
+  "fin_mesuree_whisper": 1.28,
+  "fichier": "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4"
+ },
+ "3-avance/08 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4": {
+  "duree": 48.1,
+  "parole": 37.48,
+  "fin_origine": 38.1,
+  "fin_fixe": 39.0,
+  "derniere_action": 39.8,
+  "detail_derniere_image": 3.94,
+  "silences": [
+   [
+    31.72,
+    33.84
+   ]
+  ],
+  "derniers_mots": "choisissent leurs valeurs. L 'extrait et ses paramètres se réutilisent dans d 'autres requêtes.",
+  "mode": "remplacer",
+  "coupe_origine": 37.933,
+  "image_fixe": 37.933,
+  "retraits": [],
+  "silence_retire": 0.0,
+  "coupe": 37.933,
+  "fin": 39.167,
+  "fin_apres_parole": 1.69,
+  "retire": 10.17,
+  "vignette": 33.67,
+  "titre_miniature": "Extraits SQL avec paramètres",
+  "playlist_miniature": "Avancé",
+  "effacer": null,
+  "duree_avant": 48.1,
+  "duree_apres": 41.7,
+  "lufs_avant": -16.1,
+  "lufs_apres": -16.1,
+  "controle_ressemblance": 1.0,
+  "controle_avant": "L 'extrait et ses paramètres se réutilisent dans d 'autres requêtes.",
+  "controle_apres": "L 'extrait et ses paramètres se réutilisent dans d 'autres requêtes.",
+  "fin_mesuree_whisper": 1.88,
+  "fichier": "3-avance/08 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4"
  }
 }
