@@ -1,0 +1,267 @@
+{
+ "_doc": "Création originale (fusion des vidéos Avancé 14 et 15, refilmée en mode clair) : ce storyboard est la RÉFÉRENCE DE TEMPO. t / fin = créneau de chaque réplique (s) ; texte_en = intention avec les libellés ANGLAIS officiels (pivot de glossaire.py) ; intention_fr = ce que la voix doit faire passer. Après la voix, les actions sont recalées sur les mots prononcés.",
+ "source": null,
+ "creation": true,
+ "duree": 215.0,
+ "plans": [
+  {
+   "debut": 0,
+   "fin": 19.0,
+   "plan": "carte de titre + schéma : tables brutes -> transformation -> table -> questions"
+  },
+  {
+   "debut": 19.0,
+   "fin": 58.2,
+   "plan": "Studio de données : nouvelle transformation SQL, variable de table, aperçu, enregistrement"
+  },
+  {
+   "debut": 58.2,
+   "fin": 94.2,
+   "plan": "exécution, table produite, question Résumer par Category"
+  },
+  {
+   "debut": 94.2,
+   "fin": 117.0,
+   "plan": "Ventes par jour (dépend de commandes_nettoyees) : exécuter en amont, ordre"
+  },
+  {
+   "debut": 117.0,
+   "fin": 139.4,
+   "plan": "tag quotidien, Job quotidien à 6:00, ordre"
+  },
+  {
+   "debut": 139.4,
+   "fin": 168.0,
+   "plan": "index B-Tree sur Created At : En attente -> Réussi"
+  },
+  {
+   "debut": 168.0,
+   "fin": 205.0,
+   "plan": "incrémental : Created At, lookback 3 jours, clé de fusion ID, exécution"
+  },
+  {
+   "debut": 205.0,
+   "fin": 215.0,
+   "plan": "carte de résumé"
+  }
+ ],
+ "phrases": [
+  {
+   "t": 0.4,
+   "fin": 7.6,
+   "texte_en": "A transform is a SQL query that Metabase runs for you, and writes the result as a real table in your database.",
+   "intention_fr": "Définition : une transformation = une requête (SQL) que Metabase exécute pour vous ; le résultat est écrit comme une VRAIE table dans votre base de données. Carte : tables brutes -> transformation -> nouvelle table.",
+   "actions": []
+  },
+  {
+   "t": 7.9,
+   "fin": 15.4,
+   "texte_en": "A question or a model recomputes its results every time; a transform prepares the data once, and everyone reuses the table.",
+   "intention_fr": "Différence en une phrase avec une question / un modèle : eux recalculent à chaque affichage ; la transformation prépare les données une fois, stockées, réutilisées par tous (questions, tableaux de bord).",
+   "actions": []
+  },
+  {
+   "t": 15.7,
+   "fin": 18.8,
+   "texte_en": "Let's build one.",
+   "intention_fr": "Transition courte : voyons comment en créer une.",
+   "actions": []
+  },
+  {
+   "t": 19.3,
+   "fin": 25.0,
+   "texte_en": "Transforms live in the Data Studio: open the app menu, then Data Studio, then Transforms.",
+   "intention_fr": "Où : le Studio de données, depuis le menu des applications (icône en haut à droite), puis « Transformation des données ».",
+   "actions": []
+  },
+  {
+   "t": 25.4,
+   "fin": 30.2,
+   "texte_en": "Here's the list of transforms. Click New, then SQL query.",
+   "intention_fr": "La liste des transformations (une existe déjà : « Ventes par jour »). « Nouveau » puis « Requête SQL ».",
+   "actions": []
+  },
+  {
+   "t": 30.6,
+   "fin": 37.3,
+   "texte_en": "Pick the database, and paste the query: it joins each order to its product to add the category.",
+   "intention_fr": "La base « Entrepôt de données » est choisie ; on colle la requête : elle relie chaque commande à son produit pour ajouter la catégorie (nettoyage).",
+   "actions": []
+  },
+  {
+   "t": 37.6,
+   "fin": 46.2,
+   "texte_en": "The source table is written in double braces: it's a Table variable, mapped to Orders. This is what makes incremental processing possible later.",
+   "intention_fr": "{{orders}} entre doubles accolades = variable de type « Table », reliée à la table Orders (panneau Variables). Utile plus tard pour le traitement incrémental en SQL. Clics : icône Variables, Type de variable -> Table, Orders.",
+   "actions": []
+  },
+  {
+   "t": 46.6,
+   "fin": 51.3,
+   "texte_en": "Run it to preview the result.",
+   "intention_fr": "Un clic sur Exécuter (▶) donne un aperçu du résultat : les commandes avec leur catégorie.",
+   "actions": []
+  },
+  {
+   "t": 51.6,
+   "fin": 58.2,
+   "texte_en": "Save it: give it a name, Cleaned orders, and the name of the table to create in the database.",
+   "intention_fr": "Enregistrer (« Sauvegarder ») : un nom, « Commandes nettoyées », et le nom de la table à créer dans la base, commandes_nettoyees.",
+   "actions": []
+  },
+  {
+   "t": 58.6,
+   "fin": 64.2,
+   "texte_en": "It's saved, but the table doesn't exist yet. Go to Run, then Run now.",
+   "intention_fr": "Enregistrée, mais la table n'existe pas encore : onglet « Exécuter », puis « Exécuter maintenant ».",
+   "actions": []
+  },
+  {
+   "t": 64.6,
+   "fin": 68.6,
+   "texte_en": "Metabase runs the query and writes the result to the database.",
+   "intention_fr": "Metabase lance la requête et écrit le résultat dans la base. Succès.",
+   "actions": []
+  },
+  {
+   "t": 69.0,
+   "fin": 75.0,
+   "texte_en": "In Settings, the target shows the table produced: click it to open it.",
+   "intention_fr": "Onglet « Paramètres » : « Cible de la transformation » indique la table produite ; un clic l'ouvre.",
+   "actions": []
+  },
+  {
+   "t": 75.3,
+   "fin": 81.0,
+   "texte_en": "It's a table like any other, with each order's category.",
+   "intention_fr": "C'est une vraie table, comme les autres, avec la catégorie de chaque commande.",
+   "actions": []
+  },
+  {
+   "t": 81.3,
+   "fin": 90.0,
+   "texte_en": "So you can use it in a question: Summarize, grouped by category. Here's the number of orders per category.",
+   "intention_fr": "On s'en sert dans une question : « Résumer », regroupé par Category -> le nombre de commandes par catégorie (graphique en barres).",
+   "actions": []
+  },
+  {
+   "t": 90.4,
+   "fin": 93.8,
+   "texte_en": "Now let's chain transforms.",
+   "intention_fr": "Transition : enchaîner des transformations.",
+   "actions": []
+  },
+  {
+   "t": 94.3,
+   "fin": 102.0,
+   "texte_en": "A transform can also start from another transform's table: Daily sales reads the commandes_nettoyees table.",
+   "intention_fr": "Une transformation peut partir de la table d'une autre : « Ventes par jour » lit la table commandes_nettoyees (curseur sur le nom dans le SQL).",
+   "actions": []
+  },
+  {
+   "t": 102.3,
+   "fin": 110.2,
+   "texte_en": "Metabase detects this link on its own. In Run, the menu can also run the upstream transforms.",
+   "intention_fr": "Metabase repère seul la dépendance. Onglet « Exécuter », la flèche à côté de « Exécuter maintenant » : exécuter aussi les transformations en amont (ou en aval).",
+   "actions": []
+  },
+  {
+   "t": 110.5,
+   "fin": 117.0,
+   "texte_en": "They run in the right order: first Cleaned orders, then Daily sales.",
+   "intention_fr": "Confirmation : elles s'exécutent dans le bon ordre, d'abord « Commandes nettoyées », puis « Ventes par jour ». « Tout exécuter ». Utile pour réexécuter une chaîne.",
+   "actions": []
+  },
+  {
+   "t": 117.4,
+   "fin": 124.2,
+   "texte_en": "To schedule them, use tags. Let's add the daily tag here; Cleaned orders has it too.",
+   "intention_fr": "Planifier : avec des tags. On ajoute le tag « quotidien » à « Ventes par jour » ; dire honnêtement que « Commandes nettoyées » l'a aussi (posé hors champ).",
+   "actions": []
+  },
+  {
+   "t": 124.5,
+   "fin": 131.2,
+   "texte_en": "In the Jobs tab, the daily job runs every day all transforms with that tag.",
+   "intention_fr": "Onglet « Exécutions » (icône horloge) : le « Job quotidien » exécute chaque jour toutes les transformations qui portent ce tag.",
+   "actions": []
+  },
+  {
+   "t": 131.5,
+   "fin": 139.0,
+   "texte_en": "Set the time, say 6 a.m. The transforms run in dependency order.",
+   "intention_fr": "On règle l'heure, 6:00 (du matin). En bas : les transformations seront exécutées dans cet ordre, celui des dépendances.",
+   "actions": []
+  },
+  {
+   "t": 139.4,
+   "fin": 146.2,
+   "texte_en": "Back to Cleaned orders. To speed up queries on a big table, add an index.",
+   "intention_fr": "Retour à « Commandes nettoyées ». Pour accélérer les requêtes sur une grosse table : un index. Onglet « Index », « Créer un index ».",
+   "actions": []
+  },
+  {
+   "t": 146.5,
+   "fin": 155.8,
+   "texte_en": "A name, the B-Tree type, which suits most cases, and the most filtered column: the order date.",
+   "intention_fr": "Un nom, le type B-Tree (convient à la plupart des cas), et la colonne la plus filtrée : la date de commande (Created At). « Créer un index ».",
+   "actions": []
+  },
+  {
+   "t": 156.1,
+   "fin": 160.2,
+   "texte_en": "The index is pending: it's built at the next run.",
+   "intention_fr": "Statut « En attente » : l'index sera créé à la prochaine exécution.",
+   "actions": []
+  },
+  {
+   "t": 160.5,
+   "fin": 167.8,
+   "texte_en": "Let's run it… and the index is in place.",
+   "intention_fr": "On exécute (Exécuter maintenant) … onglet Index : « Réussi ».",
+   "actions": []
+  },
+  {
+   "t": 168.1,
+   "fin": 176.2,
+   "texte_en": "By default, each run recomputes the whole table. In Settings, turn on Only process new data.",
+   "intention_fr": "Par défaut chaque exécution recalcule toute la table. « Paramètres » -> « Traiter uniquement les nouvelles données » (transformation incrémentale).",
+   "actions": []
+  },
+  {
+   "t": 176.5,
+   "fin": 182.2,
+   "texte_en": "Choose the field that identifies new rows: the order date.",
+   "intention_fr": "« Champ à vérifier pour les nouvelles valeurs » : la date de commande (Created At).",
+   "actions": []
+  },
+  {
+   "t": 182.5,
+   "fin": 191.2,
+   "texte_en": "Some data arrives late. The lookback window reprocesses the last few days too: here, three days.",
+   "intention_fr": "Données en retard : la « Fenêtre de lookback » retraite aussi les derniers jours déjà vus ; ici 3 jours.",
+   "actions": []
+  },
+  {
+   "t": 191.5,
+   "fin": 199.2,
+   "texte_en": "And the merge key: an order already present is replaced instead of duplicated.",
+   "intention_fr": "« Clé de fusion » = ID : une commande déjà présente est remplacée, pas dupliquée.",
+   "actions": []
+  },
+  {
+   "t": 199.5,
+   "fin": 204.8,
+   "texte_en": "From now on, each run only processes what's new.",
+   "intention_fr": "Exécuter maintenant : désormais seules les nouveautés (et les 3 derniers jours) sont traitées.",
+   "actions": []
+  },
+  {
+   "t": 205.2,
+   "fin": 214.5,
+   "texte_en": "To sum up: a transform prepares your data once; Metabase writes the table, runs it in the right order, on schedule, without recomputing everything.",
+   "intention_fr": "Carte de résumé (4 points) : préparer une fois -> une vraie table ; dépendances et ordre ; planification par tags ; index et incrémental (lookback).",
+   "actions": []
+  }
+ ]
+}

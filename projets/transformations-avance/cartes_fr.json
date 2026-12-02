@@ -1,0 +1,20 @@
+{
+ "titre": "Les transformations dans Metabase",
+ "schema": [
+  ["Tables brutes", "orders, products"],
+  ["Transformation", "une requête SQL"],
+  ["Nouvelle table", "dans votre base"],
+  ["Questions", "et tableaux de bord"]
+ ],
+ "comparaison": {
+  "question": "Question, modèle : recalculés à chaque affichage",
+  "transformation": "Transformation : préparée une fois, stockée"
+ },
+ "resume_titre": "En résumé",
+ "resume": [
+  "Une requête SQL qui écrit une vraie table",
+  "Les dépendances exécutées dans le bon ordre",
+  "Une planification par tags",
+  "Plus rapide : index et traitement incrémental"
+ ]
+}

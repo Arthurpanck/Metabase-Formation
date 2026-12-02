@@ -1,0 +1,265 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (créneaux du storyboard) ; \\n = retour à la ligne (≤ 42 car./ligne, 2 lignes max) ; mêmes textes que script_fr.json (« » conservés pour le contrôle).",
+ "sous_titres": [
+  [
+   0.4,
+   5.3,
+   "Une transformation, c'est une requête SQL\nque Metabase exécute"
+  ],
+  [
+   5.3,
+   7.6,
+   "pour remplir une vraie table."
+  ],
+  [
+   7.9,
+   12.6,
+   "Une question ou un modèle\nse recalcule à chaque affichage ;"
+  ],
+  [
+   12.6,
+   15.4,
+   "ici, on prépare une fois, pour tous."
+  ],
+  [
+   15.7,
+   18.8,
+   "Voyons comment en créer une."
+  ],
+  [
+   19.3,
+   25.0,
+   "En haut à droite : « Studio de données »,\npuis « Transformation des données »."
+  ],
+  [
+   25.4,
+   30.2,
+   "Voici la liste des transformations.\n« Nouveau », puis « Requête SQL »."
+  ],
+  [
+   30.6,
+   35.3,
+   "On colle la requête : elle relie\nchaque commande à son produit,"
+  ],
+  [
+   35.3,
+   37.3,
+   "pour ajouter la catégorie."
+  ],
+  [
+   37.6,
+   42.9,
+   "Entre doubles accolades, la source :\nune variable de type « Table »,"
+  ],
+  [
+   42.9,
+   46.2,
+   "reliée à Orders.\nUtile pour l'incrémental."
+  ],
+  [
+   46.6,
+   51.3,
+   "On exécute : voici l'aperçu,\nchaque commande avec sa catégorie."
+  ],
+  [
+   51.6,
+   55.1,
+   "« Sauvegarder » : un nom,\n« Commandes nettoyées »,"
+  ],
+  [
+   55.1,
+   58.2,
+   "puis le nom de la table\nà créer dans la base."
+  ],
+  [
+   58.6,
+   60.9,
+   "La table n'existe pas encore :"
+  ],
+  [
+   60.9,
+   64.2,
+   "« Exécuter », puis\n« Exécuter maintenant »."
+  ],
+  [
+   64.6,
+   68.6,
+   "Metabase exécute la requête\net écrit la table."
+  ],
+  [
+   69.0,
+   72.8,
+   "Dans « Paramètres »,\nla « Cible de la transformation »"
+  ],
+  [
+   72.8,
+   75.0,
+   "est la table créée. Ouvrons-la."
+  ],
+  [
+   75.3,
+   81.0,
+   "C'est une table comme les autres,\navec la catégorie de chaque commande."
+  ],
+  [
+   81.3,
+   87.3,
+   "Elle s'utilise donc dans une question :\n« Résumer », regroupé par catégorie."
+  ],
+  [
+   87.3,
+   90.0,
+   "Voici les commandes par catégorie."
+  ],
+  [
+   90.4,
+   93.8,
+   "Enchaînons maintenant\ndes transformations."
+  ],
+  [
+   94.3,
+   98.6,
+   "Une transformation peut partir\nde la table d'une autre :"
+  ],
+  [
+   98.6,
+   102.0,
+   "« Ventes par jour »\nlit commandes_nettoyees."
+  ],
+  [
+   102.3,
+   104.6,
+   "Metabase repère seul ce lien."
+  ],
+  [
+   104.6,
+   110.2,
+   "Sous « Exécuter », on peut lancer aussi\nles transformations en amont."
+  ],
+  [
+   110.5,
+   113.8,
+   "Dans le bon ordre :\n« Commandes nettoyées »,"
+  ],
+  [
+   113.8,
+   117.0,
+   "puis « Ventes par jour ».\n« Tout exécuter »."
+  ],
+  [
+   117.4,
+   121.3,
+   "Pour planifier, des tags :\non ajoute « quotidien »."
+  ],
+  [
+   121.3,
+   124.2,
+   "« Commandes nettoyées »\nle porte aussi."
+  ],
+  [
+   124.5,
+   128.9,
+   "Dans « Exécutions », le « Job quotidien »\nlance chaque jour"
+  ],
+  [
+   128.9,
+   131.2,
+   "les transformations de ce tag."
+  ],
+  [
+   131.5,
+   134.2,
+   "On règle l'heure : « 6:00 »."
+  ],
+  [
+   134.2,
+   139.0,
+   "En bas, l'ordre d'exécution\nsuit les dépendances."
+  ],
+  [
+   139.4,
+   141.8,
+   "Retour à « Commandes nettoyées »."
+  ],
+  [
+   141.8,
+   146.2,
+   "Pour accélérer les requêtes\nsur une grosse table : un index."
+  ],
+  [
+   146.5,
+   151.3,
+   "Un nom, le type « B-Tree »,\nadapté à la plupart des cas,"
+  ],
+  [
+   151.3,
+   155.8,
+   "et la colonne la plus filtrée :\nla date de commande."
+  ],
+  [
+   156.1,
+   160.2,
+   "« En attente » : il sera créé\nà la prochaine exécution."
+  ],
+  [
+   160.5,
+   163.5,
+   "On lance « Exécuter maintenant »…"
+  ],
+  [
+   163.5,
+   167.8,
+   "et dans « Index »,\nle statut passe à « Réussi »."
+  ],
+  [
+   168.1,
+   172.8,
+   "Par défaut, tout est recalculé.\nDans « Paramètres », on active"
+  ],
+  [
+   172.8,
+   176.2,
+   "« Traiter uniquement\nles nouvelles données »."
+  ],
+  [
+   176.5,
+   182.2,
+   "Le champ qui signale les nouvelles\nlignes : ici, la date de commande."
+  ],
+  [
+   182.5,
+   187.2,
+   "Certaines données arrivent en retard :\nla fenêtre de lookback"
+  ],
+  [
+   187.2,
+   191.2,
+   "retraite aussi les derniers jours.\nIci, trois jours."
+  ],
+  [
+   191.5,
+   194.2,
+   "Et la « Clé de fusion » : l'ID."
+  ],
+  [
+   194.2,
+   199.2,
+   "Une commande déjà présente\nest remplacée, pas dupliquée."
+  ],
+  [
+   199.5,
+   204.8,
+   "Désormais, chaque exécution\nne traite que les nouvelles données."
+  ],
+  [
+   205.2,
+   210.3,
+   "En résumé : une table préparée une fois,\nexécutée dans le bon ordre,"
+  ],
+  [
+   210.3,
+   214.5,
+   "planifiée par tags,\naccélérée par index et incrémental."
+  ]
+ ]
+}

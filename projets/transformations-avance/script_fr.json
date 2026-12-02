@@ -1,0 +1,132 @@
+{
+ "_doc": "Création originale rédigée en voyant l'écran FR réel (captures --debug --explore, planches contexte) ; t = début de réplique = t du storyboard ; créneaux = t/fin du storyboard (≈ 9-13,5 car./s lus) ; les « » marquent des libellés visibles à l'écran à ce moment et sont retirés du texte lu ; texte_oral : « commandes_nettoyees » lu « la table commandes nettoyées », « 6:00 » lu « 6 heures du matin », « ID » lu « l'identifiant » ; Created At est dit « la date de commande » ; le tag « quotidien » de « Commandes nettoyées » a été posé hors champ (dit honnêtement : « le porte aussi »).",
+ "repliques": [
+  {
+   "t": 0.4,
+   "texte": "Une transformation, c'est une requête SQL que Metabase exécute pour remplir une vraie table."
+  },
+  {
+   "t": 7.9,
+   "texte": "Une question ou un modèle se recalcule à chaque affichage ; ici, on prépare une fois, pour tous."
+  },
+  {
+   "t": 15.7,
+   "texte": "Voyons comment en créer une."
+  },
+  {
+   "t": 19.3,
+   "texte": "En haut à droite : « Studio de données », puis « Transformation des données »."
+  },
+  {
+   "t": 25.4,
+   "texte": "Voici la liste des transformations. « Nouveau », puis « Requête SQL »."
+  },
+  {
+   "t": 30.6,
+   "texte": "On colle la requête : elle relie chaque commande à son produit, pour ajouter la catégorie."
+  },
+  {
+   "t": 37.6,
+   "texte": "Entre doubles accolades, la source : une variable de type « Table », reliée à Orders. Utile pour l'incrémental."
+  },
+  {
+   "t": 46.6,
+   "texte": "On exécute : voici l'aperçu, chaque commande avec sa catégorie."
+  },
+  {
+   "t": 51.6,
+   "texte": "« Sauvegarder » : un nom, « Commandes nettoyées », puis le nom de la table à créer dans la base."
+  },
+  {
+   "t": 58.6,
+   "texte": "La table n'existe pas encore : « Exécuter », puis « Exécuter maintenant »."
+  },
+  {
+   "t": 64.6,
+   "texte": "Metabase exécute la requête et écrit la table."
+  },
+  {
+   "t": 69.0,
+   "texte": "Dans « Paramètres », la « Cible de la transformation » est la table créée. Ouvrons-la."
+  },
+  {
+   "t": 75.3,
+   "texte": "C'est une table comme les autres, avec la catégorie de chaque commande."
+  },
+  {
+   "t": 81.3,
+   "texte": "Elle s'utilise donc dans une question : « Résumer », regroupé par catégorie. Voici les commandes par catégorie."
+  },
+  {
+   "t": 90.4,
+   "texte": "Enchaînons maintenant des transformations."
+  },
+  {
+   "t": 94.3,
+   "texte": "Une transformation peut partir de la table d'une autre : « Ventes par jour » lit commandes_nettoyees.",
+   "texte_oral": "Une transformation peut partir de la table d'une autre : Ventes par jour lit commandes nettoyées."
+  },
+  {
+   "t": 102.3,
+   "texte": "Metabase repère seul ce lien. Sous « Exécuter », on peut lancer aussi les transformations en amont."
+  },
+  {
+   "t": 110.5,
+   "texte": "Dans le bon ordre : « Commandes nettoyées », puis « Ventes par jour ». « Tout exécuter »."
+  },
+  {
+   "t": 117.4,
+   "texte": "Pour planifier, des tags : on ajoute « quotidien ». « Commandes nettoyées » le porte aussi."
+  },
+  {
+   "t": 124.5,
+   "texte": "Dans « Exécutions », le « Job quotidien » lance chaque jour les transformations de ce tag."
+  },
+  {
+   "t": 131.5,
+   "texte": "On règle l'heure : « 6:00 ». En bas, l'ordre d'exécution suit les dépendances.",
+   "texte_oral": "On règle l'heure : 6 heures du matin. En bas, l'ordre d'exécution suit les dépendances."
+  },
+  {
+   "t": 139.4,
+   "texte": "Retour à « Commandes nettoyées ». Pour accélérer les requêtes sur une grosse table : un index."
+  },
+  {
+   "t": 146.5,
+   "texte": "Un nom, le type « B-Tree », adapté à la plupart des cas, et la colonne la plus filtrée : la date de commande."
+  },
+  {
+   "t": 156.1,
+   "texte": "« En attente » : il sera créé à la prochaine exécution."
+  },
+  {
+   "t": 160.5,
+   "texte": "On lance « Exécuter maintenant »… et dans « Index », le statut passe à « Réussi »."
+  },
+  {
+   "t": 168.1,
+   "texte": "Par défaut, tout est recalculé. Dans « Paramètres », on active « Traiter uniquement les nouvelles données »."
+  },
+  {
+   "t": 176.5,
+   "texte": "Le champ qui signale les nouvelles lignes : ici, la date de commande."
+  },
+  {
+   "t": 182.5,
+   "texte": "Certaines données arrivent en retard : la fenêtre de lookback retraite aussi les derniers jours. Ici, trois jours."
+  },
+  {
+   "t": 191.5,
+   "texte": "Et la « Clé de fusion » : l'ID. Une commande déjà présente est remplacée, pas dupliquée.",
+   "texte_oral": "Et la Clé de fusion : l'identifiant. Une commande déjà présente est remplacée, pas dupliquée."
+  },
+  {
+   "t": 199.5,
+   "texte": "Désormais, chaque exécution ne traite que les nouvelles données."
+  },
+  {
+   "t": 205.2,
+   "texte": "En résumé : une table préparée une fois, exécutée dans le bon ordre, planifiée par tags, accélérée par index et incrémental."
+  }
+ ]
+}
