@@ -1,0 +1,46 @@
+{
+ "slug": "customize-your-charts",
+ "titre": "Personnaliser un graphique Metabase : formats, séries, axes, couleurs",
+ "titre_miniature": "Personnaliser\nun graphique",
+ "playlist": "Débutant",
+ "rang_propose": 9,
+ "justification_rang": "Juste après « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (n° 08) et avant les vidéos consacrées à un seul graphique (barres n° 09 et 10, anneau n° 11, camembert n° 12, cartes d'indicateurs n° 14). On choisit d'abord son graphique, puis on apprend où sont les réglages et lesquels changent selon le type ; les vidéos 09 à 14 deviennent alors des approfondissements, au lieu de redécouvrir chacune la roue dentée. Les prérequis réels (poser une question, « Résumer », un graphique enregistré) sont tous vus avant (n° 05 à 08). La vidéo renvoie au camembert lisible (n° 12) et prépare les cartes d'indicateurs (n° 14) et le tableau de bord (n° 15), qui reprend ses cartes personnalisées. Les vidéos 09 à 25 passent au rang suivant.",
+ "description": "Où sont les réglages d'un graphique Metabase, et lesquels changent selon le type : format des nombres, séries, couleurs, axes, repères et mise en forme conditionnelle, sur une revue mensuelle des ventes.\n\nDans cette vidéo :\n• La roue dentée et ses onglets : Données, Affichage, Axes (barres), Colonnes et Mise en forme conditionnelle (tableau)\n• Format des nombres : devise en euros, décimales, séparateurs, pourcentage pour un taux\n• Ajouter une série, la renommer, la passer en courbe sur un second axe, changer sa couleur, empiler à 100 %\n• Ligne d'objectif, courbe de tendance, valeurs sur les points, libellés et échelle des axes\n• Tableau : masquer et renommer une colonne, mini diagramme en barres, règles de couleur (couleur unique, plage de couleurs)\n• Camembert et carte Nombre : leurs propres onglets, couleurs conditionnelles\n• Les formats par défaut de toute l'équipe : Admin, Localisation\n\nÀ voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 08)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/visualizing-results ; https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts ; https://www.metabase.com/docs/latest/questions/visualizations/table ; https://www.metabase.com/docs/latest/configuring-metabase/localization\n\n#Metabase #DataViz #Graphiques #AnalyseDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#DataViz",
+  "#Graphiques",
+  "#AnalyseDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/questions/visualizations/visualizing-results",
+  "https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts",
+  "https://www.metabase.com/docs/latest/questions/visualizations/table",
+  "https://www.metabase.com/docs/latest/questions/visualizations/numbers",
+  "https://www.metabase.com/docs/latest/questions/visualizations/pie-or-donut-chart",
+  "https://www.metabase.com/docs/latest/configuring-metabase/localization"
+ ],
+ "prerequis": [
+  "Résumer des données dans Metabase : nombre, somme, cumul, par date",
+  "Choisir le bon graphique dans Metabase : 4 familles de visualisation"
+ ],
+ "pro_enterprise": false,
+ "duree_s": 438.83,
+ "duree": "7:19",
+ "version_metabase": "0.65.8 (mirror.gcr.io/metabase/metabase:latest, édition libre, interface en français)",
+ "remplace": [],
+ "ecarts_connus": [
+  "Dès le premier réglage, Metabase remplace le titre par un titre automatique (« Démarré depuis … », « Somme de Montant par Date de commande: Mois ») ; la voix l'explique à la première sauvegarde (« elle retrouve son titre »). Les questions reposent sur deux modèles aux colonnes renommées en français pour que ces titres restent lisibles.",
+  "Montants au format de Metabase : symbole avant le nombre (« €19 139 », « €25k ») ; pourcentage de variation de l'infobulle au point décimal (« +0.85% »).",
+  "Libellés anglais de la version filmée : liste des devises (« US Dollar », « Euro »), langue « French », « Monitor » et « Embedding hub » dans le menu du compte ; produits et catégories de la base d'exemple en anglais (Widget, Gizmo…).",
+  "Corrigé à l'affichage seulement : « Le » (traduction de « On ») devient « Activé » dans « Afficher les points sur les lignes » ; caractères de contrôle de la traduction (« colonne\\u0003… ») retirés ; URL du site rendue invisible sur la page Admin > Général.",
+  "Plage de l'axe Y : en désactivant « Plage automatique de l’axe des ordonnées », les deux axes passent un instant à 0-100 (barres plafonnées) avant le retour à l'automatique.",
+  "Le bleu foncé choisi pour « Chiffre d'affaires » reste proche du bleu clair de « Commandes ».",
+  "Deux puces de la carte récapitulative (« Devise, pourcentage… », « Tableaux… ») ne sont pas dites par la voix.",
+  "Brève image de chargement (≈ 0,2 s) à certaines coupes.",
+  "Dans la carte du tableau de bord, le camembert « Sur le graphique » n'a pas la place d'afficher ses pourcentages.",
+  "La barre latérale de l'administration montre « Licence » et « Cloud » (icône diamant) : visibles, jamais citées.",
+  "Les montants de la base d'exemple sont des dollars affichés en euros : c'est précisément le propos (« un affichage, pas une conversion »)."
+ ],
+ "note_rang": "Insertion au rang 9 : les vidéos Débutant actuelles 09 à 25 passent aux rangs 10 à 26 (renvois « Vidéo suivante » recalculés par la passe finale)."
+}

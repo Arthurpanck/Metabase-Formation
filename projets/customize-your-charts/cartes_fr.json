@@ -1,0 +1,75 @@
+{
+ "titre": "Paramétrer et personnaliser un graphique",
+ "sous_titre": "Des réglages pour un graphique qui se lit d'un coup d'œil",
+ "avant_apres": {
+  "avant": "Graphique brut",
+  "apres": "Graphique soigné"
+ },
+ "plan": [
+  "Où sont les réglages",
+  "Le format des nombres",
+  "Les séries et leurs couleurs",
+  "Les axes et les repères",
+  "Tableaux et mise en forme conditionnelle",
+  "Le camembert et le nombre"
+ ],
+ "exemple": "Notre exemple : la revue mensuelle des ventes, sur la base d'exemple.",
+ "sections": [
+  {
+   "titre": "Où sont les réglages",
+   "points": [
+    "La roue dentée, en bas à gauche",
+    "Des onglets selon le graphique",
+    "Le menu de chaque série"
+   ]
+  },
+  {
+   "titre": "Le format des nombres",
+   "points": [
+    "Devise : l'euro, sans décimale",
+    "Pourcentage pour un taux",
+    "Séparateur, préfixe et suffixe"
+   ]
+  },
+  {
+   "titre": "Les séries et leurs couleurs",
+   "points": [
+    "Une seconde série, un second axe",
+    "Renommer, colorer, passer en courbe",
+    "Empiler à 100 % par catégorie"
+   ]
+  },
+  {
+   "titre": "Les axes et les repères",
+   "points": [
+    "Ligne d’objectif et courbe de tendance",
+    "Valeurs sur les points",
+    "Libellés, plage et échelle des axes"
+   ]
+  },
+  {
+   "titre": "Tableaux et mise en forme conditionnelle",
+   "points": [
+    "Masquer et renommer une colonne",
+    "Un mini diagramme en barres",
+    "Deux règles de couleur"
+   ]
+  },
+  {
+   "titre": "Le camembert et le nombre",
+   "points": [
+    "Couleurs et pourcentages du camembert",
+    "Couleurs conditionnelles du nombre",
+    "Les formats par défaut de l'équipe"
+   ]
+  }
+ ],
+ "recap": [
+  "La roue dentée ouvre les réglages ; les onglets varient",
+  "Le menu d'une série : nom, couleur, type et nombres",
+  "Devise, pourcentage, décimales : un simple affichage",
+  "Affichage : ligne d’objectif, tendance, valeurs",
+  "Tableaux : mini barres et mise en forme conditionnelle",
+  "L'euro par défaut : un administrateur, dans Localisation"
+ ]
+}
