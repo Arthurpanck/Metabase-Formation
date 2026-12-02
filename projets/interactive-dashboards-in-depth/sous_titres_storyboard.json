@@ -1,0 +1,506 @@
+{
+ "_doc": "[debut, fin, texte] en secondes (timeline du storyboard, à recaler comme la voix), \\N = saut de ligne, ≤ 42 caractères par ligne, 2 lignes max ; non rendus à l'image, livrés à part. Texte = script_fr.json (texte, pas texte_oral), coupé en blocs au prorata des caractères.",
+ "sous_titres": [
+  [
+   0.3,
+   6.0,
+   "Tableaux de bord interactifs : du chiffre\\Nglobal au détail, en quelques clics."
+  ],
+  [
+   6.3,
+   9.24,
+   "Suivons Claire, responsable commerciale,"
+  ],
+  [
+   9.24,
+   13.5,
+   "qui part de la vue d'ensemble\\Npour comprendre ses ventes."
+  ],
+  [
+   13.8,
+   19.94,
+   "Six fonctions vont l'aider : exploration,\\Nfiltrage croisé, filtres liés,"
+  ],
+  [
+   19.94,
+   26.0,
+   "destinations personnalisées,\\Ncartes de lien et application des filtres."
+  ],
+  [
+   26.8,
+   29.28,
+   "Première fonction, sans réglage :"
+  ],
+  [
+   29.28,
+   33.5,
+   "explorer un graphique.\\NPoints et barres sont cliquables."
+  ],
+  [
+   33.8,
+   38.29,
+   "Pour une question ponctuelle,\\Nsans toucher au tableau de bord."
+  ],
+  [
+   38.29,
+   41.0,
+   "Il faut le droit\\Nde créer des requêtes."
+  ],
+  [
+   41.3,
+   46.8,
+   "Bon à savoir : sur une question SQL,\\Nl'exploration est plus limitée."
+  ],
+  [
+   41.8,
+   47.5,
+   "Voici « Pilotage commercial » :\\Nnovembre est le meilleur mois."
+  ],
+  [
+   47.8,
+   53.5,
+   "Je clique sur le point de novembre :\\Nle menu d'exploration s'ouvre."
+  ],
+  [
+   53.8,
+   62.0,
+   "Au menu : « Voir ces enregistrements »,\\Nzoomer par semaine ou « Ventiler par… »."
+  ],
+  [
+   62.3,
+   68.5,
+   "Je choisis « Ventiler par… »,\\Npuis la catégorie du produit."
+  ],
+  [
+   68.8,
+   71.15,
+   "Une nouvelle question s'ouvre :"
+  ],
+  [
+   71.15,
+   76.0,
+   "le chiffre d'affaires de novembre\\Npar catégorie. Gadget en tête."
+  ],
+  [
+   76.3,
+   81.5,
+   "La flèche de retour ramène au\\Ntableau de bord, qui n'a pas changé."
+  ],
+  [
+   81.8,
+   84.05,
+   "Même geste, autre option :"
+  ],
+  [
+   84.05,
+   89.5,
+   "« Voir ces enregistrements »\\Naffiche les commandes de novembre."
+  ],
+  [
+   89.8,
+   96.0,
+   "Pratique pour vérifier un chiffre avant de\\Nle présenter. Retour au tableau de bord."
+  ],
+  [
+   96.3,
+   99.05,
+   "Troisième option :\\N« Voir ce mois par semaine »"
+  ],
+  [
+   96.8,
+   99.87,
+   "Deuxième fonction : le filtrage croisé."
+  ],
+  [
+   99.05,
+   101.8,
+   "zoome sur novembre."
+  ],
+  [
+   99.87,
+   103.5,
+   "Un clic sur un graphique\\Nmet à jour un filtre."
+  ],
+  [
+   102.1,
+   105.35,
+   "La baisse finale ? La dernière\\Nsemaine est incomplète."
+  ],
+  [
+   103.8,
+   107.51,
+   "Utile quand un graphique\\Nsert aussi de sélecteur :"
+  ],
+  [
+   105.35,
+   108.6,
+   "Retour au tableau de bord."
+  ],
+  [
+   107.51,
+   111.0,
+   "catégorie, région…\\NLe filtre doit déjà exister."
+  ],
+  [
+   111.3,
+   116.8,
+   "Bon à savoir : une même carte peut mettre\\Nà jour plusieurs filtres à la fois."
+  ],
+  [
+   111.8,
+   117.0,
+   "Ce réglage se fait en mode édition :\\Nje clique sur le crayon."
+  ],
+  [
+   117.3,
+   124.0,
+   "Sur le graphique par catégorie, je\\Nclique sur l'icône Comportement au clic."
+  ],
+  [
+   124.3,
+   127.68,
+   "Le panneau montre\\Nl'action de chaque carte."
+  ],
+  [
+   127.68,
+   132.0,
+   "Par défaut :\\N« Ouvrir le menu d'exploration détaillée »"
+  ],
+  [
+   132.3,
+   138.5,
+   "Je choisis Mettre à jour un\\Nfiltre de tableau de bord."
+  ],
+  [
+   138.8,
+   146.0,
+   "Puis le filtre à piloter, « Catégorie »,\\Net la colonne qui lui donne sa valeur."
+  ],
+  [
+   146.3,
+   151.5,
+   "« Terminé », puis « Sauvegarder » :\\Nle réglage est en place."
+  ],
+  [
+   151.8,
+   158.0,
+   "Testons : je clique sur la barre Gizmo."
+  ],
+  [
+   158.3,
+   166.0,
+   "Le filtre affiche « Catégorie: Gizmo »,\\Net toutes les cartes se mettent à jour."
+  ],
+  [
+   166.3,
+   168.98,
+   "Le graphique, lui, reste complet :"
+  ],
+  [
+   168.98,
+   173.0,
+   "il n'est pas relié au filtre,\\Nil sert de sélecteur."
+  ],
+  [
+   173.3,
+   179.0,
+   "Un second clic sur Gizmo retire le\\Nfiltre : tout revient comme avant."
+  ],
+  [
+   179.3,
+   182.76,
+   "La carte des États est\\Nréglée de la même façon,"
+  ],
+  [
+   182.76,
+   186.0,
+   "sur le filtre « État ».\\NElle va nous servir."
+  ],
+  [
+   186.8,
+   193.0,
+   "Troisième fonction : les filtres liés.\\NUn filtre limite les choix d'un autre."
+  ],
+  [
+   193.3,
+   196.55,
+   "Par exemple, les villes de l'État choisi."
+  ],
+  [
+   196.55,
+   201.0,
+   "Fini les listes interminables\\Net les combinaisons vides."
+  ],
+  [
+   201.3,
+   206.8,
+   "Bon à savoir : cela ne fonctionne pas avec\\Nune colonne personnalisée ou un résumé."
+  ],
+  [
+   201.8,
+   205.28,
+   "Pour l'instant, dans\\N« Ville », je tape A :"
+  ],
+  [
+   205.28,
+   209.0,
+   "Metabase propose des\\Nvilles de tous les États."
+  ],
+  [
+   209.3,
+   215.0,
+   "Lions « Ville » à « État ». Mode édition,\\Npuis clic sur le filtre « Ville »."
+  ],
+  [
+   215.3,
+   218.73,
+   "Onglet « Filtres liés » :\\Nj'active « État »."
+  ],
+  [
+   218.73,
+   222.0,
+   "Les villes proposées dépendront de l'État."
+  ],
+  [
+   222.3,
+   227.0,
+   "« Terminé », puis « Sauvegarder »."
+  ],
+  [
+   227.3,
+   234.0,
+   "Je descends jusqu'à la carte et clique sur\\Nle Texas : le filtre « État » passe à TX."
+  ],
+  [
+   234.3,
+   242.0,
+   "Je retape A dans « Ville » : cette fois,\\Nseules les villes du Texas apparaissent."
+  ],
+  [
+   242.3,
+   248.0,
+   "Une condition : des colonnes reliées dans\\Nles données, ici la table des clients."
+  ],
+  [
+   242.3,
+   248.3,
+   "Je choisis Abilene : tout le tableau\\Nde bord se resserre sur cette ville."
+  ],
+  [
+   248.6,
+   252.6,
+   "Je retire la ville ;\\Nle Texas reste sélectionné."
+  ],
+  [
+   248.8,
+   252.15,
+   "Quatrième fonction :\\Nla destination personnalisée."
+  ],
+  [
+   252.15,
+   255.5,
+   "Le clic ouvre\\Nun autre contenu."
+  ],
+  [
+   255.8,
+   259.65,
+   "Parfait pour passer d'une\\Nliste à une fiche détaillée,"
+  ],
+  [
+   259.65,
+   263.0,
+   "avec la valeur cliquée\\Net les filtres en cours."
+  ],
+  [
+   263.3,
+   268.8,
+   "Bon à savoir : une URL externe s'ouvre\\Ndans un nouvel onglet du navigateur."
+  ],
+  [
+   263.8,
+   270.0,
+   "Mode édition : sur « Meilleurs produits »,\\Nl'icône Comportement au clic."
+  ],
+  [
+   270.3,
+   274.79,
+   "Sur un tableau, chaque colonne\\Na son propre comportement."
+  ],
+  [
+   274.79,
+   277.0,
+   "Je choisis celle du produit…"
+  ],
+  [
+   277.3,
+   284.0,
+   "…puis Aller vers une destination\\Npersonnalisée : tableau, question, URL."
+  ],
+  [
+   284.3,
+   290.0,
+   "Ce sera un tableau de bord : dans\\N« Équipe commerciale », « Fiche produit »."
+  ],
+  [
+   290.3,
+   296.0,
+   "On peut même viser un onglet\\Nprécis : ici, « Ventes »."
+  ],
+  [
+   296.3,
+   299.09,
+   "Reste à transmettre des valeurs :"
+  ],
+  [
+   299.09,
+   304.0,
+   "le filtre « Produit » reçoit\\Nla colonne du produit cliqué…"
+  ],
+  [
+   304.3,
+   311.0,
+   "…et le filtre « État » reprend la valeur\\Ndu filtre « État » de ce tableau de bord."
+  ],
+  [
+   311.3,
+   316.5,
+   "« Terminé », « Sauvegarder ».\\NLes produits deviennent des liens."
+  ],
+  [
+   316.8,
+   323.0,
+   "Le Texas est toujours choisi.\\NJe clique sur Aerodynamic Linen Coat."
+  ],
+  [
+   323.3,
+   327.74,
+   "La « Fiche produit » s'ouvre\\Nsur l'onglet « Ventes »,"
+  ],
+  [
+   327.74,
+   331.0,
+   "filtrée sur ce produit et sur le Texas."
+  ],
+  [
+   331.3,
+   337.0,
+   "Les avis des clients sont dans\\Nl'onglet voisin, « Avis »."
+  ],
+  [
+   337.8,
+   344.0,
+   "Cinquième fonction : les cartes de lien,\\Nposées sur la page, vers un autre contenu."
+  ],
+  [
+   344.3,
+   348.77,
+   "Elles guident la navigation :\\Nvue d'ensemble, rapports voisins."
+  ],
+  [
+   348.77,
+   351.0,
+   "Mais sans transmettre de filtre."
+  ],
+  [
+   351.3,
+   356.8,
+   "Bon à savoir : une carte de lien peut\\Naussi pointer vers une adresse web."
+  ],
+  [
+   351.8,
+   358.0,
+   "Sur la fiche, ajoutons un retour. Mode\\Nédition, icône de lien, puis « Lien »."
+  ],
+  [
+   358.3,
+   365.0,
+   "Je tape Pilotage et je choisis\\N« Pilotage commercial »."
+  ],
+  [
+   365.3,
+   370.0,
+   "« Sauvegarder » :\\Nla carte de lien est en place."
+  ],
+  [
+   370.3,
+   376.0,
+   "Un clic, et Claire retrouve son tableau\\Nde bord « Pilotage commercial »."
+  ],
+  [
+   376.8,
+   380.16,
+   "Sixième fonction :\\Nl'application des filtres."
+  ],
+  [
+   380.16,
+   383.0,
+   "Par défaut, chaque choix relance tout."
+  ],
+  [
+   383.3,
+   386.7,
+   "Sur un gros tableau de bord,\\Ndésactivez-la :"
+  ],
+  [
+   386.7,
+   391.0,
+   "vous réglez vos filtres,\\Npuis un clic sur « Appliquer »."
+  ],
+  [
+   391.3,
+   396.8,
+   "Bon à savoir : ce réglage ne concerne\\Nque ce tableau de bord."
+  ],
+  [
+   391.8,
+   398.0,
+   "Dans le menu aux trois points,\\N« Modifier les paramètres »."
+  ],
+  [
+   398.3,
+   404.0,
+   "Je désactive\\N« Appliquer automatiquement les filtres »."
+  ],
+  [
+   404.3,
+   406.95,
+   "Dans « Catégorie », je coche Widget,"
+  ],
+  [
+   406.95,
+   411.0,
+   "puis « Ajouter un filtre » :\\Nles cartes ne bougent pas."
+  ],
+  [
+   411.3,
+   417.0,
+   "En bas, un bouton « Appliquer » apparaît.\\NJe clique : tout se met à jour d'un coup."
+  ],
+  [
+   417.8,
+   423.19,
+   "En résumé : l'exploration, le filtrage\\Ncroisé et les filtres liés,"
+  ],
+  [
+   423.19,
+   426.0,
+   "pour comprendre et piloter la page…"
+  ],
+  [
+   426.3,
+   430.38,
+   "…les destinations et les\\Ncartes de lien pour naviguer,"
+  ],
+  [
+   430.38,
+   434.0,
+   "et « Appliquer » pour les\\Ngros tableaux de bord."
+  ],
+  [
+   434.3,
+   439.0,
+   "À vous de jouer : rendez vos\\Ntableaux de bord interactifs !"
+  ]
+ ],
+ "_temps": "storyboard"
+}

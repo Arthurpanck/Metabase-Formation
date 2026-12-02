@@ -1,0 +1,479 @@
+{
+ "titre": "Tableaux de bord interactifs dans Metabase",
+ "_creation": "création originale (refonte R2, déc. 2026) : pas de vidéo d'origine ; storyboard.json (instants cibles) sert de référence de tempo",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/3",
+ "utilisateur": {
+  "prenom": "Claire",
+  "nom": "Moreau",
+  "email_prefixe": "claire.moreau"
+ },
+ "montage": {
+  "duree": 428.29,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "zooms": [
+   [
+    48.75,
+    49.25,
+    63.4,
+    63.9,
+    "auto",
+    null,
+    1.5
+   ],
+   [
+    133.75,
+    134.25,
+    145.19,
+    145.69,
+    1400,
+    420,
+    1.6
+   ],
+   [
+    201.02,
+    201.52,
+    204.31,
+    204.81,
+    430,
+    260,
+    1.6
+   ],
+   [
+    211.55,
+    212.05,
+    216.58,
+    217.08,
+    1400,
+    330,
+    1.7
+   ],
+   [
+    229.87,
+    230.37,
+    237.67,
+    238.17,
+    430,
+    260,
+    1.6
+   ],
+   [
+    280.5,
+    281.0,
+    286.52,
+    287.02,
+    1400,
+    420,
+    1.6
+   ],
+   [
+    291.12,
+    291.62,
+    308.52,
+    309.02,
+    1400,
+    560,
+    1.5
+   ],
+   [
+    392.71,
+    393.21,
+    396.71,
+    397.21,
+    1360,
+    150,
+    1.7
+   ],
+   [
+    404.59,
+    405.09,
+    407.69,
+    408.19,
+    800,
+    820,
+    1.6
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/fond.png",
+    "debut": 0,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/plan_tete.png",
+    "debut": 0,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/plan_1.png",
+    "debut": 13.59,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_2.png",
+    "debut": 14.67,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_3.png",
+    "debut": 15.14,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_4.png",
+    "debut": 17.39,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_5.png",
+    "debut": 18.34,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_6.png",
+    "debut": 20.43,
+    "fin": 22.71,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/p1_tete.png",
+    "debut": 22.71,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_aquoi.png",
+    "debut": 25.26,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_quand.png",
+    "debut": 29.7,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_ou.png",
+    "debut": 32.3,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p1_bon.png",
+    "debut": 35.34,
+    "fin": 40.7,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 97.93,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p2_tete.png",
+    "debut": 97.93,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_aquoi.png",
+    "debut": 100.53,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_quand.png",
+    "debut": 104.7,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_ou.png",
+    "debut": 107.3,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p2_bon.png",
+    "debut": 111.58,
+    "fin": 116.27,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 180.74,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p3_tete.png",
+    "debut": 180.74,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_aquoi.png",
+    "debut": 183.34,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_quand.png",
+    "debut": 187.04,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_ou.png",
+    "debut": 189.64,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p3_bon.png",
+    "debut": 193.09,
+    "fin": 198.48,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 249.76,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p4_tete.png",
+    "debut": 249.76,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_aquoi.png",
+    "debut": 252.36,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_quand.png",
+    "debut": 256.67,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_ou.png",
+    "debut": 259.27,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p4_bon.png",
+    "debut": 262.15,
+    "fin": 267.9,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 330.96,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p5_tete.png",
+    "debut": 330.96,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_aquoi.png",
+    "debut": 333.56,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_quand.png",
+    "debut": 337.46,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_ou.png",
+    "debut": 340.06,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p5_bon.png",
+    "debut": 343.4,
+    "fin": 348.12,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 370.07,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/p6_tete.png",
+    "debut": 370.07,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_aquoi.png",
+    "debut": 372.67,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_quand.png",
+    "debut": 376.88,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_ou.png",
+    "debut": 379.48,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/p6_bon.png",
+    "debut": 383.08,
+    "fin": 387.24,
+    "fondu": 0.4,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 410.82,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_tete.png",
+    "debut": 410.82,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_1.png",
+    "debut": 412.27,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_2.png",
+    "debut": 413.57,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_3.png",
+    "debut": 415.21,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_4.png",
+    "debut": 418.71,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_5.png",
+    "debut": 419.81,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/recap_6.png",
+    "debut": 421.83,
+    "fin": 428.29,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}
