@@ -1,0 +1,265 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (créneaux du storyboard) ; \\n = retour à la ligne (≤ 42 car./ligne, 2 lignes max) ; mêmes textes que script_fr.json (« » conservés pour le contrôle), répliques longues découpées au prorata des caractères dans leur créneau.",
+ "sous_titres": [
+  [
+   0.4,
+   3.66,
+   "Un document Metabase, c'est un rapport :"
+  ],
+  [
+   3.66,
+   7.4,
+   "du texte et de vrais graphiques,\nsur une page."
+  ],
+  [
+   7.7,
+   11.66,
+   "Au programme : à quoi il sert,\ncomment le créer,"
+  ],
+  [
+   11.66,
+   15.2,
+   "l'enrichir,\npuis le partager et l'utiliser."
+  ],
+  [
+   15.6,
+   19.2,
+   "Première partie :\nà quoi sert un document ?"
+  ],
+  [
+   19.5,
+   23.41,
+   "Un exemple : le rapport\ntrimestriel du marketing."
+  ],
+  [
+   23.41,
+   28.6,
+   "Les titres découpent, le texte explique,\nles graphiques montrent."
+  ],
+  [
+   28.7,
+   32.61,
+   "Chaque graphique est une\nvraie question Metabase,"
+  ],
+  [
+   32.61,
+   35.8,
+   "calculée sur vos données, pas une image."
+  ],
+  [
+   36.1,
+   38.74,
+   "Un document raconte une analyse :"
+  ],
+  [
+   38.74,
+   43.3,
+   "bilan, étude, compte rendu,\nque l'équipe lit et commente."
+  ],
+  [
+   43.4,
+   47.04,
+   "Un tableau de bord sert\nà suivre des chiffres,"
+  ],
+  [
+   47.04,
+   50.6,
+   "avec des filtres et un\nabonnement par e-mail."
+  ],
+  [
+   50.7,
+   54.91,
+   "Un document, lui, explique\nles chiffres par du texte."
+  ],
+  [
+   54.91,
+   57.3,
+   "On l'imprime ou on le partage."
+  ],
+  [
+   57.6,
+   61.0,
+   "Deuxième partie : créer un document."
+  ],
+  [
+   61.4,
+   65.6,
+   "Cliquez sur « Nouveau »,\npuis sur « Document »."
+  ],
+  [
+   65.9,
+   69.6,
+   "Donnez-lui un titre :\n« Point ventes du trimestre »."
+  ],
+  [
+   69.9,
+   75.8,
+   "Puis écrivez votre texte,\ncomme dans un traitement de texte."
+  ],
+  [
+   76.0,
+   82.6,
+   "Pour un graphique, tapez /, puis\n« Graphique », et cherchez une question."
+  ],
+  [
+   82.9,
+   89.2,
+   "Le graphique est copié dans le document :\nla question d'origine reste inchangée."
+  ],
+  [
+   89.4,
+   91.95,
+   "Je clique sur « Sauvegarder »."
+  ],
+  [
+   91.95,
+   98.4,
+   "Metabase demande où ranger le document :\nje choisis « Comportement client »."
+  ],
+  [
+   99.2,
+   102.4,
+   "Troisième partie : enrichir le document."
+  ],
+  [
+   102.8,
+   109.3,
+   "Le menu / sert aussi à la mise\nen forme : ici, un « Titre 1 »."
+  ],
+  [
+   109.3,
+   111.02,
+   "Un graphique sur place ?"
+  ],
+  [
+   111.02,
+   114.6,
+   "« Nouveau graphique »,\npuis « Nouvelle Question »."
+  ],
+  [
+   115.5,
+   121.1,
+   "Montant moyen par « Moyen de paiement »,\npuis « Enregistrer et utiliser »."
+  ],
+  [
+   121.2,
+   126.6,
+   "Ce graphique n'existe que dans ce\ndocument, pas dans vos collections."
+  ],
+  [
+   126.6,
+   131.4,
+   "Son menu sert à le modifier,\nou à « Télécharger les résultats »."
+  ],
+  [
+   131.4,
+   136.7,
+   "Puis « Ajouter un texte d'accompagnement »\npour commenter le graphique."
+  ],
+  [
+   136.9,
+   139.6,
+   "Et je clique sur « Sauvegarder »."
+  ],
+  [
+   140.0,
+   143.3,
+   "Quatrième partie : partager et utiliser."
+  ],
+  [
+   143.6,
+   146.19,
+   "Le voici dans sa collection :"
+  ],
+  [
+   146.19,
+   150.4,
+   "vos collègues qui y ont\naccès peuvent l'ouvrir."
+  ],
+  [
+   150.7,
+   155.4,
+   "Pour en discuter, ajoutez un\ncommentaire sur une section."
+  ],
+  [
+   155.7,
+   160.55,
+   "Tapez @ pour mentionner un\ncollègue, puis « Envoyer » :"
+  ],
+  [
+   160.55,
+   163.9,
+   "Mathieu Durand est prévenu par e-mail."
+  ],
+  [
+   164.2,
+   171.6,
+   "Garder une copie ? Menu des trois points,\npuis « Imprimer le document »."
+  ],
+  [
+   171.9,
+   175.6,
+   "Imprimez sur papier,\nou enregistrez-le en PDF."
+  ],
+  [
+   175.9,
+   179.96,
+   "Un administrateur peut aussi\n« Créer un lien public »,"
+  ],
+  [
+   179.96,
+   182.9,
+   "puis « Copier le lien » pour l'envoyer."
+  ],
+  [
+   183.0,
+   188.2,
+   "Avec ce lien, n'importe qui lit\nle document, sans compte Metabase."
+  ],
+  [
+   188.2,
+   191.2,
+   "Réservez-le aux données non sensibles."
+  ],
+  [
+   191.3,
+   192.66,
+   "Et l'abonnement ?"
+  ],
+  [
+   192.66,
+   195.29,
+   "On ne s'abonne pas à un document."
+  ],
+  [
+   195.29,
+   198.41,
+   "Pour recevoir des chiffres par e-mail :"
+  ],
+  [
+   198.41,
+   203.2,
+   "abonnement à un tableau de bord,\nou alerte sur une question."
+  ],
+  [
+   203.3,
+   210.65,
+   "Résumons : un document raconte une analyse\net fait le lien entre texte et graphiques."
+  ],
+  [
+   210.65,
+   214.02,
+   "Pour le créer : Nouveau, puis Document."
+  ],
+  [
+   214.02,
+   216.44,
+   "Pour l'enrichir : le menu /."
+  ],
+  [
+   216.44,
+   222.4,
+   "Pour le partager : collection,\ncommentaires, impression, lien public."
+  ]
+ ]
+}

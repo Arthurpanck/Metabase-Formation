@@ -1,0 +1,47 @@
+{
+ "titre": "Documents Metabase : créer, enrichir et partager un rapport",
+ "titre_miniature": "Les documents Metabase\ncréer, enrichir, partager",
+ "playlist": "Débutant",
+ "rang_propose": 25,
+ "justification_rang": "Juste après « Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint » (n° 24) et avant « Raccourcis clavier » (bonus transversal, qui glisse en fin de playlist après le Mode Recherche de l'IA placé juste après cette vidéo). La vidéo réutilise ce que le débutant a déjà vu : poser et enregistrer une question (n° 5), les collections (n° 3), le lien public (n° 22) ; et elle répond à « peut-on s'abonner à un document ? » en renvoyant à l'abonnement à un tableau de bord (n° 23) et à l'alerte (n° 24), qui doivent donc précéder. Si d'autres refontes insèrent des vidéos en Débutant (R4, CSV), garder la position relative : après Alerte, avant Mode Recherche de l'IA.",
+ "description": "Créez un document Metabase pour raconter une analyse avec du texte et de vrais graphiques, puis partagez-le, imprimez-le ou envoyez son lien.\n\nDans cette vidéo :\n• À quoi sert un document, et en quoi il diffère d'un tableau de bord\n• Créer un document : « Nouveau », puis « Document », titre, texte, enregistrement dans une collection\n• Insérer un graphique avec « / » : une question enregistrée ou un nouveau graphique\n• Enrichir : titres, texte d'accompagnement, modifier ou télécharger les résultats d'un graphique\n• Partager et utiliser : collection, commentaires et mentions, impression ou PDF, lien public\n• Et l'abonnement ? L'alternative : abonnement à un tableau de bord ou alerte\n\nÀ voir avant : « Lien public Metabase : partager un tableau de bord sans compte » (Débutant, n° 22)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction\n\n#Metabase #Reporting #DataStorytelling",
+ "hashtags": [
+  "#Metabase",
+  "#Reporting",
+  "#DataStorytelling"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/documents/introduction",
+  "https://www.metabase.com/docs/latest/dashboards/subscriptions",
+  "https://www.metabase.com/docs/latest/questions/alerts"
+ ],
+ "prerequis": [
+  "Concepts clés de Metabase : questions, tableaux de bord et collections",
+  "Poser une question dans Metabase avec l'éditeur graphique",
+  "Lien public Metabase : partager un tableau de bord sans compte"
+ ],
+ "duree_s": 221.03,
+ "version_metabase": "v0.65.8 (édition libre, interface en français)",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/25 - Documents Metabase - raconter vos données avec texte et graphiques.mp4"
+ ],
+ "ecarts_connus": [
+  "Pendant la boîte d'impression du navigateur (≈ 168-176 s), pas de curseur : la boîte est dessinée par Chromium au-dessus de la page ; l'impression se fait sans en-têtes ni pieds de page (marges d'impression réduites, pour qu'aucune URL ne s'affiche).",
+  "Le champ du lien public est flouté (aucune URL lisible) ; adresse de site neutre (metabase.exemple.fr) ; la vue publique est montrée sans session, signalée par un badge « Vu par un lecteur sans compte ».",
+  "Titre automatique, long, du graphique créé dans le document (« Données de comportement d'achat, Moyenne de Montant d'achat, Regroupé par Moyen de paiement ») ; montants au format « €100,25 » de la 0.65.",
+  "Tables de la base d'exemple « Accounts » et « People » (anglais) visibles une fraction de seconde dans la liste des mentions.",
+  "Espace blanc ajouté sous le contenu du document (partie 3) pour que le menu « / », qui s'ouvre vers le bas, tienne dans la fenêtre.",
+  "« Exploration IA » et le bouton Metabot masqués (hors sujet ; l'IA est traitée dans la vidéo suivante).",
+  "La notification par e-mail d'une mention est dite, pas montrée (bug connu de Metabase : e-mail parfois non envoyé, issue #68329).",
+  "Brèves images de chargement (squelettes de graphiques, « Chargement de l'aperçu ») et quelques infobulles qui restent affichées une seconde.",
+  "Rapport d'exemple (partie 1) : données recréées de la vidéo 075 (1 000 achats synthétiques, euros) ; auteur des questions « Sophie Martin »."
+ ],
+ "duree": "3:41",
+ "slug": "documents-metabase-debutant",
+ "pro_enterprise": false,
+ "credits_elevenlabs": {
+  "repliques": 33,
+  "caracteres": 2602,
+  "regenerations": 0
+ }
+}

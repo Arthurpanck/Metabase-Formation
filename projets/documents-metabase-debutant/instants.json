@@ -1,0 +1,126 @@
+{
+ "cartes": {
+  "plan_p": [
+   8.92,
+   10.44,
+   11.22,
+   12.78
+  ],
+  "sec1": 15.77,
+  "sec1_fin": 19.29,
+  "comp": 43.5,
+  "comp_tab": 43.74,
+  "comp_doc": 51.02,
+  "sec2": 57.62,
+  "comp_fin": 57.62,
+  "sec2_fin": 61.35,
+  "sec3": 99.47,
+  "sec3_fin": 102.57,
+  "sec4": 140.05,
+  "sec4_fin": 143.49,
+  "badge": 183.12,
+  "badge_fin": 191.19,
+  "abo": 191.64,
+  "abo_non": 192.82,
+  "abo_a1": 196.8,
+  "abo_a2": 199.04,
+  "recap": 203.6,
+  "abo_fin": 203.6,
+  "recap_l": [
+   204.8,
+   209.44,
+   212.78,
+   216.0
+  ],
+  "fin": 221.02
+ },
+ "r_survol": 19.89,
+ "r_def1": [
+  23.26,
+  26.26
+ ],
+ "r_barre": 27.16,
+ "r_def2": [
+  29.28,
+  32.480000000000004
+ ],
+ "r_def3": [
+  37.3,
+  40.5
+ ],
+ "r_fin": 42.9,
+ "c_accueil": 45.0,
+ "c_nouveau": 61.85,
+ "c_document": 63.54,
+ "c_titre": 66.99,
+ "c_texte": 70.22,
+ "c_slash": 77.56,
+ "c_graphique": 78.36,
+ "c_recherche": 79.98,
+ "c_inserer": 83.24,
+ "c_barre": 84.94,
+ "c_sauver": 90.0,
+ "c_collection": 94.3,
+ "c_selectionner": 96.22,
+ "c_fin": 99.07,
+ "e_debut": 99.87,
+ "e_ligne": 102.82,
+ "e_slash1": 103.62,
+ "e_titre1": 106.56,
+ "e_slash2": 109.92,
+ "e_graphique": 110.52,
+ "e_nouveau": 111.12,
+ "e_question": 112.26,
+ "e_donnees": 113.06,
+ "e_moyenne": 114.56,
+ "e_par": 116.28,
+ "e_utiliser": 118.32,
+ "e_defil": [
+  121.36,
+  122.56
+ ],
+ "e_barre": 122.96,
+ "e_menu": 126.46,
+ "e_m_visu": 127.8,
+ "e_m_requete": 128.5,
+ "e_m_telecharger": 129.14,
+ "e_texte": 131.66,
+ "e_saisie": 132.56,
+ "e_haut": [
+  135.46,
+  136.36
+ ],
+ "e_sauver": 137.78,
+ "e_fin": 139.65,
+ "p_debut": 140.45,
+ "p_fil": 144.04,
+ "p_ligne": 145.62,
+ "p_ouvrir": 146.76,
+ "p_defil": [
+  150.5,
+  151.8
+ ],
+ "p_comm": 152.18,
+ "p_champ": 155.76,
+ "p_mention": 157.36,
+ "p_envoyer": 158.38,
+ "p_fermer": 164.56,
+ "p_haut": [
+  164.96,
+  165.76
+ ],
+ "p_plus1": 166.56,
+ "p_imprimer": 167.46,
+ "p_echap": 175.68,
+ "p_plus2": 176.88,
+ "p_lien": 177.68,
+ "p_copier": 179.0,
+ "p_public": 183.02,
+ "p_pdefil": [
+  186.08,
+  188.68
+ ],
+ "p_fin": 191.34,
+ "fin": 221.02,
+ "_doc": "instants cibles (s) lus par scenes.js et cartes.py ; écrits par recaler.py depuis les mots de la voix (Whisper medium)"
+}
