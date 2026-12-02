@@ -1,0 +1,435 @@
+{
+ "_doc": "[debut, fin, texte] en secondes (timeline finale = storyboard), \\N = saut de ligne, ≤ 2 lignes de 42 caractères ; non rendus à l'image. Texte = script_fr.json (texte, pas texte_oral), coupé en blocs au prorata des caractères ; aucune coupe à l'intérieur d'un libellé « ».",
+ "sous_titres": [
+  [
+   0.5,
+   5.0,
+   "Paramétrer et personnaliser\\Nun graphique dans Metabase."
+  ],
+  [
+   5.5,
+   8.4,
+   "Metabase choisit le graphique pour vous."
+  ],
+  [
+   8.4,
+   12.97,
+   "Quelques réglages suffisent\\Npour qu'il se lise d'un coup d'œil."
+  ],
+  [
+   13.37,
+   17.9,
+   "Au programme : où trouver les réglages,\\Nle format des nombres,"
+  ],
+  [
+   17.9,
+   21.85,
+   "les séries et leurs couleurs,\\Nles axes et les repères,"
+  ],
+  [
+   21.85,
+   27.12,
+   "la mise en forme conditionnelle\\Ndes tableaux, le camembert et le nombre."
+  ],
+  [
+   27.52,
+   32.08,
+   "Notre exemple : la revue mensuelle\\Ndes ventes d'une entreprise,"
+  ],
+  [
+   32.08,
+   35.34,
+   "construite sur la base\\Nd'exemple de Metabase."
+  ],
+  [
+   35.94,
+   39.0,
+   "Première partie : où sont les réglages ?"
+  ],
+  [
+   39.5,
+   45.18,
+   "Voici « Ventes mensuelles » : le chiffre\\Nd'affaires de chaque mois, en barres."
+  ],
+  [
+   45.48,
+   50.19,
+   "Tous les réglages sont derrière\\Nla roue dentée, en bas à gauche."
+  ],
+  [
+   50.49,
+   55.76,
+   "Pour des barres, trois onglets :\\N« Données », « Affichage » et « Axes »."
+  ],
+  [
+   56.06,
+   62.49,
+   "Dans « Données », chaque série a un menu :\\Nson style, et le format de ses nombres."
+  ],
+  [
+   63.09,
+   66.15,
+   "Deuxième partie : le format des nombres."
+  ],
+  [
+   66.55,
+   68.46,
+   "Onglet « Mise en forme » :"
+  ],
+  [
+   68.46,
+   72.58,
+   "le « Style » est sur « Normal ».\\NChoisissons « Devise »."
+  ],
+  [
+   72.88,
+   75.88,
+   "Puis l'« Unité de devise » : l'euro."
+  ],
+  [
+   76.18,
+   81.51,
+   "Elle s'affiche par son symbole,\\Nson code ou son nom : gardons le symbole."
+  ],
+  [
+   81.81,
+   85.28,
+   "Et zéro décimale :\\N« Nombre de décimales », 0."
+  ],
+  [
+   85.58,
+   90.78,
+   "Attention : c'est un affichage.\\NMetabase ne convertit pas les montants."
+  ],
+  [
+   91.08,
+   94.63,
+   "Ce menu propose aussi\\Nle séparateur des milliers,"
+  ],
+  [
+   94.63,
+   98.62,
+   "« Multiplier par un nombre »,\\Nun préfixe et un suffixe."
+  ],
+  [
+   98.92,
+   102.74,
+   "Fermons-le : l'axe et les\\Ninfobulles sont en euros."
+  ],
+  [
+   103.04,
+   106.72,
+   "Sauvegardez, en remplaçant\\Nla question d'origine."
+  ],
+  [
+   107.32,
+   109.36,
+   "Autre cas courant : un taux."
+  ],
+  [
+   109.36,
+   113.82,
+   "Ici, la part des commandes avec\\Nremise : 0,12 veut dire 12 %."
+  ],
+  [
+   114.12,
+   120.01,
+   "Même chemin : la roue dentée, le menu de\\Nla série, puis le style « Pourcentage »."
+  ],
+  [
+   120.31,
+   125.44,
+   "Metabase multiplie par cent et ajoute\\Nle signe : l'axe va de 0 à 15 %."
+  ],
+  [
+   125.74,
+   130.59,
+   "Si vos valeurs sont déjà en pourcentage,\\Najoutez plutôt un suffixe."
+  ],
+  [
+   130.89,
+   133.29,
+   "Sauvegardons."
+  ],
+  [
+   133.89,
+   137.5,
+   "Troisième partie :\\Nles séries et leurs couleurs."
+  ],
+  [
+   138.0,
+   142.99,
+   "Ajoutons une série au graphique\\Ndes ventes : le nombre de commandes."
+  ],
+  [
+   143.29,
+   146.85,
+   "Une série, c'est une métrique :\\Ndans « Résumer »,"
+  ],
+  [
+   146.85,
+   150.49,
+   "ajoutez « Nombre de lignes »,\\Npuis « Visualiser »."
+  ],
+  [
+   150.79,
+   156.88,
+   "Deux séries aux échelles très différentes\\N: Metabase ajoute un second axe, à droite."
+  ],
+  [
+   157.18,
+   158.5,
+   "Dans les réglages,"
+  ],
+  [
+   158.5,
+   163.27,
+   "ouvrez le menu de la nouvelle\\Nsérie et renommez-la « Commandes »."
+  ],
+  [
+   163.57,
+   168.91,
+   "Affichons-la en courbe, sur l'axe\\Nde droite : c'est un graphique combiné."
+  ],
+  [
+   169.21,
+   173.96,
+   "Pour une courbe, le menu ajoute\\Nla forme et le style de la ligne,"
+  ],
+  [
+   173.96,
+   175.71,
+   "sa taille et les points."
+  ],
+  [
+   176.01,
+   180.01,
+   "La première série devient\\N« Chiffre d'affaires »."
+  ],
+  [
+   180.31,
+   184.89,
+   "Pour sa couleur, un clic sur la\\Npastille : un bleu plus foncé."
+  ],
+  [
+   185.19,
+   188.94,
+   "La légende reprend\\Nles nouveaux noms. Sauvegardez."
+  ],
+  [
+   189.54,
+   195.98,
+   "Avec un regroupement par catégorie, chaque\\Ncatégorie est une série, avec sa couleur."
+  ],
+  [
+   196.28,
+   200.02,
+   "Dans « Affichage »,\\Nchoisissez « Empiler - 100% »."
+  ],
+  [
+   200.32,
+   206.21,
+   "Chaque mois vaut 100 % : on compare la\\Npart de chaque catégorie, mois après mois."
+  ],
+  [
+   206.51,
+   208.91,
+   "Sauvegardons."
+  ],
+  [
+   209.51,
+   212.78,
+   "Quatrième partie :\\Nles axes et les repères."
+  ],
+  [
+   213.28,
+   218.15,
+   "Retour aux ventes mensuelles.\\NLes repères sont dans « Affichage » :"
+  ],
+  [
+   218.15,
+   220.47,
+   "activez la « Ligne d’objectif »."
+  ],
+  [
+   220.77,
+   225.42,
+   "Valeur : 20 000 euros par mois.\\NLibellé : « Objectif mensuel »."
+  ],
+  [
+   225.72,
+   228.07,
+   "Puis la « Courbe de tendance » :"
+  ],
+  [
+   228.07,
+   231.6,
+   "la direction générale,\\Nici une hausse régulière."
+  ],
+  [
+   231.9,
+   236.94,
+   "Afficher les valeurs sur les points\\Nde données écrit les montants ;"
+  ],
+  [
+   236.94,
+   239.58,
+   "« Certaines » évite l'encombrement."
+  ],
+  [
+   239.88,
+   244.25,
+   "Dans « Axes », renommez l'axe\\Nhorizontal : « Mois » suffit."
+  ],
+  [
+   244.55,
+   249.27,
+   "Pour l'axe vertical : un libellé\\Nà gauche, un autre à droite,"
+  ],
+  [
+   249.27,
+   252.99,
+   "la plage automatique\\Net l'échelle, ici linéaire."
+  ],
+  [
+   253.29,
+   257.59,
+   "Sauvegardez : les réglages\\Nrestent attachés à la question."
+  ],
+  [
+   258.19,
+   263.11,
+   "Cinquième partie : les tableaux\\Net la mise en forme conditionnelle."
+  ],
+  [
+   263.61,
+   266.08,
+   "Un tableau a ses propres onglets :"
+  ],
+  [
+   266.08,
+   270.74,
+   "« Colonnes », « Affichage »\\Net « Mise en forme conditionnelle »."
+  ],
+  [
+   271.04,
+   275.89,
+   "Dans « Colonnes », l'œil masque\\Nune colonne : ici, le fournisseur."
+  ],
+  [
+   276.19,
+   281.8,
+   "Le menu de « Prix » : activez\\N« Afficher un mini diagramme en barres »."
+  ],
+  [
+   282.1,
+   286.47,
+   "Chaque prix a sa petite barre :\\Non compare d'un coup d'œil."
+  ],
+  [
+   286.77,
+   289.77,
+   "Onglet « Mise en forme conditionnelle » :"
+  ],
+  [
+   289.77,
+   293.28,
+   "« Ajouter une règle »,\\Npour la colonne « Note »."
+  ],
+  [
+   293.58,
+   297.26,
+   "Deux styles : « Couleur unique »,\\Nsous condition,"
+  ],
+  [
+   297.26,
+   301.32,
+   "ou « Plage de couleurs »,\\Ndu plus petit au plus grand."
+  ],
+  [
+   301.62,
+   307.17,
+   "Si la note est inférieure à 3 : rouge, et\\N« Mettre en surbrillance toute la ligne »."
+  ],
+  [
+   307.47,
+   311.42,
+   "Les produits mal notés\\Nsautent aux yeux. Sauvegardez."
+  ],
+  [
+   312.02,
+   317.22,
+   "Dernière partie : le camembert\\Net le nombre ont leurs propres réglages."
+  ],
+  [
+   317.72,
+   323.05,
+   "Un camembert n'a pas d'axes : deux\\Nonglets, « Données » et « Affichage »."
+  ],
+  [
+   323.35,
+   326.24,
+   "Dans « Données », une couleur par part ;"
+  ],
+  [
+   326.24,
+   331.31,
+   "dans « Affichage », les pourcentages\\Net la taille minimale d'une part."
+  ],
+  [
+   331.61,
+   335.98,
+   "Détails dans notre vidéo\\N“Camembert lisible dans Metabase”."
+  ],
+  [
+   336.48,
+   341.47,
+   "La carte « Nombre », elle,\\Na un onglet « Couleurs conditionnelles »."
+  ],
+  [
+   341.77,
+   347.72,
+   "Ajoutez une plage : de 20 000 à 30 000,\\Nen vert. Le montant passe au vert."
+  ],
+  [
+   348.02,
+   350.42,
+   "Sauvegardez."
+  ],
+  [
+   351.02,
+   355.18,
+   "Sur le tableau de bord,\\Nchaque carte garde ses réglages."
+  ],
+  [
+   355.68,
+   359.05,
+   "En résumé : la roue\\Ndentée ouvre les réglages,"
+  ],
+  [
+   359.05,
+   361.84,
+   "et ses onglets dépendent du graphique."
+  ],
+  [
+   362.14,
+   367.65,
+   "Le menu d'une série règle son nom,\\Nsa couleur, son type et ses nombres ;"
+  ],
+  [
+   367.65,
+   370.17,
+   "« Affichage » ajoute les repères."
+  ],
+  [
+   370.47,
+   374.13,
+   "Et un administrateur peut\\Nfixer l'euro par défaut,"
+  ],
+  [
+   374.13,
+   376.77,
+   "dans les paramètres de localisation."
+  ]
+ ]
+}

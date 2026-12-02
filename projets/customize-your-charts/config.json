@@ -1,0 +1,321 @@
+{
+ "titre": "Paramétrer et personnaliser un graphique",
+ "_creation": "création originale : pas de vidéo d'origine ; storyboard.json (instants cibles) sert de référence de tempo",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "_viewport": "même géométrie que la série (077) : fenêtre 1611 px de large à y=123 sur fond bleu #4F9CE2",
+ "viewport": {
+  "w": 1520,
+  "h": 786
+ },
+ "dpr": 1.5789,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "admin.demo"
+ },
+ "montage": {
+  "duree": 377.27,
+  "fenetre_largeur": 1611,
+  "fenetre_haut": 123,
+  "zoom_point_fixe": false,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    58.55,
+    59.15,
+    98.62,
+    99.22,
+    330,
+    300,
+    1.45
+   ],
+   [
+    116.2,
+    116.8,
+    120.52,
+    121.12,
+    330,
+    300,
+    1.45
+   ],
+   [
+    159.08,
+    159.68,
+    184.8,
+    185.4,
+    330,
+    330,
+    1.4
+   ],
+   [
+    289.61,
+    290.21,
+    307.15,
+    307.75,
+    300,
+    420,
+    1.35
+   ],
+   [
+    341.47,
+    342.07,
+    346.09,
+    346.69,
+    330,
+    250,
+    1.4
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/fond.png",
+    "debut": 0,
+    "fin": 35.74,
+    "fondu": 0.35,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/aa_titre.png",
+    "debut": 0,
+    "fin": 13.27,
+    "fondu": 0.3,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/aa_avant.png",
+    "debut": 0,
+    "fin": 13.27,
+    "fondu": 0.3,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/aa_fleche.png",
+    "debut": 8.13,
+    "fin": 13.27,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/aa_apres.png",
+    "debut": 8.33,
+    "fin": 13.27,
+    "fondu": 0.3,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/plan_titre.png",
+    "debut": 13.27,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_1.png",
+    "debut": 14.28,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_2.png",
+    "debut": 16.26,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_3.png",
+    "debut": 17.96,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_4.png",
+    "debut": 20.09,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_5.png",
+    "debut": 21.79,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/plan_6.png",
+    "debut": 25.04,
+    "fin": 27.42,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/ex.png",
+    "debut": 27.42,
+    "fin": 35.74,
+    "fondu": 0.35,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 35.59,
+    "fin": 39.35,
+    "fondu": 0.35,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/s1.png",
+    "debut": 35.69,
+    "fin": 39.35,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 62.74,
+    "fin": 66.5,
+    "fondu": 0.35,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/s2.png",
+    "debut": 62.84,
+    "fin": 66.5,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 133.54,
+    "fin": 137.85,
+    "fondu": 0.35,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/s3.png",
+    "debut": 133.64,
+    "fin": 137.85,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 209.16,
+    "fin": 213.13,
+    "fondu": 0.35,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/s4.png",
+    "debut": 209.26,
+    "fin": 213.13,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 257.84,
+    "fin": 263.46,
+    "fondu": 0.35,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/s5.png",
+    "debut": 257.94,
+    "fin": 263.46,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 311.67,
+    "fin": 317.57,
+    "fondu": 0.35,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/s6.png",
+    "debut": 311.77,
+    "fin": 317.57,
+    "fondu": 0.35,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fond.png",
+    "debut": 355.28,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_titre.png",
+    "debut": 355.38,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/recap_1.png",
+    "debut": 356.51,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_2.png",
+    "debut": 359.2,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_3.png",
+    "debut": 362.16,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_4.png",
+    "debut": 367.41,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_5.png",
+    "debut": 370.27,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   },
+   {
+    "image": "cartes/recap_6.png",
+    "debut": 370.68,
+    "fin": 377.27,
+    "fondu": 0,
+    "fondu_entree": 0.35
+   }
+  ],
+  "fondu_fin": [
+   382.27,
+   383.27
+  ]
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}

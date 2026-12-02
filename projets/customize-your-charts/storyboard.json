@@ -1,0 +1,658 @@
+{
+ "titre": "Paramétrer et personnaliser un graphique",
+ "creation": true,
+ "_note": "création originale sans vidéo d'origine : storyboard généré par plan.py (t, fin = créneau de chaque réplique, estimé puis réel après la voix). texte_en = intention en anglais (pivot pour glossaire.py et contexte_ecran.py), texte = brouillon FR, image = ce que montre l'écran.",
+ "duree": 377.27,
+ "phrases": [
+  {
+   "n": 1,
+   "id": "titre",
+   "t": 0.5,
+   "fin": 5.0,
+   "carte": "titre",
+   "texte_en": "Set up and customize a chart in Metabase.",
+   "texte": "Paramétrer et personnaliser un graphique dans Metabase.",
+   "image": "carte de titre"
+  },
+  {
+   "n": 2,
+   "id": "promesse",
+   "t": 5.5,
+   "fin": 12.97,
+   "carte": "avant_apres",
+   "texte_en": "Metabase picks the chart for you. A few settings make it readable at a glance.",
+   "texte": "Metabase choisit le graphique pour vous. Quelques réglages suffisent pour qu'il se lise d'un coup d'œil.",
+   "image": "carte : graphique brut → graphique soigné"
+  },
+  {
+   "n": 3,
+   "id": "plan",
+   "t": 13.37,
+   "fin": 27.12,
+   "carte": "plan",
+   "texte_en": "Agenda: where the settings are, number formatting, series and colors, axes and reference lines, table conditional formatting, then pie and number charts.",
+   "texte": "Au programme : où trouver les réglages, le format des nombres, les séries et leurs couleurs, les axes et les repères, la mise en forme conditionnelle des tableaux, puis le camembert et le nombre.",
+   "image": "carte : plan en six parties"
+  },
+  {
+   "n": 4,
+   "id": "exemple",
+   "t": 27.52,
+   "fin": 35.34,
+   "carte": "exemple",
+   "texte_en": "Our example: a company's monthly sales review, built on Metabase's Sample Database.",
+   "texte": "Notre exemple : la revue mensuelle des ventes d'une entreprise, construite sur la base d'exemple de Metabase.",
+   "image": "carte : tableau de bord Revue mensuelle des ventes (vignette)"
+  },
+  {
+   "n": 5,
+   "id": "s1",
+   "t": 35.94,
+   "fin": 39.0,
+   "carte": "section1",
+   "texte_en": "Part one: where are the settings?",
+   "texte": "Première partie : où sont les réglages ?",
+   "image": "carte de section 1"
+  },
+  {
+   "n": 6,
+   "id": "ventes",
+   "t": 39.5,
+   "fin": 45.18,
+   "carte": null,
+   "texte_en": "Here is Monthly sales: revenue per month, as bars.",
+   "texte": "Voici « Ventes mensuelles » : le chiffre d'affaires de chaque mois, en barres.",
+   "image": "question Ventes mensuelles (barres), survol des barres"
+  },
+  {
+   "n": 7,
+   "id": "roue",
+   "t": 45.48,
+   "fin": 50.19,
+   "carte": null,
+   "texte_en": "All settings are behind the gear icon, bottom left.",
+   "texte": "Tous les réglages sont derrière la roue dentée, en bas à gauche.",
+   "image": "clic sur la roue dentée"
+  },
+  {
+   "n": 8,
+   "id": "onglets",
+   "t": 50.49,
+   "fin": 55.76,
+   "carte": null,
+   "texte_en": "For a bar chart, three tabs: Data, Display and Axes.",
+   "texte": "Pour des barres, trois onglets : « Données », « Affichage » et « Axes ».",
+   "image": "survol des trois onglets"
+  },
+  {
+   "n": 9,
+   "id": "serie_menu",
+   "t": 56.06,
+   "fin": 62.49,
+   "carte": null,
+   "texte_en": "In Data, each series has a … menu: its style and its number formatting.",
+   "texte": "Dans « Données », chaque série a son menu « … » : son style, et le format de ses nombres.",
+   "image": "survol de la série, clic sur …"
+  },
+  {
+   "n": 10,
+   "id": "s2",
+   "t": 63.09,
+   "fin": 66.15,
+   "carte": "section2",
+   "texte_en": "Part two: number formatting.",
+   "texte": "Deuxième partie : le format des nombres.",
+   "image": "carte de section 2"
+  },
+  {
+   "n": 11,
+   "id": "devise",
+   "t": 66.55,
+   "fin": 72.58,
+   "carte": null,
+   "texte_en": "Formatting tab: Style is Normal. Let's pick Currency.",
+   "texte": "Onglet « Mise en forme » : le « Style » est sur « Normal ». Choisissons « Devise ».",
+   "image": "Mise en forme → Style → Devise"
+  },
+  {
+   "n": 12,
+   "id": "euro",
+   "t": 72.88,
+   "fin": 75.88,
+   "carte": null,
+   "texte_en": "Then the Unit of currency: Euro.",
+   "texte": "Puis l'« Unité de devise » : l'euro.",
+   "image": "Unité de devise → Euro"
+  },
+  {
+   "n": 13,
+   "id": "libelle_devise",
+   "t": 76.18,
+   "fin": 81.51,
+   "carte": null,
+   "texte_en": "It can show as its symbol, its code or its name: let's keep the symbol.",
+   "texte": "Elle s'affiche par son symbole, son code ou son nom : gardons le symbole.",
+   "image": "survol des trois styles de libellé"
+  },
+  {
+   "n": 14,
+   "id": "decimales",
+   "t": 81.81,
+   "fin": 85.28,
+   "carte": null,
+   "texte_en": "And zero decimals: Number of decimal places, 0.",
+   "texte": "Et zéro décimale : « Nombre de décimales », 0.",
+   "image": "Nombre de décimales 0"
+  },
+  {
+   "n": 15,
+   "id": "conversion",
+   "t": 85.58,
+   "fin": 90.78,
+   "carte": null,
+   "texte_en": "Careful: this is display only. Metabase does not convert amounts.",
+   "texte": "Attention : c'est un affichage. Metabase ne convertit pas les montants.",
+   "image": "repos sur le graphique"
+  },
+  {
+   "n": 16,
+   "id": "autres",
+   "t": 91.08,
+   "fin": 98.62,
+   "carte": null,
+   "texte_en": "This menu also offers the thousands separator, Multiply by a number, a prefix and a suffix.",
+   "texte": "Ce menu propose aussi le séparateur des milliers, « Multiplier par un nombre », un préfixe et un suffixe.",
+   "image": "survol des champs"
+  },
+  {
+   "n": 17,
+   "id": "axe_euros",
+   "t": 98.92,
+   "fin": 102.74,
+   "carte": null,
+   "texte_en": "Close it: the axis and tooltips are in euros.",
+   "texte": "Fermons-le : l'axe et les infobulles sont en euros.",
+   "image": "fermeture, survol d'une barre"
+  },
+  {
+   "n": 18,
+   "id": "sauver1",
+   "t": 103.04,
+   "fin": 106.72,
+   "carte": null,
+   "texte_en": "Save, replacing the original question.",
+   "texte": "Sauvegardez, en remplaçant la question d'origine.",
+   "image": "Sauvegarder → Sauvegarder"
+  },
+  {
+   "n": 19,
+   "id": "taux",
+   "t": 107.32,
+   "fin": 113.82,
+   "carte": null,
+   "texte_en": "Another common case: a rate. Here, the share of orders with a discount: 0.12 means 12%.",
+   "texte": "Autre cas courant : un taux. Ici, la part des commandes avec remise : 0,12 veut dire 12 %.",
+   "image": "coupe : Taux de remise par mois (courbe), survol d'un point"
+  },
+  {
+   "n": 20,
+   "id": "pourcentage",
+   "t": 114.12,
+   "fin": 120.01,
+   "carte": null,
+   "texte_en": "Same path: the gear, the series menu, then the Percent style.",
+   "texte": "Même chemin : la roue dentée, le menu de la série, puis le style « Pourcentage ».",
+   "image": "roue → … → Mise en forme → Style → Pourcentage"
+  },
+  {
+   "n": 21,
+   "id": "pct_axe",
+   "t": 120.31,
+   "fin": 125.44,
+   "carte": null,
+   "texte_en": "Metabase multiplies by one hundred and adds the sign: the axis goes from 0 to 15%.",
+   "texte": "Metabase multiplie par cent et ajoute le signe : l'axe va de 0 à 15 %.",
+   "image": "fermeture, survol de l'axe"
+  },
+  {
+   "n": 22,
+   "id": "deja_pct",
+   "t": 125.74,
+   "fin": 130.59,
+   "carte": null,
+   "texte_en": "If your figures are already percentages, add a suffix instead.",
+   "texte": "Si vos chiffres sont déjà en pourcents, ajoutez plutôt un suffixe.",
+   "image": "repos"
+  },
+  {
+   "n": 23,
+   "id": "sauver2",
+   "t": 130.89,
+   "fin": 133.29,
+   "carte": null,
+   "texte_en": "Let's save.",
+   "texte": "Sauvegardons.",
+   "image": "Sauvegarder → Sauvegarder"
+  },
+  {
+   "n": 24,
+   "id": "s3",
+   "t": 133.89,
+   "fin": 137.5,
+   "carte": "section3",
+   "texte_en": "Part three: series and their colors.",
+   "texte": "Troisième partie : les séries et leurs couleurs.",
+   "image": "carte de section 3"
+  },
+  {
+   "n": 25,
+   "id": "ajout",
+   "t": 138.0,
+   "fin": 142.99,
+   "carte": null,
+   "texte_en": "Let's add a series to the sales chart: the number of orders.",
+   "texte": "Ajoutons une série au graphique des ventes : le nombre de commandes.",
+   "image": "coupe : Ventes mensuelles, clic sur Éditeur"
+  },
+  {
+   "n": 26,
+   "id": "metrique",
+   "t": 143.29,
+   "fin": 150.49,
+   "carte": null,
+   "texte_en": "A series is a metric: in Summarize, add Count of rows, then Visualize.",
+   "texte": "Une série, c'est une métrique : dans « Résumer », ajoutez « Nombre de lignes », puis « Visualiser ».",
+   "image": "+ → Nombre de lignes → Visualiser"
+  },
+  {
+   "n": 27,
+   "id": "second_axe",
+   "t": 150.79,
+   "fin": 156.88,
+   "carte": null,
+   "texte_en": "Two series with very different scales: Metabase adds a second axis on the right.",
+   "texte": "Deux séries aux échelles très différentes : Metabase ajoute un second axe, à droite.",
+   "image": "survol de l'axe de droite"
+  },
+  {
+   "n": 28,
+   "id": "renommer",
+   "t": 157.18,
+   "fin": 163.27,
+   "carte": null,
+   "texte_en": "In the settings, open the new series' menu and rename it Orders.",
+   "texte": "Dans les réglages, ouvrez le menu de la nouvelle série et renommez-la « Commandes ».",
+   "image": "roue → … Nombre → nom → Commandes"
+  },
+  {
+   "n": 29,
+   "id": "combine",
+   "t": 163.57,
+   "fin": 168.91,
+   "carte": null,
+   "texte_en": "Show it as a line, on the right axis: that's a combo chart.",
+   "texte": "Affichons-la en courbe, sur l'axe de droite : c'est un graphique combiné.",
+   "image": "type courbe → axe Droite"
+  },
+  {
+   "n": 30,
+   "id": "courbe_opts",
+   "t": 169.21,
+   "fin": 175.71,
+   "carte": null,
+   "texte_en": "For a line, the menu adds line shape and style, its size and the dots.",
+   "texte": "Pour une courbe, le menu ajoute la forme et le style de la ligne, sa taille et les points.",
+   "image": "survol des options de courbe"
+  },
+  {
+   "n": 31,
+   "id": "renommer2",
+   "t": 176.01,
+   "fin": 180.01,
+   "carte": null,
+   "texte_en": "The first series becomes Revenue.",
+   "texte": "La première série devient « Chiffre d'affaires ».",
+   "image": "… Somme de Montant → nom"
+  },
+  {
+   "n": 32,
+   "id": "couleur",
+   "t": 180.31,
+   "fin": 184.89,
+   "carte": null,
+   "texte_en": "For its color, click the swatch: a darker blue.",
+   "texte": "Pour sa couleur, un clic sur la pastille : un bleu plus foncé.",
+   "image": "pastille → bleu foncé"
+  },
+  {
+   "n": 33,
+   "id": "legende",
+   "t": 185.19,
+   "fin": 188.94,
+   "carte": null,
+   "texte_en": "The legend shows the new names. Save.",
+   "texte": "La légende reprend les nouveaux noms. Sauvegardez.",
+   "image": "fermeture, survol de la légende, sauvegarde"
+  },
+  {
+   "n": 34,
+   "id": "ventilation",
+   "t": 189.54,
+   "fin": 195.98,
+   "carte": null,
+   "texte_en": "With a breakout, here by category, each category is a series with its own color.",
+   "texte": "Avec une ventilation, ici par catégorie, chaque catégorie est une série, avec sa couleur.",
+   "image": "coupe : Ventes mensuelles par catégorie, survol de la légende"
+  },
+  {
+   "n": 35,
+   "id": "cent",
+   "t": 196.28,
+   "fin": 200.02,
+   "carte": null,
+   "texte_en": "In Display, choose Stack - 100%.",
+   "texte": "Dans « Affichage », choisissez « Empiler - 100% ».",
+   "image": "roue → Affichage → Empiler - 100%"
+  },
+  {
+   "n": 36,
+   "id": "parts",
+   "t": 200.32,
+   "fin": 206.21,
+   "carte": null,
+   "texte_en": "Each month is 100%: you compare each category's share, month after month.",
+   "texte": "Chaque mois vaut 100 % : on compare la part de chaque catégorie, mois après mois.",
+   "image": "survol d'un segment"
+  },
+  {
+   "n": 37,
+   "id": "sauver3",
+   "t": 206.51,
+   "fin": 208.91,
+   "carte": null,
+   "texte_en": "Let's save.",
+   "texte": "Sauvegardons.",
+   "image": "Sauvegarder → Sauvegarder"
+  },
+  {
+   "n": 38,
+   "id": "s4",
+   "t": 209.51,
+   "fin": 212.78,
+   "carte": "section4",
+   "texte_en": "Part four: axes and reference lines.",
+   "texte": "Quatrième partie : les axes et les repères.",
+   "image": "carte de section 4"
+  },
+  {
+   "n": 39,
+   "id": "objectif",
+   "t": 213.28,
+   "fin": 220.47,
+   "carte": null,
+   "texte_en": "Back to monthly sales. Reference lines are in Display: turn on Goal line.",
+   "texte": "Retour aux ventes mensuelles. Les repères sont dans « Affichage » : activez la « Ligne d'objectif ».",
+   "image": "coupe : Ventes mensuelles, roue → Affichage → Ligne d'objectif"
+  },
+  {
+   "n": 40,
+   "id": "objectif_val",
+   "t": 220.77,
+   "fin": 225.42,
+   "carte": null,
+   "texte_en": "Value: 20,000 euros per month. Label: Monthly goal.",
+   "texte": "Valeur : 20 000 euros par mois. Libellé : « Objectif mensuel ».",
+   "image": "saisie 20000, libellé"
+  },
+  {
+   "n": 41,
+   "id": "tendance",
+   "t": 225.72,
+   "fin": 231.6,
+   "carte": null,
+   "texte_en": "Then Trend line: the overall direction, here a steady rise.",
+   "texte": "Puis la « Courbe de tendance » : la direction générale, ici une hausse régulière.",
+   "image": "Courbe de tendance, survol"
+  },
+  {
+   "n": 42,
+   "id": "valeurs",
+   "t": 231.9,
+   "fin": 239.58,
+   "carte": null,
+   "texte_en": "Show values on data points writes the amounts; Some avoids clutter.",
+   "texte": "« Afficher les valeurs sur les points de données » écrit les montants ; « Certaines » évite l'encombrement.",
+   "image": "interrupteur des valeurs, survol de Certaines"
+  },
+  {
+   "n": 43,
+   "id": "axe_x",
+   "t": 239.88,
+   "fin": 244.25,
+   "carte": null,
+   "texte_en": "In Axes, rename the X axis: Month is enough.",
+   "texte": "Dans « Axes », renommez l'axe horizontal : « Mois » suffit.",
+   "image": "Axes → libellé → Mois"
+  },
+  {
+   "n": 44,
+   "id": "axe_y",
+   "t": 244.55,
+   "fin": 252.99,
+   "carte": null,
+   "texte_en": "For the Y axis: its label, auto range or fixed bounds, and the scale, linear or log.",
+   "texte": "Pour l'axe vertical : son libellé, une plage automatique ou des bornes fixes, et l'échelle, linéaire ou logarithmique.",
+   "image": "défilement, survol des réglages de l'axe Y"
+  },
+  {
+   "n": 45,
+   "id": "sauver4",
+   "t": 253.29,
+   "fin": 257.59,
+   "carte": null,
+   "texte_en": "Save: the settings stay with the question.",
+   "texte": "Sauvegardez : les réglages restent attachés à la question.",
+   "image": "Sauvegarder → Sauvegarder"
+  },
+  {
+   "n": 46,
+   "id": "s5",
+   "t": 258.19,
+   "fin": 263.11,
+   "carte": "section5",
+   "texte_en": "Part five: tables and conditional formatting.",
+   "texte": "Cinquième partie : les tableaux et la mise en forme conditionnelle.",
+   "image": "carte de section 5"
+  },
+  {
+   "n": 47,
+   "id": "tab_onglets",
+   "t": 263.61,
+   "fin": 270.74,
+   "carte": null,
+   "texte_en": "A table has its own tabs: Columns, Display and Conditional formatting.",
+   "texte": "Un tableau a ses propres onglets : « Colonnes », « Affichage » et « Mise en forme conditionnelle ».",
+   "image": "coupe : Catalogue produits, roue, survol des onglets"
+  },
+  {
+   "n": 48,
+   "id": "oeil",
+   "t": 271.04,
+   "fin": 275.89,
+   "carte": null,
+   "texte_en": "In Columns, the eye hides a column: here, the vendor.",
+   "texte": "Dans « Colonnes », l'œil masque une colonne : ici, le fournisseur.",
+   "image": "œil de Fournisseur"
+  },
+  {
+   "n": 49,
+   "id": "mini",
+   "t": 276.19,
+   "fin": 281.8,
+   "carte": null,
+   "texte_en": "The … menu of Price: turn on Show a mini bar chart.",
+   "texte": "Le menu « … » de « Prix » : activez « Afficher un mini diagramme en barres ».",
+   "image": "… de Prix → mini diagramme"
+  },
+  {
+   "n": 50,
+   "id": "mini_res",
+   "t": 282.1,
+   "fin": 286.47,
+   "carte": null,
+   "texte_en": "Each price gets a small bar: compare at a glance.",
+   "texte": "Chaque prix a sa petite barre : on compare d'un coup d'œil.",
+   "image": "fermeture, survol de la colonne"
+  },
+  {
+   "n": 51,
+   "id": "regle",
+   "t": 286.77,
+   "fin": 293.28,
+   "carte": null,
+   "texte_en": "Conditional formatting tab: Add a rule, for the Rating column.",
+   "texte": "Onglet « Mise en forme conditionnelle » : « Ajouter une règle », pour la colonne « Note ».",
+   "image": "onglet → Ajouter une règle → Note"
+  },
+  {
+   "n": 52,
+   "id": "styles",
+   "t": 293.58,
+   "fin": 301.32,
+   "carte": null,
+   "texte_en": "Two styles: a single color based on a condition, or a color range from smallest to largest.",
+   "texte": "Deux styles : une couleur unique selon une condition, ou une plage de couleurs, du plus petit au plus grand.",
+   "image": "survol des deux styles"
+  },
+  {
+   "n": 53,
+   "id": "condition",
+   "t": 301.62,
+   "fin": 307.17,
+   "carte": null,
+   "texte_en": "If the rating is less than 3: red, and highlight the whole row.",
+   "texte": "Si la note est inférieure à 3 : en rouge, et toute la ligne en surbrillance.",
+   "image": "opérateur, 3, couleur, interrupteur"
+  },
+  {
+   "n": 54,
+   "id": "mal_notes",
+   "t": 307.47,
+   "fin": 311.42,
+   "carte": null,
+   "texte_en": "Poorly rated products stand out. Save.",
+   "texte": "Les produits mal notés sautent aux yeux. Sauvegardez.",
+   "image": "fin de règle, survol, sauvegarde"
+  },
+  {
+   "n": 55,
+   "id": "s6",
+   "t": 312.02,
+   "fin": 317.22,
+   "carte": "section6",
+   "texte_en": "Last part: pie and number charts have their own settings.",
+   "texte": "Dernière partie : le camembert et le nombre ont leurs propres réglages.",
+   "image": "carte de section 6"
+  },
+  {
+   "n": 56,
+   "id": "camembert",
+   "t": 317.72,
+   "fin": 323.05,
+   "carte": null,
+   "texte_en": "A pie chart has no axes: two tabs, Data and Display.",
+   "texte": "Un camembert n'a pas d'axes : deux onglets, « Données » et « Affichage ».",
+   "image": "coupe : Ventes par catégorie (camembert), roue, survol des onglets"
+  },
+  {
+   "n": 57,
+   "id": "camembert2",
+   "t": 323.35,
+   "fin": 331.31,
+   "carte": null,
+   "texte_en": "In Data, one color per slice; in Display, percentages and the minimum slice size.",
+   "texte": "Dans « Données », une couleur par part ; dans « Affichage », les pourcentages et la taille minimale d'une part.",
+   "image": "survol des pastilles, onglet Affichage"
+  },
+  {
+   "n": 58,
+   "id": "renvoi",
+   "t": 331.61,
+   "fin": 335.98,
+   "carte": null,
+   "texte_en": "Our video on readable pie charts covers these settings.",
+   "texte": "Notre vidéo sur le camembert lisible détaille ces réglages.",
+   "image": "repos"
+  },
+  {
+   "n": 59,
+   "id": "nombre",
+   "t": 336.48,
+   "fin": 341.47,
+   "carte": null,
+   "texte_en": "The Number card has a Conditional colors tab.",
+   "texte": "La carte « Nombre », elle, a un onglet « Couleurs conditionnelles ».",
+   "image": "coupe : Chiffre d'affaires du mois dernier, roue, onglet"
+  },
+  {
+   "n": 60,
+   "id": "plage",
+   "t": 341.77,
+   "fin": 347.72,
+   "carte": null,
+   "texte_en": "Add a range: from 20,000 to 30,000, in green. This month's figure turns green.",
+   "texte": "Ajoutez une plage : de 20 000 à 30 000, en vert. Le chiffre du mois passe au vert.",
+   "image": "Ajouter une plage, Min, Max, couleur"
+  },
+  {
+   "n": 61,
+   "id": "sauver6",
+   "t": 348.02,
+   "fin": 350.42,
+   "carte": null,
+   "texte_en": "Save.",
+   "texte": "Sauvegardez.",
+   "image": "Sauvegarder → Sauvegarder"
+  },
+  {
+   "n": 62,
+   "id": "tdb",
+   "t": 351.02,
+   "fin": 355.18,
+   "carte": null,
+   "texte_en": "On the dashboard, each card keeps its settings.",
+   "texte": "Sur le tableau de bord, chaque carte garde ses réglages.",
+   "image": "coupe : tableau de bord Revue mensuelle des ventes"
+  },
+  {
+   "n": 63,
+   "id": "recap1",
+   "t": 355.68,
+   "fin": 361.84,
+   "carte": "recap",
+   "texte_en": "In short: the gear opens the settings, and its tabs depend on the chart.",
+   "texte": "En résumé : la roue dentée ouvre les réglages, et ses onglets dépendent du graphique.",
+   "image": "carte récapitulative"
+  },
+  {
+   "n": 64,
+   "id": "recap2",
+   "t": 362.14,
+   "fin": 370.17,
+   "carte": "recap",
+   "texte_en": "A series' … menu sets its name, color, type and numbers; Display adds reference lines.",
+   "texte": "Le menu « … » d'une série règle son nom, sa couleur, son type et ses nombres ; « Affichage » ajoute les repères.",
+   "image": "carte récapitulative"
+  },
+  {
+   "n": 65,
+   "id": "recap3",
+   "t": 370.47,
+   "fin": 376.77,
+   "carte": "recap",
+   "texte_en": "And an admin can set euro as the default, in the localization settings.",
+   "texte": "Et un administrateur peut fixer l'euro par défaut, dans les paramètres de localisation.",
+   "image": "carte récapitulative"
+  }
+ ]
+}
