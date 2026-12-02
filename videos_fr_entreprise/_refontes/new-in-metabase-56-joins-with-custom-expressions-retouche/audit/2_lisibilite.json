@@ -1,0 +1,51 @@
+{
+ "entree": "travail/a3/f2-04-06-08/r08.mp4",
+ "sortie": "travail/a3/f2-04-06-08/l08.mp4",
+ "gels": [
+  {
+   "t": 14.63,
+   "duree": 0.3
+  },
+  {
+   "t": 30.757,
+   "duree": 0.25
+  },
+  {
+   "t": 62.33,
+   "duree": 0.3
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 13.97,
+   "fin": 14.33,
+   "facteur": 1.67
+  },
+  {
+   "debut": 14.37,
+   "fin": 14.63,
+   "facteur": 2.31
+  },
+  {
+   "debut": 27.07,
+   "fin": 27.33,
+   "facteur": 2.31
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 30.584,
+   "t1": 30.717,
+   "duree": 0.8,
+   "a": [
+    1085,
+    934
+   ],
+   "b": [
+    1599,
+    831
+   ]
+  }
+ ],
+ "_doc": "Audit A3b, étape 2 (règle 7) : propositions de proposer_ralentis.py --recomposer, retenues telles quelles après contrôle à 10 i/s. Instants = sortie de l'étape 1."
+}
