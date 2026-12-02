@@ -7,7 +7,7 @@
  "justification_rang": "rang inchangé (retouche de finition) ; la passe finale recalcule l'ordre et les renvois.",
  "fichier_actuel": "2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
  "ancien_titre": "Combiner des graphiques dans un tableau de bord Metabase",
- "description": "Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.\n\nDans cette vidéo :\n• Une requête, plusieurs affichages : courbe, aire, camembert\n• Combiner deux séries issues de deux questions sur un même graphique\n• Graphique combiné barres et courbe\n• Assembler plusieurs nombres en entonnoir\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz",
+ "description": "Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.\n\nDans cette vidéo :\n• Une requête, plusieurs affichages : courbe, aire, camembert\n• Combiner deux séries issues de deux questions sur un même graphique\n• Graphique combiné barres et courbe\n• Assembler plusieurs nombres en entonnoir\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 12)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz",
  "hashtags": [
   "#Metabase",
   "#TableauDeBord",
@@ -20,9 +20,9 @@
   "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
  ],
  "duree_avant_s": 125.13,
- "duree_s": 120.0,
- "duree": "2:00",
- "duree_avant_apres": "2:05 → 2:00 (125.13 → 120.0 s)",
+ "duree_s": 130.2,
+ "duree": "2:10",
+ "duree_avant_apres": "2:05 → 2:00 (F2, 125.13 → 120.0 s) → 2:10 (audit A3, 130.2 s)",
  "version_metabase": "0.65.6.1 (prise d'origine, non refilmée)",
  "demande": "couper dès 2:00",
  "coupe": "Fin retirée après « Cette interface en offre bien plus : explorez-la. » (fin de parole 119,50 s) : « et donnez-nous votre avis » (voix de l'éditeur, comme le « faites-nous part de vos retours » retiré de la 027), fondu et carte « Merci d'avoir regardé ! » (120,8-125,13 s). La vidéo se termine sur la carte « En résumé ».",
@@ -38,7 +38,10 @@
  ],
  "pro_enterprise": false,
  "ecarts_connus": [
-  "La phrase d'origine continuait (« explorez-la et donnez-nous votre avis ») : l'intonation remonte légèrement sur « -la » (≈ 0,1 s), Whisper entend pourtant une phrase finie (« Explorez-la. »)."
+  "La phrase d'origine continuait (« explorez-la et donnez-nous votre avis ») : l'intonation remonte légèrement sur « -la » (≈ 0,1 s), Whisper entend pourtant une phrase finie (« Explorez-la. »).",
+  "Audit A3 : faux logo à points (damier) remplacé par le vrai motif sur la carte de titre, les cartes « Possibilité 2 » et « Possibilité 3 » et la carte « En résumé ».",
+  "Audit A3 : gestes trop rapides rendus lisibles sans nouvelle prise : 11 trajets recomposés, 10 ralentis (×1,34 à ×2,31), 4 images figées ; voix d'origine reposée par fragments : +10,2 s.",
+  "Pas de carte « Possibilité 1 » : la première partie suit directement la carte de titre (« D'abord : une requête, plusieurs affichages »)."
  ],
  "spec_retoucher": {
   "entree": "videos_fr_entreprise/2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
@@ -46,5 +49,6 @@
   "ops": [],
   "fin_parole": 119.5,
   "marge_fin": 0.5
- }
+ },
+ "audit": "videos_fr_entreprise/_refontes/new-in-metabase-55-new-ways-to-visualize-retouche/audit.md"
 }
