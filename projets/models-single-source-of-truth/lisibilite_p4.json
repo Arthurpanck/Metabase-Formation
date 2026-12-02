@@ -1,0 +1,113 @@
+{
+ "entree": "travail/r6/v11.mp4",
+ "sortie": "travail/r6/v12.mp4",
+ "gels": [],
+ "ralentis": [
+  {
+   "debut": 304.97,
+   "fin": 305.43,
+   "facteur": 1.5
+  },
+  {
+   "debut": 314.67,
+   "fin": 314.93,
+   "facteur": 2.3
+  },
+  {
+   "debut": 351.07,
+   "fin": 351.53,
+   "facteur": 1.5
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 142.6,
+   "t1": 142.867,
+   "duree": 0.73,
+   "a": [
+    759,
+    321
+   ],
+   "b": [
+    1163,
+    217
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 166.767,
+   "t1": 167.133,
+   "duree": 0.75,
+   "a": [
+    339,
+    688
+   ],
+   "b": [
+    770,
+    555
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 520.167,
+   "t1": 521.033,
+   "duree": 0.95,
+   "a": [
+    659,
+    95
+   ],
+   "b": [
+    1410,
+    33
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 252.633,
+   "t1": 252.667,
+   "duree": 0.74,
+   "a": [
+    1139,
+    663
+   ],
+   "b": [
+    1454,
+    364
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 290.467,
+   "t1": 290.5,
+   "duree": 0.61,
+   "a": [
+    1369,
+    254
+   ],
+   "b": [
+    1157,
+    359
+   ],
+   "fond": "t0"
+  },
+  {
+   "t0": 311.767,
+   "t1": 311.8,
+   "duree": 0.73,
+   "a": [
+    190,
+    628
+   ],
+   "b": [
+    595,
+    501
+   ],
+   "fond": "t0"
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ },
+ "_retire": "trajet 226.9-226.933 (v11) retir\u00e9 : glisser rapide de la poign\u00e9e du notebook, le bouton \u00ab Obtenir une r\u00e9ponse \u00bb suit le curseur ; recompos\u00e9, il laisse des fant\u00f4mes du bouton"
+}

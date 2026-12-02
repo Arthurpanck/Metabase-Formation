@@ -1,0 +1,708 @@
+{
+ "titre": "Les expressions personnalisées dans Metabase",
+ "creation": true,
+ "_note": "création (refonte R1) sans vidéo d'origine : storyboard.json = référence de tempo, généré par plan.py. texte_en = intention en anglais (pivot de glossaire.py et contexte_ecran.py), texte = brouillon FR, image = ce qui se passe à l'écran ; scenes.js lit les instants par id.",
+ "duree": 391.56,
+ "phrases": [
+  {
+   "id": "i1",
+   "texte_en": "In Metabase, a custom expression is a formula, like in a spreadsheet.",
+   "texte": "Dans Metabase, une expression personnalisée, c'est une formule, comme dans un tableur.",
+   "min": 0,
+   "image": "diapo « Une formule, comme dans un tableur » : [Discount] / [Subtotal] → Taux de remise",
+   "t": 0.3,
+   "voix": 5.15,
+   "fin": 5.45
+  },
+  {
+   "id": "i2",
+   "texte_en": "It computes a new value from your columns, every time the question runs, without changing your database.",
+   "texte": "Elle calcule une nouvelle valeur à partir de vos colonnes, à chaque exécution, sans rien modifier dans la base.",
+   "min": 0,
+   "image": "même diapo, mention « calculé à chaque exécution, la base n'est pas modifiée »",
+   "t": 5.8,
+   "voix": 6.11,
+   "fin": 11.91
+  },
+  {
+   "id": "i3",
+   "texte_en": "What can you do with it? First, calculations: a ratio, a percentage, an amount.",
+   "texte": "À quoi ça sert ? D'abord, à calculer : un ratio, un pourcentage, un montant.",
+   "min": 0,
+   "image": "diapo « Que faire avec les expressions ? » ligne 1 : Calculer",
+   "t": 12.51,
+   "voix": 5.96,
+   "fin": 18.47
+  },
+  {
+   "id": "i4",
+   "texte_en": "Then, if-then logic, to sort your rows into categories.",
+   "texte": "Ensuite, à appliquer une logique si-alors, pour classer vos lignes en catégories.",
+   "min": 0,
+   "image": "ligne 2 : Logique si-alors",
+   "t": 18.82,
+   "voix": 5.15,
+   "fin": 23.97
+  },
+  {
+   "id": "i5",
+   "texte_en": "Working with text: combine, clean up, look for a word.",
+   "texte": "À travailler le texte : assembler, nettoyer, chercher un mot.",
+   "min": 0,
+   "image": "ligne 3 : Texte",
+   "t": 24.32,
+   "voix": 4.68,
+   "fin": 29.0
+  },
+  {
+   "id": "i6",
+   "texte_en": "And filtering and summarizing your own way, where the menus are not enough.",
+   "texte": "Et à filtrer ou résumer sur mesure, là où les menus ne suffisent pas.",
+   "min": 0,
+   "image": "ligne 4 : Filtrer et résumer sur mesure",
+   "t": 29.35,
+   "voix": 4.6,
+   "fin": 33.95
+  },
+  {
+   "id": "i7",
+   "texte_en": "You write an expression in three places.",
+   "texte": "On écrit une expression à trois endroits.",
+   "min": 0,
+   "image": "diapo « Trois endroits » : titre",
+   "t": 34.55,
+   "voix": 2.43,
+   "fin": 36.98
+  },
+  {
+   "id": "i8",
+   "texte_en": "A custom column computes one value for each row. It is not an aggregation.",
+   "texte": "Une colonne personnalisée calcule une valeur pour chaque ligne : ce n'est pas une agrégation.",
+   "min": 0,
+   "image": "1 Colonne personnalisée",
+   "t": 37.33,
+   "voix": 5.33,
+   "fin": 42.66
+  },
+  {
+   "id": "i9",
+   "texte_en": "A custom filter answers true or false, to keep a row or leave it out.",
+   "texte": "Un filtre personnalisé répond par vrai ou faux, pour garder ou écarter une ligne.",
+   "min": 0,
+   "image": "2 Filtre personnalisé",
+   "t": 43.01,
+   "voix": 5.56,
+   "fin": 48.57
+  },
+  {
+   "id": "i10",
+   "texte_en": "And a custom aggregation computes one result per group: a count, a sum, a share.",
+   "texte": "Et une agrégation personnalisée calcule un résultat par groupe : un nombre, une somme, une part.",
+   "min": 0,
+   "image": "3 Agrégation personnalisée",
+   "t": 48.92,
+   "voix": 6.35,
+   "fin": 55.27
+  },
+  {
+   "id": "i11",
+   "texte_en": "Along the way: how to write an expression correctly, common mistakes, and a recap.",
+   "texte": "En chemin : comment bien écrire une expression, les erreurs fréquentes, et un récapitulatif.",
+   "min": 0,
+   "image": "ligne « + bien écrire, erreurs, récapitulatif »",
+   "t": 55.62,
+   "voix": 6.19,
+   "fin": 61.81
+  },
+  {
+   "id": "s1",
+   "texte_en": "Part one: the custom column.",
+   "texte": "Première partie : la colonne personnalisée.",
+   "min": 2.6,
+   "image": "carte de section 1",
+   "t": 62.31,
+   "voix": 3.0,
+   "fin": 65.31
+  },
+  {
+   "id": "c1",
+   "texte_en": "We start from the Orders table, in the editor. We want the discount rate of each order.",
+   "texte": "Partons de la table Orders, dans l'éditeur. Nous voulons le taux de remise de chaque commande.",
+   "min": 0,
+   "image": "éditeur sur Orders, survol de l'étape Données",
+   "t": 65.51,
+   "voix": 5.64,
+   "fin": 71.15
+  },
+  {
+   "id": "c2",
+   "texte_en": "Click Custom column: the expression editor opens.",
+   "texte": "Cliquez sur « Colonne personnalisée » : l'éditeur d'expressions s'ouvre.",
+   "min": 0,
+   "image": "clic sur Colonne personnalisée, éditeur vide (zoom)",
+   "t": 71.5,
+   "voix": 4.52,
+   "fin": 76.02
+  },
+  {
+   "id": "c3",
+   "texte_en": "Type a bracket: Metabase suggests the columns. Discount, and Tab to accept.",
+   "texte": "Tapez un crochet : Metabase propose les colonnes. « Discount », et Tab pour valider.",
+   "min": 0,
+   "image": "[Dis → suggestion Discount → Tab",
+   "t": 76.37,
+   "voix": 6.27,
+   "fin": 82.64
+  },
+  {
+   "id": "c4",
+   "texte_en": "Then divided by Subtotal, the order amount before tax.",
+   "texte": "Puis « divisé par », et « Subtotal », le montant hors taxes.",
+   "min": 0,
+   "image": " / [Subt → Tab",
+   "t": 82.99,
+   "voix": 4.91,
+   "fin": 87.9
+  },
+  {
+   "id": "c5",
+   "texte_en": "Give it a clear name, Discount rate, then Done.",
+   "texte": "Donnez-lui un nom clair, « Taux de remise », puis « Terminé ».",
+   "min": 0,
+   "image": "nom, Terminé",
+   "t": 88.25,
+   "voix": 4.21,
+   "fin": 92.46
+  },
+  {
+   "id": "c6",
+   "texte_en": "Visualize: the new column appears in the table.",
+   "texte": "« Visualiser » : la nouvelle colonne apparaît dans le tableau.",
+   "min": 0,
+   "image": "Visualiser, survol de la colonne",
+   "t": 92.81,
+   "voix": 3.79,
+   "fin": 96.6
+  },
+  {
+   "id": "c7",
+   "texte_en": "But many cells are empty: those orders have no discount. An empty value in a calculation gives an empty result.",
+   "texte": "Mais beaucoup de cases sont vides : ces commandes n'ont pas de remise. Et une valeur vide dans un calcul donne un résultat vide.",
+   "min": 0,
+   "image": "survol des cases vides de Discount et de Taux de remise",
+   "t": 96.95,
+   "voix": 7.47,
+   "fin": 104.42
+  },
+  {
+   "id": "c8",
+   "texte_en": "Let's fix it: back to the Editor, and click our column.",
+   "texte": "Corrigeons : retour à l'« Éditeur », et clic sur notre colonne.",
+   "min": 0,
+   "image": "Éditeur, clic sur la pastille Taux de remise",
+   "t": 104.77,
+   "voix": 4.36,
+   "fin": 109.13
+  },
+  {
+   "id": "c9",
+   "texte_en": "We wrap Discount in coalesce, with zero: the discount if there is one, otherwise zero.",
+   "texte": "On entoure « Discount » de coalesce, avec zéro : la remise si elle existe, sinon zéro.",
+   "min": 0,
+   "image": "saisie coalesce([Discount], 0) / [Subtotal] (zoom)",
+   "t": 109.48,
+   "voix": 6.27,
+   "fin": 115.75
+  },
+  {
+   "id": "c10",
+   "texte_en": "Update, Visualize: no more empty cells.",
+   "texte": "On valide, on visualise : plus aucune case vide.",
+   "min": 0,
+   "image": "Mettre à jour, Visualiser",
+   "t": 116.1,
+   "voix": 4.21,
+   "fin": 120.31
+  },
+  {
+   "id": "c11",
+   "texte_en": "The result is a fraction. In the column settings, pick the Percent style.",
+   "texte": "Le résultat est une fraction : dans les réglages de la colonne, choisissez le style « Pourcentage ».",
+   "min": 0,
+   "image": "en-tête → engrenage → Style → Pourcentage",
+   "t": 120.66,
+   "voix": 5.96,
+   "fin": 126.62
+  },
+  {
+   "id": "c12",
+   "texte_en": "Here is a readable discount rate for every order.",
+   "texte": "Voilà un taux de remise lisible, pour chaque commande.",
+   "min": 0,
+   "image": "survol des pourcentages",
+   "t": 126.97,
+   "voix": 3.16,
+   "fin": 130.13
+  },
+  {
+   "id": "s2",
+   "texte_en": "Part two: writing an expression correctly.",
+   "texte": "Deuxième partie : bien écrire une expression.",
+   "min": 2.6,
+   "image": "carte de section 2",
+   "t": 130.73,
+   "voix": 3.32,
+   "fin": 134.05
+  },
+  {
+   "id": "e1",
+   "texte_en": "A new column: we want to sort orders into small, medium and large.",
+   "texte": "Nouvelle colonne : nous voulons classer les commandes en petites, moyennes et grandes.",
+   "min": 0,
+   "image": "éditeur vide (zoom)",
+   "t": 134.25,
+   "voix": 5.25,
+   "fin": 139.5
+  },
+  {
+   "id": "e2",
+   "texte_en": "At the bottom, shortcuts such as Combine columns write the expression for you.",
+   "texte": "En bas, des raccourcis comme « Combiner des colonnes » écrivent l'expression à votre place.",
+   "min": 0,
+   "image": "survol de Combiner des colonnes",
+   "t": 139.85,
+   "voix": 4.99,
+   "fin": 144.84
+  },
+  {
+   "id": "e3",
+   "texte_en": "Here, we write it. Type ca: functions and columns are listed, with their type.",
+   "texte": "Ici, écrivons-la. Tapez « ca » : fonctions et colonnes s'affichent, avec leur type.",
+   "min": 0,
+   "image": "liste d'autocomplétion",
+   "t": 145.19,
+   "voix": 6.43,
+   "fin": 151.62
+  },
+  {
+   "id": "e4",
+   "texte_en": "Tab accepts case, and the help reminds you of the arguments: a condition, then the value to return.",
+   "texte": "Tab valide case, et l'aide rappelle les arguments : une condition, puis la valeur à renvoyer.",
+   "min": 0,
+   "image": "aide de case",
+   "t": 151.97,
+   "voix": 8.12,
+   "fin": 160.09
+  },
+  {
+   "id": "e5",
+   "texte_en": "Columns go between brackets: if Subtotal is greater than 100, Large.",
+   "texte": "Les colonnes vont entre crochets : si « Subtotal » dépasse 100, « Grande ».",
+   "min": 5.0,
+   "image": "saisie [Subtotal] > 100, \"Grande\"",
+   "t": 160.44,
+   "voix": 4.91,
+   "fin": 165.44
+  },
+  {
+   "id": "e6",
+   "texte_en": "Otherwise, above 50, Medium, and otherwise, Small.",
+   "texte": "Sinon, au-dessus de 50, Moyenne, et sinon, « Petite ».",
+   "min": 3.2,
+   "image": "saisie , [Subtotal] > 50, Moyenne, \"Petite\" (sans guillemets)",
+   "t": 165.79,
+   "voix": 3.08,
+   "fin": 168.99
+  },
+  {
+   "id": "e7",
+   "texte_en": "An error: Unknown column: Moyenne. Without quotes, Metabase looks for a column with that name.",
+   "texte": "Erreur : « Colonne inconnue : Moyenne ». Sans guillemets, Metabase cherche une colonne de ce nom.",
+   "min": 0,
+   "image": "message d'erreur, Terminé grisé",
+   "t": 169.34,
+   "voix": 6.84,
+   "fin": 176.18
+  },
+  {
+   "id": "e8",
+   "texte_en": "Text goes between double quotes. The error is gone.",
+   "texte": "Le texte se met entre guillemets droits : l'erreur disparaît.",
+   "min": 0,
+   "image": "correction : \"Moyenne\"",
+   "t": 176.53,
+   "voix": 5.56,
+   "fin": 182.09
+  },
+  {
+   "id": "e9",
+   "texte_en": "Order matters: the first true condition wins. That is why above 100 comes first.",
+   "texte": "L'ordre compte : la première condition vraie l'emporte. C'est pourquoi « plus de 100 » vient en premier.",
+   "min": 0,
+   "image": "survol des deux conditions",
+   "t": 182.44,
+   "voix": 7.31,
+   "fin": 189.75
+  },
+  {
+   "id": "e10",
+   "texte_en": "The Auto-format button lays the expression out on several lines, easier to read.",
+   "texte": "Le bouton de mise en forme range l'expression sur plusieurs lignes, plus lisibles.",
+   "min": 0,
+   "image": "clic Auto-format",
+   "t": 190.1,
+   "voix": 4.6,
+   "fin": 194.7
+  },
+  {
+   "id": "e11",
+   "texte_en": "When in doubt, hover the f icon: it is the Function browser, which describes them all.",
+   "texte": "En cas de doute, survolez l'icône f : c'est le « Navigateur de fonctions », qui les décrit toutes.",
+   "min": 0,
+   "image": "survol de l'icône f, infobulle « Navigateur de fonctions » (non ouvert : sa liste commence par les fonctions de date)",
+   "t": 195.05,
+   "voix": 5.8,
+   "fin": 200.85
+  },
+  {
+   "id": "e12",
+   "texte_en": "We name the column Order size, then Done.",
+   "texte": "Nommons la colonne « Taille de commande », puis « Terminé ».",
+   "min": 0,
+   "image": "nom, Terminé",
+   "t": 201.2,
+   "voix": 3.79,
+   "fin": 204.99
+  },
+  {
+   "id": "s3",
+   "texte_en": "Part three: the custom filter.",
+   "texte": "Troisième partie : le filtre personnalisé.",
+   "min": 2.6,
+   "image": "carte de section 3",
+   "t": 205.59,
+   "voix": 3.08,
+   "fin": 208.67
+  },
+  {
+   "id": "f1",
+   "texte_en": "We want big orders: a total above 100, or more than 4 items.",
+   "texte": "Nous voulons les grosses commandes : plus de 100 de total, ou plus de 4 articles.",
+   "min": 0,
+   "image": "éditeur, survol de Filtre",
+   "t": 208.87,
+   "voix": 5.07,
+   "fin": 213.94
+  },
+  {
+   "id": "f2",
+   "texte_en": "With the filter menu, add Total greater than 100...",
+   "texte": "Avec le filtre classique, ajoutons « Total » supérieur à 100…",
+   "min": 5.6,
+   "image": "Filtre → Total → Supérieur à → 100 → Ajouter un filtre",
+   "t": 214.29,
+   "voix": 4.21,
+   "fin": 219.89
+  },
+  {
+   "id": "f3",
+   "texte_en": "...then Quantity greater than 4.",
+   "texte": "…puis « Quantity » supérieur à 4.",
+   "min": 4.0,
+   "image": "+ → Quantity → Supérieur à → 4 → Ajouter un filtre",
+   "t": 220.24,
+   "voix": 2.43,
+   "fin": 224.24
+  },
+  {
+   "id": "f4",
+   "texte_en": "But two filters add up: Metabase keeps only the orders that meet both conditions at once. That is an AND.",
+   "texte": "Mais deux filtres se cumulent : Metabase ne garde que les commandes qui remplissent les deux conditions. C'est un ET.",
+   "min": 0,
+   "image": "survol des deux pastilles de filtre",
+   "t": 224.59,
+   "voix": 6.77,
+   "fin": 231.36
+  },
+  {
+   "id": "f5",
+   "texte_en": "For an OR, remove them and choose Custom Expression.",
+   "texte": "Pour un OU, supprimons-les, et choisissons « Expression personnalisée ».",
+   "min": 0,
+   "image": "croix ×2, Filtre → Expression personnalisée",
+   "t": 231.71,
+   "voix": 5.41,
+   "fin": 237.12
+  },
+  {
+   "id": "f6",
+   "texte_en": "A filter expression must answer true or false: Total greater than 100, OR, Quantity greater than 4, each in parentheses.",
+   "texte": "Une expression de filtre doit répondre par vrai ou faux : « Total » supérieur à 100, OR, « Quantity » supérieur à 4, chacun entre parenthèses.",
+   "min": 9.0,
+   "image": "saisie ([Total] > 100) OR ([Quantity] > 4) (zoom)",
+   "t": 237.47,
+   "voix": 9.09,
+   "fin": 246.56
+  },
+  {
+   "id": "f7",
+   "texte_en": "Done, Visualize.",
+   "texte": "« Terminé », « Visualiser ».",
+   "min": 2.4,
+   "image": "Terminé, Visualiser",
+   "t": 246.91,
+   "voix": 2.12,
+   "fin": 249.31
+  },
+  {
+   "id": "f8",
+   "texte_en": "Here are orders under 100, kept because of their quantity: it really is an OR.",
+   "texte": "Voici des commandes de moins de 100, gardées grâce à leur quantité : c'est bien un OU.",
+   "min": 0,
+   "image": "survol Total < 100 / Quantity > 4",
+   "t": 249.66,
+   "voix": 5.33,
+   "fin": 254.99
+  },
+  {
+   "id": "f9",
+   "texte_en": "And our Order size column is here, like any other column.",
+   "texte": "Et notre colonne « Taille de commande » est là, comme une colonne ordinaire.",
+   "min": 0,
+   "image": "survol de la colonne Taille de commande",
+   "t": 255.34,
+   "voix": 3.87,
+   "fin": 259.21
+  },
+  {
+   "id": "s4",
+   "texte_en": "Part four: the custom aggregation.",
+   "texte": "Quatrième partie : l'agrégation personnalisée.",
+   "min": 2.6,
+   "image": "carte de section 4 (filtre retiré dessous)",
+   "t": 259.81,
+   "voix": 3.4,
+   "fin": 263.21
+  },
+  {
+   "id": "a1",
+   "texte_en": "Let's summarize by order size. In Summarize, pick Custom Expression.",
+   "texte": "Résumons par taille de commande. Dans « Résumer », choisissez « Expression personnalisée ».",
+   "min": 0,
+   "image": "Résumer → Expression personnalisée",
+   "t": 263.41,
+   "voix": 5.41,
+   "fin": 268.82
+  },
+  {
+   "id": "a2",
+   "texte_en": "CountIf counts the rows that meet a condition: here, orders with a discount. SumIf does the same for a sum.",
+   "texte": "CountIf compte les lignes qui remplissent une condition : ici, les commandes avec remise. SumIf fait de même pour une somme.",
+   "min": 8.0,
+   "image": "saisie CountIf([Discount] > 0), nom Commandes avec remise (zoom)",
+   "t": 269.17,
+   "voix": 9.56,
+   "fin": 278.73
+  },
+  {
+   "id": "a3",
+   "texte_en": "Distinct counts unique values: here, customers, not orders.",
+   "texte": "Distinct compte des valeurs uniques : ici, les clients, et non les commandes.",
+   "min": 5.0,
+   "image": "+ → Distinct([User ID]), nom Clients",
+   "t": 279.08,
+   "voix": 5.15,
+   "fin": 284.23
+  },
+  {
+   "id": "a4",
+   "texte_en": "And you can divide one aggregation by another: total discounts over total subtotals gives the overall discount rate.",
+   "texte": "Et on peut diviser une agrégation par une autre : la somme des remises sur la somme des montants donne le taux de remise global.",
+   "min": 8.2,
+   "image": "+ → Sum([Discount]) / Sum([Subtotal]), nom Taux de remise global",
+   "t": 284.58,
+   "voix": 7.55,
+   "fin": 292.78
+  },
+  {
+   "id": "a5",
+   "texte_en": "We group by Order size, our custom column.",
+   "texte": "Regroupons par « Taille de commande », notre colonne personnalisée.",
+   "min": 0,
+   "image": "Regrouper par → Taille de commande",
+   "t": 293.13,
+   "voix": 3.71,
+   "fin": 296.84
+  },
+  {
+   "id": "a6",
+   "texte_en": "Visualize, and the rate as a percentage, as before.",
+   "texte": "On visualise, et on affiche le taux en pourcentage, comme tout à l'heure.",
+   "min": 5.2,
+   "image": "Visualiser, style Pourcentage",
+   "t": 297.19,
+   "voix": 4.28,
+   "fin": 302.39
+  },
+  {
+   "id": "a7",
+   "texte_en": "The finding is clear: small orders get the highest discount rate.",
+   "texte": "Le constat est net : les petites commandes ont le taux de remise le plus élevé.",
+   "min": 0,
+   "image": "survol des trois lignes",
+   "t": 302.74,
+   "voix": 4.68,
+   "fin": 307.42
+  },
+  {
+   "id": "a8",
+   "texte_en": "One last example, on the Products table: what share of products is well rated?",
+   "texte": "Dernier exemple, sur la table Products : quelle part des produits est bien notée ?",
+   "min": 5.8,
+   "image": "Nouveau → Question → Products",
+   "t": 307.77,
+   "voix": 5.15,
+   "fin": 313.57
+  },
+  {
+   "id": "a9",
+   "texte_en": "Share gives the share of rows that meet the condition: a rating above 4.",
+   "texte": "Share donne la part des lignes qui remplissent la condition : une note supérieure à 4.",
+   "min": 8.0,
+   "image": "Résumer → Expression personnalisée → Share([Rating] > 4)",
+   "t": 313.92,
+   "voix": 5.56,
+   "fin": 321.92
+  },
+  {
+   "id": "a10",
+   "texte_en": "Visualize: 38 percent of products have a rating above 4.",
+   "texte": "On visualise : 38 % des produits ont une note supérieure à 4.",
+   "min": 0,
+   "image": "résultat 38 %",
+   "t": 322.27,
+   "voix": 4.6,
+   "fin": 326.87
+  },
+  {
+   "id": "a11",
+   "texte_en": "By category, in the Summarize panel, then as bars: Gizmo comes first.",
+   "texte": "Par catégorie, dans le panneau « Résumer », puis en barres : Gizmo arrive en tête.",
+   "min": 6.4,
+   "image": "Résumer → Category, Visualisation → Barres, survol de Gizmo",
+   "t": 327.22,
+   "voix": 6.69,
+   "fin": 333.91
+  },
+  {
+   "id": "b1",
+   "texte_en": "To finish, a few good habits.",
+   "texte": "Pour finir, quelques bonnes pratiques.",
+   "min": 0,
+   "image": "diapo « Bonnes pratiques » : titre",
+   "t": 334.71,
+   "voix": 2.51,
+   "fin": 337.22
+  },
+  {
+   "id": "b2",
+   "texte_en": "Columns between brackets, text between quotes.",
+   "texte": "Les colonnes entre crochets, le texte entre guillemets.",
+   "min": 0,
+   "image": "puce 1",
+   "t": 337.57,
+   "voix": 3.47,
+   "fin": 341.04
+  },
+  {
+   "id": "b3",
+   "texte_en": "Parentheses as soon as you mix AND and OR.",
+   "texte": "Des parenthèses dès que vous mélangez ET et OU.",
+   "min": 0,
+   "image": "puce 2",
+   "t": 341.39,
+   "voix": 3.47,
+   "fin": 344.86
+  },
+  {
+   "id": "b4",
+   "texte_en": "Think about empty values: coalesce replaces them.",
+   "texte": "Pensez aux valeurs vides : coalesce les remplace.",
+   "min": 0,
+   "image": "puce 3",
+   "t": 345.21,
+   "voix": 3.55,
+   "fin": 348.76
+  },
+  {
+   "id": "b5",
+   "texte_en": "Sum, Count and other aggregations go in Summarize, not in a column.",
+   "texte": "Sum, Count et les autres agrégations vont dans « Résumer », pas dans une colonne.",
+   "min": 0,
+   "image": "puce 4",
+   "t": 349.11,
+   "voix": 5.49,
+   "fin": 354.6
+  },
+  {
+   "id": "b6",
+   "texte_en": "Give clear names, and to reuse a calculation, save it in a model or a metric.",
+   "texte": "Donnez des noms clairs, et pour réutiliser un calcul, enregistrez-le dans un modèle ou une métrique.",
+   "min": 0,
+   "image": "puce 5",
+   "t": 354.95,
+   "voix": 5.8,
+   "fin": 360.75
+  },
+  {
+   "id": "b7",
+   "texte_en": "And for dates, no formula needed: group by month or year, and use relative date filters.",
+   "texte": "Et pour les dates, inutile d'écrire une formule : regroupez par mois ou par année, et utilisez les filtres relatifs.",
+   "min": 0,
+   "image": "puce 6",
+   "t": 361.1,
+   "voix": 7.0,
+   "fin": 368.1
+  },
+  {
+   "id": "r1",
+   "texte_en": "To sum up: a custom column computes row by row, with case or coalesce for instance.",
+   "texte": "En résumé : une colonne personnalisée calcule ligne par ligne, avec case ou coalesce par exemple.",
+   "min": 0,
+   "image": "diapo « À retenir » ligne 1",
+   "t": 368.7,
+   "voix": 7.31,
+   "fin": 376.01
+  },
+  {
+   "id": "r2",
+   "texte_en": "A custom filter answers true or false, and allows an OR.",
+   "texte": "Un filtre personnalisé répond par vrai ou faux, et permet le OU.",
+   "min": 0,
+   "image": "ligne 2",
+   "t": 376.36,
+   "voix": 4.83,
+   "fin": 381.19
+  },
+  {
+   "id": "r3",
+   "texte_en": "A custom aggregation summarizes by group: CountIf, Distinct, Share, or a ratio of two sums.",
+   "texte": "Une agrégation personnalisée résume par groupe : CountIf, Distinct, Share, ou un ratio de deux sommes.",
+   "min": 0,
+   "image": "ligne 3",
+   "t": 381.54,
+   "voix": 7.97,
+   "fin": 389.51
+  },
+  {
+   "id": "r4",
+   "texte_en": "Your turn now!",
+   "texte": "À vous de jouer !",
+   "min": 0,
+   "image": "fin de la diapo",
+   "t": 389.86,
+   "voix": 1.15,
+   "fin": 391.01
+  }
+ ]
+}

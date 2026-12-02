@@ -1,0 +1,384 @@
+{
+ "_doc": "Création originale (pas de vidéo anglaise) « Les expressions personnalisées dans Metabase » (≈ 7 min 26, voix Clémence, vouvoiement). 70 répliques, mêmes id et t (instants FIXES) que storyboard.json, ordre des mots d'action conservé (ex. « Discount » puis Tab ; Total, OR, Quantity), longueurs à ±12 % du brouillon. Les « » marquent uniquement des libellés réellement capturés à l'écran (Metabase 0.65.8 FR, travail/expressions-personnalisees/ecran) et ne sont pas lus ; les noms de colonnes de la base d'exemple (Discount, Subtotal, Total, Quantity, Category, tables Orders et Products) restent en anglais comme à l'écran ; « Grande », « Petite » = chaînes tapées et affichées dans l'éditeur ; Moyenne volontairement sans guillemets en e6 (c'est l'erreur montrée en e7). Noms de fonctions (case, coalesce, CountIf, SumIf, Distinct, Share, Sum, Count) et opérateur OR sans guillemets. texte_oral = texte lu par la synthèse : case → kéïsse, coalesce → coalesse, CountIf → caount-if, SumIf → seum-if, Share → chère, Sum → seum, Count → caount, Subtotal → seub-totale, Discount → discaount, Quantity → couantiti, Category → catégorie, OR → or, ET/OU → et/ou, nombres et % en lettres, « f » → èf, « c-a » → cé, a. Dates : seule b7, qui dit qu'il n'y a pas besoin de formule. Aucune mention de version, de nouveauté, d'URL, de YouTube ni d'offre Cloud. Écrit en voyant les planches de travail/expressions-personnalisees/contexte/. Mots à surveiller à l'écoute : kéïsse, coalesse, caount-if, seum-if, chère (Share), distinct (lu à la française), seub-totale, discaount, couantiti, « or », « c'est un et », « le et et le ou » (b3), Orders, Products, Gizmo, Tab.",
+ "repliques": [
+  {
+   "id": "i1",
+   "t": 0.3,
+   "texte": "Dans Metabase, une expression personnalisée, c'est une formule, comme dans un tableur."
+  },
+  {
+   "id": "i2",
+   "t": 5.8,
+   "texte": "Elle calcule une nouvelle valeur à partir de vos colonnes, à chaque exécution, sans rien modifier dans la base."
+  },
+  {
+   "id": "i3",
+   "t": 12.51,
+   "texte": "À quoi servent-elles ? D'abord, à calculer : un ratio, un pourcentage, un montant."
+  },
+  {
+   "id": "i4",
+   "t": 18.82,
+   "texte": "Ensuite, à appliquer une logique si-alors, pour classer vos lignes en catégories."
+  },
+  {
+   "id": "i5",
+   "t": 24.32,
+   "texte": "À travailler le texte : assembler, nettoyer, chercher un mot."
+  },
+  {
+   "id": "i6",
+   "t": 29.35,
+   "texte": "Et à filtrer ou résumer sur mesure, là où les menus ne suffisent pas."
+  },
+  {
+   "id": "i7",
+   "t": 34.55,
+   "texte": "On écrit une expression à trois endroits."
+  },
+  {
+   "id": "i8",
+   "t": 37.33,
+   "texte": "Une colonne personnalisée calcule une valeur pour chaque ligne : ce n'est pas une agrégation."
+  },
+  {
+   "id": "i9",
+   "t": 43.01,
+   "texte": "Un filtre personnalisé répond par vrai ou faux, pour garder ou écarter une ligne."
+  },
+  {
+   "id": "i10",
+   "t": 48.92,
+   "texte": "Et une agrégation personnalisée calcule un résultat par groupe : un décompte, une somme, une part."
+  },
+  {
+   "id": "i11",
+   "t": 55.62,
+   "texte": "Et aussi : comment bien écrire une expression, les erreurs fréquentes, et un récapitulatif."
+  },
+  {
+   "id": "s1",
+   "t": 62.31,
+   "texte": "Première partie : la colonne personnalisée."
+  },
+  {
+   "id": "c1",
+   "t": 65.51,
+   "texte": "Partons de la table Orders, dans l'éditeur. Nous voulons le taux de remise de chaque commande."
+  },
+  {
+   "id": "c2",
+   "t": 71.5,
+   "texte": "Cliquez sur « Colonne personnalisée » : l'éditeur d'expressions s'ouvre."
+  },
+  {
+   "id": "c3",
+   "t": 76.37,
+   "texte": "Tapez un crochet : Metabase propose les colonnes. « Discount », et Tab pour valider.",
+   "texte_oral": "Tapez un crochet : Metabase propose les colonnes. Discaount, et Tab pour valider."
+  },
+  {
+   "id": "c4",
+   "t": 82.99,
+   "texte": "Puis divisé par, et « Subtotal » : le montant hors taxes.",
+   "texte_oral": "Puis divisé par, et seub-totale : le montant hors taxes."
+  },
+  {
+   "id": "c5",
+   "t": 88.25,
+   "texte": "Donnez-lui un nom clair, « Taux de remise », puis « Terminé »."
+  },
+  {
+   "id": "c6",
+   "t": 92.81,
+   "texte": "« Visualiser » : la nouvelle colonne apparaît dans le tableau."
+  },
+  {
+   "id": "c7",
+   "t": 96.95,
+   "texte": "Mais beaucoup de cellules sont vides : ces commandes n'ont pas de remise. Et une valeur vide dans un calcul donne un résultat vide."
+  },
+  {
+   "id": "c8",
+   "t": 104.77,
+   "texte": "Corrigeons : retour dans l'« Éditeur », puis clic sur notre colonne."
+  },
+  {
+   "id": "c9",
+   "t": 109.48,
+   "texte": "On entoure « Discount » de coalesce, avec zéro : la remise si elle existe, sinon zéro.",
+   "texte_oral": "On entoure discaount de coalesse, avec zéro : la remise si elle existe, sinon zéro."
+  },
+  {
+   "id": "c10",
+   "t": 116.1,
+   "texte": "« Mettre à jour », on visualise : plus aucune cellule vide."
+  },
+  {
+   "id": "c11",
+   "t": 120.66,
+   "texte": "Le résultat est une fraction : dans les réglages de la colonne, choisissez le style « Pourcentage »."
+  },
+  {
+   "id": "c12",
+   "t": 126.97,
+   "texte": "Voilà un taux de remise lisible, pour chaque commande."
+  },
+  {
+   "id": "s2",
+   "t": 130.73,
+   "texte": "Deuxième partie : bien écrire une expression."
+  },
+  {
+   "id": "e1",
+   "t": 134.25,
+   "texte": "Nouvelle colonne : nous voulons classer les commandes en petites, moyennes et grandes."
+  },
+  {
+   "id": "e2",
+   "t": 139.85,
+   "texte": "En bas, des raccourcis comme « Combiner des colonnes » écrivent l'expression à votre place."
+  },
+  {
+   "id": "e3",
+   "t": 145.19,
+   "texte": "Ici, écrivons-la. Tapez c-a : fonctions et colonnes s'affichent, avec leur type.",
+   "texte_oral": "Ici, écrivons-la. Tapez cé, a : fonctions et colonnes s'affichent, avec leur type."
+  },
+  {
+   "id": "e4",
+   "t": 151.97,
+   "texte": "Continuez : case, une parenthèse, et l'aide rappelle ses arguments : une condition, puis la valeur à renvoyer.",
+   "texte_oral": "Continuez : kéïsse, une parenthèse, et l'aide rappelle ses arguments : une condition, puis la valeur à renvoyer."
+  },
+  {
+   "id": "e5",
+   "t": 160.44,
+   "texte": "Les colonnes vont entre crochets : si « Subtotal » dépasse 100, « Grande ».",
+   "texte_oral": "Les colonnes vont entre crochets : si seub-totale dépasse cent, Grande."
+  },
+  {
+   "id": "e6",
+   "t": 165.79,
+   "texte": "Sinon, au-dessus de 50 : Moyenne.",
+   "texte_oral": "Sinon, au-dessus de cinquante : Moyenne."
+  },
+  {
+   "id": "e7",
+   "t": 169.34,
+   "texte": "Erreur : « Colonne inconnue : Moyenne ». Sans guillemets, Metabase cherche une colonne de ce nom.",
+   "texte_oral": "Erreur : colonne inconnue, Moyenne. Sans guillemets, Metabase cherche une colonne de ce nom."
+  },
+  {
+   "id": "e8",
+   "t": 176.53,
+   "texte": "Le texte se met entre guillemets droits : l'erreur disparaît. Et sinon, « Petite ».",
+   "texte_oral": "Le texte se met entre guillemets droits : l'erreur disparaît. Et sinon, Petite."
+  },
+  {
+   "id": "e9",
+   "t": 182.44,
+   "texte": "L'ordre compte : la première condition vraie l'emporte. Le seuil de 100 vient donc avant celui de 50.",
+   "texte_oral": "L'ordre compte : la première condition vraie l'emporte. Le seuil de cent vient donc avant celui de cinquante."
+  },
+  {
+   "id": "e10",
+   "t": 190.1,
+   "texte": "Le bouton « Auto-format » range l'expression sur plusieurs lignes, plus lisibles.",
+   "texte_oral": "Le bouton auto-format range l'expression sur plusieurs lignes, plus lisibles."
+  },
+  {
+   "id": "e11",
+   "t": 195.05,
+   "texte": "En cas de doute, survolez l'icône f : c'est le « Navigateur de fonctions », qui les décrit toutes.",
+   "texte_oral": "En cas de doute, survolez l'icône èf : c'est le navigateur de fonctions, qui les décrit toutes."
+  },
+  {
+   "id": "e12",
+   "t": 201.2,
+   "texte": "Nommons la colonne « Taille de commande », puis « Terminé »."
+  },
+  {
+   "id": "s3",
+   "t": 205.59,
+   "texte": "Troisième partie : le filtre personnalisé."
+  },
+  {
+   "id": "f1",
+   "t": 208.87,
+   "texte": "Nous voulons les grosses commandes : plus de 100 de total, ou plus de 4 articles.",
+   "texte_oral": "Nous voulons les grosses commandes : plus de cent de total, ou plus de quatre articles."
+  },
+  {
+   "id": "f2",
+   "t": 214.29,
+   "texte": "Avec le « Filtre » habituel, ajoutons « Total » supérieur à 100…",
+   "texte_oral": "Avec le filtre habituel, ajoutons Total supérieur à cent,"
+  },
+  {
+   "id": "f3",
+   "t": 220.24,
+   "texte": "…puis « Quantity » supérieur à 4.",
+   "texte_oral": "puis couantiti supérieur à quatre."
+  },
+  {
+   "id": "f4",
+   "t": 224.59,
+   "texte": "Mais deux filtres se cumulent : Metabase ne garde que les commandes qui remplissent les deux conditions. C'est un ET.",
+   "texte_oral": "Mais deux filtres se cumulent : Metabase ne garde que les commandes qui remplissent les deux conditions. C'est un et."
+  },
+  {
+   "id": "f5",
+   "t": 231.71,
+   "texte": "Pour un OU, supprimons-les, puis « Filtre », « Expression personnalisée ».",
+   "texte_oral": "Pour un ou, supprimons-les, puis Filtre, Expression personnalisée."
+  },
+  {
+   "id": "f6",
+   "t": 237.47,
+   "texte": "Ce filtre doit répondre par vrai ou faux : « Total » supérieur à 100, OR, « Quantity » supérieur à 4, chacun entre parenthèses.",
+   "texte_oral": "Ce filtre doit répondre par vrai ou faux : Total supérieur à cent, or, couantiti supérieur à quatre, chacun entre parenthèses."
+  },
+  {
+   "id": "f7",
+   "t": 246.91,
+   "texte": "« Terminé », « Visualiser »."
+  },
+  {
+   "id": "f8",
+   "t": 249.66,
+   "texte": "Voici des commandes de moins de 100, gardées grâce à leur quantité : c'est bien un OU.",
+   "texte_oral": "Voici des commandes de moins de cent, gardées grâce à leur quantité : c'est bien un ou."
+  },
+  {
+   "id": "f9",
+   "t": 255.34,
+   "texte": "Et notre colonne « Taille de commande » est là, comme une colonne ordinaire."
+  },
+  {
+   "id": "s4",
+   "t": 259.81,
+   "texte": "Quatrième partie : l'agrégation personnalisée."
+  },
+  {
+   "id": "a1",
+   "t": 263.41,
+   "texte": "Résumons par taille : dans « Résumer », choisissez « Expression personnalisée »."
+  },
+  {
+   "id": "a2",
+   "t": 269.17,
+   "texte": "CountIf compte les lignes qui remplissent une condition : ici, les commandes avec remise. SumIf fait de même pour une somme.",
+   "texte_oral": "caount if compte les lignes qui remplissent une condition : ici, les commandes avec remise. seum if fait de même pour une somme."
+  },
+  {
+   "id": "a3",
+   "t": 279.08,
+   "texte": "Distinct compte des valeurs uniques : ici, les clients, et non les commandes."
+  },
+  {
+   "id": "a4",
+   "t": 284.58,
+   "texte": "Et on peut diviser une agrégation par une autre : la somme des remises sur la somme des montants donne le taux de remise global."
+  },
+  {
+   "id": "a5",
+   "t": 293.13,
+   "texte": "Regroupons par « Taille de commande », notre colonne personnalisée."
+  },
+  {
+   "id": "a6",
+   "t": 297.19,
+   "texte": "On visualise, et on affiche le taux en pourcentage, comme tout à l'heure."
+  },
+  {
+   "id": "a7",
+   "t": 302.74,
+   "texte": "Le constat est net : les petites commandes ont le taux de remise le plus élevé."
+  },
+  {
+   "id": "a8",
+   "t": 307.77,
+   "texte": "Dernier exemple, sur la table Products : quelle part des produits est bien notée ?"
+  },
+  {
+   "id": "a9",
+   "t": 313.92,
+   "texte": "Share donne la part des lignes qui remplissent la condition : une note supérieure à 4.",
+   "texte_oral": "chère donne la part des lignes qui remplissent la condition : une note supérieure à quatre."
+  },
+  {
+   "id": "a10",
+   "t": 322.27,
+   "texte": "On visualise : 38 % des produits sont notés plus de 4.",
+   "texte_oral": "On visualise : trente-huit pour cent des produits sont notés plus de quatre."
+  },
+  {
+   "id": "a11",
+   "t": 327.22,
+   "texte": "Par « Category », dans « Résumer », puis en « Barres » : Gizmo arrive en tête, à 45 %.",
+   "texte_oral": "Par catégorie, dans Résumer, puis en barres : Gizmo arrive en tête, à quarante-cinq pour cent."
+  },
+  {
+   "id": "b1",
+   "t": 334.71,
+   "texte": "Pour finir, quelques bonnes pratiques."
+  },
+  {
+   "id": "b2",
+   "t": 337.57,
+   "texte": "Les colonnes entre crochets, le texte entre guillemets."
+  },
+  {
+   "id": "b3",
+   "t": 341.39,
+   "texte": "Des parenthèses dès que vous mélangez ET et OU.",
+   "texte_oral": "Des parenthèses dès que vous mélangez le et et le ou."
+  },
+  {
+   "id": "b4",
+   "t": 345.21,
+   "texte": "Pensez aux valeurs vides : coalesce les remplace.",
+   "texte_oral": "Pensez aux valeurs vides : coalesse les remplace."
+  },
+  {
+   "id": "b5",
+   "t": 349.11,
+   "texte": "Sum, Count et les autres agrégations vont dans « Résumer », pas dans une colonne.",
+   "texte_oral": "seum, caount et les autres agrégations vont dans Résumer, pas dans une colonne."
+  },
+  {
+   "id": "b6",
+   "t": 354.95,
+   "texte": "Donnez des noms clairs, et pour réutiliser un calcul, enregistrez-le dans un modèle ou une métrique."
+  },
+  {
+   "id": "b7",
+   "t": 361.1,
+   "texte": "Et les dates ? Pas de formule : regroupez par mois ou par année, et utilisez les filtres de dates relatives."
+  },
+  {
+   "id": "r1",
+   "t": 368.7,
+   "texte": "En résumé : une colonne personnalisée calcule ligne par ligne, avec case ou coalesce par exemple.",
+   "texte_oral": "En résumé : une colonne personnalisée calcule ligne par ligne, avec kéïsse ou coalesse par exemple."
+  },
+  {
+   "id": "r2",
+   "t": 376.36,
+   "texte": "Un filtre personnalisé répond par vrai ou faux, et permet le OU.",
+   "texte_oral": "Un filtre personnalisé répond par vrai ou faux, et permet le ou."
+  },
+  {
+   "id": "r3",
+   "t": 381.54,
+   "texte": "Une agrégation personnalisée résume par groupe : CountIf, Distinct, Share, ou un ratio de deux sommes.",
+   "texte_oral": "Une agrégation personnalisée résume par groupe : caount if, distinct, chère, ou un ratio de deux sommes."
+  },
+  {
+   "id": "r4",
+   "t": 389.86,
+   "texte": "À vous de jouer !"
+  }
+ ]
+}

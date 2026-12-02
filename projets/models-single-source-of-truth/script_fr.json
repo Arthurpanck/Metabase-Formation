@@ -1,0 +1,380 @@
+{
+ "_doc": "Script FR (traducteur voyant, R6). id = storyboard.json (même ordre) ; t = créneau brouillon (la voix donne le tempo) ; texte = référence (sous-titres, glossaire, libellés « » tels qu'à l'écran FR 0.65.8) ; texte_oral = ce que lit ElevenLabs quand l'écrit se lit mal (sigles, « ID », flèche). Mots-clés de synchronisation (travail/r6/mots_cles.json + W() de scenes.js / anim.html) conservés dans le même ordre.",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 0.3,
+   "texte": "Les modèles comptent parmi les fonctionnalités les plus importantes de Metabase. Pour bien comprendre pourquoi, partons d'un cas simple."
+  },
+  {
+   "id": 2,
+   "t": 8.07,
+   "texte": "Ma question : nos clients sont-ils satisfaits ? Et leur satisfaction dépend-elle de leur profil : leur offre, ce qu'ils paient ?"
+  },
+  {
+   "id": 3,
+   "t": 16.29,
+   "texte": "Les réponses à l'enquête sortent de l'outil d'enquête. Les comptes clients, du CRM. Et les factures, du logiciel de facturation.",
+   "texte_oral": "Les réponses à l'enquête sortent de l'outil d'enquête. Les comptes clients, du C R M. Et les factures, du logiciel de facturation."
+  },
+  {
+   "id": 4,
+   "t": 24.93,
+   "texte": "Trois tables brutes, avec des colonnes techniques. Et aucune ne répond seule à la question."
+  },
+  {
+   "id": 5,
+   "t": 30.85,
+   "texte": "Il faut d'abord les croiser : relier chaque réponse à son compte et à ses factures, grâce à l'identifiant du compte."
+  },
+  {
+   "id": 6,
+   "t": 38.09,
+   "texte": "Puis les préparer : calculer des métriques, comme le paiement moyen de chaque compte."
+  },
+  {
+   "id": 7,
+   "t": 43.24,
+   "texte": "Et ajouter notre logique métier : un compte à forte valeur paie en moyenne plus de 1 000 dollars par facture, et un client satisfait donne une note de 4 ou 5."
+  },
+  {
+   "id": 8,
+   "t": 53.26,
+   "texte": "Sans modèle, chaque question refait tout ce travail."
+  },
+  {
+   "id": 9,
+   "t": 56.86,
+   "texte": "La note par offre, la note des comptes à forte valeur, la part de clients satisfaits : à chaque fois, les mêmes jointures, le même paiement moyen, les mêmes règles métier. Seule la dernière étape change."
+  },
+  {
+   "id": 10,
+   "t": 69.97,
+   "texte": "C'est long, fastidieux, et risqué : le jour où la règle change, il faut corriger chaque question. Une seule oubliée, et deux chiffres ne concordent plus."
+  },
+  {
+   "id": 11,
+   "t": 80.14,
+   "texte": "Avec un modèle, ce travail, on le fait une seule fois."
+  },
+  {
+   "id": 12,
+   "t": 83.88,
+   "texte": "Le modèle enregistre tout ce travail de préparation : les jointures, les calculs, la logique métier. Son résultat ressemble à une table propre, aux colonnes claires."
+  },
+  {
+   "id": 13,
+   "t": 94.32,
+   "texte": "Ensuite, chaque question part du modèle, et non plus des tables brutes. Elle n'a plus qu'à résumer et à filtrer."
+  },
+  {
+   "id": 14,
+   "t": 101.58,
+   "texte": "Le modèle devient une source unique de vérité : si la règle change, on la corrige une seule fois, dans le modèle, et toutes les questions suivent."
+  },
+  {
+   "id": 15,
+   "t": 110.53,
+   "texte": "Retenez bien cette idée : on construit un modèle comme une question, et on l'utilise comme une table."
+  },
+  {
+   "id": 16,
+   "t": 117.97,
+   "texte": "Au programme : créer un modèle, puis poser des questions à partir de lui ; transformer une question existante en modèle ; soigner ses métadonnées ; comprendre quand il est recalculé ; et pour finir, ses alternatives."
+  },
+  {
+   "id": 17,
+   "t": 133.01,
+   "texte": "Première partie : créer un modèle."
+  },
+  {
+   "id": 18,
+   "t": 136.06,
+   "texte": "Les modèles ont leur propre page, dans la barre latérale. Je clique sur le plus pour en créer un."
+  },
+  {
+   "id": 19,
+   "t": 142.28,
+   "texte": "Comme pour une question : éditeur de notebook, ou requête SQL. Je prends le notebook."
+  },
+  {
+   "id": 20,
+   "t": 149.36,
+   "texte": "Je pars des factures : la table Invoices."
+  },
+  {
+   "id": 21,
+   "t": 153.25,
+   "texte": "Je résume : la moyenne de Payment, par Account ID. J'obtiens ainsi le paiement moyen de chaque compte.",
+   "texte_oral": "Je résume : la moyenne de Payment, par Account I D. J'obtiens ainsi le paiement moyen de chaque compte."
+  },
+  {
+   "id": 22,
+   "t": 161.15,
+   "texte": "Je joins les réponses à l'enquête, la table Feedback, sur l'identifiant du compte."
+  },
+  {
+   "id": 23,
+   "t": 166.76,
+   "texte": "En « Jointure interne » : je ne garde que les comptes qui ont répondu."
+  },
+  {
+   "id": 24,
+   "t": 171.41,
+   "texte": "Puis je joins les comptes, la table Accounts, pour connaître leur offre, leur pays, leur date de création."
+  },
+  {
+   "id": 25,
+   "t": 178.63,
+   "texte": "Reste la logique métier, en colonnes personnalisées."
+  },
+  {
+   "id": 26,
+   "t": 182.5,
+   "texte": "« Compte à forte valeur » : si le paiement moyen dépasse 1 000 dollars, « Forte valeur », sinon « Standard »."
+  },
+  {
+   "id": 27,
+   "t": 190.44,
+   "texte": "Et « Client satisfait » : « Oui » si la note est de 4 ou 5, sinon « Non »."
+  },
+  {
+   "id": 28,
+   "t": 196.36,
+   "texte": "Je lance la requête : l'aperçu montre les données des trois tables, et mes deux colonnes."
+  },
+  {
+   "id": 29,
+   "t": 202.4,
+   "texte": "J'enregistre le modèle : « Résultats de l'enquête », avec une courte description."
+  },
+  {
+   "id": 30,
+   "t": 207.92,
+   "texte": "Ma préparation est faite, une fois pour toutes."
+  },
+  {
+   "id": 31,
+   "t": 211.73,
+   "texte": "Deuxième partie : poser des questions à partir du modèle."
+  },
+  {
+   "id": 32,
+   "t": 215.99,
+   "texte": "Je crée une nouvelle question. Données de départ : « Nos analyses », et voici mon modèle."
+  },
+  {
+   "id": 33,
+   "t": 222.41,
+   "texte": "Regardez le notebook : aucune jointure, aucun calcul. Juste mon modèle."
+  },
+  {
+   "id": 34,
+   "t": 228.11,
+   "texte": "Je résume : la moyenne de Rating, par Plan, l'offre du compte. Je visualise : voici la note moyenne de chaque offre."
+  },
+  {
+   "id": 35,
+   "t": 237.77,
+   "texte": "Deuxième question, toujours à partir du modèle : je regroupe cette fois par « Compte à forte valeur ». Ma règle des 1 000 dollars est déjà là : je la réutilise."
+  },
+  {
+   "id": 36,
+   "t": 248.14,
+   "texte": "Et une troisième : le « Nombre de lignes » par « Client satisfait », pour compter les clients satisfaits."
+  },
+  {
+   "id": 37,
+   "t": 255.28,
+   "texte": "Trois questions, une seule préparation : c'est tout l'intérêt du modèle."
+  },
+  {
+   "id": 38,
+   "t": 260.5,
+   "texte": "Troisième partie : transformer une question en modèle."
+  },
+  {
+   "id": 39,
+   "t": 264.6,
+   "texte": "Souvent, votre modèle existe déjà : c'est la question sur laquelle vous avez passé du temps."
+  },
+  {
+   "id": 40,
+   "t": 270.89,
+   "texte": "Ici, « Ventes détaillées » : chaque commande avec son produit et son client, plus « Avec remise » et « Âge du client »."
+  },
+  {
+   "id": 41,
+   "t": 279.65,
+   "texte": "Deux jointures, deux colonnes personnalisées : un vrai travail de préparation, qui servirait à bien d'autres analyses."
+  },
+  {
+   "id": 42,
+   "t": 287.64,
+   "texte": "Plutôt que de la dupliquer, j'en fais un modèle : menu « … », puis « Transformer en modèle »."
+  },
+  {
+   "id": 43,
+   "t": 294.1,
+   "texte": "Metabase rappelle ce qu'apporte un modèle : des métadonnées à personnaliser, une meilleure place dans la recherche, et une mise en avant à la création des questions."
+  },
+  {
+   "id": 44,
+   "t": 305.57,
+   "texte": "Je confirme. C'est maintenant un modèle : même requête, mêmes résultats, mais une source prête à être réutilisée."
+  },
+  {
+   "id": 45,
+   "t": 313.22,
+   "texte": "Seule condition : la question doit être enregistrée dans une collection. La voici maintenant dans la page « Modèles ».",
+   "texte_oral": "Seule condition : la question doit être enregistrée dans une collection. La voici maintenant dans la page des modèles."
+  },
+  {
+   "id": 46,
+   "t": 321.3,
+   "texte": "Quatrième partie : les métadonnées."
+  },
+  {
+   "id": 47,
+   "t": 324.23,
+   "texte": "Les métadonnées, c'est ce que Metabase sait de chaque colonne : son nom, sa description, son type, et son lien vers une autre table."
+  },
+  {
+   "id": 48,
+   "t": 333.29,
+   "texte": "Pour les colonnes d'une table, Metabase en connaît déjà l'essentiel. Mais une colonne calculée, ou un modèle écrit en SQL, en a très peu : c'est à vous de les donner."
+  },
+  {
+   "id": 49,
+   "t": 343.78,
+   "texte": "Elles servent partout : des noms clairs, le bon format, le bon filtre, l'exploration au clic, la recherche, et même Metabot, l'assistant IA."
+  },
+  {
+   "id": 50,
+   "t": 353.74,
+   "texte": "Retour au modèle de l'enquête. Menu « … », puis « Modifier les métadonnées »."
+  },
+  {
+   "id": 55,
+   "t": 359.04,
+   "texte": "L'éditeur s'ouvre sur « Account ID » : une « Clé étrangère », qui pointe vers la table des comptes.",
+   "texte_oral": "L'éditeur s'ouvre sur Account I D : une Clé étrangère, qui pointe vers la table des comptes."
+  },
+  {
+   "id": 51,
+   "t": 365.81,
+   "texte": "« Moyenne de Payment » : ce nom ne parle à personne. Je le renomme « Paiement moyen »."
+  },
+  {
+   "id": 52,
+   "t": 372.1,
+   "texte": "J'ajoute une description : ce que mesure ce chiffre."
+  },
+  {
+   "id": 53,
+   "t": 376.23,
+   "texte": "Puis son « Type de colonne » : c'est un montant, donc « Devise »."
+  },
+  {
+   "id": 54,
+   "t": 381.05,
+   "texte": "« Feedback - Account → Rating » devient simplement « Note », avec sa description : de 1 à 5.",
+   "texte_oral": "Feedback Account Rating devient simplement Note, avec sa description : de 1 à 5."
+  },
+  {
+   "id": 56,
+   "t": 388.08,
+   "texte": "J'enregistre. Le tableau parle maintenant le langage du métier : « Paiement moyen », en dollars."
+  },
+  {
+   "id": 57,
+   "t": 394.86,
+   "texte": "Grâce au lien vers la table des comptes, un clic sur un identifiant ouvre la fiche du compte : c'est l'exploration au clic."
+  },
+  {
+   "id": 58,
+   "t": 403.19,
+   "texte": "Dans une nouvelle question, les colonnes portent leurs noms clairs, et leur description s'affiche au survol."
+  },
+  {
+   "id": 59,
+   "t": 410.25,
+   "texte": "Dans la recherche, le modèle apparaît avec sa description. Et ce sont ces mêmes noms et descriptions que Metabot lit pour choisir la bonne colonne."
+  },
+  {
+   "id": 60,
+   "t": 420.11,
+   "texte": "Cinquième partie : un modèle toujours à jour."
+  },
+  {
+   "id": 61,
+   "t": 423.86,
+   "texte": "Un modèle ne stocke pas de copie des données : il garde la recette."
+  },
+  {
+   "id": 62,
+   "t": 428.21,
+   "texte": "À chaque question, Metabase relance la requête du modèle sur la base, puis applique les étapes de la question. Chaque question part donc de données à jour."
+  },
+  {
+   "id": 63,
+   "t": 437.73,
+   "texte": "La preuve : dans le notebook d'une question, « Afficher le SQL » montre la requête envoyée. On y retrouve toute la requête du modèle, avec sa règle des mille dollars."
+  },
+  {
+   "id": 64,
+   "t": 448.95,
+   "texte": "Si un modèle est lourd et très utilisé, un administrateur peut activer la persistance : Metabase stocke alors son résultat dans la base, et l'actualise selon un planning."
+  },
+  {
+   "id": 65,
+   "t": 460.87,
+   "texte": "Pour aller plus loin : les alternatives au modèle."
+  },
+  {
+   "id": 66,
+   "t": 464.52,
+   "texte": "Le modèle n'est pas le seul outil pour bâtir une source de vérité."
+  },
+  {
+   "id": 67,
+   "t": 468.54,
+   "texte": "Les transformations, dans le Studio de données, écrivent leur résultat dans une vraie table de votre base, recalculée selon un planning. C'est la voie conseillée pour les gros volumes, gérée par les administrateurs ou l'équipe data."
+  },
+  {
+   "id": 68,
+   "t": 481.84,
+   "texte": "Et pour un calcul officiel, comme un chiffre d'affaires ou un taux de satisfaction, il y a les métriques : une formule définie une fois, utilisée par tous."
+  },
+  {
+   "id": 69,
+   "t": 491.74,
+   "texte": "Le modèle, lui, reste la façon la plus simple de préparer une source propre, sans rien écrire dans la base."
+  },
+  {
+   "id": 70,
+   "t": 499.3,
+   "texte": "En résumé :"
+  },
+  {
+   "id": 71,
+   "t": 500.55,
+   "texte": "Un modèle, c'est une préparation de données faite une seule fois : jointures, calculs, logique métier."
+  },
+  {
+   "id": 72,
+   "t": 507.42,
+   "texte": "On le construit comme une question, ou on transforme une question existante, et on l'utilise comme une table."
+  },
+  {
+   "id": 73,
+   "t": 513.89,
+   "texte": "Ses métadonnées le rendent clair pour tous, Metabot compris."
+  },
+  {
+   "id": 74,
+   "t": 517.99,
+   "texte": "Et il est recalculé à chaque question : vos chiffres restent à jour."
+  }
+ ]
+}

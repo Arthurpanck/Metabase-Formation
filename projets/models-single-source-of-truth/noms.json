@@ -1,0 +1,21 @@
+{
+ "_doc": "Noms français des objets de la démo (l'écran fait foi pour la voix). Les données de la base d'exemple restent en anglais.",
+ "modele": "Résultats de l'enquête",
+ "forte_valeur": "Compte à forte valeur",
+ "seuil": 1000,
+ "forte": "Forte valeur",
+ "standard": "Standard",
+ "ventes": "Ventes détaillées",
+ "ventes_description": "Chaque commande avec son produit et son client, remise et âge du client calculés.",
+ "avec_remise": "Avec remise",
+ "oui": "Oui",
+ "non": "Non",
+ "age": "Âge du client",
+ "autres_noms": [],
+ "modele_description": "Une ligne par réponse à l'enquête, avec le paiement moyen et le profil du compte.",
+ "satisfait": "Client satisfait",
+ "paiement": "Paiement moyen",
+ "desc_paiement": "Moyenne des factures payées par le compte, en dollars.",
+ "note": "Note",
+ "desc_note": "Note donnée dans l'enquête, de 1 (mauvais) à 5 (excellent)."
+}
