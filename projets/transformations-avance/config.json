@@ -6,23 +6,251 @@
  "user": "demo@example.com",
  "password": "Demo-Pass-2026!",
  "locale": "fr-FR",
- "viewport": {"w": 1600, "h": 900},
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
  "dpr": 1.5,
  "chrome_ui_px": 87,
  "start": "/",
  "theme": "light",
  "color_scheme": "light",
- "utilisateur": {"prenom": "Camille", "nom": "Durand", "email_prefixe": "camille.durand"},
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand"
+ },
  "sans_bulle_url": true,
  "montage": {
-  "duree": 215,
+  "duree": 181.0,
   "fond": "#4F9CE2",
   "fenetre_largeur": 1600,
   "fenetre_haut": 100,
   "ecart_ancres_min": 0.02,
   "zoom_point_fixe": true,
-  "zooms": [],
-  "cartes": []
+  "zooms": [
+   [
+    28.43,
+    28.91,
+    40.86,
+    41.41,
+    560,
+    300,
+    1.4,
+    {
+     "pan": [
+      [
+       33.83,
+       34.92,
+       1200,
+       330
+      ]
+     ]
+    }
+   ],
+   [
+    47.15,
+    47.69,
+    51.55,
+    52.09,
+    800,
+    420,
+    1.4
+   ],
+   [
+    90.43,
+    90.91,
+    98.74,
+    99.26,
+    1200,
+    250,
+    1.4,
+    {
+     "pan": [
+      [
+       93.97,
+       94.65,
+       800,
+       450
+      ]
+     ]
+    }
+   ],
+   [
+    101.3,
+    101.81,
+    104.37,
+    104.88,
+    1200,
+    420,
+    1.4
+   ],
+   [
+    111.72,
+    112.23,
+    114.31,
+    114.73,
+    700,
+    330,
+    1.4
+   ],
+   [
+    122.54,
+    123.06,
+    131.15,
+    131.61,
+    800,
+    450,
+    1.4
+   ],
+   [
+    148.44,
+    148.9,
+    164.79,
+    165.29,
+    560,
+    700,
+    1.4,
+    {
+     "pan": [
+      [
+       153.4,
+       154.36,
+       1100,
+       700
+      ],
+      [
+       160.5,
+       161.33,
+       560,
+       700
+      ]
+     ]
+    }
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_fond.png",
+    "debut": 0,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0
+   },
+   {
+    "image": "cartes/intro_titre.png",
+    "debut": 0.3,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/intro_s1.png",
+    "debut": 1.46,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s2.png",
+    "debut": 2.34,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s3.png",
+    "debut": 4.45,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_s4.png",
+    "debut": 10.61,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_c1.png",
+    "debut": 7.97,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/intro_c2.png",
+    "debut": 9.73,
+    "fin": 15.75,
+    "fondu": 0.6,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/fin_uni.png",
+    "debut": 170.1,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.5,
+    "revelation": "haut_bas",
+    "bord": 12
+   },
+   {
+    "image": "cartes/fin_fond.png",
+    "debut": 170.43,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_elements.png",
+    "debut": 170.53,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_titre.png",
+    "debut": 170.63,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.5
+   },
+   {
+    "image": "cartes/fin_r1.png",
+    "debut": 171.98,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_r2.png",
+    "debut": 173.91,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_r3.png",
+    "debut": 175.84,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/fin_r4.png",
+    "debut": 177.29,
+    "fin": 181.0,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   }
+  ],
+  "fondu_fin": [
+   180.5,
+   181.0
+  ],
+  "_zooms": "×1,4 à point fixe (px CSS). Zone sans bande (fenêtre 1600×900 en (160,100)) : x ∈ [400,1200], y ∈ [250,700]. Z1 SQL puis panneau Variables ; Z2 fenêtre d'enregistrement ; Z3 menu « en amont » puis confirmation ; Z4 tags ; Z5 heure du job ; Z6 « Créer un index » ; Z7 réglages incrémentaux (champ, lookback, clé de fusion)",
+  "_cartes": "cartes.py (textes : cartes_fr.json). « debut » = fin du fondu d'entrée. À recaler sur les mots de la voix (Whisper medium)."
  },
  "voix": {
   "fournisseur": "ElevenLabs",
