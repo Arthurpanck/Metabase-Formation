@@ -1,0 +1,298 @@
+{
+ "titre": "Les expressions personnalisées dans Metabase",
+ "_creation": "refonte R1 (fusion des projets custom-expressions et how-to-create-custom-columns) : pas de vidéo d'origine ; storyboard.json (instants cibles) sert de référence de tempo",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1360,
+  "h": 800
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Martin",
+  "email_prefixe": "admin.demo"
+ },
+ "montage": {
+  "duree": 405.01,
+  "fenetre_largeur": 1494,
+  "fenetre_haut": 110,
+  "zoom_point_fixe": false,
+  "ecart_ancres_min": 0.02,
+  "zooms": [
+   [
+    73.5,
+    74.0,
+    91.36,
+    91.86,
+    390,
+    564,
+    1.7
+   ],
+   [
+    108.87,
+    109.37,
+    115.8,
+    116.3,
+    390,
+    564,
+    1.7
+   ],
+   [
+    134.35,
+    134.85,
+    201.3,
+    201.8,
+    532,
+    564,
+    1.7
+   ],
+   [
+    247.7,
+    248.2,
+    256.8,
+    257.3,
+    390,
+    290,
+    1.7
+   ],
+   [
+    279.2,
+    279.7,
+    286.66,
+    287.16,
+    390,
+    682,
+    1.7
+   ],
+   [
+    290.67,
+    291.17,
+    294.97,
+    295.47,
+    592,
+    682,
+    1.7
+   ],
+   [
+    298.02,
+    298.52,
+    304.72,
+    305.22,
+    684,
+    682,
+    1.7
+   ],
+   [
+    328.86,
+    329.36,
+    334.56,
+    335.06,
+    390,
+    662,
+    1.7
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/intro_formule_1.png",
+    "debut": 0.0,
+    "fin": 12.56,
+    "fondu": 0,
+    "fondu_entree": 0.0
+   },
+   {
+    "image": "cartes/intro_formule_2.png",
+    "debut": 5.7,
+    "fin": 12.56,
+    "fondu": 0.0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_usages_0.png",
+    "debut": 12.26,
+    "fin": 34.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_usages_1.png",
+    "debut": 12.41,
+    "fin": 34.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_usages_2.png",
+    "debut": 18.72,
+    "fin": 34.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_usages_3.png",
+    "debut": 24.22,
+    "fin": 34.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_usages_4.png",
+    "debut": 29.25,
+    "fin": 34.6,
+    "fondu": 0.0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_lieux_0.png",
+    "debut": 34.3,
+    "fin": 62.41,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_lieux_1.png",
+    "debut": 37.23,
+    "fin": 62.41,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_lieux_2.png",
+    "debut": 42.91,
+    "fin": 62.41,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_lieux_3.png",
+    "debut": 48.82,
+    "fin": 62.41,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/intro_lieux_4.png",
+    "debut": 55.52,
+    "fin": 62.41,
+    "fondu": 0.0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/section_1.png",
+    "debut": 62.11,
+    "fin": 65.06,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/section_2.png",
+    "debut": 130.53,
+    "fin": 133.8,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/section_3.png",
+    "debut": 211.38,
+    "fin": 214.41,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/section_4.png",
+    "debut": 270.0,
+    "fin": 273.35,
+    "fondu": 0.4,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/pratiques_0.png",
+    "debut": 348.26,
+    "fin": 382.6,
+    "fondu": 0,
+    "fondu_entree": 0.4
+   },
+   {
+    "image": "cartes/pratiques_1.png",
+    "debut": 351.32,
+    "fin": 382.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/pratiques_2.png",
+    "debut": 355.14,
+    "fin": 382.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/pratiques_3.png",
+    "debut": 358.96,
+    "fin": 382.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/pratiques_4.png",
+    "debut": 362.86,
+    "fin": 382.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/pratiques_5.png",
+    "debut": 368.7,
+    "fin": 382.6,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/pratiques_6.png",
+    "debut": 374.85,
+    "fin": 382.6,
+    "fondu": 0.0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/retenir_1.png",
+    "debut": 382.3,
+    "fin": 405.11,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/retenir_2.png",
+    "debut": 390.11,
+    "fin": 405.11,
+    "fondu": 0,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/retenir_3.png",
+    "debut": 395.29,
+    "fin": 405.11,
+    "fondu": 0.0,
+    "fondu_entree": 0.3
+   }
+  ],
+  "fondu_fin": [
+   410.01,
+   411.01
+  ],
+  "_montage": "écrit par montage.py (storyboard.json + zones.json) : ne pas éditer à la main"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true
+}
