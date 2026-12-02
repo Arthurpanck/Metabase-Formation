@@ -40,15 +40,17 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/me
 | 0:45 | Invite : chiffre d'affaires et nombre de commandes par catégorie de produit en 2026 → proposition en vert (jointure Produits) → accepter, exécuter |
 | 1:13 | Modifier : « ajoute le panier moyen » → différences rouge/vert → accepter, exécuter |
 | 1:34 | Chat : « Explique cette requête simplement, étape par étape » |
-| 1:51 | Chat : année remplacée par la variable `{{annee}}` → champ « Annee » → 2027 → exécuter |
+| 1:51 | Chat : année remplacée par la variable `{{annee}}` → type « Nombre » → champ « Annee » → 2027 → exécuter |
 | 2:13 | Requête fautive (catégorie absente de la table des commandes) → erreur → « Laissez Metabot le corriger » → jointure ajoutée → exécuter |
 | 2:39 | Récapitulatif ; fondu vers le logo |
 
 ## Écarts connus
 - SQL proposé par l'IA réelle : alias, mise en forme et façon d'écrire la variable varient d'une prise à l'autre (prise
-  livrée : `CAST(STRFTIME('%Y', o."CREATED_AT") AS INTEGER) = {{annee}}`, variable de type Texte).
-- La requête fautive est saisie à la place de la précédente dans le même éditeur (pas de nouvel onglet) ; le message d'erreur
-  SQLite est en anglais (« no such column: CATEGORY »).
+  livrée : `CAST(STRFTIME('%Y', o."CREATED_AT") AS INTEGER) = {{annee}}` ; le type de la variable est réglé sur « Nombre »,
+  comme le conseille sa réponse).
+- La requête fautive remplace la précédente dans le même éditeur (« je remplace la requête ») ; le message d'erreur SQLite
+  est en anglais (« no such column: CATEGORY »).
 - Le panneau « Variables et paramètres » s'ouvre de lui-même quand la variable apparaît.
 - « Sample Database » et noms physiques des tables (ORDERS, PRODUCTS) dans le code et le panneau de référence.
-- Le chat cite parfois des noms techniques et la clé de type de variable (« Nombre ») différente du réglage affiché (« Texte ») : texte de l'IA, non repris par la voix.
+- Le chat cite des noms techniques (ORDERS, CREATED_AT) : texte de l'IA, non repris par la voix.
+- Raccourci « (Ctrl + enter) » sous l'éditeur et x-rays anglais de la base d'exemple : textes de Metabase.

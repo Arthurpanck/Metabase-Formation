@@ -16,7 +16,10 @@
  * chaque réponse absorbent la latence (3 à 20 s) au montage. SANS_IA=1 : s'arrête avant le premier envoi (crédits).
  */
 module.exports = (M) => {
-  const { clickAt, hoverAt, at, anchor, shot, moveTo, sleep, recaler } = M;
+  const { clickAt, at, anchor, shot, moveTo, sleep, recaler } = M;
+  /** survol, puis ancre répétée 0,3 s plus tard : la capture x11grab a 0,1-0,3 s de retard, et l'image tenue jusqu'à
+   *  l'action suivante montrait le curseur encore en chemin (QA2, éditeur : curseur figé à mi-chemin pendant 4 s) */
+  const hoverAt = async (t, loc, o = {}) => { await M.hoverAt(t, loc, o); if (!M.DEBUG) { await sleep(300); anchor(t + 0.03); } };
   const P = () => M.page;
   const peint = () => P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 80))))).catch(() => {});
   const visible = (loc) => loc.filter({ visible: true }).first();
@@ -56,7 +59,7 @@ module.exports = (M) => {
   }
   async function ouvrirEditeur(t) {
     const page = P();
-    await hoverAt(t - 1.0, null, { xy: { x: 1110, y: 62 }, dur: 0.5 });   // par l'en-tête (QA : infobulle du graphique au passage)
+    await hoverAt(t - 1.0, null, { xy: { x: 1110, y: 50 }, dur: 0.5 });   // par l'en-tête (QA : infobulle du graphique au passage)
     await hoverAt(t - 0.3, editeurBtn(), { dur: 0.6 });
     await clickAt(t, editeurBtn(), { dur: 0.1 });
     await visible(page.getByText('Résumer', { exact: true })).waitFor({ timeout: 20000 });
@@ -162,10 +165,10 @@ module.exports = (M) => {
       // 79,5-91 : « d'où viennent ces commandes … je le demande, depuis l'éditeur »
       await clickAt(69.18, champ(), { dur: 0.8 });
       await taper(69.98, "Je veux savoir d'où viennent ces commandes. Ajoute un regroupement utile.");
-      await envoyer(73.52, 73.84, true);
+      await envoyer(72.7, 73.84, true);   // ≈ 1 s de « ••• » visibles (QA2 : réponse instantanée)
       await shot('q3');
-      await hoverAt(76.34, null, { xy: { x: 1148, y: 262 }, dur: 1.0 });   // à gauche de la réponse (QA : infobulle des barres)
-      await hoverAt(79.84, null, { xy: { x: 1148, y: 330 }, dur: 1.0 });
+      await hoverAt(76.34, null, { xy: { x: 1130, y: 262 }, dur: 1.0 });   // à gauche de la réponse (QA : infobulle des barres)
+      await hoverAt(79.84, null, { xy: { x: 1130, y: 330 }, dur: 1.0 });
     },
 
     async q4Filtre() {
@@ -208,7 +211,7 @@ module.exports = (M) => {
       await hoverAt(122.41, visible(page.locator('.cm-content')), { dur: 1.2, ox: 0.6 });
       await at(127.34); await page.keyboard.press('Escape');
       await sleep(300); anchor(127.42);
-      await moveTo(700, 640, M.DEBUG ? 0.05 : 0.6);
+      await moveTo(1300, 700, M.DEBUG ? 0.05 : 0.6);   // vers le panneau (QA2 : curseur errant sur les pastilles)
     },
 
     async q6Barres() {
@@ -216,12 +219,12 @@ module.exports = (M) => {
       // 157-174 : une courbe par type de client (« barres empilées » : Metabot ne règle pas l'empilement, il renvoie au réglage)
       await clickAt(129.9, champ(), { dur: 0.8 });
       await taper(130.7, 'Montre l\'évolution des commandes par mois, avec une courbe par type de client.');
-      await envoyer(134.01, 134.46, true);
+      await envoyer(133.45, 134.46, true);
       await shot('q6');
       await hoverAt(136.96, null, { xy: { x: 640, y: 420 }, dur: 1.0 });
       // 174-183 : « Metabot n'est pas parfait. Vérifiez toujours ses résultats, par exemple dans l'éditeur »
       const bandeau = visible(page.getByText(/n.est pas parfait/));
-      await hoverAt(140.94, bandeau, { dur: 1.0, oy: 1.0, dy: 14, dx: -18 });
+      await hoverAt(140.94, bandeau, { dur: 1.0, ox: 0, oy: 1.0, dy: 14, dx: -22 });
       await shot('bandeau');
       await hoverAt(146.14, editeurBtn(), { dur: 1.0 });
       await at(148.29); anchor(148.29); await shot('fin');

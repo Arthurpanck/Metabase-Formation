@@ -12,7 +12,7 @@ Remplace, côté Débutant, la moitié « questions et graphiques » de l'ancien
 | `scenes.js` | accueil → bouton Metabot → Q1 « quelles données… par où commencer ? » → Q2 « comment je fais pour voir le nombre de commandes par mois ? » → « Éditeur » → Q3 « ajoute un regroupement utile » (source des clients) → Q4 filtre > 100 $ → « Éditeur » → Q5 colonne « Type de client » (condition + dates) → « Éditeur » → clic sur la colonne (formule) → Q6 une courbe par type de client → bandeau « Metabot n'est pas parfait » |
 | `config.json` | viewport 1600×900 plein cadre (`fenetre_largeur` 1920), 6 zooms à point fixe, cartes |
 | `cartes.py`, `cartes_fr.json`, `cartes/`, `cartes_montage.json` | intro (titre, « Il prend le relais quand vous bloquez », 5 capacités, « Là où vous êtes ») et récapitulatif en 3 étapes ; `TEMPS` recalé sur la voix |
-| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée (prise 2) |
+| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée (prise 3) |
 
 ## Refaire une prise
 ```bash

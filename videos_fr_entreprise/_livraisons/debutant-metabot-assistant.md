@@ -58,6 +58,7 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/me
 - Metabot ne répond pas aux questions « comment fonctionne Metabase ? » (pas d'accès à la documentation) : la vidéo montre
   qu'il fait la tâche et que l'« Éditeur » permet d'apprendre comment. Il ne sait pas non plus empiler des barres (d'où les courbes).
 - Ses réponses citent des noms techniques (ORDERS, PEOPLE, USER_ID) à côté des noms français.
-- « Sample Database » (base d'exemple, non renommable) et dates au format de Metabase (« janvier 2027 »).
-- Le graphique du regroupement par source (5 séries de barres × 49 mois) est dense : il illustre l'idée, pas la lecture fine.
+- « Sample Database » (base d'exemple : l'API refuse de la renommer) et dates au format de Metabase (« janvier 2027 »).
+- Le graphique du regroupement par source (5 courbes × 49 mois dans la prise livrée) est dense : il illustre l'idée, pas la lecture fine.
+- Infobulle « Ctrl+clic pour ouvrir dans un nouvel onglet » au survol de la table dans l'éditeur (≈ 1 s, 1:01).
 - Saut des commandes de plus de 100 $ en janvier 2027 : propriété des données d'exemple.

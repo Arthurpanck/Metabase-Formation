@@ -227,11 +227,19 @@ module.exports = (M) => {
       while (Date.now() - t0 < 150000 && (await pouces()) <= n) await sleep(250);
       await sleep(400); await peint(); anchor(121.0); await shot('variable_proposee');
       if (M.DEBUG) await M.dump();
-      await hoverAt(122.4, visible(page.locator('.cm-line').filter({ hasText: /\{\{/ })), { dur: 0.8, ox: 0.2 });
-      await hoverAt(123.6, accepter(), { dur: 0.6 });
-      await clickAt(124.2, accepter(), { dur: 0.1 });
+      await hoverAt(121.5, accepter(), { dur: 0.5 });
+      await clickAt(122.3, accepter(), { dur: 0.1 });   // « J'accepte » (QA : clic trop tard, pendant le dézoom)
       const champ = visible(page.getByPlaceholder(/annee|Annee|Année/i).or(page.locator('[data-testid="parameter-value-widget-target"], fieldset input')));
-      await champ.waitFor({ timeout: 15000 }); await sleep(300); await peint(); anchor(124.5); await shot('champ_variable');
+      await champ.waitFor({ timeout: 15000 }); await sleep(300); await peint(); anchor(122.6); await shot('champ_variable');
+      // type « Nombre », comme le conseille la réponse de Metabot (QA : le chat disait Nombre, le panneau restait sur Texte)
+      const type = visible(page.getByRole('textbox', { name: 'Type de variable' }));
+      await hoverAt(124.4, type, { dur: 0.8 });
+      await clickAt(124.8, type, { dur: 0.1 });
+      const nombre = visible(page.getByRole('option', { name: 'Nombre' }));
+      await nombre.waitFor({ timeout: 10000 }); await peint(); anchor(125.0);
+      await hoverAt(125.6, nombre, { dur: 0.5 });
+      await clickAt(125.9, nombre, { dur: 0.1 });
+      await sleep(300); anchor(126.1);
       // 127-133,5 : 2027, exécuter
       await clickAt(127.9, champ, { dur: 0.7 });
       await taper(128.5, '2027');
@@ -246,7 +254,7 @@ module.exports = (M) => {
     async corriger() {
       const page = P();
       // 133,5-145,5 : autre requête, fautive (CATEGORY n'est pas dans ORDERS)
-      await clickAt(135.2, editeur(), { dur: 0.7, ox: 0.4, oy: 0.3 });
+      await clickAt(136.0, editeur(), { dur: 0.7, ox: 0.4, oy: 0.3 });   // « je remplace la requête »
       await page.keyboard.press('Control+A');
       await at(136.4); anchor(136.4);
       await page.keyboard.insertText('SELECT\n  CATEGORY,\n  COUNT(*) AS NOMBRE\nFROM\n  ORDERS\nGROUP BY\n  CATEGORY');
@@ -257,7 +265,6 @@ module.exports = (M) => {
       const corr = visible(page.getByRole('button', { name: /Laissez Metabot le corriger/ }));
       await corr.waitFor({ timeout: 30000 }); await sleep(300); await peint(); anchor(142.7); await shot('erreur');
       if (M.DEBUG) await M.dump();
-      await hoverAt(144.4, visible(page.getByText(/no such column/i)), { dur: 0.8 });
       // 145,5-151,5 : « Laissez Metabot le corriger »
       await hoverAt(147.8, corr, { dur: 0.8 });
       await sansIA();
@@ -267,7 +274,7 @@ module.exports = (M) => {
       await attendreProposition(151.3);
       await shot('correction');
       await hoverAt(152.8, visible(page.locator('.cm-line').filter({ hasText: /JOIN/ })), { dur: 0.9, ox: 0.2 });
-      await accepterEtExecuter(155.4, 156.8);
+      await accepterEtExecuter(154.6, 155.6);   // résultats avant « ça fonctionne » (QA)
       await shot('resultats_corriges');
       await hoverAt(158.2, null, { xy: { x: 600, y: 700 }, dur: 0.6 });
       await at(159.2); anchor(159.2); await shot('fin');

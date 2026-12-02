@@ -12,7 +12,7 @@ Metabase **0.65.8** FR, thème clair, plein cadre, voix Clémence (`eleven_v4`),
 | `scenes.js` | « Nouveau » → « Requête SQL » (panneau de référence refermé) → Ctrl + Shift + I → « @Comm » → Commandes → invite → proposition (✓ / ✗) → ▶ ; modification « ajoute le panier moyen » (différences rouge/vert) ; chat « Explique cette requête… » ; chat « Remplace le filtre sur 2026 par une variable SQL… » → champ « Annee » → 2027 → ▶ ; requête fautive (CATEGORY sans jointure) → « Laissez Metabot le corriger » → ✓ → ▶. `resultatsOK()` fait échouer la prise si l'exécution renvoie une erreur |
 | `config.json` | viewport 1600×900 plein cadre, 8 zooms à point fixe (code, différences, chat, erreur), cartes |
 | `cartes.py`, `cartes_fr.json`, `cartes/`, `cartes_montage.json` | intro (4 verbes, « Deux façons de lui parler », « Rien n'est exécuté sans vous ») et récapitulatif |
-| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée (prise 2) |
+| `anchors_reference.json`, `raw_reference.t0` | ancres de la prise livrée (prise 3) |
 
 ## Refaire une prise
 ```bash

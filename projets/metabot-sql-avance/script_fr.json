@@ -1,32 +1,108 @@
 {
  "_doc": "Création originale (Avancé) « Metabot et SQL » : fusion et refonte des vidéos Avancé 09 (Metabot) et 10 (génération SQL), sans page d'administration ni mention d'édition. t = début de la réplique (s) dans la vidéo finale ; scenes.js est calé sur ces instants. Les « » marquent des libellés visibles à l'écran FR (contrôle glossaire.py). Metabot réel (Haiku 5.5) : le SQL proposé varie d'une prise à l'autre, la voix ne le cite pas mot pour mot.",
  "repliques": [
-  {"t": 0.5, "texte": "Dans l'éditeur SQL de Metabase, Metabot écrit, modifie, corrige et explique vos requêtes. Voyons tout cela sur un exemple."},
-  {"t": 10.0, "texte": "Deux façons de lui parler : la boîte de génération, directement dans le code, avec Ctrl + Shift + I ; et le chat, avec Ctrl + E.",
-   "texte_oral": "Deux façons de lui parler : la boîte de génération, directement dans le code, avec Contrôle, Shift, I ; et le chat, avec Contrôle E."},
-  {"t": 20.5, "texte": "Dans les deux cas, rien n'est exécuté sans vous : vous relisez, puis vous acceptez."},
-  {"t": 27.5, "texte": "Je crée une requête : « Nouveau », puis « Requête SQL ».", "texte_oral": "Je crée une requête : Nouveau, puis Requête S Q L."},
-  {"t": 32.5, "texte": "Dans l'éditeur vide, Ctrl + Shift + I ouvre la boîte de génération.", "texte_oral": "Dans l'éditeur vide, Contrôle, Shift, I ouvre la boîte de génération."},
-  {"t": 38.0, "texte": "Je tape @ pour citer une table, « Commandes » : Metabot saura exactement où chercher.", "texte_oral": "Je tape arobase pour citer une table, Commandes : Metabot saura exactement où chercher."},
-  {"t": 45.5, "texte": "Puis je décris ce que je veux : le chiffre d'affaires et le nombre de commandes par catégorie de produit, en 2026.",
-   "texte_oral": "Puis je décris ce que je veux : le chiffre d'affaires et le nombre de commandes par catégorie de produit, en deux mille vingt-six."},
-  {"t": 54.3, "texte": "J'envoie."},
-  {"t": 56.5, "texte": "Metabot propose sa requête, en vert. Il a trouvé seul la jointure avec les produits."},
-  {"t": 63.5, "texte": "Je relis, j'accepte, et j'exécute."},
-  {"t": 67.8, "texte": "Quatre catégories, avec leur chiffre d'affaires."},
-  {"t": 73.0, "texte": "Pour modifier, même raccourci : le curseur dans la requête, je demande d'ajouter le panier moyen."},
-  {"t": 82.5, "texte": "Cette fois, on voit la différence : en rouge ce qui part, en vert ce qui arrive."},
-  {"t": 89.5, "texte": "J'accepte et j'exécute : une colonne de plus."},
-  {"t": 94.5, "texte": "Une requête écrite par quelqu'un d'autre ? Ouvrez le chat, et demandez-lui de l'expliquer."},
-  {"t": 102.5, "texte": "Il détaille chaque étape : la jointure, le filtre sur l'année, les regroupements et le calcul du panier moyen."},
-  {"t": 111.5, "texte": "Il peut aussi agir sur le code. Je lui demande de remplacer l'année par une variable SQL."},
-  {"t": 119.5, "texte": "Il propose la variable dans l'éditeur. J'accepte : un champ apparaît au-dessus de la requête."},
-  {"t": 127.0, "texte": "J'y saisis 2027, j'exécute : la même analyse, pour une autre année.", "texte_oral": "J'y saisis deux mille vingt-sept, j'exécute : la même analyse, pour une autre année."},
-  {"t": 133.5, "texte": "Dernier cas : une erreur. Dans une nouvelle requête, je compte les commandes par catégorie… mais la catégorie n'est pas dans la table des commandes."},
-  {"t": 145.5, "texte": "Metabase affiche l'erreur, et propose : « Laissez Metabot le corriger »."},
-  {"t": 151.5, "texte": "Metabot ajoute la jointure qui manquait. Je relis, j'accepte, et ça fonctionne."},
-  {"t": 159.5, "texte": "En résumé : Ctrl + Shift + I pour générer ou modifier du SQL, le chat pour expliquer ou transformer une requête, et « Laissez Metabot le corriger » quand une erreur survient.",
-   "texte_oral": "En résumé : Contrôle, Shift, I pour générer ou modifier du S Q L, le chat pour expliquer ou transformer une requête, et Laissez Metabot le corriger quand une erreur survient."},
-  {"t": 173.5, "texte": "Et toujours le même réflexe : relisez avant d'accepter."}
+  {
+   "t": 0.5,
+   "texte": "Dans l'éditeur SQL de Metabase, Metabot écrit, modifie, corrige et explique vos requêtes. Voyons tout cela sur un exemple."
+  },
+  {
+   "t": 10.0,
+   "texte": "Deux façons de lui parler : la boîte de génération, directement dans le code, avec Ctrl + Shift + I ; et le chat, avec Ctrl + E.",
+   "texte_oral": "Deux façons de lui parler : la boîte de génération, directement dans le code, avec Contrôle, Shift, I ; et le chat, avec Contrôle E."
+  },
+  {
+   "t": 20.5,
+   "texte": "Dans les deux cas, rien n'est exécuté sans vous : vous relisez, puis vous acceptez."
+  },
+  {
+   "t": 27.5,
+   "texte": "Je crée une requête : « Nouveau », puis « Requête SQL ».",
+   "texte_oral": "Je crée une requête : Nouveau, puis Requête S Q L."
+  },
+  {
+   "t": 32.5,
+   "texte": "Dans l'éditeur vide, Ctrl + Shift + I ouvre la boîte de génération.",
+   "texte_oral": "Dans l'éditeur vide, Contrôle, Shift, I ouvre la boîte de génération."
+  },
+  {
+   "t": 38.0,
+   "texte": "Je tape @ pour citer une table, « Commandes » : Metabot saura exactement où chercher.",
+   "texte_oral": "Je tape arobase pour citer une table, Commandes : Metabot saura exactement où chercher."
+  },
+  {
+   "t": 45.5,
+   "texte": "Puis je décris ce que je veux : le chiffre d'affaires et le nombre de commandes par catégorie de produit, en 2026.",
+   "texte_oral": "Puis je décris ce que je veux : le chiffre d'affaires et le nombre de commandes par catégorie de produit, en deux mille vingt-six."
+  },
+  {
+   "t": 54.3,
+   "texte": "J'envoie."
+  },
+  {
+   "t": 56.5,
+   "texte": "Metabot propose sa requête, en vert. Il a trouvé seul la jointure avec les produits."
+  },
+  {
+   "t": 63.5,
+   "texte": "Je relis, j'accepte, et j'exécute."
+  },
+  {
+   "t": 67.8,
+   "texte": "Quatre catégories, avec leur chiffre d'affaires."
+  },
+  {
+   "t": 73.0,
+   "texte": "Pour modifier, même raccourci : le curseur dans la requête, je demande d'ajouter le panier moyen."
+  },
+  {
+   "t": 82.5,
+   "texte": "Cette fois, on voit la différence : en rouge ce qui part, en vert ce qui arrive."
+  },
+  {
+   "t": 89.5,
+   "texte": "J'accepte et j'exécute : une colonne de plus."
+  },
+  {
+   "t": 94.5,
+   "texte": "Une requête écrite par quelqu'un d'autre ? Ouvrez le chat, et demandez-lui de l'expliquer."
+  },
+  {
+   "t": 102.5,
+   "texte": "Il détaille chaque étape : la jointure, le filtre sur l'année, les regroupements et le calcul du panier moyen."
+  },
+  {
+   "t": 111.5,
+   "texte": "Il peut aussi agir sur le code. Je lui demande de remplacer l'année par une variable SQL."
+  },
+  {
+   "t": 119.5,
+   "texte": "Il propose la variable dans l'éditeur. J'accepte : un champ apparaît au-dessus de la requête."
+  },
+  {
+   "t": 127.0,
+   "texte": "J'y saisis 2027, j'exécute : la même analyse, pour une autre année.",
+   "texte_oral": "J'y saisis deux mille vingt-sept, j'exécute : la même analyse, pour une autre année."
+  },
+  {
+   "t": 133.5,
+   "texte": "Dernier cas : une erreur. Je remplace la requête : je compte les commandes par catégorie… mais la catégorie n'est pas dans la table des commandes."
+  },
+  {
+   "t": 143.3,
+   "texte": "Metabase affiche l'erreur, et propose : « Laissez Metabot le corriger »."
+  },
+  {
+   "t": 151.5,
+   "texte": "Metabot ajoute la jointure qui manquait. Je relis, j'accepte, et ça fonctionne."
+  },
+  {
+   "t": 159.5,
+   "texte": "En résumé : Ctrl + Shift + I pour générer ou modifier du SQL, le chat pour expliquer ou transformer une requête, et « Laissez Metabot le corriger » quand une erreur survient.",
+   "texte_oral": "En résumé : Contrôle, Shift, I pour générer ou modifier du S Q L, le chat pour expliquer ou transformer une requête, et Laissez Metabot le corriger quand une erreur survient."
+  },
+  {
+   "t": 173.5,
+   "texte": "Et toujours le même réflexe : relisez avant d'accepter."
+  }
  ]
 }

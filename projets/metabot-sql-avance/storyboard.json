@@ -119,12 +119,12 @@
   },
   {
    "t": 133.5,
-   "fin": 145.5,
-   "texte_en": "Last case: an error. In another query I count orders by category, but the category is not in the orders table.",
-   "intention_fr": "Dernier cas : une erreur. Dans une nouvelle requête, je compte les commandes par catégorie… mais la catégorie n'est pas dans la table des commandes."
+   "fin": 143.3,
+   "texte_en": "Last case: an error. I replace the query: I count orders by category, but the category is not in the orders table.",
+   "intention_fr": "Dernier cas : une erreur. Je remplace la requête : je compte les commandes par catégorie… mais la catégorie n'est pas dans la table des commandes."
   },
   {
-   "t": 145.5,
+   "t": 143.3,
    "fin": 151.5,
    "texte_en": "Metabase shows the error and offers: Have Metabot fix it.",
    "intention_fr": "Metabase affiche l'erreur, et propose : « Laissez Metabot le corriger »."

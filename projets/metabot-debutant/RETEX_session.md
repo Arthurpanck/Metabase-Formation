@@ -39,6 +39,10 @@ Les projets d'origine (`metabot-meet-your-new-ai-data-assistant`, `new-in-metaba
 | « Give feedback » non traduit sous les réponses du chat | chaîne non traduite 0.65.8 | ajouté à la table de nœuds texte (« Donner un avis », traduction officielle voisine) |
 | `nouvel_utilisateur.py` : HTTP 500 juste après `--instantane` | Metabase encore en train de redémarrer | relancer quelques secondes plus tard (aucune violation de clé constatée) |
 | QA v1 : 15 blancs > 2 s (questions tapées puis 3-7 s d'attente) | créneaux de la voix écrits avant la voix | **recalage global** : voix générée, puis trous entre répliques ramenés à 1 s ; même fonction affine par morceaux appliquée au script, aux instants de `scenes.js` (décimaux ≥ 25), aux zooms et au `TEMPS` des cartes ; voix réassemblée sans nouvelle génération ; 200 s → 163 s |
+| QA v2 : curseur figé à mi-chemin d'une pastille pendant 4 s | l'ancre d'arrivée d'un survol est posée à la fin du mouvement, mais la capture x11grab a 0,1-0,3 s de retard ; l'image tenue jusqu'à l'action suivante (lointaine) est celle d'avant l'arrivée | `hoverAt` local : `sleep(300)` puis `anchor(t + 0.03)` (à généraliser dans `moteur.js`, non fait ici pour ne pas changer le tempo des autres projets) |
+| QA v2 : réponses de l'IA « instantanées » (0,15 s) | ancre d'envoi trop proche de l'ancre de réponse après le recalage | ≈ 1 s entre l'envoi et la réponse : les « ••• » se voient |
+| « Sample Database » | `PUT /api/database/1 {name}` → 400 (base d'exemple non modifiable) | écart connu |
+| QA SQL : la voix dit « dans une nouvelle requête » alors qu'on remplace le texte | texte écrit avant le scénario final | réplique 20 réécrite (« Je remplace la requête ») et régénérée **une fois** ; type de variable réglé sur « Nombre » comme le dit la réponse de Metabot |
 | QA v1 : curseur sur le fil d'Ariane au lieu des blocs de l'éditeur | `getByText('Commandes')` trouve d'abord le titre | boutons des étapes par nom accessible : `table icon Commandes`, `Nombre close icon`, `… close icon` |
 
 ## Outils
@@ -54,5 +58,5 @@ Aucun outil de `outils/` modifié. Le recalage du tempo est un petit script ad h
 | Voix ×2 | Haiku 5.5 | low |
 | QA ×3 (Débutant v1, Débutant v2, SQL v2) | Opus 5.5 | high |
 
-ElevenLabs : 47 générations (23 + 24), ≈ 4 800 caractères, aucune régénération.
-Anthropic (Metabot, Haiku 5.5) : ≈ 12 essais d'exploration, 6 passages `--debug` Débutant et 5 SQL avec IA, 4 prises.
+ElevenLabs : 48 générations (23 + 24 + 1 réplique réécrite), ≈ 4 950 caractères, aucune relance pour « réessayer ».
+Anthropic (Metabot, Haiku 5.5) : ≈ 12 essais d'exploration, 5 passages `--debug` Débutant et 5 SQL avec IA, 6 prises (3 + 3) ; livrées : prise 3 de chaque vidéo.
