@@ -86,3 +86,16 @@ La playlist Débutant refaite (21 vidéos, branche `claude/charming-shannon-pidr
 | A2 | audit : R3, R4, R5 | `claude/audit-a2-r3-r4-r5` | lancée |
 | A3 | audit : L2 (4 vidéos) + F2 (6 retouches) | `claude/audit-a3-l2-f2` | lancée |
 | intégration | fusion des branches, habillage des livraisons, suppression de la 22, nouvel ordre, renvois, playlists, README, RETEX | chef d'orchestre | à la fin |
+
+### Vague 3 (2 décembre au soir)
+
+| Lot | Session | Branche | État |
+|---|---|---|---|
+| R6, F1, F2, A1 | Modèles (10:33), habillage (46 vidéos), retouches légères, audit R1-R2 | fusionnées dans `claude/clever-brahmagupta-epk2hx` | terminées |
+| A2b | reprise de A2 (coupée) : Événements, Personnaliser, Documents | `claude/audit-a2-r3-r4-r5` | lancée |
+| A3b | reprise de A3 (coupée) : CSV, if/case, Trompeurs, Recherche, 6 retouches F2 | `claude/audit-a3-l2-f2` | lancée |
+| A4 | audit des anciennes Intermédiaire 01, 12-19 (habillées) | `claude/audit-a4-intermediaire` | lancée |
+| A5 | audit Avancé 01-08 (habillées) | `claude/audit-a5-avance-1` | lancée |
+| A6 | audit Avancé 09-16 (habillées) | `claude/audit-a6-avance-2` | lancée |
+| intégration | habillage des refontes, ordre, suppressions, renvois, playlists, README, RETEX | chef d'orchestre | après A2b-A6 |
+| QA globale | une par playlist assemblée | — | après l'intégration, avec l'accord de l'utilisateur |
