@@ -1,0 +1,59 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/15 - Transformations Metabase - index, données en retard, réexécution.mp4",
+ "sortie": "travail/a6/v15_logo.mp4",
+ "controle": "travail/a6/ctrl15",
+ "logos": [
+  {
+   "debut": 2.2,
+   "fin": 15.3,
+   "ref": 8.0,
+   "x0": 908,
+   "y0": 150,
+   "pas": 26,
+   "r": 9,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  {
+   "debut": 138.2,
+   "fin": 143.4,
+   "ref": 140.5,
+   "x0": 908,
+   "y0": 265,
+   "pas": 26,
+   "r": 9,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  }
+ ]
+}
