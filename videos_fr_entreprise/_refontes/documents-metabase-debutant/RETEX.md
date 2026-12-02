@@ -47,7 +47,7 @@ Voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy). Livrée san
 - QA 2 sur v2 : livrable ; reste la fenêtre de question à +1,4 s → réplique 19 déplacée de +0,8 s **au réassemblage** (0 crédit ; `--duree` gardé à 224 pour ne pas accélérer la dernière réplique), gestes recalés : écarts ≤ 0,5 s (v3, livrée).
 
 ## Temps et modèles
-Départ ≈ 07:33 UTC (lecture des consignes), première version complète rendue à 08:21, v2 corrigée à 09:00, v3 livrée vers 09:30. 4 prises réelles (1 d'essai).
+Départ ≈ 07:33 UTC (lecture des consignes), première version complète rendue à 08:21, v2 corrigée vers 08:55, v3 livrée à 09:15 (≈ 1 h 40 au total). 4 prises réelles (1 d'essai).
 - Principal : Opus 5.5 (effort de la session) : lecture, sondes, scénario, cartes, recalage, prises, rendus.
 - Analyse / recherche documentaire : **Sonnet 5.5 `medium`** (≈ 2 min, 107 k tokens).
 - Rédacteur voyant : **Opus 5.5 `high`** (≈ 8 min, 203 k tokens).
