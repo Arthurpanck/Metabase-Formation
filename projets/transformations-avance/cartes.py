@@ -33,7 +33,7 @@ GRIS_C = (205, 220, 235)
 VERT = (84, 163, 64)
 ORANGE = (237, 133, 49)
 F = lambda n, s: ImageFont.truetype(os.path.join(POL, n), s)
-T_CAPTURE = 199.0   # réglages incrémentaux remplis (champ, lookback 3 jours, clé de fusion)
+T_CAPTURE = 163.0   # réglages incrémentaux remplis (champ, lookback 3 jours, clé de fusion)
 
 
 def calque():
