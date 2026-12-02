@@ -21,7 +21,7 @@
   "Filtres de tableau de bord Metabase : créer, relier et configurer",
   "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
  ],
- "duree_s": 428.3,
+ "duree_s": 476.73,
  "version_metabase": "v0.65.8 (édition libre, image mirror.gcr.io/metabase/metabase:latest du 2 décembre 2026)",
  "pro_enterprise": false,
  "remplace": [
@@ -30,13 +30,20 @@
  ],
  "slug": "interactive-dashboards-in-depth",
  "ecarts_connus": [
-  "Durée 7 min 08 au lieu des ≈ 8 min visées : le tempo suit la voix (73 répliques, 6 fonctions complètes, « Bon à savoir » ajoutés) ; aucune pause artificielle.",
+  "Durée 7 min 57 (≈ 8 min visées) après l'audit A1 : gestes ralentis et réplique « Le Texas est resté choisi… » ajoutée ; le tempo suit la voix.",
   "Pas de diapositive de titre : la vidéo s'ouvre sur le plan (« Au programme »), la passe finale ajoute la miniature au titre.",
   "Données de la base d'exemple en anglais : catégories (Widget, Gadget, Gizmo, Doohickey), noms de produits (« Aerodynamic Linen Coat », prononcé à la française), avis en faux latin, « Sample Database / Orders » et colonnes « Tax »/« Discount » traduites seulement par display_name.",
   "Le filtre État affiche l'abréviation « TX » (valeur de la base) ; la voix dit « le Texas ».",
   "La destination « URL » et la question enregistrée sont présentées (choix du panneau, « Bon à savoir ») mais pas démontrées.",
   "Brefs éclairs de rechargement (0,2-0,3 s) après chaque « Sauvegarder » et changement de page ; flou de mouvement pendant l'entrée et la sortie des zooms.",
   "Le titre de la fiche est « {{produit}} » en mode édition (comportement réel d'une carte de titre reliée à un filtre).",
-  "Sous-titres prêts mais non incrustés : projets/interactive-dashboards-in-depth/sous_titres_fr.json (ils écrivent « passe à TX » là où la voix dit « au Texas »)."
- ]
+  "Sous-titres prêts mais non incrustés : projets/interactive-dashboards-in-depth/sous_titres_fr.json (ils écrivent « passe à TX » là où la voix dit « au Texas »).",
+  "Audit A1 : le curseur rejoint sa position de repos (coin bas droit) d'un saut juste avant les diapositives des parties 3, 4 et 5 : laissé (ce n'est pas un geste, la diapositive suit aussitôt).",
+  "Audit A1 : avec État = TX et Ville = Abilene, la carte des États colore aussi le Kansas (il existe une Abilene au Kansas) ; rien ne l'explique.",
+  "Audit A1 : le réglage de la carte des États (« Filtrer ce tableau de bord » au clic) est dit « réglé de la même façon », pas montré ; le geste complet est montré sur le graphique par catégorie et le clic sur le Texas est testé.",
+  "Audit A1 : la liste « Sélectionner un onglet » n'est pas ouverte (l'onglet « Avis » n'apparaît qu'au test) ; zoom du menu « Ventiler par… » encore actif ≈ 0,5 s sur la nouvelle question (1:03-1:04).",
+  "Audit A1 : ralentis par images répétées ; quelques trajets restent à 0,5-0,7 s avec une pointe de 1 600-2 000 px/s, jugés lisibles.",
+  "Audit A1 : vers 6:00, l'onglet repasse de « Avis » à « Ventes » 0,4 s avant la diapositive de la partie 5 (préparation de l'écran suivant, déjà dans la prise)."
+ ],
+ "duree": "7:57"
 }

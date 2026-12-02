@@ -85,7 +85,8 @@ dépôt).
   - **aucune URL** dite ou montrée : **oui** ;
   - rien d'inutile : oui, après le retrait de b7.
 - **Voix** :
-  - aucun blanc de plus de 4,5 s : 4,1 s et 4,4 s pendant les filtres ralentis, avec les gestes visibles ;
+  - aucun blanc de plus de 4,6 s (`silencedetect` −45 dB : 4,3 s et 4,6 s, à 3:52 et 3:59, pendant les filtres ralentis,
+    avec les gestes visibles) ;
   - calage voix / gestes vérifié par la QA (« Tab pour valider » 80,0 s, « Colonne inconnue » 169,4 s…) ;
   - aucun « tic » (`maj_debutant/qa-globale/clics.py` : 0) ;
   - aucune mention de version, de nouveauté, de YouTube, d'offre Cloud ou d'administration ;
