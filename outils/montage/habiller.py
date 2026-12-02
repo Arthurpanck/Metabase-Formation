@@ -21,13 +21,13 @@ Ce que fait l'outil, pour une vidéo :
      dernière parole sont ramenés à 1 s : pas de long blanc à la fin.
   3. MONTAGE (un seul passage ffmpeg, `libx264 -preset medium -crf 17`, 30 i/s, 1920×1080, AAC 192k comme composer.py) :
      miniature plein cadre 2,5 s (silence) → fondu 0,4 s vers la 1re image (figée pendant le fondu, la vidéo démarre
-     ensuite à 0) → vidéo → fondu 0,3 s vers la carte de fin « Merci d'avoir regardé ! » (logo de points, celle de
-     « Créer de meilleurs graphiques en barres », 008) → fin à dernière parole + 1,7 à 2,0 s.
+     ensuite à 0) → vidéo → fondu 0,3 s vers la carte de fin officielle « Merci d'avoir regardé ! »
+     (outils/montage/carte_fin/carte_fin.png : logo officiel Metabase) → fin à dernière parole + 1,7 à 2,0 s.
      Le niveau sonore n'est pas modifié (le silence ajouté ne change pas la sonie intégrée, −16 LUFS conservés).
      Contrôle automatique : Whisper sur les dernières secondes avant / après (même fin de texte), fin mesurée, LUFS.
   4. Exporte la miniature en PNG 1280×720 (YouTube).
 
-Miniature : fond clair de la carte de fin, logo de points + « Formation Metabase », pastille de playlist (Débutant /
+Miniature : fond clair de la carte de fin, logo officiel Metabase + « Formation », pastille de playlist (Débutant /
 Intermédiaire / Avancé) et niveau (1 à 3 points), titre court en Lato Black sur 2 lignes au plus (taille ajustée,
 coupure équilibrée ; « \\n » force la coupure), et à droite une vignette arrondie d'une image réelle de la vidéo
 (choisie automatiquement : image claire la plus riche en détails entre 25 % et 75 % de la durée ; `--vignette T` pour
@@ -58,8 +58,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 ICI = os.path.dirname(os.path.abspath(__file__))
 POL = os.path.join(ICI, 'polices')
 W, H, FPS = 1920, 1080, 30
-FOND = (225, 240, 252)          # fond de la carte de fin 008
-MARINE = (22, 61, 107)
+CARTE_FIN = os.path.join(ICI, 'carte_fin', 'carte_fin.png')   # carte officielle (logo_metabase.svg, generer_carte.js)
+FOND = (221, 238, 247)          # fond de la carte officielle
+MARINE = (19, 58, 102)          # couleur du texte de la carte officielle
+GRIS_LOGO = (90, 96, 114)       # couleur du mot « Metabase » du logo (#5a6072)
 BLEU_MB = (80, 158, 227)        # bleu Metabase #509EE3
 PALE = (190, 215, 240)
 BLANC = (255, 255, 255)
@@ -84,28 +86,23 @@ def image(p, t, l=W, h=H):
 
 
 # ---------------------------------------------------------------------------------------------- cartes
-def logo_points(d, cx, y0, pas=34, r=11):
-    """logo de points Metabase, même motif et mêmes couleurs que la carte de fin 008"""
-    motif = ["o.o.o", ".x.x.", "oxoxo", ".x.x.", "o.o.o"]
-    x0 = cx - 2 * pas
-    for i, ligne in enumerate(motif):
-        for j, ch in enumerate(ligne):
-            if ch == '.':
-                continue
-            x, y = x0 + j * pas, y0 + i * pas
-            col = BLEU_MB if ch == 'x' or (i + j) % 2 == 0 else PALE
-            d.ellipse((x - r, y - r, x + r, y + r), fill=col)
-
-
 def carte_fin():
-    """carte de fin unique (reprise à l'identique de projets/how-to-create-better-bar-charts/carte_fin.py, vidéo 008)"""
-    im = Image.new('RGB', (W, H), FOND)
-    d = ImageDraw.Draw(im)
-    logo_points(d, W // 2, 330)
-    f = F('Lato-Black.ttf', 96)
-    t = "Merci d’avoir regardé !"
-    d.text(((W - d.textlength(t, font=f)) / 2, 560), t, font=f, fill=MARINE)
-    return im
+    """carte de fin unique : la carte officielle outils/montage/carte_fin/carte_fin.png (logo officiel Metabase, points
+    bleus + « Metabase », puis « Merci d'avoir regardé ! »), déjà utilisée par les vidéos Débutant.
+    Pour la régénérer : node outils/montage/carte_fin/generer_carte.js"""
+    return Image.open(CARTE_FIN).convert('RGB').resize((W, H))
+
+
+def logo_officiel(hauteur):
+    """logo officiel (points + « Metabase ») découpé dans la carte officielle, sur le même fond ; hauteur en px"""
+    im = carte_fin()
+    a = np.asarray(im, int)
+    m = np.abs(a - np.array(FOND)).sum(2) > 30
+    m[540:] = False                                   # le logo est dans la moitié haute, le texte dessous
+    ys, xs = np.where(m)
+    logo = im.crop((xs.min() - 4, ys.min() - 4, xs.max() + 5, ys.max() + 5))
+    k = hauteur / logo.height
+    return logo.resize((int(logo.width * k), hauteur), Image.LANCZOS)
 
 
 def couper_titre(d, titre, f, largeur):
@@ -128,12 +125,15 @@ def couper_titre(d, titre, f, largeur):
 
 
 def choisir_vignette(video, D):
-    """image claire la plus riche en détails entre 25 % et 75 % de la durée (interface, graphique)"""
+    """image claire, fixe (pas de flou de zoom), la plus riche en détails entre 25 % et 75 % de la durée"""
     best = (-1, D * 0.5)
     for k in np.arange(0.25, 0.76, 0.05):
         t = D * k
         a = np.asarray(image(video, t, 320, 180).convert('L'), float)
         if a.mean() < 170:                        # carte bleue, fond sombre, voile de fenêtre modale, noir
+            continue
+        b = np.asarray(image(video, t + 0.4, 320, 180).convert('L'), float)
+        if np.abs(a - b).mean() > 1.5:            # image en mouvement (zoom, défilement) : floue
             continue
         det = np.abs(np.diff(a, axis=0)).mean() + np.abs(np.diff(a, axis=1)).mean()
         uni = (np.abs(a - np.median(a)) < 4).mean()
@@ -181,9 +181,12 @@ def miniature(titre, playlist, vign):
         # liseré pâle autour de la vignette
         ImageDraw.Draw(im).rounded_rectangle((PX, PY, PX + PW, PY + PH), radius=30, outline=(200, 220, 240), width=3)
     d = ImageDraw.Draw(im)
-    # en-tête : logo + « Formation Metabase »
-    logo_points(d, 150, 118, pas=22, r=7)
-    d.text((228, 162), "Formation Metabase", font=F('Lato-Bold.ttf', 46), fill=MARINE, anchor='lm')
+    # en-tête : logo officiel + « Formation »
+    lg = logo_officiel(96)
+    im.paste(lg, (104, 112))
+    xf = 104 + lg.width + 34
+    d.line((xf, 128, xf, 196), fill=(170, 190, 210), width=3)
+    d.text((xf + 30, 164), "Formation", font=F('Lato-Bold.ttf', 50), fill=GRIS_LOGO, anchor='lm')
     # pastille de playlist + niveau
     fp = F('Lato-Bold.ttf', 44)
     lp = d.textlength(playlist, font=fp)
