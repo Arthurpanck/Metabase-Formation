@@ -33,7 +33,7 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 |---|---|---|---|---|
 | 01 | Expressions personnalisées [02+03, R1] | conforme | — | mineur : l'autocomplétion de « ca » montre aussi les colonnes « Created At » (connu, fiche) |
 | 02 | Éditeur de colonne calculée [04] | **corrigé** | tic à 0:53,0 | mineur : ton « nouveauté » (« Super pratique ! », « Rien de plus simple ») ; « fonctions de conversion… en date » |
-| 03 | Fonction if [05, L2] | conforme | — | — |
+| 03 | Fonction if [05, L2] | **corrigé** | règle 7 : trois clics atteints par un saut du curseur sans arrêt (0:39,5 vers l'aperçu, 746 px en 0,27 s ; 1:00,5 et 1:36,6 vers « Terminé », 565 et 625 px en 0,27 s) : gestes ralentis / recomposés et arrêt de 0,4 s avant chaque clic | — |
 | 04 | Réutiliser ses agrégations [06] | conforme | — | mineur : carte de titre « Référencer des agrégations déjà définies » (connu) ; « c'est juste bof » |
 | 05 | Comprendre ce qu'est une jointure [07] | conforme | — | mineur : ≈ 1 s de fond gris vide à 1:36,5 (transition d'origine) |
 | 06 | Jointure sur une expression personnalisée [08] | conforme | — | mineur : détour « 1 = 1 » puis remplacement, sans dire pourquoi ; « Génial ! » |
@@ -55,8 +55,8 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 Aucun défaut **bloquant** trouvé. Aucune génération ElevenLabs (0 caractère) : toutes les corrections réutilisent la
 voix et les images livrées.
 
-**À reporter par le chef d'orchestre** (durées, `playlists.json`, PLAYLISTS.md, README) : seule la **11** change de
-durée, **220,50 → 216,90 s** (3:41 → 3:37) ; 07 : 636,40 → 636,42 s (réencodage du son, même durée à l'image près) ;
+**À reporter par le chef d'orchestre** (durées, `playlists.json`, PLAYLISTS.md, README) : deux vidéos changent de
+durée : **03 151,00 → 153,77 s** (2:31 → 2:34) et **11 220,50 → 216,90 s** (3:41 → 3:37) ; 07 : 636,40 → 636,42 s (réencodage du son, même durée à l'image près) ;
 02, 15, 17, 20 : durée inchangée. Aucun titre ni fichier renommé.
 
 ## Demandes de l'utilisateur (REFONTE §2) → satisfaites ?
@@ -196,6 +196,19 @@ ou « Les modèles, » serait plus clair) ; vignettes peu parlantes pour 07 (bar
 
 # Détails par vidéo corrigée
 
+## 03 — Fonction if (151,00 → 153,77 s)
+- Règle 7, relevé `vitesse_curseur.py` à 30 i/s (les autres signalements de la vidéo sont des mouvements de caméra des
+  zooms ou de petits trajets dans la formule, suivis d'un arrêt) :
+  | Passage (avant) | Geste | Avant | Correction ([`intermediaire/specs/03.json`](intermediaire/specs/03.json), `figer_ralentir.py`) |
+  |---|---|---|---|
+  | 0:39,47-0:39,73 | de l'éditeur fermé vers la flèche d'aperçu, puis clic | 746 px en 0,27 s, dont un saut de 364 px en une image | ralenti ×2,5 (39,45-39,70) + trajet recomposé 0,35 s pour le saut + arrêt 0,4 s avant le clic |
+  | 1:00,47-1:00,73 | du champ du nom vers « Terminé », clic | 565 px en 0,27 s | ralenti ×2,5 + arrêt 0,4 s |
+  | 1:36,57-1:36,83 | idem (troisième colonne) | 625 px en 0,27 s | ralenti ×2,5 + arrêt 0,4 s |
+- Contrôle : bandes à 10 i/s : le curseur glisse en 0,7-0,8 s et s'arrête sur la cible avant le clic ; voix découpée
+  aux silences et recalée (« Dans l'aperçu, chaque commande reçoit son statut » 40,7 s, après le clic ; « puis
+  terminé » 61,2-61,6 s, clic à 61,6 s) ; Whisper : répliques entières, « case » toujours entendu « caïs » ;
+  −16,5 LUFS ; 0 tic ; fin 1,71 s après la dernière parole, carte officielle (décalée avec le reste).
+
 ## 07 — Modèles (636,40 → 636,42 s)
 - 5:04-5:21 (partie 2, troisième question) : « Et une troisième, le nombre de lignes par client satisfait. » était dite
   à 306,95-310,95 s, pendant que l'écran montrait encore le graphique précédent ; l'éditeur arrive à 308,7 s, le curseur
@@ -236,7 +249,7 @@ quatre après correction. NB : un premier essai avec `volume=…:enable=` laissa
 s'applique qu'à la trame audio entière, ≈ 21 ms).
 
 ## Ce qui a été vérifié sans changement
-- 01, 03-06, 08-10, 12-14, 16, 18, 19 : planches complètes, transcription, fin, logo, son : conformes (constats mineurs
+- 01, 04-06, 08-10, 12-14, 16, 18, 19 : planches complètes, transcription, fin, logo, son : conformes (constats mineurs
   dans le tableau).
 - Format : 20 × 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz **stéréo**.
 
