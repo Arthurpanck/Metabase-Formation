@@ -33,8 +33,8 @@ L = ['# Playlists YouTube « formation en entreprise »', '',
      "Titres : 70 caractères au plus, mot-clé au début, « Metabase » dedans, sans version. Descriptions : accroche, puces,",
      "prérequis et vidéo suivante, ligne Pro / Enterprise quand la vidéo montre une telle fonction, lien vers la",
      "documentation Metabase (anglaise : il n'en existe pas de version française), hashtags. Pas de chapitres horodatés.", '',
-     "Chaque vidéo s'ouvre sur sa miniature (2,5 s, pastille de sa playlist) et se termine sur la même carte « Merci",
-     "d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.", '',
+     "Chaque vidéo s'ouvre sur sa miniature (2,5 s, pastille de sa playlist) et se termine sur la même animation du",
+     "logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu juste après la dernière parole.", '',
      '| Playlist | Vidéos | Durée totale |', '| --- | --- | --- |']
 for p in d['playlists']:
     L.append(f"| [{p['playlist']}](#{ANCRE[p['playlist']]}) | {p['nombre']} | {p['duree']} |")

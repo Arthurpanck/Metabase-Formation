@@ -46,7 +46,7 @@
  "new-in-v65-events-on-dashboards": "Contexte sur les graphiques ; repris par le mode Recherche.",
  "new-in-metabase-57-metabase-documents": "Autre format que le tableau de bord pour présenter une analyse.",
  "new-in-v65-ai-research-mode": "Clôt la playlist : l'IA explore les métriques et les événements vus avant.",
- "how-metabase-works-with-your-database": "Fondations : pourquoi le SQL est une boîte noire pour Metabase, synchro, cache, persistance.",
+ "how-metabase-works-with-your-database": "Fondations : SQL boîte noire, synchro, cache, et la différence entre modèle (vue dans Metabase) et transformation (vraie table dans la base).",
  "intro-to-the-sql-editor": "Point de départ du bloc SQL ; renvoie à « Paramètres et filtres SQL ».",
  "sql-parameters-and-filters": "Variables simples : substitution, valeur obligatoire, doubles crochets.",
  "new-in-metabase-56-select-multiple-values-in-sql-variables": "Prolonge les variables simples.",
@@ -71,5 +71,9 @@
  "models-single-source-of-truth": "Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert.",
  "graphiques-trompeurs-et-axes": "Clôt le bloc graphiques : esprit critique (doubles axes, axes tronqués, moyennes), puis les réglages d'axes dans l'interface.",
  "interactive-dashboards-in-depth": "Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »).",
- "events-and-timelines": "Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux."
+ "events-and-timelines": "Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux.",
+ "metabot-debutant": "Après le mode Recherche, l'autre usage de l'IA : Metabot prend le relais dès qu'on bloque (question, filtre, regroupement, colonne, graphique), puis montre ses étapes dans l'éditeur.",
+ "sql-ordre-cte-decoupage": "Après la première requête : comprendre l'ordre d'exécution, les CTE et la méthode pour découper une requête, avant les variables.",
+ "metabot-sql-avance": "Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »).",
+ "transformations-avance": "Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos), avant le bonus Power BI."
 }

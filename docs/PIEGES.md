@@ -920,3 +920,22 @@ Rangés par étape. Chacun a coûté au moins un essai raté lors du premier pro
 | Toasts « Ajouté au résumé » empilés | un toast par ajout | masquer les `[aria-label="undo-list"] [role=status]` avant chaque nouvel ajout |
 | Texte collé absent de l'image figée pendant le zoom qui suit | ancre posée 0,2 s après le collage : la capture x11grab a ~0,2 s de retard | `sleep(600)` entre le collage et l'ancre suivante |
 | Debug sans IA de la fin du scénario | chaque passage complet coûte un plan et une recherche | `RECHERCHE=<id>` : rejouer les scènes de résultats sur une Recherche existante (déplier « Analyse initiale » d'abord) |
+
+## Ajouts v70 (refonte de la playlist Avancé, fin commune, Metabase 0.65.8)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Ancienne carte de fin visible une fraction de seconde dans le fondu vers le logo commun | la carte commence juste après la dernière parole | `ajouter_fin.py --coupe <début de la carte>` (scène détectée par `select='gt(scene,0.08)'`) |
+| Carte de fin sous la dernière phrase (dont une carte « Abonnez-vous » oubliée) | la carte démarre avant la fin de la voix | `ajouter_fin.py --image <début de la carte> --coupe <fin de voix + 0,5>` : la phrase finit sur le fond uni du clip de fin |
+| Pas de silence de fin détecté (`fin_parole` = durée) | bruit ou musique au-dessus de −40 dB | `silencedetect` à −30 dB pour trouver la fin de voix, puis `--coupe` |
+| Sessions parallèles qui se marchent dessus | fichiers partagés (RETEX, PLAYLISTS) modifiés par plusieurs branches | livrer dans `_livraisons/` + `RETEX_session.md` du projet ; seul le chef d'orchestre touche aux fichiers communs |
+
+Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges » de RETEX §82-85.
+
+### Fusion de deux refontes parallèles (3 décembre 2026, RETEX §86)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Deux branches maîtres avec des playlists différentes, chacune « terminée » | deux sessions chef d'orchestre lancées sur les mêmes vidéos sans se connaître, l'une partie d'un vieux `main` | avant de conclure, lister les branches poussées depuis son départ et les sessions sœurs ; fusionner par `-s ours` + import explicite, jamais par `git merge` de binaires renommés (faux appariements) |
+| Carte « Merci » à moitié fondue tenue avant le logo animé | début du fondu mal repéré quand le contenu bouge juste avant | `ajouter_fin.py --depuis-carte` : remonter tant que l'écart à la carte croît |
+| Petit logo (pas ≤ 16 px) corrigé qui bave | zones de mesure de `remplacer_logo.py` plus grandes que l'écart entre points | mode `cible` (effacer puis redessiner) sur fond uni |

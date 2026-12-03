@@ -103,3 +103,9 @@ La playlist Débutant refaite (21 vidéos, branche `claude/charming-shannon-pidr
 | QA-A | QA globale Avancé (17) | `claude/qa-globale-avance` | terminée, fusionnée : 4 fins bloquantes (voix sur la carte) et 139 trajets corrigés, [rapport](qa-globale-2026-12/avance.md) |
 | chef d'orchestre | après les QA : durées reportées (`integration/maj_durees.py`), documents régénérés, contrôle « parole finie avant le fondu » ajouté à `controles.py`, fins de Débutant 13 et Intermédiaire 15 corrigées, `controles.py` : 0 écart sur 62 | `claude/clever-brahmagupta-epk2hx` | fait |
 | QA-A (suite) | trajets A4 en « masque » des Intermédiaire 09, 11-15 contrôlés (44) : 3 refaits en « sprite » (13, 15), fin de la 13 refaite, [rapport](qa-globale-2026-12/trajets_intermediaire.md) ; `controles.py` : 0 écart sur 62 | `claude/qa-globale-avance` | terminée, fusionnée : **refonte terminée** |
+
+### Fusion avec la session « Édition » (3 décembre)
+
+| Lot | Session | Branche | État |
+|---|---|---|---|
+| fusion | refonte + session « Édition » (`claude/bold-curie-xuhtul`, partie de main du 24 novembre) : Avancé refait en 12 vidéos (01 refondue, SQL ordre / CTE, Metabot et SQL, Transformations, Power BI en bonus ; Connecter, Groupes, Studio, Bibliothèque supprimées), Metabot Débutant (n° 23), fin animée du logo sur les 58 vidéos | `claude/serene-tesla-vimxdx` | terminée : Débutant 26, Intermédiaire 20, Avancé 12 ; [README](README.md) « Fusion du 3 décembre 2026 », RETEX §86, [`integration/fusion_edition.py`](integration/fusion_edition.py) |

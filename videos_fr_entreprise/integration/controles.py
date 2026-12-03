@@ -14,12 +14,13 @@ Contrôles :
   format       1920×1080, 30 i/s, H.264 yuv420p ; AAC 48 kHz stéréo (2 canaux)
   sonie        −16 LUFS ± 1 (ebur128 intégré sur tout le fichier)
   miniature    l'image à 1,0 s ressemble à la miniature PNG de la vidéo (écart moyen < 12 niveaux, 96×54 gris)
-  carte de fin la dernière image ressemble à outils/montage/carte_fin/carte_fin.png (écart < 6) et la carte reste pleine
-               ≥ 0,8 s (habiller.py : fondu de 0,3 s depuis parole + 0,5 s, fin à parole + 1,7 à 2,0 s)
-  fin          parole finie avant le fondu vers la carte, soit ≥ 0,25 s avant la carte pleine (pas de voix sur le
-               fondu ni sur la carte) ;
-               fin du fichier ≤ 2,0 s après la dernière parole (enveloppe du son, seuil = niveau de parole − 38 dB,
-               comme habiller.py) et ≥ 0,5 s
+  fin animée   (depuis la fusion du 3 décembre 2026) les 3,2 dernières secondes sont le clip commun
+               outils/montage/fin/fin_logo_metabase.mp4 (fond uni puis logo Metabase animé, posé par
+               `ajouter_fin.py --depuis-carte`) : chaque image des 2,8 dernières secondes ressemble à l'image du clip au
+               même instant avant la fin (écart < 6), et la dernière image à la sienne
+  fin          parole finie avant le fondu vers le clip de fin (fondu à D − 3,2 s), avec ≥ 0,1 s de marge ;
+               fin du fichier 3,3 à 4,2 s après la dernière parole (enveloppe du son, seuil = niveau de parole − 38 dB,
+               comme habiller.py)
   liens        liens Markdown relatifs des documents de videos_fr_entreprise/ (racine, integration/, _refontes/*.md)
                et de docs/RETEX.md : la cible existe
   prérequis    chaque prérequis est une vidéo existante placée avant ; « À voir avant » et « Vidéo suivante
@@ -35,7 +36,8 @@ from PIL import Image
 ICI = os.path.dirname(os.path.abspath(__file__))
 DOS = os.path.abspath(os.path.join(ICI, '..'))
 RACINE = os.path.abspath(os.path.join(DOS, '..'))
-CARTE = os.path.join(RACINE, 'outils/montage/carte_fin/carte_fin.png')
+CLIP_FIN = os.path.join(RACINE, 'outils/montage/fin/fin_logo_metabase.mp4')
+DUREE_CLIP, FONDU_CLIP = 3.2, 0.4
 
 
 def sh(*a):
@@ -106,21 +108,18 @@ def mesurer(v, rapide, carte):
         mi = Image.open(mini)
         m['mini_taille'] = list(mi.size)
         m['ecart_miniature'] = round(float(np.abs(image_a(p, 1.0) - gris(mi)).mean()), 2)
-    m['ecart_carte_fin'] = round(float(np.abs(image_a(p, D - 0.1) - carte).mean()), 2)
-    # durée de la carte : on remonte depuis la fin tant que l'image reste la carte
-    t, pas = D - 0.1, 0.1
-    while t > D - 4 and np.abs(image_a(p, t) - carte).mean() < 6:
-        t -= pas
-    m['duree_carte'] = round(D - 0.1 - t, 2)
+    # fin animée : image de la vidéo à D − x comparée à l'image du clip de fin à 3,2 − x
+    ecarts = [float(np.abs(image_a(p, D - x) - carte[round(x, 1)]).mean()) for x in sorted(carte)]
+    m['ecart_carte_fin'] = round(ecarts[0], 2)                    # dernière image
+    m['ecart_clip_max'] = round(max(ecarts), 2)
+    m['duree_carte'] = round(sum(0.1 for e in ecarts if e < 6), 1)  # secondes conformes au clip (attendu 2,8)
     if not rapide:
         m['lufs'] = lufs(p)
         fp = fin_parole(p, D)
         m['fin_parole'] = round(fp, 2) if fp else None
         m['fin_apres_parole'] = round(D - fp, 2) if fp else None
-        # parole finie avant la carte : la carte est pleine à D - 0,1 - duree_carte ; son fondu commence 0,3 s plus tôt
-        # (habiller.py : fondu à parole + 0,5 s, carte pleine à parole + 0,8 s) ; une voix dite sur la carte ou pendant
-        # le fondu (retouche faite après l'habillage) donne une marge < 0,3 s (seuil 0,25 : pas de mesure 0,1 s)
-        m['parole_avant_carte'] = round(D - 0.1 - m['duree_carte'] - fp, 2) if fp else None
+        # parole finie avant le fondu vers le clip de fin, qui commence à D − 3,2 s
+        m['parole_avant_carte'] = round(D - DUREE_CLIP - fp, 2) if fp else None
     return m
 
 
@@ -181,7 +180,8 @@ def main():
         if len(v['titre']) > 70:
             pb.append(('titres', v['fichier'], f"{len(v['titre'])} caractères"))
     # ---------------------------------------------------------------- mesures
-    carte = gris(Image.open(CARTE))
+    # images de référence du clip de fin : instant x avant la fin, de 0,1 à 2,8 s
+    carte = {round(x, 1): image_a(CLIP_FIN, DUREE_CLIP - x) for x in np.arange(0.1, DUREE_CLIP - FONDU_CLIP + 0.01, 0.1)}
     with ThreadPoolExecutor(A.j) as ex:
         mes = list(ex.map(lambda v: mesurer(v, A.rapide, carte), vids))
     par = {m['fichier']: m for m in mes}
@@ -200,15 +200,16 @@ def main():
             pb.append(('miniature', f, f"PNG {m.get('mini_taille')}"))
         if m.get('ecart_miniature') is None or m['ecart_miniature'] >= 12:
             pb.append(('miniature', f, f"image à 1 s ≠ miniature (écart {m.get('ecart_miniature')})"))
-        if m['ecart_carte_fin'] >= 6 or m['duree_carte'] < 0.8:
-            pb.append(('carte de fin', f, f"écart {m['ecart_carte_fin']}, carte {m['duree_carte']} s"))
+        if m['ecart_carte_fin'] >= 6 or m['ecart_clip_max'] >= 6:
+            pb.append(('fin animée', f, f"écart dernière image {m['ecart_carte_fin']}, max {m['ecart_clip_max']} "
+                                        f"({m['duree_carte']} s conformes au clip sur 2,8)"))
         if not A.rapide:
             if m['lufs'] is None or abs(m['lufs'] + 16) > 1:
                 pb.append(('sonie', f, f"{m['lufs']} LUFS"))
-            if m['fin_apres_parole'] is None or not (0.5 <= m['fin_apres_parole'] <= 2.0):
+            if m['fin_apres_parole'] is None or not (3.3 <= m['fin_apres_parole'] <= 4.2):
                 pb.append(('fin', f, f"{m['fin_apres_parole']} s après la dernière parole"))
-            if m.get('parole_avant_carte') is None or m['parole_avant_carte'] < 0.25:
-                pb.append(('fin', f, f"parole finie {m.get('parole_avant_carte')} s avant la carte pleine (voix sur le fondu ou la carte)"))
+            if m.get('parole_avant_carte') is None or m['parole_avant_carte'] < 0.1:
+                pb.append(('fin', f, f"parole finie {m.get('parole_avant_carte')} s avant le fondu vers le clip de fin"))
     # ---------------------------------------------------------------- liens
     nl, casses = liens_md()
     for f, c in casses:
@@ -244,7 +245,7 @@ def main():
             pb.append(('renvois', v['fichier'], f'« Vidéo suivante » {nxt}'))
     # ---------------------------------------------------------------- rapport
     json.dump(mes, open(os.path.join(ICI, 'controles.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    noms = ['fichiers', 'doublons', 'titres', 'format', 'sonie', 'miniature', 'carte de fin', 'fin', 'liens', 'prérequis',
+    noms = ['fichiers', 'doublons', 'titres', 'format', 'sonie', 'miniature', 'fin animée', 'fin', 'liens', 'prérequis',
             'renvois']
     L = ['# Contrôles de l\'intégration (refonte de décembre 2026)', '',
          f'Produit par [`controles.py`](controles.py){" (mode rapide : sans sonie ni fin de parole)" if A.rapide else ""} '
@@ -262,7 +263,7 @@ def main():
         L += [f'| {a} | {b} | {c} |' for a, b, c in pb]
         L.append('')
     L += ['## Mesures par vidéo', '',
-          '| Fichier | Durée | Format | Son | LUFS | Fin après parole | Miniature (écart) | Carte de fin (écart / durée) |',
+          '| Fichier | Durée | Format | Son | LUFS | Fin après parole | Miniature (écart) | Fin animée (écart dernière image / max, s conformes) |',
           '| --- | --- | --- | --- | --- | --- | --- | --- |']
     for v in seq:
         m = par[v['fichier']]
@@ -270,7 +271,7 @@ def main():
             L.append(f"| {v['fichier']} | absent |  |  |  |  |  |  |"); continue
         L.append(f"| {v['fichier']} | {m['duree']:.2f} | {m['w']}×{m['h']} {m['fps'].split('/')[0]} i/s | "
                  f"{m['acodec']} {m['canaux']} can. | {m.get('lufs', '—')} | {m.get('fin_apres_parole', '—')} | "
-                 f"{m.get('ecart_miniature')} | {m['ecart_carte_fin']} / {m['duree_carte']} s |")
+                 f"{m.get('ecart_miniature')} | {m['ecart_carte_fin']} / {m['ecart_clip_max']}, {m['duree_carte']} s |")
     open(os.path.join(ICI, 'controles.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
     print(f'{len(pb)} écart(s)')
     for x in pb:

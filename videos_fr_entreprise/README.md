@@ -3,9 +3,9 @@
 Copie de `videos_fr/`, retouchée pour un public qui veut **apprendre Metabase**, sans les éléments propres à une
 chaîne YouTube ou à un lancement de version. **Les originaux de `videos_fr/` ne sont pas modifiés.**
 
-Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein dans les playlists Intermédiaire et Avancé
-(Bibliothèque, Studio de données, transformations en Python, mentions « avec Metabase Pro »). La playlist **Débutant**
-n'en contient plus aucune (voir ci-dessous).
+Les explications sur les fonctions **Pro / Enterprise** sont gardées à dessein dans la playlist Intermédiaire (mentions
+« avec Metabase Pro »). Les playlists **Débutant** et **Avancé** n'en contiennent plus (voir ci-dessous : Bibliothèque,
+Studio de données et transformations en Python retirés de l'Avancé le 2 décembre 2026).
 
 ## Mise à jour de la playlist Débutant (décembre 2026)
 
@@ -43,21 +43,43 @@ contrôles : [integration/controles.md](integration/controles.md)) :
   Réutiliser ses agrégations, Jointure sur une expression, Métriques, Combiner des graphiques ; ordre Infobulles, Mettre en
   valeur une barre, Année sur l'autre, Figer.
 - **Habillage commun** : chaque vidéo s'ouvre sur sa miniature (titre, pastille de sa playlist ; PNG 1280×720 dans
-  [miniatures/](miniatures/)) et finit sur la même carte « Merci d'avoir regardé ! », au plus 2 s après la dernière parole.
+  [miniatures/](miniatures/)) et finissait sur la même carte « Merci d'avoir regardé ! » (remplacée le 3 décembre par la
+  fin animée, voir ci-dessous).
 - **Son** : toutes les vidéos sont en stéréo, à −16 LUFS.
 - Détail par vidéo (fiche, audit, RETEX) : section « Refonte de décembre 2026 » de [RETOUCHES.md](RETOUCHES.md).
 
+## Fusion du 3 décembre 2026 (refonte de l'Avancé, fin animée)
+
+Deux sessions avaient refait les playlists en parallèle, à partir de deux états différents : la refonte ci-dessus, et une
+session « Édition » partie de l'état du 24 novembre (branche `claude/bold-curie-xuhtul`), qui avait traité les retours
+sur l'Avancé. La fusion garde la refonte (vidéos auditées et vérifiées) et y apporte le travail de l'Édition
+(script : [integration/fusion_edition.py](integration/fusion_edition.py), RETEX §81-86) :
+
+- **Avancé, 12 vidéos** : « Comment Metabase interroge votre base » refondue (blancs coupés, intonations reprises,
+  nouvelle partie modèles ou transformations) ; **créée** : « Requêtes SQL : ordre des clauses, CTE, découpage » (n° 03) ;
+  **fusionnées** : « Metabot et SQL » (anciennes Metabot + Générer du SQL, sans administration) et « Transformations »
+  (anciennes 14 + 15, mode clair, sans Python ni fonction payante) ; **supprimées** : Connecter une base de données,
+  Groupes et autorisations, Studio de données, Bibliothèque ; De Power BI à Metabase reste le bonus de fin (n° 12).
+- **Débutant, 26 vidéos** : **créée** « Metabot dans Metabase : l'assistant IA qui prend le relais », juste après le mode
+  Recherche de l'IA.
+- **Intermédiaire** : inchangée (20 vidéos).
+- **Fin animée** : toutes les vidéos finissent maintenant sur l'animation du logo Metabase (3,2 s, tirée de la fin de
+  « Paramètres SQL » : fond uni puis logo en points), à la place de la carte « Merci d'avoir regardé ! »
+  (`outils/montage/ajouter_fin.py --depuis-carte`) ; la miniature d'ouverture est gardée.
+- **Logo** : le faux motif de points restait sur 4 cartes des vidéos apportées (titre et résumé de « Transformations »,
+  résumés de « Metabot et SQL » et de Metabot Débutant) : remplacé par le vrai logo (`outils/montage/remplacer_logo.py`).
+
 ## Playlists
 
-Les 62 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 58 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 82:08 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 75:21 |
-| [3-avance/](3-avance/) | Avancé | 17 | 61:04 |
+| [1-debutant/](1-debutant/) | Débutant | 26 | 85:44 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 76:01 |
+| [3-avance/](3-avance/) | Avancé | 12 | 52:07 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

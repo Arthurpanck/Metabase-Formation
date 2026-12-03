@@ -1,6 +1,6 @@
 # Playlists YouTube « formation en entreprise »
 
-Les 62 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
+Les 58 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
 ce qui a été vu avant elle, dans sa playlist ou dans les précédentes. Les fichiers sont dans `1-debutant/`,
 `2-intermediaire/` et `3-avance/`, nommés `NN - Titre.mp4` (NN = rang dans la playlist ; « : » du titre YouTube
 devient « - » dans le nom de fichier). Les mêmes données, descriptions comprises, sont dans
@@ -10,104 +10,100 @@ Titres : 70 caractères au plus, mot-clé au début, « Metabase » dedans, sans
 prérequis et vidéo suivante, ligne Pro / Enterprise quand la vidéo montre une telle fonction, lien vers la
 documentation Metabase (anglaise : il n'en existe pas de version française), hashtags. Pas de chapitres horodatés.
 
-Chaque vidéo s'ouvre sur sa miniature (2,5 s, pastille de sa playlist) et se termine sur la même carte « Merci
-d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
+Chaque vidéo s'ouvre sur sa miniature (2,5 s, pastille de sa playlist) et se termine sur la même animation du
+logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu juste après la dernière parole.
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 25 | 82:08 |
-| [Intermédiaire](#intermediaire) | 20 | 75:21 |
-| [Avancé](#avance) | 17 | 61:04 |
-| **Total** | 62 | 218:33 |
+| [Débutant](#debutant) | 26 | 85:44 |
+| [Intermédiaire](#intermediaire) | 20 | 76:01 |
+| [Avancé](#avance) | 12 | 52:07 |
+| **Total** | 58 | 213:51 |
 
 ## Débutant
 
-**Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents et mode Recherche de l'IA, puis trouver ses données et importer un fichier Excel ou CSV.
+**Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents, mode Recherche de l'IA et Metabot, puis trouver ses données et importer un fichier Excel ou CSV.
 
-25 vidéos, 82:08.
+26 vidéos, 85:44.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
-| 01 | [Metabase en 3 minutes : des données au tableau de bord partagé](1-debutant/01%20-%20Metabase%20en%203%20minutes%20-%20des%20donn%C3%A9es%20au%20tableau%20de%20bord%20partag%C3%A9.mp4) | 3:05 | (nouvelle vidéo : fusion de « Metabase en 2 min » et « Démo de Metabase en 5 minutes ») | Point de départ : tout le parcours en 3 minutes, d'une table au tableau de bord partagé. |
-| 02 | [Concepts clés de Metabase : questions, tableaux de bord et collections](1-debutant/02%20-%20Concepts%20cl%C3%A9s%20de%20Metabase%20-%20questions,%20tableaux%20de%20bord%20et%20collections.mp4) | 5:43 | Concepts de Metabase | Pose le vocabulaire dont toutes les vidéos suivantes se servent. |
-| 03 | [Poser une question dans Metabase avec l'éditeur graphique](1-debutant/03%20-%20Poser%20une%20question%20dans%20Metabase%20avec%20l'%C3%A9diteur%20graphique.mp4) | 4:02 | Poser une question dans l'éditeur | Première question : les blocs de l'éditeur, filtrer et résumer en bref. |
-| 04 | [Filtrer des données dans Metabase : texte, nombres, dates, booléens](1-debutant/04%20-%20Filtrer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20texte,%20nombres,%20dates,%20bool%C3%A9ens.mp4) | 5:23 | Filtrer des données | Approfondit le bloc Filtre vu juste avant. |
-| 05 | [Résumer des données dans Metabase : nombre, somme, cumul, par date](1-debutant/05%20-%20R%C3%A9sumer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20nombre,%20somme,%20cumul,%20par%20date.mp4) | 4:24 | Résumer des données | Approfondit le bloc Résumer ; premiers graphiques automatiques. |
-| 06 | [Choisir le bon graphique dans Metabase : 4 familles de visualisation](1-debutant/06%20-%20Choisir%20le%20bon%20graphique%20dans%20Metabase%20-%204%20familles%20de%20visualisation.mp4) | 4:45 | Choisir le bon graphique | Théorie avant la pratique des graphiques : quand prendre barres, courbe, camembert… |
-| 07 | [Graphique en barres dans Metabase : créer, trier, régler, empiler](1-debutant/07%20-%20Graphique%20en%20barres%20dans%20Metabase%20-%20cr%C3%A9er,%20trier,%20r%C3%A9gler,%20empiler.mp4) | 5:06 | Créer des graphiques en barres | Premier graphique réglé pas à pas, après Résumer. |
-| 08 | [Graphique en anneau dans Metabase en moins de 45 secondes](1-debutant/08%20-%20Graphique%20en%20anneau%20dans%20Metabase%20en%20moins%20de%2045%20secondes.mp4) | 0:44 | Un graphique en anneau en moins de 45 secondes | Camembert le plus simple, avant les astuces de lisibilité. |
-| 09 | [Camembert lisible dans Metabase : pourcentages, secteurs et couleurs](1-debutant/09%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | 2:08 | Créer de meilleurs camemberts | Astuces de lisibilité sur le camembert vu juste avant. |
-| 10 | [Personnaliser un graphique Metabase : formats, séries, axes, couleurs](1-debutant/10%20-%20Personnaliser%20un%20graphique%20Metabase%20-%20formats,%20s%C3%A9ries,%20axes,%20couleurs.mp4) | 7:39 | (nouvelle vidéo) | Synthèse des quatre vidéos de graphiques : où sont les réglages (formats, séries, axes, couleurs) ; le tableau croisé et les cartes d'indicateurs s'en servent. |
-| 11 | [Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux](1-debutant/11%20-%20Tableau%20crois%C3%A9%20dynamique%20dans%20Metabase%20-%20lignes,%20colonnes,%20totaux.mp4) | 2:30 | Tableaux croisés dynamiques | Usage métier très courant (habitudes Excel) ; ne demande que Résumer. |
-| 12 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/12%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:48 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
-| 13 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/13%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:01 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
-| 14 | [Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 1:32 | Enregistrer des questions dans les tableaux de bord | Où ranger ses questions, dès qu'on construit des tableaux de bord. |
-| 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 5:43 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent. |
-| 16 | [Regroupement temporel Metabase : un filtre pour changer de période](1-debutant/16%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) | 1:05 | Regroupement temporel dans les tableaux de bord | Après les filtres : changer la période de tout le tableau de bord, sans colonne calculée. |
-| 17 | [Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/17%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | 1:05 | Filtres sur les cartes et les titres | Filtres de tableau de bord regroupés : placer un filtre ailleurs qu'en haut. |
-| 18 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/18%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:48 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
-| 19 | [Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail](1-debutant/19%20-%20Abonnement%20%C3%A0%20un%20tableau%20de%20bord%20Metabase%20-%20recevoir%20un%20PDF%20par%20e-mail.mp4) | 0:58 | Abonnements aux tableaux de bord avec PDF joint | Recevoir un tableau de bord à date fixe. |
-| 20 | [Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint](1-debutant/20%20-%20Alerte%20Metabase%20-%20%C3%AAtre%20pr%C3%A9venu%20par%20e-mail%20quand%20l'objectif%20est%20atteint.mp4) | 1:19 | Créer une alerte sur une question | Après les abonnements, auxquels la vidéo se compare ; s'appuie sur la ligne d'objectif. |
-| 21 | [Documents Metabase : créer, enrichir et partager un rapport](1-debutant/21%20-%20Documents%20Metabase%20-%20cr%C3%A9er,%20enrichir%20et%20partager%20un%20rapport.mp4) | 3:38 | (refonte de « Les documents de Metabase ») | Après les tableaux de bord et leur partage : un autre format pour présenter une analyse, texte et graphiques. |
-| 22 | [Mode Recherche de Metabase : l'IA explique une hausse, et on partage](1-debutant/22%20-%20Mode%20Recherche%20de%20Metabase%20-%20l'IA%20explique%20une%20hausse,%20et%20on%20partage.mp4) | 4:00 | (refonte de « Le mode Recherche de l'IA ») | Suit les documents : l'IA enquête sur une hausse et produit un résumé que l'on partage avec l'équipe. |
-| 23 | [Trouver ses données dans Metabase : recherche, palette et collections](1-debutant/23%20-%20Trouver%20ses%20donn%C3%A9es%20dans%20Metabase%20-%20recherche,%20palette%20et%20collections.mp4) | 4:39 | Explorer les données dans Metabase | Une fois questions et tableaux de bord créés : les retrouver (palette, recherche, collections). |
-| 24 | [Importer un fichier Excel ou CSV dans Metabase, pas à pas](1-debutant/24%20-%20Importer%20un%20fichier%20Excel%20ou%20CSV%20dans%20Metabase,%20pas%20%C3%A0%20pas.mp4) | 3:24 | (refonte de « Travailler avec des CSV dans Metabase ») | Après « Trouver ses données » : on retrouve d'abord les données existantes, puis on ajoute les siennes. |
-| 25 | [Raccourcis clavier Metabase : aller plus vite partout](1-debutant/25%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | 0:42 | Des raccourcis clavier partout | Bonus de fin : les raccourcis portent sur tout ce qui a été vu ; prolonge la palette de commandes. |
+| 01 | [Metabase en 3 minutes : des données au tableau de bord partagé](1-debutant/01%20-%20Metabase%20en%203%20minutes%20-%20des%20donn%C3%A9es%20au%20tableau%20de%20bord%20partag%C3%A9.mp4) | 3:07 | (nouvelle vidéo : fusion de « Metabase en 2 min » et « Démo de Metabase en 5 minutes ») | Point de départ : tout le parcours en 3 minutes, d'une table au tableau de bord partagé. |
+| 02 | [Concepts clés de Metabase : questions, tableaux de bord et collections](1-debutant/02%20-%20Concepts%20cl%C3%A9s%20de%20Metabase%20-%20questions,%20tableaux%20de%20bord%20et%20collections.mp4) | 5:44 | Concepts de Metabase | Pose le vocabulaire dont toutes les vidéos suivantes se servent. |
+| 03 | [Poser une question dans Metabase avec l'éditeur graphique](1-debutant/03%20-%20Poser%20une%20question%20dans%20Metabase%20avec%20l'%C3%A9diteur%20graphique.mp4) | 4:04 | Poser une question dans l'éditeur | Première question : les blocs de l'éditeur, filtrer et résumer en bref. |
+| 04 | [Filtrer des données dans Metabase : texte, nombres, dates, booléens](1-debutant/04%20-%20Filtrer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20texte,%20nombres,%20dates,%20bool%C3%A9ens.mp4) | 5:25 | Filtrer des données | Approfondit le bloc Filtre vu juste avant. |
+| 05 | [Résumer des données dans Metabase : nombre, somme, cumul, par date](1-debutant/05%20-%20R%C3%A9sumer%20des%20donn%C3%A9es%20dans%20Metabase%20-%20nombre,%20somme,%20cumul,%20par%20date.mp4) | 4:26 | Résumer des données | Approfondit le bloc Résumer ; premiers graphiques automatiques. |
+| 06 | [Choisir le bon graphique dans Metabase : 4 familles de visualisation](1-debutant/06%20-%20Choisir%20le%20bon%20graphique%20dans%20Metabase%20-%204%20familles%20de%20visualisation.mp4) | 4:47 | Choisir le bon graphique | Théorie avant la pratique des graphiques : quand prendre barres, courbe, camembert… |
+| 07 | [Graphique en barres dans Metabase : créer, trier, régler, empiler](1-debutant/07%20-%20Graphique%20en%20barres%20dans%20Metabase%20-%20cr%C3%A9er,%20trier,%20r%C3%A9gler,%20empiler.mp4) | 5:08 | Créer des graphiques en barres | Premier graphique réglé pas à pas, après Résumer. |
+| 08 | [Graphique en anneau dans Metabase en moins de 45 secondes](1-debutant/08%20-%20Graphique%20en%20anneau%20dans%20Metabase%20en%20moins%20de%2045%20secondes.mp4) | 0:46 | Un graphique en anneau en moins de 45 secondes | Camembert le plus simple, avant les astuces de lisibilité. |
+| 09 | [Camembert lisible dans Metabase : pourcentages, secteurs et couleurs](1-debutant/09%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | 2:09 | Créer de meilleurs camemberts | Astuces de lisibilité sur le camembert vu juste avant. |
+| 10 | [Personnaliser un graphique Metabase : formats, séries, axes, couleurs](1-debutant/10%20-%20Personnaliser%20un%20graphique%20Metabase%20-%20formats,%20s%C3%A9ries,%20axes,%20couleurs.mp4) | 7:41 | (nouvelle vidéo) | Synthèse des quatre vidéos de graphiques : où sont les réglages (formats, séries, axes, couleurs) ; le tableau croisé et les cartes d'indicateurs s'en servent. |
+| 11 | [Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux](1-debutant/11%20-%20Tableau%20crois%C3%A9%20dynamique%20dans%20Metabase%20-%20lignes,%20colonnes,%20totaux.mp4) | 2:32 | Tableaux croisés dynamiques | Usage métier très courant (habitudes Excel) ; ne demande que Résumer. |
+| 12 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/12%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:50 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
+| 13 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/13%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:03 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
+| 14 | [Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 1:34 | Enregistrer des questions dans les tableaux de bord | Où ranger ses questions, dès qu'on construit des tableaux de bord. |
+| 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 5:45 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent. |
+| 16 | [Regroupement temporel Metabase : un filtre pour changer de période](1-debutant/16%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) | 1:07 | Regroupement temporel dans les tableaux de bord | Après les filtres : changer la période de tout le tableau de bord, sans colonne calculée. |
+| 17 | [Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/17%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | 1:07 | Filtres sur les cartes et les titres | Filtres de tableau de bord regroupés : placer un filtre ailleurs qu'en haut. |
+| 18 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/18%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:50 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
+| 19 | [Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail](1-debutant/19%20-%20Abonnement%20%C3%A0%20un%20tableau%20de%20bord%20Metabase%20-%20recevoir%20un%20PDF%20par%20e-mail.mp4) | 1:00 | Abonnements aux tableaux de bord avec PDF joint | Recevoir un tableau de bord à date fixe. |
+| 20 | [Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint](1-debutant/20%20-%20Alerte%20Metabase%20-%20%C3%AAtre%20pr%C3%A9venu%20par%20e-mail%20quand%20l'objectif%20est%20atteint.mp4) | 1:20 | Créer une alerte sur une question | Après les abonnements, auxquels la vidéo se compare ; s'appuie sur la ligne d'objectif. |
+| 21 | [Documents Metabase : créer, enrichir et partager un rapport](1-debutant/21%20-%20Documents%20Metabase%20-%20cr%C3%A9er,%20enrichir%20et%20partager%20un%20rapport.mp4) | 3:40 | (refonte de « Les documents de Metabase ») | Après les tableaux de bord et leur partage : un autre format pour présenter une analyse, texte et graphiques. |
+| 22 | [Mode Recherche de Metabase : l'IA explique une hausse, et on partage](1-debutant/22%20-%20Mode%20Recherche%20de%20Metabase%20-%20l'IA%20explique%20une%20hausse,%20et%20on%20partage.mp4) | 4:02 | (refonte de « Le mode Recherche de l'IA ») | Suit les documents : l'IA enquête sur une hausse et produit un résumé que l'on partage avec l'équipe. |
+| 23 | [Metabot dans Metabase : l'assistant IA qui prend le relais](1-debutant/23%20-%20Metabot%20dans%20Metabase%20-%20l'assistant%20IA%20qui%20prend%20le%20relais.mp4) | 2:48 | — (création) | Après le mode Recherche, l'autre usage de l'IA : Metabot prend le relais dès qu'on bloque (question, filtre, regroupement, colonne, graphique), puis montre ses étapes dans l'éditeur. |
+| 24 | [Trouver ses données dans Metabase : recherche, palette et collections](1-debutant/24%20-%20Trouver%20ses%20donn%C3%A9es%20dans%20Metabase%20-%20recherche,%20palette%20et%20collections.mp4) | 4:41 | Explorer les données dans Metabase | Une fois questions et tableaux de bord créés : les retrouver (palette, recherche, collections). |
+| 25 | [Importer un fichier Excel ou CSV dans Metabase, pas à pas](1-debutant/25%20-%20Importer%20un%20fichier%20Excel%20ou%20CSV%20dans%20Metabase,%20pas%20%C3%A0%20pas.mp4) | 3:26 | (refonte de « Travailler avec des CSV dans Metabase ») | Après « Trouver ses données » : on retrouve d'abord les données existantes, puis on ajoute les siennes. |
+| 26 | [Raccourcis clavier Metabase : aller plus vite partout](1-debutant/26%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | 0:43 | Des raccourcis clavier partout | Bonus de fin : les raccourcis portent sur tout ce qui a été vu ; prolonge la palette de commandes. |
 
 ## Intermédiaire
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 75:21.
+20 vidéos, 76:01.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
-| 01 | [Expressions personnalisées Metabase : colonnes, filtres, agrégations](2-intermediaire/01%20-%20Expressions%20personnalis%C3%A9es%20Metabase%20-%20colonnes,%20filtres,%20agr%C3%A9gations.mp4) | 7:11 | (refonte de « Expressions personnalisées » + « Créer des colonnes personnalisées ») | Entrée dans les calculs : la syntaxe et ses trois usages, colonne, filtre et agrégation (fusion des deux anciennes vidéos). |
-| 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:01 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
-| 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:34 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
-| 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:37 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
-| 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 3:28 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL. |
-| 06 | [Jointure sur une expression personnalisée dans Metabase](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | 1:11 | Jointures avec des expressions personnalisées | Jointure avancée : condition calculée (concat). |
-| 07 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/07%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:36 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
-| 08 | [Métriques Metabase : un calcul officiel, défini une fois pour tous](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20un%20calcul%20officiel,%20d%C3%A9fini%20une%20fois%20pour%20tous.mp4) | 1:24 | Les métriques dans Metabase | Après les modèles : figer un calcul comme on fige une source. |
-| 09 | [Plusieurs regroupements par date dans Metabase : année, mois, heure](2-intermediaire/09%20-%20Plusieurs%20regroupements%20par%20date%20dans%20Metabase%20-%20ann%C3%A9e,%20mois,%20heure.mp4) | 1:21 | Plusieurs regroupements par date | Utilise une métrique et un tableau croisé dynamique, vus avant. |
-| 10 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/10%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:17 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
-| 11 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/11%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:37 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
-| 12 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/12%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:35 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
-| 13 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:08 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
-| 14 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/14%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:09 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
-| 15 | [Diagramme de Sankey dans Metabase : visualiser un parcours](2-intermediaire/15%20-%20Diagramme%20de%20Sankey%20dans%20Metabase%20-%20visualiser%20un%20parcours.mp4) | 3:57 | Les diagrammes de Sankey | Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »). |
-| 16 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/16%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:16 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
-| 17 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/17%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:16 | (refonte de « Comment les graphiques nous trompent ») | Clôt le bloc graphiques : esprit critique (doubles axes, axes tronqués, moyennes), puis les réglages d'axes dans l'interface. |
-| 18 | [Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 2:15 | Modifier et combiner les graphiques d'un tableau de bord | Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question. |
-| 19 | [Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer](2-intermediaire/19%20-%20Tableaux%20de%20bord%20interactifs%20Metabase%20-%20explorer,%20filtrer,%20naviguer.mp4) | 8:00 | (refonte de « Le comportement au clic dans les tableaux de bord » + « L'interactivité des tableaux de bord ») | Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »). |
-| 20 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/20%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:29 | (refonte de « Les événements sur un tableau de bord ») | Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux. |
+| 01 | [Expressions personnalisées Metabase : colonnes, filtres, agrégations](2-intermediaire/01%20-%20Expressions%20personnalis%C3%A9es%20Metabase%20-%20colonnes,%20filtres,%20agr%C3%A9gations.mp4) | 7:13 | (refonte de « Expressions personnalisées » + « Créer des colonnes personnalisées ») | Entrée dans les calculs : la syntaxe et ses trois usages, colonne, filtre et agrégation (fusion des deux anciennes vidéos). |
+| 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:03 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
+| 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:36 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
+| 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:39 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
+| 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 3:30 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL. |
+| 06 | [Jointure sur une expression personnalisée dans Metabase](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | 1:13 | Jointures avec des expressions personnalisées | Jointure avancée : condition calculée (concat). |
+| 07 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/07%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:38 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
+| 08 | [Métriques Metabase : un calcul officiel, défini une fois pour tous](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20un%20calcul%20officiel,%20d%C3%A9fini%20une%20fois%20pour%20tous.mp4) | 1:26 | Les métriques dans Metabase | Après les modèles : figer un calcul comme on fige une source. |
+| 09 | [Plusieurs regroupements par date dans Metabase : année, mois, heure](2-intermediaire/09%20-%20Plusieurs%20regroupements%20par%20date%20dans%20Metabase%20-%20ann%C3%A9e,%20mois,%20heure.mp4) | 1:23 | Plusieurs regroupements par date | Utilise une métrique et un tableau croisé dynamique, vus avant. |
+| 10 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/10%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:19 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
+| 11 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/11%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:39 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
+| 12 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/12%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:36 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
+| 13 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:10 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
+| 14 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/14%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:11 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
+| 15 | [Diagramme de Sankey dans Metabase : visualiser un parcours](2-intermediaire/15%20-%20Diagramme%20de%20Sankey%20dans%20Metabase%20-%20visualiser%20un%20parcours.mp4) | 3:59 | Les diagrammes de Sankey | Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »). |
+| 16 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/16%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:18 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
+| 17 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/17%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt le bloc graphiques : esprit critique (doubles axes, axes tronqués, moyennes), puis les réglages d'axes dans l'interface. |
+| 18 | [Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 2:17 | Modifier et combiner les graphiques d'un tableau de bord | Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question. |
+| 19 | [Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer](2-intermediaire/19%20-%20Tableaux%20de%20bord%20interactifs%20Metabase%20-%20explorer,%20filtrer,%20naviguer.mp4) | 8:02 | (refonte de « Le comportement au clic dans les tableaux de bord » + « L'interactivité des tableaux de bord ») | Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »). |
+| 20 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/20%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux. |
 
 ## Avancé
 
-**Description de la playlist** : Pour le SQL, l'administration et l'équipe data : comment Metabase parle à votre base, l'éditeur SQL et ses paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot et génération de SQL par l'IA, connexion des sources, groupes et autorisations, Studio de données, transformations et Bibliothèque ; en bonus, passer de Power BI à Metabase.
+**Description de la playlist** : Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, l'ordre des clauses et les CTE, les paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot pour écrire et corriger le SQL, puis les transformations ; en bonus, passer de Power BI à Metabase.
 
-17 vidéos, 61:04.
+12 vidéos, 52:07.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
-| 01 | [Comment Metabase interroge votre base : SQL, synchronisation, cache](3-avance/01%20-%20Comment%20Metabase%20interroge%20votre%20base%20-%20SQL,%20synchronisation,%20cache.mp4) | 7:23 | Comment Metabase travaille avec votre base de données | Fondations : pourquoi le SQL est une boîte noire pour Metabase, synchro, cache, persistance. |
-| 02 | [Éditeur SQL de Metabase : écrire et visualiser sa première requête](3-avance/02%20-%20%C3%89diteur%20SQL%20de%20Metabase%20-%20%C3%A9crire%20et%20visualiser%20sa%20premi%C3%A8re%20requ%C3%AAte.mp4) | 1:06 | L'éditeur SQL de Metabase | Point de départ du bloc SQL ; renvoie à « Paramètres et filtres SQL ». |
-| 03 | [Paramètres SQL dans Metabase : variables, listes, filtres facultatifs](3-avance/03%20-%20Param%C3%A8tres%20SQL%20dans%20Metabase%20-%20variables,%20listes,%20filtres%20facultatifs.mp4) | 7:26 | Paramètres et filtres SQL | Variables simples : substitution, valeur obligatoire, doubles crochets. |
-| 04 | [Variable SQL à plusieurs valeurs dans Metabase avec IN](3-avance/04%20-%20Variable%20SQL%20%C3%A0%20plusieurs%20valeurs%20dans%20Metabase%20avec%20IN.mp4) | 1:08 | Plusieurs valeurs dans les variables SQL | Prolonge les variables simples. |
-| 05 | [Filtres de champ Metabase : des filtres intelligents pour le SQL](3-avance/05%20-%20Filtres%20de%20champ%20Metabase%20-%20des%20filtres%20intelligents%20pour%20le%20SQL.mp4) | 7:03 | Filtres de champ - des filtres malins pour le SQL | Variables reliées à une colonne : listes et sélecteurs de date. |
-| 06 | [Regroupement temporel en SQL dans Metabase : année, trimestre, mois](3-avance/06%20-%20Regroupement%20temporel%20en%20SQL%20dans%20Metabase%20-%20ann%C3%A9e,%20trimestre,%20mois.mp4) | 1:03 | Paramètres de regroupement temporel en SQL | Autre variable reliée à un champ, comme le filtre de champ. |
-| 07 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/07%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 6:37 | Filtres de tableau de bord pour les questions SQL | Met en œuvre les deux types de variables sur un tableau de bord. |
-| 08 | [Extraits SQL Metabase avec paramètres : des filtres réutilisables](3-avance/08%20-%20Extraits%20SQL%20Metabase%20avec%20param%C3%A8tres%20-%20des%20filtres%20r%C3%A9utilisables.mp4) | 0:52 | Paramètres dans les extraits SQL | Clôt le SQL : filtre de champ et regroupement temporel dans un extrait. |
-| 09 | [Metabot, l'assistant IA de Metabase : questions, graphiques et SQL](3-avance/09%20-%20Metabot,%20l'assistant%20IA%20de%20Metabase%20-%20questions,%20graphiques%20et%20SQL.mp4) | 3:19 | Metabot, votre assistant IA pour vos données | Sa moitié SQL (corriger une requête, créer une variable) suppose l'éditeur SQL et les variables ; prépare la génération de SQL par l'IA. |
-| 10 | [Générer du SQL avec l'IA dans Metabase, même en auto-hébergé](3-avance/10%20-%20G%C3%A9n%C3%A9rer%20du%20SQL%20avec%20l'IA%20dans%20Metabase,%20m%C3%AAme%20en%20auto-h%C3%A9berg%C3%A9.mp4) | 1:34 | Générer du SQL avec l'IA | Après Metabot : l'IA écrit le SQL ; inclut le réglage du fournisseur d'IA par l'admin. |
-| 11 | [Connecter une base de données à Metabase : PostgreSQL pas à pas](3-avance/11%20-%20Connecter%20une%20base%20de%20donn%C3%A9es%20%C3%A0%20Metabase%20-%20PostgreSQL%20pas%20%C3%A0%20pas.mp4) | 2:45 | Connecter sa source de données à Metabase | Administration : brancher une source. |
-| 12 | [Groupes et autorisations Metabase : décider qui voit quoi](3-avance/12%20-%20Groupes%20et%20autorisations%20Metabase%20-%20d%C3%A9cider%20qui%20voit%20quoi.mp4) | 1:26 | Groupes et autorisations dans Metabase | Administration : droits sur les données (dont le SQL) et les collections. |
-| 13 | [Studio de données Metabase : transformations, définitions, dépendances](3-avance/13%20-%20Studio%20de%20donn%C3%A9es%20Metabase%20-%20transformations,%20d%C3%A9finitions,%20d%C3%A9pendances.mp4) | 5:24 | Le Studio de données | Vue d'ensemble des outils de l'équipe data. |
-| 14 | [Transformations Metabase : un pipeline de données en SQL ou Python](3-avance/14%20-%20Transformations%20Metabase%20-%20un%20pipeline%20de%20donn%C3%A9es%20en%20SQL%20ou%20Python.mp4) | 2:35 | Les transformations | Détaille la première brique du Studio. |
-| 15 | [Transformations Metabase : index, données en retard, réexécution](3-avance/15%20-%20Transformations%20Metabase%20-%20index,%20donn%C3%A9es%20en%20retard,%20r%C3%A9ex%C3%A9cution.mp4) | 2:31 | Index et fenêtre de lookback des transformations | Réglages fins des transformations. |
-| 16 | [Bibliothèque Metabase : publier les données officielles de l'équipe](3-avance/16%20-%20Biblioth%C3%A8que%20Metabase%20-%20publier%20les%20donn%C3%A9es%20officielles%20de%20l'%C3%A9quipe.mp4) | 1:44 | La Bibliothèque | Dernière brique : publier les tables fiables pour tous. |
-| 17 | [De Power BI à Metabase : retrouver vos habitudes étape par étape](3-avance/17%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | 7:09 | De Power BI à Metabase | Bonus de fin : pour les analystes venus de Power BI, chaque étape retrouvée dans Metabase, une fois tout le parcours vu. |
+| 01 | [Metabase et votre base : SQL, cache, modèles et transformations](3-avance/01%20-%20Metabase%20et%20votre%20base%20-%20SQL,%20cache,%20mod%C3%A8les%20et%20transformations.mp4) | 6:47 | Comment Metabase travaille avec votre base de données | Fondations : SQL boîte noire, synchro, cache, et la différence entre modèle (vue dans Metabase) et transformation (vraie table dans la base). |
+| 02 | [Éditeur SQL de Metabase : écrire et visualiser sa première requête](3-avance/02%20-%20%C3%89diteur%20SQL%20de%20Metabase%20-%20%C3%A9crire%20et%20visualiser%20sa%20premi%C3%A8re%20requ%C3%AAte.mp4) | 1:08 | L'éditeur SQL de Metabase | Point de départ du bloc SQL ; renvoie à « Paramètres et filtres SQL ». |
+| 03 | [Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage](3-avance/03%20-%20Requ%C3%AAtes%20SQL%20dans%20Metabase%20-%20ordre%20des%20clauses,%20CTE,%20d%C3%A9coupage.mp4) | 6:33 | — (création) | Après la première requête : comprendre l'ordre d'exécution, les CTE et la méthode pour découper une requête, avant les variables. |
+| 04 | [Paramètres SQL dans Metabase : variables, listes, filtres facultatifs](3-avance/04%20-%20Param%C3%A8tres%20SQL%20dans%20Metabase%20-%20variables,%20listes,%20filtres%20facultatifs.mp4) | 7:28 | Paramètres et filtres SQL | Variables simples : substitution, valeur obligatoire, doubles crochets. |
+| 05 | [Variable SQL à plusieurs valeurs dans Metabase avec IN](3-avance/05%20-%20Variable%20SQL%20%C3%A0%20plusieurs%20valeurs%20dans%20Metabase%20avec%20IN.mp4) | 1:10 | Plusieurs valeurs dans les variables SQL | Prolonge les variables simples. |
+| 06 | [Filtres de champ Metabase : des filtres intelligents pour le SQL](3-avance/06%20-%20Filtres%20de%20champ%20Metabase%20-%20des%20filtres%20intelligents%20pour%20le%20SQL.mp4) | 7:05 | Filtres de champ - des filtres malins pour le SQL | Variables reliées à une colonne : listes et sélecteurs de date. |
+| 07 | [Regroupement temporel en SQL dans Metabase : année, trimestre, mois](3-avance/07%20-%20Regroupement%20temporel%20en%20SQL%20dans%20Metabase%20-%20ann%C3%A9e,%20trimestre,%20mois.mp4) | 1:05 | Paramètres de regroupement temporel en SQL | Autre variable reliée à un champ, comme le filtre de champ. |
+| 08 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/08%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 6:39 | Filtres de tableau de bord pour les questions SQL | Met en œuvre les deux types de variables sur un tableau de bord. |
+| 09 | [Extraits SQL Metabase avec paramètres : des filtres réutilisables](3-avance/09%20-%20Extraits%20SQL%20Metabase%20avec%20param%C3%A8tres%20-%20des%20filtres%20r%C3%A9utilisables.mp4) | 0:54 | Paramètres dans les extraits SQL | Clôt le SQL : filtre de champ et regroupement temporel dans un extrait. |
+| 10 | [Metabot et SQL dans Metabase : générer, corriger, expliquer](3-avance/10%20-%20Metabot%20et%20SQL%20dans%20Metabase%20-%20g%C3%A9n%C3%A9rer,%20corriger,%20expliquer.mp4) | 3:03 | Metabot, votre assistant IA pour vos données + Générer du SQL avec l'IA | Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »). |
+| 11 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/11%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 3:05 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos), avant le bonus Power BI. |
+| 12 | [De Power BI à Metabase : retrouver vos habitudes étape par étape](3-avance/12%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | 7:11 | De Power BI à Metabase | Bonus de fin : pour les analystes venus de Power BI, chaque étape retrouvée dans Metabase, une fois tout le parcours vu. |
 
 ## Descriptions YouTube
 
@@ -550,14 +546,37 @@ Dans cette vidéo :
 Prérequis : le mode Recherche activé sur votre Metabase et au moins une métrique définie.
 
 À voir avant : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 21)
-Vidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 23)
+Vidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 23)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research
 
 #Metabase #IA #AnalyseDeDonnées
 ```
 
-### Débutant 23 - Trouver ses données dans Metabase : recherche, palette et collections
+### Débutant 23 - Metabot dans Metabase : l'assistant IA qui prend le relais
+
+```text
+Vous bloquez sur une tâche dans Metabase ? Metabot, l'assistant IA intégré, prend le relais : vous décrivez ce que vous voulez avec vos mots, il le fait, là où vous êtes.
+
+Dans cette vidéo :
+• Ouvrir Metabot (Ctrl+E) depuis l'accueil
+• Découvrir les données disponibles et par où commencer
+• « Comment je fais pour… ? » : Metabot crée le graphique, puis l'Éditeur montre ses étapes
+• Dans l'éditeur graphique : un regroupement auquel on n'aurait pas pensé, puis un filtre
+• Une colonne personnalisée avec une condition sur des dates, et sa formule
+• Changer de graphique en le demandant
+• Le bon réflexe : vérifier les résultats
+
+À voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+Vidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 24)
+Pour le SQL : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 10)
+
+Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot
+
+#Metabase #IA #Metabot #AnalyseDeDonnées
+```
+
+### Débutant 24 - Trouver ses données dans Metabase : recherche, palette et collections
 
 ```text
 Vous savez déjà poser une question et créer un tableau de bord ? Voici comment retrouver vite vos tables, questions et tableaux de bord dans Metabase.
@@ -570,14 +589,14 @@ Dans cette vidéo :
 • Ranger son travail dans les collections : épingler une question, l'ajouter aux favoris
 
 À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
-Vidéo suivante conseillée : « Importer un fichier Excel ou CSV dans Metabase, pas à pas » (Débutant, n° 24)
+Vidéo suivante conseillée : « Importer un fichier Excel ou CSV dans Metabase, pas à pas » (Débutant, n° 25)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/find-data
 
 #Metabase #AnalyseDeDonnées #BusinessIntelligence
 ```
 
-### Débutant 24 - Importer un fichier Excel ou CSV dans Metabase, pas à pas
+### Débutant 25 - Importer un fichier Excel ou CSV dans Metabase, pas à pas
 
 ```text
 Analysez un fichier Excel ou CSV dans Metabase : vérifier le fichier, l'enregistrer en CSV, l'importer dans une collection, puis le compléter.
@@ -592,15 +611,15 @@ Dans cette vidéo :
 
 Prérequis : les imports de fichiers activés sur votre Metabase et le droit d'ajouter du contenu à la collection.
 
-À voir avant : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 23)
-Vidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 25)
+À voir avant : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 24)
+Vidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 26)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/uploads
 
 #Metabase #CSV #Excel #ImportDeDonnées
 ```
 
-### Débutant 25 - Raccourcis clavier Metabase : aller plus vite partout
+### Débutant 26 - Raccourcis clavier Metabase : aller plus vite partout
 
 ```text
 Allez plus vite dans Metabase avec les raccourcis clavier : onglets, barre latérale, création de tableaux de bord et de modèles.
@@ -1012,27 +1031,30 @@ Dans cette vidéo :
 • Idées d'événements à noter en entreprise
 
 À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 13)
-Vidéo suivante conseillée : « Comment Metabase interroge votre base : SQL, synchronisation, cache » (Avancé, n° 01)
+Vidéo suivante conseillée : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines
 
 #Metabase #TableauDeBord #Événements
 ```
 
-### Avancé 01 - Comment Metabase interroge votre base : SQL, synchronisation, cache
+### Avancé 01 - Metabase et votre base : SQL, cache, modèles et transformations
 
 ```text
-Ce qui se passe entre Metabase et votre base : requêtes SQL ou graphiques, synchronisation, analyse, base de l'application, cache.
+Ce qui se passe entre Metabase et votre base : requêtes SQL ou graphiques, synchronisation, analyse, base de l'application, cache, et la différence entre modèles et transformations.
 
 Dans cette vidéo :
 • Metabase envoie la requête, votre base l'exécute : vos données restent chez vous
 • Pourquoi une requête SQL est une boîte noire pour Metabase
 • Ce que permet l'éditeur graphique, traduit en SQL
 • Synchronisation et analyse : d'où viennent les métadonnées
-• La base de l'application, la mise en cache et la persistance des modèles
+• La base de l'application et la mise en cache
+• Modèle ou transformation : une vue recalculée dans Metabase, ou une vraie table écrite dans votre base
+• Exécuter une transformation dans le Studio de données, et quand choisir l'un ou l'autre (ou les deux)
 
 À voir avant : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 07)
 Vidéo suivante conseillée : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)
+Pour aller plus loin : « Transformations Metabase : créer, enchaîner, planifier, accélérer » (Avancé, n° 11)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/databases/sync-scan
 
@@ -1051,15 +1073,38 @@ Dans cette vidéo :
 • Visualiser le résultat en barres
 • Enregistrer la question dans une collection
 
-À voir avant : « Comment Metabase interroge votre base : SQL, synchronisation, cache » (Avancé, n° 01)
-Vidéo suivante conseillée : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 03)
+À voir avant : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)
+Vidéo suivante conseillée : « Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage » (Avancé, n° 03)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/writing-sql
 
 #Metabase #SQL #AnalyseDeDonnées
 ```
 
-### Avancé 03 - Paramètres SQL dans Metabase : variables, listes, filtres facultatifs
+### Avancé 03 - Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage
+
+```text
+Comprenez comment une requête SQL est écrite et exécutée, puis découpez vos requêtes complexes en étapes nommées (CTE) dans l'éditeur SQL de Metabase.
+
+Dans cette vidéo :
+• Du bloc de l'éditeur graphique à sa clause SQL : « Afficher le SQL »
+• L'ordre d'écriture : SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT
+• L'ordre d'exécution, et pourquoi un alias n'existe pas encore dans WHERE
+• WHERE filtre les lignes, HAVING filtre les groupes
+• Construire une requête pas à pas, en l'exécutant à chaque étape
+• Les CTE (WITH … AS) face aux sous-requêtes imbriquées
+• La méthode : question métier, étapes, une CTE par étape, tester chaque étape
+• Réutiliser une question enregistrée comme étape avec {{#…}}
+
+À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)
+Vidéo suivante conseillée : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
+
+Documentation Metabase (en anglais) : https://www.metabase.com/learn/sql/working-with-sql/sql-cte
+
+#Metabase #SQL #AnalyseDeDonnées
+```
+
+### Avancé 04 - Paramètres SQL dans Metabase : variables, listes, filtres facultatifs
 
 ```text
 Ajoutez des variables à vos requêtes SQL Metabase pour filtrer sans toucher au code : paramètres simples, valeur obligatoire, filtre facultatif.
@@ -1072,14 +1117,14 @@ Dans cette vidéo :
 • Filtrer sur une date : le piège des horodatages
 
 À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)
-Vidéo suivante conseillée : « Variable SQL à plusieurs valeurs dans Metabase avec IN » (Avancé, n° 04)
+Vidéo suivante conseillée : « Variable SQL à plusieurs valeurs dans Metabase avec IN » (Avancé, n° 05)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/basic-sql-parameters
 
 #Metabase #SQL #Filtres
 ```
 
-### Avancé 04 - Variable SQL à plusieurs valeurs dans Metabase avec IN
+### Avancé 05 - Variable SQL à plusieurs valeurs dans Metabase avec IN
 
 ```text
 Laissez choisir plusieurs valeurs dans une variable SQL Metabase : passez la variable en « Plusieurs valeurs » et utilisez IN.
@@ -1090,15 +1135,15 @@ Dans cette vidéo :
 • Remplacer = par IN dans la requête
 • Filtrer sur deux catégories à la fois
 
-À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 03)
-Vidéo suivante conseillée : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 05)
+À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
+Vidéo suivante conseillée : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 06)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/basic-sql-parameters
 
 #Metabase #SQL #Filtres
 ```
 
-### Avancé 05 - Filtres de champ Metabase : des filtres intelligents pour le SQL
+### Avancé 06 - Filtres de champ Metabase : des filtres intelligents pour le SQL
 
 ```text
 Les filtres de champ de Metabase relient une variable SQL à une vraie colonne : listes de valeurs, sélecteurs de date, valeurs par défaut.
@@ -1110,15 +1155,15 @@ Dans cette vidéo :
 • Un filtre de date avec « Toutes les options »
 • Définir une valeur par défaut, comme les 3 derniers mois
 
-À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 03)
-Vidéo suivante conseillée : « Regroupement temporel en SQL dans Metabase : année, trimestre, mois » (Avancé, n° 06)
+À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
+Vidéo suivante conseillée : « Regroupement temporel en SQL dans Metabase : année, trimestre, mois » (Avancé, n° 07)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/field-filters
 
 #Metabase #SQL #Filtres
 ```
 
-### Avancé 06 - Regroupement temporel en SQL dans Metabase : année, trimestre, mois
+### Avancé 07 - Regroupement temporel en SQL dans Metabase : année, trimestre, mois
 
 ```text
 Laissez vos utilisateurs regrouper une requête SQL Metabase par année, trimestre ou mois avec un paramètre de regroupement temporel.
@@ -1129,15 +1174,15 @@ Dans cette vidéo :
 • Passer d'« Année » à « Trimestre » puis à « Mois »
 • Afficher le résultat en courbe
 
-À voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 05)
-Vidéo suivante conseillée : « Relier un filtre de tableau de bord à une question SQL Metabase » (Avancé, n° 07)
+À voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 06)
+Vidéo suivante conseillée : « Relier un filtre de tableau de bord à une question SQL Metabase » (Avancé, n° 08)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/time-grouping-parameters
 
 #Metabase #SQL #AnalyseDeDonnées
 ```
 
-### Avancé 07 - Relier un filtre de tableau de bord à une question SQL Metabase
+### Avancé 08 - Relier un filtre de tableau de bord à une question SQL Metabase
 
 ```text
 Reliez les filtres d'un tableau de bord Metabase à vos questions SQL, avec des filtres de champ ou des paramètres simples.
@@ -1149,15 +1194,15 @@ Dans cette vidéo :
 • Paramètres simples : typer la variable, une seule valeur à la fois
 • Quand choisir l'un ou l'autre
 
-À voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 05) ; « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)
-Vidéo suivante conseillée : « Extraits SQL Metabase avec paramètres : des filtres réutilisables » (Avancé, n° 08)
+À voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 06) ; « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)
+Vidéo suivante conseillée : « Extraits SQL Metabase avec paramètres : des filtres réutilisables » (Avancé, n° 09)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/sql-parameters
 
 #Metabase #SQL #TableauDeBord #Filtres
 ```
 
-### Avancé 08 - Extraits SQL Metabase avec paramètres : des filtres réutilisables
+### Avancé 09 - Extraits SQL Metabase avec paramètres : des filtres réutilisables
 
 ```text
 Mettez des paramètres dans vos extraits SQL Metabase et réutilisez le même filtre, prêt à l'emploi, dans d'autres requêtes.
@@ -1170,182 +1215,58 @@ Dans cette vidéo :
 
 Un extrait SQL est un morceau de requête enregistré, à réutiliser dans d'autres requêtes ; la vidéo part d'un extrait déjà écrit.
 
-À voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 05) ; « Regroupement temporel en SQL dans Metabase : année, trimestre, mois » (Avancé, n° 06)
-Vidéo suivante conseillée : « Metabot, l'assistant IA de Metabase : questions, graphiques et SQL » (Avancé, n° 09)
+À voir avant : « Filtres de champ Metabase : des filtres intelligents pour le SQL » (Avancé, n° 06) ; « Regroupement temporel en SQL dans Metabase : année, trimestre, mois » (Avancé, n° 07)
+Vidéo suivante conseillée : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 10)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/native-editor/snippets
 
 #Metabase #SQL #Productivité
 ```
 
-### Avancé 09 - Metabot, l'assistant IA de Metabase : questions, graphiques et SQL
+### Avancé 10 - Metabot et SQL dans Metabase : générer, corriger, expliquer
 
 ```text
-Metabot, l'assistant IA de Metabase : une question en langage naturel devient un graphique, et une requête SQL en erreur se corrige d'un clic.
+Dans l'éditeur SQL de Metabase, Metabot écrit, modifie, corrige et explique vos requêtes. Rien n'est exécuté sans vous : vous relisez les différences, puis vous acceptez.
 
 Dans cette vidéo :
-• Ouvrir Metabot (Ctrl+E) depuis n'importe quelle page
-• Obtenir un graphique à partir d'une question en français
-• Changer de visualisation en le demandant
-• Vérifier les étapes dans l'éditeur et avec « Afficher le SQL »
-• Faire corriger une requête SQL en erreur, puis y créer une variable {{plan}}
+• Générer une requête depuis une invite (Ctrl + Shift + i) en citant une table avec @
+• Relire la proposition, l'accepter et l'exécuter
+• Modifier une requête existante : ajouter le panier moyen, différences en rouge et vert
+• Faire expliquer une requête étape par étape dans le chat (Ctrl+E)
+• Transformer une valeur fixe en variable SQL, puis changer d'année
+• Corriger une erreur avec « Laissez Metabot le corriger »
 
-À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 03)
-Vidéo suivante conseillée : « Générer du SQL avec l'IA dans Metabase, même en auto-hébergé » (Avancé, n° 10)
+À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
+Vidéo suivante conseillée : « Transformations Metabase : créer, enchaîner, planifier, accélérer » (Avancé, n° 11)
+Pour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 23)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot
 
-#Metabase #IA #Metabot #AnalyseDeDonnées
+#Metabase #SQL #IA #Metabot
 ```
 
-### Avancé 10 - Générer du SQL avec l'IA dans Metabase, même en auto-hébergé
+### Avancé 11 - Transformations Metabase : créer, enchaîner, planifier, accélérer
 
 ```text
-Générez du SQL en décrivant votre besoin en français, dans l'éditeur SQL de Metabase, y compris dans l'édition open source auto-hébergée.
+Les transformations Metabase de A à Z : une requête SQL que Metabase exécute pour écrire une vraie table dans votre base, puis l'enchaîner, la planifier et l'accélérer.
 
 Dans cette vidéo :
-• Connecter un fournisseur d'IA et choisir le modèle dans l'administration
-• Lancer la génération dans l'éditeur SQL (Ctrl + Shift + i)
-• Mentionner des tables avec @
-• Relire le SQL proposé, l'accepter et l'exécuter
+• Ce qu'est une transformation, et la différence avec une question ou un modèle
+• Créer une transformation SQL dans le Studio de données, avec une variable de type « Table »
+• L'exécuter, ouvrir la table produite et l'utiliser dans une question
+• Enchaîner deux transformations : Metabase repère la dépendance et les exécute dans le bon ordre
+• Planifier avec un tag et le « Job quotidien »
+• Accélérer : créer un index, rendre la transformation incrémentale (fenêtre de lookback, clé de fusion)
 
-À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Metabot, l'assistant IA de Metabase : questions, graphiques et SQL » (Avancé, n° 09)
-Vidéo suivante conseillée : « Connecter une base de données à Metabase : PostgreSQL pas à pas » (Avancé, n° 11)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/overview
-
-#Metabase #SQL #IA #OpenSource
-```
-
-### Avancé 11 - Connecter une base de données à Metabase : PostgreSQL pas à pas
-
-```text
-Connectez votre base de données à Metabase en quelques minutes, puis lancez les premières analyses sans écrire de SQL.
-
-Dans cette vidéo :
-• Ajouter une base PostgreSQL : nom d'affichage, hôte, port, identifiants
-• Choisir les schémas à synchroniser ; SSL ou tunnel SSH au besoin
-• Attendre la synchronisation
-• Premières analyses : somme au fil du temps, par mois
-• Expliquer un pic avec « Ventiler par… »
-
-À voir avant : « Comment Metabase interroge votre base : SQL, synchronisation, cache » (Avancé, n° 01)
-Vidéo suivante conseillée : « Groupes et autorisations Metabase : décider qui voit quoi » (Avancé, n° 12)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/databases/connections/postgresql
-
-#Metabase #PostgreSQL #BaseDeDonnées #Administration
-```
-
-### Avancé 12 - Groupes et autorisations Metabase : décider qui voit quoi
-
-```text
-Ouvrez Metabase à votre équipe en décidant qui voit quoi : groupes, droits sur les données et droits sur les collections.
-
-Dans cette vidéo :
-• Les droits vont aux groupes ; le plus permissif l'emporte
-• Créer un groupe et inviter une personne
-• Données : « Constructeur de requêtes uniquement », sans SQL
-• Collections : « Aucun accès », « Voir » ou « Gérer »
-• Vérifier ce que voit la personne invitée
-
-Pro / Enterprise : la sécurité des lignes et des colonnes est mentionnée, pas montrée.
-
-À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 23)
-Vidéo suivante conseillée : « Studio de données Metabase : transformations, définitions, dépendances » (Avancé, n° 13)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/permissions/introduction
-
-#Metabase #Administration #Sécurité #Autorisations
-```
-
-### Avancé 13 - Studio de données Metabase : transformations, définitions, dépendances
-
-```text
-Le Studio de données réunit dans Metabase les outils de l'équipe data : transformations, segments, mesures, bibliothèque et dépendances.
-
-Dans cette vidéo :
-• Les transformations : SQL ou Python écrits en nouvelles tables, planifiés
-• Préparer les tables : propriétaire, visibilité, métadonnées
-• Segments (filtres enregistrés) et mesures (agrégations enregistrées)
-• La bibliothèque : publier les données de confiance
-• Graphe et diagnostic des dépendances
-
-Pro / Enterprise : transformations Python, bibliothèque et graphe de dépendances.
-
-À voir avant : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 07) ; « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02)
-Vidéo suivante conseillée : « Transformations Metabase : un pipeline de données en SQL ou Python » (Avancé, n° 14)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/data-studio
-
-#Metabase #DataEngineering #GouvernanceDesDonnées
-```
-
-### Avancé 14 - Transformations Metabase : un pipeline de données en SQL ou Python
-
-```text
-Construisez votre pipeline de données dans Metabase avec les transformations : une requête qui écrit une table, planifiée et chaînée.
-
-Dans cette vidéo :
-• Créer une transformation en SQL et l'exécuter
-• Le résultat : une nouvelle table dans votre base
-• Enchaîner les transformations
-• Planifier avec des tags et une exécution sur mesure
-• Transformations Python et aide de Metabot
-
-Pro / Enterprise : transformations Python et graphe de dépendances.
-
-À voir avant : « Studio de données Metabase : transformations, définitions, dépendances » (Avancé, n° 13)
-Vidéo suivante conseillée : « Transformations Metabase : index, données en retard, réexécution » (Avancé, n° 15)
+À voir avant : « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
+Vidéo suivante conseillée : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 12)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview
 
 #Metabase #DataEngineering #SQL #ETL
 ```
 
-### Avancé 15 - Transformations Metabase : index, données en retard, réexécution
-
-```text
-Trois réglages pour des transformations Metabase solides : index conservés, fenêtre de lookback pour les données en retard, réexécution en chaîne.
-
-Dans cette vidéo :
-• Créer un index sur la table d'une transformation
-• Rendre une transformation incrémentale, avec une fenêtre de lookback
-• Choisir la clé de fusion
-• Exécuter aussi les transformations en amont ou en aval
-• Désactiver les transformations si vous ne les utilisez pas
-
-À voir avant : « Transformations Metabase : un pipeline de données en SQL ou Python » (Avancé, n° 14)
-Vidéo suivante conseillée : « Bibliothèque Metabase : publier les données officielles de l'équipe » (Avancé, n° 16)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/transforms/transforms-overview
-
-#Metabase #DataEngineering #ETL
-```
-
-### Avancé 16 - Bibliothèque Metabase : publier les données officielles de l'équipe
-
-```text
-Publiez dans la Bibliothèque de Metabase les tables, métriques et extraits SQL officiels, pour que chacun parte des bonnes données.
-
-Dans cette vidéo :
-• Ouvrir la couche sémantique du Studio de données
-• Publier une table propre
-• Voir ses champs, segments, mesures et dépendances
-• Ce que voient les utilisateurs : les données fiables en premier
-• Dépublier une table
-
-Pro / Enterprise : la Bibliothèque est réservée à ces offres.
-
-À voir avant : « Studio de données Metabase : transformations, définitions, dépendances » (Avancé, n° 13)
-Vidéo suivante conseillée : « De Power BI à Metabase : retrouver vos habitudes étape par étape » (Avancé, n° 17)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/semantic-layer/library
-
-#Metabase #GouvernanceDesDonnées #DataEngineering
-```
-
-### Avancé 17 - De Power BI à Metabase : retrouver vos habitudes étape par étape
+### Avancé 12 - De Power BI à Metabase : retrouver vos habitudes étape par étape
 
 ```text
 Vous connaissez Power BI ? Retrouvez dans Metabase chacune de vos étapes : données, modèle, requêtes, visuels, calculs et tableaux de bord.

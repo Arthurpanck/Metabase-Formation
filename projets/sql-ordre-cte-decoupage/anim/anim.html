@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Animation</title>
+<!-- « Comprendre une requête SQL : ordre des clauses, CTE, découpage » (création originale).
+     Servie sur l'origine de Metabase (page.route de scenes.js, /anim-fr/…) : polices Lato de Metabase.
+     Page 1440 × 810 CSS (viewport du projet), agrandie plein cadre au montage (zoom ×1,2, point fixe (720, 427,5)).
+     Pilotage : window.etape('<nom>') aux instants de la voix (scenes.js). Style clair de la série (anim de « Paramètres SQL »). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+:root { --bleu: #509EE3; --bleu-pale: #E3F0FB; --bleu-fonce: #2D7CC6; --titre: #2E353B; --texte: #4C5773; --gris: #8A92A3;
+  --violet: #7172AD; --vert: #5E9A33; --gris-fonce: #6B7380; --rouge: #E0564B; --vert-ok: #3E9B58; --orange: #E8A33D;
+  --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+  --ombre: 0 14px 40px rgba(46, 53, 59, .10), 0 2px 6px rgba(46, 53, 59, .05); }
+html, body { margin: 0; width: 1440px; height: 810px; overflow: hidden; font-family: Lato, sans-serif; cursor: none; color: var(--titre);
+  background: linear-gradient(155deg, #F7FBFE 0%, #EEF6FB 50%, #E2EEF7 100%); -webkit-font-smoothing: antialiased; }
+#__fakecur { display: none !important; }
+* { box-sizing: border-box; }
+#trame { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(80, 158, 227, .16) 1.5px, transparent 1.9px) 7px 9px / 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 30%, #000 100%); }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.on { display: block; }
+.cache { opacity: 0 !important; pointer-events: none; }
+.entre { transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.entre.cache { transform: translateY(16px); }
+.mono { font-family: var(--mono); }
+* { font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; }
+h1.titre { position: absolute; left: 0; right: 0; top: 34px; margin: 0; text-align: center; font-size: 40px; font-weight: 900; letter-spacing: -.2px; }
+.barre { width: 64px; height: 5px; border-radius: 3px; background: var(--bleu); margin: 12px auto 0; }
+.carte { background: #fff; border-radius: 18px; box-shadow: var(--ombre); border: 1px solid #E8EEF4; }
+
+/* ---------------- titre ---------------- */
+#titre .logo { position: absolute; left: 50%; top: 150px; width: 120px; height: 145px; margin-left: -60px; }
+#titre .logo i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--bleu); }
+#titre .logo i.pale { background: #A8CDF0; }
+#titre h1 { position: absolute; left: 0; right: 0; top: 330px; margin: 0; text-align: center; font-size: 64px; font-weight: 900; letter-spacing: -.5px; }
+#titre .barre { position: absolute; left: 50%; top: 422px; margin: 0 0 0 -40px; width: 80px; height: 6px; }
+#titre .puces { position: absolute; left: 0; right: 0; top: 476px; display: flex; justify-content: center; gap: 26px; }
+#titre .puce { display: flex; align-items: center; gap: 14px; padding: 16px 26px 16px 18px; font-size: 26px; font-weight: 700; color: var(--texte); }
+#titre .puce .n { width: 40px; height: 40px; border-radius: 50%; background: var(--bleu-pale); color: var(--bleu-fonce); display: grid; place-items: center; font-weight: 900; font-size: 22px; }
+#titre .puce code { font-family: var(--mono); font-size: 22px; color: var(--bleu-fonce); background: var(--bleu-pale); padding: 3px 9px; border-radius: 7px; }
+
+/* ---------------- ordre d'écriture / d'exécution ---------------- */
+#pile { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; }
+.cl { position: absolute; left: 80px; width: 1300px; height: 66px; display: flex; align-items: center; gap: 16px; padding: 0 14px 0 14px;
+  transition: top .9s cubic-bezier(.6, .05, .25, 1), opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1), background .3s, box-shadow .3s, border-color .3s; }
+.cl.cache { transform: translateX(-24px); }
+.cl .num { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--titre); color: #fff; display: grid; place-items: center;
+  font-weight: 900; font-size: 21px; transition: opacity .4s, transform .4s; }
+.sans-num .cl .num { opacity: 0; transform: scale(.6); }
+.cl .kw { width: 168px; flex: none; text-align: center; font-family: var(--mono); font-weight: 800; font-size: 22px; color: #fff; padding: 9px 0; border-radius: 10px; }
+.cl .code { width: 590px; flex: none; font-family: var(--mono); font-size: 17px; color: var(--texte); white-space: nowrap; overflow: hidden; }
+.cl .role { width: 240px; flex: none; font-size: 21px; font-weight: 700; color: var(--titre); position: relative; height: 40px; }
+.cl .role > span { position: absolute; left: 0; top: 0; line-height: 40px; white-space: nowrap; transition: opacity .4s ease, transform .45s ease; }
+.cl .role .r2 { opacity: 0; transform: translateY(10px); }
+.exec .cl .role .r1 { opacity: 0; transform: translateY(-10px); }
+.exec .cl .role .r2 { opacity: 0; }
+.exec .cl.compte .role .r2 { opacity: 1; transform: none; }
+.cl .r2 b { display: inline-block; padding: 5px 14px; border-radius: 20px; background: var(--bleu-pale); color: var(--bleu-fonce); font-weight: 900; }
+.cl .tag { width: 170px; flex: none; text-align: center; height: 34px; line-height: 34px; border-radius: 17px;
+  font-size: 16px; font-weight: 900; transition: opacity .4s, transform .4s; white-space: nowrap; }
+.cl .tag.long { font-size: 16px; }
+.tag.oblig { background: var(--titre); color: #fff; }
+.tag.facult { background: #EDF0F4; color: var(--gris); }
+.tag.non { background: #FDEAE8; color: var(--rouge); }
+.tag.oui { background: #E4F4E8; color: var(--vert-ok); }
+.tag.lig { background: #EEEEF8; color: var(--violet); }
+.tag.grp { background: #EAF4E2; color: var(--vert); }
+.cl.terne { opacity: .28; }
+.cl.vif { background: #fff; border-radius: 14px; box-shadow: var(--ombre); }
+.kw.k-select { background: var(--bleu-fonce); } .kw.k-from, .kw.k-join { background: var(--bleu); }
+.kw.k-where, .kw.k-having { background: var(--violet); } .kw.k-group { background: var(--vert); }
+.kw.k-order, .kw.k-limit { background: var(--gris-fonce); }
+.alias { font-family: var(--mono); font-weight: 800; color: var(--bleu-fonce); background: var(--bleu-pale); padding: 1px 6px; border-radius: 6px; }
+#fleches { position: absolute; inset: 0; pointer-events: none; }
+#fleches path { fill: none; stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .8s ease, opacity .3s; }
+
+/* ---------------- CTE : question ---------------- */
+#question .q { position: absolute; left: 170px; right: 170px; top: 150px; padding: 40px 48px; font-size: 44px; font-weight: 900; text-align: center; }
+#question .q small { display: block; font-size: 22px; font-weight: 700; color: var(--gris); margin-bottom: 14px; letter-spacing: .5px; text-transform: uppercase; }
+#question .etapes { position: absolute; left: 120px; right: 120px; top: 430px; display: flex; gap: 30px; align-items: center; }
+#question .et { flex: 1; padding: 28px 26px; display: flex; gap: 18px; align-items: center; font-size: 26px; font-weight: 700; color: var(--texte); }
+.rond { width: 52px; height: 52px; flex: none; border-radius: 50%; background: var(--bleu); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 26px; }
+#question .sep { font-size: 34px; color: var(--bleu); font-weight: 900; transition: opacity .4s; }
+
+/* ---------------- blocs de code ---------------- */
+.bloc { position: absolute; padding: 30px 30px 30px 44px; }
+.bloc .ln { font-family: var(--mono); font-size: 21px; line-height: 33px; white-space: pre; color: var(--titre); position: relative; z-index: 1; }
+.k { color: var(--bleu-fonce); font-weight: 800; }
+.cm { color: #8A92A3; font-style: italic; }
+.cadre { position: absolute; border-radius: 10px; border: 3px solid; z-index: 0; transition: opacity .4s ease, transform .4s ease; }
+.cadre .et { position: absolute; left: -16px; top: -16px; width: 32px; height: 32px; border-radius: 50%; color: #fff; display: grid; place-items: center;
+  font-weight: 900; font-size: 18px; }
+.surl { position: absolute; border-radius: 6px; background: rgba(232, 163, 61, .22); border: 2px solid var(--orange); z-index: 0; transition: opacity .4s; }
+.legende { position: absolute; font-size: 26px; font-weight: 700; color: var(--texte); display: flex; gap: 16px; align-items: center; }
+.legende .ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 900; font-size: 22px; }
+
+/* ---------------- gabarit WITH ---------------- */
+#gabarit .ligne { position: absolute; left: 0; right: 0; top: 270px; display: flex; justify-content: center; align-items: flex-start; gap: 22px; }
+#gabarit .mot { text-align: center; }
+#gabarit .mot .m { font-family: var(--mono); font-size: 60px; font-weight: 800; padding: 12px 24px; border-radius: 14px; background: #fff; box-shadow: var(--ombre); }
+#gabarit .mot .l { margin-top: 22px; font-size: 22px; font-weight: 700; color: var(--gris); }
+#gabarit .m.kwm { color: #fff; background: var(--bleu-fonce); }
+#gabarit .m.nom { color: var(--bleu-fonce); background: var(--bleu-pale); }
+#gabarit .m.req { color: var(--texte); font-weight: 400; font-size: 44px; padding: 20px 24px; }
+#gabarit .ex { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font-family: var(--mono); font-size: 26px; color: var(--texte); }
+
+/* ---------------- méthode ---------------- */
+#methode .cartes { position: absolute; left: 70px; right: 70px; top: 165px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+#methode .c { padding: 30px 32px; height: 262px; display: flex; flex-direction: column; gap: 18px; }
+#methode .c .h { display: flex; gap: 18px; align-items: center; font-size: 30px; font-weight: 900; }
+#methode .c .d { font-size: 22px; color: var(--texte); line-height: 1.4; }
+#methode .c .x { font-family: var(--mono); font-size: 20px; color: var(--titre); background: #F4F7FA; border: 1px solid #E4E9EE; border-radius: 10px; padding: 12px 16px; white-space: pre; }
+
+/* ---------------- récapitulatif ---------------- */
+#recap .col { position: absolute; top: 150px; width: 560px; padding: 26px 30px; }
+#recap .col h3 { margin: 0 0 18px; font-size: 28px; font-weight: 900; }
+#recap .seq { display: flex; flex-wrap: wrap; gap: 10px 10px; align-items: center; }
+#recap .seq .kw { font-family: var(--mono); font-weight: 800; font-size: 19px; color: #fff; padding: 7px 12px; border-radius: 9px; }
+#recap .seq .fl { color: var(--gris); font-weight: 900; font-size: 20px; }
+#recap .bas { position: absolute; left: 150px; right: 150px; top: 520px; padding: 30px 36px; display: flex; gap: 22px; align-items: center; font-size: 30px; font-weight: 900; }
+#recap .bas code { font-family: var(--mono); color: var(--bleu-fonce); background: var(--bleu-pale); padding: 4px 12px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="trame"></div>
+
+<!-- ======================= titre ======================= -->
+<div id="titre" class="scene">
+  <div class="logo entre cache" id="logo"></div>
+  <h1 class="entre cache" id="t_h1">Comprendre une requête SQL</h1>
+  <div class="barre entre cache" id="t_barre"></div>
+  <div class="puces">
+    <div class="puce carte entre cache" id="t_p1"><span class="n">1</span>L'ordre des clauses</div>
+    <div class="puce carte entre cache" id="t_p2"><span class="n">2</span>Les CTE&nbsp;<code>WITH … AS</code></div>
+    <div class="puce carte entre cache" id="t_p3"><span class="n">3</span>Découper une requête</div>
+  </div>
+</div>
+
+<!-- ======================= ordre d'écriture / d'exécution ======================= -->
+<div id="ordre" class="scene sans-num">
+  <h1 class="titre entre cache" id="o_titre"><span id="o_titre_txt">L'ordre d'écriture</span><div class="barre"></div></h1>
+  <div id="pile"></div>
+  <svg id="fleches" width="1440" height="810" viewBox="0 0 1440 810">
+    <defs>
+      <marker id="pt_r" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#E0564B"/></marker>
+      <marker id="pt_v" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#3E9B58"/></marker>
+    </defs>
+    <path id="f_where" stroke="#E0564B" marker-end="url(#pt_r)"/>
+    <path id="f_order" stroke="#3E9B58" marker-end="url(#pt_v)"/>
+  </svg>
+</div>
+
+<!-- ======================= CTE : la question ======================= -->
+<div id="question" class="scene">
+  <div class="q carte entre cache" id="q_q"><small>Question métier</small>Quels clients dépensent plus que la moyenne&nbsp;?</div>
+  <div class="etapes">
+    <div class="et carte entre cache" id="q_e1"><span class="rond">1</span>La dépense de chaque client</div>
+    <div class="sep cache" id="q_s1">→</div>
+    <div class="et carte entre cache" id="q_e2"><span class="rond">2</span>La moyenne de ces dépenses</div>
+    <div class="sep cache" id="q_s2">→</div>
+    <div class="et carte entre cache" id="q_e3"><span class="rond">3</span>Les clients au-dessus</div>
+  </div>
+</div>
+
+<!-- ======================= sous-requêtes imbriquées ======================= -->
+<div id="imbrique" class="scene">
+  <h1 class="titre entre cache" id="i_titre">Avec des sous-requêtes<div class="barre"></div></h1>
+  <div class="bloc carte entre cache" id="i_code" style="left:80px; top:170px; width:800px;"></div>
+  <div class="legende entre cache" id="i_l1" style="left:920px; top:300px; width:470px;"><span class="ic" style="background:#E3F0FB;color:#2D7CC6">↗</span>Se lit de l'intérieur vers l'extérieur</div>
+  <div class="legende entre cache" id="i_l2" style="left:920px; top:430px; width:470px;"><span class="ic" style="background:#FBEEDB;color:#C77F12">×2</span>Le même calcul écrit deux fois</div>
+</div>
+
+<!-- ======================= gabarit WITH … AS ======================= -->
+<div id="gabarit" class="scene">
+  <h1 class="titre entre cache" id="g_titre">CTE : une étape nommée<div class="barre"></div></h1>
+  <div class="ligne">
+    <div class="mot entre cache" id="g1"><div class="m kwm">WITH</div><div class="l">mot-clé</div></div>
+    <div class="mot entre cache" id="g2"><div class="m nom">depenses</div><div class="l">le nom de l'étape</div></div>
+    <div class="mot entre cache" id="g3"><div class="m kwm">AS</div><div class="l">mot-clé</div></div>
+    <div class="mot entre cache" id="g4"><div class="m req">( SELECT … )</div><div class="l">sa requête, entre parenthèses</div></div>
+  </div>
+  <div class="ex entre cache" id="g_ex">« Common Table Expression »</div>
+</div>
+
+<!-- ======================= requête en CTE ======================= -->
+<div id="cte" class="scene">
+  <h1 class="titre entre cache" id="c_titre">Avec des CTE<div class="barre"></div></h1>
+  <div class="bloc carte entre cache" id="c_code" style="left:60px; top:140px; width:1010px;"></div>
+  <div class="legende entre cache" id="c_l1" style="left:1090px; width:330px;"><span class="ic" style="background:#509EE3;color:#fff">1</span>depenses</div>
+  <div class="legende entre cache" id="c_l2" style="left:1090px; width:330px;"><span class="ic" style="background:#7172AD;color:#fff">2</span>moyenne</div>
+  <div class="legende entre cache" id="c_temp" style="left:60px; top:722px; width:1010px; justify-content:center; font-size:24px;"><span class="ic" style="background:#E4F4E8;color:#3E9B58">✓</span>Temporaire : rien n'est créé ni modifié dans la base</div>
+  <div class="legende entre cache" id="c_l3" style="left:1090px; width:330px;"><span class="ic" style="background:#2E353B;color:#fff">3</span>requête finale</div>
+</div>
+
+<!-- ======================= méthode ======================= -->
+<div id="methode" class="scene">
+  <h1 class="titre entre cache" id="m_titre">Découper une requête en 4 temps<div class="barre"></div></h1>
+  <div class="cartes">
+    <div class="c carte entre cache" id="m1"><div class="h"><span class="rond">1</span>La question métier</div><div class="d">En une phrase, en commentaire en tête de requête.</div><div class="x">-- Clients qui dépensent plus que la moyenne</div></div>
+    <div class="c carte entre cache" id="m2"><div class="h"><span class="rond">2</span>Les étapes</div><div class="d">Ce qu'il faut calculer, dans l'ordre.</div><div class="x">dépenses → moyenne → comparaison</div></div>
+    <div class="c carte entre cache" id="m3"><div class="h"><span class="rond">3</span>Une CTE par étape</div><div class="d">Un nom parlant pour chacune.</div><div class="x">WITH depenses AS (…), moyenne AS (…)</div></div>
+    <div class="c carte entre cache" id="m4"><div class="h"><span class="rond">4</span>Tester chaque étape</div><div class="d">Avant de passer à la suivante.</div><div class="x">SELECT * FROM depenses</div></div>
+  </div>
+</div>
+
+<!-- ======================= récapitulatif ======================= -->
+<div id="recap" class="scene">
+  <h1 class="titre entre cache" id="r_titre">En résumé<div class="barre"></div></h1>
+  <div class="col carte entre cache" id="r1" style="left:130px"><h3>On écrit</h3><div class="seq" id="r_seq1"></div></div>
+  <div class="col carte entre cache" id="r2" style="left:750px"><h3>La base exécute</h3><div class="seq" id="r_seq2"></div></div>
+  <div class="bas carte entre cache" id="r3"><span class="rond">✓</span><span><code>WITH … AS</code> : des étapes nommées, testées une à une</span></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const voir = (id, v = true) => $(id).classList.toggle('cache', !v);
+const scene = (id) => document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === id));
+
+// ---------- logo Metabase en points (grille 5 × 4 + un point en haut et en bas) ----------
+(function () {
+  const pas = 27, fonce = new Set(['0,0', '0,1', '0,2', '0,3', '4,0', '4,1', '4,2', '4,3', '1,1', '3,1', '2,2']);
+  let h = '';
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) h += `<i class="${fonce.has(c + ',' + r) ? '' : 'pale'}" style="left:${6 + c * pas}px;top:${32 + r * pas}px"></i>`;
+  h += `<i class="pale" style="left:${6 + 2 * pas}px;top:5px"></i><i class="pale" style="left:${6 + 2 * pas}px;top:${32 + 3 * pas + 27}px"></i>`;
+  $('logo').innerHTML = h;
+})();
+
+// ---------- pile des clauses ----------
+const CL = [
+  { id: 'select', kw: 'SELECT', k: 'k-select', code: 'products.category, SUM(orders.total) AS <span class="alias">chiffre_affaires</span>', role: 'les colonnes à afficher', exec: 5, compte: '2 colonnes' },
+  { id: 'from', kw: 'FROM', k: 'k-from', code: 'orders', role: 'la table de départ', exec: 1, compte: '18 760 commandes' },
+  { id: 'join', kw: 'JOIN', k: 'k-join', code: 'products ON orders.product_id = products.id', role: 'une table reliée', exec: 1.5, compte: '+ leur produit' },
+  { id: 'where', kw: 'WHERE', k: 'k-where', code: 'products.rating >= 4', role: 'filtre les lignes', exec: 2, compte: '10 525 commandes' },
+  { id: 'group', kw: 'GROUP BY', k: 'k-group', code: 'products.category', role: 'regroupe les lignes', exec: 3, compte: '4 catégories' },
+  { id: 'having', kw: 'HAVING', k: 'k-having', code: 'SUM(orders.total) > 200000', role: 'filtre les groupes', exec: 4, compte: '3 catégories' },
+  { id: 'order', kw: 'ORDER BY', k: 'k-order', code: '<span class="alias">chiffre_affaires</span> DESC', role: 'trie', exec: 6, compte: 'triées' },
+  { id: 'limit', kw: 'LIMIT', k: 'k-limit', code: '10', role: 'garde les premières lignes', exec: 7, compte: '10 lignes au plus' },
+];
+const Y0 = 132, PAS = 80;
+(function () {
+  let h = '';
+  CL.forEach((c, i) => {
+    const n = c.exec === 1.5 ? '' : Math.floor(c.exec);
+    h += `<div class="cl entre cache" id="cl_${c.id}" style="top:${Y0 + i * PAS}px"><div class="num" style="${n === '' ? 'visibility:hidden' : ''}">${n}</div>` +
+      `<div class="kw ${c.k}">${c.kw}</div><div class="code">${c.code}</div>` +
+      `<div class="role"><span class="r1">${c.role}</span><span class="r2"><b>${c.compte}</b></span></div><div class="tag cache"></div></div>`;
+  });
+  $('pile').innerHTML = h;
+})();
+const cl = id => $('cl_' + id);
+function ordreExec() {
+  const tri = [...CL].sort((a, b) => a.exec - b.exec);
+  tri.forEach((c, i) => { cl(c.id).style.top = (Y0 + i * PAS) + 'px'; });
+}
+function tag(id, cls, txt) { const t = cl(id).querySelector('.tag'); t.className = 'tag ' + cls; t.innerHTML = txt; }
+function sansTag(id) { cl(id).querySelector('.tag').classList.add('cache'); }
+function compte(id) { cl(id).classList.add('compte'); }
+function centreY(id) { const el = cl(id); return parseFloat(el.style.top) + 33; }
+function fleche(pid, de, vers, x, montee) {
+  const p = $(pid), y1 = centreY(de), y2 = centreY(vers) + (montee ? 14 : -14), xm = x - 55;
+  p.setAttribute('d', `M ${x} ${y1} C ${xm} ${y1}, ${xm} ${y2}, ${x - 4} ${y2}`);
+  const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.getBoundingClientRect(); p.style.strokeDashoffset = 0;
+}
+
+// ---------- blocs de code (lignes + coloration) ----------
+const KW = /\b(WITH|AS|SELECT|FROM|JOIN|ON|WHERE|GROUP BY|HAVING|ORDER BY|DESC|AVG|SUM|COUNT|LIMIT)\b/g;
+function colorer(l) {
+  const i = l.indexOf('--');
+  const code = i >= 0 ? l.slice(0, i) : l, com = i >= 0 ? l.slice(i) : '';
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return esc(code).replace(KW, '<span class="k">$1</span>') + (com ? `<span class="cm">${esc(com)}</span>` : '');
+}
+function remplir(id, lignes) { $(id).innerHTML = lignes.map((l, i) => `<div class="ln" data-i="${i}">${colorer(l) || ' '}</div>`).join(''); }
+const IMBRIQUE = [
+  'SELECT user_id, SUM(total) AS depense',
+  'FROM orders',
+  'GROUP BY user_id',
+  'HAVING SUM(total) > (',
+  '    SELECT AVG(depense)',
+  '    FROM (',
+  '        SELECT user_id, SUM(total) AS depense',
+  '        FROM orders',
+  '        GROUP BY user_id',
+  '    ) AS t',
+  ')',
+];
+const CTE = [
+  'WITH depenses AS (',
+  '  SELECT user_id, COUNT(*) AS commandes, SUM(total) AS depense',
+  '  FROM orders',
+  '  GROUP BY user_id',
+  '),',
+  'moyenne AS (',
+  '  SELECT AVG(depense) AS depense_moyenne',
+  '  FROM depenses',
+  ')',
+  'SELECT people.name, people.city, depenses.commandes, depenses.depense',
+  'FROM depenses',
+  'JOIN people ON depenses.user_id = people.id',
+  'WHERE depenses.depense > (SELECT depense_moyenne FROM moyenne)',
+  'ORDER BY depenses.depense DESC',
+];
+remplir('i_code', IMBRIQUE); remplir('c_code', CTE);
+/** cadre autour des lignes a..b d'un bloc (coordonnées du bloc), avec retrait gauche en caractères */
+function cadre(bloc, a, b, couleur, num, retrait = 0, larg = null) {
+  const B = $(bloc), L = B.querySelectorAll('.ln'), la = L[a], lb = L[b];
+  const ch = 12.6;   // largeur d'un caractère JetBrains Mono 21 px
+  const d = document.createElement('div'); d.className = 'cadre cache';
+  const x = la.offsetLeft + retrait * ch - 10, y = la.offsetTop - 3;
+  const w = larg ? larg * ch + 20 : (B.clientWidth - 30 - x);
+  Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: (lb.offsetTop + lb.offsetHeight - la.offsetTop + 6) + 'px', borderColor: couleur, background: couleur + '14' });
+  if (num) d.innerHTML = `<span class="et" style="background:${couleur}">${num}</span>`;
+  B.appendChild(d); return d;
+}
+function surligne(bloc, ligne, de, a) {
+  const B = $(bloc), l = B.querySelectorAll('.ln')[ligne], ch = 12.6;
+  const d = document.createElement('div'); d.className = 'surl cache';
+  Object.assign(d.style, { left: (l.offsetLeft + de * ch - 4) + 'px', top: (l.offsetTop + 1) + 'px', width: ((a - de) * ch + 8) + 'px', height: (l.offsetHeight - 2) + 'px' });
+  B.appendChild(d); return d;
+}
+let I = {}, C = {};
+function cadresImbrique() {
+  I.c3 = cadre('i_code', 0, 10, '#2E353B', 3, 0, 40);
+  I.c2 = cadre('i_code', 4, 9, '#7172AD', 2, 4, 36);
+  I.c1 = cadre('i_code', 6, 9, '#509EE3', 1, 8, 34);
+  I.s1 = surligne('i_code', 0, 16, 26); I.s2 = surligne('i_code', 6, 24, 34);
+  I.s3 = surligne('i_code', 2, 0, 16); I.s4 = surligne('i_code', 8, 8, 24);
+}
+function cadresCte() {
+  C.e1 = cadre('c_code', 0, 4, '#509EE3', 1, 0, 64);
+  C.e2 = cadre('c_code', 5, 8, '#7172AD', 2, 0, 64);
+  C.e3 = cadre('c_code', 9, 13, '#2E353B', 3, 0, 72);
+  C.v1 = surligne('c_code', 4, 1, 2);
+  C.r1 = surligne('c_code', 7, 7, 15); C.r2 = surligne('c_code', 10, 5, 13); C.r3 = surligne('c_code', 12, CTE[12].lastIndexOf('moyenne'), CTE[12].lastIndexOf('moyenne') + 7);
+  C.d = surligne('c_code', 0, 5, 13);
+  // légendes à la hauteur de chaque étape
+  const top = id => $('c_code').offsetTop + id.offsetTop + id.offsetHeight / 2 - 23;
+  $('c_l1').style.top = top(C.e1) + 'px'; $('c_l2').style.top = top(C.e2) + 'px'; $('c_l3').style.top = top(C.e3) + 'px';
+}
+
+// ---------- récapitulatif ----------
+(function () {
+  const k = { SELECT: 'k-select', FROM: 'k-from', JOIN: 'k-join', WHERE: 'k-where', 'GROUP BY': 'k-group', HAVING: 'k-having', 'ORDER BY': 'k-order', LIMIT: 'k-limit' };
+  const seq = (l) => l.map(x => `<span class="kw ${k[x]}">${x}</span>`).join('<span class="fl">›</span>');
+  $('r_seq1').innerHTML = seq(['SELECT', 'FROM', 'JOIN', 'WHERE', 'GROUP BY', 'HAVING', 'ORDER BY', 'LIMIT']);
+  $('r_seq2').innerHTML = seq(['FROM', 'JOIN', 'WHERE', 'GROUP BY', 'HAVING', 'SELECT', 'ORDER BY', 'LIMIT']);
+})();
+
+const ETAPES = {
+  // titre
+  titre: () => { scene('titre'); },
+  titre_logo: () => voir('logo'),
+  titre_h1: () => { voir('t_h1'); voir('t_barre'); },
+  titre_p1: () => voir('t_p1'), titre_p2: () => voir('t_p2'), titre_p3: () => voir('t_p3'),
+  // ordre d'écriture
+  ordre: () => { scene('ordre'); },
+  o_titre: () => voir('o_titre'),
+  o_select: () => voir('cl_select'), o_from: () => voir('cl_from'), o_join: () => voir('cl_join'), o_where: () => voir('cl_where'),
+  o_group: () => voir('cl_group'), o_having: () => voir('cl_having'), o_order: () => voir('cl_order'), o_limit: () => voir('cl_limit'),
+  o_oblig: () => { tag('select', 'oblig', 'obligatoire'); tag('from', 'oblig', 'obligatoire'); },
+  o_facult: () => { ['join', 'where', 'group', 'having', 'order', 'limit'].forEach(c => tag(c, 'facult', 'facultative')); },
+  // ordre d'exécution
+  x_titre: () => { CL.forEach(c => sansTag(c.id)); voir('o_titre', false); setTimeout(() => { $('o_titre_txt').textContent = "L'ordre d'exécution"; voir('o_titre'); }, 450); },
+  x_tri: () => { $('ordre').classList.add('exec'); ordreExec(); setTimeout(() => $('ordre').classList.remove('sans-num'), 700); },
+  x_from: () => { compte('from'); compte('join'); },
+  x_where: () => compte('where'), x_group: () => compte('group'), x_having: () => compte('having'),
+  x_select: () => compte('select'), x_order: () => compte('order'), x_limit: () => compte('limit'),
+  // conséquences
+  r_alias: () => { CL.forEach(c => cl(c.id).classList.toggle('terne', !['select', 'where', 'order'].includes(c.id))); cl('select').classList.add('vif'); },
+  r_where: () => { fleche('f_where', 'select', 'where', 90, true); tag('where', 'non long', '✗ alias inconnu'); cl('where').classList.add('vif'); },
+  r_order: () => { fleche('f_order', 'select', 'order', 90, false); tag('order', 'oui long', '✓ alias connu'); cl('order').classList.add('vif'); },
+  r_having: () => {
+    $('f_where').style.opacity = 0; $('f_order').style.opacity = 0;
+    CL.forEach(c => { cl(c.id).classList.toggle('terne', !['where', 'group', 'having'].includes(c.id)); cl(c.id).classList.toggle('vif', ['where', 'group', 'having'].includes(c.id)); sansTag(c.id); });
+    tag('where', 'lig', 'filtre les lignes');
+  },
+  r_having2: () => tag('having', 'grp', 'filtre les groupes'),
+  // CTE : question
+  question: () => scene('question'),
+  q_q: () => voir('q_q'), q_e1: () => voir('q_e1'), q_e2: () => { voir('q_s1'); voir('q_e2'); }, q_e3: () => { voir('q_s2'); voir('q_e3'); },
+  // sous-requêtes
+  imbrique: () => { scene('imbrique'); if (!I.c1) cadresImbrique(); },
+  i_titre: () => { voir('i_titre'); voir('i_code'); },
+  i_c1: () => I.c1.classList.remove('cache'),
+  i_c2: () => I.c2.classList.remove('cache'),
+  i_c3: () => { I.c3.classList.remove('cache'); voir('i_l1'); },
+  i_double: () => { [I.s1, I.s2, I.s3, I.s4].forEach(s => s.classList.remove('cache')); voir('i_l2'); },
+  // gabarit
+  gabarit: () => scene('gabarit'),
+  g_titre: () => voir('g_titre'), g_ex: () => voir('g_ex'),
+  g1: () => voir('g1'), g2: () => voir('g2'), g3: () => voir('g3'), g4: () => voir('g4'),
+  // requête en CTE
+  cte: () => { scene('cte'); if (!C.e1) cadresCte(); },
+  c_titre: () => { voir('c_titre'); voir('c_code'); },
+  c_e1: () => { C.e1.classList.remove('cache'); voir('c_l1'); },
+  c_e2: () => { C.e2.classList.remove('cache'); voir('c_l2'); C.v1.classList.remove('cache'); },
+  c_lit: () => { C.r1.classList.remove('cache'); },
+  c_e3: () => { C.e3.classList.remove('cache'); voir('c_l3'); C.r2.classList.remove('cache'); C.r3.classList.remove('cache'); },
+  c_reuse: () => { [C.e1, C.e2, C.e3].forEach(e => e.style.opacity = .35); [C.d, C.r1, C.r2].forEach(e => { e.classList.remove('cache'); e.style.background = 'rgba(232,163,61,.38)'; }); C.r3.classList.add('cache'); C.v1.classList.add('cache'); },
+  c_temp: () => voir('c_temp'),
+  // méthode
+  methode: () => scene('methode'),
+  m_titre: () => voir('m_titre'), m1: () => voir('m1'), m2: () => voir('m2'), m3: () => voir('m3'), m4: () => voir('m4'),
+  // récapitulatif
+  recap: () => scene('recap'),
+  r_titre: () => voir('r_titre'), r1: () => voir('r1'), r2: () => voir('r2'), r3: () => voir('r3'),
+};
+window.etape = (n) => { if (!ETAPES[n]) throw new Error('étape inconnue ' + n); ETAPES[n](); };
+window.animPrete = () => document.fonts.status === 'loaded';
+// aperçu hors Metabase : anim.html?voir=etape1,etape2,…
+const q = new URLSearchParams(location.search).get('voir');
+if (q) document.fonts.ready.then(() => q.split(',').forEach(n => window.etape(n)));
+</script>
+</body>
+</html>

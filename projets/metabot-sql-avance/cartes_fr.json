@@ -1,0 +1,21 @@
+{
+ "_note": "Textes des cartes (cartes.py). [Ctrl] = touche dessinée. Typographie : \\u00a0 avant « : », \\u202f avant ; ? ! et dans « ». Le code SQL des illustrations est dans cartes.py (SQL, SQL_NOUVEAU).",
+ "titre": "Metabot et SQL",
+ "sous_titre": "Générer, modifier, corriger et expliquer vos requêtes",
+ "verbes": [["Générer", "generer"], ["Modifier", "modifier"], ["Corriger", "corriger"], ["Expliquer", "expliquer"]],
+ "facons_titre": "Deux façons de lui parler",
+ "facon_code": {"titre": "Dans le code", "touches": "[Ctrl] + [Shift] + [I]", "texte": "Générer ou modifier une requête"},
+ "facon_chat": {"titre": "Dans le chat", "touches": "[Ctrl] + [E]", "texte": "Expliquer, transformer une requête"},
+ "code_invite": "Seulement les commandes de 2025",
+ "chat_question": "Explique cette requête",
+ "diff_titre": "Rien n’est exécuté sans vous",
+ "relire": "Relire",
+ "accepter": "Accepter",
+ "recap_titre": "En résumé",
+ "recap": [
+  ["[Ctrl] + [Shift] + [I] : générer ou modifier le SQL", "code"],
+  ["[Ctrl] + [E] : expliquer ou transformer une requête", "chat"],
+  ["« Laissez Metabot le corriger » : réparer une erreur", "corriger"]
+ ],
+ "recap_cle": "Relisez toujours avant d’accepter"
+}
