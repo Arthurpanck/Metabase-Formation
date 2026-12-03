@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 62 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `2-intermediaire` 20/20/20, `3-avance` 17/17/17. Liens Markdown vérifiés : 215.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `2-intermediaire` 20/20/20, `3-avance` 17/17/17. Liens Markdown vérifiés : 219.
 
 ## Mesures par vidéo
 
@@ -59,7 +59,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `
 | 2-intermediaire/10 - Infobulles personnalisées dans Metabase - ajouter du contexte.mp4 | 196.99 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.74 | 1.37 | 0.58 / 0.9 s |
 | 2-intermediaire/11 - Mettre en valeur une seule barre dans un graphique Metabase.mp4 | 216.90 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 1.7 | 1.14 | 0.59 / 1.0 s |
 | 2-intermediaire/12 - Graphique d'une année sur l'autre dans Metabase avec Offset.mp4 | 274.67 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 1.72 | 1.52 | 0.58 / 1.1 s |
-| 2-intermediaire/13 - Figer lignes et colonnes, séparer les séries dans Metabase.mp4 | 68.00 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 1.78 | 1.96 | 1.39 / 1.4 s |
+| 2-intermediaire/13 - Figer lignes et colonnes, séparer les séries dans Metabase.mp4 | 68.00 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 1.78 | 1.96 | 0.59 / 0.9 s |
 | 2-intermediaire/14 - Cartes géographiques Metabase - épingles, régions, carte de chaleur.mp4 | 189.07 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 1.78 | 1.24 | 0.58 / 0.9 s |
 | 2-intermediaire/15 - Diagramme de Sankey dans Metabase - visualiser un parcours.mp4 | 237.10 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.7 | 1.2 | 1.4 / 1.0 s |
 | 2-intermediaire/16 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4 | 75.90 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 1.74 | 1.52 | 0.58 / 0.9 s |
