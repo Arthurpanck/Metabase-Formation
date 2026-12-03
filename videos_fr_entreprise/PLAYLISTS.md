@@ -16,9 +16,9 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 25 | 82:07 |
-| [Intermédiaire](#intermediaire) | 20 | 75:23 |
+| [Intermédiaire](#intermediaire) | 20 | 75:22 |
 | [Avancé](#avance) | 17 | 61:08 |
-| **Total** | 62 | 218:39 |
+| **Total** | 62 | 218:37 |
 
 ## Débutant
 
@@ -58,7 +58,7 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 75:23.
+20 vidéos, 75:22.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 | 10 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/10%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:17 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
 | 11 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/11%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:41 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
 | 12 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/12%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:35 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
-| 13 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:09 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
+| 13 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:08 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
 | 14 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/14%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:09 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
 | 15 | [Diagramme de Sankey dans Metabase : visualiser un parcours](2-intermediaire/15%20-%20Diagramme%20de%20Sankey%20dans%20Metabase%20-%20visualiser%20un%20parcours.mp4) | 3:57 | Les diagrammes de Sankey | Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »). |
 | 16 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/16%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:16 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
