@@ -26,6 +26,12 @@ print('pixels de tache :', int(tache.sum()))
 F0, F1 = round(S0 * 30), round(S1 * 30)                # images de sortie touchées par la tache
 NC = round(COUPE * 30); K = 9                          # fondu : images NC-4 .. NC+4
 avant, apres = img(v1, (NC - 5) / 30 + 0.001), img(v1, (NC + 5) / 30 + 0.001)
+def sans_curseur(im, x0, x1, y0, y1):
+    # curseur posé sur un fond uni : la boîte est remplie par la couleur médiane de son bord
+    bord = np.concatenate([im[y0, x0:x1], im[y1, x0:x1], im[y0:y1, x0], im[y0:y1, x1]])
+    im[y0:y1, x0:x1] = np.median(bord, 0)
+# QA indépendante (2e passe) : deux curseurs visibles pendant le fondu → aucun curseur pendant le fondu
+sans_curseur(avant, 712, 748, 118, 168); sans_curseur(apres, 855, 892, 506, 552)
 SWS = ['-sws_flags', 'accurate_rnd+full_chroma_int+bitexact']    # sans cela, l'aller-retour RVB assombrit d'un niveau
 p = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', v1] + SWS + [ '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1920x1080', '-r', '30',

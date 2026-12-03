@@ -1,0 +1,14 @@
+# QA indépendante, vérification de la v2 (`video_v2.mp4`, 214,83 s)
+
+Je n'ai revérifié que les passages demandés, à 30 i/s, avec des images en pleine résolution. Les preuves sont dans `v2/`. Le format est inchangé : 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz stéréo.
+
+| instant v2 (s) | gravité | contrôle | constat | preuve |
+|---|---|---|---|---|
+| 168,4 – 169,9 | corrigé | 2. Image composite | Plus aucune image composite. La page Index reste propre pendant que le curseur quitte « Réussi », monte vers « Paramètres » (169,25 – 169,43), survole l'onglet, puis clique. La page Paramètres n'apparaît qu'après le clic (169,50). Aucun fragment, texte intact. Seul reste un léger chapelet de pixels sous « Réussi », visible uniquement avec un contraste ×8 : imperceptible. | `v2/a1.png`, `v2/a2.png`, `v2/a_fullres.png` |
+| 30,1 – 31,4 | corrigé | 1. Clic invisible | Le menu « Nouveau » reste ouvert environ 1,1 s. Le curseur descend sur « Requête SQL » vers 30,5 – 30,6 et reste environ 0,6 s sur la ligne surlignée. La page change à 31,23. | `v2/r1.png`, `v2/r2.png` |
+| 63,2 – 64,6 | corrigé | 1. Clic pendant une transition | Le curseur descend lentement jusqu'à « Sauvegarder » (64,07) et marque un arrêt d'environ 0,2 s. L'appui est visible (64,2 – 64,3) avant le dézoom (64,33). | `v2/s1.png`, `v2/s2.png` |
+| 155,4 – 157,0 | corrigé | 1. Clics enchaînés | Approche progressive. Le curseur reste environ 0,3 s sur « Créer un index », le clic est visible (156,6), puis la fenêtre se ferme et le dézoom suit. | `v2/i1.png`, `v2/i2.png` |
+| 97,27 – 97,60 | mineur | 2. Double curseur / 4. Libellés | Le fondu de 0,33 s remplace bien la coupe sèche. Pendant le fondu, en revanche, **deux curseurs** sont visibles, celui du graphique en haut et celui de la liste au centre, comme deux images superposées. Ce double curseur est en partie inhérent au fondu entre deux scènes. Autre point, déjà présent en v1 : la barre d'onglets du Studio affiche deux onglets nommés **« Exécutions »**. C'est la traduction réelle de Metabase, mais c'est ambigu. | `v2/c1.png`, `v2/z_97.4.png` |
+| 100,5 – 101,5 | corrigé | 1. Geste | Le curseur passe de « Commandes nettoyées » à « Ventes par jour » vers 100,95, s'arrête environ 0,4 s, puis clique à 101,35. On voit un bref « Chargement… » avant l'affichage de la page. Pas de saut ni d'artefact. | `v2/v1.png` |
+| 21,67 – 23,55 | moyen (atténué) | 2. Page blanche | Le volet principal du Studio de données (« Guide » sélectionné) reste **vide environ 1,9 s**, contre 2,6 s en v1. Seule la barre latérale s'affiche, jusqu'au clic sur « Transformation des données » (23,55). | `v2/e1.png`, `v2/e2.png` |
+| 209,6 – 211,7 | corrigé | 3. / 6. Fin | La parole se termine à 211,0 – 211,1 s, puis l'audio est silencieux. Le fondu vers l'animation de fin commence à 211,67 s : rien n'est coupé et il reste environ 0,6 s de marge. Le dernier « incrémental » est désormais transcrit avec l'accent. | `v2/f1.png` |
