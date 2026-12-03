@@ -16,7 +16,7 @@ fc = (f"[0:v]trim=end={TI + 0.5/30:.4f},setpts=PTS-STARTPTS,fps=30,tpad=stop_mod
       f"[1:v]scale=1920:1080,fps=30,format=yuv420p,settb=AVTB[b];"
       f"[a][b]xfade=transition=fade:duration=0.3:offset={T1:.3f}[v];"
       f"[0:a]atrim=end={TA:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={TA-0.04:.3f}:d=0.04,apad=whole_dur={FIN:.3f}[s]")
-cmd = ['ffmpeg', '-v', 'error', '-y', '-i', E, '-loop', '1', '-framerate', '30', '-t', f'{FIN - T1 + 0.5:.3f}', '-i', CARTE,
+cmd = ['ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', E, '-loop', '1', '-framerate', '30', '-t', f'{FIN - T1 + 0.5:.3f}', '-i', CARTE,
        '-filter_complex', fc, '-map', '[v]', '-map', '[s]', '-t', f'{FIN:.3f}', '-c:v', 'libx264', '-preset', 'medium',
        '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
        '-movflags', '+faststart', S]

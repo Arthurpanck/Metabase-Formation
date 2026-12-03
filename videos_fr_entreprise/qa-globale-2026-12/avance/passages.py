@@ -12,7 +12,7 @@ SP = {'01': ['3-avance/specs/01.json'], '02': ['3-avance/specs/02.json'], '03': 
       '08': ['3-avance/specs/08.json'], '09': ['A6/specs/09_lisibilite.json'], '10': ['A6/specs/10_lisibilite.json'],
       '11': ['A6/specs/11_lisibilite.json'], '12': ['A6/specs/12_lisibilite.json'], '13': ['A6/specs/13_lisibilite.json'],
       '14': ['A6/specs/14_lisibilite_1.json', 'A6/specs/14_lisibilite_2.json'], '15': ['A6/specs/15_lisibilite.json'],
-      '16': ['A6/specs/16_lisibilite.json']}
+      '16': ['A6/specs/16_lisibilite.json'], '17': ['2-intermediaire/01/lisibilite.json']}
 def main():
   out = {}
   for n, specs in SP.items():

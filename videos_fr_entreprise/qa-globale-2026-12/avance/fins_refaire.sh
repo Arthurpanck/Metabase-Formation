@@ -4,7 +4,7 @@
 QA=${QA:-/tmp/qa}; mkdir -p $QA/refaits; cd /home/user/Metabase-Formation/videos_fr_entreprise/3-avance
 H=/home/user/Metabase-Formation/videos_fr_entreprise/qa-globale-2026-12/avance
 while read n ti tp; do
-  [ -s $QA/refaits/$n.mp4 ] || python3 $H/refaire_fin.py "$(ls $n\ -*.mp4)" $QA/refaits/$n.mp4 $ti $tp
+  [ -s $QA/refaits/$n.mp4 ] || python3 $H/refaire_fin.py "$(ls $n\ -*.mp4)" $QA/refaits/$n.mp4 $ti $tp < /dev/null
 done <<'L'
 10 91.37 91.91
 07 393.53 395.14
