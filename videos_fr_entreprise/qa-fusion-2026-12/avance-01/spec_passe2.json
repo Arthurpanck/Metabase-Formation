@@ -1,0 +1,452 @@
+{
+ "entree": "travail/qa01/avant_pre.mkv",
+ "sortie": "travail/qa01/v4.mp4",
+ "_doc": "QA fusion Avancé 01 : corrections A5 (audits/3-avance/specs/01.json) recalées sur la vidéo remontée (recaler_specs.py), trajets refaits avec le sprite du curseur (QA globale Avancé §2), plus le passage Studio de données (nouvelle partie). Passe 2 (après QA indépendante) : entrée = pretraiter.py (dézoom recalculé à la place de l'insert du schéma, 2 images remplacées, phrase redondante coupée 210,80-214,10 s) ; instants d'entrée après la coupe décalés de -3,30 s ; trajets allongés (pointe <= 1 600 px/s) ; gel parasite déplacé ; nouvelles corrections.",
+ "ralentis": [
+  {
+   "debut": 92.437,
+   "fin": 92.697,
+   "facteur": 1.35,
+   "_a5": [
+    105.47,
+    105.73
+   ]
+  },
+  {
+   "debut": 93.237,
+   "fin": 93.497,
+   "facteur": 2.31,
+   "_a5": [
+    106.27,
+    106.53
+   ]
+  },
+  {
+   "debut": 93.937,
+   "fin": 94.297,
+   "facteur": 1.67,
+   "_a5": [
+    106.97,
+    107.33
+   ]
+  },
+  {
+   "debut": 94.337,
+   "fin": 94.597,
+   "facteur": 2.31,
+   "_a5": [
+    107.37,
+    107.63
+   ]
+  },
+  {
+   "debut": 97.137,
+   "fin": 97.597,
+   "facteur": 1.3,
+   "_a5": [
+    110.17,
+    110.63
+   ]
+  },
+  {
+   "debut": 116.87,
+   "fin": 117.23,
+   "facteur": 1.67,
+   "_a5": [
+    132.57,
+    132.93
+   ]
+  },
+  {
+   "debut": 117.27,
+   "fin": 117.53,
+   "facteur": 1.35,
+   "_a5": [
+    132.97,
+    133.23
+   ]
+  },
+  {
+   "debut": 119.47,
+   "fin": 119.83,
+   "facteur": 1.67,
+   "_a5": [
+    135.17,
+    135.53
+   ]
+  },
+  {
+   "debut": 162.57,
+   "fin": 163.03,
+   "facteur": 1.3,
+   "_a5": [
+    188.07,
+    188.53
+   ]
+  },
+  {
+   "debut": 173.47,
+   "fin": 173.83,
+   "facteur": 1.67,
+   "_a5": [
+    201.27,
+    201.63
+   ]
+  },
+  {
+   "debut": 300.103,
+   "fin": 300.263,
+   "facteur": 2.19,
+   "_a5": [
+    373.87,
+    374.03
+   ]
+  },
+  {
+   "debut": 302.003,
+   "fin": 302.463,
+   "facteur": 1.3,
+   "_a5": [
+    375.77,
+    376.23
+   ]
+  },
+  {
+   "debut": 302.503,
+   "fin": 303.063,
+   "facteur": 2.69,
+   "_a5": [
+    376.27,
+    376.83
+   ]
+  },
+  {
+   "debut": 303.903,
+   "fin": 304.263,
+   "facteur": 1.67,
+   "_a5": [
+    377.67,
+    378.03
+   ]
+  },
+  {
+   "debut": 348.27,
+   "fin": 348.93,
+   "facteur": 1.47,
+   "_qa": "survol du SQL, 735 px en 0,6 s"
+  },
+  {
+   "debut": 349.27,
+   "fin": 349.93,
+   "facteur": 2.17,
+   "_qa": "vers l'onglet Exécuter, 955 px en 0,6 s"
+  },
+  {
+   "debut": 356.27,
+   "fin": 356.73,
+   "facteur": 2.85,
+   "_qa": "vers l'onglet Paramètres, 905 px en 0,4 s"
+  }
+ ],
+ "gels": [
+  {
+   "t": 55.48,
+   "duree": 0.3,
+   "_a5": 65.48
+  },
+  {
+   "t": 56.08,
+   "duree": 0.3,
+   "_a5": 66.08
+  },
+  {
+   "t": 56.75,
+   "duree": 0.25,
+   "_qa": "remplace le gel A5 posé sur l'image d'arrivée du trajet (aller-retour parasite)"
+  },
+  {
+   "t": 91.697,
+   "duree": 0.25,
+   "_a5": 104.73
+  },
+  {
+   "t": 92.697,
+   "duree": 0.3,
+   "_a5": 105.73
+  },
+  {
+   "t": 93.047,
+   "duree": 0.45,
+   "_a5": 106.08
+  },
+  {
+   "t": 94.297,
+   "duree": 0.3,
+   "_a5": 107.33
+  },
+  {
+   "t": 94.597,
+   "duree": 0.5,
+   "_a5": 107.63
+  },
+  {
+   "t": 94.747,
+   "duree": 0.65,
+   "_a5": 107.78
+  },
+  {
+   "t": 96.897,
+   "duree": 0.7,
+   "_a5": 109.93
+  },
+  {
+   "t": 101.697,
+   "duree": 0.3,
+   "_a5": 114.73
+  },
+  {
+   "t": 118.73,
+   "duree": 0.3,
+   "_a5": 134.43
+  },
+  {
+   "t": 119.33,
+   "duree": 0.2,
+   "_a5": 135.03
+  },
+  {
+   "t": 126.657,
+   "duree": 0.3,
+   "_a5": 142.357
+  },
+  {
+   "t": 127.13,
+   "duree": 0.3,
+   "_a5": 142.83
+  },
+  {
+   "t": 136.53,
+   "duree": 0.3,
+   "_a5": 152.23
+  },
+  {
+   "t": 305.45,
+   "duree": 0.8,
+   "_qa": "sous-menu de dates de « Created At » ouvert 0,35 s seulement ; clics espacés"
+  },
+  {
+   "t": 351.45,
+   "duree": 0.3,
+   "_qa": "arrêt avant le clic sur « Exécuter maintenant »"
+  },
+  {
+   "t": 356.9,
+   "duree": 0.2,
+   "_qa": "arrêt avant le clic sur l'onglet Paramètres"
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 56.55,
+   "t1": 56.617,
+   "duree": 1.59,
+   "a": [
+    1583,
+    238
+   ],
+   "b": [
+    317,
+    380
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    66.55,
+    66.617
+   ],
+   "_duree_a5": 1.36
+  },
+  {
+   "t0": 58.817,
+   "t1": 59.45,
+   "duree": 1.46,
+   "a": [
+    320,
+    380
+   ],
+   "b": [
+    1489,
+    403
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    68.817,
+    69.45
+   ],
+   "_duree_a5": 1.26
+  },
+  {
+   "t0": 92.051,
+   "t1": 92.35,
+   "duree": 1.5,
+   "a": [
+    1583,
+    202
+   ],
+   "b": [
+    402,
+    401
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    105.084,
+    105.383
+   ],
+   "_duree_a5": 1.29
+  },
+  {
+   "t0": 99.217,
+   "t1": 99.617,
+   "duree": 0.99,
+   "a": [
+    337,
+    349
+   ],
+   "b": [
+    1019,
+    749
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    112.25,
+    112.65
+   ],
+   "_duree_a5": 0.92
+  },
+  {
+   "t0": 106.967,
+   "t1": 107.333,
+   "duree": 1.56,
+   "a": [
+    1725,
+    19
+   ],
+   "b": [
+    745,
+    786
+   ],
+   "sprite": "curseur",
+   "_qa": "remplace le ralenti ×3 d'A5 (106,90-107,26) : les 3 dernières images du geste sautaient encore de 200 px (pointe 6 000 px/s)",
+   "_duree_a5": 1.33
+  },
+  {
+   "t0": 111.216,
+   "t1": 111.783,
+   "duree": 1.6,
+   "a": [
+    499,
+    396
+   ],
+   "b": [
+    1688,
+    875
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    126.883,
+    127.45
+   ],
+   "_duree_a5": 1.37
+  },
+  {
+   "t0": 124.384,
+   "t1": 124.817,
+   "duree": 1.55,
+   "a": [
+    214,
+    160
+   ],
+   "b": [
+    1322,
+    719
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    140.084,
+    140.517
+   ],
+   "_duree_a5": 1.33
+  },
+  {
+   "t0": 126.383,
+   "t1": 126.617,
+   "duree": 1.29,
+   "a": [
+    1202,
+    423
+   ],
+   "b": [
+    328,
+    966
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    142.083,
+    142.317
+   ],
+   "_duree_a5": 1.14
+  },
+  {
+   "t0": 297.05,
+   "t1": 297.483,
+   "duree": 0.87,
+   "a": [
+    168,
+    699
+   ],
+   "b": [
+    774,
+    357
+   ],
+   "sprite": "curseur",
+   "_a5": [
+    370.817,
+    371.25
+   ],
+   "_duree_a5": 0.83
+  },
+  {
+   "t0": 345.833,
+   "t1": 345.867,
+   "duree": 0.55,
+   "a": [
+    1384,
+    721
+   ],
+   "b": [
+    1054,
+    677
+   ],
+   "sprite": "curseur",
+   "_qa": "saut de 333 px en une image avant le zoom du Studio"
+  },
+  {
+   "t0": 350.98,
+   "t1": 351.32,
+   "duree": 1.55,
+   "a": [
+    375,
+    174
+   ],
+   "b": [
+    1592,
+    405
+   ],
+   "sprite": "curseur",
+   "_qa": "vers « Exécuter maintenant », 1 145 px en 0,4 s",
+   "_duree_a5": 1.33
+  }
+ ],
+ "ancres_fin": [
+  350.7
+ ]
+}

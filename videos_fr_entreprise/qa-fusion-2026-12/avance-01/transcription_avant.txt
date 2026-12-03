@@ -1,0 +1,178 @@
+ 0   2.44   5.60 Voici un tour d'horizon rapide des principales façons
+ 1   5.60   8.44 dont Metabase interagit avec votre base de données.
+ 2   9.16  12.18 Metabase sert à interroger une base de données et
+ 3  12.18  13.96 à en visualiser les résultats,
+ 4  14.24  16.62 une couche visuelle posée sur votre base.
+ 5  18.46  20.60 La requête se crée dans Metabase.
+ 6  21.20  24.22 Metabase se connecte à votre base et lui envoie la
+ 7  24.22  24.68 requête.
+ 8  26.54  30.08 La base exécute la requête et renvoie les résultats,
+ 9  30.24  32.48 puis Metabase en fait un graphique.
+10  35.38  37.18 Vos données restent dans votre base.
+11  38.52  40.10 Metabase ne les stocke pas.
+12  40.56  42.98 Il ne voit que la requête et les résultats.
+13  43.90  46.58 Il y a deux façons de créer une requête dans Metabase.
+14  47.00  50.72 En SQL ou en langage de requête MongoDB si vous y
+15  50.72  51.74 êtes connecté,
+16  51.94  53.60 et avec l'éditeur graphique.
+17  54.42  56.86 Quand vous écrivez une requête SQL,
+18  57.40  60.02 Metabase l'envoie telle quelle à la base.
+19  61.30  62.10 Pour Metabase,
+20  62.42  65.42 votre requête SQL est une boîte noire.
+21  65.70  67.80 Metabase ne lit pas le code SQL.
+22  68.26  69.58 Il ne sait pas quelle table,
+23  69.88  70.62 quelle colonne,
+24  70.82  72.60 ni quelles agrégations vous utilisez.
+25  74.52  76.54 Sans comprendre la requête SQL,
+26  77.00  78.52 il ne peut pas en faire grand chose.
+27  79.56  80.76 Par exemple,
+28  81.06  81.98 pas de ventilation,
+29  82.44  83.98 pas d'exploration détaillée,
+30  84.12  85.50 pas de graphique automatique.
+31  86.16  87.66 Mais il y a une autre façon,
+32  88.22  90.18 l'éditeur graphique de requête.
+33  90.72  91.72 Dans l'éditeur,
+34  91.84  93.80 vous assemblez la requête avec des briques.
+35  94.28  94.60 Table,
+36  94.96  95.48 colonne,
+37  95.62  96.34 jointure,
+38  96.72  97.12 filtre,
+39  97.34  97.82 résumé.
+40  99.88 102.92 Et comme Metabase sait exactement ce que fait la requête,
+41 103.28 105.46 il vous offre plein de fonctions utiles.
+42 105.46 107.34 Si vous agrégez vos données,
+43 107.70 111.80 il propose de les détailler avec voir ses enregistrements.
+44 112.70 115.06 Ou si la requête utilise une colonne de date,
+45 115.36 117.70 il vous propose un calendrier comme filtre.
+46 120.26 123.58 Ou s'il voit que vous regroupez par une variable catégorielle,
+47 126.00 128.12 il crée tout seul un diagramme en barre.
+48 128.52 129.14 Au final,
+49 129.44 132.00 toute requête créée dans l'éditeur graphique est traduite
+50 132.00 132.78 en SQL.
+51 132.78 134.20 Ce SQL,
+52 134.60 137.66 vous le voyez avec « Afficher le SQL ».
+53 137.66 139.80 Comme Metabase comprend toute la requête,
+54 140.04 141.78 il peut déployer toute sa magie.
+55 143.60 144.20 Mais alors,
+56 144.48 146.88 comment Metabase sait-il qu'une colonne est une date
+57 146.88 147.52 ?
+58 147.52 149.96 Ou quelle catégorie elle contient sans stocker vos
+59 149.96 150.78 données ?
+60 155.66 156.78 La synchronisation,
+61 156.94 159.78 c'est le processus qui récupère la structure de votre
+62 159.78 160.08 base.
+63 160.08 161.96 Quelle table existe,
+64 162.24 165.00 quelle colonne elle contienne et de quel type sont
+65 165.00 167.66 ces colonnes ?
+66 167.66 169.60 L'analyse échantillonne les colonnes,
+67 169.74 174.00 par exemple pour pré-remplir les listes des filtres.
+68 174.92 176.52 Seuls des échantillons sont lus,
+69 176.88 178.28 jamais la colonne entière.
+70 178.66 180.10 Et l'analyse peut être désactivée.
+71 181.08 182.76 Ça ne se fait pas à chaque requête.
+72 184.30 186.84 Metabase s'en sert pour récupérer les métadonnées
+73 186.84 189.12 des tables et les stocker dans la base de données
+74 189.12 189.96 de l'application.
+75 193.44 196.68 La base de l'application est une base distincte,
+76 196.80 199.04 où Metabase range ses propres données.
+77 200.44 201.02 Utilisateurs,
+78 201.02 201.60 paramètres,
+79 201.92 202.46 requêtes,
+80 202.80 203.42 tableaux de bord,
+81 203.80 206.18 logs et métadonnées de votre base.
+82 207.84 209.00 Les types de colonnes,
+83 209.28 210.74 les valeurs des champs,
+84 210.96 213.52 elle est distincte de la base où vivent vos données.
+85 214.82 215.62 En production,
+86 215.92 218.08 prévoyez une base séparée pour l'application,
+87 218.24 219.35 de préférence Postgres.
+88 220.60 221.12 Ainsi,
+89 221.54 223.60 quand vous créez une question dans l'éditeur,
+90 223.82 226.14 Metabase sait déjà qu'une colonne est une date,
+91 226.54 228.08 grâce à la base de l'application.
+92 231.64 234.08 Imaginez un tableau de bord que tout le monde consulte.
+93 235.20 236.92 Les chiffres clés de l'entreprise.
+94 237.66 238.82 À chaque consultation,
+95 239.16 240.36 par chaque utilisateur,
+96 240.56 241.52 tout recommence.
+97 242.04 242.56 Requête,
+98 242.78 243.48 exécution,
+99 243.80 245.14 récupération des résultats.
+100 245.72 248.16 Vous pouvez alors mettre en cache les résultats des
+101 248.16 249.00 requêtes fréquentes.
+102 250.22 251.18 Par exemple,
+103 251.44 253.28 avec des indicateurs trimestriels,
+104 253.52 254.58 vos données changent peu.
+105 255.02 257.46 Inutile de tout relancer à chaque ouverture du tableau
+106 257.46 257.84 de bord,
+107 258.22 260.52 les résultats ne changent qu'une fois par trimestre.
+108 261.24 262.24 Avec la mise en cache,
+109 262.60 264.06 la requête est exécutée,
+110 264.18 266.62 puis ces résultats sont stockés dans la base de l
+111 266.62 267.56 'application.
+112 270.26 270.74 Ensuite,
+113 271.02 272.74 quand quelqu'un relance cette requête,
+114 273.14 275.50 les résultats viennent de la base de l'application,
+115 275.72 276.84 et non de votre base.
+116 277.92 280.06 Seuls les résultats sont mis en cache.
+117 281.16 283.72 Si votre requête compte les clients de ce trimestre,
+118 284.06 286.04 Metabase ne garde en cache que ce nombre,
+119 286.44 289.30 pas les données des clients qui ont servi à le calculer.
+120 289.58 291.88 Vos données restent toujours dans votre base.
+121 293.08 294.86 Dernier point essentiel,
+122 295.18 296.90 les modèles et les transformations.
+123 297.62 298.14 Un modèle,
+124 298.40 299.98 c'est une question enregistrée,
+125 300.38 302.28 faite dans l'éditeur ou en SQL,
+126 302.78 305.28 qui sert de sources propres et réutilisables.
+127 305.28 307.80 Vos collègues bâtissent leurs questions dessus,
+128 307.98 308.90 comme sur une table.
+129 310.94 311.90 Sur notre schéma,
+130 312.16 313.62 le modèle vit dans Metabase.
+131 314.14 315.28 On y soigne les métadonnées.
+132 316.22 316.74 Nom,
+133 316.74 317.26 description,
+134 317.64 318.62 type de colonne.
+135 318.88 320.10 Mais il ne stocke rien.
+136 320.60 322.18 Chaque fois qu'une question l'utilise,
+137 322.54 324.28 sa requête repart vers votre base,
+138 324.64 325.46 et tout est recalculé.
+139 326.18 327.36 C'est une sorte de vue,
+140 327.74 328.60 côté Metabase.
+141 329.02 330.50 Rien n'est écrit dans votre base.
+142 331.08 332.04 Une transformation,
+143 332.38 333.02 c'est l'inverse.
+144 333.02 337.30 Une requête SQL que Metabase exécute pour écrire une
+145 337.30 338.66 vraie table dans votre base.
+146 339.18 342.04 Vous la lancez à la demande ou selon une planification,
+147 342.50 344.10 et elle peut être incrémentale.
+148 344.44 346.04 Seules les nouvelles lignes sont traitées.
+149 346.74 347.90 Voici une transformation,
+150 348.30 349.30 dans le studio de données.
+151 349.84 352.94 Sa requête SQL calcule les ventes par mois.
+152 353.38 355.20 On clique sur exécuter maintenant.
+153 355.84 358.90 Metabase lance la requête et écrit le résultat dans
+154 358.90 359.32 la base.
+155 360.18 360.84 Sa cible,
+156 360.98 362.64 c'est la table ventes mensuelle.
+157 362.64 365.22 Une question la lit comme n'importe quelle table.
+158 365.82 368.54 Vos questions lisent donc une table déjà calculée.
+159 368.76 369.40 C'est rapide,
+160 369.58 370.68 même sur de gros volumes.
+161 371.38 371.74 Alors,
+162 372.00 373.32 lequel choisir ?
+163 373.32 373.84 Le modèle,
+164 374.08 376.30 pour la simplicité et la souplesse,
+165 376.50 379.42 il est toujours à jour et se modifie en quelques clics.
+166 379.66 380.60 La transformation,
+167 380.88 382.76 pour la rapidité sur de gros volumes,
+168 383.14 385.86 ou pour réutiliser la table en dehors de Metabase.
+169 386.30 387.56 Et les deux se combinent.
+170 387.56 389.82 Une transformation prépare la table,
+171 390.16 393.76 puis un modèle la présente proprement à vos collègues.
+172 394.18 397.32 Voilà un aperçu rapide des façons dont Metabase travaille
+173 397.32 398.22 avec votre base.
+174 398.86 401.78 La documentation de Metabase détaille chacun de ces
+175 401.78 402.56 processus.
+176 403.02 404.56 À bientôt !
+terminé
