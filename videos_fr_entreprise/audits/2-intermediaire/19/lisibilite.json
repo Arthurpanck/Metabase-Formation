@@ -1,0 +1,12 @@
+{
+ "entree": "videos_fr_entreprise/2-intermediaire/19 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4",
+ "sortie": "travail/a4/19/v1_lent.mp4",
+ "voix": {"seuil_db": -45, "pause_min": 0.12},
+ "ralentis": [
+  {"debut": 28.12, "fin": 28.56, "facteur": 3.0},
+  {"debut": 29.38, "fin": 29.82, "facteur": 2.5},
+  {"debut": 38.48, "fin": 38.92, "facteur": 1.8},
+  {"debut": 39.48, "fin": 39.82, "facteur": 2.5}
+ ],
+ "gels": [{"t": 28.6, "duree": 0.3}]
+}

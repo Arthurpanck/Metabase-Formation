@@ -24,6 +24,10 @@ spec.json = {
        # l'image t1, ou par inpaint si le fond a changé autour) : sans cela, ce qui change aussi entre t0 et t1 près de a
        # (fond bleu d'un élément survolé, icônes d'une carte, voile qui s'assombrit) glisse avec le curseur ; à préférer dès
        # que l'écran autour du curseur bouge entre t0 et t1 (sans effet sur les specs existantes, qui ne le demandent pas)
+       # "ref": 36.35 : (facultatif) image nette où le curseur a déjà quitté a, utilisée à la place de t1 pour découper le
+       # curseur et nettoyer sa place (quand l'image t1 est floue ou change partout : début d'un zoom, défilement) ;
+       # "masque": "curseur" : (facultatif) ne découpe que le curseur (noir / blanc, relié à la pointe a), pas un
+       # élément voisin qui change d'aspect entre les deux images (interrupteur survolé, curseur de saisie)
   "ancres_fin": [33.0]     # (facultatif) le morceau de voix qui contient cet instant d'entrée est calé sur sa FIN
   "deplacer_voix": [{"debut": 40.1, "fin": 41.9, "vers": 47.0}]
        # (facultatif) la voix de [debut, fin] (instants d'entrée, une réplique entière) est posée à M(vers) : pour la
@@ -116,6 +120,7 @@ class Trajet:
     def __init__(self, video, T):
         self.T = T
         F0, F1 = image_yuv(video, T['t0']), image_yuv(video, T['t1'])
+        Fr = image_yuv(video, T['ref']) if T.get('ref') is not None else F1   # image nette où le curseur a quitté a
         ax, ay = (int(v) // 2 * 2 for v in T['a']); bx, by = (int(v) // 2 * 2 for v in T['b'])
         bw, bh = T.get('taille', [64, 76])
         def boite(x, y):
@@ -136,7 +141,7 @@ class Trajet:
         for k in (1, 2):
             fond[k][Y0 // 2:Y1 // 2, X0 // 2:X1 // 2][d2] = F0[k][Y0 // 2:Y1 // 2, X0 // 2:X1 // 2][d2]
         x0, y0, x1, y1 = boite(ax, ay)
-        d = np.abs(F0[0][y0:y1, x0:x1] - F1[0][y0:y1, x0:x1])
+        d = np.abs(F0[0][y0:y1, x0:x1] - Fr[0][y0:y1, x0:x1])
         m = (d > 12).astype(np.float32)
         if T.get('sprite') == 'curseur':
             # forme exacte du curseur : gabarit (flèche ou main) de outils/analyse/vitesse_curseur.py recalé sur l'image t0
@@ -169,6 +174,31 @@ class Trajet:
             anneau = (cv2.dilate(efface, np.ones((9, 9), np.uint8)) > 0) & (efface == 0)
             T['_efface'] = efface
             T['_inpaint'] = bool(np.abs(F0[0][y0:y1, x0:x1] - F1[0][y0:y1, x0:x1])[anneau].mean() > 2.5)
+        elif T.get('masque') == 'curseur':
+            # seulement le curseur : contour noir (neutre) de t0 le plus proche de la pointe a, rempli (flèche ou main) ;
+            # un élément voisin qui change d'aspect (survol d'un interrupteur, curseur de saisie, bordure) n'est pas emporté
+            import cv2
+            Y = F0[0][y0:y1, x0:x1]
+            U = np.repeat(np.repeat(F0[1][y0 // 2:(y1 + 1) // 2, x0 // 2:(x1 + 1) // 2], 2, 0), 2, 1)[:y1 - y0, :x1 - x0]
+            V = np.repeat(np.repeat(F0[2][y0 // 2:(y1 + 1) // 2, x0 // 2:(x1 + 1) // 2], 2, 0), 2, 1)[:y1 - y0, :x1 - x0]
+            noir = ((Y < 90) & (np.abs(U - 128) < 14) & (np.abs(V - 128) < 14) & (d > 12)).astype(np.uint8)
+            n, lab = cv2.connectedComponents(cv2.dilate(noir, np.ones((3, 3), np.uint8)))
+            px, py = ax - x0, ay - y0
+            best, bd = 0, 1e9
+            for k in range(1, n):
+                yy, xx = np.nonzero(lab == k)
+                dd = float(np.min((xx - px) ** 2 + (yy - py) ** 2))
+                if xx.max() - xx.min() > 52 or yy.max() - yy.min() > 64:
+                    continue                               # trop grand pour un curseur (infobulle noire, bouton)
+                if dd < bd and len(xx) > 15:
+                    best, bd = k, dd
+            plein = np.zeros_like(noir)
+            if best and bd < 20 ** 2:
+                cs, _ = cv2.findContours((lab == best).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+                cv2.drawContours(plein, cs, -1, 1, -1)
+            else:
+                print(f"  ATTENTION trajet {T['t0']} : curseur noir introuvable près de a")
+            m = plein.astype(np.float32)
         try:
             import cv2
             m = cv2.dilate(m, np.ones((3, 3), np.uint8)); m = cv2.GaussianBlur(m, (3, 3), 0)
@@ -197,7 +227,7 @@ class Trajet:
                 mm = m if q == 1 else m2
                 X0, Y0 = x0 // q, y0 // q
                 h, w = mm.shape
-                fond[k][Y0:Y0 + h, X0:X0 + w] = F0[k][Y0:Y0 + h, X0:X0 + w] * (1 - mm) + F1[k][Y0:Y0 + h, X0:X0 + w] * mm
+                fond[k][Y0:Y0 + h, X0:X0 + w] = F0[k][Y0:Y0 + h, X0:X0 + w] * (1 - mm) + Fr[k][Y0:Y0 + h, X0:X0 + w] * mm
         self.sprite = [F0[0][y0:y1, x0:x1], F0[1][y0 // 2:y1 // 2, x0 // 2:x1 // 2], F0[2][y0 // 2:y1 // 2, x0 // 2:x1 // 2]]
         self.m = m; self.m2 = m[::2, ::2][:self.sprite[1].shape[0], :self.sprite[1].shape[1]]
         self.off = (x0 - ax, y0 - ay)

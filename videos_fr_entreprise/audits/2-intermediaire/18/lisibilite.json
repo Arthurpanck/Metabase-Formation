@@ -1,0 +1,298 @@
+{
+ "entree": "videos_fr_entreprise/2-intermediaire/18 - Diagramme de Sankey dans Metabase - visualiser un parcours.mp4",
+ "sortie": "travail/a4/18/v1_lent.mp4",
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ },
+ "trajets": [
+  {
+   "t0": 8.15,
+   "t1": 8.45,
+   "duree": 0.82,
+   "a": [
+    1077,
+    184
+   ],
+   "b": [
+    439,
+    432
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 81.083,
+   "t1": 81.517,
+   "duree": 0.85,
+   "a": [
+    1053,
+    644
+   ],
+   "b": [
+    344,
+    605
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 81.867,
+   "t1": 82.1,
+   "duree": 0.9,
+   "a": [
+    342,
+    604
+   ],
+   "b": [
+    1198,
+    312
+   ],
+   "masque": "curseur"
+  },
+  {
+   "t0": 89.217,
+   "t1": 89.85,
+   "duree": 1.2,
+   "a": [
+    1194,
+    316
+   ],
+   "b": [
+    295,
+    947
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 90.484,
+   "t1": 90.816,
+   "duree": 0.81,
+   "a": [
+    285,
+    943
+   ],
+   "b": [
+    499,
+    303
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 95.783,
+   "t1": 96.417,
+   "duree": 0.94,
+   "a": [
+    536,
+    423
+   ],
+   "b": [
+    1326,
+    611
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 117.183,
+   "t1": 117.517,
+   "duree": 0.83,
+   "a": [
+    647,
+    497
+   ],
+   "b": [
+    1171,
+    947
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  },
+  {
+   "t0": 135.917,
+   "t1": 136.117,
+   "duree": 0.8,
+   "a": [
+    688,
+    695
+   ],
+   "b": [
+    247,
+    723
+   ],
+   "fond": "t0",
+   "masque": "curseur"
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 9.87,
+   "fin": 10.23,
+   "facteur": 1.67
+  },
+  {
+   "debut": 11.27,
+   "fin": 11.43,
+   "facteur": 2.19
+  },
+  {
+   "debut": 27.87,
+   "fin": 28.23,
+   "facteur": 1.67
+  },
+  {
+   "debut": 38.77,
+   "fin": 39.23,
+   "facteur": 1.3
+  },
+  {
+   "debut": 58.57,
+   "fin": 59.23,
+   "facteur": 1.39
+  },
+  {
+   "debut": 59.47,
+   "fin": 60.03,
+   "facteur": 1.45
+  },
+  {
+   "debut": 61.57,
+   "fin": 62.03,
+   "facteur": 1.3
+  },
+  {
+   "debut": 63.27,
+   "fin": 63.53,
+   "facteur": 1.35
+  },
+  {
+   "debut": 64.87,
+   "fin": 65.23,
+   "facteur": 1.67
+  },
+  {
+   "debut": 66.57,
+   "fin": 67.03,
+   "facteur": 1.3
+  },
+  {
+   "debut": 74.67,
+   "fin": 75.63,
+   "facteur": 1.29
+  },
+  {
+   "debut": 76.42,
+   "fin": 76.85,
+   "facteur": 3.0
+  },
+  {
+   "debut": 79.77,
+   "fin": 80.13,
+   "facteur": 1.67
+  },
+  {
+   "debut": 90.87,
+   "fin": 91.23,
+   "facteur": 1.67
+  },
+  {
+   "debut": 102.254,
+   "fin": 102.48,
+   "facteur": 3.0
+  },
+  {
+   "debut": 130.97,
+   "fin": 131.33,
+   "facteur": 1.67
+  },
+  {
+   "debut": 133.07,
+   "fin": 133.53,
+   "facteur": 1.3
+  },
+  {
+   "debut": 136.17,
+   "fin": 136.73,
+   "facteur": 1.72
+  },
+  {
+   "debut": 138.67,
+   "fin": 139.13,
+   "facteur": 1.3
+  },
+  {
+   "debut": 139.187,
+   "fin": 139.514,
+   "facteur": 3.0
+  },
+  {
+   "debut": 156.453,
+   "fin": 156.747,
+   "facteur": 3.0
+  },
+  {
+   "debut": 157.07,
+   "fin": 157.33,
+   "facteur": 1.35
+  },
+  {
+   "debut": 157.77,
+   "fin": 158.33,
+   "facteur": 1.46
+  },
+  {
+   "debut": 159.37,
+   "fin": 160.03,
+   "facteur": 1.26
+  },
+  {
+   "debut": 164.37,
+   "fin": 164.73,
+   "facteur": 1.67
+  },
+  {
+   "debut": 180.07,
+   "fin": 180.43,
+   "facteur": 1.67
+  },
+  {
+   "debut": 180.47,
+   "fin": 180.93,
+   "facteur": 1.33
+  },
+  {
+   "debut": 200.07,
+   "fin": 201.13,
+   "facteur": 1.68
+  },
+  {
+   "debut": 203.3,
+   "fin": 203.72,
+   "facteur": 2.4
+  }
+ ],
+ "gels": [
+  {
+   "t": 78.93,
+   "duree": 0.3
+  },
+  {
+   "t": 80.13,
+   "duree": 0.7
+  },
+  {
+   "t": 129.33,
+   "duree": 0.2
+  },
+  {
+   "t": 131.33,
+   "duree": 0.2
+  },
+  {
+   "t": 132.93,
+   "duree": 0.2
+  }
+ ]
+}
