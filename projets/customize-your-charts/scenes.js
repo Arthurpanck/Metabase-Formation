@@ -343,14 +343,24 @@ module.exports = (M) => {
       await hoverAt(W('axe_y', 'plage'), page.getByText(/Plage automatique de l.axe des ordonnées/).first(), { dur: 0.6 });
       await hoverAt(W('axe_y', 'échelle'), page.getByText('Échelle', { exact: true }).last(), { dur: 0.6 });
       await shot('axe_y');
-      // sans plage automatique, Min / Max valent 0 / 100 sur les deux axes : on montre les champs puis on revient à l'automatique
+      // sans plage automatique, Min / Max valent 0 / 100 (toutes les barres plafonnaient : QA globale Débutant 2026-12) :
+      // on tape un vrai maximum (30 000 €, au-dessus du meilleur mois ≈ 23 000 €) avant de revenir à l'automatique.
+      // Instants relatifs à l'interrupteur, calés sur la vidéo publiée (Min sur « minimum », Max sur « maximum »,
+      // retour à l'automatique sur « graphiques ») : 0 ; +2,3 ; +3,2 ; +5,7 s.
       const plageAuto = page.getByText(/Plage automatique de l.axe des ordonnées/).first();
-      await clickAt(W('plage_fixe', 'Sans'), plageAuto, { dur: 0.6 });
-      await peint(); anchor(W('plage_fixe', 'Sans', 0.2)); await shot('plage_fixe');
-      await hoverAt(W('plage_fixe', 'minimum'), page.getByRole('complementary').getByText('Min', { exact: true }).first(), { dur: 0.5, dx: 60, dy: 30 });
-      await hoverAt(W('plage_fixe', 'maximum'), page.getByRole('complementary').getByText('Max', { exact: true }).first(), { dur: 0.5, dx: 60, dy: 30 });
-      await clickAt(W('plage_fixe', 'comparer', 0.3), plageAuto, { dur: 0.6 });
-      await peint(); anchor(W('plage_fixe', 'comparer', 0.5));
+      const tp = W('plage_fixe', 'Sans');
+      await clickAt(tp, plageAuto, { dur: 0.6 });
+      await peint(); anchor(tp + 0.2); await shot('plage_fixe');
+      const zoneAxe = page.getByRole('complementary');
+      await hoverAt(tp + 2.3, zoneAxe.getByText('Min', { exact: true }).first(), { dur: 0.6, dx: 60, dy: 30 });
+      const champMax = zoneAxe.getByText('Max', { exact: true }).first().locator('xpath=following::input[1]');
+      await champ(tp + 3.2, champMax, '30000', { ms: 70, dur: 0.5, tab: false });
+      // validation à la perte du focus, sans Tab (le Tab sélectionnait « Linéaire » dans la liste Échelle)
+      await P().evaluate(() => document.activeElement && document.activeElement.blur());
+      await peint();
+      await shot('plage_max');
+      await clickAt(tp + 5.7, plageAuto, { dur: 0.6 });
+      await peint(); anchor(tp + 5.9);
       await sauver(W('sauver4', 'Sauvegardez'), W('sauver4', 'Sauvegardez', 0.9));
     },
 
