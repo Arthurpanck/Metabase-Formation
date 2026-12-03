@@ -141,7 +141,12 @@ ou « tout pâles » relevés (01 3:03, 04 0:10, 05 0:06, 03 2:44, 12 0:02, 13 5
 `controles.py` relancé après les corrections : voir [`debutant/controles_apres_qa.md`](debutant/controles_apres_qa.md)
 (résultat dans la section suivante).
 
-RÉSULTAT_CONTROLES
+**Résultat de `controles.py` (après les corrections) : 0 écart** sur les 62 vidéos (fichiers, doublons, titres, format,
+sonie, miniature, carte de fin, fin, liens, prérequis, renvois : OK). Débutant : 25/25/25 (fichiers / entrées JSON /
+miniatures) ; −16,7 à −15,9 LUFS ; fin 1,70-1,82 s après la dernière parole ; image à 1 s = miniature PNG (21 : écart
+1,40 avec la nouvelle miniature) ; dernière image = carte officielle (écart 0,58-0,59). Les fichiers
+`integration/controles.md` et `controles.json` réécrits par le script ont été restaurés (hors périmètre) ; la copie est
+dans `debutant/controles_apres_qa.*` (ses liens relatifs visent `integration/`).
 
 ---
 
