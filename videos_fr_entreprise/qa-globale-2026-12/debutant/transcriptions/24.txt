@@ -1,0 +1,94 @@
+ 0   2.38   5.60 Vous avez un fichier Excel ou CSV à analyser dans
+ 1   5.60   6.56 Metabase ?
+ 2   6.56   7.08 Au programme,
+ 3   7.60   8.68 vérifiez le fichier,
+ 4   9.04   9.52 l'importer,
+ 5  10.20  11.52 voir ce que Metabase crée,
+ 6  12.00  13.28 puis ajoutez des lignes.
+ 7  13.86  15.10 Avant d'importer,
+ 8  15.52  16.96 quelques vérifications rapides.
+ 9  18.38  18.66 1.
+10  19.20  19.76 Un en tête,
+11  20.24  22.54 avec les noms des colonnes sur la première ligne.
+12  23.26  23.60 2.
+13  25.44  26.04 La taille,
+14  26.36  28.08 moins de 50 mégahoctets,
+15  28.46  30.76 sinon découpez-le en plusieurs fichiers.
+16  31.48  31.88 Ensuite,
+17  32.36  34.02 ne mélangez ni textes et nombres,
+18  34.42  35.74 ni entiers et décimaux.
+19  36.18  38.46 Metabase devinerait mal le type de colonne.
+20  40.06  40.74 Enfin,
+21  41.14  41.40 les dates,
+22  42.00  42.34 années,
+23  42.80  42.94 mois,
+24  43.34  45.90 jours et ce second format pour l'heure.
+25  46.32  47.74 Et si c'est un classeur Excel,
+26  48.18  50.38 enregistrez-le d'abord au format CSV.
+27  50.38  52.04 Dans votre tableur,
+28  52.36  53.96 ici Libre fiscalque,
+29  54.30  55.32 menu fichier,
+30  55.78  57.10 puis Enregistrez-sous.
+31  57.44  59.08 Dans la liste des types de fichiers,
+32  59.34  61.42 choisissez Textes CSV.
+33  61.74  62.42 Enregistrez,
+34  62.82  63.54 puis Confirmez.
+35  64.08  66.58 Utilisez le format Textes CSV.
+36  66.90  69.42 Gardez Unicode UTF-8.
+37  69.76  71.80 Et la virgule comme séparateur de champ,
+38  72.12  72.94 puis OK.
+39  73.46  75.06 Le fichier CSV est prêt,
+40  75.34  76.56 juste à côté du classeur.
+41  76.56  77.24 Attention,
+42  77.94  80.26 un CSV ne contient qu'une seule feuille.
+43  80.86  81.50 Dans Excel,
+44  81.86  82.58 c'est le même chemin.
+45  83.06  84.06 Enregistrez-sous,
+46  84.28  86.40 puis un type CSV.
+47  87.48  88.20 Pour importer,
+48  88.64  89.98 ouvrez la collection voulue,
+49  90.30  91.76 ici Zones de dépôt.
+50  92.56  94.88 Puis cliquez sur ce bouton d'import.
+51  96.88  98.72 Voici mon fichier CSV,
+52  99.06  99.62 tout simple.
+53 100.72 102.14 Je clique sur Ouvrir.
+54 102.98 104.50 Le fichier est importé.
+55 105.34 106.36 A l'import,
+56 106.96 108.50 Metabase crée trois choses.
+57 109.54 111.20 Une table dans la base connectée,
+58 111.56 112.84 un modèle dans votre collection,
+59 113.60 116.34 et une colonne MB row ID.
+60 118.26 121.96 Une clé primaire que Metabase génère pour chaque ligne.
+61 122.84 126.12 Si votre CSV contient déjà une colonne de ce nom,
+62 126.52 127.24 elle est ignorée.
+63 128.64 130.44 Pour modifier les métadonnées,
+64 130.68 131.40 c'est dans le modèle.
+65 132.00 132.60 Les trois points,
+66 132.92 134.30 puis l'option du même nom.
+67 136.54 138.04 Pour date commande,
+68 138.16 141.82 je remplace aucun type sémantique par date de création.
+69 143.90 145.68 Puis enregistrez les modifications.
+70 147.00 148.78 Et pour ajouter des lignes plus tard,
+71 149.12 150.78 avec un CSV mis à jour,
+72 151.50 153.94 ce modèle compte 330 lignes.
+73 154.24 155.22 Un second fichier,
+74 155.30 156.08 on ajoute d'autres.
+75 156.08 158.52 J'importe ce nouveau fichier.
+76 160.58 162.50 Metabase propose trois choix.
+77 163.98 165.28 Créer un nouveau modèle,
+78 165.60 167.38 crée un modèle entièrement neuf.
+79 169.18 170.56 Ajouter à un modèle,
+80 170.92 171.78 complète la table.
+81 172.44 174.06 Remplacez les données dans un modèle,
+82 174.48 175.12 l'écrase.
+83 176.58 177.12 Ici,
+84 177.42 180.20 je clique sur Ajouter au modèle.
+85 180.94 182.74 Je rouvre le modèle pour vérifier.
+86 185.30 187.50 Affichage de 445 lignes.
+87 187.78 189.12 115 lignes de plus,
+88 189.42 190.18 bien ajouté.
+89 190.92 191.54 En résumé,
+90 192.02 194.60 un fichier propre enregistré en CSV,
+91 195.10 196.38 importé dans une collection.
+92 196.96 199.84 Metabase en fait un modèle que vous pouvez compléter
+93 199.84 202.28 ou mettre à jour avec un nouveau fichier.

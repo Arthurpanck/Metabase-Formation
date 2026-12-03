@@ -1,0 +1,88 @@
+ 0   2.92   4.18 Bienvenue dans Metabase,
+ 1   4.48   5.18 en 3 minutes.
+ 2   5.70   6.18 Une question,
+ 3   6.62   7.24 un graphique,
+ 4   7.48   8.22 un tableau de bord,
+ 5   8.64   9.44 et on le partage.
+ 6  10.16  10.98 Notre fil rouge,
+ 7  11.54  12.48 une boutique en ligne.
+ 8  13.06  14.96 Ces commandes sont dans la base d'exemples.
+ 9  15.60  17.18 Ouvrons la table des commandes.
+10  17.58  18.10 Orders.
+11  18.74  20.16 Une ligne par commande.
+12  20.44  22.22 Un clic sur la colonne totale,
+13  22.56  23.96 puis somme au fil du temps.
+14  24.66  25.96 Et voilà déjà un graphique.
+15  26.38  28.60 La valeur des commandes ne cesse de grimper.
+16  29.18  30.20 Un autre graphique,
+17  30.62  31.40 un clic suffit.
+18  31.80  32.34 Des bars,
+19  32.80  33.20 une air,
+20  33.72  34.94 ou de nouveau la courbe.
+21  37.86  38.64 Enregistrons là,
+22  38.98  39.98 avec un nom parlant.
+23  41.36  44.30 Dans la collection boutique Acme et dans un nouveau
+24  44.30  44.96 tableau de bord,
+25  45.50  45.84 nos stats.
+26  47.08  48.14 Je le crée,
+27  48.50  50.92 je le sélectionne et j'enregistre.
+28  52.58  54.14 Voici notre tableau de bord,
+29  54.14  55.62 avec son premier graphique.
+30  56.00  56.84 Je le sauvegarde.
+31  57.68  58.38 Deuxième question.
+32  59.16  61.16 D'où viennent nos grosses commandes ?
+33  61.16  61.50 Nouveau.
+34  62.02  63.34 Requête SQL,
+35  63.64  64.64 si vous aimez coder.
+36  65.16  65.96 Ou question,
+37  66.50  67.54 sans une ligne de code.
+38  68.38  69.66 Je pars des commandes,
+39  69.68  70.14 orders,
+40  70.74  71.76 et je joint les clients.
+41  74.96  75.58 People.
+42  76.32  77.00 Un filtre.
+43  77.50  80.30 Je ne garde que les commandes dont le total dépasse
+44  80.30  80.72 100,
+45  81.34  84.56 supérieur à 100 et j'ajoute le filtre.
+46  85.12  87.96 Puis je compte le nombre de lignes par état.
+47  92.28  93.00 State.
+48  93.88  94.60 Visualiser.
+49  95.04  97.30 Et Metabase choisit tout seul une carte.
+50  98.06  99.44 Le Texas arrive en tête,
+51  99.76 102.32 avec 393 grosses commandes.
+52 102.84 104.28 J'enregistre cette carte,
+53 104.54 105.86 elle aussi dans nos stats.
+54 108.52 110.74 Nos deux graphiques sont côte à côte.
+55 111.06 112.68 Je les agrandis à mon goût.
+56 115.82 120.32 J'ajoute un filtre de date sur la colonne created
+57 120.32 120.90 at.
+58 122.74 124.30 Relier aux deux graphiques.
+59 126.40 127.68 Et je sauvegarde.
+60 127.68 129.72 Et tout est interactif.
+61 130.16 132.02 Sélectionnez une période sur la courbe.
+62 133.86 135.86 Et Metabase zoom dessus.
+63 136.30 137.84 Puis retour au tableau de bord.
+64 138.58 139.60 Un clic sur le Texas.
+65 140.34 141.24 Ventile et parts.
+66 142.00 143.04 Categorie de produits.
+67 146.28 147.16 Au Texas,
+68 147.70 149.02 les gizmos se vendent le mieux.
+69 149.50 150.44 Un clic sur la barre.
+70 150.92 152.08 Voir ses enregistrements.
+71 153.22 154.80 Et voici les commandes,
+72 154.98 155.46 une à une.
+73 155.82 157.44 De la carte jusqu'au détail,
+74 157.64 158.86 sans écrire une requête.
+75 160.22 161.96 Le filtre de date maintenant.
+76 162.48 165.50 12 derniers mois et tout le tableau de bord se met
+77 165.50 165.94 à jour.
+78 166.62 167.54 Reste à partager,
+79 168.20 169.16 exporter en PDF,
+80 169.80 170.82 créer un lien public.
+81 171.60 172.52 Ou un abonnement.
+82 173.08 174.77 Le tableau de bord arrive par email.
+83 175.19 175.57 Tous les jours.
+84 178.27 178.77 Voilà.
+85 179.29 181.15 Des données brutes au tableau de bord partagé.
+86 181.35 182.13 En quelques clics.
+87 182.49 182.93 À vous de jouer.
