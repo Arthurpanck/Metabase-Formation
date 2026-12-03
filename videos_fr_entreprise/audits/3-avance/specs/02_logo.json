@@ -1,0 +1,59 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/02 (version habillée d'avant l'audit, commit 7609601)",
+ "sortie": "travail/a5/02/logo.mp4",
+ "controle": "travail/a5/02/controle_logo",
+ "logos": [
+  {
+   "debut": 2.2,
+   "fin": 8.0,
+   "ref": 5.0,
+   "x0": 908,
+   "y0": 125,
+   "pas": 26,
+   "r": 9,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  },
+  {
+   "debut": 57.6,
+   "fin": 61.6,
+   "ref": 60.0,
+   "x0": 379,
+   "y0": 474,
+   "pas": 26,
+   "r": 9,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/05 (version habillée d'avant l'audit, commit 7609601)",
+ "sortie": "travail/a5/05/logo.mp4",
+ "controle": "travail/a5/05/controle_logo",
+ "logos": [
+  {
+   "debut": 1.9,
+   "fin": 6.0,
+   "ref": 4.0,
+   "x0": 104,
+   "y0": 92,
+   "pas": 20,
+   "r": 7,
+   "ancien": [
+    "..x..",
+    "oxxxo",
+    "xxxox",
+    "oxxxo",
+    "xxxxx",
+    "..o.."
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ]
+  }
+ ]
+}
