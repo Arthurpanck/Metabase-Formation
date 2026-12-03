@@ -35,7 +35,10 @@ spec.json = {
 }
 Les instants (gels, ralentis, repliques) sont ceux de la vidéo d'entrée. Une réplique ajoutée est mise au niveau de la
 parole voisine ; l'outil signale tout chevauchement avec la voix d'origine. Image : on répète des images (pas
-d'interpolation, qui déforme le texte de l'interface). Sortie : libx264 medium crf 17 yuv420p 30 i/s, AAC 48 kHz mono.
+d'interpolation, qui déforme le texte de l'interface). Sortie : libx264 medium crf 17 yuv420p 30 i/s, AAC 48 kHz, même
+nombre de canaux et même niveau que l'entrée (une entrée stéréo reste stéréo : la découpe de la voix se fait sur le
+mélange mono, mais chaque canal est recopié tel quel ; avant décembre 2026 la sortie était toujours mono, ≈ 3 dB plus
+bas en LUFS pour une entrée stéréo).
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -51,9 +54,16 @@ def duree(p):
     return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p))
 
 
-def audio(p):
-    return np.frombuffer(sh('ffmpeg', '-v', 'error', '-i', p, '-vn', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'),
-                         np.int16).astype(np.float32) / 32768
+def canaux(p):
+    o = sh('ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', p)
+    return max(1, int(o.strip() or 1))
+
+
+def audio(p, nc=1):
+    """son de p à SR Hz : tableau (N,) si nc == 1, sinon (N, nc) (canaux d'origine, sans mélange)"""
+    x = np.frombuffer(sh('ffmpeg', '-v', 'error', '-i', p, '-vn', '-ac', str(nc), '-ar', str(SR), '-f', 's16le', '-'),
+                      np.int16).astype(np.float32) / 32768
+    return x if nc == 1 else x.reshape(-1, nc)
 
 
 def rms_db(a):
@@ -278,10 +288,12 @@ def main():
     E, S = spec['entree'], spec['sortie']
     dur = duree(E)
     C = Carte(spec.get('gels', []), spec.get('ralentis', []), dur, spec.get('trajets', []))
-    a = audio(E)
+    NC = canaux(E)                      # canaux d'entrée, conservés en sortie
+    A = audio(E, NC)                    # son d'origine, tous canaux
+    a = A if NC == 1 else A.mean(axis=1)   # mélange mono : découpe de la voix, niveaux
     vo = spec.get('voix', {})
     mx = morceaux_voix(a, vo.get('seuil_db', -45), vo.get('pause_min', 0.12))
-    sortie = np.zeros(int((C.duree + 0.5) * SR), np.float32)
+    sortie = np.zeros((int((C.duree + 0.5) * SR),) + ((NC,) if NC > 1 else ()), np.float32)
     fin_prec = 0.0
     plan = []
     for (s0, s1) in mx:
@@ -292,7 +304,7 @@ def main():
         elif any(s0 <= t <= s1 for t in spec.get('ancres_fin', [])):
             o = C.M(s1) - (s1 - s0)
         o = max(o, fin_prec + 0.02)
-        seg = a[int(s0 * SR):int(s1 * SR)]
+        seg = A[int(s0 * SR):int(s1 * SR)]
         i0 = int(o * SR); sortie[i0:i0 + len(seg)] += seg
         fin_prec = o + len(seg) / SR
         plan.append((s0, s1, o))
@@ -315,20 +327,22 @@ def main():
         print(f"  réplique {r['clip']} : sortie {t0:.2f}-{t1:.2f}, gain {g:+.1f} dB" +
               (f"  ATTENTION chevauche la voix {[(round(x, 2), round(y, 2)) for x, y in chev]}" if chev else ''))
         i0 = int(t0 * SR); c = c * 10 ** (g / 20)
+        if NC > 1:
+            c = np.repeat(c[:, None], NC, axis=1)      # réplique mono posée au même niveau sur chaque canal
         sortie[i0:i0 + len(c)] += c[:max(0, len(sortie) - i0)]
     if essai:
         return
     tmp = S + '.voix.wav'
     import wave
     with wave.open(tmp, 'wb') as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.setnchannels(NC); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(sortie[:int(C.duree * SR)], -1, 1) * 32767).astype(np.int16).tobytes())
     os.makedirs(os.path.dirname(os.path.abspath(S)), exist_ok=True)
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', E, '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-i', tmp, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264',
                             '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', str(FPS), '-c:a', 'aac',
-                            '-b:a', '192k', '-ar', str(SR), '-ac', '1', '-shortest', '-movflags', '+faststart', S],
+                            '-b:a', '192k', '-ar', str(SR), '-ac', str(NC), '-shortest', '-movflags', '+faststart', S],
                            stdin=subprocess.PIPE)
     taille = W * H * 3 // 2
     n_out = int(round(C.duree * FPS))

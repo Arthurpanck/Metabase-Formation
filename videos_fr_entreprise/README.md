@@ -27,17 +27,37 @@ Après visionnage, la playlist Débutant passe de 25 à **21 vidéos** (détail 
 - **Carte de fin** « Merci d'avoir regardé ! » (logo Metabase) à la fin de chaque vidéo, 1 s après le dernier mot
   (`outils/montage/carte_fin/`).
 
+## Refonte de décembre 2026 (playlist Intermédiaire, puis intégration des trois playlists)
+
+Après visionnage de la playlist Intermédiaire, ses retours vidéo par vidéo ([REFONTE_2026-12.md](REFONTE_2026-12.md) §2)
+ont été traités par des sessions de refonte, puis audités ; l'intégration a assemblé les trois playlists (plan :
+[_refontes/PLAN_INTEGRATION.md](_refontes/PLAN_INTEGRATION.md), rapport : [integration/RAPPORT.md](integration/RAPPORT.md),
+contrôles : [integration/controles.md](integration/controles.md)) :
+
+- **Refaites** : Expressions personnalisées (fusion des anciennes 02 et 03), Modèles (refonte didactique), Tableaux de bord
+  interactifs (reprend « Comportement au clic », supprimée), Événements ; **créée** : Personnaliser un graphique (Débutant).
+- **Passées en Débutant** : Documents (refaite), Mode Recherche de l'IA (partage ajouté), Importer un fichier Excel ou CSV
+  (sans administration) ; **passée en Avancé** : De Power BI à Metabase, en bonus de fin.
+- **Remontées ou retouchées** : Fonction if et case (raccourci montré), Graphiques trompeurs (passage dans l'interface),
+  Éditeur de colonne calculée (renommée), Comprendre ce qu'est une jointure (renommée, réplique refaite), fins coupées de
+  Réutiliser ses agrégations, Jointure sur une expression, Métriques, Combiner des graphiques ; ordre Infobulles, Mettre en
+  valeur une barre, Année sur l'autre, Figer.
+- **Habillage commun** : chaque vidéo s'ouvre sur sa miniature (titre, pastille de sa playlist ; PNG 1280×720 dans
+  [miniatures/](miniatures/)) et finit sur la même carte « Merci d'avoir regardé ! », au plus 2 s après la dernière parole.
+- **Son** : toutes les vidéos sont en stéréo, à −16 LUFS.
+- Détail par vidéo (fiche, audit, RETEX) : section « Refonte de décembre 2026 » de [RETOUCHES.md](RETOUCHES.md).
+
 ## Playlists
 
-Les 63 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 62 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 21 | 63:15 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 26 | 78:37 |
-| [3-avance/](3-avance/) | Avancé | 16 | 52:23 |
+| [1-debutant/](1-debutant/) | Débutant | 25 | 82:07 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 75:22 |
+| [3-avance/](3-avance/) | Avancé | 17 | 61:08 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.
@@ -74,12 +94,12 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 
 | Avant (`videos_fr/`) | Après (retouche) | Fichier actuel |
 | --- | --- | --- |
-| Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [04 - Éditeur d'expressions Metabase - formatage, fonctions, autocomplétion](2-intermediaire/04%20-%20Éditeur%20d'expressions%20Metabase%20-%20formatage,%20fonctions,%20autocomplétion.mp4) |
-| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [21 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/21%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [16 - Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/16%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [15 - Regroupement temporel Metabase - un filtre pour changer de période](1-debutant/15%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) |
-| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [13 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/13%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Améliorations des visualisations | Figer les lignes et séparer les séries | [17 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/17%20-%20Figer%20lignes%20et%20colonnes,%20séparer%20les%20séries%20dans%20Metabase.mp4) |
+| Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
+| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [18 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [17 - Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/17%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [16 - Regroupement temporel Metabase - un filtre pour changer de période](1-debutant/16%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) |
+| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [14 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Améliorations des visualisations | Figer les lignes et séparer les séries | [13 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) |
 
 ## Contrôles faits
 

@@ -1,0 +1,35 @@
+ 0   0.00   2.68 Voyons comment faire des jointures avec des expressions
+ 1   2.68   3.62 personnalisées.
+ 2   6.22   7.50 Je vous montre.
+ 3   8.10   8.50 Nouveau,
+ 4   8.72   9.74 puis question.
+ 5  10.62  12.50 Je choisis la table Accounts.
+ 6  13.18  14.66 Puis Joindre des données.
+ 7  15.62  16.84 Et People.
+ 8  17.82  19.66 Pour la condition de jointures,
+ 9  19.84  21.22 disons une constante.
+10  22.38  24.78 Je choisis Expression personnalisée.
+11  25.56  26.40 Je tape 1,
+12  26.66  27.78 puis Terminé.
+13  28.94  30.24 À droite aussi.
+14  30.78  32.14 Expression personnalisée.
+15  32.88  33.56 1,
+16  33.98  34.94 1 égale 1.
+17  35.36  36.64 Génial !
+18  36.64  37.30 Mais ici,
+19  37.58  38.68 je clique sur ce 1.
+20  39.16  39.72 Je reviens.
+21  40.10  40.84 Et côté People,
+22  41.24  42.26 une colonne Name.
+23  42.74  43.30 Je la prends.
+24  44.44  44.84 À gauche,
+25  45.28  46.70 je reviens à Accounts.
+26  47.36  49.92 Il n'y a qu'un First Name et un Last Name.
+27  50.96  51.62 Donc,
+28  51.96  53.72 encore une expression personnalisée.
+29  54.88  56.50 Je colle la formule.
+30  56.50  59.26 Un concat de First Name et Last Name.
+31  60.16  61.28 Mettre à jour.
+32  61.90  63.04 Voilà notre condition.
+33  64.08  64.80 Aperçu.
+34  65.64  66.56 La jointure marche.

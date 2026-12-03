@@ -1,0 +1,126 @@
+ 0   0.84   3.46 Voici le tableau de bord des ventes d'une boutique
+ 1   3.46   3.86 en ligne.
+ 2   5.06   6.50 En janvier 2027,
+ 3   6.94   9.76 le chiffre d'affaires bondit de plus de 50%.
+ 4   9.76  11.18 Le panier moyen aussi.
+ 5  11.92  13.78 Que s'est-il passé ce mois-là ?
+ 6  13.78  14.34 Aujourd'hui,
+ 7  14.64  15.24 l'équipe le sait.
+ 8  15.80  16.36 Dans six mois,
+ 9  16.70  18.36 qui s'en souviendra ?
+10  18.36  19.78 Les événements servent à ça.
+11  20.36  21.38 Notez ce qui s'est passé,
+12  21.82  22.64 sur vos graphiques.
+13  23.96  24.64 Au programme,
+14  25.36  27.40 ce qu'est un événement et une chronologie.
+15  27.40  29.42 En créer depuis un graphique.
+16  29.80  31.30 Les gérer depuis une collection.
+17  31.94  33.50 Les afficher sur un tableau de bord.
+18  34.06  35.14 Des idées d'utilisation.
+19  36.84  37.52 Un événement,
+20  37.66  38.40 c'est une date,
+21  38.76  39.24 un nom,
+22  39.58  41.34 une description et une icône.
+23  41.90  44.28 Metabase l'affiche sur les graphiques temporelles.
+24  44.78  46.02 Une icône sous l'axe,
+25  46.16  46.70 à sa date,
+26  47.12  49.08 et une ligne verticale au survol.
+27  49.66  51.80 Les événements sont rangés dans des chronologies,
+28  52.00  53.90 que l'interface appelle aussi timeline.
+29  53.90  55.24 Par exemple,
+30  55.72  56.64 une pour les ventes,
+31  56.80  57.82 une pour les incidents.
+32  58.54  60.60 Une chronologie est rangée dans une collection,
+33  60.98  61.68 comme une question.
+34  62.24  62.50 Ici,
+35  63.10  64.18 événements commerciaux,
+36  64.34  65.08 dans vente.
+37  65.82  66.90 Qui les voit ?
+38  66.90  68.72 Toute personne qui a accès à la collection.
+39  69.36  70.82 Pour en ajouter ou les modifier,
+40  71.32  72.42 il faut pouvoir la gérer.
+41  73.42  75.54 Crayons un événement depuis un graphique.
+42  77.30  78.34 Sur le tableau de bord,
+43  78.74  80.42 je clique sur le titre du graphique.
+44  80.90  81.92 La question s'ouvre.
+45  82.94  84.36 En bas à droite,
+46  85.76  89.12 l'icône calendrier ouvre le panneau des événements.
+47  89.70  92.68 La chronologie événement commerciaux a déjà trois
+48  92.68  93.18 événements.
+49  93.60  94.74 Mais elle est décochée,
+50  95.14  96.44 et rien n'explique janvier.
+51  97.00  99.22 Je clique sur Créer un événement.
+52 100.38 101.42 Le nom,
+53 102.06 103.11 Nouvelle grille tarifaire.
+54 104.64 105.38 La date,
+55 106.18 108.02 le 1er janvier 2027.
+56 108.88 109.86 Une description,
+57 110.46 113.44 hausse des prix d'environ 45%.
+58 115.82 116.86 Une icône,
+59 117.06 118.32 puis Créer.
+60 120.30 122.42 L'événement apparaît sous l'axe.
+61 122.60 123.96 Pile sur le bon de janvier,
+62 124.24 125.18 avec les trois autres.
+63 125.64 127.58 Mais ta base a coché la chronologie.
+64 128.88 129.60 Au survol,
+65 130.00 131.64 son nom et sa date s'affichent.
+66 132.14 133.16 Le titre a changé.
+67 133.62 134.94 La question est modifiée.
+68 134.94 136.74 Pour garder ces événements,
+69 137.02 138.38 y compris sur le tableau de bord,
+70 138.74 139.52 je l'enregistre.
+71 141.12 141.78 Sauf garder,
+72 142.36 143.72 remplacer la question d'origine.
+73 146.12 147.22 Deuxième méthode,
+74 147.74 148.74 depuis la collection.
+75 150.26 151.02 Dans Vente,
+76 151.50 154.78 l'icône calendrier en haut à droite ouvre la chronologie,
+77 155.10 156.94 du plus récent ou plus ancien.
+78 158.10 159.92 J'ajoute promotion de printemps,
+79 160.26 161.50 le 10 mai 2027.
+80 162.40 163.94 Elle explique le pique de mai.
+81 166.22 168.08 Pour corriger un événement,
+82 168.48 169.94 son menu 3 points,
+83 170.34 171.84 puis modifier l'événement.
+84 172.76 173.88 J'ajoute une description,
+85 174.44 177.30 l'icône Avertissement et Mettre à jour.
+86 179.10 180.48 Webinaire annulé,
+87 180.86 181.96 menu 3 points,
+88 182.32 183.90 puis Archiver l'événement.
+89 185.32 186.18 Il est masqué,
+90 186.60 187.26 pas supprimé.
+91 187.88 190.24 Afficher les événements archivés le retrouve.
+92 191.50 193.80 Voyons le résultat sur le tableau de bord.
+93 194.94 196.96 Le chiffre d'affaires affiche ces événements.
+94 198.10 199.10 Le bond de janvier,
+95 199.50 200.26 le pique de mai,
+96 200.70 201.48 le creux de juin.
+97 201.90 202.56 Tout s'explique.
+98 203.48 205.30 Les deux autres graphiques n'en montrent pas.
+99 207.42 209.06 Menu 3 points du tableau de bord,
+100 209.52 210.38 puis événement.
+101 211.50 214.54 Le tirer veut dire sur certains graphiques seulement.
+102 215.22 215.84 Je coche,
+103 216.26 218.36 janvier apparaît sur le panier moyen.
+104 220.04 221.54 Pour un seul graphique,
+105 221.98 223.64 le menu 3 points de sa carte.
+106 224.38 227.14 Ces choix s'effacent si vous rechargez la page.
+107 227.78 229.18 Pour changer ce que tout le monde voit,
+108 229.56 230.68 enregistrez la question.
+109 232.42 234.10 Quels événements notés ?
+110 234.10 235.00 Un lancement de produit,
+111 235.36 235.92 une promotion,
+112 236.52 237.08 un incident,
+113 237.58 238.40 un changement de prix.
+114 239.02 240.38 Une chronologie par sujet,
+115 240.66 241.90 dans la collection de l'équipe,
+116 242.30 243.52 des descriptions courtes.
+117 243.98 244.60 Dans un an,
+118 244.88 246.62 on saura pourquoi la courbe a bougé.
+119 247.32 248.30 En résumé,
+120 248.80 251.22 un événement marque une date sur vos graphiques.
+121 251.22 254.78 Il vit dans une chronologie rangée dans une collection.
+122 255.40 257.72 On le crée depuis un graphique ou une collection,
+123 258.04 260.38 le modifie ou l'archive par son menu.
+124 260.88 261.86 Sur un tableau de bord,
+125 262.20 264.40 le menu 3 points le montrent ou le masque.

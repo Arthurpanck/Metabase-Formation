@@ -1,0 +1,14 @@
+ 0   2.34   6.18 Metabase propose des paramètres SQL et des extraits
+ 1   6.18   6.80 SQL.
+ 2   7.34   8.56 Et les deux se combinent.
+ 3   9.04  12.00 Un extrait SQL peut contenir des paramètres.
+ 4  13.44  15.70 Voici un extrait avec deux paramètres,
+ 5  16.12  17.44 entre doubles à collade.
+ 6  18.54  21.24 J'ajoute l'extrait et je règle ces paramètres.
+ 7  24.22  26.82 La catégorie en filtre de champ.
+ 8  30.00  32.06 La période en regroupement temporel.
+ 9  32.60  34.64 Avec une valeur par défaut si besoin.
+10  37.26  40.82 Chacun devient un widget où mes utilisateurs choisissent
+11  40.82  41.28 leur valeur.
+12  45.70  49.14 L'extrait et ses paramètres se réutilisent dans d
+13  49.14  49.72 'autres requêtes.

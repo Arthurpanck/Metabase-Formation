@@ -1,0 +1,212 @@
+ 0   0.00   2.44 Metabase choisit le graphique pour vous.
+ 1   2.86   5.02 Quelques réglages suffisent pour qu'ils se lisent
+ 2   5.02   5.66 d'un coup d'œil.
+ 3   6.82   7.24 Au programme,
+ 4   7.80   8.58 les réglages,
+ 5   8.88  10.62 puis la mise en forme des nombres,
+ 6  10.96  12.52 des séries et de leurs couleurs,
+ 7  12.94  14.32 des axes et des repères,
+ 8  14.82  18.42 des tableaux selon leurs valeurs et enfin le camembert
+ 9  18.42  18.94 et le nombre.
+10  20.14  20.82 Notre exemple.
+11  21.56  24.62 La revue mensuelle des ventes d'une entreprise construite
+12  24.62  26.50 sur la base d'exemple de Metabase.
+13  27.88  28.90 Première partie.
+14  29.48  31.68 Où sont les réglages ?
+15  31.68  33.54 Voici vente mensuelle,
+16  34.02  36.34 le chiffre d'affaires de chaque mois en barre.
+17  38.52  41.16 Tous les réglages sont derrière la roue dentée,
+18  41.48  42.32 en bas à gauche.
+19  43.44  44.08 Pour des bars,
+20  44.48  45.02 3 onglets,
+21  45.48  45.82 données,
+22  46.42  47.86 affichages et axes.
+23  48.92  50.36 Le bouton visualisation,
+24  50.52  51.24 juste à côté,
+25  51.74  53.04 change de type de graphique.
+26  53.44  54.58 Les onglets s'adaptent.
+27  55.32  56.42 Dans données,
+28  56.84  58.22 chaque série a un menu,
+29  58.64  61.14 son style et le format de ses nombres.
+30  62.48  63.50 Deuxième partie.
+31  64.24  65.30 Le format des nombres.
+32  66.52  67.82 Onglets mis en forme.
+33  68.36  69.62 Le style est surnormal.
+34  70.22  72.26 Choisissons deux vises.
+35  72.36  72.92 Puis,
+36  73.28  74.40 unités de deux vises,
+37  74.74  75.06 euros.
+38  76.28  77.86 Elle s'affiche par son symbole,
+39  78.08  79.28 son code ou son nom,
+40  79.72  80.86 gardant le symbole.
+41  81.58  82.94 Et zéro décimal.
+42  83.48  84.62 Nombre de décimal,
+43  85.02  85.46 zéro.
+44  86.62  89.44 Le style de séparateur propose plusieurs écritures
+45  89.44  91.08 des milliers et des décimales.
+46  92.12  92.46 Attention,
+47  93.04  93.94 c'est un affichage.
+48  94.36  96.42 Métabase ne convertit pas les montains.
+49  98.12 101.02 Ce menu propose aussi multiplier par un nombre,
+50 101.34 102.92 un pré-fixe et un suffixe.
+51 104.32 105.16 Fermons-le,
+52 105.54 107.64 axes et infobules sont en euros.
+53 109.00 109.68 Sauvegarder.
+54 110.30 112.08 En remplissant la question d'origine,
+55 112.54 113.76 elle retrouve son titre.
+56 114.82 116.14 Autre cas courant,
+57 116.68 117.08 un taux.
+58 117.64 118.00 Ici,
+59 118.36 119.92 la part des commandes avec remise.
+60 120.62 123.58 0,12 veut dire 12%.
+61 125.44 126.44 Même chemin.
+62 127.46 128.20 La roue dentée,
+63 128.66 129.62 le menu de la série,
+64 130.04 131.70 puis le style pourcentage.
+65 133.26 136.30 Métabase multiplie par 100 et ajoute le signe.
+66 136.30 139.56 L'axe va de 0 à 15%.
+67 139.56 142.38 Si vos valeurs sont déjà en pourcentage,
+68 142.68 143.98 ajoutez plutôt un suffixe.
+69 145.60 146.28 Sauvegardons.
+70 149.38 150.42 Troisième partie.
+71 151.14 152.64 Les séries et leurs couleurs.
+72 153.70 156.00 Ajoutons une série au graphique des ventes.
+73 156.44 157.76 Le nombre de commande.
+74 158.58 159.70 Une série de plus,
+75 159.92 161.24 c'est un calcul de plus.
+76 162.34 163.32 Dans résumé,
+77 163.72 165.32 ajoutez nombre de lignes,
+78 165.32 166.84 puis visualisez.
+79 167.92 169.64 Deux séries d'échelle très différentes.
+80 171.22 173.36 Métabase ajoute un second taxe,
+81 173.36 173.70 à droite.
+82 176.88 178.10 Dans les réglages,
+83 178.44 181.14 ouvrez le menu de la nouvelle série et renomez la
+84 181.14 182.82 commande.
+85 182.92 184.14 Affichons-là en courbes,
+86 184.42 185.28 sur l'axe de droite.
+87 185.84 187.32 C'est un graphique combiné.
+88 188.24 189.08 Pour une courbe,
+89 189.42 191.92 le menu ajoute la forme et le style de la ligne,
+90 192.30 193.52 sa taille et les points.
+91 194.44 197.24 La première série devient chiffre d'affaires.
+92 198.82 199.92 Pour sa couleur,
+93 200.38 201.48 un clic sur la pastille.
+94 202.02 203.24 Un bleu plus foncé.
+95 204.24 205.64 A gauche de chaque série,
+96 206.10 208.04 la poignée permet de changer leur ordre.
+97 209.14 210.80 La légende reprend les nouveaux noms.
+98 211.34 211.98 Sauvegarder.
+99 215.32 217.44 Avec un regroupement par catégorie,
+100 217.80 219.44 chaque catégorie est une série,
+101 219.74 220.48 avec sa couleur.
+102 222.16 223.68 Dans affichage,
+103 223.98 225.28 choisissez empiler,
+104 225.66 226.56 100%.
+105 227.36 229.68 Chaque mois vaut 100%.
+106 229.68 231.82 On compare la part de chaque catégorie,
+107 232.18 233.10 mois après mois.
+108 234.38 235.14 Sauvegarder.
+109 238.38 239.48 Quatrième partie.
+110 240.24 241.58 Les axes et les repères.
+111 242.92 243.90 Retour aux ventes.
+112 244.66 246.98 Les repères sont dans affichage,
+113 247.36 248.62 la ligne d'objectif.
+114 249.64 250.34 Valeur,
+115 250.54 251.74 20 000 euros par mois.
+116 252.26 252.76 Libélez.
+117 253.32 254.38 Objectif mensuel.
+118 255.46 256.50 Bon à savoir.
+119 257.24 260.02 Une ligne d'objectif peut aussi déclencher une alerte
+120 260.02 260.46 par email.
+121 262.50 264.60 Puis la courbe de tendance.
+122 265.14 266.22 La direction générale.
+123 266.50 266.82 Ici,
+124 267.14 268.30 une hausse régulière.
+125 271.00 273.42 Afficher les valeurs sur les points de données écrit
+126 273.42 274.02 les montants.
+127 274.56 276.32 Certaines évitent l'encombrement.
+128 276.32 278.40 Dans l'onglet axe,
+129 278.88 281.62 renommer l'axe horizontal mois suffit.
+130 282.72 283.64 Pour l'axe vertical.
+131 284.50 285.50 Un libélé à gauche,
+132 286.00 286.74 un autre à droite.
+133 287.56 289.56 La plage automatique et son échelle.
+134 290.14 290.22 Ici,
+135 290.34 290.96 linéaire.
+136 292.02 293.18 Sans la plage automatique,
+137 293.64 295.90 vous fixez vous-même le minimum et le maximum.
+138 296.56 298.42 Pratique pour comparer de graphiques.
+139 301.50 302.22 Sauvegarder.
+140 302.84 304.86 Les réglages restent attachés à la question.
+141 306.42 307.38 Cinquième partie.
+142 308.12 310.54 Les tableaux et la mise en forme conditionnelle.
+143 311.42 313.82 Le catalogue des produits est en tableau.
+144 315.04 316.32 Ces anglais sont colonne,
+145 317.14 319.58 affichage et mise en forme conditionnelle.
+146 320.52 321.52 Dans colonne,
+147 321.82 323.52 un œil masque la colonne.
+148 323.80 324.12 Ici,
+149 324.40 325.20 le fournisseur.
+150 326.24 327.12 Le menu de prix.
+151 327.70 328.24 Activer,
+152 328.48 330.46 afficher un mini diagramme en barre.
+153 331.58 332.50 Juste au-dessus,
+154 332.96 334.78 titre de colonne renomme l'antête.
+155 334.78 336.06 Prix de vente.
+156 336.92 338.60 Chaque prix à sa petite barre.
+157 339.08 340.42 On compare d'un coup d'œil.
+158 341.92 342.48 Anglais,
+159 342.66 344.08 mise en forme conditionnelle.
+160 344.50 345.52 Ajoutez une règle.
+161 345.96 346.52 Colonne,
+162 346.80 346.80 note.
+163 348.26 348.90 Deux styles.
+164 349.60 350.38 Couleurs uniques,
+165 350.62 351.20 sous condition.
+166 351.78 353.02 Ou plages de couleur,
+167 353.46 354.82 du plus petit au plus grand.
+168 355.72 357.38 Si la note est inférieure à 3,
+169 357.94 358.30 rouge.
+170 358.92 360.86 Et mettre en surbriance toute la ligne.
+171 361.56 364.02 Les produits mal notés sautent aux yeux.
+172 366.26 367.14 Deuxième règle.
+173 367.44 368.52 Sur la colonne prix.
+174 369.20 370.12 Une plage de couleur.
+175 370.58 371.98 Du rouge pour les petits prix.
+176 372.36 373.28 Au vert pour les grands.
+177 374.58 376.80 Les règles s'appliquent dans l'ordre de la liste.
+178 377.08 378.26 Celle du haut l'emporte.
+179 378.72 380.46 Et on les réordonne en les glissant.
+180 381.18 381.72 Sauvegarder.
+181 384.62 385.46 Dernière partie.
+182 386.20 389.06 Le camembert et le nombre ont leur propre réglage.
+183 390.16 392.30 Un camembert est sans axe.
+184 393.36 393.88 Deux onglets.
+185 394.32 395.68 Donner et affichage.
+186 396.70 397.36 Dans donner,
+187 397.78 398.82 une couleur par part.
+188 399.48 400.52 Dans affichage,
+189 401.02 401.88 les pourcentages.
+190 402.18 402.50 Ici,
+191 402.78 403.62 sur le graphique.
+192 404.10 406.72 Et le seuil sous lequel les petites parts sont regroupées.
+193 409.66 410.34 Sauvegarder.
+194 411.20 414.60 Notre vidéo camembert lisible dans Metabase détaille
+195 414.60 415.16 ses réglages.
+196 417.70 421.40 La carte nombre elle a un onglet couleur conditionnelle.
+197 422.68 424.04 Ajouter une plage.
+198 424.70 426.14 De 20 000 à 30 000.
+199 426.46 426.82 En vert.
+200 427.48 428.76 Le montant passe au vert.
+201 431.56 432.28 Sauvegarder.
+202 434.68 436.22 Sur le tableau de bord,
+203 436.60 438.34 chaque carte garde ses réglages.
+204 439.12 440.30 En résumé.
+205 440.76 442.80 La roue dentée ouvre les réglages.
+206 443.16 445.14 Et ses onglets dépendent du graphique.
+207 446.04 448.44 Le menu d'une série régle son nom,
+208 448.72 449.12 sa couleur,
+209 449.60 450.90 son type et ses nombres.
+210 451.60 452.18 Affichage,
+211 452.44 453.30 ajoute les repères.

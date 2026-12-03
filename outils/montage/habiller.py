@@ -24,6 +24,8 @@ Ce que fait l'outil, pour une vidéo :
      ensuite à 0) → vidéo → fondu 0,3 s vers la carte de fin officielle « Merci d'avoir regardé ! »
      (outils/montage/carte_fin/carte_fin.png : logo officiel Metabase) → fin à dernière parole + 1,7 à 2,0 s.
      Le niveau sonore n'est pas modifié (le silence ajouté ne change pas la sonie intégrée, −16 LUFS conservés).
+     Sortie toujours en STÉRÉO (`-ac 2`) : une entrée mono est dupliquée sur les deux canaux à −3 dB chacun (règle de
+     ffmpeg), ce qui garde la même sonie intégrée (BS.1770 somme les canaux) ; avant décembre 2026 la sortie restait mono.
      Contrôle automatique : Whisper sur les dernières secondes avant / après (même fin de texte), fin mesurée, LUFS.
   4. Exporte la miniature en PNG 1280×720 (YouTube).
 
@@ -421,7 +423,7 @@ def monter(video, sortie, mini_png, fin_png, pl, threads=0, recap=None):
             '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
     if threads:
         cmd += ['-threads', str(threads)]
-    cmd += ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', sortie]
+    cmd += ['-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2', '-movflags', '+faststart', sortie]   # stéréo (mono dupliqué à −3 dB par canal : même sonie)
     subprocess.run(cmd, check=True)
 
 

@@ -1,0 +1,162 @@
+ 0   3.04   6.28 Vous connaissez Power BI et voulez apprendre Métabase
+ 1   6.28   6.80 ?
+ 2   6.80   7.60 Bienvenue !
+ 3   8.18  10.66 Nous verrons chaque étape d'abord dans Power BI,
+ 4  11.36  13.12 puis son équivalent dans Métabase.
+ 5  14.84  15.66 Pour cela,
+ 6  16.00  17.42 nous accueillons Greg Dekleur,
+ 7  17.64  19.30 grand spécialiste de Power BI.
+ 8  19.80  21.04 Merci à lui pour son aide.
+ 9  24.42  26.92 Greg va d'abord vous montrer comment on travaille
+10  26.92  29.66 dans Power BI avant de passer à Métabase.
+11  29.66  30.90 C'est parti !
+12  38.02  41.12 Power BI se connecte à toutes sortes de sources.
+13  42.14  42.54 Ici,
+14  42.86  45.54 on importe depuis Excel les données d'exemples de
+15  45.54  46.08 Métabase.
+16  47.24  48.96 Le navigateur s'ouvre.
+17  49.38  51.68 On y prévisualise et choisit les tables.
+18  52.60  53.80 On les sélectionne toutes.
+19  54.90  56.20 Au lieu de les charger,
+20  56.68  58.36 on choisit de transformer les données.
+21  58.36  60.86 L'éditeur Power Query s'ouvre.
+22  63.40  64.78 On y nettoie les données.
+23  65.20  67.84 L'icône près d'un nom de colonne change par exemple
+24  67.84  68.50 son type.
+25  69.80  71.56 Et bien d'autres transformations.
+26  72.98  73.54 Ensuite,
+27  73.94  75.38 on ferme et on applique.
+28  75.86  76.96 En quelques secondes,
+29  77.14  78.18 les données sont dans le modèle.
+30  79.42  80.56 Dans Métabase,
+31  81.08  83.40 vos bases connectées sont sous base de données,
+32  83.72  84.10 à gauche.
+33  86.26  87.06 De là,
+34  87.48  89.72 vous consultez les tables brutes de la base.
+35  92.46  94.12 De retour dans Power BI,
+36  94.68  95.82 trois vues principales.
+37  96.92 100.08 La vue modèle montre les tables du modèle sémantique
+38 100.08 100.96 et leurs relations.
+39 102.72 104.18 Pour créer une relation,
+40 104.66 107.14 il suffit de glisser un champ d'une table vers une
+41 107.14 107.36 autre.
+42 109.62 112.78 La vue donnée affiche les données brutes de vos tables.
+43 115.92 116.60 Enfin,
+44 117.08 117.68 la vue rapport.
+45 118.36 120.88 On y glisse des champs sur le canva pour créer des
+46 120.88 121.38 visuels.
+47 122.56 123.86 Dans Métabase,
+48 124.30 125.24 pas de vues séparées.
+49 126.36 126.76 À gauche,
+50 127.22 127.74 des collections,
+51 128.38 129.98 des dossiers pour vous organiser.
+52 131.42 133.56 Vous y rangez question et tableau de bord.
+53 135.02 136.12 Pour créer une requête,
+54 136.66 138.58 question ou bien requête,
+55 138.90 139.38 SQL.
+56 139.38 140.60 Son résultat,
+57 140.94 142.84 Métabase l'appelle une question.
+58 143.30 145.06 L'éditeur permet beaucoup de choses.
+59 146.04 146.96 Prenez une table,
+60 147.42 148.58 puis joignez-en une autre,
+61 148.86 150.14 ici de la même base.
+62 151.80 153.84 Créer une colonne personnalisée.
+63 154.74 157.00 Ajoutez un filtre pour affiner vos données,
+64 157.44 160.34 puis résumé-les et regroupez-les par n'importe quelle
+65 160.34 160.80 colonne.
+66 162.70 166.52 Vous pouvez aussi trier et même fixer une limite de
+67 166.52 166.78 ligne.
+68 168.02 169.68 Cliquez sur Visualiser.
+69 170.22 171.90 Voici le résultat en graphique.
+70 172.64 175.20 Vous pouvez aussi l'afficher sous forme de tableau.
+71 177.32 179.76 Enregistrez-la dans une collection ou directement
+72 179.76 180.90 dans un tableau de bord.
+73 182.12 182.44 Ici,
+74 183.00 184.38 mon super tableau de bord.
+75 189.38 192.78 Power BI choisit un visuel selon les données qu'on
+76 192.78 193.18 y place.
+77 194.12 197.08 Le volet Visualisation permet d'en changer.
+78 197.70 197.90 Bar,
+79 198.36 198.82 tableau.
+80 200.40 203.28 On peut même ajouter des informations au visuel.
+81 204.94 208.34 Qui s'afficheront ensuite dans chaque type de visuel.
+82 211.78 213.18 Dans Métabase,
+83 213.66 215.04 pour changer de Visualisation,
+84 215.26 217.22 cliquez sur Visualisation,
+85 217.22 218.16 Courbe,
+86 218.50 219.22 Camembert,
+87 219.48 219.84 Air,
+88 220.42 222.24 ici Bar Horizontale.
+89 223.04 224.42 Pour la personnaliser,
+90 224.74 226.02 cliquez sur Langrenage.
+91 226.42 229.04 Réglez par exemple la mise en forme des nombres.
+92 233.42 236.36 Changer aussi les libellées et autres réglages.
+93 237.48 239.08 Pour un graphique à votre goût.
+94 243.10 244.34 Dans Power BI,
+95 244.88 247.32 les calculs personnalisés s'écrivent en DAX.
+96 248.16 248.52 Ici,
+97 248.82 251.42 on calcule simplement la moyenne des notes de la table
+98 251.42 252.20 Reviews.
+99 253.52 254.96 On crée cette mesure,
+100 255.34 257.16 puis on l'utilise dans des visuels,
+101 257.38 257.92 comme ici.
+102 261.30 262.50 Puis on trie,
+103 262.94 264.46 pour voir les produits les mieux noter.
+104 266.22 268.76 Métabase a les expressions personnalisées.
+105 269.24 271.14 Des formules pour créer une colonne,
+106 271.38 273.04 filtrer ou résumer vos données.
+107 274.10 275.20 Par exemple,
+108 275.68 276.82 dans la table Orders,
+109 277.54 279.30 créons vite une colonne de prix unitaire.
+110 280.58 282.90 Diviser subtotal par Quantity,
+111 283.30 285.42 nommée la prix unitaire.
+112 286.36 287.66 Et voici le résultat.
+113 288.74 290.58 On les utilise aussi pour résumer.
+114 290.58 293.24 Choisissez Expression personnalisée.
+115 294.22 298.66 Le bouton F ouvre le navigateur de fonction qui les
+116 298.66 299.30 liste toutes.
+117 301.54 304.32 Disons qu'on veut la part des commandes dont le total
+118 304.32 305.28 dépasse 50.
+119 307.40 308.94 On écrit Share,
+120 309.28 310.76 total supérieur à 50.
+121 311.52 312.42 On lui donne un nom.
+122 312.98 314.04 Et voici le résultat.
+123 314.88 317.04 On peut aussi regrouper par Dimensions.
+124 319.18 321.46 Cliquez sur résumer et,
+125 321.90 323.04 sous regrouper par,
+126 323.52 325.36 choisissez la colonne.
+127 325.44 325.78 Ici,
+128 326.10 327.40 la catégorie du produit.
+129 335.64 339.24 Power BI réunit plusieurs visuels sur une page,
+130 339.68 341.48 rapport ou tableau de bord.
+131 343.60 346.62 Et tous ces visuels interagissent entre eux.
+132 348.64 349.48 Dans Metabase,
+133 349.92 350.50 Nouveau,
+134 350.94 351.98 puis Tableau de bord.
+135 352.86 354.86 Nommez-le et choisissez sa collection.
+136 356.34 358.74 Ajoutez ensuite des questions déjà enregistrées.
+137 360.60 362.02 Sélectionnons en plusieurs.
+138 364.50 367.66 Déplacez et redimensionnez facilement les cartes pour
+139 367.66 368.98 composer votre mise en page.
+140 374.80 377.56 Ajoutez aussi une zone de texte,
+141 377.56 379.10 ou un titre,
+142 379.54 380.72 ici vu d'ensemble.
+143 382.18 383.22 Et des filtres,
+144 383.60 385.72 par exemple un filtre en placement,
+145 386.22 388.32 que l'on relit aux cartes du tableau de bord.
+146 393.34 395.26 Pour le rendre interactif,
+147 396.26 397.36 survolez une carte,
+148 398.04 400.06 cliquez sur comportement au clic,
+149 400.88 403.36 puis mettra jour un filtre de tableau de bord.
+150 405.52 407.40 Choisissez le filtre en placement,
+151 407.98 409.46 puis la colonne a filtré.
+152 412.54 413.14 Désormais,
+153 413.54 416.36 un clic sur la carte du monde filtre tout le tableau
+154 416.36 416.64 de bord.
+155 419.16 420.36 Pour creuser,
+156 420.94 421.82 explorez le détail.
+157 422.84 424.28 Cliquez sur un graphique,
+158 424.68 426.52 puis voir ses enregistrements.
+159 427.38 428.06 Et voilà,
+160 428.60 431.12 vous savez refaire dans Metabase ce que vous faisiez
+161 431.12 431.84 dans Power BI.

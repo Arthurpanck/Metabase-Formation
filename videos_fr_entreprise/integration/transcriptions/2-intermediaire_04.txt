@@ -1,0 +1,32 @@
+ 0   0.00   1.30 Dans vos questions Metabase,
+ 1   1.68   3.36 vous pouvez créer des agrégations,
+ 2   4.26   7.84 puis les réutiliser dans d'autres agrégations ou des
+ 3   7.84   9.12 expressions personnalisées.
+ 4  10.98  13.02 Voici une question sur les commandes,
+ 5  13.86  16.28 avec un total et une date de commande.
+ 6  18.40  20.46 Je clique sur Résumé.
+ 7  22.62  24.16 Je choisis Somme 2,
+ 8  24.52  25.40 puis Total.
+ 9  27.18  28.84 Par date de commande,
+10  28.88  29.36 au mois.
+11  31.04  31.90 Et voilà,
+12  32.28  32.98 pour chaque mois,
+13  33.40  34.50 le total des commandes.
+14  37.44  39.92 J'ajoute un second niveau d'agrégation.
+15  41.10  43.16 Le maximum de la somme du total.
+16  45.86  46.78 Par année.
+17  48.62  51.70 Je vois ainsi le meilleur mois de vente de chaque
+18  51.70  52.00 année.
+19  55.62  58.52 Je peux aussi créer une colonne personnalisée.
+20  60.26  62.10 J'y écris une condition.
+21  63.16  64.76 Avec ma colonne Somme de total.
+22  66.34  68.50 Et si elle est supérieure à 5000 ?
+23  69.36  69.72 Alors,
+24  70.16  71.30 c'est un super mois.
+25  72.72  73.32 Sinon,
+26  73.62  74.96 c'est juste bof.
+27  77.58  79.14 Je la nomme Evaluation.
+28  82.40  83.52 Pour chaque mois,
+29  83.88  85.80 j'obtiens une évaluation de ses résultats.
+30  88.24  91.52 Voilà comment réutiliser vos agrégations dans d'autres
+31  91.52  94.24 agrégations ou dans des colonnes personnalisées.

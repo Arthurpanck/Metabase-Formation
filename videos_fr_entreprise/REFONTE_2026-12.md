@@ -85,17 +85,19 @@ La playlist Débutant refaite (21 vidéos, branche `claude/charming-shannon-pidr
 | A1 | audit lisibilité + logos + QA : R1, R2 | `claude/audit-a1-r1-r2` | lancée |
 | A2 | audit : R3, R4, R5 | `claude/audit-a2-r3-r4-r5` | lancée |
 | A3 | audit : L2 (4 vidéos) + F2 (6 retouches) | `claude/audit-a3-l2-f2` | lancée |
-| intégration | fusion des branches, habillage des livraisons, suppression de la 22, nouvel ordre, renvois, playlists, README, RETEX | chef d'orchestre | à la fin |
+| intégration | fusion des branches, habillage des livraisons, suppression de la 22, nouvel ordre, renvois, playlists, README, RETEX | `claude/integration-refonte-2026-12` | **terminée** |
 
 ### Vague 3 (2 décembre au soir)
 
 | Lot | Session | Branche | État |
 |---|---|---|---|
 | R6, F1, F2, A1 | Modèles (10:33), habillage (46 vidéos), retouches légères, audit R1-R2 | fusionnées dans `claude/clever-brahmagupta-epk2hx` | terminées |
-| A2b | reprise de A2 (coupée) : Événements, Personnaliser, Documents | `claude/audit-a2-r3-r4-r5` | terminée, fusionnée (QA indépendante coupée par le plafond d'usage : reprise par les QA globales) |
-| A3b | reprise de A3 (coupée) : CSV, if/case, Trompeurs, Recherche, 6 retouches F2 | `claude/audit-a3-l2-f2` | terminée, fusionnée |
-| A4 | audit des anciennes Intermédiaire 01, 12-19 (habillées) | `claude/audit-a4-intermediaire` | terminée, fusionnée |
-| A5 | audit Avancé 01-08 (habillées) | `claude/audit-a5-avance-1` | terminée, fusionnée |
-| A6 | audit Avancé 09-16 (habillées) | `claude/audit-a6-avance-2` | terminée, fusionnée |
-| intégration | habillage des refontes, ordre, suppressions, renvois, playlists, README, RETEX | `claude/integration-refonte-2026-12` | lancée (3 décembre, 02:31) |
-| QA globale | une par playlist assemblée (méthode `maj_debutant/qa-globale.md`) | — | après l'intégration (accord de l'utilisateur : 4 sessions de réserve) |
+| A2b | reprise de A2 (coupée) : Événements, Personnaliser, Documents | `claude/audit-a2-r3-r4-r5` | fusionnée |
+| A3b | reprise de A3 (coupée) : CSV, if/case, Trompeurs, Recherche, 6 retouches F2 | `claude/audit-a3-l2-f2` | fusionnée |
+| A4 | audit des anciennes Intermédiaire 01, 12-19 (habillées) | `claude/audit-a4-intermediaire` | fusionnée |
+| A5 | audit Avancé 01-08 (habillées) | `claude/audit-a5-avance-1` | fusionnée |
+| A6 | audit Avancé 09-16 (habillées) | `claude/audit-a6-avance-2` | fusionnée |
+| intégration | habillage des refontes, ordre, suppressions, renvois, playlists, README, RETEX | `claude/integration-refonte-2026-12` | **terminée** (3 décembre) : Débutant 25, Intermédiaire 20, Avancé 17 ; rapport [integration/RAPPORT.md](integration/RAPPORT.md), contrôles [integration/controles.md](integration/controles.md) |
+| QA-D | QA globale Débutant (25), méthode `maj_debutant/qa-globale.md` | `claude/qa-globale-debutant` | lancée |
+| QA-I | QA globale Intermédiaire (20) | `claude/qa-globale-intermediaire` | lancée |
+| QA-A | QA globale Avancé (17) | `claude/qa-globale-avance` | lancée |

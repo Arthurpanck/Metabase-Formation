@@ -1,0 +1,121 @@
+ 0   0.00   4.02 Tableau de bord interactif Du chiffre global au détail
+ 1   4.02   7.94 en quelques clics Suivons clair responsable commercial
+ 2   7.94  10.76 qui part de la vue d'ensemble pour comprendre ses
+ 3  10.76  14.16 ventes 6 fonctions vont l'aider Exploration,
+ 4  14.60  15.58 filtrage croisé,
+ 5  15.78  16.84 filtre lié,
+ 6  17.22  18.82 destination personnalisée,
+ 7  19.24  23.36 carte de lien et application des filtres Première
+ 8  23.36  27.42 fonction sans réglage Explorer un graphique Point
+ 9  27.42  30.64 et bar sont cliquables Pour une question ponctuelle
+10  30.64  33.80 sans toucher au tableau de bord Il faut le droit de
+11  33.80  38.16 créer des requêtes Bon à savoir Sur une question SQL,
+12  38.60  42.66 l'exploration est plus limitée Voici pilotage commercial
+13  44.90  49.74 Novembre est le meilleur mois Je clique sur le point
+14  49.74  54.34 de novembre Le menu d'exploration s'ouvre Au menu,
+15  54.78  58.48 voir ses enregistrements zoomés par semaine ou ventiler
+16  58.48  64.76 par Je choisis ventiler par puis la catégorie du produit
+17  66.00  69.32 Une nouvelle question s'ouvre Le chiffre d'affaires
+18  69.32  73.74 de novembre par catégorie Gadget en tête La flèche
+19  73.74  77.30 de retour ramène au tableau de bord Qui n'a pas changé
+20  77.30  79.64 Même geste,
+21  79.64  82.98 autre option Voir ses enregistrements affiche les
+22  82.98  87.52 commandes de novembre Pratique pour vérifier un chiffre
+23  87.52  92.66 avant de le présenter Retour au tableau de bord Troisième
+24  92.66  96.63 option Voir ce mois par semaine zoom sur novembre
+25  97.16  98.34 La baisse finale,
+26  98.84 102.70 la dernière semaine est incomplète Retour au tableau
+27 102.70 106.36 de bord Deuxième fonction,
+28 106.84 110.40 le filtrage croisé Un clic sur un graphique met à
+29 110.40 113.42 jour un filtre Utile quand un graphique sert aussi
+30 113.42 115.18 de sélecteur Categorie,
+31 115.54 115.82 région,
+32 116.16 120.70 le filtre doit déjà exister Bon à savoir Une même
+33 120.70 123.28 carte peut mettre à jour plusieurs filtres à la fois
+34 123.28 127.16 Ce réglage se fait en mode édition Je clique sur le
+35 127.16 131.02 crayon Sur le graphique par catégorie Je clique sur
+36 131.02 136.24 l'icône comportement au clic Le panneau montre l'action
+37 136.24 138.48 de chaque carte Par défaut,
+38 138.88 144.88 ouvrir le menu d'exploration détaillé Je choisis Mettre
+39 144.88 150.06 à jour un filtre de tableau de bord Puis le filtre
+40 150.06 150.68 à piloter,
+41 150.94 156.50 catégorie Et la colonne qui lui donne sa valeur Terminé,
+42 156.90 163.00 puis sauvegarder Le réglage est en place Testons Je
+43 163.00 169.00 clique sur la barre Gizmo Le filtre affiche catégorie
+44 169.90 175.90 Gizmo Et toutes les cartes se mettent à jour Le graphique,
+45 175.92 176.26 lui,
+46 177.22 180.70 reste complet Il n'est pas relié au filtre Il sert
+47 180.70 184.88 de sélecteur Un second clic sur Gizmo retire le filtre
+48 184.88 189.02 Tout revient comme avant La carte des états est réglée
+49 189.02 191.14 de la même façon Sur le filtre,
+50 191.38 196.52 état Elle va nous servir Troisième fonction Les filtres
+51 196.52 200.90 liés Un filtre limite les choix d'un autre Par exemple,
+52 201.30 204.78 les villes de l'état choisi Finis les listes interminables
+53 204.78 208.68 et les combinaisons vides Bon à savoir Cela ne fonctionne
+54 208.68 212.42 pas avec une colonne personnalisée ou un résumé Pour
+55 212.42 212.88 l'instant,
+56 213.04 219.98 dans ville Je tape A Metabase propose des villes de
+57 219.98 225.92 tous les états Lions villes à état Mode édition Puis
+58 225.92 232.26 clique sur le filtre ville Onglet filtre lié J'active
+59 232.26 237.36 état Les villes proposées dépendront de l'état Terminé
+60 237.36 243.78 Puis sauvegarder Je descends jusqu'à la carte et clique
+61 243.78 249.92 sur le Texas Le filtre état passe au Texas Je retape
+62 249.92 251.78 A dans ville Cette fois,
+63 252.06 256.96 seul les villes du Texas apparaissent Je choisis A
+64 256.96 260.38 bilaine Tout le tableau de bord se resserre sur cette
+65 260.38 265.70 ville Je retire la ville Le Texas reste sélectionné
+66 265.70 269.28 Une condition Des colonnes reliées dans les données
+67 269.28 269.96 Ici,
+68 270.24 274.62 la table des clients Quatrième fonction La destination
+69 274.62 279.22 personnalisée Le clic ouvre un autre contenu Parfait
+70 279.22 281.92 pour passer d'une liste à une fiche détaillée Avec
+71 281.92 285.30 la valeur cliquée et les filtres en cours Bon à savoir
+72 285.30 290.40 Une URL externe s'ouvre dans un nouvel onglet du navigateur
+73 290.40 298.12 Mode édition Sur meilleur produit L'icône comportement
+74 298.12 300.72 Au clic Sur un tableau,
+75 300.94 304.10 chaque colonne a son propre comportement Je choisis
+76 304.10 306.44 celle du produit Puis,
+77 306.74 309.60 allez vers une destination personnalisée Tableau de
+78 309.60 309.82 bord,
+79 310.20 315.12 question ou URL Ce sera un tableau de bord Dans équipe
+80 315.12 319.66 commerciale Fiche produit On peut même viser un onglet
+81 319.66 320.86 précis Ici,
+82 321.48 326.52 vente Reste à transmettre des valeurs Le filtre produit
+83 326.52 331.20 reçoit la colonne du produit cliquée Et le filtre
+84 331.20 334.38 état reprend la valeur du filtre état de ce tableau
+85 334.38 337.88 de bord Terminé,
+86 337.88 343.30 sauvegarder Les produits deviennent des liens Le Texas
+87 343.30 347.26 est toujours choisi Je clique sur aérodynamique linen
+88 347.26 352.46 coat La fiche produit s'ouvre sur l'onglet vente Filtré
+89 352.46 357.16 sur ce produit et sur le Texas Les avis des clients
+90 357.16 358.42 sont dans l'onglet voisin,
+91 358.64 364.42 avis Cinquième fonction Les cartes de liens posées
+92 364.42 368.40 sur la page vers un autre contenu Elles guide la navigation
+93 368.40 372.22 Vu d'ensemble rapport voisin Mais sans transmettre
+94 372.22 376.40 de filtre Bon à savoir Une carte de lien peut aussi
+95 376.40 379.22 pointer vers une adresse web Sur la fiche,
+96 379.42 383.22 ajoutons un retour Mode édition Icon de lien,
+97 383.66 389.62 puis lien Je tape pilotage Et je choisis pilotage
+98 389.62 396.62 commercial Sauvegarder La carte de lien est en place
+99 399.14 403.24 Un clic et Claire retrouve son tableau de bord pilotage
+100 403.24 409.50 commercial Le Texas est resté choisi Metabase retient
+101 409.50 411.92 vos derniers filtres La carte de lien,
+102 412.10 412.42 elle,
+103 412.74 417.24 n'a rien transmis Sixième fonction L'application des
+104 417.24 418.92 filtres Par défaut,
+105 419.18 422.44 chaque choix relance tout Sur un gros tableau de bord,
+106 422.78 425.04 désactivez-la Vous réglez vos filtres,
+107 425.20 429.64 puis un clic sur appliquer Bon à savoir Ce réglage
+108 429.64 432.90 ne concerne que ce tableau de bord Dans le menu au
+109 432.90 439.80 trois points Modifiez les paramètres Je désactive
+110 439.80 445.75 appliquer automatiquement les filtres Dans catégorie
+111 446.98 448.68 Je coche Widget,
+112 448.96 452.98 puis ajoutez un filtre Les cartes ne bougent pas En
+113 452.98 453.20 bas,
+114 453.44 457.08 un bouton appliquer apparaît Je clique Tout se met
+115 457.08 461.48 à jour d'un coup En résumé L'exploration,
+116 461.82 465.04 le filtrage croisé et les filtres liés Pour comprendre
+117 465.04 468.60 et piloter la page Les destinations et les cartes
+118 468.60 471.96 de lien pour naviguer Et appliquer pour les gros tableaux
+119 471.96 475.14 de bord À vous de jouer Rendez vos tableaux de bord
+120 475.14 476.06 interactifs

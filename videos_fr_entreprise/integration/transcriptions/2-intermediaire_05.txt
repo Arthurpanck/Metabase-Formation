@@ -1,0 +1,96 @@
+ 0   0.00   2.24 Sur Excel ou Google Sheets,
+ 1   2.58   5.34 vous avez sans doute déjà utilisé « Recherche V »
+ 2   5.34   7.00 ou « Recherche X ».
+ 3   7.58   8.26 Sans le savoir,
+ 4   8.78  11.34 vous faisiez en fait une jointure de base de données.
+ 5  12.66  15.12 Voyons comment marche « Recherche X »,
+ 6  15.12  17.96 en quoi c'est une simple jointure et comment créer
+ 7  17.96  19.36 cette jointure dans une base.
+ 8  21.78  23.66 Prenons ces deux tables en exemple.
+ 9  24.74  25.14 À gauche,
+10  25.62  26.66 la liste des commandes.
+11  26.96  27.38 À droite,
+12  27.84  28.50 celle des produits.
+13  29.70  31.76 Chaque commande porte sur un produit,
+14  32.12  33.12 en quantité variable.
+15  34.20  36.30 On veut le total de chaque commande.
+16  36.94  37.66 Le résultat,
+17  38.08  38.94 une autre feuille,
+18  39.22  39.82 comme celle-ci.
+19  40.56  43.20 Ces deux feuilles ont des données en commun qui relient
+20  43.20  44.62 produit et commande.
+21  46.10  47.24 Pour chaque total,
+22  47.72  49.56 on cherche le produit dans la feuille produit,
+23  50.12  50.94 on lit son prix,
+24  51.48  53.28 puis on le multiplie par la quantité.
+25  55.28  58.38 C'est ce qu'il faut indiquer à « Recherche X ».
+26  59.54  60.00 D'abord,
+27  60.44  61.24 la valeur à chercher.
+28  61.82  62.10 Puis,
+29  62.52  63.08 ou la chercher.
+30  63.70  65.06 La colonne ID produit.
+31  65.76  66.08 Enfin,
+32  66.58  67.72 quoi renvoyer ?
+33  67.72  67.98 Ici,
+34  68.34  69.04 la colonne prix.
+35  69.50  72.18 « Recherche X » parcourt la colonne jusqu'à trouver
+36  72.18  73.14 cette idée produit.
+37  74.06  75.36 Une fois l'idée trouvée,
+38  75.72  77.36 elle renvoie le prix de la même ligne.
+39  79.40  82.44 Ce résultat est inséré dans notre feuille des totos.
+40  84.34  85.80 Multiplié par la quantité,
+41  86.20  87.44 il donne le total commande.
+42  88.28  90.22 On répète pour la deuxième commande,
+43  90.24  91.50 puis pour toutes les autres.
+44  94.74  95.96 En base de données,
+45  96.34  98.46 cette opération se fait par une jointure.
+46  99.62 101.94 Une jointure fait comme Recherche X,
+47 102.26 103.44 mais sur toute la table.
+48 104.82 105.48 En coulisses,
+49 105.76 107.12 elle traite chaque commande,
+50 107.18 108.28 tout comme Recherche X.
+51 109.52 112.64 Voici une base avec les mêmes tables que nos feuilles.
+52 113.62 116.56 Voyons d'abord l'éditeur de requêtes de métabase,
+53 116.72 119.20 puis cette jointure en requêtes SQL.
+54 120.28 121.20 À gauche,
+55 121.70 122.66 les deux tables à joindre.
+56 123.60 124.62 Commande et produit.
+57 125.26 125.70 À droite,
+58 126.10 126.56 la condition.
+59 127.66 129.76 On compare leur colonne ID produit.
+60 131.90 132.58 Puis,
+61 132.76 133.98 une colonne personnalisée.
+62 134.86 136.46 Le prix fois la quantité.
+63 137.04 138.04 Nommée total.
+64 141.04 142.86 On clique sur Visualiser.
+65 143.86 145.92 Même résultat qu'avec Recherche X,
+66 146.10 146.96 tiré de la base.
+67 148.16 149.28 Cet éditeur est pratique,
+68 149.78 150.98 mais la langue des bases,
+69 151.12 151.98 c'est le SQL.
+70 153.24 153.98 En SQL,
+71 154.40 155.22 ça donne ceci.
+72 155.46 156.46 Il y a trois parties.
+73 157.22 157.60 D'abord,
+74 157.92 159.28 on choisit les colonnes utiles.
+75 159.76 160.00 ID,
+76 160.40 161.08 commande,
+77 161.22 161.76 quantité,
+78 162.14 162.38 etc.
+79 162.86 163.04 Puis,
+80 163.22 165.24 on multiplie le prix par la quantité,
+81 165.24 166.50 sous le nom Total.
+82 167.56 168.16 Enfin,
+83 168.82 170.42 Left Join crée la jointure,
+84 171.16 173.24 en indiquant les colonnes à faire correspondre.
+85 173.70 175.50 ID produit dans les deux tables.
+86 176.88 178.48 Il existe d'autres jointures.
+87 178.96 181.42 Celle-ci est une jointure externe gauche.
+88 182.60 183.86 Comme avec Recherche X,
+89 184.30 186.60 la jointure relie une colonne de chaque table,
+90 186.96 189.46 puis on sélectionne les valeurs utiles à la suite.
+91 191.42 194.50 Une base brille surtout sur les calculs complexes
+92 194.50 195.60 et les gros volumes.
+93 196.78 199.88 Le but était de montrer le principe d'une jointure.
+94 200.38 202.46 Rien de très différent de ce que vous faites déjà
+95 202.46 204.14 dans Excel ou Google Sheets.

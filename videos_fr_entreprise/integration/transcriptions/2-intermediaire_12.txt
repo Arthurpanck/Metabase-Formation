@@ -1,0 +1,92 @@
+ 0   3.50   4.76 Bonjour à tous.
+ 1   5.28   7.70 Voyons comment comparer des périodes de temps dans
+ 2   7.70   8.30 Metabase.
+ 3   8.94  11.10 Voici quelques représentations possibles.
+ 4  12.42  14.14 La tendance récente,
+ 5  14.42  17.74 un tableau d'évolution ou un graphique sur un an.
+ 6  18.92  21.78 Je vais vous montrer comment construire ce graphique.
+ 7  22.24  23.56 Chaque mois de cette année,
+ 8  25.18  28.24 comparé au même mois,
+ 9  28.58  29.20 un an plus tôt.
+10  29.68  30.48 Les bars vertes,
+11  30.62  31.22 c'est cette année.
+12  31.68  32.16 Et les roses,
+13  32.48  33.12 il y a un an.
+14  37.02  39.46 J'utilise la base d'exemple de Metabase.
+15  39.90  40.74 Suivez avec moi.
+16  42.14  44.92 Je crée une question sur la table des commandes.
+17  47.76  49.68 Et je calcule la somme du total.
+18  50.30  53.30 Par date de création au mois.
+19  54.40  55.34 Voyons la perçue.
+20  55.90  58.34 Un tableau avec une ligne agrégée par mois.
+21  60.54  63.60 C'est la forme à donner à vos données avant de construire
+22  63.60  64.74 un graphique sur un an.
+23  68.76  71.50 Pour voir les deux périodes sur un même graphique,
+24  72.52  77.20 il faut une colonne pour chacune d'elles dans le tableau.
+25  80.50  81.60 Voici l'astuce.
+26  82.20  83.00 Dans résumé,
+27  83.40  85.28 j'ajoute une expression personnalisée.
+28  87.38  88.50 J'écris offset,
+29  89.00  90.52 appliqué à la somme de total.
+30  93.64  95.30 Je la nomme il y a un mois.
+31  97.98 100.58 Je valide et j'actualise.
+32 100.86 102.22 Voici une nouvelle colonne,
+33 102.58 105.14 la somme du total décalée d'une ligne.
+34 106.64 109.74 Chaque cellule reprend la somme du total décalée de
+35 109.74 110.28 moins un,
+36 110.70 112.74 c'est-à-dire celle du mois précédent.
+37 115.42 116.26 Bien sûr,
+38 116.68 118.62 je peux décaler du nombre de mois voulus.
+39 119.38 121.78 Si moins un donne le mois précédent.
+40 124.34 126.44 Moins douze donnent le même mois.
+41 127.42 128.08 Un an plus tôt.
+42 128.46 130.22 Je la renomme il y a un an.
+43 130.88 132.16 Et je mets à jour.
+44 133.78 134.74 Dans l'aperçu,
+45 135.12 135.80 rien de parlant.
+46 136.32 136.98 Il est trop petit.
+47 138.88 140.76 Je passe donc en visualisation,
+48 141.14 142.92 puis je bascule vers le tableau.
+49 144.74 145.38 Voilà.
+50 145.96 147.62 Regardez avril 2026.
+51 148.18 149.62 Ça va leur réel et,
+52 149.76 150.86 dans la colonne voisine,
+53 151.30 152.62 celle d'avril 2025.
+54 158.34 158.78 Bien,
+55 159.14 159.82 on y est presque.
+56 160.28 161.28 Il manque une chose.
+57 161.76 163.36 Je ne veux pas tout l'historique.
+58 166.84 168.94 Je veux seulement les mois de cette année,
+59 169.24 170.38 face à ceux de l'an passé.
+60 172.32 175.56 Je retourne dans l'éditeur et j'ajoute un filtre sur
+61 175.56 176.68 la date de création,
+62 177.78 179.06 période actuelle,
+63 179.60 180.76 l'année,
+64 183.50 184.58 point clé.
+65 185.28 188.32 Ce filtre doit venir après le bloc résumé.
+66 189.16 190.66 Si j'ajoute ce filtre avant,
+67 191.04 194.08 il restreint juste les données de départ et le décalage
+68 194.08 196.56 ne trouvera aucune donnée pour l'année précédente.
+69 200.66 202.96 Je clique donc sur visualiser,
+70 203.36 204.58 puis je passe en barre.
+71 209.72 211.84 Encore quelques réglages avant que ce soit prêt.
+72 212.38 214.46 Un détail qui passe facilement inaperçu.
+73 219.02 221.78 Metabase peut séparer l'axe si les séries sont très
+74 221.78 222.32 éloignées.
+75 222.78 223.52 Pour comparer,
+76 223.80 224.78 il faut la même échelle.
+77 227.00 228.42 Dans les options des bars,
+78 228.84 229.72 onglet des axes,
+79 230.22 233.22 je désactive donc la séparation de l'axe des ordonnées.
+80 235.52 237.92 Je renomme aussi la série de l'année en cours.
+81 238.70 240.96 Somme de totale devient cette année.
+82 244.74 246.76 Je change aussi l'ordre des séries.
+83 247.46 250.22 Les bars d'il y a un an doivent passer avant celle
+84 250.22 250.88 de cette année.
+85 257.16 259.54 Et voilà un graphique d'une année sur l'autre.
+86 261.14 262.06 En résumé.
+87 262.64 265.04 Une expression personnalisée offset,
+88 265.72 267.50 un filtre sur cette année,
+89 267.98 269.60 et des réglages du graphique.
+90 270.26 271.86 Et voici le résultat final.
+91 272.42 273.18 A bientôt !

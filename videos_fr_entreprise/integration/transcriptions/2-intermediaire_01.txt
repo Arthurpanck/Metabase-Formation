@@ -1,0 +1,211 @@
+ 0   0.00   1.06 Dans Metabase,
+ 1   1.46   2.84 une expression personnalisée,
+ 2   3.06   3.98 c'est une formule,
+ 3   4.26   5.24 comme dans un tableur.
+ 4   5.76   8.60 Elle calcule une nouvelle valeur à partir de vos colonnes
+ 5   8.60   9.74 à chaque exécution,
+ 6   9.92  11.58 sans rien modifier dans la base.
+ 7  12.46  13.92 À quoi ça le veut-elle ?
+ 8  13.92  14.32 D'abord,
+ 9  14.56  15.22 à calculer.
+10  15.60  16.12 Un ratio,
+11  16.56  17.46 un pourcentage,
+12  17.68  18.14 un montant.
+13  18.76  19.16 Ensuite,
+14  19.52  22.42 à appliquer une logique si-alors pour classer vos
+15  22.42  23.44 lignes en catégorie.
+16  24.24  25.54 À travailler le texte.
+17  25.90  26.52 Assembler,
+18  26.98  27.52 nettoyer,
+19  27.98  28.64 chercher un mot.
+20  28.64  31.66 Et à filtrer ou résumer sur mesure,
+21  32.08  33.58 là où les menus ne suffisent pas.
+22  34.40  36.74 On écrit une expression à trois endroits.
+23  37.28  39.82 Une colonne personnalisée calcule une valeur pour
+24  39.82  40.44 chaque ligne.
+25  41.00  42.28 Ce n'est pas une agrégation.
+26  42.78  45.06 Elle s'utilise ensuite comme les autres colonnes.
+27  45.32  46.20 Dans un graphique,
+28  46.44  47.86 un filtre ou un résumé.
+29  48.56  51.56 Un filtre personnalisé répond par vrai ou faux,
+30  51.88  53.80 pour garder ou écarter une ligne.
+31  54.48  57.40 Et une agrégation personnalisée calcule un résultat
+32  57.40  57.88 par groupe.
+33  57.88  59.18 Un décompte,
+34  59.26  59.88 une somme,
+35  60.12  60.52 une part.
+36  61.30  61.70 Et aussi,
+37  62.26  63.74 comment bien écrire une expression,
+38  64.28  66.96 les erreurs fréquentes et un récapitulatif.
+39  67.78  68.58 Première partie,
+40  69.28  70.60 la colonne personnalisée.
+41  71.06  72.82 Partons de la table Orders,
+42  73.10  74.00 dans l'éditeur.
+43  74.48  76.98 Nous voulons le taux de remise de chaque commande.
+44  77.40  79.52 Cliquez sur colonne personnalisée.
+45  79.98  81.70 L'éditeur d'expression s'ouvre.
+46  82.46  83.14 Tapez un crochet.
+47  83.76  85.82 Metabase propose les colonnes.
+48  85.94  86.50 Discount.
+49  86.50  88.40 Et table pour valider.
+50  88.94  91.70 Puis diviser par et sub-total.
+51  92.20  93.62 Le montant hors-taxe.
+52  94.24  95.46 Donnez lui un nom clair.
+53  96.16  96.92 Taux de remise.
+54  97.44  98.56 Puis terminer.
+55  99.40 100.12 Visualiser.
+56 100.82 103.00 La nouvelle colonne apparaît dans le tableau.
+57 104.08 105.80 Mais beaucoup de cellules sont vides.
+58 106.34 107.70 Ces commandes n'ont pas de remise.
+59 108.18 111.02 Et une valeur vide dans un calcul donne un résultat
+60 111.02 111.32 vide.
+61 111.94 112.52 Corrigeant.
+62 112.52 114.34 Retour dans l'éditeur,
+63 114.68 117.32 puis clique sur notre colonne.
+64 117.32 120.24 On entoure discount de coalesce.
+65 120.24 120.92 Avec zéro.
+66 121.36 122.78 La remise si elle existe.
+67 123.36 124.14 Sinon zéro.
+68 124.70 125.44 Mettre à jour.
+69 126.04 126.80 On visualise.
+70 127.48 128.86 Plus aucune cellule vide.
+71 130.26 132.04 Le résultat est une fraction.
+72 132.78 134.22 Dans les réglages de la colonne,
+73 134.62 136.70 choisissez le style pourcentage.
+74 138.34 140.48 Voilà un taux de remise lisible.
+75 140.48 142.48 Pour chaque commande.
+76 142.48 143.28 Deuxième partie.
+77 143.94 145.40 Bien écrire une expression.
+78 146.14 147.32 Nouvelle colonne.
+79 147.32 149.38 Nous voulons classer les commandes en petite,
+80 150.36 151.74 moyenne et grande.
+81 152.46 152.80 En bas,
+82 153.16 155.86 des raccourcis comme combiner des colonnes écrivent
+83 155.86 157.08 l'expression à votre place.
+84 157.78 158.04 Ici,
+85 158.38 158.94 écrivons-là.
+86 159.46 160.24 Tapper C,
+87 160.54 160.78 A.
+88 161.36 162.94 Function et colonne s'affichent.
+89 163.12 163.86 Avec leur type.
+90 164.54 165.10 Continuer.
+91 165.52 166.12 Caïs.
+92 166.50 167.36 Une parenthèse.
+93 167.90 169.20 Et l'aide rappelle ses arguments.
+94 169.20 170.44 Une condition,
+95 170.92 172.46 puis la valeur à renvoyer.
+96 173.08 174.48 Les colonnes vont entrecrocher.
+97 175.10 176.74 Si ce ptotal dépasse 100,
+98 177.12 177.48 grande.
+99 178.36 178.80 Sinon,
+100 179.12 179.86 au-dessus de 50,
+101 180.56 181.12 moyenne.
+102 182.02 182.42 Erreur.
+103 182.78 183.82 Colonne inconnue,
+104 184.18 184.66 moyenne.
+105 185.22 185.92 Sans guillemets,
+106 186.32 188.46 métabase cherche une colonne de ce nom.
+107 189.12 191.10 Le texte se met entre guillemets droit.
+108 191.86 192.88 L'erreur disparaît.
+109 193.38 193.80 Et sinon,
+110 194.22 194.40 petite.
+111 195.20 196.00 L'ordre compte.
+112 196.00 198.64 La première condition vraie l'emporte.
+113 199.38 202.18 Le seuil de 100 vient donc avant celui de 50.
+114 202.96 205.86 Le bouton auto-format range l'expression sur plusieurs
+115 205.86 206.34 lignes.
+116 206.94 207.62 Plus lisible.
+117 208.32 209.02 En cas de doute,
+118 209.40 210.68 survolez l'icône F.
+119 211.14 213.76 C'est le navigateur de fonction qui les décrit toutes.
+120 214.78 216.92 Nommons la colonne taille de commande.
+121 217.04 218.32 Puis terminez.
+122 219.28 220.20 Troisième partie.
+123 220.88 222.26 Le filtre personnalisé.
+124 222.70 224.12 Nous voulons les grosses commandes.
+125 224.12 225.56 Plus de 100 de total.
+126 225.88 227.48 Ou plus de 4 articles.
+127 228.28 229.60 Avec le filtre habituel,
+128 229.90 232.10 ajoutons total supérieur à 100.
+129 236.04 238.60 Puis quantity supérieur à 4.
+130 243.72 245.00 On visualise.
+131 245.76 247.34 Mettre 2 filtres se cumule.
+132 247.84 250.32 Métabase ne garde que les commandes qui remplissent
+133 250.32 251.24 les 2 conditions.
+134 252.06 252.88 C'est un E.
+135 254.98 256.84 Pour 1 ou...
+136 256.84 257.62 Suprimons-les.
+137 258.02 259.06 Puis filtre.
+138 259.82 261.20 Expression personnalisée.
+139 262.20 264.92 Ce filtre doit répondre par vrai ou faux.
+140 266.80 268.14 Total supérieur à 100.
+141 268.54 270.94 Or quantity supérieur à 4.
+142 271.30 272.82 Chacun entre parenthèses.
+143 273.34 273.88 Terminé.
+144 274.38 275.12 Visualiser.
+145 276.50 278.28 Voici des commandes de moins de 100.
+146 278.54 279.98 Gardez grâce à leur quantité.
+147 280.46 281.54 C'est bien 1 ou.
+148 281.54 284.34 Et notre colonne taille de commande est là.
+149 284.66 285.72 Comme une colonne ordinaire.
+150 286.70 287.58 Quatrième partie.
+151 288.30 289.82 L'agrégation personnalisée.
+152 290.26 291.38 Résumons par taille.
+153 291.86 292.66 Dans résumer,
+154 293.12 295.30 choisissez expression personnalisée.
+155 296.14 299.54 Count if compte les lignes qui remplissent une condition.
+156 300.14 300.44 Ici,
+157 301.32 302.62 les commandes avec remises.
+158 303.52 305.78 Some if fait de même pour une somme.
+159 306.54 308.58 Distant compte des valeurs uniques.
+160 308.58 309.70 Ici,
+161 310.04 310.62 les clients.
+162 312.14 313.30 Et non les commandes.
+163 314.52 316.68 Et on peut diviser une agrégation par une autre.
+164 317.50 320.58 La somme des remises sur la somme des montants donne
+165 320.58 322.12 le taux de remise globale.
+166 324.66 326.72 Regroupons par taille de commande,
+167 327.06 328.44 notre colonne personnalisée.
+168 329.18 330.12 On visualise.
+169 330.84 332.98 Et on affiche le taux en pourcentage.
+170 334.14 335.28 Comme tout à l'heure.
+171 337.62 339.12 Le constat est net.
+172 339.72 342.18 Les petites commandes ont le taux de remise le plus
+173 342.18 342.54 élevé.
+174 343.12 344.02 Dernier exemple.
+175 345.22 346.50 Sur la table products.
+176 347.76 349.94 Quelle part des produits est bien notée?
+177 351.12 354.60 Cher donne la part des lignes qui remplissent la condition.
+178 355.52 357.08 Une note supérieure à 4.
+179 360.48 361.84 On visualise.
+180 362.78 365.58 38% des produits sont notés plus de 4.
+181 366.58 367.44 Par catégorie.
+182 368.02 368.94 Dans résumé.
+183 370.08 371.38 Puis en barre.
+184 373.12 374.56 Gizmo arrive en tête.
+185 375.44 376.72 A 45%.
+186 376.72 378.32 Pour finir,
+187 378.70 379.74 quelques bonnes pratiques.
+188 380.64 381.82 Les colonnes entre crochet.
+189 382.34 383.80 Le texte entre guillemets.
+190 384.44 387.58 Des parenthèses dès que vous mélangez le E et le O.
+191 388.10 389.40 Pensez aux valeurs vides.
+192 389.40 391.32 Coalesce les remplace.
+193 392.04 392.42 Sum,
+194 392.82 393.20 count.
+195 393.74 396.08 Et les autres agrégations vont dans résumé.
+196 396.50 397.44 Pas dans une colonne.
+197 398.00 399.02 Donnez des noms clairs.
+198 399.42 400.76 Et pour réutiliser un calcul.
+199 401.30 403.36 Enregistrez-le dans un modèle ou une métrique.
+200 404.62 405.28 En résumé.
+201 405.86 408.74 Une colonne personnalisée calcule ligne par ligne.
+202 409.14 411.66 Avec caïs ou coalesce par exemple.
+203 412.36 415.34 Un filtre personnalisé répond par vrai ou faux.
+204 415.84 416.86 Et permet le ou.
+205 416.86 420.10 Une agrégation personnalisée résume par groupe.
+206 420.70 421.34 Count if,
+207 421.68 422.36 distinte,
+208 422.78 423.04 cher.
+209 423.76 425.14 Ou un ratio de deux sommes.
+210 425.80 426.40 À vous de jouer.
