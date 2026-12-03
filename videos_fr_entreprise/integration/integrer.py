@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
-from ordre import PLAYLISTS, SUPPRIMES, REMPLACE, REDIRIGE, MODES  # noqa: E402
+from ordre import PLAYLISTS, SUPPRIMES, REMPLACE, REDIRIGE, MODES, REPRIS_PAR  # noqa: E402
 
 RACINE = os.path.abspath(os.path.join(ICI, '../..'))
 DOS = os.path.join(RACINE, 'videos_fr_entreprise')
@@ -189,6 +189,7 @@ def cmd_appliquer(A):
             sys.exit(f'manque miniature {p}')
 
     # 1. suppressions
+    fichier_actuel_avant = {s: fichier_actuel(s) for s in SUPPRIMES}
     for s in SUPPRIMES:
         git('rm', '-q', fichier_actuel(s))
     # 2. renommages en deux temps (git mv : l'historique suit l'ancien fichier, puis le contenu est remplacé)
@@ -219,13 +220,23 @@ def cmd_appliquer(A):
             git('mv', tmpm[e['cle']], dest)
         else:
             shutil.copyfile(mini_prep[e['cle']], dest); git('add', dest)
-    # 5. playlists.json
+    # 5. table des renommages (ancien fichier -> nouveau, None = supprimé), pour corriger les liens des documents
+    par_src = {e['src']: e for e in plan}
+    ren = {os.path.relpath(fichier_actuel_avant[s], DOS): os.path.relpath(par_src[REPRIS_PAR[s]]['final'], DOS)
+           for s in SUPPRIMES}
+    for e in plan:
+        if e['ancien']:
+            ren[os.path.relpath(e['ancien'], DOS)] = os.path.relpath(e['final'], DOS)
+        if e['src'].startswith('_refontes/'):
+            ren[os.path.relpath(e['video_src'], DOS)] = os.path.relpath(e['final'], DOS)
+    json.dump(ren, open(os.path.join(ICI, 'renommages.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # 6. playlists.json
     maj_json(pj, plan)
     git('add', os.path.join(DOS, 'playlists.json'))
     print('appliqué')
 
 
-def maj_json(pj, plan):
+def maj_json(pj, plan, sortie=None):
     anciens = {v['slug']: v for v in pj['videos']}
     final = {e['slug']: e for e in plan}
     # titre (ancien ou de fiche) -> slug final
@@ -278,6 +289,8 @@ def maj_json(pj, plan):
                  slug=e['slug'], prerequis=[final[s]['titre'] for s in pre])
         if d is not None:
             v.update(duree_s=round(d, 2), duree=mmss(d))
+        elif 'duree_s' not in v:                       # essai à blanc, avant appliquer
+            v.update(duree_s=e['fiche']['duree_s'], duree=mmss(e['fiche']['duree_s']))
         v['_pre'] = pre
         videos.append(v)
     for i, v in enumerate(videos):
@@ -314,7 +327,7 @@ def maj_json(pj, plan):
         p['nombre'] = len(vs)
         p['duree_s'] = round(sum(v['duree_s'] for v in vs), 2)
         p['duree'] = '%d:%02d' % divmod(round(p['duree_s']), 60)
-    with open(os.path.join(DOS, 'playlists.json'), 'w', encoding='utf-8') as f:
+    with open(sortie or os.path.join(DOS, 'playlists.json'), 'w', encoding='utf-8') as f:
         json.dump(pj, f, ensure_ascii=False, indent=1); f.write('\n')
 
 

@@ -111,3 +111,7 @@ REDIRIGE = {
 
 # mode de fin de habiller.py pour chaque livraison (défaut « contenu » : livrées sans carte, 0,5 s après la parole)
 MODES = {}
+
+# vidéos supprimées -> livraison qui reprend leur contenu (liens des documents historiques : RETOUCHES.md…)
+REPRIS_PAR = {'2-intermediaire/03': '_refontes/expressions-personnalisees',
+              '2-intermediaire/22': '_refontes/interactive-dashboards-in-depth'}

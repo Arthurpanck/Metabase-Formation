@@ -27,6 +27,26 @@ Après visionnage, la playlist Débutant passe de 25 à **21 vidéos** (détail 
 - **Carte de fin** « Merci d'avoir regardé ! » (logo Metabase) à la fin de chaque vidéo, 1 s après le dernier mot
   (`outils/montage/carte_fin/`).
 
+## Refonte de décembre 2026 (playlist Intermédiaire, puis intégration des trois playlists)
+
+Après visionnage de la playlist Intermédiaire, ses retours vidéo par vidéo ([REFONTE_2026-12.md](REFONTE_2026-12.md) §2)
+ont été traités par des sessions de refonte, puis audités ; l'intégration a assemblé les trois playlists (plan :
+[_refontes/PLAN_INTEGRATION.md](_refontes/PLAN_INTEGRATION.md), rapport : [integration/RAPPORT.md](integration/RAPPORT.md),
+contrôles : [integration/controles.md](integration/controles.md)) :
+
+- **Refaites** : Expressions personnalisées (fusion des anciennes 02 et 03), Modèles (refonte didactique), Tableaux de bord
+  interactifs (reprend « Comportement au clic », supprimée), Événements ; **créée** : Personnaliser un graphique (Débutant).
+- **Passées en Débutant** : Documents (refaite), Mode Recherche de l'IA (partage ajouté), Importer un fichier Excel ou CSV
+  (sans administration) ; **passée en Avancé** : De Power BI à Metabase, en bonus de fin.
+- **Remontées ou retouchées** : Fonction if et case (raccourci montré), Graphiques trompeurs (passage dans l'interface),
+  Éditeur de colonne calculée (renommée), Comprendre ce qu'est une jointure (renommée, réplique refaite), fins coupées de
+  Réutiliser ses agrégations, Jointure sur une expression, Métriques, Combiner des graphiques ; ordre Infobulles, Mettre en
+  valeur une barre, Année sur l'autre, Figer.
+- **Habillage commun** : chaque vidéo s'ouvre sur sa miniature (titre, pastille de sa playlist ; PNG 1280×720 dans
+  [miniatures/](miniatures/)) et finit sur la même carte « Merci d'avoir regardé ! », au plus 2 s après la dernière parole.
+- **Son** : toutes les vidéos sont en stéréo, à −16 LUFS.
+- Détail par vidéo (fiche, audit, RETEX) : section « Refonte de décembre 2026 » de [RETOUCHES.md](RETOUCHES.md).
+
 ## Playlists
 
 Les 63 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
