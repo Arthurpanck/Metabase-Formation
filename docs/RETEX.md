@@ -3732,3 +3732,30 @@ Débutant 25, Intermédiaire 20, Avancé 17 vidéos. Consigne commune : `REFONTE
   temps que la transcription Whisper `small` de 41 vidéos ; passage en stéréo de 46 vidéos (image copiée) ≈ 30 min, surtout
   la mesure de sonie avant / après.
 
+
+## 80. QA globales des trois playlists après la refonte de décembre 2026
+
+Trois QA globales (une par playlist, méthode `maj_debutant/qa-globale.md`) sur les 62 vidéos assemblées :
+[Débutant](../videos_fr_entreprise/qa-globale-2026-12/debutant.md), [Intermédiaire](../videos_fr_entreprise/qa-globale-2026-12/intermediaire.md),
+[Avancé](../videos_fr_entreprise/qa-globale-2026-12/avance.md). Aucune génération ElevenLabs.
+
+- **Mesurer parole → fondu après toute retouche d'une vidéo habillée**, pas seulement « fin ≤ 2 s » : quatre vidéos Avancé
+  (07, 09, 10, 17) et deux autres (Débutant 13, Intermédiaire 15) avaient la dernière phrase sur le fondu ou la carte de fin.
+  `integration/controles.py` le vérifie désormais (parole finie ≥ 0,25 s avant la carte pleine) ; correction sans toucher au
+  son : `integration/outils/tenir_fin.sh` (image tenue jusqu'à parole + 0,5 s, fondu 0,3 s, carte, son copié).
+- **Trajets recomposés** (`figer_ralentir.py`) : sans `"sprite": "curseur"`, le curseur qui glisse emporte ce qui change près
+  de lui entre t0 et t1 (étiquette, bouton, infobulle) ; `"masque": "curseur"` ne suffit pas toujours. Contrôler chaque
+  trajet sur une ligne de vignettes pleine résolution : une planche à 1 image / 3 s ne le montre pas.
+- **Tic à faire taire** : `volume=…:enable=` s'évalue par trame audio et laisse passer le tic ; utiliser
+  `aeval='val(ch)*not(between(t\,a\,b))':c=same`. `aselect` coupe aussi par trames AAC : couper avec `-ss/-to` et `concat`.
+- **Transcriptions par segment décalées de 0,5 à 2,5 s** (`integration/transcriptions/`) : refaire Whisper mot à mot sur
+  l'extrait avant de placer une coupe ou un déplacement de voix.
+- **Écran vide sous une voix continue** : la recherche de silences ne le trouve pas ; chercher aussi les images presque
+  blanches sur les planches.
+- **Refilmer un passage d'une vidéo déjà retouchée** : scènes utiles seulement, `composer.py --debut/--fin`, raccord sur une
+  image identique (écart < 0,1), suite décalée d'un nombre entier d'images avec autant d'images de silence insérées dans
+  une pause. Metabase 0.65 : « Plage automatique de l'axe des ordonnées » désactivée → 0-100 sur les deux axes ; taper une
+  vraie borne pour montrer le réglage.
+- **Miniatures** : un `titre_miniature` long est dessiné petit par `habiller.py` ; garder 2-4 mots. Cartes de titre reprises
+  de « New in Metabase NN » (« Améliorations des … ») = mention de nouveauté à remplacer.
+- `integration/maj_durees.py` reporte les durées réelles dans `playlists.json` ; puis `generer_docs.py` et `controles.py`.

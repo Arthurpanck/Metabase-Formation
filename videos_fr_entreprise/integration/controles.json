@@ -20,7 +20,8 @@
   "duree_carte": 1.0,
   "lufs": -16.0,
   "fin_parole": 183.09,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/02 - Concepts clés de Metabase - questions, tableaux de bord et collections.mp4",
@@ -43,7 +44,8 @@
   "duree_carte": 1.2,
   "lufs": -16.3,
   "fin_parole": 340.85,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.4
  },
  {
   "fichier": "1-debutant/03 - Poser une question dans Metabase avec l'éditeur graphique.mp4",
@@ -66,7 +68,8 @@
   "duree_carte": 1.0,
   "lufs": -16.6,
   "fin_parole": 240.66,
-  "fin_apres_parole": 1.74
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.64
  },
  {
   "fichier": "1-debutant/04 - Filtrer des données dans Metabase - texte, nombres, dates, booléens.mp4",
@@ -89,7 +92,8 @@
   "duree_carte": 1.0,
   "lufs": -16.5,
   "fin_parole": 320.82,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/05 - Résumer des données dans Metabase - nombre, somme, cumul, par date.mp4",
@@ -112,7 +116,8 @@
   "duree_carte": 1.0,
   "lufs": -16.4,
   "fin_parole": 262.75,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "1-debutant/06 - Choisir le bon graphique dans Metabase - 4 familles de visualisation.mp4",
@@ -135,7 +140,8 @@
   "duree_carte": 1.1,
   "lufs": -16.5,
   "fin_parole": 283.06,
-  "fin_apres_parole": 1.74
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.54
  },
  {
   "fichier": "1-debutant/07 - Graphique en barres dans Metabase - créer, trier, régler, empiler.mp4",
@@ -158,7 +164,8 @@
   "duree_carte": 1.3,
   "lufs": -16.2,
   "fin_parole": 304.74,
-  "fin_apres_parole": 1.76
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.36
  },
  {
   "fichier": "1-debutant/08 - Graphique en anneau dans Metabase en moins de 45 secondes.mp4",
@@ -181,7 +188,8 @@
   "duree_carte": 1.0,
   "lufs": -16.4,
   "fin_parole": 42.23,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/09 - Camembert lisible dans Metabase - pourcentages, secteurs et couleurs.mp4",
@@ -204,7 +212,8 @@
   "duree_carte": 0.9,
   "lufs": -16.1,
   "fin_parole": 125.76,
-  "fin_apres_parole": 1.74
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.74
  },
  {
   "fichier": "1-debutant/10 - Personnaliser un graphique Metabase - formats, séries, axes, couleurs.mp4",
@@ -216,18 +225,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 457.633333,
-  "empreinte": "2e9bb56a1ff3a755786291e16866d55068c890a1",
+  "duree": 458.642,
+  "empreinte": "ef32328be2cda0e34fcbd49f54d077903fffc40f",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.76,
+  "ecart_miniature": 1.75,
   "ecart_carte_fin": 0.58,
-  "duree_carte": 0.9,
+  "duree_carte": 1.0,
   "lufs": -16.2,
-  "fin_parole": 455.93,
-  "fin_apres_parole": 1.7
+  "fin_parole": 456.92,
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/11 - Tableau croisé dynamique dans Metabase - lignes, colonnes, totaux.mp4",
@@ -250,7 +260,8 @@
   "duree_carte": 1.0,
   "lufs": -16.3,
   "fin_parole": 148.19,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/12 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4",
@@ -273,7 +284,8 @@
   "duree_carte": 1.0,
   "lufs": -16.2,
   "fin_parole": 106.31,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "1-debutant/13 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4",
@@ -285,18 +297,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 360.853,
-  "empreinte": "dd102e8cc8d6bdd353785ed4ff4174dbe464f376",
+  "duree": 360.866667,
+  "empreinte": "86ff476247b1e84e5b32a443bfcb629d3d967a33",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.23,
-  "ecart_carte_fin": 0.59,
-  "duree_carte": 1.6,
+  "ecart_miniature": 1.22,
+  "ecart_carte_fin": 1.4,
+  "duree_carte": 1.0,
   "lufs": -16.5,
   "fin_parole": 359.15,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/14 - Enregistrer une question dans un tableau de bord Metabase.mp4",
@@ -319,7 +332,8 @@
   "duree_carte": 1.1,
   "lufs": -16.4,
   "fin_parole": 90.78,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.52
  },
  {
   "fichier": "1-debutant/15 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4",
@@ -342,7 +356,8 @@
   "duree_carte": 1.0,
   "lufs": -16.3,
   "fin_parole": 340.83,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/16 - Regroupement temporel Metabase - un filtre pour changer de période.mp4",
@@ -365,7 +380,8 @@
   "duree_carte": 1.3,
   "lufs": -16.5,
   "fin_parole": 63.15,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.3
  },
  {
   "fichier": "1-debutant/17 - Filtres sur les cartes et les titres d'un tableau de bord Metabase.mp4",
@@ -388,7 +404,8 @@
   "duree_carte": 1.0,
   "lufs": -16.7,
   "fin_parole": 62.98,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/18 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4",
@@ -411,7 +428,8 @@
   "duree_carte": 1.2,
   "lufs": -16.0,
   "fin_parole": 46.0,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.4
  },
  {
   "fichier": "1-debutant/19 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4",
@@ -434,7 +452,8 @@
   "duree_carte": 1.0,
   "lufs": -16.4,
   "fin_parole": 56.03,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "1-debutant/20 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4",
@@ -457,7 +476,8 @@
   "duree_carte": 1.1,
   "lufs": -16.4,
   "fin_parole": 76.83,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.52
  },
  {
   "fichier": "1-debutant/21 - Documents Metabase - créer, enrichir et partager un rapport.mp4",
@@ -470,17 +490,18 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 217.7,
-  "empreinte": "032ebb8e275d3bcdb2988400eca96bcdf9cfdde6",
+  "empreinte": "6e04a1f54e25198bf8386874c75f995e0508c076",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.48,
+  "ecart_miniature": 1.4,
   "ecart_carte_fin": 0.58,
   "duree_carte": 1.0,
   "lufs": -16.1,
   "fin_parole": 216.0,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "1-debutant/22 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4",
@@ -503,7 +524,8 @@
   "duree_carte": 1.0,
   "lufs": -16.1,
   "fin_parole": 238.16,
-  "fin_apres_parole": 1.74
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.64
  },
  {
   "fichier": "1-debutant/23 - Trouver ses données dans Metabase - recherche, palette et collections.mp4",
@@ -526,7 +548,8 @@
   "duree_carte": 1.1,
   "lufs": -16.0,
   "fin_parole": 277.34,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.5
  },
  {
   "fichier": "1-debutant/24 - Importer un fichier Excel ou CSV dans Metabase, pas à pas.mp4",
@@ -549,7 +572,8 @@
   "duree_carte": 1.0,
   "lufs": -15.9,
   "fin_parole": 202.34,
-  "fin_apres_parole": 1.76
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.66
  },
  {
   "fichier": "1-debutant/25 - Raccourcis clavier Metabase - aller plus vite partout.mp4",
@@ -572,7 +596,8 @@
   "duree_carte": 1.2,
   "lufs": -16.7,
   "fin_parole": 39.88,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.42
  },
  {
   "fichier": "2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4",
@@ -595,7 +620,8 @@
   "duree_carte": 0.9,
   "lufs": -16.3,
   "fin_parole": 429.12,
-  "fin_apres_parole": 1.68
+  "fin_apres_parole": 1.68,
+  "parole_avant_carte": 0.68
  },
  {
   "fichier": "2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4",
@@ -607,8 +633,8 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 61.033333,
-  "empreinte": "5c5af1982ea86b62f743c65d06bc702461c4bcff",
+  "duree": 61.034,
+  "empreinte": "8052b383b58e63f0d3c1bd8f43638bc0392aefeb",
   "mini_taille": [
    1280,
    720
@@ -618,7 +644,8 @@
   "duree_carte": 0.9,
   "lufs": -16.1,
   "fin_parole": 59.33,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.7
  },
  {
   "fichier": "2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4",
@@ -630,18 +657,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 151.0,
-  "empreinte": "220cf664027731b3c6a577144f717a399a790a83",
+  "duree": 153.766667,
+  "empreinte": "cdeca1977f4d6532286696d5e4c42d5c665cdb79",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.21,
-  "ecart_carte_fin": 0.59,
-  "duree_carte": 0.9,
+  "ecart_carte_fin": 0.58,
+  "duree_carte": 1.0,
   "lufs": -16.5,
-  "fin_parole": 149.3,
-  "fin_apres_parole": 1.7
+  "fin_parole": 152.07,
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "2-intermediaire/04 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4",
@@ -664,7 +692,8 @@
   "duree_carte": 0.9,
   "lufs": -16.1,
   "fin_parole": 94.95,
-  "fin_apres_parole": 1.68
+  "fin_apres_parole": 1.68,
+  "parole_avant_carte": 0.68
  },
  {
   "fichier": "2-intermediaire/05 - Comprendre ce qu'est une jointure - de RECHERCHEX à la base de données.mp4",
@@ -687,7 +716,8 @@
   "duree_carte": 0.9,
   "lufs": -16.3,
   "fin_parole": 206.74,
-  "fin_apres_parole": 1.76
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "2-intermediaire/06 - Jointure sur une expression personnalisée dans Metabase.mp4",
@@ -710,7 +740,8 @@
   "duree_carte": 0.9,
   "lufs": -16.0,
   "fin_parole": 69.24,
-  "fin_apres_parole": 1.76
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "2-intermediaire/07 - Modèles Metabase - une source unique de vérité pour vos questions.mp4",
@@ -722,8 +753,8 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 636.4,
-  "empreinte": "971a0f4f21e1106a1a0b355558d14c1125df456f",
+  "duree": 636.416,
+  "empreinte": "6c61628c4690c69fcedc1ef176d1a31c59af5d62",
   "mini_taille": [
    1280,
    720
@@ -731,9 +762,10 @@
   "ecart_miniature": 1.29,
   "ecart_carte_fin": 0.58,
   "duree_carte": 1.0,
-  "lufs": -16.2,
+  "lufs": -16.3,
   "fin_parole": 634.68,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.64
  },
  {
   "fichier": "2-intermediaire/08 - Métriques Metabase - un calcul officiel, défini une fois pour tous.mp4",
@@ -756,7 +788,8 @@
   "duree_carte": 0.9,
   "lufs": -16.3,
   "fin_parole": 81.95,
-  "fin_apres_parole": 1.68
+  "fin_apres_parole": 1.68,
+  "parole_avant_carte": 0.68
  },
  {
   "fichier": "2-intermediaire/09 - Plusieurs regroupements par date dans Metabase - année, mois, heure.mp4",
@@ -779,7 +812,8 @@
   "duree_carte": 1.0,
   "lufs": -16.6,
   "fin_parole": 79.15,
-  "fin_apres_parole": 1.68
+  "fin_apres_parole": 1.68,
+  "parole_avant_carte": 0.58
  },
  {
   "fichier": "2-intermediaire/10 - Infobulles personnalisées dans Metabase - ajouter du contexte.mp4",
@@ -802,7 +836,8 @@
   "duree_carte": 0.9,
   "lufs": -16.1,
   "fin_parole": 195.25,
-  "fin_apres_parole": 1.74
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.74
  },
  {
   "fichier": "2-intermediaire/11 - Mettre en valeur une seule barre dans un graphique Metabase.mp4",
@@ -814,18 +849,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 220.501,
-  "empreinte": "04fd4aaf02db2c8d519501555e2e24a000f1a999",
+  "duree": 216.896,
+  "empreinte": "142469d385781c41926df7a46c56d7fd8eaf9371",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.15,
+  "ecart_miniature": 1.14,
   "ecart_carte_fin": 0.59,
   "duree_carte": 1.0,
   "lufs": -16.3,
-  "fin_parole": 218.8,
-  "fin_apres_parole": 1.7
+  "fin_parole": 215.2,
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "2-intermediaire/12 - Graphique d'une année sur l'autre dans Metabase avec Offset.mp4",
@@ -848,7 +884,8 @@
   "duree_carte": 1.1,
   "lufs": -16.3,
   "fin_parole": 272.95,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.52
  },
  {
   "fichier": "2-intermediaire/13 - Figer lignes et colonnes, séparer les séries dans Metabase.mp4",
@@ -871,7 +908,8 @@
   "duree_carte": 1.4,
   "lufs": -16.4,
   "fin_parole": 66.22,
-  "fin_apres_parole": 1.78
+  "fin_apres_parole": 1.78,
+  "parole_avant_carte": 0.28
  },
  {
   "fichier": "2-intermediaire/14 - Cartes géographiques Metabase - épingles, régions, carte de chaleur.mp4",
@@ -894,7 +932,8 @@
   "duree_carte": 0.9,
   "lufs": -16.4,
   "fin_parole": 187.29,
-  "fin_apres_parole": 1.78
+  "fin_apres_parole": 1.78,
+  "parole_avant_carte": 0.78
  },
  {
   "fichier": "2-intermediaire/15 - Diagramme de Sankey dans Metabase - visualiser un parcours.mp4",
@@ -907,17 +946,18 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 237.1,
-  "empreinte": "c3d63aebebffbc32bc5f5ae93bd8d87e2093399e",
+  "empreinte": "36376709f3f80d1d7333571598f6bfcc1a2e89de",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.2,
-  "ecart_carte_fin": 0.59,
-  "duree_carte": 2.4,
+  "ecart_carte_fin": 1.4,
+  "duree_carte": 1.0,
   "lufs": -16.1,
   "fin_parole": 235.4,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "2-intermediaire/16 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4",
@@ -940,7 +980,8 @@
   "duree_carte": 0.9,
   "lufs": -16.4,
   "fin_parole": 74.16,
-  "fin_apres_parole": 1.74
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.74
  },
  {
   "fichier": "2-intermediaire/17 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
@@ -953,17 +994,18 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 556.0,
-  "empreinte": "2086d6d1ad09bf34006dfe9b5c632a81d88a60f0",
+  "empreinte": "3bb5068241c779b1419723ac1fb92323277674ac",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.7,
+  "ecart_miniature": 1.71,
   "ecart_carte_fin": 0.58,
   "duree_carte": 0.9,
   "lufs": -16.2,
   "fin_parole": 554.3,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.7
  },
  {
   "fichier": "2-intermediaire/18 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
@@ -986,7 +1028,8 @@
   "duree_carte": 1.0,
   "lufs": -16.3,
   "fin_parole": 133.31,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "2-intermediaire/19 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4",
@@ -1009,7 +1052,8 @@
   "duree_carte": 1.0,
   "lufs": -16.2,
   "fin_parole": 478.63,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.7,
+  "parole_avant_carte": 0.6
  },
  {
   "fichier": "2-intermediaire/20 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4",
@@ -1021,8 +1065,8 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 268.6,
-  "empreinte": "9dbcbd07d39fa129d5cee2fb91ed56199634a3f9",
+  "duree": 268.608,
+  "empreinte": "e5752bd570796ca29a1018497c82161958039f4e",
   "mini_taille": [
    1280,
    720
@@ -1031,8 +1075,9 @@
   "ecart_carte_fin": 0.58,
   "duree_carte": 1.0,
   "lufs": -16.2,
-  "fin_parole": 266.92,
-  "fin_apres_parole": 1.68
+  "fin_parole": 266.93,
+  "fin_apres_parole": 1.68,
+  "parole_avant_carte": 0.58
  },
  {
   "fichier": "3-avance/01 - Comment Metabase interroge votre base - SQL, synchronisation, cache.mp4",
@@ -1044,18 +1089,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 442.866667,
-  "empreinte": "e94f50410da70c3a7b972744e3812118fac8b254",
+  "duree": 442.966667,
+  "empreinte": "e6876ccf6ba925434466d3b198918204e240b34a",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.18,
-  "ecart_carte_fin": 0.58,
-  "duree_carte": 1.3,
+  "ecart_miniature": 1.17,
+  "ecart_carte_fin": 0.59,
+  "duree_carte": 0.9,
   "lufs": -16.2,
   "fin_parole": 441.19,
-  "fin_apres_parole": 1.68
+  "fin_apres_parole": 1.78,
+  "parole_avant_carte": 0.78
  },
  {
   "fichier": "3-avance/02 - Éditeur SQL de Metabase - écrire et visualiser sa première requête.mp4",
@@ -1068,7 +1114,7 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 66.366667,
-  "empreinte": "d912fcba2f26d40b91856b959b2479a365408b27",
+  "empreinte": "14010819b6a3ec43b4351cb7074ed96a3ed8a31a",
   "mini_taille": [
    1280,
    720
@@ -1078,7 +1124,8 @@
   "duree_carte": 1.0,
   "lufs": -16.7,
   "fin_parole": 64.57,
-  "fin_apres_parole": 1.8
+  "fin_apres_parole": 1.8,
+  "parole_avant_carte": 0.7
  },
  {
   "fichier": "3-avance/03 - Paramètres SQL dans Metabase - variables, listes, filtres facultatifs.mp4",
@@ -1091,7 +1138,7 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 445.666667,
-  "empreinte": "7420270e1ecf72c3b4a5f0473404ba7c07c3979c",
+  "empreinte": "f08a9bc500ff9ffec44d704dbe1631ddf48d239f",
   "mini_taille": [
    1280,
    720
@@ -1101,7 +1148,8 @@
   "duree_carte": 1.0,
   "lufs": -16.4,
   "fin_parole": 443.81,
-  "fin_apres_parole": 1.86
+  "fin_apres_parole": 1.86,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "3-avance/04 - Variable SQL à plusieurs valeurs dans Metabase avec IN.mp4",
@@ -1114,7 +1162,7 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 68.181,
-  "empreinte": "cdc67d3cb97a91070d3a7b31d7c3a4bd58f0058a",
+  "empreinte": "8d479d5142a707a281aeba77bf1ae5e183a4f975",
   "mini_taille": [
    1280,
    720
@@ -1124,7 +1172,8 @@
   "duree_carte": 1.0,
   "lufs": -16.4,
   "fin_parole": 66.46,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "3-avance/05 - Filtres de champ Metabase - des filtres intelligents pour le SQL.mp4",
@@ -1137,7 +1186,7 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 423.445,
-  "empreinte": "7845d1f88a69b55fbfd9c96afc6f4e7f5187ebb2",
+  "empreinte": "cacc2fbbdb39bd46ccf23f52cf1fe8ab30d2ea74",
   "mini_taille": [
    1280,
    720
@@ -1147,7 +1196,8 @@
   "duree_carte": 1.0,
   "lufs": -16.4,
   "fin_parole": 421.72,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "3-avance/06 - Regroupement temporel en SQL dans Metabase - année, trimestre, mois.mp4",
@@ -1160,7 +1210,7 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 62.666667,
-  "empreinte": "89796dbccb8e51825494d6edc3aeef108e320d6c",
+  "empreinte": "b8d7bfa985f57d354ea9fa0d2d3787bd7b44b843",
   "mini_taille": [
    1280,
    720
@@ -1170,7 +1220,8 @@
   "duree_carte": 1.0,
   "lufs": -16.5,
   "fin_parole": 60.95,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "3-avance/07 - Relier un filtre de tableau de bord à une question SQL Metabase.mp4",
@@ -1182,18 +1233,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 396.842,
-  "empreinte": "9c328573342a62e8863f053e07219361f4271f4c",
+  "duree": 396.9,
+  "empreinte": "b94e49537e4e585e9426fc86c635d6d90a28a725",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.11,
   "ecart_carte_fin": 0.58,
-  "duree_carte": 3.1,
+  "duree_carte": 1.0,
   "lufs": -16.3,
   "fin_parole": 395.14,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.66
  },
  {
   "fichier": "3-avance/08 - Extraits SQL Metabase avec paramètres - des filtres réutilisables.mp4",
@@ -1206,17 +1258,18 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 51.666667,
-  "empreinte": "2989f9bad86eab36862a8fb149a60cfaa01e0402",
+  "empreinte": "eecf773c3e8d9ada1999a1d2f30a3ca76db22b66",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.15,
+  "ecart_miniature": 1.14,
   "ecart_carte_fin": 0.58,
   "duree_carte": 1.0,
   "lufs": -16.1,
   "fin_parole": 49.95,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "3-avance/09 - Metabot, l'assistant IA de Metabase - questions, graphiques et SQL.mp4",
@@ -1228,18 +1281,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 199.125,
-  "empreinte": "f47060893ecb7ff26f30e61785d1988605e4a2fb",
+  "duree": 199.18,
+  "empreinte": "ba46e3f8e446c248aea8652b023c14b6aa682ecf",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.44,
+  "ecart_miniature": 1.45,
   "ecart_carte_fin": 0.59,
-  "duree_carte": 3.1,
+  "duree_carte": 0.9,
   "lufs": -16.5,
   "fin_parole": 197.42,
-  "fin_apres_parole": 1.7
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "3-avance/10 - Générer du SQL avec l'IA dans Metabase, même en auto-hébergé.mp4",
@@ -1251,18 +1305,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 93.633333,
-  "empreinte": "c5da831cae230f10dbba107adad52cb6ba50a1ec",
+  "duree": 93.666667,
+  "empreinte": "8f4818886545e3accf10478ced6ab55d4aaa2f85",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 2.2,
-  "ecart_carte_fin": 1.4,
-  "duree_carte": 1.9,
+  "ecart_carte_fin": 0.59,
+  "duree_carte": 0.9,
   "lufs": -16.2,
   "fin_parole": 91.91,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "3-avance/11 - Connecter une base de données à Metabase - PostgreSQL pas à pas.mp4",
@@ -1274,18 +1329,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 165.433333,
-  "empreinte": "00ecb2f4343dacf47b0b8e1c2ebcb373842ad32e",
+  "duree": 165.48,
+  "empreinte": "b444bfc935b61f0df0bbfebe8c3340d678bad4e9",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.2,
-  "ecart_carte_fin": 0.58,
-  "duree_carte": 1.2,
+  "ecart_carte_fin": 0.59,
+  "duree_carte": 1.0,
   "lufs": -16.5,
-  "fin_parole": 163.73,
-  "fin_apres_parole": 1.7
+  "fin_parole": 163.74,
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.64
  },
  {
   "fichier": "3-avance/12 - Groupes et autorisations Metabase - décider qui voit quoi.mp4",
@@ -1297,18 +1353,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 85.6,
-  "empreinte": "efed53986c7c9311026d61f36383519daf3c6b16",
+  "duree": 85.589,
+  "empreinte": "b556bc6e0c1a186132a1575633cb3f10d983b7fb",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 2.29,
+  "ecart_miniature": 2.31,
   "ecart_carte_fin": 1.4,
   "duree_carte": 1.0,
   "lufs": -16.4,
-  "fin_parole": 83.9,
-  "fin_apres_parole": 1.7
+  "fin_parole": 83.91,
+  "fin_apres_parole": 1.68,
+  "parole_avant_carte": 0.58
  },
  {
   "fichier": "3-avance/13 - Studio de données Metabase - transformations, définitions, dépendances.mp4",
@@ -1321,7 +1378,7 @@
   "canaux": 2,
   "sr": "48000",
   "duree": 324.032,
-  "empreinte": "ce3820c0fc9c8d9aa4afafbffdab7deb6f7c8eda",
+  "empreinte": "a8a85fc16376bb813624b121c179093a2532b850",
   "mini_taille": [
    1280,
    720
@@ -1331,7 +1388,8 @@
   "duree_carte": 1.0,
   "lufs": -16.3,
   "fin_parole": 322.31,
-  "fin_apres_parole": 1.72
+  "fin_apres_parole": 1.72,
+  "parole_avant_carte": 0.62
  },
  {
   "fichier": "3-avance/14 - Transformations Metabase - un pipeline de données en SQL ou Python.mp4",
@@ -1343,18 +1401,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 154.433333,
-  "empreinte": "354bfb901f4090932cb17a7e67b6d5fdad1594aa",
+  "duree": 154.54,
+  "empreinte": "98cc8b484176c80eb6e6435aa078812facf396a2",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.63,
-  "ecart_carte_fin": 1.4,
-  "duree_carte": 1.2,
+  "ecart_carte_fin": 0.58,
+  "duree_carte": 1.0,
   "lufs": -16.2,
-  "fin_parole": 152.79,
-  "fin_apres_parole": 1.64
+  "fin_parole": 152.8,
+  "fin_apres_parole": 1.74,
+  "parole_avant_carte": 0.64
  },
  {
   "fichier": "3-avance/15 - Transformations Metabase - index, données en retard, réexécution.mp4",
@@ -1366,18 +1425,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 150.7,
-  "empreinte": "4008bcd0d5146b758b90fe502da6d1e2eb885206",
+  "duree": 150.75,
+  "empreinte": "93eb9b2bd30c3bd449c3fbe40de82f3674b99f33",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.99,
-  "ecart_carte_fin": 1.41,
-  "duree_carte": 1.3,
+  "ecart_carte_fin": 0.58,
+  "duree_carte": 0.9,
   "lufs": -16.5,
-  "fin_parole": 149.0,
-  "fin_apres_parole": 1.7
+  "fin_parole": 148.99,
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "3-avance/16 - Bibliothèque Metabase - publier les données officielles de l'équipe.mp4",
@@ -1389,18 +1449,19 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 103.914,
-  "empreinte": "aea95b15b867a79ac16f69489296b2916e4d61b8",
+  "duree": 103.9,
+  "empreinte": "102f9e29b8ef214a3c694cc9887aa3a87cdef0ac",
   "mini_taille": [
    1280,
    720
   ],
-  "ecart_miniature": 1.97,
-  "ecart_carte_fin": 1.4,
-  "duree_carte": 1.5,
+  "ecart_miniature": 1.98,
+  "ecart_carte_fin": 0.58,
+  "duree_carte": 0.9,
   "lufs": -16.3,
-  "fin_parole": 102.13,
-  "fin_apres_parole": 1.78
+  "fin_parole": 102.14,
+  "fin_apres_parole": 1.76,
+  "parole_avant_carte": 0.76
  },
  {
   "fichier": "3-avance/17 - De Power BI à Metabase - retrouver vos habitudes étape par étape.mp4",
@@ -1412,17 +1473,18 @@
   "acodec": "aac",
   "canaux": 2,
   "sr": "48000",
-  "duree": 433.9,
-  "empreinte": "ecfffeabc2f3328cd40bda5a691f55458fb888ec",
+  "duree": 428.6,
+  "empreinte": "cad9612cf8590928fb460d97fd7a3bab0a996f27",
   "mini_taille": [
    1280,
    720
   ],
   "ecart_miniature": 1.56,
   "ecart_carte_fin": 0.59,
-  "duree_carte": 3.9,
+  "duree_carte": 0.9,
   "lufs": -16.5,
-  "fin_parole": 432.12,
-  "fin_apres_parole": 1.78
+  "fin_parole": 426.82,
+  "fin_apres_parole": 1.78,
+  "parole_avant_carte": 0.78
  }
 ]

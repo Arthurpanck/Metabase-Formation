@@ -5,24 +5,24 @@
    "dossier": "1-debutant",
    "description": "Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents et mode Recherche de l'IA, puis trouver ses données et importer un fichier Excel ou CSV.",
    "nombre": 25,
-   "duree_s": 4926.84,
-   "duree": "82:07"
+   "duree_s": 4927.87,
+   "duree": "82:08"
   },
   {
    "playlist": "Intermédiaire",
    "dossier": "2-intermediaire",
    "description": "Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.",
    "nombre": 20,
-   "duree_s": 4522.01,
-   "duree": "75:22"
+   "duree_s": 4521.21,
+   "duree": "75:21"
   },
   {
    "playlist": "Avancé",
    "dossier": "3-avance",
    "description": "Pour le SQL, l'administration et l'équipe data : comment Metabase parle à votre base, l'éditeur SQL et ses paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot et génération de SQL par l'IA, connexion des sources, groupes et autorisations, Studio de données, transformations et Bibliothèque ; en bonus, passer de Power BI à Metabase.",
    "nombre": 17,
-   "duree_s": 3668.46,
-   "duree": "61:08"
+   "duree_s": 3663.61,
+   "duree": "61:04"
   }
  ],
  "videos": [
@@ -243,8 +243,8 @@
     "#Graphiques",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 457.63,
-   "duree": "7:38",
+   "duree_s": 458.64,
+   "duree": "7:39",
    "ancien_nom": "(nouvelle vidéo)",
    "slug": "customize-your-charts",
    "documentation": [
@@ -324,7 +324,7 @@
     "#DataViz",
     "#BusinessIntelligence"
    ],
-   "duree_s": 360.85,
+   "duree_s": 360.87,
    "duree": "6:01",
    "ancien_nom": "Créer un tableau de bord - FR (doublage Clémence).mp4",
    "slug": "how-to-create-a-dashboard",
@@ -685,8 +685,8 @@
     "#Excel",
     "#Formules"
    ],
-   "duree_s": 151.0,
-   "duree": "2:31",
+   "duree_s": 153.77,
+   "duree": "2:34",
    "ancien_nom": "(refonte de « Expressions conditionnelles avec if »)",
    "slug": "fonction-if-et-case",
    "documentation": [
@@ -784,7 +784,7 @@
     "#AnalyseDeDonnées",
     "#SourceDeVérité"
    ],
-   "duree_s": 636.4,
+   "duree_s": 636.42,
    "duree": "10:36",
    "ancien_nom": "(refonte de « Utiliser les modèles dans Metabase »)",
    "slug": "models-single-source-of-truth",
@@ -886,8 +886,8 @@
     "#DataViz",
     "#Graphiques"
    ],
-   "duree_s": 220.5,
-   "duree": "3:41",
+   "duree_s": 216.9,
+   "duree": "3:37",
    "ancien_nom": "Faire ressortir une seule barre - FR (doublage Clémence).mp4",
    "slug": "highlight-one-bar-in-a-bar-chart",
    "documentation": [
@@ -1105,7 +1105,7 @@
     "#TableauDeBord",
     "#Événements"
    ],
-   "duree_s": 268.6,
+   "duree_s": 268.61,
    "duree": "4:29",
    "ancien_nom": "(refonte de « Les événements sur un tableau de bord »)",
    "slug": "events-and-timelines",
@@ -1130,7 +1130,7 @@
     "#BaseDeDonnées",
     "#DataEngineering"
    ],
-   "duree_s": 442.87,
+   "duree_s": 442.97,
    "duree": "7:23",
    "ancien_nom": "Comment Metabase travaille avec votre base de données - FR (doublage Clémence).mp4",
    "slug": "how-metabase-works-with-your-database",
@@ -1269,7 +1269,7 @@
     "#TableauDeBord",
     "#Filtres"
    ],
-   "duree_s": 396.84,
+   "duree_s": 396.9,
    "duree": "6:37",
    "ancien_nom": "Filtres de tableau de bord pour les questions SQL - FR (doublage Clémence).mp4",
    "slug": "how-to-set-up-dashboard-filters-for-sql-queries",
@@ -1318,7 +1318,7 @@
     "#Metabot",
     "#AnalyseDeDonnées"
    ],
-   "duree_s": 199.12,
+   "duree_s": 199.18,
    "duree": "3:19",
    "ancien_nom": "Metabot, votre assistant IA pour vos données - FR (doublage Clémence).mp4",
    "slug": "metabot-meet-your-new-ai-data-assistant",
@@ -1343,7 +1343,7 @@
     "#IA",
     "#OpenSource"
    ],
-   "duree_s": 93.63,
+   "duree_s": 93.67,
    "duree": "1:34",
    "ancien_nom": "Générer du SQL avec l'IA - FR (doublage Clémence).mp4",
    "slug": "new-in-metabase-59-ai-sql-generation-in-oss",
@@ -1368,7 +1368,7 @@
     "#BaseDeDonnées",
     "#Administration"
    ],
-   "duree_s": 165.43,
+   "duree_s": 165.48,
    "duree": "2:45",
    "ancien_nom": "Connecter sa source de données à Metabase - FR (doublage Clémence).mp4",
    "slug": "how-to-connect-your-data-source-to-metabase",
@@ -1392,7 +1392,7 @@
     "#Sécurité",
     "#Autorisations"
    ],
-   "duree_s": 85.6,
+   "duree_s": 85.59,
    "duree": "1:26",
    "ancien_nom": "Groupes et autorisations dans Metabase - FR (doublage Clémence).mp4",
    "slug": "groups-and-permissions",
@@ -1441,8 +1441,8 @@
     "#SQL",
     "#ETL"
    ],
-   "duree_s": 154.43,
-   "duree": "2:34",
+   "duree_s": 154.54,
+   "duree": "2:35",
    "ancien_nom": "Les transformations - FR (doublage Clémence).mp4",
    "slug": "new-in-metabase-59-transforms",
    "documentation": [
@@ -1464,7 +1464,7 @@
     "#DataEngineering",
     "#ETL"
    ],
-   "duree_s": 150.7,
+   "duree_s": 150.75,
    "duree": "2:31",
    "ancien_nom": "Index et fenêtre de lookback des transformations - FR (doublage Clémence).mp4",
    "slug": "new-in-metabase-64-transform-indexes-lookback-windows-and-more",
@@ -1487,7 +1487,7 @@
     "#GouvernanceDesDonnées",
     "#DataEngineering"
    ],
-   "duree_s": 103.91,
+   "duree_s": 103.9,
    "duree": "1:44",
    "ancien_nom": "La Bibliothèque - FR (doublage Clémence).mp4",
    "slug": "new-in-metabase-59-library",
@@ -1511,8 +1511,8 @@
     "#BusinessIntelligence",
     "#DataViz"
    ],
-   "duree_s": 433.9,
-   "duree": "7:14",
+   "duree_s": 428.6,
+   "duree": "7:09",
    "ancien_nom": "De Power BI à Metabase - FR (doublage Clémence).mp4",
    "slug": "from-power-bi-to-metabase",
    "documentation": [

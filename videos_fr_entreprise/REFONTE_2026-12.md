@@ -100,4 +100,5 @@ La playlist Débutant refaite (21 vidéos, branche `claude/charming-shannon-pidr
 | intégration | habillage des refontes, ordre, suppressions, renvois, playlists, README, RETEX | `claude/integration-refonte-2026-12` | **terminée** (3 décembre) : Débutant 25, Intermédiaire 20, Avancé 17 ; rapport [integration/RAPPORT.md](integration/RAPPORT.md), contrôles [integration/controles.md](integration/controles.md) |
 | QA-D | QA globale Débutant (25), méthode `maj_debutant/qa-globale.md` | `claude/qa-globale-debutant` | terminée, fusionnée : aucun bloquant, [rapport](qa-globale-2026-12/debutant.md) |
 | QA-I | QA globale Intermédiaire (20) | `claude/qa-globale-intermediaire` | terminée, fusionnée : aucun bloquant, toutes les demandes satisfaites, [rapport](qa-globale-2026-12/intermediaire.md) |
-| QA-A | QA globale Avancé (17) | `claude/qa-globale-avance` | lancée |
+| QA-A | QA globale Avancé (17) | `claude/qa-globale-avance` | terminée, fusionnée : 4 fins bloquantes (voix sur la carte) et 139 trajets corrigés, [rapport](qa-globale-2026-12/avance.md) |
+| chef d'orchestre | après les QA : durées reportées (`integration/maj_durees.py`), documents régénérés, contrôle « parole finie avant le fondu » ajouté à `controles.py`, fins de Débutant 13 et Intermédiaire 15 corrigées, `controles.py` : 0 écart sur 62 | `claude/clever-brahmagupta-epk2hx` | fait |

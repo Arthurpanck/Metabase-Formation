@@ -15,16 +15,16 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 25 | 82:07 |
-| [Intermédiaire](#intermediaire) | 20 | 75:22 |
-| [Avancé](#avance) | 17 | 61:08 |
-| **Total** | 62 | 218:37 |
+| [Débutant](#debutant) | 25 | 82:08 |
+| [Intermédiaire](#intermediaire) | 20 | 75:21 |
+| [Avancé](#avance) | 17 | 61:04 |
+| **Total** | 62 | 218:33 |
 
 ## Débutant
 
 **Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents et mode Recherche de l'IA, puis trouver ses données et importer un fichier Excel ou CSV.
 
-25 vidéos, 82:07.
+25 vidéos, 82:08.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 | 07 | [Graphique en barres dans Metabase : créer, trier, régler, empiler](1-debutant/07%20-%20Graphique%20en%20barres%20dans%20Metabase%20-%20cr%C3%A9er,%20trier,%20r%C3%A9gler,%20empiler.mp4) | 5:06 | Créer des graphiques en barres | Premier graphique réglé pas à pas, après Résumer. |
 | 08 | [Graphique en anneau dans Metabase en moins de 45 secondes](1-debutant/08%20-%20Graphique%20en%20anneau%20dans%20Metabase%20en%20moins%20de%2045%20secondes.mp4) | 0:44 | Un graphique en anneau en moins de 45 secondes | Camembert le plus simple, avant les astuces de lisibilité. |
 | 09 | [Camembert lisible dans Metabase : pourcentages, secteurs et couleurs](1-debutant/09%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | 2:08 | Créer de meilleurs camemberts | Astuces de lisibilité sur le camembert vu juste avant. |
-| 10 | [Personnaliser un graphique Metabase : formats, séries, axes, couleurs](1-debutant/10%20-%20Personnaliser%20un%20graphique%20Metabase%20-%20formats,%20s%C3%A9ries,%20axes,%20couleurs.mp4) | 7:38 | (nouvelle vidéo) | Synthèse des quatre vidéos de graphiques : où sont les réglages (formats, séries, axes, couleurs) ; le tableau croisé et les cartes d'indicateurs s'en servent. |
+| 10 | [Personnaliser un graphique Metabase : formats, séries, axes, couleurs](1-debutant/10%20-%20Personnaliser%20un%20graphique%20Metabase%20-%20formats,%20s%C3%A9ries,%20axes,%20couleurs.mp4) | 7:39 | (nouvelle vidéo) | Synthèse des quatre vidéos de graphiques : où sont les réglages (formats, séries, axes, couleurs) ; le tableau croisé et les cartes d'indicateurs s'en servent. |
 | 11 | [Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux](1-debutant/11%20-%20Tableau%20crois%C3%A9%20dynamique%20dans%20Metabase%20-%20lignes,%20colonnes,%20totaux.mp4) | 2:30 | Tableaux croisés dynamiques | Usage métier très courant (habitudes Excel) ; ne demande que Résumer. |
 | 12 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/12%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:48 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
 | 13 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/13%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:01 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
@@ -58,13 +58,13 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 75:22.
+20 vidéos, 75:21.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
 | 01 | [Expressions personnalisées Metabase : colonnes, filtres, agrégations](2-intermediaire/01%20-%20Expressions%20personnalis%C3%A9es%20Metabase%20-%20colonnes,%20filtres,%20agr%C3%A9gations.mp4) | 7:11 | (refonte de « Expressions personnalisées » + « Créer des colonnes personnalisées ») | Entrée dans les calculs : la syntaxe et ses trois usages, colonne, filtre et agrégation (fusion des deux anciennes vidéos). |
 | 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:01 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
-| 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:31 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
+| 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:34 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
 | 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:37 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
 | 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 3:28 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL. |
 | 06 | [Jointure sur une expression personnalisée dans Metabase](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | 1:11 | Jointures avec des expressions personnalisées | Jointure avancée : condition calculée (concat). |
@@ -72,7 +72,7 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 | 08 | [Métriques Metabase : un calcul officiel, défini une fois pour tous](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20un%20calcul%20officiel,%20d%C3%A9fini%20une%20fois%20pour%20tous.mp4) | 1:24 | Les métriques dans Metabase | Après les modèles : figer un calcul comme on fige une source. |
 | 09 | [Plusieurs regroupements par date dans Metabase : année, mois, heure](2-intermediaire/09%20-%20Plusieurs%20regroupements%20par%20date%20dans%20Metabase%20-%20ann%C3%A9e,%20mois,%20heure.mp4) | 1:21 | Plusieurs regroupements par date | Utilise une métrique et un tableau croisé dynamique, vus avant. |
 | 10 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/10%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:17 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
-| 11 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/11%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:41 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
+| 11 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/11%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:37 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
 | 12 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/12%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:35 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
 | 13 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:08 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
 | 14 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/14%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:09 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
@@ -87,7 +87,7 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 
 **Description de la playlist** : Pour le SQL, l'administration et l'équipe data : comment Metabase parle à votre base, l'éditeur SQL et ses paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot et génération de SQL par l'IA, connexion des sources, groupes et autorisations, Studio de données, transformations et Bibliothèque ; en bonus, passer de Power BI à Metabase.
 
-17 vidéos, 61:08.
+17 vidéos, 61:04.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -104,10 +104,10 @@ d'avoir regardé ! » (logo officiel), au plus 2 s après la dernière parole.
 | 11 | [Connecter une base de données à Metabase : PostgreSQL pas à pas](3-avance/11%20-%20Connecter%20une%20base%20de%20donn%C3%A9es%20%C3%A0%20Metabase%20-%20PostgreSQL%20pas%20%C3%A0%20pas.mp4) | 2:45 | Connecter sa source de données à Metabase | Administration : brancher une source. |
 | 12 | [Groupes et autorisations Metabase : décider qui voit quoi](3-avance/12%20-%20Groupes%20et%20autorisations%20Metabase%20-%20d%C3%A9cider%20qui%20voit%20quoi.mp4) | 1:26 | Groupes et autorisations dans Metabase | Administration : droits sur les données (dont le SQL) et les collections. |
 | 13 | [Studio de données Metabase : transformations, définitions, dépendances](3-avance/13%20-%20Studio%20de%20donn%C3%A9es%20Metabase%20-%20transformations,%20d%C3%A9finitions,%20d%C3%A9pendances.mp4) | 5:24 | Le Studio de données | Vue d'ensemble des outils de l'équipe data. |
-| 14 | [Transformations Metabase : un pipeline de données en SQL ou Python](3-avance/14%20-%20Transformations%20Metabase%20-%20un%20pipeline%20de%20donn%C3%A9es%20en%20SQL%20ou%20Python.mp4) | 2:34 | Les transformations | Détaille la première brique du Studio. |
+| 14 | [Transformations Metabase : un pipeline de données en SQL ou Python](3-avance/14%20-%20Transformations%20Metabase%20-%20un%20pipeline%20de%20donn%C3%A9es%20en%20SQL%20ou%20Python.mp4) | 2:35 | Les transformations | Détaille la première brique du Studio. |
 | 15 | [Transformations Metabase : index, données en retard, réexécution](3-avance/15%20-%20Transformations%20Metabase%20-%20index,%20donn%C3%A9es%20en%20retard,%20r%C3%A9ex%C3%A9cution.mp4) | 2:31 | Index et fenêtre de lookback des transformations | Réglages fins des transformations. |
 | 16 | [Bibliothèque Metabase : publier les données officielles de l'équipe](3-avance/16%20-%20Biblioth%C3%A8que%20Metabase%20-%20publier%20les%20donn%C3%A9es%20officielles%20de%20l'%C3%A9quipe.mp4) | 1:44 | La Bibliothèque | Dernière brique : publier les tables fiables pour tous. |
-| 17 | [De Power BI à Metabase : retrouver vos habitudes étape par étape](3-avance/17%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | 7:14 | De Power BI à Metabase | Bonus de fin : pour les analystes venus de Power BI, chaque étape retrouvée dans Metabase, une fois tout le parcours vu. |
+| 17 | [De Power BI à Metabase : retrouver vos habitudes étape par étape](3-avance/17%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | 7:09 | De Power BI à Metabase | Bonus de fin : pour les analystes venus de Power BI, chaque étape retrouvée dans Metabase, une fois tout le parcours vu. |
 
 ## Descriptions YouTube
 

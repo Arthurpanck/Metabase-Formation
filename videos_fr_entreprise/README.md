@@ -55,9 +55,9 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 82:07 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 75:22 |
-| [3-avance/](3-avance/) | Avancé | 17 | 61:08 |
+| [1-debutant/](1-debutant/) | Débutant | 25 | 82:08 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 75:21 |
+| [3-avance/](3-avance/) | Avancé | 17 | 61:04 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

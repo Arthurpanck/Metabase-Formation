@@ -16,7 +16,9 @@ Contrôles :
   miniature    l'image à 1,0 s ressemble à la miniature PNG de la vidéo (écart moyen < 12 niveaux, 96×54 gris)
   carte de fin la dernière image ressemble à outils/montage/carte_fin/carte_fin.png (écart < 6) et la carte reste pleine
                ≥ 0,8 s (habiller.py : fondu de 0,3 s depuis parole + 0,5 s, fin à parole + 1,7 à 2,0 s)
-  fin          fin du fichier ≤ 2,0 s après la dernière parole (enveloppe du son, seuil = niveau de parole − 38 dB,
+  fin          parole finie avant le fondu vers la carte, soit ≥ 0,25 s avant la carte pleine (pas de voix sur le
+               fondu ni sur la carte) ;
+               fin du fichier ≤ 2,0 s après la dernière parole (enveloppe du son, seuil = niveau de parole − 38 dB,
                comme habiller.py) et ≥ 0,5 s
   liens        liens Markdown relatifs des documents de videos_fr_entreprise/ (racine, integration/, _refontes/*.md)
                et de docs/RETEX.md : la cible existe
@@ -115,6 +117,10 @@ def mesurer(v, rapide, carte):
         fp = fin_parole(p, D)
         m['fin_parole'] = round(fp, 2) if fp else None
         m['fin_apres_parole'] = round(D - fp, 2) if fp else None
+        # parole finie avant la carte : la carte est pleine à D - 0,1 - duree_carte ; son fondu commence 0,3 s plus tôt
+        # (habiller.py : fondu à parole + 0,5 s, carte pleine à parole + 0,8 s) ; une voix dite sur la carte ou pendant
+        # le fondu (retouche faite après l'habillage) donne une marge < 0,3 s (seuil 0,25 : pas de mesure 0,1 s)
+        m['parole_avant_carte'] = round(D - 0.1 - m['duree_carte'] - fp, 2) if fp else None
     return m
 
 
@@ -201,6 +207,8 @@ def main():
                 pb.append(('sonie', f, f"{m['lufs']} LUFS"))
             if m['fin_apres_parole'] is None or not (0.5 <= m['fin_apres_parole'] <= 2.0):
                 pb.append(('fin', f, f"{m['fin_apres_parole']} s après la dernière parole"))
+            if m.get('parole_avant_carte') is None or m['parole_avant_carte'] < 0.25:
+                pb.append(('fin', f, f"parole finie {m.get('parole_avant_carte')} s avant la carte pleine (voix sur le fondu ou la carte)"))
     # ---------------------------------------------------------------- liens
     nl, casses = liens_md()
     for f, c in casses:
