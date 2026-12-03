@@ -1,0 +1,123 @@
+ 0   2.04   4.18 Avec le constructeur de requêtes,
+ 1   4.52   6.38 Metabase connaît toute la requête.
+ 2   6.92  10.22 Les filtres de tableau de bord se relient à ces colonnes.
+ 3  15.62  18.00 Je choisis la colonne Category.
+ 4  20.24  22.52 Avec du SQL natif,
+ 5  22.70  23.58 c'est plus compliqué.
+ 6  24.66  26.72 Metabase n'analyse pas le SQL.
+ 7  26.72  28.68 Sans connaître les colonnes,
+ 8  28.86  30.42 il ne sait pas y relier un filtre.
+ 9  33.60  36.42 Mais si on ajoute d'abord des variables à la question
+10  36.42  37.20 SQL,
+11  37.88  40.54 Metabase peut y relier les filtres du tableau de bord.
+12  43.18  45.22 Deux types de variables SQL.
+13  45.92  49.30 Les filtres de champs et les paramètres SQL simples.
+14  50.24  51.52 Leurs syntaxes diffèrent,
+15  51.80  52.70 vous le voyez ici.
+16  53.32  55.78 Voyons comment le tableau de bord gère chacun des
+17  55.78  55.98 deux.
+18  58.36  59.26 D'abord,
+19  59.54  60.76 une question SQL.
+20  61.28  65.54 J'interroge la table accounts filtrée par plan et
+21  65.54  66.64 par date de création.
+22  69.68  73.90 La variable plan devient un filtre de champ relié
+23  73.90  74.84 à la colonne plan.
+24  77.12  79.60 Metabase ne lit pas ma requête SQL.
+25  79.96  82.48 Mais je lui indique explicitement la colonne de la
+26  82.48  83.02 base utilisée.
+27  83.02  85.62 Il en connaît le type et les valeurs,
+28  85.72  87.42 comme avec le constructeur de requêtes.
+29  92.70  95.02 Même chose pour la variable created.
+30  96.44 100.20 Filtres de champs reliés à created at.
+31 101.66 103.16 Je sauvegarde la question,
+32 103.80 106.10 directement dans le tableau de bord des comptes.
+33 110.88 113.90 J'ajoute un filtre texte ou catégorie.
+34 115.94 118.90 Metabase me propose le filtre de champ plan de ma
+35 118.90 120.86 question SQL.
+36 122.16 125.02 J'ai indiqué à Metabase que ce filtre porte sur la
+37 125.02 125.66 colonne plan.
+38 126.20 128.08 Il sait que c'est une colonne de catégorie,
+39 128.38 130.72 donc un filtre de catégorie s'impose.
+40 134.00 135.60 J'utilise ce filtre.
+41 136.24 139.58 Les valeurs de la colonne s'affichent en liste déroulante.
+42 142.36 144.06 Et sans valeur choisie,
+43 144.56 145.48 il ne filtre rien.
+44 147.44 148.70 Même chose pour la date.
+45 150.56 152.10 J'ajoute un sélecteur de date.
+46 153.00 155.18 Il me propose le filtre de champ created.
+47 156.40 158.10 Relié à une colonne de date.
+48 158.60 159.20 Résultat,
+49 159.58 161.30 un sélecteur de date très pratique.
+50 167.12 169.06 Son aspect se règle aussi.
+51 169.78 170.70 En mode édition,
+52 171.60 172.96 dans les paramètres du filtre,
+53 173.52 178.54 je règle l'opérateur de filtre sur moi et année.
+54 184.10 184.98 Et voilà.
+55 186.10 186.40 Bref,
+56 186.92 189.18 si vous filtriez sur une vraie colonne d'une table,
+57 189.62 191.02 utilisez les filtres de champ.
+58 191.50 194.34 Metabase saura quelle donnée chercher et quelle filtre
+59 194.34 194.90 proposer.
+60 198.38 199.52 Mais parfois,
+61 199.88 202.70 impossible de relier le filtre à une colonne précise.
+62 203.04 205.76 Par exemple sur une CTE ou une union.
+63 207.78 210.78 Place alors au paramètre SQL simple.
+64 211.30 212.64 Recréons la même question,
+65 213.04 214.84 compte filtré par plan et date,
+66 215.72 219.58 mais avec des variables SQL au lieu de filtre de champ.
+67 221.88 223.68 La syntaxe diffère.
+68 223.68 226.26 La colonne est égale à la variable.
+69 227.24 231.52 Je précise explicitement que plan est de type texte
+70 231.52 233.70 et created de type date.
+71 236.68 239.94 Un paramètre simple n'insère qu'une seule valeur dans
+72 239.94 241.64 la requête et ignore les données,
+73 242.04 243.38 à moi d'indiquer les types.
+74 246.78 250.02 J'entoure aussi la colonne created at de la fonction
+75 250.02 250.42 date.
+76 251.68 254.20 Le filtre de date ne transmet qu'une date,
+77 254.68 256.74 alors que mes données contiennent aussi l'heure.
+78 261.40 262.62 Je la sauvegarde,
+79 262.84 263.38 elle aussi,
+80 263.66 265.08 dans le tableau de bord des comptes.
+81 266.52 269.54 Cette carte affiche une erreur tant que ces paramètres
+82 269.54 270.36 n'ont pas de valeur.
+83 271.42 274.42 Je reprends le filtre plan pour le relier à ma nouvelle
+84 274.42 274.88 question.
+85 277.80 279.96 On me propose bien la variable plan,
+86 280.38 282.44 mais pas parce qu'elle filtre une colonne plan.
+87 285.04 288.14 Je l'obtiens seulement parce que j'ai déclaré ce paramètre
+88 288.14 289.44 simple en texte.
+89 289.96 292.66 Metabase peut donc y relier n'importe quel filtre
+90 292.66 293.50 de texte.
+91 298.14 299.54 Date de création,
+92 299.84 300.08 lui,
+93 300.40 301.78 ne se relie pas à cette carte.
+94 303.14 306.42 J'avais choisi mois et années pour le filtre de champ.
+95 306.88 307.18 Or,
+96 307.36 309.86 un paramètre SQL n'accepte qu'une valeur,
+97 310.26 311.14 pas un mois entier.
+98 311.64 314.96 Je passe l'opérateur de filtre à date unique et je
+99 314.96 315.40 le relie.
+100 321.38 323.92 Le filtre n'accepte plus qu'une seule valeur,
+101 324.18 325.68 à taper dans un champ de saisis,
+102 326.82 329.04 même s'il est aussi relié à l'autre carte.
+103 334.18 336.86 On peut saisir des valeurs dans les paramètres du
+104 336.86 337.32 filtre,
+105 337.50 339.22 mais la colonne ne les fournit plus.
+106 342.76 344.96 Pareil pour date de création,
+107 346.02 347.98 il n'accepte qu'une date unique.
+108 349.54 352.74 Voilà deux façons de filtrer les questions SQL.
+109 354.52 355.64 En résumé,
+110 356.16 358.68 pour relier des filtres de tableau de bord à une question
+111 358.68 359.44 SQL,
+112 359.44 361.44 il faut des variables SQL.
+113 367.86 370.14 Sur une vraie colonne de la base,
+114 370.48 373.34 un filtre de champ relié à cette colonne offre toute
+115 373.34 375.34 la puissance des filtres de tableau de bord.
+116 378.66 379.22 Sinon,
+117 379.44 381.64 ajoutez à la requête un paramètre simple,
+118 381.84 383.16 qui fonctionne par substitution.
+119 383.90 386.38 Il se relie encore à un filtre du tableau de bord,
+120 386.66 388.36 mais ce filtre sera limité.
+121 388.36 390.04 Une seule valeur à la fois.
+122 394.14 395.64 À bientôt !

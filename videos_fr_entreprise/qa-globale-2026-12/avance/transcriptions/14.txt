@@ -1,0 +1,56 @@
+ 0   2.16   3.18 Aujourd'hui,
+ 1   3.42   5.84 je vous présente les transformations dans Metabase.
+ 2   6.76   7.80 Le constat.
+ 3   8.34  10.80 Vos données brutes ne sont jamais prêtes à l'emploi.
+ 4  12.50  15.26 Tout est éparpillé sur des dizaines de tables,
+ 5  15.56  17.52 avec des manques et des incohérences.
+ 6  18.76  19.34 D'habitude,
+ 7  19.80  22.38 un pipeline de données les nettoie et les façonne
+ 8  22.38  23.44 étape par étape,
+ 9  23.66  26.00 puis Metabase se branche sur le résultat.
+10  27.32  30.12 Tout cela peut aussi se faire dans Metabase.
+11  32.70  33.84 En pratique,
+12  34.68  37.64 je crée une nouvelle transformation avec une requête
+13  37.64  39.24 SQL.
+14  42.56  44.18 Je l'enregistre,
+15  44.88  45.70 je l'exécute.
+16  46.70  49.84 Metabase lance la requête et écrit le résultat dans
+17  49.84  50.70 une nouvelle table.
+18  51.96  54.58 Et je peux même la rendre incrementale.
+19  55.94  58.62 La table s'ouvre comme n'importe quel autre.
+20  59.68  62.94 D'autres transformations reposent sur cette table,
+21  63.22  64.46 comme compte enrichi,
+22  65.00  66.52 tout un pipeline de transformation.
+23  68.36  71.80 Le graphe de dépendance est réservé à Metabase Pro.
+24  73.24  73.88 Bien sûr,
+25  74.34  76.44 un vrai pipeline doit tourner régulièrement.
+26  78.06  79.02 Pour ça,
+27  79.34  80.72 j'ajoute un tag prédéfini,
+28  81.24  81.67 comme quotidien.
+29  83.00  84.38 Ou bien mon propre tag,
+30  84.86  85.48 jour ouvré,
+31  85.76  86.14 9h.
+32  86.90  88.60 Puis je crée une exécution,
+33  88.98  91.38 avec une planification sur mesure,
+34  93.00  96.24 qui lancera toutes les transformations portant ce
+35  96.24  96.54 tag.
+36  99.38 102.04 Metabase connaît les dépendances entre transformation
+37 102.04 104.92 et les exécutes dans le bon ordre.
+38 107.64 109.50 Le SQL suffit souvent.
+39 109.98 110.90 Pour les cas complexes,
+40 111.38 111.86 il y a Python.
+41 112.58 115.58 Python est réservé à Metabase Pro et Enterprise.
+42 116.38 118.64 Le script renvoie un dataframe panda,
+43 119.00 121.50 que Metabase écrit en table dans votre base.
+44 122.42 123.06 Et bien sûr,
+45 123.46 124.88 pas besoin de tout coder à la main.
+46 126.52 127.08 Metabot,
+47 127.28 128.38 l'assistant IA,
+48 128.74 130.22 vous aide à écrire vos transformations.
+49 131.20 132.86 Relié à un modèle d'IA,
+50 133.14 134.86 il génère le code que vous décrivez.
+51 136.44 138.24 Puis vous l'affinez en discutant,
+52 138.46 140.42 jusqu'à obtenir le bon résultat.
+53 141.26 143.84 Les transformations font partie du studio de données.
+54 144.80 146.46 Notre suite de gestion des données.
+55 150.20 152.46 Il y a bien d'autres fonctions à découvrir.
