@@ -98,6 +98,6 @@ La playlist Débutant refaite (21 vidéos, branche `claude/charming-shannon-pidr
 | A5 | audit Avancé 01-08 (habillées) | `claude/audit-a5-avance-1` | fusionnée |
 | A6 | audit Avancé 09-16 (habillées) | `claude/audit-a6-avance-2` | fusionnée |
 | intégration | habillage des refontes, ordre, suppressions, renvois, playlists, README, RETEX | `claude/integration-refonte-2026-12` | **terminée** (3 décembre) : Débutant 25, Intermédiaire 20, Avancé 17 ; rapport [integration/RAPPORT.md](integration/RAPPORT.md), contrôles [integration/controles.md](integration/controles.md) |
-| QA-D | QA globale Débutant (25), méthode `maj_debutant/qa-globale.md` | `claude/qa-globale-debutant` | lancée |
+| QA-D | QA globale Débutant (25), méthode `maj_debutant/qa-globale.md` | `claude/qa-globale-debutant` | terminée, fusionnée : aucun bloquant, [rapport](qa-globale-2026-12/debutant.md) |
 | QA-I | QA globale Intermédiaire (20) | `claude/qa-globale-intermediaire` | lancée |
 | QA-A | QA globale Avancé (17) | `claude/qa-globale-avance` | lancée |
