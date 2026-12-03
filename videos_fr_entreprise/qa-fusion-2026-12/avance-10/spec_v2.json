@@ -1,0 +1,173 @@
+{
+ "entree": "travail/qa-avance-10/v1.mp4",
+ "sortie": "travail/qa-avance-10/v2.mp4",
+ "gels": [
+  {
+   "t": 33.63,
+   "duree": 0.56
+  },
+  {
+   "t": 34.73,
+   "duree": 0.3
+  },
+  {
+   "t": 59.63,
+   "duree": 0.3
+  },
+  {
+   "t": 85.123,
+   "duree": 0.3
+  },
+  {
+   "t": 126.73,
+   "duree": 0.3
+  },
+  {
+   "t": 138.33,
+   "duree": 0.25
+  },
+  {
+   "t": 141.13,
+   "duree": 0.25
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 34.27,
+   "fin": 34.73,
+   "facteur": 1.3
+  },
+  {
+   "debut": 69.07,
+   "fin": 70.13,
+   "facteur": 1.46
+  },
+  {
+   "debut": 70.27,
+   "fin": 70.43,
+   "facteur": 2.19
+  },
+  {
+   "debut": 70.67,
+   "fin": 71.13,
+   "facteur": 1.3
+  },
+  {
+   "debut": 81.17,
+   "fin": 82.43,
+   "facteur": 1.54
+  },
+  {
+   "debut": 85.17,
+   "fin": 85.33,
+   "facteur": 2.19
+  },
+  {
+   "debut": 85.37,
+   "fin": 85.53,
+   "facteur": 2.19
+  },
+  {
+   "debut": 89.27,
+   "fin": 89.73,
+   "facteur": 1.3
+  },
+  {
+   "debut": 98.67,
+   "fin": 100.13,
+   "facteur": 1.68
+  },
+  {
+   "debut": 107.77,
+   "fin": 109.13,
+   "facteur": 1.28
+  },
+  {
+   "debut": 111.57,
+   "fin": 111.83,
+   "facteur": 1.35
+  },
+  {
+   "debut": 138.17,
+   "fin": 138.33,
+   "facteur": 2.19
+  },
+  {
+   "debut": 144.07,
+   "fin": 145.33,
+   "facteur": 1.49
+  },
+  {
+   "debut": 147.27,
+   "fin": 147.93,
+   "facteur": 1.29
+  },
+  {
+   "debut": 159.87,
+   "fin": 160.93,
+   "facteur": 1.37
+  },
+  {
+   "debut": 168.67,
+   "fin": 169.23,
+   "facteur": 1.39
+  },
+  {
+   "debut": 175.3,
+   "fin": 176.2,
+   "facteur": 1.4,
+   "_": "accepter, plateau du zoom de la correction (1 126 px en 0,9 s)"
+  }
+ ],
+ "trajets": [
+  {
+   "t0": 84.95,
+   "t1": 85.083,
+   "duree": 0.93,
+   "a": [
+    1796,
+    735
+   ],
+   "b": [
+    992,
+    708
+   ],
+   "sprite": "curseur",
+   "fond": "t0"
+  },
+  {
+   "t0": 132.084,
+   "t1": 132.517,
+   "duree": 1.22,
+   "a": [
+    1619,
+    1008
+   ],
+   "b": [
+    676,
+    400
+   ],
+   "sprite": "curseur",
+   "fond": "t0"
+  },
+  {
+   "t0": 137.183,
+   "t1": 137.484,
+   "duree": 0.8,
+   "a": [
+    1118,
+    516
+   ],
+   "b": [
+    1649,
+    498
+   ],
+   "sprite": "curseur",
+   "fond": "t0"
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ }
+}
