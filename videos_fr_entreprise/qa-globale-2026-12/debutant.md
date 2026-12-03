@@ -37,7 +37,7 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 | 07 | Graphique en barres | conforme | — | mineur : dit « l'engrenage » là où 03, 08, 10 disent « la roue dentée » (aussi en 09) |
 | 08 | Graphique en anneau | conforme | — | — |
 | 09 | Camembert lisible | conforme | — | mineur : 6 s sans voix (0:25-0:31), déjà notée |
-| 10 | **Personnaliser un graphique** (nouvelle) | **corrigé** | **tic** à 0:33,37 (−30 dB, coupe sans fondu) rendu muet ; **5ᵉ puce** du récapitulatif (« Tableaux… », non dite) qui n'apparaissait que 0,7 s pendant le fondu vers la carte : image à 4 puces tenue jusqu'au fondu | **moyen** : 4:52-5:01, en désactivant la « Plage automatique », toutes les barres plafonnent à 100 € (axe 0-100 par défaut) pendant « Pratique pour comparer deux graphiques » (refaire la prise en tapant un vrai min / max) ; mineur : plusieurs trajets à 1 000-1 400 px/s (curseur agrandi par les zooms), déjà notés par A2b |
+| 10 | **Personnaliser un graphique** (nouvelle) | **corrigé** | **tic** à 0:33,37 (−30 dB, coupe sans fondu) rendu muet ; **5ᵉ puce** du récapitulatif (« Tableaux… », non dite) qui n'apparaissait que 0,7 s pendant le fondu vers la carte : image à 4 puces tenue jusqu'au fondu ; **plage de l'axe** (4:52-5:01, toutes les barres plafonnées à 100 € pendant « Pratique pour comparer deux graphiques ») : passage **refilmé** (compte neuf, Max = 30 000, axe 0-30 000 €), recalé sur la voix existante, **+1,0 s** | mineur : la courbe Commandes (axe de droite) est écrasée tant que la plage est fixe (Metabase applique la même plage aux deux axes) ; plusieurs trajets à 1 000-1 400 px/s (curseur agrandi par les zooms), déjà notés par A2b |
 | 11 | Tableau croisé dynamique | conforme | — | — |
 | 12 | Cartes d'indicateurs | conforme | — | — |
 | 13 | Créer un tableau de bord | conforme | — | mineur : « voyez notre vidéo dédiée » (1:28) vise 03, déjà vue |
@@ -54,9 +54,11 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 | 24 | **Importer un fichier Excel ou CSV** (nouvelle) | conforme | — | mineur : « J'importe ce nouveau fichier » dit ≈ 1,5 s avant le clic (déjà noté) ; « upload » dans deux libellés officiels de Metabase |
 | 25 | Raccourcis clavier | conforme | — | mineur : « et admin » cite l'onglet « Admin » de la fenêtre des raccourcis (libellé à l'écran) |
 
-**Aucun bloquant.** Aucune génération ElevenLabs (0 caractère). Durées **inchangées** (les trois corrections gardent la
-durée à l'image près) : rien à reporter dans `playlists.json`, `PLAYLISTS.md` ni `README.md` ; aucun titre modifié. Seul
-changement à signaler au chef d'orchestre : la miniature PNG `miniatures/1-debutant/21.png` (et donc la 1ʳᵉ image de la 21).
+**Aucun bloquant.** Aucune génération ElevenLabs (0 caractère). **À reporter par le chef d'orchestre** : durée de la
+**10** passée de 457,63 s à **458,63 s** (7:38 → **7:39**, passage refilmé, 2ᵉ passe) dans `playlists.json`, `PLAYLISTS.md`
+et `README.md` (playlist Débutant 4 926,84 → **4 927,84 s**, 82:07 → **82:08**) ; miniature PNG
+`miniatures/1-debutant/21.png` (et 1ʳᵉ image de la 21). Les autres corrections gardent la durée à l'image près ; aucun
+titre modifié.
 
 ## Contrôles transverses
 
@@ -137,8 +139,8 @@ ou « tout pâles » relevés (01 3:03, 04 0:10, 05 0:06, 03 2:44, 12 0:02, 13 5
   métrique définie » (bonne précision pour un débutant). 24 : « les imports de fichiers activés » (sans détail d'administration).
 
 ### 8. Format et contrôles automatiques
-25 × 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz stéréo ; durée totale **4 926,84 s (82:07)**, inchangée.
-`controles.py` relancé après les corrections : voir [`debutant/controles_apres_qa.md`](debutant/controles_apres_qa.md)
+25 × 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz stéréo ; durée totale **4 927,84 s (82:08)** après la 2ᵉ passe (10 : +1,0 s).
+`controles.py` relancé après les corrections de la 1ʳᵉ passe : voir [`debutant/controles_apres_qa.md`](debutant/controles_apres_qa.md)
 (résultat dans la section suivante).
 
 **Résultat de `controles.py` (après les corrections) : 0 écart** sur les 62 vidéos (fichiers, doublons, titres, format,
@@ -152,7 +154,7 @@ dans `debutant/controles_apres_qa.*` (ses liens relatifs visent `integration/`).
 
 # Détails par vidéo corrigée
 
-## 10 — Personnaliser un graphique (457,63 s, inchangée)
+## 10 — Personnaliser un graphique (457,63 → 458,63 s)
 - **Tic à 0:33,37** : bouffée de 20 ms à −30 dBFS (33,365-33,385) entre deux silences numériques, au milieu de « Où sont
   les réglages ? » (jonction de deux répliques sans fondu). Intervalle 33,350-33,395 rendu muet (`muet.py` : son seul
   réencodé AAC 192k stéréo, image copiée). `clics.py` : 0 ensuite ; −16,2 LUFS inchangé.
@@ -161,11 +163,36 @@ dans `debutant/controles_apres_qa.*` (ses liens relatifs visent `integration/`).
   éclair illisible. Image à 4 puces (455,70) tenue jusqu'au fondu, fondu refait depuis cette image vers la carte
   officielle, mêmes instants (`geler_avant_carte.py`, son copié). Contrôle : images identiques avant 455,69 s et sur la
   carte (écart 0,01), durée 457,63 s.
-- **Reste (moyen)** : 4:52-5:01, la voix dit « Sans la plage automatique, vous fixez vous-même le minimum et le maximum.
-  Pratique pour comparer deux graphiques. » pendant que les deux axes passent à 0-100 et que toutes les barres
-  plafonnent (≈ 6 s). Un débutant y voit un graphique cassé. Correction propre : refaire ce passage de la prise
-  (`projets/` de R4) en tapant un vrai maximum (p. ex. 25 000) ; pas de retouche d'image possible (l'interface doit être
-  réellement rejouée).
+  (Instants de la 1ʳᵉ passe ; après la 2ᵉ passe, tout ce qui suit 4:55 est décalé de +1,0 s.)
+- **Plage de l'axe Y, 2ᵉ passe (demande du chef d'orchestre) : passage refilmé.** Avant : 4:52-5:01, la voix dit « Sans la
+  plage automatique, vous fixez vous-même le minimum et le maximum. Pratique pour comparer deux graphiques. » pendant
+  que les deux axes passent à 0-100 et que **toutes les barres plafonnent** (≈ 5,7 s) : un graphique cassé pour un
+  débutant (piège 5 du RETEX R4 : la prise montrait les champs Min / Max sans y toucher).
+  - **Scénario** (`projets/customize-your-charts/scenes.js`, partie « axes ») : après l'interrupteur, survol de Min sur
+    « minimum », clic dans Max et saisie de **30000** sur « maximum » (au-dessus du meilleur mois, ≈ 23 000 €), validation
+    à la perte du focus (sans Tab, qui sélectionnait « Linéaire »), puis retour à la plage automatique sur
+    « graphiques », comme avant (la question est sauvegardée en plage automatique : le tableau de bord final ne change
+    pas). Instants relatifs à l'interrupteur (0 ; +2,3 ; +3,2 ; +5,7 s), calés sur la voix de la vidéo publiée.
+  - **Prise** : Metabase **v0.65.8.1** (`mirror.gcr.io/metabase/metabase:latest`, R4 : 0.65.8, même interface),
+    `configurer_metabase.py`, `preparer_donnees.py --reset`, **compte neuf** (`nouvel_utilisateur.py`), test `--debug`
+    puis `--record` des scènes attente → axes (le passage dépend des réglages faits en parties 1 à 4), Xvfb 2400×1488 ;
+    rendu `composer.py --debut 266 --fin 281` avec le zoom du projet (×1,4, même cadrage).
+  - **Raccord** (`remplacer_plage.py`) : images 8847-9017 de la vidéo publiée (294,90-300,60 s) remplacées par les images
+    186-353 de la nouvelle prise ; à l'image d'entrée, prise et vidéo publiée sont identiques (écart moyen 0,08 / 255) ;
+    à la sortie, le curseur est au même endroit (sur l'interrupteur) que dans la vidéo publiée juste avant le retour à
+    l'automatique. L'image « axe 0-30 000 € » (prise 326) est tenue 1,1 s de plus : le nouvel axe reste lisible
+    **≈ 2,6 s** (299,0-301,6 s) au lieu de 1,6 s ; 1,0 s de silence insérée à 301,60 s, dans la pause entre
+    « graphiques. » et « Sauvegarder. » (silence numérique). Après le raccord, image = vidéo publiée décalée d'exactement
+    30 images (écart 0,08 à la bonne image, 1,5-5,8 aux voisines) : voix et image restent synchrones.
+  - **Contrôles** : planche à 2 images/s 294-302,5 s (interrupteur 294,9 ; Min 297,0 ; saisie 298,2-298,5 ; nouvel axe
+    299,0 ; retour à l'automatique 301,6 ; dézoom) ; trajets courts et calmes (0,5-0,6 s, arrêt avant chaque clic) ;
+    −16,2 LUFS, stéréo, 0 tic ; 458,63 s (image) / 458,64 s (son) ; fin 1,76 s après la dernière parole, carte officielle
+    inchangée ; logo : seul le vrai motif ; plus long blanc de voix à cet endroit 4,1 s (301,0-305,1 s : retour à
+    l'automatique, dézoom, trajet vers « Sauvegarder », visibles).
+  - **Écart (mineur)** : tant que la plage est fixe, Metabase applique la même plage (0-30 000) aux **deux** axes : la
+    courbe Commandes (axe de droite, ≤ 400) est écrasée en bas, ses étiquettes restent lisibles. Pas de réglage séparé
+    pour l'axe de droite dans cette version. Entre l'interrupteur et la saisie (≈ 4 s), les barres sont à 0-100 : c'est
+    l'état réel de Metabase avant de taper une borne, pendant « vous fixez vous-même le minimum et le maximum ».
 
 ## 21 — Documents (217,70 s, inchangée)
 - **Miniature** refaite avec le dessin de `habiller.py` (`changer_miniature.py`, qui importe `miniature()` de
@@ -185,6 +212,12 @@ dans `debutant/controles_apres_qa.*` (ses liens relatifs visent `integration/`).
   rien de nouveau dans les 21 vidéos d'origine hors habillage (le corps des vidéos n'a pas changé depuis).
 
 ## Pour RETEX (à fusionner par le chef d'orchestre)
+- Refilmer un passage d'une vidéo déjà retouchée (ralentis, habillage) sans tout refaire : prise des scènes nécessaires
+  (`--scene`), rendu partiel `composer.py --debut/--fin`, raccord à l'image près sur un état identique (écart < 0,1) puis
+  décalage de la suite d'un nombre entier d'images, avec le même nombre d'images de silence inséré dans une pause de
+  voix ; compter les images des deux côtés (une erreur de 3 images = 0,1 s de désynchronisation).
+- Metabase 0.65 : « Plage automatique de l'axe des ordonnées » désactivée → Min / Max 0-100 appliqués aux deux axes ;
+  pour montrer le réglage, taper une vraie borne.
 - Après habillage, relancer `clics.py` : un tic de jonction (−30 dB, 20 ms) restait dans une livraison de refonte (10).
 - Un récapitulatif qui révèle sa dernière puce au moment de la coupe : la puce n'est visible que pendant le fondu ;
   vérifier la dernière image avant le fondu de la carte (`fin_mse.py`), pas seulement la carte.
