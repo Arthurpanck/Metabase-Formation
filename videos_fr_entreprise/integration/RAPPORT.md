@@ -162,4 +162,16 @@ Aucune vidéo ne renvoie à « Colonnes personnalisées », « Comportement au c
 
 ## Résultat des contrôles
 
-Voir [`controles.md`](controles.md).
+[`controles.py`](controles.py) sur les 62 vidéos : **0 écart** (détail et mesures par vidéo : [`controles.md`](controles.md)).
+Fichiers 25 / 20 / 17 = entrées de `playlists.json`, miniatures 25 / 20 / 17 ; aucun doublon (titres, fichiers, slugs,
+contenu) ; titres ≤ 70 caractères ; 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz **stéréo** ; sonie -16.7 à -15.9 LUFS ;
+image à 1 s = miniature (écart 1.03-3.17) ; dernière image = carte officielle (écart 0.57-3.08) ; fin
+1.64 à 1.86 s après la dernière parole ; liens Markdown résolus ; prérequis existants et placés avant ; « À voir
+avant », « Vidéo suivante conseillée » et renvois « « Titre » (Playlist, n° NN) » justes.
+
+Corrigé grâce au contrôle : **Intermédiaire 13 (Figer lignes et colonnes)** finissait 3,2 s après la dernière parole
+(l'audit A4 avait ajouté de la carte de fin après l'habillage) : coupée à 68,0 s (fin 1,8 s après la parole, carte pleine
+1,5 s, image réencodée `-crf 17`, sonie −16,4 LUFS inchangée). Seuil de la carte de fin pleine ramené de 1,0 à 0,8 s :
+c'est le réglage commun de `habiller.py` (≈ 0,9 s sur les vidéos à fin la plus courte), pas un défaut.
+
+Transcriptions des 62 vidéos (rang final) : [`transcriptions/`](transcriptions/).
