@@ -1,0 +1,33 @@
+ 0   2.40   4.46 Voici les boîtes à moustaches dans Metabase.
+ 1   5.04   7.06 Pour voir comment vos données se répartissent,
+ 2   7.28   9.20 au-delà du total ou de la moyenne,
+ 3   9.46  10.22 c'est l'idéal.
+ 4  12.54  13.10 Ici,
+ 5  13.36  15.58 on analyse le prix des produits par catégorie.
+ 6  16.14  17.96 Chaque boîte montre leur distribution.
+ 7  19.68  20.68 Au survol,
+ 8  20.96  21.90 on lit la médiane,
+ 9  22.32  22.96 les cartiles,
+10  23.28  25.58 la moyenne et l'étendu des moustaches.
+11  26.06  27.92 Pour créer une boîte à moustaches.
+12  29.54  33.66 Il faut une métrique et une ou deux dimensions.
+13  34.50  36.98 La métrique est ici la somme des prix,
+14  37.38  38.64 regroupé par catégorie.
+15  39.86  40.44 Et le prix,
+16  41.12  41.98 sans regroupement.
+17  43.34  44.66 On visualise.
+18  44.92  47.78 Et visualisation propose la boîte à moustaches.
+19  48.26  48.80 Cartiles,
+20  49.12  49.46 médiane,
+21  49.86  50.74 valeurs aberrantes.
+22  51.04  52.46 Metabase calcule tout.
+23  52.84  55.06 Vous pouvez aussi personnaliser l'affichage.
+24  55.92  58.38 Je clique sur la petite roue,
+25  58.38  60.18 puis sur affichage.
+26  60.74  61.96 On règle les moustaches.
+27  62.76  64.96 On affiche ou on masque les points.
+28  66.06  67.32 Et on affiche les valeurs,
+29  67.62  68.82 ici les médiane.
+30  69.32  70.18 Et voilà !
+31  70.18  73.02 Essayez-les dès qu'un groupe a plusieurs valeurs et
+32  73.02  74.00 voyez ce qui ressort.

@@ -1,0 +1,77 @@
+ 0   0.00   1.04 Dans Metabase,
+ 1   1.48   4.48 la fonction if remplit une colonne selon une condition,
+ 2   4.82   6.44 comme la fonction si d'excel.
+ 3   7.16   7.68 Au programme,
+ 4   8.22   9.28 une première condition,
+ 5   9.68  11.78 puis la fonction équivalente à if,
+ 6  12.22  14.34 et enfin plusieurs conditions à la suite.
+ 7  15.38  15.50 1.
+ 8  16.08  16.38 If,
+ 9  16.90  17.86 avec une condition.
+10  18.58  19.78 Sur la table Orders,
+11  20.26  22.06 quel commande ont une remise ?
+12  22.06  23.62 Ouvrons la colonne personnalisée.
+13  23.94  25.64 La formule commence par if,
+14  26.04  27.14 puis la condition.
+15  27.14  29.40 Remise supérieur à zéro.
+16  29.84  30.34 Ensuite,
+17  30.74  31.90 la valeur si c'est vrai.
+18  32.52  33.54 Remise disponible.
+19  33.96  34.52 Et sinon,
+20  35.04  35.84 aucune remise.
+21  37.40  38.30 Dans la perçu,
+22  38.70  40.22 chaque commande reçoit son statut.
+23  41.48  41.58 2.
+24  42.10  43.58 If ou caisse.
+25  44.22  46.34 Vous croiserai aussi la fonction case.
+26  47.18  49.28 Écrivons exactement la même formule,
+27  49.60  50.18 avec case.
+28  52.06  53.24 Même condition,
+29  53.64  54.28 même valeur.
+30  54.82  57.40 Je la nomme statue avec caisse,
+31  57.62  58.80 puis terminée.
+32  59.56  60.14 Résultat,
+33  60.46  61.90 deux colonnes identiques,
+34  62.12  62.96 ligne par ligne.
+35  63.76  66.00 If est simplement un autre nom de case.
+36  66.54  67.22 Même syntax,
+37  67.60  68.40 même résultat.
+38  68.96  70.28 Il est seulement plus court à écrire.
+39  73.56  74.24 3.
+40  74.94  75.84 Plusieurs conditions.
+41  75.84  77.44 2e exemple.
+42  77.90  79.98 Classez les commandes selon leur total.
+43  84.68  85.92 Si le total atteint 100,
+44  86.38  86.86 grande.
+45  87.46  87.90 Sinon,
+46  88.24  89.38 si il atteint 50,
+47  89.88  90.34 moyenne.
+48  90.76  91.26 Sinon,
+49  91.66  91.92 petite.
+50  95.44  97.66 Metabase lit les conditions dans l'ordre,
+51  97.92  99.58 et garde la première qui est vraie.
+52 100.08 101.82 Pas besoin d'un briquet plusieurs SI.
+53 102.92 105.00 Pourquoi est-ce un raccourci ?
+54 105.00 106.78 Écrivons la même règle à l'ancienne.
+55 107.18 108.90 Un if dans un autre if.
+56 109.26 110.32 Comme des SI un briquet.
+57 110.90 113.94 Le second if prend la place du sinon du premier.
+58 114.54 115.22 Je la nomme,
+59 115.72 117.28 puis terminée.
+60 120.22 120.86 Résultat,
+61 121.32 123.98 exactement les mêmes tailles que la colonne précédente,
+62 124.38 125.16 ligne par ligne.
+63 126.08 127.40 Voilà le raccourci.
+64 127.96 129.00 Avec un seul if,
+65 129.36 130.52 les conditions se suivent.
+66 130.52 131.78 Une seule fonction,
+67 132.18 133.46 moins de parenthèses,
+68 133.46 134.50 est le même résultat.
+69 135.04 136.30 Et plus il y a de conditions,
+70 136.80 137.70 plus le gain est grand.
+71 138.60 139.32 En résumé,
+72 139.78 140.48 avec if,
+73 140.94 141.54 une condition,
+74 142.16 142.56 sa valeur,
+75 143.14 144.50 d'autres conditions si besoin,
+76 145.12 146.76 et une valeur par défaut à la fin.

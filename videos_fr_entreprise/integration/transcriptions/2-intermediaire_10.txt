@@ -1,0 +1,70 @@
+ 0   2.26   3.72 Bonjour à tous !
+ 1   3.72   4.36 Aujourd'hui,
+ 2   4.52   6.56 je vous présente une fonction que j'aime beaucoup.
+ 3   9.22  11.54 Quand on crée des graphiques ou des tableaux de bord,
+ 4  11.86  12.70 on hésite toujours.
+ 5  13.32  15.84 Ne pas trop les charger pour qu'il reste lisible,
+ 6  16.22  18.36 mais donner assez de contexte aux données.
+ 7  20.50  22.66 Voici des données de la Simple Database,
+ 8  23.20  25.18 le chiffre d'affaires total par pays.
+ 9  27.56  28.08 Parfois,
+10  28.34  29.12 sur un graphique,
+11  29.36  31.70 je voudrais plus d'informations sur un point précis.
+12  33.48  35.18 En survolant les États-Unis,
+13  35.32  35.84 par exemple,
+14  36.26  38.16 je veux connaître le nombre de commandes,
+15  38.32  39.14 le paiement moyen,
+16  39.56  40.00 le minimum,
+17  40.46  40.94 le maximum,
+18  41.46  41.68 etc.
+19  44.40  46.52 Les infobules le permettaient déjà en partie.
+20  47.04  47.38 Ici,
+21  47.68  49.80 c'est vous qui choisissez ce qu'elles affichent.
+22  53.10  54.46 Dans les réglages,
+23  54.74  55.90 onglet affichage,
+24  56.44  59.16 la section colonne d'infobules supplémentaires me
+25  59.16  60.60 laisse choisir ce qui s'affiche.
+26  66.60  68.46 Ce que j'ajoute ou retire,
+27  68.98  71.88 apparaît ou disparaît aussi tôt de l'infobule.
+28  73.68  75.14 Tout dépend de vos données.
+29  77.86  80.76 Toute colonne du résultat de la requête peut figurer
+30  80.76  81.50 dans l'infobule.
+31  85.32  86.44 Pratique !
+32  86.44  89.88 C'est particulièrement utile avec des données d'Antonnoir.
+33  93.50  95.34 Voici un exemple trouvé en ligne.
+34  95.98  97.48 L'Antonnoir d'un site marchand,
+35  97.74 100.38 de la visite jusqu'à la confirmation de paiement.
+36 104.70 107.56 Et j'aimerais ajouter des informations de contexte.
+37 109.48 110.88 Mais afficher comme ça,
+38 111.14 112.14 ça n'a aucun sens.
+39 113.72 116.86 Je ne garde que les étapes de l'Antonnoir au fil du
+40 116.86 117.08 temps.
+41 119.56 120.06 Et là,
+42 120.84 123.48 je vois bien chacune des étapes de l'Antonnoir.
+43 126.00 127.10 Recherche d'abord,
+44 127.54 128.28 puis paiement,
+45 128.80 130.34 puis confirmation de paiement.
+46 131.34 133.34 J'obtiens un Antonnoir dans le temps,
+47 133.64 134.42 plutôt sympa.
+48 136.28 138.36 En survolant les points semaine par semaine,
+49 139.22 142.00 on peut se demander si la dernière semaine est vraiment
+50 142.00 142.58 terminée.
+51 146.14 148.44 Combien de personnes sont passées dans l'Antonnoir
+52 148.44 150.72 à cette date ?
+53 152.44 154.88 L'infobule va encore nous aider.
+54 156.18 157.58 Dans affichage,
+55 158.04 159.06 j'ajoute du contexte.
+56 159.80 160.44 Visiteur,
+57 160.82 163.82 utilisateur ordinateur et utilisateur mobile.
+58 168.06 169.36 Au survol,
+59 169.64 171.92 l'infobule met en avant la série pointée.
+60 174.16 177.24 La variation hebdomadaire est automatique.
+61 178.62 179.94 Et j'ai le contexte.
+62 179.94 181.14 Visiteur,
+63 181.44 183.54 utilisateur ordinateur et mobile.
+64 184.40 187.22 De quoi raconter une histoire autour des données affichées
+65 187.22 188.08 ?
+66 188.08 189.46 Un outil très utile,
+67 189.66 192.18 puisque vous choisissez ce que l'infobule affiche
+68 192.18 193.64 et ce qu'elle n'affiche pas.
+69 194.54 195.56 Essayez-la !
