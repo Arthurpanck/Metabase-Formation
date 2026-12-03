@@ -24,7 +24,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 25/25/25, `
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 430.80 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 1.68 | 1.27 | 0.59 / 0.9 s |
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 61.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.7 | 1.26 | 0.58 / 0.9 s |
-| 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 151.00 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 1.7 | 1.21 | 0.59 / 0.9 s |
+| 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 153.77 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 1.7 | 1.21 | 0.58 / 1.0 s |
 | 2-intermediaire/04 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4 | 96.63 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.68 | 1.45 | 0.58 / 0.9 s |
 | 2-intermediaire/05 - Comprendre ce qu'est une jointure - de RECHERCHEX à la base de données.mp4 | 208.50 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 1.76 | 1.14 | 0.59 / 0.9 s |
 | 2-intermediaire/06 - Jointure sur une expression personnalisée dans Metabase.mp4 | 71.00 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 1.76 | 1.26 | 0.59 / 0.9 s |

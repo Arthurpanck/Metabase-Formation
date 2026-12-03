@@ -32,32 +32,31 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 | N° | Vidéo [ancien n°] | Verdict | Corrigé ici | Reste à faire |
 |---|---|---|---|---|
 | 01 | Expressions personnalisées [02+03, R1] | conforme | — | mineur : l'autocomplétion de « ca » montre aussi les colonnes « Created At » (connu, fiche) |
-| 02 | Éditeur de colonne calculée [04] | **corrigé** | tic à 0:53,0 | mineur : ton « nouveauté » (« Super pratique ! », « Rien de plus simple ») ; « fonctions de conversion… en date » |
-| 03 | Fonction if [05, L2] | **corrigé** | règle 7 : trois clics atteints par un saut du curseur sans arrêt (0:39,5 vers l'aperçu, 746 px en 0,27 s ; 1:00,5 et 1:36,6 vers « Terminé », 565 et 625 px en 0,27 s) : gestes ralentis / recomposés et arrêt de 0,4 s avant chaque clic | — |
+| 02 | Éditeur de colonne calculée [04] | **corrigé** | mineur : tic à 0:53,0 | mineur : ton « nouveauté » (« Super pratique ! », « Rien de plus simple ») ; « fonctions de conversion… en date » |
+| 03 | Fonction if [05, L2] | **corrigé** | **moyen**, règle 7 : trois clics atteints par un saut du curseur sans arrêt (0:39,5 vers l'aperçu, 746 px en 0,27 s ; 1:00,5 et 1:36,6 vers « Terminé », 565 et 625 px en 0,27 s) : gestes ralentis / recomposés et arrêt de 0,4 s avant chaque clic | — |
 | 04 | Réutiliser ses agrégations [06] | conforme | — | mineur : carte de titre « Référencer des agrégations déjà définies » (connu) ; « c'est juste bof » |
-| 05 | Comprendre ce qu'est une jointure [07] | conforme | — | mineur : ≈ 1 s de fond gris vide à 1:36,5 (transition d'origine) |
+| 05 | Comprendre ce qu'est une jointure [07] | conforme | — | mineur : ≈ 1 s de fond gris après la miniature, avant l'animation RECHERCHEV / RECHERCHEX (connu, RAPPORT d'intégration) |
 | 06 | Jointure sur une expression personnalisée [08] | conforme | — | mineur : détour « 1 = 1 » puis remplacement, sans dire pourquoi ; « Génial ! » |
-| 07 | Modèles [09, R6] | **corrigé** | « Et une troisième, le nombre de lignes par client satisfait » dite 5 à 8 s avant les gestes (5:07-5:11, puis 8,2 s sans voix) : recalée sur les gestes | mineur : persistance « activée par un administrateur » citée (sans écran d'administration) ; miniature PNG « Les modèles source unique de vérité » sans ponctuation |
+| 07 | Modèles [09, R6] | **corrigé** | **moyen** : « Et une troisième, le nombre de lignes par client satisfait » dite 5 à 8 s avant les gestes (5:07-5:11, puis 8,2 s sans voix) : recalée sur les gestes | mineur : persistance « activée par un administrateur » citée (sans écran d'administration) ; miniature PNG « Les modèles source unique de vérité » sans ponctuation |
 | 08 | Métriques [10] | conforme | — | — |
 | 09 | Plusieurs regroupements par date [12] | conforme | — | — |
 | 10 | Infobulles personnalisées [16] | conforme | — | mineur : ouverture « Bonjour à tous… » de 30 s sur le même graphique (seul le curseur bouge) |
-| 11 | Mettre en valeur une seule barre [14] | **corrigé** | 6,6 s d'image figée sans voix (1:29,8-1:36,4) : 3,6 s retirées ; tic à 1:59,1 | mineur : 35 s d'explication sur le même tableau (1:00-1:35) |
+| 11 | Mettre en valeur une seule barre [14] | **corrigé** | **moyen** : 6,6 s d'image figée sans voix (1:29,8-1:36,4) : 3,6 s retirées ; mineur : tic à 1:59,1 | mineur : 35 s d'explication sur le même tableau (1:00-1:35) |
 | 12 | Graphique d'une année sur l'autre [15] | conforme | — | mineur : 6,7 s de graphique fini sans voix avant « Et voilà… » (4:11-4:17) |
 | 13 | Figer lignes et colonnes [17] | conforme | — | — |
 | 14 | Cartes géographiques [13] | conforme | — | — |
-| 15 | Diagramme de Sankey [18] | **corrigé** | tic à 1:39,6 | mineur : « Sankey » prononcé de façon variable (connu, A4) ; « À bientôt ! » dit sur la carte de fin (fondu à 3:54,3, voix 3:54,8-3:56,1) |
+| 15 | Diagramme de Sankey [18] | **corrigé** | mineur : tic à 1:39,6 | mineur : « Sankey » prononcé de façon variable (connu, A4) ; « À bientôt ! » dit sur la carte de fin (fondu à 3:54,3, voix 3:54,8-3:56,1) |
 | 16 | Boîte à moustaches [19] | conforme | — | — |
-| 17 | Graphiques trompeurs [20, L2] | **corrigé** | 5,4 s d'écran blanc (seul un petit titre) sous « Un facteur de confusion, lié à la mesure… » (6:54,9-7:00,3) : le panneau « Facteur de confusion / Médiateur » qui suivait est affiché dès 6:54,9 | mineur : 33 s sur le même graphique « baleine » (5:42-6:15) |
+| 17 | Graphiques trompeurs [20, L2] | **corrigé** | **moyen** : 5,4 s d'écran blanc (seul un petit titre) sous « Un facteur de confusion, lié à la mesure… » (6:54,9-7:00,3) : le panneau « Facteur de confusion / Médiateur » qui suivait est affiché dès 6:54,9 | mineur : 33 s sur le même graphique « baleine » (5:42-6:15) |
 | 18 | Combiner des graphiques [21] | conforme | — | mineur : carte de titre « D'autres façons de visualiser » (connu) |
 | 19 | Tableaux de bord interactifs [23, R2] | conforme | — | mineur : diapositive « Au programme » presque vide pendant 12 s (0:03-0:14) |
-| 20 | Événements [24, R3] | **corrigé** | tic à 1:42,0 | — |
+| 20 | Événements [24, R3] | **corrigé** | mineur : tic à 1:42,0 | — |
 
-Aucun défaut **bloquant** trouvé. Aucune génération ElevenLabs (0 caractère) : toutes les corrections réutilisent la
+Aucun défaut **bloquant** trouvé ; 4 **moyens** corrigés (03, 07, 11, 17), 4 tics (mineurs) rendus muets. Aucune génération ElevenLabs (0 caractère) : toutes les corrections réutilisent la
 voix et les images livrées.
 
 **À reporter par le chef d'orchestre** (durées, `playlists.json`, PLAYLISTS.md, README) : deux vidéos changent de
-durée : **03 151,00 → 153,77 s** (2:31 → 2:34) et **11 220,50 → 216,90 s** (3:41 → 3:37) ; 07 : 636,40 → 636,42 s (réencodage du son, même durée à l'image près) ;
-02, 15, 17, 20 : durée inchangée. Aucun titre ni fichier renommé.
+durée : **03 151,00 → 153,77 s** (2:31 → 2:34) et **11 220,50 → 216,90 s** (3:41 → 3:37) ; 07 : 636,40 → 636,42 s (réencodage du son, même durée à l'image près) ; 02, 15, 17, 20 : durée inchangée. Aucun titre ni fichier renommé.
 
 ## Demandes de l'utilisateur (REFONTE §2) → satisfaites ?
 
@@ -118,9 +117,10 @@ renvois). Lignes Intermédiaire : [`intermediaire/controles_intermediaire.md`](i
   de fin regardées sur 02 et 19 (fondu propre sur la dernière image utile / le récapitulatif).
 
 ### 2. Logo
-Détecteur sur les 20 vidéos à 2 images/s : toutes les grilles relevées sont le vrai logo. Grilles « complètes »
-(motif exact) sur les miniatures d'ouverture (20), les cartes de titre et de section (04, 06, 09, 11, 13, 17, 18, 19,
-20), les diapositives de la 01 et de la 07, la carte de fin (20). Les motifs incomplets relevés (01, 09, 10, 11, 17, 18,
+Détecteur sur les 20 vidéos à 2 images/s : toutes les grilles relevées sont le vrai logo. Grilles complètes (motif
+exact) relevées sur 01 (diapositives), 04, 06 et 09 (cartes de titre), 11 (petit logo de l'interface), 18, 20 ; le petit
+logo des miniatures d'ouverture et de la carte de fin (mêmes fichiers pour toutes, contrôlés par l'intégration) est le
+plus souvent sous le seuil de taille du détecteur. Les motifs incomplets relevés (01, 09, 10, 11, 17, 18,
 20 : des points pâles manqués par le seuil, ou des grilles pâles pendant un fondu) ont été regardés à l'image, agrandis
 ×2 : 01 à 0:30 et 3:43, 09 à 0:05, 11 à 1:00 (petit logo de l'interface, 278,25), 20 à 1:16 : vrai motif
 `..o.. / xooox / xxoxx / xoxox / xooox / ..o..` à chaque fois. **Aucun faux logo.**
@@ -146,7 +146,7 @@ Détecteur sur les 20 vidéos à 2 images/s : toutes les grilles relevées sont 
 ### 4. Renvois, prérequis, ordre
 - Renvois dits dans les vidéos : aucun vers une autre vidéo dans 01-20, hors l'ouverture de la 07 sur les
   transformations et les métriques (« Pour aller plus loin » : Avancé 13-14 et Intermédiaire 08, juste après). Aucune
-  carte « À suivre » (seules 04, 06, 08, 09, 11, 13, 18 ont une carte de titre animée d'origine, sans renvoi).
+  carte « À suivre » sur les planches des 20 vidéos.
 - `playlists.json` : « À voir avant » cite toujours des vidéos placées avant (Débutant ou Intermédiaire) ; « Vidéo
   suivante conseillée » = n+1 pour 01-19, Avancé 01 pour la 20 ; prérequis justes (09 → Métriques 08 : la 09 choisit
   bien une métrique enregistrée).
@@ -156,8 +156,8 @@ Détecteur sur les 20 vidéos à 2 images/s : toutes les grilles relevées sont 
   (visualisations) puis 18-20 (tableaux de bord) : cohérent.
 
 ### 5. Silences et rythme (règle 7)
-Silences > 3,5 s dans la voix (`son_fins.py`), chacun regardé sur une bande serrée et dans Whisper mot à mot. Les
-refontes récentes (02, 06, 13, 16-20) n'en ont aucun ; 03, 04, 05, 08, 14, 15 n'en ont que de 3,5-4,4 s, sur des gestes.
+Silences > 3,5 s dans la voix (`son_fins.py`), chacun regardé sur une bande serrée et dans Whisper mot à mot. 02, 06, 13,
+16, 17, 18, 19 et 20 n'en ont aucun ; 03, 04, 05, 08, 14, 15 n'en ont que de 3,5-4,4 s, sur des gestes.
 | Vidéo | Passage | Avant | Décision |
 |---|---|---|---|
 | 07 | 5:05-5:19, troisième question | 8,2 s, voix 5 à 8 s en avance sur les gestes | **recalée** (+5 s) : 6,6 s, voix sur les gestes |
@@ -172,7 +172,24 @@ refontes récentes (02, 06, 13, 16-20) n'en ont aucun ; 03, 04, 05, 08, 14, 15 n
 | 17 | 6:55-7:00 | voix présente, mais page blanche 5,4 s | **corrigé** (image, voir détails) |
 Aucun passage trop rapide nouveau n'a été vu sur les planches ; mesures du curseur : voir ci-dessous.
 
-RESULTATS_VITESSE
+Mesure du curseur (`vitesse_curseur.py`, 10 i/s, les 20 vidéos ; sorties hors dépôt). Trajets marqués RAPIDE /
+TRAVERSÉE par vidéo : 02 6/4, 03 11/13, 04 10/4, 05 3/0, 06 1/1, 07 40/14, 08 6/4, 09 4/1, 10 7/11, 11 10/3, 12 12/7,
+13 2/4, 14 14/8, 15 8/10, 16 2/2, 17 51/34, 18 10/3, 19 26/8, 20 8/0, 01 30/19. Ces
+marques sont surtout des **mouvements de caméra** (entrées et sorties de zoom : le curseur suit l'image), des survols de
+graphiques (17 : diapositives de graphiques survolées pour montrer les infobulles) et de petits trajets suivis d'un arrêt.
+Les plus forts (≥ 400 px en ≤ 0,3 s) ont été regardés un par un à 10 i/s :
+| Vidéo | Instant | Mesure | Nature | Décision |
+|---|---|---|---|---|
+| 03 | 0:39,5 ; 1:00,5 ; 1:36,6 | 565-746 px en 0,27 s, **clic sans arrêt** | gestes réels | **corrigés** (voir détails) |
+| 01 | 4:25,5 | 622 px en 0,1 s | entrée de zoom (image floue) | caméra |
+| 01 | 5:12,4 ; 6:16,4 | 680 / 625 px en 0,2-0,3 s (dans le zoom ×1,7) | survol vers le regroupement ; survol des barres (infobulles) | mineur, pas de clic |
+| 02 | 0:02,4 | 615 px | apparition du curseur au fondu de la miniature | — |
+| 07 | 5:11,5 ; 9:13,2 | 853 / 552 px en 0,2 s | erreur de suivi (un point isolé) ; survol vers le haut de l'éditeur | mineur |
+| 12 | 1:13,3 | 729 px en 0,1 s | changement de page (graphique → éditeur) | — |
+| 17 | 0:16 → 7:17 (9 trajets) | 412-1 339 px en 0,1-0,3 s | survols des diapositives de graphiques, sans clic | mineur |
+| 19 | 3:16,2 ; 4:33,3 | 1 165 / 1 786 px en 0,2 s | sortie de zoom (carte des États → tableau de bord entier) | caméra |
+| 19 | 6:46,7 ; 7:35,8 | 883 / 425 px en 0,2 s | survol de la table ; vers « Appliquer » dans le zoom (≈ 250 px réels), clic 0,2 s après | mineur |
+La partie réelle de la 17 (8:04-9:03, demande §2) n'a aucun trajet signalé.
 
 ### 6. Son
 - Sonie intégrée des 20 après corrections : −16,0 à −16,6 LUFS. AAC 48 kHz **stéréo** partout ; les deux canaux sont

@@ -1,87 +1,89 @@
- 0   2.44   5.16 Créons un diagramme de 5 quits.
- 1   5.18   6.44 Il suit une métrique,
- 2   6.66   7.40 comme un nombre,
- 3   7.74   9.10 d'étapes en étapes.
- 4   9.94  11.06 Exemple classique,
- 5  11.78  14.04 le parcours des utilisateurs dans un produit.
- 6  15.08  18.04 Il peut aussi montrer des correspondances entre catégories.
+ 0   2.44   5.24 Créons un diagramme de 5 quits.
+ 1   5.24   6.44 Il suit une métrique,
+ 2   6.68   7.40 comme un nombre,
+ 3   7.76   9.10 d'étapes en étapes.
+ 4   9.96  11.06 Exemple classique,
+ 5  11.76  14.04 le parcours des utilisateurs dans un produit.
+ 6  15.10  18.02 Il peut aussi montrer des correspondances entre catégories.
  7  19.96  21.74 Un sans quai se compose de nœuds,
  8  21.96  23.02 reliés par des liens.
  9  24.22  27.18 Il faut pour cela une requête avec des colonnes sources
 10  27.18  27.90 et cibles.
 11  28.88  30.26 Plus une métrique.
-12  30.86  33.82 Chaque ligne est un lien de la source à la cible.
-13  34.28  37.22 Requête SQL ou constructeur de requête,
+12  30.86  33.80 Chaque ligne est un lien de la source à la cible.
+13  34.26  37.22 Requête SQL ou constructeur de requête,
 14  37.76  39.20 si vos données ont cette forme,
-15  39.58  40.60 le 5 quits est possible.
-16  41.76  42.68 Voyons un exemple.
+15  39.58  40.58 le 5 quits est possible.
+16  41.78  42.66 Voyons un exemple.
 17  44.32  47.14 Voici chaque page vue sur un site marchand d'exemples.
-18  47.62  48.12 Accueil,
+18  47.70  48.12 Accueil,
 19  48.50  48.70 recherche,
 20  49.34  49.72 paiement,
 21  50.02  50.26 etc.
-22  52.22  53.66 On veut suivre ce parcours.
+22  52.32  53.66 On veut suivre ce parcours.
 23  53.66  57.10 Combien voit un produit puis l'ajoute au panier et
 24  57.10  58.08 où il décroche.
 25  60.68  63.54 Le chemin de provenance dit d'où l'on vient.
-26  64.44  66.44 Le chemin de la page où l'on arrive.
+26  64.46  66.44 Le chemin de la page où l'on arrive.
 27  68.78  72.04 Le chemin de provenance sera la source et le chemin
 28  72.04  73.58 de la page la cible.
 29  74.80  75.56 La métrique,
-30  76.10  77.34 le nombre de visites.
+30  76.06  77.34 le nombre de visites.
 31  77.80  79.02 J'ouvre l'éditeur.
 32  79.92  81.12 Nombre de lignes,
 33  81.12  83.16 par provenance et par page,
-34  83.42  85.96 puis visualiser.
+34  83.40  85.96 puis visualiser.
 35  87.86  88.98 Selon vos données,
 36  89.46  92.66 Metabase propose d'abord des bars ou un tableau croisé
 37  92.66  93.26 dynamique.
 38  94.50  99.24 Mais j'ouvre visualisation et je choisis sans quai.
 39 100.34 100.74 Et voilà,
-40 101.20 102.32 regardons le résultat.
-41 103.10 103.76 Par exemple,
+40 101.22 102.32 regardons le résultat.
+41 103.12 103.76 Par exemple,
 42 104.30 105.90 ce lien du panier au paiement.
 43 106.50 107.14 Au survol,
 44 107.36 109.16 je vois que 42 personnes l'ont pris.
 45 110.96 113.56 Soit une ligne du résultat de la requête.
-46 114.32 114.88 Attention,
+46 114.32 114.86 Attention,
 47 115.56 118.28 un sans quai n'accepte pas les références circulaires.
-48 119.06 121.28 Si une ligne va du panier au paiement,
+48 119.04 121.28 Si une ligne va du panier au paiement,
 49 121.70 123.78 aucune ne doit aller du paiement au panier.
-50 124.18 125.84 Cette boucle casserait le synchis.
+50 124.18 125.80 Cette boucle casserait le cinqui.
 51 128.50 130.66 Avec plusieurs colonnes et métriques,
-52 131.00 133.56 choisissez celle à afficher dans l'onglet Donner.
-53 134.94 137.38 C'est aussi là qu'on formate la métrique.
-54 138.90 139.28 Par exemple,
-55 139.84 145.02 je peux choisir de vises ou ajouter un suffixe visite.
-56 146.14 148.08 Et il apparaît dans l'infobule.
-57 150.30 153.26 Metabase choisit couleur et position des nœuds selon
-58 153.26 153.76 vos données.
-59 154.14 155.84 Mais vous pouvez les ajuster.
-60 157.78 159.78 Pour souligner source ou cible,
-61 159.78 161.40 changez la couleur des liens.
-62 162.14 163.06 Par défaut,
-63 163.40 165.78 on voit vite d'où vient chaque partie d'un nœud cible.
-64 167.18 170.10 Pour montrer plutôt la répartition d'une source par
-65 170.10 170.54 cible,
-66 171.04 174.02 passez la couleur des liens sur cible.
-67 176.58 179.42 Ou choisissez gris comme couleur des liens.
-68 179.80 181.52 Plus aucun lien n'est mis en avant.
-69 183.12 185.26 On peut aussi jouer sur l'alignement.
-70 186.36 189.12 Mes données ont plusieurs nœuds d'entrée et de sortie.
-71 190.56 191.24 Par défaut,
-72 191.56 192.62 aligner est sur gauche.
-73 193.52 194.96 Tous les nœuds d'entrée sont à gauche.
-74 196.94 199.76 C'est utile quand les entrées se valent et qu'on veut
-75 199.76 202.30 surtout faire ressortir les sorties du parcours.
-76 205.88 208.92 Voyez comme cet abandon intermédiaire saute aux yeux.
-77 210.38 211.38 À droite,
-78 211.74 212.22 c'est l'inverse.
-79 212.82 213.54 Sortie à droite.
-80 214.24 216.40 Et les nœuds intermédiaires ressortent.
-81 218.56 221.64 Ou justifier pour aligner les deux à la fois.
-82 222.98 225.06 On peut aussi afficher les étiquettes des liens.
-83 225.42 227.64 Les nombres avec le suffix visite.
-84 228.06 230.22 Mais le graphique devient vite chargé.
-85 232.50 234.46 Voilà pour le diagramme de Sanky.
-86 234.84 235.56 À bientôt !
+52 130.98 133.46 choisissez celles à afficher dans l'onglet « donner
+53 133.46 134.36 ».
+54 135.30 137.44 C'est aussi là qu'on formate la métrique.
+55 138.90 139.32 Par exemple,
+56 139.84 144.32 je peux choisir « de vis » ou ajouter un suffix «
+57 144.32 146.18 visite ».
+58 146.18 148.08 Et il apparaît dans l'infobule.
+59 150.42 153.26 Metabase choisit couleur et position des nœuds selon
+60 153.26 153.76 vos données.
+61 154.22 155.84 Mais vous pouvez les ajuster.
+62 157.82 159.78 Pour souligner source ou cible,
+63 159.78 161.40 changez la couleur des liens.
+64 162.14 163.06 Par défaut,
+65 163.40 165.78 on voit vite d'où vient chaque partie d'un nœud cible.
+66 167.18 170.10 Pour montrer plutôt la répartition d'une source par
+67 170.10 170.54 cible,
+68 171.02 174.02 passez la couleur des liens sur cible.
+69 176.58 179.42 Ou choisissez « gris » comme couleur des liens.
+70 179.80 181.52 Plus aucun lien n'est mis en avant.
+71 183.12 185.26 On peut aussi jouer sur l'alignement.
+72 186.34 189.10 Mais donnez en plusieurs nœuds d'entrée et de sortie.
+73 190.26 191.24 Par défaut,
+74 191.56 192.62 aligner est sur gauche.
+75 193.50 195.00 Tous les nœuds d'entrée sont à gauche.
+76 196.94 199.76 C'est utile quand les entrées se valent et qu'on veut
+77 199.76 202.32 surtout faire ressortir les sorties du parcours.
+78 205.88 208.92 Voyez comme cet abandon intermédiaire saute aux yeux.
+79 210.86 211.40 À droite,
+80 211.76 212.20 c'est l'inverse.
+81 212.84 213.62 Sortie à droite.
+82 214.32 216.60 Et les nœuds intermédiaires ressortent.
+83 218.68 221.66 Ou justifier pour aligner les deux à la fois.
+84 222.54 225.06 On peut aussi afficher les étiquettes des liens.
+85 225.42 228.18 Les nombres avec le suffix « visite ».
+86 228.18 230.24 Mais le graphique devient vite chargé.
+87 232.54 234.44 Voilà pour le diagramme de Senki.
+88 234.86 236.18 À bientôt !

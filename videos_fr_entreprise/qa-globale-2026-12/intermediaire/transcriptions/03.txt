@@ -1,77 +1,76 @@
- 0   2.30   3.54 Dans Metabase,
+ 0   2.30   3.52 Dans Metabase,
  1   3.92   6.98 la fonction if remplit une colonne selon une condition,
  2   7.28   8.94 comme la fonction si d'excel.
- 3   9.62  10.18 Au programme,
+ 3   9.64  10.18 Au programme,
  4  10.72  11.76 une première condition,
  5  12.16  14.28 puis la fonction équivalente à if,
- 6  14.74  16.84 et enfin plusieurs conditions à la suite.
+ 6  14.72  16.84 et enfin plusieurs conditions à la suite.
  7  17.86  18.00 1.
  8  18.58  18.88 If.
  9  19.44  20.34 Avec une condition.
-10  21.04  22.32 Sur la table Orders,
-11  22.74  24.56 quel commande ont une remise ?
+10  21.02  22.32 Sur la table Orders,
+11  22.74  24.56 quel commande ont-tu une remise ?
 12  24.56  26.12 Ouvrons la colonne personnalisée.
-13  26.44  28.14 La formule commence par if,
-14  28.52  29.54 puis la condition.
-15  29.54  31.90 Remise supérieur à zéro.
-16  32.34  32.84 Ensuite,
+13  26.44  28.16 La formule commence par if,
+14  28.44  29.58 puis la condition.
+15  29.58  31.90 Remise supérieur à zéro.
+16  32.26  32.84 Ensuite,
 17  33.32  34.40 la valeur si c'est vrai.
 18  35.04  36.04 Remise disponible.
-19  36.48  37.02 Et sinon,
+19  36.52  37.02 Et sinon,
 20  37.54  38.34 aucune remise.
-21  40.00  40.84 Dans la perçue,
-22  41.18  42.72 chaque commande reçoit son statut.
-23  44.04  44.06 2.
-24  44.58  46.08 If ou caisse.
-25  46.78  49.14 Vous croiserai aussi la fonction caisse.
-26  49.66  51.78 Écrivons exactement la même formule,
-27  52.08  52.92 avec caisse.
-28  54.46  55.74 Même condition,
-29  56.18  56.80 même valeur.
-30  57.19  59.92 Je la nomme statue avec caisse,
-31  60.14  61.30 puis terminé.
-32  62.00  62.64 Résultat,
-33  62.98  64.40 deux colonnes identiques,
-34  64.70  65.48 ligne par ligne.
-35  66.30  68.66 If est simplement un autre nom de caisse.
-36  69.10  70.00 Même syntaxe,
-37  70.22  70.90 même résultat.
-38  71.42  72.78 Il est seulement plus court à écrire.
-39  76.08  76.74 3.
-40  77.46  78.32 Plusieurs conditions.
-41  79.22  79.84 Deuxième exemple.
-42  80.60  82.46 Classez les commandes selon leur total.
-43  86.56  88.42 Si le total atteint 100,
-44  88.88  89.32 grande.
-45  89.88  90.42 Sinon,
-46  90.72  91.76 si il atteint 50,
-47  92.36  92.84 moyenne.
-48  93.20  93.76 Sinon,
-49  94.16  94.42 petite.
-50  97.96 100.76 Metabase lit les conditions dans l'ordre et garde
-51 100.76 102.10 la première qui est vraie.
-52 102.58 104.42 Pas besoin d'imbriquer plusieurs essis.
-53 105.50 107.54 Pourquoi elle s'en raccourcie ?
-54 107.54 109.26 Écrivons la même règle à l'ancienne.
-55 109.66 111.38 Un if dans un autre if.
-56 111.38 112.86 Comme des 6 imbriqués.
-57 113.48 116.44 Le second if prend la place du sinon du premier.
-58 117.10 117.72 Je la nomme,
-59 118.20 119.80 puis terminé.
-60 122.74 123.38 Résultat,
-61 123.82 126.46 exactement les mêmes tailles que la colonne précédente,
-62 126.86 127.64 ligne par ligne.
-63 128.64 129.90 Voilà le raccourci.
-64 130.48 131.50 Avec un seul if,
-65 131.86 133.04 les conditions se suivent.
-66 133.48 134.28 Une seule fonction,
-67 134.70 135.68 moins de parenthèse,
-68 135.94 136.96 est le même résultat.
-69 137.50 138.80 Et plus il y a de conditions,
-70 139.28 140.16 plus le gain est grand.
-71 140.76 141.80 En résumé,
-72 142.28 142.96 avec if,
-73 143.42 144.04 une condition,
-74 144.66 145.06 sa valeur,
-75 145.62 147.00 d'autres conditions si besoin,
-76 147.46 149.26 et une valeur par défaut à la fin.
+21  41.02  41.88 Dans la perçu,
+22  42.28  43.82 chaque commande reçoit son statut.
+23  45.14  45.16 2.
+24  45.70  47.18 If ou caisse.
+25  47.86  49.92 Vous croiserai aussi la fonction case.
+26  50.76  52.88 Écrivons exactement la même formule,
+27  53.16  53.80 avec case.
+28  55.64  56.82 Même condition,
+29  57.22  57.88 même valeur.
+30  58.42  60.80 Je la nomme statue avec case,
+31  61.22  63.24 puis terminé.
+32  64.02  64.58 Résultat,
+33  65.00  66.34 deux colonnes identiques,
+34  66.54  67.42 ligne par ligne.
+35  68.22  70.44 If est simplement un autre nom de case.
+36  70.92  71.64 Même syntax,
+37  72.04  72.86 même résultat.
+38  73.40  74.72 Il est seulement plus court à écrire.
+39  78.40  78.68 3.
+40  79.38  80.30 Plusieurs conditions.
+41  81.10  81.78 2e exemple.
+42  82.34  84.42 Classez les commandes selon leur total.
+43  88.76  90.36 Si le total atteint 100,
+44  90.84  91.28 grande.
+45  91.84  92.34 Sinon,
+46  92.70  93.82 s'il atteint 50,
+47  94.32  94.78 moyenne.
+48  95.38  95.70 Sinon,
+49  96.12  96.36 petite.
+50 100.68 103.54 Metabase lit les conditions dans l'ordre et garde
+51 103.54 104.86 la première qui est vraie.
+52 105.38 107.20 Pas besoin d'imbriquer plusieurs essis.
+53 108.12 110.00 Pourquoi elle s'en raccourcie ?
+54 110.30 112.04 Écrivons la même règle à l'ancienne.
+55 112.46 114.18 Un if dans un autre if.
+56 114.54 115.64 Comme des 6 imbriqués.
+57 116.24 119.20 Le second if prend la place du Sinon du premier.
+58 119.82 120.50 Je la nomme,
+59 121.02 122.58 puis terminé.
+60 125.50 126.14 Résultat,
+61 126.58 129.26 exactement les mêmes tailles que la colonne précédente,
+62 129.64 130.42 ligne par ligne.
+63 131.38 132.68 Voilà le raccourci.
+64 133.24 134.28 Avec un seul if,
+65 134.64 135.80 les conditions se suivent.
+66 135.80 137.04 Une seule fonction,
+67 137.44 139.74 moins de parenthèses et le même résultat.
+68 140.32 141.58 Et plus il y a de conditions,
+69 142.10 142.96 plus le gain est grand.
+70 143.92 144.58 En résumé,
+71 145.06 145.74 avec if,
+72 146.22 146.82 une condition,
+73 147.44 147.84 sa valeur,
+74 148.46 149.78 d'autres conditions si besoin,
+75 150.28 152.04 et une valeur par défaut à la fin.
