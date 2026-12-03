@@ -1,0 +1,15 @@
+{
+  "entree": "videos_fr_entreprise/2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4",
+  "sortie": "/tmp/claude-0/qa/work/03.mp4",
+  "ralentis": [
+    {"debut": 39.45, "fin": 39.70, "facteur": 2.5},
+    {"debut": 60.45, "fin": 60.75, "facteur": 2.5},
+    {"debut": 96.55, "fin": 96.84, "facteur": 2.5}
+  ],
+  "trajets": [{"t0": 39.7, "t1": 39.733, "duree": 0.35, "a": [1060, 616], "b": [1424, 481], "fond": "t0"}],
+  "gels": [
+    {"t": 39.75, "duree": 0.4},
+    {"t": 60.75, "duree": 0.4},
+    {"t": 96.84, "duree": 0.4}
+  ]
+}

@@ -1,0 +1,252 @@
+ 0   2.02   3.88 Les graphiques peuvent tromper,
+ 1   4.42   6.98 mais comment au juste ?
+ 2   6.98  10.14 Ce lien entre marketing et inscription est-il fiable
+ 3  10.14  11.72 ?
+ 4  11.72  13.86 Et le paradoxe de Simpson ?
+ 5  13.86  14.34 Pour vous,
+ 6  14.72  17.36 une simple curiosité ?
+ 7  17.36  17.88 Et non,
+ 8  18.42  19.44 un effet réel,
+ 9  19.74  21.16 fréquent dans les vraies données.
+10  22.02  25.32 Voyons quatre distorsions courantes et deux subtilités
+11  25.32  25.98 d'analyse.
+12  27.48  28.38 D'abord,
+13  28.86  29.82 les graphiques à doublax.
+14  30.48  31.12 Populaire,
+15  31.44  32.02 mais piégeux.
+16  33.26  33.66 Puis,
+17  33.86  35.22 les pièges des graphiques en barre,
+18  35.56  36.84 souvent sous-estimés.
+19  38.64  39.04 Enfin,
+20  39.36  42.04 ce qu'on rate en ne regardant que des données agrégées,
+21  42.30  44.18 dont le fameux paradoxe de Simpson.
+22  46.72  48.70 Reprenons ce graphique à doublax.
+23  49.68  50.86 Dépense à gauche,
+24  51.38  52.64 inscription à droite.
+25  53.96  55.02 Les deux grimpent,
+26  55.28  56.84 presque superposés.
+27  57.80  60.06 Le marketing semble causer les inscriptions.
+28  61.64  62.34 Mais de près,
+29  62.74  64.40 les deux courbes n'ont pas la même échelle.
+30  66.44  68.20 Faisons partir les axes de zéro.
+31  68.98  69.82 Même données,
+32  70.20  71.02 et soudain,
+33  71.36  72.42 la relation disparaît.
+34  73.32  75.54 La superposition venait des échelles.
+35  76.44  77.44 Toujours corrélées,
+36  77.82  79.24 mais plus parfaitement en phase.
+37  80.92  82.50 Et rien ne prouve cette causalité.
+38  83.00  84.90 Un autre facteur peut expliquer les deux.
+39  87.52  89.72 Le doublax crée de tels artefacts.
+40  89.98  90.64 Et un autre,
+41  90.78  91.28 qu'on va voir.
+42  92.64  94.82 Mieux vaut un type de graphique par série.
+43  95.30  95.90 Par exemple,
+44  96.30  97.52 des bars et une courbe.
+45 100.08 102.42 Les deux séries semblent alors moins liées,
+46 102.76 103.80 et on les distingue mieux.
+47 105.88 106.92 Deuxième exemple,
+48 107.52 108.70 chiffre d'affaires à gauche,
+49 109.30 110.54 taux d'attrition à droite.
+50 112.30 113.62 Revenu en hausse,
+51 113.98 115.10 attrition en baisse.
+52 115.92 119.00 Mais regardez ce croisement entre T2 et T3.
+53 119.48 119.96 Frappant,
+54 120.38 121.22 il a l'air important.
+55 122.20 123.64 On voudrait l'entourer en réunion.
+56 124.52 125.68 Seul souci,
+57 126.16 127.60 ce croisement ne veut rien dire.
+58 128.30 130.92 Euro et pourcentage n'ont pas la même échelle.
+59 131.36 133.98 Ce croisement arbitraire ne dépend que des axes.
+60 137.06 138.04 Je règle les axes.
+61 138.58 140.06 Le croisement va où je veux.
+62 140.54 141.54 Ou disparaît,
+63 141.74 142.24 comme ici.
+64 143.48 144.20 Même remède.
+65 144.64 146.18 Un type de graphique par série.
+66 147.28 149.66 Courbe et bar ne se croisent pas pareil.
+67 150.82 151.98 Ou faites en deux.
+68 159.86 162.20 Rien n'oublie et séparé évite complètement le problème.
+69 164.40 166.14 Le graphique en bar passe pour le meilleur,
+70 166.62 168.04 mais il a ses pièges.
+71 169.74 170.02 Ici,
+72 170.48 172.02 le taux de conversion par formule.
+73 172.62 175.02 Entreprise écrase nettement gratuit.
+74 176.20 176.54 Là,
+75 176.88 178.68 9 fois plus haute !
+76 178.68 180.30 Mais vérifiez l'axe.
+77 180.56 181.78 Il part de 3%,
+78 181.78 182.78 pas de zéro.
+79 183.12 185.36 Toute la plage visible tient en un point.
+80 186.08 187.28 La bonne version.
+81 188.28 189.58 On voit nettement des taux,
+82 189.72 193.02 tout compris entre 3,1 et 3,9%.
+83 193.02 194.90 Un écart bien plus modeste.
+84 195.84 197.82 L'axe tronqué piège surtout les bars.
+85 198.44 200.02 Leur longueur code la valeur.
+86 201.54 203.86 Comparer des longueurs exige un zéro commun.
+87 204.32 204.80 Sinon,
+88 204.96 206.32 l'œil calcule un faux rapport.
+89 208.02 209.16 Solution simple,
+90 209.60 210.04 en bar.
+91 210.48 211.96 Partez toujours de zéro.
+92 212.50 213.24 Grand nombre,
+93 213.62 214.24 petit écart,
+94 214.62 215.48 bar identique,
+95 215.98 217.26 tracez plutôt les écarts.
+96 218.52 219.48 Avec les courbes,
+97 219.72 220.60 c'est plus subtil.
+98 221.46 222.10 En général,
+99 222.58 224.14 si les valeurs sont loin de zéro,
+100 224.62 225.96 l'axe peut ne pas en partir.
+101 227.36 228.86 Mais près de zéro,
+102 229.18 230.76 ou si zéro a un sens,
+103 230.76 231.66 incluez-le.
+104 232.32 233.90 Et en lisant un graphique,
+105 234.16 236.62 vérifiez toujours l'axe.
+106 236.92 238.52 Même en sachant l'axe tronqué,
+107 238.86 240.18 vous lirez mal ce graphique.
+108 241.94 243.12 Deuxième piège des bars,
+109 243.56 244.66 et ma bête noire.
+110 245.22 246.38 Les bars empilés.
+111 247.34 248.34 Inscription par moi.
+112 248.82 249.48 Organique,
+113 249.84 251.04 parrainage et payant.
+114 251.78 253.08 Les taux se comparent bien.
+115 256.94 257.72 Le café,
+116 257.92 258.70 le segment bleu,
+117 258.84 259.24 payant.
+118 260.54 262.06 Février en hausse,
+119 262.36 263.74 mars en légère baisse,
+120 264.28 265.34 avril qui remonte.
+121 265.76 266.78 Peut-être ?
+122 266.78 267.18 En fait,
+123 267.62 268.20 il est stable.
+124 269.20 269.92 On ne le voit pas.
+125 270.42 271.50 Sa base bouge.
+126 272.36 275.44 Chaque segment empilé démarre là où finissent ceux
+127 275.44 275.98 du dessous.
+128 277.90 281.12 Seul le bas de pile et le total partent de zéro.
+129 281.88 283.20 L'empilement plaît,
+130 283.50 285.40 mais il est pire qu'on pense.
+131 286.56 289.26 On compare mal une série d'une barre à l'autre et,
+132 289.58 290.36 selon les études,
+133 290.78 292.62 mal aussi les segments d'une même barre.
+134 295.02 298.28 Et aucune alternative simple ne montre à la fois l
+135 298.28 300.68 'évolution de plusieurs séries et leur somme.
+136 302.92 304.64 Préférez une courbe par série,
+137 304.98 307.22 puis la répartition de la période clé,
+138 307.46 308.30 souvent la dernière,
+139 308.88 310.94 en camembert ou carte arborescente.
+140 312.50 313.10 Oui,
+141 313.56 314.38 un camembert,
+142 314.60 315.90 mieux que les bars empilés,
+143 316.24 317.10 étude à l'appui.
+144 318.40 319.22 Jusqu'ici,
+145 319.50 321.26 on a regardé des données agrégées,
+146 321.46 323.66 comme des taux taux ou des pourcentages.
+147 325.38 325.66 Or,
+148 325.80 328.26 agrégée peut masquer des aspects importants.
+149 329.14 331.62 Voici deux régions de cinq comptes.
+150 332.32 335.30 Chacune affiche 100 000 euros de moyenne par compte.
+151 336.18 337.20 Tout semble égal.
+152 338.02 338.68 Région A,
+153 339.06 341.02 cinq comptes proches de la moyenne.
+154 341.60 342.32 Région B,
+155 342.78 344.48 quatre petits et une balaine.
+156 345.18 346.18 Même moyenne,
+157 346.44 347.10 autre histoire.
+158 348.68 349.80 Une moyenne résume.
+159 350.30 351.42 Un résumé cache.
+160 351.92 353.08 Les moyennes n'ont rien de mal.
+161 353.60 355.52 Masquer les détails aide à résumer,
+162 355.68 356.54 par une moyenne,
+163 356.88 358.24 un total ou un taux.
+164 359.78 363.00 Mais examinez toujours le détail des données et leurs
+165 363.00 363.64 répartitions.
+166 365.56 367.06 Si rien ne surprend,
+167 367.44 368.36 l'agrégat suffit.
+168 369.68 370.26 Mais souvent,
+169 370.66 372.46 des écarts intéressants s'y cachent,
+170 372.46 374.00 à montrer ou à creuser.
+171 375.82 377.32 C'est le cas du boss final,
+172 377.76 379.10 le piège le plus célèbre,
+173 379.62 380.88 le paradoxe de Simpson.
+174 382.82 385.32 Prenons deux créations publicitaires en test.
+175 385.32 387.36 Au global,
+176 387.76 393.24 la création A convertit à 18,1% et la B à 14,7%.
+177 393.24 394.24 La A gagne.
+178 394.64 395.44 On la déploie.
+179 395.74 397.74 Mais par appareil ?
+180 397.74 398.32 Sur mobile,
+181 398.92 399.40 B gagne.
+182 399.64 400.66 Sur ordinateur,
+183 401.08 401.78 B gagne aussi.
+184 402.50 404.80 La création B gagne dans chaque segment,
+185 405.18 406.06 mais perd au global.
+186 407.22 408.34 Pas de truquage.
+187 408.90 410.74 Aucune des deux vues n'est fausse.
+188 411.60 414.08 Mais il faut savoir si la cause est un facteur de
+189 414.08 415.72 confusion ou un médiateur.
+190 417.94 419.60 Un facteur de confusion,
+191 419.92 420.88 lié à la mesure,
+192 421.40 422.34 biaise l'échantillon.
+193 423.58 426.74 Disons que la création A a surtout été vue sur mobile,
+194 427.02 428.10 où l'on répond davantage.
+195 430.74 431.02 Alors,
+196 431.52 432.20 choisissez B.
+197 432.70 435.10 Ce facteur fausse la comparaison globale.
+198 436.40 437.78 Avec un médiateur,
+199 438.30 439.74 l'écart vient de ce qu'on mesure.
+200 441.18 443.42 Disons que la pub vente un produit mobile.
+201 444.02 446.18 Les gens sur mobile cliquent alors davantage.
+202 448.68 449.64 Dans ce cas,
+203 449.98 451.16 c'est le total qui compte.
+204 451.68 452.68 La A gagne.
+205 453.70 454.48 Pour trancher,
+206 454.84 455.78 il faut d'autres données.
+207 457.18 457.92 Dans tous les cas,
+208 458.26 460.80 ce prétendu paradoxe n'est apparu qu'en détaillant
+209 460.80 461.28 les données,
+210 461.68 462.34 pas l'agrégat.
+211 464.76 467.42 Bar et courbes ont aussi leurs pièges.
+212 468.02 469.18 Plus ou moins visibles,
+213 469.50 471.00 ils sont souvent involontaires.
+214 472.42 473.36 Des remèdes simples.
+215 474.50 476.94 Séparez les doubles axes en type ou en panneau,
+216 477.28 478.56 tracez les écarts utiles,
+217 479.02 481.98 partez de zéro pour les bars et creusez toujours d
+218 481.98 484.64 'un niveau pour débusquer une répartition inattendue
+219 484.64 485.94 ou un paradoxe des Simpson.
+220 486.76 489.34 Voyons comment appliquer ces remèdes dans Metabase
+221 489.34 490.50 sur ce graphique.
+222 490.50 492.82 Commande et chiffre d'affaires par mois.
+223 494.06 496.22 Le chiffre d'affaires à son propre axe,
+224 496.52 496.84 à droite.
+225 497.50 498.06 Résultat,
+226 498.54 500.46 les deux cours de sable évoluent ensemble.
+227 501.32 502.72 Dans les réglages du graphique,
+228 503.36 504.72 onglet axe,
+229 505.30 508.28 désactivez séparer l'axe des ordonnés si nécessaire.
+230 509.76 511.60 Un seul axe pour les deux séries.
+231 512.10 514.08 Le nombre de commandes s'écrase en bas.
+232 514.68 516.14 Leurs échelles n'ont rien à voir.
+233 516.84 518.46 Pour remettre le second axe,
+234 518.80 519.78 réactivez l'option.
+235 520.96 522.96 Chaque série a aussi ses réglages.
+236 523.42 524.24 Onglet donner,
+237 524.68 526.78 puis les trois points à côté de la série.
+238 527.36 528.52 Dans type d'affichage,
+239 528.94 530.82 passez le nombre de commandes en bar.
+240 532.14 533.06 Changer sa couleur,
+241 533.72 535.24 puis choisissez son axe.
+242 536.12 536.52 A gauche,
+243 536.88 538.54 à droite ou automatique.
+244 539.18 541.22 Bar et courbe ne se confondent plus.
+245 541.68 544.28 On voit tout de suite qu'il y a deux mesures sur deux
+246 544.28 544.66 axes.
+247 545.56 546.08 Cherchez les,
+248 546.50 547.16 ils sont fréquents.
+249 548.14 549.02 Croyez-moi.
+250 549.84 552.98 Connaître les pièges permet de les repérer avant que
+251 552.98 554.24 les graphiques ne vous trompent.
