@@ -1,0 +1,83 @@
+ 0   2.30   2.90 Bonjour,
+ 1   3.44   6.10 voici comment mettre en valeur une seule barre d'un
+ 2   6.10   6.98 diagramme en barre,
+ 3   7.18   7.84 comme à l'écran.
+ 4  10.36  13.46 Pratique pour attirer l'attention sur une partie du
+ 5  13.46  13.98 graphique.
+ 6  15.04  15.60 Ici,
+ 7  15.88  16.22 par exemple,
+ 8  16.72  18.26 mon regard va droit au guisemaud.
+ 9  19.26  22.18 Je vais recréer ce graphique dans la simple database.
+10  23.66  26.98 Le nombre de produits par catégorie don une mise en
+11  26.98  27.28 valeur.
+12  28.86  30.76 Je crée une nouvelle question.
+13  31.74  32.28 Nouveau,
+14  32.46  34.34 puis question,
+15  35.56  36.12 sample database,
+16  36.70  37.52 table products,
+17  38.00  39.32 puis dans résumer,
+18  39.96  41.60 nombre de lignes par catégorie.
+19  45.86  47.88 Visualisé donne un diagramme en barre,
+20  48.40  50.38 mais toutes les bars ont la même couleur.
+21  52.52  54.34 En basculant vers les données,
+22  54.84  56.20 je vois la colonne category,
+23  56.56  57.78 puis une seule série,
+24  58.18  58.68 nombre.
+25  62.30  63.58 Le point-clé,
+26  63.98  66.96 make-up base applique une couleur unique à toute une
+27  66.96  67.22 série.
+28  69.14  70.02 Une série,
+29  70.54  71.40 une seule couleur.
+30  73.28  75.18 Pour avoir plusieurs couleurs,
+31  75.38  76.78 il faut donc plusieurs séries.
+32  79.30  81.60 Je vais donc créer deux autres séries.
+33  82.22  84.44 L'une ne compte que ma catégorie importante,
+34  84.76  85.48 dans une couleur,
+35  86.10  89.10 l'autre compte toutes les autres catégories dans une
+36  89.10  89.74 autre couleur.
+37  96.18  97.56 Retour à l'éditeur.
+38  97.86  99.18 J'ajoute une agrégation.
+39 100.50 102.96 Je choisis expression personnalisée,
+40 103.34 104.12 count if.
+41 104.12 107.38 Pour compter les produits si la catégorie est égale
+42 107.38 108.08 à ce que je veux.
+43 109.46 110.26 Disons,
+44 110.62 112.62 catégorie égale à gizmo.
+45 115.64 117.42 Je la nomme gizmo,
+46 117.70 118.90 puis terminé.
+47 120.70 121.50 Puis,
+48 121.62 123.00 j'ajoute une autre agrégation,
+49 123.80 124.58 count if,
+50 125.12 129.86 avec catégorie différente de gizmo.
+51 133.34 135.40 Je la nomme orgizmo,
+52 135.72 137.16 puis visualisé.
+53 139.84 140.68 Résultat,
+54 141.12 143.06 la série gizmo vaut zéro partout,
+55 143.54 145.36 sauf pour ma catégorie importante.
+56 146.06 148.62 La série orgizmo a tous les autres nombres,
+57 148.80 150.64 sauf celui de ma catégorie importante.
+58 154.94 155.94 En pilée,
+59 156.24 157.86 les deux redonnent le nombre total,
+60 158.26 159.78 mais répartis sur deux séries.
+61 161.66 163.80 Je bascule vers la visualisation.
+62 164.26 165.24 Pas encore très joli.
+63 165.80 169.12 J'ouvre les réglages avec l'engrenage et je vais retirer
+64 169.12 169.66 nombre.
+65 172.86 175.22 C'est le total de toutes les catégories.
+66 175.80 176.40 Inutile.
+67 176.94 178.70 Je veux ce nombre coupé en deux.
+68 178.70 180.66 Je retire donc nombre.
+69 183.16 185.36 Le graphique se rapproche de mon objectif,
+70 185.56 187.04 mais reste peu joli.
+71 188.22 189.30 Dans affichage,
+72 189.70 191.32 au lieu de ne pas en pilée,
+73 191.74 193.08 je choisis en pilée.
+74 194.50 195.98 Ça ressemble à ce que je voulais.
+75 196.44 197.04 Dans donner,
+76 197.56 199.98 une couleur claire pour la catégorie secondaire,
+77 200.34 203.28 et une autre couleur pour ma catégorie importante.
+78 207.86 208.64 Et voilà.
+79 209.70 210.40 En résumé,
+80 210.92 213.48 un diagramme en barre en pilée à deux séries.
+81 213.84 216.68 L'une n'a de valeur que pour ma catégorie importante,
+82 217.24 218.68 l'autre pour toutes les autres.
