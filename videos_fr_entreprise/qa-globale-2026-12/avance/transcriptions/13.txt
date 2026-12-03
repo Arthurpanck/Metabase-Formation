@@ -1,0 +1,128 @@
+ 0   2.98   4.60 Voici le studio de données.
+ 1   8.62  10.54 Quand votre métabase grandit,
+ 2  10.88  12.26 tout devient plus dur à gérer,
+ 3  12.68  17.28 même les questions simples comme « Laquelle de ces
+ 4  17.28  18.92 deux sont tables utilisées ?
+ 5  18.92  21.34 » « Pourquoi ce graphique est cassé ?
+ 6  21.34  24.28 » ou « D'où vient ce chiffre ?
+ 7  24.28  26.80 » « Le studio de données,
+ 8  27.30  29.48 des outils pour gérer votre plateforme de données.
+ 9  29.48  30.66 Dans métabase.
+10  32.04  34.58 Le studio de données a plusieurs briques.
+11  34.94  36.08 Envoici un aperçu.
+12  37.48  38.48 Place aux transformations.
+13  39.36  39.84 Le principe.
+14  40.54  43.94 Du code SQL ou Python qui transforme vos données.
+15  44.28  44.80 Par exemple,
+16  45.20  46.42 nettoyer des colonnes,
+17  46.56  47.48 faire une jointure.
+18  48.14  50.90 Metabase écrit le résultat de la requête dans votre
+19  50.90  51.38 base.
+20  52.38  53.34 Comme une nouvelle table.
+21  54.58  56.24 Si j'exécute cette transformation,
+22  56.86  58.52 elle crée une vraie nouvelle table.
+23  58.52  60.40 Avec les données transformées.
+24  62.94  65.12 Utilisables dans le constructeur de requêtes,
+25  65.52  66.68 comme tout autre table.
+26  69.16  72.08 Et Metabase peut le faire selon une planification.
+27  74.40  75.50 Par exemple,
+28  75.86  76.80 tous les jours à minuit,
+29  77.32  78.10 lire la source,
+30  78.52  81.42 la transformer et écrire le résultat dans une table.
+31  82.48  83.44 Et bien sûr,
+32  83.86  86.02 ces tables peuvent servir à d'autres transformations,
+33  86.44  87.74 comme compte enrichi.
+34  90.52  91.56 Autrement dit,
+35  92.02  94.28 tout votre pipeline de transformation des données
+36  94.28  96.46 peut vivre directement dans Metabase.
+37  99.28 102.20 Au lieu d'être éparpillé entre outils d'ingestion,
+38 102.58 104.84 de modélisation et scripté par.
+39 105.86 106.18 Et oui,
+40 106.56 107.42 du Python aussi,
+41 107.90 108.90 avec Metabase Pro.
+42 109.44 110.00 Sans Pro,
+43 110.42 112.86 le constructeur de requêtes permet d'en créer 100
+44 112.86 113.20 codes.
+45 114.44 116.98 Donner connecté liste toutes vos tables,
+46 117.34 118.52 y compris celles des transformations,
+47 119.22 120.48 et vous les préparez pour tous.
+48 122.82 124.68 Vous réglez propriétaires,
+49 124.98 126.60 visibilités et métadonnées.
+50 127.58 128.94 Comme la mise en forme.
+51 130.16 131.30 Mais le plus intéressant,
+52 132.16 133.64 les segments et les mesures.
+53 134.56 135.20 Un segment,
+54 135.46 137.00 c'est un filtre enregistré.
+55 137.70 139.90 Quand vous dites utilisateur actif,
+56 140.32 141.74 tout le monde sait-il de quoi on parle.
+57 143.40 144.00 Actif,
+58 144.12 145.14 c'est quoi ?
+59 145.14 146.18 Et un utilisateur,
+60 146.56 149.08 vous fixez cette définition dans un segment de la
+61 149.08 149.38 table.
+62 150.70 151.78 Une mesure,
+63 152.06 154.02 c'est une agrégation enregistrée.
+64 154.82 157.52 Vous définissez le calcul du chiffre d'affaires ou
+65 157.52 158.24 de la LTV.
+66 158.88 160.64 Ce sont les définitions officielles.
+67 162.74 165.94 Plutôt que chacun écrive sa version ou sollicite l
+68 165.94 166.38 'équipe data.
+69 168.08 170.76 On les retrouve dans le constructeur de requêtes.
+70 174.04 175.00 Le segment,
+71 175.38 176.22 comme filtre,
+72 176.54 179.00 est la mesure dans le groupe mesure.
+73 181.46 184.76 Une fois vos tables fiables et préparées et vos segments
+74 184.76 185.86 et mesures définies,
+75 186.36 188.88 il reste à montrer à tous quelles données utilisées.
+76 191.92 193.96 C'est le rôle de la bibliothèque.
+77 194.92 196.44 Avec Metabase Pro,
+78 196.74 198.27 vous y publiez vos tables propres,
+79 198.68 201.04 ainsi que des métriques et des extraits SQL,
+80 201.60 204.44 pour former un contenu soigné de haute fiabilité.
+81 207.14 210.38 Elle ressort alors dans la navigation et la recherche.
+82 211.96 213.52 Et quand on crée une question,
+83 214.24 215.24 elle passe en premier.
+84 215.74 216.48 Je prends ici,
+85 217.36 218.04 compte enrichi.
+86 220.08 223.34 Au lieu de parcourir 200 tables brutes en se demandant
+87 223.34 224.04 laquelle prendre,
+88 224.54 227.00 chacun voit les tables officielles et fiables que
+89 227.00 227.92 vous avez publiées.
+90 230.76 233.36 Et la bibliothèque se versionne avec Git.
+91 234.66 235.78 Et voici l'essentiel.
+92 236.30 238.46 Comme vos transformations de données et vos questions
+93 238.46 239.50 sont dans Metabase,
+94 240.06 242.46 on peut vous montrer la vue complète des dépendances
+95 242.46 243.00 de vos données.
+96 246.38 248.74 D'où le graphe de dépendance.
+97 249.42 250.64 Avec Metabase Pro,
+98 251.20 253.82 je choisis un tableau de bord et je vois d'où vient
+99 253.82 254.58 chaque chiffre.
+100 255.00 255.56 Quelles questions,
+101 255.98 256.48 quelles segments,
+102 256.88 257.50 quelles mesures,
+103 257.80 260.44 quelles tables et quelles transformations ont créé
+104 260.44 260.90 ces tables.
+105 263.46 265.22 Vous voyez toute la lignée,
+106 265.42 268.52 transformation comprise et vérifier d'où vient chaque
+107 268.52 269.00 donnée.
+108 271.34 272.98 Et l'inverse marche aussi.
+109 272.98 276.40 Vous voyez les entités qui dépendent d'une source.
+110 277.74 278.28 Par exemple,
+111 278.74 280.12 si je dois modifier une table,
+112 280.46 282.54 je sais exactement ce qui sera touché.
+113 285.82 287.52 Si quelque chose casse,
+114 287.80 289.84 le diagnostic des dépendances le signale.
+115 291.34 294.24 Une colonne a été renommée et la requête ne fonctionne
+116 294.24 294.66 plus.
+117 296.26 297.64 Vous voyez ce qui est cassé,
+118 298.00 300.30 quelle est l'erreur et quelle question corriger.
+119 302.98 303.94 Voilà l'idée,
+120 304.48 305.96 tout réunir dans Metabase.
+121 306.90 307.58 Vos transformations,
+122 308.36 309.12 vos définitions,
+123 309.52 310.50 segments et mesures,
+124 311.12 312.46 vos questions et graphiques.
+125 313.14 315.10 Vous voyez toute la lignée de vos données,
+126 315.58 317.78 vous vérifiez et suivez chaque étape.
+127 319.22 322.06 Et vous publiez le contenu de confiance pour tous.

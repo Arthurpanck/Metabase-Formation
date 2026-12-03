@@ -1,0 +1,35 @@
+ 0   2.28   5.30 Voyons les paramètres de regroupement temporel dans
+ 1   5.30   6.48 une requête SQL.
+ 2   7.56   8.76 Je vous montre.
+ 3   9.80  10.38 Dans nouveau,
+ 4  10.98  12.96 je choisis requête SQL.
+ 5  13.58  14.62 Je colle une requête.
+ 6  15.16  17.50 Un simple count étoile sur product,
+ 7  17.90  19.64 avec deux fois la variable date.
+ 8  20.50  20.90 À droite,
+ 9  21.46  24.32 le nom de variable est date et le type de variable
+10  24.32  25.46 texte.
+11  25.70  27.92 Je choisis regroupement temporel.
+12  27.92  28.72 Puis,
+13  29.06  30.40 le champ a associé.
+14  30.84  32.02 On veut product.
+15  32.54  33.34 Je clique dessus,
+16  33.56  35.46 puis sur created at.
+17  36.52  37.52 Dans date,
+18  37.84  38.72 on a les regroupements.
+19  39.24  39.48 année,
+20  40.08  40.54 trimestre,
+21  41.00  41.16 moi.
+22  41.78  42.64 Je prends année.
+23  43.48  44.14 J'exécute.
+24  44.68  45.92 Pour un plus joli rendu,
+25  46.42  47.74 j'ouvre visualisation.
+26  48.94  50.72 Disons une courbe.
+27  51.14  51.52 Parfait.
+28  52.00  52.38 Maintenant,
+29  52.86  53.82 je passe à trimestre.
+30  54.80  55.58 J'exécute.
+31  56.42  56.80 Puis,
+32  57.14  57.24 moi.
+33  57.24  58.58 Et j'exécute.
+34  59.02  60.86 Voilà pour le regroupement temporel.

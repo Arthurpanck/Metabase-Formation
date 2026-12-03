@@ -1,0 +1,31 @@
+ 0   2.48   4.90 Quand l'éditeur graphique ne suffit plus,
+ 1   5.28   6.76 place au SQL !
+ 2   7.78  11.38 Cliquez sur « Nouveau » puis « Requête SQL ».
+ 3  11.38  13.04 Simple database est choisi,
+ 4  13.60  14.92 avec ses 8 tables.
+ 5  16.20  19.34 Un clic sur « Orders » affiche ses colonnes dont «
+ 6  19.34  20.12 Quantity ».
+ 7  20.88  22.70 Je tape « Select ».
+ 8  22.70  25.54 Combien de commande par nombre d'articles ?
+ 9  25.54  28.12 L'autocompression suggère « Orders ».
+10  28.12  28.94 Je filtre,
+11  29.26  29.98 je regroupe,
+12  30.28  32.90 je trie et je limite à dix lignes.
+13  32.94  34.70 J'exécute avec ce bouton,
+14  35.00  36.82 ou contrôle entrée,
+15  37.16  37.94 dix lignes,
+16  38.16  39.16 une par quantité,
+17  39.44  40.12 graphique,
+18  40.58  41.40 visualisation,
+19  41.82  42.68 puis bar,
+20  43.12  43.68 axx,
+21  44.44  44.86 quantity,
+22  45.50  46.72 et je l'enlève de l'axe y.
+23  47.24  48.94 Le pic est à deux articles,
+24  49.70  50.86 j'enregistre,
+25  51.78  53.58 je l'appelle commande par quantité,
+26  54.00  56.66 je l'arrange dans « Vente »,
+27  56.66  58.38 puis sauvegarder.
+28  58.96  60.46 La voici dans « Vente ».
+29  60.46  61.44 Pour la rendre interactive,
+30  61.84  64.84 voyez notre vidéo « Paramètres et filtres SQL ».

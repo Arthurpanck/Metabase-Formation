@@ -1,0 +1,148 @@
+ 0   2.20   3.30 Bonjour à tous,
+ 1   3.80   5.48 voyons les filtres de champs,
+ 2   5.62   8.16 des filtres intelligents qui connaissent vos données
+ 3   8.16   9.84 pour vos questions SQL.
+ 4  11.60  15.46 Une question SQL filtrée par catégories de produits.
+ 5  16.84  19.50 Le menu ne liste que les catégories présentes dans
+ 6  19.50  19.96 la table.
+ 7  20.34  21.24 Et pour la date,
+ 8  22.28  25.10 plage de date propose des choix pratiques pour limiter
+ 9  25.10  25.56 la période.
+10  30.22  32.00 Deux filtres de champs.
+11  32.40  34.74 C'est d'ailleurs ce type de filtres qu'il faut pour
+12  34.74  37.78 relier une question SQL à des filtres de tableau de
+13  37.78  38.04 bord.
+14  42.12  43.98 Dans le constructeur de requêtes,
+15  44.20  45.38 ils sont automatiques.
+16  47.20  49.36 Mais prenons une question SQL.
+17  49.98  52.44 Celle-ci compte les produits créés chaque semaine,
+18  52.44  54.56 dans la base Simple Database.
+19  57.32  59.34 Elle est livrée avec Metabase.
+20  59.76  61.12 Vous pouvez reproduire la démon.
+21  62.94  65.08 Pour ne garder qu'une catégorie,
+22  65.42  72.94 je peux écrire Wear catégorie égale Gizmo.
+23  75.66  77.72 Puis exécuter la requête.
+24  79.00  81.64 Mais si ce graphique figure sur un tableau de bord,
+25  82.02  84.80 mon public ne va pas modifier le SQL à chaque fois
+26  84.80  85.58 qu'il veut filtrer.
+27  90.02  93.04 Metabase a donc une syntaxe spéciale pour les filtres
+28  93.04  93.72 en SQL.
+29  97.32  99.54 Au lieu d'écrire la catégorie en dur,
+30 100.06 101.46 je tape des doubles accolades.
+31 101.80 102.26 Et un nom.
+32 102.86 104.50 Category underscore Filter.
+33 105.40 106.34 Ce n'est qu'un nom.
+34 106.78 107.26 Il est libre.
+35 108.98 109.84 Dès la saisie,
+36 110.16 111.40 deux choses se sont passées.
+37 113.86 115.68 Un champ de saisis en haut.
+38 116.84 118.56 Je peux y taper du texte,
+39 118.66 119.64 mais pour l'instant,
+40 120.00 120.58 ça ne fait rien.
+41 122.54 123.04 Et à droite,
+42 123.78 125.14 variable et paramètre.
+43 125.94 127.14 Avec peu de catégorie,
+44 127.60 129.98 inutile d'obliger mes utilisateurs à les connaître
+45 129.98 131.38 toutes par cœur pour les taper.
+46 134.24 136.48 Elles doivent venir du champ lui-même.
+47 138.00 138.88 Voici la clé.
+48 139.78 140.56 Type de variable,
+49 141.26 141.96 filtre de champ.
+50 143.76 144.76 Metabase demande.
+51 145.44 145.90 Quel champ?
+52 146.58 147.10 Products.
+53 147.76 148.14 Category.
+54 148.90 150.76 C'est la source de ma liste déroulante.
+55 152.44 155.06 Le champ de saisis est devenu une liste.
+56 156.02 157.42 Je coche Gizmo,
+57 157.82 158.84 ajouter un filtre,
+58 159.72 162.44 j'exécute et je ne vois que les Gizmo.
+59 164.62 166.72 Je peux aussi cocher Gadget,
+60 167.10 168.32 mettre à jour le filtre,
+61 168.78 173.76 exécuter ou tout retirer,
+62 174.18 176.80 exécuter et retrouver toutes les catégories.
+63 180.38 183.34 Notez la syntaxe spéciale du filtre de champ.
+64 184.36 187.54 Si vous connaissez déjà les variables SQL de metabase,
+65 187.94 189.04 vous écririez sans doute,
+66 189.60 190.02 category,
+67 190.44 190.70 égal,
+68 191.24 192.16 devant les accolades.
+69 193.36 195.08 Avec un filtre de champ,
+70 195.42 196.54 cela provoque une erreur.
+71 198.10 199.08 En effet,
+72 199.44 201.87 pour ce filtrage intelligent qui tire les valeurs
+73 201.87 202.59 d'un vrai champ,
+74 203.05 205.99 metabase insère une sous-requête à la place du bloc
+75 205.99 206.79 entre-accolade.
+76 211.83 214.17 D'où l'erreur de syntaxe,
+77 214.17 217.15 on obtient category égal sous-requête.
+78 217.73 219.21 Avec un filtre de champ,
+79 219.49 220.73 donc pas d'égalité,
+80 221.09 221.29 rien.
+81 221.69 222.59 Juste ou air.
+82 222.97 224.01 Et le bloc du filtre.
+83 226.11 230.43 J'exécute et voici la liste déroulante avec les valeurs
+84 230.43 230.79 du champ.
+85 232.71 234.99 Ça marche aussi avec d'autres champs,
+86 235.21 236.35 par exemple une date.
+87 238.21 239.29 J'ajoute une condition,
+88 239.99 242.85 date underscore filter entre-accolade.
+89 243.65 247.09 Un autre champ de saisis apparaît et dans le panneau,
+90 247.37 248.35 une deuxième variable.
+91 253.23 257.93 Je choisis encore filtre de champ avec products created
+92 257.93 259.11 at comme source.
+93 260.65 263.47 Le champ de saisis devient un sélecteur de date.
+94 264.77 266.99 Metabase a lu le champ created at,
+95 267.37 268.59 compris que c'est une date,
+96 269.03 270.61 et propose un filtre adapté.
+97 273.47 276.23 Mais ce filtre de date ne me plaît pas trop.
+98 277.85 280.89 Mon type de filtre préféré propose bien plus de choix.
+99 285.55 287.87 Dans type de widget de filtre,
+100 288.21 290.11 je remplace mois et année.
+101 291.31 292.93 Par toutes les options.
+102 293.83 295.53 Toutes les façons de filtrer une date.
+103 297.63 298.39 Par exemple,
+104 299.05 300.21 plage de date relative,
+105 300.81 301.37 actuelle,
+106 301.79 302.63 puis année.
+107 303.55 304.37 J'exécute.
+108 305.03 306.47 Voici les données de cette année,
+109 306.77 307.45 2026.
+110 308.63 309.77 Là encore,
+111 309.99 310.87 aucune égalité.
+112 311.29 313.75 Juste un bloc de filtre entre double-accolade,
+113 314.01 316.79 là où metabase insère sa magie SQL.
+114 321.57 322.97 Dernière chose à vous montrer.
+115 323.57 324.65 Les valeurs par défaut.
+116 326.37 327.85 Si je rouvre la question,
+117 328.33 329.35 les filtres sont vides.
+118 329.85 330.83 J'ai toutes les données.
+119 331.61 333.53 Toutes dates et catégories confondues.
+120 335.79 337.25 Pas toujours idéale.
+121 337.79 340.15 Je voudrais peut-être montrer par défaut les trois
+122 340.15 340.73 derniers mois,
+123 341.07 344.05 tout en laissant mes utilisateurs réduire ou élargir
+124 344.05 344.59 la période.
+125 347.93 349.19 Dans le panneau,
+126 349.39 351.87 sous valeurs par défaut du widget de filtre,
+127 352.31 353.83 je choisis trois derniers mois.
+128 355.55 357.05 La valeur s'affiche en haut.
+129 357.83 359.41 J'exécute la question.
+130 359.41 364.31 Je clique sur sauvegarder en tant que nouvelle question
+131 364.31 366.63 nommée valeurs par défaut.
+132 372.69 374.67 Je la rouvre depuis nos analyses.
+133 375.51 376.55 Trois mois précédents,
+134 376.65 377.89 ça fiche bien par défaut.
+135 381.03 381.67 Bref,
+136 382.19 384.97 les filtres de champs ajoutent à vos questions SQL
+137 384.97 386.93 des filtres liés à un champ.
+138 387.65 390.63 Ils connaissent donc les types de données pour proposer
+139 390.63 393.75 le bon widget de filtres et les valeurs du champ pour
+140 393.75 395.93 offrir par exemple une liste déroulante.
+141 398.75 400.55 Ils ont toutefois des limites.
+142 401.63 403.49 Ils gèrent les catégories et les dates,
+143 403.77 405.43 mais pas tous les types de données.
+144 408.19 410.87 La documentation détaille toutes ces limites.
+145 414.97 416.27 Et comme je le disais,
+146 416.51 418.95 c'est ce type de filtre qu'il faut pour relier une
+147 418.95 421.57 question SQL à un filtre de tableau de bord.

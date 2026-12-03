@@ -1,0 +1,58 @@
+ 0   2.28   5.42 Voici trois réglages utiles pour transformer vos données.
+ 1   7.36   8.60 Index conservé,
+ 2   8.90  11.24 fenêtre de look back pour les données en retard.
+ 3  11.88  13.02 Retraitement en un clic.
+ 4  13.96  14.62 Voyons ça.
+ 5  15.04  16.22 On va créer un index.
+ 6  16.66  19.46 J'ouvre ce menu puis studio de données.
+ 7  20.12  21.78 Puis transformation des données,
+ 8  22.30  23.70 ma transformation marte,
+ 9  24.32  27.32 l'onglet index et créer un index.
+10  29.60  30.64 Je donne un nom,
+11  31.22  32.04 je colle le mien,
+12  32.68  34.38 puis le type d'index.
+13  35.50  36.84 Je garde bithrie,
+14  37.40  39.14 puis dans colonne.
+15  39.28  42.86 Je choisis client et je clique sur créer un index.
+16  44.44  46.56 Le statut est en attente.
+17  47.16  48.98 Je passe à l'onglet exécuter,
+18  49.18  50.76 puis exécuter maintenant.
+19  51.40  53.06 Ça ne prend que quelques secondes.
+20  54.28  54.72 Et voilà,
+21  55.10  55.68 c'est réussi.
+22  56.72  58.10 Je reviens sur l'onglet index.
+23  58.78  62.12 Le statut est réussi et mon index est bien conservé.
+24  63.24  64.36 Puis tôt pratique.
+25  65.80  66.82 Retour aux transformations.
+26  67.70  68.64 J'ouvre staging,
+27  69.10  70.22 commande nettoyer,
+28  70.70  73.92 puis paramètres pour la transformation incrementale.
+29  75.60  78.50 Je l'active et comme champ à vérifier,
+30  78.84  80.38 je prends commander le.
+31  81.90  83.60 Voici la fenêtre de look back.
+32  84.58  85.90 Si des données arrivent en retard,
+33  86.34  87.22 on la réglie ici.
+34  88.46  89.40 Je mets trois jours.
+35  90.04  90.92 Pour la clé de fusion,
+36  91.90  94.52 ce sera id de commande.
+37  94.72  95.20 C'est prêt,
+38  95.64  96.20 là aussi.
+39  96.20  98.18 Onglet exécuter,
+40  98.80 100.08 puis exécuter maintenant.
+41 100.54 102.62 Encore quelques secondes et c'est réussi.
+42 105.04 107.96 Je reviens aux transformations et j'ouvre mon mart.
+43 110.06 111.38 Il dépend de staging,
+44 111.86 112.62 qui nettoie les données.
+45 113.68 115.72 Toute cette chaîne se retraite en un clic.
+46 116.66 118.10 Dans l'onglet exécuter,
+47 118.80 121.74 la flèche à côté de exécuter maintenant propose d
+48 121.74 124.72 'exécuter aussi les transformations en amont ou en
+49 124.72 125.02 aval.
+50 126.02 128.04 Je prends la première option,
+51 128.48 130.04 puis tout exécuter.
+52 131.08 131.92 C'est parti.
+53 133.14 133.82 Dernier point.
+54 134.48 137.70 Si vous n'utilisez pas les transformations dans paramètres,
+55 138.08 142.22 l'interrupteur transformation permet de les désactiver.
+56 144.58 146.28 Voilà ce qu'il faut savoir.
+57 147.94 149.44 À bientôt !
