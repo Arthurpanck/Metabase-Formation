@@ -7,17 +7,17 @@ Scripts, specs et journaux : [`avance-10/`](avance-10/).
 ## Verdict
 
 **Corrigée.** Aucun bloquant. Moyens corrigés : gestes trop rapides (règle 7 : 43 ralentis, 20 gels dont 2 de lecture, 3 sauts recomposés en deux passes),
-deux différences rouge / vert zoomées trop peu de temps, quatre répliques en avance sur leur geste après les ralentis.
-Durée **182,90 → 213,07 s (3:03 → 3:33)**. ElevenLabs : **0 caractère** (aucune génération). Aucune reprise Metabase.
+deux différences rouge / vert zoomées trop peu de temps, quatre répliques en avance sur leur geste après les ralentis, et deux points relevés par la relecture indépendante (liste « Type de variable », arrêt avant « Accepter »).
+Durée **182,90 → 214,50 s (3:03 → 3:35)**. ElevenLabs : **0 caractère** (aucune génération). Aucune reprise Metabase.
 
 | | Avant | Après |
 |---|---|---|
-| Durée | 182,90 s (5 487 images) | 213,07 s (6 392 images) |
+| Durée | 182,90 s (5 487 images) | 214,50 s (6 435 images) |
 | Format | 1920×1080, 30 i/s, H.264 High yuv420p, AAC 48 kHz stéréo | identique |
 | Sonie intégrée | −16,1 LUFS | −16,2 LUFS |
 | Miniature (2,5 s) | — | identique (écart moyen ≤ 0,03 niveau sur 75 images) |
 | Fin animée | 96 dernières images = `fin_logo_metabase.mp4` (0,0 après le fondu de 0,4 s) | identique (0,0) |
-| Dernière parole → fondu vers le clip | 179,40 → 179,70 (0,30 s) | 209,5 → 209,87 (≈ 0,35 s) |
+| Dernière parole → fondu vers le clip | 179,40 → 179,70 (0,30 s) | 210,9 → 211,3 (0,4 s) |
 
 ## Méthode
 
@@ -49,6 +49,8 @@ Durée **182,90 → 213,07 s (3:03 → 3:33)**. ElevenLabs : **0 caractère** (a
 | sortie, dernière image | mineur (introduit) | `figer_ralentir.py` arrondit la durée à l'image inférieure : la dernière image du clip de fin disparaissait | `fin_exacte.py` : vidéo corrigée jusqu'au clip + les 96 dernières images d'origine |
 | 161,0-180,0 s | — | carte « En résumé » : logo au motif officiel `..o../xooox/xxoxx/xoxox/xooox/..o..` de 161,63 à 179,93 s, fondus d'entrée (161,6-161,9) et de sortie (179,8-180,1) sans double image ni bavure ; 161,57-161,60 : grille à 4/255 de contraste (début du fondu), blocs de compression sans motif | aucune |
 | 0-2,5 s / 180,1-182,9 s | — | miniature (petit logo correct) et clip de fin (vrai motif) | aucune |
+| sortie 150,0-150,9 s | **moyen** (relecture indépendante) | liste « Type de variable » ouverte 0,9 s, ouverture et choix de « Nombre » à moins d'une seconde, sans voix | passe 3 (`spec_v3.json`) : gel +1,0 s liste ouverte, dans un silence |
+| sortie 186,6-187,0 s | **moyen** (relecture indépendante) | après le dézoom, la main n'est arrêtée que 0,3 s sur « Accepter » (correction) | passe 3 : gel +0,4 s avant le clic, dans un silence |
 | 33,5-34,3 s | mineur | le panneau « Sample Database » (référence des données) s'ouvre seul puis est refermé, sans commentaire de la voix | laissé (geste lent, 0,8 s) |
 | zooms | mineur | flou de mouvement pendant les transitions de 0,5 s (`composer.py`, commun à toutes les vidéos) | laissé |
 | 75-77, 66 s (avant) | mineur | après correction, « même raccourci » finit 1,25 s avant le clic dans la requête, « Je relis » 1,6 s avant « J'accepte » | laissés : la voix précède le geste dans le bon ordre, pause naturelle |
@@ -82,17 +84,28 @@ Le seul net (sortie 185,8 s, 919 px en 0,4 s) est la main qui sort du cadre zoom
 30 i/s, mouvement continu ≈ 1,3 s, laissé.
 
 ## Relecture indépendante (sous-agent QA)
-
-(voir section suivante, complétée après la relecture)
+Opus, effort `high`, sur la version d'avant le déplacement des voix (rapport : [`avance-10/qa_independante.md`](avance-10/qa_independante.md)).
+0 bloquant, 7 moyens, 9 mineurs. Traitement des moyens :
+| N° | Constat | Suite |
+|---|---|---|
+| 1 | curseur saccadé dans les ralentis (5-8 images différentes par seconde, bonds de 100-250 px) | **laissé** : c'est le principe du ralenti à images répétées (pas d'interpolation qui déformerait l'interface) ; le remède serait de recomposer chaque trajet ralenti (sprite), avec le risque de fragments emportés sur un écran qui change ; noté pour l'outil |
+| 2 | 185,4-186,6 s : arrêt de 0,3 s seulement avant « Accepter » | **corrigé** (gel +0,4 s) |
+| 3 | zooms de 0,5 s avec flou de mouvement | **laissé** : transitions de `composer.py`, communes à toute la playlist |
+| 4 | liste « Type de variable » ouverte 0,9 s, deux clics enchaînés | **corrigé** (gel +1,0 s) |
+| 5 | « J'accepte » / « Et j'exécute » ≈ 2 et 1,5 s avant les clics | **déjà corrigé** dans la version suivante (voix reposées) ; vérifié à l'enveloppe |
+| 6 | 0,4 s de fondu de la carte vers le clip de fin | **conforme** : fondu d'entrée de `ajouter_fin.py --depuis-carte`, identique à la version livrée ; les 84 images suivantes = clip |
+| 7 | miniature fixe 2,13 s puis fondu jusqu'à 2,5 s | **conforme** : habillage commun (`habiller.py`), identique à la version livrée (écart ≤ 0,03 niveau) |
+Mineurs : petits décalages voix / geste ≤ 1,3 s et gestes non commentés (fermeture du panneau de référence) : laissés.
 
 ## Écarts restants
 - Mineurs listés ci-dessus (panneau de référence qui s'ouvre seul, flou des zooms, deux répliques ≈ 1,3-1,6 s avant
-  leur geste, ralentis légèrement saccadés vus image par image).
+  leur geste) ; ralentis à images répétées visiblement saccadés (relecture n° 1, gardé comme moyen non corrigé).
+- Intonations : non écoutées par une oreille humaine (contrôle sur transcription et niveau).
 - Écarts connus de la fiche de livraison (SQL réel de l'IA, « Sample Database », message d'erreur SQLite en anglais,
   noms techniques dans le chat) : inchangés.
 
 ## Fichiers
-- `avance-10/spec_v1.json`, `spec_v2.json` : passes de `figer_ralentir.py` ; `prop.json` : propositions de la passe 1 ;
+- `avance-10/spec_v1.json`, `spec_v2.json`, `spec_v3.json` : passes de `figer_ralentir.py` ; `prop.json` : propositions de la passe 1 ;
   `deplacements_voix.txt` : morceaux de voix reposés (a0:a1:destination, instants de la vidéo après passe 2) ;
   `fin_exacte.py`, `synchro.py`, `voix_coupees.py` : scripts de cette QA.
 
@@ -109,5 +122,7 @@ Le seul net (sortie 185,8 s, 919 px en 0,4 s) est la main qui sort du cadre zoom
 - `figer_ralentir.py` perd la dernière image quand la durée tombe entre deux images : vérifier la fin animée image par
   image après chaque passe (`fin_exacte.py` recolle les 96 dernières images). Outil non modifié (correction générique
   possible : arrondir la durée de sortie au plus proche, ou tenir la dernière image).
+- Ralentis ×2 à ×3 à images répétées : le curseur avance par bonds visibles (5-8 images distinctes / s). Piste
+  générique : dans `figer_ralentir.py`, option qui interpole seulement le curseur (sprite) sur le fond répété.
 - Le faux logo remplacé à la fusion est propre sur toute la carte ; aux deux premières images du fondu (contraste 4/255),
   la compression dessine des blocs qui ressemblent à un motif : mesurer la différence par point avant de conclure.
