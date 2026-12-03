@@ -1,0 +1,135 @@
+ 0   2.88   4.44 Bonjour à tous !
+ 1   4.44   5.06 Aujourd'hui,
+ 2   5.26   7.40 on apprend à filtrer ces données comme un pro.
+ 3   9.22  12.20 Nouveau sur Metabase ou déjà initié ?
+ 4  12.20  13.48 Cette vidéo est pour vous.
+ 5  14.56  16.98 Vous verrez comment retrouver facilement l'information
+ 6  16.98  18.84 voulu dans d'immenses tables.
+ 7  21.58  25.10 Voici la table compte qu'on trouve dans Simple Database.
+ 8  26.28  29.04 On y trouve des colonnes comme le prénom,
+ 9  29.56  31.60 l'abonnement actif,
+10  32.16  33.26 le nombre de licences,
+11  33.80  34.16 la date,
+12  34.70  35.42 créer le,
+13  35.88  36.12 etc.
+14  37.02  39.84 Utilisons quelques filtres et voyons ce qu'on découvre.
+15  41.68  42.28 Imaginons,
+16  42.78  45.20 on veut tous les comptes à abonnement actif.
+17  45.84  46.86 C'est simple,
+18  47.44  50.76 la colonne m'a que des 1 pour vrai et des 0 pour faux.
+19  51.30  52.92 Cliquez sur n'importe quel 1,
+20  53.40  54.78 on veut les comptes actifs.
+21  55.62  57.04 Un petit menu s'ouvre,
+22  57.40  58.66 filtré par cette valeur,
+23  59.14  60.16 avec 2 signes,
+24  60.38  61.54 égales et différents.
+25  62.26  63.88 Cliquez sur le signe égal,
+26  64.48  65.82 nos données sont filtrées.
+27  66.80  69.78 On obtient les 464 comptes actifs.
+28  70.78  72.58 Cherchons maintenant tous les clés.
+29  74.72  76.12 Retirons ce filtre,
+30  76.42  77.50 cliquez sur prénom,
+31  77.94  79.70 puis filtrer par cette colonne.
+32  80.30  83.12 Un menu déroulant permet de choisir comment filtrer.
+33  83.84  84.50 On a,
+34  84.60  85.10 est,
+35  85.36  86.06 n'est pas,
+36  86.36  87.94 contient et d'autre.
+37  88.50  88.58 Ici,
+38  88.90  91.34 on garde est et on tape clé,
+39  91.84  93.64 puis ajoutez un filtre.
+40  93.98  94.26 Et voilà,
+41  94.64  96.12 3 comptes au prénom clé,
+42  96.44  96.94 sympa.
+43  97.28  99.72 Et si on cherchait les comptes avec beaucoup de licences,
+44 100.10 101.54 disons plus de 50.
+45 103.10 104.08 Idem sur licence,
+46 104.70 106.40 filtré par cette colonne.
+47 106.92 108.46 Les nombres ont d'autres options.
+48 109.19 111.06 On choisit supérieur à,
+49 111.56 112.38 on tape 50,
+50 112.82 114.30 puis ajoutez un filtre.
+51 116.40 116.82 Et voilà,
+52 117.32 120.40 161 comptes en plus de 50 licences.
+53 121.46 122.20 Remarquez,
+54 122.90 126.14 Metabase adapte les options de filtrage au type de
+55 126.14 127.50 données de chaque colonne.
+56 128.64 129.38 Pratique,
+57 129.82 130.32 non ?
+58 130.32 132.48 Pour voir toutes les possibilités de filtrage d'un
+59 132.48 132.74 coup,
+60 133.04 134.66 cliquez sur le bouton filtre,
+61 134.80 135.20 ici.
+62 138.46 140.74 Il affiche la liste des colonnes.
+63 140.74 143.06 Cliquez sur l'une d'elles pour voir les options qui
+64 143.06 143.84 lui sont propres.
+65 146.74 147.18 Une date,
+66 147.44 148.62 comme créer le,
+67 149.10 150.66 offre des raccourcis pratiques.
+68 151.14 151.76 Aujourd'hui,
+69 152.10 152.38 hier,
+70 152.90 153.72 mois précédents.
+71 154.40 155.32 Et pour aller plus loin,
+72 155.80 159.12 plage de date fixe ou relative et exclusion.
+73 160.34 162.08 Il y a aussi les colonnes bouleyennes,
+74 162.38 163.18 vraies ou faux,
+75 163.58 166.48 comme abonnements actifs ou anciennes formules.
+76 166.48 168.78 On choisit juste vrai ou faux.
+77 170.98 172.22 Pour les catégories,
+78 172.60 174.20 comme formules ou sources,
+79 174.80 176.54 on peut cocher autant d'options qu'on veut.
+80 178.00 178.98 Et bien sûr,
+81 179.30 181.52 on retrouve nos filtres habituels pour les nombres
+82 181.52 182.36 et le texte,
+83 182.42 183.18 comme tout à l'heure.
+84 190.30 192.66 Disons qu'on veut seulement les comptes créer ces
+85 192.66 193.80 24 derniers mois.
+86 196.48 197.40 Et parmi eux,
+87 197.76 198.72 ceux encore actifs,
+88 198.90 199.86 venus d'une invitation,
+89 200.56 201.86 et en formule basic.
+90 202.46 203.48 D'accord ?
+91 204.46 204.88 D'abord,
+92 205.02 205.48 créez le,
+93 205.92 207.78 puis plage de date relative.
+94 211.16 212.80 Les 24 mois précédents.
+95 213.54 213.88 Ensuite,
+96 214.38 216.04 pour ne garder que les comptes actifs.
+97 216.62 218.16 Abonnements actifs sur vrai.
+98 219.62 220.28 Enfin,
+99 220.76 223.52 filtrons sur l'origine des comptes et sur leurs formules.
+100 224.60 225.72 Dans formules,
+101 225.92 226.92 on coche basic.
+102 227.56 228.20 Et dans sources,
+103 228.68 228.92 invite.
+104 230.22 231.22 Tout l'intérêt.
+105 231.76 234.02 On empile ces filtres avec le bouton plus,
+106 234.30 237.06 sans que Metabase relance la requête à chaque changement.
+107 239.64 241.08 Un vrai gain de temps.
+108 241.32 243.14 Surtout sur de gros volumes de données,
+109 243.48 245.62 où chaque requête peut être longue à charger.
+110 248.44 250.92 Une fois vos filtres réglés comme vous le voulez,
+111 252.64 254.86 cliquez sur appliquer le filtre.
+112 255.18 257.76 Et Metabase vous trouve exactement ce qu'il faut.
+113 258.88 260.20 Et voici le résultat.
+114 260.82 263.06 9 comptes remplissent toutes ces conditions.
+115 264.14 265.22 Comme vous le voyez,
+116 265.52 268.76 on a des comptes créés en 2025 et en 2026.
+117 269.68 272.42 Notre filtre couvre les 24 derniers mois.
+118 272.88 275.08 Mais si on ne veut que 2025 ?
+119 277.08 278.22 Pas de soucis.
+120 278.22 280.14 Cliquez sur la pastille de date,
+121 280.40 281.50 onglet précédent,
+122 281.88 285.48 remplacer moins par année et 24 par 1.
+123 287.14 290.98 La nouvelle plage va du 1er janvier au 31 décembre
+124 290.98 291.76 2025.
+125 292.66 294.94 Cliquez sur Mettre à jour le filtre.
+126 295.44 298.08 Il ne reste que les 8 comptes créés en 2025.
+127 299.02 301.98 Et vous pouvez modifier chaque filtre à tout moment,
+128 302.16 304.10 en cliquant dessus dans la barre de filtre.
+129 306.52 307.42 Et voilà,
+130 307.86 308.12 c'est tout.
+131 308.84 310.56 Vous filtrez maintenant comme un pro.
+132 311.84 314.22 Il existe plein d'autres astuces de filtrage.
+133 314.78 318.58 Experimentez et voyez ce que vos données vous révèlent.
+134 319.16 321.24 Et bon filtrage !
