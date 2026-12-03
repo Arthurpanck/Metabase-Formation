@@ -19,7 +19,7 @@ génération : la phrase fautive a été coupée, pas régénérée). Aucune rep
 | Miniature d'ouverture (2,5 s) | logo officiel, titre « Comment Metabase interroge votre base » | identique (écart ≤ 0,17 niveau, réencodage) |
 | Fin animée (3,2 s) | 2,8 dernières s identiques au clip commun (écart 0,00), fondu 0,4 s | identique (écart 0,00 image par image depuis la fin) |
 | Dernière parole → fondu de fin | « À bientôt ! » finit à 403,48 s, fondu à 403,80 s (+0,32 s) | 423,44 → 423,80 s (+0,36 s) |
-| Trajets TRAVERSÉE / RAPIDE (`vitesse_curseur.py --fps 10`) | 22 (dont un saut de 1 273 px en une image, pointes jusqu'à 12 700 px/s) | __TRAJETS__ |
+| Trajets TRAVERSÉE / RAPIDE (`vitesse_curseur.py --fps 10`) | 22 (dont un saut de 1 273 px en une image, pointes jusqu'à 12 700 px/s) | 16, tous continus : trajets recomposés à 1 000-1 175 px/s de moyenne, pointe ≤ 1 570 px/s ; 1:54,4 = dézoom recalculé (le curseur suit le zoom) ; 5:19-5:20 et 6:18,6 = ralentis par images répétées (A5 ×2,69 ; Studio ×2,85), pointe 1 800-2 900 px/s sur 0,1 s, moyenne ≤ 1 200 px/s |
 | Silences de plus de 5 s | aucun | aucun |
 
 ## Méthode
@@ -141,6 +141,7 @@ dépôt (pointe ≤ 1 600 px/s ; le relecteur demandait ≤ 600 px/s, plus stric
 (réglage de la série). Vérifié sans défaut par le relecteur : format, sonie, miniature, logos, fin, mentions, exactitude.
 
 ## Écarts restants
+- Mineur : 5:19-5:20 et 6:18,6, ralentis par images répétées un peu saccadés (pointe 1 800-2 900 px/s sur 0,1 s) ; le trajet recomposé de 6:18 a été refusé par `proposer_ralentis.py` (curseur mal repéré sous le zoom).
 - Moyen atténué : 5:23-5:25, sélection de « Created At » et du préréglage hors du cadre du zoom (rendu d'origine).
 - Mineurs du tableau (ancien titre sur la miniature, zooms rapides de la série, démonstrations sans zoom, deux fautes de la voix,
   fondu de fin à +0,36 s, ≈ 1,3 niveau plus sombre).
