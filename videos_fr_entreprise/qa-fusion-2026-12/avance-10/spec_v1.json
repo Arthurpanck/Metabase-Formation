@@ -1,0 +1,196 @@
+{
+ "entree": "travail/qa-avance-10/avant.mp4",
+ "sortie": "travail/qa-avance-10/v1.mp4",
+ "gels": [
+  {
+   "t": 34.33,
+   "duree": 0.3
+  },
+  {
+   "t": 36.23,
+   "duree": 0.3
+  },
+  {
+   "t": 57.33,
+   "duree": 0.3
+  },
+  {
+   "t": 77.43,
+   "duree": 0.3
+  },
+  {
+   "t": 79.73,
+   "duree": 0.3
+  },
+  {
+   "t": 101.63,
+   "duree": 0.3
+  },
+  {
+   "t": 115.53,
+   "duree": 0.3
+  },
+  {
+   "t": 123.7,
+   "duree": 1.2,
+   "_": "lecture : différence rouge/vert de la variable {{annee}} (zoom ×1,7)"
+  },
+  {
+   "t": 124.83,
+   "duree": 0.3
+  },
+  {
+   "t": 127.33,
+   "duree": 0.3
+  },
+  {
+   "t": 132.83,
+   "duree": 0.2
+  },
+  {
+   "t": 138.83,
+   "duree": 0.3
+  },
+  {
+   "t": 156.05,
+   "duree": 1.5,
+   "_": "lecture : différence de la correction (jointure ajoutée, zoom ×1,7)"
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 30.17,
+   "fin": 30.93,
+   "facteur": 1.6
+  },
+  {
+   "debut": 35.57,
+   "fin": 36.23,
+   "facteur": 1.59
+  },
+  {
+   "debut": 44.47,
+   "fin": 45.33,
+   "facteur": 1.77
+  },
+  {
+   "debut": 57.17,
+   "fin": 57.33,
+   "facteur": 2.19
+  },
+  {
+   "debut": 66.07,
+   "fin": 66.53,
+   "facteur": 3.0
+  },
+  {
+   "debut": 66.57,
+   "fin": 66.73,
+   "facteur": 2.19
+  },
+  {
+   "debut": 66.77,
+   "fin": 67.13,
+   "facteur": 1.67
+  },
+  {
+   "debut": 70.87,
+   "fin": 71.13,
+   "facteur": 2.31
+  },
+  {
+   "debut": 76.67,
+   "fin": 77.43,
+   "facteur": 1.93
+  },
+  {
+   "debut": 79.47,
+   "fin": 79.73,
+   "facteur": 3.0
+  },
+  {
+   "debut": 81.67,
+   "fin": 82.33,
+   "facteur": 1.3
+  },
+  {
+   "debut": 82.87,
+   "fin": 83.33,
+   "facteur": 1.3
+  },
+  {
+   "debut": 91.87,
+   "fin": 92.53,
+   "facteur": 2.82
+  },
+  {
+   "debut": 95.27,
+   "fin": 96.13,
+   "facteur": 2.54
+  },
+  {
+   "debut": 98.77,
+   "fin": 99.43,
+   "facteur": 2.08
+  },
+  {
+   "debut": 100.87,
+   "fin": 101.63,
+   "facteur": 2.1
+  },
+  {
+   "debut": 106.87,
+   "fin": 107.33,
+   "facteur": 1.78
+  },
+  {
+   "debut": 120.27,
+   "fin": 120.53,
+   "facteur": 3.0
+  },
+  {
+   "debut": 123.77,
+   "fin": 124.03,
+   "facteur": 2.31
+  },
+  {
+   "debut": 129.87,
+   "fin": 130.93,
+   "facteur": 2.03
+  },
+  {
+   "debut": 131.97,
+   "fin": 132.53,
+   "facteur": 1.37
+  },
+  {
+   "debut": 137.97,
+   "fin": 138.83,
+   "facteur": 1.4
+  },
+  {
+   "debut": 143.57,
+   "fin": 144.13,
+   "facteur": 1.9
+  },
+  {
+   "debut": 149.77,
+   "fin": 150.53,
+   "facteur": 1.73
+  },
+  {
+   "debut": 156.07,
+   "fin": 156.53,
+   "facteur": 3.0
+  },
+  {
+   "debut": 160.27,
+   "fin": 160.93,
+   "facteur": 1.69
+  }
+ ],
+ "voix": {
+  "seuil_db": -45,
+  "pause_min": 0.12
+ }
+}
