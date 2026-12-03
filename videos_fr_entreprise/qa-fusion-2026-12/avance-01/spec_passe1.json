@@ -49,15 +49,6 @@
    ]
   },
   {
-   "debut": 106.903,
-   "fin": 107.263,
-   "facteur": 3.0,
-   "_a5": [
-    122.57,
-    122.93
-   ]
-  },
-  {
    "debut": 116.87,
    "fin": 117.23,
    "facteur": 1.67,
@@ -321,6 +312,21 @@
     112.25,
     112.65
    ]
+  },
+  {
+   "t0": 106.967,
+   "t1": 107.333,
+   "duree": 1.33,
+   "a": [
+    1725,
+    19
+   ],
+   "b": [
+    745,
+    786
+   ],
+   "sprite": "curseur",
+   "_qa": "remplace le ralenti ×3 d'A5 (106,90-107,26) : les 3 dernières images du geste sautaient encore de 200 px (pointe 6 000 px/s)"
   },
   {
    "t0": 111.216,
