@@ -1,0 +1,9 @@
+{
+ "_doc": "Passe 3, sur la sortie de la passe 2 (travail/qa03/apres2.mp4), après la QA indépendante. Gels : la dernière image des diapositives « Les clients au-dessus » (coupe à l'image 7233) et « ×2 Le même calcul écrit deux fois » (coupe à l'image 7464), visibles 0,5 et 0,7 s, tenues 1 s de plus. Ralentis ×3 : les 4 images centrales des trois zooms d'entrée sur l'éditeur (relevées par ecarts_images.py : images 4319-4322, 8886-8889, 11401-11404), passés de 0,13 à 0,4 s.",
+ "entree": "travail/qa03/apres2.mp4",
+ "sortie": "travail/qa03/apres3.mp4",
+ "gels": [{"t": 241.067, "duree": 1.0}, {"t": 248.767, "duree": 1.0}],
+ "ralentis": [{"debut": 143.95, "fin": 144.083, "facteur": 3},
+              {"debut": 296.183, "fin": 296.317, "facteur": 3},
+              {"debut": 380.017, "fin": 380.15, "facteur": 3}]
+}

@@ -1,0 +1,22 @@
+{
+ "_doc": "Passe 2 (sur la vidéo déjà ralentie et à fin refaite) : le « parking » du curseur après le clic dans la 1re requête (entrée 142,32-142,48, ralenti ×3 en passe 1 : encore 1 647 px en 0,43 s) recomposé en 1,2 s. Instants relevés à 30 i/s sur la grille des images (vitesse_curseur.py --fps 30 --debut 145.4).",
+ "entree": "travail/qa03/apres.mp4",
+ "sortie": "travail/qa03/apres2.mp4",
+ "trajets": [
+  {
+   "t0": 145.633,
+   "t1": 146.067,
+   "duree": 1.2,
+   "a": [
+    162,
+    200
+   ],
+   "b": [
+    1781,
+    465
+   ],
+   "sprite": "curseur",
+   "fond": "t0"
+  }
+ ]
+}
