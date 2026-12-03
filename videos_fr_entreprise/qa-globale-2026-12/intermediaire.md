@@ -45,7 +45,7 @@ Gravité : **bloquant** (gênant pour un spectateur, à corriger avant publicati
 | 12 | Graphique d'une année sur l'autre [15] | conforme | — | mineur : 6,7 s de graphique fini sans voix avant « Et voilà… » (4:11-4:17) |
 | 13 | Figer lignes et colonnes [17] | conforme | — | — |
 | 14 | Cartes géographiques [13] | conforme | — | — |
-| 15 | Diagramme de Sankey [18] | **corrigé** | tic à 1:39,6 | mineur : « Sankey » prononcé de façon variable (connu, A4) |
+| 15 | Diagramme de Sankey [18] | **corrigé** | tic à 1:39,6 | mineur : « Sankey » prononcé de façon variable (connu, A4) ; « À bientôt ! » dit sur la carte de fin (fondu à 3:54,3, voix 3:54,8-3:56,1) |
 | 16 | Boîte à moustaches [19] | conforme | — | — |
 | 17 | Graphiques trompeurs [20, L2] | **corrigé** | 5,4 s d'écran blanc (seul un petit titre) sous « Un facteur de confusion, lié à la mesure… » (6:54,9-7:00,3) : le panneau « Facteur de confusion / Médiateur » qui suivait est affiché dès 6:54,9 | mineur : 33 s sur le même graphique « baleine » (5:42-6:15) |
 | 18 | Combiner des graphiques [21] | conforme | — | mineur : carte de titre « D'autres façons de visualiser » (connu) |
@@ -105,10 +105,25 @@ durée, **220,50 → 216,90 s** (3:41 → 3:37) ; 07 : 636,40 → 636,42 s (rée
 ## Contrôles transverses
 
 ### 1. Fins, ouvertures, format
-RESULTATS_CONTROLES
+`python3 videos_fr_entreprise/integration/controles.py` relancé à la fin, sur les 62 vidéos, fichiers corrigés compris :
+**0 écart** (fichiers 20/20/20, doublons, titres, format, sonie, miniature, carte de fin, fin, liens, prérequis,
+renvois). Lignes Intermédiaire : [`intermediaire/controles_intermediaire.md`](intermediaire/controles_intermediaire.md)
+(`integration/controles.md` n'est pas modifié ici : le chef d'orchestre le régénérera).
+- Format : 20 × 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz stéréo. Sonie −16,0 à −16,6 LUFS.
+- Ouverture : image à 1 s = miniature PNG (écart 1,14-1,97) ; fondu vers la première image utile. Vu en bande serrée
+  sur 03 (3 premières secondes, demande §2) et sur les planches des 19 autres : pas de saut, pas d'écran vide.
+- Fin : 1,68 à 1,78 s après la dernière parole ; carte officielle pleine 0,9-2,4 s (15 : 2,4 s, car son
+  « À bientôt ! », plus faible, n'a pas été pris pour de la parole par `habiller.py` : il est dit sur la carte, 3:54,8-3:56,1 ;
+  mineur, voir le tableau) ; plus aucun « Merci d'avoir regardé » dit. Bandes serrées
+  de fin regardées sur 02 et 19 (fondu propre sur la dernière image utile / le récapitulatif).
 
 ### 2. Logo
-RESULTATS_LOGOS
+Détecteur sur les 20 vidéos à 2 images/s : toutes les grilles relevées sont le vrai logo. Grilles « complètes »
+(motif exact) sur les miniatures d'ouverture (20), les cartes de titre et de section (04, 06, 09, 11, 13, 17, 18, 19,
+20), les diapositives de la 01 et de la 07, la carte de fin (20). Les motifs incomplets relevés (01, 09, 10, 11, 17, 18,
+20 : des points pâles manqués par le seuil, ou des grilles pâles pendant un fondu) ont été regardés à l'image, agrandis
+×2 : 01 à 0:30 et 3:43, 09 à 0:05, 11 à 1:00 (petit logo de l'interface, 278,25), 20 à 1:16 : vrai motif
+`..o.. / xooox / xxoxx / xoxox / xooox / ..o..` à chaque fois. **Aucun faux logo.**
 
 ### 3. Mentions interdites, vocabulaire, ton
 - Recherche dans les 20 transcriptions (« nouveau », « version », « YouTube », « abonnez », « chaîne », http / www /
@@ -141,10 +156,32 @@ RESULTATS_LOGOS
   (visualisations) puis 18-20 (tableaux de bord) : cohérent.
 
 ### 5. Silences et rythme (règle 7)
-RESULTATS_SILENCES
+Silences > 3,5 s dans la voix (`son_fins.py`), chacun regardé sur une bande serrée et dans Whisper mot à mot. Les
+refontes récentes (02, 06, 13, 16-20) n'en ont aucun ; 03, 04, 05, 08, 14, 15 n'en ont que de 3,5-4,4 s, sur des gestes.
+| Vidéo | Passage | Avant | Décision |
+|---|---|---|---|
+| 07 | 5:05-5:19, troisième question | 8,2 s, voix 5 à 8 s en avance sur les gestes | **recalée** (+5 s) : 6,6 s, voix sur les gestes |
+| 07 | 8:26-8:32, nouvelle question pour voir les métadonnées | 6,2 s | gardé : menus et choix lents, annoncés par « Dans une nouvelle question » |
+| 11 | 1:29,8-1:36,4 | 6,6 s d'image strictement fixe | **coupé** de 3,6 s (reste 3,0 s) |
+| 01 | 4:01-4:06, filtre Quantity | 5,3 s | gardé : choix de la colonne, opérateur, valeur, « Ajouter un filtre », annoncés par « puis Quantity supérieur à 4 » (audit A1 : passage ralenti exprès) |
+| 09 | 0:19,5-0:24,7 | 5,1 s | gardé : « Je crée une nouvelle question » puis Nouveau → Question → données → Orders, quatre gestes |
+| 10 | 1:00,7-1:07,2, colonnes d'infobulles supplémentaires | 6,5 s | gardé : ajout et retrait de colonnes, l'infobulle change à l'écran, la phrase suivante le commente |
+| 12 | 2:33-2:38, tableau avril 2026 / avril 2025 | 5,7 s | gardé : curseur qui montre les deux cellules comparées, juste dites |
+| 12 | 3:25-3:30, passage en barres | 5,1 s | gardé : choix du type « Barres », puis le graphique comparé que la voix commente juste après |
+| 12 | 4:11-4:17, ordre des séries | 6,7 s | **reste (mineur)** : glisser des séries puis graphique final immobile ≈ 4 s avant « Et voilà… » |
+| 17 | 6:55-7:00 | voix présente, mais page blanche 5,4 s | **corrigé** (image, voir détails) |
+Aucun passage trop rapide nouveau n'a été vu sur les planches ; mesures du curseur : voir ci-dessous.
+
+RESULTATS_VITESSE
 
 ### 6. Son
-RESULTATS_SON
+- Sonie intégrée des 20 après corrections : −16,0 à −16,6 LUFS. AAC 48 kHz **stéréo** partout ; les deux canaux sont
+  presque identiques (mono dupliqué, comme noté par l'intégration) : écart maximal L − R 0,02-0,23 (codage AAC).
+- Tics isolés (`clics.py`, bouffée ≤ 10 ms à > −50 dBFS entourée de silence) : **4 trouvés** (02 0:53,0 ; 11 1:59,1 ;
+  15 1:39,6 ; 20 1:42,0), tous juste avant un silence numérique (coupe sans fondu) : rendus muets. 0 après correction.
+- Aucune coupure de mot aux points de coupe refaits (Whisper mot à mot avant / après, enveloppe à 50 ms).
+- « case » (01, 03) : voir le tableau des demandes ; « Sankey » variable (15), « Doohickey » / « Gizmo » prononcés à
+  la française (11, 13, 18) : connus (A4), mineurs.
 
 ### 7. Miniatures PNG
 Les 20 miniatures `miniatures/2-intermediaire/NN.png` (1280×720) regardées en planche : pastille « Intermédiaire »,
@@ -159,7 +196,44 @@ ou « Les modèles, » serait plus clair) ; vignettes peu parlantes pour 07 (bar
 
 # Détails par vidéo corrigée
 
-DETAILS
+## 07 — Modèles (636,40 → 636,42 s)
+- 5:04-5:21 (partie 2, troisième question) : « Et une troisième, le nombre de lignes par client satisfait. » était dite
+  à 306,95-310,95 s, pendant que l'écran montrait encore le graphique précédent ; l'éditeur arrive à 308,7 s, le curseur
+  attend jusqu'à 314 s, puis le menu des fonctions s'ouvre (314,0), « Nombre de lignes » est choisi à 315,3, le
+  regroupement à 317,3-319,3. La voix avait donc 4,5 à 8 s d'avance, et 8,2 s se passaient sans voix pendant les gestes.
+  Fragment 306,6-311,3 (silence de part et d'autre) déplacé de +5,0 s (`deplacer_voix.py`, image copiée) : Whisper après
+  « …Je la réutilise. » 304,5 → « Et une troisième, » 311,3 → « le nombre de lignes » 313,6-314,8 (menu ouvert à 314,0,
+  « Nombre de lignes » cliqué à 315,3) → « par client satisfait. » 314,8-315,6 → « Pour compter les clients
+  satisfaits. » 318,6. Blanc de ce passage : 8,2 → 6,6 s (305,4-311,9 : graphique précédent puis éditeur, avant le geste).
+- 8:26-8:32 (6,2 s sans voix) laissé : « Dans une nouvelle question, » tombe sur le menu « Nouveau → Question » et les
+  gestes qui suivent (données de départ, « Moyenne de… ») sont visibles et lents ; « les colonnes portent leur nom
+  clair » arrive sur la liste des colonnes.
+
+## 11 — Mettre en valeur une seule barre (220,50 → 216,90 s)
+- 1:29,8-1:36,4 : après « …l'autre compte toutes les autres catégories dans une autre couleur. », 6,6 s sans voix sur
+  le tableau Nombre par Category, **image strictement fixe** de 86,0 à 94,7 s (aucune différence d'image > 8 niveaux) et
+  curseur immobile. 3,6 s retirées (90,6-94,2 s, `couper_fixe.py`, réencodage crf 17) : raccord invisible (différence
+  d'image ≤ 1 niveau au point de coupe), silence numérique des deux côtés. Blanc restant : 3,0 s. Whisper :
+  « …dans une autre couleur. » 89,3 → « Retour à l'éditeur. » 92,6.
+- 1:59,14 (2:01 dans la sortie : 115,54 s) : tic isolé rendu muet.
+- Reste (mineur) : les 35 s d'explication « une série, une seule couleur » se font sur le même tableau (1:00-1:35) :
+  c'est le sujet, la voix l'explique ; l'image ne bouge pas mais n'est pas vide.
+
+## 17 — Graphiques trompeurs (556,00 s, inchangée)
+- 6:54,9-7:00,3 : entre la diapositive du paradoxe de Simpson et le panneau « Facteur de confusion / Médiateur »,
+  **5,4 s de page blanche** (seul le petit titre « Facteur de confusion ou médiateur ? » en haut à gauche), pendant
+  « …ou un médiateur. Un facteur de confusion, lié à la mesure, biaise l'échantillon. ». Les images 12447-12609 sont
+  remplacées par la première image du panneau (420,33 s, `tenir_image.py`) : le panneau, dont la colonne de gauche
+  s'intitule « Facteur de confusion — part du mobile fixée par le serveur publicitaire », apparaît sur « ou un
+  médiateur » et reste pendant que la voix le décrit. Son copié, même nombre d'images (16 680), images identiques
+  ailleurs (écart moyen ≤ 0,04 niveau, réencodage crf 17), −16,2 LUFS.
+
+## 02, 15, 20 et 11 — tics
+Bouffées de 10-15 ms (−27 à −38 dBFS) juste avant un silence numérique (coupe sans fondu d'un fragment de voix), dans un
+blanc : 02 à 0:53,00 ; 11 à 1:59,14 ; 15 à 1:39,58 ; 20 à 1:42,01. Rendues muettes à l'échantillon près
+(`muet.py`, `aeval` sur t−15 ms → t+10 ms ; image copiée, son réencodé AAC 192k stéréo). `clics.py` : 0 tic sur les
+quatre après correction. NB : un premier essai avec `volume=…:enable=` laissait passer les tics (l'option `enable` ne
+s'applique qu'à la trame audio entière, ≈ 21 ms).
 
 ## Ce qui a été vérifié sans changement
 - 01, 03-06, 08-10, 12-14, 16, 18, 19 : planches complètes, transcription, fin, logo, son : conformes (constats mineurs
@@ -167,4 +241,13 @@ DETAILS
 - Format : 20 × 1920×1080, 30 i/s, H.264 yuv420p, AAC 48 kHz **stéréo**.
 
 ## Pour RETEX (à fusionner par le chef d'orchestre)
-RETEX
+1. **Couper ou faire taire un tic avec `volume=…:enable='between(t,…)'` ne marche pas** : l'option `enable` s'évalue
+   par trame audio (≈ 21 ms à 48 kHz), le tic passait. Utiliser `aeval='val(ch)*not(between(t\,a\,b))':c=same`
+   (à l'échantillon près) : `qa-globale-2026-12/intermediaire/muet.py`.
+2. **Les transcriptions horodatées par segment (`integration/transcriptions/`) sont décalées de 0,5 à 2,5 s** : ne pas
+   s'en servir pour placer une coupe ou un déplacement de voix ; refaire Whisper mot à mot sur l'extrait (`extrait.py`).
+3. **Un écran vide peut se cacher sous une voix continue** : la recherche des silences ne le trouve pas. Sur les
+   planches, chercher aussi les images presque blanches (17 : panneau de motion design qui n'apparaissait qu'après
+   5,4 s de page vide).
+4. **Voix en avance sur le geste après un allongement de l'image** (07) : même cause que RETEX §78 (ralentis sans
+   recalage de la voix) ; la chercher dans les silences > 5 s où la phrase précédente décrit déjà le geste suivant.
