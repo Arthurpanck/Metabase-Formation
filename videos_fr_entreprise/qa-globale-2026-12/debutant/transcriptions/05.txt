@@ -1,0 +1,110 @@
+ 0   2.74   4.38 Bonjour à tous !
+ 1   4.38   5.18 Dans cette vidéo,
+ 2   5.52   7.92 voyons comment résumer des données dans Metabase.
+ 3   9.92  10.58 Résumer,
+ 4  10.82  13.32 c'est agréger les données brutes pour y voir clairs.
+ 5  14.62  16.24 On calcule des métriques simples,
+ 6  16.58  17.02 nombre,
+ 7  17.44  18.46 somme ou moyenne,
+ 8  18.82  20.48 puis on les regroupe par période,
+ 9  21.04  22.08 lieu ou catégorie.
+10  22.08  24.16 Par exemple,
+11  24.64  27.96 le total des ventes dans le temps ou le panier moyen
+12  27.96  28.58 par mois.
+13  29.88  30.62 Une métrique,
+14  31.04  33.62 une colonne de regroupement et les tendances de vos
+15  33.62  34.52 données apparaissent.
+16  36.68  38.74 Voyons comment ça marche dans Metabase.
+17  40.30  41.94 Voici la table Orders,
+18  42.18  43.28 de la base d'exemple.
+19  44.10  45.54 Elle a plusieurs champs,
+20  45.62  46.26 Product ID,
+21  46.82  47.02 Total,
+22  47.02  48.34 Created At,
+23  48.58  49.62 la date de création.
+24  50.34  52.60 Voyons combien de commandes nous avons traité.
+25  54.76  56.54 Cliquez sur résumer,
+26  57.04  57.74 deux sections,
+27  58.28  60.70 résumer par et regrouper par.
+28  61.06  62.06 Dans résumer par,
+29  62.42  63.86 on retrouve les métriques de base.
+30  65.24  66.96 Prenons nombre de lignes.
+31  67.78  70.90 Metabase affiche ce nombre à garder pour un tableau
+32  70.90  71.18 de bord.
+33  71.96  75.92 Nous avons plus de 18 000 commandes.
+34  76.34  76.94 Énorme,
+35  77.24  77.42 d'ailleurs.
+36  78.12  80.30 Voyons quelles chiffres d'affaires elles ont généré.
+37  81.96  84.88 Changer nombre de lignes en somme 2.
+38  86.42  88.70 Metabase demande quelles colonnes à additionner.
+39  90.62  91.66 Choisissons Total.
+40  92.28  95.70 Nous avons généré plus de 1,5 million de dollars de
+41  95.70  96.44 chiffres d'affaires.
+42  97.40 100.26 Voyons comment ce chiffre d'affaires a évolué dans
+43 100.26 100.62 le temps.
+44 102.40 104.98 Il faut regrouper les données par date de création.
+45 106.02 107.52 Dans regrouper par,
+46 108.00 109.34 prenez Created At,
+47 109.72 111.42 Metabase trace une courbe.
+48 112.28 113.20 Le chiffre d'affaires,
+49 113.36 113.94 mois par mois.
+50 114.40 116.88 Ideal pour repérer les tendances saisonnières.
+51 118.42 119.50 Par exemple,
+52 120.08 122.76 on voit un net-pick en janvier 2027.
+53 123.76 124.86 Regardons cette année-là.
+54 125.92 127.08 Glisser sur le graphique.
+55 127.58 129.72 Metabase filtre sur cette période.
+56 131.18 132.40 En survolant chaque point,
+57 132.84 134.58 une infobule affiche son montant.
+58 136.30 138.00 En décembre 2026,
+59 138.14 138.70 par exemple,
+60 139.14 140.24 plus de 24 000.
+61 141.08 142.48 Et en janvier 2027,
+62 142.92 144.32 on dépasse les 38 000.
+63 146.02 148.30 Soit une hausse de 55 %.
+64 148.30 150.34 Pas mal !
+65 150.34 153.10 On peut aussi passer du mois à l'année pour une vue
+66 153.10 153.54 d'ensemble.
+67 155.90 156.96 Supprimer le filtre.
+68 157.62 159.10 Cliquer sur Résumer.
+69 159.94 161.44 À côté de Created At,
+70 161.76 163.24 cliquez sur Par mois.
+71 164.58 166.28 Une liste de périodes s'affiche.
+72 167.32 168.42 Prenons année.
+73 169.28 170.30 Et voilà !
+74 170.30 172.00 Le chiffre d'affaires année par année,
+75 172.18 174.12 de 2025 à 2029.
+76 174.60 175.38 La vue d'ensemble.
+77 175.38 178.22 Voyons maintenant comment le chiffre d'affaires total
+78 178.22 179.06 s'est cumulé.
+79 180.54 181.94 Dans Résumé par,
+80 182.40 185.34 choisissez Somme cumulé 2 puis Total.
+81 186.96 188.86 Metabase met à jour la courbe.
+82 189.32 191.38 Cette métrie qui donne un total cumulé.
+83 191.88 194.24 On voit clairement comment le chiffre d'affaires s
+84 194.24 194.82 'est construit.
+85 197.70 199.62 On peut aussi les voir en tableau.
+86 200.04 201.12 L'icône du tableau,
+87 201.40 201.70 en bas.
+88 202.96 205.92 Et Visualisation permet de changer de graphique.
+89 207.00 207.84 Dernier point.
+90 208.50 211.52 Metabase propose toujours un graphique adapté à ce
+91 211.52 212.32 que vous résumez.
+92 213.88 215.46 Passons à une autre table.
+93 216.42 217.70 Ouvrons la table Accounts.
+94 220.00 221.94 Voici les données de tous nos clients.
+95 223.56 226.26 Avec notamment les colonnes Active Subscription et
+96 226.26 226.66 Country,
+97 227.10 227.62 leur pays.
+98 229.48 233.44 Comptons par exemple les abonnements actifs et inactifs.
+99 234.16 235.98 Cliquez sur Résumé,
+100 236.34 238.10 gardez nombre de lignes.
+101 238.72 240.90 Et regroupons par Active Subscription.
+102 243.34 245.34 Metabase crée un graphique en barre.
+103 246.18 247.90 Et si je regroupe par Country,
+104 248.36 251.04 Metabase génère une carte qui montre d'où viennent
+105 251.04 251.52 ses clients.
+106 255.22 256.00 Et voilà,
+107 256.56 257.96 vous savez agréger vos données.
+108 259.20 260.04 À vous d'essayer.
+109 260.70 262.50 Vos données ont beaucoup à vous apprendre.
