@@ -34,6 +34,11 @@ Chaîne : `spec_ralentis.json` (passe 1, `figer_ralentir.py`) → `fin_sans_bleu
 
 ## Méthode
 
+Aucun outil de `outils/` modifié ; scripts propres à cette QA dans `avance-03/` (fichiers intermédiaires dans
+`travail/qa03/`, non commités). `playlists.json`, `PLAYLISTS.md`, `README.md`, `RETOUCHES.md`, RETEX et PIÈGES non touchés :
+la nouvelle durée (417,33 s, 6:57) est à reporter par le chef d'orchestre.
+
+
 - **Image** : planches 2 i/s de toute la vidéo (27 planches de 30 images, `planches.py`), bandes 15-30 i/s
   (`bande.sh`) sur chaque coupe animation ↔ Metabase, chaque zoom, chaque panoramique, la miniature et la fin ;
   images pleine résolution sur les passages douteux. Détecteur de logo (`maj_debutant/qa-globale/logos.py`, 2 i/s).
