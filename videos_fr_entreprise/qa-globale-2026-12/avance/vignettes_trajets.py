@@ -2,7 +2,7 @@
 [zone de départ a, au milieu du trajet] [6 vignettes centrées sur ce qui bouge (le curseur recomposé), réparties dans le
 trajet] [zone d'arrivée b, à 85 % du trajet]. Une flèche/main nette seule = bon ; un bout d'icône, de texte ou de menu
 qui suit le curseur, ou un curseur resté en a / déjà en b = défaut. Deux trajets par ligne.
-Usage : python3 vignettes_trajets.py sortie_prefixe NN[=autre_video.mp4] [NN …]"""
+Usage : python3 vignettes_trajets.py sortie_prefixe NN[@i,j][=autre_video.mp4] [NN …]   (@ : rangs des trajets seulement)"""
 import sys, json, glob, subprocess, numpy as np, cv2
 sys.path.insert(0, '/home/user/Metabase-Formation/outils/montage'); from figer_ralentir import Carte
 from passages import SP, A
@@ -18,11 +18,16 @@ def crop(im, cx, cy, lab):
     return c
 rows = []
 for arg in sys.argv[2:]:
-    n, f = (arg.split('=', 1) if '=' in arg else (arg, glob.glob(f'/home/user/Metabase-Formation/videos_fr_entreprise/3-avance/{arg} - *.mp4')[0]))
+    n, f = (arg.split('=', 1) if '=' in arg else (arg, glob.glob(f'/home/user/Metabase-Formation/videos_fr_entreprise/3-avance/{arg[:2]} - *.mp4')[0]))
+    rg = None
+    if '@' in n: n, rg = n.split('@'); rg = {int(x) for x in rg.split(',')}
     js = [json.load(open(f'{A}/{s}')) for s in SP[n]]
     cs = [Carte(j.get('gels', []), j.get('ralentis', []), 10000, j.get('trajets', [])) for j in js]
+    i_ = -1
     for k, j in enumerate(js):
         for t in j.get('trajets', []):
+            i_ += 1
+            if rg is not None and i_ not in rg: continue
             b, e = cs[k].M(t['t0']), cs[k].M(t['t0']) + t['duree']
             for c in cs[k + 1:]: b, e = c.M(b), c.M(e)
             pa, pb = t['a'], t['b']

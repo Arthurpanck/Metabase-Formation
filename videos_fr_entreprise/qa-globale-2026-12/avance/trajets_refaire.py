@@ -3,7 +3,7 @@ figer_ralentir.py : seule la forme du curseur (gabarit flèche / main) glisse, p
 ou de bouton survolé emporté avec lui (défaut trouvé par la QA globale Avancé). Les instants ne changent pas : chaque
 trajet occupe exactement les mêmes images qu'avant (première image du trajet = nouvelle image t0, première image après
 le trajet = nouvelle image t1, durée = t1 − t0, facteur 1), donc ni la durée ni la voix ne bougent (la piste son d'origine est recopiée telle quelle). "fond" d'origine gardé.
-Usage : python3 trajets_refaire.py NN entree.mp4 sortie.mp4 [--sauf i,j] [--seulement i,j] [--forcer i,j] [--essai]
+Usage : python3 trajets_refaire.py NN entree.mp4 sortie.mp4 [--sauf i,j] [--seulement i,j] [--forcer i,j] [--recaler] [--seuil-a 0.6] [--essai]
   (i = rang du trajet, ordre des specs ; --forcer : trajet gardé même si le curseur n'est pas retrouvé en b, p. ex. zoom à l'arrivée)"""
 import sys, json, math, os, subprocess
 sys.path.insert(0, '/home/user/Metabase-Formation/outils/montage'); from figer_ralentir import Carte
@@ -44,7 +44,13 @@ for T in tr:
     bon = (va >= 0.70 and abs(da[0]) <= 20 and abs(da[1]) <= 20 and
            ((vb >= 0.60 and abs(db[0]) <= 40 and abs(db[1]) <= 40) or vb >= 0.80))
     print(f"  trajet {T['_rang']:2d} {T['t0']:.3f}-{T['t1']:.3f} : a {va:.2f} {da}  b {vb:.2f} {db} {'' if bon else 'LAISSÉ (curseur introuvable en a ou b)'}")
-    if bon or (T['_rang'] in forcer and va >= 0.70): ok.append(T)
+    sa = float(sys.argv[sys.argv.index('--seuil-a') + 1]) if '--seuil-a' in sys.argv else 0.70
+    if not bon and '--recaler' in sys.argv and va >= sa and da and abs(da[0]) <= 80 and abs(da[1]) <= 80:
+        # le curseur est bien sur l'image t0 mais à côté de a (spec relevée à l'image près) : a recalé sur lui ;
+        # l'arrivée n'est pas contrôlée (zoom, survol qui change la forme du curseur)
+        T['a'] = [int(round(T['a'][0] + da[0])), int(round(T['a'][1] + da[1]))]; bon = True
+        print(f"    -> a recalé en {T['a']}")
+    if bon or (T['_rang'] in forcer and va >= sa): ok.append(T)
 tr = ok
 spec = {'entree': E, 'sortie': S, 'trajets': sorted(tr, key=lambda x: x['t0'])}
 p = S.rsplit('.', 1)[0] + '_trajets.json'; json.dump(spec, open(p, 'w'), indent=1, ensure_ascii=False)
