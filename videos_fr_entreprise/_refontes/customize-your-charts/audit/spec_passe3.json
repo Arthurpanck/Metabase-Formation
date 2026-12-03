@@ -1,0 +1,247 @@
+{
+ "_doc": "Personnaliser, passe 3 (audit A2b) : trajets encore rapides relevés à 10 i/s sur la sortie de la passe 2 (hors entrées et sorties de fenêtres), affinés à 30 i/s (affiner.py) ; deux fenêtres « Enregistrer la question » ouvertes 0,6 s tenues ; dernière puce du récapitulatif tenue. Instants = sortie de la passe 2 (441,13 s).",
+ "entree": "travail/audit-a2b/charts2.mp4",
+ "sortie": "travail/audit-a2b/charts3.mp4",
+ "ralentis": [
+  {
+   "debut": 39.734,
+   "fin": 40.2,
+   "facteur": 1.29,
+   "_": "(10 i/s) 317 px en 0.3 s (1055 px/s) | 30 i/s : 496 px en 0.47 s (1064 px/s)"
+  },
+  {
+   "debut": 53.1,
+   "fin": 53.733,
+   "facteur": 1.28,
+   "_": "(10 i/s) 736 px en 0.7 s (1052 px/s) | 30 i/s : 732 px en 0.63 s (1156 px/s)"
+  },
+  {
+   "debut": 98.4,
+   "fin": 99.0,
+   "facteur": 1.54,
+   "_": "(10 i/s) 904 px en 0.9 s (1004 px/s) | 30 i/s : 831 px en 0.60 s (1384 px/s)"
+  },
+  {
+   "debut": 104.067,
+   "fin": 104.9,
+   "facteur": 1.6,
+   "_": "(10 i/s) 1252 px en 1.1 s (1139 px/s) | 30 i/s : 1203 px en 0.83 s (1444 px/s)"
+  },
+  {
+   "debut": 107.234,
+   "fin": 107.667,
+   "facteur": 1.38,
+   "_": "(10 i/s) 529 px en 0.5 s (1057 px/s) | 30 i/s : 530 px en 0.43 s (1223 px/s)"
+  },
+  {
+   "debut": 129.367,
+   "fin": 129.533,
+   "facteur": 2.1,
+   "_": "(10 i/s) 200 px en 0.2 s (1002 px/s) | 30 i/s : 205 px en 0.17 s (1232 px/s)"
+  },
+  {
+   "debut": 163.5,
+   "fin": 163.9,
+   "facteur": 1.59,
+   "_": "(10 i/s) 584 px en 0.5 s (1169 px/s) | 30 i/s : 573 px en 0.40 s (1431 px/s)"
+  },
+  {
+   "debut": 173.1,
+   "fin": 174.033,
+   "facteur": 1.39,
+   "_": "(10 i/s) 1167 px en 0.9 s (1296 px/s) | 30 i/s : 1167 px en 0.93 s (1250 px/s)"
+  },
+  {
+   "debut": 210.8,
+   "fin": 211.1,
+   "facteur": 2.23,
+   "_": "(10 i/s) 603 px en 0.3 s (2010 px/s) | 30 i/s : 604 px en 0.30 s (2011 px/s)"
+  },
+  {
+   "debut": 228.767,
+   "fin": 229.167,
+   "facteur": 1.5,
+   "_": "(10 i/s) 481 px en 0.5 s (961 px/s) | 30 i/s : 479 px en 0.40 s (1197 px/s)"
+  },
+  {
+   "debut": 239.534,
+   "fin": 239.833,
+   "facteur": 2.0,
+   "_": "(10 i/s) 500 px en 0.3 s (1668 px/s) | 30 i/s : 501 px en 0.30 s (1674 px/s)"
+  },
+  {
+   "debut": 250.7,
+   "fin": 251.5,
+   "facteur": 1.38,
+   "_": "(10 i/s) 994 px en 0.8 s (1242 px/s) | 30 i/s : 991 px en 0.80 s (1238 px/s)"
+  },
+  {
+   "debut": 256.8,
+   "fin": 257.167,
+   "facteur": 2.11,
+   "_": "(10 i/s) 705 px en 0.4 s (1761 px/s) | 30 i/s : 697 px en 0.37 s (1897 px/s)"
+  },
+  {
+   "debut": 263.934,
+   "fin": 264.267,
+   "facteur": 1.8,
+   "_": "(10 i/s) 373 px en 0.3 s (1244 px/s) | 30 i/s : 499 px en 0.33 s (1497 px/s)"
+  },
+  {
+   "debut": 277.434,
+   "fin": 277.767,
+   "facteur": 1.8,
+   "_": "(10 i/s) 482 px en 0.4 s (1206 px/s) | 30 i/s : 484 px en 0.33 s (1452 px/s)"
+  },
+  {
+   "debut": 292.367,
+   "fin": 293.567,
+   "facteur": 1.31,
+   "_": "(10 i/s) 1436 px en 1.4 s (1026 px/s) | 30 i/s : 1410 px en 1.20 s (1175 px/s)"
+  },
+  {
+   "debut": 306.6,
+   "fin": 306.967,
+   "facteur": 1.63,
+   "_": "(10 i/s) 365 px en 0.3 s (1216 px/s) | 30 i/s : 471 px en 0.37 s (1282 px/s)"
+  },
+  {
+   "debut": 334.134,
+   "fin": 334.633,
+   "facteur": 1.47,
+   "_": "(10 i/s) 626 px en 0.5 s (1252 px/s) | 30 i/s : 659 px en 0.50 s (1320 px/s)"
+  },
+  {
+   "debut": 338.6,
+   "fin": 338.833,
+   "facteur": 1.5,
+   "_": "(10 i/s) 282 px en 0.2 s (1410 px/s) | 30 i/s : 286 px en 0.23 s (1226 px/s)"
+  },
+  {
+   "debut": 339.234,
+   "fin": 339.433,
+   "facteur": 1.92,
+   "_": "(10 i/s) 337 px en 0.2 s (1687 px/s) | 30 i/s : 344 px en 0.20 s (1726 px/s)"
+  },
+  {
+   "debut": 365.967,
+   "fin": 366.367,
+   "facteur": 1.5,
+   "_": "(10 i/s) 460 px en 0.5 s (920 px/s) | 30 i/s : 462 px en 0.40 s (1154 px/s)"
+  },
+  {
+   "debut": 372.6,
+   "fin": 372.8,
+   "facteur": 3.0,
+   "_": "après le dézoom, traversée du tableau vers « Sauvegarder » de l'en-tête : ≈ 900 px en 0,17 s (relevé à 30 i/s, A2b)"
+  },
+  {
+   "debut": 381.234,
+   "fin": 381.567,
+   "facteur": 1.8,
+   "_": "(10 i/s) 365 px en 0.3 s (1216 px/s) | 30 i/s : 466 px en 0.33 s (1398 px/s)"
+  },
+  {
+   "debut": 388.667,
+   "fin": 389.1,
+   "facteur": 1.38,
+   "_": "(10 i/s) 415 px en 0.5 s (829 px/s) | 30 i/s : 412 px en 0.43 s (951 px/s)"
+  },
+  {
+   "debut": 398.167,
+   "fin": 398.5,
+   "facteur": 2.37,
+   "_": "(10 i/s) 1227 px en 1.2 s (1022 px/s) | 30 i/s : 710 px en 0.33 s (2130 px/s)"
+  },
+  {
+   "debut": 417.234,
+   "fin": 418.367,
+   "facteur": 1.35,
+   "_": "(10 i/s) 1340 px en 1.0 s (1340 px/s) | 30 i/s : 1372 px en 1.13 s (1211 px/s)"
+  }
+ ],
+ "gels": [
+  {
+   "t": 209.9,
+   "duree": 0.6,
+   "_": "fenêtre « Enregistrer la question » ouverte 0,6 s : curseur sur « Sauvegarder », tenue"
+  },
+  {
+   "t": 373.8,
+   "duree": 0.6,
+   "_": "idem, fenêtre ouverte 0,57 s"
+  },
+  {
+   "t": 441.1,
+   "duree": 0.8,
+   "audio_a": 441.1,
+   "_": "fin : la 5e puce du récapitulatif (« Tableaux… ») n'était visible que 0,6 s"
+  }
+ ],
+ "trajets": [
+  {
+   "de": 126.033,
+   "a": 126.067,
+   "net": 126.067,
+   "duree": 0.5,
+   "tenue": 0,
+   "_": "roue dentée -> panneau : saut de 400 px en une image"
+  },
+  {
+   "de": 174.467,
+   "a": 174.5,
+   "net": 174.5,
+   "duree": 0.6,
+   "tenue": 0,
+   "_": "roue dentée -> menu de la série : saut de 430 px en une image (le ralenti ×4 de la passe 2 n'avait que 2 images où le curseur était détecté)"
+  },
+  {
+   "de": 209.767,
+   "a": 209.8,
+   "net": 209.8,
+   "duree": 0.4,
+   "tenue": 0,
+   "_": "fenêtre « Enregistrer la question » : saut de 330 px vers « Sauvegarder »"
+  },
+  {
+   "de": 217.133,
+   "a": 217.167,
+   "net": 217.167,
+   "duree": 0.6,
+   "tenue": 0,
+   "_": "roue dentée -> panneau : saut de 470 px en une image"
+  },
+  {
+   "de": 373.6,
+   "a": 373.633,
+   "net": 373.633,
+   "duree": 0.4,
+   "tenue": 0,
+   "_": "fenêtre « Enregistrer la question » : saut de 370 px vers « Sauvegarder »"
+  },
+  {
+   "de": 381.933,
+   "a": 381.967,
+   "net": 381.967,
+   "duree": 0.5,
+   "tenue": 0,
+   "_": "roue dentée -> panneau : saut de 290 px en une image (remplace le ralenti ×2,92, qui n'avait que 2 images utiles)"
+  },
+  {
+   "de": 405.833,
+   "a": 405.933,
+   "net": 405.933,
+   "duree": 0.8,
+   "tenue": 0,
+   "_": "carte Nombre : le curseur traverse l'écran (1 044 px, de la droite vers la roue dentée) en 3 images sans être dessiné"
+  },
+  {
+   "de": 406.367,
+   "a": 406.4,
+   "net": 406.4,
+   "duree": 0.5,
+   "tenue": 0,
+   "_": "roue dentée -> onglet : saut de 290 px en une image"
+  }
+ ]
+}

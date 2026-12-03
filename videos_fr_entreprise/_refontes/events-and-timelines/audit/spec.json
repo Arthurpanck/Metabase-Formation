@@ -1,0 +1,424 @@
+{
+ "_doc": "Événements (R3) : instants = video.mp4 livrée par R3 (251,83 s). Voir audit.md.",
+ "entree": "../video.mp4",
+ "sortie": "travail/audit-a2b/events.mp4",
+ "logos": [
+  {
+   "x": 924,
+   "y": 160,
+   "pas": 18,
+   "r": 6,
+   "debut": 34.1,
+   "fin": 35.68,
+   "ref": 34.9,
+   "alpha": [
+    [
+     34.1,
+     0
+    ],
+    [
+     34.1333,
+     0.0055
+    ],
+    [
+     34.1667,
+     0.0439
+    ],
+    [
+     34.2,
+     0.1481
+    ],
+    [
+     34.2333,
+     0.3512
+    ],
+    [
+     34.2667,
+     0.6488
+    ],
+    [
+     34.3,
+     0.8519
+    ],
+    [
+     34.3333,
+     0.9561
+    ],
+    [
+     34.3667,
+     0.9945
+    ],
+    [
+     34.4,
+     1.0
+    ],
+    [
+     35.7,
+     1
+    ]
+   ],
+   "_": "carte de section 1"
+  },
+  {
+   "x": 924,
+   "y": 160,
+   "pas": 18,
+   "r": 6,
+   "debut": 71.35,
+   "fin": 75.4,
+   "ref": 72.15,
+   "alpha": [
+    [
+     71.35,
+     0
+    ],
+    [
+     71.3833,
+     0.0055
+    ],
+    [
+     71.4167,
+     0.0439
+    ],
+    [
+     71.45,
+     0.1481
+    ],
+    [
+     71.4833,
+     0.3512
+    ],
+    [
+     71.5167,
+     0.6488
+    ],
+    [
+     71.55,
+     0.8519
+    ],
+    [
+     71.5833,
+     0.9561
+    ],
+    [
+     71.6167,
+     0.9945
+    ],
+    [
+     71.65,
+     1.0
+    ],
+    [
+     75.42,
+     1
+    ]
+   ],
+   "_": "carte de section 2"
+  },
+  {
+   "x": 924,
+   "y": 160,
+   "pas": 18,
+   "r": 6,
+   "debut": 137.19,
+   "fin": 141.54,
+   "ref": 137.99,
+   "alpha": [
+    [
+     137.19,
+     0
+    ],
+    [
+     137.2233,
+     0.0055
+    ],
+    [
+     137.2567,
+     0.0439
+    ],
+    [
+     137.29,
+     0.1481
+    ],
+    [
+     137.3233,
+     0.3512
+    ],
+    [
+     137.3567,
+     0.6488
+    ],
+    [
+     137.39,
+     0.8519
+    ],
+    [
+     137.4233,
+     0.9561
+    ],
+    [
+     137.4567,
+     0.9945
+    ],
+    [
+     137.49,
+     1.0
+    ],
+    [
+     141.56,
+     1
+    ]
+   ],
+   "_": "carte de section 3"
+  },
+  {
+   "x": 924,
+   "y": 160,
+   "pas": 18,
+   "r": 6,
+   "debut": 179.73,
+   "fin": 184.35,
+   "ref": 180.53,
+   "alpha": [
+    [
+     179.73,
+     0
+    ],
+    [
+     179.7633,
+     0.0055
+    ],
+    [
+     179.7967,
+     0.0439
+    ],
+    [
+     179.83,
+     0.1481
+    ],
+    [
+     179.8633,
+     0.3512
+    ],
+    [
+     179.8967,
+     0.6488
+    ],
+    [
+     179.93,
+     0.8519
+    ],
+    [
+     179.9633,
+     0.9561
+    ],
+    [
+     179.9967,
+     0.9945
+    ],
+    [
+     180.03,
+     1.0
+    ],
+    [
+     184.37,
+     1
+    ]
+   ],
+   "_": "carte de section 4"
+  },
+  {
+   "x": 924,
+   "y": 160,
+   "pas": 18,
+   "r": 6,
+   "debut": 217.67,
+   "fin": 219.25,
+   "ref": 218.47,
+   "alpha": [
+    [
+     217.67,
+     0
+    ],
+    [
+     217.7033,
+     0.0055
+    ],
+    [
+     217.7367,
+     0.0439
+    ],
+    [
+     217.77,
+     0.1481
+    ],
+    [
+     217.8033,
+     0.3512
+    ],
+    [
+     217.8367,
+     0.6488
+    ],
+    [
+     217.87,
+     0.8519
+    ],
+    [
+     217.9033,
+     0.9561
+    ],
+    [
+     217.9367,
+     0.9945
+    ],
+    [
+     217.97,
+     1.0
+    ],
+    [
+     219.27,
+     1
+    ]
+   ],
+   "_": "carte de section 5"
+  }
+ ],
+ "ralentis": [
+  {
+   "debut": 76.534,
+   "fin": 77.333,
+   "facteur": 1.92,
+   "_": "vers le titre du graphique : 1388 px en 0,9 s | 30 i/s : 1378 px en 0.80 s (1724 px/s)"
+  },
+  {
+   "debut": 83.167,
+   "fin": 83.7,
+   "facteur": 3.83,
+   "_": "vers l'icône calendrier (zoom ×1,6) : 1605 px en 0,4 s | 30 i/s : 1840 px en 0.53 s (3450 px/s)"
+  },
+  {
+   "debut": 96.7,
+   "fin": 97.233,
+   "facteur": 2.09,
+   "_": "vers le champ du nom : 1008 px en 0,6 s | 30 i/s : 1002 px en 0.53 s (1879 px/s)"
+  },
+  {
+   "debut": 111.734,
+   "fin": 111.967,
+   "facteur": 2.57,
+   "_": "vers l'icône : 449 px en 0,3 s | 30 i/s : 448 px en 0.23 s (1920 px/s)"
+  },
+  {
+   "debut": 112.3,
+   "fin": 112.7,
+   "facteur": 2.0,
+   "_": "vers « Créer » : 447 px en 0,4 s | 30 i/s : 548 px en 0.40 s (1369 px/s) | A2b : ×1.52 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.0"
+  },
+  {
+   "debut": 122.2,
+   "fin": 122.567,
+   "facteur": 2.0,
+   "_": "vers l'icône de l'événement, juste avant le zoom : 409 px en 0,33 s (1225 px/s) | relevé sur la 1re sortie A2b"
+  },
+  {
+   "debut": 133.767,
+   "fin": 134.4,
+   "facteur": 2.8,
+   "_": "vers « Sauvegarder » de l'en-tête : 1174 px en 0,7 s | 30 i/s : 1168 px en 0.63 s (1844 px/s) | A2b : ×2.05 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.8"
+  },
+  {
+   "debut": 142.9,
+   "fin": 143.4,
+   "facteur": 1.96,
+   "_": "vers l'icône calendrier de la collection (zoom ×1,6) : 889 px en 0,5 s | 30 i/s : 884 px en 0.50 s (1767 px/s)"
+  },
+  {
+   "debut": 146.467,
+   "fin": 147.167,
+   "facteur": 1.57,
+   "_": "999 px en 0,8 s | 30 i/s : 991 px en 0.70 s (1415 px/s)"
+  },
+  {
+   "debut": 151.4,
+   "fin": 151.767,
+   "facteur": 2.2,
+   "_": "505 px en 0,5 s | 30 i/s : 487 px en 0.37 s (1326 px/s) | A2b : ×1.63 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.2"
+  },
+  {
+   "debut": 152.934,
+   "fin": 153.3,
+   "facteur": 1.78,
+   "_": "380 px en 0,3 s | 30 i/s : 587 px en 0.37 s (1602 px/s)"
+  },
+  {
+   "debut": 153.6,
+   "fin": 154.067,
+   "facteur": 2.2,
+   "_": "661 px en 0,5 s | 30 i/s : 658 px en 0.47 s (1408 px/s) | A2b : ×1.56 encore trop rapide à la re-mesure (≥ 1 100 px/s ou < 0,5 s), porté à ×2.2"
+  },
+  {
+   "debut": 194.334,
+   "fin": 195.067,
+   "facteur": 2.81,
+   "_": "vers le menu « … » du tableau de bord (zoom ×1,6) : 1746 px en 0,7 s | 30 i/s : 1855 px en 0.73 s (2530 px/s)"
+  },
+  {
+   "debut": 204.634,
+   "fin": 205.333,
+   "facteur": 1.63,
+   "_": "1040 px en 0,8 s | 30 i/s : 1027 px en 0.70 s (1469 px/s)"
+  }
+ ],
+ "gels": [
+  {
+   "t": 112.0,
+   "duree": 0.5,
+   "_": "liste des icônes ouverte, « Infos » survolé : tenue 0,5 s (la liste n'était ouverte que 0,45 s)"
+  },
+  {
+   "t": 112.767,
+   "duree": 0.3,
+   "_": "curseur sur « Créer », arrêt avant le clic"
+  }
+ ],
+ "trajets": [
+  {
+   "de": 0.233,
+   "a": 0.267,
+   "net": 0.267,
+   "duree": 0.6,
+   "tenue": 0,
+   "audio_a": 0.0,
+   "_": "ouverture : le curseur saute de (1059,696) à (1413,702) en une image ; glissé en 0,6 s"
+  },
+  {
+   "de": 3.7,
+   "a": 3.733,
+   "net": 3.733,
+   "duree": 0.6,
+   "tenue": 0,
+   "_": "ouverture : retour en une image de (1413,702) à (1058,696) ; glissé en 0,6 s"
+  },
+  {
+   "de": 136.3,
+   "a": 136.633,
+   "vers": [
+    1250,
+    632
+   ],
+   "duree": 0.8,
+   "tenue": 0.4,
+   "net": 136.6,
+   "_": "fenêtre « Enregistrer la question » : dans la vidéo livrée, le curseur quitte l'option « Remplacer » 0,23 s avant la fermeture et n'atteint jamais « Sauvegarder » ; il y glisse en 0,8 s puis s'y arrête 0,4 s"
+  },
+  {
+   "de": 186.867,
+   "a": 186.9,
+   "net": 186.9,
+   "duree": 0.8,
+   "tenue": 0,
+   "_": "tableau de bord : le curseur SAUTE du menu en haut à droite (1663,222) au graphique (964,460) en une image ; glissé en 0,8 s"
+  }
+ ]
+}

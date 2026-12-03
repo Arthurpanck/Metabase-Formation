@@ -1,0 +1,330 @@
+{
+ "_doc": "[debut, fin, texte] en secondes, créneaux du storyboard (provisoires : à recaler sur les durées réelles des clips) ; \\n = retour à la ligne (≤ 42 car./ligne, 2 lignes max) ; mêmes textes que script_fr.json (« » conservés pour le contrôle). Recalés sur les clips réels (proportion des caractères dans chaque réplique).",
+ "sous_titres": [
+  [
+   0.4,
+   3.63,
+   "Voici le tableau de bord des\nventes d'une boutique en ligne."
+  ],
+  [
+   4.18,
+   8.68,
+   "En janvier 2027, le chiffre\nd'affaires bondit de plus de 50 %."
+  ],
+  [
+   8.75,
+   10.55,
+   "Le panier moyen aussi."
+  ],
+  [
+   10.8,
+   14.41,
+   "Que s'est-il passé ce mois-là ?\nAujourd'hui, l'équipe le sait."
+  ],
+  [
+   14.47,
+   16.77,
+   "Dans six mois, qui s'en souviendra ?"
+  ],
+  [
+   17.42,
+   21.9,
+   "Les événements servent à ça : noter ce\nqui s'est passé, sur vos graphiques."
+  ],
+  [
+   23.0,
+   26.51,
+   "Au programme : ce qu'est un\névénement et une chronologie ;"
+  ],
+  [
+   26.57,
+   30.44,
+   "en créer depuis un graphique ;\nles gérer depuis une collection ;"
+  ],
+  [
+   30.5,
+   34.45,
+   "les afficher sur un tableau de\nbord ; des idées d'utilisation."
+  ],
+  [
+   35.75,
+   40.58,
+   "Un événement, c'est une date,\nun nom, une description et une icône."
+  ],
+  [
+   40.83,
+   43.94,
+   "Metabase l'affiche sur\nles graphiques temporels :"
+  ],
+  [
+   44.0,
+   48.39,
+   "une icône sous l'axe, à sa date,\net une ligne verticale au survol."
+  ],
+  [
+   48.64,
+   51.38,
+   "Les événements sont rangés\ndans des chronologies,"
+  ],
+  [
+   51.44,
+   53.62,
+   "que l'interface appelle aussi timeline."
+  ],
+  [
+   53.67,
+   57.06,
+   "Par exemple, une pour les ventes,\nune pour les incidents."
+  ],
+  [
+   57.31,
+   61.3,
+   "Une chronologie est rangée dans\nune collection, comme une question."
+  ],
+  [
+   61.36,
+   64.47,
+   "Ici, « Événements commerciaux »,\ndans « Ventes »."
+  ],
+  [
+   64.72,
+   68.08,
+   "Qui les voit ? Toute personne\nqui a accès à la collection."
+  ],
+  [
+   68.14,
+   71.7,
+   "Pour en ajouter ou les modifier,\nil faut pouvoir la gérer."
+  ],
+  [
+   72.4,
+   74.82,
+   "Créons un événement depuis un graphique."
+  ],
+  [
+   75.52,
+   80.29,
+   "Sur le tableau de bord, je clique sur le\ntitre du graphique : la question s'ouvre."
+  ],
+  [
+   81.74,
+   85.97,
+   "En bas à droite, l'icône calendrier\nouvre le panneau des événements."
+  ],
+  [
+   86.52,
+   90.23,
+   "La chronologie « Événements commerciaux »\na déjà trois événements."
+  ],
+  [
+   90.28,
+   93.35,
+   "Mais elle est décochée,\net rien n'explique janvier."
+  ],
+  [
+   93.6,
+   96.28,
+   "Je clique sur « Créer un événement »."
+  ],
+  [
+   96.93,
+   99.85,
+   "Le nom : « Nouvelle grille tarifaire »."
+  ],
+  [
+   100.9,
+   104.37,
+   "La date : le 1er janvier 2027."
+  ],
+  [
+   105.22,
+   109.31,
+   "Une description : hausse\ndes prix d'environ 45 %."
+  ],
+  [
+   111.16,
+   113.5,
+   "Une icône, puis « Créer »."
+  ],
+  [
+   114.95,
+   118.58,
+   "L'événement apparaît sous l'axe,\npile sur le bond de janvier,"
+  ],
+  [
+   118.64,
+   120.01,
+   "avec les trois autres :"
+  ],
+  [
+   120.07,
+   122.17,
+   "Metabase a coché la chronologie."
+  ],
+  [
+   122.82,
+   125.8,
+   "Au survol, son nom et sa date s'affichent."
+  ],
+  [
+   126.05,
+   128.71,
+   "Le titre a changé :\nla question est modifiée."
+  ],
+  [
+   128.77,
+   133.45,
+   "Pour garder ses événements, y compris\nsur le tableau de bord, je l'enregistre :"
+  ],
+  [
+   133.5,
+   136.84,
+   "« Sauvegarder »,\n« Remplacer la question d’origine »."
+  ],
+  [
+   138.14,
+   140.96,
+   "Deuxième méthode : depuis la collection."
+  ],
+  [
+   141.66,
+   146.34,
+   "Dans « Ventes », l'icône calendrier\nen haut à droite ouvre la chronologie,"
+  ],
+  [
+   146.4,
+   148.5,
+   "du plus récent au plus ancien."
+  ],
+  [
+   149.15,
+   154.65,
+   "J'ajoute « Promotion de printemps », le\n10 mai 2027 : elle explique le pic de mai."
+  ],
+  [
+   156.3,
+   161.61,
+   "Pour corriger un événement : son menu\n« … », puis « Modifier l’événement »."
+  ],
+  [
+   162.36,
+   167.19,
+   "J'ajoute une description, l'icône\n« Avertissement », et « Mettre à jour »."
+  ],
+  [
+   168.84,
+   173.69,
+   "Webinaire annulé : menu « … »,\npuis « Archiver l’événement »."
+  ],
+  [
+   174.94,
+   180.08,
+   "Il est masqué, pas supprimé : « Afficher\nles événements archivés » le retrouve."
+  ],
+  [
+   181.38,
+   183.77,
+   "Voyons le résultat sur le tableau de bord."
+  ],
+  [
+   184.47,
+   187.24,
+   "Le chiffre d'affaires\naffiche ses événements :"
+  ],
+  [
+   187.3,
+   190.43,
+   "le bond de janvier,\nle pic de mai, le creux de juin."
+  ],
+  [
+   190.49,
+   191.65,
+   "Tout s'explique."
+  ],
+  [
+   192.2,
+   194.8,
+   "Les deux autres graphiques\nn'en montrent pas."
+  ],
+  [
+   194.86,
+   198.0,
+   "Menu « … » du tableau de bord,\npuis « Événements »."
+  ],
+  [
+   198.85,
+   202.57,
+   "Le tiret veut dire :\nsur certains graphiques seulement."
+  ],
+  [
+   202.64,
+   206.08,
+   "Je coche : janvier apparaît\nsur le panier moyen."
+  ],
+  [
+   207.13,
+   211.01,
+   "Pour un seul graphique :\nle menu « … » de sa carte."
+  ],
+  [
+   211.66,
+   214.25,
+   "Ces choix s'effacent si\nvous rechargez la page."
+  ],
+  [
+   214.3,
+   218.02,
+   "Pour changer ce que tout le monde\nvoit, enregistrez la question."
+  ],
+  [
+   219.32,
+   220.79,
+   "Quels événements noter ?"
+  ],
+  [
+   220.85,
+   225.63,
+   "Un lancement de produit, une promotion,\nun incident, un changement de prix."
+  ],
+  [
+   225.88,
+   229.24,
+   "Une chronologie par sujet,\ndans la collection de l'équipe,"
+  ],
+  [
+   229.3,
+   230.8,
+   "des descriptions courtes :"
+  ],
+  [
+   230.86,
+   233.84,
+   "dans un an, on saura\npourquoi la courbe a bougé."
+  ],
+  [
+   234.54,
+   238.29,
+   "En résumé : un événement marque\nune date sur vos graphiques."
+  ],
+  [
+   238.35,
+   242.05,
+   "Il vit dans une chronologie,\nrangée dans une collection."
+  ],
+  [
+   242.3,
+   245.27,
+   "On le crée depuis un\ngraphique ou une collection,"
+  ],
+  [
+   245.33,
+   247.58,
+   "le modifie ou l'archive par son menu."
+  ],
+  [
+   247.64,
+   251.54,
+   "Sur un tableau de bord,\nle menu « … » le montre ou le masque."
+  ]
+ ]
+}

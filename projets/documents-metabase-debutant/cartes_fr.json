@@ -1,0 +1,57 @@
+{
+ "_doc": "Textes des cartes de montage (lus par la voix aux mêmes instants : plan = répliques 1-2, sections = 3, 9, 16, 24, comparaison = 7-8, badge = 31, abonnement = 32, récapitulatif = 33).",
+ "plan_titre": "Les documents Metabase",
+ "plan_sous_titre": "Un rapport : du texte et de vrais graphiques",
+ "parties": [
+  "À quoi sert un document ?",
+  "Créer un document",
+  "Enrichir le document",
+  "Partager et utiliser"
+ ],
+ "comparaison": {
+  "titre": "Document ou tableau de bord ?",
+  "document": {
+   "nom": "Document",
+   "role": "Expliquer",
+   "points": [
+    "Du texte qui explique les chiffres",
+    "Des commentaires",
+    "Impression ou PDF",
+    "Partage : collection"
+   ]
+  },
+  "tableau": {
+   "nom": "Tableau de bord",
+   "role": "Suivre",
+   "points": [
+    "Des chiffres à suivre",
+    "Des filtres",
+    "Un abonnement par e-mail"
+   ]
+  }
+ },
+ "abonnement": {
+  "titre": "Et l'abonnement ?",
+  "non": "On ne s'abonne pas à un document",
+  "alternatives": [
+   {
+    "nom": "Abonnement à un tableau de bord",
+    "detail": "Par e-mail, à date fixe"
+   },
+   {
+    "nom": "Alerte sur une question",
+    "detail": "Par e-mail, selon le résultat"
+   }
+  ]
+ },
+ "badge_public": "Vu par un lecteur sans compte",
+ "recap": {
+  "titre": "En résumé",
+  "lignes": [
+   "Rôle : raconter une analyse, texte et graphiques",
+   "Créer : Nouveau, puis Document",
+   "Enrichir : le menu /",
+   "Partager : collection, commentaires, impression"
+  ]
+ }
+}

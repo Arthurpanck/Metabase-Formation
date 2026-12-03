@@ -1,0 +1,37 @@
+{
+ "titre": "Événements Metabase : expliquer un pic ou un creux sur vos graphiques",
+ "titre_miniature": "Événements et\nchronologies",
+ "playlist": "Intermédiaire",
+ "rang_propose": 24,
+ "justification_rang": "Même place que la vidéo remplacée (Intermédiaire n° 24) : juste après « Tableaux de bord interactifs » (n° 23, refait en R2), dont elle prolonge la lecture d'un tableau de bord. Prérequis réel : savoir ouvrir une question depuis un tableau de bord et l'enregistrer (Débutant n° 12 « Créer un tableau de bord » et n° 13 « Enregistrer une question dans un tableau de bord »). La chronologie « Événements commerciaux » est réutilisée par « Mode Recherche de l'IA » (qui passe en Débutant), sans que la voix de cette vidéo-là suppose d'avoir vu celle-ci.",
+ "description": "Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.\n\nDans cette vidéo :\n• Ce qu'est un événement (date, nom, description, icône) et une chronologie\n• Où sont rangées les chronologies et qui voit leurs événements\n• Créer un événement depuis un graphique, puis enregistrer la question\n• Depuis une collection : créer, modifier, archiver un événement\n• Sur un tableau de bord : afficher ou masquer les événements\n• Idées d'événements à noter en entreprise\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 12)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines\n\n#Metabase #TableauDeBord #Événements",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#Événements"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines"
+ ],
+ "prerequis": [
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "duree_s": 265.03,
+ "duree": "4:12",
+ "version_metabase": "0.65.8 (édition libre, interface en français)",
+ "slug": "events-and-timelines",
+ "projet": "projets/events-and-timelines/",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/24 - Événements sur un tableau de bord Metabase - expliquer les pics.mp4 (projet new-in-v65-events-on-dashboards)"
+ ],
+ "pro_enterprise": false,
+ "ecarts_connus": [
+  "Formats de dates de Metabase 0.65.8 en français : « janvier 1, 2027 », « juin 14, 2027 » (traduction officielle) ; montants en dollars de la base d'exemple ; titre ad hoc « Somme de Total par Date de commande: Mois » après la création de l'événement (comportement réel, expliqué par la voix).",
+  "Données d'exemple décalées dans le temps (2026-2029) : les événements sont datés de 2026-2027, cohérent avec la vidéo « Mode Recherche de l'IA ».",
+  "Listes d'événements mêlant les auteurs « Metabot Demo » (administrateur qui a préparé les données) et « Camille Durand » (compte de la prise).",
+  "Brefs états « Chargement… » d'une image dans les fenêtres de chronologie ; le calendrier de la date saute pendant la frappe.",
+  "Whisper entend « tirer » pour « tiret » (homophone, réplique non régénérée).",
+  "La fenêtre du tableau de bord rétrécit quand le panneau « Événements » s'ouvre (comportement réel).",
+  "Audit A2b : vrai logo sur les 5 cartes de section ; 15 trajets ralentis, 2 menus tenus, 4 trajets de curseur recomposés (sauts d'une image à l'ouverture et sur le tableau de bord ; « Sauvegarder » de la fenêtre « Enregistrer la question », que le curseur n'atteignait pas avant le clic). Voir audit.md."
+ ]
+}

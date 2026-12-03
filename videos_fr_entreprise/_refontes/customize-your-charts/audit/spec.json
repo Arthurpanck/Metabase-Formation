@@ -1,0 +1,160 @@
+{
+ "_doc": "Personnaliser un graphique (R4) : instants = video.mp4 livrée par R4 (438,83 s). Passage d'administration coupé (401,47-415,0), fin à 433,9 (avant la réplique et la puce « Localisation »), carte de section 6 sans « Les formats par défaut de l'équipe », images de chargement remplacées. Voir audit.md.",
+ "entree": "../video.mp4",
+ "sortie": "travail/audit-a2b/charts.mp4",
+ "video": [
+  {
+   "de": 0,
+   "a": 401.467
+  },
+  {
+   "de": 415.0,
+   "a": 433.9
+  }
+ ],
+ "audio": [
+  {
+   "seg": 0,
+   "de": 0,
+   "a": 401.3
+  },
+  {
+   "seg": 1,
+   "de": 414.85,
+   "a": 433.9
+  }
+ ],
+ "patchs": [
+  {
+   "ancien": "s6_ancien_sur_fond.png",
+   "nouveau": "s6_nouveau_sur_fond.png",
+   "boite": [
+    768,
+    691,
+    1456,
+    732
+   ],
+   "alpha": [
+    [
+     357.31,
+     0
+    ],
+    [
+     357.3433,
+     0.0023
+    ],
+    [
+     357.3767,
+     0.0185
+    ],
+    [
+     357.41,
+     0.0625
+    ],
+    [
+     357.4433,
+     0.1481
+    ],
+    [
+     357.4767,
+     0.2894
+    ],
+    [
+     357.51,
+     0.5
+    ],
+    [
+     357.5433,
+     0.7106
+    ],
+    [
+     357.5767,
+     0.8519
+    ],
+    [
+     357.61,
+     0.9375
+    ],
+    [
+     357.6433,
+     0.9815
+    ],
+    [
+     357.6767,
+     0.9977
+    ],
+    [
+     357.71,
+     1.0
+    ],
+    [
+     357.7433,
+     1.0
+    ],
+    [
+     363.06,
+     1
+    ],
+    [
+     363.0933,
+     0.9965
+    ],
+    [
+     363.1267,
+     0.9724
+    ],
+    [
+     363.16,
+     0.9067
+    ],
+    [
+     363.1933,
+     0.7789
+    ],
+    [
+     363.2267,
+     0.5681
+    ],
+    [
+     363.26,
+     0.3149
+    ],
+    [
+     363.2933,
+     0.1481
+    ],
+    [
+     363.3267,
+     0.054
+    ],
+    [
+     363.36,
+     0.0117
+    ],
+    [
+     363.3933,
+     0.0004
+    ],
+    [
+     363.4267,
+     0.0
+    ]
+   ],
+   "_": "carte de section 6 : puce 3 retirée"
+  }
+ ],
+ "remplacer": [
+  {
+   "de": 111.8,
+   "a": 112.4,
+   "par": 112.433,
+   "_": "écran vide / Chargement / « On fait de la science… »"
+  },
+  {
+   "de": 386.7,
+   "a": 386.8,
+   "par": 386.9,
+   "_": "image blanche"
+  }
+ ]
+}
