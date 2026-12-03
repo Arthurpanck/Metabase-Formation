@@ -66,6 +66,9 @@ sur l'Avancé. La fusion garde la refonte (vidéos auditées et vérifiées) et 
 - **Fin animée** : toutes les vidéos finissent maintenant sur l'animation du logo Metabase (3,2 s, tirée de la fin de
   « Paramètres SQL » : fond uni puis logo en points), à la place de la carte « Merci d'avoir regardé ! »
   (`outils/montage/ajouter_fin.py --depuis-carte`) ; la miniature d'ouverture est gardée.
+- **QA approfondie** des 4 vidéos Avancé apportées (01, 03, 10, 11), une session par vidéo : gestes ralentis, voix
+  recalée, 1 bloquant corrigé (01), aucun crédit ElevenLabs ; rapports et écarts restants dans
+  [qa-fusion-2026-12/](qa-fusion-2026-12/).
 - **Logo** : le faux motif de points restait sur 4 cartes des vidéos apportées (titre et résumé de « Transformations »,
   résumés de « Metabot et SQL » et de Metabot Débutant) : remplacé par le vrai logo (`outils/montage/remplacer_logo.py`).
 
@@ -79,7 +82,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 26 | 85:44 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 76:01 |
-| [3-avance/](3-avance/) | Avancé | 12 | 52:07 |
+| [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
 renvoie chaque vidéo retouchée vers son fichier actuel.

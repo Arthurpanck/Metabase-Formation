@@ -17,8 +17,8 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | --- | --- | --- |
 | [Débutant](#debutant) | 26 | 85:44 |
 | [Intermédiaire](#intermediaire) | 20 | 76:01 |
-| [Avancé](#avance) | 12 | 52:07 |
-| **Total** | 58 | 213:51 |
+| [Avancé](#avance) | 12 | 53:53 |
+| **Total** | 58 | 215:37 |
 
 ## Débutant
 
@@ -88,21 +88,21 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Pour le SQL et l'équipe data : comment Metabase parle à votre base (modèles et transformations compris), l'éditeur SQL, l'ordre des clauses et les CTE, les paramètres, filtres de champ, filtres de tableau de bord et extraits, Metabot pour écrire et corriger le SQL, puis les transformations ; en bonus, passer de Power BI à Metabase.
 
-12 vidéos, 52:07.
+12 vidéos, 53:53.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
-| 01 | [Metabase et votre base : SQL, cache, modèles et transformations](3-avance/01%20-%20Metabase%20et%20votre%20base%20-%20SQL,%20cache,%20mod%C3%A8les%20et%20transformations.mp4) | 6:47 | Comment Metabase travaille avec votre base de données | Fondations : SQL boîte noire, synchro, cache, et la différence entre modèle (vue dans Metabase) et transformation (vraie table dans la base). |
+| 01 | [Metabase et votre base : SQL, cache, modèles et transformations](3-avance/01%20-%20Metabase%20et%20votre%20base%20-%20SQL,%20cache,%20mod%C3%A8les%20et%20transformations.mp4) | 7:07 | Comment Metabase travaille avec votre base de données | Fondations : SQL boîte noire, synchro, cache, et la différence entre modèle (vue dans Metabase) et transformation (vraie table dans la base). |
 | 02 | [Éditeur SQL de Metabase : écrire et visualiser sa première requête](3-avance/02%20-%20%C3%89diteur%20SQL%20de%20Metabase%20-%20%C3%A9crire%20et%20visualiser%20sa%20premi%C3%A8re%20requ%C3%AAte.mp4) | 1:08 | L'éditeur SQL de Metabase | Point de départ du bloc SQL ; renvoie à « Paramètres et filtres SQL ». |
-| 03 | [Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage](3-avance/03%20-%20Requ%C3%AAtes%20SQL%20dans%20Metabase%20-%20ordre%20des%20clauses,%20CTE,%20d%C3%A9coupage.mp4) | 6:33 | — (création) | Après la première requête : comprendre l'ordre d'exécution, les CTE et la méthode pour découper une requête, avant les variables. |
+| 03 | [Requêtes SQL dans Metabase : ordre des clauses, CTE, découpage](3-avance/03%20-%20Requ%C3%AAtes%20SQL%20dans%20Metabase%20-%20ordre%20des%20clauses,%20CTE,%20d%C3%A9coupage.mp4) | 6:57 | — (création) | Après la première requête : comprendre l'ordre d'exécution, les CTE et la méthode pour découper une requête, avant les variables. |
 | 04 | [Paramètres SQL dans Metabase : variables, listes, filtres facultatifs](3-avance/04%20-%20Param%C3%A8tres%20SQL%20dans%20Metabase%20-%20variables,%20listes,%20filtres%20facultatifs.mp4) | 7:28 | Paramètres et filtres SQL | Variables simples : substitution, valeur obligatoire, doubles crochets. |
 | 05 | [Variable SQL à plusieurs valeurs dans Metabase avec IN](3-avance/05%20-%20Variable%20SQL%20%C3%A0%20plusieurs%20valeurs%20dans%20Metabase%20avec%20IN.mp4) | 1:10 | Plusieurs valeurs dans les variables SQL | Prolonge les variables simples. |
 | 06 | [Filtres de champ Metabase : des filtres intelligents pour le SQL](3-avance/06%20-%20Filtres%20de%20champ%20Metabase%20-%20des%20filtres%20intelligents%20pour%20le%20SQL.mp4) | 7:05 | Filtres de champ - des filtres malins pour le SQL | Variables reliées à une colonne : listes et sélecteurs de date. |
 | 07 | [Regroupement temporel en SQL dans Metabase : année, trimestre, mois](3-avance/07%20-%20Regroupement%20temporel%20en%20SQL%20dans%20Metabase%20-%20ann%C3%A9e,%20trimestre,%20mois.mp4) | 1:05 | Paramètres de regroupement temporel en SQL | Autre variable reliée à un champ, comme le filtre de champ. |
 | 08 | [Relier un filtre de tableau de bord à une question SQL Metabase](3-avance/08%20-%20Relier%20un%20filtre%20de%20tableau%20de%20bord%20%C3%A0%20une%20question%20SQL%20Metabase.mp4) | 6:39 | Filtres de tableau de bord pour les questions SQL | Met en œuvre les deux types de variables sur un tableau de bord. |
 | 09 | [Extraits SQL Metabase avec paramètres : des filtres réutilisables](3-avance/09%20-%20Extraits%20SQL%20Metabase%20avec%20param%C3%A8tres%20-%20des%20filtres%20r%C3%A9utilisables.mp4) | 0:54 | Paramètres dans les extraits SQL | Clôt le SQL : filtre de champ et regroupement temporel dans un extrait. |
-| 10 | [Metabot et SQL dans Metabase : générer, corriger, expliquer](3-avance/10%20-%20Metabot%20et%20SQL%20dans%20Metabase%20-%20g%C3%A9n%C3%A9rer,%20corriger,%20expliquer.mp4) | 3:03 | Metabot, votre assistant IA pour vos données + Générer du SQL avec l'IA | Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »). |
-| 11 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/11%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 3:05 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos), avant le bonus Power BI. |
+| 10 | [Metabot et SQL dans Metabase : générer, corriger, expliquer](3-avance/10%20-%20Metabot%20et%20SQL%20dans%20Metabase%20-%20g%C3%A9n%C3%A9rer,%20corriger,%20expliquer.mp4) | 3:34 | Metabot, votre assistant IA pour vos données + Générer du SQL avec l'IA | Après tout le bloc SQL : Metabot génère, modifie, explique et corrige les requêtes (fusion des anciennes « Metabot » et « Générer du SQL avec l'IA »). |
+| 11 | [Transformations Metabase : créer, enchaîner, planifier, accélérer](3-avance/11%20-%20Transformations%20Metabase%20-%20cr%C3%A9er,%20encha%C3%AEner,%20planifier,%20acc%C3%A9l%C3%A9rer.mp4) | 3:35 | Les transformations + Index et fenêtre de lookback des transformations | Écrire de vraies tables dans la base, les enchaîner, les planifier et les accélérer (fusion des deux anciennes vidéos), avant le bonus Power BI. |
 | 12 | [De Power BI à Metabase : retrouver vos habitudes étape par étape](3-avance/12%20-%20De%20Power%20BI%20%C3%A0%20Metabase%20-%20retrouver%20vos%20habitudes%20%C3%A9tape%20par%20%C3%A9tape.mp4) | 7:11 | De Power BI à Metabase | Bonus de fin : pour les analystes venus de Power BI, chaque étape retrouvée dans Metabase, une fois tout le parcours vu. |
 
 ## Descriptions YouTube

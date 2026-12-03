@@ -4139,3 +4139,38 @@ l'utilisateur qu'« aucune autre session n'avait poussé depuis » : vrai pour S
    règle : remonter depuis la carte pleine tant que l'écart à la carte **croît** (le fondu de `habiller.py` est linéaire).
 3. Une vidéo dont la voix finissait sur l'ancienne fin (Transformations : dernière syllabe 0,16 s dans le fondu) reste
    juste : le son est gardé pendant l'image tenue, le fondu de son commence après la parole.
+
+### 86 bis. QA approfondie des 4 vidéos Avancé apportées (4 sessions parallèles, Opus 5.5 `high`, 3 décembre)
+
+Une session par vidéo (`claude/qa-fusion-avance-01/03/10/11`), consigne commune : regarder toute la vidéo, règle 7,
+voix, glossaire, logos, exactitude, technique ; corriger les bloquants et moyens sur la vidéo rendue ; relecture par un
+sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise/qa-fusion-2026-12/`. Durée réelle :
+32 min (10) à 1 h 29 (01). **0 crédit ElevenLabs, aucune reprise Metabase.** Rapports :
+[`qa-fusion-2026-12/`](../videos_fr_entreprise/qa-fusion-2026-12/).
+
+| Vidéo | Bloquants | Corrections principales | Durée | Reste |
+|---|---|---|---|---|
+| 01 Metabase et votre base | 1 (flash de 0,5 s du schéma, né des coupes de blancs) | specs A5 recalées et rejouées (dont le saut de 1 273 px), Studio : 4 gestes, phrase redondante coupée, voix recalée | 407,0 → 427,0 s | moyen atténué : sélection de « Created At » sous le bord du zoom (5:23) |
+| 03 Requêtes SQL | 0 | fin qui virait au bleu, 18 trajets, 11 ralentis, 13 gels, diapositives et zooms allongés ; chiffres SQL recalculés : justes | 392,6 → 417,3 s | 2 moyens à refaire par nouvelle prise : bouton de mise en forme hors cadre (6:06), panoramique de 6,6 s (5:46) |
+| 10 Metabot et SQL | 0 | 43 ralentis, 18 gels, 3 sauts recomposés, différences rouge / vert tenues, 10 morceaux de voix reposés | 182,9 → 214,5 s | curseur par bonds dans les ralentis forts ; intonations non écoutées |
+| 11 Transformations | 0 (1 créé en passe 1 puis corrigé) | 38 gels, 24 ralentis, 18 trajets, 4 clics invisibles rendus visibles, fondu à 1:37 | 185,0 → 214,8 s | Studio vide 1,9 s |
+
+**Leçons (détail dans chaque rapport, section « Pour le RETEX »)**
+1. Une refonte faite sur la vidéo d'avant les audits fait revenir tous les défauts corrigés : partir de la dernière
+   version auditée, ou rejouer les specs de l'audit (01 : `aligner.py` + `recaler_specs.py`).
+2. Couper des blancs peut détruire un plan court (insert de 3,2 s réduit à 0,5 s = flash) : durée minimale par plan
+   (≥ 2 s) et contrôle de la durée de chaque plan après coupe. Resserrer les blancs **après** la passe de lisibilité.
+3. À la création, régler la durée des gestes sur la distance **à l'écran**, zoom compris (`dur ≥ corde / 900` en px de
+   sortie) ; un cadre zoomé doit contenir la cible de chaque geste dit (contrôle au `--debug`).
+4. `figer_ralentir.py` : il peut perdre la dernière image (fin animée à recontrôler image par image depuis la fin) ; un
+   gel sur l'image d'arrivée crée un aller-retour du curseur ; un trajet recomposé à travers un changement de page donne
+   une image composite ; lire ses avertissements. Pistes génériques notées : arrondir la durée de sortie, interpoler le
+   seul curseur dans les ralentis forts.
+5. Un clic qui tombe dans les images floues d'un zoom ou d'un fondu est invisible et `vitesse_curseur.py` ne le voit
+   pas : lecture à 30 i/s indispensable.
+6. Ne jamais caler une voix sur les horodatages Whisper (dérive jusqu'à 2 s) : enveloppe du son. Un gel dans une
+   réplique fait partir la fin de phrase en avance : remesurer la synchro après chaque passe.
+7. `ajouter_fin.py --depuis-carte` tient la dernière image avant le fondu : si le contenu dérive juste avant (vidéo SQL),
+   tenir la dernière image **stable** (évolution générique à faire).
+8. La relecture indépendante après correction trouve ce que l'auteur a introduit ou manqué (01 : flash ; 11 : image
+   composite et 4 clics invisibles) : la garder, et la refaire sur les passages repris.
