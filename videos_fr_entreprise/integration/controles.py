@@ -14,7 +14,8 @@ Contrôles :
   format       1920×1080, 30 i/s, H.264 yuv420p ; AAC 48 kHz stéréo (2 canaux)
   sonie        −16 LUFS ± 1 (ebur128 intégré sur tout le fichier)
   miniature    l'image à 1,0 s ressemble à la miniature PNG de la vidéo (écart moyen < 12 niveaux, 96×54 gris)
-  carte de fin la dernière image ressemble à outils/montage/carte_fin/carte_fin.png (écart < 6) et la carte dure ≥ 1 s
+  carte de fin la dernière image ressemble à outils/montage/carte_fin/carte_fin.png (écart < 6) et la carte reste pleine
+               ≥ 0,8 s (habiller.py : fondu de 0,3 s depuis parole + 0,5 s, fin à parole + 1,7 à 2,0 s)
   fin          fin du fichier ≤ 2,0 s après la dernière parole (enveloppe du son, seuil = niveau de parole − 38 dB,
                comme habiller.py) et ≥ 0,5 s
   liens        liens Markdown relatifs des documents de videos_fr_entreprise/ (racine, integration/, _refontes/*.md)
@@ -193,7 +194,7 @@ def main():
             pb.append(('miniature', f, f"PNG {m.get('mini_taille')}"))
         if m.get('ecart_miniature') is None or m['ecart_miniature'] >= 12:
             pb.append(('miniature', f, f"image à 1 s ≠ miniature (écart {m.get('ecart_miniature')})"))
-        if m['ecart_carte_fin'] >= 6 or m['duree_carte'] < 1.0:
+        if m['ecart_carte_fin'] >= 6 or m['duree_carte'] < 0.8:
             pb.append(('carte de fin', f, f"écart {m['ecart_carte_fin']}, carte {m['duree_carte']} s"))
         if not A.rapide:
             if m['lufs'] is None or abs(m['lufs'] + 16) > 1:
