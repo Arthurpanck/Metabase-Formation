@@ -1,0 +1,97 @@
+ 0   2.60   3.88 Une transformation,
+ 1   4.26   8.12 c'est une requête SQL que Metabase exécute pour remplir
+ 2   8.12   9.04 une vraie table.
+ 3   9.56  12.82 Une question ou un modèle se recalcule à chaque affichage.
+ 4  13.32  13.60 Ici,
+ 5  13.76  14.96 on prépare une fois,
+ 6  15.16  15.80 pour tous.
+ 7  16.44  17.88 Voyons comment en créer une.
+ 8  18.56  20.08 Dans le menu en haut à droite,
+ 9  20.86  21.78 Studio de données,
+10  22.72  24.58 puis Transformation des données.
+11  25.76  27.38 Voici la liste des transformations.
+12  28.72  29.44 Nouveau,
+13  29.72  32.64 puis Requête SQL.
+14  34.80  35.84 On colle la requête.
+15  36.20  38.34 Elle relie chaque commande à son produit,
+16  38.68  40.02 pour ajouter la catégorie.
+17  40.48  41.82 Entre doubles accolades,
+18  42.54  43.36 la source.
+19  44.74  48.28 Une variable de type table reliée à orders,
+20  48.28  49.90 Utile pour l'incrémental.
+21  50.64  51.80 On exécute.
+22  52.26  53.36 Voici l'aperçu.
+23  53.86  55.92 Chaque commande avec sa catégorie.
+24  57.52  58.08 Sauvegarder.
+25  58.36  59.24 Un nom.
+26  59.92  61.10 Commande nettoyer,
+27  61.24  63.46 puis le nom de la table à créer dans la base.
+28  65.08  66.06 Pas encore de table.
+29  67.08  67.64 Exécuter,
+30  67.94  69.84 puis exécuter maintenant.
+31  71.28  73.08 Metabase exécute la requête,
+32  73.34  74.20 et écrit la table.
+33  74.88  76.02 Dans paramètres,
+34  76.58  79.50 la cible de la transformation est la table créée.
+35  79.64  80.42 Ouvrons-la.
+36  80.80  82.14 C'est une table comme les autres,
+37  82.44  84.78 avec la catégorie de chaque commande.
+38  85.14  87.22 Elle s'utilise donc dans une question.
+39  88.40  89.00 Résumé,
+40  89.46  90.74 regroupé par catégorie.
+41  92.12  94.04 Voici les commandes par catégorie.
+42  95.16  96.92 Enchaînons maintenant des transformations.
+43  96.92 100.50 Une transformation peut partir de la table d'une autre.
+44 101.04 101.90 Vente par jour,
+45 102.46 103.98 li commande nettoyer.
+46 104.26 106.04 Metabase repère seul ce lien.
+47 106.62 107.94 Sous exécuter,
+48 108.26 111.16 on peut lancer aussi les transformations en amont.
+49 111.40 112.60 Dans le bon ordre.
+50 112.82 113.48 Commande nettoyer,
+51 114.44 115.80 puis vente par jour.
+52 116.40 117.64 Tout exécuter.
+53 117.96 118.78 Pour planifier,
+54 118.98 119.44 des tags.
+55 119.96 121.42 On ajoute quotidien.
+56 121.42 124.32 Commande nettoyer le porte aussi.
+57 125.58 126.70 Dans exécution,
+58 127.90 130.62 le job quotidien lance chaque jour les transformations
+59 130.62 131.24 de ce tag.
+60 132.44 133.88 On règle l'heure.
+61 134.40 135.26 6 heures du matin.
+62 136.50 136.94 En bas,
+63 137.30 139.72 l'ordre d'exécution suit les dépendances.
+64 140.30 142.12 Retour à commande nettoyer.
+65 142.42 144.56 Pour accélérer les requêtes sur une grosse table.
+66 145.14 145.74 Un index.
+67 146.64 147.10 Un nom,
+68 147.92 149.04 le type B3,
+69 149.52 152.82 adapté à la plupart des colonnes la plus filtrées.
+70 153.32 156.54 La date de commande.
+71 157.00 157.68 En attente,
+72 158.16 160.40 il sera créé à la prochaine exécution.
+73 160.90 163.18 On clique sur exécuter maintenant.
+74 164.64 165.66 Et dans index,
+75 166.62 168.52 le statut passe à réussir.
+76 168.72 169.70 Dans paramètres,
+77 170.54 172.40 on active traiter.
+78 172.64 173.92 Uniquement les nouvelles données.
+79 174.42 176.08 Plus besoin de tout recalculer.
+80 176.54 178.72 Le champ qui signale les nouvelles lignes.
+81 179.12 179.38 Ici,
+82 179.66 181.36 la date de commande.
+83 181.70 183.12 Certaines données arrivent en retard.
+84 183.58 186.22 La fenêtre de look back retraite aussi les derniers
+85 186.22 186.62 jours.
+86 187.32 187.66 Ici,
+87 187.92 188.48 3 jours.
+88 189.08 190.10 Et la clé de fusion,
+89 190.76 191.64 l'identifiant.
+90 192.62 195.18 Une commande déjà présente est remplacée,
+91 195.34 196.48 pas dupliquée.
+92 197.66 198.26 Désormais,
+93 198.74 201.64 chaque exécution ne traite que les nouvelles données.
+94 204.74 207.00 En ordre,
+95 207.20 208.20 planifié par tag,
+96 208.80 211.08 accéléré par index et incrémentale.
