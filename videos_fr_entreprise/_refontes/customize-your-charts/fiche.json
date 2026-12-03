@@ -24,7 +24,7 @@
   "Choisir le bon graphique dans Metabase : 4 familles de visualisation"
  ],
  "pro_enterprise": false,
- "duree_s": 454.93,
+ "duree_s": 458.63,
  "duree": "7:19",
  "version_metabase": "0.65.8 (mirror.gcr.io/metabase/metabase:latest, édition libre, interface en français)",
  "remplace": [],
@@ -33,14 +33,14 @@
   "Montants au format de Metabase : symbole avant le nombre (« €19 139 », « €25k ») ; pourcentage de variation de l'infobulle au point décimal (« +0.85% »).",
   "Libellés anglais de la version filmée : liste des devises (« US Dollar », « Euro ») ; produits et catégories de la base d'exemple en anglais (Widget, Gizmo…).",
   "Corrigé à l'affichage seulement : « Le » (traduction de « On ») devient « Activé » dans « Afficher les points sur les lignes » ; caractères de contrôle de la traduction (« colonne\u0003… ») retirés.",
-  "Plage de l'axe Y : en désactivant « Plage automatique de l’axe des ordonnées », les deux axes passent un instant à 0-100 (barres plafonnées) avant le retour à l'automatique.",
   "Le bleu foncé choisi pour « Chiffre d'affaires » reste proche du bleu clair de « Commandes ».",
   "Deux puces de la carte récapitulative (« Devise, pourcentage… », « Tableaux… ») ne sont pas dites par la voix.",
   "Brève image de chargement (≈ 0,2 s) à certaines coupes.",
   "Dans la carte du tableau de bord, le camembert « Sur le graphique » n'a pas la place d'afficher ses pourcentages.",
   "Les montants de la base d'exemple sont des dollars affichés en euros : c'est précisément le propos (« un affichage, pas une conversion »).",
   "Audit A2b : le passage d'administration (« Admin » → « Localisation », devise par défaut de l'équipe), sa puce de carte de section et sa puce de récapitulatif sont retirés ; la vidéo finit sur le récapitulatif à 5 puces, tenu 0,8 s de plus pour que la dernière se lise (fin 1,6 s après la dernière parole). Voir audit.md.",
-  "Audit A2b : quelques trajets restent à 1 000-1 400 px/s de moyenne sur 0,4-0,6 s (accélération du curseur d'origine), et les trajets pendant les zooms paraissent plus rapides (curseur agrandi) ; laissés tels quels."
+  "Audit A2b : quelques trajets restent à 1 000-1 400 px/s de moyenne sur 0,4-0,6 s (accélération du curseur d'origine), et les trajets pendant les zooms paraissent plus rapides (curseur agrandi) ; laissés tels quels.",
+  "Plage de l'axe Y (passage refilmé par la QA globale, Max = 30 000) : tant que la plage est fixe, Metabase l'applique aux deux axes, la courbe Commandes (axe de droite) est écrasée en bas."
  ],
  "note_rang": "Insertion au rang 7 : les vidéos Débutant actuelles 07 à 21 passent aux rangs 08 à 22 (renvois « Vidéo suivante » recalculés par la passe finale)."
 }
