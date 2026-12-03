@@ -1,0 +1,38 @@
+{
+ "entree": "videos_fr_entreprise/3-avance/16 - Bibliothèque Metabase - publier les données officielles de l'équipe.mp4",
+ "sortie": "travail/a6/v16_logo.mp4",
+ "controle": "travail/a6/ctrl16",
+ "logos": [
+  {
+   "debut": 2.0,
+   "fin": 14.6,
+   "ref": 10.0,
+   "x0": 795.1,
+   "y0": 254.7,
+   "pas": 9.72,
+   "r": 3,
+   "ancien": [
+    "xxxx",
+    "xxox",
+    "xoxx",
+    "xoox",
+    "xoox"
+   ],
+   "damier": false,
+   "nouveau": [
+    "..o..",
+    "xooox",
+    "xxoxx",
+    "xoxox",
+    "xooox",
+    "..o.."
+   ],
+   "cible": {
+    "x0": 793.3,
+    "y0": 254.05,
+    "pas": 8.1,
+    "r": 2.8
+   }
+  }
+ ]
+}
