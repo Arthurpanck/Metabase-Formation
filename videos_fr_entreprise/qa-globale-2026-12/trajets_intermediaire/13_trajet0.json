@@ -1,0 +1,23 @@
+{
+ "_note": "Intermédiaire 13 (Figer lignes et colonnes), trajet A4 n° 0 (spec audits/2-intermediaire/17/lisibilite.json) : la main restait figée sur « Gizmo » (fantôme) pendant qu'un bout de main glissait vers la roue dentée. Refait sur les mêmes images (13,000-13,767) avec le sprite curseur, fond t0, ref = 13,767 (1re image sans la main en a).",
+ "entree": "/home/user/Metabase-Formation/videos_fr_entreprise/2-intermediaire/13 - Figer lignes et colonnes, séparer les séries dans Metabase.mp4",
+ "sortie": "/tmp/claude-0/-home-user-Metabase-Formation/9b45b340-3966-5a45-8af5-3480d761af81/scratchpad/qa/ti/r/13.mp4",
+ "trajets": [
+  {
+   "t0": 13.0,
+   "t1": 13.7667,
+   "duree": 0.7667,
+   "a": [
+    930,
+    618
+   ],
+   "b": [
+    334,
+    935
+   ],
+   "fond": "t0",
+   "sprite": "curseur",
+   "ref": 13.7667
+  }
+ ]
+}
