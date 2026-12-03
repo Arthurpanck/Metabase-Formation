@@ -1,0 +1,137 @@
+ 0   2.48   4.06 Bonjour à tous !
+ 1   4.06   4.90 Dans cette vidéo,
+ 2   5.24   7.72 voyons comment naviguer dans Metabase pour trouver
+ 3   7.72   9.18 les données dont vous avez besoin.
+ 4  10.02  10.90 D'abord,
+ 5  11.32  12.58 un de mes outils préférés,
+ 6  12.94  14.82 la palette de commande.
+ 7  14.82  19.06 Ouvrez-la avec Ctrl plus K ou Command plus K sur Mac.
+ 8  19.90  20.94 C'est très pratique.
+ 9  21.38  22.58 On y retrouve ses récents,
+10  22.96  24.88 les éléments déjà ouverts et,
+11  25.08  25.64 en tapant,
+12  26.04  26.50 des actions.
+13  27.10  27.88 Nouveaux modèles,
+14  27.88  29.04 nouveaux tableaux de bord,
+15  29.40  30.08 nouvelles questions.
+16  31.32  34.08 Cherchons la base d'exemple fourni avec Metabase,
+17  34.32  36.12 si votre admène ne l'a pas désactivé.
+18  37.04  37.84 Dès la saisie,
+19  38.16  39.28 les résultats apparaissent.
+20  40.04  40.38 Ici,
+21  40.76  41.60 un seul résultat,
+22  42.00  43.04 la simple database.
+23  43.72  46.08 Mais la recherche trouve aussi des tables et les questions
+24  46.08  46.74 qu'il utilise.
+25  47.78  50.96 La palette permet de voir et filtrer ces résultats.
+26  52.00  54.58 Une nouvelle page s'ouvre pour affiner la recherche.
+27  55.28  55.60 À droite,
+28  56.10  57.78 filtrée par type de contenu,
+29  58.20  58.84 tableaux de bord,
+30  59.26  60.62 question ou modèle.
+31  62.34  62.64 Ou,
+32  62.76  63.40 par créateur,
+33  64.18  66.36 vous avez oublié le nom du tableau de bord d'un collègue
+34  66.36  66.78 ?
+35  66.78  67.48 Indiquez son nom.
+36  67.92  68.44 Ou encore,
+37  68.80  72.04 par date de création ou date de dernière modification.
+38  72.96  74.08 Ouvrons la base.
+39  75.34  77.22 Voici toutes les tables qu'elle contient.
+40  78.16  79.32 Dans la barre latérale,
+41  79.62  82.28 la section donnée contient base de données.
+42  82.74  85.98 Un clic et voici toutes les bases connectées à Metabase.
+43  86.82  87.26 Ici,
+44  87.48  88.78 seul la base d'exemple.
+45  89.18  91.22 Je n'ai connecté aucune autre source.
+46  92.16  93.16 Toujours dans données,
+47  93.60  94.50 il y a les modèles.
+48  95.70  97.28 Les modèles sont très utiles.
+49  97.68 100.66 Ce sont des données déjà préparées à utiliser sans
+50 100.66 101.64 repartir de zéro.
+51 102.34 102.80 Ici,
+52 103.12 105.88 la colonne collection indique où chaque modèle est
+53 105.88 106.22 rangé.
+54 107.36 110.76 Revenons à la table Orders pour voir ses détails et
+55 110.76 111.86 gérer ses métadonnées.
+56 112.56 113.44 Passons par la palette.
+57 114.08 115.06 Control plus K,
+58 115.44 117.68 je tape Order et j'ouvre la table.
+59 118.98 119.32 Et voilà.
+60 120.04 121.98 Super rapide avec la palette.
+61 122.66 123.72 Je vous la recommande.
+62 124.46 126.12 Dans cette table Orders,
+63 126.42 128.14 on voit les colonnes et les lignes.
+64 128.74 130.86 Mais comment en savoir plus sur cette table,
+65 131.18 133.74 le type de ces colonnes ou lui ajouter une description
+66 133.74 134.84 ?
+67 134.84 135.36 Pour cela,
+68 135.74 137.58 allez dans la base qui contient la table.
+69 138.32 138.68 Ici,
+70 139.08 140.18 la sample database.
+71 140.82 142.24 Puis l'icône livre.
+72 142.80 144.32 En savoir plus sur cette table.
+73 145.48 148.72 Une page s'ouvre avec tous les détails de cette table.
+74 149.36 149.94 Par exemple,
+75 150.62 152.60 pourquoi cette table est intéressante ?
+76 152.60 155.24 Ou point à connaître à propos de cette table.
+77 155.68 158.50 Des conseils d'utilisation précieux quand de nouveaux
+78 158.50 160.68 membres arrivent et doivent bien l'utiliser.
+79 161.50 162.46 Pour tout modifier,
+80 162.46 164.22 cliquez sur Modifier,
+81 164.52 165.78 puis sauvegarder.
+82 167.14 169.54 Vous pouvez aussi voir les métadonnées des champs
+83 169.54 171.86 en cliquant sur champ de cette table.
+84 173.04 174.44 On y voit le nom du champ,
+85 174.76 175.36 son type,
+86 175.74 176.76 et le type de données.
+87 177.52 179.14 Pour changer un nom ou un type,
+88 179.36 181.22 cliquez simplement sur Modifier.
+89 182.32 182.94 Par exemple,
+90 183.20 186.14 changer le type d'un champ texte en date s'il contient
+91 186.14 186.62 des dates,
+92 186.84 189.42 ou le renommer pour mieux refléter son usage.
+93 190.98 192.40 Autre fonction pratique.
+94 193.10 194.24 Question sur cette table.
+95 195.24 198.48 On y voit toutes les questions ou requêtes faites
+96 198.48 199.26 sur cette table.
+97 199.74 202.82 Il y en a beaucoup et ça peut vite devenir le désordre.
+98 204.04 204.88 Pour les ranger,
+99 205.26 206.38 on utilise les collections.
+100 207.18 208.00 Pour y accéder,
+101 208.36 209.62 ouvrez la barre latérale,
+102 210.06 210.98 voici les collections.
+103 211.62 212.58 Pour en créer une,
+104 212.98 216.04 utilisez le bouton Créer une nouvelle collection ou
+105 216.04 216.46 la palette.
+106 216.74 218.44 C'est bien plus simple et rapide.
+107 219.72 221.36 Tapez Nouvelle collection,
+108 221.90 224.56 puis entrer sur Nouvelle collection pour la créer.
+109 225.60 228.52 Ouvrons la collection Exemple pour l'explorer.
+110 229.30 229.82 La voici.
+111 230.66 233.16 On y voit un modèle et un tableau de bord épinglé
+112 233.16 235.42 et plus bas tous les autres éléments.
+113 235.86 236.28 Question,
+114 236.74 237.24 graphique,
+115 237.56 237.82 modèle.
+116 238.66 239.56 Pour l'organiser,
+117 240.04 242.52 épinglez vos éléments ou ajoutez-les au favori.
+118 243.56 244.50 Prenons la question,
+119 244.96 246.12 produit les plus vendus.
+120 246.78 248.46 Épinglez là pour l'avoir sous la main.
+121 249.02 250.36 Cliquez sur les trois points,
+122 250.80 252.04 puis épinglez ceci.
+123 252.60 253.44 La voici en carte,
+124 253.72 254.04 en haut.
+125 254.94 257.60 Elle restera en haut à chaque ouverture de la collection.
+126 258.68 260.46 Pour accéder souvent à cette question,
+127 260.80 263.64 ouvrez aussi les trois points et choisissez ajouter
+128 263.64 264.32 au favori.
+129 265.30 266.86 La voici dans la barre latérale.
+130 267.38 268.52 Partout dans Metabase,
+131 268.82 269.18 elle est là,
+132 269.56 270.34 sous favori.
+133 271.62 274.24 Voilà comment trouver dans Metabase les données qui
+134 274.24 275.60 vous intéressent.
+135 275.60 276.56 À vous d'explorer,
+136 276.78 277.12 maintenant.
