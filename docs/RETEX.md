@@ -4227,6 +4227,13 @@ vidéo 3:27 habillée (voix 3:22, 36 répliques, ≈ 2 850 caractères ElevenLab
    (96×54, gris) → plus aucun aller-retour isolé.
 9. Réplique 26 : Whisper medium entendait encore « tabou de bord » (small : « tableau ») ; reformulée sans
    « tableau de bord » (« je passe en mode édition »), une génération, transcription propre avec les deux modèles.
+10. QA indépendante, 2ᵉ passe (sur la vidéo corrigée) : tout ce qui précède était corrigé, mais elle a trouvé un
+    **bloquant introduit par la correction** : l'en-tête du tableau de bord (crayon) **défile avec la page** ; défilé
+    en bas, le crayon est hors écran, le curseur visait y < 0 et se posait sur « Rechercher… » pendant que la voix
+    disait « je passe en mode édition » (`loc.click` remonte la page tout seul : le clic marche, l'image ment).
+    Remonter en haut avant le crayon. Mineurs corrigés : durée du trajet selon la distance (`0,4 + d/1800` s, au moins
+    0,6 s), infobulle « Supprimer » masquée, main qui ne reste pas sur la place du bouton « Sauvegarder » (Metabot
+    masqué dessous), regex de mot `^lien` (sinon « clients » correspond). Garder cette 2ᵉ relecture après correction.
 
 **Intégration** : ancien fichier retiré (`git rm`), nouveau « 17 - Filtres Metabase à 3 niveaux - tableau de bord,
 section, question.mp4 », miniature `miniatures/1-debutant/17.png` (« Filtres / à 3 niveaux »), `playlists.json` (titre,

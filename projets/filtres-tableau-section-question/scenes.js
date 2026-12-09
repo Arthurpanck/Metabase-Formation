@@ -43,8 +43,17 @@ module.exports = (M) => {
      décrit le geste), l'arrivée à t − 0,4 ; s'il ne reste pas la place d'un trajet complet depuis la dernière ancre, le
      geste est décalé plus tard (sinon le montage accélère le curseur). Rend l'instant (vidéo) de l'appui. */
   const PAUSE = 0.4, TRAJET = 0.6;
+  // position visée par le dernier geste (px CSS) : les longues traversées durent plus longtemps (QA 2, N3)
+  let pos = { x: 800, y: 120 };
+  async function duree(loc, o) {
+    let p = o.xy;
+    if (!p && loc) { try { p = await M.box(loc, o.ox ?? 0.5, o.oy ?? 0.5); } catch (e) { p = null; } }
+    const d = p ? Math.hypot(p.x - pos.x, p.y - pos.y) : 0;
+    if (p) pos = p;
+    return Math.max(o.dur ?? 0.8, TRAJET, 0.4 + d / 1800);
+  }
   async function clic(t, loc, o = {}) {
-    const dur = Math.max(o.dur ?? 0.8, TRAJET);
+    const dur = await duree(loc, o);
     const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
     if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
     await clickAt(ta, loc, { ...o, dur, pause: PAUSE * 1000 });
@@ -52,7 +61,7 @@ module.exports = (M) => {
     return +(ta + PAUSE).toFixed(3);
   }
   async function survol(t, loc, o = {}) {
-    const dur = Math.max(o.dur ?? 0.8, TRAJET);
+    const dur = await duree(loc, o);
     const ta = Math.max(t, dernier + dur + 0.05);
     if (ta > t + 0.05) log(`survol décalé de ${(ta - t).toFixed(2)} s (prévu ${t.toFixed(2)})`);
     await hoverAt(ta, loc, { ...o, dur });
@@ -63,7 +72,7 @@ module.exports = (M) => {
    *  seconde ancre une fois les questions prêtes. Les deux ancres encadrent l'instant d'une image (30 i/s) à 0,023 s
    *  d'écart (> montage.ecart_ancres_min = 0,02, sinon composer.py ignore la seconde) : aucune image ne tombe entre elles. */
   async function clicCoupe(t, loc, o = {}, attendre = async () => {}) {
-    const dur = Math.max(o.dur ?? 0.8, TRAJET);
+    const dur = await duree(loc, o);
     const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
     if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
     await hoverAt(ta, loc, { ...o, dur }); dernier = ta;
@@ -82,7 +91,7 @@ module.exports = (M) => {
         document.querySelectorAll('button[aria-label^="Discuter avec Metabot"]').forEach(e => { e.style.visibility = 'hidden'; });
         document.querySelectorAll('button').forEach(e => { if (/^Modifié il y a/.test(e.textContent || '')) e.style.visibility = 'hidden'; });
         // infobulle « Ajouter un titre ou du texte » qui s'ouvre sous le curseur en entrant en édition
-        document.querySelectorAll('.mb-mantine-Tooltip-tooltip, [role=tooltip]').forEach(e => { if (/^Ajouter un titre/.test(e.textContent || '')) e.style.display = 'none'; });
+        document.querySelectorAll('.mb-mantine-Tooltip-tooltip, [role=tooltip]').forEach(e => { if (/^(Ajouter un titre|Supprimer$)/.test((e.textContent || '').trim())) e.style.display = 'none'; });
       };
       f(); if (!window.__net) { window.__net = new MutationObserver(f); window.__net.observe(document.body, { childList: true, subtree: true }); }
     });
@@ -114,7 +123,7 @@ module.exports = (M) => {
   async function defilerA(t, y, dur = 1.0) { t = Math.max(t, dernier + 0.05); await at(t); ANC(t); await defiler(y, dur); await ancrePeinte(t + dur); }
   /** curseur rangé hors du sujet pendant un plan de motion design : M.moveTo tient à jour la position connue du moteur
    *  (page.mouse.move seul la laissait en arrière : saut du curseur au geste suivant, QA C1-C2) */
-  async function garer(t, xy) { await at(t); await M.moveTo(xy.x, xy.y, M.DEBUG ? 0.05 : 0.4); }
+  async function garer(t, xy) { await at(t); await M.moveTo(xy.x, xy.y, M.DEBUG ? 0.05 : 0.4); pos = xy; }
   /** crayon ; titre = section à montrer aussitôt (l'édition remonte en haut de page : coupe sèche vers ce titre) */
   async function edition(t, titre = null) {
     const crayon = P().getByLabel('Modifier le tableau de bord');
@@ -123,8 +132,11 @@ module.exports = (M) => {
     return clicCoupe(t, crayon, { dur: 0.8 }, async () => { await banniere(); await sleep(400); await defiler('titre:' + titre, 0); await sleep(300); });
   }
   async function sauver(t) {
-    return clicCoupe(t, P().getByRole('button', { name: 'Sauvegarder', exact: true }).first(), { dur: 0.8 },
+    const tc = await clicCoupe(t, P().getByRole('button', { name: 'Sauvegarder', exact: true }).first(), { dur: 0.8 },
       () => P().getByLabel('Modifier le tableau de bord').waitFor({ timeout: 20000 }));
+    // la main ne reste pas sur la place du bouton (Metabot masqué dessous, QA 2 N6) : vers l'allée entre les questions
+    await survol(tc + 0.5, null, { xy: { x: 786, y: 400 }, dur: 0.8 });
+    return tc;
   }
   async function terminer(t) {
     return clicCoupe(t, P().getByRole('button', { name: 'Terminé' }), { dur: 0.8 });   // la grille d'édition se redessine
@@ -181,7 +193,7 @@ module.exports = (M) => {
       await survol(W(6, /clients/, 4.8), carte('Clients').first(), { dur: 0.9, ox: 0.04, oy: 0.5 });
       await defilerA(W(6, /comparaison/, 5.5) - 0.5, 'bas', 1.1);
       await survol(W(6, /comparaison/, 5.5) + 0.8, carte('Comparer deux catégories'), { dur: 0.7, ox: 0.08, oy: 0.5 });
-      await defilerA(T(7, -0.1), 0, 1.0);
+      await defilerA(T(7, -0.35), 0, 0.8);
       await survol(W(7, /periode/, 0.8), filtre('Période'), { dur: 0.8, ox: 0.3 });
       await shot('periode');
       const c1 = await clic(W(8, /ouvre/, 0.4), filtre('Période'), { dur: 0.6, ox: 0.6 });
@@ -219,7 +231,7 @@ module.exports = (M) => {
       await relier(W(17, /chacune/, 3.0) + 0.2, W(17, /categorie/, 4.8) + 0.2, c2);
       await shot('relie');
       await survol(W(18, /clients/, 1.0), carte('Nouveaux clients par mois').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
-      await survol(W(18, /lien/, 2.6), carte('Clients par source').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
+      await survol(W(18, /^lien/, 2.6), carte('Clients par source').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
       await terminer(W(19, /termine/, 0.2));
       await sauver(W(19, /sauvegard/, 1.2));
       await shot('sauve');
@@ -247,7 +259,8 @@ module.exports = (M) => {
       await survol(W(25, /propre/, 4.5), filtre('Catégorie 1'), { dur: 0.9, ox: 0.4 });
       await shot('gauche');
       await survol(W(26, /droite/, 1.0), droite, { dur: 1.0, ox: 0.4, oy: 0.5 });
-      await edition(W(26, /edition/, 2.2), 'Comparer deux catégories');   // en-tête (crayon) visible en bas de page
+      await defilerA(W(26, /droite/, 1.0) + 0.1, 0, 0.8);   // l'en-tête (crayon) défile avec la page : remonter d'abord
+      await edition(W(26, /edition/, 2.2), 'Comparer deux catégories');
       const dEd = page.getByTestId('dashcard').nth(8);
       await iconeFiltre(W(26, /question/, 4.6) + 0.5, W(26, /ajouter/, 6.0) + 0.2, dEd);
       await typeFiltre(W(27, /texte/, 0.2) + 0.1);
