@@ -4219,6 +4219,20 @@ fichier Excel (dates, gros montants, séparateurs, valeurs manquantes…) pour e
    réécrite (« Montant Ttc »).
 5. LibreOffice sous xdotool : « € » perdu sous 110 ms entre touches ; `lancer.sh` ne rend jamais la main dans un tube.
 
-**Coûts** : voix 42 répliques, 4 130 crédits ElevenLabs (aucune régénération) ; deux prises Metabase de 6 min 36
-(la 2e pour le défaut 2) ; une prise LibreOffice de 1 min 40 ; rendu de l'insert LibreOffice ≈ 8 min, rendu complet
-≈ 9 min 30 (×2), habillage ≈ 3 min.
+**QA indépendante** (Opus 5.5 `high`, ≈ 13 min, 68 actions mesurées, 56 sans remarque) : 0 bloquant confirmé,
+4 moyens, tous corrigés :
+1. Réplique 40, « cinquante mégaoctets **au plus** » entendu « **ou plus** » par Whisper medium (formants proches
+   du /u/) : sens inversé possible. Seule réplique régénérée, texte changé en « maximum » (sans ambiguïté), clip
+   reposé au même instant (`temps.json` non recalculé : le clip, 0,47 s plus long, tient dans son créneau). Leçon :
+   éviter « au plus » / « ou plus » et les homophones proches dans un texte lu par synthèse.
+2. Zoom ×1,6 qui coupait la cellule « 25,68 € » dont la voix parle (preuve que la colonne est du texte) → ×1,4.
+3. « Ajouter à un modèle » coché 2,2 s après « ajoutez » : la fenêtre « Ouvrir » + la destination prennent ≈ 2 s ;
+   l'import part maintenant sur « janvier ».
+4. LibreOffice : `W(27, 'Enregistrer')` prenait le 1er « enregistrer » de la phrase (« Reste à enregistrer en
+   CSV ») : boîte ouverte 0,8 s trop tôt. Toujours vérifier qu'un motif de `W()` n'existe qu'une fois dans la
+   réplique (sinon `k`).
+Mineurs corrigés dans l'animation (N/A effacé dès la règle 5, nom « Montant (€) » caché par sa pastille).
+
+**Coûts** : voix 42 répliques, 4 130 crédits ElevenLabs, + 1 réplique corrigée (93 caractères) ; trois prises
+Metabase de 6 min 36 (2e : fiche de colonne ; 3e : corrections de la QA) ; deux prises LibreOffice de 1 min 40 ;
+rendu de l'insert LibreOffice ≈ 8 min (×2), rendu complet ≈ 9 min 30 (×3), habillage ≈ 3 min.
