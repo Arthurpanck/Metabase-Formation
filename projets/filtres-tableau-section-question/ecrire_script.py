@@ -35,7 +35,7 @@ L = [
  (24, 3, 'diapo', 6.0, "Il ne s'applique qu'à une seule question. Pratique, par exemple, pour comparer deux catégories côte à côte."),
  (25, 3, 'demo', 10.0, "En bas, la même question apparaît deux fois. À gauche, elle a déjà son propre filtre, réglé sur « Gizmo ».",
      "En bas, la même question apparaît deux fois. À gauche, elle a déjà son propre filtre, réglé sur Guizmo."),
- (26, 3, 'demo', 12.0, "Je fais de même à droite : je modifie le tableau de bord, je survole la question, puis « Ajouter un filtre »."),
+ (26, 3, 'demo', 12.0, "Je fais de même à droite : je passe en mode édition, je survole la question, puis « Ajouter un filtre »."),
  (27, 3, 'demo', 7.0, "« Texte ou catégorie », que je nomme « Catégorie 2 »."),
  (28, 3, 'demo', 7.5, "Ce filtre ne peut se relier qu'à sa propre question : je choisis la colonne « Catégorie »."),
  (29, 3, 'demo', 5.5, "« Terminé », « Sauvegarder »."),

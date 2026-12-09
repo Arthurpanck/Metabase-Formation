@@ -27,6 +27,9 @@ Metabase **v0.65.9.1** (FR), voix Clémence (`eleven_v4`), 36 répliques, voix d
 - `motion.py` : les quatre séquences de motion design (PIL, 30 i/s, police Lato, fond `kpi-cards/cartes/fin_fond.png`)
   → `travail/fsq/motion/{A,B,C,D}.mp4`, écrites dans `config.json > montage.plans_originaux`. `--apercu` : images PNG ;
   `--annotations` : cadres et étiquettes posés sur le live (`montage.annotations`), calés sur les mots de la voix.
+- `scenes.js` : `clic(t)` / `survol(t)` appliquent la règle 7 (appui sur le mot, arrivée 0,4 s avant, trajet ≥ 0,6 s,
+  geste décalé s'il manque la place) ; `clicCoupe` fait une coupe sèche après un appui qui recharge les questions
+  (`montage.ecart_ancres_min` = 0,02). Voir docs/RETEX.md §87.
 - `anchors_reference.json` : ancres de la prise livrée.
 
 ## Refaire la vidéo

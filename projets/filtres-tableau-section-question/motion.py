@@ -343,7 +343,7 @@ def seq_A(t):
             k = ap(t, t3 - 0.1, 0.4)
             tu = G['sections'][0]['tuiles'][1]
             cadre(im, tu, k, MARINE, 6, 18, 8)
-            pilule(im, tu[2] - 105 * fs, tu[1] + 24 * fs, 'Note', 20 * fs, ap(t, t3, 0.5), lerp(0.6, 1, pop((t - t3) / 0.5)), plein=True)
+            pilule(im, tu[2] - 140 * fs, tu[1] + 24 * fs, 'Catégorie 1', 20 * fs, ap(t, t3, 0.5), lerp(0.6, 1, pop((t - t3) / 0.5)), plein=True)
     # « sur un exemple concret » : la maquette s'efface vers la démonstration
     return im
 
@@ -509,13 +509,13 @@ def annotations():
     A = []
     def cadres(a, b, boites):
         for x, y, w, h in boites: A.append({"t": [round(a, 2), round(b, 2)], "type": "cadre", "x": x - 4, "y": y - 4, "w": w + 8, "h": h + 8})
-    def etiq(a, b, x, y, txt): A.append({"t": [round(a, 2), round(b, 2)], "type": "etiquette", "x": x, "y": y, "texte": txt, "taille": 34})
+    def etiq(a, b, x, y, txt): A.append({"t": [round(a, 2), round(b, 2)], "type": "etiquette", "x": x, "y": y, "texte": txt, "taille": 30})
     cadres(Wd(7, 'toutes'), T(8, -0.3), [V1, V2, C1, C2])
     cadres(Wd(9, 'toutes'), Wd(9, 'section') - 0.7, [V1, V2, C1, C2])
     cadres(Wd(21, 'seul'), Wd(22, 'periode') - 0.2, [V1, V2])
-    etiq(Wd(21, 'seul'), Wd(22, 'periode') - 0.2, 1180, 470, 'filtrées : Gizmo')
+    etiq(Wd(21, 'seul'), Wd(22, 'periode') - 0.2, 130, 207, 'filtrées : Gizmo')
     cadres(Wd(22, 'section'), Wd(22, 'periode') - 0.2, [C1, C2])
-    etiq(Wd(22, 'section'), Wd(22, 'periode') - 0.2, 1180, 790, 'inchangées')
+    etiq(Wd(22, 'section'), Wd(22, 'periode') - 0.2, 130, 527, 'inchangées')
     cadres(Wd(31, 'deux'), T(32, -0.7), [Q1, Q2])
     return A
 
@@ -523,6 +523,7 @@ def annotations():
 if '--annotations' in sys.argv:
     CFG = json.load(open(os.path.join(HERE, 'config.json')))
     CFG['montage']['annotations'] = annotations()
-    CFG['montage']['annotations_style'] = {"fondu": 0.25}
+    # étiquettes : texte blanc sur bleu marine (jaune + bleu clair : contraste 2,1:1, QA M1), à droite du titre de section
+    CFG['montage']['annotations_style'] = {"fondu": 0.25, "fond": "#163D6B", "texte": "#FFFFFF"}
     json.dump(CFG, open(os.path.join(HERE, 'config.json'), 'w'), ensure_ascii=False, indent=1)
     print(len(CFG['montage']['annotations']), 'annotations')

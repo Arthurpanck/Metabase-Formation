@@ -35,7 +35,47 @@ module.exports = (M) => {
   const REPOS = { x: 1500, y: 860 };
 
   const peint = () => P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30))))).catch(() => {});
-  async function ancrePeinte(t) { await peint(); anchor(t); }
+  // dernier instant (vidéo) ancré par ce scénario : sert à garder la place d'un trajet complet avant chaque geste
+  let dernier = 0;
+  const ANC = (t) => { anchor(t); if (t > dernier) dernier = t; };
+  async function ancrePeinte(t) { await peint(); ANC(t); }
+  /* Règle 7 de lisibilité : trajet ≥ 0,6 s, arrêt ≈ 0,4 s avant l'appui. clic(t) : l'APPUI tombe à t (le mot qui
+     décrit le geste), l'arrivée à t − 0,4 ; s'il ne reste pas la place d'un trajet complet depuis la dernière ancre, le
+     geste est décalé plus tard (sinon le montage accélère le curseur). Rend l'instant (vidéo) de l'appui. */
+  const PAUSE = 0.4, TRAJET = 0.6;
+  async function clic(t, loc, o = {}) {
+    const dur = Math.max(o.dur ?? 0.8, TRAJET);
+    const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
+    if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
+    await clickAt(ta, loc, { ...o, dur, pause: PAUSE * 1000 });
+    dernier = ta;
+    return +(ta + PAUSE).toFixed(3);
+  }
+  async function survol(t, loc, o = {}) {
+    const dur = Math.max(o.dur ?? 0.8, TRAJET);
+    const ta = Math.max(t, dernier + dur + 0.05);
+    if (ta > t + 0.05) log(`survol décalé de ${(ta - t).toFixed(2)} s (prévu ${t.toFixed(2)})`);
+    await hoverAt(ta, loc, { ...o, dur });
+    dernier = ta; return ta;
+  }
+  /** appui qui recharge les questions, avec coupe sèche : survol jusqu'à l'arrivée (t − 0,4), arrêt, PREMIÈRE ancre
+   *  juste AVANT l'appui (après l'appui, Metabase a déjà commencé à vider la page : 1-2 images de chargement), puis
+   *  seconde ancre une fois les questions prêtes. Les deux ancres encadrent l'instant d'une image (30 i/s) à 0,023 s
+   *  d'écart (> montage.ecart_ancres_min = 0,02, sinon composer.py ignore la seconde) : aucune image ne tombe entre elles. */
+  async function clicCoupe(t, loc, o = {}, attendre = async () => {}) {
+    const dur = Math.max(o.dur ?? 0.8, TRAJET);
+    const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
+    if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
+    await hoverAt(ta, loc, { ...o, dur }); dernier = ta;
+    const f = Math.ceil((ta + PAUSE + 0.02) * 30) / 30;
+    await at(f - 0.03);
+    const b = await loc.boundingBox();
+    ANC(+(f - 0.026).toFixed(3));
+    await loc.click({ position: { x: b.width * (o.ox ?? 0.5), y: b.height * (o.oy ?? 0.5) }, delay: 70, timeout: 15000 });
+    await attendre(); await cartesPretes();
+    await peint(); ANC(+(f - 0.003).toFixed(3));
+    return +(f - 0.026).toFixed(3);
+  }
   async function nettoyer() {
     await P().evaluate(() => {
       const f = () => {
@@ -54,14 +94,15 @@ module.exports = (M) => {
       .catch(() => log('cartes pas toutes prêtes'));
     await sleep(M.DEBUG ? 300 : 700);
   }
-  /** défilement doux du conteneur du tableau de bord ; y = 'bas' pour aller tout en bas */
+  /** défilement doux du conteneur du tableau de bord ; y = 'bas' pour aller tout en bas, 'titre:<texte>' pour amener ce
+   *  titre de section à 400 px du haut (en mode édition, 'bas' descend dans les rangées vides ajoutées par Metabase) */
   async function defiler(y, dur = 1.0) {
     await P().evaluate(async ([y, dur]) => {
       const d = document.querySelector('[data-testid=dashcard]'); let e = d;
       while (e && !(e.scrollHeight > e.clientHeight + 10 && getComputedStyle(e).overflowY !== 'visible')) e = e.parentElement;
       if (!e) e = document.scrollingElement;
       let cible = y === 'bas' ? e.scrollHeight - e.clientHeight : y;
-      if (typeof y === 'string' && y.startsWith('titre:')) {   // amène le titre de section donné à 400 px du haut
+      if (typeof y === 'string' && y.startsWith('titre:')) {
         const h = [...document.querySelectorAll('[data-testid=dashcard]')].find(c => c.textContent.trim() === y.slice(6));
         cible = e.scrollTop + h.getBoundingClientRect().top - 400;
       }
@@ -70,57 +111,54 @@ module.exports = (M) => {
       await new Promise(r => { const f = (n) => { const p = Math.min(1, (n - t0) / (dur * 1000)); const q = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; e.scrollTop = y0 + (cible - y0) * q; p < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
     }, [y, M.DEBUG ? 0 : dur]);
   }
-  async function defilerA(t, y, dur = 1.0) { await at(t); anchor(t); await defiler(y, dur); await ancrePeinte(t + dur); }
-  async function garer(xy = REPOS) { await P().mouse.move(xy.x, xy.y, { steps: 8 }); }
-  async function edition(t) {
-    await clickAt(t, P().getByLabel('Modifier le tableau de bord'), { dur: 0.7, pause: 400 });
-    await P().getByText(/Vous êtes en train d.éditer ce tableau de bord/).first().waitFor({ timeout: 15000 });
-    await ancrePeinte(t + 0.15);
+  async function defilerA(t, y, dur = 1.0) { t = Math.max(t, dernier + 0.05); await at(t); ANC(t); await defiler(y, dur); await ancrePeinte(t + dur); }
+  /** curseur rangé hors du sujet pendant un plan de motion design : M.moveTo tient à jour la position connue du moteur
+   *  (page.mouse.move seul la laissait en arrière : saut du curseur au geste suivant, QA C1-C2) */
+  async function garer(t, xy) { await at(t); await M.moveTo(xy.x, xy.y, M.DEBUG ? 0.05 : 0.4); }
+  /** crayon ; titre = section à montrer aussitôt (l'édition remonte en haut de page : coupe sèche vers ce titre) */
+  async function edition(t, titre = null) {
+    const crayon = P().getByLabel('Modifier le tableau de bord');
+    const banniere = () => P().getByText(/Vous êtes en train d.éditer ce tableau de bord/).first().waitFor({ timeout: 15000 });
+    if (!titre) { const tc = await clic(t, crayon, { dur: 0.8 }); await banniere(); await ancrePeinte(tc + 0.2); return tc; }
+    return clicCoupe(t, crayon, { dur: 0.8 }, async () => { await banniere(); await sleep(400); await defiler('titre:' + titre, 0); await sleep(300); });
   }
   async function sauver(t) {
-    await clickAt(t, P().getByRole('button', { name: 'Sauvegarder', exact: true }).first(), { dur: 0.7, pause: 400 });
-    await P().getByLabel('Modifier le tableau de bord').waitFor({ timeout: 20000 });
-    await ancrePeinte(t + 0.15);
-    await cartesPretes();
-    await ancrePeinte(t + 0.8);
+    return clicCoupe(t, P().getByRole('button', { name: 'Sauvegarder', exact: true }).first(), { dur: 0.8 },
+      () => P().getByLabel('Modifier le tableau de bord').waitFor({ timeout: 20000 }));
   }
-  const panneau = () => P().getByRole('complementary');
   async function terminer(t) {
-    await clickAt(t, P().getByRole('button', { name: 'Terminé' }), { dur: 0.7, pause: 400 });
-    await ancrePeinte(t + 0.15);
+    return clicCoupe(t, P().getByRole('button', { name: 'Terminé' }), { dur: 0.8 });   // la grille d'édition se redessine
   }
   /** icône « Ajouter un filtre » d'un titre ou d'une question (mode édition) : survol, puis clic ; menu des types */
   async function iconeFiltre(ts, tc, loc) {
-    await hoverAt(ts, loc, { dur: 0.8, ox: 0.5, oy: 0.3 });
+    await survol(ts, loc, { dur: 0.8, ox: 0.5, oy: 0.3 });
     const ic = loc.getByLabel('Ajouter un filtre');
     await ic.waitFor({ timeout: 10000 });
-    await clickAt(tc, ic, { dur: 0.7, pause: 400 });
+    const c = await clic(tc, ic, { dur: 0.7 });
     await P().getByText('Texte ou catégorie', { exact: true }).waitFor({ timeout: 10000 });
-    await ancrePeinte(tc + 0.15);
+    await ancrePeinte(c + 0.15);
   }
   async function typeFiltre(t) {
-    await clickAt(t, P().getByText('Texte ou catégorie', { exact: true }), { dur: 0.7, pause: 400 });
+    const c = await clic(t, P().getByText('Texte ou catégorie', { exact: true }), { dur: 0.8 });
     await P().getByLabel('Libellé').waitFor({ timeout: 10000 });
-    await ancrePeinte(t + 0.15);
+    await ancrePeinte(c + 0.15);
   }
   async function libelle(t, texte) {
-    const champ = P().getByLabel('Libellé');
-    await clickAt(t, champ, { dur: 0.7, pause: 300 });
+    const c = await clic(t, P().getByLabel('Libellé'), { dur: 0.8 });
     await P().keyboard.press('ControlOrMeta+a');
-    anchor(t + 0.45);
+    ANC(c + 0.15);
     for (const ch of texte) { await P().keyboard.insertText(ch); if (!M.DEBUG) await sleep(70); }
     await P().evaluate(() => document.activeElement && document.activeElement.blur());
-    await ancrePeinte(t + 0.45 + texte.length * 0.075 + 0.1);
+    await ancrePeinte(c + 0.15 + texte.length * 0.075 + 0.1);
   }
   /** « Sélectionner… » d'une question (mode connexion), puis colonne « Catégorie » du produit */
   async function relier(to, tc, loc) {
-    const sel = loc.getByRole('button', { name: /Sélectionner/ });
-    await clickAt(to, sel, { dur: 0.8, pause: 400 });
+    const c1 = await clic(to, loc.getByRole('button', { name: /Sélectionner/ }), { dur: 0.8 });
     const opt = P().getByRole('dialog').getByRole('option', { name: 'Catégorie' }).first();
-    await opt.waitFor({ timeout: 10000 }); await ancrePeinte(to + 0.15);
-    await clickAt(tc, opt, { dur: 0.7, pause: 400 });
+    await opt.waitFor({ timeout: 10000 }); await ancrePeinte(c1 + 0.15);
+    const c2 = await clic(tc, opt, { dur: 0.7 });
     await loc.getByText('Produit.Catégorie').waitFor({ timeout: 10000 }).catch(() => log('colonne non reliée ?'));
-    await ancrePeinte(tc + 0.15);
+    await ancrePeinte(c2 + 0.15);
   }
 
   return {
@@ -131,7 +169,7 @@ module.exports = (M) => {
       await nettoyer();
       await cartesPretes();
       await defiler(0, 0);
-      await garer({ x: 800, y: 120 });
+      await M.moveTo(800, 120, 0.05);
       await sleep(500);
       anchor(0);
     },
@@ -139,39 +177,38 @@ module.exports = (M) => {
     // ------------------------------------------------------------------ 1. filtre de tableau de bord
     async tableau() {
       const page = P();
-      await hoverAt(W(6, /vente/, 3.5), carte('Ventes'), { dur: 1.0, ox: 0.04, oy: 0.5 });
-      await hoverAt(W(6, /clients/, 4.8), carte('Clients').first(), { dur: 0.9, ox: 0.04, oy: 0.5 });
+      await survol(W(6, /vente/, 3.5), carte('Ventes'), { dur: 1.0, ox: 0.04, oy: 0.5 });
+      await survol(W(6, /clients/, 4.8), carte('Clients').first(), { dur: 0.9, ox: 0.04, oy: 0.5 });
       await defilerA(W(6, /comparaison/, 5.5) - 0.5, 'bas', 1.1);
-      await hoverAt(W(6, /comparaison/, 5.5) + 0.8, carte('Comparer deux catégories'), { dur: 0.7, ox: 0.08, oy: 0.5 });
+      await survol(W(6, /comparaison/, 5.5) + 0.8, carte('Comparer deux catégories'), { dur: 0.7, ox: 0.08, oy: 0.5 });
       await defilerA(T(7, -0.1), 0, 1.0);
-      await hoverAt(W(7, /periode/, 0.8), filtre('Période'), { dur: 0.8, ox: 0.3 });
+      await survol(W(7, /periode/, 0.8), filtre('Période'), { dur: 0.8, ox: 0.3 });
       await shot('periode');
-      await clickAt(W(8, /ouvre/, 0.4), filtre('Période'), { dur: 0.5, pause: 300, ox: 0.6 });
+      const c1 = await clic(W(8, /ouvre/, 0.4), filtre('Période'), { dur: 0.6, ox: 0.6 });
       const iv = page.getByLabel('Intervalle');
-      await iv.waitFor(); await ancrePeinte(W(8, /ouvre/, 0.4) + 0.15);
-      await clickAt(W(8, /passe/, 1.2), iv, { dur: 0.7, pause: 300 });
-      await iv.selectText();
-      await at(W(8, /^6|six/, 2.4)); anchor(W(8, /^6|six/, 2.4));
+      await iv.waitFor(); await ancrePeinte(c1 + 0.15);
+      const c2 = await clic(W(8, /passe/, 1.2), iv, { dur: 0.7 });
+      await iv.selectText(); ANC(c2 + 0.1);
+      const t6 = Math.max(W(8, /^6|six/, 2.4), c2 + 0.3);
+      await at(t6); ANC(t6);
       await page.keyboard.insertText('6');
-      await ancrePeinte(W(8, /^6|six/, 2.4) + 0.1);
+      await ancrePeinte(t6 + 0.1);
       await shot('six');
       const maj = page.getByRole('button', { name: 'Mettre à jour le filtre' });
-      await clickAt(W(9, /mettre/, 0.3), maj, { dur: 0.9, pause: 400 });
-      await ancrePeinte(W(9, /mettre/, 0.3) + 0.15);
-      await cartesPretes(); await ancrePeinte(W(9, /mettre/, 0.3) + 1.0);
-      await hoverAt(W(9, /questions/, 2.0), null, { xy: { x: 1000, y: 560 }, dur: 0.9 });
+      await clicCoupe(W(9, /mettre/, 0.3), maj, { dur: 0.9 });
+      await survol(W(9, /questions/, 2.0), null, { xy: { x: 1000, y: 560 }, dur: 0.9 });
       await defilerA(W(9, /section/, 4.0) - 0.6, 'bas', 1.3);
       await shot('six_mois_bas');
       await defilerA(T(10, 0.6), 0, 1.2);
-      await hoverAt(T(10, 2.2), filtre('Période'), { dur: 0.9, ox: 0.3 });
-      await at(T(11, -0.6)); await garer({ x: 800, y: 120 });
+      await survol(T(10, 2.2), filtre('Période'), { dur: 0.9, ox: 0.3 });
+      await garer(T(11, 0.3), { x: 800, y: 120 });   // sous le plan B (fondu d'entrée fini à T(11) − 0,05)
     },
 
     // ------------------------------------------------------------------ 2. filtre de section (titre « Ventes »)
     async section() {
       const page = P();
-      await edition(W(14, /crayon/, 1.4));
-      await garer({ x: 1200, y: 240 });
+      const te = await edition(W(14, /crayon/, 1.4));
+      await survol(te + 0.9, null, { xy: { x: 1200, y: 240 }, dur: 0.7 });   // hors des questions (infobulles)
       await iconeFiltre(W(15, /survole/, 0.4) + 0.2, W(15, /ajouter/, 3.4), carte('Ventes'));
       await shot('menu_types');
       await typeFiltre(W(16, /texte/, 1.2));
@@ -181,27 +218,24 @@ module.exports = (M) => {
       await relier(W(17, /deux/, 1.0), W(17, /section/, 2.0) + 0.1, c1);
       await relier(W(17, /chacune/, 3.0) + 0.2, W(17, /categorie/, 4.8) + 0.2, c2);
       await shot('relie');
-      await hoverAt(W(18, /clients/, 1.0), carte('Nouveaux clients par mois').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
-      await hoverAt(W(18, /lien/, 2.6), carte('Clients par source').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
+      await survol(W(18, /clients/, 1.0), carte('Nouveaux clients par mois').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
+      await survol(W(18, /lien/, 2.6), carte('Clients par source').getByRole('button', { name: /Sélectionner/ }), { dur: 0.9, oy: 1.6 });
       await terminer(W(19, /termine/, 0.2));
       await sauver(W(19, /sauvegard/, 1.2));
       await shot('sauve');
       const fc = filtre('Catégorie');
-      await hoverAt(W(20, /titre/, 1.4), fc, { dur: 0.9, ox: 0.5 });
-      await clickAt(W(20, /titre/, 1.4) + 0.7, fc, { dur: 0.3, pause: 300 });
+      const c3 = await clic(W(20, /titre/, 1.4) + 0.5, fc, { dur: 0.9, ox: 0.5 });
       const giz = page.getByRole('dialog').getByText('Gizmo', { exact: true });
-      await giz.waitFor(); await ancrePeinte(W(20, /titre/, 1.4) + 0.85);
-      await clickAt(W(20, /gizmo|guizmo/, 3.0), giz, { dur: 0.8, pause: 400 });
-      await ancrePeinte(W(20, /gizmo|guizmo/, 3.0) + 0.1);
-      await clickAt(W(21, /ajouter/, 0.6), page.getByRole('button', { name: 'Ajouter un filtre' }), { dur: 0.8, pause: 400 });
-      await ancrePeinte(W(21, /ajouter/, 0.6) + 0.15);
-      await cartesPretes(); await ancrePeinte(W(21, /ajouter/, 0.6) + 0.9);
+      await giz.waitFor(); await ancrePeinte(c3 + 0.15);
+      const c4 = await clic(W(20, /gizmo|guizmo/, 3.0), giz, { dur: 0.8 });
+      await ancrePeinte(c4 + 0.1);
+      await clicCoupe(W(21, /ajouter/, 0.6), page.getByRole('button', { name: 'Ajouter un filtre' }), { dur: 0.8 });
       await shot('gizmo');
-      await hoverAt(W(21, /ventes/, 2.6), null, { xy: { x: 800, y: 390 }, dur: 0.9 });
-      await hoverAt(W(22, /client/, 0.6), null, { xy: { x: 800, y: 700 }, dur: 0.9 });
-      await hoverAt(W(22, /periode/, 2.5), filtre('Période'), { dur: 0.9, ox: 0.3 });
-      await hoverAt(W(22, /cumulent/, 5.0) - 0.4, fc, { dur: 0.9, ox: 0.3 });
-      await at(T(23, -0.6)); await garer({ x: 800, y: 120 });
+      await survol(W(21, /ventes/, 2.6), null, { xy: { x: 800, y: 390 }, dur: 0.9 });
+      await survol(W(22, /client/, 0.6), null, { xy: { x: 800, y: 700 }, dur: 0.9 });
+      await survol(W(22, /periode/, 2.5), filtre('Période'), { dur: 0.9, ox: 0.3 });
+      await survol(W(22, /cumulent/, 5.0) - 0.4, fc, { dur: 0.9, ox: 0.3 });
+      await garer(T(23, 0.3), { x: 800, y: 120 });
     },
 
     // ------------------------------------------------------------------ 3. filtre de question (comparaison)
@@ -209,36 +243,31 @@ module.exports = (M) => {
       const page = P();
       await defilerA(T(25, 0.3), 'bas', 1.2);
       const gauche = carte(MOIS, 1), droite = carte(MOIS, 2);
-      await hoverAt(W(25, /gauche/, 3.2), gauche, { dur: 1.0, ox: 0.3, oy: 0.5 });
-      await hoverAt(W(25, /propre/, 4.5), filtre('Catégorie 1'), { dur: 0.9, ox: 0.4 });
+      await survol(W(25, /gauche/, 3.2), gauche, { dur: 1.0, ox: 0.3, oy: 0.5 });
+      await survol(W(25, /propre/, 4.5), filtre('Catégorie 1'), { dur: 0.9, ox: 0.4 });
       await shot('gauche');
-      await hoverAt(W(26, /droite/, 1.0), droite, { dur: 1.0, ox: 0.4, oy: 0.5 });
-      await defilerA(W(26, /modifie/, 1.8) - 0.6, 0, 0.9);
-      await edition(W(26, /modifie/, 1.8) + 0.9);
-      await garer({ x: 1200, y: 400 });
-      await defilerA(W(26, /survole/, 4.0) - 0.4, 'titre:Comparer deux catégories', 1.0);
+      await survol(W(26, /droite/, 1.0), droite, { dur: 1.0, ox: 0.4, oy: 0.5 });
+      await edition(W(26, /edition/, 2.2), 'Comparer deux catégories');   // en-tête (crayon) visible en bas de page
       const dEd = page.getByTestId('dashcard').nth(8);
       await iconeFiltre(W(26, /question/, 4.6) + 0.5, W(26, /ajouter/, 6.0) + 0.2, dEd);
       await typeFiltre(W(27, /texte/, 0.2) + 0.1);
       await libelle(W(27, /nomme/, 2.0), 'Catégorie 2');
-      await hoverAt(W(28, /propre/, 1.6), page.getByText(/ne peut se connecter qu.à sa propre carte/).first(), { dur: 1.0, ox: 0.6 });
+      await survol(W(28, /propre/, 1.6), page.getByText(/ne peut se connecter qu.à sa propre carte/).first(), { dur: 1.0, ox: 0.6 });
       await relier(W(28, /choisis/, 3.3), W(28, /categorie/, 4.6) + 0.2, dEd);
       await shot('q_relie');
       await terminer(W(29, /termine/, 0.2));
-      await sauver(W(29, /sauvegard/, 1.2));
-      await defilerA(W(29, /sauvegard/, 1.2) + 1.3, 'bas', 1.0);
+      const ts = await sauver(W(29, /sauvegard/, 1.2));
+      await defilerA(ts + 1.0, 'bas', 1.0);
       const f2 = filtre('Catégorie 2');
-      await clickAt(W(30, /droite/, 1.0), f2, { dur: 0.9, pause: 400, ox: 0.5 });
+      const c1 = await clic(W(30, /droite/, 1.0), f2, { dur: 0.9, ox: 0.5 });
       const wid = page.getByRole('dialog').getByText('Widget', { exact: true });
-      await wid.waitFor(); await ancrePeinte(W(30, /droite/, 1.0) + 0.15);
-      await clickAt(W(30, /widget/, 2.2), wid, { dur: 0.8, pause: 400 });
-      await ancrePeinte(W(30, /widget/, 2.2) + 0.1);
-      await clickAt(W(30, /widget/, 2.2) + 1.3, page.getByRole('button', { name: 'Ajouter un filtre' }), { dur: 0.8, pause: 400 });
-      await ancrePeinte(W(30, /widget/, 2.2) + 1.45);
-      await cartesPretes(); await ancrePeinte(W(30, /widget/, 2.2) + 2.2);
+      await wid.waitFor(); await ancrePeinte(c1 + 0.15);
+      const c2 = await clic(W(30, /widget/, 2.2), wid, { dur: 0.8 });
+      await ancrePeinte(c2 + 0.1);
+      await clicCoupe(c2 + 1.3, page.getByRole('button', { name: 'Ajouter un filtre' }), { dur: 0.8 });
       await shot('widget');
-      await hoverAt(W(31, /cote/, 1.5), null, { xy: { x: 800, y: 300 }, dur: 1.0 });
-      await at(T(32, -0.6)); await garer({ x: 800, y: 120 });
+      await survol(W(31, /cote/, 1.5), null, { xy: { x: 800, y: 300 }, dur: 1.0 });
+      await garer(T(32, 0.3), { x: 800, y: 120 });
       const FIN = M.cfg.montage.duree; await at(FIN - 0.5); anchor(FIN - 0.5);
     },
   };

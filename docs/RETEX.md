@@ -4181,7 +4181,7 @@ sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise
 1:07) n'expliquait ni le sujet ni l'utilité. Refaire au moins 2 min, didactique : filtrer tout le tableau de bord, une
 **portion** (filtre de titre = filtre de section), ou une seule **question** ; ne jamais dire « carte » ; un peu de
 motion design. Projet `projets/filtres-tableau-section-question/`, Metabase **v0.65.9.1** (`i18n/actuel` mis à jour),
-vidéo 3:27 habillée (voix 3:22, 36 répliques, ≈ 2 750 caractères ElevenLabs, dont 2 répliques reformulées).
+vidéo 3:27 habillée (voix 3:22, 36 répliques, ≈ 2 850 caractères ElevenLabs, dont 3 répliques reformulées).
 
 **Ce qui a marché**
 - **Un exemple qui rend chaque niveau nécessaire** : tableau de bord « Suivi commercial » en trois sections. La
@@ -4209,6 +4209,24 @@ vidéo 3:27 habillée (voix 3:22, 36 répliques, ≈ 2 750 caractères ElevenLab
    la phrase (pas de relance à l'identique), régénéré une fois, puis contrôlé par transcription.
 5. Deux questions comparées côte à côte gardent chacune leur échelle verticale (6 000 contre 9 000) : la voix ne
    compare que l'allure des courbes.
+6. **Règle 7 et méthode « voix d'abord »** (QA indépendante, 1ʳᵉ passe : À CORRIGER) : avec `clickAt(t)` posé sur le
+   mot, puis `ancre(t + 0,15)` juste après, la pause réelle de 0,4 s avant l'appui est comprimée à ~0,1 s ; et quand
+   deux gestes sont trop proches dans la voix, `ancreDepart` est sautée (ancres non monotones) et le montage accélère le
+   trajet (700-1 200 px en 0,2-0,5 s). Correctif dans `scenes.js` : `clic(t)` = appui à t, arrivée à t − 0,4, trajet
+   ≥ 0,6 s, **décalé plus tard** s'il ne reste pas la place d'un trajet complet depuis la dernière ancre (le scénario
+   tient lui-même cette « dernière ancre ») ; même règle pour `survol(t)`. Décalages obtenus : 0,07 à 1,1 s.
+7. `page.mouse.move` pour « garer » le curseur ne met pas à jour la position connue du moteur (`cur`) : le geste
+   suivant repart de l'ancienne position (téléportation à l'image) et le curseur visible s'écarte seul. Utiliser
+   `M.moveTo` (exposé par le moteur), et garer **sous** un plan de motion design, après son fondu d'entrée.
+8. **Coupe sèche au lieu d'une page en chargement** (après « Sauvegarder », « Terminé », « Ajouter un filtre »,
+   « Mettre à jour le filtre », et le crayon quand l'édition remonte en haut de page) : `montage.ecart_ancres_min`
+   = 0,02 et deux ancres **à 0,023 s d'écart encadrant l'instant d'une image** (30 i/s), la première posée juste
+   **avant** l'appui (après l'appui, Metabase a déjà vidé la page : 1-2 images blanches), la seconde quand les questions
+   sont prêtes. Pièges : un écart d'exactement 0,02 est ignoré par `composer.py` (il faut le dépasser strictement), et
+   une ancre posée après `loc.click()` arrive trop tard. Contrôle : différence d'image à image sur toute la vidéo
+   (96×54, gris) → plus aucun aller-retour isolé.
+9. Réplique 26 : Whisper medium entendait encore « tabou de bord » (small : « tableau ») ; reformulée sans
+   « tableau de bord » (« je passe en mode édition »), une génération, transcription propre avec les deux modèles.
 
 **Intégration** : ancien fichier retiré (`git rm`), nouveau « 17 - Filtres Metabase à 3 niveaux - tableau de bord,
 section, question.mp4 », miniature `miniatures/1-debutant/17.png` (« Filtres / à 3 niveaux »), `playlists.json` (titre,

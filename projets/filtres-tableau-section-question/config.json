@@ -186,10 +186,10 @@
      115.52
     ],
     "type": "etiquette",
-    "x": 1180,
-    "y": 470,
+    "x": 130,
+    "y": 207,
     "texte": "filtrées : Gizmo",
-    "taille": 34
+    "taille": 30
    },
    {
     "t": [
@@ -219,10 +219,10 @@
      115.52
     ],
     "type": "etiquette",
-    "x": 1180,
-    "y": 790,
+    "x": 130,
+    "y": 527,
     "texte": "inchangées",
-    "taille": 34
+    "taille": 30
    },
    {
     "t": [
@@ -248,7 +248,10 @@
    }
   ],
   "annotations_style": {
-   "fondu": 0.25
-  }
+   "fondu": 0.25,
+   "fond": "#163D6B",
+   "texte": "#FFFFFF"
+  },
+  "ecart_ancres_min": 0.02
  }
 }
