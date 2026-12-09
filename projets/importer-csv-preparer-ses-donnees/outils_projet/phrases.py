@@ -103,8 +103,8 @@ PHRASES = [
  ('asavoir', "VRAI et FAUX restent du texte. Pour une colonne vrai-faux, écrivez true et false, ou 1 et 0.",
   "Les VRAI et FAUX d'Excel restent du texte. Pour une colonne vrai-faux, écrivez true et false, en anglais, ou un et zéro.",
   'carte 2 : VRAI/FAUX → Texte ; true/false, 1/0 → Vrai/faux', 0),
- ('asavoir', "Enfin, un fichier .xlsx n'est pas accepté : un CSV, de 50 Mo au plus.",
-  "Enfin, un fichier Excel n'est pas accepté tel quel : un CSV, de cinquante mégaoctets au plus.",
+ ('asavoir', "Enfin, un fichier .xlsx n'est pas accepté : un CSV, de 50 Mo maximum.",
+  "Enfin, un fichier Excel n'est pas accepté tel quel : un CSV, de cinquante mégaoctets maximum.",
   'carte 3 : .xlsx ✗ ; .csv ✓ ; 50 Mo', 0),
  # ---------------------------------------------------------------- résumé (animation)
  ('recap', "En résumé : une ligne d'en-tête, des dates en année-mois-jour, des nombres sans symbole avec le séparateur de votre Metabase, et des cellules vides quand une valeur manque.", None,

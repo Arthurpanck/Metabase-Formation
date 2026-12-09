@@ -51,12 +51,12 @@ coupes = {'essai': T(6, -0.5), 'regles': T(10, -0.5), 'tableur': T(19, -0.4), 'i
 fin = F(42, 1.5) + 3
 t_essai = min(W(6, 'administrateur', 0, 0.2), T(7, -3.0))      # = scenes.js (clic sur l'icône d'import)
 t_import = W(30, 'importe', 0, 0.1)
-t_ajout = W(35, 'icone', 0, 0.1)
+t_ajout = W(35, 'janvier', 0, 0.3)   # = scenes.js (completer, tI)
 t_ajout2 = T(37, 0.1)
 Z = [
     plein(0.03, coupes['essai']),
     zoom(t_essai + 0.2, t_essai + 2.3, DIALOGUE, 0.4, 0.4),                     # fenêtre « Ouvrir » : Téléchargements
-    zoom(W(8, 'tete', 0, -0.4), F(8, -0.3), (240, 143, 1.6)),                    # en-têtes « Unnamed Column », valeurs en texte
+    zoom(W(8, 'tete', 0, -0.4), F(8, -0.3), (480, 143, 1.4)),                    # en-têtes « Unnamed Column », valeurs en texte (« 25,68 € » dans le cadre)
     plein(coupes['regles'], coupes['tableur'] + 1.0),                            # règles (puis plan LibreOffice par-dessus)
     zoom(t_import + 0.2, t_import + 2.0, DIALOGUE, 0.4, 0.4),                   # fenêtre « Ouvrir » : Documents/Ventes
     zoom(T(32, -0.3), F(32, -0.1), (288, 171, 1.5)),                             # en-têtes, dates, montants
@@ -77,7 +77,7 @@ lo_zooms = [
     zoom(W(23, 'montants', 0, 1.2), W(23, 'symbole', 0, -0.4), (650, 600, 1.5), 0.4, 0.4),
     zoom(W(24, 'remise', 0, 1.1), W(24, 'remise', 0, 3.0), (650, 600, 1.5), 0.4, 0.4),
     zoom(W(25, 'rechercher', 0, 0.3), F(25, -0.1), (1000, 300, 1.4), 0.5, 0.4), # « Rechercher & remplacer »
-    zoom(W(27, 'Enregistrer', 0, 1.2), W(27, 'confirme', 0, 1.6), (720, 420, 1.3), 0.5, 0.4),   # boîte « Enregistrer »
+    zoom(W(27, 'enregistrer', 1, 0.6), W(27, 'confirme', 0, 1.6), (720, 420, 1.3), 0.5, 0.4),   # boîte « Enregistrer »
     zoom(W(27, 'confirme', 0, 2.0), F(28, 0.3), (700, 420, 1.5), 0.4, 0.4),     # « Export de fichiers texte »
 ]
 for a, b in zip(lo_zooms, lo_zooms[1:]):

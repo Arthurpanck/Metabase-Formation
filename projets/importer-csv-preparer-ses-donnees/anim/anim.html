@@ -341,7 +341,7 @@ pastille($('a2_bool'), 'bool'); pastille($('a2_bool2'), 'bool');
 ['ty_date', 'ty_texte', 'ty_nombre', 'ty_bool'].forEach(i => $(i).classList.add('cache'));
 
 // ---------- feuille simulée (règles) ----------
-const COLS = [['N° commande', 170, ''], ['Date', 150, 'd'], ['Client', 180, ''], ['Montant', 200, 'd'], ['Remise', 150, 'd']];
+const COLS = [['N° commande', 170, ''], ['Date', 150, 'd'], ['Client', 160, ''], ['Montant', 250, 'd'], ['Remise', 150, 'd']];
 const L = ['A', 'B', 'C', 'D', 'E'];
 $('lettres').innerHTML = COLS.map((c, i) => `<span style="width:${c[1]}px">${L[i]}</span>`).join('') + '<span style="flex:1;border:0"></span>';
 const H = 44, Y0 = 34;
@@ -372,14 +372,16 @@ function replacer() {   // les rangs visibles remontent sous les lettres
   RANGS.forEach(r => { const e = $(r.id); if (!e.classList.contains('parti')) { e.style.top = (Y0 + k * H) + 'px'; k++; } });
 }
 const col = (j) => document.querySelectorAll(`#rangs .c[data-col="${j}"]`);
-function changer(j, flash = true) { col(j).forEach(c => { if (c.querySelector('.v.b')) { c.classList.add('chg'); if (flash) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } } }); }
-function puceCol(j, t, ko = false) {   // pastille de type posée sur l'en-tête de colonne
+function changer(j, flash = true) { col(j).forEach(c => { if (c.querySelector('.v.b') && !c.classList.contains('na')) {   // N/A : corrigé à la règle 6 seulement
+ c.classList.add('chg'); if (flash) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } } }); }
+function puceCol(j, t, ko = false, garder = false) {   // pastille de type posée sur l'en-tête de colonne (garder : le nom reste lisible, pastille à gauche)
   const ent = document.querySelector(`#r_entete .c[data-col="${j}"]`);
   let p = ent.querySelector('.puce-col');
   if (!p) { p = document.createElement('span'); p.className = 'puce-col'; ent.style.overflow = 'visible'; ent.appendChild(p); }
   p.innerHTML = `<span class="type cache"></span>`;
   const s = p.firstChild; pastille(s, t, ko); s.classList.add('cache');
-  p.style.right = '6px'; p.style.top = '5px'; ent.querySelectorAll('.v').forEach(v => v.style.opacity = 0);
+  p.style.top = '5px';
+  if (garder) { p.style.left = '6px'; p.style.right = ''; } else { p.style.right = '6px'; ent.querySelectorAll('.v').forEach(v => v.style.opacity = 0); }
   requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('cache')));
 }
 const REGLES = [
@@ -419,7 +421,7 @@ const E = {
   r2_ko: () => bulle('b_texte'),
   r3: () => { bulle(null); regle(3); changer(3); },
   r3_entete: () => { const c = document.querySelector('#r_entete .c[data-col="3"]'); c.classList.add('chg', 'flash'); },
-  r3_puce: () => puceCol(3, 'nombre'),
+  r3_puce: () => puceCol(3, 'nombre', false, true),
   r4: () => { regle(4); bulle('b_sep'); },
   r4_piege: () => bulle('b_piege'),
   r5: () => { regle(5); bulle('b_pct'); changer(4); },

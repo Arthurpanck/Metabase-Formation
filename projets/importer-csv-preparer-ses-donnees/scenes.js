@@ -379,14 +379,15 @@ module.exports = (M) => {
       await coupe(T(35, -0.5), async () => { await ouvrirCollection(nomModele()); await moveTo(1000, 520, 0.05); });
       await shot('collection_3');
       await hoverAt(W(35, 'ajoute', 0, 0.1), iconeImport(), { dur: 1.0 });
-      await importer(W(35, 'icone', 0, 0.1), W(35, 'icone', 0, 1.0), W(35, 'icone', 0, 1.8), 'Téléchargements', TELECH, 1, DON('brut/Ventes-2025-01.csv'));
+      const tI = W(35, 'janvier', 0, 0.3);   // la fenêtre de destination doit être là sur « ajoutez à un modèle »
+      await importer(tI, tI + 0.9, tI + 1.6, 'Téléchargements', TELECH, 1, DON('brut/Ventes-2025-01.csv'));
       await page.getByText(/Sélectionner la destination/).first().waitFor({ timeout: 15000 });
-      await sleep(300); anchor(W(35, 'icone', 0, 2.2));
+      await sleep(300); anchor(tI + 2.0);
       await shot('destination');
       const radio = (n) => dlg().getByRole('radio', { name: n });
-      await clickAt(Math.max(W(35, 'ajoutez', 0, 0.2), W(35, 'icone', 0, 2.9)), radio(/Ajouter à un modèle/), { dur: 0.7 });
+      await clickAt(Math.max(W(35, 'ajoutez', 0, 0.2), tI + 2.7), radio(/Ajouter à un modèle/), { dur: 0.7 });
       await shot('ajouter');
-      await hoverAt(Math.max(W(35, 'Remplacer', 0, 0.2), W(35, 'icone', 0, 3.8)), radio(/Remplacer les données/), { dur: 0.7 });
+      await hoverAt(Math.max(W(35, 'Remplacer', 0, 0.2), tI + 3.6), radio(/Remplacer les données/), { dur: 0.7 });
       const ajouter = () => dlg().getByRole('button', { name: 'Ajouter au modèle' });
       await clickAt(Math.max(W(35, 'complet', 0, 0.3), T(36, -0.9)), ajouter(), { dur: 0.8 });
       // erreur : message dans la barre d'état des imports
