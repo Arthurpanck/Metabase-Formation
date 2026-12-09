@@ -46,3 +46,10 @@ python3 outils/montage/rendu_parallele.py --projet projets/from-xlookup-to-datab
 5. Question SQL ouverte sur son titre (« Commandes + Produits, jointure SQL ») et non sur le bandeau « Started from … » ; en-têtes du résultat SQL en minuscules (noms PostgreSQL bruts : `id_commande`, `total`…).
 6. Coupe franche à 118,6 s au lieu du fondu enchaîné de 0,75 s ; pas de curseur sur le passage SQL.
 7. « 165,5 » (et non « 165,50 ») dans les totaux, comme Metabase et l'original.
+
+## Section « types de jointure » (décembre 2026)
+La vidéo de la playlist Intermédiaire (n° 05, `videos_fr_entreprise/2-intermediaire/`) a reçu une section de 129 s sur
+les types de jointure (motion design + démonstration réelle du sélecteur de type dans l'éditeur), insérée à 3:14, et une
+réplique de transition à 2:59 : 3:30 → 5:39. Tout est dans le sous-dossier [`types-jointures/`](types-jointures/)
+(données : commande 11 ajoutée **uniquement** pour la section ; ce projet-ci reste à 10 commandes). Rapport :
+`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT.md`.

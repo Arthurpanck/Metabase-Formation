@@ -81,7 +81,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
 | [1-debutant/](1-debutant/) | Débutant | 26 | 85:44 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 76:01 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 78:10 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)

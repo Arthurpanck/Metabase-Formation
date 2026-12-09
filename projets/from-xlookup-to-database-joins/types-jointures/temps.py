@@ -22,12 +22,27 @@ def duree(f):
                                 capture_output=True, text=True).stdout)
 
 
+TRIM = ('silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse,'
+        'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08,areverse')   # comme assembler_voix.py
+
+
+def rogne(clips, i):
+    """clip i rogné de ses silences (début et fin, 80 ms gardés) -> _trim/NN.wav (mots et durées mesurés sur ce fichier)"""
+    os.makedirs(os.path.join(clips, '_trim'), exist_ok=True)
+    dst = os.path.join(clips, '_trim', f'{i:02d}.wav')
+    if not os.path.exists(dst):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', os.path.join(clips, f'{i:02d}.mp3'), '-af', TRIM, '-ar', '44100', '-ac', '1', dst], check=True)
+    return dst
+
+
 def mots(clips):
+    import numpy as np
     from faster_whisper import WhisperModel
     m = WhisperModel('small', compute_type='int8')
     out = {}
     for i, r in enumerate(json.load(open(SCRIPT))['repliques'], 1):
-        segs, _ = m.transcribe(os.path.join(clips, f'{i:02d}.mp3'), language='fr', word_timestamps=True)
+        pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', rogne(clips, i), '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        segs, _ = m.transcribe(np.frombuffer(pcm, np.float32), language='fr', word_timestamps=True)
         out[r['id']] = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
         print(r['id'], ' '.join(w[0] for w in out[r['id']]))
     json.dump(out, open(os.path.join(ICI, 'mots.json'), 'w'), ensure_ascii=False, indent=0)
@@ -39,7 +54,7 @@ def plan(clips):
     t, debut, fin = DEBUT, {}, {}
     rep = sc['repliques']
     for i, r in enumerate(rep):
-        d = duree(os.path.join(clips, f'{i + 1:02d}.mp3'))
+        d = duree(rogne(clips, i + 1))
         # le clip commence par un court silence : l'attaque réelle est le 1er mot (Whisper)
         debut[r['id']] = round(t, 3)
         fin[r['id']] = round(t + d, 3)
@@ -70,5 +85,19 @@ def plan(clips):
     print(f'durée de la section {total:.2f} s ; motion 0-{D["debut"]:.2f} ; démo {D["debut"]:.2f}-{total:.2f} ({len(demo)} répliques)')
 
 
+def voix(clips):
+    """piste voix de la section : clips rognés posés à leur début (temps.json), normalisée à -16 LUFS -> argv[3]"""
+    tp = json.load(open(os.path.join(ICI, 'temps.json')))
+    rep = json.load(open(SCRIPT))['repliques']
+    entrees, filtres = [], []
+    for i, r in enumerate(rep, 1):
+        entrees += ['-i', rogne(clips, i)]
+        filtres.append(f'[{i - 1}]adelay={int(round(tp["debut"][r["id"]] * 1000))}:all=1[a{i}]')
+    f = ';'.join(filtres) + ';' + ''.join(f'[a{i}]' for i in range(1, len(rep) + 1)) + \
+        f'amix=inputs={len(rep)}:normalize=0,apad,atrim=0:{tp["duree"]},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[o]'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', f, '-map', '[o]', '-ac', '1', sys.argv[3]], check=True)
+    print('voix ->', sys.argv[3])
+
+
 if __name__ == '__main__':
-    {'mots': mots, 'plan': plan}[sys.argv[1]](sys.argv[2])
+    {'mots': mots, 'plan': plan, 'voix': voix}[sys.argv[1]](sys.argv[2])

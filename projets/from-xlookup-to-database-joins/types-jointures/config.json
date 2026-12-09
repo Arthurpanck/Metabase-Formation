@@ -13,14 +13,71 @@
  "chrome_ui_px": 87,
  "start": "/",
  "montage": {
-  "duree": 120.0,
+  "duree": 129.248,
   "fenetre_largeur": 1920,
   "fenetre_haut": 0,
-  "zoom_point_fixe": true,
-  "zooms": [],
-  "plans_originaux": [],
+  "fondu_fin": [
+   134.248,
+   135.248
+  ],
+  "zooms": [
+   [
+    83.424,
+    84.124,
+    87.024,
+    87.624,
+    520,
+    400,
+    1.5
+   ],
+   [
+    93.228,
+    93.828,
+    100.09,
+    100.59,
+    420,
+    430,
+    1.7
+   ],
+   [
+    111.021,
+    111.571,
+    113.531,
+    114.031,
+    420,
+    430,
+    1.7
+   ],
+   [
+    117.098,
+    117.798,
+    123.218,
+    123.318,
+    520,
+    390,
+    1.5
+   ]
+  ],
+  "plans_originaux": [
+   {
+    "debut": 0,
+    "fin": 73.955,
+    "fondu_entree": 0,
+    "fondu": 0,
+    "decalage": 0,
+    "source": "travail/tj/motion1.mp4"
+   },
+   {
+    "debut": 123.018,
+    "fin": 129.248,
+    "fondu_entree": 0,
+    "fondu": 0,
+    "decalage": -122.818,
+    "source": "travail/tj/motion2.mp4"
+   }
+  ],
   "cartes": [],
-  "_doc": "durée, zooms et plans_originaux (motion design) écrits par montage.py à partir de temps.json et zones.json"
+  "_doc": "écrit par montage.py (temps.json) : zooms en px CSS ; motion design = plans_originaux (anim/rendre.js), coupes franches ; pas de fondu de fin (la section est insérée dans la vidéo livrée)"
  },
  "voix": {
   "fournisseur": "ElevenLabs",

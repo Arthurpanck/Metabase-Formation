@@ -7,8 +7,10 @@
 <!-- Motion design de la section « types de jointure » (ajout de décembre 2026 à la vidéo Intermédiaire n° 05).
      Même style que ../../anim/anim.html (fond gris, feuilles blanches Arial, Venn bleu Commandes / saumon Produits,
      titres Lato 900 blancs ombrés). Rendu IMAGE PAR IMAGE : window.rendre(t) est une fonction pure du temps
-     (t = secondes depuis le début de la section), capturée par rendre.js ; les instants viennent de window.DATA.E
-     (calculés par temps.py à partir de la durée réelle de chaque réplique). Page 1600×900 CSS, capturée à ×1,2 = 1080p. -->
+     (t = secondes depuis le début de la section) ; instants des événements dans window.DATA.E (temps.py, calés sur les
+     mots de la voix : evenements.json). Textes : textes_fr.json (traducteur voyant). Page 1600×900 CSS, capturée à ×1,2.
+     Couleurs de sens : zone « Commandes seulement » du Venn = bleu (commande 11), « Produits seulement » = saumon
+     (produits 1, 3, 10), correspondances = liaisons vertes ; lignes sans correspondance cernées d'orange. -->
 <style>
 @font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
 @font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
@@ -17,35 +19,55 @@ html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; font-fam
   background: radial-gradient(ellipse at 50% 45%, #DADADA 0%, #CFCFCF 55%, #BDBDBD 100%); }
 .abs { position: absolute; }
 .titre { color: #fff; font-weight: 900; text-shadow: 0 3px 10px rgba(0,0,0,.28); white-space: nowrap; letter-spacing: .5px; }
+#haut { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 800px 0; }
 .feuille { position: absolute; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18); border-collapse: collapse; table-layout: fixed;
   font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 19px; color: #111; }
 .feuille td { height: 28px; padding: 0 8px; box-sizing: border-box; border: 1px solid #DADADA; white-space: nowrap; overflow: hidden;
   text-align: right; position: relative; }
-.feuille tr.t td { font-weight: 700; text-align: left; overflow: visible; border-color: #DADADA; height: 32px; }
+.feuille tr.t td { font-weight: 700; text-align: left; overflow: visible; height: 32px; }
 .feuille tr.t td + td { border-left-color: transparent; }
 .feuille tr.h td { font-style: italic; text-align: left; border-bottom: 2px solid #222; font-size: 17.5px; }
 .feuille td.g { text-align: left; }
-.res td { height: 26px; font-size: 17.5px; }
-.res tr.h td { font-size: 16px; }
-.res tr.bande td { height: 8px; padding: 0; border: none; }
-.vide { background: repeating-linear-gradient(135deg, #fff 0 6px, #EFEFEF 6px 12px); }
-#liens { position: absolute; inset: 0; pointer-events: none; }
-#liens path { fill: none; stroke-width: 3.5; stroke-linecap: round; }
-.carte { position: absolute; text-align: center; }
-.carte .nom { font-size: 34px; font-weight: 900; color: #2E353B; line-height: 40px; }
-.carte .sql { display: inline-block; margin-top: 10px; font-family: 'DejaVu Sans Mono', Menlo, monospace; font-size: 22px; font-weight: 700;
-  color: #fff; background: #2E353B; border-radius: 8px; padding: 6px 14px; }
-.compte { position: absolute; font-size: 30px; font-weight: 900; color: #fff; background: #2E353B; border-radius: 26px; padding: 8px 22px;
-  box-shadow: 0 3px 10px rgba(0,0,0,.22); white-space: nowrap; }
+.liseré { position: absolute; height: 6px; }
+#liens, #pointille { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+#liens path { fill: none; stroke: #18A860; stroke-linecap: round; }
+#pointille path { fill: none; stroke: #F08A24; stroke-width: 3.5; stroke-dasharray: 9 8; stroke-linecap: round; }
+.q { position: absolute; font-weight: 900; font-size: 60px; color: #F08A24; text-shadow: 0 2px 6px rgba(255,255,255,.5); }
+.cadre { position: absolute; border: 3.5px solid; border-radius: 6px; box-sizing: border-box; pointer-events: none; }
+.contour { position: absolute; border: 3px solid #F08A24; border-radius: 8px; box-sizing: border-box; pointer-events: none; }
+.croix { position: absolute; font-weight: 900; font-size: 44px; color: #F08A24; line-height: 1; }
 .bulle { position: absolute; font-size: 21px; font-weight: 700; color: #2E353B; background: #fff; border-radius: 10px; padding: 7px 14px;
   box-shadow: 0 2px 8px rgba(0,0,0,.2); white-space: nowrap; }
-.rep { position: absolute; width: 340px; height: 480px; top: 250px; background: #fff; border-radius: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.18);
-  text-align: center; box-sizing: border-box; padding: 26px 22px; }
-.rep .nom { font-size: 27px; font-weight: 900; color: #2E353B; margin-top: 16px; line-height: 32px; }
-.rep .sql { display: inline-block; margin-top: 12px; font-family: 'DejaVu Sans Mono', Menlo, monospace; font-size: 19px; font-weight: 700;
-  color: #fff; background: #2E353B; border-radius: 7px; padding: 5px 12px; }
-.rep .usage { font-size: 22px; color: #2E353B; margin-top: 22px; line-height: 30px; }
-.rep .n { font-size: 20px; color: #6A737B; margin-top: 16px; font-weight: 700; }
+/* résultat : lignes absolues (pour glisser d'un rang à l'autre) */
+#res { position: absolute; left: 470px; top: 446px; width: 710px; }
+#res .tete { position: relative; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+#res .ligne { position: absolute; left: 0; top: 0; width: 710px; height: 26px; display: flex; background: #fff; box-sizing: border-box;
+  font-family: Arial, 'Liberation Sans', Helvetica, sans-serif; font-size: 17.5px; color: #111; }
+#res .c { height: 26px; line-height: 25px; padding: 0 8px; box-sizing: border-box; border: 1px solid #DADADA; border-top: none; text-align: right;
+  white-space: nowrap; overflow: hidden; }
+#res .c.g { text-align: left; }
+#res .ent { display: flex; font-family: Arial, 'Liberation Sans', sans-serif; font-style: italic; font-size: 16px; border-bottom: 2px solid #222; }
+#res .ent div { height: 26px; line-height: 26px; padding: 0 8px; box-sizing: border-box; border: 1px solid #DADADA; border-bottom: none; }
+#res .tit { height: 32px; line-height: 32px; padding: 0 8px; font-family: Arial, 'Liberation Sans', sans-serif; font-weight: 700; font-size: 19px; }
+#res .bande { display: flex; height: 8px; }
+.vide { background: repeating-linear-gradient(135deg, #fff 0 6px, #E9E9E9 6px 12px); }
+.carte { position: absolute; left: 20px; top: 470px; width: 430px; text-align: center; }
+.carte .nom { font-size: 33px; font-weight: 900; color: #2E353B; line-height: 40px; margin-top: 6px; }
+.sql { display: inline-block; margin-top: 10px; font-family: 'DejaVu Sans Mono', Menlo, monospace; font-size: 22px; font-weight: 700;
+  color: #fff; background: #2E353B; border-radius: 8px; padding: 6px 14px; }
+.compte { position: absolute; left: 1206px; top: 480px; font-size: 32px; font-weight: 900; color: #fff; background: #2E353B; border-radius: 28px;
+  padding: 8px 24px; box-shadow: 0 3px 10px rgba(0,0,0,.22); white-space: nowrap; transform-origin: left center; }
+/* repère */
+.rep { position: absolute; left: 190px; width: 1220px; height: 138px; background: #fff; border-radius: 14px; box-shadow: 0 3px 12px rgba(0,0,0,.18);
+  transform-origin: center center; }
+.rep .besoin { position: absolute; left: 36px; top: 0; height: 138px; width: 470px; display: flex; align-items: center; font-size: 33px; font-weight: 700; color: #2E353B; line-height: 40px; }
+.rep .fl { position: absolute; left: 520px; top: 49px; }
+.rep .vn { position: absolute; left: 640px; top: 26px; }
+.rep .nom { position: absolute; left: 790px; top: 26px; font-size: 30px; font-weight: 900; color: #2E353B; white-space: nowrap; }
+.rep .sql { position: absolute; left: 790px; top: 70px; margin: 0; font-size: 18px; padding: 4px 10px; }
+.rep .defaut { position: absolute; left: 1010px; top: 72px; font-size: 18px; font-weight: 700; color: #fff; background: #3D7FD9; border-radius: 6px; padding: 4px 10px; }
+/* RECHERCHEX ≈ jointure externe gauche */
+.tot { position: absolute; left: 110px; top: 250px; }
 </style>
 </head>
 <body>
@@ -56,193 +78,301 @@ const CMD = [[1,4,2],[2,7,3],[3,5,2],[4,6,6],[5,8,5],[6,7,3],[7,4,5],[8,5,7],[9,
 const PROD = [[1,'Rustic Paper Wallet',29.46],[2,'Small Marble Shoes',70.08],[3,'Synergistic Granite Chair',35.39],[4,'Enormous Aluminum Shirt',73.99],
   [5,'Enormous Marble Wallet',82.75],[6,'Small Marble Hat',64.96],[7,'Aerodynamic Linen Coat',98.82],[8,'Enormous Steel Watch',65.89],
   [9,'Practical Bronze Computer',58.31],[10,'Mediocre Wooden Table',31.79]];
-const JAMAIS = [1, 3, 10];                 // produits jamais commandés
-const nb = v => (typeof v === 'number' && !Number.isInteger(v) ? v.toFixed(2) : String(v)).replace('.', ',');
-const BLEU = '#5B9FE6', SAUMON = '#F2A192', INTER = '#4C93E0', VERT = '#18A860';
-const TEINTE_CMD = '#D6E7FA', TEINTE_PROD = '#FBDDD6';
+const JAMAIS = [1, 3, 10];
+const nb = v => (typeof v === 'number' && !Number.isInteger(v) ? String(+v.toFixed(2)) : String(v)).replace('.', ',');
+const BLEU = '#5B9FE6', SAUMON = '#F2A192', INTER = '#4C93E0', ORANGE = '#F08A24';
 const D = window.DATA || {};
-const E = D.E || {};                       // instants (s) des événements, calculés par temps.py
+const E = D.E || {};
 const TX = Object.assign({
-  titre: 'Les types de jointure', commandes: 'Commandes', produits: 'Produits', resultat: 'Résultat',
+  titre: 'Les types de jointure', commandes: 'Commandes', produits: 'Produits', resultat: 'Résultat de la jointure',
   c_cmd: ['ID commande', 'ID produit', 'Quantité'], c_prod: ['ID produit', 'Nom', 'Prix'],
   c_res: ['ID commande', 'ID produit', 'Quantité', 'Nom', 'Prix'],
   bulle11: 'Produit 11 : absent de « Produits »', bulle_jamais: 'Jamais commandés',
-  lignes: n => n + ' lignes', repere: 'Laquelle choisir ?',
+  repere: 'Quelle jointure choisir ?', garder: 'Que voulez-vous garder ?', defaut: 'par défaut',
+  totaux: 'Totaux des commandes', c_tot: ['ID commande', 'Coût unitaire', 'Total commande'], na: '#N/A', rx: 'RECHERCHEX',
+  lignes: 'lignes',
   types: {
-    gauche: { nom: 'Jointure externe gauche', sql: 'LEFT JOIN', usage: 'Toutes les commandes, même sans produit connu', n: 11 },
-    interne: { nom: 'Jointure interne', sql: 'INNER JOIN', usage: 'Seulement ce qui correspond des deux côtés', n: 10 },
-    droite: { nom: 'Jointure externe droite', sql: 'RIGHT JOIN', usage: 'Tous les produits, même jamais commandés', n: 13 },
-    complete: { nom: 'Jointure externe complète', sql: 'FULL JOIN', usage: 'Tout, des deux côtés', n: 14 },
+    gauche: { nom: 'Jointure externe gauche', sql: 'LEFT JOIN', besoin: 'Toutes les commandes' },
+    interne: { nom: 'Jointure interne', sql: 'INNER JOIN', besoin: 'Seulement les lignes complètes' },
+    droite: { nom: 'Jointure externe droite', sql: 'RIGHT JOIN', besoin: 'Tous les produits' },
+    complete: { nom: 'Jointure externe complète', sql: 'FULL JOIN', besoin: 'Tout, pour comparer deux listes' },
   },
 }, D.textes || {});
-if (D.textes && D.textes.types) for (const k in TX.types) Object.assign(TX.types[k], D.textes.types[k] || {});
+const TYPES = ['gauche', 'interne', 'droite', 'complete'];
+const GARDE = { gauche: { g: 1, d: 0 }, interne: { g: 0, d: 0 }, droite: { g: 0, d: 1 }, complete: { g: 1, d: 1 } };
 
-// ---------------------------------------------------------------- outils de temps (fonction pure de t)
+// ---------------------------------------------------------------- temps (fonction pure de t)
 const clamp = x => Math.max(0, Math.min(1, x));
 const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 const out = p => 1 - Math.pow(1 - p, 3);
 let T = 0;
 const ev = n => (E[n] == null ? Infinity : E[n]);
-/** progression 0→1 de l'événement n (durée d), avec décalage dt */
 const pr = (n, d = .45, dt = 0) => clamp((T - ev(n) - dt) / d);
-/** entre deux événements : visible après a (fondu d'entrée), caché après b (fondu de sortie) */
 const vis = (a, b, d = .4) => Math.min(pr(a, d), b ? 1 - pr(b, d) : 1);
+const pulse = (n, d = .6) => { const p = pr(n, d); return p > 0 && p < 1 ? Math.sin(Math.PI * p) : 0; };
 const $ = id => document.getElementById(id);
 const el = (tag, cls, parent, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; (parent || $('scene')).appendChild(e); return e; };
 const css = (e, o) => { for (const k in o) e.style[k] = o[k]; };
+const opa = (e, o, dy = 0, dx = 0, s = null) => { e.style.opacity = o; e.style.visibility = o <= .001 ? 'hidden' : 'visible';
+  e.style.transform = `translate(${(1 - o) * dx}px, ${(1 - o) * dy}px)` + (s != null ? ` scale(${s})` : ''); };
 
-// ---------------------------------------------------------------- Venn (zones gardées en couleur, zones perdues en blanc)
-function venn(parent, w, garde) {   // garde = {g: bool, d: bool} (l'intersection est toujours gardée)
+function venn(parent, w, garde) {
   const s = 'http://www.w3.org/2000/svg', id = 'v' + Math.random().toString(36).slice(2, 8);
-  const svg = document.createElementNS(s, 'svg'); svg.setAttribute('viewBox', '0 0 180 125'); svg.setAttribute('width', w); svg.setAttribute('height', w * 125 / 180);
+  const svg = document.createElementNS(s, 'svg'); svg.setAttribute('viewBox', '-4 -4 188 133'); svg.setAttribute('width', w); svg.setAttribute('height', w * 133 / 188);
   svg.innerHTML = `<defs><clipPath id="${id}g"><circle cx="62" cy="62" r="55"/></clipPath></defs>
-    <circle class="zg" cx="62" cy="62" r="55" fill="${garde.g ? BLEU : '#fff'}"/>
-    <circle class="zd" cx="118" cy="62" r="55" fill="${garde.d ? SAUMON : '#fff'}"/>
-    <circle class="zi" cx="118" cy="62" r="55" fill="${INTER}" clip-path="url(#${id}g)"/>
+    <g class="cg"><circle cx="62" cy="62" r="55" fill="${garde.g ? BLEU : '#fff'}"/></g>
+    <g class="cd"><circle cx="118" cy="62" r="55" fill="${garde.d ? SAUMON : '#fff'}"/></g>
+    <circle cx="118" cy="62" r="55" fill="${INTER}" clip-path="url(#${id}g)"/>
     <circle cx="62" cy="62" r="55" fill="none" stroke="#111" stroke-width="5"/>
     <circle cx="118" cy="62" r="55" fill="none" stroke="#111" stroke-width="5"/>`;
-  parent.appendChild(svg); return svg;
+  parent.appendChild(svg); svg.style.overflow = 'visible'; return svg;
 }
-const GARDE = { gauche: { g: 1, d: 0 }, interne: { g: 0, d: 0 }, droite: { g: 0, d: 1 }, complete: { g: 1, d: 1 } };
 
-// ---------------------------------------------------------------- construction (une fois)
-const POS = { cmd: [40, 34], prod: [1110, 34] };
-const W_CMD = [135, 125, 120], W_PROD = [95, 255, 100];
+// ---------------------------------------------------------------- feuilles (dans #haut : grandes au début, réduites ensuite)
+const haut = el('div'); haut.id = 'haut';
+const POS = { cmd: [150, 40], prod: [1000, 40] }, W_CMD = [135, 125, 120], W_PROD = [95, 255, 100];
+const L_CMD = W_CMD.reduce((a, b) => a + b), L_PROD = W_PROD.reduce((a, b) => a + b);
 function feuille(id, titre, entetes, larg, lignes, gauche = []) {
-  const t = el('table', 'feuille'); t.id = 'f_' + id;
+  const t = el('table', 'feuille', haut); t.id = 'f_' + id;
   css(t, { left: POS[id][0] + 'px', top: POS[id][1] + 'px', width: larg.reduce((a, b) => a + b) + 'px' });
   let h = '<colgroup>' + larg.map(w => `<col style="width:${w}px">`).join('') + '</colgroup>';
   h += `<tr class="t"><td>${titre}</td>${entetes.slice(1).map(() => '<td></td>').join('')}</tr><tr class="h">${entetes.map(e => `<td>${e}</td>`).join('')}</tr>`;
-  lignes.forEach((l, r) => { h += `<tr data-r="${r}">` + l.map((v, c) => `<td class="${gauche.includes(c) ? 'g' : ''}" data-c="${c}">${nb(v)}</td>`).join('') + '</tr>'; });
+  lignes.forEach((l, r) => { h += `<tr data-r="${r}">` + l.map((v, c) => `<td class="${gauche.includes(c) ? 'g' : ''}">${nb(v)}</td>`).join('') + '</tr>'; });
   t.innerHTML = h; return t;
 }
 const fCmd = feuille('cmd', TX.commandes, TX.c_cmd, W_CMD, CMD);
 const fProd = feuille('prod', TX.produits, TX.c_prod, W_PROD, PROD, [1]);
+const lisCmd = el('div', 'liseré', haut); css(lisCmd, { left: POS.cmd[0] + 'px', top: (POS.cmd[1] - 6) + 'px', width: L_CMD + 'px', background: BLEU });
+const lisProd = el('div', 'liseré', haut); css(lisProd, { left: POS.prod[0] + 'px', top: (POS.prod[1] - 6) + 'px', width: L_PROD + 'px', background: SAUMON });
+// géométrie des lignes (sans transformation) : y du haut de la ligne r
+const Y0 = 40 + 32 + 28, HL = 28;          // titre 32, en-tête 28 (+ bordure)
+const yL = r => Y0 + r * HL;
 const ligne = (f, r) => f.querySelector(`tr[data-r="${r}"]`);
-const cellule = (f, r, c) => ligne(f, r).children[c];
+// liaisons vertes (commande -> produit)
+const NS = 'http://www.w3.org/2000/svg';
+const svgL = document.createElementNS(NS, 'svg'); svgL.id = 'liens'; svgL.setAttribute('width', 1600); svgL.setAttribute('height', 900); haut.appendChild(svgL);
+const LIENS = [];
+CMD.forEach(([o, p], r) => {
+  if (p > PROD.length) return;
+  const x1 = POS.cmd[0] + L_CMD + 4, y1 = yL(r) + HL / 2 + 2, x2 = POS.prod[0] - 4, y2 = yL(p - 1) + HL / 2 + 2;
+  const k = (r % 5) * 14 - 28;   // abscisses médianes décalées : les courbes ne se confondent pas
+  const path = document.createElementNS(NS, 'path');
+  path.setAttribute('d', `M${x1} ${y1} C${x1 + 200 + k} ${y1}, ${x2 - 200 + k} ${y2}, ${x2} ${y2}`);
+  svgL.appendChild(path); LIENS.push({ r, path });
+});
+// commande 11 : pointillé orange vers « ? »
+const svgP = document.createElementNS(NS, 'svg'); svgP.id = 'pointille'; svgP.setAttribute('width', 1600); svgP.setAttribute('height', 900); haut.appendChild(svgP);
+const pP = document.createElementNS(NS, 'path'); svgP.appendChild(pP);
+{ const x1 = POS.cmd[0] + L_CMD + 4, y1 = yL(10) + HL / 2 + 2, x2 = POS.prod[0] - 60, y2 = yL(10) + 30;
+  pP.setAttribute('d', `M${x1} ${y1} C${x1 + 160} ${y1}, ${x2 - 160} ${y2}, ${x2} ${y2}`); }
+const qm = el('div', 'q', haut, '?'); css(qm, { left: (POS.prod[0] - 52) + 'px', top: (yL(10) - 10) + 'px' });
+const cercle11 = el('div', 'contour', haut); css(cercle11, { left: (POS.cmd[0] + W_CMD[0] + 40) + 'px', top: (yL(10) + 1) + 'px', width: '82px', height: '27px', borderRadius: '14px' });
+const b11 = el('div', 'bulle', haut, TX.bulle11); css(b11, { left: (POS.prod[0] - 70) + 'px', top: (yL(10) + 62) + 'px' });
+// produits jamais commandés : contours + bulle
+const contoursP = JAMAIS.map(id => { const c = el('div', 'contour', haut); css(c, { left: (POS.prod[0] - 3) + 'px', top: (yL(id - 1) - 1) + 'px', width: (L_PROD + 6) + 'px', height: (HL + 3) + 'px' }); return c; });
+const bJam = el('div', 'bulle', haut, TX.bulle_jamais); css(bJam, { left: (POS.prod[0] + 120) + 'px', top: (yL(10) + 22) + 'px' });
+// cadres « toute la table »
+const cadreCmd = el('div', 'cadre', haut); css(cadreCmd, { borderColor: '#3D7FD9', left: (POS.cmd[0] - 7) + 'px', top: (Y0 - 4) + 'px', width: (L_CMD + 14) + 'px', height: (11 * HL + 9) + 'px' });
+const cadreProd = el('div', 'cadre', haut); css(cadreProd, { borderColor: '#E8735C', left: (POS.prod[0] - 7) + 'px', top: (Y0 - 4) + 'px', width: (L_PROD + 14) + 'px', height: (10 * HL + 9) + 'px' });
+const croix = el('div', 'croix', haut, '×'); css(croix, { left: (POS.cmd[0] - 40) + 'px', top: (yL(10) - 9) + 'px' });
 
-// liaisons : cellule « ID produit » d'une commande -> cellule « ID produit » du produit
-const svgL = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svgL.id = 'liens'; svgL.setAttribute('width', 1600); svgL.setAttribute('height', 900); $('scene').appendChild(svgL);
-const LIENS = CMD.map(([o, p], r) => {
-  if (p > PROD.length) return null;
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('stroke', VERT); svgL.appendChild(path);
-  return { r, pr: p - 1, path };
-}).filter(Boolean);
-function placerLiens() {
-  for (const L of LIENS) {
-    const a = cellule(fCmd, L.r, 1).getBoundingClientRect(), b = cellule(fProd, L.pr, 0).getBoundingClientRect();
-    const x1 = POS.cmd[0] + W_CMD.reduce((s, w) => s + w) + 4, y1 = a.top + a.height / 2, x2 = POS.prod[0] - 4, y2 = b.top + b.height / 2;
-    L.path.setAttribute('d', `M${x1} ${y1} C${x1 + 230} ${y1}, ${x2 - 230} ${y2}, ${x2} ${y2}`);
-    L.len = L.path.getTotalLength();
-    L.path.style.strokeDasharray = L.len;
-  }
+// ---------------------------------------------------------------- ouverture : titre + 4 pictogrammes
+const titre = el('div', 'abs titre', null, TX.titre); css(titre, { left: 0, right: 0, top: '585px', textAlign: 'center', fontSize: '62px' });
+const titreVenn = el('div', 'abs'); css(titreVenn, { left: 0, right: 0, top: '690px', textAlign: 'center' });
+const petitsVenn = TYPES.map(k => { const d = el('span', null, titreVenn); css(d, { display: 'inline-block', margin: '0 30px' }); venn(d, 140, GARDE[k]); return d; });
+
+// ---------------------------------------------------------------- cartes de type, compteur
+const cartes = {}, cartesVenn = {};
+for (const k of TYPES) {
+  const c = el('div', 'carte'); cartesVenn[k] = venn(c, 250, GARDE[k]);
+  el('div', 'nom', c, TX.types[k].nom); const s = el('div', 'sql', c, TX.types[k].sql); c.sql = s;
+  cartes[k] = c;
+}
+const compte = el('div', 'compte');
+
+// ---------------------------------------------------------------- résultat : lignes à rang variable
+const res = el('div'); res.id = 'res';
+const W_RES = [130, 115, 105, 265, 95];
+const tete = el('div', 'tete', res);
+el('div', 'tit', tete, TX.resultat);
+const bande = el('div', 'bande', tete); el('div', null, bande).style.cssText = `width:${W_RES[0] + W_RES[1] + W_RES[2]}px;background:${BLEU}`; el('div', null, bande).style.cssText = `width:${W_RES[3] + W_RES[4]}px;background:${SAUMON}`;
+const ent = el('div', 'ent', tete); TX.c_res.forEach((e, i) => { const d = el('div', null, ent, e); d.style.width = W_RES[i] + 'px'; });
+const Y_RES = 32 + 8 + 28;   // haut de la 1ʳᵉ ligne dans #res
+// lignes possibles : commandes 1-10 (complètes), commande 11 (sans produit), produits 1, 3, 10 (sans commande)
+const LR = [];
+function ligneRes(id, vals, type) {
+  const d = el('div', 'ligne', res);
+  vals.forEach((v, i) => { const c = el('div', 'c' + (i === 3 ? ' g' : '') + (v == null ? ' vide' : ''), d, v == null ? '' : nb(v)); c.style.width = W_RES[i] + 'px'; });
+  const L = { id, d, type }; LR.push(L); return L;
+}
+CMD.slice(0, 10).forEach(([o, p, q]) => ligneRes('o' + o, [o, p, q, PROD[p - 1][1], PROD[p - 1][2]], 'ok'));
+ligneRes('o11', [11, 11, 4, null, null], 'cmd');
+JAMAIS.forEach(id => ligneRes('p' + id, [null, null, null, PROD[id - 1][1], PROD[id - 1][2]], 'prod'));
+const ORD_G = ['o1','o2','o3','o4','o5','o6','o7','o8','o9','o10','o11'];
+const ORD_D = ['p1','o10','p3','o1','o7','o3','o8','o4','o2','o6','o5','o9','p10'];   // ordre de Metabase (par produit)
+const ORD_C = ORD_D.concat(['o11']);
+/** rang de la ligne à l'instant T : liste de [instant, rang | null] ; null = absente */
+function cles(L) {
+  const k = [];
+  const i = +L.id.slice(1) - 1;
+  if (L.type === 'ok') { k.push([ev('gauche_res') + .25 + i * .1, ORD_G.indexOf(L.id)]); k.push([ev('droite_reorder'), ORD_D.indexOf(L.id)]); }
+  if (L.id === 'o11') { k.push([ev('gauche_11'), 10]); k.push([ev('interne_out11'), null]); k.push([ev('complete_11'), 13]); }
+  if (L.type === 'prod') { const n = { p1: 'droite_p1', p3: 'droite_p3', p10: 'droite_p10' }[L.id]; k.push([ev(n), ORD_D.indexOf(L.id)]); }
+  return k;
 }
 
-// bulles explicatives
-const b11 = el('div', 'bulle', null, TX.bulle11);
-const bJam = el('div', 'bulle', null, TX.bulle_jamais);
-
-// titre d'ouverture
-const titre = el('div', 'abs titre', null, TX.titre); css(titre, { left: 0, right: 0, top: '330px', textAlign: 'center', fontSize: '76px' });
-const titreVenn = el('div', 'abs'); css(titreVenn, { left: 0, right: 0, top: '470px', textAlign: 'center' });
-['gauche', 'interne', 'droite', 'complete'].forEach(k => { const d = el('span', null, titreVenn); css(d, { display: 'inline-block', margin: '0 26px' }); venn(d, 130, GARDE[k]); });
-
-// carte du type courant (en bas à gauche) et table résultat (en bas à droite)
-const cartes = {}, resultats = {}, comptes = {};
-const RES_X = 470, RES_Y = 446, W_RES = [130, 115, 105, 265, 95];
-function resultat(k) {
-  const rows = [];
-  const garde = GARDE[k];
-  CMD.forEach(([o, p, q]) => { const pd = PROD[p - 1]; if (pd) rows.push({ v: [o, p, q, pd[1], pd[2]], type: 'ok' }); else if (garde.g) rows.push({ v: [o, p, q, null, null], type: 'cmd' }); });
-  if (garde.d) JAMAIS.forEach(id => { const pd = PROD[id - 1]; rows.push({ v: [null, null, null, pd[1], pd[2]], type: 'prod' }); });
-  // ID produit du côté Produits pour les produits jamais commandés : affiché dans la colonne « ID produit » (comme une jointure complète la fusionnerait)
-  const t = el('table', 'feuille res'); css(t, { left: RES_X + 'px', top: RES_Y + 'px', width: W_RES.reduce((a, b) => a + b) + 'px' });
-  let h = '<colgroup>' + W_RES.map(w => `<col style="width:${w}px">`).join('') + '</colgroup>';
-  h += `<tr class="t"><td>${TX.resultat}</td>${W_RES.slice(1).map(() => '<td></td>').join('')}</tr>`;
-  h += `<tr class="bande"><td colspan="3" style="background:${BLEU}"></td><td colspan="2" style="background:${SAUMON}"></td></tr>`;
-  h += `<tr class="h">${TX.c_res.map(e => `<td>${e}</td>`).join('')}</tr>`;
-  rows.forEach((r, i) => { h += `<tr data-i="${i}" class="${r.type}">` + r.v.map((v, c) => `<td class="${v == null ? 'vide' : ''} ${c === 3 ? 'g' : ''}">${v == null ? '' : nb(v)}</td>`).join('') + '</tr>'; });
-  t.innerHTML = h; resultats[k] = { t, rows };
-  const n = el('div', 'compte', null, TX.lignes(rows.length)); comptes[k] = n;
-}
-for (const k of ['gauche', 'interne', 'droite', 'complete']) {
-  const c = el('div', 'carte'); css(c, { left: '40px', top: '470px', width: '400px' });
-  venn(c, 250, GARDE[k]);
+// ---------------------------------------------------------------- repère pratique
+const repTitre = el('div', 'abs titre', null, TX.repere); css(repTitre, { left: 0, right: 0, top: '38px', textAlign: 'center', fontSize: '60px' });
+const repSous = el('div', 'abs', null, TX.garder); css(repSous, { left: '226px', top: '128px', fontSize: '28px', fontWeight: 700, color: '#2E353B' });
+const reps = {}, repsVenn = {};
+TYPES.forEach((k, i) => {
+  const c = el('div', 'rep'); c.style.top = (180 + i * 168) + 'px';
+  el('div', 'besoin', c, TX.types[k].besoin);
+  const fl = el('div', 'fl', c, '<svg width="90" height="40" viewBox="0 0 90 40"><path d="M4 20h70" stroke="#9AA0A6" stroke-width="6" stroke-linecap="round"/><path d="M64 6l20 14-20 14" fill="none" stroke="#9AA0A6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  const vn = el('div', 'vn', c); repsVenn[k] = venn(vn, 125, GARDE[k]);
   el('div', 'nom', c, TX.types[k].nom); el('div', 'sql', c, TX.types[k].sql);
-  cartes[k] = c; resultat(k);
-}
-
-// repère pratique : quatre cartes
-const repTitre = el('div', 'abs titre', null, TX.repere); css(repTitre, { left: 0, right: 0, top: '90px', textAlign: 'center', fontSize: '64px' });
-const reps = {};
-['gauche', 'interne', 'droite', 'complete'].forEach((k, i) => {
-  const c = el('div', 'rep'); css(c, { left: (40 + i * 385) + 'px' });
-  venn(c, 230, GARDE[k]); el('div', 'nom', c, TX.types[k].nom); el('div', 'sql', c, TX.types[k].sql);
-  el('div', 'usage', c, TX.types[k].usage); el('div', 'n', c, TX.lignes(TX.types[k].n));
+  if (k === 'gauche') c.defaut = el('div', 'defaut', c, TX.defaut);
   reps[k] = c;
 });
 
+// ---------------------------------------------------------------- RECHERCHEX ≈ jointure externe gauche (p20)
+const PRIX = id => PROD[id - 1][2];
+const TOT = CMD.map(([o, p, q]) => p <= 10 ? [o, PRIX(p), +(PRIX(p) * q).toFixed(2)] : [o, TX.na, TX.na]);
+const fTot = el('table', 'feuille');
+css(fTot, { left: '110px', top: '230px', width: '510px' });
+{ let h = '<colgroup><col style="width:170px"><col style="width:170px"><col style="width:170px"></colgroup>';
+  h += `<tr class="t"><td>${TX.totaux}</td><td></td><td></td></tr><tr class="h">${TX.c_tot.map(e => `<td>${e}</td>`).join('')}</tr>`;
+  TOT.forEach((l, r) => { h += `<tr data-r="${r}">` + l.map((v, c) => `<td style="${typeof v === 'string' && c ? 'color:#C0392B;font-weight:700' : ''}">${typeof v === 'number' ? nb(v) : v}</td>`).join('') + '</tr>'; });
+  fTot.innerHTML = h; }
+const rxMot = el('div', 'abs titre', null, TX.rx); css(rxMot, { left: '110px', width: '510px', top: '120px', textAlign: 'center', fontSize: '66px' });
+const rxEgal = el('div', 'abs titre', null, '≈'); css(rxEgal, { left: '690px', top: '330px', fontSize: '170px' });
+const rxCarte = el('div', 'carte'); css(rxCarte, { left: '930px', top: '250px', width: '560px' });
+venn(rxCarte, 320, GARDE.gauche); el('div', 'nom', rxCarte, TX.types.gauche.nom); el('div', 'sql', rxCarte, TX.types.gauche.sql);
+const contourNA = el('div', 'contour'); css(contourNA, { left: '107px', top: (230 + 32 + 28 + 10 * HL - 1) + 'px', width: '516px', height: (HL + 3) + 'px' });
+
 // ---------------------------------------------------------------- rendu à l'instant t
-function opa(e, o, dy = 0) { e.style.opacity = o; e.style.transform = dy ? `translateY(${(1 - o) * dy}px)` : ''; e.style.visibility = o <= 0.001 ? 'hidden' : 'visible'; }
-let liensPlaces = false;
-const TYPES = ['gauche', 'interne', 'droite', 'complete'];
-/** type affiché à l'instant T (le dernier commencé), et sa fin (début du suivant ou du repère) */
-function typeCourant() { let k = null; for (const x of TYPES) if (T >= ev(x)) k = x; return k; }
+const typeCourant = () => { let k = null; for (const x of TYPES) if (T >= ev(x)) k = x; return k; };
+const suivant = k => k === 'complete' ? 'repere' : TYPES[TYPES.indexOf(k) + 1];
 
 window.rendre = function (t) {
   T = t;
-  if (!liensPlaces) { placerLiens(); liensPlaces = true; }
-  // titre d'ouverture
-  const oT = vis('titre', 'feuilles', .5); opa(titre, oT, 20); opa(titreVenn, Math.min(oT, pr('titre', .5, .4)), 24);
-  // feuilles (sortent au repère)
-  const oF = vis('feuilles', 'repere', .5);
-  fCmd.style.opacity = oF; fProd.style.opacity = oF;
-  fCmd.style.transform = `translateX(${-(1 - out(pr('feuilles', .6))) * 220}px)`; fProd.style.transform = `translateX(${(1 - out(pr('feuilles', .6))) * 220}px)`;
-  fCmd.style.visibility = fProd.style.visibility = oF <= .001 ? 'hidden' : 'visible';
-  // commande 11 : glisse dans la feuille, teinte bleue (zone « Commandes seulement » du Venn)
-  const l11 = ligne(fCmd, 10), p11 = out(pr('cmd11', .5));
-  l11.style.opacity = p11; l11.style.transform = `translateY(${(1 - p11) * 18}px)`;
-  const k = typeCourant(), g = k ? GARDE[k] : null;
-  const teinte11 = pr('cmd11', .3, .5), teinteJ = pr('jamais', .3);
-  for (const td of l11.children) td.style.background = `rgba(214,231,250,${teinte11})`;
-  // produits jamais commandés : teinte saumon
-  JAMAIS.forEach(id => { for (const td of ligne(fProd, id - 1).children) td.style.background = `rgba(251,221,214,${teinteJ})`; });
-  // lignes perdues par le type courant : grisées pendant ce type
-  const gr = k ? pr(k + '_ecart', .4) * (1 - pr(k === 'complete' ? 'repere' : TYPES[TYPES.indexOf(k) + 1] || 'repere', .3)) : 0;
-  l11.style.filter = (g && !g.g) ? `grayscale(${gr}) opacity(${1 - .6 * gr})` : '';
-  JAMAIS.forEach(id => { ligne(fProd, id - 1).style.filter = (g && !g.d) ? `grayscale(${gr}) opacity(${1 - .6 * gr})` : ''; });
-  // bulles
-  { const r = cellule(fCmd, 10, 1).getBoundingClientRect(); css(b11, { left: (r.right + 24) + 'px', top: (r.top - 4) + 'px' });
-    opa(b11, vis('cmd11b', 'jamais', .35)); }
-  { const r = cellule(fProd, 0, 0).getBoundingClientRect(); css(bJam, { left: (POS.prod[0] - 230) + 'px', top: (r.top + 120) + 'px' });
-    opa(bJam, vis('jamais', 'gauche', .35)); }
-  // liaisons : tracées à chaque type (k + '_liens'), effacées au repère
-  const pl = pr('liens', 1.2);
-  const oL = Math.min(1 - pr('repere', .3), Math.max(pr('liens', .2), k ? 1 : 0));
-  LIENS.forEach((L, i) => { const p = clamp(pl * 1.6 - i * .06); L.path.style.strokeDashoffset = L.len * (1 - ease(p)); L.path.style.opacity = oL; });
-  // carte du type, résultat, compte
+  const finMotion1 = 'repere';
+  // ---- feuilles : grandes (ouverture) puis réduites en haut au premier type
+  const red = ease(pr('gauche', .8));
+  const s = 1.2 - .2 * red, dy = 40 * (1 - red);
+  const oH = vis('feuilles', finMotion1, .4);
+  haut.style.opacity = oH; haut.style.visibility = oH <= .001 ? 'hidden' : 'visible';
+  haut.style.transform = `translateY(${dy}px) scale(${s})`;
+  const glis = 1 - out(pr('feuilles', .5));
+  fCmd.style.transform = lisCmd.style.transform = `translateX(${-glis * 200}px)`;
+  fProd.style.transform = lisProd.style.transform = `translateX(${glis * 200}px)`;
+  lisCmd.style.opacity = lisProd.style.opacity = pr('gauche', .5);
+  // liaisons : tracées en cascade, pulsent sur « jamais » et « correspond »
+  const pul = Math.max(pulse('pulse_liens'), pulse('pulse_inter'));
+  LIENS.forEach((L, i) => {
+    const len = 620, p = out(pr('liens', .5, i * .15));
+    L.path.style.strokeDasharray = len; L.path.style.strokeDashoffset = len * (1 - p);
+    L.path.style.strokeWidth = 4 + 3 * pul;
+  });
+  // commande 11
+  const l11 = ligne(fCmd, 10), p11 = out(pr('cmd11', .4));
+  l11.style.opacity = p11; l11.style.transform = `translateY(${(1 - p11) * 14}px)`;
+  const k = typeCourant();
+  const est11 = k && !GARDE[k].g ? pr(k === 'interne' ? 'estompe11' : k, .4) : 0;     // estompée tant que le type ne la garde pas
+  const estP = k && !GARDE[k].d ? pr(k === 'gauche' ? 'estompe_prod' : k, .4) : 0;
+  for (const td of l11.children) td.style.background = `rgba(214,231,250,${pr('cmd11', .3, .4)})`;
+  l11.style.opacity = p11 * (1 - .65 * est11);
+  const oCer = vis('cercle11', 'gauche', .3) * (1 - est11 * .65); opa(cercle11, oCer);
+  pP.style.strokeDashoffset = 0; pP.parentNode.style.opacity = Math.min(pr('pointille', .5), 1 - .65 * est11);
+  pP.style.clipPath = `inset(0 ${100 * (1 - out(pr('pointille', .7)))}% 0 0)`;
+  opa(qm, vis('question', 'gauche', .3) * 1, 0, 0, .6 + .4 * out(pr('question', .35)));
+  opa(b11, vis('question', 'p1', .3), 8);
+  JAMAIS.forEach((id, j) => {
+    const n = ['p1', 'p3', 'p10'][j];
+    const r = ligne(fProd, id - 1);
+    for (const td of r.children) td.style.background = `rgba(251,221,214,${pr(n, .3)})`;
+    r.style.opacity = 1 - .65 * estP;
+    opa(contoursP[j], vis(n, 'gauche', .3));
+  });
+  opa(bJam, vis('p10', 'gauche', .3), 8);
+  // cadres « toute la table »
+  opa(cadreCmd, Math.max(vis('cadre_cmd', 'interne', .3), vis('cadre_cmd2', finMotion1, .3)));
+  opa(cadreProd, vis('cadre_prod', finMotion1, .3));
+  opa(croix, Math.max(vis('croix11', 'droite', .25), vis('croix11b', 'complete', .25)), 0, 0, .7 + .3 * out(Math.max(pr('croix11', .3), pr('croix11b', .3))));
+  // ---- ouverture : titre et pictogrammes
+  opa(titre, vis('titre', 'titre_out', .4), 16);
+  petitsVenn.forEach((d, i) => opa(d, vis('venns', 'titre_out', .35, ) * pr('venns', .35, i * .15), 20));
+  // ---- carte du type courant (fondu enchaîné), pulsations
   for (const x of TYPES) {
-    const fin = x === 'complete' ? 'repere' : TYPES[TYPES.indexOf(x) + 1];
-    const oc = vis(x, fin, .35); opa(cartes[x], oc, 16);
-    const R = resultats[x];
-    const or = vis(x + '_res', fin, .3); R.t.style.opacity = or; R.t.style.visibility = or <= .001 ? 'hidden' : 'visible';
-    // lignes du résultat : arrivent une à une (0,11 s d'écart)
-    R.t.querySelectorAll('tr[data-i]').forEach(tr => {
-      const i = +tr.dataset.i, p = out(pr(x + '_res', .3, .25 + i * .11));
-      tr.style.opacity = p; tr.style.transform = `translateX(${(1 - p) * -30}px)`;
-      const typ = R.rows[i].type;
-      const ht = typ === 'ok' ? 0 : pr(x + '_vides', .3) * (1 - pr(fin, .2));
-      const coul = typ === 'cmd' ? '214,231,250' : '251,221,214';
-      for (const td of tr.children) td.style.boxShadow = typ !== 'ok' ? `inset 0 0 0 999px rgba(${coul},${.75 * ht})` : '';
-      tr.style.outline = typ !== 'ok' && ht > 0 ? `3px solid rgba(${typ === 'cmd' ? '61,127,217' : '240,138,36'},${ht})` : 'none';
-    });
-    const n = comptes[x], rb = R.t.getBoundingClientRect();
-    css(n, { left: (RES_X + W_RES.reduce((a, b) => a + b) + 26) + 'px', top: (RES_Y + 40) + 'px' });
-    const on = vis(x + '_compte', fin, .3); n.style.opacity = on; n.style.transform = `scale(${.8 + .2 * out(pr(x + '_compte', .35))})`; n.style.visibility = on <= .001 ? 'hidden' : 'visible';
+    const o = vis(x, suivant(x), .4);
+    opa(cartes[x], o, 14);
+    const sv = cartesVenn[x];
+    const pg = x === 'gauche' ? pulse('pulse_g') : 0, pi = x === 'interne' ? pulse('pulse_inter') : 0, pd = x === 'droite' ? pulse('pulse_d') : 0;
+    sv.querySelector('.cg').style.transform = `scale(${1 + .08 * pg})`; sv.querySelector('.cg').style.transformOrigin = '62px 62px';
+    sv.querySelector('.cd').style.transform = `scale(${1 + .08 * pd})`; sv.querySelector('.cd').style.transformOrigin = '118px 62px';
+    sv.style.transform = `scale(${1 + .06 * pi})` + (x === 'droite' ? ` scaleX(${Math.cos(Math.PI * 2 * pr('flip_d', .5)) })` : '');
+    cartes[x].sql.style.transform = x === 'gauche' ? `scale(${1 + .12 * pulse('sql_g')})` : '';
   }
-  // repère pratique
-  opa(repTitre, vis('repere', 'fin', .45), 16);
-  TYPES.forEach((x, i) => opa(reps[x], vis('rep_' + x, 'fin', .4), 30));
+  // ---- résultat
+  const oRes = vis('gauche_res', finMotion1, .3);
+  res.style.opacity = oRes; res.style.visibility = oRes <= .001 ? 'hidden' : 'visible';
+  for (const L of LR) {
+    const K = cles(L);
+    let rang = null, prev = null, tk = -Infinity;
+    for (const [ti, r] of K) if (T >= ti) { prev = rang; rang = r; tk = ti; }
+    let o = 1, x = 0, y;
+    if (rang == null && prev == null) { o = 0; y = 0; }
+    else if (rang == null) { const p = out(clamp((T - tk) / .5)); o = 1 - p; x = 120 * p; y = Y_RES + prev * 26; }
+    else {
+      const p = ease(clamp((T - tk) / .7));
+      if (prev == null) { const q = out(clamp((T - tk) / .35)); o = q; x = -40 * (1 - q); y = Y_RES + rang * 26; }
+      else y = Y_RES + (prev + (rang - prev) * p) * 26;
+    }
+    L.d.style.opacity = o; L.d.style.visibility = o <= .001 ? 'hidden' : 'visible';
+    L.d.style.transform = `translate(${x}px, ${y}px)`;
+    // mise en évidence des lignes sans correspondance (cellules vides)
+    const h = L.type === 'cmd' ? Math.max(pr('gauche_11', .3) * (1 - pr('interne', .3)), pr('complete_11', .3)) * .8
+      : L.type === 'prod' ? pr(L.id === 'p1' ? 'droite_p1' : L.id === 'p3' ? 'droite_p3' : 'droite_p10', .3) * .8 : 0;
+    const flash = L.type === 'cmd' ? pulse('gauche_vides', .7) : L.type === 'prod' ? pulse('droite_vides', .7) : 0;
+    L.d.style.boxShadow = h ? `0 0 0 ${3 + 3 * flash}px rgba(240,138,36,${h})` : 'none';
+    L.d.style.background = L.type === 'cmd' && h ? `rgb(${Math.round(255 - 41 * h)},${Math.round(255 - 24 * h)},${Math.round(255 - 5 * h)})`
+      : L.type === 'prod' && h ? `rgb(${Math.round(255 - 4 * h)},${Math.round(255 - 34 * h)},${Math.round(255 - 41 * h)})` : '#fff';
+    L.d.style.zIndex = L.type === 'ok' ? 1 : 2;
+  }
+  // nombre de lignes : 11 -> 10 -> 13 -> 14
+  let n = null, tn = -Infinity;
+  for (const [e, v] of [['gauche_compte', 11], ['interne_compte', 10], ['droite_compte', 13], ['complete_compte', 14]]) if (T >= ev(e)) { n = v; tn = ev(e); }
+  if (n != null) compte.textContent = n + ' ' + TX.lignes;
+  const oc = n == null ? 0 : 1 - pr(finMotion1, .3);
+  compte.style.opacity = oc; compte.style.visibility = oc <= .001 ? 'hidden' : 'visible';
+  compte.style.transform = `scale(${1 + .18 * Math.sin(Math.PI * clamp((T - tn) / .45))})`;
+  // ---- repère
+  const oR = vis('repere', 'rx', .45);
+  opa(repTitre, oR, 14);
+  opa(repSous, Math.min(oR, pr('garder', .4)), 10);
+  const actifs = ['rep1', 'rep2', 'rep3', 'rep4'];
+  TYPES.forEach((x, i) => {
+    const c = reps[x];
+    // carte en avant quand c'est son tour, puis à 80 % ; toutes à 100 % à la fin
+    const on = pr(actifs[i], .35), offN = i < 3 ? pr(actifs[i + 1], .35) : 0, tous = pr('rep_tous', .4);
+    const niv = Math.max(.35 + .65 * on - .2 * offN, tous ? .35 + .65 * tous : 0, on ? .8 * on : 0);
+    c.style.opacity = oR * Math.min(1, Math.max(.35, niv));
+    c.style.visibility = oR <= .001 ? 'hidden' : 'visible';
+    c.style.transform = `scale(${1 + .03 * (on - offN) * (1 - tous)})`;
+    c.style.boxShadow = on - offN > .5 && !tous ? '0 0 0 4px #3D7FD9, 0 3px 12px rgba(0,0,0,.18)' : '0 3px 12px rgba(0,0,0,.18)';
+    repsVenn[x].style.transform = `scale(${1 + .12 * pulse('pulse_r' + (i + 1))})`;
+    if (c.defaut) opa(c.defaut, pr('defaut', .35), 0, -10);
+  });
+  // ---- RECHERCHEX ≈ jointure externe gauche
+  const oX = vis('rx', null, .4);
+  fTot.style.opacity = oX; fTot.style.visibility = oX <= .001 ? 'hidden' : 'visible';
+  fTot.style.transform = `translateX(${-(1 - out(pr('rx', .45))) * 200}px)`;
+  const l11t = fTot.querySelector('tr[data-r="10"]'), pn = out(pr('rx_na', .4));
+  l11t.style.opacity = pn; for (const td of l11t.children) td.style.background = `rgba(251,210,138,${pn})`;
+  opa(contourNA, pr('rx_na', .3, .3) * oX);
+  opa(rxMot, Math.min(oX, pr('rx_mot', .35)), 10);
+  opa(rxEgal, Math.min(oX, pr('rx_egal', .35)), 0, 0, .7 + .3 * out(pr('rx_egal', .35)));
+  opa(rxCarte, Math.min(oX, pr('rx_gauche', .4)), 14);
 };
 window.PRET = true;
 </script>
