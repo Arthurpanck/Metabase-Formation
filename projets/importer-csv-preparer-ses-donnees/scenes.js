@@ -342,7 +342,8 @@ module.exports = (M) => {
       await cacherToasts();
       await shot('modele');
       await hoverAt(W(32, 'tetes', 0, 0.1), entete(/N° commande/i), { dur: 0.8 });
-      await hoverAt(W(32, 'dates', 0, 0.0), P().getByTestId('cell-data').filter({ hasText: /janvier/ }).first(), { dur: 0.8 });
+      // 8e ligne : sous la fiche de la colonne « N° Commande » (ouverte au survol de l'en-tête), elle la garderait ouverte sur les dates
+      await hoverAt(W(32, 'dates', 0, 0.0), P().getByTestId('cell-data').filter({ hasText: /janvier/ }).nth(7), { dur: 0.8 });
       await hoverAt(W(32, 'montants', 0, 0.1), entete(/Montant/), { dur: 0.8 });
       await shot('types_ok');
       // Résumer : somme du montant par date (mois)
@@ -377,6 +378,7 @@ module.exports = (M) => {
       const page = P();
       await coupe(T(35, -0.5), async () => { await ouvrirCollection(nomModele()); await moveTo(1000, 520, 0.05); });
       await shot('collection_3');
+      await hoverAt(W(35, 'ajoute', 0, 0.1), iconeImport(), { dur: 1.0 });
       await importer(W(35, 'icone', 0, 0.1), W(35, 'icone', 0, 1.0), W(35, 'icone', 0, 1.8), 'Téléchargements', TELECH, 1, DON('brut/Ventes-2025-01.csv'));
       await page.getByText(/Sélectionner la destination/).first().waitFor({ timeout: 15000 });
       await sleep(300); anchor(W(35, 'icone', 0, 2.2));
