@@ -85,6 +85,12 @@ def plan(clips):
     print(f'durée de la section {total:.2f} s ; motion 0-{D["debut"]:.2f} ; démo {D["debut"]:.2f}-{total:.2f} ({len(demo)} répliques)')
 
 
+def lufs(f):
+    """sonie intégrée d'un fichier (ebur128)"""
+    e = subprocess.run(['ffmpeg', '-nostats', '-hide_banner', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return float(re.findall(r'I:\s+(-?[0-9.]+) LUFS', e)[-1])
+
+
 def voix(clips):
     """piste voix de la section : clips rognés posés à leur début (temps.json), normalisée à -16 LUFS -> argv[3]"""
     tp = json.load(open(os.path.join(ICI, 'temps.json')))
@@ -92,7 +98,9 @@ def voix(clips):
     entrees, filtres = [], []
     for i, r in enumerate(rep, 1):
         entrees += ['-i', rogne(clips, i)]
-        filtres.append(f'[{i - 1}]adelay={int(round(tp["debut"][r["id"]] * 1000))}:all=1[a{i}]')
+        # même niveau pour chaque réplique (QA : p08 à -18,2 LUFS contre -16 pour les autres) : gain vers -16 LUFS
+        g = -16 - lufs(rogne(clips, i))
+        filtres.append(f'[{i - 1}]volume={g:.2f}dB,adelay={int(round(tp["debut"][r["id"]] * 1000))}:all=1[a{i}]')
     f = ';'.join(filtres) + ';' + ''.join(f'[a{i}]' for i in range(1, len(rep) + 1)) + \
         f'amix=inputs={len(rep)}:normalize=0,apad,atrim=0:{tp["duree"]},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[o]'
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', f, '-map', '[o]', '-ac', '1', sys.argv[3]], check=True)

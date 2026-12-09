@@ -49,7 +49,7 @@ python3 outils/montage/rendu_parallele.py --projet projets/from-xlookup-to-datab
 
 ## Section « types de jointure » (décembre 2026)
 La vidéo de la playlist Intermédiaire (n° 05, `videos_fr_entreprise/2-intermediaire/`) a reçu une section de 129 s sur
-les types de jointure (motion design + démonstration réelle du sélecteur de type dans l'éditeur), insérée à 3:14, et une
-réplique de transition à 2:59 : 3:30 → 5:39. Tout est dans le sous-dossier [`types-jointures/`](types-jointures/)
+les types de jointure (motion design + démonstration réelle du sélecteur de type dans l'éditeur), insérée à 3:12, et une
+réplique de transition à 2:59 : 3:30 → 5:38. Tout est dans le sous-dossier [`types-jointures/`](types-jointures/)
 (données : commande 11 ajoutée **uniquement** pour la section ; ce projet-ci reste à 10 commandes). Rapport :
 `videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT.md`.

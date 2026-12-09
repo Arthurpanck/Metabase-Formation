@@ -60,12 +60,12 @@ html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; font-fam
 /* repère */
 .rep { position: absolute; left: 190px; width: 1220px; height: 138px; background: #fff; border-radius: 14px; box-shadow: 0 3px 12px rgba(0,0,0,.18);
   transform-origin: center center; }
-.rep .besoin { position: absolute; left: 36px; top: 0; height: 138px; width: 470px; display: flex; align-items: center; font-size: 33px; font-weight: 700; color: #2E353B; line-height: 40px; }
-.rep .fl { position: absolute; left: 520px; top: 49px; }
-.rep .vn { position: absolute; left: 640px; top: 26px; }
-.rep .nom { position: absolute; left: 790px; top: 26px; font-size: 30px; font-weight: 900; color: #2E353B; white-space: nowrap; }
-.rep .sql { position: absolute; left: 790px; top: 70px; margin: 0; font-size: 18px; padding: 4px 10px; }
-.rep .defaut { position: absolute; left: 1010px; top: 72px; font-size: 18px; font-weight: 700; color: #fff; background: #3D7FD9; border-radius: 6px; padding: 4px 10px; }
+.rep .besoin { position: absolute; left: 32px; top: 0; height: 138px; width: 560px; display: flex; align-items: center; font-size: 30px; white-space: nowrap; font-weight: 700; color: #2E353B; line-height: 40px; }
+.rep .fl { position: absolute; left: 600px; top: 49px; }
+.rep .vn { position: absolute; left: 712px; top: 26px; }
+.rep .nom { position: absolute; left: 862px; top: 26px; font-size: 28px; font-weight: 900; color: #2E353B; white-space: nowrap; }
+.rep .sql { position: absolute; left: 862px; top: 70px; margin: 0; font-size: 18px; padding: 4px 10px; }
+.rep .defaut { position: absolute; left: 1000px; top: 72px; font-size: 18px; font-weight: 700; color: #fff; background: #3D7FD9; border-radius: 6px; padding: 4px 10px; }
 /* RECHERCHEX ≈ jointure externe gauche */
 .tot { position: absolute; left: 110px; top: 250px; }
 </style>
@@ -304,7 +304,7 @@ window.rendre = function (t) {
   petitsVenn.forEach((d, i) => opa(d, vis('venns', 'titre_out', .35, ) * pr('venns', .35, i * .15), 20));
   // ---- carte du type courant (fondu enchaîné), pulsations
   for (const x of TYPES) {
-    const o = vis(x, suivant(x), .4);
+    const o = Math.min(pr(x, .35, x === 'gauche' ? .7 : .25), 1 - pr(suivant(x), .25));
     opa(cartes[x], o, 14);
     const sv = cartesVenn[x];
     const pg = x === 'gauche' ? pulse('pulse_g') : 0, pi = x === 'interne' ? pulse('pulse_inter') : 0, pd = x === 'droite' ? pulse('pulse_d') : 0;
@@ -339,15 +339,14 @@ window.rendre = function (t) {
       : L.type === 'prod' && h ? `rgb(${Math.round(255 - 4 * h)},${Math.round(255 - 34 * h)},${Math.round(255 - 41 * h)})` : '#fff';
     L.d.style.zIndex = L.type === 'ok' ? 1 : 2;
   }
-  // nombre de lignes : 11 -> 10 -> 13 -> 14
-  let n = null, tn = -Infinity;
-  for (const [e, v] of [['gauche_compte', 11], ['interne_compte', 10], ['droite_compte', 13], ['complete_compte', 14]]) if (T >= ev(e)) { n = v; tn = ev(e); }
-  if (n != null) compte.textContent = n + ' ' + TX.lignes;
-  const oc = n == null ? 0 : 1 - pr(finMotion1, .3);
-  compte.style.opacity = oc; compte.style.visibility = oc <= .001 ? 'hidden' : 'visible';
-  compte.style.transform = `scale(${1 + .18 * Math.sin(Math.PI * clamp((T - tn) / .45))})`;
+  // nombre de lignes : badge du type affiché, montré quand la voix dit le nombre, retiré au changement de type (QA M2)
+  { const NB = { gauche: 11, interne: 10, droite: 13, complete: 14 };
+    const k = typeCourant(); let oc = 0;
+    if (k) { compte.textContent = NB[k] + ' ' + TX.lignes; oc = pr(k + '_compte', .3) * (1 - pr(suivant(k), .2)); }
+    compte.style.opacity = oc; compte.style.visibility = oc <= .001 ? 'hidden' : 'visible';
+    compte.style.transform = `scale(${1 + .18 * Math.sin(Math.PI * clamp((T - ev((k || 'gauche') + '_compte')) / .45))})`; }
   // ---- repère
-  const oR = vis('repere', 'rx', .45);
+  const oR = vis('repere', 'repere_fin', .3);
   opa(repTitre, oR, 14);
   opa(repSous, Math.min(oR, pr('garder', .4)), 10);
   const actifs = ['rep1', 'rep2', 'rep3', 'rep4'];

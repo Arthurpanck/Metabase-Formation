@@ -16,9 +16,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 26 | 85:44 |
-| [Intermédiaire](#intermediaire) | 20 | 78:10 |
+| [Intermédiaire](#intermediaire) | 20 | 78:08 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 58 | 217:46 |
+| **Total** | 58 | 217:45 |
 
 ## Débutant
 
@@ -59,7 +59,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 78:10.
+20 vidéos, 78:08.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:03 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
 | 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:36 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
 | 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:39 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
-| 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 5:39 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL, puis les quatre types de jointure (gauche, interne, droite, complète), démontrés dans l'éditeur, et lequel choisir. |
+| 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 5:38 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL, puis les quatre types de jointure (gauche, interne, droite, complète), démontrés dans l'éditeur, et lequel choisir. |
 | 06 | [Jointure sur une expression personnalisée dans Metabase](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | 1:13 | Jointures avec des expressions personnalisées | Jointure avancée : condition calculée (concat). |
 | 07 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/07%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:38 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
 | 08 | [Métriques Metabase : un calcul officiel, défini une fois pour tous](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20un%20calcul%20officiel,%20d%C3%A9fini%20une%20fois%20pour%20tous.mp4) | 1:26 | Les métriques dans Metabase | Après les modèles : figer un calcul comme on fige une source. |

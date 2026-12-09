@@ -26,12 +26,21 @@ module.exports = (M) => {
    *  peut pas le comprimer, même quand la page suivante met du temps à venir), puis clic natif */
   async function cliquer(t, loc, o = {}) {
     const xy = await M.box(loc);
+    if (o.via) await detour(t, xy, o.via);
     await hoverAt(t, loc, { dur: o.dur ?? trajet(xy, o.min, o.zoom) }); pos = xy;
     await at(t + PAUSE / 1000); anchor(t + PAUSE / 1000);
     await loc.click({ delay: 70, timeout: 15000 });
   }
   async function survoler(t, xy, o = {}) { await hoverAt(t, null, { xy, dur: o.dur ?? trajet(xy, o.min, o.zoom) }); pos = xy; }
-  async function survolerLoc(t, loc, o = {}) { const xy = await M.box(loc); await hoverAt(t, loc, { dur: o.dur ?? trajet(xy, o.min, o.zoom) }); pos = xy; }
+  /** première partie d'un long trajet par un point de passage (évite de survoler un bouton à infobulle en chemin) :
+   *  part à t - durée totale, arrive au point de passage ; hoverAt/cliquer fait la seconde partie jusqu'à t */
+  async function detour(t, xy, via) {
+    const d1 = trajet(via, 0.5);
+    const d2b = Math.max(0.5, Math.hypot(xy.x - via.x, xy.y - via.y) / VMAX);
+    await at(t - d1 - d2b); anchor(t - d1 - d2b);
+    await M.moveTo(via.x, via.y, M.DEBUG ? 0.05 : d1); pos = via;
+  }
+  async function survolerLoc(t, loc, o = {}) { const xy = await M.box(loc); if (o.via) await detour(t, xy, o.via); await hoverAt(t, loc, { dur: o.dur ?? trajet(xy, o.min, o.zoom) }); pos = xy; }
   const zones = {};           // cadres réels (px CSS) relevés pendant la prise -> zooms (montage.py)
   const relever = async (nom, loc) => { const b = await loc.boundingBox().catch(() => null); if (b) zones[nom] = [b.x, b.y, b.width, b.height]; };
 
@@ -44,6 +53,7 @@ module.exports = (M) => {
     display: 'table', visualization_settings: {} };
 
   const venn = () => P().getByRole('button', { name: 'Changer le type de jointure' });
+  const VIA = { x: 430, y: 262 };   // au-dessus du bloc « Joindre des données », à gauche de « Produits » (QA : infobulle « Ctrl+clic… »)
   const choix = (nom) => P().getByRole('menuitem', { name: nom });
   const visualiser = () => P().getByRole('button', { name: 'Visualiser' });
   const editeur = () => P().getByRole('button', { name: /Éditeur/ });
@@ -89,15 +99,15 @@ module.exports = (M) => {
       // p15-p16 : retour à l'éditeur, icône de Venn (infobulle « Changer le type de jointure »), menu, « Jointure interne »
       await cliquer(D.editeur1, editeur(), { min: 0.9 });
       await venn().waitFor({ timeout: 15000 }); anchor(D.editeur1 + 0.6);
-      await survolerLoc(D.survol_venn1, venn(), { min: 0.8 });
+      await survolerLoc(D.survol_venn1, venn(), { min: 0.5, via: VIA });
       await shot('infobulle');
       await cliquer(D.menu1, venn(), { dur: 0.3 });
       await choix('Jointure interne').waitFor({ timeout: 10000 }); anchor(D.menu1 + 0.6);
       await shot('menu1');
       await relever('menu', page.getByRole('menu').filter({ visible: true }).last());
       await relever('venn', venn());
-      await survolerLoc(D.survol_complete, choix('Jointure externe complète'), { min: 0.8, zoom: 1.7 });
-      await cliquer(D.interne, choix('Jointure interne'), { min: 0.6, zoom: 1.7 });
+      await survolerLoc(D.survol_complete, choix('Jointure externe complète'), { min: 1.4, zoom: 1.7 });
+      await cliquer(D.interne, choix('Jointure interne'), { min: 1.0, zoom: 1.7 });
       await shot('interne_choisie');
 
       // p17 : « Visualiser » : 10 lignes
@@ -109,10 +119,10 @@ module.exports = (M) => {
       // p18 : même chemin pour « Jointure externe droite »
       await cliquer(D.editeur2, editeur(), { min: 0.9 });
       await venn().waitFor({ timeout: 15000 }); anchor(D.editeur2 + 0.6);
-      await cliquer(D.menu2, venn(), { min: 0.8 });
+      await cliquer(D.menu2, venn(), { min: 0.5, via: VIA });
       await choix('Jointure externe droite').waitFor({ timeout: 10000 }); anchor(D.menu2 + 0.6);
       await shot('menu2');
-      await cliquer(D.droite, choix('Jointure externe droite'), { min: 0.7, zoom: 1.7 });
+      await cliquer(D.droite, choix('Jointure externe droite'), { min: 1.2, zoom: 1.7 });
       await shot('droite_choisie');
 
       // p19 : « Visualiser » : 13 lignes ; produits 1, 3 et 10 sans commande ni total

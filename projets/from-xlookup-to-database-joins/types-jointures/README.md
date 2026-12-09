@@ -35,5 +35,8 @@ DISPLAY=:99 node outils/enregistrement/moteur.js $SP --record travail/tj/raw.mkv
 python3 outils/montage/rendu_parallele.py --projet $SP --raw travail/tj/raw.mkv --audio travail/tj/voix_section.wav --sortie travail/tj/section.mp4
 ```
 Insertion dans la vidéo livrée (instants du fichier livré de 210,5 s) : image 0-183,6 (l'écran SQL est fixe de 178,5 à
-184,5 s), 184,4-194,533, section, 194,533-fin ; son 0-178,6, transition (+0,75 s, mono +2,4 dB puis stéréo), 184,4-194,40
-+ 0,133 s de silence, section (-3,1 dB : mono dupliqué en stéréo = +3 dB), 194,40-fin. Commande exacte : RAPPORT.md.
+184,5 s), 184,4-193,2, section, 194,533-fin ; son 0-178,6, transition (+0,75 s, mono +2,4 dB puis stéréo), 184,4-193,2,
+section (-3,1 dB : mono dupliqué en stéréo = +3 dB), 194,40-fin (rogné par `-shortest`). Détail : RAPPORT.md (Montage).
+
+`anchors_reference.json` + `raw_reference.t0` : calage de la prise livrée (prise 4 ; `moteur.js` réécrit `anchors.json`
+à chaque prise).

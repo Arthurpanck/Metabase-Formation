@@ -939,3 +939,14 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Deux branches maîtres avec des playlists différentes, chacune « terminée » | deux sessions chef d'orchestre lancées sur les mêmes vidéos sans se connaître, l'une partie d'un vieux `main` | avant de conclure, lister les branches poussées depuis son départ et les sessions sœurs ; fusionner par `-s ours` + import explicite, jamais par `git merge` de binaires renommés (faux appariements) |
 | Carte « Merci » à moitié fondue tenue avant le logo animé | début du fondu mal repéré quand le contenu bouge juste avant | `ajouter_fin.py --depuis-carte` : remonter tant que l'écart à la carte croît |
 | Petit logo (pas ≤ 16 px) corrigé qui bave | zones de mesure de `remplacer_logo.py` plus grandes que l'écart entre points | mode `cible` (effacer puis redessiner) sur fond uni |
+
+## Ajouts v71 (section « types de jointure » insérée dans l'Intermédiaire 05, Metabase 0.65.6.1, RETEX §87)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Vidéo entière à -14,8 LUFS après insertion d'une voix à -16 | voix mono dupliquée sur deux canaux (`pan=stereo\|c0=c0\|c1=c0`) : +3 dB à la mesure stéréo | gain -3,01 dB à l'insertion ; mesurer le résultat (global ET par passage) |
+| Arrêt avant le clic ≈ 0,2 s au rendu alors que la scène attend 0,4 s | `clickAt` ne pose pas d'ancre à l'instant du clic : l'attente est comprimée avec le chargement qui suit | `anchor(t + pause)` juste avant `click()` (`cliquer()` de `types-jointures/scenes.js`) |
+| Long trajet à 1 600-2 000 px/s malgré `dur` 0,9 s | durée fixe quelle que soit la distance (et le zoom) | durée = distance à l'écran / 700 px/s ; le départ (`t - dur`) doit suivre l'ancre précédente, sinon décaler le geste |
+| Infobulle « Ctrl+clic pour ouvrir dans un nouvel onglet » pendant un trajet | le curseur traverse le bouton d'une table | point de passage au-dessus du bloc (`detour()`) |
+| Plan d'animation déjà vu en tête du second segment de motion design | état final du segment précédent encore actif à l'instant de départ | faire sortir chaque état avant la fin de son segment (événement de fin explicite) |
+| 3 « bloquants » de `glossaire.py verifier` sur une création | `t` du storyboard = estimations, script recalé sur la voix réelle | recopier les `t` du script dans le storyboard après le minutage |

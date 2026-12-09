@@ -1126,7 +1126,7 @@ Tokens des sous-agents : Analyse 252 k ; Traducteur 121 k ; Voix 90 k ; QA 230 k
 - **Même intention, nouveau chemin** : la vue de départ 0.65 de la carte à épingles est centrée sur le Canada (ajustée à l'Alaska) ; les deux « + » de l'original auraient montré du vide. Un glissé vers le Kansas avant les zooms, que la voix d'origine annonçait déjà (« we can pan around »), rend le même cadrage.
 - Aucun objet à préparer, aucune carte ni incrustation à refaire : l'original est une prise unique sans montage.
 
-### Problèmes nouveaux (voir PIÈGES « Ajouts v24 »)
+### Problèmes nouveaux (voir PIÈGES « Ajouts v71 »)
 1. **Tuiles OpenStreetMap** : hôte refusé par le réseau de l'environnement (ajouté après approbation), Chromium sans proxy, puis sous-domaines `a/b/c.tile` refusés → option générique `proxy_navigateur` dans `moteur.js` (proxy + renvoi des sous-domaines vers `tile.openstreetmap.org`). `map-tile-server-url` n'accepte pas une URL externe que Metabase ne résout pas.
 2. **Prise ≠ test** : pendant un zoom, Leaflet garde les tuiles de l'ancien niveau ; `geo.js` en lisait une, d'où un point survolé à ≈ 1° du bon (ID 1970 au lieu de 262). Corrigé : conteneur de z-index maximal.
 3. Attente « 97 lignes » expirée en prise (98 : rectangle en px arrondis à dpr 1,5) → 20 s de retard et survols enchaînés sans pause. Motif générique.
@@ -4174,3 +4174,61 @@ sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise
    tenir la dernière image **stable** (évolution générique à faire).
 8. La relecture indépendante après correction trouve ce que l'auteur a introduit ou manqué (01 : flash ; 11 : image
    composite et 4 clics invisibles) : la garder, et la refaire sur les passages repris.
+
+## 87. Section « types de jointure » ajoutée à l'Intermédiaire 05 (9 décembre 2026)
+
+Demande : ajouter à « Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données » une section en motion
+design sur les types de jointure, illustrée dans Metabase. Fait en autonomie (pas de validation humaine). Vidéo
+**3:30 → 5:38** ; sous-projet `projets/from-xlookup-to-database-joins/types-jointures/` ; rapport
+`videos_fr_entreprise/_refontes/types-de-jointures/RAPPORT.md`. Metabase **0.65.6.1** (fr), voix Clémence (`eleven_v4`,
+API REST) : 21 générations (1 test + 20 répliques), ≈ 1 840 caractères, aucune régénération.
+
+| Rôle | Modèle, effort | Production |
+|---|---|---|
+| Chef d'orchestre | Opus 5.5 (effort de la session) | données, moteur de motion design, scène, minutage, prises, montage, insertion |
+| Scénario | Opus 5.5, `xhigh` | plan, 20 répliques + transition, gestes calés sur les mots (≈ 15 min, 242 k tokens) |
+| Traducteur voyant | Opus 5.5, `high` | texte final, textes de l'animation, storyboard de vérification : 0 bloquant (2 min 30) |
+| Voix | (fait par le chef d'orchestre) | API REST, une commande : pas de JSON MCP volumineux à tenir hors contexte, le rôle Haiku n'apportait rien |
+| QA indépendante | Opus 5.5, `high` | 0 bloquant, 3 majeurs, 11 mineurs (≈ 11 min, 290 k tokens) ; tous traités |
+
+### Ce qui a marché
+- **Insérer plutôt que refaire.** La vidéo livrée avait été retouchée après le rendu du projet (F2 : réplique de 0:34,
+  coupe de fin ; A3 : 4 trajets recomposés, gels) puis habillée : un nouveau rendu complet aurait perdu tout cela.
+  La section est rendue à part puis posée à la coupe SQL → récapitulatif (194,533 s) ; la réplique de transition
+  remplace l'ancienne sur un passage où l'écran SQL est **fixe** (178,5-184,5 s), donc coupe d'image invisible.
+  Contrôle : PSNR 54 dB entre la section et son emplacement ; parties communes identiques à la version livrée.
+- **Une donnée ajoutée à la voix et à l'image plutôt que des données de base modifiées** : la commande 11 (produit
+  absent) n'existe que pour la section (`preparer_donnees.py` du sous-projet) et la voix l'introduit (« Ajoutons une
+  onzième commande… ») ; les tableurs, l'éditeur et le SQL déjà montrés (10 commandes) restent justes. Les produits
+  jamais commandés (1, 3, 10) existaient déjà.
+- **Voix d'abord, puis tout calé sur ses mots** (création sans original) : `evenements.json` donne pour chaque animation
+  et chaque geste `[réplique, mot, décalage]` ; `temps.py` mesure les clips rognés (Whisper sur chaque clip court, pas sur
+  la piste entière) et écrit les instants. Le motion design est une fonction pure du temps (`rendre(t)`), capturée image
+  par image et posée par `montage.plans_originaux` : synchronisation exacte, aucune dérive.
+- **Libellés relevés avant d'écrire** : infobulle « Changer le type de jointure », menu « Jointure externe gauche /
+  droite », « Jointure interne », « Jointure externe complète », bouton « Éditeur », pied « Affichage de N lignes ».
+
+### Problèmes nouveaux (voir PIÈGES « Ajouts v71 »)
+1. **Voix mono dupliquée en stéréo = +3 dB** : la section mesurée à -16,2 LUFS en mono est montée à -13 LUFS en stéréo
+   (`pan=stereo|c0=c0|c1=c0`) ; la vidéo entière est passée à -14,8 LUFS. Retirer 3,01 dB à l'insertion.
+2. **Arrêt avant le clic comprimé par le recalage** : `clickAt` attend 0,1-0,4 s puis clique sans ancre ; quand la page
+   suivante tarde, l'intervalle jusqu'à l'ancre suivante (après chargement) est compressé et l'arrêt tombe à 0,2 s.
+   Ancrer l'instant du clic (`anchor(t + pause)` juste avant `click()`) : `cliquer()` de `scenes.js`.
+3. **Trajets à durée fixe trop rapides sur les longues distances** (1 600-2 000 px/s vers « Éditeur ») : durée
+   proportionnelle à la distance à l'écran, zoom compris (700 px/s de moyenne visée ; la pointe vaut ≈ 2× avec
+   l'accélération). Un trajet plus long doit **commencer après l'ancre précédente**, sinon `ancreDepart` le saute et le
+   montage le comprime : décaler le geste sur un mot plus tardif.
+4. **Bouton à infobulle traversé** (« Ctrl+clic pour ouvrir dans un nouvel onglet » sur « Produits ») : point de
+   passage au-dessus du bloc (`detour()`).
+5. **Deux plans de motion design rendus depuis la même animation** : le second commençait sur l'état final du premier
+   (diapositive « Quelle jointure choisir ? » 0,37 s avant RECHERCHEX, QA M1). Faire disparaître explicitement chaque
+   état avant la fin de son plan (`repere_fin`).
+6. **Compteur de lignes en avance ou en retard sur le tableau** (QA M2) : un badge par type, montré quand la voix dit le
+   nombre, retiré au changement de type.
+7. `glossaire.py verifier` sur un storyboard de création : fenêtres fausses (3 faux bloquants) quand les `t` du
+   storyboard sont les estimations et non les instants réels : recopier les `t` du script après `temps.py plan`.
+
+### Reste imparfait
+Écran « On fait de la science… » ≈ 0,5 s à chaque « Visualiser » (réel) ; `vitesse_curseur.py` ne suit pas le curseur
+dans les menus zoomés ni au passage flèche → main (mesures à l'œil) ; coupe franche RECHERCHEX → récapitulatif
+(même langage visuel, voulu) ; titre YouTube sans « Metabase » (choisi à la demande de l'utilisateur en F2, gardé).
