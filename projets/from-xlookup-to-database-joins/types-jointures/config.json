@@ -1,0 +1,32 @@
+{
+ "titre": "Types de jointure (section ajoutée à « De RECHERCHEX aux jointures »)",
+ "source": null,
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 120.0,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "zoom_point_fixe": true,
+  "zooms": [],
+  "plans_originaux": [],
+  "cartes": [],
+  "_doc": "durée, zooms et plans_originaux (motion design) écrits par montage.py à partir de temps.json et zones.json"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
