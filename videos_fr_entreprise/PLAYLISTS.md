@@ -15,16 +15,16 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 25 | 85:50 |
+| [Débutant](#debutant) | 25 | 85:57 |
 | [Intermédiaire](#intermediaire) | 20 | 76:01 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 57 | 215:44 |
+| **Total** | 57 | 215:50 |
 
 ## Débutant
 
 **Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents, mode Recherche de l'IA et Metabot, puis trouver ses données et importer un fichier Excel ou CSV.
 
-25 vidéos, 85:50.
+25 vidéos, 85:57.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 12 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/12%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:50 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
 | 13 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/13%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:03 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
 | 14 | [Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 1:34 | Enregistrer des questions dans les tableaux de bord | Où ranger ses questions, dès qu'on construit des tableaux de bord. |
-| 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 6:57 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent : types de filtres, liaison aux cartes, date et regroupement temporel (ancienne vidéo 16), logique, filtre obligatoire. |
+| 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 7:04 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent : types de filtres, liaison aux cartes, date et regroupement temporel (ancienne vidéo 16), logique, filtre obligatoire. |
 | 16 | [Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/16%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | 1:07 | Filtres sur les cartes et les titres | Filtres de tableau de bord regroupés : placer un filtre ailleurs qu'en haut. |
 | 17 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/17%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:50 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
 | 18 | [Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail](1-debutant/18%20-%20Abonnement%20%C3%A0%20un%20tableau%20de%20bord%20Metabase%20-%20recevoir%20un%20PDF%20par%20e-mail.mp4) | 1:00 | Abonnements aux tableaux de bord avec PDF joint | Recevoir un tableau de bord à date fixe. |

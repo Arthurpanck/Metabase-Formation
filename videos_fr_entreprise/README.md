@@ -76,7 +76,7 @@ sur l'Avancé. La fusion garde la refonte (vidéos auditées et vérifiées) et 
 
 - **Débutant, 25 vidéos** : l'ancienne 16 « Regroupement temporel Metabase : un filtre pour changer de période » est
   **supprimée** ; son contenu devient une section de la 15 « Filtres de tableau de bord Metabase : créer, relier et
-  configurer » (5:45 → 6:57), juste après la partie « filtre de date » : **tour des 7 types de filtres** (survol de
+  configurer » (5:45 → 7:04), juste après la partie « filtre de date » : **tour des 7 types de filtres** (survol de
   chaque ligne du menu « Ajouter un filtre ou un paramètre »), puis le filtre « Regroupement temporel » ajouté, relié et
   essayé (Trimestre, Année) sur un autre tableau de bord, et retour par « Revenons à notre tableau de bord ». Le reste de
   la 15 est inchangé.
@@ -93,7 +93,7 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 85:50 |
+| [1-debutant/](1-debutant/) | Débutant | 25 | 85:57 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 76:01 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 

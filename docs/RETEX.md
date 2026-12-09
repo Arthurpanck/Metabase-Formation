@@ -4174,3 +4174,28 @@ sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise
    tenir la dernière image **stable** (évolution générique à faire).
 8. La relecture indépendante après correction trouve ce que l'auteur a introduit ou manqué (01 : flash ; 11 : image
    composite et 4 clics invisibles) : la garder, et la refaire sur les passages repris.
+
+## 87. Fusionner une vidéo courte dans une autre : section filmée à part et insérée (9 décembre 2026)
+
+Débutant 16 « Regroupement temporel » intégrée à la 15 « Filtres de tableau de bord » (rapport :
+`videos_fr_entreprise/maj_debutant/filtres-regroupement.md`, projet `projets/filtres-tableau-de-bord-section-regroupement/`).
+Rôles : chef d'orchestre Opus 5.5 (effort de la session), QA sous-agent Opus 5.5 `high` ; pas d'autre sous-agent (section
+de 77 s). Temps : ≈ 2 h 30 de bout en bout, dont 2 prises, 2 rendus de 2 min, 2 contrôles complets (2 min 30).
+
+- **Insérer plutôt que refaire** : seule la section est filmée ; elle se colle dans la vidéo publiée par `ffmpeg concat`.
+  Choisir le point de coupe sur une image fixe, sans curseur et dans un silence de la voix (planche à 4 i/s autour du point
+  visé). Reprendre dans `config.json` la géométrie de la vidéo d'accueil (`viewport`, `fenetre_largeur`, `fenetre_haut`) :
+  le cadre est identique au pixel près, la coupe ne se voit pas. Le retour se fait sur l'image du point de coupe figée
+  (`trim=end_frame=1,loop=…`) pendant une courte réplique (« Revenons à… »).
+- **Voix d'abord pour une création** : générer les répliques, les horodater mot à mot (faster-whisper ; ici `av.open`
+  plante, passer l'audio en tableau numpy via ffmpeg), puis caler chaque geste sur le mot qui le nomme (`caler_T.py` →
+  `timing.json`, lu par `scenes.js`). `caler_T.py` doit aussi recaler les `t` du `storyboard.json` de création : sinon
+  `glossaire.py verifier` compare les termes à la mauvaise réplique et sort de faux bloquants.
+- **Ancre après un clic qui recharge** : `anchor(t + 0.6)` posé *après* `cartesPretes()` comprime la pause avant le clic,
+  le clic et le chargement dans 0,6 s (arrêt de 0,16 s, squelettes visibles). Poser `anchor(t + 0.47)` juste après le clic,
+  attendre le rendu complet (aucun `[class*="Skeleton"]`, chaque carte avec `svg text` / table / valeur), puis
+  `anchor(t + 0.54)` (`clicCharge()` du projet). Il reste 1-2 images de squelette (retard de x11grab) : les remplacer au
+  montage par l'image suivante, `freezeframes` (deux entrées : `[x][r]freezeframes=first=N:last=M:replace=K`).
+- **Renuméroter une playlist** : `videos_fr_entreprise/integration/fusion_15_16.py` (git mv des vidéos et miniatures,
+  renvois « (Débutant, n° …) », `renommages.json`), puis `maj_durees.py` (il ne met pas à jour `nombre` des playlists :
+  le recompter), `generer_docs.py`, `controles.py` (0 écart).

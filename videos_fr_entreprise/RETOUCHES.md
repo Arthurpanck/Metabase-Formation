@@ -123,3 +123,9 @@ Intermédiaire 01) devient le bonus Avancé 17. Les vidéos déjà habillées pa
 12-19) et auditées par A4-A6 ([audits/](audits/)) gardent leur contenu ; leur son passe de mono à stéréo (sonie
 inchangée). Plus haut, chaque lien renvoie au fichier actuel ; celui d'une vidéo supprimée, à la vidéo qui reprend
 son contenu.
+
+## Fusion du 9 décembre 2026 (Débutant 15 + ancienne 16)
+
+| Vidéo | Passage | Opération | Durée (s) |
+| --- | --- | --- | --- |
+| [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 233,5 s, après la partie « filtre de date » | section insérée (77,35 s, filmée en 0.65.9.1) : types de filtres puis regroupement temporel ; image figée de 2,2 s « Revenons à notre tableau de bord » ; ancienne 16 supprimée — [rapport](maj_debutant/filtres-regroupement.md) | 344,55 → 424,12 |

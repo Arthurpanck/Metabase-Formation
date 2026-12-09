@@ -36,7 +36,19 @@ module.exports = (M) => {
       const c = [...document.querySelectorAll('[data-testid="dashcard"]')];
       return c.length >= n && !document.querySelector('[data-testid="loading-indicator"]');
     }, n, { timeout: 30000 }).catch(() => log('attente cartes : délai'));
+    // rendu complet (QA) : plus de squelette gris, chaque carte a son contenu (axes, valeur ou cellules)
+    await p.waitForFunction(() => !document.querySelector('[class*="Skeleton"]') &&
+      [...document.querySelectorAll('[data-testid="dashcard"]')].every(c => c.querySelector('svg text, table, [role="grid"], [data-testid*="scalar"], h1, h2')),
+      null, { timeout: 20000 }).catch(() => log('rendu complet : délai'));
     await sleep(300);
+  }
+  /** clic qui recharge les cartes : la pause avant le clic est gardée, le chargement est comprimé entre deux ancres
+   *  (QA : une ancre posée après l'attente comprimait pause + clic + chargement dans 0,5 s) */
+  async function clicCharge(t, loc, o) {
+    await clickAt(t, loc, o);
+    anchor(t + 0.47);
+    await cartesPretes();
+    anchor(t + 0.54);
   }
   /** masque la ligne « Modifié il y a … par … » (CSSOM dans un MutationObserver, PIÈGES v17 / v25) */
   async function masquerRevision() {
@@ -62,7 +74,7 @@ module.exports = (M) => {
     async debut() {
       if (!P().url().includes('/dashboard/' + ids.dash_b)) await P().goto(base + '/dashboard/' + ids.dash_b);
       await masquerRevision(); await cartesPretes();
-      await moveTo(1300, 420, 0.05);
+      await moveTo(1400, 420, 0.05);
       await shot('depart');
       M.recaler(0); anchor(0);
     },
@@ -70,17 +82,18 @@ module.exports = (M) => {
       // une barre du premier graphique : l'infobulle montre un mois
       await hoverAt(T.survol_barre, P().locator('[data-testid="dashcard"]').first(), { dur: 1.0, ox: 0.82, oy: 0.62 });
       await shot('infobulle_mois');
-      await moveTo(1300, 300, M.DEBUG ? 0.05 : 0.9);
+      await at(T.quitter_barre); anchor(T.quitter_barre);   // infobulle visible jusqu'à la fin de « …par mois »
+      await moveTo(1400, 300, M.DEBUG ? 0.05 : 0.9);
     },
     async types() {
-      await clickAt(T.crayon, P().getByLabel('Modifier le tableau de bord'), { dur: 0.9 });
+      await clickAt(T.crayon, P().getByLabel('Modifier le tableau de bord'), { dur: 1.1 });
       await moveTo(M.cur?.x ?? 1000, 135, M.DEBUG ? 0.05 : 0.3);   // hors du bouton « T » apparu sous le curseur
       await shot('edition');
       await clickAt(T.entonnoir, P().getByLabel('Ajouter un filtre ou un paramètre'), { dur: 0.8 });
       await shot('menu_types');
       for (const [k, nom] of [['t_date', 'Sélecteur de date'], ['t_rt', 'Regroupement temporel'], ['t_empl', 'Emplacement'],
                               ['t_texte', 'Texte ou catégorie'], ['t_nombre', 'Nombre'], ['t_bool', 'Booléen'], ['t_id', 'ID']]) {
-        await hoverAt(T[k], type(nom), { dur: 0.6, ox: 0.3 });
+        await hoverAt(T[k], type(nom), { dur: k === 't_date' ? 0.9 : 0.6, ox: 0.3 });
         await shot('type_' + k);
       }
     },
@@ -97,27 +110,29 @@ module.exports = (M) => {
       anchor(T.auto + 0.5);
       await shot('connecte');
       const sv = P().getByRole('button', { name: 'Sauvegarder', exact: true });
-      await clickAt(T.sauvegarder, sv, { dur: 1.0 });
-      await moveTo(1250, 150, M.DEBUG ? 0.05 : 0.4);   // hors du bouton Metabot qui apparaît sous le curseur
+      await clickAt(T.sauvegarder, sv, { dur: 1.4 });
+      anchor(T.sauvegarder + 0.47);
       await P().getByText(/éditer ce tableau de bord/).waitFor({ state: 'hidden', timeout: 15000 }).catch(() => log('bandeau édition encore là'));
-      await cartesPretes(); anchor(T.sauvegarder + 0.5);
+      await cartesPretes(); anchor(T.sauvegarder + 0.54);
+      await moveTo(1150, 160, M.DEBUG ? 0.05 : 0.6);   // hors du bouton Metabot qui apparaît sous le curseur, sans saut
+      anchor(T.sauvegarder + 1.14);
       await shot('sauve');
     },
     async essai() {
-      await clickAt(T.puce1, puce(), { dur: 0.8 });
+      await clickAt(T.puce1, puce(), { dur: 1.2 });
       await shot('menu_unites');
       for (const [k, nom] of [['jour', 'Jour'], ['semaine', 'Semaine'], ['mois', 'Mois'], ['trimestre_vu', 'Trimestre'], ['annee_vue', 'Année']])
         await hoverAt(T[k], option(nom), { dur: 0.6 });
-      await clickAt(T.trimestre, option('Trimestre'), { dur: 0.8 });
-      await cartesPretes(); anchor(T.trimestre + 0.6); await shot('trimestre');
+      await clicCharge(T.trimestre, option('Trimestre'), { dur: 0.8 }); await shot('trimestre');
       await clickAt(T.puce2, puce(), { dur: 0.7 });
-      await clickAt(T.annee, option('Année'), { dur: 0.6 });
-      await cartesPretes(); anchor(T.annee + 0.6); await shot('annee');
-      await moveTo(1300, 520, M.DEBUG ? 0.05 : 0.6);
+      await clicCharge(T.annee, option('Année'), { dur: 0.9 }); await shot('annee');
+      // repos dans la marge droite, hors des cartes (pas d'infobulle traversée), puis vers le bas
+      await moveTo(1400, 140, M.DEBUG ? 0.05 : 0.5);
+      await moveTo(1400, 520, M.DEBUG ? 0.05 : 0.7);
       await defiler(T.defil, 560, 0.9);
       await shot('bas');
       await defiler(T.defil_retour, -560, 0.8);
-      await moveTo(1300, 430, M.DEBUG ? 0.05 : 0.6);
+      await moveTo(1400, 430, M.DEBUG ? 0.05 : 0.6);
       await at(T.fin); anchor(T.fin);
       await shot('fin');
     },
