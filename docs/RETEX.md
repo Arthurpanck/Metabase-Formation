@@ -4174,3 +4174,51 @@ sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise
    tenir la dernière image **stable** (évolution générique à faire).
 8. La relecture indépendante après correction trouve ce que l'auteur a introduit ou manqué (01 : flash ; 11 : image
    composite et 4 clics invisibles) : la garder, et la refaire sur les passages repris.
+
+## 87. Création « Importer un fichier Excel ou CSV dans Metabase : préparer ses données » (Débutant 06, 9 décembre 2026)
+
+**Demande** : déplacer la vidéo d'import CSV juste avant « Choisir le bon graphique », la moderniser (motion design
+jugé vieillot), et surtout **tester réellement** ce qu'un utilisateur ordinaire fait de travers en préparant son
+fichier Excel (dates, gros montants, séparateurs, valeurs manquantes…) pour en tirer des consignes sûres.
+
+**Méthode**
+- Recherche : documentation, code source de l'import (`upload/types.cljc`, `parsing.clj`, `impl.clj`), issues GitHub
+  et fils du forum Metabase → [`tests_formats/RECHERCHE_code_source.md`](../projets/importer-csv-preparer-ses-donnees/tests_formats/RECHERCHE_code_source.md).
+- Tests : plus de 120 fichiers importés par l'API sur Metabase 0.65.9.1 (trois réglages de nombres de l'instance :
+  défaut, français, allemand), ajouts et remplacements compris →
+  [`TESTS_FORMATS.md`](../projets/importer-csv-preparer-ses-donnees/TESTS_FORMATS.md) (8 règles, non-problèmes, pièges).
+- Création « la voix fait le tempo » (chaîne de la vidéo SQL, §83) : 42 phrases, voix Clémence `eleven_v4` (une
+  réplique par génération, première testée seule), `temps.py`, `scenes.js` calé sur les mots ; animations HTML
+  (`anim/anim.html` : feuille simulée corrigée règle par règle, pastilles de type, avant / après).
+- Le tableur est **filmé réellement** : LibreOffice Calc 24.2 en français sous un second Xvfb (:98, même cadrage
+  2400×1350), piloté par xdotool aux instants de la voix (`tableur/prise.py`), rendu à part (`tableur/montage/`) puis
+  inséré par `plans_originaux`. Le CSV enregistré à l'écran est identique au fichier préparé importé ensuite.
+  Excel (non disponible) : deux cartes « Dans Excel » avec les libellés Microsoft.
+- Placement : `outils_projet/placer.py` (git mv 06-24 → 07-25, ancienne 25 retirée, `playlists.json`, renvois et
+  « Vidéo suivante », `pourquoi.json`, `renommages.json` composé, `generer_docs.py`).
+
+**Résultats des tests à retenir** (détail : TESTS_FORMATS.md)
+1. Le piège le plus grave est silencieux : avec le réglage par défaut (`1,234.56`), `12,5` devient **125** et
+   `1234,56` devient 123 456, sans erreur. Metabase lit les nombres avec le réglage d'affichage de l'instance, pas
+   avec la langue du fichier.
+2. Excel et LibreOffice exportent les valeurs **telles qu'affichées** : `1 234,56 €` (espace insécable) fait refuser
+   l'import ; dates `jj/mm/aaaa` = texte ; `N/A` fait passer toute la colonne en texte ; une ligne « Total » double
+   toutes les sommes sans alerte.
+3. Seul `aaaa-mm-jj` est sûr pour les dates ; codes postaux à zéro initial lus comme nombres ; `VRAI`/`FAUX` = texte.
+
+**Problèmes nouveaux** (PIÈGES « Ajouts v71 »)
+1. Écran Xvfb 2400×1488 trop court pour un viewport de 810 px à ×1,6667 plus la barre de Chrome : 2400×1500.
+2. Fiche de colonne restée ouverte 4 s sur les dates (curseur passé de l'en-tête à une cellule SOUS la fiche) : vue
+   seulement au rendu → 2e prise. Contrôler chaque survol d'en-tête sur les images.
+3. `composer.py` termine par un fondu vers le fond bleu (`montage.fondu_fin`, défaut DUR − 2,9 → DUR − 2,1) qui
+   commençait 0,4 s avant le dernier mot ; `habiller.py --mode contenu` figeait alors l'image **bleue**. Correction
+   locale : dernière image de contenu figée avant le fondu (`rendu_fige.mp4`, ffmpeg `tpad`), puis habillage. Pour
+   une création dont la dernière image est une animation, régler `montage.fondu_fin` après la voix ou figer avant.
+4. 0.65.9.1 : bandeau de corbeille mal traduit (« Ce/Cette model »), fenêtre d'erreur d'ajout qui s'ouvre seule,
+   liste des colonnes de la somme qui reste ouverte, regroupement « par semaine » par défaut, casse des en-têtes
+   réécrite (« Montant Ttc »).
+5. LibreOffice sous xdotool : « € » perdu sous 110 ms entre touches ; `lancer.sh` ne rend jamais la main dans un tube.
+
+**Coûts** : voix 42 répliques, 4 130 crédits ElevenLabs (aucune régénération) ; deux prises Metabase de 6 min 36
+(la 2e pour le défaut 2) ; une prise LibreOffice de 1 min 40 ; rendu de l'insert LibreOffice ≈ 8 min, rendu complet
+≈ 9 min 30 (×2), habillage ≈ 3 min.
