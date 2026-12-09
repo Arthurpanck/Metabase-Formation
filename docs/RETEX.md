@@ -4174,3 +4174,44 @@ sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise
    tenir la dernière image **stable** (évolution générique à faire).
 8. La relecture indépendante après correction trouve ce que l'auteur a introduit ou manqué (01 : flash ; 11 : image
    composite et 4 clics invisibles) : la garder, et la refaire sur les passages repris.
+
+## 87. Débutant 17 refaite : « Filtres Metabase à 3 niveaux : tableau de bord, section, question » (9 décembre 2026)
+
+**Demande** : l'ancienne Débutant 17 (« Filtres sur les cartes et les titres… », doublage de *New in Metabase 56*,
+1:07) n'expliquait ni le sujet ni l'utilité. Refaire au moins 2 min, didactique : filtrer tout le tableau de bord, une
+**portion** (filtre de titre = filtre de section), ou une seule **question** ; ne jamais dire « carte » ; un peu de
+motion design. Projet `projets/filtres-tableau-section-question/`, Metabase **v0.65.9.1** (`i18n/actuel` mis à jour),
+vidéo 3:27 habillée (voix 3:22, 36 répliques, ≈ 2 750 caractères ElevenLabs, dont 2 répliques reformulées).
+
+**Ce qui a marché**
+- **Un exemple qui rend chaque niveau nécessaire** : tableau de bord « Suivi commercial » en trois sections. La
+  « Période » vaut pour tout ; une catégorie de produit n'a de sens que pour « Ventes » (un client n'a pas de
+  catégorie) → filtre de section ; comparer deux catégories côte à côte → la même question deux fois, chacune avec son
+  filtre de question. Le besoin est posé (diapositive) **avant** le geste (live), dans les trois parties.
+- **Motion design en mp4 via `montage.plans_originaux`** : `motion.py` (PIL, 30 i/s) rend 4 séquences (maquette de
+  tableau de bord qui se construit, puis les trois niveaux ; pointillés ✓/✕ vers les sections ; deux tuiles ; résumé),
+  calées sur les mots de la voix (`mots.json`), avec `decalage = -début` et des fondus de 0,45 s hors de [début, fin].
+  Rien à modifier dans `outils/`. Les cadres pointillés et étiquettes posés sur le live (`montage.annotations`) sont
+  calculés par le même script (`--annotations`) depuis les mots : « toutes les questions », « seulement les ventes »,
+  « inchangées ».
+- **Voix d'abord** (méthode de la R2, `voix_temps.py` copié tel quel) : aucun recalage manuel, 0 inversion d'ancres.
+- Le message d'interface « Ce filtre ne peut se connecter qu'à sa propre carte » reste à l'écran ; la voix dit
+  « question ». Le glossaire (`--ecran`) n'impose pas le mot de l'interface dans la voix quand on ne le cite pas.
+
+**Pièges**
+1. En **mode édition**, Metabase ajoute des rangées vides en bas de la grille : un défilement « tout en bas » descend
+   dans le vide et le clic suivant échoue. Défiler jusqu'à un **titre de section** (placer son haut à 400 px).
+2. Après la saisie du libellé d'un filtre, **Tab** laisse le champ suivant (« Type de filtre ») en surbrillance à
+   l'image : enlever le focus avec `document.activeElement.blur()`.
+3. Deux filtres d'un même tableau de bord ne peuvent pas porter le même nom : filtres de question « Catégorie 1 » et
+   « Catégorie 2 ». Le libellé réel du bouton est « Sélectionner... » (trois points), pas « Sélectionner… ».
+4. Prononciation : Whisper entendait « Parquez du filtre » et « tabou de bord » sur deux répliques. On a **reformulé**
+   la phrase (pas de relance à l'identique), régénéré une fois, puis contrôlé par transcription.
+5. Deux questions comparées côte à côte gardent chacune leur échelle verticale (6 000 contre 9 000) : la voix ne
+   compare que l'allure des courbes.
+
+**Intégration** : ancien fichier retiré (`git rm`), nouveau « 17 - Filtres Metabase à 3 niveaux - tableau de bord,
+section, question.mp4 », miniature `miniatures/1-debutant/17.png` (« Filtres / à 3 niveaux »), `playlists.json` (titre,
+description sans « carte », slug), `renommages.json` (anciens noms → nouveau, liens corrigés par `generer_docs.py`),
+`pourquoi.json`, `_refontes/titres_miniatures.json`, `maj_durees.py`, `generer_docs.py`, `controles.py`.
+Rôles et modèles selon docs/MODELES.md (chef d'orchestre et QA indépendante à l'effort `high`).

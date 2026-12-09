@@ -1,0 +1,186 @@
+{
+ "_temps": "storyboard",
+ "_doc": "sous-titres de contrôle (non incrustés)",
+ "sous_titres": [
+  [
+   0.3,
+   4.8,
+   "Sur un tableau de bord, un filtre placé en haut agit sur toute la page."
+  ],
+  [
+   5.3,
+   10.3,
+   "Mais quand le tableau de bord grandit, on a parfois besoin de ne filtrer qu'une partie."
+  ],
+  [
+   10.8,
+   14.3,
+   "Metabase propose donc trois niveaux de filtre, du plus large au plus fin :"
+  ],
+  [
+   14.8,
+   20.8,
+   "le tableau de bord entier, une section, ou une seule question."
+  ],
+  [
+   21.3,
+   24.8,
+   "Voyons à quoi sert chacun, sur un exemple concret."
+  ],
+  [
+   25.3,
+   33.3,
+   "Voici le tableau de bord « Suivi commercial », en trois sections : les ventes, les clients, et une comparaison."
+  ],
+  [
+   33.8,
+   40.3,
+   "En haut, « Période » est un filtre de tableau de bord : il est relié à toutes les questions."
+  ],
+  [
+   40.8,
+   47.3,
+   "Je l'ouvre, et je passe de douze à six mois…"
+  ],
+  [
+   47.8,
+   55.3,
+   "« Mettre à jour le filtre » : toutes les questions se recalculent, dans chaque section."
+  ],
+  [
+   55.8,
+   60.3,
+   "C'est le bon choix pour un critère commun à toute la page."
+  ],
+  [
+   60.8,
+   63.8,
+   "Deuxième niveau : le filtre de section."
+  ],
+  [
+   64.3,
+   70.8,
+   "Un filtre de catégorie de produit n'a de sens que pour les ventes : un client, lui, n'a pas de catégorie."
+  ],
+  [
+   71.3,
+   76.3,
+   "On le pose donc sur le titre de la section, juste au-dessus des questions qu'il filtre."
+  ],
+  [
+   76.8,
+   81.3,
+   "Je clique sur le crayon pour modifier le tableau de bord."
+  ],
+  [
+   81.8,
+   87.8,
+   "Je survole le titre « Ventes », et je clique sur « Ajouter un filtre »."
+  ],
+  [
+   88.3,
+   95.8,
+   "Je choisis « Texte ou catégorie », et je le nomme « Catégorie »."
+  ],
+  [
+   96.3,
+   106.8,
+   "Je le relie aux deux questions de la section : pour chacune, je choisis la colonne « Catégorie » du produit."
+  ],
+  [
+   107.3,
+   111.3,
+   "Les questions sur les clients, elles, restent sans lien."
+  ],
+  [
+   111.8,
+   117.8,
+   "« Terminé », puis « Sauvegarder »."
+  ],
+  [
+   118.3,
+   124.8,
+   "Le filtre apparaît sur le titre. Je choisis « Gizmo »,"
+  ],
+  [
+   125.3,
+   130.3,
+   "puis « Ajouter un filtre » : seules les ventes changent."
+  ],
+  [
+   130.8,
+   137.8,
+   "La section « Clients » n'a pas bougé. Et la période du haut s'applique toujours : les deux filtres se cumulent."
+  ],
+  [
+   138.3,
+   141.8,
+   "Troisième niveau, le plus fin : le filtre de question."
+  ],
+  [
+   142.3,
+   148.3,
+   "Il ne s'applique qu'à une seule question. Pratique, par exemple, pour comparer deux catégories côte à côte."
+  ],
+  [
+   148.8,
+   158.8,
+   "En bas, la même question apparaît deux fois. À gauche, elle a déjà son propre filtre, réglé sur « Gizmo »."
+  ],
+  [
+   159.3,
+   171.3,
+   "Je fais de même à droite : je modifie le tableau de bord, je survole la question, puis « Ajouter un filtre »."
+  ],
+  [
+   171.8,
+   178.8,
+   "« Texte ou catégorie », que je nomme « Catégorie 2 »."
+  ],
+  [
+   179.3,
+   186.8,
+   "Ce filtre ne peut se relier qu'à sa propre question : je choisis la colonne « Catégorie »."
+  ],
+  [
+   187.3,
+   192.8,
+   "« Terminé », « Sauvegarder »."
+  ],
+  [
+   193.3,
+   199.8,
+   "Dans le filtre de droite, je choisis « Widget »,"
+  ],
+  [
+   200.3,
+   206.8,
+   "et les deux catégories sont côte à côte ; le reste de la page ne change pas."
+  ],
+  [
+   207.3,
+   209.3,
+   "En résumé :"
+  ],
+  [
+   209.8,
+   214.8,
+   "un critère commun à toute la page ? Un filtre de tableau de bord, en haut."
+  ],
+  [
+   215.3,
+   220.3,
+   "Un critère propre à une partie ? Un filtre de section, sur son titre."
+  ],
+  [
+   220.8,
+   225.8,
+   "Un réglage pour un seul graphique ? Un filtre de question, sur la question elle-même."
+  ],
+  [
+   226.3,
+   232.3,
+   "Commencez par le filtre de tableau de bord, et ne descendez d'un niveau que si c'est utile."
+  ]
+ ]
+}

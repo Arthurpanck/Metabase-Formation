@@ -31,7 +31,7 @@ Une ligne par passage retouché. Les vidéos sont rangées par playlist dans `1-
 |  |  | carte « section_45 » (45.7-51.633 s) | carte régénérée sans version |  |
 |  |  | carte « section_85 » (85.1-92.4 s) | carte régénérée sans version |  |
 |  |  | carte « outro_117 » (117.733-122.43 s) | carte régénérée sans version |  |
-| 032 | [Filtres sur les cartes et les titres](1-debutant/17%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | « Depuis Metabase 56, aussi sur les cartes et les titres. » | remplacé par « Mais aussi sur les cartes et les titres. » (pause resserrée) | 66.8 → 64.73 |
+| 032 | [Filtres sur les cartes et les titres](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) | « Depuis Metabase 56, aussi sur les cartes et les titres. » | remplacé par « Mais aussi sur les cartes et les titres. » (pause resserrée) | 66.8 → 64.73 |
 |  |  | « Voilà pour les filtres sur cartes et titres de Metabase 56. » | remplacé par « Voilà pour les filtres sur les cartes et les titres. » (pause resserrée) |  |
 |  |  | carte « intro » (0-8.2 s) | carte régénérée sans version |  |
 | 033 | Filtres booléens sur les tableaux de bord (supprimée de la playlist Débutant) | « Nouvelle option : » | son retiré | 52.47 → 52.47 |
@@ -61,7 +61,7 @@ de « Créer de meilleurs graphiques en barres » : logo et « Merci d'avoir reg
 | N° | Vidéo | Passage d'origine | Retouche | Durée |
 | --- | --- | --- | --- | --- |
 | 028 | [Modifier et combiner les graphiques d'un tableau de bord](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | écran de fin YouTube (rond et cadres vides, dès 120.78 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
-| 032 | [Filtres sur les cartes et les titres](1-debutant/17%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | écran de fin YouTube (rond et cadres vides, dès 54.78 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
+| 032 | [Filtres sur les cartes et les titres](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) | écran de fin YouTube (rond et cadres vides, dès 54.78 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
 | 037 | [Les événements sur un tableau de bord](2-intermediaire/20%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | écran de fin YouTube (rond et cadres vides, dès 45.92 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
 | 045 | [Plusieurs valeurs dans les variables SQL](3-avance/05%20-%20Variable%20SQL%20%C3%A0%20plusieurs%20valeurs%20dans%20Metabase%20avec%20IN.mp4) | écran de fin YouTube (rond et cadres vides, dès 64.25 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
 | 048 | [Jointures avec des expressions personnalisées](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | écran de fin YouTube (rond et cadres vides, dès 67.45 s) | remplacé par la carte « Merci d'avoir regardé ! » (logo), fondu 0,3 s | inchangée |
