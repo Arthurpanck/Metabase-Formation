@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="fr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<title>Animation</title>
+<!-- « Importer un fichier Excel ou CSV dans Metabase : préparer ses données » (création originale, Débutant 06).
+     Servie sur l'origine de Metabase (page.route de scenes.js, /anim-fr/…) : polices Lato de Metabase.
+     Page 1440 × 810 CSS (viewport du projet), agrandie plein cadre au montage (zoom ×1,2, point fixe (720, 427,5)).
+     Pilotage : window.etape('<nom>') aux instants de la voix (scenes.js). Même charte que les animations de la série
+     (« Requêtes SQL : ordre des clauses, CTE, découpage »). Valeurs montrées = résultats des tests réels (TESTS_FORMATS.md). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(/app/fonts/Lato/lato-v16-latin-regular.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 700; src: url(/app/fonts/Lato/lato-v16-latin-700.woff2) format('woff2'); }
+@font-face { font-family: Lato; font-weight: 900; src: url(/app/fonts/Lato/lato-v16-latin-900.woff2) format('woff2'); }
+:root { --bleu: #509EE3; --bleu-pale: #E3F0FB; --bleu-fonce: #2D7CC6; --titre: #2E353B; --texte: #4C5773; --gris: #8A92A3;
+  --violet: #7172AD; --violet-pale: #EEEEF8; --vert: #3E9B58; --vert-pale: #E4F4E8; --rouge: #E0564B; --rouge-pale: #FDEAE8;
+  --orange: #E8A33D; --orange-pale: #FDF3E3; --ligne: #E4E9EE;
+  --mono: 'JetBrains Mono', 'DejaVu Sans Mono', monospace;
+  --ombre: 0 14px 40px rgba(46, 53, 59, .10), 0 2px 6px rgba(46, 53, 59, .05); }
+html, body { margin: 0; width: 1440px; height: 810px; overflow: hidden; font-family: Lato, sans-serif; cursor: none; color: var(--titre);
+  background: linear-gradient(155deg, #F7FBFE 0%, #EEF6FB 50%, #E2EEF7 100%); -webkit-font-smoothing: antialiased; }
+#__fakecur { display: none !important; }
+* { box-sizing: border-box; font-variant-ligatures: none; font-feature-settings: 'calt' 0, 'liga' 0; }
+#trame { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, rgba(80, 158, 227, .16) 1.5px, transparent 1.9px) 7px 9px / 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 50%, transparent 30%, #000 100%); }
+.scene { position: absolute; inset: 0; display: none; }
+.scene.on { display: block; }
+.cache { opacity: 0 !important; pointer-events: none; }
+.entre { transition: opacity .45s ease, transform .55s cubic-bezier(.2, .8, .2, 1); }
+.entre.cache { transform: translateY(16px); }
+.mono { font-family: var(--mono); }
+h1.titre { position: absolute; left: 0; right: 0; top: 34px; margin: 0; text-align: center; font-size: 40px; font-weight: 900; letter-spacing: -.2px; }
+.barre { width: 64px; height: 5px; border-radius: 3px; background: var(--bleu); margin: 12px auto 0; }
+.carte { background: #fff; border-radius: 18px; box-shadow: var(--ombre); border: 1px solid #E8EEF4; }
+.fl { color: var(--bleu); font-weight: 900; }
+
+/* pastilles de type (comme les icônes de colonnes de Metabase) */
+.type { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 10px; border-radius: 17px; font-size: 17px; font-weight: 900;
+  transition: opacity .4s, transform .45s cubic-bezier(.2, .8, .2, 1), background .3s, color .3s, box-shadow .3s; white-space: nowrap; }
+.type svg { width: 20px; height: 20px; flex: none; }
+.type.cache { transform: scale(.7); }
+.t-texte { background: var(--violet-pale); color: var(--violet); }
+.t-nombre { background: var(--bleu-pale); color: var(--bleu-fonce); }
+.t-date { background: #E6F3F1; color: #2E8B7E; }
+.t-bool { background: var(--vert-pale); color: var(--vert); }
+.t-ko { background: var(--rouge-pale); color: var(--rouge); box-shadow: 0 0 0 2px var(--rouge) inset; }
+.ok, .ko { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-weight: 900; font-size: 18px; flex: none; }
+.ok { background: var(--vert); } .ko { background: var(--rouge); }
+
+/* ---------------- titre ---------------- */
+#titre .chaine { position: absolute; left: 0; right: 0; top: 150px; display: flex; justify-content: center; align-items: center; gap: 34px; }
+.fic { width: 104px; height: 128px; position: relative; }
+.fic .p { position: absolute; inset: 0; background: #fff; border-radius: 12px; box-shadow: var(--ombre); border: 1px solid #E3E9F0;
+  clip-path: polygon(0 0, 70% 0, 100% 22%, 100% 100%, 0 100%); }
+.fic .coin { position: absolute; right: 0; top: 0; width: 31px; height: 28px; background: #DCE6F0; border-bottom-left-radius: 8px; }
+.fic .lab { position: absolute; left: 12px; bottom: 16px; padding: 5px 10px; border-radius: 7px; color: #fff; font-weight: 900; font-size: 18px; letter-spacing: .5px; }
+.fic .lg { position: absolute; left: 14px; right: 18px; height: 6px; border-radius: 3px; background: #E8EEF4; }
+.fleche-t { font-size: 40px; color: var(--bleu); font-weight: 900; transition: opacity .4s, transform .5s; }
+.fleche-t.cache { transform: translateX(-12px); }
+.logo { position: relative; width: 120px; height: 145px; }
+.logo i { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--bleu); }
+.logo i.pale { background: #A8CDF0; }
+#titre h1 { position: absolute; left: 0; right: 0; top: 345px; margin: 0; text-align: center; font-size: 58px; font-weight: 900; letter-spacing: -.5px; }
+#titre .sous { position: absolute; left: 0; right: 0; top: 425px; text-align: center; font-size: 30px; font-weight: 700; color: var(--texte); }
+#titre .barre { position: absolute; left: 50%; top: 485px; margin: 0 0 0 -40px; width: 80px; height: 6px; }
+#titre .puces { position: absolute; left: 0; right: 0; top: 545px; display: flex; justify-content: center; gap: 26px; }
+#titre .puce { display: flex; align-items: center; gap: 14px; padding: 16px 26px 16px 18px; font-size: 26px; font-weight: 700; color: var(--texte); }
+.n { width: 40px; height: 40px; border-radius: 50%; background: var(--bleu-pale); color: var(--bleu-fonce); display: grid; place-items: center; font-weight: 900; font-size: 22px; flex: none; }
+
+/* ---------------- lecture ---------------- */
+#csv { position: absolute; left: 40px; top: 205px; width: 560px; padding: 24px 26px 28px; }
+.entete-fic { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; color: var(--texte); margin-bottom: 14px; }
+.entete-fic .pt { width: 12px; height: 12px; border-radius: 50%; background: #DCE3EA; }
+#csv .l { font-family: var(--mono); font-size: 21px; line-height: 48px; white-space: pre; color: var(--titre); transition: opacity .4s; }
+#csv .l b { color: var(--gris); font-weight: 400; }
+#fl_lect { position: absolute; left: 614px; top: 330px; font-size: 46px; }
+#tab { position: absolute; left: 676px; top: 185px; width: 724px; padding: 16px 18px 24px; }
+#tab table { border-collapse: collapse; width: 100%; font-size: 22px; }
+#tab th { text-align: left; font-weight: 900; color: var(--titre); padding: 12px 10px 8px; font-size: 22px; }
+#tab td.ty { padding: 4px 8px 14px; border-bottom: 2px solid var(--ligne); }
+#tab td { padding: 13px 10px; border-bottom: 1px solid #EEF2F6; color: var(--texte); transition: background .3s, color .3s; white-space: nowrap; }
+#tab td.num { text-align: right; padding-right: 22px; }
+#tab tr.val td { transition: opacity .4s; }
+#tab td.mauvais { background: var(--rouge-pale); color: var(--rouge); font-weight: 900; box-shadow: 0 0 0 2px var(--rouge) inset; border-radius: 6px; }
+#refuse { position: absolute; left: 40px; right: 40px; top: 600px; display: flex; gap: 16px; align-items: center; justify-content: center; padding: 22px 26px; font-size: 26px; font-weight: 700; color: var(--texte); }
+#refuse b { color: var(--rouge); }
+/* excel affiche → csv enregistre */
+.etage { position: absolute; left: 40px; right: 40px; top: 215px; display: flex; align-items: stretch; justify-content: center; gap: 22px; }
+.boite { width: 410px; min-height: 330px; padding: 28px 30px 30px; display: flex; flex-direction: column; gap: 22px; }
+.boite .h { font-size: 21px; font-weight: 900; color: var(--gris); text-transform: uppercase; letter-spacing: .6px; }
+.cell-tab { align-self: flex-start; border: 3px solid #2A9D5A; padding: 12px 20px; font-size: 42px; font-weight: 700; background: #fff; color: var(--titre); }
+.cell-tab small { display: block; font-size: 19px; color: var(--gris); font-weight: 700; margin-top: 6px; }
+.csvtxt { font-family: var(--mono); font-size: 40px; color: var(--titre); background: #F4F7FA; border: 1px solid var(--ligne); border-radius: 10px; padding: 12px 16px; }
+.esp { display: inline-block; width: .6em; height: 1em; vertical-align: -.12em; background: var(--orange-pale); border-bottom: 3px solid var(--orange); border-radius: 3px; }
+.sym { color: var(--orange); font-weight: 800; background: var(--orange-pale); border-radius: 5px; padding: 0 3px; }
+.etage .fl { align-self: center; font-size: 44px; }
+.msg-mb { font-size: 26px; line-height: 1.45; color: var(--texte); }
+.msg-mb code { font-family: var(--mono); font-size: 21px; background: #F4F7FA; border: 1px solid var(--ligne); border-radius: 8px; padding: 8px 12px; display: block; margin-top: 10px; color: var(--titre); }
+
+/* ---------------- règles : tableur simulé ---------------- */
+#feuille { position: absolute; left: 44px; top: 118px; width: 896px; height: 438px; overflow: hidden; padding: 0; }
+#feuille .lettres { position: absolute; left: 0; top: 0; right: 0; height: 34px; background: #F3F6F9; border-bottom: 1px solid #DDE3EA; display: flex; padding-left: 44px; }
+#feuille .lettres span { border-right: 1px solid #E2E7EC; text-align: center; font-size: 15px; font-weight: 700; color: var(--gris); line-height: 34px; }
+#feuille .gout { position: absolute; left: 0; top: 34px; bottom: 0; width: 44px; background: #F3F6F9; border-right: 1px solid #DDE3EA; }
+#feuille .gout span { position: absolute; left: 0; width: 44px; text-align: center; font-size: 15px; font-weight: 700; color: var(--gris); }
+.rang { position: absolute; left: 44px; right: 0; height: 44px; display: flex; align-items: center; border-bottom: 1px solid #EEF2F6;
+  transition: top .7s cubic-bezier(.6, .05, .25, 1), opacity .45s, background .35s, box-shadow .35s; font-size: 19px; }
+.rang .c { height: 44px; line-height: 44px; padding: 0 12px; border-right: 1px solid #EEF2F6; white-space: nowrap; overflow: hidden; position: relative; color: var(--titre); }
+.rang .c.d { text-align: right; }
+.rang.titre-r .c:first-child { font-weight: 900; font-size: 20px; overflow: visible; }
+.rang.en-tete .c { font-weight: 900; }
+.rang.total .c { font-weight: 900; }
+.rang.rouge { background: var(--rouge-pale); box-shadow: 0 0 0 2px var(--rouge) inset; }
+.rang.vert { background: var(--vert-pale); box-shadow: 0 0 0 2px var(--vert) inset; }
+.rang.parti { opacity: 0; }
+.v { position: absolute; inset: 0 12px; transition: opacity .45s, transform .45s; }
+.c.d .v { text-align: right; }
+.v.b { opacity: 0; transform: translateY(10px); }
+.c.chg .v.a { opacity: 0; transform: translateY(-10px); }
+.c.chg .v.b { opacity: 1; transform: none; }
+.c.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0% { background: transparent; } 25% { background: #FFF1C9; } 100% { background: transparent; } }
+.c.na { color: var(--rouge); font-weight: 900; }
+.x2 { position: absolute; left: 380px; top: 7px; padding: 4px 12px; border-radius: 15px; background: var(--rouge); color: #fff; font-weight: 900; font-size: 17px; line-height: 22px; transition: opacity .4s, transform .4s; }
+.x2.cache { transform: scale(.6); }
+.puce-col { position: absolute; top: 3px; transform-origin: center; }
+/* règles (colonne de droite) */
+#liste { position: absolute; left: 966px; top: 118px; width: 430px; display: flex; flex-direction: column; gap: 10px; }
+.rg { display: flex; align-items: center; gap: 14px; padding: 12px 16px; font-size: 19px; font-weight: 700; color: var(--texte); transition: opacity .45s, transform .5s, box-shadow .3s, border-color .3s; border: 2px solid transparent; }
+.rg.cache { transform: translateX(20px); }
+.rg.actif { border-color: var(--bleu); color: var(--titre); }
+.rg.fait .n { background: var(--vert); color: #fff; }
+.rg code { font-family: var(--mono); font-size: 17px; color: var(--bleu-fonce); background: var(--bleu-pale); padding: 2px 7px; border-radius: 6px; }
+/* encadrés sous la feuille */
+.bulle { position: absolute; left: 44px; top: 578px; width: 896px; min-height: 160px; padding: 22px 28px; display: flex; align-items: center; gap: 24px; font-size: 24px; font-weight: 700; color: var(--texte); }
+.bulle .ex { font-family: var(--mono); font-size: 28px; color: var(--titre); background: #F4F7FA; border: 1px solid var(--ligne); border-radius: 10px; padding: 8px 14px; white-space: nowrap; }
+.bulle .col { display: flex; flex-direction: column; gap: 6px; }
+.bulle small { font-size: 19px; color: var(--gris); font-weight: 700; }
+.bulle.alerte { background: var(--orange-pale); border-color: #F3D39C; }
+.mb-aff { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.mb-aff .k { white-space: nowrap; font-size: 17px; color: var(--gris); font-weight: 900; text-transform: uppercase; letter-spacing: .5px; }
+.mb-aff .val { font-size: 27px; font-weight: 900; color: var(--titre); background: #fff; border: 1px solid var(--ligne); border-radius: 8px; padding: 4px 14px; font-variant-numeric: tabular-nums; }
+.duo { display: flex; gap: 16px; align-items: center; }
+.sep-v { width: 2px; align-self: stretch; background: var(--ligne); }
+
+/* ---------------- à savoir ---------------- */
+#asavoir .cartes { position: absolute; left: 40px; right: 40px; top: 175px; display: flex; gap: 22px; }
+#asavoir .c3 { flex: 1; height: 470px; padding: 28px 28px; display: flex; flex-direction: column; gap: 22px; }
+#asavoir .c3 { gap: 28px; }
+#asavoir .c3 .h { display: flex; gap: 14px; align-items: center; font-size: 26px; font-weight: 900; }
+.av { display: flex; align-items: center; gap: 10px; font-size: 22px; color: var(--texte); font-weight: 700; white-space: nowrap; }
+.av .ex { font-family: var(--mono); font-size: 23px; color: var(--titre); background: #F4F7FA; border: 1px solid var(--ligne); border-radius: 9px; padding: 6px 12px; }
+.av .ex.rougit { color: var(--rouge); border-color: #F5C3BE; background: var(--rouge-pale); }
+.av .ex.verdit { color: var(--vert); border-color: #BFE3C9; background: var(--vert-pale); }
+.av .fl { font-size: 26px; }
+.c3 .note { font-size: 20px; color: var(--gris); font-weight: 700; line-height: 1.4; margin-top: auto; }
+.gros { font-size: 64px; font-weight: 900; color: var(--titre); }
+
+/* ---------------- résumé ---------------- */
+#recap .logo { position: absolute; left: 150px; top: 300px; transform: scale(1.5); transform-origin: 0 0; }
+#recap .liste { position: absolute; left: 470px; top: 175px; width: 880px; display: flex; flex-direction: column; gap: 16px; }
+#recap .it { display: flex; align-items: center; gap: 20px; padding: 18px 26px; font-size: 26px; font-weight: 700; color: var(--titre); }
+#recap .it code { font-family: var(--mono); font-size: 23px; color: var(--bleu-fonce); background: var(--bleu-pale); padding: 3px 10px; border-radius: 7px; }
+</style>
+</head>
+<body>
+<div id="trame"></div>
+
+<!-- ======================= titre ======================= -->
+<div id="titre" class="scene">
+  <div class="chaine">
+    <div class="fic entre cache" id="t_xlsx"><div class="p"></div><div class="coin"></div>
+      <div class="lg" style="top:22px;right:40px"></div><div class="lg" style="top:38px"></div><div class="lg" style="top:54px"></div>
+      <div class="lab" style="background:#2A9D5A">XLSX</div></div>
+    <div class="fleche-t cache" id="t_f1">→</div>
+    <div class="fic entre cache" id="t_csv"><div class="p"></div><div class="coin"></div>
+      <div class="lg" style="top:22px;right:40px"></div><div class="lg" style="top:38px"></div><div class="lg" style="top:54px"></div>
+      <div class="lab" style="background:var(--bleu-fonce)">CSV</div></div>
+    <div class="fleche-t cache" id="t_f2">→</div>
+    <div class="logo entre cache" id="t_logo"></div>
+  </div>
+  <h1 class="entre cache" id="t_h1">Importer un fichier Excel ou CSV</h1>
+  <div class="sous entre cache" id="t_sous">Préparer ses données pour qu'elles soient bien lues</div>
+  <div class="barre entre cache" id="t_barre"></div>
+  <div class="puces">
+    <div class="puce carte entre cache" id="t_p1"><span class="n">1</span>Comprendre</div>
+    <div class="puce carte entre cache" id="t_p2"><span class="n">2</span>Préparer</div>
+    <div class="puce carte entre cache" id="t_p3"><span class="n">3</span>Importer et compléter</div>
+  </div>
+</div>
+
+<!-- ======================= lecture ======================= -->
+<div id="lecture" class="scene">
+  <h1 class="titre entre cache" id="l_titre">Comment Metabase lit votre fichier<div class="barre"></div></h1>
+  <div id="l_partie1">
+    <div id="csv" class="carte entre cache">
+      <div class="entete-fic"><span class="pt"></span><span class="pt"></span><span class="pt"></span>&nbsp;Ventes.csv</div>
+      <div class="l">Date<b>;</b>Client<b>;</b>Montant<b>;</b>Payé</div>
+      <div class="l">2024-01-02<b>;</b>Zoé Roux<b>;</b>25,68<b>;</b>true</div>
+      <div class="l">2024-01-03<b>;</b>Louis Durand<b>;</b>169,18<b>;</b>false</div>
+      <div class="l" id="l_ligne3">2024-01-04<b>;</b>Chloé Petit<b>;</b><span id="l_csv_m">200,17</span><b>;</b>true</div>
+    </div>
+    <div id="fl_lect" class="fl fleche-t cache">→</div>
+    <div id="tab" class="carte entre cache">
+      <table>
+        <tr><th>Date</th><th>Client</th><th style="text-align:right;padding-right:22px">Montant</th><th>Payé</th></tr>
+        <tr><td class="ty"><span class="type t-date cache" id="ty_date"></span></td><td class="ty"><span class="type t-texte cache" id="ty_texte"></span></td>
+          <td class="ty" style="text-align:right"><span class="type t-nombre cache" id="ty_nombre"></span></td><td class="ty"><span class="type t-bool cache" id="ty_bool"></span></td></tr>
+        <tr class="val"><td>2024-01-02</td><td>Zoé Roux</td><td class="num">25,68</td><td>true</td></tr>
+        <tr class="val"><td>2024-01-03</td><td>Louis Durand</td><td class="num">169,18</td><td>false</td></tr>
+        <tr class="val"><td>2024-01-04</td><td>Chloé Petit</td><td class="num" id="l_tab_m">200,17</td><td>true</td></tr>
+      </table>
+    </div>
+    <div id="refuse" class="carte entre cache"><span class="ko">!</span><span>Une seule valeur inconnue : la colonne passe en <b>texte</b>, ou l'import est <b>refusé</b>.</span></div>
+  </div>
+  <div id="l_partie2" class="cache entre">
+    <div class="etage">
+      <div class="boite carte"><div class="h">Dans le tableur</div>
+        <div class="cell-tab">1 234,56 €<small>cellule au format monétaire</small></div></div>
+      <div class="fl" id="l_f2">→</div>
+      <div class="boite carte entre cache" id="l_b2"><div class="h">Dans le fichier CSV</div>
+        <div class="csvtxt">1<span class="esp"></span>234,56<span class="esp"></span><span class="sym">€</span></div>
+        <div class="msg-mb" style="font-size:23px">Enregistré <b>tel qu'affiché</b> : espaces et symbole compris.</div></div>
+      <div class="fl entre cache" id="l_f3">→</div>
+      <div class="boite carte entre cache" id="l_b3"><div class="h">Dans Metabase</div>
+        <div class="msg-mb"><span class="ko" style="display:inline-grid;margin-right:8px">✕</span>Import refusé<code>'1 234,56 €' n’est pas un nombre reconnaissable</code></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= règles ======================= -->
+<div id="regles" class="scene">
+  <h1 class="titre entre cache" id="r_titre" style="top:28px;font-size:36px">Préparer le fichier : 6 règles<div class="barre"></div></h1>
+  <div id="feuille" class="carte entre cache">
+    <div class="lettres" id="lettres"></div>
+    <div class="gout" id="gout"></div>
+    <div id="rangs"></div>
+  </div>
+  <div id="liste"></div>
+  <div class="bulle carte entre cache" id="b_texte">
+    <span class="ex">31/01/2024</span><span class="fl">→</span><span class="type t-ko"><span>Texte</span></span>
+    <div class="col"><span>Ni filtre par période,</span><span>ni regroupement par mois.</span></div>
+  </div>
+  <div class="bulle carte entre cache" id="b_sep">
+    <div class="duo">
+      <div class="mb-aff"><span class="k">Metabase affiche</span><span class="val">1 234,56</span></div><span class="fl">→</span>
+      <div class="mb-aff"><span class="k">Écrivez</span><span class="ex">1234,56</span></div>
+    </div>
+    <div class="sep-v"></div>
+    <div class="duo">
+      <div class="mb-aff"><span class="k">Metabase affiche</span><span class="val">1,234.56</span></div><span class="fl">→</span>
+      <div class="mb-aff"><span class="k">Écrivez</span><span class="ex">1234.56</span></div>
+    </div>
+  </div>
+  <div class="bulle carte alerte entre cache" id="b_piege">
+    <span class="ko" style="background:var(--orange);width:44px;height:44px;font-size:26px">!</span>
+    <span class="ex">12,5</span><span class="fl" style="color:var(--orange)">→</span><span class="ex" style="color:var(--rouge)">125</span>
+    <div class="col"><span>Mauvais séparateur décimal :</span><small>aucun message d'erreur, le nombre est faux.</small></div>
+  </div>
+  <div class="bulle carte entre cache" id="b_pct">
+    <span class="ex">15 %</span><span class="fl">→</span><span class="ex">0,15</span>
+    <div class="col"><span>Un nombre décimal.</span><small>Le format « Pourcentage » se règle dans Metabase.</small></div>
+  </div>
+  <div class="bulle carte entre cache" id="b_vide">
+    <span class="ex" style="color:var(--rouge)">N/A</span><span class="ex" style="color:var(--rouge)">-</span><span class="ex" style="color:var(--rouge)">#DIV/0!</span>
+    <span class="fl">→</span><span class="ex" style="min-width:110px">&nbsp;</span>
+    <div class="col"><span>Cellule vide.</span><small>Sinon, toute la colonne passe en texte.</small></div>
+  </div>
+</div>
+
+<!-- ======================= à savoir ======================= -->
+<div id="asavoir" class="scene">
+  <h1 class="titre entre cache" id="a_titre">Trois détails à connaître<div class="barre"></div></h1>
+  <div class="cartes">
+    <div class="c3 carte entre cache" id="a1">
+      <div class="h"><span class="n">1</span>Codes avec un zéro devant</div>
+      <div class="av"><span class="ex">01000</span><span class="fl">→</span><span class="ex rougit">1000</span></div>
+      <div class="av entre cache" id="a1b"><span class="ex">CP-01000</span><span class="fl">→</span><span class="ex verdit">CP-01000</span></div>
+      <div class="note">Lus comme des nombres : le zéro disparaît. Avec une lettre, le code reste du texte.</div>
+    </div>
+    <div class="c3 carte entre cache" id="a2">
+      <div class="h"><span class="n">2</span>Vrai ou faux</div>
+      <div class="av"><span class="ex">VRAI</span><span class="ex">FAUX</span><span class="fl">→</span><span class="type t-texte"><span>Texte</span></span></div>
+      <div class="av entre cache" id="a2b"><span class="ex">true</span><span class="ex">false</span><span class="fl">→</span><span class="type t-bool" id="a2_bool"></span></div>
+      <div class="av entre cache" id="a2c"><span class="ex">1</span><span class="ex">0</span><span class="fl">→</span><span class="type t-bool" id="a2_bool2"></span></div>
+      <div class="note">Aussi reconnus : yes / no.</div>
+    </div>
+    <div class="c3 carte entre cache" id="a3">
+      <div class="h"><span class="n">3</span>Le fichier</div>
+      <div class="av"><span class="ex rougit">Ventes.xlsx</span><span class="ko">✕</span></div>
+      <div class="av"><span class="ex verdit">Ventes.csv</span><span class="ok">✓</span></div>
+      <div class="av entre cache" id="a3b"><span class="gros">50 Mo</span><span>au plus</span></div>
+      <div class="note">Une feuille par fichier CSV.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= résumé ======================= -->
+<div id="recap" class="scene">
+  <h1 class="titre entre cache" id="z_titre">En résumé<div class="barre"></div></h1>
+  <div class="logo entre cache" id="z_logo"></div>
+  <div class="liste">
+    <div class="it carte entre cache" id="z1"><span class="ok">✓</span>Une seule ligne d'en-tête, tout en haut</div>
+    <div class="it carte entre cache" id="z2"><span class="ok">✓</span>Dates en <code>aaaa-mm-jj</code></div>
+    <div class="it carte entre cache" id="z3"><span class="ok">✓</span>Nombres sans symbole, séparateur de votre Metabase</div>
+    <div class="it carte entre cache" id="z4"><span class="ok">✓</span>Cellule vide quand une valeur manque</div>
+    <div class="it carte entre cache" id="z5"><span class="ok">✓</span>CSV, import, puis vérification des types</div>
+  </div>
+</div>
+
+<div id="vide" class="scene"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const voir = (id, v = true) => $(id).classList.toggle('cache', !v);
+const scene = (id) => document.querySelectorAll('.scene').forEach(s => s.classList.toggle('on', s.id === id));
+
+// ---------- logo Metabase en points (grille 5 × 4 + un point en haut et en bas) ----------
+function logo(el) {
+  const pas = 27, fonce = new Set(['0,0', '0,1', '0,2', '0,3', '4,0', '4,1', '4,2', '4,3', '1,1', '3,1', '2,2']);
+  let h = '';
+  for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) h += `<i class="${fonce.has(c + ',' + r) ? '' : 'pale'}" style="left:${6 + c * pas}px;top:${32 + r * pas}px"></i>`;
+  h += `<i class="pale" style="left:${6 + 2 * pas}px;top:5px"></i><i class="pale" style="left:${6 + 2 * pas}px;top:${32 + 3 * pas + 27}px"></i>`;
+  el.innerHTML = h;
+}
+logo($('t_logo')); logo($('z_logo'));
+
+// ---------- pastilles de type ----------
+const IC = {
+  texte: '<svg viewBox="0 0 20 20"><text x="1" y="15.5" font-family="Lato" font-weight="900" font-size="14" fill="currentColor">Aa</text></svg>',
+  nombre: '<svg viewBox="0 0 20 20"><text x="0" y="15" font-family="Lato" font-weight="900" font-size="12.5" fill="currentColor">123</text></svg>',
+  date: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg>',
+  bool: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5l4 4 9-9"/></svg>',
+};
+const NOMS = { texte: 'Texte', nombre: 'Nombre', date: 'Date', bool: 'Vrai / faux' };
+function pastille(el, t, ko = false) { el.className = 'type ' + (ko ? 't-ko' : 't-' + t); el.innerHTML = IC[t] + `<span>${NOMS[t]}</span>`; }
+pastille($('ty_date'), 'date'); pastille($('ty_texte'), 'texte'); pastille($('ty_nombre'), 'nombre'); pastille($('ty_bool'), 'bool');
+pastille($('a2_bool'), 'bool'); pastille($('a2_bool2'), 'bool');
+['ty_date', 'ty_texte', 'ty_nombre', 'ty_bool'].forEach(i => $(i).classList.add('cache'));
+
+// ---------- feuille simulée (règles) ----------
+const COLS = [['N° commande', 170, ''], ['Date', 150, 'd'], ['Client', 180, ''], ['Montant', 200, 'd'], ['Remise', 150, 'd']];
+const L = ['A', 'B', 'C', 'D', 'E'];
+$('lettres').innerHTML = COLS.map((c, i) => `<span style="width:${c[1]}px">${L[i]}</span>`).join('') + '<span style="flex:1;border:0"></span>';
+const H = 44, Y0 = 34;
+const RANGS = [
+  { id: 'r_titre_l', cls: 'titre-r', c: ['Ventes 2024 – export de la boutique en ligne', '', '', '', ''] },
+  { id: 'r_vide', cls: '', c: ['', '', '', '', ''] },
+  { id: 'r_entete', cls: 'en-tete', c: ['N° commande', 'Date', 'Client', ['Montant', 'Montant (€)'], 'Remise'] },
+  { id: 'r_1', cls: '', c: ['CMD-240006', ['07/01/2024', '2024-01-07'], 'Sarah David', ['1 140,38 €', '1140,38'], ['0 %', '0,00']] },
+  { id: 'r_2', cls: '', c: ['CMD-240007', ['09/01/2024', '2024-01-09'], 'Zoé Roux', ['1 104,96 €', '1104,96'], ['15 %', '0,15']] },
+  { id: 'r_3', cls: '', c: ['CMD-240008', ['10/01/2024', '2024-01-10'], 'Nathan Michel', ['368,88 €', '368,88'], ['5 %', '0,05']] },
+  { id: 'r_4', cls: '', c: ['CMD-240009', ['17/01/2024', '2024-01-17'], 'Nathan Michel', ['26,39 €', '26,39'], ['N/A', '']] },
+  { id: 'r_5', cls: '', c: ['…', '…', '…', '…', '…'] },
+  { id: 'r_total', cls: 'total', c: ['Total', '', '', ['61 816,52 €', '61816,52'], ''] },
+];
+(function () {
+  let h = '', g = '';
+  RANGS.forEach((r, i) => {
+    h += `<div class="rang ${r.cls}" id="${r.id}" style="top:${Y0 + i * H}px">` + r.c.map((v, j) => {
+      const [a, b] = Array.isArray(v) ? v : [v, null];
+      return `<div class="c ${COLS[j][2]}${a === 'N/A' ? ' na' : ''}" data-col="${j}" style="width:${COLS[j][1]}px"><span class="v a">${a}</span>${b !== null ? `<span class="v b">${b}</span>` : ''}</div>`;
+    }).join('') + (r.id === 'r_total' ? '<span class="x2 cache" id="x2">compté deux fois</span>' : '') + '</div>';
+  });
+  for (let i = 0; i < 9; i++) g += `<span style="top:${i * H + 12}px">${i + 1}</span>`;
+  $('rangs').innerHTML = h; $('gout').innerHTML = g;
+})();
+function replacer() {   // les rangs visibles remontent sous les lettres
+  let k = 0;
+  RANGS.forEach(r => { const e = $(r.id); if (!e.classList.contains('parti')) { e.style.top = (Y0 + k * H) + 'px'; k++; } });
+}
+const col = (j) => document.querySelectorAll(`#rangs .c[data-col="${j}"]`);
+function changer(j, flash = true) { col(j).forEach(c => { if (c.querySelector('.v.b')) { c.classList.add('chg'); if (flash) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } } }); }
+function puceCol(j, t, ko = false) {   // pastille de type posée sur l'en-tête de colonne
+  const ent = document.querySelector(`#r_entete .c[data-col="${j}"]`);
+  let p = ent.querySelector('.puce-col');
+  if (!p) { p = document.createElement('span'); p.className = 'puce-col'; ent.style.overflow = 'visible'; ent.appendChild(p); }
+  p.innerHTML = `<span class="type cache"></span>`;
+  const s = p.firstChild; pastille(s, t, ko); s.classList.add('cache');
+  p.style.right = '6px'; p.style.top = '5px'; ent.querySelectorAll('.v').forEach(v => v.style.opacity = 0);
+  requestAnimationFrame(() => requestAnimationFrame(() => s.classList.remove('cache')));
+}
+const REGLES = [
+  ['Une ligne d\'en-tête, tout en haut'], ['Dates en <code>aaaa-mm-jj</code>'], ['Montants sans symbole ni espace'],
+  ['Décimales comme votre Metabase'], ['Pourcentages en décimal'], ['Valeur manquante = cellule vide']];
+$('liste').innerHTML = REGLES.map((r, i) => `<div class="rg carte entre cache" id="rg${i + 1}"><span class="n">${i + 1}</span><span>${r[0]}</span></div>`).join('');
+function regle(k) { for (let i = 1; i <= 6; i++) { const e = $('rg' + i); e.classList.toggle('actif', i === k); if (i < k) e.classList.add('fait'); } voir('rg' + k); }
+const BULLES = ['b_texte', 'b_sep', 'b_piege', 'b_pct', 'b_vide'];
+function bulle(id) { BULLES.forEach(b => voir(b, b === id)); }
+
+// ---------- étapes ----------
+const E = {
+  // titre
+  titre: () => scene('titre'),
+  t_xlsx: () => voir('t_xlsx'), t_csv: () => { voir('t_f1'); voir('t_csv'); }, t_logo: () => { voir('t_f2'); voir('t_logo'); },
+  t_h1: () => { voir('t_h1'); voir('t_sous'); voir('t_barre'); },
+  t_p1: () => voir('t_p1'), t_p2: () => voir('t_p2'), t_p3: () => voir('t_p3'),
+  // lecture
+  lecture: () => scene('lecture'), l_titre: () => voir('l_titre'), l_csv: () => voir('csv'),
+  l_tab: () => { voir('fl_lect'); voir('tab'); },
+  l_texte: () => voir('ty_texte'), l_nombre: () => voir('ty_nombre'), l_date: () => voir('ty_date'), l_bool: () => voir('ty_bool'),
+  l_na: () => { $('l_csv_m').textContent = 'N/A'; $('l_csv_m').style.color = 'var(--rouge)'; $('l_csv_m').style.fontWeight = 800;
+    $('l_tab_m').textContent = 'N/A'; $('l_tab_m').classList.add('mauvais'); },
+  l_ko: () => { pastille($('ty_nombre'), 'texte', true); },
+  l_refuse: () => voir('refuse'),
+  l_excel: () => { voir('l_partie1', false); voir('l_partie2'); $('l_titre').firstChild.textContent = 'Excel enregistre ce qu\'il affiche'; },
+  l_b2: () => voir('l_b2'), l_b3: () => { voir('l_f3'); voir('l_b3'); },
+  // règles
+  regles: () => scene('regles'), r_titre: () => voir('r_titre'), r_feuille: () => voir('feuille'),
+  r1: () => { regle(1); $('r_titre_l').classList.add('rouge'); $('r_vide').classList.add('rouge'); },
+  r1_ok: () => { $('r_titre_l').classList.add('parti'); $('r_vide').classList.add('parti'); replacer(); $('r_entete').classList.add('vert');
+    $('gout').querySelector('span').style.color = 'var(--vert)'; },
+  r_total: () => { $('r_entete').classList.remove('vert'); $('r_total').classList.add('rouge'); voir('x2'); },
+  r_total_ok: () => { $('r_total').classList.add('parti'); },
+  r2: () => { regle(2); changer(1); },
+  r2_puce: () => puceCol(1, 'date'),
+  r2_ko: () => bulle('b_texte'),
+  r3: () => { bulle(null); regle(3); changer(3); },
+  r3_entete: () => { const c = document.querySelector('#r_entete .c[data-col="3"]'); c.classList.add('chg', 'flash'); },
+  r3_puce: () => puceCol(3, 'nombre'),
+  r4: () => { regle(4); bulle('b_sep'); },
+  r4_piege: () => bulle('b_piege'),
+  r5: () => { regle(5); bulle('b_pct'); changer(4); },
+  r6: () => { regle(6); bulle('b_vide'); },
+  r6_ok: () => { const c = document.querySelector('#r_4 .c[data-col="4"]'); c.classList.add('chg', 'flash'); puceCol(4, 'nombre'); },
+  r_fin: () => { for (let i = 1; i <= 6; i++) { $('rg' + i).classList.remove('actif'); $('rg' + i).classList.add('fait'); } bulle(null); },
+  // à savoir
+  asavoir: () => scene('asavoir'), a_titre: () => voir('a_titre'), a1: () => voir('a1'), a1b: () => voir('a1b'),
+  a2: () => voir('a2'), a2b: () => voir('a2b'), a2c: () => voir('a2c'), a3: () => voir('a3'), a3b: () => voir('a3b'),
+  // résumé
+  recap: () => scene('recap'), z_titre: () => { voir('z_titre'); voir('z_logo'); },
+  z1: () => voir('z1'), z2: () => voir('z2'), z3: () => voir('z3'), z4: () => voir('z4'), z5: () => voir('z5'),
+  vide: () => scene('vide'),
+};
+window.etape = (n) => { if (!E[n]) throw new Error('étape inconnue ' + n); E[n](); };
+// aperçu hors Metabase : ?e=etape1,etape2…
+window.animPrete = () => document.fonts.status === 'loaded';
+const q = new URLSearchParams(location.search).get('e');
+if (q) document.fonts.ready.then(() => q.split(',').forEach(n => window.etape(n)));
+</script>
+</body>
+</html>

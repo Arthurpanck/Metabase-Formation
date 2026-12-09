@@ -1,0 +1,273 @@
+{
+ "_doc": "Voix Clémence (eleven_v4). « » = libellés visibles à l'écran (Metabase 0.65.9.1 FR, LibreOffice Calc 24.2 FR, Excel FR) ; texte_oral = ce qui est lu. t = instants réels (temps.py).",
+ "repliques": [
+  {
+   "id": "1",
+   "scene": "titre",
+   "t": 0.6,
+   "texte": "Vous voulez analyser un fichier Excel ou CSV dans Metabase ? Tout se joue avant l'import, dans la façon de préparer le fichier."
+  },
+  {
+   "id": "2",
+   "scene": "titre",
+   "t": 8.311,
+   "texte": "Au programme : comprendre comment Metabase lit un fichier, le préparer dans le tableur, puis l'importer et le compléter."
+  },
+  {
+   "id": "3",
+   "scene": "lecture",
+   "t": 16.951,
+   "texte": "À l'import, Metabase lit votre fichier colonne par colonne, et devine le type de chaque colonne : texte, nombre, date, ou vrai-faux."
+  },
+  {
+   "id": "4",
+   "scene": "lecture",
+   "t": 26.421,
+   "texte": "Pour qu'une colonne soit reconnue, toutes ses valeurs doivent suivre un format qu'il connaît. Une seule valeur qu'il ne comprend pas, et la colonne reste du texte, ou l'import est refusé."
+  },
+  {
+   "id": "5",
+   "scene": "lecture",
+   "t": 37.242,
+   "texte": "Et attention : Excel enregistre un CSV avec les valeurs telles qu'elles s'affichent. Un montant mis en forme en euros part avec son symbole et ses espaces."
+  },
+  {
+   "id": "6",
+   "scene": "essai",
+   "t": 48.268,
+   "texte": "Essayons avec un export tel quel. Dans une collection, l'icône d'import envoie un fichier CSV. Si elle n'apparaît pas, c'est que votre administrateur n'a pas activé les imports."
+  },
+  {
+   "id": "7",
+   "scene": "essai",
+   "t": 59.033,
+   "texte": "L'import réussit. Mais ouvrons le modèle créé."
+  },
+  {
+   "id": "8",
+   "scene": "essai",
+   "t": 62.893,
+   "texte": "La ligne de titre est devenue l'en-tête : les vraies colonnes s'appellent « Unnamed Column », et tout est du texte. Impossible de faire une somme ou de filtrer par date."
+  },
+  {
+   "id": "9",
+   "scene": "essai",
+   "t": 73.561,
+   "texte": "Ce modèle part à la corbeille. Préparons le fichier."
+  },
+  {
+   "id": "10",
+   "scene": "regles",
+   "t": 77.361,
+   "texte": "Première règle : une seule ligne d'en-tête, tout en haut. Pas de titre au-dessus, pas de ligne vide."
+  },
+  {
+   "id": "11",
+   "scene": "regles",
+   "t": 83.854,
+   "texte": "Et pas de ligne de total en bas : elle serait importée comme une vente de plus, et vos sommes compteraient tout deux fois."
+  },
+  {
+   "id": "12",
+   "scene": "regles",
+   "t": 90.48,
+   "texte": "Deuxième règle : les dates en année, mois, jour, séparés par des tirets. Le 31 janvier 2024 s'écrit 2024-01-31.",
+   "texte_oral": "Deuxième règle : les dates en année, mois, jour, séparés par des tirets. Le 31 janvier 2024 s'écrit : deux mille vingt-quatre, tiret, zéro un, tiret, trente et un."
+  },
+  {
+   "id": "13",
+   "scene": "regles",
+   "t": 104.02,
+   "texte": "En jour, mois, année, avec des barres obliques, la date resterait du texte : ni filtre par période, ni regroupement par mois."
+  },
+  {
+   "id": "14",
+   "scene": "regles",
+   "t": 112.948,
+   "texte": "Troisième règle : les montants sans symbole ni espace. 1 234,56 € s'écrit 1234,56, et l'euro passe dans le nom de la colonne.",
+   "texte_oral": "Troisième règle : les montants sans symbole ni espace. Mille deux cent trente-quatre euros cinquante-six s'écrit mille deux cent trente-quatre virgule cinquante-six, et l'euro passe dans le nom de la colonne."
+  },
+  {
+   "id": "15",
+   "scene": "regles",
+   "t": 126.008,
+   "texte": "Quatrième règle : virgule ou point pour les décimales ? Faites comme votre Metabase. Regardez un nombre décimal dans n'importe quelle table : s'il s'affiche avec une virgule, écrivez une virgule ; avec un point, un point."
+  },
+  {
+   "id": "16",
+   "scene": "regles",
+   "t": 140.234,
+   "texte": "C'est le piège le plus sournois : avec le mauvais séparateur, 12,5 peut devenir 125, sans le moindre message d'erreur.",
+   "texte_oral": "C'est le piège le plus sournois : avec le mauvais séparateur, douze virgule cinq peut devenir cent vingt-cinq, sans le moindre message d'erreur."
+  },
+  {
+   "id": "17",
+   "scene": "regles",
+   "t": 149.194,
+   "texte": "Cinquième règle : les pourcentages en nombre décimal. 15 % s'écrit 0,15 ; l'affichage en pourcentage se règle ensuite dans Metabase.",
+   "texte_oral": "Cinquième règle : les pourcentages en nombre décimal. Quinze pour cent s'écrit zéro virgule quinze ; l'affichage en pourcentage se règle ensuite dans Metabase."
+  },
+  {
+   "id": "18",
+   "scene": "regles",
+   "t": 159.892,
+   "texte": "Sixième règle : une valeur manquante, c'est une cellule vide. Un N/A, un tiret ou une erreur d'Excel suffit à faire passer toute la colonne en texte.",
+   "texte_oral": "Sixième règle : une valeur manquante, c'est une cellule vide. Un N A, un tiret ou une erreur d'Excel suffit à faire passer toute la colonne en texte."
+  },
+  {
+   "id": "19",
+   "scene": "tableur",
+   "t": 170.989,
+   "texte": "Dans le tableur, ici LibreOffice Calc, et c'est le même principe dans Excel. On sélectionne les deux premières lignes, puis « Supprimer des lignes »."
+  },
+  {
+   "id": "20",
+   "scene": "tableur",
+   "t": 180.037,
+   "texte": "Même chose pour la ligne de total, tout en bas."
+  },
+  {
+   "id": "21",
+   "scene": "tableur",
+   "t": 185.437,
+   "texte": "Les dates : on sélectionne la colonne, Ctrl + 1 pour le « Formatage des cellules », et le code de format AAAA-MM-JJ.",
+   "texte_oral": "Les dates : on sélectionne la colonne, Contrôle 1 pour le formatage des cellules, et le code de format : quatre A, deux M, deux J, séparés par des tirets."
+  },
+  {
+   "id": "22",
+   "scene": "tableur",
+   "t": 196.341,
+   "texte": "Dans Excel, c'est aussi Ctrl + 1, catégorie « Personnalisée », et le même code en minuscules.",
+   "texte_oral": "Dans Excel, c'est aussi Contrôle 1, catégorie Personnalisée, et le même code en minuscules."
+  },
+  {
+   "id": "23",
+   "scene": "tableur",
+   "t": 203.175,
+   "texte": "Les montants : même chemin, code 0,00. Plus de symbole, plus d'espace.",
+   "texte_oral": "Les montants : même chemin, code zéro virgule zéro zéro. Plus de symbole, plus d'espace."
+  },
+  {
+   "id": "24",
+   "scene": "tableur",
+   "t": 210.575,
+   "texte": "La remise aussi, en 0,00.",
+   "texte_oral": "La remise aussi, en zéro virgule zéro zéro."
+  },
+  {
+   "id": "25",
+   "scene": "tableur",
+   "t": 216.975,
+   "texte": "Les N/A : « Rechercher & remplacer », on cherche N/A, on remplace par rien, et « Tout remplacer ».",
+   "texte_oral": "Les N A : rechercher et remplacer, on cherche N A, on remplace par rien, et tout remplacer."
+  },
+  {
+   "id": "26",
+   "scene": "tableur",
+   "t": 226.675,
+   "texte": "Et le symbole de l'euro rejoint le nom de la colonne."
+  },
+  {
+   "id": "27",
+   "scene": "tableur",
+   "t": 231.075,
+   "texte": "Reste à enregistrer en CSV : « Enregistrer sous », type « Texte CSV (.csv) », et on confirme ce format.",
+   "texte_oral": "Reste à enregistrer en CSV : Enregistrer sous, type Texte CSV, et on confirme ce format."
+  },
+  {
+   "id": "28",
+   "scene": "tableur",
+   "t": 242.475,
+   "texte": "Unicode UTF-8, point-virgule comme séparateur. Et voyez cette case : le contenu est enregistré tel qu'affiché. C'est pour ça que les formats comptaient."
+  },
+  {
+   "id": "29",
+   "scene": "tableur",
+   "t": 253.846,
+   "texte": "Dans Excel, choisissez « CSV UTF-8 (délimité par des virgules) ». Virgule ou point-virgule, Metabase reconnaît les deux séparateurs. Et un CSV ne garde qu'une feuille : une feuille, un fichier.",
+   "texte_oral": "Dans Excel, choisissez CSV UTF-8. Virgule ou point-virgule, Metabase reconnaît les deux séparateurs. Et un CSV ne garde qu'une feuille : une feuille, un fichier."
+  },
+  {
+   "id": "30",
+   "scene": "import",
+   "t": 268.78,
+   "texte": "De retour dans Metabase, on importe le fichier corrigé."
+  },
+  {
+   "id": "31",
+   "scene": "import",
+   "t": 274.18,
+   "texte": "Metabase crée le modèle « Ventes 2024 » dans la collection. Ouvrons-le."
+  },
+  {
+   "id": "32",
+   "scene": "import",
+   "t": 279.144,
+   "texte": "Cette fois, les en-têtes sont les bons. Les dates s'affichent à la façon de Metabase, preuve qu'elles sont reconnues, et les montants sont bien des nombres."
+  },
+  {
+   "id": "33",
+   "scene": "import",
+   "t": 287.96,
+   "texte": "Vérifions-le : « Résumer », la somme du montant, par date et par mois."
+  },
+  {
+   "id": "34",
+   "scene": "import",
+   "t": 295.36,
+   "texte": "Le graphique se construit tout seul : les données sont prêtes à l'emploi."
+  },
+  {
+   "id": "35",
+   "scene": "completer",
+   "t": 300.709,
+   "texte": "Le mois suivant, on ajoute les ventes de janvier 2025 : même icône, puis « Ajouter à un modèle ». L'autre option, « Remplacer les données dans un modèle », repartirait d'un fichier complet."
+  },
+  {
+   "id": "36",
+   "scene": "completer",
+   "t": 313.044,
+   "texte": "Refusé : 07/01/2025 n'est pas une date reconnaissable. L'ajout vérifie chaque valeur, et n'ajoute rien tant que le fichier n'est pas corrigé.",
+   "texte_oral": "Refusé : la date du sept janvier, écrite en jour, mois, année, n'est pas reconnaissable. L'ajout vérifie chaque valeur, et n'ajoute rien tant que le fichier n'est pas corrigé."
+  },
+  {
+   "id": "37",
+   "scene": "completer",
+   "t": 325.104,
+   "texte": "Dates corrigées, le fichier passe : les ventes de janvier rejoignent le modèle."
+  },
+  {
+   "id": "38",
+   "scene": "asavoir",
+   "t": 334.204,
+   "texte": "Trois détails pour finir. Les codes qui commencent par zéro, comme les codes postaux, sont lus comme des nombres : 01000 devient 1000. Pour garder le zéro, ajoutez une lettre devant.",
+   "texte_oral": "Trois détails pour finir. Les codes qui commencent par zéro, comme les codes postaux, sont lus comme des nombres : zéro un zéro zéro zéro devient mille. Pour garder le zéro, ajoutez une lettre devant."
+  },
+  {
+   "id": "39",
+   "scene": "asavoir",
+   "t": 348.968,
+   "texte": "VRAI et FAUX restent du texte. Pour une colonne vrai-faux, écrivez true et false, ou 1 et 0.",
+   "texte_oral": "Les VRAI et FAUX d'Excel restent du texte. Pour une colonne vrai-faux, écrivez true et false, en anglais, ou un et zéro."
+  },
+  {
+   "id": "40",
+   "scene": "asavoir",
+   "t": 358.591,
+   "texte": "Enfin, un fichier .xlsx n'est pas accepté : un CSV, de 50 Mo au plus.",
+   "texte_oral": "Enfin, un fichier Excel n'est pas accepté tel quel : un CSV, de cinquante mégaoctets au plus."
+  },
+  {
+   "id": "41",
+   "scene": "recap",
+   "t": 366.28,
+   "texte": "En résumé : une ligne d'en-tête, des dates en année-mois-jour, des nombres sans symbole avec le séparateur de votre Metabase, et des cellules vides quand une valeur manque."
+  },
+  {
+   "id": "42",
+   "scene": "recap",
+   "t": 378.129,
+   "texte": "Enregistrez en CSV, importez, et vérifiez que dates et montants sont bien reconnus."
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "titre": "Prise LibreOffice Calc (répliques 19-29), rendue à part avec le cadre de la vidéo puis posée par plans_originaux",
+ "source": null,
+ "_source": "création originale : pas de vidéo d'origine ; le tempo de référence est storyboard.json puis temps.json (instants des mots de la voix)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "dpr": 1.6666666666666667,
+ "chrome_ui_px": 0,
+ "start": "/collection/7",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand",
+  "admin": false,
+  "groupes": [
+   "Importeurs CSV"
+  ]
+ },
+ "montage": {
+  "duree": 386.45,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 95,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    188.917,
+    189.417,
+    196.641,
+    197.041,
+    650,
+    600,
+    1.5
+   ],
+   [
+    204.575,
+    204.975,
+    207.835,
+    208.235,
+    650,
+    600,
+    1.5
+   ],
+   [
+    211.955,
+    212.355,
+    213.855,
+    214.255,
+    650,
+    600,
+    1.5
+   ],
+   [
+    218.755,
+    219.255,
+    225.875,
+    226.275,
+    1000,
+    300,
+    1.4
+   ],
+   [
+    232.835,
+    233.335,
+    238.755,
+    239.155,
+    720,
+    420,
+    1.3
+   ],
+   [
+    239.155,
+    239.555,
+    253.346,
+    253.746,
+    700,
+    420,
+    1.5
+   ]
+  ],
+  "_rendu": {
+   "debut": 169.989,
+   "fin": 268.88
+  }
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "theme": "light",
+ "color_scheme": "light"
+}
