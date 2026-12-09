@@ -98,7 +98,17 @@ Passe 1 sur la première version (`qa/QA.md`) : **à corriger, 0 bloquant, 3 maj
 - Gardés : coupe franche RECHERCHEX → récapitulatif (même langage visuel), surlignage SQL éteint avant la transition
   (vidéo livrée).
 
-Passe 2 sur la version corrigée : `qa/QA_passe2.md` (résultat ci-dessous).
+Passe 2 sur la version corrigée (`qa/QA_passe2.md`) : **livrable avec réserves, 0 bloquant, 0 majeur, aucune
+régression** (parties communes, récapitulatif et logo identiques ; transcription conforme mot pour mot ; synchro voix /
+image à ±0,4 s ; arrêts avant clic 0,63-1,1 s ; badge toujours égal au tableau ; répliques entre -15,5 et -16,8 LUFS ;
+glossaire 0 bloquant). Réserves mineures gardées :
+- r1 : dans le 2ᵉ menu, de l'icône à « Jointure externe droite » (option voisine, ≈ 100 px CSS), mouvement visible
+  0,45 s (304,75-305,20 s) : trajet de 1,2 s dont l'accélération et la décélération occupent l'essentiel ; le menu
+  reste ouvert ≈ 1,9 s et l'arrêt avant le clic est ≥ 0,6 s.
+- r2 : quelques trajets entre 770 et 970 px/s (aucun au-dessus du seuil de 1 000 px/s).
+- r3 : coupe franche de la carte de choix vers Metabase (266,37 s), sur « Dans Metabase ».
+- r4 : main coupée par le bord bas pendant le zoom sur la jointure interne (296,3-298,4 s) ; tableau de la jointure
+  complète à 23 px du bord bas.
 
 ## Écarts connus
 - Écran réel « On fait de la science… » ≈ 0,5 s après chaque « Visualiser ».
