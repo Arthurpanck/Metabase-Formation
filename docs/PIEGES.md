@@ -939,3 +939,20 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Deux branches maîtres avec des playlists différentes, chacune « terminée » | deux sessions chef d'orchestre lancées sur les mêmes vidéos sans se connaître, l'une partie d'un vieux `main` | avant de conclure, lister les branches poussées depuis son départ et les sessions sœurs ; fusionner par `-s ours` + import explicite, jamais par `git merge` de binaires renommés (faux appariements) |
 | Carte « Merci » à moitié fondue tenue avant le logo animé | début du fondu mal repéré quand le contenu bouge juste avant | `ajouter_fin.py --depuis-carte` : remonter tant que l'écart à la carte croît |
 | Petit logo (pas ≤ 16 px) corrigé qui bave | zones de mesure de `remplacer_logo.py` plus grandes que l'écart entre points | mode `cible` (effacer puis redessiner) sur fond uni |
+
+## Ajouts v71 (création « Importer un fichier Excel ou CSV : préparer ses données », Débutant 06, Metabase 0.65.9.1, RETEX §87)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Fenêtre de Chrome coupée en bas de la capture | Xvfb 2400×1488 trop court pour 810 px × 1,6667 + 145 px de barre de Chrome | `Xvfb :99 -screen 0 2400x1500x24` |
+| Fiche de colonne (« Aucune description… 240 valeurs distinctes ») restée 4 s sur les dates | survol d'un en-tête puis d'une cellule située SOUS la fiche ouverte : le curseur garde la fiche ouverte | après un en-tête, survoler une cellule hors de la fiche (8e ligne) ; contrôler chaque survol d'en-tête à 1 i/s |
+| `getByRole('button', {name: /^Résumer/})` introuvable | nom accessible « sum icon Résumer » | `/Résumer$/` |
+| En-tête « Montant TTC » affiché « Montant Ttc », « N° commande » affiché « N° Commande » | l'import réécrit la casse des noms de colonnes | nommer les colonnes sans sigle (« Montant (€) ») ; sélecteurs `/…/i` |
+| Somme : la liste des colonnes reste ouverte après le choix | 0.65.9 | `Escape`, puis attendre `aggregation-column-picker` caché |
+| Regroupement par date proposé « par semaine » | granularité par défaut selon l'étendue des dates | cliquer « par … » puis `menuitem 'Mois'` (le choix ajoute le regroupement) |
+| Ajout refusé : la fenêtre « Détails de l'erreur d'import » s'ouvre seule, le lien de la barre d'état n'est plus cliquable | 0.65.9 | attendre le `dialog` /Détails de l.erreur/ ; ne cliquer le lien que s'il n'est pas ouvert |
+| Bandeau « Ce/Cette model est dans la corbeille » | traduction défectueuse de la 0.65.9 | masqué (`MASQUES` du projet) ; la voix ne le lit pas |
+| Sélecteur de fichiers natif impossible à filmer | Chrome sous Xvfb : la boîte « Ouvrir » n'est pas une fenêtre de la page | `waitForEvent('filechooser')` + boîte « Ouvrir » neutre dessinée dans la page, puis `setFiles` |
+| « € » perdu par `xdotool type` dans LibreOffice | délai trop court entre touches pour un caractère hors clavier | `xdotool type --delay 110` (au moins) pour un texte qui contient « € » |
+| `lancer.sh` (LibreOffice sous Xvfb) ne rend jamais la main | les processus lancés en arrière-plan gardent le tube ouvert | `nohup bash lancer.sh > log 2>&1` (jamais `| tail`) |
+| CSV tel qu'exporté par Excel / LibreOffice inutilisable (« 1 234,56 € », dates jj/mm/aaaa, N/A) | le CSV garde les valeurs **telles qu'affichées** | préparer les formats de cellule avant d'enregistrer ; règles testées : `projets/importer-csv-preparer-ses-donnees/TESTS_FORMATS.md` |
