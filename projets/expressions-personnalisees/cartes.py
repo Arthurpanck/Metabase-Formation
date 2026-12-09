@@ -5,7 +5,8 @@ diapo1_0.png, titre effacé), Lato, bleu Metabase ; code en DejaVu Sans Mono (po
 
   intro_formule_{1,2}.png   « Une formule, comme dans un tableur » (+ ligne « calculée à chaque exécution »)
   intro_usages_{0..4}.png   « Que faire avec les expressions ? » : titre puis 4 lignes
-  intro_lieux_{0..4}.png    « Trois endroits » : titre, 3 cartes, puis la ligne du reste du plan
+  intro_lieux_{0..4}.png    « Trois types, trois endroits » : titre, 3 cartes (nom, rôle, formule, « Où : » cliquer dans
+                            l'éditeur), puis la ligne du reste du plan
   section_{1..4}.png        cartes de section (numéro, titre, sous-titre)
   pratiques_{0..6}.png      « Bonnes pratiques et erreurs fréquentes » : titre puis 6 puces
   retenir_{1..3}.png        « À retenir » : 3 lignes
@@ -43,10 +44,14 @@ TX = {
     "usages_titre": "Que faire avec les expressions ?",
     "usages": ["Calculer : un ratio, un pourcentage, un montant", "Classer avec une logique si-alors",
                "Travailler le texte : assembler, nettoyer, chercher", "Filtrer et résumer sur mesure"],
-    "lieux_titre": "Trois endroits pour écrire une expression",
-    "lieux": [{"nom": "Colonne personnalisée", "role": "une valeur par ligne", "expr": "[Discount] / [Subtotal]"},
-              {"nom": "Filtre personnalisé", "role": "vrai ou faux", "expr": "[Total] > 100 OR [Quantity] > 4"},
-              {"nom": "Agrégation personnalisée", "role": "un résultat par groupe", "expr": "CountIf([Discount] > 0)"}],
+    "lieux_titre": "Trois types d'expressions personnalisées, trois endroits dans l'éditeur",
+    # ou (facultatif) : où cliquer dans l'éditeur, ligne grise en bas de la carte (coupée entre « … » si trop longue)
+    "lieux": [{"nom": "Colonne personnalisée", "role": "une valeur par ligne", "expr": "[Discount] / [Subtotal]",
+               "ou": "Où : bouton « Colonne personnalisée »"},
+              {"nom": "Filtre personnalisé", "role": "vrai ou faux", "expr": "[Total] > 100 OR [Quantity] > 4",
+               "ou": "Où : « Filtre » › « Expression personnalisée »"},
+              {"nom": "Agrégation personnalisée", "role": "un résultat par groupe", "expr": "CountIf([Discount] > 0)",
+               "ou": "Où : « Résumer » › « Expression personnalisée »"}],
     "lieux_suite": "En chemin : bien écrire une expression, bonnes pratiques, récapitulatif",
     "sections": [{"titre": "La colonne personnalisée", "sous_titre": "une valeur pour chaque ligne"},
                  {"titre": "Bien écrire une expression", "sous_titre": "crochets, guillemets, aide et erreurs"},
@@ -150,22 +155,42 @@ def usages(n):
 
 
 # ---------------------------------------------------------------- 3. trois endroits
+def lignes(d, txt, f, larg):
+    """coupe txt en lignes de largeur ≤ larg, sans couper un libellé « … »"""
+    out, cur = [], ''
+    for m in re.findall(r'«[^»]*»|\S+', typo(txt)):
+        essai = (cur + ' ' + m).strip()
+        if cur and d.textlength(essai, font=f) > larg:
+            out.append(cur); cur = m
+        else:
+            cur = essai
+    return out + ([cur] if cur else [])
+
+
 def lieux(n):
     im = neuf(); d = ImageDraw.Draw(im)
     titre(d, TX['lieux_titre'])
-    cw, ch, g = 520, 250, 40
+    cw, g, y = 540, 30, 318
     x0 = (W - 3 * cw - 2 * g) / 2
+    f_ou = lato('regular', 28)
+    ou = [lignes(d, l.get('ou', ''), f_ou, cw - 80) if l.get('ou') else [] for l in TX['lieux']]
+    n_ou = max(len(o) for o in ou)
+    ch = 224 + (20 + 34 * n_ou if n_ou else 0)      # hauteur commune aux trois cartes : bas alignés
     for i, l in enumerate(TX['lieux'][:min(n, 3)]):
-        x, y = x0 + i * (cw + g), 350
+        x = x0 + i * (cw + g)
         d.rounded_rectangle((x, y, x + cw, y + ch), 22, fill=CLAIR, outline=BORD, width=2)
-        puce_num(d, x + 56, y + 58, i + 1)
-        d.text((x + 108, y + 58), typo(l['nom']), font=lato('black', 34), fill=MARINE, anchor='lm')
-        d.text((x + 40, y + 128), typo(l['role']), font=lato('regular', 34), fill=TEXTE, anchor='lm')
+        puce_num(d, x + 56, y + 54, i + 1)
+        d.text((x + 108, y + 54), typo(l['nom']), font=lato('black', 34), fill=MARINE, anchor='lm')
+        d.text((x + 40, y + 116), typo(l['role']), font=lato('regular', 34), fill=TEXTE, anchor='lm')
         f = 28
-        while mono(f).getlength(l['expr']) > cw - 70: f -= 1
-        code(d, x + 40, y + 196, l['expr'], f)
+        while mono(f).getlength(l['expr']) > cw - 80: f -= 1
+        code(d, x + 40, y + 172, l['expr'], f)
+        if ou[i]:
+            d.line((x + 40, y + 212, x + cw - 40, y + 212), fill=BORD, width=2)
+            for k, t in enumerate(ou[i]):
+                d.text((x + 40, y + 246 + 34 * k), t, font=f_ou, fill=GRIS, anchor='lm')
     if n >= 4:
-        d.text((960, 668), typo(TX['lieux_suite']), font=lato('regular', 36), fill=GRIS, anchor='mm')
+        d.text((960, y + ch + 50), typo(TX['lieux_suite']), font=lato('regular', 36), fill=GRIS, anchor='mm')
     sauver(im, f'intro_lieux_{n}.png')
 
 

@@ -33,3 +33,7 @@ python3 projets/expressions-personnalisees/montage.py && python3 projets/express
 python3 outils/doublage/assembler_voix.py projets/expressions-personnalisees/script_fr.json travail/expressions-personnalisees/clips travail/expressions-personnalisees/voix_fr.wav --duree 392.8
 python3 outils/montage/rendu_parallele.py --projet projets/expressions-personnalisees --raw travail/expressions-personnalisees/raw.mkv --audio travail/expressions-personnalisees/voix_fr.wav --sortie videos_fr_entreprise/_refontes/expressions-personnalisees/video.mp4
 ```
+
+Retouche « trois types d'expressions » (décembre 2026, sur la vidéo livrée, sans nouvelle prise) : réplique i7 et
+diapositive `intro_lieux_*` (ligne « Où : … » par carte, clé `ou` de `cartes_fr.json`) ; voir
+`videos_fr_entreprise/_refontes/expressions-personnalisees/retouche_trois_types.md`.

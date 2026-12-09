@@ -33,8 +33,8 @@ ph('i5', "Working with text: combine, clean up, look for a word.",
    "À travailler le texte : assembler, nettoyer, chercher un mot.", 0, "ligne 3 : Texte")
 ph('i6', "And filtering and summarizing your own way, where the menus are not enough.",
    "Et à filtrer ou résumer sur mesure, là où les menus ne suffisent pas.", 0, "ligne 4 : Filtrer et résumer sur mesure")
-ph('i7', "You write an expression in three places.",
-   "On écrit une expression à trois endroits.", 0, "diapo « Trois endroits » : titre")
+ph('i7', "There are three types of custom expressions: in columns, filters and aggregations, each one in its own place in the editor.",
+   "Il existe trois types d'expressions personnalisées : dans les colonnes, les filtres et les agrégations, chacun à sa place dans l'éditeur.", 0, "diapo « Trois types, trois endroits » : titre")
 ph('i8', "A custom column computes one value for each row. It is not an aggregation.",
    "Une colonne personnalisée calcule une valeur pour chaque ligne : ce n'est pas une agrégation.", 0, "1 Colonne personnalisée")
 ph('i9', "A custom filter answers true or false, to keep a row or leave it out.",

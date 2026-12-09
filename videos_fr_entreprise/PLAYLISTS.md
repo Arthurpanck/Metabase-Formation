@@ -16,9 +16,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 26 | 85:44 |
-| [Intermédiaire](#intermediaire) | 20 | 76:01 |
+| [Intermédiaire](#intermediaire) | 20 | 76:06 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 58 | 215:37 |
+| **Total** | 58 | 215:43 |
 
 ## Débutant
 
@@ -59,11 +59,11 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 76:01.
+20 vidéos, 76:06.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
-| 01 | [Expressions personnalisées Metabase : colonnes, filtres, agrégations](2-intermediaire/01%20-%20Expressions%20personnalis%C3%A9es%20Metabase%20-%20colonnes,%20filtres,%20agr%C3%A9gations.mp4) | 7:13 | (refonte de « Expressions personnalisées » + « Créer des colonnes personnalisées ») | Entrée dans les calculs : la syntaxe et ses trois usages, colonne, filtre et agrégation (fusion des deux anciennes vidéos). |
+| 01 | [Expressions personnalisées Metabase : colonnes, filtres, agrégations](2-intermediaire/01%20-%20Expressions%20personnalis%C3%A9es%20Metabase%20-%20colonnes,%20filtres,%20agr%C3%A9gations.mp4) | 7:18 | (refonte de « Expressions personnalisées » + « Créer des colonnes personnalisées ») | Entrée dans les calculs : la syntaxe et ses trois usages, colonne, filtre et agrégation (fusion des deux anciennes vidéos). |
 | 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:03 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
 | 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:36 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
 | 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:39 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |

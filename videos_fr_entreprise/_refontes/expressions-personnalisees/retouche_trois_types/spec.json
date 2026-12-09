@@ -1,0 +1,91 @@
+{
+ "_doc": "Retouche « trois types » (décembre 2026) de la vidéo livrée Intermédiaire 01. Instants = vidéo livrée d'entrée (avec miniature). i7 remplacée (36,74 s) ; image tenue 5,30 s à 39,333 s (sur la grille des images, sinon le son est décalé de quelques ms) (diapo titre seul, avant le fondu de la carte 1) pour la place de la nouvelle prise ; nouvelles diapos intro_lieux_0..4 posées sur toute la durée des anciennes (fondus mesurés sur la vidéo : milieu à 36,655 / 39,60 / 50,875 / 56,79 / 63,49 s, fondu linéaire 0,3 s centré), intro_usages_4 sous le premier fondu et section_1 sous le dernier (entrée / sortie en fondu de 0,3-0,4 s : couleurs calées à ≈ 1 niveau près, une coupe franche se verrait) pour qu'aucune trace des anciennes diapos ne transparaisse. Couleurs calées sur la vidéo (reference). Relancer : python3 outils/montage/retoucher.py <ce fichier> (sortie à recopier sur l'entrée).",
+ "entree": "videos_fr_entreprise/2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4",
+ "sortie": "travail/expressions-personnalisees/retouche_trois_types.mp4",
+ "ops": [
+  {
+   "type": "remplacer",
+   "t": 36.9,
+   "texte": "On écrit une expression à trois endroits.",
+   "clip": "videos_fr_entreprise/_refontes/expressions-personnalisees/retouche_trois_types/clips/i7_trois_types.mp3"
+  },
+  {
+   "type": "figer",
+   "t": 39.333333,
+   "duree": 5.3
+  }
+ ],
+ "incrustations": [
+  {
+   "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+   "debut": 35.9,
+   "fin": 36.95,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   },
+   "fondu_entree": 0.3
+  },
+  {
+   "image": "projets/expressions-personnalisees/cartes/intro_lieux_0.png",
+   "debut": 36.505,
+   "fin": 39.9,
+   "fondu_entree": 0.3,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   }
+  },
+  {
+   "image": "projets/expressions-personnalisees/cartes/intro_lieux_1.png",
+   "debut": 39.45,
+   "fin": 51.2,
+   "fondu_entree": 0.3,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   }
+  },
+  {
+   "image": "projets/expressions-personnalisees/cartes/intro_lieux_2.png",
+   "debut": 50.725,
+   "fin": 57.1,
+   "fondu_entree": 0.3,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   }
+  },
+  {
+   "image": "projets/expressions-personnalisees/cartes/intro_lieux_3.png",
+   "debut": 56.64,
+   "fin": 63.8,
+   "fondu_entree": 0.3,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   }
+  },
+  {
+   "image": "projets/expressions-personnalisees/cartes/section_1.png",
+   "debut": 69.8,
+   "fin": 70.9,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   },
+   "fondu_sortie": 0.4
+  },
+  {
+   "image": "projets/expressions-personnalisees/cartes/intro_lieux_4.png",
+   "debut": 63.34,
+   "fin": 70.23,
+   "fondu_entree": 0.3,
+   "fondu_sortie": 0.3,
+   "reference": {
+    "image": "projets/expressions-personnalisees/cartes/intro_usages_4.png",
+    "t": 36.3
+   }
+  }
+ ]
+}

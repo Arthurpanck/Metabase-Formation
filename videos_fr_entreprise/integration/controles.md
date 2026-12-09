@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 58 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 26/26/26, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 218.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 26/26/26, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 219.
 
 ## Mesures par vidéo
 
@@ -48,7 +48,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 26/26/26, `
 | 1-debutant/24 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/25 - Importer un fichier Excel ou CSV dans Metabase, pas à pas.mp4 | 206.10 | 1920×1080 30 i/s | aac 2 can. | -15.9 | 3.76 | 1.35 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/26 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
-| 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 432.83 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.27 | 0.0 / 0.0, 2.8 s |
+| 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 438.13 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.27 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 63.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.27 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 155.80 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.22 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/04 - Réutiliser ses agrégations dans Metabase - meilleur mois par année.mp4 | 98.63 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.68 | 1.45 | 0.0 / 0.0, 2.8 s |

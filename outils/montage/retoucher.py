@@ -24,6 +24,10 @@ spec.json = {
   "prolonger_fin": 0.9,      # tient la dernière image 0,9 s en silence (coupe juste après le dernier mot)
   "masques": [{"x": 245, "y": 692, "w": 340, "h": 106, "debut": 104.4, "fin": 999}],   # ffmpeg delogo
   "incrustations": [{"image": "patch.png", "debut": 0, "fin": 7.5, "fondu_entree": 0, "fondu_sortie": 0.3}],  # PNG 1920×1080 RGBA
+         # incrustations posées dans l'ordre (la suivante par-dessus) ; instants de la vidéo d'entrée
+         # "reference": {"image": "ancienne_carte.png", "t": 38.0} -> couleurs de la vidéo rendue reproduites : la
+         #   transformation (affine 3×3 + décalage, RGB) qui mène de l'ancienne image à l'image de la vidéo en t est
+         #   appliquée à la nouvelle (vidéo ré-encodée avec une autre matrice de couleurs : blanc à 245, bleu décalé)
   "fin_parole": 59.40, "marge_fin": 0.5    # facultatif : la vidéo s'arrête marge_fin s après cet instant (fin de la
                                            # dernière réplique, temps de l'entrée) et le son est coupé dès cet instant :
                                            # tout ce qui suit (phrase de trop, carte de fin) disparaît
@@ -31,7 +35,11 @@ spec.json = {
 Localisation : Whisper (faster-whisper, mots horodatés) sur une fenêtre autour de l'instant du script, puis
 recherche floue de la phrase. Coupe : du 1er mot du passage au 1er mot qui suit (la pause qui précédait reste).
 Remplacement : la nouvelle prise est calée sur le 1er mot, au même volume ; si elle est plus courte de plus de
-0,8 s et que l'image ne bouge pas, l'excédent est retiré (sinon un court silence reste).
+0,8 s et que l'image ne bouge pas, l'excédent est retiré (sinon un court silence reste). Plus longue : un « figer »
+placé entre la réplique et la suivante donne la place qui manque (la prise continue sur l'image tenue).
+Les prises (remplacer, ajouter) sont mixées APRÈS les coupes et les images tenues, à leur instant recalé : une coupe ou
+un « figer » qui tombe pendant une prise ne la coupe pas ; leurs crêtes sont limitées à celle de l'entrée. Le son de
+sortie garde le nombre de canaux de l'entrée.
 """
 import json, os, re, subprocess, sys, tempfile, unicodedata, difflib
 import numpy as np
@@ -130,6 +138,36 @@ def sans_saut(entree, a, b, seuil=1.5):
     return x is not None and y is not None and float(np.mean(np.abs(x - y))) < seuil
 
 
+def calage_couleur(entree, image, ref):
+    """nouvelle image aux couleurs de la vidéo rendue : affine RGB ajustée entre ref['image'] et l'image de la vidéo en
+    ref['t'] (mêmes pixels hors codage), appliquée à image ; alpha conservé ; PNG temporaire"""
+    from PIL import Image
+    w, h = Image.open(ref['image']).size
+    raw = sh('ffmpeg', '-v', 'error', '-ss', f"{float(ref['t']):.3f}", '-i', entree, '-frames:v', '1', '-vf', f'scale={w}:{h}',
+             '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-').stdout
+    y = np.frombuffer(raw, np.uint8).reshape(-1, 3).astype(np.float64)
+    x = np.asarray(Image.open(ref['image']).convert('RGB'), np.float64).reshape(-1, 3)
+    k = np.random.default_rng(0).choice(len(x), min(len(x), 400000), replace=False)
+    M = np.linalg.lstsq(np.hstack([x[k], np.ones((len(k), 1))]), y[k], rcond=None)[0]
+    # second passage : l'image corrigée passe par yuv420p comme dans le rendu ; l'écart moyen restant (≈ 1 niveau,
+    # arrondis de la conversion) est retiré du décalage
+    xr = np.clip(np.hstack([x, np.ones((len(x), 1))]) @ M, 0, 255).round().astype(np.uint8).reshape(h, w, 3)
+    sim = sh('ffmpeg', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-i', '-', '-vf', 'format=yuv420p,format=rgb24',
+             '-f', 'rawvideo', '-', input=xr.tobytes()).stdout
+    sim = np.frombuffer(sim, np.uint8).reshape(-1, 3).astype(np.float64)
+    biais = (y - sim).mean(axis=0)
+    M[3] += biais
+    ecart = float(np.abs(sim + biais - y).mean())     # écart attendu dans la vidéo (codage compris)
+    im = Image.open(image).convert('RGBA'); a = np.asarray(im, np.float64)
+    rgb = np.clip(np.hstack([a[..., :3].reshape(-1, 3), np.ones((a.size // 4, 1))]) @ M, 0, 255).reshape(a.shape[:2] + (3,))
+    out = np.dstack([rgb, a[..., 3:]]).round().astype(np.uint8)
+    f = tempfile.NamedTemporaryFile(suffix='.png', delete=False).name
+    Image.fromarray(out, 'RGBA').save(f)
+    print(f"  couleurs de {os.path.basename(image)} calées sur la vidéo ({os.path.basename(ref['image'])} à {ref['t']} s, "
+          f"écart résiduel {ecart:.2f})")
+    return f
+
+
 def main():
     spec = json.load(open(sys.argv[1]))
     essai = '--essai' in sys.argv
@@ -179,6 +217,8 @@ def main():
             if op.get('avance'):     # prise un peu plus longue : elle commence plus tôt, dans la pause qui précède
                 a = max(a - float(op['avance']), (L['precedent'] or 0) + 0.25)
             dispo = (L['suivant'] - 0.12 if L['suivant'] else dur) - a
+            # image tenue entre la prise et la réplique suivante : autant de place en plus
+            dispo += sum(d0 for t0, d0 in figer if a < t0 < (L['suivant'] or dur))
             g = rms_db(a48[int(a * SR):max(int(fin_orig * SR), int(a * SR) + SR // 2)]) - rms_db(clip)
             if lc > dispo + 0.05:
                 raise SystemExit(f"nouvelle prise trop longue ({lc:.2f} s > {dispo:.2f} s) : {op['texte']!r}")
@@ -235,7 +275,8 @@ def main():
         fv = f'[v{k}]'; k += 1
     for inc in spec.get('incrustations', []):
         d_inc = inc['fin'] - inc['debut']
-        entrees += ['-loop', '1', '-framerate', '30', '-t', f"{d_inc + 0.05:.3f}", '-i', inc['image']]
+        image = calage_couleur(E, inc['image'], inc['reference']) if inc.get('reference') else inc['image']
+        entrees += ['-loop', '1', '-framerate', '30', '-t', f"{d_inc + 0.05:.3f}", '-i', image]
         idx = sum(1 for x in entrees if x == '-i') - 1
         fo = inc.get('fondu_sortie', 0)
         img = f"[{idx}:v]format=rgba"
@@ -248,22 +289,14 @@ def main():
         chain.append(img)
         chain.append(f"{fv}[i{k}]overlay=0:0:eof_action=pass:enable='between(t,{inc['debut']},{inc['fin']})'[v{k}]")
         fv = f'[v{k}]'; k += 1
-    fa = '[0:a]aformat=sample_rates=48000:channel_layouts=mono'
+    nc = int(sh('ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=channels', '-of', 'csv=p=0', E).stdout or 1)
+    # stéréo -> mono par la moyenne des canaux, comme audio() (-ac 1) ; la conversion implicite d'aformat ajoute ≈ +3 dB
+    fa = ('[0:a]pan=mono|c0=0.5*c0+0.5*c1,' if nc >= 2 else '[0:a]') + 'aformat=sample_rates=48000:channel_layouts=mono'
     for a, b in muets:
         fa += f",volume=enable='between(t,{a:.3f},{b:.3f})':volume=0"
     fa += '[a0]'
     chain.append(fa)
-    mix = ['[a0]']
-    for t0, clip, g in sons:
-        entrees += ['-i', clip]
-        idx = sum(1 for x in entrees if x == '-i') - 1
-        chain.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={g:.2f}dB,adelay={int(t0 * 1000)}[s{idx}]")
-        mix.append(f'[s{idx}]')
-    if len(mix) > 1:
-        chain.append(''.join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first[am]")
-        am = '[am]'
-    else:
-        am = '[a0]'
+    am = '[a0]'
     nv = len(garde) + (1 if gel else 0)
     chain.append(f"{fv}split={len(garde)}" + ''.join(f'[vs{i}]' for i in range(len(garde))))
     chain.append(f"{am}asplit={len(garde)}" + ''.join(f'[as{i}]' for i in range(len(garde))))
@@ -271,10 +304,10 @@ def main():
     for i, (a, b) in enumerate(garde):
         f = 0.012
         x = tenue.get(b, 0)
-        chain.append(f"[vs{i}]trim=start={a:.3f}:end={b:.3f},setpts=PTS-STARTPTS"
+        chain.append(f"[vs{i}]trim=start={a:.6f}:end={b:.6f},setpts=PTS-STARTPTS"
                      + (f",tpad=stop_mode=clone:stop_duration={x:.3f}" if x else '') + f"[gv{i}]")
-        chain.append(f"[as{i}]atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d={f},"
-                     f"afade=t=out:st={max(0, b - a - f):.3f}:d={f}" + (f",apad=pad_dur={x:.3f}" if x else '') + f"[ga{i}]")
+        chain.append(f"[as{i}]atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS,afade=t=in:d={f},"
+                     f"afade=t=out:st={max(0, b - a - f):.6f}:d={f}" + (f",apad=pad_dur={x:.3f}" if x else '') + f"[ga{i}]")
         parts.append(f'[gv{i}][ga{i}]')
     if gel:
         tg, dg, clip, g = gel
@@ -287,16 +320,42 @@ def main():
         chain.append(f"[{ic}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={g:.2f}dB,adelay=300,"
                      f"apad,atrim=duration={dg:.3f}[gela]")
         parts.append('[gelv][gela]')
-    chain.append(''.join(parts) + f"concat=n={nv}:v=1:a=1[vo][ao]")
+    chain.append(''.join(parts) + f"concat=n={nv}:v=1:a=1[vc0][ac0]")
+    vout, aout = '[vc0]', '[ac0]'
+
+    def sortie(t):      # instant de l'entrée -> instant de la sortie (coupes retirées, images tenues ajoutées)
+        acc = 0.0
+        for a, b in garde:
+            if a - 0.01 <= t < b:
+                return acc + max(0.0, t - a)
+            acc += (b - a) + tenue.get(b, 0)
+        return acc
+    mix = [aout]
+    crete = min(1.0, float(np.abs(a48).max()) * 1.02)
+    for t0, clip, g in sons:     # prises mixées après montage : une coupe ou une image tenue ne les coupe pas
+        entrees += ['-i', clip]
+        idx = sum(1 for x in entrees if x == '-i') - 1
+        to = sortie(t0)
+        # crêtes de la prise limitées à la crête de la vidéo d'entrée (le gain de niveau de parole peut les pousser vers 0 dBFS)
+        chain.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=mono,volume={g:.2f}dB,"
+                     f"alimiter=limit={crete:.4f}:attack=5:release=50:level=0,adelay={int(round(to * 1000))}[s{idx}]")
+        mix.append(f'[s{idx}]')
+        print(f"  prise {os.path.basename(clip)} : {t0:.2f} s (entrée) -> {to:.2f} s (sortie)")
+    if len(mix) > 1:
+        chain.append(''.join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first[am]")
+        aout = '[am]'
     if spec.get('prolonger_fin'):   # dernière image tenue X s, en silence (coupe juste avant une carte de fin en fondu)
         x = float(spec['prolonger_fin'])
-        chain[-1] = chain[-1].replace('[vo][ao]', '[vc][ac]')
-        chain.append(f"[vc]tpad=stop_mode=clone:stop_duration={x:.3f}[vo]")
-        chain.append(f"[ac]apad=pad_dur={x:.3f}[ao]")
+        chain.append(f"{vout}tpad=stop_mode=clone:stop_duration={x:.3f}[vp]")
+        chain.append(f"{aout}apad=pad_dur={x:.3f}[ap]")
+        vout, aout = '[vp]', '[ap]'
+    if nc >= 2:     # entrée stéréo : même son sur les deux canaux (une sortie mono perdrait ≈ 3 dB en LUFS)
+        chain.append(f"{aout}pan=stereo|c0=c0|c1=c0[ast]")
+        aout = '[ast]'
     os.makedirs(os.path.dirname(os.path.abspath(S)), exist_ok=True)
-    cmd = ['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', ';'.join(chain), '-map', '[vo]', '-map', '[ao]',
+    cmd = ['ffmpeg', '-v', 'error', '-y'] + entrees + ['-filter_complex', ';'.join(chain), '-map', vout, '-map', aout,
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-r', '30',
-           '-c:a', 'aac', '-b:a', '192k', '-ac', '1', '-movflags', '+faststart', S]
+           '-c:a', 'aac', '-b:a', '192k', '-ac', str(2 if nc >= 2 else 1), '-movflags', '+faststart', S]
     subprocess.run(cmd, check=True)
     print(f"  -> {S} ({duree(S):.2f} s, original {dur:.2f} s)")
 

@@ -4174,3 +4174,30 @@ sous-agent indépendant ; ne toucher qu'à sa vidéo et à `videos_fr_entreprise
    tenir la dernière image **stable** (évolution générique à faire).
 8. La relecture indépendante après correction trouve ce que l'auteur a introduit ou manqué (01 : flash ; 11 : image
    composite et 4 clics invisibles) : la garder, et la refaire sur les passages repris.
+
+## 87. Retouche « trois types d'expressions » (Intermédiaire 01) : une réplique plus longue sur une vidéo livrée
+
+Réplique i7 remplacée par une phrase 3 fois plus longue (2,6 s → 8,2 s) et diapositive refaite, sans nouvelle prise :
+détail dans [`videos_fr_entreprise/_refontes/expressions-personnalisees/retouche_trois_types.md`](../videos_fr_entreprise/_refontes/expressions-personnalisees/retouche_trois_types.md).
+Une génération ElevenLabs (137 caractères). Chef d'orchestre seul (Opus 5.5), sans sous-agent ; ≈ 1 h 30, dont ≈ 15 min de rendus.
+
+Appris, et rendu générique dans `outils/montage/retoucher.py` :
+- **Prise plus longue + `figer`** : les prises étaient mixées sur la chronologie d'entrée, avant les coupes et les images
+  tenues ; le silence du `figer` coupait la prise en deux, et une prise plus longue que la place était refusée. Elles
+  sont maintenant mixées après le montage, à leur instant recalé, et la place comptée inclut les `figer` qui suivent.
+- **Son mono → +3 dB** : `aformat=channel_layouts=mono` sur une entrée stéréo **somme** les canaux (≈ +3 dB sur tout le
+  son, −13,4 LUFS au lieu de −16,3) alors que `-ac 1` (utilisé pour les mesures) fait la moyenne. Moyenne explicite
+  (`pan`) et sortie stéréo quand l'entrée l'est (les vidéos livrées sont toutes stéréo depuis l'intégration).
+- **Gain de niveau de parole → crêtes à −0,5 dBFS** : prises limitées à la crête de l'entrée (`alimiter`, `level=0`).
+- **Couleurs des PNG ≠ vidéo livrée** : les vidéos de `videos_fr_entreprise/` ont été ré-encodées avec une autre matrice
+  de couleurs (blanc des diapositives à 248/250/247, bleus décalés) ; une incrustation du PNG brut se voit (écart
+  moyen 6 niveaux). Option `reference` : affine RGB ajustée sur une image connue à un instant connu, puis second
+  passage par yuv420p pour retirer le biais d'arrondi (≈ 1 niveau) → écart 0,3.
+- **Remplacer une suite de diapositives qui se fondent** : poser chaque nouvelle image opaque jusqu'après le fondu de
+  la suivante (qui se pose par-dessus) ; sous le premier et le dernier fondu, poser l'image voisine d'origine
+  (`intro_usages_4`, `section_1`) avec un fondu doux à ses bords, sinon l'ancienne diapositive transparaît à ≈ 25 % au
+  milieu du fondu. Mesurer les fondus image par image (ici ≈ 0,25 s en S, et des instants décalés par l'audit A1 de
+  2 à 7 s par rapport à `config.json`).
+- **`figer` sur la grille des images** (t = k/30) et `trim` à 6 décimales : sinon le son glisse de quelques ms après le gel.
+- `faster-whisper` installé à la demande : sa lecture de fichier échoue avec la version de PyAV présente
+  (`metadata_errors`) ; lui passer un tableau numpy (comme `retoucher.py`).

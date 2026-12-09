@@ -1,5 +1,5 @@
 {
- "_doc": "Textes des diapositives (rédacteur voyant), mêmes clés et structures que TX de cartes.py. Modifiés par rapport aux valeurs par défaut : lieux_suite (aligné sur la réplique i11 « Et aussi : … les erreurs fréquentes, et un récapitulatif ») et pratiques[5] (aligné sur b7 : pas de formule pour les dates, regroupement par période et filtres de dates relatives). Le reste relu : cohérent avec la voix, typographie française (espace avant : et ?, guillemets « »). Les expressions restent en syntaxe Metabase (noms de colonnes en anglais, OR, guillemets droits).",
+ "_doc": "Textes des diapositives (rédacteur voyant), mêmes clés et structures que TX de cartes.py. Modifiés par rapport aux valeurs par défaut : lieux_suite (aligné sur la réplique i11 « Et aussi : … les erreurs fréquentes, et un récapitulatif ») et pratiques[5] (aligné sur b7 : pas de formule pour les dates, regroupement par période et filtres de dates relatives). Le reste relu : cohérent avec la voix, typographie française (espace avant : et ?, guillemets « »). Les expressions restent en syntaxe Metabase (noms de colonnes en anglais, OR, guillemets droits). Retouche « trois types » (décembre 2026) : lieux_titre et ligne « ou » (où cliquer dans l'éditeur) de chaque carte, libellés vérifiés sur l'image de la vidéo (bulle du bouton « Colonne personnalisée », menu « Filtre » › « Expression personnalisée », « Résumer » › « Expression personnalisée »).",
  "formule_titre": "Une formule, comme dans un tableur",
  "formule_expr": "[Discount] / [Subtotal]",
  "formule_col": "Taux de remise",
@@ -11,22 +11,25 @@
   "Travailler le texte : assembler, nettoyer, chercher",
   "Filtrer et résumer sur mesure"
  ],
- "lieux_titre": "Trois endroits pour écrire une expression",
+ "lieux_titre": "Trois types d'expressions personnalisées, trois endroits dans l'éditeur",
  "lieux": [
   {
    "nom": "Colonne personnalisée",
    "role": "une valeur par ligne",
-   "expr": "[Discount] / [Subtotal]"
+   "expr": "[Discount] / [Subtotal]",
+   "ou": "Où : bouton « Colonne personnalisée »"
   },
   {
    "nom": "Filtre personnalisé",
    "role": "vrai ou faux",
-   "expr": "[Total] > 100 OR [Quantity] > 4"
+   "expr": "[Total] > 100 OR [Quantity] > 4",
+   "ou": "Où : « Filtre » › « Expression personnalisée »"
   },
   {
    "nom": "Agrégation personnalisée",
    "role": "un résultat par groupe",
-   "expr": "CountIf([Discount] > 0)"
+   "expr": "CountIf([Discount] > 0)",
+   "ou": "Où : « Résumer » › « Expression personnalisée »"
   }
  ],
  "lieux_suite": "Et aussi : bien écrire une expression, erreurs fréquentes, récapitulatif",
