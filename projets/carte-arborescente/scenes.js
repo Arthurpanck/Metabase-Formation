@@ -11,16 +11,36 @@ const fs = require('fs'), path = require('path');
 module.exports = (M) => {
   const { at, anchor, shot, sleep, log } = M;
   const P = () => M.page;
-  const SB = JSON.parse(fs.readFileSync(path.join(__dirname, 'storyboard.json')));
+  const lire = (f) => { const p = path.join(__dirname, f); return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p)) : null; };
+  const SB = lire('storyboard.json');
+  // voix réelle (outils_projet/temps.py) : temps.json = {id: début de la réplique, …, "_duree": …}, mots.json = [[mot, début, fin]]
+  const TEMPS = lire('temps.json'), MOTS = lire('mots.json');
   const PH = Object.fromEntries(SB.phrases.map(p => [p.id, p]));
-  const T = (n, d = 0) => +(PH[n].t + d).toFixed(3);
-  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const ORDRE = SB.phrases.map(p => p.id);
+  const debut = (n) => (TEMPS && TEMPS[n] != null) ? TEMPS[n] : PH[n].t;
+  const finP = (n) => { const s = ORDRE[ORDRE.indexOf(n) + 1]; return s != null ? debut(s) : DUREE; };
+  const DUREE = (TEMPS && TEMPS._duree) || SB.duree;
+  const T = (n, d = 0) => +(debut(n) + d).toFixed(3);
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  /** instant du mot de la réplique n qui correspond à re : avec la voix, début du mot Whisper (les mots de la fenêtre
+   *  de la réplique sont joints en une phrase, re peut couvrir plusieurs mots) ; sans voix, estimation au prorata. */
   function W(n, re, d = 0) {
+    if (MOTS) {
+      const a = debut(n) - 0.3, b = finP(n) + 0.3;
+      const ms = MOTS.filter(([w, s]) => s >= a && s <= b);
+      let txt = '', pos = [];
+      for (const [w, s] of ms) { const x = norm(w).replace(/[.,!?;:…«»]/g, ''); if (txt && !/^[-']/.test(x)) txt += ' '; pos.push([txt.length, s]); txt += x; }
+      const m = txt.match(re);
+      if (m) { let t = pos[0][1]; for (const [i, s] of pos) if (i <= m.index) t = s; return +t.toFixed(3); }
+      log(`mot ${re} absent de la réplique ${n} (voix) : estimation`);
+    }
     const p = PH[n], txt = norm(p.texte.replace(/[«»]/g, ''));
     const m = txt.match(re);
     if (!m) { log(`mot ${re} absent de la réplique ${n} : défaut`); return T(n, d); }
-    return +(p.t + (p.fin_parole - p.t) * m.index / txt.length).toFixed(3);
+    const fin = MOTS ? finP(n) - 0.4 : p.fin_parole;
+    return +(debut(n) + (fin - debut(n)) * m.index / txt.length).toFixed(3);
   }
+  const FIN_REPLIQUE = (n) => finP(n);
 
   // ------------------------------------------------------------------ gestes lisibles (règle 7, RETEX §79 et §89)
   let dernier = 0;
@@ -39,11 +59,12 @@ module.exports = (M) => {
   /** appui à t (arrivée t − 0,4) ; décalé plus tard s'il ne reste pas la place d'un trajet complet. Rend l'instant de l'appui. */
   async function clic(t, loc, o = {}) {
     const dur = await duree(loc, o);
-    const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
-    if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
-    await M.clickAt(ta, o.xy ? null : loc, { ...o, dur, pause: PAUSE * 1000 });
+    const pause = o.arret ?? PAUSE;
+    const ta = Math.max(t - pause, dernier + dur + 0.05);
+    if (ta > t - pause + 0.05) log(`clic décalé de ${(ta - t + pause).toFixed(2)} s (prévu ${t.toFixed(2)})`);
+    await M.clickAt(ta, o.xy ? null : loc, { ...o, dur, pause: pause * 1000 });
     dernier = ta;
-    return +(ta + PAUSE).toFixed(3);
+    return +(ta + pause).toFixed(3);
   }
   async function survol(t, loc, o = {}) {
     const dur = await duree(loc, o);
@@ -110,18 +131,18 @@ module.exports = (M) => {
       await shot('accueil');
       await survol(W(2, /construisons/), page.getByRole('button', { name: 'Nouveau' }), { dur: 1.2, ox: 0.4 });
       // 3 : Nouveau › Question › Sample Database › Invoices
-      await clicPuis(W(3, /nouveau/) + 0.3, page.getByRole('button', { name: 'Nouveau' }),
-        () => page.getByRole('menuitem', { name: /Question/ }).first().waitFor(), { ox: 0.4 });
-      await clicPuis(W(3, /question/) + 0.3, page.getByRole('menuitem', { name: /Question/ }).first(),
-        () => page.getByRole('menuitem', { name: /Sample Database/ }).waitFor(), { ox: 0.3 });
-      await clicPuis(W(3, /base d'exemple/) + 0.3, page.getByRole('menuitem', { name: /Sample Database/ }),
-        () => page.getByRole('menuitem', { name: /Invoices/ }).waitFor(), { ox: 0.3 });
-      await clicPuis(W(3, /invoices/) + 0.3, page.getByRole('menuitem', { name: /Invoices/ }),
-        () => page.getByText('Choisissez une fonction ou une métrique').waitFor(), { ox: 0.3 });
+      await clicPuis(W(3, /nouveau/) + 0.1, page.getByRole('button', { name: 'Nouveau' }),
+        () => page.getByRole('menuitem', { name: /Question/ }).first().waitFor(), { ox: 0.4, arret: 0.25, apres: 0.1 });
+      await clicPuis(W(3, /question/) + 0.1, page.getByRole('menuitem', { name: /Question/ }).first(),
+        () => page.getByRole('menuitem', { name: /Sample Database/ }).waitFor(), { ox: 0.3, arret: 0.25, apres: 0.1 });
+      await clicPuis(W(3, /table/), page.getByRole('menuitem', { name: /Sample Database/ }),
+        () => page.getByRole('menuitem', { name: /Invoices/ }).waitFor(), { ox: 0.3, arret: 0.25, apres: 0.1 });
+      await clicPuis(W(3, /invoices/), page.getByRole('menuitem', { name: /Invoices/ }),
+        () => page.getByText('Choisissez une fonction ou une métrique').waitFor(), { ox: 0.3, arret: 0.25 });
       await survol(dernier + 0.9, null, { xy: { x: 420, y: 430 }, dur: 0.7 });   // hors de la pastille « Invoices » (infobulle)
       await shot('notebook');
       // 4 : Résumer › Somme de ... › Payment
-      await clicPuis(W(4, /resumer/) + 0.5, page.getByText('Choisissez une fonction ou une métrique'),
+      await clicPuis(W(4, /resum/) + 0.5, page.getByText('Choisissez une fonction ou une métrique'),
         () => page.getByText('Somme de ...', { exact: true }).waitFor());
       await clicPuis(W(4, /somme/), page.getByText('Somme de ...', { exact: true }),
         () => pop().getByText('Payment', { exact: true }).waitFor());
@@ -153,7 +174,7 @@ module.exports = (M) => {
     // ------------------------------------------------------------------ 9-12 le problème : barres, camembert
     async probleme() {
       const page = P();
-      await survol(W(9, /barres/), null, { xy: { x: 760, y: 560 }, dur: 0.9 });
+      await survol(W(9, /bar/), null, { xy: { x: 760, y: 560 }, dur: 0.9 });
       await survol(W(9, /pays/), null, { xy: { x: 1200, y: 770 }, dur: 1.0 });
       await survol(W(9, /illisible/), null, { xy: { x: 1420, y: 330 }, dur: 0.9 });
       const vis = page.getByText('Visualisation', { exact: true }).last();
@@ -192,7 +213,7 @@ module.exports = (M) => {
       await survol(W(17, /plus gros/), null, { xy: await tuile('US', 0, 110, 150), dur: 0.9 });
       await survol(W(18, /petits pays/), null, { xy: { x: 900, y: 760 }, dur: 1.0 });
       await shot('infobulle_groupe');
-      await survol(W(18, /valeur par valeur/) + 0.6, null, { xy: { x: 900, y: 836 }, dur: 0.7 });   // sous la carte : plus d'infobulle
+      await survol(W(18, /groupe/) + 0.8, null, { xy: { x: 900, y: 836 }, dur: 0.7 });   // sous la carte : plus d'infobulle
     },
 
     // ------------------------------------------------------------------ 18-21 exploration : zoom sur Premium, menu, retour
@@ -214,11 +235,11 @@ module.exports = (M) => {
       await clicPuis(W(21, /clic/), null, () => page.getByText('Voir ces enregistrements').waitFor(), { xy: gt, apres: 0.3 });
       await shot('menu_feuille');
       await survol(W(21, /voir les enregistrements/), page.getByText('Voir ces enregistrements'), { dur: 0.7, ox: 0.3 });
-      await survol(W(21, /filtrer/), page.getByText('Filtrer par cette valeur'), { dur: 0.7, ox: 0.3 });
-      await at(T(21, 0) + (PH[21].fin - PH[21].t) - 0.1);
+      await survol(W(21, /filtr/), page.getByText('Filtrer par cette valeur'), { dur: 0.7, ox: 0.3 });
+      await at(FIN_REPLIQUE(21) - 0.25);
       await page.keyboard.press('Escape');
       await page.getByText('Voir ces enregistrements').waitFor({ state: 'hidden' }).catch(() => log('menu toujours ouvert'));
-      await ancrePeinte(Math.max(dernier + 0.05, T(21, 0) + (PH[21].fin - PH[21].t)));
+      await ancrePeinte(Math.max(dernier + 0.05, FIN_REPLIQUE(21) - 0.15));
       await clicPuis(W(22, /fleche/) + 0.3, page.getByRole('button', { name: 'Premium' }),
         () => carteRendue(/^Business$/), { ox: 0.02, apres: 0.35 });
       await sleep(400);
@@ -241,7 +262,8 @@ module.exports = (M) => {
         () => page.getByRole('listitem', { name: 'US' }).first().waitFor(), { ox: 0.3, apres: 0.4 });
       await sleep(500);
       await shot('pays_en_premier');
-      await survol(W(26, /blocs/), null, { xy: { x: 1150, y: 520 }, dur: 1.0 });
+      // bandeau du bloc « IT » (un bandeau n'ouvre pas d'infobulle ; un petit bloc ouvrirait la liste de tout son groupe)
+      { const it = await tuileTexte('IT'); await survol(W(26, /blocs/), null, { xy: { x: it.x + 60, y: it.y + it.h / 2 }, dur: 1.0 }); }
       await survol(W(26, /comparer/), page.getByRole('listitem', { name: 'FR' }).first(), { dur: 0.8, ox: 0.3 });
       await clicPuis(W(26, /reviens/), champ().first(), () => page.getByRole('option', { name: 'Plan' }).waitFor(), { ox: 0.3 });
       await clicPuis(W(26, /plan/) + 0.3, page.getByRole('option', { name: 'Plan' }),
@@ -250,15 +272,15 @@ module.exports = (M) => {
       // 26-27 : onglet Affichage
       await clicPuis(W(27, /affichage/), page.getByRole('tab', { name: 'Affichage' }),
         () => page.getByRole('switch', { name: 'Afficher les valeurs des feuilles' }).waitFor());
-      await survol(W(27, /libelles/), page.getByText('Afficher les libellés des parents', { exact: true }), { dur: 0.8, ox: 0.4 });
-      await survol(W(27, /valeurs/), page.getByText('Afficher les valeurs des parents', { exact: true }), { dur: 0.6, ox: 0.4 });
+      await survol(W(27, /libelle/), page.getByText('Afficher les libellés des parents', { exact: true }), { dur: 0.8, ox: 0.4 });
+      await survol(W(27, /valeur/), page.getByText('Afficher les valeurs des parents', { exact: true }), { dur: 0.6, ox: 0.4 });
       await survol(W(27, /feuilles/), page.getByText('Afficher les libellés des feuilles', { exact: true }), { dur: 0.7, ox: 0.4 });
       const sw = await M.box(page.getByRole('switch', { name: 'Afficher les valeurs des feuilles' }));
       await clicPuis(W(28, /masque/) + 0.3, null, () => page.getByRole('switch', { name: 'Afficher les valeurs des feuilles' })
         .evaluate(e => e.checked === false || e.getAttribute('aria-checked') === 'false').catch(() => {}), { xy: sw, apres: 0.3 });
       await sleep(500);
       await shot('sans_valeurs_feuilles');
-      await survol(W(28, /nom des pays/), null, { xy: { x: 640, y: 836 }, dur: 0.9 });   // sous la carte (pas d'infobulle)
+      await survol(W(28, /nom des pays/), null, { xy: { x: sw.x - 40, y: sw.y + 40 }, dur: 0.7 });   // reste dans le panneau (pas d'infobulle)
       const sw2 = await M.box(page.getByRole('switch', { name: 'Afficher les valeurs des feuilles' }));
       await clicPuis(W(28, /reaffiche/), null, () => carteRendue(/^517 519,1$/), { xy: sw2, apres: 0.3 });
       await clicPuis(W(28, /termine/), page.getByRole('button', { name: 'Terminé' }),
@@ -275,10 +297,9 @@ module.exports = (M) => {
       await survol(T(30, 1.0), null, { xy: { x: 1560, y: 150 }, dur: 1.2 });
       // les bandeaux du haut et le total seulement : traverser les petits rectangles ouvrirait l'infobulle de leur groupe
       await survol(W(31, /barres/), null, { xy: await ban('Business'), dur: 1.0 });
-      await survol(W(32, /deux niveaux/), null, { xy: await ban('Basic'), dur: 1.0 });
-      await survol(T(33, 0.5), page.getByText('Total', { exact: true }).first(), { dur: 1.0, ox: 2.5 });
+      { const b = await ban('Business'); await survol(W(32, /deux niveaux/), null, { xy: { x: b.x + 120, y: b.y }, dur: 0.8 }); }
       await shot('fin');
-      await at(SB.duree); ANC(SB.duree);
+      await at(DUREE); ANC(DUREE);
     },
   };
 };

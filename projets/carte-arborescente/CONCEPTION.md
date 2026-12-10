@@ -1,4 +1,4 @@
-# La carte arborescente dans Metabase : note de conception (prototype à valider)
+# La carte arborescente dans Metabase : note de conception
 
 Création originale (pas de vidéo anglaise). **Prototype sous-titré, sans voix** : aucune génération ElevenLabs tant que
 le script et l'exemple ne sont pas validés. Metabase **v0.65.9.2** en français, édition libre (aucune fonction payante :
@@ -90,3 +90,10 @@ Pourquoi c'est un vrai cas de carte arborescente :
 4. **Le format des nombres** : réglage français de l'instance (« 6 704 097,2 ») alors que beaucoup de vidéos de la
    série gardent « 6,704,097.2 » ; les pourcentages restent au format anglais quoi qu'on fasse.
 5. **Habillage** absent du prototype (miniature d'ouverture, carte de fin, voix) : à faire après validation.
+
+## Décisions (session parente, pour l'utilisateur, 10 décembre 2026)
+
+Exemple Invoices formules × pays **gardé** ; place : **Intermédiaire, bloc des graphiques spécialisés, après Sankey**
+(rang exact fixé à l'intégration) ; longueur **gardée** ; format des nombres **français** de l'instance gardé.
+Version doublée faite dans la foulée : script resserré de ≈ 180 caractères pour tenir le plafond de crédits (mêmes idées,
+33 phrases), voix 3:15, vidéo habillée 3:21.

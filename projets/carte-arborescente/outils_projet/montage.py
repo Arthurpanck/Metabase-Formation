@@ -6,10 +6,28 @@ import json, os, re, unicodedata
 P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SB = json.load(open(os.path.join(P, 'storyboard.json'))); PH = {p['id']: p for p in SB['phrases']}
 def norm(s): return ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').lower()
-def T(n, d=0): return round(PH[n]['t'] + d, 2)
+TP = json.load(open(os.path.join(P, 'temps.json'))) if os.path.exists(os.path.join(P, 'temps.json')) else None
+MOTS = json.load(open(os.path.join(P, 'mots.json'))) if TP and os.path.exists(os.path.join(P, 'mots.json')) else None
+ORDRE = [p['id'] for p in SB['phrases']]
+def debut(n): return TP[str(n)] if TP else PH[n]['t']
+def finP(n):
+    k = ORDRE.index(n)
+    return debut(ORDRE[k + 1]) if k + 1 < len(ORDRE) else (TP['_duree'] if TP else SB['duree'])
+def T(n, d=0): return round(debut(n) + d, 2)
 def W(n, motif, d=0):
+    """même calcul que W() de scenes.js : mot Whisper (voix réelle) ou estimation au prorata des caractères"""
+    if MOTS:
+        a, b = debut(n) - 0.3, finP(n) + 0.3
+        ms = [m for m in MOTS if a <= m[1] <= b]; txt, pos = '', []
+        for w, s0, _ in ms:
+            x = re.sub(r'[.,!?;:…«»]', '', norm(w))
+            if txt and not re.match(r"[-']", x): txt += ' '
+            pos.append((len(txt), s0)); txt += x
+        m = re.search(motif, txt)
+        if m: return round(max(s0 for i, s0 in pos if i <= m.start()) + d, 2)
     p = PH[n]; txt = norm(p['texte'].replace('«', '').replace('»', '')); m = re.search(motif, txt)
-    return round(p['t'] + (p['fin_parole'] - p['t']) * m.start() / len(txt) + d, 2)
+    fin = finP(n) - 0.4 if MOTS else p['fin_parole']
+    return round(debut(n) + (fin - debut(n)) * m.start() / len(txt) + d, 2)
 Z = [
     # éditeur : Résumer et ses fenêtres (somme, Payment, Plan, Account › Country), jusqu'à « Visualiser »
     [T(4, -0.9), T(4, -0.1), W(8, "visualiser", -0.9), W(8, "visualiser", -0.1), 640, 380, 1.25],
@@ -20,7 +38,7 @@ Z = [
 ]
 c = json.load(open(os.path.join(P, 'config.json')))
 c['montage']['zooms'] = Z
-c['montage']['duree'] = SB['duree']                                   # durée = fin estimée de la dernière phrase + 1,5 s
-c['montage']['fondu_fin'] = [SB['duree'] + 1, SB['duree'] + 2]       # pas de fondu au bleu : on reste sur la carte
+c['montage']['duree'] = TP['_duree'] if TP else SB['duree']                                   # durée = fin estimée de la dernière phrase + 1,5 s
+c['montage']['fondu_fin'] = [c['montage']['duree'] + 1, c['montage']['duree'] + 2]       # pas de fondu au bleu : on reste sur la carte
 json.dump(c, open(os.path.join(P, 'config.json'), 'w'), indent=1, ensure_ascii=False)
 for z in Z: print(z)

@@ -4469,3 +4469,26 @@ passage en fin de vidéo et « Ctrl+clic pour ouvrir dans un nouvel onglet » su
 
 **Reste imparfait** : une infobulle de groupe ≈ 1 s pendant un trajet (phrase 15) ; pourcentages au format anglais ;
 codes pays ISO à l'écran ; habillage (miniature, fin) non fait : c'est un prototype. Pièges : PIEGES « Ajouts v73 ».
+
+### 93 bis. Version doublée enchaînée sur le prototype (même session, 10 décembre 2026)
+
+Sur décision de la session parente (exemple, place et format validés pour l'utilisateur), la vidéo a été doublée et
+habillée dans la foulée, avec un **plafond de 3 000 crédits ElevenLabs**.
+- **Tenir un plafond** : script resserré avant toute génération (2 960 → 2 779 caractères envoyés, mêmes idées), test
+  d'une réplique, puis les 32 autres, **aucune régénération** : les 4 répliques douteuses à Whisper `medium` (« Omblet
+  affichage », « T'en saisis », « J'ai choisi », « Metabaïs ») étaient justes à `large-v3`. Recouper avec un 2ᵉ modèle
+  avant de payer une régénération. Compteur : 120 202 → 122 866 (+2 664, partagé et différé).
+- **Du prototype à la voix sans réécrire le scénario** : `T()` et `W()` lisent `temps.json` / `mots.json` s'ils existent,
+  sinon les créneaux estimés. `W()` joint les mots Whisper de la fenêtre de la réplique (ponctuation retirée, « -Unis » et
+  « 'exemple » recollés) pour accepter un motif de plusieurs mots ; motifs à racine courte (`/resum/`, `/bar/`, `/filtr/`,
+  `/libelle/`) car Whisper écrit « Résumé », « bars », « filtrés », « libellé ».
+- **Densité des gestes** : à la vitesse réelle de la voix (≈ 15 car./s), quatre clics de menu en trois secondes ont pris
+  jusqu'à 2,1 s de retard ; arrêt réduit à 0,25 s pour les menus enchaînés (option `arret` de `clic()`), durée mini de la
+  phrase suivante augmentée (`temps.py` espace les répliques de max(voix + écart, durée mini des gestes)).
+- **Infobulles de la carte arborescente** : un trajet en arc **vers la gauche** plonge vers le bas (formule de
+  `moveTo`) et traverse les petits rectangles ; ne se déplacer que vers la droite, par les bandeaux des parents, ou par le
+  panneau de réglages. Contrôle automatique : part des pixels sombres (max RGB < 75) > 1,5 % à 2 i/s sur toute la vidéo.
+- Habillage : `habiller.py --mode contenu --vignette 84` (vignette de la carte entière plutôt que l'image choisie
+  automatiquement), puis `ajouter_fin.py --depuis-carte` ; décalage des sous-titres mesuré à 2,5 s (`silencedetect`).
+  `--titre "Carte\narborescente"` passé depuis bash plante `couper_titre` (`\n` littéral) : laisser la coupure automatique.
+- Temps : ≈ 1 h 05 de plus (18:10 → 19:15 UTC), dont deux prises et deux rendus doublés.

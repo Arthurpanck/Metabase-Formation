@@ -1,264 +1,264 @@
 {
- "_doc": "[debut, fin, texte] en secondes sur le prototype (sans miniature d'ouverture) ; mêmes mots que script_fr.json ; calés sur les créneaux estimés (outils_projet/ecrire_script.py).",
+ "_doc": "[debut, fin, texte] en secondes sur la vidéo finale habillée (miniature d'ouverture de 2,5 s comprise) ; calés sur la voix réelle (temps.json). Fournis, non incrustés. Mêmes mots que script_fr.json (outils_projet/ecrire_script.py).",
  "sous_titres": [
   [
-   1.0,
-   6.68,
+   3.5,
+   7.62,
    "D'où viennent nos revenus d'abonnement ?\\NDe quelle formule, et de quels pays ?"
   ],
   [
-   6.88,
-   9.91,
-   "Trois formules, plus de cent trente pays :"
+   7.92,
+   13.29,
+   "Trois formules, plus de cent trente pays :\\Nun travail pour la carte arborescente."
   ],
   [
-   9.91,
-   15.04,
-   "c'est un travail pour la carte\\Narborescente. Construisons-la pas à pas."
+   13.29,
+   15.02,
+   "Construisons-la pas à pas."
   ],
   [
-   15.64,
+   15.77,
    20.54,
-   "« Nouveau », « Question », puis la base\\Nd'exemple et sa table « Invoices » :"
+   "« Nouveau », « Question », puis la table\\N« Invoices » de la base d'exemple :"
   ],
   [
    20.54,
-   22.22,
-   "les factures d'abonnement."
+   21.36,
+   "les factures."
   ],
   [
-   22.42,
-   27.82,
+   21.97,
+   27.09,
    "Dans « Résumer », je choisis une somme :\\Ncelle de « Payment », le montant facturé."
   ],
   [
-   28.02,
-   31.29,
+   27.39,
+   30.42,
    "Je regroupe d'abord par « Plan », la\\Nformule…"
   ],
   [
-   31.49,
-   35.29,
+   30.72,
+   34.57,
    "…puis par pays : dans « Account », la\\Ncolonne « Country »."
   ],
   [
-   35.79,
-   36.95,
+   34.87,
+   35.86,
    "L'ordre compte :"
   ],
   [
-   36.95,
-   43.19,
+   35.86,
+   41.15,
    "le premier regroupement fera les grands\\Nblocs, le second les rectangles à\\Nl'intérieur."
   ],
   [
-   43.39,
-   45.55,
+   41.45,
+   43.68,
    "Je clique sur « Visualiser »."
   ],
   [
-   46.15,
-   52.11,
+   44.43,
+   50.02,
    "Metabase propose des barres : plus de cent\\Ntrente pays, trois couleurs… Illisible."
   ],
   [
-   52.31,
-   56.4,
+   50.32,
+   53.6,
    "Un camembert, alors ? Je l'essaie dans\\N« Visualisation »."
   ],
   [
-   56.6,
-   60.98,
+   53.9,
+   57.76,
    "Il regroupe tous les petits pays dans une\\Nseule part grise :"
   ],
   [
-   60.98,
-   63.24,
+   57.76,
+   59.76,
    "plus d'un tiers du total, noyé."
   ],
   [
-   63.44,
-   67.4,
+   60.06,
+   63.85,
    "Je choisis donc « Carte arborescente »,\\Npuis « Terminé »."
   ],
   [
-   68.0,
-   73.82,
+   64.6,
+   69.85,
    "Chaque rectangle a une surface\\Nproportionnelle à son montant. En haut, le\\Ntotal."
   ],
   [
-   74.02,
-   76.38,
+   70.15,
+   72.28,
    "Les grands blocs sont les formules :"
   ],
   [
-   76.38,
-   82.87,
+   72.28,
+   78.15,
    "« Basic » pèse près des deux tiers,\\N« Business » un tiers, et « Premium », à\\Npeine trois pour cent."
   ],
   [
-   83.07,
-   86.91,
+   78.45,
+   82.29,
    "À l'intérieur, les pays, du plus gros au\\Nplus petit :"
   ],
   [
-   86.91,
-   90.54,
+   82.29,
+   85.92,
    "les États-Unis, la Roumanie, l'Italie, le\\NMexique…"
   ],
   [
-   90.74,
-   94.77,
+   86.22,
+   90.21,
    "Sur chaque rectangle, le montant, et sa\\Npart du total."
   ],
   [
-   94.97,
-   100.3,
+   90.51,
+   95.29,
    "D'un coup d'œil : la composition du tout,\\Net les plus gros contributeurs."
   ],
   [
-   100.5,
-   103.25,
+   95.59,
+   97.87,
    "Les petits pays n'ont pas de libellé :"
   ],
   [
-   103.25,
-   108.18,
-   "au survol, une infobulle détaille tout le\\Ngroupe, valeur par valeur."
+   97.87,
+   100.81,
+   "au survol, une infobulle détaille tout le\\Ngroupe."
   ],
   [
-   108.78,
-   113.6,
+   101.56,
+   105.57,
    "Le bandeau « Premium » est trop fin pour\\Nêtre lu ? Je clique dessus :"
   ],
   [
-   113.6,
-   115.91,
+   105.57,
+   107.49,
    "la carte zoome sur cette formule."
   ],
   [
-   116.11,
-   121.06,
-   "Les pourcentages portent maintenant sur\\N« Premium » seul. Et surprise :"
+   107.79,
+   111.98,
+   "Les pourcentages portent maintenant sur\\N« Premium » seul. Surprise :"
   ],
   [
-   121.06,
-   124.61,
-   "le Guatemala arrive en tête, devant les\\NÉtats-Unis."
+   111.98,
+   114.51,
+   "le Guatemala passe devant les États-Unis."
   ],
   [
-   124.81,
-   128.02,
+   114.81,
+   117.67,
    "Un clic sur un pays ouvre le menu\\Nhabituel :"
   ],
   [
-   128.02,
-   131.73,
+   117.67,
+   120.99,
    "voir les enregistrements, filtrer par\\Ncette valeur…"
   ],
   [
-   131.93,
-   136.1,
+   121.29,
+   124.72,
    "La flèche, en haut à gauche, ramène à la\\Nvue d'ensemble."
   ],
   [
-   136.7,
-   140.79,
+   125.47,
+   129.53,
    "Côté réglages : l'engrenage, à côté de\\N« Visualisation »."
   ],
   [
-   140.99,
-   146.66,
-   "Onglet « Données » : le « Regroupement »,\\Nle « Sous-regroupement » et la « Valeur »."
+   129.83,
+   134.6,
+   "Onglet « Données » : « Regroupement »,\\N« Sous-regroupement », « Valeur »."
   ],
   [
-   146.66,
-   149.63,
+   134.6,
+   137.47,
    "Chaque formule a sa couleur, modifiable\\Nici."
   ],
   [
-   149.83,
-   154.27,
+   137.77,
+   141.33,
    "Et l'ordre compte vraiment : si je mets\\Nles pays en premier…"
   ],
   [
-   154.47,
-   159.27,
+   141.63,
+   145.57,
    "…j'obtiens plus de cent blocs\\Nmulticolores, impossibles à comparer."
   ],
   [
-   159.27,
-   160.84,
+   145.57,
+   146.86,
    "Je reviens à « Plan »."
   ],
   [
-   161.04,
-   162.59,
+   148.03,
+   149.3,
    "Onglet « Affichage » :"
   ],
   [
-   162.59,
-   170.93,
-   "les libellés et les valeurs, pour les\\Ncatégories parentes comme pour les\\Nfeuilles, c'est-à-dire les petits\\Nrectangles."
+   149.3,
+   153.59,
+   "libellés et valeurs, pour les catégories\\Nparentes comme pour les feuilles."
   ],
   [
-   171.13,
-   176.04,
+   153.89,
+   158.16,
    "Je masque les valeurs des feuilles : il ne\\Nreste que le nom des pays."
   ],
   [
-   176.04,
-   178.53,
+   158.16,
+   160.32,
    "Je les réaffiche, puis « Terminé »."
   ],
   [
-   179.13,
-   183.14,
+   161.07,
+   164.72,
    "Quelques limites à connaître. Deux niveaux\\Nau maximum :"
   ],
   [
-   183.14,
-   186.12,
+   164.72,
+   167.44,
    "un regroupement, et un sous-regroupement."
   ],
   [
-   186.32,
-   191.64,
-   "Les valeurs négatives, une perte par\\Nexemple, sont retirées du graphique ;"
+   167.74,
+   171.55,
+   "Les valeurs négatives, une perte par\\Nexemple, sont retirées ;"
   ],
   [
-   191.64,
-   195.24,
+   171.55,
+   174.68,
    "seul un petit triangle d'avertissement le\\Nsignale."
   ],
   [
-   195.44,
-   198.96,
+   174.98,
+   177.98,
    "Et l'œil juge mieux une longueur qu'une\\Nsurface :"
   ],
   [
-   198.96,
-   203.33,
-   "pour comparer quelques valeurs proches,\\Npréférez les barres ;"
+   177.98,
+   180.87,
+   "pour comparer des valeurs proches, des\\Nbarres ;"
   ],
   [
-   203.33,
-   206.78,
-   "pour trois ou quatre parts, le camembert\\Nsuffit."
+   180.87,
+   183.38,
+   "pour trois ou quatre parts, un camembert."
   ],
   [
-   207.38,
-   208.16,
+   184.13,
+   184.81,
    "En résumé :"
   ],
   [
-   208.16,
-   217.06,
+   184.81,
+   192.45,
    "la carte arborescente montre la part de\\Nchaque élément dans un tout, sur deux\\Nniveaux, même avec des dizaines de\\Ncatégories."
   ],
   [
-   217.26,
-   222.8,
+   192.75,
+   197.12,
    "Pensez-y dès qu'un camembert déborde, ou\\Nque vos barres n'en finissent plus."
   ]
  ]
