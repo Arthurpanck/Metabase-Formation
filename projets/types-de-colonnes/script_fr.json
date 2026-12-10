@@ -1,0 +1,143 @@
+{
+ "_doc": "Texte FR (sous-titres maintenant, voix plus tard si validée). t/fin estimés (storyboard.py, 14 car./s). Les « » marquent des libellés visibles à l'écran (glossaire.py verifier --ecran) ; à retirer du texte lu.",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 0.8,
+   "fin": 12.44,
+   "texte": "Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés, des calculs possibles, du graphique choisi, et même de l'affichage des valeurs."
+  },
+  {
+   "id": 2,
+   "t": 13.04,
+   "fin": 20.97,
+   "texte": "En fait, une colonne a deux types : son type de données, et son type sémantique. Voyons-les l'un après l'autre."
+  },
+  {
+   "id": 3,
+   "t": 22.57,
+   "fin": 30.64,
+   "texte": "Le type de données vient de votre base : du texte, un nombre, une date, ou un booléen, c'est-à-dire vrai ou faux."
+  },
+  {
+   "id": 4,
+   "t": 31.24,
+   "fin": 39.31,
+   "texte": "Metabase le montre par une icône devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates."
+  },
+  {
+   "id": 5,
+   "t": 39.91,
+   "fin": 46.63,
+   "texte": "Et il adapte le filtre. Sur un nombre, comme Total : « Entre », avec un minimum et un maximum."
+  },
+  {
+   "id": 6,
+   "t": 47.23,
+   "fin": 51.73,
+   "texte": "Sur une date : des raccourcis, comme les « 30 derniers jours »."
+  },
+  {
+   "id": 7,
+   "t": 52.33,
+   "fin": 59.04,
+   "texte": "Sur un texte, comme l'e-mail d'un compte : « Contient », « Commence par », « Se termine par »…"
+  },
+  {
+   "id": 8,
+   "t": 59.64,
+   "fin": 63.64,
+   "texte": "Et sur un booléen : simplement « Vrai » ou « Faux »."
+  },
+  {
+   "id": 9,
+   "t": 65.24,
+   "fin": 72.24,
+   "texte": "Le type de données décide aussi des calculs : « Somme de » ne propose que les colonnes numériques."
+  },
+  {
+   "id": 10,
+   "t": 72.84,
+   "fin": 78.84,
+   "texte": "Pour regrouper, une date se découpe : par jour, par semaine, par mois, ou par année."
+  },
+  {
+   "id": 11,
+   "t": 79.44,
+   "fin": 83.3,
+   "texte": "Et regroupée par mois, elle donne d'emblée une courbe."
+  },
+  {
+   "id": 12,
+   "t": 84.9,
+   "fin": 92.54,
+   "texte": "Le type sémantique, lui, dit ce que contient la colonne : un montant, un e-mail, une ville, un identifiant…"
+  },
+  {
+   "id": 13,
+   "t": 93.14,
+   "fin": 99.86,
+   "texte": "Il change l'affichage. Discount est une remise, donc un montant : son en-tête porte le dollar."
+  },
+  {
+   "id": 14,
+   "t": 100.46,
+   "fin": 110.53,
+   "texte": "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Metabase affiche donc le nom du produit, et un clic mène à sa fiche."
+  },
+  {
+   "id": 15,
+   "t": 111.13,
+   "fin": 116.34,
+   "texte": "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés."
+  },
+  {
+   "id": 16,
+   "t": 116.94,
+   "fin": 123.01,
+   "texte": "Et State est un État : regroupez par State, et Metabase dessine directement la carte."
+  },
+  {
+   "id": 17,
+   "t": 124.61,
+   "fin": 131.26,
+   "texte": "Mais Total, lui, n'a aucun type sémantique : pas de dollar dans son en-tête. Corrigeons cela."
+  },
+  {
+   "id": 18,
+   "t": 131.86,
+   "fin": 138.14,
+   "texte": "Les administrateurs le font dans « Métadonnées des tables » : table Orders, champ Total."
+  },
+  {
+   "id": 19,
+   "t": 138.74,
+   "fin": 146.24,
+   "texte": "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise »."
+  },
+  {
+   "id": 20,
+   "t": 146.84,
+   "fin": 155.84,
+   "texte": "Et une date enregistrée comme du texte ? Ce même écran sait la convertir, avec « Convertir en un type de données spécifique »."
+  },
+  {
+   "id": 21,
+   "t": 156.44,
+   "fin": 162.01,
+   "texte": "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde."
+  },
+  {
+   "id": 22,
+   "t": 163.61,
+   "fin": 172.69,
+   "texte": "En résumé : le type de données décide des filtres et des calculs ; le type sémantique, de l'affichage, des liens et des cartes."
+  },
+  {
+   "id": 23,
+   "t": 173.29,
+   "fin": 179.93,
+   "texte": "Si une option manque, ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne."
+  }
+ ]
+}

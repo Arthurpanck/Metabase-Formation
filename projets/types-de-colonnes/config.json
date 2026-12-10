@@ -1,0 +1,114 @@
+{
+ "titre": "Les types de colonnes dans Metabase",
+ "source": null,
+ "_source": "création originale : pas de vidéo d'origine ; le tempo de référence est storyboard.json (outils_projet/storyboard.py, 14 car./s), comme une vidéo d'origine pour moteur.js et composer.py",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "dpr": 1.6667,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand"
+ },
+ "montage": {
+  "duree": 183.0,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 95,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    25.398,
+    25.898,
+    51.13,
+    51.63,
+    1200,
+    330,
+    1.6
+   ],
+   [
+    53.264,
+    53.764,
+    63.74,
+    64.24000000000001,
+    1200,
+    330,
+    1.6
+   ],
+   [
+    68.265,
+    68.765,
+    78.84,
+    79.34,
+    1080,
+    560,
+    1.4
+   ],
+   [
+    88.856,
+    89.356,
+    105.859,
+    106.359,
+    600,
+    180,
+    1.8
+   ],
+   [
+    124.91,
+    125.41,
+    130.66,
+    131.16,
+    600,
+    180,
+    1.8
+   ],
+   [
+    137.28,
+    137.78,
+    155.24,
+    155.74,
+    1200,
+    682,
+    1.6
+   ],
+   [
+    156.64,
+    157.14,
+    162.31,
+    162.81,
+    600,
+    180,
+    1.8
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/recap.png",
+    "debut": 163.11,
+    "fin": 184.0,
+    "fondu": 0.5
+   }
+  ],
+  "_zooms": "Zooms et carte du montage -> config.json > montage.zooms / montage.cartes, calculés sur les créneaux des répliques\n(temps.json si une voix existe, sinon storyboard.json) ; mots estimés comme W() de scenes.js.\n\nFenêtre 1600×900 posée à (160, 95) dans le cadre 1920×1080 (1 px CSS = 1,1111 px), zooms à POINT FIXE (x, y en px CSS).\nSans bande de fond (PIÈGES v59) : f = 1,4 -> x ∈ [360, 1080], y ∈ [214, 619] ; f = 1,6 -> x ∈ [240, 1200], y ∈ [142, 682] ;\nf = 1,8 -> x ∈ [180, 1260], y ∈ [107, 714].\n- FILTRE (1200, 330, ×1,6) : CSS visibles x 360-1440, y 70-678 (fenêtre « Filtre » sous le bouton, à droite) ;\n- RESUME (1080, 560, ×1,4) : x 205-1440, y 99-793 (barre latérale « Résumer », listes « Somme de » et granularités) ;\n- ENTETES (600, 180, ×1,8) : x 187-1146, y 32-572 (en-têtes Product ID → Created At et leurs fiches au survol) ;\n- CHAMP (1200, 682, ×1,6) : x 360-1440, y 202-810 (liste déroulante « Type sémantique » comprise) (liste des champs et « Paramètres du champ » de Total)."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "theme": "light",
+ "color_scheme": "light"
+}
