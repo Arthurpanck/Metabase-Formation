@@ -4651,3 +4651,35 @@ contrastée, voix Clémence `eleven_v4` (API REST), plafond 4 000 crédits.
   Mineurs corrigés dans la foulée : « bleu foncé » → « du bleu » (#227FD2 est un bleu moyen), « je les raccourcis »
   entendu « je vais raccourcir » → « je raccourcis ces noms ». Gardés en écarts : « Combiné » cité sans infobulle
   (icône seule), 1-2 images de chargement aux coupes, titre automatique « métriques 5 par … » de Metabase.
+
+## 94. Couper une vidéo livrée en deux par remontage (« Tableaux de bord interactifs », 10 décembre 2026)
+
+Intermédiaire 16 (8:02, six fonctions) → « Explorer et filtrer un tableau de bord Metabase » (5:29) et « Naviguer entre
+tableaux de bord Metabase » (2:54), **sans nouvelle prise** : `projets/interactive-dashboards-in-depth/en_deux/`
+(`RAPPORT.md`, `monter.py`, `diapos.py`). 8 répliques nouvelles, 679 caractères.
+
+- **Partir de la version non habillée** (`git show <commit>^:…/_refontes/<slug>/video.mp4`) et de `remonter.py` :
+  démos = plages de la vidéo avec leur son, diapositives = segments `image` cumulatifs (tête, + panneau, + panneau…)
+  enchaînés en fondu 0,3 s, voix posées par segment (jamais en temps absolu : les durées prérendues varient d'une image).
+- **Bornes des diapositives burnées** : écart de chaque image (10 i/s, 192×108) à `fond.png` sur une bande de 14 px à
+  gauche (zone sans panneau) : bascule nette ; fondu de sortie fini ≈ +0,3 s, fondu d'entrée commencé ≈ −0,2 s.
+- **La parole démarre souvent pendant le fondu de sortie de la diapositive d'origine** (0,1-0,3 s avant la 1re image
+  propre) : nouvelle option générique `son_avant` de `remonter.py` (le son du passage commence avant son image).
+- **Respiration aux jonctions** : un bloc diapositive doit finir ≥ 1,3 s après sa dernière parole quand la démo suivante
+  a un fondu de 0,4 s et un `son_avant` ; à 0,6 s, la 1re phrase de la démo collait à la dernière de la diapositive.
+  Contrôle : silence mesuré (`silencedetect`) autour de chaque début de segment (0,9-1,6 s obtenus).
+- **« Bon à savoir » après la démo** : `geler_apres` du segment de démo + superposition du bandeau PNG d'origine + clip
+  de voix d'origine. **Numéros « Quatrième fonction »** : couper la voix d'origine dans la pause après « …fonction : » et
+  greffer une courte réplique nouvelle (« Première étape : », 16 caractères) : la jonction tombe sur une pause naturelle.
+- **Contrôler le 1er mot de chaque réplique nouvelle isolée** (Whisper medium, 1 s de silence devant) et comparer au même
+  mot pris dans la voix d'origine : « Pilotage » en tête de phrase était entendu « Quillottage » (consonne initiale
+  molle), alors que le même mot d'origine isolé était reconnu. Corrigé sans crédit en reprenant « Voici « Pilotage
+  commercial ». » de la voix d'origine. Éviter d'ouvrir une réplique par un nom propre à plosive initiale.
+- Piège de shell : `cd X && a & b &` ne fait le `cd` que pour `a` ; dans une même commande, chemins absolus partout.
+- **QA indépendante** (Opus, effort high, sans les conclusions du monteur) : 0 bloquant, 4 à corriger, tous corrigés sans
+  synthèse : saut de curseur de la source pendant une phrase nouvelle (coupe dans le passage, le curseur au même endroit
+  de part et d'autre) ; `son_avant` à 0,35 s (0,2 tronquait encore « Voici ») ; un renvoi « toujours choisi » vers un geste
+  absent de la vidéo coupée (montrer le geste à l'ouverture avec sa voix d'origine) ; et **un claquement dans les
+  derniers échantillons de fichiers ElevenLabs** : `silencedetect` voit le claquement comme de la parole et ne trouve pas
+  de silence final, donc le clip est gardé jusqu'au bout. Détecter la fin de parole par fenêtres de 10 ms en ignorant les
+  bruits isolés de moins de 40 ms (`utile()` de `en_deux/monter.py`). À vérifier aussi dans `assembler_voix.py`.

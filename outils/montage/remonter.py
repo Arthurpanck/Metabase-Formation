@@ -15,6 +15,9 @@ montage.json = {
      "fondu": 0.4,                     # fondu enchaîné avec le segment précédent (s) ; 0 ou absent = coupe franche
      "geler_avant": 0.12, "geler_apres": 0.5,   # tenir la première / la dernière image (s)
      "son_gel": true,                  # le son d'origine continue pendant geler_apres (fin de phrase sur l'image figée)
+     "son_avant": 0.3,                 # le son du passage commence 0,3 s AVANT sa première image (pris dans la source
+                                       # avant `debut`, posé sur la fin du segment précédent) : quand la parole démarre
+                                       # pendant un fondu qu'on ne veut pas montrer (diapositive d'origine qui s'efface)
      "zooms": [[2.0, 2.4, 5.0, 5.4, 1275, 750, 1.6]],  # [entrée début, fin, sortie début, fin, cx, cy (px 1920x1080), facteur]
      "recadrage": [x, y, w, h],        # facultatif : partie de la source à garder (px de la source) avant mise à 1920x1080
      "masques": [{"debut": 0, "fin": 1.5, "rect": [238, 893, 176, 50], "ref_y": 890}],   # notification effacée (fond uni)
@@ -259,15 +262,17 @@ def main():
     ref = []
     for s in segs:
         if 'image' in s or not s.get('son'): continue
-        x = audio(chemin(s['source']), s['debut'], s['fin'] - s['debut'] + (s.get('geler_apres', 0) if s.get('son_gel') else 0))
+        av = s.get('son_avant', 0)
+        x = audio(chemin(s['source']), s['debut'] - av, s['fin'] - s['debut'] + av + (s.get('geler_apres', 0) if s.get('son_gel') else 0))
         for a, b in s.get('muet', []):
-            x[int(a * SR):int(b * SR)] = 0
+            x[int((a + av) * SR):int((b + av) * SR)] = 0
         lv = niveau_parole(x)
         if lv is not None: ref.append(lv)
         r = int(0.015 * SR); env = np.ones(len(x), np.float32)
         env[:r] = np.linspace(0, 1, r); env[-r:] = np.linspace(1, 0, r)
         x *= env[:, None]
-        i0 = int((s['_t'] + s.get('geler_avant', 0)) * SR)
+        i0 = int((s['_t'] + s.get('geler_avant', 0) - av) * SR)
+        if i0 < 0: x = x[-i0:]; i0 = 0
         x = x[:max(0, min(len(x), N - i0))]
         mix[i0:i0 + len(x)] += x
     cible = float(np.median(ref)) if ref else None
