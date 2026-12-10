@@ -60,9 +60,27 @@ module.exports = (M) => {
     const dur = await duree(loc, o);
     const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
     if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
-    await clickAt(ta, loc, { ...o, dur, pause: PAUSE * 1000 });
-    dernier = ta;
+    await hoverAt(ta, loc, { ...o, dur }); dernier = ta;
+    // ancre à l'APPUI : sans elle, l'arrêt de 0,4 s est comprimé avec le chargement qui suit (QA M1)
+    await at(ta + PAUSE); ANC(+(ta + PAUSE).toFixed(3));
+    const b = await loc.boundingBox();
+    await loc.click({ position: { x: b.width * (o.ox ?? 0.5), y: b.height * (o.oy ?? 0.5) }, delay: 70, timeout: 15000 });
     return +(ta + PAUSE).toFixed(3);
+  }
+  /** appui qui change de page : coupe sèche (deux ancres à 0,023 s encadrant une image, RETEX §89 piège 8) */
+  async function clicCoupe(t, loc, o = {}, attendre = async () => {}) {
+    const dur = await duree(loc, o);
+    const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
+    if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
+    await hoverAt(ta, loc, { ...o, dur }); dernier = ta;
+    const f = Math.ceil((ta + PAUSE + 0.02) * 30) / 30;
+    await at(f - 0.03);
+    const b = await loc.boundingBox();
+    ANC(+(f - 0.026).toFixed(3));
+    await loc.click({ position: { x: b.width * (o.ox ?? 0.5), y: b.height * (o.oy ?? 0.5) }, delay: 70, timeout: 15000 });
+    await attendre();
+    await peint(); ANC(+(f - 0.003).toFixed(3));
+    return +(f - 0.026).toFixed(3);
   }
   async function survol(t, loc, o = {}) {
     const dur = await duree(loc, o);
@@ -125,10 +143,13 @@ module.exports = (M) => {
     modifier: async () => {
       const p = P();
       await touche(T('c1', -0.1), 'Escape');
-      const q = await clic(W('c1', /^canal/, 2.0), ligne('Commandes par canal').getByText('Commandes par canal', { exact: true }));
-      await p.getByRole('button', { name: /Visualisation/ }).first().waitFor();
-      await p.locator('.echarts-for-react, [data-testid="query-visualization-root"] svg').first().waitFor().catch(() => {});
-      await sleep(900); await ancrePeinte(q + 0.4);
+      const q = await clicCoupe(W('c1', /^canal/, 2.0), ligne('Commandes par canal').getByText('Commandes par canal', { exact: true }), {}, async () => {
+        await p.getByRole('button', { name: /Visualisation/ }).first().waitFor();
+        await p.locator('.echarts-for-react, [data-testid="query-visualization-root"] svg').first().waitFor().catch(() => {});
+        await p.waitForFunction(() => !/Chargement|science/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+        await sleep(500);
+      });
+      await ancrePeinte(q + 0.4);
       await shot('question');
       const v = await clic(W('c2', /^visualisation/, 0.9), p.getByRole('button', { name: 'Visualisation' }));
       const anneau = p.getByRole('button', { name: 'pie icon' });
@@ -195,10 +216,12 @@ module.exports = (M) => {
       const o7 = await clic(W('e2', /^suivi/, 6.2), mv().getByText('Suivi des ventes'));
       await sleep(200); await ancrePeinte(o7 + 0.2);
       await shot('deplacer_tdb');
-      const o8 = await clic(o7 + 1.1, mv().getByRole('button', { name: 'Déplacer', exact: true }));
-      await p.getByText("Vous êtes en train d'éditer ce tableau de bord.").waitFor({ timeout: 15000 });
-      await p.getByText('Commandes par canal (anneau)').first().waitFor();
-      await sleep(1200); await ancrePeinte(o8 + 0.9);
+      const o8 = await clicCoupe(o7 + 1.1, mv().getByRole('button', { name: 'Déplacer', exact: true }), {}, async () => {
+        await p.getByText("Vous êtes en train d'éditer ce tableau de bord.").waitFor({ timeout: 15000 });
+        await p.getByText('Commandes par canal (anneau)').first().waitFor();
+        await sleep(1200);
+      });
+      await ancrePeinte(o8 + 0.9);
       await shot('tdb_edition');
       const sv = await clic(W('e4', /^sauvegarde/, 0.5), p.getByRole('button', { name: 'Sauvegarder', exact: true }));
       await p.getByText("Vous êtes en train d'éditer ce tableau de bord.").waitFor({ state: 'hidden' });
@@ -238,6 +261,8 @@ module.exports = (M) => {
           if (e.childNodes.length === 1 && e.firstChild.nodeType === 3) { const v = e.firstChild.nodeValue.trim(); if (TR[v]) e.firstChild.nodeValue = TR[v]; }
         });
         document.querySelectorAll('input[title], textarea[title]').forEach(e => e.removeAttribute('title'));
+        // infobulles parasites au passage du curseur (QA M2) : « Déplacer, mettre à la corbeille, et plus… », « Part »
+        document.querySelectorAll('[role=tooltip], .mb-mantine-Tooltip-tooltip').forEach(e => { if (/^(Déplacer, mettre à la corbeille|Part$)/.test((e.textContent || '').trim())) e.style.display = 'none'; });
         document.querySelectorAll('[_echarts_instance_], [aria-label="Légende"]').forEach(e => { if (e.style.pointerEvents !== 'none') e.style.setProperty('pointer-events', 'none', 'important'); });
       };
       let prevu = false;

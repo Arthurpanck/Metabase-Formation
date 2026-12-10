@@ -454,7 +454,7 @@ def montage_live():
         z(Wm('h1', r'^savoir', 0.5) + 0.35, T('h4') - 0.55, 1290, 185, 1.7),          # menu « Part »
         z(Wm('h4', r'^abonnement', 0.7) + 1.0, T('i1') - 0.3, 1408, 250, 1.8),      # avertissement de l'abonnement
     ]
-    cartes = [{"image": "cartes/badge.png", "debut": round(T('b1') - 0.2, 2), "fin": round(T('b2', 1) + 0.6, 2), "fondu": 0.3, "fondu_entree": 0.3}]
+    cartes = [{"image": "cartes/badge.png", "debut": round(T('b1') + 0.15, 2), "fin": round(T('b2', 1) + 0.6, 2), "fondu": 0.3, "fondu_entree": 0.3}]
     return zooms, cartes
 
 
