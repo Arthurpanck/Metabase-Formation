@@ -1,0 +1,36 @@
+{
+ "titre": "Répartition et total sur un même graphique Metabase, sans SQL",
+ "titre_miniature": "Répartition + total\nsur un même graphique",
+ "playlist": "Intermédiaire",
+ "rang": 15,
+ "slug": "combiner-series-sans-sql",
+ "rang_justification": "À la place de « Combiner des graphiques dans un tableau de bord Metabase » (n° 15, qu'elle remplace) : la méthode principale est « Visualiser autrement » sur un tableau de bord, dans le bloc tableaux de bord, avant « Tableaux de bord interactifs » (n° 16) ; la méthode SumIf s'appuie sur les expressions (n° 01) et la technique conditionnelle de « Mettre en valeur une seule barre » (n° 10).",
+ "pourquoi": "Après les visualisations spécialisées : réunir sur un tableau de bord deux questions (répartition empilée + total en courbe), ou le faire dans une seule question, avant de rendre les tableaux de bord interactifs.",
+ "description": "Des barres empilées qui répartissent un indicateur par catégorie, et par-dessus la courbe d'un autre indicateur, global, sur son propre axe : l'éditeur de requête ne le fait pas directement. Deux façons de l'obtenir sans SQL.\n\nDans cette vidéo :\n• Pourquoi ça bloque : un seul regroupement pour toutes les métriques, et un total qui ne s'additionne pas\n• Sur un tableau de bord : « Visualiser autrement », puis « Ajouter plus de données » pour réunir deux questions\n• Régler la série ajoutée : « Type d'affichage » en courbe, pointillés, axe des ordonnées à droite (et pourquoi éviter « Combiné »)\n• Renommer les séries, nommer les deux axes, donner un titre\n• Les conditions : même regroupement temporel, filtre relié à chaque question\n• Dans une seule question : un SumIf par catégorie et Distinct pour le total\n• Empiler sans perdre le second axe\n• Bonnes pratiques du double axe, et quand le SQL reste utile\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15) ; « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 16)\nPour aller plus loin : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz #SansSQL",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#DataViz",
+  "#SansSQL"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/multiple-series",
+  "https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts",
+  "https://www.metabase.com/docs/latest/questions/query-builder/expressions-list"
+ ],
+ "prerequis": [
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF",
+  "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
+ ],
+ "version_metabase": "0.65.9.2 (fr), compte administrateur neuf, base d'exemple (champs francisés : Date de commande, Produit → Catégorie, Client)",
+ "voix": "Clémence – Warm E-learning Instructor, ElevenLabs eleven_v4 (API REST), 37 répliques",
+ "remplace": [
+  "videos_fr_entreprise/2-intermediaire/15 - Combiner des graphiques dans un tableau de bord Metabase.mp4"
+ ],
+ "fichier_livre": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+ "sous_titres": "projets/combiner-series-sans-sql/sous_titres_fr.json",
+ "duree_s": null,
+ "duree": null,
+ "ecarts_connus": [],
+ "pro_enterprise": false
+}

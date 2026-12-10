@@ -23,9 +23,17 @@ module.exports = (M) => {
   function W(n, re, d = 0, k = 0) {
     const p = PH[n];
     if (MOTS) {
+      // mots de la réplique mis bout à bout : un motif de plusieurs mots (« mode edition ») est cherché sur cette
+      // suite, et l'instant est celui du mot où commence la correspondance
       const a = p.t - 0.3, b = p.fin + 0.3;
-      const m = MOTS.filter(([w, s]) => s >= a && s <= b && re.test(norm(w)))[k];
-      if (m) return +(m[1] + d).toFixed(3);
+      const ws = MOTS.filter(([w, s]) => s >= a && s <= b);
+      let txt = '', deb = [];
+      for (const [w, s] of ws) { deb.push([txt.length, s]); txt += norm(w).replace(/[^a-z0-9' -]/g, '') + ' '; }
+      const rg = new RegExp(re.source, 'g'); let m, i = 0;
+      while ((m = rg.exec(txt))) {
+        if (i++ === k) { const w = deb.filter(([c]) => c <= m.index).pop(); return +(w[1] + d).toFixed(3); }
+        if (m.index === rg.lastIndex) rg.lastIndex++;
+      }
       log(`mot ${re} absent de la phrase ${n} : estimation`);
     }
     const txt = norm(p.texte_fr), rg = new RegExp(re.source, 'g'); let m, i = 0, pos = -1;
@@ -211,7 +219,7 @@ module.exports = (M) => {
       const resume = page.getByTestId('aggregate-step');
       await resume.waitFor({ timeout: 15000 }); await ancrePeinte(W(5, /editeur/, 0.5)); await shot('editeur');
       await survol(W(5, /somme/), resume.getByText('Somme de Total').first());
-      await survol(W(5, /regroupee/), page.getByTestId('breakout-step').getByText(/Date de commande/).first());
+      await survol(W(5, /par mois/), page.getByTestId('breakout-step').getByText(/Date de commande/).first());
       // 6. + Nombre de valeurs distinctes de Client
       await clic(W(6, /ajoute/), resume.getByLabel('add icon').first());
       const menu = page.getByText(/^Nombre de valeurs distinctes de/).filter({ visible: true }).first();
@@ -224,9 +232,9 @@ module.exports = (M) => {
       // 7-8. le regroupement unique
       await survol(W(7, /regroupement/), page.getByTestId('breakout-step').getByText(/Catégorie/).first());
       await survol(W(7, /clients/), resume.getByText(/Valeurs distinctes de Client/).first());
-      await survol(W(8, /deux fois/), page.getByTestId('breakout-step').getByText(/Catégorie/).first());
+      await survol(W(7, /deux fois/), page.getByTestId('breakout-step').getByText(/Catégorie/).first());
       // 9. Visualiser : la 2e métrique n'est pas tracée
-      await clicCoupe(W(9, /affichage/), page.getByRole('button', { name: 'Visualiser', exact: true }), {},
+      await clicCoupe(W(9, /metabase/), page.getByRole('button', { name: 'Visualiser', exact: true }), {},
         () => page.locator('.echarts-for-react, [data-testid=query-visualization-root] svg').first().waitFor({ timeout: 30000 }));
       await sleep(M.DEBUG ? 300 : 800); await shot('une_seule_metrique');
       await survol(W(9, /deuxieme/), null, { xy: { x: 300, y: 146 } });
@@ -261,10 +269,10 @@ module.exports = (M) => {
       const ligne = dlg().getByRole('button', { name: 'table2 icon Clients par mois' });
       await dlg().getByRole('button', { name: /^table2 icon Aerodynamic/ }).waitFor({ state: 'hidden', timeout: 10000 }).catch(() => log('liste non filtrée'));
       await ligne.waitFor({ timeout: 10000 }); await ancrePeinte(W(13, /cherche/, 1.1)); await shot('recherche');
-      await clic(W(13, /je l.ajoute/), ligne);
+      await clic(W(13, /ajoute/, 0, 1), ligne);
       await dlg().getByRole('textbox').first().waitFor().catch(() => {});
       await page.waitForFunction(() => /Clients p/.test(document.querySelector('[role=dialog]')?.innerText || ''), null, { timeout: 15000 });
-      await sleep(M.DEBUG ? 300 : 1000); await ancrePeinte(W(13, /je l.ajoute/, 0.5)); await shot('ajoute');
+      await sleep(M.DEBUG ? 300 : 1000); await ancrePeinte(W(13, /ajoute/, 0.5, 1)); await shot('ajoute');
       // 14. les clients s'empilent : survol de la légende « Clients p… » (Metabase grise les autres séries)
       const leg = await posTexte(/^Clients p/, { ymax: 230, xmin: 420 });
       if (leg) await survol(W(14, /empilent/), null, { xy: leg }); else log('légende Clients introuvable');
@@ -281,19 +289,15 @@ module.exports = (M) => {
       await shot('series');
       // 16. série Clients : couleur sombre, courbe, pointillés, axe à droite
       const pastille = bloc('Clients par mois').getByRole('button', { name: /^#[0-9A-F]{6}$/i }).first();
-      await clic(W(16, /couleur/), pastille);
+      await clic(W(16, /pour les clients/), pastille);
       const pop = P().getByTestId('color-selector-popover');
-      await pop.waitFor({ timeout: 10000 }); await ancrePeinte(W(16, /couleur/, 0.3)); await shot('palette');
-      const sombre = await pop.getByRole('button').evaluateAll(bs => {
-        const lum = (h) => { const n = parseInt(h.slice(1), 16); return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255); };
-        let best = -1, bl = 999;
-        bs.forEach((b, i) => { const h = (b.getAttribute('aria-label') || '').trim(); if (/^#[0-9A-F]{6}$/i.test(h) && lum(h) < bl) { bl = lum(h); best = i; } });
-        return best;
-      });
+      await pop.waitFor({ timeout: 10000 }); await ancrePeinte(W(16, /pour les clients/, 0.3)); await shot('palette');
+      // bleu foncé : la palette 0.65 n'a pas de gris foncé, et aucune barre n'est bleue dans le visualiseur
+      let sombre = await pop.getByRole('button').evaluateAll(bs => bs.findIndex(b => (b.getAttribute('aria-label') || '').toUpperCase() === '#227FD2'));
       log('couleur sombre n°', sombre);
-      await clic(W(16, /sombre/), pop.getByRole('button').nth(Math.max(0, sombre)));
+      await clic(W(16, /fonce/), pop.getByRole('button').nth(Math.max(0, sombre)));
       await pop.waitFor({ state: 'hidden', timeout: 3000 }).catch(async () => { await P().keyboard.press('Escape'); });
-      await sleep(M.DEBUG ? 200 : 500); await ancrePeinte(W(16, /sombre/, 0.4));
+      await sleep(M.DEBUG ? 200 : 500); await ancrePeinte(W(16, /fonce/, 0.4));
       await clic(W(16, /type d/), bloc('Clients par mois').getByRole('img', { name: /chevron(down|up) icon/ }));
       const zone = serie('Clients par mois').locator('xpath=ancestor::*[.//*[text()="Type d’affichage"]][1]');
       await zone.getByRole('button', { name: 'line icon' }).waitFor({ timeout: 10000 }); await ancrePeinte(W(16, /type d/, 0.4));
@@ -301,9 +305,9 @@ module.exports = (M) => {
       await sleep(M.DEBUG ? 200 : 600); await ancrePeinte(W(16, /courbe/, 0.4));
       const pointilles = zone.locator('xpath=.//*[text()="Style de ligne"]/following::button[2]');
       await defilerVers(W(16, /courbe/, 0.6), pointilles, 0.6);
-      await clic(W(16, /pointilles/), pointilles); await shot('pointilles');
+      await clic(W(16, /pointill/), pointilles); await shot('pointilles');
       const droite = zone.getByRole('button', { name: 'Droite', exact: true });
-      await defilerVers(W(16, /pointilles/, 0.6), droite, 0.6);
+      await defilerVers(W(16, /pointill/, 0.6), droite, 0.6);
       await clic(W(16, /droite/), droite);
       await sleep(M.DEBUG ? 200 : 900); await ancrePeinte(W(16, /droite/, 0.5)); await shot('droite');
       // 17. l'axe de droite
@@ -312,21 +316,24 @@ module.exports = (M) => {
       // 18. renommer les séries
       const noms = [['Clients par mois', 'Clients']].concat(['Widget', 'Gizmo', 'Gadget', 'Doohickey']
         .map(c => [`${CA}: ${c}`, c]));
-      let tr = W(18, /raccourcis/);
+      let tr = Math.max(W(18, /series/), dernier + 0.65);
       for (const [ancien, nouveau] of noms) {
         const f = serie(ancien);
-        await defilerVers(tr - 0.5, f, 0.4);
-        await clic(tr, f, { ox: 0.85, dur: 0.6 });
+        const vu = await f.evaluate(el => { const b = el.getBoundingClientRect(); return b.top > 80 && b.bottom < innerHeight - 20; });
+        if (!vu) { await defilerVers(tr - 0.45, f, 0.35); }
+        // champs voisins : trajet court (règle 7 assouplie, la cible est juste au-dessus)
+        await clickAt(Math.max(tr, dernier + 0.4), f, { ox: 0.85, dur: 0.35, pause: 150 }); dernier = Math.max(tr, dernier + 0.4);
+        pos = await M.box(f, 0.85, 0.5);
         await P().keyboard.press('Control+A');
-        await taper(tr + 0.1, tr + 0.1 + nouveau.length * 0.06, nouveau);
+        await taper(dernier + 0.1, dernier + 0.1 + nouveau.length * 0.05, nouveau);
         await P().keyboard.press('Tab');
-        tr += 1.35 + nouveau.length * 0.06;
+        tr = dernier + 0.45;
       }
       await sleep(M.DEBUG ? 200 : 600); await ancrePeinte(tr - 0.6); await shot('renommees');
       // 19. onglet « Axes » : libellés
-      await clic(W(19, /axes/), dlg().getByRole('tab', { name: 'Axes' }));
+      await clic(W(19, /axe/), dlg().getByRole('tab', { name: 'Axes' }));
       const g = dlg().getByRole('textbox', { name: 'Libellé de l’axe gauche' });
-      await g.waitFor({ timeout: 10000 }); await ancrePeinte(W(19, /axes/, 0.4));
+      await g.waitFor({ timeout: 10000 }); await ancrePeinte(W(19, /axe/, 0.4));
       await clic(W(19, /gauche/), g, { ox: 0.3 });
       await taper(W(19, /gauche/, 0.1), W(19, /chiffre/, 0.9), "Chiffre d'affaires"); await P().keyboard.press('Tab');
       const d = dlg().getByRole('textbox', { name: 'Libellé de l’axe droit' });
@@ -338,7 +345,7 @@ module.exports = (M) => {
       const titre = dlg().getByRole('textbox', { name: 'Ajouter un titre' });
       await clic(W(20, /titre/), titre, { ox: 0.5 });
       await P().keyboard.press('Control+A');
-      await taper(W(20, /titre/, 0.1), W(20, /graphique/, 0.6), "Chiffre d'affaires et clients par mois"); await P().keyboard.press('Enter');
+      await taper(W(20, /titre/, 0.1), W(20, /clair/, 0.5), "Chiffre d'affaires et clients par mois"); await P().keyboard.press('Enter');
       await clic(W(20, /sauvegarder/), dlg().getByRole('button', { name: 'Sauvegarder', exact: true }));
       await dlg().waitFor({ state: 'hidden', timeout: 15000 }).catch(() => {});
       await sleep(M.DEBUG ? 300 : 900); await nettoyer(); await ancrePeinte(W(20, /sauvegarder/, 0.6)); await shot('carte_combinee');
@@ -377,9 +384,9 @@ module.exports = (M) => {
       await shot('sans_categorie');
       // 27. Expression personnalisée : SumIf
       await ouvrirExpression(W(27, /nouvelle/), W(27, /expression/), resume);
-      await taper(W(27, /sumif/), W(27, /doohickey/, 0.8), 'SumIf([Total], [Produit → Catégorie] = "Doohickey")', { mots: true });
+      await taper(W(27, /sumif|sum if|seum/), W(27, /doohickey|do.?hick/, 0.8), 'SumIf([Total], [Produit → Catégorie] = "Doohickey")', { mots: true });
       await shot('sumif');
-      await nommer(W(28, /nomme/), W(28, /doohickey/, 0.3), 'Doohickey', resume);
+      await nommer(W(28, /nomme/), W(28, /doohickey|do.?hick/, 0.3), 'Doohickey', resume);
       // les trois autres catégories : coupe sèche (gestes réels, hors tempo)
       const tc = Math.max(W(28, /de meme/), dernier + 0.05); await at(tc);
       const f = Math.ceil(tc * 30) / 30; ANC(+(f - 0.026).toFixed(3));
@@ -395,7 +402,7 @@ module.exports = (M) => {
       // 29. Distinct([Client]) « Clients »
       await ouvrirExpression(W(29, /puis/), W(29, /puis/, 0.9), resume, true);
       await taper(W(29, /distinct/), W(29, /client/, 0.6, 1), 'Distinct([Client])', { mots: true });
-      await nommer(W(29, /nomme/), W(29, /clients/, 0.3, 1), 'Clients', resume);
+      await nommer(W(29, /nomme/), W(29, /client/, 0.3, 2), 'Clients', resume);
       await shot('cinq_metriques');
       // 30. Visualiser
       await clicCoupe(W(30, /visualise/), page.getByRole('button', { name: 'Visualiser', exact: true }), {},
@@ -412,16 +419,16 @@ module.exports = (M) => {
       await clic(W(32, /donnees/), page.getByRole('tab', { name: 'Données' }));
       const item = page.getByRole('button', { name: /^grabber icon #[0-9A-F]{6} Clients( chevrondown icon)? ellipsis icon close icon$/ });
       await item.waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /donnees/, 0.4));
-      await clic(W(32, /serie clients/), item.getByRole('button', { name: 'ellipsis icon' }));
+      await clic(W(32, /serie +client/), item.getByRole('button', { name: 'ellipsis icon' }));
       const d = page.getByRole('dialog').filter({ visible: true }).last();
-      await d.getByRole('button', { name: 'line icon' }).waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /serie clients/, 0.4)); await shot('popover_c');
+      await d.getByRole('button', { name: 'line icon' }).waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /serie +client/, 0.4)); await shot('popover_c');
       // 33. courbe, pointillés, Droite
       await clic(W(33, /courbe/), d.getByRole('button', { name: 'line icon' }));
       await sleep(M.DEBUG ? 200 : 600); await ancrePeinte(W(33, /courbe/, 0.4));
       const pt = d.locator('xpath=.//*[text()="Style de ligne"]/following::button[2]');
-      await clic(W(33, /pointilles/), pt);
+      await clic(W(33, /pointill/), pt);
       const dr = d.getByRole('button', { name: 'Droite', exact: true });
-      await defilerVers(W(33, /pointilles/, 0.5), dr, 0.5);
+      await defilerVers(W(33, /pointill/, 0.5), dr, 0.5);
       await clic(W(33, /droite/), dr);
       await sleep(M.DEBUG ? 300 : 900); await ancrePeinte(W(33, /droite/, 0.5)); await shot('droite_c');
       // 34. fermer le popover ; légende Clients ; la liste des métriques (une par catégorie)
@@ -441,7 +448,6 @@ module.exports = (M) => {
       await survol(W(36, /nommez/), c.getByText("Chiffre d'affaires", { exact: true }).first());
       await survol(W(36, /deux axes/), c.getByText('Nombre de clients').first());
       await survol(W(36, /courbe/), c.getByText('Clients', { exact: true }).first());
-      await survol(W(37, /hauteurs/), null, { xy: await M.box(c, 0.5, 0.97) });
       await garer(T(38, 0.2), { x: 800, y: 875 });
       await shot('fin');
       await at(M.cfg.montage.duree - 0.5); anchor(M.cfg.montage.duree - 0.5);

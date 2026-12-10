@@ -8,193 +8,185 @@
   },
   {
    "id": 2,
-   "t": 7.53,
+   "t": 6.29,
    "texte": "À côté, le nombre de clients du mois, toutes catégories confondues."
   },
   {
    "id": 3,
-   "t": 12.8,
-   "texte": "J'aimerais les réunir : la répartition en barres empilées, et par-dessus, les clients en courbe, sur leur propre axe."
+   "t": 10.7,
+   "texte": "J'aimerais les réunir : les catégories en barres empilées, et les clients en courbe, sur leur propre axe."
   },
   {
    "id": 4,
-   "t": 21.4,
-   "texte": "Mais dans l'éditeur de requête, ce graphique ne se fait pas directement. Voyons pourquoi."
+   "t": 17.51,
+   "texte": "Mais l'éditeur de requête ne sait pas le faire directement. Voyons pourquoi."
   },
   {
    "id": 5,
-   "t": 28.63,
-   "texte": "Dans l'« Éditeur », la question fait la somme du total, regroupée par mois et par catégorie."
+   "t": 22.55,
+   "texte": "Dans l'« Éditeur », la question fait la somme du total, par mois et par catégorie."
   },
   {
    "id": 6,
-   "t": 35.57,
+   "t": 27.99,
    "texte": "J'ajoute le nombre de clients : le nombre de valeurs distinctes de « Client »."
   },
   {
    "id": 7,
-   "t": 43.07,
-   "texte": "Mais un seul regroupement vaut pour toutes les métriques : les clients seraient comptés, eux aussi, par catégorie."
-  },
-  {
-   "id": 8,
-   "t": 51.47,
-   "texte": "Et un client qui achète dans deux catégories compterait deux fois : additionner ne redonne pas le total."
+   "t": 34.2,
+   "texte": "Mais le regroupement vaut pour toutes les métriques : les clients seraient comptés par catégorie, et un client qui achète deux catégories, compté deux fois."
   },
   {
    "id": 9,
-   "t": 59.2,
-   "texte": "D'ailleurs, à l'affichage, Metabase ne trace même pas cette deuxième métrique."
+   "t": 43.55,
+   "texte": "D'ailleurs, Metabase ne trace même pas cette deuxième métrique."
   },
   {
    "id": 10,
-   "t": 65.2,
-   "texte": "En SQL, on s'en sort avec une astuce : deux requêtes réunies, le total glissé comme une fausse catégorie. Voici deux façons de s'en passer."
+   "t": 48.05,
+   "texte": "En SQL, on s'en sort avec une astuce : le total glissé comme une fausse catégorie. Voici deux façons de s'en passer."
   },
   {
    "id": 11,
-   "t": 75.77,
-   "texte": "Première façon, sur le tableau de bord : on garde les deux questions telles quelles, et on les combine."
+   "t": 56.72,
+   "texte": "Première façon, sur le tableau de bord : on garde les deux questions, et on les combine."
   },
   {
    "id": 12,
-   "t": 83.43,
+   "t": 62.48,
    "texte": "En mode édition, je survole le graphique du chiffre d'affaires, et je clique sur « Visualiser autrement »."
   },
   {
    "id": 13,
-   "t": 91.3,
-   "texte": "Dans « Ajouter plus de données », je cherche la question « Clients par mois », et je l'ajoute."
+   "t": 69.24,
+   "texte": "Dans « Ajouter plus de données », je cherche « Clients par mois », et je l'ajoute."
   },
   {
    "id": 14,
-   "t": 99.8,
-   "texte": "Metabase aligne les deux questions sur le mois. Mais pour l'instant, les clients s'empilent sur le chiffre d'affaires."
+   "t": 75.44,
+   "texte": "Les deux questions sont alignées mois par mois, mais les clients s'empilent sur les barres."
   },
   {
    "id": 15,
-   "t": 108.47,
-   "texte": "Plutôt que le type « Combiné », qui choisirait seul la série en courbe, j'ouvre les « Paramètres » : chaque série a ses réglages."
+   "t": 81.11,
+   "texte": "Plutôt que le type « Combiné », qui choisirait seul la courbe, j'ouvre les « Paramètres » : chaque série a ses réglages."
   },
   {
    "id": 16,
-   "t": 117.87,
-   "texte": "Pour les clients : une couleur sombre, « Type d'affichage » en courbe, en pointillés, et l'axe des ordonnées à droite."
+   "t": 88.42,
+   "texte": "Pour les clients : bleu foncé, « Type d'affichage » en courbe, en pointillés, et l'axe à droite."
   },
   {
    "id": 17,
-   "t": 128.37,
-   "texte": "Les barres restent empilées par catégorie, et la courbe a sa propre échelle, à droite."
+   "t": 95.48,
+   "texte": "Les barres restent empilées, et la courbe a sa propre échelle, à droite."
   },
   {
    "id": 18,
-   "t": 134.9,
+   "t": 100.3,
    "texte": "Les séries portent le nom de la question : je les raccourcis."
   },
   {
    "id": 19,
-   "t": 147.4,
+   "t": 108.2,
    "texte": "Onglet « Axes » : je nomme l'axe de gauche, chiffre d'affaires, et celui de droite, nombre de clients."
   },
   {
    "id": 20,
-   "t": 156.9,
-   "texte": "Un titre clair pour le graphique, puis « Sauvegarder », et j'enregistre le tableau de bord."
+   "t": 115.38,
+   "texte": "Un titre clair, « Sauvegarder », et j'enregistre le tableau de bord."
   },
   {
    "id": 21,
-   "t": 166.4,
-   "texte": "Et voilà : la répartition et le total sur un même graphique, sans une ligne de SQL."
+   "t": 121.58,
+   "texte": "Et voilà : la répartition et le total sur un même graphique, sans SQL."
   },
   {
    "id": 22,
-   "t": 172.73,
-   "texte": "En décembre par exemple, l'infobulle donne le chiffre d'affaires des quatre catégories, et les 360 clients du mois."
+   "t": 127.17,
+   "texte": "En décembre, l'infobulle donne les quatre catégories et les 360 clients du mois.",
+   "texte_oral": "En décembre, l'infobulle donne les quatre catégories et les trois cent soixante clients du mois."
   },
   {
    "id": 23,
-   "t": 181.2,
-   "texte": "Une condition : les deux questions doivent être regroupées sur la même période, ici le mois. Sinon, le graphique est faux."
+   "t": 132.67,
+   "texte": "Une condition : les deux questions doivent être regroupées sur la même période, ici, par mois. Sinon, le graphique est faux."
   },
   {
    "id": 24,
-   "t": 190.13,
+   "t": 140.85,
    "texte": "Et un filtre du tableau de bord se relie à chacune des deux questions."
   },
   {
    "id": 25,
-   "t": 196.13,
-   "texte": "Deuxième façon, si le graphique doit être une question à part entière : la catégorie passe du regroupement aux métriques."
+   "t": 145.59,
+   "texte": "Deuxième façon, pour en faire une question à part entière : la catégorie passe du regroupement aux métriques."
   },
   {
    "id": 26,
-   "t": 205.0,
+   "t": 152.64,
    "texte": "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme."
   },
   {
    "id": 27,
-   "t": 210.73,
+   "t": 157.6,
    "texte": "Nouvelle métrique, « Expression personnalisée » : SumIf, la somme du total si la catégorie vaut Doohickey.",
-   "texte_oral": "Nouvelle métrique, « Expression personnalisée » : Somme-if, la somme du total si la catégorie vaut Doohickey."
+   "texte_oral": "Nouvelle métrique, « Expression personnalisée » : seum if, la somme du total si la catégorie vaut Doohickey."
   },
   {
    "id": 28,
-   "t": 225.23,
-   "texte": "Je la nomme Doohickey, et je fais de même pour Gadget, Gizmo et Widget."
+   "t": 167.2,
+   "texte": "Je la nomme Doohickey, et de même pour Gadget, Gizmo et Widget."
   },
   {
    "id": 29,
-   "t": 233.73,
-   "texte": "Puis le nombre de clients, sans condition : Distinct de « Client », nommé Clients."
+   "t": 173.41,
+   "texte": "Puis le nombre de clients : Distinct de « Client », nommé Clients.",
+   "texte_oral": "Puis le nombre de clients : distinnkte de « Client », nommé Clients."
   },
   {
    "id": 30,
-   "t": 246.23,
-   "texte": "Je visualise : une colonne par catégorie et les clients, regroupés par mois seulement."
+   "t": 181.31,
+   "texte": "Je visualise : une colonne par catégorie, plus les clients, par mois seulement."
   },
   {
    "id": 31,
-   "t": 252.77,
-   "texte": "L'empilement de la question est conservé : les clients s'empilent eux aussi, en fine tranche au sommet des barres."
+   "t": 186.94,
+   "texte": "L'empilement de la question est conservé : les clients s'empilent aussi, en fine tranche au sommet."
   },
   {
    "id": 32,
-   "t": 261.17,
-   "texte": "Et avec l'empilement, Metabase ne sépare plus les axes tout seul. Dans les réglages, onglet « Données », je règle la série Clients :"
+   "t": 193.06,
+   "texte": "Et en empilant, Metabase ne sépare plus les axes. Dans les réglages, onglet « Données », je règle la série Clients :"
   },
   {
    "id": 33,
-   "t": 270.77,
+   "t": 201.2,
    "texte": "courbe, pointillés, et l'axe à droite."
   },
   {
    "id": 34,
-   "t": 277.27,
-   "texte": "Même graphique, dans une seule question, réutilisable partout. La limite : une expression par catégorie, à compléter si une catégorie s'ajoute."
+   "t": 206.55,
+   "texte": "Même graphique, dans une seule question. La limite : une expression par catégorie, à compléter si une catégorie s'ajoute."
   },
   {
    "id": 35,
-   "t": 288.1,
-   "texte": "Deux unités différentes sur un même graphique : c'est le cas où un second axe est légitime."
+   "t": 215.4,
+   "texte": "Deux unités différentes : c'est le cas où un second axe est légitime."
   },
   {
    "id": 36,
-   "t": 294.97,
+   "t": 220.34,
    "texte": "Mais nommez toujours les deux axes, et distinguez la courbe des barres : une autre forme, un autre style."
   },
   {
-   "id": 37,
-   "t": 302.77,
-   "texte": "Et ne comparez pas les hauteurs d'un axe à l'autre : la vidéo sur les graphiques trompeurs explique pourquoi."
-  },
-  {
    "id": 38,
-   "t": 310.83,
+   "t": 227.15,
    "texte": "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire."
   },
   {
    "id": 39,
-   "t": 317.1,
+   "t": 232.92,
    "texte": "Sinon : « Visualiser autrement » sur un tableau de bord, ou une expression par catégorie dans une seule question."
   }
  ]

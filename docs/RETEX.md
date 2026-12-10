@@ -4511,3 +4511,25 @@ modifiée en C hérite de l'empilement de la question d'origine (le texte a ét�
 
 **Coûts** : 2 prises de 5 min 30, 3 rendus de 5 min 26 (≈ 8-9 min chacun sur 4 cœurs, le 3e pour le montage seul),
 0 crédit ElevenLabs.
+
+### 94 bis. Même création : version finale doublée, voix d'abord (10 décembre 2026)
+Sur consigne de la session chef d'orchestre (validée par l'utilisateur), enchaînement direct après le prototype :
+texte resserré (39 → 37 répliques, 3 840 → 3 304 caractères ; 7-8 fusionnées, 37 retirée), courbe en couleur
+contrastée, voix Clémence `eleven_v4` (API REST), plafond 4 000 crédits.
+- **Contrôle de chaque clip par Whisper avant le minutage**, avec deux modèles en cas de doute (`medium` et
+  `large-v3`) : « le mois » en fin de groupe entendu « le moins » par les trois modèles (réplique 14) → « mois par mois » ;
+  « Distinct » lu à la française (« distant ») → `texte_oral` « distinnkte ». Trois répliques reformulées, une
+  génération chacune (274 caractères). Total compteur : 3 510 crédits.
+- **`W()` sur des motifs de plusieurs mots** (« mode édition », « je clique ») : `mots.json` ne contient que des mots
+  isolés ; la recherche se fait maintenant sur la suite des mots de la réplique mis bout à bout (normalisés), l'instant
+  étant celui du mot où commence la correspondance. Whisper écrit ce qu'il entend (« pointillé », « raccourcir », « Axe »,
+  « client », « do-hicky », « sum if ») : motifs tolérants (`/pointill/`, `/doohickey|do.?hick/`).
+- **Créneaux** : `voix_temps.py plan` garde `k × créneau estimé` (gestes) ; des minimums de gestes trop larges dans
+  `ecrire_script.py` rallongeaient la vidéo de 18 s. Minimums resserrés, écart de 0,5 s entre répliques d'une partie,
+  et les cinq renommages de séries démarrés au début de leur réplique, à trajets courts (champs voisins) : 4 min 18 → 4 min.
+- `voix_temps.py` (copie du projet) recale aussi `storyboard.json` aux temps de la voix (original : `storyboard_estime.json`)
+  et recalcule les zooms depuis `montage.zooms_phrases` ; `ecrire_script.py` supprime `storyboard_estime.json` quand le
+  texte change.
+- Palette des séries de Metabase 0.65 : pas de gris foncé (gris très clairs seulement) → bleu foncé `#227FD2`.
+- **Fondu de fin** de `composer.py` (défaut `DUR − 2,9 s`) commencé avant la dernière parole : `montage.fondu_fin`
+  = `[999, 1000]` puis habillage `--mode contenu` (rappel du piège v72, retombé dedans : un 2e rendu de 6 min).
