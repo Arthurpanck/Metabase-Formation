@@ -108,6 +108,26 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
 - Seule perte de contenu : la carte de chaleur « jour de la semaine × heure de la journée » (tableau croisé et mise en
   forme conditionnelle), montrée nulle part ailleurs.
 
+## Déplacement du 10 décembre 2026 (« Figer lignes et colonnes » → Débutant 12, nouveau titre)
+
+- **Nouveau titre** : « Tableaux et graphiques plus lisibles dans Metabase : 2 réglages d'affichage » (ancien : « Figer
+  lignes et colonnes, séparer les séries dans Metabase »). L'ancien titre listait deux noms de réglages sans dire à quoi
+  ils servent, et « séparer les séries » ne correspond pas au libellé à l'écran (« Empiler les séries »). Le nouveau
+  titre fait 75 caractères, au-delà de la règle des 70 (`controles.py` le signale) : titre choisi par l'utilisateur.
+- **Nouvelle place** : **Débutant, n° 12**, juste après la 11 « Personnaliser un graphique Metabase » (même geste roue
+  dentée → Affichage ; la 11 ne montre ni Figer, ni Empiler les séries en panneaux séparés) et juste avant le Tableau
+  croisé dynamique. Ses seuls prérequis sont Débutant (graphique en barres, n° 08 ; Personnaliser, n° 11).
+- **Renumérotations** : Débutant 12 → 25 deviennent 13 → 26 (26 vidéos) ; Intermédiaire 13 → 19 deviennent 12 → 18
+  (18 vidéos), vidéos et miniatures. Description réécrite (accroche sur le bénéfice, « Empiler les séries » distingué des
+  barres empilées) ; la Débutant 11 conseille maintenant cette vidéo, l'Intermédiaire 11 « Année sur l'autre » conseille
+  les Cartes géographiques ; renvois « (Débutant / Intermédiaire, n° …) », `pourquoi.json`, `renommages.json` et
+  `_refontes/titres_miniatures.json` mis à jour par
+  [`integration/deplacer_figer_debutant12.py`](integration/deplacer_figer_debutant12.py).
+- **Refait** : la miniature (pastille « Débutant », titre « Tableaux et graphiques / plus lisibles », même vignette
+  qu'avant) et **l'ouverture seule** de la vidéo (2,1 s de miniature + fondu 0,4 s vers la 1re image du contenu, à
+  2,50 s ; le reste de la vidéo, réencodé, est identique image pour image, son copié sans réencodage, même durée 1:10,
+  fin animée intacte). Aucune nouvelle prise, aucun crédit ElevenLabs.
+
 ## Playlists
 
 Les 56 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
@@ -116,8 +136,8 @@ sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 25 | 91:21 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 19 | 76:51 |
+| [1-debutant/](1-debutant/) | Débutant | 26 | 92:31 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 18 | 75:41 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
@@ -156,11 +176,11 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | Avant (`videos_fr/`) | Après (retouche) | Fichier actuel |
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
-| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [17 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/17%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [17 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [16 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/16%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
-| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [15 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/15%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Améliorations des visualisations | Figer les lignes et séparer les séries | [12 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/12%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) |
+| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [16 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/16%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [18 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/18%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [17 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/17%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
+| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [16 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/16%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Améliorations des visualisations | Figer les lignes et séparer les séries | [12 - Tableaux et graphiques plus lisibles dans Metabase - 2 réglages d'affichage](1-debutant/12%20-%20Tableaux%20et%20graphiques%20plus%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) |
 
 ## Contrôles faits
 

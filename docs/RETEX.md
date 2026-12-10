@@ -4437,3 +4437,27 @@ conflits rename/rename sur presque toute la playlist et des renvois faux même l
   une passe s'est trompée.
 - Pour la prochaine fois : quand plusieurs sessions touchent la même playlist, leur demander de **ne pas renuméroter**
   (seulement remplacer leur vidéo et décrire le déplacement voulu) et faire la renumérotation une seule fois à la fusion.
+
+## 93. Remplacer seulement l'ouverture d'une vidéo déjà habillée (10 décembre 2026)
+
+Cas : la vidéo « Figer lignes et colonnes » change de titre et de playlist (Intermédiaire 12 → Débutant 12) ; sa
+miniature d'ouverture porte l'ancien titre et la pastille « Intermédiaire », mais sa fin (clip animé) est bonne.
+Rehabiller toute la vidéo est refusé par `habiller.py` (garde-fou) et repartir d'une version non habillée ferait perdre
+les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les 2,5 premières secondes
+([README « Déplacement du 10 décembre 2026 »](../videos_fr_entreprise/README.md)).
+
+- **Où commence le contenu** : `habiller.py` fait miniature fixe 2,1 s, puis `xfade` 0,4 s vers la 1re image (figée
+  pendant le fondu) : le contenu commence à **2,50 s**, pas à 2,9 s (« 2,5 s + 0,4 s » de l'en-tête se lit à tort comme
+  une addition). Le vérifier sur l'écart image à image (96×54 gris) : nul jusqu'à 2,10 s, ≈ 7 par image de 2,13 à
+  2,50 s, puis l'image de 2,50 s.
+- **Vignette** : l'instant `vignette` de `habillage.json` se rapporte à la version **non habillée de l'époque** ; si la
+  vidéo a été recalée depuis (ici l'audit A4), il ne tombe plus sur la même image (41,14 s → 51,0 s dans la vidéo
+  habillée actuelle). Retrouver l'image en comparant la zone vignette de l'ancienne miniature à des miniatures
+  candidates (`habiller.miniature` sur quelques instants), puis vérifier côte à côte.
+- **Montage** (une commande) : `-loop 1 -t 2.5 -i mini.png -i video.mp4`,
+  `[1:v]trim=start=2.5,setpts=PTS-STARTPTS,…,tpad=start_duration=0.4:start_mode=clone[v]; [m][v]xfade=fade:duration=0.4:offset=2.1`,
+  `-map 1:a -c:a copy`, libx264 crf 17. Même nombre d'images, son identique au bit près (la miniature était déjà muette).
+- **Contrôles** : écart image par image avant / après (≤ 0,13 après 2,5 s, ≤ 0,07 sur la fin animée), images à 0,5 /
+  2,3 / 2,6 / 2,8 / 3,0 / 3,5 s, LUFS, puis `controles.py` (contrôle « miniature » : image à 1,0 s ≈ PNG).
+- **Renumérotation** : `generer_docs.py` corrige les liens mais pas les libellés « Débutant NN - » / « Intermédiaire NN - »
+  des tableaux de `RETOUCHES.md` : les recaler à la main.
