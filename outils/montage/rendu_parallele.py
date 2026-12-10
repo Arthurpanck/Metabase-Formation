@@ -22,7 +22,9 @@ ap.add_argument('--garder-segments', action='store_true')
 A = ap.parse_args()
 
 cfg = json.load(open(os.path.join(A.projet, 'config.json')))
-DUR, FPS = cfg['montage']['duree'], cfg['montage'].get('fps', 30)
+sys.path.insert(0, HERE)
+from coupes import duree_finale
+DUR, FPS = duree_finale(cfg), cfg['montage'].get('fps', 30)   # montage.coupes retirées (timeline finale)
 nframes = int(round(DUR * FPS))
 N = max(1, min(A.parts, nframes // FPS))
 bounds = [round(k * nframes / N) for k in range(N + 1)]          # en images entières

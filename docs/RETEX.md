@@ -1844,6 +1844,8 @@ ElevenLabs : 18 répliques en une prise (755 caractères lus), aucune régénér
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; mini-menu « Sample Database » → table au lieu des fenêtres « Pick your starting data » / « Pick data to join » (étape en plus, faite vite) ; accueil « Salut, Metabot » au lieu de « Greetings, Matthew » ; carte de fin en fondu au lieu de la coupe au noir ; pas de défilement de la page à l'affichage de l'aperçu (l'original masque « Filtre » / « Résumer ») ; silence de 3 s sur la carte de titre (l'original parle jusqu'à 6,3 s) ; défilement de la liste ≈ 0,3 s tôt à 49 s ; bouton « Mettre à jour » au bord droit du 8ᵉ zoom (caché par la bulle dans l'original).
+> **Déc. 2026** : vidéo remontée sans la démo de la constante « 1 = 1 » (52,2 s), voir §93.
+
 ## 47. « New in Metabase 56: Time grouping parameters in SQL » (046, 1 min 08) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Paramètres de regroupement temporel en SQL - FR (doublage Clémence).mp4`, 67,83 s (= original, à une image près), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
@@ -4437,3 +4439,31 @@ conflits rename/rename sur presque toute la playlist et des renvois faux même l
   une passe s'est trompée.
 - Pour la prochaine fois : quand plusieurs sessions touchent la même playlist, leur demander de **ne pas renuméroter**
   (seulement remplacer leur vidéo et décrire le déplacement voulu) et faire la renumérotation une seule fois à la fusion.
+
+## 93. Vidéo 048 remontée sans la démo de la constante « 1 = 1 » : coupe générique dans l'original (10 décembre 2026)
+
+Demande de l'utilisateur : la démo « 1 = 1 » de « Jointures avec des expressions personnalisées » (original ≈ 17 → 42 s : expression « 1 » à gauche, « 1 » à droite, « 1 = 1 : génial ! », puis clic sur les puces « 1 » pour revenir en arrière) est inutile et confuse ; garder seulement la vraie condition `concat([First Name], " ", [Last Name]) = People.Name`.
+Livrée : même fichier `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4`, **52,2 s** (78,0 − 25,8), 1080p, 30 i/s, -16,0 LUFS, Metabase 0.65.6.2 (fr), voix Clémence.
+
+### Pourquoi rejouer et pas couper l'ancienne vidéo
+Les puces « 1 » restent à l'écran jusqu'au remplacement de chaque côté, et le bouton de validation change (« Mettre à jour » sur une expression rouverte, « Terminé » sur une nouvelle) : une coupe dans la vidéo livrée aurait gardé des « 1 ». Nouveau déroulé rejoué : People choisi → liste Accounts ouverte d'office (survol Email, Plan, comme l'original à 17,75-18,9) → **coupe** → survol First Name / Last Name → « Expression personnalisée » → collage → « Terminé » → liste People ouverte d'office → « Name » → ▶ « Aperçu ». Le scénario vérifie l'éditeur vide à l'ouverture, la formule après le collage, le libellé « Terminé » et la condition finale (« Expression personnalisée = Name », aucun « 1 »).
+
+### Outil générique : `montage.coupes` (`outils/montage/coupes.py`)
+Aucun outil ne savait retirer un intervalle de l'original (`remonter.py` / `retoucher.py` travaillent sur des vidéos déjà rendues). Ajout : `config.json > montage.coupes = [[a, b], …]` en secondes d'**origine**. Tous les instants du projet restent ceux de l'original (règle « instants = vidéo d'origine » intacte) ; chaque outil convertit :
+- `moteur.js` : `at(t)` et `recaler(t)` attendent l'instant **final** de t (la prise ne reste pas 26 s immobile) ; les anchors gardent l'instant d'origine ; avertissement si une ancre tombe dans une coupe. Dans le scénario, `await at(a); anchor(a); anchor(b);` marque le point de coupe ;
+- `composer.py` : l'image i montre l'instant d'origine `vers_origine(i/30)` (zooms, cartes, intro, fondu de fin inchangés, en instants d'origine) ; durée = `duree` − coupes ; `--debut/--fin`, `--audio`, `--ass` sur la timeline finale ; `rendu_parallele.py` découpe la durée finale ;
+- `assembler_voix.py` et `sous_titres.py` : t d'origine → t final (config.json voisin du script) ;
+- `glossaire.py verifier` : ignore la voix EN des passages coupés (sinon « Custom Expression », dit à 22 s dans la partie coupée, était rattaché à la réplique précédant la coupe → 1 bloquant à tort) ;
+- `comparer.py --projet` : l'original est lu privé de ses coupes, les planches sont alignées sur la vidéo finale (contrôle fait : chaque action tombe sur celle de l'original coupé).
+Choix de la coupe : après le dernier zoom conservé avant (Z3, fin 16,7) et la dernière voix utile (« Next for our join conditions », 16,4-18,5), avant le premier geste conservé après (survol de First Name, départ 44,9) et le zoom Z7 (45,2) : [18,8 ; 44,6]. Zooms Z4-Z6 supprimés (dans la coupe). L'image au point de coupe est continue (curseur immobile sur « Plan »).
+
+### Voix : 1 seule réplique générée
+Les clips de nov. 2026 n'étaient plus dans `travail/` : les 10 répliques gardées ont été **découpées dans la piste audio de la vidéo livrée** (silences à -45 dB, marge 30 ms ; champ `clip_repris` de `script_fr.json`), 0 crédit. Réutilisations : « Je choisis « Expression personnalisée ». » (ancienne 6, sans le « encore » de l'ancienne 14) et « Et côté « People », une colonne « Name » : je la prends. » (ancienne 11, posée après « Terminé »). Seule nouvelle réplique : « Pour la condition de jointure, côté « Accounts », » (46 caractères, `eleven_v4`, voix `i21CEl4V2LyRfaESBSjO`, une prise, `generer_voix_api.py --seul 5`). Compteur ElevenLabs 119 641 → 119 661 (+20, relevé quelques minutes après ; mise à jour différée) sur 131 000. Décalage max 0,10 s ; transcription `small` : tout le texte, dans l'ordre.
+Supprimées : « disons une constante », « Je tape 1, puis Terminé », « À droite aussi : Expression personnalisée, 1 », « 1 = 1 : génial ! », « Mais ici, je clique sur ce 1, je reviens », « À gauche, je reviens à Accounts », « Donc, encore une Expression personnalisée », « Mettre à jour : voilà notre condition ».
+
+### Temps
+≈ 1 h 05 en tout (principal seul, Opus 5.5, effort de la session ; pas de sous-agent : une seule scène déjà écrite, une réplique) : lecture des consignes 5 min ; image Metabase 0.65.6.2 (miroir en quota dépassé au 1er essai d'`installer.sh`, réussi par `docker pull` du tag) et configuration ≈ 6 min en parallèle de l'outil de coupe ; scénario : `--debug --explore` TERMINÉ du premier coup, 2ᵉ `--debug` OK ; prise 45 s (retard max 0,83 s) ; rendu complet 2 min 12 ; contrôles (planches `comparer.py --projet`, images au point de coupe et au choix de « Name », LUFS, transcription).
+
+### Reste imparfait
+Mêmes écarts que §46 (pas de face cam, mini-menu « Sample Database », carte de fin en fondu…) ; « Name » choisi sans zoom (dans l'original, Z6 cadrait ce choix, qui tombe dans la coupe) ; la version « formation en entreprise » dérivée de 048 (`videos_fr_entreprise/`, Intermédiaire 06) n'a **pas** été refaite et contient encore la démo « 1 = 1 ».
+

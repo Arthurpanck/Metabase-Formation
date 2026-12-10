@@ -156,10 +156,17 @@ def verifier(a, G):
     # accepte script_fr.json {repliques:[{t,texte}]} ou sous_titres_fr.json {sous_titres:[[debut,fin,texte]]}
     rep = d['repliques'] if 'repliques' in d else [{'t': x[0], 'texte': x[2]} for x in d['sous_titres']]
     segs = charger_transcription(a.transcription, par_mot=True)
+    # montage.coupes du projet (outils/montage/coupes.py) : la voix d'origine des passages coupés n'a pas d'équivalent FR
+    sys.path.insert(0, os.path.join(RACINE, 'outils', 'montage'))
+    from coupes import lire_projet
+    coupes = lire_projet(os.path.dirname(os.path.abspath(a.script)))
+    if coupes:
+        segs = [x for x in segs if not any(c0 <= x[0] < c1 for c0, c1 in coupes)]
     ecran = texte_ecran(a.ecran) if a.ecran else None
     ecran_n = {norm(s): s for s in ecran} if ecran else {}
     lignes, bloquants = [f'# Vérification terminologique (glossaire Metabase {G.version})', ''], 0
     if ecran is not None: lignes += [f'Libellés captés à l\'écran : {len(ecran)} (dossier {a.ecran})', '']
+    if coupes: lignes += [f'Coupes de l\'original ignorées (voix EN retirée) : {coupes}', '']
     lignes += ['| t | terme EN (voix) | officiel FR | dans le script ? | à l\'écran ? | conseil |', '|---|---|---|---|---|---|']
     for i, r in enumerate(rep):
         t0, t1 = r['t'], rep[i + 1]['t'] if i + 1 < len(rep) else 1e9

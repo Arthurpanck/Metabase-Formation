@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """Génère .ass (incrustation, style « boîte noire, texte blanc » de l'original) et .srt depuis un JSON.
 Usage : python3 sous_titres.py projets/X/sous_titres_fr.json sortie.ass sortie.srt [--taille 56]
+Coupes (montage.coupes du config.json voisin, voir coupes.py) : les instants du JSON sont ceux de l'ORIGINAL et sont
+convertis sur la timeline finale ; un sous-titre entièrement dans une coupe est retiré.
 """
-import json, sys
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coupes import lire_projet, vers_final
 src, ass_path, srt_path = sys.argv[1:4]
 taille = int(sys.argv[sys.argv.index('--taille') + 1]) if '--taille' in sys.argv else 56
 SUBS = json.load(open(src))['sous_titres']
+COUPES = lire_projet(os.path.dirname(os.path.abspath(src)))
+if COUPES:
+    SUBS = [[vers_final(a, COUPES), vers_final(b, COUPES), t] for a, b, t in SUBS]
+    SUBS = [s_ for s_ in SUBS if s_[1] - s_[0] > 0.05]
 def ts(t, srt=False):
     h, m, s = int(t // 3600), int(t % 3600 // 60), t % 60
     return f"{h:02d}:{m:02d}:{int(s):02d},{int(round((s - int(s)) * 1000)):03d}" if srt else f"{h}:{m:02d}:{s:05.2f}"
