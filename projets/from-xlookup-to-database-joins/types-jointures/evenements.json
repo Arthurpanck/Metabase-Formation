@@ -1,0 +1,412 @@
+{
+ "_doc": "nom: [id de la réplique, regex du mot (début) | null (début de la réplique) | 'fin', décalage s] ; E = motion design (anim/types.html), D = gestes de la démo (scenes.js)",
+ "E": {
+  "feuilles": [
+   "p01",
+   null,
+   -0.45
+  ],
+  "liens": [
+   "p01",
+   "commande",
+   0
+  ],
+  "titre": [
+   "p01",
+   "^tout",
+   0
+  ],
+  "venns": [
+   "p01",
+   "^type",
+   0
+  ],
+  "titre_out": [
+   "p02",
+   null,
+   -0.3
+  ],
+  "cmd11": [
+   "p02",
+   "11ème|onzième",
+   0
+  ],
+  "cercle11": [
+   "p02",
+   "^11$",
+   0
+  ],
+  "pointille": [
+   "p02",
+   "^11$",
+   0.4
+  ],
+  "question": [
+   "p02",
+   "existe",
+   0
+  ],
+  "p1": [
+   "p03",
+   "^1,?$",
+   0
+  ],
+  "p3": [
+   "p03",
+   "^3$",
+   0
+  ],
+  "p10": [
+   "p03",
+   "^10$",
+   0
+  ],
+  "pulse_liens": [
+   "p03",
+   "jamais",
+   0
+  ],
+  "gauche": [
+   "p04",
+   null,
+   0
+  ],
+  "sql_g": [
+   "p04",
+   "left",
+   0
+  ],
+  "cadre_cmd": [
+   "p04",
+   "toute",
+   0
+  ],
+  "estompe_prod": [
+   "p04",
+   "table",
+   0.3
+  ],
+  "pulse_g": [
+   "p04",
+   "commandes",
+   0
+  ],
+  "gauche_res": [
+   "p05",
+   null,
+   -0.2
+  ],
+  "gauche_11": [
+   "p05",
+   "figure",
+   0
+  ],
+  "gauche_vides": [
+   "p05",
+   "^sans",
+   0
+  ],
+  "gauche_compte": [
+   "p05",
+   "lignes",
+   -0.3
+  ],
+  "interne": [
+   "p06",
+   null,
+   0
+  ],
+  "estompe11": [
+   "p06",
+   "garde",
+   0
+  ],
+  "pulse_inter": [
+   "p06",
+   "correspond",
+   0
+  ],
+  "interne_out11": [
+   "p06",
+   "^10$",
+   0
+  ],
+  "interne_compte": [
+   "p06",
+   "lignes",
+   -0.2
+  ],
+  "croix11": [
+   "p06",
+   "commande",
+   0
+  ],
+  "droite": [
+   "p07",
+   null,
+   0
+  ],
+  "flip_d": [
+   "p07",
+   "inverse",
+   0
+  ],
+  "cadre_prod": [
+   "p07",
+   "toute",
+   0
+  ],
+  "pulse_d": [
+   "p07",
+   "produits",
+   0
+  ],
+  "droite_reorder": [
+   "p08",
+   null,
+   -0.3
+  ],
+  "droite_p1": [
+   "p08",
+   "^1,?$",
+   0
+  ],
+  "droite_p3": [
+   "p08",
+   "^3$",
+   0
+  ],
+  "droite_p10": [
+   "p08",
+   "^10$",
+   0
+  ],
+  "droite_vides": [
+   "p08",
+   "^sans",
+   0
+  ],
+  "croix11b": [
+   "p08",
+   "^11$",
+   -0.3
+  ],
+  "droite_compte": [
+   "p08",
+   "lignes",
+   -0.3
+  ],
+  "complete": [
+   "p09",
+   null,
+   0
+  ],
+  "cadre_cmd2": [
+   "p09",
+   "complète",
+   0
+  ],
+  "complete_11": [
+   "p09",
+   "^tout",
+   0
+  ],
+  "complete_compte": [
+   "p09",
+   "lignes",
+   -0.3
+  ],
+  "repere": [
+   "p10",
+   null,
+   -0.5
+  ],
+  "garder": [
+   "p10",
+   "^que",
+   0
+  ],
+  "rep1": [
+   "p10",
+   "toutes",
+   0
+  ],
+  "pulse_r1": [
+   "p10",
+   "gauche",
+   0
+  ],
+  "defaut": [
+   "p10",
+   "défaut",
+   0
+  ],
+  "rep2": [
+   "p11",
+   null,
+   0
+  ],
+  "pulse_r2": [
+   "p11",
+   "interne",
+   0
+  ],
+  "rep3": [
+   "p11",
+   "^tous",
+   0
+  ],
+  "pulse_r3": [
+   "p11",
+   "droite",
+   0
+  ],
+  "rep4": [
+   "p12",
+   null,
+   0.1
+  ],
+  "pulse_r4": [
+   "p12",
+   "externe",
+   0
+  ],
+  "rep_tous": [
+   "p12",
+   "fin",
+   0.3
+  ],
+  "rx": [
+   "p20",
+   null,
+   -0.35
+  ],
+  "rx_mot": [
+   "p20",
+   "recherche",
+   0
+  ],
+  "rx_na": [
+   "p20",
+   "comporte",
+   -0.2
+  ],
+  "rx_egal": [
+   "p20",
+   "comme",
+   0
+  ],
+  "rx_gauche": [
+   "p20",
+   "jointure",
+   0
+  ],
+  "repere_fin": [
+   "p13",
+   null,
+   -0.5
+  ]
+ },
+ "D": {
+  "debut": [
+   "p13",
+   null,
+   -0.6
+  ],
+  "visu_gauche": [
+   "p13",
+   "visualis",
+   -0.3
+  ],
+  "survol_11": [
+   "p14",
+   "commande",
+   0.1
+  ],
+  "glisse_11": [
+   "p14",
+   "prix",
+   0
+  ],
+  "editeur1": [
+   "p15",
+   "éditeur",
+   -0.3
+  ],
+  "survol_venn1": [
+   "p15",
+   "icône",
+   1.6
+  ],
+  "menu1": [
+   "p15",
+   "jointure",
+   -0.3
+  ],
+  "survol_complete": [
+   "p16",
+   "externe",
+   0
+  ],
+  "interne": [
+   "p16",
+   "interne",
+   -0.4
+  ],
+  "visu_interne": [
+   "p17",
+   "visualis",
+   -0.3
+  ],
+  "survol_10": [
+   "p17",
+   "disparu",
+   -0.6
+  ],
+  "editeur2": [
+   "p18",
+   "éditeur",
+   -0.3
+  ],
+  "menu2": [
+   "p18",
+   "rouvre",
+   1.3
+  ],
+  "droite": [
+   "p18",
+   "droite",
+   -0.6
+  ],
+  "visu_droite": [
+   "p19",
+   "visualis",
+   -0.2
+  ],
+  "ligne1": [
+   "p19",
+   "^1,?$",
+   0
+  ],
+  "ligne3": [
+   "p19",
+   "^3$",
+   0
+  ],
+  "ligne13": [
+   "p19",
+   "^10$",
+   0.2
+  ],
+  "glisse_13": [
+   "p19",
+   "commande",
+   0.4
+  ],
+  "fin": [
+   "p19",
+   "fin",
+   0.8
+  ]
+ }
+}

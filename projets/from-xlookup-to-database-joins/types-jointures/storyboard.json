@@ -1,0 +1,146 @@
+{
+ "_doc": "Storyboard minimal (création sans vidéo d'origine) pour glossaire.py verifier / contexte_ecran.py : une phrase par réplique de script_fr.json, même id et même t ; texte_en = intention en anglais avec les libellés officiels anglais.",
+ "duree": 141.85,
+ "phrases": [
+  {
+   "id": "p01",
+   "t": 0.45,
+   "fin": 4.706,
+   "texte_en": "But what if an order can't find its product? It depends on the join type.",
+   "texte_fr": "Mais si une commande ne trouve pas son produit ? Tout dépend du type de jointure."
+  },
+  {
+   "id": "p02",
+   "t": 5.206,
+   "fin": 9.182,
+   "texte_en": "Let's add an eleventh order, for a product 11 that doesn't exist.",
+   "texte_fr": "Ajoutons une onzième commande, pour un produit 11 qui n'existe pas."
+  },
+  {
+   "id": "p03",
+   "t": 9.782,
+   "fin": 14.508,
+   "texte_en": "Conversely, products 1, 3 and 10 were never ordered.",
+   "texte_fr": "À l'inverse, les produits 1, 3 et 10 n'ont jamais été commandés."
+  },
+  {
+   "id": "p04",
+   "t": 15.308,
+   "fin": 22.088,
+   "texte_en": "A Left outer join, our LEFT JOIN, keeps the whole left table, here the orders.",
+   "texte_fr": "La jointure externe gauche, notre LEFT JOIN, garde toute la table de gauche, ici les commandes."
+  },
+  {
+   "id": "p05",
+   "t": 22.488,
+   "fin": 27.657,
+   "texte_en": "Order 11 is there, but with no name or price: we get 11 rows.",
+   "texte_fr": "La commande 11 y figure, mais sans nom ni prix : on obtient 11 lignes."
+  },
+  {
+   "id": "p06",
+   "t": 28.457,
+   "fin": 34.464,
+   "texte_en": "An Inner join only keeps what matches on both sides: 10 rows, without order 11.",
+   "texte_fr": "La jointure interne ne garde que ce qui correspond des deux côtés : 10 lignes, sans la commande 11."
+  },
+  {
+   "id": "p07",
+   "t": 35.364,
+   "fin": 40.95,
+   "texte_en": "A Right outer join does the opposite: it keeps the whole right table, the products.",
+   "texte_fr": "La jointure externe droite fait l'inverse : elle garde toute la table de droite, les produits."
+  },
+  {
+   "id": "p08",
+   "t": 41.35,
+   "fin": 48.616,
+   "texte_en": "Products 1, 3 and 10 are added, with no order; order 11 stays out: 13 rows.",
+   "texte_fr": "Les produits 1, 3 et 10 s'ajoutent, sans commande ; la commande 11 reste exclue : 13 lignes."
+  },
+  {
+   "id": "p09",
+   "t": 49.516,
+   "fin": 55.035,
+   "texte_en": "Finally, a Full outer join keeps everything, from both sides: 14 rows.",
+   "texte_fr": "Enfin, la jointure externe complète garde tout, des deux côtés : 14 lignes."
+  },
+  {
+   "id": "p10",
+   "t": 56.035,
+   "fin": 62.469,
+   "texte_en": "To choose: what do you want to keep? All the orders? Left outer join, the default.",
+   "texte_fr": "Pour choisir : que voulez-vous garder ? Toutes les commandes ? Jointure externe gauche, le type par défaut."
+  },
+  {
+   "id": "p11",
+   "t": 62.969,
+   "fin": 68.892,
+   "texte_en": "Only complete rows? Inner join. All the products? Right outer join.",
+   "texte_fr": "Seulement les lignes complètes ? Jointure interne. Tous les produits ? Jointure externe droite."
+  },
+  {
+   "id": "p12",
+   "t": 69.392,
+   "fin": 73.455,
+   "texte_en": "And everything, to compare both tables? Full outer join.",
+   "texte_fr": "Et tout, pour comparer les deux tables ? Jointure externe complète."
+  },
+  {
+   "id": "p13",
+   "t": 74.555,
+   "fin": 80.024,
+   "texte_en": "In Metabase, we added the same order 11. We click Visualize.",
+   "texte_fr": "Dans Metabase, nous avons ajouté la même commande 11. On clique sur « Visualiser »."
+  },
+  {
+   "id": "p14",
+   "t": 81.024,
+   "fin": 87.788,
+   "texte_en": "Left outer join: 11 rows. Order 11 comes last, with no price and no total.",
+   "texte_fr": "Jointure externe gauche : 11 lignes. La commande 11 arrive en dernier, sans prix ni total."
+  },
+  {
+   "id": "p15",
+   "t": 88.688,
+   "fin": 94.09,
+   "texte_en": "Back to the Editor: the icon between the two tables is used to Change join type.",
+   "texte_fr": "Revenons à l'éditeur : l'icône entre les deux tables sert à « Changer le type de jointure »."
+  },
+  {
+   "id": "p16",
+   "t": 94.39,
+   "fin": 100.594,
+   "texte_en": "The menu offers all four types, including full outer. Let's pick Inner join.",
+   "texte_fr": "Le menu propose les quatre types, y compris l'externe complète. Choisissons « Jointure interne »."
+  },
+  {
+   "id": "p17",
+   "t": 101.294,
+   "fin": 107.051,
+   "texte_en": "Click Visualize: 10 rows, all complete. Order 11 is gone.",
+   "texte_fr": "Un clic sur « Visualiser » : 10 lignes, toutes complètes. La commande 11 a disparu."
+  },
+  {
+   "id": "p18",
+   "t": 107.851,
+   "fin": 114.118,
+   "texte_en": "Back to the Editor: we reopen the menu and this time pick Right outer join.",
+   "texte_fr": "Retour à l'éditeur : on rouvre le menu, et cette fois, on choisit « Jointure externe droite »."
+  },
+  {
+   "id": "p19",
+   "t": 114.918,
+   "fin": 122.368,
+   "texte_en": "Then Visualize: 13 rows. Products 1, 3 and 10 are there, with no order and no total.",
+   "texte_fr": "Puis « Visualiser » : 13 lignes. Les produits 1, 3 et 10 sont là, sans commande ni total."
+  },
+  {
+   "id": "p20",
+   "t": 123.368,
+   "fin": 127.848,
+   "texte_en": "Basically, XLOOKUP behaves like a Left outer join.",
+   "texte_fr": "Au fond, RECHERCHEX se comporte comme une jointure externe gauche."
+  }
+ ]
+}

@@ -13,8 +13,8 @@
    "dossier": "2-intermediaire",
    "description": "Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.",
    "nombre": 20,
-   "duree_s": 4566.38,
-   "duree": "76:06"
+   "duree_s": 4688.18,
+   "duree": "78:08"
   },
   {
    "playlist": "Avancé",
@@ -753,15 +753,15 @@
    "rang": 5,
    "fichier": "2-intermediaire/05 - Comprendre ce qu'est une jointure - de RECHERCHEX à la base de données.mp4",
    "titre": "Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données",
-   "description": "Vous savez faire un RECHERCHEX ? Vous savez déjà ce qu'est une jointure. Voyez-la dans l'éditeur Metabase, puis en SQL.\n\nDans cette vidéo :\n• Comment RECHERCHEX relie deux feuilles\n• La jointure : le même principe, sur toute la table\n• Joindre deux tables dans l'éditeur Metabase et calculer un total\n• La même jointure en SQL : LEFT JOIN\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Jointure sur une expression personnalisée dans Metabase » (Intermédiaire, n° 06)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Excel #Jointure #SQL",
+   "description": "Vous savez faire un RECHERCHEX ? Vous savez déjà ce qu'est une jointure. Voyez-la dans l'éditeur Metabase et en SQL, puis découvrez les types de jointure et lequel choisir.\n\nDans cette vidéo :\n• Comment RECHERCHEX relie deux feuilles\n• La jointure : le même principe, sur toute la table\n• Joindre deux tables dans l'éditeur Metabase et calculer un total\n• La même jointure en SQL : LEFT JOIN\n• Les types de jointure : externe gauche, interne, externe droite, externe complète\n• Lignes sans correspondance : ce que chaque type garde et ce qui reste vide\n• Changer le type de jointure dans l'éditeur Metabase et comparer les résultats\n• Quelle jointure choisir selon ce que vous voulez garder\n\nÀ voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)\nVidéo suivante conseillée : « Jointure sur une expression personnalisée dans Metabase » (Intermédiaire, n° 06)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/join\n\n#Metabase #Excel #Jointure #SQL",
    "hashtags": [
     "#Metabase",
     "#Excel",
     "#Jointure",
     "#SQL"
    ],
-   "duree_s": 210.5,
-   "duree": "3:30",
+   "duree_s": 337.6,
+   "duree": "5:38",
    "ancien_nom": "De RECHERCHEX aux jointures - FR (doublage Clémence).mp4",
    "slug": "from-xlookup-to-database-joins",
    "documentation": [
@@ -771,7 +771,7 @@
     "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
    ],
    "pro_enterprise": false,
-   "refonte": "_refontes/from-xlookup-to-database-joins-retouche/"
+   "refonte": "_refontes/types-de-jointures/"
   },
   {
    "playlist": "Intermédiaire",

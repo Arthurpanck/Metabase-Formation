@@ -1,0 +1,150 @@
+{
+ "_doc": "Section « types de jointure » de « 05 - Comprendre ce qu'est une jointure ». Texte écrit par le traducteur voyant (captures travail/tj/ecran). transition : remplace « Il existe d'autres jointures ; celle-ci est une jointure externe gauche. » (créneau 173,16-178,94 s du script principal). t = estimation cumulée (s) depuis le début de la section, durée = caractères lus / 13 + 0,55 s ; à recaler après la voix (Whisper par mot).",
+ "transition": {
+  "texte": "C'est une jointure externe gauche ; nous verrons les autres ensuite."
+ },
+ "repliques": [
+  {
+   "id": "p01",
+   "partie": "motion",
+   "texte": "Mais si une commande ne trouve pas son produit ? Tout dépend du type de jointure.",
+   "t": 0.45,
+   "apres": 0.5
+  },
+  {
+   "id": "p02",
+   "partie": "motion",
+   "texte": "Ajoutons une onzième commande, pour un produit 11 qui n'existe pas.",
+   "t": 5.206,
+   "apres": 0.6
+  },
+  {
+   "id": "p03",
+   "partie": "motion",
+   "texte": "À l'inverse, les produits 1, 3 et 10 n'ont jamais été commandés.",
+   "t": 9.782,
+   "apres": 0.8
+  },
+  {
+   "id": "p04",
+   "partie": "motion",
+   "texte": "La jointure externe gauche, notre LEFT JOIN, garde toute la table de gauche, ici les commandes.",
+   "texte_oral": "La jointure externe gauche, notre left join, garde toute la table de gauche, ici les commandes.",
+   "t": 15.308,
+   "apres": 0.4
+  },
+  {
+   "id": "p05",
+   "partie": "motion",
+   "texte": "La commande 11 y figure, mais sans nom ni prix : on obtient 11 lignes.",
+   "t": 22.488,
+   "apres": 0.8
+  },
+  {
+   "id": "p06",
+   "partie": "motion",
+   "texte": "La jointure interne ne garde que ce qui correspond des deux côtés : 10 lignes, sans la commande 11.",
+   "t": 28.457,
+   "apres": 0.9
+  },
+  {
+   "id": "p07",
+   "partie": "motion",
+   "texte": "La jointure externe droite fait l'inverse : elle garde toute la table de droite, les produits.",
+   "t": 35.364,
+   "apres": 0.4
+  },
+  {
+   "id": "p08",
+   "partie": "motion",
+   "texte": "Les produits 1, 3 et 10 s'ajoutent, sans commande ; la commande 11 reste exclue : 13 lignes.",
+   "t": 41.35,
+   "apres": 0.9
+  },
+  {
+   "id": "p09",
+   "partie": "motion",
+   "texte": "Enfin, la jointure externe complète garde tout, des deux côtés : 14 lignes.",
+   "t": 49.516,
+   "apres": 1.0
+  },
+  {
+   "id": "p10",
+   "partie": "motion",
+   "texte": "Pour choisir : que voulez-vous garder ? Toutes les commandes ? Jointure externe gauche, le type par défaut.",
+   "t": 56.035,
+   "apres": 0.5
+  },
+  {
+   "id": "p11",
+   "partie": "motion",
+   "texte": "Seulement les lignes complètes ? Jointure interne. Tous les produits ? Jointure externe droite.",
+   "t": 62.969,
+   "apres": 0.5
+  },
+  {
+   "id": "p12",
+   "partie": "motion",
+   "texte": "Et tout, pour comparer les deux tables ? Jointure externe complète.",
+   "t": 69.392,
+   "apres": 1.1
+  },
+  {
+   "id": "p13",
+   "partie": "metabase",
+   "texte": "Dans Metabase, nous avons ajouté la même commande 11. On clique sur « Visualiser ».",
+   "t": 74.555,
+   "apres": 1.0
+  },
+  {
+   "id": "p14",
+   "partie": "metabase",
+   "texte": "Jointure externe gauche : 11 lignes. La commande 11 arrive en dernier, sans prix ni total.",
+   "t": 81.024,
+   "apres": 0.9
+  },
+  {
+   "id": "p15",
+   "partie": "metabase",
+   "texte": "Revenons à l'éditeur : l'icône entre les deux tables sert à « Changer le type de jointure ».",
+   "t": 88.688,
+   "apres": 0.3
+  },
+  {
+   "id": "p16",
+   "partie": "metabase",
+   "texte": "Le menu propose les quatre types, y compris l'externe complète. Choisissons « Jointure interne ».",
+   "t": 94.39,
+   "apres": 0.7
+  },
+  {
+   "id": "p17",
+   "partie": "metabase",
+   "texte": "Un clic sur « Visualiser » : 10 lignes, toutes complètes. La commande 11 a disparu.",
+   "t": 101.294,
+   "apres": 0.8
+  },
+  {
+   "id": "p18",
+   "partie": "metabase",
+   "texte": "Retour à l'éditeur : on rouvre le menu, et cette fois, on choisit « Jointure externe droite ».",
+   "t": 107.851,
+   "apres": 0.8
+  },
+  {
+   "id": "p19",
+   "partie": "metabase",
+   "texte": "Puis « Visualiser » : 13 lignes. Les produits 1, 3 et 10 sont là, sans commande ni total.",
+   "t": 114.918,
+   "apres": 1.0
+  },
+  {
+   "id": "p20",
+   "partie": "motion",
+   "texte": "Au fond, RECHERCHEX se comporte comme une jointure externe gauche.",
+   "texte_oral": "Au fond, recherche X se comporte comme une jointure externe gauche.",
+   "t": 123.368,
+   "apres": 1.1
+  }
+ ]
+}

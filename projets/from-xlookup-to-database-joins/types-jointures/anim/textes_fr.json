@@ -1,0 +1,23 @@
+{
+ "titre": "Les types de jointure",
+ "commandes": "Commandes",
+ "produits": "Produits",
+ "resultat": "Résultat de la jointure",
+ "c_cmd": ["ID commande", "ID produit", "Quantité"],
+ "c_prod": ["ID produit", "Nom", "Prix"],
+ "c_res": ["ID commande", "ID produit", "Quantité", "Nom", "Prix"],
+ "bulle11": "Produit 11 introuvable",
+ "bulle_jamais": "Jamais commandés",
+ "repere": "Quelle jointure choisir ?",
+ "garder": "Que voulez-vous garder ?",
+ "defaut": "par défaut",
+ "totaux": "Totaux des commandes",
+ "c_tot": ["ID commande", "Coût unitaire", "Total commande"],
+ "na": "#N/A",
+ "types": {
+  "gauche": {"nom": "Jointure externe gauche", "sql": "LEFT JOIN", "besoin": "Toutes les commandes"},
+  "interne": {"nom": "Jointure interne", "sql": "INNER JOIN", "besoin": "Seulement les lignes complètes"},
+  "droite": {"nom": "Jointure externe droite", "sql": "RIGHT JOIN", "besoin": "Tous les produits"},
+  "complete": {"nom": "Jointure externe complète", "sql": "FULL JOIN", "besoin": "Tout, pour comparer les deux tables"}
+ }
+}

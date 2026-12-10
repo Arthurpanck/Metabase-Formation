@@ -1,0 +1,98 @@
+{
+ "titre": "Types de jointure (section ajoutée à « De RECHERCHEX aux jointures »)",
+ "source": null,
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "montage": {
+  "duree": 129.248,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "fondu_fin": [
+   134.248,
+   135.248
+  ],
+  "zooms": [
+   [
+    83.024,
+    83.924,
+    86.924,
+    87.724,
+    520,
+    400,
+    1.5
+   ],
+   [
+    93.128,
+    93.928,
+    100.19,
+    100.99,
+    420,
+    430,
+    1.7
+   ],
+   [
+    103.134,
+    103.934,
+    105.914,
+    106.714,
+    520,
+    400,
+    1.5
+   ],
+   [
+    111.471,
+    112.271,
+    113.631,
+    114.431,
+    420,
+    430,
+    1.7
+   ],
+   [
+    116.798,
+    117.698,
+    123.218,
+    123.318,
+    520,
+    390,
+    1.5
+   ]
+  ],
+  "plans_originaux": [
+   {
+    "debut": 0,
+    "fin": 73.955,
+    "fondu_entree": 0,
+    "fondu": 0,
+    "decalage": 0,
+    "source": "travail/tj/motion1.mp4"
+   },
+   {
+    "debut": 123.018,
+    "fin": 129.248,
+    "fondu_entree": 0,
+    "fondu": 0,
+    "decalage": -122.818,
+    "source": "travail/tj/motion2.mp4"
+   }
+  ],
+  "cartes": [],
+  "_doc": "écrit par montage.py (temps.json) : zooms en px CSS ; motion design = plans_originaux (anim/rendre.js), coupes franches ; pas de fondu de fin (la section est insérée dans la vidéo livrée)"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ }
+}
