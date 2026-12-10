@@ -2,228 +2,218 @@
  "_doc": "[debut, fin, texte] en secondes sur la vidéo finale ; outils_projet/sous_titres.py ; mêmes mots que script_fr.json.",
  "sous_titres": [
   [
-   0.8,
-   3.68,
+   0.6,
+   3.11,
    "Dans Metabase, chaque colonne a un type."
   ],
   [
-   3.72,
-   8.42,
-   "C’est lui qui décide des filtres\\Nproposés, des calculs possibles,"
+   3.15,
+   5.79,
+   "C’est lui qui décide des filtres proposés,"
   ],
   [
-   8.46,
-   12.5,
-   "du graphique choisi,\\Net même de l’affichage des valeurs."
+   5.83,
+   9.62,
+   "des calculs possibles, du graphique,\\Net même de l’affichage."
   ],
   [
-   13.04,
-   15.69,
+   10.36,
+   12.52,
    "En fait, une colonne a deux types :"
   ],
   [
-   15.73,
-   19.07,
-   "son type de données,\\Net son type sémantique."
+   12.56,
+   16.72,
+   "son type de données et son type\\Nsémantique. Voyons-les tour à tour."
   ],
   [
-   19.11,
-   21.38,
-   "Voyons-les l’un après l’autre."
-  ],
-  [
-   22.57,
-   25.45,
+   17.86,
+   20.74,
    "Le type de données vient de votre base :"
   ],
   [
+   20.78,
+   25.05,
+   "texte, nombre, date, ou booléen,\\Nc’est-à-dire vrai ou faux."
+  ],
+  [
    25.49,
-   30.7,
-   "du texte, un nombre, une date,\\Nou un booléen, c’est-à-dire vrai ou faux."
+   27.86,
+   "Une icône le montre\\Ndevant chaque colonne :"
   ],
   [
-   31.24,
-   35.28,
-   "Metabase le montre par une\\Nicône devant chaque colonne :"
-  ],
-  [
-   35.32,
-   39.37,
+   27.9,
+   30.99,
    "un dièse pour les nombres,\\Nun calendrier pour les dates."
   ],
   [
-   39.91,
-   43.68,
+   31.43,
+   35.36,
    "Et il adapte le filtre.\\NSur un nombre, comme Total :"
   ],
   [
-   43.72,
-   46.69,
+   35.4,
+   38.49,
    "« Entre », avec un minimum et un maximum."
   ],
   [
-   47.23,
-   51.79,
+   38.93,
+   42.94,
    "Sur une date : des raccourcis,\\Ncomme les « 30 derniers jours »."
   ],
   [
-   52.33,
-   55.37,
+   43.38,
+   46.0,
    "Sur un texte, comme l’e-mail d’un compte :"
   ],
   [
-   55.41,
-   59.1,
+   46.04,
+   49.22,
    "« Contient », « Commence par »,\\N« Se termine par »…"
   ],
   [
-   59.64,
-   64.05,
+   49.78,
+   53.12,
    "Et sur un booléen :\\Nsimplement « Vrai » ou « Faux »."
   ],
   [
-   65.24,
-   68.49,
+   54.58,
+   57.07,
    "Le type de données décide\\Naussi des calculs :"
   ],
   [
-   68.53,
-   72.3,
+   57.11,
+   59.99,
    "« Somme de » ne propose que\\Ndes colonnes numériques."
   ],
   [
-   72.84,
-   75.52,
+   60.98,
+   63.57,
    "Pour regrouper, une date se découpe :"
   ],
   [
-   75.56,
-   78.9,
+   63.61,
+   66.83,
    "par jour, par semaine,\\Npar mois, ou par année."
   ],
   [
-   79.44,
-   83.71,
+   67.28,
+   70.29,
    "Et regroupée par mois,\\Nelle donne d’emblée une courbe."
   ],
   [
-   84.9,
-   89.02,
+   72.17,
+   76.02,
    "Le type sémantique, lui,\\Ndit ce que contient la colonne :"
   ],
   [
-   89.06,
-   92.6,
+   76.06,
+   79.36,
    "un montant, un e-mail,\\Nune ville, un identifiant…"
   ],
   [
-   93.14,
-   97.87,
+   79.8,
+   84.45,
    "Il change l’affichage. Discount\\Nest une remise, donc un montant :"
   ],
   [
-   97.91,
-   99.92,
+   84.49,
+   86.46,
    "son en-tête porte le dollar."
   ],
   [
-   100.46,
-   106.9,
-   "Product ID est une clé étrangère,\\Ncomme l’indique son en-tête au survol."
+   87.1,
+   91.76,
+   "Product ID est une clé étrangère :\\Nson en-tête l’indique au survol."
   ],
   [
-   106.94,
-   113.02,
-   "Ici, Metabase affiche le nom du produit,\\Net un clic mène à sa fiche."
+   91.8,
+   96.46,
+   "Ici, Metabase affiche le nom du produit,\\Net un clic ouvre sa fiche."
   ],
   [
-   113.56,
-   118.83,
+   100.4,
+   105.02,
    "Dans People, l’e-mail devient un lien,\\Net la longitude s’écrit en degrés."
   ],
   [
-   119.37,
-   121.04,
+   105.46,
+   106.98,
    "Et State est un État :"
   ],
   [
-   121.08,
-   125.85,
+   107.02,
+   111.38,
    "regroupez par State, et Metabase\\Ndessine directement la carte."
   ],
   [
-   127.04,
-   130.23,
+   112.82,
+   115.6,
    "Mais Total, lui,\\Nn’a aucun type sémantique :"
   ],
   [
-   130.27,
-   133.75,
+   115.64,
+   118.68,
    "pas de dollar dans son en-tête.\\NCorrigeons cela."
   ],
   [
-   134.29,
-   138.72,
+   119.12,
+   123.03,
    "Les administrateurs le font dans\\N« Métadonnées des tables » :"
   ],
   [
-   138.76,
-   140.63,
+   123.07,
+   124.71,
    "table Orders, champ Total."
   ],
   [
-   141.17,
-   145.15,
+   125.15,
+   128.87,
    "Le type de données,\\NDOUBLE PRECISION, vient de la base."
   ],
   [
-   145.19,
-   148.73,
+   128.91,
+   132.22,
    "Le type sémantique, lui,\\Nse choisit : « Devise »."
   ],
   [
-   149.27,
-   152.17,
-   "Et une date enregistrée comme du texte ?"
+   132.96,
+   136.73,
+   "Et une date stockée en texte ?\\NCe même écran sait la convertir :"
   ],
   [
-   152.21,
-   154.6,
-   "Ce même écran sait la convertir :"
-  ],
-  [
-   154.64,
-   158.05,
+   136.77,
+   139.54,
    "« Convertir en un type de données spécifique »."
   ],
   [
-   158.59,
-   160.27,
+   140.28,
+   141.41,
    "Retour aux commandes :"
   ],
   [
-   160.31,
-   164.57,
+   141.45,
+   144.33,
    "Total affiche maintenant le\\Ndollar, pour tout le monde."
   ],
   [
-   165.76,
-   170.52,
+   145.77,
+   150.14,
    "En résumé : le type de données\\Ndécide des filtres et des calculs ;"
   ],
   [
-   170.56,
-   174.89,
+   150.18,
+   154.14,
    "le type sémantique, de l’affichage,\\Ndes liens et des cartes."
   ],
   [
-   175.43,
-   179.47,
+   155.18,
+   158.16,
    "Si une option manque,\\Nou qu’une valeur s’affiche mal,"
   ],
   [
-   179.51,
-   182.48,
+   158.2,
+   160.38,
    "regardez d’abord le type de la colonne."
   ]
  ]

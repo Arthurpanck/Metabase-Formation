@@ -1,13 +1,14 @@
 # Création originale « Les types de colonnes dans Metabase » (`types-de-colonnes`)
 
-**Proposition à valider.** Livrée : `videos_fr_entreprise/_refontes/types-de-colonnes/video.mp4` (183 s, 1920×1080,
-Metabase **0.65.9.2** FR, mode clair, compte administrateur neuf), **muette, sous-titres français incrustés**, sans motion
-design, comme demandé. Sous-titres aussi en `.srt` à côté, et la fiche YouTube proposée dans `fiche.json`. Le doublage
-ElevenLabs (voix Clémence) sera fait si l'utilisateur le valide : le texte est déjà écrit pour être dit (voir plus bas).
+**Version de production (10 décembre 2026)** : `videos_fr_entreprise/_refontes/types-de-colonnes/video.mp4` (166,6 s habillée,
+1920×1080, Metabase **0.65.9.2** FR, mode clair, compte administrateur neuf), **voix Clémence** (ElevenLabs `eleven_v4`,
+23 répliques, 2 140 caractères), miniature d'ouverture, carte « Merci d'avoir regardé ! » et fin animée communes, −16 LUFS,
+sous-titres à part (`video.srt`, non incrustés). Fiche YouTube : `fiche.json`. Le prototype sous-titré sans voix (184 s,
+commit 5eb03ee) a été validé avant ce passage à la voix.
 
-Pas de vidéo d'origine : **le texte fait le tempo** (14 caractères/s, débit de lecture d'un sous-titre et débit habituel de
-Clémence). Scénario écrit d'après la doc `doc_fr/data-modeling/metadata/semantic-types.html` et des sondes Playwright de
-l'interface 0.65.9.2.
+Pas de vidéo d'origine : **la voix fait le tempo**. `outils_projet/temps.py` mesure chaque clip, place les répliques
+(`script_fr.json > t`), horodate chaque mot (Whisper medium, `temps.json`) ; `scenes.js` (`W(id, motif)`),
+`outils_projet/montage.py` (zooms, carte) et `outils_projet/sous_titres.py` le lisent d'eux-mêmes.
 
 | Fichier | Rôle |
 |---|---|
@@ -23,29 +24,29 @@ l'interface 0.65.9.2.
 ## Refaire
 
 ```bash
-outils/metabase/demarrer_metabase.sh && (cd outils/metabase && python3 configurer_metabase.py --langue fr)
+METABASE_IMAGE=mirror.gcr.io/metabase/metabase:v0.65.9.2 outils/metabase/demarrer_metabase.sh --neuf
+(cd outils/metabase && python3 configurer_metabase.py --langue fr)
 Xvfb :99 -screen 0 2400x1600x24 -nolisten tcp &
 P=projets/types-de-colonnes; W=travail/types-de-colonnes
-python3 $P/outils_projet/storyboard.py && python3 $P/outils_projet/sous_titres.py && python3 $P/outils_projet/montage.py && python3 $P/cartes.py
+python3 $P/outils_projet/storyboard.py                 # phrases.py -> storyboard.json, script_fr.json (texte_oral : ORAL)
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
-DISPLAY=:99 node outils/enregistrement/moteur.js $P --debug --explore --dbg $W/ecran          # test à vide (contexte écran + glossaire)
-python3 outils/i18n/glossaire.py verifier $P/sous_titres_fr.json $P/storyboard.json --ecran $W/ecran   # 0 bloquant
+DISPLAY=:99 node outils/enregistrement/moteur.js $P --debug --explore --dbg $W/ecran
+python3 outils/i18n/glossaire.py verifier $P/script_fr.json $P/storyboard.json --ecran $W/ecran        # 0 bloquant
+ELEVENLABS_API_KEY=x python3 outils/doublage/generer_voix_api.py $P/script_fr.json $W/clips --seul 1  # test, puis sans --seul
+python3 $P/outils_projet/temps.py $W/clips              # t des répliques, temps.json, montage.duree
+python3 $P/outils_projet/montage.py && python3 $P/outils_projet/sous_titres.py
+python3 outils/doublage/assembler_voix.py $P/script_fr.json $W/clips $W/voix_fr.wav --duree 162.91
+python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
+DISPLAY=:99 node outils/enregistrement/moteur.js $P --debug    # 0 « MOT INTROUVABLE », 0 « DÉPART COMPRIMÉ »
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
 DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $W/raw.mkv
-python3 outils/montage/sous_titres.py $P/sous_titres_fr.json $W/st.ass $W/st.srt --taille 50
 python3 -c "print(float(open('$W/raw.mkv.t0').read())+0.2)" > $W/raw.t0corr
-python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/raw.t0corr --ass $W/st.ass --sortie $W/rendu.mp4
+python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/raw.t0corr --audio $W/voix_fr.wav --sortie $W/rendu.mp4
+python3 outils/montage/habiller.py $W/rendu.mp4 --titre $'Les types\nde colonnes' --playlist Débutant --mode remplacer \
+  --coupe 160.9 --sortie $W/hab/habillee.mp4 --png $W/hab/mini.png --planche $W/hab/planche.png
+python3 outils/montage/ajouter_fin.py $W/hab/habillee.mp4 $W/hab/finale.mp4 --depuis-carte
+python3 outils/montage/sous_titres.py $P/sous_titres_fr.json $W/st.ass $W/st.srt && ffmpeg -itsoffset 2.5 -i $W/st.srt -c copy $W/video.srt
 ```
-
-## Si le doublage est validé
-
-1. Voix Clémence (`config.json > voix`), une réplique par génération, texte de `script_fr.json` sans les « », test sur la
-   réplique 1 d'abord (CLAUDE.md). Environ 2 250 caractères.
-2. `outils_projet/temps.py <clips>` écrit `temps.json` (instants réels et mots horodatés) : `scenes.js`, `montage.py` et
-   `sous_titres.py` le lisent d'eux-mêmes ; refaire la prise et le rendu avec `--audio`, sans `--ass` si les sous-titres
-   ne doivent plus être incrustés.
-3. Habillage commun (miniature + carte de fin) : `outils/montage/habiller.py … --mode remplacer` (fin sur la carte
-   récapitulative), voir `videos_fr_entreprise/_refontes/HABILLAGE.md`.
 
 ## Écarts et choix
 
@@ -55,6 +56,9 @@ python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/r
 - Le compte filmé est administrateur (la dernière scène ouvre l'administration) ; la voix précise que seuls les
   administrateurs règlent les types dans « Métadonnées des tables ».
 - Boutons Metabot masqués (hors sujet).
+- Whisper entend « boulet un » pour « booléen », « moi » pour « mois », « Corrigons » : homophones de la transcription ;
+  les motifs de `W()` en tiennent compte (`^(boul|bool)`, `^moi`, `^corrig`). « DOUBLE PRECISION » est lu
+  « double précision » (`texte_oral`), affiché tel quel dans les sous-titres.
 - Le nom du produit affiché à la place de Product ID vient d'un réglage de la base d'exemple (valeurs d'affichage) :
   le texte dit « Ici, Metabase affiche… », pas « donc ».
 - Notifications (« enregistré ») et onglet d'administration « IA » masqués (`MASQUES`) ; pied de page Metabase

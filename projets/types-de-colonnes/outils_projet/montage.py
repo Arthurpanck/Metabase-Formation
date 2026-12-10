@@ -34,7 +34,7 @@ def zoom(a, b, c, e=0.7, s=0.7): return [a, a + e, b, b + s, *c]
 Z = [
     zoom(W(3, 'donnees', 0, 0.6), F(6, -0.7), FILTRE),                 # liste des colonnes, Entre, raccourcis de date
     zoom(W(7, 'texte', 0, 0.4), F(8, 0.1), FILTRE),                # opérateurs de texte, Vrai / Faux (Accounts)
-    zoom(W(9, 'calculs', 0, 0.4), W(11, 'mois', 0, 0.2), RESUME),  # Somme de…, granularités, clic « Mois » ; dézoom sur la courbe
+    zoom(W(9, 'decide', 0, 0.5), W(11, '^moi', 0, 0.2), RESUME),  # Somme de…, granularités, clic « Mois » ; dézoom sur la courbe
     zoom(W(12, 'montant', 0, -0.4), W(14, 'Ici', 0, -0.8), ENTETES),   # en-têtes, Discount ($), Product ID ; sortie avant le menu
     zoom(T(17, 0.3), F(17, -0.7), ENTETES),                         # Total sans dollar
     zoom(W(18, 'Orders', 0, 0.6), F(20, -0.7), CHAMP),             # type de données, type sémantique, Convertir

@@ -188,26 +188,27 @@ module.exports = (M) => {
       await coupe(T(7, -0.45), async () => { await fermer(); await table('ACCOUNTS', 'Email'); await moveTo(REPOS.x, REPOS.y, 0.05); });
       await clickAt(W(7, 'texte'), btn(/Filtre$/), { dur: 0.8 });
       await colFiltre('Email').waitFor({ timeout: 10000 }); await peint(); anchor(W(7, 'texte', 0, 0.3));
-      await clickAt(W(7, 'e-mail'), colFiltre('Email'), { dur: 0.6 });
+      await clickAt(W(7, 'mail'), colFiltre('Email'), { dur: 0.6 });
       const op = pop().getByRole('button', { name: 'Opérateur de filtre' }).first();
-      await op.waitFor({ timeout: 10000 }); await peint(); anchor(W(7, 'e-mail', 0, 0.3));
-      await clickAt(W(7, 'compte', 0, 0.1), op, { dur: 0.5 });
+      await op.waitFor({ timeout: 10000 }); await peint(); anchor(W(7, 'mail', 0, 0.3));
+      await clickAt(W(7, 'compte', 0, 0.35), op, { dur: 0.35 });
       const opt = (n) => page.getByRole('option', { name: n, exact: true }).or(page.getByText(n, { exact: true })).filter({ visible: true }).first();
-      await opt('Contient').waitFor({ timeout: 10000 }); await peint(); anchor(W(7, 'compte', 0, 0.4));
-      await hoverAt(W(7, 'Contient'), opt('Contient'), { dur: 0.5 });
+      await opt('Contient').waitFor({ timeout: 10000 }); await peint(); anchor(W(7, 'compte', 0, 0.65));
+      await hoverAt(W(7, 'Contient'), opt('Contient'), { dur: 0.35 });
       await hoverAt(W(7, 'Commence'), opt('Commence par'), { dur: 0.5 });
       await hoverAt(W(7, 'termine'), opt('Se termine par'), { dur: 0.5 });
       await shot('operateurs');
       // booléen
-      await at(T(8, -0.2)); await fermer(); await peint(); anchor(T(8, 0));
-      await clickAt(T(8, 0.6), btn(/Filtre$/), { dur: 0.6 });
+      const B = (o) => W(8, '^(boul|bool)', 0, o);
+      await at(T(8, -0.3)); await fermer(); await peint(); anchor(T(8, -0.1));
+      await clickAt(B(0), btn(/Filtre$/), { dur: 0.6 });
       const cherche = pop().getByPlaceholder('Rechercher...').first();
-      await cherche.waitFor({ timeout: 10000 }); anchor(T(8, 0.9));
-      await taper(T(8, 0.95), T(8, 1.35), 'act');
-      await clickAt(W(8, 'booleen', 0, 0.2), colFiltre('Active Subscription'), { dur: 0.5 });
+      await cherche.waitFor({ timeout: 10000 }); anchor(B(0.25));
+      await taper(B(0.3), B(0.65), 'act');
+      await clickAt(W(8, 'simplement', 0, 0.1), colFiltre('Active Subscription'), { dur: 0.5 });
       const vrai = pop().getByText('Vrai', { exact: true }).first();
-      await vrai.waitFor({ timeout: 10000 }); await peint(); anchor(W(8, 'booleen', 0, 0.5));
-      await hoverAt(W(8, 'Vrai'), vrai, { dur: 0.5 });
+      await vrai.waitFor({ timeout: 10000 }); await peint(); anchor(W(8, 'simplement', 0, 0.45));
+      await hoverAt(W(8, 'Vrai'), vrai, { dur: 0.35 });
       await hoverAt(W(8, 'Faux'), pop().getByText('Faux', { exact: true }).first(), { dur: 0.5 });
       await at(F(8, 0.2)); await shot('booleen');
     },
@@ -216,15 +217,15 @@ module.exports = (M) => {
     async calculs() {
       const page = P();
       await coupe(T(9, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
-      await clickAt(W(9, 'calculs', 0, -0.2), btn(/Résumer$/), { dur: 0.8 });
+      await clickAt(W(9, 'decide'), btn(/Résumer$/), { dur: 0.8 });
       const nombre = page.getByText('Nombre', { exact: true }).filter({ visible: true }).first();
-      await nombre.waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'calculs', 0, 0.1));
-      await clickAt(W(9, 'Somme', 0, -0.5), nombre, { dur: 0.6 });
+      await nombre.waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'decide', 0, 0.3));
+      await clickAt(W(9, 'calculs', 0, 0.1), nombre, { dur: 0.6 });
       const somme = page.getByText('Somme de ...', { exact: true }).filter({ visible: true }).first();
-      await somme.waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'Somme', 0, -0.2));
-      await clickAt(W(9, 'Somme', 0, 0.3), somme, { dur: 0.4 });
-      await pop().getByText('Quantity', { exact: true }).first().waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'Somme', 0, 0.6));
-      await hoverAt(W(9, 'colonnes'), pop().getByText('Subtotal', { exact: true }).first(), { dur: 0.6, ox: 0.1 });
+      await somme.waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'calculs', 0, 0.4));
+      await clickAt(W(9, 'Somme', 0, 0.15), somme, { dur: 0.4 });
+      await pop().getByText('Quantity', { exact: true }).first().waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'Somme', 0, 0.45));
+      await hoverAt(W(9, 'propose'), pop().getByText('Subtotal', { exact: true }).first(), { dur: 0.5, ox: 0.1 });
       await hoverAt(W(9, 'numeriques'), pop().getByText('Quantity', { exact: true }).first(), { dur: 0.6, ox: 0.1 });
       await shot('somme');
       // regrouper : Created At, granularités
@@ -238,12 +239,12 @@ module.exports = (M) => {
       await g('Trimestre').waitFor({ timeout: 10000 }); await peint(); anchor(W(10, 'decoupe', 0, 0.5));
       await hoverAt(W(10, 'jour'), g('Jour'), { dur: 0.5 });
       await hoverAt(W(10, 'semaine'), g('Semaine'), { dur: 0.4 });
-      await hoverAt(W(10, 'mois'), g('Mois'), { dur: 0.4 });
+      await hoverAt(W(10, '^moi'), g('Mois'), { dur: 0.4 });
       await hoverAt(W(10, 'annee'), g('Année'), { dur: 0.4 });
       await shot('granularites');
-      await clickAt(W(11, 'mois'), g('Mois'), { dur: 0.5 });
+      await clickAt(W(11, '^moi'), g('Mois'), { dur: 0.5 });
       await page.locator('[data-testid="query-visualization-root"] svg, .LineAreaBarChart, [data-element-id="line"], canvas').filter({ visible: true }).first().waitFor({ timeout: 20000 }).catch(() => log('courbe non détectée'));
-      await sleep(600); await peint(); anchor(W(11, 'mois', 0, 0.8));
+      await sleep(600); await peint(); anchor(W(11, '^moi', 0, 0.8));
       await hoverAt(W(11, 'courbe'), null, { xy: { x: 520, y: 420 }, dur: 0.8 });
       await at(F(11, 0.2)); await shot('courbe');
     },
@@ -273,13 +274,13 @@ module.exports = (M) => {
       // People
       await coupe(T(15, -0.45), async () => { await page.keyboard.press('Escape'); await table('PEOPLE', 'Email'); await moveTo(REPOS.x, REPOS.y, 0.05); });
         const email = page.getByText(/@(yahoo|gmail|hotmail)\.com$/).filter({ visible: true }).nth(2);
-      await hoverAt(W(15, 'e-mail'), email, { dur: 0.8 });
+      await hoverAt(W(15, 'mail'), email, { dur: 0.8 });
       const lon = page.getByText(/° W$/).filter({ visible: true }).nth(2);
       await hoverAt(W(15, 'longitude'), lon, { dur: 0.8 });
       await shot('people');
-      await clickAt(W(16, 'regroupez', 0, -0.4), btn(/Résumer$/), { dur: 0.8 });
+      await clickAt(W(16, '^regroup', 0, -0.4), btn(/Résumer$/), { dur: 0.8 });
       const st = dimension(/^State$/);
-      await st.waitFor({ timeout: 10000 }); await peint(); anchor(W(16, 'regroupez', 0, -0.1));
+      await st.waitFor({ timeout: 10000 }); await peint(); anchor(W(16, '^regroup', 0, -0.1));
       await clickAt(W(16, 'State', 1), st, { dur: 0.6, ox: 0.25 });
       await page.locator('svg path').filter({ visible: true }).nth(20).waitFor({ timeout: 20000 }).catch(() => log('carte ?'));
       await sleep(600); await peint(); anchor(W(16, 'State', 1, 0.8));
@@ -291,9 +292,9 @@ module.exports = (M) => {
     async modifier() {
       const page = P();
       await coupe(T(17, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
-      await hoverAt(W(17, 'Total'), entete('Total'), { dur: 0.8 });
+      await hoverAt(W(17, 'Total'), entete('Total'), { dur: 0.65 });
       await hoverAt(W(17, 'dollar'), entete('Discount ($)'), { dur: 0.7 });
-      await hoverAt(W(17, 'Corrigeons'), entete('Total'), { dur: 0.7 });
+      await hoverAt(W(17, '^corrig'), entete('Total'), { dur: 0.7 });
       await shot('total_sans_type');
       await coupe(T(18, -0.45), async () => {
         await page.goto(`${base}/admin/datamodel/database/${IDS.db}`);
@@ -302,27 +303,27 @@ module.exports = (M) => {
         await sleep(800);
       });
       await hoverAt(T(18, 0.5), page.getByText('Métadonnées des tables', { exact: true }).first(), { dur: 0.8 });
-      await clickAt(W(18, 'Orders'), page.getByText('Orders', { exact: true }).first(), { dur: 0.8 });
+      await clickAt(W(18, 'Orders', 0, -0.15), page.getByText('Orders', { exact: true }).first(), { dur: 0.8 });
       const champ = page.getByText('The total billed amount.', { exact: true }).filter({ visible: true }).first();
-      await champ.waitFor({ timeout: 15000 }); await peint(); anchor(W(18, 'Orders', 0, 0.3));
+      await champ.waitFor({ timeout: 15000 }); await peint(); anchor(W(18, 'Orders', 0, 0.1));
       // la carte « Total » est au bas de la liste des champs : défilement à la molette, curseur sur la liste
-      await hoverAt(W(18, 'champ', 0, -0.3), null, { xy: { x: 760, y: 560 }, dur: 0.6 });
+      await hoverAt(W(18, 'Orders', 0, 0.5), null, { xy: { x: 760, y: 560 }, dur: 0.4 });
       for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 60); await sleep(M.DEBUG ? 20 : 45); }
-      await sleep(300); await peint(); anchor(W(18, 'champ', 0, 0.2));
+      await sleep(300); await peint(); anchor(W(18, 'champ'));
       // nom et description sont des champs modifiables : clic dans la partie vide de la carte, à droite du nom
       const bd = await champ.boundingBox();
-      await clickAt(W(18, 'Total'), null, { xy: { x: bd.x + 470, y: bd.y - 12 }, dur: 0.6 });
+      await clickAt(W(18, 'Total', 0, 0.45), null, { xy: { x: bd.x + 470, y: bd.y - 12 }, dur: 0.55 });
       const st = page.getByRole('textbox', { name: 'Type sémantique' });
-      await st.waitFor({ timeout: 15000 }); await sleep(300); await peint(); anchor(W(18, 'Total', 0, 0.4));
+      await st.waitFor({ timeout: 15000 }); await sleep(300); await peint(); anchor(W(18, 'Total', 0, 0.8));
       await hoverAt(W(19, 'DOUBLE'), page.getByText('DOUBLE PRECISION', { exact: true }).first(), { dur: 0.8 });
       await hoverAt(W(19, 'base'), st, { dur: 0.7 });
       await clickAt(W(19, 'semantique', 0, 0.1), st, { dur: 0.3 });
       await page.getByRole('option').filter({ visible: true }).first().waitFor({ timeout: 10000 }); await peint(); anchor(W(19, 'semantique', 0, 0.4));
       await page.keyboard.press('Control+A');
-      await taper(W(19, 'semantique', 0, 0.6), W(19, 'choisit', 0, 0.2), 'Dev');
+      await taper(W(19, 'semantique', 0, 0.6), W(19, 'choisit'), 'Dev');
       const devise = page.getByRole('option', { name: /Devise/ }).filter({ visible: true }).first();
       await devise.waitFor({ timeout: 10000 }); await peint();
-      await clickAt(W(19, 'Devise', 0, -0.3), devise, { dur: 0.5 });
+      await clickAt(W(19, 'Devise', 0, -0.25), devise, { dur: 0.45 });
       await sleep(600); await peint(); anchor(W(19, 'Devise', 0, 0.5));
       const val = await st.inputValue().catch(() => '?');
       if (val !== 'Devise') throw new Error('type sémantique non enregistré : ' + val);

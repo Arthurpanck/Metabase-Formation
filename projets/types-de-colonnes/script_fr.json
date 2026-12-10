@@ -3,140 +3,141 @@
  "repliques": [
   {
    "id": 1,
-   "t": 0.8,
-   "fin": 12.44,
-   "texte": "Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés, des calculs possibles, du graphique choisi, et même de l'affichage des valeurs."
+   "t": 0.6,
+   "fin": 11.09,
+   "texte": "Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés, des calculs possibles, du graphique, et même de l'affichage."
   },
   {
    "id": 2,
-   "t": 13.04,
-   "fin": 20.97,
-   "texte": "En fait, une colonne a deux types : son type de données, et son type sémantique. Voyons-les l'un après l'autre."
+   "t": 10.36,
+   "fin": 19.04,
+   "texte": "En fait, une colonne a deux types : son type de données et son type sémantique. Voyons-les tour à tour."
   },
   {
    "id": 3,
-   "t": 22.57,
-   "fin": 30.64,
-   "texte": "Le type de données vient de votre base : du texte, un nombre, une date, ou un booléen, c'est-à-dire vrai ou faux."
+   "t": 17.862,
+   "fin": 27.79,
+   "texte": "Le type de données vient de votre base : texte, nombre, date, ou booléen, c'est-à-dire vrai ou faux."
   },
   {
    "id": 4,
-   "t": 31.24,
-   "fin": 39.31,
-   "texte": "Metabase le montre par une icône devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates."
+   "t": 25.489,
+   "fin": 35.53,
+   "texte": "Une icône le montre devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates."
   },
   {
    "id": 5,
-   "t": 39.91,
-   "fin": 46.63,
+   "t": 31.429,
+   "fin": 42.84,
    "texte": "Et il adapte le filtre. Sur un nombre, comme Total : « Entre », avec un minimum et un maximum."
   },
   {
    "id": 6,
-   "t": 47.23,
-   "fin": 51.73,
+   "t": 38.926,
+   "fin": 47.94,
    "texte": "Sur une date : des raccourcis, comme les « 30 derniers jours »."
   },
   {
    "id": 7,
-   "t": 52.33,
-   "fin": 59.04,
+   "t": 43.383,
+   "fin": 55.26,
    "texte": "Sur un texte, comme l'e-mail d'un compte : « Contient », « Commence par », « Se termine par »…"
   },
   {
    "id": 8,
-   "t": 59.64,
-   "fin": 63.64,
+   "t": 49.783,
+   "fin": 59.86,
    "texte": "Et sur un booléen : simplement « Vrai » ou « Faux »."
   },
   {
    "id": 9,
-   "t": 65.24,
-   "fin": 72.24,
+   "t": 54.583,
+   "fin": 68.46,
    "texte": "Le type de données décide aussi des calculs : « Somme de » ne propose que des colonnes numériques."
   },
   {
    "id": 10,
-   "t": 72.84,
-   "fin": 78.84,
+   "t": 60.983,
+   "fin": 75.06,
    "texte": "Pour regrouper, une date se découpe : par jour, par semaine, par mois, ou par année."
   },
   {
    "id": 11,
-   "t": 79.44,
-   "fin": 83.3,
+   "t": 67.275,
+   "fin": 79.51,
    "texte": "Et regroupée par mois, elle donne d'emblée une courbe."
   },
   {
    "id": 12,
-   "t": 84.9,
-   "fin": 92.54,
+   "t": 72.174,
+   "fin": 88.76,
    "texte": "Le type sémantique, lui, dit ce que contient la colonne : un montant, un e-mail, une ville, un identifiant…"
   },
   {
    "id": 13,
-   "t": 93.14,
-   "fin": 99.86,
+   "t": 79.803,
+   "fin": 96.07,
    "texte": "Il change l'affichage. Discount est une remise, donc un montant : son en-tête porte le dollar."
   },
   {
    "id": 14,
-   "t": 100.46,
-   "fin": 112.96,
-   "texte": "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Ici, Metabase affiche le nom du produit, et un clic mène à sa fiche."
+   "t": 87.104,
+   "fin": 109.17,
+   "texte": "Product ID est une clé étrangère : son en-tête l'indique au survol. Ici, Metabase affiche le nom du produit, et un clic ouvre sa fiche."
   },
   {
    "id": 15,
-   "t": 113.56,
-   "fin": 118.77,
+   "t": 100.404,
+   "fin": 114.99,
    "texte": "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés."
   },
   {
    "id": 16,
-   "t": 119.37,
-   "fin": 125.44,
+   "t": 105.464,
+   "fin": 121.66,
    "texte": "Et State est un État : regroupez par State, et Metabase dessine directement la carte."
   },
   {
    "id": 17,
-   "t": 127.04,
-   "fin": 133.69,
+   "t": 112.819,
+   "fin": 129.9,
    "texte": "Mais Total, lui, n'a aucun type sémantique : pas de dollar dans son en-tête. Corrigeons cela."
   },
   {
    "id": 18,
-   "t": 134.29,
-   "fin": 140.57,
+   "t": 119.121,
+   "fin": 136.79,
    "texte": "Les administrateurs le font dans « Métadonnées des tables » : table Orders, champ Total."
   },
   {
    "id": 19,
-   "t": 141.17,
-   "fin": 148.67,
-   "texte": "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise »."
+   "t": 125.147,
+   "fin": 144.89,
+   "texte": "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise ».",
+   "texte_oral": "Le type de données, double précision, vient de la base. Le type sémantique, lui, se choisit : « Devise »."
   },
   {
    "id": 20,
-   "t": 149.27,
-   "fin": 157.99,
-   "texte": "Et une date enregistrée comme du texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique »."
+   "t": 132.955,
+   "fin": 153.49,
+   "texte": "Et une date stockée en texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique »."
   },
   {
    "id": 21,
-   "t": 158.59,
-   "fin": 164.16,
+   "t": 140.279,
+   "fin": 159.66,
    "texte": "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde."
   },
   {
    "id": 22,
-   "t": 165.76,
-   "fin": 174.83,
+   "t": 145.769,
+   "fin": 170.33,
    "texte": "En résumé : le type de données décide des filtres et des calculs ; le type sémantique, de l'affichage, des liens et des cartes."
   },
   {
    "id": 23,
-   "t": 175.43,
-   "fin": 182.07,
+   "t": 155.181,
+   "fin": 177.57,
    "texte": "Si une option manque, ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne."
   }
  ]

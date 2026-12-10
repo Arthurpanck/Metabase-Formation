@@ -62,7 +62,10 @@ function anchor(t) { if (t >= 0) {  // anchor(0) = début de la vidéo, après u
 /** ancre du début d'un déplacement (t - dur), seulement si elle suit la dernière ancre : un déplacement qui commence
  *  avant l'action précédente (dur trop long) donnerait des ancres non monotones ; composer.py les trie et l'effet du clic
  *  précédent apparaît alors trop tôt (QA vidéo 016 : « Terminé » −0,45 s). Le mouvement est alors un peu plus rapide. */
-function ancreDepart(t, dur) { if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur); }
+function ancreDepart(t, dur) {
+  if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur);
+  else if (t - dur < lastT - 0.001) log(`DÉPART COMPRIMÉ t=${t.toFixed(2)} : départ ${(t - dur).toFixed(2)} avant la dernière ancre ${lastT.toFixed(2)} (trajet accéléré au montage)`);
+}
 /** capture horodatée (debug) : PNG + arbre d'accessibilité (--explore), indexée par l'instant de la vidéo d'origine */
 async function capture(n, attente = 700, cible = null) {
   if (!DEBUG) return; await sleep(attente);

@@ -35,5 +35,5 @@ with open(ass_path, 'w') as f:
     f.write(head)
     for a, b, t in SUBS: f.write(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{t}\n")
 with open(srt_path, 'w') as f:
-    for i, (a, b, t) in enumerate(SUBS, 1): f.write(f"{i}\n{ts(a, True)} --> {ts(b, True)}\n{t}\n\n")
+    for i, (a, b, t) in enumerate(SUBS, 1): f.write(f"{i}\n{ts(a, True)} --> {ts(b, True)}\n{t.replace(chr(92) + 'N', chr(10))}\n\n")   # \N (saut de ligne ASS) -> vrai saut de ligne en SRT
 print('ok', len(SUBS), 'sous-titres')

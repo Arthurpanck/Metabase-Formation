@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cale toute la vidéo sur la VOIX RÉELLE (création originale : pas de vidéo d'origine).
 
-    python3 outils_projet/temps.py <dossier_clips>     # clips 01.mp3 … 39.mp3 (un par réplique, ordre de script_fr.json)
+    python3 outils_projet/temps.py <dossier_clips>     # clips 01.mp3 … 23.mp3 (un par réplique, ordre de script_fr.json)
 
 1. Chaque clip est rogné comme le fait assembler_voix.py (silences de début/fin, -50 dB, 80 ms gardés) ; sa durée est mesurée.
 2. Instants des répliques : t₁ = 0,6 s ; t(i+1) = max(fin de voix i, t(i) + durée mini des actions de la phrase i) + écart
@@ -20,8 +20,7 @@ sys.path.insert(0, ICI)
 from phrases import PHRASES
 
 ECART, ECART_SCENE = 0.4, 0.8
-PAUSE_APRES = {1: 0.5, 9: 1.0, 12: 0.8, 13: 0.6, 14: 0.8, 16: 0.6, 19: 0.6, 21: 0.5, 22: 0.6, 23: 0.5, 27: 0.6, 29: 0.6, 30: 1.2,
-               33: 0.6, 34: 0.6, 36: 0.6, 38: 0.6, 40: 0.5, 41: 0.8}   # respirations voulues (animations lues, résultats regardés)
+PAUSE_APRES = {1: 0.3, 2: 0.3, 11: 0.6, 13: 0.2, 14: 0.4, 16: 0.6, 19: 0.3, 20: 0.3, 21: 0.6, 22: 0.6}   # respirations voulues (résultat regardé, carte récapitulative lue)
 DECALAGE = -0.06          # assembler_voix.py : début du clip rogné = t − 0,06
 
 

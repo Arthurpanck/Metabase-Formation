@@ -3,189 +3,189 @@
  "creation": true,
  "_doc": "Création originale (pas de vidéo d'origine). t/fin = créneau de chaque réplique (14 car./s), référence de tempo pour moteur.js et composer.py ; plan = ce que montre l'écran. Généré par outils_projet/storyboard.py.",
  "titre": "Les types de colonnes dans Metabase",
- "duree": 184.2,
+ "duree": 179.7,
  "phrases": [
   {
    "id": 1,
    "scene": "accroche",
    "t": 0.8,
-   "fin": 12.44,
-   "intention": "Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés, des calculs possibles, du graphique choisi, et même de l'affichage des valeurs.",
+   "fin": 11.09,
+   "intention": "Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés, des calculs possibles, du graphique, et même de l'affichage.",
    "plan": "table Orders (Sample Database) ; le curseur passe sur les en-têtes Total, Created At, Product ID"
   },
   {
    "id": 2,
    "scene": "accroche",
-   "t": 13.04,
-   "fin": 20.97,
-   "intention": "En fait, une colonne a deux types : son type de données, et son type sémantique. Voyons-les l'un après l'autre.",
+   "t": 11.69,
+   "fin": 19.04,
+   "intention": "En fait, une colonne a deux types : son type de données et son type sémantique. Voyons-les tour à tour.",
    "plan": "même table, le curseur revient au centre"
   },
   {
    "id": 3,
    "scene": "donnees",
-   "t": 22.57,
-   "fin": 30.64,
-   "intention": "Le type de données vient de votre base : du texte, un nombre, une date, ou un booléen, c'est-à-dire vrai ou faux.",
+   "t": 20.64,
+   "fin": 27.79,
+   "intention": "Le type de données vient de votre base : texte, nombre, date, ou booléen, c'est-à-dire vrai ou faux.",
    "plan": "clic sur « Filtre » : liste des colonnes d'Orders avec leur icône"
   },
   {
    "id": 4,
    "scene": "donnees",
-   "t": 31.24,
-   "fin": 39.31,
-   "intention": "Metabase le montre par une icône devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates.",
+   "t": 28.39,
+   "fin": 35.53,
+   "intention": "Une icône le montre devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates.",
    "plan": "zoom sur la liste ; survol de Subtotal (#), puis Created At (calendrier)"
   },
   {
    "id": 5,
    "scene": "donnees",
-   "t": 39.91,
-   "fin": 46.63,
+   "t": 36.13,
+   "fin": 42.84,
    "intention": "Et il adapte le filtre. Sur un nombre, comme Total : « Entre », avec un minimum et un maximum.",
    "plan": "clic sur Total : opérateur « Entre », champs Min / Max"
   },
   {
    "id": 6,
    "scene": "donnees",
-   "t": 47.23,
-   "fin": 51.73,
+   "t": 43.44,
+   "fin": 47.94,
    "intention": "Sur une date : des raccourcis, comme les « 30 derniers jours ».",
    "plan": "retour à la liste, clic sur Created At : raccourcis ; survol de « 30 derniers jours »"
   },
   {
    "id": 7,
    "scene": "donnees",
-   "t": 52.33,
-   "fin": 59.04,
+   "t": 48.54,
+   "fin": 55.26,
    "intention": "Sur un texte, comme l'e-mail d'un compte : « Contient », « Commence par », « Se termine par »…",
    "plan": "coupe : table Accounts ; « Filtre » → Email ; ouverture de la liste des opérateurs (« Est ») ; survol de Contient, Commence par, Se termine par"
   },
   {
    "id": 8,
    "scene": "donnees",
-   "t": 59.64,
-   "fin": 63.64,
+   "t": 55.86,
+   "fin": 59.86,
    "intention": "Et sur un booléen : simplement « Vrai » ou « Faux ».",
    "plan": "Échap, « Filtre » → Active Subscription : boutons Vrai / Faux"
   },
   {
    "id": 9,
    "scene": "calculs",
-   "t": 65.24,
-   "fin": 72.24,
+   "t": 61.46,
+   "fin": 68.46,
    "intention": "Le type de données décide aussi des calculs : « Somme de » ne propose que des colonnes numériques.",
    "plan": "coupe : table Orders ; « Résumer » → clic sur « Nombre » → « Somme de ... » : liste réduite aux colonnes #"
   },
   {
    "id": 10,
    "scene": "calculs",
-   "t": 72.84,
-   "fin": 78.84,
+   "t": 69.06,
+   "fin": 75.06,
    "intention": "Pour regrouper, une date se découpe : par jour, par semaine, par mois, ou par année.",
    "plan": "Échap ; dans « Regrouper par », survol de Created At, clic sur « par mois » : liste des granularités"
   },
   {
    "id": 11,
    "scene": "calculs",
-   "t": 79.44,
-   "fin": 83.3,
+   "t": 75.66,
+   "fin": 79.51,
    "intention": "Et regroupée par mois, elle donne d'emblée une courbe.",
    "plan": "clic sur « Mois » : courbe du nombre de commandes par mois"
   },
   {
    "id": 12,
    "scene": "semantique",
-   "t": 84.9,
-   "fin": 92.54,
+   "t": 81.11,
+   "fin": 88.76,
    "intention": "Le type sémantique, lui, dit ce que contient la colonne : un montant, un e-mail, une ville, un identifiant…",
    "plan": "coupe : table Orders"
   },
   {
    "id": 13,
    "scene": "semantique",
-   "t": 93.14,
-   "fin": 99.86,
+   "t": 89.36,
+   "fin": 96.07,
    "intention": "Il change l'affichage. Discount est une remise, donc un montant : son en-tête porte le dollar.",
    "plan": "zoom sur les en-têtes ; survol de « Discount ($) » : sa fiche indique « Remise »"
   },
   {
    "id": 14,
    "scene": "semantique",
-   "t": 100.46,
-   "fin": 112.96,
-   "intention": "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Ici, Metabase affiche le nom du produit, et un clic mène à sa fiche.",
+   "t": 96.67,
+   "fin": 109.17,
+   "intention": "Product ID est une clé étrangère : son en-tête l'indique au survol. Ici, Metabase affiche le nom du produit, et un clic ouvre sa fiche.",
    "plan": "survol de l'en-tête Product ID : fiche « Clé étrangère » ; clic sur un produit → menu → « Afficher les détails » : fiche du produit"
   },
   {
    "id": 15,
    "scene": "semantique",
-   "t": 113.56,
-   "fin": 118.77,
+   "t": 109.77,
+   "fin": 114.99,
    "intention": "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés.",
    "plan": "coupe : table People ; survol d'un e-mail (lien), puis d'une longitude (… ° W)"
   },
   {
    "id": 16,
    "scene": "semantique",
-   "t": 119.37,
-   "fin": 125.44,
+   "t": 115.59,
+   "fin": 121.66,
    "intention": "Et State est un État : regroupez par State, et Metabase dessine directement la carte.",
    "plan": "« Résumer » → Regrouper par State : carte des États-Unis"
   },
   {
    "id": 17,
    "scene": "modifier",
-   "t": 127.04,
-   "fin": 133.69,
+   "t": 123.26,
+   "fin": 129.9,
    "intention": "Mais Total, lui, n'a aucun type sémantique : pas de dollar dans son en-tête. Corrigeons cela.",
    "plan": "coupe : table Orders ; zoom sur les en-têtes Total et Discount ($)"
   },
   {
    "id": 18,
    "scene": "modifier",
-   "t": 134.29,
-   "fin": 140.57,
+   "t": 130.5,
+   "fin": 136.79,
    "intention": "Les administrateurs le font dans « Métadonnées des tables » : table Orders, champ Total.",
    "plan": "coupe : administration, « Métadonnées des tables » ; clic sur Orders, puis sur Total"
   },
   {
    "id": 19,
    "scene": "modifier",
-   "t": 141.17,
-   "fin": 148.67,
+   "t": 137.39,
+   "fin": 144.89,
    "intention": "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise ».",
    "plan": "survol du type de données ; clic sur « Type sémantique », saisie « Dev », clic sur « Devise »"
   },
   {
    "id": 20,
    "scene": "modifier",
-   "t": 149.27,
-   "fin": 157.99,
-   "intention": "Et une date enregistrée comme du texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique ».",
+   "t": 145.49,
+   "fin": 153.49,
+   "intention": "Et une date stockée en texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique ».",
    "plan": "survol de l'interrupteur « Convertir en un type de données spécifique » (pas de clic)"
   },
   {
    "id": 21,
    "scene": "modifier",
-   "t": 158.59,
-   "fin": 164.16,
+   "t": 154.09,
+   "fin": 159.66,
    "intention": "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde.",
    "plan": "coupe : table Orders, en-tête « Total ($) » ; survol"
   },
   {
    "id": 22,
    "scene": "recap",
-   "t": 165.76,
-   "fin": 174.83,
+   "t": 161.26,
+   "fin": 170.33,
    "intention": "En résumé : le type de données décide des filtres et des calculs ; le type sémantique, de l'affichage, des liens et des cartes.",
    "plan": "carte récapitulative fixe (deux colonnes : type de données / type sémantique)"
   },
   {
    "id": 23,
    "scene": "recap",
-   "t": 175.43,
-   "fin": 182.07,
+   "t": 170.93,
+   "fin": 177.57,
    "intention": "Si une option manque, ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne.",
    "plan": "même carte"
   }

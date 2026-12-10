@@ -5,14 +5,14 @@ Les « » marquent des libellés visibles à l'écran (contrôle glossaire.py ..
 PHRASES = [
  # ---------------------------------------------------------------- accroche : table Orders
  ('accroche', "Dans Metabase, chaque colonne a un type. C'est lui qui décide des filtres proposés, des calculs possibles, "
-              "du graphique choisi, et même de l'affichage des valeurs.",
+              "du graphique, et même de l'affichage.",
   "table Orders (Sample Database) ; le curseur passe sur les en-têtes Total, Created At, Product ID", 0),
- ('accroche', "En fait, une colonne a deux types : son type de données, et son type sémantique. Voyons-les l'un après l'autre.",
+ ('accroche', "En fait, une colonne a deux types : son type de données et son type sémantique. Voyons-les tour à tour.",
   "même table, le curseur revient au centre", 0),
  # ---------------------------------------------------------------- type de données : icônes et filtres
- ('donnees', "Le type de données vient de votre base : du texte, un nombre, une date, ou un booléen, c'est-à-dire vrai ou faux.",
+ ('donnees', "Le type de données vient de votre base : texte, nombre, date, ou booléen, c'est-à-dire vrai ou faux.",
   "clic sur « Filtre » : liste des colonnes d'Orders avec leur icône", 0),
- ('donnees', "Metabase le montre par une icône devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates.",
+ ('donnees', "Une icône le montre devant chaque colonne : un dièse pour les nombres, un calendrier pour les dates.",
   "zoom sur la liste ; survol de Subtotal (#), puis Created At (calendrier)", 0),
  ('donnees', "Et il adapte le filtre. Sur un nombre, comme Total : « Entre », avec un minimum et un maximum.",
   "clic sur Total : opérateur « Entre », champs Min / Max", 4.5),
@@ -34,8 +34,8 @@ PHRASES = [
   "coupe : table Orders", 0),
  ('semantique', "Il change l'affichage. Discount est une remise, donc un montant : son en-tête porte le dollar.",
   "zoom sur les en-têtes ; survol de « Discount ($) » : sa fiche indique « Remise »", 0),
- ('semantique', "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Ici, Metabase affiche le nom du produit, "
-                "et un clic mène à sa fiche.",
+ ('semantique', "Product ID est une clé étrangère : son en-tête l'indique au survol. Ici, Metabase affiche le nom du produit, "
+                "et un clic ouvre sa fiche.",
   "survol de l'en-tête Product ID : fiche « Clé étrangère » ; clic sur un produit → menu → « Afficher les détails » : fiche du produit", 12.5),
  ('semantique', "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés.",
   "coupe : table People ; survol d'un e-mail (lien), puis d'une longitude (… ° W)", 4.0),
@@ -48,7 +48,7 @@ PHRASES = [
   "coupe : administration, « Métadonnées des tables » ; clic sur Orders, puis sur Total", 5.0),
  ('modifier', "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise ».",
   "survol du type de données ; clic sur « Type sémantique », saisie « Dev », clic sur « Devise »", 6.0),
- ('modifier', "Et une date enregistrée comme du texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique ».",
+ ('modifier', "Et une date stockée en texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique ».",
   "survol de l'interrupteur « Convertir en un type de données spécifique » (pas de clic)", 0),
  ('modifier', "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde.",
   "coupe : table Orders, en-tête « Total ($) » ; survol", 0),
@@ -58,3 +58,8 @@ PHRASES = [
  ('recap', "Si une option manque, ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne.",
   "même carte", 0),
 ]
+
+# texte LU par la synthèse quand il diffère du texte affiché (sous-titres, contrôle glossaire) : id -> texte_oral
+ORAL = {
+ 19: "Le type de données, double précision, vient de la base. Le type sémantique, lui, se choisit : « Devise ».",
+}

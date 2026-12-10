@@ -8,14 +8,14 @@ projets/sql-ordre-cte-decoupage)."""
 import json, os, re, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ICI)
-from phrases import PHRASES
+from phrases import PHRASES, ORAL
 CPS, ENTRE, SCENE = 14.0, 0.6, 1.0
 t, sc, ph, rep = 0.8, None, [], []
 for i, (scene, texte, plan, mini) in enumerate(PHRASES, 1):
     if sc is not None and scene != sc: t += SCENE
     d = max(len(texte) / CPS, mini)
     ph.append({"id": i, "scene": scene, "t": round(t, 2), "fin": round(t + d, 2), "intention": texte, "plan": plan})
-    rep.append({"id": i, "t": round(t, 2), "fin": round(t + d, 2), "texte": texte})
+    rep.append({"id": i, "t": round(t, 2), "fin": round(t + d, 2), "texte": texte, **({"texte_oral": ORAL[i]} if i in ORAL else {})})
     t += d + ENTRE; sc = scene
 duree = round(t + 1.5, 1)
 P = os.path.dirname(ICI)
