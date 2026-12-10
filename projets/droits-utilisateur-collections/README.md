@@ -1,42 +1,48 @@
-# Ranger et partager son travail dans Metabase : perso, équipe ou tout le monde (création originale, aperçu)
+# Collections et droits Metabase : ranger et partager son travail (création originale, version doublée)
 
-**Aperçu sous-titré, sans voix** (aucune génération ElevenLabs) : les sous-titres donnent le tempo. Point de vue d'un
-**utilisateur non administrateur** (Camille, service Ventes) : où ranger ses questions, tableaux de bord, modèles et
-métriques pour ne rien rendre public ou privé par erreur. Complète « Groupes et autorisations dans Metabase »
-(`projets/groups-and-permissions/`), qui montre le côté administrateur.
+Point de vue d'un **utilisateur non administrateur** (Camille, service Ventes) : où ranger ses questions et tableaux de
+bord, ce que permettent concrètement les accès **Voir** et **Gérer**, le piège **« Remplacer la question d'origine »**,
+et comment partager en **déplaçant** dans le tableau de bord de l'équipe. Complète « Groupes et autorisations dans
+Metabase » (`projets/groups-and-permissions/`, côté administrateur).
 
-Sources (doc FR du dépôt) : `doc_fr/permissions/collections.html` (niveaux Gérer / Voir / Aucun accès, collections
-personnelles, tableaux de bord qui mélangent des collections), `doc_fr/exploration-and-organization/collections.html`
-(« Votre collection personnelle » comme espace brouillon, déplacer des éléments, questions dans les tableaux de bord),
-`doc_fr/dashboards/introduction.html` (une question perso ne va que sur un tableau de bord perso),
-`doc_fr/embedding/public-links.html` (liens publics réservés aux administrateurs), `doc_fr/permissions/notifications.html`
-(les destinataires d'un abonnement voient les données avec les droits du créateur), Learn *Travailler avec les
-permissions de collection* (cartes verrouillées) et *Garder vos analyses organisées* (collections perso puis partagées).
+Metabase **v0.65.9.1** (FR), voix Clémence (`eleven_v4`), **32 répliques, 2 285 caractères (≈ 2 285 crédits)**, voix
+2:52, vidéo habillée **2:58** : `videos_fr_entreprise/_refontes/droits-utilisateur-collections/` (vidéo, miniature,
+`fiche.json` avec le détail de ce qui a été gardé, fusionné ou coupé). Historique : aperçu sous-titré sans voix de
+4:30 (commit 6358add, 55 sous-titres), resserré pour la voix (RETEX §95).
+
+Sources (doc FR du dépôt) : `doc_fr/permissions/collections.html`, `doc_fr/exploration-and-organization/collections.html`,
+`doc_fr/dashboards/introduction.html`, `doc_fr/embedding/public-links.html`, `doc_fr/permissions/notifications.html`.
 
 | Fichier | Rôle |
 |---|---|
-| `plan.py` | **minutage** : 55 sous-titres (id, plan M/L, texte, durée mini) → `temps.json`, `sous_titres_fr.json`, `storyboard.json`. Lecture = 0,5 s + 1 s / 16,5 caractères |
-| `motion.py` | 4 séquences de motion design (PIL, 30 i/s) calées sur `temps.json` : A (règle, 3 accès, 3 étages), D (privé → partagé), F (carte verrouillée), I (à retenir + fin) ; écrit `montage.plans_originaux` ; `--apercu` (PNG), `--cartes` (badge de session) |
-| `preparer_donnees.py` | groupes Ventes / Finance, collections « Rapports de direction » (Ventes : Voir), « Équipe Ventes » (Ventes : Gérer), « Finance » (Ventes : Aucun accès), tableaux de bord « Suivi des ventes » et « Point mensuel » (une question de Finance → carte verrouillée), modèle « Commandes détaillées » ; `--reset` remet tout et met à la corbeille les questions des prises précédentes |
-| `scenes.js` | 5 scènes filmées dans la session de Camille (compte neuf **non administrateur**, `config.utilisateur.admin = false`) : `vue`, `modifier`, `partager`, `verrou`, `liens` ; instants lus dans `temps.json` |
-| `anchors_reference.json`, `raw_reference.t0` | anchors de la prise livrée (rendu sans refilmer : `--anchors`) ; `sous_titres_fr.srt` = sous-titres de l'aperçu |
-| `config.json` | fenêtre 1500 px en haut (bande du bas libre pour les sous-titres), fond `#EBF4FB` = fond du motion design, 6 zooms à point fixe, badge de session |
+| `plan.py` | **source unique du texte** (id, plan M/L, réplique, créneau minimal des gestes) → `script_fr.json`, `storyboard.json`, `sous_titres_fr.json`, `temps.json`, `montage.duree`. Sans argument : tempo estimé ; `plan.py voix <clips>` : tempo de la voix (« voix d'abord ») |
+| `pauses.py` | silences insérés dans 2 clips déjà payés (b6, e2) pour laisser le temps aux gestes (0 crédit) |
+| `mots.py` | Whisper medium → `mots.json` (mots horodatés) ; recale le mot qui suit un silence inséré |
+| `motion.py` | 2 séquences de motion design (A : règle, accès, où ranger ; I : à retenir) calées sur `temps.json` ; écrit `plans_originaux`, les **zooms** et le badge (calés sur les mots) dans `config.json` ; `--apercu`, `--cartes` |
+| `preparer_donnees.py` | groupes Ventes / Finance, collections « Rapports de direction » (Ventes : Voir), « Équipe Ventes » (Gérer), « Finance » (Aucun accès), tableaux de bord, modèle ; `--reset` avant chaque prise |
+| `scenes.js` | 4 scènes dans la session de Camille (`config.utilisateur.admin = false`) : `vue`, `modifier`, `partager`, `liens` ; `W()` cale chaque geste sur son mot, règle 7 (trajet ≥ 0,6 s, arrêt 0,4 s) |
+| `anchors_reference.json`, `raw_reference.t0` | ancres et t0 (+0,2 s) de la prise livrée |
 
-Refaire l'aperçu (Xvfb `:99 -screen 0 2400x1488x24`) :
+Refaire la vidéo (Xvfb `:99 -screen 0 2400x1488x24`, Metabase `mirror.gcr.io/metabase/metabase:v0.65.9.1`) :
 ```bash
-python3 projets/droits-utilisateur-collections/plan.py
-python3 projets/droits-utilisateur-collections/motion.py && python3 projets/droits-utilisateur-collections/motion.py --cartes
-python3 projets/droits-utilisateur-collections/preparer_donnees.py --reset
-(cd outils/metabase && python3 nouvel_utilisateur.py ../../projets/droits-utilisateur-collections)
-DISPLAY=:99 node outils/enregistrement/moteur.js projets/droits-utilisateur-collections --record travail/droits-utilisateur/raw.mkv
-python3 outils/montage/sous_titres.py projets/droits-utilisateur-collections/sous_titres_fr.json travail/droits-utilisateur/st.ass travail/droits-utilisateur/st.srt --taille 44
-python3 outils/montage/rendu_parallele.py --projet projets/droits-utilisateur-collections --raw travail/droits-utilisateur/raw.mkv --ass travail/droits-utilisateur/st.ass --anchors projets/droits-utilisateur-collections/anchors.json --sortie "videos_fr/Ranger et partager son travail dans Metabase - FR (aperçu sous-titré, sans voix).mp4"
+S=droits-utilisateur; P=projets/droits-utilisateur-collections; D=travail/$S
+python3 $P/plan.py                                                     # tempo estimé (avant la voix)
+python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
+node outils/enregistrement/moteur.js $P --debug --explore --dbg $D/ecran
+python3 outils/i18n/glossaire.py verifier $P/script_fr.json $P/storyboard.json --ecran $D/ecran      # 0 bloquant
+ELEVENLABS_API_KEY=x python3 outils/doublage/generer_voix_api.py $P/script_fr.json $D/clips_gen --seul 12   # test, puis sans --seul
+python3 $P/pauses.py $D/clips_gen $D/clips && python3 $P/plan.py voix $D/clips
+python3 outils/doublage/assembler_voix.py $P/script_fr.json $D/clips $D/voix_fr.wav
+python3 $P/mots.py $D/voix_fr.wav $P/mots.json $D/transcription_voix.txt
+python3 $P/motion.py --cartes && python3 $P/motion.py
+python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
+DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $D/raw.mkv
+python3 -c "print(float(open('$D/raw.mkv.t0').read())+0.2)" > $D/raw.t0plus
+python3 outils/montage/rendu_parallele.py --projet $P --raw $D/raw.mkv --t0 $D/raw.t0plus --audio $D/voix_fr.wav --sortie $D/video.mp4
+python3 outils/montage/habiller.py $D/video.mp4 --titre $'Ranger et partager\nson travail' --playlist Débutant \
+  --mode remplacer --coupe 172.1 --vignette 69.5 --sortie $D/hab/habillee.mp4 --png $D/hab/mini.png
+python3 outils/montage/ajouter_fin.py $D/hab/habillee.mp4 $D/hab/finale.mp4 --depuis-carte
 ```
 
-Contrôles faits : `--debug` (planche), `--debug --explore` + `glossaire.py verifier … --ecran` = **0 bloquant**, planches
-de l'aperçu à 47 instants (motion, fondus, zooms, sous-titres). Écarts connus : « To » / « Subject » non traduits
-par Metabase (remplacés à l'affichage par « À » / « Objet ») ; bouton Metabot et « Exploration IA » masqués ; salutation
-de l'accueil aléatoire ; valeurs des données d'exemple en anglais (Facebook, Affiliate…).
-
-Pour passer à la version doublée : réécrire les sous-titres en répliques (`script_fr.json`), générer la voix, puis
-recaler `temps.json` sur la voix (méthode « voix d'abord » de `projets/filtres-tableau-section-question/voix_temps.py`).
+Écarts connus : voir `fiche.json` (« Part » non traduit, « To » / « Subject » remplacés à l'affichage, Metabot masqué,
+salutation aléatoire, données d'exemple en anglais, deux silences insérés dans la voix).

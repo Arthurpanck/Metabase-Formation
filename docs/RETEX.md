@@ -4461,3 +4461,29 @@ conflits rename/rename sur presque toute la playlist et des renvois faux même l
   « To » / « Subject » du panneau d'abonnement ne sont pas traduits → remplacés à l'affichage.
 - Le tirage `latest` de l'image a buté sur le quota (429) : la version épinglée `mirror.gcr.io/metabase/metabase:v0.65.9.1`
   est passée.
+
+## 95. « Collections et droits Metabase : ranger et partager son travail » : de l'aperçu sous-titré à la voix, resserré (10 décembre 2026)
+- Demande : passer l'aperçu sous-titré (§93, 4:30, 55 sous-titres, ≈ 3 640 caractères) en production doublée, resserrée à
+  ≈ 3 min et ≤ 2 300 caractères de voix, avec un budget ElevenLabs serré (plafond 2 500 crédits, ne générer que si le reste
+  dépasse texte + 4 000). Résultat : 32 répliques, **2 285 caractères (≈ 2 285 crédits), aucune régénération**, voix 2:52,
+  vidéo habillée **2:58**, −16,4 LUFS. Ce qui a été gardé / fusionné / coupé est justifié dans
+  `videos_fr_entreprise/_refontes/droits-utilisateur-collections/fiche.json` (coupés : motion « privé → partagé »,
+  piège de la carte verrouillée, liens publics et export).
+- **Un seul fichier source du texte** (`plan.py`) produit script, storyboard, sous-titres et `temps.json` ({id: [début,
+  fin de voix, plan]}), en tempo estimé puis en tempo de la voix (`plan.py voix <clips>`, même règle que `voix_temps.py` :
+  début = max(fin de la voix précédente + écart, début précédent + créneau des gestes)). Les ids restent stables : le
+  motion design (`T('a6')`) et les gestes (`W('b4', /^menu/)`) suivent sans retouche ; les répliques fusionnées gardent
+  des repères internes calculés (fraction d'une réplique) dans `motion.py`.
+- **Débit réel de Clémence ≈ 16 caractères/s** sur des répliques courtes (estimé 14,5) : la vidéo a perdu 8 s ; elles ont
+  été rendues en aérant les enchaînements (0,6 s ; 1,2 s entre motion et écran), à 0 crédit. Estimer à 16 car./s.
+- **Gestes plus nombreux que la diction** (règle 7 : ≥ 1 s par clic) : silences insérés dans les clips payés, dans un
+  silence mesuré (enveloppe < −55 dB, `pauses.py`, idempotent depuis les clips générés). La fenêtre « Déplacer » ouverte
+  depuis une question perso exige « Collections » avant « Équipe Ventes » : 1,8 s de silence après « elle la déplace dans ».
+- **Whisper rattache un silence inséré au mot suivant** (« équipe » daté 1,9 s trop tôt, le clic partait avant le mot) ;
+  une correction générique « mot > 0,8 s » décale à tort les fins de phrase. Correction exacte : un mot qui commence dans
+  un silence connu (positions de `pauses.PAUSES` + `temps.json`, tolérance 0,2 s) est recalé à sa fin (`mots.py`).
+- **Menu « … » ouvert puis clic dans la barre latérale** : Metabase ferme le menu ET ouvre la collection d'un seul clic ;
+  plus besoin d'Échap, et le long trajet (≈ 1,3 s) peut commencer pendant le dernier mot de la réplique précédente.
+- Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
+  voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
+  modale assombrie.

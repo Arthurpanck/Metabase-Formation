@@ -24,7 +24,7 @@
  },
  "sans_bulle_url": true,
  "montage": {
-  "duree": 270.15,
+  "duree": 175.03,
   "sortie": [
    1920,
    1080
@@ -34,77 +34,54 @@
   "cartes": [
    {
     "image": "cartes/badge.png",
-    "debut": 61.04,
-    "fin": 78.02,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/badge.png",
-    "debut": 156.25,
-    "fin": 160.25,
-    "fondu": 0.3,
-    "fondu_entree": 0.3
-   },
-   {
-    "image": "cartes/badge.png",
-    "debut": 190.07,
-    "fin": 194.07,
+    "debut": 43.79,
+    "fin": 56.11,
     "fondu": 0.3,
     "fondu_entree": 0.3
    }
   ],
   "zooms": [
    [
-    84.03,
-    84.53,
-    87.7,
-    88.2,
+    61.13,
+    61.63,
+    63.09,
+    63.59,
     1430,
     330,
     1.5
    ],
    [
-    92.19,
-    92.69,
-    96.15,
-    96.65,
+    68.13,
+    68.63,
+    70.82,
+    71.32,
     1400,
     470,
     1.5
    ],
    [
-    108.56,
-    109.06,
-    117.96,
-    118.46,
+    83.21,
+    83.71,
+    94.32,
+    94.82,
     800,
     440,
     1.7
    ],
    [
-    194.07,
-    194.57,
-    202.12,
-    202.62,
-    1185,
-    340,
-    1.5
-   ],
-   [
-    207.45,
-    207.95,
-    221.17,
-    221.67,
+    134.37,
+    134.87,
+    140.05,
+    140.55,
     1290,
     185,
     1.7
    ],
    [
-    224.42,
-    224.92,
-    230.53,
-    231.03,
+    142.54,
+    143.04,
+    146.69,
+    147.19,
     1408,
     250,
     1.8
@@ -113,40 +90,24 @@
   "plans_originaux": [
    {
     "debut": 0.0,
-    "fin": 60.44,
+    "fin": 44.09,
     "fondu_entree": 0,
     "fondu": 0.4,
     "decalage": -0.0,
     "source": "travail/droits-utilisateur/motion/A.mp4"
    },
    {
-    "debut": 139.08,
-    "fin": 156.15,
-    "fondu_entree": 0.4,
-    "fondu": 0.4,
-    "decalage": -138.58,
-    "source": "travail/droits-utilisateur/motion/D.mp4"
-   },
-   {
-    "debut": 179.05,
-    "fin": 189.97,
-    "fondu_entree": 0.4,
-    "fondu": 0.4,
-    "decalage": -178.55,
-    "source": "travail/droits-utilisateur/motion/F.mp4"
-   },
-   {
-    "debut": 235.49,
-    "fin": 269.85,
+    "debut": 147.39,
+    "fin": 175.13,
     "fondu_entree": 0.4,
     "fondu": 0,
-    "decalage": -234.99,
+    "decalage": -146.89,
     "source": "travail/droits-utilisateur/motion/I.mp4"
    }
   ],
   "fond": "#EBF4FB",
   "zoom_point_fixe": true,
   "ecart_ancres_min": 0.02,
-  "_zooms": "×1,5-1,8 à point fixe (px CSS de la page) : menu Voir (b5), menu Gérer (b7), fenêtre « Enregistrer la question » (c4-c6), carte verrouillée (g2-g3), menu « Part » (h2-h3), avertissement de l'abonnement (h5)"
+  "_zooms": "×1,5-1,8 à point fixe (px CSS de la page), calés sur les mots (motion.py montage_live) : menu Voir (b4), menu Gérer (b6), fenêtre « Enregistrer la question » (c3-c6), menu « Part » (h1), avertissement de l'abonnement (h4)"
  }
 }

@@ -1,0 +1,66 @@
+{
+ "titre": "Collections et droits Metabase : ranger et partager son travail",
+ "titre_miniature": "Ranger et partager\nson travail",
+ "playlist": "Débutant",
+ "rang_propose": 23,
+ "rang_justification": "Juste après « Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint » (n° 22) et avant « Documents Metabase : créer, enrichir et partager un rapport » (n° 23, qui devient 24) : la vidéo clôt le bloc « partager » (export n° 20, abonnement n° 21, alerte n° 22) en expliquant ce que chacun voit vraiment, et elle réutilise l'enregistrement d'une question dans un tableau de bord (n° 16). Les rangs suivants descendent d'un cran ; les renvois de la description supposent cette insertion.",
+ "description": "Où ranger vos questions et tableaux de bord dans Metabase, et qui les verra ? Le point de vue d'une utilisatrice non administratrice, en 3 minutes : la collection décide des droits, pas la question.\n\nDans cette vidéo :\n• La règle : tout est rangé dans une collection, et la collection décide qui voit quoi\n• Les trois accès d'un groupe à une collection : Gérer, Voir, Aucun accès (montrés à l'écran)\n• Où ranger : votre collection personnelle, celle de votre équipe ou une collection commune\n• Le piège le plus fréquent : « Remplacer la question d'origine », coché d'office à l'enregistrement\n• Partager une question : la déplacer dans le tableau de bord de l'équipe\n• Lien copié et abonnement par e-mail : qui voit quoi\n\nÀ voir avant : « Enregistrer une question dans un tableau de bord Metabase » (Débutant, n° 16) et « Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail » (Débutant, n° 21)\nVidéo suivante conseillée : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 24)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/permissions/collections\n\n#Metabase #BusinessIntelligence #Collections #Droits",
+ "hashtags": [
+  "#Metabase",
+  "#BusinessIntelligence",
+  "#Collections",
+  "#Droits"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/permissions/collections",
+  "https://www.metabase.com/docs/latest/exploration-and-organization/collections",
+  "https://www.metabase.com/docs/latest/embedding/public-links",
+  "https://www.metabase.com/docs/latest/permissions/notifications"
+ ],
+ "prerequis": [
+  "Enregistrer une question dans un tableau de bord Metabase",
+  "Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail"
+ ],
+ "duree_s": 177.8,
+ "duree": "2:58",
+ "version_metabase": "v0.65.9.1 (édition libre, image mirror.gcr.io/metabase/metabase:v0.65.9.1)",
+ "pro_enterprise": false,
+ "remplace": [],
+ "slug": "droits-utilisateur-collections",
+ "voix": {
+  "voix": "Clémence (i21CEl4V2LyRfaESBSjO), eleven_v4, réglages par défaut de la playlist",
+  "repliques": 32,
+  "caracteres": 2285,
+  "credits": "≈ 2 285 (1 crédit par caractère), aucune régénération ; silences insérés dans 2 clips payés (0 crédit)"
+ },
+ "resserrement": {
+  "avant": "aperçu sous-titré 4:30, 55 sous-titres, ≈ 3 640 caractères",
+  "apres": "2:58 habillée (voix 2:52), 32 répliques, 2 285 caractères",
+  "garde": [
+   "La règle (la collection décide) et les trois accès, en motion design",
+   "Où ranger : collection personnelle, équipe, commune ; préparer en privé puis déplacer",
+   "Voir et Gérer en une démonstration courte : menu réduit (favoris, Dupliquer) contre menu complet (Épingler, Déplacer, corbeille), Finance absente",
+   "Le piège le plus fréquent : « Remplacer la question d'origine » coché d'office, « Enregistrer en tant que nouvelle question », collection en accès Voir refusée",
+   "Déplacer la question dans le tableau de bord de l'équipe (« Ajouter au tableau de bord » ne propose que la collection personnelle)",
+   "Lien copié (adresse interne) et abonnement (les destinataires voient vos données) fusionnés en deux répliques « Bon à savoir »"
+  ],
+  "coupe": [
+   "Séquence D (motion « privé → partagé ») : son message passe dans une réplique de la démonstration (« Pour l'instant, elle est privée… ») ; la démonstration le prouve, l'animation le répétait.",
+   "Piège « carte verrouillée » (motion F + scène « Point mensuel ») : il concerne surtout l'auteur d'un tableau de bord qui mélange des collections, moins fréquent pour un utilisateur ; la parade (enregistrer les questions dans le tableau de bord) est déjà montrée dans la partie « partager ».",
+   "Liens publics réservés aux administrateurs, export PDF / Excel : retirés de la voix (le récapitulatif garde « Lien, abonnement : vérifiez qui le reçoit »).",
+   "Répliques fusionnées : collection = droits (3 → 2), « où ranger » (4 → 3), Voir (2 → 1), Gérer (2 → 1), piège (2 → 1), récapitulatif (7 → 6)."
+  ]
+ },
+ "ecarts_connus": [
+  "Durée 2:58 habillée, un peu sous les 3 min visées : la voix de Clémence est plus rapide qu'estimé (≈ 16 caractères/s) ; les enchaînements ont été aérés (0,6 s, 1,2 s entre motion et écran) sans rallonger le texte.",
+  "Deux silences insérés dans des clips payés pour laisser le temps aux gestes : 0,9 s après « accès Gérer » (le menu s'ouvre), 1,0 s après « Pour la partager » et 1,8 s après « elle la déplace dans » (clic sur « Collections » avant « Équipe Ventes » dans la fenêtre « Déplacer »).",
+  "Bouton « Part » (traduction incomplète de Metabase 0.65.9.1 pour « Partager ») ; « To » / « Subject » du panneau d'abonnement non traduits par Metabase, remplacés à l'affichage par « À » / « Objet ».",
+  "Bouton Metabot et « Exploration IA » masqués (hors sujet) ; survol des graphiques neutralisé (pas d'infobulle au passage du curseur).",
+  "Salutation de l'accueil aléatoire (« Ça va, Camille ? ») ; valeurs de la base d'exemple en anglais (Facebook, Affiliate, Doohickey…) ; titre « Nombre par Client → Source » de la question modifiée avant son enregistrement (comportement réel).",
+  "Le message « Enregistré — Ajouter ceci à un tableau de bord » reste quelques secondes en bas à gauche après l'enregistrement (comportement réel).",
+  "La voix dit « que vous seul voyez » pour la collection personnelle ; l'animation précise « (et les administrateurs) »."
+ ],
+ "fichier": "videos_fr_entreprise/_refontes/droits-utilisateur-collections/Collections et droits Metabase - ranger et partager son travail.mp4",
+ "miniature": "videos_fr_entreprise/_refontes/droits-utilisateur-collections/miniature.png",
+ "sous_titres": "projets/droits-utilisateur-collections/sous_titres_fr.json (calés sur la voix, non incrustés)"
+}

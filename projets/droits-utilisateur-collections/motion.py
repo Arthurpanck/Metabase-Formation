@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Motion design de « Ranger et partager son travail dans Metabase » : 4 séquences animées (30 i/s, 1920×1080),
-calées sur les sous-titres (temps.json, écrit par plan.py), insérées par montage.plans_originaux.
+"""Motion design de « Ranger et partager son travail dans Metabase » : 2 séquences animées (30 i/s, 1920×1080),
+calées sur la voix (temps.json, écrit par plan.py), insérées par montage.plans_originaux.
 
   A  règle      titre ; pas de droits par élément ; tout est rangé dans une collection qui décide qui voit ;
                 trois accès (Gérer / Voir / Aucun accès) ; trois étages (perso, équipe, commun) ; préparer puis déplacer
-  D  partager   une question perso reste privée (tableaux de bord perso seulement) ; on la déplace vers l'équipe
-  F  piège 1    tableau de bord qui mélange deux collections : cadenas pour qui n'a pas accès à l'une d'elles
   I  à retenir  quatre réflexes, modèles et métriques, l'administrateur ; carte de fin
 
-  python3 motion.py               # rend travail/droits-utilisateur/motion/{A,D,F,I}.mp4 et met à jour config.json
+  python3 motion.py               # rend travail/droits-utilisateur/motion/{A,I}.mp4 ; met à jour config.json (plans, zooms, badge)
   python3 motion.py --apercu      # quelques PNG (travail/droits-utilisateur/motion/apercu_*.png)
 Style de la série : fond clair uni (#EBF4FB), Lato, bleu Metabase #509EE3, texte marine. Bas de l'image (y > 880)
 laissé libre pour les sous-titres incrustés.
@@ -39,6 +37,10 @@ TEMPS = json.load(open(os.path.join(HERE, 'temps.json')))
 L = TEMPS['lignes']
 DUREE = TEMPS['duree']
 def T(k, i=0): return L[k][i]
+def TM(k, f): return L[k][0] + f * (L[k][1] - L[k][0])   # instant à la fraction f de la réplique k
+# repères internes de la version resserrée (répliques fusionnées) : a4 = « c'est elle qui décide » (milieu de a3),
+# a9 = passage à « Où ranger ? » (début de a10), i7 = « pour un autre accès » (milieu de i6)
+L['a4'] = [round(TM('a3', 0.48), 2)] * 2 + ['M']; L['a9'] = L['a10']; L['i7'] = [round(TM('i6', 0.5), 2)] * 2 + ['M']
 
 
 # ------------------------------------------------------------------ animation
@@ -366,94 +368,6 @@ def seq_A(t):
     return im
 
 
-# ------------------------------------------------------------------ séquence D
-def seq_D(t):
-    im = Image.new('RGBA', (W, H), FOND_C + (255,))
-    t1, t2, t3, tf = T('d1'), T('d2'), T('d3'), T('d3', 1)
-    titre_scene(im, t, 'Privée tant qu\'elle est chez vous', t1, t3 - 0.3)
-    titre_scene(im, t, "Pour la partager : la déplacer", t3, None)
-    # zones
-    def zone(x0, y0, x1, y1, ic, nom, sous, a, coul=BLEU):
-        def dz(d, x, y, w, h):
-            d.rounded_rectangle((x, y, x + w, y + h), 28, fill=(255, 255, 255, 150), outline=mix(coul, BLANC, .35), width=4)
-            ICONES[ic](d, x + 56, y + 52, 46, coul)
-            d.text((x + 96, y + 52), nom, font=F(NOIR, 34), fill=MARINE, anchor='lm')
-            d.text((x + 30, y + h - 36), sous, font=F(REG, 28), fill=GRIS, anchor='lm')
-        couche(im, (x0, y0, x1, y1), dz, a)
-    zone(140, 220, 860, 820, 'personne', 'Votre collection personnelle', 'vous seul', ap(t, t1, .5))
-    zone(1060, 220, 1780, 820, 'groupe', 'Équipe Ventes', 'tout le service', ap(t, t2 - 0.2, .5) if t < t3 else 1)
-    kmv = ap(t, t3 + 1.2, 1.2)
-    # question privée
-    qx, qy = lerp(500, 1420, kmv), lerp(400, 400, kmv)
-    carte_el(im, qx, qy, 430, 110, 'question', 'Commandes par canal', 'privée' if kmv < .5 else 'partagée', ap(t, t1 + .3, .5),
-             pop((t - t1 - .3) / .5), bord=BLEU if kmv > .5 else None)
-    if kmv < .5:
-        icone(im, 'cadenas', qx + 160, qy - 50, 34, GRIS, ap(t, t1 + .9, .4))
-    # tableaux de bord : perso (oui) / équipe (non)
-    a2 = ap(t, t2, .5)
-    carte_el(im, 500, 660, 380, 100, 'tdb', 'Tableau de bord perso', alpha=a2, taille=28)
-    carte_el(im, 1420, 660, 380, 100, 'tdb', 'Suivi des ventes', alpha=ap(t, t2 + .6, .5), taille=28)
-    if t < t3 + 1.2:
-        kk = dis(t, t3 + 0.9)
-        fleche(im, (500, 460), (500, 600), ap(t, t2 + .4, .5), VERT, 8, alpha=kk)
-        pastille(im, 560, 530, 26, VERT_C, 'coche', VERT, ap(t, t2 + .8, .3) * kk)
-        fleche(im, (700, 450), (1220, 640), ap(t, t2 + 1.0, .7), ROUGE, 7, True, alpha=kk)
-        pastille(im, 960, 545, 30, ROUGE_C, 'croix', ROUGE, ap(t, t2 + 1.6, .3) * kk)
-    # déplacement
-    if t >= t3:
-        fleche(im, (700, 330), (1220, 330), ap(t, t3 + .5, .7), BLEU_F, 9)
-        texte(im, 960, 250, 'Déplacer', F(MAIN, 56), BLEU_F, ap(t, t3 + .7, .4), 'ma')
-        k = ap(t, t3 + 2.6, .5)
-        fleche(im, (1420, 460), (1420, 600), k, VERT, 8)
-        pastille(im, 1480, 530, 26, VERT_C, 'coche', VERT, ap(t, t3 + 2.9, .3))
-        for i in range(4):
-            pastille(im, 1300 + i * 70, 735, 28, PALE, 'personne', BLEU, ap(t, t3 + 3.2 + i * .12, .3))
-    return im
-
-
-# ------------------------------------------------------------------ séquence F
-def mini_graph(d, x, y, w, h, c, k=1.0):
-    vals = [.35, .5, .45, .62, .58, .75, .7, .86]
-    n = len(vals); bw = w / (n * 1.5)
-    for i, v in enumerate(vals):
-        bx = x + i * w / n + bw * .25
-        d.rounded_rectangle((bx, y + h - h * v * k, bx + bw, y + h), 4, fill=c)
-
-
-def seq_F(t):
-    im = Image.new('RGBA', (W, H), FOND_C + (255,))
-    t1, t2 = T('f1'), T('f2')
-    titre_scene(im, t, 'Piège n° 1 : la carte verrouillée', t1)
-    a = ap(t, t1 + .2, .5)
-    def dz(d, x, y, w, h):
-        ombre(d, (x, y, x + w, y + h), 22, 50)
-        d.rounded_rectangle((x, y, x + w, y + h), 22, fill=BLANC)
-        ICONES['tdb'](d, x + 52, y + 50, 40, BLEU)
-        d.text((x + 90, y + 50), 'Point mensuel', font=F(NOIR, 36), fill=MARINE, anchor='lm')
-        d.text((x + w - 30, y + 50), 'rangé dans « Rapports de direction »', font=F(REG, 26), fill=GRIS, anchor='rm')
-    couche(im, (230, 190, 1690, 800), dz, a)
-    kv = ap(t, t2 + 1.0, .6)   # Camille regarde -> cadenas
-    for i, (nom, coll, c) in enumerate((("Chiffre d'affaires", 'Rapports de direction', VERT), ('Taxes par trimestre', 'Finance', BLEU))):
-        x0 = 280 + i * 700
-        ai = ap(t, t1 + .6 + i * .4, .5)
-        bloque = i == 1
-        def dc(d, x, y, w, h, nom=nom, coll=coll, c=c, bloque=bloque):
-            d.rounded_rectangle((x, y, x + w, y + h), 16, fill=BLANC, outline=(215, 225, 236), width=3)
-            if bloque and kv > 0:
-                d.rounded_rectangle((x + 3, y + 3, x + w - 3, y + h - 3), 14, fill=mix(BLANC, (245, 247, 250), kv))
-            d.text((x + 24, y + 30), nom, font=F(GRAS, 30), fill=mix(MARINE, (200, 205, 212), kv if bloque else 0), anchor='lm')
-            mini_graph(d, x + 40, y + 80, w - 80, h - 170, mix(c, (236, 239, 243), kv if bloque else 0))
-            if bloque and kv > 0.02:
-                ICONES['cadenas'](d, x + w / 2, y + h / 2 - 10, 90 * kv, GRIS)
-        couche(im, (x0, 290, x0 + 660, 700), dc, ai)
-        puce(im, x0 + 330, 752, f'question rangée dans « {coll} »', PALE if i == 0 else JAUNE_C, BLEU_F if i == 0 else (150, 100, 10),
-             ap(t, t1 + 1.4 + i * .4, .4), 24, 'dossier')
-    if kv > 0:
-        texte(im, 1310, 560, 'accès refusé', F(GRAS, 30), GRIS, kv, 'ma')
-    puce(im, 960, 850, 'Camille (Ventes) n\'a pas accès à Finance', ROUGE_C, ROUGE, ap(t, t2 + .3, .4), 28, 'personne')
-    return im
-
-
 # ------------------------------------------------------------------ séquence I
 def seq_I(t):
     im = Image.new('RGBA', (W, H), FOND_C + (255,))
@@ -463,7 +377,7 @@ def seq_I(t):
     REG_ = [('personne', 'Brouillons et essais', 'votre collection personnelle', 'i2'),
             ('copie', "Modifier une question partagée", '« Enregistrer en tant que nouvelle question »', 'i3'),
             ('fleche', 'Partager avec le service', "déplacer dans la collection ou le tableau de bord de l'équipe", 'i4'),
-            ('mail', 'Abonnement, export, lien', 'les destinataires voient ce que vous voyez', 'i5')]
+            ('mail', 'Lien, abonnement', 'vérifiez qui le reçoit', 'i5')]
     for i, (ic, a1, a2, k) in enumerate(REG_):
         tk = T(k); y = 220 + i * 128
         a = ap(t, tk, .45) * sortie
@@ -496,11 +410,11 @@ def seq_I(t):
 # ------------------------------------------------------------------ rendu
 def bornes():
     """(nom, début, fin) des séquences M, d'après temps.json"""
-    noms = iter('ADFI')
+    noms = iter('AI')
     return [(next(noms), a, b) for a, b, p in TEMPS['plans'] if p == 'M']
 
 
-FONCS = {'A': seq_A, 'D': seq_D, 'F': seq_F, 'I': seq_I}
+FONCS = {'A': seq_A, 'I': seq_I}
 
 
 def rendre(nom, deb, fin):
@@ -514,6 +428,34 @@ def rendre(nom, deb, fin):
     p.stdin.close(); p.wait()
     print(nom, f'{c0:.2f}-{c1:.2f}', n, 'images ->', out)
     return c0
+
+
+def Wm(k, motif, d=0.0, n=1):
+    """début du n-ième mot de la réplique k qui correspond à motif (mots.json) ; à défaut T(k) + d (même règle que scenes.js)"""
+    import re, unicodedata
+    p = os.path.join(HERE, 'mots.json')
+    if os.path.exists(p):
+        ordre = [x for x in TEMPS['lignes']]
+        i = ordre.index(k); fin = TEMPS['lignes'][ordre[i + 1]][0] if i + 1 < len(ordre) else DUREE
+        nm = lambda w: ''.join(c for c in unicodedata.normalize('NFD', w) if unicodedata.category(c) != 'Mn').lower()
+        ms = [m for m in json.load(open(p)) if T(k) - 0.3 <= m[1] <= fin + 0.1 and re.search(motif, nm(m[0]))]
+        if len(ms) >= n: return ms[n - 1][1]
+        print('mot absent', k, motif)
+    return T(k) + d
+
+
+def montage_live():
+    """zooms à point fixe (px CSS de la page) et badge de session, calés sur les mots de la voix (mêmes mots que scenes.js)"""
+    def z(e, s, cx, cy, f, d=0.5): return [round(e, 2), round(e + d, 2), round(s - d, 2), round(s, 2), cx, cy, f]
+    zooms = [
+        z(Wm('b4', r'^menu', 4.6) + 0.35, T('b6') - 0.15, 1430, 330, 1.5),          # menu réduit (accès Voir)
+        z(Wm('b6', r'^peut', 3.0) + 0.35, T('c1') - 0.15, 1400, 470, 1.5),          # menu complet (accès Gérer)
+        z(Wm('c3', r'^sauvegarde', 0.5) + 0.45, Wm('c6', r'^renomme', 3.4) - 0.1, 800, 440, 1.7),   # « Remplacer la question d'origine »
+        z(Wm('h1', r'^savoir', 0.5) + 0.35, T('h4') - 0.55, 1290, 185, 1.7),          # menu « Part »
+        z(Wm('h4', r'^abonnement', 0.7) + 1.0, T('i1') - 0.3, 1408, 250, 1.8),      # avertissement de l'abonnement
+    ]
+    cartes = [{"image": "cartes/badge.png", "debut": round(T('b1') - 0.2, 2), "fin": round(T('b2', 1) + 0.6, 2), "fondu": 0.3, "fondu_entree": 0.3}]
+    return zooms, cartes
 
 
 if __name__ == '__main__' and '--cartes' not in sys.argv:
@@ -533,6 +475,9 @@ if __name__ == '__main__' and '--cartes' not in sys.argv:
                       "decalage": round(-c0, 3), "source": f"travail/droits-utilisateur/motion/{nom}.mp4"})
     cp = os.path.join(HERE, 'config.json'); cfg = json.load(open(cp))
     cfg['montage']['plans_originaux'] = plans; cfg['montage']['duree'] = DUREE
+    cfg['montage']['zooms'], cfg['montage']['cartes'] = montage_live()
+    cfg['montage']['_zooms'] = ("×1,5-1,8 à point fixe (px CSS de la page), calés sur les mots (motion.py montage_live) : menu Voir (b4), "
+                                "menu Gérer (b6), fenêtre « Enregistrer la question » (c3-c6), menu « Part » (h1), avertissement de l'abonnement (h4)")
     json.dump(cfg, open(cp, 'w'), ensure_ascii=False, indent=1)
     print('config.json : plans_originaux', len(plans), 'durée', DUREE)
 

@@ -1,430 +1,345 @@
 {
- "_doc": "création originale : référence de tempo = sous-titres (plan.py)",
+ "_doc": "création originale : tempo de la voix (plan.py)",
  "creation": true,
  "source": null,
- "duree": 270.15,
+ "duree": 175.03,
  "plans": [
   [
    0.4,
-   60.34,
+   43.99,
    "M"
   ],
   [
-   60.54,
-   138.98,
+   43.99,
+   147.49,
    "L"
   ],
   [
-   139.18,
-   156.05,
-   "M"
-  ],
-  [
-   156.25,
-   178.95,
-   "L"
-  ],
-  [
-   179.15,
-   189.87,
-   "M"
-  ],
-  [
-   190.07,
-   235.39,
-   "L"
-  ],
-  [
-   235.59,
-   269.75,
+   147.49,
+   175.03,
    "M"
   ]
  ],
  "phrases": [
   {
    "id": "a2",
-   "t": 4.2,
-   "fin": 8.58,
+   "partie": "M",
+   "t": 3.6,
+   "fin": 7.1,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Dans Metabase, on ne règle pas les droits question par question."
+   "texte_fr": "Dans Metabase, on ne règle pas les droits question par question :",
+   "intention_fr": "Dans Metabase, on ne règle pas les droits question par question :"
   },
   {
    "id": "a3",
-   "t": 8.78,
-   "fin": 14.31,
+   "partie": "M",
+   "t": 7.7,
+   "fin": 11.77,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Chaque question, tableau de bord, modèle ou métrique est rangé dans une collection…"
-  },
-  {
-   "id": "a4",
-   "t": 14.51,
-   "fin": 18.22,
-   "texte_en": "",
-   "intention_fr": "… et c'est la collection qui décide qui peut le voir."
+   "texte_fr": "tout est rangé dans une collection, et c'est elle qui décide qui voit quoi.",
+   "intention_fr": "tout est rangé dans une collection, et c'est elle qui décide qui voit quoi."
   },
   {
    "id": "a5",
-   "t": 18.42,
-   "fin": 24.07,
+   "partie": "M",
+   "t": 12.37,
+   "fin": 15.89,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Pour chaque collection, l'administrateur donne à votre groupe un de ces trois accès :"
+   "texte_fr": "Votre groupe a l'un de ces trois accès à chaque collection :",
+   "intention_fr": "Votre groupe a l'un de ces trois accès à chaque collection :"
   },
   {
    "id": "a6",
-   "t": 24.27,
-   "fin": 27.74,
+   "partie": "M",
+   "t": 16.49,
+   "fin": 19.91,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Gérer : vous créez, modifiez, déplacez et rangez."
+   "texte_fr": "Gérer : créer, modifier, déplacer.",
+   "intention_fr": "Gérer : créer, modifier, déplacer."
   },
   {
    "id": "a7",
-   "t": 27.94,
-   "fin": 32.2,
+   "partie": "M",
+   "t": 20.51,
+   "fin": 23.63,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Voir : vous consultez et pouvez dupliquer, mais rien modifier."
+   "texte_fr": "Voir : consulter, sans rien modifier.",
+   "intention_fr": "Voir : consulter, sans rien modifier."
   },
   {
    "id": "a8",
-   "t": 32.4,
-   "fin": 36.42,
+   "partie": "M",
+   "t": 24.23,
+   "fin": 27.2,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Aucun accès : la collection n'apparaît même pas pour vous."
-  },
-  {
-   "id": "a9",
-   "t": 36.62,
-   "fin": 39.96,
-   "texte_en": "",
-   "intention_fr": "Vous, vous choisissez où ranger. Trois étages :"
+   "texte_fr": "Aucun accès : la collection n'apparaît même pas.",
+   "intention_fr": "Aucun accès : la collection n'apparaît même pas."
   },
   {
    "id": "a10",
-   "t": 40.16,
-   "fin": 45.39,
+   "partie": "M",
+   "t": 27.8,
+   "fin": 31.88,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "votre collection personnelle, que vous seul voyez (avec les administrateurs) ;"
+   "texte_fr": "Où ranger ? Votre collection personnelle, que vous seul voyez ;",
+   "intention_fr": "Où ranger ? Votre collection personnelle, que vous seul voyez ;"
   },
   {
    "id": "a11",
-   "t": 45.59,
-   "fin": 49.73,
+   "partie": "M",
+   "t": 32.48,
+   "fin": 33.76,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "la collection de votre équipe, partagée avec votre service ;"
+   "texte_fr": "celle de votre équipe ;",
+   "intention_fr": "celle de votre équipe ;"
   },
   {
    "id": "a12",
-   "t": 49.93,
-   "fin": 54.49,
+   "partie": "M",
+   "t": 34.36,
+   "fin": 37.6,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "les collections communes, souvent en lecture seule pour la plupart."
+   "texte_fr": "ou une collection commune, souvent en lecture seule.",
+   "intention_fr": "ou une collection commune, souvent en lecture seule."
   },
   {
    "id": "a13",
-   "t": 54.69,
-   "fin": 60.34,
+   "partie": "M",
+   "t": 38.2,
+   "fin": 42.79,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Le bon réflexe : on prépare en privé, puis on déplace vers l'équipe quand c'est prêt."
+   "texte_fr": "Le bon réflexe : préparer en privé, puis déplacer vers l'équipe.",
+   "intention_fr": "Le bon réflexe : préparer en privé, puis déplacer vers l'équipe."
   },
   {
    "id": "b1",
-   "t": 60.54,
-   "fin": 66.07,
+   "partie": "L",
+   "t": 43.99,
+   "fin": 48.28,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Voyons-le en vrai avec Camille, du service Ventes (elle n'est pas administratrice)."
+   "texte_fr": "Voyons-le avec Camille, du service Ventes, qui n'est pas administratrice.",
+   "intention_fr": "Voyons-le avec Camille, du service Ventes, qui n'est pas administratrice."
   },
   {
    "id": "b2",
-   "t": 66.27,
-   "fin": 72.47,
+   "partie": "L",
+   "t": 48.88,
+   "fin": 55.51,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Sa barre latérale : sa collection personnelle, « Rapports de direction » et « Équipe Ventes »."
-  },
-  {
-   "id": "b3",
-   "t": 72.67,
-   "fin": 78.02,
-   "texte_en": "",
-   "intention_fr": "Pas de collection Finance : Camille n'y a aucun accès, elle ne la voit donc pas."
+   "texte_fr": "Elle voit sa collection personnelle, « Rapports de direction » et « Équipe Ventes »… mais pas Finance : aucun accès.",
+   "intention_fr": "Elle voit sa collection personnelle, « Rapports de direction » et « Équipe Ventes »… mais pas Finance : aucun accès."
   },
   {
    "id": "b4",
-   "t": 78.22,
-   "fin": 81.93,
+   "partie": "L",
+   "t": 56.11,
+   "fin": 63.14,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Dans « Rapports de direction », elle a l'accès Voir :"
-  },
-  {
-   "id": "b5",
-   "t": 82.13,
-   "fin": 87.9,
-   "texte_en": "",
-   "intention_fr": "pas de cases à cocher, et le menu se limite à « Ajouter aux favoris » et « Dupliquer »."
+   "texte_fr": "Dans « Rapports de direction », accès Voir : pas de cases à cocher, et un menu réduit aux favoris et à « Dupliquer ».",
+   "intention_fr": "Dans « Rapports de direction », accès Voir : pas de cases à cocher, et un menu réduit aux favoris et à « Dupliquer »."
   },
   {
    "id": "b6",
-   "t": 88.1,
-   "fin": 91.39,
+   "partie": "L",
+   "t": 63.74,
+   "fin": 71.14,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Dans « Équipe Ventes », elle a l'accès Gérer :"
-  },
-  {
-   "id": "b7",
-   "t": 91.59,
-   "fin": 96.15,
-   "texte_en": "",
-   "intention_fr": "elle peut « Épingler ceci », « Déplacer » ou mettre à la corbeille."
+   "texte_fr": "Dans « Équipe Ventes », accès Gérer : elle peut épingler, déplacer ou mettre à la corbeille.",
+   "intention_fr": "Dans « Équipe Ventes », accès Gérer : elle peut épingler, déplacer ou mettre à la corbeille."
   },
   {
    "id": "c1",
-   "t": 96.35,
-   "fin": 102.3,
+   "partie": "L",
+   "t": 71.47,
+   "fin": 76.87,
+   "image": "demo",
    "texte_en": "",
+   "texte_fr": "Camille veut voir « Commandes par canal » en anneau, sans rien changer pour ses collègues.",
    "intention_fr": "Camille veut voir « Commandes par canal » en anneau, sans rien changer pour ses collègues."
   },
   {
    "id": "c2",
-   "t": 102.5,
-   "fin": 105.9,
+   "partie": "L",
+   "t": 76.87,
+   "fin": 81.77,
+   "image": "demo",
    "texte_en": "",
+   "texte_fr": "Elle change la visualisation…",
    "intention_fr": "Elle change la visualisation…"
   },
   {
    "id": "c3",
-   "t": 106.1,
-   "fin": 108.66,
+   "partie": "L",
+   "t": 81.77,
+   "fin": 84.37,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "… puis clique sur « Sauvegarder »."
+   "texte_fr": "… puis sauvegarde.",
+   "intention_fr": "… puis sauvegarde."
   },
   {
    "id": "c4",
-   "t": 108.86,
-   "fin": 113.73,
+   "partie": "L",
+   "t": 84.37,
+   "fin": 90.74,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Attention : Metabase coche d'office « Remplacer la question d'origine »."
-  },
-  {
-   "id": "c5",
-   "t": 113.93,
-   "fin": 117.46,
-   "texte_en": "",
-   "intention_fr": "Cela changerait la question pour tout le service !"
+   "texte_fr": "Piège : Metabase coche d'office « Remplacer la question d'origine », ce qui la changerait pour tout le service !",
+   "intention_fr": "Piège : Metabase coche d'office « Remplacer la question d'origine », ce qui la changerait pour tout le service !"
   },
   {
    "id": "c6",
-   "t": 117.66,
-   "fin": 121.73,
+   "partie": "L",
+   "t": 91.34,
+   "fin": 97.54,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Elle choisit « Enregistrer en tant que nouvelle question »,"
-  },
-  {
-   "id": "c7",
-   "t": 121.93,
-   "fin": 124.73,
-   "texte_en": "",
-   "intention_fr": "lui donne un nom…"
+   "texte_fr": "Elle choisit « Enregistrer en tant que nouvelle question », la renomme…",
+   "intention_fr": "Elle choisit « Enregistrer en tant que nouvelle question », la renomme…"
   },
   {
    "id": "c8",
-   "t": 124.93,
-   "fin": 127.33,
+   "partie": "L",
+   "t": 97.54,
+   "fin": 103.78,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "… et choisit où la ranger."
-  },
-  {
-   "id": "c9",
-   "t": 127.53,
-   "fin": 133.79,
-   "texte_en": "",
-   "intention_fr": "« Rapports de direction » ne peut pas être choisie : avec l'accès Voir, on n'y enregistre rien."
+   "texte_fr": "… et où la ranger : « Rapports de direction » est refusée, car avec l'accès Voir, on n'y enregistre rien.",
+   "intention_fr": "… et où la ranger : « Rapports de direction » est refusée, car avec l'accès Voir, on n'y enregistre rien."
   },
   {
    "id": "c10",
-   "t": 133.99,
-   "fin": 138.98,
+   "partie": "L",
+   "t": 104.38,
+   "fin": 110.38,
+   "image": "demo",
    "texte_en": "",
+   "texte_fr": "Ce sera sa collection personnelle : un essai que personne d'autre ne voit.",
    "intention_fr": "Ce sera sa collection personnelle : un essai que personne d'autre ne voit."
   },
   {
-   "id": "d1",
-   "t": 139.18,
-   "fin": 144.46,
-   "texte_en": "",
-   "intention_fr": "Tant qu'une question est dans votre collection personnelle, elle reste privée :"
-  },
-  {
-   "id": "d2",
-   "t": 144.66,
-   "fin": 148.74,
-   "texte_en": "",
-   "intention_fr": "elle ne peut aller que sur vos tableaux de bord personnels."
-  },
-  {
-   "id": "d3",
-   "t": 148.94,
-   "fin": 156.05,
-   "texte_en": "",
-   "intention_fr": "Pour la partager, déplacez-la dans la collection de l'équipe, ou directement dans un de ses tableaux de bord."
-  },
-  {
    "id": "e1",
-   "t": 156.25,
-   "fin": 161.84,
+   "partie": "L",
+   "t": 110.38,
+   "fin": 115.98,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "La preuve : « Ajouter au tableau de bord » ne propose que sa collection personnelle."
+   "texte_fr": "Pour l'instant, elle est privée : « Ajouter au tableau de bord » ne propose que sa collection personnelle.",
+   "intention_fr": "Pour l'instant, elle est privée : « Ajouter au tableau de bord » ne propose que sa collection personnelle."
   },
   {
    "id": "e2",
-   "t": 162.04,
-   "fin": 165.04,
+   "partie": "L",
+   "t": 116.58,
+   "fin": 127.58,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Camille choisit donc « Déplacer »…"
-  },
-  {
-   "id": "e3",
-   "t": 165.24,
-   "fin": 169.74,
-   "texte_en": "",
-   "intention_fr": "… « Équipe Ventes », puis le tableau de bord « Suivi des ventes »."
+   "texte_fr": "Pour la partager, elle la déplace dans « Équipe Ventes », directement dans le tableau de bord « Suivi des ventes ».",
+   "intention_fr": "Pour la partager, elle la déplace dans « Équipe Ventes », directement dans le tableau de bord « Suivi des ventes »."
   },
   {
    "id": "e4",
-   "t": 169.94,
-   "fin": 174.62,
+   "partie": "L",
+   "t": 127.58,
+   "fin": 133.58,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Enregistrée dans le tableau de bord, la question en prend les droits."
-  },
-  {
-   "id": "e5",
-   "t": 174.82,
-   "fin": 178.95,
-   "texte_en": "",
-   "intention_fr": "Elle sauvegarde : tout le service Ventes la voit maintenant."
-  },
-  {
-   "id": "f1",
-   "t": 179.15,
-   "fin": 184.68,
-   "texte_en": "",
-   "intention_fr": "Piège n° 1 : un tableau de bord qui mélange des questions de plusieurs collections."
-  },
-  {
-   "id": "f2",
-   "t": 184.88,
-   "fin": 189.87,
-   "texte_en": "",
-   "intention_fr": "Qui n'a pas accès à l'une d'elles voit un cadenas à la place du graphique."
-  },
-  {
-   "id": "g1",
-   "t": 190.07,
-   "fin": 193.67,
-   "texte_en": "",
-   "intention_fr": "C'est ce que voit Camille dans « Point mensuel » :"
-  },
-  {
-   "id": "g2",
-   "t": 193.87,
-   "fin": 198.92,
-   "texte_en": "",
-   "intention_fr": "la question des taxes est rangée dans Finance, Camille ne peut pas la voir."
-  },
-  {
-   "id": "g3",
-   "t": 199.12,
-   "fin": 205.55,
-   "texte_en": "",
-   "intention_fr": "La parade : enregistrer les questions dans le tableau de bord, ou dans la même collection que lui."
+   "texte_fr": "Elle sauvegarde : la question prend les droits du tableau de bord, et tout le service la voit.",
+   "intention_fr": "Elle sauvegarde : la question prend les droits du tableau de bord, et tout le service la voit."
   },
   {
    "id": "h1",
-   "t": 205.75,
-   "fin": 210.01,
+   "partie": "L",
+   "t": 133.58,
+   "fin": 140.5,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Piège n° 2 : croire qu'un lien rend un tableau de bord public."
-  },
-  {
-   "id": "h2",
-   "t": 210.21,
-   "fin": 216.77,
-   "texte_en": "",
-   "intention_fr": "« Copier le lien » donne une adresse interne : seuls ceux qui ont accès à la collection l'ouvriront."
-  },
-  {
-   "id": "h3",
-   "t": 216.97,
-   "fin": 221.47,
-   "texte_en": "",
-   "intention_fr": "Les liens publics, sans compte, sont réservés aux administrateurs."
+   "texte_fr": "Bon à savoir : « Copier le lien » donne une adresse interne ; seuls ceux qui ont accès à la collection l'ouvriront.",
+   "intention_fr": "Bon à savoir : « Copier le lien » donne une adresse interne ; seuls ceux qui ont accès à la collection l'ouvriront."
   },
   {
    "id": "h4",
-   "t": 221.67,
-   "fin": 224.42,
+   "partie": "L",
+   "t": 141.1,
+   "fin": 146.29,
+   "image": "demo",
    "texte_en": "",
-   "intention_fr": "Piège n° 3 : l'abonnement par e-mail."
-  },
-  {
-   "id": "h5",
-   "t": 224.62,
-   "fin": 230.63,
-   "texte_en": "",
-   "intention_fr": "Les destinataires verront les données exactement comme vous, quels que soient leurs droits."
-  },
-  {
-   "id": "h6",
-   "t": 230.83,
-   "fin": 235.39,
-   "texte_en": "",
-   "intention_fr": "Même prudence avec un export PDF ou Excel : vérifiez à qui il part."
+   "texte_fr": "Et un abonnement envoie les données telles que vous les voyez, quels que soient les droits des destinataires.",
+   "intention_fr": "Et un abonnement envoie les données telles que vous les voyez, quels que soient les droits des destinataires."
   },
   {
    "id": "i1",
-   "t": 235.59,
-   "fin": 237.39,
+   "partie": "M",
+   "t": 147.49,
+   "fin": 148.41,
+   "image": "diapo",
    "texte_en": "",
+   "texte_fr": "À retenir :",
    "intention_fr": "À retenir :"
   },
   {
    "id": "i2",
-   "t": 237.59,
-   "fin": 241.42,
+   "partie": "M",
+   "t": 149.01,
+   "fin": 151.6,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "1. Brouillons et essais : votre collection personnelle."
+   "texte_fr": "les brouillons, dans votre collection personnelle ;",
+   "intention_fr": "les brouillons, dans votre collection personnelle ;"
   },
   {
    "id": "i3",
-   "t": 241.62,
-   "fin": 247.22,
+   "partie": "M",
+   "t": 152.2,
+   "fin": 156.87,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "2. Une question partagée à modifier : « Enregistrer en tant que nouvelle question »."
+   "texte_fr": "une question partagée à modifier : « Enregistrer en tant que nouvelle question » ;",
+   "intention_fr": "une question partagée à modifier : « Enregistrer en tant que nouvelle question » ;"
   },
   {
    "id": "i4",
-   "t": 247.42,
-   "fin": 252.82,
+   "partie": "M",
+   "t": 157.47,
+   "fin": 162.02,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "3. Pour partager : déplacez dans la collection ou le tableau de bord de l'équipe."
+   "texte_fr": "pour partager, déplacez vers la collection ou le tableau de bord de l'équipe ;",
+   "intention_fr": "pour partager, déplacez vers la collection ou le tableau de bord de l'équipe ;"
   },
   {
    "id": "i5",
-   "t": 253.02,
-   "fin": 257.95,
+   "partie": "M",
+   "t": 162.62,
+   "fin": 166.22,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "4. Abonnement, export, lien : les destinataires voient ce que vous voyez."
+   "texte_fr": "et avant un lien ou un abonnement, vérifiez qui le reçoit.",
+   "intention_fr": "et avant un lien ou un abonnement, vérifiez qui le reçoit."
   },
   {
    "id": "i6",
-   "t": 258.15,
-   "fin": 262.1,
+   "partie": "M",
+   "t": 166.82,
+   "fin": 171.83,
+   "image": "diapo",
    "texte_en": "",
-   "intention_fr": "Modèles et métriques suivent exactement les mêmes règles."
-  },
-  {
-   "id": "i7",
-   "t": 262.3,
-   "fin": 267.05,
-   "texte_en": "",
-   "intention_fr": "Besoin d'un autre accès ? Demandez-le à votre administrateur Metabase."
+   "texte_fr": "Modèles et métriques suivent les mêmes règles ; pour un autre accès, voyez votre administrateur.",
+   "intention_fr": "Modèles et métriques suivent les mêmes règles ; pour un autre accès, voyez votre administrateur."
   }
  ]
 }

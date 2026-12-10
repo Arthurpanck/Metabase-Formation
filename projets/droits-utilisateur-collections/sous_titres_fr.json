@@ -1,280 +1,225 @@
 {
- "_temps": "sous-titres (aperçu sans voix, ils donnent le tempo)",
+ "_temps": "voix",
  "sous_titres": [
   [
-   4.2,
-   8.58,
-   "Dans Metabase, on ne règle pas les droits question par question."
+   3.6,
+   7.1,
+   "Dans Metabase, on ne règle pas les droits question par question :"
   ],
   [
-   8.78,
-   14.31,
-   "Chaque question, tableau de bord, modèle ou métrique est rangé dans une collection…"
+   7.7,
+   11.77,
+   "tout est rangé dans une collection, et c'est elle qui décide qui voit quoi."
   ],
   [
-   14.51,
-   18.22,
-   "… et c'est la collection qui décide qui peut le voir."
+   12.37,
+   15.89,
+   "Votre groupe a l'un de ces trois accès à chaque collection :"
   ],
   [
-   18.42,
-   24.07,
-   "Pour chaque collection, l'administrateur donne à votre groupe un de ces trois accès :"
+   16.49,
+   19.91,
+   "Gérer : créer, modifier, déplacer."
   ],
   [
-   24.27,
-   27.74,
-   "Gérer : vous créez, modifiez, déplacez et rangez."
+   20.51,
+   23.63,
+   "Voir : consulter, sans rien modifier."
   ],
   [
-   27.94,
-   32.2,
-   "Voir : vous consultez et pouvez dupliquer, mais rien modifier."
+   24.23,
+   27.2,
+   "Aucun accès : la collection n'apparaît même pas."
   ],
   [
-   32.4,
-   36.42,
-   "Aucun accès : la collection n'apparaît même pas pour vous."
+   27.8,
+   31.88,
+   "Où ranger ? Votre collection personnelle, que vous seul voyez ;"
   ],
   [
-   36.62,
-   39.96,
-   "Vous, vous choisissez où ranger. Trois étages :"
+   32.48,
+   33.76,
+   "celle de votre équipe ;"
   ],
   [
-   40.16,
-   45.39,
-   "votre collection personnelle, que vous seul voyez (avec les administrateurs) ;"
+   34.36,
+   37.6,
+   "ou une collection commune, souvent en lecture seule."
   ],
   [
-   45.59,
-   49.73,
-   "la collection de votre équipe, partagée avec votre service ;"
+   38.2,
+   42.79,
+   "Le bon réflexe : préparer en privé, puis déplacer vers l'équipe."
   ],
   [
-   49.93,
-   54.49,
-   "les collections communes, souvent en lecture seule pour la plupart."
+   43.99,
+   48.28,
+   "Voyons-le avec Camille, du service Ventes, qui n'est pas administratrice."
   ],
   [
-   54.69,
-   60.34,
-   "Le bon réflexe : on prépare en privé, puis on déplace vers l'équipe quand c'est prêt."
+   48.88,
+   50.96,
+   "Elle voit sa collection personnelle,"
   ],
   [
-   60.54,
-   66.07,
-   "Voyons-le en vrai avec Camille, du service Ventes (elle n'est pas administratrice)."
+   50.96,
+   54.08,
+   "« Rapports de direction » et « Équipe Ventes »… mais pas Finance : aucun accès."
   ],
   [
-   66.27,
-   72.47,
-   "Sa barre latérale : sa collection personnelle, « Rapports de direction » et « Équipe Ventes »."
+   56.11,
+   60.17,
+   "Dans « Rapports de direction », accès Voir : pas de cases à cocher,"
   ],
   [
-   72.67,
-   78.02,
-   "Pas de collection Finance : Camille n'y a aucun accès, elle ne la voit donc pas."
+   60.17,
+   61.42,
+   "et un menu réduit aux favoris et à « Dupliquer »."
   ],
   [
-   78.22,
-   81.93,
-   "Dans « Rapports de direction », elle a l'accès Voir :"
+   63.74,
+   66.64,
+   "Dans « Équipe Ventes », accès Gérer :"
   ],
   [
-   82.13,
-   87.9,
-   "pas de cases à cocher, et le menu se limite à « Ajouter aux favoris » et « Dupliquer »."
+   66.64,
+   69.15,
+   "elle peut épingler, déplacer ou mettre à la corbeille."
   ],
   [
-   88.1,
-   91.39,
-   "Dans « Équipe Ventes », elle a l'accès Gérer :"
+   71.47,
+   74.09,
+   "Camille veut voir « Commandes par canal » en anneau,"
   ],
   [
-   91.59,
-   96.15,
-   "elle peut « Épingler ceci », « Déplacer » ou mettre à la corbeille."
+   74.09,
+   74.86,
+   "sans rien changer pour ses collègues."
   ],
   [
-   96.35,
-   102.3,
-   "Camille veut voir « Commandes par canal » en anneau, sans rien changer pour ses collègues."
-  ],
-  [
-   102.5,
-   105.9,
+   76.87,
+   78.53,
    "Elle change la visualisation…"
   ],
   [
-   106.1,
-   108.66,
-   "… puis clique sur « Sauvegarder »."
+   81.77,
+   83.03,
+   "… puis sauvegarde."
   ],
   [
-   108.86,
-   113.73,
-   "Attention : Metabase coche d'office « Remplacer la question d'origine »."
+   84.37,
+   88.27,
+   "Piège : Metabase coche d'office « Remplacer la question d'origine »,"
   ],
   [
-   113.93,
-   117.46,
-   "Cela changerait la question pour tout le service !"
+   88.27,
+   89.23,
+   "ce qui la changerait pour tout le service !"
   ],
   [
-   117.66,
-   121.73,
-   "Elle choisit « Enregistrer en tant que nouvelle question »,"
+   91.34,
+   95.49,
+   "Elle choisit « Enregistrer en tant que nouvelle question », la renomme…"
   ],
   [
-   121.93,
-   124.73,
-   "lui donne un nom…"
+   97.54,
+   101.02,
+   "… et où la ranger : « Rapports de direction » est refusée,"
   ],
   [
-   124.93,
-   127.33,
-   "… et choisit où la ranger."
+   101.02,
+   102.24,
+   "car avec l'accès Voir, on n'y enregistre rien."
   ],
   [
-   127.53,
-   133.79,
-   "« Rapports de direction » ne peut pas être choisie : avec l'accès Voir, on n'y enregistre rien."
-  ],
-  [
-   133.99,
-   138.98,
+   104.38,
+   108.74,
    "Ce sera sa collection personnelle : un essai que personne d'autre ne voit."
   ],
   [
-   139.18,
-   144.46,
-   "Tant qu'une question est dans votre collection personnelle, elle reste privée :"
+   110.38,
+   112.14,
+   "Pour l'instant, elle est privée :"
   ],
   [
-   144.66,
-   148.74,
-   "elle ne peut aller que sur vos tableaux de bord personnels."
+   112.14,
+   114.77,
+   "« Ajouter au tableau de bord » ne propose que sa collection personnelle."
   ],
   [
-   148.94,
-   156.05,
-   "Pour la partager, déplacez-la dans la collection de l'équipe, ou directement dans un de ses tableaux de bord."
+   116.58,
+   120.98,
+   "Pour la partager, elle la déplace dans « Équipe Ventes »,"
   ],
   [
-   156.25,
-   161.84,
-   "La preuve : « Ajouter au tableau de bord » ne propose que sa collection personnelle."
+   120.98,
+   123.18,
+   "directement dans le tableau de bord « Suivi des ventes »."
   ],
   [
-   162.04,
-   165.04,
-   "Camille choisit donc « Déplacer »…"
+   127.58,
+   131.12,
+   "Elle sauvegarde : la question prend les droits du tableau de bord,"
   ],
   [
-   165.24,
-   169.74,
-   "… « Équipe Ventes », puis le tableau de bord « Suivi des ventes »."
+   131.12,
+   131.54,
+   "et tout le service la voit."
   ],
   [
-   169.94,
-   174.62,
-   "Enregistrée dans le tableau de bord, la question en prend les droits."
+   133.58,
+   137.28,
+   "Bon à savoir : « Copier le lien » donne une adresse interne ;"
   ],
   [
-   174.82,
-   178.95,
-   "Elle sauvegarde : tout le service Ventes la voit maintenant."
+   137.28,
+   138.78,
+   "seuls ceux qui ont accès à la collection l'ouvriront."
   ],
   [
-   179.15,
-   184.68,
-   "Piège n° 1 : un tableau de bord qui mélange des questions de plusieurs collections."
+   141.1,
+   144.08,
+   "Et un abonnement envoie les données telles que vous les voyez,"
   ],
   [
-   184.88,
-   189.87,
-   "Qui n'a pas accès à l'une d'elles voit un cadenas à la place du graphique."
+   144.08,
+   145.02,
+   "quels que soient les droits des destinataires."
   ],
   [
-   190.07,
-   193.67,
-   "C'est ce que voit Camille dans « Point mensuel » :"
-  ],
-  [
-   193.87,
-   198.92,
-   "la question des taxes est rangée dans Finance, Camille ne peut pas la voir."
-  ],
-  [
-   199.12,
-   205.55,
-   "La parade : enregistrer les questions dans le tableau de bord, ou dans la même collection que lui."
-  ],
-  [
-   205.75,
-   210.01,
-   "Piège n° 2 : croire qu'un lien rend un tableau de bord public."
-  ],
-  [
-   210.21,
-   216.77,
-   "« Copier le lien » donne une adresse interne : seuls ceux qui ont accès à la collection l'ouvriront."
-  ],
-  [
-   216.97,
-   221.47,
-   "Les liens publics, sans compte, sont réservés aux administrateurs."
-  ],
-  [
-   221.67,
-   224.42,
-   "Piège n° 3 : l'abonnement par e-mail."
-  ],
-  [
-   224.62,
-   230.63,
-   "Les destinataires verront les données exactement comme vous, quels que soient leurs droits."
-  ],
-  [
-   230.83,
-   235.39,
-   "Même prudence avec un export PDF ou Excel : vérifiez à qui il part."
-  ],
-  [
-   235.59,
-   237.39,
+   147.49,
+   148.41,
    "À retenir :"
   ],
   [
-   237.59,
-   241.42,
-   "1. Brouillons et essais : votre collection personnelle."
+   149.01,
+   151.6,
+   "les brouillons, dans votre collection personnelle ;"
   ],
   [
-   241.62,
-   247.22,
-   "2. Une question partagée à modifier : « Enregistrer en tant que nouvelle question »."
+   152.2,
+   156.87,
+   "une question partagée à modifier : « Enregistrer en tant que nouvelle question » ;"
   ],
   [
-   247.42,
-   252.82,
-   "3. Pour partager : déplacez dans la collection ou le tableau de bord de l'équipe."
+   157.47,
+   162.02,
+   "pour partager, déplacez vers la collection ou le tableau de bord de l'équipe ;"
   ],
   [
-   253.02,
-   257.95,
-   "4. Abonnement, export, lien : les destinataires voient ce que vous voyez."
+   162.62,
+   166.22,
+   "et avant un lien ou un abonnement, vérifiez qui le reçoit."
   ],
   [
-   258.15,
-   262.1,
-   "Modèles et métriques suivent exactement les mêmes règles."
+   166.82,
+   169.3,
+   "Modèles et métriques suivent les mêmes règles ;"
   ],
   [
-   262.3,
-   267.05,
-   "Besoin d'un autre accès ? Demandez-le à votre administrateur Metabase."
+   169.3,
+   170.58,
+   "pour un autre accès, voyez votre administrateur."
   ]
  ]
 }
