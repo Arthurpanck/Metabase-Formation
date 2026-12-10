@@ -4538,6 +4538,14 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
   désigné, repos du curseur sur le pied de page de People (une cellule restait surlignée), survol de « Discount ($) »
   pendant « pas de dollar » retiré, curseur posé sous « Faux » (`oy: 1`), apostrophes typographiques de la carte.
   Après une durée mini changée, `temps.py` se relance sans Whisper (cache `_mots.json` par taille de clip).
+- **QA 2 (sur la vidéo corrigée, À CORRIGER, 0 bloquant)** : une **régression** introduite par un mineur (`oy: 1`
+  sous « Faux » posait la main sur « Plus d'options », qui s'allumait 1,4 s : viser à côté d'un mot, pas dessous, quand
+  un autre bouton suit) ; une image de chargement restait : la 1re ancre était posée **après** l'attente du graphique
+  (qui détectait le graphique fantôme de la page de chargement). Helper `chargeSec(t, attendre)` : ancre a juste après
+  le clic, attente du résultat **et** de la disparition de « On fait de la science… », 300 ms, ancre b, les deux sur la
+  grille 30 i/s comme `coupe()`. Il reste une image de chargement devant la fiche produit (retard de x11grab) :
+  remplacée après le rendu par `freezeframes` (RETEX §90). Garder cette 2e passe : elle a trouvé ce que la 1re ne
+  pouvait pas voir.
 - **Outil corrigé** : `outils/montage/sous_titres.py` écrivait le saut de ligne ASS `\N` tel quel dans le `.srt`
   (30 sous-titres du prototype l'affichaient) ; il écrit maintenant un vrai saut de ligne.
 - **SRT d'une vidéo habillée** : décaler de la miniature (`ffmpeg -itsoffset 2.5 -i st.srt -c copy video.srt`).

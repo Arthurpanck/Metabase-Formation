@@ -4,7 +4,7 @@
  "playlist": "Débutant",
  "rang_propose": 6,
  "rang_justification": "Débutant 06, entre « Résumer des données » (05) et « Importer un fichier Excel ou CSV » (06 actuelle, qui deviendrait 07) : elle explique pourquoi les options de « Filtrer » (04) et de « Résumer » (05) changent d'une colonne à l'autre, et prépare l'import, où Metabase devine le type de chaque colonne du fichier.",
- "statut": "production : voix Clémence (ElevenLabs eleven_v4), habillée (miniature + carte et fin animée communes), QA indépendante faite",
+ "statut": "production : voix Clémence (ElevenLabs eleven_v4), habillée (miniature + carte et fin animée communes), deux passes de QA indépendante, défauts corrigés",
  "description": "Dans Metabase, chaque colonne a un type : c'est lui qui décide des filtres proposés, des calculs possibles, du graphique et de l'affichage des valeurs. Voici les deux types d'une colonne, ce qu'ils changent, et comment les régler.\n\nDans cette vidéo :\n• Le type de données (texte, nombre, date, booléen) et son icône\n• Des filtres adaptés : Entre, raccourcis de dates, Contient, Vrai / Faux\n• Les calculs et regroupements possibles : Somme de, par mois, courbe automatique\n• Le type sémantique : montant, e-mail, clé étrangère, État\n• Ce qu'il change : affichage, liens vers une autre table, cartes\n• Régler un type sémantique dans « Métadonnées des tables » (administrateurs)\n\nÀ voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Importer un fichier Excel ou CSV dans Metabase : préparer ses données » (Débutant)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/semantic-types\n\n#Metabase #AnalyseDeDonnées #NoCode",
  "hashtags": [
   "#Metabase",
@@ -42,5 +42,11 @@
   "repliques": 23,
   "caracteres": 2140
  },
- "duree": "2:45"
+ "duree": "2:45",
+ "ecarts_connus": [
+  "« Somme de » entendu « Somme 2 » par Whisper (prononciation non prouvée fautive, non régénéré)",
+  "Champ « Type sémantique » survolé au mot « base », 1,2 s avant « sémantique »",
+  "Textes anglais de la base d'exemple (descriptions de champs, noms de tables et colonnes), formats de date américains de l'instance",
+  "Cellule Quantity surlignée 0,3 s pendant la réplique 5"
+ ]
 }

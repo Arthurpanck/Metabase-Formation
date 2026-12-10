@@ -94,6 +94,17 @@ module.exports = (M) => {
 
   /** coupe franche calée sur la grille 30 i/s (PIÈGES v22/v31/v66/v68) : aucune image entre l'ancienne et la nouvelle page */
   const grille = (t) => { const k = Math.ceil(30 * t - 1e-6); return [(k - 1) / 30 + 0.004, k / 30 - 0.002]; };
+  /** clic qui charge une page ou un résultat : ancre a juste après le clic, ancre b (même image 30 i/s) une fois le
+   *  chargement fini (plus de « On fait de la science… ») : coupe sèche, aucune image de chargement (QA 2) */
+  const science = () => P().getByText(/On fait de la science/).filter({ visible: true }).first();
+  async function chargeSec(t, attendre) {
+    const [a, b] = grille(t);
+    anchor(a);
+    await attendre();
+    for (let i = 0; i < 40 && await vis(science()); i++) await sleep(100);
+    await sleep(300); await peint();
+    anchor(b);
+  }
   async function coupe(t, ouvrir) {
     const [a, b] = grille(t);
     await at(t - 0.05); anchor(a);
@@ -185,7 +196,7 @@ module.exports = (M) => {
       await hoverAt(W(6, '30'), d30, { dur: 0.6 });
       await shot('dates');
       // texte : coupe vers Accounts
-      await coupe(T(7, -0.45), async () => { await fermer(); await table('ACCOUNTS', 'Email'); await moveTo(REPOS.x, REPOS.y, 0.05); });
+      await coupe(T(7, -0.45), async () => { await fermer(); await table('ACCOUNTS', 'Email'); await moveTo(900, 792, 0.05); });
       await clickAt(W(7, 'texte'), btn(/Filtre$/), { dur: 0.8 });
       await colFiltre('Email').waitFor({ timeout: 10000 }); await peint(); anchor(W(7, 'texte', 0, 0.3));
       await clickAt(W(7, 'mail'), colFiltre('Email'), { dur: 0.6 });
@@ -209,7 +220,7 @@ module.exports = (M) => {
       const vrai = pop().getByText('Vrai', { exact: true }).first();
       await vrai.waitFor({ timeout: 10000 }); await peint(); anchor(W(8, 'simplement', 0, 0.45));
       await hoverAt(W(8, 'Vrai'), vrai, { dur: 0.35 });
-      await hoverAt(W(8, 'Faux'), pop().getByText('Faux', { exact: true }).first(), { dur: 0.5, ox: 0.15, oy: 1.0 });
+      await hoverAt(W(8, 'Faux'), pop().getByText('Faux', { exact: true }).first(), { dur: 0.5, ox: 1.3, oy: 0.5 });
       await at(F(8, 0.2)); await shot('booleen');
     },
 
@@ -243,9 +254,10 @@ module.exports = (M) => {
       await hoverAt(W(10, 'annee'), g('Année'), { dur: 0.4 });
       await shot('granularites');
       await clickAt(W(11, '^moi'), g('Mois'), { dur: 0.5 });
-      await page.locator('[data-testid="query-visualization-root"] svg, .LineAreaBarChart, [data-element-id="line"], canvas').filter({ visible: true }).first().waitFor({ timeout: 20000 }).catch(() => log('courbe non détectée'));
-      anchor(W(11, '^moi', 0, 0.15)); // M2 : coupe sèche (pas d'écran de chargement)
-      await sleep(600); await peint(); anchor(W(11, '^moi', 0, 0.18));
+      await chargeSec(W(11, '^moi', 0, 0.2), async () => {
+        await page.locator('[data-testid="query-visualization-root"] svg, .LineAreaBarChart, [data-element-id="line"], canvas').filter({ visible: true }).first().waitFor({ timeout: 20000 }).catch(() => log('courbe non détectée'));
+        await sleep(300);
+      });
       await hoverAt(W(11, 'courbe'), null, { xy: { x: 520, y: 420 }, dur: 0.8 });
       await at(F(11, 0.2)); await shot('courbe');
     },
@@ -267,10 +279,10 @@ module.exports = (M) => {
       const details = page.getByText('Afficher les détails', { exact: true }).filter({ visible: true }).first();
       await details.waitFor({ timeout: 10000 }); await peint(); anchor(W(14, 'produit', 0, 0.3));
       await clickAt(W(14, 'clic', 0, 0.1), details, { dur: 0.6 });
-      anchor(W(14, 'clic', 0, 0.25));   // M2 : coupe sèche vers la fiche chargée
-      // fiche chargée (titre du produit en grand) : l'anchor recale l'attente, la page « On fait de la science... » disparaît
-      await page.getByText('Gizmo', { exact: true }).or(page.getByText(/Ean/)).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('fiche ?'));
-      await sleep(500); await peint(); anchor(W(14, 'clic', 0, 0.28));
+      // fiche chargée (titre du produit en grand) : coupe sèche, la page « On fait de la science... » n'est pas montrée
+      await chargeSec(W(14, 'clic', 0, 0.3), async () => {
+        await page.getByText('Gizmo', { exact: true }).or(page.getByText(/Ean/)).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('fiche ?'));
+      });
       await at(F(14, 0.2)); await shot('fiche');
       // People
       await coupe(T(15, -0.45), async () => { await page.keyboard.press('Escape'); await table('PEOPLE', 'Email'); await moveTo(900, 792, 0.05); });
@@ -284,9 +296,10 @@ module.exports = (M) => {
       const st = dimension(/^State$/);
       await st.waitFor({ timeout: 10000 }); await peint(); anchor(W(16, '^regroup', 0, -0.1));
       await clickAt(W(16, 'State', 1), st, { dur: 0.6, ox: 0.25 });
-      await page.locator('svg path').filter({ visible: true }).nth(20).waitFor({ timeout: 20000 }).catch(() => log('carte ?'));
-      anchor(W(16, 'State', 1, 0.15));   // M2 : coupe sèche (pas d'écran de chargement)
-      await sleep(600); await peint(); anchor(W(16, 'State', 1, 0.18));
+      await chargeSec(W(16, 'State', 1, 0.2), async () => {
+        await page.locator('svg path').filter({ visible: true }).nth(20).waitFor({ timeout: 20000 }).catch(() => log('carte ?'));
+        await sleep(300);
+      });
       await hoverAt(W(16, 'carte'), null, { xy: { x: 300, y: 360 }, dur: 0.8 });
       await at(F(16, 0.2)); await shot('carte');
     },

@@ -42,7 +42,9 @@ python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_
 DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $W/raw.mkv
 python3 -c "print(float(open('$W/raw.mkv.t0').read())+0.2)" > $W/raw.t0corr
 python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/raw.t0corr --audio $W/voix_fr.wav --sortie $W/rendu.mp4
-python3 outils/montage/habiller.py $W/rendu.mp4 --titre $'Les types\nde colonnes' --playlist Débutant --mode remplacer \
+# 1 image de chargement restée avant la fiche produit (retard de x11grab) : image 2867 remplacée par la 2866 (à revérifier après une autre prise)
+ffmpeg -i $W/rendu.mp4 -i $W/rendu.mp4 -filter_complex "[0:v][1:v]freezeframes=first=2867:last=2867:replace=2866[v]" -map "[v]" -map 0:a -c:v libx264 -crf 17 -c:a copy $W/rendu_ff.mp4
+python3 outils/montage/habiller.py $W/rendu_ff.mp4 --titre $'Les types\nde colonnes' --playlist Débutant --mode remplacer \
   --coupe 158.9 --sortie $W/hab/habillee.mp4 --png $W/hab/mini.png --planche $W/hab/planche.png
 python3 outils/montage/ajouter_fin.py $W/hab/habillee.mp4 $W/hab/finale.mp4 --depuis-carte
 python3 outils/montage/sous_titres.py $P/sous_titres_fr.json $W/st.ass $W/st.srt && ffmpeg -itsoffset 2.5 -i $W/st.srt -c copy $W/video.srt
@@ -76,3 +78,16 @@ Règles retenues pour ce projet :
   après son chargement, et la réplique est allongée (durée mini 12,5 s) pour laisser la fiche ≥ 2 s à l'écran ;
 - sous-titres : coupure équilibrée sur 2 lignes (de préférence après une ponctuation), apostrophes typographiques,
   fin bornée à la coupe vers le plan suivant.
+
+## Version voix (10 décembre 2026) : deux passes de QA indépendante
+
+- QA 1 (À CORRIGER, 0 bloquant) : clic produit trop tôt et 3,9 s de silence (réplique 14, durée mini 12,5 → 10,5 s),
+  écrans de chargement avant la courbe, la fiche et la carte, survol de « Métadonnées des tables » en avance ; mineurs
+  (en-tête State, repos du curseur, Discount ($) à « pas de dollar », curseur sur « Faux », apostrophes de la carte).
+- QA 2 (À CORRIGER, 0 bloquant) : survol de « Faux » qui allumait « Plus d'options » (régression), une image de
+  chargement restante, repos sur une cellule dans Accounts. Corrigé par `chargeSec()` (deux ancres sur la grille 30 i/s
+  autour du chargement, attente de la disparition de « On fait de la science… »), visée à droite de « Faux », repos
+  sur le pied de page ; la dernière image de chargement (retard de capture) remplacée par `freezeframes`. Vérifié image
+  par image sur la courbe, la fiche, la carte et « Faux ». Rapports : `travail/types-de-colonnes/qa*/RAPPORT.md` (non versionnés).
+- Écarts acceptés : « Somme de » entendu « Somme 2 » par Whisper (non régénéré), champ « Type sémantique » survolé au
+  mot « base » (1,2 s avant « sémantique »), cellule Quantity surlignée 0,3 s (réplique 5).
