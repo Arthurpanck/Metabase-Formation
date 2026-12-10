@@ -1,0 +1,691 @@
+{
+ "pv_utf8.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "pv_utf8_bom.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "pv_cp1252.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "tab_utf16.txt": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "virgule_dec_virgule_non_quote.csv": {
+  "erreur": "{\"message\":\"Le nombre de colonnes dans les données (5) dépasse le nombre de colonnes dans l’en-tête (4)\"}"
+ },
+ "pipe.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "titre_au_dessus.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "rapport_des_ventes_2024": [
+   "Rapport Des Ventes 2024",
+   "Text",
+   [
+    null,
+    "Région",
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur"
+   ]
+  ],
+  "unnamed_column": [
+   "Unnamed Column",
+   "Text",
+   [
+    null,
+    "Date commande",
+    "2024-01-31",
+    "2024-02-15"
+   ]
+  ],
+  "unnamed_column_2": [
+   "Unnamed Column 2",
+   "Text",
+   [
+    null,
+    "Montant TTC",
+    "1234,56",
+    "89,90"
+   ]
+  ],
+  "unnamed_column_3": [
+   "Unnamed Column 3",
+   "Text",
+   [
+    null,
+    "Quantité",
+    "3",
+    "1"
+   ]
+  ]
+ },
+ "ligne_total.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France",
+    "Total"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z",
+    null
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5,
+    1337.96
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12,
+    16
+   ]
+  ]
+ },
+ "ligne_vide_milieu.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    null,
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    null,
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    null,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    null,
+    1,
+    12
+   ]
+  ]
+ },
+ "colonnes_vides_fin.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ],
+  "unnamed_column": [
+   "Unnamed Column",
+   "Text",
+   [
+    null,
+    null,
+    null
+   ]
+  ],
+  "unnamed_column_2": [
+   "Unnamed Column 2",
+   "Text",
+   [
+    null,
+    null,
+    null
+   ]
+  ]
+ },
+ "entete_vide_doublon.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "unnamed_column": [
+   "Unnamed Column",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant": [
+   "Montant",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "montant_2": [
+   "Montant 2",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "sans_entete.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2
+   ]
+  ],
+  "ile_de_france": [
+   "Île De France",
+   "Text",
+   [
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "2024_01_31": [
+   "2024 01 31",
+   "Date",
+   [
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "1234_56": [
+   "1234,56",
+   "Float",
+   [
+    89.9,
+    12.5
+   ]
+  ],
+  "3": [
+   "3",
+   "BigInteger",
+   [
+    1,
+    12
+   ]
+  ]
+ },
+ "entete_id.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "id": [
+   "ID",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "entete_long.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region_commerciale_du_client_au_moment_de_la_commande__selon_le": [
+   "Région Commerciale Du Client Au Moment De La Commande (selon Le Crm, Mise À Jour Mensuelle)",
+   "Text",
+   [
+    "Île-de-France",
+    "Provence-Alpes-Côte d'Azur",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-02-15T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant__%e2%82%ac__ttc": [
+   "Montant (€) Ttc",
+   "Float",
+   [
+    1234.56,
+    89.9,
+    12.5
+   ]
+  ],
+  "qte__": [
+   "Qté %",
+   "BigInteger",
+   [
+    3,
+    1,
+    12
+   ]
+  ]
+ },
+ "nombre_lignes_inegal.csv": {
+  "_mb_row_id": [
+   "_mb_row_id",
+   "BigInteger",
+   [
+    1,
+    2,
+    3
+   ]
+  ],
+  "region": [
+   "Région",
+   "Text",
+   [
+    "Île-de-France",
+    "Bretagne",
+    "Hauts-de-France"
+   ]
+  ],
+  "date_commande": [
+   "Date Commande",
+   "Date",
+   [
+    "2024-01-31T00:00:00Z",
+    "2024-04-01T00:00:00Z",
+    "2024-03-05T00:00:00Z"
+   ]
+  ],
+  "montant_ttc": [
+   "Montant Ttc",
+   "Float",
+   [
+    1234.56,
+    null,
+    12.5
+   ]
+  ],
+  "quantite": [
+   "Quantité",
+   "BigInteger",
+   [
+    3,
+    null,
+    12
+   ]
+  ]
+ }
+}

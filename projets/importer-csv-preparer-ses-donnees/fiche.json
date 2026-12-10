@@ -1,0 +1,29 @@
+{
+ "titre": "Importer un fichier Excel ou CSV dans Metabase : préparer ses données",
+ "titre_miniature": "Excel ou CSV :\nbien préparer l'import",
+ "playlist": "Débutant",
+ "rang": 6,
+ "slug": "importer-csv-preparer-ses-donnees",
+ "rang_justification": "Juste après « Résumer des données » (n° 05) : la vidéo vérifie l'import par une somme par mois ; juste avant « Choisir le bon graphique » (n° 07), pour que l'apprenant fasse ses graphiques sur ses propres données.",
+ "pourquoi": "Après Résumer : on importe et prépare ses propres données (vérifiées par une somme par mois), avant de choisir ses graphiques.",
+ "description": "Votre fichier Excel ou CSV s'importe, mais les dates restent du texte et les sommes sont fausses ? Six règles testées pour préparer le fichier, puis l'importer et le compléter dans Metabase.\n\nDans cette vidéo :\n• Comment Metabase devine le type de chaque colonne : texte, nombre, date, vrai-faux\n• Un export tel quel : ligne de titre, « Unnamed Column », tout en texte\n• Les règles : une ligne d'en-tête, pas de total, dates en aaaa-mm-jj, montants sans symbole ni espace, le bon séparateur décimal, pourcentages en décimal, cellules vides plutôt que N/A\n• Dans le tableur : formats de cellule (Ctrl + 1), Rechercher & remplacer, enregistrer en CSV UTF-8 (ici LibreOffice Calc, équivalents Excel à l'écran)\n• Importer le fichier corrigé, vérifier dates et montants, faire la somme par mois\n• Ajouter les lignes du mois suivant à un modèle, et lire un refus d'import\n• Les codes postaux, VRAI/FAUX et les fichiers .xlsx\n\nPrérequis : les imports de fichiers activés sur votre Metabase et le droit d'ajouter du contenu à la collection.\n\nÀ voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/uploads\n\n#Metabase #CSV #Excel #ImportDeDonnées",
+ "hashtags": [
+  "#Metabase",
+  "#CSV",
+  "#Excel",
+  "#ImportDeDonnées"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/exploration-and-organization/uploads"
+ ],
+ "prerequis": [
+  "Résumer des données dans Metabase : nombre, somme, cumul, par date"
+ ],
+ "description_playlist": "Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, importer et préparer un fichier Excel ou CSV, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents, mode Recherche de l'IA et Metabot, puis trouver ses données.",
+ "version_metabase": "0.65.9.1 (fr), compte non administrateur ; LibreOffice Calc 24.2 (fr) pour la préparation du fichier",
+ "remplace": [
+  "videos_fr_entreprise/1-debutant/25 - Importer un fichier Excel ou CSV dans Metabase, pas à pas.mp4"
+ ],
+ "tests": "TESTS_FORMATS.md (plus de 120 fichiers importés)",
+ "ecarts_connus": []
+}

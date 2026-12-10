@@ -1,0 +1,836 @@
+{
+ "d_iso": {
+  "type": "type/Date",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T00:00:00Z",
+   "2024-02-15T00:00:00Z",
+   "2024-03-05T00:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "D Iso"
+ },
+ "d_fr_slash": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31/01/2024",
+   "15/02/2024",
+   "05/03/2024",
+   "28/12/2023"
+  ],
+  "nom_affiche": "D Fr Slash"
+ },
+ "d_fr_ambigu": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "05/03/2024",
+   "01/02/2024",
+   "12/11/2023",
+   "03/04/2024"
+  ],
+  "nom_affiche": "D Fr Ambigu"
+ },
+ "d_us_slash": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "01/31/2024",
+   "02/15/2024",
+   "03/05/2024",
+   "12/28/2023"
+  ],
+  "nom_affiche": "D Us Slash"
+ },
+ "d_fr_tiret": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31-01-2024",
+   "15-02-2024",
+   "05-03-2024",
+   "28-12-2023"
+  ],
+  "nom_affiche": "D Fr Tiret"
+ },
+ "d_fr_point": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31.01.2024",
+   "15.02.2024",
+   "05.03.2024",
+   "28.12.2023"
+  ],
+  "nom_affiche": "D Fr Point"
+ },
+ "d_annee_courte": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31/01/24",
+   "15/02/24",
+   "05/03/24",
+   "28/12/23"
+  ],
+  "nom_affiche": "D Annee Courte"
+ },
+ "d_iso_slash": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "2024/01/31",
+   "2024/02/15",
+   "2024/03/05",
+   "2023/12/28"
+  ],
+  "nom_affiche": "D Iso Slash"
+ },
+ "d_fr_texte": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31 janvier 2024",
+   "15 février 2024",
+   "5 mars 2024",
+   "28 décembre 2023"
+  ],
+  "nom_affiche": "D Fr Texte"
+ },
+ "d_fr_abrege": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31-janv-24",
+   "15-févr-24",
+   "05-mars-24",
+   "28-déc-23"
+  ],
+  "nom_affiche": "D Fr Abrege"
+ },
+ "d_en_texte": {
+  "type": "type/Date",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T00:00:00Z",
+   "2024-02-15T00:00:00Z",
+   "2024-03-05T00:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "D En Texte"
+ },
+ "d_en_long": {
+  "type": "type/Date",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T00:00:00Z",
+   "2024-02-15T00:00:00Z",
+   "2024-03-05T00:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "D En Long"
+ },
+ "d_serie_excel": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   45322,
+   45337,
+   45356,
+   45288
+  ],
+  "nom_affiche": "D Serie Excel"
+ },
+ "d_aaaammjj": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   20240131,
+   20240215,
+   20240305,
+   20231228
+  ],
+  "nom_affiche": "D Aaaammjj"
+ },
+ "d_mois": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "2024-01",
+   "2024-02",
+   "2024-03",
+   "2023-12"
+  ],
+  "nom_affiche": "D Mois"
+ },
+ "d_mois_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "01/2024",
+   "02/2024",
+   "03/2024",
+   "12/2023"
+  ],
+  "nom_affiche": "D Mois Fr"
+ },
+ "dh_iso_espace": {
+  "type": "type/DateTime",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T14:30:00Z",
+   "2024-02-15T09:05:00Z",
+   "2024-03-05T18:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "Dh Iso Espace"
+ },
+ "dh_iso_T": {
+  "type": "type/DateTime",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T14:30:00Z",
+   "2024-02-15T09:05:00Z",
+   "2024-03-05T18:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "Dh Iso T"
+ },
+ "dh_iso_sans_sec": {
+  "type": "type/DateTime",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T14:30:00Z",
+   "2024-02-15T09:05:00Z",
+   "2024-03-05T18:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "Dh Iso Sans Sec"
+ },
+ "dh_iso_Z": {
+  "type": "type/DateTimeWithLocalTZ",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T14:30:00Z",
+   "2024-02-15T09:05:00Z",
+   "2024-03-05T18:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "Dh Iso Z"
+ },
+ "dh_iso_offset": {
+  "type": "type/DateTimeWithLocalTZ",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T13:30:00Z",
+   "2024-02-15T08:05:00Z",
+   "2024-03-05T17:00:00Z",
+   "2023-12-27T23:00:00Z"
+  ],
+  "nom_affiche": "Dh Iso Offset"
+ },
+ "dh_iso_ms": {
+  "type": "type/DateTime",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T14:30:00.123Z",
+   "2024-02-15T09:05:00Z",
+   "2024-03-05T18:00:00.5Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "Dh Iso Ms"
+ },
+ "dh_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "31/01/2024 14:30",
+   "15/02/2024 09:05",
+   "05/03/2024 18:00",
+   "28/12/2023 00:00"
+  ],
+  "nom_affiche": "Dh Fr"
+ },
+ "heure_seule": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "14:30",
+   "09:05",
+   "18:00",
+   "00:00"
+  ],
+  "nom_affiche": "Heure Seule"
+ },
+ "heure_sec": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "14:30:00",
+   "09:05:00",
+   "18:00:00",
+   "00:00:00"
+  ],
+  "nom_affiche": "Heure Sec"
+ },
+ "n_entier": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   1234,
+   56,
+   7,
+   -89
+  ],
+  "nom_affiche": "N Entier"
+ },
+ "n_entier_espace": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   1234,
+   56,
+   12345678,
+   -89
+  ],
+  "nom_affiche": "N Entier Espace"
+ },
+ "n_entier_insec": {
+  "erreur": "'1 234' n’est pas un nombre reconnaissable"
+ },
+ "n_entier_insec_fine": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "1 234",
+   "56",
+   "12 345 678",
+   "-89"
+  ],
+  "nom_affiche": "N Entier Insec Fine"
+ },
+ "n_dec_point": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1234.56",
+   "0.5",
+   "7.25",
+   "-89.1"
+  ],
+  "nom_affiche": "N Dec Point"
+ },
+ "n_dec_virgule": {
+  "type": "type/Float",
+  "semantique": null,
+  "valeurs": [
+   1234.56,
+   0.5,
+   7.25,
+   -89.1
+  ],
+  "nom_affiche": "N Dec Virgule"
+ },
+ "n_fr_complet": {
+  "type": "type/Float",
+  "semantique": null,
+  "valeurs": [
+   1234.56,
+   0.5,
+   12345678.9,
+   -89.1
+  ],
+  "nom_affiche": "N Fr Complet"
+ },
+ "n_fr_insec": {
+  "erreur": "'1 234,56' n’est pas un nombre reconnaissable"
+ },
+ "n_us_complet": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1,234.56",
+   "0.5",
+   "12,345,678.90",
+   "-89.1"
+  ],
+  "nom_affiche": "N Us Complet"
+ },
+ "n_de_complet": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1.234,56",
+   "0,5",
+   "12.345.678,90",
+   "-89,1"
+  ],
+  "nom_affiche": "N De Complet"
+ },
+ "n_entier_virgule_milliers": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1,234",
+   "56",
+   "12,345,678",
+   "-89"
+  ],
+  "nom_affiche": "N Entier Virgule Milliers"
+ },
+ "m_euro_fr": {
+  "type": "type/Float",
+  "semantique": null,
+  "valeurs": [
+   1234.56,
+   0.5,
+   12345678.9,
+   -89.1
+  ],
+  "nom_affiche": "M Euro Fr"
+ },
+ "m_euro_fr_insec": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234,56 €",
+   "0,50 €",
+   "12 345 678,90 €",
+   "-89,10 €"
+  ],
+  "nom_affiche": "M Euro Fr Insec"
+ },
+ "m_euro_avant": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "€1,234.56",
+   "€0.50",
+   "€12,345,678.90",
+   "-€89.10"
+  ],
+  "nom_affiche": "M Euro Avant"
+ },
+ "m_dollar": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "$1,234.56",
+   "$0.50",
+   "$12,345,678.90",
+   "-$89.10"
+  ],
+  "nom_affiche": "M Dollar"
+ },
+ "m_dollar_simple": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "$1234.56",
+   "$0.50",
+   "$12345678.90",
+   "$89.10"
+  ],
+  "nom_affiche": "M Dollar Simple"
+ },
+ "m_code_eur": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1234.56 EUR",
+   "0.50 EUR",
+   "12345678.90 EUR",
+   "-89.10 EUR"
+  ],
+  "nom_affiche": "M Code Eur"
+ },
+ "n_negatif_compta": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "(1234.56)",
+   "0.5",
+   "(7.25)",
+   "89.1"
+  ],
+  "nom_affiche": "N Negatif Compta"
+ },
+ "p_pourcent": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12%",
+   "5%",
+   "100%",
+   "-3%"
+  ],
+  "nom_affiche": "P Pourcent"
+ },
+ "p_pourcent_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12,5 %",
+   "5 %",
+   "100 %",
+   "-3,2 %"
+  ],
+  "nom_affiche": "P Pourcent Fr"
+ },
+ "p_pourcent_us": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12.5%",
+   "5%",
+   "100%",
+   "-3.2%"
+  ],
+  "nom_affiche": "P Pourcent Us"
+ },
+ "p_fraction": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "0.125",
+   "0.05",
+   "1",
+   "-0.032"
+  ],
+  "nom_affiche": "P Fraction"
+ },
+ "n_scientifique_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1,23457E+13",
+   "3,14E+00",
+   "1E+15",
+   "-2,5E-03"
+  ],
+  "nom_affiche": "N Scientifique Fr"
+ },
+ "n_scientifique_us": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1.23457E+13",
+   "3.14E+00",
+   "1E+15",
+   "-2.5E-03"
+  ],
+  "nom_affiche": "N Scientifique Us"
+ },
+ "n_grand_entier": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   12345678901234,
+   98765432109876,
+   10000000000000,
+   12345678901234
+  ],
+  "nom_affiche": "N Grand Entier"
+ },
+ "n_tres_grand": {
+  "erreur": "ERROR: value \"123456789012345690000000\" is out of range for type bigint\n  Where: COPY n_tres_grand_20261209194141, line 1, column n_tres_grand: \"123456789012345690000000\""
+ },
+ "n_ean13": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   3017620422003,
+   3274080005003,
+   5449000000996,
+   3017620425035
+  ],
+  "nom_affiche": "N Ean13"
+ },
+ "code_postal": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   1000,
+   6100,
+   75001,
+   13008
+  ],
+  "nom_affiche": "Code Postal"
+ },
+ "code_postal_sans0": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   1000,
+   6100,
+   75001,
+   13008
+  ],
+  "nom_affiche": "Code Postal Sans0"
+ },
+ "telephone": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   612345678,
+   123456789,
+   700000000,
+   999999999
+  ],
+  "nom_affiche": "Telephone"
+ },
+ "telephone_compact": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   612345678,
+   123456789,
+   700000000,
+   999999999
+  ],
+  "nom_affiche": "Telephone Compact"
+ },
+ "telephone_intl": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "+33612345678",
+   "+33123456789",
+   "+33700000000",
+   "+33999999999"
+  ],
+  "nom_affiche": "Telephone Intl"
+ },
+ "siret": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   73282932000074,
+   55210055400013,
+   44306184100047,
+   38012986645126
+  ],
+  "nom_affiche": "Siret"
+ },
+ "id_alphanum": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "A001",
+   "A002",
+   "B010",
+   "C100"
+  ],
+  "nom_affiche": "ID Alphanum"
+ },
+ "b_true_false": {
+  "type": "type/Boolean",
+  "semantique": null,
+  "valeurs": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "nom_affiche": "B True False"
+ },
+ "b_TRUE_FALSE": {
+  "type": "type/Boolean",
+  "semantique": null,
+  "valeurs": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "nom_affiche": "B True False"
+ },
+ "b_vrai_faux": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "VRAI",
+   "FAUX",
+   "VRAI",
+   "FAUX"
+  ],
+  "nom_affiche": "B Vrai Faux"
+ },
+ "b_oui_non": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "oui",
+   "non",
+   "oui",
+   "non"
+  ],
+  "nom_affiche": "B Oui Non"
+ },
+ "b_yes_no": {
+  "type": "type/Boolean",
+  "semantique": null,
+  "valeurs": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "nom_affiche": "B Yes No"
+ },
+ "b_1_0": {
+  "type": "type/Boolean",
+  "semantique": null,
+  "valeurs": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "nom_affiche": "B 1 0"
+ },
+ "b_y_n": {
+  "type": "type/Boolean",
+  "semantique": null,
+  "valeurs": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "nom_affiche": "B Y N"
+ },
+ "b_t_f": {
+  "type": "type/Boolean",
+  "semantique": null,
+  "valeurs": [
+   true,
+   false,
+   true,
+   false
+  ],
+  "nom_affiche": "B T F"
+ },
+ "b_x_vide": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "x",
+   null,
+   "x",
+   null
+  ],
+  "nom_affiche": "B X Vide"
+ },
+ "vide_partiel_nombre": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   12,
+   null,
+   7,
+   3
+  ],
+  "nom_affiche": "Vide Partiel Nombre"
+ },
+ "na_texte_nombre": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12",
+   "N/A",
+   "7",
+   "3"
+  ],
+  "nom_affiche": "Na Texte Nombre"
+ },
+ "tiret_nombre": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12",
+   "-",
+   "7",
+   "3"
+  ],
+  "nom_affiche": "Tiret Nombre"
+ },
+ "null_nombre": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12",
+   "NULL",
+   "7",
+   "3"
+  ],
+  "nom_affiche": "Null Nombre"
+ },
+ "erreur_excel": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12",
+   "#N/A",
+   "7",
+   "#DIV/0!"
+  ],
+  "nom_affiche": "Erreur Excel"
+ },
+ "vide_partiel_date": {
+  "type": "type/Date",
+  "semantique": null,
+  "valeurs": [
+   "2024-01-31T00:00:00Z",
+   null,
+   "2024-03-05T00:00:00Z",
+   "2023-12-28T00:00:00Z"
+  ],
+  "nom_affiche": "Vide Partiel Date"
+ },
+ "texte_virgule": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "Paris, France",
+   "Lyon",
+   "Nice, Côte d'Azur",
+   "\"Le\" Mans"
+  ],
+  "nom_affiche": "Texte Virgule"
+ },
+ "texte_retour_ligne": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "ligne 1\nligne 2",
+   "simple",
+   "a",
+   "b"
+  ],
+  "nom_affiche": "Texte Retour Ligne"
+ },
+ "espaces_autour": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   1234,
+   56,
+   7,
+   -89
+  ],
+  "nom_affiche": "Espaces Autour"
+ },
+ "nombre_espace_texte": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12 kg",
+   "5 kg",
+   "100 kg",
+   "3 kg"
+  ],
+  "nom_affiche": "Nombre Espace Texte"
+ }
+}

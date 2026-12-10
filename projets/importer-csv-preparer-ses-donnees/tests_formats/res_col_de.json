@@ -1,0 +1,291 @@
+{
+ "n_entier": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   1234,
+   56,
+   7,
+   -89
+  ],
+  "nom_affiche": "N Entier"
+ },
+ "n_entier_espace": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234",
+   "56",
+   "12 345 678",
+   "-89"
+  ],
+  "nom_affiche": "N Entier Espace"
+ },
+ "n_entier_insec": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234",
+   "56",
+   "12 345 678",
+   "-89"
+  ],
+  "nom_affiche": "N Entier Insec"
+ },
+ "n_entier_insec_fine": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234",
+   "56",
+   "12 345 678",
+   "-89"
+  ],
+  "nom_affiche": "N Entier Insec Fine"
+ },
+ "n_dec_point": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   123456,
+   5,
+   725,
+   -891
+  ],
+  "nom_affiche": "N Dec Point"
+ },
+ "n_dec_virgule": {
+  "type": "type/Float",
+  "semantique": null,
+  "valeurs": [
+   1234.56,
+   0.5,
+   7.25,
+   -89.1
+  ],
+  "nom_affiche": "N Dec Virgule"
+ },
+ "n_fr_complet": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234,56",
+   "0,5",
+   "12 345 678,90",
+   "-89,1"
+  ],
+  "nom_affiche": "N Fr Complet"
+ },
+ "n_fr_insec": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234,56",
+   "0,5",
+   "12 345 678,90",
+   "-89,1"
+  ],
+  "nom_affiche": "N Fr Insec"
+ },
+ "n_us_complet": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1,234.56",
+   "0.5",
+   "12,345,678.90",
+   "-89.1"
+  ],
+  "nom_affiche": "N Us Complet"
+ },
+ "n_de_complet": {
+  "type": "type/Float",
+  "semantique": null,
+  "valeurs": [
+   1234.56,
+   0.5,
+   12345678.9,
+   -89.1
+  ],
+  "nom_affiche": "N De Complet"
+ },
+ "n_entier_virgule_milliers": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1,234",
+   "56",
+   "12,345,678",
+   "-89"
+  ],
+  "nom_affiche": "N Entier Virgule Milliers"
+ },
+ "m_euro_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234,56 €",
+   "0,50 €",
+   "12 345 678,90 €",
+   "-89,10 €"
+  ],
+  "nom_affiche": "M Euro Fr"
+ },
+ "m_euro_fr_insec": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1 234,56 €",
+   "0,50 €",
+   "12 345 678,90 €",
+   "-89,10 €"
+  ],
+  "nom_affiche": "M Euro Fr Insec"
+ },
+ "m_euro_avant": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "€1,234.56",
+   "€0.50",
+   "€12,345,678.90",
+   "-€89.10"
+  ],
+  "nom_affiche": "M Euro Avant"
+ },
+ "m_dollar": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "$1,234.56",
+   "$0.50",
+   "$12,345,678.90",
+   "-$89.10"
+  ],
+  "nom_affiche": "M Dollar"
+ },
+ "m_dollar_simple": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   123456,
+   50,
+   1234567890,
+   8910
+  ],
+  "nom_affiche": "M Dollar Simple"
+ },
+ "m_code_eur": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1234.56 EUR",
+   "0.50 EUR",
+   "12345678.90 EUR",
+   "-89.10 EUR"
+  ],
+  "nom_affiche": "M Code Eur"
+ },
+ "n_negatif_compta": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   -123456,
+   5,
+   -725,
+   891
+  ],
+  "nom_affiche": "N Negatif Compta"
+ },
+ "p_pourcent": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12%",
+   "5%",
+   "100%",
+   "-3%"
+  ],
+  "nom_affiche": "P Pourcent"
+ },
+ "p_pourcent_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "12,5 %",
+   "5 %",
+   "100 %",
+   "-3,2 %"
+  ],
+  "nom_affiche": "P Pourcent Fr"
+ },
+ "p_pourcent_us": {
+  "type": "type/Text",
+  "semantique": null,
+  "valeurs": [
+   "12.5%",
+   "5%",
+   "100%",
+   "-3.2%"
+  ],
+  "nom_affiche": "P Pourcent Us"
+ },
+ "p_fraction": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   125,
+   5,
+   1,
+   -32
+  ],
+  "nom_affiche": "P Fraction"
+ },
+ "n_scientifique_fr": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1,23457E+13",
+   "3,14E+00",
+   "1E+15",
+   "-2,5E-03"
+  ],
+  "nom_affiche": "N Scientifique Fr"
+ },
+ "n_scientifique_us": {
+  "type": "type/Text",
+  "semantique": "type/Category",
+  "valeurs": [
+   "1.23457E+13",
+   "3.14E+00",
+   "1E+15",
+   "-2.5E-03"
+  ],
+  "nom_affiche": "N Scientifique Us"
+ },
+ "n_grand_entier": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   12345678901234,
+   98765432109876,
+   10000000000000,
+   12345678901234
+  ],
+  "nom_affiche": "N Grand Entier"
+ },
+ "n_tres_grand": {
+  "erreur": "ERROR: value \"123456789012345690000000\" is out of range for type bigint\n  Where: COPY n_tres_grand_20261209194352, line 1, column n_tres_grand: \"123456789012345690000000\""
+ },
+ "n_ean13": {
+  "type": "type/BigInteger",
+  "semantique": null,
+  "valeurs": [
+   3017620422003,
+   3274080005003,
+   5449000000996,
+   3017620425035
+  ],
+  "nom_affiche": "N Ean13"
+ }
+}

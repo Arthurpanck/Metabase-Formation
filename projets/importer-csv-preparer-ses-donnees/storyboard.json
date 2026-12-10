@@ -1,0 +1,345 @@
+{
+ "source": null,
+ "creation": true,
+ "_doc": "Création originale (pas de vidéo d'origine). t/fin = créneau ESTIMÉ de chaque réplique avant la voix ; plan = ce que montre l'écran. Après la voix, temps.json (outils_projet/temps.py) donne les vrais instants et les mots horodatés.",
+ "titre": "Importer un fichier Excel ou CSV dans Metabase : préparer ses données",
+ "duree": 409.4,
+ "phrases": [
+  {
+   "id": 1,
+   "scene": "titre",
+   "t": 0.6,
+   "fin": 9.36,
+   "intention": "Vous voulez analyser un fichier Excel ou CSV dans Metabase ? Tout se joue avant l'import, dans la façon de préparer le fichier.",
+   "plan": "titre animé « Importer un fichier Excel ou CSV » + sous-titre « Préparer ses données pour Metabase »"
+  },
+  {
+   "id": 2,
+   "scene": "titre",
+   "t": 9.86,
+   "fin": 18.13,
+   "intention": "Au programme : comprendre comment Metabase lit un fichier, le préparer dans le tableur, puis l'importer et le compléter.",
+   "plan": "trois pastilles : 1 Comprendre, 2 Préparer, 3 Importer et compléter"
+  },
+  {
+   "id": 3,
+   "scene": "lecture",
+   "t": 19.43,
+   "fin": 28.54,
+   "intention": "À l'import, Metabase lit votre fichier colonne par colonne, et devine le type de chaque colonne : texte, nombre, date, ou vrai-faux.",
+   "plan": "lignes CSV brutes qui se rangent en colonnes ; une pastille de type sous chaque en-tête (Texte, Nombre, Date, Vrai/faux)"
+  },
+  {
+   "id": 4,
+   "scene": "lecture",
+   "t": 29.04,
+   "fin": 41.93,
+   "intention": "Pour qu'une colonne soit reconnue, toutes ses valeurs doivent suivre un format qu'il connaît. Une seule valeur qu'il ne comprend pas, et la colonne reste du texte, ou l'import est refusé.",
+   "plan": "colonne Montant : 25,68 / 169,18 / N/A ; N/A s’allume en rouge, la pastille Nombre devient Texte ; mention « ou import refusé »"
+  },
+  {
+   "id": 5,
+   "scene": "lecture",
+   "t": 42.43,
+   "fin": 53.12,
+   "intention": "Et attention : Excel enregistre un CSV avec les valeurs telles qu'elles s'affichent. Un montant mis en forme en euros part avec son symbole et ses espaces.",
+   "plan": "cellule de tableur « 1 234,56 € » → fichier CSV « 1 234,56 € » (espace et symbole) → Metabase ✗"
+  },
+  {
+   "id": 6,
+   "scene": "essai",
+   "t": 54.42,
+   "fin": 66.63,
+   "intention": "Essayons avec un export tel quel. Dans une collection, l'icône d'import envoie un fichier CSV. Si elle n'apparaît pas, c'est que votre administrateur n'a pas activé les imports.",
+   "plan": "collection « Données importées » ; survol puis clic sur l’icône d’import ; fenêtre « Ouvrir » : Téléchargements/Ventes-2024.csv"
+  },
+  {
+   "id": 7,
+   "scene": "essai",
+   "t": 67.13,
+   "fin": 70.3,
+   "intention": "L'import réussit. Mais ouvrons le modèle créé.",
+   "plan": "le modèle « Ventes 2024 » (nommé d’après le fichier) apparaît ; clic dessus"
+  },
+  {
+   "id": 8,
+   "scene": "essai",
+   "t": 70.8,
+   "fin": 82.46,
+   "intention": "La ligne de titre est devenue l'en-tête : les vraies colonnes s'appellent « Unnamed Column », et tout est du texte. Impossible de faire une somme ou de filtrer par date.",
+   "plan": "zoom sur les en-têtes Unnamed Column et la 1re ligne (vide) puis la 2e (anciens en-têtes) ; valeurs « 1 140,38 € » en texte"
+  },
+  {
+   "id": 9,
+   "scene": "essai",
+   "t": 82.96,
+   "fin": 86.54,
+   "intention": "Ce modèle part à la corbeille. Préparons le fichier.",
+   "plan": "menu … du modèle → « Déplacer vers la corbeille »"
+  },
+  {
+   "id": 10,
+   "scene": "regles",
+   "t": 87.84,
+   "fin": 94.74,
+   "intention": "Première règle : une seule ligne d'en-tête, tout en haut. Pas de titre au-dessus, pas de ligne vide.",
+   "plan": "tableur simulé (le classeur reçu) ; la ligne de titre et la ligne vide s’en vont, l’en-tête monte en ligne 1 ; pastille 1"
+  },
+  {
+   "id": 11,
+   "scene": "regles",
+   "t": 95.24,
+   "fin": 103.66,
+   "intention": "Et pas de ligne de total en bas : elle serait importée comme une vente de plus, et vos sommes compteraient tout deux fois.",
+   "plan": "ligne Total en rouge, « ×2 », puis retirée"
+  },
+  {
+   "id": 12,
+   "scene": "regles",
+   "t": 104.16,
+   "fin": 115.4,
+   "intention": "Deuxième règle : les dates en année, mois, jour, séparés par des tirets. Le 31 janvier 2024 s'écrit 2024-01-31.",
+   "plan": "les dates 02/01/2024 → 2024-01-02 ; pastille Date ; exemple 2024-01-31"
+  },
+  {
+   "id": 13,
+   "scene": "regles",
+   "t": 115.9,
+   "fin": 124.52,
+   "intention": "En jour, mois, année, avec des barres obliques, la date resterait du texte : ni filtre par période, ni regroupement par mois.",
+   "plan": "31/01/2024 → pastille Texte rouge"
+  },
+  {
+   "id": 14,
+   "scene": "regles",
+   "t": 125.02,
+   "fin": 139.36,
+   "intention": "Troisième règle : les montants sans symbole ni espace. 1 234,56 € s'écrit 1234,56, et l'euro passe dans le nom de la colonne.",
+   "plan": "montants « 1 140,38 € » → 1140,38 ; en-tête « Montant (€) » ; pastille Nombre"
+  },
+  {
+   "id": 15,
+   "scene": "regles",
+   "t": 139.86,
+   "fin": 155.1,
+   "intention": "Quatrième règle : virgule ou point pour les décimales ? Faites comme votre Metabase. Regardez un nombre décimal dans n'importe quelle table : s'il s'affiche avec une virgule, écrivez une virgule ; avec un point, un point.",
+   "plan": "deux affichages de Metabase : 1 234,56 → 1234,56 ; 1,234.56 → 1234.56"
+  },
+  {
+   "id": 16,
+   "scene": "regles",
+   "t": 155.6,
+   "fin": 165.53,
+   "intention": "C'est le piège le plus sournois : avec le mauvais séparateur, 12,5 peut devenir 125, sans le moindre message d'erreur.",
+   "plan": "12,5 → 125, aucune alerte"
+  },
+  {
+   "id": 17,
+   "scene": "regles",
+   "t": 166.03,
+   "fin": 177.0,
+   "intention": "Cinquième règle : les pourcentages en nombre décimal. 15 % s'écrit 0,15 ; l'affichage en pourcentage se règle ensuite dans Metabase.",
+   "plan": "remise 15 % → 0,15"
+  },
+  {
+   "id": 18,
+   "scene": "regles",
+   "t": 177.5,
+   "fin": 187.78,
+   "intention": "Sixième règle : une valeur manquante, c'est une cellule vide. Un N/A, un tiret ou une erreur d'Excel suffit à faire passer toute la colonne en texte.",
+   "plan": "N/A → cellule vide"
+  },
+  {
+   "id": 19,
+   "scene": "tableur",
+   "t": 189.08,
+   "fin": 199.35,
+   "intention": "Dans le tableur, ici LibreOffice Calc, et c'est le même principe dans Excel. On sélectionne les deux premières lignes, puis « Supprimer des lignes ».",
+   "plan": "LibreOffice : clic en-tête de ligne 1, Maj+clic ligne 2, clic droit, « Supprimer des lignes »"
+  },
+  {
+   "id": 20,
+   "scene": "tableur",
+   "t": 199.85,
+   "fin": 204.85,
+   "intention": "Même chose pour la ligne de total, tout en bas.",
+   "plan": "Ctrl+Fin ; clic droit sur l’en-tête de la ligne Total ; « Supprimer des lignes » ; Ctrl+Début"
+  },
+  {
+   "id": 21,
+   "scene": "tableur",
+   "t": 205.35,
+   "fin": 215.97,
+   "intention": "Les dates : on sélectionne la colonne, Ctrl + 1 pour le « Formatage des cellules », et le code de format AAAA-MM-JJ.",
+   "plan": "clic en-tête B ; Ctrl+1 ; code de format AAAA-MM-JJ ; OK"
+  },
+  {
+   "id": 22,
+   "scene": "tableur",
+   "t": 216.47,
+   "fin": 222.75,
+   "intention": "Dans Excel, c'est aussi Ctrl + 1, catégorie « Personnalisée », et le même code en minuscules.",
+   "plan": "dates en 2024-01-02 ; incrustation « Excel : Ctrl + 1 › Personnalisée › aaaa-mm-jj »"
+  },
+  {
+   "id": 23,
+   "scene": "tableur",
+   "t": 223.25,
+   "fin": 230.25,
+   "intention": "Les montants : même chemin, code 0,00. Plus de symbole, plus d'espace.",
+   "plan": "clic en-tête F ; Ctrl+1 ; 0,00 ; OK"
+  },
+  {
+   "id": 24,
+   "scene": "tableur",
+   "t": 230.75,
+   "fin": 236.75,
+   "intention": "La remise aussi, en 0,00.",
+   "plan": "clic en-tête G ; Ctrl+1 ; 0,00 ; OK"
+  },
+  {
+   "id": 25,
+   "scene": "tableur",
+   "t": 237.25,
+   "fin": 246.25,
+   "intention": "Les N/A : « Rechercher & remplacer », on cherche N/A, on remplace par rien, et « Tout remplacer ».",
+   "plan": "Ctrl+H ; N/A ; Tout remplacer ; résultats ; fermer"
+  },
+  {
+   "id": 26,
+   "scene": "tableur",
+   "t": 246.75,
+   "fin": 250.75,
+   "intention": "Et le symbole de l'euro rejoint le nom de la colonne.",
+   "plan": "clic F1 ; saisie « Montant (€) »"
+  },
+  {
+   "id": 27,
+   "scene": "tableur",
+   "t": 251.25,
+   "fin": 262.25,
+   "intention": "Reste à enregistrer en CSV : « Enregistrer sous », type « Texte CSV (.csv) », et on confirme ce format.",
+   "plan": "Ctrl+Maj+S ; type Texte CSV (.csv) ; nom Ventes-2024.csv ; Enregistrer ; « Utiliser le format Texte CSV ! »"
+  },
+  {
+   "id": 28,
+   "scene": "tableur",
+   "t": 262.75,
+   "fin": 273.23,
+   "intention": "Unicode UTF-8, point-virgule comme séparateur. Et voyez cette case : le contenu est enregistré tel qu'affiché. C'est pour ça que les formats comptaient.",
+   "plan": "options d’export : jeu de caractères, séparateur « ; », survol de « Enregistrer le contenu de la cellule comme affiché » ; OK"
+  },
+  {
+   "id": 29,
+   "scene": "tableur",
+   "t": 273.73,
+   "fin": 284.83,
+   "intention": "Dans Excel, choisissez « CSV UTF-8 (délimité par des virgules) ». Virgule ou point-virgule, Metabase reconnaît les deux séparateurs. Et un CSV ne garde qu'une feuille : une feuille, un fichier.",
+   "plan": "titre « Ventes-2024.csv » ; incrustation « Excel : Enregistrer sous › CSV UTF-8 (délimité par des virgules) »"
+  },
+  {
+   "id": 30,
+   "scene": "import",
+   "t": 286.13,
+   "fin": 291.13,
+   "intention": "De retour dans Metabase, on importe le fichier corrigé.",
+   "plan": "collection ; icône d’import ; fenêtre « Ouvrir » : Documents/Ventes/Ventes-2024.csv"
+  },
+  {
+   "id": 31,
+   "scene": "import",
+   "t": 291.63,
+   "fin": 296.53,
+   "intention": "Metabase crée le modèle « Ventes 2024 » dans la collection. Ouvrons-le.",
+   "plan": "modèle « Ventes 2024 » ; clic"
+  },
+  {
+   "id": 32,
+   "scene": "import",
+   "t": 297.03,
+   "fin": 307.79,
+   "intention": "Cette fois, les en-têtes sont les bons. Les dates s'affichent à la façon de Metabase, preuve qu'elles sont reconnues, et les montants sont bien des nombres.",
+   "plan": "zoom : en-têtes, colonne Date (2 janvier, 2024), Montant (€) aligné à droite"
+  },
+  {
+   "id": 33,
+   "scene": "import",
+   "t": 308.29,
+   "fin": 315.29,
+   "intention": "Vérifions-le : « Résumer », la somme du montant, par date et par mois.",
+   "plan": "Résumer → Somme de → Montant (€) ; regrouper par Date : Mois"
+  },
+  {
+   "id": 34,
+   "scene": "import",
+   "t": 315.79,
+   "fin": 320.82,
+   "intention": "Le graphique se construit tout seul : les données sont prêtes à l'emploi.",
+   "plan": "courbe des ventes par mois"
+  },
+  {
+   "id": 35,
+   "scene": "completer",
+   "t": 322.12,
+   "fin": 335.16,
+   "intention": "Le mois suivant, on ajoute les ventes de janvier 2025 : même icône, puis « Ajouter à un modèle ». L'autre option, « Remplacer les données dans un modèle », repartirait d'un fichier complet.",
+   "plan": "collection ; import de Téléchargements/Ventes-2025-01.csv ; boîte « Sélectionner la destination » ; Ajouter à un modèle ; survol Remplacer ; « Ajouter au modèle »"
+  },
+  {
+   "id": 36,
+   "scene": "completer",
+   "t": 335.66,
+   "fin": 347.73,
+   "intention": "Refusé : 07/01/2025 n'est pas une date reconnaissable. L'ajout vérifie chaque valeur, et n'ajoute rien tant que le fichier n'est pas corrigé.",
+   "plan": "erreur d’import ; « Afficher les détails de l’erreur » ; message"
+  },
+  {
+   "id": 37,
+   "scene": "completer",
+   "t": 348.23,
+   "fin": 355.73,
+   "intention": "Dates corrigées, le fichier passe : les ventes de janvier rejoignent le modèle.",
+   "plan": "import de Documents/Ventes/Ventes-2025-01.csv ; Ajouter au modèle ; ouverture du modèle : 266 lignes"
+  },
+  {
+   "id": 38,
+   "scene": "asavoir",
+   "t": 357.03,
+   "fin": 370.82,
+   "intention": "Trois détails pour finir. Les codes qui commencent par zéro, comme les codes postaux, sont lus comme des nombres : 01000 devient 1000. Pour garder le zéro, ajoutez une lettre devant.",
+   "plan": "carte 1 : 01000 → 1000 ; CP-01000 → CP-01000"
+  },
+  {
+   "id": 39,
+   "scene": "asavoir",
+   "t": 371.32,
+   "fin": 379.6,
+   "intention": "VRAI et FAUX restent du texte. Pour une colonne vrai-faux, écrivez true et false, ou 1 et 0.",
+   "plan": "carte 2 : VRAI/FAUX → Texte ; true/false, 1/0 → Vrai/faux"
+  },
+  {
+   "id": 40,
+   "scene": "asavoir",
+   "t": 380.1,
+   "fin": 386.51,
+   "intention": "Enfin, un fichier .xlsx n'est pas accepté : un CSV, de 50 Mo au plus.",
+   "plan": "carte 3 : .xlsx ✗ ; .csv ✓ ; 50 Mo"
+  },
+  {
+   "id": 41,
+   "scene": "recap",
+   "t": 387.81,
+   "fin": 399.67,
+   "intention": "En résumé : une ligne d'en-tête, des dates en année-mois-jour, des nombres sans symbole avec le séparateur de votre Metabase, et des cellules vides quand une valeur manque.",
+   "plan": "check-list animée (4 points)"
+  },
+  {
+   "id": 42,
+   "scene": "recap",
+   "t": 400.17,
+   "fin": 405.9,
+   "intention": "Enregistrez en CSV, importez, et vérifiez que dates et montants sont bien reconnus.",
+   "plan": "dernier point + logo"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <theme><name>Clearlooks</name><titleLayout>NLIMC</titleLayout>
+    <font place="ActiveWindow"><name>Lato</name><size>15</size><weight>Bold</weight></font>
+    <font place="InactiveWindow"><name>Lato</name><size>15</size></font>
+  </theme>
+  <applications>
+    <application class="*" type="normal"><decor>yes</decor><maximized>yes</maximized></application>
+    <application title="Enregistrer" type="dialog"><position force="yes"><x>400</x><y>180</y></position><size><width>1760</width><height>1080</height></size></application>
+    <application class="*" type="dialog"><position force="yes"><x>center</x><y>center</y></position></application>
+  </applications>
+</openbox_config>

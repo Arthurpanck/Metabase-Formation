@@ -1,0 +1,415 @@
+{
+ "_doc": "[debut, fin, texte] en secondes sur la vidéo finale habillée (miniature d'ouverture de 2,5 s comprise) ; recalé sur la voix réelle par outils_projet/sous_titres.py ; mêmes mots que script_fr.json (libellés FR entre « »). Fourni, non incrusté.",
+ "sous_titres": [
+  [
+   3.1,
+   6.58,
+   "Vous voulez analyser un fichier Excel ou\\NCSV dans Metabase ?"
+  ],
+  [
+   6.58,
+   10.41,
+   "Tout se joue avant l'import, dans la façon\\Nde préparer le fichier."
+  ],
+  [
+   10.81,
+   14.49,
+   "Au programme : comprendre comment Metabase\\Nlit un fichier,"
+  ],
+  [
+   14.49,
+   18.35,
+   "le préparer dans le tableur, puis\\Nl'importer et le compléter."
+  ],
+  [
+   19.45,
+   23.54,
+   "À l'import, Metabase lit votre fichier\\Ncolonne par colonne,"
+  ],
+  [
+   23.54,
+   28.52,
+   "et devine le type de chaque colonne :\\Ntexte, nombre, date, ou vrai-faux."
+  ],
+  [
+   28.92,
+   30.77,
+   "Pour qu'une colonne soit reconnue,"
+  ],
+  [
+   30.77,
+   33.93,
+   "toutes ses valeurs doivent suivre un\\Nformat qu'il connaît."
+  ],
+  [
+   33.93,
+   37.69,
+   "Une seule valeur qu'il ne comprend pas, et\\Nla colonne reste du texte,"
+  ],
+  [
+   37.69,
+   38.94,
+   "ou l'import est refusé."
+  ],
+  [
+   39.74,
+   44.88,
+   "Et attention : Excel enregistre un CSV\\Navec les valeurs telles qu'elles\\Ns'affichent."
+  ],
+  [
+   44.88,
+   49.17,
+   "Un montant mis en forme en euros part avec\\Nson symbole et ses espaces."
+  ],
+  [
+   50.77,
+   53.97,
+   "Essayons avec un export tel quel. Dans une\\Ncollection,"
+  ],
+  [
+   53.97,
+   57.7,
+   "l'icône d'import envoie un fichier CSV. Si\\Nelle n'apparaît pas,"
+  ],
+  [
+   57.7,
+   61.13,
+   "c'est que votre administrateur n'a pas\\Nactivé les imports."
+  ],
+  [
+   61.53,
+   64.99,
+   "L'import réussit. Mais ouvrons le modèle\\Ncréé."
+  ],
+  [
+   65.39,
+   67.82,
+   "La ligne de titre est devenue l'en-tête :"
+  ],
+  [
+   67.82,
+   72.13,
+   "les vraies colonnes s'appellent « Unnamed\\NColumn », et tout est du texte."
+  ],
+  [
+   72.13,
+   75.26,
+   "Impossible de faire une somme ou de\\Nfiltrer par date."
+  ],
+  [
+   76.06,
+   79.04,
+   "Ce modèle part à la corbeille. Préparons\\Nle fichier."
+  ],
+  [
+   79.86,
+   84.85,
+   "Première règle : une seule ligne d'en-\\Ntête, tout en haut. Pas de titre au-\\Ndessus,"
+  ],
+  [
+   84.85,
+   85.95,
+   "pas de ligne vide."
+  ],
+  [
+   86.35,
+   90.16,
+   "Et pas de ligne de total en bas : elle\\Nserait importée comme une vente de plus,"
+  ],
+  [
+   90.16,
+   92.18,
+   "et vos sommes compteraient tout deux fois."
+  ],
+  [
+   92.98,
+   101.58,
+   "Deuxième règle : les dates en année, mois,\\Njour, séparés par des tirets."
+  ],
+  [
+   101.58,
+   106.12,
+   "Le 31 janvier 2024 s'écrit 2024-01-31."
+  ],
+  [
+   106.52,
+   111.5,
+   "En jour, mois, année, avec des barres\\Nobliques, la date resterait du texte :"
+  ],
+  [
+   111.5,
+   114.65,
+   "ni filtre par période, ni regroupement par\\Nmois."
+  ],
+  [
+   115.45,
+   123.82,
+   "Troisième règle : les montants sans\\Nsymbole ni espace. 1 234,56 € s'écrit\\N1234,56,"
+  ],
+  [
+   123.82,
+   128.11,
+   "et l'euro passe dans le nom de la colonne."
+  ],
+  [
+   128.51,
+   133.7,
+   "Quatrième règle : virgule ou point pour\\Nles décimales ? Faites comme votre\\NMetabase."
+  ],
+  [
+   133.7,
+   137.15,
+   "Regardez un nombre décimal dans n'importe\\Nquelle table :"
+  ],
+  [
+   137.15,
+   142.03,
+   "s'il s'affiche avec une virgule, écrivez\\Nune virgule ; avec un point, un point."
+  ],
+  [
+   142.73,
+   148.45,
+   "C'est le piège le plus sournois : avec le\\Nmauvais séparateur, 12,5 peut devenir 125,"
+  ],
+  [
+   148.45,
+   150.69,
+   "sans le moindre message d'erreur."
+  ],
+  [
+   151.69,
+   157.43,
+   "Cinquième règle : les pourcentages en\\Nnombre décimal. 15 % s'écrit 0,15 ;"
+  ],
+  [
+   157.43,
+   161.99,
+   "l'affichage en pourcentage se règle\\Nensuite dans Metabase."
+  ],
+  [
+   162.39,
+   166.91,
+   "Sixième règle : une valeur manquante,\\Nc'est une cellule vide. Un N/A,"
+  ],
+  [
+   166.91,
+   172.09,
+   "un tiret ou une erreur d'Excel suffit à\\Nfaire passer toute la colonne en texte."
+  ],
+  [
+   173.49,
+   177.93,
+   "Dans le tableur, ici LibreOffice Calc, et\\Nc'est le même principe dans Excel."
+  ],
+  [
+   177.93,
+   182.14,
+   "On sélectionne les deux premières lignes,\\Npuis « Supprimer des lignes »."
+  ],
+  [
+   182.54,
+   185.05,
+   "Même chose pour la ligne de total, tout en\\Nbas."
+  ],
+  [
+   187.94,
+   195.52,
+   "Les dates : on sélectionne la colonne,\\NCtrl + 1 pour le « Formatage des cellules\\N»,"
+  ],
+  [
+   195.52,
+   198.44,
+   "et le code de format AAAA-MM-JJ."
+  ],
+  [
+   198.84,
+   202.97,
+   "Dans Excel, c'est aussi Ctrl + 1,\\Ncatégorie « Personnalisée »,"
+  ],
+  [
+   202.97,
+   204.97,
+   "et le même code en minuscules."
+  ],
+  [
+   205.68,
+   212.26,
+   "Les montants : même chemin, code 0,00.\\NPlus de symbole, plus d'espace."
+  ],
+  [
+   213.07,
+   216.69,
+   "La remise aussi, en 0,00."
+  ],
+  [
+   219.47,
+   225.03,
+   "Les N/A : « Rechercher & remplacer », on\\Ncherche N/A, on remplace par rien,"
+  ],
+  [
+   225.03,
+   226.66,
+   "et « Tout remplacer »."
+  ],
+  [
+   229.18,
+   232.17,
+   "Et le symbole de l'euro rejoint le nom de\\Nla colonne."
+  ],
+  [
+   233.57,
+   238.75,
+   "Reste à enregistrer en CSV : « Enregistrer\\Nsous », type « Texte CSV (.csv) »,"
+  ],
+  [
+   238.75,
+   240.43,
+   "et on confirme ce format."
+  ],
+  [
+   244.97,
+   249.74,
+   "Unicode UTF-8, point-virgule comme\\Nséparateur. Et voyez cette case :"
+  ],
+  [
+   249.74,
+   255.55,
+   "le contenu est enregistré tel qu'affiché.\\NC'est pour ça que les formats comptaient."
+  ],
+  [
+   256.35,
+   260.95,
+   "Dans Excel, choisissez « CSV UTF-8\\N(délimité par des virgules) »."
+  ],
+  [
+   260.95,
+   265.63,
+   "Virgule ou point-virgule, Metabase\\Nreconnaît les deux séparateurs."
+  ],
+  [
+   265.63,
+   269.88,
+   "Et un CSV ne garde qu'une feuille : une\\Nfeuille, un fichier."
+  ],
+  [
+   271.28,
+   274.42,
+   "De retour dans Metabase, on importe le\\Nfichier corrigé."
+  ],
+  [
+   276.68,
+   281.24,
+   "Metabase crée le modèle « Ventes 2024 »\\Ndans la collection. Ouvrons-le."
+  ],
+  [
+   281.64,
+   283.65,
+   "Cette fois, les en-têtes sont les bons."
+  ],
+  [
+   283.65,
+   287.61,
+   "Les dates s'affichent à la façon de\\NMetabase, preuve qu'elles sont reconnues,"
+  ],
+  [
+   287.61,
+   289.56,
+   "et les montants sont bien des nombres."
+  ],
+  [
+   290.46,
+   295.16,
+   "Vérifions-le : « Résumer », la somme du\\Nmontant, par date et par mois."
+  ],
+  [
+   297.86,
+   301.41,
+   "Le graphique se construit tout seul : les\\Ndonnées sont prêtes à l'emploi."
+  ],
+  [
+   303.21,
+   307.49,
+   "Le mois suivant, on ajoute les ventes de\\Njanvier 2025 : même icône,"
+  ],
+  [
+   307.49,
+   310.36,
+   "puis « Ajouter à un modèle ». L'autre\\Noption,"
+  ],
+  [
+   310.36,
+   315.14,
+   "« Remplacer les données dans un modèle »,\\Nrepartirait d'un fichier complet."
+  ],
+  [
+   315.54,
+   319.84,
+   "Refusé : 07/01/2025 n'est pas une date\\Nreconnaissable."
+  ],
+  [
+   319.84,
+   322.23,
+   "L'ajout vérifie chaque valeur,"
+  ],
+  [
+   322.23,
+   326.6,
+   "et n'ajoute rien tant que le fichier n'est\\Npas corrigé."
+  ],
+  [
+   327.6,
+   332.66,
+   "Dates corrigées, le fichier passe : les\\Nventes de janvier rejoignent le modèle."
+  ],
+  [
+   336.7,
+   341.39,
+   "Trois détails pour finir. Les codes qui\\Ncommencent par zéro,"
+  ],
+  [
+   341.39,
+   347.1,
+   "comme les codes postaux, sont lus comme\\Ndes nombres : 01000 devient 1000."
+  ],
+  [
+   347.1,
+   350.77,
+   "Pour garder le zéro, ajoutez une lettre\\Ndevant."
+  ],
+  [
+   351.47,
+   359.41,
+   "VRAI et FAUX restent du texte. Pour une\\Ncolonne vrai-faux, écrivez true et false,"
+  ],
+  [
+   359.41,
+   360.39,
+   "ou 1 et 0."
+  ],
+  [
+   361.09,
+   368.09,
+   "Enfin, un fichier .xlsx n'est pas accepté\\N: un CSV, de 50 Mo maximum."
+  ],
+  [
+   368.78,
+   372.85,
+   "En résumé : une ligne d'en-tête, des dates\\Nen année-mois-jour,"
+  ],
+  [
+   372.85,
+   376.91,
+   "des nombres sans symbole avec le\\Nséparateur de votre Metabase,"
+  ],
+  [
+   376.91,
+   379.93,
+   "et des cellules vides quand une valeur\\Nmanque."
+  ],
+  [
+   380.63,
+   386.45,
+   "Enregistrez en CSV, importez, et vérifiez\\Nque dates et montants sont bien reconnus."
+  ]
+ ]
+}

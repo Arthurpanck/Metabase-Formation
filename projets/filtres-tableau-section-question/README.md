@@ -29,7 +29,7 @@ Metabase **v0.65.9.1** (FR), voix Clémence (`eleven_v4`), 36 répliques, voix d
   `--annotations` : cadres et étiquettes posés sur le live (`montage.annotations`), calés sur les mots de la voix.
 - `scenes.js` : `clic(t)` / `survol(t)` appliquent la règle 7 (appui sur le mot, arrivée 0,4 s avant, trajet ≥ 0,6 s,
   geste décalé s'il manque la place) ; `clicCoupe` fait une coupe sèche après un appui qui recharge les questions
-  (`montage.ecart_ancres_min` = 0,02). Voir docs/RETEX.md §87.
+  (`montage.ecart_ancres_min` = 0,02). Voir docs/RETEX.md §89.
 - `anchors_reference.json` : ancres de la prise livrée.
 
 ## Refaire la vidéo
@@ -49,7 +49,7 @@ python3 -c "print(float(open('travail/fsq/raw.mkv.t0').read())+0.2)" > travail/f
 python3 outils/montage/rendu_parallele.py --projet $P --raw travail/fsq/raw.mkv --t0 travail/fsq/raw.t0plus --audio travail/fsq/voix_fr.wav --sortie travail/fsq/video.mp4
 ```
 Puis l'habillage (`outils/montage/habiller.py`, puis `ajouter_fin.py --depuis-carte`) et le remplacement dans
-`videos_fr_entreprise/` (voir docs/RETEX.md §87).
+`videos_fr_entreprise/` (voir docs/RETEX.md §89).
 
 ## Écarts connus
 - Les deux questions comparées n'ont pas la même échelle verticale (Gizmo jusqu'à 6 000, Widget jusqu'à 9 000) :

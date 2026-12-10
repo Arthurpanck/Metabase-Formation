@@ -1,0 +1,11 @@
+# Libellés d'Excel (Microsoft 365, interface française) cités par la voix (répliques 22 et 29) : Excel n'est PAS filmé
+# (montré par une incrustation au montage). Libellés de l'interface française d'Excel :
+#   Format de cellule (Ctrl + 1) > onglet Nombre > Catégorie « Personnalisée » > Type « aaaa-mm-jj » ;
+#   Enregistrer sous > Type « CSV UTF-8 (délimité par des virgules) (*.csv) ».
+- dialog "Format de cellule"
+- option "Personnalisée"
+- text "aaaa-mm-jj"
+- option "CSV UTF-8 (délimité par des virgules) (*.csv)"
+- text "CSV UTF-8 (délimité par des virgules)"
+- text "VRAI"
+- text "FAUX"

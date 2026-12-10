@@ -1,0 +1,172 @@
+{
+ "titre": "Importer un fichier Excel ou CSV dans Metabase : préparer ses données",
+ "source": null,
+ "_source": "création originale : pas de vidéo d'origine ; le tempo de référence est storyboard.json puis temps.json (instants des mots de la voix)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1440,
+  "h": 810
+ },
+ "dpr": 1.6667,
+ "chrome_ui_px": 87,
+ "start": "/collection/7",
+ "utilisateur": {
+  "prenom": "Camille",
+  "nom": "Durand",
+  "email_prefixe": "camille.durand",
+  "admin": false,
+  "groupes": [
+   "Importeurs CSV"
+  ]
+ },
+ "montage": {
+  "duree": 386.45,
+  "fond": "#4F9CE2",
+  "fenetre_largeur": 1600,
+  "fenetre_haut": 95,
+  "zoom_point_fixe": true,
+  "ecart_ancres_min": 0.02,
+  "zoom_courbe": "sortie",
+  "zooms": [
+   [
+    0,
+    0,
+    47.785,
+    47.789,
+    720,
+    427.5,
+    1.2
+   ],
+   [
+    56.233,
+    56.633,
+    58.333,
+    58.733,
+    720,
+    405,
+    1.4
+   ],
+   [
+    64.393,
+    64.893,
+    72.461,
+    72.961,
+    480,
+    143,
+    1.4
+   ],
+   [
+    76.852,
+    76.856,
+    171.585,
+    171.589,
+    720,
+    427.5,
+    1.2
+   ],
+   [
+    270.96,
+    271.36,
+    272.76,
+    273.16,
+    720,
+    405,
+    1.4
+   ],
+   [
+    278.844,
+    279.344,
+    286.96,
+    287.46,
+    288,
+    171,
+    1.5
+   ],
+   [
+    289.2,
+    289.7,
+    295.16,
+    295.66,
+    1152,
+    171,
+    1.5
+   ],
+   [
+    305.189,
+    305.589,
+    312.344,
+    312.744,
+    720,
+    405,
+    1.4
+   ],
+   [
+    312.844,
+    313.244,
+    323.704,
+    324.104,
+    720,
+    405,
+    1.6
+   ],
+   [
+    330.304,
+    330.804,
+    333.004,
+    333.404,
+    1200,
+    682,
+    1.6
+   ],
+   [
+    333.718,
+    333.722,
+    389.452,
+    389.456,
+    720,
+    427.5,
+    1.2
+   ]
+  ],
+  "cartes": [
+   {
+    "image": "cartes/excel_format.png",
+    "debut": 196.241,
+    "fin": 202.675,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   },
+   {
+    "image": "cartes/excel_csv.png",
+    "debut": 253.746,
+    "fin": 267.18,
+    "fondu": 0.3,
+    "fondu_entree": 0.3
+   }
+  ],
+  "plans_originaux": [
+   {
+    "debut": 170.589,
+    "fin": 268.3,
+    "fondu_entree": 0.4,
+    "fondu": 0.0,
+    "decalage": -169.989,
+    "source": "travail/importer-csv-preparer-ses-donnees/tableur_compose.mp4"
+   }
+  ],
+  "_zooms": "Montage calculé sur les instants de la voix (temps.json) -> config.json (zooms, plan LibreOffice, encarts Excel) et\ntableur/montage/config.json (cadre et zooms de la prise LibreOffice, rendue à part puis posée par plans_originaux).\n\nFenêtre 1600×900 posée à (160, 95) dans le cadre 1920×1080 (1 px CSS = 1,1111 px), zooms à POINT FIXE (x, y en px CSS).\nZone sans bande de fond : f = 1,4 -> x ∈ [360, 1080], y ∈ [214, 619] ; f = 1,5 -> x ∈ [288, 1152], y ∈ [171, 657] ;\nf = 1,6 -> x ∈ [240, 1200], y ∈ [143, 682] ; animations : plein cadre ×1,2 autour de (720, 427,5).\nLa prise LibreOffice (écran 2400×1350 = 1440×810 CSS × 1,6667) a le même cadre ; ses coordonnées CSS = pixels / 1,6667."
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "theme": "light",
+ "color_scheme": "light"
+}
