@@ -17,7 +17,7 @@ for i, (scene, texte, plan, mini) in enumerate(PHRASES, 1):
     ph.append({"id": i, "scene": scene, "t": round(t, 2), "fin": round(t + d, 2), "intention": texte, "plan": plan})
     rep.append({"id": i, "t": round(t, 2), "fin": round(t + d, 2), "texte": texte})
     t += d + ENTRE; sc = scene
-duree = round(t + 2.5, 1)
+duree = round(t + 1.5, 1)
 P = os.path.dirname(ICI)
 json.dump({"source": None, "creation": True,
            "_doc": "Création originale (pas de vidéo d'origine). t/fin = créneau de chaque réplique (14 car./s), référence de "

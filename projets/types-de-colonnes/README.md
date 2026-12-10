@@ -55,3 +55,20 @@ python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/r
 - Le compte filmé est administrateur (la dernière scène ouvre l'administration) ; la voix précise que seuls les
   administrateurs règlent les types dans « Métadonnées des tables ».
 - Boutons Metabot masqués (hors sujet).
+- Le nom du produit affiché à la place de Product ID vient d'un réglage de la base d'exemple (valeurs d'affichage) :
+  le texte dit « Ici, Metabase affiche… », pas « donc ».
+- Notifications (« enregistré ») et onglet d'administration « IA » masqués (`MASQUES`) ; pied de page Metabase
+  « Affichage des 2,000 lignes premiers » laissé tel quel (traduction de Metabase).
+
+## Contrôle qualité (10 décembre 2026)
+
+QA indépendante de la v2 : 2 bloquants, 7 à corriger, 11 mineurs ; tous traités dans la v4 (rendu livré), sauf M9
+(textes anglais de la base d'exemple) et M4 (« Aucun type spécial » sur la fiche d'en-tête, texte jugé acceptable).
+Règles retenues pour ce projet :
+- un survol montre ce que dit le texte, jamais le contraire (Subtotal « Aucun type spécial » à « un montant ») ;
+- dans la liste « Filtre », la ligne survolée remplace son icône par ⓘ : on survole la ligne VOISINE de celle dont on parle ;
+- le curseur se gare hors des cellules (`REPOS_O`, à droite de Quantity), sinon une cellule reste surlignée ;
+- un menu s'ouvre en plan large (le zoom sort avant le clic) ; une page qui charge est absorbée par un `anchor` posé
+  après son chargement, et la réplique est allongée (durée mini 12,5 s) pour laisser la fiche ≥ 2 s à l'écran ;
+- sous-titres : coupure équilibrée sur 2 lignes (de préférence après une ponctuation), apostrophes typographiques,
+  fin bornée à la coupe vers le plan suivant.

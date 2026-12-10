@@ -4467,3 +4467,43 @@ Supprimées : « disons une constante », « Je tape 1, puis Terminé », « À 
 ### Reste imparfait
 Mêmes écarts que §46 (pas de face cam, mini-menu « Sample Database », carte de fin en fondu…) ; « Name » choisi sans zoom (dans l'original, Z6 cadrait ce choix, qui tombe dans la coupe) ; la version « formation en entreprise » dérivée de 048 (`videos_fr_entreprise/`, Intermédiaire 06) n'a **pas** été refaite et contient encore la démo « 1 = 1 ».
 
+
+## 94. Création « Les types de colonnes dans Metabase » : proposition sous-titrée, sans voix (10 décembre 2026)
+
+Demande : une vidéo explicative sur les types de colonnes (absente de la série), **sous-titrée, sans motion design ni
+ElevenLabs pour l'instant** ; l'utilisateur décidera ensuite du doublage. Projet `projets/types-de-colonnes/`, livrable
+`videos_fr_entreprise/_refontes/types-de-colonnes/` (vidéo 184,2 s + .srt + `fiche.json`, rang proposé Débutant 06, rien
+renuméroté tant que ce n'est pas validé). Metabase 0.65.9.2 (fr) : nouveau glossaire `i18n/metabase-v0.65.9.2/`.
+
+### Création sans voix : le texte donne le tempo
+Même chaîne que §88 (sql-ordre-cte-decoupage) : `phrases.py` → `storyboard.py` (14 car./s, durée mini par réplique pour
+les gestes lents) → `scenes.js` cale chaque geste sur un mot (`W(id, motif)`, position estimée dans la réplique) →
+`sous_titres.py` → rendu avec `--ass`. Si la voix est validée, `temps.py` donnera les vrais instants sans toucher aux scènes.
+
+### Ce que la QA indépendante a trouvé (v2 → v4) et qui vaut pour d'autres vidéos
+- **Un survol peut contredire le texte** : à « un montant », la fiche d'en-tête de Subtotal affichait « Aucun type spécial ».
+  Relire chaque survol avec la fiche qu'il ouvre, pas seulement le mot sur lequel il tombe.
+- **Liste des colonnes de « Filtre » (0.65.9)** : la ligne survolée remplace son icône de type par ⓘ. Pour montrer une
+  icône, survoler la ligne voisine.
+- **Curseur garé sur une cellule** = cellule surlignée pendant de longues secondes : garer hors du tableau (Orders : à
+  droite de Quantity).
+- **Menu ouvert pendant un dézoom** = menu minuscule : faire sortir le zoom avant le clic.
+- **Navigation lente** (fiche produit, 3,9 s) : l'`anchor` après chargement l'absorbe, mais il faut aussi que la page
+  d'arrivée reste ≥ 2 s avant la coupe suivante (réplique allongée par sa durée mini).
+- **`taper()`** plafonnait à 0,14 s par lettre : « Dev » tapé en 0,4 s ne se lit pas ; plafond relevé à 0,35 s (projet).
+- **Notifications Metabase** coupées par un zoom (rectangle sombre au bord) et onglet « IA » de l'administration :
+  masqués dans `MASQUES`.
+- **Sous-titres** : coupure équilibrée sur 2 lignes (après une ponctuation de préférence, pas de mot orphelin),
+  apostrophes typographiques, « DOUBLE PRECISION » insécable, fin bornée à la coupe vers le plan suivant (sinon le
+  sous-titre déborde de 0,3 s sur le nouveau plan).
+- **Fond** : le nom du produit affiché à la place de Product ID vient d'un réglage de la base d'exemple : « Ici,
+  Metabase affiche… » plutôt que « donc ».
+
+### Temps
+≈ 2 h 30 au total : sondes Playwright et rédaction ≈ 1 h, deux prises et deux rendus (≈ 8 min chacun), QA Opus `high`
+en parallèle (≈ 6,5 min), corrections + prise 3 + rendus v3/v4 ≈ 35 min.
+
+### Reste imparfait
+Textes anglais de la base d'exemple (descriptions de champs, « ID is 132 »), pied de page Metabase « Affichage des
+2,000 lignes premiers », transitions de zoom encore floues sur 1-2 images, pas de voix ni de motion design (en attente
+de décision).

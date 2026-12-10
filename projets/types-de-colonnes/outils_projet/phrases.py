@@ -23,7 +23,7 @@ PHRASES = [
  ('donnees', "Et sur un booléen : simplement « Vrai » ou « Faux ».",
   "Échap, « Filtre » → Active Subscription : boutons Vrai / Faux", 4.0),
  # ---------------------------------------------------------------- type de données : calculs et regroupements
- ('calculs', "Le type de données décide aussi des calculs : « Somme de » ne propose que les colonnes numériques.",
+ ('calculs', "Le type de données décide aussi des calculs : « Somme de » ne propose que des colonnes numériques.",
   "coupe : table Orders ; « Résumer » → clic sur « Nombre » → « Somme de ... » : liste réduite aux colonnes #", 6.0),
  ('calculs', "Pour regrouper, une date se découpe : par jour, par semaine, par mois, ou par année.",
   "Échap ; dans « Regrouper par », survol de Created At, clic sur « par mois » : liste des granularités", 5.0),
@@ -34,9 +34,9 @@ PHRASES = [
   "coupe : table Orders", 0),
  ('semantique', "Il change l'affichage. Discount est une remise, donc un montant : son en-tête porte le dollar.",
   "zoom sur les en-têtes ; survol de « Discount ($) » : sa fiche indique « Remise »", 0),
- ('semantique', "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Metabase affiche donc le nom du produit, "
+ ('semantique', "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Ici, Metabase affiche le nom du produit, "
                 "et un clic mène à sa fiche.",
-  "survol de l'en-tête Product ID : fiche « Clé étrangère » ; clic sur un produit → menu → « Afficher les détails » : fiche du produit", 8.0),
+  "survol de l'en-tête Product ID : fiche « Clé étrangère » ; clic sur un produit → menu → « Afficher les détails » : fiche du produit", 12.5),
  ('semantique', "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés.",
   "coupe : table People ; survol d'un e-mail (lien), puis d'une longitude (… ° W)", 4.0),
  ('semantique', "Et State est un État : regroupez par State, et Metabase dessine directement la carte.",
@@ -48,7 +48,7 @@ PHRASES = [
   "coupe : administration, « Métadonnées des tables » ; clic sur Orders, puis sur Total", 5.0),
  ('modifier', "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise ».",
   "survol du type de données ; clic sur « Type sémantique », saisie « Dev », clic sur « Devise »", 6.0),
- ('modifier', "Et une date enregistrée comme du texte ? Ce même écran sait la convertir, avec « Convertir en un type de données spécifique ».",
+ ('modifier', "Et une date enregistrée comme du texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique ».",
   "survol de l'interrupteur « Convertir en un type de données spécifique » (pas de clic)", 0),
  ('modifier', "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde.",
   "coupe : table Orders, en-tête « Total ($) » ; survol", 0),

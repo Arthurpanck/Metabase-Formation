@@ -30,14 +30,14 @@ def W(i, motif, k=0, o=0):
     if len(pos) <= k: print('MOT INTROUVABLE', i, motif); return T(i, o)
     return round(p['t'] + (p['fin'] - p['t']) * pos[k] / len(txt) + o, 3)
 FILTRE, RESUME, ENTETES, CHAMP = (1200, 330, 1.6), (1080, 560, 1.4), (600, 180, 1.8), (1200, 682, 1.6)
-def zoom(a, b, c, e=0.5, s=0.5): return [a, a + e, b, b + s, *c]
+def zoom(a, b, c, e=0.7, s=0.7): return [a, a + e, b, b + s, *c]
 Z = [
-    zoom(W(3, 'base', 0, 0.4), F(6, -0.6), FILTRE),                 # liste des colonnes, Entre, raccourcis de date
+    zoom(W(3, 'donnees', 0, 0.6), F(6, -0.7), FILTRE),                 # liste des colonnes, Entre, raccourcis de date
     zoom(W(7, 'texte', 0, 0.4), F(8, 0.1), FILTRE),                # opérateurs de texte, Vrai / Faux (Accounts)
-    zoom(W(9, 'calculs', 0, 0.4), F(10, 0.0), RESUME),             # Somme de…, granularités ; dézoom avant la courbe
-    zoom(W(12, 'montant', 0, -0.4), W(14, 'fiche', 0, -0.6), ENTETES),   # en-têtes, Discount ($), Product ID, menu
-    zoom(T(17, 0.3), F(17, -0.6), ENTETES),                         # Total sans dollar
-    zoom(W(18, 'Orders', 0, 0.6), F(20, -0.6), CHAMP),             # type de données, type sémantique, Convertir
+    zoom(W(9, 'calculs', 0, 0.4), W(11, 'mois', 0, 0.2), RESUME),  # Somme de…, granularités, clic « Mois » ; dézoom sur la courbe
+    zoom(W(12, 'montant', 0, -0.4), W(14, 'Ici', 0, -0.8), ENTETES),   # en-têtes, Discount ($), Product ID ; sortie avant le menu
+    zoom(T(17, 0.3), F(17, -0.7), ENTETES),                         # Total sans dollar
+    zoom(W(18, 'Orders', 0, 0.6), F(20, -0.7), CHAMP),             # type de données, type sémantique, Convertir
     zoom(T(21, 0.2), F(21, 0.3), ENTETES),                         # Total ($)
 ]
 c = json.load(open(os.path.join(P, 'config.json')))

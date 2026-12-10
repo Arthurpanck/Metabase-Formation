@@ -53,7 +53,7 @@
    "id": 9,
    "t": 65.24,
    "fin": 72.24,
-   "texte": "Le type de données décide aussi des calculs : « Somme de » ne propose que les colonnes numériques."
+   "texte": "Le type de données décide aussi des calculs : « Somme de » ne propose que des colonnes numériques."
   },
   {
    "id": 10,
@@ -82,61 +82,61 @@
   {
    "id": 14,
    "t": 100.46,
-   "fin": 110.53,
-   "texte": "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Metabase affiche donc le nom du produit, et un clic mène à sa fiche."
+   "fin": 112.96,
+   "texte": "Product ID est une clé étrangère, comme l'indique son en-tête au survol. Ici, Metabase affiche le nom du produit, et un clic mène à sa fiche."
   },
   {
    "id": 15,
-   "t": 111.13,
-   "fin": 116.34,
+   "t": 113.56,
+   "fin": 118.77,
    "texte": "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés."
   },
   {
    "id": 16,
-   "t": 116.94,
-   "fin": 123.01,
+   "t": 119.37,
+   "fin": 125.44,
    "texte": "Et State est un État : regroupez par State, et Metabase dessine directement la carte."
   },
   {
    "id": 17,
-   "t": 124.61,
-   "fin": 131.26,
+   "t": 127.04,
+   "fin": 133.69,
    "texte": "Mais Total, lui, n'a aucun type sémantique : pas de dollar dans son en-tête. Corrigeons cela."
   },
   {
    "id": 18,
-   "t": 131.86,
-   "fin": 138.14,
+   "t": 134.29,
+   "fin": 140.57,
    "texte": "Les administrateurs le font dans « Métadonnées des tables » : table Orders, champ Total."
   },
   {
    "id": 19,
-   "t": 138.74,
-   "fin": 146.24,
+   "t": 141.17,
+   "fin": 148.67,
    "texte": "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise »."
   },
   {
    "id": 20,
-   "t": 146.84,
-   "fin": 155.84,
-   "texte": "Et une date enregistrée comme du texte ? Ce même écran sait la convertir, avec « Convertir en un type de données spécifique »."
+   "t": 149.27,
+   "fin": 157.99,
+   "texte": "Et une date enregistrée comme du texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique »."
   },
   {
    "id": 21,
-   "t": 156.44,
-   "fin": 162.01,
+   "t": 158.59,
+   "fin": 164.16,
    "texte": "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde."
   },
   {
    "id": 22,
-   "t": 163.61,
-   "fin": 172.69,
+   "t": 165.76,
+   "fin": 174.83,
    "texte": "En résumé : le type de données décide des filtres et des calculs ; le type sémantique, de l'affichage, des liens et des cartes."
   },
   {
    "id": 23,
-   "t": 173.29,
-   "fin": 179.93,
+   "t": 175.43,
+   "fin": 182.07,
    "texte": "Si une option manque, ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne."
   }
  ]

@@ -83,6 +83,10 @@ module.exports = (M) => {
       });
       document.querySelectorAll('[role=menuitem]').forEach(e => { if (/Exploration IA/.test(e.textContent)) e.style.display = 'none'; });
       document.querySelectorAll('[aria-label^="Durée d"]').forEach(e => { e.style.visibility = 'hidden'; });
+      // notifications (« enregistré », annuler) : coupées au bord du zoom, hors sujet
+      document.querySelectorAll('[data-testid^="toast"], [data-testid="undo-list"], [class*="UndoList"], [class*="Toast"]').forEach(e => { e.style.visibility = 'hidden'; });
+      // onglet « IA » de la barre d'administration
+      document.querySelectorAll('a, [role=tab]').forEach(e => { if (e.textContent.trim() === 'IA' && e.style.display !== 'none') e.style.display = 'none'; });
     };
     const go = () => { f(); new MutationObserver(f).observe(document.body, { childList: true, subtree: true }); };
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
@@ -100,6 +104,8 @@ module.exports = (M) => {
 
   // ---------------------------------------------------------------- Metabase
   const REPOS = { x: 720, y: 470 };
+  /** Orders : à droite de Quantity, hors des cellules (aucune ligne surlignée) */
+  const REPOS_O = { x: 1240, y: 470 };
   async function table(nom, attendre) {
     const page = P();
     await page.goto(`${base}/question#?db=${IDS.db}&table=${IDS.tables[nom]}`);
@@ -123,7 +129,7 @@ module.exports = (M) => {
   async function taper(t0, t1, txt) {
     const page = P();
     await at(t0); anchor(t0);
-    const ms = Math.min(140, Math.max(30, ((t1 - t0) * 1000) / txt.length)), st = Date.now();
+    const ms = Math.min(350, Math.max(30, ((t1 - t0) * 1000) / txt.length)), st = Date.now();
     for (let i = 0; i < txt.length; i++) {
       await page.keyboard.insertText(txt[i]);
       if (!M.DEBUG) { const w = st + (i + 1) * ms - Date.now(); if (w > 0) await sleep(w); }
@@ -138,28 +144,31 @@ module.exports = (M) => {
       await corrigerTraduction(page);
       await page.addInitScript(MASQUES);
       await table('ORDERS', 'Total');
-      await moveTo(REPOS.x, REPOS.y, 0.05);
+      await moveTo(REPOS_O.x, REPOS_O.y, 0.05);
       await sleep(500);
       M.recaler(0); anchor(0); await shot('orders');
       await hoverAt(W(1, 'filtres'), entete('Total'), { dur: 0.8 });
       await hoverAt(W(1, 'calculs'), entete('Created At'), { dur: 0.8 });
       await hoverAt(W(1, 'graphique'), entete('Quantity'), { dur: 0.8 });
       await hoverAt(W(1, 'affichage'), entete('Product ID'), { dur: 0.9 });
-      await hoverAt(W(2, 'deux'), null, { xy: REPOS, dur: 0.9 });
+      await hoverAt(W(2, 'donnees'), entete('Total'), { dur: 0.8 });          // fiche : nombre, moyenne
+      await hoverAt(W(2, 'semantique'), entete('Discount ($)'), { dur: 0.8 }); // fiche : « Remise »
+      await hoverAt(W(2, 'Voyons'), null, { xy: REPOS_O, dur: 0.8 });
       await at(F(2, 0.2)); await shot('accroche');
     },
 
     // ================================================================ type de données : icônes et filtres
     async donnees() {
       const page = P();
-      await clickAt(W(3, 'base'), btn(/Filtre$/), { dur: 0.9 });
-      await colFiltre('Subtotal').waitFor({ timeout: 10000 }); await peint(); anchor(W(3, 'base', 0, 0.3));
-      await hoverAt(W(3, 'texte'), colFiltre('ID'), { dur: 0.7, ox: 0.1 });
+      await clickAt(W(3, 'donnees'), btn(/Filtre$/), { dur: 0.9 });
+      await colFiltre('Subtotal').waitFor({ timeout: 10000 }); await peint(); anchor(W(3, 'donnees', 0, 0.3));
+      // une ligne survolée remplace son icône par ⓘ : on ne survole jamais la colonne dont on montre l'icône
       await hoverAt(W(3, 'nombre'), colFiltre('Subtotal'), { dur: 0.6, ox: 0.1 });
       await hoverAt(W(3, 'date'), colFiltre('Created At'), { dur: 0.6, ox: 0.1 });
       await shot('liste_filtre');
-      await hoverAt(W(4, 'diese'), colFiltre('Tax'), { dur: 0.7, ox: 0.05 });
-      await hoverAt(W(4, 'calendrier'), colFiltre('Created At'), { dur: 0.7, ox: 0.05 });
+      await hoverAt(T(4, 0.2), pop().getByPlaceholder('Rechercher...').first(), { dur: 0.7 });
+      await hoverAt(W(4, 'diese'), colFiltre('Total'), { dur: 0.7, ox: 0.1 });
+      await hoverAt(W(4, 'calendrier'), colFiltre('Quantity'), { dur: 0.7, ox: 0.1 });
       // nombre : Entre, Min / Max
       await clickAt(W(5, 'Total'), colFiltre('Total'), { dur: 0.7 });
       await pop().getByPlaceholder('Min').waitFor({ timeout: 10000 }); await peint(); anchor(W(5, 'Total', 0, 0.3));
@@ -206,7 +215,7 @@ module.exports = (M) => {
     // ================================================================ type de données : calculs et regroupements
     async calculs() {
       const page = P();
-      await coupe(T(9, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS.x, REPOS.y, 0.05); });
+      await coupe(T(9, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
       await clickAt(W(9, 'calculs', 0, -0.2), btn(/Résumer$/), { dur: 0.8 });
       const nombre = page.getByText('Nombre', { exact: true }).filter({ visible: true }).first();
       await nombre.waitFor({ timeout: 10000 }); await peint(); anchor(W(9, 'calculs', 0, 0.1));
@@ -242,21 +251,24 @@ module.exports = (M) => {
     // ================================================================ type sémantique : affichage, liens, cartes
     async semantique() {
       const page = P();
-      await coupe(T(12, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS.x, REPOS.y, 0.05); });
-      await hoverAt(W(12, 'montant'), entete('Subtotal'), { dur: 0.8 });
-      await hoverAt(W(12, 'identifiant'), entete('ID'), { dur: 0.9 });
+      await coupe(T(12, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
+      await hoverAt(W(12, 'montant'), entete('Discount ($)'), { dur: 0.8 });
+      await hoverAt(W(12, 'identifiant'), entete('Product ID'), { dur: 0.9 });
       await hoverAt(W(13, 'Discount'), entete('Discount ($)'), { dur: 0.8 });
       await shot('discount');
       const produit = page.getByText('Sleek Steel Table', { exact: true }).filter({ visible: true }).first();
       await hoverAt(W(14, 'cle'), entete('Product ID'), { dur: 0.8 });   // fiche de l'en-tête : « Clé étrangère »
       await at(W(14, 'survol', 0, 0.6)); await shot('fk_entete');
-      await hoverAt(W(14, 'nom'), produit, { dur: 0.7 });
-      await clickAt(W(14, 'clic'), produit, { dur: 0.3 });
+      // le zoom sort avant le clic (montage.py) : le menu s'ouvre en plan large
+      await hoverAt(W(14, 'Ici', 0, 0.1), produit, { dur: 0.7 });
+      await clickAt(W(14, 'Ici', 0, 1.0), produit, { dur: 0.3 });
       const details = page.getByText('Afficher les détails', { exact: true }).filter({ visible: true }).first();
-      await details.waitFor({ timeout: 10000 }); await peint(); anchor(W(14, 'clic', 0, 0.3));
-      await clickAt(W(14, 'fiche', 0, -0.2), details, { dur: 0.5 });
+      await details.waitFor({ timeout: 10000 }); await peint(); anchor(W(14, 'Ici', 0, 1.3));
+      await hoverAt(W(14, 'nom', 0, 0.2), details, { dur: 0.6 });
+      await clickAt(W(14, 'produit', 0, 0.4), details, { dur: 0.3 });
+      // fiche chargée (titre du produit en grand) : l'anchor recale l'attente, la page « On fait de la science... » disparaît
       await page.getByText('Gizmo', { exact: true }).or(page.getByText(/Ean/)).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('fiche ?'));
-      await sleep(400); await peint(); anchor(W(14, 'fiche', 0, 0.3));
+      await sleep(500); await peint(); anchor(W(14, 'produit', 0, 0.8));
       await at(F(14, 0.2)); await shot('fiche');
       // People
       await coupe(T(15, -0.45), async () => { await page.keyboard.press('Escape'); await table('PEOPLE', 'Email'); await moveTo(REPOS.x, REPOS.y, 0.05); });
@@ -278,7 +290,7 @@ module.exports = (M) => {
     // ================================================================ modifier le type sémantique (administration)
     async modifier() {
       const page = P();
-      await coupe(T(17, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS.x, REPOS.y, 0.05); });
+      await coupe(T(17, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
       await hoverAt(W(17, 'Total'), entete('Total'), { dur: 0.8 });
       await hoverAt(W(17, 'dollar'), entete('Discount ($)'), { dur: 0.7 });
       await hoverAt(W(17, 'Corrigeons'), entete('Total'), { dur: 0.7 });
@@ -289,7 +301,7 @@ module.exports = (M) => {
         await moveTo(REPOS.x, REPOS.y, 0.05);
         await sleep(800);
       });
-      await hoverAt(W(18, 'Metadonnees'), page.getByText('Métadonnées des tables', { exact: true }).first(), { dur: 0.8 });
+      await hoverAt(T(18, 0.5), page.getByText('Métadonnées des tables', { exact: true }).first(), { dur: 0.8 });
       await clickAt(W(18, 'Orders'), page.getByText('Orders', { exact: true }).first(), { dur: 0.8 });
       const champ = page.getByText('The total billed amount.', { exact: true }).filter({ visible: true }).first();
       await champ.waitFor({ timeout: 15000 }); await peint(); anchor(W(18, 'Orders', 0, 0.3));
@@ -304,27 +316,27 @@ module.exports = (M) => {
       await st.waitFor({ timeout: 15000 }); await sleep(300); await peint(); anchor(W(18, 'Total', 0, 0.4));
       await hoverAt(W(19, 'DOUBLE'), page.getByText('DOUBLE PRECISION', { exact: true }).first(), { dur: 0.8 });
       await hoverAt(W(19, 'base'), st, { dur: 0.7 });
-      await clickAt(W(19, 'choisit'), st, { dur: 0.3 });
-      await page.getByRole('option').filter({ visible: true }).first().waitFor({ timeout: 10000 }); await peint(); anchor(W(19, 'choisit', 0, 0.3));
+      await clickAt(W(19, 'semantique', 0, 0.1), st, { dur: 0.3 });
+      await page.getByRole('option').filter({ visible: true }).first().waitFor({ timeout: 10000 }); await peint(); anchor(W(19, 'semantique', 0, 0.4));
       await page.keyboard.press('Control+A');
-      await taper(W(19, 'choisit', 0, 0.5), W(19, 'Devise', 0, -0.6), 'Dev');
+      await taper(W(19, 'semantique', 0, 0.6), W(19, 'choisit', 0, 0.2), 'Dev');
       const devise = page.getByRole('option', { name: /Devise/ }).filter({ visible: true }).first();
       await devise.waitFor({ timeout: 10000 }); await peint();
-      await clickAt(W(19, 'Devise', 0, 0.1), devise, { dur: 0.5 });
+      await clickAt(W(19, 'Devise', 0, -0.3), devise, { dur: 0.5 });
       await sleep(600); await peint(); anchor(W(19, 'Devise', 0, 0.5));
       const val = await st.inputValue().catch(() => '?');
       if (val !== 'Devise') throw new Error('type sémantique non enregistré : ' + val);
       await shot('devise');
       await hoverAt(W(20, 'Convertir'), page.getByText('Convertir en un type de données spécifique', { exact: true }).first(), { dur: 0.9 });
       await at(F(20, 0.2)); await shot('convertir');
-      await coupe(T(21, -0.45), async () => { await table('ORDERS', 'Total ($)'); await moveTo(REPOS.x, REPOS.y, 0.05); });
+      await coupe(T(21, -0.45), async () => { await table('ORDERS', 'Total ($)'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
       await hoverAt(W(21, 'Total'), entete('Total ($)'), { dur: 0.9 });
       await at(F(21, 0.2)); await shot('total_devise');
     },
 
     // ================================================================ récapitulatif (carte fixe posée au montage)
     async recap() {
-      await hoverAt(T(22, 0.3), null, { xy: REPOS, dur: 0.8 });
+      await hoverAt(T(22, 0.3), null, { xy: REPOS_O, dur: 0.8 });
       await at(F(23, 1.5)); anchor(F(23, 1.5)); await shot('fin');
     },
   };
