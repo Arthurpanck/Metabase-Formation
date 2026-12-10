@@ -16,9 +16,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 29 | 99:16 |
-| [Intermédiaire](#intermediaire) | 20 | 80:51 |
+| [Intermédiaire](#intermediaire) | 20 | 80:54 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 61 | 234:00 |
+| **Total** | 61 | 234:04 |
 
 ## Débutant
 
@@ -62,7 +62,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 80:51.
+20 vidéos, 80:54.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -82,8 +82,8 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 14 | [Carte arborescente dans Metabase : la part de chaque élément d'un tout](2-intermediaire/14%20-%20Carte%20arborescente%20dans%20Metabase%20-%20la%20part%20de%20chaque%20%C3%A9l%C3%A9ment%20d'un%20tout.mp4) | 3:21 | (nouvelle vidéo) | Type de graphique spécialisé de la famille « composition » (annoncée dans « Choisir le bon graphique ») : quand le camembert déborde et que les barres n'en finissent plus. Après le Sankey, autre graphique spécialisé ; ne demande que Résumer (une somme, deux regroupements) et la lecture des familles de graphiques. |
 | 15 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/15%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:18 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
 | 16 | [Répartition et total sur un même graphique Metabase, sans SQL](2-intermediaire/16%20-%20R%C3%A9partition%20et%20total%20sur%20un%20m%C3%AAme%20graphique%20Metabase,%20sans%20SQL.mp4) | 4:06 | (nouvelle vidéo) | Après les visualisations spécialisées : réunir sur un tableau de bord deux questions (répartition empilée + total en courbe), ou le faire dans une seule question, avant de rendre les tableaux de bord interactifs. |
-| 17 | [Explorer et filtrer un tableau de bord Metabase : clic et filtres liés](2-intermediaire/17%20-%20Explorer%20et%20filtrer%20un%20tableau%20de%20bord%20Metabase%20-%20clic%20et%20filtres%20li%C3%A9s.mp4) | 5:29 | (nouvelle vidéo) | Tableaux de bord avancés, côté lecture : creuser un chiffre au clic (exploration), piloter la page depuis un graphique (filtrage croisé), des filtres cohérents (filtres liés) ; reprend « Comportement au clic ». |
-| 18 | [Naviguer entre tableaux de bord Metabase : de la liste à la fiche](2-intermediaire/18%20-%20Naviguer%20entre%20tableaux%20de%20bord%20Metabase%20-%20de%20la%20liste%20%C3%A0%20la%20fiche.mp4) | 3:01 | (nouvelle vidéo) | Tableaux de bord avancés, côté construction : relier une liste à une fiche détaillée (destination personnalisée, onglet, valeurs transmises) et revenir (carte de lien), après avoir appris à explorer et filtrer. |
+| 17 | [Explorer et filtrer un tableau de bord Metabase : clic et filtres liés](2-intermediaire/17%20-%20Explorer%20et%20filtrer%20un%20tableau%20de%20bord%20Metabase%20-%20clic%20et%20filtres%20li%C3%A9s.mp4) | 5:30 | (nouvelle vidéo) | Tableaux de bord avancés, côté lecture : creuser un chiffre au clic (exploration), piloter la page depuis un graphique (filtrage croisé), des filtres cohérents (filtres liés) ; reprend « Comportement au clic ». |
+| 18 | [Naviguer entre tableaux de bord Metabase : de la liste à la fiche](2-intermediaire/18%20-%20Naviguer%20entre%20tableaux%20de%20bord%20Metabase%20-%20de%20la%20liste%20%C3%A0%20la%20fiche.mp4) | 3:03 | (nouvelle vidéo) | Tableaux de bord avancés, côté construction : relier une liste à une fiche détaillée (destination personnalisée, onglet, valeurs transmises) et revenir (carte de lien), après avoir appris à explorer et filtrer. |
 | 19 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/19%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux, avant la vidéo de clôture sur l'esprit critique. |
 | 20 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/20%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt la playlist : esprit critique sur tout ce qui a été construit (doubles axes, axes tronqués, moyennes, paradoxe de Simpson), puis les réglages d'axes dans l'interface. |
 
