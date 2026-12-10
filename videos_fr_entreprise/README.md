@@ -72,15 +72,28 @@ sur l'Avancé. La fusion garde la refonte (vidéos auditées et vérifiées) et 
 - **Logo** : le faux motif de points restait sur 4 cartes des vidéos apportées (titre et résumé de « Transformations »,
   résumés de « Metabot et SQL » et de Metabot Débutant) : remplacé par le vrai logo (`outils/montage/remplacer_logo.py`).
 
+## Fusion du 9 décembre 2026 (Débutant : « Regroupement temporel » intégrée aux « Filtres de tableau de bord »)
+
+- **Débutant, 25 vidéos** : l'ancienne 16 « Regroupement temporel Metabase : un filtre pour changer de période » est
+  **supprimée** ; son contenu devient une section de la 15 « Filtres de tableau de bord Metabase : créer, relier et
+  configurer » (5:45 → 7:04), juste après la partie « filtre de date » : **tour des 7 types de filtres** (survol de
+  chaque ligne du menu « Ajouter un filtre ou un paramètre »), puis le filtre « Regroupement temporel » ajouté, relié et
+  essayé (Trimestre, Année) sur un autre tableau de bord, et retour par « Revenons à notre tableau de bord ». Le reste de
+  la 15 est inchangé.
+- Section **filmée** (Metabase 0.65.9.1, projet `projets/filtres-tableau-de-bord-section-regroupement/`), 15 répliques
+  Clémence (`eleven_v4`), même cadre de fenêtre que la 15 ; les anciennes 17 → 26 deviennent 16 → 25 (vidéos et
+  miniatures), renvois « (Débutant, n° …) » des descriptions mis à jour (`integration/fusion_15_16.py`).
+- Rapport, contrôles et écarts : [maj_debutant/filtres-regroupement.md](maj_debutant/filtres-regroupement.md).
+
 ## Playlists
 
-Les 58 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 57 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 26 | 88:04 |
+| [1-debutant/](1-debutant/) | Débutant | 25 | 85:57 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 76:01 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
@@ -121,8 +134,8 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
 | Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [18 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [17 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [16 - Regroupement temporel Metabase - un filtre pour changer de période](1-debutant/16%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [16 - Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/16%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [15 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
 | Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [14 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
 | Améliorations des visualisations | Figer les lignes et séparer les séries | [13 - Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) |
 

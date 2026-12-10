@@ -1,6 +1,6 @@
 # Playlists YouTube « formation en entreprise »
 
-Les 58 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
+Les 57 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
 ce qui a été vu avant elle, dans sa playlist ou dans les précédentes. Les fichiers sont dans `1-debutant/`,
 `2-intermediaire/` et `3-avance/`, nommés `NN - Titre.mp4` (NN = rang dans la playlist ; « : » du titre YouTube
 devient « - » dans le nom de fichier). Les mêmes données, descriptions comprises, sont dans
@@ -15,16 +15,16 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 26 | 88:04 |
+| [Débutant](#debutant) | 25 | 85:57 |
 | [Intermédiaire](#intermediaire) | 20 | 76:01 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 58 | 217:58 |
+| **Total** | 57 | 215:50 |
 
 ## Débutant
 
 **Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents, mode Recherche de l'IA et Metabot, puis trouver ses données et importer un fichier Excel ou CSV.
 
-26 vidéos, 88:04.
+25 vidéos, 85:57.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -42,18 +42,17 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 12 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/12%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:50 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
 | 13 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/13%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:03 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
 | 14 | [Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 1:34 | Enregistrer des questions dans les tableaux de bord | Où ranger ses questions, dès qu'on construit des tableaux de bord. |
-| 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 5:45 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent. |
-| 16 | [Regroupement temporel Metabase : un filtre pour changer de période](1-debutant/16%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) | 1:07 | Regroupement temporel dans les tableaux de bord | Après les filtres : changer la période de tout le tableau de bord, sans colonne calculée. |
-| 17 | [Filtres Metabase à 3 niveaux : tableau de bord, section, question](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) | 3:27 | Filtres sur les cartes et les titres | Refaite entièrement : trois niveaux de filtre (tableau de bord, section, question) et quand utiliser chacun. |
-| 18 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/18%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:50 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
-| 19 | [Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail](1-debutant/19%20-%20Abonnement%20%C3%A0%20un%20tableau%20de%20bord%20Metabase%20-%20recevoir%20un%20PDF%20par%20e-mail.mp4) | 1:00 | Abonnements aux tableaux de bord avec PDF joint | Recevoir un tableau de bord à date fixe. |
-| 20 | [Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint](1-debutant/20%20-%20Alerte%20Metabase%20-%20%C3%AAtre%20pr%C3%A9venu%20par%20e-mail%20quand%20l'objectif%20est%20atteint.mp4) | 1:20 | Créer une alerte sur une question | Après les abonnements, auxquels la vidéo se compare ; s'appuie sur la ligne d'objectif. |
-| 21 | [Documents Metabase : créer, enrichir et partager un rapport](1-debutant/21%20-%20Documents%20Metabase%20-%20cr%C3%A9er,%20enrichir%20et%20partager%20un%20rapport.mp4) | 3:40 | (refonte de « Les documents de Metabase ») | Après les tableaux de bord et leur partage : un autre format pour présenter une analyse, texte et graphiques. |
-| 22 | [Mode Recherche de Metabase : l'IA explique une hausse, et on partage](1-debutant/22%20-%20Mode%20Recherche%20de%20Metabase%20-%20l'IA%20explique%20une%20hausse,%20et%20on%20partage.mp4) | 4:02 | (refonte de « Le mode Recherche de l'IA ») | Suit les documents : l'IA enquête sur une hausse et produit un résumé que l'on partage avec l'équipe. |
-| 23 | [Metabot dans Metabase : l'assistant IA qui prend le relais](1-debutant/23%20-%20Metabot%20dans%20Metabase%20-%20l'assistant%20IA%20qui%20prend%20le%20relais.mp4) | 2:48 | — (création) | Après le mode Recherche, l'autre usage de l'IA : Metabot prend le relais dès qu'on bloque (question, filtre, regroupement, colonne, graphique), puis montre ses étapes dans l'éditeur. |
-| 24 | [Trouver ses données dans Metabase : recherche, palette et collections](1-debutant/24%20-%20Trouver%20ses%20donn%C3%A9es%20dans%20Metabase%20-%20recherche,%20palette%20et%20collections.mp4) | 4:41 | Explorer les données dans Metabase | Une fois questions et tableaux de bord créés : les retrouver (palette, recherche, collections). |
-| 25 | [Importer un fichier Excel ou CSV dans Metabase, pas à pas](1-debutant/25%20-%20Importer%20un%20fichier%20Excel%20ou%20CSV%20dans%20Metabase,%20pas%20%C3%A0%20pas.mp4) | 3:26 | (refonte de « Travailler avec des CSV dans Metabase ») | Après « Trouver ses données » : on retrouve d'abord les données existantes, puis on ajoute les siennes. |
-| 26 | [Raccourcis clavier Metabase : aller plus vite partout](1-debutant/26%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | 0:43 | Des raccourcis clavier partout | Bonus de fin : les raccourcis portent sur tout ce qui a été vu ; prolonge la palette de commandes. |
+| 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 7:04 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent : types de filtres, liaison aux cartes, date et regroupement temporel (ancienne vidéo 16), logique, filtre obligatoire. |
+| 16 | [Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/16%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | 1:07 | Filtres sur les cartes et les titres | Filtres de tableau de bord regroupés : placer un filtre ailleurs qu'en haut. |
+| 17 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/17%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:50 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
+| 18 | [Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail](1-debutant/18%20-%20Abonnement%20%C3%A0%20un%20tableau%20de%20bord%20Metabase%20-%20recevoir%20un%20PDF%20par%20e-mail.mp4) | 1:00 | Abonnements aux tableaux de bord avec PDF joint | Recevoir un tableau de bord à date fixe. |
+| 19 | [Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint](1-debutant/19%20-%20Alerte%20Metabase%20-%20%C3%AAtre%20pr%C3%A9venu%20par%20e-mail%20quand%20l'objectif%20est%20atteint.mp4) | 1:20 | Créer une alerte sur une question | Après les abonnements, auxquels la vidéo se compare ; s'appuie sur la ligne d'objectif. |
+| 20 | [Documents Metabase : créer, enrichir et partager un rapport](1-debutant/20%20-%20Documents%20Metabase%20-%20cr%C3%A9er,%20enrichir%20et%20partager%20un%20rapport.mp4) | 3:40 | (refonte de « Les documents de Metabase ») | Après les tableaux de bord et leur partage : un autre format pour présenter une analyse, texte et graphiques. |
+| 21 | [Mode Recherche de Metabase : l'IA explique une hausse, et on partage](1-debutant/21%20-%20Mode%20Recherche%20de%20Metabase%20-%20l'IA%20explique%20une%20hausse,%20et%20on%20partage.mp4) | 4:02 | (refonte de « Le mode Recherche de l'IA ») | Suit les documents : l'IA enquête sur une hausse et produit un résumé que l'on partage avec l'équipe. |
+| 22 | [Metabot dans Metabase : l'assistant IA qui prend le relais](1-debutant/22%20-%20Metabot%20dans%20Metabase%20-%20l'assistant%20IA%20qui%20prend%20le%20relais.mp4) | 2:48 | — (création) | Après le mode Recherche, l'autre usage de l'IA : Metabot prend le relais dès qu'on bloque (question, filtre, regroupement, colonne, graphique), puis montre ses étapes dans l'éditeur. |
+| 23 | [Trouver ses données dans Metabase : recherche, palette et collections](1-debutant/23%20-%20Trouver%20ses%20donn%C3%A9es%20dans%20Metabase%20-%20recherche,%20palette%20et%20collections.mp4) | 4:41 | Explorer les données dans Metabase | Une fois questions et tableaux de bord créés : les retrouver (palette, recherche, collections). |
+| 24 | [Importer un fichier Excel ou CSV dans Metabase, pas à pas](1-debutant/24%20-%20Importer%20un%20fichier%20Excel%20ou%20CSV%20dans%20Metabase,%20pas%20%C3%A0%20pas.mp4) | 3:26 | (refonte de « Travailler avec des CSV dans Metabase ») | Après « Trouver ses données » : on retrouve d'abord les données existantes, puis on ajoute les siennes. |
+| 25 | [Raccourcis clavier Metabase : aller plus vite partout](1-debutant/25%20-%20Raccourcis%20clavier%20Metabase%20-%20aller%20plus%20vite%20partout.mp4) | 0:43 | Des raccourcis clavier partout | Bonus de fin : les raccourcis portent sur tout ce qui a été vu ; prolonge la palette de commandes. |
 
 ## Intermédiaire
 
@@ -123,7 +122,7 @@ Dans cette vidéo :
 • Partager : export PDF, lien public, abonnement par e-mail
 
 À voir avant : rien, c'est le point de départ du parcours.
-Vidéo suivante conseillée : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
+Vidéo suivante conseillée : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 2)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/start
 
@@ -142,8 +141,8 @@ Dans cette vidéo :
 • Les modèles, jeux de données préparés, et les métriques, calculs réutilisables
 • Ranger son travail dans les collections, dont « Votre collection personnelle »
 
-À voir avant : « Metabase en 3 minutes : des données au tableau de bord partagé » (Débutant, n° 01)
-Vidéo suivante conseillée : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)
+À voir avant : « Metabase en 3 minutes : des données au tableau de bord partagé » (Débutant, n° 1)
+Vidéo suivante conseillée : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 3)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/concepts
 
@@ -162,8 +161,8 @@ Dans cette vidéo :
 • Trier, régler le graphique et passer en barres horizontales
 • Explorer une barre avec « Voir ces enregistrements » et filtrer des données résumées
 
-À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
-Vidéo suivante conseillée : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 04)
+À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 2)
+Vidéo suivante conseillée : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 4)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/ask-a-question
 
@@ -182,8 +181,8 @@ Dans cette vidéo :
 • Empiler plusieurs filtres avant d'exécuter la requête
 • Modifier un filtre à tout moment depuis la barre de filtres
 
-À voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)
-Vidéo suivante conseillée : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+À voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 3)
+Vidéo suivante conseillée : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/filter
 
@@ -202,8 +201,8 @@ Dans cette vidéo :
 • Calculer une somme cumulée
 • Laisser Metabase choisir le graphique : courbe, barres ou carte
 
-À voir avant : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 04)
-Vidéo suivante conseillée : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 06)
+À voir avant : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 4)
+Vidéo suivante conseillée : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 6)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/summarize
 
@@ -222,8 +221,8 @@ Dans cette vidéo :
 • Analyse par étapes : entonnoir et diagramme de Sankey
 • Relation : le nuage de points, ses tendances et ses valeurs aberrantes
 
-À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07)
+À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
+Vidéo suivante conseillée : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/visualizing-results
 
@@ -242,8 +241,8 @@ Dans cette vidéo :
 • Barres empilées : deux regroupements, catégorie et trimestre
 • Réordonner les séries et inverser le regroupement de l'axe X
 
-À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 06)
-Vidéo suivante conseillée : « Graphique en anneau dans Metabase en moins de 45 secondes » (Débutant, n° 08)
+À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 6)
+Vidéo suivante conseillée : « Graphique en anneau dans Metabase en moins de 45 secondes » (Débutant, n° 8)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
 
@@ -261,8 +260,8 @@ Dans cette vidéo :
 • Formater en euros sans décimale
 • Afficher les libellés
 
-À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07)
-Vidéo suivante conseillée : « Camembert lisible dans Metabase : pourcentages, secteurs et couleurs » (Débutant, n° 09)
+À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7)
+Vidéo suivante conseillée : « Camembert lisible dans Metabase : pourcentages, secteurs et couleurs » (Débutant, n° 9)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/pie-or-donut-chart
 
@@ -280,7 +279,7 @@ Dans cette vidéo :
 • Regrouper les petits secteurs dans « Autre » avec un pourcentage minimal
 • Choisir des couleurs bien distinctes
 
-À voir avant : « Graphique en anneau dans Metabase en moins de 45 secondes » (Débutant, n° 08)
+À voir avant : « Graphique en anneau dans Metabase en moins de 45 secondes » (Débutant, n° 8)
 Vidéo suivante conseillée : « Personnaliser un graphique Metabase : formats, séries, axes, couleurs » (Débutant, n° 10)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/pie-or-donut-chart
@@ -301,7 +300,7 @@ Dans cette vidéo :
 • Tableau : masquer et renommer une colonne, mini diagramme en barres, règles de couleur (couleur unique, plage de couleurs)
 • Camembert et carte Nombre : leurs propres onglets, couleurs conditionnelles
 
-À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05) ; « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 06)
+À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5) ; « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 6)
 Vidéo suivante conseillée : « Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux » (Débutant, n° 11)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/visualizing-results ; https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts ; https://www.metabase.com/docs/latest/questions/visualizations/table
@@ -321,7 +320,7 @@ Dans cette vidéo :
 • Replier ou déplier le détail, masquer des totaux
 • Choisir ce qui va en lignes et en colonnes
 
-À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
 Vidéo suivante conseillée : « Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression » (Débutant, n° 12)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/pivot-table
@@ -341,7 +340,7 @@ Dans cette vidéo :
 • Carte « Jauge » : définir des plages de couleurs
 • Carte « Progression » : avancement vers un objectif
 
-À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07)
+À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7)
 Vidéo suivante conseillée : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 13)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/numbers ; https://www.metabase.com/docs/latest/questions/visualizations/trend ; https://www.metabase.com/docs/latest/questions/visualizations/gauge ; https://www.metabase.com/docs/latest/questions/visualizations/progress-bar
@@ -392,64 +391,45 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/quest
 ### Débutant 15 - Filtres de tableau de bord Metabase : créer, relier et configurer
 
 ```text
-Ajoutez des filtres à vos tableaux de bord Metabase et réglez-les finement : catégorie, date, texte « contient », filtre obligatoire.
+Ajoutez des filtres à vos tableaux de bord Metabase et réglez-les finement : catégorie, date, regroupement temporel, texte « contient », filtre obligatoire.
 
 Dans cette vidéo :
 • Voir des filtres à l'œuvre, sur tous les onglets
 • Ajouter un filtre « Texte ou catégorie » et le relier aux cartes (connexion automatique)
 • Déconnecter une carte qui doit ignorer le filtre
 • Filtre de date : choisir le type et l'apparence (trimestre et année)
+• Les 7 types de filtres : sélecteur de date, regroupement temporel, emplacement, texte ou catégorie, nombre, booléen, ID
+• Filtre « Regroupement temporel » : tout le tableau de bord au jour, à la semaine, au mois, au trimestre ou à l'année, sans dupliquer les questions
 • Filtre « Contient » et filtre obligatoire avec valeur par défaut
 
 À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 13)
-Vidéo suivante conseillée : « Regroupement temporel Metabase : un filtre pour changer de période » (Débutant, n° 16)
+Vidéo suivante conseillée : « Filtres sur les cartes et les titres d'un tableau de bord Metabase » (Débutant, n° 16)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters
 
 #Metabase #TableauDeBord #Filtres
 ```
 
-### Débutant 16 - Regroupement temporel Metabase : un filtre pour changer de période
+### Débutant 16 - Filtres sur les cartes et les titres d'un tableau de bord Metabase
 
 ```text
-Un seul filtre « Regroupement temporel » fait passer tout un tableau de bord Metabase au jour, à la semaine, au mois, au trimestre ou à l'année.
+Placez un filtre sur une seule carte ou sur un titre de tableau de bord Metabase, pour ne filtrer qu'une partie de la page.
 
 Dans cette vidéo :
-• Avant : des cartes figées par mois, des questions copiées pour chaque période
-• Après : un filtre « Regroupement temporel », des regroupements de dates déjà prêts
-• Barres, courbes, tableaux croisés : toutes les cartes changent d'un coup
-• Ajouter le filtre : modifier le tableau de bord, choisir la date, « Connexion automatique »
-• Une seule question par indicateur, sans colonne personnalisée en plus
+• Utiliser un filtre propre à une carte
+• Ajouter un filtre à une carte en mode édition
+• Ajouter un filtre à un titre et y connecter les cartes voulues
+• Combiner filtre de titre et filtres de cartes
 
 À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)
-Vidéo suivante conseillée : « Filtres Metabase à 3 niveaux : tableau de bord, section, question » (Débutant, n° 17)
+Vidéo suivante conseillée : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 17)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters
 
 #Metabase #TableauDeBord #Filtres
 ```
 
-### Débutant 17 - Filtres Metabase à 3 niveaux : tableau de bord, section, question
-
-```text
-Filtrez tout un tableau de bord Metabase, une seule section ou une seule question : les trois niveaux de filtre, et quand utiliser chacun.
-
-Dans cette vidéo :
-• Le filtre de tableau de bord : un critère commun à toute la page
-• Le filtre de section : posé sur un titre, il ne filtre que les questions de sa partie
-• Relier un filtre de section aux bonnes questions, et laisser les autres de côté
-• Le filtre de question : comparer la même question sur deux catégories, côte à côte
-• Choisir le bon niveau : commencer en haut, descendre seulement si c'est utile
-
-À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)
-Vidéo suivante conseillée : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 18)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters
-
-#Metabase #TableauDeBord #Filtres
-```
-
-### Débutant 18 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV
+### Débutant 17 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV
 
 ```text
 « Et dans Excel ? » Téléchargez les données d'une carte de tableau de bord Metabase en CSV, Excel, JSON ou PNG.
@@ -461,14 +441,14 @@ Dans cette vidéo :
 • Tableau croisé : garder les données pivotées
 
 À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 13) ; « Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux » (Débutant, n° 11)
-Vidéo suivante conseillée : « Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail » (Débutant, n° 19)
+Vidéo suivante conseillée : « Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail » (Débutant, n° 18)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/exporting-results
 
 #Metabase #Excel #TableauDeBord #ExportDeDonnées
 ```
 
-### Débutant 19 - Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail
+### Débutant 18 - Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail
 
 ```text
 Recevez un tableau de bord Metabase par e-mail à intervalle régulier, avec le PDF du tableau de bord en pièce jointe.
@@ -479,15 +459,15 @@ Dans cette vidéo :
 • Joindre un PDF du tableau de bord
 • Tester l'envoi et lire l'e-mail reçu
 
-À voir avant : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 18)
-Vidéo suivante conseillée : « Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint » (Débutant, n° 20)
+À voir avant : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 17)
+Vidéo suivante conseillée : « Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint » (Débutant, n° 19)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/subscriptions
 
 #Metabase #TableauDeBord #Reporting
 ```
 
-### Débutant 20 - Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint
+### Débutant 19 - Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint
 
 ```text
 Suivez un chiffre sans ouvrir Metabase : une alerte par e-mail vous prévient dès qu'une question passe son objectif.
@@ -499,17 +479,17 @@ Dans cette vidéo :
 • Tester l'envoi et lire l'e-mail reçu
 • Modifier, supprimer une alerte ou s'en désabonner
 
-La question part d'une ligne d'objectif déjà réglée, dans les réglages du graphique, onglet « Affichage » : voir « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07).
+La question part d'une ligne d'objectif déjà réglée, dans les réglages du graphique, onglet « Affichage » : voir « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7).
 
-À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07) ; « Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail » (Débutant, n° 19)
-Vidéo suivante conseillée : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 21)
+À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7) ; « Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail » (Débutant, n° 18)
+Vidéo suivante conseillée : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 20)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/alerts
 
 #Metabase #Alertes #Reporting
 ```
 
-### Débutant 21 - Documents Metabase : créer, enrichir et partager un rapport
+### Débutant 20 - Documents Metabase : créer, enrichir et partager un rapport
 
 ```text
 Créez un document Metabase pour raconter une analyse avec du texte et de vrais graphiques, puis partagez-le avec vos collègues ou imprimez-le en PDF.
@@ -522,15 +502,15 @@ Dans cette vidéo :
 • Partager et utiliser : collection, commentaires et mentions, impression ou PDF
 • Document ou tableau de bord ? Et l'abonnement : abonnement à un tableau de bord ou alerte
 
-À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02) ; « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03)
-Vidéo suivante conseillée : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage » (Débutant, n° 22)
+À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 2) ; « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 3)
+Vidéo suivante conseillée : « Mode Recherche de Metabase : l'IA explique une hausse, et on partage » (Débutant, n° 21)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/documents/introduction
 
 #Metabase #Reporting #DataStorytelling
 ```
 
-### Débutant 22 - Mode Recherche de Metabase : l'IA explique une hausse, et on partage
+### Débutant 21 - Mode Recherche de Metabase : l'IA explique une hausse, et on partage
 
 ```text
 Un bond inexpliqué sur un tableau de bord ? Le mode Recherche de l'IA de Metabase explore vos métriques, vous aide à trouver la cause, puis vous partagez le résultat avec l'équipe.
@@ -546,15 +526,15 @@ Dans cette vidéo :
 
 Prérequis : le mode Recherche activé sur votre Metabase et au moins une métrique définie.
 
-À voir avant : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 21)
-Vidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 23)
+À voir avant : « Documents Metabase : créer, enrichir et partager un rapport » (Débutant, n° 20)
+Vidéo suivante conseillée : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 22)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/research
 
 #Metabase #IA #AnalyseDeDonnées
 ```
 
-### Débutant 23 - Metabot dans Metabase : l'assistant IA qui prend le relais
+### Débutant 22 - Metabot dans Metabase : l'assistant IA qui prend le relais
 
 ```text
 Vous bloquez sur une tâche dans Metabase ? Metabot, l'assistant IA intégré, prend le relais : vous décrivez ce que vous voulez avec vos mots, il le fait, là où vous êtes.
@@ -568,8 +548,8 @@ Dans cette vidéo :
 • Changer de graphique en le demandant
 • Le bon réflexe : vérifier les résultats
 
-À voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 03) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 24)
+À voir avant : « Poser une question dans Metabase avec l'éditeur graphique » (Débutant, n° 3) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
+Vidéo suivante conseillée : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 23)
 Pour le SQL : « Metabot et SQL dans Metabase : générer, corriger, expliquer » (Avancé, n° 10)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot
@@ -577,7 +557,7 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/me
 #Metabase #IA #Metabot #AnalyseDeDonnées
 ```
 
-### Débutant 24 - Trouver ses données dans Metabase : recherche, palette et collections
+### Débutant 23 - Trouver ses données dans Metabase : recherche, palette et collections
 
 ```text
 Vous savez déjà poser une question et créer un tableau de bord ? Voici comment retrouver vite vos tables, questions et tableaux de bord dans Metabase.
@@ -589,15 +569,15 @@ Dans cette vidéo :
 • La fiche d'une table : description, champs, questions qui l'utilisent
 • Ranger son travail dans les collections : épingler une question, l'ajouter aux favoris
 
-À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 02)
-Vidéo suivante conseillée : « Importer un fichier Excel ou CSV dans Metabase, pas à pas » (Débutant, n° 25)
+À voir avant : « Concepts clés de Metabase : questions, tableaux de bord et collections » (Débutant, n° 2)
+Vidéo suivante conseillée : « Importer un fichier Excel ou CSV dans Metabase, pas à pas » (Débutant, n° 24)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/getting-started/find-data
 
 #Metabase #AnalyseDeDonnées #BusinessIntelligence
 ```
 
-### Débutant 25 - Importer un fichier Excel ou CSV dans Metabase, pas à pas
+### Débutant 24 - Importer un fichier Excel ou CSV dans Metabase, pas à pas
 
 ```text
 Analysez un fichier Excel ou CSV dans Metabase : vérifier le fichier, l'enregistrer en CSV, l'importer dans une collection, puis le compléter.
@@ -612,15 +592,15 @@ Dans cette vidéo :
 
 Prérequis : les imports de fichiers activés sur votre Metabase et le droit d'ajouter du contenu à la collection.
 
-À voir avant : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 24)
-Vidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 26)
+À voir avant : « Trouver ses données dans Metabase : recherche, palette et collections » (Débutant, n° 23)
+Vidéo suivante conseillée : « Raccourcis clavier Metabase : aller plus vite partout » (Débutant, n° 25)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/uploads
 
 #Metabase #CSV #Excel #ImportDeDonnées
 ```
 
-### Débutant 26 - Raccourcis clavier Metabase : aller plus vite partout
+### Débutant 25 - Raccourcis clavier Metabase : aller plus vite partout
 
 ```text
 Allez plus vite dans Metabase avec les raccourcis clavier : onglets, barre latérale, création de tableaux de bord et de modèles.
@@ -653,7 +633,7 @@ Dans cette vidéo :
 • Share : la part des produits bien notés, par catégorie, en barres
 • Bonnes pratiques, erreurs fréquentes et récapitulatif
 
-À voir avant : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 04) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+À voir avant : « Filtrer des données dans Metabase : texte, nombres, dates, booléens » (Débutant, n° 4) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
 Vidéo suivante conseillée : « Éditeur de colonne calculée Metabase : fonctions et autocomplétion » (Intermédiaire, n° 02)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions
@@ -831,7 +811,7 @@ Dans cette vidéo :
 • Un entonnoir suivi dans le temps
 • Ajouter du contexte : visiteurs, ordinateur, mobile
 
-À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05) ; « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07)
+À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5) ; « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7)
 Vidéo suivante conseillée : « Mettre en valeur une seule barre dans un graphique Metabase » (Intermédiaire, n° 11)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/tooltips
@@ -850,7 +830,7 @@ Dans cette vidéo :
 • Retirer la série totale et empiler les deux autres
 • Choisir une couleur discrète et une couleur forte
 
-À voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01) ; « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07)
+À voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01) ; « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7)
 Vidéo suivante conseillée : « Graphique d'une année sur l'autre dans Metabase avec Offset » (Intermédiaire, n° 12)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
@@ -888,7 +868,7 @@ Dans cette vidéo :
 • « Empiler les séries » : un espace et un axe Y par série
 • Afficher une série en barres, une autre en aires
 
-À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 07)
+À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 7)
 Vidéo suivante conseillée : « Cartes géographiques Metabase : épingles, régions, carte de chaleur » (Intermédiaire, n° 14)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/table
@@ -907,7 +887,7 @@ Dans cette vidéo :
 • Carte par région : nombre de clients par État
 • Carte de chaleur : regrouper latitude et longitude par classes d'un degré
 
-À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
 Vidéo suivante conseillée : « Diagramme de Sankey dans Metabase : visualiser un parcours » (Intermédiaire, n° 15)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/map
@@ -927,7 +907,7 @@ Dans cette vidéo :
 • Éviter les références circulaires
 • Formater la métrique, colorer les liens, aligner les nœuds
 
-À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 06) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 6) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
 Vidéo suivante conseillée : « Boîte à moustaches dans Metabase : voir la distribution des données » (Intermédiaire, n° 16)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/sankey
@@ -946,7 +926,7 @@ Dans cette vidéo :
 • Choisir la visualisation « Boîte à moustaches »
 • Régler les moustaches, les points et les valeurs affichées
 
-À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
+À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 5)
 Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 17)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/box-plot
@@ -969,7 +949,7 @@ Dans cette vidéo :
 • Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)
 • Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »
 
-À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 06) ; « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 13)
+À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 6) ; « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 13)
 Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 18)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
@@ -1239,7 +1219,7 @@ Dans cette vidéo :
 
 À voir avant : « Éditeur SQL de Metabase : écrire et visualiser sa première requête » (Avancé, n° 02) ; « Paramètres SQL dans Metabase : variables, listes, filtres facultatifs » (Avancé, n° 04)
 Vidéo suivante conseillée : « Transformations Metabase : créer, enchaîner, planifier, accélérer » (Avancé, n° 11)
-Pour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 23)
+Pour débuter avec Metabot sans SQL : « Metabot dans Metabase : l'assistant IA qui prend le relais » (Débutant, n° 22)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/ai/metabot
 
