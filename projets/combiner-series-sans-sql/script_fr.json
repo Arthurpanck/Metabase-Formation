@@ -1,0 +1,201 @@
+{
+ "_doc": "répliques (ecrire_script.py)",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 0.4,
+   "texte": "Sur ce tableau de bord, le chiffre d'affaires de chaque mois, réparti par catégorie de produit."
+  },
+  {
+   "id": 2,
+   "t": 7.53,
+   "texte": "À côté, le nombre de clients du mois, toutes catégories confondues."
+  },
+  {
+   "id": 3,
+   "t": 12.8,
+   "texte": "J'aimerais les réunir : la répartition en barres empilées, et par-dessus, les clients en courbe, sur leur propre axe."
+  },
+  {
+   "id": 4,
+   "t": 21.4,
+   "texte": "Mais dans l'éditeur de requête, ce graphique ne se fait pas directement. Voyons pourquoi."
+  },
+  {
+   "id": 5,
+   "t": 28.63,
+   "texte": "Dans l'« Éditeur », la question fait la somme du total, regroupée par mois et par catégorie."
+  },
+  {
+   "id": 6,
+   "t": 35.57,
+   "texte": "J'ajoute le nombre de clients : le nombre de valeurs distinctes de « Client »."
+  },
+  {
+   "id": 7,
+   "t": 43.07,
+   "texte": "Mais un seul regroupement vaut pour toutes les métriques : les clients seraient comptés, eux aussi, par catégorie."
+  },
+  {
+   "id": 8,
+   "t": 51.47,
+   "texte": "Et un client qui achète dans deux catégories compterait deux fois : additionner ne redonne pas le total."
+  },
+  {
+   "id": 9,
+   "t": 59.2,
+   "texte": "D'ailleurs, à l'affichage, Metabase ne trace même pas cette deuxième métrique."
+  },
+  {
+   "id": 10,
+   "t": 65.2,
+   "texte": "En SQL, on s'en sort avec une astuce : deux requêtes réunies, le total glissé comme une fausse catégorie. Voici deux façons de s'en passer."
+  },
+  {
+   "id": 11,
+   "t": 75.77,
+   "texte": "Première façon, sur le tableau de bord : on garde les deux questions telles quelles, et on les combine."
+  },
+  {
+   "id": 12,
+   "t": 83.43,
+   "texte": "En mode édition, je survole le graphique du chiffre d'affaires, et je clique sur « Visualiser autrement »."
+  },
+  {
+   "id": 13,
+   "t": 91.3,
+   "texte": "Dans « Ajouter plus de données », je cherche la question « Clients par mois », et je l'ajoute."
+  },
+  {
+   "id": 14,
+   "t": 99.8,
+   "texte": "Metabase aligne les deux questions sur le mois. Mais pour l'instant, les clients s'empilent sur le chiffre d'affaires."
+  },
+  {
+   "id": 15,
+   "t": 108.47,
+   "texte": "Plutôt que le type « Combiné », qui choisirait seul la série en courbe, j'ouvre les « Paramètres » : chaque série a ses réglages."
+  },
+  {
+   "id": 16,
+   "t": 117.87,
+   "texte": "Pour les clients : une couleur sombre, « Type d'affichage » en courbe, en pointillés, et l'axe des ordonnées à droite."
+  },
+  {
+   "id": 17,
+   "t": 128.37,
+   "texte": "Les barres restent empilées par catégorie, et la courbe a sa propre échelle, à droite."
+  },
+  {
+   "id": 18,
+   "t": 134.9,
+   "texte": "Les séries portent le nom de la question : je les raccourcis."
+  },
+  {
+   "id": 19,
+   "t": 147.4,
+   "texte": "Onglet « Axes » : je nomme l'axe de gauche, chiffre d'affaires, et celui de droite, nombre de clients."
+  },
+  {
+   "id": 20,
+   "t": 156.9,
+   "texte": "Un titre clair pour le graphique, puis « Sauvegarder », et j'enregistre le tableau de bord."
+  },
+  {
+   "id": 21,
+   "t": 166.4,
+   "texte": "Et voilà : la répartition et le total sur un même graphique, sans une ligne de SQL."
+  },
+  {
+   "id": 22,
+   "t": 172.73,
+   "texte": "En décembre par exemple, l'infobulle donne le chiffre d'affaires des quatre catégories, et les 360 clients du mois."
+  },
+  {
+   "id": 23,
+   "t": 181.2,
+   "texte": "Une condition : les deux questions doivent être regroupées sur la même période, ici le mois. Sinon, le graphique est faux."
+  },
+  {
+   "id": 24,
+   "t": 190.13,
+   "texte": "Et un filtre du tableau de bord se relie à chacune des deux questions."
+  },
+  {
+   "id": 25,
+   "t": 196.13,
+   "texte": "Deuxième façon, si le graphique doit être une question à part entière : la catégorie passe du regroupement aux métriques."
+  },
+  {
+   "id": 26,
+   "t": 205.0,
+   "texte": "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme."
+  },
+  {
+   "id": 27,
+   "t": 210.73,
+   "texte": "Nouvelle métrique, « Expression personnalisée » : SumIf, la somme du total si la catégorie vaut Doohickey.",
+   "texte_oral": "Nouvelle métrique, « Expression personnalisée » : Somme-if, la somme du total si la catégorie vaut Doohickey."
+  },
+  {
+   "id": 28,
+   "t": 225.23,
+   "texte": "Je la nomme Doohickey, et je fais de même pour Gadget, Gizmo et Widget."
+  },
+  {
+   "id": 29,
+   "t": 233.73,
+   "texte": "Puis le nombre de clients, sans condition : Distinct de « Client », nommé Clients."
+  },
+  {
+   "id": 30,
+   "t": 246.23,
+   "texte": "Je visualise : une colonne par catégorie et les clients, regroupés par mois seulement."
+  },
+  {
+   "id": 31,
+   "t": 252.77,
+   "texte": "L'empilement de la question est conservé : les clients s'empilent eux aussi, en fine tranche au sommet des barres."
+  },
+  {
+   "id": 32,
+   "t": 261.17,
+   "texte": "Et avec l'empilement, Metabase ne sépare plus les axes tout seul. Dans les réglages, onglet « Données », je règle la série Clients :"
+  },
+  {
+   "id": 33,
+   "t": 270.77,
+   "texte": "courbe, pointillés, et l'axe à droite."
+  },
+  {
+   "id": 34,
+   "t": 277.27,
+   "texte": "Même graphique, dans une seule question, réutilisable partout. La limite : une expression par catégorie, à compléter si une catégorie s'ajoute."
+  },
+  {
+   "id": 35,
+   "t": 288.1,
+   "texte": "Deux unités différentes sur un même graphique : c'est le cas où un second axe est légitime."
+  },
+  {
+   "id": 36,
+   "t": 294.97,
+   "texte": "Mais nommez toujours les deux axes, et distinguez la courbe des barres : une autre forme, un autre style."
+  },
+  {
+   "id": 37,
+   "t": 302.77,
+   "texte": "Et ne comparez pas les hauteurs d'un axe à l'autre : la vidéo sur les graphiques trompeurs explique pourquoi."
+  },
+  {
+   "id": 38,
+   "t": 310.83,
+   "texte": "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire."
+  },
+  {
+   "id": 39,
+   "t": 317.1,
+   "texte": "Sinon : « Visualiser autrement » sur un tableau de bord, ou une expression par catégorie dans une seule question."
+  }
+ ]
+}
