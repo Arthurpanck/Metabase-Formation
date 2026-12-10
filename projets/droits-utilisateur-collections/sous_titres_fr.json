@@ -1,0 +1,225 @@
+{
+ "_temps": "voix",
+ "sous_titres": [
+  [
+   3.6,
+   7.1,
+   "Dans Metabase, on ne règle pas les droits question par question :"
+  ],
+  [
+   7.7,
+   11.77,
+   "tout est rangé dans une collection, et c'est elle qui décide qui voit quoi."
+  ],
+  [
+   12.37,
+   15.89,
+   "Votre groupe a l'un de ces trois accès à chaque collection :"
+  ],
+  [
+   16.49,
+   19.91,
+   "Gérer : créer, modifier, déplacer."
+  ],
+  [
+   20.51,
+   23.63,
+   "Voir : consulter, sans rien modifier."
+  ],
+  [
+   24.23,
+   27.2,
+   "Aucun accès : la collection n'apparaît même pas."
+  ],
+  [
+   27.8,
+   31.88,
+   "Où ranger ? Votre collection personnelle, que vous seul voyez ;"
+  ],
+  [
+   32.48,
+   33.76,
+   "celle de votre équipe ;"
+  ],
+  [
+   34.36,
+   37.6,
+   "ou une collection commune, souvent en lecture seule."
+  ],
+  [
+   38.2,
+   42.79,
+   "Le bon réflexe : préparer en privé, puis déplacer vers l'équipe."
+  ],
+  [
+   43.99,
+   48.28,
+   "Voyons-le avec Camille, du service Ventes, qui n'est pas administratrice."
+  ],
+  [
+   48.88,
+   50.96,
+   "Elle voit sa collection personnelle,"
+  ],
+  [
+   50.96,
+   54.08,
+   "« Rapports de direction » et « Équipe Ventes »… mais pas Finance : aucun accès."
+  ],
+  [
+   56.11,
+   60.17,
+   "Dans « Rapports de direction », accès Voir : pas de cases à cocher,"
+  ],
+  [
+   60.17,
+   61.42,
+   "et un menu réduit aux favoris et à « Dupliquer »."
+  ],
+  [
+   63.74,
+   66.64,
+   "Dans « Équipe Ventes », accès Gérer :"
+  ],
+  [
+   66.64,
+   69.15,
+   "elle peut épingler, déplacer ou mettre à la corbeille."
+  ],
+  [
+   71.47,
+   74.09,
+   "Camille veut voir « Commandes par canal » en anneau,"
+  ],
+  [
+   74.09,
+   74.86,
+   "sans rien changer pour ses collègues."
+  ],
+  [
+   76.87,
+   78.53,
+   "Elle change la visualisation…"
+  ],
+  [
+   81.77,
+   83.03,
+   "… puis sauvegarde."
+  ],
+  [
+   84.37,
+   88.27,
+   "Piège : Metabase coche d'office « Remplacer la question d'origine »,"
+  ],
+  [
+   88.27,
+   89.23,
+   "ce qui la changerait pour tout le service !"
+  ],
+  [
+   91.34,
+   95.49,
+   "Elle choisit « Enregistrer en tant que nouvelle question », la renomme…"
+  ],
+  [
+   97.54,
+   101.02,
+   "… et où la ranger : « Rapports de direction » est refusée,"
+  ],
+  [
+   101.02,
+   102.24,
+   "car avec l'accès Voir, on n'y enregistre rien."
+  ],
+  [
+   104.38,
+   108.74,
+   "Ce sera sa collection personnelle : un essai que personne d'autre ne voit."
+  ],
+  [
+   110.38,
+   112.14,
+   "Pour l'instant, elle est privée :"
+  ],
+  [
+   112.14,
+   114.77,
+   "« Ajouter au tableau de bord » ne propose que sa collection personnelle."
+  ],
+  [
+   116.58,
+   120.98,
+   "Pour la partager, elle la déplace dans « Équipe Ventes »,"
+  ],
+  [
+   120.98,
+   123.18,
+   "directement dans le tableau de bord « Suivi des ventes »."
+  ],
+  [
+   127.58,
+   131.12,
+   "Elle sauvegarde : la question prend les droits du tableau de bord,"
+  ],
+  [
+   131.12,
+   131.54,
+   "et tout le service la voit."
+  ],
+  [
+   133.58,
+   137.28,
+   "Bon à savoir : « Copier le lien » donne une adresse interne ;"
+  ],
+  [
+   137.28,
+   138.78,
+   "seuls ceux qui ont accès à la collection l'ouvriront."
+  ],
+  [
+   141.1,
+   144.08,
+   "Et un abonnement envoie les données telles que vous les voyez,"
+  ],
+  [
+   144.08,
+   145.02,
+   "quels que soient les droits des destinataires."
+  ],
+  [
+   147.49,
+   148.41,
+   "À retenir :"
+  ],
+  [
+   149.01,
+   151.6,
+   "les brouillons, dans votre collection personnelle ;"
+  ],
+  [
+   152.2,
+   156.87,
+   "une question partagée à modifier : « Enregistrer en tant que nouvelle question » ;"
+  ],
+  [
+   157.47,
+   162.02,
+   "pour partager, déplacez vers la collection ou le tableau de bord de l'équipe ;"
+  ],
+  [
+   162.62,
+   166.22,
+   "et avant un lien ou un abonnement, vérifiez qui le reçoit."
+  ],
+  [
+   166.82,
+   169.3,
+   "Modèles et métriques suivent les mêmes règles ;"
+  ],
+  [
+   169.3,
+   170.58,
+   "pour un autre accès, voyez votre administrateur."
+  ]
+ ]
+}

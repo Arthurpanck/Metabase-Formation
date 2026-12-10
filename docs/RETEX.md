@@ -4802,3 +4802,53 @@ commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4
 - **Reste imparfait** : « Somme de » entendu « Somme 2 » par Whisper (small et medium) : non régénéré (aucune preuve
   d'une mauvaise prononciation, crédits plafonnés) ; textes anglais de la base d'exemple ; cellule Quantity surlignée
   0,3 s (réplique 5).
+
+## 93. Création « Ranger et partager son travail dans Metabase » : aperçu sous-titré, point de vue non administrateur (10 décembre 2026)
+- Demande : un aperçu **sans voix** (sous-titres seuls) avant toute génération ElevenLabs, pour valider le propos.
+  Aucune vidéo existante ne couvrait les droits du point de vue d'un **utilisateur** (la vidéo « Groupes et
+  autorisations » montre l'administrateur).
+- **Sous-titres = tempo.** Sans voix, `plan.py` fixe la durée de chaque sous-titre (0,5 s + 1 s / 16,5 caractères,
+  durée mini par ligne, 0,2 s d'écart) et écrit `temps.json` ; `motion.py` et `scenes.js` lisent les mêmes instants.
+  Pour doubler ensuite : réécrire en répliques et recaler sur la voix (« voix d'abord »).
+- **Prise non administrateur** : `config.utilisateur = {"admin": false, "groupes": ["Ventes"]}` suffit avec
+  `nouvel_utilisateur.py`. Les droits de collection (graphe) sont posés par `preparer_donnees.py` ; « Tous les
+  utilisateurs » doit être à **Aucun accès** partout, sinon le compte voit tout et la démonstration tombe.
+- Ce qu'un non-administrateur voit réellement (0.65.9.1) : collection en **Voir** → pas de cases à cocher, menu
+  « Ajouter aux favoris » / « Dupliquer » seulement, sélecteur « Sélectionner cette collection » grisé ; en **Gérer** →
+  « Épingler ceci », « Déplacer », « Déplacer vers la corbeille » ; « Ajouter au tableau de bord » depuis une question
+  perso ne propose **que** la collection personnelle ; déplacer une question dans un tableau de bord ouvre son mode
+  édition (« Sauvegarder ») ; carte d'une collection interdite : « Désolé, vous n'avez pas l'autorisation de voir cette
+  carte. » ; bouton « Part » → « Copier le lien » / « Exporter en PDF » (pas de lien public) ; bandeau d'abonnement
+  « Les destinataires verront ces données exactement comme vous les voyez, quels que soient leurs droits. »
+- Pièges de scénario : la salutation de l'accueil est **aléatoire** (« Salut, Camille », « Ça va, Camille ? ») → attendre
+  `/Camille/` ; la fenêtre « Déplacer » a un titre différent depuis la page d'une question (« Où souhaitez-vous
+  enregistrer ceci ? ») → viser `getByRole('dialog').last()` ; « Déplacer » est ambigu dans les menus → `exact: true` ;
+  « To » / « Subject » du panneau d'abonnement ne sont pas traduits → remplacés à l'affichage.
+- Le tirage `latest` de l'image a buté sur le quota (429) : la version épinglée `mirror.gcr.io/metabase/metabase:v0.65.9.1`
+  est passée.
+
+## 95. « Collections et droits Metabase : ranger et partager son travail » : de l'aperçu sous-titré à la voix, resserré (10 décembre 2026)
+- Demande : passer l'aperçu sous-titré (§93, 4:30, 55 sous-titres, ≈ 3 640 caractères) en production doublée, resserrée à
+  ≈ 3 min et ≤ 2 300 caractères de voix, avec un budget ElevenLabs serré (plafond 2 500 crédits, ne générer que si le reste
+  dépasse texte + 4 000). Résultat : 32 répliques, **2 285 caractères (≈ 2 285 crédits), aucune régénération**, voix 2:52,
+  vidéo habillée **2:58**, −16,4 LUFS. Ce qui a été gardé / fusionné / coupé est justifié dans
+  `videos_fr_entreprise/_refontes/droits-utilisateur-collections/fiche.json` (coupés : motion « privé → partagé »,
+  piège de la carte verrouillée, liens publics et export).
+- **Un seul fichier source du texte** (`plan.py`) produit script, storyboard, sous-titres et `temps.json` ({id: [début,
+  fin de voix, plan]}), en tempo estimé puis en tempo de la voix (`plan.py voix <clips>`, même règle que `voix_temps.py` :
+  début = max(fin de la voix précédente + écart, début précédent + créneau des gestes)). Les ids restent stables : le
+  motion design (`T('a6')`) et les gestes (`W('b4', /^menu/)`) suivent sans retouche ; les répliques fusionnées gardent
+  des repères internes calculés (fraction d'une réplique) dans `motion.py`.
+- **Débit réel de Clémence ≈ 16 caractères/s** sur des répliques courtes (estimé 14,5) : la vidéo a perdu 8 s ; elles ont
+  été rendues en aérant les enchaînements (0,6 s ; 1,2 s entre motion et écran), à 0 crédit. Estimer à 16 car./s.
+- **Gestes plus nombreux que la diction** (règle 7 : ≥ 1 s par clic) : silences insérés dans les clips payés, dans un
+  silence mesuré (enveloppe < −55 dB, `pauses.py`, idempotent depuis les clips générés). La fenêtre « Déplacer » ouverte
+  depuis une question perso exige « Collections » avant « Équipe Ventes » : 1,8 s de silence après « elle la déplace dans ».
+- **Whisper rattache un silence inséré au mot suivant** (« équipe » daté 1,9 s trop tôt, le clic partait avant le mot) ;
+  une correction générique « mot > 0,8 s » décale à tort les fins de phrase. Correction exacte : un mot qui commence dans
+  un silence connu (positions de `pauses.PAUSES` + `temps.json`, tolérance 0,2 s) est recalé à sa fin (`mots.py`).
+- **Menu « … » ouvert puis clic dans la barre latérale** : Metabase ferme le menu ET ouvre la collection d'un seul clic ;
+  plus besoin d'Échap, et le long trajet (≈ 1,3 s) peut commencer pendant le dernier mot de la réplique précédente.
+- Zooms calés sur les mots (`motion.py montage_live`, même règle `W` que `scenes.js`) : recalculés à chaque recalage de
+  voix, jamais à la main. Vignette de miniature imposée (`--vignette`) : le choix automatique tombait sur une fenêtre
+  modale assombrie.

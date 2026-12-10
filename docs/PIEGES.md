@@ -1013,3 +1013,8 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Gestes d'une réplique dense (couleur, courbe, pointillés, droite en 5 s) en retard de 1 à 2 s | règle de lisibilité : trajet ≥ 0,6 s + arrêt 0,4 s par clic, plus un défilement entre chaque | un seul défilement pour tout le bloc ; option `court` (trajet ≥ 0,35 s, arrêt 0,25 s) pour les boutons voisins d'un même panneau |
 | `W(n, /mode edition/)` jamais trouvé dans `mots.json` | Whisper donne des mots isolés | chercher le motif sur la suite des mots de la réplique mis bout à bout (`W()` de `combiner-series-sans-sql/scenes.js`) ; motifs tolérants à l'orthographe de Whisper (`/pointill/`, `/do\W*hick/`) |
 
+
+| Clic parti 1,5-2 s avant le mot qui suit une pause insérée dans la voix | Whisper rattache le silence au mot SUIVANT (début du mot = début du silence) | recaler les mots qui commencent dans un silence connu (`projets/droits-utilisateur-collections/mots.py`) ; pas de règle « mot trop long » (elle décale les fins de phrase) |
+| Fenêtre « Déplacer » ouverte sur la collection perso : « Équipe Ventes » invisible | depuis la page d'une question perso, le sélecteur s'ouvre sur la collection personnelle | cliquer « Collections » d'abord : prévoir ≈ 2,5 s de gestes entre « déplace » et la destination (silence inséré ou créneau) |
+| Échap puis long trajet vers la barre latérale : clic 1 s en retard | le menu « … » est ouvert | cliquer directement le lien de la barre latérale : le menu se ferme et la collection s'ouvre (0.65.9.1) |
+| Vidéo doublée 8 s plus courte que prévu | Clémence (`eleven_v4`) lit ≈ 16 car./s sur des répliques courtes | estimer à 16 car./s ; aérer les enchaînements (0 crédit) plutôt qu'allonger le texte |
