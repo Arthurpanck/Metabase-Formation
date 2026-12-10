@@ -4,33 +4,19 @@ Produit par [`controles.py`](controles.py) sur les 61 vidéos de `playlists.json
 
 | Contrôle | Résultat |
 | --- | --- |
-| fichiers | **1 écart(s)** |
+| fichiers | OK |
 | doublons | OK |
 | titres | OK |
 | format | OK |
 | sonie | OK |
 | miniature | OK |
-| fin animée | **2 écart(s)** |
-| fin | **4 écart(s)** |
+| fin animée | OK |
+| fin | OK |
 | liens | OK |
 | prérequis | OK |
-| renvois | **2 écart(s)** |
+| renvois | OK |
 
 Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `2-intermediaire` 20/20/20, `3-avance` 12/12/12. Liens Markdown vérifiés : 243.
-
-## Écarts
-
-| Contrôle | Où | Détail |
-| --- | --- | --- |
-| fichiers | _refontes | 2 .mp4 restés |
-| fin animée | 2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4 | écart dernière image 11.8, max 11.8 (0 s conformes au clip sur 2,8) |
-| fin | 2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4 | 1.7 s après la dernière parole |
-| fin | 2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4 | parole finie -1.5 s avant le fondu vers le clip de fin |
-| fin animée | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | écart dernière image 11.8, max 11.8 (1.7 s conformes au clip sur 2,8) |
-| fin | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | 1.74 s après la dernière parole |
-| fin | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | parole finie -1.46 s avant le fondu vers le clip de fin |
-| renvois | 2-intermediaire/14 - Carte arborescente dans Metabase - la part de chaque élément d'un tout.mp4 | « À voir avant » ['Choisir le bon graphique dans Metabase : 4 familles de visualisation', 'Résumer des données dans Metabase : nombre, somme, cumul, par date'] ≠ ['Résumer des données dans Metabase : nombre, somme, cumul, par date', 'Choisir le bon graphique dans Metabase : 4 familles de visualisation', 'Camembert lisible dans Metabase : pourcentages, secteurs et couleurs'] |
-| renvois | 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | « À voir avant » ['Explorer et filtrer un tableau de bord Metabase : clic et filtres liés'] ≠ ['Explorer et filtrer un tableau de bord Metabase : clic et filtres liés', 'Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF'] |
 
 ## Mesures par vidéo
 
@@ -81,8 +67,8 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 29/29/29, `
 | 2-intermediaire/14 - Carte arborescente dans Metabase - la part de chaque élément d'un tout.mp4 | 200.57 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.49 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/15 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4 | 77.87 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.72 | 1.52 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/16 - Répartition et total sur un même graphique Metabase, sans SQL.mp4 | 246.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.7 | 1.04 | 0.0 / 0.0, 2.8 s |
-| 2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4 | 328.83 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 1.7 | 1.34 | 11.8 / 11.8, 0 s |
-| 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | 181.10 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 1.74 | 1.46 | 11.8 / 11.8, 1.7 s |
+| 2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4 | 330.43 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.3 | 1.36 | 0.0 / 0.0, 2.8 s |
+| 2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4 | 182.70 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.34 | 1.46 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/19 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4 | 270.61 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.68 | 1.93 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/20 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4 | 558.00 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.7 | 1.7 | 0.0 / 0.0, 2.8 s |
 | 3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4 | 426.97 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.5 | 1.35 | 0.0 / 0.14, 2.8 s |
