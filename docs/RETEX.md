@@ -4437,3 +4437,35 @@ conflits rename/rename sur presque toute la playlist et des renvois faux même l
   une passe s'est trompée.
 - Pour la prochaine fois : quand plusieurs sessions touchent la même playlist, leur demander de **ne pas renuméroter**
   (seulement remplacer leur vidéo et décrire le déplacement voulu) et faire la renumérotation une seule fois à la fusion.
+
+## 93. Création « La carte arborescente dans Metabase » : prototype sous-titré, sans voix (10 décembre 2026)
+
+**Demande** : valider le concept (script et exemple) d'une nouvelle vidéo sur la carte arborescente (treemap) **avant
+tout doublage** : prototype réel (interface FR rejouée, Xvfb, moteur.js), au tempo d'une future voix, sous-titres FR
+incrustés, aucun crédit ElevenLabs. Projet `projets/carte-arborescente/` (README, CONCEPTION.md), Metabase **v0.65.9.2**
+(nouvelle image `mirror.gcr.io` ; `i18n/actuel` mis à jour), prototype 3:44,5, 33 phrases, 52 sous-titres.
+Chef d'orchestre seul (Opus 5.5) ; un seul sous-agent, de lecture web (documentation metabase.com, release 63, issues).
+
+**Méthode (nouvelle pour une création sans voix)**
+- **Recherche dans le vrai Metabase avant d'écrire** : 9 sondes Playwright courtes (`travail/carte-arborescente/sonde*`),
+  dont une en fenêtré sous Xvfb (seule à montrer les infobulles). Faits établis : disponible en édition libre, une
+  métrique et une ou deux dimensions, clic = zoom sur le parent, menu d'exploration seulement dans le zoom, réglages
+  « Données » (regroupement modifiable par liste) et « Affichage » (4 interrupteurs), valeurs négatives retirées avec un
+  triangle d'avertissement, pourcentages non localisés.
+- **Exemple choisi à l'écran** : 6 regroupements essayés par API puis en capture (catégorie × fournisseur, source × État,
+  État seul, formule × pays, pays × formule). Sur la base d'exemple, Orders est trop « plat » (catégories et produits
+  presque égaux : une mosaïque régulière) ; **Invoices, somme de Payment par Plan puis Account → Country** donne trois
+  blocs très inégaux (64/33/3 %), une longue traîne de 134 pays et une découverte au zoom (le Guatemala en tête de
+  Premium). L'ordre inversé (134 blocs multicolores) sert de **piège montré en direct** dans les réglages.
+- **Tempo sans voix** : `phrases.py` → `ecrire_script.py` estime chaque créneau (texte lu / 14,5 car./s, ou durée mini
+  des gestes) ; `scenes.js` cale les gestes sur `T(n)` et `W(n, /mot/)`, mot estimé **au prorata des caractères** dans
+  le créneau. Les mêmes fonctions liront les instants réels quand la voix existera (méthode « voix d'abord », §89).
+  Les sous-titres sont calés sur les mêmes créneaux : le prototype se lit au rythme de la future voix.
+- **Contrôle** : planche d'une image au milieu de chaque réplique (33 images) en plus des planches toutes les 3 s.
+
+**Ce qui a coûté** : trois prises (2ᵉ : le clic sur le bandeau Premium tombait sur une infobulle ; 3ᵉ : infobulles de
+passage en fin de vidéo et « Ctrl+clic pour ouvrir dans un nouvel onglet » sur la pastille de table), quatre rendus de
+≈ 6 min 40 (le 4ᵉ pour une durée de montage restée à l'ancienne valeur). Durée totale ≈ 1 h 15 (17:02 → 18:15 UTC).
+
+**Reste imparfait** : une infobulle de groupe ≈ 1 s pendant un trajet (phrase 15) ; pourcentages au format anglais ;
+codes pays ISO à l'écran ; habillage (miniature, fin) non fait : c'est un prototype. Pièges : PIEGES « Ajouts v73 ».

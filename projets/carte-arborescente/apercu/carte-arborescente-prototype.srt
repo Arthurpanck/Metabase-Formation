@@ -1,0 +1,208 @@
+1
+00:00:01,000 --> 00:00:06,680
+D'où viennent nos revenus d'abonnement ?\NDe quelle formule, et de quels pays ?
+
+2
+00:00:06,880 --> 00:00:09,910
+Trois formules, plus de cent trente pays :
+
+3
+00:00:09,910 --> 00:00:15,040
+c'est un travail pour la carte\Narborescente. Construisons-la pas à pas.
+
+4
+00:00:15,640 --> 00:00:20,540
+« Nouveau », « Question », puis la base\Nd'exemple et sa table « Invoices » :
+
+5
+00:00:20,540 --> 00:00:22,220
+les factures d'abonnement.
+
+6
+00:00:22,420 --> 00:00:27,820
+Dans « Résumer », je choisis une somme :\Ncelle de « Payment », le montant facturé.
+
+7
+00:00:28,020 --> 00:00:31,290
+Je regroupe d'abord par « Plan », la\Nformule…
+
+8
+00:00:31,490 --> 00:00:35,290
+…puis par pays : dans « Account », la\Ncolonne « Country ».
+
+9
+00:00:35,790 --> 00:00:36,950
+L'ordre compte :
+
+10
+00:00:36,950 --> 00:00:43,190
+le premier regroupement fera les grands\Nblocs, le second les rectangles à\Nl'intérieur.
+
+11
+00:00:43,390 --> 00:00:45,550
+Je clique sur « Visualiser ».
+
+12
+00:00:46,150 --> 00:00:52,110
+Metabase propose des barres : plus de cent\Ntrente pays, trois couleurs… Illisible.
+
+13
+00:00:52,310 --> 00:00:56,400
+Un camembert, alors ? Je l'essaie dans\N« Visualisation ».
+
+14
+00:00:56,600 --> 00:01:00,980
+Il regroupe tous les petits pays dans une\Nseule part grise :
+
+15
+00:01:00,980 --> 00:01:03,240
+plus d'un tiers du total, noyé.
+
+16
+00:01:03,440 --> 00:01:07,400
+Je choisis donc « Carte arborescente »,\Npuis « Terminé ».
+
+17
+00:01:08,000 --> 00:01:13,820
+Chaque rectangle a une surface\Nproportionnelle à son montant. En haut, le\Ntotal.
+
+18
+00:01:14,020 --> 00:01:16,380
+Les grands blocs sont les formules :
+
+19
+00:01:16,380 --> 00:01:22,870
+« Basic » pèse près des deux tiers,\N« Business » un tiers, et « Premium », à\Npeine trois pour cent.
+
+20
+00:01:23,070 --> 00:01:26,910
+À l'intérieur, les pays, du plus gros au\Nplus petit :
+
+21
+00:01:26,910 --> 00:01:30,540
+les États-Unis, la Roumanie, l'Italie, le\NMexique…
+
+22
+00:01:30,740 --> 00:01:34,770
+Sur chaque rectangle, le montant, et sa\Npart du total.
+
+23
+00:01:34,970 --> 00:01:40,300
+D'un coup d'œil : la composition du tout,\Net les plus gros contributeurs.
+
+24
+00:01:40,500 --> 00:01:43,250
+Les petits pays n'ont pas de libellé :
+
+25
+00:01:43,250 --> 00:01:48,180
+au survol, une infobulle détaille tout le\Ngroupe, valeur par valeur.
+
+26
+00:01:48,780 --> 00:01:53,600
+Le bandeau « Premium » est trop fin pour\Nêtre lu ? Je clique dessus :
+
+27
+00:01:53,600 --> 00:01:55,910
+la carte zoome sur cette formule.
+
+28
+00:01:56,110 --> 00:02:01,060
+Les pourcentages portent maintenant sur\N« Premium » seul. Et surprise :
+
+29
+00:02:01,060 --> 00:02:04,610
+le Guatemala arrive en tête, devant les\NÉtats-Unis.
+
+30
+00:02:04,810 --> 00:02:08,020
+Un clic sur un pays ouvre le menu\Nhabituel :
+
+31
+00:02:08,020 --> 00:02:11,730
+voir les enregistrements, filtrer par\Ncette valeur…
+
+32
+00:02:11,930 --> 00:02:16,100
+La flèche, en haut à gauche, ramène à la\Nvue d'ensemble.
+
+33
+00:02:16,700 --> 00:02:20,790
+Côté réglages : l'engrenage, à côté de\N« Visualisation ».
+
+34
+00:02:20,990 --> 00:02:26,660
+Onglet « Données » : le « Regroupement »,\Nle « Sous-regroupement » et la « Valeur ».
+
+35
+00:02:26,660 --> 00:02:29,630
+Chaque formule a sa couleur, modifiable\Nici.
+
+36
+00:02:29,830 --> 00:02:34,270
+Et l'ordre compte vraiment : si je mets\Nles pays en premier…
+
+37
+00:02:34,470 --> 00:02:39,270
+…j'obtiens plus de cent blocs\Nmulticolores, impossibles à comparer.
+
+38
+00:02:39,270 --> 00:02:40,840
+Je reviens à « Plan ».
+
+39
+00:02:41,040 --> 00:02:42,590
+Onglet « Affichage » :
+
+40
+00:02:42,590 --> 00:02:50,930
+les libellés et les valeurs, pour les\Ncatégories parentes comme pour les\Nfeuilles, c'est-à-dire les petits\Nrectangles.
+
+41
+00:02:51,130 --> 00:02:56,040
+Je masque les valeurs des feuilles : il ne\Nreste que le nom des pays.
+
+42
+00:02:56,040 --> 00:02:58,530
+Je les réaffiche, puis « Terminé ».
+
+43
+00:02:59,130 --> 00:03:03,140
+Quelques limites à connaître. Deux niveaux\Nau maximum :
+
+44
+00:03:03,140 --> 00:03:06,120
+un regroupement, et un sous-regroupement.
+
+45
+00:03:06,320 --> 00:03:11,640
+Les valeurs négatives, une perte par\Nexemple, sont retirées du graphique ;
+
+46
+00:03:11,640 --> 00:03:15,240
+seul un petit triangle d'avertissement le\Nsignale.
+
+47
+00:03:15,440 --> 00:03:18,960
+Et l'œil juge mieux une longueur qu'une\Nsurface :
+
+48
+00:03:18,960 --> 00:03:23,330
+pour comparer quelques valeurs proches,\Npréférez les barres ;
+
+49
+00:03:23,330 --> 00:03:26,780
+pour trois ou quatre parts, le camembert\Nsuffit.
+
+50
+00:03:27,380 --> 00:03:28,160
+En résumé :
+
+51
+00:03:28,160 --> 00:03:37,060
+la carte arborescente montre la part de\Nchaque élément dans un tout, sur deux\Nniveaux, même avec des dizaines de\Ncatégories.
+
+52
+00:03:37,260 --> 00:03:42,800
+Pensez-y dès qu'un camembert déborde, ou\Nque vos barres n'en finissent plus.
+

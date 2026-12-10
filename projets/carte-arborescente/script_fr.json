@@ -1,0 +1,176 @@
+{
+ "_doc": "Texte de la future voix (aucune génération ElevenLabs à ce stade : prototype sous-titré). « » = libellés visibles à l'écran (Metabase 0.65.9.2 FR) ; texte_oral = ce qui sera lu. t = créneaux estimés (storyboard.json).",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 1.0,
+   "texte": "D'où viennent nos revenus d'abonnement ? De quelle formule, et de quels pays ?"
+  },
+  {
+   "id": 2,
+   "t": 6.88,
+   "texte": "Trois formules, plus de cent trente pays : c'est un travail pour la carte arborescente. Construisons-la pas à pas."
+  },
+  {
+   "id": 3,
+   "t": 15.64,
+   "texte": "« Nouveau », « Question », puis la base d'exemple et sa table « Invoices » : les factures d'abonnement.",
+   "texte_oral": "Nouveau, Question, puis la base d'exemple et sa table Invoïces : les factures d'abonnement."
+  },
+  {
+   "id": 4,
+   "t": 22.42,
+   "texte": "Dans « Résumer », je choisis une somme : celle de « Payment », le montant facturé.",
+   "texte_oral": "Dans Résumer, je choisis une somme : celle de Payment, le montant facturé."
+  },
+  {
+   "id": 5,
+   "t": 28.02,
+   "texte": "Je regroupe d'abord par « Plan », la formule…"
+  },
+  {
+   "id": 6,
+   "t": 31.49,
+   "texte": "…puis par pays : dans « Account », la colonne « Country ».",
+   "texte_oral": "…puis par pays : dans Account, la colonne Country."
+  },
+  {
+   "id": 7,
+   "t": 35.79,
+   "texte": "L'ordre compte : le premier regroupement fera les grands blocs, le second les rectangles à l'intérieur."
+  },
+  {
+   "id": 8,
+   "t": 43.39,
+   "texte": "Je clique sur « Visualiser »."
+  },
+  {
+   "id": 9,
+   "t": 46.15,
+   "texte": "Metabase propose des barres : plus de cent trente pays, trois couleurs… Illisible."
+  },
+  {
+   "id": 10,
+   "t": 52.31,
+   "texte": "Un camembert, alors ? Je l'essaie dans « Visualisation »."
+  },
+  {
+   "id": 11,
+   "t": 56.6,
+   "texte": "Il regroupe tous les petits pays dans une seule part grise : plus d'un tiers du total, noyé."
+  },
+  {
+   "id": 12,
+   "t": 63.44,
+   "texte": "Je choisis donc « Carte arborescente », puis « Terminé »."
+  },
+  {
+   "id": 13,
+   "t": 68.0,
+   "texte": "Chaque rectangle a une surface proportionnelle à son montant. En haut, le total."
+  },
+  {
+   "id": 14,
+   "t": 74.02,
+   "texte": "Les grands blocs sont les formules : « Basic » pèse près des deux tiers, « Business » un tiers, et « Premium », à peine trois pour cent.",
+   "texte_oral": "Les grands blocs sont les formules : Bésic pèse près des deux tiers, Business un tiers, et Prémium, à peine trois pour cent."
+  },
+  {
+   "id": 15,
+   "t": 83.07,
+   "texte": "À l'intérieur, les pays, du plus gros au plus petit : les États-Unis, la Roumanie, l'Italie, le Mexique…"
+  },
+  {
+   "id": 16,
+   "t": 90.74,
+   "texte": "Sur chaque rectangle, le montant, et sa part du total."
+  },
+  {
+   "id": 17,
+   "t": 94.97,
+   "texte": "D'un coup d'œil : la composition du tout, et les plus gros contributeurs."
+  },
+  {
+   "id": 18,
+   "t": 100.5,
+   "texte": "Les petits pays n'ont pas de libellé : au survol, une infobulle détaille tout le groupe, valeur par valeur."
+  },
+  {
+   "id": 19,
+   "t": 108.78,
+   "texte": "Le bandeau « Premium » est trop fin pour être lu ? Je clique dessus : la carte zoome sur cette formule.",
+   "texte_oral": "Le bandeau Prémium est trop fin pour être lu ? Je clique dessus : la carte zoome sur cette formule."
+  },
+  {
+   "id": 20,
+   "t": 116.11,
+   "texte": "Les pourcentages portent maintenant sur « Premium » seul. Et surprise : le Guatemala arrive en tête, devant les États-Unis.",
+   "texte_oral": "Les pourcentages portent maintenant sur Prémium seul. Et surprise : le Guatemala arrive en tête, devant les États-Unis."
+  },
+  {
+   "id": 21,
+   "t": 124.81,
+   "texte": "Un clic sur un pays ouvre le menu habituel : voir les enregistrements, filtrer par cette valeur…"
+  },
+  {
+   "id": 22,
+   "t": 131.93,
+   "texte": "La flèche, en haut à gauche, ramène à la vue d'ensemble."
+  },
+  {
+   "id": 23,
+   "t": 136.7,
+   "texte": "Côté réglages : l'engrenage, à côté de « Visualisation »."
+  },
+  {
+   "id": 24,
+   "t": 140.99,
+   "texte": "Onglet « Données » : le « Regroupement », le « Sous-regroupement » et la « Valeur ». Chaque formule a sa couleur, modifiable ici."
+  },
+  {
+   "id": 25,
+   "t": 149.83,
+   "texte": "Et l'ordre compte vraiment : si je mets les pays en premier…"
+  },
+  {
+   "id": 26,
+   "t": 154.47,
+   "texte": "…j'obtiens plus de cent blocs multicolores, impossibles à comparer. Je reviens à « Plan »."
+  },
+  {
+   "id": 27,
+   "t": 161.04,
+   "texte": "Onglet « Affichage » : les libellés et les valeurs, pour les catégories parentes comme pour les feuilles, c'est-à-dire les petits rectangles."
+  },
+  {
+   "id": 28,
+   "t": 171.13,
+   "texte": "Je masque les valeurs des feuilles : il ne reste que le nom des pays. Je les réaffiche, puis « Terminé »."
+  },
+  {
+   "id": 29,
+   "t": 179.13,
+   "texte": "Quelques limites à connaître. Deux niveaux au maximum : un regroupement, et un sous-regroupement."
+  },
+  {
+   "id": 30,
+   "t": 186.32,
+   "texte": "Les valeurs négatives, une perte par exemple, sont retirées du graphique ; seul un petit triangle d'avertissement le signale."
+  },
+  {
+   "id": 31,
+   "t": 195.44,
+   "texte": "Et l'œil juge mieux une longueur qu'une surface : pour comparer quelques valeurs proches, préférez les barres ; pour trois ou quatre parts, le camembert suffit."
+  },
+  {
+   "id": 32,
+   "t": 207.38,
+   "texte": "En résumé : la carte arborescente montre la part de chaque élément dans un tout, sur deux niveaux, même avec des dizaines de catégories."
+  },
+  {
+   "id": 33,
+   "t": 217.26,
+   "texte": "Pensez-y dès qu'un camembert déborde, ou que vos barres n'en finissent plus."
+  }
+ ]
+}
