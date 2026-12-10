@@ -1,6 +1,6 @@
 # Playlists YouTube « formation en entreprise »
 
-Les 57 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
+Les 56 vidéos de ce dossier, rangées en trois playlists dans l'ordre d'apprentissage : chaque vidéo ne suppose que
 ce qui a été vu avant elle, dans sa playlist ou dans les précédentes. Les fichiers sont dans `1-debutant/`,
 `2-intermediaire/` et `3-avance/`, nommés `NN - Titre.mp4` (NN = rang dans la playlist ; « : » du titre YouTube
 devient « - » dans le nom de fichier). Les mêmes données, descriptions comprises, sont dans
@@ -16,9 +16,9 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
 | [Débutant](#debutant) | 25 | 91:21 |
-| [Intermédiaire](#intermediaire) | 20 | 78:13 |
+| [Intermédiaire](#intermediaire) | 19 | 76:51 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 57 | 223:28 |
+| **Total** | 56 | 222:05 |
 
 ## Débutant
 
@@ -58,7 +58,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 78:13.
+19 vidéos, 76:51.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -70,18 +70,17 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 06 | [Jointure sur une expression personnalisée dans Metabase](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | 1:13 | Jointures avec des expressions personnalisées | Jointure avancée : condition calculée (concat). |
 | 07 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/07%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:38 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
 | 08 | [Métriques Metabase : un calcul officiel, défini une fois pour tous](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20un%20calcul%20officiel,%20d%C3%A9fini%20une%20fois%20pour%20tous.mp4) | 1:26 | Les métriques dans Metabase | Après les modèles : figer un calcul comme on fige une source. |
-| 09 | [Plusieurs regroupements par date dans Metabase : année, mois, heure](2-intermediaire/09%20-%20Plusieurs%20regroupements%20par%20date%20dans%20Metabase%20-%20ann%C3%A9e,%20mois,%20heure.mp4) | 1:23 | Plusieurs regroupements par date | Utilise une métrique et un tableau croisé dynamique, vus avant. |
-| 10 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/10%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:19 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
-| 11 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/11%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:39 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
-| 12 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/12%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:36 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
-| 13 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/13%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:10 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
-| 14 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/14%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:11 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
-| 15 | [Diagramme de Sankey dans Metabase : visualiser un parcours](2-intermediaire/15%20-%20Diagramme%20de%20Sankey%20dans%20Metabase%20-%20visualiser%20un%20parcours.mp4) | 3:59 | Les diagrammes de Sankey | Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »). |
-| 16 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/16%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:18 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
-| 17 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/17%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt le bloc graphiques : esprit critique (doubles axes, axes tronqués, moyennes), puis les réglages d'axes dans l'interface. |
-| 18 | [Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/18%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 2:17 | Modifier et combiner les graphiques d'un tableau de bord | Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question. |
-| 19 | [Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer](2-intermediaire/19%20-%20Tableaux%20de%20bord%20interactifs%20Metabase%20-%20explorer,%20filtrer,%20naviguer.mp4) | 8:02 | (refonte de « Le comportement au clic dans les tableaux de bord » + « L'interactivité des tableaux de bord ») | Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »). |
-| 20 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/20%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux. |
+| 09 | [Infobulles personnalisées dans Metabase : ajouter du contexte](2-intermediaire/09%20-%20Infobulles%20personnalis%C3%A9es%20dans%20Metabase%20-%20ajouter%20du%20contexte.mp4) | 3:19 | Plus de contexte dans les infobulles | Ouvre le bloc des réglages de graphiques : du contexte dans les infobulles, sans nouvelle question. |
+| 10 | [Mettre en valeur une seule barre dans un graphique Metabase](2-intermediaire/10%20-%20Mettre%20en%20valeur%20une%20seule%20barre%20dans%20un%20graphique%20Metabase.mp4) | 3:39 | Faire ressortir une seule barre | Astuce de visualisation qui repose sur CountIf (expressions). |
+| 11 | [Graphique d'une année sur l'autre dans Metabase avec Offset](2-intermediaire/11%20-%20Graphique%20d'une%20ann%C3%A9e%20sur%20l'autre%20dans%20Metabase%20avec%20Offset.mp4) | 4:36 | Graphiques d'une année sur l'autre | Comparer deux périodes : expression Offset et filtre après Résumer. |
+| 12 | [Figer lignes et colonnes, séparer les séries dans Metabase](2-intermediaire/12%20-%20Figer%20lignes%20et%20colonnes,%20s%C3%A9parer%20les%20s%C3%A9ries%20dans%20Metabase.mp4) | 1:10 | Figer les lignes et séparer les séries | Deux réglages d'affichage voisins (tableaux, séries empilées). |
+| 13 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/13%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:11 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
+| 14 | [Diagramme de Sankey dans Metabase : visualiser un parcours](2-intermediaire/14%20-%20Diagramme%20de%20Sankey%20dans%20Metabase%20-%20visualiser%20un%20parcours.mp4) | 3:59 | Les diagrammes de Sankey | Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »). |
+| 15 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/15%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:18 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
+| 16 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/16%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt le bloc graphiques : esprit critique (doubles axes, axes tronqués, moyennes), puis les réglages d'axes dans l'interface. |
+| 17 | [Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/17%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 2:17 | Modifier et combiner les graphiques d'un tableau de bord | Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question. |
+| 18 | [Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer](2-intermediaire/18%20-%20Tableaux%20de%20bord%20interactifs%20Metabase%20-%20explorer,%20filtrer,%20naviguer.mp4) | 8:02 | (refonte de « Le comportement au clic dans les tableaux de bord » + « L'interactivité des tableaux de bord ») | Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »). |
+| 19 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/19%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux. |
 
 ## Avancé
 
@@ -780,33 +779,14 @@ Dans cette vidéo :
 • La ventiler par catégorie
 
 À voir avant : « Modèles Metabase : une source unique de vérité pour vos questions » (Intermédiaire, n° 07)
-Vidéo suivante conseillée : « Plusieurs regroupements par date dans Metabase : année, mois, heure » (Intermédiaire, n° 09)
+Vidéo suivante conseillée : « Infobulles personnalisées dans Metabase : ajouter du contexte » (Intermédiaire, n° 09)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/data-modeling/semantic-layer/metrics
 
 #Metabase #Métriques #KPI
 ```
 
-### Intermédiaire 09 - Plusieurs regroupements par date dans Metabase : année, mois, heure
-
-```text
-Regroupez par plusieurs découpages d'une même date dans Metabase : chaque année mois par mois, ou une carte de chaleur jour × heure.
-
-Dans cette vidéo :
-• Regrouper une métrique par « Année » puis par « Mois de l'année »
-• Visualiser chaque année mois par mois en barres
-• Croiser « Jour de la semaine » et « Heure de la journée »
-• Tableau croisé dynamique et mise en forme conditionnelle en carte de chaleur
-
-À voir avant : « Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux » (Débutant, n° 12) ; « Métriques Metabase : un calcul officiel, défini une fois pour tous » (Intermédiaire, n° 08)
-Vidéo suivante conseillée : « Infobulles personnalisées dans Metabase : ajouter du contexte » (Intermédiaire, n° 10)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/summarizing-and-grouping
-
-#Metabase #DataViz #AnalyseDeDonnées
-```
-
-### Intermédiaire 10 - Infobulles personnalisées dans Metabase : ajouter du contexte
+### Intermédiaire 09 - Infobulles personnalisées dans Metabase : ajouter du contexte
 
 ```text
 Choisissez ce qu'affichent les infobulles de vos graphiques Metabase pour donner du contexte sans surcharger le graphique.
@@ -818,14 +798,14 @@ Dans cette vidéo :
 • Ajouter du contexte : visiteurs, ordinateur, mobile
 
 À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05) ; « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 08)
-Vidéo suivante conseillée : « Mettre en valeur une seule barre dans un graphique Metabase » (Intermédiaire, n° 11)
+Vidéo suivante conseillée : « Mettre en valeur une seule barre dans un graphique Metabase » (Intermédiaire, n° 10)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/tooltips
 
 #Metabase #DataViz #Graphiques
 ```
 
-### Intermédiaire 11 - Mettre en valeur une seule barre dans un graphique Metabase
+### Intermédiaire 10 - Mettre en valeur une seule barre dans un graphique Metabase
 
 ```text
 Attirez l'œil sur une seule barre d'un graphique Metabase : deux séries CountIf empilées, deux couleurs.
@@ -837,14 +817,14 @@ Dans cette vidéo :
 • Choisir une couleur discrète et une couleur forte
 
 À voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01) ; « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 08)
-Vidéo suivante conseillée : « Graphique d'une année sur l'autre dans Metabase avec Offset » (Intermédiaire, n° 12)
+Vidéo suivante conseillée : « Graphique d'une année sur l'autre dans Metabase avec Offset » (Intermédiaire, n° 11)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
 
 #Metabase #DataViz #Graphiques
 ```
 
-### Intermédiaire 12 - Graphique d'une année sur l'autre dans Metabase avec Offset
+### Intermédiaire 11 - Graphique d'une année sur l'autre dans Metabase avec Offset
 
 ```text
 Comparez chaque mois au même mois de l'an passé dans Metabase, avec l'expression Offset et quelques réglages du graphique.
@@ -857,14 +837,14 @@ Dans cette vidéo :
 • Obtenir des barres « Cette année » / « Il y a 1 an »
 
 À voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)
-Vidéo suivante conseillée : « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 13)
+Vidéo suivante conseillée : « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 12)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/query-builder/expressions/offset
 
 #Metabase #DataViz #AnalyseDeDonnées
 ```
 
-### Intermédiaire 13 - Figer lignes et colonnes, séparer les séries dans Metabase
+### Intermédiaire 12 - Figer lignes et colonnes, séparer les séries dans Metabase
 
 ```text
 Deux réglages Metabase qui changent la lecture : figer lignes et colonnes d'un tableau, et séparer les séries d'un graphique.
@@ -875,14 +855,14 @@ Dans cette vidéo :
 • Afficher une série en barres, une autre en aires
 
 À voir avant : « Graphique en barres dans Metabase : créer, trier, régler, empiler » (Débutant, n° 08)
-Vidéo suivante conseillée : « Cartes géographiques Metabase : épingles, régions, carte de chaleur » (Intermédiaire, n° 14)
+Vidéo suivante conseillée : « Cartes géographiques Metabase : épingles, régions, carte de chaleur » (Intermédiaire, n° 13)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/table
 
 #Metabase #DataViz #Graphiques
 ```
 
-### Intermédiaire 14 - Cartes géographiques Metabase : épingles, régions, carte de chaleur
+### Intermédiaire 13 - Cartes géographiques Metabase : épingles, régions, carte de chaleur
 
 ```text
 Trois façons de cartographier vos données dans Metabase : carte à épingles, carte par région et carte de chaleur.
@@ -894,14 +874,14 @@ Dans cette vidéo :
 • Carte de chaleur : regrouper latitude et longitude par classes d'un degré
 
 À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Diagramme de Sankey dans Metabase : visualiser un parcours » (Intermédiaire, n° 15)
+Vidéo suivante conseillée : « Diagramme de Sankey dans Metabase : visualiser un parcours » (Intermédiaire, n° 14)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/map
 
 #Metabase #Cartographie #DataViz
 ```
 
-### Intermédiaire 15 - Diagramme de Sankey dans Metabase : visualiser un parcours
+### Intermédiaire 14 - Diagramme de Sankey dans Metabase : visualiser un parcours
 
 ```text
 Suivez un parcours d'étape en étape avec un diagramme de Sankey Metabase : où les visiteurs vont, et où ils décrochent.
@@ -914,14 +894,14 @@ Dans cette vidéo :
 • Formater la métrique, colorer les liens, aligner les nœuds
 
 À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Boîte à moustaches dans Metabase : voir la distribution des données » (Intermédiaire, n° 16)
+Vidéo suivante conseillée : « Boîte à moustaches dans Metabase : voir la distribution des données » (Intermédiaire, n° 15)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/sankey
 
 #Metabase #Sankey #DataViz
 ```
 
-### Intermédiaire 16 - Boîte à moustaches dans Metabase : voir la distribution des données
+### Intermédiaire 15 - Boîte à moustaches dans Metabase : voir la distribution des données
 
 ```text
 Voyez comment vos données se répartissent avec la boîte à moustaches de Metabase : médiane, quartiles et valeurs aberrantes.
@@ -933,14 +913,14 @@ Dans cette vidéo :
 • Régler les moustaches, les points et les valeurs affichées
 
 À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 17)
+Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 16)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/box-plot
 
 #Metabase #Statistiques #DataViz
 ```
 
-### Intermédiaire 17 - Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase
+### Intermédiaire 16 - Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase
 
 ```text
 Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.
@@ -955,15 +935,15 @@ Dans cette vidéo :
 • Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)
 • Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »
 
-À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 13)
-Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 18)
+À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Figer lignes et colonnes, séparer les séries dans Metabase » (Intermédiaire, n° 12)
+Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 17)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
 
 #Metabase #DataViz #ParadoxeDeSimpson #AnalyseDeDonnées
 ```
 
-### Intermédiaire 18 - Combiner des graphiques dans un tableau de bord Metabase
+### Intermédiaire 17 - Combiner des graphiques dans un tableau de bord Metabase
 
 ```text
 Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.
@@ -975,14 +955,14 @@ Dans cette vidéo :
 • Assembler plusieurs nombres en entonnoir
 
 À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 14)
-Vidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 19)
+Vidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 18)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series
 
 #Metabase #TableauDeBord #DataViz
 ```
 
-### Intermédiaire 19 - Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer
+### Intermédiaire 18 - Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer
 
 ```text
 Rendez vos tableaux de bord Metabase vraiment interactifs : six fonctions, chacune expliquée (à quoi ça sert, quand l'utiliser) puis montrée pas à pas, du chiffre global jusqu'à la fiche d'un produit.
@@ -997,14 +977,14 @@ Dans cette vidéo :
 • Récapitulatif : quel outil pour quel besoin
 
 À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 16) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 14)
-Vidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 20)
+Vidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 19)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive
 
 #Metabase #TableauDeBord #Interactivité #DataViz
 ```
 
-### Intermédiaire 20 - Événements Metabase : expliquer un pic ou un creux sur vos graphiques
+### Intermédiaire 19 - Événements Metabase : expliquer un pic ou un creux sur vos graphiques
 
 ```text
 Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.
