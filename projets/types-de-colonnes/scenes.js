@@ -164,7 +164,7 @@ module.exports = (M) => {
       await colFiltre('Subtotal').waitFor({ timeout: 10000 }); await peint(); anchor(W(3, 'donnees', 0, 0.3));
       // une ligne survolée remplace son icône par ⓘ : on ne survole jamais la colonne dont on montre l'icône
       await hoverAt(W(3, 'nombre'), colFiltre('Subtotal'), { dur: 0.6, ox: 0.1 });
-      await hoverAt(W(3, 'date'), colFiltre('Created At'), { dur: 0.6, ox: 0.1 });
+      await hoverAt(W(3, 'date'), colFiltre('Discount'), { dur: 0.6, ox: 0.1 });
       await shot('liste_filtre');
       await hoverAt(T(4, 0.2), pop().getByPlaceholder('Rechercher...').first(), { dur: 0.7 });
       await hoverAt(W(4, 'diese'), colFiltre('Total'), { dur: 0.7, ox: 0.1 });
@@ -209,7 +209,7 @@ module.exports = (M) => {
       const vrai = pop().getByText('Vrai', { exact: true }).first();
       await vrai.waitFor({ timeout: 10000 }); await peint(); anchor(W(8, 'simplement', 0, 0.45));
       await hoverAt(W(8, 'Vrai'), vrai, { dur: 0.35 });
-      await hoverAt(W(8, 'Faux'), pop().getByText('Faux', { exact: true }).first(), { dur: 0.5 });
+      await hoverAt(W(8, 'Faux'), pop().getByText('Faux', { exact: true }).first(), { dur: 0.5, ox: 0.15, oy: 1.0 });
       await at(F(8, 0.2)); await shot('booleen');
     },
 
@@ -244,7 +244,8 @@ module.exports = (M) => {
       await shot('granularites');
       await clickAt(W(11, '^moi'), g('Mois'), { dur: 0.5 });
       await page.locator('[data-testid="query-visualization-root"] svg, .LineAreaBarChart, [data-element-id="line"], canvas').filter({ visible: true }).first().waitFor({ timeout: 20000 }).catch(() => log('courbe non détectée'));
-      await sleep(600); await peint(); anchor(W(11, '^moi', 0, 0.8));
+      anchor(W(11, '^moi', 0, 0.15)); // M2 : coupe sèche (pas d'écran de chargement)
+      await sleep(600); await peint(); anchor(W(11, '^moi', 0, 0.18));
       await hoverAt(W(11, 'courbe'), null, { xy: { x: 520, y: 420 }, dur: 0.8 });
       await at(F(11, 0.2)); await shot('courbe');
     },
@@ -262,28 +263,30 @@ module.exports = (M) => {
       await at(W(14, 'survol', 0, 0.6)); await shot('fk_entete');
       // le zoom sort avant le clic (montage.py) : le menu s'ouvre en plan large
       await hoverAt(W(14, 'Ici', 0, 0.1), produit, { dur: 0.7 });
-      await clickAt(W(14, 'Ici', 0, 1.0), produit, { dur: 0.3 });
+      await clickAt(W(14, 'produit'), produit, { dur: 0.3 });
       const details = page.getByText('Afficher les détails', { exact: true }).filter({ visible: true }).first();
-      await details.waitFor({ timeout: 10000 }); await peint(); anchor(W(14, 'Ici', 0, 1.3));
-      await hoverAt(W(14, 'nom', 0, 0.2), details, { dur: 0.6 });
-      await clickAt(W(14, 'produit', 0, 0.4), details, { dur: 0.3 });
+      await details.waitFor({ timeout: 10000 }); await peint(); anchor(W(14, 'produit', 0, 0.3));
+      await clickAt(W(14, 'clic', 0, 0.1), details, { dur: 0.6 });
+      anchor(W(14, 'clic', 0, 0.25));   // M2 : coupe sèche vers la fiche chargée
       // fiche chargée (titre du produit en grand) : l'anchor recale l'attente, la page « On fait de la science... » disparaît
       await page.getByText('Gizmo', { exact: true }).or(page.getByText(/Ean/)).filter({ visible: true }).first().waitFor({ timeout: 15000 }).catch(() => log('fiche ?'));
-      await sleep(500); await peint(); anchor(W(14, 'produit', 0, 0.8));
+      await sleep(500); await peint(); anchor(W(14, 'clic', 0, 0.28));
       await at(F(14, 0.2)); await shot('fiche');
       // People
-      await coupe(T(15, -0.45), async () => { await page.keyboard.press('Escape'); await table('PEOPLE', 'Email'); await moveTo(REPOS.x, REPOS.y, 0.05); });
+      await coupe(T(15, -0.45), async () => { await page.keyboard.press('Escape'); await table('PEOPLE', 'Email'); await moveTo(900, 792, 0.05); });
         const email = page.getByText(/@(yahoo|gmail|hotmail)\.com$/).filter({ visible: true }).nth(2);
       await hoverAt(W(15, 'mail'), email, { dur: 0.8 });
       const lon = page.getByText(/° W$/).filter({ visible: true }).nth(2);
       await hoverAt(W(15, 'longitude'), lon, { dur: 0.8 });
       await shot('people');
+      await hoverAt(W(16, 'State'), entete('State'), { dur: 0.8 });
       await clickAt(W(16, '^regroup', 0, -0.4), btn(/Résumer$/), { dur: 0.8 });
       const st = dimension(/^State$/);
       await st.waitFor({ timeout: 10000 }); await peint(); anchor(W(16, '^regroup', 0, -0.1));
       await clickAt(W(16, 'State', 1), st, { dur: 0.6, ox: 0.25 });
       await page.locator('svg path').filter({ visible: true }).nth(20).waitFor({ timeout: 20000 }).catch(() => log('carte ?'));
-      await sleep(600); await peint(); anchor(W(16, 'State', 1, 0.8));
+      anchor(W(16, 'State', 1, 0.15));   // M2 : coupe sèche (pas d'écran de chargement)
+      await sleep(600); await peint(); anchor(W(16, 'State', 1, 0.18));
       await hoverAt(W(16, 'carte'), null, { xy: { x: 300, y: 360 }, dur: 0.8 });
       await at(F(16, 0.2)); await shot('carte');
     },
@@ -293,7 +296,6 @@ module.exports = (M) => {
       const page = P();
       await coupe(T(17, -0.45), async () => { await fermer(); await table('ORDERS', 'Total'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
       await hoverAt(W(17, 'Total'), entete('Total'), { dur: 0.65 });
-      await hoverAt(W(17, 'dollar'), entete('Discount ($)'), { dur: 0.7 });
       await hoverAt(W(17, '^corrig'), entete('Total'), { dur: 0.7 });
       await shot('total_sans_type');
       await coupe(T(18, -0.45), async () => {
@@ -302,7 +304,7 @@ module.exports = (M) => {
         await moveTo(REPOS.x, REPOS.y, 0.05);
         await sleep(800);
       });
-      await hoverAt(T(18, 0.5), page.getByText('Métadonnées des tables', { exact: true }).first(), { dur: 0.8 });
+      await hoverAt(W(18, '^metadonn'), page.getByText('Métadonnées des tables', { exact: true }).first(), { dur: 0.8 });
       await clickAt(W(18, 'Orders', 0, -0.15), page.getByText('Orders', { exact: true }).first(), { dur: 0.8 });
       const champ = page.getByText('The total billed amount.', { exact: true }).filter({ visible: true }).first();
       await champ.waitFor({ timeout: 15000 }); await peint(); anchor(W(18, 'Orders', 0, 0.1));
@@ -331,7 +333,7 @@ module.exports = (M) => {
       await hoverAt(W(20, 'Convertir'), page.getByText('Convertir en un type de données spécifique', { exact: true }).first(), { dur: 0.9 });
       await at(F(20, 0.2)); await shot('convertir');
       await coupe(T(21, -0.45), async () => { await table('ORDERS', 'Total ($)'); await moveTo(REPOS_O.x, REPOS_O.y, 0.05); });
-      await hoverAt(W(21, 'Total'), entete('Total ($)'), { dur: 0.9 });
+      await hoverAt(W(21, 'Total'), entete('Total ($)'), { dur: 0.9, ox: 0.15, oy: 1.0 });
       await at(F(21, 0.2)); await shot('total_devise');
     },
 

@@ -17,7 +17,7 @@ PANNEAUX = [
     ("Type de données", "ce que votre base stocke", ["Texte", "Nombre", "Date", "Booléen"],
      ["les filtres proposés (Entre, Contient…)", "les calculs (Somme de…)", "les regroupements (par mois…)"]),
     ("Type sémantique", "ce que la colonne veut dire", ["Devise", "E-mail", "Clé étrangère", "État"],
-     ["l'affichage ($, liens, degrés)", "le lien vers une autre table", "les cartes géographiques"]),
+     ["l’affichage ($, liens, degrés)", "le lien vers une autre table", "les cartes géographiques"]),
 ]
 L, top, haut, larg = 150, 190, 570, 780
 for k, (titre, sous, puces, decide) in enumerate(PANNEAUX):
@@ -37,6 +37,6 @@ for k, (titre, sous, puces, decide) in enumerate(PANNEAUX):
     for l in decide:
         d.ellipse((x + 58, py + 17, x + 70, py + 29), fill=BLEU_MB)
         d.text((x + 88, py), l, font=F('Lato-Regular.ttf', 36), fill=MARINE); py += 56
-centre("Une option manque ? Une valeur s'affiche mal ? Regardez d'abord le type de la colonne.",
+centre("Une option manque ? Une valeur s’affiche mal ? Regardez d’abord le type de la colonne.",
        F('Lato-Bold.ttf', 38), W / 2, top + haut + 40, BLANC)
 im.save(os.path.join(HERE, 'cartes', 'recap.png')); print('cartes/recap.png')

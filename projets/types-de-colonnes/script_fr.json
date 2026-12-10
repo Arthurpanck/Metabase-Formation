@@ -87,56 +87,56 @@
   },
   {
    "id": 15,
-   "t": 100.404,
+   "t": 98.404,
    "fin": 114.99,
    "texte": "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés."
   },
   {
    "id": 16,
-   "t": 105.464,
+   "t": 103.464,
    "fin": 121.66,
    "texte": "Et State est un État : regroupez par State, et Metabase dessine directement la carte."
   },
   {
    "id": 17,
-   "t": 112.819,
+   "t": 110.819,
    "fin": 129.9,
    "texte": "Mais Total, lui, n'a aucun type sémantique : pas de dollar dans son en-tête. Corrigeons cela."
   },
   {
    "id": 18,
-   "t": 119.121,
+   "t": 117.121,
    "fin": 136.79,
    "texte": "Les administrateurs le font dans « Métadonnées des tables » : table Orders, champ Total."
   },
   {
    "id": 19,
-   "t": 125.147,
+   "t": 123.147,
    "fin": 144.89,
    "texte": "Le type de données, DOUBLE PRECISION, vient de la base. Le type sémantique, lui, se choisit : « Devise ».",
    "texte_oral": "Le type de données, double précision, vient de la base. Le type sémantique, lui, se choisit : « Devise »."
   },
   {
    "id": 20,
-   "t": 132.955,
+   "t": 130.955,
    "fin": 153.49,
    "texte": "Et une date stockée en texte ? Ce même écran sait la convertir : « Convertir en un type de données spécifique »."
   },
   {
    "id": 21,
-   "t": 140.279,
+   "t": 138.279,
    "fin": 159.66,
    "texte": "Retour aux commandes : Total affiche maintenant le dollar, pour tout le monde."
   },
   {
    "id": 22,
-   "t": 145.769,
+   "t": 143.769,
    "fin": 170.33,
    "texte": "En résumé : le type de données décide des filtres et des calculs ; le type sémantique, de l'affichage, des liens et des cartes."
   },
   {
    "id": 23,
-   "t": 155.181,
+   "t": 153.181,
    "fin": 177.57,
    "texte": "Si une option manque, ou qu'une valeur s'affiche mal, regardez d'abord le type de la colonne."
   }

@@ -4507,3 +4507,44 @@ en parallèle (≈ 6,5 min), corrections + prise 3 + rendus v3/v4 ≈ 35 min.
 Textes anglais de la base d'exemple (descriptions de champs, « ID is 132 »), pied de page Metabase « Affichage des
 2,000 lignes premiers », transitions de zoom encore floues sur 1-2 images, pas de voix ni de motion design (en attente
 de décision).
+
+## 95. « Types de colonnes » : du prototype sous-titré à la version voix (10 décembre 2026)
+
+Prototype validé (§94, 184 s sous-titrés) passé en production : voix Clémence (`eleven_v4`, voix `i21CEl4V2LyRfaESBSjO`,
+sans réglage de voix, `language_code: fr`, comme le reste de la playlist), nouvelle prise « voix d'abord », habillage
+commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4` 164,6 s, `miniature.png`, `video.srt`,
+`fiche.json`). Rôles : chef d'orchestre Opus 5.5 ; deux passes de QA indépendante Opus 5.5 `high`.
+
+- **Texte relu pour l'oral avant toute génération** : 2 245 → 2 140 caractères lus (plafond imposé 2 400). Énumérations
+  sans articles (« texte, nombre, date, ou booléen »), incises supprimées ; `texte_oral` pour « DOUBLE PRECISION »
+  (lu « double précision », sous-titres inchangés). `phrases.py` a gagné un dictionnaire `ORAL` repris par `storyboard.py`.
+  Glossaire `--ecran` à 0 bloquant, test de la réplique 1 seule (Whisper medium), puis les 22 autres : **aucune
+  régénération**. Compteur partagé 122 990 → 125 036 (+2 046 lu 20 min après ; d'autres sessions génèrent en parallèle).
+- **Le projet prototype était prêt pour la voix** (`temps.py`, `W()` qui lit `temps.json`) : seuls `PAUSE_APRES` (copié
+  d'un projet de 41 répliques) et les motifs de mots étaient à revoir. Whisper medium écrit « boulet 1 » pour
+  « booléen », « moi » pour « mois », « regroupé » pour « regroupez », « Corrigons » : motifs `^(boul|bool)`, `^moi`,
+  `^regroup`, `^corrig` (la QA a vérifié au spectrogramme qu'il s'agit d'erreurs de transcription, pas de prononciation).
+- **Les mots réels sont plus serrés que l'estimation à 14 car./s** : deux gestes prévus sur des mots voisins (« calculs :
+  Somme de », « table Orders, champ Total ») se télescopaient. Outil générique : `moteur.js` écrit maintenant
+  **`DÉPART COMPRIMÉ t=…`** quand un déplacement devrait partir avant la dernière ancre (l'ancre de départ est alors
+  sautée et le trajet accéléré au montage). Viser **0 « MOT INTROUVABLE », 0 « DÉPART COMPRIMÉ », 0 ancre non
+  monotone** au `--debug` avant la prise ; on y arrive en avançant le geste précédent sur un mot plus tôt
+  (« Résumer » sur « décide », « Nombre » sur « calculs ») ou en raccourcissant `dur`.
+- **QA 1 (À CORRIGER, 0 bloquant)** : clic sur le produit 2,3 s avant « un clic » et 3,9 s de silence ensuite (durée
+  mini de la réplique héritée du prototype, 12,5 → 10,5 s) ; écrans de chargement avant la courbe, la fiche et la carte
+  (« On fait de la science… ») → coupe sèche `anchor(W + 0,15)` juste après le clic, `anchor(W + 0,18)` une fois chargé
+  (au lieu d'un seul `anchor(W + 0,8)` après chargement, qui montrait le chargement accéléré) ; survol de
+  « Métadonnées des tables » 1,1 s avant son mot (`T(18, 0,5)` → `W(18, '^metadonn')`). Mineurs : en-tête « State »
+  désigné, repos du curseur sur le pied de page de People (une cellule restait surlignée), survol de « Discount ($) »
+  pendant « pas de dollar » retiré, curseur posé sous « Faux » (`oy: 1`), apostrophes typographiques de la carte.
+  Après une durée mini changée, `temps.py` se relance sans Whisper (cache `_mots.json` par taille de clip).
+- **Outil corrigé** : `outils/montage/sous_titres.py` écrivait le saut de ligne ASS `\N` tel quel dans le `.srt`
+  (30 sous-titres du prototype l'affichaient) ; il écrit maintenant un vrai saut de ligne.
+- **SRT d'une vidéo habillée** : décaler de la miniature (`ffmpeg -itsoffset 2.5 -i st.srt -c copy video.srt`).
+- **Temps** (horloge murale) : lecture des consignes 15 min ; installation (pip, Whisper medium, image 0.65.9.2,
+  configuration) ≈ 10 min en parallèle de la relecture du texte ; génération 23 clips ≈ 3 min ; `temps.py` (Whisper
+  medium, 23 clips) ≈ 4 min ; trois `--debug` ≈ 1 min chacun ; prise 3 min ; rendu 5 min ; habillage + fin 3 min ;
+  QA 1 ≈ 10 min ; corrections + prise + rendu + habillage ≈ 15 min ; QA 2 en parallèle de la livraison.
+- **Reste imparfait** : « Somme de » entendu « Somme 2 » par Whisper (small et medium) : non régénéré (aucune preuve
+  d'une mauvaise prononciation, crédits plafonnés) ; textes anglais de la base d'exemple ; cellule Quantity surlignée
+  0,3 s (réplique 5).

@@ -36,7 +36,7 @@ PHRASES = [
   "zoom sur les en-têtes ; survol de « Discount ($) » : sa fiche indique « Remise »", 0),
  ('semantique', "Product ID est une clé étrangère : son en-tête l'indique au survol. Ici, Metabase affiche le nom du produit, "
                 "et un clic ouvre sa fiche.",
-  "survol de l'en-tête Product ID : fiche « Clé étrangère » ; clic sur un produit → menu → « Afficher les détails » : fiche du produit", 12.5),
+  "survol de l'en-tête Product ID : fiche « Clé étrangère » ; clic sur un produit → menu → « Afficher les détails » : fiche du produit", 10.5),
  ('semantique', "Dans People, l'e-mail devient un lien, et la longitude s'écrit en degrés.",
   "coupe : table People ; survol d'un e-mail (lien), puis d'une longitude (… ° W)", 4.0),
  ('semantique', "Et State est un État : regroupez par State, et Metabase dessine directement la carte.",

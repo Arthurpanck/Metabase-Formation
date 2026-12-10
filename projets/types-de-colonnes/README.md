@@ -1,6 +1,6 @@
 # Création originale « Les types de colonnes dans Metabase » (`types-de-colonnes`)
 
-**Version de production (10 décembre 2026)** : `videos_fr_entreprise/_refontes/types-de-colonnes/video.mp4` (166,6 s habillée,
+**Version de production (10 décembre 2026)** : `videos_fr_entreprise/_refontes/types-de-colonnes/video.mp4` (164,6 s habillée,
 1920×1080, Metabase **0.65.9.2** FR, mode clair, compte administrateur neuf), **voix Clémence** (ElevenLabs `eleven_v4`,
 23 répliques, 2 140 caractères), miniature d'ouverture, carte « Merci d'avoir regardé ! » et fin animée communes, −16 LUFS,
 sous-titres à part (`video.srt`, non incrustés). Fiche YouTube : `fiche.json`. Le prototype sous-titré sans voix (184 s,
@@ -35,7 +35,7 @@ python3 outils/i18n/glossaire.py verifier $P/script_fr.json $P/storyboard.json -
 ELEVENLABS_API_KEY=x python3 outils/doublage/generer_voix_api.py $P/script_fr.json $W/clips --seul 1  # test, puis sans --seul
 python3 $P/outils_projet/temps.py $W/clips              # t des répliques, temps.json, montage.duree
 python3 $P/outils_projet/montage.py && python3 $P/outils_projet/sous_titres.py
-python3 outils/doublage/assembler_voix.py $P/script_fr.json $W/clips $W/voix_fr.wav --duree 162.91
+python3 outils/doublage/assembler_voix.py $P/script_fr.json $W/clips $W/voix_fr.wav --duree 160.91
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
 DISPLAY=:99 node outils/enregistrement/moteur.js $P --debug    # 0 « MOT INTROUVABLE », 0 « DÉPART COMPRIMÉ »
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
@@ -43,7 +43,7 @@ DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $W/raw.mkv
 python3 -c "print(float(open('$W/raw.mkv.t0').read())+0.2)" > $W/raw.t0corr
 python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/raw.t0corr --audio $W/voix_fr.wav --sortie $W/rendu.mp4
 python3 outils/montage/habiller.py $W/rendu.mp4 --titre $'Les types\nde colonnes' --playlist Débutant --mode remplacer \
-  --coupe 160.9 --sortie $W/hab/habillee.mp4 --png $W/hab/mini.png --planche $W/hab/planche.png
+  --coupe 158.9 --sortie $W/hab/habillee.mp4 --png $W/hab/mini.png --planche $W/hab/planche.png
 python3 outils/montage/ajouter_fin.py $W/hab/habillee.mp4 $W/hab/finale.mp4 --depuis-carte
 python3 outils/montage/sous_titres.py $P/sous_titres_fr.json $W/st.ass $W/st.srt && ffmpeg -itsoffset 2.5 -i $W/st.srt -c copy $W/video.srt
 ```
