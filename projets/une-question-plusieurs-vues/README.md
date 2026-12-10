@@ -9,7 +9,7 @@ l'entrée en mode édition (elle commence déjà en édition), l'interface est r
 chaque nouvelle vue passe par « Dupliquer » (une notion de plus), les colonnes sont en anglais (« Category »,
 « Created At ») et rien ne montre que la question reste intacte.
 
-Metabase **v0.65.9.2** (FR), voix Clémence (`eleven_v4`), 12 répliques, 545 caractères (**241 crédits**), voix de 56,5 s,
+Metabase **v0.65.9.2** (FR), voix Clémence (`eleven_v4`), 12 répliques, 545 caractères (**≈ 541 crédits**), voix de 56,5 s,
 vidéo habillée 1:03.
 
 ## Déroulé

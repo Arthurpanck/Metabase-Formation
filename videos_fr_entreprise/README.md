@@ -155,7 +155,7 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
   était pas montrée, l'interface était rétrécie dans le cadre, chaque vue passait par « Dupliquer », les colonnes étaient
   en anglais et rien ne montrait que la question restait intacte. Projet
   [`projets/une-question-plusieurs-vues/`](../projets/une-question-plusieurs-vues/README.md), Metabase 0.65.9.2,
-  voix Clémence (12 répliques, 545 caractères, 241 crédits ElevenLabs), QA indépendante : livrable.
+  voix Clémence (12 répliques, 545 caractères, ≈ 541 crédits ElevenLabs), QA indépendante : livrable.
 - Les Débutant 17 → 26 deviennent 18 → 27 (vidéos et miniatures) ; la 16 conseille maintenant cette vidéo ; renvois,
   `pourquoi.json`, `renommages.json`, `_refontes/titres_miniatures.json` :
   [`integration/ajouter_visualiser_debutant17.py`](integration/ajouter_visualiser_debutant17.py).

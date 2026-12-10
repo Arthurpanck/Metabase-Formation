@@ -4467,8 +4467,9 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
 **Demande** : découper l'Intermédiaire 15 « Combiner des graphiques dans un tableau de bord Metabase » (doublage de
 *New in Metabase 55*, trois démonstrations du Visualizer sans jamais le nommer) ; sa 1re partie devient une vidéo
 Débutant autonome. Projet `projets/une-question-plusieurs-vues/`, Metabase **v0.65.9.2** (glossaire `i18n/actuel` mis à
-jour), vidéo habillée 1:03, voix 12 répliques, 545 caractères, **241 crédits** (compteur 119 661 → 119 902 ; ratio
-≈ 0,44 crédit par caractère, comme déjà vu en §66-70), aucune régénération. Budget fixé : 600 crédits.
+jour), vidéo habillée 1:03, voix 12 répliques, 545 caractères, **≈ 541 crédits** (compteur 119 661 → 120 202, soit
+≈ 1 crédit par caractère ; lu juste après les générations, le compteur n'affichait que +241 : **il se met à jour en
+différé**, relire plusieurs minutes plus tard avant de conclure à un ratio < 1), aucune régénération. Budget : 600 crédits.
 
 **Méthode retenue : nouvelle prise, pas de remontage.** La vidéo existante commençait déjà en mode édition, rétrécie
 dans le cadre, passait par « Dupliquer » pour chaque vue, montrait « Category » / « Created At » et ne prouvait pas que la
