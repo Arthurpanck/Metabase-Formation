@@ -14,6 +14,13 @@
  "start": "/",
  "montage": {
   "duree": 78.0,
+  "coupes": [
+   [
+    18.8,
+    44.6
+   ]
+  ],
+  "_coupes": "démo de la constante « 1 = 1 » retirée à la demande de l'utilisateur (déc. 2026) : de la liste Accounts ouverte (18,8) à la liste Accounts revenue après le retour (44,6) ; tous les instants restent ceux de l'original, vidéo finale 78,0 - 25,8 = 52,2 s (outils/montage/coupes.py)",
   "zooms": [
    [
     7.85,
@@ -43,33 +50,6 @@
     1.767
    ],
    [
-    23.25,
-    24.1,
-    25.65,
-    26.65,
-    "auto",
-    null,
-    1.767
-   ],
-   [
-    31.15,
-    32.0,
-    32.1,
-    33.05,
-    904.5,
-    259.7,
-    1.767
-   ],
-   [
-    37.05,
-    37.95,
-    41.2,
-    42.2,
-    "auto",
-    null,
-    1.767
-   ],
-   [
     45.2,
     46.05,
     49.1,
@@ -94,7 +74,7 @@
   "zoom_point_fixe": true,
   "ecart_ancres_min": 0.02,
   "zoom_courbe": "sortie",
-  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|'auto', cy_css, facteur] ; 8 zooms ×1,767 mesurés par SIFT (storyboard.zooms_detail) ; point fixe = curseur ('auto') sauf réglage explicite",
+  "_zooms_format": "[debut_entree, fin_entree, debut_sortie, fin_sortie, cx_css|'auto', cy_css, facteur] ; zooms ×1,767 mesurés par SIFT sur l'original (storyboard.zooms_detail : Z1-Z3, Z7, Z8 ; Z4-Z6 tombaient dans la coupe) ; point fixe = curseur ('auto')",
   "intro": {
    "fin": 6.85,
    "fondu": 0.25,

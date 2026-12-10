@@ -1,9 +1,9 @@
 {
- "_doc": "[debut, fin, texte] en secondes, timeline de la vidéo finale (même tempo que l'original) ; \\N = retour à la ligne.",
+ "_doc": "[debut, fin, texte] en secondes de la vidéo d'ORIGINE ; sous_titres.py les convertit sur la timeline finale (montage.coupes = [[18.8, 44.6]]) ; \\N = retour à la ligne.",
  "sous_titres": [
   [
    0.0,
-   6.06,
+   6.73,
    "Voyons comment faire des jointures\\Navec des expressions personnalisées."
   ],
   [
@@ -18,68 +18,33 @@
   ],
   [
    13.3,
-   16.59,
+   16.18,
    "puis « Joindre des données »\\Net « People »."
   ],
   [
-   17.2,
-   21.58,
-   "Pour la condition de jointure,\\Ndisons une constante."
+   16.3,
+   45.28,
+   "Pour la condition de jointure,\\Ncôté « Accounts »,"
   ],
   [
-   21.7,
-   24.68,
-   "Je choisis « Expression personnalisée »."
-  ],
-  [
-   24.8,
-   27.32,
-   "Je tape 1, puis « Terminé »."
-  ],
-  [
-   28.3,
-   31.85,
-   "À droite aussi :\\N« Expression personnalisée », 1."
-  ],
-  [
-   31.95,
-   34.48,
-   "1 = 1 : génial !"
-  ],
-  [
-   34.6,
-   37.88,
-   "Mais ici, je clique sur ce 1,\\Nje reviens,"
-  ],
-  [
-   38.0,
-   42.28,
-   "et côté « People », une colonne\\N« Name » : je la prends."
-  ],
-  [
-   42.4,
-   45.18,
-   "À gauche, je reviens à « Accounts » :"
-  ],
-  [
-   45.3,
-   49.13,
+   45.4,
+   49.18,
    "il n'y a qu'un « First Name »\\Net un « Last Name »."
   ],
   [
    49.3,
    53.18,
-   "Donc, encore une\\N« Expression personnalisée » :"
+   "Je choisis « Expression personnalisée »."
   ],
   [
    53.3,
-   58.36,
-   "je colle la formule, un concat\\Nde « First Name » et « Last Name »."
+   58.78,
+   "Je colle la formule, un concat\\Nde « First Name » et « Last Name »."
   ],
   [
-   58.5,
-   62.02,
-   "« Mettre à jour » : voilà notre condition."
+   58.9,
+   62.08,
+   "Et côté « People », une colonne\\N« Name » : je la prends."
   ],
   [
    62.2,

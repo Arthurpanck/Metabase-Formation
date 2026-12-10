@@ -1,12 +1,26 @@
 #!/usr/bin/env python3
 """Contrôle qualité : planche « original | traduit » aux mêmes instants (tempo, contenu, zooms).
-Usage : python3 comparer.py original.mp4 traduit.mp4 sortie_prefixe [--pas 4]
+Usage : python3 comparer.py original.mp4 traduit.mp4 sortie_prefixe [--pas 4] [--projet projets/X]
+  --projet : applique montage.coupes du projet (outils/montage/coupes.py) : l'original est lu PRIVÉ de ses coupes,
+             les planches sont alignées sur la vidéo finale.
 """
-import glob, os, subprocess, sys, tempfile
+import glob, json, os, subprocess, sys, tempfile
 import cv2, numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'montage'))
+from coupes import lire_projet
 o, n, pre = sys.argv[1:4]
 pas = int(sys.argv[sys.argv.index('--pas') + 1]) if '--pas' in sys.argv else 4
 d = tempfile.mkdtemp()
+COUPES = lire_projet(sys.argv[sys.argv.index('--projet') + 1]) if '--projet' in sys.argv else []
+if COUPES:   # original privé des coupes (fichier temporaire), même timeline que la vidéo finale
+    garde, t = [], 0.0
+    for a, b in COUPES:
+        garde.append(f'between(t,{t},{a})'); t = b
+    garde.append(f'gte(t,{t})')
+    oc = os.path.join(d, 'original_coupe.mp4')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', o, '-vf', f"select='{'+'.join(garde)}',setpts=N/FRAME_RATE/TB",
+                    '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', oc], check=True)
+    o = oc
 # taille des vignettes d'après les proportions de l'original (vidéo verticale : 270x480 au lieu de 480x270)
 lh = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
                               '-of', 'csv=p=0', o], text=True).strip().split(',')

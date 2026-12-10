@@ -1844,6 +1844,8 @@ ElevenLabs : 18 répliques en une prise (755 caractères lus), aucune régénér
 
 ### Reste imparfait
 Pas de face cam ni de bulle (voulu) ; mini-menu « Sample Database » → table au lieu des fenêtres « Pick your starting data » / « Pick data to join » (étape en plus, faite vite) ; accueil « Salut, Metabot » au lieu de « Greetings, Matthew » ; carte de fin en fondu au lieu de la coupe au noir ; pas de défilement de la page à l'affichage de l'aperçu (l'original masque « Filtre » / « Résumer ») ; silence de 3 s sur la carte de titre (l'original parle jusqu'à 6,3 s) ; défilement de la liste ≈ 0,3 s tôt à 49 s ; bouton « Mettre à jour » au bord droit du 8ᵉ zoom (caché par la bulle dans l'original).
+> **Déc. 2026** : vidéo remontée sans la démo de la constante « 1 = 1 » (52,2 s), voir §93.
+
 ## 47. « New in Metabase 56: Time grouping parameters in SQL » (046, 1 min 08) avec `/traduire-video`
 
 Nouvelle vidéo traitée de bout en bout par sous-agents, sans validation humaine. Livrée : `videos_fr/Paramètres de regroupement temporel en SQL - FR (doublage Clémence).mp4`, 67,83 s (= original, à une image près), 1080p, 30 i/s, -16,4 LUFS, voix Clémence (`eleven_v4`, API REST, clé injectée par le proxy), **sans sous-titres** (demande de l'utilisateur ; `sous_titres_fr.json` prêt, non rendu). Metabase **0.65.6.2** (fr).
@@ -4683,3 +4685,120 @@ tableaux de bord Metabase » (2:54), **sans nouvelle prise** : `projets/interact
   derniers échantillons de fichiers ElevenLabs** : `silencedetect` voit le claquement comme de la parole et ne trouve pas
   de silence final, donc le clip est gardé jusqu'au bout. Détecter la fin de parole par fenêtres de 10 ms en ignorant les
   bruits isolés de moins de 40 ms (`utile()` de `en_deux/monter.py`). À vérifier aussi dans `assembler_voix.py`.
+
+## 93. Vidéo 048 remontée sans la démo de la constante « 1 = 1 » : coupe générique dans l'original (10 décembre 2026)
+
+Demande de l'utilisateur : la démo « 1 = 1 » de « Jointures avec des expressions personnalisées » (original ≈ 17 → 42 s : expression « 1 » à gauche, « 1 » à droite, « 1 = 1 : génial ! », puis clic sur les puces « 1 » pour revenir en arrière) est inutile et confuse ; garder seulement la vraie condition `concat([First Name], " ", [Last Name]) = People.Name`.
+Livrée : même fichier `videos_fr/Jointures avec des expressions personnalisées - FR (doublage Clémence).mp4`, **52,2 s** (78,0 − 25,8), 1080p, 30 i/s, -16,0 LUFS, Metabase 0.65.6.2 (fr), voix Clémence.
+
+### Pourquoi rejouer et pas couper l'ancienne vidéo
+Les puces « 1 » restent à l'écran jusqu'au remplacement de chaque côté, et le bouton de validation change (« Mettre à jour » sur une expression rouverte, « Terminé » sur une nouvelle) : une coupe dans la vidéo livrée aurait gardé des « 1 ». Nouveau déroulé rejoué : People choisi → liste Accounts ouverte d'office (survol Email, Plan, comme l'original à 17,75-18,9) → **coupe** → survol First Name / Last Name → « Expression personnalisée » → collage → « Terminé » → liste People ouverte d'office → « Name » → ▶ « Aperçu ». Le scénario vérifie l'éditeur vide à l'ouverture, la formule après le collage, le libellé « Terminé » et la condition finale (« Expression personnalisée = Name », aucun « 1 »).
+
+### Outil générique : `montage.coupes` (`outils/montage/coupes.py`)
+Aucun outil ne savait retirer un intervalle de l'original (`remonter.py` / `retoucher.py` travaillent sur des vidéos déjà rendues). Ajout : `config.json > montage.coupes = [[a, b], …]` en secondes d'**origine**. Tous les instants du projet restent ceux de l'original (règle « instants = vidéo d'origine » intacte) ; chaque outil convertit :
+- `moteur.js` : `at(t)` et `recaler(t)` attendent l'instant **final** de t (la prise ne reste pas 26 s immobile) ; les anchors gardent l'instant d'origine ; avertissement si une ancre tombe dans une coupe. Dans le scénario, `await at(a); anchor(a); anchor(b);` marque le point de coupe ;
+- `composer.py` : l'image i montre l'instant d'origine `vers_origine(i/30)` (zooms, cartes, intro, fondu de fin inchangés, en instants d'origine) ; durée = `duree` − coupes ; `--debut/--fin`, `--audio`, `--ass` sur la timeline finale ; `rendu_parallele.py` découpe la durée finale ;
+- `assembler_voix.py` et `sous_titres.py` : t d'origine → t final (config.json voisin du script) ;
+- `glossaire.py verifier` : ignore la voix EN des passages coupés (sinon « Custom Expression », dit à 22 s dans la partie coupée, était rattaché à la réplique précédant la coupe → 1 bloquant à tort) ;
+- `comparer.py --projet` : l'original est lu privé de ses coupes, les planches sont alignées sur la vidéo finale (contrôle fait : chaque action tombe sur celle de l'original coupé).
+Choix de la coupe : après le dernier zoom conservé avant (Z3, fin 16,7) et la dernière voix utile (« Next for our join conditions », 16,4-18,5), avant le premier geste conservé après (survol de First Name, départ 44,9) et le zoom Z7 (45,2) : [18,8 ; 44,6]. Zooms Z4-Z6 supprimés (dans la coupe). L'image au point de coupe est continue (curseur immobile sur « Plan »).
+
+### Voix : 1 seule réplique générée
+Les clips de nov. 2026 n'étaient plus dans `travail/` : les 10 répliques gardées ont été **découpées dans la piste audio de la vidéo livrée** (silences à -45 dB, marge 30 ms ; champ `clip_repris` de `script_fr.json`), 0 crédit. Réutilisations : « Je choisis « Expression personnalisée ». » (ancienne 6, sans le « encore » de l'ancienne 14) et « Et côté « People », une colonne « Name » : je la prends. » (ancienne 11, posée après « Terminé »). Seule nouvelle réplique : « Pour la condition de jointure, côté « Accounts », » (46 caractères, `eleven_v4`, voix `i21CEl4V2LyRfaESBSjO`, une prise, `generer_voix_api.py --seul 5`). Compteur ElevenLabs 119 641 → 119 661 (+20, relevé quelques minutes après ; mise à jour différée) sur 131 000. Décalage max 0,10 s ; transcription `small` : tout le texte, dans l'ordre.
+Supprimées : « disons une constante », « Je tape 1, puis Terminé », « À droite aussi : Expression personnalisée, 1 », « 1 = 1 : génial ! », « Mais ici, je clique sur ce 1, je reviens », « À gauche, je reviens à Accounts », « Donc, encore une Expression personnalisée », « Mettre à jour : voilà notre condition ».
+
+### Temps
+≈ 1 h 05 en tout (principal seul, Opus 5.5, effort de la session ; pas de sous-agent : une seule scène déjà écrite, une réplique) : lecture des consignes 5 min ; image Metabase 0.65.6.2 (miroir en quota dépassé au 1er essai d'`installer.sh`, réussi par `docker pull` du tag) et configuration ≈ 6 min en parallèle de l'outil de coupe ; scénario : `--debug --explore` TERMINÉ du premier coup, 2ᵉ `--debug` OK ; prise 45 s (retard max 0,83 s) ; rendu complet 2 min 12 ; contrôles (planches `comparer.py --projet`, images au point de coupe et au choix de « Name », LUFS, transcription).
+
+### Reste imparfait
+Mêmes écarts que §46 (pas de face cam, mini-menu « Sample Database », carte de fin en fondu…) ; « Name » choisi sans zoom (dans l'original, Z6 cadrait ce choix, qui tombe dans la coupe) ; la version « formation en entreprise » dérivée de 048 (`videos_fr_entreprise/`, Intermédiaire 06) n'a **pas** été refaite et contient encore la démo « 1 = 1 ».
+
+
+## 94. Création « Les types de colonnes dans Metabase » : proposition sous-titrée, sans voix (10 décembre 2026)
+
+Demande : une vidéo explicative sur les types de colonnes (absente de la série), **sous-titrée, sans motion design ni
+ElevenLabs pour l'instant** ; l'utilisateur décidera ensuite du doublage. Projet `projets/types-de-colonnes/`, livrable
+`videos_fr_entreprise/_refontes/types-de-colonnes/` (vidéo 184,2 s + .srt + `fiche.json`, rang proposé Débutant 06, rien
+renuméroté tant que ce n'est pas validé). Metabase 0.65.9.2 (fr) : nouveau glossaire `i18n/metabase-v0.65.9.2/`.
+
+### Création sans voix : le texte donne le tempo
+Même chaîne que §88 (sql-ordre-cte-decoupage) : `phrases.py` → `storyboard.py` (14 car./s, durée mini par réplique pour
+les gestes lents) → `scenes.js` cale chaque geste sur un mot (`W(id, motif)`, position estimée dans la réplique) →
+`sous_titres.py` → rendu avec `--ass`. Si la voix est validée, `temps.py` donnera les vrais instants sans toucher aux scènes.
+
+### Ce que la QA indépendante a trouvé (v2 → v4) et qui vaut pour d'autres vidéos
+- **Un survol peut contredire le texte** : à « un montant », la fiche d'en-tête de Subtotal affichait « Aucun type spécial ».
+  Relire chaque survol avec la fiche qu'il ouvre, pas seulement le mot sur lequel il tombe.
+- **Liste des colonnes de « Filtre » (0.65.9)** : la ligne survolée remplace son icône de type par ⓘ. Pour montrer une
+  icône, survoler la ligne voisine.
+- **Curseur garé sur une cellule** = cellule surlignée pendant de longues secondes : garer hors du tableau (Orders : à
+  droite de Quantity).
+- **Menu ouvert pendant un dézoom** = menu minuscule : faire sortir le zoom avant le clic.
+- **Navigation lente** (fiche produit, 3,9 s) : l'`anchor` après chargement l'absorbe, mais il faut aussi que la page
+  d'arrivée reste ≥ 2 s avant la coupe suivante (réplique allongée par sa durée mini).
+- **`taper()`** plafonnait à 0,14 s par lettre : « Dev » tapé en 0,4 s ne se lit pas ; plafond relevé à 0,35 s (projet).
+- **Notifications Metabase** coupées par un zoom (rectangle sombre au bord) et onglet « IA » de l'administration :
+  masqués dans `MASQUES`.
+- **Sous-titres** : coupure équilibrée sur 2 lignes (après une ponctuation de préférence, pas de mot orphelin),
+  apostrophes typographiques, « DOUBLE PRECISION » insécable, fin bornée à la coupe vers le plan suivant (sinon le
+  sous-titre déborde de 0,3 s sur le nouveau plan).
+- **Fond** : le nom du produit affiché à la place de Product ID vient d'un réglage de la base d'exemple : « Ici,
+  Metabase affiche… » plutôt que « donc ».
+
+### Temps
+≈ 2 h 30 au total : sondes Playwright et rédaction ≈ 1 h, deux prises et deux rendus (≈ 8 min chacun), QA Opus `high`
+en parallèle (≈ 6,5 min), corrections + prise 3 + rendus v3/v4 ≈ 35 min.
+
+### Reste imparfait
+Textes anglais de la base d'exemple (descriptions de champs, « ID is 132 »), pied de page Metabase « Affichage des
+2,000 lignes premiers », transitions de zoom encore floues sur 1-2 images, pas de voix ni de motion design (en attente
+de décision).
+
+## 95. « Types de colonnes » : du prototype sous-titré à la version voix (10 décembre 2026)
+
+Prototype validé (§94, 184 s sous-titrés) passé en production : voix Clémence (`eleven_v4`, voix `i21CEl4V2LyRfaESBSjO`,
+sans réglage de voix, `language_code: fr`, comme le reste de la playlist), nouvelle prise « voix d'abord », habillage
+commun. Livrable `videos_fr_entreprise/_refontes/types-de-colonnes/` (`video.mp4` 164,6 s, `miniature.png`, `video.srt`,
+`fiche.json`). Rôles : chef d'orchestre Opus 5.5 ; deux passes de QA indépendante Opus 5.5 `high`.
+
+- **Texte relu pour l'oral avant toute génération** : 2 245 → 2 140 caractères lus (plafond imposé 2 400). Énumérations
+  sans articles (« texte, nombre, date, ou booléen »), incises supprimées ; `texte_oral` pour « DOUBLE PRECISION »
+  (lu « double précision », sous-titres inchangés). `phrases.py` a gagné un dictionnaire `ORAL` repris par `storyboard.py`.
+  Glossaire `--ecran` à 0 bloquant, test de la réplique 1 seule (Whisper medium), puis les 22 autres : **aucune
+  régénération**. Compteur partagé 122 990 → 125 036 (+2 046 lu 20 min après ; d'autres sessions génèrent en parallèle).
+- **Le projet prototype était prêt pour la voix** (`temps.py`, `W()` qui lit `temps.json`) : seuls `PAUSE_APRES` (copié
+  d'un projet de 41 répliques) et les motifs de mots étaient à revoir. Whisper medium écrit « boulet 1 » pour
+  « booléen », « moi » pour « mois », « regroupé » pour « regroupez », « Corrigons » : motifs `^(boul|bool)`, `^moi`,
+  `^regroup`, `^corrig` (la QA a vérifié au spectrogramme qu'il s'agit d'erreurs de transcription, pas de prononciation).
+- **Les mots réels sont plus serrés que l'estimation à 14 car./s** : deux gestes prévus sur des mots voisins (« calculs :
+  Somme de », « table Orders, champ Total ») se télescopaient. Outil générique : `moteur.js` écrit maintenant
+  **`DÉPART COMPRIMÉ t=…`** quand un déplacement devrait partir avant la dernière ancre (l'ancre de départ est alors
+  sautée et le trajet accéléré au montage). Viser **0 « MOT INTROUVABLE », 0 « DÉPART COMPRIMÉ », 0 ancre non
+  monotone** au `--debug` avant la prise ; on y arrive en avançant le geste précédent sur un mot plus tôt
+  (« Résumer » sur « décide », « Nombre » sur « calculs ») ou en raccourcissant `dur`.
+- **QA 1 (À CORRIGER, 0 bloquant)** : clic sur le produit 2,3 s avant « un clic » et 3,9 s de silence ensuite (durée
+  mini de la réplique héritée du prototype, 12,5 → 10,5 s) ; écrans de chargement avant la courbe, la fiche et la carte
+  (« On fait de la science… ») → coupe sèche `anchor(W + 0,15)` juste après le clic, `anchor(W + 0,18)` une fois chargé
+  (au lieu d'un seul `anchor(W + 0,8)` après chargement, qui montrait le chargement accéléré) ; survol de
+  « Métadonnées des tables » 1,1 s avant son mot (`T(18, 0,5)` → `W(18, '^metadonn')`). Mineurs : en-tête « State »
+  désigné, repos du curseur sur le pied de page de People (une cellule restait surlignée), survol de « Discount ($) »
+  pendant « pas de dollar » retiré, curseur posé sous « Faux » (`oy: 1`), apostrophes typographiques de la carte.
+  Après une durée mini changée, `temps.py` se relance sans Whisper (cache `_mots.json` par taille de clip).
+- **QA 2 (sur la vidéo corrigée, À CORRIGER, 0 bloquant)** : une **régression** introduite par un mineur (`oy: 1`
+  sous « Faux » posait la main sur « Plus d'options », qui s'allumait 1,4 s : viser à côté d'un mot, pas dessous, quand
+  un autre bouton suit) ; une image de chargement restait : la 1re ancre était posée **après** l'attente du graphique
+  (qui détectait le graphique fantôme de la page de chargement). Helper `chargeSec(t, attendre)` : ancre a juste après
+  le clic, attente du résultat **et** de la disparition de « On fait de la science… », 300 ms, ancre b, les deux sur la
+  grille 30 i/s comme `coupe()`. Il reste une image de chargement devant la fiche produit (retard de x11grab) :
+  remplacée après le rendu par `freezeframes` (RETEX §90). Garder cette 2e passe : elle a trouvé ce que la 1re ne
+  pouvait pas voir.
+- **Outil corrigé** : `outils/montage/sous_titres.py` écrivait le saut de ligne ASS `\N` tel quel dans le `.srt`
+  (30 sous-titres du prototype l'affichaient) ; il écrit maintenant un vrai saut de ligne.
+- **SRT d'une vidéo habillée** : décaler de la miniature (`ffmpeg -itsoffset 2.5 -i st.srt -c copy video.srt`).
+- **Temps** (horloge murale) : lecture des consignes 15 min ; installation (pip, Whisper medium, image 0.65.9.2,
+  configuration) ≈ 10 min en parallèle de la relecture du texte ; génération 23 clips ≈ 3 min ; `temps.py` (Whisper
+  medium, 23 clips) ≈ 4 min ; trois `--debug` ≈ 1 min chacun ; prise 3 min ; rendu 5 min ; habillage + fin 3 min ;
+  QA 1 ≈ 10 min ; corrections + prise + rendu + habillage ≈ 15 min ; QA 2 en parallèle de la livraison.
+- **Reste imparfait** : « Somme de » entendu « Somme 2 » par Whisper (small et medium) : non régénéré (aucune preuve
+  d'une mauvaise prononciation, crédits plafonnés) ; textes anglais de la base d'exemple ; cellule Quantity surlignée
+  0,3 s (réplique 5).

@@ -1,0 +1,202 @@
+1
+00:00:03,100 --> 00:00:05,610
+Dans Metabase, chaque colonne a un type.
+
+2
+00:00:05,650 --> 00:00:08,290
+C’est lui qui décide des filtres proposés,
+
+3
+00:00:08,330 --> 00:00:12,120
+des calculs possibles, du graphique,
+et même de l’affichage.
+
+4
+00:00:12,860 --> 00:00:15,020
+En fait, une colonne a deux types :
+
+5
+00:00:15,060 --> 00:00:19,220
+son type de données et son type
+sémantique. Voyons-les tour à tour.
+
+6
+00:00:20,360 --> 00:00:23,240
+Le type de données vient de votre base :
+
+7
+00:00:23,280 --> 00:00:27,550
+texte, nombre, date, ou booléen,
+c’est-à-dire vrai ou faux.
+
+8
+00:00:27,990 --> 00:00:30,360
+Une icône le montre
+devant chaque colonne :
+
+9
+00:00:30,400 --> 00:00:33,490
+un dièse pour les nombres,
+un calendrier pour les dates.
+
+10
+00:00:33,930 --> 00:00:37,860
+Et il adapte le filtre.
+Sur un nombre, comme Total :
+
+11
+00:00:37,900 --> 00:00:40,990
+« Entre », avec un minimum et un maximum.
+
+12
+00:00:41,430 --> 00:00:45,440
+Sur une date : des raccourcis,
+comme les « 30 derniers jours ».
+
+13
+00:00:45,880 --> 00:00:48,500
+Sur un texte, comme l’e-mail d’un compte :
+
+14
+00:00:48,540 --> 00:00:51,720
+« Contient », « Commence par »,
+« Se termine par »…
+
+15
+00:00:52,280 --> 00:00:55,620
+Et sur un booléen :
+simplement « Vrai » ou « Faux ».
+
+16
+00:00:57,080 --> 00:00:59,570
+Le type de données décide
+aussi des calculs :
+
+17
+00:00:59,610 --> 00:01:02,490
+« Somme de » ne propose que
+des colonnes numériques.
+
+18
+00:01:03,480 --> 00:01:06,070
+Pour regrouper, une date se découpe :
+
+19
+00:01:06,110 --> 00:01:09,330
+par jour, par semaine,
+par mois, ou par année.
+
+20
+00:01:09,780 --> 00:01:12,790
+Et regroupée par mois,
+elle donne d’emblée une courbe.
+
+21
+00:01:14,670 --> 00:01:18,520
+Le type sémantique, lui,
+dit ce que contient la colonne :
+
+22
+00:01:18,560 --> 00:01:21,860
+un montant, un e-mail,
+une ville, un identifiant…
+
+23
+00:01:22,300 --> 00:01:26,950
+Il change l’affichage. Discount
+est une remise, donc un montant :
+
+24
+00:01:26,990 --> 00:01:28,960
+son en-tête porte le dollar.
+
+25
+00:01:29,600 --> 00:01:34,260
+Product ID est une clé étrangère :
+son en-tête l’indique au survol.
+
+26
+00:01:34,300 --> 00:01:38,960
+Ici, Metabase affiche le nom du produit,
+et un clic ouvre sa fiche.
+
+27
+00:01:40,900 --> 00:01:45,520
+Dans People, l’e-mail devient un lien,
+et la longitude s’écrit en degrés.
+
+28
+00:01:45,960 --> 00:01:47,480
+Et State est un État :
+
+29
+00:01:47,520 --> 00:01:51,880
+regroupez par State, et Metabase
+dessine directement la carte.
+
+30
+00:01:53,320 --> 00:01:56,100
+Mais Total, lui,
+n’a aucun type sémantique :
+
+31
+00:01:56,140 --> 00:01:59,180
+pas de dollar dans son en-tête.
+Corrigeons cela.
+
+32
+00:01:59,620 --> 00:02:03,530
+Les administrateurs le font dans
+« Métadonnées des tables » :
+
+33
+00:02:03,570 --> 00:02:05,210
+table Orders, champ Total.
+
+34
+00:02:05,650 --> 00:02:09,370
+Le type de données,
+DOUBLE PRECISION, vient de la base.
+
+35
+00:02:09,410 --> 00:02:12,720
+Le type sémantique, lui,
+se choisit : « Devise ».
+
+36
+00:02:13,460 --> 00:02:17,230
+Et une date stockée en texte ?
+Ce même écran sait la convertir :
+
+37
+00:02:17,270 --> 00:02:20,040
+« Convertir en un type de données spécifique ».
+
+38
+00:02:20,780 --> 00:02:21,910
+Retour aux commandes :
+
+39
+00:02:21,950 --> 00:02:24,830
+Total affiche maintenant le
+dollar, pour tout le monde.
+
+40
+00:02:26,270 --> 00:02:30,640
+En résumé : le type de données
+décide des filtres et des calculs ;
+
+41
+00:02:30,680 --> 00:02:34,640
+le type sémantique, de l’affichage,
+des liens et des cartes.
+
+42
+00:02:35,680 --> 00:02:38,660
+Si une option manque,
+ou qu’une valeur s’affiche mal,
+
+43
+00:02:38,700 --> 00:02:40,880
+regardez d’abord le type de la colonne.
+
