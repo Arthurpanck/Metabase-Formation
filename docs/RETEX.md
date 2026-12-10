@@ -4486,3 +4486,10 @@ tableaux de bord Metabase » (2:54), **sans nouvelle prise** : `projets/interact
   molle), alors que le même mot d'origine isolé était reconnu. Corrigé sans crédit en reprenant « Voici « Pilotage
   commercial ». » de la voix d'origine. Éviter d'ouvrir une réplique par un nom propre à plosive initiale.
 - Piège de shell : `cd X && a & b &` ne fait le `cd` que pour `a` ; dans une même commande, chemins absolus partout.
+- **QA indépendante** (Opus, effort high, sans les conclusions du monteur) : 0 bloquant, 4 à corriger, tous corrigés sans
+  synthèse : saut de curseur de la source pendant une phrase nouvelle (coupe dans le passage, le curseur au même endroit
+  de part et d'autre) ; `son_avant` à 0,35 s (0,2 tronquait encore « Voici ») ; un renvoi « toujours choisi » vers un geste
+  absent de la vidéo coupée (montrer le geste à l'ouverture avec sa voix d'origine) ; et **un claquement dans les
+  derniers échantillons de fichiers ElevenLabs** : `silencedetect` voit le claquement comme de la parole et ne trouve pas
+  de silence final, donc le clip est gardé jusqu'au bout. Détecter la fin de parole par fenêtres de 10 ms en ignorant les
+  bruits isolés de moins de 40 ms (`utile()` de `en_deux/monter.py`). À vérifier aussi dans `assembler_voix.py`.

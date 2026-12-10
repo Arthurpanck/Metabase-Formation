@@ -52,7 +52,9 @@ PANNEAUX = {
 }
 # démonstrations : (début image, fin image, son_avant)
 DEMOS = {
-    'd1': (41.25, 104.70, 0.20), 'd2': (124.15, 186.45, 0.20), 'd2etats': (187.00, 193.60, 0),
+    'd1': (41.25, 104.70, 0.35), 'd2': (124.15, 186.45, 0.35),   # son_avant 0,35 : QA A3 (« Voici », « Ce réglage »)
+    'd2etats': (187.00, 189.10, 0), 'd2etats_b': (189.95, 193.60, 0),   # coupé en deux : saut de curseur de la source (QA A1)
+    'texas': (241.70, 248.90, 0),   # vidéo 2 : clic sur le Texas, montré à l'ouverture (QA A4)
     'd3': (212.55, 271.60, 0.30), 'd4': (290.95, 360.35, 0.30), 'd5': (378.75, 414.00, 0.30),
     'd6': (432.35, 458.70, 0.25),
 }
@@ -65,17 +67,20 @@ def duree(p): return float(sh('ffprobe', '-v', 'error', '-show_entries', 'format
 
 
 def utile(p):
-    """(début, fin) de la parole dans un clip (silences de bord à −50 dB, comme assembler_voix.py)"""
-    out = sh('ffmpeg', '-v', 'info', '-i', p, '-af', 'silencedetect=n=-50dB:d=0.08', '-f', 'null', '-').decode() if False else \
-        subprocess.run(['ffmpeg', '-v', 'info', '-i', p, '-af', 'silencedetect=n=-50dB:d=0.08', '-f', 'null', '-'],
-                       capture_output=True, text=True).stderr
-    D = duree(p); a, b = 0.0, D
-    import re
-    st = [float(x) for x in re.findall(r'silence_start: ([\d.]+)', out)]
-    en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', out)]
-    if st and st[0] <= 0.01 and en: a = en[0]
-    if st and (len(en) < len(st) or en[-1] >= D - 0.02): b = st[-1]
-    return a, b
+    """(début, fin) de la parole dans un clip : fenêtres de 10 ms au-dessus de −50 dB, en ignorant les bruits isolés de
+    moins de 40 ms (claquement dans les derniers échantillons de deux clips ElevenLabs : QA A2 ; silencedetect le
+    prenait pour de la parole et gardait le clip jusqu'au bout)"""
+    import numpy as np
+    x = np.frombuffer(sh('ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'), np.float32)
+    n = 480; k = len(x) // n
+    e = 20 * np.log10(np.sqrt((x[:k * n].reshape(k, n) ** 2).mean(1)) + 1e-9) > -50
+    runs, i0 = [], None
+    for i, v in enumerate(list(e) + [False]):
+        if v and i0 is None: i0 = i
+        if not v and i0 is not None:
+            if i - i0 >= 4: runs.append((i0, i))
+            i0 = None
+    return runs[0][0] * 0.01, runs[-1][1] * 0.01
 
 
 def extraire():
@@ -91,7 +96,9 @@ def extraire():
         if not f.endswith('.mp3'): continue
         src = os.path.join(nd, f); a, b = utile(src)
         dst = os.path.join(CLIPS, 'n_' + f[:-4] + '.wav')
-        sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0, a - 0.03):.3f}', '-i', src, '-t', f'{b - a + 0.08:.3f}', '-ac', '1', '-ar', '48000', dst)
+        # fin à + 0,04 s (pas + 0,08) avec fondu de 20 ms : clic audible dans les derniers échantillons (QA A2)
+        sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{max(0, a - 0.03):.3f}', '-i', src, '-t', f'{b - a + 0.04:.3f}', '-ac', '1', '-ar', '48000',
+           '-af', 'areverse,afade=t=in:d=0.02,areverse', dst)
         print('nouvelle', f, f'{b - a:.2f} s')
     if os.path.exists(os.path.join(CLIPS, 'n_v2_ouverture.wav')):
         sh('ffmpeg', '-v', 'error', '-y', '-ss', f'{COUPE_V2:.3f}', '-i', os.path.join(CLIPS, 'n_v2_ouverture.wav'),
@@ -139,7 +146,7 @@ class Montage:
             db = d(bon)
             s['geler_apres'] = round(voix_bon_apres + db + 0.9, 3)
             self.S['superpositions'].append({'image': f'{BON}/p{bon[3:]}_bon.png',
-                                             'segment': sid, 'debut': round(D + 0.05, 3), 'fin': round(D + s['geler_apres'] + 0.3, 3),
+                                             'segment': sid, 'debut': round(D + 0.05, 3), 'fin': round(D + s['geler_apres'] - 0.05, 3),
                                              'fondu': 0.3})
         elif gel:
             s['geler_apres'] = gel
@@ -187,7 +194,8 @@ def specs():
     # fonction 2
     bloc_partie(M, None, 'p2', 'v1_p2')
     M.demo('d2', bon='bon2')
-    s = M.demo('d2etats', fondu=0.3, son=False, gel=max(0, d('n_v1_etats') + 0.9 - 6.6))
+    s = M.demo('d2etats', fondu=0.3, son=False, gel=0.5)
+    M.demo('d2etats_b', fondu=0, son=False, gel=max(0, 0.4 + d('n_v1_etats') + 0.9 - (2.1 + 0.5 + 3.65)))
     M.voix(s, 'n_v1_etats', 0.4)
     # fonction 3
     bloc_partie(M, None, 'p3', 'v1_p3')
@@ -215,15 +223,21 @@ def specs():
     M = Montage('projets/interactive-dashboards-in-depth/en_deux/video_2.mp4')
     m = {k: v - COUPE_V2 for k, v in T.get('v2_ouverture', {}).items()}
     t0 = 0.6; tb = t0 + d('voici') + 0.45; dv = d('n_v2_ouverture_b')
-    # « Voici « Pilotage commercial ». » + la question sur l'image du tableau de bord filtré sur TX (début de la démo d4),
-    # puis le plan dès « Deux étapes »
-    t_plan = tb + m.get('Deux', dv * 0.42) - 0.35
-    sid0 = M._id('img')
-    M.S['segments'].append({'id': sid0, 'image': f'{DIA}/ouverture_v2_tableau_de_bord.png', 'duree': round(t_plan + 0.4, 3), 'fondu': 0})
-    M.voix(sid0, 'voici', t0); M.voix(sid0, 'n_v2_ouverture_b', tb)
-    sid = M.images([('v2_plan_0.png', 0), ('v2_plan_1.png', tb + m.get('destination', dv * 0.6) - t_plan - 0.15),
-                    ('v2_plan_2.png', tb + m.get('carte', dv * 0.8) - t_plan - 0.15)],
-                   tb + dv - t_plan + 0.9, fondu_entree=0.4)
+    # « Voici « Pilotage commercial ». » sur la 1re image du passage 241,7-248,9 (QA A4 : le choix du Texas est MONTRÉ,
+    # avec sa voix d'origine « Je descends jusqu'à la carte et clique sur le Texas. Le filtre État passe au Texas. »),
+    # puis la question sur sa dernière image (« Meilleurs produits » filtré sur TX), puis le plan dès « Deux étapes »
+    ga = round(t0 + d('voici') + 0.5, 2)
+    a_t, b_t, _ = DEMOS['texas']; Dt = b_t - a_t
+    tq = ga + Dt + 0.5                                   # début de la question (local au segment)
+    gp = round(0.5 + m.get('Deux', dv * 0.42) - 0.35 + 0.4, 2)
+    sid0 = M._id('texas')
+    M.S['segments'].append({'id': sid0, 'source': SRC, 'debut': a_t, 'fin': b_t, 'son': True, 'fondu': 0,
+                            'geler_avant': ga, 'geler_apres': gp})
+    M.voix(sid0, 'voici', t0); M.voix(sid0, 'n_v2_ouverture_b', tq)
+    t_plan = ga + Dt + gp - 0.4                          # début du fondu vers le plan
+    sid = M.images([('v2_plan_0.png', 0), ('v2_plan_1.png', tq + m.get('destination', dv * 0.6) - t_plan - 0.15),
+                    ('v2_plan_2.png', tq + m.get('carte', dv * 0.8) - t_plan - 0.15)],
+                   tq + dv - t_plan + 0.9, fondu_entree=0.4)
     # étape 1
     bloc_partie(M, None, 'e1', 'v2_e1', nouvelle_avant='n_v2_etape1')
     M.demo('d4', bon='bon4')

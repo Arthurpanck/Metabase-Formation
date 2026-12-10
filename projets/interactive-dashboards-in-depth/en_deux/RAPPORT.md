@@ -10,7 +10,7 @@ les démonstrations sont reprises telles quelles, avec les ralentis, images fig�
 | Titre YouTube | **Explorer et filtrer un tableau de bord Metabase : clic et filtres liés** (70 car.) | **Naviguer entre tableaux de bord Metabase : de la liste à la fiche** (65 car.) |
 | Fichier | `16 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4` | `17 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4` |
 | Miniature (titre court) | « Explorer et filtrer / un tableau de bord » (`miniature_1.png`) | « Naviguer entre / tableaux de bord » (`miniature_2.png`) |
-| Durée habillée | **5:29** (329,2 s) | **2:54** (174,3 s) |
+| Durée habillée | **5:29** (328,8 s) | **3:01** (181,1 s) |
 | Sonie | −16,1 LUFS | −16,0 LUFS |
 | Fiche | `fiche_1.json` (rang 16) | `fiche_2.json` (rang 17) |
 
@@ -46,12 +46,12 @@ voix dans les silences (`silencedetect` −45 dB, Whisper medium mot à mot). To
 |---|---|---|
 | 0:00 (+2,5 s de miniature) | plan (nouveau) | **nouvelle** `v1_ouverture` |
 | fonction 1 | diapositives v1_p1 | 22,95-35,10 |
-| démo exploration | 41,25-104,70 (son dès 41,05) | son d'origine |
+| démo exploration | 41,25-104,70 (son dès 40,90) | son d'origine |
 | bon à savoir 1 | image 104,70 figée + bandeau | 35,20-40,75 |
 | fonction 2 | diapositives v1_p2 | 105,45-118,70 |
-| démo filtrage croisé | 124,15-186,45 (son dès 123,95) | son d'origine |
+| démo filtrage croisé | 124,15-186,45 (son dès 123,80) | son d'origine |
 | bon à savoir 2 | image 186,45 figée + bandeau | 118,70-123,65 |
-| carte des États | 187,00-193,60 (+ gel), son coupé | **nouvelle** `v1_etats` |
+| carte des États | 187,00-189,10 (+ 0,5 s figée) puis 189,95-193,60 (+ gel), son coupé ; coupe sur le saut de curseur de la source (QA A1) | **nouvelle** `v1_etats` |
 | fonction 3 | diapositives v1_p3 | 194,40-206,40 |
 | démo filtres liés | 212,55-271,60 (son dès 212,25) | son d'origine |
 | bon à savoir 3 | image 271,60 figée + bandeau | 206,40-212,00 |
@@ -63,7 +63,7 @@ voix dans les silences (`silencedetect` −45 dB, Whisper medium mot à mot). To
 **Vidéo 2**
 | Sortie | Image | Voix |
 |---|---|---|
-| ouverture | image 291,0 s (tableau de bord filtré sur TX), puis plan (nouveau) | 41,00-42,95 (« Voici « Pilotage commercial ». ») + **nouvelle** `v2_ouverture` à partir de « Comment ouvrir… » |
+| ouverture | 241,70-248,90 (1re image tenue 3,05 s, dernière tenue pendant la question : « Meilleurs produits » filtré sur TX), puis plan (nouveau) | 41,00-42,95 (« Voici « Pilotage commercial ». ») + son d'origine (« Je descends jusqu'à la carte et clique sur le Texas. Le filtre État passe au Texas. ») + **nouvelle** `v2_ouverture` à partir de « Comment ouvrir… » |
 | étape 1 | diapositives v2_e1 | **nouvelle** `v2_etape1` + 273,90-284,40 |
 | démo destination personnalisée | 290,95-360,35 (son dès 290,65) | son d'origine |
 | bon à savoir 4 | image 360,35 (onglet « Avis ») figée + bandeau | 284,40-290,35 |
@@ -97,36 +97,36 @@ Glossaire : `glossaire.py verifier script_nouveau.json storyboard_nouveau.json -
 **`v2_ouverture` : 1re phrase non utilisée.** Le « P » initial de « Pilotage » est mal prononcé : Whisper medium entend
 « Quillottage commercial » même avec 1 s de silence devant, alors que « Pilotage commercial » isolé de la voix d'origine
 est reconnu. Plutôt que de régénérer, la phrase est remplacée par « Voici « Pilotage commercial ». » de la voix d'origine
-(41,00-42,95) et le clip nouveau est pris à partir de « Comment ouvrir… ». Le Texas, qui n'est donc plus dit à
-l'ouverture, est visible (« État : TX ») et dit à 1:20 (« Le Texas est toujours choisi »). 46 caractères payés non utilisés.
+(41,00-42,95) et le clip nouveau est pris à partir de « Comment ouvrir… ». Entre les deux, le choix du Texas est **montré**
+avec sa voix d'origine (241,70-248,90, correction QA A4) : « Le Texas est toujours choisi » (1:28) renvoie donc à
+quelque chose de vu. 46 caractères payés non utilisés.
+
+## QA indépendante (sous-agent Opus 5.5, effort high, sans connaître mes conclusions) : `qa/QA.md`
+0 bloquant, 4 « à corriger », 11 mineurs. Corrigés sans nouvelle génération ElevenLabs :
+| Constat | Correction |
+|---|---|
+| A1 — V1 : le curseur saute deux fois pendant la phrase sur la carte des États (défaut de la source) | passage coupé en deux (187,00-189,10 + 0,5 s figée, puis 189,95-193,60) : le curseur est au même endroit de part et d'autre |
+| A2 — clic audible après « Pour finir, un bonus : » et « Deuxième étape : » | claquement dans les derniers échantillons des deux fichiers ElevenLabs, que `silencedetect` prenait pour de la parole : fin de parole détectée par fenêtres de 10 ms en ignorant les bruits < 40 ms, fondu de sortie de 20 ms |
+| A3 — 1re syllabe tronquée (« Voici », « Ce réglage ») | `son_avant` 0,20 → 0,35 s |
+| A4 — V2 : « Le Texas est toujours choisi » renvoie à un choix jamais montré | l'ouverture montre le clic sur le Texas (241,70-248,90, voix d'origine) |
+| M1 — bandeau « Bon à savoir » 0,3 s seul sur la diapositive suivante | le bandeau s'efface avant le fondu |
+| M9 — crête vraie −0,45 dBTP | limiteur à −1,5 dBFS : crête −1,1 / −2,3 dBFS |
+Laissés (mineurs) : M2 respiration de 0,9-1,0 s avant les démos ; M3 infobulle « Gizmo » sous le 2e « Bon à savoir » (le
+curseur est dessus dans la source) ; M4 ligne de tableau à moitié sous le bandeau ; M5 3,9 s sans voix après le retour
+par la carte de lien ; M6 libellés « Carte de lien » / « Cartes de lien » ; M7 « sans quitter le tableau de bord » alors
+que l'exploration ouvre une nouvelle question (on y revient par la flèche) ; M8 défauts hérités de la source (page vide
+52 s, éclair 61 s) ; M11 « Nouvembre » (Whisper).
 
 ## Contrôles
-- **Image** : planches à 1 image / 3 s des deux vidéos regardées (diapositives, démos, bandeaux, résumés) ; planches
-  d'habillage (miniature, 1re / dernière image utile, carte de fin) ; vignettes de miniature imposées (menu d'exploration
-  38,5 s ; panneau « Aller vers une destination personnalisée » 46,0 s).
+- **Image** : planches à 1 image / 3 s des deux vidéos ; planches des passages corrigés (ouverture de V2, carte des
+  États) ; planches d'habillage ; vignettes de miniature imposées (menu d'exploration 38,5 s ; panneau « Aller vers une
+  destination personnalisée » 46,0 s).
 - **Voix** (Whisper medium sur les vidéos finales) : tout le texte, dans l'ordre ; respiration de 0,9 à 1,6 s à chaque
-  jonction diapositive / démo (mesurée) ; aucun blanc de plus de 4 s (le plus long : 3,9 s, vidéo 2 vers 2:22, clic sur
-  la carte de lien puis chargement).
-- **Calage voix / gestes** : inchangé dans les démos (image et son de la même plage de la source ; `son_avant` ne fait
-  qu'avancer le son de 0,2-0,3 s sur le fondu d'entrée, pour ne pas couper la 1re syllabe).
-- **Sonie** : −16,1 / −16,0 LUFS (gain +0,4 / +0,8 dB, limiteur −1 dBFS) ; stéréo, 1920×1080, 30 i/s.
-- **Fin** : carte commune 1,70 / 1,69 s après la dernière parole (`habiller.py --mode contenu`), même fin de texte avant /
-  après (Whisper, ressemblance 1,0).
-
-## Écarts connus
-1. **Vidéo 1 : 5:29 au lieu de ≈ 4 min.** Les trois démos (≈ 3:10) sont gardées entières avec les ralentis de l'audit ; le
-   bonus pèse ≈ 45 s. Sans le bonus, ≈ 4:45. Le retirer = supprimer les segments `v1_bonus`/`d6` de `monter.py`.
-2. Vidéo 2 : la 1re phrase de l'ouverture vient de la voix d'origine (voir ci-dessus) ; « Texas » dit à 1:20 seulement.
-3. Vidéo 2 : la démo de l'étape 2 commence sur l'onglet « Ventes » de la fiche, la démo précédente finissait sur « Avis »
-   (une diapositive les sépare).
-4. Bandeau « Bon à savoir » posé sur l'image figée de fin de démo (5 à 6 s d'image fixe chacun).
-5. « Une condition : des colonnes reliées dans les données, ici la table des clients » passe toujours sur un plan qui ne
-   l'illustre pas (écart 2 de l'audit A1), désormais suivi du « Bon à savoir » des filtres liés.
-6. Hérités de R2 / A1 : Abilene du Kansas colorée sur la carte, données d'exemple en anglais, abréviation « TX »,
-   liste « Sélectionner un onglet » non ouverte, destination « URL » présentée mais pas démontrée, flou des transitions de
-   zoom, brefs éclairs de rechargement après « Sauvegarder ».
-7. Les diapositives de partie gardent la voix d'origine (« Première fonction… », « Deuxième fonction… ») ; les mots de la
-   voix (« fonction ») et de l'image (« FONCTION k ») concordent.
+  jonction ; aucun blanc de plus de 4 s.
+- **Calage voix / gestes** : inchangé dans les démos (image et son de la même plage de la source ; `son_avant` avance
+  seulement le son de 0,3-0,35 s sur le fondu d'entrée pour ne pas couper la 1re syllabe).
+- **Sonie** : −16,1 / −16,0 LUFS ; stéréo, 1920×1080, 30 i/s.
+- **Fin** : carte commune 1,7 s après la dernière parole (`habiller.py --mode contenu`), même fin de texte avant / après.
 
 ## Refaire
 ```bash
@@ -138,5 +138,4 @@ python3 $P/diapos.py && python3 $P/monter.py extraire && python3 $P/monter.py sp
 `outils/montage/remonter.py` : nouvelle option générique `son_avant` (le son d'un passage commence avant sa 1re image).
 
 ## Rôles
-Chef d'orchestre seul (Opus 5.5) : la vidéo était déjà rendue, découpée et auditée ; aucun sous-agent (l'analyse se
-réduisait à une transcription et des mesures, le texte nouveau tient en 8 répliques). Pas de QA indépendante.
+Chef d'orchestre (Opus 5.5) : analyse, texte, montage. QA indépendante : sous-agent Opus 5.5, effort high (325 k jetons, 13 min).

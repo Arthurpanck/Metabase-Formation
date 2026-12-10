@@ -29,7 +29,7 @@
   {
    "id": "img05",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_plan_4.png",
-   "duree": 3.67,
+   "duree": 3.53,
    "fondu": 0.3
   },
   {
@@ -63,7 +63,7 @@
    "fin": 104.7,
    "son": true,
    "fondu": 0.4,
-   "son_avant": 0.2,
+   "son_avant": 0.35,
    "geler_apres": 6.8
   },
   {
@@ -97,43 +97,53 @@
    "fin": 186.45,
    "son": true,
    "fondu": 0.4,
-   "son_avant": 0.2,
+   "son_avant": 0.35,
    "geler_apres": 6.2
   },
   {
    "id": "d2etats16",
    "source": "travail/en_deux/livree.mp4",
    "debut": 187.0,
-   "fin": 193.6,
+   "fin": 189.1,
    "son": false,
-   "fondu": 0.3
+   "fondu": 0.3,
+   "geler_apres": 0.5
   },
   {
-   "id": "img17",
+   "id": "d2etats_b17",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 189.95,
+   "fin": 193.6,
+   "son": false,
+   "fondu": 0,
+   "geler_apres": 0.5100000000000007
+  },
+  {
+   "id": "img18",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_p3_tete.png",
    "duree": 3.17,
    "fondu": 0.4
   },
   {
-   "id": "img18",
+   "id": "img19",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_p3_aquoi.png",
    "duree": 4.22,
    "fondu": 0.3
   },
   {
-   "id": "img19",
+   "id": "img20",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_p3_quand.png",
    "duree": 3.1,
    "fondu": 0.3
   },
   {
-   "id": "img20",
+   "id": "img21",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_p3_ou.png",
    "duree": 4.36,
    "fondu": 0.3
   },
   {
-   "id": "d321",
+   "id": "d322",
    "source": "travail/en_deux/livree.mp4",
    "debut": 212.55,
    "fin": 271.6,
@@ -143,25 +153,25 @@
    "geler_apres": 6.85
   },
   {
-   "id": "img22",
+   "id": "img23",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_bonus_tete.png",
-   "duree": 5.285,
+   "duree": 4.95,
    "fondu": 0.4
   },
   {
-   "id": "img23",
+   "id": "img24",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_bonus_aquoi.png",
    "duree": 3.3,
    "fondu": 0.3
   },
   {
-   "id": "img24",
+   "id": "img25",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_bonus_quand.png",
    "duree": 7.6,
    "fondu": 0.3
   },
   {
-   "id": "d625",
+   "id": "d626",
    "source": "travail/en_deux/livree.mp4",
    "debut": 432.35,
    "fin": 458.7,
@@ -171,37 +181,37 @@
    "geler_apres": 5.7
   },
   {
-   "id": "img26",
+   "id": "img27",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_resume_0.png",
    "duree": 1.99,
    "fondu": 0.4
   },
   {
-   "id": "img27",
+   "id": "img28",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_resume_1.png",
    "duree": 1.74,
    "fondu": 0.3
   },
   {
-   "id": "img28",
+   "id": "img29",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_resume_2.png",
    "duree": 1.58,
    "fondu": 0.3
   },
   {
-   "id": "img29",
+   "id": "img30",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_resume_3.png",
    "duree": 4.39,
    "fondu": 0.3
   },
   {
-   "id": "img30",
+   "id": "img31",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_resume_4.png",
    "duree": 3.2,
    "fondu": 0.3
   },
   {
-   "id": "img31",
+   "id": "img32",
    "image": "projets/interactive-dashboards-in-depth/en_deux/diapos/v1_resume_suite.png",
    "duree": 4.45,
    "fondu": 0.3
@@ -240,47 +250,47 @@
   },
   {
    "clip": "travail/en_deux/clips/p3.wav",
-   "segment": "img17",
+   "segment": "img18",
    "t": 0.65
   },
   {
    "clip": "travail/en_deux/clips/bon3.wav",
-   "segment": "d321",
+   "segment": "d322",
    "t": 59.4
   },
   {
    "clip": "travail/en_deux/clips/n_v1_bonus.wav",
-   "segment": "img22",
+   "segment": "img23",
    "t": 0.65
   },
   {
    "clip": "travail/en_deux/clips/b6.wav",
-   "segment": "img22",
-   "t": 2.835
+   "segment": "img23",
+   "t": 2.5
   },
   {
    "clip": "travail/en_deux/clips/b6q.wav",
-   "segment": "img22",
-   "t": 7.785
+   "segment": "img23",
+   "t": 7.45
   },
   {
    "clip": "travail/en_deux/clips/bon6.wav",
-   "segment": "d625",
+   "segment": "d626",
    "t": 26.7
   },
   {
    "clip": "travail/en_deux/clips/res1.wav",
-   "segment": "img26",
+   "segment": "img27",
    "t": 0.5
   },
   {
    "clip": "travail/en_deux/clips/res2.wav",
-   "segment": "img26",
+   "segment": "img27",
    "t": 8.15
   },
   {
    "clip": "travail/en_deux/clips/fin.wav",
-   "segment": "img26",
+   "segment": "img27",
    "t": 11.5
   }
  ],
@@ -289,28 +299,28 @@
    "image": "projets/interactive-dashboards-in-depth/cartes/p1_bon.png",
    "segment": "d110",
    "debut": 63.5,
-   "fin": 70.55,
+   "fin": 70.2,
    "fondu": 0.3
   },
   {
    "image": "projets/interactive-dashboards-in-depth/cartes/p2_bon.png",
    "segment": "d215",
    "debut": 62.35,
-   "fin": 68.8,
+   "fin": 68.45,
    "fondu": 0.3
   },
   {
    "image": "projets/interactive-dashboards-in-depth/cartes/p3_bon.png",
-   "segment": "d321",
+   "segment": "d322",
    "debut": 59.1,
-   "fin": 66.2,
+   "fin": 65.85,
    "fondu": 0.3
   },
   {
    "image": "projets/interactive-dashboards-in-depth/cartes/p6_bon.png",
-   "segment": "d625",
+   "segment": "d626",
    "debut": 26.4,
-   "fin": 32.35,
+   "fin": 32.0,
    "fondu": 0.3
   }
  ]
