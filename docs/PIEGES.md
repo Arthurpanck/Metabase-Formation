@@ -976,3 +976,20 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Infobulles de graphique dès que le curseur traverse un graphique | survol ECharts ; un `<style>` injecté est bloqué par la CSP de Metabase | style en ligne `pointer-events: none !important` sur `[_echarts_instance_]` et `[aria-label="Légende"]`, via `MutationObserver` (RETEX §94) |
 | 2 dernières secondes vides (fond uni) d'une vidéo qui finit sur le contenu | `montage.fondu_fin` par défaut = durée − 2,9 s | `"fondu_fin": [99, 100]` |
 | `habiller.py --mode contenu` fige une image antérieure au dernier geste | le curseur ne compte pas comme mouvement | `--mode remplacer --coupe <fin>` puis `ajouter_fin.py --depuis-carte` |
+
+## Ajouts v73 (création « La carte arborescente dans Metabase », prototype sous-titré, Metabase 0.65.9.2, RETEX §93)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Clic sur le libellé « Carte arborescente » du sélecteur sans effet | le libellé n'est pas le bouton | `getByRole('button', {name: 'treemap icon'})` (idem `pie icon`) |
+| Aucune infobulle sur la carte arborescente en `--debug`, de grandes infobulles noires en prise | infobulles absentes en headless ; en fenêtré, elles n'apparaissent que sur les **petits rectangles sans libellé** et listent **tout le groupe** | juger les survols sur la prise (ou un Playwright `headless: false` sous Xvfb) ; conduire le curseur **par-dessous la carte** ou par les bandeaux des parents ; survoler un grand rectangle libellé ne montre rien |
+| Clic sur le bandeau « Premium » qui tombe sur une infobulle | le trajet en arc du curseur traverse de petits rectangles : l'infobulle du groupe recouvre la cible | passer d'abord sous la carte (y ≈ 836 px CSS) puis monter sur le bandeau |
+| Infobulle géante sur la part « Autre » d'un camembert | elle liste tous les éléments regroupés | survoler la légende « Autre » |
+| Clic sur un rectangle : zoom au lieu du menu d'exploration | vue d'ensemble : un clic zoome sur le **parent** ; le menu (« Voir ces enregistrements »…) ne s'ouvre qu'**à l'intérieur** d'un zoom ; retour : `getByRole('button', {name: '<parent>'})` (« ← Premium ») | le montrer tel quel |
+| Changer l'ordre des regroupements sans repasser par l'éditeur | — | réglages, onglet « Données » : `getByRole('textbox', {name: 'Sélectionnez un champ'}).first()` puis `getByRole('option', {name: 'Account → Country'})` : les deux niveaux s'inversent |
+| `glossaire.py --ecran` bloque « Autre », « Catégories parentes », « Feuilles » pourtant visibles | texte SVG du graphique et pastilles de section absents de l'arbre d'accessibilité | reformuler sans « » |
+| Pourcentages « 63.6684% » alors que les montants sont au format français | la carte arborescente 0.65.9.2 ne suit pas `custom-formatting` pour ses % (issue #86840) | écart à noter ; ne pas le masquer |
+| Prototype coupé avant la dernière réplique | phrase ajoutée, `montage.duree` resté à l'ancienne valeur | `outils_projet/montage.py` réécrit `duree` et `fondu_fin` depuis `storyboard.json` |
+| Sous-titre « … menu habituel » puis « : » seul sur la 2ᵉ ligne ; libellé cité coupé « « \NVisualisation » » (bloquant au vérificateur) | `textwrap` coupe à toute espace | espaces insécables entre « et » et devant « : ; ? ! » avant la coupe, rendues normales ensuite (`ecrire_script.py` du projet) |
+| Infobulles de groupe traversées en fin de vidéo malgré des cibles sur les bandeaux | `moveTo` trace un arc : vers la **gauche**, il plonge vers le bas (dans les petits rectangles) | enchaîner les survols vers la droite, ou passer par le panneau ; contrôle : pixels sombres (max RGB < 75) > 1,5 % à 2 i/s |
+| `W(n, /etats-unis/)` introuvable avec la voix | Whisper découpe « États -Unis », « d 'exemple » et garde la ponctuation | joindre les mots en retirant la ponctuation et en recollant « - » / « ' » (`W()` de `projets/carte-arborescente/scenes.js`) ; motifs à racine courte (`/resum/` pour « Résumé ») |
+| `habiller.py --titre "Carte\narborescente"` : `TypeError` dans `couper_titre` | `\n` littéral passé par bash | laisser la coupure automatique (`--titre "Carte arborescente"`) |

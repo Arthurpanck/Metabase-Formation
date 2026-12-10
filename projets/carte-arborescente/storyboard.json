@@ -1,0 +1,306 @@
+{
+ "source": null,
+ "creation": true,
+ "titre": "La carte arborescente dans Metabase",
+ "_doc": "Création originale (pas de vidéo d'origine), prototype sans voix. t/fin = créneau ESTIMÉ de chaque réplique (14,5 car./s ou durée mini des gestes) ; plan = ce que montre l'écran. scenes.js cale chaque geste sur ces créneaux (T, W). Écrit par outils_projet/ecrire_script.py depuis phrases.py.",
+ "duree": 215.99,
+ "phrases": [
+  {
+   "id": 1,
+   "scene": "accroche",
+   "t": 1.0,
+   "fin": 6.38,
+   "fin_parole": 6.38,
+   "texte": "D'où viennent nos revenus d'abonnement ? De quelle formule, et de quels pays ?",
+   "plan": "page d'accueil, curseur au repos"
+  },
+  {
+   "id": 2,
+   "scene": "accroche",
+   "t": 6.88,
+   "fin": 14.33,
+   "fin_parole": 14.33,
+   "texte": "Trois formules, plus de cent trente pays : un travail pour la carte arborescente. Construisons-la pas à pas.",
+   "plan": "le curseur part vers « Nouveau » à la fin"
+  },
+  {
+   "id": 3,
+   "scene": "construction",
+   "t": 15.23,
+   "fin": 21.43,
+   "fin_parole": 20.61,
+   "texte": "« Nouveau », « Question », puis la table « Invoices » de la base d'exemple : les factures.",
+   "plan": "Nouveau › Question › Sample Database › Invoices"
+  },
+  {
+   "id": 4,
+   "scene": "construction",
+   "t": 21.93,
+   "fin": 27.03,
+   "fin_parole": 27.03,
+   "texte": "Dans « Résumer », je choisis une somme : celle de « Payment », le montant facturé.",
+   "plan": "Choisissez une fonction ou une métrique › Somme de ... › Payment"
+  },
+  {
+   "id": 5,
+   "scene": "construction",
+   "t": 27.53,
+   "fin": 30.5,
+   "fin_parole": 30.5,
+   "texte": "Je regroupe d'abord par « Plan », la formule…",
+   "plan": "Choisissez une colonne pour regrouper par › Plan"
+  },
+  {
+   "id": 6,
+   "scene": "construction",
+   "t": 31.0,
+   "fin": 34.8,
+   "fin_parole": 34.44,
+   "texte": "…puis par pays : dans « Account », la colonne « Country ».",
+   "plan": "+ › Account (déplier) › Country"
+  },
+  {
+   "id": 7,
+   "scene": "construction",
+   "t": 35.3,
+   "fin": 42.4,
+   "fin_parole": 42.4,
+   "texte": "L'ordre compte : le premier regroupement fera les grands blocs, le second les rectangles à l'intérieur.",
+   "plan": "survol des pastilles Plan puis Account → Country"
+  },
+  {
+   "id": 8,
+   "scene": "construction",
+   "t": 42.9,
+   "fin": 44.76,
+   "fin_parole": 44.76,
+   "texte": "Je clique sur « Visualiser ».",
+   "plan": "Visualiser"
+  },
+  {
+   "id": 9,
+   "scene": "probleme",
+   "t": 45.66,
+   "fin": 51.32,
+   "fin_parole": 51.32,
+   "texte": "Metabase propose des barres : plus de cent trente pays, trois couleurs… Illisible.",
+   "plan": "barres groupées (209 lignes), survol de l'axe des pays"
+  },
+  {
+   "id": 10,
+   "scene": "probleme",
+   "t": 51.82,
+   "fin": 55.61,
+   "fin_parole": 55.61,
+   "texte": "Un camembert, alors ? Je l'essaie dans « Visualisation ».",
+   "plan": "Visualisation › Camembert"
+  },
+  {
+   "id": 11,
+   "scene": "probleme",
+   "t": 56.11,
+   "fin": 62.46,
+   "fin_parole": 62.46,
+   "texte": "Il regroupe tous les petits pays dans une seule part grise : plus d'un tiers du total, noyé.",
+   "plan": "survol de la part grise « Autre » (36,46 %)"
+  },
+  {
+   "id": 12,
+   "scene": "probleme",
+   "t": 62.96,
+   "fin": 66.61,
+   "fin_parole": 66.61,
+   "texte": "Je choisis donc « Carte arborescente », puis « Terminé ».",
+   "plan": "Carte arborescente › Terminé"
+  },
+  {
+   "id": 13,
+   "scene": "lecture",
+   "t": 67.51,
+   "fin": 73.03,
+   "fin_parole": 73.03,
+   "texte": "Chaque rectangle a une surface proportionnelle à son montant. En haut, le total.",
+   "plan": "survol d'un grand rectangle puis de « Total 6 704 097,2 »"
+  },
+  {
+   "id": 14,
+   "scene": "lecture",
+   "t": 73.53,
+   "fin": 82.08,
+   "fin_parole": 82.08,
+   "texte": "Les grands blocs sont les formules : « Basic » pèse près des deux tiers, « Business » un tiers, et « Premium », à peine trois pour cent.",
+   "plan": "survol des bandeaux Basic, Business, Premium"
+  },
+  {
+   "id": 15,
+   "scene": "lecture",
+   "t": 82.58,
+   "fin": 89.75,
+   "fin_parole": 89.75,
+   "texte": "À l'intérieur, les pays, du plus gros au plus petit : les États-Unis, la Roumanie, l'Italie, le Mexique…",
+   "plan": "survol US, RO, IT, MX dans Basic"
+  },
+  {
+   "id": 16,
+   "scene": "lecture",
+   "t": 90.25,
+   "fin": 93.98,
+   "fin_parole": 93.98,
+   "texte": "Sur chaque rectangle, le montant, et sa part du total.",
+   "plan": "survol de la valeur et du % de US"
+  },
+  {
+   "id": 17,
+   "scene": "lecture",
+   "t": 94.48,
+   "fin": 99.51,
+   "fin_parole": 99.51,
+   "texte": "D'un coup d'œil : la composition du tout, et les plus gros contributeurs.",
+   "plan": "survol de US"
+  },
+  {
+   "id": 18,
+   "scene": "lecture",
+   "t": 100.01,
+   "fin": 106.08,
+   "fin_parole": 106.08,
+   "texte": "Les petits pays n'ont pas de libellé : au survol, une infobulle détaille tout le groupe.",
+   "plan": "survol d'un petit rectangle de Basic : infobulle « Basic » (tous les pays, montant, % du groupe), puis sortie par le bas"
+  },
+  {
+   "id": 19,
+   "scene": "exploration",
+   "t": 106.98,
+   "fin": 113.81,
+   "fin_parole": 113.81,
+   "texte": "Le bandeau « Premium » est trop fin pour être lu ? Je clique dessus : la carte zoome sur cette formule.",
+   "plan": "clic sur le bandeau Premium → vue Premium seule"
+  },
+  {
+   "id": 20,
+   "scene": "exploration",
+   "t": 114.31,
+   "fin": 121.62,
+   "fin_parole": 121.62,
+   "texte": "Les pourcentages portent maintenant sur « Premium » seul. Surprise : le Guatemala passe devant les États-Unis.",
+   "plan": "survol de l'en-tête Premium, puis GT, puis US"
+  },
+  {
+   "id": 21,
+   "scene": "exploration",
+   "t": 122.12,
+   "fin": 128.74,
+   "fin_parole": 128.74,
+   "texte": "Un clic sur un pays ouvre le menu habituel : voir les enregistrements, filtrer par cette valeur…",
+   "plan": "clic sur GT → menu (Voir ces enregistrements, Zoom avant : Pays, Filtrer par cette valeur) ; survol ; Échap"
+  },
+  {
+   "id": 22,
+   "scene": "exploration",
+   "t": 129.24,
+   "fin": 133.1,
+   "fin_parole": 133.1,
+   "texte": "La flèche, en haut à gauche, ramène à la vue d'ensemble.",
+   "plan": "clic sur ← Premium"
+  },
+  {
+   "id": 23,
+   "scene": "reglages",
+   "t": 134.0,
+   "fin": 137.79,
+   "fin_parole": 137.79,
+   "texte": "Côté réglages : l'engrenage, à côté de « Visualisation ».",
+   "plan": "clic sur l'engrenage"
+  },
+  {
+   "id": 24,
+   "scene": "reglages",
+   "t": 138.29,
+   "fin": 145.88,
+   "fin_parole": 145.88,
+   "texte": "Onglet « Données » : « Regroupement », « Sous-regroupement », « Valeur ». Chaque formule a sa couleur, modifiable ici.",
+   "plan": "survol Regroupement, Sous-regroupement, Valeur, pastille de Premium"
+  },
+  {
+   "id": 25,
+   "scene": "reglages",
+   "t": 146.38,
+   "fin": 150.52,
+   "fin_parole": 150.52,
+   "texte": "Et l'ordre compte vraiment : si je mets les pays en premier…",
+   "plan": "Regroupement › Account → Country"
+  },
+  {
+   "id": 26,
+   "scene": "reglages",
+   "t": 151.02,
+   "fin": 157.42,
+   "fin_parole": 157.09,
+   "texte": "…j'obtiens plus de cent blocs multicolores, impossibles à comparer. Je reviens à « Plan ».",
+   "plan": "survol de la carte multicolore ; Regroupement › Plan"
+  },
+  {
+   "id": 27,
+   "scene": "reglages",
+   "t": 157.92,
+   "fin": 164.47,
+   "fin_parole": 164.47,
+   "texte": "Onglet « Affichage » : libellés et valeurs, pour les catégories parentes comme pour les feuilles.",
+   "plan": "onglet Affichage, survol des quatre interrupteurs"
+  },
+  {
+   "id": 28,
+   "scene": "reglages",
+   "t": 164.97,
+   "fin": 172.07,
+   "fin_parole": 172.07,
+   "texte": "Je masque les valeurs des feuilles : il ne reste que le nom des pays. Je les réaffiche, puis « Terminé ».",
+   "plan": "clic sur « Afficher les valeurs des feuilles » (off), puis de nouveau (on) ; Terminé"
+  },
+  {
+   "id": 29,
+   "scene": "limites",
+   "t": 172.97,
+   "fin": 179.66,
+   "fin_parole": 179.66,
+   "texte": "Quelques limites à connaître. Deux niveaux au maximum : un regroupement, et un sous-regroupement.",
+   "plan": "carte arborescente, curseur sur un bandeau"
+  },
+  {
+   "id": 30,
+   "scene": "limites",
+   "t": 180.16,
+   "fin": 187.89,
+   "fin_parole": 187.89,
+   "texte": "Les valeurs négatives, une perte par exemple, sont retirées ; seul un petit triangle d'avertissement le signale.",
+   "plan": "carte arborescente"
+  },
+  {
+   "id": 31,
+   "scene": "limites",
+   "t": 188.39,
+   "fin": 197.97,
+   "fin_parole": 197.97,
+   "texte": "Et l'œil juge mieux une longueur qu'une surface : pour comparer des valeurs proches, des barres ; pour trois ou quatre parts, un camembert.",
+   "plan": "carte arborescente"
+  },
+  {
+   "id": 32,
+   "scene": "conclusion",
+   "t": 198.87,
+   "fin": 208.25,
+   "fin_parole": 208.25,
+   "texte": "En résumé : la carte arborescente montre la part de chaque élément dans un tout, sur deux niveaux, même avec des dizaines de catégories.",
+   "plan": "vue d'ensemble"
+  },
+  {
+   "id": 33,
+   "scene": "conclusion",
+   "t": 208.75,
+   "fin": 213.99,
+   "fin_parole": 213.99,
+   "texte": "Pensez-y dès qu'un camembert déborde, ou que vos barres n'en finissent plus.",
+   "plan": "vue d'ensemble"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "titre": "La carte arborescente dans Metabase",
+ "_creation": "création originale (déc. 2026), prototype sous-titré sans voix : le tempo vient des créneaux estimés de storyboard.json",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/",
+ "utilisateur": {
+  "prenom": "Claire",
+  "nom": "Moreau",
+  "email_prefixe": "claire.moreau"
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 195.47,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "cartes": [],
+  "zooms": [
+   [
+    18.57,
+    19.37,
+    39.06,
+    39.86,
+    640,
+    380,
+    1.25
+   ],
+   [
+    126.53,
+    127.33,
+    138.7,
+    139.4,
+    420,
+    380,
+    1.6
+   ],
+   [
+    145.33,
+    146.13,
+    153.68,
+    154.38,
+    420,
+    330,
+    1.6
+   ]
+  ],
+  "ecart_ancres_min": 0.02,
+  "fondu_fin": [
+   196.47,
+   197.47
+  ]
+ }
+}

@@ -4510,3 +4510,58 @@ sur l'icône « T » après le crayon, curseur cachant une icône de type, zone 
 **Intégration** : `videos_fr_entreprise/integration/ajouter_visualiser_debutant17.py` (Débutant 17 → 26 deviennent
 18 → 27, vidéo suivante de la 16, renvois, `pourquoi.json`, `renommages.json`, `titres_miniatures.json`), puis
 `maj_durees.py`, `generer_docs.py`, `controles.py` ; libellés « Débutant NN » de RETOUCHES.md recalés à la main.
+
+## 93. Création « La carte arborescente dans Metabase » : prototype sous-titré, sans voix (10 décembre 2026)
+
+**Demande** : valider le concept (script et exemple) d'une nouvelle vidéo sur la carte arborescente (treemap) **avant
+tout doublage** : prototype réel (interface FR rejouée, Xvfb, moteur.js), au tempo d'une future voix, sous-titres FR
+incrustés, aucun crédit ElevenLabs. Projet `projets/carte-arborescente/` (README, CONCEPTION.md), Metabase **v0.65.9.2**
+(nouvelle image `mirror.gcr.io` ; `i18n/actuel` mis à jour), prototype 3:44,5, 33 phrases, 52 sous-titres.
+Chef d'orchestre seul (Opus 5.5) ; un seul sous-agent, de lecture web (documentation metabase.com, release 63, issues).
+
+**Méthode (nouvelle pour une création sans voix)**
+- **Recherche dans le vrai Metabase avant d'écrire** : 9 sondes Playwright courtes (`travail/carte-arborescente/sonde*`),
+  dont une en fenêtré sous Xvfb (seule à montrer les infobulles). Faits établis : disponible en édition libre, une
+  métrique et une ou deux dimensions, clic = zoom sur le parent, menu d'exploration seulement dans le zoom, réglages
+  « Données » (regroupement modifiable par liste) et « Affichage » (4 interrupteurs), valeurs négatives retirées avec un
+  triangle d'avertissement, pourcentages non localisés.
+- **Exemple choisi à l'écran** : 6 regroupements essayés par API puis en capture (catégorie × fournisseur, source × État,
+  État seul, formule × pays, pays × formule). Sur la base d'exemple, Orders est trop « plat » (catégories et produits
+  presque égaux : une mosaïque régulière) ; **Invoices, somme de Payment par Plan puis Account → Country** donne trois
+  blocs très inégaux (64/33/3 %), une longue traîne de 134 pays et une découverte au zoom (le Guatemala en tête de
+  Premium). L'ordre inversé (134 blocs multicolores) sert de **piège montré en direct** dans les réglages.
+- **Tempo sans voix** : `phrases.py` → `ecrire_script.py` estime chaque créneau (texte lu / 14,5 car./s, ou durée mini
+  des gestes) ; `scenes.js` cale les gestes sur `T(n)` et `W(n, /mot/)`, mot estimé **au prorata des caractères** dans
+  le créneau. Les mêmes fonctions liront les instants réels quand la voix existera (méthode « voix d'abord », §89).
+  Les sous-titres sont calés sur les mêmes créneaux : le prototype se lit au rythme de la future voix.
+- **Contrôle** : planche d'une image au milieu de chaque réplique (33 images) en plus des planches toutes les 3 s.
+
+**Ce qui a coûté** : trois prises (2ᵉ : le clic sur le bandeau Premium tombait sur une infobulle ; 3ᵉ : infobulles de
+passage en fin de vidéo et « Ctrl+clic pour ouvrir dans un nouvel onglet » sur la pastille de table), quatre rendus de
+≈ 6 min 40 (le 4ᵉ pour une durée de montage restée à l'ancienne valeur). Durée totale ≈ 1 h 15 (17:02 → 18:15 UTC).
+
+**Reste imparfait** : une infobulle de groupe ≈ 1 s pendant un trajet (phrase 15) ; pourcentages au format anglais ;
+codes pays ISO à l'écran ; habillage (miniature, fin) non fait : c'est un prototype. Pièges : PIEGES « Ajouts v73 ».
+
+### 93 bis. Version doublée enchaînée sur le prototype (même session, 10 décembre 2026)
+
+Sur décision de la session parente (exemple, place et format validés pour l'utilisateur), la vidéo a été doublée et
+habillée dans la foulée, avec un **plafond de 3 000 crédits ElevenLabs**.
+- **Tenir un plafond** : script resserré avant toute génération (2 960 → 2 779 caractères envoyés, mêmes idées), test
+  d'une réplique, puis les 32 autres, **aucune régénération** : les 4 répliques douteuses à Whisper `medium` (« Omblet
+  affichage », « T'en saisis », « J'ai choisi », « Metabaïs ») étaient justes à `large-v3`. Recouper avec un 2ᵉ modèle
+  avant de payer une régénération. Compteur : 120 202 → 122 866 (+2 664, partagé et différé).
+- **Du prototype à la voix sans réécrire le scénario** : `T()` et `W()` lisent `temps.json` / `mots.json` s'ils existent,
+  sinon les créneaux estimés. `W()` joint les mots Whisper de la fenêtre de la réplique (ponctuation retirée, « -Unis » et
+  « 'exemple » recollés) pour accepter un motif de plusieurs mots ; motifs à racine courte (`/resum/`, `/bar/`, `/filtr/`,
+  `/libelle/`) car Whisper écrit « Résumé », « bars », « filtrés », « libellé ».
+- **Densité des gestes** : à la vitesse réelle de la voix (≈ 15 car./s), quatre clics de menu en trois secondes ont pris
+  jusqu'à 2,1 s de retard ; arrêt réduit à 0,25 s pour les menus enchaînés (option `arret` de `clic()`), durée mini de la
+  phrase suivante augmentée (`temps.py` espace les répliques de max(voix + écart, durée mini des gestes)).
+- **Infobulles de la carte arborescente** : un trajet en arc **vers la gauche** plonge vers le bas (formule de
+  `moveTo`) et traverse les petits rectangles ; ne se déplacer que vers la droite, par les bandeaux des parents, ou par le
+  panneau de réglages. Contrôle automatique : part des pixels sombres (max RGB < 75) > 1,5 % à 2 i/s sur toute la vidéo.
+- Habillage : `habiller.py --mode contenu --vignette 84` (vignette de la carte entière plutôt que l'image choisie
+  automatiquement), puis `ajouter_fin.py --depuis-carte` ; décalage des sous-titres mesuré à 2,5 s (`silencedetect`).
+  `--titre "Carte\narborescente"` passé depuis bash plante `couper_titre` (`\n` littéral) : laisser la coupure automatique.
+- Temps : ≈ 1 h 05 de plus (18:10 → 19:15 UTC), dont deux prises et deux rendus doublés.
