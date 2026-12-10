@@ -4437,3 +4437,27 @@ conflits rename/rename sur presque toute la playlist et des renvois faux même l
   une passe s'est trompée.
 - Pour la prochaine fois : quand plusieurs sessions touchent la même playlist, leur demander de **ne pas renuméroter**
   (seulement remplacer leur vidéo et décrire le déplacement voulu) et faire la renumérotation une seule fois à la fusion.
+
+## 93. Création « Ranger et partager son travail dans Metabase » : aperçu sous-titré, point de vue non administrateur (10 décembre 2026)
+- Demande : un aperçu **sans voix** (sous-titres seuls) avant toute génération ElevenLabs, pour valider le propos.
+  Aucune vidéo existante ne couvrait les droits du point de vue d'un **utilisateur** (la vidéo « Groupes et
+  autorisations » montre l'administrateur).
+- **Sous-titres = tempo.** Sans voix, `plan.py` fixe la durée de chaque sous-titre (0,5 s + 1 s / 16,5 caractères,
+  durée mini par ligne, 0,2 s d'écart) et écrit `temps.json` ; `motion.py` et `scenes.js` lisent les mêmes instants.
+  Pour doubler ensuite : réécrire en répliques et recaler sur la voix (« voix d'abord »).
+- **Prise non administrateur** : `config.utilisateur = {"admin": false, "groupes": ["Ventes"]}` suffit avec
+  `nouvel_utilisateur.py`. Les droits de collection (graphe) sont posés par `preparer_donnees.py` ; « Tous les
+  utilisateurs » doit être à **Aucun accès** partout, sinon le compte voit tout et la démonstration tombe.
+- Ce qu'un non-administrateur voit réellement (0.65.9.1) : collection en **Voir** → pas de cases à cocher, menu
+  « Ajouter aux favoris » / « Dupliquer » seulement, sélecteur « Sélectionner cette collection » grisé ; en **Gérer** →
+  « Épingler ceci », « Déplacer », « Déplacer vers la corbeille » ; « Ajouter au tableau de bord » depuis une question
+  perso ne propose **que** la collection personnelle ; déplacer une question dans un tableau de bord ouvre son mode
+  édition (« Sauvegarder ») ; carte d'une collection interdite : « Désolé, vous n'avez pas l'autorisation de voir cette
+  carte. » ; bouton « Part » → « Copier le lien » / « Exporter en PDF » (pas de lien public) ; bandeau d'abonnement
+  « Les destinataires verront ces données exactement comme vous les voyez, quels que soient leurs droits. »
+- Pièges de scénario : la salutation de l'accueil est **aléatoire** (« Salut, Camille », « Ça va, Camille ? ») → attendre
+  `/Camille/` ; la fenêtre « Déplacer » a un titre différent depuis la page d'une question (« Où souhaitez-vous
+  enregistrer ceci ? ») → viser `getByRole('dialog').last()` ; « Déplacer » est ambigu dans les menus → `exact: true` ;
+  « To » / « Subject » du panneau d'abonnement ne sont pas traduits → remplacés à l'affichage.
+- Le tirage `latest` de l'image a buté sur le quota (429) : la version épinglée `mirror.gcr.io/metabase/metabase:v0.65.9.1`
+  est passée.

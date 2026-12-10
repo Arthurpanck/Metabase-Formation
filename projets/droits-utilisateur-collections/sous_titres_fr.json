@@ -1,0 +1,280 @@
+{
+ "_temps": "sous-titres (aperçu sans voix, ils donnent le tempo)",
+ "sous_titres": [
+  [
+   4.2,
+   8.58,
+   "Dans Metabase, on ne règle pas les droits question par question."
+  ],
+  [
+   8.78,
+   14.31,
+   "Chaque question, tableau de bord, modèle ou métrique est rangé dans une collection…"
+  ],
+  [
+   14.51,
+   18.22,
+   "… et c'est la collection qui décide qui peut le voir."
+  ],
+  [
+   18.42,
+   24.07,
+   "Pour chaque collection, l'administrateur donne à votre groupe un de ces trois accès :"
+  ],
+  [
+   24.27,
+   27.74,
+   "Gérer : vous créez, modifiez, déplacez et rangez."
+  ],
+  [
+   27.94,
+   32.2,
+   "Voir : vous consultez et pouvez dupliquer, mais rien modifier."
+  ],
+  [
+   32.4,
+   36.42,
+   "Aucun accès : la collection n'apparaît même pas pour vous."
+  ],
+  [
+   36.62,
+   39.96,
+   "Vous, vous choisissez où ranger. Trois étages :"
+  ],
+  [
+   40.16,
+   45.39,
+   "votre collection personnelle, que vous seul voyez (avec les administrateurs) ;"
+  ],
+  [
+   45.59,
+   49.73,
+   "la collection de votre équipe, partagée avec votre service ;"
+  ],
+  [
+   49.93,
+   54.49,
+   "les collections communes, souvent en lecture seule pour la plupart."
+  ],
+  [
+   54.69,
+   60.34,
+   "Le bon réflexe : on prépare en privé, puis on déplace vers l'équipe quand c'est prêt."
+  ],
+  [
+   60.54,
+   66.07,
+   "Voyons-le en vrai avec Camille, du service Ventes (elle n'est pas administratrice)."
+  ],
+  [
+   66.27,
+   72.47,
+   "Sa barre latérale : sa collection personnelle, « Rapports de direction » et « Équipe Ventes »."
+  ],
+  [
+   72.67,
+   78.02,
+   "Pas de collection Finance : Camille n'y a aucun accès, elle ne la voit donc pas."
+  ],
+  [
+   78.22,
+   81.93,
+   "Dans « Rapports de direction », elle a l'accès Voir :"
+  ],
+  [
+   82.13,
+   87.9,
+   "pas de cases à cocher, et le menu se limite à « Ajouter aux favoris » et « Dupliquer »."
+  ],
+  [
+   88.1,
+   91.39,
+   "Dans « Équipe Ventes », elle a l'accès Gérer :"
+  ],
+  [
+   91.59,
+   96.15,
+   "elle peut « Épingler ceci », « Déplacer » ou mettre à la corbeille."
+  ],
+  [
+   96.35,
+   102.3,
+   "Camille veut voir « Commandes par canal » en anneau, sans rien changer pour ses collègues."
+  ],
+  [
+   102.5,
+   105.9,
+   "Elle change la visualisation…"
+  ],
+  [
+   106.1,
+   108.66,
+   "… puis clique sur « Sauvegarder »."
+  ],
+  [
+   108.86,
+   113.73,
+   "Attention : Metabase coche d'office « Remplacer la question d'origine »."
+  ],
+  [
+   113.93,
+   117.46,
+   "Cela changerait la question pour tout le service !"
+  ],
+  [
+   117.66,
+   121.73,
+   "Elle choisit « Enregistrer en tant que nouvelle question »,"
+  ],
+  [
+   121.93,
+   124.73,
+   "lui donne un nom…"
+  ],
+  [
+   124.93,
+   127.33,
+   "… et choisit où la ranger."
+  ],
+  [
+   127.53,
+   133.79,
+   "« Rapports de direction » ne peut pas être choisie : avec l'accès Voir, on n'y enregistre rien."
+  ],
+  [
+   133.99,
+   138.98,
+   "Ce sera sa collection personnelle : un essai que personne d'autre ne voit."
+  ],
+  [
+   139.18,
+   144.46,
+   "Tant qu'une question est dans votre collection personnelle, elle reste privée :"
+  ],
+  [
+   144.66,
+   148.74,
+   "elle ne peut aller que sur vos tableaux de bord personnels."
+  ],
+  [
+   148.94,
+   156.05,
+   "Pour la partager, déplacez-la dans la collection de l'équipe, ou directement dans un de ses tableaux de bord."
+  ],
+  [
+   156.25,
+   161.84,
+   "La preuve : « Ajouter au tableau de bord » ne propose que sa collection personnelle."
+  ],
+  [
+   162.04,
+   165.04,
+   "Camille choisit donc « Déplacer »…"
+  ],
+  [
+   165.24,
+   169.74,
+   "… « Équipe Ventes », puis le tableau de bord « Suivi des ventes »."
+  ],
+  [
+   169.94,
+   174.62,
+   "Enregistrée dans le tableau de bord, la question en prend les droits."
+  ],
+  [
+   174.82,
+   178.95,
+   "Elle sauvegarde : tout le service Ventes la voit maintenant."
+  ],
+  [
+   179.15,
+   184.68,
+   "Piège n° 1 : un tableau de bord qui mélange des questions de plusieurs collections."
+  ],
+  [
+   184.88,
+   189.87,
+   "Qui n'a pas accès à l'une d'elles voit un cadenas à la place du graphique."
+  ],
+  [
+   190.07,
+   193.67,
+   "C'est ce que voit Camille dans « Point mensuel » :"
+  ],
+  [
+   193.87,
+   198.92,
+   "la question des taxes est rangée dans Finance, Camille ne peut pas la voir."
+  ],
+  [
+   199.12,
+   205.55,
+   "La parade : enregistrer les questions dans le tableau de bord, ou dans la même collection que lui."
+  ],
+  [
+   205.75,
+   210.01,
+   "Piège n° 2 : croire qu'un lien rend un tableau de bord public."
+  ],
+  [
+   210.21,
+   216.77,
+   "« Copier le lien » donne une adresse interne : seuls ceux qui ont accès à la collection l'ouvriront."
+  ],
+  [
+   216.97,
+   221.47,
+   "Les liens publics, sans compte, sont réservés aux administrateurs."
+  ],
+  [
+   221.67,
+   224.42,
+   "Piège n° 3 : l'abonnement par e-mail."
+  ],
+  [
+   224.62,
+   230.63,
+   "Les destinataires verront les données exactement comme vous, quels que soient leurs droits."
+  ],
+  [
+   230.83,
+   235.39,
+   "Même prudence avec un export PDF ou Excel : vérifiez à qui il part."
+  ],
+  [
+   235.59,
+   237.39,
+   "À retenir :"
+  ],
+  [
+   237.59,
+   241.42,
+   "1. Brouillons et essais : votre collection personnelle."
+  ],
+  [
+   241.62,
+   247.22,
+   "2. Une question partagée à modifier : « Enregistrer en tant que nouvelle question »."
+  ],
+  [
+   247.42,
+   252.82,
+   "3. Pour partager : déplacez dans la collection ou le tableau de bord de l'équipe."
+  ],
+  [
+   253.02,
+   257.95,
+   "4. Abonnement, export, lien : les destinataires voient ce que vous voyez."
+  ],
+  [
+   258.15,
+   262.1,
+   "Modèles et métriques suivent exactement les mêmes règles."
+  ],
+  [
+   262.3,
+   267.05,
+   "Besoin d'un autre accès ? Demandez-le à votre administrateur Metabase."
+  ]
+ ]
+}
