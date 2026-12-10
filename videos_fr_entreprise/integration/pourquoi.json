@@ -40,8 +40,6 @@
  "sankey-charts": "Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »).",
  "new-in-metabase-59-boxplot-charts": "Type de graphique spécialisé : distribution.",
  "graphiques-trompeurs-et-axes": "Clôt la playlist : esprit critique sur tout ce qui a été construit (doubles axes, axes tronqués, moyennes, paradoxe de Simpson), puis les réglages d'axes dans l'interface.",
- "new-in-metabase-55-new-ways-to-visualize": "Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question.",
- "interactive-dashboards-in-depth": "Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »).",
  "events-and-timelines": "Du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux, avant la vidéo de clôture sur l'esprit critique.",
  "how-metabase-works-with-your-database": "Fondations : SQL boîte noire, synchro, cache, et la différence entre modèle (vue dans Metabase) et transformation (vraie table dans la base).",
  "intro-to-the-sql-editor": "Point de départ du bloc SQL ; renvoie à « Paramètres et filtres SQL ».",
@@ -74,5 +72,11 @@
  "new-in-metabase-59-transforms": "Détaille la première brique du Studio.",
  "new-in-metabase-64-transform-indexes-lookback-windows-and-more": "Réglages fins des transformations.",
  "new-in-metabase-59-library": "Dernière brique : publier les tables fiables pour tous.",
- "une-question-plusieurs-vues": "Juste après Enregistrer une question dans un tableau de bord : même mode édition, et une question peut s'afficher de plusieurs façons sans être dupliquée ; avant les filtres de tableau de bord."
+ "une-question-plusieurs-vues": "Juste après Enregistrer une question dans un tableau de bord : même mode édition, et une question peut s'afficher de plusieurs façons sans être dupliquée ; avant les filtres de tableau de bord.",
+ "types-de-colonnes": "Juste après Filtrer et Résumer : explique pourquoi leurs options changent d'une colonne à l'autre (type de données, type sémantique) ; prépare l'import CSV, où Metabase devine le type des colonnes.",
+ "droits-utilisateur-collections": "Clôt le bloc « partager » (export, abonnement, alerte) : qui voit quoi selon la collection où l'on range ; réutilise l'enregistrement dans un tableau de bord.",
+ "carte-arborescente": "Type de graphique spécialisé de la famille « composition » (annoncée dans « Choisir le bon graphique ») : quand le camembert déborde et que les barres n'en finissent plus. Après le Sankey, autre graphique spécialisé ; ne demande que Résumer (une somme, deux regroupements) et la lecture des familles de graphiques.",
+ "combiner-series-sans-sql": "Après les visualisations spécialisées : réunir sur un tableau de bord deux questions (répartition empilée + total en courbe), ou le faire dans une seule question, avant de rendre les tableaux de bord interactifs.",
+ "interactive-dashboards-explorer-filtrer": "Tableaux de bord avancés, côté lecture : creuser un chiffre au clic (exploration), piloter la page depuis un graphique (filtrage croisé), des filtres cohérents (filtres liés) ; reprend « Comportement au clic ».",
+ "interactive-dashboards-naviguer": "Tableaux de bord avancés, côté construction : relier une liste à une fiche détaillée (destination personnalisée, onglet, valeurs transmises) et revenir (carte de lien), après avoir appris à explorer et filtrer."
 }

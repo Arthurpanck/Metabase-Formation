@@ -162,16 +162,46 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
 - **L'Intermédiaire 15 n'est pas modifiée** : elle reste en place jusqu'à son remplacement par une vidéo « combiner des
   séries » (autre session) ; l'entonnoir est abandonné.
 
+## Productions du 10 décembre 2026 (soir) : six vidéos en playlist, deux remplacées
+
+Toutes en voix Clémence (ElevenLabs `eleven_v4`), habillées (miniature d'ouverture, carte et fin animée communes),
+QA indépendante faite ; script [`integration/integrer_productions_2026-12-10.py`](integration/integrer_productions_2026-12-10.py)
+(vidéos et miniatures renumérotées, « Vidéo suivante conseillée » des voisines, renvois, prérequis, `pourquoi.json`,
+`renommages.json`, `_refontes/titres_miniatures.json`).
+
+- **Débutant 06** « Types de colonnes dans Metabase : type de données et type sémantique » (2:45, création,
+  [`projets/types-de-colonnes/`](../projets/types-de-colonnes/README.md)) : juste après Filtrer et Résumer, dont elle
+  explique pourquoi les options changent d'une colonne à l'autre ; prépare l'import CSV (06 → 07).
+- **Débutant 24** « Collections et droits Metabase : ranger et partager son travail » (2:58, création, point de vue
+  utilisateur, `projets/droits-utilisateur-collections/`) : clôt le bloc « partager » après l'Alerte ; Documents → 25.
+- **Intermédiaire 14** « Carte arborescente dans Metabase : la part de chaque élément d'un tout » (3:21, création,
+  [`projets/carte-arborescente/`](../projets/carte-arborescente/README.md)) : après Sankey ; Boîte à moustaches → 15.
+- **Intermédiaire 16** « Répartition et total sur un même graphique Metabase, sans SQL » (4:06, création,
+  `projets/combiner-series-sans-sql/`) **remplace** « Combiner des graphiques dans un tableau de bord Metabase » :
+  barres empilées par catégorie + courbe du total sur l'axe de droite, par « Visualiser autrement » puis par SumIf et
+  Distinct dans une seule question. L'ancienne vidéo est retirée (sa 1re partie est la Débutant 18 « Visualiser
+  autrement », l'entonnoir est abandonné).
+- **Intermédiaire 17 et 18** « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » (5:29) et
+  « Naviguer entre tableaux de bord Metabase : de la liste à la fiche » (3:01) **remplacent** « Tableaux de bord
+  interactifs Metabase : explorer, filtrer, naviguer », coupée en deux par remontage (sans nouvelle prise, 8 courtes
+  répliques nouvelles ; `projets/interactive-dashboards-in-depth/en_deux/RAPPORT.md`).
+- Événements → 19, Graphiques trompeurs → 20. Débutant 29 vidéos, Intermédiaire 20, Avancé 12 : **61 vidéos**.
+- **Intermédiaire 06** « Jointure sur une expression personnalisée dans Metabase » remplacée par le remontage sans la
+  démonstration de la constante « 1 = 1 » (commit deab66e, `montage.coupes`), rehabillé.
+- Crédits ElevenLabs de la soirée : ≈ 2 780 (carte arborescente) + ≈ 3 610 (répartition et total) + ≈ 680
+  (interactifs) + ≈ 2 140 (types de colonnes) + ≈ 2 290 (collections et droits) ; compteur à ≈ 125 000 / 131 000,
+  réinitialisation le 17 décembre 2026.
+
 ## Playlists
 
-Les 57 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 61 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 27 | 93:34 |
-| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 18 | 75:41 |
+| [1-debutant/](1-debutant/) | Débutant | 29 | 99:16 |
+| [2-intermediaire/](2-intermediaire/) | Intermédiaire | 20 | 81:18 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
 Les anciens noms (`… - FR (doublage Clémence).mp4`) figurent dans le tableau de PLAYLISTS.md ; [RETOUCHES.md](RETOUCHES.md)
@@ -210,11 +240,11 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | Avant (`videos_fr/`) | Après (retouche) | Fichier actuel |
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
-| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [15 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/15%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [19 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/19%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [18 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/18%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
-| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [16 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/16%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Améliorations des visualisations | Figer les lignes et séparer les séries | [12 - Tableaux et graphiques lisibles dans Metabase - 2 réglages d'affichage](1-debutant/12%20-%20Tableaux%20et%20graphiques%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) |
+| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [16 - Répartition et total sur un même graphique Metabase, sans SQL](2-intermediaire/16%20-%20R%C3%A9partition%20et%20total%20sur%20un%20m%C3%AAme%20graphique%20Metabase,%20sans%20SQL.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [20 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/20%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [19 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/19%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
+| Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [17 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/17%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Améliorations des visualisations | Figer les lignes et séparer les séries | [13 - Tableaux et graphiques lisibles dans Metabase - 2 réglages d'affichage](1-debutant/13%20-%20Tableaux%20et%20graphiques%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) |
 
 ## Contrôles faits
 

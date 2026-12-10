@@ -345,15 +345,6 @@
    "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
   },
   {
-   "fichier": "2-intermediaire/21 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
-   "playlist": "Intermédiaire",
-   "titre": "Combiner des graphiques dans un tableau de bord Metabase",
-   "titre_miniature": "Combiner des graphiques",
-   "playlist_miniature": "Intermédiaire",
-   "habiller": false,
-   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
-  },
-  {
    "fichier": "2-intermediaire/22 - Comportement au clic dans Metabase - filtrer tout le tableau de bord.mp4",
    "playlist": "Intermédiaire",
    "titre": "Comportement au clic dans Metabase : filtrer tout le tableau de bord",
@@ -549,6 +540,60 @@
    "vignette": 19.97,
    "habiller": false,
    "note": "Habillée le 10/12/2026 depuis travail/une-question-plusieurs-vues/video.mp4 (--mode remplacer --coupe 56.93 : en mode contenu, l'image figée était celle d'avant le dernier geste du curseur), puis ajouter_fin.py --depuis-carte ; ne pas rehabiller."
+  },
+  {
+   "fichier": "1-debutant/06 - Types de colonnes dans Metabase - type de données et type sémantique.mp4",
+   "playlist": "Débutant",
+   "titre": "Types de colonnes dans Metabase : type de données et type sémantique",
+   "titre_miniature": "Les types\nde colonnes",
+   "playlist_miniature": "Débutant",
+   "habiller": false,
+   "note": "Habillée par la session de production (miniature 2,5 s, carte et fin animée communes) ; ne pas rehabiller."
+  },
+  {
+   "fichier": "1-debutant/24 - Collections et droits Metabase - ranger et partager son travail.mp4",
+   "playlist": "Débutant",
+   "titre": "Collections et droits Metabase : ranger et partager son travail",
+   "titre_miniature": "Ranger et partager\nson travail",
+   "playlist_miniature": "Débutant",
+   "habiller": false,
+   "note": "Habillée par la session de production ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/14 - Carte arborescente dans Metabase - la part de chaque élément d'un tout.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Carte arborescente dans Metabase : la part de chaque élément d'un tout",
+   "titre_miniature": "Carte arborescente",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Habillée par la session de production (habiller.py --mode contenu puis ajouter_fin.py --depuis-carte) ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/16 - Répartition et total sur un même graphique Metabase, sans SQL.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Répartition et total sur un même graphique Metabase, sans SQL",
+   "titre_miniature": "Répartition + total\nsur un même graphique",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Habillée par la session de production ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/17 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Explorer et filtrer un tableau de bord Metabase : clic et filtres liés",
+   "titre_miniature": "Explorer et filtrer\nun tableau de bord",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Remontée et habillée par la session « interactifs en deux » ; ne pas rehabiller."
+  },
+  {
+   "fichier": "2-intermediaire/18 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4",
+   "playlist": "Intermédiaire",
+   "titre": "Naviguer entre tableaux de bord Metabase : de la liste à la fiche",
+   "titre_miniature": "Naviguer entre\ntableaux de bord",
+   "playlist_miniature": "Intermédiaire",
+   "habiller": false,
+   "note": "Remontée et habillée par la session « interactifs en deux » ; ne pas rehabiller."
   }
  ]
 }
