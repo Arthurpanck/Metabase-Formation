@@ -50,11 +50,11 @@ P = [
      "Both questions are lined up on the month, but customers are stacked on the bars.", None),
     (15, 2, 7, "Plutôt que le type « Combiné », qui choisirait seul la courbe, j'ouvre les « Paramètres » : chaque série a ses réglages.",
      "Rather than the Combo type, which picks the line itself, I open Settings: each series has its own settings.", None),
-    (16, 2, 8, "Pour les clients : bleu foncé, « Type d'affichage » en courbe, en pointillés, et l'axe à droite.",
+    (16, 2, 8, "Pour les clients : du bleu, « Type d'affichage » en courbe, en pointillés, et l'axe à droite.",
      "For customers: dark blue, Display type line, dashed, and the axis on the right.", None),
     (17, 2, 5, "Les barres restent empilées, et la courbe a sa propre échelle, à droite.",
      "The bars stay stacked, and the line has its own scale on the right.", None),
-    (18, 2, 9, "Les séries portent le nom de la question : je les raccourcis.",
+    (18, 2, 9, "Les séries portent le nom de la question : je raccourcis ces noms.",
      "Series are named after the question: I shorten them.", None),
     (19, 2, 8, "Onglet « Axes » : je nomme l'axe de gauche, chiffre d'affaires, et celui de droite, nombre de clients.",
      "Axes tab: I label the left axis revenue and the right axis number of customers.", None),
@@ -67,7 +67,7 @@ P = [
      "En décembre, l'infobulle donne les quatre catégories et les trois cent soixante clients du mois."),
     (23, 2, 6, "Une condition : les deux questions doivent être regroupées sur la même période, ici, par mois. Sinon, le graphique est faux.",
      "One condition: both questions must be grouped by the same period, here the month. Otherwise the chart is wrong.", None),
-    (24, 2, 5, "Et un filtre du tableau de bord se relie à chacune des deux questions.",
+    (24, 2, 5, "Et un filtre du tableau de bord doit être relié à chacune des deux questions.",
      "And a dashboard filter has to be connected to each of the two questions.", None),
     # 3. Méthode 2 : une seule question
     (25, 3, 7, "Deuxième façon, pour en faire une question à part entière : la catégorie passe du regroupement aux métriques.",
@@ -153,7 +153,7 @@ json.dump({"_temps": "storyboard", "_doc": "sous-titres incrustés du prototype 
 # centre x, centre y en px CSS, facteur) -> [entrée début, entrée fin, sortie début, sortie fin, cx, cy, f]
 # (pas de zoom sur le graphique combiné : il couperait le haut de l'infobulle de décembre ; QA du prototype)
 ZOOMS = [
-    (16, -0.25, 18, 'fin', 1000, 560, 1.2),    # réglages des séries dans le visualiseur (bas du panneau visible)
+    (16, -0.25, 17, 'fin', 1000, 560, 1.2),    # réglages des séries dans le visualiseur (bas du panneau visible)
     (27, 0.2, 28, 'fin', 390, 700, 1.5),       # éditeur d'expression : SumIf
     (29, 1.2, 29, 'fin', 780, 680, 1.5),       # éditeur d'expression : Distinct
 ]

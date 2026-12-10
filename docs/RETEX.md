@@ -4533,3 +4533,17 @@ contrastée, voix Clémence `eleven_v4` (API REST), plafond 4 000 crédits.
 - Palette des séries de Metabase 0.65 : pas de gris foncé (gris très clairs seulement) → bleu foncé `#227FD2`.
 - **Fondu de fin** de `composer.py` (défaut `DUR − 2,9 s`) commencé avant la dernière parole : `montage.fondu_fin`
   = `[999, 1000]` puis habillage `--mode contenu` (rappel du piège v72, retombé dedans : un 2e rendu de 6 min).
+- **QA indépendante** (sous-agent Opus 5.5 `high`, ≈ 8 min, 92 actions) : « À CORRIGER », 0 bloquant, 5 moyens, tous corrigés
+  par une 4e prise + 3 répliques régénérées (≈ 230 caractères) :
+  1. survol de la légende « Clients p… » du visualiseur tombé à côté : `posTexte` trouvait d'abord le **titre de la
+     carte derrière la fenêtre** → chercher dans le cadre de `dlg()` ;
+  2. « Metabase ne trace même pas cette deuxième métrique » dit pendant le survol d'une **légende** (Widget grisait les
+     autres catégories : faux sens) → survol du titre automatique « … et Valeurs distinctes de Client … » ;
+  3. réplique 16 (couleur, courbe, pointillés, droite en 5 s) : gestes jusqu'à 2 s en retard (deux défilements et
+     1 s minimum par clic) → un seul défilement et option `court` de `clic()` (trajet ≥ 0,35 s, arrêt 0,25 s) pour les
+     boutons voisins d'un même panneau ;
+  4. « un filtre se relie à chacune des deux questions » laissait croire à un lien automatique → « doit être relié » ;
+  5. zoom qui coupait le champ en cours de renommage → zoom arrêté à la fin de la réplique 17.
+  Mineurs corrigés dans la foulée : « bleu foncé » → « du bleu » (#227FD2 est un bleu moyen), « je les raccourcis »
+  entendu « je vais raccourcir » → « je raccourcis ces noms ». Gardés en écarts : « Combiné » cité sans infobulle
+  (icône seule), 1-2 images de chargement aux coupes, titre automatique « métriques 5 par … » de Metabase.

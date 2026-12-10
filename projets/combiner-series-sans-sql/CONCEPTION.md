@@ -1,7 +1,8 @@
 # Conception : « Répartition et total sur un même graphique Metabase, sans SQL »
 
-Création originale (10 décembre 2026), Metabase **v0.65.9.2** FR. Statut : **prototype sans voix** (sous-titres
-incrustés, tempo estimé). Aucune génération ElevenLabs n'a été faite.
+Création originale (10 décembre 2026), Metabase **v0.65.9.2** FR. Statut : **version finale doublée livrée** (voir README) ; le prototype sans voix
+(1re version du texte, 39 répliques) reste dans `apercu/`. Décisions de la session chef d'orchestre : A puis C,
+≈ 3 min 45 visées (7-8 fusionnées, 37 retirée), courbe contrastée, libellés anglais de la base d'exemple acceptés.
 
 ## Le besoin (cas réel de l'utilisateur, transposé)
 Un graphique par mois : **barres empilées** = un indicateur **réparti par type** (jours d'absence par taux : 50 % …

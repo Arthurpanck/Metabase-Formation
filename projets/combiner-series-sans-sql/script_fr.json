@@ -74,7 +74,7 @@
   {
    "id": 16,
    "t": 88.42,
-   "texte": "Pour les clients : bleu foncé, « Type d'affichage » en courbe, en pointillés, et l'axe à droite."
+   "texte": "Pour les clients : du bleu, « Type d'affichage » en courbe, en pointillés, et l'axe à droite."
   },
   {
    "id": 17,
@@ -84,7 +84,7 @@
   {
    "id": 18,
    "t": 100.3,
-   "texte": "Les séries portent le nom de la question : je les raccourcis."
+   "texte": "Les séries portent le nom de la question : je raccourcis ces noms."
   },
   {
    "id": 19,
@@ -115,78 +115,78 @@
   {
    "id": 24,
    "t": 140.85,
-   "texte": "Et un filtre du tableau de bord se relie à chacune des deux questions."
+   "texte": "Et un filtre du tableau de bord doit être relié à chacune des deux questions."
   },
   {
    "id": 25,
-   "t": 145.59,
+   "t": 146.24,
    "texte": "Deuxième façon, pour en faire une question à part entière : la catégorie passe du regroupement aux métriques."
   },
   {
    "id": 26,
-   "t": 152.64,
+   "t": 153.29,
    "texte": "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme."
   },
   {
    "id": 27,
-   "t": 157.6,
+   "t": 158.25,
    "texte": "Nouvelle métrique, « Expression personnalisée » : SumIf, la somme du total si la catégorie vaut Doohickey.",
    "texte_oral": "Nouvelle métrique, « Expression personnalisée » : seum if, la somme du total si la catégorie vaut Doohickey."
   },
   {
    "id": 28,
-   "t": 167.2,
+   "t": 167.85,
    "texte": "Je la nomme Doohickey, et de même pour Gadget, Gizmo et Widget."
   },
   {
    "id": 29,
-   "t": 173.41,
+   "t": 174.06,
    "texte": "Puis le nombre de clients : Distinct de « Client », nommé Clients.",
    "texte_oral": "Puis le nombre de clients : distinnkte de « Client », nommé Clients."
   },
   {
    "id": 30,
-   "t": 181.31,
+   "t": 181.97,
    "texte": "Je visualise : une colonne par catégorie, plus les clients, par mois seulement."
   },
   {
    "id": 31,
-   "t": 186.94,
+   "t": 187.6,
    "texte": "L'empilement de la question est conservé : les clients s'empilent aussi, en fine tranche au sommet."
   },
   {
    "id": 32,
-   "t": 193.06,
+   "t": 193.72,
    "texte": "Et en empilant, Metabase ne sépare plus les axes. Dans les réglages, onglet « Données », je règle la série Clients :"
   },
   {
    "id": 33,
-   "t": 201.2,
+   "t": 201.86,
    "texte": "courbe, pointillés, et l'axe à droite."
   },
   {
    "id": 34,
-   "t": 206.55,
+   "t": 207.22,
    "texte": "Même graphique, dans une seule question. La limite : une expression par catégorie, à compléter si une catégorie s'ajoute."
   },
   {
    "id": 35,
-   "t": 215.4,
+   "t": 216.07,
    "texte": "Deux unités différentes : c'est le cas où un second axe est légitime."
   },
   {
    "id": 36,
-   "t": 220.34,
+   "t": 221.01,
    "texte": "Mais nommez toujours les deux axes, et distinguez la courbe des barres : une autre forme, un autre style."
   },
   {
    "id": 38,
-   "t": 227.15,
+   "t": 227.82,
    "texte": "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire."
   },
   {
    "id": 39,
-   "t": 232.92,
+   "t": 233.59,
    "texte": "Sinon : « Visualiser autrement » sur un tableau de bord, ou une expression par catégorie dans une seule question."
   }
  ]

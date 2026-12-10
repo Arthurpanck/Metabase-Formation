@@ -119,12 +119,12 @@
   ],
   [
    104.4,
-   109.83,
-   "Pour les clients : bleu foncé, « Type d'affichage » en courbe, en pointillés,"
+   109.63,
+   "Pour les clients : du bleu, « Type d'affichage » en courbe, en pointillés,"
   ],
   [
-   109.83,
-   111.1,
+   109.63,
+   110.9,
    "et l'axe à droite."
   ],
   [
@@ -134,8 +134,8 @@
   ],
   [
    118.5,
-   122.87,
-   "Les séries portent le nom de la question : je les raccourcis."
+   123.2,
+   "Les séries portent le nom de la question : je raccourcis ces noms."
   ],
   [
    128.0,
@@ -174,119 +174,119 @@
   ],
   [
    165.07,
-   170.03,
-   "Et un filtre du tableau de bord se relie à chacune des deux questions."
+   170.5,
+   "Et un filtre du tableau de bord doit être relié à chacune des deux questions."
   ],
   [
-   171.07,
-   175.2,
+   171.5,
+   175.63,
    "Deuxième façon, pour en faire une question à part entière :"
   ],
   [
-   175.2,
-   178.63,
+   175.63,
+   179.07,
    "la catégorie passe du regroupement aux métriques."
   ],
   [
-   179.13,
-   184.37,
+   179.57,
+   184.8,
    "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme."
   ],
   [
-   184.87,
-   188.8,
+   185.3,
+   189.23,
    "Nouvelle métrique, « Expression personnalisée » : SumIf,",
    "haut"
   ],
   [
-   188.8,
-   192.23,
+   189.23,
+   192.67,
    "la somme du total si la catégorie vaut Doohickey.",
    "haut"
   ],
   [
-   196.37,
-   200.87,
+   196.8,
+   201.3,
    "Je la nomme Doohickey, et de même pour Gadget, Gizmo et Widget.",
    "haut"
   ],
   [
-   203.87,
-   208.57,
+   204.3,
+   209.0,
    "Puis le nombre de clients : Distinct de « Client », nommé Clients.",
    "haut"
   ],
   [
-   213.37,
-   218.93,
+   213.8,
+   219.37,
    "Je visualise : une colonne par catégorie, plus les clients, par mois seulement."
   ],
   [
-   219.87,
-   224.94,
+   220.3,
+   225.37,
    "L'empilement de la question est conservé : les clients s'empilent aussi,"
   ],
   [
-   224.94,
-   226.77,
+   225.37,
+   227.2,
    "en fine tranche au sommet."
   ],
   [
-   227.27,
-   232.02,
+   227.7,
+   232.45,
    "Et en empilant, Metabase ne sépare plus les axes. Dans les réglages,",
    "haut"
   ],
   [
-   232.02,
-   235.3,
+   232.45,
+   235.73,
    "onglet « Données », je règle la série Clients :",
    "haut"
   ],
   [
-   235.8,
-   238.63,
+   236.23,
+   239.07,
    "courbe, pointillés, et l'axe à droite.",
    "haut"
   ],
   [
-   242.3,
-   248.02,
+   242.73,
+   248.45,
    "Même graphique, dans une seule question. La limite : une expression par catégorie,"
   ],
   [
-   248.02,
-   250.67,
+   248.45,
+   251.1,
    "à compléter si une catégorie s'ajoute."
   ],
   [
-   251.67,
-   256.57,
+   252.1,
+   257.0,
    "Deux unités différentes : c'est le cas où un second axe est légitime."
   ],
   [
-   257.17,
-   262.22,
+   257.6,
+   262.65,
    "Mais nommez toujours les deux axes, et distinguez la courbe des barres :"
   ],
   [
-   262.22,
-   264.47,
+   262.65,
+   264.9,
    "une autre forme, un autre style."
   ],
   [
-   264.97,
-   270.73,
+   265.4,
+   271.17,
    "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire."
   ],
   [
-   271.23,
-   275.15,
+   271.67,
+   275.58,
    "Sinon : « Visualiser autrement » sur un tableau de bord,"
   ],
   [
-   275.15,
-   279.07,
+   275.58,
+   279.5,
    "ou une expression par catégorie dans une seule question."
   ]
  ]

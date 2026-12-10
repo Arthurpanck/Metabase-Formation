@@ -133,7 +133,7 @@
    "t": 88.42,
    "fin": 95.43,
    "image": "demo",
-   "texte_fr": "Pour les clients : bleu foncé, « Type d'affichage » en courbe, en pointillés, et l'axe à droite.",
+   "texte_fr": "Pour les clients : du bleu, « Type d'affichage » en courbe, en pointillés, et l'axe à droite.",
    "texte_en": "For customers: dark blue, Display type line, dashed, and the axis on the right."
   },
   {
@@ -151,7 +151,7 @@
    "t": 100.3,
    "fin": 108.15,
    "image": "demo",
-   "texte_fr": "Les séries portent le nom de la question : je les raccourcis.",
+   "texte_fr": "Les séries portent le nom de la question : je raccourcis ces noms.",
    "texte_en": "Series are named after the question: I shorten them."
   },
   {
@@ -203,16 +203,16 @@
    "id": 24,
    "partie": 2,
    "t": 140.85,
-   "fin": 145.54,
+   "fin": 146.19,
    "image": "demo",
-   "texte_fr": "Et un filtre du tableau de bord se relie à chacune des deux questions.",
+   "texte_fr": "Et un filtre du tableau de bord doit être relié à chacune des deux questions.",
    "texte_en": "And a dashboard filter has to be connected to each of the two questions."
   },
   {
    "id": 25,
    "partie": 3,
-   "t": 145.59,
-   "fin": 152.59,
+   "t": 146.24,
+   "fin": 153.24,
    "image": "demo",
    "texte_fr": "Deuxième façon, pour en faire une question à part entière : la catégorie passe du regroupement aux métriques.",
    "texte_en": "Second way, to make it a question of its own: the category moves from the grouping to the metrics."
@@ -220,8 +220,8 @@
   {
    "id": 26,
    "partie": 3,
-   "t": 152.64,
-   "fin": 157.55,
+   "t": 153.29,
+   "fin": 158.2,
    "image": "demo",
    "texte_fr": "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme.",
    "texte_en": "In the Editor, I remove the category from the grouping, then the sum."
@@ -229,8 +229,8 @@
   {
    "id": 27,
    "partie": 3,
-   "t": 157.6,
-   "fin": 167.15,
+   "t": 158.25,
+   "fin": 167.8,
    "image": "demo",
    "texte_fr": "Nouvelle métrique, « Expression personnalisée » : SumIf, la somme du total si la catégorie vaut Doohickey.",
    "texte_en": "New metric, Custom Expression: SumIf, the sum of the total if the category is Doohickey."
@@ -238,8 +238,8 @@
   {
    "id": 28,
    "partie": 3,
-   "t": 167.2,
-   "fin": 173.36,
+   "t": 167.85,
+   "fin": 174.01,
    "image": "demo",
    "texte_fr": "Je la nomme Doohickey, et de même pour Gadget, Gizmo et Widget.",
    "texte_en": "I name it Doohickey, and the same for Gadget, Gizmo and Widget."
@@ -247,8 +247,8 @@
   {
    "id": 29,
    "partie": 3,
-   "t": 173.41,
-   "fin": 181.26,
+   "t": 174.06,
+   "fin": 181.92,
    "image": "demo",
    "texte_fr": "Puis le nombre de clients : Distinct de « Client », nommé Clients.",
    "texte_en": "Then the number of customers: Distinct of Client, named Clients."
@@ -256,8 +256,8 @@
   {
    "id": 30,
    "partie": 3,
-   "t": 181.31,
-   "fin": 186.89,
+   "t": 181.97,
+   "fin": 187.55,
    "image": "demo",
    "texte_fr": "Je visualise : une colonne par catégorie, plus les clients, par mois seulement.",
    "texte_en": "I visualize: one column per category, plus customers, by month only."
@@ -265,8 +265,8 @@
   {
    "id": 31,
    "partie": 3,
-   "t": 186.94,
-   "fin": 193.01,
+   "t": 187.6,
+   "fin": 193.67,
    "image": "demo",
    "texte_fr": "L'empilement de la question est conservé : les clients s'empilent aussi, en fine tranche au sommet.",
    "texte_en": "The question's stacking is kept: customers are stacked too, as a thin slice on top."
@@ -274,8 +274,8 @@
   {
    "id": 32,
    "partie": 3,
-   "t": 193.06,
-   "fin": 201.15,
+   "t": 193.72,
+   "fin": 201.81,
    "image": "demo",
    "texte_fr": "Et en empilant, Metabase ne sépare plus les axes. Dans les réglages, onglet « Données », je règle la série Clients :",
    "texte_en": "And when stacking, Metabase no longer splits the axes. In the settings, Data tab, I set the Clients series:"
@@ -283,8 +283,8 @@
   {
    "id": 33,
    "partie": 3,
-   "t": 201.2,
-   "fin": 206.5,
+   "t": 201.86,
+   "fin": 207.17,
    "image": "demo",
    "texte_fr": "courbe, pointillés, et l'axe à droite.",
    "texte_en": "line, dashed, and the axis on the right."
@@ -292,8 +292,8 @@
   {
    "id": 34,
    "partie": 3,
-   "t": 206.55,
-   "fin": 215.35,
+   "t": 207.22,
+   "fin": 216.02,
    "image": "demo",
    "texte_fr": "Même graphique, dans une seule question. La limite : une expression par catégorie, à compléter si une catégorie s'ajoute.",
    "texte_en": "Same chart, in one question. The limit: one expression per category, to update when a category is added."
@@ -301,8 +301,8 @@
   {
    "id": 35,
    "partie": 4,
-   "t": 215.4,
-   "fin": 220.29,
+   "t": 216.07,
+   "fin": 220.96,
    "image": "demo",
    "texte_fr": "Deux unités différentes : c'est le cas où un second axe est légitime.",
    "texte_en": "Two different units: that's when a second axis makes sense."
@@ -310,8 +310,8 @@
   {
    "id": 36,
    "partie": 4,
-   "t": 220.34,
-   "fin": 227.1,
+   "t": 221.01,
+   "fin": 227.77,
    "image": "demo",
    "texte_fr": "Mais nommez toujours les deux axes, et distinguez la courbe des barres : une autre forme, un autre style.",
    "texte_en": "But always label both axes, and make the line stand out from the bars: another shape, another style."
@@ -319,8 +319,8 @@
   {
    "id": 38,
    "partie": 4,
-   "t": 227.15,
-   "fin": 232.87,
+   "t": 227.82,
+   "fin": 233.54,
    "image": "demo",
    "texte_fr": "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire.",
    "texte_en": "SQL is still useful when the total follows a rule the query builder can't express."
@@ -328,8 +328,8 @@
   {
    "id": 39,
    "partie": 4,
-   "t": 232.92,
-   "fin": 239.85,
+   "t": 233.59,
+   "fin": 240.52,
    "image": "demo",
    "texte_fr": "Sinon : « Visualiser autrement » sur un tableau de bord, ou une expression par catégorie dans une seule question.",
    "texte_en": "Otherwise: Visualize another way on a dashboard, or one expression per category in a single question."

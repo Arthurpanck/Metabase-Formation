@@ -23,14 +23,22 @@
   "Expressions personnalisées Metabase : colonnes, filtres, agrégations"
  ],
  "version_metabase": "0.65.9.2 (fr), compte administrateur neuf, base d'exemple (champs francisés : Date de commande, Produit → Catégorie, Client)",
- "voix": "Clémence – Warm E-learning Instructor, ElevenLabs eleven_v4 (API REST), 37 répliques",
+ "voix": "Clémence – Warm E-learning Instructor, ElevenLabs eleven_v4 (API REST), 37 répliques ; 3 612 crédits au compteur (121 424 → 125 036), ≈ 3 790 caractères envoyés au total (6 répliques reformulées après contrôle)",
  "remplace": [
   "videos_fr_entreprise/2-intermediaire/15 - Combiner des graphiques dans un tableau de bord Metabase.mp4"
  ],
  "fichier_livre": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
  "sous_titres": "projets/combiner-series-sans-sql/sous_titres_fr.json",
- "duree_s": null,
- "duree": null,
- "ecarts_connus": [],
- "pro_enterprise": false
+ "duree_s": 246.3,
+ "duree": "4:06",
+ "ecarts_connus": [
+  "Libellés de la base d'exemple en anglais (Sample Database, Orders, questions d'exemple dans « Ajouter plus de données »)",
+  "Courbe des clients en bleu (#227FD2) et non en gris foncé : la palette des séries de Metabase 0.65 n'a que des gris très clairs",
+  "Le visualiseur réattribue les couleurs des catégories (différentes de la question d'origine)",
+  "« Combiné » cité par la voix : à l'écran, c'est une icône de la barre des types (pas d'infobulle)",
+  "Titre automatique de Metabase pendant l'édition (« métriques 5 par Date de commande: Mois »), option « Le » (traduction Metabase) dans « Afficher les points sur les lignes »",
+  "1 à 2 images de chargement à certaines coupes ; quelques gestes jusqu'à ≈ 1 s après leur mot"
+ ],
+ "pro_enterprise": false,
+ "miniature": "projets/combiner-series-sans-sql/miniature.png"
 }

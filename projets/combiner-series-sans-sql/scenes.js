@@ -54,15 +54,16 @@ module.exports = (M) => {
     if (!p && loc) { try { p = await M.box(loc, o.ox ?? 0.5, o.oy ?? 0.5); } catch (e) { p = null; } }
     const d = p ? Math.hypot(p.x - pos.x, p.y - pos.y) : 0;
     if (p) pos = p;
-    return Math.max(o.dur ?? 0.6, TRAJET, 0.4 + d / 1800);
+    // o.court : bouton voisin dans le même panneau (QA M3) : trajet ≥ 0,35 s au lieu de 0,6
+    return o.court ? Math.max(o.dur ?? 0.35, 0.35, 0.25 + d / 1800) : Math.max(o.dur ?? 0.6, TRAJET, 0.4 + d / 1800);
   }
   async function clic(t, loc, o = {}) {
-    const dur = await duree(loc, o);
-    const ta = Math.max(t - PAUSE, dernier + dur + 0.05);
-    if (ta > t - PAUSE + 0.05) log(`clic décalé de ${(ta - t + PAUSE).toFixed(2)} s (prévu ${t.toFixed(2)})`);
-    await clickAt(ta, loc, { ...o, dur, pause: PAUSE * 1000 });
+    const dur = await duree(loc, o), pa = o.court ? 0.25 : PAUSE;
+    const ta = Math.max(t - pa, dernier + dur + 0.05);
+    if (ta > t - pa + 0.05) log(`clic décalé de ${(ta - t + pa).toFixed(2)} s (prévu ${t.toFixed(2)})`);
+    await clickAt(ta, loc, { ...o, dur, pause: pa * 1000 });
     dernier = ta;
-    return +(ta + PAUSE).toFixed(3);
+    return +(ta + pa).toFixed(3);
   }
   async function survol(t, loc, o = {}) {
     const dur = await duree(loc, o);
@@ -150,6 +151,9 @@ module.exports = (M) => {
         const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim();
         if (!t || !re.test(t)) continue;
         const b = e.getBoundingClientRect(); if (!b.width || !b.height) continue;
+        if (e.checkVisibility && !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
+        const h = document.elementFromPoint(b.x + Math.min(b.width / 2, 20), b.y + b.height / 2);
+        if (!h || !(e === h || e.contains(h) || h.contains(e))) continue;   // texte masqué par un autre élément (carte derrière une fenêtre…)
         const x = b.x + b.width / 2, y = b.y + b.height / 2;
         if ((z.xmin ?? -1) > x || (z.xmax ?? 1e9) < x || (z.ymin ?? -1) > y || (z.ymax ?? 1e9) < y) continue;
         return { x, y };
@@ -237,7 +241,7 @@ module.exports = (M) => {
       await clicCoupe(W(9, /metabase/), page.getByRole('button', { name: 'Visualiser', exact: true }), {},
         () => page.locator('.echarts-for-react, [data-testid=query-visualization-root] svg').first().waitFor({ timeout: 30000 }));
       await sleep(M.DEBUG ? 300 : 800); await shot('une_seule_metrique');
-      await survol(W(9, /deuxieme/), null, { xy: { x: 300, y: 146 } });
+      await survol(W(9, /deuxieme/), page.getByText(/et Valeurs distinctes de Client/).first(), { ox: 0.45 });
       await garer(T(10, 0.5), { x: 900, y: 790 });
     },
     // ---------- 2. méthode 1 : « Visualiser autrement » sur le tableau de bord ----------
@@ -274,7 +278,8 @@ module.exports = (M) => {
       await page.waitForFunction(() => /Clients p/.test(document.querySelector('[role=dialog]')?.innerText || ''), null, { timeout: 15000 });
       await sleep(M.DEBUG ? 300 : 1000); await ancrePeinte(W(13, /ajoute/, 0.5, 1)); await shot('ajoute');
       // 14. les clients s'empilent : survol de la légende « Clients p… » (Metabase grise les autres séries)
-      const leg = await posTexte(/^Clients p/, { ymax: 230, xmin: 420 });
+      const bd = await dlg().boundingBox();
+      const leg = await posTexte(/^Clients p/, { xmin: bd.x + 300, xmax: bd.x + bd.width, ymin: bd.y + 80, ymax: bd.y + 140 });
       if (leg) await survol(W(14, /empilent/), null, { xy: leg }); else log('légende Clients introuvable');
       await shot('clients_empiles');
       // 15. « Combiné » survolé, puis « Paramètres »
@@ -295,20 +300,20 @@ module.exports = (M) => {
       // bleu foncé : la palette 0.65 n'a pas de gris foncé, et aucune barre n'est bleue dans le visualiseur
       let sombre = await pop.getByRole('button').evaluateAll(bs => bs.findIndex(b => (b.getAttribute('aria-label') || '').toUpperCase() === '#227FD2'));
       log('couleur sombre n°', sombre);
-      await clic(W(16, /fonce/), pop.getByRole('button').nth(Math.max(0, sombre)));
+      await clic(W(16, /bleu/, 0.35), pop.getByRole('button').nth(Math.max(0, sombre)), { court: true });
       await pop.waitFor({ state: 'hidden', timeout: 3000 }).catch(async () => { await P().keyboard.press('Escape'); });
-      await sleep(M.DEBUG ? 200 : 500); await ancrePeinte(W(16, /fonce/, 0.4));
-      await clic(W(16, /type d/), bloc('Clients par mois').getByRole('img', { name: /chevron(down|up) icon/ }));
+      await sleep(M.DEBUG ? 200 : 500); await ancrePeinte(W(16, /bleu/, 0.75));
+      await clic(W(16, /type d/), bloc('Clients par mois').getByRole('img', { name: /chevron(down|up) icon/ }), { court: true });
       const zone = serie('Clients par mois').locator('xpath=ancestor::*[.//*[text()="Type d’affichage"]][1]');
       await zone.getByRole('button', { name: 'line icon' }).waitFor({ timeout: 10000 }); await ancrePeinte(W(16, /type d/, 0.4));
-      await clic(W(16, /courbe/), zone.getByRole('button', { name: 'line icon' }));
-      await sleep(M.DEBUG ? 200 : 600); await ancrePeinte(W(16, /courbe/, 0.4));
+      // un seul défilement (QA M3) : le bloc entier, jusqu'au bouton « Droite », reste visible pour les trois clics
       const pointilles = zone.locator('xpath=.//*[text()="Style de ligne"]/following::button[2]');
-      await defilerVers(W(16, /courbe/, 0.6), pointilles, 0.6);
-      await clic(W(16, /pointill/), pointilles); await shot('pointilles');
       const droite = zone.getByRole('button', { name: 'Droite', exact: true });
-      await defilerVers(W(16, /pointill/, 0.6), droite, 0.6);
-      await clic(W(16, /droite/), droite);
+      await defilerVers(dernier + 0.45, zone.getByText('Taille de la ligne'), 0.4);
+      await clic(W(16, /courbe/), zone.getByRole('button', { name: 'line icon' }), { court: true });
+      await sleep(M.DEBUG ? 200 : 300); await ancrePeinte(Math.max(W(16, /courbe/, 0.3), dernier + 0.05));
+      await clic(W(16, /pointill/), pointilles, { court: true }); await shot('pointilles');
+      await clic(W(16, /droite/), droite, { court: true });
       await sleep(M.DEBUG ? 200 : 900); await ancrePeinte(W(16, /droite/, 0.5)); await shot('droite');
       // 17. l'axe de droite
       const ax = await posTexte(/^400$/, { xmin: 1000, xmax: 1200 });
@@ -384,9 +389,9 @@ module.exports = (M) => {
       await shot('sans_categorie');
       // 27. Expression personnalisée : SumIf
       await ouvrirExpression(W(27, /nouvelle/), W(27, /expression/), resume);
-      await taper(W(27, /sumif|sum if|seum/), W(27, /doohickey|do.?hick/, 0.8), 'SumIf([Total], [Produit → Catégorie] = "Doohickey")', { mots: true });
+      await taper(W(27, /sumif|sum if|seum/), W(27, /doohickey|do\W*hick/, 0.8), 'SumIf([Total], [Produit → Catégorie] = "Doohickey")', { mots: true });
       await shot('sumif');
-      await nommer(W(28, /nomme/), W(28, /doohickey|do.?hick/, 0.3), 'Doohickey', resume);
+      await nommer(W(28, /nomme/), W(28, /doohickey|do\W*hick/, 0.3), 'Doohickey', resume);
       // les trois autres catégories : coupe sèche (gestes réels, hors tempo)
       const tc = Math.max(W(28, /de meme/), dernier + 0.05); await at(tc);
       const f = Math.ceil(tc * 30) / 30; ANC(+(f - 0.026).toFixed(3));
@@ -416,20 +421,20 @@ module.exports = (M) => {
       // 32. réglages, onglet Données, « … » de la série Clients
       await clic(W(32, /reglages/), page.getByTestId('viz-settings-button'));
       await page.getByRole('tab', { name: 'Données' }).waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /reglages/, 0.4));
-      await clic(W(32, /donnees/), page.getByRole('tab', { name: 'Données' }));
+      await clic(W(32, /donne/), page.getByRole('tab', { name: 'Données' }));
       const item = page.getByRole('button', { name: /^grabber icon #[0-9A-F]{6} Clients( chevrondown icon)? ellipsis icon close icon$/ });
-      await item.waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /donnees/, 0.4));
+      await item.waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /donne/, 0.4));
       await clic(W(32, /serie +client/), item.getByRole('button', { name: 'ellipsis icon' }));
       const d = page.getByRole('dialog').filter({ visible: true }).last();
       await d.getByRole('button', { name: 'line icon' }).waitFor({ timeout: 10000 }); await ancrePeinte(W(32, /serie +client/, 0.4)); await shot('popover_c');
       // 33. courbe, pointillés, Droite
-      await clic(W(33, /courbe/), d.getByRole('button', { name: 'line icon' }));
+      await clic(W(33, /courbe/), d.getByRole('button', { name: 'line icon' }), { court: true });
       await sleep(M.DEBUG ? 200 : 600); await ancrePeinte(W(33, /courbe/, 0.4));
       const pt = d.locator('xpath=.//*[text()="Style de ligne"]/following::button[2]');
-      await clic(W(33, /pointill/), pt);
+      await clic(W(33, /pointill/), pt, { court: true });
       const dr = d.getByRole('button', { name: 'Droite', exact: true });
       await defilerVers(W(33, /pointill/, 0.5), dr, 0.5);
-      await clic(W(33, /droite/), dr);
+      await clic(W(33, /droite/), dr, { court: true });
       await sleep(M.DEBUG ? 300 : 900); await ancrePeinte(W(33, /droite/, 0.5)); await shot('droite_c');
       // 34. fermer le popover ; légende Clients ; la liste des métriques (une par catégorie)
       await at(Math.max(T(34, 0.1), dernier + 0.05)); await page.keyboard.press('Escape'); await ancrePeinte(Math.max(T(34, 0.2), dernier + 0.05));
