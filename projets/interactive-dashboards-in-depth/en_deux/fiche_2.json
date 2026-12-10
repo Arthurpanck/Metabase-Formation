@@ -1,0 +1,39 @@
+{
+ "titre": "Naviguer entre tableaux de bord Metabase : de la liste à la fiche",
+ "titre_miniature": "Naviguer entre\ntableaux de bord",
+ "fichier_propose": "2-intermediaire/17 - Naviguer entre tableaux de bord Metabase - de la liste à la fiche.mp4",
+ "playlist": "Intermédiaire",
+ "rang_propose": 17,
+ "rang_justification": "Seconde moitié de l'actuelle n° 16, juste après « Explorer et filtrer un tableau de bord Metabase » (n° 16, fiche_1.json), avant « Événements Metabase » (qui passe de 17 à 18).",
+ "description": "Construisez un parcours entre vos tableaux de bord Metabase : d'un clic sur un produit, ouvrez sa fiche détaillée sur le bon onglet, déjà filtrée, puis revenez à la vue d'ensemble avec une carte de lien.\n\nDans cette vidéo :\n• Destination personnalisée : un clic sur une ligne ouvre un autre tableau de bord (ou une question, ou une URL)\n• Viser un onglet précis et transmettre la valeur cliquée et les filtres en cours\n• Carte de lien : un bouton de retour vers la vue d'ensemble\n• Ce qu'une carte de lien ne transmet pas, et pourquoi le filtre reste choisi\n\nÀ voir avant : « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » (Intermédiaire, n° 16)\nVidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive\n\n#Metabase #TableauDeBord #Interactivité #DataViz",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#Interactivité",
+  "#DataViz"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/interactive",
+  "https://www.metabase.com/docs/latest/dashboards/introduction"
+ ],
+ "prerequis": [
+  "Explorer et filtrer un tableau de bord Metabase : clic et filtres liés",
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "pourquoi_ici": "Tableaux de bord avancés, côté construction : relier une liste à une fiche détaillée (destination personnalisée, onglet, valeurs transmises) et revenir (carte de lien), après avoir appris à explorer et filtrer.",
+ "duree_s": 174.3,
+ "duree": "2:54",
+ "pro_enterprise": false,
+ "slug": "interactive-dashboards-in-depth",
+ "source": "projets/interactive-dashboards-in-depth/en_deux/ (remontage de la n° 16, voir RAPPORT.md)",
+ "remplace": [
+  "2-intermediaire/16 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4 (seconde moitié)"
+ ],
+ "ecarts_connus": [
+  "Ouverture : « Voici « Pilotage commercial ». » vient de la voix d'origine (la réplique nouvelle prononçait mal « Pilotage ») ; le filtre Texas est visible dès l'ouverture mais dit à 1:20 seulement.",
+  "La démo de l'étape 2 commence sur l'onglet « Ventes » de la fiche ; celle de l'étape 1 finissait sur « Avis » (diapositive entre les deux).",
+  "« Bon à savoir » sur l'image figée de fin de démo (5 à 6 s d'image fixe) ; 3,9 s sans parole vers 2:22 (clic sur la carte de lien, chargement).",
+  "Hérités de R2 / A1 : liste « Sélectionner un onglet » non ouverte, destination « URL » présentée mais pas démontrée, données d'exemple en anglais, abréviation « TX », éclairs de rechargement."
+ ],
+ "version_metabase": "v0.65.8 (édition libre), prise d'origine de la refonte R2, non refilmée"
+}

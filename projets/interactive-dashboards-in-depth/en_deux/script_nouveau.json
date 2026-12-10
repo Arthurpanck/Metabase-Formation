@@ -1,0 +1,13 @@
+{
+ "_doc": "Répliques NOUVELLES du remontage en deux vidéos (Clémence i21CEl4V2LyRfaESBSjO, eleven_v4, une génération chacune). t = rang (pas d'instant : le montage place chaque clip) ; storyboard_nouveau.json donne l'intention anglaise (pivot glossaire). Tout le reste de la voix est découpé dans la vidéo livrée (voir RAPPORT.md).",
+ "repliques": [
+  {"id": "v1_ouverture", "t": 10, "texte": "Un chiffre vous étonne ? Creusons-le sans quitter le tableau de bord : exploration, filtrage croisé, filtres liés. Et en bonus, appliquer plusieurs filtres d'un coup."},
+  {"id": "v1_etats", "t": 20, "texte": "J'ai réglé la carte des États de la même façon : un clic sur un État remplit le filtre « État »."},
+  {"id": "v1_bonus", "t": 30, "texte": "Pour finir, un bonus :"},
+  {"id": "v2_ouverture", "t": 40, "texte": "« Pilotage commercial » est filtré sur le Texas. Comment ouvrir la fiche d'un produit d'un clic, puis revenir ? Deux étapes : une destination personnalisée pour l'aller, une carte de lien pour le retour."},
+  {"id": "v2_etape1", "t": 50, "texte": "Première étape :"},
+  {"id": "v2_etape2", "t": 60, "texte": "Deuxième étape :"},
+  {"id": "v2_retour", "t": 70, "texte": "Un clic, et je retrouve « Pilotage commercial »."},
+  {"id": "v2_resume", "t": 80, "texte": "En résumé : la destination personnalisée ouvre la fiche de l'élément cliqué ; la carte de lien ramène à la vue d'ensemble."}
+ ]
+}

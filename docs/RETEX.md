@@ -4461,3 +4461,28 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
   2,3 / 2,6 / 2,8 / 3,0 / 3,5 s, LUFS, puis `controles.py` (contrôle « miniature » : image à 1,0 s ≈ PNG).
 - **Renumérotation** : `generer_docs.py` corrige les liens mais pas les libellés « Débutant NN - » / « Intermédiaire NN - »
   des tableaux de `RETOUCHES.md` : les recaler à la main.
+
+## 94. Couper une vidéo livrée en deux par remontage (« Tableaux de bord interactifs », 10 décembre 2026)
+
+Intermédiaire 16 (8:02, six fonctions) → « Explorer et filtrer un tableau de bord Metabase » (5:29) et « Naviguer entre
+tableaux de bord Metabase » (2:54), **sans nouvelle prise** : `projets/interactive-dashboards-in-depth/en_deux/`
+(`RAPPORT.md`, `monter.py`, `diapos.py`). 8 répliques nouvelles, 679 caractères.
+
+- **Partir de la version non habillée** (`git show <commit>^:…/_refontes/<slug>/video.mp4`) et de `remonter.py` :
+  démos = plages de la vidéo avec leur son, diapositives = segments `image` cumulatifs (tête, + panneau, + panneau…)
+  enchaînés en fondu 0,3 s, voix posées par segment (jamais en temps absolu : les durées prérendues varient d'une image).
+- **Bornes des diapositives burnées** : écart de chaque image (10 i/s, 192×108) à `fond.png` sur une bande de 14 px à
+  gauche (zone sans panneau) : bascule nette ; fondu de sortie fini ≈ +0,3 s, fondu d'entrée commencé ≈ −0,2 s.
+- **La parole démarre souvent pendant le fondu de sortie de la diapositive d'origine** (0,1-0,3 s avant la 1re image
+  propre) : nouvelle option générique `son_avant` de `remonter.py` (le son du passage commence avant son image).
+- **Respiration aux jonctions** : un bloc diapositive doit finir ≥ 1,3 s après sa dernière parole quand la démo suivante
+  a un fondu de 0,4 s et un `son_avant` ; à 0,6 s, la 1re phrase de la démo collait à la dernière de la diapositive.
+  Contrôle : silence mesuré (`silencedetect`) autour de chaque début de segment (0,9-1,6 s obtenus).
+- **« Bon à savoir » après la démo** : `geler_apres` du segment de démo + superposition du bandeau PNG d'origine + clip
+  de voix d'origine. **Numéros « Quatrième fonction »** : couper la voix d'origine dans la pause après « …fonction : » et
+  greffer une courte réplique nouvelle (« Première étape : », 16 caractères) : la jonction tombe sur une pause naturelle.
+- **Contrôler le 1er mot de chaque réplique nouvelle isolée** (Whisper medium, 1 s de silence devant) et comparer au même
+  mot pris dans la voix d'origine : « Pilotage » en tête de phrase était entendu « Quillottage » (consonne initiale
+  molle), alors que le même mot d'origine isolé était reconnu. Corrigé sans crédit en reprenant « Voici « Pilotage
+  commercial ». » de la voix d'origine. Éviter d'ouvrir une réplique par un nom propre à plosive initiale.
+- Piège de shell : `cd X && a & b &` ne fait le `cd` que pour `a` ; dans une même commande, chemins absolus partout.

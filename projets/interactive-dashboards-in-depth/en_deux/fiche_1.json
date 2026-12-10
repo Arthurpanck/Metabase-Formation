@@ -1,0 +1,42 @@
+{
+ "titre": "Explorer et filtrer un tableau de bord Metabase : clic et filtres liés",
+ "titre_miniature": "Explorer et filtrer\nun tableau de bord",
+ "fichier_propose": "2-intermediaire/16 - Explorer et filtrer un tableau de bord Metabase - clic et filtres liés.mp4",
+ "playlist": "Intermédiaire",
+ "rang_propose": 16,
+ "rang_justification": "Remplace, avec la vidéo suivante (fiche_2.json, n° 17), l'actuelle n° 16 « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer », coupée en deux. Après « Combiner des graphiques dans un tableau de bord » (n° 15). Les vidéos suivantes descendent d'un cran : « Événements » 17 → 18, « Graphiques trompeurs » 18 → 19.",
+ "description": "Un chiffre vous étonne sur un tableau de bord Metabase ? Creusez-le sans rien reconstruire : explorez un graphique d'un clic, faites d'un graphique un sélecteur qui filtre toute la page, et liez vos filtres pour ne proposer que des choix cohérents.\n\nDans cette vidéo :\n• Explorer un graphique au clic : « Ventiler par… », « Voir ces enregistrements », zoom par semaine\n• Filtrage croisé : un clic sur une barre met à jour un filtre de tout le tableau de bord (réglage « Comportement au clic »)\n• Filtres liés : la liste des villes suit l'État choisi\n• Bonus : désactiver l'application automatique des filtres et tout lancer d'un coup avec « Appliquer »\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 17) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Naviguer entre tableaux de bord Metabase : de la liste à la fiche » (Intermédiaire, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive\n\n#Metabase #TableauDeBord #Filtres #DataViz",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#Filtres",
+  "#DataViz"
+ ],
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/interactive",
+  "https://www.metabase.com/docs/latest/questions/visualizations/drill-through",
+  "https://www.metabase.com/docs/latest/dashboards/linked-filters",
+  "https://www.metabase.com/docs/latest/dashboards/filters"
+ ],
+ "prerequis": [
+  "Filtres de tableau de bord Metabase : créer, relier et configurer",
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "pourquoi_ici": "Tableaux de bord avancés, côté lecture : creuser un chiffre au clic (exploration), piloter la page depuis un graphique (filtrage croisé), des filtres cohérents (filtres liés) ; reprend « Comportement au clic ».",
+ "duree_s": 329.2,
+ "duree": "5:29",
+ "pro_enterprise": false,
+ "slug": "interactive-dashboards-in-depth",
+ "source": "projets/interactive-dashboards-in-depth/en_deux/ (remontage de la n° 16, voir RAPPORT.md)",
+ "remplace": [
+  "2-intermediaire/16 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4 (première moitié)"
+ ],
+ "ecarts_connus": [
+  "Durée 5:29 (≈ 4 min visées) : démos d'exploration, de filtrage croisé et de filtres liés gardées entières avec les ralentis de l'audit A1, plus le bonus « Appliquer » (≈ 45 s).",
+  "Réglage de la carte des États dit, pas montré : « J'ai réglé la carte des États de la même façon… » (réplique nouvelle) ; le clic sur le Texas est montré.",
+  "« Bon à savoir » sur l'image figée de fin de démo (5 à 6 s d'image fixe).",
+  "« Une condition : des colonnes reliées dans les données… » sur un plan qui ne l'illustre pas (audit A1, écart 2).",
+  "Hérités de R2 / A1 : Abilene du Kansas colorée sur la carte, données d'exemple en anglais, abréviation « TX », flou des transitions de zoom, brefs éclairs de rechargement après « Sauvegarder »."
+ ],
+ "version_metabase": "v0.65.8 (édition libre), prise d'origine de la refonte R2, non refilmée"
+}
