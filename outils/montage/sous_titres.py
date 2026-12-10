@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Génère .ass (incrustation, style « boîte noire, texte blanc » de l'original) et .srt depuis un JSON.
 Usage : python3 sous_titres.py projets/X/sous_titres_fr.json sortie.ass sortie.srt [--taille 56]
+Entrée : [début, fin, texte] ; un 4ᵉ élément "haut" place ce sous-titre en haut de l'image (action filmée en bas de
+l'écran, que le sous-titre masquerait).
 """
 import json, sys
 src, ass_path, srt_path = sys.argv[1:4]
@@ -25,7 +27,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 with open(ass_path, 'w') as f:
     f.write(head)
-    for a, b, t in SUBS: f.write(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{t}\n")
+    for a, b, t, *o in SUBS: f.write(f"Dialogue: 0,{ts(a)},{ts(b)},Sub,,0,0,0,,{'{\\an8}' if 'haut' in o else ''}{t}\n")
 with open(srt_path, 'w') as f:
-    for i, (a, b, t) in enumerate(SUBS, 1): f.write(f"{i}\n{ts(a, True)} --> {ts(b, True)}\n{t}\n\n")
+    for i, (a, b, t, *_) in enumerate(SUBS, 1): f.write(f"{i}\n{ts(a, True)} --> {ts(b, True)}\n{t}\n\n")
 print('ok', len(SUBS), 'sous-titres')

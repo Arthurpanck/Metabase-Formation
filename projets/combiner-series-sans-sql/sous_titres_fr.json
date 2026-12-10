@@ -1,0 +1,293 @@
+{
+ "_temps": "voix",
+ "_doc": "sous-titres incrustés du prototype (tempo estimé)",
+ "sous_titres": [
+  [
+   0.4,
+   3.75,
+   "Sur ce tableau de bord, le chiffre d'affaires de chaque mois,"
+  ],
+  [
+   3.75,
+   5.56,
+   "réparti par catégorie de produit."
+  ],
+  [
+   6.29,
+   10.2,
+   "À côté, le nombre de clients du mois, toutes catégories confondues."
+  ],
+  [
+   10.7,
+   15.8,
+   "J'aimerais les réunir : les catégories en barres empilées, et les clients en courbe,"
+  ],
+  [
+   15.8,
+   17.01,
+   "sur leur propre axe."
+  ],
+  [
+   17.51,
+   21.55,
+   "Mais l'éditeur de requête ne sait pas le faire directement. Voyons pourquoi."
+  ],
+  [
+   22.55,
+   27.29,
+   "Dans l'« Éditeur », la question fait la somme du total, par mois et par catégorie."
+  ],
+  [
+   27.99,
+   31.38,
+   "J'ajoute le nombre de clients : le nombre de valeurs distinctes de « Client »."
+  ],
+  [
+   34.2,
+   37.03,
+   "Mais le regroupement vaut pour toutes les métriques :"
+  ],
+  [
+   37.03,
+   41.52,
+   "les clients seraient comptés par catégorie, et un client qui achète deux catégories,"
+  ],
+  [
+   41.52,
+   42.43,
+   "compté deux fois."
+  ],
+  [
+   43.55,
+   46.57,
+   "D'ailleurs, Metabase ne trace même pas cette deuxième métrique."
+  ],
+  [
+   48.05,
+   53.51,
+   "En SQL, on s'en sort avec une astuce : le total glissé comme une fausse catégorie."
+  ],
+  [
+   53.51,
+   55.72,
+   "Voici deux façons de s'en passer."
+  ],
+  [
+   56.72,
+   60.89,
+   "Première façon, sur le tableau de bord : on garde les deux questions,"
+  ],
+  [
+   60.89,
+   61.98,
+   "et on les combine."
+  ],
+  [
+   62.48,
+   66.24,
+   "En mode édition, je survole le graphique du chiffre d'affaires,"
+  ],
+  [
+   66.24,
+   68.74,
+   "et je clique sur « Visualiser autrement »."
+  ],
+  [
+   69.24,
+   73.28,
+   "Dans « Ajouter plus de données », je cherche « Clients par mois », et je l'ajoute."
+  ],
+  [
+   75.44,
+   77.91,
+   "Les deux questions sont alignées mois par mois,"
+  ],
+  [
+   77.91,
+   80.17,
+   "mais les clients s'empilent sur les barres."
+  ],
+  [
+   81.11,
+   84.59,
+   "Plutôt que le type « Combiné », qui choisirait seul la courbe,"
+  ],
+  [
+   84.59,
+   87.8,
+   "j'ouvre les « Paramètres » : chaque série a ses réglages."
+  ],
+  [
+   88.42,
+   92.52,
+   "Pour les clients : du bleu, « Type d'affichage » en courbe, en pointillés,"
+  ],
+  [
+   92.52,
+   93.52,
+   "et l'axe à droite."
+  ],
+  [
+   95.48,
+   99.8,
+   "Les barres restent empilées, et la courbe a sa propre échelle, à droite."
+  ],
+  [
+   100.3,
+   102.22,
+   "Les séries portent le nom de la question : je raccourcis ces noms."
+  ],
+  [
+   108.2,
+   113.07,
+   "Onglet « Axes » : je nomme l'axe de gauche, chiffre d'affaires, et celui de droite,"
+  ],
+  [
+   113.07,
+   114.13,
+   "nombre de clients."
+  ],
+  [
+   115.38,
+   118.29,
+   "Un titre clair, « Sauvegarder », et j'enregistre le tableau de bord."
+  ],
+  [
+   121.58,
+   126.64,
+   "Et voilà : la répartition et le total sur un même graphique, sans SQL."
+  ],
+  [
+   127.17,
+   131.86,
+   "En décembre, l'infobulle donne les quatre catégories et les 360 clients du mois."
+  ],
+  [
+   132.67,
+   137.91,
+   "Une condition : les deux questions doivent être regroupées sur la même période, ici,"
+  ],
+  [
+   137.91,
+   140.35,
+   "par mois. Sinon, le graphique est faux."
+  ],
+  [
+   140.85,
+   145.24,
+   "Et un filtre du tableau de bord doit être relié à chacune des deux questions."
+  ],
+  [
+   146.24,
+   149.81,
+   "Deuxième façon, pour en faire une question à part entière :"
+  ],
+  [
+   149.81,
+   152.79,
+   "la catégorie passe du regroupement aux métriques."
+  ],
+  [
+   153.29,
+   157.75,
+   "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme."
+  ],
+  [
+   158.25,
+   160.98,
+   "Nouvelle métrique, « Expression personnalisée » : SumIf,",
+   "haut"
+  ],
+  [
+   160.98,
+   163.38,
+   "la somme du total si la catégorie vaut Doohickey.",
+   "haut"
+  ],
+  [
+   167.85,
+   170.7,
+   "Je la nomme Doohickey, et de même pour Gadget, Gizmo et Widget.",
+   "haut"
+  ],
+  [
+   174.06,
+   176.5,
+   "Puis le nombre de clients : Distinct de « Client », nommé Clients.",
+   "haut"
+  ],
+  [
+   181.97,
+   186.73,
+   "Je visualise : une colonne par catégorie, plus les clients, par mois seulement."
+  ],
+  [
+   187.6,
+   191.59,
+   "L'empilement de la question est conservé : les clients s'empilent aussi,"
+  ],
+  [
+   191.59,
+   193.03,
+   "en fine tranche au sommet."
+  ],
+  [
+   193.72,
+   198.24,
+   "Et en empilant, Metabase ne sépare plus les axes. Dans les réglages,",
+   "haut"
+  ],
+  [
+   198.24,
+   201.36,
+   "onglet « Données », je règle la série Clients :",
+   "haut"
+  ],
+  [
+   201.86,
+   203.37,
+   "courbe, pointillés, et l'axe à droite.",
+   "haut"
+  ],
+  [
+   207.22,
+   212.59,
+   "Même graphique, dans une seule question. La limite : une expression par catégorie,"
+  ],
+  [
+   212.59,
+   215.07,
+   "à compléter si une catégorie s'ajoute."
+  ],
+  [
+   216.07,
+   220.42,
+   "Deux unités différentes : c'est le cas où un second axe est légitime."
+  ],
+  [
+   221.01,
+   225.37,
+   "Mais nommez toujours les deux axes, et distinguez la courbe des barres :"
+  ],
+  [
+   225.37,
+   227.32,
+   "une autre forme, un autre style."
+  ],
+  [
+   227.82,
+   233.09,
+   "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire."
+  ],
+  [
+   233.59,
+   236.9,
+   "Sinon : « Visualiser autrement » sur un tableau de bord,"
+  ],
+  [
+   236.9,
+   240.22,
+   "ou une expression par catégorie dans une seule question."
+  ]
+ ]
+}

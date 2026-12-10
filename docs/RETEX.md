@@ -4565,3 +4565,89 @@ habillée dans la foulée, avec un **plafond de 3 000 crédits ElevenLabs**.
   automatiquement), puis `ajouter_fin.py --depuis-carte` ; décalage des sous-titres mesuré à 2,5 s (`silencedetect`).
   `--titre "Carte\narborescente"` passé depuis bash plante `couper_titre` (`\n` littéral) : laisser la coupure automatique.
 - Temps : ≈ 1 h 05 de plus (18:10 → 19:15 UTC), dont deux prises et deux rendus doublés.
+
+## 94. Création « Répartition et total sur un même graphique, sans SQL » : recherche, puis prototype sous-titré (10 décembre 2026)
+
+**Demande** : un graphique mensuel avec des **barres empilées** (un indicateur réparti en modalités) et **par-dessus une
+courbe** d'un autre indicateur **global** sur l'axe de droite, sans SQL (l'utilisateur passait par un `UNION ALL`).
+Recherche d'abord dans un vrai Metabase **0.65.9.2** FR, puis script, puis prototype **sans voix** (aucun crédit
+ElevenLabs). Projet `projets/combiner-series-sans-sql/` ; rôles : chef d'orchestre Opus 5.5 (effort de la session),
+pas de sous-agent (recherche courte et très liée à l'écran).
+
+**Résultats de la recherche** ([RECHERCHE.md](../projets/combiner-series-sans-sql/recherche/RECHERCHE.md), 15 captures)
+- **« Visualiser autrement » marche sur une question à 2 regroupements** (mois × catégorie) : « Ajouter plus de données »
+  aligne une 2ᵉ question (clients par mois) sur le mois. Mais par défaut elle s'**empile** avec les barres ; « Combiné »
+  met en courbe une **catégorie** (la dernière), pas la série ajoutée. Il faut régler la série dans « Paramètres »
+  (courbe, pointillés, « Position de l'axe des ordonnées » : « Droite »), renommer les séries (« <question>: <valeur> »),
+  **retaper le titre** (sinon la carte s'affiche « <question>: Doohickey ⌄ ») et nommer l'axe de gauche (vide).
+- Le visualiseur **accepte une granularité différente** (semaine sur un axe mensuel) et produit un graphique faux : à
+  dire. Un filtre du tableau de bord doit être relié **pour chaque source** de la carte combinée.
+- L'ancien « Ajouter une série » des cartes n'existe plus (chaînes absentes de la traduction 0.65.9.2).
+- **Une seule question** : un `SumIf` par modalité + `Distinct([Client])`, regroupés par mois. Sans empilement, la 2ᵉ
+  unité part seule à droite ; **avec « Empiler », Metabase ne sépare plus les axes** : forcer « Droite » sur la série.
+- Deux métriques + deux regroupements dans l'éditeur : la 2ᵉ métrique reste dans « Axe Y » mais **n'est pas tracée**.
+- Exemple : un compte **distinct** (clients) n'est pas additif sur les modalités (405 « clients » en additionnant les
+  catégories de décembre pour 360 réels) : c'est l'argument qui rend le besoin évident, comme les agents de l'utilisateur.
+
+**Méthode du prototype sans voix**
+- `ecrire_script.py` (source unique) estime le tempo à **15 caractères/s** (Clémence mesurée à ≈ 16,5) avec une durée
+  minimale par phrase pour ses gestes ; il écrit aussi les **zooms par phrase** (ils suivront le texte).
+- `W(n, /mot/)` de `scenes.js` : sans `mots.json`, l'instant d'un mot est **estimé par sa position dans le texte** ; les
+  gestes tombent ainsi à peu près sur leur mot dans les sous-titres, et le même scénario prendra les mots réels de la voix.
+- Vérifier l'unicité de chaque motif dans sa réplique : `/ajoute/` trouvait « Ajouter » en tête de la phrase 13 (ajout
+  2 s trop tôt, ancres inversées). Un petit script liste les motifs à plusieurs occurrences (fait avant la prise 2).
+- `glossaire.py verifier` sur des **sous-titres coupés** d'une création : l'intention anglaise de la phrase n'était
+  rattachée qu'au 1er bloc → faux bloquants sur un libellé du 2e bloc. Corrigé de façon générique (blocs regroupés par
+  phrase du storyboard) ; sans effet sur les anciens projets (vérifié sur `filtres-tableau-section-question`).
+- « Visualiser autrement » n'existe à l'écran que dans l'**infobulle** de l'icône : marquer un arrêt du curseur sur
+  l'icône avant le clic (le vérificateur le voit dans l'arbre d'accessibilité, et le spectateur lit le nom).
+
+**Pièges** (PIÈGES « Ajouts v73 ») : questions de recherche supprimées mais toujours listées par « Ajouter plus de
+données » (index de recherche : `POST /api/search/re-init`) ; positions d'un graphique à double axe relevées **pendant**
+un survol (axe de droite masqué → point introuvable) ; survols qui déclenchent des infobulles de barres ; la question
+modifiée en C hérite de l'empilement de la question d'origine (le texte a été réécrit pour le dire).
+
+- **Sous-titres incrustés et action en bas de l'écran** : le nom d'une expression, « Terminé » et le bas d'un popover
+  de série passaient sous la boîte des sous-titres (avec ou sans zoom : le zoom bute sur le bas de la page). Option
+  générique de `outils/montage/sous_titres.py` : un 4ᵉ élément `"haut"` place ce sous-titre en haut (`{\an8}`) ;
+  `ecrire_script.py` le pose sur les répliques concernées. Un zoom sur un graphique coupait aussi le haut de son
+  infobulle : pas de zoom quand une infobulle doit être lue en entier.
+
+**Coûts** : 2 prises de 5 min 30, 3 rendus de 5 min 26 (≈ 8-9 min chacun sur 4 cœurs, le 3e pour le montage seul),
+0 crédit ElevenLabs.
+
+### 94 bis. Même création : version finale doublée, voix d'abord (10 décembre 2026)
+Sur consigne de la session chef d'orchestre (validée par l'utilisateur), enchaînement direct après le prototype :
+texte resserré (39 → 37 répliques, 3 840 → 3 304 caractères ; 7-8 fusionnées, 37 retirée), courbe en couleur
+contrastée, voix Clémence `eleven_v4` (API REST), plafond 4 000 crédits.
+- **Contrôle de chaque clip par Whisper avant le minutage**, avec deux modèles en cas de doute (`medium` et
+  `large-v3`) : « le mois » en fin de groupe entendu « le moins » par les trois modèles (réplique 14) → « mois par mois » ;
+  « Distinct » lu à la française (« distant ») → `texte_oral` « distinnkte ». Trois répliques reformulées, une
+  génération chacune (274 caractères). Total compteur : 3 510 crédits.
+- **`W()` sur des motifs de plusieurs mots** (« mode édition », « je clique ») : `mots.json` ne contient que des mots
+  isolés ; la recherche se fait maintenant sur la suite des mots de la réplique mis bout à bout (normalisés), l'instant
+  étant celui du mot où commence la correspondance. Whisper écrit ce qu'il entend (« pointillé », « raccourcir », « Axe »,
+  « client », « do-hicky », « sum if ») : motifs tolérants (`/pointill/`, `/doohickey|do.?hick/`).
+- **Créneaux** : `voix_temps.py plan` garde `k × créneau estimé` (gestes) ; des minimums de gestes trop larges dans
+  `ecrire_script.py` rallongeaient la vidéo de 18 s. Minimums resserrés, écart de 0,5 s entre répliques d'une partie,
+  et les cinq renommages de séries démarrés au début de leur réplique, à trajets courts (champs voisins) : 4 min 18 → 4 min.
+- `voix_temps.py` (copie du projet) recale aussi `storyboard.json` aux temps de la voix (original : `storyboard_estime.json`)
+  et recalcule les zooms depuis `montage.zooms_phrases` ; `ecrire_script.py` supprime `storyboard_estime.json` quand le
+  texte change.
+- Palette des séries de Metabase 0.65 : pas de gris foncé (gris très clairs seulement) → bleu foncé `#227FD2`.
+- **Fondu de fin** de `composer.py` (défaut `DUR − 2,9 s`) commencé avant la dernière parole : `montage.fondu_fin`
+  = `[999, 1000]` puis habillage `--mode contenu` (rappel du piège v72, retombé dedans : un 2e rendu de 6 min).
+- **QA indépendante** (sous-agent Opus 5.5 `high`, ≈ 8 min, 92 actions) : « À CORRIGER », 0 bloquant, 5 moyens, tous corrigés
+  par une 4e prise + 3 répliques régénérées (≈ 230 caractères) :
+  1. survol de la légende « Clients p… » du visualiseur tombé à côté : `posTexte` trouvait d'abord le **titre de la
+     carte derrière la fenêtre** → chercher dans le cadre de `dlg()` ;
+  2. « Metabase ne trace même pas cette deuxième métrique » dit pendant le survol d'une **légende** (Widget grisait les
+     autres catégories : faux sens) → survol du titre automatique « … et Valeurs distinctes de Client … » ;
+  3. réplique 16 (couleur, courbe, pointillés, droite en 5 s) : gestes jusqu'à 2 s en retard (deux défilements et
+     1 s minimum par clic) → un seul défilement et option `court` de `clic()` (trajet ≥ 0,35 s, arrêt 0,25 s) pour les
+     boutons voisins d'un même panneau ;
+  4. « un filtre se relie à chacune des deux questions » laissait croire à un lien automatique → « doit être relié » ;
+  5. zoom qui coupait le champ en cours de renommage → zoom arrêté à la fin de la réplique 17.
+  Mineurs corrigés dans la foulée : « bleu foncé » → « du bleu » (#227FD2 est un bleu moyen), « je les raccourcis »
+  entendu « je vais raccourcir » → « je raccourcis ces noms ». Gardés en écarts : « Combiné » cité sans infobulle
+  (icône seule), 1-2 images de chargement aux coupes, titre automatique « métriques 5 par … » de Metabase.

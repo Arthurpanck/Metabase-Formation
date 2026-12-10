@@ -993,3 +993,23 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Infobulles de groupe traversées en fin de vidéo malgré des cibles sur les bandeaux | `moveTo` trace un arc : vers la **gauche**, il plonge vers le bas (dans les petits rectangles) | enchaîner les survols vers la droite, ou passer par le panneau ; contrôle : pixels sombres (max RGB < 75) > 1,5 % à 2 i/s |
 | `W(n, /etats-unis/)` introuvable avec la voix | Whisper découpe « États -Unis », « d 'exemple » et garde la ponctuation | joindre les mots en retirant la ponctuation et en recollant « - » / « ' » (`W()` de `projets/carte-arborescente/scenes.js`) ; motifs à racine courte (`/resum/` pour « Résumé ») |
 | `habiller.py --titre "Carte\narborescente"` : `TypeError` dans `couper_titre` | `\n` littéral passé par bash | laisser la coupure automatique (`--titre "Carte arborescente"`) |
+
+
+## Ajouts v73 (création « Répartition et total sur un même graphique, sans SQL », Metabase 0.65.9.2, RETEX §94)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Visualiseur : la question ajoutée (« Clients par mois ») devient une 5ᵉ tranche des barres empilées | la carte d'origine est empilée ; « Combiné » met en courbe la dernière **catégorie**, pas la série ajoutée | « Paramètres » → bas de l'onglet « Affichage » → flèche de la série → `button "line icon"`, « Style de ligne » = 2ᵉ bouton après le libellé, `button "Droite"` |
+| Carte combinée affichée « <question>: Doohickey ⌄ » sur le tableau de bord | aucun titre enregistré par le visualiseur | retaper le titre : `textbox "Ajouter un titre"` du visualiseur, puis Entrée |
+| Séries du visualiseur nommées « <question>: <valeur> » | nommage par défaut | champ `input[value="<ancien nom>"]` : clic, `Control+A`, frappe, Tab ; le sélecteur par valeur ne marche plus après la frappe (viser à nouveau par le nouveau nom) |
+| Questions supprimées toujours proposées dans « Ajouter plus de données » (doublons « Clients par mois ») | l'index de recherche garde les cartes supprimées | `POST /api/search/re-init` puis attendre que `GET /api/search?q=…` ne les liste plus (`recherche/creer_objets.py --supprimer`) |
+| Point d'une courbe sur l'axe de droite introuvable pendant la prise (trouvé en `--debug`) | le curseur survolait déjà une série : l'autre axe perd ses graduations | relever les positions **au repos**, avant le premier survol de la carte (rappel de v31) |
+| Éditeur : « Empiler » coché d'office sur une question à SumIf | la question modifiée hérite de `stackable.stack_type` de l'originale | le dire dans la voix ; régler la série « Clients » (courbe, « Droite ») dans « Données » → « … » |
+| Pastilles de regroupement / d'agrégation : croix introuvable par `following::` | chaque pastille est un `button "<nom> close icon"` | `getByRole('button', {name: /Catégorie close icon$/}).getByRole('img', {name: 'close icon'})` |
+| `glossaire.py verifier` : bloquant sur le 2ᵉ bloc d'une réplique sous-titrée (création) | intention anglaise rattachée au seul 1er bloc | corrigé : blocs regroupés par phrase du storyboard |
+| Sous-titre incrusté qui masque le champ du nom d'une expression, « Terminé » ou le bouton « Droite » d'un popover | action en bas de l'écran ; un zoom n'y change rien (il bute sur le bas de la page) | 4ᵉ élément `"haut"` d'un sous-titre (`sous_titres.py`, générique) : ce bloc s'affiche en haut |
+| Zoom sur un graphique : haut de l'infobulle coupé (une catégorie manquante alors que la voix les annonce toutes) | l'infobulle s'ouvre au-dessus de la carte | pas de zoom pendant la lecture d'une infobulle, ou centre plus haut et facteur ≤ 1,15 |
+| `posTexte` (recherche d'un texte par script) vise un élément invisible : copie non tronquée d'une légende, titre de la carte DERRIÈRE la fenêtre du visualiseur | le DOM garde ces éléments ; « premier trouvé » ≠ « affiché » | ne retenir qu'un élément visible (`checkVisibility`) et réellement au premier plan (`elementFromPoint` sur son point) |
+| Gestes d'une réplique dense (couleur, courbe, pointillés, droite en 5 s) en retard de 1 à 2 s | règle de lisibilité : trajet ≥ 0,6 s + arrêt 0,4 s par clic, plus un défilement entre chaque | un seul défilement pour tout le bloc ; option `court` (trajet ≥ 0,35 s, arrêt 0,25 s) pour les boutons voisins d'un même panneau |
+| `W(n, /mode edition/)` jamais trouvé dans `mots.json` | Whisper donne des mots isolés | chercher le motif sur la suite des mots de la réplique mis bout à bout (`W()` de `combiner-series-sans-sql/scenes.js`) ; motifs tolérants à l'orthographe de Whisper (`/pointill/`, `/do\W*hick/`) |
+

@@ -1,0 +1,338 @@
+{
+ "_doc": "création sans vidéo d'origine : tempo ESTIMÉ (ecrire_script.py) ; voix_temps.py recalera sur la voix",
+ "phrases": [
+  {
+   "id": 1,
+   "partie": 0,
+   "t": 0.4,
+   "fin": 7.03,
+   "image": "demo",
+   "texte_fr": "Sur ce tableau de bord, le chiffre d'affaires de chaque mois, réparti par catégorie de produit.",
+   "texte_en": "On this dashboard, monthly revenue broken out by product category."
+  },
+  {
+   "id": 2,
+   "partie": 0,
+   "t": 7.53,
+   "fin": 12.3,
+   "image": "demo",
+   "texte_fr": "À côté, le nombre de clients du mois, toutes catégories confondues.",
+   "texte_en": "Next to it, the number of customers each month, all categories together."
+  },
+  {
+   "id": 3,
+   "partie": 0,
+   "t": 12.8,
+   "fin": 20.1,
+   "image": "demo",
+   "texte_fr": "J'aimerais les réunir : les catégories en barres empilées, et les clients en courbe, sur leur propre axe.",
+   "texte_en": "I want both on one chart: categories as stacked bars, and customers as a line on their own axis."
+  },
+  {
+   "id": 4,
+   "partie": 0,
+   "t": 20.6,
+   "fin": 25.97,
+   "image": "demo",
+   "texte_fr": "Mais l'éditeur de requête ne sait pas le faire directement. Voyons pourquoi.",
+   "texte_en": "But the query builder can't do this directly. Let's see why."
+  },
+  {
+   "id": 5,
+   "partie": 1,
+   "t": 26.97,
+   "fin": 32.97,
+   "image": "demo",
+   "texte_fr": "Dans l'« Éditeur », la question fait la somme du total, par mois et par catégorie.",
+   "texte_en": "In the Editor, the question sums the total, by month and by category."
+  },
+  {
+   "id": 6,
+   "partie": 1,
+   "t": 33.47,
+   "fin": 40.47,
+   "image": "demo",
+   "texte_fr": "J'ajoute le nombre de clients : le nombre de valeurs distinctes de « Client ».",
+   "texte_en": "I add the number of customers: Number of distinct values of Client."
+  },
+  {
+   "id": 7,
+   "partie": 1,
+   "t": 40.97,
+   "fin": 51.67,
+   "image": "demo",
+   "texte_fr": "Mais le regroupement vaut pour toutes les métriques : les clients seraient comptés par catégorie, et un client qui achète deux catégories, compté deux fois.",
+   "texte_en": "But the grouping applies to all metrics: customers would be counted per category, and a customer buying two categories counted twice."
+  },
+  {
+   "id": 9,
+   "partie": 1,
+   "t": 52.17,
+   "fin": 57.17,
+   "image": "demo",
+   "texte_fr": "D'ailleurs, Metabase ne trace même pas cette deuxième métrique.",
+   "texte_en": "In fact, Metabase doesn't even plot the second metric."
+  },
+  {
+   "id": 10,
+   "partie": 1,
+   "t": 57.67,
+   "fin": 65.7,
+   "image": "demo",
+   "texte_fr": "En SQL, on s'en sort avec une astuce : le total glissé comme une fausse catégorie. Voici deux façons de s'en passer.",
+   "texte_en": "In SQL there is a trick: the total as a fake category. Here are two ways without it."
+  },
+  {
+   "id": 11,
+   "partie": 2,
+   "t": 66.7,
+   "fin": 72.87,
+   "image": "demo",
+   "texte_fr": "Première façon, sur le tableau de bord : on garde les deux questions, et on les combine.",
+   "texte_en": "First way, on the dashboard: keep both questions, and combine them."
+  },
+  {
+   "id": 12,
+   "partie": 2,
+   "t": 73.37,
+   "fin": 80.73,
+   "image": "demo",
+   "texte_fr": "En mode édition, je survole le graphique du chiffre d'affaires, et je clique sur « Visualiser autrement ».",
+   "texte_en": "In edit mode, I hover over the revenue chart and click Visualize another way."
+  },
+  {
+   "id": 13,
+   "partie": 2,
+   "t": 81.23,
+   "fin": 88.23,
+   "image": "demo",
+   "texte_fr": "Dans « Ajouter plus de données », je cherche « Clients par mois », et je l'ajoute.",
+   "texte_en": "In Add more data, I search for Clients par mois and add it."
+  },
+  {
+   "id": 14,
+   "partie": 2,
+   "t": 88.73,
+   "fin": 95.1,
+   "image": "demo",
+   "texte_fr": "Les deux questions sont alignées mois par mois, mais les clients s'empilent sur les barres.",
+   "texte_en": "Both questions are lined up on the month, but customers are stacked on the bars."
+  },
+  {
+   "id": 15,
+   "partie": 2,
+   "t": 95.6,
+   "fin": 103.9,
+   "image": "demo",
+   "texte_fr": "Plutôt que le type « Combiné », qui choisirait seul la courbe, j'ouvre les « Paramètres » : chaque série a ses réglages.",
+   "texte_en": "Rather than the Combo type, which picks the line itself, I open Settings: each series has its own settings."
+  },
+  {
+   "id": 16,
+   "partie": 2,
+   "t": 104.4,
+   "fin": 112.4,
+   "image": "demo",
+   "texte_fr": "Pour les clients : du bleu, « Type d'affichage » en courbe, en pointillés, et l'axe à droite.",
+   "texte_en": "For customers: dark blue, Display type line, dashed, and the axis on the right."
+  },
+  {
+   "id": 17,
+   "partie": 2,
+   "t": 112.9,
+   "fin": 118.0,
+   "image": "demo",
+   "texte_fr": "Les barres restent empilées, et la courbe a sa propre échelle, à droite.",
+   "texte_en": "The bars stay stacked, and the line has its own scale on the right."
+  },
+  {
+   "id": 18,
+   "partie": 2,
+   "t": 118.5,
+   "fin": 127.5,
+   "image": "demo",
+   "texte_fr": "Les séries portent le nom de la question : je raccourcis ces noms.",
+   "texte_en": "Series are named after the question: I shorten them."
+  },
+  {
+   "id": 19,
+   "partie": 2,
+   "t": 128.0,
+   "fin": 136.0,
+   "image": "demo",
+   "texte_fr": "Onglet « Axes » : je nomme l'axe de gauche, chiffre d'affaires, et celui de droite, nombre de clients.",
+   "texte_en": "Axes tab: I label the left axis revenue and the right axis number of customers."
+  },
+  {
+   "id": 20,
+   "partie": 2,
+   "t": 136.5,
+   "fin": 143.5,
+   "image": "demo",
+   "texte_fr": "Un titre clair, « Sauvegarder », et j'enregistre le tableau de bord.",
+   "texte_en": "A clear title, Save, and I save the dashboard."
+  },
+  {
+   "id": 21,
+   "partie": 2,
+   "t": 144.0,
+   "fin": 149.0,
+   "image": "demo",
+   "texte_fr": "Et voilà : la répartition et le total sur un même graphique, sans SQL.",
+   "texte_en": "There it is: the breakdown and the total on one chart, without SQL."
+  },
+  {
+   "id": 22,
+   "partie": 2,
+   "t": 149.5,
+   "fin": 155.5,
+   "image": "demo",
+   "texte_fr": "En décembre, l'infobulle donne les quatre catégories et les 360 clients du mois.",
+   "texte_en": "In December, the tooltip shows the four categories and the month's 360 customers."
+  },
+  {
+   "id": 23,
+   "partie": 2,
+   "t": 156.0,
+   "fin": 164.57,
+   "image": "demo",
+   "texte_fr": "Une condition : les deux questions doivent être regroupées sur la même période, ici, par mois. Sinon, le graphique est faux.",
+   "texte_en": "One condition: both questions must be grouped by the same period, here the month. Otherwise the chart is wrong."
+  },
+  {
+   "id": 24,
+   "partie": 2,
+   "t": 165.07,
+   "fin": 170.5,
+   "image": "demo",
+   "texte_fr": "Et un filtre du tableau de bord doit être relié à chacune des deux questions.",
+   "texte_en": "And a dashboard filter has to be connected to each of the two questions."
+  },
+  {
+   "id": 25,
+   "partie": 3,
+   "t": 171.5,
+   "fin": 179.07,
+   "image": "demo",
+   "texte_fr": "Deuxième façon, pour en faire une question à part entière : la catégorie passe du regroupement aux métriques.",
+   "texte_en": "Second way, to make it a question of its own: the category moves from the grouping to the metrics."
+  },
+  {
+   "id": 26,
+   "partie": 3,
+   "t": 179.57,
+   "fin": 184.8,
+   "image": "demo",
+   "texte_fr": "Dans l'« Éditeur », je retire la catégorie du regroupement, puis la somme.",
+   "texte_en": "In the Editor, I remove the category from the grouping, then the sum."
+  },
+  {
+   "id": 27,
+   "partie": 3,
+   "t": 185.3,
+   "fin": 196.3,
+   "image": "demo",
+   "texte_fr": "Nouvelle métrique, « Expression personnalisée » : SumIf, la somme du total si la catégorie vaut Doohickey.",
+   "texte_en": "New metric, Custom Expression: SumIf, the sum of the total if the category is Doohickey."
+  },
+  {
+   "id": 28,
+   "partie": 3,
+   "t": 196.8,
+   "fin": 203.8,
+   "image": "demo",
+   "texte_fr": "Je la nomme Doohickey, et de même pour Gadget, Gizmo et Widget.",
+   "texte_en": "I name it Doohickey, and the same for Gadget, Gizmo and Widget."
+  },
+  {
+   "id": 29,
+   "partie": 3,
+   "t": 204.3,
+   "fin": 213.3,
+   "image": "demo",
+   "texte_fr": "Puis le nombre de clients : Distinct de « Client », nommé Clients.",
+   "texte_en": "Then the number of customers: Distinct of Client, named Clients."
+  },
+  {
+   "id": 30,
+   "partie": 3,
+   "t": 213.8,
+   "fin": 219.8,
+   "image": "demo",
+   "texte_fr": "Je visualise : une colonne par catégorie, plus les clients, par mois seulement.",
+   "texte_en": "I visualize: one column per category, plus customers, by month only."
+  },
+  {
+   "id": 31,
+   "partie": 3,
+   "t": 220.3,
+   "fin": 227.2,
+   "image": "demo",
+   "texte_fr": "L'empilement de la question est conservé : les clients s'empilent aussi, en fine tranche au sommet.",
+   "texte_en": "The question's stacking is kept: customers are stacked too, as a thin slice on top."
+  },
+  {
+   "id": 32,
+   "partie": 3,
+   "t": 227.7,
+   "fin": 235.73,
+   "image": "demo",
+   "texte_fr": "Et en empilant, Metabase ne sépare plus les axes. Dans les réglages, onglet « Données », je règle la série Clients :",
+   "texte_en": "And when stacking, Metabase no longer splits the axes. In the settings, Data tab, I set the Clients series:"
+  },
+  {
+   "id": 33,
+   "partie": 3,
+   "t": 236.23,
+   "fin": 242.23,
+   "image": "demo",
+   "texte_fr": "courbe, pointillés, et l'axe à droite.",
+   "texte_en": "line, dashed, and the axis on the right."
+  },
+  {
+   "id": 34,
+   "partie": 3,
+   "t": 242.73,
+   "fin": 251.1,
+   "image": "demo",
+   "texte_fr": "Même graphique, dans une seule question. La limite : une expression par catégorie, à compléter si une catégorie s'ajoute.",
+   "texte_en": "Same chart, in one question. The limit: one expression per category, to update when a category is added."
+  },
+  {
+   "id": 35,
+   "partie": 4,
+   "t": 252.1,
+   "fin": 257.1,
+   "image": "demo",
+   "texte_fr": "Deux unités différentes : c'est le cas où un second axe est légitime.",
+   "texte_en": "Two different units: that's when a second axis makes sense."
+  },
+  {
+   "id": 36,
+   "partie": 4,
+   "t": 257.6,
+   "fin": 264.9,
+   "image": "demo",
+   "texte_fr": "Mais nommez toujours les deux axes, et distinguez la courbe des barres : une autre forme, un autre style.",
+   "texte_en": "But always label both axes, and make the line stand out from the bars: another shape, another style."
+  },
+  {
+   "id": 38,
+   "partie": 4,
+   "t": 265.4,
+   "fin": 271.17,
+   "image": "demo",
+   "texte_fr": "Le SQL reste utile quand le total suit une règle que l'éditeur ne sait pas écrire.",
+   "texte_en": "SQL is still useful when the total follows a rule the query builder can't express."
+  },
+  {
+   "id": 39,
+   "partie": 4,
+   "t": 271.67,
+   "fin": 279.5,
+   "image": "demo",
+   "texte_fr": "Sinon : « Visualiser autrement » sur un tableau de bord, ou une expression par catégorie dans une seule question.",
+   "texte_en": "Otherwise: Visualize another way on a dashboard, or one expression per category in a single question."
+  }
+ ]
+}
