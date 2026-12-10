@@ -1,6 +1,6 @@
 # Contrôles de l'intégration (refonte de décembre 2026)
 
-Produit par [`controles.py`](controles.py) sur les 56 vidéos de `playlists.json`. Mesures brutes : [`controles.json`](controles.json).
+Produit par [`controles.py`](controles.py) sur les 57 vidéos de `playlists.json`. Mesures brutes : [`controles.json`](controles.json).
 
 | Contrôle | Résultat |
 | --- | --- |
@@ -16,7 +16,7 @@ Produit par [`controles.py`](controles.py) sur les 56 vidéos de `playlists.json
 | prérequis | OK |
 | renvois | OK |
 
-Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 26/26/26, `2-intermediaire` 18/18/18, `3-avance` 12/12/12. Liens Markdown vérifiés : 232.
+Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 27/27/27, `2-intermediaire` 18/18/18, `3-avance` 12/12/12. Liens Markdown vérifiés : 235.
 
 ## Mesures par vidéo
 
@@ -38,16 +38,17 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 26/26/26, `
 | 1-debutant/14 - Cartes d'indicateurs Metabase - nombre, tendance, jauge, progression.mp4 | 109.94 | 1920×1080 30 i/s | aac 2 can. | -16.2 | 3.64 | 1.67 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/15 - Créer un tableau de bord dans Metabase - cartes, texte, onglets, PDF.mp4 | 362.90 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.76 | 1.22 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/16 - Enregistrer une question dans un tableau de bord Metabase.mp4 | 94.43 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.66 | 1.62 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/17 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4 | 424.12 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.41 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/18 - Filtres Metabase à 3 niveaux - tableau de bord, section, question.mp4 | 207.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.52 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/19 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4 | 49.50 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.5 | 1.61 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/20 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4 | 59.65 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.39 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/21 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4 | 80.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.38 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/22 - Documents Metabase - créer, enrichir et partager un rapport.mp4 | 219.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.72 | 1.4 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/23 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.13 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/24 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/25 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
-| 1-debutant/26 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/17 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4 | 62.60 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.64 | 2.11 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/18 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4 | 424.12 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.41 | 0.0 / 0.14, 2.8 s |
+| 1-debutant/19 - Filtres Metabase à 3 niveaux - tableau de bord, section, question.mp4 | 207.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.52 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/20 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4 | 49.50 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.5 | 1.61 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/21 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4 | 59.65 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.39 | 0.0 / 0.14, 2.8 s |
+| 1-debutant/22 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4 | 80.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.38 | 0.0 / 0.14, 2.8 s |
+| 1-debutant/23 - Documents Metabase - créer, enrichir et partager un rapport.mp4 | 219.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.72 | 1.4 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/24 - Mode Recherche de Metabase - l'IA explique une hausse, et on partage.mp4 | 241.90 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.74 | 1.13 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/25 - Metabot dans Metabase - l'assistant IA qui prend le relais.mp4 | 167.73 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.56 | 1.34 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/26 - Trouver ses données dans Metabase - recherche, palette et collections.mp4 | 281.01 | 1920×1080 30 i/s | aac 2 can. | -16.0 | 3.68 | 1.12 | 0.0 / 0.14, 2.8 s |
+| 1-debutant/27 - Raccourcis clavier Metabase - aller plus vite partout.mp4 | 43.33 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.46 | 1.33 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/01 - Expressions personnalisées Metabase - colonnes, filtres, agrégations.mp4 | 438.13 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.27 | 0.0 / 0.0, 2.8 s |
 | 2-intermediaire/02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion.mp4 | 63.03 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.7 | 1.27 | 0.0 / 0.14, 2.8 s |
 | 2-intermediaire/03 - Fonction if dans Metabase - conditions, case et le raccourci.mp4 | 155.80 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.74 | 1.22 | 0.0 / 0.0, 2.8 s |
