@@ -234,13 +234,16 @@
    "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
   },
   {
-   "fichier": "2-intermediaire/08 - Jointure sur une expression personnalisée dans Metabase.mp4",
+   "fichier": "2-intermediaire/06 - Jointure sur une expression personnalisée dans Metabase.mp4",
    "playlist": "Intermédiaire",
    "titre": "Jointure sur une expression personnalisée dans Metabase",
    "titre_miniature": "Joindre sur une expression",
    "playlist_miniature": "Intermédiaire",
    "habiller": false,
-   "note": "refaite ou retouchée par une autre session : à habiller ensuite avec ce même outil"
+   "note": "Refaite le 10/12/2026 depuis le remontage deab66e (sans la démo de la constante 1 = 1) : logo corrigé (remplacer_logo.py), 3 gels + 1 ralenti de lisibilité, fin retoucher.py (fin_parole 39,86 : « Plutôt cool ! Amusez-vous bien ! » retiré comme à l'audit A3b), habiller.py --mode remplacer --coupe 40.33, puis ajouter_fin.py --depuis-carte ; specs dans travail/jointure06 (non versé) ; ne pas rehabiller.",
+   "fin": "remplacer",
+   "coupe": 40.33,
+   "vignette": 18.17
   },
   {
    "fichier": "2-intermediaire/09 - Modèles Metabase - une source de données propre et réutilisable.mp4",
