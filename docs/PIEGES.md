@@ -970,3 +970,9 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Repère d'action en avance de 2 s sur le mot voulu | `W(i, 'motif')` prend la 1re occurrence ; le mot revient plus tôt dans la réplique (« Reste à enregistrer… Enregistrer sous ») | vérifier l'unicité du motif dans la réplique, sinon `W(i, motif, k)` |
 | « au plus » entendu « ou plus » (sens inversé) | synthèse : /o/ et /u/ proches, Whisper transcrit « ou » | écrire « maximum » ; contrôler les chiffres et limites dans la transcription Whisper de chaque clip |
 | Image finale bleue figée par `habiller.py` | `composer.py` fond vers le fond bleu (`fondu_fin`) avant la fin de la voix | figer la dernière image de contenu avant le fondu (ffmpeg `tpad`) ou régler `montage.fondu_fin` après la voix |
+## Ajouts v94 (Débutant « Visualiser autrement », Metabase 0.65.9.2)
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Infobulles de graphique dès que le curseur traverse un graphique | survol ECharts ; un `<style>` injecté est bloqué par la CSP de Metabase | style en ligne `pointer-events: none !important` sur `[_echarts_instance_]` et `[aria-label="Légende"]`, via `MutationObserver` (RETEX §94) |
+| 2 dernières secondes vides (fond uni) d'une vidéo qui finit sur le contenu | `montage.fondu_fin` par défaut = durée − 2,9 s | `"fondu_fin": [99, 100]` |
+| `habiller.py --mode contenu` fige une image antérieure au dernier geste | le curseur ne compte pas comme mouvement | `--mode remplacer --coupe <fin>` puis `ajouter_fin.py --depuis-carte` |

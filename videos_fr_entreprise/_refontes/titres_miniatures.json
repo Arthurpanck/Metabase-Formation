@@ -537,6 +537,18 @@
    "titre_miniature": "La Bibliothèque",
    "playlist_miniature": "Avancé",
    "fin": "remplacer"
+  },
+  {
+   "fichier": "1-debutant/17 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4",
+   "playlist": "Débutant",
+   "titre": "Visualiser autrement dans Metabase : une question, plusieurs vues",
+   "titre_miniature": "Une question,\nplusieurs vues",
+   "playlist_miniature": "Débutant",
+   "fin": "remplacer",
+   "coupe": 56.93,
+   "vignette": 19.97,
+   "habiller": false,
+   "note": "Habillée le 10/12/2026 depuis travail/une-question-plusieurs-vues/video.mp4 (--mode remplacer --coupe 56.93 : en mode contenu, l'image figée était celle d'avant le dernier geste du curseur), puis ajouter_fin.py --depuis-carte ; ne pas rehabiller."
   }
  ]
 }

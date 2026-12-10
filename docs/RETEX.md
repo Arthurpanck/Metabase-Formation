@@ -4461,3 +4461,51 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
   2,3 / 2,6 / 2,8 / 3,0 / 3,5 s, LUFS, puis `controles.py` (contrôle « miniature » : image à 1,0 s ≈ PNG).
 - **Renumérotation** : `generer_docs.py` corrige les liens mais pas les libellés « Débutant NN - » / « Intermédiaire NN - »
   des tableaux de `RETOUCHES.md` : les recaler à la main.
+
+## 94. Création « Visualiser autrement dans Metabase : une question, plusieurs vues » (Débutant 17, 10 décembre 2026)
+
+**Demande** : découper l'Intermédiaire 15 « Combiner des graphiques dans un tableau de bord Metabase » (doublage de
+*New in Metabase 55*, trois démonstrations du Visualizer sans jamais le nommer) ; sa 1re partie devient une vidéo
+Débutant autonome. Projet `projets/une-question-plusieurs-vues/`, Metabase **v0.65.9.2** (glossaire `i18n/actuel` mis à
+jour), vidéo habillée 1:03, voix 12 répliques, 545 caractères, **241 crédits** (compteur 119 661 → 119 902 ; ratio
+≈ 0,44 crédit par caractère, comme déjà vu en §66-70), aucune régénération. Budget fixé : 600 crédits.
+
+**Méthode retenue : nouvelle prise, pas de remontage.** La vidéo existante commençait déjà en mode édition, rétrécie
+dans le cadre, passait par « Dupliquer » pour chaque vue, montrait « Category » / « Created At » et ne prouvait pas que la
+question restait intacte. Nouvelle prise « voix d'abord » (méthode §89 : `voix_temps.py`, `T()`/`W()`), données
+traduites, et une preuve à l'écran : clic sur le titre de la carte → la question d'origine s'ouvre, toujours en barres.
+
+**Ce que fait le Visualizer en 0.65.9.2 (sondes `--debug --explore`)**
+- Mode édition → barre d'outils de la carte : `img "lineandbar icon"`, infobulle « Visualiser autrement » ; après un
+  premier passage, l'infobulle devient « Modifier la visualisation ».
+- Fenêtre : « Gérer les données » / « Ajouter plus de données » à gauche, types en bas (`getByRole('img', {name:
+  'Aire'})`, `input[value=area]:checked` pour attendre), pastilles du bas `button "Date de commande: Mois Supprimer"`,
+  titre éditable `textbox "Ajouter un titre"`, `Sauvegarder` dans la fenêtre puis celui du tableau de bord.
+- Enregistrement : la vue va dans `dashcard.visualization_settings.visualization` (`display`, `columnValuesMapping`,
+  `settings["card.title"]`) ; la question (`/api/card/:id`) garde son `display` et sa requête. Le menu « … » de la carte
+  en lecture n'a que « Télécharger les résultats » ; le **titre de la carte ouvre la question d'origine**.
+
+**Pièges nouveaux** (aussi dans PIEGES.md)
+1. **Infobulles de graphique quand le curseur traverse un graphique** pour aller ailleurs (9 occurrences dans la 1re
+   prise). Un `<style>` injecté est **sans effet : la CSP de Metabase le bloque** ; il faut le style en ligne :
+   `el.style.setProperty('pointer-events', 'none', 'important')` sur `[_echarts_instance_]` (et `[aria-label="Légende"]`,
+   qui surligne une série au survol), réappliqué par un `MutationObserver` (dans `nettoyer()`). À ne faire que si aucun
+   geste ne vise un point du graphique.
+2. `composer.py` fait par défaut un fondu de la fenêtre vers le fond à `durée − 2,9 s` (`montage.fondu_fin`) : sans plan
+   de motion design final, les 2 dernières secondes étaient vides. `"fondu_fin": [99, 100]` pour finir sur le contenu.
+3. `habiller.py --mode contenu` fige l'image juste après le **dernier mouvement détecté** (écart d'image > 0,4) : un
+   déplacement du curseur n'en est pas un, l'image figée était celle d'avant le dernier geste (main sur le titre). Pour
+   montrer la vidéo jusqu'au bout : `--mode remplacer --coupe <dernière image>`, puis `ajouter_fin.py --depuis-carte`.
+4. « puis Sauvegarder » dit 1,7 s avant que le geste puisse suivre (taper le nouveau titre d'abord) : clip payé **coupé
+   dans son silence** et seconde moitié écartée de 1,5 s (`ffmpeg atrim` + `anullsrc` + `concat`, 0 crédit), avant
+   `voix_temps.py plan` (qui recalcule les débuts).
+5. Whisper entend « R » pour « Aire » : `W()` doit accepter la ponctuation collée (`/^(aire|r|air)\W*$/`).
+6. `habiller.py --titre` en ligne de commande : `\n` n'est pas interprété ; passer un vrai saut de ligne (`$'…\n…'`).
+
+**QA indépendante** (Opus, `high`) : LIVRABLE, 0 bloquant, 6 mineurs (13 gestes à −0,34…+0,65 s de leur mot, 94 mots
+retrouvés par Whisper, −16,3 LUFS) ; 4 mineurs corrigés par une prise de plus (0 crédit) : éclair de légende, curseur
+sur l'icône « T » après le crayon, curseur cachant une icône de type, zone vide avant le camembert (0,6 → ≈ 0,15 s).
+
+**Intégration** : `videos_fr_entreprise/integration/ajouter_visualiser_debutant17.py` (Débutant 17 → 26 deviennent
+18 → 27, vidéo suivante de la 16, renvois, `pourquoi.json`, `renommages.json`, `titres_miniatures.json`), puis
+`maj_durees.py`, `generer_docs.py`, `controles.py` ; libellés « Débutant NN » de RETOUCHES.md recalés à la main.

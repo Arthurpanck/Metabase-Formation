@@ -142,15 +142,35 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
   la playlist, plus Événements), `renommages.json` : [`integration/deplacer_trompeurs_inter18.py`](integration/deplacer_trompeurs_inter18.py).
   Aucun nouveau rendu, aucun crédit ElevenLabs.
 
+## Ajout du 10 décembre 2026 : « Visualiser autrement » en Débutant 17
+
+- **Nouvelle vidéo Débutant n° 17** « Visualiser autrement dans Metabase : une question, plusieurs vues » (1:03),
+  juste après « Enregistrer une question dans un tableau de bord Metabase » (même mode édition) et avant les filtres
+  de tableau de bord. C'est la **1re partie** de l'Intermédiaire 15 « Combiner des graphiques dans un tableau de bord
+  Metabase », qui mélangeait trois démonstrations du même outil sans jamais le nommer : depuis le tableau de bord, en mode
+  édition, « Visualiser autrement » change le type d'une carte (aires, courbe, camembert) et retire une dimension, sans
+  modifier la question ni en créer une nouvelle ; un clic sur le titre de la carte montre ensuite la question d'origine,
+  toujours en barres.
+- **Nouvelle prise** plutôt qu'un remontage (vidéo d'origine regardée image par image) : l'entrée en mode édition n'y
+  était pas montrée, l'interface était rétrécie dans le cadre, chaque vue passait par « Dupliquer », les colonnes étaient
+  en anglais et rien ne montrait que la question restait intacte. Projet
+  [`projets/une-question-plusieurs-vues/`](../projets/une-question-plusieurs-vues/README.md), Metabase 0.65.9.2,
+  voix Clémence (12 répliques, 545 caractères, 241 crédits ElevenLabs), QA indépendante : livrable.
+- Les Débutant 17 → 26 deviennent 18 → 27 (vidéos et miniatures) ; la 16 conseille maintenant cette vidéo ; renvois,
+  `pourquoi.json`, `renommages.json`, `_refontes/titres_miniatures.json` :
+  [`integration/ajouter_visualiser_debutant17.py`](integration/ajouter_visualiser_debutant17.py).
+- **L'Intermédiaire 15 n'est pas modifiée** : elle reste en place jusqu'à son remplacement par une vidéo « combiner des
+  séries » (autre session) ; l'entonnoir est abandonné.
+
 ## Playlists
 
-Les 56 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
+Les 57 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
 `NN - Titre YouTube.mp4` (NN = rang dans la playlist). Le classement, les titres et les descriptions prêtes à coller
 sont dans [PLAYLISTS.md](PLAYLISTS.md) et [playlists.json](playlists.json).
 
 | Dossier | Playlist | Vidéos | Durée |
 | --- | --- | --- | --- |
-| [1-debutant/](1-debutant/) | Débutant | 26 | 92:31 |
+| [1-debutant/](1-debutant/) | Débutant | 27 | 93:34 |
 | [2-intermediaire/](2-intermediaire/) | Intermédiaire | 18 | 75:41 |
 | [3-avance/](3-avance/) | Avancé | 12 | 53:53 |
 
@@ -191,8 +211,8 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
 | Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [15 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/15%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
-| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [18 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/18%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
-| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [17 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/17%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
+| Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [19 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/19%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
+| Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [18 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/18%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
 | Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [16 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/16%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
 | Améliorations des visualisations | Figer les lignes et séparer les séries | [12 - Tableaux et graphiques lisibles dans Metabase - 2 réglages d'affichage](1-debutant/12%20-%20Tableaux%20et%20graphiques%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) |
 

@@ -88,7 +88,7 @@ module.exports = (M) => {
       // aucun geste ne vise un point de graphique : survol des graphiques neutralisé (infobulles et surbrillances
       // quand le curseur traverse un graphique pour aller ailleurs)
       // (style en ligne : un <style> injecté est bloqué par la CSP de Metabase)
-      const g = () => document.querySelectorAll('[_echarts_instance_]').forEach(e => { if (e.style.pointerEvents !== 'none') e.style.setProperty('pointer-events', 'none', 'important'); });
+      const g = () => document.querySelectorAll('[_echarts_instance_], [aria-label="Légende"]').forEach(e => { if (e.style.pointerEvents !== 'none') e.style.setProperty('pointer-events', 'none', 'important'); });
       g(); if (!window.__net2) { window.__net2 = new MutationObserver(g); window.__net2.observe(document.body, { childList: true, subtree: true }); }
       f(); if (!window.__net) { window.__net = new MutationObserver(f); window.__net.observe(document.body, { childList: true, subtree: true }); }
     });
@@ -107,7 +107,8 @@ module.exports = (M) => {
     await P().waitForFunction((v) => !!document.querySelector(`input[value="${v}"]:checked`),
       { line: 'line', area: 'area', pie: 'pie', bar: 'bar' }[{ Courbe: 'line', Aire: 'area', Camembert: 'pie', Barres: 'bar' }[nom]],
       { timeout: 10000 }).catch(() => log('type non coché ?', nom));
-    await sleep(250); await ancrePeinte(c + 0.15);
+    if (nom === 'Camembert') await P().waitForFunction(() => document.querySelectorAll('[role=dialog] svg path').length >= 3, null, { timeout: 10000 }).catch(() => log('camembert pas dessiné ?'));
+    await sleep(nom === 'Camembert' ? 400 : 250); await ancrePeinte(c + 0.15);   // pas de zone vide avant le camembert (QA M2)
     return c;
   }
 
@@ -139,6 +140,7 @@ module.exports = (M) => {
       const tc = await clicCoupe(W(3, /edition/, 1.3), crayon, { dur: 0.9 },
         () => page.getByText(/Vous êtes en train d.éditer ce tableau de bord/).first().waitFor({ timeout: 15000 }));
       await shot('edition');
+      await survol(tc + 0.5, null, { xy: { x: 1000, y: 140 }, dur: 0.6 });   // hors du bouton « T » (QA M5)
       // survol de la carte (barre d'outils), arrêt sous la barre d'outils, puis l'icône
       await survol(Math.max(W(4, /survole/, 0.3), tc + 0.9), carte(), { dur: 0.9, ox: 0.62, oy: 0.10 });
       const icone = carte().getByRole('img', { name: 'lineandbar icon' });
@@ -150,7 +152,7 @@ module.exports = (M) => {
       await type('Aire').waitFor({ timeout: 15000 });
       await sleep(400); await ancrePeinte(c + 0.6);
       await shot('fenetre');
-      await survol(W(5, /bas/, 0.4), null, { xy: { x: 590, y: 760 }, dur: 1.0 });   // au-dessus de la barre des types
+      await survol(W(5, /bas/, 0.4), null, { xy: { x: 590, y: 738 }, dur: 1.0 });   // au-dessus de la barre des types, sans cacher d'icône (QA M4)
     },
 
     // ------------------------------------------------------------------ 2. type, puis dimension retirée
