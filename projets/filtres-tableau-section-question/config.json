@@ -1,0 +1,257 @@
+{
+ "titre": "Filtrer un tableau de bord, une section ou une question dans Metabase",
+ "_creation": "refonte de Débutant 17 (création originale, déc. 2026) : la voix donne le tempo (voix_temps.py)",
+ "base": "http://localhost:3000",
+ "user": "demo@example.com",
+ "password": "Demo-Pass-2026!",
+ "locale": "fr-FR",
+ "viewport": {
+  "w": 1600,
+  "h": 900
+ },
+ "dpr": 1.5,
+ "chrome_ui_px": 87,
+ "start": "/dashboard/2",
+ "utilisateur": {
+  "prenom": "Claire",
+  "nom": "Moreau",
+  "email_prefixe": "claire.moreau"
+ },
+ "voix": {
+  "fournisseur": "ElevenLabs",
+  "modele": "eleven_v4",
+  "voice_id": "i21CEl4V2LyRfaESBSjO",
+  "nom": "Clémence – Warm E-learning Instructor",
+  "tempo_max": 1.12
+ },
+ "sans_bulle_url": true,
+ "montage": {
+  "duree": 201.74,
+  "fenetre_largeur": 1920,
+  "fenetre_haut": 0,
+  "sortie": [
+   1920,
+   1080
+  ],
+  "cartes": [],
+  "zooms": [],
+  "plans_originaux": [
+   {
+    "debut": 0.0,
+    "fin": 23.67,
+    "fondu_entree": 0,
+    "fondu": 0.45,
+    "decalage": -0.0,
+    "source": "travail/fsq/motion/A.mp4"
+   },
+   {
+    "debut": 53.25,
+    "fin": 68.35,
+    "fondu_entree": 0.45,
+    "fondu": 0.45,
+    "decalage": -52.8,
+    "source": "travail/fsq/motion/B.mp4"
+   },
+   {
+    "debut": 120.1,
+    "fin": 131.12,
+    "fondu_entree": 0.45,
+    "fondu": 0.45,
+    "decalage": -119.65,
+    "source": "travail/fsq/motion/C.mp4"
+   },
+   {
+    "debut": 179.51,
+    "fin": 201.74,
+    "fondu_entree": 0.45,
+    "fondu": 0,
+    "decalage": -179.06,
+    "source": "travail/fsq/motion/D.mp4"
+   }
+  ],
+  "annotations": [
+   {
+    "t": [
+     35.5,
+     36.72
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 254,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     35.5,
+     36.72
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 254,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     35.5,
+     36.72
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 574,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     35.5,
+     36.72
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 574,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     44.56,
+     46.18
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 254,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     44.56,
+     46.18
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 254,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     44.56,
+     46.18
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 574,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     44.56,
+     46.18
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 574,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     110.82,
+     115.52
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 254,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     110.82,
+     115.52
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 254,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     110.82,
+     115.52
+    ],
+    "type": "etiquette",
+    "x": 130,
+    "y": 207,
+    "texte": "filtrées : Gizmo",
+    "taille": 30
+   },
+   {
+    "t": [
+     113.42,
+     115.52
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 574,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     113.42,
+     115.52
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 574,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     113.42,
+     115.52
+    ],
+    "type": "etiquette",
+    "x": 130,
+    "y": 527,
+    "texte": "inchangées",
+    "taille": 30
+   },
+   {
+    "t": [
+     174.6,
+     179.31
+    ],
+    "type": "cadre",
+    "x": 29,
+    "y": 600,
+    "w": 771,
+    "h": 257
+   },
+   {
+    "t": [
+     174.6,
+     179.31
+    ],
+    "type": "cadre",
+    "x": 800,
+    "y": 600,
+    "w": 771,
+    "h": 257
+   }
+  ],
+  "annotations_style": {
+   "fondu": 0.25,
+   "fond": "#163D6B",
+   "texte": "#FFFFFF"
+  },
+  "ecart_ancres_min": 0.02
+ }
+}

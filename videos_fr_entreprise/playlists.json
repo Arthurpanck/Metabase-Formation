@@ -5,8 +5,8 @@
    "dossier": "1-debutant",
    "description": "Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents, mode Recherche de l'IA et Metabot, puis trouver ses données et importer un fichier Excel ou CSV.",
    "nombre": 26,
-   "duree_s": 5143.6,
-   "duree": "85:44"
+   "duree_s": 5284.3,
+   "duree": "88:04"
   },
   {
    "playlist": "Intermédiaire",
@@ -387,7 +387,7 @@
    "rang": 16,
    "fichier": "1-debutant/16 - Regroupement temporel Metabase - un filtre pour changer de période.mp4",
    "titre": "Regroupement temporel Metabase : un filtre pour changer de période",
-   "description": "Un seul filtre « Regroupement temporel » fait passer tout un tableau de bord Metabase au jour, à la semaine, au mois, au trimestre ou à l'année.\n\nDans cette vidéo :\n• Avant : des cartes figées par mois, des questions copiées pour chaque période\n• Après : un filtre « Regroupement temporel », des regroupements de dates déjà prêts\n• Barres, courbes, tableaux croisés : toutes les cartes changent d'un coup\n• Ajouter le filtre : modifier le tableau de bord, choisir la date, « Connexion automatique »\n• Une seule question par indicateur, sans colonne personnalisée en plus\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)\nVidéo suivante conseillée : « Filtres sur les cartes et les titres d'un tableau de bord Metabase » (Débutant, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters\n\n#Metabase #TableauDeBord #Filtres",
+   "description": "Un seul filtre « Regroupement temporel » fait passer tout un tableau de bord Metabase au jour, à la semaine, au mois, au trimestre ou à l'année.\n\nDans cette vidéo :\n• Avant : des cartes figées par mois, des questions copiées pour chaque période\n• Après : un filtre « Regroupement temporel », des regroupements de dates déjà prêts\n• Barres, courbes, tableaux croisés : toutes les cartes changent d'un coup\n• Ajouter le filtre : modifier le tableau de bord, choisir la date, « Connexion automatique »\n• Une seule question par indicateur, sans colonne personnalisée en plus\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)\nVidéo suivante conseillée : « Filtres Metabase à 3 niveaux : tableau de bord, section, question » (Débutant, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters\n\n#Metabase #TableauDeBord #Filtres",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -408,18 +408,18 @@
   {
    "playlist": "Débutant",
    "rang": 17,
-   "fichier": "1-debutant/17 - Filtres sur les cartes et les titres d'un tableau de bord Metabase.mp4",
-   "titre": "Filtres sur les cartes et les titres d'un tableau de bord Metabase",
-   "description": "Placez un filtre sur une seule carte ou sur un titre de tableau de bord Metabase, pour ne filtrer qu'une partie de la page.\n\nDans cette vidéo :\n• Utiliser un filtre propre à une carte\n• Ajouter un filtre à une carte en mode édition\n• Ajouter un filtre à un titre et y connecter les cartes voulues\n• Combiner filtre de titre et filtres de cartes\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)\nVidéo suivante conseillée : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters\n\n#Metabase #TableauDeBord #Filtres",
+   "fichier": "1-debutant/17 - Filtres Metabase à 3 niveaux - tableau de bord, section, question.mp4",
+   "titre": "Filtres Metabase à 3 niveaux : tableau de bord, section, question",
+   "description": "Filtrez tout un tableau de bord Metabase, une seule section ou une seule question : les trois niveaux de filtre, et quand utiliser chacun.\n\nDans cette vidéo :\n• Le filtre de tableau de bord : un critère commun à toute la page\n• Le filtre de section : posé sur un titre, il ne filtre que les questions de sa partie\n• Relier un filtre de section aux bonnes questions, et laisser les autres de côté\n• Le filtre de question : comparer la même question sur deux catégories, côte à côte\n• Choisir le bon niveau : commencer en haut, descendre seulement si c'est utile\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)\nVidéo suivante conseillée : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters\n\n#Metabase #TableauDeBord #Filtres",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
     "#Filtres"
    ],
-   "duree_s": 66.6,
-   "duree": "1:07",
+   "duree_s": 207.3,
+   "duree": "3:27",
    "ancien_nom": "Filtres sur les cartes et les titres - FR (doublage Clémence).mp4",
-   "slug": "new-in-metabase-56-filters-on-dashboard-cards-and-in-headings",
+   "slug": "filtres-tableau-section-question",
    "documentation": [
     "https://www.metabase.com/docs/latest/dashboards/filters"
    ],

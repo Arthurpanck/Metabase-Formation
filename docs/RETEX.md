@@ -4259,3 +4259,69 @@ API REST) : 21 générations (1 test + 20 répliques), ≈ 1 840 caractères, au
 Écran « On fait de la science… » ≈ 0,5 s à chaque « Visualiser » (réel) ; `vitesse_curseur.py` ne suit pas le curseur
 dans les menus zoomés ni au passage flèche → main (mesures à l'œil) ; coupe franche RECHERCHEX → récapitulatif
 (même langage visuel, voulu) ; titre YouTube sans « Metabase » (choisi à la demande de l'utilisateur en F2, gardé).
+
+## 87. Débutant 17 refaite : « Filtres Metabase à 3 niveaux : tableau de bord, section, question » (9 décembre 2026)
+
+**Demande** : l'ancienne Débutant 17 (« Filtres sur les cartes et les titres… », doublage de *New in Metabase 56*,
+1:07) n'expliquait ni le sujet ni l'utilité. Refaire au moins 2 min, didactique : filtrer tout le tableau de bord, une
+**portion** (filtre de titre = filtre de section), ou une seule **question** ; ne jamais dire « carte » ; un peu de
+motion design. Projet `projets/filtres-tableau-section-question/`, Metabase **v0.65.9.1** (`i18n/actuel` mis à jour),
+vidéo 3:27 habillée (voix 3:22, 36 répliques, ≈ 2 850 caractères ElevenLabs, dont 3 répliques reformulées).
+
+**Ce qui a marché**
+- **Un exemple qui rend chaque niveau nécessaire** : tableau de bord « Suivi commercial » en trois sections. La
+  « Période » vaut pour tout ; une catégorie de produit n'a de sens que pour « Ventes » (un client n'a pas de
+  catégorie) → filtre de section ; comparer deux catégories côte à côte → la même question deux fois, chacune avec son
+  filtre de question. Le besoin est posé (diapositive) **avant** le geste (live), dans les trois parties.
+- **Motion design en mp4 via `montage.plans_originaux`** : `motion.py` (PIL, 30 i/s) rend 4 séquences (maquette de
+  tableau de bord qui se construit, puis les trois niveaux ; pointillés ✓/✕ vers les sections ; deux tuiles ; résumé),
+  calées sur les mots de la voix (`mots.json`), avec `decalage = -début` et des fondus de 0,45 s hors de [début, fin].
+  Rien à modifier dans `outils/`. Les cadres pointillés et étiquettes posés sur le live (`montage.annotations`) sont
+  calculés par le même script (`--annotations`) depuis les mots : « toutes les questions », « seulement les ventes »,
+  « inchangées ».
+- **Voix d'abord** (méthode de la R2, `voix_temps.py` copié tel quel) : aucun recalage manuel, 0 inversion d'ancres.
+- Le message d'interface « Ce filtre ne peut se connecter qu'à sa propre carte » reste à l'écran ; la voix dit
+  « question ». Le glossaire (`--ecran`) n'impose pas le mot de l'interface dans la voix quand on ne le cite pas.
+
+**Pièges**
+1. En **mode édition**, Metabase ajoute des rangées vides en bas de la grille : un défilement « tout en bas » descend
+   dans le vide et le clic suivant échoue. Défiler jusqu'à un **titre de section** (placer son haut à 400 px).
+2. Après la saisie du libellé d'un filtre, **Tab** laisse le champ suivant (« Type de filtre ») en surbrillance à
+   l'image : enlever le focus avec `document.activeElement.blur()`.
+3. Deux filtres d'un même tableau de bord ne peuvent pas porter le même nom : filtres de question « Catégorie 1 » et
+   « Catégorie 2 ». Le libellé réel du bouton est « Sélectionner... » (trois points), pas « Sélectionner… ».
+4. Prononciation : Whisper entendait « Parquez du filtre » et « tabou de bord » sur deux répliques. On a **reformulé**
+   la phrase (pas de relance à l'identique), régénéré une fois, puis contrôlé par transcription.
+5. Deux questions comparées côte à côte gardent chacune leur échelle verticale (6 000 contre 9 000) : la voix ne
+   compare que l'allure des courbes.
+6. **Règle 7 et méthode « voix d'abord »** (QA indépendante, 1ʳᵉ passe : À CORRIGER) : avec `clickAt(t)` posé sur le
+   mot, puis `ancre(t + 0,15)` juste après, la pause réelle de 0,4 s avant l'appui est comprimée à ~0,1 s ; et quand
+   deux gestes sont trop proches dans la voix, `ancreDepart` est sautée (ancres non monotones) et le montage accélère le
+   trajet (700-1 200 px en 0,2-0,5 s). Correctif dans `scenes.js` : `clic(t)` = appui à t, arrivée à t − 0,4, trajet
+   ≥ 0,6 s, **décalé plus tard** s'il ne reste pas la place d'un trajet complet depuis la dernière ancre (le scénario
+   tient lui-même cette « dernière ancre ») ; même règle pour `survol(t)`. Décalages obtenus : 0,07 à 1,1 s.
+7. `page.mouse.move` pour « garer » le curseur ne met pas à jour la position connue du moteur (`cur`) : le geste
+   suivant repart de l'ancienne position (téléportation à l'image) et le curseur visible s'écarte seul. Utiliser
+   `M.moveTo` (exposé par le moteur), et garer **sous** un plan de motion design, après son fondu d'entrée.
+8. **Coupe sèche au lieu d'une page en chargement** (après « Sauvegarder », « Terminé », « Ajouter un filtre »,
+   « Mettre à jour le filtre », et le crayon quand l'édition remonte en haut de page) : `montage.ecart_ancres_min`
+   = 0,02 et deux ancres **à 0,023 s d'écart encadrant l'instant d'une image** (30 i/s), la première posée juste
+   **avant** l'appui (après l'appui, Metabase a déjà vidé la page : 1-2 images blanches), la seconde quand les questions
+   sont prêtes. Pièges : un écart d'exactement 0,02 est ignoré par `composer.py` (il faut le dépasser strictement), et
+   une ancre posée après `loc.click()` arrive trop tard. Contrôle : différence d'image à image sur toute la vidéo
+   (96×54, gris) → plus aucun aller-retour isolé.
+9. Réplique 26 : Whisper medium entendait encore « tabou de bord » (small : « tableau ») ; reformulée sans
+   « tableau de bord » (« je passe en mode édition »), une génération, transcription propre avec les deux modèles.
+10. QA indépendante, 2ᵉ passe (sur la vidéo corrigée) : tout ce qui précède était corrigé, mais elle a trouvé un
+    **bloquant introduit par la correction** : l'en-tête du tableau de bord (crayon) **défile avec la page** ; défilé
+    en bas, le crayon est hors écran, le curseur visait y < 0 et se posait sur « Rechercher… » pendant que la voix
+    disait « je passe en mode édition » (`loc.click` remonte la page tout seul : le clic marche, l'image ment).
+    Remonter en haut avant le crayon. Mineurs corrigés : durée du trajet selon la distance (`0,4 + d/1800` s, au moins
+    0,6 s), infobulle « Supprimer » masquée, main qui ne reste pas sur la place du bouton « Sauvegarder » (Metabot
+    masqué dessous), regex de mot `^lien` (sinon « clients » correspond). Garder cette 2ᵉ relecture après correction.
+
+**Intégration** : ancien fichier retiré (`git rm`), nouveau « 17 - Filtres Metabase à 3 niveaux - tableau de bord,
+section, question.mp4 », miniature `miniatures/1-debutant/17.png` (« Filtres / à 3 niveaux »), `playlists.json` (titre,
+description sans « carte », slug), `renommages.json` (anciens noms → nouveau, liens corrigés par `generer_docs.py`),
+`pourquoi.json`, `_refontes/titres_miniatures.json`, `maj_durees.py`, `generer_docs.py`, `controles.py`.
+Rôles et modèles selon docs/MODELES.md (chef d'orchestre et QA indépendante à l'effort `high`).

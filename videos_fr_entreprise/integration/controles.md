@@ -38,7 +38,7 @@ Dossiers (fichiers .mp4 / entrées JSON / miniatures) : `1-debutant` 26/26/26, `
 | 1-debutant/14 - Enregistrer une question dans un tableau de bord Metabase.mp4 | 94.43 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.66 | 1.62 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/15 - Filtres de tableau de bord Metabase - créer, relier et configurer.mp4 | 344.55 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.72 | 1.41 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/16 - Regroupement temporel Metabase - un filtre pour changer de période.mp4 | 66.53 | 1920×1080 30 i/s | aac 2 can. | -16.5 | 3.38 | 1.28 | 0.0 / 0.0, 2.8 s |
-| 1-debutant/17 - Filtres sur les cartes et les titres d'un tableau de bord Metabase.mp4 | 66.60 | 1920×1080 30 i/s | aac 2 can. | -16.7 | 3.62 | 1.5 | 0.0 / 0.0, 2.8 s |
+| 1-debutant/17 - Filtres Metabase à 3 niveaux - tableau de bord, section, question.mp4 | 207.30 | 1920×1080 30 i/s | aac 2 can. | -16.3 | 3.68 | 1.52 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/18 - Exporter les données d'un tableau de bord Metabase vers Excel ou CSV.mp4 | 49.50 | 1920×1080 30 i/s | aac 2 can. | -16.1 | 3.5 | 1.61 | 0.0 / 0.0, 2.8 s |
 | 1-debutant/19 - Abonnement à un tableau de bord Metabase - recevoir un PDF par e-mail.mp4 | 59.65 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.39 | 0.0 / 0.14, 2.8 s |
 | 1-debutant/20 - Alerte Metabase - être prévenu par e-mail quand l'objectif est atteint.mp4 | 80.45 | 1920×1080 30 i/s | aac 2 can. | -16.4 | 3.62 | 1.38 | 0.0 / 0.14, 2.8 s |

@@ -1,0 +1,186 @@
+{
+ "_temps": "voix",
+ "_doc": "sous-titres de contrôle (non incrustés)",
+ "sous_titres": [
+  [
+   0.3,
+   4.69,
+   "Sur un tableau de bord, un filtre placé en haut agit sur toute la page."
+  ],
+  [
+   5.19,
+   9.84,
+   "Mais quand le tableau de bord grandit, on a parfois besoin de ne filtrer qu'une partie."
+  ],
+  [
+   10.34,
+   14.79,
+   "Metabase propose donc trois niveaux de filtre, du plus large au plus fin :"
+  ],
+  [
+   15.29,
+   19.37,
+   "le tableau de bord entier, une section, ou une seule question."
+  ],
+  [
+   19.87,
+   22.82,
+   "Voyons à quoi sert chacun, sur un exemple concret."
+  ],
+  [
+   24.02,
+   30.45,
+   "Voici le tableau de bord « Suivi commercial », en trois sections : les ventes, les clients, et une comparaison."
+  ],
+  [
+   31.15,
+   36.32,
+   "En haut, « Période » est un filtre de tableau de bord : il est relié à toutes les questions."
+  ],
+  [
+   37.02,
+   40.06,
+   "Je l'ouvre, et je passe de douze à six mois…"
+  ],
+  [
+   42.8,
+   47.35,
+   "« Mettre à jour le filtre » : toutes les questions se recalculent, dans chaque section."
+  ],
+  [
+   49.43,
+   52.55,
+   "C'est le bon choix pour un critère commun à toute la page."
+  ],
+  [
+   53.75,
+   56.51,
+   "Deuxième niveau : le filtre de section."
+  ],
+  [
+   57.01,
+   63.28,
+   "Un filtre de catégorie de produit n'a de sens que pour les ventes : un client, lui, n'a pas de catégorie."
+  ],
+  [
+   63.78,
+   68.2,
+   "On le pose donc sur le titre de la section, juste au-dessus des questions qu'il filtre."
+  ],
+  [
+   68.7,
+   71.58,
+   "Je clique sur le crayon pour modifier le tableau de bord."
+  ],
+  [
+   72.78,
+   77.24,
+   "Je survole le titre « Ventes », et je clique sur « Ajouter un filtre »."
+  ],
+  [
+   78.14,
+   82.17,
+   "Je choisis « Texte ou catégorie », et je le nomme « Catégorie »."
+  ],
+  [
+   84.77,
+   90.69,
+   "Je le relie aux deux questions de la section : pour chacune, je choisis la colonne « Catégorie » du produit."
+  ],
+  [
+   93.95,
+   96.84,
+   "Les questions sur les clients, elles, restent sans lien."
+  ],
+  [
+   97.61,
+   100.01,
+   "« Terminé », puis « Sauvegarder »."
+  ],
+  [
+   102.97,
+   106.53,
+   "Le filtre apparaît sur le titre. Je choisis « Gizmo »,"
+  ],
+  [
+   108.75,
+   112.32,
+   "puis « Ajouter un filtre » : seules les ventes changent."
+  ],
+  [
+   113.26,
+   119.4,
+   "La section « Clients » n'a pas bougé. Et la période du haut s'applique toujours : les deux filtres se cumulent."
+  ],
+  [
+   120.6,
+   124.25,
+   "Troisième niveau, le plus fin : le filtre de question."
+  ],
+  [
+   124.75,
+   130.97,
+   "Il ne s'applique qu'à une seule question. Pratique, par exemple, pour comparer deux catégories côte à côte."
+  ],
+  [
+   131.47,
+   137.94,
+   "En bas, la même question apparaît deux fois. À gauche, elle a déjà son propre filtre, réglé sur « Gizmo »."
+  ],
+  [
+   140.22,
+   146.89,
+   "Je fais de même à droite : je modifie le tableau de bord, je survole la question, puis « Ajouter un filtre »."
+  ],
+  [
+   150.68,
+   154.17,
+   "« Texte ou catégorie », que je nomme « Catégorie 2 »."
+  ],
+  [
+   156.89,
+   162.29,
+   "Ce filtre ne peut se relier qu'à sa propre question : je choisis la colonne « Catégorie »."
+  ],
+  [
+   163.52,
+   165.51,
+   "« Terminé », « Sauvegarder »."
+  ],
+  [
+   168.45,
+   171.4,
+   "Dans le filtre de droite, je choisis « Widget »,"
+  ],
+  [
+   174.23,
+   178.49,
+   "et les deux catégories sont côte à côte ; le reste de la page ne change pas."
+  ],
+  [
+   180.01,
+   180.75,
+   "En résumé :"
+  ],
+  [
+   181.25,
+   185.67,
+   "un critère commun à toute la page ? Un filtre de tableau de bord, en haut."
+  ],
+  [
+   186.17,
+   190.4,
+   "Un critère propre à une partie ? Un filtre de section, sur son titre."
+  ],
+  [
+   190.9,
+   195.79,
+   "Un réglage pour un seul graphique ? Un filtre de question, sur la question elle-même."
+  ],
+  [
+   196.29,
+   201.24,
+   "Commencez par le filtre de tableau de bord, et ne descendez d'un niveau que si c'est utile."
+  ]
+ ]
+}

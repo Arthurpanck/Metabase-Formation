@@ -1,0 +1,188 @@
+{
+ "_doc": "Refonte de Débutant 17 : trois niveaux de filtre (tableau de bord, section, question). Texte écrit en voyant l'écran FR 0.65.9.1 ; « » = libellés visibles (glossaire.py), retirés à la synthèse ; texte_oral = prononciation (Gizmo, Widget).",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 0.3,
+   "texte": "Sur un tableau de bord, un filtre placé en haut agit sur toute la page."
+  },
+  {
+   "id": 2,
+   "t": 5.19,
+   "texte": "Mais quand le tableau de bord grandit, on a parfois besoin de ne filtrer qu'une partie."
+  },
+  {
+   "id": 3,
+   "t": 10.34,
+   "texte": "Metabase propose donc trois niveaux de filtre, du plus large au plus fin :"
+  },
+  {
+   "id": 4,
+   "t": 15.29,
+   "texte": "le tableau de bord entier, une section, ou une seule question."
+  },
+  {
+   "id": 5,
+   "t": 19.87,
+   "texte": "Voyons à quoi sert chacun, sur un exemple concret."
+  },
+  {
+   "id": 6,
+   "t": 24.02,
+   "texte": "Voici le tableau de bord « Suivi commercial », en trois sections : les ventes, les clients, et une comparaison."
+  },
+  {
+   "id": 7,
+   "t": 31.15,
+   "texte": "En haut, « Période » est un filtre de tableau de bord : il est relié à toutes les questions."
+  },
+  {
+   "id": 8,
+   "t": 37.02,
+   "texte": "Je l'ouvre, et je passe de douze à six mois…"
+  },
+  {
+   "id": 9,
+   "t": 42.8,
+   "texte": "« Mettre à jour le filtre » : toutes les questions se recalculent, dans chaque section."
+  },
+  {
+   "id": 10,
+   "t": 49.43,
+   "texte": "C'est le bon choix pour un critère commun à toute la page."
+  },
+  {
+   "id": 11,
+   "t": 53.75,
+   "texte": "Deuxième niveau : le filtre de section."
+  },
+  {
+   "id": 12,
+   "t": 57.01,
+   "texte": "Un filtre de catégorie de produit n'a de sens que pour les ventes : un client, lui, n'a pas de catégorie."
+  },
+  {
+   "id": 13,
+   "t": 63.78,
+   "texte": "On le pose donc sur le titre de la section, juste au-dessus des questions qu'il filtre."
+  },
+  {
+   "id": 14,
+   "t": 68.7,
+   "texte": "Je clique sur le crayon pour modifier le tableau de bord."
+  },
+  {
+   "id": 15,
+   "t": 72.78,
+   "texte": "Je survole le titre « Ventes », et je clique sur « Ajouter un filtre »."
+  },
+  {
+   "id": 16,
+   "t": 78.14,
+   "texte": "Je choisis « Texte ou catégorie », et je le nomme « Catégorie »."
+  },
+  {
+   "id": 17,
+   "t": 84.77,
+   "texte": "Je le relie aux deux questions de la section : pour chacune, je choisis la colonne « Catégorie » du produit."
+  },
+  {
+   "id": 18,
+   "t": 93.95,
+   "texte": "Les questions sur les clients, elles, restent sans lien."
+  },
+  {
+   "id": 19,
+   "t": 97.61,
+   "texte": "« Terminé », puis « Sauvegarder »."
+  },
+  {
+   "id": 20,
+   "t": 102.97,
+   "texte": "Le filtre apparaît sur le titre. Je choisis « Gizmo »,",
+   "texte_oral": "Le filtre apparaît sur le titre. Je choisis Guizmo,"
+  },
+  {
+   "id": 21,
+   "t": 108.75,
+   "texte": "puis « Ajouter un filtre » : seules les ventes changent."
+  },
+  {
+   "id": 22,
+   "t": 113.26,
+   "texte": "La section « Clients » n'a pas bougé. Et la période du haut s'applique toujours : les deux filtres se cumulent."
+  },
+  {
+   "id": 23,
+   "t": 120.6,
+   "texte": "Troisième niveau, le plus fin : le filtre de question."
+  },
+  {
+   "id": 24,
+   "t": 124.75,
+   "texte": "Il ne s'applique qu'à une seule question. Pratique, par exemple, pour comparer deux catégories côte à côte."
+  },
+  {
+   "id": 25,
+   "t": 131.47,
+   "texte": "En bas, la même question apparaît deux fois. À gauche, elle a déjà son propre filtre, réglé sur « Gizmo ».",
+   "texte_oral": "En bas, la même question apparaît deux fois. À gauche, elle a déjà son propre filtre, réglé sur Guizmo."
+  },
+  {
+   "id": 26,
+   "t": 140.22,
+   "texte": "Je fais de même à droite : je passe en mode édition, je survole la question, puis « Ajouter un filtre »."
+  },
+  {
+   "id": 27,
+   "t": 150.68,
+   "texte": "« Texte ou catégorie », que je nomme « Catégorie 2 »."
+  },
+  {
+   "id": 28,
+   "t": 156.89,
+   "texte": "Ce filtre ne peut se relier qu'à sa propre question : je choisis la colonne « Catégorie »."
+  },
+  {
+   "id": 29,
+   "t": 163.52,
+   "texte": "« Terminé », « Sauvegarder »."
+  },
+  {
+   "id": 30,
+   "t": 168.45,
+   "texte": "Dans le filtre de droite, je choisis « Widget »,",
+   "texte_oral": "Dans le filtre de droite, je choisis Widget,"
+  },
+  {
+   "id": 31,
+   "t": 174.23,
+   "texte": "et les deux catégories sont côte à côte ; le reste de la page ne change pas."
+  },
+  {
+   "id": 32,
+   "t": 180.01,
+   "texte": "En résumé :"
+  },
+  {
+   "id": 33,
+   "t": 181.25,
+   "texte": "un critère commun à toute la page ? Un filtre de tableau de bord, en haut."
+  },
+  {
+   "id": 34,
+   "t": 186.17,
+   "texte": "Un critère propre à une partie ? Un filtre de section, sur son titre."
+  },
+  {
+   "id": 35,
+   "t": 190.9,
+   "texte": "Un réglage pour un seul graphique ? Un filtre de question, sur la question elle-même."
+  },
+  {
+   "id": 36,
+   "t": 196.29,
+   "texte": "Commencez par le filtre de tableau de bord, et ne descendez d'un niveau que si c'est utile."
+  }
+ ]
+}

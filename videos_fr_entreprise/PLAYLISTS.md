@@ -15,16 +15,16 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 | Playlist | Vidéos | Durée totale |
 | --- | --- | --- |
-| [Débutant](#debutant) | 26 | 85:44 |
-| [Intermédiaire](#intermediaire) | 20 | 78:08 |
+| [Débutant](#debutant) | 26 | 88:04 |
+| [Intermédiaire](#intermediaire) | 20 | 76:01 |
 | [Avancé](#avance) | 12 | 53:53 |
-| **Total** | 58 | 217:45 |
+| **Total** | 58 | 217:58 |
 
 ## Débutant
 
 **Description de la playlist** : Prendre Metabase en main quand on débute, sans SQL : vue d'ensemble, poser une question, filtrer, résumer, choisir et personnaliser ses graphiques, construire, filtrer, exporter et partager un tableau de bord, abonnements et alertes, documents, mode Recherche de l'IA et Metabot, puis trouver ses données et importer un fichier Excel ou CSV.
 
-26 vidéos, 85:44.
+26 vidéos, 88:04.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -44,7 +44,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 14 | [Enregistrer une question dans un tableau de bord Metabase](1-debutant/14%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 1:34 | Enregistrer des questions dans les tableaux de bord | Où ranger ses questions, dès qu'on construit des tableaux de bord. |
 | 15 | [Filtres de tableau de bord Metabase : créer, relier et configurer](1-debutant/15%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) | 5:45 | Utiliser les filtres de tableau de bord | Base de tous les filtres de tableau de bord qui suivent. |
 | 16 | [Regroupement temporel Metabase : un filtre pour changer de période](1-debutant/16%20-%20Regroupement%20temporel%20Metabase%20-%20un%20filtre%20pour%20changer%20de%20p%C3%A9riode.mp4) | 1:07 | Regroupement temporel dans les tableaux de bord | Après les filtres : changer la période de tout le tableau de bord, sans colonne calculée. |
-| 17 | [Filtres sur les cartes et les titres d'un tableau de bord Metabase](1-debutant/17%20-%20Filtres%20sur%20les%20cartes%20et%20les%20titres%20d'un%20tableau%20de%20bord%20Metabase.mp4) | 1:07 | Filtres sur les cartes et les titres | Filtres de tableau de bord regroupés : placer un filtre ailleurs qu'en haut. |
+| 17 | [Filtres Metabase à 3 niveaux : tableau de bord, section, question](1-debutant/17%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) | 3:27 | Filtres sur les cartes et les titres | Refaite entièrement : trois niveaux de filtre (tableau de bord, section, question) et quand utiliser chacun. |
 | 18 | [Exporter les données d'un tableau de bord Metabase vers Excel ou CSV](1-debutant/18%20-%20Exporter%20les%20donn%C3%A9es%20d'un%20tableau%20de%20bord%20Metabase%20vers%20Excel%20ou%20CSV.mp4) | 0:50 | Télécharger les données d'un tableau de bord | Sortir les données d'un tableau de bord fini (y compris un tableau croisé). |
 | 19 | [Abonnement à un tableau de bord Metabase : recevoir un PDF par e-mail](1-debutant/19%20-%20Abonnement%20%C3%A0%20un%20tableau%20de%20bord%20Metabase%20-%20recevoir%20un%20PDF%20par%20e-mail.mp4) | 1:00 | Abonnements aux tableaux de bord avec PDF joint | Recevoir un tableau de bord à date fixe. |
 | 20 | [Alerte Metabase : être prévenu par e-mail quand l'objectif est atteint](1-debutant/20%20-%20Alerte%20Metabase%20-%20%C3%AAtre%20pr%C3%A9venu%20par%20e-mail%20quand%20l'objectif%20est%20atteint.mp4) | 1:20 | Créer une alerte sur une question | Après les abonnements, auxquels la vidéo se compare ; s'appuie sur la ligne d'objectif. |
@@ -59,7 +59,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 
 **Description de la playlist** : Devenir un analyste autonome dans Metabase : expressions personnalisées et conditions, jointures, modèles et métriques, réglages et visualisations avancées, esprit critique sur les graphiques, tableaux de bord interactifs et événements.
 
-20 vidéos, 78:08.
+20 vidéos, 76:01.
 
 | N° | Titre YouTube | Durée | Ancien nom de fichier | Pourquoi ici |
 | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 02 | [Éditeur de colonne calculée Metabase : fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) | 1:03 | L'éditeur d'expressions et ses fonctions | L'éditeur lui-même (fonctions, autocomplétion), une fois la syntaxe comprise. |
 | 03 | [Fonction if dans Metabase : conditions, case et le raccourci](2-intermediaire/03%20-%20Fonction%20if%20dans%20Metabase%20-%20conditions,%20case%20et%20le%20raccourci.mp4) | 2:36 | (refonte de « Expressions conditionnelles avec if ») | Les conditions : if, raccourci de case, plusieurs conditions dans une seule formule. |
 | 04 | [Réutiliser ses agrégations dans Metabase : meilleur mois par année](2-intermediaire/04%20-%20R%C3%A9utiliser%20ses%20agr%C3%A9gations%20dans%20Metabase%20-%20meilleur%20mois%20par%20ann%C3%A9e.mp4) | 1:39 | Référencer des agrégations déjà définies | Combine Résumer et une condition (if) sur un résultat agrégé. |
-| 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 5:38 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL, puis les quatre types de jointure (gauche, interne, droite, complète), démontrés dans l'éditeur, et lequel choisir. |
+| 05 | [Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données](2-intermediaire/05%20-%20Comprendre%20ce%20qu'est%20une%20jointure%20-%20de%20RECHERCHEX%20%C3%A0%20la%20base%20de%20donn%C3%A9es.mp4) | 3:30 | De RECHERCHEX aux jointures | Comprendre et faire une jointure, avec un détour par le SQL. |
 | 06 | [Jointure sur une expression personnalisée dans Metabase](2-intermediaire/06%20-%20Jointure%20sur%20une%20expression%20personnalis%C3%A9e%20dans%20Metabase.mp4) | 1:13 | Jointures avec des expressions personnalisées | Jointure avancée : condition calculée (concat). |
 | 07 | [Modèles Metabase : une source unique de vérité pour vos questions](2-intermediaire/07%20-%20Mod%C3%A8les%20Metabase%20-%20une%20source%20unique%20de%20v%C3%A9rit%C3%A9%20pour%20vos%20questions.mp4) | 10:38 | (refonte de « Utiliser les modèles dans Metabase ») | Réunit jointures, calculs et logique métier en une source unique de vérité ; vient après les jointures, dont il se sert. |
 | 08 | [Métriques Metabase : un calcul officiel, défini une fois pour tous](2-intermediaire/08%20-%20M%C3%A9triques%20Metabase%20-%20un%20calcul%20officiel,%20d%C3%A9fini%20une%20fois%20pour%20tous.mp4) | 1:26 | Les métriques dans Metabase | Après les modèles : figer un calcul comme on fige une source. |
@@ -422,23 +422,24 @@ Dans cette vidéo :
 • Une seule question par indicateur, sans colonne personnalisée en plus
 
 À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)
-Vidéo suivante conseillée : « Filtres sur les cartes et les titres d'un tableau de bord Metabase » (Débutant, n° 17)
+Vidéo suivante conseillée : « Filtres Metabase à 3 niveaux : tableau de bord, section, question » (Débutant, n° 17)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/filters
 
 #Metabase #TableauDeBord #Filtres
 ```
 
-### Débutant 17 - Filtres sur les cartes et les titres d'un tableau de bord Metabase
+### Débutant 17 - Filtres Metabase à 3 niveaux : tableau de bord, section, question
 
 ```text
-Placez un filtre sur une seule carte ou sur un titre de tableau de bord Metabase, pour ne filtrer qu'une partie de la page.
+Filtrez tout un tableau de bord Metabase, une seule section ou une seule question : les trois niveaux de filtre, et quand utiliser chacun.
 
 Dans cette vidéo :
-• Utiliser un filtre propre à une carte
-• Ajouter un filtre à une carte en mode édition
-• Ajouter un filtre à un titre et y connecter les cartes voulues
-• Combiner filtre de titre et filtres de cartes
+• Le filtre de tableau de bord : un critère commun à toute la page
+• Le filtre de section : posé sur un titre, il ne filtre que les questions de sa partie
+• Relier un filtre de section aux bonnes questions, et laisser les autres de côté
+• Le filtre de question : comparer la même question sur deux catégories, côte à côte
+• Choisir le bon niveau : commencer en haut, descendre seulement si c'est utile
 
 À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 15)
 Vidéo suivante conseillée : « Exporter les données d'un tableau de bord Metabase vers Excel ou CSV » (Débutant, n° 18)
@@ -723,17 +724,13 @@ Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/quest
 ### Intermédiaire 05 - Comprendre ce qu'est une jointure : de RECHERCHEX à la base de données
 
 ```text
-Vous savez faire un RECHERCHEX ? Vous savez déjà ce qu'est une jointure. Voyez-la dans l'éditeur Metabase et en SQL, puis découvrez les types de jointure et lequel choisir.
+Vous savez faire un RECHERCHEX ? Vous savez déjà ce qu'est une jointure. Voyez-la dans l'éditeur Metabase, puis en SQL.
 
 Dans cette vidéo :
 • Comment RECHERCHEX relie deux feuilles
 • La jointure : le même principe, sur toute la table
 • Joindre deux tables dans l'éditeur Metabase et calculer un total
 • La même jointure en SQL : LEFT JOIN
-• Les types de jointure : externe gauche, interne, externe droite, externe complète
-• Lignes sans correspondance : ce que chaque type garde et ce qui reste vide
-• Changer le type de jointure dans l'éditeur Metabase et comparer les résultats
-• Quelle jointure choisir selon ce que vous voulez garder
 
 À voir avant : « Expressions personnalisées Metabase : colonnes, filtres, agrégations » (Intermédiaire, n° 01)
 Vidéo suivante conseillée : « Jointure sur une expression personnalisée dans Metabase » (Intermédiaire, n° 06)
