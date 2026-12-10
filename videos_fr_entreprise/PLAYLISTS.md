@@ -39,7 +39,7 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 09 | [Graphique en anneau dans Metabase en moins de 45 secondes](1-debutant/09%20-%20Graphique%20en%20anneau%20dans%20Metabase%20en%20moins%20de%2045%20secondes.mp4) | 0:46 | Un graphique en anneau en moins de 45 secondes | Camembert le plus simple, avant les astuces de lisibilité. |
 | 10 | [Camembert lisible dans Metabase : pourcentages, secteurs et couleurs](1-debutant/10%20-%20Camembert%20lisible%20dans%20Metabase%20-%20pourcentages,%20secteurs%20et%20couleurs.mp4) | 2:09 | Créer de meilleurs camemberts | Astuces de lisibilité sur le camembert vu juste avant. |
 | 11 | [Personnaliser un graphique Metabase : formats, séries, axes, couleurs](1-debutant/11%20-%20Personnaliser%20un%20graphique%20Metabase%20-%20formats,%20s%C3%A9ries,%20axes,%20couleurs.mp4) | 7:41 | (nouvelle vidéo) | Synthèse des quatre vidéos de graphiques : où sont les réglages (formats, séries, axes, couleurs) ; le tableau croisé et les cartes d'indicateurs s'en servent. |
-| 12 | [Tableaux et graphiques plus lisibles dans Metabase : 2 réglages d'affichage](1-debutant/12%20-%20Tableaux%20et%20graphiques%20plus%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) | 1:10 | Figer les lignes et séparer les séries | Juste après Personnaliser un graphique : même geste (roue dentée → Affichage), deux réglages qu'elle ne montre pas (figer lignes et colonnes, empiler les séries) ; ne demande que les graphiques en barres. |
+| 12 | [Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage](1-debutant/12%20-%20Tableaux%20et%20graphiques%20lisibles%20dans%20Metabase%20-%202%20r%C3%A9glages%20d'affichage.mp4) | 1:10 | Figer les lignes et séparer les séries | Juste après Personnaliser un graphique : même geste (roue dentée → Affichage), deux réglages qu'elle ne montre pas (figer lignes et colonnes, empiler les séries) ; ne demande que les graphiques en barres. |
 | 13 | [Tableau croisé dynamique dans Metabase : lignes, colonnes, totaux](1-debutant/13%20-%20Tableau%20crois%C3%A9%20dynamique%20dans%20Metabase%20-%20lignes,%20colonnes,%20totaux.mp4) | 2:32 | Tableaux croisés dynamiques | Usage métier très courant (habitudes Excel) ; ne demande que Résumer. |
 | 14 | [Cartes d'indicateurs Metabase : nombre, tendance, jauge, progression](1-debutant/14%20-%20Cartes%20d'indicateurs%20Metabase%20-%20nombre,%20tendance,%20jauge,%20progression.mp4) | 1:50 | Les cartes d'indicateurs - nombre, tendance, jauge et progression | Les chiffres clés en tête de tableau de bord ; la vidéo renvoie elle-même à « Créer un tableau de bord ». |
 | 15 | [Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF](1-debutant/15%20-%20Cr%C3%A9er%20un%20tableau%20de%20bord%20dans%20Metabase%20-%20cartes,%20texte,%20onglets,%20PDF.mp4) | 6:03 | Créer un tableau de bord | Assemble les questions et graphiques vus avant. |
@@ -324,14 +324,14 @@ Dans cette vidéo :
 • Camembert et carte Nombre : leurs propres onglets, couleurs conditionnelles
 
 À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05) ; « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07)
-Vidéo suivante conseillée : « Tableaux et graphiques plus lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)
+Vidéo suivante conseillée : « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/visualizing-results ; https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts ; https://www.metabase.com/docs/latest/questions/visualizations/table
 
 #Metabase #DataViz #Graphiques #AnalyseDeDonnées
 ```
 
-### Débutant 12 - Tableaux et graphiques plus lisibles dans Metabase : 2 réglages d'affichage
+### Débutant 12 - Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage
 
 ```text
 Un tableau trop large pour l'écran, un graphique où les séries s'entassent ? Deux réglages d'affichage de Metabase les rendent lisibles en quelques clics.
@@ -935,7 +935,7 @@ Dans cette vidéo :
 • Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)
 • Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »
 
-À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Tableaux et graphiques plus lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)
+À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)
 Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 16)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts

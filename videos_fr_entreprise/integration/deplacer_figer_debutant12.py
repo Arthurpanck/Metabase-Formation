@@ -28,6 +28,8 @@ d = json.load(open(PJ, encoding='utf-8'))
 
 SLUG = 'new-in-metabase-60-visualization-improvements'
 NOUVEAU_TITRE = "Tableaux et graphiques plus lisibles dans Metabase : 2 réglages d'affichage"
+# (appliqué tel quel, puis ramené à 70 caractères le même jour : « Tableaux et graphiques lisibles dans Metabase :
+#  2 réglages d'affichage », fichier renommé à la main ; ce script ne doit plus être relancé)
 TITRE_MINIATURE = "Tableaux et graphiques\nplus lisibles"
 RANG = 12                                   # nouveau rang en Débutant
 RANG_INTER = 12                             # ancien rang en Intermédiaire
