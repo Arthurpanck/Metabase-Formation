@@ -4461,3 +4461,53 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
   2,3 / 2,6 / 2,8 / 3,0 / 3,5 s, LUFS, puis `controles.py` (contrôle « miniature » : image à 1,0 s ≈ PNG).
 - **Renumérotation** : `generer_docs.py` corrige les liens mais pas les libellés « Débutant NN - » / « Intermédiaire NN - »
   des tableaux de `RETOUCHES.md` : les recaler à la main.
+
+## 94. Création « Répartition et total sur un même graphique, sans SQL » : recherche, puis prototype sous-titré (10 décembre 2026)
+
+**Demande** : un graphique mensuel avec des **barres empilées** (un indicateur réparti en modalités) et **par-dessus une
+courbe** d'un autre indicateur **global** sur l'axe de droite, sans SQL (l'utilisateur passait par un `UNION ALL`).
+Recherche d'abord dans un vrai Metabase **0.65.9.2** FR, puis script, puis prototype **sans voix** (aucun crédit
+ElevenLabs). Projet `projets/combiner-series-sans-sql/` ; rôles : chef d'orchestre Opus 5.5 (effort de la session),
+pas de sous-agent (recherche courte et très liée à l'écran).
+
+**Résultats de la recherche** ([RECHERCHE.md](../projets/combiner-series-sans-sql/recherche/RECHERCHE.md), 15 captures)
+- **« Visualiser autrement » marche sur une question à 2 regroupements** (mois × catégorie) : « Ajouter plus de données »
+  aligne une 2ᵉ question (clients par mois) sur le mois. Mais par défaut elle s'**empile** avec les barres ; « Combiné »
+  met en courbe une **catégorie** (la dernière), pas la série ajoutée. Il faut régler la série dans « Paramètres »
+  (courbe, pointillés, « Position de l'axe des ordonnées » : « Droite »), renommer les séries (« <question>: <valeur> »),
+  **retaper le titre** (sinon la carte s'affiche « <question>: Doohickey ⌄ ») et nommer l'axe de gauche (vide).
+- Le visualiseur **accepte une granularité différente** (semaine sur un axe mensuel) et produit un graphique faux : à
+  dire. Un filtre du tableau de bord doit être relié **pour chaque source** de la carte combinée.
+- L'ancien « Ajouter une série » des cartes n'existe plus (chaînes absentes de la traduction 0.65.9.2).
+- **Une seule question** : un `SumIf` par modalité + `Distinct([Client])`, regroupés par mois. Sans empilement, la 2ᵉ
+  unité part seule à droite ; **avec « Empiler », Metabase ne sépare plus les axes** : forcer « Droite » sur la série.
+- Deux métriques + deux regroupements dans l'éditeur : la 2ᵉ métrique reste dans « Axe Y » mais **n'est pas tracée**.
+- Exemple : un compte **distinct** (clients) n'est pas additif sur les modalités (405 « clients » en additionnant les
+  catégories de décembre pour 360 réels) : c'est l'argument qui rend le besoin évident, comme les agents de l'utilisateur.
+
+**Méthode du prototype sans voix**
+- `ecrire_script.py` (source unique) estime le tempo à **15 caractères/s** (Clémence mesurée à ≈ 16,5) avec une durée
+  minimale par phrase pour ses gestes ; il écrit aussi les **zooms par phrase** (ils suivront le texte).
+- `W(n, /mot/)` de `scenes.js` : sans `mots.json`, l'instant d'un mot est **estimé par sa position dans le texte** ; les
+  gestes tombent ainsi à peu près sur leur mot dans les sous-titres, et le même scénario prendra les mots réels de la voix.
+- Vérifier l'unicité de chaque motif dans sa réplique : `/ajoute/` trouvait « Ajouter » en tête de la phrase 13 (ajout
+  2 s trop tôt, ancres inversées). Un petit script liste les motifs à plusieurs occurrences (fait avant la prise 2).
+- `glossaire.py verifier` sur des **sous-titres coupés** d'une création : l'intention anglaise de la phrase n'était
+  rattachée qu'au 1er bloc → faux bloquants sur un libellé du 2e bloc. Corrigé de façon générique (blocs regroupés par
+  phrase du storyboard) ; sans effet sur les anciens projets (vérifié sur `filtres-tableau-section-question`).
+- « Visualiser autrement » n'existe à l'écran que dans l'**infobulle** de l'icône : marquer un arrêt du curseur sur
+  l'icône avant le clic (le vérificateur le voit dans l'arbre d'accessibilité, et le spectateur lit le nom).
+
+**Pièges** (PIÈGES « Ajouts v73 ») : questions de recherche supprimées mais toujours listées par « Ajouter plus de
+données » (index de recherche : `POST /api/search/re-init`) ; positions d'un graphique à double axe relevées **pendant**
+un survol (axe de droite masqué → point introuvable) ; survols qui déclenchent des infobulles de barres ; la question
+modifiée en C hérite de l'empilement de la question d'origine (le texte a été réécrit pour le dire).
+
+- **Sous-titres incrustés et action en bas de l'écran** : le nom d'une expression, « Terminé » et le bas d'un popover
+  de série passaient sous la boîte des sous-titres (avec ou sans zoom : le zoom bute sur le bas de la page). Option
+  générique de `outils/montage/sous_titres.py` : un 4ᵉ élément `"haut"` place ce sous-titre en haut (`{\an8}`) ;
+  `ecrire_script.py` le pose sur les répliques concernées. Un zoom sur un graphique coupait aussi le haut de son
+  infobulle : pas de zoom quand une infobulle doit être lue en entier.
+
+**Coûts** : 2 prises de 5 min 30, 3 rendus de 5 min 26 (≈ 8-9 min chacun sur 4 cœurs, le 3e pour le montage seul),
+0 crédit ElevenLabs.

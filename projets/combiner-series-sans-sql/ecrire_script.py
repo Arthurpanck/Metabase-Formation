@@ -14,6 +14,8 @@ import json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEBIT = 15.0          # caractères par seconde (estimation prudente)
 ECART, ECART_PARTIE = 0.5, 1.0
+# répliques dont l'action est en bas de l'écran (nom de l'expression, « Terminé », popover de série) : sous-titres en haut
+HAUT = {27, 28, 29, 32, 33}
 
 # (id, partie, min_gestes_s, texte_fr, texte_en_intention, texte_oral|None)
 P = [
@@ -138,7 +140,7 @@ for k, (i, partie, mini, fr, en, oral) in enumerate(P):
     bs = blocs(fr); total = sum(len(b) for b in bs); a = t
     for b in bs:
         e = a + parle * len(b) / total
-        st.append([round(a, 2), round(e, 2), b]); a = e
+        st.append([round(a, 2), round(e, 2), b] + (['haut'] if i in HAUT else [])); a = e
     t += d
 duree_totale = round(t + 1.5, 2)
 json.dump({"_doc": "création sans vidéo d'origine : tempo ESTIMÉ (ecrire_script.py) ; voix_temps.py recalera sur la voix",
@@ -147,9 +149,23 @@ json.dump({"_doc": "répliques (ecrire_script.py)", "repliques": rep}, open(os.p
           ensure_ascii=False, indent=1)
 json.dump({"_temps": "storyboard", "_doc": "sous-titres incrustés du prototype (tempo estimé)", "sous_titres": st},
           open(os.path.join(HERE, 'sous_titres_fr.json'), 'w'), ensure_ascii=False, indent=1)
+# zooms caméra, définis par phrases (suivent le texte) : (phrase de début, décalage, phrase de fin, 'fin'|décalage,
+# centre x, centre y en px CSS, facteur) -> [entrée début, entrée fin, sortie début, sortie fin, cx, cy, f]
+# (pas de zoom sur le graphique combiné : il couperait le haut de l'infobulle de décembre ; QA du prototype)
+ZOOMS = [
+    (16, -0.25, 18, 'fin', 1000, 560, 1.2),    # réglages des séries dans le visualiseur (bas du panneau visible)
+    (27, 0.2, 28, 'fin', 390, 700, 1.5),       # éditeur d'expression : SumIf
+    (29, 1.2, 29, 'fin', 780, 680, 1.5),       # éditeur d'expression : Distinct
+]
+
+PT = {p['id']: p for p in ph}
+zooms = []
+for a, da, b, db, cx, cy, f in ZOOMS:
+    t0 = PT[a]['t'] + da; t1 = PT[b]['fin'] if db == 'fin' else PT[b]['t'] + db
+    zooms.append([round(t0, 2), round(t0 + 0.6, 2), round(t1 - 0.6, 2), round(t1, 2), cx, cy, f])
 cfg_p = os.path.join(HERE, 'config.json')
 if os.path.exists(cfg_p):
-    cfg = json.load(open(cfg_p)); cfg['montage']['duree'] = duree_totale
+    cfg = json.load(open(cfg_p)); cfg['montage']['duree'] = duree_totale; cfg['montage']['zooms'] = zooms
     json.dump(cfg, open(cfg_p, 'w'), ensure_ascii=False, indent=1)
 print(len(ph), 'phrases,', sum(len(p[3]) for p in P), 'caractères, durée estimée', duree_totale, 's')
 for p in ph: print(f"{p['id']:2d} {p['t']:6.1f} → {p['fin']:6.1f}  {p['texte_fr'][:70]}")

@@ -37,7 +37,7 @@ module.exports = (M) => {
 
   const peint = () => P().evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 30))))).catch(() => {});
   let dernier = 0;
-  const ANC = (t) => { anchor(t); if (t > dernier) dernier = t; };
+  const ANC = (t) => { if (t <= dernier) { log(`ancre ${t} ramenée après ${dernier}`); t = +(dernier + 0.02).toFixed(3); } anchor(t); dernier = t; };
   async function ancrePeinte(t) { await peint(); ANC(t); }
   const PAUSE = 0.4, TRAJET = 0.6;
   let pos = { x: 896, y: 594 };
@@ -198,7 +198,7 @@ module.exports = (M) => {
       M.recaler(0); anchor(0); await shot('depart');
       await survol(W(1, /chiffre/), carte(CA).getByText(CA, { exact: true }), { ox: 0.3 });
       await survol(W(2, /nombre/), carte(CLI).getByText(CLI, { exact: true }), { ox: 0.3 }); await shot('deux_cartes');
-      await survol(W(3, /barres/), null, { xy: { x: 520, y: 560 } });
+      await survol(W(3, /barres/), null, { xy: { x: 420, y: 815 } });
       await survol(W(3, /courbe/), null, { xy: { x: 1180, y: 470 } });
       await clicCoupe(W(4, /voyons/), carte(CA).getByText(CA, { exact: true }), { ox: 0.3 },
         () => P().getByRole('button', { name: /Éditeur/ }).first().waitFor({ timeout: 20000 }));
@@ -261,10 +261,10 @@ module.exports = (M) => {
       const ligne = dlg().getByRole('button', { name: 'table2 icon Clients par mois' });
       await dlg().getByRole('button', { name: /^table2 icon Aerodynamic/ }).waitFor({ state: 'hidden', timeout: 10000 }).catch(() => log('liste non filtrée'));
       await ligne.waitFor({ timeout: 10000 }); await ancrePeinte(W(13, /cherche/, 1.1)); await shot('recherche');
-      await clic(W(13, /ajoute/), ligne);
+      await clic(W(13, /je l.ajoute/), ligne);
       await dlg().getByRole('textbox').first().waitFor().catch(() => {});
       await page.waitForFunction(() => /Clients p/.test(document.querySelector('[role=dialog]')?.innerText || ''), null, { timeout: 15000 });
-      await sleep(M.DEBUG ? 300 : 1000); await ancrePeinte(W(13, /ajoute/, 0.5)); await shot('ajoute');
+      await sleep(M.DEBUG ? 300 : 1000); await ancrePeinte(W(13, /je l.ajoute/, 0.5)); await shot('ajoute');
       // 14. les clients s'empilent : survol de la légende « Clients p… » (Metabase grise les autres séries)
       const leg = await posTexte(/^Clients p/, { ymax: 230, xmin: 420 });
       if (leg) await survol(W(14, /empilent/), null, { xy: leg }); else log('légende Clients introuvable');
@@ -345,10 +345,11 @@ module.exports = (M) => {
       await clicCoupe(W(20, /enregistre/), page.getByRole('button', { name: 'Sauvegarder', exact: true }).first(), {},
         async () => { await page.getByRole('button', { name: 'Modifier le tableau de bord' }).waitFor({ timeout: 20000 }); await cartesPretes(); await nettoyer(); });
       await survol(W(20, /enregistre/, 0.8), null, { xy: { x: 800, y: 860 } });
-      await shot('final');
-      // 21-22. lecture : décembre
-      await survol(W(21, /repartition/), null, { xy: await M.box(carte('Chiffre d\'affaires et clients'), 0.5, 0.55) });
-      const dec = await pointDecembre();
+      await sleep(M.DEBUG ? 200 : 800); await shot('final');
+      // positions relevées AU REPOS : pendant le survol d'une série, Metabase masque les graduations de l'autre axe
+      const dec = await pointDecembre(); if (!dec) log('point de décembre introuvable (au repos)');
+      // 21-22. lecture : le titre de la carte, puis décembre
+      await survol(W(21, /repartition/), carte("Chiffre d'affaires et clients").getByText("Chiffre d'affaires et clients par mois").first(), { ox: 0.5 });
       if (dec) {
         await survol(W(22, /decembre/), null, { xy: { x: dec.x, y: dec.y + 60 }, dur: 0.6 });
         await survol(W(22, /decembre/, 0.5), null, { xy: dec, dur: 0.3 });
@@ -364,7 +365,7 @@ module.exports = (M) => {
       const page = P();
       await coupe(T(25, -0.6), `/question/${ids.cartes.ca_cat}`,
         () => page.getByRole('button', { name: /Éditeur/ }).first().waitFor({ timeout: 20000 }));
-      await survol(W(25, /question/), null, { xy: { x: 800, y: 500 } });
+      await survol(W(25, /question/), page.getByRole('button', { name: /Éditeur/ }).first());
       await clic(W(26, /editeur/), page.getByRole('button', { name: /Éditeur/ }).first());
       const resume = page.getByTestId('aggregate-step'), groupe = page.getByTestId('breakout-step');
       await resume.waitFor({ timeout: 15000 }); await ancrePeinte(W(26, /editeur/, 0.5)); await shot('editeur_c');

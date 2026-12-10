@@ -970,3 +970,18 @@ Pièges propres à chaque refonte : sections « Problèmes nouveaux / Pièges »
 | Repère d'action en avance de 2 s sur le mot voulu | `W(i, 'motif')` prend la 1re occurrence ; le mot revient plus tôt dans la réplique (« Reste à enregistrer… Enregistrer sous ») | vérifier l'unicité du motif dans la réplique, sinon `W(i, motif, k)` |
 | « au plus » entendu « ou plus » (sens inversé) | synthèse : /o/ et /u/ proches, Whisper transcrit « ou » | écrire « maximum » ; contrôler les chiffres et limites dans la transcription Whisper de chaque clip |
 | Image finale bleue figée par `habiller.py` | `composer.py` fond vers le fond bleu (`fondu_fin`) avant la fin de la voix | figer la dernière image de contenu avant le fondu (ffmpeg `tpad`) ou régler `montage.fondu_fin` après la voix |
+
+## Ajouts v73 (création « Répartition et total sur un même graphique, sans SQL », Metabase 0.65.9.2, RETEX §94)
+
+| Symptôme | Cause | Solution |
+|---|---|---|
+| Visualiseur : la question ajoutée (« Clients par mois ») devient une 5ᵉ tranche des barres empilées | la carte d'origine est empilée ; « Combiné » met en courbe la dernière **catégorie**, pas la série ajoutée | « Paramètres » → bas de l'onglet « Affichage » → flèche de la série → `button "line icon"`, « Style de ligne » = 2ᵉ bouton après le libellé, `button "Droite"` |
+| Carte combinée affichée « <question>: Doohickey ⌄ » sur le tableau de bord | aucun titre enregistré par le visualiseur | retaper le titre : `textbox "Ajouter un titre"` du visualiseur, puis Entrée |
+| Séries du visualiseur nommées « <question>: <valeur> » | nommage par défaut | champ `input[value="<ancien nom>"]` : clic, `Control+A`, frappe, Tab ; le sélecteur par valeur ne marche plus après la frappe (viser à nouveau par le nouveau nom) |
+| Questions supprimées toujours proposées dans « Ajouter plus de données » (doublons « Clients par mois ») | l'index de recherche garde les cartes supprimées | `POST /api/search/re-init` puis attendre que `GET /api/search?q=…` ne les liste plus (`recherche/creer_objets.py --supprimer`) |
+| Point d'une courbe sur l'axe de droite introuvable pendant la prise (trouvé en `--debug`) | le curseur survolait déjà une série : l'autre axe perd ses graduations | relever les positions **au repos**, avant le premier survol de la carte (rappel de v31) |
+| Éditeur : « Empiler » coché d'office sur une question à SumIf | la question modifiée hérite de `stackable.stack_type` de l'originale | le dire dans la voix ; régler la série « Clients » (courbe, « Droite ») dans « Données » → « … » |
+| Pastilles de regroupement / d'agrégation : croix introuvable par `following::` | chaque pastille est un `button "<nom> close icon"` | `getByRole('button', {name: /Catégorie close icon$/}).getByRole('img', {name: 'close icon'})` |
+| `glossaire.py verifier` : bloquant sur le 2ᵉ bloc d'une réplique sous-titrée (création) | intention anglaise rattachée au seul 1er bloc | corrigé : blocs regroupés par phrase du storyboard |
+| Sous-titre incrusté qui masque le champ du nom d'une expression, « Terminé » ou le bouton « Droite » d'un popover | action en bas de l'écran ; un zoom n'y change rien (il bute sur le bas de la page) | 4ᵉ élément `"haut"` d'un sous-titre (`sous_titres.py`, générique) : ce bloc s'affiche en haut |
+| Zoom sur un graphique : haut de l'infobulle coupé (une catégorie manquante alors que la voix les annonce toutes) | l'infobulle s'ouvre au-dessus de la carte | pas de zoom pendant la lecture d'une infobulle, ou centre plus haut et facteur ≤ 1,15 |
