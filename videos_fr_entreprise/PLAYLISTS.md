@@ -77,10 +77,10 @@ logo Metabase (3,2 s, `outils/montage/fin/fin_logo_metabase.mp4`), en fondu just
 | 12 | [Cartes géographiques Metabase : épingles, régions, carte de chaleur](2-intermediaire/12%20-%20Cartes%20g%C3%A9ographiques%20Metabase%20-%20%C3%A9pingles,%20r%C3%A9gions,%20carte%20de%20chaleur.mp4) | 3:11 | Visualiser des données sur une carte | Visualisations : trois cartes, dont une carte de chaleur par classes. |
 | 13 | [Diagramme de Sankey dans Metabase : visualiser un parcours](2-intermediaire/13%20-%20Diagramme%20de%20Sankey%20dans%20Metabase%20-%20visualiser%20un%20parcours.mp4) | 3:59 | Les diagrammes de Sankey | Type de graphique spécialisé (annoncé dans « Choisir le bon graphique »). |
 | 14 | [Boîte à moustaches dans Metabase : voir la distribution des données](2-intermediaire/14%20-%20Bo%C3%AEte%20%C3%A0%20moustaches%20dans%20Metabase%20-%20voir%20la%20distribution%20des%20donn%C3%A9es.mp4) | 1:18 | Les boîtes à moustaches | Type de graphique spécialisé : distribution. |
-| 15 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/15%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt le bloc graphiques : esprit critique (doubles axes, axes tronqués, moyennes), puis les réglages d'axes dans l'interface. |
-| 16 | [Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/16%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 2:17 | Modifier et combiner les graphiques d'un tableau de bord | Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question. |
-| 17 | [Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer](2-intermediaire/17%20-%20Tableaux%20de%20bord%20interactifs%20Metabase%20-%20explorer,%20filtrer,%20naviguer.mp4) | 8:02 | (refonte de « Le comportement au clic dans les tableaux de bord » + « L'interactivité des tableaux de bord ») | Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »). |
-| 18 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/18%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Clôt la playlist : du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux. |
+| 15 | [Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/15%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) | 2:17 | Modifier et combiner les graphiques d'un tableau de bord | Tableaux de bord avancés : plusieurs vues et séries sans nouvelle question. |
+| 16 | [Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer](2-intermediaire/16%20-%20Tableaux%20de%20bord%20interactifs%20Metabase%20-%20explorer,%20filtrer,%20naviguer.mp4) | 8:02 | (refonte de « Le comportement au clic dans les tableaux de bord » + « L'interactivité des tableaux de bord ») | Tableaux de bord avancés : explorer, filtrage croisé, filtres liés, destinations au clic (reprend « Comportement au clic »). |
+| 17 | [Événements Metabase : expliquer un pic ou un creux sur vos graphiques](2-intermediaire/17%20-%20%C3%89v%C3%A9nements%20Metabase%20-%20expliquer%20un%20pic%20ou%20un%20creux%20sur%20vos%20graphiques.mp4) | 4:31 | (refonte de « Les événements sur un tableau de bord ») | Du contexte sur les graphiques (événements, chronologies) pour expliquer un pic ou un creux, avant la vidéo de clôture sur l'esprit critique. |
+| 18 | [Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase](2-intermediaire/18%20-%20Graphiques%20trompeurs%20-%206%20pi%C3%A8ges%20%C3%A0%20%C3%A9viter%20et%20les%20corriger%20dans%20Metabase.mp4) | 9:18 | (refonte de « Comment les graphiques nous trompent ») | Clôt la playlist : esprit critique sur tout ce qui a été construit (doubles axes, axes tronqués, moyennes, paradoxe de Simpson), puis les réglages d'axes dans l'interface. |
 
 ## Avancé
 
@@ -913,14 +913,76 @@ Dans cette vidéo :
 • Régler les moustaches, les points et les valeurs affichées
 
 À voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)
-Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 15)
+Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 15)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/box-plot
 
 #Metabase #Statistiques #DataViz
 ```
 
-### Intermédiaire 15 - Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase
+### Intermédiaire 15 - Combiner des graphiques dans un tableau de bord Metabase
+
+```text
+Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.
+
+Dans cette vidéo :
+• Une requête, plusieurs affichages : courbe, aire, camembert
+• Combiner deux séries issues de deux questions sur un même graphique
+• Graphique combiné barres et courbe
+• Assembler plusieurs nombres en entonnoir
+
+À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)
+Vidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 16)
+
+Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series
+
+#Metabase #TableauDeBord #DataViz
+```
+
+### Intermédiaire 16 - Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer
+
+```text
+Rendez vos tableaux de bord Metabase vraiment interactifs : six fonctions, chacune expliquée (à quoi ça sert, quand l'utiliser) puis montrée pas à pas, du chiffre global jusqu'à la fiche d'un produit.
+
+Dans cette vidéo :
+• Explorer un graphique au clic : « Voir ces enregistrements », « Ventiler par… », zoom par semaine
+• Filtrage croisé : un graphique qui met à jour un filtre de tout le tableau de bord
+• Filtres liés : la liste des villes suit l'État choisi
+• Destination personnalisée : ouvrir un autre tableau de bord sur le bon onglet, en transmettant la valeur cliquée et les filtres
+• Cartes de lien : un bouton de navigation entre tableaux de bord
+• Appliquer automatiquement les filtres ou attendre le bouton « Appliquer »
+• Récapitulatif : quel outil pour quel besoin
+
+À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 17) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)
+Vidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 17)
+
+Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive
+
+#Metabase #TableauDeBord #Interactivité #DataViz
+```
+
+### Intermédiaire 17 - Événements Metabase : expliquer un pic ou un creux sur vos graphiques
+
+```text
+Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.
+
+Dans cette vidéo :
+• Ce qu'est un événement (date, nom, description, icône) et une chronologie
+• Où sont rangées les chronologies et qui voit leurs événements
+• Créer un événement depuis un graphique, puis enregistrer la question
+• Depuis une collection : créer, modifier, archiver un événement
+• Sur un tableau de bord : afficher ou masquer les événements
+• Idées d'événements à noter en entreprise
+
+À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)
+Vidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 18)
+
+Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines
+
+#Metabase #TableauDeBord #Événements
+```
+
+### Intermédiaire 18 - Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase
 
 ```text
 Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.
@@ -936,73 +998,11 @@ Dans cette vidéo :
 • Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »
 
 À voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)
-Vidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 16)
+Vidéo suivante conseillée : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)
 
 Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts
 
 #Metabase #DataViz #ParadoxeDeSimpson #AnalyseDeDonnées
-```
-
-### Intermédiaire 16 - Combiner des graphiques dans un tableau de bord Metabase
-
-```text
-Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.
-
-Dans cette vidéo :
-• Une requête, plusieurs affichages : courbe, aire, camembert
-• Combiner deux séries issues de deux questions sur un même graphique
-• Graphique combiné barres et courbe
-• Assembler plusieurs nombres en entonnoir
-
-À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)
-Vidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 17)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series
-
-#Metabase #TableauDeBord #DataViz
-```
-
-### Intermédiaire 17 - Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer
-
-```text
-Rendez vos tableaux de bord Metabase vraiment interactifs : six fonctions, chacune expliquée (à quoi ça sert, quand l'utiliser) puis montrée pas à pas, du chiffre global jusqu'à la fiche d'un produit.
-
-Dans cette vidéo :
-• Explorer un graphique au clic : « Voir ces enregistrements », « Ventiler par… », zoom par semaine
-• Filtrage croisé : un graphique qui met à jour un filtre de tout le tableau de bord
-• Filtres liés : la liste des villes suit l'État choisi
-• Destination personnalisée : ouvrir un autre tableau de bord sur le bon onglet, en transmettant la valeur cliquée et les filtres
-• Cartes de lien : un bouton de navigation entre tableaux de bord
-• Appliquer automatiquement les filtres ou attendre le bouton « Appliquer »
-• Récapitulatif : quel outil pour quel besoin
-
-À voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 17) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)
-Vidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 18)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive
-
-#Metabase #TableauDeBord #Interactivité #DataViz
-```
-
-### Intermédiaire 18 - Événements Metabase : expliquer un pic ou un creux sur vos graphiques
-
-```text
-Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.
-
-Dans cette vidéo :
-• Ce qu'est un événement (date, nom, description, icône) et une chronologie
-• Où sont rangées les chronologies et qui voit leurs événements
-• Créer un événement depuis un graphique, puis enregistrer la question
-• Depuis une collection : créer, modifier, archiver un événement
-• Sur un tableau de bord : afficher ou masquer les événements
-• Idées d'événements à noter en entreprise
-
-À voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)
-Vidéo suivante conseillée : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)
-
-Documentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines
-
-#Metabase #TableauDeBord #Événements
 ```
 
 ### Avancé 01 - Metabase et votre base : SQL, cache, modèles et transformations

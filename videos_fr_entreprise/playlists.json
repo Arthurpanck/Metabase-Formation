@@ -978,7 +978,7 @@
    "rang": 14,
    "fichier": "2-intermediaire/14 - Boîte à moustaches dans Metabase - voir la distribution des données.mp4",
    "titre": "Boîte à moustaches dans Metabase : voir la distribution des données",
-   "description": "Voyez comment vos données se répartissent avec la boîte à moustaches de Metabase : médiane, quartiles et valeurs aberrantes.\n\nDans cette vidéo :\n• Lire une boîte : médiane, quartiles, moyenne, moustaches\n• Les données nécessaires : une métrique et une ou deux dimensions\n• Choisir la visualisation « Boîte à moustaches »\n• Régler les moustaches, les points et les valeurs affichées\n\nÀ voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 15)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/box-plot\n\n#Metabase #Statistiques #DataViz",
+   "description": "Voyez comment vos données se répartissent avec la boîte à moustaches de Metabase : médiane, quartiles et valeurs aberrantes.\n\nDans cette vidéo :\n• Lire une boîte : médiane, quartiles, moyenne, moustaches\n• Les données nécessaires : une métrique et une ou deux dimensions\n• Choisir la visualisation « Boîte à moustaches »\n• Régler les moustaches, les points et les valeurs affichées\n\nÀ voir avant : « Résumer des données dans Metabase : nombre, somme, cumul, par date » (Débutant, n° 05)\nVidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 15)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/box-plot\n\n#Metabase #Statistiques #DataViz",
    "hashtags": [
     "#Metabase",
     "#Statistiques",
@@ -999,35 +999,9 @@
   {
    "playlist": "Intermédiaire",
    "rang": 15,
-   "fichier": "2-intermediaire/15 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
-   "titre": "Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase",
-   "description": "Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.\n\nDans cette vidéo :\n• Graphiques à double axe : fausse corrélation et croisements arbitraires\n• Barres sur un axe qui ne part pas de zéro\n• Barres empilées : pourquoi on lit mal les segments\n• Une même moyenne pour deux réalités différentes\n• Le paradoxe de Simpson : facteur de confusion ou médiateur\n• Les remèdes simples à appliquer\n• Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)\n• Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »\n\nÀ voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)\nVidéo suivante conseillée : « Combiner des graphiques dans un tableau de bord Metabase » (Intermédiaire, n° 16)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts\n\n#Metabase #DataViz #ParadoxeDeSimpson #AnalyseDeDonnées",
-   "hashtags": [
-    "#Metabase",
-    "#DataViz",
-    "#ParadoxeDeSimpson",
-    "#AnalyseDeDonnées"
-   ],
-   "duree_s": 558.0,
-   "duree": "9:18",
-   "ancien_nom": "(refonte de « Comment les graphiques nous trompent »)",
-   "slug": "graphiques-trompeurs-et-axes",
-   "documentation": [
-    "https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts"
-   ],
-   "prerequis": [
-    "Choisir le bon graphique dans Metabase : 4 familles de visualisation",
-    "Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage"
-   ],
-   "pro_enterprise": false,
-   "refonte": "_refontes/graphiques-trompeurs-et-axes/"
-  },
-  {
-   "playlist": "Intermédiaire",
-   "rang": 16,
-   "fichier": "2-intermediaire/16 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
+   "fichier": "2-intermediaire/15 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
    "titre": "Combiner des graphiques dans un tableau de bord Metabase",
-   "description": "Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.\n\nDans cette vidéo :\n• Une requête, plusieurs affichages : courbe, aire, camembert\n• Combiner deux séries issues de deux questions sur un même graphique\n• Graphique combiné barres et courbe\n• Assembler plusieurs nombres en entonnoir\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz",
+   "description": "Modifiez et combinez les graphiques directement dans un tableau de bord Metabase, sans toucher à la requête.\n\nDans cette vidéo :\n• Une requête, plusieurs affichages : courbe, aire, camembert\n• Combiner deux séries issues de deux questions sur un même graphique\n• Graphique combiné barres et courbe\n• Assembler plusieurs nombres en entonnoir\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer » (Intermédiaire, n° 16)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -1048,10 +1022,10 @@
   },
   {
    "playlist": "Intermédiaire",
-   "rang": 17,
-   "fichier": "2-intermediaire/17 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4",
+   "rang": 16,
+   "fichier": "2-intermediaire/16 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4",
    "titre": "Tableaux de bord interactifs Metabase : explorer, filtrer, naviguer",
-   "description": "Rendez vos tableaux de bord Metabase vraiment interactifs : six fonctions, chacune expliquée (à quoi ça sert, quand l'utiliser) puis montrée pas à pas, du chiffre global jusqu'à la fiche d'un produit.\n\nDans cette vidéo :\n• Explorer un graphique au clic : « Voir ces enregistrements », « Ventiler par… », zoom par semaine\n• Filtrage croisé : un graphique qui met à jour un filtre de tout le tableau de bord\n• Filtres liés : la liste des villes suit l'État choisi\n• Destination personnalisée : ouvrir un autre tableau de bord sur le bon onglet, en transmettant la valeur cliquée et les filtres\n• Cartes de lien : un bouton de navigation entre tableaux de bord\n• Appliquer automatiquement les filtres ou attendre le bouton « Appliquer »\n• Récapitulatif : quel outil pour quel besoin\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 17) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive\n\n#Metabase #TableauDeBord #Interactivité #DataViz",
+   "description": "Rendez vos tableaux de bord Metabase vraiment interactifs : six fonctions, chacune expliquée (à quoi ça sert, quand l'utiliser) puis montrée pas à pas, du chiffre global jusqu'à la fiche d'un produit.\n\nDans cette vidéo :\n• Explorer un graphique au clic : « Voir ces enregistrements », « Ventiler par… », zoom par semaine\n• Filtrage croisé : un graphique qui met à jour un filtre de tout le tableau de bord\n• Filtres liés : la liste des villes suit l'État choisi\n• Destination personnalisée : ouvrir un autre tableau de bord sur le bon onglet, en transmettant la valeur cliquée et les filtres\n• Cartes de lien : un bouton de navigation entre tableaux de bord\n• Appliquer automatiquement les filtres ou attendre le bouton « Appliquer »\n• Récapitulatif : quel outil pour quel besoin\n\nÀ voir avant : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 17) ; « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Événements Metabase : expliquer un pic ou un creux sur vos graphiques » (Intermédiaire, n° 17)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/interactive\n\n#Metabase #TableauDeBord #Interactivité #DataViz",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -1077,10 +1051,10 @@
   },
   {
    "playlist": "Intermédiaire",
-   "rang": 18,
-   "fichier": "2-intermediaire/18 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4",
+   "rang": 17,
+   "fichier": "2-intermediaire/17 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4",
    "titre": "Événements Metabase : expliquer un pic ou un creux sur vos graphiques",
-   "description": "Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.\n\nDans cette vidéo :\n• Ce qu'est un événement (date, nom, description, icône) et une chronologie\n• Où sont rangées les chronologies et qui voit leurs événements\n• Créer un événement depuis un graphique, puis enregistrer la question\n• Depuis une collection : créer, modifier, archiver un événement\n• Sur un tableau de bord : afficher ou masquer les événements\n• Idées d'événements à noter en entreprise\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines\n\n#Metabase #TableauDeBord #Événements",
+   "description": "Un pic ou un creux sur une courbe : que s'est-il passé ce mois-là ? Avec les événements Metabase, notez lancements, promotions, incidents et changements de prix directement sur vos graphiques.\n\nDans cette vidéo :\n• Ce qu'est un événement (date, nom, description, icône) et une chronologie\n• Où sont rangées les chronologies et qui voit leurs événements\n• Créer un événement depuis un graphique, puis enregistrer la question\n• Depuis une collection : créer, modifier, archiver un événement\n• Sur un tableau de bord : afficher ou masquer les événements\n• Idées d'événements à noter en entreprise\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 15)\nVidéo suivante conseillée : « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » (Intermédiaire, n° 18)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/exploration-and-organization/events-and-timelines\n\n#Metabase #TableauDeBord #Événements",
    "hashtags": [
     "#Metabase",
     "#TableauDeBord",
@@ -1098,6 +1072,32 @@
    ],
    "pro_enterprise": false,
    "refonte": "_refontes/events-and-timelines/"
+  },
+  {
+   "playlist": "Intermédiaire",
+   "rang": 18,
+   "fichier": "2-intermediaire/18 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
+   "titre": "Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase",
+   "description": "Six pièges qui font mentir les graphiques : double axe, axe tronqué, barres empilées, moyennes trompeuses et paradoxe de Simpson. Puis, dans Metabase, comment retirer ou remettre un second axe et régler chaque série.\n\nDans cette vidéo :\n• Graphiques à double axe : fausse corrélation et croisements arbitraires\n• Barres sur un axe qui ne part pas de zéro\n• Barres empilées : pourquoi on lit mal les segments\n• Une même moyenne pour deux réalités différentes\n• Le paradoxe de Simpson : facteur de confusion ou médiateur\n• Les remèdes simples à appliquer\n• Dans Metabase : « Séparer l'axe des ordonnées si nécessaire » (réglages > Axes)\n• Régler une série : « Type d'affichage », couleur, « Position de l'axe des ordonnées »\n\nÀ voir avant : « Choisir le bon graphique dans Metabase : 4 familles de visualisation » (Débutant, n° 07) ; « Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage » (Débutant, n° 12)\nVidéo suivante conseillée : « Metabase et votre base : SQL, cache, modèles et transformations » (Avancé, n° 01)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts\n\n#Metabase #DataViz #ParadoxeDeSimpson #AnalyseDeDonnées",
+   "hashtags": [
+    "#Metabase",
+    "#DataViz",
+    "#ParadoxeDeSimpson",
+    "#AnalyseDeDonnées"
+   ],
+   "duree_s": 558.0,
+   "duree": "9:18",
+   "ancien_nom": "(refonte de « Comment les graphiques nous trompent »)",
+   "slug": "graphiques-trompeurs-et-axes",
+   "documentation": [
+    "https://www.metabase.com/docs/latest/questions/visualizations/line-bar-and-area-charts"
+   ],
+   "prerequis": [
+    "Choisir le bon graphique dans Metabase : 4 familles de visualisation",
+    "Tableaux et graphiques lisibles dans Metabase : 2 réglages d'affichage"
+   ],
+   "pro_enterprise": false,
+   "refonte": "_refontes/graphiques-trompeurs-et-axes/"
   },
   {
    "playlist": "Avancé",

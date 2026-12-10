@@ -275,7 +275,7 @@
   "parole_avant_carte": 0.52
  },
  {
-  "fichier": "1-debutant/12 - Tableaux et graphiques plus lisibles dans Metabase - 2 réglages d'affichage.mp4",
+  "fichier": "1-debutant/12 - Tableaux et graphiques lisibles dans Metabase - 2 réglages d'affichage.mp4",
   "w": 1920,
   "h": 1080,
   "fps": "30/1",
@@ -1000,32 +1000,7 @@
   "parole_avant_carte": 0.52
  },
  {
-  "fichier": "2-intermediaire/15 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
-  "w": 1920,
-  "h": 1080,
-  "fps": "30/1",
-  "vcodec": "h264",
-  "pix": "yuv420p",
-  "acodec": "aac",
-  "canaux": 2,
-  "sr": "48000",
-  "duree": 558.0,
-  "empreinte": "439470e2f2b6d179616cacd858b1b0173795861e",
-  "mini_taille": [
-   1280,
-   720
-  ],
-  "ecart_miniature": 1.7,
-  "ecart_carte_fin": 0.0,
-  "ecart_clip_max": 0.0,
-  "duree_carte": 2.8,
-  "lufs": -16.2,
-  "fin_parole": 554.3,
-  "fin_apres_parole": 3.7,
-  "parole_avant_carte": 0.5
- },
- {
-  "fichier": "2-intermediaire/16 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
+  "fichier": "2-intermediaire/15 - Combiner des graphiques dans un tableau de bord Metabase.mp4",
   "w": 1920,
   "h": 1080,
   "fps": "30/1",
@@ -1050,7 +1025,7 @@
   "parole_avant_carte": 0.48
  },
  {
-  "fichier": "2-intermediaire/17 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4",
+  "fichier": "2-intermediaire/16 - Tableaux de bord interactifs Metabase - explorer, filtrer, naviguer.mp4",
   "w": 1920,
   "h": 1080,
   "fps": "30/1",
@@ -1075,7 +1050,7 @@
   "parole_avant_carte": 0.46
  },
  {
-  "fichier": "2-intermediaire/18 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4",
+  "fichier": "2-intermediaire/17 - Événements Metabase - expliquer un pic ou un creux sur vos graphiques.mp4",
   "w": 1920,
   "h": 1080,
   "fps": "30/1",
@@ -1098,6 +1073,31 @@
   "fin_parole": 266.93,
   "fin_apres_parole": 3.68,
   "parole_avant_carte": 0.48
+ },
+ {
+  "fichier": "2-intermediaire/18 - Graphiques trompeurs - 6 pièges à éviter et les corriger dans Metabase.mp4",
+  "w": 1920,
+  "h": 1080,
+  "fps": "30/1",
+  "vcodec": "h264",
+  "pix": "yuv420p",
+  "acodec": "aac",
+  "canaux": 2,
+  "sr": "48000",
+  "duree": 558.0,
+  "empreinte": "439470e2f2b6d179616cacd858b1b0173795861e",
+  "mini_taille": [
+   1280,
+   720
+  ],
+  "ecart_miniature": 1.7,
+  "ecart_carte_fin": 0.0,
+  "ecart_clip_max": 0.0,
+  "duree_carte": 2.8,
+  "lufs": -16.2,
+  "fin_parole": 554.3,
+  "fin_apres_parole": 3.7,
+  "parole_avant_carte": 0.5
  },
  {
   "fichier": "3-avance/01 - Metabase et votre base - SQL, cache, modèles et transformations.mp4",

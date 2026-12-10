@@ -128,6 +128,20 @@ la branche qui l'a changée ; ordre, renvois « (Débutant, n° …) », `pourqu
   2,50 s ; le reste de la vidéo, réencodé, est identique image pour image, son copié sans réencodage, même durée 1:10,
   fin animée intacte). Aucune nouvelle prise, aucun crédit ElevenLabs.
 
+## Déplacement du 10 décembre 2026 (2) : « Graphiques trompeurs » en dernière place de l'Intermédiaire
+
+- « Graphiques trompeurs : 6 pièges à éviter et les corriger dans Metabase » passe de l'Intermédiaire 15 au **n° 18,
+  dernière vidéo de la playlist**. C'est une vidéo surtout conceptuelle (≈ 8 min sur les 6 pièges ; le passage dans
+  Metabase ne commence qu'à ~8:04) qui vaut pour tout ce qui a été vu, tableaux de bord compris. Elle vient après
+  « Combiner des graphiques », qui apprend à faire un graphique barres + courbe à deux axes, dont elle montre les dangers,
+  et clôt la playlist par l'esprit critique avant l'Avancé.
+- Fin de playlist : 12 Cartes géographiques, 13 Sankey, 14 Boîte à moustaches, 15 Combiner des graphiques, 16 Tableaux
+  de bord interactifs, 17 Événements, 18 Graphiques trompeurs (vidéos et miniatures renumérotées ; les miniatures ne
+  portent pas de numéro : pas de nouveau rendu). Vidéos suivantes conseillées : Boîte à moustaches → Combiner ;
+  Événements → Graphiques trompeurs ; Graphiques trompeurs → Avancé 01. `pourquoi.json` (Graphiques trompeurs clôt
+  la playlist, plus Événements), `renommages.json` : [`integration/deplacer_trompeurs_inter18.py`](integration/deplacer_trompeurs_inter18.py).
+  Aucun nouveau rendu, aucun crédit ElevenLabs.
+
 ## Playlists
 
 Les 56 vidéos sont rangées en **trois playlists YouTube**, dans l'ordre d'apprentissage, et renommées
@@ -176,7 +190,7 @@ Six vidéos ont été **renommées** lors de la retouche (titre sans version), p
 | Avant (`videos_fr/`) | Après (retouche) | Fichier actuel |
 | --- | --- | --- |
 | Nouveautés de Metabase 54 - éditeur d'expressions et nouvelles fonctions | L'éditeur d'expressions et ses fonctions | [02 - Éditeur de colonne calculée Metabase - fonctions et autocomplétion](2-intermediaire/02%20-%20%C3%89diteur%20de%20colonne%20calcul%C3%A9e%20Metabase%20-%20fonctions%20et%20autocompl%C3%A9tion.mp4) |
-| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [16 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/16%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
+| Nouveautés de Metabase 55 - de nouvelles façons de visualiser | Modifier et combiner les graphiques d'un tableau de bord | [15 - Combiner des graphiques dans un tableau de bord Metabase](2-intermediaire/15%20-%20Combiner%20des%20graphiques%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
 | Nouveautés de Metabase 56 - filtres sur les cartes et les titres | Filtres sur les cartes et les titres | [18 - Filtres Metabase à 3 niveaux - tableau de bord, section, question](1-debutant/18%20-%20Filtres%20Metabase%20%C3%A0%203%20niveaux%20-%20tableau%20de%20bord,%20section,%20question.mp4) |
 | Nouveautés de Metabase 51 - regroupement temporel dans les tableaux de bord | Regroupement temporel dans les tableaux de bord | [17 - Filtres de tableau de bord Metabase - créer, relier et configurer](1-debutant/17%20-%20Filtres%20de%20tableau%20de%20bord%20Metabase%20-%20cr%C3%A9er,%20relier%20et%20configurer.mp4) |
 | Nouveautés de Metabase 53 - enregistrer des questions dans les tableaux de bord | Enregistrer des questions dans les tableaux de bord | [16 - Enregistrer une question dans un tableau de bord Metabase](1-debutant/16%20-%20Enregistrer%20une%20question%20dans%20un%20tableau%20de%20bord%20Metabase.mp4) |
