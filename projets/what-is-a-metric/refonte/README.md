@@ -22,7 +22,8 @@ définition (Total → Sous-total) : la question suit (Widget 423 667,5 → 406 
 | `ajuster_pauses.py` | retards → pauses en plus par réplique (puis `ecrire_storyboard.py` et `voix_temps.py plan`) |
 | `anim/anim.html`, `anim/rendre.js`, `anim/donnees.json` | motion design, image = `rendre(t)` calée sur la voix ; montants réels de la base d'exemple |
 | `montage.py`, `zones.json` | `montage.plans_originaux` (motion design) et `montage.zooms` (cadres relevés pendant la prise) |
-| `lisibilite.json` | passe `figer_ralentir.py` (gels, ralentis, trajets recomposés) proposée par `proposer_ralentis.py` |
+| `lisibilite_sync.py`, `lisibilite.json` | passe `figer_ralentir.py` proposée par `proposer_ralentis.py`, sans gel ni ralenti entre un mot annoncé et son geste |
+| `synchroniser.py`, `boucle.sh`, `boucle_sync.sh`, `cycle.sh` | calage voix → geste par passages `--debug` (silences après ponctuation forte seulement, garde-fous de non-convergence) |
 
 Refaire la vidéo (Xvfb `:99 -screen 0 2400x1500x24`) :
 ```bash
@@ -32,8 +33,12 @@ python3 $P/ecrire_storyboard.py && python3 $P/voix_temps.py plan $W/clips
 python3 outils/doublage/assembler_voix.py $P/script_fr.json $W/clips $W/voix_fr.wav --duree <durée+1>
 python3 $P/voix_temps.py mots $W/voix_fr.wav
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
-DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $W/raw2.mkv
+./boucle.sh && ./boucle_sync.sh                                   # calage --debug : débordements, puis synchro mot -> geste
+DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $W/raw14.mkv
 node $P/anim/rendre.js --segments --jobs 3 && python3 $P/montage.py
-python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw2.mkv --audio $W/voix_fr.wav --sortie $W/v2.mp4
-python3 outils/montage/figer_ralentir.py $P/lisibilite.json      # v2 -> v3
+python3 -c "print(round(float(open('$W/raw14.mkv.t0').read())+0.45,4))" > $W/raw14.t0lat   # latence de capture (RETEX_session)
+python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw14.mkv --audio $W/voix_fr.wav --t0 $W/raw14.t0lat --sortie $W/v14b.mp4
+# vitesse_curseur.py + proposer_ralentis.py sur v14b (comme lisibilite.sh), puis :
+python3 $P/lisibilite_sync.py $W/v14b.mp4 $W/prop_v14b.json $W/v15b.mp4 && python3 outils/montage/figer_ralentir.py $P/lisibilite.json
+# flash de rechargement de « À propos » (246,48-247,12 s) recouvert par l'image chargée (247,25 s) -> v17 ; puis habiller.py
 ```

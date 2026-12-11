@@ -66,6 +66,25 @@ Règles (appliquées dans `synchroniser.py`, à reporter dans l'outil génériqu
 Autre : la passe de lisibilité (`figer_ralentir.py`) a ajouté 31 à 36 s (gels et ralentis) ; un gel posé à l'intérieur
 d'un segment de voix avance les mots suivants de ce segment par rapport à l'image (jusqu'à ≈ 0,8 s).
 
+## Prise réelle ≠ passage --debug : deux causes de désynchronisation invisibles au calage (QA 4)
+
+Le calage (`retards.debug.json`) donnait ≤ 1,43 s ; la QA 4 a mesuré 4 à 5,5 s dans la ventilation. Les instants du script
+de la prise (`retards.json`) étaient pourtant IDENTIQUES à ceux du passage de calage. Deux causes, en aval du script :
+
+1. **Latence de capture** (PIÈGES v55/v56/v73 déjà) : le curseur est dessiné au montage aux instants des ancres
+   (`-draw_mouse 0`), mais l'image de la page arrive ≈ 0,45 s après l'horloge du moteur sous charge (réaction médiane
+   mesurée après chaque clic : 0,65 s dans la prise, dont ≈ 0,2 s de réaction normale de l'application). L'ancre
+   suivante, déjà « en retard », fige l'image d'avant : un chargement apparaît jusqu'à 2,8 s après le clic.
+   Correction sans nouvelle prise : rendu avec `--t0` = `raw.mkv.t0` + 0,45 (fichier) ; réaction médiane 0,15 s.
+   Mesure : 1ʳᵉ image qui change après chaque clic de `retards.json`, sur la capture brute puis sur le rendu.
+2. **Passe de lisibilité** : `figer_ralentir.py` cale chaque morceau de voix sur le début du morceau ; un gel ou un
+   ralenti entre le début du morceau qui annonce un geste et l'effet visible de ce geste repousse l'image derrière la
+   voix (+ 1 à 3 s par geste, 35 s ajoutées au total). `lisibilite_sync.py` ne garde que les propositions hors de ces
+   fenêtres et prédit l'écart final avec la carte des instants de `figer_ralentir` (21 sur 66 gardées ; écart final
+   ≤ 1,43 s ; + 9 s au lieu de + 35 s).
+À faire dans l'outil générique : appliquer ces deux corrections par défaut (latence mesurée automatiquement ; fenêtres
+mot → geste protégées dans `proposer_ralentis.py`).
+
 ## Coûts
 
 ElevenLabs : 39 répliques générées, une par appel, **2 675 caractères** (38 + 1 ajoutée après la QA : « Retenez le chiffre
