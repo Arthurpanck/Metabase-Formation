@@ -126,7 +126,7 @@ module.exports = (M) => {
   async function barreWidget() {
     // ECharts ne se redimensionne qu'après coup quand la barre latérale se ferme : forcer, puis attendre
     await P().evaluate(() => window.dispatchEvent(new Event('resize'))); await sleep(900);
-    const l = P().locator('svg text').filter({ hasText: /^\s*Widget\s*$/ }).first();
+    const l = P().locator('svg text').filter({ hasText: /^\s*Widget\s*$/ }).filter({ visible: true }).last();
     await l.waitFor({ timeout: 20000 });
     let b = null;
     for (let i = 0; i < 40; i++) {   // position stable (le graphique se redimensionne quand la barre latérale se ferme)
@@ -135,8 +135,18 @@ module.exports = (M) => {
     }
     return { x: b.x + b.width / 2 - 62, y: b.y - 220 };
   }
+  /** graphiques ECharts insensibles au pointeur (pas d'infobulle quand le curseur les traverse ; style en ligne, la CSP
+   *  bloque un <style> injecté, RETEX §94), réappliqué à chaque rendu ; inerte(false) avant un survol voulu */
+  async function inerte(on) {
+    await P().evaluate((on) => {
+      window.__inerte = on;
+      const f = () => document.querySelectorAll('[_echarts_instance_]').forEach(e => e.style.setProperty('pointer-events', window.__inerte ? 'none' : 'auto', 'important'));
+      f(); if (!window.__obsInerte) { window.__obsInerte = new MutationObserver(f); window.__obsInerte.observe(document.body, { childList: true, subtree: true }); }
+    }, on);
+  }
   async function quitterGraphique(t) {   // descendre sous l'axe avant d'aller au coin (pas d'infobulle en route)
-    await at(t); await moveTo(POS.x, 868, M.DEBUG ? 0.05 : 0.5); await moveTo(REPOS.x, 868, M.DEBUG ? 0.05 : 0.8);
+    if (t < DERN + 0.05) t = DERN + 0.05;
+    await at(t); anchor(t); await moveTo(POS.x, 868, M.DEBUG ? 0.05 : 0.5); await moveTo(REPOS.x, 868, M.DEBUG ? 0.05 : 0.8); anchor(t + 1.35);
   }
   const formule = () => P().getByText('Formule', { exact: true }).locator('xpath=..');
   const pillMetrique = () => P().locator('main').getByText("Chiffre d'affaires", { exact: true }).filter({ visible: true }).first();
@@ -241,6 +251,8 @@ module.exports = (M) => {
       await clickAt(W(20, /nommez/, 0.2) + 1.0, nom);
       await page.keyboard.press('Control+a');
       await frappe(W(20, /taux/, 0.9), W(20, /remis/, 1.9) + 0.4, 'Taux de commandes remisées');
+      await clickAt(W(20, /remis/, 1.9) + 1.1, fen().getByRole('textbox', { name: 'Description' }));
+      await frappe(W(20, /remis/, 1.9) + 1.4, W(20, /remis/, 1.9) + 2.6, 'Part des commandes avec une remise (Remise > 0).');
       await clickAt(W(20, /sauvegard/, 2.6) + 0.3, fen().getByRole('button', { name: 'Sauvegarder' }));
       await page.getByText(/10,21/).first().waitFor({ timeout: 20000 });
       await ancrePeinte(W(20, /sauvegard/, 2.6) + 0.7); await shot('page_taux');
@@ -359,9 +371,13 @@ module.exports = (M) => {
       await ancrePeinte(T(29, 3.6)); await shot('deux_metriques');
       // valeur « avant » : survol de la barre Chiffre d'affaires de Widget (423 667,50), barre latérale encore ouverte
       // (après sa fermeture, ECharts garde des coordonnées périmées : l'infobulle visait Gizmo)
-      await hoverAt(T(29, 4.4), null, { xy: await barreWidget() });
+      const bw = await barreWidget();
+      await hoverAt(Math.max(T(29, 4.2), W(47, /retenez/, 0.2) - 1.2), null, { xy: { x: bw.x, y: 868 } });   // sous l'axe, puis on monte
+      await hoverAt(W(47, /widget/, 1.4), null, { xy: bw });
       await P().mouse.move(POS.x + 2, POS.y + 1, { steps: 2 }); await sleep(350); await shot('widget_avant');   // PIÈGES v31
-      await clickAt(T(29, 6.6), bouton('Terminé').last());
+      await inerte(true);
+      await quitterGraphique(T(47) + 3.0);
+      await clickAt(T(47) + 4.4, bouton('Terminé').last());
       await sleep(M.DEBUG ? 300 : 600);
       // 30 : sauvegarder la question
       await clickAt(T(30, 0.3), bouton('Sauvegarder').first());
@@ -404,6 +420,8 @@ module.exports = (M) => {
       await clickAt(W(32, /etat/, 4.2) + 0.2, bEtat);
       await shot('dimensions_ajoutees');
       await clickAt(T(32) + 6.3, bouton('Terminé').last());
+      await P().getByText(/Client - État/).first().evaluate(e => e.scrollIntoView({ behavior: 'smooth', block: 'center' })).catch(() => log('État non trouvé dans la liste'));
+      await sleep(M.DEBUG ? 200 : 700);
       // 33 : À propos -> Explorer
       await clickAt(W(33, /cliquez/, 0.4) - 0.2, onglet('À propos'));
       const expl = page.getByRole('link', { name: /Explorer/ }).or(page.getByRole('button', { name: /Explorer/ })).first();
@@ -467,8 +485,10 @@ module.exports = (M) => {
       await d().waitFor({ timeout: 20000 });
       // la page garde le résultat en cache côté navigateur : rechargement (comprimé au montage) -> nouveau montant
       if (!(await page.getByText(/1 448 188/).first().isVisible().catch(() => false))) {
-        anchor(W(39, /description/, 0.5) + 0.45);
+        anchor(W(39, /description/, 0.5) + 0.48);
         await page.reload(); await nettoyer();
+        await lienBarre(/Métriques/).waitFor({ timeout: 20000 }).catch(() => {});
+        if (await lienBarre(/Métriques/).isVisible().catch(() => false)) await bouton('Afficher/masquer la barre latérale').first().click();
         await page.getByText(/1 448 188/).first().waitFor({ timeout: 20000 });
         await sleep(M.DEBUG ? 200 : 500);
         await ancrePeinte(W(39, /description/, 0.5) + 0.5);
@@ -478,8 +498,8 @@ module.exports = (M) => {
       await clickAt(t39, d());
       await page.keyboard.press('Control+a');
       await frappe(t39 + 0.35, t39 + 1.7, 'Somme de Sous-total : hors taxes, avant remises.');
-      await at(t39 + 1.8); await moveTo(900, 870, M.DEBUG ? 0.05 : 0.5);
-      await page.mouse.click(900, 870); anchor(t39 + 2.3);
+      await hoverAt(t39 + 2.2, null, { xy: { x: 900, y: 870 } });   // trajet à durée calculée (plus de saut)
+      await page.mouse.click(900, 870); anchor(Math.max(t39 + 2.3, DERN + 0.05));
       await shot('description_maj');
       // 40 : la question a suivi
       if (!(await lienBarre(/Nos analyses/).isVisible().catch(() => false)))
@@ -493,7 +513,11 @@ module.exports = (M) => {
       const t40 = Math.max(W(40, /suivi/, 2.0) - 0.4, t39 + 4.9) + 0.7;
       await ancrePeinte(t40); await shot('question_suivie');
       // valeur « après » : même barre (406 109,88)
-      await hoverAt(t40 + 0.9, null, { xy: await barreWidget() });
+      await inerte(true);   // pas d'infobulle en traversant le graphique jusque sous l'axe
+      const bw2 = await barreWidget();
+      await hoverAt(t40 + 0.5, null, { xy: { x: bw2.x, y: 868 } });
+      await inerte(false);
+      await hoverAt(t40 + 1.4, null, { xy: bw2 });
       await P().mouse.move(POS.x + 2, POS.y + 1, { steps: 2 }); await sleep(350); await shot('widget_apres');   // PIÈGES v31 : micro-mouvement pour ECharts
     },
 

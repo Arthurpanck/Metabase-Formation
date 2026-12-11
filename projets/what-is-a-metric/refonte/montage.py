@@ -71,7 +71,7 @@ ZOOMS = [
     # 11 : la formule « Somme de… » > Total (liste des colonnes)
     zoom(W(11, r'formule', 0.8) - 0.4, T(12, 0.6), 600, 500, 1.45, zone=union('formule', 'colonnes'), marge=40),
     # 13-14 : la fenêtre d'enregistrement (nom, description, collection)
-    zoom(T(13, 0.15), T(14, 6.4), 800, 450, 1.4, zone='fenetre_dialog', marge=30),
+    zoom(T(13, 1.5), T(14, 6.4), 800, 450, 1.4, zone='fenetre_dialog', marge=30),   # après le trajet vers « Nom »
     # 17-19 : l'expression personnalisée Share([Remise] > 0) et son nom
     zoom(W(17, r'expression', 3.3) + 0.4, T(19, 3.2), 600, 600, 1.45, zone=union('expression', 'formule'), marge=30),
     # 23-24 : « Résumer » > « Métriques » dans l'éditeur de requête

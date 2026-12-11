@@ -64,6 +64,8 @@ L = [
   "Et deux axes à la fois : chaque mois, par catégorie.", None),
  (29, 'ventiler', 'demo:ventiler', 0, 3.0, "Add the discounted order rate: two metrics, side by side, by category.",
   "Ajoutez le taux de commandes remisées : deux métriques, côte à côte, par catégorie.", None),
+ (47, 'ventiler', 'demo:ventiler', 0, 1.5, "Remember Widget's revenue: we'll come back to it.",
+  "Retenez le chiffre d'affaires de Widget : on y reviendra.", None),
  (30, 'ventiler', 'demo:ventiler', 0, 1.5, "Save the question: it points to the metrics, without copying their calculation.",
   "Sauvegardez la question : elle pointe vers les métriques, sans recopier leur calcul.", None),
  (31, 'explorer', 'demo:explorer', 0, 1.0, "Another way to break it down: from the metric's page.",

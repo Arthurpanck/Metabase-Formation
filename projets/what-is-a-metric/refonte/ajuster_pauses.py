@@ -10,7 +10,7 @@ plus_p = os.path.join(ICI, 'pauses_en_plus.json')
 plus = {int(k): v for k, v in (json.load(open(plus_p)).items() if os.path.exists(plus_p) else [])}
 par = {}
 for r in R:
-    n = max(i for t, i in ids if t <= r['voulu'] + 0.01)
+    n = [i for t, i in ids if t <= r['voulu'] + 0.01][-1]
     par[n] = max(par.get(n, 0), r['retard'])
 for n, d in sorted(par.items()):
     if d >= 0.25:

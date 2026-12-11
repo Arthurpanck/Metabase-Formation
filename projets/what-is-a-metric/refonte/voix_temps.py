@@ -12,13 +12,34 @@ J = lambda f: json.load(open(os.path.join(HERE, f)))
 def ecrire(f, d): json.dump(d, open(os.path.join(HERE, f), 'w'), ensure_ascii=False, indent=1)
 def duree(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 
+def inserer(src, cuts, dst):
+    import numpy as np
+    pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', '44100', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    a = np.frombuffer(pcm, np.float32); SR = 44100; out, prec = [], 0
+    for tc, sil in sorted(cuts):
+        c0, c1 = int(max(0, tc - 0.3) * SR), int(min(len(a) / SR, tc + 0.3) * SR)
+        e = [float(np.sqrt((a[i:i + 882] ** 2).mean())) for i in range(c0, max(c0 + 1, c1 - 882), 220)]
+        i = c0 + 220 * int(np.argmin(e)) + 441 if e else int(tc * SR)
+        out += [a[prec:i], np.zeros(int(sil * SR), np.float32)]; prec = i
+    out.append(a[prec:])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '44100', '-ac', '1', '-i', '-', dst], input=np.concatenate(out).tobytes(), check=True)
+    return dst
+
+
 if sys.argv[1] == 'plan':
     clips = sys.argv[2]
     SB = J('storyboard.json'); ph = SB['phrases']; sc = J('script_fr.json'); R = sc['repliques']
     assert [r['id'] for r in R] == [p['id'] for p in ph]
+    # coupures.json {id: [[t_clip, silence], ...]} : silence inséré DANS la réplique, au creux d'énergie le plus proche de
+    # t_clip (avant le mot dont le geste arrive en retard) : la suite de la phrase attend le geste, sans crédit
+    CP = J('coupures.json') if os.path.exists(os.path.join(HERE, 'coupures.json')) else {}
+    os.makedirs(os.path.join(clips, 'coupes'), exist_ok=True)
     D = []
     for k, p in enumerate(ph):
-        w = os.path.join(clips, 'propres', f"{p['id']}.wav"); D.append(duree(w) - 0.23)   # 80 + 150 ms de marge du nettoyage
+        w = os.path.join(clips, 'propres', f"{p['id']}.wav")
+        if str(p['id']) in CP:
+            w = inserer(w, CP[str(p['id'])], os.path.join(clips, 'coupes', f"{p['id']}.wav"))
+        D.append(duree(w) - 0.23)   # 80 + 150 ms de marge du nettoyage
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w, '-c:a', 'libmp3lame', '-q:a', '0', os.path.join(clips, f'{k + 1:02d}.mp3')], check=True)
     deb = []
     for i, p in enumerate(ph):

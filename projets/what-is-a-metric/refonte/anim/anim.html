@@ -68,7 +68,7 @@ function vis(el, p, dy = 26, sc = 0) {
   el.style.visibility = p <= 0.001 ? 'hidden' : 'visible';
 }
 const D = DATA.donnees;
-const fr = (x, dec = 0) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[  ]/g, ' ');
+const fr = (x, dec = 0) => Number(x).toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[\u202f\u00a0]/g, ' ');
 const [CA, CA_HT, CA_NET, PANIER, TAUX] = D.totaux;
 
 // ---------------- icônes ----------------
@@ -151,7 +151,7 @@ scene({ ids: [4], build(el) {
   ${COLS.map((k, i) => `
     <div class="abs" id="s_av${i}" style="left:${k.x - 60}px; top:600px">${I.perso(k.c, 120)}</div>
     <div class="abs" id="s_v${i}" style="left:${k.x - 250}px; top:745px; width:500px; text-align:center"><span class="montant" style="color:#5A8F25">${fr(CA)}</span></div>`).join('')}
-  <svg class="liens">${COLS.map((k, i) => `<path id="s_l${i}" d="M 960 478 C 960 540, ${k.x} 520, ${k.x} 590" fill="none" stroke="#509EE3" stroke-width="5" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400"/>`).join('')}</svg>
+  <svg class="liens">${COLS.map((k, i) => `<path id="s_l${i}" d="M 960 478 C 960 540, ${k.x} 520, ${k.x} 590" fill="none" stroke="#509EE3" stroke-width="5" stroke-linecap="round" stroke-dasharray="1400" stroke-dashoffset="1400"/>`).join('')}</svg>
   <div class="abs centre" id="s_mots" style="top:880px; display:flex; justify-content:center; gap:26px">
     <span class="pill" id="s_m0">un calcul officiel</span><span class="pill" id="s_m1">défini une fois</span><span class="pill vert" id="s_m2">réutilisé par tous</span></div>`;
 }, rendre(t, el) {
@@ -159,7 +159,7 @@ scene({ ids: [4], build(el) {
   vis(g(el, 's_off'), P(t, W(4, /officiel/, 2.0), 0.4), 10);
   COLS.forEach((k, i) => {
     vis(g(el, 's_av' + i), P(t, T(4) + 0.3 + i * 0.15, 0.5), 20);
-    const l = g(el, 's_l' + i); l.style.strokeDashoffset = 400 * (1 - P(t, W(4, /reutilise/, 4.4) - 0.2 + i * 0.12, 0.6));
+    const l = g(el, 's_l' + i); l.style.strokeDashoffset = 1400 * (1 - P(t, W(4, /reutilise/, 4.4) - 0.2 + i * 0.12, 0.6));
     vis(g(el, 's_v' + i), P(t, W(4, /reutilise/, 4.4) + 0.4 + i * 0.12, 0.45), 20, 0.3);
   });
   vis(g(el, 's_m0'), P(t, W(4, /officiel/, 2.0), 0.4), 16);
@@ -229,11 +229,11 @@ scene({ ids: [7], build(el) {
   <div class="abs centre" id="u_meme" style="top:880px"><span class="pill">Le même calcul pour tout le monde</span></div>`;
 }, rendre(t, el) {
   vis(g(el, 'u_centre'), P(t, T(7) - 0.3, 0.5), 20, 0.2);
-  g(el, 'u_l0').style.strokeDashoffset = 500 * (1 - P(t, W(7, /questions/, 2.8) - 0.4, 0.5));
-  g(el, 'u_l1').style.strokeDashoffset = 500 * (1 - P(t, W(7, /tableaux/, 3.8) - 0.4, 0.5));
-  vis(g(el, 'u_q'), P(t, W(7, /questions/, 2.8) - 0.1, 0.5), 30);
-  vis(g(el, 'u_t'), P(t, W(7, /tableaux/, 3.8) - 0.1, 0.5), 30);
-  vis(g(el, 'u_meme'), P(t, W(7, /meme/, 1.4), 0.5), 16);
+  g(el, 'u_l0').style.strokeDashoffset = 500 * (1 - P(t, Math.min(W(7, /questions/, 2.8) - 0.4, T(7, 0.7)), 0.5));
+  g(el, 'u_l1').style.strokeDashoffset = 500 * (1 - P(t, Math.min(W(7, /tableaux/, 3.8) - 0.4, T(7, 1.5)), 0.5));
+  vis(g(el, 'u_q'), P(t, Math.min(W(7, /questions/, 2.8) - 0.1, T(7, 1.0)), 0.5), 30);
+  vis(g(el, 'u_t'), P(t, Math.min(W(7, /tableaux/, 3.8) - 0.1, T(7, 1.8)), 0.5), 30);
+  vis(g(el, 'u_meme'), P(t, T(7, 0.3), 0.5), 16);
 } });
 
 // ======== 8 : ventilée dans tous les sens ; le calcul ne bouge pas ========
@@ -293,7 +293,7 @@ scene({ ids: [41, 42, 43, 44], build(el) {
 const RECAP = [
   ['Un calcul officiel, défini une fois', /officiel/, 45],
   ['Dans « Résumer », sous « Métriques »', /resum/, 46],
-  ['Ventilé par mois, catégorie, région…', /ventile/, 46],
+  ['Ventilée par mois, catégorie, région…', /ventile/, 46],
   ['Une modification, et tout suit', /modification/, 46],
 ];
 scene({ ids: [45, 46], build(el) {
@@ -305,11 +305,11 @@ scene({ ids: [45, 46], build(el) {
 } });
 
 // ---------------- fenêtre de chaque scène ----------------
-const BLOC = SCENES.map((s, i) => ({ s, a: i === 0 ? -1 : T(s.ids[0]) - 0.45, b: finP(s.ids[s.ids.length - 1]) }));
+const BLOC = SCENES.map((s, i) => ({ s, a: i === 0 ? -1 : T(s.ids[0]) - 0.1, b: finP(s.ids[s.ids.length - 1]) }));
 BLOC[BLOC.length - 1].b = DATA.duree + 5;   // le récapitulatif reste jusqu'à la fin
 window.rendre = (t) => {
   for (const { s, a, b } of BLOC) {
-    const ent = P(t, a, 0.45), sor = 1 - P(t, b - 0.1, 0.45);
+    const ent = P(t, a, 0.35), sor = 1 - P(t, b - 0.45, 0.35);   // la scène N sort avant que N+1 entre (M5)
     const k = Math.min(ent, sor);
     s.el.style.opacity = k; s.el.style.display = k <= 0.001 ? 'none' : 'block';
     if (k > 0.001) s.rendre(t, s.el);
