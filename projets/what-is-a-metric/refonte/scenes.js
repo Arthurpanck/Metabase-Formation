@@ -133,14 +133,25 @@ module.exports = (M) => {
   async function barreWidget() {
     // ECharts ne se redimensionne qu'après coup quand la barre latérale se ferme : forcer, puis attendre
     await P().evaluate(() => window.dispatchEvent(new Event('resize'))); await sleep(900);
-    const l = P().locator('svg text').filter({ hasText: /^\s*Widget\s*$/ }).filter({ visible: true }).last();
-    await l.waitFor({ timeout: 20000 });
-    let b = null;
-    for (let i = 0; i < 40; i++) {   // position stable (le graphique se redimensionne quand la barre latérale se ferme)
-      await sleep(120); const c = await l.boundingBox();
+    // lecture directe du DOM (le locator Playwright a expiré une fois en prise réelle alors que l'étiquette était là)
+    const lire = () => P().evaluate(() => {
+      const t = [...document.querySelectorAll('svg text')].map(e => e.getBoundingClientRect())
+        .filter((r, i, a) => r.width > 0);
+      const e = [...document.querySelectorAll('svg text')].filter(x => x.textContent.trim() === 'Widget')
+        .map(x => x.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0).pop();
+      const c = document.querySelector('[_echarts_instance_]'); const cr = c && c.getBoundingClientRect();
+      return { e: e ? { x: e.x, y: e.y, width: e.width } : null, c: cr ? { x: cr.x, y: cr.y, w: cr.width, h: cr.height } : null, n: t.length };
+    });
+    let b = null, r = null;
+    for (let i = 0; i < 120; i++) {   // position stable (le graphique se redimensionne quand la barre latérale se ferme)
+      await sleep(150); r = await lire(); const c = r.e;
       if (c && b && Math.abs(c.x - b.x) < 0.5 && Math.abs(c.y - b.y) < 0.5) break; b = c;
     }
-    return { x: b.x + b.width / 2 - 62, y: b.y - 220 };
+    if (b) return { x: b.x + b.width / 2 - 62, y: b.y - 220 };
+    // repli : position relative dans le conteneur ECharts (mesurée par sonde : étiquette à 83,4 % × 93,3 %)
+    log('étiquette Widget introuvable (' + JSON.stringify(r) + ') : repli sur le conteneur');
+    if (!r || !r.c) throw new Error('graphique introuvable');
+    return { x: r.c.x + 0.8338 * r.c.w - 62, y: r.c.y + 0.933 * r.c.h - 220 };
   }
   /** graphiques ECharts insensibles au pointeur (pas d'infobulle quand le curseur les traverse ; style en ligne, la CSP
    *  bloque un <style> injecté, RETEX §94), réappliqué à chaque rendu ; inerte(false) avant un survol voulu */
