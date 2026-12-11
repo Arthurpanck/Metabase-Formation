@@ -10,7 +10,7 @@ sonie intégrée avant -16.4 LUFS (crête -4.4 dBFS) ; après -16.4 LUFS (crête
 plans gardés (images) : écart moyen | écart de luminance moyenne (après - avant)
        0-    64 (   0.00-   2.13 s) : 0.01 | +0.00
     1659-  2055 (  55.30-  68.50 s) : 0.01 | -0.00
-    2487-  2611 (  82.90-  87.03 s) : 0.01 | +0.00
+    2487-  2611 (  82.90-  87.03 s) : 0.01 | +0.01
     2823-  3749 (  94.10- 124.97 s) : 0.02 | +0.00
     3826-  4005 ( 127.53- 133.50 s) : 0.01 | +0.00
     4065-  4355 ( 135.50- 145.17 s) : 0.02 | +0.00
@@ -34,4 +34,4 @@ plans refaits :
   K  11564- 12725 ( 385.47- 424.17 s,  38.70 s) table déjà calculée ; lequel choisir ; les deux se combinent ; en résumé
 total refait : 303.90 s sur 426.97 s
 == Whisper medium (fr) sur la vidéo finale
-937 mots avant, 937 mots après, transcription identique mot pour mot (son copié au bit près)
+937 mots avant, 937 mots après, transcription identique mot pour mot (son copié au bit près ; contrôle refait sur la v2, son identique en v3 : même MD5)
