@@ -14,30 +14,37 @@ module.exports = (M) => {
   // ---- ancres suivies : chaque geste part au plus tôt après la dernière ancre ; retards notés par réplique ----
   let DERN = -1; const RETARDS = [];
   function anchor(t) { if (t < DERN + 0.02) t = DERN + 0.02; DERN = t; M.anchor(t); return t; }
-  function noter(t0, t1, quoi) { RETARDS.push({ voulu: +t0.toFixed(2), reel: +t1.toFixed(2), retard: +(t1 - t0).toFixed(2), quoi }); }
+  function noter(t0, t1, quoi, mot) {
+    const e = { voulu: +t0.toFixed(2), reel: +t1.toFixed(2), retard: +(t1 - t0).toFixed(2), quoi };
+    if (mot) { e.mot = [mot[0], mot[1].source]; e.t_mot = +W(mot[0], mot[1], 0).toFixed(2); }
+    RETARDS.push(e);
+  }
+  let DERNCLIC = -9;
+  /** instant voulu d'un geste annoncé par un mot : début du mot + d */
+  const A = (n, re, d = 0.25) => W(n, re, 0) + d;
   // ---- gestes lisibles (règle 7) : durée du trajet selon la distance, arrêt avant chaque clic, ancre au clic ----
   let POS = { x: 1480, y: 845 };
   const VPX = 1920 / 1600;                                  // px CSS -> px de sortie
   function duree(p, o) {
     const d = Math.hypot(p.x - POS.x, p.y - POS.y) * VPX;
     if (o.dur0) return o.dur0;
-    if (d < 40) return 0.25;
-    if (d < 200) return Math.max(0.35, d / 750);
-    return Math.min(1.6, Math.max(0.6, d / 750));
+    if (d < 40) return 0.3;
+    if (d < 200) return Math.max(0.45, d / 550);
+    return Math.min(2.2, Math.max(0.7, d / 550));
   }
   async function cible(loc, o) { const p = await M.box(loc, o.ox, o.oy); return { x: p.x + (o.dx || 0), y: p.y + (o.dy || 0) }; }
   async function moveTo(x, y, d) { await M.moveTo(x, y, d); POS = { x, y }; }
   async function hoverAt(t, loc, o = {}) {
     const p = o.xy || await cible(loc, o);
     const dur = duree(p, o);
-    const t2 = Math.max(t, DERN + 0.05 + dur); noter(t, t2, 'survol');
+    const t2 = Math.max(t, DERN + 0.05 + dur); noter(t, t2, 'survol', o.mot);
     await M.hoverAt(t2, loc, { ...o, dur }); POS = p; DERN = Math.max(DERN, t2);
   }
   async function clickAt(t, loc, o = {}) {
-    const arret = o.arret ?? 0.45;
+    const arret = o.arret ?? 0.5;
     const p = await cible(loc, o);
     const dur = duree(p, o);
-    const t2 = Math.max(t, DERN + 0.05 + dur + arret); noter(t, t2, 'clic');
+    const t2 = Math.max(t, DERN + 0.05 + dur + arret, DERNCLIC + 0.9); noter(t, t2, 'clic', o.mot); DERNCLIC = t2;
     await M.hoverAt(t2 - arret, loc, { ox: o.ox, oy: o.oy, dx: o.dx, dy: o.dy, dur }); POS = p; DERN = Math.max(DERN, t2 - arret);
     await at(t2); anchor(t2);
     const b = await loc.boundingBox();
@@ -97,8 +104,8 @@ module.exports = (M) => {
     await sleep(M.DEBUG ? 300 : 800);
   }
   /** frappe de t0 à t1, caractère par caractère (insertText) */
-  async function frappe(t0, t1, texte) {
-    if (t0 < DERN + 0.05) { const d = DERN + 0.05 - t0; noter(t0, t0 + d, 'frappe'); t0 += d; t1 += d; }
+  async function frappe(t0, t1, texte, mot) {
+    const d0 = Math.max(0, DERN + 0.05 - t0); noter(t0, t0 + d0, 'frappe', mot); t0 += d0; t1 += d0;
     await at(t0); anchor(t0);
     const n = texte.length, st = Date.now(), d = Math.max(0, (t1 - t0) * 1000);
     for (let i = 0; i < n; i++) {
@@ -116,10 +123,10 @@ module.exports = (M) => {
     if (!M.DEBUG) fs.writeFileSync(path.join(__dirname, 'zones.json'), JSON.stringify(ZONES, null, 1));
   }
   /** éditeur de métrique : choisir Sample Database > Commandes dans le sélecteur ouvert d'office */
-  async function donneesCommandes(t1, t2) {
+  async function donneesCommandes(t1, t2, mot) {
     const page = P();
     await clickAt(t1, page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first());
-    await clickAt(t2, page.getByText('Commandes', { exact: true }).filter({ visible: true }).last());
+    await clickAt(t2, page.getByText('Commandes', { exact: true }).filter({ visible: true }).last(), { mot });
     await bouton('Nombre').first().waitFor({ timeout: 20000 });
   }
   /** centre de la barre verte (Chiffre d'affaires) de « Widget » dans le graphique en barres de la question */
@@ -162,28 +169,28 @@ module.exports = (M) => {
     async creer() {
       const page = P();
       await at(T(9, -1.0)); await moveTo(700, 520, 0.05); await ancrePeinte(T(9, -0.9));
-      await clickAt(W(9, /metrique/, 1.6), lienBarre(/Métriques/));
+      await clickAt(A(9, /metrique/), lienBarre(/Métriques/), { mot: [9, /metrique/] });
       await page.getByRole('link', { name: 'Créer une nouvelle métrique' }).waitFor({ timeout: 20000 });
       await ancrePeinte(W(9, /metrique/, 1.6) + 0.4); await shot('liste_metriques');
-      await clickAt(W(9, /plus/, 3.3) + 0.15, page.getByRole('link', { name: 'Créer une nouvelle métrique' }));
+      await clickAt(A(9, /plus/), page.getByRole('link', { name: 'Créer une nouvelle métrique' }), { mot: [9, /plus/] });
       await page.getByText('Sample Database', { exact: true }).first().waitFor({ timeout: 20000 });
       await ancrePeinte(W(9, /plus/, 3.3) + 0.5); await shot('editeur_vide');
       await zone('donnees', page.getByText('Données', { exact: true }).locator('xpath=..'));
       // 10 : données
-      await donneesCommandes(W(10, /donnees/, 0.4) + 0.2, W(10, /commande/, 1.5) + 0.1);
+      await donneesCommandes(A(10, /donnees/), A(10, /commande/), [10, /commande/]);
       await ancrePeinte(W(10, /commande/, 1.5) + 0.4); await shot('commandes');
       await zone('formule', formule());
       // 11 : formule
-      await clickAt(W(11, /formule/, 0.8), bouton('Nombre').first());
+      await clickAt(A(11, /formule/), bouton('Nombre').first(), { mot: [11, /formule/] });
       await P().getByRole('option', { name: /^Somme de/ }).filter({ visible: true }).first().waitFor({ timeout: 10000 });
-      await clickAt(W(11, /somme/, 2.0), P().getByRole('option', { name: /^Somme de/ }).filter({ visible: true }).first());
+      await clickAt(A(11, /somme/), P().getByRole('option', { name: /^Somme de/ }).filter({ visible: true }).first(), { mot: [11, /somme/] });
       await popover().getByText('Total', { exact: true }).first().waitFor({ timeout: 10000 });
       await zone('colonnes', popover());
-      await clickAt(W(11, /total/, 3.2) + 0.1, popover().getByText('Total', { exact: true }).first());
+      await clickAt(A(11, /total/), popover().getByText('Total', { exact: true }).first(), { mot: [11, /total/] });
       await bouton('Somme de Total').first().waitFor({ timeout: 10000 });
       await ancrePeinte(W(11, /total/, 3.2) + 0.4); await shot('somme_total');
       // 12 : filtre facultatif (survol), puis aperçu du résultat
-      await hoverAt(W(12, /filtre/, 0.3) + 0.2, page.getByText('Ajoutez des filtres pour affiner votre réponse').first());
+      await hoverAt(A(12, /filtre/), page.getByText('Ajoutez des filtres pour affiner votre réponse').first(), { mot: [12, /filtre/] });
       await clickAt(T(12, 2.6), bouton('Obtenir une réponse').last());
       await page.getByText(/1 510 621/).first().waitFor({ timeout: 20000 });
       await ancrePeinte(T(12, 3.0)); await shot('apercu');
@@ -193,46 +200,46 @@ module.exports = (M) => {
       await nom.waitFor({ timeout: 10000 });
       await zone('fenetre_dialog', fen());
       await ancrePeinte(T(13, 0.1)); await shot('fenetre');
-      await clickAt(Math.max(W(13, /nom/, 1.0), T(13, 0.9)), nom);
+      await clickAt(A(13, /nom/), nom, { mot: [13, /nom/] });
       await page.keyboard.press('Control+a');
-      await frappe(W(13, /chiffre/, 1.3) - 0.1, W(13, /chiffre/, 1.3) + 0.9, "Chiffre d'affaires");
-      await hoverAt(W(13, /collection/, 2.8) + 0.1, fen().getByText('Nos analyses', { exact: true }).first());
+      await frappe(A(13, /chiffre/, 0), A(13, /chiffre/, 1.0), "Chiffre d'affaires", [13, /chiffre/]);
+      await hoverAt(A(13, /collection/), fen().getByText('Nos analyses', { exact: true }).first(), { mot: [13, /collection/] });
       // 14 : description
       const desc = fen().getByRole('textbox', { name: 'Description' });
-      await clickAt(W(14, /description/, 0.8) + 0.1, desc);
-      await frappe(W(14, /compte/, 2.0), W(14, /compte/, 2.0, 1) + 0.6, 'Somme de Total : taxes comprises, remises déduites.');
+      await clickAt(A(14, /description/), desc, { mot: [14, /description/] });
+      await frappe(A(14, /compte/, 0), A(14, /compte/, 1.4), 'Somme de Total : taxes comprises, remises déduites.');
       await shot('description');
-      await clickAt(T(14) + 6.0, fen().getByRole('button', { name: 'Sauvegarder' }));
+      await clickAt(T(14) + 5.4, fen().getByRole('button', { name: 'Sauvegarder' }));
       await page.getByRole('tab', { name: 'Définition' }).or(page.getByRole('link', { name: 'Définition' })).first().waitFor({ timeout: 20000 });
       await page.getByText(/1 510 621/).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(T(14) + 6.4); await shot('page_metrique');
+      await ancrePeinte(DERN + 0.4); await shot('page_metrique');
       // 15 : sa page
-      await hoverAt(W(15, /page/, 0.8) + 0.1, page.getByText(/1 510 621/).first(), { dy: 70 });
+      await hoverAt(A(15, /page/), page.getByText(/1 510 621/).first(), { dy: 70, mot: [15, /page/] });
     },
 
     // ---------------- 16-21 : un taux en expression personnalisée ----------------
     async taux() {
       const page = P();
-      await clickAt(W(16, /deuxieme/, 0.3) + 0.6, lienBarre(/Métriques/));
+      await clickAt(A(16, /deuxieme/), lienBarre(/Métriques/), { mot: [16, /deuxieme/] });
       await page.getByRole('link', { name: 'Créer une nouvelle métrique' }).waitFor({ timeout: 20000 });
-      await ancrePeinte(W(16, /deuxieme/, 0.3) + 1.0);
-      await clickAt(W(16, /remise/, 3.6), page.getByRole('link', { name: 'Créer une nouvelle métrique' }));
+      await ancrePeinte(DERN + 0.4);
+      await clickAt(A(16, /remise/), page.getByRole('link', { name: 'Créer une nouvelle métrique' }));
       await page.getByText('Sample Database', { exact: true }).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(W(16, /remise/, 3.6) + 0.4);
+      await ancrePeinte(DERN + 0.4);
       // 17 : même table, « Expression personnalisée »
-      await donneesCommandes(T(17, 0.5), T(17, 1.4));
-      await ancrePeinte(T(17, 1.8));
-      await clickAt(Math.max(W(17, /formule/, 2.0), T(17, 2.6)), bouton('Nombre').first());
+      await donneesCommandes(A(17, /table/, 0), A(17, /table/, 0.9), [17, /table/]);
+      await ancrePeinte(DERN + 0.4);
+      await clickAt(A(17, /formule/), bouton('Nombre').first(), { mot: [17, /formule/] });
       const expr = popover().getByText('Expression personnalisée', { exact: true }).first();
       await expr.waitFor({ timeout: 10000 });
-      await clickAt(Math.max(W(17, /expression/, 3.3) + 0.1, T(17, 3.6)), expr);
+      await clickAt(A(17, /expression/), expr, { mot: [17, /expression/] });
       const cm = page.locator('.cm-content').filter({ visible: true }).last();
       await cm.waitFor({ timeout: 10000 });
       await zone('expression', cm.locator('xpath=ancestor::*[@data-element-id="mantine-popover" or @role="dialog"][1]'));
-      await ancrePeinte(Math.max(W(17, /expression/, 3.3) + 0.1, T(17, 3.6)) + 0.4); await shot('expr_vide');
+      await ancrePeinte(DERN + 0.4); await shot('expr_vide');
       // 18 : la formule
       await page.keyboard.press('Control+a');
-      await frappe(W(18, /formule/, 1.0) + 0.3, W(18, /zero|^0/, 4.6) + 0.3, 'Share([Remise] > 0)');
+      await frappe(A(18, /formule/, 0.3), A(18, /zero|^0/, 0.3), 'Share([Remise] > 0)', [18, /formule/]);
       await shot('expr_tapee');
       // 19 : nom de l'agrégation, « Mettre à jour » ; la condition est dans la formule (survol du filtre)
       const nomAgg = page.getByPlaceholder(/Donnez un nom/).filter({ visible: true }).last();
@@ -243,156 +250,156 @@ module.exports = (M) => {
       await clickAt(t19, bouton(/^(Mettre à jour|Terminé)$/).last());
       await bouton('Taux de commandes remisées').first().waitFor({ timeout: 10000 });
       await ancrePeinte(t19 + 0.3); await shot('formule_taux');
-      await hoverAt(Math.max(W(19, /filtre/, 2.6) + 0.1, t19 + 1.2), page.getByText('Ajoutez des filtres pour affiner votre réponse').first());
+      await hoverAt(Math.max(A(19, /filtre/), t19 + 1.2), page.getByText('Ajoutez des filtres pour affiner votre réponse').first(), { mot: [19, /filtre/] });
       // 20 : nom et sauvegarde
-      await clickAt(W(20, /nommez/, 0.2) + 0.2, bouton('Sauvegarder').first());
+      await clickAt(A(20, /nommez/), bouton('Sauvegarder').first(), { mot: [20, /nommez/] });
       const nom = fen().getByRole('textbox', { name: 'Nom' }); await nom.waitFor({ timeout: 10000 });
-      await ancrePeinte(W(20, /nommez/, 0.2) + 0.5);
-      await clickAt(W(20, /nommez/, 0.2) + 1.0, nom);
+      await ancrePeinte(DERN + 0.4);
+      await clickAt(DERN + 1.0, nom);
       await page.keyboard.press('Control+a');
-      await frappe(W(20, /taux/, 0.9), W(20, /remis/, 1.9) + 0.4, 'Taux de commandes remisées');
-      await clickAt(W(20, /remis/, 1.9) + 1.1, fen().getByRole('textbox', { name: 'Description' }));
-      await frappe(W(20, /remis/, 1.9) + 1.4, W(20, /remis/, 1.9) + 2.6, 'Part des commandes avec une remise (Remise > 0).');
-      await clickAt(W(20, /sauvegard/, 2.6) + 0.3, fen().getByRole('button', { name: 'Sauvegarder' }));
+      await frappe(A(20, /taux/, 0), A(20, /taux/, 1.0), 'Taux de commandes remisées', [20, /taux/]);
+      await clickAt(DERN + 0.9, fen().getByRole('textbox', { name: 'Description' }));
+      await frappe(DERN + 0.15, DERN + 0.95, 'Part des commandes avec une remise (Remise > 0).');
+      await clickAt(A(20, /sauvegard/), fen().getByRole('button', { name: 'Sauvegarder' }), { mot: [20, /sauvegard/] });
       await page.getByText(/10,21/).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(W(20, /sauvegard/, 2.6) + 0.7); await shot('page_taux');
+      await ancrePeinte(DERN + 0.4); await shot('page_taux');
       // 21 : un peu plus de dix pour cent
-      await hoverAt(W(21, /dix|10/, 0.8), page.getByText(/10,21/).first(), { dy: 70 });
+      await hoverAt(A(21, /dix|10/), page.getByText(/10,21/).first(), { dy: 70, mot: [21, /dix|10/] });
     },
 
     // ---------------- 22-24 : la retrouver dans l'éditeur de requête ----------------
     async question() {
       const page = P();
-      await clickAt(W(22, /nouvelle/, 1.8) + 0.1, bouton(/Nouveau/).first());
+      await clickAt(A(22, /nouvelle/), bouton(/Nouveau/).first(), { mot: [22, /nouvelle/] });
       const q = page.getByRole('menuitem', { name: /Question/ }).first();
       await q.waitFor({ timeout: 10000 });
-      await clickAt(W(22, /question/, 2.4) + 0.4, q);
+      await clickAt(A(22, /question/, 0.4), q);
       await page.getByText('Sample Database', { exact: true }).first().waitFor({ timeout: 20000 });
-      await clickAt(W(22, /commande/, 3.6) - 0.1, page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first());
-      await clickAt(W(22, /commande/, 3.6) + 0.7, page.getByText('Commandes', { exact: true }).filter({ visible: true }).last());
+      await clickAt(A(22, /commande/, -0.3), page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first());
+      await clickAt(A(22, /commande/, 0.6), page.getByText('Commandes', { exact: true }).filter({ visible: true }).last(), { mot: [22, /commande/] });
       const choisir = page.getByText('Choisissez une fonction ou une métrique').first();
       await choisir.waitFor({ timeout: 20000 });
-      await ancrePeinte(W(22, /commande/, 3.6) + 1.1); await shot('notebook');
+      await ancrePeinte(DERN + 0.4); await shot('notebook');
       // 23 : « Résumer », sous « Métriques »
-      await clickAt(W(23, /resum/, 0.4) + 0.1, choisir);
+      await clickAt(A(23, /resum/), choisir, { mot: [23, /resum/] });
       const sect = popover().getByText('Métriques', { exact: true }).first();
       await sect.waitFor({ timeout: 10000 });
       await zone('picker', popover());
-      await clickAt(W(23, /metrique/, 1.3) + 0.1, sect);
+      await clickAt(A(23, /metrique/), sect, { mot: [23, /metrique/] });
       const ca = popover().getByText("Chiffre d'affaires", { exact: true }).first();
       await ca.waitFor({ timeout: 10000 });
-      await hoverAt(W(23, /voila/, 1.9) + 0.05, ca);
+      await hoverAt(A(23, /voila/, 0.05), ca, { mot: [23, /voila/] });
       await zone('picker2', popover()); await shot('section_metriques');
       // 24 : comme une fonction de base
-      await hoverAt(W(24, /fonction/, 1.2), popover().getByText('Fonctions de base', { exact: true }).first());
-      await clickAt(W(24, /calcul/, 2.8) + 0.1, popover().getByText("Chiffre d'affaires", { exact: true }).first());
+      await hoverAt(A(24, /fonction/), popover().getByText('Fonctions de base', { exact: true }).first(), { mot: [24, /fonction/] });
+      await clickAt(A(24, /calcul/), popover().getByText("Chiffre d'affaires", { exact: true }).first(), { mot: [24, /calcul/] });
       await page.getByText('Choisissez une colonne pour regrouper par').first().waitFor({ timeout: 10000 });
-      await ancrePeinte(W(24, /calcul/, 2.8) + 0.4); await shot('ca_choisi');
+      await ancrePeinte(DERN + 0.4); await shot('ca_choisi');
     },
 
     // ---------------- 25-30 : ventiler dans une question ----------------
     async ventiler() {
       const page = P();
       // 25 : par mois
-      await clickAt(W(25, /axe/, 2.6), page.getByText('Choisissez une colonne pour regrouper par').first());
+      await clickAt(A(25, /axe/), page.getByText('Choisissez une colonne pour regrouper par').first(), { mot: [25, /axe/] });
       const date = popover().getByText('Date de commande', { exact: true }).first();
       await date.waitFor({ timeout: 10000 });
-      await clickAt(W(25, /mois/, 4.2), date);
+      await clickAt(A(25, /mois/), date, { mot: [25, /mois/] });
       await bouton(/Date de commande/).first().waitFor({ timeout: 10000 });
       await shot('regroupe_date');
-      await clickAt(W(25, /courbe/, 5.2) + 0.1, bouton('Visualiser').first());
+      await clickAt(A(25, /courbe/, 0.1), bouton('Visualiser').first(), { mot: [25, /courbe/] });
       await page.locator('[data-testid="query-visualization-root"] svg, .echarts-for-react svg, svg').first().waitFor({ timeout: 20000 });
       await page.getByRole('button', { name: /Résumer$/ }).first().waitFor({ timeout: 20000 });
       await sleep(M.DEBUG ? 600 : 900);
-      await ancrePeinte(W(25, /courbe/, 5.2) + 0.6); await shot('courbe_mois');
+      await ancrePeinte(DERN + 0.5); await shot('courbe_mois');
       await moveTo(800, 860, M.DEBUG ? 0.05 : 0.6);
       // 26 : par catégorie, en changeant le regroupement (barre latérale « Résumer »)
-      await clickAt(W(26, /categorie/, 0.6), page.getByRole('button', { name: /Résumer$/ }).first());
+      await clickAt(A(26, /categorie/), page.getByRole('button', { name: /Résumer$/ }).first(), { mot: [26, /categorie/] });
       const rech = page.getByPlaceholder(/^Rechercher(…|\.\.\.)$/).filter({ visible: true }).last();
       await rech.waitFor({ timeout: 10000 });
-      await ancrePeinte(W(26, /categorie/, 0.6) + 0.4); await shot('barre_resumer');
+      await ancrePeinte(DERN + 0.4); await shot('barre_resumer');
       await zone('barre', page.getByText('Regrouper par', { exact: true }).locator('xpath=ancestor::*[.//button[normalize-space()="Terminé"]][1]'));
-      const t26 = Math.max(W(26, /changez/, 1.4), W(26, /categorie/, 0.6) + 1.2);
+      const t26 = A(26, /changez/);
       await clickAt(t26, rech);
       await frappe(t26 + 0.15, t26 + 0.65, 'Catég');
       const cat = () => page.getByRole('listitem', { name: 'Catégorie' }).filter({ visible: true }).first();
       await cat().waitFor({ timeout: 10000 });
-      await clickAt(Math.max(W(26, /regroupement/, 2.6), t26 + 1.2), cat(), { ox: 0.3 });
+      await clickAt(A(26, /regroupement/), cat(), { ox: 0.3, mot: [26, /regroupement/] });
       await page.getByText(/par Produit → Catégorie/).first().waitFor({ timeout: 20000 });
       await sleep(M.DEBUG ? 400 : 700);
-      await ancrePeinte(Math.max(W(26, /regroupement/, 2.6), t26 + 1.2) + 0.6); await shot('par_categorie');
+      await ancrePeinte(DERN + 0.6); await shot('par_categorie');
       // 27 : par région (État du client)
-      await clickAt(W(27, /region/, 0.5), rech);
+      await clickAt(A(27, /region/), rech, { mot: [27, /region/] });
       await page.keyboard.press('Control+a');
-      await frappe(W(27, /region/, 0.5) + 0.15, W(27, /region/, 0.5) + 0.6, 'État');
+      await frappe(DERN + 0.15, DERN + 0.6, 'État');
       const etat = () => page.getByRole('listitem', { name: 'État' }).filter({ visible: true }).first();
       await etat().waitFor({ timeout: 10000 });
-      await clickAt(W(27, /etat/, 1.4) + 0.2, etat(), { ox: 0.3 });
+      await clickAt(A(27, /etat/), etat(), { ox: 0.3, mot: [27, /etat/] });
       await page.getByText(/par Client → État/).first().waitFor({ timeout: 20000 });
       await sleep(M.DEBUG ? 600 : 1000);
-      await ancrePeinte(W(27, /etat/, 1.4) + 0.8); await shot('par_etat');
+      await ancrePeinte(DERN + 0.8); await shot('par_etat');
       // 28 : deux axes : chaque mois, par catégorie
-      await clickAt(T(28, 0.2), rech);
+      await clickAt(A(28, /deux/), rech);
       await page.keyboard.press('Control+a');
-      await frappe(T(28, 0.45), T(28, 0.95), 'Date de c');
+      await frappe(DERN + 0.15, DERN + 0.65, 'Date de c');
       const dte = () => page.getByRole('listitem', { name: 'Date de commande' }).filter({ visible: true }).first();
       await dte().waitFor({ timeout: 10000 });
-      await clickAt(T(28, 1.6), dte(), { ox: 0.3 });
+      await clickAt(A(28, /mois/), dte(), { ox: 0.3, mot: [28, /mois/] });
       await page.getByText(/par Date de commande/).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(T(28, 2.0));
-      await clickAt(T(28, 2.6), rech);
+      await ancrePeinte(DERN + 0.4);
+      await clickAt(DERN + 0.6, rech);
       await page.keyboard.press('Control+a');
-      await frappe(T(28, 2.75), T(28, 3.15), 'Catég');
+      await frappe(DERN + 0.15, DERN + 0.55, 'Catég');
       await cat().waitFor({ timeout: 10000 });
-      await hoverAt(T(28, 3.7), cat(), { ox: 0.3 });
+      await hoverAt(DERN + 0.5, cat(), { ox: 0.3 });
       const ajout = cat().getByRole('button', { name: 'Ajouter une dimension' });
-      await clickAt(T(28, 4.3), ajout);
+      await clickAt(A(28, /categorie/), ajout, { mot: [28, /categorie/] });
       await page.getByText(/Date de commande: Mois et Produit → Catégorie|Mois et Produit/).first().waitFor({ timeout: 20000 }).catch(() => log('titre mois × catégorie non vu'));
       await sleep(M.DEBUG ? 600 : 1000);
-      await ancrePeinte(T(28, 5.0)); await shot('mois_x_categorie');
+      await ancrePeinte(DERN + 0.7); await shot('mois_x_categorie');
       // 29 : deux métriques côte à côte, par catégorie
       await rech.fill('');
       await sleep(300);
       const sel = page.getByRole('listitem').filter({ hasText: /Date de commande/ }).filter({ visible: true }).first()
         .locator('[aria-label="close icon"], [aria-label="Supprimer"], [aria-label="Retirer"]').last();
-      await clickAt(T(29, 0.5), sel);
+      await clickAt(DERN + 1.8, sel);
       await page.getByText(/par Produit → Catégorie/).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(T(29, 0.9));
+      await ancrePeinte(DERN + 0.4);
       const plus = bouton('Ajouter une agrégation').first();
-      await clickAt(T(29, 1.6), plus);
+      await clickAt(A(29, /taux/), plus, { mot: [29, /taux/] });
       const sect = popover().getByText('Métriques', { exact: true }).first();
       await sect.waitFor({ timeout: 10000 });
-      await clickAt(T(29, 2.3), sect);
+      await clickAt(DERN + 0.7, sect);
       const tx = popover().getByText('Taux de commandes remisées', { exact: true }).first();
       await tx.waitFor({ timeout: 10000 });
-      await clickAt(T(29, 3.0), tx);
+      await clickAt(A(29, /metriques/, -0.2), tx, { mot: [29, /metriques/] });
       await page.getByText(/Taux de commandes remisées par Produit/).first().waitFor({ timeout: 20000 }).catch(() => log('titre deux métriques non vu'));
       await sleep(M.DEBUG ? 600 : 1000);
-      await ancrePeinte(T(29, 3.6)); await shot('deux_metriques');
+      await ancrePeinte(DERN + 0.6); await shot('deux_metriques');
       // valeur « avant » : survol de la barre Chiffre d'affaires de Widget (423 667,50), barre latérale encore ouverte
       // (après sa fermeture, ECharts garde des coordonnées périmées : l'infobulle visait Gizmo)
       const bw = await barreWidget();
-      await hoverAt(Math.max(T(29, 4.2), W(47, /retenez/, 0.2) - 1.2), null, { xy: { x: bw.x, y: 868 } });   // sous l'axe, puis on monte
-      await hoverAt(W(47, /widget/, 1.4), null, { xy: bw });
+      await hoverAt(Math.max(DERN + 0.6, A(47, /retenez/, -1.0)), null, { xy: { x: bw.x, y: 868 } });   // sous l'axe, puis on monte
+      await hoverAt(A(47, /widget/, 0), null, { xy: bw, mot: [47, /widget/] });
       await P().mouse.move(POS.x + 2, POS.y + 1, { steps: 2 }); await sleep(350); await shot('widget_avant');   // PIÈGES v31
       await inerte(true);
-      await quitterGraphique(T(47) + 3.0);
-      await clickAt(T(47) + 4.4, bouton('Terminé').last());
+      await quitterGraphique(DERN + 2.0);
+      await clickAt(DERN + 0.9, bouton('Terminé').last());
       await sleep(M.DEBUG ? 300 : 600);
       // 30 : sauvegarder la question
-      await clickAt(T(30, 0.3), bouton('Sauvegarder').first());
+      await clickAt(A(30, /sauvegard/), bouton('Sauvegarder').first(), { mot: [30, /sauvegard/] });
       const nom = fen().getByRole('textbox', { name: 'Nom' }); await nom.waitFor({ timeout: 10000 });
-      await ancrePeinte(T(30, 0.7)); await shot('fenetre_question');
-      await clickAt(T(30, 1.4), nom);
+      await ancrePeinte(DERN + 0.4); await shot('fenetre_question');
+      await clickAt(DERN + 0.6, nom);
       await page.keyboard.press('Control+a');
-      await frappe(T(30, 1.8), T(30, 2.7), 'Ventes par catégorie');
-      await clickAt(T(30, 4.0), fen().getByRole('button', { name: 'Sauvegarder' }));
+      await frappe(DERN + 0.15, DERN + 0.95, 'Ventes par catégorie');
+      await clickAt(A(30, /calcul/, 0.1), fen().getByRole('button', { name: 'Sauvegarder' }));
       // éventuelle proposition d'ajout à un tableau de bord : refusée
       const pasMaint = page.getByRole('button', { name: /Pas maintenant|Non merci/ }).filter({ visible: true }).first();
       await pasMaint.waitFor({ timeout: 4000 }).then(() => pasMaint.click()).catch(() => {});
       await page.getByText('Ventes par catégorie', { exact: true }).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(T(30, 4.6)); await shot('question_sauvee');
-      await quitterGraphique(T(30, 5.0));
+      await ancrePeinte(DERN + 0.6); await shot('question_sauvee');
+      await quitterGraphique(DERN + 0.4);
     },
 
     // ---------------- 31-36 : depuis la page de la métrique : Dimensions, Explorer ----------------
@@ -400,59 +407,59 @@ module.exports = (M) => {
       const page = P();
       // la question enregistrée ferme la barre latérale : la rouvrir
       if (!(await lienBarre(/Métriques/).isVisible().catch(() => false)))
-        await clickAt(W(31, /facon/, 0.6) + 0.2, bouton('Afficher/masquer la barre latérale').first());
-      await clickAt(W(31, /page/, 2.0), lienBarre(/Métriques/));
+        await clickAt(A(31, /facon/), bouton('Afficher/masquer la barre latérale').first(), { mot: [31, /facon/] });
+      await clickAt(DERN + 0.6, lienBarre(/Métriques/));
       const lig = page.locator('main').getByText("Chiffre d'affaires", { exact: true }).first();
       await lig.waitFor({ timeout: 20000 });
-      await clickAt(W(31, /metrique/, 2.8) + 0.6, lig);
+      await clickAt(A(31, /page/), lig, { mot: [31, /page/] });
       const onglet = (n) => page.getByRole('tab', { name: n }).or(page.getByRole('link', { name: n, exact: true })).first();
       await onglet('Dimensions').waitFor({ timeout: 20000 });
-      await ancrePeinte(W(31, /metrique/, 2.8) + 1.0); await shot('page_ca');
+      await ancrePeinte(DERN + 0.4); await shot('page_ca');
       // 32 : Dimensions -> Dimensions disponibles : Catégorie, État
-      await clickAt(W(32, /dimensions/, 0.4) + 0.2, onglet('Dimensions'));
+      await clickAt(A(32, /dimensions/), onglet('Dimensions'), { mot: [32, /dimensions/] });
       const dispo = bouton('Dimensions disponibles').first(); await dispo.waitFor({ timeout: 20000 });
-      await clickAt(W(32, /choisissez/, 1.2) + 0.1, dispo);
+      await clickAt(A(32, /choisissez/), dispo, { mot: [32, /choisissez/] });
       const bCat = page.getByRole('button', { name: 'string icon Catégorie' }); await bCat.waitFor({ timeout: 10000 });
       await zone('dimensions', page.getByText('Ajouter des dimensions disponibles').locator('xpath=ancestor::*[.//button[normalize-space()="Terminé"]][2]'));
-      await clickAt(W(32, /categorie/, 3.0) + 0.1, bCat);
+      await clickAt(A(32, /categorie/), bCat, { mot: [32, /categorie/] });
       const bEtat = page.getByRole('button', { name: /icon État$/ }).first();
       await bEtat.scrollIntoViewIfNeeded();
-      await clickAt(W(32, /etat/, 4.2) + 0.2, bEtat);
+      await clickAt(A(32, /etat/), bEtat, { mot: [32, /etat/] });
       await shot('dimensions_ajoutees');
-      await clickAt(T(32) + 6.3, bouton('Terminé').last());
+      await clickAt(DERN + 0.9, bouton('Terminé').last());
       await P().getByText(/Client - État/).first().evaluate(e => e.scrollIntoView({ behavior: 'smooth', block: 'center' })).catch(() => log('État non trouvé dans la liste'));
       await sleep(M.DEBUG ? 200 : 700);
       // 33 : À propos -> Explorer
-      await clickAt(W(33, /cliquez/, 0.4) - 0.2, onglet('À propos'));
+      await clickAt(DERN + 1.2, onglet('À propos'));
       const expl = page.getByRole('link', { name: /Explorer/ }).or(page.getByRole('button', { name: /Explorer/ })).first();
       await expl.waitFor({ timeout: 20000 });
-      await clickAt(W(33, /explorer/, 1.4) + 0.2, expl);
+      await clickAt(A(33, /explorer/), expl, { mot: [33, /explorer/] });
       const chg = bouton('Changer de colonne').first(); await chg.waitFor({ timeout: 30000 });
       await sleep(M.DEBUG ? 600 : 1200);
-      await ancrePeinte(W(33, /explorer/, 1.4) + 0.8); await shot('explorer');
+      await ancrePeinte(DERN + 0.8); await shot('explorer');
       // 34 : changer d'axe : catégorie, État
-      await clickAt(W(34, /clic/, 1.2), chg);
+      await clickAt(A(34, /clic/), chg, { mot: [34, /clic/] });
       const vCat = page.getByRole('button', { name: /Catégorie/ }).filter({ visible: true }).first();
       await vCat.waitFor({ timeout: 10000 });
       await zone('ventiler', page.getByText('Ventiler', { exact: true }).locator('xpath=ancestor::*[.//button[normalize-space()="Aucun regroupement"]][1]'));
-      await clickAt(W(34, /categorie/, 1.9), vCat);
+      await clickAt(A(34, /categorie/), vCat, { mot: [34, /categorie/] });
       await sleep(M.DEBUG ? 400 : 1000); await shot('expl_categorie');
       const vEtat = page.getByRole('button', { name: /État/ }).filter({ visible: true }).first();
       if (!(await vEtat.isVisible().catch(() => false))) await chg.click();
-      await clickAt(W(34, /etat/, 3.0) + 0.1, vEtat);
-      await sleep(M.DEBUG ? 600 : 1200); await ancrePeinte(W(34, /etat/, 3.0) + 1.0); await shot('expl_etat');
+      await clickAt(A(34, /etat/), vEtat, { mot: [34, /etat/] });
+      await sleep(M.DEBUG ? 600 : 1200); await ancrePeinte(DERN + 1.0); await shot('expl_etat');
       // 35 : revenir au temps, puis « Ajouter un regroupement de série » : Catégorie
       const vDate = page.getByRole('button', { name: /Date de commande/ }).filter({ visible: true }).first();
-      const t35 = Math.max(W(35, /ajoutez/, 0.3) + 0.1, W(34, /etat/, 3.0) + 1.8);
+      const t35 = DERN + 1.4;
       await clickAt(t35, vDate);
       await sleep(M.DEBUG ? 300 : 700);
-      await clickAt(Math.max(W(35, /deuxieme/, 1.0) + 0.1, t35 + 1.6), pillMetrique());
+      await clickAt(A(35, /ajoutez/), pillMetrique(), { mot: [35, /ajoutez/] });
       const serie = page.getByRole('menuitem', { name: /Ajouter un regroupement de série/ }); await serie.waitFor({ timeout: 10000 });
-      await clickAt(Math.max(W(35, /dimension/, 1.8) + 0.2, t35 + 2.4), serie);
+      await clickAt(A(35, /dimension/), serie, { mot: [35, /dimension/] });
       const sCat = popover().getByText(/Catégorie/).first(); await sCat.waitFor({ timeout: 10000 });
-      await clickAt(Math.max(W(35, /categorie/, 3.2), t35 + 3.1), sCat);
+      await clickAt(A(35, /categorie/), sCat, { mot: [35, /categorie/] });
       await sleep(M.DEBUG ? 600 : 1200);
-      await ancrePeinte(Math.max(W(35, /categorie/, 3.2), t35 + 3.1) + 1.0); await shot('expl_mois_categorie');
+      await ancrePeinte(DERN + 1.0); await shot('expl_mois_categorie');
       // 36 : même chiffre officiel
       await moveTo(REPOS.x - 400, 860, M.DEBUG ? 0.05 : 0.8);
     },
@@ -460,64 +467,64 @@ module.exports = (M) => {
     // ---------------- 37-40 : modifier la définition une fois ----------------
     async modifier() {
       const page = P();
-      await clickAt(W(37, /finance/, 0.9), pillMetrique());
+      await clickAt(A(37, /finance/), pillMetrique());
       const acc = page.getByRole('menuitem', { name: /page d.accueil de la métrique/ }); await acc.waitFor({ timeout: 10000 });
-      await clickAt(W(37, /finance/, 0.9) + 0.8, acc);
+      await clickAt(DERN + 0.8, acc);
       await page.getByText(/1 510 621/).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(W(37, /finance/, 0.9) + 1.3); await shot('accueil_metrique');
-      await hoverAt(W(37, /taxe/, 3.4), page.getByText(/1 510 621/).first(), { dy: 70 });
+      await ancrePeinte(DERN + 0.5); await shot('accueil_metrique');
+      await hoverAt(A(37, /taxe/), page.getByText(/1 510 621/).first(), { dy: 70, mot: [37, /taxe/] });
       // 38 : Définition : Somme de Total -> Somme de Sous-total, sauvegarder
       const onglet = (n) => page.getByRole('tab', { name: n }).or(page.getByRole('link', { name: n, exact: true })).first();
-      await clickAt(W(38, /definition/, 0.4) + 0.1, onglet('Définition'));
+      await clickAt(A(38, /definition/), onglet('Définition'), { mot: [38, /definition/] });
       const st = bouton('Somme de Total').first(); await st.waitFor({ timeout: 20000 });
       await zone('definition', page.getByText('Formule', { exact: true }).locator('xpath=..'));
-      await clickAt(W(38, /remplac/, 1.6), st);
+      await clickAt(A(38, /remplac/), st, { mot: [38, /remplac/] });
       const stt = P().getByRole('option', { name: /^Sous-total/ }).filter({ visible: true }).first(); await stt.waitFor({ timeout: 10000 });
-      await clickAt(W(38, /sous/, 2.9) + 0.2, stt);
+      await clickAt(A(38, /sous/), stt, { mot: [38, /sous/] });
       await bouton('Somme de Sous-total').first().waitFor({ timeout: 10000 });
       await shot('sous_total');
-      await clickAt(W(38, /sauvegard/, 4.3) + 0.3, bouton('Sauvegarder').first());
+      await clickAt(A(38, /sauvegard/), bouton('Sauvegarder').first(), { mot: [38, /sauvegard/] });
       await page.getByText(/mise à jour/).first().waitFor({ timeout: 20000 }).catch(() => log('notification non vue'));
-      await ancrePeinte(W(38, /sauvegard/, 4.3) + 0.8); await shot('definition_sauvee');
+      await ancrePeinte(DERN + 0.8); await shot('definition_sauvee');
       // 39 : description à jour (À propos)
-      await clickAt(W(39, /description/, 0.5), onglet('À propos'));
+      await clickAt(DERN + 1.0, onglet('À propos'));
       const d = () => page.getByRole('textbox', { name: 'Aucune description' }).or(page.getByText(/Somme de Total : taxes/)).first();
       await d().waitFor({ timeout: 20000 });
       // la page garde le résultat en cache côté navigateur : rechargement (comprimé au montage) -> nouveau montant
       if (!(await page.getByText(/1 448 188/).first().isVisible().catch(() => false))) {
-        anchor(W(39, /description/, 0.5) + 0.48);
+        anchor(DERN + 0.3);
         await page.reload(); await nettoyer();
         await lienBarre(/Métriques/).waitFor({ timeout: 20000 }).catch(() => {});
         if (await lienBarre(/Métriques/).isVisible().catch(() => false)) await bouton('Afficher/masquer la barre latérale').first().click();
         await page.getByText(/1 448 188/).first().waitFor({ timeout: 20000 });
         await sleep(M.DEBUG ? 200 : 500);
-        await ancrePeinte(W(39, /description/, 0.5) + 0.5);
+        await ancrePeinte(DERN + 0.02);
       }
       await page.getByText(/1 448 188/).first().waitFor({ timeout: 20000 });
-      const t39 = Math.max(T(39) + 1.6, W(39, /description/, 0.5) + 1.2);
-      await clickAt(t39, d());
+      const t39 = A(39, /description/);
+      await clickAt(t39, d(), { mot: [39, /description/] });
       await page.keyboard.press('Control+a');
-      await frappe(t39 + 0.35, t39 + 1.7, 'Somme de Sous-total : hors taxes, avant remises.');
-      await hoverAt(t39 + 2.2, null, { xy: { x: 900, y: 870 } });   // trajet à durée calculée (plus de saut)
-      await page.mouse.click(900, 870); anchor(Math.max(t39 + 2.3, DERN + 0.05));
+      await frappe(DERN + 0.15, DERN + 1.3, 'Somme de Sous-total : hors taxes, avant remises.');
+      await hoverAt(DERN + 0.6, null, { xy: { x: 900, y: 870 } });   // trajet à durée calculée (plus de saut)
+      await page.mouse.click(900, 870); anchor(DERN + 0.1);
       await shot('description_maj');
       // 40 : la question a suivi
       if (!(await lienBarre(/Nos analyses/).isVisible().catch(() => false)))
-        await clickAt(Math.max(W(40, /rouvrez/, 0.3) - 0.3, t39 + 2.9), bouton('Afficher/masquer la barre latérale').first());
-      await clickAt(Math.max(W(40, /question/, 1.0) - 0.3, t39 + 3.9), lienBarre(/Nos analyses/));
+        await clickAt(DERN + 0.9, bouton('Afficher/masquer la barre latérale').first());
+      await clickAt(DERN + 0.9, lienBarre(/Nos analyses/));
       const qv = page.locator('main').getByText('Ventes par catégorie', { exact: true }).first(); await qv.waitFor({ timeout: 20000 });
-      await clickAt(Math.max(W(40, /suivi/, 2.0) - 0.4, t39 + 4.9), qv);
+      await clickAt(A(40, /rouvrez/, 0.4), qv, { mot: [40, /rouvrez/] });
       await page.getByText('Ventes par catégorie', { exact: true }).first().waitFor({ timeout: 20000 });
       await page.locator('svg').first().waitFor({ timeout: 20000 });
       await sleep(M.DEBUG ? 600 : 1200);
-      const t40 = Math.max(W(40, /suivi/, 2.0) - 0.4, t39 + 4.9) + 0.7;
+      const t40 = DERN + 0.6;
       await ancrePeinte(t40); await shot('question_suivie');
       // valeur « après » : même barre (406 109,88)
       await inerte(true);   // pas d'infobulle en traversant le graphique jusque sous l'axe
       const bw2 = await barreWidget();
       await hoverAt(t40 + 0.5, null, { xy: { x: bw2.x, y: 868 } });
       await inerte(false);
-      await hoverAt(t40 + 1.4, null, { xy: bw2 });
+      await hoverAt(Math.max(t40 + 1.4, A(40, /suivi/, 0)), null, { xy: bw2, mot: [40, /suivi/] });
       await P().mouse.move(POS.x + 2, POS.y + 1, { steps: 2 }); await sleep(350); await shot('widget_apres');   // PIÈGES v31 : micro-mouvement pour ECharts
     },
 
