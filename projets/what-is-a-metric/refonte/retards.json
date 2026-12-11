@@ -1,674 +1,953 @@
 [
  {
-  "voulu": 52.42,
-  "reel": 52.42,
+  "voulu": 52.67,
+  "reel": 52.67,
   "retard": 0,
-  "quoi": "clic"
+  "quoi": "clic",
+  "mot": [
+   9,
+   "metrique"
+  ],
+  "t_mot": 52.42
  },
  {
-  "voulu": 54.67,
-  "reel": 54.92,
+  "voulu": 54.77,
+  "reel": 55.02,
   "retard": 0.25,
+  "quoi": "clic",
+  "mot": [
+   9,
+   "plus"
+  ],
+  "t_mot": 54.52
+ },
+ {
+  "voulu": 55.02,
+  "reel": 55.04,
+  "retard": 0.02,
+  "quoi": "ancre"
+ },
+ {
+  "voulu": 56.77,
+  "reel": 56.93,
+  "retard": 0.16,
   "quoi": "clic"
  },
  {
-  "voulu": 56.66,
-  "reel": 57,
-  "retard": 0.34,
-  "quoi": "clic"
+  "voulu": 58.21,
+  "reel": 58.21,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   10,
+   "commande"
+  ],
+  "t_mot": 57.96
  },
  {
-  "voulu": 58,
-  "reel": 58,
+  "voulu": 60.61,
+  "reel": 60.61,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   11,
+   "formule"
+  ],
+  "t_mot": 60.36
+ },
+ {
+  "voulu": 62.09,
+  "reel": 62.09,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   11,
+   "somme"
+  ],
+  "t_mot": 61.84
+ },
+ {
+  "voulu": 63.39,
+  "reel": 63.39,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   11,
+   "total"
+  ],
+  "t_mot": 63.14
+ },
+ {
+  "voulu": 65.41,
+  "reel": 65.41,
+  "retard": 0,
+  "quoi": "survol",
+  "mot": [
+   12,
+   "filtre"
+  ],
+  "t_mot": 65.16
+ },
+ {
+  "voulu": 67.57,
+  "reel": 67.57,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 59.8,
-  "reel": 59.8,
+  "voulu": 69.82,
+  "reel": 69.82,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 61.26,
-  "reel": 61.26,
+  "voulu": 71.53,
+  "reel": 71.8,
+  "retard": 0.27,
+  "quoi": "clic",
+  "mot": [
+   13,
+   "nom"
+  ],
+  "t_mot": 71.28
+ },
+ {
+  "voulu": 71.56,
+  "reel": 71.85,
+  "retard": 0.29,
+  "quoi": "frappe",
+  "mot": [
+   13,
+   "chiffre"
+  ],
+  "t_mot": 71.56
+ },
+ {
+  "voulu": 73.47,
+  "reel": 73.5,
+  "retard": 0.03,
+  "quoi": "survol",
+  "mot": [
+   13,
+   "collection"
+  ],
+  "t_mot": 73.22
+ },
+ {
+  "voulu": 75.47,
+  "reel": 75.47,
   "retard": 0,
-  "quoi": "clic"
+  "quoi": "clic",
+  "mot": [
+   14,
+   "description"
+  ],
+  "t_mot": 75.22
  },
  {
-  "voulu": 62.66,
-  "reel": 62.66,
+  "voulu": 77.3,
+  "reel": 77.3,
   "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 64.38,
-  "reel": 64.38,
-  "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 66.58,
-  "reel": 66.58,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 68.97,
-  "reel": 68.97,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 70.44,
-  "reel": 71.02,
-  "retard": 0.58,
-  "quoi": "clic"
- },
- {
-  "voulu": 70.62,
-  "reel": 71.07,
-  "retard": 0.45,
   "quoi": "frappe"
- },
- {
-  "voulu": 72.5,
-  "reel": 72.72,
-  "retard": 0.22,
-  "quoi": "survol"
- },
- {
-  "voulu": 74.72,
-  "reel": 74.72,
-  "retard": 0,
-  "quoi": "clic"
  },
  {
   "voulu": 80.02,
-  "reel": 80.06,
-  "retard": 0.04,
-  "quoi": "clic"
- },
- {
-  "voulu": 81.84,
-  "reel": 81.84,
-  "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 83.68,
-  "reel": 83.68,
+  "reel": 80.02,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 87.42,
-  "reel": 87.42,
+  "voulu": 82.57,
+  "reel": 82.57,
+  "retard": 0,
+  "quoi": "survol",
+  "mot": [
+   15,
+   "page"
+  ],
+  "t_mot": 82.32
+ },
+ {
+  "voulu": 83.97,
+  "reel": 84,
+  "retard": 0.03,
+  "quoi": "clic",
+  "mot": [
+   16,
+   "deuxieme"
+  ],
+  "t_mot": 83.72
+ },
+ {
+  "voulu": 88.29,
+  "reel": 88.29,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 89.22,
-  "reel": 89.8,
-  "retard": 0.58,
-  "quoi": "clic"
- },
- {
-  "voulu": 90.12,
-  "reel": 90.65,
-  "retard": 0.53,
-  "quoi": "clic"
- },
- {
-  "voulu": 90.52,
-  "reel": 90.67,
-  "retard": 0.15,
-  "quoi": "ancre"
- },
- {
-  "voulu": 91.32,
-  "reel": 91.52,
-  "retard": 0.2,
-  "quoi": "clic"
- },
- {
-  "voulu": 92.32,
-  "reel": 92.37,
-  "retard": 0.05,
-  "quoi": "clic"
- },
- {
-  "voulu": 100.94,
-  "reel": 100.94,
+  "voulu": 91.02,
+  "reel": 91.02,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 102.94,
-  "reel": 103.26,
-  "retard": 0.32,
+  "voulu": 91.92,
+  "reel": 91.92,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   17,
+   "table"
+  ],
+  "t_mot": 91.02
+ },
+ {
+  "voulu": 92.73,
+  "reel": 93.22,
+  "retard": 0.49,
+  "quoi": "clic",
+  "mot": [
+   17,
+   "formule"
+  ],
+  "t_mot": 92.48
+ },
+ {
+  "voulu": 94.03,
+  "reel": 94.12,
+  "retard": 0.09,
+  "quoi": "clic",
+  "mot": [
+   17,
+   "expression"
+  ],
+  "t_mot": 93.78
+ },
+ {
+  "voulu": 97.14,
+  "reel": 97.14,
+  "retard": 0,
+  "quoi": "frappe",
+  "mot": [
+   18,
+   "formule"
+  ],
+  "t_mot": 96.84
+ },
+ {
+  "voulu": 102.38,
+  "reel": 102.44,
+  "retard": 0.06,
   "quoi": "clic"
  },
  {
-  "voulu": 103.24,
-  "reel": 103.28,
-  "retard": 0.04,
-  "quoi": "ancre"
- },
- {
-  "voulu": 104.14,
-  "reel": 104.34,
-  "retard": 0.2,
-  "quoi": "survol"
- },
- {
-  "voulu": 105.58,
-  "reel": 106.38,
-  "retard": 0.8,
-  "quoi": "clic"
- },
- {
-  "voulu": 105.88,
-  "reel": 106.4,
-  "retard": 0.52,
-  "quoi": "ancre"
- },
- {
-  "voulu": 106.38,
-  "reel": 108.05,
-  "retard": 1.67,
-  "quoi": "clic"
- },
- {
-  "voulu": 106.28,
-  "reel": 108.1,
-  "retard": 1.82,
+  "voulu": 102.58,
+  "reel": 102.58,
+  "retard": 0,
   "quoi": "frappe"
  },
  {
-  "voulu": 108.18,
-  "reel": 110.15,
-  "retard": 1.97,
-  "quoi": "clic"
- },
- {
-  "voulu": 108.48,
-  "reel": 110.2,
-  "retard": 1.72,
-  "quoi": "frappe"
- },
- {
-  "voulu": 112.2,
-  "reel": 112.5,
+  "voulu": 104.38,
+  "reel": 104.68,
   "retard": 0.3,
   "quoi": "clic"
  },
  {
-  "voulu": 113.78,
-  "reel": 113.78,
-  "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 118.8,
-  "reel": 118.8,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 119.36,
-  "reel": 119.65,
-  "retard": 0.29,
-  "quoi": "clic"
- },
- {
-  "voulu": 121.38,
-  "reel": 121.75,
-  "retard": 0.37,
-  "quoi": "clic"
- },
- {
-  "voulu": 122.18,
-  "reel": 122.6,
-  "retard": 0.42,
-  "quoi": "clic"
- },
- {
-  "voulu": 122.58,
-  "reel": 122.62,
-  "retard": 0.04,
+  "voulu": 104.68,
+  "reel": 104.7,
+  "retard": 0.02,
   "quoi": "ancre"
  },
  {
-  "voulu": 124.24,
-  "reel": 124.24,
+  "voulu": 105.59,
+  "reel": 105.7,
+  "retard": 0.11,
+  "quoi": "survol",
+  "mot": [
+   19,
+   "filtre"
+  ],
+  "t_mot": 105.34
+ },
+ {
+  "voulu": 108.57,
+  "reel": 108.57,
   "retard": 0,
-  "quoi": "clic"
+  "quoi": "clic",
+  "mot": [
+   20,
+   "nommez"
+  ],
+  "t_mot": 108.32
  },
  {
-  "voulu": 125.24,
-  "reel": 125.24,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 126.25,
-  "reel": 126.25,
-  "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 128.54,
-  "reel": 128.54,
-  "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 130.66,
-  "reel": 130.66,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 135.44,
-  "reel": 135.44,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 136.86,
-  "reel": 136.86,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 137.82,
-  "reel": 138.47,
-  "retard": 0.65,
-  "quoi": "clic"
- },
- {
-  "voulu": 138.32,
-  "reel": 138.49,
-  "retard": 0.17,
-  "quoi": "ancre"
- },
- {
-  "voulu": 140.06,
-  "reel": 140.41,
-  "retard": 0.35,
-  "quoi": "clic"
- },
- {
-  "voulu": 142.12,
-  "reel": 142.12,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 143.32,
-  "reel": 144.21,
-  "retard": 0.89,
-  "quoi": "clic"
- },
- {
-  "voulu": 143.92,
-  "reel": 144.23,
-  "retard": 0.31,
-  "quoi": "ancre"
- },
- {
-  "voulu": 145.32,
-  "reel": 145.66,
-  "retard": 0.34,
-  "quoi": "clic"
- },
- {
-  "voulu": 145.47,
-  "reel": 145.71,
-  "retard": 0.24,
-  "quoi": "frappe"
- },
- {
-  "voulu": 146.78,
-  "reel": 147.01,
-  "retard": 0.23,
-  "quoi": "clic"
- },
- {
-  "voulu": 148.36,
-  "reel": 148.36,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 149.76,
-  "reel": 149.96,
-  "retard": 0.2,
-  "quoi": "clic"
- },
- {
-  "voulu": 150.76,
-  "reel": 151.01,
-  "retard": 0.25,
-  "quoi": "clic"
- },
- {
-  "voulu": 150.91,
-  "reel": 151.06,
-  "retard": 0.15,
-  "quoi": "frappe"
- },
- {
-  "voulu": 151.86,
-  "reel": 151.86,
-  "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 152.46,
-  "reel": 152.96,
-  "retard": 0.5,
-  "quoi": "clic"
- },
- {
-  "voulu": 154.76,
-  "reel": 154.76,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 155.86,
-  "reel": 156.44,
+  "voulu": 109.97,
+  "reel": 110.55,
   "retard": 0.58,
   "quoi": "clic"
  },
  {
-  "voulu": 156.56,
-  "reel": 157.67,
-  "retard": 1.11,
-  "quoi": "clic"
+  "voulu": 109.6,
+  "reel": 110.6,
+  "retard": 1,
+  "quoi": "frappe",
+  "mot": [
+   20,
+   "taux"
+  ],
+  "t_mot": 109.6
  },
  {
-  "voulu": 157.26,
-  "reel": 158.77,
-  "retard": 1.51,
-  "quoi": "clic"
- },
- {
-  "voulu": 157.86,
-  "reel": 158.79,
-  "retard": 0.93,
-  "quoi": "ancre"
- },
- {
-  "voulu": 161,
-  "reel": 161,
+  "voulu": 112.5,
+  "reel": 112.5,
   "retard": 0,
-  "quoi": "survol"
+  "quoi": "clic"
  },
  {
-  "voulu": 163.86,
-  "reel": 163.86,
+  "voulu": 112.65,
+  "reel": 112.65,
   "retard": 0,
-  "quoi": "survol"
- },
- {
-  "voulu": 166.81,
-  "reel": 167.61,
-  "retard": 0.8,
-  "quoi": "clic"
- },
- {
-  "voulu": 168.31,
-  "reel": 169.37,
-  "retard": 1.06,
-  "quoi": "clic"
- },
- {
-  "voulu": 168.71,
-  "reel": 169.39,
-  "retard": 0.68,
-  "quoi": "ancre"
- },
- {
-  "voulu": 169.41,
-  "reel": 171.13,
-  "retard": 1.72,
-  "quoi": "clic"
- },
- {
-  "voulu": 169.81,
-  "reel": 171.18,
-  "retard": 1.37,
   "quoi": "frappe"
  },
  {
-  "voulu": 172.01,
-  "reel": 173.18,
-  "retard": 1.17,
+  "voulu": 116.53,
+  "reel": 116.53,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   20,
+   "sauvegard"
+  ],
+  "t_mot": 116.28
+ },
+ {
+  "voulu": 118.51,
+  "reel": 118.51,
+  "retard": 0,
+  "quoi": "survol",
+  "mot": [
+   21,
+   "dix|10"
+  ],
+  "t_mot": 118.26
+ },
+ {
+  "voulu": 123.47,
+  "reel": 123.47,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   22,
+   "nouvelle"
+  ],
+  "t_mot": 123.22
+ },
+ {
+  "voulu": 123.86,
+  "reel": 124.37,
+  "retard": 0.51,
   "quoi": "clic"
  },
  {
-  "voulu": 172.61,
-  "reel": 173.2,
-  "retard": 0.59,
-  "quoi": "ancre"
- },
- {
-  "voulu": 175.4,
-  "reel": 176.7,
-  "retard": 1.3,
+  "voulu": 127.6,
+  "reel": 127.6,
+  "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 177.44,
-  "reel": 177.99,
+  "voulu": 128.5,
+  "reel": 128.5,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   22,
+   "commande"
+  ],
+  "t_mot": 127.9
+ },
+ {
+  "voulu": 129.39,
+  "reel": 129.8,
+  "retard": 0.41,
+  "quoi": "clic",
+  "mot": [
+   23,
+   "resum"
+  ],
+  "t_mot": 129.14
+ },
+ {
+  "voulu": 130.39,
+  "reel": 130.7,
+  "retard": 0.31,
+  "quoi": "clic",
+  "mot": [
+   23,
+   "metrique"
+  ],
+  "t_mot": 130.14
+ },
+ {
+  "voulu": 131.23,
+  "reel": 131.35,
+  "retard": 0.12,
+  "quoi": "survol",
+  "mot": [
+   23,
+   "voila"
+  ],
+  "t_mot": 131.18
+ },
+ {
+  "voulu": 134.09,
+  "reel": 134.09,
+  "retard": 0,
+  "quoi": "survol",
+  "mot": [
+   24,
+   "fonction"
+  ],
+  "t_mot": 133.84
+ },
+ {
+  "voulu": 136.09,
+  "reel": 136.09,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   24,
+   "calcul"
+  ],
+  "t_mot": 135.84
+ },
+ {
+  "voulu": 141.19,
+  "reel": 141.19,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   25,
+   "axe"
+  ],
+  "t_mot": 140.94
+ },
+ {
+  "voulu": 142.61,
+  "reel": 142.61,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   25,
+   "mois"
+  ],
+  "t_mot": 142.36
+ },
+ {
+  "voulu": 143.32,
+  "reel": 144.15,
+  "retard": 0.83,
+  "quoi": "clic",
+  "mot": [
+   25,
+   "courbe"
+  ],
+  "t_mot": 143.22
+ },
+ {
+  "voulu": 145.93,
+  "reel": 146.48,
   "retard": 0.55,
+  "quoi": "clic",
+  "mot": [
+   26,
+   "categorie"
+  ],
+  "t_mot": 145.68
+ },
+ {
+  "voulu": 154.23,
+  "reel": 154.23,
+  "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 178.62,
-  "reel": 179.22,
-  "retard": 0.6,
-  "quoi": "clic"
+  "voulu": 154.38,
+  "reel": 154.38,
+  "retard": 0,
+  "quoi": "frappe"
  },
  {
-  "voulu": 179.02,
-  "reel": 179.24,
+  "voulu": 155.29,
+  "reel": 156.26,
+  "retard": 0.97,
+  "quoi": "clic",
+  "mot": [
+   26,
+   "regroupement"
+  ],
+  "t_mot": 155.04
+ },
+ {
+  "voulu": 158.41,
+  "reel": 158.41,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   27,
+   "region"
+  ],
+  "t_mot": 158.16
+ },
+ {
+  "voulu": 158.56,
+  "reel": 158.56,
+  "retard": 0,
+  "quoi": "frappe"
+ },
+ {
+  "voulu": 159.69,
+  "reel": 159.91,
   "retard": 0.22,
-  "quoi": "ancre"
+  "quoi": "clic",
+  "mot": [
+   27,
+   "etat"
+  ],
+  "t_mot": 159.44
  },
  {
-  "voulu": 180.98,
-  "reel": 180.98,
+  "voulu": 161.71,
+  "reel": 161.71,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 181.94,
-  "reel": 181.94,
+  "voulu": 161.86,
+  "reel": 161.86,
+  "retard": 0,
+  "quoi": "frappe"
+ },
+ {
+  "voulu": 163.47,
+  "reel": 163.47,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   28,
+   "mois"
+  ],
+  "t_mot": 163.22
+ },
+ {
+  "voulu": 164.47,
+  "reel": 164.77,
+  "retard": 0.3,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 164.92,
+  "reel": 164.92,
+  "retard": 0,
+  "quoi": "frappe"
+ },
+ {
+  "voulu": 165.82,
+  "reel": 165.82,
+  "retard": 0,
+  "quoi": "survol"
+ },
+ {
+  "voulu": 166.69,
+  "reel": 166.92,
+  "retard": 0.23,
+  "quoi": "clic",
+  "mot": [
+   28,
+   "categorie"
+  ],
+  "t_mot": 166.44
+ },
+ {
+  "voulu": 169.42,
+  "reel": 169.42,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 184.06,
-  "reel": 184.06,
+  "voulu": 171.59,
+  "reel": 171.59,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   29,
+   "taux"
+  ],
+  "t_mot": 171.34
+ },
+ {
+  "voulu": 172.29,
+  "reel": 172.77,
+  "retard": 0.48,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 173.56,
+  "reel": 173.87,
+  "retard": 0.31,
+  "quoi": "clic",
+  "mot": [
+   29,
+   "metriques"
+  ],
+  "t_mot": 173.76
+ },
+ {
+  "voulu": 178.54,
+  "reel": 178.54,
+  "retard": 0,
+  "quoi": "survol"
+ },
+ {
+  "voulu": 180.84,
+  "reel": 180.84,
+  "retard": 0,
+  "quoi": "survol",
+  "mot": [
+   47,
+   "widget"
+  ],
+  "t_mot": 180.84
+ },
+ {
+  "voulu": 185.09,
+  "reel": 185.09,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 185.28,
-  "reel": 185.28,
+  "voulu": 186.71,
+  "reel": 186.77,
+  "retard": 0.06,
+  "quoi": "clic",
+  "mot": [
+   30,
+   "sauvegard"
+  ],
+  "t_mot": 186.46
+ },
+ {
+  "voulu": 187.77,
+  "reel": 188.84,
+  "retard": 1.07,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 188.99,
+  "reel": 188.99,
+  "retard": 0,
+  "quoi": "frappe"
+ },
+ {
+  "voulu": 190.7,
+  "reel": 190.89,
+  "retard": 0.19,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 195.21,
+  "reel": 195.44,
+  "retard": 0.23,
+  "quoi": "clic",
+  "mot": [
+   31,
+   "facon"
+  ],
+  "t_mot": 194.96
+ },
+ {
+  "voulu": 196.04,
+  "reel": 196.68,
+  "retard": 0.64,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 197.43,
+  "reel": 197.85,
+  "retard": 0.42,
+  "quoi": "clic",
+  "mot": [
+   31,
+   "page"
+  ],
+  "t_mot": 197.18
+ },
+ {
+  "voulu": 201.55,
+  "reel": 201.55,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   32,
+   "dimensions"
+  ],
+  "t_mot": 201.3
+ },
+ {
+  "voulu": 202.63,
+  "reel": 202.63,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   32,
+   "choisissez"
+  ],
+  "t_mot": 202.38
+ },
+ {
+  "voulu": 204.71,
+  "reel": 204.71,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   32,
+   "categorie"
+  ],
+  "t_mot": 204.46
+ },
+ {
+  "voulu": 205.85,
+  "reel": 205.85,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   32,
+   "etat"
+  ],
+  "t_mot": 205.6
+ },
+ {
+  "voulu": 206.75,
+  "reel": 206.95,
+  "retard": 0.2,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 208.15,
+  "reel": 209.03,
+  "retard": 0.88,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 210.95,
+  "reel": 210.95,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   33,
+   "explorer"
+  ],
+  "t_mot": 210.7
+ },
+ {
+  "voulu": 214.01,
+  "reel": 214.01,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   34,
+   "clic"
+  ],
+  "t_mot": 213.76
+ },
+ {
+  "voulu": 215.51,
+  "reel": 215.68,
+  "retard": 0.17,
+  "quoi": "clic",
+  "mot": [
+   34,
+   "categorie"
+  ],
+  "t_mot": 215.26
+ },
+ {
+  "voulu": 216.89,
+  "reel": 216.89,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   34,
+   "etat"
+  ],
+  "t_mot": 216.64
+ },
+ {
+  "voulu": 219.29,
+  "reel": 219.29,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 186.84,
-  "reel": 186.84,
+  "voulu": 221.39,
+  "reel": 221.49,
+  "retard": 0.1,
+  "quoi": "clic",
+  "mot": [
+   35,
+   "ajoutez"
+  ],
+  "t_mot": 221.14
+ },
+ {
+  "voulu": 222.35,
+  "reel": 222.39,
+  "retard": 0.04,
+  "quoi": "clic",
+  "mot": [
+   35,
+   "dimension"
+  ],
+  "t_mot": 222.1
+ },
+ {
+  "voulu": 224.53,
+  "reel": 224.53,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   35,
+   "categorie"
+  ],
+  "t_mot": 224.28
+ },
+ {
+  "voulu": 231.75,
+  "reel": 231.75,
   "retard": 0,
   "quoi": "clic"
  },
  {
-  "voulu": 187.78,
-  "reel": 188.94,
-  "retard": 1.16,
+  "voulu": 232.55,
+  "reel": 232.65,
+  "retard": 0.1,
   "quoi": "clic"
  },
  {
-  "voulu": 189.22,
-  "reel": 190.51,
+  "voulu": 234.87,
+  "reel": 234.87,
+  "retard": 0,
+  "quoi": "survol",
+  "mot": [
+   37,
+   "taxe"
+  ],
+  "t_mot": 234.62
+ },
+ {
+  "voulu": 239.99,
+  "reel": 239.99,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   38,
+   "definition"
+  ],
+  "t_mot": 239.74
+ },
+ {
+  "voulu": 244.33,
+  "reel": 244.33,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   38,
+   "remplac"
+  ],
+  "t_mot": 244.08
+ },
+ {
+  "voulu": 245.95,
+  "reel": 245.95,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   38,
+   "sous"
+  ],
+  "t_mot": 245.7
+ },
+ {
+  "voulu": 247.93,
+  "reel": 248.15,
+  "retard": 0.22,
+  "quoi": "clic",
+  "mot": [
+   38,
+   "sauvegard"
+  ],
+  "t_mot": 247.68
+ },
+ {
+  "voulu": 249.95,
+  "reel": 251.15,
+  "retard": 1.2,
+  "quoi": "clic"
+ },
+ {
+  "voulu": 254.11,
+  "reel": 254.11,
+  "retard": 0,
+  "quoi": "clic",
+  "mot": [
+   39,
+   "description"
+  ],
+  "t_mot": 253.86
+ },
+ {
+  "voulu": 254.26,
+  "reel": 254.26,
+  "retard": 0,
+  "quoi": "frappe"
+ },
+ {
+  "voulu": 256.01,
+  "reel": 256.53,
+  "retard": 0.52,
+  "quoi": "survol"
+ },
+ {
+  "voulu": 257.53,
+  "reel": 258.82,
   "retard": 1.29,
   "quoi": "clic"
  },
  {
-  "voulu": 189.82,
-  "reel": 190.53,
-  "retard": 0.71,
-  "quoi": "ancre"
- },
- {
-  "voulu": 193.1,
-  "reel": 193.1,
+  "voulu": 260.88,
+  "reel": 260.88,
   "retard": 0,
-  "quoi": "clic"
+  "quoi": "clic",
+  "mot": [
+   40,
+   "rouvrez"
+  ],
+  "t_mot": 260.48
  },
  {
-  "voulu": 194.02,
-  "reel": 194.85,
-  "retard": 0.83,
-  "quoi": "clic"
- },
- {
-  "voulu": 195.52,
-  "reel": 195.6,
-  "retard": 0.08,
-  "quoi": "clic"
- },
- {
-  "voulu": 197.28,
-  "reel": 197.28,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 198.88,
-  "reel": 199.38,
-  "retard": 0.5,
-  "quoi": "clic"
- },
- {
-  "voulu": 199.68,
-  "reel": 200.23,
-  "retard": 0.55,
-  "quoi": "clic"
- },
- {
-  "voulu": 200.94,
-  "reel": 201.33,
-  "retard": 0.39,
-  "quoi": "clic"
- },
- {
-  "voulu": 208.36,
-  "reel": 208.36,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 209.16,
-  "reel": 209.21,
-  "retard": 0.05,
-  "quoi": "clic"
- },
- {
-  "voulu": 211.48,
-  "reel": 211.48,
-  "retard": 0,
+  "voulu": 261.98,
+  "reel": 263.12,
+  "retard": 1.14,
   "quoi": "survol"
  },
  {
-  "voulu": 216.16,
-  "reel": 216.16,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 216.88,
-  "reel": 217.26,
-  "retard": 0.38,
-  "quoi": "clic"
- },
- {
-  "voulu": 218.68,
-  "reel": 218.68,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 220.08,
-  "reel": 220.78,
-  "retard": 0.7,
-  "quoi": "clic"
- },
- {
-  "voulu": 220.58,
-  "reel": 220.8,
-  "retard": 0.22,
-  "quoi": "ancre"
- },
- {
-  "voulu": 222.98,
-  "reel": 222.98,
-  "retard": 0,
-  "quoi": "clic"
- },
- {
-  "voulu": 224.18,
-  "reel": 225.58,
-  "retard": 1.4,
-  "quoi": "clic"
- },
- {
-  "voulu": 224.53,
-  "reel": 225.63,
-  "retard": 1.1,
-  "quoi": "frappe"
- },
- {
-  "voulu": 226.38,
-  "reel": 228.17,
-  "retard": 1.79,
-  "quoi": "survol"
- },
- {
-  "voulu": 228.08,
-  "reel": 230.32,
-  "retard": 2.24,
-  "quoi": "clic"
- },
- {
-  "voulu": 229.6,
-  "reel": 231.46,
-  "retard": 1.86,
-  "quoi": "clic"
- },
- {
-  "voulu": 230.3,
-  "reel": 231.48,
-  "retard": 1.18,
-  "quoi": "ancre"
- },
- {
-  "voulu": 230.8,
-  "reel": 233.13,
-  "retard": 2.33,
-  "quoi": "survol"
- },
- {
-  "voulu": 231.7,
-  "reel": 233.78,
-  "retard": 2.08,
-  "quoi": "survol"
+  "voulu": 263.34,
+  "reel": 263.77,
+  "retard": 0.43,
+  "quoi": "survol",
+  "mot": [
+   40,
+   "suivi"
+  ],
+  "t_mot": 263.34
  }
 ]
