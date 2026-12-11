@@ -110,7 +110,7 @@ parole ≤ 0,01 s ; clips rognés à la parole + 0,1 s par `mots_clips.py`).
   que les abonnements actifs. / Enfin, ID, relié à User ID, retrouve un client par son identifiant. / Son nom s'affiche et
   seules ses commandes restent. / En résumé, les sept types de filtres et ce que chacun filtre. / Revenons à notre tableau de
   bord. ».
-- **Volume** : voir « QA » ci-dessous (mesures après correction).
+- **Volume** : −16,2 LUFS sur la vidéo entière, répliques nouvelles au niveau des existantes (voir « QA »).
 - **Gestes** : arrêt de 0,46 à 0,75 s avant chacun des 40 clics, ≥ 1,09 s entre deux clics (QA) ; une 2ᵉ passe de
   `proposer_ralentis.py` ne relève plus que des fragments de 100-240 px (artefact des images répétées du ralenti).
 
@@ -120,7 +120,9 @@ parole ≤ 0,01 s ; clips rognés à la parole + 0,1 s par `mots_clips.py`).
 répliques existantes) → +1,5 dB ; **2** 4 images de chargement de « Comptes par offre » à 367,26 s → remplacées ;
 **6** exemple de la diapositive « Gizmo » (montré seulement après) → « Doohickey » (montré avant) ; **8** durée de la fiche,
 tableau des répliques de `PLAN.md`. Non corrigés (mineurs, voir écarts) : 3, 4, 5, 7.
-RESULTAT_CORRECTIONS
+Mesuré après correction (vidéo livrée) : répliques nouvelles −16,2 à −15,6 LUFS (médiane des répliques existantes −15,9),
+partie nouvelle −15,9 LUFS, vidéo entière **−16,2 LUFS** ; rechargement du Booléen en un seul changement d'image ; parties
+communes toujours identiques (≤ 0,09) ; diapositive « Doohickey ; titre contenant « shoes » ».
 
 ## Écarts connus
 
