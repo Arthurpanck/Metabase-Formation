@@ -15,6 +15,9 @@
   **« Texte du lien »** (« Ouvrir la fiche » au lieu de l'URL brute).
 - **« Colonne de la base de données associée »** (Accounts > ID) remplace le nom d'affichage (« ID ») et le type
   (« Clé d’entité ») : associer d'abord, renommer ensuite.
+- **Metabase devine le type sémantique d'après le NOM de colonne** : une colonne SQL nommée `crm_url` est typée « URL »
+  dès la 1re exécution du modèle (les valeurs n'y sont pour rien : `crm_lnk` aux mêmes valeurs reste sans type). Pour
+  montrer le choix d'un type, prendre un nom brut qui n'est pas reconnu (sonde : `/api/card/:id` → `result_metadata`).
 - Le menu « … » affiche un **taux de complétude** (« Modifier les métadonnées 6% » / « 83% »).
 
 ## Droits (test réel, compte non administrateur ; détail : `verif_droits/README.md`)
@@ -45,6 +48,10 @@
 - **La voix donne le tempo** (`voix_temps.py` : `geste` minimal par réplique de démonstration, `pause` après une réplique
   de motion design) ; gestes **enchaînés au plus tôt** après le précédent (`Math.max(W(mot), fin_précédente + marge)`)
   quand la voix est plus rapide que la frappe ; contrôle « 0 MOT INTROUVABLE, 0 ancre non monotone » en `--debug`.
-- **Zooms par colonne** dans l'éditeur de métadonnées : les en-têtes (à gauche) et le panneau (à droite) ne tiennent pas
+- **Pas de zoom pendant l'édition des métadonnées** (QA 1) : les en-têtes (à gauche) et le panneau (à droite) ne tiennent
+  pas dans un même zoom, et un zoom par colonne donne des allers-retours flous ; le plein cadre 1600×900 → 1080p est
+  lisible (libellés ≈ 16 px). Il faut alors des trajets lents (≥ 1,1 s pour ≈ 1 200 px, arrêt de 0,45 s avant le clic) :
+  la place se gagne par des **silences insérés aux virgules du clip payé** (`silences.py`, 0,8-1 s, aucun crédit).
+- (version abandonnée) **Zooms par colonne** dans l'éditeur de métadonnées : les en-têtes (à gauche) et le panneau (à droite) ne tiennent pas
   dans un même zoom ; zoom sur le panneau pendant la saisie, sortie quand le curseur repart vers l'en-tête suivant.
 - Crédits : 1 614 caractères envoyés (plafond 1 800), une génération par réplique, test sur la 1re, aucune relance.

@@ -75,7 +75,7 @@ Z = []
 # menu « … » (en haut à droite) : zoom seulement une fois le menu ouvert, sortie pendant l'ouverture de l'éditeur
 tMenu = W('d2', r'menu', 0.2) + 0.4
 tMod = max(W('d2', r'modifier', 1.6) + 0.2, tMenu + 1.2)
-Z.append(zoom(tMenu + 0.5, tMod + 0.25, 1600, 110, 1.5, entree=0.45, sortie=0.45))
+Z.append(zoom(tMenu + 0.5, tMod - 0.55, 1600, 110, 1.5, entree=0.45, sortie=0.45))   # dézoom fini avant le clic sur « Modifier les métadonnées »
 # éditeur de métadonnées : PAS de zoom (QA : en-têtes à gauche hors champ, allers-retours flous) ; plein cadre lisible
 # infobulle de l'en-tête « Segment client »
 Z.append(zoom(W('d8', r'survol', 3.6) + 0.2, W('d8', r'survol', 3.6) + 2.4, 0, 100, 1.5))

@@ -14,7 +14,7 @@ colonne associée, nom, description, type, texte du lien, vues détaillées ; ef
 | `ecrire_storyboard.py` → `storyboard.json` | 20 phrases à id STABLE (o/p : ouverture animée, d : démonstration, r/k : fin animée), intention anglaise (pivot du glossaire), brouillon FR, `geste` = temps minimal des gestes |
 | `script_fr.json` | répliques (rédacteur voyant, Opus `high`), `texte_oral` pour les noms techniques |
 | `voix_temps.py` | `plan` : la voix donne le tempo (`temps.json`, t du script, `storyboard_voix.json`, durée) ; `mots` : Whisper medium mot à mot (`mots.json`) |
-| `preparer_donnees.py` | `--reset` : collection « Ventes », modèle SQL « Comptes clients » recréé SANS métadonnées (acct_id, cust_seg_cd, rev_tot, crm_url) ; format français ; auteur affiché = compte filmé |
+| `preparer_donnees.py` | `--reset` : collection « Ventes », modèle SQL « Comptes clients » recréé SANS métadonnées (acct_id, cust_seg_cd, rev_tot, crm_lnk) ; format français ; auteur affiché = compte filmé |
 | `scenes.js` | `T(id, d)` / `W(id, /mot/)` ; gestes enchaînés au plus tôt après le précédent (frappe, choix du type) ; caractères de contrôle de la traduction retirés (« dans\u0003… ») ; `zones.json` |
 | `anim/anim.html`, `anim/rendu.js`, `anim/timeline.json` | motion design SVG image par image (Lato, #509EE3, panneaux blancs ombrés), calé sur les mots de la voix |
 | `construire.py` | `anim/timeline.json` (mots-clés), `montage.plans_originaux` (ouverture et fin animées), `montage.zooms` ; `--rendre` rend les deux segments |

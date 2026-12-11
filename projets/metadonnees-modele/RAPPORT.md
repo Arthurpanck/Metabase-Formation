@@ -50,22 +50,21 @@ plein cadre 1600×900 CSS, voix Clémence (`eleven_v4`). Branche `claude/metadon
 | o4 | Sans oublier sa mise en forme et sa visibilité. |  | 47 |
 | p1 | Pourquoi les renseigner ? D'abord, vos collègues comprennent chaque colonne. |  | 76 |
 | p2 | Ensuite, Metabase sait quoi en faire : des dollars, la fiche d'un compte en un clic, un lien au texte lisible. |  | 110 |
-| p3 | Pour un modèle SQL, c'est vital : Metabase filtre ses colonnes sans connaître leur sens. |  | 88 |
+| p3 | Pour un modèle SQL, c'est vital : Metabase y voit du texte et des nombres, pas leur sens. |  | 89 |
 | p4 | Et chaque question construite sur le modèle en hérite. |  | 54 |
 | d1 | Voici « Comptes clients », un modèle SQL aux noms bien techniques. |  | 66 |
 | d2 | Menu à trois points, puis « Modifier les métadonnées ». |  | 55 |
 | d3 | acct_id identifie le compte : je l'associe à « Accounts », « ID ». Metabase reprend son nom et le type « Clé d’entité ». | D'abord, l'identifiant du compte : je l'associe à Accounts, ID. Metabase reprend son nom et le type Clé d’entité. | 120 |
 | d4 | cust_seg_cd devient « Segment client », je décris ses codes, et je choisis « Catégorie ». | La colonne des codes devient Segment client, je décris ses codes, et je choisis Catégorie. | 89 |
 | d5 | rev_tot devient « Chiffre d'affaires », type « Devise » : place aux dollars. | Le total devient Chiffre d'affaires, type Devise : place aux dollars. | 76 |
-| d6 | crm_url devient « Fiche CRM », type « URL », texte de lien « Ouvrir la fiche ». Et « Vues détaillées uniquement ». | Le lien du CRM devient Fiche CRM, type URL, texte de lien Ouvrir la fiche. Et Vues détaillées uniquement. | 114 |
+| d6 | crm_lnk devient « Fiche CRM », type « URL », texte de lien « Ouvrir la fiche ». Et « Vues détaillées uniquement ». | Le lien du CRM devient Fiche CRM, type URL, texte de lien Ouvrir la fiche. Et Vues détaillées uniquement. | 114 |
 | d7 | J'enregistre. |  | 13 |
 | d8 | Le modèle parle enfin votre langue. Et au survol, la description apparaît. |  | 74 |
 | d9 | Un clic sur un ID ouvre la vue détaillée… avec la « Fiche CRM », absente du tableau. |  | 84 |
 | d10 | Et une nouvelle question, via « Filtre », reprend noms et descriptions. |  | 71 |
 | r1 | Qui peut le faire ? Pas besoin d'être administrateur : il faut « Gérer » sur la collection et, pour un modèle SQL, « Créer des requêtes » en SQL natif. Les « Métadonnées des tables » restent aux administrateurs. |  | 211 |
 | k1 | À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, typez chaque colonne d'un modèle SQL. |  | 118 |
-
-Total des `texte` : 1 666 caractères ; **envoyé à ElevenLabs : 1 614 caractères** (texte_oral, sans « »), plafond 1 800.
+Total des `texte` : 1667 caractères ; **envoyé à ElevenLabs : 1 614 caractères** pour les 20 répliques (texte_oral, sans « »), puis 89 pour p3 reformulée après la QA (total 1 703, plafond 1 800). Silences de 0,8 à 1 s insérés après coup aux virgules de d4, d5, d6 (`silences.py`, aucun crédit) pour laisser aux trajets du curseur une vitesse lisible.
 Rédaction : sous-agent « rédacteur voyant » (Opus 5.5, effort `high`) à partir des intentions du storyboard, des
 captures FR (`contexte_ecran.py`) et de la liste des faits vérifiés ; relu et retouché (p2) par le chef d'orchestre.
 Contrôle terminologique : `glossaire.py verifier script_fr.json storyboard.json --ecran travail/metadonnees/ecran` à
@@ -170,4 +169,28 @@ animée ≈ 47 s, démonstration ≈ 60 s, droits + récapitulatif ≈ 25 s.
   calcul officiel ») : à aligner à l'intégration.
 - Non testé : droits pour un modèle construit dans l'éditeur de requête (rien n'est affirmé à ce sujet).
 
-QA
+## QA indépendante (sous-agents Opus 5.5, effort `high`, sans mes conclusions)
+
+**Passe 1 (v4)** — `qa/QA.md` : **À CORRIGER**, 0 bloquant, 8 « à corriger », 9 mineurs. Suite donnée :
+
+| Point | Constat | Correction (v5) |
+|---|---|---|
+| 1 | `crm_url` déjà « URL » avant le geste (Metabase type d'après le nom de colonne) : geste sans effet, contradiction avec « sans connaître leur sens » | colonne brute renommée `crm_lnk` (vérifié : plus de type automatique) ; le choix « URL » fait passer « Afficher comme » sur « Lien » |
+| 2 | écran « On fait de la science… » aux anciens noms après « Enregistrer », curseur sur « + Nouveau » ; idem à l'ouverture de l'éditeur | coupes sèches (chargement comprimé à 0,08 s), curseur écarté aussitôt |
+| 3-4 | zooms ancrés en haut à droite : en-têtes hors champ, six allers-retours flous | plus aucun zoom pendant l'édition (plein cadre, lisible en 1080p d'après la passe 2) ; rendu `--sans-flou` |
+| 5 | clic « Filtre » 1,1-1,3 s avant son mot, pendant un zoom ; page vide zoomée | clic calé sur « filtre » après un arrêt ; zooms recalculés |
+| 6 | trajet éclair vers « … » | trajet de 1,2 s, arrêt de 0,45 s avant le clic, zoom du menu une fois ouvert |
+| 7 | vue détaillée : curseur hors champ puis traversée | zoom seulement une fois le curseur sur « Ouvrir la fiche » |
+| 8 | p3 ambiguë à l'oreille | « Pour un modèle SQL, c'est vital : Metabase y voit du texte et des nombres, pas leur sens. » (1 régénération, 89 caractères) |
+| mineurs | infobulle native du bouton « … », focus parasite (Tab), arrêts courts avant « Enregistrer » et l'ID, « vrai seulement en édition libre » | infobulle masquée, `blur()` au lieu de Tab, `cliquer()` (arrêt 0,45 s), « (édition libre) » sur la carte |
+
+**Passe 2 (v5)** — `qa/QA_passe2.md` : **À CORRIGER**, 0 bloquant : toutes les corrections confirmées sauf la 2
+(partielle : une image de chargement de 33 ms à l'ouverture de l'éditeur et après l'enregistrement, mineur) ; nouveau
+« à corriger » N1 : en plein cadre, trajets éclair entre l'en-tête et le panneau (d4-d6, jusqu'à 1 000 px en 0,1 s),
+arrêts de 0,26 s avant les clics d'en-tête. Corrections (v6) : trajets de 1,1 s vers l'en-tête + arrêt de 0,45 s,
+retours de 1,3 s vers « Nom d’affichage », place faite par des silences aux virgules de d4-d6 (sans crédit) ; mineurs
+N3 (description de « Filtre » tenue jusqu'au fondu), N7 (`crm_url` dans la doc), dézoom du menu fini avant le clic,
+premier trajet ralenti. Restent (mineurs, assumés) : « texte de lien » dit au lieu de « Texte du lien » (régénération
+évitée), « 0 % » et « Revenir à la question enregistrée » dans le menu, curseur en main 0,3 s après Échap.
+
+VERIF_V6

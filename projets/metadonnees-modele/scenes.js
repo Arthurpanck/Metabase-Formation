@@ -62,14 +62,15 @@ module.exports = (M) => {
   /** colonne de l'éditeur de métadonnées : clic sur le TEXTE de l'en-tête (le centre du bouton ne sélectionne pas toujours) */
   const entete = (nom) => P().getByRole('columnheader', { name: new RegExp(nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') }).getByText(nom, { exact: true });
   async function choisirColonne(t, nom) {
-    await clickAt(t, entete(nom), { dur: 0.9 });
+    await hoverAt(t - 0.45, entete(nom), { dur: 1.6 });
+    await clickAt(t, entete(nom), { dur: 0.05, pause: 60 });
     for (let i = 0; i < 60 && (await champ('Nom d’affichage').inputValue()) !== nom; i++) await sleep(100);
     if ((await champ('Nom d’affichage').inputValue()) !== nom) log('COLONNE NON CHOISIE ' + nom);
     await ancrePeinte(t + 0.15);
   }
   /** frappe lisible dans un champ (≈ 12 car./s), champ vidé d'abord */
-  async function taper(t, loc, texte, vider = true, cps = 14) {
-    await clickAt(t, loc, { dur: 0.5 });
+  async function taper(t, loc, texte, vider = true, cps = 14, dur = 0.5) {
+    await clickAt(t, loc, { dur });
     if (vider) { await P().keyboard.press('Control+a'); await P().keyboard.press('Delete'); }
     const t0 = t + 0.25; anchor(t0);
     for (let i = 0; i < texte.length; i++) {
@@ -114,12 +115,12 @@ module.exports = (M) => {
       const page = P();
       // d1 : le modèle et ses noms techniques (survol des en-têtes)
       anchor(T('d1', -0.3));
-      await hoverAt(W('d1', /^sql/, 1.8), page.getByRole('columnheader', { name: /cust_seg_cd/ }), { dur: 1.3 });
-      await hoverAt(W('d1', /techni/, 2.6), page.getByRole('columnheader', { name: /rev_tot/ }), { dur: 0.6 });
+      await hoverAt(W('d1', /^sql/, 1.8), page.getByRole('columnheader', { name: /cust_seg_cd/ }), { dur: 2.2 });
+      await hoverAt(W('d1', /^nom/, 2.2), page.getByRole('columnheader', { name: /rev_tot/ }), { dur: 0.8 });
       // d2 : menu « … » > « Modifier les métadonnées »
       const plus = page.getByRole('button', { name: 'Déplacer, mettre à la corbeille, et plus…' });
       const tMenu = W('d2', /menu/, 0.2) + 0.4;
-      await cliquer(tMenu, plus, { dur: 1.2 });
+      await cliquer(tMenu, plus, { dur: 1.6 });
       const mod = page.getByRole('menuitem', { name: /Modifier les métadonnées/ });
       await mod.waitFor(); await ancrePeinte(tMenu + 0.15);
       await zone('menu', page.getByRole('menu'));
@@ -151,21 +152,22 @@ module.exports = (M) => {
       await shot('acct');
 
       // d4 : cust_seg_cd -> Segment client, description, Catégorie
-      await choisirColonne(W('d4', /colonne|devient/, 0.2), 'cust_seg_cd');
-      let f4 = await taper(W('d4', /devient/, 0.9) + 0.1, champ('Nom d’affichage'), 'Segment client', true, 18);
-      f4 = await taper(Math.max(W('d4', /decri/, 3.6) - 0.5, f4 + 0.6), champ('Description'), 'Offre souscrite : BAS = Basic, BUS = Business, PRE = Premium.', true, 36);
-      await typeColonne(Math.max(W('d4', /choisi|categorie/, 8.6) - 0.2, f4 + 0.5), 'Catégorie');
+      await choisirColonne(W('d4', /codes/, 0.6), 'cust_seg_cd');
+      const c4 = W('d4', /codes/, 0.6);
+      let f4 = await taper(Math.max(W('d4', /devient/, 0.9) + 0.1, c4 + 0.15 + 1.7), champ('Nom d’affichage'), 'Segment client', true, 18, 1.7);
+      f4 = await taper(Math.max(W('d4', /decri/, 3.6) - 0.5, f4 + 0.6), champ('Description'), 'Offre souscrite : BAS = Basic, BUS = Business, PRE = Premium.', true, 42);
+      await typeColonne(Math.max(W('d4', /choisi|categorie/, 8.6) - 0.2, f4 + 0.4), 'Catégorie');
       await shot('segment');
 
       // d5 : rev_tot -> Chiffre d'affaires, Devise
       await choisirColonne(W('d5', /total/, 0.2), 'rev_tot');
-      const f5 = await taper(W('d5', /devient/, 1.0) + 0.1, champ('Nom d’affichage'), "Chiffre d'affaires", true, 18);
+      const f5 = await taper(Math.max(W('d5', /devient/, 1.0) + 0.1, W('d5', /total/, 0.2) + 0.15 + 1.7), champ('Nom d’affichage'), "Chiffre d'affaires", true, 18, 1.7);
       await typeColonne(Math.max(W('d5', /devise/, 3.6) - 0.3, f5 + 0.6), 'Devise');
       await shot('devise');
 
       // d6 : crm_lnk -> Fiche CRM, URL, lien « Ouvrir la fiche », vues détaillées uniquement
       await choisirColonne(W('d6', /crm/, 0.2), 'crm_lnk');
-      const f6 = await taper(W('d6', /devient/, 0.9) + 0.1, champ('Nom d’affichage'), 'Fiche CRM');
+      const f6 = await taper(Math.max(W('d6', /devient/, 0.9) + 0.1, W('d6', /crm/, 0.2) + 0.15 + 1.7), champ('Nom d’affichage'), 'Fiche CRM', true, 14, 1.7);
       const tU = Math.max(W('d6', /^url/, 3.0) - 0.4, f6 + 0.9);
       await typeColonne(tU, 'URL');
       const texteLien = panneau().getByRole('combobox', { name: 'Texte du lien' });
@@ -187,7 +189,7 @@ module.exports = (M) => {
       await page.getByRole('gridcell', { name: '1', exact: true }).first().waitFor();
       await nettoyer();
       await sleep(900); await ancrePeinte(tS + 0.08);   // coupe sèche : pas d'écran « On fait de la science… » aux anciens noms
-      await hoverAt(tS + 0.7, null, { xy: { x: 760, y: 560 }, dur: 0.7 });
+      await hoverAt(tS + 1.4, null, { xy: { x: 760, y: 560 }, dur: 1.2 });
       await shot('apres');
 
       // d8 : survol de l'en-tête « Segment client » -> description
@@ -226,8 +228,7 @@ module.exports = (M) => {
       await page.getByText(/Offre souscrite/).first().waitFor({ timeout: 5000 }).catch(() => log('description absente au survol de ⓘ'));
       await sleep(600); await ancrePeinte(W('d10', /^description/, 4.0) + 0.6);
       await shot('filtre');
-      await page.mouse.move(REPOS.x, REPOS.y, { steps: 6 });
-      anchor(T('r1', 0));
+      anchor(T('r1', 0));   // le curseur reste sur ⓘ : la description reste lisible jusqu'au fondu vers la carte
       await sleep(500); anchor(T('r1', 0.5));
     },
   };

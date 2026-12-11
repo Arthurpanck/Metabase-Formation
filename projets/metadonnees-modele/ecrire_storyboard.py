@@ -47,7 +47,7 @@ P = [
  ('k1', 'recap', 'anim:recap', 10.0, "To sum up: name columns for humans, describe what they really contain, and give every column of a SQL model a type.",
   "À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, et typez chaque colonne d'un modèle SQL."),
 ]
-GESTE = {'d1': 4.0, 'd2': 3.6, 'd3': 8.0, 'd4': 9.5, 'd5': 5.5, 'd6': 8.5, 'd7': 2.6, 'd8': 5.0, 'd9': 5.2, 'd10': 5.2}
+GESTE = {'d1': 4.0, 'd2': 3.6, 'd3': 8.0, 'd4': 10.5, 'd5': 6.8, 'd6': 11.0, 'd7': 2.6, 'd8': 5.0, 'd9': 5.2, 'd10': 5.2}
 PAUSE = {'o3': 0.4, 'p1': 0.6, 'p2': 0.9, 'p3': 1.6}   # respiration laissée au motion design après la réplique
 t = 0.5; ph = []
 for i, (id_, partie, img, d, en, fr) in enumerate(P):
