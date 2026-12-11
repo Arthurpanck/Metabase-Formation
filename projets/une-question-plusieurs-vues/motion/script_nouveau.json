@@ -1,0 +1,35 @@
+{
+ "_doc": "Répliques nouvelles (ouverture motion o1-o5, transition t1 vers la démonstration). t = ordre seulement (minutage dans montage.json).",
+ "repliques": [
+  {
+   "id": "o1",
+   "t": 0,
+   "texte": "Une même question peut servir plusieurs publics."
+  },
+  {
+   "id": "o2",
+   "t": 6,
+   "texte": "L'un veut la tendance par mois, l'autre la part de chaque catégorie."
+  },
+  {
+   "id": "o3",
+   "t": 12,
+   "texte": "« Visualiser autrement » change l'affichage d'une seule carte, sans copie à maintenir."
+  },
+  {
+   "id": "o4",
+   "t": 18,
+   "texte": "La question ne change pas, ni les autres tableaux de bord qui l'utilisent."
+  },
+  {
+   "id": "o5",
+   "t": 24,
+   "texte": "Elle reste la source unique : corrigez-la, et toutes ses cartes suivent."
+  },
+  {
+   "id": "t1",
+   "t": 30,
+   "texte": "Voyons-le sur un vrai tableau de bord."
+  }
+ ]
+}

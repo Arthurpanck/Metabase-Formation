@@ -1,0 +1,41 @@
+{
+ "playlist": "Débutant",
+ "rang": 18,
+ "fichier": "1-debutant/18 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4",
+ "titre": "Visualiser autrement dans Metabase : une question, plusieurs vues",
+ "description": "Barres, aires, courbe ou camembert ? Dans un tableau de bord Metabase, « Visualiser autrement » change l'affichage d'une carte sans toucher à sa question, et sans en créer une nouvelle.\n\nDans cette vidéo :\n• Pourquoi : une même question, plusieurs publics (la tendance par mois pour l'un, la part de chaque catégorie pour l'autre)\n• Ce qui change : l'affichage d'une seule carte ; la question et ses autres tableaux de bord restent intacts, sans copie à maintenir\n• Ouvrir « Visualiser autrement » : mode édition du tableau de bord, barre d'outils de la carte\n• Changer le type de graphique : barres, aires, courbe\n• Retirer une dimension (la date) pour une autre vue : la part de chaque catégorie en camembert\n• Renommer la carte et sauvegarder\n• Ce qui est enregistré : la carte du tableau de bord ; la question d'origine reste inchangée\n\nÀ voir avant : « Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF » (Débutant, n° 16)\nVidéo suivante conseillée : « Filtres de tableau de bord Metabase : créer, relier et configurer » (Débutant, n° 19)\n\nDocumentation Metabase (en anglais) : https://www.metabase.com/docs/latest/dashboards/introduction ; https://www.metabase.com/docs/latest/dashboards/multiple-series\n\n#Metabase #TableauDeBord #DataViz",
+ "hashtags": [
+  "#Metabase",
+  "#TableauDeBord",
+  "#DataViz"
+ ],
+ "duree": "1:23",
+ "ancien_nom": "(nouvelle vidéo, 1re partie de l'Intermédiaire 15)",
+ "slug": "une-question-plusieurs-vues",
+ "documentation": [
+  "https://www.metabase.com/docs/latest/dashboards/introduction",
+  "https://www.metabase.com/docs/latest/dashboards/multiple-series"
+ ],
+ "prerequis": [
+  "Créer un tableau de bord dans Metabase : cartes, texte, onglets, PDF"
+ ],
+ "pro_enterprise": false,
+ "creation": "10 décembre 2026 : 1re partie de l'Intermédiaire 15 « Combiner des graphiques dans un tableau de bord Metabase » refaite en vidéo Débutant autonome (nouvelle prise, projets/une-question-plusieurs-vues/)",
+ "duree_avant_s": 62.6,
+ "duree_s": 82.6,
+ "duree_avant_apres": "1:03 → 1:23 (ouverture motion design de 24,3 s, 1re phrase retirée)",
+ "titre_miniature": "Une question,\nplusieurs vues",
+ "playlist_miniature": "Débutant",
+ "retouche": "11 décembre 2026 : ouverture en motion design (« Pourquoi Visualiser autrement ? » : une question, plusieurs publics ; seule la carte change ; une seule source), transition « Voyons-le sur un vrai tableau de bord. », 1re phrase d'origine retirée (redite de l'ouverture) ; démonstration inchangée (aucune nouvelle prise). projets/une-question-plusieurs-vues/motion/",
+ "credits_elevenlabs": 382,
+ "voix": "Clémence (i21CEl4V2LyRfaESBSjO), eleven_v4, 6 répliques nouvelles, 382 caractères",
+ "remplace": [
+  "videos_fr_entreprise/1-debutant/18 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4"
+ ],
+ "miniature": "projets/une-question-plusieurs-vues/motion/miniature.png (identique à videos_fr_entreprise/miniatures/1-debutant/18.png : même titre, même vignette)",
+ "habillage": {
+  "commande": "habiller.py --mode remplacer --coupe 76.93 --vignette 40.04, puis ajouter_fin.py --depuis-carte",
+  "fin_parole": 79.0,
+  "duree": 82.6
+ }
+}

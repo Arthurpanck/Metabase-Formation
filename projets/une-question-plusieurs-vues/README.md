@@ -37,6 +37,12 @@ l'infobulle de l'icône devient « Modifier la visualisation ».
 - `scenes.js` : `T()`/`W()` calent chaque geste sur son mot ; règle 7 (trajet ≥ 0,6 s, arrêt 0,4 s) ; coupes sèches.
 - `anchors_reference.json` : ancres de la prise livrée.
 
+## Ouverture en motion design (11 décembre 2026)
+Retour de l'utilisateur : on ne comprenait pas l'intérêt de « Visualiser autrement ». Ouverture de 24 s (« Pourquoi
+Visualiser autrement ? » : une question, plusieurs publics ; seule la carte change ; une seule source), transition
+« Voyons-le sur un vrai tableau de bord. », 1re phrase retirée, démonstration inchangée : vidéo de **1:23**, livrée dans
+[`motion/`](motion/RAPPORT.md) (non intégrée à `videos_fr_entreprise/`). Arguments vérifiés dans l'interface : `motion/verif/`.
+
 ## Refaire la vidéo
 ```bash
 S=une-question-plusieurs-vues; P=projets/$S

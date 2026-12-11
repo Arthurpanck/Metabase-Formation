@@ -1,0 +1,65 @@
+{
+ "_doc": "Remontage de Débutant 18 avec une ouverture motion design. Source de la démonstration : la vidéo habillée livrée (contenu = [2,50 ; 59,43] s, soit la vidéo non habillée [0 ; 56,93] s, RETEX §93-94), reprise à partir de 6,20 s : la 1re phrase (« Dans un tableau de bord, Visualiser autrement change l'affichage d'une carte sans toucher à sa question. », redite de l'ouverture) est retirée ; sa fin (jusqu'à 8,78 s) est rendue muette sous la transition t1. Gain 1,17 (+1,4 dB) sur o1-o5 : mesuré −17,8 LUFS sur l'ouverture contre −16,4 sur la démonstration au calage automatique. Gain 1,15 (+1,2 dB) sur t1 : 1,6 dB sous « Ici, les commandes… » qui suit.",
+ "sortie": "travail/v18/remontee.mp4",
+ "segments": [
+  {
+   "id": "ouverture",
+   "source": "projets/une-question-plusieurs-vues/motion/ouverture.mp4",
+   "debut": 0,
+   "fin": 24.26,
+   "son": false
+  },
+  {
+   "id": "demo",
+   "source": "videos_fr_entreprise/1-debutant/18 - Visualiser autrement dans Metabase - une question, plusieurs vues.mp4",
+   "debut": 6.2,
+   "fin": 59.4,
+   "son": true,
+   "fondu": 0.5,
+   "muet": [
+    [
+     0,
+     2.65
+    ]
+   ]
+  }
+ ],
+ "voix": [
+  {
+   "clip": "projets/une-question-plusieurs-vues/motion/voix/01.mp3",
+   "segment": "ouverture",
+   "t": 0.9,
+   "gain": 1.17
+  },
+  {
+   "clip": "projets/une-question-plusieurs-vues/motion/voix/02.mp3",
+   "segment": "ouverture",
+   "t": 4.21,
+   "gain": 1.17
+  },
+  {
+   "clip": "projets/une-question-plusieurs-vues/motion/voix/03.mp3",
+   "segment": "ouverture",
+   "t": 9.04,
+   "gain": 1.17
+  },
+  {
+   "clip": "projets/une-question-plusieurs-vues/motion/voix/04.mp3",
+   "segment": "ouverture",
+   "t": 14.5,
+   "gain": 1.17
+  },
+  {
+   "clip": "projets/une-question-plusieurs-vues/motion/voix/05.mp3",
+   "segment": "ouverture",
+   "t": 19.01,
+   "gain": 1.17
+  },
+  {
+   "clip": "projets/une-question-plusieurs-vues/motion/voix/06.mp3",
+   "segment": "demo",
+   "t": 0.3,
+   "gain": 1.15
+  }
+ ]
+}
