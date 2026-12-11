@@ -98,13 +98,13 @@ G = [
     ('sauver2',    2.05, None),
     ('pastille2',  1.75, ('mot', 5, (0,), -0.1)),            # pastille « Nombre » (« Dès 100 dollars… »)
     ('saisie2',    0.30, ('mot', 5, ('100', 'cent'), 0.0)),  # « 100 » tapé
-    ('ajout2',     1.30, ('ancre', 5, ('presque', 'pres'), -0.3)),   # effet sur « presque tout est en 2027 »
+    ('ajout2',     1.30, ('ancre', 5, ('petite', 'petit'), -0.3)),   # effet sur « les petites commandes disparaissent »
     # 3. Booléen — R6 « « Booléen » : seule « Comptes par offre » a une colonne vrai ou faux. » ;
     #    R7 « « Vrai » : il ne reste que les abonnements actifs. »
     ('efface2',    1.75, ('apres', 5, 0.2)),                 # × « Effacer » de « Nombre: 100 », après R5
     ('crayon3',    1.15, None),
     ('entonnoir3', 1.50, None),
-    ('type3',      1.15, ('ancre', 6, (0,), -0.1)),          # « Booléen » : « Aucun champ valide » sur les 8 cartes
+    ('type3',      1.15, ('ancre', 6, ('bool', 'boul', 'boo'), -0.1)),          # « Booléen » : « Aucun champ valide » sur les 8 cartes
     ('defil3',     0.25, ('mot', 6, 'seule', -0.2)),         # défilement (1 s) : « Comptes par offre » apparaît sur « seule… »
     ('select3',    2.60, ('mot', 6, 'colonne', -0.1)),       # « Sélectionner... » de « Comptes par offre »
     ('col3',       1.15, ('mot', 6, ('vrai', 'vrais'), 0.0)),   # « Active Subscription » sur « vrai ou faux »
@@ -117,7 +117,7 @@ G = [
     #    R9 « Son nom s'affiche, et seules ses commandes restent. »
     ('crayon4',    2.80, None),                              # par la marge droite (point de passage 1320, 128)
     ('entonnoir4', 1.50, None),
-    ('type4',      1.25, ('mot', 8, (0,), -0.1)),            # « ID » (avant l'ancre : au plus tôt, le mot suit)
+    ('type4',      1.25, ('mot', 8, ('id', 'i'), -0.1)),     # « ID » (avant l'ancre : au plus tôt, le mot suit)
     ('select4',    1.15, ('ancre', 8, 'reli', -0.1)),        # « relié » : « Sélectionner... »
     ('col4',       1.15, ('mot', 8, ('user', 'youz', 'use', 'usr'), -0.1)),   # « User ID »
     ('auto4',      1.15, None),

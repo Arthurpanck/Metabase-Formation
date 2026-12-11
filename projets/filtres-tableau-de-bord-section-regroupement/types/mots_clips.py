@@ -45,7 +45,7 @@ def main():
         w = os.path.join(U, f'{nn}.wav')
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', w], input=y.tobytes(), check=True)
         z = np.concatenate([np.zeros(SR, np.float32), y])
-        z16 = z.reshape(-1, 3).mean(1)                       # 48 -> 16 kHz
+        z = z[:len(z) // 3 * 3]; z16 = z.reshape(-1, 3).mean(1)   # 48 -> 16 kHz
         segs, _ = m.transcribe(z16, language='fr', word_timestamps=True, beam_size=5)
         mots = [[round(wd.start - 1, 2), round(wd.end - 1, 2), wd.word.strip()] for s in segs for wd in s.words]
         M[f'travail/types/clips/{nn}.mp3'] = {"duree": round(len(y) / SR, 2), "mots": mots,

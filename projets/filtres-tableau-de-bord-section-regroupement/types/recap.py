@@ -12,11 +12,11 @@ BLEU, MARINE, BLANC, GRIS, BLEU_MB, PALE, TRAIT = (79, 156, 226), (16, 58, 104),
 LIGNES = [  # (type, ce qu'il filtre, exemple vu dans la vidéo)
     ("Sélecteur de date", "une période", "Créé le : T2 2027"),
     ("Regroupement temporel", "l’échelle des dates", "Mois, Trimestre, Année"),
-    ("Emplacement", "un pays, un État, une ville", "État : TX"),
+    ("Emplacement", "un pays, un État, une ville", "State : TX"),
     ("Texte ou catégorie", "une valeur ou un mot", "Gizmo ; titre contenant « shoes »"),
     ("Nombre", "un seuil ou une plage", "Total : au moins 100"),
     ("Booléen", "vrai ou faux", "Active Subscription : Vrai"),
-    ("ID", "un identifiant", "Client n° 1"),
+    ("ID", "un identifiant", "User ID : 2298 (un client)"),
 ]
 im = Image.new('RGB', (W, H), BLEU); d = ImageDraw.Draw(im)
 t = "Les 7 types de filtres"; ft = F('Lato-Black.ttf', 72)

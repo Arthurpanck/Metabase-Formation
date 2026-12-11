@@ -1,41 +1,41 @@
 {
- "_doc": "Prise « quatre types de filtres en action » (Emplacement, Nombre, Booléen, ID), insérée juste après la section « Types de filtres et regroupement temporel » de la vidéo Débutant « Filtres de tableau de bord » (création, sans original anglais). t = début de la réplique dans la prise (s), placé par caler_T.py (--estimer : voix estimée à 14 car./s ; sinon mots des clips travail/types/clips). Libellés cités = écran Metabase 0.65.9.3 FR (PLAN.md). Contrainte de crédits : 520 caractères au plus pour toutes les répliques (len de « texte »).",
+ "_doc": "Prise « quatre types de filtres en action » (Emplacement, Nombre, Booléen, ID), insérée juste après la section « Types de filtres et regroupement temporel » de la vidéo Débutant « Filtres de tableau de bord » (création, sans original anglais). t = début de la réplique dans la prise (s), placé par caler_T.py (--estimer : voix estimée à 14 car./s ; sinon mots des clips travail/types/clips). Libellés cités = écran Metabase 0.65.9.3 FR (PLAN.md). Contrainte de crédits : 620 caractères au plus pour ces 9 répliques et celle de la diapositive récapitulative (recap_fr.json), en len de « texte » comme en texte lu.",
  "repliques": [
   {
    "t": 0.3,
    "texte": "Voyons les quatre autres types en action."
   },
   {
-   "t": 4.25,
-   "texte": "« Emplacement », relié à « State », l'État du client."
+   "t": 4.09,
+   "texte": "« Emplacement », que je relie à « State », l'État du client."
   },
   {
-   "t": 13.07,
+   "t": 12.61,
    "texte": "Je choisis « TX » : les cartes ne montrent plus que le Texas."
   },
   {
-   "t": 21.2,
-   "texte": "« Nombre », réglé sur « Supérieur ou égal à », puis relié à « Total »."
+   "t": 20.16,
+   "texte": "« Nombre », réglé sur « Supérieur ou égal à », puis je le relie à « Total »."
   },
   {
-   "t": 32.1,
-   "texte": "Dès 100 dollars : presque tout est en 2027."
+   "t": 31.0,
+   "texte": "Au moins 100 dollars : les petites commandes disparaissent des cartes."
   },
   {
-   "t": 39.37,
-   "texte": "« Booléen » : seule « Comptes par offre » a une colonne vrai ou faux."
+   "t": 38.51,
+   "texte": "Avec « Booléen », seule la carte « Comptes par offre » a une colonne vrai ou faux."
   },
   {
-   "t": 49.0,
+   "t": 48.5,
    "texte": "« Vrai » : il ne reste que les abonnements actifs."
   },
   {
-   "t": 58.89,
-   "texte": "« ID », relié à « User ID », retrouve un client par son identifiant.",
-   "texte_oral": "« I.D. », relié à « User I.D. », retrouve un client par son identifiant."
+   "t": 56.76,
+   "texte": "Enfin, « ID », relié à « User ID », retrouve un client par son identifiant.",
+   "texte_oral": "Enfin, « I.D. », relié à « User I.D. », retrouve un client par son identifiant."
   },
   {
-   "t": 67.19,
+   "t": 66.7,
    "texte": "Son nom s'affiche, et seules ses commandes restent."
   }
  ]
