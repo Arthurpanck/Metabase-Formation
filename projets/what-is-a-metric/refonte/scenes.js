@@ -269,8 +269,7 @@ module.exports = (M) => {
       await clickAt(DERN + 1.0, nom);
       await page.keyboard.press('Control+a');
       await frappe(A(20, /taux/, 0), A(20, /taux/, 1.0), 'Taux de commandes remisées', [20, /taux/]);
-      await clickAt(DERN + 0.9, fen().getByRole('textbox', { name: 'Description' }));
-      await frappe(DERN + 0.15, DERN + 0.95, 'Part des commandes avec une remise (Remise > 0).');
+      // pas de description ici : elle était tapée sans être annoncée (QA) ; la description est montrée pour la 1re métrique
       await clickAt(A(20, /sauvegard/), fen().getByRole('button', { name: 'Sauvegarder' }), { mot: [20, /sauvegard/] });
       await page.getByText(/10,21/).first().waitFor({ timeout: 20000 });
       await ancrePeinte(DERN + 0.4); await shot('page_taux');
@@ -281,12 +280,14 @@ module.exports = (M) => {
     // ---------------- 22-24 : la retrouver dans l'éditeur de requête ----------------
     async question() {
       const page = P();
-      await clickAt(A(22, /nouvelle/), bouton(/Nouveau/).first(), { mot: [22, /nouvelle/] });
+      // chaîne longue (menu, sélecteur de données) : « Nouveau » dès « à la disposition de tous », pour que « sur Commandes »
+      // suive « Nouvelle question » sans silence au milieu du groupe
+      await clickAt(A(22, /disposition/, 0.2), bouton(/Nouveau/).first());
       const q = page.getByRole('menuitem', { name: /Question/ }).first();
       await q.waitFor({ timeout: 10000 });
-      await clickAt(A(22, /question/, 0.4), q);
+      await clickAt(A(22, /question/, 0), q, { mot: [22, /question/] });
       await page.getByText('Sample Database', { exact: true }).first().waitFor({ timeout: 20000 });
-      await clickAt(A(22, /commande/, -0.3), page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first());
+      await clickAt(DERN + 0.5, page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first());
       await clickAt(A(22, /commande/, 0.6), page.getByText('Commandes', { exact: true }).filter({ visible: true }).last(), { mot: [22, /commande/] });
       const choisir = page.getByText('Choisissez une fonction ou une métrique').first();
       await choisir.waitFor({ timeout: 20000 });
@@ -330,9 +331,10 @@ module.exports = (M) => {
       await rech.waitFor({ timeout: 10000 });
       await ancrePeinte(DERN + 0.4); await shot('barre_resumer');
       await zone('barre', page.getByText('Regrouper par', { exact: true }).locator('xpath=ancestor::*[.//button[normalize-space()="Terminé"]][1]'));
-      const t26 = A(26, /changez/);
-      await clickAt(t26, rech);
-      await frappe(t26 + 0.15, t26 + 0.65, 'Catég');
+      // recherche tapée pendant « par catégorie de produit ? » : seul le clic sur la colonne attend « regroupement »
+      // (tout ancrer sur « changez » rendait l'écart incompressible : 8 silences empilés, QA3 B1)
+      await clickAt(DERN + 0.4, rech);
+      await frappe(DERN + 0.15, DERN + 0.65, 'Catég');
       const cat = () => page.getByRole('listitem', { name: 'Catégorie' }).filter({ visible: true }).first();
       await cat().waitFor({ timeout: 10000 });
       await clickAt(A(26, /regroupement/), cat(), { ox: 0.3, mot: [26, /regroupement/] });
@@ -350,19 +352,21 @@ module.exports = (M) => {
       await sleep(M.DEBUG ? 600 : 1000);
       await ancrePeinte(DERN + 0.8); await shot('par_etat');
       // 28 : deux axes : chaque mois, par catégorie
-      await clickAt(A(28, /deux/), rech);
+      // la date tapée pendant la pause, choisie sur « deux axes » : la chaîne « Catégorie » tient avant « par catégorie »
+      // (sinon silence au milieu de « chaque mois, ‖ par catégorie », QA3 A3)
+      await clickAt(DERN + 0.8, rech);
       await page.keyboard.press('Control+a');
       await frappe(DERN + 0.15, DERN + 0.65, 'Date de c');
       const dte = () => page.getByRole('listitem', { name: 'Date de commande' }).filter({ visible: true }).first();
       await dte().waitFor({ timeout: 10000 });
-      await clickAt(A(28, /mois/), dte(), { ox: 0.3, mot: [28, /mois/] });
+      await clickAt(A(28, /deux/), dte(), { ox: 0.3, mot: [28, /deux/] });
       await page.getByText(/par Date de commande/).first().waitFor({ timeout: 20000 });
-      await ancrePeinte(DERN + 0.4);
-      await clickAt(DERN + 0.6, rech);
+      await ancrePeinte(DERN + 0.3);
+      await clickAt(DERN + 0.4, rech);
       await page.keyboard.press('Control+a');
-      await frappe(DERN + 0.15, DERN + 0.55, 'Catég');
+      await frappe(DERN + 0.15, DERN + 0.5, 'Catég');
       await cat().waitFor({ timeout: 10000 });
-      await hoverAt(DERN + 0.5, cat(), { ox: 0.3 });
+      await hoverAt(DERN + 0.4, cat(), { ox: 0.3 });
       const ajout = cat().getByRole('button', { name: 'Ajouter une dimension' });
       await clickAt(A(28, /categorie/), ajout, { mot: [28, /categorie/] });
       await page.getByText(/Date de commande: Mois et Produit → Catégorie|Mois et Produit/).first().waitFor({ timeout: 20000 }).catch(() => log('titre mois × catégorie non vu'));
@@ -371,9 +375,11 @@ module.exports = (M) => {
       // 29 : deux métriques côte à côte, par catégorie
       await rech.fill('');
       await sleep(300);
+      await inerte(true);   // le curseur traverse le graphique : pas d'infobulles parasites (QA3 A4)
       const sel = page.getByRole('listitem').filter({ hasText: /Date de commande/ }).filter({ visible: true }).first()
         .locator('[aria-label="close icon"], [aria-label="Supprimer"], [aria-label="Retirer"]').last();
-      await clickAt(DERN + 1.8, sel);
+      // retrait de la date au début de « Ajoutez le taux… » (plus pendant la pause, en silence)
+      await clickAt(Math.max(DERN + 1.4, A(29, /ajoutez/, -0.3)), sel);
       await page.getByText(/par Produit → Catégorie/).first().waitFor({ timeout: 20000 });
       await ancrePeinte(DERN + 0.4);
       const plus = bouton('Ajouter une agrégation').first();
@@ -391,6 +397,7 @@ module.exports = (M) => {
       // (après sa fermeture, ECharts garde des coordonnées périmées : l'infobulle visait Gizmo)
       const bw = await barreWidget();
       await hoverAt(Math.max(DERN + 0.6, A(47, /retenez/, -1.0)), null, { xy: { x: bw.x, y: 868 } });   // sous l'axe, puis on monte
+      await inerte(false);   // sous l'axe : l'infobulle de Widget est voulue
       await hoverAt(A(47, /widget/, 0), null, { xy: bw, mot: [47, /widget/] });
       await P().mouse.move(POS.x + 2, POS.y + 1, { steps: 2 }); await sleep(350); await shot('widget_avant');   // PIÈGES v31
       await inerte(true);
@@ -461,12 +468,12 @@ module.exports = (M) => {
       await sleep(M.DEBUG ? 600 : 1200); await ancrePeinte(DERN + 1.0); await shot('expl_etat');
       // 35 : revenir au temps, puis « Ajouter un regroupement de série » : Catégorie
       const vDate = page.getByRole('button', { name: /Date de commande/ }).filter({ visible: true }).first();
-      const t35 = DERN + 1.4;
-      await clickAt(t35, vDate);
+      // retour au temps sur « ajoutez » (avant : pendant un silence, sans annonce, QA3 A9)
+      await clickAt(Math.max(DERN + 1.0, A(35, /ajoutez/, -0.2)), vDate, { mot: [35, /ajoutez/] });
       await sleep(M.DEBUG ? 300 : 700);
-      await clickAt(A(35, /ajoutez/), pillMetrique(), { mot: [35, /ajoutez/] });
+      await clickAt(A(35, /dimension/, -0.2), pillMetrique(), { mot: [35, /dimension/] });
       const serie = page.getByRole('menuitem', { name: /Ajouter un regroupement de série/ }); await serie.waitFor({ timeout: 10000 });
-      await clickAt(A(35, /dimension/), serie, { mot: [35, /dimension/] });
+      await clickAt(A(35, /mois/), serie, { mot: [35, /mois/] });
       const sCat = popover().getByText(/Catégorie/).first(); await sCat.waitFor({ timeout: 10000 });
       await clickAt(A(35, /categorie/), sCat, { mot: [35, /categorie/] });
       await sleep(M.DEBUG ? 600 : 1200);

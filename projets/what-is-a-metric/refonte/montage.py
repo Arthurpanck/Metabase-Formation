@@ -75,7 +75,8 @@ ZOOMS = [
     # 17-19 : l'expression personnalisée Share([Remise] > 0) et son nom
     zoom(W(17, r'expression', 3.3) + 0.4, T(19, 3.2), 600, 600, 1.45, zone=union('expression', 'formule'), marge=30),
     # 23-24 : « Résumer » > « Métriques » dans l'éditeur de requête
-    zoom(W(23, r'resum', 0.4) + 0.3, T(24, 3.0), 500, 600, 1.45, zone='picker2', marge=40),
+    zoom(W(23, r'resum', 0.4) + 0.3, max(T(24, 3.0), W(24, r'calcul', 1.6)),   # clic « Chiffre d'affaires » avant le dézoom (QA3 A8)
+         500, 600, 1.45, zone='picker2', marge=40),
     # 32 : Dimensions disponibles (Catégorie, État)
     zoom(W(32, r'choisissez', 1.2) + 0.4, T(32, 6.2), 1300, 500, 1.3, zone='dimensions', marge=20),
     # 38 : la définition : Somme de Total -> Somme de Sous-total

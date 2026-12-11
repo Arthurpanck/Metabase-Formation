@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cale la voix sur les gestes annoncés (retards(.debug).json : entrées « mot » = [réplique, motif], t_mot, reel).
 écart = instant du geste - début du mot qui l'annonce ; cible 0,45 s. Au-delà de 1,0 s : silence (écart - 0,45) inséré
-avant le GROUPE de mots du mot (fin de phrase, ou virgule suivie d'au moins 3 mots) ; si le groupe commence la réplique,
+avant la proposition du mot (après . : ; ! ? …, jamais après une virgule ; un seul silence par endroit, ≤ 1,5 s par réplique) ; si le groupe commence la réplique,
 la pause de la réplique précédente est allongée. Écrit coupures.json et pauses_en_plus.json ; affiche les écarts.
   python3 synchroniser.py retards.debug.json"""
 import json, os, sys
@@ -29,10 +29,10 @@ for r in sorted([r for r in R if r.get('mot')], key=lambda r: r['reel']):
     k = idx
     while k > 0:
         p = mots[k - 1][0].rstrip()
-        if p.endswith(PONCT_FORTE) or p.endswith(','): break
+        if p.endswith(PONCT_FORTE): break   # jamais après une virgule : pas de voix hachée au milieu d'un groupe
         k -= 1
-    if k == 0 and idx > 0 and any(e.get('mot', [0])[0] == n and e['t_mot'] < r['t_mot'] - 0.05 for e in R):
-        k = idx   # pas de ponctuation, et un geste plus tôt dans la réplique : coupe juste avant le mot
+    if k == 0 and any(e.get('mot', [0])[0] == n and e['t_mot'] < r['t_mot'] - 0.05 for e in R):
+        print('     -> NON CONVERGENT (geste plus tôt dans la même phrase) : avancer la chaîne de gestes dans scenes.js'); continue
     deja = sum(s for (kk, s) in ajout.get(n, []) if kk <= k)
     sil = round(ecart - 0.45 - deja, 2)
     if sil < 0.3: continue
@@ -42,6 +42,10 @@ for r in sorted([r for r in R if r.get('mot')], key=lambda r: r['reel']):
         PLUS[prev] = round(PLUS.get(prev, 0) + sil, 2); print(f'     -> pause après {prev} + {sil:.2f}')
     else:
         tc = round(clip_t(n, (mots[k - 1][2] + mots[k][1]) / 2), 3)
+        if any(abs(c[0] - tc) < 0.1 for c in CP.get(n, [])):   # un silence déjà inséré ici n'a pas suffi : il ne suffira pas
+            print(f'     -> NON CONVERGENT (silence déjà inséré avant « {mots[k][0]} ») : avancer la chaîne de gestes'); continue
+        sil = min(sil, round(1.5 - sum(c[1] for c in CP.get(n, [])), 2))   # au plus 1,5 s de silences par réplique
+        if sil < 0.3: print('     -> plafond de 1,5 s de silence atteint pour la réplique'); continue
         CP.setdefault(n, []).append([tc, sil]); print(f'     -> silence {sil:.2f} s avant « {mots[k][0]} » ({tc:.2f} s du clip)')
 json.dump({str(k): v for k, v in sorted(CP.items())}, open(os.path.join(ICI, 'coupures.json'), 'w'), indent=1)
 json.dump({str(k): v for k, v in sorted(PLUS.items())}, open(os.path.join(ICI, 'pauses_en_plus.json'), 'w'), indent=1)
