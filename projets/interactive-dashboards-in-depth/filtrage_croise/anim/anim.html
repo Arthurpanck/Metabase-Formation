@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Ouverture motion design de « Filtrage croisé et filtres liés » : pourquoi c'est utile.
+     1. filtrage croisé : un clic sur une barre (Gizmo) puis sur un État (TX) filtre toute la page ;
+     2. filtres liés : seulement les 160 villes du Texas, au lieu des 1 966 villes (et d'une combinaison vide) ;
+     3. réglé une fois, en mode édition, par celui qui construit le tableau de bord, pour tous ceux qui le consultent ;
+     4. bonus : « Appliquer automatiquement les filtres » désactivé → 2 filtres modifiés → « Appliquer ».
+     Chiffres réels de la démo (donnees.json, base d'exemple, 12 mois précédents). Rendu image par image :
+     window.render(t), voir rendu.js ; minutage window.T injecté depuis timeline.json. Style de la série : fond clair,
+     Lato, bleu Metabase #509EE3, texte marine (comme ../../../une-question-plusieurs-vues/motion/anim/anim.html). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../../outils/montage/polices/Lato-Black.ttf); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E9F3F7; }
+svg { display: block; font-family: Lato, sans-serif; }
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = { bleu: '#509EE3', bleuF: '#2370C4', marine: '#103A68', texte: '#2E353B', gris: '#69788C', pale: '#CDE2F6',
+            fond: '#E9F3F7', vert: '#84BB4C', vertF: '#3F8F2F', rouge: '#ED6E6E', bord: '#DCE3EA', orange: '#F1B434' };
+const D = window.DONNEES;
+const CATS = ['Widget', 'Gadget', 'Gizmo', 'Doohickey'];
+
+// ---------------------------------------------------------------- outils
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = clamp(u); const c = 1.5; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const tw = (t, a, d = .5, f = ease) => f((t - a) / d);
+const lerp = (a, b, u) => a + (b - a) * u;
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || S).appendChild(e); return e;
+}
+function txt(s, x, y, o = {}, parent) {
+  const e = el('text', { x, y, 'font-size': o.size || 24, 'font-weight': o.w || 400, fill: o.fill || C.texte,
+    'text-anchor': o.anchor || 'start', ...(o.attrs || {}) }, parent);
+  e.textContent = s; return e;
+}
+const g = (attrs = {}, parent) => el('g', attrs, parent);
+const NB = '\u00A0';
+function fr(v, dec = 0) {          // 189594 -> « 189 594 » ; 56.48 -> « 56,48 »
+  const s = Math.abs(v).toFixed(dec).split('.');
+  return (v < 0 ? '-' : '') + s[0].replace(/\B(?=(\d{3})+(?!\d))/g, NB) + (dec ? ',' + s[1] : '');
+}
+let _mes = null;
+function largeur(s, size, w = 400) {
+  if (!_mes) _mes = el('text', { x: -999, y: -999 });
+  _mes.setAttribute('font-size', size); _mes.setAttribute('font-weight', w); _mes.textContent = s;
+  return _mes.getComputedTextLength();
+}
+
+// ---------------------------------------------------------------- données (réelles, donnees.json)
+const ETATS = {                                            // états affichés : mélange de deux jeux de données
+  tout: { kpi: D.tout.kpi, mois: D.tout.mois, cat: D.tout.cat, carte: D.tout.etats, top: D.tout.top },
+  gizmo: { kpi: D.gizmo.kpi, mois: D.gizmo.mois, cat: D.tout.cat, carte: D.gizmo.etats, top: D.gizmo.top },
+  gizmo_tx: { kpi: D.gizmo_tx.kpi, mois: D.gizmo_tx.mois, cat: D.tx.cat, carte: D.gizmo.etats, top: D.gizmo_tx.top },
+  widget_tx: { kpi: D.widget_tx.kpi, mois: D.widget_tx.mois, cat: D.tx.cat, carte: D.widget.etats, top: D.widget_tx.top },
+};
+const catVal = (st, c) => { const r = st.cat.find(x => x[0] === c); return r ? r[1] : 0; };
+
+// grille des États (tuiles)
+const GRILLE = [['AK', 0, 0], ['ME', 10, 0], ['VT', 9, 1], ['NH', 10, 1],
+  ['WA', 0, 2], ['ID', 1, 2], ['MT', 2, 2], ['ND', 3, 2], ['MN', 4, 2], ['IL', 5, 2], ['WI', 6, 2], ['MI', 7, 2], ['NY', 8, 2], ['RI', 9, 2], ['MA', 10, 2],
+  ['OR', 0, 3], ['NV', 1, 3], ['WY', 2, 3], ['SD', 3, 3], ['IA', 4, 3], ['IN', 5, 3], ['OH', 6, 3], ['PA', 7, 3], ['NJ', 8, 3], ['CT', 9, 3],
+  ['CA', 0, 4], ['UT', 1, 4], ['CO', 2, 4], ['NE', 3, 4], ['MO', 4, 4], ['KY', 5, 4], ['WV', 6, 4], ['VA', 7, 4], ['MD', 8, 4], ['DE', 9, 4],
+  ['AZ', 1, 5], ['NM', 2, 5], ['KS', 3, 5], ['AR', 4, 5], ['TN', 5, 5], ['NC', 6, 5], ['SC', 7, 5],
+  ['OK', 3, 6], ['LA', 4, 6], ['MS', 5, 6], ['AL', 6, 6], ['GA', 7, 6], ['HI', 0, 7], ['TX', 3, 7], ['FL', 8, 7]];
+const VERTS = ['#EDF5E3', '#D3E8BC', '#B2D68F', '#8FC163', '#6CA43F', '#4E8A2A'];
+function vert(v, max) { if (!v) return '#F1F4F6'; return VERTS[Math.min(5, Math.floor(Math.pow(v / max, 0.55) * 5.999))]; }
+
+// ---------------------------------------------------------------- tableau de bord « Pilotage commercial »
+const DW = 1420, DH = 780;
+const L = { kpiY: 142, kpiH: 104, r2Y: 262, r2H: 262, r3Y: 540, r3H: 224, pad: 28, gap: 16 };
+const kw = (DW - 2 * L.pad - 2 * L.gap) / 3;
+const lineW = 800, barX = L.pad + lineW + L.gap, barW = DW - L.pad - barX;
+const mapW = 560, tabX = L.pad + mapW + L.gap, tabW = DW - L.pad - tabX;
+
+function carteDB(p, x, y, w, h, titre, o = {}) {
+  const G = g({ transform: `translate(${x} ${y})` }, p);
+  el('rect', { x: 0, y: 0, width: w, height: h, rx: 10, fill: '#fff', stroke: o.bord || C.bord, 'stroke-width': o.bw || 1.5 }, G);
+  if (titre) txt(titre, 18, 32, { size: 18, w: 700, fill: C.texte }, G);
+  if (o.flash > 0) el('rect', { x: -3, y: -3, width: w + 6, height: h + 6, rx: 12, fill: 'none', stroke: C.bleu, 'stroke-width': 4, opacity: o.flash }, G);
+  return G;
+}
+// pilule de filtre : « Catégorie » ou « Catégorie: Gizmo » (libellé de l'interface, sans espace avant les deux-points)
+function filtre(p, x, y, nom, val, o = {}) {
+  const ico = 34, f = 19;
+  const wNom = largeur(val ? nom + ':' : nom, f, val ? 400 : 700), wVal = val ? largeur(' ' + val, f, 700) : 0;
+  const w = 18 + ico - 8 + wNom + (val ? largeur(val, f, 700) + 6 : 0) + (val ? 40 : 44);
+  const G = g({ transform: `translate(${x} ${y})` }, p);
+  el('rect', { x: 0, y: 0, width: w, height: 44, rx: 8, fill: o.fond || '#fff', stroke: o.actif ? C.bleu : C.bord, 'stroke-width': o.actif ? 2.5 : 1.5 }, G);
+  // icône : « T » (texte) ou épingle (lieu)
+  if (nom === 'Catégorie') txt('T', 22, 29, { size: 18, w: 700, fill: C.gris, anchor: 'middle' }, G);
+  else { el('path', { d: 'M22 13 a7 7 0 0 1 7 7 c0 5 -7 12 -7 12 s-7 -7 -7 -12 a7 7 0 0 1 7 -7 Z', fill: 'none', stroke: C.gris, 'stroke-width': 2 }, G);
+         el('circle', { cx: 22, cy: 20, r: 2.4, fill: C.gris }, G); }
+  const tx = txt(val ? nom + ':' : nom, 40, 29, { size: f, w: val ? 400 : 700, fill: C.texte }, G);
+  if (val) {
+    txt(val, 40 + wNom + 6, 29, { size: f, w: 700, fill: C.bleu }, G);
+    const cx = w - 20; el('path', { d: `M${cx - 5} 17 L${cx + 5} 27 M${cx + 5} 17 L${cx - 5} 27`, stroke: C.bleu, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, G);
+  } else el('path', { d: `M${w - 27} 19 L${w - 20} 26 L${w - 13} 19`, fill: 'none', stroke: C.texte, 'stroke-width': 2.2, 'stroke-linecap': 'round' }, G);
+  if (o.pulse > 0) el('rect', { x: -4, y: -4, width: w + 8, height: 52, rx: 11, fill: 'none', stroke: C.bleu, 'stroke-width': 3, opacity: o.pulse }, G);
+  return w;
+}
+// tableau de bord complet ; st = état affiché (objet tween), o = réglages d'animation
+function tableau(p, x, y, sc, st, o = {}) {
+  const G = g({ transform: `translate(${x} ${y}) scale(${sc})`, opacity: o.a ?? 1 }, p);
+  el('rect', { x: 0, y: 6, width: DW, height: DH, rx: 18, fill: '#0B2A4A', opacity: 0.06 }, G);
+  el('rect', { x: 0, y: 0, width: DW, height: DH, rx: 18, fill: '#F9FBFC', stroke: '#D6E1EA', 'stroke-width': 2 }, G);
+  let y0 = 0;
+  if (o.edition > 0) {                       // bandeau du mode édition (libellé réel)
+    const E = g({ opacity: o.edition }, G);
+    el('path', { d: `M0 18 a18 18 0 0 1 18 -18 H${DW - 18} a18 18 0 0 1 18 18 V64 H0 Z`, fill: C.bleu }, E);
+    el('path', { d: 'M34 42 L36 35 L48 23 L53 28 L41 40 Z', fill: '#fff' }, E);
+    txt('Vous êtes en train d’éditer ce tableau de bord.', 66, 42, { size: 22, w: 700, fill: '#fff' }, E);
+  }
+  txt('Pilotage commercial', L.pad, 50 + y0, { size: 28, w: 900, fill: C.marine, attrs: { opacity: 1 - (o.edition || 0) } }, G);
+  // filtres
+  let fx = L.pad;
+  [['Catégorie', 'cat'], ['État', 'etat'], ['Ville', 'ville']].forEach(([nom, k]) => {
+    fx += filtre(G, fx, 72, nom, o.filtres?.[k], { pulse: o.pulses?.[k] || 0, actif: o.ouvert === k }) + 12;
+  });
+  // KPI
+  const K = [["Chiffre d'affaires", 0], ['Commandes', 0], ['Panier moyen', 2]];
+  K.forEach(([nom, dec], i) => {
+    const Kc = carteDB(G, L.pad + i * (kw + L.gap), L.kpiY, kw, L.kpiH, null, { flash: o.flash || 0 });
+    txt(fr(st.kpi[i], dec), kw / 2, 56, { size: 40, w: 900, fill: C.texte, anchor: 'middle' }, Kc);
+    txt(nom, kw / 2, 86, { size: 17, w: 700, fill: C.texte, anchor: 'middle' }, Kc);
+  });
+  // courbe par mois
+  const Lc = carteDB(G, L.pad, L.r2Y, lineW, L.r2H, "Chiffre d'affaires par mois", { flash: o.flash || 0 });
+  { const bx = 60, by = 56, bw = lineW - 90, bh = L.r2H - 96, max = Math.max(...st.mois) * 1.12 || 1;
+    for (let k = 0; k <= 4; k++) el('line', { x1: bx, x2: bx + bw, y1: by + bh * k / 4, y2: by + bh * k / 4, stroke: '#EEF2F5', 'stroke-width': 1.5 }, Lc);
+    const pts = st.mois.map((v, m) => [bx + m * bw / 11, by + bh - v / max * bh]);
+    el('path', { d: pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' '), fill: 'none', stroke: C.vert, 'stroke-width': 3.5, 'stroke-linejoin': 'round' }, Lc);
+    pts.forEach(q => el('circle', { cx: q[0], cy: q[1], r: 4.5, fill: '#fff', stroke: C.vert, 'stroke-width': 2.5 }, Lc));
+    ['janv.', 'mars', 'mai', 'juil.', 'sept.', 'nov.'].forEach((m, i) => txt(m + ' 2026', bx + (2 * i + 1) * bw / 11, by + bh + 26, { size: 13, fill: C.gris, anchor: 'middle' }, Lc));
+  }
+  // barres par catégorie (le « sélecteur »)
+  const Bc = carteDB(G, barX, L.r2Y, barW, L.r2H, "Chiffre d'affaires par catégorie", { flash: o.flash || 0, bord: o.selecteur > 0 ? C.bleu : C.bord, bw: o.selecteur > 0 ? 3 : 1.5 });
+  { const bx = 40, by = 56, bw = barW - 70, bh = L.r2H - 100, max = Math.max(...CATS.map(c => catVal(st, c))) * 1.08 || 1;
+    el('line', { x1: bx, x2: bx + bw, y1: by + bh, y2: by + bh, stroke: C.bord, 'stroke-width': 1.5 }, Bc);
+    CATS.forEach((c, i) => {
+      const h = catVal(st, c) / max * bh, w = bw / 4 * 0.7, x0 = bx + i * bw / 4 + bw / 4 * 0.15;
+      const hl = o.choisie ? (c === o.choisie ? 1 : 0.32) : 1;
+      el('rect', { x: x0, y: by + bh - h, width: w, height: h, fill: C.vert, opacity: lerp(1, hl, o.kHl || 0) }, Bc);
+      txt(c, x0 + w / 2, by + bh + 22, { size: 15, fill: C.texte, anchor: 'middle' }, Bc);
+    });
+    o._bar = i => ({ x: x + sc * (barX + bx + i * bw / 4 + bw / 8), y: y + sc * (L.r2Y + by + bh - catVal(st, CATS[i]) / max * bh * 0.5) });
+    if (o.selecteur > 0) {
+      const P = g({ opacity: o.selecteur, transform: `translate(${barW - 150} 12)` }, Bc);
+      el('rect', { x: 0, y: 0, width: 132, height: 30, rx: 15, fill: C.bleu }, P);
+      txt('Sélecteur', 66, 21, { size: 16, w: 900, fill: '#fff', anchor: 'middle' }, P);
+    }
+  }
+  // carte des États (tuiles)
+  const Mc = carteDB(G, L.pad, L.r3Y, mapW, L.r3H, "Chiffre d'affaires par État", { flash: o.flash || 0 });
+  { const ts = 19, gp = 3, ox = (mapW - 11 * (ts + gp)) / 2 + 30, oy = 40, max = Math.max(...Object.values(st.carte));
+    GRILLE.forEach(([e, cx, cy]) => {
+      const x0 = ox + cx * (ts + gp), y0 = oy + cy * (ts + gp), tx = e === 'TX';
+      el('rect', { x: x0, y: y0, width: ts, height: ts, rx: 3, fill: vert(st.carte[e], max) }, Mc);
+      if (tx && o.tx > 0) {
+        el('rect', { x: x0 - 3, y: y0 - 3, width: ts + 6, height: ts + 6, rx: 5, fill: 'none', stroke: C.marine, 'stroke-width': 3, opacity: o.tx }, Mc);
+      }
+    });
+    const [, cx, cy] = GRILLE.find(q => q[0] === 'TX');
+    o._tx = { x: x + sc * (L.pad + ox + cx * (ts + gp) + ts / 2), y: y + sc * (L.r3Y + oy + cy * (ts + gp) + ts / 2) };
+    if (o.tx > 0) txt('TX', ox + cx * (ts + gp) + ts / 2, oy + cy * (ts + gp) + ts + 18, { size: 14, w: 900, fill: C.marine, anchor: 'middle', attrs: { opacity: o.tx } }, Mc);
+    // légende
+    [0, 2, 4, 5].forEach((k, i) => el('circle', { cx: 30, cy: 70 + i * 22, r: 6, fill: VERTS[k] }, Mc));
+  }
+  // meilleurs produits
+  const Tc = carteDB(G, tabX, L.r3Y, tabW, L.r3H, 'Meilleurs produits', { flash: o.flash || 0 });
+  { txt('Produit', 22, 66, { size: 15, w: 700, fill: C.bleu }, Tc); txt("Chiffre d'affaires", tabW - 22, 66, { size: 15, w: 700, fill: C.bleu, anchor: 'end' }, Tc);
+    st.top.slice(0, 3).forEach((r, i) => {
+      const yy = 104 + i * 40;
+      el('line', { x1: 18, x2: tabW - 18, y1: yy - 26, y2: yy - 26, stroke: '#EEF2F5', 'stroke-width': 1.5 }, Tc);
+      txt(r[0], 22, yy, { size: 17, w: 700, fill: C.texte }, Tc);
+      txt(fr(r[1]), tabW - 22, yy, { size: 17, fill: C.texte, anchor: 'end' }, Tc);
+    });
+  }
+  return G;
+}
+// mélange de deux états (les nombres et les courbes glissent ; la liste des produits change à mi-chemin)
+function mix(a, b, u) {
+  if (u <= 0) return a; if (u >= 1) return b;
+  const cat = CATS.map(c => [c, lerp(catVal(a, c), catVal(b, c), u)]);
+  const carte = {}; new Set([...Object.keys(a.carte), ...Object.keys(b.carte)]).forEach(e => carte[e] = lerp(a.carte[e] || 0, b.carte[e] || 0, u));
+  return { kpi: a.kpi.map((v, i) => lerp(v, b.kpi[i], u)), mois: a.mois.map((v, i) => lerp(v, b.mois[i], u)), cat, carte, top: u < 0.5 ? a.top : b.top };
+}
+
+// ---------------------------------------------------------------- éléments communs
+function pastille(p, x, y, s, o = {}) {           // pilule avec coche (style de la série)
+  const a = o.a ?? 1; if (a <= 0) return;
+  const sc = o.sc ?? 1, f = o.size || 24, w = largeur(s, f, 700) + (o.coche === false ? 44 : 84), h = f * 2;
+  const G = g({ opacity: a, transform: `translate(${x} ${y}) scale(${sc})` }, p);
+  el('rect', { x: 0, y: -h / 2, width: w, height: h, rx: h / 2, fill: o.fond || '#fff', stroke: o.bord || C.vert, 'stroke-width': 3 }, G);
+  let tx = 22;
+  if (o.coche !== false) {
+    el('circle', { cx: 36, cy: 0, r: 15, fill: o.bord || C.vert }, G);
+    if (o.croix) el('path', { d: 'M30 -6 L42 6 M42 -6 L30 6', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round' }, G);
+    else el('path', { d: 'M28 0 L34 6 L45 -6', fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G);
+    tx = 64;
+  }
+  txt(s, tx, f * 0.36, { size: f, w: 700, fill: o.fill || C.marine }, G);
+  return w;
+}
+function curseur(p, x, y, a = 1, clic = -1) {      // main (comme dans les démos) + onde de clic
+  if (a <= 0) return;
+  const G = g({ opacity: a, transform: `translate(${x} ${y})` }, p);
+  if (clic >= 0 && clic <= 1) {
+    el('circle', { cx: 0, cy: 0, r: 10 + 34 * ease(clic), fill: 'none', stroke: C.bleu, 'stroke-width': 4, opacity: 1 - clic }, G);
+  }
+  const H = g({ transform: `translate(-8 -2) scale(${clic >= 0 && clic < 0.25 ? 0.9 : 1})` }, G);
+  el('path', { d: 'M8 2 C8 -2 14 -2 14 2 V14 C14 10 20 10 20 14 V16 C20 12 26 12 26 16 V18 C26 14 32 14 32 18 V30 C32 38 27 44 20 44 H16 C10 44 7 40 4 35 L-2 25 C-4 21 1 18 4 21 L8 26 Z',
+    fill: '#fff', stroke: '#1B1F24', 'stroke-width': 2.4, 'stroke-linejoin': 'round' }, H);
+}
+function personne(p, x, y, s, col) {
+  el('circle', { cx: x, cy: y - 16 * s, r: 13 * s, fill: col }, p);
+  el('path', { d: `M${x - 24 * s} ${y + 26 * s} Q${x - 24 * s} ${y + 2 * s} ${x} ${y + 2 * s} Q${x + 24 * s} ${y + 2 * s} ${x + 24 * s} ${y + 26 * s} Z`, fill: col }, p);
+}
+// liste déroulante de ville (comme le sélecteur de valeur du filtre)
+function liste(p, x, y, w, items, o = {}) {
+  const G = g({ transform: `translate(${x} ${y})`, opacity: o.a ?? 1 }, p);
+  const h = o.h || 420;
+  el('rect', { x: 0, y: 6, width: w, height: h, rx: 14, fill: '#0B2A4A', opacity: 0.08 }, G);
+  el('rect', { x: 0, y: 0, width: w, height: h, rx: 14, fill: '#fff', stroke: o.bord || C.bord, 'stroke-width': o.bw || 2 }, G);
+  el('rect', { x: 20, y: 20, width: w - 40, height: 50, rx: 8, fill: '#fff', stroke: C.bleu, 'stroke-width': 2 }, G);
+  txt('a', 38, 53, { size: 22, fill: C.texte }, G);
+  el('line', { x1: 52, x2: 52, y1: 32, y2: 58, stroke: C.texte, 'stroke-width': 1.5 }, G);
+  const cp = el('clipPath', { id: 'cl' + Math.round(x) }, G); el('rect', { x: 0, y: 82, width: w, height: h - 140 }, cp);
+  const Lg = g({ 'clip-path': `url(#cl${Math.round(x)})` }, G);
+  const dec = o.defile || 0;
+  items.forEach((it, i) => {
+    const yy = 118 + i * 44 - dec; if (yy < 60 || yy > h + 40) return;
+    const k = o.apparition ? clamp(o.apparition * items.length - i) : 1;
+    const I = g({ opacity: k }, Lg);
+    if (o.choisi === it) el('rect', { x: 14, y: yy - 30, width: w - 28, height: 42, rx: 8, fill: o.choisiCol || '#EEF6FD' }, I);
+    txt(it, 38, yy, { size: 22, w: o.choisi === it ? 700 : 400, fill: o.choisi === it ? (o.choisiTxt || C.bleuF) : C.texte }, I);
+  });
+  el('line', { x1: 0, x2: w, y1: h - 58, y2: h - 58, stroke: '#EEF2F5', 'stroke-width': 2 }, G);
+  if (o.pied) txt(o.pied, w / 2, h - 22, { size: 22, w: 900, fill: o.piedCol || C.texte, anchor: 'middle' }, G);
+  return G;
+}
+
+// ---------------------------------------------------------------- scène
+const S = document.getElementById('s');
+const T = window.T || { o1: 0.9, o2: 9.7, o3: 17.54, o4: 24.46, fin_voix: 30.07, fin: 31.32, mots: {} };
+const W = T.mots || {};
+const m = (k, d) => W[k] ?? d;
+const DX = 250, DY = 262;                                 // position du tableau de bord plein (échelle 1)
+const TOUS = ['Widget', 'Gadget', 'Gizmo', 'Doohickey'];
+const VILLES_TOUTES = ['Abbeville', 'Aberdeen', 'Abilene', 'Abiquiu', 'Ackworth', 'Adams', 'Adamstown', 'Addison', 'Adena', 'Adrian',
+  'Agua Dulce', 'Aguilar', 'Akron', 'Alamo', 'Albany', 'Albion', 'Alden', 'Alexandria', 'Alma', 'Alpine', 'Alto', 'Amarillo',
+  'Amherst', 'Anaheim', 'Anderson', 'Andover', 'Angleton', 'Ann Arbor', 'Anson', 'Arcadia', 'Arlington', 'Ashland', 'Athens',
+  'Atlanta', 'Auburn', 'Augusta', 'Aurora', 'Austin'];
+const VILLES_TX = ['Abilene', 'Agua Dulce', 'Alpine', 'Alto', 'Amarillo', 'Andrews', 'Angleton', 'Austin'];
+
+window.render = function (t) {
+  S.innerHTML = ''; _mes = null;
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: C.fond });
+  const def = el('defs'); const rg = el('radialGradient', { id: 'h', cx: '70%', cy: '45%', r: '70%' }, def);
+  el('stop', { offset: '0', 'stop-color': '#F4F9FC' }, rg); el('stop', { offset: '1', 'stop-color': C.fond }, rg);
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#h)' });
+  el('image', { href: 'logo_points.png', x: 86, y: 76, width: 120, height: 130 });
+
+  // ---- en-tête : sur-titre + titre d'étape (fondu enchaîné) + fil 1-2-+ (comme les diapositives)
+  const H = g({ opacity: tw(t, 0.1, 0.6) });
+  txt('Pourquoi rendre un tableau de bord interactif ?', 250, 118, { size: 34, w: 700, fill: C.bleu }, H);
+  const titres = [[-1, 'Filtrage croisé', 1], [T.o2 - 0.35, 'Filtres liés', 2], [T.o3 - 0.35, 'Réglé une fois, pour tous', 0], [T.o4 - 0.35, 'Bonus : tout appliquer d’un coup', 3]];
+  let etape = 1;
+  titres.forEach(([a, s, k], i) => {
+    const b = i + 1 < titres.length ? titres[i + 1][0] : 1e9;
+    const o = (i === 0 ? 1 : tw(t, a + 0.2, 0.35)) * (1 - tw(t, b - 0.1, 0.25));
+    if (t >= a + 0.2) etape = k;
+    if (o > 0) txt(s, 250, 190, { size: 60, w: 900, fill: C.marine, attrs: { opacity: o } }, H);
+  });
+  { // fil d'étapes en haut à droite : 1 filtrage croisé, 2 filtres liés, + bonus
+    const x0 = 1440, y0 = 150, pas = 100;
+    el('line', { x1: x0, y1: y0, x2: x0 + 2 * pas, y2: y0, stroke: C.pale, 'stroke-width': 6 }, H);
+    ['1', '2', '+'].forEach((s, j) => {
+      const act = etape === j + 1 || etape === 0 && j < 2, fait = etape > j + 1;
+      const cx = x0 + j * pas, r = act ? 30 : 22;
+      el('circle', { cx, cy: y0, r, fill: act ? C.bleu : (fait ? C.pale : '#fff'), stroke: act || fait ? C.bleu : C.pale, 'stroke-width': 4 }, H);
+      txt(s, cx, y0 + (s === '+' ? 11 : 9), { size: act ? 28 : 22, w: 900, fill: act ? '#fff' : (fait ? C.bleu : C.gris), anchor: 'middle' }, H);
+    });
+  }
+
+  // ---- état du tableau de bord au fil du temps
+  const tBar = m('o1_barre', T.o1 + 4.3), tTX = m('o1_filtre', T.o1 + 5.4) + 0.75;
+  const tApp = m('o4_appliqu', T.o4 + 4.9);
+  let st = ETATS.tout;
+  st = mix(st, ETATS.gizmo, tw(t, tBar + 0.35, 0.8));
+  st = mix(st, ETATS.gizmo_tx, tw(t, tTX + 0.35, 0.8));
+  // bonus : on repart du tableau de bord sans filtre, puis « Appliquer » charge Widget + TX d'un coup
+  const kRaz = tw(t, T.o4 - 0.5, 0.5);
+  if (kRaz > 0) st = mix(st, ETATS.tout, kRaz);
+  st = mix(st, ETATS.widget_tx, tw(t, tApp + 0.3, 0.8));
+  const flash = Math.max(...[tBar + 0.3, tTX + 0.3, tApp + 0.25].map(a => tw(t, a, 0.15) * (1 - tw(t, a + 0.25, 0.6))));
+
+  const filtres = {};
+  if (t >= tBar + 0.15 && t < T.o4 - 0.3) filtres.cat = 'Gizmo';
+  if (t >= tTX + 0.15 && t < T.o4 - 0.3) filtres.etat = 'TX';
+  const tW1 = m('o4_plusieurs', T.o4 + 3.2) - 0.1, tW2 = tW1 + 0.75;
+  if (t >= tW1) filtres.cat = 'Widget';
+  if (t >= tW2) filtres.etat = 'TX';
+  const pulses = { cat: Math.max(tw(t, tBar + 0.15, 0.15) * (1 - tw(t, tBar + 0.45, 0.6)), tw(t, tW1, 0.15) * (1 - tw(t, tW1 + 0.3, 0.6))),
+                   etat: Math.max(tw(t, tTX + 0.15, 0.15) * (1 - tw(t, tTX + 0.45, 0.6)), tw(t, tW2, 0.15) * (1 - tw(t, tW2 + 0.3, 0.6))) };
+
+  // ---- placement : plein écran (1, 2 en fond, 4) ; réduit à gauche (3)
+  const k3 = tw(t, T.o3 - 0.3, 0.8) * (1 - tw(t, T.o4 - 0.6, 0.8));
+  const sc = lerp(1, 0.43, k3), x = lerp(DX, 150, k3), y = lerp(DY, 452, k3);
+  const pop = tw(t, 0.15, 0.7, back);
+  const kDim = tw(t, m('o2_cohérents', T.o2 + 2) - 1.4, 0.6) * (1 - tw(t, T.o3 - 0.45, 0.5));
+  const o = { filtres, pulses, flash, a: clamp(pop * 1.5) * lerp(1, 0.14, kDim),
+              selecteur: tw(t, m('o1_sélecteur', T.o1 + 2.4) - 0.1, 0.35) * (1 - tw(t, T.o2 - 0.4, 0.4)),
+              choisie: 'Gizmo', kHl: tw(t, tBar, 0.25) * (1 - tw(t, T.o4 - 0.6, 0.4)),
+              tx: tw(t, m('o1_état', T.o1 + 4.9), 0.3) * (1 - tw(t, T.o4 - 0.6, 0.4)),
+              edition: tw(t, m('o3_édition', T.o3 + 1.9) - 0.15, 0.35) * (1 - tw(t, T.o4 - 0.7, 0.4)) };
+  const sp = lerp(0.9, 1, pop);
+  const xx = x + (1 - sp) * DW * sc / 2, yy = y + (1 - sp) * DH * sc / 2;
+  tableau(S, xx, yy, sc * sp, st, o);
+  if (kDim > 0) el('rect', { x: DX - 10, y: DY - 10, width: DW + 20, height: DH + 20, rx: 22, fill: C.fond, opacity: 0.75 * kDim });
+
+  // ---- scène 1 : le curseur clique sur la barre Gizmo puis sur le Texas
+  { const pB = o._bar(2), pT = o._tx;
+    const a0 = m('o1_sélecteur', T.o1 + 2.4) + 0.2;        // le curseur arrive
+    const kc = tw(t, T.o2 - 0.5, 0.4);
+    let cx, cy;
+    const u1 = tw(t, a0, tBar - a0 - 0.05), u2 = tw(t, tBar + 0.45, tTX - tBar - 0.5);
+    cx = lerp(lerp(1500, pB.x, u1), pT.x, u2); cy = lerp(lerp(900, pB.y, u1), pT.y, u2);
+    const clic = t >= tTX ? (t - tTX) / 0.5 : t >= tBar ? (t - tBar) / 0.5 : -1;
+    if (t > a0 - 0.3 && t < T.o2) curseur(S, cx, cy, tw(t, a0 - 0.3, 0.3) * (1 - kc), clic);
+    // « sans chercher le bon filtre »
+    const kp = tw(t, m('o1_chercher', T.o1 + 7.1) - 0.1, 0.45, back) * (1 - tw(t, T.o2 - 0.5, 0.4));
+    pastille(S, DX + 600, DY + 94, 'Sans chercher le bon filtre', { a: clamp(kp * 2), sc: lerp(0.8, 1, kp), size: 24 });
+    const kq = tw(t, tBar + 0.9, 0.45, back) * (1 - tw(t, T.o2 - 0.5, 0.4));
+    if (kq > 0) { const P = g({ opacity: clamp(kq * 2) }); const pw = pastille(P, DX + 600, DY + 94, 'Toute la page se met à jour', { coche: true, bord: C.bleu, fill: C.bleuF, size: 24, sc: lerp(0.8, 1, kq) });
+      if (kp > 0.05) P.setAttribute('opacity', clamp(kq * 2) * (1 - kp)); }
+  }
+
+  // ---- scène 2 : filtres liés (le tableau de bord passe en fond)
+  { const a1 = m('o2_cohérents', T.o2 + 2) - 0.9, a2 = m('o2_interminable', T.o2 + 5.3) - 0.5, a3 = m('o2_combinaison', T.o2 + 6.4) - 0.1;
+    const ks = 1 - tw(t, T.o3 - 0.45, 0.45);
+    // à droite : filtre lié à « État »
+    const kA = tw(t, a1, 0.55, back) * ks;
+    if (kA > 0) {
+      const G = g({ opacity: clamp(kA * 1.6), transform: `translate(0 ${lerp(30, 0, kA)})` });
+      const x0 = 1010, y0 = 330;
+      txt('Ville, filtre lié à', x0, y0 - 22, { size: 26, w: 900, fill: C.marine }, G);
+      filtre(G, x0 + largeur('Ville, filtre lié à ', 26, 900) + 4, y0 - 54, 'État', 'TX', { actif: true });
+      const kv = tw(t, m('o2_villes', T.o2 + 3) - 0.2, 0.9, x => x);
+      liste(G, x0, y0, 560, VILLES_TX, { h: 470, apparition: kv, bord: C.vert, bw: 3,
+            pied: kv > 0.3 ? '160 villes, toutes au Texas' : '', piedCol: C.vertF });
+      pastille(G, x0 + 40, y0 + 530, 'Que des choix cohérents', { a: clamp(tw(t, a1 + 0.5, 0.4, back) * 2), size: 24 });
+    }
+    // à gauche : sans lien, toutes les villes, et une combinaison vide
+    const kB = tw(t, a2, 0.5, back) * ks;
+    if (kB > 0) {
+      const G = g({ opacity: clamp(kB * 1.6), transform: `translate(0 ${lerp(30, 0, kB)})` });
+      const x0 = 330, y0 = 330;
+      txt('Ville, sans lien', x0, y0 - 22, { size: 26, w: 900, fill: C.gris }, G);
+      const def = Math.min(1, Math.max(0, (t - a2) / 1.6)), choisi = t >= a3;
+      const n = Math.round(lerp(10, 1966, ease(def)));
+      liste(G, x0, y0, 560, VILLES_TOUTES, { h: 470, defile: choisi ? 0 : ease(def) * 1180 * (1 - tw(t, a3 - 0.35, 0.3)), choisi: choisi ? 'Abbeville' : null,
+            choisiCol: '#FDECEC', choisiTxt: '#B23B3B', pied: fr(n) + ' villes, tous États confondus', piedCol: C.gris });
+      // combinaison vide : État TX + Ville Abbeville (Géorgie) -> aucun résultat
+      const kr = tw(t, a3 + 0.15, 0.45, back);
+      if (kr > 0) {
+        const R = g({ opacity: clamp(kr * 2), transform: `translate(${x0 + 300} ${y0 + 175}) scale(${lerp(0.8, 1, kr)})` }, G);
+        el('rect', { x: 0, y: 0, width: 330, height: 150, rx: 14, fill: '#fff', stroke: C.rouge, 'stroke-width': 3 }, R);
+        txt('État: TX · Ville: Abbeville', 165, 44, { size: 19, w: 700, fill: C.texte, anchor: 'middle' }, R);
+        el('rect', { x: 135, y: 62, width: 60, height: 44, rx: 6, fill: 'none', stroke: C.gris, 'stroke-width': 3, 'stroke-dasharray': '7 6' }, R);
+        txt('Aucun résultat', 165, 134, { size: 22, w: 900, fill: '#B23B3B', anchor: 'middle' }, R);
+      }
+      pastille(G, x0 + 40, y0 + 530, 'Liste interminable, combinaison vide', { a: clamp(tw(t, a3 + 0.4, 0.4, back) * 2), size: 24, bord: C.rouge, croix: true });
+    }
+  }
+
+  // ---- scène 3 : réglé une fois (mode édition), pour tous ceux qui le consultent
+  { const ks = tw(t, T.o3 + 0.2, 0.5) * (1 - tw(t, T.o4 - 0.6, 0.4));
+    if (ks > 0) {
+      const G = g({ opacity: ks });
+      // celui qui construit
+      const bx = 410, by = 352;
+      personne(G, 200, 360, 1.5, C.bleu);
+      txt('Celui qui construit', 256, 380, { size: 28, w: 900, fill: C.marine }, G);
+      // réglages cochés, posés une fois
+      const a = m('o3_édition', T.o3 + 1.9);
+      [['Comportement au clic', a + 0.35], ['Filtres liés', a + 0.75]].forEach(([s, tt], i) => {
+        const k = tw(t, tt, 0.4, back);
+        pastille(G, 150 + 34, 830 + i * 72, s, { a: clamp(k * 2), sc: lerp(0.8, 1, k), size: 24, bord: C.bleu });
+      });
+      const ku = tw(t, m('o3_construit', T.o3 + 3.5) - 0.2, 0.4, back);
+      if (ku > 0) { const U = g({ opacity: clamp(ku * 2), transform: `translate(620 371) scale(${lerp(0.7, 1, ku)})` }, G);
+        el('rect', { x: -70, y: -24, width: 140, height: 48, rx: 24, fill: C.orange }, U);
+        txt('Une fois', 0, 9, { size: 24, w: 900, fill: '#fff', anchor: 'middle' }, U); }
+      // flèches vers ceux qui le consultent
+      const tc = m('o3_construit', T.o3 + 3.5) + 1.0;
+      for (let j = 0; j < 5; j++) {
+        const k = tw(t, tc + j * 0.16, 0.5);
+        if (k <= 0) continue;
+        const vx = 1380 + (j % 2) * 210, vy = 330 + j * 132;
+        const x0 = 790, y0 = 620, P = el('path', { d: `M${x0} ${y0} C${x0 + 220} ${y0}, ${vx - 320} ${vy}, ${vx - 110} ${vy}`, fill: 'none', stroke: C.bleu, 'stroke-width': 4, 'stroke-linecap': 'round', opacity: 0.8 }, G);
+        const Lp = P.getTotalLength(); P.setAttribute('stroke-dasharray', `${Lp * k} ${Lp}`);
+        const kv = tw(t, tc + j * 0.16 + 0.35, 0.4, back);
+        if (kv > 0) {
+          const V = g({ opacity: clamp(kv * 2), transform: `translate(${vx} ${vy}) scale(${lerp(0.7, 1, kv)})` }, G);
+          // mini tableau de bord qui répond au clic
+          el('rect', { x: -86, y: -46, width: 172, height: 96, rx: 10, fill: '#fff', stroke: C.bord, 'stroke-width': 2 }, V);
+          [[-70, -30, 44], [-18, -30, 44], [34, -30, 36]].forEach(([a1, b1, w1]) => el('rect', { x: a1, y: b1, width: w1, height: 16, rx: 3, fill: '#EEF2F5' }, V));
+          [0, 1, 2, 3].forEach(i => el('rect', { x: -66 + i * 18, y: 36 - [44, 40, 32, 28][i], width: 12, height: [44, 40, 32, 28][i], fill: C.vert, opacity: i === (j % 4) ? 1 : 0.35 }, V));
+          el('path', { d: 'M10 30 L28 14 L44 22 L66 0', fill: 'none', stroke: C.vert, 'stroke-width': 3 }, V);
+          personne(V, -128, 6, 0.95, '#8FA3B8');
+        }
+      }
+      const kl = tw(t, m('o3_consultent', T.o3 + 5.8) - 0.6, 0.4);
+      if (kl > 0) txt('Ceux qui le consultent', 1500, 1010, { size: 22, w: 900, fill: C.marine, anchor: 'middle', attrs: { opacity: kl } }, G);
+    }
+  }
+
+  // ---- scène 4 (bonus) : application automatique désactivée, 2 filtres modifiés, « Appliquer »
+  { const ks = tw(t, T.o4 + 0.1, 0.4);
+    if (ks > 0) {
+      const G = g({ opacity: ks });
+      // réglage : Paramètres du tableau de bord > Appliquer automatiquement les filtres (désactivé)
+      const x0 = DX + DW - 576, y0 = DY + 12;
+      const P = g({ transform: `translate(${x0} ${y0})` }, G);
+      el('rect', { x: 0, y: 0, width: 548, height: 64, rx: 12, fill: '#fff', stroke: C.bord, 'stroke-width': 2 }, P);
+      txt('Appliquer automatiquement les filtres', 22, 40, { size: 20, w: 700, fill: C.texte }, P);
+      const ko = tw(t, T.o4 + 0.9, 0.35);
+      el('rect', { x: 470, y: 18, width: 56, height: 28, rx: 14, fill: ko < 0.5 ? C.bleu : '#C9D2DB' }, P);
+      el('circle', { cx: lerp(512, 484, ko), cy: 32, r: 11, fill: '#fff' }, P);
+      // bandeau « N filtres modifiés / Appliquer / Annuler » (libellé réel)
+      const nb = t >= tW2 ? 2 : t >= tW1 ? 1 : 0;
+      const kb = tw(t, tW1 + 0.1, 0.3, back) * (1 - tw(t, tApp + 0.25, 0.3));
+      if (nb && kb > 0) {
+        const bw = 470, bx = DX + DW / 2 - bw / 2, by = DY + DH - 90;
+        const Bn = g({ opacity: clamp(kb * 2), transform: `translate(${bx} ${by + 20 * (1 - kb)})` }, G);
+        el('rect', { x: 0, y: 0, width: bw, height: 66, rx: 12, fill: '#2E353B' }, Bn);
+        txt(nb === 1 ? '1 filtre modifié' : '2 filtres modifiés', 26, 42, { size: 22, w: 400, fill: '#fff' }, Bn);
+        el('rect', { x: 238, y: 13, width: 112, height: 40, rx: 7, fill: '#fff' }, Bn);
+        txt('Appliquer', 294, 40, { size: 19, w: 700, fill: C.texte, anchor: 'middle' }, Bn);
+        el('rect', { x: 362, y: 13, width: 92, height: 40, rx: 7, fill: '#3E464D', stroke: '#6B747C', 'stroke-width': 1.5 }, Bn);
+        txt('Annuler', 408, 40, { size: 19, w: 700, fill: '#fff', anchor: 'middle' }, Bn);
+        o._app = { x: bx + 294, y: by + 33 };
+      }
+      // « en attente » : tant qu'on n'a pas appliqué, les cartes ne bougent pas
+      const kw2 = tw(t, tW1 + 0.2, 0.3) * (1 - tw(t, tApp, 0.2));
+      if (kw2 > 0) pastille(G, DX + 600, DY + 94, 'Rien ne se recharge encore', { a: kw2, size: 24, bord: C.gris, coche: false, fill: C.gris });
+      const ka = tw(t, tApp + 0.45, 0.4, back);
+      pastille(G, DX + 600, DY + 94, 'Tout s’applique d’un coup', { a: clamp(ka * 2), sc: lerp(0.8, 1, ka), size: 24 });
+      // curseur : filtres puis « Appliquer »
+      const appX = DX + DW / 2 - 470 / 2 + 294, appY = DY + DH - 90 + 33;
+      const fC = { x: DX + L.pad + 110, y: DY + 94 }, fE = { x: DX + L.pad + 300, y: DY + 94 };
+      const a0 = tW1 - 0.6;
+      if (t > a0 && t < T.fin + 1) {
+        const u1 = tw(t, a0, 0.5), u2 = tw(t, tW1 + 0.15, tW2 - tW1 - 0.3), u3 = tw(t, tW2 + 0.2, tApp - tW2 - 0.3);
+        const cx = lerp(lerp(lerp(1300, fC.x, u1), fE.x, u2), appX, u3), cy = lerp(lerp(lerp(700, fC.y, u1), fE.y, u2), appY, u3);
+        const clic = t >= tApp ? (t - tApp) / 0.5 : t >= tW2 ? (t - tW2) / 0.5 : t >= tW1 ? (t - tW1) / 0.5 : -1;
+        curseur(S, cx, cy, tw(t, a0, 0.3) * (1 - tw(t, tApp + 0.9, 0.4)), clic);
+      }
+    }
+  }
+};
+window.render(0);
+</script></body></html>

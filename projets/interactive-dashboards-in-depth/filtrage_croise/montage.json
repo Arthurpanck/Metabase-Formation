@@ -1,0 +1,288 @@
+{
+ "sortie": "projets/interactive-dashboards-in-depth/filtrage_croise/video_non_habillee_brute.mp4",
+ "fin_apres_voix": 0.5,
+ "segments": [
+  {
+   "id": "ouv01",
+   "source": "travail/filtrage/ouverture.mp4",
+   "debut": 0,
+   "fin": 31.32,
+   "son": false,
+   "fondu": 0
+  },
+  {
+   "id": "img02",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p1_tete.png",
+   "duree": 3.35,
+   "fondu": 0.4
+  },
+  {
+   "id": "img03",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p1_aquoi.png",
+   "duree": 4.5,
+   "fondu": 0.3
+  },
+  {
+   "id": "img04",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p1_quand.png",
+   "duree": 3.1,
+   "fondu": 0.3
+  },
+  {
+   "id": "img05",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p1_ou.png",
+   "duree": 5.06,
+   "fondu": 0.3
+  },
+  {
+   "id": "d206",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 124.15,
+   "fin": 186.45,
+   "son": true,
+   "fondu": 0.4,
+   "son_avant": 0.35,
+   "geler_apres": 6.2
+  },
+  {
+   "id": "d2etats07",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 187.0,
+   "fin": 189.1,
+   "son": false,
+   "fondu": 0.3,
+   "geler_apres": 0.5
+  },
+  {
+   "id": "d2etats_b08",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 189.95,
+   "fin": 193.6,
+   "son": false,
+   "fondu": 0,
+   "geler_apres": 0.5400000000000009
+  },
+  {
+   "id": "img09",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p2_tete.png",
+   "duree": 3.12,
+   "fondu": 0.4
+  },
+  {
+   "id": "img10",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p2_aquoi.png",
+   "duree": 4.22,
+   "fondu": 0.3
+  },
+  {
+   "id": "img11",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p2_quand.png",
+   "duree": 3.1,
+   "fondu": 0.3
+  },
+  {
+   "id": "img12",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_p2_ou.png",
+   "duree": 4.36,
+   "fondu": 0.3
+  },
+  {
+   "id": "d313",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 212.55,
+   "fin": 271.6,
+   "son": true,
+   "fondu": 0.4,
+   "son_avant": 0.3,
+   "geler_apres": 6.85
+  },
+  {
+   "id": "img14",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_bonus_tete.png",
+   "duree": 4.98,
+   "fondu": 0.4
+  },
+  {
+   "id": "img15",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_bonus_aquoi.png",
+   "duree": 3.3,
+   "fondu": 0.3
+  },
+  {
+   "id": "img16",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_bonus_quand.png",
+   "duree": 7.6,
+   "fondu": 0.3
+  },
+  {
+   "id": "d617",
+   "source": "travail/en_deux/livree.mp4",
+   "debut": 432.35,
+   "fin": 458.7,
+   "son": true,
+   "fondu": 0.4,
+   "son_avant": 0.25,
+   "geler_apres": 5.7
+  },
+  {
+   "id": "img18",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_0.png",
+   "duree": 2.38,
+   "fondu": 0.4
+  },
+  {
+   "id": "img19",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_1.png",
+   "duree": 1.3,
+   "fondu": 0.3
+  },
+  {
+   "id": "img20",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_2.png",
+   "duree": 4.63,
+   "fondu": 0.3
+  },
+  {
+   "id": "img21",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_3.png",
+   "duree": 3.2,
+   "fondu": 0.3
+  },
+  {
+   "id": "img22",
+   "image": "projets/interactive-dashboards-in-depth/filtrage_croise/diapos/f_resume_suite.png",
+   "duree": 11.15,
+   "fondu": 0.3
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/filtrage/clips/n_o1.wav",
+   "segment": "ouv01",
+   "t": 0.9,
+   "gain": 1.06
+  },
+  {
+   "clip": "travail/filtrage/clips/n_o2.wav",
+   "segment": "ouv01",
+   "t": 9.7,
+   "gain": 1.06
+  },
+  {
+   "clip": "travail/filtrage/clips/n_o3.wav",
+   "segment": "ouv01",
+   "t": 17.54,
+   "gain": 1.06
+  },
+  {
+   "clip": "travail/filtrage/clips/n_o4.wav",
+   "segment": "ouv01",
+   "t": 24.46,
+   "gain": 1.06
+  },
+  {
+   "clip": "travail/filtrage/clips/f1num.wav",
+   "segment": "img02",
+   "t": 0.65
+  },
+  {
+   "clip": "travail/filtrage/clips/p2q.wav",
+   "segment": "img02",
+   "t": 1.745
+  },
+  {
+   "clip": "travail/filtrage/clips/bon2.wav",
+   "segment": "d206",
+   "t": 62.65
+  },
+  {
+   "clip": "travail/filtrage/clips/n_v1_etats.wav",
+   "segment": "d2etats07",
+   "t": 0.4
+  },
+  {
+   "clip": "travail/filtrage/clips/f2num.wav",
+   "segment": "img09",
+   "t": 0.65
+  },
+  {
+   "clip": "travail/filtrage/clips/p3q.wav",
+   "segment": "img09",
+   "t": 1.865
+  },
+  {
+   "clip": "travail/filtrage/clips/bon3.wav",
+   "segment": "d313",
+   "t": 59.4
+  },
+  {
+   "clip": "travail/filtrage/clips/n_v1_bonus.wav",
+   "segment": "img14",
+   "t": 0.65
+  },
+  {
+   "clip": "travail/filtrage/clips/b6.wav",
+   "segment": "img14",
+   "t": 2.53
+  },
+  {
+   "clip": "travail/filtrage/clips/b6q.wav",
+   "segment": "img14",
+   "t": 7.48
+  },
+  {
+   "clip": "travail/filtrage/clips/bon6.wav",
+   "segment": "d617",
+   "t": 26.7
+  },
+  {
+   "clip": "travail/filtrage/clips/res1a.wav",
+   "segment": "img18",
+   "t": 0.45
+  },
+  {
+   "clip": "travail/filtrage/clips/res1b.wav",
+   "segment": "img18",
+   "t": 1.755
+  },
+  {
+   "clip": "travail/filtrage/clips/res2.wav",
+   "segment": "img18",
+   "t": 7.06
+  },
+  {
+   "clip": "travail/filtrage/clips/n_suite.wav",
+   "segment": "img18",
+   "t": 10.41,
+   "gain": 1.06
+  },
+  {
+   "clip": "travail/filtrage/clips/fin.wav",
+   "segment": "img18",
+   "t": 17.11
+  }
+ ],
+ "superpositions": [
+  {
+   "image": "projets/interactive-dashboards-in-depth/cartes/p2_bon.png",
+   "segment": "d206",
+   "debut": 62.35,
+   "fin": 68.45,
+   "fondu": 0.3
+  },
+  {
+   "image": "projets/interactive-dashboards-in-depth/cartes/p3_bon.png",
+   "segment": "d313",
+   "debut": 59.1,
+   "fin": 65.85,
+   "fondu": 0.3
+  },
+  {
+   "image": "projets/interactive-dashboards-in-depth/cartes/p6_bon.png",
+   "segment": "d617",
+   "debut": 26.4,
+   "fin": 32.0,
+   "fondu": 0.3
+  }
+ ]
+}
