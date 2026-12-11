@@ -45,6 +45,8 @@ for r in sorted([r for r in R if r.get('mot')], key=lambda r: r['reel']):
     ajout.setdefault(n, []).append((k, sil))
     if k == 0:
         prev = ordre[ordre.index(n) - 1]
+        if PLUS.get(prev, 0) + sil > 3.0:   # au-delà, la chaîne de gestes part sans doute du début de la réplique : rallonger ne sert à rien
+            print(f'     -> NON CONVERGENT (pause après {prev} déjà de {PLUS.get(prev, 0):.2f} s) : avancer la chaîne de gestes'); continue
         PLUS[prev] = round(PLUS.get(prev, 0) + sil, 2); print(f'     -> pause après {prev} + {sil:.2f}')
     else:
         tc = round(clip_t(n, (mots[k - 1][2] + mots[k][1]) / 2), 3)

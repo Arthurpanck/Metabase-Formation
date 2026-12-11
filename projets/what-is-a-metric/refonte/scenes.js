@@ -264,7 +264,7 @@ module.exports = (M) => {
       await hoverAt(Math.max(A(19, /filtre/), t19 + 1.2), page.getByText('Ajoutez des filtres pour affiner votre réponse').first(), { mot: [19, /filtre/] });
       // 20 : nom et sauvegarde
       // fenêtre ouverte à la fin de la 19 : « Nommez-la » tombe sur le champ du nom (écart 1,6 s sinon)
-      await clickAt(Math.max(DERN + 0.6, T(20, -0.5)), bouton('Sauvegarder').first());
+      await clickAt(Math.max(DERN + 0.6, T(20, -1.2)), bouton('Sauvegarder').first());
       const nom = fen().getByRole('textbox', { name: 'Nom' }); await nom.waitFor({ timeout: 10000 });
       await ancrePeinte(DERN + 0.3);
       await clickAt(A(20, /nommez/), nom, { mot: [20, /nommez/] });
@@ -286,7 +286,7 @@ module.exports = (M) => {
       await clickAt(A(22, /disposition/, 0.2), bouton(/Nouveau/).first());
       const q = page.getByRole('menuitem', { name: /Question/ }).first();
       await q.waitFor({ timeout: 10000 });
-      await clickAt(A(22, /question/, 0), q, { mot: [22, /question/] });
+      await clickAt(DERN + 0.6, q);   // sélecteur ouvert pendant « Nouvelle question » : seul « Commandes » attend son mot
       await page.getByText('Sample Database', { exact: true }).first().waitFor({ timeout: 20000 });
       await clickAt(DERN + 0.5, page.getByText('Sample Database', { exact: true }).filter({ visible: true }).first());
       await clickAt(A(22, /commande/, 0.6), page.getByText('Commandes', { exact: true }).filter({ visible: true }).last(), { mot: [22, /commande/] });

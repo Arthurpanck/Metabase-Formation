@@ -204,7 +204,7 @@
    "partie": "taux",
    "image": "demo:taux",
    "reprise": false,
-   "pause": 7.4799999999999995,
+   "pause": 3.2,
    "texte_en": "The condition is part of the formula: no filter needed.",
    "texte": "La condition fait partie de la formule : pas besoin de filtre.",
    "t": 102.09,
@@ -218,8 +218,8 @@
    "pause": 1.8399999999999999,
    "texte_en": "Name it Discounted order rate, and save.",
    "texte": "Nommez-la « Taux de commandes remisées », et sauvegardez.",
-   "t": 113.07,
-   "fin": 117.7
+   "t": 108.79,
+   "fin": 113.42
   },
   {
    "id": 21,
@@ -229,8 +229,8 @@
    "pause": 0.6,
    "texte_en": "A little over ten percent of orders.",
    "texte": "Un peu plus de dix pour cent des commandes.",
-   "t": 119.54,
-   "fin": 121.46
+   "t": 115.26,
+   "fin": 117.18
   },
   {
    "id": 22,
@@ -240,8 +240,8 @@
    "pause": 1.97,
    "texte_en": "These metrics are now available to everyone. Start a new question on Orders.",
    "texte": "Elles sont à la disposition de tous. Nouvelle question, sur « Commandes ».",
-   "t": 122.66,
-   "fin": 128.55
+   "t": 118.38,
+   "fin": 122.77
   },
   {
    "id": 23,
@@ -251,8 +251,8 @@
    "pause": 1.43,
    "texte_en": "In Summarize, under Metrics: there it is!",
    "texte": "Dans « Résumer », sous « Métriques » : la voilà !",
-   "t": 130.52,
-   "fin": 133.03
+   "t": 124.74,
+   "fin": 127.25
   },
   {
    "id": 24,
@@ -262,8 +262,8 @@
    "pause": 0.8,
    "texte_en": "It works like a basic function, without rewriting the calculation.",
    "texte": "Elle s'utilise comme une fonction de base, sans réécrire le calcul.",
-   "t": 134.46,
-   "fin": 137.78
+   "t": 128.68,
+   "fin": 132.0
   },
   {
    "id": 25,
@@ -273,8 +273,8 @@
    "pause": 1.9300000000000002,
    "texte_en": "Now let's break it down, that is, split it along an axis. First, by month: a line.",
    "texte": "Ventilons-la, c'est-à-dire découpons-la selon un axe. D'abord par mois : une courbe.",
-   "t": 139.18,
-   "fin": 145.15
+   "t": 133.4,
+   "fin": 139.37
   },
   {
    "id": 26,
@@ -284,8 +284,8 @@
    "pause": 2.5,
    "texte_en": "By product category? Simply change the grouping.",
    "texte": "Par catégorie de produit ? Changez simplement le regroupement.",
-   "t": 147.08,
-   "fin": 151.53
+   "t": 141.3,
+   "fin": 145.75
   },
   {
    "id": 27,
@@ -295,8 +295,8 @@
    "pause": 2.73,
    "texte_en": "By region: the customer's state.",
    "texte": "Par région : l'État du client.",
-   "t": 154.03,
-   "fin": 156.27
+   "t": 148.25,
+   "fin": 150.49
   },
   {
    "id": 28,
@@ -306,8 +306,8 @@
    "pause": 5.01,
    "texte_en": "And two axes at once: each month, by category.",
    "texte": "Et deux axes à la fois : chaque mois, par catégorie.",
-   "t": 159.0,
-   "fin": 162.96
+   "t": 153.22,
+   "fin": 157.18
   },
   {
    "id": 29,
@@ -317,8 +317,8 @@
    "pause": 3.5,
    "texte_en": "Add the discounted order rate: two metrics, side by side, by category.",
    "texte": "Ajoutez le taux de commandes remisées : deux métriques, côte à côte, par catégorie.",
-   "t": 167.97,
-   "fin": 173.38
+   "t": 162.19,
+   "fin": 167.6
   },
   {
    "id": 47,
@@ -328,8 +328,8 @@
    "pause": 4.08,
    "texte_en": "Remember Widget's revenue: we'll come back to it.",
    "texte": "Retenez le chiffre d'affaires de Widget : on y reviendra.",
-   "t": 176.88,
-   "fin": 179.8
+   "t": 171.1,
+   "fin": 174.02
   },
   {
    "id": 30,
@@ -339,8 +339,8 @@
    "pause": 3.04,
    "texte_en": "Save the question: it points to the metrics, without copying their calculation.",
    "texte": "Sauvegardez la question : elle pointe vers les métriques, sans recopier leur calcul.",
-   "t": 183.88,
-   "fin": 188.5
+   "t": 178.1,
+   "fin": 182.72
   },
   {
    "id": 31,
@@ -350,8 +350,8 @@
    "pause": 2.9,
    "texte_en": "Another way to break it down: from the metric's page.",
    "texte": "Autre façon de la ventiler : depuis la page de la métrique.",
-   "t": 192.14,
-   "fin": 195.7
+   "t": 186.36,
+   "fin": 189.92
   },
   {
    "id": 32,
@@ -361,8 +361,8 @@
    "pause": 4.08,
    "texte_en": "In Dimensions, choose the axes on offer: category, the customer's state.",
    "texte": "Dans « Dimensions », choisissez les axes proposés : la catégorie, l'État du client.",
-   "t": 198.6,
-   "fin": 203.74
+   "t": 192.82,
+   "fin": 197.96
   },
   {
    "id": 33,
@@ -372,8 +372,8 @@
    "pause": 1.08,
    "texte_en": "Then click Explore.",
    "texte": "Puis cliquez sur « Explorer ».",
-   "t": 207.82,
-   "fin": 209.8
+   "t": 202.04,
+   "fin": 204.02
   },
   {
    "id": 34,
@@ -383,8 +383,8 @@
    "pause": 1.51,
    "texte_en": "Switch axes in one click: by category… by state…",
    "texte": "Changez d'axe en un clic : par catégorie… par État…",
-   "t": 210.88,
-   "fin": 215.28
+   "t": 205.1,
+   "fin": 209.5
   },
   {
    "id": 35,
@@ -394,8 +394,8 @@
    "pause": 1.4100000000000001,
    "texte_en": "…or add a second dimension: each month, by category.",
    "texte": "…ou ajoutez une deuxième dimension : chaque mois, par catégorie.",
-   "t": 216.79,
-   "fin": 221.27
+   "t": 211.01,
+   "fin": 215.49
   },
   {
    "id": 36,
@@ -405,8 +405,8 @@
    "pause": 1.0,
    "texte_en": "From every angle, it's always the same official number.",
    "texte": "Sous tous les angles, c'est toujours le même chiffre officiel.",
-   "t": 222.68,
-   "fin": 225.76
+   "t": 216.9,
+   "fin": 219.98
   },
   {
    "id": 37,
@@ -416,8 +416,8 @@
    "pause": 1.0,
    "texte_en": "One day, finance decides: revenue is now counted before taxes and discounts, on Subtotal.",
    "texte": "Un jour, la finance tranche : le chiffre d'affaires se compte hors taxes, avant remises, sur le « Sous-total ».",
-   "t": 227.36,
-   "fin": 234.0
+   "t": 221.58,
+   "fin": 228.22
   },
   {
    "id": 38,
@@ -427,8 +427,8 @@
    "pause": 4.95,
    "texte_en": "Definition tab: replace Total with Subtotal, and save.",
    "texte": "Onglet « Définition » : remplacez « Total » par « Sous-total », et sauvegardez.",
-   "t": 235.0,
-   "fin": 240.84
+   "t": 229.22,
+   "fin": 235.06
   },
   {
    "id": 39,
@@ -438,8 +438,8 @@
    "pause": 5.68,
    "texte_en": "Update the description too.",
    "texte": "Mettez aussi la description à jour.",
-   "t": 245.79,
-   "fin": 247.43
+   "t": 240.01,
+   "fin": 241.65
   },
   {
    "id": 40,
@@ -449,8 +449,8 @@
    "pause": 0.6,
    "texte_en": "Reopen the question: it has already followed. One change, and everything is up to date.",
    "texte": "Rouvrez la question : elle a déjà suivi. Une seule modification, et tout est à jour.",
-   "t": 253.11,
-   "fin": 259.23
+   "t": 247.33,
+   "fin": 253.45
   },
   {
    "id": 41,
@@ -460,8 +460,8 @@
    "pause": 0.6,
    "texte_en": "Four good practices. A clear name, understood by everyone.",
    "texte": "Quatre bonnes pratiques. Un nom clair, compris par tous.",
-   "t": 260.43,
-   "fin": 264.13
+   "t": 254.65,
+   "fin": 258.35
   },
   {
    "id": 42,
@@ -471,8 +471,8 @@
    "pause": 0.6,
    "texte_en": "A description: what is counted, and what is not.",
    "texte": "Une description : ce qui est compté, et ce qui ne l'est pas.",
-   "t": 264.73,
-   "fin": 268.45
+   "t": 258.95,
+   "fin": 262.67
   },
   {
    "id": 43,
@@ -482,8 +482,8 @@
    "pause": 0.6,
    "texte_en": "A shared collection, where everyone can find it.",
    "texte": "Une collection partagée, où chacun la trouve.",
-   "t": 269.05,
-   "fin": 271.66
+   "t": 263.27,
+   "fin": 265.88
   },
   {
    "id": 44,
@@ -493,8 +493,8 @@
    "pause": 1.0,
    "texte_en": "And a check before sharing it: compare it with a number you know.",
    "texte": "Et une vérification avant de la diffuser : comparez-la à un chiffre que vous connaissez.",
-   "t": 272.26,
-   "fin": 277.13
+   "t": 266.48,
+   "fin": 271.35
   },
   {
    "id": 45,
@@ -504,8 +504,8 @@
    "pause": 0.6,
    "texte_en": "In short: a metric is an official calculation, defined once.",
    "texte": "En résumé : une métrique, c'est un calcul officiel, défini une fois.",
-   "t": 278.73,
-   "fin": 283.67
+   "t": 272.95,
+   "fin": 277.89
   },
   {
    "id": 46,
@@ -515,8 +515,8 @@
    "pause": 0.5,
    "texte_en": "You find it in Summarize, break it down every way, and one change follows everywhere.",
    "texte": "On la retrouve dans « Résumer », on la ventile dans tous les sens, et une modification suit partout.",
-   "t": 284.27,
-   "fin": 289.85
+   "t": 278.49,
+   "fin": 284.07
   }
  ]
 }
