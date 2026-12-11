@@ -15,6 +15,9 @@ montage.json = {
      "fondu": 0.4,                     # fondu enchaîné avec le segment précédent (s) ; 0 ou absent = coupe franche
      "geler_avant": 0.12, "geler_apres": 0.5,   # tenir la première / la dernière image (s)
      "son_gel": true,                  # le son d'origine continue pendant geler_apres (fin de phrase sur l'image figée)
+     "son_avant": 0.3,                 # le son du passage commence 0,3 s AVANT sa première image (pris dans la source
+                                       # avant `debut`, posé sur la fin du segment précédent) : quand la parole démarre
+                                       # pendant un fondu qu'on ne veut pas montrer (diapositive d'origine qui s'efface)
      "zooms": [[2.0, 2.4, 5.0, 5.4, 1275, 750, 1.6]],  # [entrée début, fin, sortie début, fin, cx, cy (px 1920x1080), facteur]
      "recadrage": [x, y, w, h],        # facultatif : partie de la source à garder (px de la source) avant mise à 1920x1080
      "masques": [{"debut": 0, "fin": 1.5, "rect": [238, 893, 176, 50], "ref_y": 890}],   # notification effacée (fond uni)
@@ -32,6 +35,9 @@ import json, os, subprocess, sys, tempfile
 import numpy as np
 
 SR, FPS, W, H = 48000, 30, 1920, 1080
+# conversions YUV <-> BGR exactes : avec les drapeaux swscale par défaut, l'aller-retour du prérendu assombrissait
+# l'image d'≈ 2 niveaux (fond 239 -> 237) par rapport aux passages non retouchés (RETEX, ajout de 4 démos de filtres)
+SWS = ['-sws_flags', 'accurate_rnd+full_chroma_int']
 RACINE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 
 
@@ -143,11 +149,11 @@ def prerendre(seg, dst):
                          'csv=p=0', src).stdout.decode().strip().split(','))
     if 'recadrage' in seg: iw, ih = seg['recadrage'][2], seg['recadrage'][3]
     sw, sh_ = (iw, ih) if (seg.get('zooms') and iw > W) else (W, H)
-    vf.append(f'scale={sw}:{sh_}:flags=lanczos')
+    vf.append(f'scale={sw}:{sh_}:flags=lanczos+accurate_rnd+full_chroma_int')
     dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{d0:.3f}', '-i', src, '-t', f'{d1 - d0:.3f}', '-an', '-vf', ','.join(vf),
-                            '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
+                            *SWS, '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', dst], stdin=subprocess.PIPE)
+                            *SWS, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', dst], stdin=subprocess.PIPE)
     n = sw * sh_ * 3; i = 0; der = None
     etat = None
     if seg.get('bulle_url'):
@@ -259,15 +265,17 @@ def main():
     ref = []
     for s in segs:
         if 'image' in s or not s.get('son'): continue
-        x = audio(chemin(s['source']), s['debut'], s['fin'] - s['debut'] + (s.get('geler_apres', 0) if s.get('son_gel') else 0))
+        av = s.get('son_avant', 0)
+        x = audio(chemin(s['source']), s['debut'] - av, s['fin'] - s['debut'] + av + (s.get('geler_apres', 0) if s.get('son_gel') else 0))
         for a, b in s.get('muet', []):
-            x[int(a * SR):int(b * SR)] = 0
+            x[int((a + av) * SR):int((b + av) * SR)] = 0
         lv = niveau_parole(x)
         if lv is not None: ref.append(lv)
         r = int(0.015 * SR); env = np.ones(len(x), np.float32)
         env[:r] = np.linspace(0, 1, r); env[-r:] = np.linspace(1, 0, r)
         x *= env[:, None]
-        i0 = int((s['_t'] + s.get('geler_avant', 0)) * SR)
+        i0 = int((s['_t'] + s.get('geler_avant', 0) - av) * SR)
+        if i0 < 0: x = x[-i0:]; i0 = 0
         x = x[:max(0, min(len(x), N - i0))]
         mix[i0:i0 + len(x)] += x
     cible = float(np.median(ref)) if ref else None
@@ -291,7 +299,7 @@ def main():
         w.writeframes((mix * 32767).astype('<i2').tobytes())
 
     sortie = chemin(S['sortie']); os.makedirs(os.path.dirname(sortie), exist_ok=True)
-    cmd = ['ffmpeg', '-v', 'error', '-y', *entrees, '-i', wav, '-filter_complex', ';'.join(filtres),
+    cmd = ['ffmpeg', '-v', 'error', '-y', *entrees, '-i', wav, *SWS, '-filter_complex', ';'.join(filtres),
            '-map', '[v]', '-map', f'{len(entrees) // 2 if False else n_in + len(S.get("superpositions", []))}:a',
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-r', str(FPS), '-c:a', 'aac', '-b:a', '192k', '-shortest',
            '-movflags', '+faststart', sortie]

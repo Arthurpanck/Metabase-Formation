@@ -1,0 +1,72 @@
+{
+ "_doc": "Avancé 11 non habillée : ouverture motion design + vidéo livrée de 18,40 s au début du fondu vers la fin animée (211,63 s). Écrit par construire.py.",
+ "sortie": "projets/transformations-avance/motion_ouverture/video_non_habillee.mp4",
+ "segments": [
+  {
+   "id": "ouverture",
+   "source": "projets/transformations-avance/motion_ouverture/ouverture.mp4",
+   "debut": 0,
+   "fin": 46.21,
+   "son": false
+  },
+  {
+   "id": "suite",
+   "source": "videos_fr_entreprise/3-avance/11 - Transformations Metabase - créer, enchaîner, planifier, accélérer.mp4",
+   "debut": 18.4,
+   "son": true,
+   "fondu": 0.5,
+   "geler_avant": 0.7,
+   "fin": 211.63
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/tm/utiles/n1.wav",
+   "segment": "ouverture",
+   "t": 0.9,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/n2.wav",
+   "segment": "ouverture",
+   "t": 9.36,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/r1.wav",
+   "segment": "ouverture",
+   "t": 17.11,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/n3.wav",
+   "segment": "ouverture",
+   "t": 23.88,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/n4.wav",
+   "segment": "ouverture",
+   "t": 27.79,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/n5.wav",
+   "segment": "ouverture",
+   "t": 33.63,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/n6.wav",
+   "segment": "ouverture",
+   "t": 37.09,
+   "gain": 1.05
+  },
+  {
+   "clip": "travail/tm/utiles/r3.wav",
+   "segment": "ouverture",
+   "t": 44.23,
+   "gain": 1.05
+  }
+ ]
+}

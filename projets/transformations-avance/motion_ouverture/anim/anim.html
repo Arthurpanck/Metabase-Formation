@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Ouverture motion design de l'Avancé 11 « Transformations Metabase : créer, enchaîner, planifier, accélérer ».
+     Pourquoi transformer : un modèle recalcule tout à chaque affichage ; un gros modèle rend le tableau de bord lent ;
+     une transformation exécute la requête une fois et écrit une vraie table ; Metabase lit cette table déjà calculée ;
+     un modèle trop lent se refait en transformation ; contrepartie : la table date de sa dernière exécution.
+     Même schéma et même style que le motion design de l'Avancé 01 (motion2 : fond clair, Lato, bleu Metabase #509EE3,
+     marine, modèle en violet, transformation en ambre, panneaux blancs ombrés, logo officiel), mais en grand :
+     libellés ≥ 30 px, titres 44-52 px, schéma sur toute l'image.
+     window.render(t) : t = instant dans l'ouverture (s) ; window.T = timeline.json (instants des répliques et des mots,
+     construire.py). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../../outils/montage/polices/Lato-Black.ttf); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E9F3F7; }
+svg { display: block; font-family: Lato, sans-serif; }
+.mono { font-family: 'DejaVu Sans Mono', monospace; }
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = { bleu: '#509EE3', bleuF: '#2370C4', bleuC: '#EEF6FD', marine: '#103A68', texte: '#2E353B', gris: '#69788C',
+            grisC: '#B8C4D0', grisT: '#DCE6EE', fond: '#E9F3F7', vert: '#84BB4C', vertF: '#3F8F2F', vertC: '#EFF7E6',
+            rouge: '#E5534B', rougeF: '#B83A33', rougeC: '#FDECEB', ambre: '#F2A86F', ambreF: '#B5651D', ambreC: '#FFF3E6',
+            violet: '#7172AD', violetF: '#4E4F8C', violetC: '#EFEFF8' };
+const T = window.T || {};
+
+// ------------------------------------------------------------------ outils (repris de l'Avancé 01, motion2)
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const out3 = u => { u = clamp(u); return 1 - Math.pow(1 - u, 3); };
+const back = u => { u = clamp(u); const c = 1.4; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const tw = (t, a, d = .5, f = ease) => f((t - a) / d);
+const ap = (t, a, d = .45) => tw(t, a, d, out3);
+const dis = (t, b, d = .35) => 1 - tw(t, b, d);
+const win = (t, a, b, d = .35) => ap(t, a, d) * dis(t, b, d);
+const pulse = (t, a, d = 1.1) => { const u = (t - a) / d; return u < 0 || u > 1 ? 0 : Math.sin(Math.PI * u); };
+const lerp = (a, b, u) => a + (b - a) * u;
+let S;
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) if (attrs[k] !== undefined) e.setAttribute(k, attrs[k]);
+  (parent || S).appendChild(e); return e;
+}
+function txt(s, x, y, o = {}, parent) {
+  const e = el('text', { x, y, 'font-size': o.size || 32, 'font-weight': o.w || 700, fill: o.fill || C.texte,
+    'text-anchor': o.anchor || 'start', opacity: o.a, class: o.cls, ...(o.attrs || {}) }, parent);
+  e.textContent = s; return e;
+}
+const g = (attrs = {}, parent) => el('g', attrs, parent);
+const LC = {};
+function largeur(s, f, w = 700, cls) {
+  const k = s + '|' + f + '|' + w + '|' + (cls || ''); if (LC[k] !== undefined) return LC[k];
+  const e = el('text', { x: -9999, y: -9999, 'font-size': f, 'font-weight': w, class: cls }); e.textContent = s;
+  const L = e.getComputedTextLength(); e.remove(); return (LC[k] = L);
+}
+const tr = (x, y, s = 1) => `translate(${x} ${y}) scale(${s})`;
+
+function panneau(p, x, y, w, h, o = {}) {
+  const G = g({ transform: `translate(${x} ${y})`, opacity: o.a ?? 1 }, p);
+  el('rect', { x: 0, y: 8, width: w, height: h, rx: o.rx ?? 22, fill: '#0B2A4A', opacity: 0.07 }, G);
+  el('rect', { x: 0, y: 0, width: w, height: h, rx: o.rx ?? 22, fill: o.fond || '#fff', stroke: o.bord || C.grisT, 'stroke-width': o.bw || 2.5 }, G);
+  if (o.entete) {
+    el('path', { d: `M0 ${o.entete} V${o.rx ?? 22} Q0 0 ${o.rx ?? 22} 0 H${w - (o.rx ?? 22)} Q${w} 0 ${w} ${o.rx ?? 22} V${o.entete} Z`, fill: o.enteteFond }, G);
+    el('rect', { x: 0, y: 0, width: w, height: h, rx: o.rx ?? 22, fill: 'none', stroke: o.bord || C.grisT, 'stroke-width': o.bw || 2.5 }, G);
+  }
+  return G;
+}
+function pilule(p, x, y, s, o = {}) {
+  const a = o.a ?? 1; if (a <= 0.001) return 0;
+  const f = o.size || 32, h = f * 1.8, ic = o.icone ? f * 1.25 : 0, w = largeur(s, f, o.w || 800) + f * 1.4 + ic;
+  const x0 = o.ancre === 'middle' ? -w / 2 : 0;
+  const G = g({ opacity: a, transform: tr(x, y, o.sc ?? 1) }, p);
+  el('rect', { x: x0, y: -h / 2, width: w, height: h, rx: h / 2, fill: o.fond || '#fff', stroke: o.bord || C.bleu, 'stroke-width': o.bw ?? 3 }, G);
+  if (o.icone) o.icone(G, x0 + f * 0.7 + f * 0.45, 0, f * 0.9, o.icol || o.bord || C.bleu);
+  txt(s, x0 + f * 0.7 + ic, f * 0.35, { size: f, w: o.w || 800, fill: o.fill || C.marine }, G);
+  if (o.barre > 0) el('line', { x1: x0 + f * 0.5, y1: 0, x2: x0 + f * 0.5 + (w - f) * o.barre, y2: 0, stroke: C.rouge, 'stroke-width': 5, 'stroke-linecap': 'round' }, G);
+  return w;
+}
+const IC = {
+  coche(p, x, y, s, col) { el('circle', { cx: x, cy: y, r: s * .55, fill: col }, p);
+    el('path', { d: `M${x - s * .25} ${y} L${x - s * .05} ${y + s * .2} L${x + s * .28} ${y - s * .2}`, fill: 'none', stroke: '#fff', 'stroke-width': s * .14, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, p); },
+  croix(p, x, y, s, col) { el('circle', { cx: x, cy: y, r: s * .55, fill: col }, p);
+    el('path', { d: `M${x - s * .2} ${y - s * .2} L${x + s * .2} ${y + s * .2} M${x + s * .2} ${y - s * .2} L${x - s * .2} ${y + s * .2}`, stroke: '#fff', 'stroke-width': s * .14, 'stroke-linecap': 'round' }, p); },
+  horloge(p, x, y, s, col) { el('circle', { cx: x, cy: y, r: s * .48, fill: 'none', stroke: col, 'stroke-width': s * .12 }, p);
+    el('path', { d: `M${x} ${y - s * .28} V${y} L${x + s * .2} ${y + s * .12}`, fill: 'none', stroke: col, 'stroke-width': s * .12, 'stroke-linecap': 'round' }, p); },
+  lecture(p, x, y, s, col) { el('circle', { cx: x, cy: y, r: s * .52, fill: col }, p);
+    el('path', { d: `M${x - s * .14} ${y - s * .24} L${x + s * .24} ${y} L${x - s * .14} ${y + s * .24} Z`, fill: '#fff' }, p); },
+  plus(p, x, y, s, col) { el('circle', { cx: x, cy: y, r: s * .52, fill: col }, p);
+    el('path', { d: `M${x - s * .24} ${y} H${x + s * .24} M${x} ${y - s * .24} V${y + s * .24}`, stroke: '#fff', 'stroke-width': s * .14, 'stroke-linecap': 'round' }, p); },
+  barres(p, x, y, s, col) { [[-.32, .35], [-.05, .65], [.22, .5]].forEach(([dx, h]) => el('rect', { x: x + dx * s, y: y + s * .4 - h * s, width: s * .2, height: h * s, rx: s * .04, fill: col }, p)); },
+  table(p, x, y, s, col) { el('rect', { x: x - s * .45, y: y - s * .38, width: s * .9, height: s * .76, rx: s * .08, fill: 'none', stroke: col, 'stroke-width': s * .1 }, p);
+    el('path', { d: `M${x - s * .45} ${y - s * .12} H${x + s * .45} M${x - s * .45} ${y + s * .13} H${x + s * .45} M${x - s * .1} ${y - s * .38} V${y + s * .38}`, stroke: col, 'stroke-width': s * .08 }, p); },
+  personne(p, x, y, s, col) { el('circle', { cx: x, cy: y - s * .2, r: s * .2, fill: col }, p);
+    el('path', { d: `M${x - s * .36} ${y + s * .42} Q${x - s * .36} ${y + s * .04} ${x} ${y + s * .04} Q${x + s * .36} ${y + s * .04} ${x + s * .36} ${y + s * .42} Z`, fill: col }, p); },
+  eclair(p, x, y, s, col) { el('path', { d: `M${x + s * .08} ${y - s * .5} L${x - s * .3} ${y + s * .06} H${x - s * .02} L${x - s * .1} ${y + s * .5} L${x + s * .3} ${y - s * .08} H${x + s * .02} Z`, fill: col }, p); },
+  stock(p, x, y, s, col) { el('ellipse', { cx: x, cy: y - s * .28, rx: s * .4, ry: s * .14, fill: 'none', stroke: col, 'stroke-width': s * .1 }, p);
+    el('path', { d: `M${x - s * .4} ${y - s * .28} V${y + s * .28} A${s * .4} ${s * .14} 0 0 0 ${x + s * .4} ${y + s * .28} V${y - s * .28}`, fill: 'none', stroke: col, 'stroke-width': s * .1 }, p); },
+  sablier(p, x, y, s, col, rot = 0) { const G = g({ transform: `rotate(${rot} ${x} ${y})` }, p);
+    el('path', { d: `M${x - s * .3} ${y - s * .45} H${x + s * .3} M${x - s * .3} ${y + s * .45} H${x + s * .3}`, stroke: col, 'stroke-width': s * .11, 'stroke-linecap': 'round' }, G);
+    el('path', { d: `M${x - s * .24} ${y - s * .45} C${x - s * .24} ${y - s * .1}, ${x} ${y - s * .05}, ${x} ${y} C${x} ${y + s * .05}, ${x - s * .24} ${y + s * .1}, ${x - s * .24} ${y + s * .45} M${x + s * .24} ${y - s * .45} C${x + s * .24} ${y - s * .1}, ${x} ${y - s * .05}, ${x} ${y} C${x} ${y + s * .05}, ${x + s * .24} ${y + s * .1}, ${x + s * .24} ${y + s * .45}`, fill: 'none', stroke: col, 'stroke-width': s * .09 }, G);
+    el('path', { d: `M${x - s * .16} ${y + s * .42} Q${x} ${y + s * .12} ${x + s * .16} ${y + s * .42} Z`, fill: col }, G); },
+  engrenage(p, x, y, s, col, rot = 0) { const G = g({ transform: `rotate(${rot} ${x} ${y})` }, p);
+    for (let i = 0; i < 8; i++) el('rect', { x: x - s * .09, y: y - s * .5, width: s * .18, height: s * .22, rx: s * .03, fill: col, transform: `rotate(${i * 45} ${x} ${y})` }, G);
+    el('circle', { cx: x, cy: y, r: s * .33, fill: col }, G); el('circle', { cx: x, cy: y, r: s * .13, fill: '#fff' }, G); },
+};
+function fleche(p, d, k, col, o = {}) {
+  if (k <= 0.001 || (o.a ?? 1) <= 0.001) return null;
+  const G = g({ opacity: o.a ?? 1 }, p);
+  const pa = el('path', { d, fill: 'none', stroke: col, 'stroke-width': o.l || 7, 'stroke-linecap': 'round', 'stroke-dasharray': o.tirets }, G);
+  const L = pa.getTotalLength();
+  if (!o.tirets) { pa.setAttribute('stroke-dasharray', L); pa.setAttribute('stroke-dashoffset', L * (1 - clamp(k))); }
+  else pa.setAttribute('opacity', clamp(k * 1.5));
+  if (o.tete !== false && k > 0.9) {
+    const e = pa.getPointAtLength(L * clamp(k)), b = pa.getPointAtLength(Math.max(0, L * clamp(k) - 14));
+    const an = Math.atan2(e.y - b.y, e.x - b.x), s = (o.l || 7) * 3.2;
+    const pt = (r, da) => `${e.x + Math.cos(an + da) * r} ${e.y + Math.sin(an + da) * r}`;
+    el('path', { d: `M${pt(s * 0.25, 0)} L${pt(s, Math.PI * 0.82)} L${pt(s, -Math.PI * 0.82)} Z`, fill: col, opacity: clamp((k - 0.9) * 10) }, G);
+  }
+  return pa;
+}
+const CHEMINS = {};
+function point(d, u) {
+  if (!CHEMINS[d]) { const pa = el('path', { d, fill: 'none' }); CHEMINS[d] = { pa, L: pa.getTotalLength() }; }
+  const c = CHEMINS[d]; return c.pa.getPointAtLength(c.L * clamp(u));
+}
+const COUL = { kw: '#2370C4', fn: '#4E4F8C', str: '#3F8F2F', id: '#2E353B', var: '#B5651D' };
+function codeSQL(p, x, y, lignes, o = {}) {
+  const f = o.size || 28, lh = f * 1.5, G = g({ opacity: o.a ?? 1 }, p), k = o.k ?? 99;
+  lignes.forEach((L, i) => {
+    const kk = clamp(k - i); if (kk <= 0) return;
+    let cx = x; const Gl = g({ opacity: kk }, G);
+    L.forEach(([s0, c]) => { const s = s0.replace(/ /g, ' '); txt(s, cx, y + i * lh, { size: f, w: 400, fill: COUL[c || 'id'], cls: 'mono' }, Gl); cx += largeur(s, f, 400, 'mono'); });
+  });
+}
+const SQL = [[['SELECT ', 'kw'], ['o.*, p.category']], [['FROM ', 'kw'], ['{{orders}}', 'var'], [' o']], [['JOIN ', 'kw'], ['products p '], ['ON ', 'kw'], ['…']]];
+
+// ------------------------------------------------------------------ fond, en-tête
+function fond() {
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: C.fond });
+  const def = el('defs'); const rg = el('radialGradient', { id: 'h', cx: '62%', cy: '40%', r: '75%' }, def);
+  el('stop', { offset: '0', 'stop-color': '#F6FAFD' }, rg); el('stop', { offset: '1', 'stop-color': C.fond }, rg);
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#h)' });
+}
+const TITRES = () => [
+  [0, 'Un modèle recalcule tout, à chaque affichage'], [T.n2 - 0.2, 'Gros modèle, tableau de bord lent'],
+  [T.r1 - 0.35, 'Une transformation écrit une vraie table'], [T.n4 - 0.25, 'Une table déjà calculée, lue directement'],
+  [T.n5 - 0.35, 'Un modèle trop lent ? Une transformation'], [T.n6 - 0.3, 'La contrepartie'],
+  [T.r3 - 0.25, 'Voyons comment en créer une']];
+function entete(t) {
+  const H = g({});
+  el('image', { href: 'logo_mark.svg', x: 84, y: 52, width: 62, height: 76 }, H);
+  txt('Transformations Metabase', 176, 88, { size: 34, w: 700, fill: C.bleu }, H);
+  const L = TITRES(); let i = 0; while (i + 1 < L.length && t >= L[i + 1][0]) i++;
+  const [a0, s] = L[i], prev = i > 0 ? L[i - 1][1] : null, k = i === 0 ? 1 : tw(t, a0, 0.5);
+  if (prev && k < 1) txt(prev, 176, 148, { size: 52, w: 900, fill: C.marine, a: 1 - clamp(k * 2) }, H);
+  txt(s, 176 + lerp(16, 0, k), 148, { size: 52, w: 900, fill: C.marine, a: clamp(k * 2 - 0.6) }, H);
+}
+
+// ------------------------------------------------------------------ éléments du schéma
+const DASH = { x: 90, y: 212, w: 860, h: 402 };
+const BASE = { x: 90, y: 770, w: 1750, h: 270 };
+const SRC = [{ x: 130, nom: 'orders' }, { x: 410, nom: 'products' }, { x: 690, nom: 'people' }];
+const SRCY = 846, SRCW = 230, SRCH = 168;
+const TAB = { x: 1290, y: 846, w: 500, h: 168 };
+const TRF = { x: 1010, y: 212, w: 830, h: 330 };
+const D_REQ = 'M372 622 L372 762', D_RES = 'M668 762 L668 622';
+const D_ECR = 'M1700 546 L1700 838';
+const D_LIT = 'M1284 932 C 1040 932, 982 880, 982 600 C 982 500, 976 470, 960 470';
+
+function carteTdb(p, x, y, w, h, kind, rempli, chargement, t) {
+  panneau(p, x, y, w, h, { rx: 14, bw: 2, bord: C.grisT });
+  const titre = ['Par catégorie', 'Par mois', 'Commandes'][kind];
+  txt(titre, x + 18, y + 44, { size: 30, w: 800, fill: C.marine }, p);
+  const G = g({ opacity: rempli }, p);
+  if (kind === 0) [0.55, 0.95, 0.95, 0.78].forEach((v, i) => { const hh = 120 * v * rempli;
+    el('rect', { x: x + 26 + i * 52, y: y + h - 22 - hh, width: 36, height: hh, rx: 4, fill: C.bleu }, G); });
+  if (kind === 1) { const pts = [0.3, 0.42, 0.38, 0.55, 0.6, 0.72, 0.8].map((v, i) => `${x + 24 + i * 33} ${y + h - 26 - v * 120}`);
+    el('path', { d: 'M' + pts.join(' L'), fill: 'none', stroke: C.bleu, 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G); }
+  if (kind === 2) txt('18 760', x + w / 2, y + h - 62, { size: 54, w: 900, fill: C.marine, anchor: 'middle' }, G);
+  if (chargement > 0.01) {   // squelette gris + roue
+    const Gs = g({ opacity: chargement * (1 - rempli) }, p);
+    [[0, 0.6], [1, 0.85], [2, 0.45]].forEach(([i, l]) => el('rect', { x: x + 22, y: y + 76 + i * 36, width: (w - 44) * l, height: 18, rx: 9, fill: '#E3EAF1' }, Gs));
+    const an = (t * 360) % 360;
+    el('circle', { cx: x + w / 2, cy: y + h - 44, r: 18, fill: 'none', stroke: '#E3EAF1', 'stroke-width': 6 }, Gs);
+    el('path', { d: `M${x + w / 2} ${y + h - 62} A18 18 0 0 1 ${x + w / 2 + 18} ${y + h - 44}`, fill: 'none', stroke: C.violet, 'stroke-width': 6, 'stroke-linecap': 'round', transform: `rotate(${an} ${x + w / 2} ${y + h - 44})` }, Gs);
+  }
+}
+function tableau(p, t, e) {
+  const G = g({ opacity: e.dash, transform: `translate(0 ${lerp(18, 0, e.dash)})` }, p);
+  panneau(G, DASH.x, DASH.y, DASH.w, DASH.h, { bord: e.dashBord || C.grisT, bw: e.dashBord ? 4 : 2.5 });
+  IC.barres(G, DASH.x + 52, DASH.y + 52, 40, C.bleu);
+  txt('Tableau de bord', DASH.x + 90, DASH.y + 66, { size: 40, w: 900, fill: C.marine }, G);
+  // utilisateurs
+  for (let i = 0; i < 3; i++) {
+    const ux = DASH.x + DASH.w - 170 + i * 62, uy = DASH.y + 52, u = e.users[i] || 0;
+    el('circle', { cx: ux, cy: uy, r: 26, fill: u > 0.5 ? C.violetC : '#F1F5F9', stroke: u > 0.5 ? C.violet : C.grisT, 'stroke-width': 3 }, G);
+    IC.personne(G, ux, uy + 2, 38, u > 0.5 ? C.violetF : C.grisC);
+    const st = e.userEtat[i];
+    if (st === 'attente' && u > 0.5) { el('circle', { cx: ux + 20, cy: uy + 20, r: 15, fill: '#fff', stroke: C.rouge, 'stroke-width': 2.5 }, G); IC.sablier(G, ux + 20, uy + 20, 18, C.rouge, (t * 160) % 360 < 180 ? 0 : 180); }
+    if (st === 'ok' && u > 0.5) IC.coche(G, ux + 20, uy + 20, 26, C.vertF);
+  }
+  for (let i = 0; i < 3; i++) carteTdb(G, DASH.x + 30 + i * 272, DASH.y + 110, 256, 220, i, e.rempli, e.charge, t);
+  // barre de chargement
+  const bx = DASH.x + 30, by = DASH.y + 362, bw = 470;
+  if (e.barre >= 0) {
+    el('rect', { x: bx, y: by - 9, width: bw, height: 18, rx: 9, fill: '#E3EAF1' }, G);
+    el('rect', { x: bx, y: by - 9, width: bw * clamp(e.barre), height: 18, rx: 9, fill: e.barreCol || C.violet }, G);
+    if (e.barreTxt) {
+      const ok = e.barreTxt !== 'Chargement…';
+      if (ok) IC.coche(G, bx + bw + 40, by, 34, C.vertF); else IC.sablier(G, bx + bw + 40, by, 36, e.barreCol || C.violet, Math.floor(t * 1.4) % 2 ? 180 : 0);
+      txt(e.barreTxt, bx + bw + 72, by + 11, { size: 32, w: 800, fill: ok ? C.vertF : (e.barreCol === C.rouge ? C.rougeF : C.violetF) }, G);
+    }
+  }
+}
+function miniTable(p, x, y, w, h, nom, o = {}) {
+  const col = o.col || C.bleu, a = o.a ?? 1; if (a <= 0.001) return;
+  const G = g({ opacity: a, transform: o.sc ? `translate(${x + w / 2} ${y + h / 2}) scale(${o.sc}) translate(${-x - w / 2} ${-y - h / 2})` : '' }, p);
+  if (o.halo > 0) el('rect', { x: x - 10, y: y - 10, width: w + 20, height: h + 20, rx: 18, fill: col, opacity: 0.22 * o.halo }, G);
+  el('rect', { x, y, width: w, height: h, rx: 12, fill: '#fff', stroke: col, 'stroke-width': 3 }, G);
+  el('path', { d: `M${x} ${y + 46} V${y + 12} Q${x} ${y} ${x + 12} ${y} H${x + w - 12} Q${x + w} ${y} ${x + w} ${y + 12} V${y + 46} Z`, fill: col }, G);
+  txt(nom, x + 16, y + 33, { size: o.fs || 30, w: 700, fill: '#fff', cls: 'mono' }, G);
+  const n = o.lignes || 4, pas = (h - 62) / n;
+  for (let i = 0; i < n; i++) {
+    const k = clamp((o.remplir ?? 1) * n - i);
+    for (let j = 0; j < 3; j++) el('rect', { x: x + 16 + j * (w - 32) / 3, y: y + 58 + i * pas, width: (w - 32) / 3 - 14, height: Math.max(4, Math.min(12, pas * 0.5)), rx: 4, fill: col, opacity: 0.45 * k }, G);
+  }
+}
+function base(p, t, e) {
+  const G = g({ opacity: e.base, transform: `translate(0 ${lerp(18, 0, e.base)})` }, p);
+  el('rect', { x: BASE.x, y: BASE.y + 8, width: BASE.w, height: BASE.h, rx: 24, fill: '#0B2A4A', opacity: 0.06 }, G);
+  el('rect', { x: BASE.x, y: BASE.y, width: BASE.w, height: BASE.h, rx: 24, fill: C.bleuC, stroke: C.bleu, 'stroke-width': 3.5 }, G);
+  IC.stock(G, BASE.x + 46, BASE.y + 40, 40, C.bleuF);
+  txt('Votre base de données', BASE.x + 82, BASE.y + 52, { size: 34, w: 900, fill: C.marine }, G);
+  SRC.forEach((s, i) => miniTable(G, s.x, SRCY + 20, SRCW, SRCH - 20, s.nom, { lignes: e.lignes, halo: e.srcHalo, a: e.srcA ?? 1 }));
+  // jointures
+  if (e.joint > 0) [0, 1].forEach(i => {
+    const x0 = SRC[i].x + SRCW, x1 = SRC[i + 1].x, y = SRCY + 100, k = clamp(e.joint * 2 - i * 0.5);
+    el('line', { x1: x0 + 2, y1: y, x2: lerp(x0 + 2, x1 - 2, k), y2: y, stroke: C.violetF, 'stroke-width': 8, 'stroke-linecap': 'round', opacity: e.srcA ?? 1 }, G);
+  });
+  // engrenages : recalcul
+  if (e.gear > 0) SRC.forEach((s, i) => {
+    const Gg = g({ opacity: e.gear * (e.srcA ?? 1) }, G);
+    el('circle', { cx: s.x + SRCW - 34, cy: SRCY + 120, r: 34, fill: '#fff', stroke: C.violet, 'stroke-width': 3 }, Gg);
+    IC.engrenage(Gg, s.x + SRCW - 34, SRCY + 120, 50, C.violet, t * 180 * (i % 2 ? -1 : 1));
+  });
+  if (e.calcTxt > 0) pilule(G, 940, BASE.y + 44, 'Tout est recalculé', { size: 32, bord: C.violet, fill: C.violetF, fond: C.violetC, icone: (q, x, y, s, c) => IC.engrenage(q, x, y, s * 1.1, c, t * 180), a: e.calcTxt });
+  // table produite par la transformation
+  if (e.tab > 0) {
+    miniTable(G, TAB.x, TAB.y, TAB.w, TAB.h, 'commandes_nettoyees', { col: C.ambreF, lignes: 4, remplir: e.tabRemplir, a: e.tab, halo: e.tabHalo, fs: 30 });
+    pilule(G, TAB.x, BASE.y + 44, 'Vraie table', { size: 30, bord: C.ambreF, fill: C.ambreF, fond: C.ambreC, icone: IC.table, a: e.tabLbl * (1 - e.dejaTxt) });
+  }
+  if (e.dejaTxt > 0) pilule(G, TAB.x, BASE.y + 44, 'Déjà calculée', { size: 30, bord: C.vertF, fill: C.vertF, fond: C.vertC, icone: IC.coche, a: e.dejaTxt });
+  return G;
+}
+// le modèle : pilule entre le tableau de bord et la base, requêtes et résultats
+function modele(p, t, e) {
+  const G = g({ opacity: e.mod * (e.modDim ?? 1) }, p);
+  // flèches fixes (pointillés) pour figurer le chemin
+  fleche(G, D_REQ, 1, '#C9CDE6', { l: 5, tirets: '4 12', tete: false });
+  fleche(G, D_RES, 1, '#CFE3BE', { l: 5, tirets: '4 12', tete: false });
+  if (e.req > 0) fleche(G, D_REQ, e.req, C.violet, { l: 8, a: e.reqA ?? 1 });
+  if (e.res > 0) fleche(G, D_RES, e.res, C.vert, { l: 8, a: e.resA ?? 1 });
+  e.paquets.forEach(([u, col]) => { if (u <= 0 || u >= 1) return; const q = point(D_REQ, u);
+    el('circle', { cx: q.x, cy: q.y, r: 13, fill: col, stroke: '#fff', 'stroke-width': 3 }, G); });
+  txt('Requête', 352, 735, { size: 32, w: 800, fill: C.violetF, anchor: 'end', a: e.lblReq }, G);
+  txt('Résultats', 690, 735, { size: 32, w: 800, fill: C.vertF, a: e.lblRes }, G);
+  const k = e.pill, w = largeur('Modèle', 36, 900) + 36 * 1.4 + 45;
+  if (k > 0) pilule(G, 520 - w / 2, 692, 'Modèle', { size: 36, w: 900, bord: C.violet, fill: C.violetF, fond: C.violetC, icone: IC.table, sc: lerp(0.7, 1, back(k)), a: clamp(k * 2), barre: e.barreMod });
+}
+// panneau de droite : explications du modèle (n1, n2)
+function carteModele(p, t, e) {
+  if (e.cm <= 0.001) return;
+  const G = g({ opacity: e.cm, transform: `translate(${lerp(30, 0, e.cm)} 0)` }, p);
+  const X = TRF.x, Y = TRF.y, W = TRF.w, H = 420;
+  panneau(G, X, Y, W, H, { bord: C.violet, bw: 3, entete: 84, enteteFond: C.violetC });
+  IC.table(G, X + 50, Y + 42, 44, C.violetF);
+  const titre = e.gros > 0.5 ? 'Un gros modèle' : 'Le modèle';
+  txt(titre, X + 90, Y + 58, { size: 44, w: 900, fill: C.violetF }, G);
+  const lignes = e.gros > 0.5
+    ? [[e.l2a, IC.table, 'Beaucoup de lignes'], [e.l2b, IC.plus, 'Des jointures'], [e.l2c, IC.engrenage, 'Des calculs']]
+    : [[e.l1a, IC.table, 'Une requête enregistrée'], [e.l1b, IC.croix, 'Ne stocke aucun résultat'], [e.l1c, IC.lecture, 'Repart vers la base à chaque affichage'], [e.l1d, IC.engrenage, 'Tout est recalculé']];
+  lignes.forEach(([k, ic, s], i) => {
+    if (k <= 0.001) return;
+    const Gi = g({ opacity: k, transform: `translate(${lerp(-14, 0, k)} 0)` }, G), y = Y + 148 + i * 76;
+    const col = ic === IC.croix ? C.rouge : C.violet;
+    if (ic === IC.engrenage) IC.engrenage(Gi, X + 62, y - 11, 40, col, t * 120); else if (ic === IC.table) IC.table(Gi, X + 62, y - 11, 38, col); else ic(Gi, X + 62, y - 11, 36, col);
+    txt(s, X + 100, y, { size: 34, w: 700, fill: C.marine }, Gi);
+  });
+}
+// panneau de droite : la transformation
+function carteTransfo(p, t, e) {
+  if (e.trf <= 0.001) return;
+  const G = g({ opacity: e.trf * (e.trfDim ?? 1), transform: `translate(${lerp(30, 0, e.trf)} 0)` }, p);
+  const X = TRF.x, Y = TRF.y, W = TRF.w, H = TRF.h;
+  if (e.trfHalo > 0) el('rect', { x: X - 10, y: Y - 10, width: W + 20, height: H + 20, rx: 30, fill: C.ambre, opacity: 0.2 * e.trfHalo }, G);
+  panneau(G, X, Y, W, H, { bord: C.ambre, bw: 3, entete: 84, enteteFond: C.ambreC });
+  IC.eclair(G, X + 50, Y + 42, 48, C.ambreF);
+  txt('Transformation', X + 86, Y + 58, { size: 44, w: 900, fill: C.ambreF }, G);
+  txt('Une requête SQL', X + 520, Y + 56, { size: 30, w: 700, fill: C.gris }, G);
+  codeSQL(G, X + 40, Y + 138, SQL, { size: 30, k: e.code * 3 });
+  if (e.exec > 0) pilule(G, X + 40, Y + H - 44, 'Exécutée par Metabase', { size: 30, bord: C.ambreF, fill: C.ambreF, fond: '#fff', icone: IC.lecture, a: e.exec, sc: lerp(0.85, 1, back(e.exec)) });
+  // écriture dans la base
+  if (e.ecr > 0) { fleche(p, D_ECR, e.ecr, C.ambreF, { l: 8, a: e.trfDim ?? 1 }); txt('écrit', 1722, 700, { size: 32, w: 800, fill: C.ambreF, a: clamp(e.ecr * 2 - 1) * (e.trfDim ?? 1) }, p); }
+  const pills = [[e.p1, IC.coche, 'Une fois', 1040, 600], [e.p2, IC.lecture, 'À la demande', 1040, 690], [e.p3, IC.horloge, 'Planifiée', 1360, 690]];
+  pills.forEach(([k, ic, s, x, y]) => { if (k > 0) pilule(p, x, y, s, { size: 32, bord: C.ambreF, fill: C.ambreF, fond: C.ambreC, icone: ic, a: clamp(k * 2) * (e.trfDim ?? 1), sc: lerp(0.8, 1, back(k)) }); });
+}
+// lecture directe de la table par le tableau de bord
+function lecture(p, t, e) {
+  if (e.lit <= 0) return;
+  fleche(p, D_LIT, e.lit, C.vertF, { l: 9 });
+  if (e.litPaquet > 0 && e.litPaquet < 1) { const q = point(D_LIT, e.litPaquet); el('circle', { cx: q.x, cy: q.y, r: 13, fill: C.vertF, stroke: '#fff', 'stroke-width': 3 }, p); }
+}
+
+// ------------------------------------------------------------------ comparaison (n5)
+function comparaison(t, a) {
+  if (a <= 0.001) return;
+  const G = g({ opacity: a });
+  const kA = ap(t, T.n5 - 0.1, 0.5), kF = tw(t, T.n5_refaites - 0.2, 0.6), kB = ap(t, T.n5_transformation - 0.25, 0.5);
+  const carte = (x, col, colF, fondC, ic, titre, sous, k, neg) => {
+    if (k <= 0.001) return;
+    const Gc = g({ opacity: k, transform: `translate(${x + 330} 565) scale(${lerp(0.88, 1, back(k))}) translate(${-x - 330} -565)` }, G);
+    panneau(Gc, x, 400, 660, 330, { bord: col, bw: 4, entete: 120, enteteFond: fondC });
+    ic(Gc, x + 70, 460, 64, colF);
+    txt(titre, x + 120, 480, { size: 52, w: 900, fill: colF }, Gc);
+    sous.forEach((s, i) => { (neg ? IC.croix : IC.coche)(Gc, x + 66, 568 + i * 84, 38, neg ? C.rouge : colF);
+      txt(s, x + 104, 580 + i * 84, { size: 36, w: 700, fill: C.marine }, Gc); });
+  };
+  carte(170, C.violet, C.violetF, C.violetC, (q, x, y, s, c) => IC.sablier(q, x, y, s, C.rougeF, 0), 'Modèle trop lent', ['Recalculé à chaque affichage', 'Une attente pour chacun'], kA, true);
+  if (kF > 0) fleche(G, 'M850 565 L1050 565', kF, C.ambreF, { l: 12 });
+  carte(1090, C.ambre, C.ambreF, C.ambreC, IC.eclair, 'Transformation', ['Exécutée une fois', 'Table lue directement'], kB, false);
+}
+
+// ------------------------------------------------------------------ contrepartie (n6, r3)
+function contrepartie(t, a) {
+  if (a <= 0.001) return;
+  const G = g({ opacity: a });
+  const k0 = ap(t, T.n6 - 0.1, 0.5);
+  // la table et son heure
+  const G1 = g({ opacity: k0, transform: `translate(0 ${lerp(16, 0, k0)})` }, G);
+  miniTable(G1, 150, 290, 640, 250, 'commandes_nettoyees', { col: C.ambreF, lignes: 4, fs: 34 });
+  const kd = ap(t, T.n6_date - 0.15, 0.45);
+  if (kd > 0) pilule(G1, 150, 610, 'Dernière exécution : 6:00', { size: 34, bord: C.ambreF, fill: C.ambreF, fond: C.ambreC, icone: IC.horloge, a: kd, sc: lerp(0.85, 1, back(kd)) });
+  // la source : de nouvelles commandes depuis
+  const G2 = g({ opacity: k0, transform: `translate(0 ${lerp(16, 0, k0)})` }, G);
+  miniTable(G2, 1130, 290, 640, 250, 'orders', { col: C.bleu, lignes: 4, fs: 34 });
+  const kn = ap(t, T.n6_derniere - 0.1, 0.5);
+  if (kn > 0) {
+    const Gn = g({ opacity: kn }, G2);
+    [0, 1].forEach(i => { const y = 554 + i * 52, k = clamp(kn * 2 - i * 0.6);
+      el('rect', { x: 1130, y, width: 640, height: 40, rx: 10, fill: C.bleuC, stroke: C.bleu, 'stroke-width': 3, opacity: k }, Gn);
+      IC.plus(Gn, 1160, y + 20, 26, C.bleuF); txt('Nouvelle commande', 1186, y + 31, { size: 30, w: 800, fill: C.bleuF, a: k }, Gn); });
+    fleche(Gn, 'M1112 600 C 990 600, 930 460, 806 440', kn, C.rouge, { l: 6, tirets: '10 12', tete: false });
+    IC.croix(Gn, 958, 520, 40, C.rouge);
+    pilule(Gn, 1130, 712, 'Pas encore dans la table', { size: 32, bord: C.rouge, fill: C.rougeF, fond: C.rougeC, icone: IC.croix, sc: lerp(0.85, 1, back(kn)) });
+  }
+  // les deux réponses, montrées dans la suite de la vidéo
+  const kp = ap(t, T.n6_planification - 0.2, 0.5), ki = ap(t, T.n6_incremental - 0.2, 0.5);
+  const rep = (x, k, ic, titre, sous) => { if (k <= 0.001) return;
+    const Gr = g({ opacity: k, transform: `translate(0 ${lerp(20, 0, k)})` }, G);
+    panneau(Gr, x, 820, 780, 190, { bord: C.ambre, bw: 3 });
+    ic(Gr, x + 62, 880, 50, C.ambreF);
+    txt(titre, x + 104, 896, { size: 44, w: 900, fill: C.ambreF }, Gr);
+    txt(sous, x + 40, 966, { size: 32, w: 700, fill: C.marine }, Gr); };
+  rep(150, kp, IC.horloge, 'Planification', 'Un job relance la transformation');
+  rep(990, ki, IC.plus, 'Incrémental', 'Seulement les nouvelles lignes');
+}
+
+// ------------------------------------------------------------------ états du schéma
+function etats(t) {
+  const e = { users: [0, 0, 0], userEtat: ['', '', ''], paquets: [] };
+  e.dash = ap(t, 0.05, 0.6); e.base = ap(t, 0.25, 0.6);
+  e.lignes = 4; e.srcHalo = 0;
+  // ---- n1 : le modèle, requête, recalcul
+  e.mod = ap(t, 0.35, 0.6); e.pill = tw(t, T.n1 + 0.1, 0.5, x => clamp(x));
+  e.cm = ap(t, T.n1 + 0.15, 0.5) * dis(t, T.r1 - 0.5, 0.4);
+  e.l1a = ap(t, T.n1 + 0.5, 0.4); e.l1b = ap(t, T.n1_stocke - 0.1, 0.4);
+  e.l1c = ap(t, T.n1_requete - 0.15, 0.4); e.l1d = ap(t, T.n1_recalcule - 0.15, 0.4);
+  e.gros = t > T.n2_gros - 0.25 ? 1 : 0;
+  e.l2a = ap(t, T.n2_gros - 0.1, 0.4); e.l2b = ap(t, T.n2_jointure - 0.1, 0.4); e.l2c = ap(t, T.n2_calcul - 0.1, 0.4);
+  if (e.gros && t < T.n2_gros + 0.25) e.cm *= 0.6 + 0.4 * clamp((t - T.n2_gros + 0.25) * 2);
+  // tableau de bord : rempli, puis chargement à l'affichage (n1), résultats au retour
+  let rempli = 1, charge = 0, barre = -1, barreTxt = '', barreCol = C.violet;
+  const a1 = T.n1_affichage, rq = T.n1_requete, rc = T.n1_recalcule, ret = rc + 0.9;
+  if (t >= a1 - 0.1 && t < ret + 0.35) { rempli = 1 - tw(t, a1 - 0.1, 0.3); charge = 1; barre = clamp((t - a1) / (ret - a1)) * 0.95; barreTxt = 'Chargement…'; e.users[0] = 1; e.userEtat[0] = 'attente'; }
+  if (t >= ret) { rempli = tw(t, ret, 0.35); charge = 1 - rempli; barre = t < ret + 0.6 ? 1 : -1; barreTxt = t < ret + 0.6 ? 'Chargement…' : ''; e.users[0] = 1; e.userEtat[0] = t < ret + 0.2 ? 'attente' : ''; }
+  e.req = tw(t, rq - 0.1, 0.9) * dis(t, ret + 0.3, 0.3); e.paquets.push([tw(t, rq - 0.1, 0.9, x => clamp(x)), C.violet]);
+  e.srcHalo = pulse(t, T.n1_base - 0.2, 1.4);
+  e.gear = win(t, rc - 0.3, ret - 0.1, 0.3); e.calcTxt = win(t, rc - 0.25, T.n2 - 0.1, 0.35);
+  e.res = tw(t, rc + 0.2, 0.6) * dis(t, ret + 0.3, 0.3);
+  e.lblReq = ap(t, rq - 0.1, 0.4); e.lblRes = ap(t, rc + 0.2, 0.4);
+  // ---- n2 : gros modèle, attente pour chacun
+  if (t > T.n2_gros - 0.2) { const k = tw(t, T.n2_gros - 0.2, 1.0); e.lignes = Math.round(lerp(4, 9, k)); }
+  e.joint = tw(t, T.n2_jointure - 0.1, 0.6);
+  const at = T.n2_attendre - 0.3, fin2 = T.r1 - 0.3;
+  if (t >= at && t < fin2 + 2) {
+    rempli = 1 - tw(t, at, 0.3); charge = 1; barreCol = C.rouge;
+    barre = clamp((t - at) / 14) ; barreTxt = 'Chargement…';
+    e.gear = Math.max(e.gear, win(t, at, fin2, 0.3));
+    e.req = tw(t, at, 0.7);
+    for (let i = 0; i < 3; i++) {
+      const ti = i === 0 ? at : T.n2_chacun - 0.2 + (i - 1) * 0.45;
+      if (t >= ti) { e.users[i] = 1; e.userEtat[i] = 'attente'; }
+      const ui = (t - ti) / 0.9; e.paquets.push([ui, C.violet]);
+      const tj = T.n2_ouverture - 0.1 + i * 0.35, uj = (t - tj) / 0.9; e.paquets.push([uj, C.violet]);
+    }
+  }
+  e.chacun = win(t, T.n2_ouverture - 0.2, T.r1 - 0.45, 0.35);
+  // ---- r1, n3 : la transformation
+  const dimMod = 1 - 0.65 * tw(t, T.r1 - 0.3, 0.5);
+  e.modDim = dimMod;
+  if (t >= fin2) {      // le tableau de bord se calme (gris, en retrait)
+    const k = tw(t, fin2, 0.4); rempli = lerp(rempli, 1, k); charge *= 1 - k; e.req *= 1 - k; e.gear *= 1 - k;
+    if (k >= 1) { barre = -1; barreTxt = ''; e.users = [0, 0, 0]; e.userEtat = ['', '', '']; }
+  }
+  e.trf = ap(t, T.r1 + 0.05, 0.5) * dis(t, T.n5 - 0.45, 0.35);
+  e.code = tw(t, T.r1_requete - 0.3, 1.4, x => clamp(x));
+  e.trfHalo = pulse(t, T.r1_execute - 0.2, 1.2);
+  e.exec = ap(t, T.r1_execute - 0.15, 0.45);
+  e.ecr = tw(t, T.r1_remplir - 0.3, 0.8);
+  e.tab = ap(t, T.r1_table - 0.55, 0.45); e.tabRemplir = tw(t, T.r1_table - 0.4, 0.9, x => clamp(x)); e.tabLbl = ap(t, T.r1_table - 0.1, 0.4);
+  e.tabHalo = pulse(t, T.r1_table - 0.3, 1.2) + pulse(t, T.n4_calculee - 0.3, 1.2);
+  e.p1 = tw(t, T.n3_fois - 0.2, 0.45, x => clamp(x)); e.p2 = tw(t, T.n3_demande - 0.2, 0.45, x => clamp(x)); e.p3 = tw(t, T.n3_planifiee - 0.2, 0.45, x => clamp(x));
+  // ---- n4 : lecture directe, affichage rapide
+  e.trfDim = 1 - 0.55 * tw(t, T.n4_lit - 0.3, 0.5);
+  e.srcA = 1 - 0.5 * tw(t, T.n4_lit - 0.3, 0.5);
+  e.modDim = dimMod * (1 - 0.4 * tw(t, T.n4_lit - 0.3, 0.5));
+  e.lit = tw(t, T.n4_lit - 0.15, 0.8); e.litPaquet = 0;
+  e.dejaTxt = ap(t, T.n4_calculee - 0.2, 0.4);
+  const tb = T.n4_tableaux - 0.1;
+  if (t >= tb) {
+    const u = t - tb;
+    rempli = u < 0.15 ? 1 - u / 0.15 : clamp((u - 0.25) / 0.35); charge = u < 0.6 ? 1 : 0;
+    barre = clamp(u / 0.55); barreCol = C.vertF; barreTxt = u > 0.55 ? 'Affiché vite' : '';
+    for (let i = 0; i < 3; i++) { e.users[i] = 1; e.userEtat[i] = u > 0.6 + i * 0.25 ? 'ok' : ''; }
+    e.litPaquet = clamp(u / 0.5) < 1 ? clamp(u / 0.5) : 0;
+  }
+  e.dashBord = t >= T.n4_vite - 0.2 && t < T.n5 ? C.vertF : null;
+  Object.assign(e, { rempli, charge, barre, barreTxt, barreCol });
+  e.schema = dis(t, T.n5 - 0.4, 0.35);
+  return e;
+}
+
+window.render = function (t) {
+  S = document.getElementById('s'); while (S.firstChild) S.removeChild(S.firstChild);
+  for (const k in CHEMINS) delete CHEMINS[k];
+  fond(); entete(t);
+  const e = etats(t);
+  if (e.schema > 0.001) {
+    const Z = g({ opacity: e.schema });
+    base(Z, t, e); tableau(Z, t, e); modele(Z, t, e); carteModele(Z, t, e); carteTransfo(Z, t, e); lecture(Z, t, e);
+    if (e.chacun > 0) pilule(Z, TRF.x, 690, 'Pour chacun, à chaque ouverture', { size: 34, bord: C.rouge, fill: C.rougeF, fond: C.rougeC, icone: (q, x, y, s, c) => IC.sablier(q, x, y, s, c), a: e.chacun, sc: lerp(0.85, 1, back(e.chacun)) });
+  }
+  comparaison(t, ap(t, T.n5 - 0.3, 0.4) * dis(t, T.n6 - 0.45, 0.35));
+  contrepartie(t, ap(t, T.n6 - 0.3, 0.4));
+};
+</script></body></html>
