@@ -129,10 +129,12 @@ fourchette « environ 20-40 s ».
 - Dans l'ouverture, la courbe des clients est bleu foncé pointillée sur des barres aux couleurs de la question d'origine
   (Doohickey vert, Gadget jaune, Gizmo violet, Widget orange) ; dans la démonstration, le visualiseur réattribue les
   couleurs des catégories (écart déjà connu de la vidéo).
-- Numéros de playlist de la fiche : « Personnaliser un graphique » est **n° 12** selon la consigne (n° 11 sur cette
-  branche, renumérotation en cours) ; « Vidéo suivante conseillée » et « Pour aller plus loin » reprennent les vidéos de
-  l'ancienne fiche (« Tableaux de bord interactifs », n° 17 ; « Graphiques trompeurs », n° 18) : numéros à confirmer à
-  l'intégration. L'image de l'ouverture ne porte pas de numéro (« Débutant » seul).
+- Numéros de playlist de la fiche alignés sur `origin/claude/cool-keller-y1bf76` (8d08135), où se fera l'intégration :
+  « Personnaliser un graphique » Débutant n° 12, « Créer un tableau de bord » Débutant n° 16, vidéo suivante
+  « Explorer et filtrer un tableau de bord Metabase : clic et filtres liés » Intermédiaire n° 17 (**titre appelé à
+  changer** : une autre session la recentre sur « filtrage croisé et filtres liés » ; mettre à jour la fiche avec son
+  nouveau titre à l'intégration), « Graphiques trompeurs » Intermédiaire n° 20. L'image de l'ouverture ne porte pas de
+  numéro (« playlist Débutant »).
 - Écarts hérités de la vidéo d'origine (inchangés) : voir `fiche.json`.
 
 ## QA indépendante
