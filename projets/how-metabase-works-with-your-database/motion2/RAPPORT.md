@@ -88,26 +88,64 @@ Total refait : **303,90 s** sur 426,97 s. Plans Metabase gardés tels quels (123
 
 ## Erreurs corrigées au passage
 
-- **Mascotte « boîte noire »** (écran à visage, sans rapport avec une boîte noire) incrustée sur l'éditeur SQL filmé, et
-  qui réapparaissait pendant un dézoom : remplacée par une vraie boîte noire posée sur la même requête.
-- Schéma « tableau lumineux » écrit à la main (Caveat), sombre, en rupture avec le reste de la série ; mots coupés ou
-  serrés (« Éditeur & SQL » collé à l'axe, « Métadonnées » en travers de la flèche) ; vignette de tableau de bord en
+- **Mascotte « boîte noire »** (écran à visage, sans rapport avec une boîte noire) incrustée sur l'éditeur SQL filmé,
+  et qui réapparaissait pendant le dézoom vers les résultats : remplacée par une vraie boîte noire posée sur la même
+  requête, avec la chaîne complète « votre requête SQL → Metabase (ne lit pas le code) → envoyée telle quelle → votre base ».
+- Schéma « tableau lumineux » écrit à la main (Caveat), sombre, en rupture avec le reste de la série et peu lisible
+  (libellés serrés contre les traits, « Éditeur & SQL » collé à l'axe) ; vignette de tableau de bord au contenu en
   anglais qui apparaissait d'un coup (≈ 4:09) : remplacés.
-- Ancien schéma : « Résultats » écrit dans la boucle de la requête ; la base de l'application dessinée sans lien
-  « métadonnées → éditeur » lisible ; le cache sans flux : désormais requête → résultats → cache → relance servie par
-  le cache, base « pas sollicitée ».
-- Le modèle et la transformation étaient deux mots sur le schéma : le modèle est maintenant dans Metabase (vue,
-  recalcul, rien d'écrit), la transformation écrit une vraie table dans votre base (à la demande, planifiée,
-  incrémentale, nouvelles lignes).
+- Le cache est maintenant montré comme un flux (requête → résultats → cache ; relance servie par le cache, votre base
+  « pas sollicitée ») au lieu d'un mot posé sur le schéma.
+- Modèle et transformation : le modèle vit dans Metabase (vue, recalcul, rien d'écrit) ; la transformation écrit une
+  vraie table **dans** votre base (tranche dans le cylindre, à la demande, planifiée, incrémentale, nouvelles lignes).
 
 ## Contrôles
 
-(résultats détaillés : `controles/controles.txt`)
+Détail : `controles/controles.txt` (sortie de `controles/controler.py`).
+
+| Contrôle | Résultat |
+|---|---|
+| Durée, images | 426,967 s, 12 809 images avant et après (1920×1080, 30 i/s) : identique |
+| Son | même MD5 des paquets audio (`24b6edcb846398218f0a38113042a051`) : identique au bit près ; −16,4 LUFS, crête −4,4 dBFS avant et après |
+| Whisper medium (fr) | 937 mots avant, 937 après, transcription identique mot pour mot |
+| Plans Metabase gardés | écart moyen 0,00-0,02 niveau (gris 192×108), luminance moyenne inchangée (±0,01) : réencodés une fois (crf 17), pas de dérive de couleur |
+| Raccords | `controles/raccords.jpg` : 22 coupes franches propres ; fondu de la miniature (2,10-2,50 s) et vers la fin animée (423,77-424,17 s) reconstruits ; fin animée identique (écart 0,00) |
+| Synchro image / voix | par construction : chaque déclenchement est l'instant Whisper d'un mot (objet `W` de `anim.html`) ; relue par la QA (« à moins de 0,5 s presque partout ») |
+| Lisibilité | texte ≥ 30 px (mesuré par la QA : pastilles 31 px, libellés 39 px, titres 54 px), marges ≥ 120 px |
+| Planches | `controles/avant_apres_1..4.jpg` (46 instants), planches pleine taille de chaque plan regardées à chaque version |
 
 ## QA indépendante
 
-(voir `qa/QA.md`)
+Sous-agent Opus 5.5, effort `high`, sans connaître les conclusions de l'auteur (`qa/QA.md`, puis `qa/QA_v3.md`).
+
+- **1re passe (v2)** : NON LIVRABLE, 1 bloquant, 12 à corriger, 14 mineurs. Bloquant : panneau « Ce que range la base
+  de l'application » qui débordait sur le schéma estompé. À corriger : titre faux et cartes coupées net à 2:34-2:39 ;
+  table de la transformation dessinée hors de la base ; œil barré sur « Voit » ; flèche « envoyée telle quelle » à
+  l'envers et sans base ; jetons animés sur les libellés ; carte Résultats dans le panneau ; « Afficher le SQL » 0,6 s ;
+  « Ventilation / Exploration » barrées hors champ ; marges des panneaux de droite ; écran vide « Lequel choisir ? » ;
+  deux textes à 25-26 px ; pastilles collées au schéma.
+- **Corrections** : panneau centré, schéma masqué pendant la fiche ; titre « toute sa magie » et fondus en deux temps
+  (sortie puis entrée) ; table en tranche ambre dans le cylindre, « écrit dans votre base » ; œil ouvert ; requête SQL →
+  Metabase → votre base ; libellés estompés au passage des jetons, jetons effacés avant l'arrivée, chemin propre
+  cache → Metabase ; mini-table à 30 px arrêtée sous le panneau ; « Afficher le SQL » sur « Ce SQL » ; pastilles en
+  cascade dans le plan C ; fiches de droite dans x ≤ 1800, y ≤ 960 ; cartes de comparaison vides dès « lequel » ; code
+  de la transformation remplacé par « ventes par mois » (30 px) ; apostrophes typographiques ; titres des cartes ;
+  icône engrenage pour « Paramètres ».
+- **2e passe (v3)** : **livrable**, bloquant corrigé, 10 des 12 « à corriger » corrigés, 2 devenus mineurs ; 5 mineurs
+  nouveaux, aucun bloquant ni à corriger. Deux mineurs ensuite corrigés en v4 (halo de la tranche, flèches du cache trop
+  proches), plus les titres des plans F et G posés avant la coupe.
 
 ## Écarts
 
-(à compléter)
+- **Mineurs laissés** (QA v3) : quelques recouvrements de jetons de moins de 0,4 s (4:37, 4:39, 4:46, 5:38) ; pastilles
+  « Synchronisation / Analyse » à côté de la courbe plutôt que dessus ; « Pas à chaque requête » en bas à gauche ;
+  « Sans comprendre la requête, pas de : » ≈ 5 s sans suite à la fin du plan B (la liste arrive au retour du plan C,
+  quand elle est dite) ; tiers droit vide pendant la construction du schéma (plan A) ; courts écrans « titre seul » de
+  0,2-0,3 s entre deux compositions.
+- **Simplifications voulues** : la synchronisation est dessinée de votre base vers la base de l'application (c'est
+  Metabase qui lit puis écrit) ; « le modèle ne stocke rien » suit la voix (la persistance des modèles existe en option).
+- **Plans Metabase réencodés une fois** (crf 17, écart moyen ≤ 0,02 niveau, PSNR 50-67 dB) : invisible, mais ce n'est
+  pas une copie au bit près ; une découpe aux images clés aurait gardé le flux d'origine.
+- Police du code (« ventes_mensuelles », SQL) : JetBrains Mono / DejaVu Sans Mono du système, pas une police du dépôt.
+- Durée, titre, miniature : inchangés. Rien n'est modifié dans `videos_fr_entreprise/`, `playlists.json`,
+  `PLAYLISTS.md` : l'intégration consiste à remplacer le fichier `3-avance/01 - ….mp4` par la vidéo de ce dossier.

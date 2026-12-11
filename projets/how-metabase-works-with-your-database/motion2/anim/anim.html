@@ -296,7 +296,7 @@ const D_TRF = 'M1282 280 L1326 280';
 const D_ECR = 'M1400 386 C 1400 600, 1220 740, 1092 806';
 const TAB = { x: 1250, y: 792, w: 230, h: 140 };
 const D_LIT = D_RES;
-const D_CACHE = 'M378 516 C 460 506, 550 482, 630 470';                             // cache → Metabase
+const D_CACHE = 'M380 520 C 470 526, 560 506, 630 496';                             // cache → Metabase
 const LBL = { x: 450, y: 690 };                    // libellés du processus de synchronisation
 
 function schema(t, e) {
@@ -430,7 +430,7 @@ function schema(t, e) {
     el('path', { d: `M${BASE.cx - BASE.rx + 3} ${y0} V${BASE.ty + BASE.h} A${BASE.rx - 3} ${BASE.rx * 0.26} 0 0 0 ${BASE.cx + BASE.rx - 3} ${BASE.ty + BASE.h} V${y0} A${BASE.rx - 3} ${BASE.rx * 0.26} 0 0 1 ${BASE.cx - BASE.rx + 3} ${y0} Z`, fill: C.ambreC, stroke: C.ambre, 'stroke-width': 3 }, G);
     for (let i = 0; i < 5; i++) { const k = clamp(nl - i); if (k <= 0) continue; const neuve = i >= 3;
       el('rect', { x: BASE.cx - 80 + i * 33, y: y0 + 14, width: 26, height: 26, rx: 5, fill: neuve ? C.vert : C.ambre, opacity: k }, G); }
-    if (e.hTab > 0) el('ellipse', { cx: BASE.cx, cy: y0 + 30, rx: BASE.rx + 26, ry: 52, fill: 'none', stroke: C.ambre, 'stroke-width': 4, opacity: e.hTab }, G);
+    if (e.hTab > 0) el('ellipse', { cx: BASE.cx, cy: y0 + 28, rx: BASE.rx + 8, ry: 36, fill: 'none', stroke: C.ambre, 'stroke-width': 4, opacity: e.hTab }, G);
     txt('ventes_mensuelles', 1100, 878, { size: 30, w: 700, fill: C.ambreF, cls: 'mono' }, G);
     txt('une vraie table', 1100, 918, { size: 30, w: 700, fill: C.gris, a: e.tabSous ?? 1 }, G);
     if (e.nouv > 0) pilule(D, 1450, 898, '+ nouvelles lignes', { icone: IC.plus, bord: C.vert, fill: C.vertF, fond: C.vertC, a: e.nouv, sc: lerp(.85, 1, back(e.nouv)) });

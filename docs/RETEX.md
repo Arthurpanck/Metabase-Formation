@@ -4461,3 +4461,34 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
   2,3 / 2,6 / 2,8 / 3,0 / 3,5 s, LUFS, puis `controles.py` (contrôle « miniature » : image à 1,0 s ≈ PNG).
 - **Renumérotation** : `generer_docs.py` corrige les liens mais pas les libellés « Débutant NN - » / « Intermédiaire NN - »
   des tableaux de `RETOUCHES.md` : les recaler à la main.
+
+## 98. Avancé 01 : tout le motion design refait sans toucher à la voix ni aux plans Metabase (11 décembre 2026)
+
+Demande : « la voix est parfaite, le motion design horrible ». Dossier et rapport :
+`projets/how-metabase-works-with-your-database/motion2/` (`RAPPORT.md`, `qa/QA.md`, `qa/QA_v3.md`). 11 plans, 303,9 s
+refaits sur 426,97 s ; 0 crédit ElevenLabs ; durée, titre et miniature inchangés.
+
+- **Relever les plans à remplacer sur la vidéo habillée** : luminance moyenne image par image (96×54) ; schéma sombre ≈ 23,
+  Metabase ≈ 245, coupes franches → bornes exactes en images (`plans.json`). Chercher aussi les **incrustations dans les
+  plans filmés** (ici une mascotte posée sur l'éditeur SQL zoomé, et encore visible pendant un dézoom) : elles sont du
+  motion design et se remplacent avec le plan voisin.
+- **Une seule page SVG, temps absolu de la vidéo habillée** (`window.render(t)`) : chaque plan est rendu sur ses bornes
+  (même nombre d'images) ; les instants des mots (Whisper medium) sont écrits en clair dans le code (objet `W`) ; un seul
+  schéma persistant se construit d'un plan à l'autre, ce qui garde la continuité malgré les coupes vers Metabase.
+  Rendu Playwright → ffmpeg ≈ 12 i/s par navigateur, 3 en parallèle (`rendre_plans.sh`).
+- **Pas de rehabillage** : les deux fondus d'habillage sont reconstruits dans le rendu (miniature = PNG d'une image de
+  la vidéo, xfade linéaire de 12 images ; dernière image tenue, fondue vers les images 1-11 de
+  `outils/montage/fin/fin_logo_metabase.mp4`, aligné à l'image près par écart au clip).
+- **Assemblage sans dérive** : un seul graphe ffmpeg en YUV (`trim` de la vidéo actuelle + plans, `concat`), son en
+  `-c:a copy` → MD5 audio identique, LUFS identique, Whisper identique mot pour mot ; plans Metabase à ≤ 0,02 niveau.
+  `remonter.py` inutile quand rien n'est coupé ni doublé.
+- **Lisibilité, à fixer avant de dessiner** (retour de la session parente après le point d'étape, puis QA) : en
+  1920×1080, ≥ 30 px pour tout libellé ou pastille (code compris), titres 52 px, marges ≈ 120 px ; regarder les images
+  en pleine taille, pas en vignettes. La 1re version (pastilles à 19-22 px, schéma au centre) a dû être entièrement
+  remise à l'échelle.
+- **Pièges vus par la QA** (corrigés) : jetons animés qui passent sur les libellés fixes (estomper le libellé au
+  passage, effacer le jeton avant l'arrivée, un chemin par sens) ; fiche de détail en surimpression sur un schéma
+  seulement estompé (le masquer complètement) ; icône contradictoire (œil barré sur « voit ») ; flèche dont le sens
+  change le propos ; idée dite pendant le plan Metabase mais « jouée » hors champ (barrer au retour, au mot) ; plan
+  suivant une coupe dont le titre est encore en fondu (poser le titre avant la coupe) ; fondus enchaînés entre deux
+  compositions (sortie puis entrée).
