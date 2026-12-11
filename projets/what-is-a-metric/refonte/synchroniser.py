@@ -26,9 +26,15 @@ for r in sorted([r for r in R if r.get('mot')], key=lambda r: r['reel']):
     if ecart <= 1.0: continue
     mots = [w for w in MOTS if T[n] - 0.2 <= w[1] <= SV[n]['fin'] + 0.1]
     idx = min(range(len(mots)), key=lambda i: abs(mots[i][1] - r['t_mot']))
+    # ponctuation prise dans le TEXTE de la réplique (Whisper en perd souvent : « produit ? » -> « produit »)
+    toks = []
+    for w in (SB[n].get('texte_oral') or SB[n]['texte']).split():
+        if any(ch.isalnum() for ch in w): toks.append(w)
+        elif toks: toks[-1] += w
+    ponct = [t.rstrip('»" ') for t in toks] if len(toks) == len(mots) else [m[0].rstrip() for m in mots]
     k = idx
     while k > 0:
-        p = mots[k - 1][0].rstrip()
+        p = ponct[k - 1]
         if p.endswith(PONCT_FORTE): break   # jamais après une virgule : pas de voix hachée au milieu d'un groupe
         k -= 1
     if k == 0 and any(e.get('mot', [0])[0] == n and e['t_mot'] < r['t_mot'] - 0.05 for e in R):

@@ -265,8 +265,8 @@ module.exports = (M) => {
       // 20 : nom et sauvegarde
       await clickAt(A(20, /nommez/), bouton('Sauvegarder').first(), { mot: [20, /nommez/] });
       const nom = fen().getByRole('textbox', { name: 'Nom' }); await nom.waitFor({ timeout: 10000 });
-      await ancrePeinte(DERN + 0.4);
-      await clickAt(DERN + 1.0, nom);
+      await ancrePeinte(DERN + 0.3);
+      await clickAt(DERN + 0.5, nom);
       await page.keyboard.press('Control+a');
       await frappe(A(20, /taux/, 0), A(20, /taux/, 1.0), 'Taux de commandes remisées', [20, /taux/]);
       // pas de description ici : elle était tapée sans être annoncée (QA) ; la description est montrée pour la 1re métrique
@@ -469,8 +469,8 @@ module.exports = (M) => {
       // 35 : revenir au temps, puis « Ajouter un regroupement de série » : Catégorie
       const vDate = page.getByRole('button', { name: /Date de commande/ }).filter({ visible: true }).first();
       // retour au temps sur « ajoutez » (avant : pendant un silence, sans annonce, QA3 A9)
-      await clickAt(Math.max(DERN + 1.0, A(35, /ajoutez/, -0.2)), vDate, { mot: [35, /ajoutez/] });
-      await sleep(M.DEBUG ? 300 : 700);
+      await clickAt(Math.max(DERN + 1.0, A(35, /ajoutez/, -0.7)), vDate, { mot: [35, /ajoutez/] });
+      await sleep(M.DEBUG ? 200 : 400);
       await clickAt(A(35, /dimension/, -0.2), pillMetrique(), { mot: [35, /dimension/] });
       const serie = page.getByRole('menuitem', { name: /Ajouter un regroupement de série/ }); await serie.waitFor({ timeout: 10000 });
       await clickAt(A(35, /mois/), serie, { mot: [35, /mois/] });
