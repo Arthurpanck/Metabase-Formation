@@ -42,11 +42,16 @@
   avec la vidéo composée de part et d'autre (À L'EXTÉRIEUR de [a, b]). Sert pour ce qui n'est PAS Metabase et ne se
   rejoue pas (logiciel tiers montré en comparaison, vidéo 040 : Power BI). Forme courte [a, b] acceptée. Les cartes
   (transparentes ou non) restent posées par-dessus.
+- Coupes dans l'original (optionnel) : montage.coupes = [[a, b], ...] (s d'origine) : passages retirés de la vidéo finale
+  (voir coupes.py). Tous les instants du projet restent ceux de l'original ; la vidéo dure duree - somme des coupes ;
+  --debut/--fin, --audio et --ass sont alors sur la timeline FINALE (assembler_voix.py et sous_titres.py convertissent).
 Usage :
   python3 composer.py --projet projets/X --raw raw.mkv --sortie video.mp4 [--audio voix.wav] [--ass st.ass] [--debut 8 --fin 14]
 Durée du rendu ≈ 4-5x le temps réel sur 1 processus ; utiliser rendu_parallele.py pour un rendu complet.
 """
 import cv2, json, os, sys, subprocess, argparse, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coupes import lire as lire_coupes, vers_origine, duree_finale
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--projet', required=True)
@@ -68,6 +73,8 @@ if A.threads:
 
 W, H = (int(v) for v in mt.get('sortie', [1920, 1080]))
 DUR = mt['duree']
+COUPES = lire_coupes(mt)          # passages de l'original retirés (instants d'origine) ; [] = aucun
+DUR_FINALE = duree_finale(mt)
 FPS = mt.get('fps', 30)
 DPR = cfg.get('dpr', 1.5)
 VW, VH = cfg['viewport']['w'], cfg['viewport']['h']
@@ -734,11 +741,11 @@ def src_index(t):
 
 cur_idx, cur = -1, None
 i_start = int(round(A.debut * FPS))
-i_end = int(round((A.fin if A.fin is not None else DUR) * FPS))
+i_end = int(round((A.fin if A.fin is not None else DUR_FINALE) * FPS))   # timeline finale (coupes retirées)
 
 # seek direct pour un rendu partiel : on se place quelques images avant la première image source utile
 if i_start > 0:
-    want0 = src_index(src_time(i_start / FPS))
+    want0 = src_index(src_time(vers_origine(i_start / FPS, COUPES)))
     target = max(0, want0 - 5)
     if target > 0 and PTS is not None and len(PTS) > target:
         # capture à horodatage variable (images perdues sous forte charge) : CAP_PROP_POS_FRAMES convertit le rang en
@@ -768,7 +775,7 @@ if A.threads:
 cmd += ['-movflags', '+faststart', A.sortie]
 ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
 for i in range(i_start, i_end):
-    tau = i / FPS
+    tau = vers_origine(i / FPS, COUPES)   # instant d'origine montré à l'image i de la vidéo finale
     want = src_index(src_time(tau))
     while cur_idx < want:
         if not cap.grab():

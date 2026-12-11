@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Motion design · Jointures dans Metabase</title>
+<!-- Refonte de l'Intermédiaire 05. Chaque image est une fonction PURE du temps t (s, temps de la vidéo finale non habillée) :
+     window.rendre(t). window.DATA = { T: {id: début de parole}, mots: [[mot, début, fin]...], blocs, duree } (plan.py).
+     T(id, d) = début de la réplique + d ; W(id, /mot/, d) = instant du mot (mots.json), à défaut T(id, d).
+     Style de la série : fond clair, Lato, bleu Metabase #509EE3, texte marine, panneaux blancs ombrés. -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../../outils/montage/polices/Lato-Black.ttf); }
+:root { --bleu: #509EE3; --bleu-f: #2370C4; --marine: #103A68; --texte: #2E353B; --gris: #69788C; --pale: #CDE2F6;
+  --vert: #88BF4D; --vert-f: #4E8A25; --violet: #7172AD; --orange: #F2A86F; --orange-f: #E07B2E; --rouge: #E35050; --fond: #EBF4FB; --saumon: #F3A08F; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fond); font-family: Lato, sans-serif; color: var(--texte); }
+#fond { position: absolute; inset: 0; background: radial-gradient(ellipse 1400px 900px at 70% 20%, #F6FAFE 0%, #EBF4FB 60%, #E3EFF8 100%); }
+.scene { position: absolute; inset: 0; opacity: 0; display: none; }
+.abs { position: absolute; }
+.centre { left: 0; right: 0; text-align: center; }
+.entete { position: absolute; left: 70px; top: 46px; display: flex; align-items: center; gap: 26px; }
+.entete img { width: 64px; height: 64px; }
+.kicker { font-size: 27px; font-weight: 700; color: var(--bleu); }
+.titre { font-size: 50px; font-weight: 900; color: var(--marine); margin-top: 2px; letter-spacing: -0.3px; }
+.carte { background: #fff; border-radius: 18px; box-shadow: 0 10px 34px rgba(16, 58, 104, .13); }
+.pill { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px; border-radius: 40px; background: var(--bleu); color: #fff; font-weight: 700; font-size: 28px; white-space: nowrap; }
+.pill.rouge { background: var(--rouge); } .pill.vert { background: var(--vert-f); } .pill.marine { background: var(--marine); }
+.pill.orange { background: var(--orange-f); } .pill.clair { background: #fff; color: var(--marine); box-shadow: 0 4px 14px rgba(16,58,104,.12); }
+.pill.petit { font-size: 22px; padding: 7px 16px; }
+.sql { display: inline-block; padding: 5px 14px; border-radius: 8px; background: var(--marine); color: #fff; font-weight: 700; font-size: 20px; letter-spacing: 1px; }
+/* tableaux */
+.tbl { position: absolute; background: #fff; border-radius: 14px; box-shadow: 0 8px 28px rgba(16,58,104,.12); overflow: hidden; }
+.tbl .nom { height: 50px; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-weight: 900; font-size: 25px; color: var(--marine); border-bottom: 2px solid #EEF3F8; }
+.tbl .ent, .tbl .lg { display: flex; align-items: center; }
+.tbl .ent { height: 36px; font-size: 18px; font-weight: 700; color: var(--bleu-f); background: #F6FAFE; border-bottom: 1px solid #E6EEF6; }
+.tbl .lg { font-size: 20px; color: var(--texte); border-bottom: 1px solid #F1F5F9; font-variant-numeric: tabular-nums; }
+.tbl .c { padding: 0 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 100%; display: flex; align-items: center; position: relative; }
+.tbl .c.n { justify-content: flex-end; }
+.tbl .lg .c.vide { background: repeating-linear-gradient(45deg, #FDF0E6 0 6px, #FAE2D0 6px 12px); }
+.col-hl { position: absolute; border-radius: 8px; pointer-events: none; }
+svg.liens { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.vole { position: absolute; font-size: 20px; padding: 0 12px; display: flex; align-items: center; background: #EAF3FC; border-radius: 6px; color: var(--marine); font-weight: 700; white-space: nowrap; }
+.source { position: absolute; width: 400px; padding: 26px 26px 22px; }
+.source .tete { display: flex; align-items: center; gap: 16px; font-weight: 900; font-size: 30px; color: var(--marine); }
+.source .ico { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex: none; }
+.item { display: flex; align-items: center; gap: 30px; height: 118px; padding: 0 40px; width: 1240px; font-size: 40px; font-weight: 700; color: var(--marine); }
+.choix { display: flex; align-items: center; height: 128px; width: 1460px; padding: 0 40px; gap: 30px; }
+.choix .besoin { width: 560px; font-size: 34px; font-weight: 700; color: var(--marine); }
+.choix .type { font-size: 32px; font-weight: 900; color: var(--marine); }
+</style></head>
+<body>
+<div id="fond"></div>
+<div id="racine"></div>
+<script>
+const DATA = window.DATA;
+const TT = DATA.T, MOTS = DATA.mots || [];
+const ORDRE = Object.keys(TT).sort((a, b) => TT[a] - TT[b]);
+const T = (n, d = 0) => (TT[n] != null ? TT[n] : 0) + d;
+const finP = (n) => { const i = ORDRE.indexOf(n); return i + 1 < ORDRE.length ? TT[ORDRE[i + 1]] : DATA.duree; };
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function W(n, re, d = 0.3, k = 0) {
+  const a = T(n) - 0.3, b = finP(n) + 0.3;
+  const m = MOTS.filter(([w, s]) => s >= a && s <= b && re.test(norm(w)));
+  return m[k] ? m[k][1] : T(n, d);
+}
+const cl = (x) => x < 0 ? 0 : x > 1 ? 1 : x;
+const ease = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const easeOut = (p) => 1 - Math.pow(1 - p, 3);
+const P = (t, a, d = 0.5) => ease(cl((t - a) / d));
+const lerp = (a, b, u) => a + (b - a) * u;
+const R = document.getElementById('racine');
+function vis(el, p, dy = 24, sc = 0, dx = 0) {
+  if (!el) return;
+  el.style.opacity = p; el.style.transform = `translate(${(1 - p) * dx}px, ${(1 - p) * dy}px)` + (sc ? ` scale(${1 - sc + sc * p})` : '');
+  el.style.visibility = p <= 0.001 ? 'hidden' : 'visible';
+}
+const nb = (v, dec = 2) => typeof v === 'number' && !Number.isInteger(v) ? v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace(/[  ]/g, ' ') : String(v);
+const g = (el, i) => el.querySelector('#' + i);
+
+// ---------------- icônes (traits simples) ----------------
+const I = {
+  table: (s = 26, c = '#509EE3') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.5h18M3 14.8h18M9.5 9.5V20"/></svg>`,
+  panier: (s = 38) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 10.5h10.6L20.5 7H6.4"/><circle cx="9.5" cy="19" r="1.6" fill="#fff"/><circle cx="16.8" cy="19" r="1.6" fill="#fff"/></svg>`,
+  gens: (s = 38) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M2.8 19.5c.8-3.6 3.2-5.4 6.2-5.4s5.4 1.8 6.2 5.4"/><circle cx="17" cy="9.5" r="2.6"/><path d="M16.5 14.2c2.4.1 4 1.6 4.7 4.6"/></svg>`,
+  etiquette: (s = 38) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.5 12.2V4.5h7.7l9.3 9.3-7.7 7.7z"/><circle cx="8" cy="9" r="1.6" fill="#fff"/></svg>`,
+  facture: (s = 38) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>`,
+  batiment: (s = 70) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#103A68" stroke-width="1.7" stroke-linejoin="round"><path d="M4 21V5.5L13 3v18M13 9l7 2.2V21M2.5 21h19"/><path d="M7 8h2.5M7 11.5h2.5M7 15h2.5M16 13.5h1.6M16 16.8h1.6"/></svg>`,
+  cle: (s = 46, c = '#103A68') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M17.5 12v3.5M20.5 12v2.5"/></svg>`,
+  ok: (s = 50) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#4E8A25"/><path d="M7 12.3l3.2 3.2L17.2 8.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  non: (s = 34) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#E35050"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+  outil: (s = 46) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>`,
+  fleche: (s = 46, c = '#69788C') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M14 7l5 5-5 5"/></svg>`,
+};
+/** diagramme de Venn : quelle(s) partie(s) remplies : g (gauche seule), m (intersection), d (droite seule) */
+function venn(type, s = 150) {
+  const r = s * 0.3, cx1 = s * 0.38, cx2 = s * 0.62, cy = s * 0.5, B = '#509EE3', S = '#F3A08F';
+  const parts = { gauche: 'gm', interne: 'm', droite: 'md', complete: 'gmd' }[type] || '';
+  const id = 'v' + type + s;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
+    <defs><clipPath id="${id}a"><circle cx="${cx1}" cy="${cy}" r="${r}"/></clipPath><clipPath id="${id}b"><circle cx="${cx2}" cy="${cy}" r="${r}"/></clipPath></defs>
+    ${parts.includes('g') ? `<circle cx="${cx1}" cy="${cy}" r="${r}" fill="${B}"/>` : ''}
+    ${parts.includes('d') ? `<circle cx="${cx2}" cy="${cy}" r="${r}" fill="${S}"/>` : ''}
+    ${parts.includes('m') ? `<circle cx="${cx2}" cy="${cy}" r="${r}" fill="#3F7FC8" clip-path="url(#${id}a)"/>` : (parts.includes('g') || parts.includes('d') ? `<circle cx="${cx2}" cy="${cy}" r="${r}" fill="#fff" clip-path="url(#${id}a)"/>` : '')}
+    <circle cx="${cx1}" cy="${cy}" r="${r}" fill="none" stroke="#103A68" stroke-width="${s / 50}"/><circle cx="${cx2}" cy="${cy}" r="${r}" fill="none" stroke="#103A68" stroke-width="${s / 50}"/></svg>`;
+}
+
+// ---------------- tableau générique (DOM) ----------------
+/** cols = [[libellé, largeur, numérique?]], lignes = [[valeurs]] ; renvoie le HTML ; géométrie : x, y, rh (hauteur de ligne) */
+function tableau(id, x, y, titre, cols, lignes, o = {}) {
+  const rh = o.rh || 34, w = cols.reduce((a, c) => a + c[1], 0);
+  let h = `<div class="tbl" id="${id}" style="left:${x}px; top:${y}px; width:${w}px; ${o.style || ''}">`;
+  h += `<div class="nom">${I.table(26, o.couleur || '#509EE3')}<span>${titre}</span></div>`;
+  h += `<div class="ent">${cols.map((c, j) => `<div class="c ${c[2] ? 'n' : ''}" data-col="${j}" style="width:${c[1]}px">${c[0]}</div>`).join('')}</div>`;
+  lignes.forEach((l, r) => { h += `<div class="lg" data-r="${r}" style="height:${rh}px">${l.map((v, j) => `<div class="c ${cols[j][2] ? 'n' : ''} ${v === '' ? 'vide' : ''}" data-col="${j}" style="width:${cols[j][1]}px">${v === '' ? '' : nb(v)}</div>`).join('')}</div>`; });
+  return h + '</div>';
+}
+/** géométrie d'une cellule (px de la page) : tableau à (x, y), en-tête 50 + 36 */
+function geo(x, y, cols, rh, r, j) {
+  const cx = x + cols.slice(0, j).reduce((a, c) => a + c[1], 0);
+  return { x: cx, y: y + 86 + r * rh, w: cols[j][1], h: rh };
+}
+const lignes = (el, id) => [...el.querySelectorAll(`#${id} .lg`)];
+const cell = (el, id, r, j) => el.querySelector(`#${id} .lg[data-r="${r}"] .c[data-col="${j}"]`);
+const entete = (el, id, j) => el.querySelector(`#${id} .ent .c[data-col="${j}"]`);
+function courbe(a, b, cx = 0.5) {   // liaison horizontale en S de a vers b
+  const mx = lerp(a.x, b.x, cx);
+  return `M ${a.x} ${a.y} C ${mx} ${a.y}, ${mx} ${b.y}, ${b.x} ${b.y}`;
+}
+function trait(p, path, prog, couleur = '#4E8A25', l = 3, pointille = false) {
+  p.setAttribute('d', path); p.setAttribute('stroke', couleur); p.setAttribute('stroke-width', l);
+  const L = 2000; p.setAttribute('stroke-dasharray', pointille ? '8 8' : L); p.setAttribute('stroke-dashoffset', pointille ? 0 : L * (1 - prog));
+  p.style.opacity = pointille ? prog : (prog > 0 ? 1 : 0);
+}
+
+// ---------------- données ----------------
+// base « test » des types de jointure (commandes 1-10, produits 1-10 ; commande 11 ajoutée pour les types)
+const CMD = [[1, 4, 2], [2, 7, 3], [3, 5, 2], [4, 6, 6], [5, 8, 5], [6, 7, 3], [7, 4, 5], [8, 5, 7], [9, 9, 3], [10, 2, 2], [11, 11, 4]];
+const PROD = [[1, 'Rustic Paper Wallet', 29.46], [2, 'Small Marble Shoes', 70.08], [3, 'Synergistic Granite Chair', 35.39], [4, 'Enormous Aluminum Shirt', 73.99],
+  [5, 'Enormous Marble Wallet', 82.75], [6, 'Small Marble Hat', 64.96], [7, 'Aerodynamic Linen Coat', 98.82], [8, 'Enormous Steel Watch', 65.89],
+  [9, 'Practical Bronze Computer', 58.31], [10, 'Mediocre Wooden Table', 31.79]];
+const prodDe = (id) => PROD.find(p => p[0] === id);
+// base d'exemple de Metabase (vraies lignes : commandes 1-5 et leurs produits)
+const EX_CMD = [[1, 14, 39.72], [2, 123, 117.03], [3, 105, 49.21], [4, 94, 115.23], [5, 132, 134.91]];
+const EX_PROD = [[14, 'Awesome Concrete Shoes', 'Widget'], [94, 'Awesome Bronze Plate', 'Widget'], [105, 'Fantastic Wool Shirt', 'Gadget'], [123, 'Mediocre Wooden Bench', 'Gizmo'], [132, 'Sleek Steel Table', 'Widget']];
+
+// ---------------- scènes ----------------
+const SCENES = [];
+function scene(cfg) { const el = document.createElement('div'); el.className = 'scene'; R.appendChild(el); cfg.el = el; cfg.build(el); SCENES.push(cfg); return cfg; }
+const entetes = (kicker, titre, idt = 'h_t') => `<div class="entete" id="h_e"><img src="logo_points.png"><div><div class="kicker">${kicker}</div><div class="titre" id="${idt}">${titre}</div></div></div>`;
+
+// ======== 1 : des données dans plusieurs outils (o1-o2) ========
+const SOURCES = [
+  { nom: 'Boutique en ligne', ico: I.panier(), c: '#509EE3', table: 'Commandes', cols: [['ID commande', 140, 1], ['ID produit', 126, 1], ['Total', 112, 1]], l: [[1, 14, 39.72], [2, 123, 117.03], [3, 105, 49.21]], mot: /ventes/ },
+  { nom: 'CRM', ico: I.gens(), c: '#7172AD', table: 'Clients', cols: [['ID client', 92, 1], ['Nom', 214], ['État', 72]], l: [[1, 'Hudson Borer', 'NE'], [2, 'Domenica Williamson', 'IA'], [3, 'Lina Heaney', 'MN']], mot: /clients/ },
+  { nom: 'Catalogue', ico: I.etiquette(), c: '#88BF4D', table: 'Produits', cols: [['ID produit', 96, 1], ['Titre', 190], ['Catégorie', 92]], l: [[14, 'Awesome Concrete Shoes', 'Widget'], [94, 'Awesome Bronze Plate', 'Widget'], [105, 'Fantastic Wool Shirt', 'Gadget']], mot: /produits/ },
+  { nom: 'Facturation', ico: I.facture(), c: '#F2A86F', table: 'Factures', cols: [['ID facture', 126, 1], ['ID compte', 126, 1], ['Montant', 126, 1]], l: [[1, 36, 295], [2, 28, 295], [3, 244, 295]], mot: /catalogue/ },
+];
+scene({ ids: ['o1', 'o2'], build(el) {
+  el.innerHTML = entetes('Pourquoi une jointure ?', 'Des données dans plusieurs outils') + `
+  <div class="abs carte" id="s_hub" style="left:770px; top:200px; width:380px; height:120px; display:flex; align-items:center; justify-content:center; gap:22px">
+    ${I.batiment(70)}<span style="font-size:34px; font-weight:900; color:#103A68">Votre entreprise</span></div>
+  <svg class="liens">${SOURCES.map((s, i) => `<path id="s_l${i}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  ${SOURCES.map((s, i) => `<div class="abs carte source" id="s_c${i}" style="left:${50 + i * 460}px; top:430px; width:430px">
+     <div class="tete"><div class="ico" style="background:${s.c}">${s.ico}</div><span>${s.nom}</span></div>
+     <div style="position:relative; height:262px; margin-top:22px" id="s_t${i}">${tableau('s_tb' + i, 0, 0, s.table, s.cols, s.l, { rh: 42, couleur: s.c, style: 'box-shadow:none; border:2px solid #EEF3F8' })}</div></div>`).join('')}
+  <div class="abs centre" id="s_bilan" style="top:960px"><span class="pill marine">Chaque outil a sa propre table</span></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), 1, 0);                 // 1re image utile (habillage : fondu depuis la miniature) : titre et entreprise déjà là
+  vis(g(el, 's_hub'), 1, 0);
+  SOURCES.forEach((s, i) => {
+    const a = W('o2', s.mot, 0.8 + i * 1.1) - 0.15 + (i === 3 ? 0.55 : 0);
+    vis(g(el, 's_c' + i), P(t, a, 0.5), 40);
+    const x = 50 + i * 460 + 215;
+    trait(g(el, 's_l' + i), `M 960 320 C 960 380, ${x} 360, ${x} 430`, P(t, a - 0.25, 0.45), s.c, 4);
+  });
+  vis(g(el, 's_bilan'), P(t, W('o3', /outil/, 0.5) - 0.2, 0.5), 16);
+} });
+
+// ======== 2 : une question, deux tables, une clé (o3-o6) ========
+const A2 = () => W('o3', /^or/, 2.2) - 0.35;   // la scène 1 tient jusqu'à « Chaque outil a sa propre table. »
+const Q_CMD = [['ID commande', 160, 1], ['ID produit', 140, 1], ['Total', 120, 1]];
+const Q_PROD = [['ID produit', 140, 1], ['Titre', 290], ['Catégorie', 150]];
+const QX1 = 180, QX2 = 1160, QY = 380, QRH = 52;
+scene({ ids: ['o3', 'o4', 'o5', 'o6'], build(el) {
+  el.innerHTML = entetes('Pourquoi une jointure ?', 'Une question, deux tables') + `
+  <div class="abs centre" id="q_q" style="top:205px"><span class="pill clair" style="font-size:38px; padding:18px 40px">« Quel chiffre d'affaires par catégorie de produit ? »</span></div>
+  ${tableau('q_cmd', QX1, QY, 'Commandes', Q_CMD, EX_CMD, { rh: QRH })}
+  ${tableau('q_prod', QX2, QY, 'Produits', Q_PROD, EX_PROD, { rh: QRH, couleur: '#88BF4D' })}
+  <div class="col-hl" id="q_hl_tot"></div><div class="col-hl" id="q_hl_cat"></div><div class="col-hl" id="q_hl_id1"></div><div class="col-hl" id="q_hl_id2"></div>
+  <svg class="liens">${EX_CMD.map((c, r) => `<path id="q_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  <div class="abs" id="q_n1" style="left:${QX1}px; top:${QY + 86 + 5 * QRH + 22}px; width:420px; text-align:center"><span class="pill rouge petit">${I.non(26)} pas de catégorie</span></div>
+  <div class="abs" id="q_n2" style="left:${QX2}px; top:${QY + 86 + 5 * QRH + 22}px; width:580px; text-align:center"><span class="pill rouge petit">${I.non(26)} pas de montant</span></div>
+  <div class="abs" id="q_cle" style="left:${(QX1 + 420 + QX2) / 2 - 150}px; top:${QY - 40}px; width:300px; text-align:center"><span class="pill clair">${I.cle(36)} clé commune</span></div>
+  <div class="abs centre" id="q_j" style="top:${QY + 86 + 5 * QRH + 100}px"><span class="pill" style="font-size:34px; padding:14px 34px">${venn('interne', 46).replace('#3F7FC8', '#fff')} Jointure</span></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), 1, 0);
+  vis(g(el, 'q_q'), P(t, W('o3', /quel/, 3.6) - 0.2, 0.5), 20, 0.1);
+  vis(g(el, 'q_cmd'), P(t, A2() + 0.1, 0.5), 30);
+  vis(g(el, 'q_prod'), P(t, A2() + 0.35, 0.5), 30);
+  const hl = (id, x, y, w, h, c, p) => { const e = g(el, id); e.style.cssText = `left:${x - 4}px; top:${y}px; width:${w + 8}px; height:${h}px; background:${c}; opacity:${p}; border:3px solid ${c.replace('0.18', '0.9')}`; };
+  const colH = 36 + 5 * QRH;
+  hl('q_hl_tot', QX1 + 300, QY + 50, 120, colH, 'rgba(78,138,37,0.18)', P(t, W('o4', /montants/, 0.6), 0.4));
+  hl('q_hl_cat', QX2 + 430, QY + 50, 150, colH, 'rgba(113,114,173,0.18)', P(t, W('o4', /categorie/, 2.2), 0.4));
+  const tid = W('o5', /idee|produit/, 3.6);
+  hl('q_hl_id1', QX1 + 160, QY + 50, 140, colH, 'rgba(80,158,227,0.18)', P(t, tid - 0.1, 0.4));
+  hl('q_hl_id2', QX2, QY + 50, 140, colH, 'rgba(80,158,227,0.18)', P(t, tid + 0.1, 0.4));
+  vis(g(el, 'q_n1'), P(t, W('o5', /aucune/, 0.2), 0.4) * (1 - P(t, tid, 0.4)), 12);
+  vis(g(el, 'q_n2'), P(t, W('o5', /aucune/, 0.2) + 0.25, 0.4) * (1 - P(t, tid, 0.4)), 12);
+  EX_CMD.forEach((c, r) => {
+    const rp = EX_PROD.findIndex(p => p[0] === c[1]);
+    const a = { x: QX1 + 420, y: QY + 86 + r * QRH + QRH / 2 }, b = { x: QX2, y: QY + 86 + rp * QRH + QRH / 2 };
+    trait(g(el, 'q_l' + r), courbe(a, b), P(t, tid + 0.3 + r * 0.15, 0.6), '#509EE3', 3);
+  });
+  vis(g(el, 'q_cle'), P(t, W('o6', /cle/, 0.3), 0.45), 14, 0.2);
+  vis(g(el, 'q_j'), P(t, W('o6', /jointure/, 2.6) - 0.1, 0.45), 16, 0.2);
+} });
+
+// ======== 3 : comment ça marche (c1-c5) ========
+const C_CMD = [['ID commande', 150, 1], ['ID produit', 130, 1], ['Quantité', 120, 1]];
+const C_PROD = [['ID produit', 130, 1], ['Nom', 300], ['Prix', 110, 1]];
+const C_RES = [['ID commande', 150, 1], ['ID produit', 130, 1], ['Quantité', 120, 1], ['Nom', 300], ['Prix', 110, 1], ['Total', 140, 1]];
+const CX1 = 150, CX2 = 1230, CY = 175, CRH = 30, RX = 425, RY = 585, RRH = 31;
+const C10 = CMD.slice(0, 10);
+scene({ ids: ['c1', 'c2', 'c3', 'c4', 'c5'], build(el) {
+  el.innerHTML = entetes('Comment ça marche ?', 'Ligne par ligne, grâce à la clé') + `
+  ${tableau('c_cmd', CX1, CY, 'Commandes', C_CMD, C10, { rh: CRH })}
+  ${tableau('c_prod', CX2, CY, 'Produits', C_PROD, PROD, { rh: CRH, couleur: '#88BF4D' })}
+  ${tableau('c_res', RX, RY, 'Résultat de la jointure', C_RES, C10.map(c => { const p = prodDe(c[1]); return [c[0], c[1], c[2], p[1], p[2], +(p[2] * c[2]).toFixed(2)]; }), { rh: RRH, couleur: '#103A68' })}
+  <div class="col-hl" id="c_hl_cmd"></div><div class="col-hl" id="c_hl_prod"></div><div class="col-hl" id="c_scan"></div>
+  <svg class="liens">${C10.map((c, r) => `<path id="c_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  <div class="vole" id="c_v_nom"></div><div class="vole" id="c_v_prix"></div>
+  <div class="abs" id="c_formule" style="left:1400px; top:${RY + 130}px"><span class="pill vert petit">Total = Prix × Quantité</span></div>
+  <div class="abs" id="c_large" style="left:1400px; top:${RY + 60}px"><span class="pill marine petit">une seule table, plus large</span></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), P(t, T('c1') - 0.4, 0.5), 0, 0, -30);
+  vis(g(el, 'c_cmd'), P(t, W('c1', /commandes/, 1.8) - 0.3, 0.5), 30);
+  vis(g(el, 'c_prod'), P(t, W('c1', /produits/, 2.5) - 0.3, 0.5), 30);
+  // c2 : la commande 1, son ID produit (4), on cherche le produit 4
+  const t1 = W('c2', /commande/, 0.6), tid = W('c2', /idee|produit/, 2.0), tch = W('c2', /cherche/, 3.0), tmm = W('c2', /meme/, 4.4);
+  const cmdHL = g(el, 'c_hl_cmd'), prodHL = g(el, 'c_hl_prod'), scan = g(el, 'c_scan');
+  const r1 = geo(CX1, CY, C_CMD, CRH, 0, 0);
+  const fin1 = P(t, W('c4', /chaque/, 0.6), 0.4);
+  cmdHL.style.cssText = `left:${CX1}px; top:${r1.y}px; width:400px; height:${CRH}px; background:rgba(80,158,227,.16); border:3px solid #509EE3; opacity:${P(t, t1, 0.35) * (1 - fin1)}`;
+  const c4 = geo(CX1, CY, C_CMD, CRH, 0, 1);
+  // cercle sur la valeur « 4 »
+  const idc = cell(el, 'c_cmd', 0, 1); if (idc) idc.style.boxShadow = `inset 0 0 0 ${3 * P(t, tid, 0.3) * (1 - fin1)}px #E07B2E`;
+  // balayage de la colonne ID produit de Produits jusqu'à la ligne 4 (index 3)
+  const pr = cl((t - tch) / 0.9), rr = Math.min(3, Math.floor(pr * 4));
+  const ps = geo(CX2, CY, C_PROD, CRH, rr, 0);
+  scan.style.cssText = `left:${CX2}px; top:${ps.y}px; width:130px; height:${CRH}px; background:rgba(242,168,111,.22); border:2px solid #E07B2E; opacity:${(pr > 0 && t < tmm + 0.1 ? 1 : 0)}`;
+  const p4 = geo(CX2, CY, C_PROD, CRH, 3, 0);
+  prodHL.style.cssText = `left:${CX2}px; top:${p4.y}px; width:540px; height:${CRH}px; background:rgba(78,138,37,.16); border:3px solid #4E8A25; opacity:${P(t, tmm, 0.3) * (1 - fin1)}`;
+  // liaisons commande -> produit (la 1re sur « même », les autres sur « chaque ligne »)
+  const tc4 = W('c4', /chaque/, 0.6);
+  C10.forEach((c, r) => {
+    const rp = c[1] - 1;
+    const a = { x: CX1 + 280, y: CY + 86 + r * CRH + CRH / 2 }, b = { x: CX2, y: CY + 86 + rp * CRH + CRH / 2 };
+    const ta = r === 0 ? tmm : tc4 + 0.2 + (r - 1) * 0.28;
+    trait(g(el, 'c_l' + r), courbe(a, b), P(t, ta, 0.4) * (r === 0 ? 1 : 0.85), '#4E8A25', r === 0 ? 3.5 : 2.5);
+  });
+  // c3 : le résultat apparaît, la commande 1 y entre, puis le nom et le prix « volent » depuis Produits
+  const tr = W('c3', /ramene/, 0.4), tn = W('c3', /nom/, 2.4), tp = W('c3', /prix/, 3.0);
+  vis(g(el, 'c_res'), P(t, tr - 0.2, 0.5), 30);
+  const L = lignes(el, 'c_res');
+  L.forEach((l, r) => {
+    const ta = r === 0 ? tr + 0.3 : tc4 + 0.35 + (r - 1) * 0.28;
+    [0, 1, 2].forEach(j => { const c = l.children[j]; c.style.opacity = P(t, ta, 0.3); });
+    [3, 4].forEach(j => { const c = l.children[j]; c.style.opacity = r === 0 ? P(t, (j === 3 ? tn : tp) + 0.55, 0.15) : P(t, ta + 0.1, 0.3); });
+    const c5 = l.children[5]; c5.style.opacity = P(t, W('c5', /total/, 5.2) + 0.2 + r * 0.12, 0.3);
+  });
+  [['c_v_nom', tn, 1, 3], ['c_v_prix', tp, 2, 4]].forEach(([id, ta, jp, jr]) => {
+    const v = g(el, id), a = geo(CX2, CY, C_PROD, CRH, 3, jp), b = geo(RX, RY, C_RES, RRH, 0, jr);
+    const u = ease(cl((t - ta) / 0.6));
+    v.textContent = jp === 1 ? PROD[3][1] : nb(PROD[3][2]);
+    v.style.left = lerp(a.x, b.x, u) + 'px'; v.style.top = lerp(a.y, b.y, u) + 'px'; v.style.width = lerp(a.w, b.w, u) + 'px'; v.style.height = lerp(a.h, b.h, u) + 'px';
+    v.style.justifyContent = jp === 2 ? 'flex-end' : 'flex-start';
+    v.style.opacity = (t >= ta && t < ta + 0.75) ? 1 : 0;
+  });
+  // en-tête « Total » + formule
+  const tt = W('c5', /prix/, 3.6) - 0.2;
+  entete(el, 'c_res', 5).style.opacity = P(t, tt, 0.4);
+  vis(g(el, 'c_formule'), P(t, tt, 0.4), 12);
+  vis(g(el, 'c_large'), P(t, W('c4', /seule/, 2.4), 0.4) * (1 - P(t, tt - 0.4, 0.3)), 12);
+} });
+
+// ======== 4 : la clé de jointure (k1-k3) ========
+const KY = 300, KRH = 54;
+const K_CMD = [[1, 4], [2, 7], [3, 5], [4, 6], [5, 8]], K_PROD = [4, 5, 6, 7, 8];
+scene({ ids: ['k1', 'k2', 'k3'], build(el) {
+  const col = (id, x, titre, sous, vals, coul) => `<div class="tbl" id="${id}" style="left:${x}px; top:${KY}px; width:300px">
+      <div class="nom">${I.table(26, coul)}<span>${titre}</span></div><div class="ent"><div class="c" style="width:300px; justify-content:center">${sous}</div></div>
+      ${vals.map((v, r) => `<div class="lg" data-r="${r}" style="height:${KRH}px"><div class="c" style="width:300px; justify-content:center; font-size:26px; font-weight:700">${v}</div></div>`).join('')}</div>`;
+  el.innerHTML = entetes('Comment ça marche ?', 'Une bonne clé de jointure') + `
+  ${col('k_a', 230, 'Commandes', 'ID produit', K_CMD.map(c => c[1]), '#509EE3')}
+  ${col('k_b', 900, 'Produits', 'ID produit', K_PROD, '#88BF4D')}
+  <svg class="liens">${K_CMD.map((c, r) => `<path id="k_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  <div class="abs" id="k_p1" style="left:1290px; top:330px"><span class="pill clair">${I.ok(34)} présente des deux côtés</span></div>
+  <div class="abs" id="k_p2" style="left:1290px; top:410px"><span class="pill clair">${I.ok(34)} des valeurs qui se correspondent</span></div>
+  <div class="abs" id="k_p3" style="left:1290px; top:490px"><span class="pill clair">${I.ok(34)} un identifiant unique</span></div>
+  <div class="abs" id="k_u" style="left:1210px; top:${KY + 70}px"><span class="pill vert petit">unique</span></div>
+  <div class="abs carte" id="k_fab" style="left:1290px; top:620px; width:520px; padding:26px 30px">
+    <div style="display:flex; align-items:center; gap:16px; font-size:30px; font-weight:900; color:#103A68"><div class="source" style="position:static; width:auto; padding:0"><div class="ico" style="background:#E07B2E">${I.outil(40)}</div></div>Pas de clé ? On la fabrique</div>
+    <div style="margin-top:20px; display:flex; align-items:center; gap:14px; font-size:24px; font-weight:700; color:#2E353B">
+      <span class="pill clair petit">Prénom</span>+<span class="pill clair petit">Nom</span>${I.fleche(34)}<span class="pill orange petit">Nom complet</span></div>
+    <div style="margin-top:16px; font-size:22px; color:#69788C">à la fin de la vidéo</div></div>`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), 1, 0);
+  const tk = T('k1');
+  vis(g(el, 'k_a'), P(t, tk - 0.1, 0.5), 30); vis(g(el, 'k_b'), P(t, tk + 0.15, 0.5), 30);
+  const td = W('k1', /deux/, 3.0), tc = W('k1', /correspondent/, 5.6);
+  vis(g(el, 'k_p1'), P(t, td - 0.1, 0.4), 0, 0, 30);
+  vis(g(el, 'k_p2'), P(t, tc - 0.4, 0.4), 0, 0, 30);
+  K_CMD.forEach((c, r) => {
+    const rp = K_PROD.indexOf(c[1]);
+    const a = { x: 530, y: KY + 86 + r * KRH + KRH / 2 }, b = { x: 900, y: KY + 86 + rp * KRH + KRH / 2 };
+    trait(g(el, 'k_l' + r), courbe(a, b), P(t, tc - 0.6 + r * 0.18, 0.5), '#4E8A25', 3.5);
+    const ca = el.querySelector(`#k_a .lg[data-r="${r}"] .c`), cb = el.querySelector(`#k_b .lg[data-r="${rp}"] .c`);
+    const on = P(t, tc - 0.5 + r * 0.18, 0.3);
+    ca.style.background = `rgba(78,138,37,${0.13 * on})`; cb.style.background = `rgba(78,138,37,${0.13 * on})`;
+  });
+  const tu = W('k2', /unique/, 1.8);
+  vis(g(el, 'k_p3'), P(t, tu - 0.2, 0.4), 0, 0, 30);
+  vis(g(el, 'k_u'), P(t, tu, 0.4), 10, 0.3);
+  // « un seul produit » : le produit 4 de la commande 1 pulse
+  const ts = W('k2', /seul/, 4.6), puls = P(t, ts, 0.3) * (1 - P(t, ts + 1.0, 0.4));
+  const c0 = el.querySelector(`#k_b .lg[data-r="0"] .c`); if (c0) c0.style.boxShadow = `inset 0 0 0 ${4 * puls}px #4E8A25`;
+  vis(g(el, 'k_fab'), P(t, W('k3', /fabriquer/, 2.4) - 0.3, 0.5), 30);
+} });
+
+// ======== 5 : les types de jointure (p01-p09) ========
+const TCOLS_C = [['ID commande', 136, 1], ['ID produit', 116, 1], ['Quantité', 106, 1]];
+const TCOLS_P = [['ID produit', 116, 1], ['Nom', 250], ['Prix', 92, 1]];
+const TCOLS_R = [['ID commande', 136, 1], ['ID produit', 116, 1], ['Quantité', 106, 1], ['Nom', 260], ['Prix', 92, 1]];
+const TX1 = 110, TX2 = 1352, TY = 158, TRH = 27, VX = 110, VY = 600, RX2 = 700, RY2 = 515, RRH2 = 27;
+const JAMAIS = [1, 3, 10];
+// lignes possibles du résultat
+const LIG = {};
+CMD.forEach(c => { const p = prodDe(c[1]); LIG['o' + c[0]] = p ? [c[0], c[1], c[2], p[1], p[2]] : [c[0], c[1], c[2], '', '']; });
+JAMAIS.forEach(i => { const p = prodDe(i); LIG['p' + i] = ['', '', '', p[1], p[2]]; });
+const ORD = {
+  gauche: ['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8', 'o9', 'o10', 'o11'],
+  interne: ['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8', 'o9', 'o10'],
+  droite: ['p1', 'o10', 'p3', 'o1', 'o7', 'o3', 'o8', 'o4', 'o2', 'o6', 'o5', 'o9', 'p10'],   // ordre de Metabase (par produit)
+  complete: ['o1', 'o2', 'o3', 'o4', 'o5', 'o6', 'o7', 'o8', 'o9', 'o10', 'o11', 'p1', 'p3', 'p10'],
+};
+const TYPES = [
+  { k: 'gauche', nom: 'Jointure externe gauche', sql: 'LEFT JOIN', id: 'p04', nb: 11 },
+  { k: 'interne', nom: 'Jointure interne', sql: 'INNER JOIN', id: 'p06', nb: 10 },
+  { k: 'droite', nom: 'Jointure externe droite', sql: 'RIGHT JOIN', id: 'p07', nb: 13 },
+  { k: 'complete', nom: 'Jointure externe complète', sql: 'FULL JOIN', id: 'p09', nb: 14 },
+];
+scene({ ids: ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09'], build(el) {
+  const toutes = Object.keys(LIG);
+  el.innerHTML = entetes('Quand la clé ne trouve rien', 'Les types de jointure') + `
+  ${tableau('t_cmd', TX1, TY, 'Commandes', TCOLS_C, CMD, { rh: TRH })}
+  ${tableau('t_prod', TX2, TY, 'Produits', TCOLS_P, PROD, { rh: TRH, couleur: '#88BF4D' })}
+  <svg class="liens">${CMD.map((c, r) => `<path id="t_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>
+  <div class="abs" id="t_q11" style="left:${TX1 + 358 + 330}px; top:${TY + 86 + 10 * TRH - 18}px; font-size:44px; font-weight:900; color:#E07B2E">?</div>
+  <div class="abs" id="t_b11" style="left:${TX1 + 358 + 380}px; top:${TY + 86 + 10 * TRH - 14}px"><span class="pill orange petit">Produit 11 : introuvable</span></div>
+  <div class="abs" id="t_bj" style="left:${TX2 - 290}px; top:${TY + 86 + 5 * TRH - 10}px"><span class="pill orange petit">Jamais commandés</span></div>
+  <div class="abs carte" id="t_venn" style="left:${VX}px; top:${VY}px; width:500px; height:400px">
+    ${TYPES.map(y => `<div class="abs" id="t_v_${y.k}" style="left:0; top:0; width:500px; text-align:center; padding-top:30px">
+      <div style="display:flex; justify-content:center">${venn(y.k, 210)}</div>
+      <div style="font-size:34px; font-weight:900; color:#103A68; margin-top:6px">${y.nom}</div>
+      <div style="margin-top:14px"><span class="sql">${y.sql}</span></div></div>`).join('')}
+  </div>
+  <div class="tbl" id="t_res" style="left:${RX2}px; top:${RY2}px; width:710px; height:${86 + 14 * RRH2 + 4}px">
+    <div class="nom">${I.table(26, '#103A68')}<span>Résultat de la jointure</span><span id="t_nb" style="margin-left:auto"></span></div>
+    <div class="ent">${TCOLS_R.map((c, j) => `<div class="c ${c[2] ? 'n' : ''}" style="width:${c[1]}px">${c[0]}</div>`).join('')}</div>
+    ${toutes.map(k => `<div class="lg" id="t_r_${k}" style="position:absolute; left:0; width:710px; height:${RRH2}px">${LIG[k].map((v, j) => `<div class="c ${TCOLS_R[j][2] ? 'n' : ''} ${v === '' ? 'vide' : ''}" style="width:${TCOLS_R[j][1]}px">${v === '' ? '' : nb(v)}</div>`).join('')}</div>`).join('')}
+  </div>
+  ${TYPES.map(y => `<div class="abs" id="t_c_${y.k}" style="left:${RX2 + 730}px; top:${RY2 + 4}px"><span class="pill marine">${y.nb} lignes</span></div>`).join('')}`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), P(t, T('p01') - 0.4, 0.5), 0, 0, -30);
+  vis(g(el, 't_cmd'), P(t, T('p01') - 0.2, 0.5), 30); vis(g(el, 't_prod'), P(t, T('p01'), 0.5), 30);
+  // ligne 11 de Commandes : cachée avant « onzième »
+  const t11 = W('p02', /onzieme|11eme/, 0.7);
+  const l11 = el.querySelector('#t_cmd .lg[data-r="10"]'); l11.style.opacity = P(t, t11, 0.4);
+  l11.style.background = `rgba(242,168,111,${0.25 * P(t, W('p02', /^11$/, 3.0), 0.3)})`;
+  const tl = W('p01', /commande/, 0.8);
+  // types en cours
+  const tt = TYPES.map(y => T(y.id) - 0.1);
+  const cur = tt.reduce((k, a, i) => t >= a ? i : k, -1);
+  const ty = cur >= 0 ? TYPES[cur] : null;
+  CMD.forEach((c, r) => {
+    const rp = c[1] - 1, path = el.querySelector('#t_l' + r);
+    const a = { x: TX1 + 358, y: TY + 86 + r * TRH + TRH / 2 };
+    if (c[1] > 10) { trait(path, `M ${a.x} ${a.y} C ${a.x + 150} ${a.y}, ${a.x + 200} ${a.y}, ${a.x + 320} ${a.y}`, P(t, W('p02', /^11$/, 3.0) + 0.3, 0.4), '#E07B2E', 3, true); return; }
+    const b = { x: TX2, y: TY + 86 + rp * TRH + TRH / 2 };
+    trait(path, courbe(a, b), P(t, tl + r * 0.12, 0.5), '#4E8A25', 2.6);
+  });
+  vis(g(el, 't_q11'), P(t, W('p02', /existe/, 3.6) - 0.1, 0.3) * (1 - P(t, tt[0] - 0.3, 0.3)), 0, 0.5);
+  vis(g(el, 't_b11'), P(t, W('p02', /existe/, 3.6), 0.4) * (1 - P(t, tt[0] - 0.3, 0.3)), 10);
+  vis(g(el, 't_bj'), P(t, W('p03', /jamais/, 3.4) - 0.1, 0.4) * (1 - P(t, tt[0] - 0.3, 0.3)), 10);
+  JAMAIS.forEach((id, i) => {
+    const l = el.querySelector(`#t_prod .lg[data-r="${id - 1}"]`);
+    const on = P(t, W('p03', [/^1,?$/, /^3$/, /^10$/][i], 1.6 + i * 0.5), 0.3);
+    l.style.background = `rgba(242,168,111,${0.3 * on})`;
+  });
+  // lignes gardées dans les tables sources selon le type
+  const garde = { gauche: [1, 0], interne: [0, 0], droite: [0, 1], complete: [1, 1] };
+  CMD.forEach((c, r) => {
+    const l = el.querySelector(`#t_cmd .lg[data-r="${r}"]`);
+    const exclue = ty && c[1] > 10 && !garde[ty.k][0];
+    l.style.opacity = r === 10 ? P(t, t11, 0.4) * (exclue ? 0.3 : 1) : 1;
+  });
+  PROD.forEach((p, r) => {
+    const l = el.querySelector(`#t_prod .lg[data-r="${r}"]`);
+    l.style.opacity = ty && JAMAIS.includes(p[0]) && !garde[ty.k][1] ? 0.3 : 1;
+  });
+  // carte de Venn
+  vis(g(el, 't_venn'), P(t, tt[0] - 0.2, 0.5), 30);
+  TYPES.forEach((y, i) => {
+    const p = P(t, tt[i], 0.35) * (i + 1 < TYPES.length ? 1 - P(t, tt[i + 1] - 0.3, 0.3) : 1);
+    vis(g(el, 't_v_' + y.k), p, 0, 0.1);
+  });
+  // résultat : chaque ligne à son rang pour le type en cours ; entrée en cascade au changement de type
+  vis(g(el, 't_res'), P(t, tt[0] + 0.3, 0.5), 30);
+  const prev = cur > 0 ? TYPES[cur - 1].k : null;
+  Object.keys(LIG).forEach(k => {
+    const e = el.querySelector('#t_r_' + k);
+    if (!ty) { e.style.opacity = 0; return; }
+    const ord = ORD[ty.k], i = ord.indexOf(k);
+    const ip = prev ? ORD[prev].indexOf(k) : -1;
+    const u = P(t, tt[cur] + 0.4, 0.8);
+    const yNew = 86 + i * RRH2, yOld = 86 + (ip >= 0 ? ip : i) * RRH2;
+    let op;
+    if (i >= 0 && ip >= 0) { op = 1; e.style.top = lerp(yOld, yNew, u) + 'px'; }
+    else if (i >= 0) {   // ligne qui entre
+      // gauche : cascade ligne par ligne ; ligne 11 / produits sans commande : au mot qui les nomme
+      let ta = tt[cur] + 0.5 + (cur === 0 ? i * 0.12 : 0.3);
+      if (ty.k === 'gauche' && k === 'o11') ta = W('p05', /figure/, 1.2);
+      if (ty.k === 'droite' && k.startsWith('p')) ta = W('p08', /ajoutent/, 2.2) - 0.4 + JAMAIS.indexOf(+k.slice(1)) * 0.2;
+      if (ty.k === 'complete' && k.startsWith('p')) ta = tt[cur] + 0.6;
+      op = P(t, ta, 0.35); e.style.top = yNew + 'px';
+    } else if (ip >= 0) {   // ligne qui sort (la commande 11 en interne / droite)
+      let ta = tt[cur] + 0.2;
+      if (ty.k === 'interne' && k === 'o11') ta = W('p06', /sans/, 3.0);
+      if (ty.k === 'droite' && k === 'o11') ta = W('p08', /exclue/, 4.5);
+      op = 1 - P(t, ta, 0.35); e.style.top = yOld + 'px';
+      if (op > 0 && t > ta - 0.6) e.style.background = `rgba(227,80,80,${0.18 * P(t, ta - 0.6, 0.3)})`;
+    } else op = 0;
+    if (!(i < 0 && ip >= 0)) e.style.background = (k === 'o11' || k.startsWith('p')) ? 'rgba(242,168,111,.10)' : '';
+    e.style.opacity = op;
+  });
+  // badge « N lignes » quand la voix dit le nombre
+  const nbT = { gauche: W('p05', /lignes/, 4.4) - 0.5, interne: W('p06', /^10$/, 3.4), droite: W('p08', /^13$/, 5.4), complete: W('p09', /^14$/, 4.6) };
+  TYPES.forEach((y, i) => vis(g(el, 't_c_' + y.k), (cur === i ? P(t, nbT[y.k], 0.35) : 0), 10, 0.3));
+} });
+
+// ======== 6 : quelle jointure choisir ? (p10-p12) ========
+const CHOIX = [
+  { k: 'gauche', besoin: 'Toutes les commandes', mot: ['p10', /commandes/], defaut: true },
+  { k: 'interne', besoin: 'Seulement les lignes complètes', mot: ['p11', /completes/] },
+  { k: 'droite', besoin: 'Tous les produits', mot: ['p11', /produits/] },
+  { k: 'complete', besoin: 'Tout, pour comparer les deux tables', mot: ['p12', /tout/] },
+];
+scene({ ids: ['p10', 'p11', 'p12'], build(el) {
+  el.innerHTML = entetes('Les types de jointure', 'Quelle jointure choisir ?') + `
+  <div class="abs" id="ch_q" style="left:230px; top:190px; font-size:34px; font-weight:700; color:#69788C">Que voulez-vous garder ?</div>
+  ${CHOIX.map((c, i) => { const y = TYPES.find(z => z.k === c.k); return `<div class="abs carte choix" id="ch_${i}" style="left:230px; top:${270 + i * 165}px">
+     <div class="besoin">${c.besoin}</div>${I.fleche(54)}<div style="width:120px; display:flex; justify-content:center">${venn(c.k, 110)}</div>
+     <div><div class="type">${y.nom}</div><div style="margin-top:8px; display:flex; gap:12px; align-items:center"><span class="sql">${y.sql}</span>${c.defaut ? `<span class="pill petit" id="ch_def">par défaut</span>` : ''}</div></div></div>`; }).join('')}`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), 1, 0);
+  vis(g(el, 'ch_q'), P(t, T('p10') - 0.1, 0.4), 12);
+  CHOIX.forEach((c, i) => {
+    const ta = W(c.mot[0], c.mot[1], 1.0) - 0.3;
+    const e = g(el, 'ch_' + i);
+    const nxt = i + 1 < CHOIX.length ? W(CHOIX[i + 1].mot[0], CHOIX[i + 1].mot[1], 1.0) - 0.3 : 1e9;
+    const p = P(t, ta, 0.4);
+    vis(e, 0.25 + 0.75 * p, 0, 0, -30 * (1 - p));
+    e.style.opacity = p > 0 ? (t < nxt ? 1 : 0.55) : 0.35 * P(t, T('p10'), 0.4);
+    e.style.visibility = 'visible';
+    e.style.outline = (t >= ta && t < nxt) ? '4px solid #509EE3' : 'none';
+  });
+  vis(g(el, 'ch_def'), P(t, W('p10', /defaut/, 5.2) - 0.1, 0.35), 0, 0.3);
+} });
+
+// ======== 7 : pour aller plus loin (t1) ========
+scene({ ids: ['t1'], build(el) {
+  el.innerHTML = entetes('Pour aller plus loin', 'Pas d’identifiant commun ? On fabrique la clé') + `
+  ${tableau('f_a', 170, 330, 'Accounts', [['First Name', 170], ['Last Name', 170]], [['Macy', 'Kub'], ['Kim', 'Cormier'], ['Princess', 'Tillman']], { rh: 52 })}
+  ${tableau('f_p', 1290, 330, 'People', [['ID', 90, 1], ['Name', 370]], [[2490, 'Macy Kub'], [2461, 'Kim Cormier'], [2457, 'Princess Tillman']], { rh: 52, couleur: '#7172AD' })}
+  <div class="abs" id="f_x" style="left:560px; top:470px; width:700px; text-align:center"><span class="pill orange" style="font-size:26px">Expression personnalisée : concat(First Name, " ", Last Name)</span></div>
+  <div class="abs" id="f_eq" style="left:560px; top:560px; width:700px; text-align:center; font-size:30px; font-weight:900; color:#103A68">« Macy Kub » = « Macy Kub »</div>
+  <svg class="liens">${[0, 1, 2].map(r => `<path id="f_l${r}" fill="none" stroke-linecap="round"/>`).join('')}</svg>`;
+}, rendre(t, el) {
+  vis(g(el, 'h_e'), P(t, T('t1') - 0.5, 0.5), 0, 0, -30);
+  vis(g(el, 'f_a'), P(t, T('t1') - 0.2, 0.5), 30); vis(g(el, 'f_p'), P(t, T('t1'), 0.5), 30);
+  const tx = W('t1', /expression/, 4.2) - 0.4;
+  vis(g(el, 'f_x'), P(t, tx, 0.45), 16, 0.1);
+  vis(g(el, 'f_eq'), P(t, tx + 0.8, 0.45), 12);
+  [0, 1, 2].forEach(r => trait(g(el, 'f_l' + r), courbe({ x: 510, y: 330 + 86 + r * 52 + 26 }, { x: 1290, y: 330 + 86 + r * 52 + 26 }), P(t, tx + 0.6 + r * 0.15, 0.5), '#E07B2E', 3));
+} });
+
+// ======== 8 : en résumé (f1-f2) ========
+const RECAP = [['Une clé commune relie deux tables', 'f1', /relie/], ['Des colonnes de plusieurs sources dans une même question', 'f2', /reunit/], ['Le type de jointure décide des lignes gardées', 'f2', /type/]];
+scene({ ids: ['f1', 'f2'], build(el) {
+  el.innerHTML = `<div class="abs" id="r_t" style="left:340px; top:150px; display:flex; align-items:center; gap:24px">${venn('interne', 90)}<span style="font-size:60px; font-weight:900; color:#103A68">En résumé</span></div>
+  ${RECAP.map((k, i) => `<div class="abs carte item" id="r_${i}" style="left:340px; top:${310 + i * 160}px"><div>${I.ok(56)}</div><div>${k[0]}</div></div>`).join('')}`;
+}, rendre(t, el) {
+  vis(g(el, 'r_t'), P(t, T('f1') - 0.4, 0.5), 20);
+  RECAP.forEach((k, i) => { const p = P(t, W(k[1], k[2], 0.8 + i) - 0.2, 0.45); const e = g(el, 'r_' + i); e.style.opacity = p; e.style.transform = `translateX(${(1 - p) * -50}px)`; e.style.visibility = p > 0 ? 'visible' : 'hidden'; });
+} });
+
+// ---------------- fenêtre de chaque scène ----------------
+const BLOC = SCENES.map((s, i) => {
+  const a = T(s.ids[0]) - (i === 0 ? 99 : 0.45);
+  let b = finP(s.ids[s.ids.length - 1]);
+  const FINBLOC = { k3: 'A', p12: 'C', t1: 'E1', f2: 'F' }[s.ids[s.ids.length - 1]];
+  if (FINBLOC) b = DATA.blocs[FINBLOC][1] + 0.6;   // dernière scène d'un bloc : tient jusqu'au raccord (fondu de remonter.py)
+  return { s, a, b };
+});
+BLOC[0].b = A2() + 0.45; BLOC[1].a = A2();
+window.rendre = (t) => {
+  for (const { s, a, b } of BLOC) {
+    const ent = P(t, a, 0.35), sor = 1 - P(t, b - 0.45, 0.35);
+    const k = Math.min(ent, sor);
+    s.el.style.opacity = k; s.el.style.display = k <= 0.001 ? 'none' : 'block';
+    if (k > 0.001) s.rendre(t, s.el);
+  }
+};
+window.PRET = true;
+</script>
+</body></html>

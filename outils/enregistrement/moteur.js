@@ -14,6 +14,9 @@
  *
  * Sorties : anchors.json (temps cible -> temps réel de chaque action, sert au recalage au montage),
  *           <raw>.t0 (décalage entre le début de la capture et T0 du scénario).
+ * Coupes (config.json > montage.coupes = [[a, b], ...], instants d'origine, voir outils/montage/coupes.py) : les instants
+ * du scénario restent ceux de l'original ; le tempo saute chaque coupe (at(t) attend l'instant final de t) et les anchors
+ * gardent l'instant d'origine. Aucun geste ne doit être à cheval sur une coupe (avertissement sinon).
  */
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -33,6 +36,10 @@ if (process.env.MB_BASE) cfg.base = process.env.MB_BASE;  // instance parallèle
 const BASE = cfg.base || 'http://localhost:3000';
 const VW = cfg.viewport?.w || 1600, VH = cfg.viewport?.h || 900, DPR = cfg.dpr || 1.5;
 const CHROME_UI = cfg.chrome_ui_px ?? 87; // hauteur (px CSS) de la barre d'onglets/adresse de Chromium en mode fenêtré
+const COUPES = (cfg.montage?.coupes || []).map(c => [+c[0], +c[1]]).sort((p, q) => p[0] - q[0]);
+/** instant d'origine -> instant de la vidéo finale (coupes retirées) ; identité sans coupe */
+const versFinal = t => { let d = 0; for (const [a, b] of COUPES) { if (t >= b) d += b - a; else if (t > a) return a - d; else break; } return t - d; };
+const dansCoupe = t => COUPES.some(([a, b]) => t > a + 1e-3 && t < b - 1e-3);
 
 let page, T0, TEMPO0, step = 0, cur = { x: VW * 0.56, y: VH * 0.66 };
 const anchors = [];
@@ -40,21 +47,27 @@ const captures = []; // index des captures --debug : {fichier, t (instant vidéo
 let lastT = 0, sceneCourante = '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = (...a) => console.log(((Date.now() - (T0 || Date.now())) / 1000).toFixed(2), ...a);
-const ease = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+// courbe des trajets du curseur : cubique (défaut : pointe = 3 × la vitesse moyenne) ou config.json > "ease_curseur": "sinus"
+// (pointe = 1,57 × la moyenne : trajets lisibles sans les allonger, refonte des jointures, RETEX)
+const ease = cfg.ease_curseur === 'sinus' ? (p => 0.5 - 0.5 * Math.cos(Math.PI * p)) : (p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
 
 /** attend l'instant t (secondes depuis T0). En debug : immédiat. */
 async function at(t) {
   if (DEBUG) return;
-  const w = (TEMPO0 ?? T0) + t * 1000 - Date.now();
+  const w = (TEMPO0 ?? T0) + versFinal(t) * 1000 - Date.now();
   if (w > 0) await sleep(w); else if (w < -400) log(`RETARD ${(-w / 1000).toFixed(2)}s pour t=${t}`);
 }
 /** note "l'action prévue à t s'est produite maintenant" (+ position du curseur) -> recalage et zooms auto au montage */
 function anchor(t) { if (t >= 0) {  // anchor(0) = début de la vidéo, après une mise en place sans tempo
+  if (dansCoupe(t)) log(`ATTENTION anchor(${t}) dans une coupe (montage.coupes) : geste à cheval sur la coupe`);
   lastT = t; anchors.push([+t.toFixed(3), (Date.now() - T0) / 1000, Math.round(cur.x), Math.round(cur.y)]); } }
 /** ancre du début d'un déplacement (t - dur), seulement si elle suit la dernière ancre : un déplacement qui commence
  *  avant l'action précédente (dur trop long) donnerait des ancres non monotones ; composer.py les trie et l'effet du clic
  *  précédent apparaît alors trop tôt (QA vidéo 016 : « Terminé » −0,45 s). Le mouvement est alors un peu plus rapide. */
-function ancreDepart(t, dur) { if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur); }
+function ancreDepart(t, dur) {
+  if (t - dur > lastT + 0.001 || t - dur <= 0) anchor(t - dur);
+  else if (t - dur < lastT - 0.001) log(`DÉPART COMPRIMÉ t=${t.toFixed(2)} : départ ${(t - dur).toFixed(2)} avant la dernière ancre ${lastT.toFixed(2)} (trajet accéléré au montage)`);
+}
 /** capture horodatée (debug) : PNG + arbre d'accessibilité (--explore), indexée par l'instant de la vidéo d'origine */
 async function capture(n, attente = 700, cible = null) {
   if (!DEBUG) return; await sleep(attente);
@@ -68,7 +81,7 @@ async function shot(n) { return capture(n, 700); }
 /** recale l'horloge du TEMPO : « maintenant » devient l'instant t de la vidéo d'origine (après une mise en place longue,
  *  sans tempo, avant anchor(0) : sans cela, at() rend la main tout de suite et les premières actions s'enchaînent sans les
  *  pauses de l'original). Les anchors gardent leur référence (T0), donc le montage reste juste. */
-function recaler(t = 0) { if (!DEBUG) TEMPO0 = Date.now() - t * 1000; }
+function recaler(t = 0) { if (!DEBUG) TEMPO0 = Date.now() - versFinal(t) * 1000; }
 /** libellé lisible d'un élément ciblé (texte visible, sinon aria-label / title / placeholder) */
 async function libelle(loc) {
   if (!loc) return null;

@@ -1,0 +1,193 @@
+{
+ "sortie": "travail/jr/refonte_non_habillee.mp4",
+ "segments": [
+  {
+   "id": "A",
+   "source": "travail/jr/motion/A.mp4",
+   "debut": 0,
+   "fin": 77.43
+  },
+  {
+   "id": "B",
+   "source": "travail/jr/prise/demo.mp4",
+   "debut": 0,
+   "fin": 43.849999999999994,
+   "fondu": 0.4
+  },
+  {
+   "id": "C",
+   "source": "travail/jr/motion/C_av.mkv",
+   "debut": 0,
+   "fin": 72.447,
+   "son": true,
+   "fondu": 0.4
+  },
+  {
+   "id": "D",
+   "source": "travail/jr/actuelle.mp4",
+   "debut": 266.367,
+   "fin": 315.433,
+   "son": true,
+   "fondu": 0.4
+  },
+  {
+   "id": "E1",
+   "source": "travail/jr/motion/E1.mp4",
+   "debut": 0,
+   "fin": 7.210000000000003,
+   "fondu": 0.4
+  },
+  {
+   "id": "E2",
+   "source": "travail/jr/i6_sansconst.mp4",
+   "debut": 7.9,
+   "fin": 38.7,
+   "son": true,
+   "fondu": 0.4
+  },
+  {
+   "id": "F",
+   "source": "travail/jr/motion/F.mp4",
+   "debut": 0,
+   "fin": 13.25,
+   "fondu": 0.4
+  }
+ ],
+ "voix": [
+  {
+   "clip": "travail/jr/voix_m/o1.wav",
+   "segment": "A",
+   "t": 0.46
+  },
+  {
+   "clip": "travail/jr/voix_m/o2.wav",
+   "segment": "A",
+   "t": 4.32
+  },
+  {
+   "clip": "travail/jr/voix_m/o3.wav",
+   "segment": "A",
+   "t": 10.01
+  },
+  {
+   "clip": "travail/jr/voix_m/o4.wav",
+   "segment": "A",
+   "t": 17.94
+  },
+  {
+   "clip": "travail/jr/voix_m/o5.wav",
+   "segment": "A",
+   "t": 21.98
+  },
+  {
+   "clip": "travail/jr/voix_m/o6.wav",
+   "segment": "A",
+   "t": 27.67
+  },
+  {
+   "clip": "travail/jr/voix_m/c1.wav",
+   "segment": "A",
+   "t": 32.57
+  },
+  {
+   "clip": "travail/jr/voix_m/c2.wav",
+   "segment": "A",
+   "t": 36.34
+  },
+  {
+   "clip": "travail/jr/voix_m/c3.wav",
+   "segment": "A",
+   "t": 41.74
+  },
+  {
+   "clip": "travail/jr/voix_m/c4.wav",
+   "segment": "A",
+   "t": 45.71
+  },
+  {
+   "clip": "travail/jr/voix_m/c5.wav",
+   "segment": "A",
+   "t": 51.19
+  },
+  {
+   "clip": "travail/jr/voix_m/k1.wav",
+   "segment": "A",
+   "t": 58.89
+  },
+  {
+   "clip": "travail/jr/voix_m/k2.wav",
+   "segment": "A",
+   "t": 65.56
+  },
+  {
+   "clip": "travail/jr/voix_m/k3.wav",
+   "segment": "A",
+   "t": 72.3
+  },
+  {
+   "clip": "travail/jr/voix_m/d1.wav",
+   "segment": "B",
+   "t": 1.17
+  },
+  {
+   "clip": "travail/jr/voix_m/d2a.wav",
+   "segment": "B",
+   "t": 7.2
+  },
+  {
+   "clip": "travail/jr/voix_m/d2b.wav",
+   "segment": "B",
+   "t": 11.94
+  },
+  {
+   "clip": "travail/jr/voix_m/d3.wav",
+   "segment": "B",
+   "t": 13.58
+  },
+  {
+   "clip": "travail/jr/voix_m/d4.wav",
+   "segment": "B",
+   "t": 18.99
+  },
+  {
+   "clip": "travail/jr/voix_m/d5a.wav",
+   "segment": "B",
+   "t": 24.09
+  },
+  {
+   "clip": "travail/jr/voix_m/d5b.wav",
+   "segment": "B",
+   "t": 26.69
+  },
+  {
+   "clip": "travail/jr/voix_m/d6a.wav",
+   "segment": "B",
+   "t": 31.0
+  },
+  {
+   "clip": "travail/jr/voix_m/d6b.wav",
+   "segment": "B",
+   "t": 33.16
+  },
+  {
+   "clip": "travail/jr/voix_m/d7.wav",
+   "segment": "B",
+   "t": 37.31
+  },
+  {
+   "clip": "travail/jr/voix_m/t1.wav",
+   "segment": "E1",
+   "t": 0.46
+  },
+  {
+   "clip": "travail/jr/voix_m/f1.wav",
+   "segment": "F",
+   "t": 0.56
+  },
+  {
+   "clip": "travail/jr/voix_m/f2.wav",
+   "segment": "F",
+   "t": 6.38
+  }
+ ]
+}
