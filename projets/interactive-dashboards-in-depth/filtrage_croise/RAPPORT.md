@@ -125,6 +125,11 @@ claquement en fin de fichier (fin de parole par fenêtres de 10 ms, bruits < 40 
 - **Whisper medium** sur la vidéo finale habillée : tout le texte, dans l'ordre, de « Le filtrage croisé fait d'un
   graphique un sélecteur » à « Rendez vos tableaux de bord interactifs » ; greffes entendues « Première fonction, le
   filtrage croisé. » et « Deuxième fonction, les filtres liés. ».
+- **Greffes à l'oreille** (enveloppe, fenêtres de 10 ms, seuil −45 dB) : pause de 0,38 s (greffe 1) et 0,43 s (greffe 2),
+  contre 0,36-0,40 s après « Deuxième / Troisième fonction, » dans la source ; écart de niveau entre les 300 ms avant et
+  après : −2,4 dB (greffe 1 ; −3,0 dans la source pour « Première fonction, | sans réglage ») et −7,7 dB (greffe 2 ;
+  −7,7 dans la source pour « Deuxième fonction, | le filtrage », la même fin de mot). Pause silencieuse, sans respiration
+  rapportée ; même prise, même intonation de virgule.
 - **Sonie** : −16,1 LUFS (habillée et non habillée), crête −2,2 dBFS. Par réplique : nouvelles −16,5 à −17,0 LUFS (après
   gain ×1,06 ; −17,1 à −17,5 au calage automatique de `remonter.py`), voix reprise −16,2 à −17,5.
 - **Respirations** aux jonctions : ouverture → fonction 1 : 1,52 s ; fonction 1 → démo 0,94 ; bon à savoir → carte des
