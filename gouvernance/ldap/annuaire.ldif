@@ -1,0 +1,271 @@
+dn: ou=people,dc=altair,dc=local
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=altair,dc=local
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=cmartin,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: cmartin
+cn: Claire Martin
+givenName: Claire
+sn: Martin
+mail: cmartin@altair.local
+userPassword: Altair2026!
+title: Référente data Délégation Nord
+businessCategory: COM
+departmentNumber: COM-NORD-ADV
+ou: COM-NORD
+
+dn: uid=kbenali,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: kbenali
+cn: Karim Benali
+givenName: Karim
+sn: Benali
+mail: kbenali@altair.local
+userPassword: Altair2026!
+title: Commercial
+businessCategory: COM
+departmentNumber: COM-NORD-VENTES
+ou: COM-NORD
+
+dn: uid=sleroy,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: sleroy
+cn: Sophie Leroy
+givenName: Sophie
+sn: Leroy
+mail: sleroy@altair.local
+userPassword: Altair2026!
+title: Directrice commerciale
+businessCategory: COM
+
+dn: uid=jpetit,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: jpetit
+cn: Julien Petit
+givenName: Julien
+sn: Petit
+mail: jpetit@altair.local
+userPassword: Altair2026!
+title: Contrôleur de gestion
+businessCategory: FIN
+departmentNumber: FIN-CG-BUDGET
+ou: FIN-CG
+
+dn: uid=edubois,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: edubois
+cn: Emma Dubois
+givenName: Emma
+sn: Dubois
+mail: edubois@altair.local
+userPassword: Altair2026!
+title: Commerciale (nouvelle arrivée)
+businessCategory: COM
+departmentNumber: COM-SUD-VENTES
+ou: COM-SUD
+
+dn: uid=mgarcia,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: mgarcia
+cn: Marie Garcia
+givenName: Marie
+sn: Garcia
+mail: mgarcia@altair.local
+userPassword: Altair2026!
+title: Gestionnaire paie, référente data RH
+businessCategory: FIN
+departmentNumber: FIN-CG-PAIE
+ou: FIN-CG
+
+dn: uid=lfournier,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: lfournier
+cn: Lucas Fournier
+givenName: Lucas
+sn: Fournier
+mail: lfournier@altair.local
+userPassword: Altair2026!
+title: Référent data Délégation Sud
+businessCategory: COM
+departmentNumber: COM-SUD-VENTES
+ou: COM-SUD
+
+dn: uid=tnguyen,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: tnguyen
+cn: Thao Nguyen
+givenName: Thao
+sn: Nguyen
+mail: tnguyen@altair.local
+userPassword: Altair2026!
+title: Responsable entrepôts
+businessCategory: OPS
+departmentNumber: OPS-LOG-ENTREPOTS
+ou: OPS-LOG
+
+dn: uid=prenaud,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: prenaud
+cn: Paul Renaud
+givenName: Paul
+sn: Renaud
+mail: prenaud@altair.local
+userPassword: Altair2026!
+title: Commercial (mutation prévue vers le Sud)
+businessCategory: COM
+departmentNumber: COM-NORD-VENTES
+ou: COM-NORD
+
+dn: uid=adurand,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: adurand
+cn: Alice Durand
+givenName: Alice
+sn: Durand
+mail: adurand@altair.local
+userPassword: Altair2026!
+title: Commerciale (départ prévu)
+businessCategory: COM
+departmentNumber: COM-NORD-VENTES
+ou: COM-NORD
+
+dn: cn=svc-com-nord-ventes,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-com-nord-ventes
+description: Service COM-NORD-VENTES
+member: uid=kbenali,ou=people,dc=altair,dc=local
+member: uid=prenaud,ou=people,dc=altair,dc=local
+member: uid=adurand,ou=people,dc=altair,dc=local
+
+dn: cn=svc-com-nord-adv,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-com-nord-adv
+description: Service COM-NORD-ADV
+member: uid=cmartin,ou=people,dc=altair,dc=local
+
+dn: cn=svc-com-sud-ventes,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-com-sud-ventes
+description: Service COM-SUD-VENTES
+member: uid=edubois,ou=people,dc=altair,dc=local
+member: uid=lfournier,ou=people,dc=altair,dc=local
+
+dn: cn=svc-fin-cg-budget,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-fin-cg-budget
+description: Service FIN-CG-BUDGET
+member: uid=jpetit,ou=people,dc=altair,dc=local
+
+dn: cn=svc-fin-cg-paie,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-fin-cg-paie
+description: Service FIN-CG-PAIE
+member: uid=mgarcia,ou=people,dc=altair,dc=local
+
+dn: cn=svc-ops-log-entrepots,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-ops-log-entrepots
+description: Service OPS-LOG-ENTREPOTS
+member: uid=tnguyen,ou=people,dc=altair,dc=local
+
+dn: cn=del-com-nord,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: del-com-nord
+description: Délégation COM-NORD (groupe imbriqué)
+member: cn=svc-com-nord-ventes,ou=groups,dc=altair,dc=local
+member: cn=svc-com-nord-adv,ou=groups,dc=altair,dc=local
+
+dn: cn=del-com-sud,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: del-com-sud
+description: Délégation COM-SUD (groupe imbriqué)
+member: cn=svc-com-sud-ventes,ou=groups,dc=altair,dc=local
+
+dn: cn=del-fin-cg,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: del-fin-cg
+description: Délégation FIN-CG (groupe imbriqué)
+member: cn=svc-fin-cg-budget,ou=groups,dc=altair,dc=local
+member: cn=svc-fin-cg-paie,ou=groups,dc=altair,dc=local
+
+dn: cn=del-ops-log,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: del-ops-log
+description: Délégation OPS-LOG (groupe imbriqué)
+member: cn=svc-ops-log-entrepots,ou=groups,dc=altair,dc=local
+
+dn: cn=dir-com,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: dir-com
+description: Direction COM
+member: cn=del-com-nord,ou=groups,dc=altair,dc=local
+member: cn=del-com-sud,ou=groups,dc=altair,dc=local
+member: uid=sleroy,ou=people,dc=altair,dc=local
+
+dn: cn=dir-fin,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: dir-fin
+description: Direction FIN
+member: cn=del-fin-cg,ou=groups,dc=altair,dc=local
+
+dn: cn=dir-ops,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: dir-ops
+description: Direction OPS
+member: cn=del-ops-log,ou=groups,dc=altair,dc=local
+
+dn: cn=referents-data-com-nord,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: referents-data-com-nord
+description: Rôle référent data
+member: uid=cmartin,ou=people,dc=altair,dc=local
+
+dn: cn=referents-data-com-sud,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: referents-data-com-sud
+description: Rôle référent data
+member: uid=lfournier,ou=people,dc=altair,dc=local
+
+dn: cn=referents-data-fin-cg,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: referents-data-fin-cg
+description: Rôle référent data
+member: uid=mgarcia,ou=people,dc=altair,dc=local
+
+dn: cn=del-com-nord-plat,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: del-com-nord-plat
+description: Délégation COM-NORD, membres directs
+member: uid=cmartin,ou=people,dc=altair,dc=local
+member: uid=kbenali,ou=people,dc=altair,dc=local
+member: uid=prenaud,ou=people,dc=altair,dc=local
+member: uid=adurand,ou=people,dc=altair,dc=local
+
+dn: cn=encadrement-com,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: encadrement-com
+description: Encadrement de la Direction commerciale (directrice, chefs de délégation)
+member: uid=sleroy,ou=people,dc=altair,dc=local
+dn: uid=nlambert,ou=people,dc=altair,dc=local
+objectClass: inetOrgPerson
+uid: nlambert
+cn: Nadia Lambert
+givenName: Nadia
+sn: Lambert
+mail: nlambert@altair.local
+userPassword: Altair2026!
+title: Responsable transport
+businessCategory: OPS
+ou: OPS-LOG
+departmentNumber: OPS-LOG-TRANSPORT
+
+dn: cn=svc-ops-log-transport,ou=groups,dc=altair,dc=local
+objectClass: groupOfNames
+cn: svc-ops-log-transport
+description: Service OPS-LOG-TRANSPORT (nouveau)
+member: uid=nlambert,ou=people,dc=altair,dc=local

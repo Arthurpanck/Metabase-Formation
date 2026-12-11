@@ -1,0 +1,605 @@
+{
+ "tour": "A",
+ "nb_elements": 39,
+ "par_type": {
+  "model": 5,
+  "question": 27,
+  "dashboard": 7
+ },
+ "par_collection": {
+  "Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET": 4,
+  "Collection personnelle de Sophie Leroy": 3,
+  "Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES": 4,
+  "Direction commerciale / Délégation COM-NORD": 8,
+  "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES": 9,
+  "Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)": 2,
+  "Direction commerciale": 1
+ },
+ "archivés": [
+  "55:CA ventes Delegation Sud (test Emma) (edubois)",
+  "58:Test accès nominatif RH (jpetit)",
+  "44:Test ventes NORD ADV (cmartin)",
+  "53:Budget vs réalisé par direction (jpetit)",
+  "52:CA NORD total (cmartin)",
+  "48:Budget vs dépenses par direction (jpetit)",
+  "40:test (kbenali)",
+  "1:E-commerce Insights (?)"
+ ],
+ "modifiés_par_un_autre_que_l_auteur": [
+  {
+   "type": "question",
+   "id": 46,
+   "nom": "CA nord v2 copie (a supprimer)",
+   "auteur": "kbenali",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a restauré ce/cette Carte depuis la corbeille.",
+     "quand": "19:36:00"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:35:54"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 62,
+   "nom": "CA nord v2 final",
+   "auteur": "kbenali",
+   "collection": "Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "modifs_par_autres": [
+    {
+     "qui": "edubois",
+     "quoi": "a déplacé ce/cette Carte de Direction commerciale vers Service COM-SUD-VENTES.",
+     "quand": "19:35:46"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a ajouté une description.",
+     "quand": "19:35:46"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 63,
+   "nom": "CA nord v2 pour chef",
+   "auteur": "kbenali",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Encadrement COM-NORD (restreint) vers Délégation COM-NORD.",
+     "quand": "19:36:00"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Délégation COM-NORD vers Encadrement COM-NORD (restreint).",
+     "quand": "19:35:54"
+    }
+   ]
+  },
+  {
+   "type": "model",
+   "id": 49,
+   "nom": "Modele CA par mois NORD",
+   "auteur": "cmartin",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a modifié les métadonnées et a modifié la description.",
+     "quand": "19:35:01"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 52,
+   "nom": "CA NORD total",
+   "auteur": "cmartin",
+   "collection": "Corbeille",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:35:33"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "auteur": "cmartin",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  }
+ ],
+ "doublons_même_sql": [],
+ "doublons_nom_proche": [
+  [
+   "66:Budget vs réalisé par direction",
+   "53:Budget vs réalisé par direction"
+  ],
+  [
+   "41:CA nord v2",
+   "62:CA nord v2 final"
+  ]
+ ],
+ "noms_non_conformes": [
+  "41:CA nord v2",
+  "46:CA nord v2 copie (a supprimer)",
+  "62:CA nord v2 final",
+  "63:CA nord v2 pour chef",
+  "71:salaires test",
+  "42:test clients",
+  "55:CA ventes Delegation Sud (test Emma)",
+  "58:Test accès nominatif RH",
+  "44:Test ventes NORD ADV",
+  "40:test"
+ ],
+ "elements": [
+  {
+   "type": "model",
+   "id": 66,
+   "nom": "Budget vs réalisé par direction",
+   "collection": "Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 61,
+   "nom": "CA consolide NORD SUD",
+   "collection": "Collection personnelle de Sophie Leroy",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 45,
+   "nom": "CA mensuel par délégation",
+   "collection": "Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 68,
+   "nom": "CA mensuel Sud (Emma, ventes)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 51,
+   "nom": "CA NORD par mois",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 41,
+   "nom": "CA nord v2",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 46,
+   "nom": "CA nord v2 copie (a supprimer)",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a restauré ce/cette Carte depuis la corbeille.",
+     "quand": "19:36:00"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:35:54"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 62,
+   "nom": "CA nord v2 final",
+   "collection": "Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "edubois",
+     "quoi": "a déplacé ce/cette Carte de Direction commerciale vers Service COM-SUD-VENTES.",
+     "quand": "19:35:46"
+    },
+    {
+     "qui": "edubois",
+     "quoi": "a ajouté une description.",
+     "quand": "19:35:46"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 63,
+   "nom": "CA nord v2 pour chef",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Encadrement COM-NORD (restreint) vers Délégation COM-NORD.",
+     "quand": "19:36:00"
+    },
+    {
+     "qui": "cmartin",
+     "quoi": "a déplacé ce/cette Carte de Délégation COM-NORD vers Encadrement COM-NORD (restreint).",
+     "quand": "19:35:54"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 59,
+   "nom": "CA Nord vs Sud par mois (reuse modele 49)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 56,
+   "nom": "CA par commercial NORD (encadrement)",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 54,
+   "nom": "CA Sud vs Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 69,
+   "nom": "CA Sud vue vitrine (Emma)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 50,
+   "nom": "Clients Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 60,
+   "nom": "Clients Sud",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 67,
+   "nom": "Commerciaux Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 57,
+   "nom": "Masse salariale par direction",
+   "collection": "Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 49,
+   "nom": "Modele CA par mois NORD",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a modifié les métadonnées et a modifié la description.",
+     "quand": "19:35:01"
+    }
+   ]
+  },
+  {
+   "type": "model",
+   "id": 47,
+   "nom": "Modele objectifs NORD",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 43,
+   "nom": "Modele ventes NORD",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 64,
+   "nom": "Objectifs HT par delegation",
+   "collection": "Collection personnelle de Sophie Leroy",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 70,
+   "nom": "Objectifs vs CA NORD",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 65,
+   "nom": "Objectifs vs CA par delegation",
+   "collection": "Collection personnelle de Sophie Leroy",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 71,
+   "nom": "salaires test",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 42,
+   "nom": "test clients",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 55,
+   "nom": "CA ventes Delegation Sud (test Emma)",
+   "collection": "Corbeille",
+   "auteur": "edubois",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 58,
+   "nom": "Test accès nominatif RH",
+   "collection": "Corbeille",
+   "auteur": "jpetit",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 44,
+   "nom": "Test ventes NORD ADV",
+   "collection": "Corbeille",
+   "auteur": "cmartin",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "model",
+   "id": 53,
+   "nom": "Budget vs réalisé par direction",
+   "collection": "Corbeille",
+   "auteur": "jpetit",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 52,
+   "nom": "CA NORD total",
+   "collection": "Corbeille",
+   "auteur": "cmartin",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a mis ce/cette Carte à la corbeille.",
+     "quand": "19:35:33"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "id": 48,
+   "nom": "Budget vs dépenses par direction",
+   "collection": "Corbeille",
+   "auteur": "jpetit",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "question",
+   "id": 40,
+   "nom": "test",
+   "collection": "Corbeille",
+   "auteur": "kbenali",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 5,
+   "nom": "Comité de direction COM",
+   "collection": "Direction commerciale",
+   "auteur": "sleroy",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 3,
+   "nom": "Pilotage Délégation Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": [
+    {
+     "qui": "kbenali",
+     "quoi": "a renommé ce/cette Tableau de bord de \"Pilotage Délégation Nord\" en \"Pilotage Nord (Karim)\" et a supprimé une carte.",
+     "quand": "19:35:33"
+    },
+    {
+     "qui": "kbenali",
+     "quoi": "a ajouté une carte.",
+     "quand": "19:35:24"
+    }
+   ]
+  },
+  {
+   "type": "dashboard",
+   "id": 7,
+   "nom": "Tableau CA Sud (Emma)",
+   "collection": "Direction commerciale / Délégation COM-SUD / Service COM-SUD-VENTES",
+   "auteur": "edubois",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 6,
+   "nom": "Suivi budgétaire FIN-CG",
+   "collection": "Direction financière / Délégation FIN-CG / Service FIN-CG-BUDGET",
+   "auteur": "jpetit",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 4,
+   "nom": "Performance commerciaux COM-NORD",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-ADV / Encadrement COM-NORD (restreint)",
+   "auteur": "cmartin",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 2,
+   "nom": "Suivi CA Nord",
+   "collection": "Direction commerciale / Délégation COM-NORD / Service COM-NORD-VENTES",
+   "auteur": "kbenali",
+   "archivé": false,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  },
+  {
+   "type": "dashboard",
+   "id": 1,
+   "nom": "E-commerce Insights",
+   "collection": "Examples",
+   "auteur": "?",
+   "archivé": true,
+   "requête": "\"\"",
+   "modifs_par_autres": []
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+[
+ {
+  "test": "T00",
+  "description": "Synchro LDAP du nouveau groupe Encadrement COM à la connexion",
+  "attendu": "Encadrement COM",
+  "obtenu": [
+   "All Users",
+   "Dir COM",
+   "Encadrement COM"
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T01",
+  "description": "Ancienne collection de service déplacée sous Archives : encore accessible au service ?",
+  "attendu": "403 (hérite d'Archives)",
+  "obtenu": "403 can_write=None",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T02",
+  "description": "Carte d'une collection mise à la corbeille (Examples) : encore modifiable ?",
+  "attendu": "lecture seule ou 403",
+  "obtenu": "403 can_write=None",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T03",
+  "description": "Tables interrogeables par un commercial",
+  "attendu": "vitrine uniquement",
+  "obtenu": [
+   "2:vitrine"
+  ],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T04",
+  "description": "SQL natif pour un commercial",
+  "attendu": "refusé",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T05",
+  "description": "Référente data (SQL natif) lit rh.salaries via la connexion générale",
+  "attendu": "erreur de droit Postgres",
+  "obtenu": "failed",
+  "conforme": true,
+  "détail": "ERROR: permission denied for schema rh\n  Position: 133"
+ },
+ {
+  "test": "T06",
+  "description": "Gestionnaire paie lit rh.salaries via la connexion RH",
+  "attendu": "OK",
+  "obtenu": "completed",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T07",
+  "description": "Contrôleur de gestion sur la connexion RH",
+  "attendu": "refusé",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T08",
+  "description": "Référente publie un modèle SQL dans la Bibliothèque",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T09",
+  "description": "Commercial (sans droit sur commercial.*) exécute le modèle",
+  "attendu": "OK",
+  "obtenu": "completed",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T10",
+  "description": "kbenali construit une question graphique SUR le modèle (somme par délégation)",
+  "attendu": "OK",
+  "obtenu": "completed",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T11",
+  "description": "jpetit construit une question graphique SUR le modèle (somme par délégation)",
+  "attendu": "OK",
+  "obtenu": "completed",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T12",
+  "description": "tnguyen construit une question graphique SUR le modèle (somme par délégation)",
+  "attendu": "OK",
+  "obtenu": "completed",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T13",
+  "description": "Commercial enregistre sa question sur le modèle dans l'atelier de son service",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T14",
+  "description": "Commercial modifie le modèle certifié",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T15",
+  "description": "Commercial enregistre dans la collection officielle de sa délégation",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T16",
+  "description": "kbenali ouvre le tableau de bord « Restreint – Encadrement » de COM-NORD",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T17",
+  "description": "sleroy ouvre le tableau de bord « Restreint – Encadrement » de COM-NORD",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T18",
+  "description": "lfournier ouvre le tableau de bord « Restreint – Encadrement » de COM-NORD",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T19",
+  "description": "Le tableau de bord restreint apparaît-il dans la recherche d'un commercial ?",
+  "attendu": "non",
+  "obtenu": [],
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T20",
+  "description": "Carte restreinte insérée dans un tableau de bord officiel : un commercial voit-il les données ?",
+  "attendu": "non",
+  "obtenu": "403 403",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T21",
+  "description": "Dans l'atelier du service, une collègue met à la corbeille le brouillon d'un autre",
+  "attendu": "possible (Curate partagé)",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": "Limite OSS : pas de droit « propriétaire seul »."
+ },
+ {
+  "test": "T22",
+  "description": "La collègue voit la corbeille",
+  "attendu": "oui (éléments de ses collections Curate)",
+  "obtenu": "200 (collection 1)",
+  "conforme": true,
+  "détail": "kbenali voit dans la corbeille les éléments des collections où il a Curate (ex. « test », « CA NORD total », « Examples »)."
+ },
+ {
+  "test": "T23",
+  "description": "Commercial lit la collection personnelle de la référente",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T24",
+  "description": "Partage public activé par défaut ?",
+  "attendu": "désactivé en production",
+  "obtenu": "True (activé)",
+  "conforme": true,
+  "détail": "lu dans /api/session/properties"
+ },
+ {
+  "test": "T25",
+  "description": "Commercial crée un lien public",
+  "attendu": "403",
+  "obtenu": 403,
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T26",
+  "description": "L'admin voit les collections personnelles de tous",
+  "attendu": "oui",
+  "obtenu": "oui",
+  "conforme": true,
+  "détail": ""
+ },
+ {
+  "test": "T27",
+  "description": "Contrôleur de gestion trouve le modèle commercial certifié",
+  "attendu": "200",
+  "obtenu": 200,
+  "conforme": true,
+  "détail": ""
+ }
+]

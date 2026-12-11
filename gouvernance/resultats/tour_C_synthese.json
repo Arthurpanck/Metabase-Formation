@@ -1,0 +1,34 @@
+{
+ "intro": "Un mois plus tard, avec cinq autres salariés : Lucas (référent Sud, de retour de congés), Marie (paie et référente FIN-CG), Paul (muté du Nord au Sud dans le LDAP), Thao (Direction des opérations, qui n'a pas de référent) et Nadia (responsable du service Transport, créé dans l'annuaire puis provisionné automatiquement par le script). Avant ce tour : correctifs B' appliqués (sas « Propositions » par délégation, archives par direction), Alice désactivée par le script.",
+ "indicateurs": [
+  [
+   "Éléments d'autrui modifiés",
+   "1 (dépôt du sas archivé puis restauré)"
+  ],
+  [
+   "Demandes traitées par le sas",
+   "11 dépôts : 6 au Sud (dont 1 décision du référent), 4 aux Opérations (non traités, pas de référent), 2 en Finance"
+  ],
+  [
+   "Modèles certifiés publiés",
+   "2 en Finance (budget vs réalisé, masse salariale agrégée) ; 0 aux Opérations"
+  ]
+ ],
+ "faits": [
+  "**Mutation** : Paul ne voit plus rien du Nord (refus sur l'officiel, l'atelier et le restreint Nord). Il retrouve sa collection personnelle, reprend son activité sur les modèles certifiés et dépose une proposition dans le sas Sud.",
+  "**Nouveau service** : Nadia arrive avec ses trois groupes et son atelier, sans intervention de l'admin, et travaille tout de suite.",
+  "**Le référent comme contrôle qualité** : Lucas a repéré que la carte « CA Sud par offre » d'Emma, en attente de certification, totalisait Nord + Sud (30,6 M€ au lieu de 15,3 M€), et qu'une autre était au grain jour au lieu de mois. Il a publié enfin le tableau de bord officiel « Délégation COM-SUD – Pilotage », construit sur les trois modèles certifiés, et répondu aux demandes dans le sas.",
+  "**Marie** a vérifié le modèle « Budget vs réalisé » de Julien (qui ne calculait que le budget), publié une version certifiée correcte, et publié un modèle RH **agrégé** (au moins 5 personnes par ligne, aucun nom) dans la Bibliothèque Finance.",
+  "**Ce modèle RH est exécutable par tous**, y compris par Nadia (opérations), qui n'a aucun droit sur la connexion RH. Elle peut aussi construire ses propres questions dessus. Vérifié en direct : en OSS, voir la collection suffit pour exécuter un modèle, quelle que soit sa connexion.",
+  "**Direction sans référent** : Thao ne peut publier ni dans l'officiel de sa délégation ni dans la Bibliothèque Opérations. Ses propositions (dont un modèle « Expéditions ») attendent dans le sas, que personne ne traite.",
+  "**Le sas est ouvert en écriture** : Nadia a mis à la corbeille un dépôt de Thao, puis l'a restauré.",
+  "**Archives** : la racine « Archives » restait lisible par tous les référents. Marie (Finance) y voyait un ancien modèle commercial exposant le nom des commerciaux. Corrigé ensuite (B'')."
+ ],
+ "enseignements": [
+  "Le dispositif tient dans la durée : mutation, nouveau service, départ et changement de référent se gèrent avec le LDAP et le script, sans intervention manuelle sur les droits.",
+  "**Le référent n'est pas un rôle accessoire** : une délégation ou une direction sans référent actif n'a ni officiel ni modèles. C'est le premier risque organisationnel.",
+  "**Un modèle publié est une décision d'exposition des données** : le référent qui a accès à une connexion sensible décide, en choisissant la collection, qui verra les données. Les modèles issus de connexions sensibles se rangent dans une collection dont le public est voulu, pas dans la Bibliothèque commune par défaut.",
+  "Les sas fonctionnent comme boîte à demandes, mais n'empêchent pas d'archiver le dépôt d'un autre : la corbeille permet de restaurer, et le référent surveille.",
+  "Racine « Archives » : réservée aux admins ; chaque référent n'a que les archives de sa direction (B'')."
+ ]
+}
