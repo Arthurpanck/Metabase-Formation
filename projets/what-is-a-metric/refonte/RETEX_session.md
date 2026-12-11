@@ -35,7 +35,36 @@ la première QA a mesuré 10 gestes à 2,5-4,4 s de leur mot (bloquant). Solutio
 | `Share([Remise] > 0)` | — | s'affiche directement en pourcentage (10,21 %) partout : page, explorateur, question à deux axes |
 | Montants du motion design sans séparateur (« 1510622 ») | `toLocaleString('fr-FR')` produit U+202F, que la regex de remplacement (espaces ordinaires) ne voyait pas | `.replace(/[  ]/g, ' ')` |
 | Analyse des retards rattachée à la mauvaise réplique (débordement de 63 s) | réplique trouvée par `max(id)` au lieu de la dernière réplique commencée ; faux dès qu'un id est inséré hors ordre (réplique 47 entre 29 et 30) | `[k for t, k in sorted(ids) if t <= instant][-1]` |
+| En prise réelle seulement, `locator('svg text').filter({hasText: /^Widget$/}).filter({visible:true}).waitFor()` expire (20 s) alors que l'étiquette est à l'écran | non élucidé (charge de la capture ?) ; jamais en `--debug` | lire la position dans le DOM (`page.evaluate` sur `svg text`, `getBoundingClientRect`), avec repli sur une position relative mesurée dans le conteneur `[_echarts_instance_]` |
 | `proposer_ralentis.py` ne trouve aucun clic | il lit des instants littéraux `clickAt(12.3, …)` dans scenes.js ; ici tout est `W()` / `T()` | fichier de clics généré depuis `retards.json` de la prise (`await clickAt(t, x);` par ligne) |
+
+## Calage voix → geste : boucles qui ne convergent pas (après la QA 3)
+
+Symptôme : 7,8 s de silence au milieu d'une réplique (« Par catégorie de produit ? ‖ … ‖ Changez simplement le
+regroupement »), 4 à 6 s ailleurs ; `coupures.json` contenait 8 silences au MÊME endroit de la réplique 26, 5 dans la 38,
+et `pauses_en_plus.json` une pause de 6,7 s après la 19.
+
+Cause : le geste en retard était le dernier d'une **chaîne ancrée sur un mot de la même réplique** (ou sur le début de la
+réplique, `T(n, …)`). Un silence inséré avant ce mot (ou une pause allongée avant la réplique) décale aussi le début de
+la chaîne : l'écart interne de la chaîne (clic + frappe + trajet + arrêt) reste le même, la boucle rajoute un silence à
+chaque tour. Whisper perd en plus la ponctuation (« produit ? » → « produit »), d'où des coupes après une virgule.
+
+Règles (appliquées dans `synchroniser.py`, à reporter dans l'outil générique) :
+1. Couper seulement après une ponctuation forte (. : ; ! ? …), lue dans le **texte** de la réplique, pas dans Whisper.
+2. Jamais deux silences au même endroit : si le premier n'a pas suffi, signaler « NON CONVERGENT » ; au plus 1,5 s de
+   silences par réplique ; pause allongée avant une réplique plafonnée à 3 s.
+3. Un geste précédé d'un autre geste annoncé dans la même réplique : ne rien couper, signaler.
+4. La vraie correction est dans `scenes.js` : faire partir la chaîne **plus tôt** (pendant la phrase précédente ou la
+   pause) et n'ancrer sur le mot que le DERNIER geste (le résultat visible). Exemples : recherche « Catég » tapée pendant
+   « par catégorie de produit ? », clic seul sur « regroupement » ; « Nouveau » sur « à la disposition de tous » ;
+   fenêtre « Sauvegarder » ouverte avant « Nommez-la ».
+5. Quand une boucle de calage s'arrête sur un tour réussi, garder l'état **mesuré** (annuler les retouches que le script
+   vient d'écrire) : `boucle_sync.sh`.
+6. Ne pas lancer la suppression des temps morts (`ajuster_temps.py`) APRÈS la synchro : elle a raccourci la pause avant
+   la 31 et ramené un écart de 3 s.
+
+Autre : la passe de lisibilité (`figer_ralentir.py`) a ajouté 31 à 36 s (gels et ralentis) ; un gel posé à l'intérieur
+d'un segment de voix avance les mots suivants de ce segment par rapport à l'image (jusqu'à ≈ 0,8 s).
 
 ## Coûts
 
