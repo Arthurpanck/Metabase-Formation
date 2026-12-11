@@ -8,8 +8,8 @@ plein cadre 1600×900 CSS, voix Clémence (`eleven_v4`). Branche `claude/metadon
 
 | Fichier | Contenu |
 |---|---|
-| `Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4` | vidéo habillée (miniature Intermédiaire, carte de fin commune) — DUREE_HABILLEE |
-| `Métadonnées d'un modèle Metabase - noms, descriptions et types (sans habillage).mp4` | la même avant habillage — DUREE_NUE |
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4` | vidéo habillée (miniature Intermédiaire, carte de fin commune) — **135,3 s (2:15)**, 1920×1080, 30 i/s, −16,4 LUFS |
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types (sans habillage).mp4` | la même avant habillage — 131,7 s |
 | `Métadonnées d'un modèle Metabase - noms, descriptions et types - miniature.png` | miniature 1280×720 « Métadonnées / d'un modèle », pastille Intermédiaire |
 | `fiche.json` | titre, titre_miniature, playlist, rang 8 (justifié), description au format PLAYLISTS.md, hashtags, documentation, prérequis, pourquoi_ici, durée |
 | `README.md` | fichiers du projet et commandes pour refaire la vidéo |
@@ -30,7 +30,7 @@ plein cadre 1600×900 CSS, voix Clémence (`eleven_v4`). Branche `claude/metadon
 3. **Démonstration réelle** sur le modèle SQL « Comptes clients » (collection « Ventes ») : « … » > « Modifier les
    métadonnées » ; acct_id : « Colonne de la base de données associée » > Accounts > ID (Metabase reprend le nom « ID » et
    le type « Clé d’entité ») ; cust_seg_cd → « Segment client », description des codes, « Catégorie » ; rev_tot →
-   « Chiffre d'affaires », « Devise » ; crm_url → « Fiche CRM », « URL », « Texte du lien » : « Ouvrir la fiche »,
+   « Chiffre d'affaires », « Devise » ; crm_lnk → « Fiche CRM », « URL », « Texte du lien » : « Ouvrir la fiche »,
    « Vues détaillées uniquement » ; « Enregistrer les modifications ». Effets : en-têtes clairs et montants en dollars,
    description au survol de l'en-tête, clic sur l'ID → vue détaillée avec « Fiche CRM : Ouvrir la fiche » (absente du
    tableau), « Filtre » (nouvelle question à partir du modèle) : noms clairs et description au survol de ⓘ.
@@ -112,12 +112,62 @@ permission « Gérer les métadonnées de table » n'existe qu'en Pro/Enterprise
 construit dans l'éditeur de requête (le niveau « Constructeur de requêtes uniquement » suffit-il ? non affirmé).
 Détail et captures : `verif_droits/README.md`.
 
-CREDITS
+## Crédits ElevenLabs
 
-DUREE
+- Envoyés : **1 703 caractères** = 20 répliques (1 614, une génération chacune, test sur o1 d'abord) + **p3 régénérée
+  une fois** (89) pour une correction de texte demandée par la QA (« Metabase filtre ses colonnes sans connaître leur
+  sens » était ambigu à l'oreille), pas pour « réessayer ». Plafond de 1 800 respecté. Aucun clip régénéré pour un
+  défaut de prononciation (tous contrôlés au Whisper medium : premier mot présent, pas de claquement, écarts = homophones).
+- Compteur (partagé, mis à jour en différé) : 128 138 / 131 000 au départ (2 862 restants, relevé avant génération) ;
+  129 129 / 158 500 à la livraison (le compte a été rechargé pendant la session).
+- **Écart de méthode à signaler** : la régénération de p3 a été lancée dans la même commande qu'un `glossaire.py
+  verifier` qui affichait 3 bloquants (la chaîne testait la sortie de `grep`, pas le code retour). Ces 3 bloquants
+  étaient des faux positifs de minutage (storyboard réécrit avec les temps du brouillon, script aux temps de la voix,
+  PIÈGES v71) et ne concernaient pas p3 (« Modifier les métadonnées », « Clé d’entité », « Métadonnées des tables »,
+  attribués à de mauvaises phrases) ; refait avec les temps de la voix : **0 bloquant**. Le contrôle doit se faire avec
+  `storyboard_voix.json` (ou un storyboard aux temps de la voix), et sur le code retour.
 
-CONTROLES
+## Durée
 
-ECARTS
+**2:15** habillée (135,3 s : miniature 2,5 s + 131,7 s + carte de fin), dans la fourchette demandée (2 à 3 min). Ouverture
+animée ≈ 47 s, démonstration ≈ 60 s, droits + récapitulatif ≈ 25 s.
+
+## Contrôles
+
+- **Calage voix → gestes** : `--debug` à chaque version : 0 « MOT INTROUVABLE », 0 ancre non monotone ; gestes enchaînés
+  au plus tôt quand la voix va plus vite que la frappe. QA : gestes de d1 à d10 à moins d'1 s de leur mot (v5 : clic
+  « Filtre » recalé sur son mot).
+- **Lisibilité** : `vitesse_curseur.py` sur la v1 (trajets éclair repérés et allongés), arrêt de 0,45 s avant les clics
+  clés (`cliquer()`), planches à 2 i/s et images à 10 i/s autour des gestes (v1 à v5), plus aucun zoom pendant l'édition.
+- **Whisper medium** sur la vidéo finale : tout le texte, dans l'ordre (92 % de mots identiques ; écarts = homophones :
+  ses/ces, pluriels muets, nommez/nommer, cust/qust).
+- **Sonie** −16,4 LUFS, crête −4,4 dBFS ; plus long silence 3,77 s (H 73,8 : choix du type « Catégorie » à l'image),
+  hors miniature ; fin 1,7 s après la dernière parole (habillage commun).
+- **Terminologie** : `glossaire.py verifier … --ecran` à 0 bloquant (glossaire 0.65.9.3 extrait, captures de la
+  démonstration + pages d'administration citées par la carte des droits).
+- **Habillage** : `habiller.py --titre $'Métadonnées\nd\'un modèle' --playlist Intermédiaire --mode contenu` ;
+  planche `qa/planche_habillage.png` (1re image = titre animé, dernière image = récapitulatif complet).
+
+## Écarts connus
+
+- **Consigne corrigée par la vérification** (validé par la session parente) : un modèle SQL sans métadonnées s'explore
+  déjà (types de données connus) ; « Catégorie » sur une colonne SQL ne donne pas de liste à cocher ; URL et e-mails sont
+  déjà cliquables. La vidéo ne dit que ce qui a été vérifié.
+- **Incohérence interface / API (à connaître)** : sans « Créer des requêtes » natif, l'interface grise « Enregistrer les
+  modifications » des métadonnées d'un modèle SQL, mais l'API `PUT /api/card/:id` (result_metadata) les accepte (200).
+  La vidéo suit l'interface.
+- **Metabase devine le type sémantique d'après le nom de colonne** : une colonne nommée `…url` est typée « URL » dès la
+  1re exécution du modèle. La colonne brute du lien s'appelle donc `crm_lnk` (sinon le choix du type « URL » n'aurait rien
+  changé, QA passe 1).
+- Démonstration avec le compte administrateur (la carte dit qui d'autre peut le faire ; le test non admin est dans
+  `verif_droits/`).
+- Base d'exemple : noms de tables en anglais (« Accounts », « ID », liste de la colonne associée) ; traduction
+  officielle fautive en pied de tableau « Affichage des 2 000 lignes premiers » (non lue) ; « 0 % » rouge à côté de
+  « Modifier les métadonnées » et « Revenir à la question enregistrée » visibles dans le menu, non commentés.
+- Motion design : graphismes dessinés (valeurs réelles des 3 premières lignes du modèle), pas des captures.
+- Numérotation de la fiche : « Métriques » citée en n° 09, c'est-à-dire APRÈS insertion de cette vidéo au rang 8 ; son
+  titre peut changer avec la refonte `claude/metriques-refonte` (« Métriques Metabase : créer, réutiliser et ventiler un
+  calcul officiel ») : à aligner à l'intégration.
+- Non testé : droits pour un modèle construit dans l'éditeur de requête (rien n'est affirmé à ce sujet).
 
 QA

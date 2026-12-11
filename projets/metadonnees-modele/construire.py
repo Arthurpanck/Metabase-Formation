@@ -72,22 +72,18 @@ def zoom(a, c, cx, cy, f, entree=0.5, sortie=0.5, pan=None):
 
 
 Z = []
-# menu « … » (en haut à droite)
-# (le menu, en haut à droite, reste dans le cadre du zoom de l'éditeur : un seul zoom du menu à la 1re colonne)
-# panneau de l'éditeur : un zoom par colonne (le clic sur l'en-tête, à gauche, se fait hors zoom)
-ed = W('d2', r'modifier', 1.6) + 0.9
-c4, c5, c6 = W('d4', r'colonne|devient', 0.2), W('d5', r'total', 0.2), W('d6', r'crm', 0.2)   # clics d'en-tête (scenes.js)
-sv = W('d7', r'enregistre', 0.2)
-Z.append(zoom(W('d2', r'menu', 0.2) - 0.1, c4 - 0.8, 1600, 49, 1.4, entree=0.5, sortie=0.45))
-Z.append(zoom(c4 + 0.8, c5 - 0.8, 1600, 49, 1.4, sortie=0.45))
-Z.append(zoom(c5 + 0.8, c6 - 0.8, 1600, 49, 1.4, sortie=0.45))
-Z.append(zoom(c6 + 0.8, sv - 1.0, 1600, 300, 1.25, sortie=0.45))   # sort avant le trajet vers « Enregistrer… » (en haut)
+# menu « … » (en haut à droite) : zoom seulement une fois le menu ouvert, sortie pendant l'ouverture de l'éditeur
+tMenu = W('d2', r'menu', 0.2) + 0.4
+tMod = max(W('d2', r'modifier', 1.6) + 0.2, tMenu + 1.2)
+Z.append(zoom(tMenu + 0.5, tMod + 0.25, 1600, 110, 1.5, entree=0.45, sortie=0.45))
+# éditeur de métadonnées : PAS de zoom (QA : en-têtes à gauche hors champ, allers-retours flous) ; plein cadre lisible
 # infobulle de l'en-tête « Segment client »
 Z.append(zoom(W('d8', r'survol', 3.6) + 0.2, W('d8', r'survol', 3.6) + 2.4, 0, 100, 1.5))
-# vue détaillée (à droite)
-Z.append(zoom(W('d9', r'clic', 0.6) + 0.45, T('d10') - 0.55, 1600, 60, 1.4))
-# liste « Filtre »
-Z.append(zoom(W('d10', r'question|filtre', 0.8) + 0.35, min(T('r1') - 0.6, W('d10', r'^description', 4.0) + 1.6), 1600, 100, 1.5))
+# vue détaillée (à droite) : une fois le curseur sur « Ouvrir la fiche », sortie avant « Échap »
+Z.append(zoom(W('d9', r'crm', 4.5) + 0.2, T('d10') - 1.1, 1600, 60, 1.4))
+# liste « Filtre » : après le clic
+tF = W('d10', r'^filtre', 1.6)
+Z.append(zoom(tF + 0.6, min(T('r1') - 0.6, W('d10', r'^description', 4.0) + 1.6), 1600, 100, 1.5))
 # pas de chevauchement : chaque zoom finit avant le suivant
 Z.sort(key=lambda z: z[0])
 for i in range(len(Z) - 1):

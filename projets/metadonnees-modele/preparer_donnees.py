@@ -3,7 +3,7 @@
 
 État de départ voulu (avant CHAQUE prise) :
   - collection « Ventes » contenant le modèle SQL « Comptes clients », SANS aucune métadonnée de colonne
-    (noms bruts acct_id, cust_seg_cd, rev_tot, crm_url : ce que la vidéo renseigne) ;
+    (noms bruts acct_id, cust_seg_cd, rev_tot, crm_lnk : ce que la vidéo renseigne) ;
   - nombres au format français, dates en toutes lettres ;
   - contenus créés par l'administrateur de configurer_metabase.py signés du nom du compte filmé (pas de « Metabot Demo »).
 
@@ -26,7 +26,7 @@ def api(m, p, b=None):
 SQL = """SELECT a.ID AS acct_id,
   UPPER(SUBSTR(a.PLAN, 1, 3)) AS cust_seg_cd,
   (SELECT SUM(i.PAYMENT) FROM INVOICES i WHERE i.ACCOUNT_ID = a.ID) AS rev_tot,
-  'https://crm.exemple.fr/comptes/' || a.ID AS crm_url
+  'https://crm.exemple.fr/comptes/' || a.ID AS crm_lnk
 FROM ACCOUNTS a
 ORDER BY a.ID"""
 FORMAT_FR = {"value": {"type/Number": {"number_separators": ", "},

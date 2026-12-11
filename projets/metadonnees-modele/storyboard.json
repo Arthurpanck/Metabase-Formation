@@ -75,7 +75,7 @@
    "t": 44.7,
    "fin": 52.7,
    "texte_en": "It's essential for a model written in SQL: Metabase sees text and numbers, but not what they mean.",
-   "texte": "C'est indispensable pour un modèle écrit en SQL : Metabase y voit du texte et des nombres, mais pas leur sens.",
+   "texte": "Pour un modèle SQL, c'est vital : Metabase y voit du texte et des nombres, pas leur sens.",
    "geste": 0,
    "pause": 1.6
   },
@@ -151,8 +151,8 @@
    "image": "demo:url",
    "t": 98.3,
    "fin": 108.8,
-   "texte_en": "crm_url: CRM record, URL type, displayed as a link with readable text. And only in detail views.",
-   "texte": "crm_url : « Fiche CRM », de type « URL », affichée comme un lien au texte lisible. Et seulement dans la vue détaillée.",
+   "texte_en": "crm_lnk: CRM record, URL type, displayed as a link with readable text. And only in detail views.",
+   "texte": "crm_lnk : « Fiche CRM », de type « URL », affichée comme un lien au texte lisible. Et seulement dans la vue détaillée.",
    "geste": 8.5,
    "pause": 0
   },

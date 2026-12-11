@@ -51,6 +51,7 @@ module.exports = (M) => {
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         let n; while ((n = w.nextNode())) { if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ''); }
         document.querySelectorAll('input[title], textarea[title]').forEach(e => e.removeAttribute('title'));
+        document.querySelectorAll('.mb-mantine-Tooltip-tooltip, [role=tooltip]').forEach(e => { if (/^Déplacer, mettre/.test(e.textContent || '')) e.style.display = 'none'; });
       };
       f(); let att = 0; const g = () => { if (!att) { att = 1; requestAnimationFrame(() => { att = 0; f(); }); } };
       if (!window.__net) { window.__net = new MutationObserver(g); window.__net.observe(document.body, { childList: true, subtree: true, characterData: true }); }
@@ -75,9 +76,14 @@ module.exports = (M) => {
       await P().keyboard.type(texte[i]);
       if (!M.DEBUG) await sleep(1000 / cps);
     }
-    await P().keyboard.press('Tab'); await sleep(M.DEBUG ? 700 : 400);
+    await P().evaluate(() => document.activeElement && document.activeElement.blur()); await sleep(M.DEBUG ? 700 : 400);   // valide le champ sans focus parasite (Tab)
     anchor(t0 + texte.length / cps + 0.1);
     return t0 + texte.length / cps;
+  }
+  /** clic lisible : le curseur arrive 0,45 s avant le clic (arrêt visible), puis clic sur place */
+  async function cliquer(t, loc, o = {}) {
+    await hoverAt(t - 0.45, loc, { dur: o.dur ?? 0.8, ox: o.ox, oy: o.oy });
+    await clickAt(t, loc, { dur: 0.05, ox: o.ox, oy: o.oy, pause: 60 });
   }
   async function typeColonne(t, option) {
     await clickAt(t, champ('Type de colonne'), { dur: 0.5 });
@@ -95,7 +101,7 @@ module.exports = (M) => {
       page.setDefaultTimeout(20000);
       await page.goto(B + `/model/${ids.modele}`);
       await nettoyer();
-      await page.getByRole('columnheader', { name: /crm_url/ }).waitFor({ timeout: 30000 });
+      await page.getByRole('columnheader', { name: /crm_lnk/ }).waitFor({ timeout: 30000 });
       await page.mouse.move(REPOS.x, REPOS.y, { steps: 5 });
       await sleep(800);
       anchor(0);
@@ -108,18 +114,20 @@ module.exports = (M) => {
       const page = P();
       // d1 : le modèle et ses noms techniques (survol des en-têtes)
       anchor(T('d1', -0.3));
-      await hoverAt(W('d1', /techni/, 2.6), page.getByRole('columnheader', { name: /cust_seg_cd/ }), { dur: 1.3 });
-      await hoverAt(W('d1', /techni/, 2.6) + 1.0, page.getByRole('columnheader', { name: /rev_tot/ }), { dur: 0.7 });
+      await hoverAt(W('d1', /^sql/, 1.8), page.getByRole('columnheader', { name: /cust_seg_cd/ }), { dur: 1.3 });
+      await hoverAt(W('d1', /techni/, 2.6), page.getByRole('columnheader', { name: /rev_tot/ }), { dur: 0.6 });
       // d2 : menu « … » > « Modifier les métadonnées »
       const plus = page.getByRole('button', { name: 'Déplacer, mettre à la corbeille, et plus…' });
-      await clickAt(W('d2', /menu/, 0.2), plus, { dur: 0.8 });
+      const tMenu = W('d2', /menu/, 0.2) + 0.4;
+      await cliquer(tMenu, plus, { dur: 1.2 });
       const mod = page.getByRole('menuitem', { name: /Modifier les métadonnées/ });
-      await mod.waitFor(); await ancrePeinte(W('d2', /menu/, 0.2) + 0.15);
+      await mod.waitFor(); await ancrePeinte(tMenu + 0.15);
       await zone('menu', page.getByRole('menu'));
-      await clickAt(W('d2', /modifier/, 1.6), mod, { dur: 0.6, ox: 0.4 });
+      const tMod = Math.max(W('d2', /modifier/, 1.6) + 0.2, tMenu + 1.2);
+      await cliquer(tMod, mod, { dur: 0.6, ox: 0.4 });
       await champ('Nom d’affichage').waitFor({ timeout: 20000 });
-      await page.getByRole('columnheader', { name: /crm_url/ }).waitFor();
-      await ancrePeinte(W('d2', /modifier/, 1.6) + 0.2);
+      await page.getByRole('columnheader', { name: /crm_lnk/ }).waitFor();
+      await sleep(700); await ancrePeinte(tMod + 0.08);   // coupe sèche : le chargement de l'éditeur tient en 0,08 s
       await zone('panneau', panneau());
       await shot('editeur');
 
@@ -155,8 +163,8 @@ module.exports = (M) => {
       await typeColonne(Math.max(W('d5', /devise/, 3.6) - 0.3, f5 + 0.6), 'Devise');
       await shot('devise');
 
-      // d6 : crm_url -> Fiche CRM, URL, lien « Ouvrir la fiche », vues détaillées uniquement
-      await choisirColonne(W('d6', /crm/, 0.2), 'crm_url');
+      // d6 : crm_lnk -> Fiche CRM, URL, lien « Ouvrir la fiche », vues détaillées uniquement
+      await choisirColonne(W('d6', /crm/, 0.2), 'crm_lnk');
       const f6 = await taper(W('d6', /devient/, 0.9) + 0.1, champ('Nom d’affichage'), 'Fiche CRM');
       const tU = Math.max(W('d6', /^url/, 3.0) - 0.4, f6 + 0.9);
       await typeColonne(tU, 'URL');
@@ -172,13 +180,14 @@ module.exports = (M) => {
 
       // d7 : enregistrer
       const enr = page.getByRole('button', { name: 'Enregistrer les modifications' });
-      await clickAt(W('d7', /enregistre/, 0.2), enr, { dur: 1.0 });
+      const tS = W('d7', /enregistre/, 0.2) + 0.15;
+      await cliquer(tS, enr, { dur: 1.0 });
       await page.getByRole('columnheader', { name: /Segment client/ }).waitFor({ timeout: 20000 });
       await page.getByRole('button', { name: /Filtre$/ }).waitFor();
-      await ancrePeinte(W('d7', /enregistre/, 0.2) + 0.2);
+      await page.getByRole('gridcell', { name: '1', exact: true }).first().waitFor();
       await nettoyer();
-      await sleep(600); await ancrePeinte(W('d7', /enregistre/, 0.2) + 0.8);
-      await hoverAt(W('d7', /enregistre/, 0.2) + 1.3, null, { xy: { x: 760, y: 560 }, dur: 0.6 });
+      await sleep(900); await ancrePeinte(tS + 0.08);   // coupe sèche : pas d'écran « On fait de la science… » aux anciens noms
+      await hoverAt(tS + 0.7, null, { xy: { x: 760, y: 560 }, dur: 0.7 });
       await shot('apres');
 
       // d8 : survol de l'en-tête « Segment client » -> description
@@ -191,9 +200,9 @@ module.exports = (M) => {
 
       // d9 : clic sur un identifiant -> fiche détaillée avec « Ouvrir la fiche »
       const id1 = page.getByRole('gridcell', { name: '1', exact: true }).first();
-      await clickAt(W('d9', /clic/, 0.6), id1, { dur: 0.9 });
+      await cliquer(W('d9', /clic/, 0.6) + 0.2, id1, { dur: 0.9 });
       await page.getByText('Ouvrir la fiche').first().waitFor({ timeout: 15000 });
-      await ancrePeinte(W('d9', /clic/, 0.6) + 0.2);
+      await ancrePeinte(W('d9', /clic/, 0.6) + 0.4);
       await zone('fiche', page.getByText('Ouvrir la fiche').first());
       await hoverAt(W('d9', /lien|crm/, 4.5), page.getByText('Ouvrir la fiche').first(), { dur: 1.3 });
       await shot('fiche');
@@ -206,9 +215,10 @@ module.exports = (M) => {
       await sleep(600); await ancrePeinte(T('d10', -0.2));
 
       // d10 : nouvelle exploration à partir du modèle (Filtre) : mêmes noms ; description au survol
-      await clickAt(W('d10', /question|filtre/, 0.8), page.getByRole('button', { name: /Filtre$/ }), { dur: 0.8 });
+      const tF = W('d10', /^filtre/, 1.6);
+      await cliquer(tF, page.getByRole('button', { name: /Filtre$/ }), { dur: 0.9 });
       const item = page.getByText('Segment client', { exact: true }).last();
-      await item.waitFor(); await ancrePeinte(W('d10', /question|filtre/, 0.8) + 0.15);
+      await item.waitFor(); await ancrePeinte(tF + 0.15);
       await zone('liste_filtre', page.getByRole('dialog').last());
       await hoverAt(W('d10', /^nom/, 2.6), item, { dur: 0.6 });
       const ic = await page.evaluate(() => [...document.querySelectorAll('.Icon-info')].map(e => e.getBoundingClientRect()).filter(b => b.width && b.y > 150).map(b => ({ x: b.x + b.width / 2, y: b.y + b.height / 2 })).pop());

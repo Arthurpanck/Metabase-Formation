@@ -252,7 +252,7 @@ function pourquoi(t) {
     const cartes = [
       { k: M('p2_montant', 'p2', 3.0), titre: 'Devise', av: ['rev_tot', '6199.9'], ap: ['Chiffre d’affaires ($)', '6 199,90'] },
       { k: M('p2_fiche', 'p2', 4.6), titre: 'Clé d’entité', av: ['acct_id', '1'], ap: ['ID', '1  →  fiche du compte'] },
-      { k: M('p2_lien', 'p2', 6.4), titre: 'URL · Lien', av: ['crm_url', 'https://crm.exemple.fr/comptes/1'], ap: ['Fiche CRM', 'Ouvrir la fiche'] },
+      { k: M('p2_lien', 'p2', 6.4), titre: 'URL · Lien', av: ['crm_lnk', 'https://crm.exemple.fr/comptes/1'], ap: ['Fiche CRM', 'Ouvrir la fiche'] },
     ];
     cartes.forEach((c, i) => {
       const k = tw(t, c.k - 0.35, 0.45); if (k <= 0) return;
@@ -276,7 +276,7 @@ function pourquoi(t) {
   if (a > 0) {
     const P = panneau(null, X, Y, Wd, Hd, { a });
     txt('Modèle écrit en SQL', 40, 56, { size: 24, w: 900, fill: C.marine }, P);
-    const lignes = [['acct_id', '#', 'nombre', 'cle', 'Clé d’entité'], ['cust_seg_cd', 'T', 'texte', 'T', 'Catégorie'], ['rev_tot', '#', 'nombre', '#', 'Devise'], ['crm_url', 'T', 'texte', 'lien', 'URL']];
+    const lignes = [['acct_id', '#', 'nombre', 'cle', 'Clé d’entité'], ['cust_seg_cd', 'T', 'texte', 'T', 'Catégorie'], ['rev_tot', '#', 'nombre', '#', 'Devise'], ['crm_lnk', 'T', 'texte', 'lien', 'URL']];
     txt('Ce que Metabase voit', 300, 120, { size: 21, w: 700, fill: C.gris }, P);
     const kS = tw(t, M('p3_sens', 'p3', 6.2) + 0.8, 0.5);
     txt('Son sens', 640, 120, { size: 21, w: 700, fill: C.bleu, attrs: { opacity: kS } }, P);
@@ -332,7 +332,7 @@ function fin(t) {
     const lignes = [
       { k: M('r1_gerer', 'r1', 4.2), ic: 'coche', titre: 'Accès « Gérer » sur la collection du modèle', sous: 'Autorisations des collections' },
       { k: M('r1_sql', 'r1', 7.5), ic: 'coche', titre: 'Modèle SQL : « Créer des requêtes »', sous: 'niveau « Constructeur de requêtes et natif » sur ses données (comme pour modifier sa requête)' },
-      { k: M('r1_tables', 'r1', 11.0), ic: 'croix', titre: 'Métadonnées des tables', sous: 'page d’administration « Métadonnées des tables » : administrateurs uniquement' },
+      { k: M('r1_tables', 'r1', 11.0), ic: 'croix', titre: 'Métadonnées des tables', sous: 'page d’administration « Métadonnées des tables » : administrateurs uniquement (édition libre)' },
     ];
     lignes.forEach((L, i) => {
       const k = tw(t, L.k - 0.3, 0.45); if (k <= 0) return;

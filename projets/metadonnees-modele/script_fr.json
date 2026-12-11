@@ -34,75 +34,75 @@
   {
    "id": "p3",
    "t": 34.98,
-   "texte": "Pour un modèle SQL, c'est vital : Metabase filtre ses colonnes sans connaître leur sens."
+   "texte": "Pour un modèle SQL, c'est vital : Metabase y voit du texte et des nombres, pas leur sens."
   },
   {
    "id": "p4",
-   "t": 43.38,
+   "t": 43.43,
    "texte": "Et chaque question construite sur le modèle en hérite."
   },
   {
    "id": "d1",
-   "t": 47.4,
+   "t": 47.45,
    "texte": "Voici « Comptes clients », un modèle SQL aux noms bien techniques."
   },
   {
    "id": "d2",
-   "t": 52.19,
+   "t": 52.24,
    "texte": "Menu à trois points, puis « Modifier les métadonnées »."
   },
   {
    "id": "d3",
-   "t": 56.53,
+   "t": 56.58,
    "texte": "acct_id identifie le compte : je l'associe à « Accounts », « ID ». Metabase reprend son nom et le type « Clé d’entité ».",
    "texte_oral": "D'abord, l'identifiant du compte : je l'associe à Accounts, ID. Metabase reprend son nom et le type Clé d’entité."
   },
   {
    "id": "d4",
-   "t": 65.58,
+   "t": 65.63,
    "texte": "cust_seg_cd devient « Segment client », je décris ses codes, et je choisis « Catégorie ».",
    "texte_oral": "La colonne des codes devient Segment client, je décris ses codes, et je choisis Catégorie."
   },
   {
    "id": "d5",
-   "t": 75.08,
+   "t": 75.13,
    "texte": "rev_tot devient « Chiffre d'affaires », type « Devise » : place aux dollars.",
    "texte_oral": "Le total devient Chiffre d'affaires, type Devise : place aux dollars."
   },
   {
    "id": "d6",
-   "t": 80.58,
-   "texte": "crm_url devient « Fiche CRM », type « URL », texte de lien « Ouvrir la fiche ». Et « Vues détaillées uniquement ».",
+   "t": 80.63,
+   "texte": "crm_lnk devient « Fiche CRM », type « URL », texte de lien « Ouvrir la fiche ». Et « Vues détaillées uniquement ».",
    "texte_oral": "Le lien du CRM devient Fiche CRM, type URL, texte de lien Ouvrir la fiche. Et Vues détaillées uniquement."
   },
   {
    "id": "d7",
-   "t": 89.93,
+   "t": 89.98,
    "texte": "J'enregistre."
   },
   {
    "id": "d8",
-   "t": 92.53,
+   "t": 92.58,
    "texte": "Le modèle parle enfin votre langue. Et au survol, la description apparaît."
   },
   {
    "id": "d9",
-   "t": 97.98,
+   "t": 98.03,
    "texte": "Un clic sur un ID ouvre la vue détaillée… avec la « Fiche CRM », absente du tableau."
   },
   {
    "id": "d10",
-   "t": 104.34,
+   "t": 104.39,
    "texte": "Et une nouvelle question, via « Filtre », reprend noms et descriptions."
   },
   {
    "id": "r1",
-   "t": 109.55,
+   "t": 109.6,
    "texte": "Qui peut le faire ? Pas besoin d'être administrateur : il faut « Gérer » sur la collection et, pour un modèle SQL, « Créer des requêtes » en SQL natif. Les « Métadonnées des tables » restent aux administrateurs."
   },
   {
    "id": "k1",
-   "t": 123.01,
+   "t": 123.06,
    "texte": "À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, typez chaque colonne d'un modèle SQL."
   }
  ]
