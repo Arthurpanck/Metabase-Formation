@@ -29,8 +29,8 @@ module.exports = (M) => {
     const d = Math.hypot(p.x - POS.x, p.y - POS.y) * VPX;
     if (o.dur0) return o.dur0;
     if (d < 40) return 0.3;
-    if (d < 200) return Math.max(0.45, d / 550);
-    return Math.min(2.2, Math.max(0.7, d / 550));
+    if (d < 200) return Math.max(0.4, d / 800);
+    return Math.min(1.7, Math.max(0.6, d / 800));
   }
   async function cible(loc, o) { const p = await M.box(loc, o.ox, o.oy); return { x: p.x + (o.dx || 0), y: p.y + (o.dy || 0) }; }
   async function moveTo(x, y, d) { await M.moveTo(x, y, d); POS = { x, y }; }
@@ -41,10 +41,10 @@ module.exports = (M) => {
     await M.hoverAt(t2, loc, { ...o, dur }); POS = p; DERN = Math.max(DERN, t2);
   }
   async function clickAt(t, loc, o = {}) {
-    const arret = o.arret ?? 0.5;
+    const arret = o.arret ?? 0.45;
     const p = await cible(loc, o);
     const dur = duree(p, o);
-    const t2 = Math.max(t, DERN + 0.05 + dur + arret, DERNCLIC + 0.9); noter(t, t2, 'clic', o.mot); DERNCLIC = t2;
+    const t2 = Math.max(t, DERN + 0.05 + dur + arret, DERNCLIC + 0.85); noter(t, t2, 'clic', o.mot); DERNCLIC = t2;
     await M.hoverAt(t2 - arret, loc, { ox: o.ox, oy: o.oy, dx: o.dx, dy: o.dy, dur }); POS = p; DERN = Math.max(DERN, t2 - arret);
     await at(t2); anchor(t2);
     const b = await loc.boundingBox();

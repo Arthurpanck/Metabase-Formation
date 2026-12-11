@@ -31,6 +31,8 @@ for r in sorted([r for r in R if r.get('mot')], key=lambda r: r['reel']):
         p = mots[k - 1][0].rstrip()
         if p.endswith(PONCT_FORTE) or p.endswith(','): break
         k -= 1
+    if k == 0 and idx > 0 and any(e.get('mot', [0])[0] == n and e['t_mot'] < r['t_mot'] - 0.05 for e in R):
+        k = idx   # pas de ponctuation, et un geste plus tôt dans la réplique : coupe juste avant le mot
     deja = sum(s for (kk, s) in ajout.get(n, []) if kk <= k)
     sil = round(ecart - 0.45 - deja, 2)
     if sil < 0.3: continue
