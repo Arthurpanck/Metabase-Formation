@@ -1,0 +1,46 @@
+{
+ "_doc": "Répliques nouvelles (ouverture o1-o6, transition t1, pont n4) ; ordre = ordre de génération",
+ "repliques": [
+  {
+   "id": "o1",
+   "t": 0,
+   "texte": "Le graphique combiné, vous connaissez : deux indicateurs découpés de la même façon, par mois."
+  },
+  {
+   "id": "o2",
+   "t": 6.14,
+   "texte": "Chiffre d'affaires en barres, commandes en courbe à droite : un simple réglage d'affichage."
+  },
+  {
+   "id": "o3",
+   "t": 12.82,
+   "texte": "Un graphique complexe va plus loin : le chiffre d'affaires est réparti par catégorie, mais la courbe des clients reste globale."
+  },
+  {
+   "id": "o4",
+   "t": 21.02,
+   "texte": "Les séries n'ont plus le même découpage, or une question applique le même regroupement à toutes ses métriques."
+  },
+  {
+   "id": "o5",
+   "t": 28.18,
+   "texte": "Et ce total ne s'additionne pas : un client qui achète dans deux catégories compterait deux fois."
+  },
+  {
+   "id": "o6",
+   "t": 34.56,
+   "texte": "Voici deux méthodes sans SQL : réunir deux questions sur un tableau de bord, ou SumIf dans une seule question.",
+   "texte_oral": "Voici deux méthodes sans SQL : réunir deux questions sur un tableau de bord, ou seum if dans une seule question."
+  },
+  {
+   "id": "t1",
+   "t": 41.73,
+   "texte": "Voyons-le dans Metabase."
+  },
+  {
+   "id": "n4",
+   "t": 43.68,
+   "texte": "Ouvrons cette question pour voir le blocage de près."
+  }
+ ]
+}
