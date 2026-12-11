@@ -4547,3 +4547,37 @@ contrastée, voix Clémence `eleven_v4` (API REST), plafond 4 000 crédits.
   Mineurs corrigés dans la foulée : « bleu foncé » → « du bleu » (#227FD2 est un bleu moyen), « je les raccourcis »
   entendu « je vais raccourcir » → « je raccourcis ces noms ». Gardés en écarts : « Combiné » cité sans infobulle
   (icône seule), 1-2 images de chargement aux coupes, titre automatique « métriques 5 par … » de Metabase.
+
+## 97. Ouverture « graphique combiné ou graphique complexe ? » ajoutée à l'Intermédiaire 16, nouveau titre (11 décembre 2026)
+
+« Répartition et total sur un même graphique Metabase, sans SQL » (4:06) → « Graphique complexe dans Metabase : au-delà
+du graphique combiné » (4:33) : ouverture motion design de 42 s, remontage sans nouvelle prise, rehabillage. Dossier et
+rapport : `projets/combiner-series-sans-sql/complexe/` (`RAPPORT.md`). 8 répliques nouvelles, 786 caractères envoyés.
+
+| Rôle | Modèle, effort | Production |
+|---|---|---|
+| Chef d'orchestre | Opus 5.5 (effort de la session) | vérifications, données, animation, voix, montage, habillage, contrôles |
+| Recherche documentaire | sous-agent web-fetch | citations de 3 pages de la documentation Metabase |
+| QA indépendante | Opus 5.5, `high` | 1 bloquant, 3 à corriger, 9 mineurs (≈ 9 min) ; tous traités |
+
+- **Vraies données dans l'animation** : `/api/dataset` en MBQL (la base d'exemple 0.65.9 est en SQLite : `month()`
+  n'existe pas en SQL natif ; le MBQL donne directement les valeurs de l'éditeur). La même requête par mois ET catégorie
+  prouve l'argument « le total ne s'additionne pas » (405 clients additionnés pour 360).
+- **Libellés de l'animation vérifiés dans les captures** `--debug --explore` (`grep -F` dans les `.aria.yml`). La
+  prise d'exploration échouait sur « Nous sommes un peu perdus » : `config.start` (`/dashboard/6`) d'une autre instance ;
+  `--start /dashboard/<ids.dash>`.
+- **Mot mal entendu en fin de clip** (« toutes ses métriques » → « toutes symétriques » pour Whisper medium, large-v3 et
+  small) : garder la 1re phrase du clip payé, coupée au creux d'énergie entre deux phrases, et ne régénérer que la fin
+  reformulée (69 caractères au lieu de 110). `voix_clips.py` assemble les deux morceaux avec 0,4 s de silence.
+- **Couper une réplique sur un raccord où le curseur revient au même endroit** : la fin de la réplique 7 a été retirée
+  entre deux instants où le curseur survole la même pastille (36,2 s et 42,2 s) : coupe invisible ; le mot final est
+  tenu sur l'image figée (`geler_apres` + `son_gel`). Chercher ces positions communes à 5 i/s avant de couper.
+- **Fin d'un segment repris = avant le 1er phonème de la réplique retirée**, pas « dans le silence à peu près » :
+  `tdb` s'arrêtait 0,5 s après le début de « J'aimerais… », entendu sous la réplique nouvelle (QA, bloquant). Vérifier
+  chaque fin de segment sur `mots.json` de la voix d'origine.
+- **Pas de fondu entre deux moments d'une même page où seul le curseur a bougé** : le fondu montre deux curseurs ; une
+  coupe franche se lit comme un geste rapide.
+- **Miniature** : changer seulement le titre ne fait pas une « nouvelle miniature » (QA) ; prendre la vignette dans
+  l'ouverture quand elle résume la différence annoncée (`habiller.py --vignette` accepte un instant de l'ouverture).
+- **Silence d'origine > 4 s** pendant un geste muet : le ramener en retirant 0,8 s d'une image parfaitement fixe
+  (écart image à image nul), coupe franche entre deux images identiques.

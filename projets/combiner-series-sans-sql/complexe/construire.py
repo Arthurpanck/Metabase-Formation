@@ -43,30 +43,35 @@ json.dump(T, open(os.path.join(HERE, 'anim/timeline.json'), 'w'), indent=1)
 # ---- montage
 G1 = 1.9                                    # image du tableau de bord tenue pendant « Voyons-le dans Metabase. »
 R5 = 22.54                                  # début de la réplique 5 (« Dans l'« Éditeur »… »), nh
-S2 = round(R5 - 0.45 - M['n4']['duree'] - 0.2, 2)   # reprise sur le tableau de bord juste avant le clic sur le titre
+S2 = 19.4                                   # reprise sur le tableau de bord (curseur immobile 16,0-19,6 s) juste avant le clic sur le titre
 montage = {
     "_doc": "Graphique complexe (Intermédiaire 16) : ouverture motion design + démonstration reprise de la vidéo habillée "
             "livrée (contenu à partir de 2,50 s). Écrit par construire.py.",
     "sortie": "travail/graphique-complexe/remontee.mp4",
     "segments": [
         {"id": "ouverture", "source": "projets/combiner-series-sans-sql/complexe/ouverture.mp4", "debut": 0, "fin": T['fin'], "son": False},
-        # répliques 1-2 (tableau de bord), nh 0 -> 11,3 ; image tenue au début pour la transition t1
-        {"id": "tdb", "source": SRC, "debut": NH + 0.0, "fin": NH + 11.3, "son": True, "fondu": 0.5, "geler_avant": G1},
-        # répliques 3-4 retirées (redites de l'ouverture) ; reprise juste avant le clic sur le titre, son d'origine
+        # répliques 1-2 (tableau de bord), nh 0 -> 10,6 (« …confondues. » finit à 10,52 ; « J'aimerais… » commence à
+        # 10,76 : QA B1) ; image tenue au début pour la transition t1
+        {"id": "tdb", "source": SRC, "debut": NH + 0.0, "fin": NH + 10.6, "son": True, "fondu": 0.5, "geler_avant": G1},
+        # répliques 3-4 retirées (redites de l'ouverture) ; coupe franche (un fondu montrait deux curseurs, QA C3) ;
+        # reprise juste avant le clic sur le titre, son d'origine
         # coupé jusqu'à la réplique 5 ; réplique 7 gardée jusqu'à « …toutes les métriques. » (nh 36,5) : image arrêtée
         # à 36,2 s (curseur sur la pastille « Produit → Catégorie »), tenue 0,4 s pendant la fin du mot
-        {"id": "editeur", "source": SRC, "debut": NH + S2, "fin": NH + 36.2, "son": True, "fondu": 0.3,
+        {"id": "editeur", "source": SRC, "debut": NH + S2, "fin": NH + 36.2, "son": True,
          "muet": [[0, round(R5 - 0.2 - S2, 2)]], "geler_apres": 0.4, "son_gel": True},
         # fin de la réplique 7 retirée (« Les clients seraient comptés par catégorie… compté deux fois. », redite de o5) ;
         # reprise à 42,2 s, curseur sur la même pastille : coupe sans saut ; puis toute la suite jusqu'à la fin
         # (silence d'origine de 4,26 s pendant le renommage des séries, nh 103,9-108,1 : 0,8 s retirées sur l'image
         #  parfaitement fixe de nh 104,84-107,82, coupe franche entre deux images identiques -> 3,46 s)
-        {"id": "suite", "source": SRC, "debut": NH + 42.2, "fin": NH + 105.34, "son": True, "muet": [[0, 0.6]]},
+        {"id": "suite", "source": SRC, "debut": NH + 42.2, "fin": NH + 53.8, "son": True, "muet": [[0, 0.6]]},
+        # « Voici deux façons de s'en passer. » (nh 54,02-55,60, redite de o6) retirée : image fixe de 53,8 à 55,85 s
+        # (2 pixels d'écart), coupe franche
+        {"id": "suite1b", "source": SRC, "debut": NH + 55.85, "fin": NH + 105.34, "son": True},
         {"id": "suite2", "source": SRC, "debut": NH + 106.14, "fin": NH + 240.5, "son": True},
     ],
     "voix": [{"clip": f"{UT}/{k}.wav", "segment": "ouverture", "t": T[k]} for k, _ in ordre]
             + [{"clip": f"{UT}/t1.wav", "segment": "tdb", "t": 0.25},
-               {"clip": f"{UT}/n4.wav", "segment": "editeur", "t": 0.2}],
+               {"clip": f"{UT}/n4.wav", "segment": "editeur", "t": 0.15}],
 }
 json.dump(montage, open(os.path.join(HERE, 'montage.json'), 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(T, indent=0)); print('S2 =', S2)

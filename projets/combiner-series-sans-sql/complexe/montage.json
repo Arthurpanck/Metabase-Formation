@@ -13,7 +13,7 @@
    "id": "tdb",
    "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
    "debut": 2.5,
-   "fin": 13.8,
+   "fin": 13.1,
    "son": true,
    "fondu": 0.5,
    "geler_avant": 1.9
@@ -21,14 +21,13 @@
   {
    "id": "editeur",
    "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
-   "debut": 21.81,
+   "debut": 21.9,
    "fin": 38.7,
    "son": true,
-   "fondu": 0.3,
    "muet": [
     [
      0,
-     3.03
+     2.94
     ]
    ],
    "geler_apres": 0.4,
@@ -38,7 +37,7 @@
    "id": "suite",
    "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
    "debut": 44.7,
-   "fin": 107.84,
+   "fin": 56.3,
    "son": true,
    "muet": [
     [
@@ -46,6 +45,13 @@
      0.6
     ]
    ]
+  },
+  {
+   "id": "suite1b",
+   "source": "videos_fr/Répartition et total sur un même graphique Metabase, sans SQL - FR (doublage Clémence).mp4",
+   "debut": 58.35,
+   "fin": 107.84,
+   "son": true
   },
   {
    "id": "suite2",
@@ -94,7 +100,7 @@
   {
    "clip": "travail/graphique-complexe/utiles/n4.wav",
    "segment": "editeur",
-   "t": 0.2
+   "t": 0.15
   }
  ]
 }

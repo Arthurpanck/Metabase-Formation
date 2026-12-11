@@ -30,8 +30,8 @@
   "videos_fr_entreprise/2-intermediaire/16 - Répartition et total sur un même graphique Metabase, sans SQL.mp4"
  ],
  "fichier_livre": "projets/combiner-series-sans-sql/complexe/Graphique complexe dans Metabase - au-delà du graphique combiné.mp4",
- "duree_s": 275.27,
- "duree": "4:35",
+ "duree_s": 272.67,
+ "duree": "4:33",
  "ecarts_connus": [
   "Libellés de la base d'exemple en anglais (Sample Database, Orders, questions d'exemple dans « Ajouter plus de données »)",
   "Courbe des clients en bleu (#227FD2) et non en gris foncé : la palette des séries de Metabase 0.65 n'a que des gris très clairs",
@@ -39,11 +39,12 @@
   "« Combiné » cité par la voix : à l'écran, c'est une icône de la barre des types (pas d'infobulle)",
   "Titre automatique de Metabase pendant l'édition (« métriques 5 par Date de commande: Mois »), option « Le » (traduction Metabase) dans « Afficher les points sur les lignes »",
   "1 à 2 images de chargement à certaines coupes ; quelques gestes jusqu'à ≈ 1 s après leur mot",
-  "Ouverture : graphiques dessinés (vraies données 2026 de la démonstration), pas des captures de Metabase ; l'étape « Résumer » y est simplifiée"
+  "Ouverture : graphiques dessinés (vraies données 2026 de la démonstration), pas des captures de Metabase ; l'étape « Résumer » y est simplifiée",
+  "Raccord tableau de bord → éditeur (≈ 57 s) : coupe franche, le curseur change de place d'une image à l'autre"
  ],
  "pro_enterprise": false,
  "miniature": "projets/combiner-series-sans-sql/complexe/miniature.png",
  "titre_justification": "Mot-clé « graphique complexe » en tête, « Metabase » dedans, 63 caractères ; « au-delà du graphique combiné » nomme la confusion signalée par les spectateurs (vidéo prise pour un simple graphique combiné, vu en Débutant 12) et attire aussi qui cherche « graphique combiné ». Écartés : « Créer un graphique complexe… : répartition et total » (mot-clé pas en tête, ne lève pas l'ambiguïté) ; « … : barres empilées et total sur 2 axes » (70 caractères, « 2 axes » décrit aussi un graphique combiné).",
  "fichier_non_habille": "projets/combiner-series-sans-sql/complexe/video_non_habillee.mp4",
- "retouche": "Ouverture motion design de 42 s (graphique combiné / graphique complexe / pourquoi ça bloque / deux méthodes), répliques 3-4 et fin de la 7 retirées (redites), 0,8 s de silence retirée sur image fixe, rehabillée (miniature au nouveau titre) : projets/combiner-series-sans-sql/complexe/RAPPORT.md"
+ "retouche": "Ouverture motion design de 42 s (graphique combiné / graphique complexe / pourquoi ça bloque / deux méthodes), répliques 3-4, fin de la 7 et 2e phrase de la 10 retirées (redites), 0,8 s de silence retirée sur image fixe, rehabillée (nouvelle miniature) ; QA indépendante corrigée : projets/combiner-series-sans-sql/complexe/RAPPORT.md"
 }

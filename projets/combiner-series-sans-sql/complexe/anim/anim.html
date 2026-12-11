@@ -111,7 +111,7 @@ function graphique(p, b, o) {
   });
   if ((o.axeD ?? 0) > 0) o.ticksD.forEach(v => {
     const y = b.y + b.h - v / o.maxD * b.h;
-    txt(fmt(v), b.x + b.w + 12, y + 5, { size: 15, fill: C.bleuC, w: 700, attrs: { opacity: o.axeD } }, G);
+    txt(fmt(v), b.x + b.w + 12, y + 5, { size: 15, fill: o.colD || C.bleuC, w: 700, attrs: { opacity: o.axeD } }, G);
   });
   MOIS.forEach((m, i) => { if (i % 3 === 0) txt(m + ' 2026', b.x + (i + 0.5) * bw, b.y + b.h + 26, { size: 15, fill: C.gris, anchor: 'middle' }, G); });
   if (o.surDec > 0) el('rect', { x: b.x + 11 * bw + 2, y: b.y - 6, width: bw - 4, height: b.h + 6, rx: 6, fill: C.ambre, opacity: 0.16 * o.surDec }, G);
@@ -153,10 +153,12 @@ function graphique(p, b, o) {
 function legende(p, x, y, items, a = 1) {
   if (a <= 0) return;
   const G = g({ opacity: a }, p); let cx = x;
-  items.forEach(([s, col, forme]) => {
+  items.forEach(([s, col, forme, ia = 1]) => {
+    const G0 = G; { const G = g({ opacity: ia }, G0);
     if (forme === 'ligne' || forme === 'tirets') el('line', { x1: cx - 2, y1: y - 6, x2: cx + 18, y2: y - 6, stroke: col, 'stroke-width': 4, 'stroke-dasharray': forme === 'tirets' ? '6 4' : '' }, G);
     else el('circle', { cx: cx + 7, cy: y - 6, r: 7, fill: col }, G);
     txt(s, cx + 26, y, { size: 17, fill: C.texte, w: 700 }, G);
+    }
     cx += 26 + largeur(s, 17) + 26;
   });
 }
@@ -164,11 +166,11 @@ function legende(p, x, y, items, a = 1) {
 function decoupage(p, x, y, icone, nom, puces, a = 1) {
   if (a <= 0) return;
   const G = g({ opacity: a, transform: `translate(${lerp(-16, 0, a)} 0)` }, p);
-  if (icone === 'barres') [[0, 14], [11, 22], [22, 18]].forEach(([dx, h]) => el('rect', { x: x + dx, y: y + 8 - h, width: 8, height: h, rx: 1.5, fill: C.bleu }, G));
+  if (icone === 'barres') [[0, 14], [11, 22], [22, 18]].forEach(([dx, h]) => el('rect', { x: x + dx, y: y + 8 - h, width: 8, height: h, rx: 1.5, fill: '#8DBEEB' }, G));
   if (icone === 'empile') [[0, [8, 6, 5, 5]], [11, [10, 8, 6, 6]], [22, [9, 7, 6, 4]]].forEach(([dx, hs]) => {
     let yy = y + 8; hs.forEach((h, c) => { el('rect', { x: x + dx, y: yy - h, width: 8, height: h, fill: C.cat[3 - c] }, G); yy -= h; });
   });
-  if (icone === 'courbe' || icone === 'courbeP') el('path', { d: `M${x} ${y + 4} L${x + 10} ${y - 6} L${x + 20} ${y} L${x + 30} ${y - 12}`, fill: 'none', stroke: C.bleuC, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': icone === 'courbeP' ? '6 5' : '' }, G);
+  if (icone === 'courbe' || icone === 'courbeP') el('path', { d: `M${x} ${y + 4} L${x + 10} ${y - 6} L${x + 20} ${y} L${x + 30} ${y - 12}`, fill: 'none', stroke: icone === 'courbe' ? C.marine : C.bleuC, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': icone === 'courbeP' ? '6 5' : '' }, G);
   txt(nom, x + 46, y + 7, { size: 22, w: 700, fill: C.texte }, G);
   let px = x + 46 + largeur(nom, 22) + 18;
   puces.forEach(([s, style, pa]) => {
@@ -216,10 +218,10 @@ window.render = function (t) {
   if (a1 > 0 && x1 > -850) {
     const P = panneau(S, x1, PY, PW, PH, { a: a1 });
     txt("Chiffre d'affaires et commandes par mois", 30, 46, { size: 24, w: 700 }, P);
-    legende(P, 30, 84, [["Chiffre d'affaires", C.bleu, 'rond'], ['Commandes', C.bleuC, 'ligne']], tw(t, T.o1 - 0.2, 0.5));
+    legende(P, 30, 84, [["Chiffre d'affaires", '#A8CEF1', 'rond'], ['Commandes', C.marine, 'ligne']], tw(t, T.o1 - 0.2, 0.5));
     const kL = tw(t, T.o1 + 0.6, 1.0);
-    graphique(P, BOX, { barres: [CA], cols: [C.bleu], maxG: 26000, ticksG: [0, 10000, 20000], k: tw(t, T.o1 - 0.3, 1.0),
-      ligne: { v: CMD, col: C.bleuC, k: kL }, maxD: 450, ticksD: [0, 200, 400], axeD: kL,
+    graphique(P, BOX, { barres: [CA], cols: ['#A8CEF1'], maxG: 26000, ticksG: [0, 10000, 20000], k: tw(t, T.o1 - 0.3, 1.0),
+      ligne: { v: CMD, col: C.marine, k: kL }, colD: C.marine, maxD: 450, ticksD: [0, 200, 400], axeD: kL,
       surB: tw(t, M('o2_barres', 0.9), 0.3) * (1 - tw(t, M('o2_barres', 0.9) + 1.0, 0.4)),
       surL: tw(t, M('o2_courbe', 2.4), 0.3) * (1 - tw(t, M('o2_courbe', 2.4) + 1.4, 0.4)) });
     el('line', { x1: 24, y1: 470, x2: PW - 24, y2: 470, stroke: '#EDF1F5', 'stroke-width': 2 }, P);
@@ -234,7 +236,7 @@ window.render = function (t) {
     if (kr > 0) pilule(S, x1 + 290, PY + PH + 50, "Un réglage d'affichage", { bord: C.bleu, fill: C.bleuF, a: clamp(kr * 2) * a1, sc: lerp(0.8, 1, kr) });
   }
   // rappel Débutant 12 (pendant le réglage d'affichage, avant que le complexe n'arrive)
-  const kd12 = tw(t, M('o2_reglage', 3.9) + 0.5, 0.4) * (1 - tw(t, T.o3 - 0.4, 0.3));
+  const kd12 = tw(t, T.o2 + 0.4, 0.4) * (1 - tw(t, T.o3 - 0.3, 0.3));
   if (kd12 > 0) {
     const Gd = g({ opacity: kd12 });
     txt('Vu dans « Personnaliser un graphique »', 1385, 1000, { size: 22, fill: C.gris, w: 700, anchor: 'start' }, Gd);
@@ -247,9 +249,9 @@ window.render = function (t) {
     const P = panneau(S, x2, PY, PW, PH, { a: a2 });
     txt("Chiffre d'affaires par catégorie et clients par mois", 30, 46, { size: 24, w: 700 }, P);
     const kRep = tw(t, M('o3_reparti', 3.6), 0.4);
-    legende(P, 30, 84, [...CATS.map((c, i) => [c, C.cat[i], 'rond']), ['Clients', C.bleuC, 'tirets']], tw(t, T.o3 + 0.1, 0.5));
     // pendant « même regroupement pour toutes les métriques » : la courbe des clients se répartit elle aussi
     const kSp = tw(t, M('o4_metriques', 5.6), 0.8) * (1 - tw(t, T.o6 + 0.2, 0.8));
+    legende(P, 30, 84, [...CATS.map((c, i) => [c, C.cat[i], 'rond']), [kSp > 0.5 ? 'Clients par catégorie' : 'Clients', kSp > 0.5 ? C.ambreF : C.bleuC, kSp > 0.5 ? 'ligne' : 'tirets']], tw(t, T.o3 + 0.1, 0.5));
     const kGl = tw(t, M('o3_globale', 6.2), 1.0);
     const dec = tw(t, T.o5 + 0.2, 0.4) * (1 - tw(t, T.o6 + 0.1, 0.5));
     graphique(P, BOX, { barres: CA_CAT, cols: C.cat, maxG: 26000, ticksG: [0, 10000, 20000], k: tw(t, T.o3 + 0.3, 1.2),
@@ -262,7 +264,7 @@ window.render = function (t) {
     // clients : « par mois » ; pendant la répartition forcée, une puce « par catégorie » barrée s'ajoute
     decoupage(P, 32, 600, 'courbeP', 'Clients', [['par mois', 'mois', tw(t, M('o3_globale', 6.2), 0.4)], ['par catégorie', 'cat', kSp]], tw(t, M('o3_globale', 6.2) - 0.3, 0.45));
     // badge : deux découpages
-    const kb = tw(t, T.o4 + 0.25, 0.45, back) * (1 - tw(t, T.o6 - 0.2, 0.3));
+    const kb = tw(t, T.o4 + 0.25, 0.45, back) * (1 - tw(t, M('o4_metriques', 5.6), 0.4));
     if (kb > 0) pilule(S, x2 + 6, PY + PH + 50, 'Deux découpages', { croix: true, bord: C.rouge, a: clamp(kb * 2) * a2, sc: lerp(0.8, 1, kb) });
     const kv = tw(t, T.o6 + 0.3, 0.45, back);
     if (kv > 0) pilule(S, x2 + 6, PY + PH + 50, 'Le graphique visé', { coche: true, bord: C.bleu, fill: C.bleuF, a: clamp(kv * 2), sc: lerp(0.8, 1, kv) });
@@ -273,7 +275,7 @@ window.render = function (t) {
   if (kE > 0) {
     const ex = 1010, ey = PY, ew = 800, eh = 300;
     const P = panneau(S, lerp(ex + 60, ex, kE), ey, ew, eh, { a: kE });
-    txt('Une question, une étape « Résumer »', 30, 46, { size: 24, w: 700 }, P);
+    txt('L\u2019étape « Résumer » de la question', 30, 46, { size: 24, w: 700 }, P);
     el('rect', { x: 24, y: 72, width: ew - 48, height: 196, rx: 10, fill: '#F2F8EC' }, P);
     txt('Résumer', 44, 104, { size: 18, w: 700, fill: C.vertF }, P);
     const kG = tw(t, M('o4_regroupement', 4.6), 0.3) * (1 - tw(t, T.o5 + 0.3, 0.5));
@@ -312,8 +314,8 @@ window.render = function (t) {
     let y = base; const bx = 60, bwid = 90;
     // repère des 360 clients réels (derrière les barres)
     if (tw(t, T.o5 + 1.6, 0.6) > 0.9) el('line', { x1: bx - 10, y1: base - 360 * sc, x2: 210 + 90 + 10, y2: base - 360 * sc, stroke: C.bleuC, 'stroke-width': 2.5, 'stroke-dasharray': '8 6' }, P);
-    CLI_CAT.forEach((v, c) => {
-      const h = v[11] * sc * clamp(kS * 4 - c);
+    [3, 2, 1, 0].forEach((c, j) => {
+      const v = CLI_CAT[c], h = v[11] * sc * clamp(kS * 4 - j);
       el('rect', { x: bx, y: y - h, width: bwid, height: h, fill: C.cat[c] }, P);
       if (h > 22) txt(String(v[11]), bx + bwid / 2, y - h / 2 + 7, { size: 17, w: 700, fill: c === 1 ? C.texte : '#fff', anchor: 'middle' }, P);
       y -= h;
@@ -339,7 +341,7 @@ window.render = function (t) {
       const px = 470, py = 150;
       personne(Gp, px, py, C.marine, 1.4);
       // liens vers Gizmo et Widget (segments 3 et 4 de la barre additionnée)
-      const yGiz = base - (90 + 92 + 109 / 2) * sc, yWid = base - (90 + 92 + 109 + 114 / 2) * sc;
+      const yWid = base - (114 / 2) * sc, yGiz = base - (114 + 109 / 2) * sc;
       [[yGiz, C.cat[2]], [yWid, C.cat[3]]].forEach(([yy, col], i) => {
         const kk = tw(t, M('o5_client', 2.7) + 0.3 + i * 0.35, 0.4);
         const path = `M${px - 30} ${py + 4} C${px - 140} ${py + 4}, ${bx + bwid + 120} ${yy}, ${bx + bwid + 6} ${yy}`;
