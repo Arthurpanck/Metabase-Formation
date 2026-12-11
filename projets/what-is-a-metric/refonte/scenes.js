@@ -263,10 +263,11 @@ module.exports = (M) => {
       await ancrePeinte(t19 + 0.3); await shot('formule_taux');
       await hoverAt(Math.max(A(19, /filtre/), t19 + 1.2), page.getByText('Ajoutez des filtres pour affiner votre réponse').first(), { mot: [19, /filtre/] });
       // 20 : nom et sauvegarde
-      await clickAt(A(20, /nommez/), bouton('Sauvegarder').first(), { mot: [20, /nommez/] });
+      // fenêtre ouverte à la fin de la 19 : « Nommez-la » tombe sur le champ du nom (écart 1,6 s sinon)
+      await clickAt(Math.max(DERN + 0.6, T(20, -0.5)), bouton('Sauvegarder').first());
       const nom = fen().getByRole('textbox', { name: 'Nom' }); await nom.waitFor({ timeout: 10000 });
       await ancrePeinte(DERN + 0.3);
-      await clickAt(DERN + 0.5, nom);
+      await clickAt(A(20, /nommez/), nom, { mot: [20, /nommez/] });
       await page.keyboard.press('Control+a');
       await frappe(A(20, /taux/, 0), A(20, /taux/, 1.0), 'Taux de commandes remisées', [20, /taux/]);
       // pas de description ici : elle était tapée sans être annoncée (QA) ; la description est montrée pour la 1re métrique
@@ -469,9 +470,9 @@ module.exports = (M) => {
       // 35 : revenir au temps, puis « Ajouter un regroupement de série » : Catégorie
       const vDate = page.getByRole('button', { name: /Date de commande/ }).filter({ visible: true }).first();
       // retour au temps sur « ajoutez » (avant : pendant un silence, sans annonce, QA3 A9)
-      await clickAt(Math.max(DERN + 1.0, A(35, /ajoutez/, -0.7)), vDate, { mot: [35, /ajoutez/] });
+      await clickAt(Math.max(DERN + 1.0, T(35, 0)), vDate, { mot: [35, /ajoutez/] });
       await sleep(M.DEBUG ? 200 : 400);
-      await clickAt(A(35, /dimension/, -0.2), pillMetrique(), { mot: [35, /dimension/] });
+      await clickAt(A(35, /dimension/, -0.4), pillMetrique(), { mot: [35, /dimension/] });
       const serie = page.getByRole('menuitem', { name: /Ajouter un regroupement de série/ }); await serie.waitFor({ timeout: 10000 });
       await clickAt(A(35, /mois/), serie, { mot: [35, /mois/] });
       const sCat = popover().getByText(/Catégorie/).first(); await sCat.waitFor({ timeout: 10000 });
