@@ -2,12 +2,12 @@
  9 /plus/ mot   54.52 geste   55.02 écart +0.50
 10 /commande/ mot   57.96 geste   58.21 écart +0.25
 11 /formule/ mot   60.36 geste   60.61 écart +0.25
-11 /somme/ mot   61.84 geste   62.09 écart +0.25
+11 /somme/ mot   61.82 geste   62.07 écart +0.25
 11 /total/ mot   63.14 geste   63.39 écart +0.25
 12 /filtre/ mot   65.16 geste   65.41 écart +0.25
-13 /nom/ mot   71.28 geste   71.80 écart +0.52
-13 /chiffre/ mot   71.56 geste   71.85 écart +0.29
-13 /collection/ mot   73.22 geste   73.50 écart +0.28
+13 /nom/ mot   71.30 geste   71.80 écart +0.50
+13 /chiffre/ mot   71.54 geste   71.85 écart +0.31
+13 /collection/ mot   73.24 geste   73.50 écart +0.26
 14 /description/ mot   75.22 geste   75.47 écart +0.25
 15 /page/ mot   82.32 geste   82.57 écart +0.25
 16 /deuxieme/ mot   83.76 geste   84.01 écart +0.25
@@ -16,52 +16,52 @@
 17 /expression/ mot   93.80 geste   94.14 écart +0.34
 18 /formule/ mot   96.86 geste   97.16 écart +0.30
 19 /filtre/ mot  105.34 geste  105.71 écart +0.37
-20 /nommez/ mot  107.04 geste  107.66 écart +0.62
-20 /taux/ mot  107.96 geste  109.59 écart +1.63  <-
+20 /nommez/ mot  112.98 geste  114.45 écart +1.47  <-
+     -> pause après 19 + 1.02
+20 /taux/ mot  113.92 geste  114.50 écart +0.58
+20 /sauvegard/ mot  118.20 geste  118.45 écart +0.25
+21 /dix|10/ mot  120.36 geste  120.61 écart +0.25
+22 /question/ mot  125.52 geste  125.52 écart +0.00
+22 /commande/ mot  128.80 geste  129.40 écart +0.60
+23 /resum/ mot  130.74 geste  130.99 écart +0.25
+23 /metrique/ mot  131.74 geste  131.99 écart +0.25
+23 /voila/ mot  132.80 geste  132.85 écart +0.05
+24 /fonction/ mot  135.44 geste  135.69 écart +0.25
+24 /calcul/ mot  137.46 geste  137.71 écart +0.25
+25 /axe/ mot  142.54 geste  142.79 écart +0.25
+25 /mois/ mot  143.98 geste  144.23 écart +0.25
+25 /courbe/ mot  144.84 geste  145.77 écart +0.93
+26 /categorie/ mot  147.34 geste  148.10 écart +0.76
+26 /regroupement/ mot  151.18 geste  151.63 écart +0.45
+27 /region/ mot  154.32 geste  154.57 écart +0.25
+27 /etat/ mot  155.58 geste  156.07 écart +0.49
+28 /deux/ mot  159.24 geste  159.49 écart +0.25
+28 /categorie/ mot  162.50 geste  162.75 écart +0.25
+29 /taux/ mot  168.62 geste  169.22 écart +0.60
+29 /metriques/ mot  171.24 geste  171.50 écart +0.26
+47 /widget/ mot  178.34 geste  178.34 écart +0.00
+30 /sauvegard/ mot  183.98 geste  184.27 écart +0.29
+31 /facon/ mot  192.48 geste  192.93 écart +0.45
+31 /page/ mot  194.72 geste  195.36 écart +0.64
+32 /dimensions/ mot  198.60 geste  198.85 écart +0.25
+32 /choisissez/ mot  199.90 geste  200.15 écart +0.25
+32 /categorie/ mot  201.96 geste  202.21 écart +0.25
+32 /etat/ mot  203.10 geste  203.35 écart +0.25
+33 /explorer/ mot  209.12 geste  209.37 écart +0.25
+34 /clic/ mot  212.16 geste  212.41 écart +0.25
+34 /categorie/ mot  213.64 geste  214.08 écart +0.44
+34 /etat/ mot  215.04 geste  215.29 écart +0.25
+35 /ajoutez/ mot  217.16 geste  217.29 écart +0.13
+35 /dimension/ mot  218.06 geste  219.49 écart +1.43  <-
      -> NON CONVERGENT (geste plus tôt dans la même phrase) : avancer la chaîne de gestes dans scenes.js
-20 /sauvegard/ mot  111.28 geste  111.69 écart +0.41
-21 /dix|10/ mot  114.38 geste  114.63 écart +0.25
-22 /question/ mot  119.56 geste  119.56 écart +0.00
-22 /commande/ mot  123.42 geste  124.02 écart +0.60
-23 /resum/ mot  124.76 geste  125.32 écart +0.56
-23 /metrique/ mot  125.76 geste  126.22 écart +0.46
-23 /voila/ mot  126.82 geste  126.87 écart +0.05
-24 /fonction/ mot  129.48 geste  129.73 écart +0.25
-24 /calcul/ mot  131.48 geste  131.73 écart +0.25
-25 /axe/ mot  136.60 geste  136.85 écart +0.25
-25 /mois/ mot  138.00 geste  138.25 écart +0.25
-25 /courbe/ mot  138.88 geste  139.79 écart +0.91
-26 /categorie/ mot  141.36 geste  142.12 écart +0.76
-26 /regroupement/ mot  145.20 geste  145.65 écart +0.45
-27 /region/ mot  148.36 geste  148.61 écart +0.25
-27 /etat/ mot  149.62 geste  150.11 écart +0.49
-28 /deux/ mot  153.26 geste  153.51 écart +0.25
-28 /categorie/ mot  156.54 geste  156.79 écart +0.25
-29 /taux/ mot  162.66 geste  163.20 écart +0.54
-29 /metriques/ mot  165.30 geste  165.48 écart +0.18
-47 /widget/ mot  172.36 geste  172.36 écart +0.00
-30 /sauvegard/ mot  178.00 geste  178.29 écart +0.29
-31 /facon/ mot  186.52 geste  186.95 écart +0.43
-31 /page/ mot  188.72 geste  189.38 écart +0.66
-32 /dimensions/ mot  193.04 geste  193.29 écart +0.25
-32 /choisissez/ mot  193.94 geste  194.19 écart +0.25
-32 /categorie/ mot  195.98 geste  196.23 écart +0.25
-32 /etat/ mot  197.14 geste  197.39 écart +0.25
-33 /explorer/ mot  203.14 geste  203.39 écart +0.25
-34 /clic/ mot  206.18 geste  206.43 écart +0.25
-34 /categorie/ mot  207.10 geste  208.10 écart +1.00
-34 /etat/ mot  208.48 geste  208.95 écart +0.47
-35 /ajoutez/ mot  210.62 geste  210.95 écart +0.33
-35 /dimension/ mot  211.54 geste  213.15 écart +1.61  <-
-     -> NON CONVERGENT (geste plus tôt dans la même phrase) : avancer la chaîne de gestes dans scenes.js
-35 /mois/ mot  213.60 geste  214.05 écart +0.45
-35 /categorie/ mot  214.30 geste  215.15 écart +0.85
-37 /taxe/ mot  224.94 geste  225.19 écart +0.25
-38 /definition/ mot  229.38 geste  229.63 écart +0.25
-38 /remplac/ mot  230.34 geste  230.73 écart +0.39
-38 /sous/ mot  231.96 geste  232.21 écart +0.25
-38 /sauvegard/ mot  233.92 geste  234.41 écart +0.49
-39 /description/ mot  240.12 geste  240.37 écart +0.25
-40 /rouvrez/ mot  246.64 geste  247.04 écart +0.40
-40 /suivi/ mot  249.48 geste  249.93 écart +0.45
-écart max 1.63 s
+35 /mois/ mot  220.12 geste  220.39 écart +0.27
+35 /categorie/ mot  220.82 geste  221.49 écart +0.67
+37 /taxe/ mot  231.48 geste  231.73 écart +0.25
+38 /definition/ mot  235.56 geste  235.81 écart +0.25
+38 /remplac/ mot  236.88 geste  237.13 écart +0.25
+38 /sous/ mot  238.50 geste  238.75 écart +0.25
+38 /sauvegard/ mot  240.46 geste  240.95 écart +0.49
+39 /description/ mot  246.66 geste  246.91 écart +0.25
+40 /rouvrez/ mot  252.92 geste  253.32 écart +0.40
+40 /suivi/ mot  255.98 geste  256.21 écart +0.23
+écart max 1.47 s
