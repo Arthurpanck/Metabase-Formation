@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Motion design de « Métadonnées d'un modèle Metabase » (création originale).
+     Ouverture : 1. une donnée sur la donnée (o1) ; 2. la colonne brute cust_seg_cd (o2) ; 3. sa fiche de métadonnées :
+     nom d'affichage, description, type, puis « Afficher comme » et « Cette colonne doit apparaître dans… » (o3-o4) ;
+     4. pourquoi : collègues (p1), Metabase (p2), modèle SQL (p3), héritage (p4).
+     Fin : qui peut le faire (r1), à retenir (k1).
+     Rendu image par image : window.render(t), voir rendu.js ; minutage window.T injecté depuis timeline.json
+     (débuts des répliques + mots-clés, écrit par construire.py d'après temps.json et mots.json).
+     Style de la série : fond clair, Lato, bleu Metabase #509EE3, panneaux blancs ombrés.
+     Valeurs réelles : 3 premières lignes du modèle « Comptes clients » (acct_id 1-3 : BAS, 6 199,9 / 10 107,5 / 532). -->
+<style>
+@font-face { font-family: Lato; font-weight: 400; src: url(../../../outils/montage/polices/Lato-Regular.ttf); }
+@font-face { font-family: Lato; font-weight: 700; src: url(../../../outils/montage/polices/Lato-Bold.ttf); }
+@font-face { font-family: Lato; font-weight: 900; src: url(../../../outils/montage/polices/Lato-Black.ttf); }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #E9F3F7; }
+svg { display: block; font-family: Lato, sans-serif; }
+</style></head>
+<body>
+<svg id="s" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const S = document.getElementById('s');
+const C = { bleu: '#509EE3', bleuF: '#2370C4', bleuP: '#EEF6FD', marine: '#103A68', texte: '#2E353B', gris: '#69788C',
+            grisC: '#B8C4D0', grisP: '#F3F6F9', fond: '#E9F3F7', vert: '#84BB4C', vertF: '#3F8F2F', rouge: '#E5534B',
+            ambre: '#F2A86F', ambreF: '#B5651D', violet: '#7172AD', code: '#8A5A00' };
+const T = window.T || {};
+// instant d'un mot-clé (timeline.json) ou, à défaut, début de la réplique + décalage
+const M = (k, r, d = 0) => (T[k] != null ? T[k] : (T[r] != null ? T[r] + d : 1e9));
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const ease = u => { u = clamp(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = u => { u = clamp(u); const c = 1.6; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const tw = (t, a, d = .5, f = ease) => f((t - a) / d);
+const lerp = (a, b, u) => a + (b - a) * u;
+const win = (t, a, b, din = .4, dout = .35) => tw(t, a, din) * (1 - tw(t, b - dout, dout));   // visible de a à b
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || S).appendChild(e); return e;
+}
+function txt(s, x, y, o = {}, parent) {
+  const e = el('text', { x, y, 'font-size': o.size || 24, 'font-weight': o.w || 400, fill: o.fill || C.texte,
+    'text-anchor': o.anchor || 'start', ...(o.attrs || {}) }, parent);
+  e.textContent = s; return e;
+}
+const g = (attrs = {}, parent) => el('g', attrs, parent);
+function largeur(s, f, w = 700) {
+  const e = el('text', { x: -9999, y: -9999, 'font-size': f, 'font-weight': w }); e.textContent = s;
+  const L = e.getComputedTextLength(); e.remove(); return L;
+}
+function panneau(p, x, y, w, h, o = {}) {
+  const G = g({ transform: `translate(${x} ${y})`, opacity: o.a ?? 1 }, p);
+  el('rect', { x: 0, y: 6, width: w, height: h, rx: 16, fill: '#0B2A4A', opacity: 0.07 }, G);
+  el('rect', { x: 0, y: 0, width: w, height: h, rx: 16, fill: '#fff', stroke: o.bord || '#DCE6EE', 'stroke-width': o.bw || 2 }, G);
+  return G;
+}
+// pastille arrondie (o.fond, o.bord, o.fill, o.size, o.coche, o.croix, o.a, o.sc)
+function pilule(p, x, y, s, o = {}) {
+  const a = o.a ?? 1; if (a <= 0) return 0;
+  const f = o.size || 22, h = f * 1.9, icone = o.coche || o.croix, w = largeur(s, f) + (icone ? f * 2.9 : f * 1.6);
+  const sc = o.sc ?? 1, G = g({ opacity: a, transform: `translate(${x} ${y}) scale(${sc})` }, p);
+  el('rect', { x: 0, y: -h / 2, width: w, height: h, rx: h / 2, fill: o.fond || '#fff', stroke: o.bord || C.bleu, 'stroke-width': o.bw ?? 2.5 }, G);
+  let tx = f * 0.8;
+  if (icone) {
+    const col = o.bord || C.bleu, r = f * 0.62, cx = f * 0.5 + r;
+    el('circle', { cx, cy: 0, r, fill: col }, G);
+    if (o.coche) el('path', { d: `M${cx - r * .45} 0 L${cx - r * .1} ${r * .38} L${cx + r * .5} ${-r * .38}`, fill: 'none', stroke: '#fff', 'stroke-width': f * .16, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, G);
+    else el('path', { d: `M${cx - r * .38} ${-r * .38} L${cx + r * .38} ${r * .38} M${cx + r * .38} ${-r * .38} L${cx - r * .38} ${r * .38}`, stroke: '#fff', 'stroke-width': f * .16, 'stroke-linecap': 'round' }, G);
+    tx = cx + r + f * 0.45;
+  }
+  txt(s, tx, f * 0.36, { size: f, w: o.w || 700, fill: o.fill || C.marine }, G);
+  return w;
+}
+// en-tête de colonne façon Metabase (texte bleu sur fond bleu pâle)
+function enteteMB(p, x, y, s, o = {}) {
+  const f = o.size || 24, w = largeur(s, f, 700) + 30, h = 42;
+  const G = g({ opacity: o.a ?? 1 }, p);
+  el('rect', { x, y: y - h / 2, width: w, height: h, rx: 8, fill: o.fond || C.bleuP }, G);
+  txt(s, x + 15, y + f * 0.36, { size: f, w: 700, fill: o.fill || C.bleu }, G);
+  return w;
+}
+// icônes de type (comme Metabase) : T texte, # nombre, clé, lien
+function icone(p, kind, x, y, s = 1, col = C.gris, a = 1) {
+  const G = g({ transform: `translate(${x} ${y}) scale(${s})`, opacity: a }, p);
+  if (kind === 'T') { el('path', { d: 'M-8 -9 H8 M0 -9 V9', stroke: col, 'stroke-width': 2.6, 'stroke-linecap': 'round', fill: 'none' }, G); }
+  else if (kind === '#') { el('path', { d: 'M-3.5 -9 L-6 9 M5 -9 L2.5 9 M-9 -3.5 H8 M-9.5 3.5 H7.5', stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round', fill: 'none' }, G); }
+  else if (kind === 'cle') { el('circle', { cx: -4, cy: 0, r: 5.5, fill: 'none', stroke: col, 'stroke-width': 2.6 }, G); el('path', { d: 'M1.5 0 H10 M7 0 V4', stroke: col, 'stroke-width': 2.6, 'stroke-linecap': 'round', fill: 'none' }, G); }
+  else if (kind === 'lien') { el('path', { d: 'M-2 3 L3 -2 M-5 1 L-8 4 Q-10 7 -7 9 Q-5 11 -2 8 L1 5 M5 -1 L8 -4 Q10 -7 7 -9 Q5 -11 2 -8 L-1 -5', stroke: col, 'stroke-width': 2.4, 'stroke-linecap': 'round', fill: 'none' }, G); }
+  else if (kind === '?') { txt('?', 0, 8, { size: 24, w: 900, fill: col, anchor: 'middle' }, G); }
+  return G;
+}
+function personne(p, x, y, col, s = 1, a = 1) {
+  const G = g({ transform: `translate(${x} ${y}) scale(${s})`, opacity: a }, p);
+  el('circle', { cx: 0, cy: -14, r: 12, fill: col }, G);
+  el('path', { d: 'M-21 21 Q-21 2 0 2 Q21 2 21 21 Z', fill: col }, G);
+  return G;
+}
+function fleche(p, x1, y1, x2, y2, o = {}) {
+  const k = o.k ?? 1; if (k <= 0) return;
+  const xe = lerp(x1, x2, k), ye = lerp(y1, y2, k);
+  el('line', { x1, y1, x2: xe, y2: ye, stroke: o.col || C.bleu, 'stroke-width': o.w || 4, 'stroke-linecap': 'round', opacity: o.a ?? 1 }, p);
+  if (k > 0.95) {
+    const an = Math.atan2(y2 - y1, x2 - x1), L = 16;
+    el('path', { d: `M${x2} ${y2} L${x2 - L * Math.cos(an - 0.45)} ${y2 - L * Math.sin(an - 0.45)} L${x2 - L * Math.cos(an + 0.45)} ${y2 - L * Math.sin(an + 0.45)} Z`, fill: o.col || C.bleu, opacity: o.a ?? 1 }, p);
+  }
+}
+// texte qui s'écrit lettre par lettre (k de 0 à 1)
+const ecrit = (s, k) => s.slice(0, Math.round(s.length * clamp(k)));
+function curseurTexte(p, x, y, h, t, a = 1) { if ((t * 2.2) % 1 < 0.6) el('rect', { x, y: y - h, width: 2.5, height: h, fill: C.bleu, opacity: a }, p); }
+
+// ---------------------------------------------------------------- données
+const CODES = ['BAS', 'BAS', 'PRE', 'BUS', 'BAS', 'PRE', 'BUS'];
+const DESC = 'Offre souscrite : BAS = Basic, BUS = Business, PRE = Premium.';
+
+// ---------------------------------------------------------------- en-tête commun
+function entete(t, sur, titres) {
+  const H = g({});
+  el('image', { href: 'logo_points.png', x: 86, y: 76, width: 120, height: 130 }, H);
+  txt(sur, 250, 118, { size: 34, w: 700, fill: C.bleu }, H);
+  titres.forEach(([a, s], i) => {
+    const b = i + 1 < titres.length ? titres[i + 1][0] : 1e9;
+    const o = tw(t, a + 0.15, 0.35) * (1 - tw(t, b - 0.1, 0.25));
+    if (o > 0) txt(s, 250, 186, { size: 58, w: 900, fill: C.marine, attrs: { opacity: o } }, H);
+  });
+}
+
+// ---------------------------------------------------------------- 1. ouverture
+function ouverture(t) {
+  // o1 : grand titre centré, puis il laisse la place à l'en-tête
+  const kT = tw(t, M('o2', 'o2', 0) - 0.45, 0.6);
+  const aTitre = tw(t, 0.05, 0.6) * (1 - kT);
+  if (aTitre > 0) {
+    const G = g({ opacity: aTitre, transform: `translate(0 ${-40 * kT})` });
+    el('image', { href: 'logo_points.png', x: 900, y: 250, width: 120, height: 130 }, G);
+    txt('Les métadonnées', 960, 520, { size: 104, w: 900, fill: C.marine, anchor: 'middle' }, G);
+    const k2 = tw(t, M('o1_donnee', 'o1', 1.4), 0.5);
+    txt('une donnée sur la donnée', 960, 600, { size: 46, w: 700, fill: C.bleu, anchor: 'middle', attrs: { opacity: k2 } }, G);
+  }
+  if (t < M('o2', 'o2', 0) - 0.5) return;
+  const tP1 = M('p1', 'p1', 0);
+  entete(t, 'Les métadonnées d’une colonne', [[M('o2', 'o2') - 0.4, 'Une colonne brute'], [M('o3', 'o3') - 0.3, 'Ses métadonnées'], [tP1 - 0.35, 'Pourquoi les renseigner ?']]);
+  if (t < tP1 - 0.2) colonneEtFiche(t); else pourquoi(t);
+}
+
+// colonne brute (gauche) + fiche de métadonnées (droite)
+function colonneEtFiche(t) {
+  const aCol = tw(t, M('o2', 'o2') - 0.2, 0.6);
+  const kN = tw(t, M('o3_nom', 'o3', 2.6) + 0.6, 0.6);              // l'en-tête devient « Segment client »
+  const x0 = 200, y0 = 290, w = 520, h = 640;
+  const P = panneau(null, x0, y0 + 30 * (1 - aCol), w, h, { a: aCol });
+  txt('Comptes clients', 36, 52, { size: 22, w: 700, fill: C.gris }, P);
+  el('line', { x1: 0, y1: 80, x2: w, y2: 80, stroke: '#E4EBF1', 'stroke-width': 2 }, P);
+  // en-tête : brut -> nommé
+  enteteMB(P, 36, 120, 'cust_seg_cd', { a: 1 - kN, fond: C.grisP, fill: C.gris });
+  enteteMB(P, 36, 120, 'Segment client', { a: kN });
+  CODES.forEach((c, i) => {
+    const y = 190 + i * 62;
+    el('line', { x1: 24, y1: y + 26, x2: w - 24, y2: y + 26, stroke: '#EEF2F6', 'stroke-width': 1.5 }, P);
+    txt(c, 52, y + 9, { size: 28, w: 700, fill: C.texte, attrs: { opacity: tw(t, M('o2', 'o2') + 0.3 + i * 0.12, 0.35) } }, P);
+  });
+  // « ? » : on ne sait pas ce que la colonne contient
+  const aQ = tw(t, M('o2_dire', 'o2', 3.6), 0.4, back) * (1 - tw(t, M('o3', 'o3') + 0.4, 0.4));
+  if (aQ > 0) [[300, 120, 1.3], [380, 210, 1.0], [250, 300, 0.85]].forEach(([x, y, s], i) => {
+    const G = g({ opacity: aQ, transform: `translate(${x} ${y}) scale(${s * clamp(aQ * 1.2)})` }, P);
+    el('circle', { cx: 0, cy: 0, r: 30, fill: C.ambre }, G); txt('?', 0, 13, { size: 38, w: 900, fill: '#fff', anchor: 'middle' }, G);
+  });
+  // fiche de métadonnées
+  const aF = tw(t, M('o3', 'o3') - 0.1, 0.6);
+  if (aF <= 0) return;
+  const fx = 820 + 60 * (1 - aF), fy = 290, fw = 900, fh = 640;
+  const F = panneau(null, fx, fy, fw, fh, { a: aF });
+  txt('Métadonnées de la colonne', 40, 58, { size: 30, w: 900, fill: C.marine }, F);
+  el('line', { x1: 0, y1: 88, x2: fw, y2: 88, stroke: '#E4EBF1', 'stroke-width': 2 }, F);
+  const lignes = [
+    { k: M('o3_nom', 'o3', 2.6), lab: 'Nom d’affichage', val: 'Segment client', type: 'saisie' },
+    { k: M('o3_description', 'o3', 5.2), lab: 'Description', val: DESC, type: 'saisie', vit: 2.2 },
+    { k: M('o3_type', 'o3', 8.0), lab: 'Type de colonne', val: 'Catégorie', type: 'pilule' },
+    { k: M('o4_afficher', 'o4', 0.6), lab: 'Afficher comme', val: 'Texte', type: 'choix' },
+    { k: M('o4_vues', 'o4', 2.4), lab: 'Cette colonne doit apparaître dans…', val: 'Vues tableau et vues détaillées', type: 'choix' },
+  ];
+  lignes.forEach((L, i) => {
+    const a = tw(t, L.k - 0.25, 0.35); if (a <= 0) return;
+    const y = 150 + i * 100;
+    const G = g({ opacity: a, transform: `translate(${20 * (1 - a)} 0)` }, F);
+    txt(L.lab, 40, y, { size: 22, w: 700, fill: C.gris }, G);
+    if (L.type === 'saisie') {
+      el('rect', { x: 40, y: y + 14, width: fw - 80, height: 50, rx: 8, fill: '#fff', stroke: '#D5DEE7', 'stroke-width': 2 }, G);
+      const k = tw(t, L.k + 0.1, (L.vit || 0.9), u => clamp(u));
+      const s = ecrit(L.val, k); const f = L.val.length > 30 ? 21 : 24;
+      const e = txt(s, 56, y + 47, { size: f, w: 700, fill: C.texte }, G);
+      if (k > 0 && k < 1) curseurTexte(G, 58 + largeur(s, f), y + 50, 26, t);
+    } else if (L.type === 'pilule') {
+      el('rect', { x: 40, y: y + 14, width: 360, height: 50, rx: 8, fill: '#fff', stroke: C.bleu, 'stroke-width': 2.5 }, G);
+      icone(G, 'T', 66, y + 39, 0.9, C.bleu);
+      txt(L.val, 88, y + 47, { size: 24, w: 700, fill: C.texte }, G);
+    } else {
+      el('circle', { cx: 52, cy: y + 38, r: 11, fill: '#fff', stroke: C.bleu, 'stroke-width': 3 }, G);
+      el('circle', { cx: 52, cy: y + 38, r: 5.5, fill: C.bleu }, G);
+      txt(L.val, 74, y + 46, { size: 24, w: 700, fill: C.texte }, G);
+    }
+  });
+  // liens « métadonnée » entre la fiche et la colonne
+  const kL = tw(t, M('o3_nom', 'o3', 2.6) + 0.3, 0.5) * (1 - tw(t, M('o4', 'o4') - 0.2, 0.4));
+  if (kL > 0) fleche(null, fx - 10, fy + 180, x0 + w + 6 - 300, y0 + 120, { k: kL, col: C.bleu, a: 0.85 });
+}
+
+// 4 raisons : p1 collègues, p2 Metabase, p3 SQL, p4 héritage
+function pourquoi(t) {
+  const etapes = [['p1', 'Vos collègues comprennent'], ['p2', 'Metabase sait quoi en faire'], ['p3', 'Indispensable pour un modèle SQL'], ['p4', 'Les questions en héritent']];
+  // fil des 4 raisons (gauche)
+  const R = g({});
+  etapes.forEach(([id, s], i) => {
+    const a = tw(t, M(id, id) - 0.2, 0.4); if (a <= 0) return;
+    const nxt = i + 1 < etapes.length ? M(etapes[i + 1][0], etapes[i + 1][0]) : 1e9;
+    const actif = tw(t, M(id, id) - 0.2, 0.3) * (1 - tw(t, nxt - 0.2, 0.3));
+    const y = 300 + i * 120;
+    const G = g({ opacity: a }, R);
+    el('circle', { cx: 130, cy: y, r: 30, fill: actif > 0.5 ? C.bleu : '#fff', stroke: C.bleu, 'stroke-width': 3 }, G);
+    txt(String(i + 1), 130, y + 11, { size: 30, w: 900, fill: actif > 0.5 ? '#fff' : C.bleu, anchor: 'middle' }, G);
+    txt(s, 180, y + 10, { size: 30, w: actif > 0.5 ? 900 : 700, fill: actif > 0.5 ? C.marine : C.gris }, G);
+  });
+  const X = 820, Y = 260, Wd = 960, Hd = 700;
+  const zone = (id, nxt) => win(t, M(id, id) - 0.15, nxt == null ? 1e9 : M(nxt, nxt) - 0.05, 0.45, 0.3);
+  // --- p1 : l'infobulle d'en-tête, comme dans Metabase
+  let a = zone('p1', 'p2');
+  if (a > 0) {
+    const P = panneau(null, X, Y, Wd, Hd, { a });
+    txt('Comptes clients', 40, 56, { size: 22, w: 700, fill: C.gris }, P);
+    enteteMB(P, 60, 120, 'Segment client'); enteteMB(P, 300, 120, 'Chiffre d’affaires ($)');
+    [['BAS', '6 199,90'], ['BAS', '10 107,50'], ['BAS', '532,00']].forEach(([c, v], i) => {
+      txt(c, 76, 200 + i * 56, { size: 24, w: 700, fill: C.texte }, P); txt(v, 560, 200 + i * 56, { size: 24, w: 700, fill: C.texte, anchor: 'end' }, P);
+    });
+    const kI = tw(t, M('p1_description', 'p1', 3.5), 0.45, back);
+    if (kI > 0) {
+      const G = g({ opacity: clamp(kI), transform: `translate(80 ${150 + 10 * (1 - kI)})` }, P);
+      el('rect', { x: 0, y: 6, width: 560, height: 170, rx: 12, fill: '#0B2A4A', opacity: 0.12 }, G);
+      el('rect', { x: 0, y: 0, width: 560, height: 170, rx: 12, fill: '#fff', stroke: '#DCE6EE', 'stroke-width': 2 }, G);
+      txt('Offre souscrite : BAS = Basic, BUS =', 26, 50, { size: 24, w: 400, fill: C.texte }, G);
+      txt('Business, PRE = Premium.', 26, 84, { size: 24, w: 400, fill: C.texte }, G);
+      icone(G, 'T', 36, 128, 0.8, C.bleu); txt('Catégorie', 54, 136, { size: 22, w: 400, fill: C.bleu }, G);
+    }
+    const kP = tw(t, M('p1_comprennent', 'p1', 2.0), 0.5);
+    [[700, 520, C.bleu], [790, 540, C.violet], [610, 540, C.vert]].forEach(([x, y, c], i) => {
+      const k = clamp(kP * 3 - i * 0.6);
+      if (k > 0) { personne(P, x, y + 10 * (1 - k), c, 1.6, k); }
+    });
+    if (kP > 0.6) pilule(P, 560, 640, 'Tout le monde comprend', { coche: 1, bord: C.vertF, fill: C.vertF, a: tw(t, M('p1_comprennent', 'p1', 2.0) + 0.5, 0.4) });
+  }
+  // --- p2 : trois effets réels
+  a = zone('p2', 'p3');
+  if (a > 0) {
+    const cartes = [
+      { k: M('p2_montant', 'p2', 3.0), titre: 'Devise', av: ['rev_tot', '6199.9'], ap: ['Chiffre d’affaires ($)', '6 199,90'] },
+      { k: M('p2_fiche', 'p2', 4.6), titre: 'Clé d’entité', av: ['acct_id', '1'], ap: ['ID', '1  →  fiche du compte'] },
+      { k: M('p2_lien', 'p2', 6.4), titre: 'URL · Lien', av: ['crm_url', 'https://crm.exemple.fr/comptes/1'], ap: ['Fiche CRM', 'Ouvrir la fiche'] },
+    ];
+    cartes.forEach((c, i) => {
+      const k = tw(t, c.k - 0.35, 0.45); if (k <= 0) return;
+      const y = Y + i * 235;
+      const P = panneau(null, X + 40 * (1 - k), y, Wd, 205, { a: a * k });
+      pilule(P, 30, 42, c.titre, { size: 22, fond: C.bleuP, bord: C.bleu, fill: C.bleuF });
+      txt('sans', 40, 112, { size: 19, w: 700, fill: C.grisC }, P);
+      enteteMB(P, 100, 105, c.av[0], { fond: C.grisP, fill: C.gris, size: 21 });
+      txt(c.av[1], 100, 160, { size: 22, w: 400, fill: C.gris }, P);
+      const kA = tw(t, c.k + 0.15, 0.45);
+      fleche(P, 455, 125, 520, 125, { k: kA, col: C.bleu });
+      const G = g({ opacity: kA }, P);
+      txt('avec', 540, 112, { size: 19, w: 700, fill: C.bleu }, G);
+      enteteMB(G, 600, 105, c.ap[0], { size: 21 });
+      const lien = i === 2;
+      txt(c.ap[1], 600, 160, { size: 23, w: 700, fill: lien ? C.bleu : C.texte, attrs: lien ? { 'text-decoration': 'underline' } : {} }, G);
+    });
+  }
+  // --- p3 : ce que Metabase voit d'un modèle SQL
+  a = zone('p3', 'p4');
+  if (a > 0) {
+    const P = panneau(null, X, Y, Wd, Hd, { a });
+    txt('Modèle écrit en SQL', 40, 56, { size: 24, w: 900, fill: C.marine }, P);
+    const lignes = [['acct_id', '#', 'nombre', 'cle', 'Clé d’entité'], ['cust_seg_cd', 'T', 'texte', 'T', 'Catégorie'], ['rev_tot', '#', 'nombre', '#', 'Devise'], ['crm_url', 'T', 'texte', 'lien', 'URL']];
+    txt('Ce que Metabase voit', 300, 120, { size: 21, w: 700, fill: C.gris }, P);
+    const kS = tw(t, M('p3_sens', 'p3', 6.2), 0.5);
+    txt('Son sens', 640, 120, { size: 21, w: 700, fill: C.bleu, attrs: { opacity: kS } }, P);
+    lignes.forEach(([n, ic, ty, ic2, sem], i) => {
+      const y = 190 + i * 110, k = tw(t, M('p3', 'p3') + 0.6 + i * 0.25, 0.4);
+      const G = g({ opacity: k }, P);
+      el('rect', { x: 40, y: y - 30, width: Wd - 80, height: 74, rx: 10, fill: C.grisP }, G);
+      txt(n, 64, y + 14, { size: 25, w: 700, fill: C.code }, G);
+      const kV = tw(t, M('p3_voit', 'p3', 3.6) + i * 0.15, 0.4);
+      icone(G, ic, 318, y + 6, 1, C.gris, kV); txt(ty, 340, y + 14, { size: 24, w: 700, fill: C.gris, attrs: { opacity: kV } }, G);
+      const kQ = tw(t, M('p3_sens', 'p3', 6.2) + 0.1, 0.4) * (1 - tw(t, M('p3_sens', 'p3', 6.2) + 1.3, 0.4));
+      if (kQ > 0) { el('circle', { cx: 680, cy: y + 6, r: 22, fill: C.ambre, opacity: kQ }, G); txt('?', 680, y + 16, { size: 28, w: 900, fill: '#fff', anchor: 'middle', attrs: { opacity: kQ } }, G); }
+      const kM = tw(t, M('p3_sens', 'p3', 6.2) + 1.5 + i * 0.15, 0.4);
+      if (kM > 0) { const H = g({ opacity: kM }, G); icone(H, ic2, 660, y + 6, 1, C.bleu); txt(sem, 684, y + 14, { size: 24, w: 900, fill: C.bleuF }, H); }
+    });
+    pilule(P, 300, 650, 'avec les métadonnées', { size: 20, fond: C.bleuP, a: tw(t, M('p3_sens', 'p3', 6.2) + 1.6, 0.4) });
+  }
+  // --- p4 : le modèle et ses questions
+  a = zone('p4', null) * (1 - tw(t, M('d1', 'd1') - 0.5, 0.4));
+  if (a > 0) {
+    const G = g({ opacity: a });
+    const mx = X + 20, my = Y + 250;
+    const Pm = panneau(G, mx, my, 330, 190);
+    // cube du modèle
+    const cu = g({ transform: 'translate(48 62)' }, Pm);
+    el('path', { d: 'M0 -18 L18 -9 L18 12 L0 21 L-18 12 L-18 -9 Z', fill: C.bleuP, stroke: C.bleu, 'stroke-width': 2.5 }, cu);
+    el('path', { d: 'M-18 -9 L0 0 L18 -9 M0 0 V21', fill: 'none', stroke: C.bleu, 'stroke-width': 2.5 }, cu);
+    txt('Comptes clients', 80, 72, { size: 26, w: 900, fill: C.marine }, Pm);
+    ['Segment client', 'Chiffre d’affaires ($)'].forEach((s, i) => txt(s, 40, 125 + i * 34, { size: 20, w: 700, fill: C.bleu }, Pm));
+    [0, 1, 2].forEach(i => {
+      const k = tw(t, M('p4_question', 'p4', 1.4) + i * 0.25, 0.45);
+      const qy = Y + 60 + i * 215, qx = X + 560;
+      fleche(G, mx + 340, my + 95, qx - 14, qy + 80, { k, col: C.bleu, w: 3.5 });
+      if (k <= 0.3) return;
+      const Q = panneau(G, qx, qy, 380, 160, { a: clamp((k - 0.3) / 0.7) });
+      txt(['Question 1', 'Question 2', 'Question 3'][i], 30, 46, { size: 20, w: 700, fill: C.gris }, Q);
+      const kH = tw(t, M('p4_herite', 'p4', 3.0) + i * 0.15, 0.4);
+      enteteMB(Q, 30, 100, 'Segment client', { size: 19, a: kH });
+      if (kH > 0.5) pilule(Q, 215, 100, 'hérité', { size: 17, coche: 1, bord: C.vertF, fill: C.vertF, a: kH });
+    });
+  }
+}
+
+// ---------------------------------------------------------------- fin : droits et récapitulatif
+function fin(t) {
+  const tR = M('r1', 'r1'), tK = M('k1', 'k1');
+  entete(t, 'Métadonnées d’un modèle', [[tR - 0.4, 'Qui peut les modifier ?'], [tK - 0.35, 'À retenir']]);
+  const X = 250, Y = 260;
+  let a = win(t, tR - 0.2, tK - 0.05, 0.5, 0.35);
+  if (a > 0) {
+    const kB = tw(t, M('r1_admin', 'r1', 2.0), 0.45, back);
+    if (kB > 0) pilule(null, X, Y + 20, 'Pas besoin d’être administrateur', { size: 28, coche: 1, bord: C.vertF, fill: C.vertF, a: a * clamp(kB), sc: 0.9 + 0.1 * clamp(kB) });
+    const lignes = [
+      { k: M('r1_gerer', 'r1', 4.2), ic: 'coche', titre: 'Accès « Gérer » sur la collection du modèle', sous: 'Autorisations des collections' },
+      { k: M('r1_sql', 'r1', 7.5), ic: 'coche', titre: 'Modèle SQL : « Créer des requêtes »', sous: 'niveau « Constructeur de requêtes et natif » sur ses données (comme pour modifier sa requête)' },
+      { k: M('r1_tables', 'r1', 11.0), ic: 'croix', titre: 'Métadonnées des tables', sous: 'page d’administration « Métadonnées des tables » : administrateurs uniquement' },
+    ];
+    lignes.forEach((L, i) => {
+      const k = tw(t, L.k - 0.3, 0.45); if (k <= 0) return;
+      const y = Y + 100 + i * 190 + (i === 2 ? 40 : 0);
+      const P = panneau(null, X + 40 * (1 - k), y, 1420, 160, { a: a * k, bord: i === 2 ? '#EAD9CC' : '#DCE6EE' });
+      const col = L.ic === 'coche' ? C.vertF : C.ambreF;
+      el('circle', { cx: 70, cy: 80, r: 30, fill: col }, P);
+      if (L.ic === 'coche') el('path', { d: 'M56 80 L66 91 L86 69', fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, P);
+      else { el('rect', { x: 56, y: 76, width: 28, height: 22, rx: 4, fill: '#fff' }, P); el('path', { d: 'M62 76 V69 Q62 60 70 60 Q78 60 78 69 V76', fill: 'none', stroke: '#fff', 'stroke-width': 4.5 }, P); }
+      txt(L.titre, 130, 72, { size: 34, w: 900, fill: C.marine }, P);
+      txt(L.sous, 130, 116, { size: 24, w: 400, fill: C.gris }, P);
+    });
+  }
+  a = win(t, tK - 0.2, 1e9, 0.5);
+  if (a > 0) {
+    const cartes = [
+      { k: M('k1_nommez', 'k1', 1.2), n: '1', titre: 'Nommez pour un humain', ex: ['cust_seg_cd', 'Segment client'] },
+      { k: M('k1_decrivez', 'k1', 3.4), n: '2', titre: 'Décrivez ce que la colonne contient vraiment', ex: ['BAS, BUS, PRE ?', 'BAS = Basic, BUS = Business…'] },
+      { k: M('k1_typez', 'k1', 6.0), n: '3', titre: 'Typez chaque colonne d’un modèle SQL', ex: ['Aucun type sémantique', 'Clé d’entité, Catégorie, Devise, URL'] },
+    ];
+    cartes.forEach((c, i) => {
+      const k = tw(t, c.k - 0.35, 0.45); if (k <= 0) return;
+      const y = Y + 20 + i * 230;
+      const P = panneau(null, X + 40 * (1 - k), y, 1420, 200, { a: a * k });
+      el('circle', { cx: 80, cy: 100, r: 40, fill: C.bleu }, P);
+      txt(c.n, 80, 115, { size: 44, w: 900, fill: '#fff', anchor: 'middle' }, P);
+      txt(c.titre, 150, 88, { size: 40, w: 900, fill: C.marine }, P);
+      const kE = tw(t, c.k + 0.3, 0.4);
+      const G = g({ opacity: kE }, P);
+      const w1 = largeur(c.ex[0], 24, 700);
+      txt(c.ex[0], 150, 150, { size: 24, w: 700, fill: C.gris, attrs: { 'text-decoration': 'line-through' } }, G);
+      fleche(G, 165 + w1, 142, 215 + w1, 142, { k: kE, col: C.bleu, w: 3.5 });
+      txt(c.ex[1], 235 + w1, 150, { size: 24, w: 900, fill: C.bleuF }, G);
+    });
+  }
+}
+
+window.render = function (t) {
+  S.innerHTML = '';
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: C.fond });
+  const def = el('defs'); const rg = el('radialGradient', { id: 'h', cx: '70%', cy: '45%', r: '70%' }, def);
+  el('stop', { offset: '0', 'stop-color': '#F4F9FC' }, rg); el('stop', { offset: '1', 'stop-color': C.fond }, rg);
+  el('rect', { x: 0, y: 0, width: 1920, height: 1080, fill: 'url(#h)' });
+  if (t < M('r1', 'r1', 0) - 1) ouverture(t); else fin(t);
+};
+window.render(0);
+</script>
+</body></html>
