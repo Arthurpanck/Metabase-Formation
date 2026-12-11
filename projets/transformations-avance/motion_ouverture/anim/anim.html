@@ -147,7 +147,7 @@ function fond() {
 const TITRES = () => [
   [0, 'Un modèle recalcule tout, à chaque affichage'], [T.n2 - 0.2, 'Gros modèle, tableau de bord lent'],
   [T.r1 - 0.35, 'Une transformation écrit une vraie table'], [T.n4 - 0.25, 'Une table déjà calculée, lue directement'],
-  [T.n5 - 0.35, 'Un modèle trop lent ? Une transformation'], [T.n6 - 0.3, 'La contrepartie'],
+  [T.n5 - 0.35, 'Un modèle trop lent ? Une transformation'], [T.n6 + 0.15, 'La contrepartie'],
   [T.r3 - 0.25, 'Voyons comment en créer une']];
 function entete(t) {
   const H = g({});
@@ -246,7 +246,7 @@ function base(p, t, e) {
     el('circle', { cx: s.x + SRCW - 34, cy: SRCY + 120, r: 34, fill: '#fff', stroke: C.violet, 'stroke-width': 3 }, Gg);
     IC.engrenage(Gg, s.x + SRCW - 34, SRCY + 120, 50, C.violet, t * 180 * (i % 2 ? -1 : 1));
   });
-  if (e.calcTxt > 0) pilule(G, 940, BASE.y + 44, 'Tout est recalculé', { size: 32, bord: C.violet, fill: C.violetF, fond: C.violetC, icone: (q, x, y, s, c) => IC.engrenage(q, x, y, s * 1.1, c, t * 180), a: e.calcTxt });
+  if (false) pilule(G, 940, BASE.y + 44, 'Tout est recalculé', { size: 32, bord: C.violet, fill: C.violetF, fond: C.violetC, icone: (q, x, y, s, c) => IC.engrenage(q, x, y, s * 1.1, c, t * 180), a: e.calcTxt });
   // table produite par la transformation
   if (e.tab > 0) {
     miniTable(G, TAB.x, TAB.y, TAB.w, TAB.h, 'commandes_nettoyees', { col: C.ambreF, lignes: 4, remplir: e.tabRemplir, a: e.tab, halo: e.tabHalo, fs: 30 });
@@ -318,18 +318,18 @@ function lecture(p, t, e) {
 function comparaison(t, a) {
   if (a <= 0.001) return;
   const G = g({ opacity: a });
-  const kA = ap(t, T.n5 - 0.1, 0.5), kF = tw(t, T.n5_refaites - 0.2, 0.6), kB = ap(t, T.n5_transformation - 0.25, 0.5);
+  const kA = ap(t, T.n5 - 0.1, 0.5), kF = tw(t, T.n5_refaites - 0.35, 0.5), kB = ap(t, T.n5_refaites + 0.05, 0.5);
   const carte = (x, col, colF, fondC, ic, titre, sous, k, neg) => {
     if (k <= 0.001) return;
-    const Gc = g({ opacity: k, transform: `translate(${x + 330} 565) scale(${lerp(0.88, 1, back(k))}) translate(${-x - 330} -565)` }, G);
-    panneau(Gc, x, 400, 660, 330, { bord: col, bw: 4, entete: 120, enteteFond: fondC });
-    ic(Gc, x + 70, 460, 64, colF);
-    txt(titre, x + 120, 480, { size: 52, w: 900, fill: colF }, Gc);
-    sous.forEach((s, i) => { (neg ? IC.croix : IC.coche)(Gc, x + 66, 568 + i * 84, 38, neg ? C.rouge : colF);
-      txt(s, x + 104, 580 + i * 84, { size: 36, w: 700, fill: C.marine }, Gc); });
+    const Gc = g({ opacity: k, transform: `translate(${x + 350} 590) scale(${lerp(0.88, 1, back(k))}) translate(${-x - 350} -590)` }, G);
+    panneau(Gc, x, 370, 700, 440, { bord: col, bw: 4, entete: 140, enteteFond: fondC });
+    ic(Gc, x + 76, 440, 72, colF);
+    txt(titre, x + 132, 460, { size: 56, w: 900, fill: colF }, Gc);
+    sous.forEach((s, i) => { (neg ? IC.croix : IC.coche)(Gc, x + 70, 594 + i * 110, 44, neg ? C.rouge : colF);
+      txt(s, x + 112, 608 + i * 110, { size: 40, w: 700, fill: C.marine }, Gc); });
   };
-  carte(170, C.violet, C.violetF, C.violetC, (q, x, y, s, c) => IC.sablier(q, x, y, s, C.rougeF, 0), 'Modèle trop lent', ['Recalculé à chaque affichage', 'Une attente pour chacun'], kA, true);
-  if (kF > 0) fleche(G, 'M850 565 L1050 565', kF, C.ambreF, { l: 12 });
+  carte(130, C.violet, C.violetF, C.violetC, (q, x, y, s, c) => IC.sablier(q, x, y, s, C.rougeF, 0), 'Modèle trop lent', ['Recalculé à chaque affichage', 'Une attente pour chacun'], kA, true);
+  if (kF > 0) fleche(G, 'M846 590 L1074 590', kF, C.ambreF, { l: 12 });
   carte(1090, C.ambre, C.ambreF, C.ambreC, IC.eclair, 'Transformation', ['Exécutée une fois', 'Table lue directement'], kB, false);
 }
 
@@ -337,7 +337,7 @@ function comparaison(t, a) {
 function contrepartie(t, a) {
   if (a <= 0.001) return;
   const G = g({ opacity: a });
-  const k0 = ap(t, T.n6 - 0.1, 0.5);
+  const k0 = ap(t, T.n6 + 0.25, 0.5);
   // la table et son heure
   const G1 = g({ opacity: k0, transform: `translate(0 ${lerp(16, 0, k0)})` }, G);
   miniTable(G1, 150, 290, 640, 250, 'commandes_nettoyees', { col: C.ambreF, lignes: 4, fs: 34 });
@@ -407,7 +407,7 @@ function etats(t) {
       const tj = T.n2_ouverture - 0.1 + i * 0.35, uj = (t - tj) / 0.9; e.paquets.push([uj, C.violet]);
     }
   }
-  e.chacun = win(t, T.n2_ouverture - 0.2, T.r1 - 0.45, 0.35);
+  e.chacun = win(t, T.n2_chacun - 0.2, T.r1 - 0.45, 0.35);
   // ---- r1, n3 : la transformation
   const dimMod = 1 - 0.65 * tw(t, T.r1 - 0.3, 0.5);
   e.modDim = dimMod;
@@ -453,7 +453,7 @@ window.render = function (t) {
     base(Z, t, e); tableau(Z, t, e); modele(Z, t, e); carteModele(Z, t, e); carteTransfo(Z, t, e); lecture(Z, t, e);
     if (e.chacun > 0) pilule(Z, TRF.x, 690, 'Pour chacun, à chaque ouverture', { size: 34, bord: C.rouge, fill: C.rougeF, fond: C.rougeC, icone: (q, x, y, s, c) => IC.sablier(q, x, y, s, c), a: e.chacun, sc: lerp(0.85, 1, back(e.chacun)) });
   }
-  comparaison(t, ap(t, T.n5 - 0.3, 0.4) * dis(t, T.n6 - 0.45, 0.35));
-  contrepartie(t, ap(t, T.n6 - 0.3, 0.4));
+  comparaison(t, ap(t, T.n5 - 0.3, 0.4) * dis(t, T.n6 + 0.15, 0.35));
+  contrepartie(t, ap(t, T.n6 + 0.2, 0.4) * (1 - 0.55 * tw(t, T.r3 - 0.25, 0.6)));
 };
 </script></body></html>

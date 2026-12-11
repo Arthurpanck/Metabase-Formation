@@ -14,7 +14,7 @@
    "id": "ouverture",
    "source": "projets/transformations-avance/motion_ouverture/ouverture.mp4",
    "debut": 0,
-   "fin": 46.21,
+   "fin": 47.11,
    "son": false,
    "fondu": 0.4,
    "geler_avant": 0.4
@@ -25,7 +25,7 @@
    "debut": 18.4,
    "son": true,
    "fondu": 0.5,
-   "geler_avant": 0.7,
+   "geler_avant": 0.9,
    "fin": 214.8
   }
  ],
@@ -33,49 +33,49 @@
   {
    "clip": "travail/tm/utiles/n1.wav",
    "segment": "ouverture",
-   "t": 0.9,
+   "t": 1.3,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/n2.wav",
    "segment": "ouverture",
-   "t": 9.36,
+   "t": 9.76,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/r1.wav",
    "segment": "ouverture",
-   "t": 17.11,
+   "t": 17.51,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/n3.wav",
    "segment": "ouverture",
-   "t": 23.88,
+   "t": 24.28,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/n4.wav",
    "segment": "ouverture",
-   "t": 27.79,
+   "t": 28.19,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/n5.wav",
    "segment": "ouverture",
-   "t": 33.63,
+   "t": 34.03,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/n6.wav",
    "segment": "ouverture",
-   "t": 37.09,
+   "t": 38.39,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/r3.wav",
    "segment": "ouverture",
-   "t": 44.23,
+   "t": 45.53,
    "gain": 1.05
   }
  ]

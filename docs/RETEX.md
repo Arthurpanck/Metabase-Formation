@@ -4461,3 +4461,29 @@ les retouches faites depuis (audit A4, fin animée). On ne remplace donc que les
   2,3 / 2,6 / 2,8 / 3,0 / 3,5 s, LUFS, puis `controles.py` (contrôle « miniature » : image à 1,0 s ≈ PNG).
 - **Renumérotation** : `generer_docs.py` corrige les liens mais pas les libellés « Débutant NN - » / « Intermédiaire NN - »
   des tableaux de `RETOUCHES.md` : les recaler à la main.
+
+## 98. Ouverture « pourquoi transformer » de l'Avancé 11 : motion design, remontage et habillage en un seul montage (11 décembre 2026)
+
+« Transformations Metabase : créer, enchaîner, planifier, accélérer » (3:35) → 4:06 : ouverture motion design de 47 s
+(modèle recalculé à chaque affichage → gros modèle lent → transformation qui écrit une vraie table → lecture directe →
+contrepartie), sans nouvelle prise. Dossier et rapport : `projets/transformations-avance/motion_ouverture/`
+(`RAPPORT.md`). 6 répliques nouvelles, 544 caractères ; 2 répliques reprises de l'ancienne voix (0 crédit).
+
+- **Vérifier une fonction « disponible » dans la doc contre l'édition libre** : la doc des modèles dit « vous pouvez
+  convertir les modèles existants en transformations un par un » sans réserve ; la page des transformations de requête
+  précise « Pro et Enterprise seulement ». Dans la 0.65.9.3 libre, ni « Outils › Migrer les modèles », ni entrée dans le
+  menu « … » du modèle, alors que les chaînes existent dans `fr.json` : la présence d'une traduction ne prouve rien.
+- **Réutiliser des répliques de l'ancienne voix** comme clips (son de la vidéo habillée, bornes de parole par fenêtres de
+  10 ms, `voix_clips.py`) : la définition (« Une transformation, c'est… ») et la transition (« Voyons comment en créer
+  une. ») ont tenu le texte nouveau sous le plafond de 600 caractères.
+- **Habillée sans `habiller.py`** (miniature à garder à l'identique) : un seul montage `remonter.py` = segment source
+  0 → 2,10 s avec `geler_apres: 0.4` + ouverture en `fondu: 0.4` + suite jusqu'à la fin animée comprise. Une miniature
+  reprise en PNG (`"image"`) ressortait à 1,2 niveau d'écart (conversion RGB → YUV sans les drapeaux exacts) ; reprise
+  comme segment vidéo de la source : 0,03.
+- **Piège : `geler_avant` décale l'image, pas les voix.** Les voix de `remonter.py` sont posées depuis le début du
+  segment, gel compris ; avec `geler_avant: 0.4` sur l'ouverture (fondu depuis la miniature), toute l'animation arrivait
+  0,4 s après ses mots dans la version habillée (la version non habillée, sans gel, était juste). Relevé par la QA
+  indépendante ; corrigé en ajoutant le gel aux instants des voix.
+- **Lisibilité** (défaut « trop petit » relevé sur l'Avancé 01) : libellés ≥ 30 px, titres d'étape 52 px, base de données
+  en bandeau sur toute la largeur, tableau de bord et panneau explicatif côte à côte : le schéma remplit l'image. Une
+  carte de comparaison à lire doit rester ≥ 2 s pleinement visible (QA : 1 s ne suffisait pas).

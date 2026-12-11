@@ -6,7 +6,7 @@
    "id": "ouverture",
    "source": "projets/transformations-avance/motion_ouverture/ouverture.mp4",
    "debut": 0,
-   "fin": 46.21,
+   "fin": 47.11,
    "son": false
   },
   {
@@ -15,7 +15,7 @@
    "debut": 18.4,
    "son": true,
    "fondu": 0.5,
-   "geler_avant": 0.7,
+   "geler_avant": 0.9,
    "fin": 211.63
   }
  ],
@@ -59,13 +59,13 @@
   {
    "clip": "travail/tm/utiles/n6.wav",
    "segment": "ouverture",
-   "t": 37.09,
+   "t": 37.99,
    "gain": 1.05
   },
   {
    "clip": "travail/tm/utiles/r3.wav",
    "segment": "ouverture",
-   "t": 44.23,
+   "t": 45.13,
    "gain": 1.05
   }
  ]

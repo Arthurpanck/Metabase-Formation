@@ -16,7 +16,7 @@ UT = 'travail/tm/utiles'
 P = 'projets/transformations-avance/motion_ouverture'
 
 # ---- ouverture : débuts des répliques (écart dans une étape, plus long au changement d'étape)
-ordre = [('n1', 0.9), ('n2', 0.6), ('r1', 0.8), ('n3', 0.55), ('n4', 0.6), ('n5', 0.8), ('n6', 0.6), ('r3', 0.75)]
+ordre = [('n1', 0.9), ('n2', 0.6), ('r1', 0.8), ('n3', 0.55), ('n4', 0.6), ('n5', 0.8), ('n6', 1.5), ('r3', 0.75)]
 T, t = {}, None
 for k, ecart in ordre:
     t = ecart if t is None else t + ecart
@@ -54,11 +54,14 @@ json.dump(T, open(os.path.join(HERE, 'anim/timeline.json'), 'w'), indent=1)
 
 # ---- montages
 DEBUT_SUITE = 18.40          # accueil de Metabase, net (fondu de l'ancienne carte fini à 18,35)
-G_SUITE = 0.7                # image de l'accueil tenue au début (respiration après « Voyons comment en créer une. »)
+G_SUITE = 0.9                # image de l'accueil tenue au début (respiration après « Voyons comment en créer une. »)
 FIN_NH = 211.63              # début du fondu vers la fin animée commune dans la source
 # gain : répliques de l'ouverture mesurées à −16,6/−17,0 LUFS contre −16,3/−16,5 pour la voix reprise après la jonction
 # (calage de remonter.py sur le RMS des fenêtres fortes, RETEX §96) : +0,4 dB
 voix = [{"clip": f"{UT}/{k}.wav", "segment": "ouverture", "t": T[k], "gain": 1.05} for k, _ in ordre]
+# version habillée : la 1re image de l'ouverture est tenue 0,4 s sous le fondu depuis la miniature (geler_avant) ;
+# les voix, posées depuis le début du segment, sont décalées d'autant (QA : 0,4 s d'avance sinon)
+voix_hab = [dict(v, t=round(v["t"] + 0.4, 2)) for v in voix]
 ouverture = {"id": "ouverture", "source": f"{P}/ouverture.mp4", "debut": 0, "fin": T['fin'], "son": False}
 suite = {"id": "suite", "source": SRC, "debut": DEBUT_SUITE, "son": True, "fondu": 0.5, "geler_avant": G_SUITE}
 hab = {
@@ -69,7 +72,7 @@ hab = {
     "segments": [{"id": "miniature", "source": SRC, "debut": 0, "fin": 2.1, "geler_apres": 0.4, "son": False},
                  dict(ouverture, fondu=0.4, geler_avant=0.4),
                  dict(suite, fin=214.8)],
-    "voix": voix,
+    "voix": voix_hab,
 }
 nh = {
     "_doc": "Avancé 11 non habillée : ouverture motion design + vidéo livrée de 18,40 s au début du fondu vers la fin "
