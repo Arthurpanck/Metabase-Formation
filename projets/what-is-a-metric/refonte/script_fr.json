@@ -1,0 +1,237 @@
+{
+ "_doc": "Script FR. id = storyboard.json ; texte = référence (libellés « » tels qu'à l'écran FR 0.65.9.3).",
+ "repliques": [
+  {
+   "id": 1,
+   "t": 0.6,
+   "texte": "Les métriques comptent parmi les notions les plus importantes de Metabase."
+  },
+  {
+   "id": 2,
+   "t": 4.86,
+   "texte": "Trois collègues calculent le chiffre d'affaires… Trois résultats différents !"
+  },
+  {
+   "id": 3,
+   "t": 10.32,
+   "texte": "Chacun a fait ses choix : avec ou sans les taxes, avant ou après les remises."
+  },
+  {
+   "id": 4,
+   "t": 16.26,
+   "texte": "Une métrique règle ça : un calcul officiel, défini une fois, réutilisé par tous."
+  },
+  {
+   "id": 5,
+   "t": 22.9,
+   "texte": "Elle réunit trois choses : des données, une formule, et des dimensions pour l'analyser."
+  },
+  {
+   "id": 6,
+   "t": 29.26,
+   "texte": "La formule peut être une simple somme, ou un ratio : un panier moyen, un taux de remise, avec sa condition intégrée."
+  },
+  {
+   "id": 7,
+   "t": 37.45,
+   "texte": "Ensuite, tout le monde l'utilise de la même façon, dans ses questions et ses tableaux de bord…"
+  },
+  {
+   "id": 8,
+   "t": 42.44,
+   "texte": "…et la ventile comme il veut : par mois, par catégorie, par région. Le calcul, lui, ne bouge pas.",
+   "texte_oral": "Et la ventile comme il veut : par mois, par catégorie, par région. Le calcul, lui, ne bouge pas."
+  },
+  {
+   "id": 9,
+   "t": 50.79,
+   "texte": "Créez-en une : ouvrez « Métriques », puis cliquez sur le plus."
+  },
+  {
+   "id": 10,
+   "t": 56.22,
+   "texte": "Les données : la table « Commandes »."
+  },
+  {
+   "id": 11,
+   "t": 59.3,
+   "texte": "Dans la formule, choisissez « Somme de… » la colonne « Total »."
+  },
+  {
+   "id": 12,
+   "t": 63.98,
+   "texte": "Le filtre, lui, reste facultatif."
+  },
+  {
+   "id": 13,
+   "t": 69.27,
+   "texte": "Sauvegardez-la sous le nom « Chiffre d'affaires », dans une collection."
+  },
+  {
+   "id": 14,
+   "t": 74.02,
+   "texte": "Ajoutez une description : ce que ce chiffre compte, et ce qu'il ne compte pas."
+  },
+  {
+   "id": 15,
+   "t": 80.86,
+   "texte": "Elle a sa propre page."
+  },
+  {
+   "id": 16,
+   "t": 83.26,
+   "texte": "Deuxième métrique, un taux : la part des commandes qui ont une remise."
+  },
+  {
+   "id": 17,
+   "t": 88.72,
+   "texte": "Même table, mais dans la formule, choisissez « Expression personnalisée »."
+  },
+  {
+   "id": 18,
+   "t": 94.29,
+   "texte": "Tapez la formule : la part des commandes dont la remise est supérieure à zéro."
+  },
+  {
+   "id": 19,
+   "t": 100.65,
+   "texte": "La condition fait partie de la formule : pas besoin de filtre."
+  },
+  {
+   "id": 20,
+   "t": 105.42,
+   "texte": "Nommez-la « Taux de commandes remisées », et sauvegardez."
+  },
+  {
+   "id": 21,
+   "t": 111.73,
+   "texte": "Un peu plus de dix pour cent des commandes."
+  },
+  {
+   "id": 22,
+   "t": 114.85,
+   "texte": "Elles sont à la disposition de tous. Nouvelle question, sur « Commandes »."
+  },
+  {
+   "id": 23,
+   "t": 122.7,
+   "texte": "Dans « Résumer », sous « Métriques » : la voilà !"
+  },
+  {
+   "id": 24,
+   "t": 126.32,
+   "texte": "Elle s'utilise comme une fonction de base, sans réécrire le calcul."
+  },
+  {
+   "id": 25,
+   "t": 130.84,
+   "texte": "Ventilons-la, c'est-à-dire découpons-la selon un axe. D'abord par mois : une courbe."
+  },
+  {
+   "id": 26,
+   "t": 138.57,
+   "texte": "Par catégorie de produit ? Changez simplement le regroupement."
+  },
+  {
+   "id": 27,
+   "t": 143.79,
+   "texte": "Par région : l'État du client."
+  },
+  {
+   "id": 28,
+   "t": 146.93,
+   "texte": "Et deux axes à la fois : chaque mois, par catégorie."
+  },
+  {
+   "id": 29,
+   "t": 153.03,
+   "texte": "Ajoutez le taux de commandes remisées : deux métriques, côte à côte, par catégorie."
+  },
+  {
+   "id": 30,
+   "t": 161.18,
+   "texte": "Sauvegardez la question : elle pointe vers les métriques, sans recopier leur calcul."
+  },
+  {
+   "id": 31,
+   "t": 167.8,
+   "texte": "Autre façon de la ventiler : depuis la page de la métrique."
+  },
+  {
+   "id": 32,
+   "t": 172.36,
+   "texte": "Dans « Dimensions », choisissez les axes proposés : la catégorie, l'État du client."
+  },
+  {
+   "id": 33,
+   "t": 179.5,
+   "texte": "Puis cliquez sur « Explorer »."
+  },
+  {
+   "id": 34,
+   "t": 183.65,
+   "texte": "Changez d'axe en un clic : par catégorie… par État…"
+  },
+  {
+   "id": 35,
+   "t": 188.72,
+   "texte": "…ou ajoutez une deuxième dimension : chaque mois, par catégorie.",
+   "texte_oral": "Ou ajoutez une deuxième dimension : chaque mois, par catégorie."
+  },
+  {
+   "id": 36,
+   "t": 194.49,
+   "texte": "Sous tous les angles, c'est toujours le même chiffre officiel."
+  },
+  {
+   "id": 37,
+   "t": 199.17,
+   "texte": "Un jour, la finance tranche : le chiffre d'affaires se compte hors taxes, avant remises, sur le « Sous-total »."
+  },
+  {
+   "id": 38,
+   "t": 206.81,
+   "texte": "Onglet « Définition » : remplacez « Total » par « Sous-total », et sauvegardez."
+  },
+  {
+   "id": 39,
+   "t": 213.93,
+   "texte": "Mettez aussi la description à jour."
+  },
+  {
+   "id": 40,
+   "t": 218.77,
+   "texte": "Rouvrez la question : elle a déjà suivi. Une seule modification, et tout est à jour."
+  },
+  {
+   "id": 41,
+   "t": 226.81,
+   "texte": "Quatre bonnes pratiques. Un nom clair, compris par tous."
+  },
+  {
+   "id": 42,
+   "t": 231.11,
+   "texte": "Une description : ce qui est compté, et ce qui ne l'est pas."
+  },
+  {
+   "id": 43,
+   "t": 235.43,
+   "texte": "Une collection partagée, où chacun la trouve."
+  },
+  {
+   "id": 44,
+   "t": 238.64,
+   "texte": "Et une vérification avant de la diffuser : comparez-la à un chiffre que vous connaissez."
+  },
+  {
+   "id": 45,
+   "t": 245.11,
+   "texte": "En résumé : une métrique, c'est un calcul officiel, défini une fois."
+  },
+  {
+   "id": 46,
+   "t": 250.65,
+   "texte": "On la retrouve dans « Résumer », on la ventile dans tous les sens, et une modification suit partout."
+  }
+ ]
+}
