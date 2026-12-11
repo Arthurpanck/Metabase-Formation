@@ -8,8 +8,8 @@ plein cadre 1600×900 CSS, voix Clémence (`eleven_v4`). Branche `claude/metadon
 
 | Fichier | Contenu |
 |---|---|
-| `Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4` | vidéo habillée (miniature Intermédiaire, carte de fin commune) — **135,3 s (2:15)**, 1920×1080, 30 i/s, −16,4 LUFS |
-| `Métadonnées d'un modèle Metabase - noms, descriptions et types (sans habillage).mp4` | la même avant habillage — 131,7 s |
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4` | vidéo habillée (miniature Intermédiaire, carte de fin commune) — **139,4 s (2:19)**, 1920×1080, 30 i/s, −16,4 LUFS |
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types (sans habillage).mp4` | la même avant habillage — 135,8 s |
 | `Métadonnées d'un modèle Metabase - noms, descriptions et types - miniature.png` | miniature 1280×720 « Métadonnées / d'un modèle », pastille Intermédiaire |
 | `fiche.json` | titre, titre_miniature, playlist, rang 8 (justifié), description au format PLAYLISTS.md, hashtags, documentation, prérequis, pourquoi_ici, durée |
 | `README.md` | fichiers du projet et commandes pour refaire la vidéo |
@@ -128,8 +128,8 @@ Détail et captures : `verif_droits/README.md`.
 
 ## Durée
 
-**2:15** habillée (135,3 s : miniature 2,5 s + 131,7 s + carte de fin), dans la fourchette demandée (2 à 3 min). Ouverture
-animée ≈ 47 s, démonstration ≈ 60 s, droits + récapitulatif ≈ 25 s.
+**2:19** habillée (139,4 s : miniature 2,5 s + 135,8 s + carte de fin), dans la fourchette demandée (2 à 3 min). Ouverture
+animée ≈ 47 s, démonstration ≈ 63 s, droits + récapitulatif ≈ 25 s.
 
 ## Contrôles
 
@@ -140,7 +140,7 @@ animée ≈ 47 s, démonstration ≈ 60 s, droits + récapitulatif ≈ 25 s.
   clés (`cliquer()`), planches à 2 i/s et images à 10 i/s autour des gestes (v1 à v5), plus aucun zoom pendant l'édition.
 - **Whisper medium** sur la vidéo finale : tout le texte, dans l'ordre (92 % de mots identiques ; écarts = homophones :
   ses/ces, pluriels muets, nommez/nommer, cust/qust).
-- **Sonie** −16,4 LUFS, crête −4,4 dBFS ; plus long silence 3,77 s (H 73,8 : choix du type « Catégorie » à l'image),
+- **Sonie** −16,4 LUFS, crête −4,4 dBFS ; plus long silence 3,17 s (H 75,4 : choix du type « Catégorie » à l'image),
   hors miniature ; fin 1,7 s après la dernière parole (habillage commun).
 - **Terminologie** : `glossaire.py verifier … --ecran` à 0 bloquant (glossaire 0.65.9.3 extrait, captures de la
   démonstration + pages d'administration citées par la carte des droits).
@@ -193,4 +193,9 @@ N3 (description de « Filtre » tenue jusqu'au fondu), N7 (`crm_url` dans la doc
 premier trajet ralenti. Restent (mineurs, assumés) : « texte de lien » dit au lieu de « Texte du lien » (régénération
 évitée), « 0 % » et « Revenir à la question enregistrée » dans le menu, curseur en main 0,3 s après Échap.
 
-VERIF_V6
+**Vérification de la version livrée (v9, après les corrections de la passe 2)** : `vitesse_curseur.py` (`qa/vitesse_curseur_final.txt`) :
+plus aucun saut ni trajet de moins de 1,3 s entre l'en-tête et le panneau (≈ 1 000-1 150 px/s, juste au-dessus du seuil
+indicatif de 1 000 px/s de l'outil, pointes ≤ 3 000 px/s ; avant : jusqu'à 1 000 px en 0,1 s) ; gestes de d4-d6 à
+0-0,8 s de leur mot (« Catégorie » +0,8 s, « Devise » +0,9 s, « URL » +0,65 s) ; Whisper medium (`qa/whisper_final.json`) :
+92,1 % de mots identiques, écarts = homophones ; −16,4 LUFS ; fin 1,72 s après la dernière parole ; planches à 3 s
+regardées. Pas de 3ᵉ passe de QA indépendante (les deux passes n'ont trouvé aucun bloquant).

@@ -87,13 +87,13 @@ module.exports = (M) => {
     await clickAt(t, loc, { dur: 0.05, ox: o.ox, oy: o.oy, pause: 60 });
   }
   async function typeColonne(t, option) {
-    await clickAt(t, champ('Type de colonne'), { dur: 0.5 });
+    await clickAt(t, champ('Type de colonne'), { dur: 0.8 });
     const opt = P().getByRole('option', { name: new RegExp(option + '$') }).first();
     await opt.waitFor({ timeout: 8000 }); await opt.scrollIntoViewIfNeeded(); await sleep(200);
     await ancrePeinte(t + 0.1);
-    await hoverAt(t + 0.25, opt, { dur: 0.15, ox: 0.3 });   // la liste s'ouvre sous le curseur : survol immédiat de l'option visée
-    await clickAt(t + 0.75, opt, { dur: 0.3 });
-    await ancrePeinte(t + 0.85);
+    await hoverAt(t + 0.55, opt, { dur: 0.45, ox: 0.3 });   // la liste s'ouvre sous le curseur : survol immédiat de l'option visée
+    await clickAt(t + 0.95, opt, { dur: 0.1 });
+    await ancrePeinte(t + 1.05);
   }
 
   return {
@@ -148,7 +148,7 @@ module.exports = (M) => {
       await ancrePeinte(W('d3', /^id$/, 5.6) + 0.15);
       await hoverAt(W('d3', /^id$/, 5.6) + 0.5, assoc, { dur: 0.35, ox: 0.6 });
       await hoverAt(W('d3', /nom/, 7.0), champ('Nom d’affichage'), { dur: 0.8, ox: 0.15 });
-      await hoverAt(W('d3', /entite/, 8.4), champ('Type de colonne'), { dur: 0.7, ox: 0.45 });
+      await hoverAt(W('d3', /^type/, 8.0), champ('Type de colonne'), { dur: 0.7, ox: 0.45 });
       await shot('acct');
 
       // d4 : cust_seg_cd -> Segment client, description, Catégorie

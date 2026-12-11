@@ -17,7 +17,9 @@ colonne associée, nom, description, type, texte du lien, vues détaillées ; ef
 | `preparer_donnees.py` | `--reset` : collection « Ventes », modèle SQL « Comptes clients » recréé SANS métadonnées (acct_id, cust_seg_cd, rev_tot, crm_lnk) ; format français ; auteur affiché = compte filmé |
 | `scenes.js` | `T(id, d)` / `W(id, /mot/)` ; gestes enchaînés au plus tôt après le précédent (frappe, choix du type) ; caractères de contrôle de la traduction retirés (« dans\u0003… ») ; `zones.json` |
 | `anim/anim.html`, `anim/rendu.js`, `anim/timeline.json` | motion design SVG image par image (Lato, #509EE3, panneaux blancs ombrés), calé sur les mots de la voix |
+| `silences.py` | silences de 1,4-1,6 s insérés aux virgules des clips d4, d5, d6 (originaux dans `clips/orig/`) : place pour des trajets lisibles, aucun crédit |
 | `construire.py` | `anim/timeline.json` (mots-clés), `montage.plans_originaux` (ouverture et fin animées), `montage.zooms` ; `--rendre` rend les deux segments |
+| `qa/` | rapports des deux passes de QA indépendante, preuves, Whisper et vitesse du curseur de la version livrée, planche d'habillage |
 | `verif_droits/` | test des droits d'un compte non administrateur (API + interface), résultats et captures |
 
 Refaire la vidéo (Xvfb `:99 -screen 0 2400x1500x24`) :
@@ -25,13 +27,15 @@ Refaire la vidéo (Xvfb `:99 -screen 0 2400x1500x24`) :
 P=projets/metadonnees-modele; W=travail/metadonnees
 python3 $P/ecrire_storyboard.py
 ELEVENLABS_API_KEY=x python3 outils/doublage/generer_voix_api.py $P/script_fr.json $W/clips --voice i21CEl4V2LyRfaESBSjO --modele eleven_v4
-python3 $P/voix_temps.py plan $W/clips
+python3 $P/silences.py $W/clips && python3 $P/voix_temps.py plan $W/clips
 python3 outils/doublage/assembler_voix.py $P/script_fr.json $W/clips $W/voix_fr.wav --duree <durée + 1,5>
 python3 $P/voix_temps.py mots $W/voix_fr.wav
 python3 $P/preparer_donnees.py --reset && (cd outils/metabase && python3 nouvel_utilisateur.py ../../$P)
 DISPLAY=:99 node outils/enregistrement/moteur.js $P --record $W/raw.mkv
 python3 $P/construire.py --rendre
 python3 -c "print(round(float(open('$W/raw.mkv.t0').read())+0.45,4))" > $W/raw.t0lat     # latence de capture
-python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/raw.t0lat --audio $W/voix_fr.wav --sortie $W/v.mp4
+python3 outils/montage/rendu_parallele.py --projet $P --raw $W/raw.mkv --t0 $W/raw.t0lat --audio $W/voix_fr.wav --sans-flou --sortie $W/v.mp4
 python3 outils/montage/habiller.py $W/v.mp4 --titre $'Métadonnées\nd\'un modèle' --playlist Intermédiaire --mode contenu --sortie <vidéo> --png <miniature>
 ```
+
+Contrôle terminologique : `glossaire.py verifier script_fr.json <storyboard aux temps de la voix> --ecran travail/metadonnees/ecran` (les `t` de `storyboard.json` sont ceux du brouillon : utiliser ceux de `storyboard_voix.json`, PIÈGES v71), sur le code retour.
