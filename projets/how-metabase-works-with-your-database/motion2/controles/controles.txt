@@ -1,0 +1,37 @@
+== Format
+avant  durée 426.967 s, 12809 images, 1920x1080 30/1, aac 48000 Hz 2 canaux
+après  durée 426.967 s, 12809 images, 1920x1080 30/1, aac 48000 Hz 2 canaux
+== Son
+MD5 paquets audio avant MD5=24b6edcb846398218f0a38113042a051
+MD5 paquets audio après MD5=24b6edcb846398218f0a38113042a051
+identique au bit près : True
+sonie intégrée avant -16.4 LUFS (crête -4.4 dBFS) ; après -16.4 LUFS (crête -4.4 dBFS)
+== Image
+plans gardés (images) : écart moyen | écart de luminance moyenne (après - avant)
+       0-    64 (   0.00-   2.13 s) : 0.01 | +0.00
+    1659-  2055 (  55.30-  68.50 s) : 0.01 | -0.00
+    2487-  2611 (  82.90-  87.03 s) : 0.01 | +0.00
+    2823-  3749 (  94.10- 124.97 s) : 0.02 | +0.00
+    3826-  4005 ( 127.53- 133.50 s) : 0.01 | +0.00
+    4065-  4355 ( 135.50- 145.17 s) : 0.02 | +0.00
+    4529-  4635 ( 150.97- 154.50 s) : 0.01 | +0.00
+    5303-  5488 ( 176.77- 182.93 s) : 0.01 | +0.00
+    5645-  5833 ( 188.17- 194.43 s) : 0.01 | +0.00
+    9342-  9792 ( 311.40- 326.40 s) : 0.02 | +0.00
+   10864- 11564 ( 362.13- 385.47 s) : 0.02 | -0.00
+   12725- 12809 ( 424.17- 426.97 s) : 0.00 | +0.00
+plans refaits :
+  A     64-  1659 (   2.13-  55.30 s,  53.17 s) ouverture ; Metabase et votre base ; requête et résultats ; deux façons de créer une requête
+  B   2055-  2487 (  68.50-  82.90 s,  14.40 s) le SQL, une boîte noire (remplace la mascotte incrustée et l'ancien plan 2239-2356)
+  C   2611-  2823 (  87.03-  94.10 s,   7.07 s) fonctions perdues ; l'éditeur graphique
+  D   3749-  3826 ( 124.97- 127.53 s,   2.57 s) colonne de date → filtre calendrier
+  E   4005-  4065 ( 133.50- 135.50 s,   2.00 s) variable catégorielle → diagramme en barres
+  F   4355-  4529 ( 145.17- 150.97 s,   5.80 s) l'éditeur graphique traduit en SQL
+  G   4635-  5303 ( 154.50- 176.77 s,  22.27 s) toute sa magie ; sans stocker vos données ? ; synchronisation
+  H   5488-  5645 ( 182.93- 188.17 s,   5.23 s) analyse : échantillons, listes des filtres
+  I   5833-  9342 ( 194.43- 311.40 s, 116.97 s) analyse désactivable ; base de l'application ; cache ; modèles et transformations (annonce)
+  J   9792- 10864 ( 326.40- 362.13 s,  35.73 s) le modèle (une vue) ; la transformation (une vraie table)
+  K  11564- 12725 ( 385.47- 424.17 s,  38.70 s) table déjà calculée ; lequel choisir ; les deux se combinent ; en résumé
+total refait : 303.90 s sur 426.97 s
+== Whisper medium (fr) sur la vidéo finale
+937 mots avant, 937 mots après, transcription identique mot pour mot (son copié au bit près)
