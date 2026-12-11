@@ -44,8 +44,10 @@ function rnd(i) { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return 
 const N = 12;
 const D0 = [[48, 37, 43, 53, 47, 54, 66, 70, 92, 81, 87, 82], [42, 47, 56, 67, 71, 72, 65, 80, 92, 85, 100, 107],
             [29, 63, 45, 64, 53, 60, 61, 82, 64, 95, 69, 98], [46, 58, 62, 72, 67, 85, 72, 93, 85, 85, 98, 107]];
-// après « corrigez-la » (illustration : une correction de la question, ex. un filtre) : valeurs revues
-const D1 = D0.map((s, c) => s.map((v, m) => Math.round(v * (0.72 + 0.1 * rnd(m * 3 + c * 17 + 5)))));
+// après « corrigez-la » : un filtre « sans Widget » ajouté à la question (cf. verif/ : un filtre posé sur la question
+// se retrouve sur la carte « Visualiser autrement »)
+const D1 = D0.map((s, c) => s.map(v => c === 3 ? 0 : v));
+const FILTRE = 'Filtre : sans Widget';
 const TOTMAX = Math.max(...D0[0].map((_, m) => D0.reduce((a, c) => a + c[m], 0)));
 const mix = u => D0.map((s, c) => s.map((v, m) => lerp(v, D1[c][m], u)));
 
@@ -92,12 +94,14 @@ function anneau(p, b, D, a = 1, k = 1, legende = true) {
                  stroke: C.cat[c], 'stroke-width': ep }, G);
     a0 = a1;
   });
+  const brut = tot.map(v => v / T * 100), pc = brut.map(Math.floor);
+  brut.map((v, c) => [v - pc[c], c]).sort((a, b) => b[0] - a[0]).slice(0, 100 - pc.reduce((a, b) => a + b, 0)).forEach(([, c]) => pc[c]++);
   if (legende) tot.forEach((v, c) => {
-    const y = b.y + b.h / 2 - 42 + c * 28, x = cx + r + 34, o = clamp((k - c * 0.15) * 2);
+    const y = b.y + b.h / 2 - 42 + c * 28, x = cx + r + 34, o = clamp((k - c * 0.15) * 2) * clamp(v / T * 40);
     const L = g({ opacity: o }, G);
     el('circle', { cx: x, cy: y - 6, r: 6, fill: C.cat[c] }, L);
     txt(CATS[c], x + 14, y, { size: 17, fill: C.gris }, L);
-    txt(Math.round(v / T * 100) + ' %', x + 150, y, { size: 17, w: 700, fill: C.texte, anchor: 'end' }, L);
+    txt(pc[c] + ' %', x + 150, y, { size: 17, w: 700, fill: C.texte, anchor: 'end' }, L);
   });
 }
 
@@ -139,9 +143,9 @@ const S = document.getElementById('s');
 const T = window.T || { o1: 0.9, o2: 4.2, o3: 9.0, o4: 14.5, o5: 19.0, fin: 24.4 };
 const DQ = { x: 110, y: 395, w: 520, h: 330 };                 // la question
 const DB = [                                                   // les trois tableaux de bord
-  { nom: 'Suivi des ventes', public: 'Équipe commerciale', y: 300 },
-  { nom: 'Direction', public: 'Direction', y: 535 },
-  { nom: 'Produits', public: 'Équipe produit', y: 770 },
+  { nom: 'Produits', public: 'Équipe produit', y: 300 },
+  { nom: 'Direction', public: 'Comité de direction', y: 535 },
+  { nom: 'Suivi des ventes', public: 'Équipe commerciale', y: 770 },
 ];
 const FX = 830, FW = 990, FH = 205, CX = FX + 330, CW = 630;   // cadre de tableau de bord, carte dedans
 
@@ -162,7 +166,7 @@ window.render = function (t) {
   const titres = [[-1, 'Une question, plusieurs publics'], [T.o3 - 0.35, 'Seule la carte change'], [T.o5 - 0.35, 'Une seule source']];
   titres.forEach(([a, s], i) => {
     const b = i + 1 < titres.length ? titres[i + 1][0] : 1e9;
-    const o = (i === 0 ? 1 : tw(t, a, 0.45)) * (1 - tw(t, b, 0.35));
+    const o = (i === 0 ? 1 : tw(t, a + 0.2, 0.35)) * (1 - tw(t, b - 0.1, 0.25));
     if (o > 0) txt(s, 250, 186, { size: 58, w: 900, fill: C.marine, attrs: { opacity: o } }, H);
   });
 
@@ -192,9 +196,9 @@ window.render = function (t) {
     el('rect', { x: gx, y: gy, width: gw, height: gh, rx: 14, fill: '#fff', stroke: C.gris, 'stroke-width': 3, 'stroke-dasharray': '14 10' }, Gh);
     txt('Copie de la question', gx + 24, gy + 44, { size: 24, w: 700, fill: C.gris }, Gh);
     barres(Gh, { x: gx + 24, y: gy + 62, w: gw - 48, h: 70 }, D0, 0.45, 1);
-    const kx = tw(t, T.o3 + 3.8, 0.3), mx = gx + gw / 2, my = gy + gh / 2;
+    const kx = tw(t, T.o3 + 3.8, 0.3), mx = gx + gw / 2, my = gy + 98;
     if (kx > 0) [[-1, -1, 1, 1], [1, -1, -1, 1]].forEach(([a1, b1, a2, b2]) =>
-      el('path', { d: `M${mx + a1 * 62 * kx} ${my + b1 * 62 * kx} L${mx + a2 * 62 * kx} ${my + b2 * 62 * kx}`, stroke: C.rouge, 'stroke-width': 12, 'stroke-linecap': 'round' }, Gh));
+      el('path', { d: `M${mx + a1 * 40 * kx} ${my + b1 * 40 * kx} L${mx + a2 * 40 * kx} ${my + b2 * 40 * kx}`, stroke: C.rouge, 'stroke-width': 12, 'stroke-linecap': 'round' }, Gh));
   }
   // ---- la question (à gauche)
   const kq = tw(t, T.o1 - 0.6, 0.7, back);
@@ -210,16 +214,26 @@ window.render = function (t) {
     el('rect', { x: 36, y: 30, width: 14, height: 17, rx: 2, fill: 'none', stroke: C.bleu, 'stroke-width': 2.4 }, G);
     txt('Question enregistrée', 60, 45, { size: 19, w: 700, fill: C.bleuF }, G);
     txt('Commandes par mois et par catégorie', 22, 94, { size: 25, w: 700, fill: C.texte }, G);
-    const lg = g({}, G); CATS.forEach((c, i) => { el('circle', { cx: 30 + i * 118, cy: 122, r: 6, fill: C.cat[i] }, lg); txt(c, 42, 128, { size: 16, fill: C.gris, attrs: { transform: `translate(${i * 118} 0)` } }, lg); });
+    const lg = g({}, G); CATS.forEach((c, i) => { const li = g({ opacity: i === 3 ? 1 - kc : 1 }, lg); el('circle', { cx: 30 + i * 118, cy: 122, r: 6, fill: C.cat[i] }, li); txt(c, 42, 128, { size: 16, fill: C.gris, attrs: { transform: `translate(${i * 118} 0)` } }, li); });
     barres(G, { x: 26, y: 150, w: DQ.w - 52, h: 150 }, mix(kc), 1, tw(t, T.o1 - 0.2, 1.0));
     // crayon (correction)
     const kp = tw(t, T.o5 + 1.7, 0.35) * (1 - tw(t, T.o5 + 3.3, 0.4));
     if (kp > 0) {
-      const P = g({ opacity: kp, transform: `translate(${DQ.w - 50} 38)` }, G);
+      const P = g({ opacity: kp, transform: `translate(${DQ.w - 8} 4)` }, G);
       el('circle', { cx: 0, cy: 0, r: 24, fill: C.bleu }, P);
       el('path', { d: 'M-9 9 L-7 2 L5 -10 L10 -5 L-2 7 Z', fill: '#fff' }, P);
     }
   }
+  // étiquette du filtre ajouté (« corrigez-la »), sur la question puis sur chaque carte quand l'onde arrive
+  window.etiquette = (p, x, y, k, f = 18) => {
+    if (k <= 0) return;
+    const w = FILTRE.length * f * 0.5 + 44, E = g({ opacity: k, transform: `translate(${x} ${y})` }, p);
+    el('rect', { x: 0, y: 0, width: w, height: f * 1.9, rx: f * 0.95, fill: '#EEF6FD', stroke: C.bleu, 'stroke-width': 2 }, E);
+    el('path', { d: `M${f * 0.7} ${f * 0.55} H${f * 1.7} L${f * 1.3} ${f * 1.05} V${f * 1.45} L${f * 1.1} ${f * 1.35} V${f * 1.05} Z`, fill: C.bleu }, E);
+    txt(FILTRE, f * 2.1, f * 1.3, { size: f, w: 700, fill: C.bleuF }, E);
+    return w;
+  };
+  etiquette(V, DQ.x + 292, DQ.y + 20, tw(t, T.o5 + 1.85, 0.3), 17);
   // « la question ne change pas » : halo vert autour de la question
   const kh = tw(t, T.o4 + 0.15, 0.3) * (1 - tw(t, T.o4 + 1.5, 0.4));
   if (kh > 0) el('rect', { x: DQ.x - 8, y: DQ.y - 8, width: DQ.w + 16, height: DQ.h + 16, rx: 20, fill: 'none', stroke: C.vert, 'stroke-width': 6, opacity: kh }, V);
@@ -267,6 +281,7 @@ window.render = function (t) {
       barres(K, box, dat, 1 - u, tw(t, T.o1 + 2.0, 0.8));
       anneau(K, { x: box.x + 120, y: box.y - 6, w: box.w - 120, h: box.h + 10 }, dat, clamp(u * 1.5), u);
     }
+    etiquette(K, CW - 196, 10, tw(t, T.o5 + 1.9 + 1.0, 0.3), 13);
     // éclair d'actualisation quand l'onde arrive
     const fl = tw(t, T.o5 + 1.9 + 1.0, 0.15) * (1 - tw(t, T.o5 + 1.9 + 1.25, 0.5));
     if (fl > 0) el('rect', { x: CX - 3, y: cy - 3, width: CW + 6, height: ch + 6, rx: 16, fill: 'none', stroke: C.bleu, 'stroke-width': 5, opacity: fl }, FF);

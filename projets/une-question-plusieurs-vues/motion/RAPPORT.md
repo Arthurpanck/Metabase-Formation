@@ -34,11 +34,11 @@ Titre animé : « Pourquoi « Visualiser autrement » ? », puis trois étapes �
 
 | # | Réplique | Car. | À l'image |
 |---|---|---|---|
-| o1 | Une même question peut servir plusieurs publics. | 48 | la question enregistrée « Commandes par mois et par catégorie » (barres empilées, vraies données de la démo), reliée à trois tableaux de bord : « Suivi des ventes » (Équipe commerciale), « Direction », « Produits » (Équipe produit) |
-| o2 | L'un veut la tendance par mois, l'autre la part de chaque catégorie. | 68 | la carte de Direction passe en aire (tendance), celle de Produits en anneau (part de chaque catégorie) |
+| o1 | Une même question peut servir plusieurs publics. | 48 | la question enregistrée « Commandes par mois et par catégorie » (barres empilées, vraies données de la démo), reliée à trois tableaux de bord : « Produits » (Équipe produit), « Direction » (Comité de direction), « Suivi des ventes » (Équipe commerciale, le tableau de bord de la démo) |
+| o2 | L'un veut la tendance par mois, l'autre la part de chaque catégorie. | 68 | la carte de Direction passe en aire (tendance), celle de Suivi des ventes en anneau (part de chaque catégorie, comme dans la démo) |
 | o3 | « Visualiser autrement » change l'affichage d'une seule carte, sans copie à maintenir. | 82 | barre d'outils de la carte, infobulle « Visualiser autrement », « Seule cette carte change » ; une « Copie de la question » glisse, est barrée, disparaît → « Aucune copie à maintenir » |
-| o4 | La question ne change pas, ni les autres tableaux de bord qui l'utilisent. | 74 | halo vert sur la question → « Question inchangée » ; « Suivi des ventes » reste en barres → « Inchangé » |
-| o5 | Elle reste la source unique : corrigez-la, et toutes ses cartes suivent. | 72 | « Source unique » ; crayon sur la question, ses données changent, une onde part vers les trois cartes qui se mettent à jour |
+| o4 | La question ne change pas, ni les autres tableaux de bord qui l'utilisent. | 74 | halo vert sur la question → « Question inchangée » ; « Produits » reste en barres → « Inchangé » |
+| o5 | Elle reste la source unique : corrigez-la, et toutes ses cartes suivent. | 72 | « Source unique » ; crayon sur la question, étiquette « Filtre : sans Widget », Widget disparaît de la question ; une onde part vers les trois cartes, qui reçoivent la même étiquette et perdent Widget (anneau recalculé à 100 %) |
 | t1 | Voyons-le sur un vrai tableau de bord. | 38 | (transition) fondu vers le tableau de bord réel « Suivi des ventes » |
 
 **Total : 382 caractères** (plafond 400). Une génération par réplique, test sur o1 d'abord, aucune régénération.
@@ -93,7 +93,18 @@ Habillage : `habiller.py --titre $'Une question,\nplusieurs vues' --playlist Dé
   du son d'origine après la zone muette en silence numérique (aucun saut).
 - **Fin** : dernière parole 79,0 s, carte de fin à 79,4 s, fichier 82,6 s (même structure que la version publiée).
 - **Planches** : `planche_habillage.png` et planches à 1 i/s regardées (raccord ouverture → démo à 26 s sans saut).
-- **QA indépendante** (Opus, effort high, sans mes conclusions) : `qa/QA.md` ; suites données ci-dessous.
+- **QA indépendante** (Opus, effort high, sans mes conclusions) : `qa/QA.md`, verdict **LIVRABLE, 0 bloquant**.
+  Corrigé ensuite, image seulement (nouveau rendu de l'ouverture, son identique au bit près, 0 crédit) :
+  - « Inchangé » était posé sur « Suivi des ventes », que la démo passe justement en camembert : les tableaux de bord
+    sont réordonnés (Produits inchangé ; Suivi des ventes reçoit l'anneau, comme dans la démo) ;
+  - « corrigez-la » peu lisible (barres −15 %) et anneau à 101 % : la correction devient un filtre nommé « Filtre : sans
+    Widget » (étiquette sur la question puis sur chaque carte, Widget disparaît partout), pourcentages arrondis à 100 ;
+  - mineurs : titres d'étape qui se chevauchaient (l'ancien sort puis le nouveau entre), croix qui cachait « Copie de la
+    question », public « Direction » redondant → « Comité de direction ».
+  Non repris : aire de Direction en une seule série (c'est « la tendance par mois », un total) ; petits textes des
+  mini-cartes (14-15 px, lisibles en plein écran) ; défauts déjà présents dans la version publiée (« Aire » entendu
+  « R », deux silences de 3,1 s, 2 images vides de « Gérer les données » au sortir du zoom). À l'intégration (hors
+  périmètre) : durée 1:23 dans `playlists.json` et `README.md`, puis `controles.py`.
 
 ## Crédits ElevenLabs
 
@@ -108,10 +119,10 @@ en même temps ; le compteur se met en outre à jour en différé). Reste ≈ 4 
 
 ## Écarts connus
 
-- Les données de la carte après « corrigez-la » sont une **illustration** (valeurs revues d'environ −20 %), pas une
-  correction réelle ; la démonstration ne montre pas cette mise à jour (vérifiée à part, `verif/`).
-- Les noms « Direction », « Produits », « Équipe produit » n'existent pas dans la démo (seul « Suivi des ventes » /
-  « Équipe commerciale » y figure) : publics illustratifs.
+- « Corrigez-la » est illustré par un filtre « sans Widget » sur la question ; la démonstration ne montre pas cette
+  mise à jour (vérifiée à part dans l'interface avec un filtre « Gizmo », `verif/`).
+- « Produits », « Direction », « Équipe produit », « Comité de direction » n'existent pas dans la démo (seul « Suivi des
+  ventes » / « Équipe commerciale » y figure) : publics illustratifs.
 - La barre d'outils de la carte dans l'animation est un dessin simplifié (filtre, icône « Visualiser autrement »,
   remplacer, dupliquer, supprimer), pas une capture.
 - Réutilise la vidéo **habillée** comme source (réencodage H.264 crf 17 de plus) faute de version non habillée dans git.
