@@ -38,7 +38,7 @@ if sys.argv[1] == 'plan':
         if i == 0: deb.append(p['t']); continue
         q = ph[i - 1]
         ecart = 1.0 if p['partie'] != q['partie'] else (0.5 if q['image'].startswith('demo') else 0.7)
-        deb.append(round(max(deb[-1] + D[i - 1] + ecart, deb[-1] + q.get('geste', 0)), 2))
+        deb.append(round(max(deb[-1] + D[i - 1] + ecart + q.get('pause', 0), deb[-1] + q.get('geste', 0)), 2))
     fin = deb[-1] + D[-1] + 0.5
     for r, t in zip(R, deb): r['t'] = t
     ecrire('script_fr.json', sc)

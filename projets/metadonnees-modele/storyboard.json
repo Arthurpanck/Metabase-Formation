@@ -10,7 +10,8 @@
    "fin": 5.5,
    "texte_en": "Metadata is data about your data.",
    "texte": "Une métadonnée, c'est une donnée sur la donnée.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0
   },
   {
    "id": "o2",
@@ -20,7 +21,8 @@
    "fin": 12.9,
    "texte_en": "Take this column: cust_seg_cd, full of codes. What does it contain? Hard to say.",
    "texte": "Prenez cette colonne : cust_seg_cd, remplie de codes. Que contient-elle ? Difficile à dire.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0
   },
   {
    "id": "o3",
@@ -30,7 +32,8 @@
    "fin": 23.3,
    "texte_en": "Its metadata answers: a display name, Segment client; a description that explains the codes; and a column type, Category.",
    "texte": "Ses métadonnées répondent : un nom d'affichage, « Segment client » ; une description qui explique les codes ; et un type de colonne, « Catégorie ».",
-   "geste": 0
+   "geste": 0,
+   "pause": 0.4
   },
   {
    "id": "o4",
@@ -40,7 +43,8 @@
    "fin": 28.7,
    "texte_en": "Plus its formatting, and the views it should appear in.",
    "texte": "S'y ajoutent son format, et les vues où elle doit apparaître.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0
   },
   {
    "id": "p1",
@@ -50,7 +54,8 @@
    "fin": 36.9,
    "texte_en": "Why fill them in? First, your colleagues understand every column: the name and description show up everywhere.",
    "texte": "Pourquoi les renseigner ? D'abord, vos collègues comprennent chaque colonne : le nom et la description s'affichent partout.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0.6
   },
   {
    "id": "p2",
@@ -60,7 +65,8 @@
    "fin": 44.3,
    "texte_en": "Then, Metabase knows what to do with it: an amount in dollars, a record's details in one click, a link with readable text.",
    "texte": "Ensuite, Metabase sait quoi en faire : un montant en dollars, la fiche d'un compte en un clic, un lien au texte lisible.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0.9
   },
   {
    "id": "p3",
@@ -70,7 +76,8 @@
    "fin": 52.7,
    "texte_en": "It's essential for a model written in SQL: Metabase sees text and numbers, but not what they mean.",
    "texte": "C'est indispensable pour un modèle écrit en SQL : Metabase y voit du texte et des nombres, mais pas leur sens.",
-   "geste": 0
+   "geste": 0,
+   "pause": 1.6
   },
   {
    "id": "p4",
@@ -80,7 +87,8 @@
    "fin": 58.1,
    "texte_en": "And every question built on the model inherits them.",
    "texte": "Et chaque question construite à partir du modèle en hérite.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0
   },
   {
    "id": "d1",
@@ -90,7 +98,8 @@
    "fin": 64.3,
    "texte_en": "Here's Customer accounts, a SQL model with very technical column names.",
    "texte": "Voici « Comptes clients », un modèle SQL aux noms de colonnes très techniques.",
-   "geste": 4.0
+   "geste": 4.0,
+   "pause": 0
   },
   {
    "id": "d2",
@@ -100,7 +109,8 @@
    "fin": 69.2,
    "texte_en": "Open the … menu, then Edit metadata.",
    "texte": "Menu « … », puis « Modifier les métadonnées ».",
-   "geste": 3.6
+   "geste": 3.6,
+   "pause": 0
   },
   {
    "id": "d3",
@@ -110,7 +120,8 @@
    "fin": 79.1,
    "texte_en": "acct_id is the account's ID. I map it to its database column: Accounts, ID. Metabase takes its name and its type: Entity key.",
    "texte": "acct_id, c'est l'identifiant du compte. Je l'associe à sa colonne de la base : Accounts, ID. Metabase reprend son nom et son type : « Clé d'entité ».",
-   "geste": 8.0
+   "geste": 8.0,
+   "pause": 0
   },
   {
    "id": "d4",
@@ -120,7 +131,8 @@
    "fin": 90.5,
    "texte_en": "cust_seg_cd becomes Segment client. I explain the codes in the description, and pick the Category type.",
    "texte": "cust_seg_cd devient « Segment client ». J'explique les codes dans la description, et je choisis le type « Catégorie ».",
-   "geste": 9.5
+   "geste": 9.5,
+   "pause": 0
   },
   {
    "id": "d5",
@@ -130,7 +142,8 @@
    "fin": 97.9,
    "texte_en": "rev_tot is revenue: Currency type.",
    "texte": "rev_tot, c'est le « Chiffre d'affaires » : type « Devise ».",
-   "geste": 5.5
+   "geste": 5.5,
+   "pause": 0
   },
   {
    "id": "d6",
@@ -140,7 +153,8 @@
    "fin": 108.8,
    "texte_en": "crm_url: CRM record, URL type, displayed as a link with readable text. And only in detail views.",
    "texte": "crm_url : « Fiche CRM », de type « URL », affichée comme un lien au texte lisible. Et seulement dans la vue détaillée.",
-   "geste": 8.5
+   "geste": 8.5,
+   "pause": 0
   },
   {
    "id": "d7",
@@ -150,7 +164,8 @@
    "fin": 112.7,
    "texte_en": "I save the changes.",
    "texte": "J'enregistre.",
-   "geste": 2.6
+   "geste": 2.6,
+   "pause": 0
   },
   {
    "id": "d8",
@@ -160,7 +175,8 @@
    "fin": 120.6,
    "texte_en": "The model now speaks the business language. Hover a header: it shows the description.",
    "texte": "Le modèle parle maintenant le langage du métier. Au survol, l'en-tête affiche la description.",
-   "geste": 5.0
+   "geste": 5.0,
+   "pause": 0
   },
   {
    "id": "d9",
@@ -170,7 +186,8 @@
    "fin": 128.5,
    "texte_en": "Click an ID: the account's details open, with its link to the CRM.",
    "texte": "Un clic sur un identifiant ouvre la fiche du compte, avec son lien vers le CRM.",
-   "geste": 5.2
+   "geste": 5.2,
+   "pause": 0
   },
   {
    "id": "d10",
@@ -180,7 +197,8 @@
    "fin": 135.9,
    "texte_en": "And questions built from the model reuse these names and descriptions.",
    "texte": "Et les questions construites à partir du modèle reprennent ces noms et ces descriptions.",
-   "geste": 5.2
+   "geste": 5.2,
+   "pause": 0
   },
   {
    "id": "r1",
@@ -190,7 +208,8 @@
    "fin": 151.1,
    "texte_en": "Who can do it? Not only admins: you need Curate access to the model's collection, and for a SQL model, the right to write SQL on its data. Table metadata stays with admins.",
    "texte": "Qui peut le faire ? Pas seulement les administrateurs : il faut l'accès « Gérer » sur la collection du modèle, et, pour un modèle SQL, le droit d'écrire du SQL sur ses données. Les métadonnées des tables, elles, restent l'affaire des administrateurs.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0
   },
   {
    "id": "k1",
@@ -200,7 +219,8 @@
    "fin": 162.3,
    "texte_en": "To sum up: name columns for humans, describe what they really contain, and give every column of a SQL model a type.",
    "texte": "À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, et typez chaque colonne d'un modèle SQL.",
-   "geste": 0
+   "geste": 0,
+   "pause": 0
   }
  ]
 }

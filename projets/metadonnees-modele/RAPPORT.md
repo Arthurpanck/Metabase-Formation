@@ -1,0 +1,123 @@
+# « Métadonnées d'un modèle Metabase : noms, descriptions et types » (création originale, 11 décembre 2026)
+
+**Demande** : une vidéo courte, didactique et sympathique sur les métadonnées d'un modèle (création, sans vidéo anglaise),
+à placer juste après « Modèles Metabase » (Intermédiaire 07). Metabase **0.65.9.3** (fr, édition libre), base d'exemple,
+plein cadre 1600×900 CSS, voix Clémence (`eleven_v4`). Branche `claude/metadonnees-modele`.
+
+## Livrables (ce dossier)
+
+| Fichier | Contenu |
+|---|---|
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types.mp4` | vidéo habillée (miniature Intermédiaire, carte de fin commune) — DUREE_HABILLEE |
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types (sans habillage).mp4` | la même avant habillage — DUREE_NUE |
+| `Métadonnées d'un modèle Metabase - noms, descriptions et types - miniature.png` | miniature 1280×720 « Métadonnées / d'un modèle », pastille Intermédiaire |
+| `fiche.json` | titre, titre_miniature, playlist, rang 8 (justifié), description au format PLAYLISTS.md, hashtags, documentation, prérequis, pourquoi_ici, durée |
+| `README.md` | fichiers du projet et commandes pour refaire la vidéo |
+| `verif_droits/` | test des droits (scripts, résultats bruts, captures) |
+| `qa/QA.md` | rapport de la QA indépendante |
+
+## Plan (durées de la version non habillée)
+
+1. **Ouverture en motion design** (0-44 s environ) : « Les métadonnées, une donnée sur la donnée » ; la colonne brute
+   `cust_seg_cd` (BAS, PRE, BUS… « des codes, mais lesquels ? ») ; sa fiche de métadonnées qui se remplit (« Nom
+   d’affichage » → « Segment client », « Description » → « Offre souscrite : BAS = Basic, BUS = Business, PRE =
+   Premium. », « Type de colonne » → « Catégorie », puis « Afficher comme » et « Cette colonne doit apparaître dans… ») ;
+   l'en-tête de la colonne devient « Segment client ».
+2. **Pourquoi les renseigner** (motion design) : 1. vos collègues comprennent (infobulle d'en-tête, comme dans
+   Metabase) ; 2. Metabase sait quoi en faire (Devise : 6199.9 → 6 199,90 et « ($) » ; Clé d’entité : la fiche du compte ;
+   URL · Lien : « Ouvrir la fiche ») ; 3. indispensable pour un modèle SQL (ce que Metabase voit : nombre, texte ; le
+   sens : Clé d’entité, Catégorie, Devise, URL) ; 4. les questions construites sur le modèle en héritent.
+3. **Démonstration réelle** sur le modèle SQL « Comptes clients » (collection « Ventes ») : « … » > « Modifier les
+   métadonnées » ; acct_id : « Colonne de la base de données associée » > Accounts > ID (Metabase reprend le nom « ID » et
+   le type « Clé d’entité ») ; cust_seg_cd → « Segment client », description des codes, « Catégorie » ; rev_tot →
+   « Chiffre d'affaires », « Devise » ; crm_url → « Fiche CRM », « URL », « Texte du lien » : « Ouvrir la fiche »,
+   « Vues détaillées uniquement » ; « Enregistrer les modifications ». Effets : en-têtes clairs et montants en dollars,
+   description au survol de l'en-tête, clic sur l'ID → vue détaillée avec « Fiche CRM : Ouvrir la fiche » (absente du
+   tableau), « Filtre » (nouvelle question à partir du modèle) : noms clairs et description au survol de ⓘ.
+4. **Qui peut les modifier ?** (carte animée) : pas besoin d'être administrateur ; accès « Gérer » sur la collection du
+   modèle ; pour un modèle SQL, « Créer des requêtes » au niveau « Constructeur de requêtes et natif » (comme pour modifier
+   sa requête) ; « Métadonnées des tables » : administrateurs.
+5. **À retenir** (carte animée) : nommez pour un humain ; décrivez ce que la colonne contient vraiment ; typez chaque
+   colonne d'un modèle SQL.
+
+## Texte complet (Clémence, `eleven_v4`, une génération par réplique)
+
+| id | texte (écran, glossaire) | texte_oral (lu) | car. |
+|---|---|---|---|
+| o1 | Une métadonnée, c'est une donnée sur la donnée. |  | 47 |
+| o2 | Prenez cust_seg_cd : des codes, mais lesquels ? | Prenez cust seg CD : des codes, mais lesquels ? | 47 |
+| o3 | Ses métadonnées le disent : un nom, « Segment client », une description des codes, un type, « Catégorie ». |  | 106 |
+| o4 | Sans oublier sa mise en forme et sa visibilité. |  | 47 |
+| p1 | Pourquoi les renseigner ? D'abord, vos collègues comprennent chaque colonne. |  | 76 |
+| p2 | Ensuite, Metabase sait quoi en faire : des dollars, la fiche d'un compte en un clic, un lien au texte lisible. |  | 110 |
+| p3 | Pour un modèle SQL, c'est vital : Metabase filtre ses colonnes sans connaître leur sens. |  | 88 |
+| p4 | Et chaque question construite sur le modèle en hérite. |  | 54 |
+| d1 | Voici « Comptes clients », un modèle SQL aux noms bien techniques. |  | 66 |
+| d2 | Menu à trois points, puis « Modifier les métadonnées ». |  | 55 |
+| d3 | acct_id identifie le compte : je l'associe à « Accounts », « ID ». Metabase reprend son nom et le type « Clé d’entité ». | D'abord, l'identifiant du compte : je l'associe à Accounts, ID. Metabase reprend son nom et le type Clé d’entité. | 120 |
+| d4 | cust_seg_cd devient « Segment client », je décris ses codes, et je choisis « Catégorie ». | La colonne des codes devient Segment client, je décris ses codes, et je choisis Catégorie. | 89 |
+| d5 | rev_tot devient « Chiffre d'affaires », type « Devise » : place aux dollars. | Le total devient Chiffre d'affaires, type Devise : place aux dollars. | 76 |
+| d6 | crm_url devient « Fiche CRM », type « URL », texte de lien « Ouvrir la fiche ». Et « Vues détaillées uniquement ». | Le lien du CRM devient Fiche CRM, type URL, texte de lien Ouvrir la fiche. Et Vues détaillées uniquement. | 114 |
+| d7 | J'enregistre. |  | 13 |
+| d8 | Le modèle parle enfin votre langue. Et au survol, la description apparaît. |  | 74 |
+| d9 | Un clic sur un ID ouvre la vue détaillée… avec la « Fiche CRM », absente du tableau. |  | 84 |
+| d10 | Et une nouvelle question, via « Filtre », reprend noms et descriptions. |  | 71 |
+| r1 | Qui peut le faire ? Pas besoin d'être administrateur : il faut « Gérer » sur la collection et, pour un modèle SQL, « Créer des requêtes » en SQL natif. Les « Métadonnées des tables » restent aux administrateurs. |  | 211 |
+| k1 | À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, typez chaque colonne d'un modèle SQL. |  | 118 |
+
+Total des `texte` : 1 666 caractères ; **envoyé à ElevenLabs : 1 614 caractères** (texte_oral, sans « »), plafond 1 800.
+Rédaction : sous-agent « rédacteur voyant » (Opus 5.5, effort `high`) à partir des intentions du storyboard, des
+captures FR (`contexte_ecran.py`) et de la liste des faits vérifiés ; relu et retouché (p2) par le chef d'orchestre.
+Contrôle terminologique : `glossaire.py verifier script_fr.json storyboard.json --ecran travail/metadonnees/ecran` à
+**0 bloquant** (les 3 bloquants initiaux de r1, « Gérer », « Créer des requêtes », « Métadonnées des tables », venaient de
+l'absence de capture des pages d'administration : pages Autorisations > Données, Autorisations > Collections et
+Métadonnées des tables capturées en `--explore`, aucun contournement).
+
+## Affirmations vérifiées (documentation ET interface 0.65.9.3)
+
+| Affirmation | Interface (0.65.9.3) | Documentation |
+|---|---|---|
+| Une métadonnée de colonne : nom d'affichage, description, type, mise en forme, visibilité, « Afficher comme » | éditeur « Modifier les métadonnées » : « Nom d’affichage », « Description », « Colonne de la base de données associée », « Type de colonne », onglets « Paramètres » (« Cette colonne doit apparaître dans… », « Afficher comme ») et « Mise en forme » | `doc_fr/data-modeling/models/models.html` (« Ajouter des métadonnées aux colonnes d’un modèle ») |
+| Dans un modèle SQL, Metabase connaît le type de données mais pas le sens | modèle brut : icônes # / T / calendrier dans « Filtre », filtres de dates complets, « Somme », « Distribution » ; infobulle d'en-tête « Aucune description · Aucun type spécial » ; résultat de `/api/dataset` : `base_type` renseigné, `semantic_type` vide | models.html : « si vous utilisez SQL, vous devrez remplir ces métadonnées manuellement » ; « Si vous ne définissez qu’une seule métadonnée, définissez le Type de colonne » |
+| Typer chaque colonne d'un modèle SQL | — | models.html (Type de colonne) ; semantic-types.html (« Définir les types sémantiques dans les modèles… ») |
+| Devise → montants en dollars | « Chiffre d'affaires ($) » dans l'en-tête, 2 décimales | semantic-types.html (Format d’affichage : Devise) |
+| Clé d’entité → vue détaillée au clic | clic sur l'ID 1 → vue détaillée | models.html (« vue détaillée (lorsque vous cliquez sur la clé d’entité…) ») |
+| « Vues détaillées uniquement » | « Fiche CRM » absente du tableau, présente dans la vue détaillée | models.html (« Cette colonne doit apparaître dans… ») |
+| URL affichée comme lien au texte lisible | type « URL » → « Afficher comme » passe sur « Lien », champ « Texte du lien » ; tableau et vue détaillée : « Ouvrir la fiche » | models.html (« Afficher comme : Lien ») ; semantic-types.html (URL) |
+| Colonne de la base de données associée → Metabase reprend nom et type | Accounts > ID : nom remplacé par « ID », type « Clé d’entité » | models.html (« Colonne de la base de données associée ») |
+| Noms et descriptions visibles par les autres ; les questions construites sur le modèle en héritent | infobulle d'en-tête (description + « Catégorie ») ; liste « Filtre » (nouvelle question à partir du modèle) : noms, description au survol de ⓘ | models.html (« mettre à jour les descriptions… excellents points de départ ») |
+| Droits | test réel (ci-dessous) | `doc_fr/permissions/collections.html` (Accès Gérer ; « Pour modifier la requête d’une question existante… permissions de données ») ; `data.html` (Créer des requêtes ; « Gérer les métadonnées de table » : offres Pro et Enterprise seulement) |
+
+**Volontairement non affirmé** (faux ou non confirmé en 0.65.9.3) : « sans métadonnées, pas d'exploration avec
+l'éditeur de requête ni de filtres adaptés » (un modèle SQL brut se filtre et se résume déjà ; la voix dit « Metabase
+filtre ses colonnes sans connaître leur sens ») ; « Catégorie donne un filtre à cases » (sur une colonne SQL, le filtre
+reste « Contient » + saisie libre) ; « les URL deviennent cliquables » (elles le sont déjà en « Afficher comme :
+Automatique » ; l'apport montré est le texte du lien).
+
+## Test des droits (compte non administrateur, interface ET API)
+
+Groupe « Test métadonnées » ; « Tous les utilisateurs » réglé sur « Créer des requêtes : Non » et sans accès à « Ventes ».
+
+| Collection | Créer des requêtes (Sample Database) | Interface : « Modifier les métadonnées » | Interface : « Enregistrer les modifications » | API `PUT /api/card/:id` (result_metadata) | API : modifier la requête | Métadonnées de table (`PUT /api/field/:id`, `/admin/datamodel`) |
+|---|---|---|---|---|---|---|
+| Gérer | Non | présent (83 %), onglet « Requête » grisé | **grisé** | 200 (accepté) | 403 | 403 |
+| Gérer | Constructeur de requêtes uniquement | présent | **grisé** | — | — | — |
+| Gérer | Constructeur de requêtes et natif | présent | **actif** (enregistré, 200) | 200 | 200 | 403, `/unauthorized` |
+| Voir | Constructeur de requêtes et natif | — | — | 403 | — | — |
+
+Conclusion portée dans la vidéo : pas besoin d'être administrateur ; il faut « Gérer » sur la collection du modèle et,
+pour un modèle SQL, « Créer des requêtes » au niveau natif (par l'interface ; l'API accepte sans, écart signalé) ; la
+requête du modèle demande la même chose ; les métadonnées des tables restent aux administrateurs (édition libre ; la
+permission « Gérer les métadonnées de table » n'existe qu'en Pro/Enterprise, non présentée). Non testé : un modèle
+construit dans l'éditeur de requête (le niveau « Constructeur de requêtes uniquement » suffit-il ? non affirmé).
+Détail et captures : `verif_droits/README.md`.
+
+CREDITS
+
+DUREE
+
+CONTROLES
+
+ECARTS
+
+QA

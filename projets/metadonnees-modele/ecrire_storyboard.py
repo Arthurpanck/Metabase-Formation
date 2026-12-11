@@ -48,10 +48,11 @@ P = [
   "À retenir : nommez pour un humain, décrivez ce que la colonne contient vraiment, et typez chaque colonne d'un modèle SQL."),
 ]
 GESTE = {'d1': 4.0, 'd2': 3.6, 'd3': 8.0, 'd4': 9.5, 'd5': 5.5, 'd6': 8.5, 'd7': 2.6, 'd8': 5.0, 'd9': 5.2, 'd10': 5.2}
+PAUSE = {'o3': 0.4, 'p1': 0.6, 'p2': 0.9, 'p3': 1.6}   # respiration laissée au motion design après la réplique
 t = 0.5; ph = []
 for i, (id_, partie, img, d, en, fr) in enumerate(P):
     if i and partie != P[i - 1][1]: t += 0.8
-    ph.append({"id": id_, "partie": partie, "image": img, "t": round(t, 2), "fin": round(t + d, 2), "texte_en": en, "texte": fr, "geste": GESTE.get(id_, 0)})
+    ph.append({"id": id_, "partie": partie, "image": img, "t": round(t, 2), "fin": round(t + d, 2), "texte_en": en, "texte": fr, "geste": GESTE.get(id_, 0), "pause": PAUSE.get(id_, 0)})
     t += d + 0.4
 json.dump({"creation": True, "titre": "Métadonnées d'un modèle Metabase", "phrases": ph}, open(os.path.join(ICI, 'storyboard.json'), 'w'), ensure_ascii=False, indent=1)
 n = sum(len(p['texte']) for p in ph)

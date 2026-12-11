@@ -81,7 +81,7 @@ sv = W('d7', r'enregistre', 0.2)
 Z.append(zoom(W('d2', r'menu', 0.2) - 0.1, c4 - 0.8, 1600, 49, 1.4, entree=0.5, sortie=0.45))
 Z.append(zoom(c4 + 0.8, c5 - 0.8, 1600, 49, 1.4, sortie=0.45))
 Z.append(zoom(c5 + 0.8, c6 - 0.8, 1600, 49, 1.4, sortie=0.45))
-Z.append(zoom(c6 + 0.8, sv + 0.5, 1600, 49, 1.25, sortie=0.5))
+Z.append(zoom(c6 + 0.8, sv - 1.0, 1600, 300, 1.25, sortie=0.45))   # sort avant le trajet vers « Enregistrer… » (en haut)
 # infobulle de l'en-tête « Segment client »
 Z.append(zoom(W('d8', r'survol', 3.6) + 0.2, W('d8', r'survol', 3.6) + 2.4, 0, 100, 1.5))
 # vue détaillée (à droite)
