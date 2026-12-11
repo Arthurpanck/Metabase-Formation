@@ -29,7 +29,7 @@ for r in sorted([r for r in R if r.get('mot')], key=lambda r: r['reel']):
     k = idx
     while k > 0:
         p = mots[k - 1][0].rstrip()
-        if p.endswith(PONCT_FORTE) or (p.endswith(',') and len(mots) - k >= 3): break
+        if p.endswith(PONCT_FORTE) or p.endswith(','): break
         k -= 1
     deja = sum(s for (kk, s) in ajout.get(n, []) if kk <= k)
     sil = round(ecart - 0.45 - deja, 2)
